@@ -1,8 +1,8 @@
 import Mathlib.Tactic
 import Mathlib.Algebra.CharP.Two
-set_option linter.all false
 set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407TerminalCompanion
+set_option linter.all false
+namespace ProximityPrize.SubmissionBinaryLower.uACv
 variable {E:Type*} [Field E] [CharP E 2]
 theorem cleared (K D G G₁ Y₁ T₁ f₂ W a yd zd:E)
   (hd:D=f₂*W) (hw:W=G*zd+G₁*yd)

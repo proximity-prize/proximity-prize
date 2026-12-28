@@ -1,13 +1,13 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthLinearEquiv47
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ub2
+open Polynomial ucn ubl ubi ubY ubY.ubN
+open ueP ucP udk uef uby
+open ucF (ueT)
+open ubY.ubh uee ucB uea
+open ueD
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxHeartbeats 2400000
@@ -16,25 +16,25 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-variable {D:KerD45Data}
+variable {D:ubN}
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
-namespace Family47
+namespace ubr
 open Matrix
-variable {S:Finset K} {q:ℕ} (f:Family47 S q)
+variable {S:Finset K} {q:ℕ} (f:ubr S q)
 noncomputable section
-namespace Span47
-variable {f} {s:f.Span47}
+namespace udK
+variable {f} {s:f.udK}
 namespace Square
-open B6407NativeLabelAssembly
+open ucb
 variable {r:f.Rich} {F:Type*} [Field F] [CharP F 2] [IsAlgClosed F] {i:K →+* F}
 variable {g:s.Square} {p:Parts (s:=s) r}
-namespace Order60
+namespace uzy
 section
 abbrev Six:=Matrix (Fin 6) (Fin 6) K[X]
-abbrev Col:=Fin 6→K[X]
-theorem det_deg (R:Six) (a c:Fin 6→ℕ) (e:∀j k,(R j k).natDegree≤a j+c k):
-  R.det.natDegree≤(∑j,a j)+(∑j,c j):=by
+abbrev Col:=Fin 6->K[X]
+theorem det_deg (R:Six) (a c:Fin 6->ℕ) (e:∀j k,(R j k).natDegree≤a j+c k):
+  R.det.natDegree<=(∑j,a j)+(∑j,c j):=by
  rw[Matrix.det_apply']
  apply natDegree_sum_le_of_forall_le
  intro σ _
@@ -44,7 +44,7 @@ theorem det_deg (R:Six) (a c:Fin 6→ℕ) (e:∀j k,(R j k).natDegree≤a j+c k)
  rw[h,zero_add]
  refine (natDegree_prod_le _ _).trans ((Finset.sum_le_sum fun j _=>e (σ j) j).trans ?_)
  rw[Finset.sum_add_distrib,Equiv.sum_comp σ]
-theorem prodA {J:Type*} (x:F) (P:J→K[X]) (V:Finset J) (n:J→ℤ)
+theorem prodA {J:Type*} (x:F) (P:J->K[X]) (V:Finset J) (n:J->ℤ)
  (e:∀j∈V,At4 i x (P j) (n j)):At4 i x (∏j∈V,P j) (∑j∈V,n j):=by
  classical
  induction V using Finset.induction_on with
@@ -52,7 +52,7 @@ theorem prodA {J:Type*} (x:F) (P:J→K[X]) (V:Finset J) (n:J→ℤ)
  | @insert a V ha ih=>
   rw[Finset.prod_insert ha,Finset.sum_insert ha]
   exact (e a (Finset.mem_insert_self _ _)).mul (ih fun j hj=>e j (Finset.mem_insert_of_mem hj))
-theorem detA (x:F) (R:Six) (a c:Fin 6→ℤ) (e:∀j k,At4 i x (R j k) (a j+c k)):
+theorem detA (x:F) (R:Six) (a c:Fin 6->ℤ) (e:∀j k,At4 i x (R j k) (a j+c k)):
   At4 i x R.det ((∑j,a j)+(∑j,c j)):=by
  rw[Matrix.det_apply']
  apply Batch.sumA
@@ -65,7 +65,7 @@ theorem col (R:Six) (j:Fin 6) (v:Col):
  (R.updateCol j (R *ᵥ v)).det=v j*R.det:=by
  change (R.updateCol j (fun k=>∑a,R k a*v a)).det=_
  simpa only [smul_eq_mul,mul_comm] using Matrix.det_updateCol_sum R j v
-theorem replace2 (R:Six) {j k:Fin 6} (ne:j≠k) (v w:Col) (zero:w j=0)
+theorem uDHS (R:Six) {j k:Fin 6} (ne:j≠k) (v w:Col) (zero:w j=0)
  (eq:w k=v j):
   ((R.updateCol j (R *ᵥ v)).updateCol k (R *ᵥ w)).det=v j^2*R.det:=by
  have e:(R.updateCol j (R *ᵥ v)) *ᵥ w=R *ᵥ w:=by
@@ -79,17 +79,17 @@ theorem replace2 (R:Six) {j k:Fin 6} (ne:j≠k) (v w:Col) (zero:w j=0)
  have d:=col (R.updateCol j (R *ᵥ v)) k w
  rw[e,eq,col,←mul_assoc,←pow_two] at d
  exact d
-theorem two70 (δ:Fin 6→ℤ) (x:F) (R:Six) (rn:R.det≠0)
+theorem two70 (δ:Fin 6->ℤ) (x:F) (R:Six) (rn:R.det≠0)
   (v w:Col) {j k:Fin 6} (ne:j≠k) (jn:v j≠0) (zero:w j=0) (eq:w k=v j)
   {u h y:ℤ}
   (v0:v4 i x (v j)=u)
-  (good:∀a,At4 i x (R a ⬝ᵥ v) (h+u-δ a) ∧
+  (good:∀a,At4 i x (R a ⬝ᵥ v) (h+u-δ a) /\
    At4 i x (R a ⬝ᵥ w) (h+u-δ a))
   (entry:∀a b,At4 i x (R a b) (y-δ a)):
-  2*h+4*y≤v4 i x R.det+∑a,δ a:=by
+  2*h+4*y<=v4 i x R.det+∑a,δ a:=by
  let T:=(R.updateCol j (R *ᵥ v)).updateCol k (R *ᵥ w)
- let a:Fin 6→ℤ:=fun l=> -δ l
- let c:Fin 6→ℤ:=fun l=> if l=j∨l=k then h+u else y
+ let a:Fin 6->ℤ:=fun l=> -δ l
+ let c:Fin 6->ℤ:=fun l=> if l=j\/l=k then h+u else y
  have d:At4 i x T.det ((∑l,a l)+(∑l,c l)):=by
   apply detA
   intro l m
@@ -114,23 +114,23 @@ theorem two70 (δ:Fin 6→ℤ) (x:F) (R:Six) (rn:R.det≠0)
   rw[eq,Finset.sum_add_distrib,Finset.sum_add_distrib]
   simp;ring
  unfold T at d
- rw[replace2 R ne v w zero eq,qa,qc] at d
+ rw[uDHS R ne v w zero eq,qa,qc] at d
  have H:=d (mul_ne_zero (pow_ne_zero 2 jn) rn)
  rw[vmul i x (pow_ne_zero 2 jn) rn,vpow i x jn,v0] at H
  norm_num only [Nat.cast_ofNat] at H
  omega
 end
 section
-def left6 (w:Fin 4→K[X]):Col:=![w 0,w 1,0,w 2,w 3,0]
-def right6 (w:Fin 4→K[X]):Col:=![0,w 0,w 1,0,w 2,w 3]
+def left6 (w:Fin 4->K[X]):Col:=![w 0,w 1,0,w 2,w 3,0]
+def right6 (w:Fin 4->K[X]):Col:=![0,w 0,w 1,0,w 2,w 3]
 def pt (A b zz:K[X]):Col:= ![A,zz*A,zz^2*A,b,zz*b,zz^2*b]
-theorem pivot70 (δ:Fin 6→ℤ) (x:F) (R:Six) (rn:R.det≠0)
-  (c:Fin 4→K[X]) (j:Fin 4) (jn:c j≠0)
+theorem uBA7 (δ:Fin 6->ℤ) (x:F) (R:Six) (rn:R.det≠0)
+  (c:Fin 4->K[X]) (j:Fin 4) (jn:c j≠0)
   {m h y:ℤ} (v0:v4 i x (c j)=m)
-  (ok:∀a,At4 i x (R a ⬝ᵥ left6 c) (h+m-δ a) ∧
+  (ok:∀a,At4 i x (R a ⬝ᵥ left6 c) (h+m-δ a) /\
    At4 i x (R a ⬝ᵥ right6 c) (h+m-δ a))
   (entry:∀a b,At4 i x (R a b) (y-δ a)):
-  2*h+4*y≤v4 i x R.det+∑a,δ a:=by
+  2*h+4*y<=v4 i x R.det+∑a,δ a:=by
  have sw:=fun a=>(ok a).symm
  fin_cases j
  ·exact two70 (h:=h) (u:=m) (y:=y) (i:=i) δ x R rn (left6 c) (right6 c) (by decide:(0:Fin 6)≠1) jn rfl rfl v0 ok entry
@@ -138,21 +138,21 @@ theorem pivot70 (δ:Fin 6→ℤ) (x:F) (R:Six) (rn:R.det≠0)
  ·exact two70 (h:=h) (u:=m) (y:=y) (i:=i) δ x R rn (left6 c) (right6 c) (by decide:(3:Fin 6)≠4) jn rfl rfl v0 ok entry
  ·exact two70 (h:=h) (u:=m) (y:=y) (i:=i) δ x R rn (right6 c) (left6 c) (by decide:(5:Fin 6)≠4) jn rfl rfl v0 sw entry
 theorem pivot (idx:Fin 6) (x:F) (R:Six) (rn:R.det≠0)
-  (c:Fin 4→K[X]) (j:Fin 4) (jn:c j≠0)
+  (c:Fin 4->K[X]) (j:Fin 4) (jn:c j≠0)
   {m h y δ:ℤ} (v0:v4 i x (c j)=m)
-  (ok:∀a,At4 i x (R a ⬝ᵥ left6 c) (h+m-(if a=idx then δ else 0)) ∧
+  (ok:∀a,At4 i x (R a ⬝ᵥ left6 c) (h+m-(if a=idx then δ else 0)) /\
    At4 i x (R a ⬝ᵥ right6 c) (h+m-(if a=idx then δ else 0)))
   (entry:∀a b,At4 i x (R a b) (y-(if a=idx then δ else 0))):
-  2*h+4*y≤v4 i x R.det+δ:=by
- have hv:=pivot70 (i:=i) (m:=m) (h:=h) (y:=y) (fun a=>if a=idx then δ else 0) x R rn c j jn v0 ok entry
+  2*h+4*y<=v4 i x R.det+δ:=by
+ have hv:=uBA7 (i:=i) (m:=m) (h:=h) (y:=y) (fun a=>if a=idx then δ else 0) x R rn c j jn v0 ok entry
  simpa only [Finset.sum_ite_eq',Finset.mem_univ,if_true] using hv
-theorem atLR (x:F) (c:Fin 4→K[X]) {m:ℤ} (lo:∀j,At4 i x (c j) m) (v:Col):
- At4 i x (v ⬝ᵥ left6 c) m∧At4 i x (v ⬝ᵥ right6 c) m:=by
+theorem atLR (x:F) (c:Fin 4->K[X]) {m:ℤ} (lo:∀j,At4 i x (c j) m) (v:Col):
+ At4 i x (v ⬝ᵥ left6 c) m/\At4 i x (v ⬝ᵥ right6 c) m:=by
  constructor<;>apply Batch.sumA<;>intro j _ <;>
   refine ((a40 i x (v j)).mul (show At4 i x _ m from ?_)).weaken (by omega)
  ·fin_cases j<;>simp[left6]<;>first | exact lo _ | intro h;contradiction
  ·fin_cases j<;>simp[right6]<;>first | exact lo _ | intro h;contradiction
-theorem pos6 (R:Six) (x:F) (n y:ℤ) (a:Fin 6→ℤ)
+theorem pos6 (R:Six) (x:F) (n y:ℤ) (a:Fin 6->ℤ)
   (p:∀j k,At4 i x (R j k) ((if k.val<3 then n else y)+a j)):
   At4 i x R.det (3*n+3*y+∑j,a j):=by
  have d:=detA (i:=i) x R a (fun k=>if k.val<3 then n else y)
@@ -169,8 +169,8 @@ theorem pte (x:F) {A b:K[X]} (zz:K[X]) {n y:ℤ} (aa:At4 i x A n) (bb:At4 i x b 
  ·exact bb
  ·exact ((a40 i x zz).mul bb).weaken (by omega)
  ·exact ((a40 i x (zz^2)).mul bb).weaken (by omega)
-theorem ptd (A b zz:K[X]) (a b':ℕ) (ad:A.natDegree≤a) (bd:b.natDegree≤b') (hz:zz.natDegree=0)
- (j:Fin 6):(pt A b zz j).natDegree≤ if j.val<3 then a else b':=by
+theorem ptd (A b zz:K[X]) (a b':ℕ) (ad:A.natDegree<=a) (bd:b.natDegree<=b') (hz:zz.natDegree=0)
+ (j:Fin 6):(pt A b zz j).natDegree<= if j.val<3 then a else b':=by
  have sq:(zz^2).natDegree=0:=by rw[natDegree_pow,hz,mul_zero]
  fin_cases j<;>simp[pt]
  ·exact ad
@@ -188,7 +188,7 @@ theorem unitdet {n:ℕ} (R:Matrix (Fin n.succ) (Fin n.succ) K[X]) (j k:Fin n.suc
  ·rw[row,Pi.single_eq_same,mul_one];exact mul_ne_zero (pow_ne_zero _ (neg_ne_zero.mpr one_ne_zero)) nz
  intro t ne
  rw[row,Pi.single_eq_of_ne ne,mul_zero,zero_mul]
-theorem inj4 (R:Matrix (Fin 4) (Fin 4) K[X]) (rn:R.det≠0) (v:Fin 4→K[X])
+theorem inj4 (R:Matrix (Fin 4) (Fin 4) K[X]) (rn:R.det≠0) (v:Fin 4->K[X])
  (e:R *ᵥ v=0):v=0:=by
  have h:=congrArg (fun y=>R.adjugate *ᵥ y) e
  change R.adjugate *ᵥ (R *ᵥ v)=R.adjugate *ᵥ 0 at h
@@ -215,8 +215,8 @@ theorem csum (R:Six) (c:Col) (e:c 5=0) (eq:∀k,(∑j,c j*R j k)=0) (k:Fin 6):
  exact t
 theorem rank (R:Six) (h5:R 5=Pi.single 5 1)
  (nz:(R.submatrix j4 k4).det≠0)
- (val:Fin 6→K[X]) (dif:∀j,val (j4 j)-val 4≠0)
- (rel:∀j,j≠5→∀k,R j (k4 k+1)=val j*R j (k4 k)) (n4:R 4 3≠0):
+ (val:Fin 6->K[X]) (dif:∀j,val (j4 j)-val 4≠0)
+ (rel:∀j,j≠5->∀k,R j (k4 k+1)=val j*R j (k4 k)) (n4:R 4 3≠0):
  ∃v:Col,(R.updateRow 5 v).det≠0:=by
  by_contra! no
  let c:=R.adjugate 2
@@ -227,7 +227,7 @@ theorem rank (R:Six) (h5:R 5=Pi.single 5 1)
   change (R.adjugate*R) 2 k=0
   rw[Matrix.adjugate_mul,dn,zero_smul];rfl
  have a:=csum R c h eq
- let d:Fin 4→K[X]:=fun j=>c (j4 j)*(val (j4 j)-val 4)
+ let d:Fin 4->K[X]:=fun j=>c (j4 j)*(val (j4 j)-val 4)
  have d0:d=0:=by
   refine inj4 _ (by rw[Matrix.det_transpose];exact nz:(R.submatrix j4 k4).transpose.det≠0) d ?_
   funext k

@@ -1,17 +1,15 @@
-import ProximityPrize.SubmissionBinaryLower.AlphaFrame68
+import ProximityPrize.SubmissionBinaryLower.AlphaScalar684
 import ProximityPrize.SubmissionBinaryLower.AlphaScalar680
 import ProximityPrize.SubmissionBinaryLower.AlphaScalar681
 import ProximityPrize.SubmissionBinaryLower.AlphaScalar682
-import ProximityPrize.SubmissionBinaryLower.AlphaScalar683
-import ProximityPrize.SubmissionBinaryLower.AlphaScalar684
 import ProximityPrize.SubmissionBinaryLower.AlphaScalar685
-set_option linter.all false
 set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
+set_option linter.all false
+namespace ProximityPrize.SubmissionBinaryLower.ubQ
 set_option maxHeartbeats 1800000
 namespace AlphaCompanionOrderRows
 variable {o g a h y m k Q loss R T θ g₁ z d₂ Z piBound zd i e:ℤ}
-theorem nonzero_cross (data:AlphaCompanionOrderRows o g a h y m k Q loss R T θ g₁ z d₂ Z piBound zd i e)
+theorem uCbh (data:AlphaCompanionOrderRows o g a h y m k Q loss R T θ g₁ z d₂ Z piBound zd i e)
   (P wp:ℤ) (wp0:0≤wp) (cross:P=d₂+2*wp)
   (middle_odd:g-i-R-(max 0 (θ-(m+1)/2-h-i)+1)/2≤P):
   2*loss+2*Z≤4*k+P+d₂+14*i:=by
@@ -21,13 +19,13 @@ theorem nonzero_cross (data:AlphaCompanionOrderRows o g a h y m k Q loss R T θ 
  have ZB:0<Z→Z≤max (-(zd+R)) (-(g₁+T))∧4*Z≤max (piBound-4*zd) (-(z+4*T)):=by
   simpa only [show -(z+4*T)= -z-4*T by ring] using data.second_companion
  rcases data.site with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩
- ·have b:=alpha_companion_exterior_nonzero o g a h y m k P Q loss R T θ ep pb pa g₁ z d₂ wp Z piBound zd
+ ·have b:=uBTW o g a h y m k P Q loss R T θ ep pb pa g₁ z d₂ wp Z piBound zd
    data.leading (by simpa only [neg_zero] using data.middle) data.factor data.wronskian data.plane
    data.plane_upper rfl data.determinant data.companion data.source data.second_source
    data.denominator data.second_factor data.second_wronskian rfl rfl data.polar data.leading_odd
    wp0 cross middle_odd (by simpa only [mul_zero,add_zero,sub_zero] using data.quartic) data.fourth ZB
   simpa only [mul_zero,add_zero] using b
- ·have b:=alpha_companion_high_nonzero o g a h y m k P Q loss R T θ ep pb pa g₁ z d₂ wp Z piBound zd
+ ·have b:=uBTY o g a h y m k P Q loss R T θ ep pb pa g₁ z d₂ wp Z piBound zd
    data.leading (by simpa only [neg_zero] using data.middle) data.factor data.wronskian data.plane
    data.plane_upper rfl data.determinant data.companion data.source data.second_source
    data.denominator data.second_factor data.second_wronskian rfl rfl data.polar data.leading_odd
@@ -35,7 +33,7 @@ theorem nonzero_cross (data:AlphaCompanionOrderRows o g a h y m k Q loss R T θ 
   simpa only [mul_zero,add_zero] using b
  ·have pi:piBound=max (a+3) (max (4*m+3) (2*m+a+2-h)):=by
    simpa only [mul_one,show 4*m+4-1=4*m+3 by ring] using data.quartic
-  exact alpha_companion_low_nonzero o g a h y m k P Q loss R T θ ep pb pa g₁ z d₂ wp Z piBound zd
+  exact uBTa o g a h y m k P Q loss R T θ ep pb pa g₁ z d₂ wp Z piBound zd
    data.leading data.middle data.factor data.wronskian data.plane data.plane_upper rfl
    data.determinant data.companion data.source data.second_source data.denominator data.second_factor
    data.second_wronskian rfl rfl data.polar data.leading_odd wp0 cross middle_odd pi data.fourth ZB
@@ -48,13 +46,13 @@ theorem zero_cross (data:AlphaCompanionOrderRows o g a h y m k Q loss R T θ g�
  have ZB:0<Z→Z≤max (-(zd+R)) (-(g₁+T))∧4*Z≤max (piBound-4*zd) (-(z+4*T)):=by
   simpa only [show -(z+4*T)= -z-4*T by ring] using data.second_companion
  rcases data.site with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩
- ·have b:=alpha_companion_exterior_zero o g a h y m k Q loss R T θ ep pa g₁ z d₂ Z piBound zd
+ ·have b:=uBTX o g a h y m k Q loss R T θ ep pa g₁ z d₂ Z piBound zd
    data.leading (by simpa only [neg_zero] using data.middle) data.factor data.wronskian data.plane
    rfl data.determinant data.companion data.second_source data.denominator data.second_factor
    data.second_wronskian rfl data.polar data.polar_lower data.leading_odd G_eq Y_eq
    (by simpa only [mul_zero,add_zero,sub_zero] using data.quartic) data.fourth ZB
   simpa only [mul_zero,add_zero] using b
- ·have b:=alpha_companion_high_zero o g a h y m k Q loss R T θ ep pa g₁ z d₂ Z piBound zd
+ ·have b:=uBTZ o g a h y m k Q loss R T θ ep pa g₁ z d₂ Z piBound zd
    data.leading (by simpa only [neg_zero] using data.middle) data.factor data.wronskian data.plane
    rfl data.determinant data.companion data.source data.second_source data.denominator data.second_factor
    data.second_wronskian rfl data.polar data.polar_lower data.leading_odd G_eq
@@ -63,19 +61,19 @@ theorem zero_cross (data:AlphaCompanionOrderRows o g a h y m k Q loss R T θ g�
  ·have pi:piBound=max (a+3) (max (4*m+3) (2*m+a+2-h)):=by
    simpa only [mul_one,show 4*m+4-1=4*m+3 by ring] using data.quartic
   obtain ⟨hy,hz⟩:=at_node rfl
-  exact alpha_companion_low_zero o g a h y m k Q loss R T θ ep pa g₁ z d₂ Z piBound zd
+  exact uBTb o g a h y m k Q loss R T θ ep pa g₁ z d₂ Z piBound zd
    data.leading data.middle data.factor data.wronskian data.plane rfl data.determinant data.companion
    data.denominator data.second_factor data.second_wronskian rfl data.polar data.polar_lower
    data.leading_odd hy hz G_eq pi data.fourth ZB
 end AlphaCompanionOrderRows
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
+end ProximityPrize.SubmissionBinaryLower.ubQ
 section
 set_option maxHeartbeats 2800000
 set_option maxRecDepth 6800
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.AlphaCompanionOrderRows
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.AlphaCompanionOrderRows
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e:ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-private theorem split6430 (p:Rows) (z:0<Z):
+private theorem uAmO (p:Rows) (z:0<Z):
   4*(Z-i)≤a-i+1-j ∨
   ((Z-i≤m)∧(Z ≤ -R∨Z-i≤m-G)) ∨
   4*(Z-i)≤2*m+a-h-2*i+1-j:=by
@@ -92,11 +90,11 @@ private theorem split6430 (p:Rows) (z:0<Z):
  ·have ht: -m-i≤T:=by omega
   right;left;omega
  ·right;right;omega
-private theorem polar6430 (p:Rows) (low:θ-m<(m+1)/2):
+private theorem uBBv (p:Rows) (low:θ-m<(m+1)/2):
   θ-m-i-a=2*R∧j+m+i-a-2*((max 0 (θ-(m+1)/2-a)+1)/2)≤4*G:=by
  have hr:=p.polar low
  exact ⟨hr,by linarith only[hr,p.wronskian,p.second_factor,p.second_wronskian,p.leading_odd]⟩
-theorem nonzero_cross_add6430 (p:Rows) (par:l%2=j):
+theorem uA99 (p:Rows) (par:l%2=j):
   l+2*Z+j≤3*k+10*i+a-a%2:=by
  have si:0≤i:=by have x:=p.site;clear * - x;omega
  have hm:=p.plane
@@ -117,13 +115,13 @@ theorem nonzero_cross_add6430 (p:Rows) (par:l%2=j):
    clear * - h δ ha;omega
   clear * - kr c4 strict;omega
  by_cases z:0<Z
- ·rcases split6430 p z with hA | ⟨wm,br⟩ | hC
+ ·rcases uAmO p z with hA | ⟨wm,br⟩ | hC
   ·apply last;clear * - hA si hj hm;omega
   ·by_cases hi:m+j≤θ
    ·omega
    have ml:0 < m:=by omega
    have pos:1≤θ:=by omega
-   obtain ⟨eq,g4⟩:=polar6430 p (by omega)
+   obtain ⟨eq,g4⟩:=uBBv p (by omega)
    rcases br with hR|hG
    ·clear * - cap kr ha wm δ hj eq hR pos si th hi;omega
    ·let pa:=(max 0 (θ-r-a)+1)/2
@@ -145,7 +143,7 @@ theorem nonzero_cross_add6430 (p:Rows) (par:l%2=j):
      omega
   ·apply last;clear * - hC si hj hh;omega
  ·apply last;clear * - z si hm ha;omega
-theorem zero_cross_add6430 (p:Rows) (b:ℤ) (bs:0≤ b∧b≤ i)
+theorem uD2F (p:Rows) (b:ℤ) (bs:0≤ b∧b≤ i)
   (g0:0≤ g) (gg:g=G) (yy:y=j)
   (at_node:e=1→y=(if 0< g then 1 else 0)∧j=(if 0< G then 1 else 0))
   (rel:l≤2*Z-o)
@@ -196,7 +194,7 @@ theorem zero_cross_add6430 (p:Rows) (b:ℤ) (bs:0≤ b∧b≤ i)
    have k1:=plus si1.2.1
    have pl:=p.polar_lower
    have few:4*w≤3*m:=by
-    have cut:=split6430 p z
+    have cut:=uAmO p z
     clear * - si1 hu hm pl neg hθ2 cut yy gg
     dsimp[w]
     rcases cut with ac|⟨_,hr|hg⟩|ac<;>omega
@@ -230,7 +228,7 @@ theorem zero_cross_add6430 (p:Rows) (b:ℤ) (bs:0≤ b∧b≤ i)
      ·have bound:=tiny i0 eq.2 opt.1 opt.2.1 (by dsimp[w] at opt;omega)
       dsimp[u] at eq;omega
     ·omega
-   rcases split6430 p z with ac|⟨wm,br⟩|ac
+   rcases uAmO p z with ac|⟨wm,br⟩|ac
    ·apply first;dsimp[w];omega
    ·have wm':w≤ m:=wm
     have mp:0< m:=by omega
@@ -256,7 +254,7 @@ theorem zero_cross_add6430 (p:Rows) (b:ℤ) (bs:0≤ b∧b≤ i)
       ·have hhg:=(at_node (by omega)).1
        by_cases gp:0< g<;>omega
       ·have save:=sb (by omega);omega
-     obtain ⟨eq,g4⟩:=polar6430 p (by omega)
+     obtain ⟨eq,g4⟩:=uBBv p (by omega)
      clear eq
      by_cases pa:θ-(m+1)/2≤a
      ·have d0:18*(u-m)+a+3*h+6*i≤D:=by dsimp[D];omega

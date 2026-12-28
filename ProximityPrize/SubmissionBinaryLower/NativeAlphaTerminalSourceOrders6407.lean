@@ -1,9 +1,9 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalPowerOrders6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalSlopeOrders6407
-set_option linter.all false
 set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
+set_option linter.all false
+namespace ProximityPrize.SubmissionBinaryLower.ubQ
+open Polynomial ubl ubY ucB ucP
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 section
 set_option maxHeartbeats 500000
@@ -17,7 +17,7 @@ local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 private theorem nz (x:K[X]) (h:x≠0):planeMap x≠0:=
  (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
-theorem NativeAlphaData.TerminalData.cross_order {D:KerD45Data} {s:KerD45Syzygy D}
+theorem NativeAlphaData.TerminalData.cross_order {D:ubN} {s:ubh D}
   {p q:K[X]} {R T:E} {A:NativeAlphaData s p q R T}
   {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q} {r:K[X]}
   (data:A.TerminalData B r) (x:L):
@@ -31,7 +31,7 @@ theorem NativeAlphaData.TerminalData.cross_order {D:KerD45Data} {s:KerD45Syzygy 
   simpa only [Function.comp_apply,map_mul,map_pow,ord_mul x fn (pow_ne_zero 2 wn),
    ord_pow x wn,Nat.cast_ofNat] using h
  unfold NativeAlphaData.terminalCross
- rw[map_mul,ord_mul x gn wn,extended_constant_order,zero_add]
+ rw[map_mul,ord_mul x gn wn,uiZ,zero_add]
  exact o
 end
 section
@@ -42,7 +42,7 @@ local notation "E" => FractionRing K[X]
 local notation "G" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
-theorem NativeAlphaData.TerminalData.source_orders {D:KerD45Data} {s:KerD45Syzygy D}
+theorem NativeAlphaData.TerminalData.source_orders {D:ubN} {s:ubh D}
   {p q:K[X]} {R T:E} {A:NativeAlphaData s p q R T}
   {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q} {r:K[X]}
   (data:A.TerminalData B r) (x:L):
@@ -59,10 +59,10 @@ theorem NativeAlphaData.TerminalData.source_orders {D:KerD45Data} {s:KerD45Syzyg
  have an:a≠0:=(Polynomial.map_ne_zero_iff (jK).injective).mpr data.secondG_ne
  have bn:b≠0:=(Polynomial.map_ne_zero_iff (jK).injective).mpr B.den_ne
  have Mn:M≠0:=(Polynomial.map_ne_zero_iff (jK).injective).mpr (fun z=> by
-  have h:=locator_degree
+  have h:=udu
   rw[z,natDegree_zero] at h
   omega)
- have cp:IsCoprime a b:=(A.second_G_reduced B).map (Polynomial.mapRingHom jK)
+ have cp:IsCoprime a b:=(A.u8l B).map (Polynomial.mapRingHom jK)
  have no_common (e:a.eval x=0):b.eval x≠0:=by
   intro en
   obtain ⟨u,v,h⟩:=cp
@@ -74,7 +74,7 @@ theorem NativeAlphaData.TerminalData.source_orders {D:KerD45Data} {s:KerD45Syzyg
   simpa only [M,a,b,source,γ,NativeAlphaData.secondG,Polynomial.map_mul,Polynomial.map_pow,Polynomial.map_add,Polynomial.map_C,
    eval_mul,eval_pow,eval_add,eval_C] using e
  dsimp only
- simp only[extended_polynomial_order]
+ simp only[ucj]
  change ((a.rootMultiplicity x:ℤ)=0∨(b.rootMultiplicity x:ℤ)=0) ∧
   (0<(b.rootMultiplicity x:ℤ)→(source.rootMultiplicity x:ℤ)=0) ∧
   ((M.rootMultiplicity x:ℤ)=0→0<(a.rootMultiplicity x:ℤ)→(source.rootMultiplicity x:ℤ)=0)

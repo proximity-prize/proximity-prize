@@ -1,15 +1,15 @@
-import ProximityPrize.SubmissionBinaryLower.AlphaFrame68
+import ProximityPrize.SubmissionBinaryLower.AlphaScalar684
 import Mathlib.Tactic.IntervalCases
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
 section
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 6800
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ:ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-theorem row46FA (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
+theorem uDIW (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   (bs:0≤b∧b ≤ i) (at_node:e=1 → y=(if 0<g then 1 else 0))
   (rel:l≤2*Z-o) (par:l%2=y) (z0:0≤Z)
   (boost:b=1 → a=0 → m+1≤k+2*i)
@@ -56,15 +56,15 @@ theorem row46FA (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   clear * - this ft hz hy; omega
  clear * - hi hy ha hh hm kd hl hz ho hf hθ hq po bo ft pc hp angle pole fac fee dd kk az h4
  grind (liaSteps:=48000) (splits:=65) -ring
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+end ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 end
 section
 set_option maxHeartbeats 750000
 set_option maxRecDepth 6800
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ:ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-theorem row46FC (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
+theorem uBFF (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   (bs:0≤b∧b ≤ i) (at_node:e=1 → y=(if 0<g then 1 else 0))
   (rel:l≤2*Z-o) (par:l%2=y) (z0:0≤Z)
   (boost:b=1 → a=0 → m+1≤k+2*i)
@@ -77,7 +77,7 @@ theorem row46FC (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   (angle:(k+4*H-2*a-4*R)%8=0) (tilt:(o+2*g-l-2*a-4*R)%8=0)
   (pole:0< Z → l=2*Z-o) :
   0≤9*k-12*Z+2*a+4*d+30*i-2*(a%2)+2*H:=by
- have first:=row46FA p g0 gg yy bs at_node rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go angle tilt pole
+ have first:=uDIW p g0 gg yy bs at_node rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go angle tilt pole
  by_contra! bad
  have special:a%2=1∧i=0∧H=0∧9*k-12*Z+2*a+4*d+28*i=0:=by
   have:=p.site
@@ -157,5 +157,5 @@ theorem row46FC (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
    omega
   ·clear * - case2 near fe kk apos nz hi
    omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+end ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 end

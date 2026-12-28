@@ -4,17 +4,17 @@ import Mathlib.LinearAlgebra.Prod
 import Mathlib.RingTheory.Polynomial.Basic
 import ProximityPrize.SubmissionBinaryLower.P64Charging
 import ArkLib.Data.Polynomial.ResultantDegree
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section UnitP64C6Res
-namespace ProximityPrize.SubmissionBinaryLower.B6402ExceptionalFibres
+namespace ProximityPrize.SubmissionBinaryLower.ukL
 open Polynomial
 variable {S:Type*} [CommRing S]
 def remainderConditions (F:S[X]) (d L:S):ℕ→S[X]→Prop
  | 0,_=> True
  | n+1,G=> ∃ q:S,G.coeff 0=L*q ∧
    remainderConditions F d L n ((C d*G-F*C q).divX)
-theorem cleared_identity (F:S[X]) (d L:S) (hF:F.coeff 0=d*L)
+theorem uBdq (F:S[X]) (d L:S) (hF:F.coeff 0=d*L)
   (n:ℕ) (G:S[X]) (h:remainderConditions F d L n G):
   ∃ U V:S[X],C d^n*G=F*U+X^n*V:=by
  induction n generalizing G with
@@ -36,15 +36,15 @@ theorem miss_dvd {T:Type*} [CommRing T] (ev:S[X] →+* T) (π:T)
   (rows:remainderConditions F d L n G)
   (hf:ev F=0) (ht:ev X=π^2) (hu:IsCoprime π (ev (C d))):
   π^(2*n)∣ev G:=by
- obtain ⟨U,V,h⟩:=cleared_identity F d L hF n G rows
+ obtain ⟨U,V,h⟩:=uBdq F d L hF n G rows
  have hv:=congrArg ev h
  simp only[map_mul,map_pow,map_add,hf,zero_mul,zero_add,ht,←pow_mul] at hv
  have hcop:IsCoprime (π^(2*n)) (ev (C d)^n):=hu.pow
  exact hcop.dvd_of_dvd_mul_left ⟨_,hv⟩
-end ProximityPrize.SubmissionBinaryLower.B6402ExceptionalFibres
+end ProximityPrize.SubmissionBinaryLower.ukL
 section
 namespace ProximityPrize.SubmissionBinaryLower
-namespace P64Found
+namespace ufW
 open Polynomial Module
 section Coeff
 variable {F:Type*} [CommSemiring F]
@@ -52,7 +52,7 @@ noncomputable def c3 (f:Polynomial (Polynomial (Polynomial F))) (a b l:ℕ):F :=
  ((f.coeff b).coeff a).coeff l
 noncomputable def mono3 (a b l:ℕ):Polynomial (Polynomial (Polynomial F)) :=
  monomial b (monomial a (monomial l 1))
-lemma c3_mono3 (a b l a' b' l':ℕ) :
+lemma uBWZ (a b l a' b' l':ℕ) :
   c3 (mono3 (F:=F) a b l) a' b' l'=if a=a'∧b=b'∧l=l' then 1 else 0:=by
  unfold c3 mono3
  rw[coeff_monomial,Finsupp.single_apply]
@@ -67,9 +67,9 @@ lemma c3_mono3 (a b l a' b' l':ℕ) :
  ·simp[hb]
 lemma c3_add (f g:Polynomial (Polynomial (Polynomial F))) (a b l:ℕ) :
   c3 (f+g) a b l=c3 f a b l+c3 g a b l:=by simp[c3]
-lemma c3_zero (a b l:ℕ):c3 (0:Polynomial (Polynomial (Polynomial F))) a b l=0:=by
+lemma uAaB (a b l:ℕ):c3 (0:Polynomial (Polynomial (Polynomial F))) a b l=0:=by
  simp[c3]
-lemma c3_smul (c:F) (f:Polynomial (Polynomial (Polynomial F))) (a b l:ℕ) :
+lemma u92 (c:F) (f:Polynomial (Polynomial (Polynomial F))) (a b l:ℕ) :
   c3 (c • f) a b l=c*c3 f a b l:=by simp[c3,Polynomial.coeff_smul]
 lemma c3_sum {ι:Type*} (s:Finset ι) (f:ι → Polynomial (Polynomial (Polynomial F)))
   (a b l:ℕ):c3 (∑ i∈s,f i) a b l = ∑ i∈s,c3 (f i) a b l:=by
@@ -115,8 +115,8 @@ variable {F:Type*} [Field F]
 def supp (T:Finset (ℕ × ℕ × ℕ)):Submodule F (Polynomial (Polynomial (Polynomial F))) where
  carrier:={f | ∀ a b l,(a,b,l) ∉ T → c3 f a b l=0}
  add_mem' hf hg a b l h:=by rw[c3_add,hf a b l h,hg a b l h,add_zero]
- zero_mem' a b l _:=c3_zero a b l
- smul_mem' c f hf a b l h:=by rw[c3_smul,hf a b l h,mul_zero]
+ zero_mem' a b l _:=uAaB a b l
+ smul_mem' c f hf a b l h:=by rw[u92,hf a b l h,mul_zero]
 @[instance_reducible] noncomputable instance (T:Finset (ℕ × ℕ × ℕ)) :
   AddCommGroup (supp (F:=F) T) :=
  @Submodule.addCommGroup F (Polynomial (Polynomial (Polynomial F))) _ _ _ (supp T)
@@ -129,11 +129,11 @@ noncomputable def extr3 (T:Finset (ℕ × ℕ × ℕ)) :
   Polynomial (Polynomial (Polynomial F)) →ₗ[F] (T → F) where
  toFun f q:=c3 f q.1.1 q.1.2.1 q.1.2.2
  map_add' f g:=by ext q; simp[c3_add]
- map_smul' c f:=by ext q; simp[c3_smul]
-lemma c3_comb3 (T:Finset (ℕ × ℕ × ℕ)) (c:T → F) (a b l:ℕ) :
+ map_smul' c f:=by ext q; simp[u92]
+lemma uADx (T:Finset (ℕ × ℕ × ℕ)) (c:T → F) (a b l:ℕ) :
   c3 (comb3 T c) a b l=if h:(a,b,l)∈T then c ⟨(a,b,l),h⟩ else 0:=by
  rw[comb3,Fintype.linearCombination_apply,c3_sum]
- simp only[c3_smul,c3_mono3]
+ simp only[u92,uBWZ]
  split_ifs with h
  ·rw[Fintype.sum_eq_single ⟨(a,b,l),h⟩]
   ·simp
@@ -150,41 +150,41 @@ lemma c3_comb3 (T:Finset (ℕ × ℕ × ℕ)) (c:T → F) (a b l:ℕ) :
    have:q.1=(a,b,l):=by ext<;>simp[h1,h2,h3]
    exact this ▸ q.2
   simp[this]
-lemma comb3_mem_supp (T:Finset (ℕ × ℕ × ℕ)) (c:T → F):comb3 T c∈supp T:=by
+lemma u6f (T:Finset (ℕ × ℕ × ℕ)) (c:T → F):comb3 T c∈supp T:=by
  intro a b l h
- rw[c3_comb3,dif_neg h]
-lemma comb3_extr3 {T:Finset (ℕ × ℕ × ℕ)} {f:Polynomial (Polynomial (Polynomial F))}
+ rw[uADx,dif_neg h]
+lemma uAr8 {T:Finset (ℕ × ℕ × ℕ)} {f:Polynomial (Polynomial (Polynomial F))}
   (hf:f∈supp T):comb3 T (extr3 T f)=f:=by
  refine ext_c3 fun a b l => ?_
- rw[c3_comb3]
+ rw[uADx]
  split_ifs with h
  ·rfl
  ·exact (hf a b l h).symm
-lemma extr3_comb3 (T:Finset (ℕ × ℕ × ℕ)) (c:T → F):extr3 T (comb3 T c)=c:=by
+lemma uAeJ (T:Finset (ℕ × ℕ × ℕ)) (c:T → F):extr3 T (comb3 T c)=c:=by
  ext q
  change c3 (comb3 T c) q.1.1 q.1.2.1 q.1.2.2=c q
- rw[c3_comb3,dif_pos q.2]
-lemma comb3_injective (T:Finset (ℕ × ℕ × ℕ)):Function.Injective (comb3 (F:=F) T) :=
- Function.LeftInverse.injective (extr3_comb3 T)
-lemma range_comb3 (T:Finset (ℕ × ℕ × ℕ)):LinearMap.range (comb3 (F:=F) T)=supp T:=by
+ rw[uADx,dif_pos q.2]
+lemma uAbB (T:Finset (ℕ × ℕ × ℕ)):Function.Injective (comb3 (F:=F) T) :=
+ Function.LeftInverse.injective (uAeJ T)
+lemma uBCv (T:Finset (ℕ × ℕ × ℕ)):LinearMap.range (comb3 (F:=F) T)=supp T:=by
  ext f
  constructor
  ·rintro ⟨c,rfl⟩
-  exact comb3_mem_supp T c
+  exact u6f T c
  ·intro hf
-  exact ⟨_,comb3_extr3 hf⟩
-theorem finrank_supp (T:Finset (ℕ × ℕ × ℕ)):finrank F (supp (F:=F) T)=T.card:=by
- rw[← range_comb3,LinearMap.finrank_range_of_inj (comb3_injective T),
+  exact ⟨_,uAr8 hf⟩
+theorem uAeY (T:Finset (ℕ × ℕ × ℕ)):finrank F (supp (F:=F) T)=T.card:=by
+ rw[← uBCv,LinearMap.finrank_range_of_inj (uAbB T),
   Module.finrank_fintype_fun_eq_card,Fintype.card_coe]
 instance (T:Finset (ℕ × ℕ × ℕ)):Module.Finite F (supp (F:=F) T):=by
- rw[← range_comb3]
+ rw[← uBCv]
  infer_instance
 end Supp
-end P64Found
+end ufW
 end ProximityPrize.SubmissionBinaryLower
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6402ExceptionalSystem
-open Polynomial P64Found B6402ExceptionalFibres
+namespace ProximityPrize.SubmissionBinaryLower.udC
+open Polynomial ufW ukL
 open scoped BigOperators
 set_option maxHeartbeats 1500000
 variable {K:Type*} [Field K]
@@ -226,17 +226,17 @@ noncomputable def equations (F:(Fibre K)[X]) (a L:Fibre K)
   (g : U →ₗ[K] (Fibre K)[X]) (Q : ℕ → U →ₗ[K] Fibre K)
   (b : ℕ) (rows : ℕ → Finset (ℕ×ℕ×ℕ)) : U →ₗ[K] ((i : Fin b) → rows i.val → K) :=
  LinearMap.pi fun i => (extr3 (rows i.val)).comp (errorTerm F a L g Q i.val)
-theorem kernel_error (F:(Fibre K)[X]) (a L:Fibre K)
+theorem uAhk (F:(Fibre K)[X]) (a L:Fibre K)
   (g : U →ₗ[K] (Fibre K)[X]) (Q : ℕ → U →ₗ[K] Fibre K)
   (b:ℕ) (rows:ℕ → Finset (ℕ×ℕ×ℕ)) (u:U)
   (cover:∀ i< b,errorTerm F a L g Q i u∈supp (rows i))
   (zero:equations F a L g Q b rows u=0) (i:ℕ) (hi:i< b) :
   ((layer F a g Q i) u).coeff 0=L*(Q i u):=by
  have h:extr3 (rows i) (errorTerm F a L g Q i u)=0:=congrFun zero ⟨i,hi⟩
- have e:=comb3_extr3 (cover i hi)
+ have e:=uAr8 (cover i hi)
  rw[h,map_zero] at e
  exact sub_eq_zero.mp e.symm
-theorem kernel_remainder (F:(Fibre K)[X]) (a L:Fibre K)
+theorem uAhl (F:(Fibre K)[X]) (a L:Fibre K)
   (g : U →ₗ[K] (Fibre K)[X]) (Q : ℕ → U →ₗ[K] Fibre K)
   (b:ℕ) (rows:ℕ → Finset (ℕ×ℕ×ℕ)) (u:U)
   (cover:∀ i< b,errorTerm F a L g Q i u∈supp (rows i))
@@ -246,10 +246,10 @@ theorem kernel_remainder (F:(Fibre K)[X]) (a L:Fibre K)
   induction n generalizing i with
   | zero => trivial
   | succ n ih =>
-   refine ⟨Q i u,kernel_error F a L g Q b rows u cover zero i (by omega),?_⟩
+   refine ⟨Q i u,uAhk F a L g Q b rows u cover zero i (by omega),?_⟩
    exact ih (i+1) (by omega)
  exact go b 0 (by omega)
-theorem zero_quotients (F:(Fibre K)[X]) (a L:Fibre K) (hn:L≠0)
+theorem uBQc (F:(Fibre K)[X]) (a L:Fibre K) (hn:L≠0)
   (g : U →ₗ[K] (Fibre K)[X]) (Q : ℕ → U →ₗ[K] Fibre K)
   (b:ℕ) (rows:ℕ → Finset (ℕ×ℕ×ℕ)) (u:U)
   (cover:∀ i< b,errorTerm F a L g Q i u∈supp (rows i))
@@ -260,20 +260,20 @@ theorem zero_quotients (F:(Fibre K)[X]) (a L:Fibre K) (hn:L≠0)
   | zero => exact hg
   | succ i ih =>
    have hprev:=ih (by omega)
-   have hq:=kernel_error F a L g Q b rows u cover zero i (by omega)
+   have hq:=uAhk F a L g Q b rows u cover zero i (by omega)
    rw[hprev,coeff_zero] at hq
    have hq':=(mul_eq_zero.mp hq.symm).resolve_left hn
    change (C a*(layer F a g Q i u)-F*C (Q i u)).divX=0
    simp[hprev,hq']
  intro i hi
- have hq:=kernel_error F a L g Q b rows u cover zero i hi
+ have hq:=uAhk F a L g Q b rows u cover zero i hi
  rw[go i hi.le,coeff_zero] at hq
  exact (mul_eq_zero.mp hq.symm).resolve_left hn
-end ProximityPrize.SubmissionBinaryLower.B6402ExceptionalSystem
+end ProximityPrize.SubmissionBinaryLower.udC
 end
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6402ExceptionalSupport
-open Polynomial P64Found B6402ExceptionalSystem
+namespace ProximityPrize.SubmissionBinaryLower.ueF
+open Polynomial ufW udC
 set_option maxHeartbeats 1200000
 variable {K:Type*} [Field K]
 noncomputable local instance:CommRing (Polynomial K):=AddMonoidAlgebra.commRing
@@ -342,17 +342,17 @@ theorem covered (F:(Fibre K)[X]) (a L:Fibre K)
  change Bounds (((layer F a g Q i u).coeff 0)-L*(Q i u)) _ _ _
  apply (one.mono (by omega) le_rfl le_rfl).sub
  exact two.mono (by omega) (by omega) (by omega)
-end ProximityPrize.SubmissionBinaryLower.B6402ExceptionalSupport
+end ProximityPrize.SubmissionBinaryLower.ueF
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower
-namespace P64Found
+namespace ufW
 open Polynomial
 section Order
 variable {K:Type*} [CommSemiring K]
 def OrdAtLeast (k:ℕ) (f:Polynomial (Polynomial K)):Prop:=
  ∀ a b,a+b<k→(f.coeff b).coeff a=0
-theorem ordAtLeast_mul {k l:ℕ} {f g:Polynomial (Polynomial K)} (hf:OrdAtLeast k f)
+theorem uCcq {k l:ℕ} {f g:Polynomial (Polynomial K)} (hf:OrdAtLeast k f)
   (hg:OrdAtLeast l g):OrdAtLeast (k+l) (f*g):=by
  intro a b hab
  rw[coeff_mul,finsetSum_coeff]
@@ -370,13 +370,13 @@ end Inverse
 section Split
 variable {K:Type*} [CommRing K]
 end Split
-end P64Found
+end ufW
 end ProximityPrize.SubmissionBinaryLower
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C7
-open Polynomial P64Found
+open Polynomial ufW
 variable {K:Type*} [CommRing K]
 end P64C7
 end ProximityPrize.SubmissionBinaryLower
@@ -384,7 +384,7 @@ end
 section
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C7
-open Polynomial P64Found Module
+open Polynomial ufW Module
 variable {K:Type*} [Field K]
 section Quot
 variable (s μ:ℕ) (S:Polynomial (Polynomial K))
@@ -393,8 +393,8 @@ end P64C7
 end ProximityPrize.SubmissionBinaryLower
 end
 namespace ProximityPrize.SubmissionBinaryLower
-namespace P64C7Truncation
-open Polynomial P64Found
+namespace u9n
+open Polynomial ufW
 variable {F:Type*} [Field F]
 noncomputable local instance:CommRing (Polynomial F):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial F)):=AddMonoidAlgebra.commRing
@@ -406,10 +406,10 @@ noncomputable def cut (T:Finset (ℕ × ℕ × ℕ)):Tri →ₗ[F] Tri:=
 lemma c3_cut (T:Finset (ℕ × ℕ × ℕ)) (R:Tri) (a b l:ℕ):
   c3 (cut T R) a b l=if (a,b,l)∈T then c3 R a b l else 0:=by
  classical
- rw[cut,LinearMap.comp_apply,c3_comb3]
+ rw[cut,LinearMap.comp_apply,uADx]
  split_ifs<;>rfl
 lemma cut_mem (T:Finset (ℕ × ℕ × ℕ)) (R:Tri):cut T R∈supp T:=
- comb3_mem_supp T (extr3 T R)
+ u6f T (extr3 T R)
 lemma U_pow_dvd_iff (s:ℕ) (R:Tri):
   U^s∣R↔∀ a b,a<s→(R.coeff b).coeff a=0:=by
  rw[U,← Polynomial.C_pow,Polynomial.C_dvd_iff_dvd_coeff]
@@ -418,7 +418,7 @@ lemma U_pow_dvd_iff (s:ℕ) (R:Tri):
   exact Polynomial.X_pow_dvd_iff.mp (h b) a ha
  ·intro h b
   exact Polynomial.X_pow_dvd_iff.mpr (fun a ha=> h a b ha)
-lemma eq_zero_of_U_pow_dvd (s:ℕ) (T:Finset (ℕ × ℕ × ℕ)) (R:Tri)
+lemma uCAc (s:ℕ) (T:Finset (ℕ × ℕ × ℕ)) (R:Tri)
   (hT: ∀ p∈T,p.1<s) (hR:R∈supp T) (hd:U^s∣R):R=0:=by
  ext b a l
  by_cases ha:a<s
@@ -457,9 +457,9 @@ noncomputable def multipleMap (S:Tri) (BT MT:Finset (ℕ × ℕ × ℕ)):
  LinearMap.codRestrict (supp BT)
   ((cut BT).comp ((LinearMap.mulLeft F S).comp (supp MT).subtype))
   (fun G=> cut_mem BT (S*G.1))
-lemma multipleMap_val (S:Tri) (BT MT:Finset (ℕ × ℕ × ℕ)) (G:supp (F:=F) MT):
+lemma uCY4 (S:Tri) (BT MT:Finset (ℕ × ℕ × ℕ)) (G:supp (F:=F) MT):
   (multipleMap S BT MT G).1=cut BT (S*G.1):=rfl
-theorem multipleMap_injective (S:Tri) (s:ℕ) (BT MT:Finset (ℕ × ℕ × ℕ))
+theorem uCY2 (S:Tri) (s:ℕ) (BT MT:Finset (ℕ × ℕ × ℕ))
   (hS:S.map (Polynomial.constantCoeff (R:=Polynomial F))≠0)
   (hMT: ∀ p∈MT,p.1<s)
   (hcover: ∀ G∈supp (F:=F) MT,∀ a b l,
@@ -472,29 +472,29 @@ theorem multipleMap_injective (S:Tri) (s:ℕ) (BT MT:Finset (ℕ × ℕ × ℕ))
  have hd:=U_pow_dvd_sub_cut s BT (S*G.1) (hcover G.1 G.2)
  rw[hc,sub_zero] at hd
  have hdiv:U^s∣G.1:=prime_U.pow_dvd_of_dvd_mul_left s (not_U_dvd S hS) hd
- exact eq_zero_of_U_pow_dvd s MT G.1 hMT G.2 hdiv
+ exact uCAc s MT G.1 hMT G.2 hdiv
 noncomputable def residualIdeal (s:ℕ) (S:Tri):Ideal Tri:=
  Ideal.span {U^s,S}
-lemma residual_U_mem (s:ℕ) (S:Tri):U^s∈residualIdeal s S:=
+lemma uBEn (s:ℕ) (S:Tri):U^s∈residualIdeal s S:=
  Ideal.subset_span (by simp)
-lemma residual_S_mem (s:ℕ) (S:Tri):S∈residualIdeal s S:=
+lemma uDHc (s:ℕ) (S:Tri):S∈residualIdeal s S:=
  Ideal.subset_span (by simp)
-theorem multipleMap_mem (S:Tri) (s:ℕ) (BT MT:Finset (ℕ × ℕ × ℕ))
+theorem uCY3 (S:Tri) (s:ℕ) (BT MT:Finset (ℕ × ℕ × ℕ))
   (hcover: ∀ G∈supp (F:=F) MT,∀ a b l,
    a<s→c3 (S*G) a b l≠0→(a,b,l)∈BT) (G:supp (F:=F) MT):
   (multipleMap S BT MT G).1∈residualIdeal s S:=by
- have hs:S*G.1∈residualIdeal s S:=Ideal.mul_mem_right _ _ (residual_S_mem s S)
+ have hs:S*G.1∈residualIdeal s S:=Ideal.mul_mem_right _ _ (uDHc s S)
  obtain ⟨Q,hQ⟩:=U_pow_dvd_sub_cut s BT (S*G.1) (hcover G.1 G.2)
  have hd:S*G.1-cut BT (S*G.1)∈residualIdeal s S:=by
   rw[hQ]
-  exact Ideal.mul_mem_right _ _ (residual_U_mem s S)
+  exact Ideal.mul_mem_right _ _ (uBEn s S)
  have h:=sub_mem hs hd
- simpa only [multipleMap_val,sub_sub_cancel] using h
-end P64C7Truncation
+ simpa only [uCY4,sub_sub_cancel] using h
+end u9n
 end ProximityPrize.SubmissionBinaryLower
 section
 namespace ProximityPrize.SubmissionBinaryLower
-namespace P64C6Flow
+namespace uwZ
 open PowerSeries
 structure Grading (B:Type*) [CommRing B] where
  mem:ℤ→B→Prop
@@ -623,7 +623,7 @@ theorem prof_Ev {G:Grading B} {αx αy β γ:ℤ} {x y:B⟦X⟧} (hx:Prof G αx 
  rw[Ev_eq_sum x y g (g.natDegree+1) (Nat.lt_succ_self _)]
  refine Prof.sum _ _ fun a _=> Prof.sum _ _ fun b _=> ?_
  exact (((Prof.C_mem (hg a b)).mul (hy.pow b)).mul (hx.pow a)).congr (by ring)
-lemma constantCoeff_Ev (x y:B⟦X⟧) (g:Polynomial (Polynomial B)) (hx:constantCoeff x=0)
+lemma uAcg (x y:B⟦X⟧) (g:Polynomial (Polynomial B)) (hx:constantCoeff x=0)
   (hy:constantCoeff y=0):constantCoeff (Ev x y g)=(g.coeff 0).coeff 0:=by
  rw[Ev_eq_sum x y g (g.natDegree+1) (Nat.lt_succ_self _),map_sum]
  rw[Finset.sum_eq_single 0]
@@ -637,7 +637,7 @@ lemma constantCoeff_Ev (x y:B⟦X⟧) (g:Polynomial (Polynomial B)) (hx:constant
   refine Finset.sum_eq_zero fun b _=> ?_
   simp[map_mul,map_pow,hx,zero_pow ha]
  ·intro h;simp at h
-lemma constantCoeff_eval₂_C (q:Polynomial B) (y:B⟦X⟧) (hy:constantCoeff y=0):
+lemma uBhG (q:Polynomial B) (y:B⟦X⟧) (hy:constantCoeff y=0):
   constantCoeff (q.eval₂ C y)=q.coeff 0:=by
  rw[Polynomial.eval₂_eq_sum_range,map_sum,Finset.sum_eq_single 0]
  ·simp
@@ -662,10 +662,10 @@ lemma coeff_red (f:Polynomial (Polynomial B)) (s:B) (a b:ℕ):
   simp[redCoeff,this]
  ·have:f.coeff a=0:=Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)
   simp[redCoeff,this]
-lemma red_coeff_zero_zero (f:Polynomial (Polynomial B)) (s:B):
+lemma uAHc (f:Polynomial (Polynomial B)) (s:B):
   ((red f s).coeff 0).coeff 0=0:=by
  simp[coeff_red,redCoeff]
-lemma red_coeff_one_zero (f:Polynomial (Polynomial B)) (s:B):
+lemma uAk6 (f:Polynomial (Polynomial B)) (s:B):
   ((red f s).coeff 1).coeff 0=0:=by
  simp[coeff_red,redCoeff]
 theorem red_spec (f:Polynomial (Polynomial B)) (s:B) (h00:(f.coeff 0).coeff 0=0)
@@ -722,7 +722,7 @@ theorem contract (g:Polynomial (Polynomial B)) (hg:((g.coeff 1).coeff 0)=0) (y:B
   rw[h1,hx',← Polynomial.coeff_zero_eq_eval_zero,Polynomial.coeff_map,
    Polynomial.coeff_derivative]
   simp only[hGp,Polynomial.coeff_map,Polynomial.coe_eval₂RingHom]
-  rw[map_mul,constantCoeff_eval₂_C _ _ hy,hg,zero_mul]
+  rw[map_mul,uBhG _ _ hy,hg,zero_mul]
  obtain ⟨d,hd⟩:=hd
  obtain ⟨e,he⟩:=hxx
  refine ⟨d*e+c*e^2*X^(k-1), ?_⟩
@@ -739,28 +739,28 @@ noncomputable def iter (g:Polynomial (Polynomial B)):ℕ→B⟦X⟧
 variable (g:Polynomial (Polynomial B)) (h00:(g.coeff 0).coeff 0=0)
  (h10:(g.coeff 1).coeff 0=0)
 include h00
-lemma constantCoeff_iter (m:ℕ):constantCoeff (iter g m)=0:=by
+lemma uAET (m:ℕ):constantCoeff (iter g m)=0:=by
  cases m with
  | zero=> simp[iter]
  | succ m=>
-   rw[iter,map_neg,constantCoeff_Ev (iter g m) X g (constantCoeff_iter m) (by simp),h00,neg_zero]
+   rw[iter,map_neg,uAcg (iter g m) X g (uAET m) (by simp),h00,neg_zero]
 include h10
-lemma iter_succ_sub (m:ℕ):(X:B⟦X⟧)^(m+1)∣iter g (m+1)-iter g m:=by
+lemma uCPf (m:ℕ):(X:B⟦X⟧)^(m+1)∣iter g (m+1)-iter g m:=by
  induction m with
  | zero=>
    rw[zero_add,pow_one,X_dvd_iff,iter,iter,sub_zero,map_neg,
-    constantCoeff_Ev (iter g 0) X g (by simp[iter]) (by simp),h00,neg_zero]
+    uAcg (iter g 0) X g (by simp[iter]) (by simp),h00,neg_zero]
  | succ m ih=>
-   have:=contract g h10 X (by simp) (by omega) (constantCoeff_iter g h00 m) ih
+   have:=contract g h10 X (by simp) (by omega) (uAET g h00 m) ih
    rw[show iter g (m+1+1)-iter g (m+1) =
     -(Ev (iter g (m+1)) X g-Ev (iter g m) X g) by simp only[iter];ring]
    exact (dvd_neg).mpr this
-lemma iter_residual (m:ℕ):(X:B⟦X⟧)^(m+1)∣iter g m+Ev (iter g m) X g:=by
- have:=iter_succ_sub g h00 h10 m
+lemma uA0M (m:ℕ):(X:B⟦X⟧)^(m+1)∣iter g m+Ev (iter g m) X g:=by
+ have:=uCPf g h00 h10 m
  rw[show iter g m+Ev (iter g m) X g = -(iter g (m+1)-iter g m) by simp only[iter];ring]
  exact (dvd_neg).mpr this
 omit h00 in
-theorem eq_mod_of_residual (m:ℕ) {x x':B⟦X⟧} (hx:constantCoeff x=0)
+theorem uCAb (m:ℕ) {x x':B⟦X⟧} (hx:constantCoeff x=0)
   (hx':constantCoeff x'=0) (hr:(X:B⟦X⟧)^(m+1)∣x+Ev x X g)
   (hr':(X:B⟦X⟧)^(m+1)∣x'+Ev x' X g):(X:B⟦X⟧)^(m+1)∣x-x':=by
  have key: ∀ k,1≤k→k≤m+1→(X:B⟦X⟧)^k∣x-x':=by
@@ -788,35 +788,35 @@ theorem prof_iter {G:Grading B} {α β:ℤ}
  | succ m ih=>
    refine (prof_Ev ih Prof.X_mem g fun a b=> ?_).neg
    exact G.congr_mem (by ring) (hg a b)
-end P64C6Flow
+end uwZ
 end ProximityPrize.SubmissionBinaryLower
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower
-namespace P64C6Theta
-open PowerSeries P64C6Flow
+namespace uADU
+open PowerSeries uwZ
 variable {B:Type*} [CommRing B]
 noncomputable def flow (f:Polynomial (Polynomial B)) (s:B) (m:ℕ):B⟦X⟧ :=
  C s*iter (red f s) m
 noncomputable def parameter (s:B):B⟦X⟧ :=C (s^2)*X
 noncomputable def jet (f:Polynomial (Polynomial B)) (s:B) (m:ℕ):
   Polynomial (Polynomial B) →+* B⟦X⟧ :=Ev (flow f s m) (parameter s)
-lemma constantCoeff_flow (f:Polynomial (Polynomial B)) (s:B) (m:ℕ):
+lemma uBhH (f:Polynomial (Polynomial B)) (s:B) (m:ℕ):
   constantCoeff (flow f s m)=0:=by
- simp[flow,constantCoeff_iter _ (red_coeff_zero_zero f s)]
-lemma constantCoeff_parameter (s:B):constantCoeff (parameter s)=0:=by
+ simp[flow,uAET _ (uAHc f s)]
+lemma uBhJ (s:B):constantCoeff (parameter s)=0:=by
  simp[parameter]
-lemma constantCoeff_jet (f H:Polynomial (Polynomial B)) (s:B) (m:ℕ):
+lemma uBhI (f H:Polynomial (Polynomial B)) (s:B) (m:ℕ):
   constantCoeff (jet f s m H)=(H.coeff 0).coeff 0:=
- constantCoeff_Ev _ _ H (constantCoeff_flow f s m) (constantCoeff_parameter s)
+ uAcg _ _ H (uBhH f s m) (uBhJ s)
 theorem X_pow_dvd_jet_self (f:Polynomial (Polynomial B)) (s:B) (m:ℕ)
   (h00:(f.coeff 0).coeff 0=0) (h10:(f.coeff 1).coeff 0=s):
   (X:B⟦X⟧)^(m+1)∣jet f s m f:=by
  change X^(m+1)∣Ev (C s*iter (red f s) m) (C (s^2)*X) f
  rw[red_spec f s h00 h10]
  exact dvd_mul_of_dvd_right
-  (iter_residual _ (red_coeff_zero_zero f s) (red_coeff_one_zero f s) m) _
-lemma red_profile {G:Grading B} {u v:ℤ} {f:Polynomial (Polynomial B)} {s:B}
+  (uA0M _ (uAHc f s) (uAk6 f s) m) _
+lemma uDGq {G:Grading B} {u v:ℤ} {f:Polynomial (Polynomial B)} {s:B}
   (hs:G.mem v s)
   (hf: ∀ a b:ℕ,G.mem (u+v-a*u) ((f.coeff a).coeff b)) (a b:ℕ):
   G.mem ((u-v)-a*(u-v)+b*(2*v)) (((red f s).coeff a).coeff b):=by
@@ -831,8 +831,8 @@ lemma prof_flow {G:Grading B} {u v:ℤ} {f:Polynomial (Polynomial B)} {s:B}
   (hs:G.mem v s)
   (hf: ∀ a b:ℕ,G.mem (u+v-a*u) ((f.coeff a).coeff b)) (m:ℕ):
   Prof G u (2*v) (flow f s m):=by
- exact ((Prof.C_mem hs).mul (prof_iter (red f s) (red_profile hs hf) m)).congr (by ring)
-lemma prof_parameter {G:Grading B} {v:ℤ} {s:B} (hs:G.mem v s):
+ exact ((Prof.C_mem hs).mul (prof_iter (red f s) (uDGq hs hf) m)).congr (by ring)
+lemma uDAL {G:Grading B} {v:ℤ} {s:B} (hs:G.mem v s):
   Prof G 0 (2*v) (parameter s):=by
  exact ((Prof.C_mem (G.pow_mem hs 2)).mul Prof.X_mem).congr (by ring)
 theorem prof_jet {G:Grading B} {u v W:ℤ} {f H:Polynomial (Polynomial B)} {s:B}
@@ -840,14 +840,14 @@ theorem prof_jet {G:Grading B} {u v W:ℤ} {f H:Polynomial (Polynomial B)} {s:B}
   (hf: ∀ a b:ℕ,G.mem (u+v-a*u) ((f.coeff a).coeff b))
   (hH: ∀ a b:ℕ,G.mem (W-a*u) ((H.coeff a).coeff b)) (m:ℕ):
   Prof G W (2*v) (jet f s m H):=by
- refine prof_Ev (prof_flow hs hf m) (prof_parameter hs) H fun a b=> ?_
+ refine prof_Ev (prof_flow hs hf m) (uDAL hs) H fun a b=> ?_
  simpa using hH a b
-end P64C6Theta
+end uADU
 end ProximityPrize.SubmissionBinaryLower
 end
 end
 namespace ProximityPrize.SubmissionBinaryLower
-namespace P64C6Flow.Grading
+namespace uwZ.Grading
 variable {B:Type*} [CommRing B]
 open Polynomial
 def poly (G:Grading B) (w:ℤ):Grading (Polynomial B) where
@@ -903,12 +903,12 @@ lemma map_mem {A:Type*} [CommRing A] {G:Grading A} {H:Grading B}
  intro a
  rw[Polynomial.coeff_map]
  exact hf _ _ (hp a)
-end P64C6Flow.Grading
-namespace P64C6Res
+end uwZ.Grading
+namespace u9j
 open Polynomial
 section Scaling
 variable {B:Type*} [CommRing B]
-lemma coeff_eval_scaled (p:B[X]) (a:B) (k:ℕ):
+lemma uBd9 (p:B[X]) (a:B) (k:ℕ):
   PowerSeries.coeff k (p.eval₂ PowerSeries.C (PowerSeries.C a*PowerSeries.X)) =
    p.coeff k*a^k:=by
  induction p using Polynomial.induction_on' with
@@ -919,14 +919,14 @@ lemma coeff_eval_scaled (p:B[X]) (a:B) (k:ℕ):
    by_cases h:n=k
    ·subst k;simp
    ·simp[h,Ne.symm h]
-lemma eval_shift_scaled (p:B[X]) (z a:B):
+lemma uCA4 (p:B[X]) (z a:B):
   (taylor z p).eval₂ PowerSeries.C (PowerSeries.C a*PowerSeries.X) =
    p.eval₂ PowerSeries.C (PowerSeries.C z+PowerSeries.C a*PowerSeries.X):=by
  rw[taylor_apply,eval₂_comp]
  congr 1
  simp[add_comm]
 variable [IsDomain B]
-theorem pow_sub_dvd_of_scaled (p:B[X]) (z a:B) (ha:a≠0) (r:ℕ)
+theorem uC8k (p:B[X]) (z a:B) (ha:a≠0) (r:ℕ)
   (hv:(PowerSeries.X:PowerSeries B)^r ∣
    p.eval₂ PowerSeries.C (PowerSeries.C z+PowerSeries.C a*PowerSeries.X)):
   (Polynomial.X-C z)^r∣p:=by
@@ -934,7 +934,7 @@ theorem pow_sub_dvd_of_scaled (p:B[X]) (z a:B) (ha:a≠0) (r:ℕ)
   rw[Polynomial.X_pow_dvd_iff]
   intro k hk
   have hc:=PowerSeries.X_pow_dvd_iff.mp hv k hk
-  rw[← eval_shift_scaled,coeff_eval_scaled] at hc
+  rw[← uCA4,uBd9] at hc
   exact (mul_eq_zero.mp hc).resolve_right (pow_ne_zero _ ha)
  obtain ⟨q,hq⟩:=ht
  refine ⟨taylor (-z) q, ?_⟩
@@ -945,24 +945,24 @@ section Resultant
 variable {B:Type*} [CommRing B] [IsDomain B]
 noncomputable def curveEval (y:PowerSeries B) (z a:B):
   Polynomial (Polynomial B) →+* PowerSeries B:=
- P64C6Flow.Ev y (PowerSeries.C z+PowerSeries.C a*PowerSeries.X)
+ uwZ.Ev y (PowerSeries.C z+PowerSeries.C a*PowerSeries.X)
 omit [IsDomain B] in
-lemma curveEval_C (p:B[X]) (y:PowerSeries B) (z a:B):
+lemma uBj3 (p:B[X]) (y:PowerSeries B) (z a:B):
   curveEval y z a (C p) =
    p.eval₂ PowerSeries.C (PowerSeries.C z+PowerSeries.C a*PowerSeries.X):=by
- simp[curveEval,P64C6Flow.Ev,coe_eval₂RingHom]
-theorem pow_sub_dvd_resultant (R H:Polynomial (Polynomial B))
+ simp[curveEval,uwZ.Ev,coe_eval₂RingHom]
+theorem uC8l (R H:Polynomial (Polynomial B))
   (m n:ℕ) (hR:R.natDegree≤m) (hH:H.natDegree≤n) (hmn:m≠0∨n≠0)
   (y:PowerSeries B) (z a:B) (ha:a≠0) (r:ℕ)
   (hRv:(PowerSeries.X:PowerSeries B)^r∣curveEval y z a R)
   (hHv:(PowerSeries.X:PowerSeries B)^r∣curveEval y z a H):
   (Polynomial.X-C z)^r∣Polynomial.resultant R H m n:=by
  obtain ⟨p,q,_,_,hpq⟩:=exists_mul_add_mul_eq_C_resultant R H hR hH hmn
- apply pow_sub_dvd_of_scaled _ z a ha r
- rw[← curveEval_C _ y z a,← hpq,map_add,map_mul,map_mul]
+ apply uC8k _ z a ha r
+ rw[← uBj3 _ y z a,← hpq,map_add,map_mul,map_mul]
  exact dvd_add (dvd_mul_of_dvd_left hRv _) (dvd_mul_of_dvd_left hHv _)
 variable [UniqueFactorizationMonoid B]
-lemma resultant_ne_zero_of_irreducible (R H:Polynomial (Polynomial B))
+lemma uBEt (R H:Polynomial (Polynomial B))
   (hirr:Irreducible R) (hpos:0<R.natDegree) (hndvd: ¬ R∣H):
   Polynomial.resultant R H R.natDegree H.natDegree≠0:=by
  let A:=Polynomial B
@@ -983,7 +983,7 @@ lemma resultant_ne_zero_of_irreducible (R H:Polynomial (Polynomial B))
  apply hne
  rwa [Polynomial.natDegree_map_eq_of_injective hinj,
   Polynomial.natDegree_map_eq_of_injective hinj]
-theorem sum_orders_le {ι:Type*} (R H:Polynomial (Polynomial B))
+theorem uDg4 {ι:Type*} (R H:Polynomial (Polynomial B))
   (hirr:Irreducible R) (hpos:0<R.natDegree) (hndvd: ¬ R∣H)
   (dR dH:ℕ) (hRdeg: ∀ j,(R.coeff j).natDegree≤dR)
   (hHdeg: ∀ j,(H.coeff j).natDegree≤dH)
@@ -994,7 +994,7 @@ theorem sum_orders_le {ι:Type*} (R H:Polynomial (Polynomial B))
   ∑ i∈S,r i≤H.natDegree*dR+R.natDegree*dH:=by
  classical
  let res:=Polynomial.resultant R H R.natDegree H.natDegree
- have hres:res≠0:=resultant_ne_zero_of_irreducible R H hirr hpos hndvd
+ have hres:res≠0:=uBEt R H hirr hpos hndvd
  let K:=FractionRing B
  let f:B →+* K:=algebraMap B K
  have hf:Function.Injective f:=IsFractionRing.injective B K
@@ -1003,27 +1003,26 @@ theorem sum_orders_le {ι:Type*} (R H:Polynomial (Polynomial B))
  have horders: ∀ i∈S,r i≤(res.map f).rootMultiplicity (pts i):=by
   intro i hi
   rw[Polynomial.le_rootMultiplicity_iff hne]
-  have hd:=pow_sub_dvd_resultant R H R.natDegree H.natDegree le_rfl le_rfl
+  have hd:=uC8l R H R.natDegree H.natDegree le_rfl le_rfl
    (Or.inl (by omega)) (y i) (zs i) (a i) (ha i hi) (r i) (hRv i hi) (hHv i hi)
   simpa [res,pts] using Polynomial.map_dvd f hd
  calc
   ∑ i∈S,r i ≤ ∑ i∈S,(res.map f).rootMultiplicity (pts i):=
     Finset.sum_le_sum horders
-  _≤(res.map f).natDegree:=P64Cofactor.sum_rootMultiplicity_le_natDegree _ pts S
+  _≤(res.map f).natDegree:=uiw.uzU _ pts S
   _=res.natDegree:=Polynomial.natDegree_map_eq_of_injective hf res
   _≤H.natDegree*dR+R.natDegree*dH:=
    Polynomial.natDegree_resultant_le_of_coeff_natDegree_le R H _ _ dR dH hRdeg hHdeg
 end Resultant
-end P64C6Res
+end u9j
 end ProximityPrize.SubmissionBinaryLower
 end UnitP64C6Res
-
 section UnitGroupOfP64C7Residual
 section
 section
 namespace ProximityPrize.SubmissionBinaryLower
-namespace P64C6Coordinates
-open Polynomial P64C6Flow P64C6Theta BCHKSSubstitutionVanish
+namespace ukO
+open Polynomial uwZ uADU BCHKSSubstitutionVanish
 section Shift
 variable {B:Type*} [CommRing B]
 noncomputable def shiftHom (u v:B):
@@ -1074,13 +1073,13 @@ lemma eval_swap (p:Polynomial (Polynomial F)) (z:F):
      rw[Polynomial.Bivariate.swap_monomial_monomial]
      simp[← C_mul_X_pow_eq_monomial]
      ring
-lemma eval_reorder (R:Tri) (P:F[X]) (z:F):
+lemma uCA2 (R:Tri) (P:F[X]) (z:F):
   (reorder R).eval₂ (Polynomial.evalRingHom (Polynomial.C z)) P=triEval R z P:=by
  induction R using Polynomial.induction_on' with
  | add R S hR hS=> simp[hR,hS,triEval,specializeZ]
  | monomial a p=>
    simp[reorder,eval_swap,triEval,specializeZ,coe_evalRingHom]
-lemma center_coeff_zero (R:Tri) (P:F[X]) (z:F):
+lemma uASQ (R:Tri) (P:F[X]) (z:F):
   (((center P z R).coeff 0).coeff 0)=triEval R z P:=by
  simp only[center,shiftHom,RingHom.comp_apply,Polynomial.coe_mapRingHom,coeff_map]
  change ((Polynomial.taylor (Polynomial.C z)
@@ -1091,51 +1090,51 @@ lemma center_coeff_zero (R:Tri) (P:F[X]) (z:F):
     simpa only [coe_evalRingHom,eval_C] using
      (Polynomial.eval₂_at_apply (p:=reorder R)
       (Polynomial.evalRingHom (Polynomial.C z)) (Polynomial.C P)).symm
-  _=_:=eval_reorder R P z
-lemma center_derivative (R:Tri) (P:F[X]) (z:F):
+  _=_:=uCA2 R P z
+lemma uBYO (R:Tri) (P:F[X]) (z:F):
   center P z (Polynomial.derivative R)=Polynomial.derivative (center P z R):=by
  simp[center,shiftHom,reorder,taylor_apply,derivative_map,derivative_comp]
-lemma center_coeff_one (R:Tri) (P:F[X]) (z:F):
+lemma uASP (R:Tri) (P:F[X]) (z:F):
   (((center P z R).coeff 1).coeff 0)=triEval (Polynomial.derivative R) z P:=by
- rw[← center_coeff_zero,center_derivative,coeff_derivative]
+ rw[← uASQ,uBYO,coeff_derivative]
  simp
 noncomputable def derivativeAlong (R:Tri) (P:F[X]) (z:F):F[X]:=
  triEval (Polynomial.derivative R) z P
 noncomputable def theta (R:Tri) (P:F[X]) (z:F) (m:ℕ):
   Tri →+* PowerSeries (F[X]):=
  (jet (center P z R) (derivativeAlong R P z) m).comp (center P z)
-lemma theta_eq_curveEval (R H:Tri) (P:F[X]) (z:F) (m:ℕ):
-  theta R P z m H=P64C6Res.curveEval
+lemma uAmn (R H:Tri) (P:F[X]) (z:F) (m:ℕ):
+  theta R P z m H=u9j.curveEval
    (PowerSeries.C P+flow (center P z R) (derivativeAlong R P z) m)
    (Polynomial.C z) ((derivativeAlong R P z)^2) (reorder H):=by
  rw[theta,RingHom.comp_apply,center,RingHom.comp_apply,jet,RingHom.comp_apply,Ev_shift]
- simp only[P64C6Res.curveEval,parameter,add_comm]
+ simp only[u9j.curveEval,parameter,add_comm]
 lemma theta_self (R:Tri) (P:F[X]) (z:F) (m:ℕ) (hR:triEval R z P=0):
   (PowerSeries.X:PowerSeries (F[X]))^(m+1)∣theta R P z m R:=by
  rw[theta,RingHom.comp_apply]
  apply X_pow_dvd_jet_self
- ·rwa [center_coeff_zero]
- ·exact center_coeff_one R P z
-lemma constantCoeff_theta (R H:Tri) (P:F[X]) (z:F) (m:ℕ):
+ ·rwa [uASQ]
+ ·exact uASP R P z
+lemma uBhK (R H:Tri) (P:F[X]) (z:F) (m:ℕ):
   PowerSeries.constantCoeff (theta R P z m H)=triEval H z P:=by
- rw[theta,RingHom.comp_apply,constantCoeff_jet,center_coeff_zero]
+ rw[theta,RingHom.comp_apply,uBhI,uASQ]
 end Coordinates
-end P64C6Coordinates
+end ukO
 end ProximityPrize.SubmissionBinaryLower
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower
-namespace P64C6Degree
-open Polynomial P64C6Flow P64C6Theta P64C6Coordinates
+namespace uAY3
+open Polynomial uwZ uADU ukO
 variable {F:Type*} [Field F]
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-local notation "wd" => P64Caps.Weighted.weightedSupportDegree
-lemma natDegree_swap_coeff_le (p:Polynomial (Polynomial F)) (b:ℕ):
+local notation "wd" => ucT.Weighted.ubm
+lemma uCZP (p:Polynomial (Polynomial F)) (b:ℕ):
   ((Polynomial.Bivariate.swap p).coeff b).natDegree≤p.natDegree:=by
  apply Polynomial.natDegree_le_iff_coeff_eq_zero.mpr
  intro a ha
  rw[coeff_swap,Polynomial.coeff_eq_zero_of_natDegree_lt ha,Polynomial.coeff_zero]
-lemma reorder_degree (R:Tri) (D W:ℕ) (hR:wd R D≤W):
+lemma uDHO (R:Tri) (D W:ℕ) (hR:wd R D≤W):
   (((degGrading F).poly 0).poly D).mem W (reorder R):=by
  intro a b
  simp only[reorder,Polynomial.coe_mapRingHom,coeff_map]
@@ -1148,62 +1147,62 @@ lemma reorder_degree (R:Tri) (D W:ℕ) (hR:wd R D≤W):
  have ha:R.coeff a≠0:=by
   intro h
   simp[h] at hz
- have h1:=natDegree_swap_coeff_le (R.coeff a) b
- have h2:=(P64Caps.Weighted.coeffWeight_le_of_ne R D a ha).trans hR
+ have h1:=uCZP (R.coeff a) b
+ have h2:=(ucT.Weighted.ukg R D a ha).trans hR
  have h1':(((Polynomial.Bivariate.swap (R.coeff a)).coeff b).natDegree:ℤ) ≤
    (R.coeff a).natDegree:=by exact_mod_cast h1
  have h2':((R.coeff a).natDegree:ℤ)+D*a≤W:=by exact_mod_cast h2
  nlinarith
-lemma center_degree (R:Tri) (P:F[X]) (z:F) (D W:ℕ)
+lemma uAaI (R:Tri) (P:F[X]) (z:F) (D W:ℕ)
   (hR:wd R D≤W) (hP:P.natDegree≤D) (a b:ℕ):
   (degGrading F).mem ((W:ℤ)-a*D) (((center P z R).coeff a).coeff b):=by
  have hc:(((degGrading F).poly 0).poly D).mem W (center P z R):=by
   rw[center,RingHom.comp_apply]
-  apply shift_mem (reorder_degree R D W hR)
+  apply shift_mem (uDHO R D W hR)
   ·exact Or.inr (by simp)
   ·exact Or.inr (by exact_mod_cast hP)
  have h:=hc a b
  simpa [Grading.poly] using h
-lemma derivativeAlong_degree (R:Tri) (P:F[X]) (z:F) (D w:ℕ)
+lemma uAtB (R:Tri) (P:F[X]) (z:F) (D w:ℕ)
   (hR:wd R D≤w) (hP:P.natDegree≤D):
   (degGrading F).mem ((w:ℤ)-D) (derivativeAlong R P z):=by
- rw[derivativeAlong,← center_coeff_one]
- simpa using center_degree R P z D w hR hP 1 0
-theorem theta_degree (R H:Tri) (P:F[X]) (z:F) (D w W m:ℕ)
+ rw[derivativeAlong,← uASP]
+ simpa using uAaI R P z D w hR hP 1 0
+theorem uDiR (R H:Tri) (P:F[X]) (z:F) (D w W m:ℕ)
   (hR:wd R D≤w) (hH:wd H D≤W) (hP:P.natDegree≤D):
   Prof (degGrading F) W (2*((w:ℤ)-D)) (theta R P z m H):=by
  rw[theta,RingHom.comp_apply]
  apply prof_jet (u:=D) (v:=(w:ℤ)-D)
-  (derivativeAlong_degree R P z D w hR hP)
+  (uAtB R P z D w hR hP)
  ·intro a b
-  convert center_degree R P z D w hR hP a b using 1
+  convert uAaI R P z D w hR hP a b using 1
   congr 1
   ring
- ·exact center_degree H P z D W hH hP
-theorem coeff_theta_degree (R H:Tri) (P:F[X]) (z:F) (D w W m ρ:ℕ)
+ ·exact uAaI H P z D W hH hP
+theorem uBeG (R H:Tri) (P:F[X]) (z:F) (D w W m ρ:ℕ)
   (hR:wd R D≤w) (hH:wd H D≤W) (hP:P.natDegree≤D)
   (hne:PowerSeries.coeff ρ (theta R P z m H)≠0):
   ((PowerSeries.coeff ρ (theta R P z m H)).natDegree:ℤ) ≤
    W+2*((w:ℤ)-D)*ρ:=
- (theta_degree R H P z D w W m hR hH hP ρ).resolve_left hne
-end P64C6Degree
+ (uDiR R H P z D w W m hR hH hP ρ).resolve_left hne
+end uAY3
 end ProximityPrize.SubmissionBinaryLower
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower
-namespace P64C6Count
-open Polynomial P64C6Coordinates P64C6Degree BCHKSSubstitutionVanish
+namespace uAQ2
+open Polynomial ukO uAY3 BCHKSSubstitutionVanish
 variable {F:Type*} [Field F]
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-local notation "wd" => P64Caps.Weighted.weightedSupportDegree
-lemma reorder_natDegree (R:Tri):(reorder R).natDegree=R.natDegree:=
+local notation "wd" => ucT.Weighted.ubm
+lemma uAWn (R:Tri):(reorder R).natDegree=R.natDegree:=
  Polynomial.natDegree_map_eq_of_injective Polynomial.Bivariate.swap.injective R
-lemma reorder_ne_zero {R:Tri} (hR:R≠0):reorder R≠0:=
+lemma uDHQ {R:Tri} (hR:R≠0):reorder R≠0:=
  (Polynomial.map_ne_zero_iff Polynomial.Bivariate.swap.injective).mpr hR
-lemma reorder_irreducible {R:Tri} (hR:Irreducible R):Irreducible (reorder R):=
+lemma uDHP {R:Tri} (hR:Irreducible R):Irreducible (reorder R):=
  (MulEquiv.irreducible_iff
   (f:=(Polynomial.mapEquiv Polynomial.Bivariate.swap.toRingEquiv).toMulEquiv)).mpr hR
-lemma reorder_coeff_degree (R:Tri) (d:ℕ)
+lemma uBEi (R:Tri) (d:ℕ)
   (hR: ∀ j a,((R.coeff j).coeff a).natDegree≤d) (j:ℕ):
   ((reorder R).coeff j).natDegree≤d:=by
  apply Polynomial.natDegree_le_iff_coeff_eq_zero.mpr
@@ -1213,7 +1212,7 @@ lemma reorder_coeff_degree (R:Tri) (d:ℕ)
  change ((Polynomial.Bivariate.swap (R.coeff j)).coeff b).coeff a=0
  rw[coeff_swap]
  exact Polynomial.coeff_eq_zero_of_natDegree_lt ((hR j a).trans_lt hb)
-theorem coeff_theta_eq_zero_of_orders {ι:Type*} (R H:Tri) (P:F[X]) (z:F)
+theorem uAr0 {ι:Type*} (R H:Tri) (P:F[X]) (z:F)
   (D w W m ρ:ℕ) (hR:wd R D≤w) (hH:wd H D≤W) (hP:P.natDegree≤D)
   (ω:ι ↪ F) (A:Finset ι) (orders:ι→ℕ)
   (ho: ∀ i∈A,(Polynomial.X-Polynomial.C (ω i))^orders i ∣
@@ -1222,17 +1221,17 @@ theorem coeff_theta_eq_zero_of_orders {ι:Type*} (R H:Tri) (P:F[X]) (z:F)
   PowerSeries.coeff ρ (theta R P z m H)=0:=by
  classical
  by_contra hne
- have hdeg:=coeff_theta_degree R H P z D w W m ρ hR hH hP hne
+ have hdeg:=uBeG R H P z D w W m ρ hR hH hP hne
  have hc: ∑ i∈A,orders i≤(PowerSeries.coeff ρ (theta R P z m H)).natDegree:=by
   calc
    ∑ i∈A,orders i ≤
      ∑ i∈A,(PowerSeries.coeff ρ (theta R P z m H)).rootMultiplicity (ω i):=
     Finset.sum_le_sum fun i hi=> (Polynomial.le_rootMultiplicity_iff hne).mpr (ho i hi)
-   _≤_:=P64Cofactor.sum_rootMultiplicity_le_natDegree _ ω A
+   _≤_:=uiw.uzU _ ω A
  have hc': ∑ i∈A,(orders i:ℤ) ≤
    ((PowerSeries.coeff ρ (theta R P z m H)).natDegree:ℤ):=by exact_mod_cast hc
  omega
-theorem sum_theta_orders_le (R H:Tri) (hirr:Irreducible R)
+theorem uBOo (R H:Tri) (hirr:Irreducible R)
   (hH:H≠0) (hsmall:H.natDegree<R.natDegree)
   (dR dH:ℕ) (hRdeg: ∀ j a,((R.coeff j).coeff a).natDegree≤dR)
   (hHdeg: ∀ j a,((H.coeff j).coeff a).natDegree≤dH)
@@ -1244,33 +1243,33 @@ theorem sum_theta_orders_le (R H:Tri) (hirr:Irreducible R)
   ∑ z∈S,r z≤H.natDegree*dR+R.natDegree*dH:=by
  have hn: ¬ reorder R∣reorder H:=by
   intro hd
-  have hh:=Polynomial.natDegree_le_of_dvd hd (reorder_ne_zero hH)
-  rw[reorder_natDegree,reorder_natDegree] at hh
+  have hh:=Polynomial.natDegree_le_of_dvd hd (uDHQ hH)
+  rw[uAWn,uAWn] at hh
   omega
- have hpos:0<(reorder R).natDegree:=by rw[reorder_natDegree];omega
+ have hpos:0<(reorder R).natDegree:=by rw[uAWn];omega
  let zs:F ↪ F[X]:=⟨Polynomial.C,Polynomial.C_injective⟩
  let y:F→PowerSeries (F[X]):=fun z=> PowerSeries.C (P z) +
-  P64C6Theta.flow (center (P z) z R) (derivativeAlong R (P z) z) m
- have hc:=P64C6Res.sum_orders_le (reorder R) (reorder H)
-  (reorder_irreducible hirr) hpos hn dR dH
-  (reorder_coeff_degree R dR hRdeg) (reorder_coeff_degree H dH hHdeg)
+  uADU.flow (center (P z) z R) (derivativeAlong R (P z) z) m
+ have hc:=u9j.uDg4 (reorder R) (reorder H)
+  (uDHP hirr) hpos hn dR dH
+  (uBEi R dR hRdeg) (uBEi H dH hHdeg)
   zs S r y (fun z=> (derivativeAlong R (P z) z)^2)
   (fun z hz=> pow_ne_zero _ (hderiv z hz))
   (fun z hz=> ?_) (fun z hz=> ?_)
- ·simpa only [reorder_natDegree] using hc
+ ·simpa only [uAWn] using hc
  ·dsimp only[y,zs,Function.Embedding.coeFn_mk]
-  rw[← theta_eq_curveEval]
+  rw[← uAmn]
   exact dvd_trans (pow_dvd_pow _ (hr z hz)) (theta_self R (P z) z m (hcurve z hz))
  ·dsimp only[y,zs,Function.Embedding.coeFn_mk]
-  rw[← theta_eq_curveEval]
+  rw[← uAmn]
   exact PowerSeries.X_pow_dvd_iff.mpr (hvan z hz)
-end P64C6Count
+end uAQ2
 end ProximityPrize.SubmissionBinaryLower
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower
-namespace P64C6Shear
-open Polynomial P64C6Flow P64C6Theta
+namespace uAoJ
+open Polynomial uwZ uADU
 variable {B:Type*} [CommRing B]
 noncomputable def shear (η:Polynomial B):
   Polynomial (Polynomial B) →+* Polynomial (Polynomial B):=
@@ -1278,7 +1277,7 @@ noncomputable def shear (η:Polynomial B):
 lemma Ev_shear (x y:PowerSeries B) (η:Polynomial B) (f:Polynomial (Polynomial B)):
   Ev x y (shear η f)=Ev (x+η.eval₂ PowerSeries.C y) y f:=by
  simp[shear,Ev_apply,eval₂_comp,eval₂_add,eval₂_C,eval₂_X]
-lemma shear_coeff_zero (η:Polynomial B) (hη:η.coeff 0=0)
+lemma uBF0 (η:Polynomial B) (hη:η.coeff 0=0)
   (f:Polynomial (Polynomial B)):
   ((shear η f).coeff 0).coeff 0=(f.coeff 0).coeff 0:=by
  induction f using Polynomial.induction_on' with
@@ -1287,21 +1286,21 @@ lemma shear_coeff_zero (η:Polynomial B) (hη:η.coeff 0=0)
    have hη':η.eval 0=0:=by simpa only [coeff_zero_eq_eval_zero] using hη
    simp[shear,coeff_zero_eq_eval_zero,eval_comp,hη',eval_pow,Finsupp.single_apply]
    split_ifs<;>simp[*]
-lemma shear_derivative (η:Polynomial B) (f:Polynomial (Polynomial B)):
+lemma uDK9 (η:Polynomial B) (f:Polynomial (Polynomial B)):
   shear η (Polynomial.derivative f)=Polynomial.derivative (shear η f):=by
  simp[shear,derivative_comp]
-lemma shear_coeff_one (η:Polynomial B) (hη:η.coeff 0=0)
+lemma uBFz (η:Polynomial B) (hη:η.coeff 0=0)
   (f:Polynomial (Polynomial B)):
   ((shear η f).coeff 1).coeff 0=(f.coeff 1).coeff 0:=by
- have h:=shear_coeff_zero η hη (Polynomial.derivative f)
- rw[shear_derivative,coeff_derivative,coeff_derivative] at h
+ have h:=uBF0 η hη (Polynomial.derivative f)
+ rw[uDK9,coeff_derivative,coeff_derivative] at h
  simpa using h
 noncomputable def correction (η:Polynomial B) (s:B):PowerSeries B:=
  PowerSeries.C s*PowerSeries.X*η.divX.eval₂ PowerSeries.C (parameter s)
-lemma constantCoeff_correction (η:Polynomial B) (s:B):
+lemma uBhF (η:Polynomial B) (s:B):
   PowerSeries.constantCoeff (correction η s)=0:=by
  simp[correction]
-lemma correction_spec (η:Polynomial B) (hη:η.coeff 0=0) (s:B):
+lemma uBh1 (η:Polynomial B) (hη:η.coeff 0=0) (s:B):
   PowerSeries.C s*correction η s=η.eval₂ PowerSeries.C (parameter s):=by
  have heq:Polynomial.X*η.divX=η:=by
   simpa [hη] using Polynomial.X_mul_divX_add η
@@ -1317,7 +1316,7 @@ lemma Ev_correction (f:Polynomial (Polynomial B)) (η:Polynomial B)
   (hη:η.coeff 0=0) (s:B) (x:PowerSeries B):
   Ev (PowerSeries.C s*(x-correction η s)) (parameter s) (shear η f) =
    Ev (PowerSeries.C s*x) (parameter s) f:=by
- rw[Ev_shear,← correction_spec η hη s]
+ rw[Ev_shear,← uBh1 η hη s]
  rw[mul_sub,sub_add_cancel]
 variable [IsDomain B]
 lemma X_pow_dvd_of_C_mul {c:B} (hc:c≠0) {x:PowerSeries B} {n:ℕ}
@@ -1328,7 +1327,7 @@ lemma X_pow_dvd_of_C_mul {c:B} (hc:c≠0) {x:PowerSeries B} {n:ℕ}
  have heq:=h k hk
  rw[PowerSeries.coeff_C_mul] at heq
  exact (mul_eq_zero.mp heq).resolve_left hc
-lemma corrected_residual (f:Polynomial (Polynomial B)) (η:Polynomial B)
+lemma uBh0 (f:Polynomial (Polynomial B)) (η:Polynomial B)
   (hη:η.coeff 0=0) (s:B) (hs:s≠0) (m:ℕ)
   (h00:(f.coeff 0).coeff 0=0) (h10:(f.coeff 1).coeff 0=s):
   let x:=iter (red f s) m-correction η s
@@ -1337,40 +1336,40 @@ lemma corrected_residual (f:Polynomial (Polynomial B)) (η:Polynomial B)
  dsimp only
  apply X_pow_dvd_of_C_mul (pow_ne_zero 2 hs)
  rw[← red_spec (shear η f) s
-  (by rw[shear_coeff_zero η hη,h00]) (by rw[shear_coeff_one η hη,h10])]
+  (by rw[uBF0 η hη,h00]) (by rw[uBFz η hη,h10])]
  change PowerSeries.X^(m+1) ∣
   Ev (PowerSeries.C s*(iter (red f s) m-correction η s)) (parameter s) (shear η f)
  rw[Ev_correction f η hη s]
  exact X_pow_dvd_jet_self f s m h00 h10
-lemma corrected_iter_congr (f:Polynomial (Polynomial B)) (η:Polynomial B)
+lemma uBhy (f:Polynomial (Polynomial B)) (η:Polynomial B)
   (hη:η.coeff 0=0) (s:B) (hs:s≠0) (m:ℕ)
   (h00:(f.coeff 0).coeff 0=0) (h10:(f.coeff 1).coeff 0=s):
   (PowerSeries.X:PowerSeries B)^(m+1) ∣
    (iter (red f s) m-correction η s)-iter (red (shear η f) s) m:=by
- apply eq_mod_of_residual (red (shear η f) s) (red_coeff_one_zero _ _) m
- ·simp[constantCoeff_iter _ (red_coeff_zero_zero f s),constantCoeff_correction]
- ·exact constantCoeff_iter _ (red_coeff_zero_zero _ _) m
- ·exact corrected_residual f η hη s hs m h00 h10
- ·exact iter_residual _ (red_coeff_zero_zero _ _) (red_coeff_one_zero _ _) m
-theorem jet_shear_congr (f H:Polynomial (Polynomial B)) (η:Polynomial B)
+ apply uCAb (red (shear η f) s) (uAk6 _ _) m
+ ·simp[uAET _ (uAHc f s),uBhF]
+ ·exact uAET _ (uAHc _ _) m
+ ·exact uBh0 f η hη s hs m h00 h10
+ ·exact uA0M _ (uAHc _ _) (uAk6 _ _) m
+theorem uCRA (f H:Polynomial (Polynomial B)) (η:Polynomial B)
   (hη:η.coeff 0=0) (s:B) (hs:s≠0) (m:ℕ)
   (h00:(f.coeff 0).coeff 0=0) (h10:(f.coeff 1).coeff 0=s):
   (PowerSeries.X:PowerSeries B)^(m+1) ∣
    jet f s m H-jet (shear η f) s m (shear η H):=by
- have hc:=dvd_mul_of_dvd_right (corrected_iter_congr f η hη s hs m h00 h10)
+ have hc:=dvd_mul_of_dvd_right (uBhy f η hη s hs m h00 h10)
   (PowerSeries.C s)
  rw[mul_sub] at hc
  have he:=dvd_trans hc (Ev_sub_dvd (shear η H) (parameter s) _ _)
  rw[Ev_correction H η hη s] at he
  exact he
-theorem coeff_jet_shear (f H:Polynomial (Polynomial B)) (η:Polynomial B)
+theorem uBeC (f H:Polynomial (Polynomial B)) (η:Polynomial B)
   (hη:η.coeff 0=0) (s:B) (hs:s≠0) (m ρ:ℕ) (hρ:ρ≤m)
   (h00:(f.coeff 0).coeff 0=0) (h10:(f.coeff 1).coeff 0=s):
   PowerSeries.coeff ρ (jet f s m H) =
    PowerSeries.coeff ρ (jet (shear η f) s m (shear η H)):=by
- have h:=PowerSeries.X_pow_dvd_iff.mp (jet_shear_congr f H η hη s hs m h00 h10) ρ (by omega)
+ have h:=PowerSeries.X_pow_dvd_iff.mp (uCRA f H η hη s hs m h00 h10) ρ (by omega)
  simpa only [map_sub,sub_eq_zero] using h
-theorem jet_order_of_shear {G:Grading B} {L N:ℤ}
+theorem uCQ8 {G:Grading B} {L N:ℤ}
   (f H:Polynomial (Polynomial B)) (η:Polynomial B) (hη:η.coeff 0=0)
   (s:B) (hs:s≠0) (m ρ:ℕ) (hρ:ρ≤m)
   (h00:(f.coeff 0).coeff 0=0) (h10:(f.coeff 1).coeff 0=s)
@@ -1378,15 +1377,15 @@ theorem jet_order_of_shear {G:Grading B} {L N:ℤ}
   (hf: ∀ a b:ℕ,G.mem (1+L-a) (((shear η f).coeff a).coeff b))
   (hH: ∀ a b:ℕ,G.mem (N-a) (((shear η H).coeff a).coeff b)):
   G.mem (N+2*L*ρ) (PowerSeries.coeff ρ (jet f s m H)):=by
- rw[coeff_jet_shear f H η hη s hs m ρ hρ h00 h10]
+ rw[uBeC f H η hη s hs m ρ hρ h00 h10]
  exact prof_jet (u:=1) hsg (by simpa using hf) (by simpa using hH) m ρ
-end P64C6Shear
+end uAoJ
 end ProximityPrize.SubmissionBinaryLower
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower
-namespace P64C6Line
-open Polynomial P64C6Flow P64C6Coordinates P64C6Shear
+namespace uAQ3
+open Polynomial uwZ ukO uAoJ
 variable {F:Type*} [Field F]
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
 noncomputable def paramHom (z:F):F[X] →+* Polynomial (Polynomial F):=
@@ -1398,12 +1397,12 @@ noncomputable def lineExpand (x:F) (Δ:F[X]) (z:F):Tri →+* Tri:=
    (Polynomial.C.comp (paramHom z))
    (Polynomial.C (Polynomial.C ((Polynomial.X:F[X])-Polynomial.C x))))
   (Polynomial.X+Polynomial.C (Polynomial.C Δ))
-lemma ord_poly_nonpos (π:F[X]) (n:ℤ) (hn:n≤0) (p:Polynomial (Polynomial F)):
+lemma uCct (π:F[X]) (n:ℤ) (hn:n≤0) (p:Polynomial (Polynomial F)):
   ((Grading.ord π).poly 0).mem n p:=by
  intro b
  change π^(n-b*0).toNat∣p.coeff b
  simp[Int.toNat_eq_zero.mpr hn]
-theorem lineExpand_order (S:Tri) (x z:F) (Δ:F[X]) (μ:ℕ)
+theorem uCSo (S:Tri) (x z:F) (Δ:F[X]) (μ:ℕ)
   (hS: ∀ a b,a+b<μ→(S.coeff b).coeff a=0)
   (hΔ:Polynomial.X-Polynomial.C x∣Δ):
   (((Grading.ord (Polynomial.X-Polynomial.C x)).poly 0).poly 1).mem μ
@@ -1422,53 +1421,53 @@ theorem lineExpand_order (S:Tri) (x z:F) (Δ:F[X]) (μ:ℕ)
  ·rw[hS a b hlt,map_zero]
   exact G.zero_mem _
  ·apply Grading.poly_C
-  apply ord_poly_nonpos
+  apply uCct
   push_cast
   omega
 noncomputable def displacement (y:F[X]) (z:F):Polynomial (Polynomial F):=
  paramHom z y-Polynomial.C (Polynomial.C (y.eval z))
-lemma displacement_zero (y:F[X]) (z:F):(displacement y z).coeff 0=0:=by
+lemma uAtX (y:F[X]) (z:F):(displacement y z).coeff 0=0:=by
  induction y using Polynomial.induction_on' with
  | add p q hp hq=> simp[displacement,map_add] at hp hq ⊢;linear_combination hp+hq
  | monomial a c=>
    simp[displacement,paramHom,coeff_zero_eq_eval_zero,eval₂_monomial,
     eval_pow,eval_mul]
-lemma lineExpand_shift (R:Tri) (x z:F) (P y:F[X]):
-  lineExpand x (P-Polynomial.C (y.eval z)) z (P64LineOrder.lineShift R x y) =
+lemma uCSp (R:Tri) (x z:F) (P y:F[X]):
+  lineExpand x (P-Polynomial.C (y.eval z)) z (ucV.lineShift R x y) =
    shear (displacement y z) (center P z R):=by
  induction R using Polynomial.induction_on' with
  | add R S hR hS=>
-   simpa [P64LineOrder.lineShift,Polynomial.Bivariate.shift,add_comp] using congrArg₂ (· + ·) hR hS
+   simpa [ucV.lineShift,Polynomial.Bivariate.shift,add_comp] using congrArg₂ (· + ·) hR hS
  | monomial j p=>
    induction p using Polynomial.induction_on' with
    | add p q hp hq=>
-     simpa [P64LineOrder.lineShift,Polynomial.Bivariate.shift,add_comp] using congrArg₂ (· + ·) hp hq
+     simpa [ucV.lineShift,Polynomial.Bivariate.shift,add_comp] using congrArg₂ (· + ·) hp hq
    | monomial a p=>
      induction p using Polynomial.induction_on' with
      | add p q hp hq=>
-       simpa [P64LineOrder.lineShift,Polynomial.Bivariate.shift,add_comp] using congrArg₂ (· + ·) hp hq
+       simpa [ucV.lineShift,Polynomial.Bivariate.shift,add_comp] using congrArg₂ (· + ·) hp hq
      | monomial b c=>
-       simp[lineExpand,P64LineOrder.lineShift,Polynomial.Bivariate.shift,
+       simp[lineExpand,ucV.lineShift,Polynomial.Bivariate.shift,
         shear,center,shiftHom,reorder,paramHom,displacement,
         Polynomial.Bivariate.swap_monomial_monomial,Polynomial.taylor_apply,
         Polynomial.eval₂_pow,Polynomial.eval₂_add,
         Polynomial.eval₂_mul,Polynomial.eval₂_monomial]
        simp only[← C_mul_X_pow_eq_monomial,map_mul,map_pow]
        ring
-lemma shear_center_order (R:Tri) (x z:F) (P y:F[X]) (μ:ℕ)
-  (hR:P64LineOrder.OrdGE R x y μ) (hmatch:P.eval x=y.eval z) (a b:ℕ):
+lemma uAlk (R:Tri) (x z:F) (P y:F[X]) (μ:ℕ)
+  (hR:ucV.OrdGE R x y μ) (hmatch:P.eval x=y.eval z) (a b:ℕ):
   (Grading.ord (Polynomial.X-Polynomial.C x)).mem ((μ:ℤ)-a)
    (((shear (displacement y z) (center P z R)).coeff a).coeff b):=by
  have hΔ:Polynomial.X-Polynomial.C x∣P-Polynomial.C (y.eval z):=by
   rw[Polynomial.dvd_iff_isRoot]
   simp[Polynomial.IsRoot,hmatch]
- have h:=lineExpand_order (P64LineOrder.lineShift R x y) x z
+ have h:=uCSo (ucV.lineShift R x y) x z
   (P-Polynomial.C (y.eval z)) μ hR hΔ
- rw[lineExpand_shift] at h
+ rw[uCSp] at h
  simpa [Grading.poly] using h a b
-theorem theta_order (R H:Tri) (x z:F) (P y:F[X]) (μ ν m ρ:ℕ)
+theorem uBPE (R H:Tri) (x z:F) (P y:F[X]) (μ ν m ρ:ℕ)
   (hμ:1≤μ) (hρ:ρ≤m)
-  (hR:P64LineOrder.OrdGE R x y μ) (hH:P64LineOrder.OrdGE H x y ν)
+  (hR:ucV.OrdGE R x y μ) (hH:ucV.OrdGE H x y ν)
   (hmatch:P.eval x=y.eval z) (hcurve:BCHKSSubstitutionVanish.triEval R z P=0)
   (hs:derivativeAlong R P z≠0):
   (Polynomial.X-Polynomial.C x)^(ν+2*ρ*(μ-1)) ∣
@@ -1476,20 +1475,20 @@ theorem theta_order (R H:Tri) (x z:F) (P y:F[X]) (μ ν m ρ:ℕ)
  let π:F[X]:=Polynomial.X-Polynomial.C x
  let f:=center P z R
  let η:=displacement y z
- have hη:η.coeff 0=0:=displacement_zero y z
+ have hη:η.coeff 0=0:=uAtX y z
  have h00:(f.coeff 0).coeff 0=0:=by
-  rw[center_coeff_zero];exact hcurve
- have h10:(f.coeff 1).coeff 0=derivativeAlong R P z:=center_coeff_one R P z
+  rw[uASQ];exact hcurve
+ have h10:(f.coeff 1).coeff 0=derivativeAlong R P z:=uASP R P z
  have hsg:(Grading.ord π).mem ((μ:ℤ)-1) (derivativeAlong R P z):=by
-  have h:=shear_center_order R x z P y μ hR hmatch 1 0
-  rw[shear_coeff_one _ (displacement_zero y z),center_coeff_one] at h
+  have h:=uAlk R x z P y μ hR hmatch 1 0
+  rw[uBFz _ (uAtX y z),uASP] at h
   exact h
- have ho:=jet_order_of_shear (G:=Grading.ord π) (L:=(μ:ℤ)-1) (N:=ν)
+ have ho:=uCQ8 (G:=Grading.ord π) (L:=(μ:ℤ)-1) (N:=ν)
   f (center P z H) η hη (derivativeAlong R P z) hs m ρ hρ h00 h10 hsg
   (fun a b=> by
    rw[show (1:ℤ)+((μ:ℤ)-1)-a=μ-a by ring]
-   exact shear_center_order R x z P y μ hR hmatch a b)
-  (shear_center_order H x z P y ν hH hmatch)
+   exact uAlk R x z P y μ hR hmatch a b)
+  (uAlk H x z P y ν hH hmatch)
  change π^((ν:ℤ)+2*((μ:ℤ)-1)*ρ).toNat∣_ at ho
  have he:((ν:ℤ)+2*((μ:ℤ)-1)*ρ).toNat=ν+2*ρ*(μ-1):=by
   have hi:(ν:ℤ)+2*((μ:ℤ)-1)*ρ=(ν+2*ρ*(μ-1):ℕ):=by
@@ -1499,15 +1498,15 @@ theorem theta_order (R H:Tri) (x z:F) (P y:F[X]) (μ ν m ρ:ℕ)
   rw[hi,Int.toNat_natCast]
  rw[he] at ho
  exact ho
-theorem theta_flat_order (R H G:Tri) (x z:F) (P y:F[X]) (μ ν m ρ:ℕ)
+theorem uDiS (R H G:Tri) (x z:F) (P y:F[X]) (μ ν m ρ:ℕ)
   (hμ:1≤μ) (hρ:ρ≤m)
-  (hR:P64LineOrder.OrdGE R x y μ)
-  (hflat:P64LineOrder.OrdGE (H+R*G) x y ν)
+  (hR:ucV.OrdGE R x y μ)
+  (hflat:ucV.OrdGE (H+R*G) x y ν)
   (hmatch:P.eval x=y.eval z) (hcurve:BCHKSSubstitutionVanish.triEval R z P=0)
   (hs:derivativeAlong R P z≠0):
   (Polynomial.X-Polynomial.C x)^(ν+2*ρ*(μ-1)) ∣
    PowerSeries.coeff ρ (theta R P z m H):=by
- have ho:=theta_order R (H+R*G) x z P y μ ν m ρ hμ hρ hR hflat hmatch hcurve hs
+ have ho:=uBPE R (H+R*G) x z P y μ ν m ρ hμ hρ hR hflat hmatch hcurve hs
  have hmul:(PowerSeries.X:PowerSeries (F[X]))^(m+1)∣theta R P z m (R*G):=by
   rw[map_mul]
   exact dvd_mul_of_dvd_left (theta_self R P z m hcurve) _
@@ -1516,17 +1515,17 @@ theorem theta_flat_order (R H G:Tri) (x z:F) (P y:F[X]) (μ ν m ρ:ℕ)
   (theta R P z m).map_add H (R*G)
  rw[hev,map_add,hcoeff,add_zero] at ho
  exact ho
-end P64C6Line
+end uAQ3
 end ProximityPrize.SubmissionBinaryLower
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower
-namespace P64C6Step
-open Polynomial P64C6Coordinates P64C6Count P64C6Line BCHKSSubstitutionVanish
+namespace uAoK
+open Polynomial ukO uAQ2 uAQ3 BCHKSSubstitutionVanish
 variable {F ι:Type*} [Field F]
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-local notation "wd" => P64Caps.Weighted.weightedSupportDegree
-lemma forcing_inequality (A:Finset ι) (ν μ:ι→ℕ) (W w D ρ:ℕ)
+local notation "wd" => ucT.Weighted.ubm
+lemma uCEc (A:Finset ι) (ν μ:ι→ℕ) (W w D ρ:ℕ)
   (hb:2*(ρ:ℤ)*((w:ℤ)-D - ∑ i∈A,((μ i-1:ℕ):ℤ)) <
    (∑ i∈A,(ν i:ℤ))-W):
   (W:ℤ)+2*((w:ℤ)-D)*ρ <
@@ -1534,7 +1533,7 @@ lemma forcing_inequality (A:Finset ι) (ν μ:ι→ℕ) (W w D ρ:ℕ)
  simp only[Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat,Finset.sum_add_distrib,
   ← Finset.mul_sum]
  nlinarith
-theorem sum_forced_orders_le (R H:Tri) (hirr:Irreducible R)
+theorem uAmZ (R H:Tri) (hirr:Irreducible R)
   (hH:H≠0) (hsmall:H.natDegree<R.natDegree)
   (D w W dR e m:ℕ) (hRw:wd R D≤w) (hHw:wd H D≤W)
   (hRdeg: ∀ j a,((R.coeff j).coeff a).natDegree≤dR)
@@ -1546,33 +1545,33 @@ theorem sum_forced_orders_le (R H:Tri) (hirr:Irreducible R)
   (hderiv: ∀ z∈S,derivativeAlong R (P z) z≠0)
   (hr: ∀ z∈S,r z≤m+1)
   (hμ: ∀ z∈S,∀ i∈A z,1≤μ i)
-  (hRord: ∀ z∈S,∀ i∈A z,P64LineOrder.OrdGE R (ω i) (y i) (μ i))
-  (hflat: ∀ z∈S,∀ i∈A z,P64LineOrder.OrdGE (H+R*G i) (ω i) (y i) (ν i))
+  (hRord: ∀ z∈S,∀ i∈A z,ucV.OrdGE R (ω i) (y i) (μ i))
+  (hflat: ∀ z∈S,∀ i∈A z,ucV.OrdGE (H+R*G i) (ω i) (y i) (ν i))
   (hmatch: ∀ z∈S,∀ i∈A z,(P z).eval (ω i)=(y i).eval z)
   (hb: ∀ z∈S,∀ ρ < r z,
    2*(ρ:ℤ)*((w:ℤ)-D - ∑ i∈A z,((μ i-1:ℕ):ℤ)) <
     (∑ i∈A z,(ν i:ℤ))-W):
   ∑ z∈S,r z≤H.natDegree*dR+R.natDegree*e:=by
- apply sum_theta_orders_le R H hirr hH hsmall dR e hRdeg hHdeg S P r m hcurve hderiv hr
+ apply uBOo R H hirr hH hsmall dR e hRdeg hHdeg S P r m hcurve hderiv hr
  intro z hz ρ hρ
  have hρm:ρ≤m:=by have:=hr z hz;omega
- apply coeff_theta_eq_zero_of_orders R H (P z) z D w W m ρ hRw hHw (hP z hz)
+ apply uAr0 R H (P z) z D w W m ρ hRw hHw (hP z hz)
   ω (A z) (fun i=> ν i+2*ρ*(μ i-1))
  ·intro i hi
-  exact theta_flat_order R H (G i) (ω i) z (P z) (y i) (μ i) (ν i) m ρ
+  exact uDiS R H (G i) (ω i) z (P z) (y i) (μ i) (ν i) m ρ
    (hμ z hz i hi) hρm (hRord z hz i hi) (hflat z hz i hi)
    (hmatch z hz i hi) (hcurve z hz) (hderiv z hz)
- ·exact forcing_inequality (A z) ν μ W w D ρ (hb z hz ρ hρ)
-end P64C6Step
+ ·exact uCEc (A z) ν μ W w D ρ (hb z hz ρ hρ)
+end uAoK
 end ProximityPrize.SubmissionBinaryLower
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower
-namespace P64C6Flat
-open Polynomial P64Found P64LineOrder Module
+namespace u9i
+open Polynomial ufW ucV Module
 variable {F:Type*} [Field F]
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-noncomputable def lineShiftLM (x:F) (y:F[X]):Tri →ₗ[F] Tri where
+noncomputable def uAF8 (x:F) (y:F[X]):Tri →ₗ[F] Tri where
  toFun R:=lineShift R x y
  map_add' R H:=by simp[lineShift,Polynomial.Bivariate.shift]
  map_smul' a R:=by simp[lineShift,Polynomial.Bivariate.shift,Algebra.smul_def]
@@ -1583,7 +1582,7 @@ noncomputable def constraints (R:Tri) (B:Finset (ℕ × ℕ × ℕ))
   ((B→F) × (∀ i,C i→F)) →ₗ[F] (∀ i,T i→F):=
  LinearMap.pi fun i=>
   let first:((B→F) × (∀ i,C i→F)) →ₗ[F] Tri:=
-   (lineShiftLM (x i) (y i)).comp
+   (uAF8 (x i) (y i)).comp
     ((comb3 B).comp (LinearMap.fst F (B→F) (∀ i,C i→F)))
   let second:((B→F) × (∀ i,C i→F)) →ₗ[F] Tri:=
    (LinearMap.mulLeft F (lineShift R (x i) (y i))).comp
@@ -1592,7 +1591,7 @@ noncomputable def constraints (R:Tri) (B:Finset (ℕ × ℕ × ℕ))
       (LinearMap.snd F (B→F) (∀ i,C i→F))))
   (extr3 (T i)).comp
    ((first+second):((B→F) × (∀ i,C i→F)) →ₗ[F] Tri)
-theorem exists_flat_coefficients (R:Tri) (B:Finset (ℕ × ℕ × ℕ))
+theorem uCBf (R:Tri) (B:Finset (ℕ × ℕ × ℕ))
   (C T:ι→Finset (ℕ × ℕ × ℕ)) (x:ι→F) (y:ι→F[X])
   (hcard:(∑ i,(T i).card)<B.card + ∑ i,(C i).card)
   (huniq: ∀ i (c:C i→F),
@@ -1621,7 +1620,7 @@ theorem exists_flat_coefficients (R:Tri) (B:Finset (ℕ × ℕ × ℕ))
   exact hi
  exact hv0 (Prod.ext hzero hg)
 end Kernel
-theorem cofactor_unique (S:Tri) (hS:S≠0) (s q d g:ℕ)
+theorem uBfo (S:Tri) (hS:S≠0) (s q d g:ℕ)
   (hSw:WtLE 0 q 1 d S) (C T:Finset (ℕ × ℕ × ℕ))
   (hCo: ∀ p∈C,p.1+p.2.1<s-tord S)
   (hCw: ∀ p∈C,q*p.2.1+p.2.2≤g)
@@ -1629,9 +1628,9 @@ theorem cofactor_unique (S:Tri) (hS:S≠0) (s q d g:ℕ)
   (c:C→F) (hc:extr3 T (S*comb3 C c)=0):c=0:=by
  classical
  let G:=comb3 C c
- have hGmem:G∈supp C:=comb3_mem_supp C c
+ have hGmem:G∈supp C:=u6f C c
  by_cases hG:G=0
- ·apply comb3_injective C
+ ·apply uAbB C
   simpa [G] using hG
  have hGw:WtLE 0 q 1 g G:=by
   intro a b l hn
@@ -1642,7 +1641,7 @@ theorem cofactor_unique (S:Tri) (hS:S≠0) (s q d g:ℕ)
  have hSGw:=hSw.mul hGw
  have hSG:S*G≠0:=mul_ne_zero hS hG
  have ho:s≤tord (S*G):=by
-  apply (le_tord_iff hSG).mpr
+  apply (u7c hSG).mpr
   intro a b hab
   ext l
   change c3 (S*G) a b l=0
@@ -1653,19 +1652,19 @@ theorem cofactor_unique (S:Tri) (hS:S≠0) (s q d g:ℕ)
    apply hT a b l hab
    simpa using hSGw a b l hn
  rw[tord_mul hS hG] at ho
- have hGo:=(le_tord_iff hG).mp (show s-tord S≤tord G by omega)
+ have hGo:=(u7c hG).mp (show s-tord S≤tord G by omega)
  funext p
  have hpair:=hGo p.1.1 p.1.2.1 (hCo p.1 p.2)
- have hentry:=c3_comb3 C c p.1.1 p.1.2.1 p.1.2.2
+ have hentry:=uADx C c p.1.1 p.1.2.1 p.1.2.2
  rw[dite_eq_left p.2] at hentry
  have hz:c3 G p.1.1 p.1.2.1 p.1.2.2=0:=by simp[c3,hpair]
  exact hentry.symm.trans hz
-end P64C6Flat
+end u9i
 end ProximityPrize.SubmissionBinaryLower
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower
-namespace P64C6Boxes
+namespace uwY
 private def tag (b:ℕ):ℕ × ℕ ↪ ℕ × ℕ × ℕ where
  toFun p:=(p.1,b,p.2)
  inj' p r h:=Prod.ext
@@ -1708,26 +1707,26 @@ theorem card_box (h:ℕ) (A L:ℕ→ℕ):
   exact hne (he1.1.symm.trans he2.1)
 def auxiliary (D W q e h:ℕ):Finset (ℕ × ℕ × ℕ):=
  box h (fun b=> W+1-D*b) (fun b=> e+1-q*b)
-lemma mem_auxiliary (D W q e h a b l:ℕ):
+lemma uAiP (D W q e h a b l:ℕ):
   (a,b,l)∈auxiliary D W q e h ↔
    b<h∧a+D*b≤W∧q*b+l≤e:=by
  rw[auxiliary,mem_box]
  omega
-theorem card_auxiliary (D W q e h:ℕ):
+theorem uBXN (D W q e h:ℕ):
   (auxiliary D W q e h).card =
    ∑ b∈Finset.range h,(W+1-D*b)*(e+1-q*b):=card_box _ _ _
 def conditions (s q e:ℕ):Finset (ℕ × ℕ × ℕ):=
  box s (fun b=> s-b) (fun b=> e+1-q*b)
-lemma mem_conditions (s q e a b l:ℕ):
+lemma uAGV (s q e a b l:ℕ):
   (a,b,l)∈conditions s q e↔a+b<s∧q*b+l≤e:=by
  rw[conditions,mem_box]
  omega
-theorem card_conditions (s q e:ℕ):
+theorem uBXS (s q e:ℕ):
   (conditions s q e).card = ∑ b∈Finset.range s,(s-b)*(e+1-q*b):=
  card_box _ _ _
-theorem auxiliary_lower (D W q e h:ℕ):
+theorem uAph (D W q e h:ℕ):
   h*(W-h*D)*(e-q*h)≤(auxiliary D W q e h).card:=by
- rw[card_auxiliary]
+ rw[uBXN]
  calc
   h*(W-h*D)*(e-q*h) =
     ∑ b∈Finset.range h,(W-h*D)*(e-q*h):=by simp[Nat.mul_assoc]
@@ -1741,16 +1740,16 @@ theorem auxiliary_lower (D W q e h:ℕ):
    ·rw[Nat.mul_comm h D]
     omega
    ·omega
-end P64C6Boxes
+end uwY
 end ProximityPrize.SubmissionBinaryLower
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower
-namespace P64C6Weights
-open Polynomial P64Found P64C6Flow P64C6Coordinates P64C6Boxes
+namespace ut7
+open Polynomial ufW uwZ ukO uwY
 variable {F:Type*} [Field F]
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-lemma weight_of_supp {T:Finset (ℕ × ℕ × ℕ)} {R:Tri} {α β γ k:ℕ}
+lemma uAnU {T:Finset (ℕ × ℕ × ℕ)} {R:Tri} {α β γ k:ℕ}
   (hR:R∈supp T) (hT: ∀ p∈T,α*p.1+β*p.2.1+γ*p.2.2≤k):
   WtLE α β γ k R:=by
  intro a b l hn
@@ -1764,7 +1763,7 @@ lemma weight_add {R H:Tri} {α β γ k:ℕ}
  ·apply hH a b l
   simpa [c3_add,hr] using hn
  ·exact hR a b l hr
-lemma parameter_weight_iff (R:Tri) (q e:ℕ):
+lemma uBAs (R:Tri) (q e:ℕ):
   WtLE 0 q 1 e R↔(((degGrading F).poly 0).poly q).mem e R:=by
  constructor
  ·intro h b a
@@ -1789,18 +1788,18 @@ lemma parameter_weight_iff (R:Tri) (q e:ℕ):
    change (((R.coeff b).coeff a).natDegree:ℤ)≤(e:ℤ)-b*q-a*0 at hb
    nlinarith
   simpa using (show q*b+l≤e by exact_mod_cast he)
-lemma lineShift_weight (R:Tri) (x:F) (y:F[X]) (q e:ℕ)
+lemma uw4 (R:Tri) (x:F) (y:F[X]) (q e:ℕ)
   (hR:WtLE 0 q 1 e R) (hy:y.natDegree≤q):
-  WtLE 0 q 1 e (P64LineOrder.lineShift R x y):=by
- apply (parameter_weight_iff _ q e).mpr
+  WtLE 0 q 1 e (ucV.lineShift R x y):=by
+ apply (uBAs _ q e).mpr
  change (((degGrading F).poly 0).poly q).mem e (shiftHom (Polynomial.C x) y R)
- apply shift_mem ((parameter_weight_iff R q e).mp hR)
+ apply shift_mem ((uBAs R q e).mp hR)
  ·exact Or.inr (by simp)
  ·exact Or.inr (by exact_mod_cast hy)
-lemma spatial_weight (R:Tri) (D W:ℕ) (hR:WtLE 1 D 0 W R):
-  P64Caps.Weighted.weightedSupportDegree R D≤W:=by
+lemma uBN9 (R:Tri) (D W:ℕ) (hR:WtLE 1 D 0 W R):
+  ucT.Weighted.ubm R D≤W:=by
  classical
- unfold P64Caps.Weighted.weightedSupportDegree
+ unfold ucT.Weighted.ubm
  apply Finset.sup_le
  intro b hb
  have hb0:R.coeff b≠0:=Polynomial.mem_support_iff.mp hb
@@ -1809,7 +1808,7 @@ lemma spatial_weight (R:Tri) (D W:ℕ) (hR:WtLE 1 D 0 W R):
  obtain ⟨l,hl⟩:=Polynomial.nonempty_support_iff.mpr ha0
  have h:=hR (R.coeff b).natDegree b l (Polynomial.mem_support_iff.mp hl)
  simpa using h
-lemma outer_degree_of_supp {T:Finset (ℕ × ℕ × ℕ)} {R:Tri} {h:ℕ}
+lemma uCdR {T:Finset (ℕ × ℕ × ℕ)} {R:Tri} {h:ℕ}
   (hne:R≠0) (hR:R∈supp T) (hT: ∀ p∈T,p.2.1<h):R.natDegree<h:=by
  have hb0:R.coeff R.natDegree≠0:=by simpa using Polynomial.leadingCoeff_ne_zero.mpr hne
  obtain ⟨a,ha⟩:=Polynomial.nonempty_support_iff.mpr hb0
@@ -1817,18 +1816,18 @@ lemma outer_degree_of_supp {T:Finset (ℕ × ℕ × ℕ)} {R:Tri} {h:ℕ}
  apply hT (a,R.natDegree,l)
  by_contra ht
  exact (Polynomial.mem_support_iff.mp hl) (hR a R.natDegree l ht)
-lemma auxiliary_caps {R:Tri} (D W q e h:ℕ) (hne:R≠0)
+lemma uAZr {R:Tri} (D W q e h:ℕ) (hne:R≠0)
   (hR:R∈supp (auxiliary D W q e h)):
-  P64Caps.Weighted.weightedSupportDegree R D≤W∧R.natDegree<h∧WtLE 0 q 1 e R:=by
- refine ⟨spatial_weight R D W (weight_of_supp hR ?_),outer_degree_of_supp hne hR ?_,
-  weight_of_supp hR ?_⟩
+  ucT.Weighted.ubm R D≤W∧R.natDegree<h∧WtLE 0 q 1 e R:=by
+ refine ⟨uBN9 R D W (uAnU hR ?_),uCdR hne hR ?_,
+  uAnU hR ?_⟩
  ·rintro ⟨a,b,l⟩ hp
-  simpa using ((mem_auxiliary D W q e h a b l).mp hp).2.1
+  simpa using ((uAiP D W q e h a b l).mp hp).2.1
  ·rintro ⟨a,b,l⟩ hp
-  exact ((mem_auxiliary D W q e h a b l).mp hp).1
+  exact ((uAiP D W q e h a b l).mp hp).1
  ·rintro ⟨a,b,l⟩ hp
-  simpa using ((mem_auxiliary D W q e h a b l).mp hp).2.2
-lemma order_of_constraints (R:Tri) (s q e:ℕ) (hR:WtLE 0 q 1 e R)
+  simpa using ((uAiP D W q e h a b l).mp hp).2.2
+lemma uCc9 (R:Tri) (s q e:ℕ) (hR:WtLE 0 q 1 e R)
   (hc:extr3 (conditions s q e) R=0):
   ∀ a b,a+b<s→(R.coeff b).coeff a=0:=by
  intro a b hab
@@ -1837,11 +1836,11 @@ lemma order_of_constraints (R:Tri) (s q e:ℕ) (hR:WtLE 0 q 1 e R)
  by_contra hn
  have hwt:=hR a b l hn
  have hp:(a,b,l)∈conditions s q e:=
-  (mem_conditions s q e a b l).mpr ⟨hab,by simpa using hwt⟩
+  (uAGV s q e a b l).mpr ⟨hab,by simpa using hwt⟩
  exact hn (congrFun hc ⟨(a,b,l),hp⟩)
 section Inverse
 variable {B:Type*} [CommRing B]
-lemma shiftHom_inverse (u v:B) (R:Polynomial (Polynomial B)):
+lemma uAlo (u v:B) (R:Polynomial (Polynomial B)):
   shiftHom u v (shiftHom (-u) (-v) R)=R:=by
  have hh:(shiftHom u v).comp (shiftHom (-u) (-v))=RingHom.id _:=by
   apply Polynomial.ringHom_ext
@@ -1850,13 +1849,13 @@ lemma shiftHom_inverse (u v:B) (R:Polynomial (Polynomial B)):
   ·simp[shiftHom,Polynomial.taylor_apply]
  exact RingHom.congr_fun hh R
 end Inverse
-end P64C6Weights
+end ut7
 end ProximityPrize.SubmissionBinaryLower
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower
-namespace P64C7Boxes
-open P64C6Boxes P64Found
+namespace u3d
+open uwY ufW
 def inputBox (s h q e:ℕ):Finset (ℕ × ℕ × ℕ):=
  box h (fun _=> s) (fun b=> e+1-q*b)
 def broadBox (s h q e:ℕ):Finset (ℕ × ℕ × ℕ):=inputBox s (h+s) q (e+q*s)
@@ -1869,35 +1868,35 @@ lemma mem_input (s h q e a b l:ℕ):
 lemma mem_broad (s h q e a b l:ℕ):
   (a,b,l)∈broadBox s h q e↔a<s∧b<h+s∧q*b+l≤e+q*s:=
  mem_input s (h+s) q (e+q*s) a b l
-lemma mem_multiples (s q d e a b l:ℕ):
+lemma uAiQ (s q d e a b l:ℕ):
   (a,b,l)∈multiplesBox s q d e↔a<s∧b<s∧d+q*b+l≤e+q*s:=by
  rw[multiplesBox,mem_box]
  omega
 lemma card_input (s h q e:ℕ):
   (inputBox s h q e).card = ∑ b∈Finset.range h,s*(e+1-q*b):=card_box _ _ _
 variable {F:Type*} [Field F]
-end P64C7Boxes
+end u3d
 end ProximityPrize.SubmissionBinaryLower
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower
-namespace P64C7Lift
-open Polynomial P64Found P64C7 P64C7Boxes
+namespace uAoN
+open Polynomial ufW P64C7 u3d
 variable {F:Type*} [Field F]
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
 local notation "Frac" => FractionRing (Polynomial F)
-end P64C7Lift
+end uAoN
 end ProximityPrize.SubmissionBinaryLower
 end
 namespace ProximityPrize.SubmissionBinaryLower
-namespace P64C7Multiples
-open Polynomial P64Found P64C7Boxes P64C7Truncation Module
+namespace uAY4
+open Polynomial ufW u3d u9n Module
 variable {F:Type*} [Field F]
 noncomputable local instance:CommRing (Polynomial F):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial F)):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial (Polynomial F))):=AddMonoidAlgebra.commRing
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-lemma product_covered (S G:Tri) (s h q d e:ℕ) (hY:S.natDegree≤h)
+lemma uDAH (S G:Tri) (s h q d e:ℕ) (hY:S.natDegree≤h)
   (hW:WtLE 0 q 1 d S) (hG:G∈supp (multiplesBox s q d e))
   (a b l:ℕ) (ha:a<s) (hne:c3 (S*G) a b l≠0):
   (a,b,l)∈broadBox s h q e:=by
@@ -1918,7 +1917,7 @@ lemma product_covered (S G:Tri) (s h q d e:ℕ) (hY:S.natDegree≤h)
  have hp:(aa.2,bb.2,ll.2)∈multiplesBox s q d e:=by
   by_contra hp
   exact hg (hG aa.2 bb.2 ll.2 hp)
- have hM:=(mem_multiples s q d e aa.2 bb.2 ll.2).mp hp
+ have hM:=(uAiQ s q d e aa.2 bb.2 ll.2).mp hp
  have hS:=hW aa.1 bb.1 ll.1 hs
  have hb:=Finset.HasAntidiagonal.mem_antidiagonal.mp hbb
  have hl:=Finset.HasAntidiagonal.mem_antidiagonal.mp hll
@@ -1931,12 +1930,12 @@ lemma product_covered (S G:Tri) (s h q d e:ℕ) (hY:S.natDegree≤h)
 noncomputable def quotientMap (s:ℕ) (S:Tri) (BT:Finset (ℕ × ℕ × ℕ)):
   supp (F:=F) BT →ₗ[F] (Tri ⧸ residualIdeal s S):=
  (Ideal.Quotient.mkₐ F (residualIdeal s S)).toLinearMap.domRestrict (supp BT)
-end P64C7Multiples
+end uAY4
 end ProximityPrize.SubmissionBinaryLower
 section
 namespace ProximityPrize.SubmissionBinaryLower
-namespace P64C7Rank
-open Polynomial P64Found P64C7 P64C7Boxes P64C7Truncation P64C7Multiples P64C7Lift Module
+namespace uADV
+open Polynomial ufW P64C7 u3d u9n uAY4 uAoN Module
 variable {F:Type*} [Field F]
 noncomputable local instance:CommRing (Polynomial F):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial F)):=AddMonoidAlgebra.commRing
@@ -1962,14 +1961,14 @@ noncomputable def phi (S:Tri) (s h q e:ℕ):
   supp (F:=F) (inputBox s h q e) →ₗ[F] (Tri ⧸ residualIdeal s S):=
  (Ideal.Quotient.mkₐ F (residualIdeal s S)).toLinearMap.comp
   ((LinearMap.mulLeft F ((Polynomial.X:Tri)^s)).comp (supp (inputBox s h q e)).subtype)
-end P64C7Rank
+end uADV
 end ProximityPrize.SubmissionBinaryLower
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower
-namespace P64C7Counts
-open P64Found P64C7 P64C7Boxes P64C7Rank Module
-lemma input_upper (s h q e:ℕ):(inputBox s h q e).card≤s*h*(e+1):=by
+namespace uAoM
+open ufW P64C7 u3d uADV Module
+lemma uCOX (s h q e:ℕ):(inputBox s h q e).card≤s*h*(e+1):=by
  rw[card_input]
  calc
   _ ≤ ∑ _∈Finset.range h,s*(e+1):=
@@ -1977,14 +1976,14 @@ lemma input_upper (s h q e:ℕ):(inputBox s h q e).card≤s*h*(e+1):=by
   _=_:=by simp[Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm]
 variable {F:Type*} [Field F]
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-end P64C7Counts
+end uAoM
 end ProximityPrize.SubmissionBinaryLower
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower
-namespace P64C7Auxiliary
-open Polynomial P64Found P64LineOrder P64C6Coordinates P64C6Weights P64C6Boxes
- P64C7Truncation P64C7Boxes P64C7Rank Module
+namespace u9l
+open Polynomial ufW ucV ukO ut7 uwY
+ u9n u3d uADV Module
 variable {F:Type*} [Field F]
 noncomputable local instance:CommRing (Polynomial F):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial F)):=AddMonoidAlgebra.commRing
@@ -1995,7 +1994,7 @@ noncomputable def yLine (y:F[X]):Tri:=
  Polynomial.X-Polynomial.C (Polynomial.C y)
 def Residual (R H:Tri) (x:F) (y:F[X]) (s:ℕ):Prop:=
  ∃ A B:Tri,yLine y^s*H=xLine x^s*A+R*B
-lemma lineShift_degree_le (R:Tri) (x:F) (y:F[X]):
+lemma uAUj (R:Tri) (x:F) (y:F[X]):
   (lineShift R x y).natDegree≤R.natDegree:=by
  change (Polynomial.map _ (Polynomial.taylor _ R)).natDegree≤R.natDegree
  exact Polynomial.natDegree_map_le.trans_eq (Polynomial.natDegree_taylor R _)
@@ -2003,9 +2002,9 @@ noncomputable def restriction (x:F) (y:F[X]) (D W q e h s:ℕ):
   supp (F:=F) (auxiliary D W q e h) →ₗ[F] supp (F:=F) (inputBox s h q e):=
  LinearMap.codRestrict (supp (inputBox s h q e))
   ((cut (inputBox s h q e)).comp
-   ((P64C6Flat.lineShiftLM x y).comp (supp (auxiliary D W q e h)).subtype))
+   ((u9i.uAF8 x y).comp (supp (auxiliary D W q e h)).subtype))
   (fun H=> cut_mem _ _)
-lemma shift_covered (x:F) (y:F[X]) (D W q e h s:ℕ)
+lemma uDLU (x:F) (y:F[X]) (D W q e h s:ℕ)
   (hy:y.natDegree≤q) (H:Tri) (hH:H∈supp (auxiliary D W q e h)):
   ∀ a b l,a<s→c3 (lineShift H x y) a b l≠0 →
    (a,b,l)∈inputBox s h q e:=by
@@ -2013,21 +2012,21 @@ lemma shift_covered (x:F) (y:F[X]) (D W q e h s:ℕ)
  have hne:H≠0:=by
   intro hz
   simp[hz,lineShift,Polynomial.Bivariate.shift,c3] at hn
- have hc:=auxiliary_caps D W q e h hne hH
- have hw:=lineShift_weight H x y q e hc.2.2 hy a b l hn
+ have hc:=uAZr D W q e h hne hH
+ have hw:=uw4 H x y q e hc.2.2 hy a b l hn
  have hb0:(lineShift H x y).coeff b≠0:=by
   intro hz
   simp[c3,hz] at hn
- have hb:=(Polynomial.le_natDegree_of_ne_zero hb0).trans (lineShift_degree_le H x y)
+ have hb:=(Polynomial.le_natDegree_of_ne_zero hb0).trans (uAUj H x y)
  exact (mem_input s h q e a b l).mpr ⟨ha,hb.trans_lt hc.2.1,by simpa using hw⟩
-lemma residual_of_mem (R H:Tri) (x:F) (y:F[X]) (s:ℕ)
+lemma uDHf (R H:Tri) (x:F) (y:F[X]) (s:ℕ)
   (hm:(Polynomial.X:Tri)^s*lineShift H x y∈residualIdeal s (lineShift R x y)):
   Residual R H x y s:=by
  obtain ⟨A,B,he⟩:=Ideal.mem_span_pair.mp hm
  let inv:=shiftHom (-(Polynomial.C x)) (-y)
  have hi (G:Tri):inv (lineShift G x y)=G:=by
   change shiftHom (-(Polynomial.C x)) (-y) (shiftHom (Polynomial.C x) y G)=G
-  simpa [inv] using shiftHom_inverse (-(Polynomial.C x)) (-y) G
+  simpa [inv] using uAlo (-(Polynomial.C x)) (-y) G
  have hx:inv (U:Tri)=xLine x:=by
   simp[inv,U,xLine,shiftHom,Polynomial.taylor_apply,sub_eq_add_neg]
  have hv:inv (Polynomial.X:Tri)=yLine y:=by
@@ -2035,16 +2034,16 @@ lemma residual_of_mem (R H:Tri) (x:F) (y:F[X]) (s:ℕ)
  have he':=congrArg inv he
  simp only[map_add,map_mul,map_pow,hi,hx,hv] at he'
  exact ⟨inv A,inv B,by simpa only [mul_comm] using he'.symm⟩
-end P64C7Auxiliary
+end u9l
 end ProximityPrize.SubmissionBinaryLower
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower
-namespace P64C7Residual
-open Polynomial P64C6Coordinates P64C7Auxiliary BCHKSSubstitutionVanish
+namespace uAY6
+open Polynomial ukO u9l BCHKSSubstitutionVanish
 section Cancellation
 variable {B:Type*} [CommRing B] [IsDomain B]
-theorem cancel_coefficients (π:B) (hπ:Prime π) (s m:ℕ)
+theorem uBW0 (π:B) (hπ:Prime π) (s m:ℕ)
   (g h:PowerSeries B) (hunit: ¬ π∣PowerSeries.constantCoeff g)
   (hprod: ∀ ρ≤m,π^s∣PowerSeries.coeff ρ (g*h)):
   ∀ ρ≤m,π^s∣PowerSeries.coeff ρ h:=by
@@ -2075,15 +2074,15 @@ end Cancellation
 variable {F:Type*} [Field F]
 noncomputable local instance:CommRing (Polynomial F):=AddMonoidAlgebra.commRing
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-lemma theta_xLine (R:Tri) (P:F[X]) (x z:F) (m:ℕ):
+lemma uDiU (R:Tri) (P:F[X]) (x z:F) (m:ℕ):
   theta R P z m (xLine x)=PowerSeries.C (Polynomial.X-Polynomial.C x):=by
- rw[theta_eq_curveEval]
- simp[xLine,reorder,P64C6Res.curveEval,P64C6Flow.Ev,
+ rw[uAmn]
+ simp[xLine,reorder,u9j.curveEval,uwZ.Ev,
   Polynomial.Bivariate.swap_Y,Polynomial.Bivariate.swap_C_C]
-lemma triEval_yLine (P y:F[X]) (z:F):
+lemma uDyi (P y:F[X]) (z:F):
   triEval (yLine y) z P=P-Polynomial.C (y.eval z):=by
  simp[yLine,triEval,specializeZ]
-theorem theta_residual_order (R H:Tri) (x z:F) (P y:F[X]) (s m ρ:ℕ)
+theorem uDiT (R H:Tri) (x z:F) (P y:F[X]) (s m ρ:ℕ)
   (hflat:Residual R H x y s) (hmiss:P.eval x≠y.eval z)
   (hcurve:triEval R z P=0) (hρ:ρ≤m):
   (Polynomial.X-Polynomial.C x)^s∣PowerSeries.coeff ρ (theta R P z m H):=by
@@ -2094,20 +2093,20 @@ theorem theta_residual_order (R H:Tri) (x z:F) (P y:F[X]) (s m ρ:ℕ)
   rw[Polynomial.dvd_iff_isRoot]
   change ¬ Polynomial.eval x (PowerSeries.constantCoeff g)=0
   dsimp[g]
-  rw[map_pow,constantCoeff_theta,triEval_yLine]
+  rw[map_pow,uBhK,uDyi]
   simpa using pow_ne_zero s (sub_ne_zero.mpr hmiss)
- apply cancel_coefficients π (Polynomial.prime_X_sub_C x) s m g (theta R P z m H) hunit
+ apply uBW0 π (Polynomial.prime_X_sub_C x) s m g (theta R P z m H) hunit
   (fun k hk=> ?_) ρ hρ
  have hmul:(PowerSeries.X:PowerSeries (F[X]))^(m+1)∣theta R P z m (R*B):=by
   rw[map_mul]
   exact dvd_mul_of_dvd_left (theta_self R P z m hcurve) _
  have hz:=PowerSeries.X_pow_dvd_iff.mp hmul k (by omega)
  have ht:=congrArg (theta R P z m) he
- rw[map_mul,map_pow,map_add,map_mul,map_pow,theta_xLine] at ht
+ rw[map_mul,map_pow,map_add,map_mul,map_pow,uDiU] at ht
  change g*theta R P z m H=_ at ht
  rw[ht,map_add,hz,add_zero,← map_pow,PowerSeries.coeff_C_mul]
  exact dvd_mul_right _ _
-end P64C7Residual
+end uAY6
 end ProximityPrize.SubmissionBinaryLower
 end
 end

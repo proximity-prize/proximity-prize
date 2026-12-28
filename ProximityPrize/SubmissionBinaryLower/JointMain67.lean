@@ -1,18 +1,17 @@
 import ProximityPrize.SubmissionBinaryLower.Squeeze67
 import ProximityPrize.SubmissionBinaryLower.Unit67
 import ProximityPrize.SubmissionBinaryLower.JQuart65
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section UnitMap67
 section EarlierProof
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 5000
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.A67
-open Polynomial B6444Field
+namespace ProximityPrize.SubmissionBinaryLower.ucG.A67
+open Polynomial ucw
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
-
-private theorem lower67 {m:ℕ} {a:F[X]} {x:F} (u:a.eval x=0) (d:a.natDegree≤m):
+private theorem unU {m:ℕ} {a:F[X]} {x:F} (u:a.eval x=0) (d:a.natDegree≤m):
  ∃r:F[X],a=(Polynomial.X-C x)*r ∧ r.natDegree≤m-1 ∧ (a≠0→0<m):=by
  obtain ⟨r,e⟩:=dvd_iff_isRoot.mpr (show a.IsRoot x from u)
  refine ⟨r,e,?_⟩
@@ -21,8 +20,7 @@ private theorem lower67 {m:ℕ} {a:F[X]} {x:F} (u:a.eval x=0) (d:a.natDegree≤m
   simp [zr,e]
  rw[e,natDegree_mul (X_sub_C_ne_zero x) zr,natDegree_X_sub_C] at d
  exact ⟨by omega,fun _=>by omega⟩
-
-theorem primitive67 [IsAlgClosed F] [PerfectRing F 2] (η:BF64 →+* F)
+theorem uAkh [IsAlgClosed F] [PerfectRing F 2] (η:BF64 →+* F)
  {e p a b c d f g:F[X]} {m:ℕ}
  (cp:IsCoprime e p) (en:e≠0) (top:246≤max p.natDegree e.natDegree)
  (dp:p.natDegree≤269) (de:e.natDegree≤269) (dm:m≤22)
@@ -30,16 +28,16 @@ theorem primitive67 [IsAlgClosed F] [PerfectRing F 2] (η:BF64 →+* F)
  (dd:d.natDegree≤m) (df:f.natDegree≤m) (dg:g.natDegree≤m)
  (nz:a≠0∨b≠0∨(c≠0∧e.natDegree≤21))
  (low:(a*p^2+b*p*e+c*e^2)*linear η rowH+(d*p^2+f*p*e+g*e^2)=0)
- (high:p*(a^64*(linear η lowIndex4)^2+b^64*linear η lowIndex4+c^64)=
-  e*(linear η rowY*(a^64*(linear η lowIndex4)^2+b^64*linear η lowIndex4+c^64)+
-  (d^64*(linear η lowIndex4)^2+f^64*linear η lowIndex4+g^64))):False:=by
+ (high:p*(a^64*(linear η ueg)^2+b^64*linear η ueg+c^64)=
+  e*(linear η rowY*(a^64*(linear η ueg)^2+b^64*linear η ueg+c^64)+
+  (d^64*(linear η ueg)^2+f^64*linear η ueg+g^64))):False:=by
  induction m using Nat.strong_induction_on generalizing a b c d f g with
  | ind m ih=>
   by_cases prim:Prim67 a b c d f g
-  ·have dl:∀x:F,(derivative (linear η lowIndex4)).eval x≠0:=by
-    obtain ⟨r,nr,eq⟩:=derivLow67 η
+  ·have dl:∀x:F,(derivative (linear η ueg)).eval x≠0:=by
+    obtain ⟨r,nr,eq⟩:=u1v η
     intro x;rw[eq,eval_C];exact nr
-   obtain ⟨za,zb,hp,dd',df',dg',M,mn,eq,cap⟩:=squeeze67 (shape67 η) (degH67 η) dl
+   obtain ⟨za,zb,hp,dd',df',dg',M,mn,eq,cap⟩:=uDdp (unt η) (degH67 η) dl
      cp en top dp de (da.trans dm) (db.trans dm) (dc.trans dm) (dd.trans dm) (df.trans dm)
      (dg.trans dm) (nz.imp_right (fun h=> h.imp_right And.left)) prim low high
    obtain ⟨cn,es⟩:c≠0∧e.natDegree≤21:=by simpa only[za,zb,ne_eq,not_true_eq_false,false_or] using nz
@@ -49,12 +47,12 @@ theorem primitive67 [IsAlgClosed F] [PerfectRing F 2] (η:BF64 →+* F)
   unfold Prim67 at prim
   push Not at prim
   obtain ⟨x,za,zb,zc,zd,zf,zg,_⟩:=prim
-  obtain ⟨A,ea,ua,ha⟩:=lower67 za da
-  obtain ⟨B,eb,ub,hb⟩:=lower67 zb db
-  obtain ⟨C₀,ec,uc,hc⟩:=lower67 zc dc
-  obtain ⟨D,ed,ud,_⟩:=lower67 zd dd
-  obtain ⟨V,ef,uf,_⟩:=lower67 zf df
-  obtain ⟨G,eg,ug,_⟩:=lower67 zg dg
+  obtain ⟨A,ea,ua,ha⟩:=unU za da
+  obtain ⟨B,eb,ub,hb⟩:=unU zb db
+  obtain ⟨C₀,ec,uc,hc⟩:=unU zc dc
+  obtain ⟨D,ed,ud,_⟩:=unU zd dd
+  obtain ⟨V,ef,uf,_⟩:=unU zf df
+  obtain ⟨G,eg,ug,_⟩:=unU zg dg
   have pos:0<m:=nz.elim ha (fun h=>h.elim hb (fun t=>hc t.1))
   apply ih (m-1) (by omega) (by omega) ua ub uc ud uf ug
   ·rw[ea,eb,ec] at nz
@@ -67,17 +65,15 @@ theorem primitive67 [IsAlgClosed F] [PerfectRing F 2] (η:BF64 →+* F)
   simp only[mul_pow] at high
   linear_combination high
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet.A67
+end ProximityPrize.SubmissionBinaryLower.ucG.A67
 end EarlierProof
-
 set_option maxHeartbeats 1400000
 set_option maxRecDepth 6000
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.A67
-open Polynomial B6444Field
+namespace ProximityPrize.SubmissionBinaryLower.ucG.A67
+open Polynomial ucw
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
-
-theorem reject67 (η:BF64 →+* F)
+theorem uAlB (η:BF64 →+* F)
  {e p a b c d f g:F[X]}
  (cp:IsCoprime e p) (en:e≠0) (top:246≤max p.natDegree e.natDegree)
  (dp:p.natDegree≤269) (de:e.natDegree≤269)
@@ -85,9 +81,9 @@ theorem reject67 (η:BF64 →+* F)
  (dd:d.natDegree≤22) (df:f.natDegree≤22) (dg:g.natDegree≤22)
  (nz:a≠0∨b≠0∨(c≠0∧e.natDegree≤21))
  (low:(a*p^2+b*p*e+c*e^2)*linear η rowH+(d*p^2+f*p*e+g*e^2)=0)
- (high:p*(a^64*(linear η lowIndex4)^2+b^64*linear η lowIndex4+c^64)=
-  e*(linear η rowY*(a^64*(linear η lowIndex4)^2+b^64*linear η lowIndex4+c^64)+
-  (d^64*(linear η lowIndex4)^2+f^64*linear η lowIndex4+g^64))):False:=by
+ (high:p*(a^64*(linear η ueg)^2+b^64*linear η ueg+c^64)=
+  e*(linear η rowY*(a^64*(linear η ueg)^2+b^64*linear η ueg+c^64)+
+  (d^64*(linear η ueg)^2+f^64*linear η ueg+g^64))):False:=by
  let L:=AlgebraicClosure F
  let σ:=algebraMap F L
  let φ:F[X]→+*L[X]:=mapRingHom σ
@@ -98,7 +94,7 @@ theorem reject67 (η:BF64 →+* F)
   rw[leval_map]
   have cm:φ.comp (C.comp η)=C.comp (σ.comp η):=by ext t;simp[φ]
   rw[cm];simp[φ]
- apply primitive67 (m:=22) (a:=φ a) (b:=φ b) (c:=φ c) (d:=φ d) (f:=φ f) (g:=φ g)
+ apply uAkh (m:=22) (a:=φ a) (b:=φ b) (c:=φ c) (d:=φ d) (f:=φ f) (g:=φ g)
    (σ.comp η) (cp.map φ) (nn en) (by rwa[hd,hd]) (by rwa[hd]) (by rwa[hd])
    le_rfl (by rwa[hd]) (by rwa[hd]) (by rwa[hd]) (by rwa[hd]) (by rwa[hd]) (by rwa[hd])
  ·rw[hd]
@@ -106,21 +102,19 @@ theorem reject67 (η:BF64 →+* F)
  ·simpa only[map_add,map_mul,map_pow,map_zero,hl] using congrArg φ low
  simpa only[map_add,map_mul,map_pow,hl] using congrArg φ high
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet.A67
+end ProximityPrize.SubmissionBinaryLower.ucG.A67
 end UnitMap67
-
 section UnitProject67
 section EarlierProof
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 6600
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.A67
-open Polynomial B6444Field J65
+namespace ProximityPrize.SubmissionBinaryLower.ucG.A67
+open Polynomial ucw J65
 open scoped BigOperators Classical
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
-
 private theorem lift67 {x y a r:F[X]} (cp:IsCoprime y x)
- (dy:3200<y.natDegree) (da:a.natDegree≤3200) (k:ℕ) (e:a*x^k+r*y=0):
+ (dy:3272<y.natDegree) (da:a.natDegree≤3272) (k:ℕ) (e:a*x^k+r*y=0):
  a=0∧r=0:=by
  have w:y∣a*x^k:=⟨-r,by linear_combination e⟩
  have wa:y∣a:=(cp.pow_right).dvd_of_dvd_mul_right w
@@ -130,11 +124,10 @@ private theorem lift67 {x y a r:F[X]} (cp:IsCoprime y x)
  have ny:y≠0:=by intro q;rw[q,natDegree_zero] at dy;omega
  rw[z,zero_mul,zero_add] at e
  exact ⟨z,(mul_eq_zero.mp e).resolve_right ny⟩
-
-private theorem clear67 {a b c d f x y:F[X]} (cp:IsCoprime y x)
- (dy:3200<y.natDegree)
- (da:a.natDegree≤3200) (db:b.natDegree≤3200) (dc:c.natDegree≤3200)
- (dd:d.natDegree≤3200) (df:f.natDegree≤3200)
+private theorem uAD8 {a b c d f x y:F[X]} (cp:IsCoprime y x)
+ (dy:3272<y.natDegree)
+ (da:a.natDegree≤3272) (db:b.natDegree≤3272) (dc:c.natDegree≤3272)
+ (dd:d.natDegree≤3272) (df:f.natDegree≤3272)
  (eq:a*x^4+b*x^3*y+c*x^2*y^2+d*x*y^3+f*y^4=0):
  a=0∧b=0∧c=0∧d=0∧f=0:=by
  obtain ⟨za,z⟩:=lift67 (r:=b*x^3+c*x^2*y+d*x*y^2+f*y^3) cp dy da 4 (by linear_combination eq)
@@ -142,54 +135,53 @@ private theorem clear67 {a b c d f x y:F[X]} (cp:IsCoprime y x)
  obtain ⟨zc,z⟩:=lift67 (r:=d*x+f*y) cp dy dc 2 (by linear_combination z)
  obtain ⟨zd,zf⟩:=lift67 (r:=f) cp dy dd 1 (by linear_combination z)
  exact ⟨za,zb,zc,zd,zf⟩
-
-theorem specialize67 {A B C₀ D E G a b c d f g x y:F[X]} (cp:IsCoprime y x)
- (top:3200<max x.natDegree y.natDegree)
- (dA:A.natDegree≤1600)
- (dB:B.natDegree≤1600)
- (dC₀:C₀.natDegree≤1600)
- (dD:D.natDegree≤1600)
- (dE:E.natDegree≤1600)
- (dG:G.natDegree≤1600)
- (da:a.natDegree≤1600)
- (db:b.natDegree≤1600)
- (dc:c.natDegree≤1600)
- (dd:d.natDegree≤1600)
- (df:f.natDegree≤1600)
- (dg:g.natDegree≤1600)
+theorem uAXP {A B C₀ D E G a b c d f g x y:F[X]} (cp:IsCoprime y x)
+ (top:3272<max x.natDegree y.natDegree)
+ (dA:A.natDegree≤1636)
+ (dB:B.natDegree≤1636)
+ (dC₀:C₀.natDegree≤1636)
+ (dD:D.natDegree≤1636)
+ (dE:E.natDegree≤1636)
+ (dG:G.natDegree≤1636)
+ (da:a.natDegree≤1636)
+ (db:b.natDegree≤1636)
+ (dc:c.natDegree≤1636)
+ (dd:d.natDegree≤1636)
+ (df:f.natDegree≤1636)
+ (dg:g.natDegree≤1636)
  (eq:form65 A B C₀ x y*form65 d f g x y=form65 D E G x y*form65 a b c x y) (l:F[X]):
  form65 A B C₀ l 1*form65 d f g l 1=form65 D E G l 1*form65 a b c l 1:=by
  unfold form65 at *
  let q0:=(A*d)-(D*a)
- have h0:q0.natDegree≤3200:=by
+ have h0:q0.natDegree≤3272:=by
   unfold q0
   apply (natDegree_sub_le _ _).trans
   apply max_le
   ·exact (natDegree_mul_le.trans (Nat.add_le_add dA dd))
   ·exact (natDegree_mul_le.trans (Nat.add_le_add dD da))
  let q1:=(A*f+B*d)-(D*b+E*a)
- have h1:q1.natDegree≤3200:=by
+ have h1:q1.natDegree≤3272:=by
   unfold q1
   apply (natDegree_sub_le _ _).trans
   apply max_le
   ·exact ((natDegree_add_le _ _).trans (max_le (natDegree_mul_le.trans (Nat.add_le_add dA df)) (natDegree_mul_le.trans (Nat.add_le_add dB dd))))
   ·exact ((natDegree_add_le _ _).trans (max_le (natDegree_mul_le.trans (Nat.add_le_add dD db)) (natDegree_mul_le.trans (Nat.add_le_add dE da))))
  let q2:=(A*g+B*f+C₀*d)-(D*c+E*b+G*a)
- have h2:q2.natDegree≤3200:=by
+ have h2:q2.natDegree≤3272:=by
   unfold q2
   apply (natDegree_sub_le _ _).trans
   apply max_le
   ·exact ((natDegree_add_le _ _).trans (max_le ((natDegree_add_le _ _).trans (max_le (natDegree_mul_le.trans (Nat.add_le_add dA dg)) (natDegree_mul_le.trans (Nat.add_le_add dB df)))) (natDegree_mul_le.trans (Nat.add_le_add dC₀ dd))))
   ·exact ((natDegree_add_le _ _).trans (max_le ((natDegree_add_le _ _).trans (max_le (natDegree_mul_le.trans (Nat.add_le_add dD dc)) (natDegree_mul_le.trans (Nat.add_le_add dE db)))) (natDegree_mul_le.trans (Nat.add_le_add dG da))))
  let q3:=(B*g+C₀*f)-(E*c+G*b)
- have h3:q3.natDegree≤3200:=by
+ have h3:q3.natDegree≤3272:=by
   unfold q3
   apply (natDegree_sub_le _ _).trans
   apply max_le
   ·exact ((natDegree_add_le _ _).trans (max_le (natDegree_mul_le.trans (Nat.add_le_add dB dg)) (natDegree_mul_le.trans (Nat.add_le_add dC₀ df))))
   ·exact ((natDegree_add_le _ _).trans (max_le (natDegree_mul_le.trans (Nat.add_le_add dE dc)) (natDegree_mul_le.trans (Nat.add_le_add dG db))))
  let q4:=(C₀*g)-(G*c)
- have h4:q4.natDegree≤3200:=by
+ have h4:q4.natDegree≤3272:=by
   unfold q4
   apply (natDegree_sub_le _ _).trans
   apply max_le
@@ -197,11 +189,11 @@ theorem specialize67 {A B C₀ D E G a b c d f g x y:F[X]} (cp:IsCoprime y x)
   ·exact (natDegree_mul_le.trans (Nat.add_le_add dG dc))
  have z:q0=0∧q1=0∧q2=0∧q3=0∧q4=0:=by
   rcases lt_max_iff.mp top with u|u
-  ·obtain ⟨z4,z3,z2,z1,z0⟩:=clear67 cp.symm u h4 h3 h2 h1 h0 (by
+  ·obtain ⟨z4,z3,z2,z1,z0⟩:=uAD8 cp.symm u h4 h3 h2 h1 h0 (by
     unfold q0 q1 q2 q3 q4
     linear_combination eq)
    exact ⟨z0,z1,z2,z3,z4⟩
-  apply clear67 cp u h0 h1 h2 h3 h4
+  apply uAD8 cp u h0 h1 h2 h3 h4
   unfold q0 q1 q2 q3 q4
   linear_combination eq
  obtain ⟨z0,z1,z2,z3,z4⟩:=z
@@ -212,17 +204,16 @@ theorem specialize67 {A B C₀ D E G a b c d f g x y:F[X]} (cp:IsCoprime y x)
  unfold q4 at z4
  linear_combination l^4*z0+l^3*z1+l^2*z2+l*z3+z4
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet.A67
+end ProximityPrize.SubmissionBinaryLower.ucG.A67
 end EarlierProof
-
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 6600
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.A67
-open Polynomial B6444Field J65
+namespace ProximityPrize.SubmissionBinaryLower.ucG.A67
+open Polynomial ucw J65
 open scoped BigOperators Classical
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
-open B6407SeedResidue
+open uoI
 private theorem filterMul (i:ℕ) (p q:F[X]):
   residue 64 i (p*q^64)=residue 64 i p*q^64:=by
  ext n
@@ -234,7 +225,7 @@ private theorem filterMul (i:ℕ) (p q:F[X]):
   dsimp only
   by_cases z:(q^64).coeff v=0
   ·rw[z,mul_zero,mul_zero]
-  obtain ⟨k,hk,_⟩:=support_pow q 6 v z
+  obtain ⟨k,hk,_⟩:=uiL q 6 v z
   norm_num at hk
   rw[coeff_residue,ite_eq_left (show u%64=i by omega)]
  symm
@@ -244,7 +235,7 @@ private theorem filterMul (i:ℕ) (p q:F[X]):
  dsimp only
  by_cases z:(q^64).coeff v=0
  ·rw[z,mul_zero]
- obtain ⟨k,hk,_⟩:=support_pow q 6 v z
+ obtain ⟨k,hk,_⟩:=uiL q 6 v z
  norm_num at hk
  rw[coeff_residue,ite_eq_right (show u%64≠i by omega),zero_mul]
 private theorem rootAux [PerfectRing F 2] (i:ℕ) (p:F[X]):
@@ -285,7 +276,6 @@ private theorem root [PerfectRing F 2] (i:ℕ) (p:F[X]):
  rw[e,natDegree_mul (pow_ne_zero _ X_ne_zero) (pow_ne_zero _ zero),
   natDegree_X_pow,natDegree_pow] at bound
  omega
-
 private theorem project {A B C₀ a b c:F[X]} {i:ℕ} (p e:F[X])
  (ea:residue 64 i A=Polynomial.X^i*a^64)
  (eb:residue 64 i B=Polynomial.X^i*b^64)
@@ -296,14 +286,12 @@ private theorem project {A B C₀ a b c:F[X]} {i:ℕ} (p e:F[X])
    pow_mul,pow_mul,filterMul,filterMul,filterMul,filterMul,ea,eb,ec]
  rw[show (64:ℕ)=2^6 by decide,add_pow_char_pow _ _ 2,add_pow_char_pow _ _ 2]
  ring
-
-private theorem raise67 (a b c p e:F[X]):
+private theorem uAHX (a b c p e:F[X]):
  (form65 a b c p e)^64=form65 (a^64) (b^64) (c^64) (p^64) (e^64):=by
  unfold form65
  rw[show (64:ℕ)=2^6 by decide,add_pow_char_pow _ _ 2,add_pow_char_pow _ _ 2]
  ring
-
-private theorem choose65 {A B:F[X]} (nz:A≠0∨B≠0):
+private theorem uvW {A B:F[X]} (nz:A≠0∨B≠0):
  ∃ i:ℕ,residue 64 i A≠0∨residue 64 i B≠0:=by
  have aux (x:F[X]) (nx:x≠0):residue 64 (x.natDegree%64) x≠0:=by
   intro z
@@ -313,25 +301,24 @@ private theorem choose65 {A B:F[X]} (nz:A≠0∨B≠0):
  rcases nz with h|h
  ·exact ⟨_,Or.inl (aux _ h)⟩
  exact ⟨_,Or.inr (aux _ h)⟩
-
-theorem minor67 [PerfectRing F 2] (η:BF64 →+* F)
+theorem uAiS [PerfectRing F 2] (η:BF64 →+* F)
  {A B C₀ D E G p e:F[X]}
  (dA:A.natDegree≤1409) (dB:B.natDegree≤1409) (dC:C₀.natDegree≤1409)
  (dD:D.natDegree≤1409) (dE:E.natDegree≤1409) (dG:G.natDegree≤1441)
  (nz:A≠0∨B≠0∨(C₀≠0∧e.natDegree≤21)) (dp:p.natDegree≤269) (de67:e.natDegree≤269) (large:246≤max p.natDegree e.natDegree)
  (en:e≠0) (cp:IsCoprime (e^64) (p^64))
- (top:3200<max (p^64).natDegree (e^64).natDegree)
- (live:form65 A B C₀ (linear η lowIndex4) 1≠0)
+ (top:3272<max (p^64).natDegree (e^64).natDegree)
+ (live:form65 A B C₀ (linear η ueg) 1≠0)
  (eq:form65 A B C₀ (p^64) (e^64)*(linear η rowH)^64+form65 D E G (p^64) (e^64)=0)
- (mix:p*form65 A B C₀ (linear η lowIndex4) 1=
-  e*((linear η rowY)*form65 A B C₀ (linear η lowIndex4) 1+form65 D E G (linear η lowIndex4) 1)):False:=by
+ (mix:p*form65 A B C₀ (linear η ueg) 1=
+  e*((linear η rowY)*form65 A B C₀ (linear η ueg) 1+form65 D E G (linear η ueg) 1)):False:=by
  obtain ⟨i,hi⟩:∃i:ℕ,residue 64 i A≠0 ∨ residue 64 i B≠0 ∨ (residue 64 i C₀≠0∧e.natDegree≤21):=by
   rcases nz with a|b|⟨c,de⟩
-  ·obtain ⟨i,h⟩:=choose65 (B:=B) (.inl a)
+  ·obtain ⟨i,h⟩:=uvW (B:=B) (.inl a)
    exact ⟨i,h.imp_right Or.inl⟩
-  ·obtain ⟨i,h⟩:=choose65 (A:=A) (.inr b)
+  ·obtain ⟨i,h⟩:=uvW (A:=A) (.inr b)
    exact ⟨i,h.imp_right Or.inl⟩
-  obtain ⟨i,h⟩:=choose65 (A:=C₀) (B:=C₀) (.inl c)
+  obtain ⟨i,h⟩:=uvW (A:=C₀) (B:=C₀) (.inl c)
   exact ⟨i,h.elim (fun t=>.inr (.inr ⟨t,de⟩)) (fun t=>.inr (.inr ⟨t,de⟩))⟩
  obtain ⟨a,ea,da⟩:=root i A
  obtain ⟨b,eb,db⟩:=root i B
@@ -341,7 +328,7 @@ theorem minor67 [PerfectRing F 2] (η:BF64 →+* F)
  obtain ⟨g,eg,dg⟩:=root i G
  let h:=linear η rowH
  let y:=linear η rowY
- let l:=linear η lowIndex4
+ let l:=linear η ueg
  have low:form65 a b c p e*h+form65 d f g p e=0:=by
   have q:=congrArg (residue 64 i) eq
   have rz:residue 64 i (0:F[X])=0:=by ext;simp[coeff_residue]
@@ -352,11 +339,11 @@ theorem minor67 [PerfectRing F 2] (η:BF64 →+* F)
   exact v
  have up:=congrArg (fun z:F[X]=>z^(2^6)) low
  rw[add_pow_char_pow _ _ 2,mul_pow,zero_pow (by decide:(2^6:ℕ)≠0),show (2^6:ℕ)=64 by decide,
-     raise67,raise67] at up
+     uAHX,uAHX] at up
  let N:=form65 (a^64) (b^64) (c^64) l 1
  let T:=form65 (d^64) (f^64) (g^64) l 1
  have rel:form65 A B C₀ l 1*T=form65 D E G l 1*N:=by
-  apply specialize67 cp top (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
+  apply uAXP cp top (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
     (by rw[natDegree_pow];omega) (by rw[natDegree_pow];omega) (by rw[natDegree_pow];omega)
     (by rw[natDegree_pow];omega) (by rw[natDegree_pow];omega) (by rw[natDegree_pow];omega)
   change form65 A B C₀ (p^64) (e^64)*h^64+form65 D E G (p^64) (e^64)=0 at eq
@@ -372,23 +359,21 @@ theorem minor67 [PerfectRing F 2] (η:BF64 →+* F)
   ·exact .inr (.inl (by intro zz;apply v;simp [eb,zz]))
   exact .inr (.inr ⟨by intro zz;apply w;simp[ec,zz],sm⟩)
  have small:IsCoprime e p:=(IsCoprime.pow_iff (by decide:0<(64:ℕ)) (by decide:0<(64:ℕ))).mp cp
- apply reject67 (a:=a) (b:=b) (c:=c) (d:=d) (f:=f) (g:=g) η small en large dp de67
+ apply uAlB (a:=a) (b:=b) (c:=c) (d:=d) (f:=f) (g:=g) η small en large dp de67
    (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) nn low
  simpa only[N,T,form65,mul_one,one_pow] using link
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet.A67
+end ProximityPrize.SubmissionBinaryLower.ucG.A67
 end UnitProject67
-
 section UnitLayer67
 section EarlierProof
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 6600
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.A67
-open Polynomial B6444Field J65
+namespace ProximityPrize.SubmissionBinaryLower.ucG.A67
+open Polynomial ucw J65
 open scoped BigOperators Classical
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
-
 private theorem gap67 {h x y:F[X]} (dh:h.natDegree=32768) (dy:y.natDegree≤19000)
  (eq:h*x+y=0):x=0∧y=0:=by
  have zx:x=0:=by
@@ -399,7 +384,6 @@ private theorem gap67 {h x y:F[X]} (dh:h.natDegree=32768) (dy:y.natDegree≤1900
   rw[el,natDegree_neg] at dd
   omega
  exact ⟨zx,by simpa[zx] using eq⟩
-
 private theorem pair67 {a b u v:F[X]} (un:u≠0) (cp:IsCoprime u v)
  (du:1345<u.natDegree) (db:b.natDegree≤1345) (e:a*u+b*v=0):a=0∧b=0:=by
  have dv:u∣b:=cp.dvd_of_dvd_mul_right ⟨-a,by linear_combination e⟩
@@ -408,21 +392,20 @@ private theorem pair67 {a b u v:F[X]} (un:u≠0) (cp:IsCoprime u v)
   exact (not_le.mpr du) ((natDegree_le_of_dvd dv bn).trans db)
  rw[z,zero_mul,add_zero] at e
  exact ⟨(mul_eq_zero.mp e).resolve_right un,z⟩
-
-private theorem translate67 {A B C₀ D E G p e u:F[X]} [PerfectRing F 2] (η:BF64 →+* F)
+private theorem uAm1 {A B C₀ D E G p e u:F[X]} [PerfectRing F 2] (η:BF64 →+* F)
  (en:e≠0) (cp:IsCoprime (e^64) (p^64))
- (top:3200<max (p^64).natDegree (e^64).natDegree)
- (eu:u=linear η lowIndex4*e^64+p^64)
+ (top:3272<max (p^64).natDegree (e^64).natDegree)
+ (eu:u=linear η ueg*e^64+p^64)
  (dA:A.natDegree≤1345) (dB:B.natDegree≤1345) (dC:C₀.natDegree≤1345)
  (dD:D.natDegree≤1345) (dE:E.natDegree≤1345) (dG:G.natDegree≤1345)
  (nz:A≠0∨B≠0∨(C₀≠0∧e.natDegree≤21)) (dp:p.natDegree≤269) (de67:e.natDegree≤269) (large:246≤max p.natDegree e.natDegree) (cn:C₀≠0)
- (eq:linear η highIndex4*form65 A B C₀ u (e^64)+form65 D E G u (e^64)=0)
+ (eq:linear η ujv*form65 A B C₀ u (e^64)+form65 D E G u (e^64)=0)
  (mix:p*C₀=e*G):False:=by
  let y:=linear η rowY
  let h:=linear η rowH
- let l:=linear η lowIndex4
- have dy:y.natDegree≤32:=linear_degree_le η rowY 5 (by decide)
- have dl:l.natDegree≤32:=linear_degree_le η lowIndex4 5 (by decide)
+ let l:=linear η ueg
+ have dy:y.natDegree≤32:=ujC η rowY 5 (by decide)
+ have dl:l.natDegree≤32:=ujC η ueg 5 (by decide)
  let V:=A*l^2+B*l+C₀
  let W:=D*l^2+E*l+G
  have bound (a b c:F[X]) (da:a.natDegree≤1345) (db:b.natDegree≤1345) (dc:c.natDegree≤1345):
@@ -443,7 +426,7 @@ private theorem translate67 {A B C₀ D E G p e u:F[X]} [PerfectRing F 2] (η:BF
   unfold form65 V
   ring_nf
   simp [CharTwo.two_eq_zero]
- apply minor67 η (by exact dA.trans (by decide)) (by exact dB.trans (by decide))
+ apply uAiS η (by exact dA.trans (by decide)) (by exact dB.trans (by decide))
   dv dd de dg (by by_cases za:A=0 <;> by_cases zb:B=0 <;> simp [V,za,zb] at nz ⊢ <;> tauto) dp de67 large en cp top
  ·exact ident.symm ▸ cn
  ·rw[high67 η] at eq
@@ -459,22 +442,21 @@ private theorem translate67 {A B C₀ D E G p e u:F[X]} [PerfectRing F 2] (η:BF
   rw[ident]
   unfold form65 V W
   linear_combination (norm := (ring_nf; simp [CharTwo.two_eq_zero])) mix
-
-theorem conic67 [PerfectRing F 2] (η:BF64 →+* F) {S:Source F} {p A B C₀ D E G:F[X]}
- (f:Frame S 64 32768 (linear η highIndex4) (linear η lowIndex4) p)
+theorem uAbE [PerfectRing F 2] (η:BF64 →+* F) {S:Source F} {p A B C₀ D E G:F[X]}
+ (f:Frame S 64 32768 (linear η ujv) (linear η ueg) p)
  (lo:15776≤S.U.natDegree) (hi:S.U.natDegree≤17216)
  (dA:A.natDegree≤1345) (dB:B.natDegree≤1345) (dC:C₀.natDegree≤1345)
  (dD:D.natDegree≤1345) (dE:E.natDegree≤1345) (dG:G.natDegree≤1345)
- (eq:linear η highIndex4*form65 A B C₀ S.U (S.e^S.ℓ)+form65 D E G S.U (S.e^S.ℓ)=0)
+ (eq:linear η ujv*form65 A B C₀ S.U (S.e^S.ℓ)+form65 D E G S.U (S.e^S.ℓ)=0)
  (mix:p*C₀=S.e*G):
  A=0∧B=0∧C₀=0∧D=0∧E=0∧G=0:=by
- let h:=linear η highIndex4
+ let h:=linear η ujv
  let u:=S.U
  let v:=S.e^S.ℓ
  have vn:v≠0:=pow_ne_zero _ f.en
  have dv:v.natDegree=64*S.e.natDegree:=by unfold v;rw[natDegree_pow,f.len]
  have t:S.U.natDegree=max (64*S.e.natDegree+32) (64*p.natDegree):=f.top
- have dh:h.natDegree=32768:=linear_degree η highIndex4 15 (by decide) (by decide +kernel)
+ have dh:h.natDegree=32768:=udv η ujv 15 (by decide) (by decide +kernel)
  change h*form65 A B C₀ u v+form65 D E G u v=0 at eq
  by_cases z:C₀=0
  ·have zg:G=0:=by rw[z,mul_zero] at mix;exact (mul_eq_zero.mp mix.symm).resolve_left f.en
@@ -508,18 +490,17 @@ theorem conic67 [PerfectRing F 2] (η:BF64 →+* F) {S:Source F} {p A B C₀ D E
   have a:=f.redU.symm
   rw[f.eu,f.len,IsCoprime.mul_add_right_right_iff] at a
   exact a
- have top:3200<max (p^64).natDegree (S.e^64).natDegree:=by rw[natDegree_pow,natDegree_pow];omega
- apply translate67 (u:=S.U) η f.en cp top (by simpa only[f.len] using f.eu)
+ have top:3272<max (p^64).natDegree (S.e^64).natDegree:=by rw[natDegree_pow,natDegree_pow];omega
+ apply uAm1 (u:=S.U) η f.en cp top (by simpa only[f.len] using f.eu)
   dA dB dC dD dE dG nz (by omega) (by omega) (by omega) z _ mix
  unfold v at eq
  rwa[f.len] at eq
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet.A67
+end ProximityPrize.SubmissionBinaryLower.ucG.A67
 end EarlierProof
-
 set_option maxHeartbeats 5400000
 set_option maxRecDepth 5800
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
+namespace ProximityPrize.SubmissionBinaryLower.ucG
 open Polynomial
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators Classical
@@ -528,13 +509,11 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "jK" => (algebraMap K L)
 variable {S:Source K} {P D:ℕ} {h l p:K[X]}
-
-
-open B6444Field J65 A67
+open ucw J65 A67
 local notation "ηK" => (algebraMap BF64 K)
-local notation "hiK" => linear ηK highIndex4
-local notation "loK" => linear ηK lowIndex4
-private theorem vanish67 (f:Frame S 64 32768 hiK loK p)
+local notation "hiK" => linear ηK ujv
+local notation "loK" => linear ηK ueg
+private theorem uAnM (f:Frame S 64 32768 hiK loK p)
  (lo:15776≤S.U.natDegree) (hi:S.U.natDegree≤17216)
  (cc:max S.e.natDegree p.natDegree≤269)
  {B:ℕ} (cheap:269+1345≤B) (no:¬Witness S B)
@@ -581,7 +560,7 @@ private theorem vanish67 (f:Frame S 64 32768 hiK loK p)
    form65 (w 0 true) (w 1 true) (w 2 true) S.U v=0:=by
   unfold form65
   linear_combination eq
- obtain ⟨z0,z1,z2,z3,z4,z5⟩:=conic67 ηK f lo hi (dw 0 false) (dw 1 false) (dw 2 false)
+ obtain ⟨z0,z1,z2,z3,z4,z5⟩:=uAbE ηK f lo hi (dw 0 false) (dw 1 false) (dw 2 false)
    (dw 0 true) (dw 1 true) (dw 2 true) rel mix
  intro j i
  fin_cases j <;> cases i
@@ -591,15 +570,14 @@ private theorem vanish67 (f:Frame S 64 32768 hiK loK p)
  ·exact z4
  ·exact z2
  ·exact z5
-
-theorem Frame.first67 (f:Frame S 64 32768 hiK loK p)
+theorem Frame.uATS (f:Frame S 64 32768 hiK loK p)
  (lo:15776≤S.U.natDegree) (hi:S.U.natDegree≤17216)
  (k n c r B:ℕ) (ek:k≤1345) (ene:n=2) (ec:c≤269)
  (cc:max S.e.natDegree p.natDegree≤c)
  (cheap:269+1345≤B) (pos:0<r) (low:r≤64)
  (high:32768+k+n*S.U.natDegree<(B+1)*r)
  (count:(c+k+1)*r<(n+1)*(2*(k+1))):Witness S B:=by
- have hd:(hiK).natDegree=32768:=linear_degree ηK highIndex4 15 (by decide) (by decide +kernel)
+ have hd:(hiK).natDegree=32768:=udv ηK ujv 15 (by decide) (by decide +kernel)
  by_contra no
  have e0:Packed S 1 0 c (1:K[X]):=by
   refine ⟨here S.e,(here_deg S.e).trans ((le_max_left _ _).trans cc),?_⟩
@@ -663,7 +641,7 @@ theorem Frame.first67 (f:Frame S 64 32768 hiK loK p)
    simp only[R,mul_assoc]
   simp only[eq] at u0
   subst n
-  have z:=vanish67 f lo hi (cc.trans ec) cheap no w
+  have z:=uAnM f lo hi (cc.trans ec) cheap no w
    (fun _ _=>(row_deg _).trans ek) u0
   apply ne
   funext ⟨j,i,t⟩
@@ -673,13 +651,12 @@ theorem Frame.first67 (f:Frame S 64 32768 hiK loK p)
  obtain ⟨g,gn,dg,hg⟩:=interpolateWith S R 1 (n*S.ℓ) (c+k) r _ pk top inj (by rwa[f.len]) nc
  exact no (f.witness ⟨r,pos,g,gn,dg.trans_lt high,hg⟩)
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet
+end ProximityPrize.SubmissionBinaryLower.ucG
 end UnitLayer67
-
 section UnitJointMain67
 set_option maxHeartbeats 580000
 set_option maxRecDepth 5800
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
+namespace ProximityPrize.SubmissionBinaryLower.ucG
 open Polynomial
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators Classical
@@ -688,11 +665,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "jK" => (algebraMap K L)
 variable {S:Source K} {P D:ℕ} {h l p:K[X]}
-
-
-/-- A rectangular interpolation with two high columns and arbitrarily many
-source layers.  Their two degree ranges are disjoint. -/
-theorem Frame.lowLayers67 (f:Frame S P D h l p)
+theorem Frame.u0e (f:Frame S P D h l p)
     (hd:h.natDegree=D) (c k n r B:ℕ)
     (cc:max S.e.natDegree p.natDegree≤c)
     (small:k<S.U.natDegree) (gap:k+n*S.U.natDegree<D)
@@ -739,7 +712,6 @@ theorem Frame.lowLayers67 (f:Frame S P D h l p)
   refine Nat.add_le_add d1 ((Nat.add_le_add (Nat.mul_le_mul_left _ dv) le_rfl).trans ?_)
   rw[←add_mul,Nat.add_sub_of_le (show z.1.val≤n by omega)]
  have inj (u:Fin (n+1) × I→K) (ne:u≠0) :(∑ z,C (u z)*R z)≠0:=by
-
   let b (i:Bool) (j:Fin (n+1)):=row (fun z:Fin (k+1)=>u (j,i,z))
   let block (i:Bool):=∑j:Fin (n+1),b i j*v^j.val*S.U^(n-j.val)
   have db (i:Bool):(block i).natDegree<D:=by
@@ -752,7 +724,7 @@ theorem Frame.lowLayers67 (f:Frame S P D h l p)
    refine Nat.add_le_add (row_deg _) ((Nat.add_le_add (Nat.mul_le_mul_left _ dv) le_rfl).trans ?_)
    rw[←add_mul,Nat.add_sub_of_le (show j.val≤n by omega)]
   have kill (i:Bool) (zero:block i=0):∀j,b i j=0:=by
-   refine Pole53.layers f.un f.redU n (b i) ?_ zero
+   refine uk4.layers f.un f.redU n (b i) ?_ zero
    intro j div
    by_contra nz
    exact (not_le.mpr small) ((natDegree_le_of_dvd div nz).trans (row_deg _))
@@ -793,11 +765,7 @@ theorem Frame.lowLayers67 (f:Frame S P D h l p)
   simpa only[I,Fintype.card_prod,Fintype.card_fin,Fintype.card_bool] using count
  obtain ⟨g,gn,dg,hg⟩:=interpolateWith S R 1 (n*S.ℓ) (c+k) r _ pk top inj (by rwa[f.len]) nc
  exact f.witness ⟨r,pos,g,gn,dg.trans_lt high,hg⟩
-
-
-/-- The first rectangle leaves enough unused roots for a tall stack.
-A second stack buys room for the final low order interpolation. -/
-theorem Frame.upper16_67 (f:Frame S 64 32768 h l p) (hd:h.natDegree=32768)
+theorem Frame.uD0H (f:Frame S 64 32768 h l p) (hd:h.natDegree=32768)
   (sep:S.U.Separable) (lo:17248≤S.U.natDegree) (hi:S.U.natDegree≤31000):
   ∃ M:ℕ, Witness S M ∧ 576*M≤2097152+265*S.U.natDegree:=by
  have top:S.U.natDegree=max (64*S.e.natDegree+32) (64*p.natDegree):=f.top
@@ -805,31 +773,29 @@ theorem Frame.upper16_67 (f:Frame S 64 32768 h l p) (hd:h.natDegree=32768)
  have cc:max S.e.natDegree p.natDegree≤c:=by unfold c;omega
  have cl:269≤c ∧ 64*c≤S.U.natDegree ∧ S.U.natDegree<64*c+64:=by unfold c;omega
  let M:=(32768+S.U.natDegree+3*c)/3
- have ini:=f.witness (f.rectCut53 hd 1 c (3*c) 3 M cc (by omega) (by omega)
+ have ini:=f.witness (f.u8T hd 1 c (3*c) 3 M cc (by omega) (by omega)
     (by decide) (by decide) (by unfold M;omega) (by omega))
  let k:=49*c/43
  let N:=(32768+k+45*S.U.natDegree)/49
- have step1:=f.layer64 sep hd ini c k 45 49 N cc
+ have step1:=f.ujm sep hd ini c k 45 49 N cc
    (by unfold M k;omega) (by unfold N k;omega) (by decide) (by decide)
    (by unfold N;omega) (by unfold k;omega)
  let R:=(32768+2*c+30*S.U.natDegree)/40
- have step2:=f.layer64 sep hd step1 c (2*c) 30 40 R cc
+ have step2:=f.ujm sep hd step1 c (2*c) 30 40 R cc
    (by unfold N k;omega) (by unfold R;omega) (by decide) (by decide)
    (by unfold R;omega) (by omega)
  let T:=(32768+9*c+4*S.U.natDegree)/9
- have last:=f.layer64 sep hd step2 c (9*c) 4 9 T cc
+ have last:=f.ujm sep hd step2 c (9*c) 4 9 T cc
    (by unfold R;omega) (by unfold T;omega) (by decide) (by decide)
    (by unfold T;omega) (by omega)
  exact ⟨T,last,by unfold T;omega⟩
-
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet
-
+end ProximityPrize.SubmissionBinaryLower.ucG
 section
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 6000
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
-open B6444Field Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace B6430Wall1R
+namespace ProximityPrize.SubmissionBinaryLower.ucG
+open ucw Polynomial ubl ubY ucB ubQ ube
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 local notation "K" => BinaryIRSProfile.Field
@@ -837,8 +803,8 @@ local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
 local notation "emb" => (algebraMap BF64 K)
 attribute [local irreducible] Ndom
-variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
-theorem joint16Pair68 (A:NativeAlphaData s p q R T)
+variable {D:ubN} {s:ubh D} {p q:K[X]} {R T:E}
+theorem uCRL (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
   (J e:K[X]) (jn:J≠0) (en:e≠0)
   (gd:A.secondG B=J^(2^4)) (ed:B.den=e^(2^4))
@@ -850,36 +816,34 @@ theorem joint16Pair68 (A:NativeAlphaData s p q R T)
      ((U.natDegree:ℤ)≤17248 ∨
        576*Mass (A.secondG B) U sites≤2097152+265*(U.natDegree:ℤ)):=by
  intro U
- obtain ⟨S,a,f,dy,sep,dz,bound⟩:=prepareFresh64 A B 4 J e jn en gd ed num sites lowIndex4 highIndex4 32768
-  (by decide) (linear_degree emb lowIndex4 5 (by decide) (by decide +kernel)) splitIndex4
+ obtain ⟨S,a,f,dy,sep,dz,bound⟩:=urb A B 4 J e jn en gd ed num sites ueg ujv 32768
+  (by decide) (udv emb ueg 5 (by decide) (by decide +kernel)) uAPo
  change S.U.natDegree=U.natDegree at dy
  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
  have t:S.U.natDegree=max (64*S.e.natDegree+32) (64*a.natDegree):=f.top
-
  by_cases hi:31000≤S.U.natDegree
  ·left;omega
  right
- have hd:(linear emb highIndex4).natDegree=32768:=linear_degree emb highIndex4 15 (by decide) (by decide +kernel)
+ have hd:(linear emb ujv).natDegree=32768:=udv emb ujv 15 (by decide) (by decide +kernel)
  by_cases wide:17248≤S.U.natDegree
- ·obtain ⟨M,hM,price⟩:=f.upper16_67 hd sep wide (by omega)
+ ·obtain ⟨M,hM,price⟩:=f.uD0H hd sep wide (by omega)
   have:=bound M hM
   omega
  let c:=S.U.natDegree/64
  let M:=(32768+5*c+2*S.U.natDegree)/5
  by_cases mid:15776≤S.U.natDegree
- ·have cut:=f.first67 mid (by omega) (5*c) 2 c 5 M
+ ·have cut:=f.uATS mid (by omega) (5*c) 2 c 5 M
     (by unfold c;omega) rfl (by unfold c;omega) (by unfold c;omega)
     (by unfold M;omega) (by decide) (by decide) (by unfold M;omega) (by omega)
   have pay:=bound _ cut
   unfold M c at pay
   omega
- have cut:=f.lowLayers67 hd c (5*c) 2 5 M
+ have cut:=f.u0e hd c (5*c) 2 5 M
    (by unfold c;omega) (by unfold c;omega) (by unfold c;omega)
    (by decide) (by decide) (by unfold M;omega) (by omega)
  have pay:=bound _ cut
  unfold M c at pay
  omega
-
-end ProximityPrize.SubmissionBinaryLower.B6444Jet
+end ProximityPrize.SubmissionBinaryLower.ucG
 end
 end UnitJointMain67

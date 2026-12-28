@@ -1,14 +1,14 @@
 import ProximityPrize.SubmissionBinaryLower.TotalDegreeColumns6407
-set_option linter.all false
 set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407TotalDegree
-open B6401QuotInterp B6402SeedCoordinates
+set_option linter.all false
+namespace ProximityPrize.SubmissionBinaryLower.udH
+open ubw uck
 open scoped Classical BigOperators
 set_option maxHeartbeats 1800000
 def spatialWidth (w W s J k r i:ℕ):ℕ:=
  let charge:=k*(w-1)+r*w+2*i*w
  if k+r≤ s∧k+r+2*i≤ J∧charge≤ W then (W-charge)/2+1 else 0
-theorem spatialWidth_iff (w W s J k r i x:ℕ):
+theorem uBN7 (w W s J k r i x:ℕ):
   x< spatialWidth w W s J k r i ↔
    k+r≤ s∧k+r+2*i≤ J∧k*(w-1)+r*w+2*i*w+2*x≤ W:=by
  unfold spatialWidth
@@ -29,19 +29,19 @@ noncomputable def bookEquiv (w W s q T J:ℕ) (hw:0< w):
   TotalSlots w W s q T J ≃ Book w W s q T J where
  toFun a:=by
   obtain ⟨⟨⟨⟨k,r,i,x⟩,mem⟩,z⟩,cap⟩:=a
-  obtain ⟨hr,hs,hw'⟩:=(mem_kerDIdxFinset_iff w W s hw k r i x).mp mem
+  obtain ⟨hr,hs,hw'⟩:=(uew w W s hw k r i x).mp mem
   have hj:k+r+2*i≤ J:=by change 2*i+r+k≤ J at cap;omega
   have castZ:z.val< T+1-q*(k+r+2*i):=by
    have zr:=z.isLt
    change z.val< T+1-q*(2*i+r+k) at zr
    rwa [show k+r+2*i=2*i+r+k by omega]
   exact ⟨⟨k,by omega⟩,⟨r,hr⟩,⟨i,by omega⟩,
-   ⟨⟨x,(spatialWidth_iff w W s J k r i x).mpr ⟨hs,hj,hw'⟩⟩,⟨z.val,castZ⟩⟩⟩
+   ⟨⟨x,(uBN7 w W s J k r i x).mpr ⟨hs,hj,hw'⟩⟩,⟨z.val,castZ⟩⟩⟩
  invFun a:=by
   obtain ⟨⟨k,hk⟩,⟨r,hr⟩,⟨i,hi⟩,⟨x,hx⟩,⟨z,hz⟩⟩:=a
   have hh:x< spatialWidth w W s J k r i:=hx
-  obtain ⟨hs,hj,hw'⟩:=(spatialWidth_iff w W s J k r i x).mp hh
-  let e:KerDIdx w W s:=⟨(k,r,i,x),(mem_kerDIdxFinset_iff w W s hw _ _ _ _).mpr ⟨hr,hs,hw'⟩⟩
+  obtain ⟨hs,hj,hw'⟩:=(uBN7 w W s J k r i x).mp hh
+  let e:KerDIdx w W s:=⟨(k,r,i,x),(uew w W s hw _ _ _ _).mpr ⟨hr,hs,hw'⟩⟩
   have hz':z< width q T e:=by
    change z< T+1-q*(k+r+2*i) at hz
    change z< T+1-q*(2*i+r+k)
@@ -54,11 +54,11 @@ noncomputable def bookEquiv (w W s q T J:ℕ) (hw:0< w):
  right_inv a:=by
   obtain ⟨⟨k,hk⟩,⟨r,hr⟩,⟨i,hi⟩,⟨x,hx⟩,⟨z,hz⟩⟩:=a
   rfl
-end ProximityPrize.SubmissionBinaryLower.B6407TotalDegree
+end ProximityPrize.SubmissionBinaryLower.udH
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407TotalDegree
+namespace ProximityPrize.SubmissionBinaryLower.udH
 open scoped BigOperators
-theorem mixed_convert_ranges (s J:ℕ) (f:ℕ→ℕ→ℕ→ℕ):
+theorem uAiV (s J:ℕ) (f:ℕ→ℕ→ℕ→ℕ):
   (∑ k:Fin (s+1),∑ r:Fin 2,∑ i:Fin (J/2+1),f k.val r.val i.val)=
    ∑ k∈Finset.range (s+1),∑ r∈Finset.range 2,∑ i∈Finset.range (J/2+1),f k r i:=by
  have inner (k r:ℕ):=Fin.sum_univ_eq_sum_range (f k r) (J/2+1)
@@ -72,7 +72,7 @@ def linearDimension (w W s q T J correction:ℕ):ℕ:=
   if k+r≤ s∧k+r+2*i≤ J then
    (W-(k*(w-1)+r*w+2*i*w)+correction)*(T+1-q*(k+r+2*i))
   else 0
-theorem linearDimension_bounds (w W s q T J:ℕ) (hw:0< w) (room:w*J≤ W):
+theorem uki (w W s q T J:ℕ) (hw:0< w) (room:w*J≤ W):
   linearDimension w W s q T J 1≤2*Fintype.card (TotalSlots w W s q T J) ∧
   2*Fintype.card (TotalSlots w W s q T J)≤linearDimension w W s q T J 2:=by
  classical
@@ -81,7 +81,7 @@ theorem linearDimension_bounds (w W s q T J:ℕ) (hw:0< w) (room:w*J≤ W):
     spatialWidth w W s J k r i*(T+1-q*(k+r+2*i)):=by
   rw[Fintype.card_congr (bookEquiv w W s q T J hw)]
   simp only[Book,Fintype.card_sigma,Fintype.card_prod,Fintype.card_fin]
-  exact mixed_convert_ranges s J (fun k r i=> spatialWidth w W s J k r i*(T+1-q*(k+r+2*i)))
+  exact uAiV s J (fun k r i=> spatialWidth w W s J k r i*(T+1-q*(k+r+2*i)))
  rw[eq]
  simp only[linearDimension,Finset.mul_sum]
  have bounds (k r i:ℕ):
@@ -112,12 +112,12 @@ theorem linearDimension_bounds (w W s q T J:ℕ) (hw:0< w) (room:w*J≤ W):
   apply Finset.sum_le_sum<;>intro i _
  ·exact (bounds k r i).1
  ·exact (bounds k r i).2
-end ProximityPrize.SubmissionBinaryLower.B6407TotalDegree
+end ProximityPrize.SubmissionBinaryLower.udH
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407TotalDegree
+namespace ProximityPrize.SubmissionBinaryLower.udH
 open scoped BigOperators
 def diagonalTop (s d:ℕ):ℕ:=min s d-(if s< d∧(d-s)%2=1 then 1 else 0)
-theorem diagonalTop_iff {s d k:ℕ} (hs:0< s):
+theorem u0H {s d k:ℕ} (hs:0< s):
   k≤ diagonalTop s d↔k≤ d∧k+(d-k)%2≤ s:=by
  unfold diagonalTop
  by_cases h:s< d∧(d-s)%2=1
@@ -156,13 +156,13 @@ def diagonalEquiv (s J:ℕ) (hs:0< s):OldBlock s J ≃ DiagonalBlock s J where
   change d≤ J at h₂
   have hr:r<2:=a.val.2.1.isLt
   have e:(d-k)%2=r:=by dsimp[d];omega
-  exact ⟨⟨d,by omega⟩,⟨k,Nat.lt_succ_of_le ((diagonalTop_iff hs).mpr ⟨by dsimp[d];omega,e.symm ▸ h₁⟩)⟩⟩
+  exact ⟨⟨d,by omega⟩,⟨k,Nat.lt_succ_of_le ((u0H hs).mpr ⟨by dsimp[d];omega,e.symm ▸ h₁⟩)⟩⟩
  invFun a:=by
   let d:=a.1.val
   let k:=a.2.val
   let r:=(d-k)%2
   let i:=(d-k)/2
-  have hh:=(diagonalTop_iff hs).mp (Nat.le_of_lt_succ a.2.isLt)
+  have hh:=(u0H hs).mp (Nat.le_of_lt_succ a.2.isLt)
   change k≤ d∧k+r≤ s at hh
   have hd:d≤ J:=a.1.isLt |> Nat.le_of_lt_succ
   have hr:r<2:=Nat.mod_lt _ (by decide)
@@ -185,12 +185,12 @@ def diagonalEquiv (s J:ℕ) (hs:0< s):OldBlock s J ≃ DiagonalBlock s J where
     omega
  right_inv a:=by
   obtain ⟨d,k⟩:=a
-  have hh:=(diagonalTop_iff hs).mp (Nat.le_of_lt_succ k.isLt)
+  have hh:=(u0H hs).mp (Nat.le_of_lt_succ k.isLt)
   have e:k.val+(d.val-k.val)%2+2*((d.val-k.val)/2)=d.val:=by omega
   apply Sigma.ext
   ·exact Fin.ext e
   ·exact (Fin.heq_ext_iff (congrArg (fun a=> diagonalTop s a+1) e)).mpr rfl
-theorem diagonal_sum (s J:ℕ) (hs:0< s) (f:ℕ→ℕ→ℕ):
+theorem uAc8 (s J:ℕ) (hs:0< s) (f:ℕ→ℕ→ℕ):
   (∑ k:Fin (s+1),∑ r:Fin 2,∑ i:Fin (J/2+1),
    if k.val+r.val≤ s∧k.val+r.val+2*i.val≤ J then f (k.val+r.val+2*i.val) k.val else 0)=
    ∑ d:Fin (J+1),∑ k:Fin (diagonalTop s d.val+1),f d.val k.val:=by
@@ -211,7 +211,7 @@ theorem diagonal_sum (s J:ℕ) (hs:0< s) (f:ℕ→ℕ→ℕ):
    (fun t=> f (t.1.val+t.2.1.val+2*t.2.2.val) t.1.val)
  rw[eq,Fintype.sum_prod_type] at e
  simpa only [Fintype.sum_prod_type] using e
-theorem linearDimension_diagonal (w W s q T J c:ℕ) (hs:0< s) (w':1≤ w) (room:w*J≤ W):
+theorem uCS2 (w W s q T J c:ℕ) (hs:0< s) (w':1≤ w) (room:w*J≤ W):
   linearDimension w W s q T J c =
    ∑ d∈Finset.range (J+1),
     let a:=diagonalTop s d
@@ -219,7 +219,7 @@ theorem linearDimension_diagonal (w W s q T J c:ℕ) (hs:0< s) (w':1≤ w) (room
  classical
  let f (d k:ℕ):=(W-w*d+c+k)*(T+1-q*d)
  unfold linearDimension
- rw[← mixed_convert_ranges]
+ rw[← uAiV]
  calc
   _ = ∑ k:Fin (s+1),∑ r:Fin 2,∑ i:Fin (J/2+1),
     if k.val+r.val≤ s∧k.val+r.val+2*i.val≤ J
@@ -245,7 +245,7 @@ theorem linearDimension_diagonal (w W s q T J c:ℕ) (hs:0< s) (w':1≤ w) (room
     exact congrArg (·*(T+1-q*(k.val+r.val+2*i.val))) (by omega)
    ·simp[h]
   _ = ∑ d:Fin (J+1),∑ k:Fin (diagonalTop s d.val+1),f d.val k.val:=
-   diagonal_sum s J hs f
+   uAc8 s J hs f
   _=_:=by
    rw[Fin.sum_univ_eq_sum_range (fun d=> ∑ k:Fin (diagonalTop s d+1),f d k) (J+1)]
    apply Finset.sum_congr rfl
@@ -256,10 +256,10 @@ theorem linearDimension_diagonal (w W s q T J c:ℕ) (hs:0< s) (w':1≤ w) (room
     nsmul_eq_mul,Finset.sum_range_id]
    rw[Nat.add_sub_cancel,Nat.mul_comm (diagonalTop s d+1)]
    simp only[Nat.cast_id]
-end ProximityPrize.SubmissionBinaryLower.B6407TotalDegree
+end ProximityPrize.SubmissionBinaryLower.udH
 end
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407TotalDegree
+namespace ProximityPrize.SubmissionBinaryLower.udH
 open scoped BigOperators
 def gradeCount (s d:ℕ):ℕ:=diagonalTop s d+1
 def gradeCharge (w s d:ℕ):ℕ:=
@@ -268,12 +268,12 @@ def momentsAt (w s d:ℕ):ℕ×ℕ×ℕ×ℕ:=
  (gradeCount s d,d*gradeCount s d,gradeCharge w s d,d*gradeCharge w s d)
 def moments (w s n:ℕ):ℕ×ℕ×ℕ×ℕ:=
  ∑ d∈Finset.range n,momentsAt w s d
-theorem dimension_eq_moments (w W s q T J c:ℕ) (hs:0< s) (hw:1≤ w)
+theorem ulF (w W s q T J c:ℕ) (hs:0< s) (hw:1≤ w)
   (room:w*J≤ W) (gradeRoom:q*J≤ T+1):
   let m:=moments w s (J+1)
   linearDimension w W s q T J c+(W+c)*q*m.2.1+(T+1)*m.2.2.1 =
   (W+c)*(T+1)*m.1+q*m.2.2.2:=by
- rw[linearDimension_diagonal w W s q T J c hs hw room]
+ rw[uCS2 w W s q T J c hs hw room]
  have p1:((moments w s (J+1)).1) = ∑ d∈Finset.range (J+1),gradeCount s d:=by
   exact map_sum (AddMonoidHom.fst ℕ (ℕ×ℕ×ℕ)) _ _
  have p2:((moments w s (J+1)).2.1) = ∑ d∈Finset.range (J+1),d*gradeCount s d:=by
@@ -293,7 +293,7 @@ theorem dimension_eq_moments (w W s q T J c:ℕ) (hs:0< s) (hw:1≤ w)
  let n:=gradeCount s d
  let a:=diagonalTop s d
  let C:=gradeCharge w s d
- have a0:a≤ d:=(diagonalTop_iff hs).mp (le_refl a) |>.1
+ have a0:a≤ d:=(u0H hs).mp (le_refl a) |>.1
  have n0:a*(a+1)/2≤ w*d*n:=by
   apply (Nat.div_le_self _ _).trans
   change a*n≤ w*d*n
@@ -314,11 +314,11 @@ theorem dimension_eq_moments (w W s q T J c:ℕ) (hs:0< s) (hw:1≤ w)
  rw[Nat.mul_add] at ga gb
  ring_nf at fact ga gb ⊢
  omega
-end ProximityPrize.SubmissionBinaryLower.B6407TotalDegree
+end ProximityPrize.SubmissionBinaryLower.udH
 end
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407H16Moments
-open B6407TotalDegree
+namespace ProximityPrize.SubmissionBinaryLower.uD2S
+open udH
 open scoped BigOperators
 set_option maxRecDepth 6000
 set_option maxHeartbeats 2500000

@@ -2,37 +2,37 @@ import ProximityPrize.SubmissionBinaryLower.WeightedDegree67
 import ProximityPrize.SubmissionBinaryLower.ProtocolBridge6410
 import ProximityPrize.SubmissionBinaryLower.P64C7ProfileArithmetic
 import Mathlib.FieldTheory.RatFunc.AsPolynomial
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 65536
 namespace ProximityPrize.SubmissionBinaryLower
-namespace B6401SmallAlg
-open Polynomial B6401Params B6401ContactKerD B6401QuotInterp B6401ResultantOrd
-open B6401KerDOrders B6401KerD2
+namespace utP
+open Polynomial ubl ubi ubw umb
+open ucn ukp
 open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
-def checkCoverGo {α:Type*} (lo hi:α → ℕ × ℕ) (endN endD:ℕ):ℕ → ℕ → List α → Bool
+def uASX {α:Type*} (lo hi:α → ℕ × ℕ) (endN endD:ℕ):ℕ → ℕ → List α → Bool
  | curN,curD,[] => decide (endN*curD ≤ curN*endD)
  | curN,curD,c :: cs =>
    (lo c).2 != 0 && (hi c).2 != 0 &&
    decide ((lo c).1*curD ≤ curN*(lo c).2) &&
-   checkCoverGo lo hi endN endD (hi c).1 (hi c).2 cs
+   uASX lo hi endN endD (hi c).1 (hi c).2 cs
 def checkCover {α:Type*} (lo hi:α → ℕ × ℕ) (startN startD endN endD:ℕ):List α → Bool
  | [] => false
  | c :: cs =>
    (lo c).2 != 0 && (hi c).2 != 0 &&
    decide ((lo c).1*startD ≤ startN*(lo c).2) &&
-   checkCoverGo lo hi endN endD (hi c).1 (hi c).2 cs
-private lemma rat_le_of_cross {a b c d:ℕ} (hb:0<b) (hd:0<d) (h:a*d ≤ c*b) :
+   uASX lo hi endN endD (hi c).1 (hi c).2 cs
+private lemma uAky {a b c d:ℕ} (hb:0<b) (hd:0<d) (h:a*d ≤ c*b) :
   (a:ℚ)/(b:ℚ)≤(c:ℚ)/(d:ℚ):=by
  have hbQ:(0:ℚ)<b:=by exact_mod_cast hb
  have hdQ:(0:ℚ)<d:=by exact_mod_cast hd
  rw[div_le_div_iff₀ hbQ hdQ]
  exact_mod_cast h
-private lemma checkCoverGo_mem {α:Type*} (lo hi:α → ℕ × ℕ) (endN endD:ℕ) (hendD:0<endD) :
+private lemma uBcr {α:Type*} (lo hi:α → ℕ × ℕ) (endN endD:ℕ) (hendD:0<endD) :
   ∀ (L:List α) (curN curD:ℕ) (_:0<curD),
-   checkCoverGo lo hi endN endD curN curD L=true →
+   uASX lo hi endN endD curN curD L=true →
    ∀ x:ℚ,(curN:ℚ)/(curD:ℚ)<x → x≤(endN:ℚ)/(endD:ℚ) →
    ∃ c∈L,((lo c).1:ℚ)/((lo c).2:ℚ)≤x∧x≤((hi c).1:ℚ)/((hi c).2:ℚ):=by
  intro L
@@ -40,22 +40,22 @@ private lemma checkCoverGo_mem {α:Type*} (lo hi:α → ℕ × ℕ) (endN endD:�
  | nil =>
    intro curN curD hcurD hchk x hlt hle
    have h1:endN*curD ≤ curN*endD:=decide_eq_true_eq.mp hchk
-   have h2:=rat_le_of_cross hendD hcurD h1
+   have h2:=uAky hendD hcurD h1
    linarith
  | cons c cs ih =>
    intro curN curD hcurD hchk x hlt hle
-   unfold checkCoverGo at hchk
+   unfold uASX at hchk
    simp only[Bool.and_eq_true,bne_iff_ne,ne_eq,decide_eq_true_eq] at hchk
    rcases hchk with ⟨⟨⟨hloD0,hhiD0⟩,hcross⟩,hrest⟩
    have hloD:0<(lo c).2:=Nat.pos_of_ne_zero hloD0
    have hhiD:0<(hi c).2:=Nat.pos_of_ne_zero hhiD0
    have hlo_le:((lo c).1:ℚ)/((lo c).2:ℚ)≤x :=
-    (rat_le_of_cross hloD hcurD hcross).trans hlt.le
+    (uAky hloD hcurD hcross).trans hlt.le
    rcases le_or_gt x (((hi c).1:ℚ)/((hi c).2:ℚ)) with hx_le | hx_gt
    ·exact ⟨c,by simp,hlo_le,hx_le⟩
    ·obtain ⟨c',hc',h1,h2⟩:=ih (hi c).1 (hi c).2 hhiD hrest x hx_gt hle
     exact ⟨c',by simp[hc'],h1,h2⟩
-theorem exists_mem_of_checkCover {α:Type*} (lo hi:α → ℕ × ℕ)
+theorem uAuc {α:Type*} (lo hi:α → ℕ × ℕ)
   (startN startD endN endD:ℕ) (hstartD:0<startD) (hendD:0<endD)
   (L:List α) (hchk:checkCover lo hi startN startD endN endD L=true)
   (x:ℚ) (hlo:(startN:ℚ)/(startD:ℚ)≤x) (hhi:x≤(endN:ℚ)/(endD:ℚ)) :
@@ -69,16 +69,16 @@ theorem exists_mem_of_checkCover {α:Type*} (lo hi:α → ℕ × ℕ)
    have hloD:0<(lo c).2:=Nat.pos_of_ne_zero hloD0
    have hhiD:0<(hi c).2:=Nat.pos_of_ne_zero hhiD0
    have hlo_le:((lo c).1:ℚ)/((lo c).2:ℚ)≤x :=
-    (rat_le_of_cross hloD hstartD hcross).trans hlo
+    (uAky hloD hstartD hcross).trans hlo
    rcases le_or_gt x (((hi c).1:ℚ)/((hi c).2:ℚ)) with hx_le | hx_gt
    ·exact ⟨c,by simp,hlo_le,hx_le⟩
-   ·obtain ⟨c',hc',h1,h2⟩:=checkCoverGo_mem lo hi endN endD hendD cs (hi c).1 (hi c).2 hhiD hrest x hx_gt hhi
+   ·obtain ⟨c',hc',h1,h2⟩:=uBcr lo hi endN endD hendD cs (hi c).1 (hi c).2 hhiD hrest x hx_gt hhi
     exact ⟨c',by simp[hc'],h1,h2⟩
 section BiPolyAlgebra
 variable {A:Type*} [CommRing A] [IsDomain A]
 noncomputable def wdegBiDom (wY:ℕ) (f:BiPoly A):ℕ :=
  f.support.sup fun j => (f.coeff j).natDegree+j*wY
-lemma wdegBiDom_le_iff (wY W:ℕ) (f:BiPoly A) :
+lemma urH (wY W:ℕ) (f:BiPoly A) :
   wdegBiDom wY f≤W↔∀ j i,(f.coeff j).coeff i≠0 → i+j*wY≤W:=by
  unfold wdegBiDom; rw[Finset.sup_le_iff]
  constructor
@@ -94,7 +94,7 @@ noncomputable def biMult (x0 y0:A) (f:BiPoly A):ℕ:=by
  let s:=shiftBi x0 y0 f
  let degs:=s.support.biUnion fun j => (s.coeff j).support.image fun i => i+j
  exact if h:degs.Nonempty then degs.min' h else 0
-private lemma shiftBi_eq_zero_iff (x0 y0:A) (f:BiPoly A):shiftBi x0 y0 f=0↔f=0:=by
+private lemma uzO (x0 y0:A) (f:BiPoly A):shiftBi x0 y0 f=0↔f=0:=by
  constructor
  ·intro h
   have hinv:shiftBi (-x0) (-y0) (shiftBi x0 y0 f)=f:=by
@@ -115,7 +115,7 @@ private lemma shiftBi_eq_zero_iff (x0 y0:A) (f:BiPoly A):shiftBi x0 y0 f=0↔f=0
   have h0:shiftBi (-x0) (-y0) (0:BiPoly A)=0:=by unfold shiftBi; simp
   rw[h0] at hinv; exact hinv.symm
  ·rintro rfl; unfold shiftBi; simp
-lemma biMultGE_biMult (x0 y0:A) (f:BiPoly A):biMultGE x0 y0 f (biMult x0 y0 f):=by
+lemma um7 (x0 y0:A) (f:BiPoly A):biMultGE x0 y0 f (biMult x0 y0 f):=by
  classical
  intro i j hij
  by_contra hnz
@@ -128,11 +128,11 @@ lemma biMultGE_biMult (x0 y0:A) (f:BiPoly A):biMultGE x0 y0 f (biMult x0 y0 f):=
  have hbm:biMult x0 y0 f=degs.min' hne:=by unfold biMult; simp only[degs,s,hne, ↓reduceDIte]
  have hle:degs.min' hne ≤ i+j:=Finset.min'_le degs (i+j) hmem
  omega
-lemma le_biMult_of_biMultGE (x0 y0:A) {f:BiPoly A} (hf:f≠0) {m:ℕ}
+lemma uAF1 (x0 y0:A) {f:BiPoly A} (hf:f≠0) {m:ℕ}
   (hm:biMultGE x0 y0 f m):m≤biMult x0 y0 f:=by
  classical
  let s:=shiftBi x0 y0 f
- have hs:s≠0:=fun h => hf ((shiftBi_eq_zero_iff x0 y0 f).mp h)
+ have hs:s≠0:=fun h => hf ((uzO x0 y0 f).mp h)
  obtain ⟨j,hj⟩:=Polynomial.support_nonempty.mpr hs
  obtain ⟨i,hi⟩:=Polynomial.support_nonempty.mpr (Polynomial.mem_support_iff.mp hj)
  let degs:=s.support.biUnion fun j => (s.coeff j).support.image fun i => i+j
@@ -144,11 +144,11 @@ lemma le_biMult_of_biMultGE (x0 y0:A) {f:BiPoly A} (hf:f≠0) {m:ℕ}
  rcases Finset.mem_image.mp hi' with ⟨i',hi'm,rfl⟩
  by_contra hlt; push Not at hlt
  exact Polynomial.mem_support_iff.mp hi'm (hm i' j' hlt)
-lemma biMultGE_mul (x0 y0:A) (f g:BiPoly A) (mf mg:ℕ)
+lemma uAZ5 (x0 y0:A) (f g:BiPoly A) (mf mg:ℕ)
   (hf:biMultGE x0 y0 f mf) (hg:biMultGE x0 y0 g mg) :
   biMultGE x0 y0 (f*g) (mf+mg):=by
  intro i j hij
- rw[shiftBi_mul,Polynomial.coeff_mul,finset_sum_coeff]
+ rw[ukZ,Polynomial.coeff_mul,udi]
  apply Finset.sum_eq_zero; intro ⟨j1,j2⟩ hj
  rw[Polynomial.coeff_mul]
  apply Finset.sum_eq_zero; intro ⟨i1,i2⟩ hi
@@ -164,8 +164,8 @@ theorem biMult_mul (x0 y0:A) {f g:BiPoly A} (hf:f≠0) (hg:g≠0) :
  ·
   let sf:=shiftBi x0 y0 f
   let sg:=shiftBi x0 y0 g
-  have hsf:sf≠0:=fun h => hf ((shiftBi_eq_zero_iff x0 y0 f).mp h)
-  have hsg:sg≠0:=fun h => hg ((shiftBi_eq_zero_iff x0 y0 g).mp h)
+  have hsf:sf≠0:=fun h => hf ((uzO x0 y0 f).mp h)
+  have hsg:sg≠0:=fun h => hg ((uzO x0 y0 g).mp h)
   let mf:=biMult x0 y0 f
   let mg:=biMult x0 y0 g
   have hmin_pair:∀ (s:BiPoly A) (hs:s≠0) (m:ℕ),
@@ -204,19 +204,19 @@ theorem biMult_mul (x0 y0:A) {f g:BiPoly A} (hf:f≠0) (hg:g≠0) :
    rcases Finset.mem_biUnion.mp hmem with ⟨j',_,hi'⟩
    rcases Finset.mem_image.mp hi' with ⟨i',hi'm,heq⟩
    exact ⟨i',j',heq.trans hbm.symm,Polynomial.mem_support_iff.mp hi'm⟩
-  obtain ⟨j1,hj1_le,hj1_nz,hj1_min⟩:=hmin_pair sf hsf mf (biMultGE_biMult x0 y0 f) hex_f
-  obtain ⟨j2,hj2_le,hj2_nz,hj2_min⟩:=hmin_pair sg hsg mg (biMultGE_biMult x0 y0 g) hex_g
+  obtain ⟨j1,hj1_le,hj1_nz,hj1_min⟩:=hmin_pair sf hsf mf (um7 x0 y0 f) hex_f
+  obtain ⟨j2,hj2_le,hj2_nz,hj2_min⟩:=hmin_pair sg hsg mg (um7 x0 y0 g) hex_g
   have hnz_fg:((shiftBi x0 y0 (f*g)).coeff (j1+j2)).coeff ((mf-j1)+(mg-j2))≠0:=by
-   rw[shiftBi_mul,Polynomial.coeff_mul,finset_sum_coeff]
+   rw[ukZ,Polynomial.coeff_mul,udi]
    rw[Finset.sum_eq_single (j1,j2)]
    ·rw[Polynomial.coeff_mul,Finset.sum_eq_single (mf-j1,mg-j2)]
     ·exact mul_ne_zero hj1_nz hj2_nz
     ·intro ⟨i1,i2⟩ hi hne
      have hsum:i1+i2=(mf-j1)+(mg-j2):=Finset.mem_antidiagonal.mp hi
      by_cases h1:i1+j1 < mf
-     ·rw[biMultGE_biMult x0 y0 f i1 j1 h1,zero_mul]
+     ·rw[um7 x0 y0 f i1 j1 h1,zero_mul]
      ·have h2:i2+j2 < mg:=by by_contra hge; apply hne; ext<;>dsimp<;>omega
-      rw[biMultGE_biMult x0 y0 g i2 j2 h2,mul_zero]
+      rw[um7 x0 y0 g i2 j2 h2,mul_zero]
     ·intro h; simp at h
    ·intro ⟨b1,b2⟩ hb hne
     have hsum:b1+b2=j1+j2:=Finset.mem_antidiagonal.mp hb
@@ -224,9 +224,9 @@ theorem biMult_mul (x0 y0:A) {f g:BiPoly A} (hf:f≠0) (hg:g≠0) :
     apply Finset.sum_eq_zero; intro ⟨i1,i2⟩ hi
     have hisum:i1+i2=(mf-j1)+(mg-j2):=Finset.mem_antidiagonal.mp hi
     by_cases h1:i1+b1 < mf
-    ·rw[biMultGE_biMult x0 y0 f i1 b1 h1,zero_mul]
+    ·rw[um7 x0 y0 f i1 b1 h1,zero_mul]
     ·by_cases h2:i2+b2 < mg
-     ·rw[biMultGE_biMult x0 y0 g i2 b2 h2,mul_zero]
+     ·rw[um7 x0 y0 g i2 b2 h2,mul_zero]
      ·have heq1:i1=mf-b1:=by omega
       have heq2:i2=mg-b2:=by omega
       by_cases hb1:b1<j1
@@ -235,10 +235,10 @@ theorem biMult_mul (x0 y0:A) {f g:BiPoly A} (hf:f≠0) (hg:g≠0) :
        rw[heq2,hj2_min b2 hb2,mul_zero]
    ·intro h; simp at h
   by_contra hgt; push Not at hgt
-  exact hnz_fg (biMultGE_biMult x0 y0 (f*g) ((mf-j1)+(mg-j2)) (j1+j2) (by omega))
- ·exact le_biMult_of_biMultGE x0 y0 (mul_ne_zero hf hg)
-   (biMultGE_mul x0 y0 f g _ _ (biMultGE_biMult x0 y0 f) (biMultGE_biMult x0 y0 g))
-lemma biMult_even_of_in_X2_Y2 [CharP A 2] (x0 y0:A) (g:BiPoly A)
+  exact hnz_fg (um7 x0 y0 (f*g) ((mf-j1)+(mg-j2)) (j1+j2) (by omega))
+ ·exact uAF1 x0 y0 (mul_ne_zero hf hg)
+   (uAZ5 x0 y0 f g _ _ (um7 x0 y0 f) (um7 x0 y0 g))
+lemma uAZ6 [CharP A 2] (x0 y0:A) (g:BiPoly A)
   (heven:∀ j i,(g.coeff j).coeff i≠0 → i % 2=0∧j % 2=0) :
   biMult x0 y0 g % 2=0:=by
  classical
@@ -268,7 +268,7 @@ lemma biMult_even_of_in_X2_Y2 [CharP A 2] (x0 y0:A) (g:BiPoly A)
    have hY2:(C (C y0)+X:BiPoly A) ^ (2*b)=(C (C (y0 ^ 2))+X ^ 2) ^ b:=by
     rw[pow_mul,hpow2Y,map_pow,map_pow]
    rw[hX2,hY2,add_pow,add_pow,Finset.mul_sum,Finset.mul_sum,
-    finset_sum_coeff,finset_sum_coeff] at hnz
+    udi,udi] at hnz
    obtain ⟨l,_,hlnz⟩:=Finset.exists_ne_zero_of_sum_ne_zero hnz
    by_contra hnot
    have hcoeff_ev:∀ (u:Polynomial A) (k m:ℕ),
@@ -289,7 +289,7 @@ lemma biMult_even_of_in_X2_Y2 [CharP A 2] (x0 y0:A) (g:BiPoly A)
    have hu_ev:∀ r,(C c * ∑ m∈Finset.range (a+1),C (x0 ^ 2) ^ m*(X ^ 2) ^ (a-m)*(Nat.choose a m:Polynomial A)).coeff r≠0 →
      r % 2=0:=by
     intro r hr
-    rw[Polynomial.coeff_C_mul,finset_sum_coeff] at hr
+    rw[Polynomial.coeff_C_mul,udi] at hr
     have hsum_ne : ∑ m∈Finset.range (a+1),(C (x0 ^ 2) ^ m*(X ^ 2) ^ (a-m)*(Nat.choose a m:Polynomial A)).coeff r≠0 :=
      right_ne_zero_of_mul hr
     obtain ⟨m,_,hm⟩:=Finset.exists_ne_zero_of_sum_ne_zero hsum_ne
@@ -314,9 +314,9 @@ lemma biMult_even_of_in_X2_Y2 [CharP A 2] (x0 y0:A) (g:BiPoly A)
     shiftBi x0 y0 (Polynomial.monomial b (Polynomial.monomial a ((g.coeff b).coeff a))):=by
    conv_lhs => rw[hg_sum]
    unfold shiftBi; simp only[Polynomial.map_sum,Polynomial.sum_comp]
-  rw[hsh_sum,finset_sum_coeff,finset_sum_coeff] at hnz
+  rw[hsh_sum,udi,udi] at hnz
   obtain ⟨b,hb,hbnz⟩:=Finset.exists_ne_zero_of_sum_ne_zero hnz
-  rw[finset_sum_coeff,finset_sum_coeff] at hbnz
+  rw[udi,udi] at hbnz
   obtain ⟨a,ha,hanz⟩:=Finset.exists_ne_zero_of_sum_ne_zero hbnz
   have hpar:=heven b a (Polynomial.mem_support_iff.mp ha)
   have hb2:b=2*(b/2):=by omega
@@ -326,7 +326,7 @@ lemma biMult_even_of_in_X2_Y2 [CharP A 2] (x0 y0:A) (g:BiPoly A)
  by_cases hg:g=0
  ·subst hg; simp[biMult,shiftBi]
  ·let s:=shiftBi x0 y0 g
-  have hs:s≠0:=fun h => hg ((shiftBi_eq_zero_iff x0 y0 g).mp h)
+  have hs:s≠0:=fun h => hg ((uzO x0 y0 g).mp h)
   let degs:=s.support.biUnion fun j => (s.coeff j).support.image fun i => i+j
   obtain ⟨j,hj⟩:=Polynomial.support_nonempty.mpr hs
   obtain ⟨i,hi⟩:=Polynomial.support_nonempty.mpr (Polynomial.mem_support_iff.mp hj)
@@ -343,7 +343,7 @@ section KerDResultants
 end KerDResultants
 section KerD2UFD
 variable {F:Type*} [Field F] [CharP F 2]
-lemma deriv_eq_zero_iff_even_coeffs {A:Type*} [CommRing A] [CharP A 2] (p:Polynomial A) :
+lemma u1w {A:Type*} [CommRing A] [CharP A 2] (p:Polynomial A) :
   p.derivative=0↔∀ j,j % 2=1 → p.coeff j=0:=by
  constructor
  ·intro h j hj
@@ -363,18 +363,18 @@ lemma deriv_eq_zero_iff_even_coeffs {A:Type*} [CommRing A] [CharP A 2] (p:Polyno
     have:n+1=2*((n+1)/2):=by omega
     rw[this,Nat.cast_mul,Nat.cast_ofNat,CharTwo.two_eq_zero,zero_mul]
    rw[hev,mul_zero]
-lemma natDegree_even_of_deriv_eq_zero {A:Type*} [CommRing A] [CharP A 2] {p:Polynomial A}
+lemma uABJ {A:Type*} [CommRing A] [CharP A 2] {p:Polynomial A}
   (hp:p.derivative=0):p.natDegree % 2=0:=by
  by_cases h0:p=0
  ·simp[h0]
  ·by_contra hne
   have hodd:p.natDegree % 2=1:=by omega
-  have hz:=(deriv_eq_zero_iff_even_coeffs p).mp hp p.natDegree hodd
+  have hz:=(u1w p).mp hp p.natDegree hodd
   exact Polynomial.leadingCoeff_ne_zero.mpr h0 hz
-lemma natDegree_contact_dXBi_le (g:BiPoly F):(B6401ContactKerD.dXBi g).natDegree≤g.natDegree:=by
+lemma uAVY (g:BiPoly F):(ubi.dXBi g).natDegree≤g.natDegree:=by
  rw[Polynomial.natDegree_le_iff_coeff_eq_zero]; intro j hj
- rw[B6401ContactKerD.coeff_dXBi,Polynomial.coeff_eq_zero_of_natDegree_lt hj,Polynomial.derivative_zero]
-lemma natDegree_le_or_even_of_deriv_eq_dXBi (f g:BiPoly F) (h:f.derivative=B6401ContactKerD.dXBi g) :
+ rw[ubi.coeff_dXBi,Polynomial.coeff_eq_zero_of_natDegree_lt hj,Polynomial.derivative_zero]
+lemma uABK (f g:BiPoly F) (h:f.derivative=ubi.dXBi g) :
   f.natDegree≤g.natDegree+1∨f.natDegree % 2=0:=by
  by_cases hev:f.natDegree % 2=0
  ·exact Or.inr hev
@@ -392,35 +392,35 @@ lemma natDegree_le_or_even_of_deriv_eq_dXBi (f g:BiPoly F) (h:f.derivative=B6401
    rw[hc1,mul_one]
    exact Polynomial.leadingCoeff_ne_zero.mpr hf0
   have hle1:f.natDegree-1≤(f.derivative).natDegree:=Polynomial.le_natDegree_of_ne_zero hcoeff
-  have hle2:(f.derivative).natDegree≤g.natDegree:=by rw[h]; exact natDegree_contact_dXBi_le g
+  have hle2:(f.derivative).natDegree≤g.natDegree:=by rw[h]; exact uAVY g
   omega
-theorem kerD2_pde_facts {Fpoly:ContactPoly F} (hker:contactDeriv Fpoly=0) (hdeg:Fpoly.natDegree≤2) :
+theorem uAUY {Fpoly:ContactPoly F} (hker:contactDeriv Fpoly=0) (hdeg:Fpoly.natDegree≤2) :
   (Fpoly.coeff 2).derivative=0 ∧
   (Fpoly.coeff 2).natDegree % 2=0 ∧
-  (Fpoly.coeff 1).derivative=B6401ContactKerD.dXBi (Fpoly.coeff 2) ∧
+  (Fpoly.coeff 1).derivative=ubi.dXBi (Fpoly.coeff 2) ∧
   ((Fpoly.coeff 1).natDegree≤(Fpoly.coeff 2).natDegree+1∨(Fpoly.coeff 1).natDegree % 2=0) ∧
-  (Fpoly.coeff 0).derivative=B6401ContactKerD.dXBi (Fpoly.coeff 1) ∧
+  (Fpoly.coeff 0).derivative=ubi.dXBi (Fpoly.coeff 1) ∧
   ((Fpoly.coeff 0).natDegree≤(Fpoly.coeff 1).natDegree+1∨(Fpoly.coeff 0).natDegree % 2=0):=by
- have hd0:B6401ContactKerD.dXBi (0:BiPoly F)=0:=by
-  rw[Polynomial.ext_iff]; intro j; simp[B6401ContactKerD.coeff_dXBi]
+ have hd0:ubi.dXBi (0:BiPoly F)=0:=by
+  rw[Polynomial.ext_iff]; intro j; simp[ubi.coeff_dXBi]
  have hc3:=congrArg (fun Q:ContactPoly F => Q.coeff 3) hker
- rw[coeff_contactDeriv,Polynomial.coeff_zero,
+ rw[uhv,Polynomial.coeff_zero,
   Polynomial.coeff_eq_zero_of_natDegree_lt (by omega:Fpoly.natDegree<3),hd0,zero_add] at hc3
  simp only[show (3:ℕ)≠0 by omega, ↓reduceIte,show 3-1=2 by rfl] at hc3
  have hc2:=congrArg (fun Q:ContactPoly F => Q.coeff 2) hker
- rw[coeff_contactDeriv,Polynomial.coeff_zero] at hc2
+ rw[uhv,Polynomial.coeff_zero] at hc2
  simp only[show (2:ℕ)≠0 by omega, ↓reduceIte,show 2-1=1 by rfl] at hc2
- have hf1d:(Fpoly.coeff 1).derivative=B6401ContactKerD.dXBi (Fpoly.coeff 2):=by
-  have h:=congrArg (·+B6401ContactKerD.dXBi (Fpoly.coeff 2)) hc2
+ have hf1d:(Fpoly.coeff 1).derivative=ubi.dXBi (Fpoly.coeff 2):=by
+  have h:=congrArg (·+ubi.dXBi (Fpoly.coeff 2)) hc2
   rw[zero_add,add_comm,← add_assoc,CharTwo.add_self_eq_zero,zero_add] at h
   exact h
  have hc1:=congrArg (fun Q:ContactPoly F => Q.coeff 1) hker
- rw[coeff_contactDeriv,Polynomial.coeff_zero] at hc1
+ rw[uhv,Polynomial.coeff_zero] at hc1
  simp only[one_ne_zero, ↓reduceIte,Nat.sub_self] at hc1
- have hf0d:(Fpoly.coeff 0).derivative=B6401ContactKerD.dXBi (Fpoly.coeff 1):=by
-  have h:=congrArg (·+B6401ContactKerD.dXBi (Fpoly.coeff 1)) hc1
+ have hf0d:(Fpoly.coeff 0).derivative=ubi.dXBi (Fpoly.coeff 1):=by
+  have h:=congrArg (·+ubi.dXBi (Fpoly.coeff 1)) hc1
   rw[zero_add,add_comm,← add_assoc,CharTwo.add_self_eq_zero,zero_add] at h
   exact h
- exact ⟨hc3,natDegree_even_of_deriv_eq_zero hc3,hf1d,
-  natDegree_le_or_even_of_deriv_eq_dXBi _ _ hf1d,hf0d,
-  natDegree_le_or_even_of_deriv_eq_dXBi _ _ hf0d⟩
+ exact ⟨hc3,uABJ hc3,hf1d,
+  uABK _ _ hf1d,hf0d,
+  uABK _ _ hf0d⟩

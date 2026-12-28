@@ -1,15 +1,15 @@
 import ProximityPrize.SubmissionBinaryLower.MassCancelG69
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
 set_option maxHeartbeats 6200000
 set_option maxRecDepth 6400
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
-open B6444Field
+namespace ProximityPrize.SubmissionBinaryLower.ucG
+open ucw
 open Polynomial
 open scoped Classical BigOperators
 noncomputable section
-namespace Flat71
+namespace uADG
 variable {F:Type} [Field F] [CharP F 2] {S:Source F}
 variable {a b c P D:ℕ} {p q h l:F[X]}
 private theorem plain (pk:Packed S a b c p) (e:S.e.natDegree=0) (en:S.e≠0):
@@ -42,26 +42,27 @@ private theorem jbit (f:Frame S P D h l p) (e:S.e.natDegree=0)
  obtain ⟨z,hz⟩:=natDegree_eq_zero.mp e
  rw[f.ej,←hz,coeff_add,coeff_mul_C,coeff_eq_zero_of_natDegree_lt lo,add_zero] at ne
  exact sp j (by omega) (left_ne_zero_of_mul ne)
-
+private theorem ubit (f:Frame S P D h l p) (e:S.e.natDegree=0)
+  {i:ℕ} (pow:P=2^i) {j:ℕ} (lo:l.natDegree<j) (ne:S.U.coeff j≠0):P∣j:=by
+ have lt:(l*S.e^S.ℓ).natDegree<j:=natDegree_mul_le.trans_lt (by rw[natDegree_pow,e];omega)
+ rw[f.eu,coeff_add,coeff_eq_zero_of_natDegree_lt lt,zero_add,f.len,pow] at ne
+ obtain ⟨k,hk,_⟩:=uiL _ _ _ ne
+ exact ⟨k,by rw[pow,hk,Nat.mul_comm]⟩
 private theorem mix_bound {n:ℕ} (u:p.natDegree≤n) (v:q.natDegree≤n) (z:F) :
  (p+C z*q).natDegree≤n:=natDegree_add_le _ _ |>.trans (max_le u ((natDegree_C_mul_le _ _).trans v))
 private theorem trim_bound {n:ℕ} (u:p.natDegree≤n) (v:q.natDegree≤n) (pos:0<n)
  {z:F} (eq:(p+C z*q).coeff n=0) : (p+C z*q).natDegree<n:=by
  have h:=mix_bound u v z
  exact lt_of_le_of_ne h (fun e=>topHit e pos eq)
-
 private def Latt (d:ℕ) (p:F[X]) := ∀ j, d<j → p.coeff j≠0 → 128∣j
-
 private theorem Latt.mix {d:ℕ} (x:Latt d p) (y:Latt d q) (z:F):Latt d (p+C z*q):=by
  intro j lo nz
  by_cases a:p.coeff j=0
  ·rw[coeff_add,coeff_C_mul,a,zero_add] at nz
   exact y _ lo (right_ne_zero_of_mul nz)
  exact x _ lo a
-
 private theorem Latt.force {d:ℕ} (x:Latt d p) (lo:d<p.natDegree):128∣p.natDegree:=
  x _ lo (topHit rfl (by omega))
-
 private theorem Latt.prod {a b c d t:ℕ} (u:Latt a p) (v:Latt b q)
  (du:p.natDegree≤c) (dv:q.natDegree≤d) (x:a+d≤t) (y:b+c≤t):Latt t (p*q):=by
  intro j lj nz
@@ -80,7 +81,6 @@ private theorem Latt.prod {a b c d t:ℕ} (u:Latt a p) (v:Latt b q)
  have aa:=u i (by omega) a0
  have bb:=v k (by omega) b0
  omega
-
 private theorem edge {a c d b:ℕ} (u:Latt a p) (v:Latt b q)
  (dp:p.natDegree=c) (dq:q.natDegree≤d) (nz:q.coeff b≠0)
  (bc:¬128∣b) (bound:a+d<c+b): (p*q).coeff (c+b)≠0:=by
@@ -102,7 +102,6 @@ private theorem edge {a c d b:ℕ} (u:Latt a p) (v:Latt b q)
   omega
  ·intro bad
   exact (bad (Finset.mem_antidiagonal.mpr rfl)).elim
-
 private theorem axisCut {q:F[X]} (pk:Packed S 0 0 16 q) (uy:Axis S 0 0 0 0 2048)
  (len:S.ℓ=128) (hi:q.natDegree≤16384) (mul:32∣q.natDegree) (miss:¬2048∣q.natDegree):
  Cut S 1800:=by
@@ -115,10 +114,8 @@ private theorem axisCut {q:F[X]} (pk:Packed S 0 0 16 q) (uy:Axis S 0 0 0 0 2048)
     simp only [zero_mul,one_mul,mul_zero] at eq <;> ext <;> dsimp only <;> omega
  ·omega
  ·decide
-
 private def Good (S:Source F) (R:F[X]):Prop :=
  Packed S 0 0 16 R ∧ Latt 64 R ∧ Universal S 1 R ∧ ∃ c:F,R.derivative=S.J.derivative+C c
-
 private structure Basis (S:Source F):Prop where
  du:S.U.natDegree=2048
  len:S.ℓ=128
@@ -128,7 +125,6 @@ private structure Basis (S:Source F):Prop where
  u64:S.U.coeff 64≠0
  short:∀ k i:ℕ,32< i→i<64→(S.U^(2^k)).coeff i=0
  det:(S.U^2).coeff 32*S.U.coeff 64≠(S.U^2).coeff 64*S.U.coeff 32
-
 private theorem basis (η:BF64 →+* F)
  (f:Frame S 128 16384 (linear η high5) (linear η low5) p)
  (e:S.e.natDegree=0) (y:S.U.natDegree=2048):Good S S.J ∧ Basis S:=by
@@ -139,19 +135,19 @@ private theorem basis (η:BF64 →+* F)
  have eu:S.e=C u:=eq_C_of_natDegree_eq_zero e
  have un:u≠0:=by intro z;exact f.en (by rw[eu,z,map_zero])
  have form (k:ℕ):S.U^(2^k)=C ((u^128)^(2^k))*linear η (shift k low5)+(p^(2^k))^(2^7):=by
-  rw[←linear_shift,f.eu,f.len,eu,←map_pow (C:F →+* F[X]) u 128,mul_comm (linear η low5),
+  rw[←ujc,f.eu,f.len,eu,←map_pow (C:F →+* F[X]) u 128,mul_comm (linear η low5),
     add_pow_char_pow _ _ 2,mul_pow,←map_pow (C:F →+* F[X]) (u^128),←pow_mul p 128,←pow_mul p (2^k),Nat.mul_comm 128]
   try rfl
  have co (k j:ℕ) (js:j<7):(S.U^(2^k)).coeff (2^j) =
      (u^128)^(2^k)*η (atIndex (shift k low5) j):=by
-  rw[form k,coeff_add,coeff_C_mul,coeff_linear,pure_coeff _ 7 _ (by interval_cases j<;>decide),add_zero]
+  rw[form k,coeff_add,coeff_C_mul,uek,pure_coeff _ 7 _ (by interval_cases j<;>decide),add_zero]
  have div (r i:ℕ) (hr:64< i) (eq:i=2^r):128∣i:=by
   have big:7≤r:=by by_contra! small;interval_cases r <;>norm_num at eq <;>omega
   rw[eq]
   exact pow_dvd_pow 2 big
  refine ⟨⟨plain pj e f.en,?_,?_,0,by simp⟩,⟨y,f.len,plain pu e f.en,?_,?_,?_,?_,?_⟩⟩
  ·intro i hi nz
-  obtain ⟨r,eq⟩:=jbit f e (sparse_linear η high5) (by omega) nz
+  obtain ⟨r,eq⟩:=jbit f e (ueW η high5) (by omega) nz
   exact div r i hi eq
  ·intro R _ _ σ x y nil hJ _ _
   rw[pow_one] at nil
@@ -160,14 +156,14 @@ private theorem basis (η:BF64 →+* F)
  ·intro k i hi nz
   by_contra bad
   rw[form k,coeff_add,coeff_C_mul,pure_coeff _ 7 i bad,add_zero] at nz
-  obtain ⟨r,eq⟩:=linear_shape η (shift k low5) i (right_ne_zero_of_mul nz)
+  obtain ⟨r,eq⟩:=usv η (shift k low5) i (right_ne_zero_of_mul nz)
   exact bad (div r i hi eq)
  ·refine ⟨u^128*η (atIndex low5 0),?_⟩
   have der (xs:List BF64):derivative (linear η xs)=C (η (atIndex xs 0)):=by
    cases xs with
-   | nil=>simp [linear,B6444Field.leval,atIndex]
+   | nil=>simp [linear,ucw.leval,atIndex]
    | cons a as=>
-    rw[linear_cons,derivative_add,derivative_C_mul,derivative_X,derivative_expand]
+    rw[uAA7,derivative_add,derivative_C_mul,derivative_X,derivative_expand]
     rw[CharP.cast_eq_zero (R:=F[X]) 2];simp [atIndex]
   rw[f.eu,f.len,eu,←map_pow (C:F →+* F[X]) u 128,mul_comm (linear η low5),derivative_add,derivative_C_mul,der,derivative_pow,map_mul]
   have z:(128:F)=0:=by
@@ -177,12 +173,12 @@ private theorem basis (η:BF64 →+* F)
   rw[pow_zero,pow_one,pow_one] at h
   change S.U.coeff 64 = u^128*η (atIndex low5 6) at h
   rw[h]
-  exact mul_ne_zero (pow_ne_zero _ un) ((map_ne_zero η).mpr degreeCheck67low5.2)
+  exact mul_ne_zero (pow_ne_zero _ un) ((map_ne_zero η).mpr unQ.2)
  ·intro k i lo hi
   rw[form k,coeff_add,coeff_C_mul,pure_coeff _ 7 i (by norm_num;omega),add_zero]
   have a:(linear η (shift k low5)).coeff i=0:=by
    by_contra ne
-   obtain ⟨r,eq⟩:=linear_shape η _ i ne
+   obtain ⟨r,eq⟩:=usv η _ i ne
    by_cases s:r<6
    ·interval_cases r <;> norm_num at eq <;> omega
    have :=Nat.pow_le_pow_right (by decide:0<2) (show 6≤r by omega)
@@ -199,12 +195,9 @@ private theorem basis (η:BF64 →+* F)
   apply mt (mul_left_cancel₀ (mul_ne_zero (pow_ne_zero 2 (pow_ne_zero 128 un)) (pow_ne_zero 128 un)))
   exact fun eq=>(show atIndex (shift 1 low5) 5 * atIndex (shift 0 low5) 6 ≠
     atIndex (shift 1 low5) 6 * atIndex (shift 0 low5) 5 by decide +kernel) (η.injective eq)
-
 private theorem Basis.ux (b:Basis S):Axis S 0 0 0 0 2048:=axis b.pk b.du (by decide)
-
 private theorem Basis.pp (b:Basis S) (n:ℕ):Packed S 0 0 0 (S.U^n):=by
  simpa using b.pk.pow n
-
 private theorem Good.drop (g:Good S p) (b:Basis S) (k:ℕ) (z:F):
  Good S (p+C z*S.U^(2^k)):=by
  obtain ⟨pk,lat,ev,u,du⟩:=g
@@ -223,7 +216,6 @@ private theorem Good.drop (g:Good S p) (b:Basis S) (k:ℕ) (z:F):
    refine ⟨u,?_⟩
    rw[pow_succ,pow_mul,derivative_pow,CharP.cast_eq_zero (R:=F) 2]
    simp
-
 private theorem normal (b:Basis S) (no:¬Cut S 1800) (pos:S.J.derivative.natDegree≠0)
  (g:Good S p) (hi:p.natDegree≤16384): 2048∣p.natDegree ∧ 0<p.natDegree:=by
  by_cases small:p.natDegree≤1800
@@ -236,14 +228,12 @@ private theorem normal (b:Basis S) (no:¬Cut S 1800) (pos:S.J.derivative.natDegr
   exact no ⟨1,by decide,p,zero,by omega,g.2.2.1⟩
  have a:=g.2.1.force (by omega)
  exact ⟨by by_contra ne;exact no (axisCut g.1 b.ux b.len hi (by omega) ne),by omega⟩
-
 private theorem peel (b:Basis S) (g:Good S p) (k:ℕ) (eq:p.natDegree=2^k*2048):
  ∃ R:F[X],Good S R ∧ R.natDegree<p.natDegree:=by
  have pos:0<p.natDegree:=by rw[eq];positivity
  have dd:(S.U^(2^k)).natDegree=p.natDegree:=by rw[natDegree_pow,b.du,eq]
  obtain ⟨z,hz⟩:=trim (topHit dd pos) p
  exact ⟨_,g.drop b k z,trim_bound le_rfl dd.le pos hz⟩
-
 private theorem mixedCut {Q R:F[X]} (b:Basis S) (g:Good S p)
  (pk:Packed S 0 0 0 Q) (pr:Packed S 0 0 0 R)
  {a c d j:ℕ} (lq:Latt a Q) (lr:Latt j R)
@@ -268,7 +258,6 @@ private theorem mixedCut {Q R:F[X]} (b:Basis S) (g:Good S p)
  have l:Latt (c+j) p:=fun i t=>g.2.1 i (by omega)
  have :=(l.mix dt z).force lt
  omega
-
 private theorem oddStep (b:Basis S) (g:Good S p) (k a:ℕ) (hk:2≤k) (hb:k≤6)
  (la:Latt a (S.U^k)) (small:a+2048<k*2048+64)
  (deg:p.natDegree=(k+1)*2048):Cut S 1800:=by
@@ -285,7 +274,6 @@ private theorem oddStep (b:Basis S) (g:Good S p) (k a:ℕ) (hk:2≤k) (hb:k≤6)
    (by decide) (by decide) small (by omega) z nz (by omega) ?_
  intro i lo up
  omega
-
 private theorem middle (b:Basis S) (g:Good S p) (deg:p.natDegree=12288):Cut S 1800:=by
  have u4:Latt 64 (S.U^4):=b.lat 2
  have u2:Latt 64 (S.U^2):=b.lat 1
@@ -346,8 +334,7 @@ private theorem middle (b:Basis S) (g:Good S p) (deg:p.natDegree=12288):Cut S 18
     (by decide) z zn (by omega) ?_
  intro i lo up
  omega
-
-theorem flatJoint71 (η:BF64 →+* F)
+theorem uATX (η:BF64 →+* F)
  (f:Frame S 128 16384 (linear η high5) (linear η low5) p)
  (e:S.e.natDegree=0) (y:S.U.natDegree=2048) : Cut S 1800 ∨ S.J.derivative.natDegree=0:=by
  classical
@@ -377,8 +364,7 @@ theorem flatJoint71 (η:BF64 →+* F)
  have h8:=stop 3
  norm_num at h1 h2 h4 h8
  omega
-
-end Flat71
+end uADG
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet
+end ProximityPrize.SubmissionBinaryLower.ucG
 end

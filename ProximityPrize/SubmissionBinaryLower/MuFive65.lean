@@ -1,13 +1,13 @@
 import ProximityPrize.SubmissionBinaryLower.AbRank60
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ub2
+open Polynomial ucn ubl ubi ubY ubY.ubN
+open ueP ucP udk uef uby
+open ucF (ueT)
+open ubY.ubh uee ucB uea
+open ueD
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxHeartbeats 1950000
@@ -16,29 +16,27 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-variable {D:KerD45Data}
+variable {D:ubN}
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1300000
-namespace Family47
+namespace ubr
 open Matrix
-variable {S:Finset K} {q:ℕ} {f:Family47 S q}
+variable {S:Finset K} {q:ℕ} {f:ubr S q}
 noncomputable section
-namespace Span47
-variable {s:f.Span47}
+namespace udK
+variable {s:f.udK}
 namespace Square
 variable (g:s.Square) {r:f.Rich} (p:Parts (s:=s) r)
-open B6407NativeLabelAssembly
+open ucb
 namespace Batch
 variable {F:Type*} [Field F] [CharP F 2] [IsAlgClosed F] {i:K →+* F}
 variable {g:s.Square} {p:Parts (s:=s) r} (b:Batch g p i)
-namespace Five65
+namespace uzv
 set_option maxHeartbeats 2500000
-/-- A pencil has at most one exceptional label on which its degree
-drops. On the others remove the common divisor against a fixed test. -/
-theorem factor_degree {a b R:K[X]} (cp:IsCoprime a b)
-  (hq:q=1∨q=2) (size:23900≤S.card) (rn:R≠0) (rd:R.natDegree≤3500000)
-  {u:ℕ} (div:∀z∈S,a+C (z^q)*b=0∨∃L:K[X],L≠0∧L.natDegree≤u∧a+C (z^q)*b∣R*L):
-  a.natDegree≤u+150∧b.natDegree≤u+150:=by
+theorem uAus {a b R:K[X]} (cp:IsCoprime a b)
+  (hq:q=1\/q=2) (size:23900<=S.card) (rn:R≠0) (rd:R.natDegree<=3500000)
+  {u:ℕ} (div:∀z∈S,a+C (z^q)*b=0\/∃L:K[X],L≠0/\L.natDegree≤u/\a+C (z^q)*b∣R*L):
+  a.natDegree<=u+150/\b.natDegree<=u+150:=by
  let A (z:K):=a+C (z^q)*b
  let G (z:K):=EuclideanDomain.gcd (A z) R
  have ga (z:K):G z∣A z:=EuclideanDomain.gcd_dvd_left _ _
@@ -56,10 +54,10 @@ theorem factor_degree {a b R:K[X]} (cp:IsCoprime a b)
  have pick (U:Finset K) (hu:U⊆S) (sz:23899≤U.card):∃z∈U,(A z).natDegree≤u+150:=by
   have small:∃z∈U,(G z).natDegree≤150:=by
    by_contra! bad
-   have lb:=Finset.sum_le_sum (fun z (hz:z∈U)=>show 150≤(G z).natDegree from (bad z hz).le)
+   have lb:=Finset.sum_le_sum (fun z (hz:z∈U)=>show 150<=(G z).natDegree from (bad z hz).le)
    have hi:=Finset.sum_le_sum_of_subset (f:=fun z=>(G z).natDegree) hu
    rw[Finset.sum_const,nsmul_eq_mul] at lb
-   change U.card*150≤∑i∈U,(G i).natDegree at lb
+   change U.card*150<=∑i∈U,(G i).natDegree at lb
    omega
   obtain ⟨z,hz,cap⟩:=small
   rcases div z (hu hz) with zero|⟨L,ln,ld,d⟩
@@ -73,7 +71,7 @@ theorem factor_degree {a b R:K[X]} (cp:IsCoprime a b)
  obtain ⟨z,hz,zd⟩:=pick S Finset.Subset.rfl (by omega)
  obtain ⟨w,hw,wd⟩:=pick (S.erase z) (Finset.erase_subset ..) (by rw[Finset.card_erase_of_mem hz];omega)
  have un:=Mob47.unit_diff hq (Finset.mem_erase.mp hw).1
- have bd:b.natDegree≤u+150:=by
+ have bd:b.natDegree<=u+150:=by
   by_cases bn:b=0
   ·simp[bn]
   have e:A w-A z=(C (w^q)-C (z^q))*b:=by unfold A;ring
@@ -86,15 +84,14 @@ theorem factor_degree {a b R:K[X]} (cp:IsCoprime a b)
  have x:=natDegree_mul_le (p:=C (z^q)) (q:=b)
  rw[natDegree_C] at x
  omega
-
-theorem pencil_degree {a b A B C₀ D E:K[X]} (cp:IsCoprime a b)
-  (hq:q=1∨q=2) (size:23900≤S.card)
+theorem uCn0 {a b A B C₀ D E:K[X]} (cp:IsCoprime a b)
+  (hq:q=1\/q=2) (size:23900<=S.card)
   (small:∀Q∈([A,B,C₀,D,E]:List K[X]),Q.natDegree≤700000)
   (fac:∀z:K,a+C (z^q)*b∣A+C (z^q)*B)
-  (drop:∀z:K,A+C (z^q)*B=0→a+C (z^q)*b=0)
-  {u:ℕ} (rel:∀z∈S,∃L M:K[X],L≠0∧M≠0∧L.natDegree≤u∧M.natDegree≤u∧
+  (drop:∀z:K,A+C (z^q)*B=0->a+C (z^q)*b=0)
+  {u:ℕ} (rel:∀z∈S,∃L M:K[X],L≠0/\M≠0/\L.natDegree≤u/\M.natDegree≤u/\
    (A+C (z^q)*B)*M=L*(C₀+C (z^q)^2*D+C (z^q)^4*E))
-  (bn:B≠0) : a.natDegree≤u+150∧b.natDegree≤u+150:=by
+  (bn:B≠0) : a.natDegree<=u+150/\b.natDegree<=u+150:=by
  let R:=B^4*C₀+A^2*B^2*D+A^4*E
  have da:=small A (by simp)
  have db:=small B (by simp)
@@ -108,7 +105,7 @@ theorem pencil_degree {a b A B C₀ D E:K[X]} (cp:IsCoprime a b)
   linear_combination -((C (z^q)*B)^2*B^2*D+(C (z^q)*B)^4*E+
     A^2*(C (z^q)*B)^2*E)*CharTwo.two_eq_zero (R:=K[X])
  by_cases rn:R=0
- ·apply factor_degree cp hq size (pow_ne_zero 4 bn) (by rw[natDegree_pow];omega)
+ ·apply uAus cp hq size (pow_ne_zero 4 bn) (by rw[natDegree_pow];omega)
   intro z hz
   obtain ⟨L,M,ln,mn,ld,md,e⟩:=rel z hz
   by_cases n:A+C (z^q)*B=0
@@ -122,7 +119,7 @@ theorem pencil_degree {a b A B C₀ D E:K[X]} (cp:IsCoprime a b)
   rw[rn] at h
   refine ⟨L*(B^2*D+(A+C (z^q)*B)^2*E),?_⟩
   linear_combination B^4*e-L*h-(A+C (z^q)*B)^2*L*(B^2*D+(A+C (z^q)*B)^2*E)*CharTwo.two_eq_zero (R:=K[X])
- have rd:R.natDegree≤3500000:=by
+ have rd:R.natDegree<=3500000:=by
   unfold R
   apply (natDegree_add_le _ _).trans
   refine max_le ((natDegree_add_le _ _).trans (max_le ?_ ?_)) ?_
@@ -132,7 +129,7 @@ theorem pencil_degree {a b A B C₀ D E:K[X]} (cp:IsCoprime a b)
    rw[natDegree_pow,natDegree_pow] at h
    omega
   ·apply natDegree_mul_le.trans;rw[natDegree_pow];omega
- apply factor_degree cp hq size rn rd
+ apply uAus cp hq size rn rd
  intro z hz
  obtain ⟨L,M,ln,mn,ld,md,e⟩:=rel z hz
  right
@@ -140,12 +137,11 @@ theorem pencil_degree {a b A B C₀ D E:K[X]} (cp:IsCoprime a b)
  rw[test z,add_mul,mul_comm (B^4*_),←mul_assoc,mul_comm L (B^4),mul_assoc,←e]
  exact dvd_add (dvd_mul_of_dvd_right (dvd_mul_right _ _) _)
    (dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (dvd_pow_self _ (by decide:2≠0)) _) _)
-
-abbrev Rows65:=Fin 4 → Fin 5 → K[X]
-def box (a:Rows65) (y:Fin 5→K[X]):Matrix (Fin 5) (Fin 5) K[X]:=
+abbrev Rows65:=Fin 4 -> Fin 5 -> K[X]
+def box (a:Rows65) (y:Fin 5->K[X]):Matrix (Fin 5) (Fin 5) K[X]:=
  Matrix.of (Fin.cons y a)
 def cof (a:Rows65) (k:Fin 5):K[X]:=((box a 0).submatrix Fin.succ k.succAbove).det
-theorem box_eq (a:Rows65) (y:Fin 5→K[X]):
+theorem box_eq (a:Rows65) (y:Fin 5->K[X]):
  (box a y).det=∑j,y j*cof a j:=by
  rw[Matrix.det_succ_row_zero]
  apply Finset.sum_congr rfl
@@ -160,7 +156,7 @@ theorem kernel (a:Rows65) (i:Fin 4):∑j,a i j*cof a j=0:=by
  ·exact Ne.symm (Fin.succ_ne_zero i)
  ·ext k:1
   simp[box]
-theorem order {n:ℕ} (a:Matrix (Fin n) (Fin n) K[X]) (width:Fin n→ℕ)
+theorem order {n:ℕ} (a:Matrix (Fin n) (Fin n) K[X]) (width:Fin n->ℕ)
   (bounds:∀i j,(a i j).natDegree≤width j):a.det.natDegree≤∑j,width j:=by
  rw[Matrix.det_apply']
  apply natDegree_sum_le_of_forall_le
@@ -170,24 +166,23 @@ theorem order {n:ℕ} (a:Matrix (Fin n) (Fin n) K[X]) (width:Fin n→ℕ)
   rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h|h<;>simp[h]
  rw[h,zero_add]
  exact (natDegree_prod_le _ _).trans (Finset.sum_le_sum fun i _=>bounds (σ i) i)
-theorem cof_bound (a:Rows65) (width:Fin 5→ℕ)
+theorem cof_bound (a:Rows65) (width:Fin 5->ℕ)
   (bounds:∀i j,(a i j).natDegree≤width j) (j:Fin 5):
- (cof a j).natDegree≤∑k:Fin 4,width (j.succAbove k):=by
+ (cof a j).natDegree<=∑k:Fin 4,width (j.succAbove k):=by
  apply order
  intro i k
  simpa [box] using bounds i (j.succAbove k)
-
 theorem expense {t h₀ h₁ B₀ B₁:K[X]} (tn:t≠0)
  (d0:t∣(h₀+B₀)^2) (d1:t∣(h₁+B₁)^2)
  {A B C₀ D E:K[X]} (rel:t∣B*h₀+A*h₁)
  (nz:B*B₀+A*B₁≠0)
- (hq:q=1∨q=2) (size:23900≤S.card)
+ (hq:q=1\/q=2) (size:23900<=S.card)
  (small:∀Q∈([A,B,C₀,D,E]:List K[X]),Q.natDegree≤700000)
- {u m w:ℕ} (degA:A.natDegree≤m) (degB:B.natDegree≤m)
- (w0:B₀.natDegree≤w) (w1:B₁.natDegree≤w)
- (id:∀z∈S,∃L M:K[X],L≠0∧M≠0∧L.natDegree≤u∧M.natDegree≤u∧
+ {u m w:ℕ} (degA:A.natDegree<=m) (degB:B.natDegree<=m)
+ (w0:B₀.natDegree<=w) (w1:B₁.natDegree<=w)
+ (id:∀z∈S,∃L M:K[X],L≠0/\M≠0/\L.natDegree≤u/\M.natDegree≤u/\
    (A+C (z^q)*B)*M=L*(C₀+C (z^q)^2*D+C (z^q)^4*E)):
- t.natDegree≤m+u+150+2*w:=by
+ t.natDegree<=m+u+150+2*w:=by
  have shift:t∣B*(h₀+B₀)^2:=dvd_mul_of_dvd_right d0 _
  by_cases bn:B=0
  ·rw[bn,zero_mul,zero_add] at nz rel
@@ -206,7 +201,7 @@ theorem expense {t h₀ h₁ B₀ B₁:K[X]} (tn:t≠0)
  have eb:B=g*b:=(EuclideanDomain.mul_div_cancel' gn (GCDMonoid.gcd_dvd_right A B)).symm
  have cp:IsCoprime a b:=isCoprime_div_gcd_div_gcd bn
  have eq (z:K):A+C (z^q)*B=g*(a+C (z^q)*b):=by rw[mul_add,←ea,mul_left_comm g,←eb]
- obtain ⟨da,db⟩:=pencil_degree cp hq size small (fun z=>⟨g,(eq z).trans (mul_comm ..)⟩)
+ obtain ⟨da,db⟩:=uCn0 cp hq size small (fun z=>⟨g,(eq z).trans (mul_comm ..)⟩)
   (fun z h=> (mul_eq_zero.mp ((eq z).symm.trans h)).resolve_left gn) id bn
  have d:t∣(B*B₀+A*B₁)*(b*B₀+a*B₁):=by
   have d:=dvd_add (dvd_mul_of_dvd_left rel (b*h₀+a*h₁))
@@ -225,10 +220,10 @@ theorem expense {t h₀ h₁ B₀ B₁:K[X]} (tn:t≠0)
 theorem det_vanish (a:Matrix (Fin 5) (Fin 5) K[X]) {t h₀ h₁ B₀ B₁ E G J:K[X]}
  (tn:t≠0) (d0:t∣(h₀+B₀)^2) (d1:t∣(h₁+B₁)^2)
  (rel:∀i,t^2∣(t*h₀)*a i 0+(t*h₁)*a i 1+E*a i 2+G*a i 3+J*a i 4)
- (nz:B₀≠0∨B₁≠0) {w m u:ℕ} (w0:B₀.natDegree≤w) (w1:B₁.natDegree≤w)
- (width:∀i j,(a i j).natDegree≤(![m,m,u,u,u]:Fin 5→ℕ) j)
+ (nz:B₀≠0\/B₁≠0) {w m u:ℕ} (w0:B₀.natDegree<=w) (w1:B₁.natDegree<=w)
+ (width:∀i j,(a i j).natDegree≤(![m,m,u,u,u]:Fin 5->ℕ) j)
  (gap:2*m+3*u+2*w<t.natDegree):a.det=0:=by
- let v:Fin 5→K[X]:=![t*h₀,t*h₁,E,G,J]
+ let v:Fin 5->K[X]:=![t*h₀,t*h₁,E,G,J]
  choose y eq using rel
  have hv:a *ᵥ v=t^2 • y:=by
   ext i:1
@@ -240,7 +235,7 @@ theorem det_vanish (a:Matrix (Fin 5) (Fin 5) K[X]) {t h₀ h₁ B₀ B₁ E G J:
  have dx:=order a _ width
  simp only[Fin.sum_univ_succ,Matrix.cons_val_zero,Matrix.cons_val_succ,Finset.univ_eq_empty,Finset.sum_empty] at dx
  by_contra dn
- have fee (h B:K[X]) (d:t∣(h+B)^2) (nb:B≠0) (bd:B.natDegree≤w)
+ have fee (h B:K[X]) (d:t∣(h+B)^2) (nb:B≠0) (bd:B.natDegree<=w)
     (k:Fin 5) (ve:v k=t*h):False:=by
   have e:a.det*(t*h)=t^2*(a.adjugate *ᵥ y) k:=by rw[←ve];exact congrFun r k
   have hh:t∣a.det*h:=by
@@ -259,49 +254,49 @@ theorem det_vanish (a:Matrix (Fin 5) (Fin 5) K[X]) {t h₀ h₁ B₀ B₁ E G J:
  rcases nz with n|n
  ·exact fee _ _ d0 n w0 0 rfl
  exact fee _ _ d1 n w1 1 rfl
-def row (M x L c:K[X]):Fin 5→K[X]:=![M,x*M,L,x^2*L,c*L]
-def cap (m u:ℕ):Fin 5→ℕ:=![m,m,u,u,u]
-theorem row_bound {M x L c:K[X]} {m u:ℕ} (md:M.natDegree≤m) (xd:x.natDegree=0)
- (ld:L.natDegree≤u) (cd:c.natDegree=0) (j:Fin 5):(row M x L c j).natDegree≤cap m u j:=by
+def row (M x L c:K[X]):Fin 5->K[X]:=![M,x*M,L,x^2*L,c*L]
+def cap (m u:ℕ):Fin 5->ℕ:=![m,m,u,u,u]
+theorem row_bound {M x L c:K[X]} {m u:ℕ} (md:M.natDegree<=m) (xd:x.natDegree=0)
+ (ld:L.natDegree<=u) (cd:c.natDegree=0) (j:Fin 5):(row M x L c j).natDegree<=cap m u j:=by
  fin_cases j
  ·exact md
  ·exact natDegree_mul_le.trans (by rw[xd,zero_add];exact md)
  ·exact ld
  ·exact natDegree_mul_le.trans (by rw[natDegree_pow,xd,mul_zero,zero_add];exact ld)
  ·exact natDegree_mul_le.trans (by rw[cd,zero_add];exact ld)
-def rowrel (t h₀ h₁ E G J:K[X]) (r:Fin 5→K[X]):Prop:=
+def rowrel (t h₀ h₁ E G J:K[X]) (r:Fin 5->K[X]):Prop:=
  t^2∣(t*h₀)*r 0+(t*h₁)*r 1+E*r 2+G*r 3+J*r 4
 theorem close (a:Rows65) {t h₀ h₁ B₀ B₁ E G J:K[X]}
  (tn:t≠0) (d0:t∣(h₀+B₀)^2) (d1:t∣(h₁+B₁)^2)
- (hq:q=1∨q=2) (size:23900≤S.card)
+ (hq:q=1\/q=2) (size:23900<=S.card)
  (rel:∀i,rowrel t h₀ h₁ E G J (a i))
  (hh:t∣cof a 1*h₀+cof a 0*h₁)
- {m u w:ℕ} (w0:B₀.natDegree≤w) (w1:B₁.natDegree≤w)
+ {m u w:ℕ} (w0:B₀.natDegree<=w) (w1:B₁.natDegree<=w)
  (bounds:∀i j,(a i j).natDegree≤cap m u j)
- (test:∀z∈S,∃L M:K[X],L≠0∧M≠0∧L.natDegree≤u∧M.natDegree≤m∧
+ (test:∀z∈S,∃L M:K[X],L≠0/\M≠0/\L.natDegree≤u/\M.natDegree≤m/\
    rowrel t h₀ h₁ E G J (row M (C (z^q)) L (C (z^q)^4)))
- (mb:m≤280000) (ub:u≤51703)
+ (mb:m<=280000) (ub:u<=54032)
  (gap:m+3*u+max m u+2*w+150<t.natDegree):
  cof a 1*B₀+cof a 0*B₁=0:=by
  by_contra nz
- have nb:B₀≠0∨B₁≠0:=by by_contra! h;rw[h.1,h.2,mul_zero,mul_zero,zero_add] at nz;contradiction
- have bd (j:Fin 5):(cof a j).natDegree≤∑k:Fin 4,cap m u (j.succAbove k):=cof_bound _ _ bounds _
- have sm (j:Fin 5):(cof a j).natDegree≤700000:=by
+ have nb:B₀≠0\/B₁≠0:=by by_contra! h;rw[h.1,h.2,mul_zero,mul_zero,zero_add] at nz;contradiction
+ have bd (j:Fin 5):(cof a j).natDegree<=∑k:Fin 4,cap m u (j.succAbove k):=cof_bound _ _ bounds _
+ have sm (j:Fin 5):(cof a j).natDegree<=700000:=by
   apply (bd j).trans
   rw[Fin.sum_univ_four]
   fin_cases j
-  ·change m+u+u+u≤_;omega
-  ·change m+u+u+u≤_;omega
-  ·change m+m+u+u≤_;omega
-  ·change m+m+u+u≤_;omega
-  ·change m+m+u+u≤_;omega
- have b0:(cof a 0).natDegree≤m+3*u:=by
+  ·change m+u+u+u<=_;omega
+  ·change m+u+u+u<=_;omega
+  ·change m+m+u+u<=_;omega
+  ·change m+m+u+u<=_;omega
+  ·change m+m+u+u<=_;omega
+ have b0:(cof a 0).natDegree<=m+3*u:=by
   apply (bd 0).trans
-  rw[Fin.sum_univ_four];change m+u+u+u≤_;omega
- have b1:(cof a 1).natDegree≤m+3*u:=by
+  rw[Fin.sum_univ_four];change m+u+u+u<=_;omega
+ have b1:(cof a 1).natDegree<=m+3*u:=by
   apply (bd 1).trans
-  rw[Fin.sum_univ_four];change m+u+u+u≤_;omega
- have id (z:K) (hz:z∈S):∃L M:K[X],L≠0∧M≠0∧L.natDegree≤max m u∧M.natDegree≤max m u∧
+  rw[Fin.sum_univ_four];change m+u+u+u<=_;omega
+ have id (z:K) (hz:z∈S):∃L M:K[X],L≠0/\M≠0/\L.natDegree≤max m u/\M.natDegree≤max m u/\
     (cof a 0+C (z^q)*cof a 1)*M=L*(cof a 2+C (z^q)^2*cof a 3+C (z^q)^4*cof a 4):=by
   obtain ⟨L,M,ln,mn,ld,md,fit⟩:=test z hz
   let y:=row M (C (z^q)) L (C (z^q)^4)
@@ -309,7 +304,7 @@ theorem close (a:Rows65) {t h₀ h₁ B₀ B₁ E G J:K[X]}
    cases i using Fin.cases
    ·exact fit
    ·rename_i k;exact rel k
-  have wid (i j:Fin 5):((box a y) i j).natDegree≤cap m u j:=by
+  have wid (i j:Fin 5):((box a y) i j).natDegree<=cap m u j:=by
    cases i using Fin.cases
    ·exact row_bound md (natDegree_C _) ld (by rw[natDegree_pow,natDegree_C,mul_zero]) j
    ·rename_i k;exact bounds k j

@@ -1,14 +1,14 @@
 import ProximityPrize.SubmissionBinaryLower.FourthPoleTaper48
 import ProximityPrize.SubmissionBinaryLower.DarbouxM4Lift51
 import ProximityPrize.SubmissionBinaryLower.BlockFourthTJetInput50
-set_option linter.all false
 set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
+set_option linter.all false
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ub2
+open Polynomial ucn ubl ubi ubY ubY.ubN
+open ueP ucP udk uef uby
+open ucF (ueT)
+open ubY.ubh uee ucB uea
+open ueD
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxHeartbeats 2400000
@@ -17,18 +17,18 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-variable {D:KerD45Data}
+variable {D:ubN}
 attribute [local irreducible] Ndom
-open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
-open B6407Prefix
-namespace Family47
-variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
-variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
+open ucb ucZ ucK ubw
+open ucD
+namespace ubr
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I-> K} {g:Model u₀ u₁ q} {P:K-> K[X]} {Az:K-> Finset I}
+variable {f:ubr S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 noncomputable section
-theorem LinearJet.Pencil.site_dvd {D:KerD45Data} (_s:KerD45Syzygy D) (A:Finset I)
-  (sub:A⊆nativeHighSites D):loc A∣loc (nativeHighSites D):=by
+theorem LinearJet.Pencil.site_dvd {D:ubN} (_s:ubh D) (A:Finset I)
+  (sub:A⊆ugY D):loc A∣loc (ugY D):=by
  rw[←pow_one (loc A)]
- apply loc_dvd_pow
+ apply umV
  intro i hi
  rw[pow_one]
  exact loc_factor i _ (sub hi)
@@ -36,8 +36,8 @@ namespace LinearJet.Pencil.Reduced.Equiv
 open Twin
 variable (u:v.Equiv w)
 variable {U V:K[X]}
-theorem op_reverse48 {D₀:KerD45Data} {σ₀:KerD45Syzygy D₀} (a:Agree w u.z σ₀)
-  {y:K} (hy:y∈u.V) {σ:KerD45Syzygy D} (b:Agree w y σ):
+theorem uCch {D₀:ubN} {σ₀:ubh D₀} (a:Agree w u.z σ₀)
+  {y:K} (hy:y∈u.V) {σ:ubh D} (b:Agree w y σ):
   (delta σ*p.r y*v.t)^4*ph σ₀ =
    (p.r u.z*v.t*delta σ₀)^4*(j.h u.z*p.form y σ.R (delta σ)):=by
  have pm:=u.move_ph a hy b
@@ -45,31 +45,31 @@ theorem op_reverse48 {D₀:KerD45Data} {σ₀:KerD45Syzygy D₀} (a:Agree w u.z 
  rw[form_ph p u.hz.mem a]
  apply mul_left_cancel₀ (j.hn y (u.good y hy).mem)
  linear_combination -(j.h u.z)*pm
-theorem op_special48 {D₀:KerD45Data} {σ₀:KerD45Syzygy D₀} (a:Agree w u.z σ₀)
-  {y:K} (hy:y∈u.V) {σ:KerD45Syzygy D} (b:Agree w y σ)
-  (d:Twin σ₀) (h:f.H=loc (nativeHighSites D₀))
+theorem uCck {D₀:ubN} {σ₀:ubh D₀} (a:Agree w u.z σ₀)
+  {y:K} (hy:y∈u.V) {σ:ubh D} (b:Agree w y σ)
+  (d:Twin σ₀) (h:f.H=loc (ugY D₀))
   (cop:IsCoprime (p.r u.z) (delta σ*p.r y*v.t))
   (hu:j.h u.z=U*V) (ur:U∣p.r u.z^98000):
   p.r u.z^12*U^7∣d.E*d.C0^2:=by
  let κ:=d.κ
  have mh:=d.mh
- have e:=congrArg (fun Q:K[X]=>op (D₀.gj 2) κ (Ndom*Q)) (u.op_reverse48 a hy b)
+ have e:=congrArg (fun Q:K[X]=>op (D₀.gj 2) κ (Ndom*Q)) (u.uCch a hy b)
  rw[mul_left_comm Ndom,mul_left_comm Ndom ((p.r u.z*v.t*delta σ₀)^4),
-  op_mul_flat _ _ _ _ (derivative_fourth _) (hasse2_fourth _),
-  op_mul_flat _ _ _ _ (derivative_fourth _) (hasse2_fourth _),ph_op σ₀ _ mh] at e
+  ukk _ _ _ _ (ufG _) (uku _),
+  ukk _ _ _ _ (ufG _) (uku _),ph_op σ₀ _ mh] at e
  have ea:D₀.gj 2=V*j.A*U:=by rw[←a.a,j.ea _ u.hz.mem,hu];ring
  let J:=Ndom*(V*p.form y σ.R (delta σ))
  have p0:op (D₀.gj 2) κ (Ndom*(j.h u.z*p.form y σ.R (delta σ)))=
    U^3*op (V*j.A) κ J:=by
   rw[ea,hu,show Ndom*(U*V*p.form y σ.R (delta σ))=U*J by unfold J;ring,
-   Span47.Square.op_scale47]
+   udK.Square.uAVz]
  rw[p0] at e
  have c:IsCoprime U (delta σ*p.r y*v.t):=cop.pow_left.of_isCoprime_of_dvd_left ur
  have div:p.r u.z^4*U^3*(delta σ₀)^2∣OpSite σ₀ κ*(delta σ*p.r y*v.t)^4:=by
   refine ⟨v.t^4*op (V*j.A) κ J,?_⟩
-  apply mul_left_cancel₀ (pow_ne_zero 2 (delta_nonzero σ₀))
+  apply mul_left_cancel₀ (pow_ne_zero 2 (uiH σ₀))
   linear_combination e
- have rd:p.r u.z^8*U^4∣(delta σ₀*loc (highPlaneSites σ₀)^2*loc (off σ₀)^4*d.C0)^2:=by
+ have rd:p.r u.z^8*U^4∣(delta σ₀*loc (ueL σ₀)^2*loc (off σ₀)^4*d.C0)^2:=by
   rw[←d.ck,add_pow_char _ _ 2,mul_pow,d.p2,d.q2,d.r2,←a.a,←a.b,←a.c]
   refine dvd_trans ?_ (p.deal_z u.z u.hz.mem)
   rw[mul_pow,←pow_mul,hu,mul_pow]
@@ -77,34 +77,34 @@ theorem op_special48 {D₀:KerD45Data} {σ₀:KerD45Syzygy D₀} (a:Agree w u.z 
   ring
  have cg:=u.hz.cop
  rw[h] at cg
- have g:IsCoprime (p.r u.z) (loc (highPlaneSites σ₀)):=
+ have g:IsCoprime (p.r u.z) (loc (ueL σ₀)):=
   cg.of_isCoprime_of_dvd_right (site_dvd σ₀ _ (fun i hi=>
     Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hi).2⟩))
  have o:IsCoprime (p.r u.z) (loc (off σ₀)):=
   cg.of_isCoprime_of_dvd_right (site_dvd σ₀ _ (fun i hi=>
     Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hi).2.1⟩))
- have co:IsCoprime (p.r u.z) (loc (highPlaneSites σ₀)^8*loc (off σ₀)^8):=
+ have co:IsCoprime (p.r u.z) (loc (ueL σ₀)^8*loc (off σ₀)^8):=
   g.pow_right.mul_right o.pow_right
- have cu:IsCoprime U (loc (highPlaneSites σ₀)^8*loc (off σ₀)^8):=
+ have cu:IsCoprime U (loc (ueL σ₀)^8*loc (off σ₀)^8):=
   co.pow_left.of_isCoprime_of_dvd_left ur
  apply (co.pow_left.mul_left cu.pow_left).dvd_of_dvd_mul_left
  apply (show IsCoprime (p.r u.z^12*U^7) ((delta σ*p.r y*v.t)^4)
   from cop.pow.mul_left c.pow).dvd_of_dvd_mul_right
- apply (mul_dvd_mul_iff_left (pow_ne_zero 2 (delta_nonzero σ₀))).mp
+ apply (mul_dvd_mul_iff_left (pow_ne_zero 2 (uiH σ₀))).mp
  have dm:=mul_dvd_mul div rd
- rw[show OpSite σ₀ κ=loc (highPlaneSites σ₀)^4*d.E from d.oe] at dm
+ rw[show OpSite σ₀ κ=loc (ueL σ₀)^4*d.E from d.oe] at dm
  convert dm using 1<;>ring
 end LinearJet.Pencil.Reduced.Equiv
 end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+end ubr
+end ProximityPrize.SubmissionBinaryLower.ubQ.ub2
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ub2
+open Polynomial ucn ubl ubi ubY ubY.ubN
+open ueP ucP udk uef uby
+open ucF (ueT)
+open ubY.ubh uee ucB uea
+open ueD
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxHeartbeats 2400000
@@ -113,16 +113,16 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-variable {D:KerD45Data}
+variable {D:ubN}
 attribute [local irreducible] Ndom
 section
-open Family47 B6430Wall1R
-namespace AbForce48
+open ubr ube
+namespace uhr
 noncomputable section
 set_option maxHeartbeats 2600000
-variable {s:KerD45Syzygy D} {t:K[X]}
-theorem reduce50 {t h H M:K[X]} (tn:t≠0) (ht:h∣t) (cp:IsCoprime t H) (F:K[X])
-  (pm:t∣H*M+h*F):∀v:K[X],t=h*v → ∃m:K[X],M=h*m∧v∣H*m+F:=by
+variable {s:ubh D} {t:K[X]}
+theorem uAWi {t h H M:K[X]} (tn:t≠0) (ht:h∣t) (cp:IsCoprime t H) (F:K[X])
+  (pm:t∣H*M+h*F):∀v:K[X],t=h*v -> ∃m:K[X],M=h*m/\v∣H*m+F:=by
  intro v hv
  have hn:=ne_zero_of_dvd_ne_zero tn ht
  have hm:= (cp.of_isCoprime_of_dvd_left ht).dvd_of_dvd_mul_left
@@ -131,9 +131,9 @@ theorem reduce50 {t h H M:K[X]} (tn:t≠0) (ht:h∣t) (cp:IsCoprime t H) (F:K[X]
  refine ⟨m,e,(mul_dvd_mul_iff_left hn).mp ?_⟩
  rw[←hv,mul_add,mul_left_comm h H m,←e]
  exact pm
-theorem mix_scale50 (A B F l h v m n:K[X]) :
+theorem u7n (A B F l h v m n:K[X]) :
   mix A B F (h*v*l) (h*m) (h*n)=h^2*mix A B F (v*l) m n:=by unfold mix;ring
-theorem main_pow50 (t h A B F l m n N κ H L₀:K[X]) (tn:t≠0) (ht:h∣t)
+theorem uCWc (t h A B F l m n N κ H L₀:K[X]) (tn:t≠0) (ht:h∣t)
   (cp:IsCoprime t H)
   (pa:t^2∣(t*H*(h*A)).derivative) (pb:t^2∣(t*H*(h*B)).derivative)
   (pc:t^2∣(t*H*(h*F)).derivative)
@@ -147,8 +147,8 @@ theorem main_pow50 (t h A B F l m n N κ H L₀:K[X]) (tn:t≠0) (ht:h∣t)
  let J:=N*h^2*(B*mix A B F (t*l) m n+h^2*F*base A B F)
  have e:N*(t^2*(h*B)*(t^6*h^2*mix A B F (t*l) m n)+h*F*(t^8*h^4*base A B F)) =
    (t^2)^4*(h*J):=by unfold J;ring
- rw[e,LinearJet.Pencil.Reduced.Equiv.op_power,op_mul_flat _ _ _
-  _ (derivative_fourth _) (hasse2_fourth _),mul_comm h A,Span47.Square.op_scale47]
+ rw[e,LinearJet.Pencil.Reduced.Equiv.op_power,ukk _ _ _
+  _ (ufG _) (uku _),mul_comm h A,udK.Square.uAVz]
  have hn:=ne_zero_of_dvd_ne_zero tn ht
  obtain ⟨v,hv⟩:=ht
  have vt:v∣t:=⟨h,by rw[hv,mul_comm]⟩
@@ -157,29 +157,29 @@ theorem main_pow50 (t h A B F l m n N κ H L₀:K[X]) (tn:t≠0) (ht:h∣t)
  have cut (X₀:K[X]) (p:t^2∣(t*H*(h*X₀)).derivative) :
    v^2∣(v*H*X₀).derivative:=by
   rw[show t*H*(h*X₀)=h^2*(v*H*X₀) by rw[hv];ring,
-   derivative_mul,derivative_square,zero_mul,zero_add,hv,mul_pow] at p
+   derivative_mul,uc9,zero_mul,zero_add,hv,mul_pow] at p
   exact (mul_dvd_mul_iff_left (pow_ne_zero _ hn)).mp p
- have db:=jet_base50 vn cv (cut A pa) (cut B pb) (cut F pc)
+ have db:=uA2b vn cv (cut A pa) (cut B pb) (cut F pc)
  rw[mul_left_comm L₀ h] at pm pn pz
- obtain ⟨m₀,hm,pm₀⟩:=reduce50 (h:=h) tn ⟨v,hv⟩ cp (L₀*F) pm v hv
- obtain ⟨n₀,hn₀,pn₀⟩:=reduce50 (h:=h) tn ⟨v,hv⟩ cp (L₀*B) pn v hv
+ obtain ⟨m₀,hm,pm₀⟩:=uAWi (h:=h) tn ⟨v,hv⟩ cp (L₀*F) pm v hv
+ obtain ⟨n₀,hn₀,pn₀⟩:=uAWi (h:=h) tn ⟨v,hv⟩ cp (L₀*B) pn v hv
  rw[hv] at pz
- have dm:=jet_mix50 (A:=A) (B:=B) (F:=F) (m:=m₀) (n:=n₀) (L:=L₀) l cv
+ have dm:=uAhc (A:=A) (B:=B) (F:=F) (m:=m₀) (n:=n₀) (L:=L₀) l cv
   pm₀ pn₀ ((mul_dvd_mul_iff_left hn).mp pz)
  let J₀:=N*(B*mix A B F (v*l) m₀ n₀+F*base A B F)
- have je:J=h^4*J₀:=by unfold J J₀;rw[hm,hn₀,hv,mix_scale50];ring
+ have je:J=h^4*J₀:=by unfold J J₀;rw[hm,hn₀,hv,u7n];ring
  have dv:v^2∣A*J₀:=by
   unfold J₀
   rw[mul_left_comm A,mul_add,mul_left_comm A B]
   exact dvd_mul_of_dvd_right (dvd_add (dvd_mul_of_dvd_right dm _)
    (dvd_mul_of_dvd_right (dvd_mul_of_dvd_right db _) _)) _
- obtain ⟨W,hw⟩:=jet_op50 κ vn cv (cut A pa) dv
- exact ⟨W,by rw[je,op_mul_flat _ _ _ _ (derivative_fourth _) (hasse2_fourth _),hw,hv];ring⟩
-open B6407Prefix.Sphere47
-open Projective47 B6407Prefix B6430Wall1Hasse2
-theorem g_factor50 (tp:TInput47 D t) (ct:ChartNative47 D) :
-  ∃r:K[X],r=EuclideanDomain.gcd t (D.gj 0)∧r∣t∧Tloss47 D t ≤ r.natDegree∧r∣D.gj 0 ∧
-   ∀x:K[X],t∣(x*D.gj 0).derivative → r∣x:=by
+ obtain ⟨W,hw⟩:=uCQ7 κ vn cv (cut A pa) dv
+ exact ⟨W,by rw[je,ukk _ _ _ _ (ufG _) (uku _),hw,hv];ring⟩
+open ucD.uc3
+open ugW ucD ufC
+theorem uATe (tp:uh7 D t) (ct:ChartNative47 D) :
+  ∃r:K[X],r=EuclideanDomain.gcd t (D.gj 0)/\r∣t/\ucL D t ≤ r.natDegree/\r∣D.gj 0 /\
+   ∀x:K[X],t∣(x*D.gj 0).derivative -> r∣x:=by
  let r:=EuclideanDomain.gcd t (D.gj 0)
  have rt:r∣t:=EuclideanDomain.gcd_dvd_left _ _
  have rc:r∣D.gj 0:=EuclideanDomain.gcd_dvd_right _ _
@@ -191,27 +191,27 @@ theorem g_factor50 (tp:TInput47 D t) (ct:ChartNative47 D) :
   ·right
    have van {p:K[X]} (rp:r∣p):zmap x p=0:=by obtain ⟨w,rfl⟩:=rp; rw[map_mul,h,zero_mul]
    have ht:=van rt
-   refine primitive_at ct x ?_ ?_ (van rc) ?_ ?_ (van (rt.trans m1))
+   refine uAHS ct x ?_ ?_ (van rc) ?_ ?_ (van (rt.trans m1))
     (van (rt.trans ((dvd_pow_self _ (by decide:3≠0)).trans m2)))
    ·rw[ea,map_mul,map_pow,ht];simp
    ·rw[eb,map_mul,map_pow,ht];simp
-   ·rw[ea,derivative_mul,derivative_fourth,zero_mul,zero_add,map_mul,map_pow,ht];simp
-   ·rw[eb,derivative_mul,derivative_square,zero_mul,zero_add,map_mul,map_pow,ht];simp
+   ·rw[ea,derivative_mul,ufG,zero_mul,zero_add,map_mul,map_pow,ht];simp
+   ·rw[eb,derivative_mul,uc9,zero_mul,zero_add,map_mul,map_pow,ht];simp
   exact .inl h
  refine ⟨r,rfl,rt,?_,rc,?_⟩
- ·let A:=Finset.univ.filter fun i=> D.k i=1∧t.eval (BinaryIRSProfile.domain i)=0
-  have jn:Tloss47 D t=(loc A).natDegree:=(loc_deg A).symm
+ ·let A:=Finset.univ.filter fun i=> D.k i=1/\t.eval (BinaryIRSProfile.domain i)=0
+  have jn:ucL D t=(loc A).natDegree:=(loc_deg A).symm
   rw[jn]
   apply natDegree_le_of_dvd _ (ne_zero_of_dvd_ne_zero tp.tn rt)
   rw[←pow_one (loc A)]
-  apply loc_dvd_pow
+  apply umV
   intro i hi
   obtain ⟨_,hk,hx⟩:=Finset.mem_filter.mp hi
   rw[pow_one]
   apply EuclideanDomain.dvd_gcd
   ·exact dvd_iff_isRoot.mpr hx
-  have h:=native_shifted_slope_contact (D:=D) i
-  rw[hk,show 2*1-1=1 by decide,pow_one,native_quartic_at_scalar,ea,eb] at h
+  have h:=uqS (D:=D) i
+  rw[hk,show 2*1-1=1 by decide,pow_one,uuk,ea,eb] at h
   have e:=(dvd_iff_isRoot.mp h)
   simp only[IsRoot,eval_add,eval_mul,eval_pow,hx,zero_pow (by decide:(4:ℕ)≠0),
    zero_pow (by decide:(2:ℕ)≠0),zero_mul,zero_add] at e
@@ -220,51 +220,51 @@ theorem g_factor50 (tp:TInput47 D t) (ct:ChartNative47 D) :
   rw[derivative_mul] at dx
   apply cop.dvd_of_dvd_mul_right
   exact (dvd_add_right (dvd_mul_of_dvd_right rc x.derivative)).mp (rt.trans dx)
-theorem clear_move50 (f:Twin s) (fc:f.C0.derivative=0) (tp:TInput47 D t) (jet:Jet50 D t) (ct:ChartNative47 D) :
-  ∃r:K[X],r=EuclideanDomain.gcd t (D.gj 0)∧r∣t∧Tloss47 D t ≤ r.natDegree ∧
+theorem uBdk (f:Twin s) (fc:f.C0.derivative=0) (tp:uh7 D t) (jet:Jet50 D t) (ct:ChartNative47 D) :
+  ∃r:K[X],r=EuclideanDomain.gcd t (D.gj 0)/\r∣t/\ucL D t ≤ r.natDegree /\
    t^18*r^5∣f.E*f.C0^2:=by
- obtain ⟨r,re,rt,rd,rc,rp⟩:=g_factor50 tp ct
+ obtain ⟨r,re,rt,rd,rc,rp⟩:=uATe tp ct
  refine ⟨r,re,rt,rd,?_⟩
  have cp:=clear_high tp
- have cg:IsCoprime t (loc (highPlaneSites s)):=cp.of_isCoprime_of_dvd_right
+ have cg:IsCoprime t (loc (ueL s)):=cp.of_isCoprime_of_dvd_right
   (LinearJet.Pencil.site_dvd s _ (fun i hi=>Finset.mem_filter.mpr
    ⟨Finset.mem_univ _,(Finset.mem_filter.mp hi).2⟩))
  have co:IsCoprime t (loc (off s)):=cp.of_isCoprime_of_dvd_right
   (LinearJet.Pencil.site_dvd s _ (fun i hi=>Finset.mem_filter.mpr
    ⟨Finset.mem_univ _,(Finset.mem_filter.mp hi).2.1⟩))
- have cc:IsCoprime t (loc (highPlaneSites s)^8*loc (off s)^8):=cg.pow_right.mul_right co.pow_right
+ have cc:IsCoprime t (loc (ueL s)^8*loc (off s)^8):=cg.pow_right.mul_right co.pow_right
  have cr:=cc.of_isCoprime_of_dvd_left rt
  apply (cc.pow_left.mul_left cr.pow_left).dvd_of_dvd_mul_left
  rw[←site_low f fc]
  obtain ⟨A,B,m,n,H,L₀,ha,hb,em,en,cH,pa,pb,pc,pm,pn,pz⟩:=jet
- obtain ⟨X₁,h1⟩:=rp _ (jet_deriv50 tp.tn cH pa pc)
- obtain ⟨X₂,h2⟩:=rp _ (jet_deriv50 tp.tn cH pb pc)
+ obtain ⟨X₁,h1⟩:=rp _ (uw3 tp.tn cH pa pc)
+ obtain ⟨X₂,h2⟩:=rp _ (uw3 tp.tn cH pb pc)
  obtain ⟨X₃,h3⟩:=rc
  rw[ha,hb,h1,h2,h3,em,en]
  rw[h1] at pa pz
  rw[h2] at pb pn
  rw[h3] at pc pm
- exact main_pow50 _ _ _ _ _ _ _ _ _ _ _ _ tp.tn rt cH pa pb pc pm pn pz
+ exact uCWc _ _ _ _ _ _ _ _ _ _ _ _ tp.tn rt cH pa pb pc pm pn pz
 end
-end AbForce48
+end uhr
 end
 section
-open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
-open B6407Prefix
-namespace Family47
-variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
-variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
+open ucb ucZ ucK ubw
+open ucD
+namespace ubr
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I-> K} {g:Model u₀ u₁ q} {P:K-> K[X]} {Az:K-> Finset I}
+variable {f:ubr S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 noncomputable section
 namespace T47
 open Matrix
 section
-def lossTail (D:KerD45Data) (t R V S A B m e y0:K[X]):Fin 7→ K[X] :=
+def lossTail (D:ubN) (t R V S A B m e y0:K[X]):Fin 7-> K[X] :=
  let H:=R*V
  let L:=R*S.derivative+R.derivative*S
  let c:=D.gj 0
  ![t^2*H*(Mi D 0+c.derivative*y0),(t*H*c).derivative,t*(H*(m+t*B.derivative*y0)+L*c),
   (t*H*B).derivative,t*(H*(e+t*A.derivative*y0)+L*B),(t*H*A).derivative,t*(L*A)]
-theorem lossRow (D:KerD45Data) (t R V S A B m e y0:K[X]) (a b:Fin 7→ K[X]) (i:Fin 7) :
+theorem lossRow (D:ubN) (t R V S A B m e y0:K[X]) (a b:Fin 7-> K[X]) (i:Fin 7) :
   let H:=R*V
   let u:=a i
   let n:=b i
@@ -273,17 +273,17 @@ theorem lossRow (D:KerD45Data) (t R V S A B m e y0:K[X]) (a b:Fin 7→ K[X]) (i:
    t^2*H*n^2*(Mi D 0*n^4+y0*ph50 A.derivative B.derivative (D.gj 0).derivative u n):=by
  norm_num[lossTail,tail50,dotProduct,Fin.sum_univ_succ,projVandermonde_apply,Fin.rev,ph50]
  <;> ring
-def plain (D:KerD45Data) (t A B m e u n:K[X]) :=
+def plain (D:ubN) (t A B m e u n:K[X]) :=
   Mi D 0*t^2*n^6+t*n^4*m*u^2+t*n^2*e*u^4+
   t*n*u*(ph50 A.derivative B.derivative (D.gj 0).derivative u n)+
    (t.derivative*n*u+t*(n.derivative*u+n*u.derivative))*ph50 A B (D.gj 0) u n
-theorem plain_lift (D:KerD45Data) (t A B m e u n:K[X])
+theorem plain_lift (D:ubN) (t A B m e u n:K[X])
   (pa:D.gj 2=t^4*A) (pb:D.gj 1=t^2*B) (pm:Mi D 1=t*m) (pe:Mi D 2=t^3*e) :
   liftC D u (n*t)=t^4*plain D t A B m e u n:=by
- simp only[plain,liftC,liftF,liftH,pa,pb,pm,pe,derivative_mul,derivative_fourth,derivative_square]
+ simp only[plain,liftC,liftF,liftH,pa,pb,pm,pe,derivative_mul,ufG,uc9]
  unfold ph50
  ring
-theorem lossDiv (D:KerD45Data) (t R V S A B m e y0 h:K[X]) (a b:Fin 7→ K[X]) (i:Fin 7)
+theorem lossDiv (D:ubN) (t R V S A B m e y0 h:K[X]) (a b:Fin 7-> K[X]) (i:Fin 7)
   (pa:D.gj 2=t^4*A) (pb:D.gj 1=t^2*B) (pm:Mi D 1=t*m) (pe:Mi D 2=t^3*e)
   (tn:t≠0) (graph:t^6*h∣liftC D (a i) (b i*t))
   (xa:h∣A) (xb:h∣B) (xc:h∣D.gj 0)
@@ -319,7 +319,7 @@ theorem lossDiv (D:KerD45Data) (t R V S A B m e y0 h:K[X]) (a b:Fin 7→ K[X]) (
   t^2*R*V*(b i)^2*y0*ph50 A.derivative B.derivative (D.gj 0).derivative (a i) (b i)*CharTwo.two_eq_zero (R:=K[X])
 end
 section
-theorem lossShift50 (D:KerD45Data) (t R V S A B m e y0 h:K[X]) (a b:Fin 7→ K[X]) (i:Fin 7)
+theorem uCV2 (D:ubN) (t R V S A B m e y0 h:K[X]) (a b:Fin 7-> K[X]) (i:Fin 7)
   (pa:D.gj 2=t^4*A) (pb:D.gj 1=t^2*B) (pm:Mi D 1=t*m) (pe:Mi D 2=t^3*e)
   (tn:t≠0) (graph:t^6*h∣liftC D (a i) (b i*t))
   (xa:h∣A) (xb:h∣B) (xc:h∣D.gj 0)
@@ -364,13 +364,13 @@ end T47
 namespace LinearJet.Pencil.Reduced.Equiv
 variable (u:v.Equiv w)
 section
-def localRecv (u:v.Equiv w) (i:I) (y:K) (a b:I→ K):=p.r u.z*v.t*C (a i+y^q*b i)+v.u u.z y
-theorem nodeMany (pa:Span47.Param47 S 84 f.a) (α:K) :
-  ∃T:Finset K,T⊆u.V∧7≤ T.card ∧
+def localRecv (u:v.Equiv w) (i:I) (y:K) (a b:I-> K):=p.r u.z*v.t*C (a i+y^q*b i)+v.u u.z y
+theorem nodeMany (pa:udK.ueG S 84 f.a) (α:K) :
+  ∃T:Finset K,T⊆u.V/\7≤ T.card /\
    ∀y∈T,¬(X-C α)^(rootMultiplicity α (j.h u.z)+1) ∣j.h y:=by
  let V:=u.V.filter (fun y=>(X-C α)^(rootMultiplicity α (j.h u.z)+1)∣j.h y)
  have vs:V⊆S:=fun y hy=>(u.good _ (Finset.mem_filter.mp hy).1).mem
- have sm:V.card≤84:=by
+ have sm:V.card<=84:=by
   by_contra! h
   let m:=rootMultiplicity α (j.h u.z)+1
   have dt:(X-C α)^m*j.A∣f.a u.z:=by
@@ -408,7 +408,7 @@ theorem nodeSplit (Z₁ F₁ h r l t P₀:K[X]) (α:K)
  apply mul_dvd_mul (dvd_refl _)
  by_contra ng
  exact lo (((irreducible_X_sub_C _).coprime_iff_not_dvd.mpr ng).pow_left.dvd_of_dvd_mul_right div)
-theorem nodeChange (D:KerD45Data) (t A B m e u n r:K[X])
+theorem nodeChange (D:ubN) (t A B m e u n r:K[X])
   (pa:D.gj 2=t^4*A) (pb:D.gj 1=t^2*B) (pm:Mi D 1=t*m) (pe:Mi D 2=t^3*e)
   (tn:t≠0) (g:liftC D u (n*t)=0)
   (da:t∣t.derivative*A) (db:t∣t.derivative*B) (dc:t∣t.derivative*D.gj 0) :
@@ -436,14 +436,14 @@ theorem nodeChange (D:KerD45Data) (t A B m e u n r:K[X])
   ((A*u^4+B*u^2*n^2+D.gj 0*n^4)+t^2*(A*t^2*r^4+B*r^2*n^2))*CharTwo.two_eq_zero (R:=K[X])
 end
 section
-theorem recvnode50 (x:Pin f w g P Az) (y:K) (hy:y∈S) (i:I) (hk:g.k i=1) :
+theorem uDGp (x:Pin f w g P Az) (y:K) (hy:y∈S) (i:I) (hk:g.k i=1) :
   X-C (BinaryIRSProfile.domain i)∣p.con w y (C (u₀ i+y^q*u₁ i)) 1 :=by
  let d:=x.d y hy
  rw[x.cform p y hy,cOne,derivative_C,zero_mul,add_zero,←d.received i]
- have h:=B6407HighThreeProfile.native_even_ordinate_contact (D:=d.D) i 0 (Or.inl rfl)
+ have h:=ujA.u7s (D:=d.D) i 0 (Or.inl rfl)
  rw[d.orders,hk,coeff_zero_eq_eval_zero,taylor_eval,zero_add] at h
  exact (dvd_pow_self _ (by decide:2*1-0≠0)).trans h
-theorem nodegraph50 (x:Pin f w g P Az) (rt:IsCoprime (p.r u.z) v.t) (hq:q=1∨q=2)
+theorem uCbd (x:Pin f w g P Az) (rt:IsCoprime (p.r u.z) v.t) (hq:q=1\/q=2)
   (i:I) (hk:g.k i=1) {y:K} (hy:y∈u.V)
   (lo:¬(X-C (BinaryIRSProfile.domain i))^(rootMultiplicity (BinaryIRSProfile.domain i) (j.h u.z)+1) ∣j.h y) :
   v.t^6*(X-C (BinaryIRSProfile.domain i))∣liftC (x.d u.z u.hz.mem).D (u.localRecv i y u₀ u₁) (p.r y*v.t) :=by
@@ -453,16 +453,16 @@ theorem nodegraph50 (x:Pin f w g P Az) (rt:IsCoprime (p.r u.z) v.t) (hq:q=1∨q=
  rw[d,u.down y T,show p.r u.z*v.t*u.denom y=u.denom u.z*u.denom y*1 by rw[mul_one];rfl,
   p.con_mul,←d,x.cform p u.z u.hz.mem] at he
  refine nodeSplit _ _ _ _ _ _ _ _ (j.hn u.z u.hz.mem) u.hz.rn (u.good y hy).rn v.tn
-  he (recvnode50 (p:=p) x y (u.good y hy).mem i hk) ?_ lo
- obtain ⟨⟨E,pe⟩,⟨M,pm⟩,A,B,pa,pb,da,db,dc⟩:=u.tcharges47 x hq rt
+  he (uDGp (p:=p) x y (u.good y hy).mem i hk) ?_ lo
+ obtain ⟨⟨E,pe⟩,⟨M,pm⟩,A,B,pa,pb,da,db,dc⟩:=u.uAXl x hq rt
  rw[x.m2 _ u.hz.mem] at pe
  rw[x.m1 _ u.hz.mem] at pm
  rw[x.c _ u.hz.mem] at dc
  rw[show u.localRecv i y u₀ u₁=u.numer y+v.t*(p.r u.z*(T-w.P y)) by rw[d,numer];ring]
  exact nodeChange _ _ _ _ _ _ _ _ _ ((x.a u.z u.hz.mem).symm.trans pa) ((x.b u.z u.hz.mem).symm.trans pb)
   pm pe v.tn ((x.cform p u.z u.hz.mem _ _).symm.trans (u.imagecon x hy)) da db dc
-theorem nodecop50 (hq:q=1∨q=2) (rt:IsCoprime (p.r u.z) v.t)
-  (i:I) (a b:I→ K) {y z:K} (ne:y≠z) :
+theorem uCbb (hq:q=1\/q=2) (rt:IsCoprime (p.r u.z) v.t)
+  (i:I) (a b:I-> K) {y z:K} (ne:y≠z) :
   IsCoprime v.t (u.localRecv i y a b*p.r z-u.localRecv i z a b*p.r y) :=by
  have e:u.localRecv i y a b*p.r z-u.localRecv i z a b*p.r y=
   (u.numer y*p.r z-u.numer z*p.r y)+v.t*(p.r u.z*
@@ -470,7 +470,7 @@ theorem nodecop50 (hq:q=1∨q=2) (rt:IsCoprime (p.r u.z) v.t)
   simp only[localRecv,numer];ring
  rw[e]
  exact (u.ncomp hq rt ne).add_mul_left_right _
-theorem nodeexpand50 (i:I) (a b:I→ K) (y:K) :
+theorem uCbc (i:I) (a b:I-> K) (y:K) :
   u.localRecv i y a b=(C (u.z^q)+C (y^q))*(v.V+
    v.t*(p.r u.z*C (b i)+p.r₁*C (a i+u.z^q*b i)))+v.t*(p.r y*C (a i+u.z^q*b i)) :=by
  simp only[localRecv,Pencil.r,Reduced.u,LinearJet.x,map_add,map_mul]
@@ -478,13 +478,13 @@ theorem nodeexpand50 (i:I) (a b:I→ K) (y:K) :
 end
 end LinearJet.Pencil.Reduced.Equiv
 end
-end Family47
+end ubr
 end
 section
-open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
-open B6407Prefix
-open B6407Prefix B6430Wall1R
-structure Node50 (D:KerD45Data) (t h:K[X]) where
+open ucb ucZ ucK ubw
+open ucD
+open ucD ube
+structure Node50 (D:ubN) (t h:K[X]) where
  A:K[X]
  B:K[X]
  m:K[X]
@@ -494,43 +494,43 @@ structure Node50 (D:KerD45Data) (t h:K[X]) where
  y:K[X]
  ea:D.gj 2=t^4*A
  eb:D.gj 1=t^2*B
- em:Family47.Mi D 1=t*m
- en:Family47.Mi D 2=t^3*n
+ em:ubr.Mi D 1=t*m
+ en:ubr.Mi D 2=t^3*n
  hc:IsCoprime t H
  ld:L0.derivative=0
  yd:y.derivative=0
  pa:t^2*h∣(t*H*A).derivative
  pb:t^2*h∣(t*H*B).derivative
  pc:t^2*h∣(t*H*D.gj 0).derivative
- pl:h∣Family47.Mi D 0+(D.gj 0).derivative*y
+ pl:h∣ubr.Mi D 0+(D.gj 0).derivative*y
  pm:t*h∣H*(m+t*B.derivative*y)+L0*D.gj 0
  pn:t*h∣H*(n+t*A.derivative*y)+L0*B
  pz:t*h∣L0*A
-namespace Family47
-variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
-variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
+namespace ubr
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I-> K} {g:Model u₀ u₁ q} {P:K-> K[X]} {Az:K-> Finset I}
+variable {f:ubr S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 noncomputable section
 namespace LinearJet.Pencil.Reduced.Equiv
 variable (u:v.Equiv w)
-open AbForce48
-theorem nodeInput (x:Pin f w g P Az) (hq:q=1∨q=2) (rt:IsCoprime (p.r u.z) v.t) (pa:Span47.Param47 S 84 f.a)
-  (tp:TInput47 (x.d u.z u.hz.mem).D v.t) (i:I) (hk:g.k i=1) (ht:v.t.eval (BinaryIRSProfile.domain i)=0) :
+open uhr
+theorem nodeInput (x:Pin f w g P Az) (hq:q=1\/q=2) (rt:IsCoprime (p.r u.z) v.t) (pa:udK.ueG S 84 f.a)
+  (tp:uh7 (x.d u.z u.hz.mem).D v.t) (i:I) (hk:g.k i=1) (ht:v.t.eval (BinaryIRSProfile.domain i)=0) :
   Nonempty (Node50 (x.d u.z u.hz.mem).D v.t (X-C (BinaryIRSProfile.domain i))) :=by
  let d:=x.d u.z u.hz.mem
  let h:=X-C (BinaryIRSProfile.domain i)
  have th:h∣v.t:=dvd_iff_isRoot.mpr ht
  obtain ⟨A,B,M,E,H,L₀,ea,eb,pm,pe,cH,da,db,dc,_⟩:=u.jet50 x hq rt
- obtain ⟨r,re,rr,_,rc,rp⟩:=g_factor50 tp (x.chart _ _)
+ obtain ⟨r,re,rr,_,rc,rp⟩:=uATe tp (x.chart _ _)
  have xc:h∣d.D.gj 0:=by
-  have q0:=native_shifted_slope_contact (D:=d.D) i
-  rw[d.orders,hk,show 2*1-1=1 by decide,pow_one,native_quartic_at_scalar,ea,eb] at q0
+  have q0:=uqS (D:=d.D) i
+  rw[d.orders,hk,show 2*1-1=1 by decide,pow_one,uuk,ea,eb] at q0
   have e:=dvd_iff_isRoot.mp q0
   simp only[IsRoot,eval_add,eval_mul,eval_pow,ht,zero_pow (by decide:(4:ℕ)≠0),
    zero_pow (by decide:(2:ℕ)≠0),zero_mul,zero_add] at e
   exact dvd_iff_isRoot.mpr e
  have hr:h∣r:=by rw[re];exact EuclideanDomain.dvd_gcd th xc
- have xa:=hr.trans (rp _ (jet_deriv50 v.tn cH da dc))
- have xb:=hr.trans (rp _ (jet_deriv50 v.tn cH db dc))
+ have xa:=hr.trans (rp _ (uw3 v.tn cH da dc))
+ have xb:=hr.trans (rp _ (uw3 v.tn cH db dc))
  have tr (Q:K[X]) (k:h∣Q) (q:v.t^2∣(v.t*H*Q).derivative):v.t*h∣(v.t*Q).derivative:=by
   rw[show v.t*H*Q=H*(v.t*Q) by ring,derivative_mul] at q
   apply (cH.mul_left (cH.of_isCoprime_of_dvd_left th)).dvd_of_dvd_mul_left
@@ -542,16 +542,16 @@ theorem nodeInput (x:Pin f w g P Az) (hq:q=1∨q=2) (rt:IsCoprime (p.r u.z) v.t)
  let m:=fun l:Fin 7=>u.localRecv i (z l) u₀ u₁
  let n:=fun l:Fin 7=>p.r (z l)
  have cop (k l:Fin 7) (hkl:k≠l):IsCoprime (v.t^2*h) (m l*n k-m k*n l):=by
-  have e:=u.nodecop50 hq rt i u₀ u₁ (y:=z l) (z:=z k) (fun w=>hkl (a.injective (Subtype.ext w.symm)))
+  have e:=u.uCbb hq rt i u₀ u₁ (y:=z l) (z:=z k) (fun w=>hkl (a.injective (Subtype.ext w.symm)))
   exact e.pow_left.mul_left (e.of_isCoprime_of_dvd_left th)
  let R:=p.r u.z
  let y:=C (u₀ i+u.z^q*u₁ i)
  let W:=v.V+v.t*(R*C (u₁ i)+p.r₁*y)
  have WC:IsCoprime v.t (R*W):=rt.symm.mul_right (v.cop.add_mul_left_right _)
  have ok (k:Fin 7) :=T47.lossDiv d.D v.t R W p.r₁ A B M E y h m n k ea eb pm pe v.tn
-  (u.nodegraph50 x rt hq i hk (sub (a k).property) (lo _ (a k).property))
+  (u.uCbd x rt hq i hk (sub (a k).property) (lo _ (a k).property))
   xa xb xc (tr _ xa da) (tr _ xb db) (tr _ xc dc)
-  (C (u.z^q)+C ((z k)^q)) (by simp only[map_add,derivative_C,zero_add]) (u.nodeexpand50 i u₀ u₁ (z k))
+  (C (u.z^q)+C ((z k)^q)) (by simp only[map_add,derivative_C,zero_add]) (u.uCbc i u₀ u₁ (z k))
   (by unfold n R Pencil.r LinearJet.x;linear_combination -C (u.z^q)*p.r₁*CharTwo.two_eq_zero (R:=K[X]))
  have sols:=T47.solve m n _ _ cop ok
  have one (Q:K[X]) (p:v.t^2*h∣v.t*Q):v.t*h∣Q :=
@@ -561,19 +561,19 @@ theorem nodeInput (x:Pin f w g P Az) (hq:q=1∨q=2) (rt:IsCoprime (p.r u.z) v.t)
   apply (mul_dvd_mul_iff_left (pow_ne_zero 2 v.tn)).mp
   rw[←mul_assoc]; exact sols 0
  have ld:(R*p.r₁.derivative+R.derivative*p.r₁).derivative=0:=by
-  rw[←add_comm (R.derivative*p.r₁),←derivative_mul,derivative_twice_zero]
+  rw[←add_comm (R.derivative*p.r₁),←derivative_mul,ukK]
  exact ⟨⟨A,B,M,E,R*W,_,y,ea,eb,pm,pe,WC,ld,derivative_C,
   sols 5,sols 3,sols 1,zero,one _ (sols 2),one _ (sols 4),one _ (sols 6)⟩⟩
 end LinearJet.Pencil.Reduced.Equiv
 end
-end Family47
+end ubr
 end
 section
-open Family47 B6430Wall1R
-namespace AbForce48
+open ubr ube
+namespace uhr
 noncomputable section
 set_option maxHeartbeats 2600000
-variable {s:KerD45Syzygy D} {t:K[X]}
+variable {s:ubh D} {t:K[X]}
 section
 theorem tnode_diff {τ H a b:K[X]} (cp:IsCoprime τ H)
   (pa:τ∣(H*a).derivative) (pb:τ∣(H*b).derivative):τ∣(a*b).derivative:=by
@@ -588,7 +588,7 @@ theorem tnode_base {τ H a b c:K[X]} (cp:IsCoprime τ H)
   τ^2∣base a b c:=by
  exact dvd_add (pow_dvd_pow_of_dvd (tnode_diff cp pa pc) 2)
   (by rw[pow_two];exact mul_dvd_mul (tnode_diff cp pa pb) (tnode_diff cp pb pc))
-theorem tnode_first {τ H a J:K[X]} (cp:IsCoprime τ H)
+theorem uDjB {τ H a J:K[X]} (cp:IsCoprime τ H)
   (pa:τ∣(H*a).derivative) (pj:τ^2∣a*J):τ^2∣a.derivative^2*J:=by
  have cy:IsCoprime (τ^2) (H^2):=cp.pow_left.pow_right
  apply cy.dvd_of_dvd_mul_left
@@ -600,16 +600,16 @@ theorem tnode_op {τ H a h M κ J:K[X]} (tn:τ≠0) (td:τ.derivative=0)
   (mh:hasseDeriv 2 M=κ*M.derivative) (mn:h∣M) (cp:IsCoprime τ H)
   (pa:τ∣(H*a).derivative) (pj:τ^2∣a*J) (dj:τ^2*h∣a*(a*J).derivative) :
   τ^2*h∣op a κ (M*J):=by
- rw[Span47.Square.op_L47,mul_left_comm a M]
+ rw[udK.Square.op_L47,mul_left_comm a M]
  have k: L κ M=0:=by unfold L;rw[mh,CharTwo.add_self_eq_zero]
- have k2:L κ (τ^2)=0:=by unfold L;rw[hasse2_square,td,derivative_square];simp
- have f:=tnode_first cp pa pj
+ have k2:L κ (τ^2)=0:=by unfold L;rw[ulk,td,uc9];simp
+ have f:=uDjB cp pa pj
  obtain ⟨U,eu⟩:=pj
  have u:h∣a*U.derivative:=by
-  rw[eu,derivative_mul,derivative_square,zero_mul,zero_add,mul_left_comm a] at dj
+  rw[eu,derivative_mul,uc9,zero_mul,zero_add,mul_left_comm a] at dj
   exact (mul_dvd_mul_iff_left (pow_ne_zero 2 tn)).mp dj
- rw[eu,Span47.delta_product,k,zero_mul,add_zero,Span47.delta_product,
-  derivative_square,k2,zero_mul,zero_mul,add_zero,add_zero,derivative_mul,derivative_square,
+ rw[eu,udK.u4F,k,zero_mul,add_zero,udK.u4F,
+  uc9,k2,zero_mul,zero_mul,add_zero,add_zero,derivative_mul,uc9,
   zero_mul,zero_add,mul_add]
  apply dvd_add
  ·apply dvd_add
@@ -619,15 +619,15 @@ theorem tnode_op {τ H a h M κ J:K[X]} (tn:τ≠0) (td:τ.derivative=0)
   ring
  convert mul_dvd_mul f mn using 1
  ring
-theorem tnode_finish {a b c τ M H h κ Z₀:K[X]} (tn:τ≠0) (td:τ.derivative=0)
+theorem uDjA {a b c τ M H h κ Z₀:K[X]} (tn:τ≠0) (td:τ.derivative=0)
   (hm:h∣M) (ht:h∣τ) (mh:hasseDeriv 2 M=κ*M.derivative) (cp:IsCoprime τ H)
   (pa:τ∣(H*a).derivative) (pb:τ∣(H*b).derivative) (pc:τ∣(H*c).derivative)
   (zm:τ^2∣a*Z₀) (zd:Z₀.derivative=0) :
   τ^2*h∣op a κ (M*(b*Z₀+c*base a b c)):=by
  have v:=tnode_base cp pa pb pc
  have e:(base a b c).derivative=0:=by
-  simp only[base,map_add,derivative_square,derivative_mul (f:=(a*b).derivative),
-   derivative_twice_zero,mul_zero,zero_mul,add_zero]
+  simp only[base,map_add,uc9,derivative_mul (f:=(a*b).derivative),
+   ukK,mul_zero,zero_mul,add_zero]
  refine tnode_op tn td mh hm cp pa ?_ ?_
  ·rw[mul_add,mul_left_comm a b]
   exact dvd_add (dvd_mul_of_dvd_right zm _) (dvd_mul_of_dvd_right (dvd_mul_of_dvd_right v _) _)
@@ -640,18 +640,18 @@ theorem tnode_finish {a b c τ M H h κ Z₀:K[X]} (tn:τ≠0) (td:τ.derivative
  exact mul_dvd_mul (dvd_mul_of_dvd_right v _) (ht.trans (tnode_diff cp pa pc))
 end
 section
-theorem tnode_shift (s:KerD45Syzygy D) (y:K[X]) (i j:Fin 3) :
+theorem uAmv (s:ubh D) (y:K[X]) (i j:Fin 3) :
   (D.gj i*D.gj j).derivative*(s.R+delta s*y)=delta s*(D.gj i*(Mi D j+(D.gj j).derivative*y)+
    D.gj j*(Mi D i+(D.gj i).derivative*y)):=by
  rw[mul_add,jet s i j,derivative_mul]; ring
-theorem tnode_zero52 (s:KerD45Syzygy D):
+theorem uBPN (s:ubh D):
   base (D.gj 2) (D.gj 1) (D.gj 0)*s.R^2=(delta s)^2*
    mix (D.gj 2) (D.gj 1) (D.gj 0) (Mi D 0) (Mi D 1) (Mi D 2):=by
  unfold base mix
  rw[add_mul,←mul_pow,show ∀a b r:K[X],a*b*r^2=(a*r)*(b*r) from fun a b r=>by ring,
   jet s 2 0,jet s 2 1,jet s 1 0]
  ring
-theorem tnode_mixed (s:KerD45Syzygy D) (y:K[X]) :
+theorem uDjC (s:ubh D) (y:K[X]) :
   mix (D.gj 2) (D.gj 1) (D.gj 0) (Mi D 0+(D.gj 0).derivative*y)
     (Mi D 1+(D.gj 1).derivative*y) (Mi D 2+(D.gj 2).derivative*y)=
   mix (D.gj 2) (D.gj 1) (D.gj 0) (Mi D 0) (Mi D 1) (Mi D 2)+
@@ -661,41 +661,41 @@ theorem tnode_mixed (s:KerD45Syzygy D) (y:K[X]) :
     (Mi D 1+(D.gj 1).derivative*y) (Mi D 2+(D.gj 2).derivative*y):=by
   unfold base mix
   rw[add_mul,←mul_pow,show ∀a b r:K[X],a*b*r^2=(a*r)*(b*r) from fun a b r=>by ring,
-   tnode_shift s y 2 0,tnode_shift s y 2 1,tnode_shift s y 1 0]
+   uAmv s y 2 0,uAmv s y 2 1,uAmv s y 1 0]
   ring
- apply mul_left_cancel₀ (pow_ne_zero 2 (delta_nonzero s))
- rw[←e,add_pow_char _ _ 2,mul_add,mul_add,←tnode_zero52 s]
+ apply mul_left_cancel₀ (pow_ne_zero 2 (uiH s))
+ rw[←e,add_pow_char _ _ 2,mul_add,mul_add,←uBPN s]
  ring
-theorem tnode_mixscaled (s:KerD45Syzygy D) (y g v A B F l m n:K[X])
+theorem uDjD (s:ubh D) (y g v A B F l m n:K[X])
   (tn:t≠0) (gn:g≠0) (tv:t=g*v)
   (pa:D.gj 2=t^4*(g*A)) (pb:D.gj 1=t^2*(g*B)) (pc:D.gj 0=g*F)
   (pl:Mi D 0=l) (pm:Mi D 1=t*(g*m)) (pn:Mi D 2=t^3*(g*n)) :
   let Z₀:=mix A B F (v*l) m n
-  Z₀.derivative=0 ∧
+  Z₀.derivative=0 /\
   mix A B F (v*(l+(g*F).derivative*y)) (m+v*(g*B).derivative*y) (n+v*(g*A).derivative*y)
    =Z₀+(t*y)^2*base A B F :=by
  dsimp only
- have d:=tnode_mixed s y
+ have d:=uDjC s y
  have w:(mix (D.gj 2) (D.gj 1) (D.gj 0) (Mi D 0) (Mi D 1) (Mi D 2)).derivative=0:=by
-  have e:=congrArg derivative (tnode_zero52 s)
+  have e:=congrArg derivative (uBPN s)
   have db:(base (D.gj 2) (D.gj 1) (D.gj 0)).derivative=0:=by
-   simp only[base,map_add,derivative_square,derivative_mul (f:=(D.gj 2*D.gj 1).derivative),
-    derivative_twice_zero,mul_zero,zero_mul,add_zero]
-  rw[derivative_mul,derivative_square,db,zero_mul,mul_zero,zero_add,
-   derivative_mul,derivative_square,zero_mul,zero_add] at e
-  exact (mul_eq_zero.mp e.symm).resolve_left (pow_ne_zero _ (delta_nonzero s))
+   simp only[base,map_add,uc9,derivative_mul (f:=(D.gj 2*D.gj 1).derivative),
+    ukK,mul_zero,zero_mul,add_zero]
+  rw[derivative_mul,uc9,db,zero_mul,mul_zero,zero_add,
+   derivative_mul,uc9,zero_mul,zero_add] at e
+  exact (mul_eq_zero.mp e.symm).resolve_left (pow_ne_zero _ (uiH s))
  have ea:t^3*(g*n)+(t^4*(g*A)).derivative*y=t^3*(g*(n+v*(g*A).derivative*y)):=by
-  rw[derivative_mul,derivative_fourth,zero_mul,zero_add,tv];ring
+  rw[derivative_mul,ufG,zero_mul,zero_add,tv];ring
  have eb:t*(g*m)+(t^2*(g*B)).derivative*y=t*(g*(m+v*(g*B).derivative*y)):=by
-  rw[derivative_mul,derivative_square,zero_mul,zero_add,tv];ring
+  rw[derivative_mul,uc9,zero_mul,zero_add,tv];ring
  rw[pa,pb,pc,pl,pm,pn,ea,eb,mix_pow,mix_pow,base_pow,
   show t*(l+(g*F).derivative*y)=g*v*(l+(g*F).derivative*y) by rw[tv],
-  mix_scale50,show t*l=g*v*l by rw[tv],mix_scale50] at d
- rw[pa,pb,pc,pl,pm,pn,mix_pow,show t*l=g*v*l by rw[tv],mix_scale50] at w
+  u7n,show t*l=g*v*l by rw[tv],u7n] at d
+ rw[pa,pb,pc,pl,pm,pn,mix_pow,show t*l=g*v*l by rw[tv],u7n] at w
  constructor
  ·have dw:=w
-  simp only[derivative_mul,derivative_square,show (t^6).derivative=0 by
-   rw[show 6=3*2 from rfl,pow_mul,derivative_square],mul_zero,zero_mul,zero_add] at dw
+  simp only[derivative_mul,uc9,show (t^6).derivative=0 by
+   rw[show 6=3*2 from rfl,pow_mul,uc9],mul_zero,zero_mul,zero_add] at dw
   exact (mul_eq_zero.mp ((mul_eq_zero.mp dw).resolve_left (mul_ne_zero (pow_ne_zero 6 tn)
    (pow_ne_zero 2 gn)))).resolve_left (pow_ne_zero 2 gn)
  apply mul_left_cancel₀ (mul_ne_zero (mul_ne_zero (pow_ne_zero 6 tn) (pow_ne_zero 2 gn)) (pow_ne_zero 2 gn))
@@ -713,9 +713,9 @@ theorem tnode_cut {F A t g v H h:K[X]} (gn:g≠0) (vn:v≠0)
   (tv:t=g*v) (cp:IsCoprime v (H*F))
   (hf:t^2*h∣(t*H*(g*F)).derivative) (ha:t^2*h∣(t*H*(g*A)).derivative)
   (hd:h.derivative=1) :
-  v.derivative=0∧v*h^2∣(H*A).derivative:=by
+  v.derivative=0/\v*h^2∣(H*A).derivative:=by
  have cut (P:K[X]) (k:t^2*h∣(t*H*(g*P)).derivative):v^2*h∣(v*(H*P)).derivative:=by
-  rw[show t*H*(g*P)=g^2*(v*(H*P)) by rw[tv];ring,derivative_mul,derivative_square,
+  rw[show t*H*(g*P)=g^2*(v*(H*P)) by rw[tv];ring,derivative_mul,uc9,
    zero_mul,zero_add,tv,mul_pow,mul_assoc] at k
   exact (mul_dvd_mul_iff_left (pow_ne_zero 2 gn)).mp k
  have fv:=(cut F hf)
@@ -730,7 +730,7 @@ theorem tnode_cut {F A t g v H h:K[X]} (gn:g≠0) (vn:v≠0)
  have f:=cut A ha
  rw[pow_two,mul_assoc,derivative_mul,vd,zero_mul,zero_add] at f
  refine ⟨vd,tnode_flat vn vd hd ((mul_dvd_mul_iff_left vn).mp f) ?_⟩
- rw[derivative_twice_zero]
+ rw[ukK]
  exact dvd_zero _
 theorem tnode_step {v H L₀ h m F:K[X]} (vn:v≠0) (vd:v.derivative=0) (hd:h.derivative=1)
   (cp:IsCoprime (v*h^2) H) (ld:L₀.derivative=0) (md:m.derivative=0)
@@ -741,7 +741,7 @@ theorem tnode_step {v H L₀ h m F:K[X]} (vn:v≠0) (vd:v.derivative=0) (hd:h.de
  apply tnode_flat vn vd hd
  ·convert dvd_mul_of_dvd_right pm H using 1
   ring
- rw[map_add,derivative_mul,derivative_square,md,mul_zero,zero_mul,zero_add,zero_add,
+ rw[map_add,derivative_mul,uc9,md,mul_zero,zero_mul,zero_add,zero_add,
   derivative_mul (f:=L₀),ld,zero_mul,zero_add]
  apply dvd_mul_of_dvd_right
  exact (mul_dvd_mul (dvd_refl v) (dvd_pow_self _ (by decide:2≠0))).trans fc
@@ -749,12 +749,12 @@ theorem tnode_mov {t g v y A m:K[X]} (tn:t≠0) (gn:g≠0) (tv:t=g*v)
   (vd:v.derivative=0) (yd:y.derivative=0) (md:(t*(g*m)).derivative=0) :
   (m+v*(g*A).derivative*y).derivative=0:=by
  have e:(t*g).derivative=0:=by
-  rw[show t*g=g^2*v by rw[tv];ring,derivative_mul,derivative_square,vd,zero_mul,mul_zero,zero_add]
+  rw[show t*g=g^2*v by rw[tv];ring,derivative_mul,uc9,vd,zero_mul,mul_zero,zero_add]
  rw[←mul_assoc,derivative_mul,e,zero_mul,zero_add] at md
  have m0:=(mul_eq_zero.mp md).resolve_left (mul_ne_zero tn gn)
  simp only[map_add,m0,derivative_mul (f:=v*(g*A).derivative),derivative_mul (f:=v),vd,
-  derivative_twice_zero,yd,mul_zero,zero_mul,add_zero]
-theorem tnode_coprime {t g v F c:K[X]} (gn:g≠0) (tv:t=g*v) (gc:c=g*F)
+  ukK,yd,mul_zero,zero_mul,add_zero]
+theorem uDi9 {t g v F c:K[X]} (gn:g≠0) (tv:t=g*v) (gc:c=g*F)
   (ge:g=EuclideanDomain.gcd t c):IsCoprime v F:=by
  refine ⟨EuclideanDomain.gcdA t c,EuclideanDomain.gcdB t c,?_⟩
  apply mul_left_cancel₀ gn
@@ -765,7 +765,7 @@ theorem tnode_coprime {t g v F c:K[X]} (gn:g≠0) (tv:t=g*v) (gc:c=g*F)
   _=g:=by rw[←EuclideanDomain.gcd_eq_gcd_ab,←ge]
 end
 section
-theorem mix_unit50 {A B F H L m n:K[X]} (l:K[X]) (cp:IsCoprime t H)
+theorem uA89 {A B F H L m n:K[X]} (l:K[X]) (cp:IsCoprime t H)
   (pm:t∣H*m+L*F) (pn:t∣H*n+L*B) (pz:t∣L*A):
   t∣mix A B F (t*l) m n:=by
  obtain ⟨U,pu⟩:=pm
@@ -782,7 +782,7 @@ theorem mix_unit50 {A B F H L m n:K[X]} (l:K[X]) (cp:IsCoprime t H)
  refine ⟨t*((A*H*l+F*V)^2+(A*U+B*V+Z₀*F)*(B*H*l+F*U))+
   L*(F^2*(A*U+B*V+Z₀*F)+B^2*(B*H*l+F*U)),?_⟩
  linear_combination F^2*L^2*B^2*CharTwo.two_eq_zero (R:=K[X])
-theorem tnode_core (s:KerD45Syzygy D) (h g v A B F l m n H L₀ y:K[X])
+theorem tnode_core (s:ubh D) (h g v A B F l m n H L₀ y:K[X])
   (tn:t≠0) (gn:g≠0) (tv:t=g*v)
   (hd:h.derivative=1) (hm:h∣Ndom) (hg:h∣g)
   (ea:D.gj 2=t^4*(g*A)) (eb:D.gj 1=t^2*(g*B)) (ec:D.gj 0=g*F)
@@ -795,7 +795,7 @@ theorem tnode_core (s:KerD45Syzygy D) (h g v A B F l m n H L₀ y:K[X])
   (pm:v*h∣H*(m+v*(g*B).derivative*y)+L₀*F)
   (pn:v*h∣H*(n+v*(g*A).derivative*y)+L₀*B)
   (pz:v*h∣L₀*A) :
-  (∀f:Twin s,(v*h^2)^2*h∣op A f.κ (Ndom*(B*mix A B F (v*l) m n+F*base A B F))) ∧
+  (∀f:Twin s,(v*h^2)^2*h∣op A f.κ (Ndom*(B*mix A B F (v*l) m n+F*base A B F))) /\
   (v*h^2)^3∣A*(mix A B F (v*l) m n)^2+B*mix A B F (v*l) m n*base A B F+F*(base A B F)^2:=by
  have vn:v≠0:=right_ne_zero_of_mul (tv ▸ tn:g*v≠0)
  have vt:v∣t:=by rw[tv];exact dvd_mul_left _ _
@@ -809,13 +809,13 @@ theorem tnode_core (s:KerD45Syzygy D) (h g v A B F l m n H L₀ y:K[X])
  have cc:=(tnode_cut gn vn tv pv pc pc hd).2
  have md:(m+v*(g*B).derivative*y).derivative=0:=by
   apply tnode_mov tn gn tv vd yd
-  rw[←em];exact derivative_comp_square _
+  rw[←em];exact uif _
  have nd:(n+v*(g*A).derivative*y).derivative=0:=by
   apply tnode_mov tn gn tv vd yd
   have d:(t^2*(t*(g*n))).derivative=0:=by
    rw[←mul_assoc,←pow_succ,←en]
-   exact derivative_comp_square _
-  rw[derivative_mul,derivative_square,zero_mul,zero_add] at d
+   exact uif _
+  rw[derivative_mul,uc9,zero_mul,zero_add] at d
   exact (mul_eq_zero.mp d).resolve_left (pow_ne_zero 2 tn)
  have mc:=tnode_step vn vd hd ct ld md cc pm
  have nc:=tnode_step vn vd hd ct ld nd bc pn
@@ -824,24 +824,24 @@ theorem tnode_core (s:KerD45Syzygy D) (h g v A B F l m n H L₀ y:K[X])
  rw[mul_zero,zero_add] at zc
  have lc:h^2∣l+(g*F).derivative*y:=by
   have d:(l+(g*F).derivative*y).derivative=0:=by
-   rw[←el,map_add,derivative_mul,derivative_twice_zero,yd,mul_zero,zero_mul,zero_add,add_zero]
-   exact derivative_comp_square _
+   rw[←el,map_add,derivative_mul,ukK,yd,mul_zero,zero_mul,zero_add,add_zero]
+   exact uif _
   have e:=tnode_flat one_ne_zero derivative_one hd (by rw[one_mul]; exact pl:1*h∣l+(g*F).derivative*y)
    (by rw[d];exact dvd_zero _)
   rwa [one_mul] at e
  have tn':v*h^2≠0:=mul_ne_zero vn (pow_ne_zero 2 (ne_zero_of_dvd_ne_zero gn hg))
- have td:(v*h^2).derivative=0:=by rw[derivative_mul,vd,derivative_square,zero_mul,mul_zero,zero_add]
- obtain ⟨zd,zm⟩:=tnode_mixscaled s y g v A B F l m n tn gn tv ea eb ec el em en
+ have td:(v*h^2).derivative=0:=by rw[derivative_mul,vd,uc9,zero_mul,mul_zero,zero_add]
+ obtain ⟨zd,zm⟩:=uDjD s y g v A B F l m n tn gn tv ea eb ec el em en
  have db:=tnode_base ct ac bc cc
  obtain ⟨o,eo⟩:=lc
- have dc:=jet_mix50 o ct mc nc zc
+ have dc:=uAhc o ct mc nc zc
  rw[eo,←mul_assoc v] at zm
  rw[zm,mul_add] at dc
  have dm:(v*h^2)^2∣A*mix A B F (v*l) m n:=
   (dvd_add_left (dvd_mul_of_dvd_right (dvd_mul_of_dvd_right db _) _)).mp dc
- refine ⟨fun f=>tnode_finish tn' td hm (dvd_mul_of_dvd_right (dvd_pow_self _ (by decide:2≠0)) v)
+ refine ⟨fun f=>uDjA tn' td hm (dvd_mul_of_dvd_right (dvd_pow_self _ (by decide:2≠0)) v)
   f.mh ct ac bc cc dm zd,?_⟩
- have dw:=mix_unit50 o ct mc nc zc
+ have dw:=uA89 o ct mc nc zc
  rw[zm] at dw
  let M:=mix A B F (v*l) m n
  let Q:=base A B F
