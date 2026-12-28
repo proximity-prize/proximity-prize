@@ -1,326 +1,92 @@
-import ProximityPrize.SubmissionBinaryLower.TMoveShape69
-import Mathlib.Tactic
-import ProximityPrize.SubmissionBinaryLower.FarkasCore
-open ProximityPrize.SubmissionBinaryLower.JCells73
-set_option linter.all false
+import ProximityPrize.SubmissionBinaryLower.IntSum67
 set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower
-private def YB:FQ.R:=.le Qn (.add (.add ZV1 Qe6) Q5)
-private def RC:FQ.R:=.le Qn (.sub (.add VK Qcm) QI)
-private def BM:FQ.R:=.le Qn ZV0
-private def YG:FQ.R:=.le Qn (.sub Zxi Q3)
-private def Y6:FQ.R:=.le Qn (.add (.sub XgT Qea) Vc)
-private def YN:FQ.R:=.le (.add (.add (.add (.sub (.add (.sub (.add (.add (.sub (.sub (.mul 22 QF) (.mul 9 QQ)) ZfX) ZyT) (.mul 14 QJ)) (.mul 12 QH)) W3g) (.mul 30 Q4)) QS) Qb3) QbQ) Z3
-private def Yj:FQ.R:=.le Qn (.sub Q5 Q4)
-private def YO:FQ.R:=.le Qn (.sub QND Q3)
-private def Jf:FQ.R:=.le Qn (.add (.add (.sub QrF VE) Qhn) Q5)
-private def YX:FQ.R:=.le Qn (.sub Xhi QW)
-private def Yp:FQ.R:=.le Qn (.sub (.add Qoh XL) QH)
-private def Yx:FQ.R:=.le Qn (.add (.add WxU Qb3) QW)
-private def Y0:FQ.R:=.le Qn (.sub (.add Zhh QbQ) VS)
-private def Yv:FQ.R:=.le Qn (.sub (.sub Qsw QS) QP)
-private def Yt:FQ.R:=.le (.add (.add (.add (.sub (.add (.sub (.add (.add (.sub (.sub (.mul 22 Q9) (.mul 9 Q8)) ZUo) ZyT) (.mul 14 QJ)) (.mul 12 QH)) W3g) (.mul 30 QS)) QP) QcU) Qea) Z3
-private def Yl:FQ.R:=.le Qn (.sub QND QF)
-private def Yy:FQ.R:=.le Qn (.sub Zxi QW)
-private def YJ:FQ.R:=.le Qn (.sub (.add Qsw Vj) QH)
-private def YT:FQ.R:=.le Qn (.add (.add WxU QcU) QW)
-private def Y3:FQ.R:=.le Qn (.sub (.add WrW Qea) Vc)
-private def YK:FQ.R:=.le Qn (.sub (.sub QIx QT) Q3)
-private def JV:FQ.R:=.le Qn (.sub WkW QT)
-private def Rx:FQ.R:=.le Qn (.sub XMp QW)
-private def Jl:FQ.R:=.le Qn (.sub (.add Qmd QP) QK)
-private def Yc:FQ.R:=.le (.add (.add (.add (.sub (.add (.sub (.add (.add (.sub (.sub (.mul 22 QQ) (.mul 9 Q8)) ZUo) ZgH) (.mul 14 QH)) (.mul 12 QW)) W3g) (.mul 30 QS)) QP) QcU) Qcz) Z3
-private def Yq:FQ.R:=.le Qn (.sub (.add Z9 Qea) Q3)
-private def YE:FQ.R:=.le Qn (.add (.add QQ QgN) QT)
-private def Yb:FQ.R:=.le Qn (.sub (.add Qsw Vj) QW)
-private def Yr:FQ.R:=.le Qn (.add (.add WkR QcU) Q3)
-private def Yo:FQ.R:=.le Qn (.sub WQv Q0)
-private def Yg:FQ.R:=.le Qn (.sub (.sub QIx QT) QF)
-private def Yz:FQ.R:=.le Qn (.sub (.add Qmd QK) QT)
-private def Ry:FQ.R:=.le Qn (.sub QP QF)
-private def Yw:FQ.R:=.le Qn (.sub Xhl Q3)
-private def Rz:FQ.R:=.le Qn (.add (.add (.sub (.sub Qmd (.mul 6 QP)) ZL) X9) QPU)
-private def RA:FQ.R:=.le Qn (.add (.sub Qb4 QI) Q5)
-private def RB:FQ.R:=.le Qn (.sub (.sub (.add (.mul 6 QP) ZL) X9) QPU)
-private def JH:FQ.R:=.le Qn (.sub (.add XK QbQ) QW)
-private def BJ:FQ.R:=.le Qn (.add ZfE QT)
-private def RD:FQ.R:=.le Qn (.add (.add (.sub (.sub (.add (.add (.sub (.sub Wgh Q8) ZUo) Vp) Qcm) QH) QIt) Qvm) Qil)
-private def RE:FQ.R:=.le Qn (.add (.add (.add (.sub (.add (.sub (.sub (.add (.add (.sub (.sub ZUH Q8) QiO) QW8) WQP) Qhn) QIt) WGX) QjM) QP) ZL) Qea)
-private def JW:FQ.R:=.le Qn (.sub (.add ZTM Z9) Q0)
-private def Jm:FQ.R:=.le Qn (.sub QND QW)
-private def BK:FQ.R:=.le Qn (.sub (.add (.add Z3 QF) VK) QW)
-private def Ya:FQ.R:=.le Qn (.sub Q5 QS)
-private def BL:FQ.R:=.le Qn (.add (.add WkX ZL) QW)
-private def RF:FQ.R:=.le Qn (.sub WkW Q0)
-private def Ye:FQ.R:=.le Qn (.sub (.add ZwZ VK) Q3)
-private def Yd:FQ.R:=.le (.add (.add (.add (.sub (.add (.sub (.add (.add (.sub (.sub (.mul 22 QQ) (.mul 9 Q4)) Wrf) ZgH) (.mul 14 QH)) (.mul 12 QW)) W3g) (.mul 30 QP)) QK) Qc4) Qcz) Z3
-private def Yf:FQ.R:=.le Qn (.sub Q5 QP)
-private def Yi:FQ.R:=.le Qn (.sub (.add QIx XI) QW)
-private def Yu:FQ.R:=.le Qn (.add (.add WkR Qc4) Q3)
-private def Y8:FQ.R:=.le Qn (.sub (.add Wgq Qcz) XL)
-private def Ym:FQ.R:=.le Qn (.sub WQv Wk)
-private def Yk:FQ.R:=.le Qn (.sub (.sub Q7l Q0) QF)
-private def Y4:FQ.R:=.le Qn (.sub QJ Wk)
-private def YF:FQ.R:=.le Qn (.sub (.add QQ Wk) Q3)
-private def Jo:FQ.R:=.le Qn (.sub (.add ZTC VK) QW)
-private def Jp:FQ.R:=.le (.add (.add (.add (.sub (.add (.sub (.add (.add (.sub (.sub (.mul 22 QF) Wgh) WGr) ZyT) (.mul 14 QJ)) (.mul 12 QH)) W3g) (.mul 30 Q8)) Q4) QcX) QbQ) Z3
-private def YL:FQ.R:=.le Qn (.sub Q5 Q8)
-private def Y9:FQ.R:=.le Qn (.sub XIB QH)
-private def JI:FQ.R:=.le Qn (.add (.add WxU QcX) QW)
-private def BN:FQ.R:=.le Qn (.add (.add WkX XI) QW)
-private def JJ:FQ.R:=.le Qn (.sub (.add (.sub (.add (.add (.add (.sub QAg (.mul 20 QQ)) Qje) WbR) XK) QP) QW9) XL)
-private def JX:FQ.R:=.le Qn (.add (.add (.add (.sub (.add (.sub (.sub (.add (.add (.sub (.sub (.mul 17 QF) Q9) (.mul 20 QQ)) QW8) WQP) Qhn) QSp) WGX) Qpp) Q4) XI) QbQ)
-private def JY:FQ.R:=.le Qn (.sub Z3 QS)
-private def JZ:FQ.R:=.le Qn (.sub (.sub Qoh Q4) QS)
-private def YU:FQ.R:=.le (.add (.add (.add (.sub (.add (.sub (.add (.add (.sub (.sub (.mul 22 Q9) (.mul 9 QQ)) ZfX) ZyT) (.mul 14 QJ)) (.mul 12 QH)) W3g) (.mul 30 Q4)) QS) Qb3) Qea) Z3
-private def Jq:FQ.R:=.le Qn (.add ZfE QK)
-private def J0:FQ.R:=.le Qn (.sub (.add (.sub (.add (.add (.add (.sub WQV Zgf) Qje) WbR) XK) QT) QW9) Vj)
-private def JK:FQ.R:=.le Qn (.add (.add (.add (.sub (.add (.sub (.sub (.add (.add (.sub (.sub ZUH QQ) Zgf) QW8) WQP) Qhn) Qzo) WGX) Qkc) QS) XB) Qea)
-private def Y5:FQ.R:=.le Qn (.sub XMp Q3)
-private def BO:FQ.R:=.le Qn (.add QSw QK)
-private def J1:FQ.R:=.le Qn (.add Qoh VK)
-private def JL:FQ.R:=.le Qn (.add (.sub (.add (.sub Qoh QH) VK) XT) Z9)
-private def BP:FQ.R:=.le Qn (.sub (.add WxU Qb3) QW)
-private def J2:FQ.R:=.le Qn (.add (.add XjA XB) XT)
-private def BQ:FQ.R:=.le Qn (.sub (.add (.sub (.add (.add (.add (.sub Wld QiO) Qg4) QGN) Z9) Q0) QW9) XI)
-private def JM:FQ.R:=.le Qn (.add (.add (.add (.sub (.add (.sub (.sub (.add (.add (.sub (.sub (.mul 17 QQ) Q8) QiO) QCH) W2w) Qe6) Qzp) WGX) QjM) QP) ZL) Qcz)
-private def YM:FQ.R:=.le Qn (.add (.sub (.add (.sub Qsw QW) VK) V5) XT)
-private def YV:FQ.R:=.le Qn (.sub (.add WkR QcU) Q3)
-private def Ja:FQ.R:=.le Qn (.sub (.sub (.add (.add WbA QcU) Q3u) Vp) Q3)
-private def BR:FQ.R:=.le Qn (.sub (.add (.sub (.add (.add (.add (.sub WQV Zgf) Qje) WbR) XK) QK) QW9) Vj)
-private def BS:FQ.R:=.le Qn (.add (.sub (.add (.sub (.add (.sub (.sub (.mul 7 Q9) Vc) Wlt) Vp) ZL) (.mul 24 Q5)) Qkc) QP)
-private def BT:FQ.R:=.le Qn (.add (.add (.add (.sub (.add (.sub (.sub (.add (.add (.sub (.sub ZUH QQ) Zgf) QW8) WQP) Qhn) QD4) WGX) Qkc) QS) XB) Qea)
-private def BU:FQ.R:=.le Qn (.sub (.add (.sub (.add (.add (.add (.sub Wld QiO) Qg4) QGN) Z9) QT) QW9) XI)
-private def J3:FQ.R:=.le Qn (.add (.add (.add (.sub (.add (.sub (.sub (.add (.add (.sub (.sub (.mul 17 QQ) Q8) QiO) QCH) W2w) Qe6) Qzo) WGX) QjM) QP) ZL) Qcz)
-private def JN:FQ.R:=.le Qn (.add (.sub (.add WkV ZL) V5) Q3)
-private def BV:FQ.R:=.le Qn (.add (.add (.sub (.sub (.add (.add (.sub (.sub W3n Q9) WGr) Vp) Qcm) QH) QSp) Qvm) QhR)
-private def BW:FQ.R:=.le Qn (.sub (.add W2s Q4) QW)
-private def Jr:FQ.R:=.le (.add (.add (.add (.sub (.add (.sub (.add (.add (.sub (.sub (.mul 22 Q3) Wgh) WGr) ZyT) (.mul 14 QJ)) (.mul 12 QH)) W3g) (.mul 30 Q8)) Q4) QcX) Qcr) Z3
-private def J4:FQ.R:=.le Qn ZT2
-private def BX:FQ.R:=.le Qn (.add (.sub Zfl Qcr) V5)
-private def Js:FQ.R:=.le Qn (.add (.add (.add (.sub (.add (.sub (.sub (.add (.add (.sub (.sub (.mul 17 Q3) Q9) (.mul 20 QQ)) QW8) WQP) Qhn) QSp) WGX) Qpp) Q4) XI) Qcr)
-private def J5:FQ.R:=.le Qn (.sub (.sub (.sub QqW QH) Vj) XI)
-private def JO:FQ.R:=.le Qn (.sub (.add WRU Qcr) V5)
-private def BY:FQ.R:=.le Qn WkS
-private def BZ:FQ.R:=.le Qn (.add Zxh QK)
-private def B0:FQ.R:=.le Qn (.add (.sub ZTJ QbQ) VS)
-private def B1:FQ.R:=.le Qn (.add (.add (.add (.sub (.add (.sub (.sub (.add (.add (.sub (.sub (.mul 17 QF) QQ) Zgf) QW8) WQP) Qhn) Qzo) WGX) Qkc) QS) XB) QbQ)
-private def B2:FQ.R:=.le Qn (.sub (.sub (.sub Qoh QH) ZL) Z9)
-private def B3:FQ.R:=.le Qn (.sub XB Q9)
-private def B4:FQ.R:=.le Qn (.add (.sub ZTH QS) QW)
-private def J6:FQ.R:=.le Qn (.add (.add (.sub (.sub (.add (.add (.sub (.sub (.mul 9 Q3) Q9) WGr) Vp) Qcm) QH) QSp) Qvm) Qe6)
-private def B5:FQ.R:=.le Qn (.add (.sub Qb4 XI) QF)
-private def J7:FQ.R:=.le Qn (.sub (.add QH VK) QJ)
-private def B6:FQ.R:=.le Qn (.sub (.sub Qb4 QH) Z9)
-private def YA:FQ.R:=.le (.add (.add (.add (.sub (.add (.sub (.add (.add (.sub (.sub (.mul 22 Q9) (.mul 9 Q8)) ZUo) ZgH) (.mul 14 QH)) (.mul 12 QW)) W3g) (.mul 30 QS)) QP) QcU) Qea) Z3
-private def J8:FQ.R:=.le Qn (.add (.add (.sub (.sub (.add (.add (.sub (.sub Wgh Q8) ZUo) VE) QfA) QW) Qzo) Qvm) Qil)
-private def J9:FQ.R:=.le Qn (.add (.add (.add (.sub (.add (.sub (.sub (.add (.add (.sub (.sub ZUH Q8) QiO) QCH) W2w) Qe6) Qzo) WGX) QjM) QP) ZL) Qea)
-private def Ba:FQ.R:=.le Qn (.add Q9 X9)
-private def Jt:FQ.R:=.le (.add (.add (.add (.sub (.add (.sub (.add (.add (.sub (.sub (.mul 22 QF) (.mul 9 QQ)) ZfX) ZgH) (.mul 14 QH)) (.mul 12 QW)) W3g) (.mul 30 Q4)) QS) Qb3) QbQ) Z3
-private def Ys:FQ.R:=.le Qn (.sub (.add Qoh XL) QW)
-private def Jb:FQ.R:=.le Qn (.add (.sub Zfm QbQ) VS)
-private def B7:FQ.R:=.le Qn (.add (.sub (.add (.sub (.add (.sub (.sub Wlw Vc) Wlt) VE) ZL) (.mul 24 Q5)) Qkc) QP)
-private def B8:FQ.R:=.le Qn (.add QF ZL)
-private def B9:FQ.R:=.le Qn QjD
-private def Ua:FQ.R:=.le Qn Zhb
-private def Bb:FQ.R:=.le Qn (.add (.sub (.add QrG VK) Qfn) XK)
-private def Ju:FQ.R:=.le Qn WRH
-private def Ub:FQ.R:=.le Qn (.add QJ Z9)
-private def Uc:FQ.R:=.le Qn (.sub ZT2 QH)
-private def Ud:FQ.R:=.le Qn (.add (.sub XHM QI) Q8)
-private def Bc:FQ.R:=.le Qn (.add (.sub XIA Qcr) V5)
-private def Ue:FQ.R:=.le Qn (.sub (.add QFa XK) Q8)
-private def Uf:FQ.R:=.le Qn (.add (.sub Xkk QfM) Qcr)
-private def Ug:FQ.R:=.le Qn (.sub (.sub Qcn VS) QF)
-private def Uh:FQ.R:=.le Qn (.sub QpZ VS)
-private def Ui:FQ.R:=.le Qn (.add (.sub ZTg QI) Q0)
-private def Yh:FQ.R:=.le Qn (.add (.sub Zfo Qcz) XL)
-private def Uj:FQ.R:=.le Qn (.add (.sub (.add (.sub (.add (.sub (.sub WRs Vj) WGV) VE) Qao) (.mul 24 Q5)) QlO) QT)
-private def Bd:FQ.R:=.le Qn (.sub (.add QFa XT) Q0)
-private def Uk:FQ.R:=.le Qn (.sub (.add (.sub (.add QQ Q4) QW) Qcz) V5)
-private def Be:FQ.R:=.le Qn XJd
-private def Ul:FQ.R:=.le Qn (.sub (.sub Qcn XB) Q8)
-private def Um:FQ.R:=.le Qn (.sub Qoh XB)
-private def Bf:FQ.R:=.le Qn (.add (.sub (.add Q1 Qcz) QI) QQ)
-private def Un:FQ.R:=.le Qn (.sub (.add QFk Qcm) QQ)
-private def Uo:FQ.R:=.le Qn (.sub (.sub QBy QF) Q9)
-private def Up:FQ.R:=.le Qn (.sub Qme XT)
-private def Bg:FQ.R:=.le Qn (.sub XMk Q9)
-private def Uq:FQ.R:=.le Qn (.add WkS Vc)
-private def YW:FQ.R:=.le Qn (.add XLM QK)
-private def Jv:FQ.R:=.le Qn (.sub QFa QK)
-private def YH:FQ.R:=.le Qn (.add XMi QW)
-private def Bh:FQ.R:=.le Qn (.sub (.sub Qcn Vj) Q9)
-private def Ur:FQ.R:=.le Qn (.add WkS Vj)
-private def Jc:FQ.R:=.le Qn (.add XLN QT)
-private def Jg:FQ.R:=.le Qn (.sub (.add W3C Qea) Vc)
-private def Jw:FQ.R:=.le Qn (.sub WQv QT)
-private def Y7:FQ.R:=.le Qn (.sub (.sub QIx QP) QK)
-private def Jx:FQ.R:=.le Qn (.add Z9 QQ)
-private def Bi:FQ.R:=.le Qn (.add Zw1 XI)
-private def Jy:FQ.R:=.le Qn (.add (.sub (.add WkV X9) V5) Q3)
-private def JP:FQ.R:=.le Qn (.sub (.sub Q7l QK) QT)
-private def Us:FQ.R:=.le Qn (.add Z9 Q8)
-private def Ut:FQ.R:=.le Qn (.add ZTG XB)
-private def Jz:FQ.R:=.le Qn (.sub (.add WGl XT) QT)
-private def Bj:FQ.R:=.le Qn (.sub (.sub Qcn XI) QQ)
-private def Bk:FQ.R:=.le Qn ZTE
-private def YY:FQ.R:=.le Qn (.add WHd QH)
-private def Bl:FQ.R:=.le Qn (.add Vj Q9)
-private def Uu:FQ.R:=.le Qn (.add Z9 Q9)
-private def Uv:FQ.R:=.le Qn (.add (.sub (.add Zxa ZL) XT) QW)
-private def Uw:FQ.R:=.le Qn (.add XK QQ)
-private def Ux:FQ.R:=.le Qn (.sub (.add (.mul (-8) Q4) QK) QT)
-private def Uy:FQ.R:=.le Qn (.add (.sub (.add Qmd Qkc) QK) QT)
-private def Uz:FQ.R:=.le Qn (.add (.sub Qmd QK) QT)
-private def UA:FQ.R:=.le Qn (.add ZT0 Q3)
-private def UB:FQ.R:=.le Qn (.add (.sub Xkh Qcr) Qcm)
-private def UC:FQ.R:=.le Qn (.sub (.add WkW Z9) QT)
-private def Jd:FQ.R:=.le Qn (.add (.sub Zfn Qea) Vc)
-private def Bm:FQ.R:=.le Qn (.sub (.add WkW Z9) Q0)
-private def UD:FQ.R:=.le Qn (.sub ZL QQ)
-private def UE:FQ.R:=.le Qn (.add (.sub Zzi Qcr) Qfn)
-private def UF:FQ.R:=.le Qn (.add (.sub Qb4 ZL) QQ)
-private def UG:FQ.R:=.le Qn (.sub (.add QFk QfA) QQ)
-private def UH:FQ.R:=.le Qn (.add (.sub Xkk Qcz) Qcr)
-private def YC:FQ.R:=.le Qn (.sub (.add Z9 Qea) QhR)
-private def JA:FQ.R:=.le Qn (.add (.add Wgj X9) V5)
-private def YP:FQ.R:=.le Qn (.sub (.sub (.add (.add WbA Qc4) Q3u) Vp) Q3)
-private def YZ:FQ.R:=.le Qn (.sub (.add (.sub Wgk ZL) V5) Q3)
-private def JB:FQ.R:=.le Qn (.add (.add Wgj ZL) V5)
-private def YQ:FQ.R:=.le Qn (.sub (.add (.sub Wgk X9) V5) Q3)
-private def JC:FQ.R:=.le Qn (.add (.sub Q8 Vj) QH)
-private def Jh:FQ.R:=.le Qn (.add Qsw VK)
-private def Ji:FQ.R:=.le Qn (.sub (.add (.sub (.add Q9 Q8) QH) Qea) XT)
-private def Bo:FQ.R:=.le Qn (.add (.sub (.add (.sub Qsw QH) VK) XT) Z9)
-private def Bp:FQ.R:=.le Qn (.sub (.add (.sub Wk0 QW) Qcz) V5)
-private def Bq:FQ.R:=.le Qn (.add (.sub Q8 Vj) QW)
-private def UI:FQ.R:=.le Qn (.add (.sub (.add (.sub (.add (.sub (.sub (.mul 7 Q9) Vc) Wlt) Vp) VC) (.mul 24 Q5)) Qkc) QP)
-private def UJ:FQ.R:=.le Qn (.sub (.add Q9 Q0) QW)
-private def Br:FQ.R:=.le Qn (.sub (.add (.sub Xhk QH) Qea) XT)
-private def JQ:FQ.R:=.le Qn (.add (.sub (.add (.sub (.add (.sub (.sub WRs Vj) WGV) VE) Qcd) (.mul 24 Q5)) QlO) QT)
-private def JD:FQ.R:=.le Qn (.add (.sub Q4 XI) QW)
-private def Y1:FQ.R:=.le Qn (.add (.sub (.add (.sub QIx QW) VK) V5) XT)
-private def YD:FQ.R:=.le Qn (.sub (.add QQ WI) Q3)
-private def YR:FQ.R:=.le Qn (.sub (.add Qmd QT) Q0)
-private def UK:FQ.R:=.le Qn (.add (.add (.add (.sub (.add (.sub (.add (.add (.sub (.mul 17 QQ) (.mul 22 Q4)) QCH) QGN) Q0i) (.mul 58 Q5)) QjM) QP) ZL) Qqs)
-private def UL:FQ.R:=.le Qn (.sub (.add QQ Q0) Q3)
-private def UM:FQ.R:=.le Qn (.add (.add QQ QgN) Q0)
-private def UN:FQ.R:=.le Qn (.add (.sub (.add (.sub (.add (.sub (.sub WRs XL) Zgv) VE) Qao) (.mul 24 Q5)) QjM) QK)
-private def JE:FQ.R:=.le Qn (.sub (.add WGl XT) Q0)
-private def YI:FQ.R:=.le (.add (.add (.add (.sub (.add (.sub (.add (.add (.sub (.sub (.mul 22 Q9) (.mul 9 QQ)) ZfX) ZgH) (.mul 14 QH)) (.mul 12 QW)) W3g) (.mul 30 Q4)) QS) Qb3) Qea) Z3
-private def JF:FQ.R:=.le Qn (.add (.add WkR Qb3) Q3)
-private def Je:FQ.R:=.le Qn Zfj
-private def UO:FQ.R:=.le Qn (.add (.sub Xgp QI) Q9)
-private def UP:FQ.R:=.le Qn (.sub (.add QFa XK) Q9)
-private def UQ:FQ.R:=.le Qn (.add (.sub Xkk Qea) Qcr)
-private def UR:FQ.R:=.le Qn (.sub (.add QFa XT) QK)
-private def Jj:FQ.R:=.le Qn (.add XLN Q0)
-private def US:FQ.R:=.le Qn (.sub (.add WQu VK) QJ)
-private def Jk:FQ.R:=.le Qn (.sub (.add ZTC VK) Q3)
-private def JR:FQ.R:=.le Qn (.add Qoh QW)
-private def Bs:FQ.R:=.le Qn (.sub WQv QK)
-private def UT:FQ.R:=.le Qn (.sub (.add WGl XT) QK)
-private def UU:FQ.R:=.le Qn (.add (.sub W3C Qb3) Qea)
-private def Bt:FQ.R:=.le Qn (.add XLM QT)
-private def Bu:FQ.R:=.le Qn (.sub QFa QT)
-private def UV:FQ.R:=.le Qn (.add QIx QW)
-private def UW:FQ.R:=.le Qn (.add Qsw QW)
-private def UX:FQ.R:=.le Qn (.add QBy VK)
-private def UY:FQ.R:=.le Qn (.sub ZTF QH)
-private def Bv:FQ.R:=.le Qn (.sub QFa Q0)
-private def Y2:FQ.R:=.le Qn (.sub Q1 WI)
-private def JG:FQ.R:=.le Qn (.sub (.add (.sub XHS Q5) QI) Q3)
-private def Bw:FQ.R:=.le Qn (.add QLZ Q0)
-private def YS:FQ.R:=.le Qn (.add (.sub (.add XMn Q5) QI) Q3)
-private def Bx:FQ.R:=.le (.add (.add (.add (.sub (.add (.sub (.add (.add (.sub (.sub (.mul 22 QF) Wgh) WGr) ZgH) (.mul 14 QH)) (.mul 12 QW)) W3g) (.mul 30 Q8)) Q4) QcX) QbQ) Z3
-private def By:FQ.R:=.le Qn (.add (.sub Xgo QI) QP)
-private def Bz:FQ.R:=.le Qn (.sub XIB QW)
-private def BA:FQ.R:=.le Qn (.sub QFa QP)
-private def UZ:FQ.R:=.le Qn (.add (.add (.add (.sub (.add (.sub (.sub (.add (.add (.sub (.sub ZUH Q8) QiO) QCH) W2w) Qe6) Qzp) WGX) QjM) QP) ZL) Qea)
-private def U0:FQ.R:=.le Qn (.add (.sub W3C QcU) Qea)
-private def BB:FQ.R:=.le Qn (.add (.add (.add (.sub (.add (.sub (.sub (.add (.add (.sub (.sub (.mul 17 QQ) Q4) QLS) QCH) W2w) Qe6) Qzp) WGX) QlO) QK) X9) Qcz)
-private def U1:FQ.R:=.le Qn (.sub QFa Wk)
-private def U2:FQ.R:=.le Qn (.sub (.add WGl XT) Wk)
-private def U3:FQ.R:=.le Qn (.sub ZwY QS)
-private def U4:FQ.R:=.le Qn (.add (.add (.sub (.sub (.add (.add (.sub (.sub (.mul 9 QQ) Q4) Wrf) VE) QfA) QW) Qzp) Qvm) QmV)
-private def U5:FQ.R:=.le Qn (.add QQ VC)
-private def U6:FQ.R:=.le Qn (.sub ZwY QP)
-private def U7:FQ.R:=.le Qn (.sub W2g Q3)
-private def BC:FQ.R:=.le Qn (.add (.add (.sub (.sub (.add (.add (.sub (.sub Wgh QQ) ZfX) VE) QfA) QW) Qzp) Qvm) Qil)
-private def BD:FQ.R:=.le Qn (.add (.add (.add (.sub (.add (.sub (.sub (.add (.add (.sub (.sub ZUH QQ) Zgf) QCH) W2w) Qe6) Qzp) WGX) Qkc) QS) XB) Qea)
-private def U8:FQ.R:=.le Qn (.sub (.add (.sub (.add Qka QJ) Q5) QI) Q3)
-private def BE:FQ.R:=.le Qn (.add (.add (.sub (.sub (.add (.add (.sub (.sub (.mul 9 QQ) Q8) ZUo) VE) QfA) QW) Qzp) Qvm) QmV)
-private def JS:FQ.R:=.le Qn (.add (.sub (.add (.sub Qmd QJ) Q5) QI) Q3)
-private def BF:FQ.R:=.le Qn (.add (.mul (-9) QK) QT)
-private def U9:FQ.R:=.le Qn (.sub Vp VK)
-private def BG:FQ.R:=.le Qn (.add (.add (.add (.sub (.add (.sub (.sub (.add (.add (.sub (.sub (.mul 17 QQ) Q8) QiO) QCH) W2w) Qe6) QIt) WGX) QjM) QP) ZL) Qcz)
-private def Ra:FQ.R:=.le Qn (.sub (.add (.sub Qmd (.mul 8 Q5)) QK) QT)
-private def BH:FQ.R:=.le Qn (.add (.sub Qmd XB) V5)
-private def Rb:FQ.R:=.le Qn (.add (.sub (.add WkV Vc) V5) Q3)
-private def Rc:FQ.R:=.le Qn (.sub (.sub (.add (.add WbA QfM) Q3u) Vp) Q3)
-private def Rd:FQ.R:=.le Qn (.sub (.sub (.sub Qb4 Q9) XL) QfM)
-private def Re:FQ.R:=.le Qn (.add XJd QcU)
-private def Rf:FQ.R:=.le Qn (.add (.sub (.add WkV Vj) V5) Q3)
-private def Rg:FQ.R:=.le Qn (.sub (.sub (.add (.add WbA Qft) Q3u) Vp) Q3)
-private def Rh:FQ.R:=.le Qn (.sub (.mul (-2) Q4) Q8)
-private def Ri:FQ.R:=.le Qn (.add (.sub (.mul 8 Q5) QK) QT)
-private def Rj:FQ.R:=.le Qn (.add (.add Qb4 XI) QF)
-private def Rk:FQ.R:=.le Qn (.sub (.add Qmd (.mul 9 QP)) QK)
-private def JT:FQ.R:=.le Qn (.sub QJ WI)
-private def Rl:FQ.R:=.le Qn (.sub (.add (.sub Wgk VS) V5) Q3)
-private def Rm:FQ.R:=.le Qn (.add (.add Wgj VS) V5)
-private def Rn:FQ.R:=.le Qn (.sub (.add (.sub (.add Qbv QJ) Q5) QI) Q3)
-private def JU:FQ.R:=.le Qn (.add (.sub (.add (.sub W3q QJ) Q5) QI) Q3)
-private def Ro:FQ.R:=.le Qn (.sub (.sub (.add (.mul (-4) QS) X9) Qg5) Q8)
-private def Rp:FQ.R:=.le Qn (.add (.add (.sub (.add Qb4 QcX) X9) Qg5) Q8)
-private def BI:FQ.R:=.le Qn (.add QrG WI)
-private def Rq:FQ.R:=.le Qn (.sub (.sub ZxB X9) Q8)
-private def Rr:FQ.R:=.le Qn (.add Qme QP)
-private def Rs:FQ.R:=.le Qn (.add (.add (.add Qb4 Qb3) X9) Q8)
-private def Rt:FQ.R:=.le Qn (.sub WbH Q8)
-private def Ru:FQ.R:=.le Qn (.sub WQu QP)
-private def Rv:FQ.R:=.le Qn (.sub Zfj Wk)
-private def Rw:FQ.R:=.le Qn (.add (.add Qb4 X9) Q8)
-private abbrev RU:List FQ.C:=[⟨[Vq,Qar],[1,1]⟩,⟨[Vnl,Xed],[1,1]⟩,⟨[Qar,Vq],[1,1]⟩]
-private theorem RJ:FQ.allOk 1 RU=true:=by decide +kernel
-private abbrev RV:List FQ.C:=[⟨[Qk,Vq,RA],[1,1,1]⟩,⟨[ZRn,BM,Qk],[1,2,1]⟩,⟨[Wi,QaS,Qar],[1,1,1]⟩,⟨[QaS,Qar,Wi],[1,1,1]⟩,⟨[Qar,QaS,U9],[2,2,1]⟩]
-private theorem RM:FQ.allOk 2 RV=true:=by decide +kernel
-private abbrev R3:List FQ.C:=[⟨[Qk,RC,QbF,BM],[1,1,4,2]⟩,⟨[Qk,Qj,VsP,Qar],[1,1,1,1]⟩]
-private theorem RR:FQ.allOk 3 R3=true:=by decide +kernel
-private abbrev R4:List FQ.C:=[⟨[Wi,Zc,Qj,US,Ju],[2,2,1,1,1]⟩,⟨[Wi,Xd8,ZRv],[1,1,1]⟩]
-private theorem RS:FQ.allOk 4 R4=true:=by decide +kernel
-private abbrev R5:List FQ.C:=[⟨[Wi,Qj,YB,QlZ,QaS,QWq],[2,1,1,1,2,3]⟩,⟨[Qw,Jm,Xk,Jf,Qnm,QM6],[1,1,1,1,1,2]⟩,⟨[Wi,Zc,Qw,Qj,J7,B6],[2,2,2,1,1,1]⟩,⟨[Qk,Ua,Bb,Vq,Ju,Ub],[4,2,1,4,2,1]⟩,⟨[Bb,Qw,UE,Ju],[1,4,1,2]⟩,⟨[Wi,Zc,UX,QUd,UY,Qj],[2,2,1,1,1,2]⟩]
-private theorem RO:FQ.allOk 5 R5=true:=by decide +kernel
-private abbrev R6:List FQ.C:=[⟨[Qj,VV,UA,Bk,UB,Ju,Qih],[8,12,4,2,1,5,4]⟩]
-private theorem Kc:FQ.allOk 6 R6=true:=by decide +kernel
-private abbrev R7:List FQ.C:=[⟨[Wi,Zc,Qi,YB,Jb,QdT,Qo,Bg],[2,2,4,2,1,2,1,2]⟩,⟨[Wi,Jm,UO,UP,Qfq,Je,UQ,W04,Qar],[1,4,1,1,2,1,1,1,2]⟩,⟨[Wi,Qc0,Rl,ZY,Rm,Qar,YS],[1,1,1,4,1,1,1]⟩]
-private theorem RQ:FQ.allOk 8 R7=true:=by decide +kernel
-private abbrev R8:List FQ.C:=[⟨[Wi,Zc,Qo,WT,YB,Qi,YG,Y6,Quc,QWq],[4,4,4,2,2,1,1,1,2,4]⟩,⟨[Wi,Zc,J7,Qo,Bf,Un,Uo,QoO,Qjy,Up],[12,10,4,4,1,1,4,8,4,4]⟩,⟨[VsQ,Wi,Zc,Qi,YB,Jb,QdT,Bg,Uq],[2,4,4,4,2,1,2,2,1]⟩,⟨[Wi,Zc,Bf,Bc,UG,Qfq,UH,QWr],[4,2,1,1,1,4,1,2]⟩]
-private theorem RP:FQ.allOk 9 R8=true:=by decide +kernel
-private abbrev R9:List FQ.C:=[⟨[Wi,Zc,Jm,Uc,Ud,Bc,Ue,Uf,QlK,Ug,Uh],[10,8,4,4,2,1,2,2,14,2,5]⟩,⟨[Wi,Zc,Qg,YG,Rb,QLc,Rc,Wz,QbF,Rd],[12,10,6,3,4,6,1,8,6,3]⟩]
-private theorem RT:FQ.allOk 10 R9=true:=by decide +kernel
-private abbrev Ka:List FQ.C:=[⟨[Wi,Zc,QM,Yw,Yh,Rf,QLc,Rg,QbF,Qiz,Rh],[12,10,12,3,3,4,6,1,12,8,6]⟩]
-private theorem Kd:FQ.allOk 11 Ka=true:=by decide +kernel
-private abbrev RW:List FQ.C:=[⟨[Jp,YL,Qi,Xk,Qk,Qe,Y9,JI,BK,Qbe,Qo,Qar,Qj],[1,30,4,3,7,1,9,1,1,28,21,35,8]⟩]
-private theorem Kb:FQ.allOk 12 RW=true:=by decide +kernel
-private abbrev RX:List FQ.C:=[⟨[YN,Yj,YO,Qk,Jf,YX,Qd,Yp,Yx,QpI,Y0,QM,QM6,Qdy],[1,30,80,103,54,1,1,9,1,61,21,42,165,28]⟩,⟨[YN,YO,Jf,YX,Qd,Yp,Yx,QpI,Y0,Qap,Yv,QM,QM6,QsN],[4,84,40,63,240,36,63,68,25,120,236,50,132,124]⟩,⟨[YN,Yj,YO,Xk,Jf,Qd,Yp,Yx,Y0,BK,Yv,QM,QM6,QsN],[3,90,76,38,17,167,27,44,22,44,164,44,22,80]⟩,⟨[Jp,YL,Xk,Ql,YX,Y9,JI,BN,JJ,JX,Qbe,Vq,JY],[5,108,7,16,10,40,7,3,1,5,10,130,24]⟩,⟨[Jp,YL,YO,Xk,Ql,YX,Qe,Y9,JI,JJ,JX,JZ,Vq,JY],[64,1362,12,80,212,104,95,509,104,11,67,98,1652,196]⟩,⟨[Jp,YL,Xk,Qw,Qk,Ql,Y9,QGn,JJ,BV,Vq,Qj,Qd,BW],[15,432,3,15,68,69,115,15,9,20,497,70,60,15]⟩,⟨[Jr,YL,Qw,Xk,Ql,Qc,Qe,J4,BX,Js,J5,Vq,Qd,ZY],[6,116,20,2,24,100,90,3,7,8,46,156,100,14]⟩,⟨[Jr,YL,Xk,Qk,Ql,Qe,J4,JO,Js,J5,Vq,Qj,Qd,BY],[2,52,4,15,3,35,26,1,1,17,22,10,40,2]⟩,⟨[Jr,YL,Jm,Xk,Qk,Ql,Y9,JO,J6,Js,Vq,Qd,B5],[2,44,7,2,8,9,15,1,1,2,42,8,2]⟩,⟨[YN,Yj,YO,YX,Qd,Yp,Yx,Y0,QjV,Bk,Yv,Qar,YY,Bl],[1,86,52,8,29,9,8,14,11,21,28,3,8,28]⟩,⟨[YN,Yj,YO,YX,Qd,Yp,Yx,Y0,QjV,Yv,Qo,Qar,YY,Bl],[2,88,20,16,58,18,16,7,22,56,21,6,16,14]⟩,⟨[YI,Yj,Wi,Zc,Qo,WT,Qi,YG,Qd,Ys,JF,Je,Wz,Qdy],[1,30,7,7,4,3,21,22,1,9,1,7,8,28]⟩,⟨[Bx,YL,Wi,Qi,WT,Qj,Qe,By,Bz,BA,Qbe,Qo,Qar,Wz],[1,30,1,4,3,8,1,1,9,1,28,22,37,8]⟩,⟨[Bx,YL,Wi,Qi,WT,Qj,Qe,By,Bz,BA,JZ,Qo,Qar,Wz],[1,30,8,4,3,1,29,8,9,8,28,22,23,8]⟩,⟨[YU,Yj,Yl,Qk,JH,Qd,Yp,Yx,Qdy,QoO,QUd,Br,Qar,Qj],[1,30,84,7,1,1,31,1,72,40,39,22,121,92]⟩,⟨[YN,Yj,YO,Xk,Qk,YX,Qd,Yp,Yx,Y0,Qdy,QM,Qar,Qj],[1,30,80,3,49,1,1,9,1,21,28,42,115,8]⟩,⟨[YN,Yj,YO,Xk,Qk,YX,Qd,Yp,Yx,Y0,Yv,QM,Qar,Qj],[1,30,52,3,21,8,29,9,8,14,28,28,59,8]⟩,⟨[Jr,Jm,Xk,Qk,Ql,Y9,JO,J6,Js,Qdy,Qar,Rj],[2,7,2,8,9,15,1,1,2,44,2,2]⟩]
-private theorem RK:FQ.allOk 13 RX=true:=by decide +kernel
-private abbrev RY:List FQ.C:=[⟨[YU,Yj,Qk,Qv,Yy,Yp,BR,BS,BT,JL,J2,Vq,Qj],[22,432,32,80,38,145,2,6,22,19,19,504,38]⟩,⟨[YA,Ya,Wi,Zc,Qo,YG,Ql,Yb,Yr,WFf,Y6,QdT,Quc,Qw,Qap],[2,60,28,28,36,2,2,18,2,49,7,14,14,8,56]⟩,⟨[Jt,Wi,Zc,Qi,Qc0,YB,Qd,Ys,Jb,B7,QgY,B8,QsM,QsN,B9],[1,46,46,44,16,19,1,1,10,4,20,4,2,8,84]⟩,⟨[Jt,Yj,Wi,Zc,Qi,Qd,YW,Ys,Jb,Jv,QdT,Yv,YH,Bh,Ur],[2,146,56,40,12,58,16,18,1,16,22,56,16,2,45]⟩,⟨[Jt,Yj,Wi,Qi,Qd,YW,Ys,Jb,Jv,QdT,Yv,Qo,Qar,Uu,Bh],[2,48,16,12,58,16,18,1,16,14,56,45,58,4,6]⟩,⟨[Yt,Ya,Yl,Qi,Yy,Ql,YJ,Y3,Uv,QjV,Y7,QM,Qar,Uw,Bj],[2,48,20,64,32,58,18,7,32,14,56,5,14,20,6]⟩,⟨[Yt,Ya,Yl,Qi,Yy,Ql,YT,Jd,JC,Jh,QjV,Ji,Quc,Qar,YY],[2,60,160,98,2,2,2,7,10,77,43,49,14,76,58]⟩,⟨[Yt,Ya,Yl,Qi,Ql,YT,Jd,JC,Bo,QjV,ZX,Ji,Quc,Qar,YY],[2,60,168,260,2,2,7,10,79,124,160,51,14,84,220]⟩,⟨[YI,Yj,Wi,Qo,WT,Qd,YW,Ys,UR,Qfx,Yv,QM,Qar,Wz,QsN],[1,30,9,4,3,33,9,9,9,18,32,22,21,8,4]⟩,⟨[YI,Yj,Wi,Qo,WT,Qd,YW,Ys,JF,Jv,Jk,Yv,QM,JR,Qar],[1,30,5,4,7,25,5,7,2,5,2,24,20,2,21]⟩,⟨[YI,Yj,Wi,Zc,Qo,WT,Qd,YW,Ys,JF,Bs,Jk,Yv,QM,JR],[2,60,18,8,8,14,50,5,14,9,5,29,48,15,4]⟩,⟨[YI,Yj,Wi,Qo,WT,Qd,YW,Ys,UT,Jk,Yv,UU,QM,JR,Qar],[2,60,10,4,4,30,10,4,10,20,28,1,23,14,28]⟩,⟨[Jt,Yj,Wi,Qi,WT,Qd,YW,Ys,Jb,Jv,Yv,QgY,Qo,Qar,Wz],[2,60,16,12,6,58,16,18,1,16,56,2,45,46,16]⟩,⟨[YI,Yj,Wi,Zc,Qo,WT,Qd,YW,Ys,JF,Bs,J1,Jk,Yv,QM],[2,60,10,4,8,14,42,3,10,9,3,8,21,40,23]⟩,⟨[Yt,Ya,Yl,Yy,Ql,YT,Jd,JC,Jh,QoO,QUd,Ji,Quc,Qar,Qj],[2,60,160,2,2,2,7,10,77,98,15,49,14,76,58]⟩,⟨[Yt,Ya,Yl,Ql,YT,Jd,JC,Bo,QoO,QUd,ZX,Ji,Quc,Qar,Qj],[2,60,168,2,2,7,10,79,260,96,160,51,14,84,220]⟩,⟨[Yt,Ya,Yl,Qw,Ql,YJ,BL,Jd,QoO,QUd,Jo,Qap,Ji,Quc,Qj],[6,180,20,109,6,86,12,21,64,46,121,232,32,42,176]⟩,⟨[Yc,Ya,Wi,Zc,QM,WT,Ql,Yr,Bq,YM,QvW,Ye,QrT,Wz],[1,30,35,35,4,3,1,1,5,14,28,22,7,8]⟩]
-private theorem RL:FQ.allOk 14 RY=true:=by decide +kernel
-private abbrev RZ:List FQ.C:=[⟨[Yt,Yl,Xk,Jf,Yy,Ql,YJ,YT,Y3,QoO,Qb6,YK,Vbe,Qc,QM6,QsM],[6,92,136,94,103,6,54,103,29,388,180,388,388,58,164,220]⟩,⟨[YN,YO,Qk,Qd,QoN,Yp,QpI,Y0,JV,Qjy,Qap,Rx,Jl,QM,QM6,QsN],[3,252,13,3,146,27,21,66,146,572,90,572,12,132,9,488]⟩,⟨[Yc,Wi,Zc,QM,WT,Qj,Yq,Yw,Ql,YE,Yb,Yr,Qb6,Yg,Rz],[3,5,5,12,21,11,6,2,63,64,27,8,90,84,10]⟩,⟨[YU,Yj,Xk,Qi,QB,Yy,Jq,Yp,Yx,J0,JK,Y5,BO,Vq,Zu0],[10,216,14,20,32,17,3,80,17,2,10,20,17,263,31]⟩,⟨[YU,Yj,Xk,Qi,Qk,QB,Yy,Jq,Yp,Yx,JK,J1,Y5,Jl,Vq],[3,66,6,12,10,9,1,14,21,1,3,3,12,2,79]⟩,⟨[YU,Yj,QB,Yy,Jq,Yp,J0,JK,JL,BP,J2,Jl,Vq,Qj,Zu0],[44,948,142,23,47,320,10,44,32,41,32,47,1209,52,187]⟩,⟨[Yc,Ya,Wi,WT,Qj,QB,Yw,Yb,BU,J3,JN,Ja,Vq,Wz],[30,642,10,18,63,99,15,240,9,30,20,5,752,10]⟩,⟨[YN,Yj,Qi,Xk,Qw,Qk,QB,BZ,Yp,B0,B1,B2,Vq,Ql,B3,B4],[7,146,4,9,19,19,24,20,45,2,8,10,171,4,4,1]⟩,⟨[YA,Wi,Zc,Qo,QB,YG,Yb,Yr,Y6,J8,J9,QdT,Quc,Ba,Qb6],[2,9,9,5,5,1,15,1,2,1,2,2,4,2,44]⟩,⟨[YA,Ya,Wi,Zc,YG,Ql,Jc,Yb,Jg,Jw,YV,QdT,Y7,Jx,Bi],[2,126,48,38,9,58,5,18,2,5,11,14,56,4,33]⟩,⟨[Yd,Yf,Wi,Zc,Q6e,Qo,Yw,Qv,Yi,Y8,Jy,QdT,JP,Us,YH,Ut],[2,70,8,8,20,64,32,58,18,7,32,26,56,14,24,5]⟩,⟨[YA,Ya,Wi,Yl,Qc0,YG,Ql,Jc,Yb,Jg,Jz,Y7,Qar,Jx,Bj,Bi],[2,58,16,20,2,32,58,16,18,7,16,56,20,20,6,5]⟩,⟨[YA,Ya,Wi,YG,Ql,Jc,Yb,Jg,Jw,YV,QdT,Y7,QM,Qar,Jx],[2,60,10,9,58,5,18,2,5,11,14,56,33,28,4]⟩,⟨[YA,Ya,Wi,Yl,YG,Ql,Jc,Yb,Jg,Jz,YV,QdT,Y7,QM,Qar,Jx],[2,60,10,20,14,58,10,18,7,10,6,4,56,23,48,14]⟩,⟨[YA,Ya,Wi,Zc,Qo,Qi,Ql,BJ,Yb,Y6,QdT,YK,Quc,QsM,Ux,YH],[2,60,81,81,44,45,2,53,18,9,22,45,18,53,8,16]⟩,⟨[Yc,Ya,Wi,Zc,QM,Qo,YB,Yw,Ql,YE,Yb,Yr,QdT,Yg,Uy,Uz],[16,480,552,552,64,552,32,88,16,264,144,88,144,552,13,275]⟩,⟨[YU,Yj,Qo,Qi,Qd,QoN,Yp,Yx,UC,QjV,ZX,Y5,QM,Qar,YY],[1,30,4,28,1,7,9,1,7,11,15,28,22,16,8]⟩,⟨[Yc,Ya,Wi,Zc,Q6e,Qo,Ql,Yb,Yr,YM,QdT,Ye,Yg,Bp,Vbe,YH],[6,180,164,164,4,196,6,12,27,49,80,125,84,7,84,76]⟩,⟨[Yc,Ya,Wi,Zc,QM,Qo,Yq,Ql,YE,Bq,YM,QdT,Ye,QrT,Yz,YH],[1,30,37,37,4,24,1,1,4,5,14,9,18,9,4,4]⟩,⟨[YI,Yj,Wi,Qo,WT,Qd,Bt,QoN,Ys,Bu,QoO,Je,Y5,QM,Qar,Wz],[1,30,1,4,3,1,1,7,9,8,28,1,28,22,16,8]⟩,⟨[Yc,Ya,Wi,Zc,QM,WT,QB,Ql,Yr,J3,YM,QvW,Ye,Je,Y7,Wz],[19,562,571,571,72,55,3,188,61,1,170,340,401,44,170,146]⟩,⟨[YI,Yj,Wi,Qo,WT,Qj,Qd,Bt,QoN,Ys,Bu,QoO,Y5,QM,Qar,Wz],[1,30,1,4,3,1,1,1,7,9,8,28,28,22,16,8]⟩,⟨[YA,Ya,Wi,Qo,Ql,Jc,Yb,Y6,Jz,Jh,Jk,Y7,Quc,QM,Qar,Wz],[10,300,38,68,122,38,6,7,38,84,76,112,14,151,32,64]⟩,⟨[Yd,Yf,Wi,Zc,QM,WT,Qv,Yu,Yh,Y1,QvW,Ye,JP,QLe,Qc,Wz],[2,60,58,58,16,6,22,7,2,18,36,43,20,4,3,16]⟩,⟨[YU,Yj,Qo,Xk,Qd,QoN,Yp,Yx,JV,QoO,Jo,Y5,QM,Qar,Qj],[1,30,4,3,1,7,9,1,7,28,1,28,21,14,8]⟩,⟨[Yd,Yf,Wi,Zc,QM,WT,Qv,Yu,Yh,JD,Y1,QvW,Ye,JP,QLe,Wz],[4,120,140,140,44,12,32,11,7,6,42,84,95,28,14,32]⟩,⟨[Yd,Yf,Wi,Zc,QM,WT,Yq,Qv,Yu,Yh,JD,Y1,QvW,Ye,QLe,JG],[1,30,36,39,12,7,2,1,1,2,5,14,20,24,4,3]⟩,⟨[YA,Wi,Zc,Qo,WT,QB,Qi,Yb,Y6,J8,J9,YV,Quc,Ba,U3],[2,51,51,5,2,3,1,15,2,1,2,1,4,3,44]⟩,⟨[Yt,Ya,Yl,Xk,Qi,Qk,Yy,Ql,YJ,YT,Y3,YK,Vbe,Qc,Qar,Qj],[1,30,52,3,28,21,8,1,9,8,14,28,28,28,59,8]⟩,⟨[Yc,Wi,Zc,QM,WT,Qj,Yw,Ql,YE,Yb,Yr,Yg,Qb6,Wz,Ri,BH],[3,225,225,12,9,7,10,87,56,27,10,84,90,24,28,42]⟩]
-private theorem RH:FQ.allOk 15 RZ=true:=by decide +kernel
-private abbrev R0:List FQ.C:=[⟨[Yc,Wi,Zc,QM,Qj,Yq,YE,QdI,Yb,Yr,QlZ,Yo,Qb6,Yg,Yz,Ry,QWq],[12,146,127,48,86,87,264,19,108,11,84,19,360,336,4,12,210]⟩,⟨[Yc,Wi,QM,WT,Qj,Yq,Yw,YE,QdI,Yb,Yo,Qb6,Yg,Vm,QWq,RB],[1,7,4,7,9,10,18,4,7,9,7,30,28,11,16,2]⟩,⟨[Yt,Ya,Yl,Xk,Qk,JH,Ql,QdI,YJ,BL,Y3,RF,QoO,YK,Qc,QsM],[3,90,252,21,32,6,3,121,27,6,66,121,460,484,132,400]⟩,⟨[Yc,Wi,QM,Q6e,Qj,Yq,Ql,QdI,Yb,Yr,QlZ,Yo,Ye,Yg,Qb6,QWq],[1,7,9,5,7,7,1,7,9,1,7,7,22,28,30,17]⟩,⟨[Yt,Ya,Qo,Yl,Ql,QdI,YJ,YT,QpI,Y3,JW,QoO,QUd,Jo,YK,Qc,QsM],[6,180,118,206,6,49,54,6,122,28,49,196,129,104,196,56,28]⟩,⟨[Yc,Ya,Wi,WT,QR,Yw,YE,Yb,BQ,JM,YM,YV,Ja,Yz,Vq,QGp],[20,432,10,18,64,6,34,140,4,20,20,29,5,34,584,130]⟩,⟨[Yt,Ya,Qo,Yl,Qi,Ql,QdI,YJ,Jd,Bm,QjV,Jo,YK,QM,UD,YY],[1,30,18,10,28,1,7,9,1,7,11,14,28,9,2,8]⟩,⟨[Yt,Ya,Qo,Yl,Qi,Yy,Ql,QdI,YJ,YT,Y3,Bm,QjV,YK,UF,YY],[2,60,36,56,56,37,2,14,18,9,7,14,22,56,14,16]⟩,⟨[Yc,Ya,Wi,Zc,QM,Yq,Ql,QdI,Yb,Yo,YZ,QdT,Ye,Yg,JB,YH],[1,30,28,21,4,1,1,7,9,7,5,4,22,28,7,8]⟩,⟨[YU,Yj,Yl,Qi,Qd,QoN,Yp,UI,JV,JL,QjV,Y5,UJ,Br,Jl,Qar,YY],[11,170,204,376,11,59,101,20,59,20,205,212,40,62,24,96,256]⟩,⟨[Yc,Ya,Wi,Zc,QM,Qc0,ZdP,Ql,YE,Yb,UK,YM,YZ,ZY,JB,UL,Yz],[2,52,31,31,3,7,6,1,16,1,1,17,23,48,18,11,16]⟩,⟨[Yc,Ya,Wi,QM,WT,Ql,Jj,QdI,Yb,Bd,QvW,Qfx,Yg,Qc,Qar,Wz,QsM],[1,30,1,4,3,1,1,8,9,9,32,18,32,22,13,8,4]⟩,⟨[Yc,Ya,Wi,QM,WT,Ql,Jj,QdI,Yb,JE,Jh,QvW,Ye,Yg,Qc,UW,Qar],[2,60,2,8,5,2,2,7,4,9,2,28,18,28,26,12,22]⟩,⟨[Yc,Ya,Wi,Zc,QM,WT,Qi,Ql,QdI,Yr,Bv,YM,QvW,Ye,Je,Yg,Wz],[2,60,65,65,8,6,6,2,5,2,5,18,56,44,9,20,16]⟩,⟨[Yc,Ya,Wi,Zc,QM,WT,Ql,QdI,Yr,Yo,YM,QvW,Ye,Yg,QrT,Wz],[2,60,70,65,8,6,2,5,2,5,18,56,44,20,14,16]⟩,⟨[Yd,Yf,Wi,Zc,QM,WT,Qo,Yq,Qv,Yi,Yu,Yh,Ye,Yk,Bw,QLe,YS],[1,30,64,39,40,7,20,2,1,9,8,9,31,28,28,18,25]⟩,⟨[Yc,Ya,Wi,Zc,QM,YB,Ql,Jj,QdI,Yb,JE,YM,QvW,QLc,Ye,Yg,Wz],[1,30,28,27,4,1,1,1,4,3,5,6,28,9,22,16,24]⟩,⟨[YA,Ya,Wi,Yl,QR,Ql,Jc,Y6,UZ,Jz,Jh,QLc,Qfx,U0,Quc,Qar,Wz],[4,104,67,208,6,2,67,10,2,67,34,159,134,64,20,133,220]⟩,⟨[Yd,Yf,Wi,Zc,QM,WT,QR,Qv,Yu,Yh,BB,Y1,QvW,Qfx,QLe,Qc,Wz],[4,104,14,14,48,8,6,2,3,10,2,34,68,71,20,64,20]⟩,⟨[Yc,Ya,Wi,Zc,QM,WT,Ql,QdI,Yb,Yr,Yo,QvW,Ye,Yg,QrT,Wz],[1,30,35,28,4,3,1,7,9,1,7,28,22,28,7,8]⟩,⟨[Yd,Yf,Wi,Zc,QM,WT,Yq,Qv,Yi,Yu,Yh,QvW,Ye,Yk,Bw,QLe,YS],[1,30,64,39,40,7,2,1,9,8,9,20,31,28,28,18,25]⟩,⟨[Yc,Ya,Wi,Zc,QM,YB,Ql,Jj,QdI,Yb,JE,QvW,Ye,Yg,Qc,Wz],[1,30,16,15,4,7,1,1,7,9,8,28,16,28,6,12]⟩,⟨[Yd,Wi,Zc,QM,QR,Yw,Yi,Yh,U4,BB,Jy,QvW,QLe,U5,Wz,U6],[2,55,55,5,7,2,15,2,1,2,2,4,4,1,4,44]⟩,⟨[YA,Ya,Wi,Yl,WT,Qi,Qj,Ql,Jj,QdI,Yb,Jg,Bv,YK,Qc,Qar,Wz],[1,30,1,84,3,28,45,1,1,7,9,22,8,28,44,100,8]⟩,⟨[YI,Zc,Qo,Yl,WT,Qj,QR,Jq,QoN,Ys,BC,BD,Jw,Qap,Jl,U8],[8,9,20,32,8,12,36,4,3,60,4,8,3,176,16,12]⟩,⟨[Yc,Wi,Zc,Q6e,Qc0,QR,Yq,Yw,Yb,BE,JM,ZY,JB,Qb6,Yz,JS,BF],[6,22,12,9,8,27,7,3,45,3,6,56,14,132,2,10,2]⟩,⟨[Yc,Wi,Zc,Q6e,Qc0,QR,Yw,Yb,BE,JM,ZY,Ja,Qb6,Yz,JS,BF],[2,26,4,3,12,9,1,15,1,2,56,7,44,3,8,3]⟩,⟨[Yc,Wi,QM,WT,Ql,YE,QdI,Yb,Yo,YZ,Yg,Ja,Qb6,Qar,Wz,Qfw],[6,41,24,6,6,132,9,54,9,20,168,16,180,11,8,42]⟩,⟨[YI,Wi,Zc,Yl,WT,Qj,QR,YG,QoN,Ys,BC,BD,Jw,Qap,JS,Rk],[18,45,39,27,18,59,81,9,1,135,9,18,1,396,5,4]⟩,⟨[Yt,Ya,Yl,Qk,JH,Yy,Ql,QdI,YJ,YT,Y3,JW,YK,Qc,Qar,Wz],[1,30,52,21,7,8,1,7,9,1,14,7,28,28,59,4]⟩]
-private theorem RG:FQ.allOk 16 R0=true:=by decide +kernel
-private abbrev R1:List FQ.C:=[⟨[Yt,Yl,Qk,QO,JH,Yy,BJ,QdI,YJ,QpI,Y3,RD,RE,JW,Qb6,YK,Yz,Qc],[78,208,214,270,81,79,160,80,612,52,43,12,78,80,1716,324,156,86]⟩,⟨[Yd,Yf,Wi,Q6e,Qv,Qiy,Yi,Yu,QlZ,Y8,Ym,QvW,QLc,Yk,QrT,Qg,QWq,Qy4],[2,60,25,168,2,25,18,2,167,44,25,100,153,100,102,88,159,44]⟩,⟨[Yc,Ya,Wi,QM,WT,YB,Y4,Yq,Ql,QdI,Yb,Yr,QlZ,Yo,Yg,YF,QWq],[1,30,7,4,21,15,22,7,1,7,9,1,1,7,28,22,41]⟩,⟨[Yd,Wi,Zc,Qo,YB,Yw,Qv,Ui,Yi,Yh,Uj,Bd,QdT,Uk,Be,QDH,Ul,Um],[29,532,529,124,16,6,29,3,115,33,104,3,219,62,104,552,66,229]⟩,⟨[Yd,Yf,Wi,Zc,QM,Qo,Qv,Qiy,Yi,Yh,Ym,YC,QdT,Ye,Yk,JA,QLe,YH],[6,180,228,186,84,116,6,42,54,15,42,7,52,147,168,12,30,44]⟩,⟨[Yd,Yf,Wi,Zc,QM,Qo,Qv,Qiy,Yi,Yh,Ym,YC,QdT,Ye,Yk,YP,QLe,YH],[2,60,84,66,36,36,2,14,18,7,14,1,16,51,56,2,14,12]⟩,⟨[Yd,Yf,Wi,Zc,QM,Qo,Qv,Qiy,Yi,Yh,Ym,YQ,QdT,Ye,Yk,YP,QLe,YH],[2,60,84,64,36,28,2,14,18,7,14,2,14,51,56,3,14,12]⟩,⟨[Yd,Yf,Wi,QM,Qo,WFh,Qv,UM,Yh,JD,Y1,YQ,QdT,YP,YF,YR,QLe,Qar],[8,240,30,180,40,177,8,36,37,40,112,32,26,15,177,36,74,12]⟩,⟨[Yc,Ya,Wi,Zc,QM,Qo,Ql,QdI,Yb,UN,JE,QdT,Yg,YF,Bp,Yz,Be,YH],[20,208,86,86,52,147,20,41,89,49,41,177,133,82,7,31,8,156]⟩,⟨[Yd,Yf,Wi,Zc,QM,WT,Qv,Qiy,Yi,Yu,Yh,Ym,QvW,Ye,Je,Yk,QLe,UV],[1,30,37,31,16,7,1,6,7,1,3,6,24,25,1,24,6,2]⟩,⟨[Yd,Yf,Wi,Zc,QM,WT,Qv,Qiy,Yu,Yh,Ym,Y1,YC,QvW,Ye,Yk,QLe,YS],[2,60,104,89,56,14,2,5,2,12,5,18,4,40,56,20,24,10]⟩,⟨[Yd,Yf,Wi,Zc,QM,WT,Qv,Qiy,Yi,Yh,Ym,YQ,QvW,Ye,Yk,YP,YR,QLe],[8,240,372,277,180,26,8,65,72,37,65,32,40,213,224,15,36,74]⟩,⟨[Yd,Yf,Wi,Zc,QM,WT,Qv,Qiy,Yi,Yh,Ym,YC,QvW,Ye,Yk,YR,QLe,YS],[1,30,48,39,24,7,1,8,9,5,8,2,20,27,28,4,10,1]⟩,⟨[Yd,Yf,Wi,Zc,QM,WT,Qv,Qiy,Yi,Yh,Ym,YQ,Ye,Yk,YP,YR,QLe,YS],[2,60,108,73,60,4,2,15,18,13,15,8,57,56,5,4,26,10]⟩,⟨[Yd,Yf,Wi,Zc,QM,WT,Qo,Qv,Qiy,Yi,Yh,U1,Ye,Yk,YR,QLe,Wz,YS],[1,30,120,75,96,3,28,1,8,9,23,8,45,28,4,46,8,45]⟩,⟨[Yd,Yf,Wi,Zc,QM,WT,Qv,Qiy,Yi,Yu,Yh,Ym,YC,QvW,Ye,Yk,QLe,YS],[1,30,52,40,28,7,1,7,9,1,6,7,2,20,28,28,12,5]⟩,⟨[Yd,Yf,Wi,Zc,QM,WT,YB,Yq,Qv,Qiy,Yi,Yh,U2,Ye,Yk,YR,QLe,YS],[1,30,64,42,40,2,3,7,1,8,9,9,8,31,28,4,18,22]⟩,⟨[Yd,Yf,Zc,Q6e,WT,Qo,Qj,Qv,Qiy,Yi,Yu,Y8,Ym,U7,Yk,Qg,Qar,Wz],[1,30,22,84,3,28,22,1,7,9,1,22,7,29,28,44,122,8]⟩,⟨[Yc,Wi,Zc,Q6e,WT,Qj,QO,YE,QdI,Yb,Yr,BG,Yo,YC,Yg,Qb6,Ra,BH],[204,96,89,192,168,452,756,204,7,1584,62,252,7,30,168,4104,64,24]⟩,⟨[Yc,Wi,QM,QO,Ql,YE,QdI,Yb,BG,Yo,YZ,QLc,Yg,JB,Qb6,Qar,Wz],[8,7,16,12,4,108,7,68,4,7,28,36,136,40,208,11,64]⟩,⟨[Yc,Wi,QM,WT,Qj,Y4,Yw,Ql,QdI,Yb,Yo,YZ,Yg,Qb6,Qar,Qfq,Re],[1,7,4,17,7,16,14,1,7,9,7,14,28,30,34,20,8]⟩,⟨[Yc,Ya,Wi,QM,Qo,WFh,Y4,Ql,QdI,Yb,Yo,YV,YC,QdT,Yg,YF,Yz,Qar],[5,150,36,20,100,73,37,5,36,45,36,4,10,35,140,110,4,79]⟩,⟨[Yc,Ya,Wi,QM,Qo,WFh,Y4,Ql,QdI,Yb,Yo,JN,YC,QdT,Yg,YF,Yz,Qar],[5,150,36,20,100,73,37,5,36,45,36,8,14,35,140,110,4,79]⟩,⟨[Yc,Ya,Wi,QM,WFh,Y4,Ql,QdI,Yb,Yo,YZ,ZY,QdT,Yg,Ja,YF,Yz,Qar],[5,150,64,20,73,37,5,36,45,36,20,12,7,140,14,110,4,107]⟩,⟨[Yc,Ya,Zc,QM,WT,WFh,Yq,Ql,QdI,Yb,Yo,QvW,Yg,YF,Yz,Qar,Wz,Rn],[1,30,1,4,5,22,1,1,8,9,8,24,28,22,4,16,4,9]⟩,⟨[Yc,Ya,Wi,QM,WT,WFh,Y4,Ql,QdI,Yb,Yo,YV,YC,QvW,Yg,YF,Qar,JU],[1,30,8,4,7,14,8,1,7,9,7,1,2,20,28,22,16,1]⟩,⟨[Yc,Ya,Wi,QM,WT,WFh,Y4,Ql,QdI,Yb,Yo,YV,YZ,QvW,Yg,YF,Qar,JU],[1,30,8,4,7,14,8,1,7,9,7,3,4,20,28,22,16,1]⟩,⟨[Yc,Ya,Wi,QM,WT,WFh,Y4,Ql,QdI,Yb,Yo,JN,YC,QvW,Yg,YF,Qar,JU],[1,30,8,4,7,14,8,1,7,9,7,2,3,20,28,22,16,1]⟩,⟨[Yc,Ya,Wi,QM,WT,WFh,Ql,QdI,Yb,Yo,YZ,Yg,Ja,YF,Qar,Wz,Rv],[3,90,37,12,3,45,3,21,27,21,10,84,8,66,64,4,21]⟩]
-private theorem RI:FQ.allOk 17 R1=true:=by decide +kernel
-private abbrev R2:List FQ.C:=[⟨[Yd,Yf,Wi,Zc,QM,Qo,Qv,Qiy,Yh,JQ,JD,Ym,Y1,YC,QdT,Ye,YD,YR,QLe],[8,208,312,305,160,140,8,7,32,4,30,7,94,12,56,172,8,28,64]⟩,⟨[Yd,Yf,QM,WT,Y2,Yq,Qv,Qiy,Yi,Yu,Yh,Ym,Y1,QvW,Yk,YD,QLe,Qar,JG],[1,30,12,7,24,2,1,3,1,1,2,3,8,20,12,24,4,12,3]⟩,⟨[Yd,Yf,Wi,Zc,QM,WT,Qv,Qiy,Yi,Yh,JQ,Ym,YQ,Ye,Yk,JA,YD,YR,QLe],[19,250,216,166,160,88,19,50,91,21,40,50,41,79,172,45,80,28,42]⟩,⟨[Yd,Yf,Wi,QM,WT,Y2,Yq,Qv,Qiy,Yi,Yu,Yh,Ym,QvW,Yk,YD,QLe,Qar,JG],[1,30,4,12,7,24,2,1,7,9,1,2,7,20,28,24,4,16,3]⟩,⟨[Yd,Yf,Zc,Qo,Y2,JT,Qv,Qiy,Yi,Y8,JQ,Ym,QdT,Yk,YD,YR,Qg,JG],[1,14,2,10,1,2,1,3,5,1,2,3,7,10,7,2,2,5]⟩,⟨[Yd,Yf,Wi,QM,Y2,Qv,Qiy,Yi,Yh,Ym,YQ,QLc,Yk,JA,YD,Qar,Wz,Ro],[3,90,21,16,67,3,21,27,1,21,17,16,76,21,67,71,32,2]⟩,⟨[Yd,Yf,Wi,Y2,Qv,Qiy,Yi,Yu,Y8,Ym,YQ,Yk,JA,YD,Qar,Rp],[1,30,7,21,1,7,9,4,1,7,11,36,7,21,21,2]⟩,⟨[Yd,Wi,QM,Y2,Qv,Qiy,Yi,Yh,Ym,Jy,QLc,Yk,YP,YD,Qar,Wz,BI,Rq],[12,178,228,405,12,84,108,45,84,20,78,336,47,309,556,136,96,90]⟩,⟨[Yd,Yf,Wi,Q6e,WT,JT,Qv,Qiy,Yi,Y8,Ym,YQ,Yk,YP,YD,Qar,Rr,Rs],[3,182,31,24,21,57,3,21,27,9,21,22,84,5,57,8,20,18]⟩,⟨[Yd,Wi,QM,Y2,Qv,Qiy,Yi,Yh,Ym,Jy,QLc,Yk,YP,YD,Qar,BI,Rt,Ru],[4,78,188,275,4,28,36,43,28,44,82,112,25,131,148,144,86,120]⟩,⟨[Yd,Yf,Wi,QM,WT,Y2,JT,Qv,Qiy,Yi,Y8,Ym,YQ,Yk,YP,YD,Qar,Rw],[2,60,24,4,4,25,18,2,14,18,1,14,8,56,5,43,44,2]⟩]
-private theorem RN:FQ.allOk 18 R2=true:=by decide +kernel
-end ProximityPrize.SubmissionBinaryLower
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-set_option maxRecDepth 9000
-set_option maxHeartbeats 9393000 in
-theorem companionFrame53_1 {k l s a d o Z i b t R H T g e m C W:ℤ}
+set_option linter.all false
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ucs
+open ProximityPrize.SubmissionBinaryLower.IntSum67
+open Int.Internal.Linear
+noncomputable section
+private abbrev bR {α:Type} (i:Nat) (a b:Lean.RArray α):Lean.RArray α:=.branch i a b
+private abbrev lR {α:Type} (a:α):Lean.RArray α:=.leaf a
+private abbrev aE := Expr.add
+private abbrev sE := Expr.sub
+private abbrev nE := Expr.neg
+private abbrev mE := Expr.mulL
+private abbrev kE := Expr.num
+private abbrev oF := Formula.alt
+private abbrev pF := Formula.both
+private abbrev jP := Proof.step
+private abbrev kP := Proof.sum
+private abbrev gF (e:Expr):Formula:=.le (.num 0) e
+private abbrev hF (e:Expr):Lean.RArray Formula:=.leaf (.le (.num 0) e)
+private abbrev cE (q:ℤ) (i:Nat):Expr:=.mulL q (.var i)
+private abbrev dE (i:Nat):Expr:=.neg (.var i)
+private abbrev xV0:Expr:=.var 0
+private abbrev xV1:Expr:=.var 1
+private abbrev xV2:Expr:=.var 2
+private abbrev xV3:Expr:=.var 3
+private abbrev xV4:Expr:=.var 4
+private abbrev xV5:Expr:=.var 5
+private abbrev xV6:Expr:=.var 6
+private abbrev xV7:Expr:=.var 7
+private abbrev xV8:Expr:=.var 8
+private abbrev xV9:Expr:=.var 9
+private abbrev xV10:Expr:=.var 10
+private abbrev xV11:Expr:=.var 11
+private abbrev xV12:Expr:=.var 12
+private abbrev xV13:Expr:=.var 13
+private abbrev xV14:Expr:=.var 14
+private abbrev xV15:Expr:=.var 15
+private abbrev xV16:Expr:=.var 16
+private abbrev xV17:Expr:=.var 17
+private abbrev xV18:Expr:=.var 18
+private abbrev xV19:Expr:=.var 19
+private abbrev xV20:Expr:=.var 20
+private abbrev xV21:Expr:=.var 21
+private abbrev xV22:Expr:=.var 22
+private abbrev xV23:Expr:=.var 23
+private abbrev xV24:Expr:=.var 24
+private abbrev xV25:Expr:=.var 25
+private abbrev xV26:Expr:=.var 26
+private abbrev xV27:Expr:=.var 27
+private abbrev xV28:Expr:=.var 28
+private abbrev xV29:Expr:=.var 29
+private abbrev xV30:Expr:=.var 30
+private abbrev xV31:Expr:=.var 31
+private abbrev xV32:Expr:=.var 32
+private abbrev xV33:Expr:=.var 33
+private abbrev xV34:Expr:=.var 34
+private abbrev xV35:Expr:=.var 35
+private abbrev xV36:Expr:=.var 36
+private abbrev xV37:Expr:=.var 37
+private abbrev xV38:Expr:=.var 38
+private abbrev xV39:Expr:=.var 39
+private abbrev xV40:Expr:=.var 40
+private abbrev xV41:Expr:=.var 41
+private abbrev xV42:Expr:=.var 42
+private abbrev xV43:Expr:=.var 43
+private abbrev xV44:Expr:=.var 44
+private abbrev xV45:Expr:=.var 45
+private abbrev xV46:Expr:=.var 46
+private abbrev xV47:Expr:=.var 47
+private abbrev xV48:Expr:=.var 48
+private abbrev xV49:Expr:=.var 49
+private abbrev xV50:Expr:=.var 50
+private abbrev xV51:Expr:=.var 51
+private abbrev xV52:Expr:=.var 52
+private abbrev xV53:Expr:=.var 53
+private abbrev xV54:Expr:=.var 54
+private abbrev xV55:Expr:=.var 55
+private abbrev xV56:Expr:=.var 56
+private abbrev xV57:Expr:=.var 57
+private abbrev xV58:Expr:=.var 58
+private abbrev xV59:Expr:=.var 59
+private abbrev xV60:Expr:=.var 60
+private abbrev xV61:Expr:=.var 61
+private abbrev xV62:Expr:=.var 62
+private abbrev xV63:Expr:=.var 63
+set_option maxRecDepth 24000
+set_option maxHeartbeats 200000000 in
+theorem uBgb {k l s a d o Z i b t R H T g e m C W:ℤ}
   (n:0 ≤ i-b)
   (p:0 ≤ -i+e)
   (x:0≤1-e)
@@ -407,64 +173,89 @@ theorem companionFrame53_1 {k l s a d o Z i b t R H T g e m C W:ℤ}
   (e9:0 ≤ -4-k-2*Z-4*R∨0≤k+2*Z+4*R)
   (d6:0≤2*t-2*g∨0 ≤ -8-2*t+2*g)
   (d7:0 ≤ -9*R+T∨0 ≤ -8+9*R-T)
-  (f0:0 ≤ -4*b-2*R-W∨0 ≤ -4+4*b+2*R+W) :
-    0≤22*k-9*l-10*s+9*a+14*d-12*o+69*i-30*b+t+4*R+4*H:=by
- by_contra! hneg
- have hc:22*k-9*l-10*s+9*a+14*d-12*o+69*i-30*b+t+4*R+4*H ≤ -1:=by clear * - hneg; omega
- rcases a6 with a6|a6
- ·rcases q with q|q|q
-  ·exact FQ.f5 RO 0 p Q b1 c3 q a6
-  ·exact FQ.f3 RR 0 c8 a7 q.1 a6
-  {rcases z with z|z;{exact FQ.f9 RP 0 p x r w b1 c8 M D z a6};{rcases S with S|S;{exact FQ.f13 RK 0 hc n L Q b1 M h j F c3 U z a6 S};{rcases b2 with b2|b2|b2;{rcases c with c|c|c;{exact FQ.f1 RJ 0 c S};{exact FQ.f13 RK 1 hc L b1 M h j F c3 U b2 c z a6 S};{rcases I with I|I;{exact FQ.f15 RH 0 hc L w b1 M h j F U q.1 b2 c I z a6 S};{rcases f with f|f|f;{exact FQ.f15 RH 1 hc L Q h A j c3 U f q.1 b2 c I z a6 S};{rcases d9 with d9|d9;{exact FQ.f16 RG 0 hc p x r Q a7 a8 A j F c3 f b2 c I d9 a6};{rcases e1 with e1|e1;{exact FQ.f15 RH 2 hc p x r w Q a7 M h a8 j F b2 c e1};{rcases c5 with c5|c5;{exact FQ.f2 RM 0 h c5 d9};{exact FQ.f16 RG 1 hc p r w Q a7 M a8 A j f b2 c c5 a6 e1}}}};{exact FQ.f17 RI 0 hc L Q a0 a7 M a8 A j c3 U c0 a2 f b2 c I z}}}};{exact FQ.f5 RO 1 r L w b1 b2 a6};{rcases c with c|c|c;{exact FQ.f1 RJ 0 c S};{exact FQ.f13 RK 2 hc n L w b1 h j F U b2 c z a6 S};{rcases f with f|f|f;{exact FQ.f16 RG 2 hc n L w Q a7 h A j f2 U f q.1 c z S};{rcases y with y|y|y;{exact FQ.f16 RG 3 hc p r L Q a7 h A j F c3 f b2 c y a6};{exact FQ.f17 RI 1 hc n p L h A j F c3 U f q.1 q.2 c y z a6 S};{exact FQ.f17 RI 2 hc n p r w b1 b5 a7 h A j F c3 f c y a6}};{exact FQ.f16 RG 4 hc n r L h A j F c3 U f q.1 q.2 b2 c z S}}}}}}
- ·rcases v with v|v
-  {rcases b8 with b8|b8;{rcases c with c|c|c;{exact FQ.f13 RK 3 hc n w a0 M j F f2 c9 a2 c v b8};{exact FQ.f13 RK 4 hc n L w a0 M h j F c9 a2 c v b8};{rcases I with I|I;{exact FQ.f15 RH 3 hc n w P a0 M a8 j F c9 a2 c I v b8};{rcases G with G|G;{exact FQ.f2 RM 1 w G a6};{rcases K with K|K;{exact FQ.f15 RH 4 hc n w P Q a0 M a8 j F a2 K c I v};{rcases O with O|O;{rcases B with B|B;{exact FQ.f15 RH 5 hc n a0 M a8 j c9 a2 K O B I v G b8};{exact FQ.f16 RG 5 hc n p w a0 M a8 j c9 a2 K O B I v b8}};{rcases B with B|B;{exact FQ.f14 RL 0 hc n Q a0 M j c9 c4 a2 K B v G};{exact FQ.f15 RH 6 hc n p w Q a0 M j c9 a2 O B v G}}}}}}};{rcases G with G|G;{exact FQ.f2 RM 1 w G a6};{rcases e3 with e3|e3;{exact FQ.f13 RK 5 hc n w P Q a0 j f1 c9 c0 v G b8 e3};{rcases d3 with d3|d3;{rcases e2 with e2|e2;{exact FQ.f13 RK 6 hc n r w a0 f3 h f1 D a2 d3 v b8 e2};{exact FQ.f13 RK 7 hc n w Q a0 h f1 U a2 d3 v G b8 e2}};{rcases c1 with c1|c1;{exact FQ.f15 RH 7 hc n r w P Q a0 a8 j D a2 d3 v b8 c1 e3};{exact FQ.f13 RK 8 hc n L w Q a0 j U c0 a2 v b8 c1}}}}}}
-  ·rcases G with G|G
-   ·exact FQ.f2 RM 1 w G a6
-   ·rcases z with z|z
-    ·rcases b7 with b7|b7
-     ·exact FQ.f5 RO 2 p x a0 c8 M b7
-     ·rcases q with q|q|q
-      ·exact FQ.f2 RM 2 p q v
-      ·rcases b3 with b3|b3
-       ·exact FQ.f15 RH 8 hc p x r a0 M j F D c0 a2 q.2 z b7 b3
-       ·rcases S with S|S
-        ·exact FQ.f14 RL 1 hc n p x r M h j F f1 D q.2 z a6 S
-        ·rcases a5 with a5|a5
-         ·exact FQ.f14 RL 2 hc p x r d2 b1 h j D c4 z b7 b3 S a5
-         ·rcases c with c|c|c
-          ·exact FQ.f1 RJ 0 c S
-          {rcases N with N|N|N|N|N;{exact FQ.f1 RJ 0 N b3};{exact FQ.f5 RO 3 r b5 D N z b7};{rcases b6 with b6|b6;{rcases c2 with c2|c2;{rcases a3 with a3|a3;{rcases a1 with a1|a1;{exact FQ.f10 RT 0 p x L M V D a3 a1 b3 b6 c2};{exact FQ.f17 RI 3 hc p x P b1 M h V j D c4 a3 q.2 a1 b7 b3 b6 c2}};{exact FQ.f9 RP 1 p x M h V a3 c b3 S c2}};{rcases b4 with b4|b4;{exact FQ.f9 RP 2 n p x r b1 D q.2 b4 c2};{rcases f with f|f|f;{exact FQ.f14 RL 3 hc n p x r h V j D f q.2 c a5 b6 c2};{rcases O with O|O;{exact FQ.f15 RH 9 hc n p x M h V j U f O q.2 c b4 c2};{exact FQ.f15 RH 10 hc n p x L P M h j U O q.2 c b4 a5 c2}};{exact FQ.f15 RH 11 hc n p L d2 M h V j U f c v b4 b6 c2}}}};{exact FQ.f13 RK 9 hc n L M h j F U q.2 N c v a5 b6}};{rcases J with J|J;{exact FQ.f1 RJ 1 N J};{rcases b6 with b6|b6;{rcases b4 with b4|b4;{exact FQ.f8 RQ 0 p x r b1 D q.2 J b4};{rcases O with O|O;{rcases f with f|f|f;{exact FQ.f14 RL 4 hc n p r h V j D f q.2 c J v b4 b6};{exact FQ.f15 RH 12 hc n p M h V j U f O q.2 c J v b4};{exact FQ.f15 RH 13 hc n p L M h V j U f O q.2 c J v b4}};{exact FQ.f14 RL 5 hc n L P M h j U O q.2 c J v b4 b6}}};{exact FQ.f13 RK 10 hc n L M h j F U q.2 c J v a5 b6}}};{exact FQ.f3 RR 1 h N c S}}
-          ·rcases e0 with e0|e0
-           ·exact FQ.f15 RH 14 hc n p x r P h a8 j D q.2 c z S e0 a5
-           ·rcases a1 with a1|a1
-            {rcases e7 with e7|e7;{exact FQ.f15 RH 15 hc n p x r P b1 M h a8 j F q.2 c e0 e7};{rcases a3 with a3|a3;{rcases c1 with c1|c1;{rcases N with N|N|N|N|N;{exact FQ.f1 RJ 0 N b3};{exact FQ.f5 RO 3 r b5 D N z b7};{rcases J with J|J;{exact FQ.f6 Kc 0 r L a8 N a1 J e7};{rcases u with u|u|u;{exact FQ.f1 RJ 0 u b3};{exact FQ.f15 RH 16 hc n r P h A j F a3 q.2 u c J v a5};{exact FQ.f16 RG 6 hc n r L P h A j D a3 q.2 u c J c1 a5}}};{rcases J with J|J;{exact FQ.f1 RJ 1 N J};{rcases u with u|u|u;{exact FQ.f1 RJ 0 u b3};{exact FQ.f15 RH 16 hc n r P h A j F a3 q.2 u c J v a5};{exact FQ.f16 RG 6 hc n r L P h A j D a3 q.2 u c J c1 a5}}};{exact FQ.f5 RO 4 D N a1 z}};{exact FQ.f16 RG 7 hc n r L P M h A j F U a3 q.2 c c1 a5}};{rcases u with u|u|u;{exact FQ.f1 RJ 0 u b3};{exact FQ.f9 RP 3 p x V D a3 u a1 z};{rcases E with E|E;{rcases B with B|B;{exact FQ.f17 RI 4 hc n p x r P h A j D a3 E q.2 u c B z a5};{exact FQ.f17 RI 5 hc n p x r P h A j D a3 E q.2 u c B z a5}};{rcases B with B|B;{exact FQ.f16 RG 8 hc n p x r a7 h A j a3 E.2 q.2 u c B a5};{exact FQ.f17 RI 6 hc n p x r P h A j D a3 E.2 q.2 u c B z a5}}}}}}
-            {rcases b0 with b0|b0;{exact FQ.f1 RJ 0 b0 S};{rcases K with K|K;{exact FQ.f14 RL 6 hc n L P M h F D b0 K q.2 a1 z v a5};{rcases u with u|u|u;{exact FQ.f1 RJ 0 u b3};{exact FQ.f14 RL 7 hc n L P h F D b0 K q.2 u a1 z v a5};{rcases I with I|I;{exact FQ.f15 RH 17 hc n p x L P h j F K q.2 u c a1 I a5};{rcases y with y|y|y;{exact FQ.f1 RJ 0 y b3};{exact FQ.f15 RH 18 hc n p x r P a7 h a8 b0 K q.2 u y I a5};{rcases f with f|f|f;{exact FQ.f16 RG 9 hc n L P h A j c4 f K q.2 c y a1 I v a5};{rcases E with E|E;{exact FQ.f18 RN 0 hc n p x r P h A D c4 b0 f K E q.2 u y I z};{rcases B with B|B;{exact FQ.f16 RG 10 hc n p x r d2 a9 h a8 j f4 K E.2 q.1 B y I};{exact FQ.f17 RI 7 hc n p r P a9 h a8 D b0 K E.2 q.2 B y I z v}}};{exact FQ.f17 RI 8 hc n p x r P h A j c4 f q.2 c y a1 I b7 a5}}}}}}}
-      ·rcases b9 with b9|b9
-       ·rcases a1 with a1|a1
-        ·rcases N with N|N|N|N|N
-         ·exact FQ.f2 RM 3 N v b9
-         ·exact FQ.f5 RO 3 r b5 D N z b7
-         ·rcases S with S|S
-          ·exact FQ.f13 RK 11 hc n p x r w c8 M h j F N G S
-          ·rcases u with u|u|u
-           ·exact FQ.f2 RM 3 u v b9
-           {rcases a3 with a3|a3;{rcases J with J|J;{exact FQ.f8 RQ 1 p L V a3 u N a1 J v};{rcases c with c|c|c;{exact FQ.f1 RJ 0 c S};{exact FQ.f14 RL 8 hc n p r w h V j a3 u c J v G S};{exact FQ.f16 RG 11 hc n p r w h V A j a3 q.1 u c J v G S}}};{exact FQ.f9 RP 3 p x V D a3 u a1 z}}
-           {rcases K with K|K;{rcases J with J|J;{exact FQ.f4 RS 0 p x c8 u J};{rcases c7 with c7|c7;{rcases c with c|c|c;{exact FQ.f1 RJ 0 c S};{rcases f with f|f|f;{exact FQ.f14 RL 9 hc n p r w h V j F f u c J c7 v};{exact FQ.f14 RL 10 hc n p x r w h V j F f u c J c7};{exact FQ.f14 RL 11 hc n p r w h V j f u c a1 J c7 v}};{rcases f with f|f|f;{exact FQ.f15 RH 19 hc n p r w h V A j f q.1 N c J v G};{exact FQ.f17 RI 9 hc n p x r w h A j F D f q.1 u N c z c7};{exact FQ.f16 RG 12 hc n p r w h V A j f K q.1 u c J c7 v}}};{exact FQ.f5 RO 5 p x K q.2 c7 G}}};{rcases c with c|c|c;{exact FQ.f1 RJ 0 c S};{exact FQ.f15 RH 20 hc n p x r w a0 h F a2 K q.1 u N c G};{rcases f with f|f|f;{exact FQ.f16 RG 13 hc n p x r w c8 h A F f K q.1 u N c G};{rcases y with y|y|y;{exact FQ.f2 RM 3 y v b9};{exact FQ.f16 RG 14 hc n p x r w h A F f K q.1 u c y G};{rcases a4 with a4|a4;{exact FQ.f18 RN 1 hc n r w a9 a7 h A j F D f K q.1 c y z v a4};{rcases I with I|I;{exact FQ.f16 RG 15 hc n p x r w P a7 h j F D u c I z a4};{rcases E with E|E;{exact FQ.f17 RI 10 hc n p x r w h A F D f K E q.1 u c z a4};{rcases B with B|B;{exact FQ.f18 RN 2 hc n p x r w h A j D c4 f E.2 u c B y I z};{exact FQ.f17 RI 11 hc n p x r w h A j D f E.2 q.1 u c B I z}}}}}};{exact FQ.f16 RG 16 hc n p x r b1 h V A j f K q.1 q.2 u c G}}}}
-         {rcases J with J|J;{exact FQ.f1 RJ 1 N J};{rcases u with u|u|u;{exact FQ.f2 RM 3 u v b9};{rcases K with K|K;{rcases f with f|f|f;{rcases c with c|c|c;{exact FQ.f13 RK 12 hc n p r w Q h V j f c J v G};{exact FQ.f13 RK 13 hc n p r w Q h V j f c J v G};{exact FQ.f15 RH 21 hc n p r w Q h V A j f q.1 c J v G}};{exact FQ.f9 RP 3 p x V D f u a1 z};{exact FQ.f16 RG 17 hc n p L a0 h V D a2 f K q.2 u a1 z v G}};{exact FQ.f16 RG 18 hc n p x r w a0 h F D a2 K q.1 u z J G}};{rcases c with c|c|c;{exact FQ.f12 Kb 0 hc n r w Q h j F u c J v G};{rcases K with K|K;{rcases f with f|f|f;{exact FQ.f14 RL 12 hc n p r w h V j D f c z J v G};{exact FQ.f14 RL 13 hc n p x r w h V j F f K u c J};{exact FQ.f15 RH 22 hc n p r h V j D f K u c z J v G}};{exact FQ.f15 RH 23 hc n p x r w h F D K q.1 u c z J G}};{rcases f with f|f|f;{exact FQ.f15 RH 24 hc n r w h A j F f q.1 u c J v G};{rcases y with y|y|y;{exact FQ.f2 RM 3 y v b9};{exact FQ.f16 RG 19 hc n p x r w h A j F f q.1 u c y G};{rcases a4 with a4|a4;{exact FQ.f18 RN 3 hc n p r w a9 a7 h A j F D f q.1 c y z v a4};{rcases I with I|I;{exact FQ.f16 RG 20 hc n p x r w a7 h j F D q.1 u c I z a4};{rcases E with E|E;{exact FQ.f17 RI 12 hc n p x r w h A j D f E q.1 u c I z a4};{rcases B with B|B;{exact FQ.f18 RN 2 hc n p x r w h A j D c4 f E.2 u c B y I z};{exact FQ.f17 RI 13 hc n p x r w h A j D f E.2 u c B I z a4}}}}}};{exact FQ.f16 RG 21 hc n p x r b1 h V A j f q.1 u c J G}}}}}
-         ·exact FQ.f5 RO 4 D N a1 z
-        {rcases b0 with b0|b0;{exact FQ.f13 RK 14 hc n L Q a7 h j F b0 q.1 q.2 a1 v G};{rcases K with K|K;{exact FQ.f14 RL 14 hc n L M h F D b0 K q.1 q.2 a1 z v G};{rcases u with u|u|u;{exact FQ.f2 RM 3 u v b9};{exact FQ.f14 RL 15 hc n L h F D b0 K q.1 q.2 u a1 z v G};{rcases c with c|c|c;{exact FQ.f14 RL 16 hc n L c8 h j f2 D q.1 q.2 u c a1 z G};{exact FQ.f15 RH 25 hc n p x r w h F D b0 K q.1 u c z G};{rcases y with y|y|y;{exact FQ.f2 RM 3 y v b9};{exact FQ.f14 RL 17 hc n p x r w h F b0 K q.1 u y G};{rcases a4 with a4|a4;{exact FQ.f15 RH 26 hc n p x r w a7 h F D b0 K q.1 u z a4};{rcases I with I|I;{exact FQ.f16 RG 15 hc n p x r w P a7 h j F D u c I z a4};{rcases f with f|f|f;{exact FQ.f17 RI 14 hc n p x r w P h A j D f u c I z G a4};{rcases E with E|E;{exact FQ.f17 RI 15 hc n p x r w h A j F D f E q.1 u c z a4};{rcases B with B|B;{exact FQ.f18 RN 2 hc n p x r w h A j D c4 f E.2 u c B y I z};{exact FQ.f17 RI 11 hc n p x r w h A j D f E.2 q.1 u c B I z}}};{exact FQ.f17 RI 16 hc n p x r w b1 a7 h A j D f u c I z a4}}}}}}}}}
-       {rcases O with O|O;{exact FQ.f15 RH 27 hc p x r w a0 c8 j D c0 a2 O z b7 b9};{exact FQ.f16 RG 22 hc p x r a0 M j D c0 a2 O q.1 z b7 G b9}}
-    ·rcases c with c|c|c
-     ·exact FQ.f13 RK 15 hc n L w Q M h j F U c z v G
-     ·exact FQ.f13 RK 16 hc n L w Q M h j F U c z v G
-     ·rcases f with f|f|f
-      ·exact FQ.f16 RG 23 hc n p L w P Q h V A j U f c z v G
-      ·rcases d8 with d8|d8
-       ·exact FQ.f17 RI 17 hc n x L w P Q h A j F U f d8 c z v G
-       ·rcases I with I|I
-        ·exact FQ.f15 RH 28 hc n L w P Q M h j F U c I z v G
-        ·rcases y with y|y|y
-         {rcases d1 with d1|d1;{exact FQ.f16 RG 24 hc x r L w Q a0 a8 A j c0 a2 f y I d1};{rcases d7 with d7|d7;{rcases q with q|q|q;{exact FQ.f2 RM 2 p q v};{rcases B with B|B;{exact FQ.f16 RG 25 hc p x L d2 a0 a7 M j c0 a2 q.1 B y I d1 d7};{exact FQ.f16 RG 26 hc p x L d2 a0 M j c0 a2 q.1 B y I d1 d7}};{rcases c6 with c6|c6;{rcases d6 with d6|d6;{rcases c5 with c5|c5;{exact FQ.f1 RJ 2 q.1 c5};{exact FQ.f2 RM 4 q.1 c5 d6}};{rcases e5 with e5|e5;{rcases E with E|E;{exact FQ.f17 RI 18 hc p x L w Q a0 a8 A j F a2 f E c y e5 d6};{rcases B with B|B;{exact FQ.f17 RI 19 hc p r a0 h a8 A j a2 f E.2 q.2 c B y v G};{rcases d5 with d5|d5;{rcases e4 with e4|e4;{rcases e9 with e9|e9;{exact FQ.f10 RT 1 p x a0 M E.1 q.2 B G d5 e9};{exact FQ.f17 RI 20 hc p r w Q b5 M h A j f E.2 c y v e4 e9}};{exact FQ.f11 Kd 0 p x r M D E.1 q.2 B d5 e4 c6}};{exact FQ.f16 RG 27 hc p r w h a8 A j f E.2 c B y v G d5}}}};{exact FQ.f15 RH 29 hc p x r w Q M h a8 j F c y G e5 d6}}};{exact FQ.f13 RK 17 hc L w Q a0 j U c0 a2 y v c6}}};{exact FQ.f16 RG 28 hc p x L w Q a0 M A j c0 a2 f y d1 d7}}}
-         ·exact FQ.f4 RS 1 p d8 y
-         {rcases q with q|q|q;{exact FQ.f2 RM 2 p q v};{rcases a4 with a4|a4;{exact FQ.f18 RN 4 hc n x P a9 b5 h A j U c4 f q.2 c y I z a4};{rcases E with E|E;{rcases O with O|O;{exact FQ.f17 RI 21 hc n p r P a9 b5 h A j f O E q.2 c y I v};{exact FQ.f17 RI 22 hc n p r P a9 b5 h A j f O E q.2 c y I v}};{rcases B with B|B;{exact FQ.f8 RQ 2 p d2 E.2 q.1 B v a4};{exact FQ.f17 RI 23 hc n p r a9 b5 h A j f E.2 q.1 q.2 c B y I v}}}};{rcases d0 with d0|d0;{exact FQ.f17 RI 24 hc n x r w a9 a7 h A j f q.1 c y I v G d0};{rcases O with O|O;{rcases E with E|E;{exact FQ.f17 RI 25 hc n p r w a9 b5 h A j f O E q.1 c y v d0};{exact FQ.f17 RI 26 hc n p r w a9 b5 h A j f O E.2 q.1 c y v d0}};{rcases E with E|E;{exact FQ.f17 RI 27 hc n p r w a9 b5 h A j f O E q.1 c y v d0};{rcases B with B|B;{rcases e8 with e8|e8;{exact FQ.f18 RN 5 hc n p r a9 h A j D f E.2 q.2 c B y v G e8};{exact FQ.f18 RN 6 hc n p a9 h A j F U f E.2 c B y v e8}};{rcases c6 with c6|c6;{rcases d4 with d4|d4;{rcases e6 with e6|e6;{rcases f0 with f0|f0;{exact FQ.f18 RN 7 hc p r a9 h A j D f O q.2 c B y v G d4 f0};{exact FQ.f18 RN 8 hc n p L w b5 h A j U f E.2 c B y v e6 f0}};{exact FQ.f18 RN 9 hc p r a9 h A j D f O q.2 c B y v d4 c6 e6}};{exact FQ.f17 RI 28 hc n p r w a9 h A j f E.2 c B y v G d4}};{exact FQ.f18 RN 10 hc n p r w a9 b5 h A j U f E.2 c B y v c6}}}}}}}
-      ·exact FQ.f16 RG 29 hc n L Q a7 M h A j F U f c z v a6
+  (f0:0 ≤ -4*b-2*R-W∨0 ≤ -4+4*b+2*R+W)
+    : 0≤22*k-9*l-10*s+9*a+14*d-12*o+69*i-30*b+t+4*R+4*H := by
+  apply le_of_not_gt; intro hneg
+  have hc : 22*k-9*l-10*s+9*a+14*d-12*o+69*i-30*b+t+4*R+4*H ≤ -1 := by clear * - hneg; omega
+  exact IntSum67.sumFalse (bR 9 (bR 4 (bR 2 (bR 1 (lR k) (lR l)) (bR 3 (lR s) (lR a))) (bR 6 (bR 5 (lR d) (lR o)) (bR 7 (lR Z) (bR 8 (lR i) (lR b))))) (bR 13 (bR 11 (bR 10 (lR t) (lR R)) (bR 12 (lR H) (lR T))) (bR 15 (bR 14 (lR g) (lR e)) (bR 16 (lR m) (bR 17 (lR C) (lR W)))))) (bR 44 (bR 22 (bR 11 (bR 5 (bR 2 (bR 1 (lR (.le (aE (aE (aE (sE (aE (sE (aE (aE (sE (sE (cE 22 0) (cE 9 1)) (cE 10 2)) (cE 9 3)) (cE 14 4)) (cE 12 5)) (cE 69 7)) (cE 30 8)) xV9) (cE 4 10)) (cE 4 11)) (kE (-1)))) (hF (sE xV7 xV8))) (bR 3 (hF (aE (dE 7) xV14)) (bR 4 (hF (sE (kE 1) xV14)) (hF xV11)))) (bR 8 (bR 6 (hF (sE (sE (kE 1) xV7) xV11)) (bR 7 (hF (aE (cE (-2) 4) xV5)) (hF (sE (aE (kE 1) (cE 2 4)) xV5)))) (bR 9 (hF xV13) (bR 10 (hF xV3) (hF (aE (aE (sE (dE 3) (cE 2 4)) (cE 3 5)) xV7)))))) (bR 16 (bR 13 (bR 12 (hF xV6) (hF (sE (kE 1) xV6))) (bR 14 (hF (sE xV3 xV6)) (bR 15 (hF xV15) (hF (sE (aE (cE 2 5) (cE 4 13)) xV15))))) (bR 19 (bR 17 (hF (sE (aE xV0 (cE 2 7)) xV15)) (bR 18 (hF xV2) (hF xV9))) (bR 20 (hF (aE (aE xV0 (cE 3 7)) xV12)) (bR 21 (hF (aE (sE (aE (kE 1) (cE 4 10)) xV14) xV16)) (hF (aE (aE (kE 1) (cE 4 12)) xV16))))))) (bR 33 (bR 27 (bR 24 (bR 23 (hF (sE (aE (dE 1) (cE 2 2)) xV5)) (hF (aE (aE (aE (cE 2 3) (cE 2 7)) (cE 4 10)) xV15))) (bR 25 (hF (aE xV0 (cE 2 7))) (bR 26 (hF (aE (aE (kE 1) (cE 2 4)) xV7)) (hF (aE (aE (aE xV3 xV7) (cE 2 10)) xV15))))) (bR 30 (bR 28 (hF (sE (aE (sE (aE (aE (aE (sE (cE 15 0) (cE 20 2)) (cE 3 3)) (cE 6 4)) (cE 2 5)) xV6) (cE 50 7)) (cE 2 8))) (bR 29 (hF (aE (sE (aE (dE 0) (cE 2 3)) (cE 4 11)) (cE 2 17))) (hF (sE (aE (sE xV0 (cE 2 3)) (cE 4 11)) (cE 2 17))))) (bR 31 (hF (aE (aE (sE (sE (aE (aE (sE (sE (cE 9 0) xV1) (cE 10 2)) (cE 2 3)) (cE 4 4)) xV5) (cE 3 6)) (cE 31 7)) (cE 3 11))) (bR 32 (hF (aE (aE (aE (sE (aE (sE (aE (aE (sE (cE 17 0) (cE 22 2)) (cE 5 3)) (cE 6 4)) (cE 5 6)) (cE 58 7)) (cE 8 8)) xV9) (cE 2 10)) (cE 5 11))) (hF (aE (sE (aE (sE (aE (sE (sE (cE 7 0) (cE 2 1)) (cE 5 2)) (cE 2 3)) (cE 2 6)) (cE 24 7)) (cE 8 8)) xV10)))))) (bR 38 (bR 35 (bR 34 (hF (aE (aE (aE (sE (aE (sE (sE (aE (aE (sE (sE (cE 17 0) xV1) (cE 20 2)) (cE 5 3)) (cE 10 4)) (cE 3 5)) (cE 3 6)) (cE 56 7)) (cE 8 8)) xV9) (cE 2 10)) (cE 4 11))) (lR (oF (gF (dE 2)) (gF (aE (sE xV1 (cE 2 2)) xV5))))) (bR 36 (lR (oF (gF (sE (aE xV3 (cE 3 7)) xV16)) (oF (gF (sE (aE (sE (cE 4 7) xV14) (cE 4 15)) xV16)) (gF (sE (aE (aE (sE (aE (cE 2 3) (cE 2 4)) (cE 3 5)) (cE 2 7)) (cE 2 15)) xV16))))) (bR 37 (lR (oF (gF (sE (aE (aE xV3 (cE 3 7)) (cE 2 15)) xV16)) (gF (sE (aE (sE (cE 4 7) xV14) (cE 4 15)) xV16)))) (lR (oF (gF (aE (dE 1) (cE 2 7))) (gF (aE (sE (aE (sE (dE 1) xV5) (cE 2 7)) (cE 2 13)) (cE 2 15)))))))) (bR 41 (bR 39 (lR (oF (gF (sE (aE (aE (cE 2 3) (cE 2 7)) (cE 4 10)) xV15)) (gF (aE (sE (aE (aE (sE xV3 xV5) xV7) (cE 2 10)) (cE 2 13)) xV15)))) (bR 40 (lR (oF (gF (sE (aE (cE 2 5) (cE 4 13)) (cE 3 15))) (pF (gF (aE (sE (aE (aE (sE xV3 xV5) xV7) (cE 2 10)) (cE 2 13)) xV15)) (gF (sE (aE (sE (sE (aE (dE 3) xV5) xV7) (cE 2 10)) (cE 2 13)) xV15))))) (lR (oF (gF (dE 14)) (oF (pF (gF (dE 13)) (gF (sE (cE 2 4) xV5))) (pF (gF (aE (kE (-1)) xV13)) (gF (aE (sE (kE (-1)) (cE 2 4)) xV5)))))))) (bR 42 (lR (oF (gF (dE 8)) (oF (gF (aE (kE (-1)) xV3)) (gF (sE (aE (aE (kE (-1)) xV0) (cE 2 7)) xV15))))) (bR 43 (lR (oF (gF (dE 8)) (oF (gF (dE 15)) (gF (sE (aE (aE (kE (-1)) xV0) (cE 2 7)) xV15))))) (lR (oF (gF (dE 8)) (oF (gF (dE 3)) (oF (gF (aE (kE (-2)) xV3)) (oF (gF (aE (kE 1) xV0)) (gF xV10)))))))))))) (bR 66 (bR 55 (bR 49 (bR 46 (bR 45 (lR (oF (gF (sE (aE (sE xV3 xV7) xV14) xV15)) (gF (aE (sE (aE (sE (kE (-2)) xV3) xV7) xV14) xV15)))) (lR (oF (gF (dE 2)) (oF (gF (sE (sE (dE 2) xV9) xV10)) (gF (sE (sE (dE 2) xV12) xV13)))))) (bR 47 (lR (oF (gF (aE (aE (sE (aE (cE 2 3) (cE 2 4)) (cE 2 5)) (cE 2 10)) (cE 2 13))) (gF (sE (sE (aE (aE (aE (sE (aE (aE (kE 2) (cE 2 3)) (cE 4 4)) (cE 2 5)) (cE 2 7)) (cE 4 10)) (cE 8 13)) (cE 2 14)) xV15)))) (bR 48 (lR (oF (gF (dE 8)) (oF (gF (sE xV3 xV15)) (gF (sE (aE xV0 xV6) xV15))))) (lR (oF (gF (aE (sE (sE xV0 (cE 2 3)) (cE 4 10)) (cE 4 11))) (gF (sE (aE (sE (aE xV0 xV1) xV5) (cE 4 11)) (cE 2 13)))))))) (bR 52 (bR 50 (lR (oF (gF (sE (sE (sE (dE 1) xV5) (cE 2 9)) (cE 2 10))) (gF (sE (sE (sE (dE 1) xV5) (cE 2 12)) (cE 2 13))))) (bR 51 (lR (oF (gF (dE 13)) (gF (dE 9)))) (lR (oF (gF (aE (dE 10) xV12)) (gF (sE (aE (kE (-8)) xV10) xV12)))))) (bR 53 (lR (oF (gF (sE xV9 xV13)) (gF (aE (sE (kE (-4)) xV9) xV13)))) (bR 54 (lR (oF (gF (sE (kE (-2)) xV17)) (gF xV17))) (lR (oF (gF (sE (sE (kE (-4)) xV0) (cE 2 6))) (gF (aE xV0 (cE 2 6))))))))) (bR 60 (bR 57 (bR 56 (lR (oF (gF (sE (kE (-2)) xV0)) (gF xV0))) (lR (oF (gF (aE (dE 1) xV5)) (gF (sE (aE (kE (-2)) xV1) xV5))))) (bR 58 (lR (oF (gF (dE 7)) (gF (aE (kE (-1)) xV7)))) (bR 59 (lR (oF (gF (dE 8)) (gF (aE (kE (-1)) xV8)))) (lR (oF (gF (sE (kE (-1)) xV4)) (gF xV4)))))) (bR 63 (bR 61 (lR (oF (gF (sE (kE (-1)) xV5)) (gF xV5))) (bR 62 (lR (oF (gF (sE (kE (-1)) xV10)) (gF xV10))) (lR (oF (gF (sE (cE 2 10) xV17)) (gF (aE (sE (kE (-4)) (cE 2 10)) xV17)))))) (bR 64 (lR (oF (gF (dE 2)) (gF (aE (kE (-1)) xV2)))) (bR 65 (lR (oF (gF (sE (aE (cE (-8) 2) xV10) xV12)) (gF (aE (sE (aE (kE (-8)) (cE 8 2)) xV10) xV12)))) (lR (oF (gF (sE (aE (sE (aE (kE 4) xV3) xV7) xV14) xV15)) (gF (aE (sE (aE (sE (kE (-6)) xV3) xV7) xV14) xV15))))))))) (bR 77 (bR 71 (bR 68 (bR 67 (lR (oF (gF (aE (aE (sE (sE (kE (-8)) (cE 6 9)) (cE 2 10)) (cE 2 12)) (cE 6 13))) (gF (sE (sE (aE (cE 6 9) (cE 2 10)) (cE 2 12)) (cE 6 13))))) (lR (oF (gF (sE (sE (kE (-2)) (cE 2 5)) xV17)) (gF (aE (cE 2 5) xV17))))) (bR 69 (lR (oF (gF (dE 17)) (gF (aE (kE (-2)) xV17)))) (bR 70 (lR (oF (gF (sE xV4 xV5)) (gF (aE (sE (kE (-1)) xV4) xV5)))) (lR (oF (gF (aE (dE 3) xV6)) (gF (sE (aE (kE (-2)) xV3) xV6))))))) (bR 74 (bR 72 (lR (oF (gF (dE 3)) (gF (aE (kE (-1)) xV3)))) (bR 73 (lR (oF (gF (sE (aE (cE (-4) 5) xV9) xV13)) (gF (aE (sE (aE (kE (-4)) (cE 4 5)) xV9) xV13)))) (lR (oF (gF (sE (aE (sE (aE (kE 2) xV3) xV7) xV14) xV15)) (gF (aE (sE (aE (sE (kE (-4)) xV3) xV7) xV14) xV15)))))) (bR 75 (lR (oF (gF (dE 4)) (gF (aE (kE (-1)) xV4)))) (bR 76 (lR (oF (gF (sE (aE (sE (kE (-8)) (cE 8 7)) xV10) xV12)) (gF (aE (sE (cE 8 7) xV10) xV12)))) (lR (oF (gF (sE (aE (sE (aE (kE 6) xV3) xV7) xV14) xV15)) (gF (aE (sE (aE (sE (kE (-8)) xV3) xV7) xV14) xV15)))))))) (bR 82 (bR 79 (bR 78 (lR (oF (gF (sE (cE (-2) 10) xV17)) (gF (aE (aE (kE (-4)) (cE 2 10)) xV17)))) (lR (oF (gF (aE (dE 7) xV8)) (gF (sE (aE (kE (-1)) xV7) xV8))))) (bR 80 (lR (oF (gF (sE (sE (kE (-2)) (cE 2 8)) xV17)) (gF (aE (cE 2 8) xV17)))) (bR 81 (lR (oF (gF (aE (dE 4) xV8)) (gF (sE (aE (kE (-1)) xV4) xV8)))) (lR (oF (gF (sE (dE 0) (cE 2 8))) (gF (aE (aE (kE (-2)) xV0) (cE 2 8)))))))) (bR 85 (bR 83 (lR (oF (gF (aE (sE (kE (-8)) xV10) xV12)) (gF (sE xV10 xV12)))) (bR 84 (lR (oF (gF (sE (sE (aE (cE (-4) 2) (cE 2 10)) (cE 4 12)) xV17)) (gF (aE (aE (sE (aE (kE (-4)) (cE 4 2)) (cE 2 10)) (cE 4 12)) xV17)))) (lR (oF (gF (sE (sE (sE (kE (-4)) xV0) (cE 2 6)) (cE 4 10))) (gF (aE (aE xV0 (cE 2 6)) (cE 4 10))))))) (bR 86 (lR (oF (gF (sE (cE 2 9) (cE 2 13))) (gF (aE (sE (kE (-8)) (cE 2 9)) (cE 2 13))))) (bR 87 (lR (oF (gF (aE (cE (-9) 10) xV12)) (gF (sE (aE (kE (-8)) (cE 9 10)) xV12)))) (lR (oF (gF (sE (sE (cE (-4) 8) (cE 2 10)) xV17)) (gF (aE (aE (aE (kE (-4)) (cE 4 8)) (cE 2 10)) xV17))))))))))) (jP 60 (jP 40 (kP 13 6 0x30f10504192051025004) (jP 40 (kP 14 4 0x41e2050207881c) (jP 53 (kP 14 10 0x81e106a20e08202071014403a008801a004) (jP 63 (kP 19 14 0x703f528782a0d42a0e8f4190082e090580209004101b01467024a0028780100800) (jP 41 (jP 45 (kP 12 2 0x87e85a) (jP 45 (kP 19 14 0x1f03f42078320d5d8169e0290c83a440647e0b89016780243f04050051500502000) (jP 51 (kP 20 16 0x6e07e520781d06ac2066c205a5a052c20500e83a3382e1b02c03024338202f0144400e2e00a03000) (jP 35 (kP 21 16 0x7a03f0121e0840d4060668f02d0b414a3c0a0490461081d02a0c81b0584902a00c1201a048fc01401800) (jP 35 (jP 52 (kP 20 17 0x690780606802066a805ab4052098462a0320582e3602c0982a840262b81e2b012180083f8064900406000) (jP 66 (kP 18 15 0x5084a816ad052100b8d82c80099f82404080301e16048a80e1802028060a0101800) (jP 50 (kP 12 3 0x868864824) (kP 16 16 0x108480785864e05af0523846482c382a20269020501e4812380e200838040800)))) (kP 22 18 0xac1a84e06628816b5a0520a0118270420180f01583a0680c93202c0a00a85002609e0802881e21c0586b0121a002827000)))))) (jP 41 (kP 13 6 0x20f085240a2039014808) (jP 45 (kP 12 2 0x87e85a) (jP 45 (kP 19 14 0x1403f0b0782c0d548168b0290b03a2c05c360b29c12088142601c98029680101800) (jP 35 (kP 20 16 0xc807e4206af205ae60503c8462103a030340d82c3c82a018240301e100120a80e7e00a2d00201800) (jP 35 (jP 47 (kP 16 16 0x8878f05ee05ab05238463832082e482c382a0824381e3812280a480838040800) (jP 47 (kP 19 18 0xb03f4f878580d4cc179902d4c851640a032118b01d538320205c240b0641501024a801432010f00101000) (kP 17 17 0x14878582f38168708c08320417120b0705408241c0f2c068f028a80e10040e011e0040800))) (kP 19 17 0xe07e380d588169a02940851c40a062118701d3d0320605c6c0b0c41503024ce014ec022d00103000))))))))))) (jP 57 (jP 61 (jP 45 (kP 19 13 0xc07a820e414168142100836030680e0b8a016050201002c0e039b00102800) (jP 45 (kP 22 14 0x1881eb3a0720c4168218420160d83402e3fa0b02f8240d00806a0160a00380600aaa400820000) (jP 51 (kP 20 15 0xf87a83872088660a05a05042010360882e2802c0182608820100160a0100700e6c00205000) (jP 59 (kP 13 3 0x21e20ec80e) (jP 37 (kP 18 15 0x2787204198605a061281842020b8a82c1c098082012058501218040300e840081800) (jP 38 (jP 46 (kP 22 15 0x5d87a0681da5c87205e1981005c0521301004a058108050362800b01782602e0804701676800816000) (kP 21 16 0x2083d4901c8220cc0285c07426028128140840203623016044098060402001604807014011b00040a000)) (jP 46 (kP 20 13 0x13076fc0720985c0984a0b04203040010364882c130202801610012d80020b000) (kP 21 14 0xa0ed780720142e0281301e084048363c01601e0806302c1f81204807014012820040f000)))))))) (jP 59 (kP 13 3 0x21e20ec80e) (jP 72 (kP 20 14 0x78901e07a23076f88720a03c04836078303982c2281622012078100180ed800207800) (jP 49 (jP 68 (kP 19 14 0x38443207a9c0e45c18820210383803060b409190110c0160201c28021d00103000) (kP 17 14 0x2111407a283b2c1c910c40842041d340c2304818163c090803b40041000)) (jP 62 (kP 19 16 0x1120081f0103d558720a0c410108081c1682c1404c300584c09098100901c08022480103800) (kP 17 13 0x107c203d541c82084083c041d1e0b0902c401208070e02ac0041000)))))) (jP 59 (kP 13 3 0x21e20ec80e) (jP 53 (jP 54 (kP 13 6 0x10d882040e405a00d004) (jP 40 (kP 12 3 0x872850804) (jP 40 (jP 58 (kP 17 15 0x581d020d8206a0828841081078103804171e0b01040281614041201890081000) (jP 63 (kP 17 15 0x701f880f0706a38288e0e31060102e48160409020412008700338013c0041000) (jP 69 (kP 18 15 0x2a08a101f81074081b0a06a081005038020b0082426050800c5802170065c0100800) (jP 45 (kP 12 2 0x87e85a) (jP 45 (jP 43 (kP 12 2 0x874856) (jP 43 (kP 14 6 0x21b106a8158838406a008) (jP 43 (jP 79 (jP 81 (jP 36 (jP 48 (kP 15 11 0xa28884f707420c0412041c10284040802a0035004) (kP 21 18 0xe51442109e8a03a0d01b03e0c06d85100c240d0100210703982c00c1403a09006040080141f00842201a140080e800)) (kP 15 10 0x1051207e80e881684240828404880828036004)) (jP 67 (kP 14 9 0x8a2421905120e101480220068011002) (jP 35 (kP 19 15 0x5a288084f0808a380b42c14440230083812058200a0e812060082800c70012480101000) (jP 35 (jP 38 (kP 18 15 0x108a208219c05a1c144584c0a118103a240b028287409048204c0198004fc0081000) (kP 18 16 0xa288c08a1c219c05a34145004c0e0e8902c74091002080040a00a1001840048c0081000)) (kP 17 16 0x14510c279410ca072e02d201187074902c4014740920040100c500520013a0041000))))) (kP 18 14 0x38278408a061c8e05a2a15858511c0e8402e120b0e82410081a00aac0080800)) (jP 43 (jP 55 (kP 12 2 0x86e856) (jP 79 (jP 67 (kP 14 8 0x421886e414483840520084019004) (jP 38 (jP 35 (kP 17 15 0xc278410dd072b43770168e0a28046041c240b10051d02430042001300041000) (jP 35 (kP 17 15 0x8219c0e5086ee02d1c144b0982846081d240b05051d024241014013c0041000) (kP 17 16 0x3843601c970ddc05a10288c130a08c383a4816140a3a0487020500514013c0041000))) (kP 18 15 0x309e2821870720a1b9c05a1c145004c0e0e8902c74091002080040a00a600081000))) (kP 18 14 0x1c278808a0c1c8a86e70168b0510e0e8802e240b1d02420080a00ab00081000))) (kP 12 4 0x87e85a856824))))) (jP 64 (kP 18 16 0x2022840806a1f8906a5a168b051120e0902c6a09810245a0416008a201a8804780081000) (jP 48 (jP 82 (kP 21 16 0x44c5201a202280b448051160171200b10804c080241601004005228020200088a003450011e000408000) (jP 36 (jP 62 (jP 43 (kP 12 2 0x874856) (jP 43 (kP 14 6 0x21b106a8158838406a008) (jP 43 (jP 55 (kP 15 7 0x8291437086020ac809b0054008) (jP 42 (kP 12 2 0x874854) (jP 42 (kP 16 15 0x408a8072b06ee05a785458513848082e482c382a0824e0102008f0020800) (kP 16 16 0x408a107c486ee05a7054585138480838482c382a0824e010500a9008f0020800)))) (jP 43 (jP 55 (kP 12 2 0x86e856) (jP 42 (kP 12 2 0x874854) (jP 42 (kP 16 15 0x408a8072b06ee05a785458513848082e482c382a0824e0102008f0020800) (kP 16 16 0x408a107c486ee05a7054585138480838482c382a0824e010500a9008f0020800)))) (kP 14 4 0x41a88608158838))))) (kP 17 16 0x40451c1f380b4b05138240e0e8905c902c3815040925041c010e00548023c0041000)) (jP 42 (kP 12 2 0x874854) (jP 42 (kP 14 8 0x41a8860815084820e0828401a004) (jP 39 (jP 46 (kP 19 18 0xb0450f06a0c0b95016a4c2a1a0510709c541203c1c1b02c2a0540c091d0082a008ba00dc8012d00103000) (kP 18 18 0x18228706a04171c05a6615080510213870480e0e0902c1c0a810244804120088401aa004780081000)) (jP 46 (kP 16 16 0x408a385ce05ab0542051284f3848482c382a0824081e2008a806e004f0020800) (kP 18 18 0x18228706a06171c05a6615070510413c70480e0e0902c1c0a810243804120088001aa004780081000))))))) (jP 34 (kP 12 2 0x87e844) (jP 37 (kP 19 15 0x7422930390706a310c05614534250504407070040b80812010206202140028f00101000) (jP 42 (kP 12 2 0x874854) (jP 42 (kP 20 15 0x6e08a2a0720706a19860500543e0512784a05044038380102e01024820105400a1e00201000) (jP 51 (kP 19 16 0x4c114a81981c302a05a7d0a8a0144c4250d82e0c0580c09310080200aa400d48012d00103000) (jP 47 (kP 12 2 0x87485e) (jP 47 (kP 17 16 0x10450819890bc905424289c128508820260412020798020200894034a011e0040800) (jP 35 (kP 20 17 0x8008a300720c0661f0601405e6a05a668510a04a1d8460a0403282c1d82a05824bc0106600a5500205800) (jP 35 (jP 39 (kP 20 19 0x2006a0e0660405e560541c0510604e2f04a038460f04402040100380382a040244601050008988069c0046800204000) (jP 46 (kP 17 17 0x80662c2f2417300a0b84f4425020f81058802604120c060701818087c033e01340041000) (kP 19 18 0x30392506a240cd621783c2e0d0512009ee0128a022128382404c10092c40c14010b40103c013c00104000))) (kP 19 18 0x270450406c1f0cc0e181482f4285ab10a252118c4202c82c29054280924c081a0085600cac01340010a000))))))))))))))))) (jP 78 (jP 48 (jP 43 (kP 12 3 0x89c872856) (jP 43 (kP 14 6 0x21b106a8158838406a008) (jP 43 (jP 63 (kP 16 14 0xe07e40763856082e482c0824b020a81c180e200838063804f0020800) (jP 42 (kP 12 3 0x89c872854) (jP 42 (jP 36 (jP 55 (kP 14 9 0x107221b8860215905421208288028804) (jP 45 (kP 12 2 0x87e85a) (jP 45 (kP 17 15 0x81f880eca87258374016920a848482416120a21048180e100412011e0040800) (kP 17 17 0x207e203b1a1c960dd005a482a401409090482c2015020a01048180e100402011e0040800)))) (kP 14 8 0x41a8860815084820e0828401a004)) (jP 37 (jP 55 (kP 13 5 0x86e42a207200d004) (jP 56 (jP 45 (kP 12 2 0x87e85a) (jP 45 (jP 35 (kP 16 15 0xa8721070a06ec05a10542846102e382c2828c824380e20082804f0020800) (jP 35 (kP 17 15 0x81c0f0dd805a742a0a118905c702c141464090e01c4008200324013c0041000) (kP 17 15 0x381c8e0e0b86e04303816940a850461016140a1e048200e100414013c0041000))) (jP 35 (kP 16 16 0x40768072b06ee05a0856e0504046482c382a08280824180e20080804f0020800) (jP 35 (kP 17 18 0x20e0306a602d0215990a8c0501823060e0105c382c181502090701c80087c034a011e0040800) (kP 17 17 0xb0723038341b9c0b49054702804128908c202c1c15040a02048280e200404013c0041000))))) (kP 13 6 0x20ec870428a12a00d004))) (jP 45 (kP 12 2 0x87e85a) (jP 45 (kP 21 16 0x2483b1541682c0acc885455028154128010841e82e2f0120060583701c240088ec034760123200409800) (jP 35 (kP 18 17 0x807628168485658151c050241282846040b8282a04090301c0c03840088201a0804780081000) (jP 35 (jP 47 (kP 12 3 0x89c87285e) (jP 47 (kP 18 16 0x201d8705e28169605470140904a0a118102e0a0a810240c03840088201a3004780081000) (jP 73 (kP 16 19 0x18926072206ac05e605aa050404a18461038082e082c182a0824101ec018380e6008f0020800) (jP 51 (kP 18 17 0xc892241a8e06638168f854120e0402e120b0082404078a0100e03940084e01a00043c0080800) (jP 39 (kP 18 18 0x14248c06a28169c05450140204e241282846180e0102e0a0a810241c039c008b201b4004780081000) (jP 46 (kP 19 19 0x541a870332805e2d0b9581693c2a1484f3208c50100541c2d82c3205426091600750008a600db0013e80109800) (kP 20 18 0x2506a120660785c7005a6a854140501004f20846128382402c2082a040240d00e5a0088a806ba0047800204000))))))) (kP 16 17 0xc076805ab0544851e050304a2846182c202a0828082408142008d806e004f0020800))))))))) (jP 43 (jP 55 (kP 12 2 0x86e856) (jP 42 (kP 12 3 0x89c872854) (jP 42 (jP 37 (jP 35 (jP 45 (kP 17 14 0x80ed2872583738168108c482c0414020908024180e100402011e0040800) (jP 45 (kP 16 14 0x4076b872b06ee05a4046482c4028e8240812180e20084004f0020800) (kP 16 16 0x40768072b06ee05ae0504046482c382a082808240812180e20080804f0020800))) (jP 35 (kP 14 8 0x41a8860815084620e0828401a004) (kP 19 17 0x6e076850e4281a90030430549f0a2441290c23010420a070860a0081203016d001486011a00102000))) (kP 18 17 0xa076801b8a06a8e1522050441281042140e0182e0409030161003980081c0187004d00082000)) (jP 45 (kP 17 13 0x40768c392a1b9c0b408540417120b0104838120c0708021e0040800) (jP 45 (jP 37 (jP 35 (kP 17 15 0x201dae0e5686e083570169008c08384816200a3a048300e300420013c0041000) (jP 35 (kP 17 15 0x2e1ba80b4a854202506118905c502c0c1454090e01c4008100314013c0041000) (kP 20 16 0x20076100724b86e0706a3805a260542a04a13046038380302c130283d02422008130049600205000))) (kP 17 16 0x403b061b840d4a05aac2a48141209410381c172c090601c8008e80374013c0041000)) (jP 35 (kP 16 15 0x40767072a86ee05a0854e0503846082e482c382a0824180e2008f0020800) (jP 35 (jP 47 (kP 12 3 0x89c87285e) (jP 47 (kP 17 16 0x203b0e179c0b4b05470280e118105c482c1c1502090301c2008700346011e0040800) (jP 73 (kP 16 19 0x18928072206ac05ee05aa05038461038082e482c382a0824101ec018380e60082004f0020800) (jP 51 (kP 18 17 0xc892241a8e06638168f854281404838100b8482c02090101e0e03940084e01a00043c0080800) (jP 39 (kP 17 18 0x1124506a103338169b0a8a0500827101185070482c201502090701cc0089c0360011e0040800) (jP 46 (kP 19 19 0x541a870332805e2d0b9581693c2a1484f3208c50100541c2d82c3205426091600750008a600db0013e80109800) (kP 18 18 0x14248d06a08198285c70169c8541013c78461a0e0902c1e0a8102408039e0089201b6004780081000))))))) (kP 16 16 0x6076306ee05a8054e0504046482c382a082808243814200878068004f0020800)))))))) (kP 14 4 0x41a88608158838))))) (jP 34 (kP 18 14 0xb81dbc8722c1813851501424044020b8f82c02090081e0e04aa00a3c0080800) (jP 37 (kP 19 15 0x741d930390706a310c01e14588282684a0a0880e0e00817010240204140028f00101000) (jP 42 (kP 12 3 0x89c872854) (jP 42 (kP 20 15 0x6e0762a0720706a198605005430051820502784a05044038380102e010245400a1e00201000) (jP 45 (kP 19 15 0x1601d8a83510060e80b4f2150b828a005015070180d15816030246d0382802ad00103000) (jP 45 (kP 19 16 0x200ec1c1a8702d2f854540a0541281822038380b05c400903007160088c00d18011e00102000) (jP 47 (kP 12 3 0x89c87285e) (jP 47 (kP 17 14 0x80ec385e582a38140e0942844041702090301c20088c0346011e0040800) (jP 73 (kP 17 16 0xc49081a980a8a05038250a1102070082e041204078701c60089c0348011e0040800) (jP 51 (kP 18 17 0xc892241a8e06638168f854120e0402e120b0082404078a0100e03940084e01a00043c0080800) (jP 35 (kP 18 18 0x5a24840765c1a8206638169685410118b838120b0402a02090e0100603b00089601bc0043c0080800) (jP 35 (jP 39 (kP 17 18 0x5124606a702d3815140a0104e1c230c0e0105c482c1c1502090701ce008a00368011e0040800) (jP 46 (kP 19 19 0x541a870332805e2d0b9581693c2a1484f3208c50100541c2d82c3205426091600750008a600db0013e80109800) (kP 20 18 0x2506a120660785c7005a6a854140501004f20846128382402c2082a040240d00e5a0088a806ba0047800204000))) (kP 18 18 0x2c248906a08198e05a3e1504046120e0482c100a808240e07818140403940085401a00043c0080800)))))))))))))) (jP 38 (kP 17 15 0x5827030d8206a042604108107810383c1602070302c100e14046601b30081000) (kP 17 16 0xb04e081d810d8206a1028041302084083c081c1e0b02040381614046e01b70081000)))))) (jP 45 (kP 18 14 0x101db9872541a8e05a2a0e8082e120b008240208188120603a800a3c0080800) (jP 45 (kP 17 14 0x80edd872703538168e074402e24163a0908040a8120c0768029e0040800) (jP 35 (kP 18 17 0x4076c81c9606a3816840462c0e8482c0e0a8082802091681238040180ea802808043c0080800) (jP 35 (jP 44 (kP 18 18 0x101dbd072581a8e05a3a16038462c0e8082e120b0382a02090b01238040180ea8028b0063c0080800) (jP 51 (kP 17 16 0x203b761c9c0d4e066702d1c0e8805c482c0412100815024e0100c0768029e0040800) (jP 47 (jP 76 (kP 19 16 0xc1302019ac02f0184608084080f0f0160182a0404c4805830090400e2001428020240304000) (jP 86 (jP 40 (kP 12 3 0x872850804) (jP 40 (jP 46 (kP 19 17 0x10ac0a1300419a102f0705c380a00c1080c1e1682c030400e0786c0b0400c0901418018580203000) (kP 17 16 0xc561026030cd605e1c2e701402084083c3c1602080902c600c0c0508019a0081000)) (jP 77 (jP 85 (jP 50 (kP 12 2 0x864850) (kP 13 3 0x22aa0c9050)) (jP 75 (jP 39 (kP 24 18 0xc0aa02009680405e05405a00f04e00384607e04201f02e31802c00382a06602617a0160e201205400e06000a02c806030004066000) (jP 46 (kP 19 17 0x200760b0e5a0178a02e4405a240a23813c1c2302042440580e0a9b013020240c02c200201c0204000) (jP 71 (jP 74 (jP 84 (kP 15 10 0xc54308e80ec2171828a04e3040c05a8036004) (kP 17 17 0x40a8504a441c9e0bce05a38278e1189058382a04121c0810034381244070802070080800)) (kP 15 11 0xc26a04a608e10b8c1450271838304180228036004)) (kP 19 16 0x2a11c101d82c395a05e100b95016850278484636058120aa1013030240601c30020a40203000)))) (kP 19 16 0x2a15438258603b2d05e540b4140b86c161c02657048140801c090480e0c011c201b840201800))) (kP 17 12 0x84d041cac0bc1042041e020e8f058481620090403870141000)))) (kP 20 16 0x20ac02898c605e00846090420483c4382c0082a04820288161d8120900e0d80a138061680409000))) (jP 47 (kP 12 3 0x85e858804) (jP 40 (kP 12 3 0x872850804) (jP 40 (jP 73 (kP 15 18 0x1449106a20cce17a82d3851308c410041d282c3054209080d0818a020401b8010800) (jP 39 (jP 38 (kP 19 18 0x13c39020666e0bd181688c288504e0409848118b4161202a050484a069240c320101401048012580102800) (kP 19 18 0x13c39020666e0bd181688c288704e0809848118b4161202a050484a069240c320101401048012580102800)) (jP 46 (kP 14 7 0x89221c885c814084f2030804) (kP 19 18 0x1ac39020666e0bc1c172302d038510c0a02813c90231682c240540a090940d248181401080012580102800)))) (jP 65 (kP 16 18 0x4882207680722066b05ee05ac0504046482c402a0824081eb018280e20080806f0020800) (jP 38 (jP 39 (kP 16 18 0x8828072b05ee05aa050104e084c3846482c382a0824401a7018380e20084004f0020800) (kP 16 18 0x8828072b05ee05aa050204f184c3846482c382a0824401a7018380e20084004f0020800)) (jP 39 (kP 16 18 0x8828072b05ee05aa050184e104c3846482c382a0824401a7018380e20084004f0020800) (jP 46 (jP 83 (kP 18 18 0x429900768e1ca185e2a172605a20144884f2a1180838360b0a82a06092181820020a804b40081800) (kP 17 16 0x8532a1c950bc385c902d1613c708c083a1017120b070540824540c0e011e0040800)) (jP 77 (jP 70 (jP 80 (jP 87 (kP 21 18 0x5a15c3008c2203b4581c9350bc1785c5402d09c144140982a0460b41c0d80b054054060246540c1c8020b200806000) (kP 19 18 0x48570a0a0080e472178142e2a05a1609e2a118241d0d82c1505406090e40d0a80e180143e012d80101800)) (kP 20 18 0x3c0a02b09a4808c4a0724185e0c85c3805a290511604c0e046158381202c0e02a02024898185e0082700402000)) (kP 18 17 0xa88c081da007284178405ca8168504f2a118d82c2a0a818245a060180e180212804b40081800)) (kP 17 18 0x21356072ac2f0a17380b4404f3823020e92058702a0812240699030200e100430013c0041000)))))))))))) (kP 17 16 0x103c761c9c0d4e05a1c231c0e8105c482c1c15020908040381e540968029e0040800))))))))) ⟨⟨⟨⟨⟨⟨hc,n⟩,⟨p,⟨x,r⟩⟩⟩,⟨⟨L,⟨d2,w⟩⟩,⟨P,⟨Q,b1⟩⟩⟩⟩,⟨⟨⟨a0,a9⟩,⟨b5,⟨c8,a7⟩⟩⟩,⟨⟨M,⟨f3,h⟩⟩,⟨a8,⟨V,A⟩⟩⟩⟩⟩,⟨⟨⟨⟨j,F⟩,⟨f1,⟨c3,f2⟩⟩⟩,⟨⟨c9,⟨D,U⟩⟩,⟨c0,⟨f4,c4⟩⟩⟩⟩,⟨⟨⟨a2,b0⟩,⟨f,⟨a3,K⟩⟩⟩,⟨⟨O,⟨E,q⟩⟩,⟨b2,⟨u,N⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨d8,c⟩,⟨B,⟨y,a1⟩⟩⟩,⟨⟨d3,⟨c5,I⟩⟩,⟨d9,⟨z,b7⟩⟩⟩⟩,⟨⟨⟨J,c7⟩,⟨v,⟨b3,G⟩⟩⟩,⟨⟨a6,⟨b8,c1⟩⟩,⟨S,⟨e0,d0⟩⟩⟩⟩⟩,⟨⟨⟨⟨e1,b4⟩,⟨e2,⟨a5,d4⟩⟩⟩,⟨⟨d5,⟨e3,a4⟩⟩,⟨e4,⟨e5,d1⟩⟩⟩⟩,⟨⟨⟨c6,b9⟩,⟨b6,⟨e6,c2⟩⟩⟩,⟨⟨e7,⟨e8,e9⟩⟩,⟨d6,⟨d7,f0⟩⟩⟩⟩⟩⟩⟩ (by decide +kernel)
+set_option maxHeartbeats 200000000 in
+theorem uBgh {k l s a d o Z i b t R H T v g e m C W:ℤ}
+  (a1:0 ≤ i)
+  (d9:0≤b)
+  (n:0 ≤ i-b)
+  (f:0 ≤ -i+e)
+  (J:0≤1-e)
+  (b8:0≤H)
+  (a4:0≤1-i-H)
+  (a8:0 ≤ -2*d+o)
+  (y:0≤1+2*d-o)
+  (V:0≤g)
+  (Q:0≤a)
+  (G:0 ≤ -a-2*d+3*o+i)
+  (c:0≤Z)
+  (b9:0 ≤ m)
+  (U:0≤2*o+4*g-m)
+  (E:0≤k+2*i-m)
+  (u:0≤t)
+  (z:0≤k+3*i+T)
+  (c0:0≤1+4*R-e+C)
+  (F:0≤1+4*T+C)
+  (p:0 ≤ -l+2*s-o)
+  (b0:0≤2*a+2*i+4*R+m)
+  (d4:0≤k+2*i)
+  (e0:0≤1+2*d+i)
+  (a3:0≤15*k-20*s+3*a+6*d+2*o-Z+50*i-2*b)
+  (e1:0 ≤ -k+2*a-4*H+2*W)
+  (d3:0≤k-2*a+4*H-2*W)
+  (L:0≤k-2*s+a+2*d-Z+6*i-2*b+4*t+2*v)
+  (a5:0≤7*k-4*l-2*s+2*a+4*d-3*o+25*i-3*b+4*t+2*v)
+  (N:0≤1+t+v-g)
+  (a7:0 ≤ -s∨0≤l-2*s+o)
+  (a0:0≤a+3*i-C∨0≤4*i-e+4*m-C∨0≤2*a+2*d-3*o+2*i+2*m-C)
+  (q:0≤a+3*i+2*m-C∨0≤4*i-e+4*m-C)
+  (D:0 ≤ -l+2*i∨0 ≤ -l-o+2*i-2*g+2*m)
+  (x:0≤2*o+4*g-3*m∨0≤a-o+i+2*R-2*g+m∧0 ≤ -a+o-i-2*R+2*g-m)
+  (w:0 ≤ -e∨0 ≤ -g∧0≤2*d-o∨0 ≤ -1+g∧0 ≤ -1-2*d+o)
+  (S:0 ≤ -b∨0 ≤ -1+a∨0 ≤ -1+k+2*i-m)
+  (h:0 ≤ -b∨0 ≤ -m∨0 ≤ -1+k+2*i-m)
+  (c3:0 ≤ -b∨0 ≤ -a∨0 ≤ -2+a∨0≤1+k∨0≤R)
+  (P:0≤a-i+e-m∨0 ≤ -2-a+i-e+m)
+  (j:0 ≤ -s∨0 ≤ -s-t-R∨0 ≤ -s-T-g)
+  (r:0 ≤ -s∨0 ≤ -4*s-4*t+C∨0 ≤ -4*s+2*d-o-4*T)
+  (B:0≤2*a+2*d-2*o+2*R+2*g∨0≤2+2*a+4*d-2*o+2*i+4*R+8*g-2*e-m)
+  (b2:0≤l+o+2*T+2*g∨0 ≤ -2*t-2*R+2*T+2*g)
+  (b4:0≤k-2*a-4*R+4*H∨0≤k+l-o+4*H-2*g)
+  (b5:0 ≤ -g∨0 ≤ -t)
+  (c8:0 ≤ -2-v∨0≤v)
+  (K:0 ≤ -s∨0 ≤ -1+s)
+  (A:0 ≤ -1+t-g∨0 ≤ -1-t+g∨0≤t+v-g)
+  (O:0 ≤ -1-d∨0≤d)
+  (b3:0 ≤ -o∨0 ≤ -1+o)
+  (b6:0 ≤ -s+d∨0 ≤ -1+s-d)
+  (a9:0 ≤ -R+T∨0 ≤ -4+R-T)
+  (a2:0 ≤ -a+Z∨0 ≤ -2+a-Z)
+  (c1:0 ≤ -2-k∨0≤k)
+  (c7:0 ≤ -g∨0 ≤ -1+g)
+  (c2:0 ≤ -k∨0 ≤ -2+k)
+  (M:0 ≤ -d∨0 ≤ -1+d)
+  (a6:0 ≤ -i∨0 ≤ -1+i)
+  (c5:0 ≤ -m∨0 ≤ -1+m)
+  (c6:0 ≤ -b∨0 ≤ -1+b)
+  (d5:0 ≤ -2+k-2*i∨0 ≤ -k+2*i)
+  (c9:0 ≤ -k-2*i∨0 ≤ -2+k+2*i)
+  (d6:0 ≤ -2-k-2*T∨0≤k+2*T)
+  (I:0 ≤ -v∨0 ≤ -2+v)
+  (d7:0 ≤ -2*d∨0 ≤ -2+2*d)
+  (b7:0 ≤ -a+2*o+Z∨0 ≤ -2+a-2*o-Z)
+  (d0:0 ≤ -2*s+a-Z∨0 ≤ -2+2*s-a+Z)
+  (c4:0 ≤ -W∨0 ≤ -1+W)
+  (b1:0 ≤ -1-R∨0≤R)
+  (d1:0≤2+a-i+e-m∨0 ≤ -4-a+i-e+m)
+  (d8:0 ≤ -2+2*a-v∨0 ≤ -2*a+v)
+  (d2:0 ≤ -4+R-T-4*g∨0 ≤ -R+T+4*g)
+    : 0≤41*k-8*l-39*s+8*a+19*d-5*o+6*Z+137*i-14*b+6*t+3*v := by
+  apply le_of_not_gt; intro hneg
+  have hc : 41*k-8*l-39*s+8*a+19*d-5*o+6*Z+137*i-14*b+6*t+3*v ≤ -1 := by clear * - hneg; omega
+  exact IntSum67.sumFalse (bR 9 (bR 4 (bR 2 (bR 1 (lR k) (lR l)) (bR 3 (lR s) (lR a))) (bR 6 (bR 5 (lR d) (lR o)) (bR 7 (lR Z) (bR 8 (lR i) (lR b))))) (bR 14 (bR 11 (bR 10 (lR t) (lR R)) (bR 12 (lR H) (bR 13 (lR T) (lR v)))) (bR 16 (bR 15 (lR g) (lR e)) (bR 17 (lR m) (bR 18 (lR C) (lR W)))))) (bR 37 (bR 18 (bR 9 (bR 4 (bR 2 (bR 1 (lR (.le (aE (aE (sE (aE (aE (sE (aE (aE (sE (sE (cE 41 0) (cE 8 1)) (cE 39 2)) (cE 8 3)) (cE 19 4)) (cE 5 5)) (cE 6 6)) (cE 137 7)) (cE 14 8)) (cE 6 9)) (cE 3 13)) (kE (-1)))) (hF xV7)) (bR 3 (hF xV8) (hF (sE xV7 xV8)))) (bR 6 (bR 5 (hF (aE (dE 7) xV15)) (hF (sE (kE 1) xV15))) (bR 7 (hF xV11) (bR 8 (hF (sE (sE (kE 1) xV7) xV11)) (hF (aE (cE (-2) 4) xV5)))))) (bR 13 (bR 11 (bR 10 (hF (sE (aE (kE 1) (cE 2 4)) xV5)) (hF xV14)) (bR 12 (hF xV3) (hF (aE (aE (sE (dE 3) (cE 2 4)) (cE 3 5)) xV7)))) (bR 15 (bR 14 (hF xV6) (hF xV16)) (bR 16 (hF (sE (aE (cE 2 5) (cE 4 14)) xV16)) (bR 17 (hF (sE (aE xV0 (cE 2 7)) xV16)) (hF xV9)))))) (bR 27 (bR 22 (bR 20 (bR 19 (hF (aE (aE xV0 (cE 3 7)) xV12)) (hF (aE (sE (aE (kE 1) (cE 4 10)) xV15) xV17))) (bR 21 (hF (aE (aE (kE 1) (cE 4 12)) xV17)) (hF (sE (aE (dE 1) (cE 2 2)) xV5)))) (bR 24 (bR 23 (hF (aE (aE (aE (cE 2 3) (cE 2 7)) (cE 4 10)) xV16)) (hF (aE xV0 (cE 2 7)))) (bR 25 (hF (aE (aE (kE 1) (cE 2 4)) xV7)) (bR 26 (hF (sE (aE (sE (aE (aE (aE (sE (cE 15 0) (cE 20 2)) (cE 3 3)) (cE 6 4)) (cE 2 5)) xV6) (cE 50 7)) (cE 2 8))) (hF (aE (sE (aE (dE 0) (cE 2 3)) (cE 4 11)) (cE 2 18))))))) (bR 32 (bR 29 (bR 28 (hF (sE (aE (sE xV0 (cE 2 3)) (cE 4 11)) (cE 2 18))) (hF (aE (aE (sE (aE (sE (aE (aE (sE xV0 (cE 2 2)) xV3) (cE 2 4)) xV6) (cE 6 7)) (cE 2 8)) (cE 4 9)) (cE 2 13)))) (bR 30 (hF (aE (aE (sE (aE (sE (aE (aE (sE (sE (cE 7 0) (cE 4 1)) (cE 2 2)) (cE 2 3)) (cE 4 4)) (cE 3 5)) (cE 25 7)) (cE 3 8)) (cE 4 9)) (cE 2 13))) (bR 31 (hF (sE (aE (aE (kE 1) xV9) xV13) xV14)) (lR (oF (gF (dE 2)) (gF (aE (sE xV1 (cE 2 2)) xV5))))))) (bR 34 (bR 33 (lR (oF (gF (sE (aE xV3 (cE 3 7)) xV17)) (oF (gF (sE (aE (sE (cE 4 7) xV15) (cE 4 16)) xV17)) (gF (sE (aE (aE (sE (aE (cE 2 3) (cE 2 4)) (cE 3 5)) (cE 2 7)) (cE 2 16)) xV17))))) (lR (oF (gF (sE (aE (aE xV3 (cE 3 7)) (cE 2 16)) xV17)) (gF (sE (aE (sE (cE 4 7) xV15) (cE 4 16)) xV17))))) (bR 35 (lR (oF (gF (aE (dE 1) (cE 2 7))) (gF (aE (sE (aE (sE (dE 1) xV5) (cE 2 7)) (cE 2 14)) (cE 2 16))))) (bR 36 (lR (oF (gF (sE (aE (cE 2 5) (cE 4 14)) (cE 3 16))) (pF (gF (aE (sE (aE (aE (sE xV3 xV5) xV7) (cE 2 10)) (cE 2 14)) xV16)) (gF (sE (aE (sE (sE (aE (dE 3) xV5) xV7) (cE 2 10)) (cE 2 14)) xV16))))) (lR (oF (gF (dE 15)) (oF (pF (gF (dE 14)) (gF (sE (cE 2 4) xV5))) (pF (gF (aE (kE (-1)) xV14)) (gF (aE (sE (kE (-1)) (cE 2 4)) xV5)))))))))))) (bR 55 (bR 46 (bR 41 (bR 39 (bR 38 (lR (oF (gF (dE 8)) (oF (gF (aE (kE (-1)) xV3)) (gF (sE (aE (aE (kE (-1)) xV0) (cE 2 7)) xV16))))) (lR (oF (gF (dE 8)) (oF (gF (dE 16)) (gF (sE (aE (aE (kE (-1)) xV0) (cE 2 7)) xV16)))))) (bR 40 (lR (oF (gF (dE 8)) (oF (gF (dE 3)) (oF (gF (aE (kE (-2)) xV3)) (oF (gF (aE (kE 1) xV0)) (gF xV10)))))) (lR (oF (gF (sE (aE (sE xV3 xV7) xV15) xV16)) (gF (aE (sE (aE (sE (kE (-2)) xV3) xV7) xV15) xV16)))))) (bR 43 (bR 42 (lR (oF (gF (dE 2)) (oF (gF (sE (sE (dE 2) xV9) xV10)) (gF (sE (sE (dE 2) xV12) xV14))))) (lR (oF (gF (dE 2)) (oF (gF (aE (sE (cE (-4) 2) (cE 4 9)) xV17)) (gF (sE (sE (aE (cE (-4) 2) (cE 2 4)) xV5) (cE 4 12))))))) (bR 44 (lR (oF (gF (aE (aE (sE (aE (cE 2 3) (cE 2 4)) (cE 2 5)) (cE 2 10)) (cE 2 14))) (gF (sE (sE (aE (aE (aE (sE (aE (aE (kE 2) (cE 2 3)) (cE 4 4)) (cE 2 5)) (cE 2 7)) (cE 4 10)) (cE 8 14)) (cE 2 15)) xV16)))) (bR 45 (lR (oF (gF (aE (aE (aE xV1 xV5) (cE 2 12)) (cE 2 14))) (gF (aE (aE (sE (cE (-2) 9) (cE 2 10)) (cE 2 12)) (cE 2 14))))) (lR (oF (gF (aE (sE (sE xV0 (cE 2 3)) (cE 4 10)) (cE 4 11))) (gF (sE (aE (sE (aE xV0 xV1) xV5) (cE 4 11)) (cE 2 14))))))))) (bR 50 (bR 48 (bR 47 (lR (oF (gF (dE 14)) (gF (dE 9)))) (lR (oF (gF (sE (kE (-2)) xV13)) (gF xV13)))) (bR 49 (lR (oF (gF (dE 2)) (gF (aE (kE (-1)) xV2)))) (lR (oF (gF (sE (aE (kE (-1)) xV9) xV14)) (oF (gF (aE (sE (kE (-1)) xV9) xV14)) (gF (sE (aE xV9 xV13) xV14))))))) (bR 52 (bR 51 (lR (oF (gF (sE (kE (-1)) xV4)) (gF xV4))) (lR (oF (gF (dE 5)) (gF (aE (kE (-1)) xV5))))) (bR 53 (lR (oF (gF (aE (dE 2) xV4)) (gF (sE (aE (kE (-1)) xV2) xV4)))) (bR 54 (lR (oF (gF (aE (dE 10) xV12)) (gF (sE (aE (kE (-4)) xV10) xV12)))) (lR (oF (gF (aE (dE 3) xV6)) (gF (sE (aE (kE (-2)) xV3) xV6))))))))) (bR 64 (bR 59 (bR 57 (bR 56 (lR (oF (gF (sE (kE (-2)) xV0)) (gF xV0))) (lR (oF (gF (dE 14)) (gF (aE (kE (-1)) xV14))))) (bR 58 (lR (oF (gF (dE 0)) (gF (aE (kE (-2)) xV0)))) (lR (oF (gF (dE 4)) (gF (aE (kE (-1)) xV4)))))) (bR 61 (bR 60 (lR (oF (gF (dE 7)) (gF (aE (kE (-1)) xV7)))) (lR (oF (gF (dE 16)) (gF (aE (kE (-1)) xV16))))) (bR 62 (lR (oF (gF (dE 8)) (gF (aE (kE (-1)) xV8)))) (bR 63 (lR (oF (gF (sE (aE (kE (-2)) xV0) (cE 2 7))) (gF (aE (dE 0) (cE 2 7))))) (lR (oF (gF (sE (dE 0) (cE 2 7))) (gF (aE (aE (kE (-2)) xV0) (cE 2 7))))))))) (bR 69 (bR 66 (bR 65 (lR (oF (gF (sE (sE (kE (-2)) xV0) (cE 2 12))) (gF (aE xV0 (cE 2 12))))) (lR (oF (gF (dE 13)) (gF (aE (kE (-2)) xV13))))) (bR 67 (lR (oF (gF (cE (-2) 4)) (gF (aE (kE (-2)) (cE 2 4))))) (bR 68 (lR (oF (gF (aE (aE (dE 3) (cE 2 5)) xV6)) (gF (sE (sE (aE (kE (-2)) xV3) (cE 2 5)) xV6)))) (lR (oF (gF (sE (aE (cE (-2) 2) xV3) xV6)) (gF (aE (sE (aE (kE (-2)) (cE 2 2)) xV3) xV6))))))) (bR 71 (bR 70 (lR (oF (gF (dE 18)) (gF (aE (kE (-1)) xV18)))) (lR (oF (gF (sE (kE (-1)) xV10)) (gF xV10)))) (bR 72 (lR (oF (gF (sE (aE (sE (aE (kE 2) xV3) xV7) xV15) xV16)) (gF (aE (sE (aE (sE (kE (-4)) xV3) xV7) xV15) xV16)))) (bR 73 (lR (oF (gF (sE (aE (kE (-2)) (cE 2 3)) xV13)) (gF (aE (cE (-2) 3) xV13)))) (lR (oF (gF (sE (sE (aE (kE (-4)) xV10) xV12) (cE 4 14))) (gF (aE (aE (dE 10) xV12) (cE 4 14)))))))))))) (jP 48 (jP 50 (kP 18 12 0xac1928060060e9c830080a9e8207a070601a020605816260181000) (kP 18 12 0x381928060060e8202a7a081e81c180680818160589806720081000)) (jP 41 (kP 12 2 0x860852) (jP 41 (jP 42 (kP 12 2 0x860854) (jP 42 (jP 33 (jP 50 (kP 20 15 0xd0064520607a0520183a1e82c0202a7a0221e8200601a38018a68125800a580080980601000) (jP 49 (kP 19 17 0x4064e80c43e15180291b8420c0786c0b880150c0266e040300685c0c7a0143902430020e00302000) (jP 49 (jP 34 (jP 31 (kP 12 2 0x86083e) (jP 60 (jP 36 (jP 52 (kP 17 15 0x201e130d01862083010150308840420c1e520b850553022180d1c018b0040800) (kP 13 6 0x20d104842220f9025008)) (jP 36 (kP 12 3 0x862848822) (jP 59 (jP 52 (kP 17 15 0x201e190d01060202a06124309040420c1e520b880551822180d1c01910040800) (kP 13 5 0x1076834211107c812)) (jP 61 (kP 18 17 0xe07a401d820640c18a00522e11080420e0f8303c2009a6022a4081901c180688812200201000) (jP 39 (kP 12 2 0x87a84e) (jP 39 (kP 14 8 0x21e2060814904e20b20224029008) (jP 39 (jP 45 (kP 21 18 0x1b60f14787619032148168370a84684e03024818120db0840603c08015148098e80440c01aa40071480203800c02000) (kP 19 18 0x903c7d076720c87a1692029120497a0908211048210183a1204c90088300d04018f401c240204c0301000)) (jP 39 (kP 19 17 0x10078a80ec081901831200525209c2e11040210383e060782009930110601a1102420020700301000) (kP 12 4 0x86085284e822))))))))) (kP 18 17 0x190780819030620815180522e11080420e0f8303c1809a6022a4080601a220486008380181000))) (kP 21 16 0x4b8323c81886a0a8780441a8210080f02b07010832e40115680810003404018400052000210c00c0f000)) (jP 57 (jP 59 (jP 52 (kP 17 15 0x321a030c41060202a10109905c402a8c1120080603418140c081c01910040800) (kP 15 9 0x407620e481a042a08424044408040c1812)) (jP 54 (kP 18 16 0x181d8d86c44193205218108303a060c8682c100a86026c808a6820500706008400182000) (jP 51 (kP 13 7 0x21b30cd06440d2061014808) (jP 36 (kP 12 3 0x876848808) (jP 36 (jP 45 (kP 19 18 0x1e43b140660c0c42416b70291584949084400a92413740229204030068140c060144801c92020e00302000) (kP 21 18 0x1310ec1f0660603106c16a240a44a849224210ec0a88904d1e022448100600684903042014360071120207000c04000)) (jP 45 (jP 38 (kP 19 18 0x1e83b280640c0c424168dc2a1c04c0c09092108801509026e804524080600d028180302490038480402000) (jP 38 (kP 21 18 0x28f0ec4686c19032018188a40b41b8546d8260181240c0906d84208015148098e80445281aa40071480203800c02000) (kP 19 18 0x1083b280640c0c424168dc2a4904c0c09092108801509026e804430068140c018124801c24020e00302000))) (kP 21 16 0x2a03b0f8190180c41b05a2242a108120890843b02a8f011224080300342481815c091b00387000c04000))))))) (kP 19 15 0x6c1c8203206062370a86e1088015740226e040300685c0c060143902470019500102000))))) (jP 47 (kP 19 17 0x7405e320a878148d8216603c10074140e02c1602026ce0402a078e80d3c0142202474020b00304000) (jP 68 (jP 50 (kP 19 15 0x9222100322d0600c0bc52150a4211002abc04548081840d148186f02452020e00302000) (kP 19 15 0x482215032080600c0bc52150a4211002abc04548080f00d020182901070018940102000)) (jP 50 (kP 20 15 0x6088b8064460607a0520183a1e82c0202a7a0221e82032018948125200a520080980601000) (kP 21 16 0x94441c41902a0bc3c8545a0290f21085a0583802ae801147c0802f0340f8180cc090f2020c400c07000))))) (jP 61 (kP 17 16 0x4c3d10180d0a920520c1d120b04055a024901112080c034401820090202810101000) (jP 51 (jP 54 (kP 21 16 0x61036408180110a9800520f01c0b00c8c0058a002a11012600088c004013812810054080210800c14000) (jP 34 (kP 20 13 0x2186c030660e0602785420044060389e0243f81a078184d80a4d8082c00604000) (jP 36 (kP 12 4 0x87a848808806) (jP 36 (kP 13 7 0x21b20cc84940d2061014808) (kP 20 17 0x1d86c1e8547005272048300441203c1c02c7a024820227c0204181a25818400124180a418085400606000))))) (kP 20 17 0x38066380546a0521203c1a82c3002ae00247c022160200481e2401a05018060122400a240085400606000))))) (jP 65 (jP 42 (kP 12 2 0x860854) (jP 42 (jP 33 (jP 50 (kP 20 16 0xd0064520607a0521e8420183a0202a1e8281e8201e81e0601a19818880125800a580080980601000) (jP 38 (kP 17 16 0x90320a180f0a9885258261e1083070802ac41278089e040781a080c6205020041000) (jP 38 (jP 36 (kP 18 17 0x120644618078549e148f04c641207842060e0802a9e091e0221e06810189e05190082c0181000) (jP 36 (jP 54 (kP 17 15 0x220860d86864143014150a084103a9811360807038081014050a020800c0800) (kP 20 17 0x2386c0c8549e0521904c360490c842060382002a9e024320224181a160189e0144180a418082c00604000)) (kP 18 17 0x160643618068549e148d04c0c12678481a1081838200aa782468088781a5402950082c0181000))) (kP 17 17 0xa864242a26149609848420c1e100a930493822100e0c0681030b01418050c020e00c0800)))) (jP 31 (kP 12 2 0x86083e) (jP 40 (jP 36 (jP 57 (kP 15 8 0x40e4818042a5848108480890106008) (jP 49 (kP 18 16 0xe0188d8541e140084836108203c020e0802aa2080601e1a06a2014240486808340181000) (jP 49 (kP 20 17 0xe0062d805236050428480d8420803c020382002a0d828a2024e80221a01a180183c0121a0083400604000) (jP 50 (kP 21 15 0xd0208b90e5ac0640d02a1a01409c0901a0420f41c0600a8610346e818a140904c010eb00403000) (jP 53 (jP 67 (kP 19 18 0x1843008724c0d4981903031120544c0a4481084c161002a9c04546080480d2c0142401070018500102000) (kP 12 6 0x88684881a818812808)) (jP 35 (kP 19 16 0x58104661c990311b854200a032118dc211002a90044e2080600d130121701070019940102000) (jP 43 (kP 19 18 0x380410206aec0c444158dc2a1204737084400a8101204022a004030078600d0201237010700187c0102000) (kP 19 18 0x260412206aa40c410158dc2a21050130906411cdc211002a44048a008980100c01a1602430020e00302000)))))))) (jP 36 (jP 49 (kP 18 17 0x3406232150705022124c842080f0083a180aa582016078601a80050080e020305808320181000) (jP 49 (kP 12 3 0x862848822) (kP 21 17 0x18062010301ba150800a04c049580241ba10880055d2022a40100c8078600340380e01c060ba020e000c08000))) (kP 20 18 0xd805236050e00480d8420803c020382002a0d828a2024080221a01a180183c0121a00e1a00c2880a3400604000))) (jP 53 (kP 20 16 0xce06a32060ce05253850048383382c1802a768201081e1681a8c0141801253808210060b00203000) (jP 64 (jP 35 (jP 36 (kP 18 17 0x1a08206200d05468149904812118d042400e1002a7409268207006880140c04a6008100102000) (jP 36 (kP 18 16 0x34150405020125604816118d042060e0802ad008a78201e068a8160402920082c0181000) (kP 20 16 0xd00521005078048160460c842060382002a0c8289e0241e01a2a016200122b80a480082c00604000))) (jP 34 (kP 19 18 0x983516854260a42611cbc221684209070020a930125a022a10405a068e80b180123a014ce021080303000) (jP 43 (jP 38 (jP 67 (kP 18 16 0x42181082041a8e856a0148e04c3c11c7844100f0082aa40902022140685018240081000) (kP 18 16 0x202181082041a8e856a0148e04c3c11c7844100f0082aa4090202238068e018240481000)) (jP 38 (kP 12 4 0x85084c816808) (kP 18 18 0x4208106a221597052a41309047401106042200f8403c180a0202218078601a040486008380181000))) (jP 38 (jP 46 (kP 20 18 0x1006ada05c178562d0543704c37047280442d0420783810024b4022b58202581a28816070105c0084500205000) (kP 20 17 0x190820d06a3205c178562e84c35847938447183e0583a118380d024da0203b81a22016090102f00807000)) (jP 38 (kP 12 4 0x85084c816808) (kP 19 17 0x40820d0ac0815268260d0475c08808108f01f050380703c44068580b010121a01470020900302000)))))) (kP 22 17 0x160825622011f06002c152b105202c108188381200a82c01e13a0682f8168040503d01202c0204d006f4000809000)))))) (jP 33 (jP 38 (jP 49 (kP 17 16 0x18311a18100a9385268261a1086078083240151a0a330488020280f1a068b0281000) (jP 49 (kP 19 17 0x2082a60c43418298291004c1d084100e87414190249e04474080600d068182302424028480402000) (kP 19 16 0x1810460188d03025854700a4d0130d0210203240054680a33012200202803c680682c0804000))) (jP 38 (jP 49 (jP 37 (kP 18 17 0x1206228180f05426133804a18109203c380cb002a180a240240a07b201a68050400a100206000) (jP 37 (jP 36 (kP 19 17 0x6062ac0c07e15230293904cc409072108301e1002a3905148090600d0c818a402988020e00302000) (jP 36 (jP 58 (jP 54 (kP 19 12 0x820e9e21b050306804a4d0925a0e8f4191e02ae4015c80228c030f000) (kP 14 7 0x207421b184920688182028808)) (kP 18 17 0x190740c18b70521c130484a0e108303c200a83828a4090601af405030102a028a808380181000)) (kP 20 17 0x606256060c40523904cd00481c8420603c1002a1c828520240c01a0c8181f8126200a620081c00602000))) (kP 19 17 0x6062370a948128dc210603c200546e0a0080f1c01c180342e060400a030121801430020e00302000))) (jP 49 (kP 19 17 0x57862470c15e148c0260c04203070200a8601427824af0441e0682c0c0d81256014ac020580301000) (jP 37 (kP 20 16 0x3c082780621e0605c8541e04ccc04a1e04226032a002a1e028fa0241e01e9e01a100161081014000) (jP 37 (jP 59 (kP 19 16 0xc105881d8603156060620a8e4130e4211002a3905148090600d0c8181802846040e00302000) (jP 36 (kP 12 3 0x876848808) (jP 36 (jP 54 (kP 18 17 0xc082881b1806250148304c8a128804906108a032800a8182838092c0148a02a2808900184000) (kP 19 17 0x60822b0d83018b70290e04c3f0921c108801507028a404886068640c7a0144301486020e00302000)) (kP 20 17 0x60820c06256060c40523904cd00481c8421002a1c828520240c01a0c8181f8126200a620081c00602000)))) (kP 19 17 0x6082180c46e15290251b842200546e0a0080f1c01c180342e060400a030121801430020e00302000))))) (kP 17 15 0x28153509890420c1d080a920504024440e1806880300812300518021300c1000))) (jP 40 (jP 31 (kP 12 2 0x86083e) (jP 58 (jP 36 (jP 51 (kP 20 12 0x4a8660a060a204816838278327802a9801a1501816812a2008560060f000) (jP 34 (kP 22 13 0x390742c81809a054734120b804408a0e0138329a0090c001a16c059cd00835801817000) (jP 49 (kP 19 16 0x20cc18188942a100503809048110101f0603c9404820080600f0c01a0102430020e00302000) (jP 49 (kP 19 16 0x80e9a018a7829190505009032110181c0382a9e049a0088780d0c0183c0243c020b00302000) (kP 19 16 0xc10404198603112854200a07012090220203e9404820080600f0c01a0102430020e00302000))))) (jP 36 (jP 63 (jP 72 (jP 54 (jP 37 (kP 17 12 0x3048021f8a0e8c86c8825141258078583280151406980282000) (jP 37 (kP 18 14 0x3c1d2786c2814a404a2e124783a260c8a02a28090a0149003a400c720185000) (kP 12 3 0x87e84a81c))) (kP 14 7 0x207421b18492068818203880c)) (kP 19 13 0x689007105001f9683a55060160921c0c84015060221a0355402aa80401000)) (kP 20 17 0x2787ea0074340520685058049820480d042018380802a0d0282d81e0781a0100e0100c068080b00601000)) (kP 18 17 0x3605236143804836108203c020e0802a360a02022a2080681a18060f0121a038680c340181000))) (jP 35 (kP 20 17 0x3807404054c00521a050080460c842060382002a0c8289e0241e01aa00141e00e1e00c0d80a2c00604000) (jP 43 (jP 34 (kP 17 18 0x130e84056c4291011c308830420c1e0a0a86050c8240c11200806034a01420080c020e00c0800) (jP 49 (jP 38 (kP 17 16 0x43a0618880ac085494291c130808e38440c1e020aa9048301e180d0205080040800) (jP 38 (kP 17 18 0x190e81862202b6e148609840471821060f0805430287c12140806034e8142c080c020e00c0800) (kP 18 18 0x41d030623815810545014a904c3811cf84418108783e0c0f06028180686018040506008380181000))) (jP 49 (kP 19 18 0x103a74062dc0a470140dc210603c200546e0a3d011520201803430060f0090c00e1801802028e00302000) (jP 38 (kP 17 16 0x841021d050c44056042a4a148e09840471c22020aa90480822180f0c06880040800) (jP 38 (kP 17 18 0x190e81862202b6e148609840471821100a86050f8240c11140806034d0142c080c020e00c0800) (kP 18 18 0x8208107414188e056041514052a4130e0473e11060421e0f8602804088601a180606008380181000)))))) (kP 20 18 0x3807408056d00521a050100470c842060382002a0c8289e0241e01a700140c0101b80e1b80c028082c00604000))))) (jP 44 (jP 70 (jP 69 (jP 38 (jP 43 (jP 35 (kP 19 17 0x3008c1e0ada0148d0281604c2508c3c108181c0482c200543c0a16012230201e03404049480402000) (jP 49 (kP 20 18 0xc0621f056b4052050503404c1f0470b8420c03c020322002a0b828860241401e1a01a01012108082a80204000) (jP 49 (jP 46 (kP 12 3 0x86285c822) (jP 58 (kP 20 18 0x1788226874268620885c200580e056f68522404c0e047090421703a09028928241601e2d01a1e8120900807800) (jP 34 (kP 18 16 0x6823028744a160d056ea14a805054131e844120f158241208a802024069a016a00201800) (jP 67 (kP 19 16 0x610c10188042c11056980a46413088238c84408078040ea5812080221003c24068800102000) (kP 18 15 0x8886041d2905202140e04c1c110303c040aa90240c088e81e3a0689012020201000))))) (kP 20 18 0xc082180621f056b4052050503404c470470b842020321402c2002a0b828860241a01a01012108082a80204000)))) (jP 35 (kP 20 18 0x7008c10856dc052180503804c19046170420c03c0b82c2002a17028800240c022240201801a050125000804000) (kP 24 19 0xf808c0d908a0e005698805207605040684c14404706b8420d683a06c8340a403211e02a06b8287da0243fe01a00a8101b200c2a180808f000))) (jP 38 (kP 12 4 0x85084c816808) (jP 35 (kP 18 16 0x1e151605210142784c16118d042060e0802a340a0781a2a05808120402920082c0181000) (jP 43 (kP 21 18 0x411831856a502900a141ec09830847294210480f060054528280901109807848034078122a8041500185e00406000) (kP 18 18 0x18230208a0c15a80527e130304728108183a040d0202a280a0281e180680812100310008260181000))))) (jP 34 (kP 19 17 0x5608c4211430160f02a1805258088180e0841b1582cf004856080f00d100160402508039600304000) (jP 38 (jP 56 (jP 35 (kP 21 18 0xe41181308a14038270160980a808052380260c8119b80881803c04c1b0720b0300453e8201800d0680584c01c08000) (jP 43 (kP 14 7 0x20702158850211c8102020802) (kP 19 16 0x54119881c0802b240521d0a02c13058238804403070900901c100781a30020ba020400101000))) (jP 46 (kP 12 2 0x87085c) (jP 66 (kP 19 17 0xd08a131089c20888384e05c210b08414844220603a210701a0d888101c81a0102c68038b80202000) (jP 73 (jP 35 (kP 20 17 0x130921308cd0070058589c0523804c19046258440c03ca40240c0221801a20016260121300a1300804000) (jP 43 (kP 19 20 0x641246022a082b4e052380996811c80220e8420c078300d87414460240c04430068300a2e0106001c3a023f40102000) (kP 20 17 0x1b8924c88c290822c05c06058218568d0522904c2a847260442603c078389c8241f81a248104300804000))) (kP 19 18 0x110490108a2610880208d02e4e0523809840111301e0083611058b00912c100301e1803408038a00102000))))) (jP 38 (kP 12 4 0x85084c816808) (jP 71 (kP 20 19 0x2008e0208c0708a1e054180529a84c200442404206038038360082c240281601e1e01a020120e00e040082c00604000) (jP 58 (kP 18 17 0x88e781d240529e1308044241081838240a0d01e1e06870165c048500e1403098082c0181000) (jP 62 (jP 35 (kP 19 17 0x1608c0d0f85a15090297004c2108c60110d821048380b0586c0a0b40d08816030246c021080303000) (jP 43 (kP 18 18 0x223880569814a884c2011c804426108203c020e0982808088601e1a06810122802108060e0101000) (kP 22 17 0x2608c1501d0468567e014a6784c1e811c980441f81081c8380240c87e02825e0684d8160e80410b0082fc01813000))) (kP 14 7 0x88e21f084c205a00e8030808)))))))) (jP 35 (jP 37 (kP 20 16 0x1e05458052100502c04a160460c842060382002a0c8289e0241e01a2a016020121c8080080204000) (jP 37 (kP 20 16 0x1e05458052100502a04a160460c842060382002a0c8289e0241e01a020122b80a480082c00604000) (kP 18 16 0x1e151605210142784a16118d042060e0802a340a0781a2a05808120402920082c0181000))) (jP 53 (kP 12 5 0x88c86a860852814) (jP 43 (kP 23 17 0x1b488c1570d439815afc02921604710b0840ea0e00c81913802a10b0512360909ec0d0fc81600e024216020bd803027000) (jP 34 (kP 20 16 0x1306a028581e05418052098500984722844060389e0241e01a2d016020124180a4b0082c00604000) (jP 37 (kP 19 16 0x13118121a83c2b480522c0945811c802203038990480a080780d14016020243c0205c0102000) (jP 37 (kP 17 17 0x1008c0c2b1215240a4e84a5823a011060841838181460091f040781a040918021600c1000) (kP 18 17 0x1008c0615848544814a784a2c11c8044241081838240a0781a3a058081230020b006180081000)))))))) (kP 18 16 0x2c20870606016300525814070380e0c0c02c200a9a02288080d01a04060180a5e0201000)))))) (jP 42 (kP 12 2 0x860854) (jP 42 (jP 58 (jP 36 (kP 16 13 0x208250748848083a2832602a4022881a08184012880878061000) (jP 36 (jP 32 (kP 19 17 0x6082200a8b814898248404820080400a970124c0224804032079840e0c01a1801430020e00302000) (jP 32 (kP 21 16 0x30416181d0370a8d6049dc02406e100a405c1002a3d0111b80781803410016004050700203800c02000) (kP 19 17 0x6082100a93814858248404810080400aa70122c0220804052078440e0c01a1801430020e00302000))) (jP 32 (kP 20 16 0x608256060c4052c40481c8401002a1c828520240c0220c01a0c8181f8126200a620081c00602000) (jP 32 (jP 38 (kP 19 17 0x18082700e8a014af026028400c074700ca4015028283c048c0088500f6401a5c0240e02830040c000) (jP 38 (kP 14 8 0x818205281320482100828602a008) (kP 18 16 0x581d280527a130204828100183a080a8a02826078601a14059181204028b008260181000))) (kP 18 17 0x3082dc1486049dc12070403a0c0802a1c0a1b02418088e020180686018520294808380181000))))) (jP 32 (kP 17 17 0x1882643a1015170a4404020152e09260449020480e0c0697028181018050c020e00c0800) (jP 32 (jP 35 (kP 20 17 0x120822607436854700521c046368403002a70024fe022860202401a30016260121d80a540085400606000) (jP 38 (jP 43 (kP 18 18 0x820810742015b70523813080470e100103c200a83828a4090502218078601a0404838082e0081000) (kP 17 18 0x41041074102b60149409840470c20020e03064802a0c14480908044801a180b1602090041000)) (jP 38 (kP 19 15 0x18209903a1b854380986e10080157a022a404030068800b060100101470020e00302000) (jP 43 (kP 19 18 0x20410f856dc0a5481307c239b84004078400a8dc140a0221903c30068040b038123701070018780102000) (kP 18 18 0x82083856c814a584c1c11cc840020e8602a320a0402208078601a1c05818124e020c8061a0081000))))) (kP 17 17 0x1882743a0e151b0a4384020153609220447020180d0c061b028301018050c020e00c0800)))) (jP 55 (jP 37 (kP 17 14 0xc104306e142a48128a065002a50123008a203410160c0918028c0102000) (jP 37 (kP 20 14 0x60822c06e100601f8541c84a1002a7e0240c0220c01a0c8189080a908081c00602000) (kP 13 5 0x86e4252072015008))) (jP 32 (kP 20 14 0x120826206ea00607a854558403002a5582894024240222401a258181c0105400606000) (jP 32 (jP 35 (kP 22 17 0x4e0821e41b8c0854a00148a00461e0100010323400a878028e880909c022274068cd0160ce048780085a80181a000) (jP 44 (jP 34 (kP 22 13 0x5a0822ec1b80806027e150f004406c0ca7e0242d0088cf01a27c0582c8125b80181e000) (jP 38 (jP 43 (kP 19 15 0x10208042c0e056980a46413070238c844020752c09040110b01e180340c048680102000) (kP 18 17 0xa0821e158a052bc130f047a01102838240c8a0245008b9820a6068a8160c048f008280085000)) (jP 38 (kP 22 17 0x120823d81ba3c0603261538604c0c0110c98403260a02402209006825818156058600141ac040c980815001806000) (jP 43 (kP 18 17 0x208218160d8569814a884c3611ce0441a10008381a0a040221a0686018060486808340181000) (kP 18 18 0x820850581215a6052a21309047341107040020e010301c0a040221a0681018220590008340181000))))) (kP 22 16 0x1982087206e3ac16070854eb0148eb0470600c8eb02c4400ab98024a88088e401a08c060ad8126b001822000))) (kP 21 15 0x138208ca0dc7f8543ac200b80c9a00547582814012270089d6040ca01a5280c07404a2000c1a000)))))))))) ⟨⟨⟨⟨⟨⟨hc,a1⟩,⟨d9,n⟩⟩,⟨⟨f,J⟩,⟨b8,⟨a4,a8⟩⟩⟩⟩,⟨⟨⟨y,V⟩,⟨Q,G⟩⟩,⟨⟨c,b9⟩,⟨U,⟨E,u⟩⟩⟩⟩⟩,⟨⟨⟨⟨z,c0⟩,⟨F,p⟩⟩,⟨⟨b0,d4⟩,⟨e0,⟨a3,e1⟩⟩⟩⟩,⟨⟨⟨d3,L⟩,⟨a5,⟨N,a7⟩⟩⟩,⟨⟨a0,q⟩,⟨D,⟨x,w⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨S,h⟩,⟨c3,P⟩⟩,⟨⟨j,r⟩,⟨B,⟨b2,b4⟩⟩⟩⟩,⟨⟨⟨b5,c8⟩,⟨K,A⟩⟩,⟨⟨O,b3⟩,⟨b6,⟨a9,a2⟩⟩⟩⟩⟩,⟨⟨⟨⟨c1,c7⟩,⟨c2,M⟩⟩,⟨⟨a6,c5⟩,⟨c6,⟨d5,c9⟩⟩⟩⟩,⟨⟨⟨d6,I⟩,⟨d7,⟨b7,d0⟩⟩⟩,⟨⟨c4,b1⟩,⟨d1,⟨d8,d2⟩⟩⟩⟩⟩⟩⟩ (by decide +kernel)
+end
+end ProximityPrize.SubmissionBinaryLower.ubQ.ucs

@@ -1,11 +1,11 @@
-import ProximityPrize.SubmissionBinaryLower.EarlyMove69
+import ProximityPrize.SubmissionBinaryLower.BinPack07
 import ProximityPrize.SubmissionBinaryLower.FourthRoofShift48
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section UnitFourthRoofNative48
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-open Polynomial B6401Params B6407Table4Common B6407Table4Common.KerD45Data
-open B6407ExteriorNative B6407TerminalResultant
+namespace ProximityPrize.SubmissionBinaryLower.ubQ
+open Polynomial ubl ubY ubY.ubN
+open ucP ucB
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6600
@@ -16,22 +16,22 @@ attribute [local irreducible] Ndom
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
  fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
 private theorem Mn:planeMap Ndom≠0:=nz _ (fun z=> by
- have h:=locator_degree
+ have h:=udu
  rw[z,natDegree_zero] at h
  omega)
-open Fourth47 Fourth47.Family47 Fourth47.Family47.LinearJet.Pencil.Reduced.Roof47
+open ub2 ub2.ubr ub2.ubr.LinearJet.Pencil.Reduced.uez
 namespace NativeAlphaData
-variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
-theorem first_plane_degree_cap48 (A:NativeAlphaData s p q R T) {ix:ℕ} (H:JetRoof48 D ix)
+variable {D:ubN} {s:ubh D} {p q:K[X]} {R T:E}
+theorem uCDo (A:NativeAlphaData s p q R T) {ix:ℕ} (H:uj3 D ix)
   (bn:D.gj 1≠0) (qn:q≠0) (Pn:A.P≠0) (Rn:R≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
-  (On:rationalOdd (nativeBetaCoefficient D)≠0):
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963)
+  (On:rationalOdd (udN D)≠0):
   let dp:=spatialDegree A.P
   let dy:ℤ:=A.layer.den.natDegree
   let t:ℤ:=(D.W_F:ℤ)-5242874
   let h:ℤ:=((D.gj 1).natDegree:ℤ)-2097152
-  let φ:=spatialDegree (rationalOdd (nativeBetaCoefficient D))
+  let φ:=spatialDegree (rationalOdd (udN D))
   let ε:=max 0 (spatialDegree (planeValue s)-wY)
   2*(dp+spatialDegree R)+ix≤2*dy+t-4 ∨
    4*(dp+spatialDegree R)+3*ix≤4*dy+2*(h+t-φ)-ε-7:=by
@@ -44,7 +44,7 @@ theorem first_plane_degree_cap48 (A:NativeAlphaData s p q R T) {ix:ℕ} (H:JetRo
  let left:=rationalOdd (b*v)
  let right:=rationalOdd (b*v0)
  let term:=γ*planeMap Ndom*R/G*P
- have eq:left=right+term:=(A.plane_equations qn).1
+ have eq:left=right+term:=(A.uAHD qn).1
  have sum:term=left+right:=by
   rw[eq,add_comm right term,add_assoc,CharTwo.add_self_eq_zero,add_zero]
  have w:(wY:ℤ)=1048575:=by decide
@@ -57,20 +57,20 @@ theorem first_plane_degree_cap48 (A:NativeAlphaData s p q R T) {ix:ℕ} (H:JetRo
  have gd:=A.G_degree bn qn q2 width
  have td:spatialDegree term=(1572864:ℤ)-(A.layer.den.natDegree:ℤ)+spatialDegree R+spatialDegree P:=by
   unfold term
-  rw[spatialDegree_mul (div_ne_zero (mul_ne_zero (mul_ne_zero γn Mn) Rn) Gn) Pn,
-   spatialDegree_div (mul_ne_zero (mul_ne_zero γn Mn) Rn) Gn,
-   spatialDegree_mul (mul_ne_zero γn Mn) Rn,spatialDegree_mul γn Mn]
+  rw[uc8 (div_ne_zero (mul_ne_zero (mul_ne_zero γn Mn) Rn) Gn) Pn,
+   ufz (mul_ne_zero (mul_ne_zero γn Mn) Rn) Gn,
+   uc8 (mul_ne_zero γn Mn) Rn,uc8 γn Mn]
   dsimp only[γ,G]
-  rw[spatialDegree_algebraMap,spatialDegree_algebraMap,spatialDegree_algebraMap,natDegree_C,locator_degree,gd]
+  rw[spatialDegree_algebraMap,spatialDegree_algebraMap,spatialDegree_algebraMap,natDegree_C,udu,gd]
   push_cast
   ring
  have leftB (ln:left≠0):
    2*spatialDegree left+ix≤(D.W_F:ℤ)-2*wY:=by
-  have ld:left^2=planeMap ((D.Pj 1).comp (X^2)):=native_plane_coefficient_derivative s 1
+  have ld:left^2=planeMap ((D.Pj 1).comp (X^2)):=us8 s 1
   have h:=congrArg spatialDegree ld
-  rw[spatialDegree_pow ln,spatialDegree_algebraMap,natDegree_comp_X_sq] at h
+  rw[udA ln,spatialDegree_algebraMap,ujX] at h
   have f:=H.2.2.1
-  rw[Mi,natDegree_comp_X_sq] at f
+  rw[Mi,ujX] at f
   change 2*(D.Pj 1).natDegree+2*wY+ix≤ D.W_F at f
   have wf:5*wY≤ D.W_F+1:=D.hWF_lo
   omega
@@ -79,11 +79,11 @@ theorem first_plane_degree_cap48 (A:NativeAlphaData s p q R T) {ix:ℕ} (H:JetRo
   have pN:p≠0:=fun z=> rn (by
    unfold right v0
    rw[z,map_zero,zero_div,mul_zero]
-   exact alpha_odd_zero_of_flat general_derivative_zero)
-  have d:=rationalOdd_spatial_cap (b*v0) rn
+   exact uwc umm)
+  have d:=u5M (b*v0) rn
   unfold v0 at d
-  rw[spatialDegree_mul (nz _ bn) (div_ne_zero (nz _ pN) (nz _ qn)),
-   spatialDegree_div (nz _ pN) (nz _ qn),spatialDegree_algebraMap,spatialDegree_algebraMap,spatialDegree_algebraMap] at d
+  rw[uc8 (nz _ bn) (div_ne_zero (nz _ pN) (nz _ qn)),
+   ufz (nz _ pN) (nz _ qn),spatialDegree_algebraMap,spatialDegree_algebraMap,spatialDegree_algebraMap] at d
   change 2*spatialDegree right+1≤((D.gj 1).natDegree:ℤ)+(p.natDegree-q.natDegree:ℤ) at d
   omega
  have plane:(left≠0∧spatialDegree term≤ spatialDegree left) ∨
@@ -97,7 +97,7 @@ theorem first_plane_degree_cap48 (A:NativeAlphaData s p q R T) {ix:ℕ} (H:JetRo
   ·left
    refine ⟨lz,?_⟩
    rw[sum,rz,add_zero]
-  have h:=spatialDegree_add_le (sum ▸ termN)
+  have h:=ukm (sum ▸ termN)
   rw[←sum] at h
   exact (le_max_iff.mp h).elim (fun h=> Or.inl ⟨lz,h⟩) (fun h=> Or.inr ⟨rz,h⟩)
  rcases plane with ⟨ln,h⟩|⟨rn,h⟩
@@ -109,21 +109,21 @@ theorem first_plane_degree_cap48 (A:NativeAlphaData s p q R T) {ix:ℕ} (H:JetRo
   have pN:p≠0:=fun z=> rn (by
    unfold right v0
    rw[z,map_zero,zero_div,mul_zero]
-   exact alpha_odd_zero_of_flat general_derivative_zero)
-  have pc:=native_wronskian_cap48 s H 2 0 p pN p2
+   exact uwc umm)
+  have pc:=uA9w s H 2 0 p pN p2
   change 2*(p.natDegree:ℤ)+2*(2:ℤ)*ix+2*(0:ℤ)*ix+max 0 (spatialDegree v-wY)≤2*(D.W_F:ℤ)+1-2*(2:ℤ)*wY-2*(0:ℤ)*wY-2*wY+ix at pc
-  have qd:=native_nonsquare_q_degree bn q qn q2 width On
+  have qd:=utm bn q qn q2 width On
   have rb:=rightB rn
   change 4*(spatialDegree P+spatialDegree R)+3*ix≤4*(A.layer.den.natDegree:ℤ)+
    2*((((D.gj 1).natDegree:ℤ)-2097152)+((D.W_F:ℤ)-5242874)-
-     spatialDegree (rationalOdd (nativeBetaCoefficient D)))-max 0 (spatialDegree v-wY)-7
+     spatialDegree (rationalOdd (udN D)))-max 0 (spatialDegree v-wY)-7
   omega
 end NativeAlphaData
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
+end ProximityPrize.SubmissionBinaryLower.ubQ
+namespace ProximityPrize.SubmissionBinaryLower.ucl
 section
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
-open B6430Wall1R BetaKernel.Table B6407ExteriorNative
+open Polynomial ubl ubY ucB ubQ
+open ube BetaKernel.Table ucP
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 attribute [local irreducible] Ndom
@@ -131,25 +131,25 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
-variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
+variable {D:ubN} {s:ubh D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-open Fourth47 Fourth47.Family47 Fourth47.Family47.LinearJet.Pencil.Reduced.Roof47
-theorem native_roof_rows48 {ix:ℕ} (H:JetRoof48 D ix) (data:A.TerminalData B r) (input:NativeInputs A r):
+open ub2 ub2.ubr ub2.ubr.LinearJet.Pencil.Reduced.uez
+theorem uCad {ix:ℕ} (H:uj3 D ix) (data:A.TerminalData B r) (input:NativeInputs A r):
   RoofRows48 (terminalCoordinates A B r) ix:=by
  obtain ⟨p0,bn,qn,p2,q2,r2,Tn,norm,width,cap,primitive⟩:=input
- have On:rationalOdd (nativeBetaCoefficient D)≠0:=by
+ have On:rationalOdd (udN D)≠0:=by
   rw[A.layer.odd_eq]
   exact mul_ne_zero A.layer.next_ne (pow_ne_zero _ (plane_ne A.layer.den_ne))
  let t:ℤ:=(D.W_F:ℤ)-5242874
  let a:ℤ:=(D.gj 2).natDegree
  let h:ℤ:=((D.gj 1).natDegree:ℤ)-2097152
- let Kd:=nativeDeterminantValue p q r
+ let Kd:=udG p q r
  let k:=spatialDegree Kd
- let E₀:=planeMap q*nativeShiftedQuotient s q r
+ let E₀:=planeMap q*ud5 s q r
  let e:=spatialDegree E₀
  let ε:=max 0 (spatialDegree (planeValue s)-wY)
- let φ:=spatialDegree (rationalOdd (nativeBetaCoefficient D))
+ let φ:=spatialDegree (rationalOdd (udN D))
  let ρ:=spatialDegree R
  let dy:ℤ:=A.layer.den.natDegree
  let dp:=spatialDegree A.P
@@ -158,16 +158,16 @@ theorem native_roof_rows48 {ix:ℕ} (H:JetRoof48 D ix) (data:A.TerminalData B r)
   have h:=D.hWF_lo
   change 5242875≤ D.W_F+1 at h
   omega
- have qdeg:=native_nonsquare_q_degree bn q qn q2 width On
+ have qdeg:=utm bn q qn q2 width On
  have kN:Kd≠0:=data.det_ne
  have phiPair:2*φ+max (2*(ix:ℤ)) ε+5*ix+3≤2*t:=by
-  have u:=native_wronskian_mx49 s H 2 1 q qn q2
+  have u:=uA9x s H 2 1 q qn q2
   change 2*(q.natDegree:ℤ)+2*(2:ℤ)*ix+2*(1:ℤ)*ix+max (2*(ix:ℤ)) ε≤2*(D.W_F:ℤ)+1-2*(2:ℤ)*wY-2*(1:ℤ)*wY-2*wY+ix at u
   change (q.natDegree:ℤ)=1048576+φ at qdeg
   unfold t
   omega
  have kPair:k+max (2*(ix:ℤ)) ε+3*ix+5≤2*t:=by
-  have h:=native_wronskian_quotient_cap48 s H kN p2 q2 r2
+  have h:=uCaz s H kN p2 q2 r2
   change k+max (2*(ix:ℤ)) ε+3*ix+5≤2*((D.W_F:ℤ)+1-5242875) at h
   unfold t
   omega
@@ -180,7 +180,7 @@ theorem native_roof_rows48 {ix:ℕ} (H:JetRoof48 D ix) (data:A.TerminalData B r)
   exact mul_ne_zero B.next_ne (pow_ne_zero 2 (plane_ne data.cross_ne)) eq.symm
  have Rn:R≠0:=data.R_ne
  have qcap:2*φ+1≤ a+h:=by
-  have d:=roof_q_cap48 q qn q2
+  have d:=uDH2 q qn q2
   change (q.natDegree:ℤ)=1048576+φ at qdeg
   unfold a h
   omega
@@ -198,7 +198,7 @@ theorem native_roof_rows48 {ix:ℕ} (H:JetRoof48 D ix) (data:A.TerminalData B r)
  ·change (h:ℚ)+2*ix+2≤(t:ℚ)
   exact_mod_cast bcap
  ·
-  have lim:=A.first_plane_degree_cap48 H bn qn Pn Rn p2 q2 width On
+  have lim:=A.uCDo H bn qn Pn Rn p2 q2 width On
   rcases lim with lim|lim
   ·left
    change 2*((dp:ℚ)+(ρ:ℚ))+ix≤2*(dy:ℚ)+(t:ℚ)-4
@@ -213,9 +213,9 @@ theorem native_roof_rows48 {ix:ℕ} (H:JetRoof48 D ix) (data:A.TerminalData B r)
    push_cast at b
    linarith only[b]
  ·
-  have rcap:=roof_r_cap48 H r r2
-  have nzShift:=native_shifted_quotient_nonzero s p0 q r q2 r2
-  have h:=native_shifted_degree_max48 s ix q r qn nzShift qdeg rcap
+  have rcap:=uDH3 H r r2
+  have nzShift:=ukT s p0 q r q2 r2
+  have h:=uCai s ix q r qn nzShift qdeg rcap
   rcases h with first|second
   ·left
    change (e:ℚ)+ix≤(φ:ℚ)+(t:ℚ)-4
@@ -231,5 +231,5 @@ theorem native_roof_rows48 {ix:ℕ} (H:JetRoof48 D ix) (data:A.TerminalData B r)
   have h:2*φ+7*ix+3≤2*t:=by omega
   exact_mod_cast h
 end
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
+end ProximityPrize.SubmissionBinaryLower.ucl
 end UnitFourthRoofNative48

@@ -1,44 +1,44 @@
 import ProximityPrize.SubmissionBinaryLower.JetComplete
-import ProximityPrize.SubmissionBinaryLower.NativePlaceBetaPoleForms6407
-set_option linter.all false
+import ProximityPrize.SubmissionBinaryLower.BinPack01
 set_option Elab.async false
+set_option linter.all false
 section
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 section
 set_option maxHeartbeats 1500000
-open Polynomial B6407NativePlace
+open Polynomial ubQ
 noncomputable section
 variable {F:Type*} [Field F]
 local notation "E" => FractionRing F[X]
 local notation "φ" => algebraMap F[X] E
 def finite (x:F):Place E where
- ord:=B6407NativePlace.ord x
+ ord:=ubQ.ord x
  mul:=fun hx hy => ord_mul x hx hy
  pow:=fun hx n => ord_pow x hx n
  div:=fun hx hy => ord_div x hx hy
- add:=fun hx hy hs => min_le_ord_add x hx hy hs
- lt:=fun hx hy h => ord_add_of_lt x hx hy h
+ add:=fun hx hy hs => ulG x hx hy hs
+ lt:=fun hx hy h => uiJ x hx hy h
 def infinity (F:Type*) [Field F]:Place (FractionRing F[X]) where
  ord:=fun x => -spatialDegree x
- mul:=fun hx hy => by rw[spatialDegree_mul hx hy]; ring
- pow:=fun hx n => by rw[spatialDegree_pow hx n]; ring
- div:=fun hx hy => by rw[spatialDegree_div hx hy]; ring
+ mul:=fun hx hy => by rw[uc8 hx hy]; ring
+ pow:=fun hx n => by rw[udA hx n]; ring
+ div:=fun hx hy => by rw[ufz hx hy]; ring
  add:=fun _ _ hs => by
-  have:=spatialDegree_add_le hs
+  have:=ukm hs
   omega
  lt:=by
   intro x y hx hy h
-  obtain ⟨hn,he⟩:=spatialDegree_add_of_lt hy hx (by omega)
+  obtain ⟨hn,he⟩:=usV hy hx (by omega)
   rw[add_comm]
   exact ⟨hn,congrArg Neg.neg he⟩
 variable [CharP F 2] [PerfectRing F 2]
 def nativeDerivative (F:Type*) [Field F] [CharP F 2] [PerfectRing F 2] :
   Rules (FractionRing F[X]) where
  dx:=rationalDerivative
- add:=rationalDerivative_add
- mul:=rationalDerivative_mul
- sq:=rationalDerivative_square
- div:=rationalDerivative_div
+ add:=ufR
+ mul:=ugO
+ sq:=uhJ
+ div:=uv7
 theorem Local.forget {k:Branch} {m b ν L V:ℤ}
   (h:Local k m b ν L V):Local k m b 0 L V:=by
  cases k<;>simp only[Local] at h ⊢
@@ -106,8 +106,8 @@ theorem certificatePole
  have hn:A≠0 :=
   (_root_.map_ne_zero_iff (algebraMap F[X] E) (IsFractionRing.injective F[X] E)).mpr ha
  have un:u≠0:=div_ne_zero hJ he
- obtain ⟨du,ns⟩:=N.ratio_nonzero J e he ha
- obtain ⟨s,hs⟩:=quotient_coordinates src ns f
+ obtain ⟨du,ns⟩:=N.u8P J e he ha
+ obtain ⟨s,hs⟩:=uBCc src ns f
  change f=u*g s u at hs
  subst f
  have hg:g s u≠0:=by intro h; apply fn; rw[h,mul_zero]
@@ -122,8 +122,8 @@ theorem certificatePole
   exact cap i
  have cost:P*(4*H)≤8*Z+Y :=
   (Int.le_ediv_iff_mul_le (by omega:0<4*H)).mp (le_refl P)
- obtain ⟨highE,highD⟩:=N.global_jet_cap ip src infty s J e he hg P hp cap'
- have localcap (x:F):=N.finite_jet_cap (fp x) src x (place x) s J e hJ he hn hg
+ obtain ⟨highE,highD⟩:=N.uAzY ip src infty s J e he hg P hp cap'
+ have localcap (x:F):=N.uye (fp x) src x (place x) s J e hJ he hn hg
  by_cases ee:detector s u=0
  ·by_cases dd:determinant s u=0
   ·have hperm (p:Place E):p.ord 1=0:=by
@@ -158,11 +158,11 @@ theorem certificatePole
      have xt:φ (X-C x)≠0 :=
       (_root_.map_ne_zero_iff (algebraMap F[X] E) (IsFractionRing.injective F[X] E)).mpr (X_sub_C_ne_zero _)
      have xv:(fp x).ord (φ (X-C x))=1:=by rw[place,rootMultiplicity_X_sub_C];simp
-     have nz':= ((fp x).odd_derivative d (N.translated_coordinate src x) xt xv hn (by omega)).1
+     have nz':= ((fp x).uAjA d (N.ulb src x) xt xv hn (by omega)).1
      have hh:A=d.d1 (φ (J*e)):=by rw[N.map1,hasseDeriv_one]
-     rw[hh,d.second_zero (N.x_coordinate src)] at nz'
+     rw[hh,d.uAWw (N.u9J src)] at nz'
      contradiction
-    obtain ⟨z,hz'⟩:=determinant_eighth_of_detector_zero s u ns ee
+    obtain ⟨z,hz'⟩:=uAEi s u ns ee
     have zn:z≠0:=by intro h; rw[hz',h,zero_pow (by decide:8≠0)] at dd; contradiction
     have ur:(fp x).ord u=(fp x).ord (φ J)-(fp x).ord (φ e):=(fp x).div hJ he
     unfold w
@@ -173,7 +173,7 @@ theorem certificatePole
    obtain ⟨_,low,_,pole,reg,_,unit⟩:=localcap x
    refine ⟨?_,fun h => (pole h).2.resolve_left wn⟩
    have ld : -3≤(fp x).ord w:=low.resolve_left wn
-   obtain ⟨z,hz'⟩:=determinant_eighth_of_detector_zero s u ns ee
+   obtain ⟨z,hz'⟩:=uAEi s u ns ee
    have zn:z≠0:=by intro h; rw[hz',h,zero_pow (by decide:8≠0)] at dd; contradiction
    have even:(fp x).ord w % 2=0:=by
     unfold w
@@ -183,7 +183,7 @@ theorem certificatePole
    refine ⟨by omega,fun hm hb => (reg hm hb).2.resolve_left wn,?_⟩
    intro hm
    obtain ⟨au,us,_⟩:=unit hm (cop x hm)
-   obtain ⟨u0,u1,_,u3⟩:=determinant_local (fp x) s u ns un hn us au hg ee dd ld
+   obtain ⟨u0,u1,_,u3⟩:=uAtQ (fp x) s u ns un hn us au hg ee dd ld
    exact ⟨u0,u1,u3⟩
  ·let w:=A^8*detector s u/(g s u)^2
   have wn:w≠0:=div_ne_zero (mul_ne_zero (pow_ne_zero 8 hn) ee) (pow_ne_zero 2 hg)
@@ -198,21 +198,21 @@ theorem certificatePole
    fun hm hb => (reg hm hb).1.resolve_left wn,fun hm hb hv => (reg2 hm hb hv).resolve_left wn,?_⟩
   intro hm
   obtain ⟨au,us,_⟩:=unit hm (cop x hm)
-  obtain ⟨_,u1,u2,u3⟩:=detector_local (fp x) s u un hn us au hg ee
-  exact ⟨u1,u2,u3,fun hb => (near_detector_local (fp x) s u un hn us au hg ee hb).1,
-   fun hb => (near_detector_local (fp x) s u un hn us au hg ee hb).2⟩
+  obtain ⟨_,u1,u2,u3⟩:=uAtN (fp x) s u un hn us au hg ee
+  exact ⟨u1,u2,u3,fun hb => (uAVi (fp x) s u un hn us au hg ee hb).1,
+   fun hb => (uAVi (fp x) s u un hn us au hg ee hb).2⟩
 end Native
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option maxHeartbeats 1500000
-open Polynomial B6407NativePlace
+open Polynomial ubQ
 noncomputable section
 variable {F:Type*} [Field F]
 local notation "E" => FractionRing F[X]
 local notation "φ" => algebraMap F[X] E
 variable [CharP F 2] [PerfectRing F 2]
-theorem native_certificate39 (J e:F[X]) (hJ:J≠0) (he:e≠0)
+theorem uA9g (J e:F[X]) (hJ:J≠0) (he:e≠0)
   (ha:(J*e).derivative≠0)
   (cop:∀ x:F,(J.rootMultiplicity x:ℤ)=1 → (e.rootMultiplicity x:ℤ)=0)
   (f:E) (fn:f≠0) (fd:rationalDerivative f≠0)
@@ -222,19 +222,19 @@ theorem native_certificate39 (J e:F[X]) (hJ:J≠0) (he:e≠0)
    (∀ x:F,k=.d → (ord x w+2*(ord x f-(J.rootMultiplicity x:ℤ)+(e.rootMultiplicity x:ℤ)))%8=0) ∧
    ∀ x:F,Local k (J.rootMultiplicity x:ℤ) (ord x f) (ord x (f+1))
     (ord x (rationalDerivative f/f)) (ord x w)∧(1≤(e.rootMultiplicity x:ℤ) → 0≤ord x w):=by
- obtain ⟨d,N⟩:=native_exists F
+ obtain ⟨d,N⟩:=us7 F
  have hd:(nativeDerivative F).dx (φ X)=1:=by
   change rationalDerivative (φ X)=1
-  rw[rationalDerivative_algebraMap,derivative_X,map_one]
+  rw[ufU,derivative_X,map_one]
  have heq:d.d1 f=rationalDerivative f :=
-  N.d1_eq rational_square_parity (nativeDerivative F) hd f
+  N.d1_eq ukv (nativeDerivative F) hd f
  have hx:∀ P:F[X],P≠0 → φ P≠0:=fun P hp =>
   (_root_.map_ne_zero_iff (algebraMap F[X] E) (IsFractionRing.injective F[X] E)).mpr hp
  have ip (a:F[X]):(infinity F).ord (φ a) = -(a.natDegree:ℤ) :=
   congrArg Neg.neg (spatialDegree_algebraMap a)
  have ep (x:F) (a:F[X]):(finite x).ord (φ a)=(a.rootMultiplicity x:ℤ) :=
   ord_algebraMap x a
- obtain ⟨k,w,wn,deg,div72,localBounds⟩:=N.certificatePole rational_square_parity
+ obtain ⟨k,w,wn,deg,div72,localBounds⟩:=N.certificatePole ukv
   (infinity F) ip finite ep J e (hx J hJ) (hx e he) ha
   (fun x => by rw[ep,ep]; exact cop x) f fn (by rwa [heq]) H Z Y hh hz hy cap
  refine ⟨k,w,wn,?_,?_,?_⟩
@@ -288,7 +288,7 @@ private theorem four_zero {u a b c d:F} (ns:∀ z:F,z^2≠u)
  ring
 private theorem fourth (x y:F):(x+y)^4=x^4+y^4:=by
  simpa using add_pow_char_pow x y 2 2
-theorem alt_reduced (ns:∀ z:F,z^2≠u) (zero:raw s u=0) :
+theorem uAZd (ns:∀ z:F,z^2≠u) (zero:raw s u=0) :
   alt s u=u^4*(s.e^8*c2 s u+s.d^8*c3 s u):=by
  let L:=s.c^2+u*s.i^2
  let R:=s.d^2+u*s.j^2
@@ -317,7 +317,7 @@ theorem improve {x:F} {a b:ℤ} (h:p.lb (x^8) a)
   (test:∀ n:ℤ,a≤n → n % 8=0 → b≤n):p.lb (x^8) b:=by
  by_cases z:x^8=0
  ·exact Or.inl z
- exact Or.inr (test _ (h.resolve_left z) (p.eighth_divisible x z))
+ exact Or.inr (test _ (h.resolve_left z) (p.uATG x z))
 omit [CharP F 2] in
 theorem one_zero:p.ord (1:F)=0:=by
  have a:=p.mul (one_ne_zero:(1:F)≠0) one_ne_zero
@@ -326,7 +326,7 @@ theorem one_zero:p.ord (1:F)=0:=by
 theorem standard (hu:u≠0) (us:p.ord u=1) (n:ℤ)
   (h:p.lb (g s u) n) :
   p.lb (raw s u) (n-2+min n 1)∧p.lb (alt s u) (2*n-2):=by
- obtain ⟨a,b,c,d,e,t,i,j⟩:=p.weight_lower s u hu (Or.inl us) n h
+ obtain ⟨a,b,c,d,e,t,i,j⟩:=p.uqY s u hu (Or.inl us) n h
  have u1:p.lb u 1:=Or.inr us.ge
  have u2:=p.power_lb hu 2
  have u3:=p.power_lb hu 3
@@ -345,7 +345,7 @@ theorem principal (hu:u≠0) (us:p.ord u=1) (n:ℤ)
   (h:p.lb (g s u) n) (n0 : -4≤n) (n1:n ≤ -2) :
   p.lb (raw s u) (-4) ∧
   (raw s u=0 → (∀ z:F,z^2≠u) → p.lb (alt s u) (if n= -4 then -8 else 0)):=by
- obtain ⟨a,b,c,d,e,_,i,j⟩:=p.weight_lower s u hu (Or.inl us) n h
+ obtain ⟨a,b,c,d,e,_,i,j⟩:=p.uqY s u hu (Or.inl us) n h
  have u1:p.lb u 1:=Or.inr us.ge
  have u2:=p.power_lb hu 2
  have u3:=p.power_lb hu 3
@@ -364,7 +364,7 @@ theorem principal (hu:u≠0) (us:p.ord u=1) (n:ℤ)
  have N:p.lb (g2 s u) (-4):=C.add ((u1.mul D).weaken (by omega))
  refine ⟨((u4.mul (D.power 2 (by decide))).weaken (by omega)).add ((N.mul L).weaken (by omega)),?_⟩
  intro z ns
- rw[alt_reduced s u ns z]
+ rw[uAZd s u ns z]
  split<;>rename_i eq
  ·have e0:=improve p (b:= -8) e (by omega)
   exact (u4.mul ((e0.mul C).add ((d0.mul D).weaken (by omega)))).weaken (by omega)
@@ -372,7 +372,7 @@ theorem principal (hu:u≠0) (us:p.ord u=1) (n:ℤ)
   exact (u4.mul ((e0.mul C).add ((d0.mul D).weaken (by omega)))).weaken (by omega)
 theorem sixth (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0) (h:p.ord (g s u)= -5) :
   p.lb (raw s u) (-9)∧alt s u≠0:=by
- obtain ⟨a,b,c,d,e,t,i,j⟩:=p.weight_lower s u hu (Or.inl us) (-5) (Or.inr h.ge)
+ obtain ⟨a,b,c,d,e,t,i,j⟩:=p.uqY s u hu (Or.inl us) (-5) (Or.inr h.ge)
  have u1:p.lb u 1:=Or.inr us.ge
  have u2:=p.power_lb hu 2
  have u3:=p.power_lb hu 3
@@ -438,7 +438,7 @@ theorem near (hu:u≠0) (us:p.ord u=1) (ν:ℤ)
   (4≤ν → p.lb (raw s u) 12 ∧
    (raw s u=0 → (∀ z:F,z^2≠u) → p.lb (alt s u) 16)):=by
  rw[← shift_g] at h
- obtain ⟨a,b,c,d,e,_,i,j⟩:=p.weight_lower (plusOne s) u hu (Or.inl us) (1+ν) h
+ obtain ⟨a,b,c,d,e,_,i,j⟩:=p.uqY (plusOne s) u hu (Or.inl us) (1+ν) h
  simp only[plusOne] at a b c d e i j
  have u1:p.lb u 1:=Or.inr us.ge
  have u2:=p.power_lb hu 2
@@ -485,7 +485,7 @@ theorem near (hu:u≠0) (us:p.ord u=1) (ν:ℤ)
    ((((p.power_lb hu 8).mul D).mul j0).weaken (by omega))
  ·intro z ns
   have e0:=improve p (b:=0) e (by omega)
-  rw[alt_reduced s u ns z]
+  rw[uAZd s u ns z]
   exact (u4.mul ((e0.mul C).add (d0.mul D))).weaken (by omega)
  ·intro hn
   have c8:=improve p (b:=8) c (by omega)
@@ -500,7 +500,7 @@ theorem near (hu:u≠0) (us:p.ord u=1) (ν:ℤ)
    exact ((u4.mul (D4.power 2 (by decide))).weaken (by omega)).add
     (((C4.add ((u1.mul D4).weaken (by omega))).mul L).weaken (by omega))
   intro z ns
-  rw[alt_reduced s u ns z]
+  rw[uAZd s u ns z]
   exact (u4.mul ((e8.mul C4).add (d8.mul D4))).weaken (by omega)
 theorem simple_all {A f:F} (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
   (hn:A≠0) (az:p.ord A=0) (fn:f≠0) (fp:f+1≠0)
@@ -579,7 +579,7 @@ theorem cleared (hu:u≠0) (hg:g s u≠0) :
  rw[low_eq,alt_eq]
  constructor<;>field_simp<;>ring
 variable (d:Hasse F) (J e:F)
-theorem first_chain (he:e*u=J) :
+theorem uATT (he:e*u=J) :
   let A:=e*d.d1 J+J*d.d1 e
   let B:=num2 d J e
   let C:=num3 d J e
@@ -588,7 +588,7 @@ theorem first_chain (he:e*u=J) :
   A^3*g2 s u=A*e^4*d.d2 f+e^3*B*d.d1 f ∧
   A^4*g3 s u=A*e^6*d.d3 f+e^4*C*d.d1 f:=by
  dsimp only
- obtain ⟨a,b,c,_⟩:=ratio_chain d J e u he
+ obtain ⟨a,b,c,_⟩:=uzI d J e u he
  obtain ⟨x,y,z,_⟩:=d.chain s u
  rw[←a,←b,←c,x,y,z]
  refine ⟨by ring,?_,?_⟩
@@ -610,7 +610,7 @@ theorem jet_lowers (h:e*u=J) (hg:g s u≠0)
   let A:=e*d.d1 J+J*d.d1 e
   p.lb (t1 s u A) j₁∧p.lb (t2 s u A) j₂∧p.lb (t3 s u A) j₃∧p.lb (t4 s u A) j₄:=by
  dsimp only[t1,t2,t3,t4] at cap ⊢
- obtain ⟨x,y,z⟩:=first_chain s u d J e h
+ obtain ⟨x,y,z⟩:=uATT s u d J e h
  rw[x,y,z]
  refine ⟨(((ht.power 2 (by decide)).mul h1).div hg).weaken (by omega),?_,?_,?_⟩
  ·have a1:=(ha.mul (ht.power 4 (by decide))).mul h2
@@ -621,7 +621,7 @@ theorem jet_lowers (h:e*u=J) (hg:g s u≠0)
   exact (((a1.weaken (m:=j₃+p.ord (g s u)) (by omega)).add (a2.weaken (by omega))).div hg).weaken (by omega)
  ·exact ((p.fourth_lb d s J e u h ha hb hc hr ht h1 h2 h3 h4 (k:=j₄+p.ord (g s u))
    (by omega)).div hg).weaken (by omega)
-theorem normalized_lowers (hu:u≠0) (hg:g s u≠0)
+theorem u2W (hu:u≠0) (hg:g s u≠0)
   {a l b j₁ j₂ j₃ j₄ v w:ℤ} (ha:p.lb A a) (hl:p.lb (A/u) l) (hf:p.lb (u/g s u) b)
   (h1:p.lb (t1 s u A) j₁) (h2:p.lb (t2 s u A) j₂) (h3:p.lb (t3 s u A) j₃)
   (h4:p.lb (t4 s u A) j₄)
@@ -639,7 +639,7 @@ theorem normalized_lowers (hu:u≠0) (hg:g s u≠0)
   ((h2.mul h4).weaken (by omega))).add
    ((((h2.mul (ha.power 3 (by decide))).mul (hl.power 4 (by decide))).mul f).weaken (by omega))),
   (((ha.mul P).mul Q).weaken (by omega)).add ((h2.power 2 (by decide)).weaken (by omega))⟩
-theorem global39 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t= -1)
+theorem uCL9 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t= -1)
   (hu:e*u=J) (un:u≠0) (hg:g s u≠0) (u0:p.ord u≤0) {P z:ℤ}
   (hz:2*z≤ P) (z0:0≤ z) (den:p.lb e (-z))
   (a:p.lb (e*d.d1 J+J*d.d1 e) (-P)) (b:p.lb (e*d.d2 J+J*d.d2 e) (-P))
@@ -653,7 +653,7 @@ theorem global39 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t= -1)
  obtain ⟨g1',g2',g3',g4'⟩:=p.jet_bounds d hc ht (Or.inr htv) _ _ g0
  obtain ⟨q1,q2,q3,q4⟩:=jet_lowers s u d J e p hu hg a B C D den g1' g2' g3' g4'
   (j₁:= -P) (j₂:= -3*P) (j₃:= -4*P) (j₄:= -7*P) (by omega)
- exact normalized_lowers s u _ p un hg a (a.div un) (b:=p.ord (u/g s u))
+ exact u2W s u _ p un hg a (a.div un) (b:=p.ord (u/g s u))
   (Or.inr (le_refl _)) q1 q2 q3 q4 (by omega)
 end
 section
@@ -711,7 +711,7 @@ theorem inv_normal (du:d.d1 u≠0) (inv:g s u*g y u=1) (hs:g s u≠0) (hy:g y u�
  ·field_simp; linear_combination m
  ·field_simp; linear_combination n
  ·field_simp; linear_combination o
-theorem inv_algebra (du:d.d1 u≠0) (inv:g s u*g y u=1) (hs:g s u≠0) (hy:g y u≠0)
+theorem uA0I (du:d.d1 u≠0) (inv:g s u*g y u=1) (hs:g s u≠0) (hy:g y u≠0)
   (un:u≠0) (A:F) :
   let P:=g1 y u/g y u
   let Q:=g2 y u/g y u
@@ -743,7 +743,7 @@ theorem inv_finite (du:d.d1 u≠0) (un:u≠0) (us:p.ord u=0)
   (v:p.lb (u/g s u) 1) (a:p.lb (g1 y u) 0) (b:p.lb (g2 y u) 0)
   (c:p.lb (g3 y u) 0) (r:p.lb (g4 y u) 0) :
   p.lb (psiV s u A) (-3)∧p.lb (auxV s u A) (-2):=by
- obtain ⟨i,j⟩:=inv_algebra s y u d du inv hg hy un A
+ obtain ⟨i,j⟩:=uA0I s y u d du inv hg hy un A
  rw[i,j]
  have P:=(a.div hy).weaken (m:= -1) (by omega)
  have Q:=(b.div hy).weaken (m:= -1) (by omega)
@@ -763,7 +763,7 @@ theorem inv_finite (du:d.d1 u≠0) (un:u≠0) (us:p.ord u=0)
    ((P.mul R).weaken (by decide))
  exact ⟨((z.power 10 (by decide)).mul (low.add (K.weaken (by omega)))).weaken (by decide),
   ((z.power 6 (by decide)).mul (lo2.add ((Q.power 2 (by decide)).weaken (by decide)))).weaken (by decide)⟩
-theorem finite39 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
+theorem uCDM {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
   (hu:e*u=J) (un:u≠0) (du:d.d1 u≠0) (hg:g s u≠0)
   {f:F} (hf:u/g s u=f) (ns:∀ z:F,z^2≠u)
   (hn:e*d.d1 J+J*d.d1 e≠0) {m z:ℤ}
@@ -791,12 +791,12 @@ theorem finite39 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
  have base:p.lb (psiV s u A) (min 0 (p.ord f)-6)∧p.lb (auxV s u A) (-4):=by
   obtain ⟨l1,l2,l3,l4⟩:=jet_lowers s u d J e p hu hg ac b c r den a1 a2 a3 a4
    (j₁:= -1) (j₂:= -2) (j₃:= -3) (j₄:= -4) (by omega)
-  exact normalized_lowers s u A p un hg ac (ac.div un) fv l1 l2 l3 l4 (by omega)
+  exact u2W s u A p un hg ac (ac.div un) fv l1 l2 l3 l4 (by omega)
  have strong (m1:1≤ p.ord A) :
    p.lb (psiV s u A) (min 0 (p.ord f)-2)∧p.lb (auxV s u A) (-2):=by
   obtain ⟨l1,l2,l3,l4⟩:=jet_lowers s u d J e p hu hg ac b c r den a1 a2 a3 a4
    (j₁:= -1) (j₂:= -1) (j₃:= -2) (j₄:= -1) (by omega)
-  exact normalized_lowers s u A p un hg ac (ac.div un) fv l1 l2 l3 l4 (by omega)
+  exact u2W s u A p un hg ac (ac.div un) fv l1 l2 l3 l4 (by omega)
  have zerom (zero:m=0) :
    (p.ord f=0 → p.lb (psiV s u A) 0∧p.lb (auxV s u A) 0) ∧
    (p.ord f= -1 → p.lb (psiV s u A) (-2)∧p.lb (auxV s u A) (-2)) ∧
@@ -805,7 +805,7 @@ theorem finite39 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
   ·obtain ⟨l1,l2,l3,l4⟩:=jet_lowers s u d J e p hu hg ac b c r den a1 a2 a3 a4
     (j₁:=1) (j₂:=2) (j₃:=3) (j₄:=4) (by omega)
    have pole (f0 : -1≤ p.ord f):p.lb (psiV s u A) 0∧p.lb (auxV s u A) 0 :=
-    normalized_lowers s u A p un hg ac (ac.div un) fv l1 l2 l3 l4 (by omega)
+    u2W s u A p un hg ac (ac.div un) fv l1 l2 l3 l4 (by omega)
    exact ⟨fun h => pole (by omega),fun h => ⟨(pole (by omega)).1.weaken (by decide),
     (pole (by omega)).2.weaken (by decide)⟩,
     fun h => ⟨(pole (by omega)).1.weaken (by decide),(pole (by omega)).2.weaken (by decide)⟩⟩
@@ -813,24 +813,24 @@ theorem finite39 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
   have unit:p.ord u=0:=by omega
   have reg (h0:p.ord f≤0) :
     p.lb (psiV s u A) (2*p.ord f)∧p.lb (auxV s u A) (2*p.ord f):=by
-   obtain ⟨r1,r2,r3,r4⟩:=p.regular_jets d hc ht htv (g s u) (gv.weaken (by omega))
+   obtain ⟨r1,r2,r3,r4⟩:=p.umY d hc ht htv (g s u) (gv.weaken (by omega))
    obtain ⟨l1,l2,l3,l4⟩:=jet_lowers s u d J e p hu hg ac b c r den0 r1 r2 r3 r4
     (j₁:=p.ord f) (j₂:=p.ord f) (j₃:=p.ord f) (j₄:=p.ord f) (by omega)
-   exact normalized_lowers s u A p un hg ac (ac.div un) fv l1 l2 l3 l4 (by omega)
+   exact u2W s u A p un hg ac (ac.div un) fv l1 l2 l3 l4 (by omega)
   refine ⟨fun h => ⟨(reg (by omega)).1.weaken (by omega),(reg (by omega)).2.weaken (by omega)⟩,
    fun h => ⟨(reg (by omega)).1.weaken (by omega),(reg (by omega)).2.weaken (by omega)⟩,?_⟩
   intro so
   by_cases hp:1≤ p.ord A
   ·exact ⟨(strong hp).1.weaken (by omega),(strong hp).2⟩
   have az:p.ord A=0:=by omega
-  obtain ⟨y,iy⟩:=eighth_coordinates (move_coordinate hc.split ns) (g s u)⁻¹
+  obtain ⟨y,iy⟩:=u1z (u4r hc.split ns) (g s u)⁻¹
   have yn:g y u≠0:=by rw[←iy]; exact inv_ne_zero hg
   have inv:g s u*g y u=1:=by rw[←iy,mul_inv_cancel₀ hg]
   have yo:p.ord (g y u)=1:=by
    have:=p.mul hg yn
    rw[inv,one_zero] at this
    omega
-  obtain ⟨r1,r2,r3,r4⟩:=p.regular_jets d hc ht htv (g y u) (Or.inr (by omega))
+  obtain ⟨r1,r2,r3,r4⟩:=p.umY d hc ht htv (g y u) (Or.inr (by omega))
   obtain ⟨l1,l2,l3,l4⟩:=jet_lowers y u d J e p hu yn ac b c r den0 r1 r2 r3 r4
    (j₁:= -1) (j₂:= -1) (j₃:= -1) (j₄:= -1) (by omega)
   have undo (t:F) (k:ℕ) (h:p.lb (A^k*t/g y u) (-1)):p.lb t 0:=by
@@ -858,9 +858,9 @@ theorem finite39 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
     fun y => ((zerom x).2.2 y).1.resolve_left q⟩,fun h => False.elim (mm h)⟩,fun _ h => by omega⟩
  obtain ⟨l1,l2,l3,l4⟩:=jet_lowers s u d J e p hu hg ac b c r den a1 a2 a3 a4
   (j₁:=2*z-1) (j₂:=3*z-1) (j₃:=4*z-1) (j₄:=5*z-1) (by omega)
- have gen:=(normalized_lowers s u A p un hg ac (ac.div un) fv l1 l2 l3 l4
+ have gen:=(u2W s u A p un hg ac (ac.div un) fv l1 l2 l3 l4
   (v:=6*z+min 0 (p.ord f)-2) (w:=0) (by omega)).1.resolve_left q
- have pole (h:m=0):=(normalized_lowers s u A p un hg ac (ac.div un) fv l1 l2 l3 l4
+ have pole (h:m=0):=(u2W s u A p un hg ac (ac.div un) fv l1 l2 l3 l4
   (v:=6*z+min 0 (p.ord f)) (w:=0) (by omega)).1.resolve_left q
  unfold A at gen pole
  exact ⟨⟨by omega,fun _ => by omega,fun x => by have:=pole x; omega,
@@ -872,7 +872,7 @@ end ProximityPrize.SubmissionBinaryLower.FifthJet
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 section
 set_option maxHeartbeats 1500000
-open Polynomial B6407NativePlace
+open Polynomial ubQ
 noncomputable section
 namespace Native
 open Trial
@@ -882,7 +882,7 @@ local notation "φ" => algebraMap F[X] E
 variable {d:Hasse (FractionRing F[X])}
 variable (N:Native (F:=F) d)
 include N
-theorem global_jet39 (p:Place E)
+theorem uAgz (p:Place E)
   (src:∀ v:E,∃ a b:E,v=a^2+φ X*b^2)
   (infty:∀ a:F[X],p.ord (φ a) = -(a.natDegree:ℤ))
   (s:Coeff E) (J e:F[X]) (hJ:φ J≠0) (he:φ e≠0)
@@ -902,7 +902,7 @@ theorem global_jet39 (p:Place E)
  dsimp only
  rw[← N.Wronskian J e]
  have uo:p.ord (φ J/φ e) ≤0:=by rw[p.div hJ he,infty,infty]; omega
- apply global39 s (φ J/φ e) d (φ J) (φ e) p (N.x_coordinate src) xn xt
+ apply uCL9 s (φ J/φ e) d (φ J) (φ e) p (N.u9J src) xn xt
   (mul_div_cancel₀ _ he) (div_ne_zero hJ he) hg uo hz (by omega)
  ·exact Or.inr (infty e).ge
  ·rw[N.map1,N.map1]
@@ -913,7 +913,7 @@ theorem global_jet39 (p:Place E)
   exact q 3
  ·rw[N.map4,N.map4]
   exact q 4
-theorem finite_jet39 (p:Place E)
+theorem uAeV (p:Place E)
   (src:∀ v:E,∃ a b:E,v=a^2+φ X*b^2)
   (x:F) (place:∀ a:F[X],p.ord (φ a)=(a.rootMultiplicity x:ℤ))
   (s:Coeff E) (J e:F[X]) (hJ:φ J≠0) (he:φ e≠0)
@@ -930,7 +930,7 @@ theorem finite_jet39 (p:Place E)
   (alt s u=0 → m=1 → p.ord f≠6):=by
  dsimp only
  by_cases hm:p.ord (φ J)=1
- ·obtain ⟨av,us,_⟩:=(N.finite_jet_cap p src x place s J e hJ he ha hg).2.2.2.2.2.2 hm (cop hm)
+ ·obtain ⟨av,us,_⟩:=(N.uye p src x place s J e hJ he ha hg).2.2.2.2.2.2 hm (cop hm)
   have r:=simple_all p s (φ J/φ e) (div_ne_zero hJ he) us hg ha av fn fp hf ns
   rw[hm,cop hm,mul_zero,sub_zero]
   exact ⟨fun hv => ⟨r.1 hv,fun h => by omega⟩,r.2.1,fun v _ => r.2.2 v⟩
@@ -941,8 +941,8 @@ theorem finite_jet39 (p:Place E)
   rw[place,rootMultiplicity_X_sub_C]; simp
  have regular (a:F[X]):0≤p.ord (φ a):=by rw[place]; exact Int.natCast_nonneg _
  have den:p.lb (φ e) 0:=Or.inr (regular _)
- have jd:=p.regular_jets d (N.translated_coordinate src x) xn xt (φ J) (Or.inr (regular _))
- have ed:=p.regular_jets d (N.translated_coordinate src x) xn xt (φ e) den
+ have jd:=p.umY d (N.ulb src x) xn xt (φ J) (Or.inr (regular _))
+ have ed:=p.umY d (N.ulb src x) xn xt (φ e) den
  have base:p.lb (φ J) 0:=Or.inr (regular _)
  have q {x y:E} (hx:p.lb x 0) (hy:p.lb y 0) :
    p.lb (φ e*x+φ J*y) 0:=((den.mul hx).weaken (by decide)).add ((base.mul hy).weaken (by decide))
@@ -953,7 +953,7 @@ theorem finite_jet39 (p:Place E)
   exact Or.inr (le_refl _)
  have mt:=p.mul hJ he
  rw[← map_mul] at mt
- have hd:=(p.jet_bounds d (N.translated_coordinate src x) xn (Or.inl xt)
+ have hd:=(p.jet_bounds d (N.ulb src x) xn (Or.inl xt)
    (φ (J*e)) (p.ord (φ (J*e))) (Or.inr (le_refl _))).1
  rw[N.map1,hasseDeriv_one] at hd
  have low:=hd.resolve_left ha
@@ -965,7 +965,7 @@ theorem finite_jet39 (p:Place E)
  rw[←N.Wronskian] at ha am
  have a0:=regular ((J*e).derivative)
  rw[←N.Wronskian] at a0
- have m:=finite39 s (φ J/φ e) d (φ J) (φ e) p (N.translated_coordinate src x) xn xt
+ have m:=uCDM s (φ J/φ e) d (φ J) (φ e) p (N.ulb src x) xn xt
   (mul_div_cancel₀ _ he) (div_ne_zero hJ he) du hg fh ns ha (regular J) z0 rfl
   (p.div hJ he) a0 am (b.weaken (by decide)) (c.weaken (by decide)) (r.weaken (by decide)) hm (p.ord (f+1))
  rw[N.Wronskian] at m
@@ -974,14 +974,14 @@ end Native
 end
 end
 section
-open Polynomial B6407NativePlace Trial
+open Polynomial ubQ Trial
 set_option maxHeartbeats 1500000
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
 local notation "φ" => algebraMap F[X] E
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
+namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
 structure Weight where
  A:ℤ
  B:ℤ
@@ -1013,13 +1013,13 @@ def Window.bound (t:Window) (H:ℤ):Prop :=
  | .sp => H=512
 inductive Method where
  | simple | psi0 | psi1 | aux | skip
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
+end ProximityPrize.SubmissionBinaryLower.ube.ubf
+namespace ProximityPrize.SubmissionBinaryLower.ube
 section
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 5000
-open Point39
-namespace Point39
+open ubf
+namespace ubf
 def table (t:Window) (d:FifthJet.Branch) (m:Method):Weight :=
  match t,d,m with
  | .h16,.e,.simple => ⟨120,129,73,72,48,14,10,8,2,0,291,652,331,0,0⟩
@@ -1065,7 +1065,7 @@ def table (t:Window) (d:FifthJet.Branch) (m:Method):Weight :=
  | .sp,.d,.aux => ⟨109691,137315,36611,103378,247000,64537,6485,0,0,652015,292942,649122,324558,347357,5163⟩
  | .sp,.d,.skip => ⟨868,861,653,321,1729,114,0,107,0,0,2038,4588,2299,3458,0⟩
  | _,_,_ => ⟨0,0,0,0,0,0,0,0,0,0,0,0,0,0,0⟩
-end Point39
+end ubf
 end
 section
 inductive Outcome43 (degR zDen degK degU degY nLow nOne nThree:ℚ):Prop where

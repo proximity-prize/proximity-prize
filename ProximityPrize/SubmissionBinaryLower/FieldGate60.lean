@@ -1,8 +1,8 @@
-import ProximityPrize.SubmissionBinaryLower.P64GSGeneric
+import ProximityPrize.SubmissionBinaryLower.BinPack02
 import ProximityPrize.SubmissionBinaryLower.GroupOfP64C7Residual
-set_option linter.all false
 set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.Affine60
+set_option linter.all false
+namespace ProximityPrize.SubmissionBinaryLower.ug2
 open Polynomial
 open scoped BigOperators Classical
 set_option maxHeartbeats 2000000
@@ -369,12 +369,12 @@ theorem project {V:Type} [Fintype V] (c:V→ L) (f:L →ₗ[K] K)
  apply Finset.sum_congr rfl
  intro i _
  rw[mul_comm (c i),←Algebra.smul_def,map_smul,smul_eq_mul,mul_comm]
-theorem section_ext {F:Type} [Field F] (c:Col b→ F) (z:F) (P:F[X]):
+theorem uDKi {F:Type} [Field F] (c:Col b→ F) (z:F) (P:F[X]):
  sectionValue c z P=∑v,C (c v)*(C (z^v.l)*X^v.i*P^v.j):=by
  simp only[sectionValue,fiber,Col.coord,eval_finsetSum,eval_monomial,map_zero,add_zero,map_mul,mul_assoc]
-theorem project_section (c:Col b→ L) (f:L →ₗ[K] K) (z:K) (P:K[X])
+theorem uDAR (c:Col b→ L) (f:L →ₗ[K] K) (z:K) (P:K[X])
  (h:sectionValue c (ι z) (P.map ι)=0):sectionValue (f ∘ c) z P=0:=by
- rw[section_ext] at h ⊢
+ rw[uDKi] at h ⊢
  ext n
  rw[coeff_zero]
  apply project
@@ -386,7 +386,7 @@ theorem root_ext {F:Type} [Field F] (c:Col b→ F) (z x y:F) (j:ℕ):
  ∑v,C (c v)*(C (z^v.l)*(X+C x)^v.i*(C y^(v.j-j)*(v.j.choose j:F[X]))):=by
  simp only[fiber,Col.coord,map_sum,taylor_monomial,finsetSum_coeff,coeff_C_mul,coeff_X_add_C_pow,
   map_mul,mul_assoc]
-theorem project_mark (c:Col b→ L) (f:L →ₗ[K] K) (z x y:K) {m:ℕ}
+theorem uDAQ (c:Col b→ L) (f:L →ₗ[K] K) (z x y:K) {m:ℕ}
  (h:Rows (fiber c (some (ι x)) (ι z)) (C (ι y)) 0 0 m):
  Rows (fiber (f ∘ c) (some x) z) (C y) 0 0 m:=by
  intro j i hi
@@ -508,7 +508,7 @@ theorem vanish {b:Box} (M:Motion L b) (c:Col b→ L) (ok:tests c M.matrix)
  omega
 end
 section
-open P64Found BCHKSSubstitutionVanish P64LineOrder P64C6Weights
+open ufW BCHKSSubstitutionVanish ucV ut7
 variable {b:Box} (q:ℕ) (c:Col b→ L)
 def fieldPoly:L[X][X][X]:=∑v,monomial v.j (monomial v.i (monomial (q*v.l) (c v)))
 theorem fieldCoeff (i j l:ℕ):c3 (fieldPoly q c) i j l=
@@ -546,8 +546,8 @@ theorem fieldMem (i j l:ℕ) (h:c3 (fieldPoly q c) i j l≠0):
 theorem fieldHt:WtLE 0 q 1 (q*b.T) (fieldPoly q c):=by
  intro i j l h
  simpa using (fieldMem q c i j l h).2.1
-theorem fieldWt:P64Caps.Weighted.weightedSupportDegree (fieldPoly q c) b.w≤b.W:=by
- apply spatial_weight
+theorem fieldWt:ucT.Weighted.ubm (fieldPoly q c) b.w≤b.W:=by
+ apply uBN9
  intro i j l h
  simpa using (fieldMem q c i j l h).1
 theorem fieldY:(fieldPoly q c).natDegree≤b.d:=by
@@ -565,7 +565,7 @@ theorem fieldSpec (z:L):
 theorem fieldShift (z x:L) (y:L[X]):
  specializeZ (lineShift (fieldPoly q c) x y) z=
   taylor (C (y.eval z)) (fiber c (some x) (z^q)):=by
- rw[lineShift,specializeZ_shift,eval_C,fieldSpec]
+ rw[lineShift,uAmL,eval_C,fieldSpec]
  change (taylor (C _) _).map (compRingHom (X+C x))=_
  rw[map_taylor]
  simp only[fiber,Polynomial.map_sum,map_monomial,coe_compRingHom_apply,C_comp,Col.coord,
@@ -585,13 +585,13 @@ theorem fieldOrd [Fintype L] (size:q*b.T<Fintype.card L) (x:L) (y:L[X])
    apply natDegree_le_iff_coeff_eq_zero.mpr
    intro l hl
    by_contra hh
-   have g:=lineShift_weight _ x y q _ (fieldHt q c) hy i j l hh
+   have g:=uw4 _ x y q _ (fieldHt q c) hy i j l hh
    omega
   rw[Cardinal.mk_fintype]
   exact_mod_cast e.trans_lt size
 end
 section
-open P64Found P64LineOrder BCHKSSubstitutionVanish
+open ufW ucV BCHKSSubstitutionVanish
 variable {b:Box} {I:Type} [Fintype I] (p:I→Center L) (M:Motion L b)
 section
 def bill (p:I→Center L):ℕ:=∑i,(p i).m*((p i).m+1)
@@ -610,7 +610,7 @@ theorem rows_size (m t:ℕ):2*Fintype.card (Triangle m t)=m*(m+1)*(t+1):=by
  cases m with
  | zero=>simp
  | succ m=>rw[Nat.add_sub_cancel] at h;nlinarith
-private theorem sum_step_tri (m:ℕ):6*(∑j∈Finset.range m,j*(m-j))=(m-1)*m*(m+1):=by
+private theorem uDhA (m:ℕ):6*(∑j∈Finset.range m,j*(m-j))=(m-1)*m*(m+1):=by
  induction m with
  | zero=>simp
  | succ m ih=>
@@ -629,12 +629,12 @@ private theorem sum_step_tri (m:ℕ):6*(∑j∈Finset.range m,j*(m-j))=(m-1)*m*(
    have h3:6*(∑j∈Finset.range (m+1+1),j)=3*(m+1+1)*(m+1):=by linarith only[h2]
    rw[h1,mul_add,ih,h3]
    ring
-theorem rows_sizeT_le (m t:ℕ):2*Fintype.card (TriangleT m t)≤m*(m+1)*(t+1):=by
+theorem uABs (m t:ℕ):2*Fintype.card (TriangleT m t)≤m*(m+1)*(t+1):=by
  rw[←rows_size]
  apply Nat.mul_le_mul_left
  simp only[TriangleT,Triangle,Fintype.card_sigma,Fintype.card_prod,Fintype.card_fin]
  exact Finset.sum_le_sum fun j _=>Nat.mul_le_mul_left _ (Nat.sub_le _ _)
-theorem rows_sizeW_eq (m t w:ℕ) (h:w*m≤t+1):
+theorem u2u (m t w:ℕ) (h:w*m≤t+1):
  6*Fintype.card (TriangleW m t w)+w*(m-1)*m*(m+1)=3*m*(m+1)*(t+1):=by
  simp only[TriangleW,Fintype.card_sigma,Fintype.card_prod,Fintype.card_fin]
  rw[Fin.sum_univ_eq_sum_range (fun j=>(m-j)*(t+1-w*j))]
@@ -649,13 +649,13 @@ theorem rows_sizeW_eq (m t w:ℕ) (h:w*m≤t+1):
   have:=rows_size m t
   simp only[Triangle,Fintype.card_sigma,Fintype.card_prod,Fintype.card_fin] at this
   rwa [Fin.sum_univ_eq_sum_range (fun j=>(m-j)*(t+1))] at this
- have ht:=sum_step_tri m
+ have ht:=uDhA m
  have h6:=congrArg (6*·) hsum
  rw[mul_add,show 6*(w*∑j∈Finset.range m,j*(m-j))=w*(6*∑j∈Finset.range m,j*(m-j)) by ring,ht] at h6
  linarith only[h6,hr]
-theorem rows_sizeT_eq (m t:ℕ) (h:m≤t+1):
+theorem uk8 (m t:ℕ) (h:m≤t+1):
  6*Fintype.card (TriangleT m t)+(m-1)*m*(m+1)=3*m*(m+1)*(t+1):=by
- have:=rows_sizeW_eq m t 1 (by simpa using h)
+ have:=u2u m t 1 (by simpa using h)
  simpa only[TriangleW,TriangleT,one_mul] using this
 theorem stack_size:
  Fintype.card (Stack p M)=billT b.T p+Fintype.card (TriangleW M.m M.cap b.w):=by
@@ -677,7 +677,7 @@ theorem marked {c:Col b→ L} (ok:Meets p c) (f:L →ₗ[K] K) {x a u:K} {m:ℕ}
  (e:∃i,p i=Mark (ι x) (ι a) (ι u) m) (z:K):
  Rows (fiber (f ∘ c) (some x) z) (C (a+z*u)) 0 0 m:=by
  obtain ⟨i,eq⟩:=e
- apply project_mark
+ apply uDAQ
  have h:=ok i (ι z)
  rw[eq] at h
  simp only[Mark,Center.atZ,map_add,map_mul] at h ⊢
@@ -700,7 +700,7 @@ theorem gate [Fintype K] (q:ℕ) (hq:0<q)
    sectionValue c (ι (z^q)) ((P z).map ι)=0):
  ∃Q:K[X][X][X],Q≠0∧Q.natDegree≤b.d ∧
    (∀ j i,((Q.coeff j).coeff i).natDegree≤q*b.T) ∧
-   P64Caps.Weighted.weightedSupportDegree Q b.w≤b.W ∧
+   ucT.Weighted.ubm Q b.w≤b.W ∧
    (∀z∈S,triEval Q z (P z)=0) ∧
    (∀x a u:K,∀m:ℕ,(∃i,p i=Mark (ι x) (ι a) (ι u) m)→
      m≤lineOrd Q x (C a+X^q*C u)):=by
@@ -710,7 +710,7 @@ theorem gate [Fintype K] (q:ℕ) (hq:0<q)
  refine ⟨_,qn,fieldY _ _,fieldCap (fieldHt _ _),fieldWt _ _,?_,?_⟩
  ·intro z hz
   rw[triEval,fieldSpec]
-  exact project_section _ _ _ _ (hit c ok mo z hz)
+  exact uDAR _ _ _ _ (hit c ok mo z hz)
  intro x a u m e
  apply (ordGE_iff qn _ _ _).mp
  apply fieldOrd _ _ size

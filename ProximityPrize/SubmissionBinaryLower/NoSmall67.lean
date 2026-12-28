@@ -1,10 +1,10 @@
 import ProximityPrize.SubmissionBinaryLower.JPaint65
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 2300000
 set_option maxRecDepth 6000
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.A67
-open Polynomial B6444Field J65
+namespace ProximityPrize.SubmissionBinaryLower.ucG.A67
+open Polynomial ucw J65
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2] (η:BF64 →+* F)
 
@@ -25,15 +25,12 @@ private structure Row where
 private def val3 (q:Tri) (x y:F):F:=η q.a+η q.b*x+η q.c*y
 private def val7 (q:Row) (x y:F):F:=η q.a+η q.b*x+η q.c*y+
  η q.d*(x*x^64)+η q.e*(x*y^64+y*x^128)+η q.f*(y*y^128)+η q.g*(y*x^128)
-private theorem squaring (x:BF64) (n:ℕ):BF64.powTwoPow x n=x^(2^n):=by
- induction n generalizing x with
- | zero=>simp [BF64.powTwoPow]
- | succ n ih=>
-  rw[BF64.powTwoPow,ih,←_root_.sq,←pow_mul,pow_succ']
-private theorem powSix (x:BF64):BF64.powTwoPow x 6=x^64:=squaring x 6
-private theorem powSeven (x:BF64):BF64.powTwoPow x 7=x^128:=squaring x 7
+private theorem squaring (x:BF64) (n:ℕ):FastBF64.fastPow2 x n=x^(2^n):=
+ FastBF64.fastPow2_eq x n
+private theorem powSix (x:BF64):FastBF64.fastPow2 x 6=x^64:=squaring x 6
+private theorem powSeven (x:BF64):FastBF64.fastPow2 x 7=x^128:=squaring x 7
 private def step (n:BF64) (a b:Tri):Row:=
- ⟨n,BF64.powTwoPow a.a 6,BF64.powTwoPow b.a 7,BF64.powTwoPow a.b 6,BF64.powTwoPow a.c 6,BF64.powTwoPow b.c 7,BF64.powTwoPow b.b 7+BF64.powTwoPow a.c 6⟩
+ ⟨n,FastBF64.fastPow2 a.a 6,FastBF64.fastPow2 b.a 7,FastBF64.fastPow2 a.b 6,FastBF64.fastPow2 a.c 6,FastBF64.fastPow2 b.c 7,FastBF64.fastPow2 b.b 7+FastBF64.fastPow2 a.c 6⟩
 private def plus7 (p q:Row):Row:=
  ⟨p.a+q.a,p.b+q.b,p.c+q.c,p.d+q.d,p.e+q.e,p.f+q.f,p.g+q.g⟩
 private def sc7 (a:BF64) (q:Row):Row:=
@@ -57,17 +54,17 @@ private theorem first (n a b:BF64) (x y:F):
  simp only[val3,map_pow];ring
 private def nt (j:ℕ):BF64:=atIndex row21 j
 private def early (j:ℕ):Tri:=
- ⟨nt j,if 6≤j then BF64.powTwoPow (nt (j-6)) 6 else 0,if 7≤j then BF64.powTwoPow (nt (j-7)) 7 else 0⟩
+ ⟨nt j,if 6≤j then FastBF64.fastPow2 (nt (j-6)) 6 else 0,if 7≤j then FastBF64.fastPow2 (nt (j-7)) 7 else 0⟩
 private def part (j:ℕ):Row:=step (nt j) (early (j-6)) (early (j-7))
 
 private theorem low (U:F[X]) (i j:ℕ) (h:i<j):
  (U^(2^j)).coeff (2^i)=0:=by
  by_contra nz
- obtain ⟨k,e,_⟩:=support_pow U j _ nz
+ obtain ⟨k,e,_⟩:=uiL U j _ nz
  have pos:k≠0:=by intro z;rw[z,zero_mul] at e;exact (pow_ne_zero i (by decide:(2:ℕ)≠0)) e
  have gt:2^i<2^j:=Nat.pow_lt_pow_right (by decide) h
  exact (not_le.mpr gt) (e.symm ▸ (Nat.le_mul_of_pos_left _ (Nat.pos_of_ne_zero pos)))
-private theorem coeffShift67 (U:F[X]) (i j:ℕ) (h:j≤ i):
+private theorem uBd5 (U:F[X]) (i j:ℕ) (h:j≤ i):
  (U^(2^j)).coeff (2^i)=(U.coeff (2^(i-j)))^(2^j):=by
  have eq:2^i=2^(i-j)*2^j:=by rw[←pow_add,Nat.sub_add_cancel h]
  rw[eq,power]
@@ -77,10 +74,10 @@ private theorem rec67 (U:F[X]) (x y:F)
  atU U j=η (nt j)+x*(if 6≤j then atU U (j-6) else 0)^64+
  y*(if 7≤j then atU U (j-7) else 0)^128:=by
  have obs:=congrArg (fun p:F[X]=>p.coeff (2^j)) eq
- simp only[coeff_add,coeff_C_mul,coeff_linear] at obs
+ simp only[coeff_add,coeff_C_mul,uek] at obs
  have sh (i:ℕ):(U^(2^i)).coeff (2^j)=(if i≤j then atU U (j-i) else 0)^(2^i):=by
   split
-  ·exact coeffShift67 U j i (by assumption)
+  ·exact uBd5 U j i (by assumption)
   rw[low U j i (by omega),zero_pow (by positivity)]
  have a:=sh 6
  have b:=sh 7
@@ -90,7 +87,7 @@ private theorem rec67 (U:F[X]) (x y:F)
  rw[obs]
  ring_nf
  simp [CharTwo.two_eq_zero]
-private theorem initial67 (U:F[X]) (x y:F)
+private theorem uAhQ (U:F[X]) (x y:F)
  (eq:linear η row21=U+C x*U^64+C y*U^128) (j:ℕ) (hj:j≤11):
  atU U j=val3 η (early j) x y:=by
  have base (i:ℕ) (hi:i<6):atU U i=η (nt i):=by
@@ -107,11 +104,11 @@ private theorem initial67 (U:F[X]) (x y:F)
   simp [val3,map_pow,mul_comm]
  rw[ite_eq_right j6,ite_eq_right j6,ite_eq_right (show ¬7≤j by omega),ite_eq_right (show ¬7≤j by omega)]
  simp[val3]
-private theorem middle67 (U:F[X]) (x y:F)
+private theorem uAVU (U:F[X]) (x y:F)
  (eq:linear η row21=U+C x*U^64+C y*U^128) (j:ℕ) (jl:12≤j) (jh:j≤17):
  atU U j=val7 η (part j) x y:=by
  rw[rec67 η U x y eq j,ite_eq_left (by omega),ite_eq_left (by omega),
-    initial67 η U x y eq _ (by omega),initial67 η U x y eq _ (by omega),link]
+    uAhQ η U x y eq _ (by omega),uAhQ η U x y eq _ (by omega),link]
  rfl
 private def t0:Tri:=⟨(elt 8620866668711431908),(elt 11916834224063242944),(elt 3286089005457822784)⟩
 private def rel0:Row:=basis t0 1 0 0
@@ -150,25 +147,25 @@ private def t15:Tri:=⟨0,0,0⟩
 
 /-- The coefficients at indices 15 through 21 exclude an additive
 composition with a right factor of degree below 32768. -/
-theorem noSmall67 (U:F[X]) (x y:F)
+theorem uA91 (U:F[X]) (x y:F)
  (eq:linear η row21=U+C x*U^64+C y*U^128) (bound:U.natDegree<32768):False:=by
  have high (j:ℕ) (lo:15≤j):atU U j=0:=by
   exact coeff_eq_zero_of_natDegree_lt (bound.trans_le (Nat.pow_le_pow_right (by decide:0<(2:ℕ)) lo))
  have rows (j:ℕ) (lo:15≤j) (hi:j≤17):val7 η (part j) x y=0:=by
-  rw[←middle67 η U x y eq j (by omega) hi,high j lo]
+  rw[←uAVU η U x y eq j (by omega) hi,high j lo]
  have c11:atU U 11=val3 η t11 x y:=by
-  rw[initial67 η U x y eq 11 (by decide),show early 11=t11 by decide +kernel]
+  rw[uAhQ η U x y eq 11 (by decide),show early 11=t11 by decide +kernel]
  have c15:atU U 15=val3 η t15 x y:=by rw[high _ (by decide)];simp [t15,val3]
  have c12:atU U 12=val3 η t12 x y:=by
-  rw[middle67 η U x y eq 12 (by decide) (by decide),←reduced η x y rows,
+  rw[uAVU η U x y eq 12 (by decide) (by decide),←reduced η x y rows,
     show reduce (part 12)=basis t12 0 0 0 by decide +kernel]
   simp [basis,val3,val7]
  have c13:atU U 13=val3 η t13 x y:=by
-  rw[middle67 η U x y eq 13 (by decide) (by decide),←reduced η x y rows,
+  rw[uAVU η U x y eq 13 (by decide) (by decide),←reduced η x y rows,
     show reduce (part 13)=basis t13 0 0 0 by decide +kernel]
   simp [basis,val3,val7]
  have c14:atU U 14=val3 η t14 x y:=by
-  rw[middle67 η U x y eq 14 (by decide) (by decide),←reduced η x y rows,
+  rw[uAVU η U x y eq 14 (by decide) (by decide),←reduced η x y rows,
     show reduce (part 14)=basis t14 0 0 0 by decide +kernel]
   simp [basis,val3,val7]
  have r18:val7 η (reduce (step (nt 18) t12 t11)) x y=0:=by
@@ -196,4 +193,4 @@ theorem noSmall67 (U:F[X]) (x y:F)
  simp only[add7,mul7,r18,r19,r20,r21,mul_zero,add_zero] at obs
  simp [val7] at obs
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet.A67
+end ProximityPrize.SubmissionBinaryLower.ucG.A67

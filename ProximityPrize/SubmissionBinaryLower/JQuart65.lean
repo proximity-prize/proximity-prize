@@ -1,11 +1,11 @@
 import ProximityPrize.SubmissionBinaryLower.JPaint65
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section UnitJRank65
 set_option maxHeartbeats 9000000
 set_option maxRecDepth 6600
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.J65
-open Polynomial B6444Field Narrow52
+namespace ProximityPrize.SubmissionBinaryLower.ucG.J65
+open Polynomial ucw ukN
 open scoped BigOperators Classical
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
@@ -16,71 +16,71 @@ theorem tile0 (η:BF64 →+* F):
  ((linear η top52)*(linear η base52)^2*(linear η low5)^4).coeff 100=η (elt 6158588192623893190) ∧
  ((linear η top52)*(linear η base52)^2*(linear η low5)^4).coeff 84=η (elt 11145544052601001971):=by
  have h2top52pow0 : ((linear η top52)).coeff 4=η ((atIndex top52 2)):=by
-  exact coeff_linear η top52 2
+  exact uek η top52 2
  have h3top52pow0 : ((linear η top52)).coeff 8=η ((atIndex top52 3)):=by
-  exact coeff_linear η top52 3
+  exact uek η top52 3
  have h4top52pow0 : ((linear η top52)).coeff 16=η ((atIndex top52 4)):=by
-  exact coeff_linear η top52 4
+  exact uek η top52 4
  have h5top52pow0 : ((linear η top52)).coeff 32=η ((atIndex top52 5)):=by
-  exact coeff_linear η top52 5
+  exact uek η top52 5
  have h6top52pow0 : ((linear η top52)).coeff 64=η ((atIndex top52 6)):=by
-  exact coeff_linear η top52 6
+  exact uek η top52 6
  have h2base52pow1 : ((linear η base52)^2).coeff 4=η ((atIndex base52 1)^2):=by
   have eq:=power (linear η base52) (2^1) 1
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  have h3base52pow1 : ((linear η base52)^2).coeff 8=η ((atIndex base52 2)^2):=by
   have eq:=power (linear η base52) (2^2) 1
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  have h4base52pow1 : ((linear η base52)^2).coeff 16=η ((atIndex base52 3)^2):=by
   have eq:=power (linear η base52) (2^3) 1
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  have h5base52pow1 : ((linear η base52)^2).coeff 32=η ((atIndex base52 4)^2):=by
   have eq:=power (linear η base52) (2^4) 1
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  have h6base52pow1 : ((linear η base52)^2).coeff 64=η ((atIndex base52 5)^2):=by
   have eq:=power (linear η base52) (2^5) 1
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  have h2low5pow2 : ((linear η low5)^4).coeff 4=η ((atIndex low5 0)^4):=by
   have eq:=power (linear η low5) (2^0) 2
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  have h3low5pow2 : ((linear η low5)^4).coeff 8=η ((atIndex low5 1)^4):=by
   have eq:=power (linear η low5) (2^1) 2
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  have h4low5pow2 : ((linear η low5)^4).coeff 16=η ((atIndex low5 2)^4):=by
   have eq:=power (linear η low5) (2^2) 2
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  have h5low5pow2 : ((linear η low5)^4).coeff 32=η ((atIndex low5 3)^4):=by
   have eq:=power (linear η low5) (2^3) 2
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  have h6low5pow2 : ((linear η low5)^4).coeff 64=η ((atIndex low5 4)^4):=by
   have eq:=power (linear η low5) (2^4) 2
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  refine ⟨?_,?_,?_,?_,?_⟩
- ·rw[pick112 (sparse_linear η top52) (show Sparse ((linear η base52)^2) from (sparse_linear η base52).twist 1) (show Sparse ((linear η low5)^4) from (sparse_linear η low5).twist 2)]
+ ·rw[uAG9 (ueW η top52) (show Sparse ((linear η base52)^2) from (ueW η base52).twist 1) (show Sparse ((linear η low5)^4) from (ueW η low5).twist 2)]
   simp only[h4top52pow0,h5top52pow0,h6top52pow0,h4base52pow1,h5base52pow1,h6base52pow1,h4low5pow2,h5low5pow2,h6low5pow2,←map_mul,←map_add]
-  exact congrArg η (by decide +kernel)
- ·rw[pick104 (sparse_linear η top52) (show Sparse ((linear η base52)^2) from (sparse_linear η base52).twist 1) (show Sparse ((linear η low5)^4) from (sparse_linear η low5).twist 2)]
+  exact congrArg η (by simp only [← FastBF64.fastMul_eq, FastBF64.pow2_fast, FastBF64.pow4_fast, FastBF64.pow3_fast]; decide +kernel)
+ ·rw[uAG8 (ueW η top52) (show Sparse ((linear η base52)^2) from (ueW η base52).twist 1) (show Sparse ((linear η low5)^4) from (ueW η low5).twist 2)]
   simp only[h3top52pow0,h5top52pow0,h6top52pow0,h3base52pow1,h5base52pow1,h6base52pow1,h3low5pow2,h5low5pow2,h6low5pow2,←map_mul,←map_add]
-  exact congrArg η (by decide +kernel)
- ·rw[pick88 (sparse_linear η top52) (show Sparse ((linear η base52)^2) from (sparse_linear η base52).twist 1) (show Sparse ((linear η low5)^4) from (sparse_linear η low5).twist 2)]
+  exact congrArg η (by simp only [← FastBF64.fastMul_eq, FastBF64.pow2_fast, FastBF64.pow4_fast, FastBF64.pow3_fast]; decide +kernel)
+ ·rw[pick88 (ueW η top52) (show Sparse ((linear η base52)^2) from (ueW η base52).twist 1) (show Sparse ((linear η low5)^4) from (ueW η low5).twist 2)]
   simp only[h3top52pow0,h4top52pow0,h6top52pow0,h3base52pow1,h4base52pow1,h6base52pow1,h3low5pow2,h4low5pow2,h6low5pow2,←map_mul,←map_add]
-  exact congrArg η (by decide +kernel)
- ·rw[pick100 (sparse_linear η top52) (show Sparse ((linear η base52)^2) from (sparse_linear η base52).twist 1) (show Sparse ((linear η low5)^4) from (sparse_linear η low5).twist 2)]
+  exact congrArg η (by simp only [← FastBF64.fastMul_eq, FastBF64.pow2_fast, FastBF64.pow4_fast, FastBF64.pow3_fast]; decide +kernel)
+ ·rw[uAG7 (ueW η top52) (show Sparse ((linear η base52)^2) from (ueW η base52).twist 1) (show Sparse ((linear η low5)^4) from (ueW η low5).twist 2)]
   simp only[h2top52pow0,h5top52pow0,h6top52pow0,h2base52pow1,h5base52pow1,h6base52pow1,h2low5pow2,h5low5pow2,h6low5pow2,←map_mul,←map_add]
-  exact congrArg η (by decide +kernel)
- ·rw[pick84 (sparse_linear η top52) (show Sparse ((linear η base52)^2) from (sparse_linear η base52).twist 1) (show Sparse ((linear η low5)^4) from (sparse_linear η low5).twist 2)]
+  exact congrArg η (by simp only [← FastBF64.fastMul_eq, FastBF64.pow2_fast, FastBF64.pow4_fast, FastBF64.pow3_fast]; decide +kernel)
+ ·rw[pick84 (ueW η top52) (show Sparse ((linear η base52)^2) from (ueW η base52).twist 1) (show Sparse ((linear η low5)^4) from (ueW η low5).twist 2)]
   simp only[h2top52pow0,h4top52pow0,h6top52pow0,h2base52pow1,h4base52pow1,h6base52pow1,h2low5pow2,h4low5pow2,h6low5pow2,←map_mul,←map_add]
-  exact congrArg η (by decide +kernel)
+  exact congrArg η (by simp only [← FastBF64.fastMul_eq, FastBF64.pow2_fast, FastBF64.pow4_fast, FastBF64.pow3_fast]; decide +kernel)
 theorem tile1 (η:BF64 →+* F):
  ((linear η top52)*(linear η base52)^2*(linear η low5)^2).coeff 112=η (elt 1420109269641760990) ∧
  ((linear η top52)*(linear η base52)^2*(linear η low5)^2).coeff 104=η (elt 12005945367384949897) ∧
@@ -88,71 +88,71 @@ theorem tile1 (η:BF64 →+* F):
  ((linear η top52)*(linear η base52)^2*(linear η low5)^2).coeff 100=η (elt 7881385029005910825) ∧
  ((linear η top52)*(linear η base52)^2*(linear η low5)^2).coeff 84=η (elt 17454737284002287384):=by
  have h2top52pow0 : ((linear η top52)).coeff 4=η ((atIndex top52 2)):=by
-  exact coeff_linear η top52 2
+  exact uek η top52 2
  have h3top52pow0 : ((linear η top52)).coeff 8=η ((atIndex top52 3)):=by
-  exact coeff_linear η top52 3
+  exact uek η top52 3
  have h4top52pow0 : ((linear η top52)).coeff 16=η ((atIndex top52 4)):=by
-  exact coeff_linear η top52 4
+  exact uek η top52 4
  have h5top52pow0 : ((linear η top52)).coeff 32=η ((atIndex top52 5)):=by
-  exact coeff_linear η top52 5
+  exact uek η top52 5
  have h6top52pow0 : ((linear η top52)).coeff 64=η ((atIndex top52 6)):=by
-  exact coeff_linear η top52 6
+  exact uek η top52 6
  have h2base52pow1 : ((linear η base52)^2).coeff 4=η ((atIndex base52 1)^2):=by
   have eq:=power (linear η base52) (2^1) 1
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  have h3base52pow1 : ((linear η base52)^2).coeff 8=η ((atIndex base52 2)^2):=by
   have eq:=power (linear η base52) (2^2) 1
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  have h4base52pow1 : ((linear η base52)^2).coeff 16=η ((atIndex base52 3)^2):=by
   have eq:=power (linear η base52) (2^3) 1
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  have h5base52pow1 : ((linear η base52)^2).coeff 32=η ((atIndex base52 4)^2):=by
   have eq:=power (linear η base52) (2^4) 1
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  have h6base52pow1 : ((linear η base52)^2).coeff 64=η ((atIndex base52 5)^2):=by
   have eq:=power (linear η base52) (2^5) 1
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  have h2low5pow1 : ((linear η low5)^2).coeff 4=η ((atIndex low5 1)^2):=by
   have eq:=power (linear η low5) (2^1) 1
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  have h3low5pow1 : ((linear η low5)^2).coeff 8=η ((atIndex low5 2)^2):=by
   have eq:=power (linear η low5) (2^2) 1
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  have h4low5pow1 : ((linear η low5)^2).coeff 16=η ((atIndex low5 3)^2):=by
   have eq:=power (linear η low5) (2^3) 1
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  have h5low5pow1 : ((linear η low5)^2).coeff 32=η ((atIndex low5 4)^2):=by
   have eq:=power (linear η low5) (2^4) 1
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  have h6low5pow1 : ((linear η low5)^2).coeff 64=η ((atIndex low5 5)^2):=by
   have eq:=power (linear η low5) (2^5) 1
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  refine ⟨?_,?_,?_,?_,?_⟩
- ·rw[pick112 (sparse_linear η top52) (show Sparse ((linear η base52)^2) from (sparse_linear η base52).twist 1) (show Sparse ((linear η low5)^2) from (sparse_linear η low5).twist 1)]
+ ·rw[uAG9 (ueW η top52) (show Sparse ((linear η base52)^2) from (ueW η base52).twist 1) (show Sparse ((linear η low5)^2) from (ueW η low5).twist 1)]
   simp only[h4top52pow0,h5top52pow0,h6top52pow0,h4base52pow1,h5base52pow1,h6base52pow1,h4low5pow1,h5low5pow1,h6low5pow1,←map_mul,←map_add]
-  exact congrArg η (by decide +kernel)
- ·rw[pick104 (sparse_linear η top52) (show Sparse ((linear η base52)^2) from (sparse_linear η base52).twist 1) (show Sparse ((linear η low5)^2) from (sparse_linear η low5).twist 1)]
+  exact congrArg η (by simp only [← FastBF64.fastMul_eq, FastBF64.pow2_fast, FastBF64.pow4_fast, FastBF64.pow3_fast]; decide +kernel)
+ ·rw[uAG8 (ueW η top52) (show Sparse ((linear η base52)^2) from (ueW η base52).twist 1) (show Sparse ((linear η low5)^2) from (ueW η low5).twist 1)]
   simp only[h3top52pow0,h5top52pow0,h6top52pow0,h3base52pow1,h5base52pow1,h6base52pow1,h3low5pow1,h5low5pow1,h6low5pow1,←map_mul,←map_add]
-  exact congrArg η (by decide +kernel)
- ·rw[pick88 (sparse_linear η top52) (show Sparse ((linear η base52)^2) from (sparse_linear η base52).twist 1) (show Sparse ((linear η low5)^2) from (sparse_linear η low5).twist 1)]
+  exact congrArg η (by simp only [← FastBF64.fastMul_eq, FastBF64.pow2_fast, FastBF64.pow4_fast, FastBF64.pow3_fast]; decide +kernel)
+ ·rw[pick88 (ueW η top52) (show Sparse ((linear η base52)^2) from (ueW η base52).twist 1) (show Sparse ((linear η low5)^2) from (ueW η low5).twist 1)]
   simp only[h3top52pow0,h4top52pow0,h6top52pow0,h3base52pow1,h4base52pow1,h6base52pow1,h3low5pow1,h4low5pow1,h6low5pow1,←map_mul,←map_add]
-  exact congrArg η (by decide +kernel)
- ·rw[pick100 (sparse_linear η top52) (show Sparse ((linear η base52)^2) from (sparse_linear η base52).twist 1) (show Sparse ((linear η low5)^2) from (sparse_linear η low5).twist 1)]
+  exact congrArg η (by simp only [← FastBF64.fastMul_eq, FastBF64.pow2_fast, FastBF64.pow4_fast, FastBF64.pow3_fast]; decide +kernel)
+ ·rw[uAG7 (ueW η top52) (show Sparse ((linear η base52)^2) from (ueW η base52).twist 1) (show Sparse ((linear η low5)^2) from (ueW η low5).twist 1)]
   simp only[h2top52pow0,h5top52pow0,h6top52pow0,h2base52pow1,h5base52pow1,h6base52pow1,h2low5pow1,h5low5pow1,h6low5pow1,←map_mul,←map_add]
-  exact congrArg η (by decide +kernel)
- ·rw[pick84 (sparse_linear η top52) (show Sparse ((linear η base52)^2) from (sparse_linear η base52).twist 1) (show Sparse ((linear η low5)^2) from (sparse_linear η low5).twist 1)]
+  exact congrArg η (by simp only [← FastBF64.fastMul_eq, FastBF64.pow2_fast, FastBF64.pow4_fast, FastBF64.pow3_fast]; decide +kernel)
+ ·rw[pick84 (ueW η top52) (show Sparse ((linear η base52)^2) from (ueW η base52).twist 1) (show Sparse ((linear η low5)^2) from (ueW η low5).twist 1)]
   simp only[h2top52pow0,h4top52pow0,h6top52pow0,h2base52pow1,h4base52pow1,h6base52pow1,h2low5pow1,h4low5pow1,h6low5pow1,←map_mul,←map_add]
-  exact congrArg η (by decide +kernel)
+  exact congrArg η (by simp only [← FastBF64.fastMul_eq, FastBF64.pow2_fast, FastBF64.pow4_fast, FastBF64.pow3_fast]; decide +kernel)
 theorem tile2 (η:BF64 →+* F):
  ((linear η top52)*(linear η base52)*(linear η low5)^4).coeff 112=η (elt 515413194736627773) ∧
  ((linear η top52)*(linear η base52)*(linear η low5)^4).coeff 104=η (elt 14831537734566429823) ∧
@@ -160,61 +160,61 @@ theorem tile2 (η:BF64 →+* F):
  ((linear η top52)*(linear η base52)*(linear η low5)^4).coeff 100=η (elt 13624262735580370923) ∧
  ((linear η top52)*(linear η base52)*(linear η low5)^4).coeff 84=η (elt 2818869037069284184):=by
  have h2top52pow0 : ((linear η top52)).coeff 4=η ((atIndex top52 2)):=by
-  exact coeff_linear η top52 2
+  exact uek η top52 2
  have h3top52pow0 : ((linear η top52)).coeff 8=η ((atIndex top52 3)):=by
-  exact coeff_linear η top52 3
+  exact uek η top52 3
  have h4top52pow0 : ((linear η top52)).coeff 16=η ((atIndex top52 4)):=by
-  exact coeff_linear η top52 4
+  exact uek η top52 4
  have h5top52pow0 : ((linear η top52)).coeff 32=η ((atIndex top52 5)):=by
-  exact coeff_linear η top52 5
+  exact uek η top52 5
  have h6top52pow0 : ((linear η top52)).coeff 64=η ((atIndex top52 6)):=by
-  exact coeff_linear η top52 6
+  exact uek η top52 6
  have h2base52pow0 : ((linear η base52)).coeff 4=η ((atIndex base52 2)):=by
-  exact coeff_linear η base52 2
+  exact uek η base52 2
  have h3base52pow0 : ((linear η base52)).coeff 8=η ((atIndex base52 3)):=by
-  exact coeff_linear η base52 3
+  exact uek η base52 3
  have h4base52pow0 : ((linear η base52)).coeff 16=η ((atIndex base52 4)):=by
-  exact coeff_linear η base52 4
+  exact uek η base52 4
  have h5base52pow0 : ((linear η base52)).coeff 32=η ((atIndex base52 5)):=by
-  exact coeff_linear η base52 5
+  exact uek η base52 5
  have h6base52pow0 : ((linear η base52)).coeff 64=η ((atIndex base52 6)):=by
-  exact coeff_linear η base52 6
+  exact uek η base52 6
  have h2low5pow2 : ((linear η low5)^4).coeff 4=η ((atIndex low5 0)^4):=by
   have eq:=power (linear η low5) (2^0) 2
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  have h3low5pow2 : ((linear η low5)^4).coeff 8=η ((atIndex low5 1)^4):=by
   have eq:=power (linear η low5) (2^1) 2
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  have h4low5pow2 : ((linear η low5)^4).coeff 16=η ((atIndex low5 2)^4):=by
   have eq:=power (linear η low5) (2^2) 2
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  have h5low5pow2 : ((linear η low5)^4).coeff 32=η ((atIndex low5 3)^4):=by
   have eq:=power (linear η low5) (2^3) 2
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  have h6low5pow2 : ((linear η low5)^4).coeff 64=η ((atIndex low5 4)^4):=by
   have eq:=power (linear η low5) (2^4) 2
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  refine ⟨?_,?_,?_,?_,?_⟩
- ·rw[pick112 (sparse_linear η top52) (sparse_linear η base52) (show Sparse ((linear η low5)^4) from (sparse_linear η low5).twist 2)]
+ ·rw[uAG9 (ueW η top52) (ueW η base52) (show Sparse ((linear η low5)^4) from (ueW η low5).twist 2)]
   simp only[h4top52pow0,h5top52pow0,h6top52pow0,h4base52pow0,h5base52pow0,h6base52pow0,h4low5pow2,h5low5pow2,h6low5pow2,←map_mul,←map_add]
-  exact congrArg η (by decide +kernel)
- ·rw[pick104 (sparse_linear η top52) (sparse_linear η base52) (show Sparse ((linear η low5)^4) from (sparse_linear η low5).twist 2)]
+  exact congrArg η (by simp only [← FastBF64.fastMul_eq, FastBF64.pow2_fast, FastBF64.pow4_fast, FastBF64.pow3_fast]; decide +kernel)
+ ·rw[uAG8 (ueW η top52) (ueW η base52) (show Sparse ((linear η low5)^4) from (ueW η low5).twist 2)]
   simp only[h3top52pow0,h5top52pow0,h6top52pow0,h3base52pow0,h5base52pow0,h6base52pow0,h3low5pow2,h5low5pow2,h6low5pow2,←map_mul,←map_add]
-  exact congrArg η (by decide +kernel)
- ·rw[pick88 (sparse_linear η top52) (sparse_linear η base52) (show Sparse ((linear η low5)^4) from (sparse_linear η low5).twist 2)]
+  exact congrArg η (by simp only [← FastBF64.fastMul_eq, FastBF64.pow2_fast, FastBF64.pow4_fast, FastBF64.pow3_fast]; decide +kernel)
+ ·rw[pick88 (ueW η top52) (ueW η base52) (show Sparse ((linear η low5)^4) from (ueW η low5).twist 2)]
   simp only[h3top52pow0,h4top52pow0,h6top52pow0,h3base52pow0,h4base52pow0,h6base52pow0,h3low5pow2,h4low5pow2,h6low5pow2,←map_mul,←map_add]
-  exact congrArg η (by decide +kernel)
- ·rw[pick100 (sparse_linear η top52) (sparse_linear η base52) (show Sparse ((linear η low5)^4) from (sparse_linear η low5).twist 2)]
+  exact congrArg η (by simp only [← FastBF64.fastMul_eq, FastBF64.pow2_fast, FastBF64.pow4_fast, FastBF64.pow3_fast]; decide +kernel)
+ ·rw[uAG7 (ueW η top52) (ueW η base52) (show Sparse ((linear η low5)^4) from (ueW η low5).twist 2)]
   simp only[h2top52pow0,h5top52pow0,h6top52pow0,h2base52pow0,h5base52pow0,h6base52pow0,h2low5pow2,h5low5pow2,h6low5pow2,←map_mul,←map_add]
-  exact congrArg η (by decide +kernel)
- ·rw[pick84 (sparse_linear η top52) (sparse_linear η base52) (show Sparse ((linear η low5)^4) from (sparse_linear η low5).twist 2)]
+  exact congrArg η (by simp only [← FastBF64.fastMul_eq, FastBF64.pow2_fast, FastBF64.pow4_fast, FastBF64.pow3_fast]; decide +kernel)
+ ·rw[pick84 (ueW η top52) (ueW η base52) (show Sparse ((linear η low5)^4) from (ueW η low5).twist 2)]
   simp only[h2top52pow0,h4top52pow0,h6top52pow0,h2base52pow0,h4base52pow0,h6base52pow0,h2low5pow2,h4low5pow2,h6low5pow2,←map_mul,←map_add]
-  exact congrArg η (by decide +kernel)
+  exact congrArg η (by simp only [← FastBF64.fastMul_eq, FastBF64.pow2_fast, FastBF64.pow4_fast, FastBF64.pow3_fast]; decide +kernel)
 theorem tile3 (η:BF64 →+* F):
  ((linear η top52)*(linear η base52)*(linear η low5)^2).coeff 112=η (elt 4763782818202653922) ∧
  ((linear η top52)*(linear η base52)*(linear η low5)^2).coeff 104=η (elt 17995450015709424488) ∧
@@ -222,61 +222,61 @@ theorem tile3 (η:BF64 →+* F):
  ((linear η top52)*(linear η base52)*(linear η low5)^2).coeff 100=η (elt 16964235535127383849) ∧
  ((linear η top52)*(linear η base52)*(linear η low5)^2).coeff 84=η (elt 16416434377726970570):=by
  have h2top52pow0 : ((linear η top52)).coeff 4=η ((atIndex top52 2)):=by
-  exact coeff_linear η top52 2
+  exact uek η top52 2
  have h3top52pow0 : ((linear η top52)).coeff 8=η ((atIndex top52 3)):=by
-  exact coeff_linear η top52 3
+  exact uek η top52 3
  have h4top52pow0 : ((linear η top52)).coeff 16=η ((atIndex top52 4)):=by
-  exact coeff_linear η top52 4
+  exact uek η top52 4
  have h5top52pow0 : ((linear η top52)).coeff 32=η ((atIndex top52 5)):=by
-  exact coeff_linear η top52 5
+  exact uek η top52 5
  have h6top52pow0 : ((linear η top52)).coeff 64=η ((atIndex top52 6)):=by
-  exact coeff_linear η top52 6
+  exact uek η top52 6
  have h2base52pow0 : ((linear η base52)).coeff 4=η ((atIndex base52 2)):=by
-  exact coeff_linear η base52 2
+  exact uek η base52 2
  have h3base52pow0 : ((linear η base52)).coeff 8=η ((atIndex base52 3)):=by
-  exact coeff_linear η base52 3
+  exact uek η base52 3
  have h4base52pow0 : ((linear η base52)).coeff 16=η ((atIndex base52 4)):=by
-  exact coeff_linear η base52 4
+  exact uek η base52 4
  have h5base52pow0 : ((linear η base52)).coeff 32=η ((atIndex base52 5)):=by
-  exact coeff_linear η base52 5
+  exact uek η base52 5
  have h6base52pow0 : ((linear η base52)).coeff 64=η ((atIndex base52 6)):=by
-  exact coeff_linear η base52 6
+  exact uek η base52 6
  have h2low5pow1 : ((linear η low5)^2).coeff 4=η ((atIndex low5 1)^2):=by
   have eq:=power (linear η low5) (2^1) 1
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  have h3low5pow1 : ((linear η low5)^2).coeff 8=η ((atIndex low5 2)^2):=by
   have eq:=power (linear η low5) (2^2) 1
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  have h4low5pow1 : ((linear η low5)^2).coeff 16=η ((atIndex low5 3)^2):=by
   have eq:=power (linear η low5) (2^3) 1
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  have h5low5pow1 : ((linear η low5)^2).coeff 32=η ((atIndex low5 4)^2):=by
   have eq:=power (linear η low5) (2^4) 1
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  have h6low5pow1 : ((linear η low5)^2).coeff 64=η ((atIndex low5 5)^2):=by
   have eq:=power (linear η low5) (2^5) 1
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  refine ⟨?_,?_,?_,?_,?_⟩
- ·rw[pick112 (sparse_linear η top52) (sparse_linear η base52) (show Sparse ((linear η low5)^2) from (sparse_linear η low5).twist 1)]
+ ·rw[uAG9 (ueW η top52) (ueW η base52) (show Sparse ((linear η low5)^2) from (ueW η low5).twist 1)]
   simp only[h4top52pow0,h5top52pow0,h6top52pow0,h4base52pow0,h5base52pow0,h6base52pow0,h4low5pow1,h5low5pow1,h6low5pow1,←map_mul,←map_add]
-  exact congrArg η (by decide +kernel)
- ·rw[pick104 (sparse_linear η top52) (sparse_linear η base52) (show Sparse ((linear η low5)^2) from (sparse_linear η low5).twist 1)]
+  exact congrArg η (by simp only [← FastBF64.fastMul_eq, FastBF64.pow2_fast, FastBF64.pow4_fast, FastBF64.pow3_fast]; decide +kernel)
+ ·rw[uAG8 (ueW η top52) (ueW η base52) (show Sparse ((linear η low5)^2) from (ueW η low5).twist 1)]
   simp only[h3top52pow0,h5top52pow0,h6top52pow0,h3base52pow0,h5base52pow0,h6base52pow0,h3low5pow1,h5low5pow1,h6low5pow1,←map_mul,←map_add]
-  exact congrArg η (by decide +kernel)
- ·rw[pick88 (sparse_linear η top52) (sparse_linear η base52) (show Sparse ((linear η low5)^2) from (sparse_linear η low5).twist 1)]
+  exact congrArg η (by simp only [← FastBF64.fastMul_eq, FastBF64.pow2_fast, FastBF64.pow4_fast, FastBF64.pow3_fast]; decide +kernel)
+ ·rw[pick88 (ueW η top52) (ueW η base52) (show Sparse ((linear η low5)^2) from (ueW η low5).twist 1)]
   simp only[h3top52pow0,h4top52pow0,h6top52pow0,h3base52pow0,h4base52pow0,h6base52pow0,h3low5pow1,h4low5pow1,h6low5pow1,←map_mul,←map_add]
-  exact congrArg η (by decide +kernel)
- ·rw[pick100 (sparse_linear η top52) (sparse_linear η base52) (show Sparse ((linear η low5)^2) from (sparse_linear η low5).twist 1)]
+  exact congrArg η (by simp only [← FastBF64.fastMul_eq, FastBF64.pow2_fast, FastBF64.pow4_fast, FastBF64.pow3_fast]; decide +kernel)
+ ·rw[uAG7 (ueW η top52) (ueW η base52) (show Sparse ((linear η low5)^2) from (ueW η low5).twist 1)]
   simp only[h2top52pow0,h5top52pow0,h6top52pow0,h2base52pow0,h5base52pow0,h6base52pow0,h2low5pow1,h5low5pow1,h6low5pow1,←map_mul,←map_add]
-  exact congrArg η (by decide +kernel)
- ·rw[pick84 (sparse_linear η top52) (sparse_linear η base52) (show Sparse ((linear η low5)^2) from (sparse_linear η low5).twist 1)]
+  exact congrArg η (by simp only [← FastBF64.fastMul_eq, FastBF64.pow2_fast, FastBF64.pow4_fast, FastBF64.pow3_fast]; decide +kernel)
+ ·rw[pick84 (ueW η top52) (ueW η base52) (show Sparse ((linear η low5)^2) from (ueW η low5).twist 1)]
   simp only[h2top52pow0,h4top52pow0,h6top52pow0,h2base52pow0,h4base52pow0,h6base52pow0,h2low5pow1,h4low5pow1,h6low5pow1,←map_mul,←map_add]
-  exact congrArg η (by decide +kernel)
+  exact congrArg η (by simp only [← FastBF64.fastMul_eq, FastBF64.pow2_fast, FastBF64.pow4_fast, FastBF64.pow3_fast]; decide +kernel)
 theorem tile4 (η:BF64 →+* F):
  ((linear η top52)*(linear η low5)*(linear η low5)^2).coeff 112=η (elt 659853487343556307) ∧
  ((linear η top52)*(linear η low5)*(linear η low5)^2).coeff 104=η (elt 12268719832636386239) ∧
@@ -284,62 +284,62 @@ theorem tile4 (η:BF64 →+* F):
  ((linear η top52)*(linear η low5)*(linear η low5)^2).coeff 100=η (elt 16091260822429777432) ∧
  ((linear η top52)*(linear η low5)*(linear η low5)^2).coeff 84=η (elt 17028981701210342382):=by
  have h2top52pow0 : ((linear η top52)).coeff 4=η ((atIndex top52 2)):=by
-  exact coeff_linear η top52 2
+  exact uek η top52 2
  have h3top52pow0 : ((linear η top52)).coeff 8=η ((atIndex top52 3)):=by
-  exact coeff_linear η top52 3
+  exact uek η top52 3
  have h4top52pow0 : ((linear η top52)).coeff 16=η ((atIndex top52 4)):=by
-  exact coeff_linear η top52 4
+  exact uek η top52 4
  have h5top52pow0 : ((linear η top52)).coeff 32=η ((atIndex top52 5)):=by
-  exact coeff_linear η top52 5
+  exact uek η top52 5
  have h6top52pow0 : ((linear η top52)).coeff 64=η ((atIndex top52 6)):=by
-  exact coeff_linear η top52 6
+  exact uek η top52 6
  have h2low5pow0 : ((linear η low5)).coeff 4=η ((atIndex low5 2)):=by
-  exact coeff_linear η low5 2
+  exact uek η low5 2
  have h3low5pow0 : ((linear η low5)).coeff 8=η ((atIndex low5 3)):=by
-  exact coeff_linear η low5 3
+  exact uek η low5 3
  have h4low5pow0 : ((linear η low5)).coeff 16=η ((atIndex low5 4)):=by
-  exact coeff_linear η low5 4
+  exact uek η low5 4
  have h5low5pow0 : ((linear η low5)).coeff 32=η ((atIndex low5 5)):=by
-  exact coeff_linear η low5 5
+  exact uek η low5 5
  have h6low5pow0 : ((linear η low5)).coeff 64=η ((atIndex low5 6)):=by
-  exact coeff_linear η low5 6
+  exact uek η low5 6
  have h2low5pow1 : ((linear η low5)^2).coeff 4=η ((atIndex low5 1)^2):=by
   have eq:=power (linear η low5) (2^1) 1
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  have h3low5pow1 : ((linear η low5)^2).coeff 8=η ((atIndex low5 2)^2):=by
   have eq:=power (linear η low5) (2^2) 1
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  have h4low5pow1 : ((linear η low5)^2).coeff 16=η ((atIndex low5 3)^2):=by
   have eq:=power (linear η low5) (2^3) 1
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  have h5low5pow1 : ((linear η low5)^2).coeff 32=η ((atIndex low5 4)^2):=by
   have eq:=power (linear η low5) (2^4) 1
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  have h6low5pow1 : ((linear η low5)^2).coeff 64=η ((atIndex low5 5)^2):=by
   have eq:=power (linear η low5) (2^5) 1
-  rw[coeff_linear,←map_pow] at eq
+  rw[uek,←map_pow] at eq
   exact eq
  refine ⟨?_,?_,?_,?_,?_⟩
- ·rw[pick112 (sparse_linear η top52) (sparse_linear η low5) (show Sparse ((linear η low5)^2) from (sparse_linear η low5).twist 1)]
+ ·rw[uAG9 (ueW η top52) (ueW η low5) (show Sparse ((linear η low5)^2) from (ueW η low5).twist 1)]
   simp only[h4top52pow0,h5top52pow0,h6top52pow0,h4low5pow0,h5low5pow0,h6low5pow0,h4low5pow1,h5low5pow1,h6low5pow1,←map_mul,←map_add]
-  exact congrArg η (by decide +kernel)
- ·rw[pick104 (sparse_linear η top52) (sparse_linear η low5) (show Sparse ((linear η low5)^2) from (sparse_linear η low5).twist 1)]
+  exact congrArg η (by simp only [← FastBF64.fastMul_eq, FastBF64.pow2_fast, FastBF64.pow4_fast, FastBF64.pow3_fast]; decide +kernel)
+ ·rw[uAG8 (ueW η top52) (ueW η low5) (show Sparse ((linear η low5)^2) from (ueW η low5).twist 1)]
   simp only[h3top52pow0,h5top52pow0,h6top52pow0,h3low5pow0,h5low5pow0,h6low5pow0,h3low5pow1,h5low5pow1,h6low5pow1,←map_mul,←map_add]
-  exact congrArg η (by decide +kernel)
- ·rw[pick88 (sparse_linear η top52) (sparse_linear η low5) (show Sparse ((linear η low5)^2) from (sparse_linear η low5).twist 1)]
+  exact congrArg η (by simp only [← FastBF64.fastMul_eq, FastBF64.pow2_fast, FastBF64.pow4_fast, FastBF64.pow3_fast]; decide +kernel)
+ ·rw[pick88 (ueW η top52) (ueW η low5) (show Sparse ((linear η low5)^2) from (ueW η low5).twist 1)]
   simp only[h3top52pow0,h4top52pow0,h6top52pow0,h3low5pow0,h4low5pow0,h6low5pow0,h3low5pow1,h4low5pow1,h6low5pow1,←map_mul,←map_add]
-  exact congrArg η (by decide +kernel)
- ·rw[pick100 (sparse_linear η top52) (sparse_linear η low5) (show Sparse ((linear η low5)^2) from (sparse_linear η low5).twist 1)]
+  exact congrArg η (by simp only [← FastBF64.fastMul_eq, FastBF64.pow2_fast, FastBF64.pow4_fast, FastBF64.pow3_fast]; decide +kernel)
+ ·rw[uAG7 (ueW η top52) (ueW η low5) (show Sparse ((linear η low5)^2) from (ueW η low5).twist 1)]
   simp only[h2top52pow0,h5top52pow0,h6top52pow0,h2low5pow0,h5low5pow0,h6low5pow0,h2low5pow1,h5low5pow1,h6low5pow1,←map_mul,←map_add]
-  exact congrArg η (by decide +kernel)
- ·rw[pick84 (sparse_linear η top52) (sparse_linear η low5) (show Sparse ((linear η low5)^2) from (sparse_linear η low5).twist 1)]
+  exact congrArg η (by simp only [← FastBF64.fastMul_eq, FastBF64.pow2_fast, FastBF64.pow4_fast, FastBF64.pow3_fast]; decide +kernel)
+ ·rw[pick84 (ueW η top52) (ueW η low5) (show Sparse ((linear η low5)^2) from (ueW η low5).twist 1)]
   simp only[h2top52pow0,h4top52pow0,h6top52pow0,h2low5pow0,h4low5pow0,h6low5pow0,h2low5pow1,h4low5pow1,h6low5pow1,←map_mul,←map_add]
-  exact congrArg η (by decide +kernel)
-theorem separate65 (η:BF64 →+* F) (x y z u v:F)
+  exact congrArg η (by simp only [← FastBF64.fastMul_eq, FastBF64.pow2_fast, FastBF64.pow4_fast, FastBF64.pow3_fast]; decide +kernel)
+theorem uDKu (η:BF64 →+* F) (x y z u v:F)
  (h0:x*η (elt 12920366921436690840)+y*η (elt 1420109269641760990)+z*η (elt 515413194736627773)+u*η (elt 4763782818202653922)+v*η (elt 659853487343556307)=0)
  (h1:x*η (elt 15065229610042406734)+y*η (elt 12005945367384949897)+z*η (elt 14831537734566429823)+u*η (elt 17995450015709424488)+v*η (elt 12268719832636386239)=0)
  (h2:x*η (elt 18390192833814450996)+y*η (elt 1981125913006896719)+z*η (elt 8723272026410266924)+u*η (elt 9019956970791471461)+v*η (elt 7540430999259856312)=0)
@@ -388,15 +388,15 @@ theorem separate65 (η:BF64 →+* F) (x y z u v:F)
    linear_combination η (elt 16304860095463546133) * h0 + η (elt 8347829123372175612) * h1 + η (elt 5257671627417223303) * h2 + η (elt 16259354835231556107) * h3 + η (elt 4352429020051104724) * h4
   simpa only[←map_mul,←map_add,e0,e1,e2,e3,e4,map_one,map_zero,mul_one,mul_zero,zero_add,add_zero] using g
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet.J65
+end ProximityPrize.SubmissionBinaryLower.ucG.J65
 end UnitJRank65
 
 section UnitJExpand65
 section EarlierProof
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 6600
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.J65
-open Polynomial B6444Field Narrow52
+namespace ProximityPrize.SubmissionBinaryLower.ucG.J65
+open Polynomial ucw ukN
 open scoped BigOperators Classical
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
@@ -413,7 +413,7 @@ private theorem stepBit {p:F[X]} (hp:Sparse p) {n:ℕ} (h:p.coeff n≠0):
 theorem stepTop {a b:F[X]} {n:ℕ} (h:(a*b^128).coeff n≠0):
   ∃i j:ℕ,i≤a.natDegree ∧ n=128*j+i:=by
  obtain ⟨i,k,e,hi,hk⟩:=factor h
- obtain ⟨j,hj,_⟩:=support_pow b 7 k hk
+ obtain ⟨j,hj,_⟩:=uiL b 7 k hk
  norm_num at hj
  exact ⟨i,j,le_natDegree_of_ne_zero hi,by omega⟩
 private theorem radix1 {p:F[X]} (hp:Sparse p) {k:ℕ} (nz:(p).coeff k≠0):
@@ -473,7 +473,7 @@ private theorem arithmetic (x y z d u j n m i:ℕ)
   ·exact h
   all_goals rcases di with rfl|rfl|rfl|rfl|rfl<;>omega
  omega
-theorem extract3 {a p q r:F[X]} (ha:a.natDegree≤3) (hp:Sparse p) (hq:Sparse q) (hr:Sparse r)
+theorem uAE2 {a p q r:F[X]} (ha:a.natDegree≤3) (hp:Sparse p) (hq:Sparse q) (hr:Sparse r)
   (b:F[X]) (m n i:ℕ) (cn:n≤3) (di:Digit i)
   (le:(a*b^128).natDegree≤n+128*m):
   (a*b^128*(p*q*r)).coeff (n+128*m+i)=(a*b^128).coeff (n+128*m)*(p*q*r).coeff i:=by
@@ -490,13 +490,13 @@ theorem extract3 {a p q r:F[X]} (ha:a.natDegree≤3) (hp:Sparse p) (hq:Sparse q)
   exact arithmetic _ _ _ _ _ _ _ _ _ vx vy vz rest di (hu.trans ha) cn (ex ▸ hle) (by rw[←ex,←ey];exact eq)
  ·intro h;exact False.elim (h (Finset.mem_antidiagonal.mpr rfl))
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet.J65
+end ProximityPrize.SubmissionBinaryLower.ucG.J65
 end EarlierProof
 
 set_option maxHeartbeats 5000000
 set_option maxRecDepth 6600
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.J65
-open Polynomial B6444Field Narrow52
+namespace ProximityPrize.SubmissionBinaryLower.ucG.J65
+open Polynomial ucw ukN
 open scoped BigOperators Classical
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
@@ -506,7 +506,7 @@ All other products occupy at most two digits at these offsets. -/
 def obstruction (a b c d f g h y l:F[X]):Prop:=
  (a*h+d)*(y*(a^128*l^2+b^128*l+c^128)+(d^128*l^2+f^128*l+g^128))^2+(b*h+f)*(y*(a^128*l^2+b^128*l+c^128)+(d^128*l^2+f^128*l+g^128))*(a^128*l^2+b^128*l+c^128)+(c*h+g)*(a^128*l^2+b^128*l+c^128)^2=0
 variable {a b c d f g h y l:F[X]}
-theorem folded65 (eq:obstruction a b c d f g h y l):
+theorem uCEY (eq:obstruction a b c d f g h y l):
     (a*(a^2)^128)*(h*y^2*l^4)+
     (a*(b^2)^128)*(h*y^2*l^2)+
     (b*(a^2)^128)*(h*y*l^4)+
@@ -571,18 +571,18 @@ theorem read65
     (b*(a^2)^128).coeff (n+128*m)*(h*y*l^4).coeff i+
     (b*(b^2)^128).coeff (n+128*m)*(h*y*l^2).coeff i+
     (b*(a*f+b*d)^128).coeff (n+128*m)*(h*l*l^2).coeff i=0:=by
- have one:Sparse (1:F[X]):=sparse_small (by simp)
+ have one:Sparse (1:F[X]):=u1C (by simp)
  have yy:Sparse (y^2):=sy.twist 1
  have ll:Sparse (l^2):=sl.twist 1
  have ll4:Sparse (l^4):=sl.twist 2
- have g0:=congrArg (fun u:F[X]=>u.coeff (n+128*m+i)) (folded65 eq)
+ have g0:=congrArg (fun u:F[X]=>u.coeff (n+128*m+i)) (uCEY eq)
  simp only[coeff_add,
   coeff_zero,
-  extract3 ha sh yy ll4 (a^2) m n i cn di l0,
-  extract3 ha sh yy ll (b^2) m n i cn di l1,
-  extract3 hb sh sy ll4 (a^2) m n i cn di l2,
-  extract3 hb sh sy ll (b^2) m n i cn di l3,
-  extract3 hb sh sl ll (a*f+b*d) m n i cn di l4,
+  uAE2 ha sh yy ll4 (a^2) m n i cn di l0,
+  uAE2 ha sh yy ll (b^2) m n i cn di l1,
+  uAE2 hb sh sy ll4 (a^2) m n i cn di l2,
+  uAE2 hb sh sy ll (b^2) m n i cn di l3,
+  uAE2 hb sh sl ll (a*f+b*d) m n i cn di l4,
   dead2 ha sh yy (c^2) m n i cn di,
   dead2 hd yy ll4 (a^2) m n i cn di,
   dead2 hd yy ll (b^2) m n i cn di,
@@ -620,15 +620,15 @@ theorem read65
   dead2 hf sl ll (a*f+b*d) m n i cn di,add_zero] at g0
  exact g0
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet.J65
+end ProximityPrize.SubmissionBinaryLower.ucG.J65
 end UnitJExpand65
 
 section UnitJQuart65
 section EarlierProof
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 6600
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.J65
-open Polynomial B6444Field Narrow52
+namespace ProximityPrize.SubmissionBinaryLower.ucG.J65
+open Polynomial ucw ukN
 open scoped BigOperators Classical
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
@@ -640,7 +640,7 @@ private theorem shape {a:F[X]} (ha:a.natDegree≤3) (b:F[X]):
  obtain ⟨ax,bx⟩:=mul_ne_zero_iff.mp hz
  exact ⟨b.natDegree,a.natDegree,ha,by rw[natDegree_mul ax bx,natDegree_pow]⟩
 
-theorem reject65 (η:BF64 →+* F) {a b c d f g:F[X]}
+theorem uDHC (η:BF64 →+* F) {a b c d f g:F[X]}
  (ha:a.natDegree≤3) (hb:b.natDegree≤3) (hc:c.natDegree≤3)
  (hd:d.natDegree≤3) (hf:f.natDegree≤3) (hg:g.natDegree≤4) (nz:a≠0∨b≠0)
  (eq:obstruction a b c d f g (linear η top52) (linear η base52) (linear η low5)): False:=by
@@ -658,10 +658,15 @@ theorem reject65 (η:BF64 →+* F) {a b c d f g:F[X]}
   exact top p (Finset.mem_erase.mpr ⟨z,h⟩)
  simp only [S,Finset.mem_insert,Finset.mem_singleton] at inside
  obtain ⟨m,n,cn,en⟩:∃m n:ℕ,n≤3 ∧ w.natDegree=n+128*m:=by
-  rcases inside with rfl|rfl|rfl|rfl|rfl;exact shape ha _;exact shape ha _;exact shape hb _;exact shape hb _;exact shape hb _
+  rcases inside with rfl|rfl|rfl|rfl|rfl
+  ·exact shape ha _
+  ·exact shape ha _
+  ·exact shape hb _
+  ·exact shape hb _
+  ·exact shape hb _
  rw[en] at cap
- have row := fun i (hi:Digit i) => read65 ha hb hc hd hf hg (sparse_linear η top52)
-  (sparse_linear η base52) (sparse_linear η low5) eq m n i cn hi
+ have row := fun i (hi:Digit i) => read65 ha hb hc hd hf hg (ueW η top52)
+  (ueW η base52) (ueW η low5) eq m n i cn hi
   (cap _ (by simp [S])) (cap _ (by simp [S])) (cap _ (by simp [S])) (cap _ (by simp [S])) (cap _ (by simp [S]))
  obtain ⟨p00,p01,p02,p03,p04⟩:=tile0 η
  obtain ⟨p10,p11,p12,p13,p14⟩:=tile1 η
@@ -678,25 +683,30 @@ theorem reject65 (η:BF64 →+* F) {a b c d f g:F[X]}
  rw[p03,p13,p23,p33,p43] at q3
  have q4:=row 84 (by unfold Digit;decide)
  rw[p04,p14,p24,p34,p44] at q4
- obtain ⟨z0,z1,z2,z3,z4⟩:=separate65 η _ _ _ _ _ q0 q1 q2 q3 q4
+ obtain ⟨z0,z1,z2,z3,z4⟩:=uDKu η _ _ _ _ _ q0 q1 q2 q3 q4
  apply leadingCoeff_ne_zero.mpr nz'
  change w.coeff w.natDegree=0
  rw[en]
- rcases inside with rfl|rfl|rfl|rfl|rfl;exact z0;exact z1;exact z2;exact z3;exact z4
+ rcases inside with rfl|rfl|rfl|rfl|rfl
+ ·exact z0
+ ·exact z1
+ ·exact z2
+ ·exact z3
+ ·exact z4
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet.J65
+end ProximityPrize.SubmissionBinaryLower.ucG.J65
 end EarlierProof
 
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 6600
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.J65
-open Polynomial B6444Field Narrow52
+namespace ProximityPrize.SubmissionBinaryLower.ucG.J65
+open Polynomial ucw ukN
 open scoped BigOperators Classical
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
 
 def form65 (a b c x y:F[X]):F[X]:=a*x^2+b*x*y+c*y^2
-private theorem small65 {x y a r:F[X]} (cp:IsCoprime y x)
+private theorem uAXK {x y a r:F[X]} (cp:IsCoprime y x)
  (dy:1200<y.natDegree) (da:a.natDegree≤1200) (k:ℕ) (e:a*x^k+r*y=0):
  a=0∧r=0:=by
  have w:y∣a*x^k:=⟨-r,by linear_combination e⟩
@@ -708,19 +718,19 @@ private theorem small65 {x y a r:F[X]} (cp:IsCoprime y x)
  rw[z,zero_mul,zero_add] at e
  exact ⟨z,(mul_eq_zero.mp e).resolve_right ny⟩
 
-private theorem clear65 {a b c d f x y:F[X]} (cp:IsCoprime y x)
+private theorem uArs {a b c d f x y:F[X]} (cp:IsCoprime y x)
  (dy:1200<y.natDegree)
  (da:a.natDegree≤1200) (db:b.natDegree≤1200) (dc:c.natDegree≤1200)
  (dd:d.natDegree≤1200) (df:f.natDegree≤1200)
  (eq:a*x^4+b*x^3*y+c*x^2*y^2+d*x*y^3+f*y^4=0):
  a=0∧b=0∧c=0∧d=0∧f=0:=by
- obtain ⟨za,z⟩:=small65 (r:=b*x^3+c*x^2*y+d*x*y^2+f*y^3) cp dy da 4 (by linear_combination eq)
- obtain ⟨zb,z⟩:=small65 (r:=c*x^2+d*x*y+f*y^2) cp dy db 3 (by linear_combination z)
- obtain ⟨zc,z⟩:=small65 (r:=d*x+f*y) cp dy dc 2 (by linear_combination z)
- obtain ⟨zd,zf⟩:=small65 (r:=f) cp dy dd 1 (by linear_combination z)
+ obtain ⟨za,z⟩:=uAXK (r:=b*x^3+c*x^2*y+d*x*y^2+f*y^3) cp dy da 4 (by linear_combination eq)
+ obtain ⟨zb,z⟩:=uAXK (r:=c*x^2+d*x*y+f*y^2) cp dy db 3 (by linear_combination z)
+ obtain ⟨zc,z⟩:=uAXK (r:=d*x+f*y) cp dy dc 2 (by linear_combination z)
+ obtain ⟨zd,zf⟩:=uAXK (r:=f) cp dy dd 1 (by linear_combination z)
  exact ⟨za,zb,zc,zd,zf⟩
 
-theorem specialize65 {A B C₀ D E G a b c d f g x y:F[X]} (cp:IsCoprime y x)
+theorem uDc9 {A B C₀ D E G a b c d f g x y:F[X]} (cp:IsCoprime y x)
  (top:1200<max x.natDegree y.natDegree)
  (dA:A.natDegree≤600)
  (dB:B.natDegree≤600)
@@ -774,11 +784,11 @@ theorem specialize65 {A B C₀ D E G a b c d f g x y:F[X]} (cp:IsCoprime y x)
   ·exact (natDegree_mul_le.trans (Nat.add_le_add dG dc))
  have z:q0=0∧q1=0∧q2=0∧q3=0∧q4=0:=by
   rcases lt_max_iff.mp top with u|u
-  ·obtain ⟨z4,z3,z2,z1,z0⟩:=clear65 cp.symm u h4 h3 h2 h1 h0 (by
+  ·obtain ⟨z4,z3,z2,z1,z0⟩:=uArs cp.symm u h4 h3 h2 h1 h0 (by
     unfold q0 q1 q2 q3 q4
     linear_combination eq)
    exact ⟨z0,z1,z2,z3,z4⟩
-  apply clear65 cp u h0 h1 h2 h3 h4
+  apply uArs cp u h0 h1 h2 h3 h4
   unfold q0 q1 q2 q3 q4
   linear_combination eq
  obtain ⟨z0,z1,z2,z3,z4⟩:=z
@@ -789,5 +799,5 @@ theorem specialize65 {A B C₀ D E G a b c d f g x y:F[X]} (cp:IsCoprime y x)
  unfold q4 at z4
  linear_combination l^4*z0+l^3*z1+l^2*z2+l*z3+z4
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet.J65
+end ProximityPrize.SubmissionBinaryLower.ucG.J65
 end UnitJQuart65

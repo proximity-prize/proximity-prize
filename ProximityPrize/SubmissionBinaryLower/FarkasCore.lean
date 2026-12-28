@@ -1,7 +1,8 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-set_option linter.all false
+import Mathlib.Algebra.Order.Ring.Abs
 set_option Elab.async false
+set_option linter.all false
 /-! Reflexive Farkas certificates for linear integer arithmetic (speed only).
 
 A `linarith only [h₁, …, hₙ]` leaf over `ℤ` is replaced by a plain term `FQ.fN k i h₁ … hₙ`.
@@ -98,8 +99,8 @@ section Sound
 
 /-! Unfolding equations of the recursor-defined functions (all by `rfl`). -/
 theorem get_nil (i : Nat) : get [] i = 0 := rfl
-theorem get_cons_zero (x : Int) (l : List Int) : get (x :: l) 0 = x := rfl
-theorem get_cons_succ (x : Int) (l : List Int) (i : Nat) : get (x :: l) (i + 1) = get l i := rfl
+theorem uCId (x : Int) (l : List Int) : get (x :: l) 0 = x := rfl
+theorem uCIc (x : Int) (l : List Int) (i : Nat) : get (x :: l) (i + 1) = get l i := rfl
 
 variable (env : List Int)
 theorem den_v (i : Nat) : den env (.v i) = get env i := rfl
@@ -111,9 +112,6 @@ theorem den_mulr (a : E) (c : Int) : den env (.mulr a c) = den env a * c := rfl
 theorem den_neg (a : E) : den env (.neg a) = -den env a := rfl
 
 theorem isub (a b : Int) : Int.sub a b = a - b := rfl
-theorem iadd (a b : Int) : Int.add a b = a + b := rfl
-theorem imul (a b : Int) : Int.mul a b = a * b := rfl
-theorem ineg (a : Int) : Int.neg a = -a := rfl
 
 theorem ev_eq_den : ∀ e : E, ev env e = den env e
   | .v i => rfl
@@ -172,11 +170,11 @@ theorem dot_scaleL (c : Int) : ∀ (xs env : List Int), dot (scaleL c xs) env = 
   | x :: xs, [] => by simp [scaleL, dot]
   | x :: xs, e :: es => by simp only [scaleL, dot, dot_scaleL c xs es]; ring
 
-theorem get_eq_dot_unitL : ∀ (i : Nat) (env : List Int), dot (unitL i) env = get env i
+theorem uAwO : ∀ (i : Nat) (env : List Int), dot (unitL i) env = get env i
   | 0, [] => rfl
-  | 0, e :: es => by simp [unitL, dot, get_cons_zero]
+  | 0, e :: es => by simp [unitL, dot, uCId]
   | n + 1, [] => by simp [unitL, dot, get_nil]
-  | n + 1, e :: es => by simp [unitL, dot, get_cons_succ, get_eq_dot_unitL n es]
+  | n + 1, e :: es => by simp [unitL, dot, uCIc, uAwO n es]
 
 def lin : E → List Int
   | .v i => unitL (i + 1)
@@ -189,7 +187,7 @@ def lin : E → List Int
 
 theorem den_eq_lin : ∀ a : E, den env a = dot (lin a) (1 :: env)
   | .v i => by
-    rw [den_v, lin, get_eq_dot_unitL]; rfl
+    rw [den_v, lin, uAwO]; rfl
   | .k c => by simp [den_k, lin, dot]
   | .add a b => by rw [den_add, lin, dot_addL, den_eq_lin a, den_eq_lin b]
   | .sub a b => by
@@ -327,8 +325,8 @@ def combL : List R → List Int → List Int
   | _, _ => []
 
 theorem run_nil (ws : List Int) : run env [] ws = (0, 0, true) := rfl
-theorem run_cons_nil (r : R) (rs : List R) : run env (r :: rs) [] = (0, 0, true) := rfl
-theorem run_cons_cons (r : R) (rs : List R) (w : Int) (ws : List Int) :
+theorem uDJ0 (r : R) (rs : List R) : run env (r :: rs) [] = (0, 0, true) := rfl
+theorem uAHt (r : R) (rs : List R) (w : Int) (ws : List Int) :
     run env (r :: rs) (w :: ws) =
       (Int.add (run env rs ws).1 (Int.mul w (val env r)),
         Nat.add (run env rs ws).2.1 (Nat.mul w.natAbs (rn r)),
@@ -336,24 +334,24 @@ theorem run_cons_cons (r : R) (rs : List R) (w : Int) (ws : List Int) :
 
 theorem run_fst : ∀ (rs : List R) (ws : List Int), (run env rs ws).1 = dot (combL rs ws) (1 :: env)
   | [], ws => by rw [run_nil]; cases ws <;> simp [combL, dot]
-  | r :: rs, [] => by rw [run_cons_nil]; simp [combL, dot]
+  | r :: rs, [] => by rw [uDJ0]; simp [combL, dot]
   | r :: rs, w :: ws => by
-    rw [run_cons_cons, combL, dot_addL, dot_scaleL, ← run_fst rs ws, ← val_eq]; rfl
+    rw [uAHt, combL, dot_addL, dot_scaleL, ← run_fst rs ws, ← val_eq]; rfl
 
 theorem run_bnd : ∀ (rs : List R) (ws : List Int), bnd (run env rs ws).2.1 (combL rs ws)
   | [], ws => by cases ws <;> simp [combL, bnd]
   | r :: rs, [] => by simp [combL, bnd]
   | r :: rs, w :: ws => by
-    rw [run_cons_cons, combL]
+    rw [uAHt, combL]
     exact bnd_addL (run_bnd rs ws) (bnd_scaleL w (bnd_nfL r))
 
-theorem run_bnd_indep (env' : List Int) : ∀ (rs : List R) (ws : List Int),
+theorem uDJz (env' : List Int) : ∀ (rs : List R) (ws : List Int),
     (run env rs ws).2 = (run env' rs ws).2
   | [], ws => rfl
   | r :: rs, [] => rfl
   | r :: rs, w :: ws => by
-    rw [run_cons_cons, run_cons_cons]
-    have := run_bnd_indep env' rs ws
+    rw [uAHt, uAHt]
+    have := uDJz env' rs ws
     simp only [Prod.ext_iff] at this
     simp [this.1, this.2]
 
@@ -365,7 +363,7 @@ theorem run_nonneg (envB : List Int) : ∀ (rs : List R) (ws : List Int), All en
   | r :: rs, [], _, _ => by simp [combL, dot]
   | r :: rs, w :: ws, h, hok => by
     rw [All_cons] at h
-    rw [run_cons_cons] at hok
+    rw [uAHt] at hok
     simp only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at hok
     have ih := run_nonneg envB rs ws h.2 hok.2
     have hv := val_nonneg env r h.1
@@ -379,7 +377,6 @@ def geoL (B : Int) : Nat → Int → List Int
   | 0, _ => []
   | n + 1, p => p :: geoL B n (p * B)
 
-theorem isGeo_nil (B p : Int) : isGeo B p [] = true := rfl
 theorem isGeo_cons (B p x : Int) (l : List Int) :
     isGeo B p (x :: l) = (decide (x = p) && isGeo B (Int.mul p B) l) := rfl
 
@@ -392,14 +389,14 @@ theorem isGeo_eq (B : Int) : ∀ (l : List Int) (p : Int), isGeo B p l = true �
     rw [List.length_cons, geoL, h.1]
     exact congrArg (List.cons p) ih
 
-theorem dot_geoL_mul (B : Int) : ∀ (n : Nat) (g : List Int) (p q : Int),
+theorem uAdr (B : Int) : ∀ (n : Nat) (g : List Int) (p q : Int),
     dot g (geoL B n (p * q)) = p * dot g (geoL B n q)
   | 0, g, p, q => by cases g <;> simp [geoL, dot]
   | n + 1, [], p, q => by simp [geoL, dot]
   | n + 1, x :: g, p, q => by
-    rw [geoL, geoL, dot, dot, mul_assoc, dot_geoL_mul B n g p (q * B)]; ring
+    rw [geoL, geoL, dot, dot, mul_assoc, uAdr B n g p (q * B)]; ring
 
-theorem zero_of_small (B h a : Int) (M : Nat) (hB : 2 * (M : Int) < B) (ha : a.natAbs ≤ M)
+theorem uBQb (B h a : Int) (M : Nat) (hB : 2 * (M : Int) < B) (ha : a.natAbs ≤ M)
     (hs : (a + B * h).natAbs ≤ M) : h = 0 := by
   rcases lt_trichotomy h 0 with hl | he | hg
   · have : B * h ≤ -B := by nlinarith
@@ -408,7 +405,7 @@ theorem zero_of_small (B h a : Int) (M : Nat) (hB : 2 * (M : Int) < B) (ha : a.n
   · have : B ≤ B * h := by nlinarith
     omega
 
-theorem dot_zero_of_horner (B : Int) (M : Nat) (hB : 2 * (M : Int) < B) :
+theorem uAtz (B : Int) (M : Nat) (hB : 2 * (M : Int) < B) :
     ∀ (n : Nat) (g : List Int), bnd M g → dot g (geoL B n 1) = 0 →
       ∀ e : List Int, e.length = n → dot g e = 0
   | 0, g, _, _, e, he => by
@@ -416,15 +413,15 @@ theorem dot_zero_of_horner (B : Int) (M : Nat) (hB : 2 * (M : Int) < B) :
   | n + 1, [], _, _, e, _ => by cases e <;> rfl
   | n + 1, a :: g, hb, h0, e, he => by
     rw [bnd_cons] at hb
-    rw [geoL, dot, mul_one, show (1 : Int) * B = B * 1 by ring, dot_geoL_mul] at h0
-    have hz := zero_of_small B (dot g (geoL B n 1)) a M hB hb.1 (by rw [h0]; simp)
+    rw [geoL, dot, mul_one, show (1 : Int) * B = B * 1 by ring, uAdr] at h0
+    have hz := uBQb B (dot g (geoL B n 1)) a M hB hb.1 (by rw [h0]; simp)
     rw [hz] at h0
     have ha : a = 0 := by simpa using h0
     cases e with
     | nil => simp at he
     | cons x e =>
       simp only [List.length_cons, Nat.add_right_cancel_iff] at he
-      rw [dot, ha, dot_zero_of_horner B M hB n g hb.2 hz e he]; simp
+      rw [dot, ha, uAtz B M hB n g hb.2 hz e he]; simp
 
 theorem fin_eq (B V : Int) (m : Nat) (ok : Bool) :
     fin B (V, m, ok) = (ok && decide (V < 0) && decide (Int.neg V ≤ (m : Int)) && decide (2 * (m : Int) < B)) :=
@@ -458,48 +455,23 @@ theorem refuteB (env envB : List Int) (B : Int) (rs : List R) (ws : List Int) (h
   | cons c g =>
     rw [bnd_cons] at hM
     have hV' : V = c + dot g envB := by rw [hV, dot, mul_one]
-    have hmul := dot_geoL_mul B envB.length g B 1
+    have hmul := uAdr B envB.length g B 1
     rw [mul_one] at hmul
     have hgB : dot g envB = B * dot g (geoL B envB.length 1) := by
       rw [← hmul]; exact congrArg (dot g) hgeo'
     rw [hgB] at hV'
-    have hz := zero_of_small B (dot g (geoL B envB.length 1)) c m hB hM.1 (by rw [← hV']; omega)
-    have hzero := dot_zero_of_horner B m hB envB.length g hM.2 hz env hlen
+    have hz := uBQb B (dot g (geoL B envB.length 1)) c m hB hM.1 (by rw [← hV']; omega)
+    have hzero := uAtz B m hB envB.length g hM.2 hz env hlen
     rw [dot, mul_one, hzero, add_zero] at h0
     rw [hz, mul_zero, add_zero] at hV'
     omega
 
-theorem prove_le (env envB : List Int) (B : Int) (a b : E) (rs : List R) (ws : List Int)
-    (h : All env rs) (hlen : env.length = envB.length)
-    (hc : checkB envB B (.lt b a :: rs) ws = true) : den env a ≤ den env b := by
-  by_contra hn
-  exact refuteB env envB B (.lt b a :: rs) ws ⟨by simp only [rden]; omega, h⟩ hlen hc
 
-theorem prove_lt (env envB : List Int) (B : Int) (a b : E) (rs : List R) (ws : List Int)
-    (h : All env rs) (hlen : env.length = envB.length)
-    (hc : checkB envB B (.le b a :: rs) ws = true) : den env a < den env b := by
-  by_contra hn
-  exact refuteB env envB B (.le b a :: rs) ws ⟨by simp only [rden]; omega, h⟩ hlen hc
 
-theorem prove_ge (env envB : List Int) (B : Int) (a b : E) (rs : List R) (ws : List Int)
-    (h : All env rs) (hlen : env.length = envB.length)
-    (hc : checkB envB B (.lt a b :: rs) ws = true) : den env a ≥ den env b := by
-  by_contra hn
-  exact refuteB env envB B (.lt a b :: rs) ws ⟨by simp only [rden]; omega, h⟩ hlen hc
 
-theorem prove_gt (env envB : List Int) (B : Int) (a b : E) (rs : List R) (ws : List Int)
-    (h : All env rs) (hlen : env.length = envB.length)
-    (hc : checkB envB B (.le a b :: rs) ws = true) : den env a > den env b := by
-  by_contra hn
-  exact refuteB env envB B (.le a b :: rs) ws ⟨by simp only [rden]; omega, h⟩ hlen hc
 
-theorem prove_eq (env envB : List Int) (B : Int) (a b : E) (rs : List R) (ws ws' : List Int)
-    (h : All env rs) (hlen : env.length = envB.length)
-    (hc : checkB envB B (.lt b a :: rs) ws = true) (hc' : checkB envB B (.lt a b :: rs) ws' = true) :
-    den env a = den env b :=
-  le_antisymm (prove_le env envB B a b rs ws h hlen hc) (prove_le env envB B b a rs ws' h hlen hc')
 
-theorem prove_false (env envB : List Int) (B : Int) (rs : List R) (ws : List Int) (h : All env rs)
+theorem uDAb (env envB : List Int) (B : Int) (rs : List R) (ws : List Int) (h : All env rs)
     (hlen : env.length = envB.length) (hc : checkB envB B rs ws = true) : False :=
   refuteB env envB B rs ws h hlen hc
 
@@ -512,42 +484,21 @@ The evaluation point is `geoList B N B = [B, B², …, Bᴺ]`, and the kernel ch
 noncomputable def geoList (B : Int) (n : Nat) (p : Int) : List Int :=
   @Nat.rec (fun _ => Int → List Int) (fun _ => []) (fun _ ih p => p :: ih (Int.mul p B)) n p
 
-theorem geoList_length (B : Int) : ∀ (n : Nat) (p : Int), (geoList B n p).length = n
+theorem uAwM (B : Int) : ∀ (n : Nat) (p : Int), (geoList B n p).length = n
   | 0, _ => rfl
   | n + 1, p => by
     show (p :: geoList B n (Int.mul p B)).length = n + 1
-    rw [List.length_cons, geoList_length B n]
+    rw [List.length_cons, uAwM B n]
 
-theorem proveG_le (env : List Int) (N : Nat) (B : Int) (a b : E) (rs : List R) (ws : List Int)
-    (h : All env rs) (hlen : env.length = N)
-    (hc : checkB (geoList B N B) B (.lt b a :: rs) ws = true) : den env a ≤ den env b :=
-  prove_le env (geoList B N B) B a b rs ws h (by rw [geoList_length]; exact hlen) hc
 
-theorem proveG_lt (env : List Int) (N : Nat) (B : Int) (a b : E) (rs : List R) (ws : List Int)
-    (h : All env rs) (hlen : env.length = N)
-    (hc : checkB (geoList B N B) B (.le b a :: rs) ws = true) : den env a < den env b :=
-  prove_lt env (geoList B N B) B a b rs ws h (by rw [geoList_length]; exact hlen) hc
 
-theorem proveG_ge (env : List Int) (N : Nat) (B : Int) (a b : E) (rs : List R) (ws : List Int)
-    (h : All env rs) (hlen : env.length = N)
-    (hc : checkB (geoList B N B) B (.lt a b :: rs) ws = true) : den env a ≥ den env b :=
-  prove_ge env (geoList B N B) B a b rs ws h (by rw [geoList_length]; exact hlen) hc
 
-theorem proveG_gt (env : List Int) (N : Nat) (B : Int) (a b : E) (rs : List R) (ws : List Int)
-    (h : All env rs) (hlen : env.length = N)
-    (hc : checkB (geoList B N B) B (.le a b :: rs) ws = true) : den env a > den env b :=
-  prove_gt env (geoList B N B) B a b rs ws h (by rw [geoList_length]; exact hlen) hc
 
-theorem proveG_eq (env : List Int) (N : Nat) (B : Int) (a b : E) (rs : List R) (ws ws' : List Int)
-    (h : All env rs) (hlen : env.length = N)
-    (hc : checkB (geoList B N B) B (.lt b a :: rs) ws = true)
-    (hc' : checkB (geoList B N B) B (.lt a b :: rs) ws' = true) : den env a = den env b :=
-  prove_eq env (geoList B N B) B a b rs ws ws' h (by rw [geoList_length]; exact hlen) hc hc'
 
-theorem proveG_false (env : List Int) (N : Nat) (B : Int) (rs : List R) (ws : List Int)
+theorem uAkm (env : List Int) (N : Nat) (B : Int) (rs : List R) (ws : List Int)
     (h : All env rs) (hlen : env.length = N)
     (hc : checkB (geoList B N B) B rs ws = true) : False :=
-  prove_false env (geoList B N B) B rs ws h (by rw [geoList_length]; exact hlen) hc
+  uDAb env (geoList B N B) B rs ws h (by rw [uAwM]; exact hlen) hc
 
 
 /-! ## Certificate chunks
@@ -567,9 +518,384 @@ structure C where
 def bb (n : Nat) : Int :=
   if n ≤ 10 then 2147483648 else if 22 ≤ n then 33554432 else 72057594037927936
 
+
+/-! ## Fast Pure-Nat GMP `okC` (zero `geoList`, zero `Int` arithmetic, skips `w = 0`) -/
+section FastOKC
+
+private abbrev ZVec := Nat → Int
+private abbrev ZForm := ZVec → Int
+private def ztail (x : ZVec) : ZVec := fun i => x (i + 1)
+private noncomputable def zinputs (env : List Int) : ZVec
+  | 0 => 1
+  | i + 1 => get env i
+
+private inductive FitsZ (B : Int) : Int → Int → ZForm → Prop
+  | done {r : Int} (h : 0 ≤ r) : FitsZ B 0 r (fun _ => 0)
+  | put {p r : Int} {f : ZForm} (a : Int) (ha : |a| ≤ r) (h : FitsZ B p r f) :
+      FitsZ B (a + B * p) r (fun x => a * x 0 + f (ztail x))
+
+private theorem FitsZ.weaken {B p r s f} (u : FitsZ B p r f) (h : r ≤ s) : FitsZ B p s f := by
+  induction u with
+  | done hn => exact .done (hn.trans h)
+  | put a ha _ ih => exact .put a (ha.trans h) (ih h)
+
+private theorem FitsZ.total {B p q r t f g} (u : FitsZ B p r f) (v : FitsZ B q t g) :
+    FitsZ B (p + q) (r + t) (fun x => f x + g x) := by
+  induction u generalizing q g t with
+  | done h =>
+    simp only [zero_add]
+    exact v.weaken (le_add_of_nonneg_left h)
+  | @put p r f a ha u ih =>
+    cases v with
+    | done ht =>
+      simp only [add_zero]
+      exact (FitsZ.put a ha u).weaken (le_add_of_nonneg_right ht)
+    | @put q t g b hb v =>
+      have h := FitsZ.put (a + b) ((abs_add_le a b).trans (add_le_add ha hb)) (ih v)
+      rw [show a + B * p + (b + B * q) = a + b + B * (p + q) by ring]
+      convert h using 1
+      funext x; ring
+
+private theorem FitsZ.scale {B p r f} (k : Int) (u : FitsZ B p r f) :
+    FitsZ B (k * p) (|k| * r) (fun x => k * f x) := by
+  induction u with
+  | done h =>
+    simp only [mul_zero]
+    exact .done (mul_nonneg (abs_nonneg _) h)
+  | @put p r f a ha _ ih =>
+    have h := FitsZ.put (k * a) (by rw [abs_mul]; exact mul_le_mul_of_nonneg_left ha (abs_nonneg _)) ih
+    rw [show k * (a + B * p) = k * a + B * (k * p) by ring]
+    convert h using 1
+    funext x; ring
+
+private theorem FitsZ.zero {B p r f} (u : FitsZ B p r f) (hB : 0 < B) (bound : r < B)
+    (bal : p = 0) (x : ZVec) : f x = 0 := by
+  induction u generalizing x with
+  | done => rfl
+  | @put p r f a ha _ ih =>
+    have t := abs_lt.mp (lt_of_le_of_lt ha bound)
+    have z : a = 0 ∧ p = 0 := by
+      have h1 : B * p = -a := by linarith
+      have h2 : p = 0 := by
+        by_contra hp
+        rcases lt_or_gt_of_ne hp with hlt | hgt
+        · nlinarith
+        · nlinarith
+      subst h2; exact ⟨by linarith, rfl⟩
+    simp only [z.1, zero_mul, zero_add]
+    exact ih bound z.2 _
+
+private theorem FitsZ.atom (B c : Int) : FitsZ B c |c| (fun x => c * x 0) := by
+  simpa using FitsZ.put (B := B) c le_rfl (.done (abs_nonneg _))
+
+private theorem FitsZ.coeff (B : Int) : ∀ i : Nat, FitsZ B (B ^ i) 1 (fun x => x i)
+  | 0 => by
+    have a := FitsZ.put (B := B) 1 (show |(1 : Int)| ≤ 1 by decide) (.done (by decide))
+    simpa using a
+  | i + 1 => by
+    have a := FitsZ.put (B := B) 0 (show |(0 : Int)| ≤ 1 by decide) (FitsZ.coeff B i)
+    simpa [ztail, pow_succ'] using a
+
+private structure ZN3 where
+  p : Nat
+  n : Nat
+  r : Nat
+
+private noncomputable def evNZ (sh : Nat) (e : E) : ZN3 :=
+  @E.rec (fun _ => ZN3)
+    (fun i => ⟨Nat.shiftLeft 1 (Nat.mul sh (Nat.succ i)), 0, 1⟩)
+    (fun c => @Int.casesOn (fun _ => ZN3) c
+      (fun m => ⟨m, 0, m⟩)
+      (fun m => let m' := Nat.succ m; ⟨0, m', m'⟩))
+    (fun _ _ a b => @ZN3.casesOn (fun _ => ZN3) a fun ap an ar =>
+      @ZN3.casesOn (fun _ => ZN3) b fun bp bn br =>
+        ⟨Nat.add ap bp, Nat.add an bn, Nat.add ar br⟩)
+    (fun _ _ a b => @ZN3.casesOn (fun _ => ZN3) a fun ap an ar =>
+      @ZN3.casesOn (fun _ => ZN3) b fun bp bn br =>
+        ⟨Nat.add ap bn, Nat.add an bp, Nat.add ar br⟩)
+    (fun c _ a => @Int.casesOn (fun _ => ZN3) c
+      (fun m => @ZN3.casesOn (fun _ => ZN3) a fun ap an ar => ⟨Nat.mul m ap, Nat.mul m an, Nat.mul m ar⟩)
+      (fun m => let m' := Nat.succ m; @ZN3.casesOn (fun _ => ZN3) a fun ap an ar => ⟨Nat.mul m' an, Nat.mul m' ap, Nat.mul m' ar⟩))
+    (fun _ c a => @Int.casesOn (fun _ => ZN3) c
+      (fun m => @ZN3.casesOn (fun _ => ZN3) a fun ap an ar => ⟨Nat.mul m ap, Nat.mul m an, Nat.mul m ar⟩)
+      (fun m => let m' := Nat.succ m; @ZN3.casesOn (fun _ => ZN3) a fun ap an ar => ⟨Nat.mul m' an, Nat.mul m' ap, Nat.mul m' ar⟩))
+    (fun _ a => @ZN3.casesOn (fun _ => ZN3) a fun ap an ar => ⟨an, ap, ar⟩)
+    e
+
+private noncomputable def valNZ (sh : Nat) (r : R) : ZN3 :=
+  @R.casesOn (fun _ => ZN3) r
+    (fun a b => @ZN3.casesOn (fun _ => ZN3) (evNZ sh a) fun ap an ar =>
+      @ZN3.casesOn (fun _ => ZN3) (evNZ sh b) fun bp bn br =>
+        ⟨Nat.add ap bn, Nat.add an bp, Nat.add ar br⟩)
+    (fun a b => @ZN3.casesOn (fun _ => ZN3) (evNZ sh a) fun ap an ar =>
+      @ZN3.casesOn (fun _ => ZN3) (evNZ sh b) fun bp bn br =>
+        ⟨Nat.succ (Nat.add ap bn), Nat.add an bp, Nat.succ (Nat.add ar br)⟩)
+    (fun a b => @ZN3.casesOn (fun _ => ZN3) (evNZ sh a) fun ap an ar =>
+      @ZN3.casesOn (fun _ => ZN3) (evNZ sh b) fun bp bn br =>
+        ⟨Nat.add bp an, Nat.add bn ap, Nat.add ar br⟩)
+    (fun a b => @ZN3.casesOn (fun _ => ZN3) (evNZ sh a) fun ap an ar =>
+      @ZN3.casesOn (fun _ => ZN3) (evNZ sh b) fun bp bn br =>
+        ⟨Nat.succ (Nat.add bp an), Nat.add bn ap, Nat.succ (Nat.add ar br)⟩)
+    (fun a b => @ZN3.casesOn (fun _ => ZN3) (evNZ sh a) fun ap an ar =>
+      @ZN3.casesOn (fun _ => ZN3) (evNZ sh b) fun bp bn br =>
+        ⟨Nat.add ap bn, Nat.add an bp, Nat.add ar br⟩)
+
+private def CanZ (env : List Int) (B v rad : Int) : Prop :=
+  ∃ f : ZForm, FitsZ B v rad f ∧ f (zinputs env) ≤ 0
+
+private theorem evNZ_v (sh i : Nat) : evNZ sh (.v i) = ⟨Nat.shiftLeft 1 (Nat.mul sh (Nat.succ i)), 0, 1⟩ := rfl
+private theorem evNZ_k (sh : Nat) (c : Int) : evNZ sh (.k c) = @Int.casesOn (fun _ => ZN3) c (fun m => ⟨m, 0, m⟩) (fun m => let m' := Nat.succ m; ⟨0, m', m'⟩) := rfl
+private theorem evNZ_add (sh : Nat) (a b : E) : evNZ sh (.add a b) =
+    @ZN3.casesOn (fun _ => ZN3) (evNZ sh a) (fun ap an ar =>
+      @ZN3.casesOn (fun _ => ZN3) (evNZ sh b) fun bp bn br => ⟨Nat.add ap bp, Nat.add an bn, Nat.add ar br⟩) := rfl
+private theorem evNZ_sub (sh : Nat) (a b : E) : evNZ sh (.sub a b) =
+    @ZN3.casesOn (fun _ => ZN3) (evNZ sh a) (fun ap an ar =>
+      @ZN3.casesOn (fun _ => ZN3) (evNZ sh b) fun bp bn br => ⟨Nat.add ap bn, Nat.add an bp, Nat.add ar br⟩) := rfl
+private theorem evNZ_mul (sh : Nat) (c : Int) (a : E) : evNZ sh (.mul c a) =
+    @Int.casesOn (fun _ => ZN3) c
+      (fun m => @ZN3.casesOn (fun _ => ZN3) (evNZ sh a) fun ap an ar => ⟨Nat.mul m ap, Nat.mul m an, Nat.mul m ar⟩)
+      (fun m => let m' := Nat.succ m; @ZN3.casesOn (fun _ => ZN3) (evNZ sh a) fun ap an ar => ⟨Nat.mul m' an, Nat.mul m' ap, Nat.mul m' ar⟩) := rfl
+private theorem evNZ_mulr (sh : Nat) (a : E) (c : Int) : evNZ sh (.mulr a c) =
+    @Int.casesOn (fun _ => ZN3) c
+      (fun m => @ZN3.casesOn (fun _ => ZN3) (evNZ sh a) fun ap an ar => ⟨Nat.mul m ap, Nat.mul m an, Nat.mul m ar⟩)
+      (fun m => let m' := Nat.succ m; @ZN3.casesOn (fun _ => ZN3) (evNZ sh a) fun ap an ar => ⟨Nat.mul m' an, Nat.mul m' ap, Nat.mul m' ar⟩) := rfl
+private theorem evNZ_neg (sh : Nat) (a : E) : evNZ sh (.neg a) =
+    @ZN3.casesOn (fun _ => ZN3) (evNZ sh a) (fun ap an ar => ⟨an, ap, ar⟩) := rfl
+
+private theorem evNZ_fits (env : List Int) (sh : Nat) : ∀ e : E,
+    ∃ f : ZForm, FitsZ ((2 : Int) ^ sh) ((evNZ sh e).p - (evNZ sh e).n) (evNZ sh e).r f ∧
+      f (zinputs env) = den env e
+  | .v i => by
+    rw [evNZ_v]
+    refine ⟨fun x => x (i + 1), ?_, rfl⟩
+    change FitsZ ((2 : Int) ^ sh) (((1 <<< (sh * (i + 1)) : Nat) : Int) - (0 : Nat)) (1 : Nat) _
+    rw [Nat.shiftLeft_eq, one_mul, Nat.cast_zero, sub_zero, Nat.cast_one, Nat.cast_pow, pow_mul]
+    exact FitsZ.coeff ((2 : Int) ^ sh) (i + 1)
+  | .k c => by
+    rw [evNZ_k]
+    cases c with
+    | ofNat m =>
+      refine ⟨fun x => (m : Int) * x 0, ?_, by simp [den, zinputs]⟩
+      change FitsZ ((2 : Int) ^ sh) ((m : Int) - (0 : Nat)) (m : Nat) _
+      simpa using FitsZ.atom ((2 : Int) ^ sh) (m : Int)
+    | negSucc m =>
+      refine ⟨fun x => (Int.negSucc m) * x 0, ?_, by simp [den, zinputs]⟩
+      change FitsZ ((2 : Int) ^ sh) ((0 : Nat) - ((Nat.succ m : Nat) : Int)) ((Nat.succ m : Nat) : Int) _
+      have h := FitsZ.atom ((2 : Int) ^ sh) (Int.negSucc m)
+      rw [abs_of_neg (Int.negSucc_lt_zero m)] at h
+      convert h using 1
+      · rw [Int.negSucc_eq]; push_cast; ring
+      · rw [Int.negSucc_eq]; push_cast; ring
+  | .add a b => by
+    obtain ⟨fa, hfa, eva⟩ := evNZ_fits env sh a
+    obtain ⟨fb, hfb, evb⟩ := evNZ_fits env sh b
+    rw [evNZ_add]
+    cases h1 : evNZ sh a with | mk ap an ar =>
+    cases h2 : evNZ sh b with | mk bp bn br =>
+    rw [h1] at hfa; rw [h2] at hfb; dsimp only at hfa hfb ⊢
+    refine ⟨fun x => fa x + fb x, ?_, by simp [den, eva, evb]⟩
+    convert hfa.total hfb using 1 <;> simp only [Nat.add_eq, Nat.cast_add] <;> ring
+  | .sub a b => by
+    obtain ⟨fa, hfa, eva⟩ := evNZ_fits env sh a
+    obtain ⟨fb, hfb, evb⟩ := evNZ_fits env sh b
+    rw [evNZ_sub]
+    cases h1 : evNZ sh a with | mk ap an ar =>
+    cases h2 : evNZ sh b with | mk bp bn br =>
+    rw [h1] at hfa; rw [h2] at hfb; dsimp only at hfa hfb ⊢
+    refine ⟨fun x => fa x + (-1) * fb x, ?_, by simp [den, eva, evb]; ring⟩
+    convert hfa.total (hfb.scale (-1)) using 1 <;> simp only [Nat.add_eq, Nat.cast_add, abs_neg, abs_one, one_mul] <;> ring
+  | .mul c a => by
+    obtain ⟨fa, hfa, eva⟩ := evNZ_fits env sh a
+    rw [evNZ_mul]
+    cases h1 : evNZ sh a with | mk ap an ar =>
+    rw [h1] at hfa; dsimp only at hfa
+    cases c with
+    | ofNat m =>
+      dsimp only
+      refine ⟨fun x => (m : Int) * fa x, ?_, by simp [den, eva]⟩
+      convert hfa.scale (m : Int) using 1
+      · simp only [Nat.mul_eq, Nat.cast_mul]; ring
+      · simp only [Nat.mul_eq, Nat.cast_mul, abs_of_nonneg (Int.natCast_nonneg m)]
+    | negSucc m =>
+      dsimp only
+      refine ⟨fun x => Int.negSucc m * fa x, ?_, by simp [den, eva]⟩
+      convert hfa.scale (Int.negSucc m) using 1
+      · simp only [Nat.mul_eq, Nat.cast_mul, Int.negSucc_eq]; push_cast; ring
+      · rw [abs_of_neg (Int.negSucc_lt_zero m), Int.negSucc_eq]; simp only [Nat.mul_eq, Nat.cast_mul]; push_cast; ring
+  | .mulr a c => by
+    obtain ⟨fa, hfa, eva⟩ := evNZ_fits env sh a
+    rw [evNZ_mulr]
+    cases h1 : evNZ sh a with | mk ap an ar =>
+    rw [h1] at hfa; dsimp only at hfa
+    cases c with
+    | ofNat m =>
+      dsimp only
+      refine ⟨fun x => (m : Int) * fa x, ?_, by simp [den, eva, mul_comm]⟩
+      convert hfa.scale (m : Int) using 1
+      · simp only [Nat.mul_eq, Nat.cast_mul]; ring
+      · simp only [Nat.mul_eq, Nat.cast_mul, abs_of_nonneg (Int.natCast_nonneg m)]
+    | negSucc m =>
+      dsimp only
+      refine ⟨fun x => Int.negSucc m * fa x, ?_, by simp [den, eva, mul_comm]⟩
+      convert hfa.scale (Int.negSucc m) using 1
+      · simp only [Nat.mul_eq, Nat.cast_mul, Int.negSucc_eq]; push_cast; ring
+      · rw [abs_of_neg (Int.negSucc_lt_zero m), Int.negSucc_eq]; simp only [Nat.mul_eq, Nat.cast_mul]; push_cast; ring
+  | .neg a => by
+    obtain ⟨fa, hfa, eva⟩ := evNZ_fits env sh a
+    rw [evNZ_neg]
+    cases h1 : evNZ sh a with | mk ap an ar =>
+    rw [h1] at hfa; dsimp only at hfa ⊢
+    refine ⟨fun x => (-1) * fa x, ?_, by simp [den, eva]⟩
+    convert hfa.scale (-1) using 1 <;> simp [abs_neg, abs_one] <;> ring
+
+private theorem valNZ_pos {env : List Int} {sh : Nat} {r : R} (hr : rden env r) :
+    CanZ env ((2 : Int) ^ sh) ((valNZ sh r).p - (valNZ sh r).n) (valNZ sh r).r := by
+  cases r with
+  | le a b =>
+    obtain ⟨fa, hfa, eva⟩ := evNZ_fits env sh a; obtain ⟨fb, hfb, evb⟩ := evNZ_fits env sh b
+    dsimp only [valNZ]; cases h1 : evNZ sh a; cases h2 : evNZ sh b
+    rw [h1] at hfa; rw [h2] at hfb; dsimp only at hfa hfb ⊢
+    refine ⟨fun x => fa x + (-1) * fb x, ?_, ?_⟩
+    · convert hfa.total (hfb.scale (-1)) using 1 <;> simp only [Nat.add_eq, Nat.cast_add, abs_neg, abs_one, one_mul] <;> ring
+    · change den env a ≤ den env b at hr; linarith
+  | lt a b =>
+    obtain ⟨fa, hfa, eva⟩ := evNZ_fits env sh a; obtain ⟨fb, hfb, evb⟩ := evNZ_fits env sh b
+    dsimp only [valNZ]; cases h1 : evNZ sh a; cases h2 : evNZ sh b
+    rw [h1] at hfa; rw [h2] at hfb; dsimp only at hfa hfb ⊢
+    refine ⟨fun x => (fa x + (-1) * fb x) + 1 * x 0, ?_, ?_⟩
+    · convert (hfa.total (hfb.scale (-1))).total (FitsZ.atom ((2 : Int) ^ sh) 1) using 1
+      · simp only [Nat.succ_eq_add_one, Nat.add_eq, Nat.cast_add, Nat.cast_one]; ring
+      · have h1a : |(1 : Int)| = 1 := by decide
+        simp only [Nat.succ_eq_add_one, Nat.add_eq, Nat.cast_add, Nat.cast_one, abs_neg, abs_one, one_mul, h1a]; try ring
+    · simp only [zinputs, eva, evb]; change den env a < den env b at hr; omega
+  | ge a b =>
+    obtain ⟨fa, hfa, eva⟩ := evNZ_fits env sh a; obtain ⟨fb, hfb, evb⟩ := evNZ_fits env sh b
+    dsimp only [valNZ]; cases h1 : evNZ sh a; cases h2 : evNZ sh b
+    rw [h1] at hfa; rw [h2] at hfb; dsimp only at hfa hfb ⊢
+    refine ⟨fun x => fb x + (-1) * fa x, ?_, ?_⟩
+    · convert hfb.total (hfa.scale (-1)) using 1 <;> simp only [Nat.add_eq, Nat.cast_add, abs_neg, abs_one, one_mul] <;> ring
+    · change den env a ≥ den env b at hr; linarith
+  | gt a b =>
+    obtain ⟨fa, hfa, eva⟩ := evNZ_fits env sh a; obtain ⟨fb, hfb, evb⟩ := evNZ_fits env sh b
+    dsimp only [valNZ]; cases h1 : evNZ sh a; cases h2 : evNZ sh b
+    rw [h1] at hfa; rw [h2] at hfb; dsimp only at hfa hfb ⊢
+    refine ⟨fun x => (fb x + (-1) * fa x) + 1 * x 0, ?_, ?_⟩
+    · convert (hfb.total (hfa.scale (-1))).total (FitsZ.atom ((2 : Int) ^ sh) 1) using 1
+      · simp only [Nat.succ_eq_add_one, Nat.add_eq, Nat.cast_add, Nat.cast_one]; ring
+      · have h1a : |(1 : Int)| = 1 := by decide
+        simp only [Nat.succ_eq_add_one, Nat.add_eq, Nat.cast_add, Nat.cast_one, abs_neg, abs_one, one_mul, h1a]; try ring
+    · simp only [zinputs, eva, evb]; change den env a > den env b at hr; omega
+  | eq a b =>
+    obtain ⟨fa, hfa, eva⟩ := evNZ_fits env sh a; obtain ⟨fb, hfb, evb⟩ := evNZ_fits env sh b
+    dsimp only [valNZ]; cases h1 : evNZ sh a; cases h2 : evNZ sh b
+    rw [h1] at hfa; rw [h2] at hfb; dsimp only at hfa hfb ⊢
+    refine ⟨fun x => fa x + (-1) * fb x, ?_, ?_⟩
+    · convert hfa.total (hfb.scale (-1)) using 1 <;> simp only [Nat.add_eq, Nat.cast_add, abs_neg, abs_one, one_mul] <;> ring
+    · change den env a = den env b at hr; linarith
+
+private theorem valNZ_neg {env : List Int} {sh : Nat} {r : R} (hr : rden env r) (heq : isEq r = true) :
+    CanZ env ((2 : Int) ^ sh) ((valNZ sh r).n - (valNZ sh r).p) (valNZ sh r).r := by
+  cases r with
+  | le _ _ | lt _ _ | ge _ _ | gt _ _ => cases heq
+  | eq a b =>
+    obtain ⟨fa, hfa, eva⟩ := evNZ_fits env sh a; obtain ⟨fb, hfb, evb⟩ := evNZ_fits env sh b
+    dsimp only [valNZ]; cases h1 : evNZ sh a; cases h2 : evNZ sh b
+    rw [h1] at hfa; rw [h2] at hfb; dsimp only at hfa hfb ⊢
+    refine ⟨fun x => fb x + (-1) * fa x, ?_, ?_⟩
+    · convert hfb.total (hfa.scale (-1)) using 1 <;> simp only [Nat.add_eq, Nat.cast_add, abs_neg, abs_one, one_mul] <;> ring
+    · change den env a = den env b at hr; linarith
+
+private theorem CanZ_add {env : List Int} {B : Int} {p neg rad k rp rn rr : Nat}
+    (hc : CanZ env B ((p : Int) - neg) rad) (hr : CanZ env B ((rp : Int) - rn) rr) :
+    CanZ env B (((Nat.add p (Nat.mul k rp) : Nat) : Int) - (Nat.add neg (Nat.mul k rn) : Nat))
+      (Nat.add rad (Nat.mul k rr) : Nat) := by
+  obtain ⟨fc, hfc, ufc⟩ := hc; obtain ⟨fr, hfr, ufr⟩ := hr
+  refine ⟨fun x => fc x + (k : Int) * fr x, ?_, ?_⟩
+  · convert hfc.total (hfr.scale (k : Int)) using 1
+    · simp only [Nat.add_eq, Nat.mul_eq, Nat.cast_add, Nat.cast_mul]; ring
+    · simp only [Nat.add_eq, Nat.mul_eq, Nat.cast_add, Nat.cast_mul, abs_of_nonneg (Int.natCast_nonneg k)]
+  · exact add_nonpos ufc (mul_nonpos_of_nonneg_of_nonpos (Int.natCast_nonneg k) ufr)
+
+private def overNatZ (lim vp vn m : Nat) : Bool :=
+  Nat.ble (Nat.add vn 1) vp && Nat.ble (Nat.add m vp) (Nat.add vn lim)
+
+private theorem overNatZ_sound {env : List Int} {sh vp vn m : Nat}
+    (hc : CanZ env ((2 : Int) ^ sh) ((vp : Int) - vn) m)
+    (ho : overNatZ (Nat.sub (Nat.shiftLeft 1 sh) 1) vp vn m = true) : False := by
+  have hB : (0 : Int) < (2 : Int) ^ sh := by positivity
+  have hlim : ((Nat.sub (Nat.shiftLeft 1 sh) 1 : Nat) : Int) = (2 : Int) ^ sh - 1 := by
+    have h1 : 1 ≤ (1 <<< sh : Nat) := by rw [Nat.shiftLeft_eq, one_mul]; exact Nat.one_le_two_pow
+    change (((1 <<< sh) - 1 : Nat) : Int) = (2 : Int) ^ sh - 1
+    rw [Nat.cast_sub h1, Nat.shiftLeft_eq, one_mul, Nat.cast_pow, Nat.cast_ofNat, Nat.cast_one]
+  obtain ⟨f, hf, uf⟩ := hc
+  unfold overNatZ at ho
+  simp only [Bool.and_eq_true, Nat.ble_eq, Nat.add_eq] at ho
+  have hpos : (0 : Int) < (vp : Int) - vn := by omega
+  have hsmall : (m : Int) + |(vp : Int) - vn| < (2 : Int) ^ sh := by rw [abs_of_pos hpos]; omega
+  have hz := hf.total ((FitsZ.atom ((2 : Int) ^ sh) ((vp : Int) - vn)).scale (-1))
+  have hzero := hz.zero hB (by simpa [abs_neg, abs_one] using hsmall) (by ring) (zinputs env)
+  simp only [zinputs, mul_one] at hzero
+  linarith
+
+private noncomputable def runNZ (sh lim : Nat) (rs : List R) : List Int → Nat → Nat → Nat → Bool :=
+  @List.rec R (fun _ => List Int → Nat → Nat → Nat → Bool)
+    (fun _ vp vn m => overNatZ lim vp vn m)
+    (fun r _ ih ws vp vn m =>
+      @List.casesOn Int (fun _ => Bool) ws (overNatZ lim vp vn m) fun w ws' =>
+        @Int.casesOn (fun _ => Bool) w
+          (fun k => @Bool.casesOn (fun _ => Bool) (Nat.beq k 0)
+            (@ZN3.casesOn (fun _ => Bool) (valNZ sh r) fun rp rn rr =>
+              ih ws' (Nat.add vp (Nat.mul k rp)) (Nat.add vn (Nat.mul k rn)) (Nat.add m (Nat.mul k rr)))
+            (ih ws' vp vn m))
+          (fun k => @Bool.casesOn (fun _ => Bool) (isEq r) false
+            (let k' := Nat.succ k
+             @ZN3.casesOn (fun _ => Bool) (valNZ sh r) fun rp rn rr =>
+               ih ws' (Nat.add vp (Nat.mul k' rn)) (Nat.add vn (Nat.mul k' rp)) (Nat.add m (Nat.mul k' rr)))))
+    rs
+
+private theorem runNZ_sound {env : List Int} {sh : Nat} :
+    ∀ (rs : List R) (ws : List Int) (vp vn m : Nat),
+      All env rs → CanZ env ((2 : Int) ^ sh) ((vp : Int) - vn) m →
+      runNZ sh (Nat.sub (Nat.shiftLeft 1 sh) 1) rs ws vp vn m = true → False
+  | [], _, vp, vn, m, _, hc, hok => overNatZ_sound hc hok
+  | _ :: _, [], vp, vn, m, _, hc, hok => overNatZ_sound hc hok
+  | r :: rs, w :: ws, vp, vn, m, ⟨hr, hrs⟩, hc, hok => by
+    cases w with
+    | ofNat k =>
+      change (@Bool.casesOn (fun _ => Bool) (Nat.beq k 0)
+        (@ZN3.casesOn (fun _ => Bool) (valNZ sh r) fun rp rn rr =>
+          runNZ sh (Nat.sub (Nat.shiftLeft 1 sh) 1) rs ws (Nat.add vp (Nat.mul k rp)) (Nat.add vn (Nat.mul k rn)) (Nat.add m (Nat.mul k rr)))
+        (runNZ sh (Nat.sub (Nat.shiftLeft 1 sh) 1) rs ws vp vn m)) = true at hok
+      cases hk : Nat.beq k 0 with
+      | true => rw [hk] at hok; exact runNZ_sound rs ws vp vn m hrs hc hok
+      | false =>
+        rw [hk] at hok
+        have hvr := valNZ_pos (sh := sh) hr
+        cases hv : valNZ sh r with
+        | mk rp rn rr =>
+          rw [hv] at hok hvr
+          exact runNZ_sound rs ws _ _ _ hrs (CanZ_add hc hvr) hok
+    | negSucc k =>
+      change (@Bool.casesOn (fun _ => Bool) (isEq r) false
+        (let k' := Nat.succ k
+         @ZN3.casesOn (fun _ => Bool) (valNZ sh r) fun rp rn rr =>
+           runNZ sh (Nat.sub (Nat.shiftLeft 1 sh) 1) rs ws (Nat.add vp (Nat.mul k' rn)) (Nat.add vn (Nat.mul k' rp)) (Nat.add m (Nat.mul k' rr)))) = true at hok
+      cases heq : isEq r with
+      | false => rw [heq] at hok; cases hok
+      | true =>
+        rw [heq] at hok; dsimp only at hok
+        have hvr := valNZ_neg (sh := sh) hr heq
+        cases hv : valNZ sh r with
+        | mk rp rn rr =>
+          rw [hv] at hok hvr
+          exact runNZ_sound rs ws _ _ _ hrs (CanZ_add hc hvr) hok
+
+def shB (n : Nat) : Nat :=
+  if n ≤ 10 then 31 else if 22 ≤ n then 25 else 56
+
 noncomputable def okC (n : Nat) (c : C) : Bool :=
-  @C.casesOn (fun _ => Bool) c (fun rs ws =>
-    fin (bb n) (run (geoList (bb n) n (bb n)) rs ws))
+  let sh := shB n
+  @C.casesOn (fun _ => Bool) c (fun rs ws => runNZ sh (Nat.sub (Nat.shiftLeft 1 sh) 1) rs ws 0 0 0)
 
 noncomputable def allOk (n : Nat) (cs : List C) : Bool :=
   @List.rec C (fun _ => Bool) true (fun c _ ih => okC n c && ih) cs
@@ -581,7 +907,7 @@ def dflt : C := ⟨[.le (.k 1) (.k 0)], [1]⟩
   @List.rec C (fun _ => Nat → C) (fun _ => dflt)
     (fun c _ ih i => @Nat.casesOn (fun _ => C) i c (fun j => ih j)) cs i
 
-theorem geoList_valid (B : Int) (m : Nat) : ∀ p : Int, isGeo B p (geoList B m p) = true := by
+theorem uAwN (B : Int) (m : Nat) : ∀ p : Int, isGeo B p (geoList B m p) = true := by
   induction m with
   | zero => intro p; rfl
   | succ m ih =>
@@ -590,9 +916,7 @@ theorem geoList_valid (B : Int) (m : Nat) : ∀ p : Int, isGeo B p (geoList B m 
     rw [ih]; simp
 
 theorem okC_dflt (n : Nat) : okC n dflt = true := by
-  show fin (bb n) (run (geoList (bb n) n (bb n)) [.le (.k 1) (.k 0)] [1]) = true
-  generalize geoList (bb n) n (bb n) = l
-  unfold bb
+  unfold okC shB dflt
   split_ifs <;> rfl
 
 theorem okC_getC (n : Nat) : ∀ (cs : List C) (i : Nat), allOk n cs = true → okC n (getC cs i) = true
@@ -605,16 +929,15 @@ theorem okC_getC (n : Nat) : ∀ (cs : List C) (i : Nat), allOk n cs = true → 
     | succ j => exact okC_getC n cs j h'.2
 
 theorem refuteC (env : List Int) (n : Nat) (cs : List C) (h : allOk n cs = true) (i : Nat)
-    (hs : All env (getC cs i).rs) (hlen : env.length = n) : False := by
+    (hs : All env (getC cs i).rs) (_hlen : env.length = n) : False := by
   have hc := okC_getC n cs i h
   revert hs hc
   cases getC cs i with
   | mk rs ws =>
     intro hs hc
-    apply proveG_false env n (bb n) rs ws hs hlen
-    rw [checkB_eq, geoList_valid]
-    exact hc
+    exact runNZ_sound rs ws 0 0 0 hs ⟨fun _ => 0, .done le_rfl, le_rfl⟩ hc
 
+end FastOKC
 
 /-- Continuation form of a list of certified hypotheses.
 The empty continuation is a contradiction. Each cons consumes one proof. -/

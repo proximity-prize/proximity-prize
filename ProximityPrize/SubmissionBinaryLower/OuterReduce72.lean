@@ -1,11 +1,172 @@
-import ProximityPrize.SubmissionBinaryLower.BandInterp70
+import ProximityPrize.SubmissionBinaryLower.HybridTests71
+import ProximityPrize.SubmissionBinaryLower.BinPack17
 set_option linter.all false
 set_option Elab.async false
+section
+namespace ProximityPrize.SubmissionBinaryLower.uia
+open Polynomial ubi ubw uck
+open ukq urm ucz uf8
+open ukd ueF udC ufW
+open scoped BigOperators
+set_option maxHeartbeats 3200000
+set_option maxRecDepth 8000
+noncomputable section
+variable {K:Type*} [Field K]
+local notation "R" => Polynomial K
+local notation "LP" => LocalPoly (Polynomial K)
+open uAYL
+theorem uDzU {s m M k J r q T T1:ℕ} (hr:1≤r)
+    (f:LP) (hk:twOrdGE f k) (he:∃a b,a+b=k∧twCoeff f a b≠0)
+    (hf:r<s → f.coeff 0≠0 ∧ ∀j,WtLE 1 0 0 (2*(j+1)) (f.coeff (j+1)))
+    (v:Pick m (M-k) (s-1) r (J-5) q T→K)
+    (hc:twOrdGE (0-f*evalV (includeV v)) M ∧
+      ∀ _ : r<s, ∀i,i≤J → Bounds ((0-f*evalV (includeV v)).coeff i) (r+2*i) J T1) : v=0:=by
+  let c:=decode (localWidth q T) (includeV v)
+  have hprod:=uxQ (u3K (A:=Polynomial K) M) hc.1
+  rw[sub_sub_cancel (G:=LocalPoly (Polynomial K))] at hprod
+  have hz:twOrdGE (multiplier c) (M-k):=by
+    by_cases le:k≤M
+    · by_contra hn
+      have bad:=uAGt hk he hn
+      rw [Nat.add_sub_cancel' le] at bad
+      exact bad hprod
+    · rw [show M-k=0 by omega]
+      exact unY _
+  apply uCOA
+  refine uBUp (J:=J-5) hr c (uAhN v) hz ?_
+  intro i hi
+  by_cases h:r<s
+  · refine uDa9 (hf h).1 (hf h).2 i ?_
+    intro j hj
+    have b:=hc.2 h j (by omega)
+    have hzero:Bounds (0:Fibre K) (r+2*j) J T1:=(in_box _ _ _ _).mp (Submodule.zero_mem _)
+    have cb:=hzero.sub b
+    rw[coeff_sub,coeff_zero,sub_sub_cancel (G:=Fibre K)] at cb
+    exact cb.slope
+  · have bv:Series (multiplier c) r (J-5) T:=by
+      apply uAi9
+      intro j hn
+      have le:j.1.1+j.1.2.1≤s-1:=((ujg _ _ _ _ _ _).mp j.2).1
+      have bd:=u0F (fun e:LocalBasisIdx m (s-1) => q*localWeight e.1)
+        T (includeV v) j hn
+      exact ⟨by omega,(uAhN v j hn).2,(Nat.le_add_right _ _).trans bd⟩
+    exact (bv i).slope
+end
+end ProximityPrize.SubmissionBinaryLower.uia
+
+namespace ProximityPrize.SubmissionBinaryLower.uia
+open Polynomial ubi ubw uck
+open ukq urm ucz uf8
+open ukd ueF udC ufW
+open scoped BigOperators
+set_option maxHeartbeats 3200000
+set_option maxRecDepth 8000
+noncomputable section
+variable {K:Type*} [Field K]
+local notation "R" => Polynomial K
+local notation "LP" => LocalPoly (Polynomial K)
+noncomputable local instance : CommRing (Polynomial K) := AddMonoidAlgebra.commRing
+noncomputable local instance : CommRing (Polynomial (Polynomial K)) := AddMonoidAlgebra.commRing
+noncomputable local instance : CommRing (Fibre K) := AddMonoidAlgebra.commRing
+open scoped Classical
+variable {m n s q T:ℕ}
+def emb (h:m≤n) (i:LocalBasisIdx m s):LocalBasisIdx n s:=
+  ⟨i.1,by
+    obtain ⟨hu,hv,hw⟩:=(ujg _ _ _ _ _ _).mp i.2
+    exact (ujg _ _ _ _ _ _).mpr ⟨hu,lt_of_lt_of_le hv h,hw⟩⟩
+
+def restrictV (h:m≤n) (v:Seeds n s q T → K) : Seeds m s q T → K :=
+  fun a=>v ⟨emb h a.1,a.2⟩
+
+theorem trim (h:m≤n) (v:Seeds n s q T→K) :
+    twOrdGE (evalV v - evalV (restrictV h v)) m := by
+  let a:=decode (localWidth q T) v
+  let B:Finset (LocalBasisIdx n s):=Finset.univ.filter (fun i=>depth i.1<m)
+  let f (i:LocalBasisIdx n s):LP:=locC (a i)*udE i.1
+  have sub:evalV (restrictV h v)=∑i∈B,f i:=by
+    change multiplier (decode (localWidth q T) (restrictV h v))=_
+    unfold multiplier
+    apply Finset.sum_bij (fun i _=>emb h i)
+    · intro i _
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,((ujg _ _ _ _ _ _).mp i.2).2.1⟩
+    · intro i _ j _ he
+      exact Subtype.ext (congrArg (fun x:LocalBasisIdx n s => x.val) he)
+    · intro i hi
+      obtain ⟨hu,hv,hw⟩:=(ujg _ _ _ _ _ _).mp i.2
+      have mem:i.1∈uvv m s :=
+        (ujg _ _ _ _ _ _).mpr ⟨hu,(Finset.mem_filter.mp hi).2,hw⟩
+      exact ⟨⟨i.1,mem⟩,Finset.mem_univ _,rfl⟩
+    · intro i _
+      rfl
+  rw[sub]
+  let c (i:LocalBasisIdx n s):K[X]:= if depth i.1<m then 0 else a i
+  have eq:evalV v - ∑i∈B,f i=multiplier c:=by
+    change (∑i,f i)-∑i∈B,f i=_
+    unfold B multiplier
+    rw [Finset.sum_filter,←Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro i _
+    by_cases hi:depth i.1<m <;> simp [c,f,hi,locC]
+  rw[eq]
+  exact uBAF c (fun i hh=>le_of_not_gt fun hz=>hh (if_pos hz))
+
+theorem uDyq {M k:ℕ} (h:M≤n) (v:Seeds (n-k) s q T→K)
+    (G F:LP) (ho:twOrdGE F k) (hp:twOrdGE (G-F*evalV v) M) :
+    twOrdGE (G-F*evalV (restrictV (Nat.sub_le_sub_right h k) v)) M := by
+  have hm:=u1J (show M≤k+(M-k) by omega)
+    (ulc ho (trim (Nat.sub_le_sub_right h k) v))
+  have hc:=uwI hp hm
+  rw [mul_sub,sub_add_sub_cancel] at hc
+  exact hc
+end
+end ProximityPrize.SubmissionBinaryLower.uia
+
+namespace ProximityPrize.SubmissionBinaryLower.udj
+open Polynomial ubi ubw ucq
+open uck uf8 ucK ucz
+open uoH ueF
+open udC hiding Aux
+open ug8 ukL umH urJ
+open ucV uf4 udR ucF uby
+open udH uda
+open scoped Classical BigOperators
+set_option maxHeartbeats 950000
+set_option maxRecDepth 5500
+open uia
+open scoped Classical
+theorem uBPQ {K:Type} [Field K] {w W s J:ℕ}
+    (hw:0<w) (c:KerDIdx w W s→K[X])
+    (hc:totalDegree (∑e,cC (c e)*ucS e.1)≤J) :
+    ∀e,c e≠0 → uck.grade e.1≤J:=by
+  intro e hn
+  by_contra h
+  unfold uck.grade at h
+  have he:=upw.mp hc e.1.1 (2*e.1.2.2.1+e.1.2.1) (by omega)
+  apply hn
+  rw[←coord_sum hw c e]
+  simp only[coord,he,coeff_zero]
+variable {K:Type} [Field K] [CharP K 2] {I R B:Type*} [Fintype I] [Fintype R] [Fintype B]
+
+section
+open ucK uck ucz ubo ujb
+open udC ukL ueF ucV BCHKSSubstitutionVanish
+open scoped BigOperators Classical
+set_option maxHeartbeats 850000
+set_option maxRecDepth 5500
+local notation (priority := high) "X" => Polynomial.X
+open udR ucF uby
+open ucT.Weighted umc up3
+variable {K:Type} [Field K] [CharP K 2] {I R E:Type*} [Fintype I] [DecidableEq I] [Fintype R] [Fintype E]
+
+end
+end ProximityPrize.SubmissionBinaryLower.udj
+end
+section
 set_option maxHeartbeats 900000
 set_option maxRecDepth 5000
 
-namespace ProximityPrize.SubmissionBinaryLower.Outer72
-open Polynomial B6401ContactKerD
+namespace ProximityPrize.SubmissionBinaryLower.uiU
+open Polynomial ubi
 open scoped BigOperators Classical
 noncomputable section
 variable {K:Type} [Field K] [CharP K 2]
@@ -112,19 +273,19 @@ theorem reduce_dvd (f g:P) (n:ℕ):
 
 theorem inv_head {f:P} (hf:Five f) : derivative (head f)=0:=by
  have h:=congrArg (fun p:P=>(p.coeff 0).coeff 5) hf.inv
- simpa [coeff_contactDeriv,coeff_dXBi,head,cf] using h
+ simpa [uhv,coeff_dXBi,head,cf] using h
 
 theorem inv_const {p:B} (hp:derivative p=0):
  contactDeriv (C (C p):P)=0:=by
  apply Polynomial.ext;intro r
  apply Polynomial.ext;intro y
- rw[coeff_contactDeriv,coeff_add,coeff_dXBi]
+ rw[uhv,coeff_add,coeff_dXBi]
  by_cases e:r=0 <;> by_cases d:y=0 <;> by_cases t:r-1=0 <;> simp [coeff_C,hp,e,d,t]
 
 theorem inv_cap {g:P} (hg:Cap g 4):Cap (contactDeriv g) 4:=by
  intro r y hy
  unfold cf
- rw[coeff_contactDeriv,coeff_add,coeff_dXBi]
+ rw[uhv,coeff_add,coeff_dXBi]
  have u:=hg r y hy
  have t:=hg (r-1) (y+1) (by omega)
  unfold cf at u t
@@ -156,10 +317,10 @@ theorem reduce_inv {f g:P} {n:ℕ} (hf:Five f) (hg:Cap g (n+4)) (ih:contactDeriv
   clear hg
   induction n with
   | zero=>simpa using ih
-  | succ n hh=>rw[pow_succ',mul_assoc,contactDeriv_mul,hh,inv_const (inv_head hf),zero_mul,mul_zero,add_zero]
+  | succ n hh=>rw[pow_succ',mul_assoc,urS,hh,inv_const (inv_head hf),zero_mul,mul_zero,add_zero]
  obtain ⟨a,ha⟩:=reduce_dvd f g n
  apply_fun contactDeriv at ha
- rw[contactDeriv_add,ip,add_zero,contactDeriv_mul,hf.inv,zero_mul,zero_add] at ha
+ rw[u37,ip,add_zero,urS,hf.inv,zero_mul,zero_add] at ha
  exact ⟨_,ha⟩
 
 theorem cf_ext {g h:P} (e:∀r y,cf g r y=cf h r y):g=h:=by
@@ -217,8 +378,9 @@ theorem high {f g:P} {h:B} {s:ℕ} (hf:Five f) (div:∀y,h∣cf f 1 y)
    exact mul_dvd_mul (div _) (hg _ _)
  apply ih
  intro r y
- rcases le_or_gt r s with e|e
+ obtain e|e:=le_or_gt r s
  ·rw[Nat.sub_eq_zero_of_le e,pow_zero];exact one_dvd _
  simp [cf,coeff_eq_zero_of_natDegree_lt (hs.trans_lt e)]
 end
-end ProximityPrize.SubmissionBinaryLower.Outer72
+end ProximityPrize.SubmissionBinaryLower.uiU
+end

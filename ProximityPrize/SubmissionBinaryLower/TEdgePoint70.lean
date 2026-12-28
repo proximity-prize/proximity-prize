@@ -1,11 +1,10 @@
-import ProximityPrize.SubmissionBinaryLower.TEdge70
-import ProximityPrize.SubmissionBinaryLower.TShiftPoint70
+import ProximityPrize.SubmissionBinaryLower.BinPack24
+import ProximityPrize.SubmissionBinaryLower.BinPack31
+set_option Elab.async false
 set_option linter.all false
-set_option Elab.async false
 set_option maxHeartbeats 600000
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.T60
-open AstraLog6430 B6430Wall1R B6407NativePlace
+open ugh ube ubQ
 
 structure EdgeBonus70 (h g z u n d c x:ℤ) : Prop where
  cn:0≤c
@@ -16,7 +15,7 @@ structure EdgeBonus70 (h g z u n d c x:ℤ) : Prop where
  odd:g=4*h  →  0<u  →  u%4≠2 ∧ u%4≠3
  near:g=4*h  →  u=0  →  0<n  →  2≤d ∧ (4≤n  →  6≤d)
 
-private theorem edge_zero70 {h z u d t x:ℤ} (hp:4≤h) (zn:0≤z) (zd:4*h∣z) (ord:h*u=z+t)
+private theorem uCAP {h z u d t x:ℤ} (hp:4≤h) (zn:0≤z) (zd:4*h∣z) (ord:h*u=z+t)
     (lo:-(u%2)≤d) (cov:z≤x) (one:u=1 → 4*h≤x) :
     (0≤h*d ∨ 0≤-t-h ∨ 0≤t-3*h ∨ 0≤x-4*h) ∧
     (0≤-t-h ∨ 0≤t-h ∨ 0≤t ∧ 0≤-t) ∧
@@ -45,7 +44,7 @@ private theorem edge_zero70 {h z u d t x:ℤ} (hp:4≤h) (zn:0≤z) (zd:4*h∣z)
  have :=Int.le_of_dvd (show 0<z by omega) (show 4*h∣z from ⟨m,hm⟩)
  omega
 
-private theorem edge_residues70 {h g u d t:ℤ} (hp:4≤h) (gp:4*h≤g) (alt:g=4*h∨8*h≤g)
+private theorem uCAM {h g u d t:ℤ} (hp:4≤h) (gp:4*h≤g) (alt:g=4*h∨8*h≤g)
   (ord:h*u=t) (lo:-(u%2)≤d) (odd:g=4*h → 0<u → u%4≠2∧u%4≠3) :
   (0≤g-8*h ∨ 0≤h*d ∨ 0≤5*h-t ∨ 0≤t-9*h) ∧
   (0≤t-h ∨ 0≤-t-h ∨ 0≤t ∧ 0≤-t) ∧
@@ -87,11 +86,11 @@ private theorem edge_residues70 {h g u d t:ℤ} (hp:4≤h) (gp:4*h≤g) (alt:g=4
   have :=big 9 (by omega);omega
  omega
 
-theorem edge_facts70 {j l:ℕ} {i b v k r e w g a z u n d c x:ℤ}
+theorem uATF {j l:ℕ} {i b v k r e w g a z u n d c x:ℤ}
  (lj:l+2=j) (hl:2≤l) (fr:Frame j l i b v k r e w g a z u n d)
  (node:g=0 → (i=1∨v=1) → e=0) (sharp:g=0 → r=1 → w=1 → k≤1)
  (pay:EdgeBonus70 ((2:ℤ)^l) g z u n d c x) :
- EdgeFacts70 i v k r e w g a c x ((2:ℤ)^l*d) ((2:ℤ)^l):=by
+ uAQo i v k r e w g a c x ((2:ℤ)^l*d) ((2:ℤ)^l):=by
  let h:ℤ:=2^l
  have hp:4≤h:=pow_le_pow_right₀ (by decide : (1:ℤ)≤2) hl
  have hj:(2:ℤ)^j=4*h:=by rw[←lj,pow_add];unfold h;ring
@@ -105,7 +104,7 @@ theorem edge_facts70 {j l:ℕ} {i b v k r e w g a z u n d c x:ℤ}
   have hh:=mul_le_mul_of_nonneg_left (show -1≤d by clear * - lo; omega) (show 0≤h by clear * - hp; omega)
   clear * - hh
   omega
- change EdgeFacts70 i v k r e w g a c x (h*d) h
+ change uAQo i v k r e w g a c x (h*d) h
  refine ⟨⟨ii,vn,by clear * - iv;omega,en,by clear * - eu;omega,rn,by clear * - ki;omega,by clear * - so bn;omega,an,cn,zn.trans cov,low,by clear * - er;omega⟩,?_⟩
  simp only[cond_true] at cs
  rcases cs with ⟨gz,wi,ww,vh,_⟩|⟨gp,z0,ve,ways⟩
@@ -121,7 +120,7 @@ theorem edge_facts70 {j l:ℕ} {i b v k r e w g a z u n d c x:ℤ}
     exact dvd_sub (dvd_mul_right _ _) dv
    have :=Int.le_of_dvd (show 0<k by omega) hm
    omega
-  obtain ⟨p,q,r0⟩:=edge_zero70 (t:=k-r+w) hp zn zd (by clear * - ord;omega) lo cov (simple gz)
+  obtain ⟨p,q,r0⟩:=uCAP (t:=k-r+w) hp zn zd (by clear * - ord;omega) lo cov (simple gz)
   exact Or.inl ⟨by clear * - gz;omega,by clear * - wi;omega,by clear * - ww;omega,
     by clear * - vh iv ii;omega,by clear * - vh iv ii;omega,by clear * - iv;omega,by clear * - no;by_contra! nh;exact no (by omega) (by omega),
     by clear * - p;omega,by clear * - q;omega,by clear * - r0;omega⟩
@@ -142,7 +141,7 @@ theorem edge_facts70 {j l:ℕ} {i b v k r e w g a z u n d c x:ℤ}
   have dv:4*h∣8*h:=⟨2,by ring⟩
   have :=Int.le_of_dvd (show 0<g-8*h by omega) (dvd_sub gd dv)
   omega
- obtain ⟨a18,a19,a20,a21,a22,a23⟩:=edge_residues70 (t:=k-r+w) hp gl alt (by clear * - z0 ord;omega) lo odd
+ obtain ⟨a18,a19,a20,a21,a22,a23⟩:=uCAM (t:=k-r+w) hp gl alt (by clear * - z0 ord;omega) lo odd
  have a14:0≤e-v:=by clear * - iv ii ve en;omega
  have a15:0≤g-8*h∨0≤4*h-g:=by clear * - alt;omega
  have a16:0≤c-g+4*h:=by clear * - fee;omega
@@ -187,8 +186,8 @@ theorem edge_facts70 {j l:ℕ} {i b v k r e w g a z u n d c x:ℤ}
    by clear * - a21;omega,by clear * - a22;omega,by clear * - a23;omega,
    by clear * - eq;omega,by clear * - up;omega,by clear * - cap;omega,
    by clear * - av iv ii;omega⟩)
-theorem edge_shift70 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j l:ℕ} (q:EdgeRate70) (rate:q.Good ((2:ℤ)^l)) (hl:2≤l) {db dp dt b u n D:ℤ}
-  (pr:TerminalPointRows kind s) (mv:TMove51 db dp dt kind s)
+theorem uCAN {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j l:ℕ} (q:EdgeRate70) (rate:q.Good ((2:ℤ)^l)) (hl:2≤l) {db dp dt b u n D:ℤ}
+  (pr:TerminalPointRows kind s) (mv:ukf db dp dt kind s)
   (fj:l+2=j) (ft:Frame j l kind.lowAllowance b kind.threeCredit s.determinantRoot
     (2*s.terminalDenominator+s.finalSource) s.finalSource (s.secondNumerator-s.firstDirection)
     s.secondNumerator s.leading s.secondDenominator u n D)
@@ -206,7 +205,7 @@ theorem edge_shift70 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j l:ℕ} 
  have ord:=ft.ord
  obtain ⟨hp,hd,hx,hc,cost⟩:=rate
  rcases mv with ⟨rfl,rfl,_⟩|⟨rfl,_,raw⟩|⟨rfl,rfl,B,m,raw⟩
- ·simpa only[EdgeRate70.due,mul_zero,add_zero] using cost (edge_facts70 fj hl ft node sharp bonus)
+ ·simpa only[EdgeRate70.due,mul_zero,add_zero] using cost (uATF fj hl ft node sharp bonus)
  ·obtain ⟨k,r,w,e⟩:=raw.paid pr
   have h2:(2:ℤ)*2^l∣2^j:=by
    rw[mul_comm,←pow_succ];exact pow_dvd_pow _ (by omega)
@@ -231,7 +230,7 @@ theorem edge_shift70 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j l:ℕ} 
   exact pr.coprime_second.resolve_left (by omega)
  have so:=raw.so pr 0 (by cases kind <;>decide) (by simp)
  have cc:0≤kind.lowAllowance:=by cases kind <;>decide
- have fs:=shifted_frame70 (j:=j) (l:=l) (by omega) (by omega) (b:=0) (u:=u) (n:=n) ss ⟨le_rfl,cc⟩
+ have fs:=uAW6 (j:=j) (l:=l) (by omega) (by omega) (b:=0) (u:=u) (n:=n) ss ⟨le_rfl,cc⟩
    (by clear * - so raw; have :=raw.three; omega) ft.gd ft.zd
    pr.second_numerator_nonneg pr.second_denominator_nonneg cop pr.first_denominator_nonneg
    (by clear * - ord;omega) ft.lo
@@ -241,14 +240,14 @@ theorem edge_shift70 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j l:ℕ} 
    unfold TerminalPointNumbers.logSecond at hn
    clear * - hn
    omega)
- have h:=cost (edge_facts70 fj hl fr ns sh bonus)
+ have h:=cost (uATF fj hl fr ns sh bonus)
  have extra:=mul_nonneg hp (show 0≤dt-dt%2 by have := raw.pos;omega)
  rw[raw.three]
  unfold EdgeRate70.value at h ⊢
  unfold EdgeRate70.due
  linear_combination h+extra
-theorem edge_shift72 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j l:ℕ} (q:EdgeRate70) (p:ℤ) (rate:q.Good72 p ((2:ℤ)^l)) (hl:2≤l) {db dp dt b u n D:ℤ}
-  (pr:TerminalPointRows kind s) (mv:TMove51 db dp dt kind s)
+theorem uCAO {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j l:ℕ} (q:EdgeRate70) (p:ℤ) (rate:q.Good72 p ((2:ℤ)^l)) (hl:2≤l) {db dp dt b u n D:ℤ}
+  (pr:TerminalPointRows kind s) (mv:ukf db dp dt kind s)
   {fund:ℤ} (pos:0≤fund)
   (floor:8*(s.determinantRoot-2*db-dp)-4*(s.secondNumerator-s.firstDirection+db)-34-31*kind.lowAllowance≤fund)
   (fj:l+2=j) (ft:Frame j l kind.lowAllowance b kind.threeCredit s.determinantRoot
@@ -268,7 +267,7 @@ theorem edge_shift72 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j l:ℕ} 
  have ord:=ft.ord
  obtain ⟨hp,hpn,hd,hx,hc,cost⟩:=rate
  rcases mv with ⟨rfl,rfl,_⟩|⟨rfl,_,raw⟩|⟨rfl,rfl,B,m,raw⟩
- ·simpa only[EdgeRate70.due,mul_zero,add_zero] using cost (edge_facts70 fj hl ft node sharp bonus) fund pos (by simpa using floor)
+ ·simpa only[EdgeRate70.due,mul_zero,add_zero] using cost (uATF fj hl ft node sharp bonus) fund pos (by simpa using floor)
  ·obtain ⟨k,r,w,e⟩:=raw.paid pr
   have h2:(2:ℤ)*2^l∣2^j:=by
    rw[mul_comm,←pow_succ];exact pow_dvd_pow _ (by omega)
@@ -293,7 +292,7 @@ theorem edge_shift72 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j l:ℕ} 
   exact pr.coprime_second.resolve_left (by omega)
  have so:=raw.so pr 0 (by cases kind <;>decide) (by simp)
  have cc:0≤kind.lowAllowance:=by cases kind <;>decide
- have fs:=shifted_frame70 (j:=j) (l:=l) (by omega) (by omega) (b:=0) (u:=u) (n:=n) ss ⟨le_rfl,cc⟩
+ have fs:=uAW6 (j:=j) (l:=l) (by omega) (by omega) (b:=0) (u:=u) (n:=n) ss ⟨le_rfl,cc⟩
    (by clear * - so raw; have :=raw.three; omega) ft.gd ft.zd
    pr.second_numerator_nonneg pr.second_denominator_nonneg cop pr.first_denominator_nonneg
    (by clear * - ord;omega) ft.lo
@@ -304,7 +303,7 @@ theorem edge_shift72 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j l:ℕ} 
    clear * - hn
    omega)
  have adj:0≤dt-dt%2:=by have :=raw.pos;omega
- have h:=cost (edge_facts70 fj hl fr ns sh bonus) (fund+4*(dt-dt%2)) (by omega) (by clear * - floor; omega)
+ have h:=cost (uATF fj hl fr ns sh bonus) (fund+4*(dt-dt%2)) (by omega) (by clear * - floor; omega)
  have extra:=mul_nonneg (sub_nonneg.mpr hp) adj
  rw[raw.three]
  unfold EdgeRate70.value at h ⊢
