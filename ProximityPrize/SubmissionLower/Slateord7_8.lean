@@ -56,24 +56,24 @@ theorem section_tight {R : MvPolynomial (Fin 3) E} {n c : ℕ} (hr : R ≠ 0) (h
     sq_nonneg (c:ℚ),pow_nonneg h₀ 3,h₀]
 
 def SpanFits (v r : ℕ) (a b : ℚ) : Prop :=
-    (181 ≤ v ∧ 77250 ≤ r ∧ b ≤ 14900*a) ∨
-    (175 ≤ v ∧ 77330 ≤ r ∧ b ≤ 14400*a) ∨
-    (165 ≤ v ∧ 77540 ≤ r ∧ b ≤ 13230*a) ∨
-    (97 ≤ v ∧ 79570 ≤ r ∧ b ≤ 7400*a) ∨
-    (55 ≤ v ∧ 77750 ≤ r ∧ b ≤ 4450*a) ∨
-    (25 ≤ v ∧ 90320 ≤ r ∧ b ≤ 2225*a)
+    (181 ≤ v ∧ 77250 ≤ r ∧ b ≤ 13180*a) ∨
+    (175 ≤ v ∧ 77330 ≤ r ∧ b ≤ 12780*a) ∨
+    (165 ≤ v ∧ 77540 ≤ r ∧ b ≤ 11720*a) ∨
+    (97 ≤ v ∧ 79570 ≤ r ∧ b ≤ 6870*a) ∨
+    (55 ≤ v ∧ 77750 ≤ r ∧ b ≤ 3940*a) ∨
+    (25 ≤ v ∧ 90320 ≤ r ∧ b ≤ 2100*a)
 
 theorem sweep_window {a b : ℚ} {m : ℕ}
-    (ha : 0 < a) (ha' : a ≤ 1800000) (hm : a ≤ 229*m)
+    (ha : 0 < a) (ha' : a ≤ 1982000) (hm : a ≤ 247*m)
     (hb : 40000 ≤ b) (hx : SpanFits v r a b) :
     ∃ n c k j : ℕ, 2*n ≤ k*v ∧ k+j ≤ r ∧ j ≤ 37000 ∧ c ≤ m ∧ c ≤ n/4 ∧
       (n:ℚ)*a < j*b ∧ ((n:ℚ)*b+1 < c*(n:ℚ)^2/3 ∨
         c ≤ n/100 ∧ (n:ℚ)*b+1 < 99*c*(n:ℚ)^2/200) := by
   have hmin : 77250 ≤ r := by rcases hx with h|h|h|h|h|h <;> omega
-  by_cases hhi : 900*a ≤ b
+  by_cases hhi : 800*a ≤ b
   · rcases hx with ⟨h₁,h₂,h₃⟩|⟨h₁,h₂,h₃⟩|⟨h₁,h₂,h₃⟩|⟨h₁,h₂,h₃⟩|⟨h₁,h₂,h₃⟩|⟨h₁,h₂,h₃⟩
-    · by_cases hmid : 11000*a ≤ b
-      · refine ⟨6908000,min m 69080,76340,630,by omega,by omega,by decide,
+    · by_cases hmid : 9700*a ≤ b
+      · refine ⟨6908000,min m 69080,76340,720,by omega,by omega,by decide,
           min_le_left _ _,by omega,?_,?_⟩
         · push_cast;linarith
         right
@@ -81,7 +81,7 @@ theorem sweep_window {a b : ℚ} {m : ℕ}
         rcases le_total m 69080 with h|h
         · rw [min_eq_left h];push_cast;linarith
         rw [min_eq_right h];push_cast;linarith
-      refine ⟨5100000,min m 51000,58500,5700,by omega,by omega,by decide,
+      refine ⟨5100000,min m 51000,58500,6400,by omega,by omega,by decide,
         min_le_left _ _,by omega,?_,?_⟩
       · push_cast;linarith
       right
@@ -89,8 +89,8 @@ theorem sweep_window {a b : ℚ} {m : ℕ}
       rcases le_total m 51000 with h|h
       · rw [min_eq_left h];push_cast;linarith
       rw [min_eq_right h];push_cast;linarith
-    · by_cases hmid : 11000*a ≤ b
-      · refine ⟨6690000,min m 66900,76470,610,by omega,by omega,by decide,
+    · by_cases hmid : 9700*a ≤ b
+      · refine ⟨6690000,min m 66900,76470,700,by omega,by omega,by decide,
           min_le_left _ _,by omega,?_,?_⟩
         · push_cast;linarith
         right
@@ -98,7 +98,7 @@ theorem sweep_window {a b : ℚ} {m : ℕ}
         rcases le_total m 66900 with h|h
         · rw [min_eq_left h];push_cast;linarith
         rw [min_eq_right h];push_cast;linarith
-      refine ⟨5100000,min m 51000,58500,5700,by omega,by omega,by decide,
+      refine ⟨5100000,min m 51000,58500,6400,by omega,by omega,by decide,
         min_le_left _ _,by omega,?_,?_⟩
       · push_cast;linarith
       right
@@ -115,7 +115,7 @@ theorem sweep_window {a b : ℚ} {m : ℕ}
         rcases le_total m 61400 with h|h
         · rw [min_eq_left h];push_cast;linarith
         rw [min_eq_right h];push_cast;linarith
-      refine ⟨1440000,min m 14400,17500,1601,by omega,by omega,by decide,
+      refine ⟨1440000,min m 14400,17500,1801,by omega,by omega,by decide,
         min_le_left _ _,by omega,?_,?_⟩
       · push_cast;linarith
       right
@@ -123,15 +123,15 @@ theorem sweep_window {a b : ℚ} {m : ℕ}
       rcases le_total m 14400 with h|h
       · rw [min_eq_left h];push_cast;linarith
       rw [min_eq_right h];push_cast;linarith
-    · refine ⟨3640000,min m 36400,75100,4100,by omega,by omega,by decide,
+    · refine ⟨3600000,min m 36000,74230,4501,by omega,by omega,by decide,
         min_le_left _ _,by omega,?_,?_⟩
       · push_cast;linarith
       right
       refine ⟨by omega,?_⟩
-      rcases le_total m 36400 with h|h
+      rcases le_total m 36000 with h|h
       · rw [min_eq_left h];push_cast;linarith
       rw [min_eq_right h];push_cast;linarith
-    · refine ⟨2065000,min m 20650,75100,2320,by omega,by omega,by decide,
+    · refine ⟨2065000,min m 20650,75100,2585,by omega,by omega,by decide,
         min_le_left _ _,by omega,?_,?_⟩
       · push_cast;linarith
       right
@@ -139,7 +139,7 @@ theorem sweep_window {a b : ℚ} {m : ℕ}
       rcases le_total m 20650 with h|h
       · rw [min_eq_left h];push_cast;linarith
       rw [min_eq_right h];push_cast;linarith
-    · refine ⟨1100000,min m 11000,88000,1300,by omega,by omega,by decide,
+    · refine ⟨1100000,min m 11000,88000,1380,by omega,by omega,by decide,
         min_le_left _ _,by omega,?_,?_⟩
       · push_cast;linarith
       right
@@ -152,9 +152,9 @@ theorem sweep_window {a b : ℚ} {m : ℕ}
   have hta : (t:ℚ)*a ≤ 9000*b :=
     (le_div_iff₀ ha).mp ((Nat.cast_le.mpr (min_le_right _ _)).trans
       (Nat.floor_le (by have : 0 < b := (by linarith); positivity)))
-  have hlo : 199 ≤ (t:ℚ) := by
-    have hh : (199:ℚ) ≤ 9000*b/a := (le_div_iff₀ ha).mpr (by linarith)
-    exact_mod_cast (le_min (by decide : 199 ≤ 160000) (Nat.le_floor hh))
+  have hlo : 181 ≤ (t:ℚ) := by
+    have hh : (181:ℚ) ≤ 9000*b/a := (le_div_iff₀ ha).mpr (by linarith)
+    exact_mod_cast (le_min (by decide : 181 ≤ 160000) (Nat.le_floor hh))
   have hm' : 3*b+3 < 4*(t:ℚ)*m ∧ 3*b+3 < 4*(t:ℚ)*t := by
     have hx := mul_le_mul_of_nonneg_left hm (Nat.cast_nonneg (α:=ℚ) t)
     rcases le_total 160000 ⌊9000*b/a⌋₊ with hh|hh
@@ -186,9 +186,9 @@ theorem sweep_window {a b : ℚ} {m : ℕ}
 theorem tangent_wide [CharP E 2130706433] [Infinite E] (h : Trace B P T j l s v r)
     (hc : Controlled B D T j s v) (hi : I.IsPrime) (hd : dim I = 2)
     (hip : I ≤ P) (ht : Tangent D I) (hr : Prime R) (hm : R ∈ I)
-    (hr' : pderiv 3 R ≠ 0) (h₀ : R.totalDegree ≤ 229)
+    (hr' : pderiv 3 R ≠ 0) (h₀ : R.totalDegree ≤ 247)
     (hh : H ∈ I) (hh' : pderiv 3 H ∉ I)
-    (ha : affineDegree I ≤ 1800000)
+    (ha : affineDegree I ≤ 1982000)
     (hz : 40000 ≤ affineDegree P) (hx : SpanFits v r (affineDegree I) (affineDegree P))
     (hs : v ≤ s) : Tangent D P := by
   have he := Projection.base_dim hi hd hh hh'
@@ -199,7 +199,7 @@ theorem tangent_wide [CharP E 2130706433] [Infinite E] (h : Trace B P T j l s v 
     rw [hp'];exact Ideal.mem_span_singleton_self _
   have hp₁ : Projection.lower E p ≠ 0 :=
     (map_ne_zero_iff _ (rename_injective Fin.castSucc (Fin.castSucc_injective 3))).mpr hp.ne_zero
-  have hbound : affineDegree I ≤ 229*p.totalDegree := by
+  have hbound : affineDegree I ≤ 247*p.totalDegree := by
     apply (sweep_joint_degree hd hr hm (Projection.independent hp₁ (Projection.lower_degree3 _) hr') hp₀).trans
     exact mul_le_mul (by exact_mod_cast h₀) (Nat.cast_le.mpr (totalDegree_rename_le _ _))
       (by positivity) (by norm_num)

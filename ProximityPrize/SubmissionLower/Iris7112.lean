@@ -363,6 +363,209 @@ open MvPolynomial (aeval pderiv degreeOf eval)
 local notation "W₂" => MvPolynomial (Fin 2) Ω
 local notation "S₂" => Submodule Ω W₂
 variable {f q : MvPolynomial (Fin 2) Ω}
+namespace Third
+variable {a b r v μ : ℚ} {Δ : Finset K} {X₀ : K → Fin 2 → Ω} {k : ℕ}
+
+private theorem price_poly (hl : 1/3*b < a) (hk : a ≤ b) :
+    (89/15*a - 7/3*(b-a))*(a-17/250*b)^2 -
+      (4*a^2+4001/1000*a*(a-17/250*b))*(a-1/3*b) ≥ 0 := by
+  rcases le_total a (9/10*b) with h|h
+  · let L := (9/10*b-a)*(30/17)
+    let R := (a-1/3*b)*(30/17)
+    have : 0 ≤ L := mul_nonneg (sub_nonneg.mpr h) (by norm_num)
+    have : 0 ≤ R := mul_nonneg (sub_nonneg.mpr hl.le) (by norm_num)
+    refine le_trans (b := 752419/25312500*L^3 + 10525463/112500000*L^2*R +
+      150713/9000000*L*R^2 + 5873/4687500*R^3) (by positivity) ?_
+    exact le_of_eq (by unfold L R; ring)
+  · let L := (b-a)*10
+    let R := (a-9/10*b)*10
+    have : 0 ≤ L := mul_nonneg (sub_nonneg.mpr hk) (by norm_num)
+    have : 0 ≤ R := mul_nonneg (sub_nonneg.mpr h) (by norm_num)
+    refine le_trans (b := 5873/4687500*L^3 + 22003/15000000*L^2*R +
+      43601/37500000*L*R^2 + 759/625000*R^3) (by positivity) ?_
+    exact le_of_eq (by unfold L R; ring)
+
+private theorem price (hb : 0 < b) (hk : a ≤ b) (hl : 1/3*b < a)
+    (hd : r*a ≤ 17/250*b) :
+    r < 1 ∧ cost r*(a-1/3*b)+7/3*(b-a) ≤ 89/15*a := by
+  have ha : 0 < a := by linarith
+  have ht : 0 < a-17/250*b := by linarith
+  have hu : 17/250*b/a < 1 := (div_lt_iff₀ ha).mpr (by linarith)
+  have he := (le_div_iff₀ ha).mpr hd
+  refine ⟨he.trans_lt hu,le_trans (add_le_add_left
+    (mul_le_mul_of_nonneg_right (cost_mono he hu) (sub_nonneg.mpr hl.le)) _) ?_⟩
+  unfold cost
+  rw [max_mul_of_nonneg _ _ (sub_nonneg.mpr hl.le),← max_add_add_right]
+  refine max_le (by linarith only [hk]) ?_
+  rw [show 1-17/250*b/a = (a-17/250*b)/a by field_simp]
+  have ht' : 0 < a*250 - 17*b := by linarith
+  field_simp
+  try field_simp
+  linarith only [price_poly hl hk]
+
+private theorem upper (hb : 0 ≤ b) (r : ℚ) : meter (1/3) b r ≤ r*(r-1/3*b) := by
+  unfold meter
+  rcases le_total r b with h|h
+  · rw [min_eq_right h]
+  rw [min_eq_left h]
+  exact mul_le_mul h (by linarith) (by linarith) (hb.trans h)
+
+/-- Once the power exceeds one third of the cap, a double point
+is the worst case in the correction for higher multiplicity. -/
+private theorem heavy (hb : 0 < b) (hk : a ≤ b) (hl : 1/3*b < a) (n : ℕ) :
+    meter (1/3) b (a*(n:ℚ)) ≤ (if 0 < n then a*(a-1/3*b) else 0) +
+      7/6*a*(b-a)*((n:ℚ)*(n-1)) := by
+  have ha : 0 < a := by linarith
+  have hn : n = 0 ∨ n = 1 ∨ n = 2 ∨ 3 ≤ n := by omega
+  rcases hn with rfl|rfl|rfl|hn
+  · simp [meter,min_eq_right hb.le]
+  · simp [meter,min_eq_right hk]
+  · norm_num [meter]
+    rcases le_total (a*2) b with h|h
+    · rw [min_eq_right h]
+      linarith only [mul_nonneg ha.le (sub_nonneg.mpr h)]
+    rw [min_eq_left h]
+    linarith only [mul_nonneg (sub_nonneg.mpr hk) (sub_nonneg.mpr h)]
+  have ht : 3 ≤ (n:ℚ) := by exact_mod_cast hn
+  have hx : b ≤ a*n := by linarith only [hl,mul_le_mul_of_nonneg_left ht ha.le]
+  rw [if_pos (by omega : 0 < n),meter,min_eq_left hx]
+  have hh : 6 ≤ (n:ℚ)*(n-1) := by nlinarith only [ht, sq_nonneg ((n:ℚ)-3)]
+  have he := mul_le_mul_of_nonneg_left hh (mul_nonneg ha.le (sub_nonneg.mpr hk))
+  linarith only [he,mul_nonneg (sub_nonneg.mpr hk) (show 0 ≤ 6*a-2/3*b by linarith)]
+
+private theorem combine (hb : 0 ≤ b) (hv : 0 ≤ v) (hr : 0 ≤ r) :
+    meter (1/3) b (v+r) ≤ meter (1/3) b v + meter (1/3) b r + 2*v*r := by
+  have hx : min b (v+r) = min b (min b v + min b r) := by
+    rcases le_total v b with a|a
+    · rw [min_eq_right a]
+      rcases le_total r b with h|h
+      · rw [min_eq_right h]
+      rw [min_eq_left h,min_eq_left (by linarith : b ≤ v+r),min_eq_left (by linarith : b ≤ v+b)]
+    rw [min_eq_left a,min_eq_left (by linarith : b ≤ v+r),
+      min_eq_left (le_add_of_nonneg_right (le_min hb hr))]
+  have hm : meter (1/3) b (v+r) = meter (1/3) b (min b v+min b r) := by unfold meter;rw [hx]
+  rw [hm]
+  refine (upper hb _).trans ?_
+  unfold meter
+  linarith only [mul_le_mul (min_le_right b v) (min_le_right b r) (le_min hb hr) hv]
+
+def charge (b : ℚ) (f : W₂) := 89/15*area f + 2/3*b*(length f+depth f)
+private def pay (b a : ℚ) (f : W₂) :=
+  89/15*a^2*area f + 2/3*b*a*(length f+depth f)
+
+private theorem prime_pay (hi : Set.InjOn X₀ (Δ:Set K)) (hb : 0 < b)
+    (hc : PointPrice X₀ Δ μ) (hf : Prime f)
+    (ha : 0 ≤ a) (hk : a ≤ b) (hd : μ*depth f*a ≤ 17/250*b) :
+    (∑ z ∈ Δ, meter (1/3) b (a*(ord (X₀ z) f:ℚ))) ≤ pay b a f := by
+  have hL := add_nonneg (length_nn f) (depth_nn f)
+  have hD := diagonal hi hf
+  have hA := area_nn f
+  rcases le_or_gt a (1/3*b) with hl|hl
+  · have hlight (n : ℕ) : meter (1/3) b (a*(n:ℚ)) ≤ a^2*((n:ℚ)*(n-1)) := by
+      refine (upper hb.le _).trans ?_
+      linarith only [mul_le_mul_of_nonneg_right hl (mul_nonneg ha (Nat.cast_nonneg (α:=ℚ) n))]
+    refine (sum_le_sum (fun z (_ : z ∈ Δ) => hlight (ord (X₀ z) f))).trans ?_
+    rw [←mul_sum]
+    refine (mul_le_mul_of_nonneg_left hD (sq_nonneg a)).trans ?_
+    unfold pay
+    linarith only [mul_nonneg (mul_nonneg hb.le ha) hL,mul_nonneg (sq_nonneg a) hA]
+  obtain ⟨hu,he⟩ := price hb hk hl hd
+  have hp := hc _ hf hu
+  refine (sum_le_sum fun z (_ : z ∈ Δ) => heavy hb hk hl (ord (X₀ z) f)).trans ?_
+  rw [sum_add_distrib,← mul_sum]
+  have hs : ∑ z ∈ Δ, (if 0 < ord (X₀ z) f then a*(a-1/3*b) else 0) =
+      a*(a-1/3*b) * ∑ z ∈ Δ, (if 0 < ord (X₀ z) f then (1:ℚ) else 0) := by
+    rw [mul_sum]
+    simp
+  rw [hs]
+  refine (add_le_add (mul_le_mul_of_nonneg_left hp (mul_nonneg ha (sub_nonneg.mpr hl.le)))
+    (mul_le_mul_of_nonneg_left hD (mul_nonneg (by positivity) (sub_nonneg.mpr hk)))).trans ?_
+  unfold pay
+  linarith only [mul_le_mul_of_nonneg_right he (mul_nonneg ha hA),
+    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hk ha) hL]
+
+private theorem power_pay (hi : Set.InjOn X₀ (Δ:Set K)) (hb : 0 < b)
+    (hc : PointPrice X₀ Δ μ) (hf : Prime f) (hm : 0 ≤ μ)
+    (hd : μ*depth (f^k) ≤ 17/250*b) :
+    score X₀ Δ (1/3) b (f^k) ≤ charge b (f^k) := by
+  let a := min b (k:ℚ)
+  have ha : 0 ≤ a := le_min hb.le (Nat.cast_nonneg _)
+  have hk : a ≤ k := min_le_right _ _
+  rw [(power_size hf.ne_zero k).2,← mul_assoc,mul_right_comm] at hd
+  have he := (mul_le_mul_of_nonneg_left hk (mul_nonneg hm (depth_nn f))).trans hd
+  have hle : pay b a f ≤ pay b k f := by
+    have := area_nn f
+    have := add_nonneg (length_nn f) (depth_nn f)
+    unfold pay
+    gcongr
+  have heq : pay b k f = charge b (f^k) := by
+    unfold pay charge area
+    rw [(power_size hf.ne_zero k).1,(power_size hf.ne_zero k).2]
+    ring
+  refine le_trans ?_ (hle.trans_eq heq)
+  refine le_trans (le_of_eq ?_) (prime_pay hi hb hc hf ha (min_le_left _ _) he)
+  apply sum_congr rfl
+  intro z _
+  rw [ord_pow hf.ne_zero,Nat.cast_mul]
+  exact reduce_power hb (Nat.cast_nonneg _) _ _
+
+private theorem prod_pay (hi : Set.InjOn X₀ (Δ:Set K)) (hb : 0 ≤ b)
+    (hf : f ≠ 0) (hq : q ≠ 0) (hn : IsRelPrime f q)
+    (h₁ : score X₀ Δ (1/3) b f ≤ charge b f) (h₂ : score X₀ Δ (1/3) b q ≤ charge b q) :
+    score X₀ Δ (1/3) b (f*q) ≤ charge b (f*q) := by
+  have hu (z : K) (_ : z ∈ Δ) :
+      meter (1/3) b (ord (X₀ z) (f*q)) ≤ meter (1/3) b (ord (X₀ z) f) +
+        meter (1/3) b (ord (X₀ z) q) + 2*((ord (X₀ z) f:ℚ)*ord (X₀ z) q) := by
+    rw [ord_prod hf hq,Nat.cast_add,← mul_assoc]
+    exact combine hb (Nat.cast_nonneg _) (Nat.cast_nonneg _)
+  refine (sum_le_sum hu).trans ?_
+  simp only [sum_add_distrib,← mul_sum]
+  unfold score charge area at *
+  rw [length_mul hf hq,depth_mul hf hq]
+  linarith only [h₁,h₂,cross hi hf hq hn,mul_nonneg (length_nn f) (depth_nn q),
+    mul_nonneg (depth_nn f) (length_nn q)]
+
+theorem score_bound (hi : Set.InjOn X₀ (Δ:Set K)) (hb : 0 < b)
+    (hc : PointPrice X₀ Δ μ) (hm : 0 ≤ μ)
+    (hf : f ≠ 0) (hd : μ*depth f ≤ 17/250*b) : score X₀ Δ (1/3) b f ≤ charge b f := by
+  induction f using UniqueFactorizationMonoid.induction_on_coprime with
+  | h0 => exact (hf rfl).elim
+  | @h1 y hx =>
+    have he (z : K) : ord (X₀ z) y = 0 := by
+      apply Nat.eq_zero_of_not_pos
+      rw [ord_pos hx.ne_zero]
+      exact (hx.map (aeval (X₀ z))).ne_zero
+    simp only [score,he,Nat.cast_zero,meter,min_eq_right hb.le,zero_mul,sum_const_zero]
+    exact add_nonneg (mul_nonneg (by norm_num) (area_nn y))
+      (mul_nonneg (by positivity) (add_nonneg (length_nn y) (depth_nn y)))
+  | hpr i hp => exact power_pay hi hb hc hp hm hd
+  | @hcp x y hq hx hy =>
+    have h₁ := left_ne_zero_of_mul hf
+    have h₂ := right_ne_zero_of_mul hf
+    rw [depth_mul h₁ h₂,mul_add] at hd
+    exact prod_pay hi hb.le h₁ h₂ hq
+      (hx h₁ (le_trans (le_add_of_nonneg_right (mul_nonneg hm (depth_nn y))) hd))
+      (hy h₂ (le_trans (le_add_of_nonneg_left (mul_nonneg hm (depth_nn x))) hd))
+
+end Third
+
+end Iris71.Geo.Radial
+end
+end
+
+section
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 14000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo.Radial
+open Atlas71 Atlas71.Multi Koala73.Geometry Finset Module
+open scoped Classical Pointwise
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open MvPolynomial (aeval pderiv degreeOf eval)
+local notation "W₂" => MvPolynomial (Fin 2) Ω
+local notation "S₂" => Submodule Ω W₂
+variable {f q : MvPolynomial (Fin 2) Ω}
 variable {α : Type}
 variable {m i j k n h d e : ℕ} {Δ Γ : Finset α}
 variable {X₀ : α → Fin 2 → Ω} {z : K} {x : Fin 2 → Ω}
@@ -435,7 +638,7 @@ theorem joint_rank {Δ : Finset K} {X₀ : K → Fin 2 → Ω}
     {μ u s : ℚ} {m d e : ℕ} (hi : Set.InjOn X₀ (Δ:Set K))
     (hc : PointPrice X₀ Δ μ) (hm : 0 ≤ μ) (hp : 0 < m)
     (hu : 0 ≤ u) (hl : u < 1) (hs : μ*((1-s^2)*d) ≤ u*m)
-    (hcut : JetVolume7111.Test d e m s (cost u) Δ.card)
+    (hcut : JetVolume7111.Enhanced d e m s (cost u) Δ.card u)
     (V : S₂) [Module.Finite Ω V]
     (hdeg : ∀ f ∈ V, degreeOf 0 f ≤ e ∧ degreeOf 1 f ≤ d)
     (hord : ∀ f ∈ V, ∀ z ∈ Δ, f ∈ thick (X₀ z) m) :
@@ -444,8 +647,8 @@ theorem joint_rank {Δ : Finset K} {X₀ : K → Fin 2 → Ω}
   obtain ⟨c,hb⟩ := band hu hl
   have h₀ : 0 ≤ c := le_trans (by norm_num : (0:ℚ) ≤ 2/3) hb.base
   have he := Finset.card_image_of_injOn hi
-  refine JetVolume7111.interpolate (b:=m) (volumeOrders (Δ.image X₀)) ?_ ?_ h₀ hb.peak hb.ratio
-    ?_ ?_ V hdeg ?_
+  refine JetVolume7111.interpolate (b:=m) (u:=u) (volumeOrders (Δ.image X₀)) ?_ ?_ h₀ hb.peak hb.ratio
+    ?_ ?_ ?_ V hdeg ?_
   · intro x f hf hz
     exact (ord_pos hf).mpr hz
   · intro p q h₁ h₂ hq T
@@ -457,6 +660,12 @@ theorem joint_rank {Δ : Finset K} {X₀ : K → Fin 2 → Ω}
     have hb' : (0:ℚ) < m := by exact_mod_cast hp
     simpa only [score,meter,bill,area,length,depth,mul_assoc] using
       score_bound hi hb hb' hc hm hG ((mul_le_mul_of_nonneg_left hg hm).trans hs)
+  · intro hsmall G hG hg
+    rw [Finset.sum_image hi]
+    have hb' : (0:ℚ) < m := by exact_mod_cast hp
+    simpa only [score,meter,Third.charge,area,length,depth,mul_assoc] using
+      Third.score_bound hi hb' hc hm hG (((mul_le_mul_of_nonneg_left hg hm).trans hs).trans
+        (mul_le_mul_of_nonneg_right hsmall hb'.le))
   · rw [he]
     exact hcut
   · intro f hf hf₀ i hi'
@@ -486,7 +695,7 @@ theorem ticket_bound {Δ : Finset K} {X₀ : K → Fin 2 → Ω}
     {μ u s : ℚ} {m d e : ℕ} (hi : Set.InjOn X₀ (Δ:Set K))
     (hc : PointPrice X₀ Δ μ) (hm : 0 ≤ μ) (hp : 0 < m)
     (hu : 0 ≤ u) (hl : u < 1) (hs : μ*((1-s^2)*d) ≤ u*m)
-    (hcut : JetVolume7111.Test d e m s (cost u) Δ.card)
+    (hcut : JetVolume7111.Enhanced d e m s (cost u) Δ.card u)
     (V : Submodule Ω V₂) [Module.Finite Ω V]
     (hdeg : ∀ f ∈ V, degreeOf 0 f ≤ e ∧ degreeOf 1 f ≤ d)
     (hord : ∀ f ∈ V, ∀ z ∈ Δ, f ∈ thick (X₀ z) m) :
@@ -503,9 +712,10 @@ theorem ticket_bound {Δ : Finset K} {X₀ : K → Fin 2 → Ω}
       by_contra hn
       obtain ⟨he,hd⟩ := hdeg f hf
       have hh := repeat_bound hi hc hm hp hl hs' hn he hd (hord f hf)
-      rcases hcut with hcut|⟨_,_,_,hcut⟩
+      rcases hcut with (hcut|⟨_,_,_,hcut⟩)|⟨_,hbad,_⟩
       · linarith only [hh,hcut]
-      linarith only [hh,hcut,show (0:ℚ) ≤ m*((d:ℚ)+e) by positivity]
+      · linarith only [hh,hcut,show (0:ℚ) ≤ m*((d:ℚ)+e) by positivity]
+      exact lt_irrefl _ hbad
     rw [he]
     simp
   exact joint_rank hi hc hm hp hu hl hs hcut V hdeg hord
@@ -540,7 +750,7 @@ theorem joint_layer {V : Type} [AddCommGroup V] [Module Ω V] [Module.Finite Ω 
     (hi : Set.InjOn Y₂ (Δ:Set K)) (hprice : PointPrice Y₂ Δ μ)
     (hm : 0 ≤ μ) (hm' : 0 < m) (hu : 0 ≤ u) (hl : u < 1)
     (hs : μ*((1-s^2)*r 0) ≤ u*m)
-    (hcut : JetVolume7111.Test (r 0) ↑(r 1+p*r 2) m s (cost u) Δ.card) :
+    (hcut : JetVolume7111.Enhanced (r 0) ↑(r 1+p*r 2) m s (cost u) Δ.card u) :
     (finrank Ω V:ℚ) ≤ finrank Ω W + ticket (r 0) (r 1+p*r 2) s := by
   refine JetVolume7111.Graph.layer hD hc P W hp hj hW a b w r hd hn hb hr ha
     (collapse p) (fun _ hf ht => collapse_bounds hf ht)
@@ -762,7 +972,7 @@ theorem joint_slice {V : Type} [AddCommGroup V] [Module Ω V] [Module.Finite Ω 
     (hm : 0 ≤ μ) (hm' : ∀ j ≤ k, 0 < m j)
     (hu : ∀ j ≤ k, 0 ≤ u j) (hl : ∀ j ≤ k, u j < 1)
     (hs : ∀ j ≤ k, μ*((1-(s j)^2)*r j 0) ≤ u j*m j)
-    (hcut : ∀ j ≤ k, JetVolume7111.Test (r j 0) ↑(r j 1+p*r j 2) (m j) (s j) (cost (u j)) Δ.card) :
+    (hcut : ∀ j ≤ k, JetVolume7111.Enhanced (r j 0) ↑(r j 1+p*r j 2) (m j) (s j) (cost (u j)) Δ.card (u j)) :
     (finrank Ω (LinearMap.range P):ℚ) ≤ ∑ j ∈ Finset.range (k+1),
       ticket (r j 0) (r j 1+p*r j 2) (s j) := by
   refine JetVolume7111.Graph.filtered hD hc P hp _ ?_
@@ -1403,7 +1613,7 @@ theorem Data.slice {V : Type} [AddCommGroup V] [Module Ω V] [Module.Finite Ω V
     (hu : ∀ j ≤ k, 0 ≤ u j) (hl : ∀ j ≤ k, u j < 1)
     (hs : ∀ j ≤ k, μ*((1-(s j)^2)*(dims d w A B a b k j 0)) ≤ u j*m j)
     (hcut : ∀ j ≤ k, let r := dims d w A B a b k j;
-                      JetVolume7111.Test (r 0) ↑(r 1+p*r 2) (m j) (s j) (cost (u j)) Δ.card) :
+                      JetVolume7111.Enhanced (r 0) ↑(r 1+p*r 2) (m j) (s j) (cost (u j)) Δ.card (u j)) :
     let P := (project L T (min w (d+k))).comp Q
     (finrank Ω (LinearMap.range P):ℚ) ≤ charge d w A B a b k p s := by
   let P := (project L T (min w (d+k))).comp Q
@@ -1848,7 +2058,7 @@ structure Row (q : Tray) (i τ t c n p M : ℕ) (μ : ℚ) where
   hl : ∀ j ≤ k, u j < 1
   hs : ∀ j ≤ k, μ*((1-(s j)^2)*(q.sizes i k j 0)) ≤ u j*m j
   cut : ∀ j ≤ k, let r := q.sizes i k j;
-    JetVolume7111.Test (r 0) ↑(r 1+p*r 2) (m j) (s j) (cost (u j)) M
+    JetVolume7111.Enhanced (r 0) ↑(r 1+p*r 2) (m j) (s j) (cost (u j)) M (u j)
 
 variable {F : R} {H : Flow.Raw} {G : Root F} [Fact (Irreducible (plane F))]
 variable {L T den num : V₃} {d A B i τ t c n p M d₀ w₀ k : ℕ}
@@ -5125,7 +5335,7 @@ def HasMixedLift (g : Decoders) (w : K) (t : Finset K) (h τ C : ℕ) : Prop :=
   6 ≤ C ∧ C ≤ τ ∧
     ∃ D : PoleData h, Nonempty (CRTLift D) ∧ (∀ j i, (D.block j).eval (nodeL i) ≠ 0) ∧
       (∀ z ∈ t, MarkResidues D (z-w) (g z)) ∧
-      ∃ b, 178353+2*b+2 ≤ 131071+h+τ ∧ ∀ i, SplitAt (D.block i) C b
+      ∃ b, 178344+2*b+2 ≤ 131071+h+τ ∧ ∀ i, SplitAt (D.block i) C b
 
 end Atlas71.Lift
 end
@@ -5164,12 +5374,12 @@ structure Donor (D₀ W₀ H₀ A₀ B₀ : ℕ) (g : Decoders) (w : K) (t : Fin
       OrderAt (specialize (mixed a b P) (z-w)) (liftPoly (g z)) (m+1)
 
 open Atlas71.Crop Atlas71.Crop.Diag Koala7000.Plucker
-def altitude (S D w h : ℕ) := S*178353+2*h*(D+w)
+def altitude (S D w h : ℕ) := S*178344+2*h*(D+w)
 /-- The bound is scaled by 36 to avoid taking a floor on the diagonal refund. -/
 def income (S D w P A B h : ℕ) : ℤ :=
-  36 * (balance h S 178353 (131071+h) D w w (w/2) 0 0 A B -
+  36 * (balance h S 178344 (131071+h) D w w (w/2) 0 0 A B -
         ((B:ℤ)+1)*h*((A:ℤ)+1+D)*(thinLoss D w:ℤ)) +
-      ((A:ℤ)+1)*(B+1)*rebate S D w P (131071+h-2*h) (S*178353) 0
+      ((A:ℤ)+1)*(B+1)*rebate S D w P (131071+h-2*h) (S*178344) 0
 
 structure Fits (S D w P h : ℕ) : Prop where
   low : 6 ≤ 2*h
@@ -5177,11 +5387,11 @@ structure Fits (S D w P h : ℕ) : Prop where
   width : 2*P ≤ w
   diameter : w + 2*P ≤ D
   size : 2*S + 8*P ≤ w + 2*D
-  start : D*(131071+h-2*h) ≤ S*178353+w
+  start : D*(131071+h-2*h) ≤ S*178344+w
   stop : 2*h ≤ 131071+h
 
 theorem obtain_mixed (A₀ B₀ : ℕ) (c : Chord r g t B V F a w)
-    (agree : ∀ z ∈ t, 178353 ≤ (marks r (g z)).card)
+    (agree : ∀ z ∈ t, 178344 ≤ (marks r (g z)).card)
     (he : a+h = B.natDegree) (hlift : HasMixedLift g w t h τ C)
     {S D W P : ℕ} (fit : Fits S D W P h) (hsplitC : 2*h ≤ C) :
     ∃ U, Donor D W (altitude S D W h) A₀ B₀ g w t h τ (2*h) C (income S D W P A₀ B₀ h) U := by
@@ -5194,9 +5404,9 @@ theorem obtain_mixed (A₀ B₀ : ℕ) (c : Chord r g t B V F a w)
   refine ⟨thinImpose Crt word S D W (altitude S D W h) 0,low,hsplitC,hcap,hi,?_,?_⟩
   · have hk := fit.stop
     have hp : h < K1.p := by change h < 2130706433; omega
-    have hr := mixed_rank_up (by omega : 0 < h) hp Dpole Crt word S 178353 (131071+h)
+    have hr := mixed_rank_up (by omega : 0 < h) hp Dpole Crt word S 178344 (131071+h)
       D W (altitude S D W h) 0 A₀ B₀ P fit.width fit.diameter fit.size fit.start fit.stop
-    have hearn := thinBalance_bound h S 178353 (131071+h) D W W (W/2) (altitude S D W h) A₀ B₀
+    have hearn := thinBalance_bound h S 178344 (131071+h) D W W (W/2) (altitude S D W h) A₀ B₀
     refine le_trans ?_ hr
     exact add_le_add (mul_le_mul_of_nonneg_left hearn (by decide : (0:ℤ) ≤ 36)) le_rfl
   intro i ih P hP z hz u v m hm
@@ -5438,7 +5648,7 @@ theorem count (l : PlaneLaw P F d) (graph : InGraph P F H) (light : TwoLight P)
     (hx : planeX F = 5) (hy : planeY F = 1) (ha : 0 < planeA F)
     (ha' : planeA F ≤ 11000) (hb : 0 < planeB F) (on₀ : On g s P Γ)
     (hprice : PointPrice (pair g s) Γ μ) (hμ : 0 ≤ μ) (hr : μ*35 ≤ 1/100)
-    (ch : Chord r g Γ B₀ V f a s) (agree : ∀ z ∈ Γ, 178353 ≤ (marks r (g z)).card)
+    (ch : Chord r g Γ B₀ V f a s) (agree : ∀ z ∈ Γ, 178344 ≤ (marks r (g z)).card)
     (he : a+h = B₀.natDegree) (hlift : HasMixedLift g s Γ h τ c)
     (fit : Mixed.Fits S d₀ w₀ J h) (ht : 2*h ≤ c) (hA : 0 < A) (hB : 0 < B)
     (hi : d₀ < 5*I₀ ∨ w₀ < I₀ ∨ A ≤ planeA F*I₀ ∨ B ≤ planeB F*I₀)
@@ -5474,7 +5684,7 @@ variable {i j k τ t c cut p M m n R₀ d e : ℕ} {μ : ℚ} {q : Tray}
 /-- One rank test for a fixed slice, independent of the remaining normal orders. -/
 def PriceAt (μ : ℚ) (d e m M : ℕ) (pay : ℚ) : Prop :=
   ∃ u s : ℚ, 0 ≤ u ∧ u < 1 ∧ μ*((1-s^2)*d) ≤ u*m ∧
-    JetVolume7111.Test d e m s (cost u) M ∧ ticket d e s ≤ pay
+    JetVolume7111.Enhanced d e m s (cost u) M u ∧ ticket d e s ≤ pay
 
 structure Table (q : Tray) (i τ c cut p M R₀ : ℕ) (μ : ℚ) (b : ℕ → ℕ → ℚ) : Prop where
   nonneg : ∀ j ≤ limit q i, ∀ m < R₀, 0 ≤ b j m
@@ -5565,8 +5775,10 @@ structure Voucher (μ : ℚ) (D E m M : ℕ) (v u s z : ℚ) : Prop where
   stop : u < 1
   cost_le : cost u ≤ z
   small : μ*((1-s^2)*D) ≤ u*m
-  test : (D:ℚ)*E*(1-s)*(z+2*s)+m*((D:ℚ)+E) < (M:ℚ)*(m:ℚ)^2 ∨
-    (D:ℚ)*E*(1-s)*(z+1127/1000*s)+3*m*((D:ℚ)+E) < (M:ℚ)*(m:ℚ)^2
+  test : ((D:ℚ)*E*(1-s)*(z+2*s)+m*((D:ℚ)+E) < (M:ℚ)*(m:ℚ)^2 ∨
+    (D:ℚ)*E*(1-s)*(z+1127/1000*s)+3*m*((D:ℚ)+E) < (M:ℚ)*(m:ℚ)^2) ∨
+    (u ≤ 17/250 ∧ 0 < s ∧
+      (D:ℚ)*E*JetVolume7111.Third.factor s+3*m*((D:ℚ)+E) < (M:ℚ)*(m:ℚ)^2)
   pay : ticket D E s ≤ v
 
 lemma Voucher.apply (a : Voucher μ D E m M v u s z) (hn : m ≤ n) (hd : d ≤ D) (he : e ≤ E)
@@ -5586,16 +5798,24 @@ lemma Voucher.apply (a : Voucher μ D E m M v u s z) (hn : m ≤ n) (hd : d ≤ 
   · refine le_trans ?_ (a.small.trans (mul_le_mul_of_nonneg_left hn' hu))
     gcongr
   · have := a.cost_le
-    rcases a.test with old|sharp
+    rcases a.test with (old|sharp)|⟨hsmall,hpos,cut⟩
     · left
+      left
       refine lt_of_le_of_lt ?_ (continue_cut (by positivity) (by positivity)
         (Nat.cast_pos.mpr a.positive) hn' old)
       gcongr
-    · refine Or.inr ⟨le_max_left _ _,hx,hy,?_⟩
+    · refine Or.inl (Or.inr ⟨le_max_left _ _,hx,hy,?_⟩)
       rw [mul_assoc (3:ℚ) (m:ℚ) _,mul_left_comm (3:ℚ) (m:ℚ) _] at sharp
       rw [mul_assoc (3:ℚ) (n:ℚ) _,mul_left_comm (3:ℚ) (n:ℚ) _]
       refine lt_of_le_of_lt ?_ (continue_cut (by positivity) (by positivity)
         (Nat.cast_pos.mpr a.positive) hn' sharp)
+      gcongr
+    · refine Or.inr ⟨hsmall,hpos,hy,?_⟩
+      have hf : 0 ≤ JetVolume7111.Third.factor s := mul_nonneg hw (by nlinarith [sq_nonneg s])
+      rw [mul_assoc (3:ℚ) (m:ℚ) _,mul_left_comm (3:ℚ) (m:ℚ) _] at cut
+      rw [mul_assoc (3:ℚ) (n:ℚ) _,mul_left_comm (3:ℚ) (n:ℚ) _]
+      refine lt_of_le_of_lt ?_ (continue_cut (by positivity) (by positivity)
+        (Nat.cast_pos.mpr a.positive) hn' cut)
       gcongr
   · apply le_trans _ a.pay
     unfold ticket
@@ -5631,8 +5851,11 @@ structure Stamp (D T m M p h l q K : ℕ) : Prop where
   floor : 8900 ≤ K
   ceil : 10000*(4000*10000+4001*(10000-q)) ≤ K*(10000-q)^2
   small : (9950+h)*1000*D*(1024^2-l^2)*10000 ≤ q*129*p*m*1024^2
-  test : D*T*(1024-l)*(K*1024+2000*l)+(T+1)*m*1000*1024^2 < M*m*m*1000*1024^2 ∨
-    D*T*(1024-l)*(K*1024+1127*l)+(T+1)*m*3000*1024^2 < M*m*m*1000*1024^2
+  test : (D*T*(1024-l)*(K*1024+2000*l)+(T+1)*m*1000*1024^2 < M*m*m*1000*1024^2 ∨
+    D*T*(1024-l)*(K*1024+1127*l)+(T+1)*m*3000*1024^2 < M*m*m*1000*1024^2) ∨
+    (q ≤ 680 ∧ 0 < l ∧
+      D*T*(1024-l)*(8900*1024^2+1000*l^2)+3*((T+1)*m*1000*1024^2)*1024 <
+        M*m*m*1000*1024^2*1024+D*T*(1024-l)*(5200*l*1024))
 
 lemma Stamp.cost_le (a : Stamp D T m M p h l q K) :
     cost (q/10000) ≤ (K:ℚ)/1000 := by
@@ -5664,17 +5887,28 @@ lemma Stamp.voucher (a : Stamp D T m M p h l q K) :
   refine ⟨a.positive,by positivity,by linarith,by positivity,by linarith,a.cost_le,a.smallness,?_,?_⟩
   · have hp := Nat.cast_pos (α:=ℚ) |>.mpr (Nat.zero_lt_of_lt a.power)
     have h₂ := mul_le_mul_of_nonneg_left hD (Nat.cast_nonneg (α:=ℚ) m)
-    rcases a.test with ht|ht
+    rcases a.test with (ht|ht)|⟨hu,hs,ht⟩
     · left
+      left
       have hh := Nat.cast_lt (α:=ℚ) |>.mpr ht
       push_cast [Nat.cast_sub a.angle] at hh
       have h₁ := mul_lt_mul_of_pos_left hh hp
       push_cast
       linarith only [h₁,h₂]
-    · right
+    · left
+      right
       have hh := Nat.cast_lt (α:=ℚ) |>.mpr ht
       push_cast [Nat.cast_sub a.angle] at hh
       have h₁ := mul_lt_mul_of_pos_left hh hp
+      push_cast
+      linarith only [h₁,h₂]
+    · have hq : (q:ℚ) ≤ 680 := by exact_mod_cast hu
+      have hs' : (0:ℚ) < l := by exact_mod_cast hs
+      refine Or.inr ⟨by linarith,by positivity,?_⟩
+      have hh := Nat.cast_lt (α:=ℚ) |>.mpr ht
+      push_cast [Nat.cast_sub a.angle] at hh
+      have h₁ := mul_lt_mul_of_pos_left hh hp
+      unfold JetVolume7111.Third.factor
       push_cast
       linarith only [h₁,h₂]
   · unfold ticket units
@@ -5934,7 +6168,7 @@ theorem count_of_receipt (l : PlaneLaw P F d) (graph : InGraph P F H) (light : T
     (hx : planeX F = 5) (hy : planeY F = 1) (ha : 0 < planeA F)
     (ha' : planeA F ≤ 11000) (hb : 0 < planeB F) (on₀ : On g s P Γ)
     (hprice : PointPrice (pair g s) Γ μ) (hμ : 0 ≤ μ) (hr : μ*35 ≤ 1/100)
-    (ch : Chord r g Γ B₀ V f a s) (agree : ∀ z ∈ Γ, 178353 ≤ (marks r (g z)).card)
+    (ch : Chord r g Γ B₀ V f a s) (agree : ∀ z ∈ Γ, 178344 ≤ (marks r (g z)).card)
     (he : a+h = B₀.natDegree) (hlift : HasMixedLift g s Γ h τ c)
     (fit : Mixed.Fits S d₀ w₀ J h) (ht : 2*h ≤ c)
     (b : ℕ → ℕ → ℕ → ℕ) (hprice' : μ ≤ rate p7000 top)
@@ -5984,8 +6218,10 @@ def stampTest (a : Page) (D T m l : ℕ) : Bool :=
   let cross := D*T*(1024-l)
   let edge := (T+1)*m*1000*1024^2
   decide (D < 2130706433) && decide (l ≤ 1024) && decide (q < 10000) &&
-    (decide (cross*(K*1024+2000*l)+edge < target) ||
-     decide (cross*(K*1024+1127*l)+3*edge < target))
+    ((decide (cross*(K*1024+2000*l)+edge < target) ||
+      decide (cross*(K*1024+1127*l)+3*edge < target)) ||
+     decide (q ≤ 680 ∧ 0 < l ∧ cross*(8900*1024^2+1000*l^2)+3*edge*1024 <
+       target*1024+cross*(5200*l*1024)))
 
 def slot (a : Page) (i j m δ l : ℕ) : ℕ :=
   let x := a.D-5*i-j
@@ -6059,11 +6295,13 @@ theorem stamp_ok (hm : 0 < m) (ht : a.stampTest D T m l = true) :
       (129*2130706433*m*1024^2) (by positivity)
     change _ ≤ q*129*2130706433*m*1024^2
     simpa only [q,mul_assoc] using hx
-  · rcases ht with h|h
-    · exact Or.inl h
-    · right
+  · rcases ht with (h|h)|h
+    · exact Or.inl (Or.inl h)
+    · left
+      right
       change D*T*(1024-l)*(K*1024+1127*l)+3*((T+1)*m*1000*1024^2) < a.M*m*m*1000*1024^2 at h
       linarith only [h]
+    · exact Or.inr h
 
 structure Matches (a : Page) (q : Tray) : Prop where
   five : q.x = 5

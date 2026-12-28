@@ -68,7 +68,7 @@ variable [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
 structure Source (ρ : K →+* k) (fam : Family) (R : Form k) (E : Type)
     [Field E] [Algebra (Polynomial k) E] : Prop where
   seed : Seed fam (fieldJet E ρ fam) R
-  fits : accepts (grid ρ) (word ρ fam) 170 R
+  fits : accepts (grid ρ) (word ρ fam) 183 R
   table : Nonempty (Concrete k fam (fieldJet E ρ fam))
 
 end Aster71.Contact
@@ -161,13 +161,13 @@ variable {ι : Type} {pin msg : ι → k}
 
 variable [CharP k 2130706433]
 
-theorem remove_tall (hH : Atom R H) (hh : (H.totalDegree+Raw.index H)*178353 ≤ altitude d H)
-    (hf : F ≠ 0) (ha : altitude d F < m*178353) (hp : accepts pin msg m F)
+theorem remove_tall (hH : Atom R H) (hh : (H.totalDegree+Raw.index H)*178344 ≤ altitude d H)
+    (hf : F ≠ 0) (ha : altitude d F < m*178344) (hp : accepts pin msg m F)
     (hb : F ∈ box k a w w) :
-    ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178353 ∧ accepts pin msg n G := by
+    ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178344 ∧ accepts pin msg n G := by
   suffices ∀ q,∀ F ∈ box k a w w,F.totalDegree < q → F ≠ 0 →
-      ∀ m,altitude d F < m*178353 → accepts pin msg m F →
-      ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178353 ∧ accepts pin msg n G from
+      ∀ m,altitude d F < m*178344 → accepts pin msg m F →
+      ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178344 ∧ accepts pin msg n G from
     this (F.totalDegree+1) F hb (Nat.lt_succ_self _) hf m ha hp
   intro q
   induction q with
@@ -232,7 +232,7 @@ def Fits (fam : Family) (d : ℕ) :=
   ∀ z ∈ fam.labels,(fam.g z).natDegree ≤ d
 
 theorem chosen (ρ : K →+* k) (fam : Family) (hz : z ∈ fam.labels) :
-    ∃ s : Finset I,s.card=178353 ∧
+    ∃ s : Finset I,s.card=178344 ∧
       ∀ i ∈ s,((fam.g z).map ρ).eval (grid ρ i) = word ρ fam i := by
   obtain ⟨s,hs,hc⟩ := fam.choose_hits hz
   refine ⟨s,hc,fun i hi => ?_⟩
@@ -240,10 +240,10 @@ theorem chosen (ρ : K →+* k) (fam : Family) (hz : z ∈ fam.labels) :
   rfl
 
 theorem tall_cost (h : Rich fam jets R H n) (g : Source ρ fam R E)
-    (hh : (H.totalDegree+Raw.index H)*178353 ≤ altitude d H)
-    (hd : d ≤ 132040) (ht : Fits fam d) :
+    (hh : (H.totalDegree+Raw.index H)*178344 ≤ altitude d H)
+    (hd : d ≤ 132078) (ht : Fits fam d) :
     (n:ℚ) < Layers.slice H.totalDegree (Raw.index H)
-      (229+H.totalDegree) (98+Raw.index H) := by
+      (247+H.totalDegree) (106+Raw.index H) := by
   obtain ⟨G,hb,hn,t,hg,ha⟩ := remove_tall h.toAtom hh g.seed.ne
     ((altitude_mono hd R).trans_lt g.seed.height) g.fits
     (full_box.mpr ⟨g.seed.degree,g.seed.order⟩)
@@ -339,9 +339,9 @@ theorem slope_cost (h : Rich fam jets R H n) (g : Nonempty (Concrete k fam jets)
     hs hc hμ he h₁ h₂ hh
 
 def Tight (d b u n a w m : ℕ) :=
-  d ≤ 132042 ∧ a+b ≤ 7652 ∧
-  m*178353+(132042-d)*a+32000000+(a+b+(w+u))*102332 < 2130706433 ∧
-  7660000000*mv b u (originRate b u) (a+b) (w+u) < 720*n
+  d ≤ 132080 ∧ a+b ≤ 7652 ∧
+  m*178344+(132080-d)*a+32637500+(a+b+(w+u))*102332 < 2130706433 ∧
+  7685000000*mv b u (originRate b u) (a+b) (w+u) < 720*n
 instance : Decidable (Tight d b u n a w m) := by unfold Tight;infer_instance
 
 theorem tight_section (h : Rich fam jets R H n)
@@ -350,7 +350,7 @@ theorem tight_section (h : Rich fam jets R H n)
     (hz : ∀ z ∈ fam.labels,eval (state ((fam.g z).map ρ)) H = 0 →
       eval (state ((fam.g z).map ρ)) (pderiv 3 H) ≠ 0 →
       eval (state ((fam.g z).map ρ)) F = 0)
-    (hh : altitude d F < m*178353)
+    (hh : altitude d F < m*178344)
     (hc : Tight d H.totalDegree (Raw.index H) n a w m) : False := by
   obtain ⟨hd,hdeg,hg,hnn⟩ := hc
   have hf : toE F ∈ flat.frame E a w := by
@@ -383,19 +383,19 @@ theorem tight_section (h : Rich fam jets R H n)
     · have hG : G ≠ 0 := by
         intro he
         exact hout (by rw [he,map_zero];exact zero_mem _)
-      have hh' : altitude 132042 F ≤ m*178353+(132042-d)*a := by
+      have hh' : altitude 132080 F ≤ m*178344+(132080-d)*a := by
         apply altitude_iff.mpr
         intro i hi
         have h₀ : i.degree ≤ a := (le_totalDegree hi).trans (full_box.mp hb).1
         have h₁ := (ceiling d F i hi).trans hh.le
-        have h₂ := Nat.mul_le_mul_left (132042-d) h₀
-        rw [show 132042 = d + (132042-d) by omega,add_mul,←add_assoc,Nat.add_sub_cancel_left]
+        have h₂ := Nat.mul_le_mul_left (132080-d) h₀
+        rw [show 132080 = d + (132080-d) by omega,add_mul,←add_assoc,Nat.add_sub_cancel_left]
         exact Nat.add_le_add h₁ h₂
-      have hh'' : Sheet Fin.val (H.totalDegree+Raw.index H) 32000000 H := by
+      have hh'' : Sheet Fin.val (H.totalDegree+Raw.index H) 32637500 H := by
         constructor
         · intro i hi
           have h₀ := (le_totalDegree hi).trans (h.toAtom.degree hr)
-          have h₁ := (ceiling 132040 H i hi).trans (h.toAtom.short_height hr).le
+          have h₁ := (ceiling 132078 H i hi).trans (h.toAtom.short_height hr).le
           omega
         · intro i hi
           exact Nat.add_le_add (le_totalDegree hi) (le_weightedTotalDegree Fin.val hi)
@@ -418,10 +418,10 @@ theorem tight_section (h : Rich fam jets R H n)
   rw [←cap_eq hB.toStandard] at hcap
   have hh₁ := (h.full.model hB.toRoom).portion_bound scene hout hcap
   rw [filter_true_of_mem heval] at hh₁
-  have he : (7660000000:ℚ)*(mv H.totalDegree (Raw.index H) (originRate H.totalDegree (Raw.index H))
+  have he : (7685000000:ℚ)*(mv H.totalDegree (Raw.index H) (originRate H.totalDegree (Raw.index H))
       (a+H.totalDegree) (w+Raw.index H):ℚ) < 720*n := by exact_mod_cast hnn
   rw [mv_eq (show 33*vRate (Raw.index H) ≤ originRate H.totalDegree (Raw.index H) from le_max_left ..),←hB.mixed_eq] at he
-  have heq := renormalize hB.speed.pos B H.totalDegree (Raw.index H) (a+H.totalDegree) (w+Raw.index H) 7660000000
+  have heq := renormalize hB.speed.pos B H.totalDegree (Raw.index H) (a+H.totalDegree) (w+Raw.index H) 7685000000
   have hn₁ := Nat.cast_lt (α:=ℚ) |>.mpr h.large
   linarith only [hh₁,he,heq,hn₁]
 
@@ -449,8 +449,8 @@ def SlopeSupply (d b u n r L : ℕ) :=
     advantage b u a w y r d (limitAt d L m e) L δ ∧ Below b u (a+b) (w+u) n
 
 structure GridCertificate (d b u n : ℕ) : Prop where
-  tall : Below b u (229+b) (98+u) n
-  supply : ∀ L : ℕ,d*b ≤ L → L ≤ (b+u)*178353 →
+  tall : Below b u (247+b) (106+u) n
+  supply : ∀ L : ℕ,d*b ≤ L → L ≤ (b+u)*178344 →
     ∀ r : ℕ,b ≤ r → r ≤ b+u →
       (∃ a w m e δ,Meter b u a w m e δ ∧ Gain d L b u a w m e δ ∧ Below b u (a+b) (w+u) n) ∨
       SlopeSupply d b u n r L ∨
@@ -458,8 +458,8 @@ structure GridCertificate (d b u n : ℕ) : Prop where
 
 theorem grid_reject (g : Source ρ fam R E) (h : Rich fam jets R H n)
     (hh : GridCertificate d H.totalDegree (Raw.index H) n)
-    (hd : d ≤ 132040) (hf : Fits fam d) : False := by
-  by_cases he : (H.totalDegree+Raw.index H)*178353 ≤ altitude d H
+    (hd : d ≤ 132078) (hf : Fits fam d) : False := by
+  by_cases he : (H.totalDegree+Raw.index H)*178344 ≤ altitude d H
   · exact hh.tall.sound.not_ge (tall_cost h g he hd hf).le
   have hs := Aster71.Bevel.slope_range H
   rcases hh.supply (altitude d H) (altitude_degree d h.prime.ne_zero) (le_of_not_ge he)

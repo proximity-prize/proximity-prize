@@ -1,3 +1,5 @@
+import ProximityPrize.SubmissionLower.QuinticWind4830
+import ProximityPrize.SubmissionLower.QuinticWind6600
 import ProximityPrize.SubmissionLower.RevisedPayment
 import ProximityPrize.SubmissionLower.QuinticWind5650
 import ProximityPrize.SubmissionLower.QuinticWind6220
@@ -25,7 +27,8 @@ def fits (c : Range) (i j : Bin) :=
 instance (c : Range) (i j : Bin) : Decidable (fits c i j) := by unfold fits;infer_instance
 
 def cuts (i j : Bin) : Prop :=
-  (group 0 i=1 → fits r5650 i j) ∧ (group 0 i=2 → fits r6220 i j) ∧ (group 0 i=3 → fits r6820 i j)
+  (group 0 i=1 → fits r5650 i j) ∧ (group 0 i=2 → fits r6220 i j) ∧ (group 0 i=3 → fits r6820 i j) ∧
+  (group 0 i=4 → fits r4830 i j) ∧ (group 0 i=5 → fits r6600 i j)
 instance (i j : Bin) : Decidable (cuts i j) := by unfold cuts; infer_instance
 def allCuts := (lane 0).all fun i => (lane 0).all fun j =>
   if i.lo=j.lo ∨ i.hi=j.lo then decide (cuts i j) else true
@@ -57,12 +60,12 @@ theorem trim0 (reg : Register N C (15959/1000) i pool b row)
     ⟨src.g.nonneg,reg.time,fun P hp => (reg.stop P hp).trans (Dual.val_le.mpr h.2.2.2.2.1)⟩
   unfold Lot.pay
   simp only [ha,coord]
-  have possible : group 0 i=1 ∨ group 0 i=2 ∨ group 0 i=3 := by
-    have hz : group 0 i=0 ∨ group 0 i=1 ∨ group 0 i=2 ∨ group 0 i=3 := by
+  have possible : group 0 i=1 ∨ group 0 i=2 ∨ group 0 i=3 ∨ group 0 i=4 ∨ group 0 i=5 := by
+    have hz : group 0 i=0 ∨ group 0 i=1 ∨ group 0 i=2 ∨ group 0 i=3 ∨ group 0 i=4 ∨ group 0 i=5 := by
       unfold group
       split_ifs <;> decide
     exact hz.resolve_left (fun h => by rw [h] at hq; exact Nat.lt_irrefl _ hq)
-  rcases possible with h|h|h
+  rcases possible with h|h|h|h|h
   · have hf := hs.1 h
     have hv := valid_of_fit hf loc
     rw [h] at hq ⊢
@@ -83,7 +86,7 @@ theorem trim0 (reg : Register N C (15959/1000) i pool b row)
     have h₀ := horizons
     · rw [h₀]
       exact ready6220.moment sv hv base (times _ hf) pulse6220_5600000
-  · have hf := hs.2.2 h
+  · have hf := hs.2.2.1 h
     have hv := valid_of_fit hf loc
     rw [h] at hq ⊢
     have horizons : a.stop = 5400000 := by
@@ -92,6 +95,24 @@ theorem trim0 (reg : Register N C (15959/1000) i pool b row)
     have h₀ := horizons
     · rw [h₀]
       exact ready6820.moment sv hv base (times _ hf) pulse6820_5400000
+  · have hf := hs.2.2.2.1 h
+    have hv := valid_of_fit hf loc
+    rw [h] at hq ⊢
+    have horizons : a.stop = 5200000 := by
+      simp only [quota] at hq
+      split_ifs at hq <;> omega
+    have h₀ := horizons
+    · rw [h₀]
+      exact ready4830.moment sv hv base (times _ hf) pulse4830_5200000
+  · have hf := hs.2.2.2.2 h
+    have hv := valid_of_fit hf loc
+    rw [h] at hq ⊢
+    have horizons : a.stop = 5200000 := by
+      simp only [quota] at hq
+      split_ifs at hq <;> omega
+    have h₀ := horizons
+    · rw [h₀]
+      exact ready6600.moment sv hv base (times _ hf) pulse6600_5200000
 end Iris71.Certificate.Corridor.ExtraJet
 end
 end

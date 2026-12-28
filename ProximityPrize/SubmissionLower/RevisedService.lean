@@ -111,13 +111,13 @@ variable {e : Entry} {c : Children N C i j}
 def Qualified (p : QuotePanel) (E : ℚ) (height : ℕ) : Prop :=
   let P := p.sheet.law.phase
   Sheets.GoodFrame P E ∧ p.sheet.law.hi ≤ 8100 ∧
-  9950+height ≤ P.L₀ ∧ 88024*(9950+height)+122920*28896 ≤ 88024*P.L ∧
+  (max (9911+height) (9950+height-(1467-height))) ≤ P.L₀ ∧ 88024*(max (9911+height) (9950+height-(1467-height)))+122920*28896 ≤ 88024*P.L ∧
   2*(131071+height) ≤ P.L₂
 instance (p : QuotePanel) (E : ℚ) (height : ℕ) : Decidable (Qualified p E height) := by
   unfold Qualified;dsimp only;infer_instance
 
-theorem Qualified.service (u : Qualified p E height) (lo : 970 ≤ h)
-    (hi : h ≤ 5460) (hh : h ≤ height) (pk : Packet72 g w t h)
+theorem Qualified.service (u : Qualified p E height) (lo : 1008 ≤ h)
+    (hi : h ≤ 5473) (hh : h ≤ height) (pk : Packet72 g w t h)
     (s : Selection N G C E L f (Settlement.lane laneNo) i j) (fit : Fitted p i base E)
     (hM : 5411000 ≤ M) : Service g w t N C i j E p := by
   obtain ⟨hf,hm,ha,hb,hc⟩ := u

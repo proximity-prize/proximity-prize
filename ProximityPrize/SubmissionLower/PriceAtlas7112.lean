@@ -146,13 +146,7 @@ def venue3 (b : Bin) : QuotePanel :=
   if b.lo = 7200 then panel50 else
   if b.lo = 7500 then panel76 else
   panel73
-def venue4 (b : Bin) : QuotePanel :=
-  if b.lo = 0 then panel102 else
-  if b.lo = 2000 then panel25 else
-  if b.lo = 3500 then panel51 else
-  if b.lo = 4400 then panel77 else
-  if b.lo = 4850 then panel103 else
-  panel102
+def venue4 (_ : Bin) : QuotePanel := panel102
 
 def venue (k : ℕ) := match k with
   | 0 => venue0
@@ -285,9 +279,5 @@ theorem approved3 : ∀ i ∈ Settlement.lane 3, Quoted 3 i :=
   (by simp)
 theorem approved4 : ∀ i ∈ Settlement.lane 4, Quoted 4 i :=
   joinQuoted (k:=4) (i:=b4_0) ⟨rfl,rfl,rfl,validPanel102⟩ <|
-  joinQuoted (k:=4) (i:=b4_1) ⟨rfl,rfl,rfl,validPanel25⟩ <|
-  joinQuoted (k:=4) (i:=b4_2) ⟨rfl,rfl,rfl,validPanel51⟩ <|
-  joinQuoted (k:=4) (i:=b4_3) ⟨rfl,rfl,rfl,validPanel77⟩ <|
-  joinQuoted (k:=4) (i:=b4_4) ⟨rfl,rfl,rfl,validPanel103⟩ <|
-  (by simp)
+  (by simp [lane4])
 end Iris71.Certificate.Corridor.Auction

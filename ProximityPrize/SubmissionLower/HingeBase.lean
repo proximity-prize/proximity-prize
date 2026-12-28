@@ -153,18 +153,6 @@ theorem inc_part (hf : ∀ t,(Banner.row (a-b) (w-u) q t).card ≤ (Banner.row a
   rw [inc_sum hf,partialMass,←prefix_eq ha (by omega) (by omega),←prefix_eq hr (by omega) (by omega)]
   exact Nat.sub_le_sub_left (strip_mono _ _ (by omega)) _
 
-structure Tiers where
-  x : ℕ
-  y : ℕ
-  z : ℕ
-
-def Tiers.cost (h : Tiers) (a w b u i j : ℕ) :=
-  (massFast a w - massFast (a-b) (w-u))*h.z -
-    (partialMass a w b u i*(h.y-h.x) + partialMass a w b u j*(h.z-h.y))
-
-def Tiers.rowFee (h : Tiers) (i j t : ℕ) :=
-  if t≤ i then h.x else if t≤ j then h.y else h.z
-
 theorem piece_sum (f : ℕ → ℕ) (hi : i≤w) (c : ℕ) :
     (∑ t ∈ range (w+1),f t*(if t≤ i then c else 0)) =
       (∑ t ∈ range (i+1),f t)*c := by
@@ -173,25 +161,83 @@ theorem piece_sum (f : ℕ → ℕ) (hi : i≤w) (c : ℕ) :
   simp_rw [mul_ite,mul_zero]
   rw [←sum_filter,he,sum_mul]
 
-theorem Tiers.price {h : Tiers}
+structure Tiers where
+  cap : ℕ
+  z : ℕ
+  levels : List (ℕ × ℕ)
+
+namespace Tiers
+def cost (h : Tiers) (_a _w _b _u _i _j : ℕ) := h.cap
+def stop (w u q k : ℕ) := min (w-u) ((6*k+5)/q)
+def first (z : ℕ) : List (ℕ × ℕ) → ℕ
+  | [] => z
+  | p::_ => p.2
+def feeAt (w u z q t : ℕ) : List (ℕ × ℕ) → ℕ
+  | [] => z
+  | p::ps => if t ≤ stop w u q p.1 then p.2 else feeAt w u z q t ps
+def rowFee (h : Tiers) (w u q t : ℕ) := feeAt w u h.z q t h.levels
+def rebate (a w b u z q : ℕ) : List (ℕ × ℕ) → ℕ
+  | [] => 0
+  | p::ps =>
+    let s := stop w u q p.1
+    (if q<s then (prefixMass a w s - prefixMass (a-b) (w-u) (s-q))*(first z ps-p.2)
+      else 0) + rebate a w b u z q ps
+
+def valid (z : ℕ) : List (ℕ × ℕ) → Bool
+  | [] => true
+  | p::ps => decide (p.2 ≤ first z ps) && valid z ps
+theorem lowFee {ps : List (ℕ × ℕ)} (hv : valid z ps) :
+    first z ps ≤ feeAt w u z q t ps := by
+  induction ps with
+  | nil => exact le_rfl
+  | cons p ps ih =>
+    simp only [valid,Bool.and_eq_true,decide_eq_true_eq] at hv
+    rw [feeAt,first]
+    split
+    · exact le_rfl
+    exact hv.1.trans (ih hv.2)
+
+theorem savings {ps : List (ℕ × ℕ)}
     (hf : ∀ t,(Banner.row (a-b) (w-u) q t).card ≤ (Banner.row a w 0 t).card)
-    (ha : w≤a) (hr : w-u≤a-b) (hi : 4≤ i) (hj : i≤ j) (hw : j+u≤w)
-    (hq : 3≤q) (hu : q≤u) (hx : h.x≤h.y) (hy : h.y≤h.z) :
-    (∑ t ∈ range (w+1),increment a w b u q t*h.rowFee i j t) ≤ h.cost a w b u i j := by
-  let f := increment a w b u q
-  have he (t : ℕ) : h.rowFee i j t + ((if t≤ i then h.y-h.x else 0)+
-      (if t≤ j then h.z-h.y else 0)) = h.z := by
-    unfold rowFee
-    split_ifs <;> omega
-  have ht := sum_congr (s₁:=range (w+1)) rfl (fun t _ => congrArg (f t * ·) (he t))
-  simp only [mul_add,sum_add_distrib] at ht
-  rw [piece_sum f (by omega : i≤w),piece_sum f (by omega : j≤w),←sum_mul] at ht
-  have h₁ := Nat.mul_le_mul_right h.z (inc_full hf ha hr hu (by omega))
-  have h₂ := Nat.mul_le_mul_right (h.y-h.x) (inc_part hf ha hr hi (by omega) hq)
-  have h₃ := Nat.mul_le_mul_right (h.z-h.y) (inc_part hf ha hr (hi.trans hj) hw hq)
-  unfold cost
-  unfold f at ht
-  omega
+    (ha : w≤a) (hr : w-u≤a-b) (hq : 3≤q) (hu : q≤u) (huw : u≤w)
+    (hv : valid z ps) :
+    (∑ t ∈ range (w+1),increment a w b u q t*feeAt w u z q t ps) +
+      rebate a w b u z q ps ≤ (massFast a w - massFast (a-b) (w-u))*z := by
+  induction ps with
+  | nil =>
+    simp only [rebate,feeAt,add_zero,←sum_mul]
+    exact Nat.mul_le_mul_right _ (inc_full hf ha hr hu huw)
+  | cons p ps ih =>
+    simp only [valid,Bool.and_eq_true,decide_eq_true_eq] at hv
+    let s := stop w u q p.1
+    have hs : s≤w-u := min_le_left .. 
+    let g := first z ps-p.2
+    let f := increment a w b u q
+    have h₁ := sum_le_sum (s:=range (w+1)) (fun t _ =>
+      show f t*feeAt w u z q t (p::ps) + f t*(if t≤s then g else 0) ≤
+        f t*feeAt w u z q t ps by
+        rw [←mul_add,feeAt]
+        have ht := lowFee (w:=w) (u:=u) (t:=t) (q:=q) hv.2
+        change f t*((if t≤s then p.2 else _) + _) ≤ _
+        apply Nat.mul_le_mul_left
+        unfold g
+        split <;> omega)
+    rw [sum_add_distrib,piece_sum f (by omega : s≤w)] at h₁
+    have h₂ := ih hv.2
+    rw [rebate]
+    unfold f g s at h₁
+    split
+    · rename_i h
+      have he : prefixMass a w s - prefixMass (a-b) (w-u) (s-q) =
+          ∑ t ∈ range (s+1),increment a w b u q t := by
+        change q<s at h
+        rw [inc_sum hf,←prefix_eq ha (by omega) (by omega),
+          ←prefix_eq hr (by omega) (by omega),show s+1-q=s-q+1 by omega]
+      unfold s at he
+      rw [he]
+      omega
+    · omega
+end Tiers
 end Aster71.Swell
 end
 end PairTiers
@@ -238,18 +284,18 @@ variable {family : Family} {J : K → Coord → E} {I₀ : Finset K} {ξ : K →
 open Tests
 
 def plainGross (b u a w : ℕ) : ℕ :=
-  let s := horizontal b u
+  let s := plainHorizontal b u
   let t := vertical u
-  117300 ^ 2 * t * ((6*u*a+6*w*b)*t+12*u*w*s-11*u*w*t)
+  117445 ^ 2 * t * ((6*u*a+6*w*b)*t+12*u*w*s-11*u*w*t)
 
 def plainBill (b u a w : ℕ) : ℕ := (plainGross b u a w + 35999999)/36000000
 
 def plainBillRate (b u : ℕ) := plainBill b u (b-1) (u-2)
 
-theorem plainGross_identity (ht : vertical u₁≤horizontal b u₁) (a w : ℕ) :
+theorem plainGross_identity (ht : vertical u₁≤plainHorizontal b u₁) (a w : ℕ) :
     (plainGross b u₁ a w:ℚ) = 36 * plainPrice b u₁ a w := by
   have he : 11*u₁*w*vertical u₁ ≤
-      (6*u₁*a+6*w*b)*vertical u₁+12*u₁*w*horizontal b u₁ := by
+      (6*u₁*a+6*w*b)*vertical u₁+12*u₁*w*plainHorizontal b u₁ := by
     refine (Nat.mul_le_mul_left _ ht).trans (le_add_left ?_)
     exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by decide)))
   unfold plainGross plainPrice
@@ -272,41 +318,41 @@ def plainDrift (b u l : ℕ) := l*plainBillRate b u
 
 structure plainOffer (b u a w l e p : ℕ) (k y : ℚ) : Prop where
   step : 0≤k
-  above : 969*k<y
-  cap : y≤969*l
-  gain : Cut p (969*(plainBoth b u a w l+plainDrift b u l)) (plainDrift b u l)
-    (969*plainBoth b u a w l*47282) y (y-969*k) y (y/969)
-  bend : Cut p (969*(plainBoth b u a w l+plainDrift b u l)) (plainDrift b u l)
-    (969*plainBoth b u a w l*hazard u) y (y-969*k) e (y/969)
+  above : 1007*k<y
+  cap : y≤1007*l
+  gain : Cut p (1007*(plainBoth b u a w l+plainDrift b u l)) (plainDrift b u l)
+    (1007*plainBoth b u a w l*47273) y (y-1007*k) y (y/1007)
+  bend : Cut p (1007*(plainBoth b u a w l+plainDrift b u l)) (plainDrift b u l)
+    (1007*plainBoth b u a w l*hazard u) y (y-1007*k) e (y/1007)
 def plainNodeTest (b u a w l e p k y : ℕ) :=
   let m := plainBoth b u a w l
   let n := plainDrift b u l
-  decide (969*k<y ∧ y≤969*l) &&
-    cutTest p (969*(m+n)) n (969*m*47282) y (y-969*k) y y &&
-    cutTest p (969*(m+n)) n (969*m*hazard u) y (y-969*k) e y
+  decide (1007*k<y ∧ y≤1007*l) &&
+    oldCutTest p (1007*(m+n)) n (1007*m*47273) y (y-1007*k) y y &&
+    oldCutTest p (1007*(m+n)) n (1007*m*hazard u) y (y-1007*k) e y
 
 theorem plainNode_sound (he : 0<e) (h : plainNodeTest b u a w l e p k j=true) :
     plainOffer b u a w l e p k j := by
   simp only [plainNodeTest,Bool.and_eq_true,decide_eq_true_eq] at h
   obtain ⟨⟨⟨ha,hb⟩,h₀⟩,h₁⟩ := h
   have hp := Nat.sub_pos_of_lt ha
-  have hx := cut_sound ((Nat.zero_le _).trans_lt ha) hp ((Nat.zero_le _).trans_lt ha) ((Nat.zero_le _).trans_lt ha) h₀
-  have hy := cut_sound ((Nat.zero_le _).trans_lt ha) hp he ((Nat.zero_le _).trans_lt ha) h₁
+  have hx := oldCut_sound ((Nat.zero_le _).trans_lt ha) hp ((Nat.zero_le _).trans_lt ha) ((Nat.zero_le _).trans_lt ha) h₀
+  have hy := oldCut_sound ((Nat.zero_le _).trans_lt ha) hp he ((Nat.zero_le _).trans_lt ha) h₁
   rw [Nat.cast_sub ha.le,Nat.cast_mul,Nat.cast_ofNat] at hx hy
   exact ⟨Nat.cast_nonneg _,by exact_mod_cast ha,by exact_mod_cast hb,hx,hy⟩
 
 theorem plainOffer.slope {y : ℚ} (he : 0<e) (h : plainOffer b u a w l e p k y) :
-    ∃ κ μ τ : ℚ,47282≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 969=κ*μ ∧
+    ∃ κ μ τ : ℚ,47273≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 1007=κ*μ ∧
       κ*(μ*τ)=y ∧ hazard u*(μ*τ)≤e ∧
       Slash p (plainBoth b u a w l) (plainDrift b u l) k μ τ := by
   have h₀ := h.above
   have h₁ := h.cap
   have hy : 0<y := lt_of_le_of_lt (by positivity) h₀
-  let κ : ℚ := max 47282 ((hazard u:ℚ)*y/e)
-  have hk : 47282≤κ := le_max_left ..
+  let κ : ℚ := max 47273 ((hazard u:ℚ)*y/e)
+  have hk : 47273≤κ := le_max_left ..
   have hk' : 0<κ := lt_of_lt_of_le (by norm_num) hk
-  refine ⟨κ,969/κ,y/969,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
-    ?_,?_,?_,slash hy he h.gain h.bend⟩
+  refine ⟨κ,1007/κ,y/1007,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
+    ?_,?_,?_,oldSlash hy he h.gain h.bend⟩
   · field_simp
   · field_simp
   · have he' : (0:ℚ)<e := by exact_mod_cast he

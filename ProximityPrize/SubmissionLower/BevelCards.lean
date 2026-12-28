@@ -48,23 +48,6 @@ namespace Inlet
 variable {δ : ℕ}
 local notation "jets" => fieldJet E ρ fam
 open Tests
-theorem improve (src : Inlet ρ fam R E)
-    (h : First fam jets R H) (hlo : 5 ≤ Raw.index H) (hg : garden H.totalDegree (Raw.index H)) :
-    Rich fam jets R H (boostPrice H.totalDegree (Raw.index H)) := by
-  obtain ⟨q⟩ := src.table
-  have he := test_ready hg hlo
-  unfold boostI at he
-  rcases of_decide_eq_true he with he|⟨h₁,h₂,h₃,h₄⟩
-  · rw [he]
-    exact h.toRich
-  refine ⟨h.toAtom,h.full,lt_of_not_ge fun hn => ?_⟩
-  have hd := h.toRich.reserve q.toSetup h₁ h₂ h₃.sound
-  obtain ⟨G,hG⟩ := src.seed.retry q.toSetup h.divides
-    (lt_of_le_of_lt (Nat.add_le_add_right (Nat.add_le_add_right hn 229) _) h₄)
-  obtain ⟨checked,halt⟩ := test_ok H.totalDegree (Raw.index H)
-  obtain ⟨hg',hk⟩ := hG.focus q src.seed checked hd
-  exact hg'.reject q src.seed (stopped halt (hg'.possible src.seed hk))
-
 end Inlet
 end Aster71.Contact
 end
