@@ -3,8 +3,8 @@ import ProximityPrize.SubmissionLower.RevisedCatalog
 import ProximityPrize.SubmissionLower.RibbonAxis
 import ProximityPrize.SubmissionLower.RibbonParents
 import ProximityPrize.SubmissionLower.RibbonPort
-set_option Elab.async false
 set_option linter.all false
+set_option Elab.async false
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
 
@@ -26,7 +26,7 @@ variable {P : Ideal R} {F : R} {d : ℕ} {E : ℚ} {g : Decoders} {w : K} {t : F
 variable {e : Entry} {c : Children N C i j} {a : Bounds}
 
 theorem Batch.payPlane (u : Batch c g w t E e) (s : Selection N G C E L f (Settlement.lane laneNo) i j)
-    (ok : Qualified p E height) (hh : h ≤ height) (lo : 970 ≤ h) (hi : h ≤ 5460)
+    (ok : Qualified p E height) (hh : h ≤ height) (lo : 1008 ≤ h) (hi : h ≤ 5473)
     (pk : Packet72 g w t h) (fit : Fitted p i base E) (hM : 5411000 ≤ M)
     (hc : Edge72.Checks p.sheet.law.tax) (he : 0 ≤ e.N)
     (through : ∀ J ∈ u.nodes, P ≤ J) (pl : PlaneLaw P F d) (hy : 1 ≤ planeY F)
@@ -1252,6 +1252,7 @@ theorem Trail.atTick {M d h : ℕ} {i : Bin} {p : Sheet}
 theorem Bundle72.onOuter {E : ℚ} {a : Interval.Terms E} {i : Bin} {p : Sheet}
     {M : ℕ} {xx : ℕ → ℕ} {v : Bundle72} (h : v.outer M i p a.hl xx = true) :
     OuterTick M i p E xx := by
+  have h := Bundle72.outer_sound h
   intro L I w t hx H j hj
   have hit := allN_eq.mp h j (Nat.lt_succ_of_le hj)
   simp only [Bool.and_eq_true] at hit
@@ -1464,7 +1465,7 @@ theorem shaped72 (f : Geometry72) : Shape72 := by
     ⟨plan.gates,plan.ratios.1,plan.ratios.2,plan.early⟩
   have hb := (plan.stamped i loc.row).onSheet loc.valid hc'
   obtain ⟨d,hc,hd⟩ := plan.bound
-  have inv := q.invoices s.data s.count ⟨s.low,s.high⟩ hc _ plan.limit hd ((panel h m).slope/1000) pick
+  have inv := q.invoices s.data s.count ⟨by have := s.low; omega,s.high⟩ hc _ plan.limit hd ((panel h m).slope/1000) pick
   have ok := plan.ordered i loc.row
   simp only [Docket.ok,Bool.and_eq_true] at ok
   have pay := expanded (p:=(book72 (band h m) i).parcel) s.sel.survey loc ok.1.1.1
@@ -1509,7 +1510,7 @@ theorem motion72 : MotionGrades72 := by
     ⟨plan.gates,plan.ratios.1,plan.ratios.2,plan.early⟩
   have hb := (plan.stamped i loc.row).onSheet loc.valid hc'
   obtain ⟨d,hc,hd⟩ := plan.bound
-  have inv := q.invoices s.data s.count ⟨s.low,s.high⟩ hc _ plan.limit hd ((panel h m).slope/1000) pick
+  have inv := q.invoices s.data s.count ⟨by have := s.low; omega,s.high⟩ hc _ plan.limit hd ((panel h m).slope/1000) pick
   have ok := plan.ordered i loc.row
   simp only [Docket.ok,Bool.and_eq_true] at ok
   have pay := expanded (p:=(book72 (band h m) i).parcel) s.sel.survey loc ok.1.1.1
@@ -1659,11 +1660,7 @@ theorem edgeBand3 : ∀ i ∈ Settlement.lane 3, Aligned 3 (venue 3 i) :=
   (by simp)
 theorem edgeBand4 : ∀ i ∈ Settlement.lane 4, Aligned 4 (venue 4 i) :=
   nextEdge (i:=b4_0) (show Aligned 4 panel102 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b4_1) (show Aligned 4 panel25 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b4_2) (show Aligned 4 panel51 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b4_3) (show Aligned 4 panel77 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b4_4) (show Aligned 4 panel103 from ⟨rfl,by decide +kernel⟩) <|
-  (by simp)
+  (by simp [Iris71.Certificate.Corridor.lane4])
 theorem edgeAt {k : ℕ} (hk : k ≤ 4) {i : Bin} (hi : i ∈ Settlement.lane k) :
     Aligned k (venue k i) := by
   interval_cases k

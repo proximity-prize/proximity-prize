@@ -927,11 +927,26 @@ structure DualRate.Valid (C : DualRate) (P : Motion) (S : ℕ) (cut : ℚ) : Pro
   limit : P.C ≤ rat C.d C.base * P.L
   length : 0 ≤ P.L
   cubic : P.A*P.C^3 ≤ P.f * rat C.d C.static
+-- [ag1 esp_quinticrows_nat: dualRate]
+private theorem dr_add (a b : ℕ) : Nat.add a b = a + b := rfl
+private theorem dr_mul (a b : ℕ) : Nat.mul a b = a * b := rfl
+
 def DualRate.check (C : DualRate) (S W a T : ℕ) : Bool :=
-  decide (0 < W ∧ 0 < a ∧ 0 < T ∧
-    C.second*S^3 ≤ T^2*W*C.d ∧ S*C.d ≤ a*C.y ∧ C.quad*S^3 ≤ W*a^2*C.d ∧
-    ((C.u*W+C.v ≤ a*W ∧ C.m*W+C.b ≤ a*W) ∨ C.cross*S ≤ a*C.y) ∧
-    C.base*S ≤ a*C.d ∧ C.static*S^4 ≤ a^3*W*C.d)
+  let s2 := Nat.mul S S
+  let s3 := Nat.mul s2 S
+  let a2 := Nat.mul a a
+  let wcd := Nat.mul W C.d
+  let aw := Nat.mul a W
+  let ay := Nat.mul a C.y
+  Nat.ble 1 W && Nat.ble 1 a && Nat.ble 1 T &&
+  Nat.ble (Nat.mul C.second s3) (Nat.mul (Nat.mul T T) wcd) &&
+  Nat.ble (Nat.mul S C.d) ay &&
+  Nat.ble (Nat.mul C.quad s3) (Nat.mul wcd a2) &&
+  ((Nat.ble (Nat.add (Nat.mul C.u W) C.v) aw &&
+    Nat.ble (Nat.add (Nat.mul C.m W) C.b) aw) ||
+   Nat.ble (Nat.mul C.cross S) ay) &&
+  Nat.ble (Nat.mul C.base S) (Nat.mul a C.d) &&
+  Nat.ble (Nat.mul C.static (Nat.mul s3 S)) (Nat.mul (Nat.mul a2 a) wcd)
 variable {C : DualRate} {S W a T : ℕ} {P : Motion} {cut : ℚ}
 theorem slope_bound {u v : ℕ} (hS : 0 < S) (h : u*W+v ≤ a*W) :
     rat S u * rat S W + rat (S*S) v ≤ rat S a * rat S W := by
@@ -949,7 +964,21 @@ theorem DualRate.check.sound (hS : 0 < S) (HC : C.Valid P S cut)
   have hy := P.degree
   have hv := P.volume
   unfold DualRate.check at h
-  obtain ⟨hW,ha,hT,hq,hy',hq',hl,hb,hc⟩ := of_decide_eq_true h
+  dsimp only at h
+  simp only [Bool.and_eq_true, Bool.or_eq_true, Nat.ble_eq, dr_add, dr_mul] at h
+  obtain ⟨⟨⟨⟨⟨⟨⟨⟨hW1, ha1⟩, hT1⟩, hq0⟩, hy'⟩, hq'0⟩, hl⟩, hb⟩, hc0⟩ := h
+  have hW : 0 < W := by omega
+  have ha : 0 < a := by omega
+  have hT : 0 < T := by omega
+  have hq : C.second * S ^ 3 ≤ T ^ 2 * W * C.d := by
+    rw [show C.second * S ^ 3 = C.second * (S * S * S) by ring,
+        show T ^ 2 * W * C.d = T * T * (W * C.d) by ring]; exact hq0
+  have hq' : C.quad * S ^ 3 ≤ W * a ^ 2 * C.d := by
+    rw [show C.quad * S ^ 3 = C.quad * (S * S * S) by ring,
+        show W * a ^ 2 * C.d = W * C.d * (a * a) by ring]; exact hq'0
+  have hc : C.static * S ^ 4 ≤ a ^ 3 * W * C.d := by
+    rw [show C.static * S ^ 4 = C.static * (S * S * S * S) by ring,
+        show a ^ 3 * W * C.d = a * a * a * (W * C.d) by ring]; exact hc0
   have hA := rat_pos hS ha
   have hW' := rat_pos hS hW
   have hy₀ := mul_le_mul_of_nonneg_left HC.degree hA.le
@@ -1016,14 +1045,14 @@ namespace Iris71.Certificate.Interval
 def mg0 : Motion :=
   ⟨3,(15959/1000),(179983597752/1332089297027),(95307986/24914673),(359044779565521/166511162128375),11,(1270500968659183/1000000000000000000),(3/100),Or.inl rfl,
     by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dg0 : DualRate := ⟨1000000000000000000000,3825375753476676173915,2156280545857391139494,2300426581411732414946,24599787,9727676534956444,22587668,5981749139843208,1066849388328096797915,196025504168853739954,424589783367142790636⟩
+def dg0 : DualRate := ⟨1000000000000000000000,3825375753476676173915,2156280545857391139494,2300426581411732414946,24599787,9727676534956444,22587668,5981749139843208,1069589422407794015310,196025504168853739954,424589783367142790636⟩
 theorem okg0 : dg0.Valid mg0 100000000 (1002473/866200) := by
   constructor <;> norm_num [dg0,mg0,rat]
 
 def mh0 : Motion :=
   ⟨4,(15959/1000),(179983597752/1332089297027),(3389035031273/1149396914400),(478726372754028/166511162128375),11,(1270500968659183/1000000000000000000),(303/10000),Or.inr rfl,
     by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dh0 : DualRate := ⟨1000000000000000000000,2948533260194212332748,2156280545857391139494,2300426581411732414946,31915335,7497924297152249,30116891,4486311854882406,1066849388328096797915,261367338891804986606,996470338668761958221⟩
+def dh0 : DualRate := ⟨1000000000000000000000,2948533260194212332748,2156280545857391139494,2300426581411732414946,31915335,7497924297152249,30116891,4486311854882406,1069589422407794015310,261367338891804986606,996470338668761958221⟩
 theorem okh0 : dh0.Valid mh0 100000000 (346855658/308010091) := by
   constructor <;> norm_num [dh0,mh0,rat]
 
@@ -1070,16 +1099,16 @@ theorem okh3 : dh3.Valid mh3 100000000 (346855658/308010091) := by
   constructor <;> norm_num [dh3,mh3,rat]
 
 def mg4 : Motion :=
-  ⟨3,(1107/100),(179983597752/1332089297027),(95307986/24914673),(49810460677866/33302232425675),11,(773/500000),(3/100),Or.inl rfl,
+  ⟨3,(1107/100),(179983597752/1332089297027),(95307986/24914673),(49810460677866/33302232425675),11,(154705/100000000),(3/100),Or.inl rfl,
     by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dg4 : DualRate := ⟨1000000000000000000000,3825375753476676173915,1495709357894687631694,1644240575163276274364,23975422,9480779307271759,22587668,5981749139843208,1099304865938430983119,135973577990426148336,172436765261582070382⟩
+def dg4 : DualRate := ⟨1000000000000000000000,3825375753476676173915,1495709357894687631694,1644240575163276274364,23975422,9480779307271759,22587668,5981749139843208,1099304865938430983119,135973577990426148336,172553879494133597662⟩
 theorem okg4 : dg4.Valid mg4 100000000 (1002473/866200) := by
   constructor <;> norm_num [dg4,mg4,rat]
 
 def mh4 : Motion :=
-  ⟨4,(1107/100),(179983597752/1332089297027),(3389035031273/1149396914400),(66413947570488/33302232425675),11,(773/500000),(303/10000),Or.inr rfl,
+  ⟨4,(1107/100),(179983597752/1332089297027),(3389035031273/1149396914400),(66413947570488/33302232425675),11,(154705/100000000),(303/10000),Or.inr rfl,
     by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dh4 : DualRate := ⟨1000000000000000000000,2948533260194212332748,1495709357894687631694,1644240575163276274364,31105295,7307620197740208,30116891,4486311854882406,1099304865938430983119,181298103987234864448,404692078355014759971⟩
+def dh4 : DualRate := ⟨1000000000000000000000,2948533260194212332748,1495709357894687631694,1644240575163276274364,31105295,7307620197740208,30116891,4486311854882406,1099304865938430983119,181298103987234864448,404966933906290804925⟩
 theorem okh4 : dh4.Valid mh4 100000000 (346855658/308010091) := by
   constructor <;> norm_num [dh4,mh4,rat]
 end Iris71.Certificate.Interval

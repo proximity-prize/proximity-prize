@@ -13,34 +13,37 @@ open Finset
 open scoped Classical
 
 def subtotals : List (ℕ × ℕ) := [
-  (5391319825800,18068966),
-  (5106317538400,17350911),
-  (4827059957300,16635193),
-  (4553674340600,15921396),
-  (4286287946400,15209224),
-  (4025028032800,14498501),
-  (3770021857900,13789171),
-  (3521396679800,13081298),
-  (3279279756600,12375066),
-  (3043798346400,11670779),
-  (2815079707300,10968861),
-  (2593251097400,10269856),
-  (2378439774800,9574428),
-  (2170772997600,8883361),
-  (1972714598820,8208290),
-  (1782080168010,7540029),
-  (1601358576600,6890820),
-  (1428340771850,6251400),
-  (1265540795640,5634636),
-  (1110724820900,5031170),
-  (966432192000,4454512),
-  (830404224690,3895191),
-  (705206702400,3367383),
-  (588558887600,2861506),
-  (483056272720,2392446),
-  (386397175060,1950504),
-  (301207010940,1551295),
-  (225163020450,1184985),
+  (7241919511092,24251582),
+  (6887886638106,23361774),
+  (6540445720230,22474836),
+  (6199734838500,21590302),
+  (5865892073952,20707826),
+  (5539055507622,19827182),
+  (5219363220546,18948264),
+  (4906953293760,18071086),
+  (4601963808300,17195782),
+  (4304532845202,16322606),
+  (4014798485502,15451932),
+  (3732898810236,14584254),
+  (3458971900440,13720186),
+  (3193155837150,12860462),
+  (2935588701402,12005936),
+  (2686408574232,11157582),
+  (2448464310168,10329049),
+  (2219210042274,9509563),
+  (2001521582676,8713413),
+  (1792826503074,7929715),
+  (1596027705270,7173416),
+  (1408526067522,6433504),
+  (1233251713386,5725602),
+  (1067578695600,5038552),
+  (914465097198,4388676),
+  (771260545392,3764672),
+  (640954648800,3183605),
+  (520874171454,2634023),
+  (414040566456,2133753),
+  (317757602580,1671175),
+  (0,0),
   (0,0),
   (0,0),
   (0,0),
@@ -50,7 +53,7 @@ def subtotals : List (ℕ × ℕ) := [
 def cols (i : ℕ) := (subtotals[i]?.getD (0,0)).1
 def fees (i : ℕ) := (subtotals[i]?.getD (0,0)).2
 
-theorem read_sums (i : ℕ) (hi : i<33) :
+theorem read_sums (i : ℕ) (hi : i<36) :
     subtotal capacity i = cols i ∧ subtotal demand i = fees i := by
   interval_cases i
   · exact sum0
@@ -86,27 +89,30 @@ theorem read_sums (i : ℕ) (hi : i<33) :
   · exact sum30
   · exact sum31
   · exact sum32
+  · exact sum33
+  · exact sum34
+  · exact sum35
 
-theorem table (g : ℕ → ℕ → ℕ → ℕ) (data : ℕ → ℕ) (h : ∀ i : ℕ,i<33 → subtotal g i = data i) :
-    rows 98 27 g = loop data 33 := by
+theorem table (g : ℕ → ℕ → ℕ → ℕ) (data : ℕ → ℕ) (h : ∀ i : ℕ,i<36 → subtotal g i = data i) :
+    rows 106 29 g = loop data 36 := by
   unfold rows
-  rw [show 98/3+1=33 by decide,loop_eq,loop_eq]
+  rw [show 106/3+1=36 by decide,loop_eq,loop_eq]
   exact sum_congr rfl fun i hi => h i (mem_range.mp hi)
 
-theorem join {a b c d : ℕ} (ha : a=c) (hb : b=d) (he : c=262144*d+1054831148) :
-    a = 262144*b+1054831148 := by rw [ha,hb,he]
+theorem join {a b c d : ℕ} (ha : a=c) (hb : b=d) (he : c=262144*d+320713482) :
+    a = 262144*b+320713482 := by rw [ha,hb,he]
 
 theorem surplus :
-    heightSum 132040 (170*178353) = 262144 * bill 170 + 1054831148 := by
+    heightSum 132078 (183*178344) = 262144 * bill 183 + 320713482 := by
   have hc := table capacity cols (fun i hi => (read_sums i hi).1)
   have hf := table demand fees (fun i hi => (read_sums i hi).2)
-  have ha := (col_rows (show 0 < 132040 by decide) (170*178353)).symm.trans hc
-  have hb := (fee_rows 170).symm.trans hf
+  have ha := (col_rows (show 0 < 132078 by decide) (183*178344)).symm.trans hc
+  have hb := (fee_rows 183).symm.trans hf
   exact join ha hb (by decide +kernel)
 
 theorem small_pick {k ι : Type} [Field k] [Fintype ι] (pin msg : ι → k)
     (hn : Fintype.card ι = 262144) :
-    ∃ F ∈ vault pin msg 170 229 98 27 132040 (170*178353),F ≠ 0 := by
+    ∃ F ∈ vault pin msg 183 247 106 29 132078 (183*178344),F ≠ 0 := by
   apply pick_tile
   rewrite [hn,surplus]
   exact Nat.lt_add_of_pos_right (by decide)

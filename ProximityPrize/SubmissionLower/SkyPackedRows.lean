@@ -11,43 +11,77 @@ namespace Iris71.Certificate
 open Finset
 namespace JointPlan
 
+-- [ag1 esp_quinticrows_nat: runCheck]
+private def runCheckLoop (n lim : ℕ) (test : ℕ → ℕ → ℕ → ℕ → Bool)
+    (cost : ℕ → ℕ → ℕ → ℕ → ℕ) : ℕ → ℕ → ℕ → ℕ → ℕ → Bool
+  | 0, l, _, _, acc => Nat.beq l n && Nat.ble (Nat.add acc 1) lim
+  | rem + 1, l, hdr, args, acc =>
+    let r := Nat.land hdr 2047
+    let t := Nat.land (Nat.shiftRight hdr 11) 3
+    let q := Nat.land args 34359738367
+    Nat.ble (Nat.add l 1) r && Nat.ble r n && test l r t q &&
+    runCheckLoop n lim test cost rem r (Nat.shiftRight hdr 13) (Nat.shiftRight args 35)
+      (Nat.add acc (cost l r t q))
+
 def runCheck (n m p : ℕ) (test : ℕ → ℕ → ℕ → ℕ → Bool)
     (cost : ℕ → ℕ → ℕ → ℕ → ℕ) : Bool :=
-  decide (stop p (blocks p) = n) &&
-  allN (blocks p) (fun i =>
-    let l := stop p i
-    let r := stop p (i+1)
-    decide (l < r ∧ r ≤ n) && test l r (tag p i) (arg p i)) &&
-  decide (sumN (blocks p)
-    (fun i => cost (stop p i) (stop p (i+1)) (tag p i) (arg p i)) < n*m)
+  let bl := Nat.land p 15
+  runCheckLoop n (Nat.mul n m) test cost bl 0
+    (Nat.shiftRight p 4) (Nat.shiftRight p (Nat.add 4 (Nat.mul bl 13))) 0
+
 theorem segments_telescope (p n : ℕ) (f : ℕ → ℚ) :
     (∑ i ∈ range n, segment (stop p i) (stop p (i+1)) f) =
       ∑ j ∈ range (stop p n), f j := by
   induction n with
   | zero => simp [stop]
   | succ n ih => rw [sum_range_succ,ih,segment]; ring
+
+private theorem runCheckLoop_sound {n lim s : ℕ} {test : ℕ → ℕ → ℕ → ℕ → Bool}
+    {cost : ℕ → ℕ → ℕ → ℕ → ℕ} {f : ℕ → ℚ} (hs : 0 < s)
+    (hblock : ∀ l r t q, l < r → r ≤ n → test l r t q = true →
+      segment l r f ≤ rat s (cost l r t q))
+    (rem l hdr args acc : ℕ)
+    (h : runCheckLoop n lim test cost rem l hdr args acc = true) :
+    (∑ j ∈ range n, f j) - (∑ j ∈ range l, f j) + rat s acc < rat s lim := by
+  induction rem generalizing l hdr args acc with
+  | zero =>
+    unfold runCheckLoop at h
+    rw [Bool.and_eq_true, Nat.beq_eq, Nat.ble_eq] at h
+    rcases h with ⟨rfl, hacc⟩
+    rw [sub_self, zero_add]
+    have hs' : 0 < (s : ℚ) := by exact_mod_cast hs
+    rw [rat, rat, div_lt_div_iff_of_pos_right hs']
+    have hlt : acc < lim := by change acc + 1 ≤ lim at hacc; omega
+    exact_mod_cast hlt
+  | succ rem ih =>
+    unfold runCheckLoop at h
+    dsimp only at h
+    rw [Bool.and_eq_true, Bool.and_eq_true, Bool.and_eq_true, Nat.ble_eq, Nat.ble_eq] at h
+    rcases h with ⟨⟨⟨hlr, hrn⟩, htest⟩, hrec⟩
+    have hlt : l < Nat.land hdr 2047 := by change l + 1 ≤ _ at hlr; omega
+    have hih := ih _ _ _ _ hrec
+    have hseg := hblock _ _ _ _ hlt hrn htest
+    unfold segment at hseg
+    have hadd : rat s (Nat.add acc (cost l (Nat.land hdr 2047) (Nat.land (Nat.shiftRight hdr 11) 3) (Nat.land args 34359738367))) =
+        rat s acc + rat s (cost l (Nat.land hdr 2047) (Nat.land (Nat.shiftRight hdr 11) 3) (Nat.land args 34359738367)) :=
+      rat_add s acc _
+    rw [hadd] at hih
+    linarith only [hih, hseg]
+
 theorem runCheck.sound {n m p s : ℕ} {test : ℕ → ℕ → ℕ → ℕ → Bool}
     {cost : ℕ → ℕ → ℕ → ℕ → ℕ} {f : ℕ → ℚ} (hs : 0 < s)
     (hblock : ∀ l r t q, l < r → r ≤ n → test l r t q = true →
       segment l r f ≤ rat s (cost l r t q))
     (h : runCheck n m p test cost = true) :
     ∑ j ∈ range n, f j < (n : ℚ) * rat s m := by
-  simp only [runCheck,Bool.and_eq_true,decide_eq_true_eq,allN_eq] at h
-  obtain ⟨⟨hend,hblocks⟩,hsum⟩ := h
-  let C := fun i => cost (stop p i) (stop p (i+1)) (tag p i) (arg p i)
-  have hc : sumN (blocks p) C < n*m := hsum
-  have hrat : rat s (sumN (blocks p) C) < (n : ℚ) * rat s m := by
-    have hs' : 0 < (s : ℚ) := by exact_mod_cast hs
-    rw [rat, rat, ← mul_div_assoc,div_lt_div_iff_of_pos_right hs']
-    exact_mod_cast hc
-  rw [rat_sum] at hrat
-  have heq := segments_telescope p (blocks p) f
-  rw [hend] at heq
-  rw [← heq]
-  apply lt_of_le_of_lt _ hrat
-  refine sum_le_sum fun i hi => ?_
-  obtain ⟨⟨hlr,hr⟩,h₀⟩ := hblocks i (mem_range.mp hi)
-  exact hblock _ _ _ _ hlr hr h₀
+  unfold runCheck at h
+  dsimp only at h
+  have hres := runCheckLoop_sound hs hblock _ 0 _ _ 0 h
+  simp only [Finset.range_zero, Finset.sum_empty, sub_zero, rat, Nat.cast_zero, zero_div, add_zero] at hres ⊢
+  have hm : ((Nat.mul n m : ℕ) : ℚ) / (s : ℚ) = (n : ℚ) * ((m : ℚ) / (s : ℚ)) := by
+    change ((n * m : ℕ) : ℚ) / (s : ℚ) = _
+    rw [Nat.cast_mul, mul_div_assoc]
+  rwa [hm] at hres
 
 def test (n S T₀ d mode s b v denom z a T u c D : ℕ) (P : ℕ → ℕ)
     (l r t q : ℕ) : Bool :=
@@ -106,19 +140,15 @@ theorem check.sound
           ((rat_le hR.scale).mpr (Nat.le_add_right ..)) hz.le hc
       _ = _ := by rw [segment_const,rat,rat,Nat.cast_mul,Nat.cast_sub hlr.le,mul_div_assoc]
   rw [ite_eq_right hk] at ht ⊢
+  -- [ag1 esp_quinticrows_nat: twoPaneMove]
   unfold moveTest at ht
   unfold moveCost
-  by_cases ht₀ : k = 0
-  · rw [ite_eq_left ht₀]
-    exact hX.segment hlr.le hbound
-  rw [ite_eq_right ht₀] at ht ⊢
-  by_cases ht₁ : k = 1
-  · rw [ite_eq_left ht₁] at ht ⊢
-    exact (end_segment hR hm F.good hRate.scale (rat_nonneg _ _) hlr hbound
+  rcases k with _ | _ | k
+  · exact hX.segment hlr.le hbound
+  · exact (end_segment hR hm F.good hRate.scale (rat_nonneg _ _) hlr hbound
       (endOK.sound F.good hR.scale ht)).trans (endCost.sound hR.scale hlr.le)
-  rw [ite_eq_right ht₁] at ht ⊢
-  exact (affine_segment hR hm F.good hRate.scale (rat_nonneg _ _) hlr hbound
-    (affineOK.sound F.good hR.scale ht)).trans (affineCost.sound hR.scale hlr.le)
+  · exact (affine_segment hR hm F.good hRate.scale (rat_nonneg _ _) hlr hbound
+      (affineOK.sound F.good hR.scale ht)).trans (affineCost.sound hR.scale hlr.le)
 
 end JointPlan
 

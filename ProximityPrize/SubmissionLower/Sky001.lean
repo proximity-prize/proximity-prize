@@ -1257,8 +1257,9 @@ def sumN (n : ℕ) (f : ℕ → ℕ) : ℕ :=
   Nat.rec 0 (fun i a => a + f i) n
 def allN (n : ℕ) (f : ℕ → Bool) : Bool :=
   Nat.rec true (fun i a => a && f i) n
+-- [ag1 esp_quinticrows_nat: entry]
 def entry (bits packet i : ℕ) : ℕ :=
-  (packet >>> (i * bits)) % (1 <<< bits)
+  Nat.land (Nat.shiftRight packet (Nat.mul i bits)) (Nat.sub (Nat.shiftLeft 1 bits) 1)
 theorem sumN_eq (n : ℕ) (f : ℕ → ℕ) : sumN n f = ∑ j ∈ range n, f j := by
   induction n with
   | zero => simp [sumN]

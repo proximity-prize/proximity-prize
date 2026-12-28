@@ -39,7 +39,7 @@ theorem Allocation.report {plan : Pricing h M e k}
     (s : Selection N G C ((e:ℚ)/1000) L f (Settlement.lane k) i j)
     (hs : (Settlement.mkFrame M e i j).safe (Settlement.price k i))
     (hk : k ≤ 4) (u : Ruling.Tuned.Agreement g w Γ h) (hh : Span72 h)
-    (hn : 250590000000000000 = Γ.card) :
+    (hn : 250220000000000000 = Γ.card) :
     Nonempty (Report N C e k i j Γ cut) := by
   have ht : median < value i.stop := lt_of_eq_of_lt
     (show median=Settlement.mid by norm_num [median,Settlement.mid,value,rat]) hs.2.2.1
@@ -88,7 +88,7 @@ theorem reported (a : Allocated72) : Reported72 := by
   intro g w t h m N rows i j s cut sel
   obtain ⟨r⟩ := a s cut sel
   have hk : band h m ≤ 4 := by unfold Atlas71.Physical.Mixed.Numeric.band; split_ifs <;> decide
-  exact r.report sel s.sel s.safe hk s.data ⟨s.low,s.high⟩ s.count
+  exact r.report sel s.sel s.safe hk s.data ⟨by have := s.low;omega,s.high⟩ s.count
 end Atlas71.Physical.Mixed.Numeric
 end
 end

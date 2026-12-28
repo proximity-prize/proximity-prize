@@ -25,8 +25,8 @@ variable {g : Decoders} {w : K} {Γ Δ : Finset K} {cut : K → Ideal R} {i j : 
 /-- A single fixed form can occur at several parents. Their assigned sets
     are disjoint, so the fixed-form estimate is paid only once. -/
 theorem Regular.invoices (q : Regular N C i j g w Γ Δ cut)
-    (p : Agreement g w Γ h) (ht : 250590000000000000 = Γ.card) (hh : Span72 h)
-    (choice : (h ≤ 1514 ∧ d = 76070) ∨ (h ≤ 5460 ∧ d = 83960))
+    (p : Agreement g w Γ h) (ht : 250220000000000000 = Γ.card) (hh : Span72 h)
+    (choice : (h ≤ 1514 ∧ d = 76106) ∨ (h ≤ 5473 ∧ d = 84024))
     (a : Motion) (hl : a.L ≤ 11) (ha : trimRate d ≤ a.A*Settlement.scale)
     (E : ℚ) (pick : Ideal R → Dual.Family) :
     Lens.Invoices a (sponsors N C i Δ cut) id (fun P => (registerRow N C i E Δ cut pick P).N) := by
@@ -75,7 +75,7 @@ structure Pricing (h M slope k : ℕ) where
   booked : Auction.WindowRows.Scheduled k M terms (Settlement.lane k)
   ordered : ∀ i ∈ Settlement.lane k, (Auction.book72 k i).ok k M i terms = true
   limit : terms.g.L ≤ 11
-  bound : ∃ d, ((h ≤ 1514 ∧ d = 76070) ∨ (h ≤ 5460 ∧ d = 83960)) ∧
+  bound : ∃ d, ((h ≤ 1514 ∧ d = 76106) ∨ (h ≤ 5473 ∧ d = 84024)) ∧
     trimRate d ≤ terms.g.A*Settlement.scale
   trim : ∀ {N : Net Ω (Fin 5)} {C G : ℕ} {rows : Layers (value M)} {i j : Bin}
     {fees : ℕ → ℕ → Prop} {pool : Finset (Ideal R)} {row : Ideal R → Dual.Entry},
@@ -103,32 +103,32 @@ open scoped Classical
 variable {g : Decoders} {w : K} {t : Finset K} {h m : ℕ}
 variable {N : Net Ω (Fin 5)} {rows : Layers (Dual.val (panel h m).mass)} {i j : Iris71.Certificate.Corridor.Bin}
 
-def pricing72 (h m : ℕ) (hh : h ≤ 5460) :
+def pricing72 (h m : ℕ) (hh : h ≤ 5473) :
     Section.Pricing h (panel h m).mass (panel h m).slope (band h m) := by
   unfold Atlas71.Physical.Mixed.Numeric.panel Atlas71.Physical.Mixed.Numeric.band
   split_ifs
   · refine ⟨Interval.bill0, Interval.highBill0, Iris71.Certificate.Corridor.Auction.bills0, ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩, ⟨rfl,rfl⟩, ⟨rfl,rfl⟩, limits0, schedule0, ordered0, by norm_num [Interval.bill0,Interval.mg0], ?_, ?_⟩
-    · refine ⟨76070, Or.inl ⟨by omega, rfl⟩, ?_⟩
+    · refine ⟨76106, Or.inl ⟨by omega, rfl⟩, ?_⟩
       norm_num [trimRate,Dual.V,Interval.bill0,Interval.mg0,Settlement.scale]
     intro _ _ _ _ _ _ _ _ _ reg sv loc src tag a
     exact ExtraJet.trim0 reg sv loc src tag a
   · refine ⟨Interval.bill1, Interval.highBill1, Iris71.Certificate.Corridor.Auction.bills1, ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩, ⟨rfl,rfl⟩, ⟨rfl,rfl⟩, limits1, schedule1, ordered1, by norm_num [Interval.bill1,Interval.mg1], ?_, ?_⟩
-    · refine ⟨76070, Or.inl ⟨by omega, rfl⟩, ?_⟩
+    · refine ⟨76106, Or.inl ⟨by omega, rfl⟩, ?_⟩
       norm_num [trimRate,Dual.V,Interval.bill1,Interval.mg1,Settlement.scale]
     intro _ _ _ _ _ _ _ _ _ _ _ _ _ _ a _ hq
     simp [group,quota] at hq
   · refine ⟨Interval.bill2, Interval.highBill2, Iris71.Certificate.Corridor.Auction.bills2, ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩, ⟨rfl,rfl⟩, ⟨rfl,rfl⟩, limits2, schedule2, ordered2, by norm_num [Interval.bill2,Interval.mg2], ?_, ?_⟩
-    · refine ⟨76070, Or.inl ⟨by omega, rfl⟩, ?_⟩
+    · refine ⟨76106, Or.inl ⟨by omega, rfl⟩, ?_⟩
       norm_num [trimRate,Dual.V,Interval.bill2,Interval.mg2,Settlement.scale]
     intro _ _ _ _ _ _ _ _ _ _ _ _ _ _ a _ hq
     simp [group,quota] at hq
   · refine ⟨Interval.bill3, Interval.highBill3, Iris71.Certificate.Corridor.Auction.bills3, ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩, ⟨rfl,rfl⟩, ⟨rfl,rfl⟩, limits3, schedule3, ordered3, by norm_num [Interval.bill3,Interval.mg3], ?_, ?_⟩
-    · refine ⟨76070, Or.inl ⟨by omega, rfl⟩, ?_⟩
+    · refine ⟨76106, Or.inl ⟨by omega, rfl⟩, ?_⟩
       norm_num [trimRate,Dual.V,Interval.bill3,Interval.mg3,Settlement.scale]
     intro _ _ _ _ _ _ _ _ _ _ _ _ _ _ a _ hq
     simp [group,quota] at hq
   · refine ⟨Interval.bill4, Interval.highBill4, Iris71.Certificate.Corridor.Auction.bills4, ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩, ⟨rfl,rfl⟩, ⟨rfl,rfl⟩, limits4, schedule4, ordered4, by norm_num [Interval.bill4,Interval.mg4], ?_, ?_⟩
-    · refine ⟨83960, Or.inr ⟨by omega, rfl⟩, ?_⟩
+    · refine ⟨84024, Or.inr ⟨by omega, rfl⟩, ?_⟩
       norm_num [trimRate,Dual.V,Interval.bill4,Interval.mg4,Settlement.scale]
     intro _ _ _ _ _ _ _ _ _ _ _ _ _ _ a _ hq
     simp [group,quota] at hq

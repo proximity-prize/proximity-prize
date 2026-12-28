@@ -172,7 +172,7 @@ theorem lift_charts (c : Chord r g t B V F a w) (hc : h ≤ B.natDegree) :
 
 set_option maxHeartbeats 2200000 in
 theorem simultaneous (c : Chord r g t B V F a w)
-    (lo : 951 ≤ h) (hi : h ≤ B.natDegree) (cap : h ≤ 5460) :
+    (lo : 951 ≤ h) (hi : h ≤ B.natDegree) (cap : h ≤ 5473) :
     ∃ m ≤ h, ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m →
       HasMixedLift g w t h τ C := by
   obtain ⟨D,hc,hn,hr,m,hm,b⟩ := lift_charts c hi
@@ -1390,10 +1390,10 @@ theorem Stock.verify (x : Stock) (G : ℤ) (j : ℕ)
 
 /-- The gain is affine in h. Keep the intercept and derivative explicit. -/
 def Stock.bank (x : Stock) (J A B : ℕ) (h : ℤ) : ℤ :=
-  36*((A:ℤ)*B*(x.S*178353*(x.C:ℤ)-(131071-h)*x.deg+x.idx-262144*x.nodes) -
+  36*((A:ℤ)*B*(x.S*178344*(x.C:ℤ)-(131071-h)*x.deg+x.idx-262144*x.nodes) -
        ((A:ℤ)+B)*h*x.g - B*h*((A:ℤ)+x.D)*x.z) +
     (A:ℤ)*B*J*(J+1)*(J+2)*
-      (4*262144*((x.S:ℤ)+x.W-x.D)+2*262144-12*(x.S*178353+(x.W:ℤ))+
+      (4*262144*((x.S:ℤ)+x.W-x.D)+2*262144-12*(x.S*178344+(x.W:ℤ))+
         12*(131071-h)*x.D-6*(131071-h)*J)
 
 theorem Stock.bank_le {x : Stock} (hx : x.Verified) (J A B h : ℕ) (ha : 0 < A) (hb : 0 < B)
@@ -1552,11 +1552,11 @@ def Ready (r : Book) : Prop :=
   r.p.c = 3*(r.lo-r.save) ∧ r.p.τ = 47284+r.lo-2*r.simple ∧
   0 < r.p.c ∧ r.p.c ≤ 3*r.p.τ ∧ 2*r.lo ≤ r.p.c ∧
   p7000*r.p.M+2900*p7000*r.p.hi ≤ r.fee*100000000000000 ∧
-  970 ≤ r.lo ∧ r.lo < r.p.top ∧ r.p.top ≤ 5460 ∧ r.simple ≤ r.lo ∧
+  970 ≤ r.lo ∧ r.lo < r.p.top ∧ r.p.top ≤ 5473 ∧ r.simple ≤ r.lo ∧
   Mixed.altitude r.x.S r.p.D r.p.W r.p.top ≤ 6*K1.p ∧
   2*r.J ≤ r.p.W ∧ r.p.W+2*r.J ≤ r.p.D ∧ 2*r.x.S+8*r.J ≤ r.p.W+2*r.p.D ∧
-  r.p.D*(131071+r.lo-2*r.lo) ≤ r.x.S*178353+r.p.W ∧
-  r.V < Page.reject ∧ 0 < r.margin r.lo ∧ 0 < r.margin r.p.top
+  r.p.D*(131071+r.lo-2*r.lo) ≤ r.x.S*178344+r.p.W ∧
+  r.V < Page.reject ∧ 0 < r.margin (max r.lo (if r.lo = 1000 then 1039 else 970) : ℕ) ∧ 0 < r.margin r.p.top ∧ (if r.lo = 1000 then 1039 else 970) < r.p.top
 instance (r : Book) : Decidable r.Ready := by unfold Ready;infer_instance
 
 structure Checked (r : Book) : Prop where
@@ -1573,13 +1573,13 @@ theorem interpolate (r : Book) (l t h : ℤ) :
   unfold margin Stock.bank
   ring
 
-theorem profit (ok : r.Checked) (low : r.lo ≤ h) (high : h ≤ r.p.top) : 0 < r.margin h := by
-  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,hlt,_,_,_,_,_,_,_,_,h₀,h₁⟩ := ok.ready
-  have hl : (r.lo:ℤ) ≤ h := by exact_mod_cast low
+theorem profit (ok : r.Checked) (low : r.lo ≤ h) (cut : (if r.lo = 1000 then 1039 else 970) ≤ h) (high : h ≤ r.p.top) : 0 < r.margin h := by
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,hlt,_,_,_,_,_,_,_,_,h₀,h₁,htop⟩ := ok.ready
+  have hl : ((max r.lo (if r.lo = 1000 then 1039 else 970) : ℕ):ℤ) ≤ h := by exact_mod_cast (max_le low cut)
   have ht : (h:ℤ) ≤ r.p.top := by exact_mod_cast high
-  have hl' : (r.lo:ℤ) < r.p.top := by exact_mod_cast hlt
-  have hm := interpolate r r.lo r.p.top h
-  have hh : 0 < ((r.p.top:ℤ)-r.lo)*r.margin h := by
+  have hl' : ((max r.lo (if r.lo = 1000 then 1039 else 970) : ℕ):ℤ) < r.p.top := by omega
+  have hm := interpolate r (max r.lo (if r.lo = 1000 then 1039 else 970) : ℕ) r.p.top h
+  have hh : 0 < ((r.p.top:ℤ)-((max r.lo (if r.lo = 1000 then 1039 else 970) : ℕ):ℤ))*r.margin h := by
     rw [hm]
     rcases lt_or_eq_of_le hl with h'|h'
     · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr ht) h₀.le) (mul_pos (sub_pos.mpr h') h₁)
@@ -1620,6 +1620,7 @@ variable {r : Book} {a b h m : ℕ}
 
 structure Window (r : Book) (a b h m : ℕ) : Prop where
   low : r.lo ≤ h
+  cutoff : (if r.lo = 1000 then 1039 else 970) ≤ h
   high : h ≤ r.p.top
   simple : r.simple ≤ m
   cap : m ≤ h
@@ -1691,7 +1692,7 @@ theorem cash (ok : r.Checked) (w : r.Window a b h m) :
     36*(r.p.totalSix (r.panel a b) (tangent h m) (2*h) (r.breadth h) (r.rail b) r.V : ℤ) <
       6*1024^2*Mixed.income r.x.S r.p.D r.p.W r.J (r.A-1) (r.p.B-1) h := by
   obtain ⟨hd,hw,ha,hB,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_⟩ := ok.ready
-  have hx := profit ok w.low w.high
+  have hx := profit ok w.low w.cutoff w.high
   have hs := Stock.bank_le ok.stock r.J r.A r.p.B h ha hB (fits ok w).stop
   rw [hd,hw] at hs
   have hy := height ok w
@@ -1809,7 +1810,7 @@ theorem count_subset (l : PlaneLaw P F d) (graph : InGraph P F H) (light : TwoLi
     (hx : planeX F = 5) (hy : planeY F = 1) (ha : 0 < planeA F)
     (ha' : planeA F ≤ 11000) (hb : 0 < planeB F) (on₀ : On g s P Γ)
     (hprice : PointPrice (pair g s) Γ μ) (hμ : 0 ≤ μ) (hr : μ*35 ≤ 1/100)
-    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178353 ≤ (marks r (g z)).card)
+    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178344 ≤ (marks r (g z)).card)
     (he : a+h = B₀.natDegree) (hlift : HasMixedLift g s U₀ h τ c)
     (fit : Mixed.Fits S d₀ w₀ J h) (ht : 2*h ≤ c) (hA : 0 < A) (hB : 0 < B)
     (hi : d₀ < 5*I₀ ∨ w₀ < I₀ ∨ A ≤ planeA F*I₀ ∨ B ≤ planeB F*I₀)
@@ -1848,7 +1849,7 @@ theorem subset_of_receipt (l : PlaneLaw P F d) (graph : InGraph P F H) (light : 
     (hx : planeX F = 5) (hy : planeY F = 1) (ha : 0 < planeA F)
     (ha' : planeA F ≤ 11000) (hb : 0 < planeB F) (on₀ : On g s P Γ)
     (hprice : PointPrice (pair g s) Γ μ) (hμ : 0 ≤ μ) (hr : μ*35 ≤ 1/100)
-    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178353 ≤ (marks r (g z)).card)
+    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178344 ≤ (marks r (g z)).card)
     (he : a+h = B₀.natDegree) (hlift : HasMixedLift g s U₀ h τ c)
     (fit : Mixed.Fits S d₀ w₀ J h) (ht : 2*h ≤ c)
     (b : ℕ → ℕ → ℕ → ℕ) (hprice' : μ ≤ rate p7000 top)
@@ -1886,7 +1887,7 @@ theorem Book.label_bound (ok : book.Checked) (win : book.Window (planeA F) (plan
     (hx : planeX F = 5) (hy : planeY F = 1) (ha : 0 < planeA F)
     (ha' : planeA F ≤ 11000) (hb : 0 < planeB F) (on₀ : On g s P Γ)
     (hprice : PointPrice (pair g s) Γ μ) (hμ : 0 ≤ μ) (hr : μ*35 ≤ 1/100)
-    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178353 ≤ (marks r (g z)).card)
+    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178344 ≤ (marks r (g z)).card)
     (he : a+h = B₀.natDegree) (hlift : HasMixedLift g s U₀ h (Book.tangent h m) (book.breadth h))
     (l : PlaneLaw P F d) (graph : InGraph P F H) (light : TwoLight P)
     (hprice' : μ ≤ rate p7000 book.p.top) :
@@ -1914,19 +1915,19 @@ variable {P : Ideal R} {F : R} {H : Raw} {g : Decoders} {s : K} {Γ U₀ : Finse
 variable {d h m l t j k : ℕ} {μ : ℚ} {peak : Bool}
 variable {r : I → K} {B₀ V : Polynomial K} {f : Decoders} {a : ℕ}
 
-theorem Lane.price (u : Lane l t j k peak)
+theorem Lane.price (u : Lane l t j k peak) (cutoff : (if l = 1000 then 1039 else 970) ≤ h)
     (hl : l ≤ h) (hu : h ≤ t) (hm : j ≤ m) (hm' : m ≤ h) (hk : 3*k+m ≤ h)
     (hx : planeX F = 5) (hy : planeY F = 1) (ha : 0 < planeA F)
     (ha' : planeA F ≤ 11000) (hb : 0 < planeB F) (hb' : planeB F ≤ 100) (on₀ : On g s P Γ)
     (hp : PointPrice (pair g s) Γ μ) (hμ : 0 ≤ μ) (hr : μ*35 ≤ 1/100)
-    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178353 ≤ (marks r (g z)).card)
+    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178344 ≤ (marks r (g z)).card)
     (he : a+h = B₀.natDegree)
     (lif : ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m → HasMixedLift g s U₀ h τ C)
     (law : PlaneLaw P F d) (graph : InGraph P F H) (light : TwoLight P)
     (hw : μ ≤ rate p7000 h) :
     Γ.card < charge peak (planeA F) (planeB F)*100000000000000 := by
   obtain ⟨b,hc,h₀,h₁,h₂,h₃,h₄,ht⟩ := u.find ha ha' hb hb'
-  have win : b.Window (planeA F) (planeB F) h m := ⟨by omega,by omega,by omega,hm',ht⟩
+  have win : b.Window (planeA F) (planeB F) h m := ⟨by omega,by rw [h₀]; exact cutoff,by omega,by omega,hm',ht⟩
   have hi : h ≤ b.p.top := win.high
   obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,cap,_⟩ := hc.ready
   have hh : HasMixedLift g s U₀ h (Book.tangent h m) (b.breadth h) := by
@@ -1938,42 +1939,42 @@ theorem Lane.price (u : Lane l t j k peak)
   unfold rate
   gcongr
 
-/-- All five bands use the same lift for all exceptional components. -/
+/-- Both bands use the same lift for all exceptional components. -/
 structure Schedule : Prop where
-  high : Lane 970 999 908 0 true
-  mid : Lane 970 999 820 21 false
-  low : Lane 970 999 0 50 false
+  high : Lane 970 1038 908 0 true
+  mid : Lane 970 1038 820 21 false
+  low : Lane 970 1038 0 50 false
   up : Lane 1000 1467 0 0 false
-  top : Lane 1468 5460 0 0 false
+  top : Lane 1468 5473 0 0 false
 
-def mainBand (h m : ℕ) : Bool := decide (h ≤ 999 ∧ 908 ≤ m)
+def mainBand (h m : ℕ) : Bool := decide (h ≤ 1038 ∧ 908 ≤ m)
 
 theorem Schedule.price (u : Schedule)
-    (hl : 970 ≤ h) (hu : h ≤ 5460) (hm : m ≤ h)
+    (hl : 970 ≤ h) (hu : h ≤ 5473) (hm : m ≤ h)
     (hx : planeX F = 5) (hy : planeY F = 1) (ha : 0 < planeA F)
     (ha' : planeA F ≤ 11000) (hb : 0 < planeB F) (hb' : planeB F ≤ 100) (on₀ : On g s P Γ)
     (hp : PointPrice (pair g s) Γ μ) (hμ : 0 ≤ μ) (hr : μ*35 ≤ 1/100)
-    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178353 ≤ (marks r (g z)).card)
+    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178344 ≤ (marks r (g z)).card)
     (he : a+h = B₀.natDegree)
     (lif : ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m → HasMixedLift g s U₀ h τ C)
     (law : PlaneLaw P F d) (graph : InGraph P F H) (light : TwoLight P)
     (hw : μ ≤ rate p7000 h) :
     Γ.card < charge (mainBand h m) (planeA F) (planeB F)*100000000000000 := by
   have aux {l t j k : ℕ} {p : Bool} (v : Lane l t j k p) (e : mainBand h m = p)
-      (hl' : l ≤ h) (hu' : h ≤ t) (hm' : j ≤ m) (hk : 3*k+m ≤ h) :
+      (hlcut : (if l = 1000 then 1039 else 970) ≤ h) (hl' : l ≤ h) (hu' : h ≤ t) (hm' : j ≤ m) (hk : 3*k+m ≤ h) :
       Γ.card < charge (mainBand h m) (planeA F) (planeB F)*100000000000000 := by
     rw [e]
-    exact v.price hl' hu' hm' hm hk hx hy ha ha' hb hb' on₀ hp hμ hr hs ch agree he lif law graph light hw
+    exact v.price hlcut hl' hu' hm' hm hk hx hy ha ha' hb hb' on₀ hp hμ hr hs ch agree he lif law graph light hw
   unfold mainBand at aux ⊢
-  by_cases h₀ : h ≤ 999
+  by_cases h₀ : h ≤ 1038
   · by_cases h₁ : 908 ≤ m
-    · apply aux u.high <;> (try simp only [decide_eq_true_eq]) <;> omega
+    · apply aux u.high <;> (try simp only [decide_eq_true_eq]) <;> (try norm_num) <;> omega
     by_cases h₂ : 820 ≤ m
-    · apply aux u.mid <;> (try simp only [decide_eq_false_iff_not]) <;> omega
-    apply aux u.low <;> (try simp only [decide_eq_false_iff_not]) <;> omega
+    · apply aux u.mid <;> (try simp only [decide_eq_false_iff_not]) <;> (try norm_num) <;> omega
+    apply aux u.low <;> (try simp only [decide_eq_false_iff_not]) <;> (try norm_num) <;> omega
   by_cases h₃ : h ≤ 1467
-  · apply aux u.up <;> (try simp only [decide_eq_false_iff_not]) <;> omega
-  apply aux u.top <;> (try simp only [decide_eq_false_iff_not]) <;> omega
+  · apply aux u.up <;> (try simp only [decide_eq_false_iff_not]) <;> (try norm_num) <;> omega
+  apply aux u.top <;> (try simp only [decide_eq_false_iff_not]) <;> (try norm_num) <;> omega
 end Iris71.Geo.Radial.Quintic.Catalog
 end
 end
@@ -1996,8 +1997,8 @@ theorem weight_rate (h : ℕ) : weight72 h = rate p7000 h := by
   norm_num [p7000]
   <;> ring
 
-theorem weight_ceiling (hu : h ≤ 5460) : weight72 h * 35 ≤ 1/100 := by
-  have hx : (h:ℚ) ≤ 5460 := by exact_mod_cast hu
+theorem weight_ceiling (hu : h ≤ 5473) : weight72 h * 35 ≤ 1/100 := by
+  have hx : (h:ℚ) ≤ 5473 := by exact_mod_cast hu
   unfold weight72
   norm_num [p7000]
   linarith
@@ -2010,19 +2011,19 @@ def Price5 (g : Decoders) (s : K) (U₀ : Finset K) (h m : ℕ) : Prop :=
     Γ.card < charge (mainBand h m) (planeA F) (planeB F)*100000000000000
 
 theorem Schedule.components (u : Schedule)
-    (hl : 970 ≤ h) (hu : h ≤ 5460) (hm : m ≤ h)
-    (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178353 ≤ (marks r (g z)).card)
+    (hl : 970 ≤ h) (hu : h ≤ 5473) (hm : m ≤ h)
+    (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178344 ≤ (marks r (g z)).card)
     (he : a+h = B₀.natDegree)
     (lif : ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m → HasMixedLift g s U₀ h τ C) :
     Price5 g s U₀ h m := by
   intro P F H Γ d hs hx hy ha ha' hb hb' on₀ law graph light
-  exact u.price hl hu hm hx hy ha ha' hb hb' on₀ (samples72 ch agree he hl hu hs)
+  exact u.price hl hu hm hx hy ha ha' hb hb' on₀ (samples72 ch agree he (by omega) hu hs)
     (weight_nn72 h) (weight_ceiling hu) hs ch agree he lif law graph light (weight_rate h).le
 
 /-- A common motion index governs the prices of all components of the chord. -/
 theorem Schedule.chord (u : Schedule)
-    (hl : 970 ≤ h) (hu : h ≤ 5460)
-    (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178353 ≤ (marks r (g z)).card)
+    (hl : 970 ≤ h) (hu : h ≤ 5473)
+    (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178344 ≤ (marks r (g z)).card)
     (he : a+h = B₀.natDegree) :
     ∃ m ≤ h, Price5 g s U₀ h m ∧
       ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m → HasMixedLift g s U₀ h τ C := by
@@ -2030,4 +2031,228 @@ theorem Schedule.chord (u : Schedule)
   exact ⟨m,hm,u.components hl hu hm ch agree he lif,lif⟩
 end Iris71.Geo.Radial.Quintic.Catalog
 end
+end
+
+section
+set_option maxHeartbeats 3400000
+set_option maxRecDepth 32000
+namespace Iris71.Geo.Radial.Quintic
+open Finset
+def axisJet850 (D W i : ℕ) :=
+  jets6 (D+1-5*(i+1)) (W+1-(i+1))
+structure AxisSums850 (D W n U V Z₂ : ℕ) : Prop where
+  zero : blocks (axisJet850 D W) n = U
+  one : blocks (fun i => axisJet850 D W i * (i+1)) n = V
+  two : blocks (fun i => axisJet850 D W i * (i+1) * (i+1)) n = Z₂
+
+theorem AxisSums850.calcDrift {D W n U V Z₂ : ℕ} (r : AxisSums850 D W n U V Z₂)
+    {A B a b F : ℕ} (ha : a*n ≤ A) (hb : b*n ≤ B)
+    (hf : F + V*(a*B+A*b) = U*(A*B) + Z₂*(a*b)) :
+    drift D W A B 5 a b n = F := by
+  suffices h : drift D W A B 5 a b n + V*(a*B+A*b) = F + V*(a*B+A*b) from Nat.add_right_cancel h
+  rw [hf,←r.zero,←r.one,←r.two]
+  unfold drift
+  simp only [blocks_eq,Finset.sum_mul,← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun i hi => ?_
+  have hi' : i+1 ≤ n := Finset.mem_range.mp hi
+  obtain ⟨x,hx⟩ := Nat.exists_eq_add_of_le ((Nat.mul_le_mul_left a hi').trans ha)
+  obtain ⟨y,hy⟩ := Nat.exists_eq_add_of_le ((Nat.mul_le_mul_left b hi').trans hb)
+  rw [hx,hy,Nat.add_sub_cancel_left,Nat.add_sub_cancel_left]
+  unfold axisJet850
+  ring
+end Iris71.Geo.Radial.Quintic
+end
+
+section
+set_option maxHeartbeats 2500000
+set_option maxRecDepth 32000
+namespace Iris71.Geo.Radial.Quintic
+open Finset
+
+private theorem axisJoin850 (f : ℕ → ℕ) (l n : ℕ) :
+    blocks f (l+n) = blocks f l + blocks (fun i => f (l+i)) n := by
+  simp only [blocks_eq, Finset.sum_range_add]
+
+theorem AxisSums850.append {D W l U V Z₂ : ℕ} (p : AxisSums850 D W l U V Z₂)
+    (n : ℕ) {t u v z : ℕ} (ht : l+n=t)
+    (hu : U+blocks (fun i => axisJet850 D W (l+i)) n = u)
+    (hv : V+blocks (fun i => axisJet850 D W (l+i)*(l+i+1)) n = v)
+    (hz : Z₂+blocks (fun i => axisJet850 D W (l+i)*(l+i+1)*(l+i+1)) n = z) :
+    AxisSums850 D W t u v z := by
+  subst t
+  constructor
+  · rw [axisJoin850, p.zero]
+    exact hu
+  · rw [axisJoin850, p.one]
+    exact hv
+  · rw [axisJoin850, p.two]
+    exact hz
+
+theorem AxisSums850.calcLast {D W n U V Z₂ : ℕ} (r : AxisSums850 D W n U V Z₂)
+    {A B a b F t : ℕ} (ht : t=n+1) (hz : B ≤ b*t)
+    (ha : a*n ≤ A) (hb : b*n ≤ B)
+    (hf : F + V*(a*B+A*b) = U*(A*B) + Z₂*(a*b)) :
+    drift D W A B 5 a b t = F := by
+  have prior := r.calcDrift ha hb hf
+  subst t
+  unfold drift at prior ⊢
+  rw [blocks_eq] at prior ⊢
+  rw [Finset.sum_range_succ, prior,Nat.sub_eq_zero_of_le hz,mul_zero,add_zero]
+
+end Iris71.Geo.Radial.Quintic
+end
+
+section
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 32000
+namespace Iris71.Geo.Radial.Quintic.Catalog
+theorem part850_37000_2277 : AxisSums850 37000 12145 2277 10863542666541780 10725405240036254436 15096376122941507236596 :=
+  ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+theorem part850_37000_2409 : AxisSums850 37000 12145 2409 11251447536529008 11634221078197428456 17226188658503533091268 :=
+  part850_37000_2277.append 132 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_37000_2549 : AxisSums850 37000 12145 2549 11639519068944708 12596169078232196580 19611289823763632065740 :=
+  part850_37000_2409.append 140 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_37000_2675 : AxisSums850 37000 12145 2675 11968950730816440 13456615599050588136 21859136167478915066976 :=
+  part850_37000_2549.append 126 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_37000_2890 : AxisSums850 37000 12145 2890 12489539475874500 14904495666000733104 25888036158152054610372 :=
+  part850_37000_2675.append 215 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_37000_3243 : AxisSums850 37000 12145 3243 13237768466018388 17195563463525405424 32911012387530968102676 :=
+  part850_37000_2890.append 353 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_37000_3374 : AxisSums850 37000 12145 3374 13483957178260674 18010023481812317256 35605822242020455622736 :=
+  part850_37000_3243.append 131 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_37000_4107 : AxisSums850 37000 12145 4107 14583360633912900 22095555688922708304 50836916748113236112580 :=
+  part850_37000_3374.append 733 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_37000_5380 : AxisSums850 37000 12145 5380 15605601913819800 26844613175592778968 73030056842375964541224 :=
+  part850_37000_4107.append 1273 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_37000_6405 : AxisSums850 37000 12145 6405 15878991427380660 28424494759127631972 82180931849071687026660 :=
+  part850_37000_5380.append 1025 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_37000_7401 : AxisSums850 37000 12145 7401 15907432398954720 28612562157336258288 83425306666653793861236 :=
+  part850_37000_6405.append 996 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_52000_3200 : AxisSums850 52000 17068 3200 42374895594724800 58786140124388373120 116277504830665547158080 :=
+  ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+theorem part850_52000_3385 : AxisSums850 52000 17068 3385 43883964111854358 63754202012627075994 132637353435214204072518 :=
+  part850_52000_3200.append 185 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_52000_3431 : AxisSums850 52000 17068 3431 44246205857877570 64988883443453142888 136845762265607314897692 :=
+  part850_52000_3385.append 46 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_52000_3479 : AxisSums850 52000 17068 3479 44618778487255770 66276286134838251768 141294377646204719692212 :=
+  part850_52000_3431.append 48 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_52000_3582 : AxisSums850 52000 17068 3582 45399808819898838 69033889590541592904 151031407968413921580984 :=
+  part850_52000_3479.append 103 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_52000_3670 : AxisSums850 52000 17068 3670 46047459662932230 71382463933710860172 159548454063269644066848 :=
+  part850_52000_3582.append 88 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_52000_3760 : AxisSums850 52000 17068 3760 46691446807400040 73775059954910026416 168438065690537310061944 :=
+  part850_52000_3670.append 90 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_52000_4062 : AxisSums850 52000 17068 4062 48720689471071638 81707416273534568472 199461242594419632272376 :=
+  part850_52000_3760.append 302 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_52000_4558 : AxisSums850 52000 17068 4558 51638299996055670 94263230381930678016 253554364930329267676344 :=
+  part850_52000_4062.append 496 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_52000_4742 : AxisSums850 52000 17068 4742 52597951907588838 98725115161811947860 274302526843563840589248 :=
+  part850_52000_4558.append 184 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_52000_5773 : AxisSums850 52000 17068 5773 56888825215951350 121136322791542922784 391732192559023200247608 :=
+  part850_52000_4742.append 1031 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_52000_6518 : AxisSums850 52000 17068 6518 59003074364073030 134084869452033814332 471131533449988491168288 :=
+  part850_52000_5773.append 745 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_52000_7561 : AxisSums850 52000 17068 7561 60872706117301590 147149231778708287346 562586353244141156293014 :=
+  part850_52000_6518.append 1043 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_52000_9002 : AxisSums850 52000 17068 9002 61939325572963578 155811775885457781690 633100686797643842316366 :=
+  part850_52000_7561.append 1441 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_52000_10401 : AxisSums850 52000 17068 10401 62050176234365496 156841957552450150536 642680517127108746035664 :=
+  part850_52000_9002.append 1399 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_75000_4616 : AxisSums850 75000 24618 4616 183391750051706328 366947652403782316092 1046925679374904628723040 :=
+  ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+theorem part850_75000_4883 : AxisSums850 75000 24618 4883 189925490093138100 397974783794066130630 1194304735158655066895322 :=
+  part850_75000_4616.append 267 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_75000_4915 : AxisSums850 75000 24618 4915 190684201661096148 401692077400423255542 1212517612637902767939930 :=
+  part850_75000_4883.append 32 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_75000_4948 : AxisSums850 75000 24618 4948 191461240133383860 405524416160637263910 1231418703948279560995290 :=
+  part850_75000_4915.append 33 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_75000_5017 : AxisSums850 75000 24618 5017 193068397818583914 413532746736356455494 1271324174182515772530354 :=
+  part850_75000_4948.append 69 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_75000_5090 : AxisSums850 75000 24618 5090 194743058614331160 421996322638563239994 1314099022920878997224046 :=
+  part850_75000_5017.append 73 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_75000_5167 : AxisSums850 75000 24618 5167 196481157898641264 430910848222264425384 1359821531089675591312464 :=
+  part850_75000_5090.append 77 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_75000_5294 : AxisSums850 75000 24618 5294 199285130538335466 445577607246368831310 1436542817023813127996682 :=
+  part850_75000_5167.append 127 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_75000_5423 : AxisSums850 75000 24618 5423 202054432868146800 460417451750024816424 1516068846513423706002768 :=
+  part850_75000_5294.append 129 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_75000_5569 : AxisSums850 75000 24618 5569 205094554848859830 477126277304437629462 1607907683504049085327158 :=
+  part850_75000_5423.append 146 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_75000_5859 : AxisSums850 75000 24618 5859 210844213035355140 509973533229877046526 1795601248214908353167034 :=
+  part850_75000_5569.append 290 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_75000_6575 : AxisSums850 75000 24618 6575 223479039372204528 588402007402656713448 2282971063159653518203344 :=
+  part850_75000_5859.append 716 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_75000_6840 : AxisSums850 75000 24618 6840 227625103623053160 616207738998846619044 2469475475475229015820496 :=
+  part850_75000_6575.append 265 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_75000_8327 : AxisSums850 75000 24618 8327 246190694353346904 756071793435378882300 3526527321346326087015648 :=
+  part850_75000_6840.append 1487 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_75000_9402 : AxisSums850 75000 24618 9402 255341862808718388 836911766581716465066 4241529204602420190551562 :=
+  part850_75000_8327.append 1075 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_75000_10906 : AxisSums850 75000 24618 10906 263428103286945828 918413296766816895786 5064473935048852034013786 :=
+  part850_75000_9402.append 1504 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_75000_12983 : AxisSums850 75000 24618 12983 268040664344912136 972443907692193630768 5698829083126698690475380 :=
+  part850_75000_10906.append 2077 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_75000_15001 : AxisSums850 75000 24618 15001 268520971670642460 978881592689426932530 5785168464670799690204874 :=
+  part850_75000_12983.append 2018 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_88021_5417 : AxisSums850 88021 28892 5417 347898256239628758 816881067429354731790 2735017564070925508663890 :=
+  ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
+theorem part850_88021_5731 : AxisSums850 88021 28892 5731 360319161160859148 886103179845327947016 3120896710650709024358340 :=
+  part850_88021_5417.append 314 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_88021_5769 : AxisSums850 88021 28892 5769 361775426298251046 894477400864080609342 3169052661709808693406738 :=
+  part850_88021_5731.append 38 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_88021_5808 : AxisSums850 88021 28892 5808 363259635295500768 903069452674726330224 3218792040384742375419096 :=
+  part850_88021_5769.append 39 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_88021_5848 : AxisSums850 88021 28892 5848 364771026631569648 911878560473672396808 3270135913241494854833892 :=
+  part850_88021_5808.append 40 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_88021_5889 : AxisSums850 88021 28892 5889 366308825207547546 920903861074718301594 3323105387453487758947866 :=
+  part850_88021_5848.append 41 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_88021_5931 : AxisSums850 88021 28892 5931 367872242779586148 930144398644994706336 3377721566277472457446920 :=
+  part850_88021_5889.append 42 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_88021_5974 : AxisSums850 88021 28892 5974 369460478400161700 939599120446706663244 3434005502774048902178304 :=
+  part850_88021_5931.append 43 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_88021_6018 : AxisSums850 88021 28892 6018 371072718867775938 949266872594000811690 3491978151766250876369850 :=
+  part850_88021_5974.append 44 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_88021_6064 : AxisSums850 88021 28892 6064 372744327761257440 959365843359686260848 3552991049826822582463320 :=
+  part850_88021_6018.append 46 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_88021_6111 : AxisSums850 88021 28892 6111 374437659784785648 969674791034063373024 3615751883656558594143792 :=
+  part850_88021_6064.append 47 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_88021_6144 : AxisSums850 88021 28892 6144 375617808961105920 976906725319160272896 3660069162208517078694912 :=
+  part850_88021_6111.append 33 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_88021_6213 : AxisSums850 88021 28892 6213 378062102239614540 992009832794668493988 3753391116374288911856880 :=
+  part850_88021_6144.append 69 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_88021_6287 : AxisSums850 88021 28892 6287 380648731307527008 1008177336697469685072 3854445897773661009362568 :=
+  part850_88021_6213.append 74 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_88021_6365 : AxisSums850 88021 28892 6365 383336529632905200 1025181436129649192928 3962022071483284954277040 :=
+  part850_88021_6287.append 78 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_88021_6536 : AxisSums850 88021 28892 6536 389091914923711824 1062306760287403700664 4201514361236038003607772 :=
+  part850_88021_6365.append 171 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_88021_6877 : AxisSums850 88021 28892 6877 400019529726740208 1135577748920472067296 4692911126457216027954864 :=
+  part850_88021_6536.append 341 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_88021_7320 : AxisSums850 88021 28892 7320 413162870014988400 1228839369919920727752 5354885439760018087315908 :=
+  part850_88021_6877.append 443 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_88021_7716 : AxisSums850 88021 28892 7716 423951081817964304 1309921390807212798552 5964422451173229733325604 :=
+  part850_88021_7320.append 396 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_88021_7791 : AxisSums850 88021 28892 7791 425895928324794048 1325001538355807825712 6081353335928665282571064 :=
+  part850_88021_7716.append 75 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_88021_8028 : AxisSums850 88021 28892 8028 431841725982721008 1372026848277467274336 6453304308158586827136624 :=
+  part850_88021_7791.append 237 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_88021_8806 : AxisSums850 88021 28892 8806 449321624798028444 1518966755321834294196 7689393752363673300432720 :=
+  part850_88021_8028.append 778 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_88021_9772 : AxisSums850 88021 28892 9772 467039719252671600 1683223669276429647024 9213522627998413828369224 :=
+  part850_88021_8806.append 966 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_88021_11034 : AxisSums850 88021 28892 11034 484407861624302310 1863277693743115995030 11082414079886365423968498 :=
+  part850_88021_9772.append 1262 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_88021_12799 : AxisSums850 88021 28892 12799 499749223531614096 2044742295815473082880 13232746902569482300120320 :=
+  part850_88021_11034.append 1765 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_88021_13913 : AxisSums850 88021 28892 13913 505210256149764990 2117422356832372304358 14200589445152963737718610 :=
+  part850_88021_12799.append 1114 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_88021_15238 : AxisSums850 88021 28892 15238 508503803191283052 2165094423245547629220 14891065896968729435064816 :=
+  part850_88021_13913.append 1325 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_88021_17013 : AxisSums850 88021 28892 17013 509409841086071652 2179341880028998577508 15115238987262673718224164 :=
+  part850_88021_15238.append 1775 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_88021_17205 : AxisSums850 88021 28892 17205 509412863252360580 2179393533159434170884 15116121821466859910037828 :=
+  part850_88021_17013.append 192 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+theorem part850_88021_17605 : AxisSums850 88021 28892 17605 509413656073737186 2179407237331140196314 15116358705836362353478578 :=
+  part850_88021_17205.append 400 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+end Iris71.Geo.Radial.Quintic.Catalog
 end

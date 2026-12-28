@@ -40,11 +40,11 @@ variable {p q : ℕ}
 variable {D : Polynomial k} {S : Banner.Axis k}
 
 theorem entryGuard : limits broad (fun b u =>
-    decide (Below b u (229+b) (98+u) (primary.price u))) = true := by decide +kernel
+    decide (Below b u (247+b) (106+u) (primary.price u))) = true := by decide +kernel
 
-theorem entryPoint (ρ : K →+* k) (fam : Family) (fit : Fits fam 132040)
-    (hc : fam.labels.card = 250590000000000000) (τ : Swell.Trace ρ fam D S) :
-    ∃ f : Family, ∃ R : Form k, Source ρ f R E ∧ Fits f 132040 ∧ Swell.Trace ρ f D S ∧
+theorem entryPoint (ρ : K →+* k) (fam : Family) (fit : Fits fam 132078)
+    (hc : fam.labels.card = 250220000000000000) (τ : Swell.Trace ρ fam D S) :
+    ∃ f : Family, ∃ R : Form k, Source ρ f R E ∧ Fits f 132078 ∧ Swell.Trace ρ f D S ∧
       ∃ H, Excess f (fieldJet E ρ f) R 1 H primary ∧
         (Raw.index H ≤ 12 ∧ H.totalDegree ≤ broad.limit (Raw.index H)) := by
   obtain ⟨g⟩ := realized (E:=E) Biv.sources ρ fam (fun {_} hz => (fit _ hz).trans (by decide))
@@ -52,16 +52,16 @@ theorem entryPoint (ρ : K →+* k) (fam : Family) (fit : Fits fam 132040)
   obtain ⟨H,hH,cap,large⟩ := h.fast_first hc fit g mode
   obtain ⟨sub,hs,hc'⟩ := exists_subset_card_eq (Nat.succ_le_of_lt large)
   have hi : sub ⊆ fam.labels := hs.trans (filter_subset _ _)
-  have lim : sub.card ≤ 250590000000000000 := by
+  have lim : sub.card ≤ 250220000000000000 := by
     rw [hc']
-    have : Raw.index H ≤ 13 := cap.elim (fun h => h.1.trans (by decide)) (fun h => h.2.1)
-    change 2557*Raw.index H*1000000000000+1 ≤ 250590000000000000
+    have : Raw.index H ≤ 15 := cap.elim (fun h => h.1.trans (by decide)) (fun h => h.2.1)
+    change 2360*Raw.index H*1000000000000+1 ≤ 250220000000000000
     omega
   obtain ⟨T,hsub,ht,ct⟩ := exists_subsuperset_card_eq hi lim (by omega)
   let f : Family := ⟨fam.r,fam.g,T,by omega,fun z hz => fam.mass z (ht hz),
     fun {_} hz => fam.degree (ht hz),fun _ hx _ hy he => fam.inj (ht hx) (ht hy) he⟩
-  have fit' : Fits f 132040 := fun _ hz => (fit _ (ht hz)).trans (by decide)
-  have trace : Swell.Trace ρ f D S := ⟨τ.positive,τ.short,fun _ hz => τ.fits _ (ht hz),
+  have fit' : Fits f 132078 := fun _ hz => (fit _ (ht hz)).trans (by decide)
+  have trace : Swell.Trace ρ f D S := ⟨τ.positive,τ.tight,fun _ hz => τ.fits _ (ht hz),
     τ.sites,τ.clean,fun _ hz => τ.residue _ (ht hz)⟩
   have hf : Seed f (fieldJet E ρ f) F :=
     ⟨h.ne,h.low.trans (by decide),h.thin.trans (by decide),h.higher,
@@ -84,15 +84,15 @@ theorem entryPoint (ρ : K →+* k) (fam : Family) (fit : Fits fam 132040)
   have hr : Rich f (fieldJet E ρ f) R H (primary.price (Raw.index H)) :=
     ⟨(hx.return_to hR (one_dvd _) q.toSetup rich safe).toAtom,rich.full,rich.large⟩
   exfalso
-  rcases plan with hc | ⟨he,hj,ho,hb,hc⟩
+  rcases plan with hc | ⟨n,he,hj,ho,hb,hc⟩
   · exact grid_reject src hr hc le_rfl fit'
   apply grid_reject src _ hc le_rfl fit'
   refine ⟨hr.toAtom,hr.full,lt_of_not_ge fun hn₀ => ?_⟩
   have hd := hr.reserve q.toSetup he hj ho.sound
-  obtain ⟨G,hG⟩ := hR.retry (W:=edgeTry) q.toSetup hr.divides
-    (lt_of_le_of_lt (Nat.add_le_add_right (Nat.add_le_add_right hn₀ 229) _) hb)
-  obtain ⟨hg,hk⟩ := hG.focus q hR PassedgeTry.valid hd
-  exact edge_stop (hg.possible hR hk)
+  obtain ⟨G,hG⟩ := hR.retry (W:=edgeTry1212) q.toSetup hr.divides
+    (lt_of_le_of_lt (Nat.add_le_add_right (Nat.add_le_add_right hn₀ 247) _) hb)
+  obtain ⟨hg,hk⟩ := hG.focus q hR PassedgeTry1212.valid hd
+  exact hg.reject q hR (graph_sound (edge_small (hg.possible hR hk)))
 
 end Aster71.Contact
 end

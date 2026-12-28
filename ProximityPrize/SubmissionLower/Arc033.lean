@@ -70,58 +70,62 @@ set_option maxRecDepth 24000
 noncomputable section
 namespace Aster71.Tests
 open Layers Raw Census Finset
-def focusOnly : Trial := ⟨2557,0,0,0,List.replicate 96 229⟩
+def focusOnly : Trial := ⟨2360,0,0,0,List.replicate 104 247⟩
 namespace PassfocusOnly
 theorem projection_ok : checkProjection focusOnly = true := by decide +kernel
-def home : List (List Window) := List.replicate 96 []
+def home : List (List Window) := List.replicate 104 []
 def far : List (List Window) := [
-  [⟨1,114,0,0,0,0,0⟩],
-  [⟨2,114,0,0,0,0,0⟩],
-  [⟨2,114,0,0,0,0,0⟩],
-  [⟨2,114,0,0,0,0,0⟩],
-  [⟨3,114,0,0,0,0,0⟩],
-  [⟨3,114,0,0,0,0,0⟩],
-  [⟨3,114,0,0,0,0,0⟩],
-  [⟨4,114,0,0,0,0,0⟩],
-  [⟨4,114,0,0,0,0,0⟩],
-  [⟨4,114,0,0,0,0,0⟩],
-  [⟨5,114,0,0,0,0,0⟩],
-  [⟨5,114,0,0,0,0,0⟩],
-  [⟨5,114,0,0,0,0,0⟩],
-  [⟨6,114,0,0,0,0,0⟩],
-  [⟨6,114,0,0,0,0,0⟩],
-  [⟨6,114,0,0,0,0,0⟩],
-  [⟨7,114,0,0,0,0,0⟩],
-  [⟨7,114,0,0,0,0,0⟩],
-  [⟨7,114,0,0,0,0,0⟩],
-  [⟨8,114,0,0,0,0,0⟩],
-  [⟨8,114,0,0,0,0,0⟩],
-  [⟨8,114,0,0,0,0,0⟩],
-  [⟨9,114,0,0,0,0,0⟩],
-  [⟨9,114,0,0,0,0,0⟩],
-  [⟨9,114,0,0,0,0,0⟩],
-  [⟨10,114,0,0,0,0,0⟩],
-  [⟨10,114,0,0,0,0,0⟩],
-  [⟨10,114,0,0,0,0,0⟩],
-  [⟨11,114,0,0,0,0,0⟩],
-  [⟨11,114,0,0,0,0,0⟩],
-  [⟨11,114,0,0,0,0,0⟩],
-  [⟨12,114,0,0,0,0,0⟩],
-  [⟨12,114,0,0,0,0,0⟩],
-  [⟨12,114,0,0,0,0,0⟩],
-  [⟨13,114,0,0,0,0,0⟩],
-  [⟨13,114,0,0,0,0,0⟩],
-  [⟨13,114,0,0,0,0,0⟩],
-  [⟨14,114,0,0,0,0,0⟩],
-  [⟨14,109,0,0,0,0,0⟩,⟨110,114,4360,4520,44180004318,1,1⟩],
-  [⟨14,105,0,0,0,0,0⟩,⟨106,114,4200,4520,45659928634,1,1⟩],
-  [⟨15,102,0,0,0,0,0⟩,⟨103,114,4080,4520,47162447950,1,1⟩],
-  [⟨15,98,0,0,0,0,0⟩,⟨99,114,3920,4520,48687604334,1,1⟩],
-  [⟨15,95,0,0,0,0,0⟩,⟨96,114,3800,4520,50886263612,1,1⟩],
-  [⟨16,92,0,0,0,0,0⟩,⟨93,114,3680,4520,53949566910,1,1⟩],
-  [⟨16,92,2937,3640,54112246837,1,1⟩,⟨93,114,3680,4520,56244216441,1,1⟩],
-  [⟨16,94,3003,3720,56515391340,1,1⟩,⟨95,114,3760,4520,57966929005,1,1⟩],
-  [⟨17,99,3069,3920,60304938701,1,1⟩,⟨100,114,3960,4520,58802113563,1,1⟩]]
+  [⟨1,123,0,0,0,0,0⟩],
+  [⟨2,123,0,0,0,0,0⟩],
+  [⟨2,123,0,0,0,0,0⟩],
+  [⟨2,123,0,0,0,0,0⟩],
+  [⟨3,123,0,0,0,0,0⟩],
+  [⟨3,123,0,0,0,0,0⟩],
+  [⟨3,123,0,0,0,0,0⟩],
+  [⟨4,123,0,0,0,0,0⟩],
+  [⟨4,123,0,0,0,0,0⟩],
+  [⟨4,123,0,0,0,0,0⟩],
+  [⟨5,123,0,0,0,0,0⟩],
+  [⟨5,123,0,0,0,0,0⟩],
+  [⟨5,123,0,0,0,0,0⟩],
+  [⟨6,123,0,0,0,0,0⟩],
+  [⟨6,123,0,0,0,0,0⟩],
+  [⟨6,123,0,0,0,0,0⟩],
+  [⟨7,123,0,0,0,0,0⟩],
+  [⟨7,123,0,0,0,0,0⟩],
+  [⟨7,123,0,0,0,0,0⟩],
+  [⟨8,123,0,0,0,0,0⟩],
+  [⟨8,123,0,0,0,0,0⟩],
+  [⟨8,123,0,0,0,0,0⟩],
+  [⟨9,123,0,0,0,0,0⟩],
+  [⟨9,123,0,0,0,0,0⟩],
+  [⟨9,123,0,0,0,0,0⟩],
+  [⟨10,123,0,0,0,0,0⟩],
+  [⟨10,123,0,0,0,0,0⟩],
+  [⟨10,123,0,0,0,0,0⟩],
+  [⟨11,123,0,0,0,0,0⟩],
+  [⟨11,123,0,0,0,0,0⟩],
+  [⟨11,123,0,0,0,0,0⟩],
+  [⟨12,123,0,0,0,0,0⟩],
+  [⟨12,123,0,0,0,0,0⟩],
+  [⟨12,123,0,0,0,0,0⟩],
+  [⟨13,123,4880,4880,39337235564,1,1⟩],
+  [⟨13,123,4880,4880,40798656502,1,1⟩],
+  [⟨13,123,4880,4880,42285419173,1,1⟩],
+  [⟨14,123,4880,4880,43797639118,1,1⟩],
+  [⟨14,123,4880,4880,45335413426,1,1⟩],
+  [⟨14,123,4880,4880,46898821586,1,1⟩],
+  [⟨15,123,4880,4880,48487926303,1,1⟩],
+  [⟨15,123,4880,4880,50102774276,1,1⟩],
+  [⟨15,123,4880,4880,51743396945,1,1⟩],
+  [⟨16,123,4880,4880,53409811198,1,1⟩],
+  [⟨16,123,4880,4880,55102020045,1,1⟩],
+  [⟨16,123,4880,4880,56820013265,1,1⟩],
+  [⟨17,123,4880,4880,58563768005,1,1⟩],
+  [⟨17,123,4880,4880,60333249365,1,1⟩],
+  [⟨17,123,4880,4880,62128410936,1,1⟩],
+  [⟨18,123,4880,4880,63949195321,1,1⟩],
+  [⟨18,123,4880,4880,65795534616,1,1⟩]]
 theorem coverage : scans focusOnly home far = true := by decide +kernel
 theorem valid : focusOnly.Checked := by
   have h := coverage
@@ -137,11 +141,111 @@ theorem valid : focusOnly.Checked := by
 
 end PassfocusOnly
 
-def broad : Trial := ⟨2557,0,0,0,[45,42,40,38,36,33,30,26,21,15]⟩
+def broad : Trial := ⟨2360,0,0,0,[45,42,40,38,36,33,30,35,31,26]⟩
 
 end Aster71.Tests
 end
 end Arc034
+
+/- AsterFocus71 -/
+section
+/-! Any factor exceeding the tested per-index cost is active, admits the required chart, and lies within the exceptional width. -/
+set_option maxHeartbeats 900000
+set_option maxRecDepth 14000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Layers
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Census Koala73.Protocol
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {E : Type} [Field E] [Infinite E] [CharP E 2130706433]
+  {k : Type} [Field k] [Algebra (Polynomial k) E] [IsFractionRing (Polynomial k) E]
+  {H F G D : MvPolynomial Coord E} {x : Coord → E}
+  {B : Box Coord} {b u i j m n a w q r t z l v : ℕ}
+  {f : Family} {T S : Finset K} {y : K → Coord → E} {e : K → ℕ}
+  {A C₀ σ s : ℚ}
+
+local notation "ν" => algebraMap (Polynomial k) E
+
+open Factors
+namespace Trial
+variable {W : Trial}
+  {L : Type} [Field L] [Algebra E L] [IsGalois E L] [IsSepClosed L]
+  [CharP L 2130706433] [Infinite L]
+
+local notation "ρ" => MvPolynomial.map (σ:=Coord) (algebraMap E L)
+
+structure Scoped (W : Trial) (v : ℕ) : Prop where
+  rate : 0 < W.c
+  project : ∀ u : ℕ,0 < u → u+W.t ≤ 106 → u≤v →
+    2*u-1 < 2*(W.width-1) ∧
+    projectedCost W.width u (↑(2*(W.width-1):ℕ)) (↑(2*u-1:ℕ)) < W.price u
+  localPrice : ∀ b u, W.Conditions b u → W.limit u < b →
+    Afford b u W.r W.t W.z (W.price u)
+  foreign : ∀ b u,3 ≤ u → u ≤ 3*b → 2*b+W.r ≤ 247 → 2*u+W.t ≤ 106 → 2*u≤v →
+    discard b u < W.price (2*u) ∨ Plain b u W.r W.t W.z (W.price (2*u))
+
+namespace Scoped
+variable {V : ℕ}
+theorem positive (h : Scoped W V) (hu : 0 < u) : 0 < W.price u := by
+  have := h.rate
+  unfold price
+  positivity
+
+theorem full (h : Scoped W V) (g : Concrete k f y)
+    (hF : PolyBox k m H) (hm : m ≤ 1100000000)
+    (hh : Incidence f y H b u T) (hu : 0 < u)
+    (hb : b+W.r ≤ 247) (hw : u+W.t ≤ 106) (hx : W.price u ≤ T.card) (hv : u≤V) :
+    Full f y H b u T := by
+  refine ⟨hh,?_,by omega⟩
+  by_contra hn
+  obtain ⟨h₁,h₂⟩ := h.project u hu hw hv
+  exact h₂.not_ge ((Nat.cast_le.mpr hx).trans (hh.projected g hF hm hu hn
+    (show b ≤ W.width by unfold width;omega) (Nat.sub_le ..) h₁))
+
+theorem descent (h : W.Scoped V) (g : Setup f y) (hh : Full f y H b u T)
+    (hp : Prior D f.labels y 144500 63000 W.r W.t W.z)
+    (hd : ∀ x ∈ T,eval (y x) D ≠ 0)
+    (hb : b+W.r ≤ 247) (hw : u+W.t ≤ 106) (hx : W.price u ≤ T.card) (hv : u≤V) :
+    Prime (ρ H) := by
+  by_contra hn
+  obtain ⟨P,hP,hp'⟩ := first_factor (L:=L) hh.toTypeCap
+  have ht : TypeCap P P.totalDegree (idx P) := ⟨hP,rfl,rfl⟩
+  obtain ⟨hb',hu',Q,hQ,hq,hq'⟩ := paired hh.toTypeCap ht hp' hn
+  have hg := Factors.full hh ht hp' hb'
+  have hx' := (W.price_mono hu').trans hx
+  rcases h.foreign _ _ hg.low ht.index_le (by omega) (by omega) (by omega) with he|he
+  · exact he.not_ge ((Nat.cast_le.mpr hx').trans (two_cost hh g ht hp' hb' hQ hq hq'))
+  obtain ⟨g'⟩ := setup_lift L g
+  have hd' (x) (h₀ : x ∈ T) : eval (extended L y x) (ρ D) ≠ 0 := by
+    rw [extended,eval_base]
+    exact (map_ne_zero_iff _ (algebraMap E L).injective).mpr (hd x h₀)
+  exact hx'.not_gt (hg.plain g' (lift_prior hp) hd'
+    (accessible hP hg.derivative) (h.positive (by have := hg.low;omega)) he)
+
+theorem focus (h : W.Scoped V) (g : Concrete k f y) (hh : Incidence f y H b u T)
+    (hp : Prior D f.labels y 144500 63000 W.r W.t W.z)
+    (hd : ∀ x ∈ T,eval (y x) D ≠ 0)
+    (hu : 0 < u) (hb : b+W.r ≤ 247) (hw : u+W.t ≤ 106)
+    (hF : PolyBox k m H) (hm : m ≤ 1100000000)
+    (hx : W.price u ≤ T.card) (hv : u≤V) :
+    Full f y H b u T ∧ Accessible (Ideal.span {H}) ∧ b ≤ W.limit u := by
+  have hf := h.full g hF hm hh hu hb hw hx hv
+  let L := SeparableClosure E
+  let _ : Infinite L := Infinite.of_injective (algebraMap E L) (algebraMap E L).injective
+  let _ : CharP L 2130706433 := charP_of_injective_ringHom (algebraMap E L).injective _
+  have hL := h.descent (L:=L) g.toSetup hf hp hd hb hw hx hv
+  have ha := Accessible.of_map hh.prime hL hf.derivative
+  refine ⟨hf,ha,le_of_not_gt fun hn => ?_⟩
+  exact hx.not_gt (hf.afford g hp hd ha hF hm (h.positive hu)
+    (h.localPrice _ _ ⟨hf.low,hh.index_le,hb,hw⟩ hn))
+
+end Scoped
+end Trial
+end Aster71.Layers
+end
+end
 
 section TrimTrial
 set_option autoImplicit false
@@ -154,17 +258,33 @@ namespace Aster71.Tests
 open Layers Raw Census Finset
 variable {b u v i j a r t : ℕ} {W : Trial}
 
-def limitA (W : Trial) (a : ℕ) := if a=0 then 229-W.r else a
-def limitU (W : Trial) (v : ℕ) := if v=0 then 98-W.t else v
-def flood (W : Trial) : Trial := ⟨W.c,W.r,W.t,W.z,List.replicate 96 229⟩
+def limitA (W : Trial) (a : ℕ) := if a=0 then 247-W.r else a
+def limitU (W : Trial) (v : ℕ) := if v=0 then 106-W.t else v
+def flood (W : Trial) : Trial := ⟨W.c,W.r,W.t,W.z,List.replicate 104 247⟩
+
+def smallProjection (W : Trial) (v : ℕ) :=
+  check (fun i =>
+    let u := i+1
+    let s := 2*(W.width-1)
+    let v := 2*u-1
+    decide (v < s ∧ projectedI W.width u s v (W.price u))) (limitU W v)
+
+theorem small_sound (h : smallProjection W v = true)
+    (hu : 0 < u) (hv : u≤limitU W v) :
+    2*u-1 < 2*(W.width-1) ∧
+    projectedCost W.width u (↑(2*(W.width-1):ℕ)) (↑(2*u-1:ℕ)) < W.price u := by
+  obtain ⟨i,rfl⟩ : ∃ i,u=i+1 := ⟨u-1,by omega⟩
+  have hh := checked h (show i < limitU W v by omega)
+  dsimp only at hh
+  exact ⟨(of_decide_eq_true hh).1,projected_sound (of_decide_eq_true hh).2⟩
 
 structure Trimmed (W : Trial) (a v : ℕ) : Prop where
-  globalCheck : (flood W).Checked
+  globalCheck : (flood W).Scoped (limitU W v)
   charge : ∀ b u, 3≤u → u≤3*b → b≤limitA W a → u≤limitU W v → W.limit u<b →
     Afford b u W.r W.t W.z (W.price u)
 
 theorem Trimmed.checked (h : Trimmed W 0 0) : W.Checked := by
-  refine ⟨h.globalCheck.rate,h.globalCheck.project,?_,h.globalCheck.foreign⟩
+  refine ⟨h.globalCheck.rate,fun u hu hv => h.globalCheck.project u hu hv (by simp [limitU];omega),?_,fun b u hu he hb ht => h.globalCheck.foreign b u hu he hb ht (by simp [limitU];omega)⟩
   rintro b u ⟨hu,hb,hr,ht⟩ hl
   exact h.charge b u hu hb (by simp [limitA];omega) (by simp [limitU];omega) hl
 
@@ -186,23 +306,43 @@ theorem scanHere.sound {M : List (List Window)} (h : scanHere W a v i M=true)
     · exact covered h.1 hu (by simp [lowerI];omega) ha
     exact ih h.2 he
 
+def scanCap (v : ℕ) (W : Trial) (foreign : Bool) : ℕ → List (List Window) → Bool
+  | i,[] => decide (limitU W v < weightI foreign i)
+  | i,L::M => coverI W foreign i (upperI W foreign) (lowerI W foreign i) L &&
+    scanCap v W foreign (i+1) M
+
+theorem scanCap_ok {foreign : Bool} {L : List (List Window)} (h : scanCap v W foreign i L = true)
+    (hi : i ≤ u) (hu : 3 ≤ u) (hw : weightI foreign u ≤ limitU W v)
+    (hl : lowerI W foreign u ≤ b) (hv : b ≤ upperI W foreign) :
+    allowed W foreign u b := by
+  induction L generalizing i with
+  | nil =>
+    rw [scanCap,decide_eq_true_eq] at h
+    unfold weightI at hw h
+    split_ifs at hw h <;> omega
+  | cons L M ih =>
+    rw [scanCap,Bool.and_eq_true] at h
+    rcases eq_or_lt_of_le hi with rfl|he
+    · exact covered h.1 hu hl hv
+    exact ih h.2 he
+
 def trimTest (W : Trial) (a v : ℕ) (M N : List (List Window)) :=
-  decide (0 < W.c) && checkProjection W && scanHere W a v 3 M && scanI W true 3 N
+  decide (0 < W.c) && smallProjection W v && scanHere W a v 3 M && scanCap v W true 3 N
 
 theorem trimTest.sound {M N : List (List Window)} (h : trimTest W a v M N = true) :
     Trimmed W a v := by
   simp only [trimTest,Bool.and_eq_true,decide_eq_true_eq] at h
   obtain ⟨⟨⟨hc,hp⟩,hs⟩,hf⟩ := h
-  refine ⟨⟨hc,fun _ hu hv => projection_sound hp hu hv,?_,?_⟩,?_⟩
+  refine ⟨⟨hc,fun _ hu _ hv => small_sound hp hu hv,?_,?_⟩,?_⟩
   · rintro b u ⟨hu,he,hb,ht⟩ hl
-    change b+W.r≤229 at hb
-    change u+W.t≤98 at ht
-    have hh : u-3 < 96 := by omega
+    change b+W.r≤247 at hb
+    change u+W.t≤106 at ht
+    have hh : u-3 < 104 := by omega
     simp only [Trial.limit,flood,List.getElem?_replicate,ite_eq_left hh,Option.getD_some] at hl
     omega
-  · intro b u hu he hb ht
-    exact scan_ok hf hu hu ht (b:=b)
-      (by simp [lowerI];omega) (by simp [upperI];change 2*b+W.r≤229 at hb;omega)
+  · intro b u hu he hb ht hv
+    exact scanCap_ok hf hu hu hv (b:=b)
+      (by simp [lowerI];omega) (by simp [upperI];change 2*b+W.r≤247 at hb;omega)
   exact fun _ _ hu => scanHere.sound hs hu hu
 
 end Aster71.Tests

@@ -17,69 +17,69 @@ theorem morePanels {k slope cap : ℕ} {l : List Bin} {i : Bin}
   rcases List.mem_cons.mp hj with rfl|u
   · exact h
   exact next j u
-theorem enables0 : Enables panel0 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables26 : Enables panel26 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables52 : Enables panel52 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables78 : Enables panel78 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables1 : Enables panel1 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables27 : Enables panel27 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables53 : Enables panel53 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables79 : Enables panel79 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables2 : Enables panel2 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables28 : Enables panel28 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables54 : Enables panel54 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables80 : Enables panel80 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables3 : Enables panel3 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables29 : Enables panel29 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables55 : Enables panel55 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables81 : Enables panel81 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables4 : Enables panel4 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables30 : Enables panel30 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables56 : Enables panel56 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables82 : Enables panel82 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables5 : Enables panel5 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables31 : Enables panel31 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables57 : Enables panel57 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables83 : Enables panel83 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables6 : Enables panel6 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables32 : Enables panel32 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables58 : Enables panel58 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables84 : Enables panel84 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables7 : Enables panel7 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables33 : Enables panel33 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables59 : Enables panel59 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables85 : Enables panel85 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables8 : Enables panel8 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables34 : Enables panel34 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables60 : Enables panel60 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables86 : Enables panel86 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables9 : Enables panel9 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables35 : Enables panel35 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables61 : Enables panel61 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables87 : Enables panel87 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables10 : Enables panel10 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables36 : Enables panel36 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables62 : Enables panel62 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables88 : Enables panel88 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables11 : Enables panel11 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables37 : Enables panel37 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables63 : Enables panel63 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables89 : Enables panel89 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables12 : Enables panel12 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables38 : Enables panel38 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables64 : Enables panel64 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables90 : Enables panel90 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables13 : Enables panel13 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables39 : Enables panel39 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables65 : Enables panel65 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables91 : Enables panel91 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables14 : Enables panel14 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables40 : Enables panel40 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables66 : Enables panel66 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables92 : Enables panel92 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables15 : Enables panel15 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables41 : Enables panel41 15959 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enablesBand0 : ∀ i ∈ Settlement.lane 0, Enables (venue 0 i) 15959 999 :=
+theorem enables0 : Enables panel0 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables26 : Enables panel26 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables52 : Enables panel52 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables78 : Enables panel78 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables1 : Enables panel1 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables27 : Enables panel27 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables53 : Enables panel53 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables79 : Enables panel79 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables2 : Enables panel2 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables28 : Enables panel28 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables54 : Enables panel54 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables80 : Enables panel80 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables3 : Enables panel3 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables29 : Enables panel29 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables55 : Enables panel55 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables81 : Enables panel81 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables4 : Enables panel4 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables30 : Enables panel30 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables56 : Enables panel56 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables82 : Enables panel82 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables5 : Enables panel5 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables31 : Enables panel31 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables57 : Enables panel57 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables83 : Enables panel83 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables6 : Enables panel6 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables32 : Enables panel32 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables58 : Enables panel58 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables84 : Enables panel84 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables7 : Enables panel7 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables33 : Enables panel33 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables59 : Enables panel59 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables85 : Enables panel85 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables8 : Enables panel8 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables34 : Enables panel34 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables60 : Enables panel60 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables86 : Enables panel86 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables9 : Enables panel9 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables35 : Enables panel35 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables61 : Enables panel61 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables87 : Enables panel87 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables10 : Enables panel10 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables36 : Enables panel36 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables62 : Enables panel62 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables88 : Enables panel88 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables11 : Enables panel11 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables37 : Enables panel37 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables63 : Enables panel63 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables89 : Enables panel89 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables12 : Enables panel12 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables38 : Enables panel38 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables64 : Enables panel64 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables90 : Enables panel90 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables13 : Enables panel13 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables39 : Enables panel39 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables65 : Enables panel65 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables91 : Enables panel91 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables14 : Enables panel14 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables40 : Enables panel40 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables66 : Enables panel66 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables92 : Enables panel92 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables15 : Enables panel15 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables41 : Enables panel41 15959 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enablesBand0 : ∀ i ∈ Settlement.lane 0, Enables (venue 0 i) 15959 1038 :=
   morePanels (i:=b0_0) enables0 <|
   morePanels (i:=b0_1) enables26 <|
   morePanels (i:=b0_2) enables52 <|
@@ -142,21 +142,21 @@ theorem enablesBand0 : ∀ i ∈ Settlement.lane 0, Enables (venue 0 i) 15959 99
   morePanels (i:=b0_59) enables92 <|
   morePanels (i:=b0_60) enables15 <|
   morePanels (i:=b0_61) enables41 <|
-  (by simp)
-theorem enables67 : Enables panel67 16374 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables93 : Enables panel93 16374 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables16 : Enables panel16 16374 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables42 : Enables panel42 16374 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables68 : Enables panel68 16374 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables94 : Enables panel94 16374 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables17 : Enables panel17 16374 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables43 : Enables panel43 16374 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables69 : Enables panel69 16374 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables95 : Enables panel95 16374 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables18 : Enables panel18 16374 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables44 : Enables panel44 16374 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables70 : Enables panel70 16374 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enablesBand1 : ∀ i ∈ Settlement.lane 1, Enables (venue 1 i) 16374 999 :=
+  (by simp [Iris71.Certificate.Corridor.lane4])
+theorem enables67 : Enables panel67 16374 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables93 : Enables panel93 16374 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables16 : Enables panel16 16374 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables42 : Enables panel42 16374 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables68 : Enables panel68 16374 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables94 : Enables panel94 16374 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables17 : Enables panel17 16374 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables43 : Enables panel43 16374 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables69 : Enables panel69 16374 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables95 : Enables panel95 16374 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables18 : Enables panel18 16374 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables44 : Enables panel44 16374 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables70 : Enables panel70 16374 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enablesBand1 : ∀ i ∈ Settlement.lane 1, Enables (venue 1 i) 16374 1038 :=
   morePanels (i:=b1_0) enables67 <|
   morePanels (i:=b1_1) enables93 <|
   morePanels (i:=b1_2) enables16 <|
@@ -170,19 +170,19 @@ theorem enablesBand1 : ∀ i ∈ Settlement.lane 1, Enables (venue 1 i) 16374 99
   morePanels (i:=b1_10) enables18 <|
   morePanels (i:=b1_11) enables44 <|
   morePanels (i:=b1_12) enables70 <|
-  (by simp)
-theorem enables96 : Enables panel96 17484 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables19 : Enables panel19 17484 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables45 : Enables panel45 17484 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables71 : Enables panel71 17484 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables97 : Enables panel97 17484 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables20 : Enables panel20 17484 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables46 : Enables panel46 17484 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables72 : Enables panel72 17484 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables98 : Enables panel98 17484 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables21 : Enables panel21 17484 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables47 : Enables panel47 17484 999 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enablesBand2 : ∀ i ∈ Settlement.lane 2, Enables (venue 2 i) 17484 999 :=
+  (by simp [Iris71.Certificate.Corridor.lane4])
+theorem enables96 : Enables panel96 17484 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables19 : Enables panel19 17484 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables45 : Enables panel45 17484 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables71 : Enables panel71 17484 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables97 : Enables panel97 17484 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables20 : Enables panel20 17484 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables46 : Enables panel46 17484 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables72 : Enables panel72 17484 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables98 : Enables panel98 17484 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables21 : Enables panel21 17484 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enables47 : Enables panel47 17484 1038 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enablesBand2 : ∀ i ∈ Settlement.lane 2, Enables (venue 2 i) 17484 1038 :=
   morePanels (i:=b2_0) enables96 <|
   morePanels (i:=b2_1) enables19 <|
   morePanels (i:=b2_2) enables45 <|
@@ -194,7 +194,7 @@ theorem enablesBand2 : ∀ i ∈ Settlement.lane 2, Enables (venue 2 i) 17484 99
   morePanels (i:=b2_8) enables98 <|
   morePanels (i:=b2_9) enables21 <|
   morePanels (i:=b2_10) enables47 <|
-  (by simp)
+  (by simp [Iris71.Certificate.Corridor.lane4])
 theorem enables73 : Enables panel73 16095 1467 := ⟨by decide +kernel, by decide +kernel⟩
 theorem enables99 : Enables panel99 16095 1467 := ⟨by decide +kernel, by decide +kernel⟩
 theorem enables22 : Enables panel22 16095 1467 := ⟨by decide +kernel, by decide +kernel⟩
@@ -222,19 +222,11 @@ theorem enablesBand3 : ∀ i ∈ Settlement.lane 3, Enables (venue 3 i) 16095 14
   morePanels (i:=b3_10) enables24 <|
   morePanels (i:=b3_11) enables50 <|
   morePanels (i:=b3_12) enables76 <|
-  (by simp)
-theorem enables102 : Enables panel102 11070 5460 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables25 : Enables panel25 11070 5460 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables51 : Enables panel51 11070 5460 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables77 : Enables panel77 11070 5460 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enables103 : Enables panel103 11070 5460 := ⟨by decide +kernel, by decide +kernel⟩
-theorem enablesBand4 : ∀ i ∈ Settlement.lane 4, Enables (venue 4 i) 11070 5460 :=
+  (by simp [Iris71.Certificate.Corridor.lane4])
+theorem enables102 : Enables panel102 11070 5473 := ⟨by decide +kernel, by decide +kernel⟩
+theorem enablesBand4 : ∀ i ∈ Settlement.lane 4, Enables (venue 4 i) 11070 5473 :=
   morePanels (i:=b4_0) enables102 <|
-  morePanels (i:=b4_1) enables25 <|
-  morePanels (i:=b4_2) enables51 <|
-  morePanels (i:=b4_3) enables77 <|
-  morePanels (i:=b4_4) enables103 <|
-  (by simp)
+  (by simp [Iris71.Certificate.Corridor.lane4])
 end Iris71.Certificate.Corridor.Auction
 end
 
@@ -247,16 +239,16 @@ namespace Atlas71.Physical.Mixed.Numeric
 open Atlas71.Multi Iris71 Iris71.Geo
 open Iris71.Certificate.Corridor Iris71.Certificate.Corridor.Section Iris71.Certificate.Corridor.Auction
 
-theorem bandService (h m : ℕ) (hi : h ≤ 5460) :
+theorem bandService (h m : ℕ) (hi : h ≤ 5473) :
     5411000 ≤ (panel h m).mass ∧ ∃ cap, h ≤ cap ∧
       ∀ i ∈ Settlement.lane (band h m), Enables (venue (band h m) i) (panel h m).slope cap := by
   unfold Atlas71.Physical.Mixed.Numeric.panel Atlas71.Physical.Mixed.Numeric.band
   split_ifs
-  · exact ⟨by decide,999,by omega,enablesBand0⟩
-  · exact ⟨by decide,999,by omega,enablesBand1⟩
-  · exact ⟨by decide,999,by omega,enablesBand2⟩
+  · exact ⟨by decide,1038,by omega,enablesBand0⟩
+  · exact ⟨by decide,1038,by omega,enablesBand1⟩
+  · exact ⟨by decide,1038,by omega,enablesBand2⟩
   · exact ⟨by decide,1467,by omega,enablesBand3⟩
-  · exact ⟨by decide,5460,by omega,enablesBand4⟩
+  · exact ⟨by decide,5473,by omega,enablesBand4⟩
 theorem Scene.service {g w t h m N rows i j} (s : Scene g w t h m N rows i j) :
     Service g w t N ((panel h m).cost h*1000) i j ((panel h m).slope/1000)
       (venue (band h m) i) := by
@@ -265,7 +257,7 @@ theorem Scene.service {g w t h m N rows i j} (s : Scene g w t h m N rows i j) :
   have hq := quoted_at hk s.sel.located.row
   have a := audited hk s.sel.located.row
   have v := ready i s.sel.located.row
-  exact v.1.service s.low s.high hc s.data s.sel
+  exact v.1.service (by have := s.low;omega) s.high hc s.data s.sel
     ⟨hq.ceiling,hq.sheet,hq.stop,a.1,a.2.1,a.2.2,v.2,hq.verified⟩ hm
 end Atlas71.Physical.Mixed.Numeric
 end

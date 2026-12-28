@@ -13,6 +13,7 @@ def ceiling (n d : ℕ) := (n + d - 1) / d
 /-- Upper bounds on the jet moments in the three exceptional ranges. -/
 def quota (group horizon : ℕ) :=
   match group with
+  | 4 | 5 => if horizon = 5200000 then 13000000000000000 else 0
   | 1 => if horizon = 5400000 then 12175514329490000 else
          if horizon = 5000000 then 10270927734375000 else 0
   | 2 => if horizon = 5600000 then 15759884622465000 else 0
@@ -82,6 +83,8 @@ theorem shrink (h : a.Full I r) (hd : 0 < a.denom)
   linarith only [hu]
 
 def group (lane : ℕ) (i : Bin) := if lane = 0 then
+  if i.lo = 4830 ∨ i.lo = 5380 ∨ i.lo = 5570 then 4 else
+  if i.lo = 6600 ∨ i.lo = 6630 ∨ i.lo = 6760 then 5 else
   if 5650 ≤ i.lo ∧ i.lo ≤ 6190 then 1 else
   if 6220 ≤ i.lo ∧ i.lo ≤ 6570 then 2 else
   if 6820 ≤ i.lo ∧ i.lo ≤ 6960 then 3 else 0
@@ -140,7 +143,7 @@ def wide (d : Frame) := d.bill - d.trim +
   max d.trim (max (Frame.four 6-2435/1000*d.pay) (Frame.four 7-2499/1000*d.pay))
 
 def adjust (k M E : ℕ) (i j : Bin) :=
-  budget ((fees k i).thin (group k i) i.hi) + wide (mkFrame M E i j) < 25059/100
+  budget ((fees k i).thin (group k i) i.hi) + wide (mkFrame M E i j) < 25022/100
 instance (k M E : ℕ) (i j : Bin) : Decidable (adjust k M E i j) := by unfold adjust;infer_instance
 
 def testWindow (k M E : ℕ) := (lane k).all fun i => (lane k).all fun j =>
@@ -160,7 +163,7 @@ theorem tight0 : testWindow 0 11912438 15959 = true := by decide +kernel
 theorem tight1 : testWindow 1 12176043 16374 = true := by decide +kernel
 theorem tight2 : testWindow 2 12559854 17484 = true := by decide +kernel
 theorem tight3 : testWindow 3 12087628 16095 = true := by decide +kernel
-theorem tight4 : testWindow 4 13895017 11070 = true := by decide +kernel
+theorem tight4 : testWindow 4 13747660 11070 = true := by decide +kernel
 
 end Iris71.Certificate.Corridor.Auction
 end
@@ -191,7 +194,7 @@ structure Statement (N : Net Ω (Fin 5)) (C M slope k : ℕ) (E : ℚ) (i j : Bi
 theorem Statement.bound {slope card : ℕ} (a : Statement N C M slope k E i j card) (hk : k ≤ 4)
     (s : Selection N G C E L f (Settlement.lane k) i j)
     (hf : (Settlement.mkFrame M slope i j).safe (Settlement.price k i)) :
-    (ok : testWindow k M slope = true) → card < 250590000000000000 := by
+    (ok : testWindow k M slope = true) → card < 250220000000000000 := by
   intro ok
   have hq := (max_lt_iff.mp (a.children.both s)).1
   have hv := verified k hk i s.located.row
@@ -231,7 +234,7 @@ open scoped Classical
 variable {g f : Decoders} {w : K} {t : Finset K} {r : I → K}
 variable {B V : Polynomial K} {a h m : ℕ}
 
-theorem adjusted (h m : ℕ) :
+theorem adjusted (h m : ℕ) (hl : 1008 ≤ h) :
     testWindow (band h m) (panel h m).mass (panel h m).slope = true := by
   unfold band panel
   split_ifs
@@ -246,19 +249,19 @@ def Accounted72 : Prop :=
       ((panel h m).slope/1000) i j t.card)
 
 theorem exclude_accounted (hcol : Accounted72) (c : Chord r g t B V f a w)
-    (hn : 250590000000000000 = t.card)
-    (agree : ∀ z ∈ t, 178353 ≤ (marks r (g z)).card)
-    (lo : a + 970 ≤ B.natDegree) (hi : B.natDegree ≤ a + 5460) : False := by
+    (hn : 250220000000000000 = t.card)
+    (agree : ∀ z ∈ t, 178344 ≤ (marks r (g z)).card)
+    (lo : a + 1008 ≤ B.natDegree) (hi : B.natDegree ≤ a + 5473) : False := by
   let h := B.natDegree-a
-  have hl : 970 ≤ h := by unfold h;omega
-  have hu : h ≤ 5460 := by unfold h;omega
+  have hl : 1008 ≤ h := by unfold h;omega
+  have hu : h ≤ 5473 := by unfold h;omega
   have he : a+h=B.natDegree := by unfold h;omega
   obtain ⟨m,hm,pr,hd⟩ := passage hl hu c agree he
   obtain ⟨hk,N,L,i,j,hw,hf,hz⟩ := open_five hd
   have scene : Scene g w t h m N L i j :=
-    ⟨⟨r,B,V,f,a,c,agree,he⟩,hn,hl,hu,hm,pr,hw,hz⟩
+    ⟨⟨r,B,V,f,a,c,agree,he⟩,hn,by omega,hu,hm,pr,hw,hz⟩
   obtain ⟨ledger⟩ := hcol scene
-  exact (ledger.bound hk hw hf (adjusted h m)).not_ge hn.le
+  exact (ledger.bound hk hw hf (adjusted h m hl)).not_ge hn.le
 end Atlas71.Physical.Mixed.Numeric
 end
 end

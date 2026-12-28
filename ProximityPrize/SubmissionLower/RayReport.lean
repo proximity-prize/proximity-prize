@@ -9,15 +9,18 @@ set_option maxRecDepth 13000
 noncomputable section
 namespace Aster71.Biv
 def evalMain (x m : ℕ) :=
-  match x%4 with
-  | 0 => evalMain0 (x/4) m
-  | 1 => evalMain1 (x/4) m
-  | 2 => evalMain2 (x/4) m
-  | 3 => evalMain3 (x/4) m
+  let q := Nat.div x 4
+  match Nat.mod x 4 with
+  | 0 => evalMain0 q m
+  | 1 => evalMain1 q m
+  | 2 => evalMain2 q m
+  | 3 => evalMain3 q m
   | _ => quiet
 
 theorem evalMain_eq (x m : ℕ) : evalMain x m = report 4 mainNet x m := by
   unfold evalMain report
+  dsimp only
+  rw [show Nat.mod x 4 = x % 4 from rfl]
   have h := Nat.mod_lt x (by decide : 0 < 4)
   generalize x%4 = i at *
   interval_cases i
@@ -27,17 +30,20 @@ theorem evalMain_eq (x m : ℕ) : evalMain x m = report 4 mainNet x m := by
   · exact evalMain3_eq _ _
 
 def evalTail (x m : ℕ) :=
-  match x%6 with
-  | 0 => evalTail0 (x/6) m
-  | 1 => evalTail1 (x/6) m
-  | 2 => evalTail2 (x/6) m
-  | 3 => evalTail3 (x/6) m
-  | 4 => evalTail4 (x/6) m
-  | 5 => evalTail5 (x/6) m
+  let q := Nat.div x 6
+  match Nat.mod x 6 with
+  | 0 => evalTail0 q m
+  | 1 => evalTail1 q m
+  | 2 => evalTail2 q m
+  | 3 => evalTail3 q m
+  | 4 => evalTail4 q m
+  | 5 => evalTail5 q m
   | _ => quiet
 
 theorem evalTail_eq (x m : ℕ) : evalTail x m = report 6 tailNet x m := by
   unfold evalTail report
+  dsimp only
+  rw [show Nat.mod x 6 = x % 6 from rfl]
   have h := Nat.mod_lt x (by decide : 0 < 6)
   generalize x%6 = i at *
   interval_cases i

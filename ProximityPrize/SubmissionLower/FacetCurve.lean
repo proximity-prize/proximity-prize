@@ -18,52 +18,52 @@ variable {θ x y z x' y' z' R R' : ℚ}
 
 -- Split the discrete collision charge into two convex terms.
 def Turn (c m n t : ℕ) (x y z r : ℚ) :=
-  ((m:ℚ)+n)/(r*r)+n/r+(20*969*t/((38*y+78*969*x)*z)+(969/2:ℚ)*t/(y*z))<c
+  ((m:ℚ)+n)/(r*r)+n/r+(20*1007*t/((38*y+78*1007*x)*z)+(1007/2:ℚ)*t/(y*z))<c
 
 theorem Turn.interpolate (h : 0≤θ) (h' : θ≤1)
     (hx : 0<x) (hx' : 0<x') (hy : 0<y) (hy' : 0<y') (hz : 0<z) (hz' : 0<z')
     (hR : 0<R) (hR' : 0<R')
     (h₀ : Turn c m n t x y z R) (h₁ : Turn c m n t x' y' z' R') :
     Turn c m n t (blend θ x x') (blend θ y y') (blend θ z z') (blend θ R R') := by
-  have hT : blend θ (38*y+78*969*x) (38*y'+78*969*x') =
-      38*blend θ y y'+78*969*blend θ x x' := by unfold blend;ring
+  have hT : blend θ (38*y+78*1007*x) (38*y'+78*1007*x') =
+      38*blend θ y y'+78*1007*blend θ x x' := by unfold blend;ring
   have hm := fraction h h' hR hR' hR hR' (show 0≤(m:ℚ)+n by positivity)
   have hn := fraction h h' hR hR' zero_lt_one zero_lt_one (Nat.cast_nonneg n)
   rw [blend.self,mul_one,mul_one,mul_one] at hn
-  have ht := fraction h h' (show 0<38*y+78*969*x by positivity)
-    (show 0<38*y'+78*969*x' by positivity) hz hz' (show (0:ℚ)≤20*969*t by positivity)
-  have hu := fraction h h' hy hy' hz hz' (show (0:ℚ)≤(969/2:ℚ)*t by positivity)
+  have ht := fraction h h' (show 0<38*y+78*1007*x by positivity)
+    (show 0<38*y'+78*1007*x' by positivity) hz hz' (show (0:ℚ)≤20*1007*t by positivity)
+  have hu := fraction h h' hy hy' hz hz' (show (0:ℚ)≤(1007/2:ℚ)*t by positivity)
   have hs := add_le_add (add_le_add hm hn) (add_le_add ht hu)
   rw [hT,blend.add,blend.add,blend.add] at hs
   exact hs.trans_lt (blend.lt h h' h₀ h₁)
 
-theorem turn_sound (hi : 0 < i) (he : 0<e) (hj : 969*i<j)
-    (h : cutTest c (969*(m+n)) n (39*969*t*j) j (j-969*i) ((38*j+40*969*i)*e) j=true) :
-    Turn c m n t i (j-969*i) e (j/969) := by
+theorem turn_sound (hi : 0 < i) (he : 0<e) (hj : 1007*i<j)
+    (h : cutTest c (1007*(m+n)) n (39*1007*t*j) j (j-1007*i) ((38*j+40*1007*i)*e) j=true) :
+    Turn c m n t i (j-1007*i) e (j/1007) := by
   have hs := cut_sound ((Nat.zero_le _).trans_lt hj) (Nat.sub_pos_of_lt hj)
-    (show 0<(38*j+40*969*i)*e by positivity) ((Nat.zero_le _).trans_lt hj) h
+    (show 0<(38*j+40*1007*i)*e by positivity) ((Nat.zero_le _).trans_lt hj) h
   have ha : (0:ℚ) < i := by exact_mod_cast hi
   have hb : (0:ℚ)<e := by exact_mod_cast he
-  have hc : (969:ℚ)*i<j := by exact_mod_cast hj
+  have hc : (1007:ℚ)*i<j := by exact_mod_cast hj
   have hd := sub_pos.mpr hc
   unfold Cut at hs
   rw [Nat.cast_sub hj.le] at hs
   push_cast at hs
   unfold Turn
-  rw [show ((969:ℚ)*(m+n))/(j*(j/969))=((m:ℚ)+n)/((j/969)*(j/969)) by ring] at hs
+  rw [show ((1007:ℚ)*(m+n))/(j*(j/1007))=((m:ℚ)+n)/((j/1007)*(j/1007)) by ring] at hs
   refine lt_of_eq_of_lt (congrArg₂ (·+·) rfl ?_) hs
-  rw [show (38:ℚ)*(j-969*i)+78*969*i=38*j+40*969*i by ring]
+  rw [show (38:ℚ)*(j-1007*i)+78*1007*i=38*j+40*1007*i by ring]
   field_simp
   <;> ring
 
 structure OfferF (b u a w l e : ℕ) (k y : ℚ) : Prop where
   step : 0<k
-  above : 969*k<y
-  cap : y≤969*l
-  gain : Cut (cash b u) (969*(both b u a w l+drift b u l)) (drift b u l)
-    (39*969*both b u a w l*47282) y (y-969*k) (38*y+40*969*k) (y/969)
+  above : 1007*k<y
+  cap : y≤1007*l
+  gain : Cut (cash b u) (1007*(both b u a w l+drift b u l)) (drift b u l)
+    (39*1007*both b u a w l*47273) y (y-1007*k) (38*y+40*1007*k) (y/1007)
   bend : Turn (cash b u) (both b u a w l) (drift b u l)
-    (both b u a w l*hazard u) k (y-969*k) e (y/969)
+    (both b u a w l*hazard u) k (y-1007*k) e (y/1007)
 
 theorem OfferF.interpolate (h : 0≤θ) (h' : θ≤1) (he : 0<e)
     (h₀ : OfferF b u a w l e x y) (h₁ : OfferF b u a w l e x' y') :
@@ -77,18 +77,18 @@ theorem OfferF.interpolate (h : 0≤θ) (h' : θ≤1) (he : 0<e)
   have ht : 0<x+1 := by linarith only [hx]
   have ht' : 0<x'+1 := by linarith only [hx']
   have hz : (0:ℚ)<e := by exact_mod_cast he
-  have hY : blend θ (y/969) (y'/969)=blend θ y y'/969 := by unfold blend;ring
-  have hD : blend θ (y-969*x) (y'-969*x') = blend θ y y'-969*blend θ x x' := by unfold blend;ring
+  have hY : blend θ (y/1007) (y'/1007)=blend θ y y'/1007 := by unfold blend;ring
+  have hD : blend θ (y-1007*x) (y'-1007*x') = blend θ y y'-1007*blend θ x x' := by unfold blend;ring
   constructor
   · exact blend.pos h h' hx hx'
   · have hd := blend.pos h h' (sub_pos.mpr hy) (sub_pos.mpr hy')
     rw [hD] at hd
     exact sub_pos.mp hd
   · exact (blend.mono h h' h₀.cap h₁.cap).trans_eq (blend.self ..)
-  · have hZ : blend θ (38*y+40*969*x) (38*y'+40*969*x')=
-        38*blend θ y y'+40*969*blend θ x x' := by unfold blend;ring
+  · have hZ : blend θ (38*y+40*1007*x) (38*y'+40*1007*x')=
+        38*blend θ y y'+40*1007*blend θ x x' := by unfold blend;ring
     have hr := Cut.interpolate h h' hp hp' (sub_pos.mpr hy) (sub_pos.mpr hy')
-      (show 0<38*y+40*969*x by positivity) (show 0<38*y'+40*969*x' by positivity) (by positivity) (by positivity) h₀.gain h₁.gain
+      (show 0<38*y+40*1007*x by positivity) (show 0<38*y'+40*1007*x' by positivity) (by positivity) (by positivity) h₀.gain h₁.gain
     rwa [hZ,hY,hD] at hr
   · have hr := Turn.interpolate h h' hx hx' (sub_pos.mpr hy) (sub_pos.mpr hy') hz hz (by positivity) (by positivity) h₀.bend h₁.bend
     rwa [hY,hD,blend.self] at hr
@@ -97,16 +97,16 @@ theorem OfferF.interpolate (h : 0≤θ) (h' : θ≤1) (he : 0<e)
 def nodeTestF (b u a w l e k y : ℕ) :=
   let m := both b u a w l
   let n := drift b u l
-  decide (0<k ∧ 969*k<y ∧ y≤969*l) &&
-    cutTest (cash b u) (969*(m+n)) n (39*969*m*47282) y (y-969*k) (38*y+40*969*k) y &&
-    cutTest (cash b u) (969*(m+n)) n (39*969*(m*hazard u)*y) y (y-969*k) ((38*y+40*969*k)*e) y
+  decide (0<k ∧ 1007*k<y ∧ y≤1007*l) &&
+    cutTest (cash b u) (1007*(m+n)) n (39*1007*m*47273) y (y-1007*k) (38*y+40*1007*k) y &&
+    cutTest (cash b u) (1007*(m+n)) n (39*1007*(m*hazard u)*y) y (y-1007*k) ((38*y+40*1007*k)*e) y
 
 theorem node_soundF (he : 0<e) (h : nodeTestF b u a w l e k j=true) :
     OfferF b u a w l e k j := by
   simp only [nodeTestF,Bool.and_eq_true,decide_eq_true_eq] at h
   obtain ⟨⟨⟨hk,ha,hb⟩,h₀⟩,h₁⟩ := h
   have hx := cut_sound ((Nat.zero_le _).trans_lt ha) (Nat.sub_pos_of_lt ha)
-    (show 0<38*j+40*969*k by positivity) ((Nat.zero_le _).trans_lt ha) h₀
+    (show 0<38*j+40*1007*k by positivity) ((Nat.zero_le _).trans_lt ha) h₀
   rw [Nat.cast_sub ha.le] at hx
   simp only [Nat.cast_mul,Nat.cast_add,Nat.cast_ofNat] at hx
   exact ⟨by exact_mod_cast hk,by exact_mod_cast ha,by exact_mod_cast hb,hx,turn_sound hk he ha h₁⟩
@@ -114,12 +114,12 @@ theorem node_soundF (he : 0<e) (h : nodeTestF b u a w l e k j=true) :
 def SlashF (c m n k : ℕ) (μ τ : ℚ) :=
   ((m:ℚ)+n)/(τ*τ)+n/τ+m/(μ*Gauge.shiftWidth μ τ k*(τ-k))<c
 
-theorem slashF (hk : (0:ℚ)<k) (hp : 969*k<y) (he : 0<e)
-    (hc : Cut c (969*(m+n)) n (39*969*m*47282) y (y-969*k) (38*y+40*969*k) (y/969))
-    (hd : Turn c m n (m*t) (k:ℚ) (y-969*k) e (y/969)) :
-    SlashF c m n k (969/max 47282 ((t:ℚ)*y/e)) (y/969) := by
+theorem slashF (hk : (0:ℚ)<k) (hp : 1007*k<y) (he : 0<e)
+    (hc : Cut c (1007*(m+n)) n (39*1007*m*47273) y (y-1007*k) (38*y+40*1007*k) (y/1007))
+    (hd : Turn c m n (m*t) (k:ℚ) (y-1007*k) e (y/1007)) :
+    SlashF c m n k (1007/max 47273 ((t:ℚ)*y/e)) (y/1007) := by
   unfold Cut at hc
-  have hpay : (((969*(m+n):ℕ):ℚ))/(y*(y/969))=((m:ℚ)+n)/((y/969)*(y/969)) := by
+  have hpay : (((1007*(m+n):ℕ):ℚ))/(y*(y/1007))=((m:ℚ)+n)/((y/1007)*(y/1007)) := by
     push_cast
     ring
   rw [hpay] at hc
@@ -128,12 +128,12 @@ theorem slashF (hk : (0:ℚ)<k) (hp : 969*k<y) (he : 0<e)
   have hh : 0<y := by linarith
   have hf := sub_pos.mpr hp
   have he' : (0:ℚ)<e := by exact_mod_cast he
-  have hR : y/969-k=(y-969*k)/969 := by ring
-  have hsmall : (969:ℚ)/max 47282 ((t:ℚ)*y/e) ≤ 1/48 := by
-    have hm : (47282:ℚ) ≤ max 47282 ((t:ℚ)*y/e) := le_max_left ..
+  have hR : y/1007-k=(y-1007*k)/1007 := by ring
+  have hsmall : (1007:ℚ)/max 47273 ((t:ℚ)*y/e) ≤ 1/46 := by
+    have hm : (47273:ℚ) ≤ max 47273 ((t:ℚ)*y/e) := le_max_left ..
     rw [div_le_iff₀ (lt_of_lt_of_le (by norm_num) hm)]
     linarith only [hm]
-  rw [show (38:ℚ)*(y-969*k)+78*969*k=38*y+40*969*k by ring] at hd
+  rw [show (38:ℚ)*(y-1007*k)+78*1007*k=38*y+40*1007*k by ring] at hd
   rw [Gauge.shiftWidth,ite_eq_left hsmall,Gauge.discreteWidth,hR,max_def]
   split
   · rename_i h
@@ -152,16 +152,16 @@ theorem slashF (hk : (0:ℚ)<k) (hp : 969*k<y) (he : 0<e)
     <;> ring
 
 theorem OfferF.slope (he : 0<e) (h : OfferF b u a w l e k y) :
-    ∃ κ μ τ : ℚ,47282≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 969=κ*μ ∧
+    ∃ κ μ τ : ℚ,47273≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 1007=κ*μ ∧
       κ*(μ*τ)=y ∧ hazard u*(μ*τ)≤e ∧
       SlashF (cash b u) (both b u a w l) (drift b u l) k μ τ := by
   have h₀ := h.above
   have h₁ := h.cap
   have hy : 0<y := lt_of_le_of_lt (by positivity) h₀
-  let κ : ℚ := max 47282 ((hazard u:ℚ)*y/e)
-  have hk : 47282≤κ := le_max_left ..
+  let κ : ℚ := max 47273 ((hazard u:ℚ)*y/e)
+  have hk : 47273≤κ := le_max_left ..
   have hk' : 0<κ := lt_of_lt_of_le (by norm_num) hk
-  refine ⟨κ,969/κ,y/969,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
+  refine ⟨κ,1007/κ,y/1007,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
     ?_,?_,?_,slashF h.step h.above he h.gain h.bend⟩
   · field_simp
   · field_simp

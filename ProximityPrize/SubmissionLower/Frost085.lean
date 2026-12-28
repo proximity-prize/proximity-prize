@@ -25,7 +25,7 @@ theorem locator_simple {E J : Type} [Field E] (x : J → E) (s : Finset J)
 namespace Family
 variable (f : Family) {z y : K}
 theorem fits (hz : z ∈ f.labels) :
-    Fit (94562+2*f.gap) (178353+2*f.gap) (f.g z*f.missLoc z) (f.missLoc z) := by
+    Fit (94544+2*f.gap) (178344+2*f.gap) (f.g z*f.missLoc z) (f.missLoc z) := by
   have h := f.miss_degree hz
   refine ⟨natDegree_mul_le.trans ?_, .inr (by omega)⟩
   have := f.degree hz
@@ -39,19 +39,19 @@ theorem independent (hz : z ∈ f.labels) (hy : y ∈ f.labels) (hne : z ≠ y) 
     (f.g z - f.g y)*f.missLoc z*f.missLoc y by ring]
   exact mul_ne_zero (mul_ne_zero (sub_ne_zero.mpr (f.distinct hz hy hne)) (f.miss_ne z))
     (f.miss_ne y)
-structure Basis extends Duo P1.node f.r univ (94562+2*f.gap) where
+structure Basis extends Duo P1.node f.r univ (94544+2*f.gap) where
   d : ℕ
-  leftSize : a + d = (178353+f.gap)
-  rightSize : b = (178353+f.gap) + d
+  leftSize : a + d = (178344+f.gap)
+  rightSize : b = (178344+f.gap) + d
   range : d ≤ f.gap
 theorem basis : Nonempty f.Basis := by
-  obtain ⟨b,hle⟩ := Duo.ordered P1.node f.r univ (94562+2*f.gap)
+  obtain ⟨b,hle⟩ := Duo.ordered P1.node f.r univ (94544+2*f.gap)
   obtain ⟨z,hz,y,hy,hne⟩ := f.pair
   have bound := b.bound P1.node.injective (f.fits_matches z) (f.fits hz)
     (f.fits_matches y) (f.fits hy) (f.independent hz hy hne)
   have ht := b.sum
   rw [card_univ, IRSProfile.card_index] at ht
-  exact ⟨⟨b,b.b-(178353+f.gap),by omega,by omega, by omega⟩⟩
+  exact ⟨⟨b,b.b-(178344+f.gap),by omega,by omega, by omega⟩⟩
 theorem one_simple_root {i : I} (hi : i ∈ f.misses z) :
     ¬ (Polynomial.X-C (P1.node i))*(Polynomial.X-C (P1.node i)) ∣ f.missLoc z := by
   exact locator_simple P1.node _ P1.node.injective hi
@@ -76,8 +76,8 @@ variable {f : Family} (b : f.Basis) {z : K}
 structure Locator (z : K) where
   L : Polynomial K
   M : Polynomial K
-  smallL : Small b.a (178353+2*f.gap) L
-  smallM : Small b.b (178353+2*f.gap) M
+  smallL : Small b.a (178344+2*f.gap) L
+  smallM : Small b.b (178344+2*f.gap) M
   numerator : f.g z * f.missLoc z = L*b.P + M*b.R
   denominator : f.missLoc z = L*b.Q + M*b.S
 theorem exists_locator (hz : z ∈ f.labels) : Nonempty (b.Locator z) := by
@@ -663,9 +663,10 @@ theorem read_left (A B : Polynomial R) (v : Fin k → R) (h : A.natDegree+k ≤ 
     have hh : v = 0 := Subsingleton.elim _ _
     simp [hh,leftPoly]
   unfold leftPoly
-  change Polynomial.ofFn a ((Matrix.of fun i : Fin a => fun j : Fin k =>
-    (A * Polynomial.X^(j:ℕ)).coeff i) *ᵥ v) = _
-  rw [shifted_product]
+  have hE : (shifts A B a b k *ᵥ v) ∘ Sum.inl = toFn a (A*Polynomial.ofFn k v) := by
+    funext i
+    exact row_sum A i v
+  rw [hE]
   apply ofFn_comp_toFn_eq_id_of_natDegree_lt
   exact natDegree_mul_le.trans_lt (lt_of_lt_of_le
     (Nat.add_lt_add_left (ofFn_natDegree_lt (by omega) v) _) h)
@@ -676,9 +677,10 @@ theorem read_right (A B : Polynomial R) (v : Fin k → R) (h : B.natDegree+k ≤
     have hh : v = 0 := Subsingleton.elim _ _
     simp [hh,rightPoly]
   unfold rightPoly
-  change Polynomial.ofFn b ((Matrix.of fun i : Fin b => fun j : Fin k =>
-    (B * Polynomial.X^(j:ℕ)).coeff i) *ᵥ v) = _
-  rw [shifted_product]
+  have hE : (shifts A B a b k *ᵥ v) ∘ Sum.inr = toFn b (B*Polynomial.ofFn k v) := by
+    funext i
+    exact row_sum B i v
+  rw [hE]
   apply ofFn_comp_toFn_eq_id_of_natDegree_lt
   exact natDegree_mul_le.trans_lt (lt_of_lt_of_le
     (Nat.add_lt_add_left (ofFn_natDegree_lt (by omega) v) _) h)
