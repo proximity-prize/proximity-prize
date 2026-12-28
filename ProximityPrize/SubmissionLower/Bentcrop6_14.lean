@@ -33,8 +33,8 @@ structure Family where
   g : Decoders
   labels : Finset K
   many : 1 < labels.card
-  mass : ∀ z ∈ labels, 178353 ≤ (marks r (g z)).card
-  degree : ∀ {z}, z ∈ labels → (g z).natDegree ≤ 132040
+  mass : ∀ z ∈ labels, 178344 ≤ (marks r (g z)).card
+  degree : ∀ {z}, z ∈ labels → (g z).natDegree ≤ 132078
   inj : Set.InjOn g (labels : Set K)
 
 namespace Family
@@ -52,17 +52,17 @@ theorem mem_hits : i ∈ f.hits z ↔ eval (P1.node i) (f.g z) = f.r i := by
 theorem mem_misses : i ∈ f.misses z ↔ eval (P1.node i) (f.g z) ≠ f.r i := by
   rw [misses, mem_compl, mem_hits]
 
-theorem size_misses (hz : z ∈ f.labels) : (f.misses z).card ≤ 83791 := by
-  have hh : 178353 ≤ (f.hits z).card := f.mass z hz
+theorem size_misses (hz : z ∈ f.labels) : (f.misses z).card ≤ 83800 := by
+  have hh : 178344 ≤ (f.hits z).card := f.mass z hz
   rw [misses, card_compl, IRSProfile.card_index]
   omega
 
 theorem choose_hits (hz : z ∈ f.labels) :
-    ∃ s ⊆ f.hits z, s.card = 178353 :=
+    ∃ s ⊆ f.hits z, s.card = 178344 :=
   exists_subset_card_eq (f.mass z hz)
 
 theorem pair_hits (hz : z ∈ f.labels) (hy : y ∈ f.labels) (hne : z ≠ y) :
-    (f.hits z ∩ f.hits y).card ≤ 132040 := by
+    (f.hits z ∩ f.hits y).card ≤ 132078 := by
   have h : (f.hits z ∩ f.hits y).card ≤ (f.g z - f.g y).natDegree := by
     apply Polynomial.card_le_natDegree_of_injOn_of_eval_eq_zero
       (sub_ne_zero.mpr (f.distinct hz hy hne)) P1.node.injective.injOn
@@ -72,14 +72,14 @@ theorem pair_hits (hz : z ∈ f.labels) (hy : y ∈ f.labels) (hne : z ≠ y) :
   exact h.trans ((natDegree_sub_le ..).trans (max_le (f.degree hz) (f.degree hy)))
 
 theorem pair_misses (hz : z ∈ f.labels) (hy : y ∈ f.labels) (hne : z ≠ y) :
-    130094 ≤ (f.misses z ∪ f.misses y).card := by
+    130035 ≤ (f.misses z ∪ f.misses y).card := by
   have h := f.pair_hits hz hy hne
   rw [misses, misses, ← compl_inter, card_compl, IRSProfile.card_index]
   omega
 
 theorem outside_misses (hz : z ∈ f.labels) (hy : y ∈ f.labels) (hne : z ≠ y)
     {zeros : Finset I} (hzero : f.misses y ⊆ zeros) (hsmall : zeros.card ≤ 102332) :
-    27762 ≤ (f.misses z \ zeros).card := by
+    27703 ≤ (f.misses z \ zeros).card := by
   have h := f.pair_misses hz hy hne
   have sub : f.misses z ∪ f.misses y ⊆ f.misses z \ zeros ∪ zeros := by
     intro i hi
@@ -142,7 +142,7 @@ theorem miss_eval (z : K) (i : I) :
     eval (P1.node i) (f.missLoc z) = 0 ↔ i ∈ f.misses z :=
   locator_eval P1.node _ P1.node.injective i
 
-theorem miss_degree (hz : z ∈ f.labels) : (f.missLoc z).natDegree ≤ 83791 := by
+theorem miss_degree (hz : z ∈ f.labels) : (f.missLoc z).natDegree ≤ 83800 := by
   rw [missLoc, locator_degree]
   exact f.size_misses hz
 

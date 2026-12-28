@@ -58,27 +58,36 @@ theorem wide_funded {b u : ℕ} (hg : wideGarden b u) : Funded b u := by
   · exact fund8 _ (by omega) (by omega)
   · exact fund9 _ (by omega) (by omega)
   · exact fund10 _ (by omega) (by omega)
-  · exact fund11 _ (by omega) (by omega) (by omega)
+  · exact fund11 _ (by omega) (by omega)
   · exact fund12 _ (by omega) (by omega)
 
-theorem settle (src : Source ρ fam R E) (fit : Fits fam 132040)
+theorem settle (src : Source ρ fam R E) (fit : Fits fam 132078)
     (τ : Swell.Trace ρ fam D S)
     (h : First fam jets R H) (pick : ShortPick fam jets R H)
     (hg : wideGarden H.totalDegree (Raw.index H)) :
     ∃ G, PrimeCase fam jets R G := by
   have g : Inlet ρ fam R E := ⟨src.seed,fit,src.table⟩
   by_contra halt
-  have six : ∀ {G : Form k} {n : ℕ}, Rich fam jets R G n → Raw.index G=6 →
-      2 ≤ G.totalDegree → G.totalDegree ≤ 5 →
+  have six : ∀ {G : Form k} {n : ℕ}, Rich fam jets R G n →
+      (Raw.index G=6 ∧ 2 ≤ G.totalDegree ∧ G.totalDegree ≤ 21 ∨
+       Raw.index G=5 ∧ 15 ≤ G.totalDegree ∧ G.totalDegree ≤ 19) →
       (hits fam jets G).card ≤ income G.totalDegree (Raw.index G) := by
-    intro G n he ha hb hc
+    intro G n he hcase
     by_contra! hi
     have hn : narrow G.totalDegree (Raw.index G) := by unfold narrow;omega
-    obtain ⟨_,_,_,_,hp⟩ := wide_funded (Or.inl hn)
-    exact halt ⟨G,⟨he.toAtom,he.full,hi⟩,⟨Or.inl hn,by omega⟩,by omega,hp.sound⟩
+    obtain ⟨n₀,_,rule₀,gr₀,hp⟩ := wide_funded (Or.inl hn)
+    have hh : Rich fam jets R G (income G.totalDegree (Raw.index G)) := ⟨he.toAtom,he.full,hi⟩
+    refine halt ⟨G,hh,⟨Or.inl hn,by omega⟩,?_,hp.sound⟩
+    intro hfive
+    by_contra hm
+    have heq : n₀=income G.totalDegree (Raw.index G) := rule₀.resolve_left (by omega)
+    have hgr := gr₀ hfive
+    rw [decide_eq_false (by omega : ¬G.totalDegree ≤ 14),heq] at hgr
+    obtain ⟨q⟩ := src.table
+    exact hi.not_ge (hh.graph q src.seed (graph_sound hgr) (fun h => (hm h).elim))
   obtain ⟨n,bill,rule,gr,ht⟩ := wide_funded hg
-  have hr := advanceCompact src fit τ h.toRich pick
-    (fun hx => g.early_bound hx) (fun hx => six hx) bill
+  have hr := climbRich src fit τ h.toRich pick
+    (fun hx => g.early_bound40 hx) (fun hx => six hx) bill
   obtain ⟨q⟩ := src.table
   have htall : Raw.index H = 5 → 15 ≤ H.totalDegree := by
     intro hu

@@ -71,7 +71,7 @@ theorem second_half (A : Ideal R) (axis : Bool) (he : 0 < E) (hp : Parent A axis
 
 theorem Regular.spot (q : Regular N C i j g w Γ Δ cut)
     (s : Selection N G C E L f (lane k) i j)
-    (hn : 250590000000000000 = Γ.card) (hb : b.stop = i.stop)
+    (hn : 250220000000000000 = Γ.card) (hb : b.stop = i.stop)
     (hi : b.sheet.law.hi = i.hi) (ok : b.well = true) (hl : Auction.Licensed b.sheet.book)
     (ha : b.indexed = true) (hp : P ∈ sponsors N C i Δ cut)
     (hw : 0 < (postedRow N C i D Δ cut P).N → Witness b (postedRow N C i D Δ cut P)) :
@@ -95,7 +95,7 @@ theorem Regular.spot (q : Regular N C i j g w Γ Δ cut)
     degree.1 degree.2.1 degree.2.2 hw
   · rw [hb]; exact reg.stop P hp
   · refine (netSamples_le _ _).trans ?_
-    have hc : (fiber Δ (home N C i cut) P).card ≤ 250590000000000000 :=
+    have hc : (fiber Δ (home N C i cut) P).card ≤ 250220000000000000 :=
       (card_le_card (show fiber Δ (home N C i cut) P ⊆ Γ from
         fun z hz => q.sub (fiber_mem.mp hz).1)).trans_eq hn.symm
     have hc' := (Nat.cast_le (α:=ℚ)).mpr hc

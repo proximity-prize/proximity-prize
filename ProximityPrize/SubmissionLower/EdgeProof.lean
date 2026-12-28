@@ -1,7 +1,5 @@
 import ProximityPrize.SubmissionLower.HingePulse
-import ProximityPrize.SubmissionLower.EdgeGrid0
-import ProximityPrize.SubmissionLower.EdgeGrid1
-import ProximityPrize.SubmissionLower.EdgeGrid2
+import ProximityPrize.SubmissionLower.Grid00
 import ProximityPrize.SubmissionLower.EdgeTrial
 set_option linter.all false
 set_option Elab.async false
@@ -10,76 +8,99 @@ set_option maxHeartbeats 6000000
 noncomputable section
 namespace Aster71.Contact
 open Tests Raw Biv
+
 theorem edge_options {b u : ℕ} (h : Edge b u) :
-    Below b u (229+b) (98+u) (primary.price u) ∧
-    (GridCertificate 132040 b u (primary.price u) ∨
-     (edgeTry.r ≤ b ∧ edgeTry.t ≤ u ∧ Ahead b u (primary.price u) edgeTry.z ∧
-       millionBillion 135 + 229 + edgeTry.price (98-u) < target ∧
-       GridCertificate 132040 b u (millionBillion 135))) := by
+    Below b u (247+b) (106+u) (primary.price u) ∧
+    (GridCertificate 132078 b u (primary.price u) ∨
+     ∃ n, edgeTry1212.r ≤ b ∧ edgeTry1212.t ≤ u ∧ Ahead b u (primary.price u) edgeTry1212.z ∧
+       n + 247 + edgeTry1212.price (106-u) < target ∧ GridCertificate 132078 b u n) := by
   obtain ⟨h₁,h₂,h₃,h₄,h₅⟩ := h
   interval_cases u
   · rw [show broad.limit 3 = 45 by decide +kernel] at h₄
-    rw [show bottom7110 3 = 46 by decide +kernel] at h₅
-    omega
+    rw [show bottom7110 3 = 51 by decide +kernel] at h₅
+    have hl : 46 ≤ b := by omega
+    interval_cases b
+    · exact ⟨by decide +kernel,Or.inl edge_46_3⟩
+    · exact ⟨by decide +kernel,Or.inl edge_47_3⟩
+    · exact ⟨by decide +kernel,Or.inl edge_48_3⟩
+    · exact ⟨by decide +kernel,Or.inl edge_49_3⟩
+    · exact ⟨by decide +kernel,Or.inl edge_50_3⟩
   · rw [show broad.limit 4 = 42 by decide +kernel] at h₄
-    rw [show bottom7110 4 = 45 by decide +kernel] at h₅
+    rw [show bottom7110 4 = 49 by decide +kernel] at h₅
     have hl : 43 ≤ b := by omega
     interval_cases b
     · exact ⟨by decide +kernel,Or.inl edge_43_4⟩
     · exact ⟨by decide +kernel,Or.inl edge_44_4⟩
+    · exact ⟨by decide +kernel,Or.inl edge_45_4⟩
+    · exact ⟨by decide +kernel,Or.inl edge_46_4⟩
+    · exact ⟨by decide +kernel,Or.inl edge_47_4⟩
+    · exact ⟨by decide +kernel,Or.inl edge_48_4⟩
   · rw [show broad.limit 5 = 40 by decide +kernel] at h₄
-    rw [show bottom7110 5 = 43 by decide +kernel] at h₅
+    rw [show bottom7110 5 = 48 by decide +kernel] at h₅
     have hl : 41 ≤ b := by omega
     interval_cases b
     · exact ⟨by decide +kernel,Or.inl edge_41_5⟩
     · exact ⟨by decide +kernel,Or.inl edge_42_5⟩
+    · exact ⟨by decide +kernel,Or.inl edge_43_5⟩
+    · exact ⟨by decide +kernel,Or.inl edge_44_5⟩
+    · exact ⟨by decide +kernel,Or.inl edge_45_5⟩
+    · exact ⟨by decide +kernel,Or.inl edge_46_5⟩
+    · exact ⟨by decide +kernel,Or.inl edge_47_5⟩
   · rw [show broad.limit 6 = 38 by decide +kernel] at h₄
-    rw [show bottom7110 6 = 41 by decide +kernel] at h₅
+    rw [show bottom7110 6 = 46 by decide +kernel] at h₅
     have hl : 39 ≤ b := by omega
     interval_cases b
     · exact ⟨by decide +kernel,Or.inl edge_39_6⟩
     · exact ⟨by decide +kernel,Or.inl edge_40_6⟩
+    · exact ⟨by decide +kernel,Or.inl edge_41_6⟩
+    · exact ⟨by decide +kernel,Or.inl edge_42_6⟩
+    · exact ⟨by decide +kernel,Or.inl edge_43_6⟩
+    · exact ⟨by decide +kernel,Or.inl edge_44_6⟩
+    · exact ⟨by decide +kernel,Or.inl edge_45_6⟩
   · rw [show broad.limit 7 = 36 by decide +kernel] at h₄
-    rw [show bottom7110 7 = 39 by decide +kernel] at h₅
+    rw [show bottom7110 7 = 43 by decide +kernel] at h₅
     have hl : 37 ≤ b := by omega
     interval_cases b
     · exact ⟨by decide +kernel,Or.inl edge_37_7⟩
     · exact ⟨by decide +kernel,Or.inl edge_38_7⟩
+    · exact ⟨by decide +kernel,Or.inl edge_39_7⟩
+    · exact ⟨by decide +kernel,Or.inl edge_40_7⟩
+    · exact ⟨by decide +kernel,Or.inl edge_41_7⟩
+    · exact ⟨by decide +kernel,Or.inl edge_42_7⟩
   · rw [show broad.limit 8 = 33 by decide +kernel] at h₄
-    rw [show bottom7110 8 = 36 by decide +kernel] at h₅
+    rw [show bottom7110 8 = 41 by decide +kernel] at h₅
     have hl : 34 ≤ b := by omega
     interval_cases b
     · exact ⟨by decide +kernel,Or.inl edge_34_8⟩
     · exact ⟨by decide +kernel,Or.inl edge_35_8⟩
+    · exact ⟨by decide +kernel,Or.inl edge_36_8⟩
+    · exact ⟨by decide +kernel,Or.inl edge_37_8⟩
+    · exact ⟨by decide +kernel,Or.inl edge_38_8⟩
+    · exact ⟨by decide +kernel,Or.inl edge_39_8⟩
+    · exact ⟨by decide +kernel,Or.inl edge_40_8⟩
   · rw [show broad.limit 9 = 30 by decide +kernel] at h₄
-    rw [show bottom7110 9 = 33 by decide +kernel] at h₅
+    rw [show bottom7110 9 = 39 by decide +kernel] at h₅
     have hl : 31 ≤ b := by omega
     interval_cases b
     · exact ⟨by decide +kernel,Or.inl edge_31_9⟩
     · exact ⟨by decide +kernel,Or.inl edge_32_9⟩
-  · rw [show broad.limit 10 = 26 by decide +kernel] at h₄
-    rw [show bottom7110 10 = 30 by decide +kernel] at h₅
-    have hl : 27 ≤ b := by omega
-    interval_cases b
-    · exact ⟨by decide +kernel,Or.inr ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,edge_27_10⟩⟩
-    · exact ⟨by decide +kernel,Or.inr ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,edge_28_10⟩⟩
-    · exact ⟨by decide +kernel,Or.inr ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,edge_29_10⟩⟩
-  · rw [show broad.limit 11 = 21 by decide +kernel] at h₄
-    rw [show bottom7110 11 = 25 by decide +kernel] at h₅
-    have hl : 22 ≤ b := by omega
-    interval_cases b
-    · exact ⟨by decide +kernel,Or.inr ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,edge_22_11⟩⟩
-    · exact ⟨by decide +kernel,Or.inr ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,edge_23_11⟩⟩
-    · exact ⟨by decide +kernel,Or.inr ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,edge_24_11⟩⟩
-  · rw [show broad.limit 12 = 15 by decide +kernel] at h₄
-    rw [show bottom7110 12 = 19 by decide +kernel] at h₅
-    have hl : 16 ≤ b := by omega
-    interval_cases b
-    · exact ⟨by decide +kernel,Or.inl edge_16_12⟩
-    · exact ⟨by decide +kernel,Or.inl edge_17_12⟩
-    · exact ⟨by decide +kernel,Or.inl edge_18_12⟩
+    · exact ⟨by decide +kernel,Or.inl edge_33_9⟩
+    · exact ⟨by decide +kernel,Or.inl edge_34_9⟩
+    · exact ⟨by decide +kernel,Or.inl edge_35_9⟩
+    · exact ⟨by decide +kernel,Or.inl edge_36_9⟩
+    · exact ⟨by decide +kernel,Or.inl edge_37_9⟩
+    · exact ⟨by decide +kernel,Or.inl edge_38_9⟩
+  · rw [show broad.limit 10 = 35 by decide +kernel] at h₄
+    rw [show bottom7110 10 = 36 by decide +kernel] at h₅
+    omega
+  · rw [show broad.limit 11 = 31 by decide +kernel] at h₄
+    rw [show bottom7110 11 = 32 by decide +kernel] at h₅
+    omega
+  · rw [show broad.limit 12 = 26 by decide +kernel] at h₄
+    rw [show bottom7110 12 = 27 by decide +kernel] at h₅
+    omega
   · rw [show broad.limit 13 = 0 by decide +kernel] at h₄
-    rw [show bottom7110 13 = 12 by decide +kernel] at h₅
+    rw [show bottom7110 13 = 21 by decide +kernel] at h₅
     have hl : 5 ≤ b := by omega
     interval_cases b
     · exact ⟨by decide +kernel,Or.inl edge_5_13⟩
@@ -89,9 +110,40 @@ theorem edge_options {b u : ℕ} (h : Edge b u) :
     · exact ⟨by decide +kernel,Or.inl edge_9_13⟩
     · exact ⟨by decide +kernel,Or.inl edge_10_13⟩
     · exact ⟨by decide +kernel,Or.inl edge_11_13⟩
+    · exact ⟨by decide +kernel,Or.inl edge_12_13⟩
+    · exact ⟨by decide +kernel,Or.inl edge_13_13⟩
+    · exact ⟨by decide +kernel,Or.inl edge_14_13⟩
+    · exact ⟨by decide +kernel,Or.inl edge_15_13⟩
+    · exact ⟨by decide +kernel,Or.inl edge_16_13⟩
+    · exact ⟨by decide +kernel,Or.inl edge_17_13⟩
+    · exact ⟨by decide +kernel,Or.inr ⟨31486000000000000,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,edge_18_13⟩⟩
+    · exact ⟨by decide +kernel,Or.inr ⟨34748000000000000,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,edge_19_13⟩⟩
+    · exact ⟨by decide +kernel,Or.inr ⟨39403000000000000,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,edge_20_13⟩⟩
+  · rw [show broad.limit 14 = 0 by decide +kernel] at h₄
+    rw [show bottom7110 14 = 14 by decide +kernel] at h₅
+    have hl : 5 ≤ b := by omega
+    interval_cases b
+    · exact ⟨by decide +kernel,Or.inl edge_5_14⟩
+    · exact ⟨by decide +kernel,Or.inl edge_6_14⟩
+    · exact ⟨by decide +kernel,Or.inl edge_7_14⟩
+    · exact ⟨by decide +kernel,Or.inl edge_8_14⟩
+    · exact ⟨by decide +kernel,Or.inl edge_9_14⟩
+    · exact ⟨by decide +kernel,Or.inl edge_10_14⟩
+    · exact ⟨by decide +kernel,Or.inl edge_11_14⟩
+    · exact ⟨by decide +kernel,Or.inl edge_12_14⟩
+    · exact ⟨by decide +kernel,Or.inl edge_13_14⟩
+  · rw [show broad.limit 15 = 0 by decide +kernel] at h₄
+    rw [show bottom7110 15 = 7 by decide +kernel] at h₅
+    have hl : 5 ≤ b := by omega
+    interval_cases b
+    · exact ⟨by decide +kernel,Or.inl edge_5_15⟩
+    · exact ⟨by decide +kernel,Or.inl edge_6_15⟩
 
-theorem edge_stop {b t : ℕ} (h : possible edgeTry b t) : False := by
-  have hh : limits edgeTry (fun _ _ => false) = true := by decide +kernel
-  exact Bool.false_ne_true (limits_sound hh h)
+theorem edge_small {b t : ℕ} (h : possible edgeTry1212 b t) :
+    graphI b t (edgeTry1212.price t) true := by
+  have hh : limits edgeTry1212 (fun e v => decide (graphI e v (edgeTry1212.price v) true)) = true := by
+    decide +kernel
+  exact of_decide_eq_true (limits_sound hh h)
+
 end Aster71.Contact
 end

@@ -25,7 +25,7 @@ structure Marked72 (J : Ideal R) (G : Decoders) (w : K) (Γ : Finset K) : Prop w
   reverse : Nonconstant J 4
   small : lineN J < p7000
   samples : On G w J Γ
-  input : ∃ t h, Packet72 G w t h ∧ 970 ≤ h ∧ h ≤ 5460 ∧ Γ ⊆ t
+  input : ∃ t h, Packet72 G w t h ∧ 1008 ≤ h ∧ h ≤ 5473 ∧ Γ ⊆ t
 theorem Marked72.nonnegative (h : Marked72 J G w Γ) :
     0 ≤ lineH J ∧ 0 ≤ lineR J := by
   constructor
@@ -229,7 +229,7 @@ def adjusted (J : Ideal R) (τ : ℚ) (Γ : Finset K) :=
   max 0 (((Γ.card:ℚ)-charge J τ)/scale)
 theorem value_eq : value 170000 = gap := by norm_num [value,rat,gap]
 theorem regular (hr : Ready p.sheet.law E) (hp : Packet72 g w t h)
-    (lo : 970 ≤ h) (hi : h ≤ 5460) (hg : Γ ⊆ t)
+    (lo : 1008 ≤ h) (hi : h ≤ 5473) (hg : Γ ⊆ t)
     (hl : Line J) (hon : On g w J Γ) (ht : value 900000 ≤ τ+value 215000)
     (hf : due firstProjection E τ J ≤ rat 200 p.sheet.law.hi)
     (hb : due secondProjection E τ J ≤ rat 200 p.sheet.law.hi)
@@ -269,7 +269,7 @@ def LinePaid (g : Decoders) (w : K) (t : Finset K) (N : Net Ω (Fin 5)) (C : ℕ
     ∀ r, 0 < r → r ≤ c.hours J →
     p.sheet.law.limit r * adjusted J (c.hours J) Γ ≤ due firstProjection E (c.hours J) J
 
-theorem priced (hp : Packet72 g w t h) (lo : 970 ≤ h) (hi : h ≤ 5460)
+theorem priced (hp : Packet72 g w t h) (lo : 1008 ≤ h) (hi : h ≤ 5473)
     (s : Selection N G C E L f (Settlement.lane laneNo) i j) (fit : Fitted p i base E) :
     LinePaid g w t N C i j E p := by
   obtain ⟨hh,_,_,_,_,_,hr,_⟩ := fit

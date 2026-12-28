@@ -1091,14 +1091,14 @@ structure Profile where
   once : ℕ
 namespace Profile
 variable (v : Profile)
-def Condition := v.a+970 ≤ v.b ∧ v.b ≤ v.a+5460 ∧ v.b ≤ 21100 ∧
+def Condition := v.a+1008 ≤ v.b ∧ v.b ≤ v.a+5473 ∧ v.b ≤ 21100 ∧
   v.m + v.low = sites ∧ v.n + v.third = v.m ∧ v.j + v.M + v.R + v.once = v.n ∧
   d₀+3*v.x ≤ v.m+2*v.n+v.j ∧ v.n+3*v.b ≤ v.x ∧
   2*v.m+v.n+3*v.j+6*v.b ≤ 3*d₀+3*v.x ∧ 3*v.m+v.n+4*v.j+8*v.b ≤ 4*d₀+5*v.x ∧
   3*d₀+2*v.x+3*v.a+v.b ≤ 2*v.m+v.n+2*v.j ∧
   8*d₀+5*v.x+6*v.a+2*v.b ≤ 2*sites+3*v.m+3*v.n+4*v.j ∧
-  205330*1476+2052*v.x ≤ 1476*v.m+1452*v.n+1428*v.j ∧
-  5902 ≤ v.n ∧ 32000 ≤ v.x
+  205248*1476+2052*v.x ≤ 1476*v.m+1452*v.n+1428*v.j ∧
+  5903 ≤ v.n ∧ 32000 ≤ v.x
 def ordinary := 3*v.m+2*v.n+4*v.j+6*v.b ≤ 4*d₀+5*v.x+v.M
 def balanced := 2*v.m+2*v.n+2*v.j+2*v.b ≤ 3*d₀+3*v.x
 def cubic := 2*v.m+v.n+3*v.j+v.R+4*v.b ≤ 3*d₀+3*v.x

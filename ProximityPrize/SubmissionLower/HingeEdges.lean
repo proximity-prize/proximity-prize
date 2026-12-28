@@ -52,25 +52,32 @@ variable {u : ℕ}
 
 def Tiers.test (h : Tiers) (b u a w l e p i j : ℕ) :=
   decide (admitted b u ∧ 0<e ∧ 4≤ i ∧ i≤ j ∧ j+u≤w ∧ w≤a ∧ w-u≤a-b ∧
-    b*a<2130706433 ∧ l<4000000 ∧ h.x≤h.y ∧ h.y≤h.z) &&
-  plainNodeTest b u a w l e p (u*i/6) h.x &&
-  plainNodeTest b u a w l e p (u*j/6) h.y &&
-  plainNodeTest b u a w l e p (u*w/6) h.z
+    b*a<2130706433 ∧ l<4000000 ∧ Tiers.valid h.z h.levels=true ∧
+    Tests.check (fun q => decide ((Biv.massFast a w-Biv.massFast (a-b) (w-u))*h.z ≤
+      h.cap+Tiers.rebate a w b u h.z (q+3) h.levels)) (u-2)=true) &&
+  plainNodeTest b u a w l e p (u*w/6) h.z &&
+  h.levels.all (fun t => plainNodeTest b u a w l e p t.1 t.2)
 
 theorem Tiers.node {o : Tiers} (hp : o.test b u a w l e p i j=true)
-    (hq : q≤u) (hn : n≤w) :
-    ∃ k : ℕ, q*n<6*1*(k+1) ∧ plainOffer b u a w l e p k (o.rowFee i j n) := by
+    (hq : q≤u) (hq' : 3≤q) (hn : n≤w) :
+    ∃ k : ℕ, q*n<6*1*(k+1) ∧ plainOffer b u a w l e p k (o.rowFee w u q n) := by
   simp only [test,Bool.and_eq_true,decide_eq_true_eq] at hp
-  obtain ⟨⟨⟨⟨_,he,_,_,_,_,_,_,_,_,_⟩,hx⟩,hy⟩,hz⟩ := hp
-  have step (t : ℕ) (h : n≤t) : q*n<6*1*(u*t/6+1) := by
-    have := Nat.mul_le_mul hq h
-    omega
+  obtain ⟨⟨⟨_,he,_⟩,hz⟩,ht⟩ := hp
   unfold rowFee
-  split
-  · rename_i h; exact ⟨_,step _ h,plainNode_sound he hx⟩
-  split
-  · rename_i h; exact ⟨_,step _ h,plainNode_sound he hy⟩
-  exact ⟨_,step _ hn,plainNode_sound he hz⟩
+  generalize o.levels = xs at ht ⊢
+  induction xs with
+  | nil =>
+    exact ⟨_,by have := Nat.mul_le_mul hq hn; omega,plainNode_sound he hz⟩
+  | cons t xs ih =>
+    simp only [List.all_cons,Bool.and_eq_true] at ht
+    rw [feeAt]
+    split
+    · rename_i h
+      have hx : n≤(6*t.1+5)/q := le_trans h (min_le_right ..)
+      have hy := (Nat.le_div_iff_mul_le (by omega : 0<q)).mp hx
+      rw [Nat.mul_comm n] at hy
+      exact ⟨t.1,by omega,plainNode_sound he ht.1⟩
+    exact ih ht.2
 
 theorem Tiers.reject {o : Tiers} (hh : Full family J H b u I₀) (g : Concrete k₀ family J)
     (hp : o.test b u a w l e p i j=true)
@@ -78,23 +85,23 @@ theorem Tiers.reject {o : Tiers} (hh : Full family J H b u I₀) (g : Concrete k
     (he : ∀ z∈I₀,eval (J z) (pderiv 3 H)≠0)
     (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom)
     (ρ : K→+*k₀) (hroof : h∈Banner.roof φ l a w (n+1)) (hn' : n≤w)
-    (hd : d≤969) (hm : e≤m)
-    (ht : ∀z∈I₀,∀ i' j' : ℕ,47282*j'+d*i'≤o.rowFee i j n → hazard u*j'≤m →
+    (hd : d≤1007) (hm : e≤m)
+    (ht : ∀z∈I₀,∀ i' j' : ℕ,47273*j'+d*i'≤o.rowFee w u (Banner.width H) n → hazard u*j'≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i' (j'+1)) :
     h=0 := by
   by_contra h₀
-  obtain ⟨k,hu,ho⟩ := node hp ((Banner.width_bound H).trans hh.index.le) hn'
+  obtain ⟨k,hu,ho⟩ := node hp ((Banner.width_bound H).trans hh.index.le) (Plane.partial_width hh.derivative) hn'
   simp only [test,Bool.and_eq_true,decide_eq_true_eq] at hp
-  obtain ⟨⟨⟨⟨had,hpos,_,_,_,_,_,hsmall,hbound,_,_⟩,_⟩,_⟩,_⟩ := hp
+  obtain ⟨⟨⟨had,hpos,_,_,_,_,_,hsmall,hbound,_,_⟩,_⟩,_⟩ := hp
   obtain ⟨κ,μ,τ,hκ,hμ,hk,hτ,ha,hb,hc,hcost⟩ := ho.slope hpos
   refine (hcost.plainToll had hbound hμ hk).not_gt
     (plain_select hh g hn had he hφ hf ρ h₀ hroof hsmall hbound hμ hk hτ hu ?_)
   intro z hz i' j' hij
   have h₁ : 0<κ := lt_of_lt_of_le (by norm_num) hκ
   have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
-  have h₃ : κ*(μ*τ)<o.rowFee i j n+1 := hb.trans_lt (by linarith)
+  have h₃ : κ*(μ*τ)<o.rowFee w u (Banner.width H) n+1 := hb.trans_lt (by linarith)
   have h₄ : hazard u*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr hm)
-  obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47282:ℕ)≤κ)
+  obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47273:ℕ)≤κ)
     h₂ hμ.le h₃ h₄ hij
   exact ht z hz i' j' h₅ h₆
 
@@ -155,7 +162,7 @@ theorem Trace.step [Module.Finite k V] (τ : Trace ρ fam D S)
       ∀ P ∈ U,Polynomial.C H ∣ P) := by
   have ht' := ht
   simp only [Tiers.test,Bool.and_eq_true,decide_eq_true_eq] at ht'
-  obtain ⟨⟨⟨⟨had,he,hi,hj,hu,hA,hR,_,_,hx,hy⟩,_⟩,_⟩,_⟩ := ht'
+  obtain ⟨⟨⟨had,he,hi,hj,hu,hA,hR,_,_,hx,hy⟩,_⟩,_⟩ := ht'
   have h8 : Raw.index H≤8 := by unfold admitted at had;omega
   have hf : toE G ∈ flat.frame E G.totalDegree (Raw.index G) := by
     rw [flat_mem,base_degree,base_index]
@@ -175,14 +182,21 @@ theorem Trace.step [Module.Finite k V] (τ : Trace ρ fam D S)
   have h₃ (t : ℕ) := roof_increment hψ h.full.prime.ne_zero h₁ h₂ l t
   have h₄ (t : ℕ) := (view_increment hψ h.full.prime.ne_zero h₁ h₂ t).2
   simp_rw [base_degree,base_index] at h₃ h₄
-  have h₅ := Tiers.price h₄ hA hR hi hj hu (Plane.partial_width h.full.derivative)
-    ((width_bound _).trans h.full.index.le) hx hy
+  have hq := Plane.partial_width h.full.derivative
+  have hQ := (width_bound (toE H)).trans h.full.index.le
+  have h₅ : (∑ t ∈ range (w+1),increment a w H.totalDegree (Raw.index H) (width (toE H)) t *
+      o.rowFee w (Raw.index H) (width (toE H)) t) ≤ o.cost a w H.totalDegree (Raw.index H) i j := by
+    have hr := Tiers.savings h₄ hA hR hq hQ hw hx
+    have hy' := of_decide_eq_true (Tests.checked hy
+      (show width (toE H)-3 < Raw.index H-2 by omega))
+    rw [Nat.sub_add_cancel hq] at hy'
+    exact Nat.le_of_add_le_add_right (hr.trans hy')
   have h₆ := hV.trans archive_le
   refine ⟨_,inf_le_left, Banner.stair (project_faithful hψ h.toAtom) h₆
     (roof_start ψ l a w) (roof_mono ψ l a w) (fun _ => roof_finite) (fun t _ => h₃ t)
     (fun P hP => project_cap ψ (physically_le (h₆ hP))) h₅ ?_⟩
   intro t ht' y hy hy'
-  refine Tiers.reject hh' g ht hv hr hψ hf ρ hy' ht' τ.short le_rfl ?_
+  refine Tiers.reject hh' g ht hv hr hψ hf ρ hy' ht' τ.wide le_rfl ?_
   exact fun z hz i' j' h1 h2 => τ.stair h8 hμ hη hψ ha hb hV hy hz h1 h2
 end Aster71.Swell
 end
@@ -301,7 +315,7 @@ open Tests
 variable {h L δ : ℕ}
 
 theorem coupon {z : Block} (ht : a≤l) (hx : z.passes b u a w l 0 c i=true)
-    (hh : h≤969) (hl : i≤L) (hr : L≤z.top)
+    (hh : h≤1007) (hl : i≤L) (hr : L≤z.top)
     (hd : (131071+h)*b≤L) :
     allowed (131071+h) L z.depth z.scale ∧
     Funding b u L h l a w z.depth z.scale z.charge c := by
@@ -311,7 +325,7 @@ theorem coupon {z : Block} (ht : a≤l) (hx : z.passes b u a w l 0 c i=true)
   change L≤j at hr
   have ha : allowed 131071 j m e := ⟨by decide,(Nat.le_add_right ..).trans hk⟩
   have hw : L+131071*(a-b)≤limitAt (131071+h) L m e := by
-    have hv := Nat.mul_le_mul_left e (show L+178353-(131071+h)≤j+178353-131071 by omega)
+    have hv := Nat.mul_le_mul_left e (show L+178344-(131071+h)≤j+178344-131071 by omega)
     unfold limitAt
     omega
   have hV := hm
@@ -337,7 +351,7 @@ structure Coupon where
   snd : Tiers
 
 def ready (b u : ℕ) : ℕ → List Coupon → Bool
-  | i,[] => decide ((b+u)*178353 ≤ i)
+  | i,[] => decide ((b+u)*178344 ≤ i)
   | i,z::zs => decide (z.a≤z.l) && z.block.passes b u z.a z.w z.l 0 z.c i &&
       ready b u z.block.top zs
 
@@ -350,7 +364,7 @@ def fitsOne (b u c v x y : ℕ) (z : Coupon) :=
 
 theorem available {zs : List Coupon} (hr : ready (b+c) (u+v) i zs=true)
     (hf : zs.all (fitsOne b u c v x y)=true) (hx : Allows b u c v n x) (hy : Allows c v b u p y)
-    (hh : h≤969) (hl : i≤L) (ht : L<(b+c+(u+v))*178353) (hd : (131071+h)*(b+c)≤L) :
+    (hh : h≤1007) (hl : i≤L) (ht : L<(b+c+(u+v))*178344) (hd : (131071+h)*(b+c)≤L) :
     Twins b u n c v p L h := by
   induction zs generalizing i with
   | nil => rw [ready,decide_eq_true_eq] at hr;omega
@@ -365,14 +379,14 @@ theorem available {zs : List Coupon} (hr : ready (b+c) (u+v) i zs=true)
     exact ih hr.2 hf.2 (by omega)
 
 def JointPlan (b u n c v p : ℕ) :=
-  Below b u (229+b) (98+u) n ∧ Below c v (229+c) (98+v) p ∧
-    ∀ L h : ℕ,h≤969 → (131071+h)*(b+c)≤L → L<(b+c+(u+v))*178353 →
+  Below b u (247+b) (106+u) n ∧ Below c v (247+c) (106+v) p ∧
+    ∀ L h : ℕ,h≤1007 → (131071+h)*(b+c)≤L → L<(b+c+(u+v))*178344 →
       Twins b u n c v p L h
 
 theorem planned {zs : List Coupon} (hr : ready (b+c) (u+v) (131071*(b+c)) zs=true)
     (hf : zs.all (fitsOne b u c v x y)=true)
     (hc : Allows b u c v n x ∧ Allows c v b u p y ∧
-      Below b u (229+b) (98+u) n ∧ Below c v (229+c) (98+v) p) :
+      Below b u (247+b) (106+u) n ∧ Below c v (247+c) (106+v) p) :
     JointPlan b u n c v p := by
   refine ⟨hc.2.2.1,hc.2.2.2,fun L h hh hd ht => available hr hf hc.1 hc.2.1 hh ?_ ht hd⟩
   exact (Nat.mul_le_mul_right _ (Nat.le_add_right ..)).trans hd

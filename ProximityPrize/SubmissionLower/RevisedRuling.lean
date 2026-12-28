@@ -16,7 +16,7 @@ open scoped Polynomial Classical
 open QuoinScreen72
 def Agreement (g : Decoders) (s : K) (t : Finset K) (h : ℕ) : Prop :=
   ∃ (r : I → K) (U V : Polynomial K) (F : Decoders) (a : ℕ),
-    Chord r g t U V F a s ∧ (∀ z ∈ t, 178353 ≤ (marks r (g z)).card) ∧
+    Chord r g t U V F a s ∧ (∀ z ∈ t, 178344 ≤ (marks r (g z)).card) ∧
     a + h = U.natDegree
 def embed : Polynomial K →+* Ω :=
   (algebraMap BaseField Ω).comp ((algebraMap (Polynomial K1_14.L) BaseField).comp
@@ -57,15 +57,15 @@ theorem Reads.test (q : Reads x g u B G d) (hz : z ∈ u) (hd : (g z).natDegree 
   · rw [mul_comm]
 local instance (priority := high) : DecidableEq I := Classical.typeDecidableEq _
 variable {P : Ideal (MvPolynomial σ Ω)} {v : σ → ℕ}
-theorem Reads.screen (hg : Agreement g s t h) (hd : h ≤ 5460) (hs : u ⊆ t)
-    (hc : Reads x g u B G 136531) (hb : ∀ z ∈ u, eval (x z) B ≠ 0)
-    (hB : WeightCap v 2 B) (hG : ∀ l ≤ 136531, WeightCap v (10+l*2) (G l))
+theorem Reads.screen (hg : Agreement g s t h) (hd : h ≤ 5473) (hs : u ⊆ t)
+    (hc : Reads x g u B G 136544) (hb : ∀ z ∈ u, eval (x z) B ≠ 0)
+    (hB : WeightCap v 2 B) (hG : ∀ l ≤ 136544, WeightCap v (10+l*2) (G l))
     (hon : ∀ q ∈ P, ∀ z ∈ u, eval (x z) q = 0)
     (i : σ) (hi : v i ≤ 10) (hv : ∀ y : K, MvPolynomial.X i - C (x y i) ∉ P)
-    (W : Weights u x v P 262144) : W.total < 262700 := by
+    (W : Weights u x v P 262144) : W.total < 262880 := by
   by_contra! hw
   obtain ⟨r,U,V,F,a,H,hfull,hdeg⟩ := hg
-  have hcap : 131071 + U.natDegree - a ≤ 136531 := by omega
+  have hcap : 131071 + U.natDegree - a ≤ 136544 := by omega
   obtain ⟨y,hy⟩ := except_one71 H.toPacket hcap
   let c := u.filter fun z => z ≠ y
   have hu : c ⊆ u := filter_subset _ _
@@ -76,7 +76,7 @@ theorem Reads.screen (hg : Agreement g s t h) (hd : h ≤ 5460) (hs : u ⊆ t)
   have hL (z : K) : WeightCap v 10 (MvPolynomial.X i - C (x z i)) :=
     ((WeightCap.var (w := v) _).mono hi).sub ((WeightCap.const _).mono (Nat.zero_le _))
   let D := W.trim hu
-  have ht : 262689*(↑(1 : ℕ) : ℚ) ≤ D.total := by
+  have ht : 262869*(↑(1 : ℕ) : ℚ) ≤ D.total := by
     have hq := W.retain hu (by decide) (hv y) (hL y) (by
       intro z hz hu'
       have hzy : z = y := by
@@ -121,30 +121,30 @@ def Allowance (u : Finset K) (x : K → σ → Ω) (v : σ → ℕ) (P : Ideal (
   ∀ {f : MvPolynomial σ Ω} {n : ℕ}, f ∉ P → WeightCap v n f →
     ∀ t : K → ℕ, (∀ z ∈ u, t z ≤ 262144) → (∀ z ∈ u, f ∈ thick (x z) (t z)) →
       4 * (∑ z ∈ u, μ z*t z) ≤ (n : ℚ)*b
-theorem Reads.tariff (hg : Agreement g s t h) (hd : h ≤ 5460) (hs : u ⊆ t)
-    (hc : Reads x g u B G 136531) (hb : ∀ z ∈ u, eval (x z) B ≠ 0)
-    (hB : WeightCap v 2 B) (hG : ∀ l ≤ 136531, WeightCap v (10+l*2) (G l))
+theorem Reads.tariff (hg : Agreement g s t h) (hd : h ≤ 5473) (hs : u ⊆ t)
+    (hc : Reads x g u B G 136544) (hb : ∀ z ∈ u, eval (x z) B ≠ 0)
+    (hB : WeightCap v 2 B) (hG : ∀ l ≤ 136544, WeightCap v (10+l*2) (G l))
     (hon : ∀ q ∈ P, ∀ z ∈ u, eval (x z) q = 0)
     (i : σ) (hi : v i ≤ 10) (hv : ∀ y : K, MvPolynomial.X i - C (x y i) ∉ P)
     (hm : ∀ z ∈ u, 0 ≤ μ z) (hn : 0 ≤ b) (ha : Allowance u x v P μ b) :
-    ∑ z ∈ u, μ z ≤ 65675*b := by
+    ∑ z ∈ u, μ z ≤ 65720*b := by
   by_contra! hl
   let M := ∑ z ∈ u, μ z
   have hM : 0 < M := (mul_nonneg (by norm_num) hn).trans_lt hl
   let W : Weights u x v P 262144 := {
-    m := fun z => 262700/M * μ z
+    m := fun z => 262880/M * μ z
     pos := fun z hz => mul_nonneg (by positivity) (hm z hz)
     cut := by
       intro f n hf hc t ht ho
       simp only [mul_assoc,←Finset.mul_sum]
       rw [div_mul_eq_mul_div,div_le_iff₀ hM]
-      have h₀ : 65675*b ≤ M := hl.le
+      have h₀ : 65720*b ≤ M := hl.le
       linarith only [mul_le_mul_of_nonneg_left h₀ (Nat.cast_nonneg (α:=ℚ) n),ha hf hc t ht ho,hM]
     }
   have hl' := hc.screen hg hd hs hb hB hG hon i hi hv W
-  apply (lt_irrefl (262700:ℚ))
+  apply (lt_irrefl (262880:ℚ))
   apply lt_of_eq_of_lt _ hl'
-  change 262700 = ∑ z ∈ u, 262700/M*μ z
+  change 262880 = ∑ z ∈ u, 262880/M*μ z
   rw [← Finset.mul_sum]
   exact (div_mul_cancel₀ _ hM.ne').symm
 abbrev Sensors := Option Slots71
@@ -155,16 +155,16 @@ def inputs (U B : MvPolynomial σ Ω) (G : ℕ → MvPolynomial σ Ω) : Sensors
   | none => U
   | some none => B
   | some (some i) => G i.val
-theorem input_slot {l : ℕ} (hl : l ≤ 136531) :
+theorem input_slot {l : ℕ} (hl : l ≤ 136544) :
     inputs U B G (some (slot71 l)) = G l := by
   simp only [slot71,inputs,min_eq_left hl]
-theorem Reads.recover (hg : Agreement g s t h) (hd : h ≤ 5460) (hs : u ⊆ t)
-    (hc : Reads x g u B G 136531) (hb : ∀ z ∈ u, eval (x z) B ≠ 0)
+theorem Reads.recover (hg : Agreement g s t h) (hd : h ≤ 5473) (hs : u ⊆ t)
+    (hc : Reads x g u B G 136544) (hb : ∀ z ∈ u, eval (x z) B ≠ 0)
     (hon : ∀ z ∈ u, x z ∈ zeroLocus Ω P) (hv : ∀ y : Ω, U - C y ∉ P)
     (hm : ∀ z ∈ u, 0 ≤ μ z) (hn : 0 ≤ b)
     (ha : Allowance u (fun z i => eval (x z) (inputs U B G i)) ticket
       (P.comap (aeval (R:=Ω) (inputs U B G))) μ b) :
-    ∑ z ∈ u, μ z ≤ 65675*b := by
+    ∑ z ∈ u, μ z ≤ 65720*b := by
   refine Reads.tariff (B := MvPolynomial.X (some none)) (G := fun l => MvPolynomial.X (some (slot71 l)))
     hg hd hs ?_ ?_ (WeightCap.var (w := ticket) (some none))
     (fun l _ => (WeightCap.var (w := ticket) _).mono (price_slot71 10 2 l)) ?_
@@ -211,10 +211,10 @@ theorem thick_four {f : A} {y : σ → Ω} (h : f ∈ thick y n) : f^4 ∈ thick
   rw [thick_eq_pow,mul_comm,pow_mul,←thick_eq_pow]
   exact Ideal.pow_mem_pow h _
 theorem Ladder.mass_bound (q : Ladder P D B G)
-    (hg : Agreement g s t h) (hd : h ≤ 5460) (hs : u ⊆ t)
-    (hc : Reads x g u B G 136531) (hb : ∀ z ∈ u, eval (x z) B ≠ 0)
+    (hg : Agreement g s t h) (hd : h ≤ 5473) (hs : u ⊆ t)
+    (hc : Reads x g u B G 136544) (hb : ∀ z ∈ u, eval (x z) B ≠ 0)
     (hi : Set.InjOn x ↑u) (hp : J.IsPrime) (hle : P ≤ J) (hdim : dim J = n) :
-    mass x u n J ≤ 65675^n * mixed J (List.replicate n D) := by
+    mass x u n J ≤ 65720^n * mixed J (List.replicate n D) := by
   induction n generalizing J u with
   | zero =>
     rw [pow_zero,one_mul,List.replicate_zero]
@@ -232,9 +232,9 @@ theorem Ladder.mass_bound (q : Ladder P D B G)
       exact probe_away (fun h => hn (mem_filter.mpr ⟨hz,h⟩))
     have hm : ∀ z ∈ v, 0 ≤ m z := fun _ _ => JetTest.nonneg _ hdim.le
     have hl : ProperList (List.replicate n D) := ProperList.replicate q.good n
-    have hpos : 0 ≤ 65675^n * mixed J (D :: List.replicate n D) :=
+    have hpos : 0 ≤ 65720^n * mixed J (D :: List.replicate n D) :=
       mul_nonneg (by positivity) (mixed_nonneg (hl.cons q.good) (by simp [hdim]))
-    have hc' : Reads x g v B G 136531 := fun z hz => hc z (hu hz)
+    have hc' : Reads x g v B G 136544 := fun z hz => hc z (hu hz)
     rw [he,List.replicate_succ,pow_succ',mul_assoc]
     refine hc'.recover hg hd (hu.trans hs) (fun z hz => hb z (hu hz)) hon hv hm hpos ?_
     intro f k hf hf' τ _ hτ
@@ -251,11 +251,11 @@ theorem Ladder.mass_bound (q : Ladder P D B G)
     rw [Finset.mul_sum]
     exact Finset.sum_congr rfl fun z _ => by dsimp [m];push_cast;ring
 theorem Ladder.total (q : Ladder P D B G)
-    (hg : Agreement g s t h) (hd : h ≤ 5460) (hs : u ⊆ t)
-    (hc : Reads x g u B G 136531) (hb : ∀ z ∈ u, eval (x z) B ≠ 0)
+    (hg : Agreement g s t h) (hd : h ≤ 5473) (hs : u ⊆ t)
+    (hc : Reads x g u B G 136544) (hb : ∀ z ∈ u, eval (x z) B ≠ 0)
     (hi : Set.InjOn x ↑u) (hp : J.IsPrime) (hle : P ≤ J) (hdim : dim J = n)
     (hon : ∀ z ∈ u, x z ∈ zeroLocus Ω J) :
-    (u.card:ℚ) ≤ 65675^n * mixed J (List.replicate n D) := by
+    (u.card:ℚ) ≤ 65720^n * mixed J (List.replicate n D) := by
   refine le_trans ?_ (q.mass_bound hg hd hs hc hb hi hp hle hdim)
   calc
     (u.card:ℚ) = ∑ _z ∈ u, (1:ℚ) := by simp
@@ -289,7 +289,7 @@ theorem ticket_eq (i : Sensors) : ticket i = 2*spanCost i := by
   · simp only [ticket,Koala73.Slices.Orbit.QuoinScreen72.width71,spanCost];omega
 variable [Fintype σ]
 theorem fits_box (hw : w ≤ d) (hU : U ∈ tile E d w a 2)
-    (hB : B ∈ tile E d w a 1) (hG : ∀ l ≤ 136531, G l ∈ tile E d w a (5+l)) :
+    (hB : B ∈ tile E d w a 1) (hG : ∀ l ≤ 136544, G l ∈ tile E d w a (5+l)) :
     Fits (tile E d w a 2) U B G := by
   have hh : ∀ i, inputs U B G i ∈ tile E d w a (spanCost i) := by
     rintro (_|(_|i))
