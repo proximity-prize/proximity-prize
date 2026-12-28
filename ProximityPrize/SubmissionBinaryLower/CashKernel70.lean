@@ -21,7 +21,7 @@ open ucb ucZ ucK ubw
 open ucD
 open ProximityPrize.SubmissionBinaryLower.ucH
 open FifthJet uco Twin.Cool.Link.Root
-noncomputable def uc2 (e:ℕ):ℝ:=if e=13 then 18 else 80/3
+noncomputable def uc2 (e:ℕ):ℝ:=if e=13 then 104/5 else 32
 theorem uAp2 (e:ℕ):0<uc2 e:=by unfold uc2;split<;>norm_num
 namespace ubr
 noncomputable section
@@ -69,14 +69,14 @@ private theorem earn70 {ι₀:Type} [Fintype ι₀] {P Q:ι₀→ L[X]} {w:ℕ} 
  have p:= (rootMultiplicity_pos c).mpr (show (R i*S j-S i*R j).IsRoot 0 from eq)
  simp[mi,mj,min_eq_left (show 1≤(R i*S j-S i*R j).rootMultiplicity 0 from p)]
 
-private theorem uCBR (N M src dst g z u:ℝ) (hz:(z=7 ∧ u=18) ∨ (z=89/10 ∧ u=80/3)) (pos:0<N) (le:M≤N) (gn:0≤g)
+private theorem uCBR (N M src dst g z u:ℝ) (hz:(z=7 ∧ u=104/5) ∨ (z=89/10 ∧ u=32)) (pos:0<N) (le:M≤N) (gn:0≤g)
  (paid:src+M^2≤dst ∨ src≤dst ∧ u/N*M≤g):
- 3*(z/N)^2*src+u/N*M≤3*(z/N)^2*dst+u*1/32+g:=by
+ 3*(z/N)^2*src+u/N*M≤3*(z/N)^2*dst+u*3/80+g:=by
  have up:0<u:=by rcases hz with ⟨_,rfl⟩|⟨_,rfl⟩<;>norm_num
  rcases paid with k|⟨k,b⟩
  ·have v:=mul_le_mul_of_nonneg_left k (by positivity:0≤3*(z/N)^2)
-  have w:u/N*M≤3*(z/N)^2*M^2+u*1/32:=by
-   rcases hz with ⟨rfl,rfl⟩|⟨rfl,rfl⟩<;>field_simp<;>nlinarith only [sq_nonneg (N-16*M),sq_nonneg M]
+  have w:u/N*M≤3*(z/N)^2*M^2+u*3/80:=by
+   rcases hz with ⟨rfl,rfl⟩|⟨rfl,rfl⟩<;>field_simp<;>nlinarith only [sq_nonneg (3*N-40*M),sq_nonneg M]
   linarith only[v,w,gn]
  have h:=mul_le_mul_of_nonneg_left k (by positivity:0≤3*(z/N)^2)
  have d:u/N*M≤u:=by field_simp;exact le
@@ -97,7 +97,7 @@ theorem uD0F (x:Option L) (hx:¬token D x=1)
   (ee:t.tier.e=13∨t.tier.e=14) (tt:tord (μ T) x=0) (pv:0<varG W₀ t.tier.G a x)
   (u:L) (eq:x=some u) (one:idle70 D u=1):
   ∃c:ℕ,(C (X^c):BiPoly L)∣chart W₀ H₀ h₀ x∧t.net68 x+
-   (if t.tier.e=13 then 18 else (80:ℝ)/3)/(Fintype.card (↥t.labels):ℝ)*(∑i,(wage t.P t.Q (target D) (idle70 D) x i:ℝ))≤(if t.tier.e=13 then 18 else if t.tier.e=14 then 102/5 else 27)*(c:ℝ)+19*tord (μ T) x:=by
+   (if t.tier.e=13 then 104/5 else (32:ℝ))/(Fintype.card (↥t.labels):ℝ)*(∑i,(wage t.P t.Q (target D) (idle70 D) x i:ℝ))≤(if t.tier.e=13 then 18 else if t.tier.e=14 then 387/20 else 27)*(c:ℝ)+19*tord (μ T) x:=by
   have tx:token D x=0:=by have:=token_le D x;omega
   let p:=wage t.P t.Q (target D) (marksLow D T)
   have px:p x=fun _=>0:=by
@@ -129,18 +129,18 @@ theorem uAzz (x:Option L):0≤t.home70 x:=by
 def Safe70:Prop:=T=1∧∀j:I,D.k j=0→∀i:↥t.labels,
  pZ (some (point j)) i=1→valueG W₀ H₀ 4 h₀ t.P t.Q (some (point j)) i=0
 def Gift70 (ℓ:ℕ) (gift:ℝ):Prop:=gift=0 ∨
- t.Safe70 ∧ ∃q:ℕ,gift≤8*((ℓ:ℝ)-q)-(D.n0:ℝ)/4 ∧
-  ∀i:↥t.labels,(1476980:ℝ)-q≤∑j:I,((p₀ (some (point j)) i:ℝ)+(pZ (some (point j)) i:ℝ))
+ t.Safe70 ∧ ∃q:ℕ,gift≤8*((ℓ:ℝ)-q)-(D.n0:ℝ)*3/10 ∧
+  ∀i:↥t.labels,(1476900:ℝ)-q≤∑j:I,((p₀ (some (point j)) i:ℝ)+(pZ (some (point j)) i:ℝ))
 theorem uDhp (he:t.tier.e=13∨t.tier.e=14) (safe:t.Safe70) (x:Option L):
  3*(ueJ t.tier.e/n₀)^2*(∑i,∑j,kt (token D) x i j)+uc2 t.tier.e/n₀*(∑i,(pZ x i:ℝ))≤
- 3*(ueJ t.tier.e/n₀)^2*(∑i,∑j,kt (fun u=>token D u+zero70 D u) x i j)+uc2 t.tier.e*(zero70 D x:ℝ)/32+t.home70 x:=by
+ 3*(ueJ t.tier.e/n₀)^2*(∑i,∑j,kt (fun u=>token D u+zero70 D u) x i j)+uc2 t.tier.e*(zero70 D x:ℝ)*3/80+t.home70 x:=by
  by_cases z:zero70 D x=0
  ·have p (i:↥t.labels):pZ x i=0:=by
    cases x
    ·rfl
    simp only [zero70] at z
    simp[wage,z]
-  simp only[metricW,p,Nat.cast_zero,Finset.sum_const_zero,mul_zero,zero_div,add_zero,z,home70,
+  simp only[metricW,p,Nat.cast_zero,Finset.sum_const_zero,mul_zero,zero_mul,zero_div,add_zero,z,home70,
    Nat.zero_ne_one,and_false,if_false,le_refl]
  have own:∃j:I,x=some (point j)∧D.k j=0:=by
   cases x
@@ -161,7 +161,7 @@ theorem uDhp (he:t.tier.e=13∨t.tier.e=14) (safe:t.Safe70) (x:Option L):
  have ub:(∑i,(pZ x i:ℝ))≤n₀:=by
   have c(i:↥t.labels):(pZ x i:ℝ)≤1:=by exact_mod_cast (by have:=pair i;omega:pZ x i≤1)
   simpa using Finset.sum_le_sum (s:=Finset.univ) (fun i _=>c i)
- rw [one,Nat.cast_one]
+ rw [one,Nat.cast_one,mul_one]
  refine uCBR _ _ _ _ _ _ _ (by rcases he with h|h <;>norm_num[ueJ,uc2,h]) n ub (t.uAzz x) ?_
  have m:(fun i=>M i+1)=capW (valueG W₀ H₀ 4 h₀ t.P t.Q x) (p₀ x) g (token D x+zero70 D x):=by
   funext i;unfold M capW;rw[one,add_assoc]

@@ -636,5 +636,807 @@ theorem uBCA [PerfectRing F 2] {R : Finset F} (f : Frame S 256 8192 h l p)
  have bound : Cut S ((24576+1*S.U.natDegree+1155)/7) := ⟨7,by decide,Q,qn,by omega,cut⟩
  have cc := cut_card bound rt
  omega
+
+theorem uBCD75 [PerfectRing F 2] {R : Finset F} (f : Frame S 256 8192 h l p)
+ (rt : Joint S R) (dh : h.natDegree = 8192) (lo : 8192 ≤ S.U.natDegree) (hi : S.U.natDegree ≤ 14976)
+ (ind : Independent S.e (S.e*h+p) l) :
+ 8 * R.card ≤ 17312 + 2 * S.U.natDegree := by
+ by_cases small : R.card ≤ 1044
+ · omega
+ have top := f.top
+ have de : S.e.natDegree ≤ 58 := by omega
+ have dp : p.natDegree ≤ 58 := by omega
+ have ax := f.u4e dh (by decide) 58 (by omega)
+ obtain ⟨_,_,pu,pv⟩ := f.pack le_rfl
+ let B (z : Fin 3 × Fin 3 × Fin 929) : F[X] :=
+   h ^ z.1.val * S.U ^ z.2.1.val * (S.e^256)^(2-z.2.1.val) * X^z.2.2.val
+ have pk (z) : Packed S 2 (2*S.ℓ) (2*58+928) (B z) := by
+  have p1 : Packed S 2 0 (2*58) (h^z.1.val) := by
+   have q := (ax.1.pow (2-z.1.val)).mul (ax.2.pow z.1.val)
+   have hz : z.1.val ≤ 2 := by omega
+   rw [one_pow,one_mul,mul_one,mul_one,mul_zero,mul_zero,zero_add,
+    ← add_mul,Nat.sub_add_cancel hz] at q
+   exact q
+  have p2 : Packed S 0 (2*S.ℓ) 0 (S.U ^ z.2.1.val * (S.e^256)^(2-z.2.1.val)) := by
+   have q := (pu.pow z.2.1.val).mul (pv.pow (2-z.2.1.val))
+   rw [mul_zero,mul_zero,zero_add,←add_mul,show z.2.1.val+(2-z.2.1.val)=2 by omega,
+     f.len] at q
+   rw [f.len]
+   exact q
+  simpa only [B,add_zero,zero_add,←mul_assoc] using ((p1.mul p2).shift z.2.2.val).raise
+    (c' := 2*58+928) (by omega)
+ have deg (z) : (B z).natDegree ≤ 16384+2*S.U.natDegree+928 := by
+  have d1 : (h^z.1.val).natDegree ≤ 16384 := by rw [natDegree_pow,dh]; omega
+  have d2 : (S.U^z.2.1.val * (S.e^256)^(2-z.2.1.val)).natDegree ≤ 2*S.U.natDegree := by
+   apply natDegree_mul_le.trans
+   rw [natDegree_pow,natDegree_pow,natDegree_pow]
+   apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ (show 256*S.e.natDegree ≤ S.U.natDegree by omega)) _).trans
+   rw [←add_mul,show z.2.1.val+(2-z.2.1.val)=2 by omega]
+  unfold B
+  rw [mul_assoc (h^z.1.val) (S.U^z.2.1.val)]
+  exact natDegree_mul_le.trans (Nat.add_le_add (natDegree_mul_le.trans
+   (Nat.add_le_add d1 d2)) (by rw [natDegree_X_pow];omega))
+ have good (w : Fin 3 × Fin 3 × Fin 929 → F) (nz : w≠0) :
+  (∑ z,C (w z)*B z)≠0 := by
+  intro hz
+  let r (i j : Fin 3) : F[X] := row (fun t : Fin 929 => w (i,j,t))
+  have van : (∑ i,∑ j,r i j * h^i.val * S.U^j.val * (S.e^256)^(2-j.val)) = 0 := by
+   rw [←hz, Fintype.sum_prod_type]
+   apply Finset.sum_congr rfl
+   intro i _
+   rw [Fintype.sum_prod_type]
+   apply Finset.sum_congr rfl
+   intro j _
+   unfold r row
+   rw [Finset.sum_mul,Finset.sum_mul,Finset.sum_mul]
+   apply Finset.sum_congr rfl
+   intro t _
+   unfold B
+   ring
+  have zr := clearGrid f rt (by omega) de dp ind r (fun _ _ => row_deg _) van
+  apply nz
+  funext ⟨i,j,t⟩
+  exact row_zero (fun t : Fin 929 => w (i,j,t)) (zr i j) t
+ have cnt : (2*58+928+1)*8 < Fintype.card (Fin 3 × Fin 3 × Fin 929) := by
+   simp only [Fintype.card_prod,Fintype.card_fin]
+   decide
+ obtain ⟨Q,qn,qd,cut⟩ := interpolateWith S B 2 (2*S.ℓ) (2*58+928) 8 _ pk deg good
+    (by rw [f.len]; decide) cnt
+ have bound : Cut S ((16384+2*S.U.natDegree+928)/8) := ⟨8,by decide,Q,qn,by omega,cut⟩
+ have cc := cut_card bound rt
+ omega
+
+
+
+theorem uBCD75_lo [PerfectRing F 2] {R : Finset F} (f : Frame S 256 8192 h l p)
+ (rt : Joint S R) (dh : h.natDegree = 8192) (lo : 8192 ≤ S.U.natDegree) (hi : S.U.natDegree ≤ 9856)
+ (ind : Independent S.e (S.e*h+p) l) :
+ 4 * R.card ≤ 8496 + S.U.natDegree := by
+ by_cases small : R.card ≤ 1044
+ · omega
+ have top := f.top
+ have de : S.e.natDegree ≤ 38 := by omega
+ have dp : p.natDegree ≤ 38 := by omega
+ have ax := f.u4e dh (by decide) 38 (by omega)
+ obtain ⟨_,_,pu,pv⟩ := f.pack le_rfl
+ let B (z : Fin 3 × Fin 3 × Fin 609) : F[X] :=
+   h ^ z.1.val * S.U ^ z.2.1.val * (S.e^256)^(2-z.2.1.val) * X^z.2.2.val
+ have pk (z) : Packed S 2 (2*S.ℓ) (2*38+608) (B z) := by
+  have p1 : Packed S 2 0 (2*38) (h^z.1.val) := by
+   have q := (ax.1.pow (2-z.1.val)).mul (ax.2.pow z.1.val)
+   have hz : z.1.val ≤ 2 := by omega
+   rw [one_pow,one_mul,mul_one,mul_one,mul_zero,mul_zero,zero_add,
+    ← add_mul,Nat.sub_add_cancel hz] at q
+   exact q
+  have p2 : Packed S 0 (2*S.ℓ) 0 (S.U ^ z.2.1.val * (S.e^256)^(2-z.2.1.val)) := by
+   have q := (pu.pow z.2.1.val).mul (pv.pow (2-z.2.1.val))
+   rw [mul_zero,mul_zero,zero_add,←add_mul,show z.2.1.val+(2-z.2.1.val)=2 by omega,
+     f.len] at q
+   rw [f.len]
+   exact q
+  simpa only [B,add_zero,zero_add,←mul_assoc] using ((p1.mul p2).shift z.2.2.val).raise
+    (c' := 2*38+608) (by omega)
+ have deg (z) : (B z).natDegree ≤ 16384+2*S.U.natDegree+608 := by
+  have d1 : (h^z.1.val).natDegree ≤ 16384 := by rw [natDegree_pow,dh]; omega
+  have d2 : (S.U^z.2.1.val * (S.e^256)^(2-z.2.1.val)).natDegree ≤ 2*S.U.natDegree := by
+   apply natDegree_mul_le.trans
+   rw [natDegree_pow,natDegree_pow,natDegree_pow]
+   apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ (show 256*S.e.natDegree ≤ S.U.natDegree by omega)) _).trans
+   rw [←add_mul,show z.2.1.val+(2-z.2.1.val)=2 by omega]
+  unfold B
+  rw [mul_assoc (h^z.1.val) (S.U^z.2.1.val)]
+  exact natDegree_mul_le.trans (Nat.add_le_add (natDegree_mul_le.trans
+   (Nat.add_le_add d1 d2)) (by rw [natDegree_X_pow];omega))
+ have good (w : Fin 3 × Fin 3 × Fin 609 → F) (nz : w≠0) :
+  (∑ z,C (w z)*B z)≠0 := by
+  intro hz
+  let r (i j : Fin 3) : F[X] := row (fun t : Fin 609 => w (i,j,t))
+  have van : (∑ i,∑ j,r i j * h^i.val * S.U^j.val * (S.e^256)^(2-j.val)) = 0 := by
+   rw [←hz, Fintype.sum_prod_type]
+   apply Finset.sum_congr rfl
+   intro i _
+   rw [Fintype.sum_prod_type]
+   apply Finset.sum_congr rfl
+   intro j _
+   unfold r row
+   rw [Finset.sum_mul,Finset.sum_mul,Finset.sum_mul]
+   apply Finset.sum_congr rfl
+   intro t _
+   unfold B
+   ring
+  have zr := clearGrid f rt (by omega) (by omega) (by omega) ind r (fun _ _ => (row_deg _).trans (by decide)) van
+  apply nz
+  funext ⟨i,j,t⟩
+  exact row_zero (fun t : Fin 609 => w (i,j,t)) (zr i j) t
+ have cnt : (2*38+608+1)*8 < Fintype.card (Fin 3 × Fin 3 × Fin 609) := by
+   simp only [Fintype.card_prod,Fintype.card_fin]
+   decide
+ obtain ⟨Q,qn,qd,cut⟩ := interpolateWith S B 2 (2*S.ℓ) (2*38+608) 8 _ pk deg good
+    (by rw [f.len]; decide) cnt
+ have bound : Cut S ((16384+2*S.U.natDegree+608)/8) := ⟨8,by decide,Q,qn,by omega,cut⟩
+ have cc := cut_card bound rt
+ omega
+
+
+
+theorem uBCA75 [PerfectRing F 2] {R : Finset F} (f : Frame S 256 8192 h l p)
+ (rt : Joint S R) (dh : h.natDegree = 8192) (lo : 12288 ≤ S.U.natDegree) (hi : S.U.natDegree ≤ 14080)
+ (ind : u56 S.e (S.e*h+p) l) :
+ 7 * R.card ≤ 25731 + S.U.natDegree := by
+ by_cases small : R.card ≤ 1320
+ · omega
+ have top := f.top
+ have de : S.e.natDegree ≤ 55 := by omega
+ have dp : p.natDegree ≤ 55 := by omega
+ have ax := f.u4e dh (by decide) 55 (by omega)
+ obtain ⟨_,_,pu,pv⟩ := f.pack le_rfl
+ let B (z : Fin 4 × Fin 2 × Fin 1156) : F[X] :=
+   h ^ z.1.val * S.U ^ z.2.1.val * (S.e^256)^(1-z.2.1.val) * X^z.2.2.val
+ have pk (z) : Packed S 3 (1*S.ℓ) (3*55+1155) (B z) := by
+  have p1 : Packed S 3 0 (3*55) (h^z.1.val) := by
+   have q := (ax.1.pow (3-z.1.val)).mul (ax.2.pow z.1.val)
+   have hz : z.1.val ≤ 3 := by omega
+   rw [one_pow,one_mul,mul_one,mul_one,mul_zero,mul_zero,zero_add,
+    ← add_mul,Nat.sub_add_cancel hz] at q
+   exact q
+  have p2 : Packed S 0 (1*S.ℓ) 0 (S.U ^ z.2.1.val * (S.e^256)^(1-z.2.1.val)) := by
+   have q := (pu.pow z.2.1.val).mul (pv.pow (1-z.2.1.val))
+   rw [mul_zero,mul_zero,zero_add,←add_mul,show z.2.1.val+(1-z.2.1.val)=1 by omega,
+     f.len] at q
+   rw [f.len]
+   exact q
+  simpa only [B,add_zero,zero_add,←mul_assoc] using ((p1.mul p2).shift z.2.2.val).raise
+    (c' := 3*55+1155) (by omega)
+ have deg (z) : (B z).natDegree ≤ 24576+1*S.U.natDegree+1155 := by
+  have d1 : (h^z.1.val).natDegree ≤ 24576 := by rw [natDegree_pow,dh]; omega
+  have d2 : (S.U^z.2.1.val * (S.e^256)^(1-z.2.1.val)).natDegree ≤ 1*S.U.natDegree := by
+   apply natDegree_mul_le.trans
+   rw [natDegree_pow,natDegree_pow,natDegree_pow]
+   apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ (show 256*S.e.natDegree ≤ S.U.natDegree by omega)) _).trans
+   rw [←add_mul,show z.2.1.val+(1-z.2.1.val)=1 by omega]
+  unfold B
+  rw [mul_assoc (h^z.1.val) (S.U^z.2.1.val)]
+  exact natDegree_mul_le.trans (Nat.add_le_add (natDegree_mul_le.trans
+   (Nat.add_le_add d1 d2)) (by rw [natDegree_X_pow];omega))
+ have good (w : Fin 4 × Fin 2 × Fin 1156 → F) (nz : w≠0) :
+  (∑ z,C (w z)*B z)≠0 := by
+  intro hz
+  let r (i : Fin 4) (j : Fin 2) : F[X] := row (fun t : Fin 1156 => w (i,j,t))
+  have van : (∑ i,∑ j,r i j * h^i.val * S.U^j.val * (S.e^256)^(1-j.val)) = 0 := by
+   rw [←hz, Fintype.sum_prod_type]
+   apply Finset.sum_congr rfl
+   intro i _
+   rw [Fintype.sum_prod_type]
+   apply Finset.sum_congr rfl
+   intro j _
+   unfold r row
+   rw [Finset.sum_mul,Finset.sum_mul,Finset.sum_mul]
+   apply Finset.sum_congr rfl
+   intro t _
+   unfold B
+   ring
+  have zr := uBdg f rt (by omega) de dp ind r (fun _ _ => row_deg _) van
+  apply nz
+  funext ⟨i,j,t⟩
+  exact row_zero (fun t : Fin 1156 => w (i,j,t)) (zr i j) t
+ have cnt : (3*55+1155+1)*7 < Fintype.card (Fin 4 × Fin 2 × Fin 1156) := by
+   simp only [Fintype.card_prod,Fintype.card_fin]
+   decide
+ obtain ⟨Q,qn,qd,cut⟩ := interpolateWith S B 3 (1*S.ℓ) (3*55+1155) 7 _ pk deg good
+    (by rw [f.len]; decide) cnt
+ have bound : Cut S ((24576+1*S.U.natDegree+1155)/7) := ⟨7,by decide,Q,qn,by omega,cut⟩
+ have cc := cut_card bound rt
+ omega
+
+private theorem clearGrid_dyn [PerfectRing F 2] {R : Finset F} (f : Frame S 256 8192 h l p)
+ (rt : Joint S R) (c : ℕ) (big : 18*c < R.card) (de : S.e.natDegree ≤ c) (dp : p.natDegree ≤ c)
+ (ind : Independent S.e (S.e*h+p) l)
+ (w : Fin 3 → Fin 3 → F[X]) (dw : ∀ i j,(w i j).natDegree ≤ 16*c)
+ (van : (∑ i,∑ j,w i j * h^i.val * S.U^j.val * (S.e^256)^(2-j.val)) = 0) :
+ ∀ i j,w i j = 0 := by
+ have dv := allShift (loc w S.e p h l) ((loc_deg dw de dp).trans_lt (by omega))
+  (fun x hx => loc_zero f van x (rt _ hx))
+ rw [ident w f.high f.low] at dv
+ obtain ⟨a,b,c0,d,u,v,g,i,j⟩ := kill ind _ _ _ _ _ _ _ _ _ dv
+ simp only [u,v,i,j,zero_mul,add_zero] at b c0 d g
+ simp only [u,v,i,j,b,c0,d,g,zero_mul,add_zero] at a
+ intro s t
+ fin_cases s <;> fin_cases t <;> first | exact a | exact b | exact c0 | exact d | exact u | exact v | exact g | exact i | exact j
+
+theorem uBCD75_dyn [PerfectRing F 2] {R : Finset F} (f : Frame S 256 8192 h l p)
+ (rt : Joint S R) (dh : h.natDegree = 8192)
+ (ind : Independent S.e (S.e*h+p) l) :
+ 128 * R.card ≤ 262144 + 33 * S.U.natDegree := by
+ let c := S.U.natDegree / 256
+ by_cases small : R.card ≤ 18*c
+ · unfold c at small; omega
+ have top := f.top
+ have de : S.e.natDegree ≤ c := by unfold c; omega
+ have dp : p.natDegree ≤ c := by unfold c; omega
+ have ax := f.u4e dh (by decide) c (by omega)
+ obtain ⟨_,_,pu,pv⟩ := f.pack le_rfl
+ let B (z : Fin 3 × Fin 3 × Fin (16*c+1)) : F[X] :=
+   h ^ z.1.val * S.U ^ z.2.1.val * (S.e^256)^(2-z.2.1.val) * X^z.2.2.val
+ have pk (z) : Packed S 2 (2*S.ℓ) (2*c+16*c) (B z) := by
+  have p1 : Packed S 2 0 (2*c) (h^z.1.val) := by
+   have q := (ax.1.pow (2-z.1.val)).mul (ax.2.pow z.1.val)
+   have hz : z.1.val ≤ 2 := by omega
+   rw [one_pow,one_mul,mul_one,mul_one,mul_zero,mul_zero,zero_add,
+    ← add_mul,Nat.sub_add_cancel hz] at q
+   exact q
+  have p2 : Packed S 0 (2*S.ℓ) 0 (S.U ^ z.2.1.val * (S.e^256)^(2-z.2.1.val)) := by
+   have q := (pu.pow z.2.1.val).mul (pv.pow (2-z.2.1.val))
+   rw [mul_zero,mul_zero,zero_add,←add_mul,show z.2.1.val+(2-z.2.1.val)=2 by omega,
+     f.len] at q
+   rw [f.len]
+   exact q
+  simpa only [B,add_zero,zero_add,←mul_assoc] using ((p1.mul p2).shift z.2.2.val).raise
+    (c' := 2*c+16*c) (by omega)
+ have deg (z) : (B z).natDegree ≤ 16384+2*S.U.natDegree+16*c := by
+  have d1 : (h^z.1.val).natDegree ≤ 16384 := by rw [natDegree_pow,dh]; omega
+  have d2 : (S.U^z.2.1.val * (S.e^256)^(2-z.2.1.val)).natDegree ≤ 2*S.U.natDegree := by
+   apply natDegree_mul_le.trans
+   rw [natDegree_pow,natDegree_pow,natDegree_pow]
+   apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ (show 256*S.e.natDegree ≤ S.U.natDegree by omega)) _).trans
+   rw [←add_mul,show z.2.1.val+(2-z.2.1.val)=2 by omega]
+  unfold B
+  rw [mul_assoc (h^z.1.val) (S.U^z.2.1.val)]
+  exact natDegree_mul_le.trans (Nat.add_le_add (natDegree_mul_le.trans
+   (Nat.add_le_add d1 d2)) (by rw [natDegree_X_pow];omega))
+ have good (w : Fin 3 × Fin 3 × Fin (16*c+1) → F) (nz : w≠0) :
+  (∑ z,C (w z)*B z)≠0 := by
+  intro hz
+  let r (i j : Fin 3) : F[X] := row (fun t : Fin (16*c+1) => w (i,j,t))
+  have van : (∑ i,∑ j,r i j * h^i.val * S.U^j.val * (S.e^256)^(2-j.val)) = 0 := by
+   rw [←hz, Fintype.sum_prod_type]
+   apply Finset.sum_congr rfl
+   intro i _
+   rw [Fintype.sum_prod_type]
+   apply Finset.sum_congr rfl
+   intro j _
+   unfold r row
+   rw [Finset.sum_mul,Finset.sum_mul,Finset.sum_mul]
+   apply Finset.sum_congr rfl
+   intro t _
+   unfold B
+   ring
+  have zr := clearGrid_dyn f rt c (by omega) de dp ind r (fun _ _ => row_deg _) van
+  apply nz
+  funext ⟨i,j,t⟩
+  exact row_zero (fun t : Fin (16*c+1) => w (i,j,t)) (zr i j) t
+ have cnt : (2*c+16*c+1)*8 < Fintype.card (Fin 3 × Fin 3 × Fin (16*c+1)) := by
+   simp only [Fintype.card_prod,Fintype.card_fin]
+   omega
+ obtain ⟨Q,qn,qd,cut⟩ := interpolateWith S B 2 (2*S.ℓ) (2*c+16*c) 8 _ pk deg good
+    (by rw [f.len]; decide) cnt
+ have bound : Cut S ((16384+2*S.U.natDegree+16*c)/8) := ⟨8,by decide,Q,qn,by omega,cut⟩
+ have cc := cut_card bound rt
+ unfold c at cc; omega
+
+
+private theorem uBdg_dyn [PerfectRing F 2] {R : Finset F} (f : Frame S 256 8192 h l p)
+ (rt : Joint S R) (c : ℕ) (big : 24*c < R.card) (de : S.e.natDegree ≤ c) (dp : p.natDegree ≤ c)
+ (ind : u56 S.e (S.e*h+p) l)
+ (w : Fin 4 → Fin 2 → F[X]) (dw : ∀ i j,(w i j).natDegree ≤ 21*c)
+ (van : (∑ i,∑ j,w i j * h^i.val * S.U^j.val * (S.e^256)^(1-j.val)) = 0) :
+ ∀ i j,w i j = 0 := by
+ have dv := allShift (loc31 w S.e p h l) ((uCTQ dw de dp).trans_lt (by omega))
+  (fun x hx => uCTR f van x (rt _ hx))
+ rw [uCN6 w f.high f.low] at dv
+ obtain ⟨a,b,c0,d,u,v,g,i⟩ := kill31 ind _ _ _ _ _ _ _ _ dv
+ simp only [i,zero_mul,add_zero] at d v g
+ simp only [i,d,v,g,zero_mul,add_zero] at b c0 u
+ simp only [i,d,v,g,b,c0,u,zero_mul,add_zero] at a
+ intro s t
+ fin_cases s <;> fin_cases t <;> first | exact a | exact b | exact c0 | exact d | exact u | exact v | exact g | exact i
+
+theorem uBCA75_dyn [PerfectRing F 2] {R : Finset F} (f : Frame S 256 8192 h l p)
+ (rt : Joint S R) (dh : h.natDegree = 8192)
+ (ind : u56 S.e (S.e*h+p) l) :
+ 1792 * R.card ≤ 6291456 + 277 * S.U.natDegree := by
+ let c := S.U.natDegree / 256
+ by_cases small : R.card ≤ 24*c
+ · unfold c at small; omega
+ have top := f.top
+ have de : S.e.natDegree ≤ c := by unfold c; omega
+ have dp : p.natDegree ≤ c := by unfold c; omega
+ have ax := f.u4e dh (by decide) c (by omega)
+ obtain ⟨_,_,pu,pv⟩ := f.pack le_rfl
+ let B (z : Fin 4 × Fin 2 × Fin (21*c+1)) : F[X] :=
+   h ^ z.1.val * S.U ^ z.2.1.val * (S.e^256)^(1-z.2.1.val) * X^z.2.2.val
+ have pk (z) : Packed S 3 (1*S.ℓ) (3*c+21*c) (B z) := by
+  have p1 : Packed S 3 0 (3*c) (h^z.1.val) := by
+   have q := (ax.1.pow (3-z.1.val)).mul (ax.2.pow z.1.val)
+   have hz : z.1.val ≤ 3 := by omega
+   rw [one_pow,one_mul,mul_one,mul_one,mul_zero,mul_zero,zero_add,
+    ← add_mul,Nat.sub_add_cancel hz] at q
+   exact q
+  have p2 : Packed S 0 (1*S.ℓ) 0 (S.U ^ z.2.1.val * (S.e^256)^(1-z.2.1.val)) := by
+   have q := (pu.pow z.2.1.val).mul (pv.pow (1-z.2.1.val))
+   rw [mul_zero,mul_zero,zero_add,←add_mul,show z.2.1.val+(1-z.2.1.val)=1 by omega,
+     f.len] at q
+   rw [f.len]
+   exact q
+  simpa only [B,add_zero,zero_add,←mul_assoc] using ((p1.mul p2).shift z.2.2.val).raise
+    (c' := 3*c+21*c) (by omega)
+ have deg (z) : (B z).natDegree ≤ 24576+1*S.U.natDegree+21*c := by
+  have d1 : (h^z.1.val).natDegree ≤ 24576 := by rw [natDegree_pow,dh]; omega
+  have d2 : (S.U^z.2.1.val * (S.e^256)^(1-z.2.1.val)).natDegree ≤ 1*S.U.natDegree := by
+   apply natDegree_mul_le.trans
+   rw [natDegree_pow,natDegree_pow,natDegree_pow]
+   apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ (show 256*S.e.natDegree ≤ S.U.natDegree by omega)) _).trans
+   rw [←add_mul,show z.2.1.val+(1-z.2.1.val)=1 by omega]
+  unfold B
+  rw [mul_assoc (h^z.1.val) (S.U^z.2.1.val)]
+  exact natDegree_mul_le.trans (Nat.add_le_add (natDegree_mul_le.trans
+   (Nat.add_le_add d1 d2)) (by rw [natDegree_X_pow];omega))
+ have good (w : Fin 4 × Fin 2 × Fin (21*c+1) → F) (nz : w≠0) :
+  (∑ z,C (w z)*B z)≠0 := by
+  intro hz
+  let r (i : Fin 4) (j : Fin 2) : F[X] := row (fun t : Fin (21*c+1) => w (i,j,t))
+  have van : (∑ i,∑ j,r i j * h^i.val * S.U^j.val * (S.e^256)^(1-j.val)) = 0 := by
+   rw [←hz, Fintype.sum_prod_type]
+   apply Finset.sum_congr rfl
+   intro i _
+   rw [Fintype.sum_prod_type]
+   apply Finset.sum_congr rfl
+   intro j _
+   unfold r row
+   rw [Finset.sum_mul,Finset.sum_mul,Finset.sum_mul]
+   apply Finset.sum_congr rfl
+   intro t _
+   unfold B
+   ring
+  have zr := uBdg_dyn f rt c (by omega) de dp ind r (fun _ _ => row_deg _) van
+  apply nz
+  funext ⟨i,j,t⟩
+  exact row_zero (fun t : Fin (21*c+1) => w (i,j,t)) (zr i j) t
+ have cnt : (3*c+21*c+1)*7 < Fintype.card (Fin 4 × Fin 2 × Fin (21*c+1)) := by
+   simp only [Fintype.card_prod,Fintype.card_fin]
+   omega
+ obtain ⟨Q,qn,qd,cut⟩ := interpolateWith S B 3 (1*S.ℓ) (3*c+21*c) 7 _ pk deg good
+    (by rw [f.len]; decide) cnt
+ have bound : Cut S ((24576+1*S.U.natDegree+21*c)/7) := ⟨7,by decide,Q,qn,by omega,cut⟩
+ have cc := cut_card bound rt
+ unfold c at cc; omega
+
+
+private theorem uq5_128 [PerfectRing F 2] (i : ℕ) (p : F[X]) :
+    ∃ q : F[X], residue 128 i p = Polynomial.X ^ i * q ^ 128 := by
+  induction p using Polynomial.induction_on' with
+  | add p q hp hq =>
+    obtain ⟨a, ea⟩ := hp
+    obtain ⟨b, eb⟩ := hq
+    exact ⟨a + b, by rw [residue_add, ea, eb, show (128 : ℕ) = 2 ^ 7 by decide, add_pow_char_pow _ _ 2, mul_add]⟩
+  | monomial n c =>
+    by_cases eq : n % 128 = i
+    · have h : residue 128 i (monomial n c) = monomial n c := by
+        ext j
+        by_cases k : n = j
+        · subst j; simp [coeff_residue, eq]
+        · simp [coeff_residue, coeff_monomial, k]
+      let z := ((frobeniusEquiv F 2).symm^[7]) c
+      have d : z ^ 128 = c := iterate_frobeniusEquiv_symm_pow_p_pow F 2 c 7
+      refine ⟨C z * Polynomial.X ^ (n / 128), ?_⟩
+      rw [h, ← C_mul_X_pow_eq_monomial, mul_pow, ← map_pow, d, ← pow_mul, mul_left_comm, ← pow_add,
+        show i + n / 128 * 128 = n by omega]
+    · refine ⟨0, ?_⟩
+      rw [zero_pow (by decide : (128 : ℕ) ≠ 0), mul_zero]
+      ext j
+      by_cases k : n = j
+      · subst j; simp [coeff_residue, eq]
+      · simp [coeff_residue, coeff_monomial, k]
+
+private def project128 (i : ℕ) (p : F[X][X]) : F[X][X] :=
+  AddMonoidAlgebra.ofCoeff (p.coeff.filter (fun n => n % 128 = i))
+
+private theorem uAWW_128 (i : ℕ) (p : F[X][X]) (n : ℕ) :
+    (project128 i p).coeff n = if n % 128 = i then p.coeff n else 0 := by
+  rw [project128, AddMonoidAlgebra.coeff_ofCoeff, Finsupp.filter_apply]
+
+private theorem uAkl_128 (i : ℕ) (p q : F[X][X]) :
+    project128 i (p + q) = project128 i p + project128 i q := by
+  ext n; simp only [uAWW_128, coeff_add]; split_ifs <;> simp
+
+private theorem uBCQ_128 (i : ℕ) (a : F[X]) (p : F[X][X]) :
+    project128 i (C a * p) = C a * project128 i p := by
+  ext n; simp only [uAWW_128, coeff_C_mul]; split_ifs <;> simp
+
+private theorem uDAP_128 (i : ℕ) (p : F[X][X]) :
+    project128 i (X ^ 128 * p) = X ^ 128 * project128 i p := by
+  ext n; simp only [uAWW_128, coeff_X_pow_mul']; split_ifs <;> simp <;> omega
+
+private theorem uBCS_128 (i : ℕ) {p : F[X][X]} (dv : (X + C X) ^ 128 ∣ p) :
+    (project128 i p).eval X = 0 := by
+  obtain ⟨v, rfl⟩ := dv
+  rw [show (128 : ℕ) = 2 ^ 7 by decide, add_pow_char_pow _ _ 2, show (2 : ℕ) ^ 7 = 128 by decide,
+    add_mul, ← map_pow, uAkl_128, uDAP_128, uBCQ_128]
+  simp [CharTwo.add_self_eq_zero]
+
+private theorem uBCR_128 (i : ℕ) (p a : F[X]) :
+    (project128 i (C a * here p)).eval X = a * residue 128 i p := by
+  have eq : project128 i (here p) = here (residue 128 i p) := by
+    ext n; simp only [uAWW_128, here, coeff_map, coeff_residue]; split_ifs <;> simp
+  rw [uBCQ_128, eq, eval_mul, eval_C, here, eval_map, eval₂_C_X]
+
+private theorem allShift_128 {R : Finset F} (P : F[X][X])
+    (small : (Bivariate.swap P).natDegree < R.card)
+    (zero : ∀ x ∈ R, X ^ 128 ∣ P.map (evalRingHom x)) :
+    (X + C X) ^ 128 ∣ taylorAlgHom X P := by
+  have u : X ^ 128 ∣ P := by
+    apply X_pow_dvd_iff.mpr
+    intro j hj
+    apply vanish_on _ R
+    · apply lt_of_le_of_lt _ small
+      apply natDegree_le_iff_coeff_eq_zero.mpr
+      intro i hi
+      rw [← swapCoeff, coeff_eq_zero_of_natDegree_lt hi, coeff_zero]
+    · intro x hx
+      have h := X_pow_dvd_iff.mp (zero x hx) j hj
+      simpa using h
+  simpa using _root_.map_dvd (taylorAlgHom X) u
+
+private theorem loc_zero_128 {w : Fin 3 → Fin 3 → F[X]} (f : Frame S 128 16384 h l p)
+    (rel : (∑ i, ∑ j, w i j * h ^ i.val * S.U ^ j.val * (S.e ^ 128) ^ (2 - j.val)) = 0)
+    (x : F) (hx : S.J.eval x = 0 ∧ S.U.eval x = 0 ∧ S.e.eval x ≠ 0) :
+    X ^ 128 ∣ (loc w S.e p h l).map (evalRingHom x) := by
+  let I := Ideal.span ({(X : F[X]) ^ 128} : Set F[X])
+  let A := F[X] ⧸ I
+  let q : F[X] →+* A := Ideal.Quotient.mk I
+  rw [← Ideal.mem_span_singleton, ← Ideal.Quotient.eq_zero_iff_mem]
+  change q _ = 0
+  rcases subsingleton_or_nontrivial A with hs | ht
+  · exact Subsingleton.elim _ _
+  letI : Nontrivial A := ht
+  let σ : F →+* A := q.comp C
+  let y := q X
+  let a := σ x
+  haveI : CharP A 2 := charP_of_injective_ringHom σ.injective 2
+  have nil : y ^ (2 ^ 7) = 0 := by
+    unfold y; rw [← map_pow]
+    exact (Ideal.Quotient.eq_zero_iff_mem).mpr (Ideal.mem_span_singleton_self _)
+  have ev (t : F[X]) : t.eval₂ σ a = σ (t.eval x) := eval₂_at_apply _ _
+  have hu : IsUnit (S.e.eval₂ σ a) := by rw [ev]; exact (isUnit_iff_ne_zero.mpr hx.2.2).map σ
+  have hj : S.e.eval₂ σ a * h.eval₂ σ a = p.eval₂ σ a := by
+    have z : S.J.eval₂ σ a = 0 := by rw [ev, hx.1, map_zero]
+    rw [f.ej, eval₂_add, eval₂_mul, mul_comm] at z
+    simpa only [CharTwo.neg_eq] using eq_neg_of_add_eq_zero_left z
+  have hh : S.e.eval₂ σ a * h.eval₂ σ y + p.eval₂ σ a = S.e.eval₂ σ a * h.eval₂ σ (a + y) := by
+    rw [f.high A σ a y, ← hj, mul_add, add_comm]
+  have u : S.U.eval₂ σ (a + y) = l.eval₂ σ y * (S.e.eval₂ σ a) ^ 128 := by
+    have z : S.U.eval₂ σ a = 0 := by rw [ev, hx.2.1, map_zero]
+    rw [f.eu, f.len, eval₂_add, eval₂_mul, eval₂_pow, eval₂_pow] at z
+    rw [f.eu, f.len, eval₂_add, eval₂_mul, eval₂_pow, eval₂_pow, f.low A σ a y,
+      show (128 : ℕ) = 2 ^ 7 by decide, step_pow σ a y 7 nil, step_pow σ a y 7 nil]
+    linear_combination z
+  have evQ : (q.comp (mapRingHom (evalRingHom x))) = (see σ y a) := by
+    ext <;> simp [see, σ, a, y]
+  change (q.comp (mapRingHom (evalRingHom x))) (loc w S.e p h l) = 0
+  rw [evQ, evalLoc, hh]
+  apply (hu.pow 256).mul_right_inj.mp
+  rw [mul_zero]
+  have vv := congrArg (eval₂RingHom σ (a + y)) rel
+  simp only [map_zero, map_sum, map_mul, map_pow, coe_eval₂RingHom, u,
+    show (128 : ℕ) = 2 ^ 7 by decide, step_pow σ a y 7 nil] at vv
+  rw [← mul_zero ((S.e.eval₂ σ a) ^ 2), ← vv]
+  simp only [Finset.mul_sum]
+  apply Finset.sum_congr rfl; intro i _
+  apply Finset.sum_congr rfl; intro j _
+  rw [mul_pow, mul_pow]
+  have ri := show i.val + (2 - i.val) = 2 by omega
+  have rj := show j.val + (2 - j.val) = 2 by omega
+  generalize (S.e.eval₂ σ a) = v
+  have i2 : v ^ i.val * v ^ (2 - i.val) = v ^ 2 := by rw [← pow_add, ri]
+  have j2 : (v ^ (2 ^ 7)) ^ j.val * (v ^ (2 ^ 7)) ^ (2 - j.val) = v ^ 256 := by
+    rw [← pow_add, rj, ← pow_mul]; rfl
+  linear_combination (w i j).eval₂ σ (a + y) * (h.eval₂ σ (a + y)) ^ i.val * (l.eval₂ σ y) ^ j.val *
+    (v ^ 256 * i2 - v ^ 2 * j2)
+
+def Independent128 (e r L : F[X]) : Prop :=
+  ∀ a b c d f g h i j : F[X],
+    a ^ 128 * e ^ 2 + b ^ 128 * r * e + c ^ 128 * r ^ 2 + d ^ 128 * L * e ^ 2 + f ^ 128 * L * r * e +
+      g ^ 128 * L * r ^ 2 + h ^ 128 * L ^ 2 * e ^ 2 + i ^ 128 * L ^ 2 * r * e + j ^ 128 * L ^ 2 * r ^ 2 = 0 →
+    a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 0 ∧ f = 0 ∧ g = 0 ∧ h = 0 ∧ i = 0 ∧ j = 0
+
+private theorem kill_128 [PerfectRing F 2] {e r L : F[X]} (ind : Independent128 e r L)
+    (a b c d f g h i j : F[X])
+    (van : (X + C X) ^ 128 ∣ expand e r L a b c d f g h i j) :
+    a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 0 ∧ f = 0 ∧ g = 0 ∧ h = 0 ∧ i = 0 ∧ j = 0 := by
+  have pass (t : ℕ) :
+      residue 128 t a = 0 ∧ residue 128 t b = 0 ∧ residue 128 t c = 0 ∧
+      residue 128 t d = 0 ∧ residue 128 t f = 0 ∧ residue 128 t g = 0 ∧
+      residue 128 t h = 0 ∧ residue 128 t i = 0 ∧ residue 128 t j = 0 := by
+    have z := uBCS_128 t van
+    simp only [expand, uAkl_128, eval_add, uBCR_128] at z
+    obtain ⟨a', ha⟩ := uq5_128 t a
+    obtain ⟨b', hb⟩ := uq5_128 t b
+    obtain ⟨c', hc⟩ := uq5_128 t c
+    obtain ⟨d', hd⟩ := uq5_128 t d
+    obtain ⟨f', hf⟩ := uq5_128 t f
+    obtain ⟨g', hg⟩ := uq5_128 t g
+    obtain ⟨h', hh⟩ := uq5_128 t h
+    obtain ⟨i', hi⟩ := uq5_128 t i
+    obtain ⟨j', hj⟩ := uq5_128 t j
+    rw [ha, hb, hc, hd, hf, hg, hh, hi, hj] at z ⊢
+    obtain ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ := ind a' b' c' d' f' g' h' i' j' (by
+      apply mul_left_cancel₀ (pow_ne_zero t (X_ne_zero (R := F)))
+      linear_combination z)
+    simp
+  have eq (v : F[X]) (z : ∀ t, residue 128 t v = 0) : v = 0 := by
+    ext n; simpa using congrArg (fun p : F[X] => p.coeff n) (z (n % 128))
+  exact ⟨eq a (fun t => (pass t).1), eq b (fun t => (pass t).2.1), eq c (fun t => (pass t).2.2.1),
+    eq d (fun t => (pass t).2.2.2.1), eq f (fun t => (pass t).2.2.2.2.1),
+    eq g (fun t => (pass t).2.2.2.2.2.1), eq h (fun t => (pass t).2.2.2.2.2.2.1),
+    eq i (fun t => (pass t).2.2.2.2.2.2.2.1), eq j (fun t => (pass t).2.2.2.2.2.2.2.2)⟩
+
+private theorem clearGrid_128 [PerfectRing F 2] {R : Finset F} (f : Frame S 128 16384 h l p)
+    (rt : Joint S R) (c : ℕ) (big : 18 * c < R.card) (de : S.e.natDegree ≤ c) (dp : p.natDegree ≤ c)
+    (ind : Independent128 S.e (S.e * h + p) l)
+    (w : Fin 3 → Fin 3 → F[X]) (dw : ∀ i j, (w i j).natDegree ≤ 16 * c)
+    (van : (∑ i, ∑ j, w i j * h ^ i.val * S.U ^ j.val * (S.e ^ 128) ^ (2 - j.val)) = 0) :
+    ∀ i j, w i j = 0 := by
+  have dv := allShift_128 (loc w S.e p h l) ((loc_deg dw de dp).trans_lt (by omega))
+    (fun x hx => loc_zero_128 f van x (rt _ hx))
+  rw [ident w f.high f.low] at dv
+  obtain ⟨a, b, c0, d, u, v, g, i, j⟩ := kill_128 ind _ _ _ _ _ _ _ _ _ dv
+  simp only [u, v, i, j, zero_mul, add_zero] at b c0 d g
+  simp only [u, v, i, j, b, c0, d, g, zero_mul, add_zero] at a
+  intro s t
+  fin_cases s <;> fin_cases t <;> first | exact a | exact b | exact c0 | exact d | exact u | exact v | exact g | exact i | exact j
+
+theorem uBCD75_128 [PerfectRing F 2] {R : Finset F} (f : Frame S 128 16384 h l p)
+    (rt : Joint S R) (dh : h.natDegree = 16384)
+    (ind : Independent128 S.e (S.e * h + p) l) :
+    64 * R.card ≤ 262144 + 17 * S.U.natDegree := by
+  let c := S.U.natDegree / 128
+  by_cases small : R.card ≤ 18 * c
+  · unfold c at small; omega
+  have top := f.top
+  have de : S.e.natDegree ≤ c := by unfold c; omega
+  have dp : p.natDegree ≤ c := by unfold c; omega
+  have ax := f.u4e dh (by decide) c (by omega)
+  obtain ⟨_, _, pu, pv⟩ := f.pack le_rfl
+  let B (z : Fin 3 × Fin 3 × Fin (16 * c + 1)) : F[X] :=
+    h ^ z.1.val * S.U ^ z.2.1.val * (S.e ^ 128) ^ (2 - z.2.1.val) * X ^ z.2.2.val
+  have pk (z) : Packed S 2 (2 * S.ℓ) (2 * c + 16 * c) (B z) := by
+    have p1 : Packed S 2 0 (2 * c) (h ^ z.1.val) := by
+      have q := (ax.1.pow (2 - z.1.val)).mul (ax.2.pow z.1.val)
+      have hz : z.1.val ≤ 2 := by omega
+      rw [one_pow, one_mul, mul_one, mul_one, mul_zero, mul_zero, zero_add,
+        ← add_mul, Nat.sub_add_cancel hz] at q
+      exact q
+    have p2 : Packed S 0 (2 * S.ℓ) 0 (S.U ^ z.2.1.val * (S.e ^ 128) ^ (2 - z.2.1.val)) := by
+      have q := (pu.pow z.2.1.val).mul (pv.pow (2 - z.2.1.val))
+      rw [mul_zero, mul_zero, zero_add, ← add_mul, show z.2.1.val + (2 - z.2.1.val) = 2 by omega,
+        f.len] at q
+      rw [f.len]; exact q
+    simpa only [B, add_zero, zero_add, ← mul_assoc] using ((p1.mul p2).shift z.2.2.val).raise
+      (c' := 2 * c + 16 * c) (by omega)
+  have deg (z) : (B z).natDegree ≤ 32768 + 2 * S.U.natDegree + 16 * c := by
+    have d1 : (h ^ z.1.val).natDegree ≤ 32768 := by rw [natDegree_pow, dh]; omega
+    have d2 : (S.U ^ z.2.1.val * (S.e ^ 128) ^ (2 - z.2.1.val)).natDegree ≤ 2 * S.U.natDegree := by
+      apply natDegree_mul_le.trans
+      rw [natDegree_pow, natDegree_pow, natDegree_pow]
+      apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ (show 128 * S.e.natDegree ≤ S.U.natDegree by omega)) _).trans
+      rw [← add_mul, show z.2.1.val + (2 - z.2.1.val) = 2 by omega]
+    unfold B
+    rw [mul_assoc (h ^ z.1.val) (S.U ^ z.2.1.val)]
+    exact natDegree_mul_le.trans (Nat.add_le_add (natDegree_mul_le.trans
+      (Nat.add_le_add d1 d2)) (by rw [natDegree_X_pow]; omega))
+  have good (w : Fin 3 × Fin 3 × Fin (16 * c + 1) → F) (nz : w ≠ 0) :
+      (∑ z, C (w z) * B z) ≠ 0 := by
+    intro hz
+    let r (i j : Fin 3) : F[X] := row (fun t : Fin (16 * c + 1) => w (i, j, t))
+    have van : (∑ i, ∑ j, r i j * h ^ i.val * S.U ^ j.val * (S.e ^ 128) ^ (2 - j.val)) = 0 := by
+      rw [← hz, Fintype.sum_prod_type]
+      apply Finset.sum_congr rfl; intro i _
+      rw [Fintype.sum_prod_type]
+      apply Finset.sum_congr rfl; intro j _
+      unfold r row
+      rw [Finset.sum_mul, Finset.sum_mul, Finset.sum_mul]
+      apply Finset.sum_congr rfl; intro t _
+      unfold B; ring
+    have zr := clearGrid_128 f rt c (by omega) de dp ind r (fun _ _ => row_deg _) van
+    apply nz; funext ⟨i, j, t⟩
+    exact row_zero (fun t : Fin (16 * c + 1) => w (i, j, t)) (zr i j) t
+  have cnt : (2 * c + 16 * c + 1) * 8 < Fintype.card (Fin 3 × Fin 3 × Fin (16 * c + 1)) := by
+    simp only [Fintype.card_prod, Fintype.card_fin]; omega
+  obtain ⟨Q, qn, qd, cut⟩ := interpolateWith S B 2 (2 * S.ℓ) (2 * c + 16 * c) 8 _ pk deg good
+    (by rw [f.len]; decide) cnt
+  have bound : Cut S ((32768 + 2 * S.U.natDegree + 16 * c) / 8) := ⟨8, by decide, Q, qn, by omega, cut⟩
+  have cc := cut_card bound rt
+  unfold c at cc; omega
+
+private theorem uCTR_128 {w : Fin 4 → Fin 2 → F[X]} (f : Frame S 128 16384 h l p)
+    (rel : (∑ i, ∑ j, w i j * h ^ i.val * S.U ^ j.val * (S.e ^ 128) ^ (1 - j.val)) = 0)
+    (x : F) (hx : S.J.eval x = 0 ∧ S.U.eval x = 0 ∧ S.e.eval x ≠ 0) :
+    X ^ 128 ∣ (loc31 w S.e p h l).map (evalRingHom x) := by
+  let I := Ideal.span ({(X : F[X]) ^ 128} : Set F[X])
+  let A := F[X] ⧸ I
+  let q : F[X] →+* A := Ideal.Quotient.mk I
+  rw [← Ideal.mem_span_singleton, ← Ideal.Quotient.eq_zero_iff_mem]
+  change q _ = 0
+  rcases subsingleton_or_nontrivial A with hs | ht
+  · exact Subsingleton.elim _ _
+  letI : Nontrivial A := ht
+  let σ : F →+* A := q.comp C
+  let y := q X
+  let a := σ x
+  haveI : CharP A 2 := charP_of_injective_ringHom σ.injective 2
+  have nil : y ^ (2 ^ 7) = 0 := by
+    unfold y; rw [← map_pow]
+    exact (Ideal.Quotient.eq_zero_iff_mem).mpr (Ideal.mem_span_singleton_self _)
+  have ev (t : F[X]) : t.eval₂ σ a = σ (t.eval x) := eval₂_at_apply _ _
+  have hu : IsUnit (S.e.eval₂ σ a) := by rw [ev]; exact (isUnit_iff_ne_zero.mpr hx.2.2).map σ
+  have hj : S.e.eval₂ σ a * h.eval₂ σ a = p.eval₂ σ a := by
+    have z : S.J.eval₂ σ a = 0 := by rw [ev, hx.1, map_zero]
+    rw [f.ej, eval₂_add, eval₂_mul, mul_comm] at z
+    simpa only [CharTwo.neg_eq] using eq_neg_of_add_eq_zero_left z
+  have hh : S.e.eval₂ σ a * h.eval₂ σ y + p.eval₂ σ a = S.e.eval₂ σ a * h.eval₂ σ (a + y) := by
+    rw [f.high A σ a y, ← hj, mul_add, add_comm]
+  have u : S.U.eval₂ σ (a + y) = l.eval₂ σ y * (S.e.eval₂ σ a) ^ 128 := by
+    have z : S.U.eval₂ σ a = 0 := by rw [ev, hx.2.1, map_zero]
+    rw [f.eu, f.len, eval₂_add, eval₂_mul, eval₂_pow, eval₂_pow] at z
+    rw [f.eu, f.len, eval₂_add, eval₂_mul, eval₂_pow, eval₂_pow, f.low A σ a y,
+      show (128 : ℕ) = 2 ^ 7 by decide, step_pow σ a y 7 nil, step_pow σ a y 7 nil]
+    linear_combination z
+  have evQ : (q.comp (mapRingHom (evalRingHom x))) = (see σ y a) := by
+    ext <;> simp [see, σ, a, y]
+  change (q.comp (mapRingHom (evalRingHom x))) (loc31 w S.e p h l) = 0
+  rw [evQ, uCAs, hh]
+  apply (hu.pow 128).mul_right_inj.mp
+  rw [mul_zero]
+  have vv := congrArg (eval₂RingHom σ (a + y)) rel
+  simp only [map_zero, map_sum, map_mul, map_pow, coe_eval₂RingHom, u,
+    show (128 : ℕ) = 2 ^ 7 by decide, step_pow σ a y 7 nil] at vv
+  rw [← mul_zero ((S.e.eval₂ σ a) ^ 3), ← vv]
+  simp only [Finset.mul_sum]
+  apply Finset.sum_congr rfl; intro i _
+  apply Finset.sum_congr rfl; intro j _
+  rw [mul_pow, mul_pow]
+  have ri := show i.val + (3 - i.val) = 3 by omega
+  have rj := show j.val + (1 - j.val) = 1 by omega
+  generalize (S.e.eval₂ σ a) = v
+  have i2 : v ^ i.val * v ^ (3 - i.val) = v ^ 3 := by rw [← pow_add, ri]
+  have j2 : (v ^ (2 ^ 7)) ^ j.val * (v ^ (2 ^ 7)) ^ (1 - j.val) = v ^ 128 := by
+    rw [← pow_add, rj, ← pow_mul]; rfl
+  linear_combination (w i j).eval₂ σ (a + y) * (h.eval₂ σ (a + y)) ^ i.val * (l.eval₂ σ y) ^ j.val *
+    (v ^ 128 * i2 - v ^ 3 * j2)
+
+def u56_128 (e r L : F[X]) : Prop :=
+  ∀ a b c d f g h i : F[X],
+    a ^ 128 * e ^ 3 + b ^ 128 * r * e ^ 2 + c ^ 128 * r ^ 2 * e + d ^ 128 * r ^ 3 +
+      f ^ 128 * L * e ^ 3 + g ^ 128 * L * r * e ^ 2 + h ^ 128 * L * r ^ 2 * e + i ^ 128 * L * r ^ 3 = 0 →
+    a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 0 ∧ f = 0 ∧ g = 0 ∧ h = 0 ∧ i = 0
+
+private theorem kill31_128 [PerfectRing F 2] {e r L : F[X]} (ind : u56_128 e r L)
+    (a b c d f g h i : F[X])
+    (van : (X + C X) ^ 128 ∣ uATM e r L a b c d f g h i) :
+    a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 0 ∧ f = 0 ∧ g = 0 ∧ h = 0 ∧ i = 0 := by
+  have pass (t : ℕ) :
+      residue 128 t a = 0 ∧ residue 128 t b = 0 ∧ residue 128 t c = 0 ∧
+      residue 128 t d = 0 ∧ residue 128 t f = 0 ∧ residue 128 t g = 0 ∧
+      residue 128 t h = 0 ∧ residue 128 t i = 0 := by
+    have z := uBCS_128 t van
+    simp only [uATM, uAkl_128, eval_add, uBCR_128] at z
+    obtain ⟨a', ha⟩ := uq5_128 t a
+    obtain ⟨b', hb⟩ := uq5_128 t b
+    obtain ⟨c', hc⟩ := uq5_128 t c
+    obtain ⟨d', hd⟩ := uq5_128 t d
+    obtain ⟨f', hf⟩ := uq5_128 t f
+    obtain ⟨g', hg⟩ := uq5_128 t g
+    obtain ⟨h', hh⟩ := uq5_128 t h
+    obtain ⟨i', hi⟩ := uq5_128 t i
+    rw [ha, hb, hc, hd, hf, hg, hh, hi] at z ⊢
+    obtain ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ := ind a' b' c' d' f' g' h' i' (by
+      apply mul_left_cancel₀ (pow_ne_zero t (X_ne_zero (R := F)))
+      linear_combination z)
+    simp
+  have eq (v : F[X]) (z : ∀ t, residue 128 t v = 0) : v = 0 := by
+    ext n; simpa using congrArg (fun p : F[X] => p.coeff n) (z (n % 128))
+  exact ⟨eq a (fun t => (pass t).1), eq b (fun t => (pass t).2.1), eq c (fun t => (pass t).2.2.1),
+    eq d (fun t => (pass t).2.2.2.1), eq f (fun t => (pass t).2.2.2.2.1),
+    eq g (fun t => (pass t).2.2.2.2.2.1), eq h (fun t => (pass t).2.2.2.2.2.2.1),
+    eq i (fun t => (pass t).2.2.2.2.2.2.2)⟩
+
+private theorem uBdg_128 [PerfectRing F 2] {R : Finset F} (f : Frame S 128 16384 h l p)
+    (rt : Joint S R) (c : ℕ) (big : 24 * c < R.card) (de : S.e.natDegree ≤ c) (dp : p.natDegree ≤ c)
+    (ind : u56_128 S.e (S.e * h + p) l)
+    (w : Fin 4 → Fin 2 → F[X]) (dw : ∀ i j, (w i j).natDegree ≤ 21 * c)
+    (van : (∑ i, ∑ j, w i j * h ^ i.val * S.U ^ j.val * (S.e ^ 128) ^ (1 - j.val)) = 0) :
+    ∀ i j, w i j = 0 := by
+  have dv := allShift_128 (loc31 w S.e p h l) ((uCTQ dw de dp).trans_lt (by omega))
+    (fun x hx => uCTR_128 f van x (rt _ hx))
+  rw [uCN6 w f.high f.low] at dv
+  obtain ⟨a, b, c0, d, u, v, g, i⟩ := kill31_128 ind _ _ _ _ _ _ _ _ dv
+  simp only [i, zero_mul, add_zero] at d v g
+  simp only [i, d, v, g, zero_mul, add_zero] at b c0 u
+  simp only [i, d, v, g, b, c0, u, zero_mul, add_zero] at a
+  intro s t
+  fin_cases s <;> fin_cases t <;> first | exact a | exact b | exact c0 | exact d | exact u | exact v | exact g | exact i
+
+theorem uBCA75_128 [PerfectRing F 2] {R : Finset F} (f : Frame S 128 16384 h l p)
+    (rt : Joint S R) (dh : h.natDegree = 16384) (hi : S.U.natDegree ≤ 32768)
+    (ind : u56_128 S.e (S.e * h + p) l) :
+    896 * R.card ≤ 6291456 + 149 * S.U.natDegree := by
+  let c := S.U.natDegree / 128
+  by_cases small : R.card ≤ 24 * c
+  · unfold c at small; omega
+  have top := f.top
+  have de : S.e.natDegree ≤ c := by unfold c; omega
+  have dp : p.natDegree ≤ c := by unfold c; omega
+  have ax := f.u4e dh (by decide) c (by omega)
+  obtain ⟨_, _, pu, pv⟩ := f.pack le_rfl
+  let B (z : Fin 4 × Fin 2 × Fin (21 * c + 1)) : F[X] :=
+    h ^ z.1.val * S.U ^ z.2.1.val * (S.e ^ 128) ^ (1 - z.2.1.val) * X ^ z.2.2.val
+  have pk (z) : Packed S 3 (1 * S.ℓ) (3 * c + 21 * c) (B z) := by
+    have p1 : Packed S 3 0 (3 * c) (h ^ z.1.val) := by
+      have q := (ax.1.pow (3 - z.1.val)).mul (ax.2.pow z.1.val)
+      have hz : z.1.val ≤ 3 := by omega
+      rw [one_pow, one_mul, mul_one, mul_one, mul_zero, mul_zero, zero_add,
+        ← add_mul, Nat.sub_add_cancel hz] at q
+      exact q
+    have p2 : Packed S 0 (1 * S.ℓ) 0 (S.U ^ z.2.1.val * (S.e ^ 128) ^ (1 - z.2.1.val)) := by
+      have q := (pu.pow z.2.1.val).mul (pv.pow (1 - z.2.1.val))
+      rw [mul_zero, mul_zero, zero_add, ← add_mul, show z.2.1.val + (1 - z.2.1.val) = 1 by omega,
+        f.len] at q
+      rw [f.len]; exact q
+    simpa only [B, add_zero, zero_add, ← mul_assoc] using ((p1.mul p2).shift z.2.2.val).raise
+      (c' := 3 * c + 21 * c) (by omega)
+  have deg (z) : (B z).natDegree ≤ 49152 + 1 * S.U.natDegree + 21 * c := by
+    have d1 : (h ^ z.1.val).natDegree ≤ 49152 := by rw [natDegree_pow, dh]; omega
+    have d2 : (S.U ^ z.2.1.val * (S.e ^ 128) ^ (1 - z.2.1.val)).natDegree ≤ 1 * S.U.natDegree := by
+      apply natDegree_mul_le.trans
+      rw [natDegree_pow, natDegree_pow, natDegree_pow]
+      apply (Nat.add_le_add_left (Nat.mul_le_mul_left _ (show 128 * S.e.natDegree ≤ S.U.natDegree by omega)) _).trans
+      rw [← add_mul, show z.2.1.val + (1 - z.2.1.val) = 1 by omega]
+    unfold B
+    rw [mul_assoc (h ^ z.1.val) (S.U ^ z.2.1.val)]
+    exact natDegree_mul_le.trans (Nat.add_le_add (natDegree_mul_le.trans
+      (Nat.add_le_add d1 d2)) (by rw [natDegree_X_pow]; omega))
+  have good (w : Fin 4 × Fin 2 × Fin (21 * c + 1) → F) (nz : w ≠ 0) :
+      (∑ z, C (w z) * B z) ≠ 0 := by
+    intro hz
+    let r (i : Fin 4) (j : Fin 2) : F[X] := row (fun t : Fin (21 * c + 1) => w (i, j, t))
+    have van : (∑ i, ∑ j, r i j * h ^ i.val * S.U ^ j.val * (S.e ^ 128) ^ (1 - j.val)) = 0 := by
+      rw [← hz, Fintype.sum_prod_type]
+      apply Finset.sum_congr rfl; intro i _
+      rw [Fintype.sum_prod_type]
+      apply Finset.sum_congr rfl; intro j _
+      unfold r row
+      rw [Finset.sum_mul, Finset.sum_mul, Finset.sum_mul]
+      apply Finset.sum_congr rfl; intro t _
+      unfold B; ring
+    have zr := uBdg_128 f rt c (by omega) de dp ind r (fun _ _ => row_deg _) van
+    apply nz; funext ⟨i, j, t⟩
+    exact row_zero (fun t : Fin (21 * c + 1) => w (i, j, t)) (zr i j) t
+  have cnt : (3 * c + 21 * c + 1) * 7 < Fintype.card (Fin 4 × Fin 2 × Fin (21 * c + 1)) := by
+    simp only [Fintype.card_prod, Fintype.card_fin]; omega
+  obtain ⟨Q, qn, qd, cut⟩ := interpolateWith S B 3 (1 * S.ℓ) (3 * c + 21 * c) 7 _ pk deg good
+    (by rw [f.len]; decide) cnt
+  have bound : Cut S ((49152 + 1 * S.U.natDegree + 21 * c) / 7) := ⟨7, by decide, Q, qn, by omega, cut⟩
+  have cc := cut_card bound rt
+  unfold c at cc; omega
+
 end
 end ProximityPrize.SubmissionBinaryLower.ucG.uvA

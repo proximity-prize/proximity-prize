@@ -82,7 +82,7 @@ namespace NativeAlphaData
 variable {D:ubN} {s:ubh D} {p q:K[X]} {R T:E}
 theorem uAA8 (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963)
+  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<525072)
   (j:ℕ) (a e:K[X]) (gd:A.secondG B=a ^ (2 ^ j)) (ed:B.den=e ^ (2 ^ j)) :
   j≤19:=by
  have dg:=(A.uln B bn width).2

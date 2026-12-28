@@ -59,13 +59,24 @@ theorem uCEP (data:A.TerminalData B r) (input:NativeInputs A r)
  have hp:=at_frame data input 5 0 (by decide) (.inr (by decide)) J e Jn en gPow dPow f df hf
  have fn:=Z5.nz df
  obtain ⟨δ,de,sites⟩:=uAvA data input J e Jn en gPow dPow df₂ f df hf h3
+ obtain ⟨δ₁,δ₂,de1,de2,sites75⟩:=uAvA75 data input J e Jn en gPow dPow df₂ f df hf h3
  let χ:=rationalDerivative (uuL A B)
  let den:=ext (planeMap B.den)
  let g₀:=ext (planeMap (A.secondG B))
+ let middle:=ext (planeMap (D.gj 1))
+ let nd:=ext (planeMap Ndom)
  let S₀:=S ∪ terminalSupport δ ∪ terminalSupport χ ∪ terminalSupport den ∪
    terminalSupport (ext (planeMap root)) ∪ terminalSupport (ext (planeMap cut)) ∪
-   terminalSupport (ext (planeMap pole))
+   terminalSupport (ext (planeMap pole)) ∪ terminalSupport δ₁ ∪ terminalSupport δ₂ ∪ terminalSupport middle ∪ terminalSupport nd
  have le:S⊆S₀:=by dsimp only[S₀];intro x hx;simp[hx]
+ have fee:((∑ x∈S₀,ord x middle:ℤ)-(∑ x∈S₀,ord x nd:ℤ):ℤ)=(D.gj 1).natDegree-(2097152:ℤ):=by
+   have nddeg:=ucP.udu
+   have nn:Ndom≠0:=by intro z;rw[z,natDegree_zero] at nddeg;omega
+   unfold middle nd
+   rw[uATW input.bn S₀ (by dsimp only[S₀,middle];intro x hx;simp only [Finset.mem_union,hx,true_or,or_true]),
+     uATW nn S₀ (by dsimp only[S₀,nd];intro x hx;simp only [Finset.mem_union,hx,true_or,or_true]),nddeg]
+   rfl
+ have feeq:(((∑ x∈S₀,ord x middle:ℤ)-(∑ x∈S₀,ord x nd:ℤ):ℤ):ℚ)=terminalCoordinates A B r 9:=by rw[fee];rfl
  have ac:=account data input 5 J e Jn en gPow dPow df₂ S₀ (Finset.subset_union_left.trans le)
  have dn:=log_sum f fn df S₀ (Finset.subset_union_right.trans le)
  have ts:=uATW tn S₀ (by dsimp only[S₀];intro x hx;simp only [Finset.mem_union,hx,true_or,or_true])
@@ -96,6 +107,21 @@ theorem uCEP (data:A.TerminalData B r) (input:NativeInputs A r)
    dsimp only[den] at rr
    dsimp only[y₀] at ye
    linarith only[hh,ye,rr]
+ have hi1:((∑x∈S₀,ord x δ₁:ℤ):ℚ)≤(8+yDegree (terminalCoordinates A B r)/128+
+     (terminalCoordinates A B r 18-terminalCoordinates A B r 19)/32):=by
+   have cl:terminalSupport δ₁⊆S₀:=by dsimp only[S₀];intro x hx;simp[hx]
+   rw[ucW δ₁ S₀ cl]
+   have ye:=ac.ie
+   rw[ucW y₀ S₀ hc] at ye
+   rw[ucW den S₀ (by dsimp only[S₀];intro x hx;simp[hx])] at rr
+   have hh:=Int.cast_le (R:=ℚ).mpr de1
+   push_cast at hh rr
+   dsimp only[den] at rr
+   dsimp only[y₀] at ye
+   linarith only[hh,ye,rr]
+ have hi2:(∑x∈S₀,ord x δ₂:ℤ)≤0:=by
+   rw[ucW δ₂ S₀ (by dsimp only[S₀];intro x hx;simp[hx])]
+   exact de2
  have hχ:((∑x∈S₀,ord x χ:ℤ):ℚ)≤terminalCoordinates A B r 16-
     (terminalCoordinates A B r 17-terminalCoordinates A B r 19)/2-1:=by
    rw[ucW χ S₀ (by dsimp only[S₀];intro x hx;simp[hx])]
@@ -127,7 +153,9 @@ theorem uCEP (data:A.TerminalData B r) (input:NativeInputs A r)
     let d:=ord x (rationalDerivative f/f)
     1676*ord x (ext (planeMap cut))+985*ord x (ext (planeMap pole))-24*ord x (ext (planeMap root))≤522*k+463*r-140*e-169*w-422*g+1219*i-1198*v+322*d+264*ord x χ+ord x δ ∧
     0≤201*k+86*r-85*e-68*w-101*g+d+389*i-13*b-573*v+78*ord x χ+ord x δ+88*upo A B x ∧
-    0≤341*k+661*r-520*e-325*w-241*g+141*d+948*i-1211*v+141*ord x χ+ord x δ-129*ord x den:=by
+    0≤341*k+661*r-520*e-325*w-241*g+141*d+948*i-1211*v+141*ord x χ+ord x δ-129*ord x den ∧
+    0≤54*k+19*r-19*e-16*w-27*g+108*i-38*b-108*v+19*ord x χ+174*ord x δ₁+19*upo A B x-12*ord x den+27*ord x δ₂ ∧
+    0≤12*k+11*r+(-7)*e+(-13)*w+(-7)*g+16*i+16*b+(-16)*v+4*d+3*ord x χ+120*ord x δ₁+16*ord x den+4*ord x δ₂+3*ord x (ext (planeMap cut))+(-24)*ord x (ext (planeMap pole))+(-14)*ord x (ext (planeMap root))+9*(2*r-(ord x middle-ord x nd)):=by
    obtain ⟨kind,site⟩:=ujT D input.cap x
    obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
      input.Tn input.norm input.width input.cap input.primitive x site
@@ -173,18 +201,27 @@ theorem uCEP (data:A.TerminalData B r) (input:NativeInputs A r)
    simp only [mul_zero,add_zero] at stg
    have extra:=uCD4 (χ:=ord x χ) (d:=ord x δ) (u:=ord x f) (n:=ord x (f+1))
      (D:=ord x (rationalDerivative f/f)) ft st.1 st.2.1 node (uAkI pr) src mid stg st.2.2.1 st.2.2.2 eq
+   have extra75:=uCD4_75 (χ:=ord x χ) (d₁:=ord x δ₁) (d₂:=ord x δ₂) (u:=ord x f) (n:=ord x (f+1))
+     (D:=ord x (rationalDerivative f/f)) ft st.1 st.2.1 node (uAkI pr) src mid stg (sites75 x).2.2.1 (sites75 x).2.2.2.1 (sites75 x).2.2.2.2 eq
+   have eq75:=(uAu9_75 data x J e gPow dPow df hf pr dlog).2 bc
+   have co75:=uCEQ75 (χ:=ord x χ) (d₁:=ord x δ₁) (d₂:=ord x δ₂) (u:=ord x f) (n:=ord x (f+1))
+     (D:=ord x (rationalDerivative f/f)) pr pm ft bz nn st.1 st.2.1 node (uAkI pr) src mid strong
+     (sites75 x).2.2.1 (sites75 x).2.2.2.1 (sites75 x).2.2.2.2 eq75 chi0 ft.lo
    refine ⟨cost,?_⟩
    unfold upo
    rw [ai,av]
-   exact extra
+   exact ⟨extra.1,extra.2,extra75,co75⟩
  have pay:=Finset.sum_le_sum (s:=S₀) (fun x _ => (pt x).1)
  have pa:=Finset.sum_le_sum (s:=S₀) (fun x _ => (pt x).2.1)
- have pb:=Finset.sum_le_sum (s:=S₀) (fun x _ => (pt x).2.2)
+ have pb:=Finset.sum_le_sum (s:=S₀) (fun x _ => (pt x).2.2.1)
+ have pc:=Finset.sum_le_sum (s:=S₀) (fun x _ => (pt x).2.2.2.1)
+ have pd:=Finset.sum_le_sum (s:=S₀) (fun x _ => (pt x).2.2.2.2)
  have sg:terminalSupport (ext (planeMap (A.secondG B)))⊆S₀:=by
    intro x hx
    apply le
    simp only [S,basicSites,Finset.mem_union,hx,true_or]
- simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,←Finset.mul_sum,ts,cs,ps] at pay pa pb
- rw[uACI A B S₀ sg] at pa
- exact ⟨uCEA ac dn pay hi hχ,uCD3 ac dn pa pb hi hχ rfl rr⟩
+ simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,←Finset.mul_sum,ts,cs,ps] at pay pa pb pc pd
+ rw[uACI A B S₀ sg] at pa pc
+ simp only [neg_mul,← sub_eq_add_neg] at pd
+ exact ⟨uCEA ac dn pay hi hχ pd hi1 hi2 rr feeq,uCD3 ac dn pa pb pc hi1 hi2 hi hχ rfl rr⟩
 end ProximityPrize.SubmissionBinaryLower.T60

@@ -6,13 +6,13 @@ def uARE (t n₀ n₁ v e z:ℤ): Prop :=
  225530≤t ∧
  56460≤n₁ ∧
  v≤970 ∧
- 0≤768997324-1*t-2460*n₀-2460*n₁-22*v-2460*e-3432*z ∧
- 0 < -9016200665457609682646+31708772776636527*t+73131392160821590*n₀+36561970011432816*n₁-35511629396611156*v+64443281760*e-3225044498257868*z ∧
- 0 < -9017042509988906733334+31708770923736335*t+73131851794499158*n₀+36562431782028976*n₁-35509575888842516*v+528350357280*e-3225259999944268*z ∧
- 0 < -9017639472115546222230+31708555422049935*t+73132315401139798*n₀+36562895388669616*n₁-35509571742766868*v+991956997920*e-3224828808113484*z ∧
- 0 < -18032401314452132672584+63417545495369923*t+146262784188099494*n₀+73123939956100652*n₁-71023258728375136*v+128886563520*e-6450088990626424*z ∧
- 0 < -18034085003514726773960+63417541789569539*t+146263703455454630*n₀+73124863497292972*n₁-71019151712837856*v+1056700714560*e-6450519993999224*z ∧
- 0 < -18035278927768005751752+63417110786196739*t+146264630668735910*n₀+73125790710574252*n₁-71019143420686560*v+1983913995840*e-6449657610337656*z
+ 0≤768081644-1*t-2460*n₀-2460*n₁-22*v-2460*e-3432*z ∧
+ 0 < -9029862195140120813458+31702857334870436*t+73117749204316144*n₀+36555149234311036*n₁-35505004544263820*v+64443281760*e-3224442840254636*z ∧
+ 0 < -9030705736335065674706+31702855481970244*t+73118208837993712*n₀+36555611004907196*n₁-35502951036495180*v+528350357280*e-3224658341941036*z ∧
+ 0 < -9031302525894498374482+31702639980283844*t+73118672444634352*n₀+36556074611547836*n₁-35502946890419532*v+991956997920*e-3224227150110252*z ∧
+ 0 < -18059724373789131463488+63405714611837741*t+146235498275088602*n₀+73110298401857092*n₁-71010009023680464*v+128886563520*e-6448885674619960*z ∧
+ 0 < -18061411456179021185984+63405710906037357*t+146236417542443738*n₀+73111221943049412*n₁-71005902008143184*v+1056700714560*e-6449316677992760*z ∧
+ 0 < -18062605035297886585536+63405279902664557*t+146237344755725018*n₀+73112149156330692*n₁-71005893715991888*v+1983913995840*e-6448454294331192*z
 end ProximityPrize.SubmissionBinaryLower.ut2
 section
 section
@@ -1018,10 +1018,10 @@ local notation (priority := high) "X" => Polynomial.X
 structure ResidualWindow {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Prop where
  lower:5242874≤ f.WF
  upper:f.WF<5872020
- weightCap:f.WF≤5664000
+ weightCap:f.WF≤5665389
  seed:wYZ q f.F≤1902
  height:mixed q f.F≤42*q
- charge:uc1.charge f<275571
+ charge:uc1.charge f<279039
 theorem gap_native (D:ubN):
   G_val D.W_F D.k D.Az=(D.W_F:ℤ)-1048574-(D.a1+3*D.a2+5*D.a3:ℕ)+(D.a0:ℤ):=by
  unfold G_val
@@ -1053,8 +1053,8 @@ structure LowRepresentative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
  density:2*(d.D.W_F:ℤ)-6*wY+2< u3U.density d.D.k d.D.Az
  orderCap: ∀ i,d.D.k i≤3
  weightHi:d.D.W_F≤5578086+2*d.D.n3
- n3Cap:d.D.n3≤91857
- degreeHi:d.D.W_F≤5664000
+ n3Cap:d.D.n3≤93013
+ degreeHi:d.D.W_F≤5665389
 theorem uA8h {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (window:ResidualWindow f) (d:NativeAt f z P Az)
   (low:Az.card<1483005) (gap:G_val f.WF f.k Az<80501)
@@ -1075,12 +1075,12 @@ theorem uA8h {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   simp only[Finset.mem_filter,Finset.mem_univ,true_and,←d.orders]
   have cap:=kcap i
   omega
- have n3cap:d.D.n3≤91857:=by
+ have n3cap:d.D.n3≤93013:=by
   have a:=window.charge
   unfold uc1.charge at a
   omega
  have hi:=uD1N d.D low' gp
- have degHi:d.D.W_F≤5664000:=d.weight.symm ▸ window.weightCap
+ have degHi:d.D.W_F≤5665389:=d.weight.symm ▸ window.weightCap
  exact ⟨low',uCbg d.D,by omega,dense',kcap,hi,n3cap,degHi⟩
 theorem uA9o (D:ubN)
   (detLoad:3*D.W_F-8*wY+1<2*(∑ i:I,detOrd (D.k i)))
@@ -1124,7 +1124,7 @@ local notation "I" => BinaryIRSProfile.Index
 structure GeometricRepresentative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az):Prop where
  gapLo:0≤ G_val d.D.W_F d.D.k d.D.Az
- degreeHi:d.D.W_F≤5664000
+ degreeHi:d.D.W_F≤5665389
  orderCap: ∀ i,d.D.k i≤3
 end ProximityPrize.SubmissionBinaryLower.ucb
 namespace ProximityPrize.SubmissionBinaryLower.uD2R

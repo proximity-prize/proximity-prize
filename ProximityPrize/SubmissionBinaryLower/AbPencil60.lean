@@ -33,9 +33,9 @@ variable {g:s.Square} {p:Parts (s:=s) r}
 namespace Measure
 variable {t B j d o β m w k l v c z:ℤ} (h:Measure t B j d o β m w k l v)
  (hc:c+z≤k-l) (hn:0≤c)
- (unpaid:1000000*(k-l)+1189100*l-1098466*v-78933*z<291771000000)
+ (unpaid:1000000*(k-l)+1189100*l-1098466*v-78933*z<292461000000)
 include h hc hn unpaid
-theorem six60 {f:ℤ} (offset:2*d+o+4*v+5+2*f≤2*k) (tr:4*v≤B) (wr:1000*k+275*l≤315708000+1200*v) (mu:1000000*(k-l)+1175133*l-1103560*v-85519*z<289067000000)
+theorem six60 {f:ℤ} (offset:2*d+o+4*v+5+2*f≤2*k) (tr:4*v≤B) (wr:1000*k+275*l≤316277000+1200*v) (mu:1000000*(k-l)+1175133*l-1103560*v-85519*z<289600000000)
  (bd:4*β+l≤k+m)
  (U:ℤ) (bu:4*U+l≤k+m+3) (price:4*U+2097163+8*v≤8*k) :
   24*U+24*β+12*B+22*l+24*w+2*m+2*f<8*j+12*d+70*v:=by
@@ -180,7 +180,7 @@ theorem four73 {j d B l e y b Q A D:ℤ} (h:Info j d B l e y)
  (n:ℤ) (hn:n=(e-3*y)/4)
  (lo:2*(A-n)+2*((e-4*n+2)/4)+n≤D)
  (hi:1+e<j→∃w:ℤ,0≤w∧2*j+4*d≤4*w+b+3*l+2*e∧w+(e+2)/4+3*((e-4*n+2)/4)≤D):
- 4*j+8*d+36*y≤8*D+4*B+10*l+3*e:=by
+ 8*j+16*d+68*y≤16*D+8*B+20*l+5*e:=by
  have copy:=h
  obtain ⟨⟨_,_,_,_⟩,_,pos,even,odd⟩:=h
  have yy:y≤1:=by by_cases hy:0<y;exact (pos hy).1.le;omega
@@ -195,7 +195,7 @@ theorem four73 {j d B l e y b Q A D:ℤ} (h:Info j d B l e y)
    by_cases u:0<y
    ·have:=pos u;omega
    omega
-  have cap:36*y+e≤8*((e+2)/4)+24*((e-4*n+2)/4)+4*B-2*b+4*l:=by
+  have cap:68*y+3*e≤16*((e+2)/4)+48*((e-4*n+2)/4)+8*B-4*b+8*l:=by
    by_cases ht:0<y
    ·have bo:=(pos ht).2.2
     by_cases ho:e%2=1
@@ -206,7 +206,7 @@ theorem four73 {j d B l e y b Q A D:ℤ} (h:Info j d B l e y)
     omega
    omega
   linarith only [cap,a,q]
- have save:4*j+20*y≤14*l+7*e-8*n+16*((e-4*n+2)/4) ∨ (e=1∧j=2∧l=0):=by
+ have save:8*j+36*y≤28*l+13*e-16*n+32*((e-4*n+2)/4) ∨ (e=1∧j=2∧l=0):=by
   clear * - bn r nn yy even copy
   have yl:=copy.nn.2.2
   by_cases a:y=1
@@ -221,20 +221,22 @@ theorem four73 {j d B l e y b Q A D:ℤ} (h:Info j d B l e y)
 
 theorem uCMC {t B j d o β m w k l v:ℤ}
  (h:Measure t B j d o β m w k l v)
- (wr:1000*k+275*l≤315708000+1200*v)
+ (wr:1000*k+275*l≤316277000+1200*v)
  (tr:4*v≤B)
  (bd:4*β+l≤k+m)
  (U:ℤ) (bu:4*U+l≤k+m+3):
- 16*U+16*β+4*B+10*l+3*m+8*w<4*j+8*d+36*v:=by
+ 32*U+32*β+8*B+20*l+5*m+16*w<8*j+16*d+68*v:=by
  obtain ⟨⟨_,_,_,_,_,_⟩,_,_,_,_,_,⟨_,_⟩|_,⟨_,_,_,_⟩,_,_,_⟩:=h<;>linarith
 end Cut60
 namespace Measure
 theorem bill60 {t B j d o β m w k l v c z:ℤ} (h:Measure t B j d o β m w k l v)
  (hc:c+z≤k-l) (hn:0≤c)
- (unpaid:1000000*(k-l)+1189100*l-1098466*v-78933*z<291771000000)
- (mu74:1000000*(k-l)+1148640*l-1098530*v-95867*z<285445000000)
- (wr:1000*k+275*l≤315708000+1200*v) (bd:4*β+l≤k+m) (bound:4*v+2*t+2097156+B≤10*k+4*l):
- 16*k+8*β+6*B+10*l+4*m+2*c+8*w+400<4*j+4*d+48*v+4194326:=by
+ (unpaid:1000000*(k-l)+1189100*l-1098466*v-78933*z<292461000000)
+ (mu74:1000000*(k-l)+1148640*l-1098530*v-95867*z<285939000000)
+ (mu75:1000000*(k-l)+1127000*l-1068800*v-95867*z<286478000000)
+ (ev75:k-l-z+2097166+11*v≤7*k+l)
+ (wr:1000*k+275*l≤316277000+1200*v) (bd:4*β+l≤k+m) (bound:4*v+2*t+2097156+B≤10*k+4*l):
+ 192*k+96*β+72*B+120*l+55*m+24*c+96*w+4800<48*j+48*d+604*v+50331912:=by
  obtain ⟨⟨_,_,_,_,_,_⟩,_,_,_,_,_,⟨_,_⟩|_,⟨_,_,_,_⟩,_,_,_⟩:=h<;>linarith
 end Measure
 namespace AbRow
@@ -655,7 +657,7 @@ theorem u6S (hz:z∈b.W):
  let d:ℤ:=(denominator (y.D.gj 2)).natDegree
  let c:ℤ:=(Twin.core47 (f.a z)).natDegree
  c+d≤(b.κ:ℤ)-r.l.natDegree ∧
- 1000000*((b.κ:ℤ)-r.l.natDegree)+1189100*(r.l.natDegree:ℤ)-1098466*(y.D.n3:ℤ)-78933*d<291771000000:=by
+ 1000000*((b.κ:ℤ)-r.l.natDegree)+1189100*(r.l.natDegree:ℤ)-1098466*(y.D.n3:ℤ)-78933*d<292461000000:=by
  intro y d c
  have un:=y.unpaid
  unfold uwT at un
@@ -673,7 +675,7 @@ theorem uBcp (hz:z∈b.W):
  let y:=b.row z hz
  let d:ℤ:=(denominator (y.D.gj 2)).natDegree
  (b.κ:ℤ)-r.l.natDegree-d+2097166+8*y.D.n3≤7*(b.κ:ℤ)+r.l.natDegree ∧
- 1000000*((b.κ:ℤ)-r.l.natDegree)+1175133*(r.l.natDegree:ℤ)-1103560*(y.D.n3:ℤ)-85519*d<289067000000:=by
+ 1000000*((b.κ:ℤ)-r.l.natDegree)+1175133*(r.l.natDegree:ℤ)-1103560*(y.D.n3:ℤ)-85519*d<289600000000:=by
  intro y d
  have same:cost y.D+r.l.natDegree=b.κ:=b.sameκ z hz
  have ll:r.l.natDegree=y.D.n0+y.D.n1:=by rw[y.lh,loc_deg,low_card]
@@ -698,7 +700,7 @@ theorem cheap64 (hz:z∈b.W):
  let y:=b.row z hz
  let d:ℤ:=(denominator (y.D.gj 2)).natDegree
  (b.κ:ℤ)-r.l.natDegree-d+2097166+8*y.D.n3≤7*(b.κ:ℤ)+r.l.natDegree ∧
- 1000000*((b.κ:ℤ)-r.l.natDegree)+1162566*(r.l.natDegree:ℤ)-1100485*(y.D.n3:ℤ)-89951*d<287692000000:=by
+ 1000000*((b.κ:ℤ)-r.l.natDegree)+1162566*(r.l.natDegree:ℤ)-1100485*(y.D.n3:ℤ)-89951*d<288210000000:=by
  intro y d
  have same:cost y.D+r.l.natDegree=b.κ:=b.sameκ z hz
  have ll:r.l.natDegree=y.D.n0+y.D.n1:=by rw[y.lh,loc_deg,low_card]
@@ -722,7 +724,7 @@ theorem cheap70 (hz:z∈b.W):
  let y:=b.row z hz
  let d:ℤ:=(denominator (y.D.gj 2)).natDegree
  (b.κ:ℤ)-r.l.natDegree-d+2097166+11*y.D.n3≤7*(b.κ:ℤ)+r.l.natDegree ∧
- 1000000*((b.κ:ℤ)-r.l.natDegree)+1177491*(r.l.natDegree:ℤ)-1093916*(y.D.n3:ℤ)-82106*d<290345000000:=by
+ 1000000*((b.κ:ℤ)-r.l.natDegree)+1177491*(r.l.natDegree:ℤ)-1093916*(y.D.n3:ℤ)-82106*d<290920000000:=by
  intro y d
  have same:cost y.D+r.l.natDegree=b.κ:=b.sameκ z hz
  have ll:r.l.natDegree=y.D.n0+y.D.n1:=by rw[y.lh,loc_deg,low_card]
@@ -1374,7 +1376,7 @@ theorem uAGO (hz:z∈b.W):4*(b.β z).natDegree+r.l.natDegree≤b.κ+(b.row z hz)
   have st:cost y.D+r.l.natDegree=b.κ:=b.sameκ z hz
   have d:=natDegree_mul_le (p:=f.a z) (q:=y.E)
   omega
-def ucap72 (hz:z∈b.W):ℕ:=min 123548 ((b.κ+(b.row z hz).E.natDegree+3-r.l.natDegree)/4)
+def ucap72 (hz:z∈b.W):ℕ:=min 125226 ((b.κ+(b.row z hz).E.natDegree+3-r.l.natDegree)/4)
 theorem bound5 (R:Six) (fit:b.su60 R true) (hz:z∈b.W)
  (maxb:∀w∈b.W,(b.β w).natDegree≤(b.β z).natDegree)
  (W:ℕ) (u:∀k,(R 5 k).natDegree≤2*W):
@@ -1652,8 +1654,8 @@ theorem uCoC (x:F) (R:Matrix (Fin 4) (Fin 4) K[X]) (dn:R.det≠0)
 theorem uCOY (w:Fin 4→K) (hw:∀j,w j∈b.W) (idx:Fin 4) (dn:(b.mat w b.A).det≠0)
  (x:F) (ht:0<v4 i x b.T):
  let y:=b.row _ (hw idx)
- 4*v4 i x y.J+8*v4 i x y.Δ+36*v4 i x (loc (Twin.ueZ y.D))≤
- 8*v4 i x (b.mat w b.A).det+4*v4 i x b.B+10*v4 i x r.l+3*v4 i x y.E:=by
+ 8*v4 i x y.J+16*v4 i x y.Δ+68*v4 i x (loc (Twin.ueZ y.D))≤
+ 16*v4 i x (b.mat w b.A).det+8*v4 i x b.B+20*v4 i x r.l+5*v4 i x y.E:=by
  intro y
  let u:=v4 i x (loc (Twin.ueZ y.D))
  let e:=v4 i x y.E
@@ -1751,9 +1753,9 @@ def u5l (x:F) (z:K):ℤ:=
 theorem uC7U (w:Fin 4→K) (hw:∀j,w j∈b.W) (idx:Fin 4) (dn:(b.mat w b.A).det≠0)
  (x:F) (ready:b.uARC (w idx)):
  let y:=b.row _ (hw idx)
- 4*v4 i x y.J+8*v4 i x y.Δ+36*v4 i x (loc (Twin.ueZ y.D))+8*∑k,b.u5l x (w k)≤
- 8*v4 i x (b.mat w b.A).det+4*v4 i x b.B+10*v4 i x r.l+3*v4 i x y.E+
- 8*v4 i x (p.BB (w idx))+32*b.u5l x (w idx):=by
+ 8*v4 i x y.J+16*v4 i x y.Δ+68*v4 i x (loc (Twin.ueZ y.D))+16*∑k,b.u5l x (w k)≤
+ 16*v4 i x (b.mat w b.A).det+8*v4 i x b.B+20*v4 i x r.l+5*v4 i x y.E+
+ 16*v4 i x (p.BB (w idx))+64*b.u5l x (w idx):=by
  intro y
  have pos:=vnn i x b.T
  have pw:=vnn i x (p.BB (w idx))
@@ -1783,7 +1785,7 @@ theorem uC7U (w:Fin 4→K) (hw:∀j,w j∈b.W) (idx:Fin 4) (dn:(b.mat w b.A).det
  have hh:=y.uCYj i x nt nm (p.fn g _ y.hz) (le_of_eq gg.symm) cond
  have cost (j d w e a u:ℤ) (m:4*d+2*j≤2*e+4*u+4*a) (ha:a≤w)
    (hn:0≤u) (he:0≤e) (lo:e-1≤4*u) (even:j%2=0):
-   4*j+8*d≤3*e+8*w+32*u:=by
+   8*j+16*d≤5*e+16*w+64*u:=by
   by_cases hu:u=0 <;> omega
  have ep:=vnn i x y.E
  have ub:0≤u idx:=by rw[gg];exact le_min (vnn ..) (vnn ..)
@@ -1992,7 +1994,7 @@ end
 namespace Batch
 variable (b:Batch g p i) {z:K}
 theorem pick60 (hq:q=1∨q=2) (H:K[X]) (hn:H≠0) (hd:H.natDegree≤5000000):
- ∃U⊆b.W,2200000000≤U.card∧∀z∈U,∀x:F,v4 i x b.T=0→0<v4 i x (p.FF z)→(H.map i).eval x≠0:=by
+ ∃U⊆b.W,2300000000≤U.card∧∀z∈U,∀x:F,v4 i x b.T=0→0<v4 i x (p.FF z)→(H.map i).eval x≠0:=by
  have ff:ueG S 2 p.FF:=by
   apply ((ueG.const (S:=S) (p.A 0)).add ((ueG.scalar q).mul (ueG.const (p.A 1)))).mono
   omega
@@ -2214,7 +2216,7 @@ theorem uBOA (R:Six) (good:b.su60 R true):
  have kd:=mdeg60 b.k
  constructor
  ·have βd:=b.βdg hz
-  have ud:b.ucap72 hz≤123548:=min_le_left _ _
+  have ud:b.ucap72 hz≤125226:=min_le_left _ _
   apply (natDegree_add_le Q0 (b.k.m*P0)).trans
   have ma:(b.k.m*P0).natDegree≤b.k.m.natDegree+P0.natDegree:=natDegree_mul_le
   omega
@@ -2294,12 +2296,12 @@ theorem vals60 {z:K} (hz:z∈b.W) (L:Col)
 end
 section
 theorem uBdc (hq:q=1∨q=2):
- ∃U⊆b.W,2200000000≤U.card∧∀w:Fin 4→K,(∀j,w j∈U)→(b.mat w b.u).det=0:=by
+ ∃U⊆b.W,2300000000≤U.card∧∀w:Fin 4→K,(∀j,w j∈U)→(b.mat w b.u).det=0:=by
  by_cases aa:∀w:Fin 4→K,(∀j,w j∈b.W)→(b.mat w b.u).det=0
  ·exact ⟨_,Finset.Subset.refl _,by have:=b.card;omega,aa⟩
  push Not at aa
  obtain ⟨w,hw,nw⟩:=aa
- suffices ∃U⊆b.W,2200000000≤U.card∧∀z∈U,b.uARC z by
+ suffices ∃U⊆b.W,2300000000≤U.card∧∀z∈U,b.uARC z by
   obtain ⟨U,sub,card,red⟩:=this
   exact ⟨U,sub,card,b.four_zero sub red⟩
  by_cases n:p.B 1=0
@@ -2319,7 +2321,7 @@ theorem uBdc (hq:q=1∨q=2):
  rw[update,eq_pt] at t
  exact t
 theorem pencil (hq:q=1∨q=2):Nonempty (Pen b):=by
- have gd (z:K) (hz:z∈b.W) (e:K[X]) (da:e∣b.u z) (db:e∣b.β z):e.natDegree≤54032:=by
+ have gd (z:K) (hz:z∈b.W) (e:K[X]) (da:e∣b.u z) (db:e∣b.β z):e.natDegree≤56388:=by
   rw[b.ue hz] at da
   rw[b.βe hz] at db
   exact ((b.row z hz).ldiv _ _ da db).1
@@ -2341,12 +2343,12 @@ theorem pencil (hq:q=1∨q=2):Nonempty (Pen b):=by
  obtain ⟨P,ps,pc,pe⟩:=pr.uABx i (Finset.Subset.refl V)
    (Finset.card_pos.mp (by omega)) rn Ndom
  rw[udu] at pc
- have bigP:2185000000≤P.card:=by rcases hq with h|h<;>rw[h] at pc<;>norm_num at pc<;>omega
+ have bigP:2285000000≤P.card:=by rcases hq with h|h<;>rw[h] at pc<;>norm_num at pc<;>omega
  let M:=fun j=>(L j).natDegree
- obtain ⟨t,_,big⟩:∃t∈Finset.range 54033,40099<(P.filter fun j=>M j=t).card:=by
+ obtain ⟨t,_,big⟩:∃t∈Finset.range 56389,40099<(P.filter fun j=>M j=t).card:=by
   by_contra! h
   have g:=Finset.sum_le_sum h
-  rw[←Finset.card_eq_sum_card_fiberwise (s:=P) (t:=Finset.range 54033) (f:=M)
+  rw[←Finset.card_eq_sum_card_fiberwise (s:=P) (t:=Finset.range 56389) (f:=M)
     (fun {j} hj=>Finset.mem_range.mpr (by have:=(eq j (ps hj)).1;unfold M;omega)),
     Finset.sum_const,Finset.card_range,smul_eq_mul] at g
   omega

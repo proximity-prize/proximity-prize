@@ -2,7 +2,6 @@ import ProximityPrize.SubmissionBinaryLower.TreePack85
 import ProximityPrize.SubmissionBinaryLower.Arrays85
 import ProximityPrize.SubmissionBinaryLower.Props85
 import ProximityPrize.SubmissionBinaryLower.CompanionNs72
-local macro "om955" xs:ident* : tactic => `(tactic| (clear * - $xs*; omega))
 set_option Elab.async false
 set_option linter.all false
 open ProximityPrize.SubmissionBinaryLower.Ar85
@@ -17,6 +16,8 @@ open ucs
 open ProximityPrize.SubmissionBinaryLower.IntSum67
 set_option maxRecDepth 19000
 private def bKA:=tree85 jP (fun i=>[jGAXq,jGAXr,jGm,jGg7,jGAXs,jGAXt,jGg8,jGKb,jGAY,jGBn,jGg9,jGRT,jGDQ,jGAXu,jGAXv,jGhA,jGAXw,jGAXx,jGAXy,jGKc,jGAXz,jGAX0,jGhB,jGRU,jGAX2,jGAX3,jGAX6,jGAX7,jGAX8,jGAX9,jGhD,jGG0,jGa,jGAYA,jGAYB,jGAYC,jGhE,jGAYD,jGAYE,jGg,jGhF,jGAYF,jGAYG,jGAZ,jGEl,jGAYH,jGA3,jGRV,jGhH,jGAYI,jGAYJ,jGKd,jGG1,jGAYK,jGEm,jGRW,jGEn,jGAYL,jGAYM,jGAYN,jGAYO,jGBK,jGG2,jGAYP,jGAYQ,jGAYR,jGz,jGD,jGRX,jGC,jGKe,jGhJ,jGhM,jGhN,jGhO,jGBL,jGAYT,jGhQ,jGKf,jGhI,jGhR,jGEo,jGhS,jGhT,jGhV,jGhW,jGAYV,jGAYW,jGAYX,jGhP,jGG3,jGRY,jGAYY,jGhX,jGAM,jGKg,jGAYZ,jGAB,jGBo,jGhY,jGAYa,jGAYb,jGAYc,jGAYd,jGKh,jGG4,jGhZ,jGKi,jGAYe,jGAYf,jGAYg,jGAYh,jGAYi,jGAYj,jGha,jGRZ,jGG5,jGAYk,jGAYl,jGRa,jGKj,jGAYm,jGBp,jGAYn,jGAYo,jGAYp,jGRb,jGF,jGG6,jGhb,jGAYr,jGAYs,jGAYt,jGAYu,jGAYv,jGAYw,jGhc,jGRc,jGG7,jGDS,jGAYx,jGhd,jGAYy,jGAYz,jGB,jGAY0,jGhf,jGKk,jGAY1,jGAY2,jGAY3,jGAY4,jGAY5,jGKl,jGEp,jGDR,jGhe,jGV,jGAY6,jGKm,jGKn,jGAY7,jGAY8,jGAY9,jGhg,jGAZA,jGAZB,jGAZD,jGAZE,jGAZF,jGAZG,jGAZH,jGAZI,jGAZJ,jGhi,jGAZK,jGAZL,jGAZM,jGAZN,jGAZO,jGAZP,jGAZQ,jGAZR,jGAZS,jGAZT,jGhU,jGAZU,jGAZV,jGAZW,jGAZX,jGAZY,jGAZa,jGAZb,jGAZc,jGKo,jGhk,jGAZd,jGhj,jGhl,jGAZe,jGRd,jGAZk,jGAZl,jGAZm,jGAZn,jGhm,jGAZo,jGAZp,jGAZq,jGAZr,jGAZt,jGAZu,jGAZv,jGKp,jGAZw,jGG8,jGAZx,jGhn,jGAZy,jGRe,jGAZz,jGho,jGAZ0,jGG9,jGAZ1,jGAZ2,jGAZ3,jGAZ4,jGAZ5,jGDT,jGRf,jGAZ6,jGAZ7,jGAZ8,jGAZ9,jGhp,jGAaA,jGAYq,jGhq,jGAaB,jGRg,jGBM,jGP,jGAaC,jGAaD,jGAaE,jGAaF,jGAaG,jGAaH,jGHA,jGKq,jGAaI,jGAu,jGAaJ,jGAaK,jGAaL,jGKr,jGKs,jGEr,jGBq,jGAaM,jGAaN,jGhr,jGAaO,jGAaP,jGAaQ,jGAaR,jGAaS,jGAaT,jGKt,jGAaU,jGAaV,jGAaW,jGAaX,jGhs,jGAaY,jGAaa,jGht,jGAab,jGAac,jGKu,jGAad,jGhu,jGhv,jGAae,jGhw,jGAaf,jGRi,jGAag,jGhx,jGRj,jGRk,jGAah,jGAa,jGAai,jGAaj,jGhy,jGh,jGhz,jGAak,jGKv,jGAal,jGAam,jGAan,jGRl,jGAao,jGKw,jGb,jGh0,jGAZj,jGAap,jGRm,jGAaq,jGAar,jGRh,jGAaZ,jGAas,jGAat,jGAZf,jGAZg,jGAZh,jGAZi,jGAau,jGh1,jGAav,jGKx,jGh2,jG7,jGh3,jGAaw,jGh4,jGAax,jGh5,jGAay,jGhG,jGAaz,jGAa0,jGAa1,jGBr,jGBN,jGAa2,jGEs,jGAa3,jGh6,jGRn,jGAX1,jGAa4,jGAa5,jGh7,jGEt,jGAa6,jGAa7,jGAa8,jGAa9,jGAbA,jGAbB,jGhh,jGAbC,jGAbD,jGRo,jGAbE,jGAbF,jGAbH,jGAbI,jGRp,jGAbJ,jGRq,jGh8,jGAbK,jGEu,jGAbL,jGAX4,jGAb,jGh9,jGiA,jGhL,jGAbM,jGAbN,jGAbO,jGAbG,jGiB,jGRr,jGAbP,jGRs,jGAbS,jGAbT,jGAbU,jGAbW,jGAbX,jGAbY,jGAbZ,jGAba,jGRt,jGAbb,jGAbc,jGAbd,jGAbe,jGAbf,jGAbg,jGAbh,jGAbi,jGAbj,jGhC,jGiC,jGiD,jGA4,jGAbk,jGAbl,jGS,jGiE,jGiF,jGAbm,jGAbn,jGAbo,jGRu,jGAbp,jGEq,jGAbr,jGAbs,jGAbt,jGAbu,jGAbv,jGAbw,jG8,jGiG,jGKz,jGAbx,jGiH,jGHC,jGEv,jGRv,jGiI,jGAby,jGRw,jGAbz,jGiJ,jGAb0,jGRx,jGiK,jGK0,jGAb1,jGiL,jGK1,jGRy,jGiM,jGAb2,jGEw,jGAb3,jGRz,jGAb4,jGAb5,jGAb6,jGiN,jGiO,jGKy,jGAb7,jGiP,jGR0,jGAb9,jGHD,jGAcA,jGAcB,jGAcC,jGw,jGAcD,jGAcE,jGEx,jGHE,jGiQ,jGiR,jGiS,jGiT,jGEy,jGAcG,jGiU,jGAcH,jGiV,jGK2,jGK3,jGiW,jGiX,jGia,jGHF,jGDV,jGEz,jGib,jGR2,jGK4,jGK5,jGAcK,jGK6,jGBs,jGR3,jGAcM,jGR1,jGR4,jGie,jGif,jGih,jGii,jGic,jGAcL,jGAcN,jGAc,jGK7,jGAcO,jGAcI,jGAcP,jGAcQ,jGAcR,jGAcS,jGAcT,jGAcU,jGR5,jGAcV,jGAcW,jGAcX,jGAcY,jGAcZ,jGAca,jGAcb,jGE0,jGAcc,jGAcd,jGAce,jGAcf,jGij,jGAcg,jGAch,jGik,jGAci,jGAcj,jGil,jGAck,jGAcl,jGAcm,jGAcn,jGDU,jGAco,jGAcp,jGAcq,jGR6,jGim,jGiY,jGiZ,jGin,jGAcr,jGio,jGAcs,jGAct,jGAcu,jGip,jGAcv,jGAcw,jGAcx,jGAcy,jGAcz,jGi,jGHG,jGAc0,jGAc1,jGAc2,jGAc3,jGAc4,jGAc5,jGAc6,jGAc7,jGAc8,jGAc9,jGAdA,jGAdB,jGAbQ,jGAdC,jGAbV,jGAdD,jGAdE,jGAdF,jGAdG,jGAdH,jGAdI,jGAdJ,jGAdK,jGAdL,jGiq,jGAdM,jGAdN,jGAdP,jGAdQ,jGir,jGAdR,jGK8,jGCc,jGR7,jGBt,jGAdS,jGAdT,jGAdU,jGR8,jGK9,jGAdV,jGDW,jGAdW,jGAdX,jGis,jGit,jGAdb,jGAdc,jGAdd,jGAde,jGAdf,jGiu,jGAdg,jGAdh,jGLA,jGAdi,jGAdj,jGAdZ,jGAdk,jGAda,jGAdl,jGLB,jGAdm,jGiv,jGAdn,jGAdo,jGAdp,jGAdq,jGAdr,jGAds,jGAdY,jGiw,jGix,jGAdt,jGAdu,jGAdv,jGAdw,jGAdx,jGR9,jGE1,jGAdy,jGHB,jGiy,jGAdz,jGLC,jGiz,jGi0,jGHH,jGAd0,jGAd1,jGi1,jGAb8,jGSA,jGAd2,jGLD,jGAbq,jGSB,jGAd3,jGi2,jGAd4,jGAd5,jGAd6,jGAd7,jGAd8,jGAd9,jGhK,jGAeA,jGSC,jGSD,jGAeB,jGLE,jGAeC,jGAeD,jGBu,jGAeE,jGAeF,jGAeG,jGAeH,jGAeI,jGAeJ,jGAcJ,jGi3,jGSE,jGAeK,jGAeL,jGAeM,jGAeN,jGAeO,jGSF,jGSG,jGAeP,jGAeQ,jGAeR,jGAeS,jGi4,jGAeU,jGi5,jGAeV,jGAeW,jGAeX,jGAeY,jGAeZ,jGAeT,jGi6,jGAea,jGAeb,jGAec,jGi7,jGAed,jGAee,jGAef,jGSH,jGAeg,jGAeh,jGSI,jGAei,jGAej,jGid,jGAek,jGAel,jGAem,jGAen,jGAeo,jGAep,jGig,jGAeq,jGAer,jGAes,jGAet,jGi8,jGAeu,jGAev,jGAew,jGAex,jGAey,jGAez,jGAe0,jGAe1,jGLF,jGi9,jGSJ,jGAe2,jGAe3,jGAcF,jGSK,jGAe4,jGAe5,jGAe6,jGAe7,jGAe8,jGAe9,jGjA,jGAfA,jGAfB,jGAfC,jGHI,jGAfD,jGAfE,jGAfF,jGAfG,jGAfH,jGAfI,jGAfJ,jGAfK,jGAfL,jGAfM,jGjB,jGAfN,jGAfO,jGAfP,jGAfQ,jGAfR,jGjC,jGAfS,jGAfT,jGSL,jGAfU,jGAfV,jGjD,jGAfW,jGAfX,jGAfY,jGE2,jGAfZ,jGAfa,jGLG,jGjE,jGCd,jGjF,jGAfb,jGjG,jGAfc,jGAfd,jGAfe,jGSM,jGAff,jGjH,jGAfg,jGAfh,jGAfi,jGjI,jGAfj,jGAfk,jGAfl,jGAfm,jGAfn,jGAfo,jGLH,jGAfp,jGLI,jGAfq,jGAfr,jGjJ,jGAfs].getD i jGAXq) (fun i=>[(wEO),((fun t=>jD (t%268435456) (t >>> 28))),(wKc),(wM7),(wM2),(wMR),(wER),(wCO),(wDB),(wYj),(wCE),(wOq),(wD8),(wBe),(wBf),(wY7),(wSv),(wTP),(wQ1),(wHP),(wA9),(wIb),(wO1),(wBz),(wE4),(wIN),(wEr),(wB5),(wD4),(wPY),(wKI),(wOn),(wAo),(wFS),(wD2),(wOs),(wJ3),(wKh),(wKk),(wMU),(wFU),(wBP),(wIZ),(wMQ),(wMZ),(wIY),(wCY),(wFR),(wGl),(wLJ),(wAH),(wIX),(wAq),(wUa),(wZ6),(wVz),(wBj),(wHr),(wOE),(wKB),(wOg),(wB0),(wKA),(wJW),(wBi),(wIR),(wDq),(wC0),(wB4),(wJ0),(wQN),(wQF),(wEd),(wJP),(wSl),(wDd),(wSZ),(wLU),(wKp),(wG9),(wHp),(wCd),(wGR),(wEo),(wXa),(wBC),(wBn),(wIi),(wJe),(wBy),(wG1),(wH2),(wMy),(wE6),(wPu),(wWX),(wCk),(wP3),(wFQ),(wE5),(wAh),(wG3),(wBO),(wEE),(wBl),(wCG),(wCu),(wGo),(wFg),(wCt),(wD3),(wGY),(wNJ),(wOi),(wNu),(wLq),(wFN),(wZW),(wRU),(wFt),(wVG),(wBw),(wDU),(wZf),(wOw),(wCf),(wEV),(wQh),(wHn),(wMS),(wUj),(wEx),(wJ8),(wD7),(wEP),(wHs),(wAT),(wCq),(wG6),(wFV),(wO5),(wI4),(wD1),(wEh),(wDG),(wA3),(wDo),(wDf),(wNE),(wIg),(wBS),(wMs),(wBX),(wAa),(wHg),(wbf),(wNz),(wBT),(wX),(wF0),(wBV),(wId),(wFu),(wIS),(wbN),(wAd),(wAs),(wGV),(wBg),(wSh),(wLW),(wBY),(wMK),(wWb),(wAu),(wJj),(wMF),(wAx),(wDz),(wJZ),(wPG),(wJv),(wKJ),(wAG),(wJ9),(wCT),(wAV),(wRB),(wDH),(wAk),(wFP),(wI1),(wWS),(wbh),(wBo),(wEG),(wE3),(wDF),(wHw),(wAK),(wRL),(wJ4),(wGj),(wSu),(wJ),(wHT),(wSe),(wbt),(wFc),(wBd),(wDu),(wAF),(wU),(wET),(wGF),(wK),(wBk),(wOD),(wJC),(wOj),(wAw),(wVJ),(wGq),(wBK),(wYR),(wZ),(wPA),(wCy),(wC8),(wBE),(wPc),(wW),(wLI),(wAN),(wAB),(wAX),(wDg),(wCS),(wCr),(wAD),(wAA),(wIk),(wPH),(wLG),(wDs),(wAJ),(wWD),(wA0),(wGB),(wF9),(wCJ),(wCH),(wFJ),(wT),(wGS),(wFB),(wNC),(wHN),(wCg),(wAg),(wM),(wEc),(wC4),(wAc),(wFv),(wAl),(wAP),(wAZ),(wB3),(wBa),(wA4),(wWh),(wAI),(wJ6),(wCA),(wPV),(wJk),(wS),(wCV),(wPL),(wDe),(wMJ),(wZG),(wBI),(wIj),(wVI),(wEa),(wDc),(wI3),(wMH),(wO3),(wRe),(wBJ),(wEA),(wOu),(wFL),(wOp),(wBb),(wAU),(wAt),(wLP),(wDw),(wZ0),(wFW),(wCc),(wBA),(wH3),(wIe),(wAE),(wIc),(wHK),(wSY),(wbb),(wEN),(wV6),(wQI),(wA8),(wCR),(wYh),(wOr),(wSd),(wKF),(wOf),(wRP),(wIW),(wNp),(wKl),(wHf),(wUV),(wGd),(wIf),(wDE),(wIJ),(wIp),(wKC),(wLX),(wDt),(wCI),(wYs),(wFs),(wJd),(wMv),(wLm),(wE8),(wUl),(wXK),(wSV),(wM1),(wXQ),(wFd),(wJp),(wCP),(wV),(wE7),(wbp),(wHv),(wGW),(wAQ),(wQB),(wDO),(wQR),(wJo),(wMz),(wJa),(wCl),(wFZ),(wOC),(wB8),(wHx),(wAS),(wbc),(wWF),(wTK),(wNL),(wS7),(wGD),(wJh),(wS0),(wbo),(wNF),(wYl),(wCs),(wUm),(wKm),(wQk),(wUg),(wSm),(wUM),(wDj),(wWw),(wKs),(wTX),(wB6),(wKz),(wI7),(wEB),(wCx),(wUL),(wEe),(wNA),(wIn),(wB7),(wEJ),(wCn),(wBB),(wHe),(wDk),(wKf),(wAm),(wbR),(wRS),(wMc),(wNn),(wRT),(wFw),(wMb),(wBh),(wQG),(wFy),(wSi),(wCb),(wCz),(wO6),(wCa),(wWP),(wT5),(wYU),(wM8),(wUF),(wVP),(wMa),(wBM),(wCU),(wPe),(wRQ),(wRR),(wRf),(wbg),(wG7),(wMw),(wEk),(wLL),(wSp),(wF8),(wKj),(wXP),(wKr),(wA),(wZS),(wAb),(wB1),(wHo),(wZd),(wUy),(wLT),(wQb),(wb3),(wKK),(wRd),(wS9),(wM9),(wK3),(wF2),(wYd),(wYk),(wbn),(wYb),(wQL),(wb4),(wHl),(wEF),(waE),(wLR),(waF),(wW8),(wAW),(wUW),(wNo),(wH0),(wRq),(wZg),(wV3),(wLO),(wLi),(wba),(wZH),(wWv),(wMM),(wHa),(wAO),(wDL),(wBs),(wLN),(wNx),(wGn),(wG4),(wDm),(wEg),(wAy),(wKg),(wCj),(wKi),(wAC),(wOI),(wCN),(wEC),(wIH),(wI5),(wYi),(wUv),(wHO),(wZj),(wUT),(wOt),(wSr),(wHY),(wJz),(wDN),(wGA),(wCW),(wBR),(wGa),(wPh),(wVp),(wBW),(wXn),(wKx),(wW2),(wMk),(wQa),(wKy),(wC),(wWI),(wT6),(wO9),(wFA),(wEv),(wO0),(wDp),(wO8),(wDS),(wbL),(wDR),(wb1),(wTi),(wCm),(wIU),(wbA),(wOP),(wR2),(wFh),(waV),(wJ1),(wHz),(wW5),(wVv),(wYt),(wI2),(wTI),(wNq),(wMu),(wMx),(wJc),(wbS),(wZq),(wDb),(wOJ),(wQX),(wOz),(wWK),(wWV),(wDT),(wNI),(wZm),(wGG),(wRx),(wXT),(wWE),(wPI),(wUr),(kP 13 8),(wUk),(wRJ),(wYp),(wTC),(wLK),(wBD),(wSk),(wBm),(wCF),(wGe),(wXc),(wbW),(wS4),(wFi),(wUX),(wXA),(wWJ),(wDX),(wOK),(wIQ),(wEf),(wC6),(wNZ),(wNm),(wOm),(wMP),(wMW),(wJY),(wBq),(wJx),(wM0),(wSq),(wDh),(wFM),(waW),(wXB),(wWL),(wBu),(wQA),(wKO),(wQ5),(wMt),(wRK),(wUi),(wNr),(wDr),(wHm),(wK5),(wMI),(wAv),(wD0),(wEy),(wBr),(wYW),(wFH),(wTN),(wLY),(wEb),(wA2),(wR9),(wCp),(wRw),(wH4),(wSg),(wbE),(wVC),(wKn),(wJl),(wJy),(wEU),(wX2),(wPB),(wNe),(wYr),(wMD),(wIm),(wN8),(wRF),(wPq),(wYX),(wG2),(wRz),(wQP),(wbB),(wT7),(wBc),(wNb),(waL),(wJR)].getD i (wEO)) (wEO) 8 10 10
+private theorem _c1_0edc (c1 c2 x : ℤ) (h : c1 + 1 = c2) : 0 ≤ c1 - x ∨ 0 ≤ x - c2 := by omega
+
 set_option maxHeartbeats 140000000 in
 private theorem uDxq {k l s a d o z i b yy R H T v g e m π₀ xr yr uu zz y g₁ zd P rA rB rC:ℤ}
  (M:0≤ i)
@@ -259,179 +260,180 @@ theorem r73ns (r:Cell .ns o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  have reuse70:=r70ns r pr common67
  have reuse71:=r71ns r pr common67
 
+ have _pol : (o - l) % 2 = 0 := by clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5; omega
  refine uDxq (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (v:=v) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (y:=y) (g₁:=g₁) (zd:=zd) (P:=P) (rA:=((-yy+g)%2)) (rB:=((xr)%2)) (rC:=((yr)%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
- ·(om955 r0)
- ·(om955 r3)
- ·(om955 r0)
- ·(om955 r0)
- ·(om955 r34)
- ·(om955 r35)
- ·(om955 hh)
- ·(om955 r5)
- ·(om955 r5)
- ·(om955)
- ·(om955)
- ·(om955 r9)
- ·(om955 r10 r8)
- ·(om955 r11)
- ·(om955 r11 r9)
- ·(om955 r15 r18)
- ·(om955 r15 r18)
- ·(om955 r13)
- ·(om955 r13)
- ·(om955 r28)
- ·(om955 r6 r7)
- ·(om955 r27)
- ·(om955 r17)
- ·(om955 yr0)
- ·(om955 r43)
- ·(om955 r44)
- ·(om955 r46 r7 r8)
- ·(om955 r38)
- ·(om955 r12 r8)
- ·(om955 r10 r12 r8 r9)
- ·(om955 r10 r21 r8 r9)
- ·(om955 r18 r25)
- ·(om955 r18 r19 r42)
- ·(om955 ex)
- ·(om955 ex)
- ·(om955 ey)
- ·(om955 ey)
- ·(om955 eu)
- ·(om955 eu)
- ·(om955 ez)
- ·(om955 ez)
- ·(om955 tx)
- ·(om955 ty)
- ·(om955 tu)
- ·(om955 tv)
- ·(om955 tw)
- ·(om955 nonzero)
- ·(om955 r45)
- ·(om955)
- ·(om955 r32)
- ·(om955)
- ·(om955 r45)
- ·(om955 r26)
- ·(om955 r26)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r0)
- ·(om955 r29 r0)
- ·(om955 r29 r18 r0)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32)
- ·(om955)
- ·(om955 common67)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955)
- ·(om955)
- ·(om955)
- ·(om955)
- ·(om955 r32)
- ·(om955 r20 r8)
- ·(om955 red)
- ·(om955 reuse60)
- ·(om955 reuse65)
- ·(om955 reuse70)
- ·(om955 reuse71)
+ ·clear * - r0;omega
+ ·clear * - r3;omega
+ ·clear * - r0;omega
+ ·clear * - r0;omega
+ ·clear * - r34;omega
+ ·clear * - r35;omega
+ ·clear * - hh;omega
+ ·clear * - r5;omega
+ ·clear * - r5;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - r9;omega
+ ·clear * - r10 r8;omega
+ ·clear * - r11;omega
+ ·clear * - r11 r9;omega
+ ·clear * - r15 r18;omega
+ ·clear * - r15 r18;omega
+ ·clear * - r13;omega
+ ·clear * - r13;omega
+ ·clear * - r28;omega
+ ·clear * - r6 r7;omega
+ ·clear * - r27;omega
+ ·clear * - r17;omega
+ ·clear * - yr0;omega
+ ·clear * - r43;omega
+ ·clear * - r44;omega
+ ·clear * - r46 r7 r8;omega
+ ·clear * - r38;omega
+ ·clear * - r12 r8;omega
+ ·clear * - r10 r12 r8 r9;omega
+ ·clear * - r10 r21 r8 r9;omega
+ ·clear * - r18 r25;omega
+ ·clear * - r18 r19 r42;omega
+ ·clear * - ex;omega
+ ·clear * - ex;omega
+ ·clear * - ey;omega
+ ·clear * - ey;omega
+ ·clear * - eu;omega
+ ·clear * - eu;omega
+ ·clear * - ez;omega
+ ·clear * - ez;omega
+ ·clear * - tx;omega
+ ·clear * - ty;omega
+ ·clear * - tu;omega
+ ·clear * - tv;omega
+ ·clear * - tw;omega
+ ·clear * - nonzero;omega
+ ·clear * - r45;omega
+ ·clear * - ;omega
+ ·clear * - r32;omega
+ ·clear * - ;omega
+ ·clear * - r45;omega
+ ·clear * - r26;omega
+ ·clear * - r26;omega
+ ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
+ ·clear * - h2 h4;omega
+ ·clear * - r0;omega
+ ·clear * - r29 r0;omega
+ ·clear * - r29 r18 r0;omega
+ ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
+ ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
+ ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
+ ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
+ ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
+ ·clear * - r32;omega
+ ·clear * - ;omega
+ ·clear * - common67;omega
+ ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
+ ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
+ ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
+ ·clear * - h4;omega
+ ·exact _c1_0edc _ _ _ rfl
+ ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
+ ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
+ ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
+ ·clear * - _pol;omega
+ ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
+ ·clear * - r32 h1;omega
+ ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
+ ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
+ ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
+ ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
+ ·clear * - h5;omega
+ ·clear * - h5;omega
+ ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
+ ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - r32;omega
+ ·clear * - r20 r8;omega
+ ·clear * - red;omega
+ ·clear * - reuse60;omega
+ ·clear * - reuse65;omega
+ ·clear * - reuse70;omega
+ ·clear * - reuse71;omega
  ·exact r72ns r pr common67
  ·exact reuse67
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5 r26)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5 r26)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5 r26)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5 r26)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5 r26)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
- ·(om955 r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5)
+ ·clear * -;omega
+ ·clear * - r32 r45;omega
+ ·clear * -;omega
+ ·clear * - r45 h4 _pol;omega
+ ·clear * -;omega
+ ·clear * - _pol;omega
+ ·clear * - h2;omega
+ ·clear * -;omega
+ ·clear * - _pol;omega
+ ·clear * - r26;omega
+ ·clear * - r32 r45;omega
+ ·clear * - r32 r45;omega
+ ·clear * - r26 r32;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * - r32;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
+ ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
+ ·clear * -;omega
+ ·clear * - r45;omega
+ ·clear * - r32 r45;omega
+ ·clear * - h2;omega
+ ·clear * -;omega
+ ·clear * - h5;omega
+ ·clear * - r32 r45 h5;omega
+ ·clear * - r32 r45 h5;omega
+ ·clear * - h5;omega
+ ·clear * - r32 r45 h5;omega
+ ·clear * - r26;omega
+ ·exact _c1_0edc _ _ _ rfl
+ ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
+ ·clear * -;omega
+ ·exact _c1_0edc _ _ _ rfl
+ ·clear * - h5;omega
+ ·exact _c1_0edc _ _ _ rfl
+ ·clear * - h4;omega
+ ·clear * - h5;omega
+ ·clear * - r32 r45 h5;omega
+ ·clear * -;omega
+ ·clear * - r45 h5;omega
+ ·clear * - h2;omega
+ ·clear * - r45 h5;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * - r32 h5;omega
+ ·exact _c1_0edc _ _ _ rfl
+ ·clear * - h2;omega
+ ·clear * -;omega
+ ·clear * - r26 r45;omega
+ ·clear * -;omega
+ ·clear * - r45 h5;omega
+ ·clear * - r32 h5;omega
+ ·clear * - r45;omega
+ ·clear * - h2;omega
+ ·clear * - h2;omega
+ ·clear * - h2;omega
+ ·clear * - h2;omega
+ ·clear * - r45;omega
+ ·clear * - r26 r45;omega
+ ·clear * - h2;omega
+ ·exact _c1_0edc _ _ _ rfl
+ ·clear * -;omega
+ ·clear * - h4 _pol;omega
+ ·clear * - r32 h5;omega
+ ·clear * -;omega
+ ·clear * - r45;omega
+ ·clear * -;omega
+ ·clear * - h2;omega
+ ·clear * -;omega
+ ·clear * - r32;omega
+ ·clear * - h0;omega
+ ·clear * - h4;omega
+ ·clear * - h2;omega
 end ProximityPrize.SubmissionBinaryLower.ubQ.Cp60

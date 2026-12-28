@@ -25,7 +25,7 @@ theorem uA9U (A:NativeAlphaData s p q R T)
   let y:ℤ:=U.natDegree
   let z:ℤ:=B.den.natDegree
   let H:ℤ:=((2^j:ℕ):ℤ)
-  (∀k:ℤ,k=1024∨k=4096→4*z+k≤y→
+  (∀k:ℤ,k=1024∨k=2048∨k=4096→4*z+k≤y→
    (∀i,4*H*((e.map jK*hasseDeriv i (J.map jK)+J.map jK*hasseDeriv i (e.map jK)).natDegree:ℤ)
      ≤8*z+(y-4*z-k))→k≤d)→ min H 2048=64→Cases z y (Mass (A.secondG B) U sites) d:=by
  intro U y z H reb hh
@@ -34,8 +34,8 @@ theorem uA9U (A:NativeAlphaData s p q R T)
   have h:(2:ℕ)^j=2^6:=by exact_mod_cast hp
   exact Nat.pow_right_injective (by decide:2>(1:ℕ)) h
  subst j
- by_cases big:13568≤y
- ·exact Or.inr (.inl big)
+ by_cases big:16384≤y
+ ·exact ⟨Or.inr (.inl (by omega)),Or.inr (.inl big)⟩
  have ld: (linear emb low6).natDegree=128:=udv emb low6 7 ujt.1 ujt.2
  have hd: (linear emb high6).natDegree=8192:=udv emb high6 13 unA.1 unA.2
  obtain ⟨S,a,f,ej,_,dy,_,dz,bound⟩:=uAHP A B 6 J e jn en gd ed num sites low6 high6 8192

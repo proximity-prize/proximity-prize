@@ -2751,7 +2751,7 @@ theorem ink4 (t:Core g 4) (hp:g.Prim) (B:ℕ) (hn:g.h≠0) (m:Measure L) (f:Fact
  exact k.trans b.2
 end Curve
 def Rate (d:Deck L) (n r e:ℕ):Prop:=
- 5*(d.cost+3050000000*(if n=0 then 1 else 0)+1420000000*(if n=1∨n=2 then 1 else 0))+10000^2*e ≤
+ 5*(d.cost+3050000000*(if n=0 then 1 else 0)+1420000000*(if n=1∨n=2 then 1 else 0))+10000^2*(e+(if n=3 then 8 else 0)) ≤
  10000^2*(4*r+45+21*(if n≤2 then 1 else 0))+5*(3870250000+3229750000*(if n=5 then 1 else 0))
 theorem inkN0 {e:ℕ} (d:Deck L) (n r:ℕ) (nn:n≤3)
   (b:5*d.cost+10000^2*e≤10000^2*(4*r+25)+5*(40500^2+2*(10000*n*40500))):Rate d n r e:=by
@@ -2762,7 +2762,7 @@ theorem uCOV (b q y r:ℕ) (v:q^2+8*b*q+5*b^2=y):
 theorem inkN4 {e:ℕ} (d:Deck L) (r:ℕ)
   (b:5*d.cost+10000^2*e≤10000^2*(4*r+25)+5*(30500^2+2*(10000*4*30500))+5*(10000^2*9)):
   Rate d 4 r e:=by
- simp only[Rate,show ¬(4:ℕ)=0 by decide,show ¬((4:ℕ)=1∨4=2) by decide,show ¬(4:ℕ)≤2 by decide,
+ simp only[Rate,show ¬(4:ℕ)=3 by decide,show ¬(4:ℕ)=0 by decide,show ¬((4:ℕ)=1∨4=2) by decide,show ¬(4:ℕ)≤2 by decide,
   ite_false,mul_zero,add_zero]
  apply le_trans b
  rw[ite_eq_right (by decide:(4:ℕ)≠5),mul_zero,add_zero]

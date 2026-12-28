@@ -38,9 +38,9 @@ private theorem uAvD {F:Type*} [Field F] [CharP F 2] (p:F[X]) (pn:p≠0):
  exact Int.ofNat_le.mpr (Polynomial.natDegree_le_of_dvd dv pn)
 private theorem uCED (D:ubN)
   (aCap:((D.gj 2).natDegree:ℤ)≤(D.W_F:ℤ)-5242874)
-  (gateI:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<331268001+1053*(D.n3:ℤ))
-  (short39:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))≤316483000+1197*(D.n3:ℤ))
-  (pr:292100*1000000≤1000000*((D.W_F:ℤ)-5242874)+2438450*(D.n0:ℤ)+1219161*(D.n1:ℤ)
+  (gateI:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<332187001+1053*(D.n3:ℤ))
+  (short39:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))≤317102000+1197*(D.n3:ℤ))
+  (pr:292652*1000000≤1000000*((D.W_F:ℤ)-5242874)+2438450*(D.n0:ℤ)+1219161*(D.n1:ℤ)
     -1153087*(D.n3:ℤ)-81240*((uby.denominator (D.gj 2)).natDegree:ℤ)):
   ujH D:=by
  let t:ℤ:=(D.W_F:ℤ)-5242874
@@ -49,31 +49,48 @@ private theorem uCED (D:ubN)
  have za:z≤((D.gj 2).natDegree:ℤ):=uAvD _ D.ucc
  change ((D.gj 2).natDegree:ℤ)≤t at aCap
  unfold ujH
- by_cases heavy73:295622*1000000≤1000000*t+2478426*(D.n0:ℤ)+1239127*(D.n1:ℤ)-
+ by_cases heavy73:296226*1000000≤1000000*t+2478426*(D.n0:ℤ)+1239127*(D.n1:ℤ)-
    1147673*(D.n3:ℤ)-72576*z+22780*(ucu.nativeExceptional D:ℤ)
  ·iterate 9 right
   exact Or.inl (Or.inl heavy73)
  push Not at heavy73
+ by_cases pr7:294747*1000000≤1000000*t+2460846*(D.n0:ℤ)+1230349*(D.n1:ℤ)-1146553*(D.n3:ℤ)-75293*z+144*(ucu.nativeExceptional D:ℤ)
+ ·iterate 7 right
+  exact .inl pr7
+ push Not at pr7
+ by_cases pr10:294060*1000000≤1000000*t+2434298*(D.n0:ℤ)+1217079*(D.n1:ℤ)-1122903*(D.n3:ℤ)-74742*z+31034*(ucu.nativeExceptional D:ℤ)
+ ·iterate 9 right
+  left
+  iterate 1 right
+  exact .inl pr10
+ push Not at pr10
+ by_cases pr16:294286*1000000≤1000000*t+2446384*(D.n0:ℤ)+1223102*(D.n1:ℤ)-1143624*(D.n3:ℤ)-74742*z+147*(ucu.nativeExceptional D:ℤ)
+ ·iterate 9 right
+  left
+  iterate 7 right
+  exact .inl pr16
+ push Not at pr16
  iterate 16 right
  left
  refine ⟨?_,pr⟩
  intro actual73
- change 1000*t+1360*l<331268001+1053*(D.n3:ℤ) at gateI
+ change 1000*t+1360*l<332187001+1053*(D.n3:ℤ) at gateI
  have lval:l=(D.n0:ℤ)+D.n1:=by simp[l]
  have n0:0≤(D.n0:ℤ):=by positivity
  have n1:0≤(D.n1:ℤ):=by positivity
  have n3:0≤(D.n3:ℤ):=by positivity
- change 0≤1790421374-t-3288*z-2770*(D.n0:ℤ)-2770*(D.n1:ℤ)-66*(D.n3:ℤ)-2770*(ucu.nativeExceptional D:ℤ)
- linarith only[heavy73,actual73,za,aCap,n0,n1,n3]
-set_option maxHeartbeats 4200000 in
+ change 0≤1789302814-t-3288*z-2770*(D.n0:ℤ)-2770*(D.n1:ℤ)-66*(D.n3:ℤ)-2770*(ucu.nativeExceptional D:ℤ)
+ linarith only[pr7,pr10,pr16,pr,n0,n3]
+set_option maxHeartbeats 12000000 in
 open uxW in
 private theorem uCEO (t a k e φ ε z v l n0 n1 ρ T u b ex:ℤ)
   (same:4*ρ=2097152+4*T) (loss:(1048576+φ)-e= -u)
   (bc:b≤2*t-2) (ep:0≤ex)
-  (y:1000000*t+2316888*n0+1158323*n1-1124016*v-98910*z+129*ex<285101*1000000)
-  (x5:1000000*t+2284487*n0+1142110*n1-1125920*v-108072*z+117*ex<283146*1000000)
-  (x8:1000000*t+2276421*n0+1138094*n1-1113172*v-105408*z+125*ex<283206*1000000)
-  (x18:1000000*t+2418879*n0+1209322*n1-1118652*v-76475*z+30003*ex<292833*1000000)
+  (y:1000000*t+2316888*n0+1158323*n1-1124016*v-98910*z+129*ex<285593*1000000)
+  (x5:1000000*t+2284487*n0+1142110*n1-1125920*v-108072*z+117*ex<283615*1000000)
+  (x8:1000000*t+2276421*n0+1138094*n1-1113172*v-105408*z+125*ex<283678*1000000)
+  (x18:1000000*t+2418879*n0+1209322*n1-1118652*v-76475*z+30003*ex<293481*1000000)
+  (flat:FlatGate75 t a k T l ε→Limit75 a φ k u ρ T b l n1 v z t ε)
   (bd:Bound a φ k u ρ T l n1 b z v)
   (p:l=n0+n1) (n0p:0≤ n0) (n1p:0≤ n1) (vp:0≤ v) (zp:0≤ z)
   (za:z≤a) (aCap:a≤ t) (ecap:0≤ε) (kcap:k+ε+5≤2*t)
@@ -82,10 +99,10 @@ private theorem uCEO (t a k e φ ε z v l n0 n1 ρ T u b ex:ℤ)
   (cmp:e≤φ+t-4∨e≤2*φ+2*ε-2)
   (comb:2097152+2*φ+8*v+z≤2*e+2*k+8*l+a)
   (more:2097152+2*φ+8*v+n1≤2*e+2*k+8*l+a):
-  292100*1000000≤1000000*t+2438450*n0+1219161*n1-1153087*v-81240*z ∨
-   (ex+3*v≤275570 → ut2.uARE t n0 n1 v ex z):=by
+  292652*1000000≤1000000*t+2438450*n0+1219161*n1-1153087*v-81240*z ∨
+   (ex+3*v≤279038 → ut2.uARE75 t n0 n1 v ex z):=by
  rcases le_max_iff.mp pole with h|h
- ·rcases cmp with h1|h1<;>(left; linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more])
+ ·rcases cmp with h1|h1<;>(left; linarith)
  rcases cmp with h1|h1
  ·(left; linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more])
  unfold Bound at bd
@@ -96,14 +113,37 @@ private theorem uCEO (t a k e φ ε z v l n0 n1 ρ T u b ex:ℤ)
   ·rw[f] at w
    (left; linarith only[p,n0p,n1p,vp,zp,za,aCap,kcap,phiCap,Rlo,h,h1,comb,more,w,same,loss])
   rw[f] at w
-  by_cases ok:292100*1000000≤1000000*t+2438450*n0+1219161*n1-1153087*v-81240*z
+  by_cases ok:292652*1000000≤1000000*t+2438450*n0+1219161*n1-1153087*v-81240*z
   ·exact .inl ok
   right
   intro ec
   have neg:=lt_of_not_ge ok
-  unfold ut2.uARE
+  have gl:FlatGate75 t a k T l ε:=by
+   unfold FlatGate75
+   rcases max_choice (t+4*ε-a-2097156) (7+4*T) with mx|mx <;>
+    rw[mx] <;> linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,w,same,loss,bc,ec,neg,x5,x8,x18]
+  have lt:=flat gl
+  unfold Limit75 at lt
+  dsimp only at lt
+  rcases lt with hit|hit
+  ·unfold LowEnd75 at hit
+   rcases hit with e75|w75|f75
+   ·exfalso;linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,w,same,loss,bc,ec,neg,x5,x8,x18,e75]
+   ·exfalso
+    rcases max_choice (t+4*ε-a-2097156-4*T) 15 with mx|mx <;>
+     rw[mx] at w75 <;> linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,w,same,loss,bc,ec,neg,x5,x8,x18,w75]
+   ·exfalso;linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,w,same,loss,bc,ec,neg,x5,x8,x18,f75]
+  obtain ⟨ap,ng⟩:=hit ⟨by linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,w,same,loss,bc,ec,neg,x5,x8,x18],by linarith only[bc],by linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,w,same,loss,bc,ec,neg,x5,x8,x18]⟩
+  unfold CGate75 at ng
+  dsimp only at ng
+  by_cases mid:2*a+4*(k+T)-2*ρ+8*l+4*(k+T+3*l)+4*(l-n1)-24*v+(k+u+4*l-4*v)<2*ρ+2*a-(t+φ)
+  ·exfalso
+   apply ng
+   refine ⟨?_,?_,mid,?_,?_⟩ <;>linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,w,same,loss,bc,ec,neg,x5,x8,x18,ap]
+  have ge75:=le_of_not_gt mid
+  unfold ut2.uARE75
   refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩ <;>
-   linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,w,same,loss,bc,ec,neg,x5,x8,x18]
+   linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,w,same,loss,bc,ec,neg,x5,x8,x18,ap,ge75]
  ·(left; linarith only[p,n0p,n1p,vp,zp,za,aCap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,eq,odd71,same,loss,bc,w])
  ·rcases le_max_iff.mp w with r1|r1
   ·rcases le_max_iff.mp r1 with r2|r2
@@ -124,9 +164,9 @@ theorem uCEK {D:ubN}
   (qd:q.derivative=0) (prod:umN D q=0)
   (R T:E) (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963)
-  (gateI:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<331268001+1053*(D.n3:ℤ))
-  (short39:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))≤316483000+1197*(D.n3:ℤ))
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<525072)
+  (gateI:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<332187001+1053*(D.n3:ℤ))
+  (short39:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))≤317102000+1197*(D.n3:ℤ))
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0):
@@ -290,33 +330,33 @@ theorem uCEK {D:ubN}
   linarith only[sum1,slots,loss]
  by_contra no
  have y:1000000*t+2316888*(D.n0:ℤ)+1158323*(D.n1:ℤ)-1124016*(D.n3:ℤ)-98910*z+
-    129*(ucu.nativeExceptional D:ℤ)<285101*1000000:=by
+    129*(ucu.nativeExceptional D:ℤ)<285593*1000000:=by
   apply lt_of_not_ge;intro bad;apply no
   unfold ujH
   iterate 6 right
   exact .inl bad
- have x5:1000000*t+2284487*(D.n0:ℤ)+1142110*(D.n1:ℤ)-1125920*(D.n3:ℤ)-108072*z+117*(ucu.nativeExceptional D:ℤ)<283146*1000000:=by
+ have x5:1000000*t+2284487*(D.n0:ℤ)+1142110*(D.n1:ℤ)-1125920*(D.n3:ℤ)-108072*z+117*(ucu.nativeExceptional D:ℤ)<283615*1000000:=by
   apply lt_of_not_ge;intro bad;apply no
   unfold ujH
   iterate 5 right
   exact .inl bad
- have x8:1000000*t+2276421*(D.n0:ℤ)+1138094*(D.n1:ℤ)-1113172*(D.n3:ℤ)-105408*z+125*(ucu.nativeExceptional D:ℤ)<283206*1000000:=by
+ have x8:1000000*t+2276421*(D.n0:ℤ)+1138094*(D.n1:ℤ)-1113172*(D.n3:ℤ)-105408*z+125*(ucu.nativeExceptional D:ℤ)<283678*1000000:=by
   apply lt_of_not_ge;intro bad;apply no
   unfold ujH
   iterate 8 right
   exact .inl bad
- have x18:1000000*t+2418879*(D.n0:ℤ)+1209322*(D.n1:ℤ)-1118652*(D.n3:ℤ)-76475*z+30003*(ucu.nativeExceptional D:ℤ)<292833*1000000:=by
+ have x18:1000000*t+2418879*(D.n0:ℤ)+1209322*(D.n1:ℤ)-1118652*(D.n3:ℤ)-76475*z+30003*(ucu.nativeExceptional D:ℤ)<293481*1000000:=by
   apply lt_of_not_ge;intro bad;apply no
   unfold ujH
   iterate 9 right
   left
   iterate 9 right
   exact .inl bad
- have bound:=uxW.uCZr s p0 p q r qn p2 q2 r2 On qd prod R T Tn norm cap Rn primitive
+ obtain ⟨bound,gate75⟩:=uxW.uCZr s p0 p q r qn p2 q2 r2 On qd prod R T Tn norm cap Rn primitive
  have lval:l=(D.n0:ℤ)+D.n1:=by simp[l]
  rw[←lval] at bound
  have pr:=uCEO t a k e φ ε z D.n3 l D.n0 D.n1 ρ _ _ _ _ same loss
-  (uAGe bn) (by exact Int.ofNat_nonneg _) y x5 x8 x18 bound lval
+  (uAGe bn) (by exact Int.ofNat_nonneg _) y x5 x8 x18 gate75 bound lval
   (by positivity) (by positivity) (by positivity) (by unfold z;positivity)
   (uAvD _ D.ucc) aCap (le_max_left _ _) kcap phiCap Rlo' polar cmp combo combo1
  rcases pr with pr|ridge

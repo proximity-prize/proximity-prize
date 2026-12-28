@@ -195,7 +195,7 @@ theorem ubf.uD0h:Valid45 16 ubL ⟨1043499360,1483606285,727803222,764886300,859
     unfold s at cutUM5
     clear * - he hi hv b0 bi ie va ha hL hc so hw hwr h2r h5 hp range h u
     rcases uy9 he hi hv b0 bi ie va with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
-    all_goals first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
+    all_goals first | lia | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
    ·have modH:(y+32)%3=0:=by clear * - yi h range;omega
     have cutWM1:0≤-623592*a+504636*y-11436*H-299880*e-1062576*v+2321280*i-1164852*b:=by
      clear * - he hi hv b0 bi ie ha va hy hy3 hy' py modH rlo rhi
@@ -207,7 +207,7 @@ theorem ubf.uD0h:Valid45 16 ubL ⟨1043499360,1483606285,727803222,764886300,859
     unfold y at cutWM1
     clear * - he hi hv b0 bi ie va ha hL hc so hw hwr h2r h5 hp range h u
     rcases uy9 he hi hv b0 bi ie va with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
-    all_goals first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
+    all_goals first | lia | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
    ·rcases h7 h u.1 with h7|h7
     ·have modH:(y+32)%3=0:=by clear * - yi h range;omega
      have cutWM1:0≤-623592*a+504636*y-11436*H-299880*e-1062576*v+2321280*i-1164852*b:=by
@@ -220,7 +220,7 @@ theorem ubf.uD0h:Valid45 16 ubL ⟨1043499360,1483606285,727803222,764886300,859
      unfold y at cutWM1
      clear * - he hi hv b0 bi ie va ha hL hc so hw hwr h2r h5 hp range h u h7
      rcases uy9 he hi hv b0 bi ie va with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
-     all_goals first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
+     all_goals first | lia | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
     ·linarith
   ·have vm:=hmt (by linarith)
    rcases hmt2 h.1 with u|u|u
@@ -232,7 +232,7 @@ theorem ubf.uD0h:Valid45 16 ubL ⟨1043499360,1483606285,727803222,764886300,859
    ·linarith
    ·clear * - he hi hv b0 bi ie va ha hL hc so hw hwr h2r h5 hp range h u vm
     rcases uy9 he hi hv b0 bi ie va with ⟨rfl,rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
-    all_goals first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
+    all_goals first | lia | (rcases numA7 ha with av|av|av|av|av|av|av|av <;> omega)
    ·linarith
   ·have vm:=hmt (by linarith)
    by_cases lg:G≤5*H
@@ -336,7 +336,7 @@ theorem ubf.uD0l:Valid51 32 ubL ⟨342977477,488534454,202262233,258914472,83151
   ·linarith only[hh,hc,hL,hX,he1a,hi,hK,bi,rp,rf,uu,uv,hG,ty,hcase]
   ·linarith only[hh,hc,hL,hX,he1a,hi,hv0,b0,so,rp,hG,va,tq,ty,hcase,va0]
   ·linarith only[hh,hc,hL,hX,he1a,hv1a,b0,so,rp,um,uv,hG,tq,ty,hcase]
-  ·have aux0:0≤K-2*v+i-15:=by clear * - hcase hh hv1a va hG tq so b0;first | omega | lia
+  ·have aux0:0≤K-2*v+i-15:=by clear * - hcase hh hv1a va hG tq so b0;lia
    linarith only[hh,hc,hL,hX,he1a,hi,hv0,bi,rp,hG,va,tq,ty,hcase,va0,aux0]
   ·have px: -9*H≤yT+L:=by clear * - hH hL tq ty parity;omega
    linarith only[hh,hc,hL,hX,he1a,hv1a,b0,so,rp,um,uv,hG,ty,hcase,px]
@@ -395,19 +395,19 @@ theorem ubf.uD0l:Valid51 32 ubL ⟨342977477,488534454,202262233,258914472,83151
    ·linarith only[tq,hg,hH,ha,so,hwr,h2r,hw,hv0,hv1a,b0]
    ·linarith only[tq,hg,hH,ha,so,hwr,h2r,hw,hv0,hv1a,b0]
    ·linarith only[hh,hc,hX,he1a,hv0,ha,b0,so,rp,hwr,ext,hg,tq,ty,tl,va0]
-   ·have aux0:0≤K-3*v+i-u-18:=by clear * - ua hp hwr src hv1a hv0 hv1 so uv iv hg b0 tq um hh he1a hi;first | omega | lia
+   ·have aux0:0≤K-3*v+i-u-18:=by clear * - ua hp hwr src hv1a hv0 hv1 so uv iv hg b0 tq um hh he1a hi;lia
     linarith only[hh,hc,hL,hX,he1a,hi,hv0,ha,bi,rp,uu,hwr,hg,tq,ty,aux0]
    ·linarith only[hh,hc,he1a,hv0,ha,b0,so,rp,hwr,ext,hg,tq,ty,tl,tx,va0]
-   ·have aux0:0≤K-4*v+i-u-21:=by clear * - uv hv1 sv hh hg iv hi hv1a so ua tq hp hwr b0 he1a;first | omega | lia
-    have aux1:0≤r+e-2*v-2*u-24:=by clear * - uv ua so hg hp tq b0 hv1 ha iv hwr hv1a hv0 hi he1a src um he0 hh;first | omega | lia
+   ·have aux0:0≤K-4*v+i-u-21:=by clear * - uv hv1 sv hh hg iv hi hv1a so ua tq hp hwr b0 he1a;lia
+    have aux1:0≤r+e-2*v-2*u-24:=by clear * - uv ua so hg hp tq b0 hv1 ha iv hwr hv1a hv0 hi he1a src um he0 hh;lia
     linarith only[hh,hc,hL,he1a,hi,hv0,bi,rp,uu,hg,tq,ty,tx,aux0,aux1]
-   ·have aux0:0≤K-2*v+i-27:=by clear * - hh hg hwr h2r hy3 iv he1a hi tq hv1;first | omega | lia
-    have aux1:0≤K+r-e-2*v+3*i-49:=by clear * - ha h2r hp hy3 hwr tq hg hv0 hi he1a he0 hh;first | omega | lia
-    have aux5:0≤2*w-2*e-20*v+10*i+ρ-92:=by clear * - h5 hv1 tq iv h2r hwr hg ha hv1a hy3 hi rf rp he1a he0 hh;first | omega | lia
+   ·have aux0:0≤K-2*v+i-27:=by clear * - hh hg hwr h2r hy3 iv he1a hi tq hv1;lia
+    have aux1:0≤K+r-e-2*v+3*i-49:=by clear * - ha h2r hp hy3 hwr tq hg hv0 hi he1a he0 hh;lia
+    have aux5:0≤2*w-2*e-20*v+10*i+ρ-92:=by clear * - h5 hv1 tq iv h2r hwr hg ha hv1a hy3 hi rf rp he1a he0 hh;lia
     linarith only[hh,hc,hX,he1a,hi,hv0,bi,hy3,hg,tq,ty,tl,va0,aux0,aux1,aux5]
    ·rcases h7 hg tq0 with ⟨tq,ty⟩|tq
-    ·have aux0:0≤K-2*v+i-35:=by clear * - hv1 h2r hwr he1a hh hi hy3 iv hg tq;first | omega | lia
-     have aux1:0≤r-e+2*i-22:=by clear * - h2r ha hg hwr hp hv0 hi he1a hh hy hy3;first | omega | lia
+    ·have aux0:0≤K-2*v+i-35:=by clear * - hv1 h2r hwr he1a hh hi hy3 iv hg tq;lia
+     have aux1:0≤r-e+2*i-22:=by clear * - h2r ha hg hwr hp hv0 hi he1a hh hy hy3;lia
      linarith only[hh,hc,hL,hX,he1a,hv0,bi,rf,hy,hy3,hg,tq,ty,va0,aux0,aux1]
     ·have ty:=ty0
      linarith only[hh,hc,hL,hX,he1a,hi,bi,rf,uv,hwr,h2r,hy3,hg,tq,ty,va0]
@@ -415,9 +415,9 @@ theorem ubf.uD0l:Valid51 32 ubL ⟨342977477,488534454,202262233,258914472,83151
    rcases hmt2 hg with limit|⟨limit,tl⟩|limit
    ·linarith only[hh,hL,hX,he1a,hv0,ha,b0,so,rp,hwr,ext,hg,cg,ty,va0,limit]
    ·linarith only[hh,hX,he1a,hv0,ha,b0,so,rp,hwr,ext,hg,cg,ty,va0,limit,tl]
-   ·have aux0:0≤K-3*v+i-46:=by clear * - uv hp hv1a h2r limit va iv hg hy3 hh hv1 uu he1a hwr hi;first | omega | lia
-    have aux1:0≤K+r+e-5*v+i-2*u-90:=by clear * - bi um b0 h5 hv1 hg ha h2r hp ua hv1a hy3 hv0 hwr iv src hi he1a limit he0 uu hh uv hy;first | omega | lia
-    have aux2:0≤r-w-3*v+i+42:=by clear * - h5 hp hv1 h2r va hy3 iv ha hv1a hi he1a hwr hg hh;first | omega | lia
+   ·have aux0:0≤K-3*v+i-46:=by clear * - uv hp hv1a h2r limit va iv hg hy3 hh hv1 uu he1a hwr hi;lia
+    have aux1:0≤K+r+e-5*v+i-2*u-90:=by clear * - bi um b0 h5 hv1 hg ha h2r hp ua hv1a hy3 hv0 hwr iv src hi he1a limit he0 uu hh uv hy;lia
+    have aux2:0≤r-w-3*v+i+42:=by clear * - h5 hp hv1 h2r va hy3 iv ha hv1a hi he1a hwr hg hh;lia
     linarith only[hh,hL,hX,he1a,hi,hv0,bi,rp,uu,hg,cg,ty,aux0,aux1,aux2]
   ·have ty:=hmt (by clear * - hH hg;omega)
    rcases hmt3 hg with ⟨_,limit|limit⟩|⟨limit,tl,tx⟩|limit
@@ -468,8 +468,8 @@ theorem ubf.uD0m:Valid51 64 ubL ⟨282280080,404855930,169839572,217559213,68713
   ·linarith only[hh,hc,hL,hX,he1a,hi,hv1a,hK,bi,rp,rf,uv,hG,ty,hcase]
   ·linarith only[hh,hc,hL,hX,he1a,hi,hv0,bi,so,rp,uu,ua,hG,tq,ty,hcase]
   ·linarith only[hh,hc,hL,hX,he1a,hi,bi,so,rp,uv,hG,iv,tq,ty,hcase]
-  ·have aux0:0≤r+e-2*v-2*u-72:=by clear * - uv hG he1a ua va hcase src hp so iv tq hv0 ha he0 hh hi hv1a b0 um;first | omega | lia
-   have aux1:0≤r+e-G-2*v-2*u-8:=by clear * - tq hG um so b0 hv1 iv ha uv ua hp hv1a hv0 hi he1a src he0 hstep hcase hh;first | omega | lia
+  ·have aux0:0≤r+e-2*v-2*u-72:=by clear * - uv hG he1a ua va hcase src hp so iv tq hv0 ha he0 hh hi hv1a b0 um;lia
+   have aux1:0≤r+e-G-2*v-2*u-8:=by clear * - tq hG um so b0 hv1 iv ha uv ua hp hv1a hv0 hi he1a src he0 hstep hcase hh;lia
    linarith only[hh,hc,hL,hX,he1a,hi,hv0,bi,so,rp,uu,tq,ty,aux0,aux1]
   ·have px: -9*H≤yT+L:=by clear * - hH hL tq ty parity;omega
    linarith only[hh,hc,hL,hX,he1a,hi,bi,so,rp,uv,hG,iv,ty,hcase,px]
@@ -528,18 +528,18 @@ theorem ubf.uD0m:Valid51 64 ubL ⟨282280080,404855930,169839572,217559213,68713
    ·linarith only[tq,hg,hH,ha,so,hwr,h2r,hw,hv0,hv1a,b0]
    ·linarith only[tq,hg,hH,ha,so,hwr,h2r,hw,hv0,hv1a,b0]
    ·linarith only[hh,hc,hX,he1a,hv0,b0,so,rp,hw,hwr,ext,hg,tq,ty,tl,va0]
-   ·have aux0:0≤K+r-2*e-v+4*i-3*u-93:=by clear * - hi ua hv0 b0 hwr ext va ha hp tq he1a um so hh hg uu;first | omega | lia
+   ·have aux0:0≤K+r-2*e-v+4*i-3*u-93:=by clear * - hi ua hv0 b0 hwr ext va ha hp tq he1a um so hh hg uu;lia
     linarith only[hh,hc,hL,hX,he1a,hv0,hv1a,so,rp,uu,hwr,ext,hg,tq,ty,aux0]
    ·linarith only[hh,hc,he1a,hi,hv0,b0,so,rp,hwr,ext,hg,tq,ty,tl,tx,va0]
-   ·have aux0:0≤K-3*v+i-u-42:=by clear * - hh hi tq hg um hv0 hv1 ua iv uv so hp hv1a he1a src b0 hwr;first | omega | lia
-    have aux1:0≤r+e-2*v-2*u-46:=by clear * - hg iv so b0 hp ext ha tq hv0 hi he1a hwr he0 va hh uv um ua;first | omega | lia
+   ·have aux0:0≤K-3*v+i-u-42:=by clear * - hh hi tq hg um hv0 hv1 ua iv uv so hp hv1a he1a src b0 hwr;lia
+    have aux1:0≤r+e-2*v-2*u-46:=by clear * - hg iv so b0 hp ext ha tq hv0 hi he1a hwr he0 va hh uv um ua;lia
     linarith only[hh,hc,hL,he1a,hi,hv0,b0,rp,hwr,ext,hg,tq,ty,tx,aux0,aux1]
-   ·have aux0:0≤K-3*v+i-54:=by clear * - hi iv hv1 tq va hy3 hg h2r hwr hh he1a;first | omega | lia
-    have aux1:0≤r+e-2*v-2*u-44:=by clear * - ru hy3 ha hwr iv um hv0 ua hi he1a uv h2r he0 va hg hh hp;first | omega | lia
+   ·have aux0:0≤K-3*v+i-54:=by clear * - hi iv hv1 tq va hy3 hg h2r hwr hh he1a;lia
+    have aux1:0≤r+e-2*v-2*u-44:=by clear * - ru hy3 ha hwr iv um hv0 ua hi he1a uv h2r he0 va hg hh hp;lia
     linarith only[hh,hc,hX,he1a,hv0,ha,bi,rf,ua,hwr,hg,tq,ty,tl,aux0,aux1]
    ·rcases h7 hg tq0 with ⟨tq,ty⟩|tq
-    ·have aux0:0≤K-3*v+i-70:=by clear * - he1a hv1 hh va hwr hy3 h2r hg iv tq hi;first | omega | lia
-     have aux1:0≤r+e-2*v-2*u-44:=by clear * - ru hy3 um ha uv hp ua hv0 hi hwr h2r iv va he1a he0 hg hh;first | omega | lia
+    ·have aux0:0≤K-3*v+i-70:=by clear * - he1a hv1 hh va hwr hy3 h2r hg iv tq hi;lia
+     have aux1:0≤r+e-2*v-2*u-44:=by clear * - ru hy3 um ha uv hp ua hv0 hi hwr h2r iv va he1a he0 hg hh;lia
      linarith only[hh,hc,hL,hX,he1a,hv0,ha,bi,rf,ua,hwr,hg,tq,ty,aux0,aux1]
     ·have ty:=ty0
      linarith only[hh,hc,hL,hX,he1a,hi,bi,rf,uv,hwr,h2r,hy3,hg,tq,ty,va0]
@@ -547,10 +547,10 @@ theorem ubf.uD0m:Valid51 64 ubL ⟨282280080,404855930,169839572,217559213,68713
    rcases hmt2 hg with limit|⟨limit,tl⟩|limit
    ·linarith only[hh,hL,hX,he1a,hi,hv0,b0,so,rp,hwr,ext,hg,cg,ty,va0,limit]
    ·linarith only[hh,hX,he1a,hi,hv0,b0,so,rp,hwr,ext,hg,cg,ty,va0,limit,tl]
-   ·have aux1:0≤K+r-e-2*v+4*i-b-177:=by clear * - h2r hy3 ha hwr hp bi hv0 limit hi h5 he1a he0 hh hg iv;first | omega | lia
-    have aux2:0≤K+r+e-4*v+2*i-b-2*u-177:=by clear * - hwr hp h2r uv bi hy3 hy um hg ha iv h5 hv0 hi he0 ua limit hh;first | omega | lia
-    have aux3:0≤r-w-2*v+2*i-b+85:=by clear * - hwr hv1 h5 bi hg iv hv1a h2r hi hh;first | omega | lia
-    have aux5:0≤2*r-2*e-24*v+10*i+ρ-178:=by clear * - limit bi h5 b0 h2r ha hwr uv uu hv1a hv1 hg he1a rf he0 hy3 rp hh;first | omega | lia
+   ·have aux1:0≤K+r-e-2*v+4*i-b-177:=by clear * - h2r hy3 ha hwr hp bi hv0 limit hi h5 he1a he0 hh hg iv;lia
+    have aux2:0≤K+r+e-4*v+2*i-b-2*u-177:=by clear * - hwr hp h2r uv bi hy3 hy um hg ha iv h5 hv0 hi he0 ua limit hh;lia
+    have aux3:0≤r-w-2*v+2*i-b+85:=by clear * - hwr hv1 h5 bi hg iv hv1a h2r hi hh;lia
+    have aux5:0≤2*r-2*e-24*v+10*i+ρ-178:=by clear * - limit bi h5 b0 h2r ha hwr uv uu hv1a hv1 hg he1a rf he0 hy3 rp hh;lia
     linarith only[hh,hL,hX,he1a,hv0,rp,hwr,hy3,hg,cg,ty,limit,aux1,aux2,aux3,aux5]
   ·have ty:=hmt (by clear * - hH hg;omega)
    rcases hmt3 hg with ⟨_,limit|limit⟩|⟨limit,tl,tx⟩|limit
@@ -601,7 +601,7 @@ theorem ubf.uD0n:Valid51 128 ubL ⟨284149130,403619219,167467967,223408676,6877
   ·linarith only[hh,hc,hL,hX,he1a,hi,hv1a,hK,bi,so,rp,uv,hG,ty,hcase]
   ·linarith only[hh,hc,hL,hX,he1a,hi,hv0,bi,so,rp,uu,ua,hG,tq,ty,hcase]
   ·linarith only[hh,hc,hL,hX,he1a,hi,bi,so,rp,uv,hG,iv,tq,ty,hcase]
-  ·have aux0:0≤K-2*v+i-u-58:=by clear * - hv1a um hG b0 hp hh iv ua hv0 uv hcase tq he1a so;first | omega | lia
+  ·have aux0:0≤K-2*v+i-u-58:=by clear * - hv1a um hG b0 hp hh iv ua hv0 uv hcase tq he1a so;lia
    linarith only[hh,hc,hL,hX,he1a,hi,hv0,bi,rp,uu,hG,va,tq,ty,hcase,aux0]
   ·have px: -9*H≤yT+L:=by clear * - hH hL tq ty parity;omega
    linarith only[hh,hc,hL,hX,he1a,hi,bi,so,rp,uv,hG,iv,ty,hcase,px]
@@ -660,17 +660,17 @@ theorem ubf.uD0n:Valid51 128 ubL ⟨284149130,403619219,167467967,223408676,6877
    ·linarith only[tq,hg,hH,ha,so,hwr,h2r,hw,hv0,hv1a,b0]
    ·linarith only[tq,hg,hH,ha,so,hwr,h2r,hw,hv0,hv1a,b0]
    ·linarith only[hh,hc,hX,he1a,hv0,b0,so,rp,hw,hwr,ext,hg,tq,ty,tl,va0]
-   ·have aux0:0≤K-2*v+i-71:=by clear * - tq he1a hh iv hwr so ext b0 hg;first | omega | lia
-    have aux1:0≤r-e+2*i-116:=by clear * - hwr ha hp tq hv0 hi b0 uu he1a ext ua hg hh so;first | omega | lia
+   ·have aux0:0≤K-2*v+i-71:=by clear * - tq he1a hh iv hwr so ext b0 hg;lia
+    have aux1:0≤r-e+2*i-116:=by clear * - hwr ha hp tq hv0 hi b0 uu he1a ext ua hg hh so;lia
     linarith only[hh,hc,hL,hX,he1a,hv0,bi,so,rp,hwr,hg,tq,ty,va0,aux0,aux1]
    ·linarith only[hh,hc,he1a,hi,hv0,b0,so,rp,hwr,ext,hg,tq,ty,tl,tx,va0]
-   ·have aux0:0≤K-e-v+2*i-u-83:=by clear * - hp ua hh um b0 hg tq hv0 he1a hwr so hi;first | omega | lia
-    have aux1:0≤r-e+2*i-2*u-90:=by clear * - b0 hwr so ha hp hg hv0 tq hi he1a um hh ua;first | omega | lia
+   ·have aux0:0≤K-e-v+2*i-u-83:=by clear * - hp ua hh um b0 hg tq hv0 he1a hwr so hi;lia
+    have aux1:0≤r-e+2*i-2*u-90:=by clear * - b0 hwr so ha hp hg hv0 tq hi he1a um hh ua;lia
     linarith only[hh,hc,hL,he1a,hv0,rp,uu,hwr,ext,iv,hg,tq,ty,tx,aux0,aux1]
-   ·have aux0:0≤K-2*v+i-107:=by clear * - tq iv he1a hi hwr hh hg h2r hv1 hy3;first | omega | lia
+   ·have aux0:0≤K-2*v+i-107:=by clear * - tq iv he1a hi hwr hh hg h2r hv1 hy3;lia
     linarith only[hh,hc,hX,he1a,hv1a,ha,bi,rf,ua,hwr,hy3,hg,tq,ty,tl,aux0]
    ·rcases h7 hg tq0 with ⟨tq,ty⟩|tq
-    ·have aux0:0≤K-2*v+i-139:=by clear * - iv he1a h2r tq hv1 hh hy3 hwr hg hi;first | omega | lia
+    ·have aux0:0≤K-2*v+i-139:=by clear * - iv he1a h2r tq hv1 hh hy3 hwr hg hi;lia
      linarith only[hh,hc,hL,hX,he1a,ha,bi,rf,ua,hwr,hy3,iv,hg,tq,ty,aux0]
     ·have ty:=ty0
      linarith only[hh,hc,hL,hX,he1a,hi,bi,rf,uv,hwr,h2r,hy3,hg,tq,ty,va0]
@@ -678,8 +678,8 @@ theorem ubf.uD0n:Valid51 128 ubL ⟨284149130,403619219,167467967,223408676,6877
    rcases hmt2 hg with limit|⟨limit,tl⟩|limit
    ·linarith only[hh,hL,hX,he1a,hi,hv0,b0,so,rp,hwr,ext,hg,cg,ty,va0,limit]
    ·linarith only[hh,hX,he1a,hi,hv0,b0,so,rp,hwr,ext,hg,cg,ty,va0,limit,tl]
-   ·have aux1:0≤r+e-2*v-2*u-172:=by clear * - iv ru uv hwr h2r h5 va ha um hp hy3 hg ua hv0 hi he1a he0 hh;first | omega | lia
-    have aux2:0≤r-w-3*v+i+170:=by clear * - hv1 h2r h5 hy3 hv1a hwr hi hp hg he1a iv hh;first | omega | lia
+   ·have aux1:0≤r+e-2*v-2*u-172:=by clear * - iv ru uv hwr h2r h5 va ha um hp hy3 hg ua hv0 hi he1a he0 hh;lia
+    have aux2:0≤r-w-3*v+i+170:=by clear * - hv1 h2r h5 hy3 hv1a hwr hi hp hg he1a iv hh;lia
     linarith only[hh,hL,hX,he1a,hv0,ha,bi,rf,ua,hwr,hg,cg,ty,limit,aux1,aux2]
   ·have ty:=hmt (by clear * - hH hg;omega)
    rcases hmt3 hg with ⟨_,limit|limit⟩|⟨limit,tl,tx⟩|limit

@@ -26,7 +26,7 @@ theorem uCEF {D:ubN} (S:ubh D)
   (R T:E) (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (cap: ∀ i,D.k i≤3)
-  (gate:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<331268001+1053*(D.n3:ℤ)):
+  (gate:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<332187001+1053*(D.n3:ℤ)):
   R≠0 ∧ 4*spatialDegree R=2097152+4*spatialDegree T ∧
   524288+4*(D.n3:ℤ)≤ spatialDegree R+spatialDegree (udG p q r)+
    3*((D.n0+D.n1:ℕ):ℤ):=by
@@ -80,7 +80,7 @@ theorem uCEF {D:ubN} (S:ubh D)
   rfl
  have dominant (b:spatialDegree U≤ spatialDegree w):False:=by
   have hLower:((D.gj 2).natDegree:ℤ)+8388608+4*spatialDegree T≤ spatialDegree H:=by omega
-  change 1000*t+1360*l<331268001+1053*(D.n3:ℤ) at gate
+  change 1000*t+1360*l<332187001+1053*(D.n3:ℤ) at gate
   have v0:0≤(D.n3:ℤ):=by positivity
   have l0:0≤ l:=by unfold l;positivity
   clear * - hT3 kcap h hLower acap gate v0 l0

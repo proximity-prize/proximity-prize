@@ -133,7 +133,7 @@ private theorem mn₀:Ndom≠0:=fun z=> by
  omega
 private theorem mn:planeMap Ndom≠0:=nz _ mn₀
 private theorem uDAq (t l a φ ρ k v:ℤ)
-  (strict:1000*t+1360*l<331268001+1053*v) (v0:0≤ v) (l0:0≤ l) (aCap:a≤ t)
+  (strict:1000*t+1360*l<332187001+1053*v) (v0:0≤ v) (l0:0≤ l) (aCap:a≤ t)
   (φMin:v-l≤φ) (kMin:4*v-2*l≤ k)
   (mass:4*v≤k+2*(a+2*ρ)+4*l) (res:a+4*ρ+4*k+2097152≤9*t-24)
   (degree:1048576+2*φ+2*ρ≤ k∨1048576+2*φ+2*ρ≤2*a+4*ρ):False:=by
@@ -244,8 +244,8 @@ theorem uCaL {D:ubN} (S:ubh D)
   (R:E) (norm:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4)
   (O_ne:rationalOdd (udN D)≠0)
-  (cap: ∀ i,D.k i≤3) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963)
-  (gate:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<331268001+1053*(D.n3:ℤ)):False:=by
+  (cap: ∀ i,D.k i≤3) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<525072)
+  (gate:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<332187001+1053*(D.n3:ℤ)):False:=by
  let a:=planeMap (D.gj 2)
  let M:=planeMap Ndom
  let Q:=planeMap q
@@ -586,9 +586,9 @@ private theorem uAuX {D:ubN} {s:ubh D} {p q r:K[X]}
  simp only [low,ze,mul_zero,add_zero,zero_add,sub_zero] at odd pC mC kC ⊢
  exact uCA9 x aN mN qN me ap (by linarith only[b1,me,abOrd]) pC m0 mC kC uC deep ad' line odd par
 def uBON (t n m v z exc:ℤ):Prop:=
- ∀ e₂ f₁:ℤ,0≤z→0≤e₂→e₂=exc→e₂+3*v≤275571→0≤f₁→e₂≤f₁→
- (2610*z+2008*(n+m+e₂)+668*v≤788009690+488*f₁ ∧
- 1046863983630+995872*z≤4000000*t+6244358*n+2980442*m-3540340*v+143655*f₁-130994*e₂)
+ ∀ e₂ f₁:ℤ,0≤z→0≤e₂→e₂=exc→e₂+3*v≤279039→0≤f₁→e₂≤f₁→
+ (2610*z+2008*(n+m+e₂)+668*v≤787748890+390*f₁ ∧
+ 1047986929300+995867*z≤4000000*t+6244350*n+2980436*m-3540346*v+137184*f₁-135987*e₂)
 def BetaObjective (D:ubN):Prop:=
   uBON ((D.W_F:ℤ)-5242874) D.n0 D.n1 D.n3
    (uby.denominator (D.gj 2)).natDegree (ujU D).card ∧ D.gj 1≠0 ∧
@@ -596,12 +596,12 @@ def BetaObjective (D:ubN):Prop:=
       2≤(D.gj 1).rootMultiplicity (BinaryIRSProfile.domain j)
 set_option maxHeartbeats 4000000 in
 private theorem project (t k e l n m v z exc:ℤ) (hn:0≤ n) (hm:0≤ m) (hv:0≤ v)
-  (hw:t+2*(n+m)<522963) (hz:z≤ t) (hl:l=n+m) (first:6*v≤ k+e+4*l)
-  (pair:4*v+2*z≤k+e+6*l) (second:5*v+z≤ k+e+5*l) (upper:k+e≤4*t-1048576)
-  (third:6*v≤ e+2*t+2*l) (odd:5*v+z≤ e+2*t+3*l) (noCross:1000000*t+2436490*n+1218181*m-1087331*v-67688*z<296879*1000000)
-  (noLead:1000000*t+2490636*n+1245221*m-1108016*v-63613*z<299277*1000000)
-  (noLow:1000000*t+2157363*n+1078506*m-1072975*v-131578*z<278465*1000000)
-  (strong:4*exc≤t+2*(4*t-1048576+4*l-6*v))
+  (hw:t+2*(n+m)<525072) (hz:z≤ t) (hl:l=n+m) (first:6*v≤ k+e+4*l)
+  (pair:4*v+2*z≤k+e+6*l) (second:5*v+z≤ k+e+5*l) (upper:k+e≤4*t-1047000)
+  (third:6*v≤ e+2*t+2*l) (odd:5*v+z≤ e+2*t+3*l) (noCross:1000000*t+2436490*n+1218181*m-1087331*v-67688*z<297500*1000000)
+  (noLead:1000000*t+2490636*n+1245221*m-1108016*v-63613*z<299931*1000000)
+  (noLow:1000000*t+2157363*n+1078506*m-1072975*v-131578*z<278887*1000000)
+  (strong:4*exc≤t+2*(4*t-1047000+4*l-6*v))
   (cap:k+e≤6*t+2*l-2097152∨e≤2*t-1048576):
   uBON t n m v z exc:=by
  subst l
@@ -612,10 +612,10 @@ private theorem upper {D:ubN} (S:ubh D)
   (q r:K[X]) (qn:q≠0) (un:ud5 S q r≠0)
   (capr:(r.natDegree:ℤ)≤(D.W_F:ℤ)-5242874+3*wY-1)
   (capq:(q.natDegree:ℤ)≤(D.W_F:ℤ)-5242874)
-  (epcap:max 0 (spatialDegree (planeValue S)-wY)≤1048576)
+  (epcap:max 0 (spatialDegree (planeValue S)-wY)≤1050140)
   (k l:ℤ) (kl: -2*l≤ k)
   (kcap:k+max 0 (spatialDegree (planeValue S)-wY)+5≤2*((D.W_F:ℤ)-5242874)):
-  k+spatialDegree (planeMap q*ud5 S q r)≤4*((D.W_F:ℤ)-5242874)-1048576 ∧
+  k+spatialDegree (planeMap q*ud5 S q r)≤4*((D.W_F:ℤ)-5242874)-1047000 ∧
   (k+spatialDegree (planeMap q*ud5 S q r)≤6*((D.W_F:ℤ)-5242874)+2*l-2097152 ∨
    spatialDegree (planeMap q*ud5 S q r)≤2*((D.W_F:ℤ)-5242874)-1048576):=by
  let v:=planeValue S
@@ -646,7 +646,7 @@ private theorem upper {D:ubN} (S:ubh D)
   refine ⟨?_,Or.inr ?_⟩<;>linarith only[kcap,first,capr,capq,nn,ep]
  ·have ep:=le_max_right (0:ℤ) (spatialDegree v-wY)
   change k+max 0 (spatialDegree v-wY)+5≤2*((D.W_F:ℤ)-5242874) at kcap
-  change max 0 (spatialDegree v-wY)≤1048576 at epcap
+  change max 0 (spatialDegree v-wY)≤1050140 at epcap
   refine ⟨?_,Or.inl ?_⟩<;>linarith only[second,capq,kcap,ep,epcap,nn,kl]
 theorem uCbi {D:ubN} {s:ubh D} {p q r:K[X]}
   (d:NativeNonzeroSquareData s p q r) (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0)
@@ -655,7 +655,7 @@ theorem uCbi {D:ubN} {s:ubh D} {p q r:K[X]}
   (cap: ∀ i,D.k i≤3)
   (zcap:(uby.denominator (D.gj 2)).natDegree≤D.W_F+1-5242875)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
-   D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963):
+   D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<525072):
   ujH D∨BetaObjective D:=by
  let a:=planeMap (D.gj 2)
  let k:=udG p q r
@@ -746,9 +746,9 @@ theorem uCbi {D:ubN} {s:ubh D} {p q r:K[X]}
   have hk:=u4z s kn p2 q2 r2
   change spatialDegree k+ε+5≤2*((D.W_F:ℤ)+1-5242875) at hk
   unfold t;linarith only[hk]
- have ep:ε≤1048576:=by
+ have ep:ε≤1050140:=by
   have hk: -2*((D.n0+D.n1:ℕ):ℤ)≤ spatialDegree k:=uA9h s p q r p2 q2 r2
-  change D.W_F+1-5242875+2*(D.n0+D.n1)<522963 at width
+  change D.W_F+1-5242875+2*(D.n0+D.n1)<525072 at width
   unfold t at kc
   clear * - kc hk width;omega
  have qc:(q.natDegree:ℤ)≤ t:=by
@@ -762,7 +762,7 @@ theorem uCbi {D:ubN} {s:ubh D} {p q r:K[X]}
   unfold t;clear * - hq ha hb lo;omega
  have hi:=upper s q r qn un (uAGm s r r2) qc ep
   (spatialDegree k) l (uA9h s p q r p2 q2 r2) kc
- have hu:spatialDegree k+(spatialDegree Q+spatialDegree u)≤4*t-1048576:=by
+ have hu:spatialDegree k+(spatialDegree Q+spatialDegree u)≤4*t-1047000:=by
   rw[uc8 (nz _ qn) un] at hi;exact hi.1
  change (∑ x∈set,ucY D x)≤ l at slots
  rw[uc8 (nz _ qn) un] at hi
@@ -771,12 +771,12 @@ theorem uCbi {D:ubN} {s:ubh D} {p q r:K[X]}
   have lo:=D.hWF_lo
   change 5242875≤D.W_F+1 at lo
   unfold z t;clear * - zcap lo;omega
- by_cases matchCross:296879*1000000≤1000000*t+2436490*(D.n0:ℤ)+1218181*(D.n1:ℤ)-
+ by_cases matchCross:297500*1000000≤1000000*t+2436490*(D.n0:ℤ)+1218181*(D.n1:ℤ)-
    1087331*(D.n3:ℤ)-67688*z
  ·exact Or.inl (Or.inl matchCross)
- by_cases matchLead:299277*1000000≤1000000*t+2490636*(D.n0:ℤ)+1245221*(D.n1:ℤ)-1108016*(D.n3:ℤ)-63613*z
+ by_cases matchLead:299931*1000000≤1000000*t+2490636*(D.n0:ℤ)+1245221*(D.n1:ℤ)-1108016*(D.n3:ℤ)-63613*z
  ·exact Or.inl (Or.inr (Or.inl matchLead))
- by_cases matchLow:278465*1000000≤1000000*t+2157363*(D.n0:ℤ)+1078506*(D.n1:ℤ)-1072975*(D.n3:ℤ)-131578*z
+ by_cases matchLow:278887*1000000≤1000000*t+2157363*(D.n0:ℤ)+1078506*(D.n1:ℤ)-1072975*(D.n3:ℤ)-131578*z
  · left
    right;right;left
    exact le_trans matchLow (le_add_of_nonneg_right (by positivity))
@@ -787,7 +787,7 @@ theorem uCbi {D:ubN} {s:ubh D} {p q r:K[X]}
   change 5242875≤ D.W_F+1 at lo
   change (D.gj 2).natDegree≤ D.W_F+1-5242875 at ha
   unfold a t;rw[spatialDegree_algebraMap];omega
- have strong:4*((ujU D).card:ℤ)≤t+2*(4*t-1048576+4*l-6*D.n3):=by
+ have strong:4*((ujU D).card:ℤ)≤t+2*(4*t-1047000+4*l-6*D.n3):=by
   linarith only [mass,leadcap,slots,hu]
  refine ⟨?_,bn,enough⟩
  exact project t (spatialDegree k) (spatialDegree Q+spatialDegree u) l D.n0 D.n1 D.n3 z (ujU D).card
@@ -820,9 +820,9 @@ variable {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
 variable {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K}
 theorem uCh3 (hq:q=1∨q=2) (window:ResidualWindow f)
   (derivativeGate:ujF.DerivativeGate f)
-  (sh69:1000*(f.WF-5242874)+1278*(2*count f.k 0+count f.k 1)≤315615000+1210*count f.k 3)
-  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤522962)
-  (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤319855000+1145*count f.k 3)
+  (sh69:1000*(f.WF-5242874)+1278*(2*count f.k 0+count f.k 1)≤316180000+1210*count f.k 3)
+  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤525071)
+  (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤320561000+1145*count f.k 3)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
   (gap: ∀ z∈S,G_val f.WF f.k (Az z)<80501)
   (d:NativeAt f z (P z) (Az z)) (low:LowRepresentative d)
@@ -834,12 +834,12 @@ theorem uCh3 (hq:q=1∨q=2) (window:ResidualWindow f)
  have ev:=uqZ window
  have cap (i:I):f.k i≤3:=d.orders ▸ low.orderCap i
  have counts:=ueQ d cap
- have width:d.D.W_F+1-5*wY+2*(d.D.n0+d.D.n1)<522963:=by
+ have width:d.D.W_F+1-5*wY+2*(d.D.n0+d.D.n1)<525072:=by
   rw[d.weight,counts.1,counts.2.1]
   norm_num[wY]
   omega
  have threeCount:(three f).card=count f.k 3:=rfl
- have triples:count f.k 3≤91857:=by clear * - threeCount ev;omega
+ have triples:count f.k 3≤93013:=by clear * - threeCount ev;omega
  exact ufn.uBVA hq f window.lower (le_trans window.weightCap (by decide))
   (window.height.trans (Nat.mul_le_mul_right _ (by decide))) cap sh69 plane tight42 (by omega) derivativeGate (by omega)
   (by omega) (by omega) den red S P Az native gap d s p0
@@ -872,8 +872,8 @@ theorem uCcb {p:K[X]} {a:Finset I}
 
 theorem uChy (hq:q=1∨q=2) (window:ResidualWindow f)
   (gate:DerivativeGate f)
-  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤522962)
-  (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤319855000+1145*count f.k 3)
+  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤525071)
+  (tight42:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤320561000+1145*count f.k 3)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
   (gap: ∀ z∈S,G_val f.WF f.k (Az z)<80501)
   (d:NativeAt f z (P z) (Az z)) (low:LowRepresentative d)
@@ -1092,46 +1092,87 @@ theorem uChy (hq:q=1∨q=2) (window:ResidualWindow f)
   unfold uhT escapeReserve denominatorReserve
   omega
  ·rw[u52.uAGX d,uCcb d,uDAk d] at row
-  obtain ⟨small,line73,room,cut⟩:=row
-  have size:(une.extra f).card≤51000:=by
-   rw[une.extra_card]
-   have:=une.ones_count f
+  rcases row with row | row
+  ·obtain ⟨small,line73,room,cut⟩:=row
+   have size:(une.extra f).card≤51000:=by
+    rw[une.extra_card]
+    have:=une.ones_count f
+    omega
+   obtain ⟨hE,gateE,hd,safe⟩:=ready
+   have oc:((uiU.spots d.D).card:ℤ)≤hE.natDegree:=
+     Int.ofNat_le.mpr (uiU.spot_max d (safe z hzS).1 (safe z hzS).2)
+   have mm:(une.ones f).card≤51000:=by
+     rw[une.extra_card] at size;clear * - size;omega
+   have cap73:hE.natDegree+5242874≤f.WF:=by
+    let aa:=uiU.cf f.F 1 4
+    have an:aa≠0:=by
+     unfold aa uiU.cf
+     rw[←f.quartic,coeff_natDegree]
+     apply leadingCoeff_ne_zero.mpr
+     intro z73
+     have qu:=f.quartic
+     rw[z73,natDegree_zero] at qu
+     exact (by decide : (0:ℕ) ≠ 4) qu
+    have ht73:hE.natDegree≤aa.natDegree:=natDegree_le_of_dvd (gateE.all 4) an
+    have bound:aa.natDegree+4*1048575+1048574≤f.WF:=
+     (ug4 _ _ _).mp f.fw.le 1 4 aa.natDegree
+       (by change aa.coeff _≠0;rw[coeff_natDegree];exact leadingCoeff_ne_zero.mpr an)
+    omega
+   have lineCost73:7296*(une.extra f).card+320*hE.natDegree≤450000000:=by
+    rw[une.extra_card]
+    have:=une.ones_count f
+    omega
+   have mcost:=lineCost73
+   rw[une.extra_card] at mcost
+   have pass:=une.cross_pass q hq ((f.WF:ℤ)-5242874) (count f.k 0) (count f.k 1) (count f.k 3) (exceptionalCount f) den.natDegree (udc f).card (une.ones f).card (une.uo7 f).card hE.natDegree
+    (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
+    (Int.natCast_nonneg _) (by omega) (by omega) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by omega) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by exact_mod_cast mm) (by exact_mod_cast hd) (by omega)
+    (by linarith only[room,oc]) (by linarith only[cut,oc])
+   obtain ⟨E',n,parts,cost,sub,cov,tickets,tot⟩:=
+    une.ugZ hq f window cap upper (by omega) den red S P Az native gap size hE gateE hd lineCost73 (fun z hz=>(safe z hz).1) pass
+   refine ⟨E',n,parts,cost,sub,cov,tickets,tot.trans ?_⟩
+   unfold uhT escapeReserve denominatorReserve
    omega
-  obtain ⟨hE,gateE,hd,safe⟩:=ready
-  have oc:((uiU.spots d.D).card:ℤ)≤hE.natDegree:=
-    Int.ofNat_le.mpr (uiU.spot_max d (safe z hzS).1 (safe z hzS).2)
-  have mm:(une.ones f).card≤51000:=by
-    rw[une.extra_card] at size;clear * - size;omega
-  have cap73:hE.natDegree+5242874≤f.WF:=by
-   let aa:=uiU.cf f.F 1 4
-   have an:aa≠0:=by
-    unfold aa uiU.cf
-    rw[←f.quartic,coeff_natDegree]
-    apply leadingCoeff_ne_zero.mpr
-    intro z73
-    have qu:=f.quartic
-    rw[z73,natDegree_zero] at qu
-    exact (by decide : (0:ℕ) ≠ 4) qu
-   have ht73:hE.natDegree≤aa.natDegree:=natDegree_le_of_dvd (gateE.all 4) an
-   have bound:aa.natDegree+4*1048575+1048574≤f.WF:=
-    (ug4 _ _ _).mp f.fw.le 1 4 aa.natDegree
-      (by change aa.coeff _≠0;rw[coeff_natDegree];exact leadingCoeff_ne_zero.mpr an)
+  ·obtain ⟨small,line73,room,cut⟩:=row
+   have size:(une.extra f).card≤51000:=by
+    rw[une.extra_card]
+    have:=une.ones_count f
+    omega
+   obtain ⟨hE,gateE,hd,safe⟩:=ready
+   have oc:((uiU.spots d.D).card:ℤ)≤hE.natDegree:=
+     Int.ofNat_le.mpr (uiU.spot_max d (safe z hzS).1 (safe z hzS).2)
+   have mm:(une.ones f).card≤51000:=by
+     rw[une.extra_card] at size;clear * - size;omega
+   have cap73:hE.natDegree+5242874≤f.WF:=by
+    let aa:=uiU.cf f.F 1 4
+    have an:aa≠0:=by
+     unfold aa uiU.cf
+     rw[←f.quartic,coeff_natDegree]
+     apply leadingCoeff_ne_zero.mpr
+     intro z73
+     have qu:=f.quartic
+     rw[z73,natDegree_zero] at qu
+     exact (by decide : (0:ℕ) ≠ 4) qu
+    have ht73:hE.natDegree≤aa.natDegree:=natDegree_le_of_dvd (gateE.all 4) an
+    have bound:aa.natDegree+4*1048575+1048574≤f.WF:=
+     (ug4 _ _ _).mp f.fw.le 1 4 aa.natDegree
+       (by change aa.coeff _≠0;rw[coeff_natDegree];exact leadingCoeff_ne_zero.mpr an)
+    omega
+   have lineCost73:7296*(une.extra f).card+600*hE.natDegree≤450000000:=by
+    rw[une.extra_card]
+    have:=une.ones_count f
+    omega
+   have mcost:=lineCost73
+   rw[une.extra_card] at mcost
+   have pass:=une.cross_pass75 q hq ((f.WF:ℤ)-5242874) (count f.k 0) (count f.k 1) (count f.k 3) (exceptionalCount f) den.natDegree (udc f).card (une.ones f).card (une.uo7 f).card hE.natDegree
+    (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
+    (Int.natCast_nonneg _) (by omega) (by omega) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by omega) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by exact_mod_cast mm) (by exact_mod_cast hd) (by omega)
+    (by linarith only[room,oc]) (by linarith only[cut,oc])
+   obtain ⟨E',n,parts,cost,sub,cov,tickets,tot⟩:=
+    une.ugZ75 hq f window cap upper (by omega) den red S P Az native gap size hE gateE hd lineCost73 (fun z hz=>(safe z hz).1) pass
+   refine ⟨E',n,parts,cost,sub,cov,tickets,tot.trans ?_⟩
+   unfold uhT escapeReserve denominatorReserve
    omega
-  have lineCost73:7296*(une.extra f).card+320*hE.natDegree≤450000000:=by
-   rw[une.extra_card]
-   have:=une.ones_count f
-   omega
-  have mcost:=lineCost73
-  rw[une.extra_card] at mcost
-  have pass:=une.cross_pass q hq ((f.WF:ℤ)-5242874) (count f.k 0) (count f.k 1) (count f.k 3) (exceptionalCount f) den.natDegree (udc f).card (une.ones f).card (une.uo7 f).card hE.natDegree
-   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-   (Int.natCast_nonneg _) (by omega) (by omega) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by omega) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by exact_mod_cast mm) (by exact_mod_cast hd) (by omega)
-   (by linarith only[room,oc]) (by linarith only[cut,oc])
-  obtain ⟨E',n,parts,cost,sub,cov,tickets,tot⟩:=
-   une.ugZ hq f window cap upper (by omega) den red S P Az native gap size hE gateE hd lineCost73 (fun z hz=>(safe z hz).1) pass
-  refine ⟨E',n,parts,cost,sub,cov,tickets,tot.trans ?_⟩
-  unfold uhT escapeReserve denominatorReserve
-  omega
  ·rw[u52.uAGX d] at row
   obtain ⟨small,room,cut⟩:=row
   have pass:=u1U.cross_pass q hq ((f.WF:ℤ)-5242874) (count f.k 0) (count f.k 1) (count f.k 3) (exceptionalCount f) den.natDegree (udc f).card
@@ -1146,7 +1187,7 @@ theorem uChy (hq:q=1∨q=2) (window:ResidualWindow f)
   ·obtain ⟨room,cut⟩:=row
    have thin:=Finset.card_le_card (uu8.uoc f)
    rw[uu8.ud4] at thin
-   have small:(udc f).card≤275570:=by omega
+   have small:(udc f).card≤279038:=by omega
    have pass:=uu8.cross_pass q hq ((f.WF:ℤ)-5242874) (count f.k 0) (count f.k 1) (count f.k 3) (exceptionalCount f) den.natDegree (udc f).card
     (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
     (Int.natCast_nonneg _) (by omega) (by omega) (Int.natCast_nonneg _) (by omega) (by omega) (by omega)
@@ -1158,7 +1199,7 @@ theorem uChy (hq:q=1∨q=2) (window:ResidualWindow f)
    omega
   have thin:=Finset.card_le_card (uu8.uoc f)
   rw[uu8.ud4] at thin
-  have small:(udc f).card≤275570:=by omega
+  have small:(udc f).card≤279038:=by omega
   have rr:=ridge (by omega)
   have pays:FamilyPayment u₀ u₁ q S P Az (5939900000000000000*q+2097152*(42*q)):=by
    by_cases hh:ucK.mixed q f.F≤37*q
@@ -1166,7 +1207,7 @@ theorem uChy (hq:q=1∨q=2) (window:ResidualWindow f)
      (Int.natCast_nonneg _) (by have lo:=window.lower;omega) rr
     exact ut2.ugZ hq f window cap upper (by omega) den red S P Az native gap small hh pass
    obtain ⟨tw,nw,th,_⟩:=rr
-   have l1:56460≤count f.k 1:=by omega
+   have l1:52000≤count f.k 1:=by omega
    have l3:count f.k 3≤970:=by omega
    exact uAnu.pay hq f window cap (by omega) (by omega) l1 l3 S P Az native
   obtain ⟨E',n,parts,cost,sub,cov,tickets,tot⟩:=pays
@@ -1234,8 +1275,8 @@ variable {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
 variable {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K}
 set_option maxHeartbeats 900000 in
 theorem uCiB (hq:q=1∨q=2) (window:ResidualWindow f)
-  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤522962)
-  (short:1000*(f.WF-5242874)+1300*(2*count f.k 0+count f.k 1)≤316483000+1197*count f.k 3)
+  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤525071)
+  (short:1000*(f.WF-5242874)+1300*(2*count f.k 0+count f.k 1)≤317102000+1197*count f.k 3)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
   (gap: ∀ z∈S,G_val f.WF f.k (Az z)<80501)
   (d:NativeAt f z (P z) (Az z)) (low:LowRepresentative d)
@@ -1270,7 +1311,7 @@ theorem uCiB (hq:q=1∨q=2) (window:ResidualWindow f)
   ·have pos:=(rootMultiplicity_pos d.D.ucc).mpr (show (d.D.gj 2).IsRoot (BinaryIRSProfile.domain i) from root)
    exact uAzx d i two bn (by omega) bb
  rw[ex] at cov
- have en:(exceptionalCount f:ℤ)+3*(count f.k 3:ℤ)≤275571:=by clear * - ev eq;omega
+ have en:(exceptionalCount f:ℤ)+3*(count f.k 3:ℤ)≤279039:=by clear * - ev eq;omega
  have cash:(exceptionalCount f:ℤ)≤(uoD f).card:=by
   have sub:udc f⊆umK f:=fun _ hi=>Finset.mem_union_left _ hi
   have h:=Finset.card_le_card sub
@@ -1279,7 +1320,7 @@ theorem uCiB (hq:q=1∨q=2) (window:ResidualWindow f)
  have bill:=row (exceptionalCount f) (uoD f).card (Int.natCast_nonneg _) (Int.natCast_nonneg _)
    (by rw[ex]) en (Int.natCast_nonneg _) cash
  have twoBound:(exceptionalCount f:ℤ)≤(upS f).card:=by
-  have h: min 275571 (udc f).card≤(upS f).card:=(uASe f).choose_spec.2.2
+  have h: min 279039 (udc f).card≤(upS f).card:=(uASe f).choose_spec.2.2
   clear * - en cov h;omega
  have paid:uARV.AffinePassFor f den.natDegree false:=
   uARV.uxc q hq (by clear * - ht;omega) (by clear * - upper;omega)
@@ -1292,8 +1333,8 @@ theorem uCiB (hq:q=1∨q=2) (window:ResidualWindow f)
   (uARV.uzX hq f window.lower height cap den red paid)
 
 theorem uCh9 (hq:q=1∨q=2) (window:ResidualWindow f)
-  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤522962)
-  (short:1000*(f.WF-5242874)+1300*(2*count f.k 0+count f.k 1)≤316483000+1197*count f.k 3)
+  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤525071)
+  (short:1000*(f.WF-5242874)+1300*(2*count f.k 0+count f.k 1)≤317102000+1197*count f.k 3)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
   (gap: ∀ z∈S,G_val f.WF f.k (Az z)<80501)
   (d:NativeAt f z (P z) (Az z)) (low:LowRepresentative d)
@@ -1318,7 +1359,7 @@ theorem uCh9 (hq:q=1∨q=2) (window:ResidualWindow f)
   rfl
  have cov:=uDdl d
  rw[ex,stable] at cov
- have en:(exceptionalCount f:ℤ)+3*(count f.k 3:ℤ)≤275571:=by clear * - ev eq;omega
+ have en:(exceptionalCount f:ℤ)+3*(count f.k 3:ℤ)≤279039:=by clear * - ev eq;omega
  have cash:(241132:ℤ)≤(uns f).card ∨
    (exceptionalCount f:ℤ)-den.natDegree≤(uns f).card:=by
   rw[uBFp]

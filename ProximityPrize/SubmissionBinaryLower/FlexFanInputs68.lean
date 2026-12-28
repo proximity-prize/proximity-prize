@@ -298,8 +298,10 @@ def tag60 (e:ℕ):ℝ:=max ((13:ℝ)-(e:ℝ)) 0
 theorem u80 (top:e≤15):0≤tag60 e:=by
  exact le_max_right _ _
 def debt60 (e d:ℕ) (peak deep:Prop):ℝ:=
- if d=0 then (if e=13 then 16 else if e=14 then 17 else 18) else if d=1 then (if peak then (if e=14 then 37 else 37) else (if e=13 then 19 else if e=14 then 102/5 else 27)) else if deep then (if e=13 then 19 else if e=14 then 102/5 else 27)*d
- else if d=2 then (if e=13 then 19 else if e=14 then 102/5 else 27) else (if e=13 then 19 else if e=14 then 102/5 else 27)/3*(3*(d:ℝ)-4)
+ if d=0 then (if e=13 then 16 else if e=14 then 17 else 18) else if d=1 then (if peak then (if e=14 then 182/5 else 37) else (if e=13 then 19 else if e=14 then 387/20 else 27)) else if deep then (if e=13 then 19 else if e=14 then 387/20 else 27)*d
+
+ else if d=2 then (if e=13 then 19 else if e=14 then 207/10 else 27) else
+ (if e=13 then 19 else if e=14 then 387/20 else 27)*d-(if e=13 then 19 else if e=14 then 16 else 27)/3*4
 
 end
 end ProximityPrize.SubmissionBinaryLower.ucH.Push

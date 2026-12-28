@@ -1684,7 +1684,7 @@ theorem uATU (D:ubN) (upper:D.W_F<5872020)
  have g:=udD.uDg0 D.W_F D.k D.Az
  have h:=D.hWF_lo
  have many:=D.hAz_card
- change 1476980≤ D.Az.card at many
+ change 1476900≤ D.Az.card at many
  rw[Finset.sum_sub_distrib,Finset.sum_const] at g
  simp only[nsmul_eq_mul,Nat.cast_id,mul_one] at g
  have cast:((∑ i∈D.Az,2*D.k i:ℕ):ℤ)=∑ i∈D.Az,2*(D.k i:ℤ):=by

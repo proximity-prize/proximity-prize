@@ -62,10 +62,11 @@ theorem uC9R {active flat pure fine even deeper top:Bool} {tier:SecTier73} {k l 
      V (Tag.limit .four B D m) (cap63 .four true B D) E)
     (vc:V≤(Tag.route .four).cap ((B-2097152)/2+2*T) m R)
     (strong:Tag.four=.pb→2*V≤4*T+max (k+4*v-2*o-2*R) (2*m))
-    (zero:Tag.zero .four=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-8388580+36*p+(-4)*o+B+(-48)*v+12*(k+4*v)+4*e ∧ 0≤-4194276+92*p+18*R+(-4)*j+8*d+B+(-12)*v+(-14)*s+(-30)*z+(-54)*b+14*a+20*(k+4*v) ∧ 0≤-25165740+156*p+(-12)*o+4*j+8*d+3*B+(-72)*v+(-4)*s+4*z+(-68)*b+36*(k+4*v)+12*e ∧ 0≤-1048576+5*p+(-1)*o+(-1)*d+(-5)*v+s+(-2)*z+(-1)*b+(k+4*v)+e) ∨ (0≤-4194276+92*p+18*R+(-4)*j+8*d+B+(-12)*v+(-14)*s+(-30)*z+(-54)*b+14*a+20*(k+4*v) ∧ 0≤-4194276+18*p+B+(-24)*v+6*(k+4*v)+e ∧ 0≤-100662484+624*p+20*o+16*j+32*d+29*B+(-288)*v+(-16)*s+16*z+(-272)*b+144*(k+4*v)+14*e ∧ 0≤-16777188+80*p+(-12)*o+(-16)*d+B+(-80)*v+16*s+(-32)*z+(-16)*b+16*(k+4*v)+14*e):=by
+    (zero:Tag.zero .four=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-8388580+36*p+(-4)*o+B+(-48)*v+12*(k+4*v)+4*e ∧ 0≤-4194276+92*p+18*R+(-4)*j+8*d+B+(-12)*v+(-14)*s+(-30)*z+(-54)*b+14*a+20*(k+4*v) ∧ 0≤-25165740+156*p+(-12)*o+4*j+8*d+3*B+(-72)*v+(-4)*s+4*z+(-68)*b+36*(k+4*v)+12*e ∧ 0≤-1048576+5*p+(-1)*o+(-1)*d+(-5)*v+s+(-2)*z+(-1)*b+(k+4*v)+e ∧ (0≤40*p+(-44)*v+(-6)*z+2*a+12*(k+4*v)+4*e+(-4)*o+1*B+ -8388580∨0≤20*p+(-22)*v+(-3)*z+1*a+6*(k+4*v)+1*e+1*B+ -4194276)) ∨ (0≤-4194276+92*p+18*R+(-4)*j+8*d+B+(-12)*v+(-14)*s+(-30)*z+(-54)*b+14*a+20*(k+4*v) ∧ 0≤-4194276+18*p+B+(-24)*v+6*(k+4*v)+e ∧ 0≤-100662484+624*p+20*o+16*j+32*d+29*B+(-288)*v+(-16)*s+16*z+(-272)*b+144*(k+4*v)+14*e ∧ 0≤-16777188+80*p+(-12)*o+(-16)*d+B+(-80)*v+16*s+(-32)*z+(-16)*b+16*(k+4*v)+14*e ∧ (0≤40*p+(-44)*v+(-6)*z+2*a+12*(k+4*v)+4*e+(-4)*o+1*B+ -8388580∨0≤20*p+(-22)*v+(-3)*z+1*a+6*(k+4*v)+1*e+1*B+ -4194276)):=by
  have extra0:=wide .fourth0_0 .fourth0_0
  have low:=uc2 false
  have high:=uc2 true
+ have c75:=wide .c75f1 .c75f1
  clear uc2 wide
  simp only[slit72,ufY,ufL,ufi,ufQ,ufh,ufH,ufp,ufb,ufK,ufT,ufP,cap63,
   ite_false,ite_true,Tag.zero,Tag.route,Tag.limit,ufS,ue7,grade,ufq,Route.cap,
@@ -102,7 +103,7 @@ theorem uC9S {active flat pure fine even deeper top:Bool} {tier:SecTier73} {k l 
      V (Tag.limit .four B D m) (cap63 .four false B D) E)
     (vc:V≤(Tag.route .four).cap ((B-2097152)/2+2*T) m R)
     (strong:Tag.four=.pb→2*V≤4*T+max (k+4*v-2*o-2*R) (2*m))
-    (zero:Tag.zero .four=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-12582828+76*p+12*R+(-8)*j+24*d+3*B+(-88)*v+(-12)*s+4*z+(-8)*b+12*a+24*(k+4*v) ∧ 0≤-4194276+28*p+4*R+4*d+B+(-32)*v+(-4)*s+(-4)*z+4*a+8*(k+4*v)):=by
+    (zero:Tag.zero .four=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-12582828+76*p+12*R+(-8)*j+24*d+3*B+(-88)*v+(-12)*s+4*z+(-8)*b+12*a+24*(k+4*v) ∧ 0≤-4194276+28*p+4*R+4*d+B+(-32)*v+(-4)*s+(-4)*z+4*a+8*(k+4*v) ∧ 0≤6*p+(-2)*v+(-3)*z+(-4)*b+1*a+1*(k+4*v)+1*R+(-1)*s):=by
  have extra0:=wide .fourth2_0 .fourth2_0
  have low:=uc2 false
  have high:=uc2 true
@@ -303,7 +304,7 @@ theorem uC9z {active flat pure fine even deeper top:Bool} {tier:SecTier73} {k l 
      V (Tag.limit .ha B D m) (cap63 .ha false B D) E)
     (vc:V≤(Tag.route .ha).cap ((B-2097152)/2+2*T) m R)
     (strong:Tag.ha=.pb→2*V≤4*T+max (k+4*v-2*o-2*R) (2*m))
-    (zero:Tag.zero .ha=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-1572858+8*p+(-1)*o+R+2*y+2*u+(-8)*v+z+(-1)*b+2*(k+4*v)+e ∧ 0≤111+100*p+4*j+37*y+37*u+42*d+(-100)*v+(-50)*s+(-23)*z+23*a+25*(k+4*v) ∧ 0≤-1048576+7*p+(-1)*o+(-1)*R+(-6)*v+(-1)*s+z+(-2)*b+2*(k+4*v)+e):=by
+    (zero:Tag.zero .ha=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-1572858+8*p+(-1)*o+R+2*y+2*u+(-8)*v+z+(-1)*b+2*(k+4*v)+e ∧ 0≤111+100*p+4*j+37*y+37*u+42*d+(-100)*v+(-50)*s+(-23)*z+23*a+25*(k+4*v) ∧ 0≤-1048576+7*p+(-1)*o+(-1)*R+(-6)*v+(-1)*s+z+(-2)*b+2*(k+4*v)+e ∧ 0≤10*p+(-12)*v+1*a+3*(k+4*v)+1*e+(-1)*o+2*y+2*u+2*d+(-3)*s+ -1048570):=by
  have extra0:=wide .root411_0 .root411_0
  have low:=uc2 false
  have high:=uc2 true
@@ -382,7 +383,7 @@ theorem uC92 {flag active flat pure fine even deeper top:Bool} {tier:SecTier73} 
      V (Tag.limit .tilt B D m) (cap63 .tilt flag B D) E)
     (vc:V≤(Tag.route .tilt).cap ((B-2097152)/2+2*T) m R)
     (strong:Tag.tilt=.pb→2*V≤4*T+max (k+4*v-2*o-2*R) (2*m))
-    (zero:Tag.zero .tilt=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-1048576+7*p+(-1)*o+2*d+(-4)*v+(-4)*z+2*a+(k+4*v)+e ∧ 0≤-2097152+10*p+(-2)*o+(-8)*v+(-1)*z+(-2)*b+a+2*(k+4*v)+2*e):=by
+    (zero:Tag.zero .tilt=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-1048576+7*p+(-1)*o+2*d+(-4)*v+(-4)*z+2*a+(k+4*v)+e ∧ 0≤-2097152+10*p+(-2)*o+(-8)*v+(-1)*z+(-2)*b+a+2*(k+4*v)+2*e ∧ 0≤12*p+(-12)*v+(-6)*z+4*a+3*(k+4*v)+2*e+(-2)*o+(-6)*j+12*d+ -2097152):=by
  have low:=uc2 false
  have high:=uc2 true
  clear uc2 wide
@@ -500,10 +501,11 @@ theorem uC9s {active flat pure fine even deeper top:Bool} {tier:SecTier73} {k l 
      V (Tag.limit .pa B D m) (cap63 .pa false B D) E)
     (vc:V≤(Tag.route .pa).cap ((B-2097152)/2+2*T) m R)
     (strong:Tag.pa=.pb→2*V≤4*T+max (k+4*v-2*o-2*R) (2*m))
-    (zero:Tag.zero .pa=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-18874368+96*p+24*R+12*j+(-8)*d+3*B+(-96)*v+(-4)*z+(-16)*b+8*a+24*(k+4*v) ∧ 0≤-20971520+92*p+20*R+2*j+5*B+(-48)*v+6*s+(-26)*b+12*a+22*(k+4*v) ∧ 0≤4*p+(-4)*v+(-1)*s+(-2)*z+a+(k+4*v)):=by
+    (zero:Tag.zero .pa=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-18874368+96*p+24*R+12*j+(-8)*d+3*B+(-96)*v+(-4)*z+(-16)*b+8*a+24*(k+4*v) ∧ 0≤-20971520+92*p+20*R+2*j+5*B+(-48)*v+6*s+(-26)*b+12*a+22*(k+4*v) ∧ 0≤4*p+(-4)*v+(-1)*s+(-2)*z+a+(k+4*v) ∧ 0≤28*p+(-32)*v+(-4)*z+4*a+8*(k+4*v)+4*R+1*B+(-4)*s+ -4194304):=by
  have extra0:=wide .product0_0 .product0_0
  have low:=uc2 false
  have high:=uc2 true
+ have c75:=wide .c75gW .c75gW
  clear uc2 wide
  simp only[slit72,ufY,ufL,ufi,ufQ,ufh,ufH,ufp,ufb,ufK,ufT,ufP,cap63,
   ite_false,ite_true,Tag.zero,Tag.route,Tag.limit,ufS,ue7,grade,ufq,Route.cap,
@@ -540,7 +542,7 @@ theorem uC9t {active flat pure fine even deeper top:Bool} {tier:SecTier73} {k l 
      V (Tag.limit .pa B D m) (cap63 .pa true B D) E)
     (vc:V≤(Tag.route .pa).cap ((B-2097152)/2+2*T) m R)
     (strong:Tag.pa=.pb→2*V≤4*T+max (k+4*v-2*o-2*R) (2*m))
-    (zero:Tag.zero .pa=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-6291456+28*p+(-2)*o+2*j+(-2)*d+B+(-18)*v+(-2)*z+(-4)*b+2*a+8*(k+4*v)+2*e) ∨ (0≤-3145728+14*p+o+j+(-1)*d+B+(-9)*v+(-1)*z+(-2)*b+a+4*(k+4*v)):=by
+    (zero:Tag.zero .pa=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-6291456+28*p+(-2)*o+2*j+(-2)*d+B+(-18)*v+(-2)*z+(-4)*b+2*a+8*(k+4*v)+2*e) ∨ (0≤-3145728+14*p+o+j+(-1)*d+B+(-9)*v+(-1)*z+(-2)*b+a+4*(k+4*v) ∧ 0≤96*p+(-96)*v+(-4)*z+(-16)*b+8*a+24*(k+4*v)+24*R+12*j+(-8)*d+3*B+ -18874368):=by
  have low:=uc2 false
  have high:=uc2 true
  clear uc2 wide
@@ -579,10 +581,11 @@ theorem uC9u {flag active flat pure fine even deeper top:Bool} {tier:SecTier73} 
      V (Tag.limit .pb B D m) (cap63 .pb flag B D) E)
     (vc:V≤(Tag.route .pb).cap ((B-2097152)/2+2*T) m R)
     (strong:Tag.pb=.pb→2*V≤4*T+max (k+4*v-2*o-2*R) (2*m))
-    (zero:Tag.zero .pb=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-2097152+8*p+4*j+B+(-8)*v+2*(k+4*v) ∧ 0≤-29360128+142*p+56*j+14*y+(-70)*d+14*B+(-77)*v+(-42)*z+(-2)*b+14*a+28*(k+4*v) ∧ 0≤-524288+2*p+(-1)*o+j+(-2)*v+(k+4*v) ∧ 0≤-2097152+8*p+4*j+2*y+(-2)*d+B+(-8)*v+2*z+(-2)*b+2*(k+4*v)) ∨ (0≤-2097152+8*p+4*j+B+(-8)*v+2*(k+4*v) ∧ 0≤-29360128+142*p+56*j+14*y+(-70)*d+14*B+(-77)*v+(-42)*z+(-2)*b+14*a+28*(k+4*v) ∧ 0≤-7864320+51*p+7*R+j+2*d+2*B+(-42)*v+(-2)*z+(-15)*b+3*a+11*(k+4*v) ∧ 0≤-7340032+74*p+14*R+10*j+(-12)*y+12*u+(-12)*d+(-55)*v+(-8)*s+(-12)*z+(-18)*b+6*a+14*(k+4*v) ∧ 0≤-7864320+22*p+15*R+13*j+(-13)*y+14*u+(-12)*d+(-15)*v+4*s+2*z+(-6)*b+3*a+5*(k+4*v)):=by
+    (zero:Tag.zero .pb=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-2097152+8*p+4*j+B+(-8)*v+2*(k+4*v) ∧ 0≤-29360128+142*p+56*j+14*y+(-70)*d+14*B+(-77)*v+(-42)*z+(-2)*b+14*a+28*(k+4*v) ∧ 0≤-524288+2*p+(-1)*o+j+(-2)*v+(k+4*v) ∧ 0≤-2097152+8*p+4*j+2*y+(-2)*d+B+(-8)*v+2*z+(-2)*b+2*(k+4*v)) ∨ (0≤-2097152+8*p+4*j+B+(-8)*v+2*(k+4*v) ∧ 0≤-29360128+142*p+56*j+14*y+(-70)*d+14*B+(-77)*v+(-42)*z+(-2)*b+14*a+28*(k+4*v) ∧ 0≤-7864320+51*p+7*R+j+2*d+2*B+(-42)*v+(-2)*z+(-15)*b+3*a+11*(k+4*v) ∧ 0≤-7340032+74*p+14*R+10*j+(-12)*y+12*u+(-12)*d+(-55)*v+(-8)*s+(-12)*z+(-18)*b+6*a+14*(k+4*v) ∧ 0≤-7864320+22*p+15*R+13*j+(-13)*y+14*u+(-12)*d+(-15)*v+4*s+2*z+(-6)*b+3*a+5*(k+4*v) ∧ (0≤2*p+(-2)*v+1*(k+4*v)+(-1)*o+1*j+ -524288∨0≤4*p+(-4)*v+1*(k+4*v)+2*R+2*j+(-2)*y+2*u+ -1048576)):=by
  have extra0:=wide .product3_0 .product3_0
  have low:=uc2 false
  have high:=uc2 true
+ have key75:=strong rfl
  clear uc2 wide
  simp only[slit72,ufY,ufL,ufi,ufQ,ufh,ufH,ufp,ufb,ufK,ufT,ufP,cap63,
   ite_false,ite_true,Tag.zero,Tag.route,Tag.limit,ufS,ue7,grade,ufq,Route.cap,
@@ -736,10 +739,11 @@ theorem uC9T {flag active flat pure fine even deeper top:Bool} {tier:SecTier73} 
      V (Tag.limit .lg B D m) (cap63 .lg flag B D) E)
     (vc:V≤(Tag.route .lg).cap ((B-2097152)/2+2*T) m R)
     (strong:Tag.lg=.pb→2*V≤4*T+max (k+4*v-2*o-2*R) (2*m))
-    (zero:Tag.zero .lg=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-1048576+5*p+(-1)*o+j+(-2)*d+(-4)*v+(-1)*z+(k+4*v)+e):=by
+    (zero:Tag.zero .lg=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-1048576+5*p+(-1)*o+j+(-2)*d+(-4)*v+(-1)*z+(k+4*v)+e ∧ 0≤3*p+(-4)*v+(-1)*b+1*a+1*(k+4*v)+1*R+ -524288):=by
  have extra0:=wide .logarithm0_0 .logarithm0_0
  have low:=uc2 false
  have high:=uc2 true
+ have c75:=wide .c75f4 .c75f4
  clear uc2 wide
  simp only[slit72,ufY,ufL,ufi,ufQ,ufh,ufH,ufp,ufb,ufK,ufT,ufP,cap63,
   ite_false,ite_true,Tag.zero,Tag.route,Tag.limit,ufS,ue7,grade,ufq,Route.cap,
@@ -854,7 +858,7 @@ theorem uC9W {flag active pure fine even deeper top:Bool} {tier:SecTier73} {k l 
      V (Tag.limit .nq B D m) (cap63 .nq flag B D) E)
     (vc:V≤(Tag.route .nq).cap ((B-2097152)/2+2*T) m R)
     (strong:Tag.nq=.pb→2*V≤4*T+max (k+4*v-2*o-2*R) (2*m))
-    (zero:Tag.zero .nq=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-3145728+24*p+(-3)*o+(-2)*R+2*j+(-1)*d+3*P+(-26)*v+(-6)*s+7*(k+4*v)+3*e ∧ 0≤-4718592+49*p+(-4)*o+(-1)*R+4*d+4*P+(-48)*v+(-10)*s+(-1)*z+(-8)*b+a+12*(k+4*v)+4*e ∧ 0≤-16777216+88*p+(-4)*o+8*R+8*j+16*P+3*B+(-32)*v+(-8)*z+(-24)*b+8*a+16*(k+4*v)+4*e):=by
+    (zero:Tag.zero .nq=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-3145728+24*p+(-3)*o+(-2)*R+2*j+(-1)*d+3*P+(-26)*v+(-6)*s+7*(k+4*v)+3*e ∧ 0≤-4718592+49*p+(-4)*o+(-1)*R+4*d+4*P+(-48)*v+(-10)*s+(-1)*z+(-8)*b+a+12*(k+4*v)+4*e ∧ 0≤-16777216+88*p+(-4)*o+8*R+8*j+16*P+3*B+(-32)*v+(-8)*z+(-24)*b+8*a+16*(k+4*v)+4*e ∧ 0≤28*p+(-32)*v+(-2)*z+2*a+8*(k+4*v)+3*e+(-3)*o+(-2)*R+1*j+2*d+4*P+(-8)*s+2*E+ -3145728):=by
  have low:=uc2 false
  have high:=uc2 true
  clear uc2 wide
@@ -972,10 +976,11 @@ theorem uAkc {flag active:Bool} {tier:SecTier73} {k l s a d j z p b y R v B u e 
      V (Tag.limit .nq B D m) (cap63 .nq flag B D) E)
     (vc:V≤(Tag.route .nq).cap ((B-2097152)/2+2*T) m R)
     (strong:Tag.nq=.pb→2*V≤4*T+max (k+4*v-2*o-2*R) (2*m))
-    (zero:Tag.zero .nq=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-5242880+49*p+(-5)*o+(-8)*R+3*j+6*d+12*P+(-50)*v+(-19)*s+(-7)*z+7*a+14*(k+4*v)+5*e ∧ 0≤-20971520+144*p+(-16)*o+(-16)*R+4*j+16*d+24*P+B+(-120)*v+(-24)*s+(-12)*z+(-16)*b+12*a+32*(k+4*v)+16*e):=by
+    (zero:Tag.zero .nq=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-5242880+49*p+(-5)*o+(-8)*R+3*j+6*d+12*P+(-50)*v+(-19)*s+(-7)*z+7*a+14*(k+4*v)+5*e ∧ 0≤-20971520+144*p+(-16)*o+(-16)*R+4*j+16*d+24*P+B+(-120)*v+(-24)*s+(-12)*z+(-16)*b+12*a+32*(k+4*v)+16*e ∧ 0≤18*p+(-20)*v+(-1)*z+1*a+5*(k+4*v)+1*e+(-1)*o+(-1)*j+4*d+2*P+(-6)*s+ -1048576):=by
  have extra0:=wide .nq2_low_g4_0 (.nq2_low_g4_0 lv)
  have low:=uc2 false
  have high:=uc2 true
+ have c75:=wide .c75f8 (.c75f8 lv)
  clear uc2 wide
  simp only[slit72,ufY,ufL,ufi,ufQ,ufh,ufH,ufp,ufb,ufK,ufT,ufP,cap63,
   ite_false,ite_true,Tag.zero,Tag.route,Tag.limit,ufS,ue7,grade,ufq,Route.cap,
@@ -1012,10 +1017,11 @@ theorem uC9Z {flag active:Bool} {k l s a d j z p b y R v B u e o h P T m D E V f
      V (Tag.limit .nq B D m) (cap63 .nq flag B D) E)
     (vc:V≤(Tag.route .nq).cap ((B-2097152)/2+2*T) m R)
     (strong:Tag.nq=.pb→2*V≤4*T+max (k+4*v-2*o-2*R) (2*m))
-    (zero:Tag.zero .nq=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-5242880+49*p+(-5)*o+(-8)*R+3*j+6*d+12*P+(-50)*v+(-19)*s+(-7)*z+7*a+14*(k+4*v)+5*e ∧ 0≤-524288+2*p+2*R+6*u+(-1)*d+3*fo+(-2)*z+2*a):=by
+    (zero:Tag.zero .nq=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-5242880+49*p+(-5)*o+(-8)*R+3*j+6*d+12*P+(-50)*v+(-19)*s+(-7)*z+7*a+14*(k+4*v)+5*e ∧ 0≤-524288+2*p+2*R+6*u+(-1)*d+3*fo+(-2)*z+2*a ∧ 0≤46*p+(-18)*z+(-2)*b+18*a+2*R+38*u+37*d+48*P+19*fo+(-42)*s):=by
  have extra0:=wide .nq2_tpl_s2_0 .nq2_tpl_s2_0
  have low:=uc2 false
  have high:=uc2 true
+ have c75:=wide .c75gB .c75gB
  clear uc2 wide
  simp only[slit72,ufY,ufL,ufi,ufQ,ufh,ufH,ufp,ufb,ufK,ufT,ufP,cap63,
   ite_false,ite_true,Tag.zero,Tag.route,Tag.limit,ufS,ue7,grade,ufq,Route.cap,
@@ -1052,10 +1058,11 @@ theorem uAkd {flag active:Bool} {tier:SecTier73} {k l s a d j z p b y R v B u e 
      V (Tag.limit .nq B D m) (cap63 .nq flag B D) E)
     (vc:V≤(Tag.route .nq).cap ((B-2097152)/2+2*T) m R)
     (strong:Tag.nq=.pb→2*V≤4*T+max (k+4*v-2*o-2*R) (2*m))
-    (zero:Tag.zero .nq=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-5242880+53*p+(-5)*o+(-8)*R+3*j+7*d+13*P+(-54)*v+(-21)*s+(-7)*z+7*a+15*(k+4*v)+5*e):=by
+    (zero:Tag.zero .nq=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-5242880+53*p+(-5)*o+(-8)*R+3*j+7*d+13*P+(-54)*v+(-21)*s+(-7)*z+7*a+15*(k+4*v)+5*e ∧ 0≤152*p+(-152)*v+(-19)*z+(-21)*b+19*a+38*(k+4*v)+1*R+38*d+38*P+(-75)*s):=by
  have extra0:=wide .nq2_tpl_g4_0 (.nq2_tpl_g4_0 lv)
  have low:=uc2 false
  have high:=uc2 true
+ have c75:=wide .c75gA (.c75gA lv)
  clear uc2 wide
  simp only[slit72,ufY,ufL,ufi,ufQ,ufh,ufH,ufp,ufb,ufK,ufT,ufP,cap63,
   ite_false,ite_true,Tag.zero,Tag.route,Tag.limit,ufS,ue7,grade,ufq,Route.cap,
@@ -1092,10 +1099,11 @@ theorem uC9a {flag active top:Bool} {k l s a d j z p b y R v B u e o h P T m D E
      V (Tag.limit .nq B D m) (cap63 .nq flag B D) E)
     (vc:V≤(Tag.route .nq).cap ((B-2097152)/2+2*T) m R)
     (strong:Tag.nq=.pb→2*V≤4*T+max (k+4*v-2*o-2*R) (2*m))
-    (zero:Tag.zero .nq=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-30408704+351*p+(-25)*o+(-19)*j+49*d+11*P+B+(-416)*v+(-89)*s+(-25)*z+(-32)*b+25*a+104*(k+4*v)+25*e ∧ 0≤-2097152+4*p+(-2)*o+6*u+d+4*P+3*fo+(-2)*z+2*a+2*e):=by
+    (zero:Tag.zero .nq=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-30408704+351*p+(-25)*o+(-19)*j+49*d+11*P+B+(-416)*v+(-89)*s+(-25)*z+(-32)*b+25*a+104*(k+4*v)+25*e ∧ 0≤-2097152+4*p+(-2)*o+6*u+d+4*P+3*fo+(-2)*z+2*a+2*e ∧ 0≤4*p+2*e+(-2)*o+6*u+1*d+4*P+3*fo+ -2097152):=by
  have extra0:=wide .nq3_s2_1 .nq3_s2_1
  have low:=uc2 false
  have high:=uc2 true
+ have c75:=wide .c75gD .c75gD
  clear uc2 wide
  simp only[slit72,ufY,ufL,ufi,ufQ,ufh,ufH,ufp,ufb,ufK,ufT,ufP,cap63,
   ite_false,ite_true,Tag.zero,Tag.route,Tag.limit,ufS,ue7,grade,ufq,Route.cap,
@@ -1132,10 +1140,11 @@ theorem uAke {flag active top:Bool} {tier:SecTier73} {k l s a d j z p b y R v B 
      V (Tag.limit .nq B D m) (cap63 .nq flag B D) E)
     (vc:V≤(Tag.route .nq).cap ((B-2097152)/2+2*T) m R)
     (strong:Tag.nq=.pb→2*V≤4*T+max (k+4*v-2*o-2*R) (2*m))
-    (zero:Tag.zero .nq=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-30408704+351*p+(-25)*o+(-19)*j+49*d+11*P+B+(-416)*v+(-89)*s+(-25)*z+(-32)*b+25*a+104*(k+4*v)+25*e ∧ 0≤-8388608+70*p+(-8)*o+(-12)*R+5*j+10*P+(-51)*v+(-22)*s+(-8)*z+(-13)*b+8*a+21*(k+4*v)+8*e ∧ 0≤-3145728+34*p+(-3)*o+(-3)*R+j+2*d+4*P+(-39)*v+(-11)*s+(-5)*z+(-10)*b+5*a+10*(k+4*v)+3*e):=by
+    (zero:Tag.zero .nq=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-30408704+351*p+(-25)*o+(-19)*j+49*d+11*P+B+(-416)*v+(-89)*s+(-25)*z+(-32)*b+25*a+104*(k+4*v)+25*e ∧ 0≤-8388608+70*p+(-8)*o+(-12)*R+5*j+10*P+(-51)*v+(-22)*s+(-8)*z+(-13)*b+8*a+21*(k+4*v)+8*e ∧ 0≤-3145728+34*p+(-3)*o+(-3)*R+j+2*d+4*P+(-39)*v+(-11)*s+(-5)*z+(-10)*b+5*a+10*(k+4*v)+3*e ∧ 0≤14*p+(-16)*v+(-1)*z+1*a+4*(k+4*v)+1*e+(-1)*o+(-1)*R+2*d+2*P+(-5)*s+ -1048576):=by
  have extra0:=wide .nq3_g4_1 (.nq3_g4_1 lv)
  have low:=uc2 false
  have high:=uc2 true
+ have c75:=wide .c75gC (.c75gC lv)
  clear uc2 wide
  simp only[slit72,ufY,ufL,ufi,ufQ,ufh,ufH,ufp,ufb,ufK,ufT,ufP,cap63,
   ite_false,ite_true,Tag.zero,Tag.route,Tag.limit,ufS,ue7,grade,ufq,Route.cap,
@@ -1172,11 +1181,12 @@ theorem uC9b {flag active deeper top:Bool} {tier:SecTier73} {k l s a d j z p b y
      V (Tag.limit .nq B D m) (cap63 .nq flag B D) E)
     (vc:V≤(Tag.route .nq).cap ((B-2097152)/2+2*T) m R)
     (strong:Tag.nq=.pb→2*V≤4*T+max (k+4*v-2*o-2*R) (2*m))
-    (zero:Tag.zero .nq=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-37748736+264*p+(-32)*o+(-20)*R+(-4)*j+52*d+44*P+B+(-88)*v+(-44)*s+(-4)*z+(-84)*b+4*a+60*(k+4*v)+32*e ∧ 0≤-2097152+6*p+(-2)*o+6*u+d+4*P+3*fo+(-2)*z+2*a+2*e ∧ 0≤-1048576+3*p+(-1)*o+(-1)*R+2*u+(-1)*d+fo+(-4)*v+(k+4*v)+e):=by
+    (zero:Tag.zero .nq=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-37748736+264*p+(-32)*o+(-20)*R+(-4)*j+52*d+44*P+B+(-88)*v+(-44)*s+(-4)*z+(-84)*b+4*a+60*(k+4*v)+32*e ∧ 0≤-2097152+6*p+(-2)*o+6*u+d+4*P+3*fo+(-2)*z+2*a+2*e ∧ 0≤-1048576+3*p+(-1)*o+(-1)*R+2*u+(-1)*d+fo+(-4)*v+(k+4*v)+e ∧ 0≤4*p+(-4)*v+(-1)*z+1*a+1*(k+4*v)+1*d+1*P+(-2)*s):=by
  have extra0:=wide .nq4_1 .nq4_1
  have extra1:=wide .nq4_2 .nq4_2
  have low:=uc2 false
  have high:=uc2 true
+ have c75:=wide .c75gE .c75gE
  clear uc2 wide
  simp only[slit72,ufY,ufL,ufi,ufQ,ufh,ufH,ufp,ufb,ufK,ufT,ufP,cap63,
   ite_false,ite_true,Tag.zero,Tag.route,Tag.limit,ufS,ue7,grade,ufq,Route.cap,
@@ -1213,11 +1223,12 @@ theorem uC9c {flag active deeper top:Bool} {k l s a d j z p b y R v B u e o h P 
      V (Tag.limit .nq B D m) (cap63 .nq flag B D) E)
     (vc:V≤(Tag.route .nq).cap ((B-2097152)/2+2*T) m R)
     (strong:Tag.nq=.pb→2*V≤4*T+max (k+4*v-2*o-2*R) (2*m))
-    (zero:Tag.zero .nq=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-205520896+1568*p+(-140)*o+(-160)*R+100*j+224*d+424*P+9*B+(-1400)*v+(-452)*s+(-180)*z+180*a+392*(k+4*v)+140*e ∧ 0≤-10485760+168*p+(-6)*o+(-2)*R+2*j+26*d+30*P+B+(-152)*v+(-50)*s+(-16)*z+(-34)*b+16*a+38*(k+4*v)+6*e ∧ 0≤-1572864+9*p+(-1)*o+(-1)*R+j+d+3*P+(-6)*v+(-2)*s+E+2*(k+4*v)+e):=by
+    (zero:Tag.zero .nq=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-205520896+1568*p+(-140)*o+(-160)*R+100*j+224*d+424*P+9*B+(-1400)*v+(-452)*s+(-180)*z+180*a+392*(k+4*v)+140*e ∧ 0≤-10485760+168*p+(-6)*o+(-2)*R+2*j+26*d+30*P+B+(-152)*v+(-50)*s+(-16)*z+(-34)*b+16*a+38*(k+4*v)+6*e ∧ 0≤-1572864+9*p+(-1)*o+(-1)*R+j+d+3*P+(-6)*v+(-2)*s+E+2*(k+4*v)+e ∧ 0≤19*p+(-18)*v+(-1)*z+1*a+5*(k+4*v)+1*e+(-1)*o+1*R+1*j+2*d+4*P+(-4)*s+ -2621440):=by
  have extra0:=wide .nq5_s2_1 .nq5_s2_1
  have extra1:=wide .nq5_s2_3 .nq5_s2_3
  have low:=uc2 false
  have high:=uc2 true
+ have c75:=wide .c75gG .c75gG
  clear uc2 wide
  simp only[slit72,ufY,ufL,ufi,ufQ,ufh,ufH,ufp,ufb,ufK,ufT,ufP,cap63,
   ite_false,ite_true,Tag.zero,Tag.route,Tag.limit,ufS,ue7,grade,ufq,Route.cap,
@@ -1254,7 +1265,7 @@ theorem uC9d {flag active deeper top:Bool} {k l s a d j z p b y R v B u e o h P 
      V (Tag.limit .nq B D m) (cap63 .nq flag B D) E)
     (vc:V≤(Tag.route .nq).cap ((B-2097152)/2+2*T) m R)
     (strong:Tag.nq=.pb→2*V≤4*T+max (k+4*v-2*o-2*R) (2*m))
-    (zero:Tag.zero .nq=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-3145728+25*p+(-3)*o+(-2)*R+3*d+3*P+(-28)*v+(-6)*s+(-1)*z+(-1)*b+a+7*(k+4*v)+3*e ∧ 0≤-22020096+130*p+(-21)*o+(-31)*R+24*j+(-10)*d+38*P+(-131)*v+(-43)*s+(-17)*z+(-8)*b+17*a+38*(k+4*v)+21*e ∧ 0≤-4194304+36*p+4*R+4*d+4*P+B+(-32)*v+(-4)*s+(-4)*z+(-8)*b+4*a+8*(k+4*v) ∧ 0≤-1048576+6*p+(-1)*o+(-1)*R+(-7)*v+(-1)*s+2*(k+4*v)+e):=by
+    (zero:Tag.zero .nq=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-3145728+25*p+(-3)*o+(-2)*R+3*d+3*P+(-28)*v+(-6)*s+(-1)*z+(-1)*b+a+7*(k+4*v)+3*e ∧ 0≤-22020096+130*p+(-21)*o+(-31)*R+24*j+(-10)*d+38*P+(-131)*v+(-43)*s+(-17)*z+(-8)*b+17*a+38*(k+4*v)+21*e ∧ 0≤-4194304+36*p+4*R+4*d+4*P+B+(-32)*v+(-4)*s+(-4)*z+(-8)*b+4*a+8*(k+4*v) ∧ 0≤-1048576+6*p+(-1)*o+(-1)*R+(-7)*v+(-1)*s+2*(k+4*v)+e ∧ 0≤220*p+(-240)*v+(-28)*z+28*a+60*(k+4*v)+20*e+(-20)*o+(-12)*R+(-4)*j+56*d+48*P+1*B+(-68)*s+ -25165824):=by
  have extra0:=wide .nq5_s4_1 .nq5_s4_1
  have extra1:=wide .nq5_s4_2 .nq5_s4_2
  have low:=uc2 false
@@ -1295,7 +1306,7 @@ theorem uBCF {flag active deeper top:Bool} {tier:SecTier73} {k l s a d j z p b y
      V (Tag.limit .nq B D m) (cap63 .nq flag B D) E)
     (vc:V≤(Tag.route .nq).cap ((B-2097152)/2+2*T) m R)
     (strong:Tag.nq=.pb→2*V≤4*T+max (k+4*v-2*o-2*R) (2*m))
-    (zero:Tag.zero .nq=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-3145728+25*p+(-3)*o+(-2)*R+3*d+3*P+(-28)*v+(-6)*s+(-1)*z+(-1)*b+a+7*(k+4*v)+3*e ∧ 0≤-22020096+130*p+(-21)*o+(-31)*R+24*j+(-10)*d+38*P+(-131)*v+(-43)*s+(-17)*z+(-8)*b+17*a+38*(k+4*v)+21*e ∧ 0≤-1048576+6*p+(-1)*o+(-1)*R+(-7)*v+(-1)*s+2*(k+4*v)+e ∧ 0≤-4194304+28*p+4*R+4*d+4*P+B+(-32)*v+(-4)*s+(-4)*z+4*a+8*(k+4*v)):=by
+    (zero:Tag.zero .nq=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-3145728+25*p+(-3)*o+(-2)*R+3*d+3*P+(-28)*v+(-6)*s+(-1)*z+(-1)*b+a+7*(k+4*v)+3*e ∧ 0≤-22020096+130*p+(-21)*o+(-31)*R+24*j+(-10)*d+38*P+(-131)*v+(-43)*s+(-17)*z+(-8)*b+17*a+38*(k+4*v)+21*e ∧ 0≤-1048576+6*p+(-1)*o+(-1)*R+(-7)*v+(-1)*s+2*(k+4*v)+e ∧ 0≤-4194304+28*p+4*R+4*d+4*P+B+(-32)*v+(-4)*s+(-4)*z+4*a+8*(k+4*v) ∧ 0≤220*p+(-240)*v+(-28)*z+28*a+60*(k+4*v)+20*e+(-20)*o+(-12)*R+(-4)*j+56*d+48*P+1*B+(-68)*s+ -25165824):=by
  have extra0:=wide .nq5_g8_1 (.nq5_g8_1 lv)
  have extra1:=wide .nq5_g8_2 (.nq5_g8_2 lv)
  have low:=uc2 false
@@ -1336,10 +1347,11 @@ theorem uC9f {flag active fine deeper top:Bool} {tier:SecTier73} {k l s a d j z 
      V (Tag.limit .nq B D m) (cap63 .nq flag B D) E)
     (vc:V≤(Tag.route .nq).cap ((B-2097152)/2+2*T) m R)
     (strong:Tag.nq=.pb→2*V≤4*T+max (k+4*v-2*o-2*R) (2*m))
-    (zero:Tag.zero .nq=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-20971520+132*p+(-16)*o+(-20)*R+16*j+(-4)*d+28*P+B+(-76)*v+(-24)*s+(-8)*z+(-36)*b+8*a+28*(k+4*v)+16*e ∧ 0≤-2097152+6*p+(-2)*o+6*u+d+4*P+3*fo+(-2)*z+2*a+2*e):=by
+    (zero:Tag.zero .nq=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-20971520+132*p+(-16)*o+(-20)*R+16*j+(-4)*d+28*P+B+(-76)*v+(-24)*s+(-8)*z+(-36)*b+8*a+28*(k+4*v)+16*e ∧ 0≤-2097152+6*p+(-2)*o+6*u+d+4*P+3*fo+(-2)*z+2*a+2*e ∧ 0≤5*p+(-1)*z+1*a+1*e+(-1)*o+2*u+1*d+2*P+1*fo+ -1048576):=by
  have extra0:=wide .nq6_s1_0 .nq6_s1_0
  have low:=uc2 false
  have high:=uc2 true
+ have c75:=wide .c75gJ .c75gJ
  clear uc2 wide
  simp only[slit72,ufY,ufL,ufi,ufQ,ufh,ufH,ufp,ufb,ufK,ufT,ufP,cap63,
   ite_false,ite_true,Tag.zero,Tag.route,Tag.limit,ufS,ue7,grade,ufq,Route.cap,
@@ -1455,9 +1467,10 @@ theorem uC9h {flag active top:Bool} {tier:SecTier73} {k l s a d j z p b y R v B 
      V (Tag.limit .nr B D m) (cap63 .nr flag B D) E)
     (vc:V≤(Tag.route .nr).cap ((B-2097152)/2+2*T) m R)
     (strong:Tag.nr=.pb→2*V≤4*T+max (k+4*v-2*o-2*R) (2*m))
-    (zero:Tag.zero .nr=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-543162368+8304*p+(-428)*o+96*R+(-378)*j+76*y+1228*d+396*P+20*B+(-9552)*v+(-2428)*s+(-636)*z+(-1160)*b+655*a+19*h+2388*(k+4*v)+428*e):=by
+    (zero:Tag.zero .nr=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-543162368+8304*p+(-428)*o+96*R+(-378)*j+76*y+1228*d+396*P+20*B+(-9552)*v+(-2428)*s+(-636)*z+(-1160)*b+655*a+19*h+2388*(k+4*v)+428*e ∧ 0≤208*p+(-192)*v+(-16)*z+(-48)*b+20*a+4*h+48*(k+4*v)+4*R+(-8)*j+16*y+48*d+16*P+1*B+(-72)*s+ -4194304):=by
  have low:=uc2 false
  have high:=uc2 true
+ have c75:=wide .c75gL .c75gL
  clear uc2 wide
  simp only[slit72,ufY,ufL,ufi,ufQ,ufh,ufH,ufp,ufb,ufK,ufT,ufP,cap63,
   ite_false,ite_true,Tag.zero,Tag.route,Tag.limit,ufS,ue7,grade,ufq,Route.cap,
@@ -1572,10 +1585,11 @@ theorem uC9k {flag active:Bool} {k l s a d j z p b y R v B u e o h P T m D E V f
      V (Tag.limit .nr B D m) (cap63 .nr flag B D) E)
     (vc:V≤(Tag.route .nr).cap ((B-2097152)/2+2*T) m R)
     (strong:Tag.nr=.pb→2*V≤4*T+max (k+4*v-2*o-2*R) (2*m))
-    (zero:Tag.zero .nr=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-46137344+936*p+(-44)*o+(-4)*R+(-42)*j+20*y+152*d+48*P+(-840)*v+(-308)*s+(-72)*z+(-216)*b+77*a+5*h+268*(k+4*v)+44*e ∧ 0≤-1111490560+15156*p+(-1060)*o+(-284)*R+(-786)*j+332*y+544*u+2472*d+548*P+(-17412)*v+(-4344)*s+(-1076)*z+(-1724)*b+1159*a+83*h+4356*(k+4*v)+1060*e ∧ 0≤-2097152+16*p+(-2)*o+(-2)*R+4*y+4*u+4*d+2*P+2*fo+(-12)*v+(-6)*s+4*E+(-2)*z+3*a+h+4*(k+4*v)+2*e):=by
+    (zero:Tag.zero .nr=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-46137344+936*p+(-44)*o+(-4)*R+(-42)*j+20*y+152*d+48*P+(-840)*v+(-308)*s+(-72)*z+(-216)*b+77*a+5*h+268*(k+4*v)+44*e ∧ 0≤-1111490560+15156*p+(-1060)*o+(-284)*R+(-786)*j+332*y+544*u+2472*d+548*P+(-17412)*v+(-4344)*s+(-1076)*z+(-1724)*b+1159*a+83*h+4356*(k+4*v)+1060*e ∧ 0≤-2097152+16*p+(-2)*o+(-2)*R+4*y+4*u+4*d+2*P+2*fo+(-12)*v+(-6)*s+4*E+(-2)*z+3*a+h+4*(k+4*v)+2*e ∧ 0≤52*p+(-28)*v+(-4)*z+(-4)*b+7*a+3*h+8*(k+4*v)+4*e+(-4)*o+(-8)*R+(-6)*j+12*y+20*u+26*d+12*P+10*fo+(-20)*s+ -4194304):=by
  have extra0:=wide .nr3_1 .nr3_1
  have low:=uc2 false
  have high:=uc2 true
+ have c75:=wide .c75gN .c75gN
  clear uc2 wide
  simp only[slit72,ufY,ufL,ufi,ufQ,ufh,ufH,ufp,ufb,ufK,ufT,ufP,cap63,
   ite_false,ite_true,Tag.zero,Tag.route,Tag.limit,ufS,ue7,grade,ufq,Route.cap,
@@ -1612,9 +1626,10 @@ theorem uC9l {flag active:Bool} {k l s a d j z p b y R v B u e o h P T m D E V f
      V (Tag.limit .nr B D m) (cap63 .nr flag B D) E)
     (vc:V≤(Tag.route .nr).cap ((B-2097152)/2+2*T) m R)
     (strong:Tag.nr=.pb→2*V≤4*T+max (k+4*v-2*o-2*R) (2*m))
-    (zero:Tag.zero .nr=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-46137344+936*p+(-44)*o+(-4)*R+(-42)*j+20*y+152*d+48*P+(-840)*v+(-308)*s+(-72)*z+(-216)*b+77*a+5*h+268*(k+4*v)+44*e ∧ 0≤-4194304+74*p+(-4)*o+(-2)*R+(-2)*j+4*y+11*d+3*P+(-84)*v+(-24)*s+(-4)*z+(-8)*b+5*a+h+21*(k+4*v)+4*e ∧ 0≤-4194304+56*p+4*R+12*d+12*P+B+(-48)*v+(-16)*s+(-12)*z+12*a+12*(k+4*v)):=by
+    (zero:Tag.zero .nr=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-46137344+936*p+(-44)*o+(-4)*R+(-42)*j+20*y+152*d+48*P+(-840)*v+(-308)*s+(-72)*z+(-216)*b+77*a+5*h+268*(k+4*v)+44*e ∧ 0≤-4194304+74*p+(-4)*o+(-2)*R+(-2)*j+4*y+11*d+3*P+(-84)*v+(-24)*s+(-4)*z+(-8)*b+5*a+h+21*(k+4*v)+4*e ∧ 0≤-4194304+56*p+4*R+12*d+12*P+B+(-48)*v+(-16)*s+(-12)*z+12*a+12*(k+4*v) ∧ 0≤824*p+(-832)*v+(-100)*z+(-100)*b+101*a+1*h+208*(k+4*v)+64*R+30*j+4*y+140*d+196*P+16*B+(-280)*s+ -67108864):=by
  have low:=uc2 false
  have high:=uc2 true
+ have c75:=wide .c75gO .c75gO
  clear uc2 wide
  simp only[slit72,ufY,ufL,ufi,ufQ,ufh,ufH,ufp,ufb,ufK,ufT,ufP,cap63,
   ite_false,ite_true,Tag.zero,Tag.route,Tag.limit,ufS,ue7,grade,ufq,Route.cap,
@@ -1651,9 +1666,10 @@ theorem uC9m {flag active:Bool} {tier:SecTier73} {k l s a d j z p b y R v B u e 
      V (Tag.limit .nr B D m) (cap63 .nr flag B D) E)
     (vc:V≤(Tag.route .nr).cap ((B-2097152)/2+2*T) m R)
     (strong:Tag.nr=.pb→2*V≤4*T+max (k+4*v-2*o-2*R) (2*m))
-    (zero:Tag.zero .nr=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-2360084711604224+50321516179*p+(-2250752174)*o+(-148966949)*R+(-2152912586)*j+320186228*y+8691034426*d+4065023026*P+(-57173819856)*v+(-17382068852)*s+(-4456381378)*z+(-7066027454)*b+4536427935*a+80046557*h+14293454964*(k+4*v)+2250752174*e):=by
+    (zero:Tag.zero .nr=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-2360084711604224+50321516179*p+(-2250752174)*o+(-148966949)*R+(-2152912586)*j+320186228*y+8691034426*d+4065023026*P+(-57173819856)*v+(-17382068852)*s+(-4456381378)*z+(-7066027454)*b+4536427935*a+80046557*h+14293454964*(k+4*v)+2250752174*e ∧ 0≤138*p+(-139)*v+(-17)*z+(-21)*b+17*a+35*(k+4*v)+1*R+(-1)*j+34*d+32*P+(-67)*s):=by
  have low:=uc2 false
  have high:=uc2 true
+ have c75:=wide .c75gP .c75gP
  clear uc2 wide
  simp only[slit72,ufY,ufL,ufi,ufQ,ufh,ufH,ufp,ufb,ufK,ufT,ufP,cap63,
   ite_false,ite_true,Tag.zero,Tag.route,Tag.limit,ufS,ue7,grade,ufq,Route.cap,
@@ -1690,10 +1706,11 @@ theorem uAkf {flag active deeper top:Bool} {tier:SecTier73} {k l s a d j z p b y
      V (Tag.limit .nr B D m) (cap63 .nr flag B D) E)
     (vc:V≤(Tag.route .nr).cap ((B-2097152)/2+2*T) m R)
     (strong:Tag.nr=.pb→2*V≤4*T+max (k+4*v-2*o-2*R) (2*m))
-    (zero:Tag.zero .nr=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-6291456+131*p+(-6)*o+(-1)*R+(-6)*j+4*y+22*d+6*P+(-152)*v+(-44)*s+(-10)*z+(-15)*b+11*a+h+38*(k+4*v)+6*e ∧ 0≤-29360128+320*p+(-16)*o+4*R+(-2)*j+12*y+32*d+16*P+3*B+(-144)*v+(-52)*s+(-16)*z+(-100)*b+19*a+3*h+68*(k+4*v)+16*e ∧ 0≤-4194304+32*p+4*R+4*j+(-4)*d+4*P+B+(-32)*v+(-4)*s+(-4)*z+4*a+8*(k+4*v)):=by
+    (zero:Tag.zero .nr=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-6291456+131*p+(-6)*o+(-1)*R+(-6)*j+4*y+22*d+6*P+(-152)*v+(-44)*s+(-10)*z+(-15)*b+11*a+h+38*(k+4*v)+6*e ∧ 0≤-29360128+320*p+(-16)*o+4*R+(-2)*j+12*y+32*d+16*P+3*B+(-144)*v+(-52)*s+(-16)*z+(-100)*b+19*a+3*h+68*(k+4*v)+16*e ∧ 0≤-4194304+32*p+4*R+4*j+(-4)*d+4*P+B+(-32)*v+(-4)*s+(-4)*z+4*a+8*(k+4*v) ∧ 0≤44*p+(-32)*v+(-4)*z+4*a+8*(k+4*v)+4*R+4*j+8*P+1*B+(-8)*s+ -4194304):=by
  have extra0:=wide .nr6_g4_0 (.nr6_g4_0 lv)
  have low:=uc2 false
  have high:=uc2 true
+ have c75:=wide .c75gQ (.c75gQ lv)
  clear uc2 wide
  simp only[slit72,ufY,ufL,ufi,ufQ,ufh,ufH,ufp,ufb,ufK,ufT,ufP,cap63,
   ite_false,ite_true,Tag.zero,Tag.route,Tag.limit,ufS,ue7,grade,ufq,Route.cap,
@@ -1730,10 +1747,11 @@ theorem uC9n {flag active deeper top:Bool} {tier:SecTier73} {k l s a d j z p b y
      V (Tag.limit .nr B D m) (cap63 .nr flag B D) E)
     (vc:V≤(Tag.route .nr).cap ((B-2097152)/2+2*T) m R)
     (strong:Tag.nr=.pb→2*V≤4*T+max (k+4*v-2*o-2*R) (2*m))
-    (zero:Tag.zero .nr=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-6291456+131*p+(-6)*o+(-1)*R+(-6)*j+4*y+22*d+6*P+(-152)*v+(-44)*s+(-10)*z+(-15)*b+11*a+h+38*(k+4*v)+6*e ∧ 0≤-29360128+320*p+(-16)*o+4*R+(-2)*j+12*y+32*d+16*P+3*B+(-144)*v+(-52)*s+(-16)*z+(-100)*b+19*a+3*h+68*(k+4*v)+16*e ∧ 0≤4*p+6*j+4*y+12*u+(-10)*d+6*fo+4*v+(-4)*s+(-4)*z+5*a+h):=by
+    (zero:Tag.zero .nr=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-6291456+131*p+(-6)*o+(-1)*R+(-6)*j+4*y+22*d+6*P+(-152)*v+(-44)*s+(-10)*z+(-15)*b+11*a+h+38*(k+4*v)+6*e ∧ 0≤-29360128+320*p+(-16)*o+4*R+(-2)*j+12*y+32*d+16*P+3*B+(-144)*v+(-52)*s+(-16)*z+(-100)*b+19*a+3*h+68*(k+4*v)+16*e ∧ 0≤4*p+6*j+4*y+12*u+(-10)*d+6*fo+4*v+(-4)*s+(-4)*z+5*a+h ∧ 0≤6*p+2*e+(-2)*o+6*u+1*d+4*P+3*fo+ -2097152):=by
  have extra0:=wide .nr6_s1_0 .nr6_s1_0
  have low:=uc2 false
  have high:=uc2 true
+ have c75:=wide .c75gR .c75gR
  clear uc2 wide
  simp only[slit72,ufY,ufL,ufi,ufQ,ufh,ufH,ufp,ufb,ufK,ufT,ufP,cap63,
   ite_false,ite_true,Tag.zero,Tag.route,Tag.limit,ufS,ue7,grade,ufq,Route.cap,
@@ -1770,10 +1788,11 @@ theorem uC9o {flag active deeper top:Bool} {k l s a d j z p b y R v B u e o h P 
      V (Tag.limit .nr B D m) (cap63 .nr flag B D) E)
     (vc:V≤(Tag.route .nr).cap ((B-2097152)/2+2*T) m R)
     (strong:Tag.nr=.pb→2*V≤4*T+max (k+4*v-2*o-2*R) (2*m))
-    (zero:Tag.zero .nr=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-4194304+74*p+(-4)*o+(-2)*R+(-2)*j+4*y+11*d+3*P+(-84)*v+(-24)*s+(-4)*z+(-8)*b+5*a+h+21*(k+4*v)+4*e ∧ 0≤-29360128+320*p+(-16)*o+4*R+(-2)*j+12*y+32*d+16*P+3*B+(-144)*v+(-52)*s+(-16)*z+(-100)*b+19*a+3*h+68*(k+4*v)+16*e ∧ 0≤16*p+2*j+4*y+4*u+(-2)*d+2*fo+(-16)*v+(-8)*s+(-4)*z+5*a+h+4*(k+4*v)):=by
+    (zero:Tag.zero .nr=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-4194304+74*p+(-4)*o+(-2)*R+(-2)*j+4*y+11*d+3*P+(-84)*v+(-24)*s+(-4)*z+(-8)*b+5*a+h+21*(k+4*v)+4*e ∧ 0≤-29360128+320*p+(-16)*o+4*R+(-2)*j+12*y+32*d+16*P+3*B+(-144)*v+(-52)*s+(-16)*z+(-100)*b+19*a+3*h+68*(k+4*v)+16*e ∧ 0≤16*p+2*j+4*y+4*u+(-2)*d+2*fo+(-16)*v+(-8)*s+(-4)*z+5*a+h+4*(k+4*v) ∧ 0≤16*p+(-16)*v+(-4)*z+5*a+1*h+4*(k+4*v)+(-2)*j+4*y+8*u+4*d+4*fo+(-8)*s):=by
  have extra0:=wide .nr6_s2_0 .nr6_s2_0
  have low:=uc2 false
  have high:=uc2 true
+ have c75:=wide .c75gS .c75gS
  clear uc2 wide
  simp only[slit72,ufY,ufL,ufi,ufQ,ufh,ufH,ufp,ufb,ufK,ufT,ufP,cap63,
   ite_false,ite_true,Tag.zero,Tag.route,Tag.limit,ufS,ue7,grade,ufq,Route.cap,
@@ -1810,7 +1829,7 @@ theorem uC9p {flag active fine even deeper top:Bool} {tier:SecTier73} {k l s a d
      V (Tag.limit .nr B D m) (cap63 .nr flag B D) E)
     (vc:V≤(Tag.route .nr).cap ((B-2097152)/2+2*T) m R)
     (strong:Tag.nr=.pb→2*V≤4*T+max (k+4*v-2*o-2*R) (2*m))
-    (zero:Tag.zero .nr=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-54525952+1136*p+(-52)*o+(-12)*R+(-34)*j+68*y+172*d+36*P+(-1288)*v+(-376)*s+(-84)*z+(-136)*b+101*a+17*h+322*(k+4*v)+52*e ∧ 0≤-12582912+144*p+(-4)*o+(-8)*R+10*j+20*y+12*d+8*P+2*B+(-96)*v+(-40)*s+(-8)*z+12*b+13*a+5*h+36*(k+4*v)+4*e ∧ 0≤-20971520+240*p+(-8)*o+8*R+(-2)*j+12*y+40*d+28*P+3*B+(-192)*v+(-68)*s+(-24)*z+(-36)*b+27*a+3*h+64*(k+4*v)+8*e):=by
+    (zero:Tag.zero .nr=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o) (loss:l=1048576+o-e) (den:fo=d+2*bd) : (0≤-54525952+1136*p+(-52)*o+(-12)*R+(-34)*j+68*y+172*d+36*P+(-1288)*v+(-376)*s+(-84)*z+(-136)*b+101*a+17*h+322*(k+4*v)+52*e ∧ 0≤-12582912+144*p+(-4)*o+(-8)*R+10*j+20*y+12*d+8*P+2*B+(-96)*v+(-40)*s+(-8)*z+12*b+13*a+5*h+36*(k+4*v)+4*e ∧ 0≤-20971520+240*p+(-8)*o+8*R+(-2)*j+12*y+40*d+28*P+3*B+(-192)*v+(-68)*s+(-24)*z+(-36)*b+27*a+3*h+64*(k+4*v)+8*e ∧ 0≤74*p+(-84)*v+(-4)*z+(-8)*b+5*a+1*h+21*(k+4*v)+4*e+(-4)*o+(-2)*R+(-2)*j+4*y+11*d+3*P+(-24)*s+ -4194304):=by
  have low:=uc2 false
  have high:=uc2 true
  clear uc2 wide
@@ -2083,7 +2102,7 @@ theorem uBgL {D:ubN} {s:ubh D}
     (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
     (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
      (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963)
+    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<525072)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
      D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -2249,58 +2268,58 @@ theorem uCZy {D:ubN}
   (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
   (Φn:A.secondPhi B≠0)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963)
-  (gateI:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<331268001+1053*(D.n3:ℤ))
-  (u1B:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))≤316483000+1197*(D.n3:ℤ))
-  (a4:1000000*((D.W_F:ℤ)-5242874)+2294668*(D.n0:ℤ)+1147192*(D.n1:ℤ)-1103801*(D.n3:ℤ)-96674*((uby.denominator (D.gj 2)).natDegree:ℤ)<285316000000)
-  (eft:1000000*((D.W_F:ℤ)-5242874)+1970753*(D.n0:ℤ)+985132*(D.n1:ℤ)-984249*(D.n3:ℤ)-163073*((uby.denominator (D.gj 2)).natDegree:ℤ)<272629000000)
-  (qat:1000000*((D.W_F:ℤ)-5242874)+2231880*(D.n0:ℤ)+1115773*(D.n1:ℤ)-1113741*(D.n3:ℤ)-115585*((uby.denominator (D.gj 2)).natDegree:ℤ)<281259000000)
-  (h26:((ucu.nativeExceptional D:ℤ)+3*(D.n3:ℤ)≤275570∧1790421374<((D.W_F:ℤ)-5242874)+3288*((uby.denominator (D.gj 2)).natDegree:ℤ)+2770*((D.n0:ℤ)+(D.n1:ℤ))+66*(D.n3:ℤ)+2770*(ucu.nativeExceptional D:ℤ))∨1000000*((D.W_F:ℤ)-5242874)+2438450*(D.n0:ℤ)+1219161*(D.n1:ℤ)-1153087*(D.n3:ℤ)-81240*((uby.denominator (D.gj 2)).natDegree:ℤ)<292100000000)
-  (pcH182:(0≤-1243640781+((D.W_F:ℤ)-5242874)+530*(D.n3:ℤ)+1576*(ucu.nativeExceptional D:ℤ)+2510*((uby.denominator (D.gj 2)).natDegree:ℤ)+2238*(D.n0:ℤ)+2238*(D.n1:ℤ)∨0≤286834135646637+(-1000000000)*((D.W_F:ℤ)-5242874)+1097861693*(D.n3:ℤ)+(-19751674)*(ucu.nativeExceptional D:ℤ)+91522917*((uby.denominator (D.gj 2)).natDegree:ℤ)+(-2312719386)*(D.n0:ℤ)+(-1156215107)*(D.n1:ℤ)))
-  (pcH205:(0≤-1303511175+((D.W_F:ℤ)-5242874)+504*(D.n3:ℤ)+1674*(ucu.nativeExceptional D:ℤ)+2622*((uby.denominator (D.gj 2)).natDegree:ℤ)+2330*(D.n0:ℤ)+2330*(D.n1:ℤ)∨0≤287046973328848+(-1000000000)*((D.W_F:ℤ)-5242874)+1101088056*(D.n3:ℤ)+(-19823068)*(ucu.nativeExceptional D:ℤ)+90825385*((uby.denominator (D.gj 2)).natDegree:ℤ)+(-2320632483)*(D.n0:ℤ)+(-1160179016)*(D.n1:ℤ)))
-  (pcH212:0≤287511314694+(-1000000)*((D.W_F:ℤ)-5242874)+1087569*(D.n3:ℤ)+89769*((uby.denominator (D.gj 2)).natDegree:ℤ)+(-2308008)*(D.n0:ℤ)+(-1153875)*(D.n1:ℤ))
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<525072)
+  (gateI:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<332187001+1053*(D.n3:ℤ))
+  (u1B:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))≤317102000+1197*(D.n3:ℤ))
+  (a4:1000000*((D.W_F:ℤ)-5242874)+2294668*(D.n0:ℤ)+1147192*(D.n1:ℤ)-1103801*(D.n3:ℤ)-96674*((uby.denominator (D.gj 2)).natDegree:ℤ)<285932000000)
+  (eft:1000000*((D.W_F:ℤ)-5242874)+1978040*(D.n0:ℤ)+988800*(D.n1:ℤ)-987960*(D.n3:ℤ)-163660*((uby.denominator (D.gj 2)).natDegree:ℤ)<272682000000)
+  (qat:1000000*((D.W_F:ℤ)-5242874)+2231880*(D.n0:ℤ)+1115773*(D.n1:ℤ)-1113741*(D.n3:ℤ)-115585*((uby.denominator (D.gj 2)).natDegree:ℤ)<281877000000)
+  (h26:((ucu.nativeExceptional D:ℤ)+3*(D.n3:ℤ)≤279038∧1789302814<((D.W_F:ℤ)-5242874)+3288*((uby.denominator (D.gj 2)).natDegree:ℤ)+2770*((D.n0:ℤ)+(D.n1:ℤ))+66*(D.n3:ℤ)+2770*(ucu.nativeExceptional D:ℤ))∨1000000*((D.W_F:ℤ)-5242874)+2438450*(D.n0:ℤ)+1219161*(D.n1:ℤ)-1153087*(D.n3:ℤ)-81240*((uby.denominator (D.gj 2)).natDegree:ℤ)<292652000000)
+  (pcH182:(0≤-1242905901+((D.W_F:ℤ)-5242874)+530*(D.n3:ℤ)+1576*(ucu.nativeExceptional D:ℤ)+2510*((uby.denominator (D.gj 2)).natDegree:ℤ)+2238*(D.n0:ℤ)+2238*(D.n1:ℤ)∨0≤287342001924534+(-1000000000)*((D.W_F:ℤ)-5242874)+1097861693*(D.n3:ℤ)+(-19751674)*(ucu.nativeExceptional D:ℤ)+91522917*((uby.denominator (D.gj 2)).natDegree:ℤ)+(-2312719386)*(D.n0:ℤ)+(-1156215107)*(D.n1:ℤ)))
+  (pcH205:(0≤-1302736135+((D.W_F:ℤ)-5242874)+504*(D.n3:ℤ)+1674*(ucu.nativeExceptional D:ℤ)+2622*((uby.denominator (D.gj 2)).natDegree:ℤ)+2330*(D.n0:ℤ)+2330*(D.n1:ℤ)∨0≤287558073282300+(-1000000000)*((D.W_F:ℤ)-5242874)+1101088056*(D.n3:ℤ)+(-19823068)*(ucu.nativeExceptional D:ℤ)+90825385*((uby.denominator (D.gj 2)).natDegree:ℤ)+(-2320632483)*(D.n0:ℤ)+(-1160179016)*(D.n1:ℤ)))
+  (pcH212:0≤288138749245+(-1000000)*((D.W_F:ℤ)-5242874)+1087569*(D.n3:ℤ)+89769*((uby.denominator (D.gj 2)).natDegree:ℤ)+(-2308008)*(D.n0:ℤ)+(-1153875)*(D.n1:ℤ))
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0):
- 296879*1000000≤1000000*((D.W_F:ℤ)-5242874)+2436490*(D.n0:ℤ)+1218181*(D.n1:ℤ)-
+ 297500*1000000≤1000000*((D.W_F:ℤ)-5242874)+2436490*(D.n0:ℤ)+1218181*(D.n1:ℤ)-
    1087331*(D.n3:ℤ)-67688*((uby.denominator (D.gj 2)).natDegree:ℤ) ∨
- 299277*1000000≤1000000*((D.W_F:ℤ)-5242874)+2490636*(D.n0:ℤ)+1245221*(D.n1:ℤ)-
+ 299931*1000000≤1000000*((D.W_F:ℤ)-5242874)+2490636*(D.n0:ℤ)+1245221*(D.n1:ℤ)-
    1108016*(D.n3:ℤ)-63613*((uby.denominator (D.gj 2)).natDegree:ℤ) ∨
- 278465*1000000≤1000000*((D.W_F:ℤ)-5242874)+2157363*(D.n0:ℤ)+1078506*(D.n1:ℤ)-
+ 278887*1000000≤1000000*((D.W_F:ℤ)-5242874)+2157363*(D.n0:ℤ)+1078506*(D.n1:ℤ)-
    1072975*(D.n3:ℤ)-131578*((uby.denominator (D.gj 2)).natDegree:ℤ)+63*(ucu.nativeExceptional D:ℤ) ∨
- 281988*1000000≤1000000*((D.W_F:ℤ)-5242874)+2244772*(D.n0:ℤ)+1122289*(D.n1:ℤ)-
+ 282447*1000000≤1000000*((D.W_F:ℤ)-5242874)+2244772*(D.n0:ℤ)+1122289*(D.n1:ℤ)-
    1101832*(D.n3:ℤ)-109671*((uby.denominator (D.gj 2)).natDegree:ℤ)+128*(ucu.nativeExceptional D:ℤ) ∨
- 282976*1000000≤1000000*((D.W_F:ℤ)-5242874)+2280921*(D.n0:ℤ)+1140374*(D.n1:ℤ)-
+ 283443*1000000≤1000000*((D.W_F:ℤ)-5242874)+2280921*(D.n0:ℤ)+1140374*(D.n1:ℤ)-
    1126357*(D.n3:ℤ)-109203*((uby.denominator (D.gj 2)).natDegree:ℤ)+126*(ucu.nativeExceptional D:ℤ) ∨
- 283146*1000000≤1000000*((D.W_F:ℤ)-5242874)+2284487*(D.n0:ℤ)+1142110*(D.n1:ℤ)-
+ 283615*1000000≤1000000*((D.W_F:ℤ)-5242874)+2284487*(D.n0:ℤ)+1142110*(D.n1:ℤ)-
    1125920*(D.n3:ℤ)-108072*((uby.denominator (D.gj 2)).natDegree:ℤ)+117*(ucu.nativeExceptional D:ℤ) ∨
- 285101*1000000≤1000000*((D.W_F:ℤ)-5242874)+2316888*(D.n0:ℤ)+1158323*(D.n1:ℤ)-
+ 285593*1000000≤1000000*((D.W_F:ℤ)-5242874)+2316888*(D.n0:ℤ)+1158323*(D.n1:ℤ)-
    1124016*(D.n3:ℤ)-98910*((uby.denominator (D.gj 2)).natDegree:ℤ)+129*(ucu.nativeExceptional D:ℤ) ∨
- 294159*1000000≤1000000*((D.W_F:ℤ)-5242874)+2460846*(D.n0:ℤ)+1230349*(D.n1:ℤ)-
+ 294747*1000000≤1000000*((D.W_F:ℤ)-5242874)+2460846*(D.n0:ℤ)+1230349*(D.n1:ℤ)-
    1146553*(D.n3:ℤ)-75293*((uby.denominator (D.gj 2)).natDegree:ℤ)+144*(ucu.nativeExceptional D:ℤ) ∨
- 283206*1000000≤1000000*((D.W_F:ℤ)-5242874)+2276421*(D.n0:ℤ)+1138094*(D.n1:ℤ)-
+ 283678*1000000≤1000000*((D.W_F:ℤ)-5242874)+2276421*(D.n0:ℤ)+1138094*(D.n1:ℤ)-
    1113172*(D.n3:ℤ)-105408*((uby.denominator (D.gj 2)).natDegree:ℤ)+125*(ucu.nativeExceptional D:ℤ) ∨
- 295622*1000000≤1000000*((D.W_F:ℤ)-5242874)+2478426*(D.n0:ℤ)+1239127*(D.n1:ℤ)-
+ 296226*1000000≤1000000*((D.W_F:ℤ)-5242874)+2478426*(D.n0:ℤ)+1239127*(D.n1:ℤ)-
    1147673*(D.n3:ℤ)-72576*((uby.denominator (D.gj 2)).natDegree:ℤ)+22780*(ucu.nativeExceptional D:ℤ) ∨
- 293474*1000000≤1000000*((D.W_F:ℤ)-5242874)+2434298*(D.n0:ℤ)+1217079*(D.n1:ℤ)-
+ 294060*1000000≤1000000*((D.W_F:ℤ)-5242874)+2434298*(D.n0:ℤ)+1217079*(D.n1:ℤ)-
    1122903*(D.n3:ℤ)-74742*((uby.denominator (D.gj 2)).natDegree:ℤ)+31034*(ucu.nativeExceptional D:ℤ) ∨
- 277724*1000000≤1000000*((D.W_F:ℤ)-5242874)+2137647*(D.n0:ℤ)+1068663*(D.n1:ℤ)-
+ 278143*1000000≤1000000*((D.W_F:ℤ)-5242874)+2137647*(D.n0:ℤ)+1068663*(D.n1:ℤ)-
    1070781*(D.n3:ℤ)-129025*((uby.denominator (D.gj 2)).natDegree:ℤ)+104*(ucu.nativeExceptional D:ℤ) ∨
- 299417*1000000≤1000000*((D.W_F:ℤ)-5242874)+2521551*(D.n0:ℤ)+1260696*(D.n1:ℤ)-
+ 300048*1000000≤1000000*((D.W_F:ℤ)-5242874)+2521551*(D.n0:ℤ)+1260696*(D.n1:ℤ)-
    1162101*(D.n3:ℤ)-67279*((uby.denominator (D.gj 2)).natDegree:ℤ)+146*(ucu.nativeExceptional D:ℤ) ∨
- 291946*1000000≤1000000*((D.W_F:ℤ)-5242874)+2409906*(D.n0:ℤ)+1204858*(D.n1:ℤ)-
+ 292513*1000000≤1000000*((D.W_F:ℤ)-5242874)+2409906*(D.n0:ℤ)+1204858*(D.n1:ℤ)-
    1123419*(D.n3:ℤ)-78860*((uby.denominator (D.gj 2)).natDegree:ℤ)+147*(ucu.nativeExceptional D:ℤ) ∨
- 288384*1000000≤1000000*((D.W_F:ℤ)-5242874)+2355789*(D.n0:ℤ)+1177788*(D.n1:ℤ)-
+ 289066*1000000≤1000000*((D.W_F:ℤ)-5242874)+2355789*(D.n0:ℤ)+1177788*(D.n1:ℤ)-
    1116839*(D.n3:ℤ)-87874*((uby.denominator (D.gj 2)).natDegree:ℤ)+139*(ucu.nativeExceptional D:ℤ) ∨
- 289067*1000000≤1000000*((D.W_F:ℤ)-5242874)+2350477*(D.n0:ℤ)+1175133*(D.n1:ℤ)-
+ 289600*1000000≤1000000*((D.W_F:ℤ)-5242874)+2350477*(D.n0:ℤ)+1175133*(D.n1:ℤ)-
    1103560*(D.n3:ℤ)-85519*((uby.denominator (D.gj 2)).natDegree:ℤ)+146*(ucu.nativeExceptional D:ℤ) ∨
- 293703*1000000≤1000000*((D.W_F:ℤ)-5242874)+2446384*(D.n0:ℤ)+1223102*(D.n1:ℤ)-
+ 294286*1000000≤1000000*((D.W_F:ℤ)-5242874)+2446384*(D.n0:ℤ)+1223102*(D.n1:ℤ)-
    1143624*(D.n3:ℤ)-74742*((uby.denominator (D.gj 2)).natDegree:ℤ)+147*(ucu.nativeExceptional D:ℤ) ∨
- 287692*1000000≤1000000*((D.W_F:ℤ)-5242874)+2325379*(D.n0:ℤ)+1162566*(D.n1:ℤ)-
+ 288210*1000000≤1000000*((D.W_F:ℤ)-5242874)+2325379*(D.n0:ℤ)+1162566*(D.n1:ℤ)-
    1100485*(D.n3:ℤ)-89951*((uby.denominator (D.gj 2)).natDegree:ℤ)+135*(ucu.nativeExceptional D:ℤ) ∨
- 292833*1000000≤1000000*((D.W_F:ℤ)-5242874)+2418879*(D.n0:ℤ)+1209322*(D.n1:ℤ)-
+ 293481*1000000≤1000000*((D.W_F:ℤ)-5242874)+2418879*(D.n0:ℤ)+1209322*(D.n1:ℤ)-
    1118652*(D.n3:ℤ)-76475*((uby.denominator (D.gj 2)).natDegree:ℤ)+30003*(ucu.nativeExceptional D:ℤ) ∨
- 287237*1000000≤1000000*((D.W_F:ℤ)-5242874)+2336795*(D.n0:ℤ)+1168273*(D.n1:ℤ)-
+ 287752*1000000≤1000000*((D.W_F:ℤ)-5242874)+2336795*(D.n0:ℤ)+1168273*(D.n1:ℤ)-
    1114047*(D.n3:ℤ)-90374*((uby.denominator (D.gj 2)).natDegree:ℤ)+119*(ucu.nativeExceptional D:ℤ):=by
  let t:ℤ:=(D.W_F:ℤ)-5242874
  let l:ℤ:=(D.n0+D.n1:ℕ)
@@ -2430,7 +2449,7 @@ theorem uCZy {D:ubN}
   have ln:0≤l:=by unfold l;positivity
   have en:0≤ε:=le_max_left _ _
   have v0:0≤(D.n3:ℤ):=by positivity
-  change 1000*t+1360*l<331268001+1053*(D.n3:ℤ) at gateI
+  change 1000*t+1360*l<332187001+1053*(D.n3:ℤ) at gateI
   have t0:0≤t:=by unfold t;clear * - w0;omega
   clear * - kcap Rlo' gateI an ln en v0 hCap t0
   omega

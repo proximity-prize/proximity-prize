@@ -24,8 +24,8 @@ theorem uCRW (small:A73.uz1 ((algebraMap K L).comp emb)) (A:NativeAlphaData s p 
 
   let m:=Mass (A.secondG B) U sites
   m≤(U.natDegree:ℤ) ∧
-  (U.natDegree≤32000 ∨ 38000≤U.natDegree ∨ 4000≤B.den.natDegree ∨
-    (32000≤U.natDegree ∧ U.natDegree≤38000 ∧ B.den.natDegree≤4000 ∧
+  (U.natDegree≤31000 ∨ 38000≤U.natDegree ∨ 4000≤B.den.natDegree ∨
+    (31000≤U.natDegree ∧ U.natDegree≤38000 ∧ B.den.natDegree≤4000 ∧
       5*m≤71536+2*(U.natDegree:ℤ))):=by
  intro U m
  obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 3 J e jn en gd ed num sites low3 high3 65536
@@ -37,7 +37,7 @@ theorem uCRW (small:A73.uz1 ((algebraMap K L).comp emb)) (A:NativeAlphaData s p 
 
  have sm:=bound _ (f.witness (f.direct S.U.natDegree le_rfl))
  refine ⟨by rw[←dy];exact sm,?_⟩
- by_cases lo:U.natDegree≤32000
+ by_cases lo:U.natDegree≤31000
  ·exact .inl lo
  by_cases hi:38000≤U.natDegree
  ·exact .inr (.inl hi)

@@ -252,7 +252,8 @@ theorem um1.gain49 {i:I} {u:K[X]} (e:um1 i u) (ct:ChartNative47 D)
    d.cost+tag51 D (x i) (45+21*(if D.k i≤1 then 1 else 0))+3050000000*zero D i+1420000000*one D i ≤
    10000^2*rootMultiplicity (x i) (uho D)+3870250000+3229750000*three D i+200000*c:=by
  by_cases big:45+21*(if D.k i≤1 then 1 else 0)≤ rootMultiplicity (x i) (uho D)+
-    ubQ.uct.amount D (x i) (rootMultiplicity (x i) (uho D))
+    ubQ.uct.amount D (x i) (rootMultiplicity (x i) (uho D)) +
+    ubQ.uct.credit75 D (x i) (45+21*(if D.k i≤1 then 1 else 0))
  ·obtain ⟨fc,hc⟩:=e.upper D
   obtain ⟨rn,rr⟩:=e.res ct
   have p:=e.parity D (y D i)
@@ -260,7 +261,34 @@ theorem um1.gain49 {i:I} {u:K[X]} (e:um1 i u) (ct:ChartNative47 D)
   rw[←(e.near D 0).1.res,←(e.near D 0).2.res] at prim
   have h:Shift (F47 D u) (H47 D u) (x i) (y D i):=⟨fc,hc,rn,prim,p.hodd,p.fe⟩
   obtain ⟨n,a⟩:=e.uD1p ct k
-  obtain ⟨d,c,m,m3,m1,w⟩:=h.strong B _ _ a k (by rw[rr];exact big.trans (Nat.add_le_add_left (le_max_right _ _) _)) (e.force ct)
+  have cred : ubQ.uct.credit75 D (x i) (45+21*(if D.k i≤1 then 1 else 0)) ≤ (if n=3 then 8 else 0) := by
+   unfold ubQ.uct.credit75
+   by_cases z0:D.k i≤1
+   ·rw[if_pos z0,if_neg (by omega)];omega
+   rw[if_neg z0]
+   split
+   case isFalse => omega
+   case isTrue yes =>
+    obtain ⟨g,gf,gh,_⟩:=h.choose
+    have hb:= (Curve.h_cuts (g:=g) (n:=n) (by rw[gh];exact a.fq)).2.1
+    rw[(Lit54.shifted g gf gh).2.1,(Lit54.sca D u).2.1] at hb
+    have bn:((D.gj 1).map ι)≠0:=by
+     intro z
+     have val:rootMultiplicity (x i) ((D.gj 1).map ι)=1:=yes.1
+     simp [z] at val
+    have cv:(u.map ι).eval (x i)≠0:=by rw[e.unit];exact one_ne_zero
+    have nt:¬IsRoot ((u.map ι)^2) (x i):=by rw[IsRoot,eval_pow];exact pow_ne_zero _ cv
+    have nz:=mul_ne_zero bn (pow_ne_zero 2 (show u.map ι ≠0 by intro z;exact cv (by rw[z,eval_zero])))
+    have le:=(cut_ord (Lit54.rot_ne (x i) nz)).mp hb
+    rw[Lit54.rot,rootMultiplicity_mul nz,rootMultiplicity_eq_zero nt,add_zero] at le
+    have y:rootMultiplicity (x i) ((D.gj 1).map ι)=1:=yes.1
+    have z:=yes.2
+    have sh:=a.shape
+    clear * - le y sh z0 z
+    split_ifs at * <;> omega
+  obtain ⟨d,c,m,m3,m1,w⟩:=h.strong B _ _ a k (by
+   rw[rr]
+   exact big.trans (Nat.add_le_add (Nat.add_le_add_left (le_max_right _ _) _) cred)) (e.force ct)
    (Lit54.grant D e.eig (by rw[e.unit];exact one_ne_zero) (Lit54.grid a.cap k a.shape) fc hc)
   rw[rr,uBFZ D (x i) (by rw[e.unit];exact one_ne_zero)] at c
   have pay:d.cost+tag51 D (x i) (45+21*(if D.k i≤1 then 1 else 0))+3050000000*zero D i+
@@ -269,10 +297,10 @@ theorem um1.gain49 {i:I} {u:K[X]} (e:um1 i u) (ct:ChartNative47 D)
    rw[tag51,cash51,ubQ.uct.cash]
    unfold bump at c
    simp only[zero,one,three,flag]
-   have basic (r due m n:ℕ):max (r-due+(if due≤r then m else 0)) (r+n-due)≤r+max m n-due:=by
+   have basic (r due m n c e:ℕ) (hc:c≤e):max (r-due+(if due≤r then m else 0)) (r+n+c-due)≤r+max m n+e-due:=by
     split<;>omega
    refine le_trans (Nat.add_le_add_right (Nat.add_le_add_right (Nat.add_le_add_left
-    (Nat.mul_le_mul_left _ (basic _ _ _ _)) _) _) _) ?_
+    (Nat.mul_le_mul_left _ (basic _ _ _ _ _ _ cred)) _) _) _) ?_
    split_ifs at c ⊢<;>omega
   refine ⟨d,0,⟨rfl,?_,fun v=>m (Finset.mem_filter.mp v).2,m3,m1,?_⟩,pay⟩
   ·exact le_trans (Nat.add_le_add_right (Nat.add_le_add_right (Nat.le_add_right _ _) _) _) pay
@@ -1180,7 +1208,7 @@ theorem uCdU (ct:ChartNative47 D) (v:L) (tt:zmap v t≠0):
   rootMultiplicity_eq_zero nt,zero_add,cash51,uBFZ D v cv,uDKQ D v cv] at fee
  let z (i:K):=(b i*P i).map ι
  let e:uc7:=⟨d,(·∈V),fun i=>taylor v (z i)⟩
- refine ⟨e,by rw[tagD53,cash51,uct.cash];exact fee,?_,?_⟩
+ refine ⟨e,by rw[tagD53,cash51,uct.cash];simpa only[show uct.credit75 D v 25 = 0 by unfold uct.credit75;split_ifs <;> omega,add_zero] using fee,?_,?_⟩
  ·intro i hi
   rw[uc7.self]
   by_cases vi:i∈V
@@ -1311,8 +1339,8 @@ private theorem re49 (D:ubN) (v:L) :
  rfl
 theorem uA24 {D:ubN} {v:L} {r due t:ℕ} (h:t≤due):
  uct.cash D v r due≤uct.cash D v r t:=by
- unfold uct.cash
- omega
+ unfold uct.cash uct.credit75
+ split_ifs <;> omega
 theorem uCcT (D:ubN) (r t u:K[X]) (i:I) (closed:ord (x i) (t^2*u)=0):
   gain49 D r t u (x i)≤ tag51 D (x i) (45+21*(if D.k i≤1 then 1 else 0)):=by
  have node:=ulo (x i) ⟨i,rfl⟩
@@ -2136,7 +2164,7 @@ section
 def sites (M:Finset L):=active (places M) fun v=>(b.d v).d
 def row (j:K) (k:Coord L):=(b.d k.1).value j k.2
 def bad (D:ubN):=D.n0+D.n1+D.n3
-theorem bad_cap (ar:Area D):bad D≤98659:=by
+theorem bad_cap (ar:Area D):bad D≤102047:=by
  obtain ⟨l,h,e,_⟩:=ar
  rw[bad]
  omega
@@ -2494,9 +2522,9 @@ noncomputable def drop50 (g:Model u₀ u₁ q):=Finset.univ.filter fun i=>u.u1x 
 theorem uDLj (x:Pin f w g P Az) {a y:K} (ha:a∈u.V) (hy:y∈u.V)
   (sn:IsCoprime (p.r y) Ndom) (td:v.t.natDegree=0)
   {A:K[X]} (move:u.umv a y=u.denom y*A):
-  1476980≤((uff (x.d a (u.good a ha).mem).D A 1 1)\u.drop50 g).card+(u.bad47 x y).card:=by
+  1476900≤((uff (x.d a (u.good a ha).mem).D A 1 1)\u.drop50 g).card+(u.bad47 x y).card:=by
  let d:=x.d y (u.good y hy).mem
- have n:1476980≤(Az y).card:=by rw[←d.fitSet];have:=d.D.hAz_card;unfold ubx.A at this;omega
+ have n:1476900≤(Az y).card:=by rw[←d.fitSet];have:=d.D.hAz_card;unfold ubx.A at this;omega
  have sub:Az y ⊆ uff (x.d a (u.good a ha).mem).D A 1 1 \u.drop50 g ∪u.bad47 x y:=by
   intro i hi
   by_cases t:u.u1x g i=0

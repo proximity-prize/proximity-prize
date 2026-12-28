@@ -88,16 +88,16 @@ private theorem uCB6 {u₀ u₁:I→K} {q H:ℕ} (f:Model u₀ u₁ q)
   exact ⟨L,n,cap,eq⟩
 private theorem uCB5 {u₀ u₁:I→K} {q:ℕ} (p:Plan) (hr:p.r=0)
   (f:Model u₀ u₁ q) (T H:ℕ):
-  (∑ r: ↥(regular f),Fintype.card (ubo.Tests (primary p f r.val) p.s p.b p.J (T+p.s*H))) =
-   (∑ i: ↥(regularSites f),Fintype.card (ubo.Tests (primaryTest p f i.val) p.s (missed p f i.val) p.J (T+p.s*H))):=by
+  (∑ r: ↥(regular f),Fintype.card (ubo.TightTests (primary p f r.val) p.s p.b p.J q (T+p.s*H))) =
+   (∑ i: ↥(regularSites f),Fintype.card (ubo.TightTests (primaryTest p f i.val) p.s (missed p f i.val) p.J q (T+p.s*H))):=by
  classical
- rw[Finset.sum_coe_sort (regular f) (fun i:I=> Fintype.card (ubo.Tests (primary p f i) p.s p.b p.J (T+p.s*H)))]
- rw[Finset.sum_coe_sort (regularSites f) (fun i:I=> Fintype.card (ubo.Tests (primaryTest p f i) p.s (missed p f i) p.J (T+p.s*H)))]
+ rw[Finset.sum_coe_sort (regular f) (fun i:I=> Fintype.card (ubo.TightTests (primary p f i) p.s p.b p.J q (T+p.s*H)))]
+ rw[Finset.sum_coe_sort (regularSites f) (fun i:I=> Fintype.card (ubo.TightTests (primaryTest p f i) p.s (missed p f i) p.J q (T+p.s*H)))]
  have sub:regular f ⊆ regularSites f:=fun i hi=> by
   obtain ⟨_,hk,hreg⟩:=Finset.mem_filter.mp hi
   exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,Or.inr hk,hreg⟩
  calc
-  _ = ∑ i∈regular f,Fintype.card (ubo.Tests (primaryTest p f i) p.s (missed p f i) p.J (T+p.s*H)):=by
+  _ = ∑ i∈regular f,Fintype.card (ubo.TightTests (primaryTest p f i) p.s (missed p f i) p.J q (T+p.s*H)):=by
    apply Finset.sum_congr rfl
    intro i hi
    obtain ⟨_,hk,hreg⟩:=Finset.mem_filter.mp hi
@@ -108,7 +108,7 @@ private theorem uCB5 {u₀ u₁:I→K} {q:ℕ} (p:Plan) (hr:p.r=0)
    obtain ⟨_,h12,hreg⟩:=Finset.mem_filter.mp hi
    rcases h12 with h1 | h2
    ·have hm:missed p f i=0:=by simp[missed,h1,hreg,hr]
-    rw[hm];simp[ubo.Tests,ubo.Slice]
+    rw[hm];simp[ubo.TightTests,ubo.Slice]
    ·exact (hnot (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h2,hreg⟩)).elim
 theorem uAiX {u₀ u₁:I→K} {q:ℕ}
   (p:Plan) (hr:p.r=0) (hs:1≤ p.s) (room:4≤ p.J+p.s) (old depthE:ℕ)
@@ -122,7 +122,7 @@ theorem uAiX {u₀ u₁:I→K} {q:ℕ}
    umZ (rho^(2*depthE))∣resultant f.F (source q (q*p.seed) u) 1 p.s)
   (test:
    (∑ i,Fintype.card (Seeds (primary p f i) p.s q (q*p.seed))) +
-    (∑ i: ↥(regularSites f),Fintype.card (ubo.Tests (primaryTest p f i.val) p.s (missed p f i.val) p.J (q*p.seed+p.s*mixed q f.F))) +
+    (∑ i: ↥(regularSites f),Fintype.card (ubo.TightTests (primaryTest p f i.val) p.s (missed p f i.val) p.J q (q*p.seed+p.s*mixed q f.F))) +
     Fintype.card (ud2 (↥(exceptionalSites f)) p.s (p.J+p.s) (q*p.seed) (mixed q f.F) (fun e=> missed p f e.val)) +
     Fintype.card (uwS depthE p.J p.s (q*p.seed+p.s*mixed q f.F) rho.natDegree) +
     Fintype.card (GradedSlots wY (old+2*depthE*rho.natDegree-f.WF) (p.s-1) q (q*p.seed-mixed q f.F) (p.J-4) d.natDegree (seedDegree d)) <
@@ -159,7 +159,7 @@ theorem uAiX {u₀ u₁:I→K} {q:ℕ}
     exact Or.inl ⟨⟨i,Finset.mem_filter.mpr ⟨Finset.mem_univ _,h2,hreg⟩⟩,rfl,hm.symm⟩
   ·exact Or.inr ⟨⟨i,e⟩,rfl,rfl⟩
  have budget:(∑ i,Fintype.card (Seeds (primary p f i) p.s q (q*p.seed))) +
-   (∑ r:R,Fintype.card (ubo.Tests (primary p f r.val) p.s p.b p.J (q*p.seed+p.s*mixed q f.F))) +
+   (∑ r:R,Fintype.card (ubo.TightTests (primary p f r.val) p.s p.b p.J q (q*p.seed+p.s*mixed q f.F))) +
    Fintype.card (ud2 E p.s (p.J+p.s) (q*p.seed) (mixed q f.F) (fun e=> missed p f e.val)) +
    Fintype.card (uwS depthE p.J p.s (q*p.seed+p.s*mixed q f.F) rho.natDegree) +
    Fintype.card (GradedSlots wY (old+2*depthE*rho.natDegree-wdeg wY f.F) (p.s-1) q (q*p.seed-mixed q f.F) (p.J-4) d.natDegree (seedDegree d)) <

@@ -522,9 +522,9 @@ private theorem uAp5 (η:BF64 →+* F) {e p K A B J:F[X]}
   rw[id,natDegree_add_eq_left_of_natDegree_lt (by omega)] at d
   omega
 
-theorem uDih [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (cop:IsCoprime p e)
+theorem uDih75 [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (cop:IsCoprime p e)
     (lo:8192 < max (256 * e.natDegree + 128) (256 * p.natDegree))
-    (hi:max e.natDegree p.natDegree ≤ 55) (gap:p.natDegree=e.natDegree+32) :
+    (hi:e.natDegree ≤ 31) (gap:p.natDegree=e.natDegree+32) :
     uvA.Independent e (e*linear η high6+p) (linear η low6) ∨
       (12288≤256*p.natDegree ∧ uvA.u56 e (e*linear η high6+p) (linear η low6)):=by
   obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,
@@ -607,6 +607,13 @@ theorem uDih [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (cop:IsCopr
   refine ⟨by omega,?_⟩
   exact uAz6 (v:=V.natDegree-e.natDegree) en dl dt (V:=V) (W:=W) (by omega)
     (by omega) (by omega) (by omega) bn D da db dd dg' dh' dj pa pb pj pk pc' pd pg' ph' pu' ll rv rw0
+
+theorem uDih [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (cop:IsCoprime p e)
+    (lo:8192 < max (256 * e.natDegree + 128) (256 * p.natDegree))
+    (_hi:max e.natDegree p.natDegree ≤ 55) (gap:p.natDegree=e.natDegree+32) :
+    uvA.Independent e (e*linear η high6+p) (linear η low6) ∨
+      (12288≤256*p.natDegree ∧ uvA.u56 e (e*linear η high6+p) (linear η low6)):=
+  uDih75 η en cop lo (by omega) gap
 
 end
 end ProximityPrize.SubmissionBinaryLower.ucG.umz
@@ -765,9 +772,9 @@ private theorem low16 (η:BF64 →+* F) {e p B J:F[X]}
   rw [add_zero,←map_mul,←map_mul,←map_sub,←map_sub]
   exact C_ne_zero.mpr ((map_ne_zero η).mpr (by rw [CharTwo.sub_eq_add];decide +kernel))
 
-theorem uDPm [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (cop:IsCoprime p e)
+theorem uDPm75 [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (cop:IsCoprime p e)
     (lo:8192 < max (256 * e.natDegree + 128) (256 * p.natDegree))
-    (_hi:max e.natDegree p.natDegree ≤ 55) (gap:p.natDegree=e.natDegree+16) :
+    (gap:p.natDegree=e.natDegree+16) :
     uvA.Independent e (e*linear η high6+p) (linear η low6) ∨
       (12288≤256*p.natDegree ∧ uvA.u56 e (e*linear η high6+p) (linear η low6)):=by
   obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,
@@ -841,6 +848,13 @@ theorem uDPm [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (cop:IsCopr
   refine ⟨by omega,?_⟩
   exact uAz6 en dl dt dv (W:=W) (by omega) (by decide) (by decide)
     bn D da db dd dg dh' dj pa pb pj pk pc pd pg ph' pu' ll rv rw0
+
+theorem uDPm [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (cop:IsCoprime p e)
+    (lo:8192 < max (256 * e.natDegree + 128) (256 * p.natDegree))
+    (_hi:max e.natDegree p.natDegree ≤ 55) (gap:p.natDegree=e.natDegree+16) :
+    uvA.Independent e (e*linear η high6+p) (linear η low6) ∨
+      (12288≤256*p.natDegree ∧ uvA.u56 e (e*linear η high6+p) (linear η low6)):=
+  uDPm75 η en cop lo gap
 
 end
 end ProximityPrize.SubmissionBinaryLower.ucG.umz

@@ -70,7 +70,7 @@ include NL in
 theorem uCWu (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)≠0) (f:Twin s):
   (∑x∈(places t.W).filter (fun x=>token D x=1),t.uk6 x)≤
   tag60 t.tier.e*((tags47 D).card:ℝ)+Twin.unit60 t.tier.e*(((∑i∈ugY D,rootMultiplicity (BinaryIRSProfile.domain i) (f.E*f.C0^2):ℕ):ℝ)
-   -11*D.n3)+(if t.tier.e=14 then 37 else 37)*D.n3:=by
+   -11*D.n3)+(if t.tier.e=14 then 182/5 else 37)*D.n3:=by
   rw[t.uCWp]
   have b:=Finset.sum_le_sum (s:=ugY D) fun i hi=>t.uBGJ NL clear f i (Finset.mem_filter.mp hi).2
   simp only[Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum,high_mass,←Nat.cast_sum] at b
@@ -133,7 +133,7 @@ theorem uCed [Fintype I] [Infinite L] {z:ℝ} (pos:0< Fintype.card I)
   let hits:=fun i=>if (P i).eval 0=y*(Q i).eval 0 then (1:ℕ) else 0
   6*(z/n)*(∑i,(a i:ℝ))+uhc e*v-
    rootMultiplicity 0 (resultant (C (X^c)*h) B 4 e)-3*(z/n)^2*(∑i,∑j,kernel P Q M i j)
-    +(if e=13 then 18 else (80:ℝ)/3)/n*(∑i,(hits i:ℝ))≤(if e=13 then 18 else if e=14 then 102/5 else 27)*(c:ℝ)+19*t+urT e B:=by
+    +(if e=13 then 104/5 else (32:ℝ))/n*(∑i,(hits i:ℝ))≤(if e=13 then 18 else if e=14 then 387/20 else 27)*(c:ℝ)+19*t+urT e B:=by
   subst t z
   intro n a M hits
   let b:=fun i=>rootMultiplicity 0 (form h 4 (P i) (Q i))
@@ -173,9 +173,9 @@ theorem uCed [Fintype I] [Infinite L] {z:ℝ} (pos:0< Fintype.card I)
   have tiny (i:I):hits i≤1:=by unfold hits;split<;>decide
   have fit (i:I):hits i≤M i:=by have:=cap i;have:=tiny i;omega
   obtain ⟨R,T,H,U,rp,_,_,_,hr,_,_,uo,vol,bd'⟩:=data.uATY (fun i=>by have:=cap i;omega)
-    fit tr (c:=0) (V:=V) (fun i=>by simp[demand]) ⟨fn0,hs⟩ (if e=13 then 1/8 else 1/4) (by split<;>norm_num)
+    fit tr (c:=0) (V:=V) (fun i=>by simp[demand]) ⟨fn0,hs⟩ (if e=13 then 1/2 else 3/5) (by split<;>norm_num)
   have np:0<n:=by unfold n;exact_mod_cast pos
-  have q:=bd' (ueJ e/n) ((if e=13 then 7/13 else 5/8)*V)
+  have q:=bd' (ueJ e/n) (4/5*V)
   rw [show ueJ e/n*(Fintype.card I:ℝ)=ueJ e from div_mul_cancel₀ _ np.ne'] at q
   have cost:rootMultiplicity 0 (resultant (C (X^c)*h) B 4 e)=
       rootMultiplicity 0 (resultant h B 4 e)+c*e:=by
@@ -193,12 +193,13 @@ theorem uCed [Fintype I] [Infinite L] {z:ℝ} (pos:0< Fintype.card I)
   have mass:(∑i,(hits i:ℝ))≤n:=by
    simpa [n] using Finset.sum_le_sum (s:=Finset.univ) (fun i _=>show (hits i:ℝ)≤1 by exact_mod_cast tiny i)
   have hm:1/n*(∑i,(hits i:ℝ))≤1:=by field_simp;exact mass
+  have h0:0≤1/n*(∑i,(hits i:ℝ)):=by positivity
   have nd (x:ℝ):x/n=x*(1/n):=by ring
   rcases ee with rfl|rfl <;> norm_num[uhc,ueJ] at vol q ⊢ <;>
    (first | rw[nd 7] at q ⊢ | rw[nd (89/10)] at q ⊢) <;>
-   (first | rw[nd 18] | rw[nd (80/3)]) <;>
+   (first | rw[nd (104/5)] | rw[nd 32]) <;>
    linarith only[q,ve,mul_le_mul_of_nonneg_left vol vp0,mul_nonneg vp0 rp,
-    Nat.cast_nonneg (α:=ℝ) c,vg,cost0,hr,rp,r2,mul_le_mul_of_nonneg_left uo vp0,hm]
+    Nat.cast_nonneg (α:=ℝ) c,vg,cost0,hr,rp,r2,mul_le_mul_of_nonneg_left uo vp0,hm,h0]
 theorem uAz4 [Fintype I] [Infinite L] {z:ℝ} (pos:0< Fintype.card I)
   (ee:e=13∨e=14) (tt:t=0) (pv:0<v) (ze:z=ueJ e) (lo:13≤ e) (hi:e≤15) (hd:(C (X^c)*h).natDegree=4) (bd:B.natDegree≤ e)
   (rn:resultant (C (X^c)*h) B 4 e ≠0) (hn:h.map (evalRingHom 0)≠0)
@@ -328,7 +329,7 @@ theorem uD0B [Fintype I] [Infinite L] {z:ℝ}
   let n:ℝ:=Fintype.card I
   6*(z/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+uhc e*varG w G g x-
    varRes w H J e h B x-3*(z/n)^2*(∑i,∑j,metric w G H g h P Q p x i j)
-    +(if e=13 then 18 else (80:ℝ)/3)/n*(∑i,((if ((up w P Q x i).eval 0=y*(dn Q x i).eval 0) then 1 else 0:ℕ):ℝ))≤(if e=13 then 18 else if e=14 then 102/5 else 27)*(c:ℝ)+19*tord T x+urT e (chart w J B x):=by
+    +(if e=13 then 104/5 else (32:ℝ))/n*(∑i,((if ((up w P Q x i).eval 0=y*(dn Q x i).eval 0) then 1 else 0:ℕ):ℝ))≤(if e=13 then 18 else if e=14 then 387/20 else 27)*(c:ℝ)+19*tord T x+urT e (chart w J B x):=by
   have n:=chart_ne f.hSheet.gn w H x
   obtain ⟨c,u,v,pr⟩:=primitiveFactor n.1
   have bd:(chart w J B x).natDegree≤ e:=by
@@ -627,8 +628,8 @@ noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.ucH.Push
 theorem uBFV (z η n w H G q p N A r budget:ℝ)
   (zl:13/2≤ z) (zu:z≤46/5) (hl:19/10≤ η) (nn:70000000≤ n) (wl:0≤ w) (hlH:0≤ H)
-  (hu:H≤4576000) (gl:0≤ G) (nl:0≤ N) (nu:N≤2097152)
-  (al:0≤ A) (au:A≤1476980) (ru:r≤9360)
+  (hu:H≤4579500) (gl:0≤ G) (nl:0≤ N) (nu:N≤2097152)
+  (al:0≤ A) (au:A≤1476900) (ru:r≤9680)
   (ql:0≤ q) (qu:q≤ n*r) (pn:n*A≤ p)
   (ineq:6*(z/n)*(n*H+4*q)+6*(z/n)*η*p-
   3*(z/n)^2*(3*(n*H+4*q)+2*n*G+2*p+n*N+(n-1)*(n*w+2*q))≤ budget):
@@ -721,9 +722,9 @@ theorem uCBX:
   apply sub_le_sub
   ·exact sub_le_sub le_rfl t.totalRes
   ·exact mul_le_mul_of_nonneg_left t.uAXq (by positivity)
-theorem line60 (ax budget:ℝ) (ax0:0≤ax) (ax1:ax≤1476980)
+theorem line60 (ax budget:ℝ) (ax0:0≤ax) (ax1:ax≤1476900)
  (cnt:(Fintype.card (↥t.labels):ℝ)*ax≤massK t.W (wage t.P t.Q (target D) (marksLow D T)))
- (width:b+T.natDegree≤9360) (hht:H₀≤4576000)
+ (width:b+T.natDegree≤9680) (hht:H₀≤4579500)
  (bound:(∑x∈places t.W,t.uk6 x)≤budget):
  let w:ℝ:=W₀
  let ht:ℝ:=H₀
@@ -798,14 +799,14 @@ local notation "ψ" => algebraMap L[X] Ω
 local notation "V("y")" => eval₂RingHom ψ y
 namespace ugi
 variable {T:K[X]} {ι':Type} {R S':ι'→ L[X]}
-def need60 (D:ubN) (T:K[X]) (ℓ:ℕ):ℝ:=1476980-(ℓ:ℝ)-ucL D T
+def need60 (D:ubN) (T:K[X]) (ℓ:ℕ):ℝ:=1476900-(ℓ:ℝ)-ucL D T
 theorem uBGH {ℓ:ℕ} {c p q:K[X]} {A B:K[X]}
   (pa:p=c*A) (qb:q*T=c*B) (unit:IsCoprime q Ndom)
-  (many:1476980≤(uff D p (q*T) T \ (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+ucL D T):
+  (many:1476900≤(uff D p (q*T) T \ (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+ucL D T):
   need60 D T ℓ≤∑j:I,((if (μ A).eval (point j)=ι (D.y j)*(μ B).eval (point j)
       then badgeLow D T j else 0:ℕ):ℝ):=by
   let J:=uff D p (q*T) T \ (Finset.univ.filter fun i=>D.k i=0)
-  have u:(1476980:ℝ)≤(J.card:ℝ)+ℓ+ucL D T:=by exact_mod_cast many
+  have u:(1476900:ℝ)≤(J.card:ℝ)+ℓ+ucL D T:=by exact_mod_cast many
   refine le_trans (b:=(J.card:ℝ)) (by unfold need60;linarith only[u]) ?_
   rw[show (J.card:ℝ)=∑i:I,if i∈J then (1:ℝ) else 0 by
     rw[←Finset.sum_filter,show Finset.univ.filter (fun i=>i∈J)=J by ext i; exact

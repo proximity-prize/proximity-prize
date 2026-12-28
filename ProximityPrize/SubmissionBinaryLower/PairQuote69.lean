@@ -2,189 +2,6 @@ import ProximityPrize.SubmissionBinaryLower.FlexOutsideBound63
 set_option Elab.async false
 set_option linter.all false
 section
-set_option maxHeartbeats 1500000
-set_option maxRecDepth 4600
-noncomputable section
-namespace ProximityPrize.SubmissionBinaryLower.ucH.Push
-open Polynomial
-open ucD.Jet49
-open scoped Classical BigOperators
-local notation (priority:=high) "X" => Polynomial.X
-variable {L:Type} [Field L] [CharP L 2]
-local notation "E" => Ext L
-local notation "ι" => emb L
-
-section
-variable {I:Type} [Fintype I] (P Q:I→ L[X]) (M:I→ℕ)
-set_option maxHeartbeats 630000 in
-theorem uCDb (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)
-  (c:I→ℝ):fee (tie P Q M 0) c Finset.univ+(fee (tie P Q M 1) c Finset.univ+fee (tie P Q M 2) c Finset.univ+fee (tie P Q M 3) c Finset.univ) ≤
-   ∑i,c i*(∑j,kernel P Q M i j*c j):=by
- let b:=4+∑i,M i
- have bi (i:I):M i≤b:=le_add_of_nonneg_of_le (Nat.zero_le _)
-  (Finset.single_le_sum (f:=M) (fun _ _=>Nat.zero_le _) (Finset.mem_univ _))
- have eq (i:I):c i*(∑j,kernel P Q M i j*c j) =
-    ∑n∈Finset.range b,c i*row (tie P Q M n) c i:=by
-  rw[←Finset.mul_sum]
-  apply congrArg (c i*·)
-  have h (j:I):kernel P Q M i j*c j =
-    ∑n∈Finset.range b,if tie P Q M n i j then c j else 0:=by
-   rw[decompose P Q M i j b (bi i),Finset.sum_mul]
-   simp only[ite_mul,one_mul,zero_mul]
-  rw[Finset.sum_congr rfl fun j _=>h j,Finset.sum_comm]
-  rfl
- rw[Finset.sum_congr rfl fun i _=>eq i,Finset.sum_comm]
- let f:=fun n=>fee (tie P Q M n) c Finset.univ
- have h:(∑n∈({0,1,2,3}:Finset ℕ),f n) ≤ ∑n∈Finset.range b,f n:=by
-  apply Finset.sum_le_sum_of_subset_of_nonneg
-  ·intro n hn
-   simp only[Finset.mem_insert,Finset.mem_singleton] at hn
-   apply Finset.mem_range.mpr
-   unfold b
-   omega
-  ·intro n _ _
-   exact nn_fee (tie P Q M n) c (swap P Q M n) (merge P Q M n pq)
-    _ (fun _ _ _ _=>Finset.mem_univ _)
- simp only[Finset.sum_insert (by decide : 0 ∉ ({1,2,3}:Finset ℕ)),Finset.sum_insert (by decide : 1 ∉ ({2,3}:Finset ℕ)),Finset.sum_pair (by decide:2≠(3:ℕ))] at h
- unfold f at h
- simpa only [add_assoc,fee] using h
-end
-section
-variable {I:Type} [Fintype I] {P Q:I→ L[X]} {M p:I→ℕ}
-private theorem uATO (r:I→I→Prop) [DecidableRel r] (u:I→ℝ)
-  (sy:∀{i j},r i j→ r j i) (tr:∀{i j k},r i j→ r j k→ r i k)
-  (p:I→ℕ) (pp:∀i,p i=0∨p i=1)
-  (cp:∀i j,p i=1→ r i j→p j=1) (l:I→L)
-  (gr:∀i j,p i=1→p j=1→l i=l j→ r i j)
-  (a:ℝ) (s:Finset I) (cl:∀i∈s,∀j,r i j→j∈s)
-  (S:Finset L) (hit:∀i∈s,p i=1→l i∈S):
-  0≤(S.card:ℝ)*a^2+2*a*(∑i∈s,u i*p i)+fee r u s:=by
- induction s using Finset.strongInductionOn generalizing S with
- | _ s ih=>
- by_cases h:∃i∈s,p i=1
- case neg=>
-  have e:(∑i∈s,u i*p i)=0:=Finset.sum_eq_zero fun i hi=>by
-   rw[(pp i).resolve_right (fun z=>h ⟨i,hi,z⟩),Nat.cast_zero,mul_zero]
-  rw[e,mul_zero,add_zero]
-  exact add_nonneg (by positivity) (nn_fee r u sy tr s cl)
- obtain ⟨i,hi,ip⟩:=h
- have ii:=gr i i ip ip rfl
- have sub:s.filter (fun j=>¬r i j)⊂s:=
-  ⟨Finset.filter_subset _ _,fun f=>(Finset.mem_filter.mp (f hi)).2 ii⟩
- have aux:=ih _ sub (retained r tr sy i s cl) (S.erase (l i)) (by
-  intro j hj jp
-  obtain ⟨hj,n⟩:=Finset.mem_filter.mp hj
-  exact Finset.mem_erase.mpr ⟨fun y=>n (gr i j ip jp y.symm),hit j hj jp⟩)
- have eq:(∑j∈s.filter (r i),u j*p j)=row r u i:=by
-  have e:(s.filter (r i))=Finset.univ.filter (r i):=by
-   ext j
-   simp only[Finset.mem_filter,Finset.mem_univ,true_and]
-   exact ⟨And.right,fun v=>⟨cl i hi j v,v⟩⟩
-  rw[e,Finset.sum_filter]
-  apply Finset.sum_congr rfl
-  intro j _
-  split
-  ·rename_i v
-   simp[cp i j ip v]
-  ·rfl
- have card:(S.card:ℝ)=((S.erase (l i)).card:ℝ)+1:=by
-  exact_mod_cast (Finset.card_erase_add_one (hit i hi ip)).symm
- rw[detach r u sy tr s cl i hi,←Finset.sum_filter_add_sum_filter_not s (r i),eq,card]
- linarith only[aux,sq_nonneg (a+row r u i)]
-def u3l (P Q:I→ L[X]) (p:I→ℕ):Prop:=
- ∃(l:I→L) (S D:Finset L),S.card+2*D.card≤7 ∧
-  (∀i,p i=1→l i∈S∨l i∈D) ∧
-  (∀i j,p i=1→p j=1→(l i=l j↔X^3∣P i*Q j-Q i*P j)) ∧
-  (∀i j,p i=1→p j=1→l i∈S→l i=l j→X^4∣P i*Q j-Q i*P j)
-theorem uAsb {g:L[X][X]} {d w:ℕ} (t:Trial g d P Q p w)
-  (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)
-  (pm:∀i,4*p i≤ M i) (sh:uwB P Q p) (jt:u3l P Q p) (η:ℝ) (u:I→ℝ):
-  0≤η^2*((7:ℝ)/16)+2*η*(∑i,u i*p i)+∑i,u i*(∑j,kernel P Q M i j*u j):=by
- have eq:∃x:L,∀i,p i=1→(P i).eval 0=x*(Q i).eval 0:=by
-  rcases t with h|⟨T,_,_,e⟩
-  ·exact ⟨0,fun i hi=>by simp[h] at hi⟩
-  exact ⟨T.eval 0,fun i hi=>by by_contra ne;simp[e,ne] at hi⟩
- obtain ⟨x,hx⟩:=eq
- have pp(i:I):p i=0∨p i=1:=by
-  rcases t with h|⟨_,_,_,e⟩
-  ·exact .inl (h i)
-  rw[e];split <;>simp
- have cp(n:ℕ)(i j:I)(ip:p i=1)(s:tie P Q M n i j):p j=1:=by
-  rcases t with h|⟨T,_,_,e⟩
-  ·simp[h] at ip
-  have hi:(P i).eval 0=T.eval 0*(Q i).eval 0:=by by_contra ne;simp[e,ne] at ip
-  have nz:(Q i).eval 0≠0:=by
-   rcases pq i with o|o
-   ·exact right_ne_zero_of_mul (hi ▸ o)
-   exact o
-  have b:X∣P i*Q j-Q i*P j:=dvd_trans (dvd_pow_self _ (Nat.succ_ne_zero n)) s.2.2
-  rw[X_dvd_iff,coeff_zero_eq_eval_zero,eval_sub,eval_mul,eval_mul,hi,
-    sub_eq_zero,mul_comm _ ((Q i).eval 0),mul_assoc] at b
-  rw[e,if_pos (mul_left_cancel₀ nz b).symm]
- have one(n:ℕ)(hn:n≤1)(a:ℝ):0≤1*a^2+2*a*(∑i,u i*p i)+fee (tie P Q M n) u Finset.univ:=by
-  have ac:=uATO (tie P Q M n) u (swap P Q M n) (merge P Q M n pq) p pp (cp n)
-    (fun _=>(0:L)) (by
-     intro i j ip jp _
-     have:=pm i
-     have:=pm j
-     exact ⟨by omega,by omega,(pow_dvd_pow X (show n+1≤2 by omega)).trans (sh i j ip jp)⟩) a Finset.univ (fun _ _ _ _=>Finset.mem_univ _) {0} (fun _ _ _=>by simp)
-  simpa only [Finset.card_singleton,Nat.cast_one] using ac
- obtain ⟨l,S,D,cost,ls,eq3,eq4⟩:=jt
- let good:=fun i=>p i=1∧l i∈S
- letI:DecidablePred good:=Classical.decPred _
- let s:=Finset.univ.filter good
- let t':=Finset.univ.filter (fun i=>¬good i)
- have cg (n:ℕ) (nn:2≤n) (i j:I) (hi:good i) (ij:tie P Q M n i j):good j:=by
-  have jp:=cp n i j hi.1 ij
-  have eq:=(eq3 i j hi.1 jp).mpr ((pow_dvd_pow X (show 3≤n+1 by omega)).trans ij.2.2)
-  exact ⟨jp,eq ▸ hi.2⟩
- have cs(n:ℕ)(nn:2≤n)(i:I)(hi:i∈s)(j:I)(ij:tie P Q M n i j):j∈s:=
-   Finset.mem_filter.mpr ⟨Finset.mem_univ _,cg n nn i j (Finset.mem_filter.mp hi).2 ij⟩
- have ct(n:ℕ)(nn:2≤n)(i:I)(hi:i∈t')(j:I)(ij:tie P Q M n i j):j∈t':=
-   Finset.mem_filter.mpr ⟨Finset.mem_univ _,fun h=>(Finset.mem_filter.mp hi).2 (cg n nn j i h (swap P Q M n ij))⟩
- have close(i j:I)(ip:p i=1)(jp:p j=1)(e:l i=l j):tie P Q M 2 i j:=by
-  have:=pm i
-  have:=pm j
-  exact ⟨by omega,by omega,(eq3 i j ip jp).mp e⟩
- have a:=uATO (tie P Q M 2) u (swap P Q M 2) (merge P Q M 2 pq)
-   p pp (cp 2) l close (η/16) s (cs 2 (by decide)) S (fun _ hi _=>(Finset.mem_filter.mp hi).2.2)
- have b:=uATO (tie P Q M 2) u (swap P Q M 2) (merge P Q M 2 pq)
-   p pp (cp 2) l close (η/8) t' (ct 2 (by decide)) D (by
-    intro i hi pi
-    exact (ls i pi).resolve_left (fun h=>(Finset.mem_filter.mp hi).2 ⟨pi,h⟩))
- let q:=fun i=>if good i then 1 else (0:ℕ)
- have qg(i:I):q i=1↔good i:=by simp[q]
- have d:=uATO (tie P Q M 3) u (swap P Q M 3) (merge P Q M 3 pq)
-   q (by intro i;unfold q;split<;>simp) (by intro i j hi r;exact (qg j).mpr (cg 3 (by decide) i j ((qg i).mp hi) r)) l
-   (by
-    intro i j hi hj eq
-    obtain ⟨ip,z⟩:=(qg i).mp hi
-    obtain ⟨jp,_⟩:=(qg j).mp hj
-    have:=pm i
-    have:=pm j
-    exact ⟨by omega,by omega,eq4 i j ip jp z eq⟩)
-   (η/16) s (cs 3 (by decide)) S (by intro i _ hi;exact ((qg i).mp hi).2)
- have eq:(∑i∈s,u i*(q i:ℝ))=∑i∈s,u i*(p i:ℝ):=by
-   apply Finset.sum_congr rfl
-   intro i hi
-   have gi:good i:=(Finset.mem_filter.mp hi).2
-   rw[(qg i).mpr gi,gi.1]
- rw[eq] at d
- have split(n:ℕ):fee (tie P Q M n) u s+fee (tie P Q M n) u t'=fee (tie P Q M n) u Finset.univ:=
-   Finset.sum_filter_add_sum_filter_not Finset.univ good _
- have splitP:(∑i∈s,u i*(p i:ℝ))+(∑i∈t',u i*(p i:ℝ))=∑i,u i*(p i:ℝ):=
-   Finset.sum_filter_add_sum_filter_not Finset.univ good _
- have r:=nn_fee (tie P Q M 3) u (swap P Q M 3) (merge P Q M 3 pq) t' (ct 3 (by decide))
- have cc:(S.card:ℝ)+2*D.card≤7:=by exact_mod_cast cost
- have v:=uCDb P Q M pq u
- linarith only[v,one 0 (by decide) (7*η/16),one 1 (by decide) (7*η/16),a,b,d,r,split 2,split 3,
-   congrArg (fun x:ℝ=>η*x) splitP,mul_le_mul_of_nonneg_right cc (sq_nonneg η)]
-end
-end ProximityPrize.SubmissionBinaryLower.ucH.Push
-end
-end
-
-section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 5400
 noncomputable section
@@ -258,46 +75,6 @@ private theorem uD0r (F:BiPoly L) {v:E} (hv:high 0 v):high 0 (V(v) F):=by
   rw[←C_mul_X_pow_eq_monomial,map_mul,map_pow,show V(v) X=v from eval₂_X _ _,
    show V(v) (C a)=φ a from eval₂_C _ _]
   simpa using (high.basic a).mul (hv.pow n)
-private theorem peel74 (p:BiPoly L) (t:E):
- V(t) p=V(t) p.divX*t+φ (p.coeff 0):=by
- have h:=congrArg (eval₂RingHom φ t) (divX_mul_X_add p)
- rw[map_add,map_mul,show V(t) X=t from eval₂_X _ _,show V(t) (C (p.coeff 0))=φ (p.coeff 0) from eval₂_C _ _] at h
- exact h.symm
-private theorem uDAA {u v:E} (hu:high 1 u) (hv:high 1 v):high 2 (u*v):=by
- have t:=high.mul hu hv
- rw[show (1:ℕ)+1=2 by decide] at t
- exact t
-private theorem uAWV {u v:E} (m:ℕ) (hu:high 0 u) (hv:high m v):high m (u*v):=by
- have t:=high.mul hu hv
- rw[Nat.zero_add] at t
- exact t
-private theorem uD1D (p:BiPoly L) (t:E) (hr:high 1 t):
- high 2 (V(t) p-φ (p.coeff 0)-φ (p.divX.coeff 0)*t):=by
- have k:high 0 t:=hr.down (by decide)
- have u:=uDAA (uAWV 1 (uD0r p.divX.divX k) hr) hr
- rw[peel74 p t,peel74 p.divX t]
- rw[show ∀a b c t:E,(a*t+b)*t+c-c-b*t=a*t*t by intros;ring]
- exact u
-private theorem uAnJ (F:BiPoly L) (α:L) {v:E} (hv:high 0 v) (ha:high 1 (v-φ (C α))):
- high 2 (V(v) F-φ (F.eval (C α))-φ (F.derivative.eval (C α))*(v-φ (C α))):=by
- have q:=uD1D (taylor (C α) F) _ ha
- rw[taylor_coeff_zero,coeff_divX,zero_add,taylor_coeff,hasseDeriv_one] at q
- have eq:V(v-φ (C α)) (taylor (C α) F)=V(v) F:=by
-   rw[taylor_apply,coe_eval₂RingHom,eval₂_comp,eval₂_add,eval₂_X,eval₂_C,sub_add_cancel]
-   try rfl
- rw[eq] at q
- exact q
-private theorem uDMG (F:BiPoly L) (α:L) {v w:E} (hv:high 0 v) (hw:high 0 w)
- (ha:high 1 (v-φ (C α))) (hb:high 1 (w-φ (C α)))
- (av:high 2 (V(v) F)) (aw:high 2 (V(w) F))
- (simp:((F.map (evalRingHom 0)).derivative).eval α≠0):high 2 (v-w):=by
- have unit:(F.derivative.eval (C α)).eval 0≠0:=by
-  rw[←coe_evalRingHom,←eval_map_apply,coe_evalRingHom,eval_C,←derivative_map]
-  exact simp
- apply high.cancel unit
- have h:=high.sub (high.sub av aw) (high.sub (uAnJ F α hv ha) (uAnJ F α hw hb))
- rw[show ∀x y z w a b d:E,x-y-(x-z-w*(a-b)-(y-z-w*(d-b)))=w*(a-d) by intros;ring] at h
- exact h
 private theorem uBTK {u:E} {j k:ℕ} (q:high (k+j) (φ (X^j)*u)):high k u:=by
  induction j with
  | zero=>simpa using q
@@ -305,43 +82,168 @@ private theorem uBTK {u:E} {j k:ℕ} (q:high (k+j) (φ (X^j)*u)):high k u:=by
   apply ih
   rw[←Nat.add_assoc,pow_succ',map_mul,mul_assoc] at q
   exact peel q
-private theorem uBiD (F:L[X]) (fn:F≠0) (fd:F.natDegree≤7):
- let v:=F.roots.toFinset
- (v.filter fun x=>F.derivative.eval x≠0).card+2*(v.filter fun x=>F.derivative.eval x=0).card≤7:=by
- intro v
- have cost(x:L)(hx:x∈v):(if F.derivative.eval x=0 then 2 else 1)≤F.rootMultiplicity x:=by
-  have vr:IsRoot F x:=(mem_roots fn).mp (Multiset.mem_toFinset.mp hx)
-  obtain ⟨q,hq⟩:=dvd_iff_isRoot.mpr vr
-  rw[le_rootMultiplicity_iff fn]
-  split
-  ·rename_i dz
-   rw[hq,derivative_mul,derivative_sub,derivative_X,derivative_C] at dz
-   have qv:q.eval x=0:=by simpa using dz
-   rw[pow_two,hq]
-   exact mul_dvd_mul_left _ (dvd_iff_isRoot.mpr qv)
-  rw[pow_one]
-  exact dvd_iff_isRoot.mpr vr
- have h:=Finset.sum_le_sum cost
- have count:(∑x∈v,F.rootMultiplicity x)≤7:=by
-  simp only [←count_roots,v,Multiset.toFinset_sum_count_eq]
-  exact (card_roots' F).trans fd
- rw[←Finset.sum_filter_add_sum_filter_not v (fun x=>F.derivative.eval x=0)] at h
- have a:(∑x∈v.filter (fun x=>F.derivative.eval x=0),if F.derivative.eval x=0 then 2 else 1)=
-    (v.filter (fun x=>F.derivative.eval x=0)).card*2:=by
-  exact (Finset.sum_congr rfl (fun i hi=>if_pos (Finset.mem_filter.mp hi).2)).trans (by simp)
- have b:(∑x∈v.filter (fun x=>F.derivative.eval x≠0),if F.derivative.eval x=0 then 2 else 1)=
-    (v.filter (fun x=>F.derivative.eval x≠0)).card:=by
-  exact (Finset.sum_congr rfl (fun i hi=>if_neg (Finset.mem_filter.mp hi).2)).trans (by simp)
- rw[a,b] at h
- omega
+set_option maxHeartbeats 175000 in
+private theorem approx75 {Q R:L[X]} {v:E} (q:Q.eval 0≠0) (hv:high 0 v) (e:φ Q*v=φ R)
+ (s:ℕ) (F:BiPoly L) (pay:high s (V(v) F)):
+ ∃zz:L[X],X^s∣R-Q*zz ∧ X^s∣F.eval zz:=by
+ have cop:IsCoprime (X^s) Q:=IsCoprime.pow_left (irreducible_X.coprime_iff_not_dvd.mpr (by
+  rw[X_dvd_iff,coeff_zero_eq_eval_zero];exact q))
+ obtain ⟨u,w,ee⟩:=cop
+ let zz:=w*R
+ have dv:X^s∣R-Q*zz:=by
+  refine ⟨u*R,?_⟩
+  unfold zz
+  calc
+   _=R*(u*X^s+w*Q)-Q*(w*R):=by rw[ee,mul_one]
+   _=_:=by ring
+ refine ⟨zz,dv,?_⟩
+ have near:high s (v-φ zz):=by
+  apply high.cancel q
+  rw[mul_sub,e,←map_mul,←map_sub]
+  exact hpoly dv
+ obtain ⟨G,hg⟩:=X_sub_C_dvd_sub_C_eval (a:=zz) (p:=F)
+ have eq:=congrArg (fun p:BiPoly L=>V(v) p) hg
+ rw[map_sub,map_mul,map_sub,show V(v) X=v from eval₂_X _ _,show V(v) (C zz)=φ zz from eval₂_C _ _,
+   show V(v) (C (F.eval zz))=φ (F.eval zz) from eval₂_C _ _] at eq
+ have vx:=uD0r G hv
+ have add:=high.mul near vx
+ rw[Nat.add_zero] at add
+ have t:=high.sub pay add
+ rw[←eq,sub_sub_cancel] at t
+ exact unpoly t
+private theorem rem75 {p q:L[X]} {s:ℕ} (hp:X^s∣p*q):
+ ∃n:ℕ,n≤s ∧ X^n∣p ∧ X^(s-n)∣q:=by
+ by_cases pl:X^s∣p
+ ·exact ⟨s,le_rfl,pl,by simp⟩
+ have pn:p≠0:=by intro e;apply pl;rw[e];exact dvd_zero _
+ let n:=p.rootMultiplicity 0
+ have test (m:ℕ):m≤n↔X^m∣p:=by simpa only[map_zero,sub_zero] using le_rootMultiplicity_iff (a:=0) (n:=m) pn
+ refine ⟨n,(lt_of_not_ge (mt (test s).mp pl)).le,(test n).mp le_rfl,?_⟩
+ by_cases qn:q=0
+ ·rw[qn];exact dvd_zero _
+ have s1:s≤(p*q).rootMultiplicity 0:=(le_rootMultiplicity_iff (mul_ne_zero pn qn)).mpr (by simpa using hp)
+ rw[rootMultiplicity_mul (mul_ne_zero pn qn)] at s1
+ have s2:s-n≤q.rootMultiplicity 0:=by unfold n;omega
+ simpa using (le_rootMultiplicity_iff qn).mp s2
+private theorem count75 {J:Type} [Fintype J] (zz:J→ L[X]) (b:J→ℝ) (bn:∀i,0≤b i)
+ (K:J→J→ℝ) (R:ℝ) (rn:0≤R) (row:∀i,∑j,b j*K i j≤R)
+ (D:ℕ) (F:BiPoly L) (fn:F.map (evalRingHom 0)≠0) (fd:(F.map (evalRingHom 0)).natDegree≤D)
+ (s:J→ℕ) (paid:∀i,X^(s i)∣F.eval (zz i))
+ (cov:∀i j n,n≤s i→n≤s j→X^n∣zz j-zz i→(n:ℝ)≤K i j):
+ ∑i,b i*(s i:ℝ)≤D*R:=by
+ induction D using Nat.strong_induction_on generalizing F s with
+ | ind D ih=>
+  by_cases zero:∀i,s i=0
+  ·simp only[zero,Nat.cast_zero,mul_zero,Finset.sum_const_zero]
+   positivity
+  push Not at zero
+  obtain ⟨a,ha⟩:=zero
+  obtain ⟨i,hi,top⟩:=Finset.exists_max_image Finset.univ s ⟨a,Finset.mem_univ _⟩
+  have mx(j:J):s j≤s i:=top j (Finset.mem_univ _)
+  have si:0<s i:=(Nat.pos_of_ne_zero ha).trans_le (mx a)
+  obtain ⟨G,hg⟩:=X_sub_C_dvd_sub_C_eval (a:=zz i) (p:=F)
+  have ev:(F.eval (zz i)).eval 0=0:=by
+   rw[←coeff_zero_eq_eval_zero,←X_dvd_iff]
+   exact (dvd_pow_self _ si.ne').trans (paid i)
+  have fac:=congrArg (Polynomial.map (evalRingHom 0)) hg
+  rw[Polynomial.map_sub,Polynomial.map_C,coe_evalRingHom,ev,map_zero,sub_zero,
+    Polynomial.map_mul,Polynomial.map_sub,Polynomial.map_X,Polynomial.map_C] at fac
+  have gn:G.map (evalRingHom 0)≠0:=by intro e;rw[fac,e,mul_zero] at fn;exact fn rfl
+  rw[fac,natDegree_mul (X_sub_C_ne_zero _) gn,natDegree_X_sub_C] at fd
+  have step(j:J):∃n:ℕ,n≤s j∧X^n∣zz j-zz i∧X^(s j-n)∣G.eval (zz j):=by
+   apply rem75
+   have eq:=congrArg (Polynomial.eval (zz j)) hg
+   rw[eval_sub,eval_C,eval_mul,eval_sub,eval_X,eval_C] at eq
+   rw[←eq]
+   exact dvd_sub (paid j) ((pow_dvd_pow _ (mx j)).trans (paid i))
+  choose n hn divi rest using step
+  have recu:=ih (D-1) (by omega) G gn (by omega) (fun j=>s j-n j) rest
+   (fun i j n hi hj dv=>cov i j n (hi.trans (Nat.sub_le _ _)) (hj.trans (Nat.sub_le _ _)) dv)
+  calc
+   _≤(∑j,b j*((s j-n j:ℕ):ℝ))+(∑j,b j*K i j):=by
+    rw[←Finset.sum_add_distrib]
+    apply Finset.sum_le_sum
+    intro j _
+    rw[←mul_add,Nat.cast_sub (hn j)]
+    exact mul_le_mul_of_nonneg_left (by linarith only[cov i j (n j) ((hn j).trans (mx j)) (hn j) (divi j)]) (bn j)
+   _≤((D-1:ℕ):ℝ)*R+R:=add_le_add recu (row i)
+   _=D*R:=by rw[Nat.cast_sub (show 1≤D by omega)];push_cast;ring
+
+def bonus75 {I:Type} (P Q:I→ L[X]) (p a:I→ℕ):Prop:=
+ ∀(J:Type) [Fintype J] (f:J→I), (∀i,p (f i)=1) → ∀b:J→ℝ,(∀i,0≤b i) →
+ (∀i,∑j,kernel P Q (capW a p 0 0) (f i) (f j)*b j=1) →
+ 3*(∑i,b i*(a (f i):ℝ))+4*(∑i,b i)≤7
+private theorem earn75 {I:Type} {P Q R:I→ L[X]} {p a:I→ℕ} {F:BiPoly L}
+ (fn:F.map (evalRingHom 0)≠0) (fd:(F.map (evalRingHom 0)).natDegree≤7)
+ (tall:∀i,p i=1→4≤a i)
+ (good:∀i,p i=1→∃zz:L[X],X^(3*a i-10)∣R i-Q i*zz ∧ X^(3*a i-10)∣F.eval zz)
+ (cross:∀i j,p i=1→p j=1→∀m:ℕ,X^(m+2)∣P i*Q j-Q i*P j↔X^m∣R i*Q j-Q i*R j):
+ bonus75 P Q p a:=by
+ intro J inst f mark b bn row
+ let s:=fun i=>3*a (f i)-10
+ let K:=fun i j=>kernel P Q (capW a p 0 0) (f i) (f j)-2
+ let T:=1-2*(∑i,b i)
+ choose zz ap pay using fun i=>good (f i) (mark i)
+ have cov(i j:J)(n:ℕ)(il:n≤s i)(jl:n≤s j)(dv:X^n∣zz j-zz i):(n:ℝ)≤K i j:=by
+  have ds:X^(n+2)∣P (f i)*Q (f j)-Q (f i)*P (f j):=by
+   rw[cross _ _ (mark i) (mark j)]
+   have e:=dvd_sub (dvd_sub (dvd_mul_of_dvd_left ((pow_dvd_pow _ il).trans (ap i)) (Q (f j)))
+     (dvd_mul_of_dvd_right ((pow_dvd_pow _ jl).trans (ap j)) (Q (f i))))
+     (dvd_mul_of_dvd_right dv (Q (f i)*Q (f j)))
+   convert e using 1
+   ring
+  have lg(k:J)(le:n≤s k):n+2≤capW a p 0 0 (f k):=by
+   unfold s at le
+   unfold capW capV
+   rw[mark]
+   omega
+  have gt:((n+2:ℕ):ℝ)≤kernel P Q (capW a p 0 0) (f i) (f j):=by
+   unfold kernel
+   split
+   ·exact_mod_cast le_min (lg i il) (lg j jl)
+   rename_i hn
+   exact_mod_cast le_min (le_min (lg i il) (lg j jl)) ((le_rootMultiplicity_iff hn).mpr (by simpa using ds))
+  unfold K
+  push_cast at gt
+  linarith
+ have eq(i:J):(∑j,b j*K i j)=T:=by
+  unfold K T
+  simp only[mul_sub,Finset.sum_sub_distrib,←Finset.sum_mul]
+  rw[mul_comm (2:ℝ)]
+  congr 1
+  exact (Finset.sum_congr rfl (fun j _=>mul_comm _ _)).trans (row i)
+ have tn:0≤T:=by
+  cases isEmpty_or_nonempty J with
+  | inl h=>simp[T]
+  | inr h=>
+   obtain ⟨i⟩:=h
+   rw[←eq i]
+   apply Finset.sum_nonneg
+   intro j _
+   exact mul_nonneg (bn j) (by simpa using cov i j 0 (Nat.zero_le _) (Nat.zero_le _) (by simp))
+ have cost:=count75 zz b bn K T tn (fun i=>(eq i).le) 7 F fn fd s pay cov
+ have idn:(∑i,b i*(s i:ℝ))=3*(∑i,b i*(a (f i):ℝ))-10*(∑i,b i):=by
+  simp only [Finset.mul_sum,←Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  have:=tall _ (mark i)
+  unfold s
+  rw[Nat.cast_sub (show 10≤3*a (f i) by omega)]
+  push_cast
+  ring
+ rw[idn] at cost
+ unfold T at cost
+ norm_num at cost
+ linarith
+
 include N in
 private theorem uCQ3 (x β:L) {v y:E} {j:ℕ} {F:BiPoly L}
- (aj:j≤12) (hv:high 0 v) (hh:high 4 (V(y) h))
+ {n:ℕ} (nn:4≤n) (aj:j≤12) (hv:high 0 v) (hh:high n (V(y) h))
  (he:y=φ (C x+X*C β)+φ (X^2)*v) (recov:V(y) B=φ r*(V(y) h^3*d.d2 y))
  (fac:wide74 (C x+X*C β) B-X*(C r*wide74 (C x+X*C β) (h^3))=C (X^j)*F):
- high 2 (V(v) F):=by
+ high (3*n-10) (V(v) F):=by
  apply uBTK (j:=j)
- have bound:high 14 (φ (X^j)*V(v) F):=by
+ have bound:high (0+n*3+(2+0)) (φ (X^j)*V(v) F):=by
   rw[←show V(v) (C (X^j))=φ (X^j) from eval₂_C _ _,←map_mul,←fac,map_sub,map_mul,map_mul,uAuU,uAuU,
     ←he,recov,map_pow,show V(v) X=v from eval₂_X _ _,show V(v) (C r)=φ r from eval₂_C _ _]
   have sy:d.d2 y=v+φ (X^2)*d.d2 v:=he.symm ▸ uDLf N x β v
@@ -350,26 +252,15 @@ private theorem uCQ3 (x β:L) {v y:E} {j:ℕ} {F:BiPoly L}
   convert hr using 1
   ring
  exact bound.down (by omega)
-private theorem uDH9 {F:BiPoly L} {v:E} (α:L) (hv:high 0 v) (ha:high 1 (v-φ (C α)))
- (av:high 2 (V(v) F)):(F.map (evalRingHom 0)).eval α=0:=by
- have w:high 1 (φ (F.eval (C α))):=by
-  have h0:=high.sub (av.down (by decide:1≤2)) ((uAnJ F α hv ha).down (by decide:1≤2))
-  have e:=uAWV 1 (high.basic (F.derivative.eval (C α))) ha
-  have q:=high.sub h0 e
-  rw[show ∀x y z:E,x-(x-y-z)-z=y by intros;ring] at q
-  exact q
- have d:=unpoly w
- rw[pow_one,X_dvd_iff,coeff_zero_eq_eval_zero,←coe_evalRingHom,←eval_map_apply,coe_evalRingHom,eval_C] at d
- exact d
 include N in
 private theorem jets74 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {x:L} {y:I→ E}
  (src:h=C a*X^4+C b*X^2+C c) (bn:b.eval 0≠0) (rn:r.eval 0≠0)
  (qn:∀i,p i=1→(Q i).eval 0≠0) (ye:∀i,φ (Q i)*y i=φ (P i))
  (hit:∀i,p i=1→(P i).eval 0=x*(Q i).eval 0)
- (high4:∀i,p i=1→high 4 (V(y i) h))
+ {m:I→ℕ} (tall:∀i,p i=1→4≤m i) (high4:∀i,p i=1→high (m i) (V(y i) h))
  (zero:I) (zp:p zero=1) (sh:uwB P Q p)
  (recov:∀i,V(y i) B=φ r*(V(y i) h^3*d.d2 (y i))):
- u3l P Q p:=by
+ bonus75 P Q p m:=by
  have first(i:I):∃R:L[X],p i=1→P i=C x*Q i+X*R:=by
   by_cases hp:p i=1
   case neg=>exact ⟨0,fun h=>False.elim (hp h)⟩
@@ -403,12 +294,6 @@ private theorem jets74 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {x:L} {y:I→ E}
     (by intro z;apply qn i hi;rw[z,eval_zero])
   exact mul_div_cancel₀ _ nz
  have vr(i:I)(hi:p i=1):high 0 (v i):=divreg (qn i hi) (by rw[ve i hi];exact high.basic _)
- have va(i:I)(hi:p i=1):high 1 (v i-φ (C (l i))):=by
-  apply high.cancel (qn i hi)
-  rw[mul_sub,ve i hi,←map_mul,←map_sub]
-  apply hpoly
-  rw[pow_one,X_dvd_iff,coeff_zero_eq_eval_zero,eval_sub,eval_mul,eval_C,sub_eq_zero]
-  exact (mul_div_cancel₀ _ (qn i hi)).symm
  let G:=wide74 θ B-X*(C r*wide74 θ (h^3))
  have c0:(¬X^13∣G.coeff 7)∧∀k:ℕ,7<k→X^13∣G.coeff k:=uCAj θ src bn rn B
  have gn:G≠0:=by intro e;apply c0.1;rw[e,coeff_zero];exact dvd_zero _
@@ -425,8 +310,8 @@ private theorem jets74 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {x:L} {y:I→ E}
   apply (mul_dvd_mul_iff_left (pow_ne_zero j (X_ne_zero (R:=L)))).mp
   rw[←coeff_C_mul,←fac,←pow_succ]
   exact (pow_dvd_pow X (show j+1≤13 by omega)).trans (c0.2 k hk)
- have pay(i:I)(hi:p i=1):high 2 (V(v i) F):=by
-  refine uCQ3 N x β jl (vr i hi) (high4 i hi) ?_ (recov i) fac
+ have pay(i:I)(hi:p i=1):high (3*m i-10) (V(v i) F):=by
+  refine uCQ3 N x β (tall i hi) jl (vr i hi) (high4 i hi) ?_ (recov i) fac
   apply mul_left_cancel₀ (show φ (Q i)≠0 from (_root_.map_ne_zero_iff _ (IsFractionRing.injective L[X] E)).mpr
     (by intro z;apply qn i hi;rw[z,eval_zero]))
   rw[ye,re i hi,map_add,map_mul,map_mul,←ve i hi]
@@ -436,27 +321,9 @@ private theorem jets74 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {x:L} {y:I→ E}
     X^(m+2)∣P i*Q k-Q i*P k ↔ X^m∣R i*Q k-Q i*R k:=by
   rw[re i hi,re k hk,show (θ*Q i+X^2*R i)*Q k-Q i*(θ*Q k+X^2*R k)=X^2*(R i*Q k-Q i*R k) by ring,
    Nat.add_comm m,pow_add,mul_dvd_mul_iff_left (pow_ne_zero _ X_ne_zero)]
- let T:=F.map (evalRingHom 0)
- let O:=T.roots.toFinset
- refine ⟨l,O.filter (fun α=>T.derivative.eval α≠0),O.filter (fun α=>T.derivative.eval α=0),uBiD _ pr fd,?_,?_,?_⟩
- ·intro i hi
-  have m:l i∈O:=Multiset.mem_toFinset.mpr ((mem_roots pr).mpr (uDH9 _ (vr i hi) (va i hi) (pay i hi)))
-  simp only[Finset.mem_filter,m,true_and]
-  exact or_iff_not_imp_left.mpr not_not.mp
- ·intro i k hi hk
-  rw[show (3:ℕ)=1+2 from rfl,cross i k hi hk]
-  unfold l
-  rw[div_eq_div_iff (qn i hi) (qn k hk),pow_one,X_dvd_iff,coeff_zero_eq_eval_zero,
-    eval_sub,eval_mul,eval_mul,sub_eq_zero,mul_comm ((Q i).eval 0)]
- intro i k hi hk m e
- have h:=uDMG F (l i) (vr i hi) (vr k hk) (va i hi) (by rw[e];exact va k hk)
-    (pay i hi) (pay k hk) (Finset.mem_filter.mp m).2
- rw[show (4:ℕ)=2+2 from rfl,cross i k hi hk]
- apply unpoly
- rw[map_sub,map_mul,map_mul,←ve i hi,←ve k hk,
-  show φ (Q i)*v i*φ (Q k)-φ (Q i)*(φ (Q k)*v k)=φ (Q i)*φ (Q k)*(v i-v k) by ring]
- exact uAWV 2 (uAWV 0 (high.basic (Q i)) (high.basic (Q k))) h
-
+ refine earn75 (R:=R) pr fd tall ?_ cross
+ intro i hi
+ exact approx75 (qn i hi) (vr i hi) (ve i hi) _ F (pay i hi)
 end ProximityPrize.SubmissionBinaryLower.ucH.Push
 end
 end
@@ -1052,15 +919,113 @@ private theorem uBPm (sh:Fan72 false P Q p a) (pm:∀i,4*p i≤M i) (am:∀i,a i
 end
 local notation "ι" => emb L
 variable {one:Bool}
+private theorem pair75 {I:Type} [Fintype I] (D:I→I→ℝ) (sy:∀i j,D i j=D j i) (u w:I→ℝ):
+ (∑i,u i*potential D w i)=∑i,w i*potential D u i:=by
+ simp only[potential,Finset.mul_sum]
+ rw[Finset.sum_comm]
+ apply Finset.sum_congr rfl
+ intro i _
+ apply Finset.sum_congr rfl
+ intro j _
+ rw[sy i j]
+ ring
+private theorem quad75 {I:Type} [Fintype I] (D:I→I→ℝ) (sy:∀i j,D i j=D j i)
+ (psd:∀u:I→ℝ,0≤∑i,u i*(∑j,D i j*u j)) (b:I→ℝ) (p:I→ℕ)
+ (proj:∀i,potential D b i=(p i:ℝ)) (η:ℝ) (u:I→ℝ):
+ 0≤η^2*(∑i,b i*p i)+2*η*(∑i,u i*p i)+∑i,u i*(∑j,D i j*u j):=by
+ let t:=fun i=>u i+η*b i
+ have exp(i:I):(∑j,D i j*t j)=potential D u i+η*p i:=by
+  rw[←proj]
+  unfold t potential
+  simp only [mul_add,Finset.sum_add_distrib,Finset.mul_sum]
+  congr 1
+  exact Finset.sum_congr rfl (fun j _=>by ring)
+ have h:=psd t
+ simp only[exp] at h
+ have cross:(∑i,b i*potential D u i)=(∑i,u i*p i):=by
+  rw[pair75 D sy]
+  simp only[proj]
+ have eq:(∑i,t i*(potential D u i+η*p i))=
+   η^2*(∑i,b i*p i)+η*(∑i,u i*p i)+η*(∑i,b i*potential D u i)+∑i,u i*potential D u i:=by
+  simp only [Finset.mul_sum,←Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  unfold t
+  ring
+ rw[eq,cross] at h
+ change 0≤_+_+∑i,u i*potential D u i
+ linarith only[h]
+private theorem proj75 {I:Type} [Fintype I] {P Q:I→ L[X]} {a p M:I→ℕ}
+ {g:L[X][X]} {d w:ℕ} (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)
+ (tr:Trial g d P Q p w) (pp:∀i,p i=0∨p i=1)
+ (sy:∀i j,kernel P Q M i j=kernel P Q M j i)
+ (x:I→ℝ) (xn:∀i,0≤x i) (xe:∀i,potential (kernel P Q M) x i=1)
+ (l:I→ℝ) (lv:∀i,potential (kernel P Q M) l i=(a i:ℝ))
+ (jt:bonus75 P Q p a) (cap:M=capW a p 0 0) (η:ℝ):
+ ∃ρ:ℝ,3*(∑i,l i*(p i:ℝ))+4*ρ≤7∧
+  ∀u:I→ℝ,0≤η^2*ρ+2*η*(∑i,u i*p i)+∑i,u i*(∑j,kernel P Q M i j*u j):=by
+ let b:=fun i=>x i*(p i:ℝ)
+ let r:=fun i=>p i=1
+ have bn(i:I):0≤b i:=mul_nonneg (xn i) (by positivity)
+ have bz(i:I)(no:¬r i):b i=0:=by simp[b,(pp i).resolve_right no]
+ have dis(i j:I)(ip:p i=1)(jp:p j≠1):kernel P Q M i j=0:=by
+  rcases tr with h|⟨T,_,_,e⟩
+  ·rw[h] at ip;contradiction
+  have hi:(P i).eval 0=T.eval 0*(Q i).eval 0:=by by_contra ne;simp[e,ne] at ip
+  have hj:(P j).eval 0≠T.eval 0*(Q j).eval 0:=by intro hj;exact jp (by simp[e,hj])
+  have nq:(Q i).eval 0≠0:=by
+   rcases pq i with h|h
+   ·exact right_ne_zero_of_mul (hi ▸ h)
+   exact h
+  have nz:¬IsRoot (P i*Q j-Q i*P j) 0:=by
+   rw[IsRoot.def,eval_sub,eval_mul,eval_mul,hi,sub_eq_zero]
+   exact fun eq=>hj (mul_left_cancel₀ nq (by linear_combination -eq))
+  have ne:P i*Q j-Q i*P j≠0:=by intro e;apply nz;rw[e];simp
+  simp[kernel,ne,rootMultiplicity_eq_zero nz]
+ have proj(i:I):potential (kernel P Q M) b i=(p i:ℝ):=by
+  rw[←one_mul (p i:ℝ),←xe i]
+  unfold potential
+  rw[Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro j _
+  by_cases eq:p i=p j
+  ·rw[eq];unfold b;ring
+  have z:kernel P Q M i j=0:=by
+   rcases pp i with ip|ip
+   ·rw[sy];apply dis j i ((pp j).resolve_left (fun h=>eq (ip.trans h.symm)));omega
+   exact dis i j ip (by omega)
+  rw[z,zero_mul,zero_mul,zero_mul]
+ refine ⟨∑i,b i*(p i:ℝ),?_,quad75 _ sy ?_ b p proj η⟩
+ ·have h:=jt (Subtype r) Subtype.val (fun i=>i.property) (fun i=>b i) (fun i=>bn i) (by
+   intro i
+   rw[←cap]
+   have eq:=proj i
+   rw[show p i=1 from i.property,Nat.cast_one] at eq
+   unfold potential at eq
+   rw[trim r _ (fun j hj=>by rw[bz j hj,mul_zero])] at eq
+   exact eq)
+  have hl:(∑i,l i*(p i:ℝ))=∑i:Subtype r,b i*(a i:ℝ):=by
+   simp only [←proj, pair75 (kernel P Q M) sy l b,lv]
+   exact trim r _ (fun i no=>by rw[bz i no,zero_mul])
+  have hb:(∑i,b i*(p i:ℝ))=∑i:Subtype r,b i:=by
+   rw[trim r _ (fun i no=>by rw[bz i no,zero_mul])]
+   exact Finset.sum_congr rfl (fun i _=>by rw[show p i=1 from i.property,Nat.cast_one,mul_one])
+  rw[hl,hb]
+  exact h
+ intro u
+ exact (nn_fee (tie P Q M 0) u (swap P Q M 0) (merge P Q M 0 pq)
+   _ (fun _ _ _ _=>Finset.mem_univ _)).trans (initial P Q M pq u)
+
 namespace Inputs
 variable {I:Type} [Fintype I] {g B:L[X][X]} {d e:ℕ} {P Q:I→ L[X]}
   {a p k M:I→ℕ} {w V c:ℕ}
 theorem uDhz [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
-  (pm:∀i,4*p i≤ M i) (sh:Fan72 one P Q p a) (trial:Trial g d P Q p w) (jt:one=true→u3l P Q p)
+  (pm:∀i,4*p i≤ M i) (sh:Fan72 one P Q p a) (trial:Trial g d P Q p w) (jt:one=true→bonus75 P Q p a)
   (ks:∀i,k i=a i+V+c*p i)
   (vert:0< V→ B.map (evalRingHom 0)≠0∧Seal g B d e P Q a k)
-  (η z:ℝ) (le:(c:ℝ)≤6*η):
-  6*z*∑i,((a i:ℝ)+V/3)+6*z*η*∑i,(p i:ℝ)-3*η^2*(if one then 7/16 else 2/3)+((c:ℝ)-6*η)*(if one then (w:ℝ)+V/3 else 5/3+V/3)
+  (η z:ℝ) (le:(c:ℝ)≤6*η) (cz:c=0) (vz:V=0) (wz:w=2) (et:η=39/20)
+  (mc:M=capW a p 0 0):
+  6*z*∑i,((a i:ℝ)+V/3)+6*z*η*∑i,(p i:ℝ)-2721/100
   ≤ ((resultant g B d e).rootMultiplicity 0:ℝ)+(V:ℝ)/3*e+
    3*z^2*∑i,∑j,kernel P Q M i j:=by
  obtain ⟨m,_⟩:=uqR L
@@ -1090,10 +1055,6 @@ theorem uDhz [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
    ·exact v.chargeExtra m pos (vert vh).2 rp mr (vert vh).1
    have vv:V=0:=Nat.eq_zero_of_not_pos vh
    exact v.chargeVert m pos h rp mr (by simpa [vv] using up))
- have cov:∀u:I→ℝ,0≤η^2*(if one then 7/16 else 2/3)+2*η*(∑i,u i*p i)+∑i,u i*(∑j,kernel P Q M i j*u j):=by
-  cases one
-  ·exact uAsa trial v.pq pm sh η
-  exact uAsb trial v.pq pm sh (jt rfl) η
  have pp (i:I):p i=0∨p i=1:=by
   rcases trial with z|⟨_,_,_,z⟩
   ·exact .inl (z _)
@@ -1112,10 +1073,30 @@ theorem uDhz [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
    rw[X_dvd_iff,coeff_zero_eq_eval_zero,eval_sub,eval_mul,eval_mul,hi,hj]
    ring
   exact trial.upper v m pos h rp vn ln lu
+ have alt:∃ρ:ℝ,3*η^2*ρ+(6*η-(c:ℝ))*(∑i,l i*(p i:ℝ))≤2721/100∧
+   ∀u:I→ℝ,0≤η^2*ρ+2*η*(∑i,u i*p i)+∑i,u i*(∑j,kernel P Q M i j*u j):=by
+  cases one
+  ·refine ⟨2/3,?_,uAsa trial v.pq pm sh η⟩
+   norm_num [vz,cz,et] at db ⊢
+   linarith only [db]
+  obtain ⟨x,xn,xe,_⟩:=(Point.paths m).vertical (v.tag m pos)
+  obtain ⟨ρ,cost,cov⟩:=proj75 v.pq trial pp (M:=M) (by rw[eq];exact fun _ _=>Point.sym _ _) x xn
+    (by rw[eq];exact xe) l (by
+     rw[eq]
+     intro i
+     have t:=lv i
+     rw[vz,Nat.cast_zero,zero_div,add_zero] at t
+     exact t) (jt rfl) mc η
+  refine ⟨ρ,?_,cov⟩
+  norm_num [vz,cz,wz,et] at db ⊢
+  linarith only[cost,db]
+ obtain ⟨ρ,cost,cov⟩:=alt
  rw[eq] at cov ⊢
- refine u1G (D:=fun i j=>(Point.paths m).d (v.tag m pos i) (v.tag m pos j))
+ have db':∑i,l i*(p i:ℝ)≤∑i,l i*(p i:ℝ):=le_rfl
+ refine le_trans ?_ (u1G (D:=fun i j=>(Point.paths m).d (v.tag m pos i) (v.tag m pos j))
   (a:=fun i=>(a i:ℝ)+V/3) (p:=fun i=>(p i:ℝ)) l
-  (fun _ _=>Point.sym _ _) lv _ _ _ _ _ _ db ?_ le cov
+  (fun _ _=>Point.sym _ _) lv (c:ℝ) _ _ η z ρ db' ?_ le cov)
+ ·linarith only[cost]
  apply le_trans _ (lc.trans _)
  ·apply Finset.sum_le_sum
   intro i _
@@ -1126,11 +1107,12 @@ theorem uDhz [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
   rw[Fintype.card_fin] at eq ⊢
   linarith only[eq]
 theorem uDhr [Infinite L] (v:Inputs g B d e P Q a k M)
-  (pm:∀i,4*p i≤ M i) (sh:Fan72 one P Q p a) (trial:Trial g d P Q p w) (jt:one=true→u3l P Q p)
+  (pm:∀i,4*p i≤ M i) (sh:Fan72 one P Q p a) (trial:Trial g d P Q p w) (jt:one=true→bonus75 P Q p a)
   (ks:∀i,k i=a i+V+c*p i)
   (vert:0< V→ B.map (evalRingHom 0)≠0∧Seal g B d e P Q a k)
-  (η z:ℝ) (le:(c:ℝ)≤6*η):
-  6*z*∑i,((a i:ℝ)+V/3)+6*z*η*∑i,(p i:ℝ)-3*η^2*(if one then 7/16 else 2/3)+((c:ℝ)-6*η)*(if one then (w:ℝ)+V/3 else 5/3+V/3)
+  (η z:ℝ) (le:(c:ℝ)≤6*η) (cz:c=0) (vz:V=0) (wz:w=2) (et:η=39/20)
+  (mc:M=capW a p 0 0):
+  6*z*∑i,((a i:ℝ)+V/3)+6*z*η*∑i,(p i:ℝ)-2721/100
   ≤ ((resultant g B d e).rootMultiplicity 0:ℝ)+(V:ℝ)/3*e+
    3*z^2*∑i,∑j,kernel P Q M i j:=by
  let r:=fun i=>0< M i
@@ -1150,18 +1132,17 @@ theorem uDhr [Infinite L] (v:Inputs g B d e P Q a k M)
  rw[trim r _ sm,trim r _ sp,trim r _ sn]
  simp only[se]
  exact (v.restrict r).uDhz (fun i=>i.property) (fun i=>pm i) (sh.restrict r) (trial.restrict r)
-  (fun eq=>by
-   obtain ⟨l,S,D,cost,ls,eq3,eq4⟩:=jt eq
-   exact ⟨fun i=>l i,S,D,cost,fun i=>ls i,fun i j=>eq3 i j,fun i j=>eq4 i j⟩)
-  (fun i=>ks i) (fun h=>⟨(vert h).1,(vert h).2.restrict r⟩) η z le
+  (fun eq J _ f=>jt eq J (fun j=>(f j).val))
+  (fun i=>ks i) (fun h=>⟨(vert h).1,(vert h).2.restrict r⟩) η z le cz vz wz et (by rw[mc];rfl)
 theorem uDhv [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
-  (pm:∀i,4*p i≤ M i) (sh:Fan72 one P Q p a) (trial:Trial g d P Q p w) (jt:one=true→u3l P Q p)
+  (pm:∀i,4*p i≤ M i) (sh:Fan72 one P Q p a) (trial:Trial g d P Q p w) (jt:one=true→bonus75 P Q p a)
   (ks:∀i,k i=a i+V+c*p i)
   (vert:0< V→ B.map (evalRingHom 0)≠0∧Seal g B d e P Q a k)
   (gd:g.natDegree=d) (pr:g.map (evalRingHom 0)≠0) (low:(g.coeff d).eval 0=0)
   (top:(B.coeff e).eval 0=0) (qu:∀i,(Q i).eval 0≠0)
-  (η z:ℝ) (le:(c:ℝ)≤6*η):
-  6*z*∑i,((a i:ℝ)+V/3)+6*z*η*∑i,(p i:ℝ)-3*η^2*(if one then 7/16 else 2/3)+((c:ℝ)-6*η)*(if one then (w:ℝ)+V/3 else 5/3+V/3)
+  (η z:ℝ) (le:(c:ℝ)≤6*η) (cz:c=0) (vz:V=0) (wz:w=2) (et:η=39/20)
+  (mc:M=capW a p 0 0):
+  6*z*∑i,((a i:ℝ)+V/3)+6*z*η*∑i,(p i:ℝ)-2721/100
   ≤ ((resultant g B d e).rootMultiplicity 0:ℝ)-1+(V:ℝ)/3*e+
    3*z^2*∑i,∑j,kernel P Q M i j:=by
  obtain ⟨m,_⟩:=uqR L
@@ -1191,10 +1172,6 @@ theorem uDhv [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
    ·exact v.chargeExtra m pos (vert vh).2 rp mr (vert vh).1
    have vv:V=0:=Nat.eq_zero_of_not_pos vh
    exact v.chargeVert m pos h rp mr (by simpa [vv] using up))
- have cov:∀u:I→ℝ,0≤η^2*(if one then 7/16 else 2/3)+2*η*(∑i,u i*p i)+∑i,u i*(∑j,kernel P Q M i j*u j):=by
-  cases one
-  ·exact uAsa trial v.pq pm sh η
-  exact uAsb trial v.pq pm sh (jt rfl) η
  have pp (i:I):p i=0∨p i=1:=by
   rcases trial with z|⟨_,_,_,z⟩
   ·exact .inl (z _)
@@ -1213,10 +1190,30 @@ theorem uDhv [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
    rw[X_dvd_iff,coeff_zero_eq_eval_zero,eval_sub,eval_mul,eval_mul,hi,hj]
    ring
   exact trial.upper v m pos h rp vn ln lu
+ have alt:∃ρ:ℝ,3*η^2*ρ+(6*η-(c:ℝ))*(∑i,l i*(p i:ℝ))≤2721/100∧
+   ∀u:I→ℝ,0≤η^2*ρ+2*η*(∑i,u i*p i)+∑i,u i*(∑j,kernel P Q M i j*u j):=by
+  cases one
+  ·refine ⟨2/3,?_,uAsa trial v.pq pm sh η⟩
+   norm_num [vz,cz,et] at db ⊢
+   linarith only [db]
+  obtain ⟨x,xn,xe,_⟩:=(Point.paths m).vertical (v.tag m pos)
+  obtain ⟨ρ,cost,cov⟩:=proj75 v.pq trial pp (M:=M) (by rw[eq];exact fun _ _=>Point.sym _ _) x xn
+    (by rw[eq];exact xe) l (by
+     rw[eq]
+     intro i
+     have t:=lv i
+     rw[vz,Nat.cast_zero,zero_div,add_zero] at t
+     exact t) (jt rfl) mc η
+  refine ⟨ρ,?_,cov⟩
+  norm_num [vz,cz,wz,et] at db ⊢
+  linarith only[cost,db]
+ obtain ⟨ρ,cost,cov⟩:=alt
  rw[eq] at cov ⊢
- refine u1G (D:=fun i j=>(Point.paths m).d (v.tag m pos i) (v.tag m pos j))
+ have db':∑i,l i*(p i:ℝ)≤∑i,l i*(p i:ℝ):=le_rfl
+ refine le_trans ?_ (u1G (D:=fun i j=>(Point.paths m).d (v.tag m pos i) (v.tag m pos j))
   (a:=fun i=>(a i:ℝ)+V/3) (p:=fun i=>(p i:ℝ)) l
-  (fun _ _=>Point.sym _ _) lv _ _ _ _ _ _ db ?_ le cov
+  (fun _ _=>Point.sym _ _) lv (c:ℝ) _ _ η z ρ db' ?_ le cov)
+ ·linarith only[cost]
  apply le_trans _ (lc.trans _)
  ·apply Finset.sum_le_sum
   intro i _
@@ -1228,13 +1225,14 @@ theorem uDhv [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
   rw[Finset.sum_sub_distrib]
   linarith only[eq,uAmw h gd pr low]
 theorem uDht [Infinite L] (v:Inputs g B d e P Q a k M)
-  (pm:∀i,4*p i≤ M i) (sh:Fan72 one P Q p a) (trial:Trial g d P Q p w) (jt:one=true→u3l P Q p)
+  (pm:∀i,4*p i≤ M i) (sh:Fan72 one P Q p a) (trial:Trial g d P Q p w) (jt:one=true→bonus75 P Q p a)
   (ks:∀i,k i=a i+V+c*p i)
   (vert:0< V→ B.map (evalRingHom 0)≠0∧Seal g B d e P Q a k)
   (gd:g.natDegree=d) (pr:g.map (evalRingHom 0)≠0) (low:(g.coeff d).eval 0=0)
   (top:(B.coeff e).eval 0=0) (qu:∀i,(Q i).eval 0≠0)
-  (η z:ℝ) (le:(c:ℝ)≤6*η):
-  6*z*∑i,((a i:ℝ)+V/3)+6*z*η*∑i,(p i:ℝ)-3*η^2*(if one then 7/16 else 2/3)+((c:ℝ)-6*η)*(if one then (w:ℝ)+V/3 else 5/3+V/3)
+  (η z:ℝ) (le:(c:ℝ)≤6*η) (cz:c=0) (vz:V=0) (wz:w=2) (et:η=39/20)
+  (mc:M=capW a p 0 0):
+  6*z*∑i,((a i:ℝ)+V/3)+6*z*η*∑i,(p i:ℝ)-2721/100
   ≤ ((resultant g B d e).rootMultiplicity 0:ℝ)-1+(V:ℝ)/3*e+
    3*z^2*∑i,∑j,kernel P Q M i j:=by
  let r:=fun i=>0< M i
@@ -1254,10 +1252,8 @@ theorem uDht [Infinite L] (v:Inputs g B d e P Q a k M)
  rw[trim r _ sm,trim r _ sp,trim r _ sn]
  simp only[se]
  exact (v.restrict r).uDhv (fun i=>i.property) (fun i=>pm i) (sh.restrict r) (trial.restrict r)
-  (fun eq=>by
-   obtain ⟨l,S,D,cost,ls,eq3,eq4⟩:=jt eq
-   exact ⟨fun i=>l i,S,D,cost,fun i=>ls i,fun i j=>eq3 i j,fun i j=>eq4 i j⟩)
-  (fun i=>ks i) (fun h=>⟨(vert h).1,(vert h).2.restrict r⟩) gd pr low top (fun i=>qu i) η z le
+  (fun eq J _ f=>jt eq J (fun j=>(f j).val))
+  (fun i=>ks i) (fun h=>⟨(vert h).1,(vert h).2.restrict r⟩) gd pr low top (fun i=>qu i) η z le cz vz wz et (by rw[mc];rfl)
 end Inputs
 section
 variable {I:Type} [Fintype I] [Infinite L] {h B:L[X][X]} {P Q:I→ L[X]} {a p:I→ℕ}
@@ -1265,12 +1261,12 @@ variable {I:Type} [Fintype I] [Infinite L] {h B:L[X][X]} {P Q:I→ L[X]} {a p:I�
 energy bound with a separate estimate on each of the two slopes. -/
 theorem uvw (r:Repair h B 13 P Q a p 2 0 0 0)
  (sh:Fan72 one P Q p a)
- (alt:one=true→(∃i,p i=1∧a i≤3)∨u3l P Q p) (marked:∀i,p i=1→0<a i) (z:ℝ)
+ (alt:one=true→(∃i,p i=1∧a i≤3)∨bonus75 P Q p a) (marked:∀i,p i=1→0<a i) (z:ℝ)
  (reward:ℝ) (paid:reward=0∨reward=1∧h.map (evalRingHom 0)≠0∧(h.coeff 4).eval 0=0∧
    (B.coeff 13).eval 0=0∧∀i,(Q i).eval 0≠0):
  6*z*∑i,(a i:ℝ)+6*z*(39/20)*∑i,(p i:ℝ)-
  ((resultant h B 4 13).rootMultiplicity 0:ℝ)-
- 3*z^2*∑i,∑j,kernel P Q (capW a p 0 0) i j+reward≤142/5:=by
+ 3*z^2*∑i,∑j,kernel P Q (capW a p 0 0) i j+reward≤2721/100:=by
  let M:=capW a p 0 0
  have cap (i:I):3*a i+0+0*p i≤M i:=by unfold M capW capV;omega
  have pp (i:I):p i=0∨p i=1:=by
@@ -1292,13 +1288,13 @@ theorem uvw (r:Repair h B 13 P Q a p 2 0 0 0)
   have br:reward≤1:=by rcases paid with h|⟨h,_⟩<;>linarith only[h]
   unfold M at q
   linarith only[q,br]
- have jt:one=true→u3l P Q p:=fun eq=>(alt eq).resolve_left (fun a=>sm ⟨eq,a⟩)
+ have jt:one=true→bonus75 P Q p a:=fun eq=>(alt eq).resolve_left (fun a=>sm ⟨eq,a⟩)
  rcases paid with r0|⟨r0,pr,low,top,qu⟩
  ·have v:=data.uDhr pm sh r.trial jt (c:=0) (V:=0) (fun i=>by simp)
-    (by omega) (39/20) z (by norm_num)
+    (by omega) (39/20) z (by norm_num) rfl rfl rfl rfl rfl
   cases one<;>norm_num[M,r0] at v ⊢ <;>linarith only [v]
  ·have v:=data.uDht pm sh r.trial jt (c:=0) (V:=0) (fun i=>by simp)
-    (by omega) r.hdeg pr low top qu (39/20) z (by norm_num)
+    (by omega) r.hdeg pr low top qu (39/20) z (by norm_num) rfl rfl rfl rfl rfl
   cases one<;>norm_num[M,r0] at v ⊢ <;>linarith only [v]
 end
 end ProximityPrize.SubmissionBinaryLower.ucH.Push
@@ -1694,7 +1690,7 @@ theorem uCeh {I:Type} [Fintype I] [Infinite L] {B:L[X][X]} {P Q:I→ L[X]} {m p:
    (B.coeff 13).eval 0=0∧∀i,(Q i).eval 0≠0):
  6*z*∑i,(m i:ℝ)+6*z*(39/20)*∑i,(p i:ℝ)-
  ((resultant h B 4 13).rootMultiplicity 0:ℝ)-
- 3*z^2*∑i,∑j,kernel P Q (capW m p 0 0) i j+reward≤142/5:=by
+ 3*z^2*∑i,∑j,kernel P Q (capW m p 0 0) i j+reward≤2721/100:=by
  have marked (i:I) (ip:p i=1):0<m i:=by
   have hit':(P i).eval 0=x*(Q i).eval 0:=by by_contra ne;simp[hit,ne] at ip
   have qn:(Q i).eval 0≠0:=by
@@ -1728,7 +1724,8 @@ theorem uCeh {I:Type} [Fintype I] [Infinite L] {B:L[X][X]} {P Q:I→ L[X]} {m p:
   apply hpoly
   rw[pow_one,X_dvd_iff,coeff_zero_eq_eval_zero,eval_sub,eval_mul,eval_C,ht i ip,mul_comm x,sub_self]
  have bn:=uA98 src small hx he
- exact .inr (jets74 N src bn rn qn ye ht (fun j jp=>taller j jp 4
-   (by have h:¬m j≤3:=fun h=>sm ⟨j,jp,h⟩;omega)) i ip sh recov)
+ exact .inr (jets74 N src bn rn qn ye ht (m:=m)
+  (fun j jp=>by have h:¬m j≤3:=fun h=>sm ⟨j,jp,h⟩;omega)
+  (fun j jp=>taller j jp _ le_rfl) i ip sh recov)
 end ProximityPrize.SubmissionBinaryLower.ucH.Push
 end

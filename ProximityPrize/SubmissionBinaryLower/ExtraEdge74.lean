@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionBinaryLower.TEdgeLedger70
-local macro "om955" xs:ident* : tactic => `(tactic| (clear * - $xs*; omega))
 set_option Elab.async false
 set_option linter.all false
 set_option maxHeartbeats 3200000
@@ -14,25 +13,25 @@ theorem uB86 {h:ℤ} (hh:h=8): u6w.Good72 0 h := by
  obtain ⟨base,cur|cur|cur|cur⟩:=fact
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
-  have hg:¬0<g:=by (om955 t13)
+  have hg:¬0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6w,if_neg hg]
   clear * - t0 t2 t5 t6 t7 t9 t10 t11 t13 t14 t15 t16 t20 t21 t22
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6w,if_pos hg]
   clear * - t0 t2 t6 t9 t10 t11 t13 t24
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6w,if_pos hg]
   clear * - t0 t1 t2 t5 t7 t8 t9 t10 t13 t15 t16 t17 t24 t25 t27 t28 t30
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6w,if_pos hg]
   clear * - t0 t1 t2 t4 t7 t8 t9 t10 t11 t13 t14 t15 t16 t18 t24 t25 t27
   grind -ring
@@ -44,25 +43,25 @@ theorem uB87 {h:ℤ} (hh:h=8): u6x.Good72 0 h := by
  obtain ⟨base,cur|cur|cur|cur⟩:=fact
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
-  have hg:¬0<g:=by (om955 t13)
+  have hg:¬0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6x,if_neg hg]
   clear * - t0 t2 t4 t5 t6 t7 t9 t10 t11 t12 t13 t14 t15 t16 t20
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6x,if_pos hg]
   clear * - t0 t2 t4 t6 t9 t10 t11 t13 t24
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6x,if_pos hg]
   clear * - t0 t1 t2 t4 t5 t7 t8 t9 t10 t12 t13 t14 t15 t16 t24 t25 t26 t27 t28 t30
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6x,if_pos hg]
   clear * - t0 t1 t2 t3 t4 t5 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t18 t23 t24 t25 t27
   grind -ring
@@ -74,25 +73,25 @@ theorem uB88 {h:ℤ} (hh:h=8): u6y.Good72 0 h := by
  obtain ⟨base,cur|cur|cur|cur⟩:=fact
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
-  have hg:¬0<g:=by (om955 t13)
+  have hg:¬0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6y,if_neg hg]
   clear * - t0 t1 t2 t4 t5 t6 t7 t9 t10 t11 t12 t13 t14 t15 t16 t20 t21
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6y,if_pos hg]
   clear * - t0 t2 t4 t6 t9 t10 t11 t13 t24
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6y,if_pos hg]
   clear * - t0 t1 t2 t4 t5 t6 t7 t8 t9 t10 t12 t13 t15 t16 t17 t24 t25 t26 t27 t28 t29 t30
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6y,if_pos hg]
   clear * - t0 t1 t2 t3 t4 t5 t7 t8 t9 t10 t11 t12 t13 t15 t16 t18 t23 t24 t25 t27
   grind -ring
@@ -104,25 +103,25 @@ theorem uB89 {h:ℤ} (hh:h=8): u6z.Good72 0 h := by
  obtain ⟨base,cur|cur|cur|cur⟩:=fact
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
-  have hg:¬0<g:=by (om955 t13)
+  have hg:¬0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6z,if_neg hg]
   clear * - t0 t1 t2 t4 t5 t6 t7 t9 t10 t11 t12 t13 t14 t15 t16 t20 t21 t22
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6z,if_pos hg]
   clear * - t0 t2 t4 t6 t9 t10 t11 t13 t24
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6z,if_pos hg]
   clear * - t0 t2 t4 t5 t7 t8 t10 t12 t13 t14 t15 t16 t24 t25 t26 t27 t28 t30
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6z,if_pos hg]
   clear * - t0 t1 t2 t3 t4 t5 t7 t8 t9 t10 t11 t12 t13 t15 t16 t18 t23 t24 t25 t26 t27
   grind -ring
@@ -134,25 +133,25 @@ theorem uB9A {h:ℤ} (hh:h=8): u60.Good72 0 h := by
  obtain ⟨base,cur|cur|cur|cur⟩:=fact
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
-  have hg:¬0<g:=by (om955 t13)
+  have hg:¬0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u60,if_neg hg]
   clear * - t0 t1 t2 t3 t4 t5 t6 t7 t9 t10 t11 t12 t13 t14 t15 t16 t17 t20
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u60,if_pos hg]
   clear * - t0 t2 t4 t6 t9 t10 t11 t13 t24
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u60,if_pos hg]
   clear * - t0 t2 t3 t4 t5 t6 t7 t8 t10 t12 t13 t14 t15 t16 t24 t25 t26 t27 t30
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u60,if_pos hg]
   clear * - t0 t1 t2 t4 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t18 t23 t24 t25 t27
   grind -ring
@@ -164,27 +163,27 @@ theorem uB9B {h:ℤ} (hh:h=8): u61.Good72 1 h := by
  obtain ⟨base,cur|cur|cur|cur⟩:=fact
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
-  have hg:¬0<g:=by (om955 t13)
+  have hg:¬0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u61,if_neg hg]
   clear * - t0 t2 t4 t5 t6 t7 t9 t10 t11 t12 t13 t14 t15 t16 t20 t22 pos floor
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u61,if_pos hg]
   clear * - t0 t2 t4 t9 t10 t11 t13 t24 pos floor
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u61,if_pos hg]
   clear * - t0 t1 t2 t3 t4 t5 t7 t8 t9 t10 t12 t13 t15 t16 t17 t24 t25 t26 t27 t28 t30 pos floor
-  have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0 := by (om955 t0 t1 t2)
-  have he74:e=0 ∨ e=1 := by (om955 t3 t4)
+  have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0 := by clear * - t0 t1 t2; omega
+  have he74:e=0 ∨ e=1 := by clear * - t3 t4; omega
   rcases hb74 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> rcases he74 with rfl|rfl <;> omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u61,if_pos hg]
   clear * - t0 t1 t2 t4 t7 t8 t9 t10 t11 t12 t13 t15 t16 t18 t23 t24 t25 t27 pos floor
   grind -ring
@@ -196,25 +195,25 @@ theorem uB9C {h:ℤ} (hh:h=16): u62.Good72 0 h := by
  obtain ⟨base,cur|cur|cur|cur⟩:=fact
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
-  have hg:¬0<g:=by (om955 t13)
+  have hg:¬0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u62,if_neg hg]
   clear * - t0 t2 t5 t6 t7 t9 t10 t11 t13 t14 t15 t16 t20 t21 t22
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u62,if_pos hg]
   clear * - t0 t2 t3 t6 t9 t10 t11 t13 t24
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u62,if_pos hg]
   clear * - t0 t2 t5 t7 t8 t9 t10 t13 t14 t16 t17 t24 t25 t27 t30
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u62,if_pos hg]
   clear * - t0 t1 t2 t3 t4 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t18 t23 t24 t25 t27
   grind -ring
@@ -226,29 +225,29 @@ theorem uB9D {h:ℤ} (hh:h=16): u63.Good72 4 h := by
  obtain ⟨base,cur|cur|cur|cur⟩:=fact
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
-  have hg:¬0<g:=by (om955 t13)
+  have hg:¬0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u63,if_neg hg]
   clear * - t0 t1 t2 t4 t5 t6 t7 t9 t10 t11 t12 t13 t14 t15 t16 t20 t22 pos floor
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u63,if_pos hg]
   clear * - t0 t2 t3 t9 t10 t11 t13 t24 pos floor
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u63,if_pos hg]
   clear * - t0 t1 t2 t3 t4 t5 t7 t8 t9 t10 t13 t14 t15 t16 t17 t24 t25 t26 t27 t30 pos floor
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u63,if_pos hg]
   clear * - t0 t1 t2 t3 t4 t5 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t18 t24 t25 t27 pos floor
-  have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0 := by (om955 t0 t1 t2)
-  have he74:e=0 ∨ e=1 := by (om955 t3 t4)
+  have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0 := by clear * - t0 t1 t2; omega
+  have he74:e=0 ∨ e=1 := by clear * - t3 t4; omega
   rcases hb74 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> rcases he74 with rfl|rfl <;> omega
 def u66 : EdgeRate70 := ⟨0,39,-36,-24,0,-47,16,73,12,4⟩
 theorem uB9E {h:ℤ} (hh:h=16): u66.Good72 1 h := by
@@ -258,29 +257,29 @@ theorem uB9E {h:ℤ} (hh:h=16): u66.Good72 1 h := by
  obtain ⟨base,cur|cur|cur|cur⟩:=fact
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
-  have hg:¬0<g:=by (om955 t13)
+  have hg:¬0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u66,if_neg hg]
   clear * - t0 t2 t4 t5 t6 t9 t10 t11 t12 t13 t14 t15 t16 t20 t22 pos floor
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u66,if_pos hg]
   clear * - t0 t2 t3 t9 t10 t11 t13 t24 pos floor
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u66,if_pos hg]
   clear * - t0 t1 t2 t3 t4 t5 t7 t8 t9 t10 t13 t14 t16 t17 t24 t25 t26 t27 t30 pos floor
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u66,if_pos hg]
   clear * - t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t18 t24 t25 t27 pos floor
-  have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0 := by (om955 t0 t1 t2)
-  have he74:e=0 ∨ e=1 := by (om955 t3 t4)
+  have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0 := by clear * - t0 t1 t2; omega
+  have he74:e=0 ∨ e=1 := by clear * - t3 t4; omega
   rcases hb74 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> rcases he74 with rfl|rfl <;> omega
 def u67 : EdgeRate70 := ⟨0,50,-50,-30,17,-61,20,40,15,4⟩
 theorem uB9F {h:ℤ} (hh:h=16): u67.Good72 1 h := by
@@ -290,29 +289,29 @@ theorem uB9F {h:ℤ} (hh:h=16): u67.Good72 1 h := by
  obtain ⟨base,cur|cur|cur|cur⟩:=fact
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
-  have hg:¬0<g:=by (om955 t13)
+  have hg:¬0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u67,if_neg hg]
   clear * - t0 t1 t2 t4 t5 t6 t7 t9 t10 t11 t12 t13 t14 t15 t16 t19 t20 t21 t22 pos floor
   grind -ring
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u67,if_pos hg]
   clear * - t0 t2 t4 t9 t10 t11 t13 t24 pos floor
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u67,if_pos hg]
   clear * - t0 t2 t4 t5 t7 t8 t10 t12 t13 t15 t16 t17 t24 t25 t26 t27 t28 t30 pos floor
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u67,if_pos hg]
   clear * - t0 t1 t2 t3 t4 t5 t7 t8 t10 t11 t13 t15 t16 t18 t24 t25 t27 pos floor
-  have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0 := by (om955 t0 t1 t2)
-  have he74:e=0 ∨ e=1 := by (om955 t3 t4)
+  have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0 := by clear * - t0 t1 t2; omega
+  have he74:e=0 ∨ e=1 := by clear * - t3 t4; omega
   rcases hb74 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> rcases he74 with rfl|rfl <;> omega
 def u68 : EdgeRate70 := ⟨0,107,-107,-63,66,-129,42,0,32,8⟩
 theorem uB9G {h:ℤ} (hh:h=16): u68.Good72 2 h := by
@@ -322,25 +321,25 @@ theorem uB9G {h:ℤ} (hh:h=16): u68.Good72 2 h := by
  obtain ⟨base,cur|cur|cur|cur⟩:=fact
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
-  have hg:¬0<g:=by (om955 t13)
+  have hg:¬0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u68,if_neg hg]
   clear * - t0 t1 t2 t3 t4 t5 t6 t7 t9 t10 t11 t12 t13 t14 t15 t16 t17 t20 t22 pos floor
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u68,if_pos hg]
   clear * - t0 t2 t4 t9 t10 t11 t13 t24 pos floor
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u68,if_pos hg]
   clear * - t0 t2 t4 t5 t7 t8 t9 t10 t12 t13 t15 t16 t17 t24 t25 t27 t28 t30 pos floor
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u68,if_pos hg]
   clear * - t0 t1 t2 t4 t7 t8 t9 t10 t11 t13 t15 t16 t18 t24 t25 t27 pos floor
   grind -ring
@@ -352,25 +351,25 @@ theorem uB9H {h:ℤ} (hh:h=32): u69.Good72 1 h := by
  obtain ⟨base,cur|cur|cur|cur⟩:=fact
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
-  have hg:¬0<g:=by (om955 t13)
+  have hg:¬0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u69,if_neg hg]
   clear * - t0 t1 t2 t4 t5 t6 t7 t9 t10 t11 t12 t13 t14 t15 t16 t20 t21 t22 pos floor
   grind -ring
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u69,if_pos hg]
   clear * - t0 t2 t4 t6 t9 t10 t11 t13 t24 pos floor
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u69,if_pos hg]
   clear * - t0 t2 t3 t4 t5 t6 t7 t8 t9 t10 t12 t13 t15 t16 t17 t24 t25 t27 t28 t30 pos floor
   grind -ring
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u69,if_pos hg]
   clear * - t0 t1 t2 t4 t7 t8 t9 t10 t11 t12 t13 t15 t16 t18 t24 t25 t27 pos floor
   grind -ring
@@ -382,31 +381,31 @@ theorem uB80 {h:ℤ} (hh:h=64): u6q.Good72 1 h := by
  obtain ⟨base,cur|cur|cur|cur⟩:=fact
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
-  have hg:¬0<g:=by (om955 t13)
+  have hg:¬0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6q,if_neg hg]
   clear * - t0 t1 t2 t4 t5 t6 t7 t9 t10 t11 t12 t13 t14 t15 t16 t17 t20 t22 pos floor
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6q,if_pos hg]
   clear * - t0 t2 t4 t6 t9 t10 t11 t13 t24 pos floor
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6q,if_pos hg]
   clear * - t0 t1 t2 t3 t4 t5 t6 t7 t8 t10 t12 t13 t16 t17 t24 t25 t26 t27 t30 pos floor
-  have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0 := by (om955 t0 t1 t2)
-  have he74:e=0 ∨ e=1 := by (om955 t3 t4)
+  have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0 := by clear * - t0 t1 t2; omega
+  have he74:e=0 ∨ e=1 := by clear * - t3 t4; omega
   rcases hb74 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> rcases he74 with rfl|rfl <;> omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6q,if_pos hg]
   clear * - t0 t1 t2 t3 t4 t5 t7 t8 t9 t10 t11 t13 t15 t16 t18 t23 t24 t25 t27 pos floor
-  have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0 := by (om955 t0 t1 t2)
-  have he74:e=0 ∨ e=1 := by (om955 t3 t4)
+  have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0 := by clear * - t0 t1 t2; omega
+  have he74:e=0 ∨ e=1 := by clear * - t3 t4; omega
   rcases hb74 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> rcases he74 with rfl|rfl <;> first | omega | (by_cases hk74:k≤166 <;> omega) | grind -ring
 def u6t : EdgeRate70 := ⟨0,45,-36,-27,18,-55,18,9,14,3⟩
 theorem uB83 {h:ℤ} (hh:h=128): u6t.Good72 1 h := by
@@ -416,29 +415,29 @@ theorem uB83 {h:ℤ} (hh:h=128): u6t.Good72 1 h := by
  obtain ⟨base,cur|cur|cur|cur⟩:=fact
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
-  have hg:¬0<g:=by (om955 t13)
+  have hg:¬0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6t,if_neg hg]
   clear * - t0 t1 t2 t3 t4 t5 t6 t7 t9 t10 t11 t12 t13 t14 t15 t16 t20 t22 pos floor
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6t,if_pos hg]
   clear * - t0 t2 t4 t9 t10 t11 t13 t24 pos floor
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6t,if_pos hg]
   clear * - t0 t2 t3 t4 t5 t7 t8 t9 t10 t12 t13 t15 t16 t17 t24 t25 t27 t30 pos floor
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6t,if_pos hg]
   clear * - t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t18 t23 t24 t25 t27 pos floor
-  have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0 := by (om955 t0 t1 t2)
-  have he74:e=0 ∨ e=1 := by (om955 t3 t4)
+  have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0 := by clear * - t0 t1 t2; omega
+  have he74:e=0 ∨ e=1 := by clear * - t3 t4; omega
   rcases hb74 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> rcases he74 with rfl|rfl <;> omega
 def u6u : EdgeRate70 := ⟨0,50,-30,-30,20,-56,20,0,15,4⟩
 theorem uB84 {h:ℤ} (hh:h=128): u6u.Good72 1 h := by
@@ -448,31 +447,31 @@ theorem uB84 {h:ℤ} (hh:h=128): u6u.Good72 1 h := by
  obtain ⟨base,cur|cur|cur|cur⟩:=fact
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
-  have hg:¬0<g:=by (om955 t13)
+  have hg:¬0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6u,if_neg hg]
   clear * - t0 t2 t4 t5 t6 t7 t9 t10 t11 t12 t13 t14 t15 t16 t17 t20 t22 pos floor
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6u,if_pos hg]
   clear * - t0 t2 t4 t9 t10 t11 t13 t24 pos floor
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6u,if_pos hg]
   clear * - t0 t1 t2 t3 t4 t5 t7 t8 t9 t10 t12 t13 t15 t16 t17 t24 t25 t26 t27 t30 pos floor
-  have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0 := by (om955 t0 t1 t2)
-  have he74:e=0 ∨ e=1 := by (om955 t3 t4)
+  have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0 := by clear * - t0 t1 t2; omega
+  have he74:e=0 ∨ e=1 := by clear * - t3 t4; omega
   rcases hb74 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> rcases he74 with rfl|rfl <;> omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6u,if_pos hg]
   clear * - t0 t1 t2 t3 t4 t5 t7 t8 t10 t11 t12 t13 t15 t16 t18 t23 t24 t25 t27 pos floor
-  have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0 := by (om955 t0 t1 t2)
-  have he74:e=0 ∨ e=1 := by (om955 t3 t4)
+  have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0 := by clear * - t0 t1 t2; omega
+  have he74:e=0 ∨ e=1 := by clear * - t3 t4; omega
   rcases hb74 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> rcases he74 with rfl|rfl <;> omega
 def u6v : EdgeRate70 := ⟨0,35,-33,-21,0,-43,14,26,11,2⟩
 theorem uB85 {h:ℤ} (hh:h=256): u6v.Good72 1 h := by
@@ -482,29 +481,29 @@ theorem uB85 {h:ℤ} (hh:h=256): u6v.Good72 1 h := by
  obtain ⟨base,cur|cur|cur|cur⟩:=fact
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
-  have hg:¬0<g:=by (om955 t13)
+  have hg:¬0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6v,if_neg hg]
   clear * - t0 t1 t2 t3 t4 t5 t6 t7 t9 t10 t11 t12 t13 t14 t15 t16 t19 t20 t22 pos floor
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6v,if_pos hg]
   clear * - t0 t2 t4 t9 t10 t11 t13 t24 pos floor
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6v,if_pos hg]
   clear * - t0 t1 t2 t4 t5 t7 t8 t9 t10 t12 t13 t14 t15 t16 t17 t24 t25 t27 t28 t30 pos floor
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6v,if_pos hg]
   clear * - t0 t1 t2 t3 t4 t5 t7 t8 t9 t10 t11 t13 t15 t16 t18 t24 t25 t26 t27 pos floor
-  have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0 := by (om955 t0 t1 t2)
-  have he74:e=0 ∨ e=1 := by (om955 t3 t4)
+  have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0 := by clear * - t0 t1 t2; omega
+  have he74:e=0 ∨ e=1 := by clear * - t3 t4; omega
   rcases hb74 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> rcases he74 with rfl|rfl <;> omega
 def u6r : EdgeRate70 := ⟨716,4708,-4708,-3222,716,-4708,2148,4708,1611,358⟩
 theorem uB81 {h:ℤ} (hh:h=64): u6r.Good72 0 h := by
@@ -514,29 +513,29 @@ theorem uB81 {h:ℤ} (hh:h=64): u6r.Good72 0 h := by
  obtain ⟨base,cur|cur|cur|cur⟩:=fact
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
-  have hg:¬0<g:=by (om955 t13)
+  have hg:¬0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6r,if_neg hg]
   clear * - t0 t2 t4 t5 t6 t7 t9 t10 t11 t12 t13 t14 t15 t16 t20 t21 t22
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6r,if_pos hg]
   clear * - t0 t2 t6 t9 t10 t11 t13 t24
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6r,if_pos hg]
   clear * - t0 t1 t2 t4 t5 t6 t7 t8 t9 t10 t13 t14 t16 t17 t24 t25 t26 t27 t30
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6r,if_pos hg]
   clear * - t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t18 t23 t24 t25 t27
-  have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0 := by (om955 t0 t1 t2)
-  have he74:e=0 ∨ e=1 := by (om955 t3 t4)
+  have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0 := by clear * - t0 t1 t2; omega
+  have he74:e=0 ∨ e=1 := by clear * - t3 t4; omega
   rcases hb74 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> rcases he74 with rfl|rfl <;> first | omega | grind -ring
 def u6s : EdgeRate70 := ⟨8188,54188,-62376,-36846,81699,-124752,24564,0,18423,4094⟩
 theorem uB82 {h:ℤ} (hh:h=64): u6s.Good72 0 h := by
@@ -546,31 +545,31 @@ theorem uB82 {h:ℤ} (hh:h=64): u6s.Good72 0 h := by
  obtain ⟨base,cur|cur|cur|cur⟩:=fact
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
-  have hg:¬0<g:=by (om955 t13)
+  have hg:¬0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6s,if_neg hg]
   clear * - t0 t1 t2 t4 t5 t6 t7 t9 t10 t11 t12 t13 t14 t15 t16 t19 t20 t21 t22
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6s,if_pos hg]
   clear * - t0 t2 t4 t6 t9 t10 t11 t13 t24
   omega
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6s,if_pos hg]
   clear * - t0 t1 t2 t3 t4 t5 t6 t7 t8 t10 t12 t13 t14 t15 t16 t17 t24 t25 t26 t27 t30
-  have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0 := by (om955 t0 t1 t2)
-  have he74:e=0 ∨ e=1 := by (om955 t3 t4)
+  have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0 := by clear * - t0 t1 t2; omega
+  have he74:e=0 ∨ e=1 := by clear * - t3 t4; omega
   rcases hb74 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> rcases he74 with rfl|rfl <;> first | omega | grind -ring
  ·obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
   obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
-  have hg:0<g:=by (om955 t13)
+  have hg:0<g:=by clear * - t13; omega
   simp only [EdgeRate70.value,u6s,if_pos hg]
   clear * - t0 t1 t2 t3 t4 t5 t7 t8 t9 t10 t11 t13 t16 t18 t23 t24 t25 t27
-  have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0 := by (om955 t0 t1 t2)
-  have he74:e=0 ∨ e=1 := by (om955 t3 t4)
+  have hb74:i=0 ∧ v=0 ∨ i=0 ∧ v=1 ∨ i=1 ∧ v=0 := by clear * - t0 t1 t2; omega
+  have he74:e=0 ∨ e=1 := by clear * - t3 t4; omega
   rcases hb74 with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> rcases he74 with rfl|rfl <;> first | omega | grind -ring
 theorem uCCV {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=32 ∧ y≤18560 ∧ 3*m≤17408+1*y)) :

@@ -149,7 +149,7 @@ theorem upT {D:ubN} (i:I) (hi:2≤ D.k i):
  rw[← pow_one (X-C (BinaryIRSProfile.domain i))]
  exact (pow_dvd_pow _ (by omega:1≤2*D.k i-3)).trans (ul2 (D:=D) i)
 theorem uAGj {D:ubN} (bn:D.gj 1≠0)
-  (gate:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963):
+  (gate:D.W_F+1-5*wY+2*(D.n0+D.n1)<525072):
   (D.gj 2*D.gj 1).derivative≠0:=by
  intro deriv
  let a:=D.gj 2
@@ -181,7 +181,7 @@ theorem uAGj {D:ubN} (bn:D.gj 1≠0)
  norm_num[wY,N] at gate la lb lo num
  omega
 theorem uA9X {D:ubN} (S:ubh D)
-  (bn:D.gj 1≠0) (gate:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963):S.M21≠0:=by
+  (bn:D.gj 1≠0) (gate:D.W_F+1-5*wY+2*(D.n0+D.n1)<525072):S.M21≠0:=by
  intro m
  have p:=(uuj S).1
  rw[m,zero_comp,mul_zero] at p
@@ -200,7 +200,7 @@ theorem uAVd {D:ubN} (S:ubh D) (bz:D.gj 1=0):
  apply (uhb _).mp
  simp only[uAVc S,m21,m10,zero_comp,mul_zero,add_zero]
 theorem uABN {D:ubN} (bn:D.gj 1≠0)
-  (gate:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963):
+  (gate:D.W_F+1-5*wY+2*(D.n0+D.n1)<525072):
   ∃ p q r:K[X],q≠0∧p^2=(D.gj 2*D.gj 0).derivative ∧
    q^2=(D.gj 2*D.gj 1).derivative∧r^2=(D.gj 1*D.gj 0).derivative:=by
  have square (A:K[X]): ∃ Q:K[X],A.derivative=Q^2:=
@@ -223,7 +223,7 @@ local notation (priority := high) "X" => Polynomial.X
 noncomputable def udN (D:ubN):E:=
  planeMap (D.gj 2*D.gj 1)/planeMap Ndom
 theorem uCZo {D:ubN} (bn:D.gj 1≠0)
-  (gate:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963)
+  (gate:D.W_F+1-5*wY+2*(D.n0+D.n1)<525072)
   (q:K[X]) (qd:q^2=(D.gj 2*D.gj 1).derivative)
   (nonsquare:rationalDerivative (udN D)≠0)
   (L:E) (ratio:L^2=planeMap q/rationalOdd (udN D))
@@ -273,7 +273,7 @@ theorem uCZo {D:ubN} (bn:D.gj 1≠0)
   change (D.gj 1).natDegree≤ D.W_F+1-3145725 at degb
   change 5242875≤ D.W_F+1 at lo
   change D.n0+D.n1+D.n2+D.n3=2097152 at nsum
-  change D.W_F+1-5242875+2*(D.n0+D.n1)<522963 at gate
+  change D.W_F+1-5242875+2*(D.n0+D.n1)<525072 at gate
   change spatialDegree (planeMap (D.gj 2*D.gj 1)/planeMap Ndom)<_
   rw[ufz (nz _ ABnon) Mn',spatialDegree_algebraMap,spatialDegree_algebraMap,
    natDegree_mul D.ucc bn,Mdeg]

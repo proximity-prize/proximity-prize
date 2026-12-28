@@ -493,6 +493,30 @@ theorem uARl (η:BF64 →+* F)
  have hd:(linear η high7).natDegree=4096:=udv η high7 12 uAS0.1 uAS0.2
  exact Frame.uv6 η cert73 f hd ep 7 63 12 148 512 _
   (by decide) (by decide) (by omega) (by decide) (by decide) (by omega) (by decide)
+theorem uARl_4608 (η:BF64 →+* F)
+  (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
+  (ep:0<S.e.natDegree) (lim:S.U.natDegree≤4608):
+  Cut S ((28735+127*S.U.natDegree)/512):=by
+ have t:S.U.natDegree=max (512*S.e.natDegree+256) (512*p.natDegree):=f.top
+ have hd:(linear η high7).natDegree=4096:=udv η high7 12 uAS0.1 uAS0.2
+ exact Frame.uv6 η cert73 f hd ep 7 63 9 127 512 _
+  (by decide) (by decide) (by omega) (by decide) (by decide) (by omega) (by decide)
+theorem uARl_5120 (η:BF64 →+* F)
+  (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
+  (ep:0<S.e.natDegree) (lim:S.U.natDegree≤5120):
+  Cut S ((28735+134*S.U.natDegree)/512):=by
+ have t:S.U.natDegree=max (512*S.e.natDegree+256) (512*p.natDegree):=f.top
+ have hd:(linear η high7).natDegree=4096:=udv η high7 12 uAS0.1 uAS0.2
+ exact Frame.uv6 η cert73 f hd ep 7 63 10 134 512 _
+  (by decide) (by decide) (by omega) (by decide) (by decide) (by omega) (by decide)
+theorem uARl_5632 (η:BF64 →+* F)
+  (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
+  (ep:0<S.e.natDegree) (lim:S.U.natDegree≤5632):
+  Cut S ((28735+141*S.U.natDegree)/512):=by
+ have t:S.U.natDegree=max (512*S.e.natDegree+256) (512*p.natDegree):=f.top
+ have hd:(linear η high7).natDegree=4096:=udv η high7 12 uAS0.1 uAS0.2
+ exact Frame.uv6 η cert73 f hd ep 7 63 11 141 512 _
+  (by decide) (by decide) (by omega) (by decide) (by decide) (by omega) (by decide)
 private def cert84:Certificate 6 4 high8:=
  ⟨[elt 8542211722908621158,elt 10187867019154914841,elt 11861957741012952159,elt 14513158262217778723],
   [elt 13311555161612622764,elt 11907540216788691547,elt 4127530190234881313,elt 1947129985300564261],by decide,by decide,by decide +kernel,by decide +kernel⟩

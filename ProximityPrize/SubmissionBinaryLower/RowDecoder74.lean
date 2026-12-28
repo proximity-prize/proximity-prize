@@ -2,31 +2,25 @@ import Mathlib.Tactic.Ring
 set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower
-section
-local infixl:75 " >>>ₙ " => Nat.shiftRight
-local infixl:75 " <<<ₙ " => Nat.shiftLeft
-local infixl:70 " %ₙ " => Nat.mod
-local infixl:65 " +ₙ " => Nat.add
 /-- The outer record holds the length, multiplier sizes and index gap size.
 An all-ones gap is followed by an absolute-width gap. An optional bit allows
 small multipliers to use fewer bits. Each weight stores its predecessor. -/
 def uCOO (r w q t stride : Nat) : Nat → Nat → Nat → Nat :=
  Nat.rec (motive := fun _ => Nat → Nat → Nat) (fun _ _ => 0)
   (fun _ rest pos k =>
-    let g := k %ₙ (1 <<<ₙ t)
-    let large := Nat.beq (g+ₙ1) (1 <<<ₙ t)
-    let gap := bif large then (k >>>ₙ t) %ₙ (1 <<<ₙ r) else g
-    let rem := k >>>ₙ (bif large then t+ₙr else t)
-    let wid := bif Nat.beq q 0 then w else bif Nat.beq (rem %ₙ 2) 0 then q else w
-    let u := bif Nat.beq q 0 then rem else rem >>>ₙ 1
-    let j := pos +ₙ (gap <<<ₙ stride)
-    let wt := (u %ₙ (1 <<<ₙ wid)) +ₙ 1
-    j +ₙ (wt <<<ₙ r) +ₙ (rest (j +ₙ (1 <<<ₙ stride)) (u >>>ₙ wid) <<<ₙ (r+ₙw+ₙ1)))
+    let g := k % (1 <<< t)
+    let large := Nat.beq (g+1) (1 <<< t)
+    let gap := bif large then (k >>> t) % (1 <<< r) else g
+    let rem := k >>> (bif large then t+r else t)
+    let wid := bif Nat.beq q 0 then w else bif Nat.beq (rem % 2) 0 then q else w
+    let u := bif Nat.beq q 0 then rem else rem >>> 1
+    let j := pos + (gap <<< stride)
+    let wt := (u % (1 <<< wid)) + 1
+    j + (wt <<< r) + (rest (j + (1 <<< stride)) (u >>> wid) <<< (r+w+1)))
 
 def uAWu (r h k : Nat) : Nat :=
- uCOO r (h >>>ₙ 17) ((h >>>ₙ 12) %ₙ 32) ((h >>>ₙ 8) %ₙ 16) ((h >>>ₙ 7) %ₙ 2)
-   (h%ₙ128) 0 k
-end
+ uCOO r (h >>> 17) ((h >>> 12) % 32) ((h >>> 8) % 16) ((h >>> 7) % 2)
+   (h%128) 0 k
 end ProximityPrize.SubmissionBinaryLower
 
 namespace ProximityPrize.SubmissionBinaryLower

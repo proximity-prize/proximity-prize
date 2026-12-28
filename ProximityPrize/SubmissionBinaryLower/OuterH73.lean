@@ -3,7 +3,6 @@ import ProximityPrize.SubmissionBinaryLower.ContactLog72
 import ProximityPrize.SubmissionBinaryLower.IntSum73
 import ProximityPrize.SubmissionBinaryLower.F3Contact73
 import ProximityPrize.SubmissionBinaryLower.TMiddle69
-local macro "om955" xs:ident* : tactic => `(tactic| (clear * - $xs*; omega))
 set_option Elab.async false
 set_option linter.all false
 section ProofsOuterH73
@@ -282,162 +281,162 @@ theorem uBSt {j:ℕ} {i b v k r e w g a z u n D:ℤ} {height c:ℤ}
  by_contra! bd73
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,far|near|high⟩
  ·refine uDyW (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (remU:=(u%2)) (remA:=(a%2)) (remT:=((e+u)%4)) (height:=height) (c:=c) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  ·(om955 ii)
-  ·(om955 bi)
-  ·(om955 bn)
-  ·(om955 iv)
-  ·(om955 en)
-  ·(om955 eu)
-  ·(om955 rn)
-  ·(om955 ki)
-  ·(om955 so)
-  ·(om955 an)
-  ·(om955 ord)
-  ·(om955 lo)
-  ·(om955)
-  ·(om955 ms)
-  ·(om955)
-  ·(om955 tw)
-  ·(om955 tw)
-  ·(om955 g0)
-  ·(om955 wi)
-  ·(om955 z3 vn iv ii)
-  ·(om955 zl)
-  ·(om955 cn)
-  ·(om955 bd73)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
+  ·clear * - ii; omega
+  ·clear * - bi; omega
+  ·clear * - bn; omega
+  ·clear * - iv; omega
+  ·clear * - en; omega
+  ·clear * - eu; omega
+  ·clear * - rn; omega
+  ·clear * - ki; omega
+  ·clear * - so; omega
+  ·clear * - an; omega
+  ·clear * - ord; omega
+  ·clear * - lo; omega
+  ·clear * - ; omega
+  ·clear * - ms; omega
+  ·clear * - ; omega
+  ·clear * - tw; omega
+  ·clear * - tw; omega
+  ·clear * - g0; omega
+  ·clear * - wi; omega
+  ·clear * - z3 vn iv ii; omega
+  ·clear * - zl; omega
+  ·clear * - cn; omega
+  ·clear * - bd73; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
  ·refine uDyX (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (remU:=(u%2)) (remA:=(a%2)) (remT:=((e+u)%4)) (height:=height) (c:=c) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  ·(om955 ii)
-  ·(om955 bi)
-  ·(om955 iv)
-  ·(om955 eu)
-  ·(om955 so)
-  ·(om955 an)
-  ·(om955 lo)
-  ·(om955)
-  ·(om955)
-  ·(om955 ge gd)
-  ·(om955 far)
-  ·(om955 far)
-  ·(om955 cn)
-  ·(om955 bd73)
+  ·clear * - ii; omega
+  ·clear * - bi; omega
+  ·clear * - iv; omega
+  ·clear * - eu; omega
+  ·clear * - so; omega
+  ·clear * - an; omega
+  ·clear * - lo; omega
+  ·clear * - ; omega
+  ·clear * - ; omega
+  ·clear * - ge gd; omega
+  ·clear * - far; omega
+  ·clear * - far; omega
+  ·clear * - cn; omega
+  ·clear * - bd73; omega
  ·refine uDyY (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (remU:=(u%2)) (remA:=(a%2)) (remT:=((e+u)%4)) (height:=height) (c:=c) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  ·(om955 ii)
-  ·(om955 bi)
-  ·(om955 bn)
-  ·(om955 vn)
-  ·(om955 iv)
-  ·(om955 en)
-  ·(om955 eu)
-  ·(om955 rn)
-  ·(om955 so)
-  ·(om955 an)
-  ·(om955 zn)
-  ·(om955 ord)
-  ·(om955)
-  ·(om955 tw)
-  ·(om955 tw)
-  ·(om955 zz)
-  ·(om955 ve iv ii)
-  ·(om955 near)
-  ·(om955 near)
-  ·(om955 near)
-  ·(om955 near iv ii)
-  ·(om955 cn)
-  ·(om955 bd73)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
+  ·clear * - ii; omega
+  ·clear * - bi; omega
+  ·clear * - bn; omega
+  ·clear * - vn; omega
+  ·clear * - iv; omega
+  ·clear * - en; omega
+  ·clear * - eu; omega
+  ·clear * - rn; omega
+  ·clear * - so; omega
+  ·clear * - an; omega
+  ·clear * - zn; omega
+  ·clear * - ord; omega
+  ·clear * - ; omega
+  ·clear * - tw; omega
+  ·clear * - tw; omega
+  ·clear * - zz; omega
+  ·clear * - ve iv ii; omega
+  ·clear * - near; omega
+  ·clear * - near; omega
+  ·clear * - near; omega
+  ·clear * - near iv ii; omega
+  ·clear * - cn; omega
+  ·clear * - bd73; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
  ·refine uDyZ (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (remU:=(u%2)) (remA:=(a%2)) (remT:=((e+u)%4)) (height:=height) (c:=c) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  ·(om955 ii)
-  ·(om955 bi)
-  ·(om955 bn)
-  ·(om955 vn)
-  ·(om955 iv)
-  ·(om955 en)
-  ·(om955 eu)
-  ·(om955 so)
-  ·(om955 an)
-  ·(om955 zn)
-  ·(om955 ord)
-  ·(om955 lo)
-  ·(om955)
-  ·(om955)
-  ·(om955)
-  ·(om955)
-  ·(om955 tw)
-  ·(om955 tw)
-  ·(om955 ge gd)
-  ·(om955 zz)
-  ·(om955 ve iv ii)
-  ·(om955 high)
-  ·(om955 high)
-  ·(om955 high)
-  ·(om955 high iv ii)
-  ·(om955 high iv ii)
-  ·(om955 hb)
-  ·(om955 upper)
-  ·(om955 cd)
-  ·(om955 cn)
-  ·(om955 cg)
-  ·(om955 cap)
-  ·(om955 bd73)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
-  ·(om955 er gd zd hd)
+  ·clear * - ii; omega
+  ·clear * - bi; omega
+  ·clear * - bn; omega
+  ·clear * - vn; omega
+  ·clear * - iv; omega
+  ·clear * - en; omega
+  ·clear * - eu; omega
+  ·clear * - so; omega
+  ·clear * - an; omega
+  ·clear * - zn; omega
+  ·clear * - ord; omega
+  ·clear * - lo; omega
+  ·clear * - ; omega
+  ·clear * - ; omega
+  ·clear * - ; omega
+  ·clear * - ; omega
+  ·clear * - tw; omega
+  ·clear * - tw; omega
+  ·clear * - ge gd; omega
+  ·clear * - zz; omega
+  ·clear * - ve iv ii; omega
+  ·clear * - high; omega
+  ·clear * - high; omega
+  ·clear * - high; omega
+  ·clear * - high iv ii; omega
+  ·clear * - high iv ii; omega
+  ·clear * - hb; omega
+  ·clear * - upper; omega
+  ·clear * - cd; omega
+  ·clear * - cn; omega
+  ·clear * - cg; omega
+  ·clear * - cap; omega
+  ·clear * - bd73; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
+  ·clear * - er gd zd hd; omega
 
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsZhPaySb73

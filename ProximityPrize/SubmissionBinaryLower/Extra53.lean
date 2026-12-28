@@ -1514,12 +1514,32 @@ structure Band53 (P:ℤ) (z y j c x:ℚ):Prop where
  point128x73:P=128→y=1024→c≤256
  eleven73:P=2048→(y=4096∧z=0∧c≤0∧j≤1) ∨ (8192≤y∧c≤0) ∨ 10240≤y
  tight32x74:P=32→y≤20928 ∨ 32768≤y ∨ (7552*j≤2097152+3771*y ∧ (25088≤y ∨ 640*j≤4194304+138*y))
- upper16x74:P=16→33599≤y ∨ 320*j≤2097152+133*y ∧ (y≤17248 ∨ 576*j≤2097152+265*y)
+ upper16x74:P=16→34368≤y ∨ 320*j≤2097152+133*y ∧ (y≤17248 ∨ 576*j≤2097152+265*y)
  narrow64x74:P=64→(y≤9856 ∨ 17280≤y ∨ (5*j≤17054+y ∧ 1280*j≤4194304+266*y)) ∧
   (y≤12416 ∨ 14976≤y ∨ 8*j≤17312+2*y ∨ ((y=4*z+2048 ∨ y=4*z+4096) ∧ 7*j≤25794+y) ∨ y=4*z+8192)
  triple64x73:P=64→3*j≤4550+y
  wedge73:P=128→y≤6144 ∨ 512*j≤28735+176*y ∨ 8448≤y
  shape73:P=128→y≤4608 ∨ 12032≤y ∨ 1000*j≤899376+246*y-276*z ∨ (10240≤y ∧ 4*z+4096≤y)
+ cut75a:P=64→y≤3072∨9472≤y∨65280*j≤2097152+32868*y
+ cut75b:P=64→y≤8192∨9984≤y∨4*j≤8496+y
+ cut75c:P=64→y≤8192∨12288≤y∨4*j≤8656+y
+ cut75d:P=64→y≤12160∨15104≤y∨4*j≤8656+y∨((y=4*z+4096∨y=4*z+8192)∧7*j≤25731+y)∨(14208≤y∧(y=4*z+2048∨y=4*z+4096)∧7*j≤25794+y)∨(14208≤y∧y=4*z+8192)
+ cut75e:P=32→y≤8832∨15808≤y∨128*j≤18946+67*y
+ cut75f:P=32→y≤9472∨32768≤y∨7552*j≤2097152+3771*y
+ cut75g:P=32→y≤20544∨25472≤y∨640*j≤4194304+138*y
+ cut75h:P=64→y≤8192∨12288≤y∨128*j≤262144+33*y
+ cut75i:P=64→y≤8192∨4*z+16384≤y∨128*j≤262144+33*y∨(y≤14080∧(y=4*z+4096∨y=4*z+8192)∧7*j≤25731+y)∨(14208≤y∧y≤14976∧(y=4*z+2048∨y=4*z+4096)∧7*j≤25794+y)∨(14208≤y∧(y=4*z+2048∨y=4*z+4096∨y=4*z+8192))
+ cut75j:P=32→y≤20544∨26240≤y∨640*j≤4194304+138*y
+ cut75v0:P=512→y≤3072∨5120≤y∨j≤267
+ cut75v1:P=512→y≤3072∨5120≤y∨512≤z∨j≤256
+ cut75v2:P=128→z=0∨4864≤y∨512*j≤28735+127*y
+ cut75v3:P=128→y≤4096∨4864≤y∨512*j≤28735+127*y
+ cut75v4:P=128→y≤4096∨5376≤y∨512*j≤28735+134*y
+ cut75v5:P=128→y≤4096∨5888≤y∨512*j≤28735+141*y
+ cut75v6:P=128→y≤4096∨6400≤y∨j≤2080
+ cut75v7:P=128→z=0∨6656≤y∨512*j≤28735+148*y
+ cut75v8:P=64→y≤8192∨4*z+16384≤y∨128*j≤262144+33*y∨((y=4*z+4096∨y=4*z+8192)∧1792*j≤6291456+277*y)∨(16256≤y∧y=4*z+8192)
+ cut75v10:P=32→y≤16384∨32768≤y∨4*z+32768≤y∨(y≤21119∧1408*j≤10373120+183*y)∨(21120≤y∧100*j≤245000+37*y)∨(y=4*z+16384∧j≤y-15360)∨(y=4*z+1024∧896*j≤6291456+149*y)
 theorem Band53.uBOe {P:ℤ} {z y j c x:ℚ} (band:Band53 P z y j c x)
  (h:P=128):y≤512 ∨ (y=768∧z=128∧j≤161) ∨ (y=1024∧z≤128∧j≤210) ∨ (y=1280∧z=256∧j≤249) ∨ (y=1536∧z≤256∧j≤316) ∨ (y=1792∧z=384∧j≤350) ∨ (y=2048∧z≤384∧j≤550) ∨ (2304≤y∧2*j+1370≤y∧(y≤3840∨2*j+1460≤y)) ∨ 7936≤y:=by
  rcases band.unp h with a|a|a|a|a|a|⟨r,t,w,_⟩|a|a
@@ -1619,7 +1639,7 @@ theorem band53 {H z y j c x:ℤ} (caps:ucG.Joint53 H z y j) (extra:H=32→y=2048
  have hle:=min_le_left H 2048
  have mb:4*z+2*min H 2048≤y:=by omega
  refine ⟨by exact_mod_cast zn,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,by exact_mod_cast mb,by exact_mod_cast caps.direct,
-  by exact_mod_cast cc,by exact_mod_cast xx,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
+  by exact_mod_cast cc,by exact_mod_cast xx,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
  ·intro hp
   exact_mod_cast caps.fine2048 (by omega)
  ·intro hp
@@ -1807,6 +1827,198 @@ theorem band53 {H z y j c x:ℤ} (caps:ucG.Joint53 H z y j) (extra:H=32→y=2048
   exact_mod_cast caps.wedge73 (by omega)
  ·intro hp
   exact_mod_cast caps.shape73 (by omega)
+ ·intro hp
+  have eq:H=64:=by omega
+  have h:=(caps.joint64 eq).1
+  have w:y≤3072∨9472≤y∨65280*j≤2097152+32868*y:=by
+   clear * - h dy eq
+   subst H
+   obtain ⟨d,dd⟩:=dy
+   omega
+  exact_mod_cast w
+ ·intro hp
+  have eq:H=64:=by omega
+  have h:=(caps.joint64 eq).2.1
+  have w:y≤8192∨9984≤y∨4*j≤8496+y:=by
+   clear * - h dy eq
+   subst H
+   obtain ⟨d,dd⟩:=dy
+   omega
+  exact_mod_cast w
+ ·intro hp
+  have eq:H=64:=by omega
+  have h:=(caps.joint64 eq).2.2.1
+  have w:y≤8192∨12288≤y∨4*j≤8656+y:=by
+   clear * - h dy eq
+   subst H
+   obtain ⟨d,dd⟩:=dy
+   omega
+  exact_mod_cast w
+ ·intro hp
+  have eq:H=64:=by omega
+  have h:=(caps.joint64 eq).2.2.2
+  have w:y≤12160∨15104≤y∨4*j≤8656+y∨((y=4*z+4096∨y=4*z+8192)∧7*j≤25731+y)∨(14208≤y∧(y=4*z+2048∨y=4*z+4096)∧7*j≤25794+y)∨(14208≤y∧y=4*z+8192):=by
+   clear * - h dy eq
+   subst H
+   obtain ⟨d,dd⟩:=dy
+   omega
+  exact_mod_cast w
+ ·intro hp
+  have eq:H=32:=by omega
+  have h:=(caps.joint32 eq).1
+  have w:y≤8832∨15808≤y∨128*j≤18946+67*y:=by
+   clear * - h dy eq
+   subst H
+   obtain ⟨d,dd⟩:=dy
+   omega
+  exact_mod_cast w
+ ·intro hp
+  have eq:H=32:=by omega
+  have h:=(caps.joint32 eq).2.1
+  have w:y≤9472∨32768≤y∨7552*j≤2097152+3771*y:=by
+   clear * - h dy eq
+   subst H
+   obtain ⟨d,dd⟩:=dy
+   omega
+  exact_mod_cast w
+ ·intro hp
+  have eq:H=32:=by omega
+  have h:=(caps.joint32 eq).2.2
+  have w:y≤20544∨25472≤y∨640*j≤4194304+138*y:=by
+   clear * - h dy eq
+   subst H
+   obtain ⟨d,dd⟩:=dy
+   omega
+  exact_mod_cast w
+ ·intro hp
+  have eq:H=64:=by omega
+  have h:=(caps.joint64v2 eq).1
+  have w:y≤8192∨12288≤y∨128*j≤262144+33*y:=by
+   clear * - h dy eq
+   subst H
+   obtain ⟨d,dd⟩:=dy
+   omega
+  exact_mod_cast w
+ ·intro hp
+  have eq:H=64:=by omega
+  have h:=(caps.joint64v2 eq).2
+  have w:y≤8192∨4*z+16384≤y∨128*j≤262144+33*y∨(y≤14080∧(y=4*z+4096∨y=4*z+8192)∧7*j≤25731+y)∨(14208≤y∧y≤14976∧(y=4*z+2048∨y=4*z+4096)∧7*j≤25794+y)∨(14208≤y∧(y=4*z+2048∨y=4*z+4096∨y=4*z+8192)):=by
+   clear * - h dy eq
+   subst H
+   obtain ⟨d,dd⟩:=dy
+   omega
+  exact_mod_cast w
+ ·intro hp
+  have eq:H=32:=by omega
+  have h:=(caps.joint32v2 eq)
+  have w:y≤20544∨26240≤y∨640*j≤4194304+138*y:=by
+   clear * - h dy eq
+   subst H
+   obtain ⟨d,dd⟩:=dy
+   omega
+  exact_mod_cast w
+
+ ·intro hp
+  have eq:H=512:=by omega
+  have h:=(caps.joint512v3 eq).1
+  have w:y≤3072∨5120≤y∨j≤267:=by
+   clear * - h dy dz eq
+   subst H
+   obtain ⟨d,dd⟩:=dy
+   obtain ⟨b,db⟩:=dz
+   omega
+  exact_mod_cast w
+ ·intro hp
+  have eq:H=512:=by omega
+  have h:=(caps.joint512v3 eq).2
+  have w:y≤3072∨5120≤y∨512≤z∨j≤256:=by
+   clear * - h dy dz eq
+   subst H
+   obtain ⟨d,dd⟩:=dy
+   obtain ⟨b,db⟩:=dz
+   omega
+  exact_mod_cast w
+ ·intro hp
+  have eq:H=128:=by omega
+  have h:=(caps.joint128v3 eq).1
+  have w:z=0∨4864≤y∨512*j≤28735+127*y:=by
+   clear * - h dy dz eq
+   subst H
+   obtain ⟨d,dd⟩:=dy
+   obtain ⟨b,db⟩:=dz
+   omega
+  exact_mod_cast w
+ ·intro hp
+  have eq:H=128:=by omega
+  have h:=(caps.joint128v3 eq).2.1
+  have w:y≤4096∨4864≤y∨512*j≤28735+127*y:=by
+   clear * - h dy dz eq
+   subst H
+   obtain ⟨d,dd⟩:=dy
+   obtain ⟨b,db⟩:=dz
+   omega
+  exact_mod_cast w
+ ·intro hp
+  have eq:H=128:=by omega
+  have h:=(caps.joint128v3 eq).2.2.1
+  have w:y≤4096∨5376≤y∨512*j≤28735+134*y:=by
+   clear * - h dy dz eq
+   subst H
+   obtain ⟨d,dd⟩:=dy
+   obtain ⟨b,db⟩:=dz
+   omega
+  exact_mod_cast w
+ ·intro hp
+  have eq:H=128:=by omega
+  have h:=(caps.joint128v3 eq).2.2.2.1
+  have w:y≤4096∨5888≤y∨512*j≤28735+141*y:=by
+   clear * - h dy dz eq
+   subst H
+   obtain ⟨d,dd⟩:=dy
+   obtain ⟨b,db⟩:=dz
+   omega
+  exact_mod_cast w
+ ·intro hp
+  have eq:H=128:=by omega
+  have h:=(caps.joint128v3 eq).2.2.2.2.1
+  have w:y≤4096∨6400≤y∨j≤2080:=by
+   clear * - h dy dz eq
+   subst H
+   obtain ⟨d,dd⟩:=dy
+   obtain ⟨b,db⟩:=dz
+   omega
+  exact_mod_cast w
+ ·intro hp
+  have eq:H=128:=by omega
+  have h:=(caps.joint128v3 eq).2.2.2.2.2
+  have w:z=0∨6656≤y∨512*j≤28735+148*y:=by
+   clear * - h dy dz eq
+   subst H
+   obtain ⟨d,dd⟩:=dy
+   obtain ⟨b,db⟩:=dz
+   omega
+  exact_mod_cast w
+ ·intro hp
+  have eq:H=64:=by omega
+  have h:=(caps.joint64v3 eq)
+  have w:y≤8192∨4*z+16384≤y∨128*j≤262144+33*y∨((y=4*z+4096∨y=4*z+8192)∧1792*j≤6291456+277*y)∨(16256≤y∧y=4*z+8192):=by
+   clear * - h dy dz eq
+   subst H
+   obtain ⟨d,dd⟩:=dy
+   obtain ⟨b,db⟩:=dz
+   omega
+  exact_mod_cast w
+ ·intro hp
+  have eq:H=32:=by omega
+  have h:=caps.joint32v4 eq
+  have w:y≤16384∨32768≤y∨4*z+32768≤y∨(y≤21119∧1408*j≤10373120+183*y)∨(21120≤y∧100*j≤245000+37*y)∨(y=4*z+16384∧j≤y-15360)∨(y=4*z+1024∧896*j≤6291456+149*y):=by
+   clear * - h dy dz eq
+   subst H
+   obtain ⟨d,dd⟩:=dy
+   obtain ⟨b,db⟩:=dz
+   omega
+  exact_mod_cast w
+
 end ProximityPrize.SubmissionBinaryLower.ube.ubf
 namespace ProximityPrize.SubmissionBinaryLower.ube
 open Polynomial ubl ubY ucB ubQ
@@ -1818,7 +2030,7 @@ local notation "E" => FractionRing K[X]
 variable {D:ubN} {s:ubh D} {p q:K[X]} {R T:E}
 theorem uAXL (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963)
+  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<525072)
   (j:ℕ) (J e:K[X]) (gd:A.secondG B=J^(2^j)) (ed:B.den=e^(2^j)) (sites:Finset L):
   let H:=((2^j:ℕ):ℤ)
   let z:ℤ:=B.den.natDegree
@@ -1949,7 +2161,7 @@ def JFee72 (mode:FifthJet.Branch) (z y J:ℚ):Prop:=
  | .z=>J≤0
 def uBRu (P:ℤ) (sel:FifthJet.Trial) (db dt back δ R z K U y low b v a j c x S W:ℚ):Prop:=
  ∃ (mode:FifthJet.Branch) (J:ℚ), (JFee72 mode z y J ∧
-    (mode=.e → sel=.skip → ∃ T:ℚ, 4*T≤3*(4*z+y) ∧
+    (mode≠.z → sel=.skip → ∃ T:ℚ, 4*T≤3*(4*z+y) ∧
      ∀ (d:Line53) (C E:ℤ),u9u sel P d C E →
        0≤d.total P db dt back δ R z K U y low b v a j c x S+C*W+E*T)) ∧
    ∀ (d:Line53) (C E:ℤ),uAQt mode sel P d C E →
@@ -1997,7 +2209,7 @@ theorem uCQ4 {H z y j d Δ S J W:ℤ} {mode:FifthJet.Branch} {sel:FifthJet.Trial
   exact_mod_cast e
 def u1Y (P:ℤ) (sel:FifthJet.Trial) (db dt back δ R z K U y low b v a j c x S W orig:ℚ):Prop:=
  ∃ (mode:FifthJet.Branch) (J:ℚ), (JFee72 mode z y J ∧ uAYw P mode sel z y j (8*z+2*K-4*U-4*R) S J W ∧
-     (mode=.e → sel=.skip → ∃ T:ℚ, 4*T≤3*(4*z+y) ∧
+     (mode≠.z → sel=.skip → ∃ T:ℚ, 4*T≤3*(4*z+y) ∧
       ∀ (d:Line53) (C E:ℤ),u9u sel P d C E →
        0≤d.total P db dt orig δ R z K U y low b v a j c x S+C*W+E*T)) ∧
    ∀ (d:Line53) (C E:ℤ),ule mode sel P d C E →
@@ -2124,7 +2336,7 @@ theorem uBTN {sel:FifthJet.Trial} {mode:FifthJet.Branch} {W J T73 sp:ℤ} {H db 
   (feeJ:JFee72 mode z y J)
   (js73:uAYw (min H 2048) mode sel z y j (8*(z:ℚ)+2*K-4*U-4*R) S J W)
   (trialCap73:4*T73≤3*(4*z+y))
-  (sumTrial73:mode=.e→sel=.skip→∀(P:ℤ) (d:Line53) (C E:ℤ),ubJ P H → u9u sel P d C E →
+  (sumTrial73:mode≠.z→sel=.skip→∀(P:ℤ) (d:Line53) (C E:ℤ),ubJ P H → u9u sel P d C E →
    0≤d.val (k-2*db-dt) (U-db-dt-δ) y (524288+z-R+db-δ) (a-d.offset*dt) (524288+z)
     c b v i p (2*δ) z L x S j+C*W+E*T73)
   (sumJ:∀(P:ℤ) (d:Line53) (C E:ℤ),ubJ P H → uAQt mode sel P d C E →

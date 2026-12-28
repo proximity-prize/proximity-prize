@@ -984,8 +984,8 @@ lemma uATB (e:KerDIdx wY D.W_F 1):e.1.2.2.1<3:=by
  have hm:=(uew wY D.W_F 1 D.hwY_pos e.1.1 e.1.2.1 e.1.2.2.1 e.1.2.2.2).mp e.2
  have hhi:=D.hWF_hi
  have hw:1≤wY:=by norm_num[wY]
- have:2*e.1.2.2.1*wY≤D.W_F:=by omega
- nlinarith
+ have h2e:2*e.1.2.2.1*wY≤D.W_F:=by omega
+ nlinarith only[h2e,hhi,hw]
 lemma coeff_Pj (j:Fin 3) (a:ℕ):
   (D.Pj j).coeff a = ∑ e:KerDIdx wY D.W_F 1,
    if e.1.1=0∧e.1.2.1=0∧e.1.2.2.1=j.val∧e.1.2.2.2=a then D.f_coord e else 0:=by
@@ -1027,7 +1027,7 @@ lemma uu1 (j:Fin 3):
    rcases hc with ⟨h1,h2,h3,h4⟩
    rw[h1,h2,h3,h4] at hm
    have hw:1≤wY:=by norm_num[wY]
-   have h1w:1≤(2*j.val+1)*wY:=by nlinarith
+   have h1w:1≤(2*j.val+1)*wY:=by nlinarith only[hw]
    have hcost:1*(wY-1)+0*wY+2*j.val*wY=(2*j.val+1)*wY-1:=by
     zify [hw,h1w];ring
    omega
@@ -1065,7 +1065,7 @@ lemma uh3 (j:Fin 3):
  have h3:=uAVZ (D.Cj j) (D.Bj j)
  change (D.gj j).natDegree≤_ at h3
  have hle:(2*j.val+1)*wY≤D.W_F+1:=by
-  have:=D.hWF_lo;have:=j.isLt;nlinarith
+  have hlo:=D.hWF_lo;have hlt:=j.isLt;nlinarith only[hlo,hlt]
  by_cases hB:D.Bj j=0
  ·simp only[hB, ↓reduceIte] at h3;omega
  ·simp only[hB, ↓reduceIte] at h3
@@ -2158,7 +2158,7 @@ lemma uDzD:2*D.detM.natDegree≤3*D.W_F-8*wY+1:=by
  have hmax: ∀ a b:Fld[X],2*a.natDegree≤3*D.W_F-8*wY+1 →
    2*b.natDegree≤3*D.W_F-8*wY+1→2*(a+b).natDegree≤3*D.W_F-8*wY+1:=fun a b ha hb=> by
   have:=natDegree_add_le a b;omega
- repeat apply hmax
+ apply hmax; apply hmax; apply hmax; apply hmax; apply hmax
  ·exact hterm 0 1 2 rfl
  ·rw[show D.Cj 0*D.Bj 1*D.Pj 2=D.Pj 2*D.Cj 0*D.Bj 1 by ring];exact hterm 2 0 1 rfl
  ·rw[show D.Bj 0*D.Pj 1*D.Cj 2=D.Pj 1*D.Cj 2*D.Bj 0 by ring];exact hterm 1 2 0 rfl
@@ -2226,7 +2226,7 @@ lemma uC8g (i:Idx):
   have hle:detOrd (D.k i)≤(D.k i-j0.val)+(D.k i-j1.val)+(D.k i-1-j2.val):=by
    unfold detOrd;split_ifs<;>omega
   exact (pow_dvd_pow (X-C t0) hle).trans (by rw[pow_add,pow_add];exact mul_dvd_mul (mul_dvd_mul h0 h1) h2)
- repeat apply dvd_add
+ apply dvd_add; apply dvd_add; apply dvd_add; apply dvd_add; apply dvd_add
  ·exact hterm 0 1 2 rfl
  ·rw[show D.A1sh x0 y0 0*D.Bsh y0 1*D.A0sh y0 2=D.A0sh y0 2*D.A1sh x0 y0 0*D.Bsh y0 1 by ring]
   exact hterm 2 0 1 rfl
