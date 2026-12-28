@@ -312,7 +312,7 @@ theorem premI_ok (hh : 0 < h) (hk : 0 < k) (z n : ℕ) :
   simp only [Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat]
   exact div_le_div_of_nonneg_right (le_max_right ..) (by positivity)
 
-def budget := 958046336881653099561
+def budget := 886280180657364140029
 
 theorem budget_lt : (budget:ℚ) < longSum := by norm_num [budget,longSum]
 
@@ -533,9 +533,9 @@ theorem density_eq (n f : ℕ) : density f n = (↑(720*n:ℕ):ℚ)/f := by
   rw [density,div_mul_eq_mul_div,Nat.cast_mul,Nat.cast_ofNat]
 
 theorem marginI (hf : 0 < f) (hq : 0 < q)
-    (hh : 117300*y*p*(2*(720*n)+κ*f) ≤ ε^2*f*(q*2*f)) :
-    117300*(y:ℚ)*(p/q)*min (density f n+κ/2) (2*density f n+κ/6) ≤ (ε:ℚ)^2*f := by
-  have he : 117300*(y:ℚ)*p*(2*(720*n)+κ*f) ≤ (ε:ℚ)^2*f*(q*2*f) := by exact_mod_cast hh
+    (hh : 117445*y*p*(2*(720*n)+κ*f) ≤ ε^2*f*(q*2*f)) :
+    117445*(y:ℚ)*(p/q)*min (density f n+κ/2) (2*density f n+κ/6) ≤ (ε:ℚ)^2*f := by
+  have he : 117445*(y:ℚ)*p*(2*(720*n)+κ*f) ≤ (ε:ℚ)^2*f*(q*2*f) := by exact_mod_cast hh
   have hf' : (0:ℚ) < f := by exact_mod_cast hf
   have hq' : (0:ℚ) < q := by exact_mod_cast hq
   refine le_trans (mul_le_mul_of_nonneg_left (min_le_left _ _) (by positivity)) ?_
@@ -581,7 +581,7 @@ def gateI (b u r t z n m L₀ s f κ ε p q j : ℕ) :=
   0 < b ∧ 0 < u ∧ z*b ≤ 144500 ∧ z*u ≤ 63000 ∧
     33*vRate u ≤ s ∧ 40*b ≤ s+40 ∧ k ≤ κ ∧
     0 < q ∧ 144503*20*q ≤ p*s ∧ 63003*q ≤ p*vRate u ∧
-    117300*y*p*(2*(720*n)+κ*f) ≤ ε^2*f*(q*2*f) ∧
+    117445*y*p*(2*(720*n)+κ*f) ≤ ε^2*f*(q*2*f) ∧
     validI (occI 144500 63000 b u r t z) (hv b u s) k c (y+ε+z*c) (720*n) f κ (depthBound 144500 r z L₀) m j
 
 instance : Decidable (gateI b u r t z n m L₀ s f κ ε p q j) := by
@@ -639,7 +639,7 @@ def windowI (D : Window) (u r t z n f : ℕ) :=
   let v := vRate u
   let p := max (144503*20*v) (63003*s)
   let q := s*v
-  D.hi ≤ 229 ∧ 0 < D.eps ∧
+  D.hi ≤ 247 ∧ 0 < D.eps ∧
     gateI D.lo u r t z n D.hi D.lo D.left f κ D.eps p q D.first ∧
     gateI D.hi u r t z n D.hi D.lo D.right f κ D.eps p q D.last
 
@@ -667,15 +667,12 @@ theorem occupancy_unshifted {a w b u z : ℕ}
   rw [if_neg hp]
   simp only [Nat.mul_zero,Nat.zero_add,if_neg hq]
 
-private theorem cheapArc032 (l : ℕ) (hi : l*46307 < 16716185893380249392) : l*46313 < 16738904776322511996 := by
-  have ha : l < 360986155297909 := by
-    exact lt_of_not_ge (fun h => hi.not_ge ((show 16716185893380249392 ≤ 360986155297909*46307 by decide).trans (Nat.mul_le_mul_right _ h)))
-  exact lt_of_le_of_lt (Nat.mul_le_mul_right _ (show l ≤ 360986155297908 from Nat.le_of_lt_succ ha)) (by decide)
+private theorem cheapArc032 (l : ℕ) (hi : l*46266 < 15403838474448089580) : l*46266 < 15403838474448089580 := hi
 
 def light (l u r t z : ℕ) :=
   0 < l ∧ 0 < u ∧
     (if z*l ≤ 7619 ∧ z*u ≤ 3284 then occI 7619 3284 l u r t z
-     else occI 7619 3284 l u 0 0 0)*46307 < 16716185893380249392
+     else occI 7619 3284 l u 0 0 0)*46266 < 15403838474448089580
 
 instance : Decidable (light l u r t z) := by unfold light;infer_instance
 
@@ -721,9 +718,9 @@ def prize (W : Trial) (foreign : Bool) (u : ℕ) := W.price (if foreign then 2*u
 def testI (W : Trial) (foreign : Bool) (u : ℕ) (D : Window) :=
   let n := prize W foreign u
   if foreign = true ∧ D.first=0 then Below D.hi u D.hi u n
-  else if foreign = false ∧ light D.lo u W.r W.t W.z then
-    windowI D u W.r W.t W.z n (tierFee u)
-  else windowI D u W.r W.t W.z n (117300^2)
+  else if foreign = false ∧ (D.hi ≤ 229 ∨ 229 < D.lo) ∧ light D.lo u W.r W.t W.z then
+    windowI D u W.r W.t W.z n (if D.hi ≤ 229 then tierFee u else 7685000000)
+  else windowI D u W.r W.t W.z n (117445^2)
 
 instance : Decidable (testI W foreign u D) := by unfold testI;dsimp only;infer_instance
 
@@ -745,7 +742,10 @@ theorem testI.sound (h : testI W foreign u D)
   split at h
   · rename_i hh
     rw [hh.1] at h ⊢
-    exact Or.inr ⟨hh.2.sound hl,by exact h.sound hu hl hv⟩
+    have eq : (b ≤ 229) = (D.hi ≤ 229) := propext (by have := hh.2.1; omega)
+    refine Or.inr ⟨hh.2.2.sound hl,?_⟩
+    simp only [eq]
+    simpa only [apply_ite (Nat.cast : ℕ → ℚ), Nat.cast_ofNat] using h.sound hu hl hv
   have he : Plain b u W.r W.t W.z (prize W foreign u) := by
     simpa only [Plain,Nat.cast_pow,Nat.cast_ofNat] using h.sound hu hl hv
   cases foreign
@@ -786,12 +786,12 @@ variable {a b u v i j m n l r t z s y w d c : ℕ} {W V : Trial}
 variable {foreign : Bool} {L M : List (List Window)}
 
 def weightI (foreign : Bool) (u : ℕ) := if foreign then 2*u else u
-def upperI (W : Trial) (foreign : Bool) := if foreign then (229-W.r)/2 else 229-W.r
+def upperI (W : Trial) (foreign : Bool) := if foreign then (247-W.r)/2 else 247-W.r
 def lowerI (W : Trial) (foreign : Bool) (u : ℕ) :=
   if foreign then (u+2)/3 else max ((u+2)/3) (W.limit u+1)
 
 def scanI (W : Trial) (foreign : Bool) : ℕ → List (List Window) → Bool
-  | i,[] => decide (98 < weightI foreign i+W.t)
+  | i,[] => decide (106 < weightI foreign i+W.t)
   | i,L::M => coverI W foreign i (upperI W foreign) (lowerI W foreign i) L &&
     scanI W foreign (i+1) M
 
@@ -813,7 +813,7 @@ theorem scanJoin {j : ℕ}
     exact ⟨h.1,ih h.2⟩
 
 theorem scan_ok (h : scanI W foreign i L = true)
-    (hi : i ≤ u) (hu : 3 ≤ u) (hw : weightI foreign u + W.t ≤ 98)
+    (hi : i ≤ u) (hu : 3 ≤ u) (hw : weightI foreign u + W.t ≤ 106)
     (hl : lowerI W foreign u ≤ b) (hv : b ≤ upperI W foreign) :
     allowed W foreign u b := by
   induction L generalizing i with

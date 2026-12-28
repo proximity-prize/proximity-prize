@@ -186,10 +186,10 @@ theorem Trace.flat_rate [CharP E 2130706433]
     (ht : Tangent ((planeMotion d R).differential d) G)
     (h₁ : (planeMotion d R).Small B₀.S s) (h₂ : (planeMotion d R).Small B₀.T v₀)
     (hreg : ∀ z ∈ T, (planeMotion d R).Regular d (j₀ z))
-    (hR : R ∈ G) (hpR : Prime R) (hdeg : R.totalDegree ≤ 229)
+    (hR : R ∈ G) (hpR : Prime R) (hdeg : R.totalDegree ≤ 247)
     (hRk : ShortEq k R) (hact : active R 2) (hneq : ∀ z ∈ T, eval (j₀ z) (pderiv 2 R) ≠ 0)
     (hcheck : (planeMotion d R).check d b ι (ν Polynomial.X) n r.x ∉ G) :
-    RateCap (B₀.chart E) G T j₀ (fun _ => 1) 1 (79000/(l:ℚ)) := by
+    RateCap (B₀.chart E) G T j₀ (fun _ => 1) 1 (79200/(l:ℚ)) := by
   have ho : MvPolynomial.X 3 ∉ Ideal.span {R} := Census.outside hpR (hact.silent (by decide))
   have hg : affineDegree G ≤ 1610000 := by
     refine (Trace.joint_degree hd hpR hR ho htop).trans ?_
@@ -201,7 +201,7 @@ theorem Trace.flat_rate [CharP E 2130706433]
   have hj := hjet.sub hY (le_refl 2)
   rw [←load_incident]
   by_contra hex
-  have h : Trace B₀ D U₁ j₀ l s v₀ 79000 :=
+  have h : Trace B₀ D U₁ j₀ l s v₀ 79200 :=
     ⟨hprime,hdim,he,hj.inj,fun z hz => (mem_incident.mp hz).2,by simpa using hex⟩
   have hy : U₁.Nonempty := by
     by_contra! hh
@@ -283,7 +283,7 @@ variable {b₀ u₀ : ℕ} {w₀ : K → ℕ} {a₀ : ℚ}
 
 
 def planeFee (s v : ℕ) : ℕ :=
-  if 96 ≤ s ∧ 96 ≤ v ∧ s ≤ 438 then 5922600000 else 7660000000
+  if 96 ≤ s ∧ 96 ≤ v ∧ s ≤ 438 then 5951400000 else 7685000000
 
 theorem planeFee_pos (s v : ℕ) : 0 < planeFee s v := by
   unfold planeFee
@@ -295,7 +295,7 @@ theorem thin_surface (hm : Model B₀ R b₀ u₀)
     (hvar : i₀ ∈ R.vars) (ha : active R i₀) (hi : i₀ < 3)
     (hz : ∀ z ∈ T, ∀ i : Coord, i₀ < i → j₀ z i = 0)
     (hs : Speeds B₀ 6 s v₀) (hb : 2*(b₀-1) ≤ s) (hw : 2*(u₀-i₀.val)+1 ≤ v₀)
-    (hdeg : b₀ ≤ 229) (hR : ShortEq k R) :
+    (hdeg : b₀ ≤ 247) (hR : ShortEq k R) :
     RateCap (B₀.chart E) (Ideal.span {R}) T j₀ (fun _ => 1) 2 ((planeFee s v₀:ℚ)/(6:ℚ)^2) := by
   have hl : Law R i₀ b₀ u₀ := ⟨hm.law.ordinary,hm.law.index,ha⟩
   have hβ := hr.bounds.2.2.2.2.2.2.2.2.2.1
@@ -306,8 +306,8 @@ theorem thin_surface (hm : Model B₀ R b₀ u₀)
   intro P hP hprime hdim
   let U := incident P T j₀
   let C₀ := (r.c+1:ℚ)/6
-  let A := if 96 ≤ s ∧ 96 ≤ v₀ ∧ s ≤ 438 then (5922472000:ℚ)/6^2 else C₀*((r.surface:ℚ)/6)
-  have hc' : (r.c:ℚ)+1 ≤ 117300 := by exact_mod_cast (show r.c+1 ≤ 117300 by have := hr.tight;omega)
+  let A := if 96 ≤ s ∧ 96 ≤ v₀ ∧ s ≤ 438 then (5951250000:ℚ)/6^2 else C₀*((r.surface:ℚ)/6)
+  have hc' : (r.c:ℚ)+1 ≤ 117445 := by exact_mod_cast (show r.c+1 ≤ 117445 by have := hr.tight;omega)
   have ha' : C₀*(49584/6) ≤ A := by
     unfold A
     split
@@ -397,10 +397,10 @@ theorem thin_surface (hm : Model B₀ R b₀ u₀)
     · have hc₂ := Trace.flat_rate hj' hs hι hd.deriv hd.char hr (by omega) hd.upper (by decide)
         (by decide) hwidth hsp.1 hsp.2.1 hsp.2.2 hprime hdim h₃ htan h₁ h₂ hreg hbase hm.prime
         (hm.law.ordinary.trans hdeg) hR ha (fun z hz => (mem_filter.mp hz).2) hneq
-      have hm' : (79000/(6:ℚ))*(r.surface/6) ≤ A := by
-        rw [show A = (5922472000:ℚ)/6^2 from if_pos hsp]
-        linarith only [show (r.surface:ℚ) ≤ 74968 by exact_mod_cast hr.ceiling]
-      have heavy : Heavy B₀ P S j₀ s v₀ 6 (79000/(6:ℚ)) r.surface :=
+      have hm' : (79200/(6:ℚ))*(r.surface/6) ≤ A := by
+        rw [show A = (5951250000:ℚ)/6^2 from if_pos hsp]
+        linarith only [show (r.surface:ℚ) ≤ 75084 by exact_mod_cast hr.ceiling]
+      have heavy : Heavy B₀ P S j₀ s v₀ 6 (79200/(6:ℚ)) r.surface :=
         ⟨hprime,hdim,fun z hu => hv z (hS hu),hs.pos,hs.horizontal,hs.vertical,
           by norm_num,hc₂,fun h₀ => h' (cap_mono h₀ (fun _ => le_rfl)
             (mul_le_mul_of_nonneg_right hm' hm₀))⟩
@@ -420,7 +420,7 @@ theorem Model.thin
     (hvar : i₀ ∈ R.vars) (ha : active R i₀) (hi : i₀ < 3)
     (ht : T.Nonempty) (he : ∀ z ∈ T,eval (j₀ z) R = 0)
     (hs : Speeds B₀ 6 s v₀) (hb : 2*(b₀-1) ≤ s) (hw : 2*(u₀-i₀.val)+1 ≤ v₀)
-    (hdeg : b₀ ≤ 229) :
+    (hdeg : b₀ ≤ 247) :
     (T.card:ℚ) ≤ ((planeFee s v₀:ℚ)/(6:ℚ)^2) * mixed B₀.a B₀.b b₀ u₀ 1 3 := by
   have hn := hd.length
   have h₀ := frozen hj i₀

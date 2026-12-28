@@ -25,8 +25,8 @@ open Ruling.Tuned
 variable {h : ℕ}
 
 theorem fixed_rate (x y : ℚ) (hx : 0 ≤ x) (hl : x < 93/10) (hy : 95/100 ≤ y) :
-    trimRate 83960 * x^3 ≤ y * (1/20 * (444/100*x)) * Settlement.scale := by
-  have h : 0 ≤ trimRate 83960 := by norm_num [trimRate,Dual.V]
+    trimRate 84024 * x^3 ≤ y * (1/20 * (444/100*x)) * Settlement.scale := by
+  have h : 0 ≤ trimRate 84024 := by norm_num [trimRate,Dual.V]
   have h₁ := mul_le_mul_of_nonneg_left
     (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hx hl.le 2) hx) h
   have h₂ := mul_le_mul_of_nonneg_right hy hx
@@ -37,7 +37,7 @@ theorem fixed_budget (hs : Iris71.Geo.DivisorBox.Roots A₀ φ) (he : ∀ P ∈ 
     (th : Bounded N (z*unitC C) G C) (hl : 0 < E) (hu : E ≤ 20)
     (sel : Assignment N C z g w Γ cut) (hs₀ : Δ ⊆ Γ) (hm : ∀ v ∈ Δ, cut v ∈ A₀)
     (hf : ∀ P ∈ A₀, Fixed (φ P)) (u : Agreement g w Γ h) (hh : Span72 h)
-    (hn : 250590000000000000 = Γ.card) (y : ℚ) (hy : 95/100 ≤ y) :
+    (hn : 250220000000000000 = Γ.card) (y : ℚ) (hy : 95/100 ≤ y) :
     (Δ.card:ℚ)/Settlement.scale ≤ y * ∑ P ∈ A₀, divWeight E P := by
   have hx := stationary_sum hs he th
   rw [hs.total] at hx
@@ -70,7 +70,7 @@ def loadFour (Γ : Finset K) (cut : K → Ideal R) (E : ℚ) :=
 
 theorem divisor_total (ss : WindowSurvey N G C E rows) (b : Bounded N (z*unitC C) G C)
     (sel : Assignment N C z g w Γ cut) (u : Agreement g w Γ h) (hh : Span72 h)
-    (hn : 250590000000000000 = Γ.card) (hu : E ≤ 20)
+    (hn : 250220000000000000 = Γ.card) (hu : E ≤ 20)
     (d : Settlement.Frame) (hp : 95/100 ≤ d.pay) (loss : ℚ)
     (hl : d.trim ≤ loss) (hw : TagShadow N C z (304/100) → ceilingFee d ≤ loss) :
     ((divisors Γ cut).card:ℚ)/Settlement.scale ≤ d.pay*loadFour Γ cut E + loss := by

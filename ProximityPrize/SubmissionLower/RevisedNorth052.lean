@@ -595,12 +595,16 @@ open Soft.Twist (p σ)
 open scoped Classical
 namespace Pressure
 namespace Plan
+def middle146 : Plan := ⟨31,6,21,16,15⟩
+theorem middle146_ok : middle146.regular := by decide
+theorem middle146_lo : middle146.checked 145000 := by decide +kernel
+theorem middle146_hi : middle146.checked 148000 := by decide +kernel
 theorem first_0 : first.checked 0 := by decide +kernel
 theorem first_slack : first.checked slack := by decide +kernel
 theorem first_115 : first.checked 113330 := by decide +kernel
 theorem second_115 : second.checked 113330 := by decide +kernel
-theorem second_155 : second.checked 146840 := by decide +kernel
-theorem third_155 : third.checked 146840 := by decide +kernel
+theorem second_155 : second.checked 145000 := by decide +kernel
+theorem third_155 : third.checked 148000 := by decide +kernel
 theorem third_180 : third.checked 172000 := by decide +kernel
 theorem mid_low : middle170.checked 172000 := by decide +kernel
 theorem mid_high : middle170.checked 180000 := by decide +kernel
@@ -612,11 +616,14 @@ theorem choose {x : ℤ} (hx : 0 ≤ x) (hc : x ≤ cap) : ∃ p : Plan, p.regul
   by_cases h₁ : x ≤ 113330
   · exact ⟨first,first_ok,checked_pass first_ok (le_of_not_ge h₀) h₁
       (.inr le_rfl) first_slack first_115⟩
-  by_cases h₂ : x ≤ 146840
+  by_cases h₂ : x ≤ 145000
   · exact ⟨second,second_ok,checked_pass second_ok (le_of_not_ge h₁) h₂
       (.inr (by decide)) second_115 second_155⟩
+  by_cases hm : x ≤ 148000
+  · exact ⟨middle146,middle146_ok,checked_pass middle146_ok (le_of_not_ge h₂) hm
+      (.inr (by decide)) middle146_lo middle146_hi⟩
   by_cases h₃ : x ≤ 172000
-  · exact ⟨third,third_ok,checked_pass third_ok (le_of_not_ge h₂) h₃
+  · exact ⟨third,third_ok,checked_pass third_ok (le_of_not_ge hm) h₃
       (.inr (by decide)) third_155 third_180⟩
   by_cases h₄ : x ≤ 180000
   · exact ⟨middle170,middle170_ok,checked_pass middle170_ok (le_of_not_ge h₃) h₄

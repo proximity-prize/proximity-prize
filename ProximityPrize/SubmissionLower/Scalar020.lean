@@ -372,7 +372,7 @@ theorem Trace.scalar_rate [CharP E 2130706433]
   have hpd : pderiv 3 (MvPolynomial.X (R:=E) 3 : MvPolynomial Coord E) ∉ G := by
     rw [pderiv_X_self]
     exact hp.one_notMem
-  obtain ⟨hc,hc'⟩ := h.slim_long hj rfl hreg' h₁ h₂ hr (by omega) hr.ceiling hs hv (by omega) hl hp hd hg hle
+  obtain ⟨hc,hc'⟩ := h.slim_long hj rfl hreg' h₁ h₂ hr (by omega) hr.ceiling hs hv (by omega) hl hp hd (hg.trans (by norm_num)) hle
     ht MvPolynomial.prime_X htop (by simp) (by simp) htop hpd hcheck
   refine h.plane_closed hprice hj (hle htop) (hle hR) hrd hreg' h₂ hc' hc
     ⟨R,hle hR,hact,fun z hz => hneq _ (hY hz)⟩ hι hd' hchar hr hn hn'

@@ -97,4 +97,23 @@ theorem checked_step {m e δ u : ℕ} (h : testStep a w k b u m e δ j = true) :
   unfold errorFix at h₁ h₂
   omega
 
+def testStepAt (t a w k b u m e δ j : ℕ) : Bool :=
+  let v := m-e*j
+  let z := m-(e+1)*j
+  pass a w k v && pass (a-b) (w-u) (k-t) z && decide (
+    w-u-3*(k-t+1) ≤ w-3*(k+1) ∧
+    price a w k v + (changeFee (w-3*(k+1)) (w-u-3*(k-t+1))
+      (arg w v a k) (arg (w-u) z (a-b) (k-t)) : ℤ) ≤ (δ:ℤ) + price (a-b) (w-u) (k-t) z)
+
+theorem checked_stepAt {m e δ u t : ℕ} (h : testStepAt t a w k b u m e δ j = true) :
+    cost a w k (m-e*j) ≤ δ + cost (a-b) (w-u) (k-t) (m-(e+1)*j) := by
+  simp only [testStepAt,pass,Bool.and_eq_true,decide_eq_true_eq] at h
+  obtain ⟨⟨⟨ha,hb,hc,hd⟩,⟨hi,hj,hl,hn⟩⟩,hr,hp⟩ := h
+  have h₁ := price_eq ha hb hc hd
+  have h₂ := price_eq hi hj hl hn
+  have h₃ := change_bound (x:=arg w (m-e*j) a k)
+    (y:=arg (w-u) (m-(e+1)*j) (a-b) (k-t)) hr (Nat.sub_le k t)
+  unfold errorFix at h₁ h₂
+  omega
+
 end Aster71.Trim

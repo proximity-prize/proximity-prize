@@ -12,9 +12,9 @@ noncomputable section
 namespace Aster71.Tests
 open Layers Raw Census
 theorem priceSixteen :
-    564400000000000*firstCost 15 4 + discard 16 6 ≤ (income 16 6 : ℚ) := by
-  have h : 564400000000000*180*(6*15*4^2)+fee 16 6 16 6 ≤
-      720*income 16 6+564400000000000*180*(3*4^3) := by decide +kernel
+    565000000000000*firstCost 15 4 + discard 16 6 ≤ (income 16 6 : ℚ) := by
+  have h : 565000000000000*180*(6*15*4^2)+fee 16 6 16 6 ≤
+      720*income 16 6+565000000000000*180*(3*4^3) := by decide +kernel
   have hh := graph_cleared h
   push_cast at hh
   unfold firstCost

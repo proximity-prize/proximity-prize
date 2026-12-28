@@ -128,12 +128,7 @@ def record3 (i : Bin) : Docket :=
   if i.lo = 7200 then record3_11 else
   if i.lo = 7500 then record3_12 else
   record3_0
-def record4 (i : Bin) : Docket :=
-  if i.lo = 2000 then record4_1 else
-  if i.lo = 3500 then record4_2 else
-  if i.lo = 4400 then record4_3 else
-  if i.lo = 4850 then record4_4 else
-  record4_0
+def record4 (_ : Bin) : Docket := record4_0
 def book72 (k : ℕ) := match k with
   | 0 => record0
   | 1 => record1
@@ -247,11 +242,7 @@ theorem ordered3 : ∀ i ∈ Settlement.lane 3, (book72 3 i).ok 3 12087628 i Int
   Docket.push (k:=3) (M:=12087628) (D:=Interval.bill3) (y:=book72 3) (i:=b3_11) aligned3_11 <|
   Docket.push (k:=3) (M:=12087628) (D:=Interval.bill3) (y:=book72 3) (i:=b3_12) aligned3_12 <|
   (by simp)
-theorem ordered4 : ∀ i ∈ Settlement.lane 4, (book72 4 i).ok 4 13895017 i Interval.bill4 = true :=
-  Docket.push (k:=4) (M:=13895017) (D:=Interval.bill4) (y:=book72 4) (i:=b4_0) aligned4_0 <|
-  Docket.push (k:=4) (M:=13895017) (D:=Interval.bill4) (y:=book72 4) (i:=b4_1) aligned4_1 <|
-  Docket.push (k:=4) (M:=13895017) (D:=Interval.bill4) (y:=book72 4) (i:=b4_2) aligned4_2 <|
-  Docket.push (k:=4) (M:=13895017) (D:=Interval.bill4) (y:=book72 4) (i:=b4_3) aligned4_3 <|
-  Docket.push (k:=4) (M:=13895017) (D:=Interval.bill4) (y:=book72 4) (i:=b4_4) aligned4_4 <|
-  (by simp)
+theorem ordered4 : ∀ i ∈ Settlement.lane 4, (book72 4 i).ok 4 13747660 i Interval.bill4 = true :=
+  Docket.push (k:=4) (M:=13747660) (D:=Interval.bill4) (y:=book72 4) (i:=b4_0) aligned4_0 <|
+  (by simp [lane4])
 end Iris71.Certificate.Corridor.Auction

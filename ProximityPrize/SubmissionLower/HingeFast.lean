@@ -52,7 +52,7 @@ theorem Trace.stair (τ : Trace ρ fam D S) (hu : Raw.index H ≤ 8)
       (S.swap l) l a w (131071+D.natDegree) b)
     (hy : y ∈ fleet E (project k φ) (layer V H l a w (131071+D.natDegree) b r))
     (hz : z ∈ visible (toE H) (toE G) jets (hits fam jets H))
-    (h₁ : 47282*j+D.natDegree*i≤r) (h₂ : hazard (Raw.index H)*j≤e) :
+    (h₁ : 47273*j+D.natDegree*i≤r) (h₂ : hazard (Raw.index H)*j≤e) :
     y ∈ Sprig.touch φ (jets z) (algebraMap E Φ (lifted E (ρ z))) i (j+1) := by
   obtain ⟨hz₀,hg⟩ := mem_filter.mp hz
   obtain ⟨hz',hr⟩ := mem_filter.mp hz₀
@@ -69,7 +69,7 @@ theorem Trace.stair (τ : Trace ρ fam D S) (hu : Raw.index H ≤ 8)
       (μ:=η) (J:=J) ?_).trans (read_degree ctx.degree G)
     exact fun i hi => read_order (ctx.hits i hi) (hη i).divides
   have he : b+e*(altitude (131071+D.natDegree) H+altitude (131071+D.natDegree) G+
-      (178353-(131071+D.natDegree))) = m*J.card+D.natDegree*a := by
+      (178344-(131071+D.natDegree))) = m*J.card+D.natDegree*a := by
     rw [hb,hc,←Nat.add_sub_assoc ha.1]
     unfold limitAt
     have := ha.fee
@@ -162,23 +162,24 @@ theorem visible_price (hh : Full family J H b u₁ I₀) (g : Setup family J)
   unfold Layers.discard at hs
   linarith only [hs,ht,hc,hd,hq,(Nat.cast_lt.mpr hi : (n:ℚ)<I₀.card)]
 
-def admitted (b u : ℕ) := (5≤b ∧ u=5) ∨ (2≤b ∧ u=6)
+def plainHorizontal (b u : ℕ) := if u=5 then max 4 (b-1) else max (2*(b-1)) ((33*(2*u-5)+19)/20)
+def admitted (_b u : ℕ) := 3≤u ∧ u≤8
 
 instance : Decidable (admitted b u₁) := by unfold admitted;infer_instance
 
 theorem admitted.bounds (hp : admitted b u₁) :
-    5≤u₁ ∧ 0<vertical u₁ ∧ vertical u₁<horizontal b u₁ ∧
-    b-1≤horizontal b u₁ ∧ u₁-3+1≤vertical u₁ ∧
-      (u₁≠5 → 2*(b-1)≤horizontal b u₁ ∧ 2*(u₁-3)+1≤vertical u₁) := by
+    3≤u₁ ∧ 0<vertical u₁ ∧ vertical u₁<plainHorizontal b u₁ ∧
+    b-1≤plainHorizontal b u₁ ∧ u₁-3+1≤vertical u₁ ∧
+      (u₁≠5 → 2*(b-1)≤plainHorizontal b u₁ ∧ 2*(u₁-3)+1≤vertical u₁) := by
   unfold admitted at hp
-  unfold horizontal vertical
+  unfold plainHorizontal vertical
   split <;> omega
 
 def plainPrice (b u a w : ℕ) : ℚ :=
-  117300^2 * Census.mixed (horizontal b u) (vertical u) b u a w
+  117445^2 * Census.mixed (plainHorizontal b u) (vertical u) b u a w
 
-theorem Tile.plain_eq (hx : Tile B₁ (horizontal b u₁) (vertical u₁)) (a w : ℕ) :
-    ticket B₁ 6 b u₁ (117300^2) a w = plainPrice b u₁ a w := by
+theorem Tile.plain_eq (hx : Tile B₁ (plainHorizontal b u₁) (vertical u₁)) (a w : ℕ) :
+    ticket B₁ 6 b u₁ (117445^2) a w = plainPrice b u₁ a w := by
   unfold ticket Aster71.Layers.charge plainPrice
   rw [hx.x,hx.y]
   unfold Census.mixed
@@ -186,9 +187,9 @@ theorem Tile.plain_eq (hx : Tile B₁ (horizontal b u₁) (vertical u₁)) (a w 
   ring
 
 theorem ordinary_rates (h : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
-    (hp : admitted b u₁) (hx : Tile B₁ (horizontal b u₁) (vertical u₁))
+    (hp : admitted b u₁) (hx : Tile B₁ (plainHorizontal b u₁) (vertical u₁))
     (he : ∀ z∈I₀,eval (J z) (pderiv 3 H)≠0) :
-    B₁.Scene H I₀ J (fun _ => 1) ((117300:ℚ)^2/6^2) (117300/6) := by
+    B₁.Scene H I₀ J (fun _ => 1) ((117445:ℚ)^2/6^2) (117445/6) := by
   obtain ⟨_,_,_,hs,_,hg⟩ := hp.bounds
   have hm := h.model hx.toRoom
   by_cases hu : u₁=5
@@ -199,7 +200,7 @@ theorem ordinary_rates (h : Full family J H b u₁ I₀) (g : Concrete k₀ fami
       rw [thick_one,aeval_eq_eval];exact h.vanishes z hz
     · simpa using card_pos.mpr h.nonempty
   obtain ⟨h₃,h₄⟩ := hg hu
-  have hB : Band B₁ H b u₁ (horizontal b u₁) (vertical u₁) 6 :=
+  have hB : Band B₁ H b u₁ (plainHorizontal b u₁) (vertical u₁) 6 :=
     ⟨hm,h.active,h.small,hx.speed,by decide,by decide,h₃,h₄⟩
   have hj := g.jets.sub h.inside (le_refl 3)
   rw [g.base_eq] at hj
@@ -223,7 +224,7 @@ theorem plain_select (hh : Full family J H b u₁ I₀) (g : Concrete k₀ famil
   obtain ⟨hu₀,hv₀,hs,_,_,_⟩ := hp.bounds
   obtain ⟨B,hB⟩ := tile hv₀ hs
   have hT := ordinary_rates hh g hp hB he
-  obtain ⟨v,hSet⟩ := has_setting (A₀:=((117300:ℚ)^2)) (l₀:=6) hφ hf
+  obtain ⟨v,hSet⟩ := has_setting (A₀:=((117445:ℚ)^2)) (l₀:=6) hφ hf
     (hh.model hB.toRoom) (by decide) (by simpa only [Nat.cast_ofNat] using hT) he
   have hv := Plane.single φ δ
   have hb : H.totalDegree<2130706433 := hh.degree.le.trans_lt (hh.small.trans_lt (by decide))
