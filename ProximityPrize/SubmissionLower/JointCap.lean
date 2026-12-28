@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionLower.ShadowSeed
 import ProximityPrize.SubmissionLower.PressureCap
-import ProximityPrize.SubmissionLower.MotionAGM
-set_option Elab.async false
 set_option linter.all false
+set_option Elab.async false
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -64,7 +63,7 @@ theorem jointGTest.sound (hn : 0 < n) (hS : S = 100000000) (hs : 0 < s)
   have hcap := jointLimit.sound hn hS hs hb hr hp hP hSlope hQ hR hw
   let y := min 1 (4*P.r₁-3*U.r₁)
   have hy : 0 < y := pos_of_mul_pos_left (hR₀.trans_le hlink) (U.pos₃ hR₀).le
-  have hy₁ : y ≤ 1 := min_le_left .. 
+  have hy₁ : y ≤ 1 := min_le_left ..
   have ha : 3*U.r₁+y ≤ 4*rat S p := by
     have hd : y ≤ 4*P.r₁-3*U.r₁ := min_le_right ..
     linarith only [hd,hcap]

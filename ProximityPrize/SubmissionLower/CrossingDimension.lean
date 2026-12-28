@@ -1,8 +1,8 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.CrossingCharts
 set_option linter.all false
-
 set_option Elab.async false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -62,6 +62,67 @@ scoped instance finiteAlgebra (E : Type) [Field E] [Algebra ChartField E] : Alge
   (finiteConstant E).toAlgebra
 scoped instance finiteTower (E : Type) [Field E] [Algebra ChartField E] :
     IsScalarTower L Base (finiteOrder E) := IsScalarTower.of_algebraMap_eq (R:=L) (S:=Base) (A:=finiteOrder E) fun _=>rfl
+
+private abbrev tc_L_f : Field L := inferInstance
+private abbrev tc_L_cr : CommRing L := inferInstance
+private abbrev tc_L_sr : Semiring L := inferInstance
+private abbrev tc_CF_f : Field ChartField := inferInstance
+private abbrev tc_CF_cr : CommRing ChartField := inferInstance
+private abbrev tc_Base_cr : CommRing Base := inferInstance
+private abbrev tc_Base_r : Ring Base := inferInstance
+private abbrev tc_Base_sr : Semiring Base := inferInstance
+private abbrev tc_Base_acg : AddCommGroup Base := inferInstance
+private abbrev tc_Base_acm : AddCommMonoid Base := inferInstance
+private abbrev tc_Base_alg : Algebra L Base := inferInstance
+private abbrev tc_Base_mod : Module L Base := inferInstance
+private abbrev tc_PolyL_cr : CommRing (Polynomial L) := inferInstance
+private abbrev tc_PolyL_sr : Semiring (Polynomial L) := inferInstance
+private abbrev tc_LaurL_cr : CommRing (LineEuler.Laurent L) := inferInstance
+private abbrev tc_LaurL_r : Ring (LineEuler.Laurent L) := inferInstance
+private abbrev tc_LaurL_sr : Semiring (LineEuler.Laurent L) := inferInstance
+private abbrev tc_FO_cr (E : Type) [Field E] [Algebra ChartField E] : CommRing (finiteOrder E) := inferInstance
+private abbrev tc_FO_r (E : Type) [Field E] [Algebra ChartField E] : Ring (finiteOrder E) := inferInstance
+private abbrev tc_FO_sr (E : Type) [Field E] [Algebra ChartField E] : Semiring (finiteOrder E) := inferInstance
+private abbrev tc_FO_acg (E : Type) [Field E] [Algebra ChartField E] : AddCommGroup (finiteOrder E) := inferInstance
+private abbrev tc_FO_acm (E : Type) [Field E] [Algebra ChartField E] : AddCommMonoid (finiteOrder E) := inferInstance
+private abbrev tc_FO_algB (E : Type) [Field E] [Algebra ChartField E] : Algebra Base (finiteOrder E) := inferInstance
+private abbrev tc_FO_algL (E : Type) [Field E] [Algebra ChartField E] : Algebra L (finiteOrder E) := inferInstance
+private abbrev tc_FO_modL (E : Type) [Field E] [Algebra ChartField E] : Module L (finiteOrder E) := inferInstance
+private abbrev tc_Tor_cr (E : Type) [Field E] [Algebra ChartField E] : CommRing (Tor E) := inferInstance
+private abbrev tc_Tor_r (E : Type) [Field E] [Algebra ChartField E] : Ring (Tor E) := inferInstance
+private abbrev tc_Tor_sr (E : Type) [Field E] [Algebra ChartField E] : Semiring (Tor E) := inferInstance
+private abbrev tc_Tor_acg (E : Type) [Field E] [Algebra ChartField E] : AddCommGroup (Tor E) := inferInstance
+private abbrev tc_Tor_acm (E : Type) [Field E] [Algebra ChartField E] : AddCommMonoid (Tor E) := inferInstance
+private abbrev tc_Tor_algL (E : Type) [Field E] [Algebra ChartField E] : Algebra L (Tor E) := inferInstance
+private abbrev tc_Tor_modL (E : Type) [Field E] [Algebra ChartField E] : Module L (Tor E) := inferInstance
+private abbrev tc_Axis_cr (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (c : L) : CommRing (Axis E j c) := inferInstance
+private abbrev tc_Axis_r (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (c : L) : Ring (Axis E j c) := inferInstance
+private abbrev tc_Axis_sr (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (c : L) : Semiring (Axis E j c) := inferInstance
+private abbrev tc_Axis_acg (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (c : L) : AddCommGroup (Axis E j c) := inferInstance
+private abbrev tc_Axis_acm (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (c : L) : AddCommMonoid (Axis E j c) := inferInstance
+private abbrev tc_Axis_algL (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (c : L) : Algebra L (Axis E j c) := inferInstance
+private abbrev tc_Axis_modL (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (c : L) : Module L (Axis E j c) := inferInstance
+private abbrev tc_Cross_cr (E : Type) [Field E] [Algebra ChartField E] (x z : L) : CommRing (Crossing E x z) := inferInstance
+private abbrev tc_Cross_r (E : Type) [Field E] [Algebra ChartField E] (x z : L) : Ring (Crossing E x z) := inferInstance
+private abbrev tc_Cross_sr (E : Type) [Field E] [Algebra ChartField E] (x z : L) : Semiring (Crossing E x z) := inferInstance
+private abbrev tc_Cross_acg (E : Type) [Field E] [Algebra ChartField E] (x z : L) : AddCommGroup (Crossing E x z) := inferInstance
+private abbrev tc_Cross_acm (E : Type) [Field E] [Algebra ChartField E] (x z : L) : AddCommMonoid (Crossing E x z) := inferInstance
+private abbrev tc_Cross_algL (E : Type) [Field E] [Algebra ChartField E] (x z : L) : Algebra L (Crossing E x z) := inferInstance
+private abbrev tc_Cross_modL (E : Type) [Field E] [Algebra ChartField E] (x z : L) : Module L (Crossing E x z) := inferInstance
+private abbrev tc_CI_acg (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (c : L) (b : Bool) : AddCommGroup (chartImage E j c b) := inferInstance
+private abbrev tc_CI_acm (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (c : L) (b : Bool) : AddCommMonoid (chartImage E j c b) := inferInstance
+private abbrev tc_CI_modL (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (c : L) (b : Bool) : Module L (chartImage E j c b) := inferInstance
+private abbrev tc_CI_modP (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (c : L) (b : Bool) : Module (Polynomial L) (chartImage E j c b) := inferInstance
+private abbrev tc_LG_acg (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (c : L) : AddCommGroup (LineGlobals E j c) := inferInstance
+private abbrev tc_LG_acm (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (c : L) : AddCommMonoid (LineGlobals E j c) := inferInstance
+private abbrev tc_LG_modL (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (c : L) : Module L (LineGlobals E j c) := inferInstance
+private abbrev tc_LO_acg (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (c : L) : AddCommGroup (LineObstructions E j c) := inferInstance
+private abbrev tc_LO_acm (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (c : L) : AddCommMonoid (LineObstructions E j c) := inferInstance
+private abbrev tc_LO_modL (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (c : L) : Module L (LineObstructions E j c) := inferInstance
+private abbrev tc_Pair_acg (E : Type) [Field E] [Algebra ChartField E] (x z : L) : AddCommGroup (Paired E x z) := inferInstance
+private abbrev tc_Pair_acm (E : Type) [Field E] [Algebra ChartField E] (x z : L) : AddCommMonoid (Paired E x z) := inferInstance
+private abbrev tc_Pair_modL (E : Type) [Field E] [Algebra ChartField E] (x z : L) : Module L (Paired E x z) := inferInstance
+attribute [local instance 1500] tc_L_f tc_L_cr tc_L_sr tc_CF_f tc_CF_cr tc_Base_cr tc_Base_r tc_Base_sr tc_Base_acg tc_Base_acm tc_Base_alg tc_Base_mod tc_PolyL_cr tc_PolyL_sr tc_LaurL_cr tc_LaurL_r tc_LaurL_sr tc_FO_cr tc_FO_r tc_FO_sr tc_FO_acg tc_FO_acm tc_FO_algB tc_FO_algL tc_FO_modL tc_Tor_cr tc_Tor_r tc_Tor_sr tc_Tor_acg tc_Tor_acm tc_Tor_algL tc_Tor_modL tc_Axis_cr tc_Axis_r tc_Axis_sr tc_Axis_acg tc_Axis_acm tc_Axis_algL tc_Axis_modL tc_Cross_cr tc_Cross_r tc_Cross_sr tc_Cross_acg tc_Cross_acm tc_Cross_algL tc_Cross_modL tc_CI_acg tc_CI_acm tc_CI_modL tc_CI_modP tc_LG_acg tc_LG_acm tc_LG_modL tc_LO_acg tc_LO_acm tc_LO_modL tc_Pair_acg tc_Pair_acm tc_Pair_modL
 def point (x z:L) : Base→ₐ[L]L :=
   { toRingHom:=((evalRingHom x).comp (mapRingHom (evalRingHom z))).comp (planeEquiv (false,false)).symm.toRingHom
     commutes':=fun a=>by
@@ -295,6 +356,7 @@ open MonicFourChartDescent ChartSections RetainedRestrictionTorus MonicChartProb
 open Module Submodule Algebra Polynomial
 open scoped Lower6960.RetainedSurfaceClass Polynomial
 open Lower6960.RetainedSurfaceClass (toCross toCross_kernel finiteX_val finiteZ_val)
+attribute [local instance 1500] tc_L_f tc_L_cr tc_L_sr tc_CF_f tc_CF_cr tc_Base_cr tc_Base_r tc_Base_sr tc_Base_acg tc_Base_acm tc_Base_alg tc_Base_mod tc_PolyL_cr tc_PolyL_sr tc_LaurL_cr tc_LaurL_r tc_LaurL_sr tc_FO_cr tc_FO_r tc_FO_sr tc_FO_acg tc_FO_acm tc_FO_algB tc_FO_algL tc_FO_modL tc_Tor_cr tc_Tor_r tc_Tor_sr tc_Tor_acg tc_Tor_acm tc_Tor_algL tc_Tor_modL tc_Axis_cr tc_Axis_r tc_Axis_sr tc_Axis_acg tc_Axis_acm tc_Axis_algL tc_Axis_modL tc_Cross_cr tc_Cross_r tc_Cross_sr tc_Cross_acg tc_Cross_acm tc_Cross_algL tc_Cross_modL tc_CI_acg tc_CI_acm tc_CI_modL tc_CI_modP tc_LG_acg tc_LG_acm tc_LG_modL tc_LO_acg tc_LO_acm tc_LO_modL tc_Pair_acg tc_Pair_acm tc_Pair_modL
 open Lower6960.RetainedSurfaceClass (chartSpace)
 variable (E : Type) [Field E] [Algebra ChartField E]
 def atCoord (j:Bool) (x z:L) := if j then z else x
@@ -396,6 +458,7 @@ namespace Lower6960.RetainedSurfaceClass
 open K1_14 (L)
 open MonicChart (ChartField)
 open RetainedRestrictionTorus Module Submodule LinearMap LineEuler Polynomial
+attribute [local instance 1500] tc_L_f tc_L_cr tc_L_sr tc_CF_f tc_CF_cr tc_Base_cr tc_Base_r tc_Base_sr tc_Base_acg tc_Base_acm tc_Base_alg tc_Base_mod tc_PolyL_cr tc_PolyL_sr tc_LaurL_cr tc_LaurL_r tc_LaurL_sr tc_FO_cr tc_FO_r tc_FO_sr tc_FO_acg tc_FO_acm tc_FO_algB tc_FO_algL tc_FO_modL tc_Tor_cr tc_Tor_r tc_Tor_sr tc_Tor_acg tc_Tor_acm tc_Tor_algL tc_Tor_modL tc_Axis_cr tc_Axis_r tc_Axis_sr tc_Axis_acg tc_Axis_acm tc_Axis_algL tc_Axis_modL tc_Cross_cr tc_Cross_r tc_Cross_sr tc_Cross_acg tc_Cross_acm tc_Cross_algL tc_Cross_modL tc_CI_acg tc_CI_acm tc_CI_modL tc_CI_modP tc_LG_acg tc_LG_acm tc_LG_modL tc_LO_acg tc_LO_acm tc_LO_modL tc_Pair_acg tc_Pair_acm tc_Pair_modL
 open scoped Lower6960.RetainedSurfaceClass Polynomial
 variable (E:Type) [Field E] [Algebra ChartField E]
 theorem native_frames [FiniteDimensional ChartField E] [Algebra.IsSeparable ChartField E]
@@ -463,6 +526,7 @@ open MonicChart (ChartField)
 open MonicFourChartDescent ChartSections RetainedRestrictionTorus
 open Module Submodule LinearMap Algebra Polynomial LineEuler
 open scoped Lower6960.RetainedSurfaceClass Polynomial
+attribute [local instance 1500] tc_L_f tc_L_cr tc_L_sr tc_CF_f tc_CF_cr tc_Base_cr tc_Base_r tc_Base_sr tc_Base_acg tc_Base_acm tc_Base_alg tc_Base_mod tc_PolyL_cr tc_PolyL_sr tc_LaurL_cr tc_LaurL_r tc_LaurL_sr tc_FO_cr tc_FO_r tc_FO_sr tc_FO_acg tc_FO_acm tc_FO_algB tc_FO_algL tc_FO_modL tc_Tor_cr tc_Tor_r tc_Tor_sr tc_Tor_acg tc_Tor_acm tc_Tor_algL tc_Tor_modL tc_Axis_cr tc_Axis_r tc_Axis_sr tc_Axis_acg tc_Axis_acm tc_Axis_algL tc_Axis_modL tc_Cross_cr tc_Cross_r tc_Cross_sr tc_Cross_acg tc_Cross_acm tc_Cross_algL tc_Cross_modL tc_CI_acg tc_CI_acm tc_CI_modL tc_CI_modP tc_LG_acg tc_LG_acm tc_LG_modL tc_LO_acg tc_LO_acm tc_LO_modL tc_Pair_acg tc_Pair_acm tc_Pair_modL
 open Lower6960.RetainedSurfaceClass (chartSpace)
 variable (E:Type) [Field E] [Algebra ChartField E]
 def imageAlg (j:Bool) (c:L) (b:Bool) : Subalgebra L (Axis E j c) where
@@ -491,6 +555,15 @@ scoped instance imagePolyAlgebra (j:Bool) (c:L) (b:Bool) :
     Algebra (Polynomial L) (imageAlg E j c b) :=
   RingHom.toAlgebra' (R:=(Polynomial L)) (S:=imageAlg E j c b) (imagePoly E j c b)
     (fun r x => mul_comm (imagePoly E j c b r) x)
+private abbrev tc_IA_cr (j:Bool) (c:L) (b:Bool) : CommRing (imageAlg E j c b) := inferInstance
+private abbrev tc_IA_r (j:Bool) (c:L) (b:Bool) : Ring (imageAlg E j c b) := inferInstance
+private abbrev tc_IA_sr (j:Bool) (c:L) (b:Bool) : Semiring (imageAlg E j c b) := inferInstance
+private abbrev tc_IA_acg (j:Bool) (c:L) (b:Bool) : AddCommGroup (imageAlg E j c b) := inferInstance
+private abbrev tc_IA_acm (j:Bool) (c:L) (b:Bool) : AddCommMonoid (imageAlg E j c b) := inferInstance
+private abbrev tc_IA_algL (j:Bool) (c:L) (b:Bool) : Algebra L (imageAlg E j c b) := inferInstance
+private abbrev tc_IA_modL (j:Bool) (c:L) (b:Bool) : Module L (imageAlg E j c b) := inferInstance
+private abbrev tc_IA_modP (j:Bool) (c:L) (b:Bool) : Module (Polynomial L) (imageAlg E j c b) := inferInstance
+attribute [local instance 1500] tc_IA_cr tc_IA_r tc_IA_sr tc_IA_acg tc_IA_acm tc_IA_algL tc_IA_modL tc_IA_modP
 private def ringBasis (j:Bool) (c:L) (b:Bool) {n:ℕ}
     (B : Basis (Fin n) (Polynomial L) (chartImage E j c b)) : Basis (Fin n) (Polynomial L) (imageAlg E j c b) :=
   let e : chartImage E j c b≃ₗ[(Polynomial L)]imageAlg E j c b :=
@@ -532,7 +605,8 @@ theorem global_eval_injective (j:Bool) (x z:L) (nx:x≠0) (nz:z≠0) [IsReduced 
     (atCoord (!j) x z) evaluate (vanishing_divides E j x z nx nz)
   intro u v eq
   let d:=e.symm (u-v)
-  have alg : IsIntegral L (into d) := (Algebra.IsIntegral.isIntegral d).map into
+  haveI : Algebra.IsIntegral L U := Algebra.IsIntegral.of_finite L U
+  have alg : IsIntegral L (into d) := (Algebra.IsIntegral.isIntegral (R:=L) d).map into
   have van : evaluate (into d)=0 := by
     change nodeRing E j x z (u.val-v.val)=0
     rw [map_sub,sub_eq_zero]
@@ -597,6 +671,7 @@ open scoped Lower6960.RetainedSurfaceClass Polynomial
 open Lower6960.RetainedSurfaceClass (nodeRing eval_subtype)
 open Lower6960.RetainedSurfaceClass (cut_running through)
 open Lower6960.RetainedSurfaceClass (evalX evalZ)
+attribute [local instance 1500] tc_L_f tc_L_cr tc_L_sr tc_CF_f tc_CF_cr tc_Base_cr tc_Base_r tc_Base_sr tc_Base_acg tc_Base_acm tc_Base_alg tc_Base_mod tc_PolyL_cr tc_PolyL_sr tc_LaurL_cr tc_LaurL_r tc_LaurL_sr tc_FO_cr tc_FO_r tc_FO_sr tc_FO_acg tc_FO_acm tc_FO_algB tc_FO_algL tc_FO_modL tc_Tor_cr tc_Tor_r tc_Tor_sr tc_Tor_acg tc_Tor_acm tc_Tor_algL tc_Tor_modL tc_Axis_cr tc_Axis_r tc_Axis_sr tc_Axis_acg tc_Axis_acm tc_Axis_algL tc_Axis_modL tc_Cross_cr tc_Cross_r tc_Cross_sr tc_Cross_acg tc_Cross_acm tc_Cross_algL tc_Cross_modL tc_CI_acg tc_CI_acm tc_CI_modL tc_CI_modP tc_LG_acg tc_LG_acm tc_LG_modL tc_LO_acg tc_LO_acm tc_LO_modL tc_Pair_acg tc_Pair_acm tc_Pair_modL
 open Lower6960.RetainedTwoLineBound (diagonal image)
 variable (E:Type) [Field E] [Algebra ChartField E]
 theorem point_polynomial (j:Bool) (x z:L) (p:(Polynomial L)) :

@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionLower.JointRamp
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -210,7 +209,6 @@ set_option autoImplicit false
 
 section JointRamp
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 16000
 noncomputable section
@@ -239,7 +237,6 @@ end JointRamp
 
 section JointRows
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -361,9 +358,185 @@ theorem fee_rows (m : ℕ) : rows 76 21 (clipped (rowBill m)) = bill m := by
 def subtotal (g : ℕ → ℕ → ℕ → ℕ) (d : ℕ) :=
   if d ≤ 21 then
     loop (fun c => loop (fun b => g b c d) (76-3*d-2*c+1)) ((76-3*d)/2+1) else 0
-def capacity := clipped (rowArea 132050 (136*178363-132050))
+def capacity := clipped (rowArea 132040 (136*178353-132040))
 def demand (m : ℕ) := clipped (rowBill m)
 
 end Aster71.Contact.JointSeed.FourthRight
 end
 end JointRows
+
+section FourthRightFast
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 16000
+namespace Aster71.Contact.JointSeed.FourthRight
+
+@[inline] private def fMin (x y : ℕ) : ℕ :=
+  match Nat.ble x y with | true => x | false => y
+
+@[inline] private def fMax (x y : ℕ) : ℕ :=
+  match Nat.ble x y with | true => y | false => x
+
+@[inline] private def fRamp (m s n : ℕ) : ℕ :=
+  let j := fMin n (Nat.add (Nat.div m s) 1)
+  Nat.div (Nat.sub (Nat.mul (Nat.mul 2 j) m) (Nat.mul (Nat.mul j (Nat.sub j 1)) s)) 2
+
+@[inline] private def fClippedRamp (m n r f u : ℕ) : ℕ :=
+  let l := fMin n (Nat.add (fMin r (Nat.div u 3)) 1)
+  let h := fMin n (fMax l (Nat.add (fMin f (Nat.div (Nat.sub u r) 2)) 1))
+  let fr := Nat.add f r
+  let j := fMin n (fMax h (Nat.add (Nat.sub u fr) 1))
+  Nat.add (Nat.add (Nat.add
+    (fRamp m 4 l)
+    (fRamp (Nat.sub (Nat.sub m r) (Nat.mul 3 l)) 3 (Nat.sub h l)))
+    (fRamp (Nat.sub (Nat.sub m fr) (Nat.mul 2 h)) 2 (Nat.sub j h)))
+    (fRamp (Nat.sub (Nat.sub m u) j) 1 (Nat.sub n j))
+
+@[inline] private def fReverseRamp (m z n r f u : ℕ) : ℕ :=
+  let l := fMin n (Nat.add (fMin r (Nat.div u 3)) 1)
+  let h := fMin n (fMax l (Nat.add (fMin f (Nat.div (Nat.sub u r) 2)) 1))
+  let fr := Nat.add f r
+  let j := fMin n (fMax h (Nat.add (Nat.sub u fr) 1))
+  let mz := Nat.sub m z
+  Nat.add (Nat.add (Nat.add
+    (fRamp mz 2 l)
+    (fRamp (Nat.sub (Nat.sub mz r) l) 1 (Nat.sub h l)))
+    (Nat.mul (Nat.sub j h) (Nat.sub mz fr)))
+    (fRamp (Nat.sub (Nat.sub (Nat.sub (Nat.add m n) 1) z) u) 1 (Nat.sub n j))
+
+@[inline] private def fCapRow (b c d : ℕ) : ℕ :=
+  let g := Nat.add (Nat.add b c) d
+  let tl := fMin 30 (Nat.sub 76 g)
+  fRamp (Nat.sub 24123968 (Nat.mul g 132040)) 132040 (Nat.add (Nat.sub 153 g) tl)
+
+@[inline] private def fDemRow (m b c d : ℕ) : ℕ :=
+  let g := Nat.add (Nat.add b c) d
+  let s := Nat.sub 76 (Nat.add (Nat.add b (Nat.mul 2 c)) (Nat.mul 3 d))
+  let f := Nat.sub 33 (Nat.add c d)
+  let r := fMin (Nat.sub 21 d) f
+  let u := fMin
+    (fMin (fMin (fMin (Nat.mul 3 s) (Nat.add (Nat.mul 2 s) r))
+                (fMin (Nat.add (Nat.add s b) c) (Nat.add (Nat.add s b) r)))
+          (fMin (Nat.div (Nat.add (Nat.mul 6 s) (Nat.mul 3 b)) 4)
+                (Nat.div (Nat.add (Nat.add (Nat.mul 4 s) (Nat.mul 2 b)) r) 3)))
+    (fMin (Nat.add (Nat.add s f) r)
+          (Nat.div (Nat.add (Nat.add (Nat.add (Nat.mul 2 s) b) f) r) 2))
+  let ng := Nat.sub 76 g
+  let tl := fMin 30 ng
+  let m2g := Nat.add m (Nat.mul 2 g)
+  let base := fClippedRamp m (Nat.sub 153 g) r f u
+  let edge := Nat.sub
+    (fReverseRamp m2g 228 ng r f u)
+    (fReverseRamp m2g 228 (Nat.sub ng tl) r f u)
+  Nat.add base edge
+
+private def fLoopB (f : ℕ → ℕ → ℕ → ℕ) (c d : ℕ) : ℕ → ℕ → ℕ
+  | 0, acc => acc
+  | b + 1, acc => fLoopB f c d b (Nat.add acc (f b c d))
+
+private def fLoopC (f : ℕ → ℕ → ℕ → ℕ) (d : ℕ) : ℕ → ℕ → ℕ
+  | 0, acc => acc
+  | c + 1, acc =>
+    match Nat.ble (c + d) 33 with
+    | true => fLoopC f d c (Nat.add acc (fLoopB f c d (Nat.add (Nat.sub (Nat.sub 76 (Nat.mul 3 d)) (Nat.mul 2 c)) 1) 0))
+    | false => fLoopC f d c acc
+
+def fastSubtotalCap (d : ℕ) : ℕ :=
+  match Nat.ble d 21 with
+  | true => fLoopC fCapRow d (Nat.add (Nat.div (Nat.sub 76 (Nat.mul 3 d)) 2) 1) 0
+  | false => 0
+
+def fastSubtotalDem (m d : ℕ) : ℕ :=
+  match Nat.ble d 21 with
+  | true => fLoopC (fDemRow m) d (Nat.add (Nat.div (Nat.sub 76 (Nat.mul 3 d)) 2) 1) 0
+  | false => 0
+
+private theorem fMin_eq (x y : ℕ) : fMin x y = min x y := by
+  dsimp only [fMin]; cases h : Nat.ble x y
+  · rw [min_eq_right]
+    have : ¬ x ≤ y := fun hle => by rw [Nat.ble_eq.mpr hle] at h; contradiction
+    omega
+  · rw [min_eq_left (Nat.ble_eq.mp h)]
+
+private theorem fMax_eq (x y : ℕ) : fMax x y = max x y := by
+  dsimp only [fMax]; cases h : Nat.ble x y
+  · rw [max_eq_left]
+    have : ¬ x ≤ y := fun hle => by rw [Nat.ble_eq.mpr hle] at h; contradiction
+    omega
+  · rw [max_eq_right (Nat.ble_eq.mp h)]
+
+private theorem fRamp_eq (m s n : ℕ) : fRamp m s n = ramp m s n := by
+  dsimp only [fRamp, ramp]; rw [fMin_eq]; rfl
+
+private theorem fClippedRamp_eq (m n r f u : ℕ) : fClippedRamp m n r f u = clippedRamp m n r f u := by
+  dsimp only [fClippedRamp, clippedRamp]; simp only [fMin_eq, fMax_eq, fRamp_eq]; rfl
+
+private theorem fReverseRamp_eq (m z n r f u : ℕ) : fReverseRamp m z n r f u = reverseRamp m z n r f u := by
+  dsimp only [fReverseRamp, reverseRamp]; simp only [fMin_eq, fMax_eq, fRamp_eq]; rfl
+
+private theorem fCapRow_eq (b c d : ℕ) : fCapRow b c d = rowArea 132040 (136*178353-132040) b c d := by
+  dsimp only [fCapRow, rowArea, tailLen]
+  rw [show 136*178353-132040 = 24123968 from by decide +kernel, fRamp_eq, fMin_eq]; rfl
+
+private theorem fDemRow_eq (m b c d : ℕ) : fDemRow m b c d = rowBill m b c d := by
+  dsimp only [fDemRow, rowBill, baseFee, edgeFee, tailLen, Tickets.limit]
+  rw [fClippedRamp_eq, fReverseRamp_eq, fReverseRamp_eq]; simp only [fMin_eq]; rfl
+
+private theorem f_loop_congr {f g : ℕ → ℕ} {n : ℕ} (h : ∀ i < n, f i = g i) :
+    loop f n = loop g n := by
+  induction n with
+  | zero => rfl
+  | succ k ih => simp only [loop]; rw [ih (fun i hi => h i (Nat.lt_succ_of_lt hi)), h k (Nat.lt_succ_self k)]
+
+private theorem f_loop_zero (n : ℕ) : loop (fun _ => 0) n = 0 := by
+  induction n with | zero => rfl | succ k ih => simp [loop, ih]
+
+private theorem fLoopB_eq (f : ℕ → ℕ → ℕ → ℕ) (c d n acc : ℕ) :
+    fLoopB f c d n acc = acc + loop (fun b => f b c d) n := by
+  induction n generalizing acc with
+  | zero => simp [fLoopB, loop]
+  | succ k ih => rw [fLoopB, ih, loop]; change acc + f k c d + loop (fun b => f b c d) k = _; omega
+
+private theorem fLoopC_eq (f : ℕ → ℕ → ℕ → ℕ) (d n acc : ℕ) :
+    fLoopC f d n acc = acc + loop (fun c => loop (fun b => clipped f b c d) (76-3*d-2*c+1)) n := by
+  induction n generalizing acc with
+  | zero => simp [fLoopC, loop]
+  | succ c ih =>
+    dsimp only [fLoopC]; cases h : Nat.ble (c + d) 33 <;> dsimp only
+    · have hgt : ¬ c + d ≤ 33 := fun hle => by rw [Nat.ble_eq.mpr hle] at h; contradiction
+      rw [ih]; conv_rhs => rw [loop]
+      have h0 : loop (fun b => clipped f b c d) (76-3*d-2*c+1) = 0 :=
+        (f_loop_congr fun b _ => by simp [clipped, hgt]).trans (f_loop_zero _)
+      rw [h0, Nat.add_zero]
+    · have hle : c + d ≤ 33 := Nat.ble_eq.mp h
+      rw [ih, fLoopB_eq, Nat.zero_add]; conv_rhs => rw [loop]
+      have heq : loop (fun b => f b c d) (76 - 3 * d - 2 * c + 1) =
+          loop (fun b => clipped f b c d) (76 - 3 * d - 2 * c + 1) :=
+        f_loop_congr fun b _ => by simp [clipped, hle]
+      change acc + loop (fun b => f b c d) (76 - 3 * d - 2 * c + 1) + _ = _
+      rw [heq]; omega
+
+private theorem subtotal_eq_fLoopC (row : ℕ → ℕ → ℕ → ℕ) (f : ℕ → ℕ → ℕ → ℕ)
+    (hrow : ∀ b c d, f b c d = row b c d) (d : ℕ) :
+    subtotal (clipped row) d = match Nat.ble d 21 with
+      | true => fLoopC f d (Nat.add (Nat.div (Nat.sub 76 (Nat.mul 3 d)) 2) 1) 0
+      | false => 0 := by
+  unfold subtotal
+  cases h : Nat.ble d 21 <;> dsimp only
+  · have hgt : ¬ d ≤ 21 := fun hle => by rw [Nat.ble_eq.mpr hle] at h; contradiction
+    simp [hgt]
+  · have hle : d ≤ 21 := Nat.ble_eq.mp h
+    rw [if_pos hle, fLoopC_eq, Nat.zero_add]
+    refine f_loop_congr fun c _ => f_loop_congr fun b _ => ?_
+    dsimp only [clipped]; split <;> [exact (hrow b c d).symm; rfl]
+
+theorem subtotal_cap_fast (d : ℕ) : subtotal capacity d = fastSubtotalCap d := by
+  unfold capacity fastSubtotalCap
+  exact subtotal_eq_fLoopC _ fCapRow fCapRow_eq d
+
+theorem subtotal_dem_fast (m d : ℕ) : subtotal (demand m) d = fastSubtotalDem m d := by
+  unfold demand fastSubtotalDem
+  exact subtotal_eq_fLoopC _ (fDemRow m) (fDemRow_eq m) d
+
+end Aster71.Contact.JointSeed.FourthRight
+end FourthRightFast

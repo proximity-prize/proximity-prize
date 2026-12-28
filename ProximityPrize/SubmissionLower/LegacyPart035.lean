@@ -10,8 +10,8 @@ import Mathlib.RingTheory.Localization.AtPrime.Basic
 import Mathlib.RingTheory.NoetherNormalization
 import Mathlib.RingTheory.Valuation.ValuationSubring
 set_option linter.all false
-
 set_option Elab.async false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option maxHeartbeats 1600000
 
 section

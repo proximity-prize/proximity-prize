@@ -1,8 +1,10 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.SliceChartBase
+import ProximityPrize.SubmissionLower.SliceRegularity
+import ProximityPrize.SubmissionLower.SliceEmbeddings
+import ProximityPrize.SubmissionLower.SliceMarkLift
 set_option linter.all false
-
 set_option Elab.async false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -581,11 +583,20 @@ theorem of_children (h₁ : c1) (h₂ : c2) : K1_14_2_4_1.c5 := by
           (Nat.mul_le_mul_right _ (Nat.le_of_lt_succ i.isLt))).trans (Nat.le_add_left _ _)
       have hp := hD (k * q.totalDegree) (parameterClass_mem B _ hdeg)
       have hj : pieces j ≤ W := le_iSup pieces j
-      have hm : (powerSpan (F := SlopeField n) (genericLinear B) (parameterDegreeLE B D)
-          (k * q.totalDegree)).map (mulMark j) ≤ S :=
-        map_powerSpan_le (F := SlopeField n) (A := ExtendedBase B) (genericLinear B)
-          (extendBase B (r j)) (W := parameterDegreeLE B D) (U := W) hj (k * q.totalDegree)
-      apply hm
+      have hm (m : ℕ) : (powerSpan (F := SlopeField n) (genericLinear B) (parameterDegreeLE B D) m).map (mulMark j) ≤
+          powerSpan (F := SlopeField n) (genericLinear B) W m := by
+        induction m with
+        | zero => exact hj
+        | succ m ih =>
+          change ((parameterDegreeLE B D) ⊔ (powerSpan (F := SlopeField n) (genericLinear B) (parameterDegreeLE B D) m).map (LinearMap.mulLeft (SlopeField n) (genericLinear B))).map (mulMark j) ≤
+            W ⊔ (powerSpan (F := SlopeField n) (genericLinear B) W m).map (LinearMap.mulLeft (SlopeField n) (genericLinear B))
+          rw [Submodule.map_sup, ← Submodule.map_comp]
+          refine sup_le (hj.trans le_sup_left) ?_
+          rw [show (mulMark j).comp (LinearMap.mulLeft (SlopeField n) (genericLinear B)) =
+              (LinearMap.mulLeft (SlopeField n) (genericLinear B)).comp (mulMark j) from
+            LinearMap.ext fun y => mul_left_comm _ _ y, Submodule.map_comp]
+          exact (Submodule.map_mono ih).trans le_sup_right
+      apply hm (k * q.totalDegree)
       refine Submodule.mem_map.mpr ⟨_, hp, ?_⟩
       simp only [mulMark, v, LinearMap.mulLeft_apply, map_mul, map_pow]
       exact mul_comm _ _
@@ -618,6 +629,25 @@ set_option backward.isDefEq.respectTransparency false
 namespace K1_14_2_4_1_5_2
 noncomputable section
 open K1_14 K1_14_2_4 K1_14_2_4_1 K1_14_2_4_1_5
+
+private abbrev cs_L_f : Field L := inferInstance
+private abbrev cs_L_cr : CommRing L := inferInstance
+private abbrev cs_FX_f : Field FX := inferInstance
+private abbrev cs_FX_cr : CommRing FX := inferInstance
+private abbrev cs_FX_r : Ring FX := inferInstance
+private abbrev cs_FX_sr : Semiring FX := inferInstance
+private abbrev cs_SlF_f (n : ℕ) : Field (SliceField n) := inferInstance
+private abbrev cs_SlF_cr (n : ℕ) : CommRing (SliceField n) := inferInstance
+private abbrev cs_SlF_r (n : ℕ) : Ring (SliceField n) := inferInstance
+private abbrev cs_SlF_sr (n : ℕ) : Semiring (SliceField n) := inferInstance
+private abbrev cs_SpF_f (n : ℕ) : Field (SlopeField n) := inferInstance
+private abbrev cs_SpF_cr (n : ℕ) : CommRing (SlopeField n) := inferInstance
+private abbrev cs_SpF_r (n : ℕ) : Ring (SlopeField n) := inferInstance
+private abbrev cs_SpF_sr (n : ℕ) : Semiring (SlopeField n) := inferInstance
+private abbrev cs_PG_cr (n : ℕ) : CommRing (ParameterGeometry n) := inferInstance
+private abbrev cs_SR_cr (n : ℕ) : CommRing (SourceRing n) := inferInstance
+private abbrev cs_CB_cr (n : ℕ) : CommRing (ChartBaseRing n) := inferInstance
+attribute [local instance 1500] cs_L_f cs_L_cr cs_FX_f cs_FX_cr cs_FX_r cs_FX_sr cs_SlF_f cs_SlF_cr cs_SlF_r cs_SlF_sr cs_SpF_f cs_SpF_cr cs_SpF_r cs_SpF_sr cs_PG_cr cs_SR_cr cs_CB_cr
 open scoped Polynomial TensorProduct
 private def slopeInclusion (n : ℕ) : ParameterGeometry n →+* SourceRing n :=
   (MvPolynomial.rename some).toRingHom
@@ -725,6 +755,15 @@ local instance (priority := 2000) graphModule {n : ℕ} (B : Ideal (ChartBaseRin
     (show Algebra (Polynomial (SlopeField n)) (ExtendedBase B) from polynomialAction (genericLinear B))
 abbrev LocalizedBase {n : ℕ} (B : Ideal (ChartBaseRing n)) :=
   SliceField n ⊗[(Polynomial (SlopeField n))] ExtendedBase B
+
+private abbrev cs_Base_cr {n : ℕ} (B : Ideal (ChartBaseRing n)) : CommRing (Base B) := Ideal.Quotient.commRing B
+private abbrev cs_Ext_cr {n : ℕ} (B : Ideal (ChartBaseRing n)) : CommRing (ExtendedBase B) := inferInstance
+private abbrev cs_Ext_r {n : ℕ} (B : Ideal (ChartBaseRing n)) : Ring (ExtendedBase B) := inferInstance
+private abbrev cs_Ext_sr {n : ℕ} (B : Ideal (ChartBaseRing n)) : Semiring (ExtendedBase B) := inferInstance
+private abbrev cs_Loc_cr {n : ℕ} (B : Ideal (ChartBaseRing n)) : CommRing (LocalizedBase B) := inferInstance
+private abbrev cs_Loc_r {n : ℕ} (B : Ideal (ChartBaseRing n)) : Ring (LocalizedBase B) := inferInstance
+private abbrev cs_Loc_sr {n : ℕ} (B : Ideal (ChartBaseRing n)) : Semiring (LocalizedBase B) := inferInstance
+attribute [local instance 1500] cs_Base_cr cs_Ext_cr cs_Ext_r cs_Ext_sr cs_Loc_cr cs_Loc_r cs_Loc_sr
 private abbrev coordInto {n : ℕ} (B : Ideal (ChartBaseRing n)) :
     Base B →+* LocalizedBase B :=
   (Algebra.TensorProduct.includeRight (A := SliceField n)).toRingHom.comp

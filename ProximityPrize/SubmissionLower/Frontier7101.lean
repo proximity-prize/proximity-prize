@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionLower.Query7108
 import ProximityPrize.SubmissionLower.LegacyPart115
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 
 section
@@ -15,18 +14,18 @@ open Code CoreDefinitions LinearCode ToyProblem FrobeniusLocator ProximityPrize.
 open Sol1.OneCount Sol1.FiniteRowProjection
 open scoped NNReal
 noncomputable section
-abbrev A : ℕ := 178363
+abbrev A : ℕ := 178353
 abbrev I := P1.I
 abbrev K := P1.K
 abbrev Words := P1.Words
-def queryRadius : ℝ≥0 := Koala7111.radius
+def queryRadius : ℝ≥0 := Koala7112.radius
 def radius : ℝ := queryRadius
 abbrev countBudget : ℕ := 274980728111395087
 theorem threshold {s : ℕ} (h : (Fintype.card I : ℝ) * (1 - radius) ≤ s) : A ≤ s := by
   rw [IRSProfile.card_index] at h
-  exact Koala7111.threshold h
-theorem query_score : (1 - queryRadius) ^ IRSProfile.repetitions ≤ claimedError 7111 :=
-  Koala7111.query_score
+  exact Koala7112.threshold h
+theorem query_score : (1 - queryRadius) ^ IRSProfile.repetitions ≤ claimedError 7112 :=
+  Koala7112.query_score
 private theorem close_agreement_ge (f w : I → A16) (hd : (δᵣ(w, f) : ℝ) ≤ radius) :
     A ≤ agreementCard f w := by
   classical
@@ -85,7 +84,7 @@ private theorem mca_bound {cap : ℕ} (room : cap + 1 ≤ Fintype.card K)
 theorem claim_of_list_and_marks {lCap mCap : ℕ}
     (budget : mCap + lCap ≤ countBudget)
     (hList : CJ0.ScalarList A lCap) (hMarks : MarkBound mCap) :
-    ProtocolClaim 7111 225 704 := by
+    ProtocolClaim 7112 249 779 := by
   have scalarRoom : mCap + 1 ≤ Fintype.card K := by
     rw [Sol1.C64.native_field_card]
     have h : mCap ≤ countBudget := by omega
@@ -111,7 +110,7 @@ theorem claim_of_list_and_marks {lCap mCap : ℕ}
       ENNReal.ofReal_natCast, ENNReal.ofReal_div_of_pos (by positivity)] at h
     simpa using h
   refine ⟨?_, ?_, query_score⟩
-  · exact Koala7111.admissible
+  · exact Koala7112.admissible
   · change ToyProblem.certifiedGammaError IRSProfile.code queryRadius ≤ reductionTarget
     rw [← ENNReal.coe_le_coe, ToyProblem.coe_certifiedGammaError]
     calc
@@ -124,9 +123,9 @@ theorem claim_of_list_and_marks {lCap mCap : ℕ}
 
 /-- The two remaining combinatorial estimates for the 71.11 profile. -/
 theorem frontier
-    (hl : CJ0.ScalarList 178363 24349999999999999)
+    (hl : CJ0.ScalarList 178353 24349999999999999)
     (hm : MarkBound 250630728111395088) :
-    ProtocolClaim 7111 225 704 :=
+    ProtocolClaim 7112 249 779 :=
   claim_of_list_and_marks (by decide +kernel) hl hm
 
 end

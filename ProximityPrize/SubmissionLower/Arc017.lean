@@ -2,11 +2,9 @@
 import ProximityPrize.SubmissionLower.Arc016
 import Mathlib.FieldTheory.IsSepClosed
 set_option linter.all false
-
 set_option Elab.async false
 section
 set_option autoImplicit false
-set_option Elab.async false
 set_option linter.unusedSectionVars false
 
 /- AsterMixed71 -/

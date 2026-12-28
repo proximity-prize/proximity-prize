@@ -2,10 +2,9 @@ import ProximityPrize.SubmissionLower.LegacyPart219
 import ProximityPrize.SubmissionLower.LegacyPart242
 import ProximityPrize.SubmissionLower.LegacyPart243
 set_option linter.all false
-
-/- Adapted from eylonyogev’s 71.00 proof for the 178363 agreement threshold. -/
-set_option linter.unusedSectionVars false
 set_option Elab.async false
+/- Adapted from eylonyogev’s 71.00 proof for the 178353 agreement threshold. -/
+set_option linter.unusedSectionVars false
 /- RangeBanks71 -/
 section
 /- Adapted from the earlier KoalaBear short-range proof. Use all of E for both pole blocks. -/
@@ -342,8 +341,8 @@ set_option autoImplicit true
 namespace Research6969.FarSummitProfileArithmetic
 open Research6966.FarSourceArithmetic (Request fastPhase fastPhase_eq)
 open Lower6960.HelperSource (WidthGuard gain surplus gain_eq_compressed)
-abbrev agreement : ℕ := 178363
-abbrev firstHeight : ℕ := 5434
+abbrev agreement : ℕ := 178353
+abbrev firstHeight : ℕ := 5461
 abbrev heightCap : ℕ := 11304
 def value (q:Request) (h:ℕ) : ℤ :=
   (fastPhase q.bank.shape agreement h q.reserve q.slope q.excess q.seed 0-
@@ -361,6 +360,63 @@ structure Checked (q:Request) : Prop where
   narrow : q.bank.shape.J<131071-(firstHeight+1)
   positive : 0<value q firstHeight
   increases : value q firstHeight≤value q (firstHeight+1)
+
+private def cbvSBB (x : ℕ) (k : ℕ → Bool) : Bool :=
+  match Nat.add x 1 with
+  | 0 => false
+  | n + 1 => k n
+
+private theorem cbvSBB_eq (x : ℕ) (k : ℕ → Bool) : cbvSBB x k = k x := rfl
+
+def checkBothNat (q : Request) : Bool :=
+  let s := q.bank.shape
+  let r := q.reserve
+  let d := q.slope
+  let c := q.excess
+  let v := q.seed
+  cbvSBB (Nat.sub (fastPhase s agreement firstHeight r d c v 0)
+                  (fastPhase s agreement firstHeight r d c v 1)) fun g0 =>
+  cbvSBB (P1_7.debit firstHeight q.bank) fun d0 =>
+  match Nat.blt d0 g0 with
+  | false => false
+  | true =>
+    let g1 := Nat.sub (fastPhase s agreement (firstHeight + 1) r d c v 0)
+                      (fastPhase s agreement (firstHeight + 1) r d c v 1)
+    let d1 := P1_7.debit (firstHeight + 1) q.bank
+    Nat.ble (Nat.add g0 d1) (Nat.add g1 d0)
+
+theorem checkBothNat_sound {q : Request} (h : checkBothNat q = true) :
+    0 < value q firstHeight ∧ value q firstHeight ≤ value q (firstHeight + 1) := by
+  unfold checkBothNat at h
+  simp only [cbvSBB_eq] at h
+  cases hlt : Nat.blt (P1_7.debit firstHeight q.bank)
+      (Nat.sub (fastPhase q.bank.shape agreement firstHeight q.reserve q.slope q.excess q.seed 0)
+               (fastPhase q.bank.shape agreement firstHeight q.reserve q.slope q.excess q.seed 1))
+  · rw [hlt] at h; cases h
+  · rw [hlt] at h
+    have h1 : P1_7.debit firstHeight q.bank <
+        fastPhase q.bank.shape agreement firstHeight q.reserve q.slope q.excess q.seed 0 -
+        fastPhase q.bank.shape agreement firstHeight q.reserve q.slope q.excess q.seed 1 :=
+      Nat.blt_eq.mp hlt
+    have h2 : (fastPhase q.bank.shape agreement firstHeight q.reserve q.slope q.excess q.seed 0 -
+        fastPhase q.bank.shape agreement firstHeight q.reserve q.slope q.excess q.seed 1) +
+        P1_7.debit (firstHeight + 1) q.bank ≤
+        (fastPhase q.bank.shape agreement (firstHeight + 1) q.reserve q.slope q.excess q.seed 0 -
+        fastPhase q.bank.shape agreement (firstHeight + 1) q.reserve q.slope q.excess q.seed 1) +
+        P1_7.debit firstHeight q.bank :=
+      Nat.ble_eq.mp h
+    unfold value
+    constructor <;> omega
+
+theorem Checked.mkFast {q : Request}
+    (rank : P3_7_1.BankOK q.bank)
+    (width : WidthGuard q.bank agreement firstHeight q.reserve)
+    (reserve_fit : 2 * q.reserve ≤ q.bank.shape.B)
+    (positive_slope : 0 < q.slope)
+    (narrow : q.bank.shape.J < 131071 - (firstHeight + 1))
+    (both : checkBothNat q = true) : Checked q :=
+  let h := checkBothNat_sound both
+  ⟨rank, width, reserve_fit, positive_slope, narrow, h.1, h.2⟩
 theorem Checked.gain_all {q:Request} (cert:Checked q) {h:ℕ} (lo:firstHeight≤h) (hi:h≤heightCap) :
     WidthGuard q.bank agreement h q.reserve ∧
     P1_7.debit h q.bank<gain q.bank.shape agreement h q.reserve q.slope q.excess q.seed := by
@@ -388,451 +444,273 @@ open Research6966.FarSourceData (helper)
 open KSummit (free)
 open KSummit (rescue)
 open Lower6960
-theorem free0 : Checked (free 0) := by
-  refine ⟨KSummit.freeRank 0, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem free1 : Checked (free 1) := by
-  refine ⟨KSummit.freeRank 1, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem free2 : Checked (free 2) := by
-  refine ⟨KSummit.freeRank 2, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem free3 : Checked (free 3) := by
-  refine ⟨KSummit.freeRank 3, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem free4 : Checked (free 4) := by
-  refine ⟨KSummit.freeRank 4, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem free5 : Checked (free 5) := by
-  refine ⟨KSummit.freeRank 5, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem free6 : Checked (free 6) := by
-  refine ⟨KSummit.freeRank 6, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem free7 : Checked (free 7) := by
-  refine ⟨KSummit.freeRank 7, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem free8 : Checked (free 8) := by
-  refine ⟨KSummit.freeRank 8, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem free9 : Checked (free 9) := by
-  refine ⟨KSummit.freeRank 9, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem free10 : Checked (free 10) := by
-  refine ⟨KSummit.freeRank 10, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem free11 : Checked (free 11) := by
-  refine ⟨KSummit.freeRank 11, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem free12 : Checked (free 12) := by
-  refine ⟨KSummit.freeRank 12, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem free13 : Checked (free 13) := by
-  refine ⟨KSummit.freeRank 13, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem free14 : Checked (free 14) := by
-  refine ⟨KSummit.freeRank 14, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem free15 : Checked (free 15) := by
-  refine ⟨KSummit.freeRank 15, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem free16 : Checked (free 16) := by
-  refine ⟨KSummit.freeRank 16, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem helper_twoSlopes : Checked (helper .twoSlopes) := by
-  refine ⟨Lower6960.HelperSource.helper_bank_checked, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem helper_seedBoundary : Checked (helper .seedBoundary) := by
-  refine ⟨Lower6960.HelperSource.helper_bank_checked, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem helper_mixedBoundary : Checked (helper .mixedBoundary) := by
-  refine ⟨Lower6960.HelperSource.helper_bank_checked, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem helper_jetBoundary : Checked (helper .jetBoundary) := by
-  refine ⟨Lower6960.HelperSource.helper_bank_checked, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue0_0 : Checked (rescue 0 0) := by
-  refine ⟨KSummit.rank 0 0, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue0_1 : Checked (rescue 0 1) := by
-  refine ⟨KSummit.rank 0 1, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue0_2 : Checked (rescue 0 2) := by
-  refine ⟨KSummit.rank 0 2, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue0_3 : Checked (rescue 0 3) := by
-  refine ⟨KSummit.rank 0 3, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue0_4 : Checked (rescue 0 4) := by
-  refine ⟨KSummit.rank 0 4, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue0_5 : Checked (rescue 0 5) := by
-  refine ⟨KSummit.rank 0 5, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue0_6 : Checked (rescue 0 6) := by
-  refine ⟨KSummit.rank 0 6, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue0_7 : Checked (rescue 0 7) := by
-  refine ⟨KSummit.rank 0 7, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue0_8 : Checked (rescue 0 8) := by
-  refine ⟨KSummit.rank 0 8, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue0_9 : Checked (rescue 0 9) := by
-  refine ⟨KSummit.rank 0 9, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue0_10 : Checked (rescue 0 10) := by
-  refine ⟨KSummit.rank 0 10, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue0_11 : Checked (rescue 0 11) := by
-  refine ⟨KSummit.rank 0 11, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue0_12 : Checked (rescue 0 12) := by
-  refine ⟨KSummit.rank 0 12, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue0_13 : Checked (rescue 0 13) := by
-  refine ⟨KSummit.rank 0 13, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue0_14 : Checked (rescue 0 14) := by
-  refine ⟨KSummit.rank 0 14, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue0_15 : Checked (rescue 0 15) := by
-  refine ⟨KSummit.rank 0 15, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue0_16 : Checked (rescue 0 16) := by
-  refine ⟨KSummit.rank 0 16, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue1_0 : Checked (rescue 1 0) := by
-  refine ⟨KSummit.rank 1 0, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue1_1 : Checked (rescue 1 1) := by
-  refine ⟨KSummit.rank 1 1, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue1_2 : Checked (rescue 1 2) := by
-  refine ⟨KSummit.rank 1 2, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue1_3 : Checked (rescue 1 3) := by
-  refine ⟨KSummit.rank 1 3, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue1_4 : Checked (rescue 1 4) := by
-  refine ⟨KSummit.rank 1 4, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue1_5 : Checked (rescue 1 5) := by
-  refine ⟨KSummit.rank 1 5, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue1_6 : Checked (rescue 1 6) := by
-  refine ⟨KSummit.rank 1 6, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue1_7 : Checked (rescue 1 7) := by
-  refine ⟨KSummit.rank 1 7, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue1_8 : Checked (rescue 1 8) := by
-  refine ⟨KSummit.rank 1 8, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue1_9 : Checked (rescue 1 9) := by
-  refine ⟨KSummit.rank 1 9, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue1_10 : Checked (rescue 1 10) := by
-  refine ⟨KSummit.rank 1 10, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue1_11 : Checked (rescue 1 11) := by
-  refine ⟨KSummit.rank 1 11, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue1_12 : Checked (rescue 1 12) := by
-  refine ⟨KSummit.rank 1 12, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue1_13 : Checked (rescue 1 13) := by
-  refine ⟨KSummit.rank 1 13, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue1_14 : Checked (rescue 1 14) := by
-  refine ⟨KSummit.rank 1 14, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue1_15 : Checked (rescue 1 15) := by
-  refine ⟨KSummit.rank 1 15, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue1_16 : Checked (rescue 1 16) := by
-  refine ⟨KSummit.rank 1 16, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_0 : Checked (rescue 2 0) := by
-  refine ⟨KSummit.rank 2 0, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_1 : Checked (rescue 2 1) := by
-  refine ⟨KSummit.rank 2 1, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_2 : Checked (rescue 2 2) := by
-  refine ⟨KSummit.rank 2 2, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_3 : Checked (rescue 2 3) := by
-  refine ⟨KSummit.rank 2 3, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_4 : Checked (rescue 2 4) := by
-  refine ⟨KSummit.rank 2 4, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_5 : Checked (rescue 2 5) := by
-  refine ⟨KSummit.rank 2 5, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_6 : Checked (rescue 2 6) := by
-  refine ⟨KSummit.rank 2 6, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_7 : Checked (rescue 2 7) := by
-  refine ⟨KSummit.rank 2 7, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_8 : Checked (rescue 2 8) := by
-  refine ⟨KSummit.rank 2 8, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_9 : Checked (rescue 2 9) := by
-  refine ⟨KSummit.rank 2 9, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_10 : Checked (rescue 2 10) := by
-  refine ⟨KSummit.rank 2 10, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_11 : Checked (rescue 2 11) := by
-  refine ⟨KSummit.rank 2 11, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_12 : Checked (rescue 2 12) := by
-  refine ⟨KSummit.rank 2 12, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_13 : Checked (rescue 2 13) := by
-  refine ⟨KSummit.rank 2 13, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_14 : Checked (rescue 2 14) := by
-  refine ⟨KSummit.rank 2 14, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_15 : Checked (rescue 2 15) := by
-  refine ⟨KSummit.rank 2 15, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue2_16 : Checked (rescue 2 16) := by
-  refine ⟨KSummit.rank 2 16, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue3_0 : Checked (rescue 3 0) := by
-  refine ⟨KSummit.rank 3 0, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue3_1 : Checked (rescue 3 1) := by
-  refine ⟨KSummit.rank 3 1, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue3_2 : Checked (rescue 3 2) := by
-  refine ⟨KSummit.rank 3 2, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue3_3 : Checked (rescue 3 3) := by
-  refine ⟨KSummit.rank 3 3, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue3_4 : Checked (rescue 3 4) := by
-  refine ⟨KSummit.rank 3 4, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue3_5 : Checked (rescue 3 5) := by
-  refine ⟨KSummit.rank 3 5, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue3_6 : Checked (rescue 3 6) := by
-  refine ⟨KSummit.rank 3 6, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue3_7 : Checked (rescue 3 7) := by
-  refine ⟨KSummit.rank 3 7, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue3_8 : Checked (rescue 3 8) := by
-  refine ⟨KSummit.rank 3 8, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue3_9 : Checked (rescue 3 9) := by
-  refine ⟨KSummit.rank 3 9, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue3_10 : Checked (rescue 3 10) := by
-  refine ⟨KSummit.rank 3 10, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue3_11 : Checked (rescue 3 11) := by
-  refine ⟨KSummit.rank 3 11, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue3_12 : Checked (rescue 3 12) := by
-  refine ⟨KSummit.rank 3 12, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue3_13 : Checked (rescue 3 13) := by
-  refine ⟨KSummit.rank 3 13, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue3_14 : Checked (rescue 3 14) := by
-  refine ⟨KSummit.rank 3 14, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue3_15 : Checked (rescue 3 15) := by
-  refine ⟨KSummit.rank 3 15, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
-theorem rescue3_16 : Checked (rescue 3 16) := by
-  refine ⟨KSummit.rank 3 16, (by unfold Lower6960.HelperSource.WidthGuard; decide),
-    (by decide), (by decide), (by decide), ?_, ?_⟩
-  · decide +kernel
-  · decide +kernel
+theorem free0 : Checked (free 0) :=
+  Checked.mkFast (KSummit.freeRank 0) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem free1 : Checked (free 1) :=
+  Checked.mkFast (KSummit.freeRank 1) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem free2 : Checked (free 2) :=
+  Checked.mkFast (KSummit.freeRank 2) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem free3 : Checked (free 3) :=
+  Checked.mkFast (KSummit.freeRank 3) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem free4 : Checked (free 4) :=
+  Checked.mkFast (KSummit.freeRank 4) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem free5 : Checked (free 5) :=
+  Checked.mkFast (KSummit.freeRank 5) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem free6 : Checked (free 6) :=
+  Checked.mkFast (KSummit.freeRank 6) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem free7 : Checked (free 7) :=
+  Checked.mkFast (KSummit.freeRank 7) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem free8 : Checked (free 8) :=
+  Checked.mkFast (KSummit.freeRank 8) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem free9 : Checked (free 9) :=
+  Checked.mkFast (KSummit.freeRank 9) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem free10 : Checked (free 10) :=
+  Checked.mkFast (KSummit.freeRank 10) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem free11 : Checked (free 11) :=
+  Checked.mkFast (KSummit.freeRank 11) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem free12 : Checked (free 12) :=
+  Checked.mkFast (KSummit.freeRank 12) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem free13 : Checked (free 13) :=
+  Checked.mkFast (KSummit.freeRank 13) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem free14 : Checked (free 14) :=
+  Checked.mkFast (KSummit.freeRank 14) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem free15 : Checked (free 15) :=
+  Checked.mkFast (KSummit.freeRank 15) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem free16 : Checked (free 16) :=
+  Checked.mkFast (KSummit.freeRank 16) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem helper_twoSlopes : Checked (helper .twoSlopes) :=
+  Checked.mkFast (Lower6960.HelperSource.helper_bank_checked) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem helper_seedBoundary : Checked (helper .seedBoundary) :=
+  Checked.mkFast (Lower6960.HelperSource.helper_bank_checked) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem helper_mixedBoundary : Checked (helper .mixedBoundary) :=
+  Checked.mkFast (Lower6960.HelperSource.helper_bank_checked) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem helper_jetBoundary : Checked (helper .jetBoundary) :=
+  Checked.mkFast (Lower6960.HelperSource.helper_bank_checked) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue0_0 : Checked (rescue 0 0) :=
+  Checked.mkFast (KSummit.rank 0 0) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue0_1 : Checked (rescue 0 1) :=
+  Checked.mkFast (KSummit.rank 0 1) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue0_2 : Checked (rescue 0 2) :=
+  Checked.mkFast (KSummit.rank 0 2) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue0_3 : Checked (rescue 0 3) :=
+  Checked.mkFast (KSummit.rank 0 3) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue0_4 : Checked (rescue 0 4) :=
+  Checked.mkFast (KSummit.rank 0 4) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue0_5 : Checked (rescue 0 5) :=
+  Checked.mkFast (KSummit.rank 0 5) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue0_6 : Checked (rescue 0 6) :=
+  Checked.mkFast (KSummit.rank 0 6) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue0_7 : Checked (rescue 0 7) :=
+  Checked.mkFast (KSummit.rank 0 7) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue0_8 : Checked (rescue 0 8) :=
+  Checked.mkFast (KSummit.rank 0 8) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue0_9 : Checked (rescue 0 9) :=
+  Checked.mkFast (KSummit.rank 0 9) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue0_10 : Checked (rescue 0 10) :=
+  Checked.mkFast (KSummit.rank 0 10) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue0_11 : Checked (rescue 0 11) :=
+  Checked.mkFast (KSummit.rank 0 11) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue0_12 : Checked (rescue 0 12) :=
+  Checked.mkFast (KSummit.rank 0 12) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue0_13 : Checked (rescue 0 13) :=
+  Checked.mkFast (KSummit.rank 0 13) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue0_14 : Checked (rescue 0 14) :=
+  Checked.mkFast (KSummit.rank 0 14) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue0_15 : Checked (rescue 0 15) :=
+  Checked.mkFast (KSummit.rank 0 15) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue0_16 : Checked (rescue 0 16) :=
+  Checked.mkFast (KSummit.rank 0 16) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue1_0 : Checked (rescue 1 0) :=
+  Checked.mkFast (KSummit.rank 1 0) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue1_1 : Checked (rescue 1 1) :=
+  Checked.mkFast (KSummit.rank 1 1) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue1_2 : Checked (rescue 1 2) :=
+  Checked.mkFast (KSummit.rank 1 2) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue1_3 : Checked (rescue 1 3) :=
+  Checked.mkFast (KSummit.rank 1 3) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue1_4 : Checked (rescue 1 4) :=
+  Checked.mkFast (KSummit.rank 1 4) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue1_5 : Checked (rescue 1 5) :=
+  Checked.mkFast (KSummit.rank 1 5) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue1_6 : Checked (rescue 1 6) :=
+  Checked.mkFast (KSummit.rank 1 6) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue1_7 : Checked (rescue 1 7) :=
+  Checked.mkFast (KSummit.rank 1 7) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue1_8 : Checked (rescue 1 8) :=
+  Checked.mkFast (KSummit.rank 1 8) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue1_9 : Checked (rescue 1 9) :=
+  Checked.mkFast (KSummit.rank 1 9) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue1_10 : Checked (rescue 1 10) :=
+  Checked.mkFast (KSummit.rank 1 10) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue1_11 : Checked (rescue 1 11) :=
+  Checked.mkFast (KSummit.rank 1 11) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue1_12 : Checked (rescue 1 12) :=
+  Checked.mkFast (KSummit.rank 1 12) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue1_13 : Checked (rescue 1 13) :=
+  Checked.mkFast (KSummit.rank 1 13) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue1_14 : Checked (rescue 1 14) :=
+  Checked.mkFast (KSummit.rank 1 14) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue1_15 : Checked (rescue 1 15) :=
+  Checked.mkFast (KSummit.rank 1 15) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue1_16 : Checked (rescue 1 16) :=
+  Checked.mkFast (KSummit.rank 1 16) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue2_0 : Checked (rescue 2 0) :=
+  Checked.mkFast (KSummit.rank 2 0) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue2_1 : Checked (rescue 2 1) :=
+  Checked.mkFast (KSummit.rank 2 1) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue2_2 : Checked (rescue 2 2) :=
+  Checked.mkFast (KSummit.rank 2 2) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue2_3 : Checked (rescue 2 3) :=
+  Checked.mkFast (KSummit.rank 2 3) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue2_4 : Checked (rescue 2 4) :=
+  Checked.mkFast (KSummit.rank 2 4) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue2_5 : Checked (rescue 2 5) :=
+  Checked.mkFast (KSummit.rank 2 5) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue2_6 : Checked (rescue 2 6) :=
+  Checked.mkFast (KSummit.rank 2 6) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue2_7 : Checked (rescue 2 7) :=
+  Checked.mkFast (KSummit.rank 2 7) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue2_8 : Checked (rescue 2 8) :=
+  Checked.mkFast (KSummit.rank 2 8) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue2_9 : Checked (rescue 2 9) :=
+  Checked.mkFast (KSummit.rank 2 9) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue2_10 : Checked (rescue 2 10) :=
+  Checked.mkFast (KSummit.rank 2 10) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue2_11 : Checked (rescue 2 11) :=
+  Checked.mkFast (KSummit.rank 2 11) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue2_12 : Checked (rescue 2 12) :=
+  Checked.mkFast (KSummit.rank 2 12) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue2_13 : Checked (rescue 2 13) :=
+  Checked.mkFast (KSummit.rank 2 13) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue2_14 : Checked (rescue 2 14) :=
+  Checked.mkFast (KSummit.rank 2 14) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue2_15 : Checked (rescue 2 15) :=
+  Checked.mkFast (KSummit.rank 2 15) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue2_16 : Checked (rescue 2 16) :=
+  Checked.mkFast (KSummit.rank 2 16) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue3_0 : Checked (rescue 3 0) :=
+  Checked.mkFast (KSummit.rank 3 0) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue3_1 : Checked (rescue 3 1) :=
+  Checked.mkFast (KSummit.rank 3 1) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue3_2 : Checked (rescue 3 2) :=
+  Checked.mkFast (KSummit.rank 3 2) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue3_3 : Checked (rescue 3 3) :=
+  Checked.mkFast (KSummit.rank 3 3) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue3_4 : Checked (rescue 3 4) :=
+  Checked.mkFast (KSummit.rank 3 4) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue3_5 : Checked (rescue 3 5) :=
+  Checked.mkFast (KSummit.rank 3 5) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue3_6 : Checked (rescue 3 6) :=
+  Checked.mkFast (KSummit.rank 3 6) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue3_7 : Checked (rescue 3 7) :=
+  Checked.mkFast (KSummit.rank 3 7) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue3_8 : Checked (rescue 3 8) :=
+  Checked.mkFast (KSummit.rank 3 8) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue3_9 : Checked (rescue 3 9) :=
+  Checked.mkFast (KSummit.rank 3 9) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue3_10 : Checked (rescue 3 10) :=
+  Checked.mkFast (KSummit.rank 3 10) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue3_11 : Checked (rescue 3 11) :=
+  Checked.mkFast (KSummit.rank 3 11) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue3_12 : Checked (rescue 3 12) :=
+  Checked.mkFast (KSummit.rank 3 12) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue3_13 : Checked (rescue 3 13) :=
+  Checked.mkFast (KSummit.rank 3 13) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue3_14 : Checked (rescue 3 14) :=
+  Checked.mkFast (KSummit.rank 3 14) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue3_15 : Checked (rescue 3 15) :=
+  Checked.mkFast (KSummit.rank 3 15) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
+theorem rescue3_16 : Checked (rescue 3 16) :=
+  Checked.mkFast (KSummit.rank 3 16) (by unfold Lower6960.HelperSource.WidthGuard; decide)
+    (by decide) (by decide) (by decide) (by decide +kernel)
 theorem free_checked (i : Fin 17) : Checked (free i) := by
   fin_cases i
   · exact free0
@@ -947,11 +825,11 @@ theorem shape_guards (i : Fin 17) :
     0<(bank i).shape.J ∧ (bank i).shape.J≤(bank i).shape.B ∧
       (bank i).shape.B<K1.p ∧ (bank i).shape.U<K1.p ∧ (bank i).shape.m*agreement<K1.p := by
   fin_cases i <;> decide +kernel
-theorem cutoff_fit {h : ℕ} (lo : 5434≤h) (hi : h≤11304) (i : Fin 17) :
+theorem cutoff_fit {h : ℕ} (lo : 5461≤h) (hi : h≤11304) (i : Fin 17) :
     cutoff h i+2*h*(reserve i)<(bank i).shape.m*agreement :=
   FreeSource.buffered_fit _ _ _ _ ((free_checked i).window lo hi)
 theorem free_rows {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 5434≤h) (hi : h≤11304) (i : Fin 17) :
+    (lo : 5461≤h) (hi : h≤11304) (i : Fin 17) :
     ∃ P ∈ evaluated Crt word (bank i).shape (cutoff h i), P≠0 := by
   have cert := free_checked i
   have positive := cert.gain lo hi
@@ -974,10 +852,10 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1200000
 abbrev helperBank := HelperSource.helperBank
 def helperCutoff (h : ℕ) : ℕ := cutoffCount helperBank.shape agreement h 10-1
-theorem helper_width {h : ℕ} (lo : 5434≤h) (hi : h≤11304) : WidthGuard helperBank agreement h 10 :=
+theorem helper_width {h : ℕ} (lo : 5461≤h) (hi : h≤11304) : WidthGuard helperBank agreement h 10 :=
   (helper_checked .twoSlopes).window lo hi
 theorem helper_avoids {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 5434≤h) (hi : h≤11304) (test : HelperTest) {G : Jet} (irr : Irreducible G)
+    (lo : 5461≤h) (hi : h≤11304) (test : HelperTest) {G : Jet} (irr : Irreducible G)
     (seeded : UsesSeed G) (slope : test.slope≤G.natDegree) (seed : test.seed≤seedDegree G)
     (excess : G.natDegree+test.excess≤jetDegree G) :
     ∃ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), ¬G∣Q := by
@@ -986,7 +864,7 @@ theorem helper_avoids {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I 
     (by omega) (by omega) cert.positive_slope cert.rank.nodes cert.rank.moment.1 cert.rank.moment.2
     (by decide) (cert.window lo hi) (cert.gain lo hi) irr seeded slope seed excess
 theorem helper_nonzero {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 5434≤h) (hi : h≤11304) :
+    (lo : 5461≤h) (hi : h≤11304) :
     ∃ P ∈ evaluated Crt word helperBank.shape (helperCutoff h), P≠0 := by
   have cert := helper_checked .twoSlopes
   have sup := HelperSource.crt_supply Crt word helperBank agreement 10 2 0 1 (by omega) (by omega)
@@ -999,7 +877,7 @@ private theorem shape_lower_bound {G : Jet} (nz : G≠0) : G.natDegree≤jetDegr
   have cap := (jetDegree_le G _).1 le_rfl _ _ coeff
   omega
 theorem helper_common_caps {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 5434≤h) (hi : h≤11304) {G : Jet} (irr : Irreducible G)
+    (lo : 5461≤h) (hi : h≤11304) {G : Jet} (irr : Irreducible G)
     (seeded : UsesSeed G) (slope : 0<G.natDegree)
     (common : ∀ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), G∣Q) :
     G.natDegree=1 ∧ 1≤jetDegree G ∧ jetDegree G≤7 ∧
@@ -1028,7 +906,7 @@ theorem helper_common_caps {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : 
     exact not_test .mixedBoundary (by change 1≤G.natDegree; omega) (by change 79≤seedDegree G; omega)
       (by change G.natDegree+1≤jetDegree G; omega)
 theorem helper_not_two {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 5434≤h) (hi : h≤11304) {G H : Jet} (g : Irreducible G) (i : Irreducible H)
+    (lo : 5461≤h) (hi : h≤11304) {G H : Jet} (g : Irreducible G) (i : Irreducible H)
     (cop : IsRelPrime G H) (gs : 0<G.natDegree) (hs : 0<H.natDegree)
     (gu : UsesSeed G) (hu : UsesSeed H)
     (allG : ∀ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), G∣Q)
@@ -1068,11 +946,11 @@ theorem shape_guards (rect : Fin 4) (i : Fin 17) :
     0<(bank rect i).shape.J ∧ (bank rect i).shape.J≤(bank rect i).shape.B ∧
       (bank rect i).shape.B<K1.p ∧ (bank rect i).shape.U<K1.p ∧ (bank rect i).shape.m*agreement<K1.p := by
   fin_cases rect <;> fin_cases i <;> decide +kernel
-theorem cutoff_fit {h : ℕ} (lo : 5434≤h) (hi : h≤11304) (rect : Fin 4) (i : Fin 17) :
+theorem cutoff_fit {h : ℕ} (lo : 5461≤h) (hi : h≤11304) (rect : Fin 4) (i : Fin 17) :
     cutoff h rect i+2*h*(reserve i)<(bank rect i).shape.m*agreement :=
   FreeSource.buffered_fit _ _ _ _ ((rescue_checked rect i).window lo hi)
 theorem rescue_row {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 5434≤h) (hi : h≤11304) (rect : Fin 4) (i : Fin 17) {G : Jet}
+    (lo : 5461≤h) (hi : h≤11304) (rect : Fin 4) (i : Fin 17) {G : Jet}
     (irr : Irreducible G) (seeded : UsesSeed G) (slope : 1≤G.natDegree)
     (hs : seed rect≤seedDegree G) (hj : G.natDegree+excess rect≤jetDegree G) :
     ∃ Q ∈ evaluated Crt word (bank rect i).shape (cutoff h rect i), ¬G∣Q := by
@@ -1100,7 +978,7 @@ private theorem fits_rectangle {j u : ℕ} (loJ : 1≤j) (hiJ : j≤7)
     change 1≤j ∧ j≤1 ∧ 20≤u ∧ u≤85
     omega
 theorem exceptional_rows {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 5434≤h) (hi : h≤11304) {G : Jet} (irr : Irreducible G) (seeded : UsesSeed G)
+    (lo : 5461≤h) (hi : h≤11304) {G : Jet} (irr : Irreducible G) (seeded : UsesSeed G)
     (slope : 0<G.natDegree)
     (common : ∀ P ∈ evaluated Crt word FarSummitHelperSource.helperBank.shape (FarSummitHelperSource.helperCutoff h), G∣P)
     (notSmall : ¬ (K1_14_2_2_2_1.jetDegree G ≤ 1 ∧ K1_14_2_2_2_1.seedDegree G ≤ 19)) :
@@ -1136,7 +1014,7 @@ open K1_14_2_2_3 (shiftedWord)
 open P0_10R_1 (seed_projection section_bound component_height)
 open P1_7_4_1 (irreducible_cut)
 abbrev Model (u : P1.Words) (deleted : Finset I) := P1.ModelAt 11304 u deleted
-abbrev Family {u deleted} (M : Model u deleted) (Γ : Finset K) := P1.FamilyAt 178363 M Γ
+abbrev Family {u deleted} (M : Model u deleted) (Γ : Finset K) := P1.FamilyAt 178353 M Γ
 def word {u deleted} (M : Model u deleted) : I→L := fun i => algebraMap K L (M.word i)
 def OnMark {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     (A : Ideal Ambient) (γ : K) : Prop := OnJet A (M.label γ) (F.scalar γ)
@@ -1157,7 +1035,7 @@ theorem contact_at_mark {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ))
     {s : Shape} {W r : ℕ} {P : Jet} (inside : P∈evaluated Crt (word M) s W)
-    (width : W+2*M.E.natDegree*r<s.m*178363)
+    (width : W+2*M.E.natDegree*r<s.m*178353)
     (γ : K) (hγ : γ∈Γ) :
     Native (RingHom.ker (jetMarkHom (M.label γ) (F.scalar γ))) (r+1) P := by
   let B := F.mark γ hγ
@@ -1408,7 +1286,7 @@ structure Run {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
       ∀ γ∈Γ,jetAt C (M.label γ) (F.scalar γ)=0
 theorem prepare {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.E.natDegree} (Crt : CRTLift D)
-    (lo : 5434≤M.E.natDegree) (hi : M.E.natDegree≤11304)
+    (lo : 5461≤M.E.natDegree) (hi : M.E.natDegree≤11304)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (common : PrefixRows.Common
@@ -1459,14 +1337,14 @@ open scoped Classical
 open HighCore82258_3 (envelope_caps)
 open K1_14_2_2_7 (seed_value_eq)
 def terminalShape : Shape := ⟨2407,3400,663,420000⟩
-def terminalCutoff : ℕ := terminalShape.m*178363-1
+def terminalCutoff : ℕ := terminalShape.m*178353-1
 def TerminalFits (s : Shape) : Prop :=
   0<s.m ∧ s.B≤terminalShape.B ∧ s.J≤terminalShape.J ∧ s.U≤terminalShape.U
 def TerminalPass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L) (J : Ideal Ambient) : Prop :=
-  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*178363-1),toJet P∈J
+  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*178353-1),toJet P∈J
 theorem terminal_failure {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L)
     {J : Ideal Ambient} (failed : ¬ TerminalPass Crt w J) :
-    ∃ (s : Shape) (P : Jet), 0<s.m ∧ P∈evaluated Crt w s (s.m*178363-1) ∧
+    ∃ (s : Shape) (P : Jet), 0<s.m ∧ P∈evaluated Crt w s (s.m*178353-1) ∧
       RowCaps P terminalShape ∧ toJet P∉J := by
   classical
   unfold TerminalPass at failed
@@ -1545,7 +1423,7 @@ theorem Run.marked_cutter {u deleted} {M : Model u deleted} {Γ} {F : Family M �
     intro γ hγ
     apply zero_of_contact (r:=0)
     exact contact_at_mark F Crt noPole residues inside
-      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<178363)) (by decide : 0<1)) γ hγ
+      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<178353)) (by decide : 0<1)) γ hγ
 private theorem mark_on_cut {J : Ideal Ambient} {P : Jet} {z : K} {S : (Polynomial K)}
     (on : OnJet J z S) (zero : jetAt P z S=0) :
     ∃ Q∈cutComponents J P,OnJet Q z S := by
@@ -1636,7 +1514,7 @@ def OnSurface {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     (q : Surface) (γ : K) : Prop :=
   ∀ P∈q.asIdeal,jetAt P (M.label γ) (F.scalar γ)=0
 def SurfacePass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L) (q : Surface) : Prop :=
-  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*178363-1),P∈q.asIdeal
+  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*178353-1),P∈q.asIdeal
 theorem SurfacePass.original {h : ℕ} {D : PoleData h} {Crt : CRTLift D} {w : I→L}
     {q : Surface} (pass : SurfacePass Crt w q) :
     ∀ P∈evaluated Crt w terminalShape terminalCutoff,P∈q.asIdeal :=
@@ -1850,7 +1728,7 @@ theorem Run.joint_bill {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     (R.joint_bill_with_final rank cut)
 theorem inventory {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.E.natDegree} (Crt : CRTLift D)
-    (lo : 5434≤M.E.natDegree) (hi : M.E.natDegree≤11304)
+    (lo : 5461≤M.E.natDegree) (hi : M.E.natDegree≤11304)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (common : PrefixRows.Common

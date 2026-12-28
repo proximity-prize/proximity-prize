@@ -2,12 +2,11 @@
 import ProximityPrize.SubmissionLower.BevelSieve
 import ProximityPrize.SubmissionLower.Slateord8_17
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section CrestScale
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -99,7 +98,6 @@ end CrestScale
 
 section CrestRoot
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -201,7 +199,6 @@ end CrestRoot
 
 section CrestBound
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false

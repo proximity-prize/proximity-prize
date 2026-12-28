@@ -28,13 +28,11 @@ import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
 import Mathlib.RingTheory.Nullstellensatz
 import Mathlib.RingTheory.PrincipalIdealDomain
 set_option linter.all false
-
 set_option Elab.async false
-
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 section GroupLegacyPart105
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -594,7 +592,6 @@ end GroupLegacyPart105
 section GroupLegacyPart106
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -828,7 +825,6 @@ end GroupLegacyPart106
 section GroupLegacyPart107
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -1617,7 +1613,6 @@ end GroupLegacyPart107
 section GroupLegacyPart108
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -2068,7 +2063,6 @@ end GroupLegacyPart108
 section GroupLegacyPart109
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -2362,7 +2356,8 @@ theorem fibre_trace_det_associated (δ : Plane k)
     exact d
   have eq := congrArg Matrix.det (gram_reduces_on_fibre z b bf u g red gen one patch)
   have det : j D=(Algebra.traceMatrix (Polynomial k) b).det := (RingHom.map_det j _).trans eq
-  exact ⟨b,det ▸ (dvd_dvd_iff_associated.mp ⟨rev,map_dvd j divides⟩)⟩
+  have h : Associated (j D) (j δ) := dvd_dvd_iff_associated.mp ⟨rev, map_dvd j divides⟩
+  exact ⟨b, Eq.mp (congrArg (fun x => Associated x (j δ)) det) h⟩
 end
 end Lower6960.CollisionTame
 end
@@ -2377,71 +2372,71 @@ open Polynomial Matrix LaurentPolynomial LineEuler Module
 open scoped Polynomial Matrix BigOperators
 variable {k E ι : Type*} [Field k] [Field E] [Algebra (Laurent k) E]
   [Fintype ι] [DecidableEq ι]
-theorem trace_matrix_on_torus (s : Bool) (b : Basis ι (Polynomial k) (chartOrder (k:=k) (E:=E) s)) :
-    (Algebra.traceMatrix (Polynomial k) b).map (chartEmbedding s (k:=k))=
-      Algebra.traceMatrix (Laurent k) (localBasis s b) := by
-  have tr (x : chartOrder (k:=k) (E:=E) s) : chartEmbedding s (Algebra.trace (Polynomial k) _ x)=
-      Algebra.trace (Laurent k) _ (chartOrderMap s x) := by
-    rw [Algebra.trace_eq_matrix_trace b,Algebra.trace_eq_matrix_trace (localBasis s b)]
+
+private theorem trace_push_basis {U M : Type*} [CommRing U] [CommRing M]
+    [Algebra (Polynomial k) U] [Algebra (Laurent k) M]
+    (s : Bool) (b : Basis ι (Polynomial k) U) (B : Basis ι (Laurent k) M)
+    (r : U →+* M) (hb : ∀ i, B i = r (b i))
+    (he : ∀ u i, B.repr (r u) i = chartEmbedding s (b.repr u i)) :
+    (Algebra.traceMatrix (Polynomial k) b).map (chartEmbedding s (k:=k)) =
+      Algebra.traceMatrix (Laurent k) B := by
+  have tr (x : U) : chartEmbedding s (Algebra.trace (Polynomial k) U x) =
+      Algebra.trace (Laurent k) M (r x) := by
+    rw [Algebra.trace_eq_matrix_trace b, Algebra.trace_eq_matrix_trace B]
     unfold Matrix.trace
     rw [map_sum]
     apply Finset.sum_congr rfl
     intro i _
-    change chartEmbedding s ((Algebra.leftMulMatrix b x) i i)=
-      ((Algebra.leftMulMatrix (localBasis s b) (chartOrderMap s x)) i i)
-    rw [Algebra.leftMulMatrix_eq_repr_mul,Algebra.leftMulMatrix_eq_repr_mul,
-      localBasis_apply,←map_mul,localBasis_repr]
+    change chartEmbedding s ((Algebra.leftMulMatrix b x) i i) = (Algebra.leftMulMatrix B (r x)) i i
+    rw [Algebra.leftMulMatrix_eq_repr_mul, Algebra.leftMulMatrix_eq_repr_mul, hb, ← map_mul, he]
   apply Matrix.ext
   intro i j
-  simp only [Matrix.map_apply,Algebra.traceMatrix_apply,Algebra.traceForm_apply,localBasis_apply,←map_mul]
-  exact tr (b i*b j)
-private theorem transition_expansion
-    (bf : Basis ι (Polynomial k) (chartOrder (k:=k) (E:=E) false))
-    (bi : Basis ι (Polynomial k) (chartOrder (k:=k) (E:=E) true)) (i : ι) :
-    (∑ j,normalizedTransition bf bi j i • localBasis false bf j)=localBasis true bi i := by
-  let fin := localBasis false bf
-  let inf := localBasis true bi
-  have coord : normalizedTransition bf bi *ᵥ Pi.single i (1:Laurent k) = fin.equivFun (inf i) := by
-    rw [normalizedTransition_mulVec]
-    have s : inf.equivFun (inf i)=Pi.single i 1 := by
+  simp only [Matrix.map_apply, Algebra.traceMatrix_apply, Algebra.traceForm_apply, hb, ← map_mul]
+  exact tr (b i * b j)
+
+private theorem trace_switch_basis {M : Type*} [CommRing M] [Algebra (Laurent k) M]
+    (fin inf : Basis ι (Laurent k) M) (G : Matrix ι ι (Laurent k))
+    (coord : ∀ v, G *ᵥ v = fin.equivFun (inf.equivFun.symm v))
+    (X Y : Matrix ι ι (Polynomial k))
+    (hf : X.map (chartEmbedding false (k:=k)) = Algebra.traceMatrix (Laurent k) fin)
+    (hi : Y.map (chartEmbedding true (k:=k)) = Algebra.traceMatrix (Laurent k) inf) :
+    invert Y.det.toLaurent = G.det^2 * X.det.toLaurent := by
+  have expand (i : ι) : (∑ j, G j i • fin j) = inf i := by
+    have h := coord (Pi.single i (1 : Laurent k))
+    have e : inf.equivFun (inf i) = Pi.single i 1 := by
       funext j
-      rw [Basis.equivFun_apply,Basis.repr_self]
+      rw [Basis.equivFun_apply, Basis.repr_self]
       simp only [Finsupp.single_eq_pi_single]
-    rw [←s,LinearEquiv.symm_apply_apply]
-  have repr : ∀ j,normalizedTransition bf bi j i=fin.equivFun (inf i) j := by
-    rw [Matrix.mulVec_single_one] at coord
-    exact fun j=>congrFun coord j
-  rw [show (∑ j,normalizedTransition bf bi j i • fin j)=(∑ j,fin.equivFun (inf i) j • fin j)
-    from Finset.sum_congr rfl (fun j _=>congrArg (· • fin j) (repr j))]
-  exact (fin.equivFun_symm_apply (fin.equivFun (inf i))).symm.trans (fin.equivFun.symm_apply_apply (inf i))
+    rw [Matrix.mulVec_single_one, ← e, LinearEquiv.symm_apply_apply] at h
+    have repr (j : ι) : G j i = fin.equivFun (inf i) j := congrFun h j
+    rw [show (∑ j,G j i • fin j) = (∑ j,fin.equivFun (inf i) j • fin j)
+      from Finset.sum_congr rfl (fun j _ => congrArg (· • fin j) (repr j))]
+    exact (fin.equivFun_symm_apply _).symm.trans (fin.equivFun.symm_apply_apply _)
+  let tr := Algebra.traceForm (Laurent k) M
+  have change : Algebra.traceMatrix (Laurent k) inf =
+      G.transpose * Algebra.traceMatrix (Laurent k) fin * G := by
+    change tupleGram tr inf = G.transpose * tupleGram tr fin * G
+    rw [← tupleGram_change]
+    exact congrArg (tupleGram tr) (funext fun i => (expand i).symm)
+  have finDet : (Algebra.traceMatrix (Laurent k) fin).det = X.det.toLaurent :=
+    (congrArg Matrix.det hf).symm.trans ((chartEmbedding false (k:=k)).toRingHom.map_det X).symm
+  have infDet : (Algebra.traceMatrix (Laurent k) inf).det = invert Y.det.toLaurent :=
+    (congrArg Matrix.det hi).symm.trans ((chartEmbedding true (k:=k)).toRingHom.map_det Y).symm
+  rw [← infDet, change, det_mul, det_mul, det_transpose, finDet, sq, mul_assoc, mul_comm X.det.toLaurent, mul_assoc]
+theorem trace_matrix_on_torus (s : Bool) (b : Basis ι (Polynomial k) (chartOrder (k:=k) (E:=E) s)) :
+    (Algebra.traceMatrix (Polynomial k) b).map (chartEmbedding s (k:=k))=
+      Algebra.traceMatrix (Laurent k) (localBasis s b)  :=
+  trace_push_basis s b (localBasis s b) (chartOrderMap s)
+    (localBasis_apply s b) (localBasis_repr s b)
 theorem normalized_trace_transition
     (bf : Basis ι (Polynomial k) (chartOrder (k:=k) (E:=E) false))
     (bi : Basis ι (Polynomial k) (chartOrder (k:=k) (E:=E) true)) :
     invert ((Algebra.traceMatrix (Polynomial k) bi).det.toLaurent)=
-      (normalizedTransition bf bi).det^2*(Algebra.traceMatrix (Polynomial k) bf).det.toLaurent := by
-  let G := normalizedTransition bf bi
-  let X := Algebra.traceMatrix (Polynomial k) bf
-  let Z := Algebra.traceMatrix (Polynomial k) bi
-  let M := (Algebra.traceMatrix (Laurent k) (localBasis false bf))
-  let N := (Algebra.traceMatrix (Laurent k) (localBasis true bi))
-  have change : N=G.transpose*M*G := by
-    let tr := Algebra.traceForm (Laurent k) (torusOrder (k:=k) (E:=E))
-    change tupleGram tr (localBasis true bi)=G.transpose*tupleGram tr (localBasis false bf)*G
-    rw [←tupleGram_change]
-    exact congrArg (tupleGram tr) (funext fun i=>(transition_expansion bf bi i).symm)
-  have finDet : M.det=X.det.toLaurent := by
-    have h := congrArg Matrix.det (trace_matrix_on_torus false bf)
-    have det : (X.map (chartEmbedding false (k:=k))).det=chartEmbedding false X.det :=
-      ((chartEmbedding false (k:=k)).toRingHom.map_det X).symm
-    exact h.symm.trans det
-  have infDet : N.det=infinityEmbedding Z.det := by
-    have h := congrArg Matrix.det (trace_matrix_on_torus true bi)
-    have det : (Z.map (chartEmbedding true (k:=k))).det=chartEmbedding true Z.det :=
-      ((chartEmbedding true (k:=k)).toRingHom.map_det Z).symm
-    exact h.symm.trans det
-  change infinityEmbedding Z.det=G.det^2*X.det.toLaurent
-  rw [←infDet,change,det_mul,det_mul,det_transpose,finDet]
-  ring
+      (normalizedTransition bf bi).det^2*(Algebra.traceMatrix (Polynomial k) bf).det.toLaurent  :=
+  trace_switch_basis (localBasis false bf) (localBasis true bi)
+    (normalizedTransition bf bi) (normalizedTransition_mulVec bf bi)
+    _ _ (trace_matrix_on_torus false bf) (trace_matrix_on_torus true bi)
+
 end
 end Lower6960.CollisionTame
 end
@@ -2450,7 +2445,6 @@ end GroupLegacyPart109
 section GroupLegacyPart110
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -2612,71 +2606,23 @@ theorem free_trace_matrix_on_torus (s : Bool) (b : Basis ι (Polynomial k) U)
     (f : ChartMap (k:=k) s U M) (loc : IsChartLocalization s f)
     (r : U→+*M) (agree : ∀ x,f x=r x) :
     (Algebra.traceMatrix (Polynomial k) b).map (chartEmbedding s (k:=k))=
-      Algebra.traceMatrix (Laurent k) (localFreeBasis s b f loc) := by
-  let B := localFreeBasis s b f loc
-  have tr (x : U) : chartEmbedding s (Algebra.trace (Polynomial k) U x)=Algebra.trace (Laurent k) M (r x) := by
-    rw [Algebra.trace_eq_matrix_trace b,Algebra.trace_eq_matrix_trace B]
-    unfold Matrix.trace
-    rw [map_sum]
-    apply Finset.sum_congr rfl
-    intro i _
-    change chartEmbedding s ((Algebra.leftMulMatrix b x) i i)=((Algebra.leftMulMatrix B (r x)) i i)
-    rw [Algebra.leftMulMatrix_eq_repr_mul,Algebra.leftMulMatrix_eq_repr_mul,
-      show B i=r (b i) from (localFreeBasis_apply s b f loc i).trans (agree _),←map_mul,←agree]
-    exact (localFreeBasis_repr s b f loc _ i).symm
-  apply Matrix.ext
-  intro i j
-  simp only [Matrix.map_apply,Algebra.traceMatrix_apply,Algebra.traceForm_apply,localFreeBasis_apply,
-    agree,←map_mul]
-  exact tr (b i*b j)
+      Algebra.traceMatrix (Laurent k) (localFreeBasis s b f loc)  :=
+  trace_push_basis s b (localFreeBasis s b f loc) r
+    (fun i => (localFreeBasis_apply s b f loc i).trans (agree _))
+    (fun x i => by rw [← agree]; exact localFreeBasis_repr s b f loc x i)
 section Both
 variable (bf : Basis ι (Polynomial k) U) (bi : Basis ι (Polynomial k) V)
   (ff : ChartMap (k:=k) false U M) (fi : ChartMap (k:=k) true V M)
   (lf : IsChartLocalization false ff) (li : IsChartLocalization true fi)
-private theorem free_expansion (i : ι) :
-    (∑ j,freeTransition bf bi ff fi lf li j i • localFreeBasis false bf ff lf j)=localFreeBasis true bi fi li i := by
-  let fin := localFreeBasis false bf ff lf
-  let inf := localFreeBasis true bi fi li
-  have coord : freeTransition bf bi ff fi lf li *ᵥ Pi.single i (1:Laurent k) = fin.equivFun (inf i) := by
-    rw [freeTransition_mulVec]
-    have same : inf.equivFun (inf i)=Pi.single i 1 := by
-      funext j
-      rw [Basis.equivFun_apply,Basis.repr_self]
-      simp only [Finsupp.single_eq_pi_single]
-    rw [←same,LinearEquiv.symm_apply_apply]
-  have repr : ∀ j,freeTransition bf bi ff fi lf li j i=fin.equivFun (inf i) j := by
-    rw [Matrix.mulVec_single_one] at coord
-    exact fun j=>congrFun coord j
-  rw [show (∑ j,freeTransition bf bi ff fi lf li j i • fin j)=(∑ j,fin.equivFun (inf i) j • fin j)
-    from Finset.sum_congr rfl (fun j _=>congrArg (· • fin j) (repr j))]
-  exact (fin.equivFun_symm_apply (fin.equivFun (inf i))).symm.trans (fin.equivFun.symm_apply_apply (inf i))
 theorem free_trace_transition (r0 : U→+*M) (r1 : V→+*M)
     (h0 : ∀ x,ff x=r0 x) (h1 : ∀ x,fi x=r1 x) :
     invert ((Algebra.traceMatrix (Polynomial k) bi).det.toLaurent)=
-      (freeTransition bf bi ff fi lf li).det^2*(Algebra.traceMatrix (Polynomial k) bf).det.toLaurent := by
-  let G := freeTransition bf bi ff fi lf li
-  let tr := Algebra.traceForm (Laurent k) M
-  let X := Algebra.traceMatrix (Polynomial k) bf
-  let Y := Algebra.traceMatrix (Polynomial k) bi
-  let D := Algebra.traceMatrix (Laurent k) (localFreeBasis false bf ff lf)
-  let N := Algebra.traceMatrix (Laurent k) (localFreeBasis true bi fi li)
-  have change : N=G.transpose*D*G := by
-    change tupleGram tr (localFreeBasis true bi fi li)=G.transpose*tupleGram tr (localFreeBasis false bf ff lf)*G
-    rw [←tupleGram_change]
-    exact congrArg (tupleGram tr) (funext fun i=>(free_expansion bf bi ff fi lf li i).symm)
-  have detF : D.det=X.det.toLaurent := by
-    have eq := congrArg Matrix.det (free_trace_matrix_on_torus false bf ff lf r0 h0)
-    have det : (X.map (chartEmbedding false (k:=k))).det=chartEmbedding false X.det :=
-      ((chartEmbedding false (k:=k)).toRingHom.map_det X).symm
-    exact eq.symm.trans det
-  have detI : N.det=invert Y.det.toLaurent := by
-    have eq := congrArg Matrix.det (free_trace_matrix_on_torus true bi fi li r1 h1)
-    have det : (Y.map (chartEmbedding true (k:=k))).det=chartEmbedding true Y.det :=
-      ((chartEmbedding true (k:=k)).toRingHom.map_det Y).symm
-    exact eq.symm.trans det
-  change invert Y.det.toLaurent=G.det^2*X.det.toLaurent
-  rw [←detI,change,det_mul,det_mul,det_transpose,detF]
-  ring
+      (freeTransition bf bi ff fi lf li).det^2*(Algebra.traceMatrix (Polynomial k) bf).det.toLaurent  :=
+  trace_switch_basis (localFreeBasis false bf ff lf) (localFreeBasis true bi fi li)
+    (freeTransition bf bi ff fi lf li) (freeTransition_mulVec bf bi ff fi lf li)
+    _ _ (free_trace_matrix_on_torus false bf ff lf r0 h0)
+    (free_trace_matrix_on_torus true bi fi li r1 h1)
+
 end Both
 end
 end Lower6960.CollisionTame

@@ -1,8 +1,48 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.LegacyPart138
 set_option linter.all false
-
 set_option Elab.async false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
+
+-- [esp_legacy_mega:fast_loc]
+private noncomputable local instance (priority := 2000) ag5_LegacyPart139_FastLocCommSemiring {R : Type*} [CommRing R] (M : Submonoid R) :
+    CommSemiring (Localization M) := (inferInstance : CommRing (Localization M)).toCommSemiring
+private noncomputable local instance (priority := 2000) ag5_LegacyPart139_FastLocRing {R : Type*} [CommRing R] (M : Submonoid R) :
+    Ring (Localization M) := (inferInstance : CommRing (Localization M)).toRing
+private noncomputable local instance (priority := 2000) ag5_LegacyPart139_FastLocSemiring {R : Type*} [CommRing R] (M : Submonoid R) :
+    Semiring (Localization M) := (inferInstance : CommRing (Localization M)).toCommSemiring.toSemiring
+private noncomputable local instance (priority := 2000) ag5_LegacyPart139_FastLocAddCommGroup {R : Type*} [CommRing R] (M : Submonoid R) :
+    AddCommGroup (Localization M) := (inferInstance : CommRing (Localization M)).toAddCommGroup
+private noncomputable local instance (priority := 2000) ag5_LegacyPart139_FastLocAddGroup {R : Type*} [CommRing R] (M : Submonoid R) :
+    AddGroup (Localization M) := (inferInstance : CommRing (Localization M)).toAddCommGroup.toAddGroup
+private noncomputable local instance (priority := 2000) ag5_LegacyPart139_FastLocAddCommMonoid {R : Type*} [CommRing R] (M : Submonoid R) :
+    AddCommMonoid (Localization M) := (inferInstance : CommRing (Localization M)).toAddCommGroup.toAddCommMonoid
+private noncomputable local instance (priority := 2000) ag5_LegacyPart139_FastLocAdd {R : Type*} [CommRing R] (M : Submonoid R) :
+    Add (Localization M) := (inferInstance : CommRing (Localization M)).toAdd
+private noncomputable local instance (priority := 2000) ag5_LegacyPart139_FastLocMul {R : Type*} [CommRing R] (M : Submonoid R) :
+    Mul (Localization M) := (inferInstance : CommRing (Localization M)).toMul
+private noncomputable local instance (priority := 2000) ag5_LegacyPart139_FastLocSub {R : Type*} [CommRing R] (M : Submonoid R) :
+    Sub (Localization M) := (inferInstance : CommRing (Localization M)).toSub
+private noncomputable local instance (priority := 2000) ag5_LegacyPart139_FastLocNeg {R : Type*} [CommRing R] (M : Submonoid R) :
+    Neg (Localization M) := (inferInstance : CommRing (Localization M)).toNeg
+private noncomputable local instance (priority := 2100) ag5_LegacyPart139_FastFracCommRing (R : Type*) [CommRing R] :
+    CommRing (FractionRing R) := inferInstance
+private noncomputable local instance (priority := 2100) ag5_LegacyPart139_FastFracCommSemiring (R : Type*) [CommRing R] :
+    CommSemiring (FractionRing R) := (inferInstance : CommRing (FractionRing R)).toCommSemiring
+private noncomputable local instance (priority := 2100) ag5_LegacyPart139_FastFracRing (R : Type*) [CommRing R] :
+    Ring (FractionRing R) := (inferInstance : CommRing (FractionRing R)).toRing
+private noncomputable local instance (priority := 2100) ag5_LegacyPart139_FastFracSemiring (R : Type*) [CommRing R] :
+    Semiring (FractionRing R) := (inferInstance : CommRing (FractionRing R)).toCommSemiring.toSemiring
+private noncomputable local instance (priority := 2100) ag5_LegacyPart139_FastFracAddCommGroup (R : Type*) [CommRing R] :
+    AddCommGroup (FractionRing R) := (inferInstance : CommRing (FractionRing R)).toAddCommGroup
+private noncomputable local instance (priority := 2100) ag5_LegacyPart139_FastFracAddGroup (R : Type*) [CommRing R] :
+    AddGroup (FractionRing R) := (inferInstance : CommRing (FractionRing R)).toAddCommGroup.toAddGroup
+private noncomputable local instance (priority := 2100) ag5_LegacyPart139_FastFracAddCommMonoid (R : Type*) [CommRing R] :
+    AddCommMonoid (FractionRing R) := (inferInstance : CommRing (FractionRing R)).toAddCommGroup.toAddCommMonoid
+private noncomputable local instance (priority := 2100) ag5_LegacyPart139_FastFracAdd (R : Type*) [CommRing R] :
+    Add (FractionRing R) := (inferInstance : CommRing (FractionRing R)).toAdd
+private noncomputable local instance (priority := 2100) ag5_LegacyPart139_FastFracMul (R : Type*) [CommRing R] :
+    Mul (FractionRing R) := (inferInstance : CommRing (FractionRing R)).toMul
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

@@ -2,8 +2,8 @@
 import ProximityPrize.SubmissionLower.LegacyPart050
 import Mathlib.RingTheory.Artinian.Module
 set_option linter.all false
-
 set_option Elab.async false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -89,6 +89,34 @@ def cokerCoh {C : Type u} [Field C] {F : P2Coh.{u, v₁} C} {G : P2Coh.{u, v₂}
   M02 := G.M02 ⧸ LinearMap.range φ.f02
   M12 := G.M12 ⧸ LinearMap.range φ.f12
   M012 := G.M012 ⧸ LinearMap.range φ.f012
+  ag0 := Submodule.Quotient.addCommGroup (LinearMap.range φ.f0)
+  ag1 := Submodule.Quotient.addCommGroup (LinearMap.range φ.f1)
+  ag2 := Submodule.Quotient.addCommGroup (LinearMap.range φ.f2)
+  ag01 := Submodule.Quotient.addCommGroup (LinearMap.range φ.f01)
+  ag02 := Submodule.Quotient.addCommGroup (LinearMap.range φ.f02)
+  ag12 := Submodule.Quotient.addCommGroup (LinearMap.range φ.f12)
+  ag012 := Submodule.Quotient.addCommGroup (LinearMap.range φ.f012)
+  modC0 := Submodule.Quotient.module' (LinearMap.range φ.f0)
+  modC1 := Submodule.Quotient.module' (LinearMap.range φ.f1)
+  modC2 := Submodule.Quotient.module' (LinearMap.range φ.f2)
+  modC01 := Submodule.Quotient.module' (LinearMap.range φ.f01)
+  modC02 := Submodule.Quotient.module' (LinearMap.range φ.f02)
+  modC12 := Submodule.Quotient.module' (LinearMap.range φ.f12)
+  modC012 := Submodule.Quotient.module' (LinearMap.range φ.f012)
+  mod0 := Submodule.Quotient.module (LinearMap.range φ.f0)
+  mod1 := Submodule.Quotient.module (LinearMap.range φ.f1)
+  mod2 := Submodule.Quotient.module (LinearMap.range φ.f2)
+  mod01 := Submodule.Quotient.module (LinearMap.range φ.f01)
+  mod02 := Submodule.Quotient.module (LinearMap.range φ.f02)
+  mod12 := Submodule.Quotient.module (LinearMap.range φ.f12)
+  mod012 := Submodule.Quotient.module (LinearMap.range φ.f012)
+  tower0 := Submodule.Quotient.isScalarTower (LinearMap.range φ.f0) (A0 C)
+  tower1 := Submodule.Quotient.isScalarTower (LinearMap.range φ.f1) (A1 C)
+  tower2 := Submodule.Quotient.isScalarTower (LinearMap.range φ.f2) (A2 C)
+  tower01 := Submodule.Quotient.isScalarTower (LinearMap.range φ.f01) (A01 C)
+  tower02 := Submodule.Quotient.isScalarTower (LinearMap.range φ.f02) (A02 C)
+  tower12 := Submodule.Quotient.isScalarTower (LinearMap.range φ.f12) (A12 C)
+  tower012 := Submodule.Quotient.isScalarTower (LinearMap.range φ.f012) (Laur2 C)
   fin0 := Module.Finite.of_surjective (LinearMap.range φ.f0).mkQ (Submodule.mkQ_surjective _)
   fin1 := Module.Finite.of_surjective (LinearMap.range φ.f1).mkQ (Submodule.mkQ_surjective _)
   fin2 := Module.Finite.of_surjective (LinearMap.range φ.f2).mkQ (Submodule.mkQ_surjective _)
@@ -641,6 +669,26 @@ lemma mem_closedPt_of_ordVal_nonneg (S : SmoothProjSurface C K) (P : S.toProjMod
 end LocalLengthProps
 section SkyscraperSheaf
 variable {C K : Type*} [Field C] [IsAlgClosed C] [Field K] [Algebra C K]
+private abbrev tc_sub_cr (R : Subalgebra C K) : CommRing R := R.toCommRing
+private abbrev tc_sub_r (R : Subalgebra C K) : Ring R := R.toCommRing.toRing
+private abbrev tc_sub_sr (R : Subalgebra C K) : Semiring R := R.toCommRing.toSemiring
+private abbrev tc_sub_alg (R : Subalgebra C K) : Algebra C R := R.algebra
+private abbrev tc_iq_cr (R : Subalgebra C K) (I : Ideal R) : CommRing (R ⧸ I) := Ideal.Quotient.commRing I
+private abbrev tc_iq_acg (R : Subalgebra C K) (I : Ideal R) : AddCommGroup (R ⧸ I) := Submodule.Quotient.addCommGroup I
+private abbrev tc_iq_modR (R : Subalgebra C K) (I : Ideal R) : Module R (R ⧸ I) := Submodule.Quotient.module I
+private abbrev tc_iq_dmaR (R : Subalgebra C K) (I : Ideal R) : DistribMulAction R (R ⧸ I) := (tc_iq_modR R I).toDistribMulAction
+private abbrev tc_iq_maR (R : Subalgebra C K) (I : Ideal R) : MulAction R (R ⧸ I) := (tc_iq_modR R I).toMulAction
+private abbrev tc_iq_saR (R : Subalgebra C K) (I : Ideal R) : SemigroupAction R (R ⧸ I) := (tc_iq_modR R I).toMulAction.toSemigroupAction
+private abbrev tc_iq_smulR (R : Subalgebra C K) (I : Ideal R) : SMul R (R ⧸ I) := (tc_iq_modR R I).toSMul
+private abbrev tc_iq_hsmulR (R : Subalgebra C K) (I : Ideal R) : HSMul R (R ⧸ I) (R ⧸ I) := @instHSMul _ _ (tc_iq_modR R I).toSMul
+private abbrev tc_iq_modC (R : Subalgebra C K) (I : Ideal R) : Module C (R ⧸ I) := Submodule.Quotient.module' I
+private abbrev tc_iq_maC (R : Subalgebra C K) (I : Ideal R) : MulAction C (R ⧸ I) := (tc_iq_modC R I).toMulAction
+private abbrev tc_iq_smulC (R : Subalgebra C K) (I : Ideal R) : SMul C (R ⧸ I) := (tc_iq_modC R I).toSMul
+private abbrev tc_iq_hsmulC (R : Subalgebra C K) (I : Ideal R) : HSMul C (R ⧸ I) (R ⧸ I) := @instHSMul _ _ (tc_iq_modC R I).toSMul
+attribute [local instance 1500] tc_sub_cr tc_sub_r tc_sub_sr tc_sub_alg
+  tc_iq_cr tc_iq_acg tc_iq_modR tc_iq_dmaR tc_iq_maR tc_iq_saR tc_iq_smulR tc_iq_hsmulR
+  tc_iq_modC tc_iq_maC tc_iq_smulC tc_iq_hsmulC
+
 def incDivHom {S : SmoothProjSurface C K} (π : P2Projection S) (E : S.Div) (C₀ : S.toProjModel.PrimeDiv) :
     P2Coh.Hom (OSheaf π (E - Finsupp.single C₀ (1 : ℤ))) (OSheaf π E) := by
   have hle : ∀ {U : S.toProjModel.PrimeDiv → Prop} {x : K},

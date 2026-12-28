@@ -1,6 +1,108 @@
-import ProximityPrize.SubmissionLower.CompressedBasis
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.LegacyPart031
+import Mathlib.RingTheory.Localization.FractionRing
 set_option linter.all false
+set_option Elab.async false
+
+section AgMerge_CompressedBasis
+/-!
+A lower degree bound for the evaluation of a spanning family.
+
+Write m = d - t and λ = n + k - 2T. Use the two Popov forms only
+to order s ≤ m. A power of Y through degree m can be corrected
+modulo the s-th power of the matching divisor by subtracting a
+polynomial of degree at most s in Y. Expand the correction in the
+Popov basis and discard the polynomial parts of its coefficients.
+Those parts already evaluate to multiples of the divisor. What
+remains has degree at infinity at most sλ after division. The
+original power has the same bound as soon as mk ≤ s(T + λ).
+The small Popov family and the corrected powers span, so this
+shortening preserves all the linear systems used on the curve.
+-/
+set_option autoImplicit false
+set_option maxHeartbeats 1300000
+set_option maxRecDepth 11000
+noncomputable section
+namespace Koala7014.ShiftedBasis.Compression
+open Polynomial
+open scoped Polynomial Classical
+variable {L : Type*} [Field L]
+local notation "F" => BaseField L
+local notation "U" => Poly4 L
+local notation "ι" => algebraMap L[X] (BaseField L)
+
+local notation "Y" => (MvPolynomial.X (0:Fin 4) : Poly4 L)
+def powers (L : Type*) [Field L] (d : ℕ) : Set (Poly4 L) :=
+  {u | ∃ i ≤ d, u = (MvPolynomial.X 0)^i}
+def tailset (L : Type*) [Field L] (t u w : ℕ) : Finset (Poly4 L) :=
+  (shiftedIndex t t u w).image (shiftedGen (1,0) (0,1) t t)
+
+theorem span_mul {S : Set U} (N : Submodule F U) (x : U)
+    (hx : ∀ q ∈ S, q*x ∈ N) (p : U) (hp : p ∈ Submodule.span F S) : p*x ∈ N := by
+  induction hp using Submodule.span_induction with
+  | mem q hq => exact hx _ hq
+  | zero => simp
+  | add y z _ _ hy hz => rw [add_mul]; exact N.add_mem hy hz
+  | smul c y _ hy => rw [smul_mul_assoc]; exact N.smul_mem c hy
+
+theorem product_span {d t u w : ℕ} (htd : t ≤ d)
+    {B : Finset U} (hB : Submodule.span F (B : Set U) = Submodule.span F (powers L (d-t))) :
+    Submodule.span F (Finset.image₂ (· * ·) B (tailset L t u w) : Set U) =
+      Submodule.span F ((fun m => MvPolynomial.monomial m (1 : F)) '' Support4Cap d t u w 0) := by
+  rw [←shiftedGen_span_eq_support4Cap_span (a:=((1,0) : L[X] × L[X]))
+    (b:=(0,1)) (by simp) htd]
+  apply le_antisymm <;> apply Submodule.span_le.mpr
+
+  · intro p hp
+    obtain ⟨z,hz,b,hb,rfl⟩ := Finset.mem_image₂.mp hp
+    obtain ⟨⟨a,r,j,l⟩,ha,rfl⟩ := Finset.mem_image.mp hb
+    simp only [mem_shiftedIndex] at ha
+    have h : a = 0 := by omega
+    subst a
+    have hz' : z ∈ Submodule.span F (powers L (d-t)) := hB ▸ Submodule.subset_span hz
+    refine span_mul _ _ ?_ _ hz'
+    rintro q ⟨i,hi,rfl⟩
+    exact Submodule.subset_span (Finset.mem_image.mpr
+      ⟨(i,r,j,l),mem_shiftedIndex.mpr ⟨hi,ha.2⟩,by simp [shiftedGen,linFormY,mul_assoc]⟩)
+  intro p hp
+  obtain ⟨⟨i,r,j,l⟩,hi,rfl⟩ := Finset.mem_image.mp hp
+  have hc := mem_shiftedIndex.mp hi
+  have hi' : Y^i ∈ Submodule.span F (B : Set U) := by
+    rw [hB]
+    exact Submodule.subset_span ⟨i,hc.1,rfl⟩
+  let v : U := shiftedGen (1,0) (0,1) t t (0,r,j,l)
+  have hv : v ∈ tailset L t u w := Finset.mem_image.mpr
+    ⟨(0,r,j,l),mem_shiftedIndex.mpr ⟨Nat.zero_le _,hc.2⟩,rfl⟩
+  rw [show shiftedGen ((1,0) : L[X] × L[X]) (0,1) d t (i,r,j,l) = Y^i * v by
+    simp [v,shiftedGen,linFormY,mul_assoc]]
+  exact span_mul _ _ (fun q hq => Submodule.subset_span
+    (Finset.mem_image₂.mpr ⟨q,hq,v,hv,rfl⟩)) _ hi'
+
+
+def jet (f : L[X]) (z : F) : U →ₐ[F] F :=
+  MvPolynomial.aeval ![ι f,ι f.derivative,ι (hasseDeriv 2 f),z]
+
+theorem tail_jet {t u w k : ℕ} (p : U) (hp : p ∈ tailset L t u w)
+    (f : L[X]) (hf : f.natDegree ≤ k) (z : F) :
+    ∃ q : L[X], jet f z p = ι q ∧ q.natDegree ≤ k*t := by
+  obtain ⟨⟨a,r,j,l⟩,ha,rfl⟩ := Finset.mem_image.mp hp
+  simp only [mem_shiftedIndex] at ha
+  have h : a = 0 := by omega
+  subst a
+  refine ⟨f^r * f.derivative^j * (hasseDeriv 2 f)^l,?_,?_⟩
+  · exact (shiftedGen_aeval_jet (1,0) (0,1) t t (0,r,j,l) f z).trans (by simp)
+  have hj : f.derivative.natDegree ≤ k := by have := natDegree_derivative_le f; omega
+  have hl : (hasseDeriv 2 f).natDegree ≤ k := by have := hasseDeriv2_natDegree_le f; omega
+  apply natDegree_mul_le.trans
+  apply (Nat.add_le_add_right natDegree_mul_le _).trans
+  rw [natDegree_pow,natDegree_pow,natDegree_pow]
+  apply (Nat.add_le_add (Nat.add_le_add (Nat.mul_le_mul_left r hf) (Nat.mul_le_mul_left j hj))
+     (Nat.mul_le_mul_left l hl)).trans
+  rw [←add_mul,←add_mul,mul_comm]
+  exact Nat.mul_le_mul_left k ha.2.1
+
+end Koala7014.ShiftedBasis.Compression
+end
+end AgMerge_CompressedBasis
 
 /-!
 Interpolation using a set of decoders of minimum total overlap.
@@ -281,4 +383,3 @@ theorem balanced {d t u w : ℕ} (htd : t ≤ d)
   rw [map_mul,hq,hr,←map_mul,mul_assoc]
 
 end Koala7014.ShiftedBasis.Compression
-

@@ -7,9 +7,8 @@ import Mathlib.FieldTheory.RatFunc.IntermediateField
 import Mathlib.Algebra.Polynomial.Degree.SmallDegree
 import ProximityPrize.SubmissionLower.Scalar023
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 900000
@@ -208,7 +207,7 @@ structure Seed (f : Family) (y : K → Coord → E)
   ne : R ≠ 0
   degree : R.totalDegree ≤ 92
   order : index R ≤ 38
-  height : altitude 131071 R < 68*178363
+  height : altitude 131071 R < 68*178353
   vanishes : ∀ z ∈ f.labels,eval (y z) (toE R) = 0
   count : 24350000000000000 = f.labels.card
 
@@ -229,10 +228,10 @@ theorem degree_pos : 0 < H.totalDegree := by
 theorem typeCap : TypeCap (toE H) H.totalDegree (index H) :=
   ⟨local_prime h.prime h.degree_pos,base_degree _,base_index _⟩
 
-theorem short_height (hr : Seed f y R) : altitude 131071 H < 68*178363 :=
+theorem short_height (hr : Seed f y R) : altitude 131071 H < 68*178353 :=
   (altitude_factors _ hr.ne h.divides).trans_lt hr.height
 
-theorem box (hr : Seed f y R) : PolyBox k (68*178363) (toE H) :=
+theorem box (hr : Seed f y R) : PolyBox k (68*178353) (toE H) :=
   polyBox_map (altitude_iff.mp (h.short_height hr).le)
 
 theorem degree (hr : Seed f y R) : H.totalDegree ≤ 92 :=

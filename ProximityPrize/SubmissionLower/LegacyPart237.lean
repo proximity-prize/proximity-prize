@@ -1,11 +1,13 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.LegacyPart233
+import ProximityPrize.SubmissionLower.CrossingFibre
+import ProximityPrize.SubmissionLower.CrossingDimension
+import ProximityPrize.SubmissionLower.CrossingResidues
 import Mathlib.RingTheory.Localization.BaseChange
 import Mathlib.RingTheory.Localization.LocalizationLocalization
 import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 set_option linter.all false
-
 set_option Elab.async false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

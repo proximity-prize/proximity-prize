@@ -7,13 +7,11 @@ import Mathlib.RingTheory.TensorProduct.Maps
 import Mathlib.RingTheory.Polynomial.Ideal
 import Mathlib.RingTheory.Polynomial.Quotient
 set_option linter.all false
-
 set_option Elab.async false
-
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 section GroupLegacyPart229
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -398,7 +396,6 @@ end GroupLegacyPart229
 section GroupLegacyPart230
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -499,6 +496,36 @@ def cut (j : Bool) (c:L) : Tor E := scalar E (divisor j c) (torus.sub_mem
 def axisIdeal (j:Bool) (c:L) : Ideal (Tor E) := Ideal.span {cut E j c}
 abbrev Axis (j:Bool) (c:L) := (Tor E) ⧸ axisIdeal E j c
 abbrev Crossing (x z:L) := Tor E ⧸ (axisIdeal E false x ⊔ axisIdeal E true z)
+
+private abbrev cc_L_f : Field L := inferInstance
+private abbrev cc_L_cr : CommRing L := inferInstance
+private abbrev cc_L_sr : Semiring L := inferInstance
+private abbrev cc_CF_f : Field ChartField := inferInstance
+private abbrev cc_CF_cr : CommRing ChartField := inferInstance
+private abbrev cc_PolyL_cr : CommRing (Polynomial L) := inferInstance
+private abbrev cc_PolyL_sr : Semiring (Polynomial L) := inferInstance
+private abbrev cc_Tor_cr (E : Type) [Field E] [Algebra ChartField E] : CommRing (Tor E) := inferInstance
+private abbrev cc_Tor_r (E : Type) [Field E] [Algebra ChartField E] : Ring (Tor E) := inferInstance
+private abbrev cc_Tor_sr (E : Type) [Field E] [Algebra ChartField E] : Semiring (Tor E) := inferInstance
+private abbrev cc_Tor_acg (E : Type) [Field E] [Algebra ChartField E] : AddCommGroup (Tor E) := inferInstance
+private abbrev cc_Tor_acm (E : Type) [Field E] [Algebra ChartField E] : AddCommMonoid (Tor E) := inferInstance
+private abbrev cc_Tor_algL (E : Type) [Field E] [Algebra ChartField E] : Algebra L (Tor E) := inferInstance
+private abbrev cc_Tor_modL (E : Type) [Field E] [Algebra ChartField E] : Module L (Tor E) := inferInstance
+private abbrev cc_Axis_cr (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (c : L) : CommRing (Axis E j c) := inferInstance
+private abbrev cc_Axis_r (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (c : L) : Ring (Axis E j c) := inferInstance
+private abbrev cc_Axis_sr (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (c : L) : Semiring (Axis E j c) := inferInstance
+private abbrev cc_Axis_acg (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (c : L) : AddCommGroup (Axis E j c) := inferInstance
+private abbrev cc_Axis_acm (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (c : L) : AddCommMonoid (Axis E j c) := inferInstance
+private abbrev cc_Axis_algL (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (c : L) : Algebra L (Axis E j c) := inferInstance
+private abbrev cc_Axis_modL (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (c : L) : Module L (Axis E j c) := inferInstance
+private abbrev cc_Cross_cr (E : Type) [Field E] [Algebra ChartField E] (x z : L) : CommRing (Crossing E x z) := inferInstance
+private abbrev cc_Cross_r (E : Type) [Field E] [Algebra ChartField E] (x z : L) : Ring (Crossing E x z) := inferInstance
+private abbrev cc_Cross_sr (E : Type) [Field E] [Algebra ChartField E] (x z : L) : Semiring (Crossing E x z) := inferInstance
+private abbrev cc_Cross_acg (E : Type) [Field E] [Algebra ChartField E] (x z : L) : AddCommGroup (Crossing E x z) := inferInstance
+private abbrev cc_Cross_acm (E : Type) [Field E] [Algebra ChartField E] (x z : L) : AddCommMonoid (Crossing E x z) := inferInstance
+private abbrev cc_Cross_algL (E : Type) [Field E] [Algebra ChartField E] (x z : L) : Algebra L (Crossing E x z) := inferInstance
+private abbrev cc_Cross_modL (E : Type) [Field E] [Algebra ChartField E] (x z : L) : Module L (Crossing E x z) := inferInstance
+attribute [local instance 1500] cc_L_f cc_L_cr cc_L_sr cc_CF_f cc_CF_cr cc_PolyL_cr cc_PolyL_sr cc_Tor_cr cc_Tor_r cc_Tor_sr cc_Tor_acg cc_Tor_acm cc_Tor_algL cc_Tor_modL cc_Axis_cr cc_Axis_r cc_Axis_sr cc_Axis_acg cc_Axis_acm cc_Axis_algL cc_Axis_modL cc_Cross_cr cc_Cross_r cc_Cross_sr cc_Cross_acg cc_Cross_acm cc_Cross_algL cc_Cross_modL
 abbrev red (j:Bool) (c:L) : Tor E →ₗ[L] Axis E j c :=
   (Ideal.Quotient.mkₐ L (axisIdeal E j c)).toLinearMap
 def crossingX (x z:L) : Axis E false x →ₗ[L] Crossing E x z :=
@@ -568,7 +595,6 @@ end GroupLegacyPart230
 section GroupLegacyPart231
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -585,6 +611,7 @@ open MonicChart (ChartField)
 open MonicFourChartDescent ChartSections MonicChartLaurent MonicChartProbes RetainedRestrictionTorus ChartOverlapTests
 open Module Submodule LinearMap Algebra Polynomial
 open scoped Polynomial Lower6960.RetainedSurfaceClass
+attribute [local instance 1500] cc_L_f cc_L_cr cc_L_sr cc_CF_f cc_CF_cr cc_PolyL_cr cc_PolyL_sr cc_Tor_cr cc_Tor_r cc_Tor_sr cc_Tor_acg cc_Tor_acm cc_Tor_algL cc_Tor_modL cc_Axis_cr cc_Axis_r cc_Axis_sr cc_Axis_acg cc_Axis_acm cc_Axis_algL cc_Axis_modL cc_Cross_cr cc_Cross_r cc_Cross_sr cc_Cross_acg cc_Cross_acm cc_Cross_algL cc_Cross_modL
 open Lower6960.RetainedSurfaceClass (chartSpace)
 variable (E : Type) [Field E] [Algebra ChartField E]
 def oriented (j b : Bool) : PlaneConstants.Plane L ≃+*baseChart (reference j b) :=
@@ -724,6 +751,7 @@ open MonicFourChartDescent ChartSections MonicChartLaurent MonicChartProbes Reta
 open Module Submodule LinearMap Algebra Polynomial
 open scoped Polynomial Lower6960.RetainedSurfaceClass Lower6960.MonicChartProbes
 open Lower6960.RetainedSurfaceClass (oriented_var oriented_const finite_along embedBase)
+attribute [local instance 1500] cc_L_f cc_L_cr cc_L_sr cc_CF_f cc_CF_cr cc_PolyL_cr cc_PolyL_sr cc_Tor_cr cc_Tor_r cc_Tor_sr cc_Tor_acg cc_Tor_acm cc_Tor_algL cc_Tor_modL cc_Axis_cr cc_Axis_r cc_Axis_sr cc_Axis_acg cc_Axis_acm cc_Axis_algL cc_Axis_modL cc_Cross_cr cc_Cross_r cc_Cross_sr cc_Cross_acg cc_Cross_acm cc_Cross_algL cc_Cross_modL
 open Lower6960.RetainedRestrictionTorus (rel_equiv)
 variable (E : Type) [Field E] [Algebra ChartField E] [FiniteDimensional ChartField E]
 local notation "ι" => algebraMap ChartField E
@@ -824,6 +852,7 @@ open K1_14 (L)
 open MonicChart (ChartField)
 open MonicFourChartDescent ChartSections RetainedRestrictionTorus ChartOverlapTests
 open Module Submodule Algebra Polynomial LineEuler LaurentPolynomial
+attribute [local instance 1500] cc_L_f cc_L_cr cc_L_sr cc_CF_f cc_CF_cr cc_PolyL_cr cc_PolyL_sr cc_Tor_cr cc_Tor_r cc_Tor_sr cc_Tor_acg cc_Tor_acm cc_Tor_algL cc_Tor_modL cc_Axis_cr cc_Axis_r cc_Axis_sr cc_Axis_acg cc_Axis_acm cc_Axis_algL cc_Axis_modL cc_Cross_cr cc_Cross_r cc_Cross_sr cc_Cross_acg cc_Cross_acm cc_Cross_algL cc_Cross_modL
 open scoped Polynomial Lower6960.RetainedSurfaceClass
 variable (E : Type) [Field E] [Algebra ChartField E]
 local notation "ι" => algebraMap ChartField E
@@ -922,6 +951,7 @@ namespace Lower6960.RetainedSurfaceClass
 open K1_14 (L)
 open MonicChart (ChartField)
 open RetainedRestrictionTorus Module Submodule LinearMap LineEuler Polynomial
+attribute [local instance 1500] cc_L_f cc_L_cr cc_L_sr cc_CF_f cc_CF_cr cc_PolyL_cr cc_PolyL_sr cc_Tor_cr cc_Tor_r cc_Tor_sr cc_Tor_acg cc_Tor_acm cc_Tor_algL cc_Tor_modL cc_Axis_cr cc_Axis_r cc_Axis_sr cc_Axis_acg cc_Axis_acm cc_Axis_algL cc_Axis_modL cc_Cross_cr cc_Cross_r cc_Cross_sr cc_Cross_acg cc_Cross_acm cc_Cross_algL cc_Cross_modL
 open scoped Lower6960.RetainedSurfaceClass Polynomial
 variable (E:Type) [Field E] [Algebra ChartField E]
 abbrev LineGlobals (j:Bool) (c:L) := ↥(chartImage E j c false⊓chartImage E j c true)

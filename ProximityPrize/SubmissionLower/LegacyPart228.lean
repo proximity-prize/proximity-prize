@@ -30,13 +30,51 @@ import Mathlib.Algebra.Field.Subfield.Basic
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 set_option linter.all false
-
 set_option Elab.async false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 
+-- [esp_legacy_mega:fast_loc]
+private noncomputable local instance (priority := 2000) ag5_LegacyPart228_FastLocCommSemiring {R : Type*} [CommRing R] (M : Submonoid R) :
+    CommSemiring (Localization M) := (inferInstance : CommRing (Localization M)).toCommSemiring
+private noncomputable local instance (priority := 2000) ag5_LegacyPart228_FastLocRing {R : Type*} [CommRing R] (M : Submonoid R) :
+    Ring (Localization M) := (inferInstance : CommRing (Localization M)).toRing
+private noncomputable local instance (priority := 2000) ag5_LegacyPart228_FastLocSemiring {R : Type*} [CommRing R] (M : Submonoid R) :
+    Semiring (Localization M) := (inferInstance : CommRing (Localization M)).toCommSemiring.toSemiring
+private noncomputable local instance (priority := 2000) ag5_LegacyPart228_FastLocAddCommGroup {R : Type*} [CommRing R] (M : Submonoid R) :
+    AddCommGroup (Localization M) := (inferInstance : CommRing (Localization M)).toAddCommGroup
+private noncomputable local instance (priority := 2000) ag5_LegacyPart228_FastLocAddGroup {R : Type*} [CommRing R] (M : Submonoid R) :
+    AddGroup (Localization M) := (inferInstance : CommRing (Localization M)).toAddCommGroup.toAddGroup
+private noncomputable local instance (priority := 2000) ag5_LegacyPart228_FastLocAddCommMonoid {R : Type*} [CommRing R] (M : Submonoid R) :
+    AddCommMonoid (Localization M) := (inferInstance : CommRing (Localization M)).toAddCommGroup.toAddCommMonoid
+private noncomputable local instance (priority := 2000) ag5_LegacyPart228_FastLocAdd {R : Type*} [CommRing R] (M : Submonoid R) :
+    Add (Localization M) := (inferInstance : CommRing (Localization M)).toAdd
+private noncomputable local instance (priority := 2000) ag5_LegacyPart228_FastLocMul {R : Type*} [CommRing R] (M : Submonoid R) :
+    Mul (Localization M) := (inferInstance : CommRing (Localization M)).toMul
+private noncomputable local instance (priority := 2000) ag5_LegacyPart228_FastLocSub {R : Type*} [CommRing R] (M : Submonoid R) :
+    Sub (Localization M) := (inferInstance : CommRing (Localization M)).toSub
+private noncomputable local instance (priority := 2000) ag5_LegacyPart228_FastLocNeg {R : Type*} [CommRing R] (M : Submonoid R) :
+    Neg (Localization M) := (inferInstance : CommRing (Localization M)).toNeg
+private noncomputable local instance (priority := 2100) ag5_LegacyPart228_FastFracCommRing (R : Type*) [CommRing R] :
+    CommRing (FractionRing R) := inferInstance
+private noncomputable local instance (priority := 2100) ag5_LegacyPart228_FastFracCommSemiring (R : Type*) [CommRing R] :
+    CommSemiring (FractionRing R) := (inferInstance : CommRing (FractionRing R)).toCommSemiring
+private noncomputable local instance (priority := 2100) ag5_LegacyPart228_FastFracRing (R : Type*) [CommRing R] :
+    Ring (FractionRing R) := (inferInstance : CommRing (FractionRing R)).toRing
+private noncomputable local instance (priority := 2100) ag5_LegacyPart228_FastFracSemiring (R : Type*) [CommRing R] :
+    Semiring (FractionRing R) := (inferInstance : CommRing (FractionRing R)).toCommSemiring.toSemiring
+private noncomputable local instance (priority := 2100) ag5_LegacyPart228_FastFracAddCommGroup (R : Type*) [CommRing R] :
+    AddCommGroup (FractionRing R) := (inferInstance : CommRing (FractionRing R)).toAddCommGroup
+private noncomputable local instance (priority := 2100) ag5_LegacyPart228_FastFracAddGroup (R : Type*) [CommRing R] :
+    AddGroup (FractionRing R) := (inferInstance : CommRing (FractionRing R)).toAddCommGroup.toAddGroup
+private noncomputable local instance (priority := 2100) ag5_LegacyPart228_FastFracAddCommMonoid (R : Type*) [CommRing R] :
+    AddCommMonoid (FractionRing R) := (inferInstance : CommRing (FractionRing R)).toAddCommGroup.toAddCommMonoid
+private noncomputable local instance (priority := 2100) ag5_LegacyPart228_FastFracAdd (R : Type*) [CommRing R] :
+    Add (FractionRing R) := (inferInstance : CommRing (FractionRing R)).toAdd
+private noncomputable local instance (priority := 2100) ag5_LegacyPart228_FastFracMul (R : Type*) [CommRing R] :
+    Mul (FractionRing R) := (inferInstance : CommRing (FractionRing R)).toMul
 section GroupLegacyPart221
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -572,7 +610,6 @@ end GroupLegacyPart221
 section GroupLegacyPart222
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -1215,7 +1252,6 @@ end GroupLegacyPart222
 section GroupLegacyPart223
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -2212,7 +2248,6 @@ end GroupLegacyPart223
 section GroupLegacyPart224
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -2784,7 +2819,6 @@ end GroupLegacyPart224
 section GroupLegacyPart225
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -3612,7 +3646,6 @@ end GroupLegacyPart225
 section GroupLegacyPart226
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -4247,7 +4280,6 @@ end GroupLegacyPart226
 section GroupLegacyPart227
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -4860,7 +4892,6 @@ end GroupLegacyPart227
 section GroupLegacyPart228
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
