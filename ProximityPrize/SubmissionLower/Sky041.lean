@@ -255,8 +255,201 @@ def coarseCost (S T₀ s v T k : ℕ) (P «X» U V : ℕ → ℕ) (l r t q : ℕ
   else if t ≤ 2 then
     if t = 1 then endCost S (T₀+v) T (diff P l r) l r else (r-l)*(T₀+s)
   else postCost S T₀ s v k q (r-l) (diff U l r) (diff V l r)
+-- [ag1 esp_quinticrows_nat: coarseCheck]
+private theorem cc_add (a b : ℕ) : Nat.add a b = a + b := rfl
+private theorem cc_mul (a b : ℕ) : Nat.mul a b = a * b := rfl
+private theorem cc_sub (a b : ℕ) : Nat.sub a b = a - b := rfl
+private theorem cc_div (a b : ℕ) : Nat.div a b = a / b := rfl
+
+private def coarseLoopFast (n lim S T₀ s v T k s2 ss2 kv2 t2v t0s k2 ks4 : ℕ)
+    (R P «X» U V : ℕ → ℕ) : ℕ → ℕ → ℕ → ℕ → ℕ → Bool
+  | 0, l, _, _, acc => Nat.beq l n && Nat.ble (Nat.add acc 1) lim
+  | rem + 1, l, hdr, args, acc =>
+    let r := Nat.land hdr 2047
+    let t := Nat.land (Nat.shiftRight hdr 11) 3
+    let q := Nat.land args 34359738367
+    let ok :=
+      match t with
+      | 0 => true
+      | 1 =>
+        let w := Nat.sub (R (Nat.add l 1)) (R l)
+        Nat.ble kv2 (Nat.add ss2 (Nat.mul k (Nat.mul w w)))
+      | 2 =>
+        let w := Nat.sub (R (Nat.add l 1)) (R l)
+        Nat.ble kv2 (Nat.add ss2 (Nat.mul k (Nat.mul w w)))
+      | _ =>
+        let w := Nat.sub (R r) (R (Nat.sub r 1))
+        Nat.ble 1 q && Nat.ble (Nat.add ss2 (Nat.mul k (Nat.mul w w))) kv2
+    let c :=
+      match t with
+      | 0 => Nat.sub («X» r) («X» l)
+      | 1 =>
+        let num := Nat.add (Nat.mul (Nat.mul (Nat.sub r l) (Nat.add T₀ v)) S) (Nat.mul T (Nat.sub (P r) (P l)))
+        Nat.div (Nat.add num (Nat.sub S 1)) S
+      | 2 => Nat.mul (Nat.sub r l) t0s
+      | _ =>
+        let m := Nat.sub r l
+        let u := Nat.sub (U r) (U l)
+        let w := Nat.sub (V r) (V l)
+        let su := Nat.mul S u
+        let qn :=
+          Nat.add
+            (Nat.add
+              (Nat.add
+                (Nat.add
+                  (Nat.mul (Nat.mul (Nat.mul 2 q) S) (Nat.add (Nat.mul (Nat.mul t2v m) S) (Nat.mul k u)))
+                  (Nat.mul (Nat.mul m (Nat.add (Nat.mul v v) (Nat.mul q q))) s2))
+                (Nat.mul (Nat.mul (Nat.mul 2 v) k) su))
+              (Nat.mul k2 w))
+            (Nat.mul ks4 (Nat.sub su w))
+        let den := Nat.mul (Nat.mul 4 q) s2
+        Nat.div (Nat.add qn (Nat.sub den 1)) den
+    Nat.ble (Nat.add l 1) r && Nat.ble r n && ok &&
+    coarseLoopFast n lim S T₀ s v T k s2 ss2 kv2 t2v t0s k2 ks4 R P «X» U V rem r
+      (Nat.shiftRight hdr 13) (Nat.shiftRight args 35) (Nat.add acc c)
+
 def coarseCheck (n S M T₀ s v T k p : ℕ) (R P «X» U V : ℕ → ℕ) : Bool :=
-  runCheck n M p (coarseTest S s v k R) (coarseCost S T₀ s v T k P «X» U V)
+  let bl := Nat.land p 15
+  let s2 := Nat.mul S S
+  let ss2 := Nat.mul s s2
+  let kv2 := Nat.mul (Nat.add k v) s2
+  let t2v := Nat.add (Nat.mul 2 T₀) v
+  let t0s := Nat.add T₀ s
+  let k2 := Nat.mul k k
+  let ks4 := Nat.mul (Nat.mul 4 k) s
+  coarseLoopFast n (Nat.mul n M) S T₀ s v T k s2 ss2 kv2 t2v t0s k2 ks4 R P «X» U V bl 0
+    (Nat.shiftRight p 4) (Nat.shiftRight p (Nat.add 4 (Nat.mul bl 13))) 0
+
+private theorem coarseLoopFast_sound {n lim S T₀ s v T k : ℕ} {R P «X» U V : ℕ → ℕ}
+    {f : ℕ → ℚ} (hS : 0 < S)
+    (h0 : ∀ l r, l < r → r ≤ n → segment l r f ≤ rat S (diff «X» l r))
+    (h1 : ∀ l r, l < r → r ≤ n → (k + v) * (S * S) ≤ s * (S * S) + k * (cell R l * cell R l) →
+      segment l r f ≤ rat S (ceiling ((r - l) * (T₀ + v) * S + T * diff P l r) S))
+    (h2 : ∀ l r, l < r → r ≤ n → (k + v) * (S * S) ≤ s * (S * S) + k * (cell R l * cell R l) →
+      segment l r f ≤ rat S ((r - l) * (T₀ + s)))
+    (h3 : ∀ l r q, l < r → r ≤ n → 0 < q → s * (S * S) + k * (cell R (r - 1) * cell R (r - 1)) ≤ (k + v) * (S * S) →
+      segment l r f ≤ rat S (ceiling (2 * q * S * ((2 * T₀ + v) * (r - l) * S + k * diff U l r) +
+        (r - l) * (v * v + q * q) * (S * S) + 2 * v * k * (S * diff U l r) + k * k * diff V l r +
+        4 * k * s * (S * diff U l r - diff V l r)) (4 * q * (S * S))))
+    (rem l hdr args acc : ℕ)
+    (h : coarseLoopFast n lim S T₀ s v T k (Nat.mul S S) (Nat.mul s (Nat.mul S S))
+      (Nat.mul (Nat.add k v) (Nat.mul S S)) (Nat.add (Nat.mul 2 T₀) v) (Nat.add T₀ s)
+      (Nat.mul k k) (Nat.mul (Nat.mul 4 k) s) R P «X» U V rem l hdr args acc = true) :
+    (∑ j ∈ Finset.range n, f j) - (∑ j ∈ Finset.range l, f j) + rat S acc < rat S lim := by
+  induction rem generalizing l hdr args acc with
+  | zero =>
+    unfold coarseLoopFast at h
+    rw [Bool.and_eq_true, Nat.beq_eq, Nat.ble_eq] at h
+    rcases h with ⟨rfl, hacc⟩
+    rw [sub_self, zero_add]
+    have hS' : 0 < (S : ℚ) := by exact_mod_cast hS
+    rw [rat, rat, div_lt_div_iff_of_pos_right hS']
+    have hlt : acc < lim := by change acc + 1 ≤ lim at hacc; omega
+    exact_mod_cast hlt
+  | succ rem ih =>
+    unfold coarseLoopFast at h
+    dsimp only at h
+    rw [Bool.and_eq_true, Bool.and_eq_true, Bool.and_eq_true, Nat.ble_eq, Nat.ble_eq] at h
+    rcases h with ⟨⟨⟨hlr, hrn⟩, hok⟩, hrec⟩
+    set r := Nat.land hdr 2047
+    set q := Nat.land args 34359738367
+    have hlt : l < r := by change l + 1 ≤ r at hlr; omega
+    have hih := ih r _ _ _ hrec
+    clear hrec
+    generalize Nat.land (Nat.shiftRight hdr 11) 3 = tv at hok hih
+    match tv with
+    | 0 =>
+      change (∑ j ∈ Finset.range n, f j) - (∑ j ∈ Finset.range r, f j) +
+        rat S (Nat.add acc (Nat.sub («X» r) («X» l))) < rat S lim at hih
+      have hseg := h0 l r hlt hrn
+      unfold segment diff at hseg
+      rw [cc_add, cc_sub, rat_add] at hih
+      linarith only [hih, hseg]
+    | 1 =>
+      change Nat.ble (Nat.mul (Nat.add k v) (Nat.mul S S))
+        (Nat.add (Nat.mul s (Nat.mul S S)) (Nat.mul k (Nat.mul (Nat.sub (R (Nat.add l 1)) (R l)) (Nat.sub (R (Nat.add l 1)) (R l))))) = true at hok
+      change (∑ j ∈ Finset.range n, f j) - (∑ j ∈ Finset.range r, f j) +
+        rat S (Nat.add acc (Nat.div (Nat.add (Nat.add (Nat.mul (Nat.mul (Nat.sub r l) (Nat.add T₀ v)) S) (Nat.mul T (Nat.sub (P r) (P l)))) (Nat.sub S 1)) S)) < rat S lim at hih
+      have hp : (k + v) * (S * S) ≤ s * (S * S) + k * (cell R l * cell R l) := by
+        rw [Nat.ble_eq] at hok; simp only [cc_add, cc_mul, cc_sub] at hok; exact hok
+      have hc : Nat.div (Nat.add (Nat.add (Nat.mul (Nat.mul (Nat.sub r l) (Nat.add T₀ v)) S) (Nat.mul T (Nat.sub (P r) (P l)))) (Nat.sub S 1)) S =
+          ceiling ((r - l) * (T₀ + v) * S + T * diff P l r) S := by
+        unfold ceiling diff; simp only [cc_add, cc_mul, cc_sub, cc_div]; congr 1; omega
+      have hseg := h1 l r hlt hrn hp
+      rw [← hc] at hseg
+      unfold segment at hseg
+      rw [cc_add, rat_add] at hih
+      linarith only [hih, hseg]
+    | 2 =>
+      change Nat.ble (Nat.mul (Nat.add k v) (Nat.mul S S))
+        (Nat.add (Nat.mul s (Nat.mul S S)) (Nat.mul k (Nat.mul (Nat.sub (R (Nat.add l 1)) (R l)) (Nat.sub (R (Nat.add l 1)) (R l))))) = true at hok
+      change (∑ j ∈ Finset.range n, f j) - (∑ j ∈ Finset.range r, f j) +
+        rat S (Nat.add acc (Nat.mul (Nat.sub r l) (Nat.add T₀ s))) < rat S lim at hih
+      have hp : (k + v) * (S * S) ≤ s * (S * S) + k * (cell R l * cell R l) := by
+        rw [Nat.ble_eq] at hok; simp only [cc_add, cc_mul, cc_sub] at hok; exact hok
+      have hseg := h2 l r hlt hrn hp
+      unfold segment at hseg
+      rw [cc_add, cc_mul, cc_sub, cc_add, rat_add] at hih
+      linarith only [hih, hseg]
+    | _ + 3 =>
+      change (Nat.ble 1 q && Nat.ble (Nat.add (Nat.mul s (Nat.mul S S)) (Nat.mul k (Nat.mul (Nat.sub (R r) (R (Nat.sub r 1))) (Nat.sub (R r) (R (Nat.sub r 1))))))
+        (Nat.mul (Nat.add k v) (Nat.mul S S))) = true at hok
+      change (∑ j ∈ Finset.range n, f j) - (∑ j ∈ Finset.range r, f j) +
+        rat S (Nat.add acc (
+          let m := Nat.sub r l
+          let u := Nat.sub (U r) (U l)
+          let w := Nat.sub (V r) (V l)
+          let su := Nat.mul S u
+          let qn :=
+            Nat.add
+              (Nat.add
+                (Nat.add
+                  (Nat.add
+                    (Nat.mul (Nat.mul (Nat.mul 2 q) S) (Nat.add (Nat.mul (Nat.mul (Nat.add (Nat.mul 2 T₀) v) m) S) (Nat.mul k u)))
+                    (Nat.mul (Nat.mul m (Nat.add (Nat.mul v v) (Nat.mul q q))) (Nat.mul S S)))
+                  (Nat.mul (Nat.mul (Nat.mul 2 v) k) su))
+                (Nat.mul (Nat.mul k k) w))
+              (Nat.mul (Nat.mul (Nat.mul 4 k) s) (Nat.sub su w))
+          let den := Nat.mul (Nat.mul 4 q) (Nat.mul S S)
+          Nat.div (Nat.add qn (Nat.sub den 1)) den)) < rat S lim at hih
+      rw [Bool.and_eq_true, Nat.ble_eq, Nat.ble_eq] at hok
+      simp only [cc_add, cc_mul, cc_sub] at hok
+      have hqpos : 0 < q := by omega
+      have hpost : s * (S * S) + k * (cell R (r - 1) * cell R (r - 1)) ≤ (k + v) * (S * S) := by
+        have hr1 : r - 1 + 1 = r := by omega
+        have hcR : cell R (r - 1) = R r - R (r - 1) := by
+          unfold cell diff; rw [hr1]
+        rw [hcR]; exact hok.2
+      have hdenpos : 0 < 4 * q * (S * S) := by positivity
+      have hc : (let m := Nat.sub r l
+          let u := Nat.sub (U r) (U l)
+          let w := Nat.sub (V r) (V l)
+          let su := Nat.mul S u
+          let qn :=
+            Nat.add
+              (Nat.add
+                (Nat.add
+                  (Nat.add
+                    (Nat.mul (Nat.mul (Nat.mul 2 q) S) (Nat.add (Nat.mul (Nat.mul (Nat.add (Nat.mul 2 T₀) v) m) S) (Nat.mul k u)))
+                    (Nat.mul (Nat.mul m (Nat.add (Nat.mul v v) (Nat.mul q q))) (Nat.mul S S)))
+                  (Nat.mul (Nat.mul (Nat.mul 2 v) k) su))
+                (Nat.mul (Nat.mul k k) w))
+              (Nat.mul (Nat.mul (Nat.mul 4 k) s) (Nat.sub su w))
+          let den := Nat.mul (Nat.mul 4 q) (Nat.mul S S)
+          Nat.div (Nat.add qn (Nat.sub den 1)) den) =
+          ceiling (2 * q * S * ((2 * T₀ + v) * (r - l) * S + k * diff U l r) +
+            (r - l) * (v * v + q * q) * (S * S) + 2 * v * k * (S * diff U l r) + k * k * diff V l r +
+            4 * k * s * (S * diff U l r - diff V l r)) (4 * q * (S * S)) := by
+        unfold ceiling diff
+        dsimp only
+        simp only [cc_add, cc_mul, cc_sub, cc_div]
+        congr 1; omega
+      have hseg := h3 l r q hlt hrn hqpos hpost
+      rw [← hc] at hseg
+      unfold segment at hseg
+      rw [cc_add, rat_add] at hih
+      linarith only [hih, hseg]
+
 theorem coarseCheck.sound {M p : ℕ} {L : Layers (rat S M)} {z : ℚ}
     (H : Quad n S R P U V) (hX : PayTable L n S «X»)
     (F : CoarseFit (rat S s) (rat S v) (rat S T) (rat S k))
@@ -265,31 +458,52 @@ theorem coarseCheck.sound {M p : ℕ} {L : Layers (rat S M)} {z : ℚ}
     rat S T₀ + rat S v < z := by
   by_contra! hz
   have hS := H.roots.scale
+  have hS' : 0 < (S : ℚ) := by exact_mod_cast hS
+  have hpre_of : ∀ w : ℕ, (k + v) * (S * S) ≤ s * (S * S) + k * (w * w) →
+      rat S k * (1 - rat S w ^ 2) ≤ rat S s - rat S v := fun w hw => by
+    have hh := Nat.cast_le (α := ℚ) |>.mpr hw
+    push_cast at hh; unfold rat; field_simp; linarith only [hh]
+  have hpost_of : ∀ w : ℕ, s * (S * S) + k * (w * w) ≤ (k + v) * (S * S) →
+      rat S s - rat S v ≤ rat S k * (1 - rat S w ^ 2) := fun w hw => by
+    have hh := Nat.cast_le (α := ℚ) |>.mpr hw
+    push_cast at hh; unfold rat; field_simp; linarith only [hh]
   apply (L.integrate_density (rat_nonneg _ _) H.roots.count).not_gt
-  apply runCheck.sound hS _ h
-  intro l r t q hlr hr ht
-  unfold coarseTest at ht
-  unfold coarseCost
-  by_cases ht₀ : t = 0
-  · rw [ite_eq_left ht₀]
-    exact hX.segment hlr.le hr
-  rw [ite_eq_right ht₀] at ht ⊢
-  by_cases ht₂ : t ≤ 2
-  · rw [ite_eq_left ht₂] at ht ⊢
-    obtain ⟨h₁,h₂⟩ := H.pre_segment hM F (rat_nonneg _ _) hz hlr hr (preOK.sound hS ht)
-    by_cases ht₁ : t = 1
-    · rw [ite_eq_left ht₁]
+  unfold coarseCheck at h
+  dsimp only at h
+  have hres := coarseLoopFast_sound hS
+    (fun l r hlr hr => hX.segment hlr.le hr)
+    (fun l r hlr hr ht => by
+      obtain ⟨h₁, _⟩ := H.pre_segment hM F (rat_nonneg _ _) hz hlr hr (hpre_of _ ht)
       rw [← rat_add] at h₁
-      exact h₁.trans (endCost.sound hS hlr.le)
-    rw [ite_eq_right ht₁]
-    apply h₂.trans_eq
-    rw [← rat_add]
-    unfold rat
-    rw [Nat.cast_mul,Nat.cast_sub hlr.le,mul_div_assoc]
-  rw [ite_eq_right ht₂] at ht ⊢
-  obtain ⟨hq,hs⟩ := postOK.sound hS ht
-  exact (H.post_segment hM F (rat_nonneg _ _) hz (rat_pos hS hq) hlr hr hs).trans
-    (postCost.sound hS hq hlr.le)
+      refine h₁.trans (le_trans ?_ (rat_ceil hS))
+      unfold rat
+      simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_sub hlr.le]
+      field_simp; exact le_rfl)
+    (fun l r hlr hr ht => by
+      obtain ⟨_, h₂⟩ := H.pre_segment hM F (rat_nonneg _ _) hz hlr hr (hpre_of _ ht)
+      apply h₂.trans_eq
+      rw [← rat_add]
+      unfold rat
+      rw [Nat.cast_mul, Nat.cast_sub hlr.le, mul_div_assoc])
+    (fun l r q hlr hr hq ht => by
+      have hseg := H.post_segment hM F (rat_nonneg _ _) hz (rat_pos hS hq) hlr hr (hpost_of _ ht)
+      refine hseg.trans ?_
+      have hq' : 0 < (q : ℚ) := by exact_mod_cast hq
+      have hden : 0 < 4 * q * (S * S) := by positivity
+      have hh := Nat.cast_le (α := ℚ) |>.mpr (show S * diff U l r ≤ (S * diff U l r - diff V l r) + diff V l r by omega)
+      simp only [Nat.cast_add, Nat.cast_mul] at hh
+      have hkw := mul_le_mul_of_nonneg_left hh (show 0 ≤ (k : ℚ) * s by positivity)
+      apply le_trans _ (rat_ceil hden)
+      unfold quadSum rat
+      simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_pow, Nat.cast_sub hlr.le, Nat.cast_ofNat]
+      field_simp
+      linarith only [hkw])
+    _ 0 _ _ 0 h
+  simp only [Finset.range_zero, Finset.sum_empty, sub_zero, rat, Nat.cast_zero, zero_div, add_zero] at hres ⊢
+  have hm : ((Nat.mul n M : ℕ) : ℚ) / (S : ℚ) = (n : ℚ) * ((M : ℚ) / (S : ℚ)) := by
+    change ((n * M : ℕ) : ℚ) / (S : ℚ) = _
+    rw [Nat.cast_mul, mul_div_assoc]
+  rwa [hm] at hres
 end Iris71.Certificate
 end
 

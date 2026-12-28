@@ -21,39 +21,6 @@ theorem volume_twice (ha : w≤a) (t : ℕ) :
   rw [←volume ha,tail_sum,mul_sum,sum_congr rfl (fun i hi => cross ha (mem_range.mp hi)),
     ←mul_sum,ascending,mul_assoc,show 2*a+1+t%2-w+num t=2*a+1+t%2+num t-w by omega]
 
-theorem row_balance (ha : w≤a) (hj : j+1≤w) (ht : t≤j+1) :
-    2*vol a w t+(w-(j+1))*(vol (a-1) j t + vol (a-(w-(j+1))) j t) =
-    2*vol (a-(w-(j+1))) (j+1) t+
-      (w-(j+1))*(vol a (j+1) t+vol (a-(w-(j+1))+1) (j+1) t) := by
-  let d := w-(j+1)
-  let x := a-d
-  let y := x-j
-  let z := j+1-t
-  have hx : j+1≤x := by unfold x d;omega
-  have hw : w=j+1+d := by unfold d;omega
-  have ha' : a=x+d := by unfold x d;omega
-  change 2*vol a w t+d*(vol (a-1) j t+vol x j t) =
-    2*vol x (j+1) t+d*(vol a (j+1) t+vol (x+1) (j+1) t)
-  apply Nat.eq_of_mul_eq_mul_left (by decide : 0<2)
-  rw [mul_add,←mul_assoc, mul_comm 2 2, mul_assoc,volume_twice ha,
-    mul_left_comm 2 d,mul_add 2 (vol _ _ _),volume_twice (by omega),volume_twice (by omega),
-    mul_add 2,volume_twice (by omega),mul_left_comm 2 d,
-    mul_add 2 (vol _ _ _),volume_twice (by omega),volume_twice (by omega)]
-  rw [show w+1-t=z+d+1 by unfold z;omega,
-    show j+1+1-t=z+1 by unfold z;omega,
-    show j+1-t=z by rfl,
-    show 2*a+1+t%2+num t-w = x+y+d+t%2+num t by unfold y;omega,
-    show 2*(a-1)+1+t%2+num t-j=x+y+2*d-1+t%2+num t by unfold y;omega,
-    show 2*x+1+t%2+num t-j=x+y+1+t%2+num t by unfold y;omega,
-    show 2*x+1+t%2+num t-(j+1)=x+y+t%2+num t by unfold y;omega,
-    show 2*a+1+t%2+num t-(j+1)=x+y+2*d+t%2+num t by unfold y;omega,
-    show 2*(x+1)+1+t%2+num t-(j+1)=x+y+2+t%2+num t by unfold y;omega,
-    show x+y+2*d-1=x+(y-1)+2*d by unfold y;omega]
-  generalize hy : y-1=i
-  have he : y=i+1 := by unfold y at *;omega
-  rw [he]
-  ring
-
 theorem volume_prefix (ha : w≤a) (j : ℕ) :
     (strip a w j).card = ∑ t ∈ range j,vol a w t := by
   induction j with
@@ -72,33 +39,90 @@ theorem strip_all (ha : w≤a) : (strip a w (w+1)).card=massFast a w := by
   rw [entry,ord_eq] at hx
   omega
 
-theorem strip_more (ha : w≤a) (hj : w≤j) :
-    (∑ t ∈ range (j+1),vol a w t) = massFast a w := by
-  rw [←volume_prefix ha,←strip_all ha]
-  congr 1
-  ext x
-  rw [strip_mem,strip_mem,tail_eq,ord_eq]
-  omega
+/-- Four times the total volume in q complete groups of six rows.
+The remaining width is u and x is twice the total degree plus one minus the width. -/
+def periodTotal (q u x : ℕ) :=
+  (Nat.mul q (Nat.add (Nat.add (Nat.add (Nat.mul x (Nat.add (Nat.add (Nat.mul q (Nat.add (Nat.add (Nat.mul 12 q) (Nat.mul 6 u)) 21)) (Nat.mul 4 u)) 9)) (Nat.mul q (Nat.add (Nat.add (Nat.mul q (Nat.add (Nat.add (Nat.mul 6 q) (Nat.mul 4 u)) 20)) (Nat.mul 7 u)) 21))) (Nat.mul 3 u)) 7))
+
+def periodTail (q u x r : ℕ) :=
+  let y := (Nat.mul (Nat.mul (Nat.add u 1) (Nat.add q 1)) (Nat.add x (Nat.add q 1)))
+  let y1 := (Nat.add y (Nat.mul (Nat.mul u q) (Nat.add (Nat.add x 1) q)))
+  let y2 := (Nat.add y1 (Nat.mul (Nat.mul (Nat.sub u 1) (Nat.add q 1)) (Nat.add x (Nat.add q 1))))
+  let y3 := (Nat.add y2 (Nat.mul (Nat.mul (Nat.sub u 2) (Nat.add q 1)) (Nat.add (Nat.add x 1) (Nat.add q 1))))
+  let y4 := (Nat.add y3 (Nat.mul (Nat.mul (Nat.sub u 3) (Nat.add q 1)) (Nat.add x (Nat.add q 1))))
+  match r with
+  | 0 => y
+  | 1 => y1
+  | 2 => y2
+  | 3 => y3
+  | 4 => y4
+  | _ => (Nat.add y4 (Nat.mul (Nat.mul (Nat.sub u 4) (Nat.add q 1)) (Nat.add (Nat.add x 1) (Nat.add q 1))))
 
 def prefixMass (a w j : ℕ) :=
-  let d := w-j
-  (2*massFast (a-d) j + d*(massFast a j + massFast (a-d+1) j)
-    -d*(massFast (a-1) (j-1) + massFast (a-d) (j-1)))/2
+  let q := (Nat.div j 6)
+  let u := (Nat.sub w (Nat.mul 6 q))
+  let x := (Nat.sub (Nat.add (Nat.mul 2 a) 1) w)
+  Nat.div (Nat.add (periodTotal q u x) (Nat.mul 2 (periodTail q u x (Nat.mod j 6)))) 4
+
+private theorem use_add (a b : ℕ) : Nat.add a b = a + b := rfl
+private theorem use_sub (a b : ℕ) : Nat.sub a b = a - b := rfl
+private theorem use_mul (a b : ℕ) : Nat.mul a b = a * b := rfl
+private theorem use_div (a b : ℕ) : Nat.div a b = a / b := rfl
+private theorem use_mod (a b : ℕ) : Nat.mod a b = a % b := rfl
+
+private def rowTerm (q u x r : ℕ) :=
+  let k := if r=1 then q else q+1
+  (u+1-r)*k*(x+r%2+k)
+private theorem period_row (ha : w≤a) (hq : 6*q≤w) (hr : r<6) :
+    2*vol a w (6*q+r) = rowTerm q (w-6*q) (2*a+1-w) r := by
+  have hn : num (6*q+r) = (if r=1 then q else q+1) := by
+    unfold num
+    split <;> omega
+  rw [volume_twice ha, hn, show w+1-(6*q+r) = w-6*q+1-r by omega,
+    show (6*q+r)%2=r%2 by omega,
+    show 2*a+1+r%2+(if r=1 then q else q+1)-w =
+      2*a+1-w+r%2+(if r=1 then q else q+1) by omega]
+  rfl
+
+private def periodSum (a w j : ℕ) := 4 * ∑ t ∈ range j, vol a w t
+
+private theorem period_step (ha : w≤a) (hq : 6*q≤w) (hr : r<6) :
+    periodSum a w (6*q+(r+1)) = periodSum a w (6*q+r) +
+      2*rowTerm q (w-6*q) (2*a+1-w) r := by
+  rw [← Nat.add_assoc, periodSum, periodSum, sum_range_succ, Nat.mul_add,
+    ←period_row ha hq hr, ←Nat.mul_assoc]
+private theorem period_end (ha : w≤a) (hq : 6*q≤w) (hr : r<6) :
+    periodSum a w (6*q+(r+1)) = periodSum a w (6*q) +
+      2*periodTail q (w-6*q) (2*a+1-w) r := by
+  induction r with
+  | zero => exact period_step ha hq hr
+  | succ r ih =>
+    rw [period_step ha hq hr, ih (by omega), Nat.add_assoc, ←Nat.mul_add]
+    have hr' : r<5 := by omega
+    interval_cases r <;> rfl
+private theorem period_full (ha : w≤a) (hq : 6*q≤w) :
+    periodSum a w (6*q) = periodTotal q (w-6*q) (2*a+1-w) := by
+  induction q with
+  | zero => simp [periodSum, periodTotal]
+  | succ q ih =>
+    have hb : 6*q≤w := by omega
+    rw [show 6*(q+1) = 6*q+(5+1) by omega,period_end ha hb (by decide : 5<6),ih hb]
+    generalize he : w-(6*q+(5+1)) = u
+    rw [show w-6*q=u+6 by omega]
+    generalize 2*a+1-w=x
+    simp only [periodTotal, periodTail, use_add, use_sub, use_mul, use_div, use_mod]
+    rw [show u+6-1=u+5 by omega, show u+6-2=u+4 by omega,
+      show u+6-3=u+3 by omega, show u+6-4=u+2 by omega]
+    ring
 
 theorem prefix_eq (ha : w≤a) (hj : j≤w) (hp : 0<j) :
     (strip a w (j+1)).card=prefixMass a w j := by
-  cases j with
-  | zero => omega
-  | succ j =>
-    have h := sum_congr (s₁:=range (j+1+1)) rfl
-      (fun t ht => row_balance ha hj (Nat.le_of_lt_succ (mem_range.mp ht)))
-    simp only [sum_add_distrib,←mul_sum] at h
-    rw [strip_more (by omega : j≤a-1) (by omega),
-        strip_more (by omega : j≤a-(w-(j+1))) (by omega),
-        strip_more (by omega : j+1≤a-(w-(j+1))) le_rfl,
-        strip_more (by omega : j+1≤a) le_rfl,
-        strip_more (by omega : j+1≤a-(w-(j+1))+1) le_rfl] at h
-    rw [volume_prefix ha,prefixMass, Nat.succ_sub_one, ←h, Nat.add_sub_cancel, Nat.mul_div_cancel_left _ (by decide)]
+  have hb : 6*(j/6)≤w := by omega
+  have he := period_end ha hb (Nat.mod_lt j (by decide : 0<6))
+  rw [period_full ha hb,show 6*(j/6)+(j%6+1)=j+1 by omega] at he
+  rw [volume_prefix ha, prefixMass]
+  simp only [use_add, use_sub, use_mul, use_div, use_mod]
+  rw [←he,periodSum,Nat.mul_div_cancel_left _ (by decide)]
 end Aster71.Swell
 end
 end PairPrefix
@@ -153,18 +177,6 @@ theorem inc_part (hf : ∀ t,(Banner.row (a-b) (w-u) q t).card ≤ (Banner.row a
   rw [inc_sum hf,partialMass,←prefix_eq ha (by omega) (by omega),←prefix_eq hr (by omega) (by omega)]
   exact Nat.sub_le_sub_left (strip_mono _ _ (by omega)) _
 
-structure Tiers where
-  x : ℕ
-  y : ℕ
-  z : ℕ
-
-def Tiers.cost (h : Tiers) (a w b u i j : ℕ) :=
-  (massFast a w - massFast (a-b) (w-u))*h.z -
-    (partialMass a w b u i*(h.y-h.x) + partialMass a w b u j*(h.z-h.y))
-
-def Tiers.rowFee (h : Tiers) (i j t : ℕ) :=
-  if t≤ i then h.x else if t≤ j then h.y else h.z
-
 theorem piece_sum (f : ℕ → ℕ) (hi : i≤w) (c : ℕ) :
     (∑ t ∈ range (w+1),f t*(if t≤ i then c else 0)) =
       (∑ t ∈ range (i+1),f t)*c := by
@@ -173,25 +185,83 @@ theorem piece_sum (f : ℕ → ℕ) (hi : i≤w) (c : ℕ) :
   simp_rw [mul_ite,mul_zero]
   rw [←sum_filter,he,sum_mul]
 
-theorem Tiers.price {h : Tiers}
+structure Tiers where
+  cap : ℕ
+  z : ℕ
+  levels : List (ℕ × ℕ)
+
+namespace Tiers
+def cost (h : Tiers) (_a _w _b _u _i _j : ℕ) := h.cap
+def stop (w u q k : ℕ) := min (w-u) ((6*k+5)/q)
+def first (z : ℕ) : List (ℕ × ℕ) → ℕ
+  | [] => z
+  | p::_ => p.2
+def feeAt (w u z q t : ℕ) : List (ℕ × ℕ) → ℕ
+  | [] => z
+  | p::ps => if t ≤ stop w u q p.1 then p.2 else feeAt w u z q t ps
+def rowFee (h : Tiers) (w u q t : ℕ) := feeAt w u h.z q t h.levels
+def rebate (a w b u z q : ℕ) : List (ℕ × ℕ) → ℕ
+  | [] => 0
+  | p::ps =>
+    let s := stop w u q p.1
+    (if q<s then (prefixMass a w s - prefixMass (a-b) (w-u) (s-q))*(first z ps-p.2)
+      else 0) + rebate a w b u z q ps
+
+def valid (z : ℕ) : List (ℕ × ℕ) → Bool
+  | [] => true
+  | p::ps => decide (p.2 ≤ first z ps) && valid z ps
+theorem lowFee {ps : List (ℕ × ℕ)} (hv : valid z ps) :
+    first z ps ≤ feeAt w u z q t ps := by
+  induction ps with
+  | nil => exact le_rfl
+  | cons p ps ih =>
+    simp only [valid,Bool.and_eq_true,decide_eq_true_eq] at hv
+    rw [feeAt,first]
+    split
+    · exact le_rfl
+    exact hv.1.trans (ih hv.2)
+
+theorem savings {ps : List (ℕ × ℕ)}
     (hf : ∀ t,(Banner.row (a-b) (w-u) q t).card ≤ (Banner.row a w 0 t).card)
-    (ha : w≤a) (hr : w-u≤a-b) (hi : 4≤ i) (hj : i≤ j) (hw : j+u≤w)
-    (hq : 3≤q) (hu : q≤u) (hx : h.x≤h.y) (hy : h.y≤h.z) :
-    (∑ t ∈ range (w+1),increment a w b u q t*h.rowFee i j t) ≤ h.cost a w b u i j := by
-  let f := increment a w b u q
-  have he (t : ℕ) : h.rowFee i j t + ((if t≤ i then h.y-h.x else 0)+
-      (if t≤ j then h.z-h.y else 0)) = h.z := by
-    unfold rowFee
-    split_ifs <;> omega
-  have ht := sum_congr (s₁:=range (w+1)) rfl (fun t _ => congrArg (f t * ·) (he t))
-  simp only [mul_add,sum_add_distrib] at ht
-  rw [piece_sum f (by omega : i≤w),piece_sum f (by omega : j≤w),←sum_mul] at ht
-  have h₁ := Nat.mul_le_mul_right h.z (inc_full hf ha hr hu (by omega))
-  have h₂ := Nat.mul_le_mul_right (h.y-h.x) (inc_part hf ha hr hi (by omega) hq)
-  have h₃ := Nat.mul_le_mul_right (h.z-h.y) (inc_part hf ha hr (hi.trans hj) hw hq)
-  unfold cost
-  unfold f at ht
-  omega
+    (ha : w≤a) (hr : w-u≤a-b) (hq : 3≤q) (hu : q≤u) (huw : u≤w)
+    (hv : valid z ps) :
+    (∑ t ∈ range (w+1),increment a w b u q t*feeAt w u z q t ps) +
+      rebate a w b u z q ps ≤ (massFast a w - massFast (a-b) (w-u))*z := by
+  induction ps with
+  | nil =>
+    simp only [rebate,feeAt,add_zero,←sum_mul]
+    exact Nat.mul_le_mul_right _ (inc_full hf ha hr hu huw)
+  | cons p ps ih =>
+    simp only [valid,Bool.and_eq_true,decide_eq_true_eq] at hv
+    let s := stop w u q p.1
+    have hs : s≤w-u := min_le_left .. 
+    let g := first z ps-p.2
+    let f := increment a w b u q
+    have h₁ := sum_le_sum (s:=range (w+1)) (fun t _ =>
+      show f t*feeAt w u z q t (p::ps) + f t*(if t≤s then g else 0) ≤
+        f t*feeAt w u z q t ps by
+        rw [←mul_add,feeAt]
+        have ht := lowFee (w:=w) (u:=u) (t:=t) (q:=q) hv.2
+        change f t*((if t≤s then p.2 else _) + _) ≤ _
+        apply Nat.mul_le_mul_left
+        unfold g
+        split <;> omega)
+    rw [sum_add_distrib,piece_sum f (by omega : s≤w)] at h₁
+    have h₂ := ih hv.2
+    rw [rebate]
+    unfold f g s at h₁
+    split
+    · rename_i h
+      have he : prefixMass a w s - prefixMass (a-b) (w-u) (s-q) =
+          ∑ t ∈ range (s+1),increment a w b u q t := by
+        change q<s at h
+        rw [inc_sum hf,←prefix_eq ha (by omega) (by omega),
+          ←prefix_eq hr (by omega) (by omega),show s+1-q=s-q+1 by omega]
+      unfold s at he
+      rw [he]
+      omega
+    · omega
+end Tiers
 end Aster71.Swell
 end
 end PairTiers
@@ -238,18 +308,18 @@ variable {family : Family} {J : K → Coord → E} {I₀ : Finset K} {ξ : K →
 open Tests
 
 def plainGross (b u a w : ℕ) : ℕ :=
-  let s := horizontal b u
+  let s := plainHorizontal b u
   let t := vertical u
-  117300 ^ 2 * t * ((6*u*a+6*w*b)*t+12*u*w*s-11*u*w*t)
+  117445 ^ 2 * t * ((6*u*a+6*w*b)*t+12*u*w*s-11*u*w*t)
 
 def plainBill (b u a w : ℕ) : ℕ := (plainGross b u a w + 35999999)/36000000
 
 def plainBillRate (b u : ℕ) := plainBill b u (b-1) (u-2)
 
-theorem plainGross_identity (ht : vertical u₁≤horizontal b u₁) (a w : ℕ) :
+theorem plainGross_identity (ht : vertical u₁≤plainHorizontal b u₁) (a w : ℕ) :
     (plainGross b u₁ a w:ℚ) = 36 * plainPrice b u₁ a w := by
   have he : 11*u₁*w*vertical u₁ ≤
-      (6*u₁*a+6*w*b)*vertical u₁+12*u₁*w*horizontal b u₁ := by
+      (6*u₁*a+6*w*b)*vertical u₁+12*u₁*w*plainHorizontal b u₁ := by
     refine (Nat.mul_le_mul_left _ ht).trans (le_add_left ?_)
     exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by decide)))
   unfold plainGross plainPrice
@@ -272,41 +342,41 @@ def plainDrift (b u l : ℕ) := l*plainBillRate b u
 
 structure plainOffer (b u a w l e p : ℕ) (k y : ℚ) : Prop where
   step : 0≤k
-  above : 969*k<y
-  cap : y≤969*l
-  gain : Cut p (969*(plainBoth b u a w l+plainDrift b u l)) (plainDrift b u l)
-    (969*plainBoth b u a w l*47282) y (y-969*k) y (y/969)
-  bend : Cut p (969*(plainBoth b u a w l+plainDrift b u l)) (plainDrift b u l)
-    (969*plainBoth b u a w l*hazard u) y (y-969*k) e (y/969)
+  above : 1007*k<y
+  cap : y≤1007*l
+  gain : Cut p (1007*(plainBoth b u a w l+plainDrift b u l)) (plainDrift b u l)
+    (1007*plainBoth b u a w l*47273) y (y-1007*k) y (y/1007)
+  bend : Cut p (1007*(plainBoth b u a w l+plainDrift b u l)) (plainDrift b u l)
+    (1007*plainBoth b u a w l*hazard u) y (y-1007*k) e (y/1007)
 def plainNodeTest (b u a w l e p k y : ℕ) :=
   let m := plainBoth b u a w l
   let n := plainDrift b u l
-  decide (969*k<y ∧ y≤969*l) &&
-    cutTest p (969*(m+n)) n (969*m*47282) y (y-969*k) y y &&
-    cutTest p (969*(m+n)) n (969*m*hazard u) y (y-969*k) e y
+  decide (1007*k<y ∧ y≤1007*l) &&
+    oldCutTest p (1007*(m+n)) n (1007*m*47273) y (y-1007*k) y y &&
+    oldCutTest p (1007*(m+n)) n (1007*m*hazard u) y (y-1007*k) e y
 
 theorem plainNode_sound (he : 0<e) (h : plainNodeTest b u a w l e p k j=true) :
     plainOffer b u a w l e p k j := by
   simp only [plainNodeTest,Bool.and_eq_true,decide_eq_true_eq] at h
   obtain ⟨⟨⟨ha,hb⟩,h₀⟩,h₁⟩ := h
   have hp := Nat.sub_pos_of_lt ha
-  have hx := cut_sound ((Nat.zero_le _).trans_lt ha) hp ((Nat.zero_le _).trans_lt ha) ((Nat.zero_le _).trans_lt ha) h₀
-  have hy := cut_sound ((Nat.zero_le _).trans_lt ha) hp he ((Nat.zero_le _).trans_lt ha) h₁
+  have hx := oldCut_sound ((Nat.zero_le _).trans_lt ha) hp ((Nat.zero_le _).trans_lt ha) ((Nat.zero_le _).trans_lt ha) h₀
+  have hy := oldCut_sound ((Nat.zero_le _).trans_lt ha) hp he ((Nat.zero_le _).trans_lt ha) h₁
   rw [Nat.cast_sub ha.le,Nat.cast_mul,Nat.cast_ofNat] at hx hy
   exact ⟨Nat.cast_nonneg _,by exact_mod_cast ha,by exact_mod_cast hb,hx,hy⟩
 
 theorem plainOffer.slope {y : ℚ} (he : 0<e) (h : plainOffer b u a w l e p k y) :
-    ∃ κ μ τ : ℚ,47282≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 969=κ*μ ∧
+    ∃ κ μ τ : ℚ,47273≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 1007=κ*μ ∧
       κ*(μ*τ)=y ∧ hazard u*(μ*τ)≤e ∧
       Slash p (plainBoth b u a w l) (plainDrift b u l) k μ τ := by
   have h₀ := h.above
   have h₁ := h.cap
   have hy : 0<y := lt_of_le_of_lt (by positivity) h₀
-  let κ : ℚ := max 47282 ((hazard u:ℚ)*y/e)
-  have hk : 47282≤κ := le_max_left ..
+  let κ : ℚ := max 47273 ((hazard u:ℚ)*y/e)
+  have hk : 47273≤κ := le_max_left ..
   have hk' : 0<κ := lt_of_lt_of_le (by norm_num) hk
-  refine ⟨κ,969/κ,y/969,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
-    ?_,?_,?_,slash hy he h.gain h.bend⟩
+  refine ⟨κ,1007/κ,y/1007,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
+    ?_,?_,?_,oldSlash hy he h.gain h.bend⟩
   · field_simp
   · field_simp
   · have he' : (0:ℚ)<e := by exact_mod_cast he

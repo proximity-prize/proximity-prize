@@ -32,7 +32,7 @@ def remain (N : Net Ω (Fin 5)) (C : ℕ) (i : Bin) (Γ : Finset K) (cut : K →
 theorem Assignment.balance (sel : Assignment N C (gateTime j) g w₀ Γ cut)
     (s : Selection N G C ((e:ℚ)/1000) L f (lane k) i j)
     (hs : (mkFrame M e i j).safe (price k i)) (ok : check k M e = true)
-    (u : Ruling.Tuned.Agreement g w₀ Γ h) (hh : Span72 h) (hn : 250590000000000000 = Γ.card)
+    (u : Ruling.Tuned.Agreement g w₀ Γ h) (hh : Span72 h) (hn : 250220000000000000 = Γ.card)
     {count : ℚ} (short : remain N C i Γ cut count) :
     (Γ.card:ℚ)/scale ≤ count + spill Γ cut (e/1000) + (mkFrame M e i j).bill ∨
       (TagShadow N C (gateTime j) (304/100) ∧
@@ -73,7 +73,7 @@ theorem Report.bound (r : Report N C e k i j Γ cut) (sel : Assignment N C (gate
     (s : Selection N G C ((e:ℚ)/1000) L f (lane k) i j)
     (hs : (mkFrame M e i j).safe (price k i)) (ok : check k M e = true)
     (hk : k ≤ 4) (hw : testWindow k M e = true)
-    (u : Ruling.Tuned.Agreement g w₀ Γ h) (hh : Span72 h) (hn : 250590000000000000 = Γ.card) : False := by
+    (u : Ruling.Tuned.Agreement g w₀ Γ h) (hh : Span72 h) (hn : 250220000000000000 = Γ.card) : False := by
   have ht : median < value i.stop := lt_of_eq_of_lt
     (show median=mid by norm_num [median,mid,value,rat]) hs.2.2.1
   have keep := sel.keep ht
@@ -120,20 +120,20 @@ def Reported72 : Prop :=
     Nonempty (Report N ((panel h m).cost h*1000) (panel h m).slope (band h m) i j t cut)
 
 theorem exclude_reported (hcol : Reported72) (c : Chord r g t B V f a w)
-    (hn : 250590000000000000 = t.card)
-    (agree : ∀ z ∈ t, 178353 ≤ (marks r (g z)).card)
-    (lo : a + 970 ≤ B.natDegree) (hi : B.natDegree ≤ a + 5460) : False := by
+    (hn : 250220000000000000 = t.card)
+    (agree : ∀ z ∈ t, 178344 ≤ (marks r (g z)).card)
+    (lo : a + 1008 ≤ B.natDegree) (hi : B.natDegree ≤ a + 5473) : False := by
   let h := B.natDegree-a
-  have hl : 970 ≤ h := by unfold h;omega
-  have hu : h ≤ 5460 := by unfold h;omega
+  have hl : 1008 ≤ h := by unfold h;omega
+  have hu : h ≤ 5473 := by unfold h;omega
   have he : a+h=B.natDegree := by unfold h;omega
   obtain ⟨m,hm,pr,hd⟩ := passage hl hu c agree he
   obtain ⟨hk,N,L,i,j,hw,hf,hz⟩ := open_five hd
   have scene : Scene g w t h m N L i j :=
-    ⟨⟨r,B,V,f,a,c,agree,he⟩,hn,hl,hu,hm,pr,hw,hz⟩
+    ⟨⟨r,B,V,f,a,c,agree,he⟩,hn,by omega,hu,hm,pr,hw,hz⟩
   obtain ⟨cut,sel⟩ := scene.assignment
   obtain ⟨ledger⟩ := hcol scene cut sel
-  exact ledger.bound sel hw hf (certified h m) hk (adjusted h m) scene.data ⟨hl,hu⟩ hn
+  exact ledger.bound sel hw hf (certified h m) hk (adjusted h m hl) scene.data ⟨by omega,hu⟩ hn
 end Atlas71.Physical.Mixed.Numeric
 end
 end

@@ -34,7 +34,6 @@ import ProximityPrize.SubmissionLower.QuinticPanel3N2
 import ProximityPrize.SubmissionLower.QuinticPanel3N3
 import ProximityPrize.SubmissionLower.QuinticPanel3N4
 import ProximityPrize.SubmissionLower.QuinticPanel4N0
-import ProximityPrize.SubmissionLower.QuinticPanel4N1
 set_option linter.all false
 set_option Elab.async false
 set_option autoImplicit false
@@ -152,11 +151,7 @@ theorem schedule3 : WindowRows.Scheduled 3 12087628 Interval.bill3 (Settlement.l
   WindowRows.cons spot3_12 <|
   WindowRows.empty
 
-theorem schedule4 : WindowRows.Scheduled 4 13895017 Interval.bill4 (Settlement.lane 4) :=
+theorem schedule4 : WindowRows.Scheduled 4 13747660 Interval.bill4 (Settlement.lane 4) :=
   WindowRows.cons spot4_0 <|
-  WindowRows.cons spot4_1 <|
-  WindowRows.cons spot4_2 <|
-  WindowRows.cons spot4_3 <|
-  WindowRows.cons spot4_4 <|
   WindowRows.empty
 end Iris71.Certificate.Corridor.Auction

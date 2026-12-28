@@ -131,11 +131,11 @@ theorem index_factor (hr : R ≠ 0) (h : H ∣ R) : index H ≤ index R := by
 structure Seed (f : Family) (y : K → Coord → E)
     (R : MvPolynomial Coord (Polynomial k)) : Prop where
   ne : R ≠ 0
-  degree : R.totalDegree ≤ 229
-  order : index R ≤ 98
-  height : altitude 132040 R < 170*178353
+  degree : R.totalDegree ≤ 247
+  order : index R ≤ 106
+  height : altitude 132078 R < 183*178344
   vanishes : ∀ z ∈ f.labels,eval (y z) (toE R) = 0
-  count : 250590000000000000 = f.labels.card
+  count : 250220000000000000 = f.labels.card
 
 structure Atom (R H : MvPolynomial Coord (Polynomial k)) : Prop where
   prime : Prime H
@@ -154,16 +154,16 @@ theorem degree_pos : 0 < H.totalDegree := by
 theorem typeCap : TypeCap (toE H) H.totalDegree (index H) :=
   ⟨local_prime h.prime h.degree_pos,base_degree _,base_index _⟩
 
-theorem short_height (hr : Seed f y R) : altitude 132040 H < 170*178353 :=
+theorem short_height (hr : Seed f y R) : altitude 132078 H < 183*178344 :=
   (altitude_factors _ hr.ne h.divides).trans_lt hr.height
 
-theorem box (hr : Seed f y R) : PolyBox k (170*178353) (toE H) :=
+theorem box (hr : Seed f y R) : PolyBox k (183*178344) (toE H) :=
   polyBox_map (altitude_iff.mp (h.short_height hr).le)
 
-theorem degree (hr : Seed f y R) : H.totalDegree ≤ 229 :=
+theorem degree (hr : Seed f y R) : H.totalDegree ≤ 247 :=
   (degree_factor hr.ne h.divides).trans hr.degree
 
-theorem bound (hr : Seed f y R) : index H ≤ 98 :=
+theorem bound (hr : Seed f y R) : index H ≤ 106 :=
   (index_factor hr.ne h.divides).trans hr.order
 
 theorem short (hr : Seed f y R) : ShortEq k (toE H) :=
@@ -1026,7 +1026,9 @@ theorem asNat_eq {x : Note} (h : tone x=(n:ℤ)) : asNat x=n := by
   omega
 
 def costFast (a w m : ℕ) :=
-  asNat (blend (evalMain m w) (invert (evalTail w (w+m-a))))
+  let m1 := evalMain m w
+  let t1 := evalTail w (Nat.sub (Nat.add w m) a)
+  Nat.sub (Nat.add m1.1 t1.2) (Nat.add m1.2 t1.1)
 
 theorem cost_fast (ha : w ≤ a) (m : ℕ) :
     Contact.cost a w w m = costFast a w m := by
@@ -1034,6 +1036,8 @@ theorem cost_fast (ha : w ≤ a) (m : ℕ) :
     Frame.read main_valid main_passed m w
   have hy : pick w (w+m-a) tailCap = tone (report 6 tailNet w (w+m-a)) :=
     Frame.read tail_valid tail_passed w (w+m-a)
+  have hdef : costFast a w m = asNat (blend (evalMain m w) (invert (evalTail w (w+m-a)))) := rfl
+  rw [hdef]
   symm
   apply asNat_eq
   rw [tone_blend,tone_invert,evalMain_eq,evalTail_eq,cost_series ha,hg,hy,sub_eq_add_neg]

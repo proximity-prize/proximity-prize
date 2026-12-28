@@ -9,17 +9,15 @@ namespace Aster71.Contact.JointSeed
 open Finset
 open scoped Classical
 
-theorem sum2 : subtotal capacity 2 = 4827059957300 ∧ subtotal demand 2 = 16635193 := by decide +kernel
-theorem sum5 : subtotal capacity 5 = 4025028032800 ∧ subtotal demand 5 = 14498501 := by decide +kernel
-theorem sum9 : subtotal capacity 9 = 3043798346400 ∧ subtotal demand 9 = 11670779 := by decide +kernel
-theorem sum14 : subtotal capacity 14 = 1972714598820 ∧ subtotal demand 14 = 8208290 := by decide +kernel
-theorem sum17 : subtotal capacity 17 = 1428340771850 ∧ subtotal demand 17 = 6251400 := by decide +kernel
-theorem sum22 : subtotal capacity 22 = 705206702400 ∧ subtotal demand 22 = 3367383 := by decide +kernel
-theorem sum26 : subtotal capacity 26 = 301207010940 ∧ subtotal demand 26 = 1551295 := by decide +kernel
-theorem sum27 : subtotal capacity 27 = 225163020450 ∧ subtotal demand 27 = 1184985 := by decide +kernel
-theorem sum28 : subtotal capacity 28 = 0 ∧ subtotal demand 28 = 0 := by decide +kernel
-theorem sum29 : subtotal capacity 29 = 0 ∧ subtotal demand 29 = 0 := by decide +kernel
+theorem sum2 : subtotal capacity 2 = 6540445720230 ∧ subtotal demand 2 = 22474836 := by decide +kernel
+theorem sum6 : subtotal capacity 6 = 5219363220546 ∧ subtotal demand 6 = 18948264 := by decide +kernel
+theorem sum10 : subtotal capacity 10 = 4014798485502 ∧ subtotal demand 10 = 15451932 := by decide +kernel
+theorem sum14 : subtotal capacity 14 = 2935588701402 ∧ subtotal demand 14 = 12005936 := by decide +kernel
+theorem sum18 : subtotal capacity 18 = 2001521582676 ∧ subtotal demand 18 = 8713413 := by decide +kernel
+theorem sum22 : subtotal capacity 22 = 1233251713386 ∧ subtotal demand 22 = 5725602 := by decide +kernel
+theorem sum26 : subtotal capacity 26 = 640954648800 ∧ subtotal demand 26 = 3183605 := by decide +kernel
 theorem sum30 : subtotal capacity 30 = 0 ∧ subtotal demand 30 = 0 := by decide +kernel
+theorem sum34 : subtotal capacity 34 = 0 ∧ subtotal demand 34 = 0 := by decide +kernel
 
 end Aster71.Contact.JointSeed
 end

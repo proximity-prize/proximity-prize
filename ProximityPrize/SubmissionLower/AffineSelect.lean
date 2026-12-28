@@ -78,7 +78,7 @@ theorem choice (χ : ℕ) (hχ : χ<30) {r₂ : ℕ} (htop : DoubleCut.topPair H
     (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom)
     (hc : H.degreeOf 3=2) (hn : pderiv 3 (pderiv 3 H)≠0)
     (hl : 8 ≤ b) (hu : b ≤ 15)
-    (hlow : r₂=2 → χ=15 → b=12 → WeightCap Bevel.slope 14 H) :
+    (hlow : r₂=2 → (χ=14 ∨ χ=15) → b=12 → WeightCap Bevel.slope 15 H) :
     ∃ (q m : Bool) (δ : Derivation ℤ Φ Φ), Path ((χ,r₂,if q=true ∧ r₂=2 then m else false),q) φ δ g.d H b := by
   let _ : CharP Φ 2130706433 := charP_of_injective_ringHom (algebraMap E Φ).injective _
   obtain ⟨δ,hd⟩ := has_shift hφ hf g.d
@@ -94,18 +94,16 @@ theorem choice (χ : ℕ) (hχ : χ<30) {r₂ : ℕ} (htop : DoubleCut.topPair H
   have hw : WeightCap Fin.val 6 H := Finset.sup_le_iff.mp hh.index.le
   by_cases hr : r₂=2
   · rw [hr] at htop ⊢
-    by_cases ht₀ : χ=15 ∧ b=12
+    by_cases ht₀ : (χ=14 ∨ χ=15) ∧ b=12
     · obtain ⟨R,V,s,t,hq,hw'⟩ := hflow.edge hφ hf hsep hc hn
         (hhz _ hz) ht hs hw hh.degree.le hl hu ht₀.2 (hlow hr ht₀.1 ht₀.2) (disc_degree htop)
       rcases hw' with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
       · refine ⟨true,false,δ,hd,Plane.single φ δ,fun _ => ⟨R,V,?_⟩,hl,hu⟩
         rw [ht₀.2] at hq
-        rw [ht₀.1,ht₀.2]
-        exact hq
+        rcases ht₀.1 with hx|hx <;> rw [hx,ht₀.2] <;> exact hq
       refine ⟨true,true,δ,hd,Plane.single φ δ,fun _ => ⟨R,V,?_⟩,hl,hu⟩
       rw [ht₀.2] at hq
-      rw [ht₀.1,ht₀.2]
-      exact hq
+      rcases ht₀.1 with hx|hx <;> rw [hx,ht₀.2] <;> exact hq
     obtain ⟨R,V,s,t,hq,hw'⟩ := hflow.quick hφ hf hsep hc hn
       (hhz _ hz) ht hs hw hh.degree.le hl hu (disc_degree htop)
     rcases hw' with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
@@ -118,10 +116,15 @@ theorem choice (χ : ℕ) (hχ : χ<30) {r₂ : ℕ} (htop : DoubleCut.topPair H
       (hhz _ hz) ht hs hw hh.degree.le hl hu hp3.2 (htop.trans hp3.1)
     refine ⟨true,false,δ,hd,Plane.single φ δ,fun _ => ⟨R,V,?_⟩,hl,hu⟩
     simpa [horizontalFast,verticalFast,hp3.1,hp3.2,max_eq_right (by omega : 3≤3*b-10)] using hq
+  by_cases hp9 : r₂=3 ∧ 9≤b
+  · obtain ⟨R,V,hq⟩ := hflow.cubicLow hφ hf hsep hc hn
+      (hhz _ hz) ht hs hw hh.degree.le hl hu hp9.2 (htop.trans hp9.1)
+    refine ⟨true,false,δ,hd,Plane.single φ δ,fun _ => ⟨R,V,?_⟩,hl,hu⟩
+    simpa [horizontalFast,verticalFast,hp9.1,hp9.2,show ¬12≤b by omega,max_eq_right (by omega : 3≤3*b-9)] using hq
   obtain ⟨R,V,hq⟩ := hflow.rapid hφ hf hsep hc hn
     (hhz _ hz) ht hs hw hh.degree.le hl hu
   refine ⟨true,false,δ,hd,Plane.single φ δ,fun _ => ⟨R,V,hq.lower,?_,?_,hq.regular,hq.contact⟩,hl,hu⟩
-  · simpa [horizontalFast,hr,hp3,max_eq_right (by omega : 3≤3*b-5)] using hq.first
+  · simpa [horizontalFast,hr,hp3,hp9,max_eq_right (by omega : 3≤3*b-5)] using hq.first
   simpa [verticalFast,hr] using hq.second
 
 theorem rapid_rates {χ r₂ : ℕ} {m : Bool} {R V : MvPolynomial Coord E}
@@ -131,7 +134,7 @@ theorem rapid_rates {χ r₂ : ℕ} {m : Bool} {R V : MvPolynomial Coord E}
     (he : ∀ z∈I₀,eval (J z) (pderiv 3 H)≠0)
     (he₂ : ∀ z∈I₀,eval (J z) (pderiv 3 (pderiv 3 H))≠0)
     (hq : Quick g.d H R V (horizontalFast χ r₂ m b) (verticalFast r₂ m)) (hl : 8 ≤ b) (hu : b ≤ 15) :
-    B₁.Scene H I₀ J (fun _ => 1) (((fastWage (b*horizontalFast χ r₂ m b):ℕ):ℚ)^2/(6:ℚ)^2) (117300/(6:ℚ)) := by
+    B₁.Scene H I₀ J (fun _ => 1) (((fastWage (b*horizontalFast χ r₂ m b):ℕ):ℚ)^2/(6:ℚ)^2) (117445/(6:ℚ)) := by
   have hl₀ : 2 ≤ verticalFast r₂ m := by unfold verticalFast;split <;> omega
   have hs₀ : verticalFast r₂ m ≤ horizontalFast χ r₂ m b := by unfold verticalFast horizontalFast;split_ifs <;> omega
   have hu₀ : horizontalFast χ r₂ m b ≤ 3*b-5 := by unfold horizontalFast;split_ifs <;> omega
@@ -153,7 +156,7 @@ theorem rapid_rates {χ r₂ : ℕ} {m : Bool} {R V : MvPolynomial Coord E}
   have hc : RateCap (B₁.chart E) (Ideal.span {H}) I₀ J (fun _ => 1) 1 ((g.rate.c:ℚ)/6) := by
     refine hc'.all g.rates (by omega) (by omega) ?_
     simpa only [Motion.flow,swift,eval_X] using hj.values
-  have hn : g.rate.c≤117300 := by omega
+  have hn : g.rate.c≤117445 := by omega
   exact hc.mono (by gcongr; exact_mod_cast hn)
 theorem fuel_le (hx : floorCash u₁≤fuel σ b u₁) :
     1000000*((fuel σ b u₁:ℚ)+18)+Layers.discard b u₁ ≤ budget σ b u₁ := by
@@ -194,7 +197,7 @@ theorem regular (h : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     (he₂ : ∀ z∈I₀,eval (J z) (pderiv 3 (pderiv 3 H))≠0)
     (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom) :
     ∃ (B₁ : Box Coord) (v₀ : K → Scale Φ),Tile B₁ (lengthX σ b u₁) (height σ u₁) ∧
-      Setting B₁ H φ b u₁ 6 (clearSet H J I₀) J v₀ ((wage σ b u₁:ℚ)^2) (117300/6) := by
+      Setting B₁ H φ b u₁ 6 (clearSet H J I₀) J v₀ ((wage σ b u₁:ℚ)^2) (117445/6) := by
   have hs : clearSet H J I₀⊆I₀ := filter_subset _ _
   have ht := (clear_price h g hn hx).2
   have hh := h.restrict hs (card_pos.mp (by have := ht.1;omega))
@@ -207,7 +210,7 @@ theorem regular (h : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     split_ifs <;> omega
   obtain ⟨B,hB⟩ := tile had.1 had.2
   have hT : B.Scene H (clearSet H J I₀) J (fun _ => 1)
-      (((wage σ b u₁:ℚ)^2)/(6:ℚ)^2) (117300/(6:ℚ)) := by
+      (((wage σ b u₁:ℚ)^2)/(6:ℚ)^2) (117445/(6:ℚ)) := by
     unfold height lengthX at hB
     unfold wage lengthX
     split
@@ -218,7 +221,11 @@ theorem regular (h : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
       exact rapid_rates (χ:=σ.1.1) hh g hB ht.1 hr he (fun z hz => he₂ z (hs hz)) hq hp₂.low hp₂.high
     next ht' =>
       rw [if_neg ht',if_neg ht'] at hB
-      exact tile_rates hh g hp hB ht hr he
+      refine tile_rates hh g hp hB (by have := ht.1;omega) ?_ hr he
+      have hb := hp₂.high
+      rw [h₆]
+      norm_num [vertical]
+      omega
   obtain ⟨v,hv⟩ := has_setting (A₀:=((wage σ b u₁:ℚ)^2)) (l₀:=6) hφ hf
     (h.model hB.toRoom) (by decide) (by simpa only [Nat.cast_ofNat] using hT) he
   exact ⟨B,v,hB,hv⟩
@@ -328,8 +335,8 @@ theorem rejectD {z₀ p₀ r₂ : ℕ} (hh : Full family J H b u₁ I₀) (g : C
     (hW : DoubleCut.spanIndex r₂ H = 2*r₂) (h₆ : u₁=6)
     (page : CardD σ b u₁ a w z₀ p₀ r₂ l e c)
     (hs : Mixed σ b u₁ a w l e u₁ n r)
-    (hd : d≤969) (he : e≤m)
-    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47282*j+d*i≤r → hazard u₁*j≤m →
+    (hd : d≤1007) (he : e≤m)
+    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47273*j+d*i≤r → hazard u₁*j≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
     False := by
   rcases hs with hs | hs
@@ -343,7 +350,7 @@ theorem rejectD {z₀ p₀ r₂ : ℕ} (hh : Full family J H b u₁ I₀) (g : C
     have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
     have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
     have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47282:ℕ)≤κ)
+    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47273:ℕ)≤κ)
       h₂ hμ.le h₃ h₄ hij
     exact ht z hz i j h₅ h₆
   · obtain ⟨k,y,hu,hy,ho⟩ := hs
@@ -357,7 +364,7 @@ theorem rejectD {z₀ p₀ r₂ : ℕ} (hh : Full family J H b u₁ I₀) (g : C
     have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
     have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
     have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47282:ℕ)≤κ)
+    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47273:ℕ)≤κ)
       h₂ hμ.le h₃ h₄ hij
     exact ht z hz i j h₅ h₆
 

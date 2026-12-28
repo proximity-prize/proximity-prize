@@ -43,7 +43,7 @@ theorem late (sd : median < gateTime j) (h : J ∈ I₀) : Late N C (gateTime j)
   rwa [q₀.dimP J h] at he
 theorem toll (s : Selection N G C ((e:ℚ)/1000) L f (Settlement.lane k) i j)
     (hd : (Settlement.mkFrame M e i j).safe (Settlement.price k i)) (ok : check k M e = true)
-    (pk : Ruling.Tuned.Agreement g w₀ Γ h) (ht : Span72 h) (hn : 250590000000000000 = Γ.card)
+    (pk : Ruling.Tuned.Agreement g w₀ Γ h) (ht : Span72 h) (hn : 250220000000000000 = Γ.card)
     (hs : ∀ J ∈ I₀, box J ⊆ Γ) (hz : ∀ J ∈ I₀, On g w₀ J (box J)) :
     (∑ J ∈ I₀, ((box J).card:ℚ)) ≤
       ((∑ i' ∈ supplement I₀, sideRent firstProjection ((e:ℚ)/1000) i') +
@@ -115,7 +115,7 @@ theorem Assignment.irregular (sel : Assignment N C (gateTime j) g w₀ Γ cut) :
 theorem Assignment.surfaces (sel : Assignment N C (gateTime j) g w₀ Γ cut)
     (s : Selection N G C ((e:ℚ)/1000) L f (Settlement.lane k) i j)
     (hd : (Settlement.mkFrame M e i j).safe (Settlement.price k i)) (ok : check k M e = true)
-    (pk : Ruling.Tuned.Agreement g w₀ Γ h) (ht : Span72 h) (hn : 250590000000000000 = Γ.card) :
+    (pk : Ruling.Tuned.Agreement g w₀ Γ h) (ht : Span72 h) (hn : 250220000000000000 = Γ.card) :
     ((failsSurface Γ cut).card:ℚ) ≤
       (spill Γ cut (e/1000) + (Settlement.mkFrame M e i j).irregular)*Settlement.scale := by
   let B₀ := failsSurface Γ cut

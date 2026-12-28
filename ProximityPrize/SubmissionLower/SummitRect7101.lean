@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionLower.LegacyPart162
 set_option linter.all false
 set_option Elab.async false
-/- Adapted from eylonyogev’s 71.00 proof for the 178353 agreement threshold. -/
+/- Adapted from eylonyogev’s 71.00 proof for the 178344 agreement threshold. -/
 set_option linter.unusedSectionVars false
 /- RangeTerminal71 -/
 section
@@ -11,7 +11,7 @@ set_option autoImplicit true
 set_option maxRecDepth 18000
 section
 namespace Lower6960.FarSummitTerminalArithmetic
-abbrev agreement : ℕ := 178353
+abbrev agreement : ℕ := 178344
 open P1_7_6 (Quad linearEnd intervalProduct yStart)
 open KoalaRect (rectGain rectDebit rectSlots_antitone)
 open Finset
@@ -1393,8 +1393,8 @@ def witness : ℕ → RectArgs
   | 74 => ⟨![210000,210000],![0,0]⟩
   | _ => ⟨![0,0],![0,0]⟩
 private theorem receipt1 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 1 (witness 1) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 707 45 23946652687248039682662403680 23946798196698863351175177120 23945245975976625878009273280 23945248020777393836866619520
+    5474 1 (witness 1) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 707 50 23945855837247869945852460960 23946001352825648877728256960 23945272558386609343154774400 23945274603187377302012120640
   · decide +kernel
   · decide
   · decide
@@ -1403,8 +1403,8 @@ private theorem receipt1 : BlockChecks terminalBank.shape terminalBank.nodeRows 
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt2 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 2 (witness 2) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 707 45 23946652224345964597848468000 23946797733019912001748612960 23945245975976625878009273280 23945248020777393836866619520
+    5474 2 (witness 2) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 707 50 23945855370269698723199191200 23946000885070784279113910400 23945272558386609343154774400 23945274603187377302012120640
   · decide +kernel
   · decide
   · decide
@@ -1413,8 +1413,8 @@ private theorem receipt2 : BlockChecks terminalBank.shape terminalBank.nodeRows 
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt3 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 3 (witness 3) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 707 45 23946654483187552485098696160 23946799991583020193324514080 23945245975976625878009273280 23945248020777393836866619520
+    5474 3 (witness 3) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 707 50 23945857631514345868808004000 23946003146037134617699947840 23945272558386609343154774400 23945274603187377302012120640
   · decide +kernel
   · decide
   · decide
@@ -1423,8 +1423,8 @@ private theorem receipt3 : BlockChecks terminalBank.shape terminalBank.nodeRows 
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt4 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 4 (witness 4) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 708 45 23875651580131006714847576160 23875796661959183644800099360 23874249685680521354096303040 23874251730481289312953649280
+    5474 4 (witness 4) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 708 50 23874857162823638940831187200 23875002250761106697980360320 23874276268090504819241804160 23874278312891272778099150400
   · decide +kernel
   · decide
   · decide
@@ -1433,8 +1433,8 @@ private theorem receipt4 : BlockChecks terminalBank.shape terminalBank.nodeRows 
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt5 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 5 (witness 5) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 708 45 23808547068993204635223234720 23808691747580773719186234720 23807151681131465426231778240 23807153725932233385089124480
+    5474 5 (witness 5) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 708 50 23807754951565760222403542400 23807899636245591244110930240 23807178263541448891377279360 23807180308342216850234625600
   · decide +kernel
   · decide
   · decide
@@ -1443,8 +1443,8 @@ private theorem receipt5 : BlockChecks terminalBank.shape terminalBank.nodeRows 
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt6 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 6 (witness 6) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 708 45 23599379636366151721592240640 23599523061030439003337418240 23597996574292067836912098240 23597998619092835795769444480
+    5474 6 (witness 6) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 708 50 23598594713775132764391168000 23598738144478193218842055680 23598023156702051302057599360 23598025201502819260914945600
   · decide +kernel
   · decide
   · decide
@@ -1453,8 +1453,8 @@ private theorem receipt6 : BlockChecks terminalBank.shape terminalBank.nodeRows 
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt7 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 7 (witness 7) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 708 45 23554821135134886735821608800 23554964293296866607616538400 23553434104522997836020603840 23553436149323765794877950080
+    5474 7 (witness 7) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 708 50 23554037758809239026115500800 23554180922998736979720662400 23553460686932981301166104960 23553462731733749260023451200
   · decide +kernel
   · decide
   · decide
@@ -1463,8 +1463,8 @@ private theorem receipt7 : BlockChecks terminalBank.shape terminalBank.nodeRows 
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt8 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 8 (witness 8) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 708 45 23333961994542741692719445760 23334103827708064713470004480 23332593648654260652410297280 23332595693455028611267643520
+    5474 8 (witness 8) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 708 50 23333186201614925916590069760 23333328040751284540636154880 23332620231064244117555798400 23332622275865012076413144640
   · decide +kernel
   · decide
   · decide
@@ -1473,8 +1473,8 @@ private theorem receipt8 : BlockChecks terminalBank.shape terminalBank.nodeRows 
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt9 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 9 (witness 9) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 708 45 23092942015367659220631596640 23093082404576850733620406560 23091583582564909850756537280 23091585627365677809613883520
+    5474 9 (witness 9) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 708 50 23092174523962369884604815360 23092314919080921171794269440 23091610164974893315902038400 23091612209775661274759384640
   · decide +kernel
   · decide
   · decide
@@ -1483,8 +1483,8 @@ private theorem receipt9 : BlockChecks terminalBank.shape terminalBank.nodeRows 
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt10 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 10 (witness 10) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 708 45 22883847975690513238421883360 22883987110827206177919626400 22882505244793365385842678720 22882507289594133344700024960
+    5474 10 (witness 10) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 708 50 22883087668474349376619633920 22883226809466930494654067840 22882531827203348850988179840 22882533872004116809845526080
   · decide +kernel
   · decide
   · decide
@@ -1493,8 +1493,8 @@ private theorem receipt10 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt11 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 11 (witness 11) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 708 45 22543760715617273840981544960 22543897812924876095287157760 22542435851781322700225403840 22542437896582090659082750080
+    5474 11 (witness 11) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 708 50 22543012114169511965527987200 22543149217245892349770206720 22542462434191306165370904960 22542464478992074124228251200
   · decide +kernel
   · decide
   · decide
@@ -1503,8 +1503,8 @@ private theorem receipt11 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt12 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 12 (witness 12) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 708 45 22225482627885216725877597600 22225617817660574284601455200 22224176464165054427167611840 22224178508965822386024958080
+    5474 12 (witness 12) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 708 50 22224744976607571044975356800 22224880172070192358101096000 22224203046575037892313112960 22224205091375805851170459200
   · decide +kernel
   · decide
   · decide
@@ -1513,8 +1513,8 @@ private theorem receipt12 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt13 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 13 (witness 13) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 708 45 21867396542204379556112632800 21867529586257485036167940000 21866109945979653613891247040 21866111990780421572748593280
+    5474 13 (witness 13) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 708 50 21866671214780306595674457600 21866804264428932403262707200 21866136528389637079036748160 21866138573190405037894094400
   · decide +kernel
   · decide
   · decide
@@ -1523,8 +1523,8 @@ private theorem receipt13 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt14 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 14 (witness 14) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 708 45 21457880554118005396592455680 21458011143591707997080862720 21456620832764147251784080320 21456622877564915210641426560
+    5474 14 (witness 14) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 708 50 21457169310197881112454328320 21457299905162154986695649280 21456647415174130716929581440 21456649459974898675786927680
   · decide +kernel
   · decide
   · decide
@@ -1533,8 +1533,8 @@ private theorem receipt14 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt15 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 15 (witness 15) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 708 45 20982646511785095711746146560 20982774253930302145983379200 20981412548188241360667433920 20981414592989009319524780160
+    5474 15 (witness 15) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 708 50 20981951625397797098381214720 20982079372911732694426775040 20981439130598224825812935040 20981441175398992784670281280
   · decide +kernel
   · decide
   · decide
@@ -1543,8 +1543,8 @@ private theorem receipt15 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt16 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 16 (witness 16) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 707 45 20308543749561203378082529920 20308667452072096374496287360 20307352707069711373176822720 20307354751870479332034168960
+    5474 16 (witness 16) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 707 50 20307872051766267739157675520 20307995759472971523775148160 20307379289479694838322323840 20307381334280462797179670080
   · decide +kernel
   · decide
   · decide
@@ -1553,8 +1553,8 @@ private theorem receipt16 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt17 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 17 (witness 17) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 707 45 19606401581836756845108833280 19606521077803726166470901760 19605249705113950090899119040 19605251749914718049756465280
+    5474 17 (witness 17) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 707 50 19605754051142910687558074880 19605873552125537819122813440 19605276287523933556044620160 19605278332324701514901966400
   · decide +kernel
   · decide
   · decide
@@ -1563,8 +1563,8 @@ private theorem receipt17 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt18 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 18 (witness 18) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 706 45 18905271042035876560007376960 18905386337817854969441450880 18904157055971505206931119040 18904159100772273165788465280
+    5474 18 (witness 18) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 706 50 18904647646923931588272903360 18904762947541640611828435200 18904183638381488672076620160 18904185683182256630933966400
   · decide +kernel
   · decide
   · decide
@@ -1573,8 +1573,8 @@ private theorem receipt18 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt19 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 19 (witness 19) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 705 45 17882371839013445105511868800 17882481006376261333231449600 17881318841012880767712123840 17881320885813648726569470080
+    5474 19 (witness 19) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 705 50 17881783643755963020853929600 17881892815691891705939136000 17881345423422864232857624960 17881347468223632191714971200
   · decide +kernel
   · decide
   · decide
@@ -1583,8 +1583,8 @@ private theorem receipt19 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt20 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 20 (witness 20) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 704 45 16980853354344585684838540800 16980957120212095975866374400 16979855889399365442730875840 16979857934200133401588222080
+    5474 20 (witness 20) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 704 50 16980296177797769884941734400 16980399948006901826035084800 16979882471809348907876376960 16979884516610116866733723200
   · decide +kernel
   · decide
   · decide
@@ -1593,8 +1593,8 @@ private theorem receipt20 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt21 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 21 (witness 21) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 703 45 16347851323151653814663633760 16347951296669785622147174880 16346890679931366616207350720 16346892724732134575064696960
+    5474 21 (witness 21) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 703 50 16347315931372529998413786720 16347415909069738017022032000 16346917262341350081352851840 16346919307142118040210198080
   · decide +kernel
   · decide
   · decide
@@ -1603,8 +1603,8 @@ private theorem receipt21 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt22 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 22 (witness 22) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 701 45 15222920039681884264168761600 15223013274289173967162598400 15222023981537958752366255040 15222026026338726711223601280
+    5474 22 (witness 22) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 701 50 15222423366483281889083769600 15222516604980576854646528000 15222050563947942217511756160 15222052608748710176369102400
   · decide +kernel
   · decide
   · decide
@@ -1613,8 +1613,8 @@ private theorem receipt22 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt23 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 23 (witness 23) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 699 45 14491391966375755082264776800 14491480818201378990074474400 14490540535833701661958626240 14490542580634469620815972480
+    5474 23 (witness 23) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 699 50 14490920464638867497942215200 14491009320166485499917268800 14490567118243685127104127360 14490569163044453085961473600
   · decide +kernel
   · decide
   · decide
@@ -1623,8 +1623,8 @@ private theorem receipt23 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt24 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 24 (witness 24) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 697 44 13633641387131999187458839680 13633725100669579498654056960 13632838974755301176051129280 13632841019556069134908475520
+    5474 24 (witness 24) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 697 50 13633199408715776365411117440 13633283125734762809653584480 13632865557165284641196630400 13632867601966052600053976640
   · decide +kernel
   · decide
   · decide
@@ -1633,8 +1633,8 @@ private theorem receipt24 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt25 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 25 (witness 25) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 695 44 12680753681348148731570150400 12680831686486364720734648320 12680007244905866935118224320 12680009289706634893975570560
+    5474 25 (witness 25) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 695 50 12680344497464666398190384640 12680422505839041261738186240 12680033827315850400263725440 12680035872116618359121071680
   · decide +kernel
   · decide
   · decide
@@ -1643,8 +1643,8 @@ private theorem receipt25 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt26 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 26 (witness 26) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 692 44 11783539561239366446851744320 11783612191555976311519562880 11782845544421738790412770240 11782847589222506749270116480
+    5474 26 (witness 26) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 692 50 11783161256572788854363190720 11783233889894388131376328800 11782872126831722255558271360 11782874171632490214415617600
   · decide +kernel
   · decide
   · decide
@@ -1653,8 +1653,8 @@ private theorem receipt26 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt27 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 27 (witness 27) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 689 44 10953307252407924413634723840 10953374909202560287267153920 10952661403253032059874991040 10952663448053800018732337280
+    5474 27 (witness 27) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 689 50 10952957522425257213063782400 10953025182010627006655139840 10952687985663015525020492160 10952690030463783483877838400
   · decide +kernel
   · decide
   · decide
@@ -1663,8 +1663,8 @@ private theorem receipt27 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt28 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 28 (witness 28) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 699 45 13909279823461185755815313280 13909365187059722739774733440 13908460474848121381127609280 13908462519648889339984955520
+    5474 28 (witness 28) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 699 50 13908828354788285427649121280 13908913721939613250724561280 13908487057258104846273110400 13908489102058872805130456640
   · decide +kernel
   · decide
   · decide
@@ -1673,8 +1673,8 @@ private theorem receipt28 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt29 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 29 (witness 29) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 697 44 13246026784491700252267885440 13246108174424904380421969600 13245248870983859532127427520 13245250915784627490984773760
+    5474 29 (witness 29) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 697 50 13245598136653453574439765120 13245679529968812344878188960 13245275453393842997272928640 13245277498194610956130274880
   · decide +kernel
   · decide
   · decide
@@ -1683,8 +1683,8 @@ private theorem receipt29 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt30 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 30 (witness 30) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 695 44 12616766598006914692787568000 12616844219000107442842262400 12616022300084223096021474240 12616024344884991054878820480
+    5474 30 (witness 30) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 695 50 12616359615416100679784812800 12616437239629447518585532800 12616048882494206561166975360 12616050927294974520024321600
   · decide +kernel
   · decide
   · decide
@@ -1693,8 +1693,8 @@ private theorem receipt30 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt31 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 31 (witness 31) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 694 44 12025159200739117836415353600 12025233277695137577659500800 12024449946958378200831253440 12024451991759146159688599680
+    5474 31 (witness 31) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 694 50 12024772578686469245347065600 12024846658710233508673497600 12024476529368361665976754560 12024478574169129624834100800
   · decide +kernel
   · decide
   · decide
@@ -1703,8 +1703,8 @@ private theorem receipt31 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt32 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 32 (witness 32) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 697 44 13153208888682906465834316800 13153289721971291498083645440 13152435446385722919274568640 13152437491186490878131914880
+    5474 32 (witness 32) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 697 50 13152783434254738504470051840 13152864270901697569863417600 13152462028795706384420069760 13152464073596474343277416000
   · decide +kernel
   · decide
   · decide
@@ -1713,8 +1713,8 @@ private theorem receipt32 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt33 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 33 (witness 33) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 696 44 12660712365234452959229832000 12660790248288451479593577600 12659967845489897734090415040 12659969890290665692947761280
+    5474 33 (witness 33) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 696 50 12660303861118556495773401600 12660381747404343742615912800 12659994427899881199235916160 12659996472700649158093262400
   · decide +kernel
   · decide
   · decide
@@ -1723,8 +1723,8 @@ private theorem receipt33 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt34 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 34 (witness 34) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 695 44 12434832469198426822735000320 12434908999438312029555344640 12434098987237744168139643840 12434101032038512126996990080
+    5474 34 (witness 34) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 695 50 12434431744143138452116343040 12434508277556686654525470720 12434125569647727633285144960 12434127614448495592142491200
   · decide +kernel
   · decide
   · decide
@@ -1733,8 +1733,8 @@ private theorem receipt34 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt35 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 35 (witness 35) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 694 44 11989440392947698947341662720 11989514254625057658948168960 11988735968105441701185608640 11988738012906209660042954880
+    5474 35 (witness 35) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 694 50 11989054990062935298080179200 11989128854799203583817797120 11988762550515425166331109760 11988764595316193125188456000
   · decide +kernel
   · decide
   · decide
@@ -1743,8 +1743,8 @@ private theorem receipt35 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt36 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 36 (witness 36) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 698 44 13249906963244284012170933600 13249988374413257067495189600 13249128275463113881104047040 13249130320263881839961393280
+    5474 36 (witness 36) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 698 50 13249478174085970373466540000 13249559588638885695793094400 13249154857873097346249548160 13249156902673865305106894400
   · decide +kernel
   · decide
   · decide
@@ -1753,8 +1753,8 @@ private theorem receipt36 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt37 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 37 (witness 37) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 698 44 13054966220812479803875601280 13055046463828117322074321920 13054200354830678384117177280 13054202399631446342974523520
+    5474 37 (witness 37) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 698 50 13054544137013130970758460800 13054624383362602851669576960 13054226937240661849262678400 13054228982041429808120024640
   · decide +kernel
   · decide
   · decide
@@ -1763,8 +1763,8 @@ private theorem receipt37 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt38 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 38 (witness 38) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 697 44 12882222978122400532832885760 12882302186732392583546784000 12881464407393709251361659840 12881466452194477210219006080
+    5474 38 (witness 38) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 697 50 12881806846030364648465157120 12881886057929780960131641600 12881490989803692716507160960 12881493034604460675364507200
   · decide +kernel
   · decide
   · decide
@@ -1773,8 +1773,8 @@ private theorem receipt38 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt39 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 39 (witness 39) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 697 44 12703589474252490670438471680 12703667612564784517863586560 12702841969052127611258297280 12702844013852895570115643520
+    5474 39 (witness 39) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 697 50 12703179488321505041843927040 12703257629877288566222484480 12702868551462111076403798400 12702870596262879035261144640
   · decide +kernel
   · decide
   · decide
@@ -1783,8 +1783,8 @@ private theorem receipt39 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt40 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 40 (witness 40) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 697 44 12707557853761769917031377920 12707636015375296630572188160 12706811035901136459214511040 12706813080701904418071857280
+    5474 40 (witness 40) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 697 50 12707147727697496723652326400 12707225892555653483133753600 12706837618311119924360012160 12706839663111887883217358400
   · decide +kernel
   · decide
   · decide
@@ -1793,8 +1793,8 @@ private theorem receipt40 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt41 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 41 (witness 41) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 698 44 12874338863614524974628787200 12874418023659134270862643200 12873582931014656110728469440 12873584975815424069585815680
+    5474 41 (witness 41) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 698 50 12873922993507034613248640000 12874002156839393198296012800 12873609513424639575873970560 12873611558225407534731316800
   · decide +kernel
   · decide
   · decide
@@ -1803,8 +1803,8 @@ private theorem receipt41 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt42 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 42 (witness 42) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 695 44 12127777758062062322974221600 12127852447167589331595832800 12127062544555404863994747840 12127064589356172822852094080
+    5474 42 (witness 42) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 695 50 12127387592928696016128973920 12127462285129523997707773440 12127089126965388329140248960 12127091171766156287997595200
   · decide +kernel
   · decide
   · decide
@@ -1813,8 +1813,8 @@ private theorem receipt42 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt43 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 43 (witness 43) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 700 45 13481498501747958873428496000 13481581297525305413681484000 13480705335511827459079035840 13480707380312595417936382080
+    5474 43 (witness 43) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 700 50 13481061731629282054126598400 13481144530851141454547160000 13480731917921810924224536960 13480733962722578883081883200
   · decide +kernel
   · decide
   · decide
@@ -1823,8 +1823,8 @@ private theorem receipt43 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt44 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 44 (witness 44) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 711 46 17172566572743144228564266400 17172671469511424202553010400 17171558717394135107438009280 17171560762194903066295355520
+    5474 44 (witness 44) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 711 50 17172002721240019894010794560 17172107622403731349847445600 17171585299804118572583510400 17171587344604886531440856640
   · decide +kernel
   · decide
   · decide
@@ -1833,8 +1833,8 @@ private theorem receipt44 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt45 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 45 (witness 45) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 717 46 19207018404437111488364544000 19207135480034925121016217600 19205891068412297228267183040 19205893113213065187124529280
+    5474 45 (witness 45) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 717 50 19206384497850281224331059200 19206501578367716101935513600 19205917650822280693412684160 19205919695623048652270030400
   · decide +kernel
   · decide
   · decide
@@ -1843,8 +1843,8 @@ private theorem receipt45 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt46 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 46 (witness 46) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 720 46 20450701714702152966596032320 20450826232933613227576971840 20449502911445379212838329280 20449504956246147171695675520
+    5474 46 (witness 46) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 720 50 20450024969790181537807650720 20450149493261988344708435040 20449529493855362677983830400 20449531538656130636841176640
   · decide +kernel
   · decide
   · decide
@@ -1853,8 +1853,8 @@ private theorem receipt46 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt47 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 47 (witness 47) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 723 47 21266137762197454133686759680 21266267158835793452669978880 21264889847870414196497603520 21264891892671182155354949760
+    5474 47 (witness 47) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 723 50 21265432927412607328038186240 21265562329501867243752280320 21264916430280397661643104640 21264918475081165620500450880
   · decide +kernel
   · decide
   · decide
@@ -1863,8 +1863,8 @@ private theorem receipt47 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt48 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 48 (witness 48) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 725 47 21825706379347353959032320000 21825839121942835131252779520 21824424798286293286182083520 21824426843087061245039429760
+    5474 48 (witness 48) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 725 50 21824982261122610039101176320 21825115009313803734140513280 21824451380696276751327584640 21824453425497044710184930880
   · decide +kernel
   · decide
   · decide
@@ -1873,8 +1873,8 @@ private theorem receipt48 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt49 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 49 (witness 49) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 727 47 22231391354489308663289433600 22231526520445510991003942400 22230090891214127362053397440 22230092936014895320910743680
+    5474 49 (witness 49) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 727 50 22230653235656953348932825600 22230788407315134042124108800 22230117473624110827198898560 22230119518424878786056244800
   · decide +kernel
   · decide
   · decide
@@ -1883,8 +1883,8 @@ private theorem receipt49 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt50 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 50 (witness 50) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 730 47 22532575149477341063295834240 22532712114280384361587394880 22531256249628823707030805440 22531258294429591665888151680
+    5474 50 (witness 50) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 730 50 22531826642162088933508020480 22531963612744389274845868800 22531282832038807172176306560 22531284876839575131033652800
   · decide +kernel
   · decide
   · decide
@@ -1893,8 +1893,8 @@ private theorem receipt50 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt51 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 51 (witness 51) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 730 47 22761812378934903272655859200 22761950711613935168211609600 22760482530453886119023893440 22760484575254654077881239680
+    5474 51 (witness 51) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 730 50 22761055953815584172945990400 22761194292333726685353619200 22760509112863869584169394560 22760511157664637543026740800
   · decide +kernel
   · decide
   · decide
@@ -1903,8 +1903,8 @@ private theorem receipt51 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt52 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 52 (witness 52) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 729 47 22942006841174540315847033600 22942146249249880882570387200 22940663617226623158005423040 22940665662027391116862769280
+    5474 52 (witness 52) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 729 50 22941244200731563895259859200 22941383614724996767161244800 22940690199636606623150924160 22940692244437374582008270400
   · decide +kernel
   · decide
   · decide
@@ -1913,8 +1913,8 @@ private theorem receipt52 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt53 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 53 (witness 53) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 728 47 23084433640753222096503682560 23084573897132432258546211840 23083085871680283106805177280 23083087916481051065662523520
+    5474 53 (witness 53) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 728 50 23083666070133160788683351040 23083806332448424296462562560 23083112454090266571950678400 23083114498891034530808024640
   · decide +kernel
   · decide
   · decide
@@ -1923,8 +1923,8 @@ private theorem receipt53 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt54 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 54 (witness 54) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 726 47 23200080897397635477962481600 23200221843121535048569809600 23198724121950449320852347840 23198726166751217279709694080
+    5474 54 (witness 54) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 726 50 23199309334658484683093376000 23199450286382212026311395200 23198750704360432785997848960 23198752749161200744855195200
   · decide +kernel
   · decide
   · decide
@@ -1933,8 +1933,8 @@ private theorem receipt54 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt55 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 55 (witness 55) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 725 47 23295229794486955024073632800 23295371306410141929533311200 23293868132929857646177967040 23293870177730625605035313280
+    5474 55 (witness 55) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 725 50 23294454938719643781100836000 23294596456622582111862180000 23293894715339841111323468160 23293896760140609070180814400
   · decide +kernel
   · decide
   · decide
@@ -1943,8 +1943,8 @@ private theorem receipt55 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt56 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 56 (witness 56) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 724 47 23374384344979267060726856640 23374526327353530563915640960 23373019948299668174540790720 23373021993100436133398136960
+    5474 56 (witness 56) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 724 50 23373606744959302374876385920 23373748733334512457757024800 23373046530709651639686291840 23373048575510419598543638080
   · decide +kernel
   · decide
   · decide
@@ -1953,8 +1953,8 @@ private theorem receipt56 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt57 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 57 (witness 57) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 723 47 23439670565884352800835902560 23439812936815938955526566560 23438299025848187401670646720 23438301070648955360527992960
+    5474 57 (witness 57) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 723 50 23438890712577739988741192640 23439033089527949539398738720 23438325608258170866816147840 23438327653058938825673494080
   · decide +kernel
   · decide
   · decide
@@ -1963,8 +1963,8 @@ private theorem receipt57 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt58 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 58 (witness 58) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 722 47 23495977533042462907624828320 23496120237821510108736980640 23494604905896622488005008320 23494606950697390446862354560
+    5474 58 (witness 58) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 722 50 23495195722580643502556962560 23495338433464103968152320160 23494631488306605953150509440 23494633533107373912007855680
   · decide +kernel
   · decide
   · decide
@@ -1973,8 +1973,8 @@ private theorem receipt58 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt59 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 59 (witness 59) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 721 46 24402567016941009213305537280 24402715142971402485456756480 24401141628885957796103609280 24401143673686725754960955520
+    5474 59 (witness 59) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 721 50 24401753960710402812690639360 24401902093097593702633701120 24401168211295941261249110400 24401170256096709220106456640
   · decide +kernel
   · decide
   · decide
@@ -1983,8 +1983,8 @@ private theorem receipt59 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt60 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 60 (witness 60) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 720 46 24426430668625322324134080000 24426578934585821568518899200 24425005654691238187944008640 24425007699492006146801354880
+    5474 60 (witness 60) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 720 50 24425616774621557458823754240 24425765046876854028863139840 24425032237101221653089509760 24425034281901989611946856000
   · decide +kernel
   · decide
   · decide
@@ -1993,8 +1993,8 @@ private theorem receipt60 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt61 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 61 (witness 61) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 719 46 24691008274149796966467894240 24691158120730304900096632800 24689566454273120898990889920 24689568499073888857848236160
+    5474 61 (witness 61) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 719 50 24690185256541475290914146880 24690335109509740249857248640 24689593036683104364136391040 24689595081483872322993737280
   · decide +kernel
   · decide
   · decide
@@ -2003,8 +2003,8 @@ private theorem receipt61 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt62 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 62 (witness 62) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 718 46 24702079850937522390378003840 24702229761538521012787549440 24700637067337020524282665920 24700639112137788483140012160
+    5474 62 (witness 62) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 718 50 24701256442354014697096802880 24701406359306125906884398400 24700663649747003989428167040 24700665694547771948285513280
   · decide +kernel
   · decide
   · decide
@@ -2013,8 +2013,8 @@ private theorem receipt62 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt63 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 63 (witness 63) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 717 46 24830280603010366976507996160 24830431277960960797469967360 24828831930034244958529936320 24828833974835012917387282560
+    5474 63 (witness 63) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 717 50 24829452763036657450805606400 24829603444370939096251146240 24828858512444228423675437440 24828860557244996382532783680
   · decide +kernel
   · decide
   · decide
@@ -2023,8 +2023,8 @@ private theorem receipt63 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt64 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 64 (witness 64) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 717 46 24833154535013659399151721120 24833305225100400217307344800 24831706100163645743593053120 24831708144964413702450399360
+    5474 64 (witness 64) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 717 50 24832326585736040908466381760 24832477282211866406648305440 24831732682573629208738554240 24831734727374397167595900480
   · decide +kernel
   · decide
   · decide
@@ -2033,8 +2033,8 @@ private theorem receipt64 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt65 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 65 (witness 65) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 716 46 24835416258169664850680133120 24835566959719584990506461440 24833966251779741189541878720 24833968296580509148399224960
+    5474 65 (witness 65) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 716 50 24834588223986388013511075840 24834738932056036581973090560 24833992834189724654687379840 24833994878990492613544726080
   · decide +kernel
   · decide
   · decide
@@ -2043,8 +2043,8 @@ private theorem receipt65 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt66 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 66 (witness 66) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 715 46 24837305358505970860590412800 24837456068718532771476833280 24835857599772831581920451520 24835859644573599540777797760
+    5474 66 (witness 66) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 715 50 24836477243191045663963207680 24836627959850961053646105600 24835884182182815047065952640 24835886226983583005923298880
   · decide +kernel
   · decide
   · decide
@@ -2053,8 +2053,8 @@ private theorem receipt66 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt67 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 67 (witness 67) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 714 46 24838898222231356235463993600 24839048940187899688145683200 24837449221718419358350203840 24837451266519187317207550080
+    5474 67 (witness 67) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 714 50 24838070045465649841711617600 24838220769812558455380768000 24837475804128402823495704960 24837477848929170782353051200
   · decide +kernel
   · decide
   · decide
@@ -2063,8 +2063,8 @@ private theorem receipt67 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt68 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 68 (witness 68) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 714 46 24840156881660341376160931680 24840307605314934504431785440 24838708027530178994979625920 24838710072330946953836972160
+    5474 68 (witness 68) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 714 50 24839328652655110727051219040 24839479382701609745601026400 24838734609940162460125127040 24838736654740930418982473280
   · decide +kernel
   · decide
   · decide
@@ -2073,8 +2073,8 @@ private theorem receipt68 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt69 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 69 (witness 69) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 713 46 24841266105258996225329131200 24841416833606458168912612800 24839816813762697977396091840 24839818858563465936253438080
+    5474 69 (witness 69) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 713 50 24840437830553767982888289600 24840588565477355737761864000 24839843396172681442541592960 24839845440973449401398939200
   · decide +kernel
   · decide
   · decide
@@ -2083,8 +2083,8 @@ private theorem receipt69 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt70 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 70 (witness 70) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 712 46 24842251942373985917183164800 24842402689801034520930061440 24840725261904882546223504320 24840727306705650505080850560
+    5474 70 (witness 70) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 712 50 24841423816757080806482002080 24841574570578682826535096800 24840751844314866011369005440 24840753889115633970226351680
   · decide +kernel
   · decide
   · decide
@@ -2093,8 +2093,8 @@ private theorem receipt70 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt71 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 71 (witness 71) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 711 46 24843463467071973205251117600 24843614302741622672500473600 24841502840357809262427003840 24841504885158577221284350080
+    5474 71 (witness 71) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 711 50 24842636365541289413965416000 24842787207605311687518283200 24841529422767792727572504960 24841531467568560686429851200
   · decide +kernel
   · decide
   · decide
@@ -2103,8 +2103,8 @@ private theorem receipt71 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt72 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 72 (witness 72) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 711 46 24844528388219482771471399680 24844679309086937524351296000 24842145886398806514727803840 24842147931199574473585150080
+    5474 72 (witness 72) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 711 50 24843702286296792877600604160 24843853213748274547989400320 24842172468808789979873304960 24842174513609557938730651200
   · decide +kernel
   · decide
   · decide
@@ -2113,8 +2113,8 @@ private theorem receipt72 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt73 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 73 (witness 73) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 710 45 24845489959113535849365744000 24845640962198483100869676000 24842697178533763541682248640 24842699223334531500539594880
+    5474 73 (witness 73) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 710 50 24844664831651524569798180000 24844815841308140778873876000 24842723760943747006827749760 24842725805744514965685096000
   · decide +kernel
   · decide
   · decide
@@ -2123,8 +2123,8 @@ private theorem receipt73 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 private theorem receipt74 : BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment
-    5461 74 (witness 74) := by
-  apply checks_of_runs_fast _ _ _ _ _ _ 709 45 24849476559852037622947645920 24849627661547393461279712640 24846284763580876502009273280 24846286808381644460866619520
+    5474 74 (witness 74) := by
+  apply checks_of_runs_fast _ _ _ _ _ _ 709 50 24848652275410005293007667680 24848803383499830302611132320 24846311345990859967154774400 24846313390791627926012120640
   · decide +kernel
   · decide
   · decide
@@ -2133,7 +2133,7 @@ private theorem receipt74 : BlockChecks terminalBank.shape terminalBank.nodeRows
   · decide +kernel
   all_goals decide +kernel
 theorem checked (i : Fin 75) (pos : 0 < i.val) :
-    BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment 5461 i.val (witness i.val) := by
+    BlockChecks terminalBank.shape terminalBank.nodeRows terminalBank.poleMoment 5474 i.val (witness i.val) := by
   fin_cases i
   · change 0 < 0 at pos; omega
   · exact receipt1
@@ -2210,9 +2210,9 @@ theorem checked (i : Fin 75) (pos : 0 < i.val) :
   · exact receipt72
   · exact receipt73
   · exact receipt74
-theorem positive {h : ℕ} (lo : 5461 ≤ h) (hi : h ≤ 11304) (i : Fin 75) (pos : 0 < i.val) :
+theorem positive {h : ℕ} (lo : 5474 ≤ h) (hi : h ≤ 11304) (i : Fin 75) (pos : 0 < i.val) :
     KoalaRect.rectDebit h terminalBank.nodeRows terminalBank.poleMoment (witness i.val).U <
-      KoalaRect.rectGain 178353 h terminalBank.shape i.val (witness i.val).U (witness i.val).order :=
+      KoalaRect.rectGain 178344 h terminalBank.shape i.val (witness i.val).U (witness i.val).order :=
   strict_of_checks lo (by omega) (by decide) (by decide) pos (checked i pos)
 end Lower6960.FarSummitTerminal
 end Z7000FarTerm1

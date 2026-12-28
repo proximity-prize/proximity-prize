@@ -29,7 +29,7 @@ private theorem pulse_shift_discrete (f g : Polynomial Φ) (z : Φ) :
       f.natDegree g.natDegree :=
   (resultant_shift f (partner_degree f g) z).symm
 
-theorem lift_second (hz : Holds v z 0) (hμ : 0 < μ) (hc : μ ≤ 1/48)
+theorem lift_second (hz : Holds v z 0) (hμ : 0 < μ) (hc : μ ≤ 1/46)
     (hf : f ≠ 0) (h : 1 < lift v μ z f) : 2 ≤ lift v μ z f := by
   obtain ⟨i,hi,he,_⟩ := v.first μ (taylor_ne z hf)
   have he' := gain_eq hμ v z f
@@ -52,7 +52,7 @@ theorem small_limits (hx : 0 ≤ α) :
   unfold smallPart
   split <;> exact ⟨by linarith,by linarith,by linarith⟩
 
-theorem discrete_diag (hz : Holds v z 0) (hμ : 0 < μ) (hc : μ ≤ 1/48)
+theorem discrete_diag (hz : Holds v z 0) (hμ : 0 < μ) (hc : μ ≤ 1/46)
     (hf : f ≠ 0) :
     Holds v (pulse f f)
       (price v μ z f f + μ*(smallPart (lift v μ z f) * smallPart (lift v μ z f)) +
@@ -80,7 +80,7 @@ theorem discrete_diag (hz : Holds v z 0) (hμ : 0 < μ) (hc : μ ≤ 1/48)
   refine add_le_of_nonpos_right (mul_nonpos_of_nonneg_of_nonpos hμ.le ?_)
   nlinarith only [mul_nonneg (sub_nonneg.mpr ht.le) (show 0≤lift v μ z f by linarith)]
 
-theorem discrete_pair (hz : Holds v z 0) (hμ : 0 < μ) (hc : μ ≤ 1/48)
+theorem discrete_pair (hz : Holds v z 0) (hμ : 0 < μ) (hc : μ ≤ 1/46)
     (hf : f ≠ 0) (hg : g ≠ 0) (hne : g ≠ f) :
     Holds v (pulse f g)
       (price v μ z f g + μ*(smallPart (lift v μ z f)*smallPart (lift v μ z g))) := by
@@ -141,7 +141,7 @@ theorem small_loss {ι : Type} (I : Finset ι) (liftSum S : ι → ℚ) (q : ℚ
   nlinarith only [hs,sq_nonneg (40*(U-q)+V)]
 
 theorem discrete_base (ht : free v μ z h a) (hz : Holds v z 0) (hμ : 0<μ)
-    (hc : μ ≤ 1/48) (hh : h≠0) (hl : h.natDegree≤l) :
+    (hc : μ ≤ 1/46) (hh : h≠0) (hl : h.natDegree≤l) :
     Holds v (collision h l) (2*l*score v 0 h +
       μ*((lift v μ z h)^2-(a:ℚ)^2-(lift v μ z h-a)^2/39)) := by
   let liftSum := fun f => (copies h f:ℚ)*lift v μ z f
@@ -199,7 +199,7 @@ theorem discrete_base (ht : free v μ z h a) (hz : Holds v z 0) (hμ : 0<μ)
 def discreteWidth (τ k : ℚ) := (38*τ+40*k)/39
 
 theorem discreteRetained (ht : free v μ z h a) (hz : Holds v z 0) (hμ : 0<μ)
-    (hc : μ ≤ 1/48) (hh : h≠0) (hl : h.natDegree≤l) (hu : 0≤score v 0 h)
+    (hc : μ ≤ 1/46) (hh : h≠0) (hl : h.natDegree≤l) (hu : 0≤score v 0 h)
     (ha : (a:ℚ)≤τ) (hl' : τ≤l) (hs : μ*τ≤score v μ (taylor z h)) :
     Holds v (collision h l) (μ*discreteWidth τ a*(τ-a)) := by
   refine (discrete_base ht hz hμ hc hh hl).mono ?_
@@ -239,7 +239,7 @@ variable {φ : MvPolynomial Coord E →ₐ[E] Φ} {u : Coord → E}
   {D : Derivation ℤ (MvPolynomial Coord E) (MvPolynomial Coord E)}
 
 def shiftWidth (μ τ k : ℚ) :=
-  if μ ≤ 1/48 then discreteWidth τ k else 2*k
+  if μ ≤ 1/46 then discreteWidth τ k else 2*k
 
 theorem shiftWidth_pos (μ : ℚ) (ht : 0 < τ) (ha : 0 < α) :
     0 < shiftWidth μ τ α := by

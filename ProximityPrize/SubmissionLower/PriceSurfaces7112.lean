@@ -133,24 +133,29 @@ namespace Koala7014.RevisedJet22J
 open Koala7014.Bezout4Cap (Cap4)
 
 /-- Absorb rounding at large degrees. At small degrees the fixed charge suffices. -/
-theorem lam_upper {s : Cap4} (hs : s.2.1 ≤ s.1) {h : ℕ} (hl : 970 ≤ h) (hh : h ≤ 5460) :
-    lamMode1 178353 (131071+h) s ≤ max 18720360 ((9950+h)*s.1 + 122920*s.2.1) := by
-  have hx : (131071+h-121344)*(s.1-s.2.1)+235362+(131071+h)*s.2.1 =
-      (9727+h)*s.1+121344*s.2.1+235362 := by
-    rw [show 131071+h-121344=9727+h by omega]
-    nlinarith only [congrArg (fun x => (9727+h)*x) (Nat.sub_add_cancel hs)]
+theorem lam_upper {s : Cap4} (hs : s.2.1 ≤ s.1) {h : ℕ} (hl : 1008 ≤ h) (hh : h ≤ 5473) :
+    lamMode1 178344 (131071+h) s ≤ max 18720360 (((max (9911+h) (9950+h-(1467-h))))*s.1 + 122920*s.2.1) := by
+  have hx : (131071+h-121332)*(s.1-s.2.1)+235362+(131071+h)*s.2.1 =
+      (9739+h)*s.1+121332*s.2.1+235362 := by
+    rw [show 131071+h-121332=9739+h by omega]
+    nlinarith only [congrArg (fun x => (9739+h)*x) (Nat.sub_add_cancel hs)]
   unfold lamMode1
   rw [hx]
-  rcases le_or_gt ((9727+h)*s.1+121344*s.2.1+235362) 18720360 with he|he
+  rcases le_or_gt ((9739+h)*s.1+121332*s.2.1+235362) 18720360 with he|he
   · exact le_max_of_le_left he
-  have hc : 235362 ≤ 223*s.1+1576*s.2.1 := by
-    have hu := Nat.mul_le_mul_right s.1 (show 9727+h ≤ 15187 by omega)
-    omega
   apply le_max_of_le_right
-  linarith only [hc]
+  by_cases ht : h ≤ 1467
+  · have hu := Nat.mul_le_mul_right s.1 (show 9739+h ≤ 11739 by omega)
+    have hc : 235362 ≤ 172*s.1+1588*s.2.1 := by omega
+    have hv := Nat.mul_le_mul_right s.1 (le_max_left (9911+h) (9950+h-(1467-h)))
+    linarith only [hc,hv]
+  · have hu := Nat.mul_le_mul_right s.1 (show 9739+h ≤ 15212 by omega)
+    have hc : 235362 ≤ 211*s.1+1588*s.2.1 := by omega
+    have hv := Nat.mul_le_mul_right s.1 (show 9950+h ≤ max (9911+h) (9950+h-(1467-h)) by omega)
+    linarith only [hc,hv]
 
-theorem lam_scale {s : Cap4} (hs : s.2.1 ≤ s.1) {h : ℕ} (hl : 970 ≤ h) (hh : h ≤ 5460) :
-    (lamMode1 178353 (131071+h) s:ℚ) ≤ max 18720360 ((9950+(h:ℚ))*s.1 + 122920*s.2.1) := by
+theorem lam_scale {s : Cap4} (hs : s.2.1 ≤ s.1) {h : ℕ} (hl : 1008 ≤ h) (hh : h ≤ 5473) :
+    (lamMode1 178344 (131071+h) s:ℚ) ≤ max 18720360 (((((max (9911+h) (9950+h-(1467-h))):ℕ):ℚ))*s.1 + 122920*s.2.1) := by
   exact_mod_cast lam_upper hs hl hh
 
 end Koala7014.RevisedJet22J
@@ -199,28 +204,28 @@ open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orb
 open Koala7014.Bezout4Cap (Cap4 Chamber4)
 open Koala7014.RevisedJet22J (lamMode1 Kcost1)
 structure Tuning72 (P : Phase) (h : ℕ) : Prop where
-  low : 970 ≤ h
-  high : h ≤ 5460
-  value : 9950+h ≤ P.L₀
-  jet : 88024*(9950+h)+122920*28896 ≤ 88024*P.L
+  low : 1008 ≤ h
+  high : h ≤ 5473
+  value : (max (9911+h) (9950+h-(1467-h))) ≤ P.L₀
+  jet : 88024*((max (9911+h) (9950+h-(1467-h))))+122920*28896 ≤ 88024*P.L
   doubled : 2*(131071+h) ≤ P.L₂
 variable {P : Phase} {h : ℕ} {d w : ℕ} {D x : ℚ}
 theorem Tuning72.jet_lam (ht : Tuning72 P h) {s : Cap4} (hs : s.2.1 ≤ s.1)
     (hd : (s.1:ℚ) ≤ D) (hw : 88024*(s.2.1:ℚ) ≤ 28896*D) :
-    (lamMode1 178353 (131071+h) s : ℚ) ≤ max 18720360 (P.L*D) := by
+    (lamMode1 178344 (131071+h) s : ℚ) ≤ max 18720360 (P.L*D) := by
   apply (Koala7014.RevisedJet22J.lam_scale hs ht.low ht.high).trans
   apply max_le_max le_rfl
   have hn := (Nat.cast_nonneg _).trans hd
-  have hk : 88024*(9950+(h:ℚ))+122920*28896 ≤ 88024*P.L := by exact_mod_cast ht.jet
+  have hk : 88024*((((max (9911+h) (9950+h-(1467-h))):ℕ):ℚ))+122920*28896 ≤ 88024*P.L := by exact_mod_cast ht.jet
   linarith only [mul_le_mul_of_nonneg_right hk hn,
-    mul_le_mul_of_nonneg_left hd (show (0:ℚ) ≤ 9950+h by positivity),hw]
+    mul_le_mul_of_nonneg_left hd (show (0:ℚ) ≤ (((max (9911+h) (9950+h-(1467-h))):ℕ):ℚ) by positivity),hw]
 variable {J : Ideal R} {E : Type} [Field E] [Algebra Ω E] [Algebra (Generic 1) E]
 variable [IsScalarTower Ω (Generic 1) E] [Module.Finite (Generic 1) E]
 variable {f : R →ₐ[Ω] E} {b : K} {G : Decoders} {Γ t : Finset K}
 theorem Fibre.weighted72 (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
     (hz : On G b J Γ) (p : Packet72 G b t h) (ht : Tuning72 P h) (hΓ : Γ ⊆ t)
     (hn : lineN J < p7000) {s : Cap4} (hch : Chamber4 s) (hp : 1 ≤ s.1)
-    (hx : (lamMode1 178353 (131071+h) s:ℚ) ≤ max 18720360 x) {W : System} (hW : Good W)
+    (hx : (lamMode1 178344 (131071+h) s:ℚ) ≤ max 18720360 x) {W : System} (hW : Good W)
     (hw : ∀ m ∈ Quartz71.Census.Slice s, Physical.value (jet f (pick s)) m ∈ W.map f.toLinearMap)
     (hspan : ∀ q, MvPolynomial.aeval (R:=Generic 1) (jet f (pick s)) q ∈
       space (Generic 1) (jet f (pick s)) (Quartz71.Census.Slice s)) :
@@ -229,10 +234,10 @@ theorem Fibre.weighted72 (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J
   rcases (reciprocal_nn x).eq_or_lt with he|he
   · rw [← he,zero_mul];exact h₀
   rcases le_max_iff.mp hx with hx|hx
-  · have hl : lamMode1 178353 (131071+h) s ≤ 18720360 := by exact_mod_cast hx
+  · have hl : lamMode1 178344 (131071+h) s ≤ 18720360 := by exact_mod_cast hx
     obtain ⟨hl,hk⟩ := Quartz72.Curve.cost_low hl
     have hh := hf.jet_price72 hd hu hz p ht.low ht.high hΓ hn hch hp hl hW hw hspan
-    have hg : (Kcost1 178353 (131071+h) s : ℚ) ≤ 89000 := by exact_mod_cast hk
+    have hg : (Kcost1 178344 (131071+h) s : ℚ) ≤ 89000 := by exact_mod_cast hk
     have hc : reciprocal x ≤ 10/89 := min_le_left _ _
     linarith only [mul_le_mul_of_nonneg_left (hh.trans (mul_le_mul_of_nonneg_right hg h₀)) he.le,
       mul_le_mul_of_nonneg_right hc h₀]

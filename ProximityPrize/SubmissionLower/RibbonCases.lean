@@ -45,8 +45,7 @@ theorem expanded {p : WindowRows} {N : Net Ω (Fin 5)} {cost : ℕ → ℕ → P
     exact (Dual.val_le.mpr ha).trans (by norm_num [Dual.val,Dual.unit,rat])
   simp only [hlo,if_false] at hc ⊢
   apply Ribbon.Store.stretch_table
-  · simp only [clockTable,Bool.and_eq_true] at hc
-    exact hc.1
+  · exact clockTable.mono hc
   intro a ha
   have e := clockTable.sound fourthRoots twoThirdsValid hs hδ hδs
     (by decide) (by decide) hc ha
@@ -243,11 +242,7 @@ theorem bills3 : Bundle72.Lane 3 12087628 Interval.bill3 Interval.highBill3 (Set
   Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_11) paid3_11 <|
   Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_12) paid3_12 <|
   fun u hu => by simp at hu
-theorem bills4 : Bundle72.Lane 4 13895017 Interval.bill4 Interval.highBill4 (Settlement.lane 4) :=
-  Bundle72.cons (k:=4) (M:=13895017) (D:=Interval.bill4) (D':=Interval.highBill4) (i:=b4_0) paid4_0 <|
-  Bundle72.cons (k:=4) (M:=13895017) (D:=Interval.bill4) (D':=Interval.highBill4) (i:=b4_1) paid4_1 <|
-  Bundle72.cons (k:=4) (M:=13895017) (D:=Interval.bill4) (D':=Interval.highBill4) (i:=b4_2) paid4_2 <|
-  Bundle72.cons (k:=4) (M:=13895017) (D:=Interval.bill4) (D':=Interval.highBill4) (i:=b4_3) paid4_3 <|
-  Bundle72.cons (k:=4) (M:=13895017) (D:=Interval.bill4) (D':=Interval.highBill4) (i:=b4_4) paid4_4 <|
-  fun u hu => by simp at hu
+theorem bills4 : Bundle72.Lane 4 13747660 Interval.bill4 Interval.highBill4 (Settlement.lane 4) :=
+  Bundle72.cons (k:=4) (M:=13747660) (D:=Interval.bill4) (D':=Interval.highBill4) (i:=b4_0) paid4_0 <|
+  fun u hu => by simp [lane4] at hu
 end Iris71.Certificate.Corridor.Auction

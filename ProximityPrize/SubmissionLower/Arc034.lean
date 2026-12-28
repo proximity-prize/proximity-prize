@@ -36,50 +36,50 @@ variable {fam : Family} {ρ : K →+* k} {z : K}
 structure TwoSurpluses : Prop where
   one : ∀ {K₀ I : Type} [Field K₀] [Fintype I] (pin msg : I → K₀),
     Fintype.card I = 262144 →
-      16738904776322511996 ≤ finrank K₀ (vault pin msg 5684 7619 3284 3284 132040 (5684*178353))
-  two : 3*columns 144500 22367 22367 132040 (107530*178353) +
-      3*columns 140415 17885 17885 132040 (107530*178353) +
-      3*columns 135677 12414 12414 132040 (107530*178353) +
-        262144*cost 144500 63000 63000 107530 + 44370206545783627154404722 ≤
-    columns 144500 63000 63000 132040 (107530*178353) +
-        3*columns 140415 22367 22367 132040 (107530*178353) +
-      3*columns 135677 17885 17885 132040 (107530*178353) +
-      3*columns 129667 12414 12414 132040 (107530*178353) +
+      15403838474448089580 ≤ finrank K₀ (vault pin msg 5684 7619 3284 3284 132078 (5684*178344))
+  two : 3*columns 144500 22367 22367 132078 (107530*178344) +
+      3*columns 140415 17885 17885 132078 (107530*178344) +
+      3*columns 135677 12414 12414 132078 (107530*178344) +
+        262144*cost 144500 63000 63000 107530 + 41004638838293609302647400 ≤
+    columns 144500 63000 63000 132078 (107530*178344) +
+        3*columns 140415 22367 22367 132078 (107530*178344) +
+      3*columns 135677 17885 17885 132078 (107530*178344) +
+      3*columns 129667 12414 12414 132078 (107530*178344) +
         262144*28345171074405416078
 
-theorem step_scalar {r a b n : ℕ} {s : ℚ} (he : 46313*s≤(r:ℚ))
-    (hh : a+r ≤ b) (ht : b ≤ a+46313*n) : s ≤ (n:ℚ) := by
-  apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<46313)
+theorem step_scalar {r a b n : ℕ} {s : ℚ} (he : 46266*s≤(r:ℚ))
+    (hh : a+r ≤ b) (ht : b ≤ a+46266*n) : s ≤ (n:ℚ) := by
+  apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<46266)
   apply he.trans
-  have hx : r ≤ 46313*n := Nat.le_of_add_le_add_left (hh.trans ht)
+  have hx : r ≤ 46266*n := Nat.le_of_add_le_add_left (hh.trans ht)
   exact_mod_cast hx
 
 variable [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
 
 theorem long_bill (ρ : K →+* k) (fam : Family)
-    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132040) :
-    columns 144500 63000 63000 132040 (107530*178353) +
-        3*columns 140415 22367 22367 132040 (107530*178353) +
-      3*columns 135677 17885 17885 132040 (107530*178353) +
-      3*columns 129667 12414 12414 132040 (107530*178353) +
+    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132078) :
+    columns 144500 63000 63000 132078 (107530*178344) +
+        3*columns 140415 22367 22367 132078 (107530*178344) +
+      3*columns 135677 17885 17885 132078 (107530*178344) +
+      3*columns 129667 12414 12414 132078 (107530*178344) +
         262144*28345171074405416078 ≤
-      3*columns 144500 22367 22367 132040 (107530*178353) +
-      3*columns 140415 17885 17885 132040 (107530*178353) +
-      3*columns 135677 12414 12414 132040 (107530*178353) +
+      3*columns 144500 22367 22367 132078 (107530*178344) +
+      3*columns 140415 17885 17885 132078 (107530*178344) +
+      3*columns 135677 12414 12414 132078 (107530*178344) +
         262144*cost 144500 63000 63000 107530 +
-        46313*∑ j ∈ range 144500,finrank E (tier E ρ fam 107530 144500 63000 j) := by
-  have h := UpperCut.corner_bound (grid ρ) (word ρ fam) 132040 (107530*178353)
+        46266*∑ j ∈ range 144500,finrank E (tier E ρ fam 107530 144500 63000 j) := by
+  have h := UpperCut.corner_bound (grid ρ) (word ρ fam) 132078 (107530*178344)
   rw [IRSProfile.card_index] at h
   refine h.trans (Nat.add_le_add_left ?_ _)
-  apply tally (fun n => finrank k (vault (grid ρ) (word ρ fam) 107530 144500 63000 63000 132040 n))
-    (fun j => finrank E (tier E ρ fam 107530 144500 63000 j)) (107530*178353) 46313 144500
+  apply tally (fun n => finrank k (vault (grid ρ) (word ρ fam) 107530 144500 63000 63000 132078 n))
+    (fun j => finrank E (tier E ρ fam 107530 144500 63000 j)) (107530*178344) 46266 144500
   · rw [vault_zero,finrank_bot]
   · exact fun j i hi => strata_step hi
   obtain ⟨z,hz,_⟩ := fam.pair
   rw [(tier_stage ρ fam hdeg 107530 144500 63000 144500).small (Nat.lt_succ_self _) ⟨z,hz⟩,finrank_bot]
 
 def long_supply (h : TwoSurpluses) (ρ : K →+* k) (fam : Family)
-    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132040) :
+    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132078) :
     Supply fam.labels (fieldJet E ρ fam) 144500 63000 144500 (fun _ _ => True) longSum where
   spaces := tier E ρ fam 107530 144500 63000
   proper := fun j _ => tier_stage ρ fam hdeg 107530 144500 63000 j
@@ -87,7 +87,7 @@ def long_supply (h : TwoSurpluses) (ρ : K →+* k) (fam : Family)
   lower := step_scalar (by unfold longSum;norm_num) h.two (long_bill ρ fam hdeg)
 
 def short_supply (h : TwoSurpluses) (ρ : K →+* k) (fam : Family)
-    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132040) :
+    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132078) :
     Supply fam.labels (fieldJet E ρ fam) 7619 3284 7619
       (brief k fam.labels (fieldJet E ρ fam) 7619) shortSum where
   spaces := tier E ρ fam 5684 7619 3284
@@ -96,13 +96,13 @@ def short_supply (h : TwoSurpluses) (ρ : K →+* k) (fam : Family)
   lower := by
     have hr := (h.one (grid ρ) (word ρ fam) IRSProfile.card_index).trans
       (tier_bill (E:=E) ρ fam hdeg 5684 7619 3284)
-    apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<46313)
+    apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<46266)
     unfold shortSum
-    rw [mul_div_cancel₀ _ (by decide : (46313:ℚ) ≠ 0)]
+    rw [mul_div_cancel₀ _ (by decide : (46266:ℚ) ≠ 0)]
     exact_mod_cast hr
 
 theorem realized (h : TwoSurpluses) (ρ : K →+* k) (fam : Family)
-    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132040) :
+    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132078) :
     Nonempty (Concrete k fam (fieldJet E ρ fam)) := by
   obtain ⟨δ,hd⟩ := natural_exists k E
   obtain ⟨B⟩ := fam.basis

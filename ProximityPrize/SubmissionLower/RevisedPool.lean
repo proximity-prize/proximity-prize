@@ -22,7 +22,7 @@ variable {b : QuotePanel} {r : Entry} {D : Certificate.Interval.Terms E} {P : Id
 
 theorem Regular.measured (q : Regular N C i j g w Γ Δ cut)
     (s : Selection N G C E L f (lane k) i j)
-    (hn : 250590000000000000 = Γ.card) (hb : b.stop = i.stop)
+    (hn : 250220000000000000 = Γ.card) (hb : b.stop = i.stop)
     (hi : b.sheet.law.hi = i.hi) (hp : P ∈ sponsors N C i Δ cut)
     (srv : Service g w Γ N C i j E b) :
     Measured b (postedRow N C i D Δ cut P) := by
@@ -46,7 +46,7 @@ theorem Regular.measured (q : Regular N C i j g w Γ Δ cut)
     nh.trans degree.2.2,degree.2.1,degree.2.2,(q.batch (D:=D) s hp).plain srv⟩
   · rw [hb]; exact reg.stop P hp
   · refine (netSamples_le _ _).trans ?_
-    have hc : (fiber Δ (home N C i cut) P).card ≤ 250590000000000000 :=
+    have hc : (fiber Δ (home N C i cut) P).card ≤ 250220000000000000 :=
       (card_le_card (show fiber Δ (home N C i cut) P ⊆ Γ from
         fun z hz => q.sub (fiber_mem.mp hz).1)).trans_eq hn.symm
     have hc' := (Nat.cast_le (α:=ℚ)).mpr hc
@@ -56,7 +56,7 @@ theorem Regular.measured (q : Regular N C i j g w Γ Δ cut)
 
 theorem Regular.negotiate (q : Regular N C i j g w Γ Δ cut)
     (s : Selection N G C E L f (lane k) i j)
-    (hn : 250590000000000000 = Γ.card) (hb : b.stop = i.stop)
+    (hn : 250220000000000000 = Γ.card) (hb : b.stop = i.stop)
     (hi : b.sheet.law.hi = i.hi) (ok : b.well = true) (hl : Auction.Licensed b.sheet.book)
     (ha : b.indexed = true) (srv : Service g w Γ N C i j E b)
     (side : val b.sheet.law.tax.s ≤ Lines.V*E) (fg : D.g.f = 3/100) (fh : D.h.f = 303/10000)
@@ -119,7 +119,7 @@ def Groups72 : Prop :=
       let r := postedRow N C i plan.terms Δ cut P
       P ≠ ⊥ → OpenGroup (venue (band h m) i) r → Offer (venue (band h m) i) plan.terms P r
 
-theorem fee_ratios (h m : ℕ) (hi : h ≤ 5460) :
+theorem fee_ratios (h m : ℕ) (hi : h ≤ 5473) :
     (pricing72 h m hi).terms.g.f = 3/100 ∧ (pricing72 h m hi).terms.h.f = 303/10000 := by
   exact (pricing72 h m hi).ratios
 

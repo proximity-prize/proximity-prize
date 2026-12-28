@@ -2,7 +2,7 @@ import ProximityPrize.SubmissionLower.SummitRescue7101
 import ProximityPrize.SubmissionLower.SummitChart7101
 set_option linter.all false
 set_option Elab.async false
-/- Adapted from eylonyogev’s 71.00 proof for the 178353 agreement threshold. -/
+/- Adapted from eylonyogev’s 71.00 proof for the 178344 agreement threshold. -/
 set_option linter.unusedSectionVars false
 /- RangeGeometry71 -/
 section
@@ -79,7 +79,7 @@ structure Rows {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
   fixedMoving : ∀ i, FixedPart (out.helper^copies i) (movingShape i)
 theorem rows {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.E.natDegree} (Crt : CRTLift D)
-    (lo : 5461≤M.E.natDegree) (hi : M.E.natDegree≤11289)
+    (lo : 5474≤M.E.natDegree) (hi : M.E.natDegree≤11289)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ)) :
     Nonempty (Rows F Crt) := by
@@ -102,8 +102,8 @@ theorem rows {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     · exact contact_at_mark F Crt noPole residues (inside i) (FarSummitFreeSource.cutoff_fit lo (by omega) i) γ mem
     · intro H hm
       have wh := FarSummitHelperSource.helper_width lo (by omega)
-      have width : helperCutoff M.E.natDegree+2*M.E.natDegree*10 < helperBank.shape.m*178353 :=
-        FreeSource.buffered_fit helperBank 178353 _ 10 wh
+      have width : helperCutoff M.E.natDegree+2*M.E.natDegree*10 < helperBank.shape.m*178344 :=
+        FreeSource.buffered_fit helperBank 178344 _ 10 wh
       exact contact_at_mark F Crt noPole residues hm width γ mem
   · intro i
     exact Classical.choice (K1_14_2_2_1.proof _ _ (out.free_ne i) (out.free_caps i))
@@ -549,7 +549,7 @@ theorem Initial.marked_cutter {u deleted} {M : Model u deleted} {Γ} {F : Family
     apply zero_of_contact (r:=0)
     exact contact_at_mark R.family Crt noPole
       (fun δ hd=>residues δ (mem_filter.mp hd).1) inside
-      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<178353)) (by decide : 0<1)) γ hγ
+      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<178344)) (by decide : 0<1)) γ hγ
 theorem Initial.cutCover {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.E.natDegree} {Crt : CRTLift D} {R : Rows F Crt} (ini : Initial R)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
@@ -849,7 +849,7 @@ open scoped Classical BigOperators
 def degreeRates : List ℕ :=
   [97587674, 97587674, 97587674, 97587674, 97587674, 97587674, 130451360, 130451360, 129133644, 86967573, 130451360, 86967573, 57923378, 94698021, 146945168, 94698021, 200279402]
 def heightRates : List ℕ :=
-  [4360632, 4360632, 4360632, 4360632, 4360632, 4360632, 3202690, 3202690, 3233747, 4910788, 3202690, 4910788, 7486225, 4491735, 2813951, 4491735, 2007144]
+  [4360850, 4360850, 4360850, 4360850, 4360850, 4360850, 3202850, 3202850, 3233909, 4911035, 3202850, 4911035, 7486600, 4491960, 2814092, 4491960, 2007245]
 def degreeRate (i : ℕ) : ℕ := degreeRates.getD i 0
 def heightRate (i : ℕ) : ℕ := heightRates.getD i 0
 private theorem main_running_eq_table (v : ℕ → Mass) (T : List Mass)
@@ -938,23 +938,23 @@ def mainFee : ℕ := lossLimit.ceil.toNat+pointLimit.ceil.toNat+initialSeedLimit
   fixedLimit+contentLimit
 private def mainLossRunTable : List Mass := [![0, 0, 0, 0],
 ![0, (rankWeight 1), (rankWeight 2), 0],
-![719806683424, (rankWeight 1), (rankWeight 2), 388096248],
-![719806683424, (rankWeight 1), (rankWeight 2), 388096248],
-![719806683424, (rankWeight 1), (rankWeight 2), 388096248],
-![719806683424, (rankWeight 1), (rankWeight 2), 388096248],
-![719806683424, (rankWeight 1), (rankWeight 2), 388096248],
-![719806683424, (rankWeight 1), (rankWeight 2), 388096248],
-![1924418462720, 130474050560, (rankWeight 2), 570078820],
-![1924418462720, 130474050560, (rankWeight 2), 570078820],
-![1924418462720, 130474050560, (rankWeight 2), 575606966],
-![1924418462720, 191893884225, (rankWeight 2), 1311180396],
-![1924418462720, 191893884225, (rankWeight 2), 1311180396],
-![1924418462720, 191893884225, (rankWeight 2), 1311180396],
-![2950269335052, 492168729642, 30931083852, 3997644150],
-![25688921552712, 1520568623910, 84281238690, 3997644150],
-![25688921552712, 1520568623910, 84281238690, 3997644150],
-![25688921552712, 1520568623910, 84281238690, 3997644150],
-![84117348840000, 1520568623910, 132785243526, 3997644150]]
+![719806683424, (rankWeight 1), (rankWeight 2), 388115650],
+![719806683424, (rankWeight 1), (rankWeight 2), 388115650],
+![719806683424, (rankWeight 1), (rankWeight 2), 388115650],
+![719806683424, (rankWeight 1), (rankWeight 2), 388115650],
+![719806683424, (rankWeight 1), (rankWeight 2), 388115650],
+![719806683424, (rankWeight 1), (rankWeight 2), 388115650],
+![1924418462720, 130476410880, (rankWeight 2), 570107300],
+![1924418462720, 130476410880, (rankWeight 2), 570107300],
+![1924418462720, 130476410880, (rankWeight 2), 575635802],
+![1924418462720, 191899349841, (rankWeight 2), 1311246345],
+![1924418462720, 191899349841, (rankWeight 2), 1311246345],
+![1924418462720, 191899349841, (rankWeight 2), 1311246345],
+![2950269335052, 492187829892, 30931083852, 3997844400],
+![25688921552712, 1520629660110, 84281238690, 3997844400],
+![25688921552712, 1520629660110, 84281238690, 3997844400],
+![25688921552712, 1520629660110, 84281238690, 3997844400],
+![84117348840000, 1520629660110, 132785243526, 3997844400]]
 private def mainPointRunTable : List Mass := [![0, 0, 0, 0],
 ![0, 0, 7376, 408],
 ![0, 0, 7376, 408],
@@ -1211,7 +1211,7 @@ open scoped Classical
 def prefixCap : ℕ := 112000000000000000
 theorem Rows.combined_prefix {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     {D : PoleData M.E.natDegree} {Crt : CRTLift D} (R : Rows F Crt)
-    (lo : 5461≤M.E.natDegree) (hi : M.E.natDegree≤11289)
+    (lo : 5474≤M.E.natDegree) (hi : M.E.natDegree≤11289)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ)) :
     ∃ (paid : Finset K) (S : Finset Surface),paid.card≤prefixCap ∧
@@ -1243,7 +1243,7 @@ theorem Rows.combined_prefix {u deleted} {M : Model u deleted} {Γ} {F : Family 
           (cover γ (mem_filter.mpr ⟨hγ,e⟩))
 theorem combined_prefix {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.E.natDegree} (Crt : CRTLift D)
-    (lo : 5461≤M.E.natDegree) (hi : M.E.natDegree≤11289)
+    (lo : 5474≤M.E.natDegree) (hi : M.E.natDegree≤11289)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ)) :
     ∃ (paid : Finset K) (S : Finset Surface),paid.card≤prefixCap ∧
@@ -1275,18 +1275,18 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 10000
 private theorem reject {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : K1.I→L)
-    (lo : 5461≤h) (hi : h≤11289) {S : Finset Surface}
+    (lo : 5474≤h) (hi : h≤11289) {S : Finset Surface}
     (parents : ∀ q∈S, Parent q ∧ SurfacePass Crt w q)
     {f : Equation} (product : ProjectedProduct S f) (e : ℕ)
     (ep : 0<e) (en : e≤f.natDegree) (U d : Fin 2→ℕ)
     (box : U 0+U 1≤terminalShape.U)
     (gain : rectDebit h terminalBank.nodeRows terminalBank.poleMoment U <
-      rectGain 178353 h terminalShape e U d)
+      rectGain 178344 h terminalShape e U d)
     (slots : ∀ r,rectSlots U (axisDegree f) r≤rectSlots U d r) : False := by
-  have width : terminalShape.B*(131071-h)≤terminalShape.m*178353 :=
+  have width : terminalShape.B*(131071-h)≤terminalShape.m*178344 :=
     (Nat.mul_le_mul_left _ (Nat.sub_le_sub_left lo 131071)).trans (by decide +kernel)
   exact (not_le_of_gt gain) (KoalaRect.rectLoss (h:=h) (by omega) (by omega)
-    (lt_of_le_of_lt hi (by decide)) Crt w 178353 terminalShape U d (by decide) (by decide)
+    (lt_of_le_of_lt hi (by decide)) Crt w 178344 terminalShape U d (by decide) (by decide)
     box bank_checked.moment.2 width bank_checked.nodes.le bank_checked.moment.1 ep
     (fun q hq=>(parents q hq).1) (fun q hq=>(parents q hq).2.original)
     product.primitive.ne_zero en product slots)
@@ -1295,7 +1295,7 @@ private theorem box_guard (i : Fin 75) : (witness i.val).U 0+(witness i.val).U 1
 private theorem one_sided (i : Fin 75) : (witness i.val).order 0=0 := by
   fin_cases i <;> decide +kernel
 theorem degrees {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : K1.I→L)
-    (lo : 5461≤h) (hi : h≤11289) {S : Finset Surface}
+    (lo : 5474≤h) (hi : h≤11289) {S : Finset Surface}
     (parents : ∀ q∈S, Parent q ∧ SurfacePass Crt w q) {f : Equation} (product : ProjectedProduct S f) :
     f.natDegree<74 ∧ ∀ j : Fin 2, axisDegree f j<(witness f.natDegree).order 1 := by
   have rule (i : Fin 75) (ip : 0 < i.val) (e : i.val≤f.natDegree) :
@@ -1334,11 +1334,11 @@ theorem degrees {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : K1.I→L)
     apply Nat.mul_le_mul _ (Nat.sub_le_sub_left (Nat.mul_le_mul_left r bad) _)
     change _≤_+1-r*t.order 0
     rw [z0,Nat.mul_zero,Nat.sub_zero]; exact Nat.sub_le _ _
-theorem count {u deleted} (M : P1.ModelAt 11304 u deleted) {Γ : Finset K} (F : P1.FamilyAt 178353 M Γ)
-    (lo : 5461≤M.E.natDegree) (hi : M.E.natDegree≤11289) :
+theorem count {u deleted} (M : P1.ModelAt 11304 u deleted) {Γ : Finset K} (F : P1.FamilyAt 178344 M Γ)
+    (lo : 5474≤M.E.natDegree) (hi : M.E.natDegree≤11289) :
     Γ.card≤227000000000000000 := by
   classical
-  have hlo : 5461≤M.E.natDegree := by omega
+  have hlo : 5474≤M.E.natDegree := by omega
   have hhi : M.E.natDegree≤11289 := by omega
   obtain ⟨D,⟨Crt⟩,regular,residues⟩ := SummitPoleChart.of_family M F
   obtain ⟨paid,S,fee,geom,prod,cover⟩ := FarSummitMainGeometry.combined_prefix F Crt hlo hhi regular residues
@@ -1347,7 +1347,7 @@ theorem count {u deleted} (M : P1.ModelAt 11304 u deleted) {Γ : Finset K} (F : 
     obtain ⟨grade,axes⟩ := degrees Crt (word M) hlo hhi geom project
     let T := Γ\paid
     have sub : T⊆Γ := sdiff_subset
-    have words : RetainedShortening.Word 178353 142375 M.word F.scalar T := by
+    have words : RetainedShortening.Word 178344 142375 M.word F.scalar T := by
       refine ⟨F.distinct.mono sub,?_,?_⟩
       · intro γ hγ
         rcases (F.mark γ (sub hγ)).scalar_degree with zero|degree
@@ -1384,8 +1384,8 @@ open scoped Classical
 theorem pole_bound {r : I → K} {g F : Decoders} {t : Finset K}
     {B V : Polynomial K} {a : ℕ} {w : K} (h : Chord r g t B V F a w)
     (ht : 227000000000000001 ≤ t.card)
-    (hm : ∀ z ∈ t, 178353 ≤ (marks r (g z)).card)
-    (hb : B.natDegree+a ≤ 11289) : B.natDegree ≤ 5460 := by
+    (hm : ∀ z ∈ t, 178344 ≤ (marks r (g z)).card)
+    (hb : B.natDegree+a ≤ 11289) : B.natDegree ≤ 5473 := by
   obtain ⟨u,M,U,_,he,_⟩ := Paired7101.family h hb hm
   by_contra! hwide
   have hc := Research7000.FarSummitTerminalCount.count M U (by omega) (by omega)

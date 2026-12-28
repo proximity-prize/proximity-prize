@@ -213,24 +213,315 @@ open Finset Banner
 open scoped Classical
 variable {a b c d e h i j k l m n p q r s t u v w x y z : ℕ} {xs : List Node}
 
-def plainCheck (a w b u q i x c : ℕ) (xs : List Node) :=
-  match (ordinaryPlan a w b u q).scaled w u q 0 i x xs with
+-- [ag1 esp_rowplan_nat: plainCheckFast]
+private theorem pl_add (a b : ℕ) : Nat.add a b = a + b := rfl
+private theorem pl_mul (a b : ℕ) : Nat.mul a b = a * b := rfl
+private theorem pl_sub (a b : ℕ) : Nat.sub a b = a - b := rfl
+private theorem pl_div (a b : ℕ) : Nat.div a b = a / b := rfl
+private theorem pl_mod (a b : ℕ) : Nat.mod a b = a % b := rfl
+private theorem pl_ble_false {a b : ℕ} : Nat.ble a b = false ↔ b < a := by
+  constructor
+  · intro h
+    by_contra hle
+    have := Nat.ble_eq.mpr (Nat.le_of_not_lt hle)
+    rw [this] at h
+    exact Bool.false_ne_true h.symm
+  · intro h
+    cases hb : Nat.ble a b
+    · rfl
+    · have := Nat.ble_eq.mp hb; omega
+
+private def plainEvalC (w1 aw21 q t : ℕ) : ℕ :=
+  match Nat.ble q t with
+  | false => 0
+  | true =>
+    let z := Nat.sub t q
+    let numz := Nat.add (Nat.div z 6) (match Nat.beq (Nat.mod z 6) 1 with | true => 0 | false => 1)
+    Nat.mul (Nat.mul (Nat.sub w1 z) numz) (Nat.add (Nat.add aw21 (Nat.mod z 2)) numz)
+
+private theorem plainEvalC_eq {a w : ℕ} (ha : w ≤ a) (q t : ℕ) :
+    3 * (plainEvalC (Nat.add w 1) (Nat.sub (Nat.add (Nat.mul 2 a) 1) w) q t : ℤ) =
+    plainEval a w q t := by
+  unfold plainEvalC plainEval
+  by_cases hq : q ≤ t
+  · rw [Nat.ble_eq.mpr hq, if_pos hq]
+    dsimp only
+    simp only [pl_add, pl_mul, pl_sub, pl_div, pl_mod]
+    have hnum : (t - q) / 6 + (match Nat.beq ((t - q) % 6) 1 with | true => 0 | false => 1) = num (t - q) := by
+      unfold num
+      cases hb : Nat.beq ((t - q) % 6) 1
+      · have hne : (t - q) % 6 ≠ 1 := fun h => by rw [Nat.beq_eq.mpr h] at hb; exact Bool.false_ne_true hb.symm
+        dsimp only; omega
+      · have heq : (t - q) % 6 = 1 := Nat.beq_eq.mp hb
+        dsimp only; omega
+    rw [hnum]
+    have haw : 2 * a + 1 - w + (t - q) % 2 + num (t - q) = 2 * a + 1 + (t - q) % 2 + num (t - q) - w := by omega
+    rw [haw]
+    push_cast; ring
+  · have hb : Nat.ble q t = false := by
+      cases h : Nat.ble q t
+      · rfl
+      · exact absurd (Nat.ble_eq.mp h) hq
+    rw [hb, if_neg hq]; simp
+
+private def evalOrdPt (w1 aw21 w1' aw21' q A0 Aneg B t : ℕ) : ℕ :=
+  Nat.mul (Nat.sub (plainEvalC w1 aw21 0 t) (plainEvalC w1' aw21' q t))
+          (Nat.sub (Nat.add A0 (Nat.mul B t)) Aneg)
+
+private def gridSumOrd6 (w1 aw21 w1' aw21' q i j A0 Aneg B : ℕ) : ℕ :=
+  let len := Nat.sub j i
+  let g (r : ℕ) : ℕ :=
+    let n := Nat.div (Nat.sub (Nat.add len 5) r) 6
+    let ir := Nat.add i r
+    quadNat6 (fun k => evalOrdPt w1 aw21 w1' aw21' q A0 Aneg B (Nat.add ir (Nat.mul 6 k))) n
+  Nat.add (Nat.add (Nat.add (Nat.add (Nat.add (g 0) (g 1)) (g 2)) (g 3)) (g 4)) (g 5)
+
+private def ordValidF (w1 w'q1 q i j : ℕ) : Bool :=
+  (Nat.ble j 0 || Nat.ble w1 i || Nat.ble j w1) &&
+  (Nat.ble j q || Nat.ble w'q1 i || (Nat.ble q i && Nat.ble j w'q1))
+
+private theorem ordValidF_eq (w w' q i j : ℕ) :
+    ordValidF (Nat.add w 1) (Nat.add (Nat.add q w') 1) q i j =
+    (ordinarySlice w 0 i j && ordinarySlice w' q i j) := by
+  unfold ordValidF ordinarySlice
+  simp only [pl_add]
+  congr 1
+  · cases h : (Nat.ble j 0 || Nat.ble (w + 1) i || Nat.ble j (w + 1))
+    · symm; rw [decide_eq_false_iff_not]; simp only [Bool.or_eq_false_iff, pl_ble_false] at h; omega
+    · symm; rw [decide_eq_true_eq]; simp only [Bool.or_eq_true, Nat.ble_eq] at h; omega
+  · cases h : (Nat.ble j q || Nat.ble (q + w' + 1) i || (Nat.ble q i && Nat.ble j (q + w' + 1)))
+    · symm; rw [decide_eq_false_iff_not]; simp only [Bool.or_eq_false_iff, Bool.and_eq_false_iff, pl_ble_false] at h; omega
+    · symm; rw [decide_eq_true_eq]; simp only [Bool.or_eq_true, Bool.and_eq_true, Nat.ble_eq] at h; omega
+
+private def splitOrdFast (w1 aw21 w1' aw21' w'q1 q j A0 Aneg B d : ℕ) : ℕ → List ℕ → Option ℕ
+  | i, [] =>
+    match Nat.beq i j with
+    | true => some 0
+    | false =>
+      match ordValidF w1 w'q1 q i j with
+      | true => some (Nat.div (gridSumOrd6 w1 aw21 w1' aw21' q i j A0 Aneg B) (Nat.mul 240 d))
+      | false => none
+  | i, k :: ks =>
+    match Nat.beq i j with
+    | true => some 0
+    | false =>
+      match ordValidF w1 w'q1 q i j with
+      | true => some (Nat.div (gridSumOrd6 w1 aw21 w1' aw21' q i j A0 Aneg B) (Nat.mul 240 d))
+      | false =>
+        match Nat.ble (Nat.add i 1) k && Nat.ble (Nat.add k 1) j with
+        | true =>
+          match ordValidF w1 w'q1 q i k with
+          | true =>
+            match splitOrdFast w1 aw21 w1' aw21' w'q1 q j A0 Aneg B d k ks with
+            | some v => some (Nat.add (Nat.div (gridSumOrd6 w1 aw21 w1' aw21' q i k A0 Aneg B) (Nat.mul 240 d)) v)
+            | none => none
+          | false => none
+        | false => splitOrdFast w1 aw21 w1' aw21' w'q1 q j A0 Aneg B d i ks
+
+private theorem splitOrdFast_eq {a w b u q : ℕ}
+    (ha : w ≤ a) (ht : w - u ≤ a - b) (hb : b ≤ a) (hu : u ≤ w)
+    (hq' : q ≤ u) (he : ∃ c d : ℕ, 2 * c + 3 * d = q ∧ c + d ≤ b)
+    {j A0 Aneg B d i : ℕ} (ks : List ℕ)
+    (hlin : ∀ t ∈ Ico i j, (Aneg : ℤ) ≤ (A0 : ℤ) + (B : ℤ) * (t : ℤ)) :
+    splitOrdFast (Nat.add w 1) (Nat.sub (Nat.add (Nat.mul 2 a) 1) w)
+      (Nat.add (Nat.sub w u) 1) (Nat.sub (Nat.add (Nat.mul 2 (Nat.sub a b)) 1) (Nat.sub w u))
+      (Nat.add (Nat.add q (Nat.sub w u)) 1) q j A0 Aneg B d i ks =
+    (ordinaryPlan a w b u q).splitSum j ((A0 : ℤ) - Aneg) B d i ks := by
+  have hps := ordinaryPlan_sound ha ht hb hu hq' he
+  have hfN : ∀ t, (ordinaryPlan a w b u q).eval t =
+      3 * ((Nat.sub
+        (plainEvalC (Nat.add w 1) (Nat.sub (Nat.add (Nat.mul 2 a) 1) w) 0 t)
+        (plainEvalC (Nat.add (Nat.sub w u) 1) (Nat.sub (Nat.add (Nat.mul 2 (Nat.sub a b)) 1) (Nat.sub w u)) q t) : ℕ) : ℤ) := by
+    intro t
+    have h1 := plainEvalC_eq ha 0 t
+    have h2 := plainEvalC_eq ht q t
+    have hord := hps.clear t
+    dsimp only [ordinaryPlan] at hord ⊢
+    simp only [pl_add, pl_mul, pl_sub] at h1 h2 hord ⊢
+    rw [← h1, ← h2] at hord ⊢
+    have hle : plainEvalC (w - u + 1) (2 * (a - b) + 1 - (w - u)) q t ≤
+        plainEvalC (w + 1) (2 * a + 1 - w) 0 t := by omega
+    rw [Nat.cast_sub hle]; ring
+  have hval : ∀ s t, ordValidF (Nat.add w 1) (Nat.add (Nat.add q (Nat.sub w u)) 1) q s t =
+      (ordinaryPlan a w b u q).valid s t := by
+    intro s t
+    simpa only [ordinaryPlan, pl_sub] using ordValidF_eq w (w - u) q s t
+  have hleaf : ∀ s t, (ordinaryPlan a w b u q).valid s t = true →
+      (∀ z ∈ Ico s t, (Aneg : ℤ) ≤ (A0 : ℤ) + (B : ℤ) * (z : ℤ)) →
+      Nat.div (gridSumOrd6 (Nat.add w 1) (Nat.sub (Nat.add (Nat.mul 2 a) 1) w)
+        (Nat.add (Nat.sub w u) 1) (Nat.sub (Nat.add (Nat.mul 2 (Nat.sub a b)) 1) (Nat.sub w u))
+        q s t A0 Aneg B) (Nat.mul 240 d) =
+      (ordinaryPlan a w b u q).leaf s t ((A0 : ℤ) - Aneg) B d := by
+    intro s t hv hls
+    have hser : Series (ordinaryPlan a w b u q).eval 6 s t := hps.series s t hv
+    have heq := gridSumNat6_div_eq (d := d) hser (fun z _ => hfN z) hls
+    unfold RowPlan.leaf
+    have hst : (ordinaryPlan a w b u q).stride = 6 := rfl
+    rw [hst, heq]
+    rfl
+  induction ks generalizing i with
+  | nil =>
+    unfold splitOrdFast RowPlan.splitSum
+    by_cases hij : i = j
+    · rw [Nat.beq_eq.mpr hij, if_pos hij]
+    · have hne : Nat.beq i j = false := by
+        cases hq0 : Nat.beq i j
+        · rfl
+        · exact absurd (Nat.beq_eq.mp hq0) hij
+      rw [hne, if_neg hij, hval]
+      cases hv : (ordinaryPlan a w b u q).valid i j
+      · rw [if_neg Bool.false_ne_true]
+      · rw [if_pos rfl, hleaf i j hv hlin]
+  | cons k ks ih =>
+    unfold splitOrdFast RowPlan.splitSum
+    by_cases hij : i = j
+    · rw [Nat.beq_eq.mpr hij, if_pos hij]
+    · have hne : Nat.beq i j = false := by
+        cases hq0 : Nat.beq i j
+        · rfl
+        · exact absurd (Nat.beq_eq.mp hq0) hij
+      rw [hne, if_neg hij, hval]
+      cases hv : (ordinaryPlan a w b u q).valid i j
+      · rw [if_neg Bool.false_ne_true]
+        by_cases hk : i < k ∧ k < j
+        · have hkb : (Nat.ble (Nat.add i 1) k && Nat.ble (Nat.add k 1) j) = true := by
+            rw [Bool.and_eq_true, Nat.ble_eq, Nat.ble_eq]; exact hk
+          rw [hkb, if_pos hk, hval]
+          cases hvk : (ordinaryPlan a w b u q).valid i k
+          · rw [if_neg Bool.false_ne_true]
+          · rw [if_pos rfl, ih (fun t ht => hlin t (mem_Ico.mpr ⟨by have := (mem_Ico.mp ht).1; omega, (mem_Ico.mp ht).2⟩))]
+            rw [hleaf i k hvk (fun t ht => hlin t (mem_Ico.mpr ⟨(mem_Ico.mp ht).1, by have := (mem_Ico.mp ht).2; omega⟩))]
+            cases (ordinaryPlan a w b u q).splitSum j ((A0 : ℤ) - Aneg) B d k ks <;> rfl
+        · have hkb : (Nat.ble (Nat.add i 1) k && Nat.ble (Nat.add k 1) j) = false := by
+            cases hq0 : (Nat.ble (Nat.add i 1) k && Nat.ble (Nat.add k 1) j)
+            · rfl
+            · rw [Bool.and_eq_true, Nat.ble_eq, Nat.ble_eq] at hq0; exact absurd hq0 hk
+          rw [hkb, if_neg hk]
+          exact ih hlin
+      · rw [if_pos rfl, hleaf i j hv hlin]
+
+private def scaledOrdFast (w1 aw21 w1' aw21' w'q1 q rad6 : ℕ) (br : List ℕ) (s i x : ℕ) :
+    List Node → Option ℕ
+  | [] => splitOrdFast w1 aw21 w1' aw21' w'q1 q w1 x 0 0 1 s br
+  | ⟨j, y⟩ :: xs =>
+    let stp := Nat.add (Nat.div (Nat.sub (Nat.mul (Nat.add j 1) rad6) 1) q) 1
+    let stp' := match Nat.ble w1 stp with | true => w1 | false => stp
+    let r := match Nat.ble s stp' with | true => stp' | false => s
+    match Nat.ble (Nat.add i 1) j with
+    | true =>
+      let thr := Nat.div (Nat.sub (Nat.add (Nat.mul i rad6) q) 1) q
+      let s1 := match Nat.ble s thr with | true => thr | false => s
+      let mid := match Nat.ble r s1 with | true => r | false => s1
+      let den := Nat.mul (Nat.sub j i) rad6
+      let b := Nat.sub y x
+      match splitOrdFast w1 aw21 w1' aw21' w'q1 q mid x 0 0 1 s br,
+            splitOrdFast w1 aw21 w1' aw21' w'q1 q r (Nat.mul x den) (Nat.mul (Nat.mul i rad6) b) (Nat.mul q b) den mid br,
+            scaledOrdFast w1 aw21 w1' aw21' w'q1 q rad6 br r j y xs with
+      | some v1, some v2, some v3 => some (Nat.add (Nat.add v1 v2) v3)
+      | _, _, _ => none
+    | false => none
+
+def plainCheck (a w b u q i x c : ℕ) (xs : List Node) : Bool :=
+  let a' := Nat.sub a b
+  let w' := Nat.sub w u
+  let w1 := Nat.add w 1
+  let aw21 := Nat.sub (Nat.add (Nat.mul 2 a) 1) w
+  let w1' := Nat.add w' 1
+  let aw21' := Nat.sub (Nat.add (Nat.mul 2 a') 1) w'
+  let w'q1 := Nat.add (Nat.add q w') 1
+  let rad6 := Nat.mul 6 (radius u)
+  match scaledOrdFast w1 aw21 w1' aw21' w'q1 q rad6 [q, Nat.add (Nat.add w' q) 1] 0 i x xs with
   | none => false
-  | some v => decide (v ≤ c)
+  | some v => Nat.ble v c
 
 theorem plain_bound (ha : w ≤ a) (ht : w-u ≤ a-b) (hb : b ≤ a) (hu : u ≤ w)
     (hq : 0<q) (hq' : q ≤ u) (he : ∃ c d : ℕ, 2*c+3*d=q ∧ c+d ≤ b)
     (hok : plainCheck a w b u q i x c xs=true) :
     rowSeries (count a w b u q) w u q 0 i x xs ≤ c := by
+  have hmin : ∀ a b : ℕ, (match Nat.ble a b with | true => a | false => b) = min a b := fun a b => by
+    cases h : Nat.ble a b
+    · exact (Nat.min_eq_right (Nat.le_of_not_ge (fun hl => by rw [Nat.ble_eq.mpr hl] at h; exact Bool.false_ne_true h.symm))).symm
+    · exact (Nat.min_eq_left (Nat.ble_eq.mp h)).symm
+  have hmax : ∀ a b : ℕ, (match Nat.ble a b with | true => b | false => a) = max a b := fun a b => by
+    cases h : Nat.ble a b
+    · exact (Nat.max_eq_left (Nat.le_of_not_ge (fun hl => by rw [Nat.ble_eq.mpr hl] at h; exact Bool.false_ne_true h.symm))).symm
+    · exact (Nat.max_eq_right (Nat.ble_eq.mp h)).symm
+  have hadd3 : ∀ (o1 o2 o3 : Option ℕ),
+      (match o1, o2, o3 with | some v1, some v2, some v3 => some (v1 + v2 + v3) | _, _, _ => none) =
+      RowPlan.add (RowPlan.add o1 o2) o3 := fun o1 o2 o3 => by
+    cases o1 <;> cases o2 <;> cases o3 <;> rfl
+  have hsc : ∀ (xs : List Node) (s i x : ℕ),
+      scaledOrdFast (Nat.add w 1) (Nat.sub (Nat.add (Nat.mul 2 a) 1) w)
+        (Nat.add (Nat.sub w u) 1) (Nat.sub (Nat.add (Nat.mul 2 (Nat.sub a b)) 1) (Nat.sub w u))
+        (Nat.add (Nat.add q (Nat.sub w u)) 1) q (Nat.mul 6 (radius u))
+        [q, Nat.add (Nat.add (Nat.sub w u) q) 1] s i x xs =
+      (ordinaryPlan a w b u q).scaled w u q s i x xs := by
+    intro xs
+    induction xs with
+    | nil =>
+      intro s i x
+      unfold scaledOrdFast RowPlan.scaled RowPlan.constantSum
+      have hsp := splitOrdFast_eq ha ht hb hu hq' he
+        (j := w + 1) (A0 := x) (Aneg := 0) (B := 0) (d := 1) (i := s) [q, w - u + q + 1]
+        (fun _ _ => by omega)
+      simpa only [ordinaryPlan, Nat.cast_zero, sub_zero, pl_add, pl_sub] using hsp
+    | cons nd xs ih =>
+      rcases nd with ⟨j, y⟩
+      intro s i x
+      unfold scaledOrdFast RowPlan.scaled RowPlan.ramp RowPlan.constantSum
+      dsimp only
+      simp only [hmin, hmax]
+      have hstp : min (Nat.add w 1) (Nat.add (Nat.div (Nat.sub (Nat.mul (Nat.add j 1) (Nat.mul 6 (radius u))) 1) q) 1) =
+          stop w u q j := by
+        unfold stop; simp only [pl_add, pl_mul, pl_sub, pl_div]
+      rw [hstp]
+      by_cases hij : i < j
+      · have hble : Nat.ble (Nat.add i 1) j = true := Nat.ble_eq.mpr hij
+        rw [hble, if_pos hij]
+        have h1 := splitOrdFast_eq ha ht hb hu hq' he
+          (j := min (max s (stop w u q j)) (max s ((i * (6 * radius u) + q - 1) / q)))
+          (A0 := x) (Aneg := 0) (B := 0) (d := 1) (i := s) [q, w - u + q + 1]
+          (fun _ _ => by omega)
+        have h2 := splitOrdFast_eq ha ht hb hu hq' he
+          (j := max s (stop w u q j))
+          (A0 := x * ((j - i) * (6 * radius u))) (Aneg := i * (6 * radius u) * (y - x))
+          (B := q * (y - x)) (d := (j - i) * (6 * radius u))
+          (i := min (max s (stop w u q j)) (max s ((i * (6 * radius u) + q - 1) / q)))
+          [q, w - u + q + 1]
+          (fun t ht' => by
+            have hthr : (i * (6 * radius u) + q - 1) / q ≤ t := by
+              have := (mem_Ico.mp ht').1
+              have := (mem_Ico.mp ht').2
+              omega
+            have hhd : 0 < 6 * radius u := by unfold radius; split <;> decide
+            have hqt : i * (6 * radius u) ≤ q * t := by
+              have := (RowPlan.threshold hq hhd).mp hthr
+              exact (Nat.le_div_iff_mul_le hhd).mp this
+            have hmul : i * (6 * radius u) * (y - x) ≤ q * (y - x) * t := by
+              have := Nat.mul_le_mul_right (y - x) hqt
+              linarith
+            have : ((i * (6 * radius u) * (y - x) : ℕ) : ℤ) ≤
+                ((x * ((j - i) * (6 * radius u)) + q * (y - x) * t : ℕ) : ℤ) :=
+              Int.ofNat_le.mpr (hmul.trans (Nat.le_add_left ..))
+            simpa only [Nat.cast_add, Nat.cast_mul] using this)
+        simp only [ordinaryPlan, pl_add, pl_mul, pl_sub, pl_div, Nat.cast_zero, sub_zero, Nat.cast_mul] at h1 h2 ih ⊢
+        rw [h1, h2, ih, hadd3]
+      · have hnb : Nat.ble (Nat.add i 1) j = false := by
+          cases hq0 : Nat.ble (Nat.add i 1) j
+          · rfl
+          · exact absurd (Nat.ble_eq.mp hq0) hij
+        rw [hnb, if_neg hij]
   unfold plainCheck at hok
-  split at hok
-  · contradiction
-  rename_i z hz
-  rw [decide_eq_true_eq] at hok
-  rw [rowSeries_eq _ hq (Nat.zero_le _)]
-  have hs := RowPlan.scaled_sound (ordinaryPlan_sound ha ht hb hu hq' he) (Nat.zero_le _) hq hz
-  simp_rw [count_eq ha ht] at hs
-  exact hs.trans hok
+  dsimp only at hok
+  rw [hsc] at hok
+  cases hz : (ordinaryPlan a w b u q).scaled w u q 0 i x xs
+  · rw [hz] at hok; exact absurd hok Bool.false_ne_true
+  · rw [hz] at hok
+    have hle : _ ≤ c := Nat.ble_eq.mp hok
+    rw [rowSeries_eq _ hq (Nat.zero_le _)]
+    have hs := RowPlan.scaled_sound (ordinaryPlan_sound ha ht hb hu hq' he) (Nat.zero_le _) hq hz
+    simp_rw [count_eq ha ht] at hs
+    exact hs.trans hle
 
 theorem plainCard (hp : pageMix b u a w l e i x xs=true) (hb : b ≤ a) (hu : u ≤ w)
     (hs : 2 ≤ start u) (hd : u ≤ 3*b)
