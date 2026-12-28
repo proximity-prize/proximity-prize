@@ -174,7 +174,7 @@ private theorem ups (x a b u m W C:ℕ) (ax:a≤x) (xb:x≤b)
   omega
 theorem u7L (a:ℕ) (al:a≤1642) [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
   (w W j h:ℕ) (B:K→ℕ) (A:K[X]) (x:ι↪K) (y:ι→ K[X]) (U:Finset ι) (yd:∀i,(y i).natDegree≤ q)
-  (lo:36≤ d) (hi:d≤9360) (nz:A≠0) (ad:A.natDegree≤366488)
+  (lo:36≤ d) (hi:d≤9680) (nz:A≠0) (ad:A.natDegree≤368796)
   (sz:100000000000≤ g.S.card) (room:1000000000000000≤ Fintype.card K)
   (hd:W+13028*2097152≤21840000000+385000000+13028*13000+13028*U.card)
   (hm:W+4000*2097152≤21600000000+380000000+4000*13000+4000*U.card)
@@ -221,7 +221,7 @@ theorem u7L (a:ℕ) (al:a≤1642) [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d
   omega
 theorem uAen (a:ℕ) (al:a≤1642) [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
   (w W j h:ℕ) (B:K→ℕ) (A:K[X]) (x:ι↪K) (y:ι→ K[X]) (U:Finset ι) (yd:∀i,(y i).natDegree≤ q)
-  (lo:36≤ d) (hi:d≤9360) (nz:A≠0) (ad:A.natDegree≤366488)
+  (lo:36≤ d) (hi:d≤9680) (nz:A≠0) (ad:A.natDegree≤368796)
   (sz:7000000000≤ g.S.card) (room:1000000000000000≤ Fintype.card K)
   (hd:W+13028*2097152≤21840000000+385000000+13028*13000+13028*U.card)
   (hm:W+4000*2097152≤21600000000+380000000+4000*13000+4000*U.card)
@@ -400,7 +400,7 @@ attribute [local irreducible] rankKerD localMoment
 open uht
 namespace uiv
 section
-def A48:ℕ:=1476980
+def A48:ℕ:=1476900
 noncomputable def ufJ {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (U:Finset I) (L:ℕ):ℕ:=
  7200*A48+382*(regular f).card+5580*L+1400*(three f).card+12322*(U).card-1
 noncomputable def ucC {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (U:Finset I) (i:I):ℕ:=
@@ -457,7 +457,7 @@ theorem un7 {u₀ u₁:I→K} {q:ℕ}
 end
 section
 theorem un6 {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
-  (U:Finset I) (u1:∀i∈U,f.k i=1) (kcap: ∀ i,f.k i≤3) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5609362)
+  (U:Finset I) (u1:∀i∈U,f.k i=1) (kcap: ∀ i,f.k i≤3) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5611670)
   (L:ℕ) (Az:Finset I) (low:L≤(Az.filter fun i=>f.k i=0).card) (many:A48≤ Az.card) (forced:three f ⊆ Az) (joint:U ⊆ Az)
   :
   ufJ f U L < ∑ i:I,if i∈Az then 2*ub7.fitted (f.k i) (ucC f U i) 6390 (9761) (i∈U) else 2*ufg f i:=by
@@ -501,17 +501,17 @@ def uj2 (u₀ u₁:I→K) (q:ℕ) (S:Finset K) (P:K→K[X]) (Az:K→Finset I):Pr
   (∀ z∈S,z ∉ E→BCHKSSubstitutionVanish.triEval Q z (P z)=0) ∧
   (∀ z∈S,(ubm Q wY:ℤ) -
    (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
-   2*(3600:ℤ)*((Az z).card-(A48:ℤ))≤236000000)
+   2*(3600:ℤ)*((Az z).card-(A48:ℤ))≤236110000)
 def gateWitness (q:ℕ):CapWitness:=
- ⟨true,902,9887157537,156,141,428264,9264257388,(if q=1 then 19149317773 else 33667601395),0,0⟩
+ if q=1 then ⟨true,903,10282643839,150,140,428185,9270273141,19550819828,0,0⟩ else ⟨true,903,10282643839,150,140,428185,9270273141,34467597628,0,0⟩
 open ucb
 theorem pay47 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   {S:Finset K} {P:K→K[X]} {Az:K→Finset I}
   (paid:uj2 u₀ u₁ q S P Az):
-  FamilyPayment u₀ u₁ q S P Az (4283000000000000000*q):=by
+  FamilyPayment u₀ u₁ q S P Az (4284000000000000000*q):=by
  obtain ⟨Q,E,qn,qd,exc,ht,wt,van,deficit⟩:=paid
  have ticket:SliceTicket u₀ u₁ q (S \ E) P Az (4282999999900000000*q):=
-  SliceTicket.lineOrder Q 3600 19589 (460092400*q) 24100000000 236000000
+  SliceTicket.lineOrder Q 3600 19589 (460092400*q) 24100000000 236110000
    (gateWitness q) (by rcases hq with rfl|rfl<;>decide +kernel) qn qd ht wt
    (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
    (fun z hz=> by
@@ -742,10 +742,10 @@ theorem high_ord (U:Finset I) (i:I) (hi:i∈high f):
  split_ifs<;>decide
 def Toll (dt B:ℕ):Prop:=
  2200*(f.WF-5242874+4*count f.k 0+2*count f.k 1)+0*count f.k 0+8800*dt+B ≤
-  2200*(236640+2*count f.k 3)+236000000
+  2200*(236400+2*count f.k 3)+236110000
 theorem toll (wfLo:5242874≤ f.WF) (kcap:∀i,f.k i≤3) (dt B:ℕ) (tl:Toll f dt B)
   (Az:Finset I) (many:A48≤ Az.card) (forced:three f⊆Az):
-  2200*G_val f.WF f.k Az+0*(count f.k 0:ℤ)+8800*dt+B≤236000000:=by
+  2200*G_val f.WF f.k Az+0*(count f.k 0:ℤ)+8800*dt+B≤236110000:=by
  let a i:=(Az.filter fun j=>f.k j=i).card
  have cnt (i:ℕ):a i≤ count f.k i:=Finset.card_le_card fun j hj=>
   Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hj).2⟩

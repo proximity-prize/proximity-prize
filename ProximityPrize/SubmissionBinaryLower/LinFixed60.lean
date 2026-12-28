@@ -25,8 +25,8 @@ namespace ubr
 variable {S:Finset K} {q:ℕ} (f:ubr S q)
 theorem normLinear (hq:q=1∨q=2) (hs:100000000≤ S.card) (lin:f.Linear):
   ∃ U⊆S,S.card≤ U.card+30000000∧∃ A B0 B1 C0 C1 C2 C3:K[X],
-   A≠0∧A.natDegree≤366488∧B0.natDegree≤366488∧B1.natDegree≤366488 ∧
-   C0.natDegree≤4560788∧C1.natDegree≤4560788∧C2.natDegree≤4560788∧C3.natDegree≤4560788 ∧
+   A≠0∧A.natDegree≤368796∧B0.natDegree≤368796∧B1.natDegree≤368796 ∧
+   C0.natDegree≤4563096∧C1.natDegree≤4563096∧C2.natDegree≤4563096∧C3.natDegree≤4563096 ∧
    ∀ z∈U,(∃ h:K[X],f.a z=h*A∧f.b z=h*(B0+zc47 q z*B1) ∧
     f.c z=h*ugz (zc47 q z) C0 C1 C2 C3) ∧
     f.H^3∣ugz (zc47 q z) C0 C1 C2 C3+A*(f.Y0+C (z^q)*f.Y1)^4+
@@ -61,12 +61,12 @@ structure LinearJet where
  P:K[X]
  h:K→K[X]
  an:A≠0
- ad:A.natDegree≤366488
- b0d:B₀.natDegree≤366488
- b1d:B₁.natDegree≤366488
- c0d:C₀.natDegree≤4560788
- c1d:C₁.natDegree≤4560788
- pd:P.natDegree≤2463636
+ ad:A.natDegree≤368796
+ b0d:B₀.natDegree≤368796
+ b1d:B₁.natDegree≤368796
+ c0d:C₀.natDegree≤4563096
+ c1d:C₁.natDegree≤4563096
+ pd:P.natDegree≤2465944
  ea: ∀z∈S,f.a z=h z*A
  eb: ∀z∈S,f.b z=h z*(B₀+zc47 q z*B₁)
  ec: ∀z∈S,f.c z=h z*(C₀+zc47 q z*f.H*P+zc47 q z^2*C₁)
@@ -98,11 +98,11 @@ theorem linearJet (hq:q=1∨q=2) (hs:100000000≤ S.card) (lin:f.Linear):
   rw[show D1-f.H*(B0*f.Y1^2+B1*f.Y0^2)=C1 by unfold D1;ring] at dv
   exact dv
  obtain ⟨P,ep⟩:=hp
- have pd:P.natDegree≤2463636:=by
+ have pd:P.natDegree≤2465944:=by
   by_cases pn:P=0
   ·simp[pn]
   have cubicCap69 (z:K) (hz:z∈U):
-    (ugz (zc47 q z) C0 C1 C2 C3).natDegree≤2463636+f.H.natDegree:=by
+    (ugz (zc47 q z) C0 C1 C2 C3).natDegree≤2465944+f.H.natDegree:=by
    obtain ⟨g,ga,_,gc⟩:=(h z hz).1
    have gn:g≠0:=by
     intro hn
@@ -180,7 +180,7 @@ open Matrix
 variable {S:Finset K} {q:ℕ} (f:ubr S q)
 def low51:ℕ:=2097152-f.H.natDegree
 theorem uDLx (z:K) (hz:z∈S) (N T:K[X]) (tn:T≠0)
-  (nd:N.natDegree≤1415062) (td:T.natDegree≤366488)
+  (nd:N.natDegree≤1417370) (td:T.natDegree≤368796)
   (hit:f.H^2∣N^2+T^2*(f.msg z)^2):False:=by
  obtain ⟨J,e⟩:=hit
  have E:N^2=T^2*(f.msg z)^2+f.H^2*J:=by
@@ -231,14 +231,14 @@ theorem uCEM (hs:1≤ S.card):(j.B₀*j.B₁).derivative=0:=by
  let B:=j.B₀+zc47 q z*j.B₁
  obtain ⟨N,ne⟩:=(uiP _).mp (ukK (B*j.P))
  have tn:T≠0:=by intro h;rw[h,zero_pow (by decide:2≠0)] at te;exact n te
- have td:T.natDegree≤366488:=by
+ have td:T.natDegree≤368796:=by
   have m:=((natDegree_derivative_le (j.B₀*j.B₁)).trans (Nat.sub_le _ _)).trans
     (natDegree_mul_le.trans (Nat.add_le_add j.b0d j.b1d))
   rw[te,natDegree_pow] at m
   have:=f.hd
   omega
- have nd:N.natDegree≤1415062:=by
-  have b:B.natDegree≤366488:=by
+ have nd:N.natDegree≤1417370:=by
+  have b:B.natDegree≤368796:=by
    exact (natDegree_add_le _ _).trans (max_le j.b0d
     (natDegree_mul_le.trans (by rw[upZ,zero_add];exact j.b1d)))
   have m:=((natDegree_derivative_le (B*j.P)).trans (Nat.sub_le _ _)).trans (natDegree_mul_le.trans (Nat.add_le_add b j.pd))
@@ -327,7 +327,7 @@ theorem pencil (hard:f.Hard) (sz:1≤ S.card):Nonempty j.Pencil:=by
  rw[e1] at e'
  have cp:IsCoprime r₀ r₁:=IsCoprime.mono
    (dvd_pow_self _ (by decide:2≠0)) (dvd_pow_self _ (by decide:2≠0)) cop
- have gd:g.natDegree≤366488:=by
+ have gd:g.natDegree≤368796:=by
   rcases active with n|n
   ·exact (natDegree_le_of_dvd ⟨_,e⟩ n).trans j.b0d
   ·exact (natDegree_le_of_dvd ⟨_,e'⟩ n).trans j.b1d
@@ -545,7 +545,7 @@ theorem uDKo (j:f.LinearJet) (pa:udK.ueG S 84 f.a) (T:K[X]) (tn:T≠0)
  have ws:=wv.trans sub
  obtain ⟨y,hy⟩:=Finset.card_pos.mp (show 0<W.card by omega)
  have yn:=j.hn y (ws hy)
- let B:=EuclideanDomain.gcd (j.h y) (T^366488)
+ let B:=EuclideanDomain.gcd (j.h y) (T^368796)
  have bn:B≠0:=ne_zero_of_dvd_ne_zero yn (EuclideanDomain.gcd_dvd_left _ _)
  have same (z:K) (hz:z∈W) (x:L) (a:0<v4 ι x T):v4 ι x (j.h z)=v4 ι x (j.h y):=by
   have r:=all z hz y hy x (Multiset.mem_toFinset.mpr ((mem_roots (mapN ι tn)).mpr ((vroot ι x tn).mp a)))
@@ -557,7 +557,7 @@ theorem uDKo (j:f.LinearJet) (pa:udK.ueG S 84 f.a) (T:K[X]) (tn:T≠0)
   intro x _
   by_cases a:0<v4 ι x T
   ·rw[same z hz x a];exact vdvd ι x yn (EuclideanDomain.gcd_dvd_left _ _)
-  have h:=vdvd ι x (pow_ne_zero 366488 tn) (show B∣T^366488 from EuclideanDomain.gcd_dvd_right _ _)
+  have h:=vdvd ι x (pow_ne_zero 368796 tn) (show B∣T^368796 from EuclideanDomain.gcd_dvd_right _ _)
   rw[vpow ι x tn] at h
   have:=vnn ι x (j.h z)
   omega
@@ -571,9 +571,9 @@ theorem uDKo (j:f.LinearJet) (pa:udK.ueG S 84 f.a) (T:K[X]) (tn:T≠0)
   have hd:=(natDegree_le_of_dvd (show j.h y∣f.a y from ⟨_,j.ea y (ws hy)⟩) (f.an y (ws hy))).trans (f.ad y (ws hy))
   have bd:=(udK.Square.vmax47 ι x _ yn).trans (Int.ofNat_le.mpr hd)
   have g:At4 ι x B (v4 ι x (j.h y)):=by
-   rw[show B=_ from EuclideanDomain.gcd_eq_gcd_ab (j.h y) (T^366488)]
+   rw[show B=_ from EuclideanDomain.gcd_eq_gcd_ab (j.h y) (T^368796)]
    exact (((a4 ι x _).mul (a40 ι x _)).weaken (by omega)).add
-    ((((a4 ι x T).pow 366488).mul (a40 ι x _)).weaken (by omega))
+    ((((a4 ι x T).pow 368796).mul (a40 ι x _)).weaken (by omega))
   have h:=same z hz x v
   have nz:=j.hn z (ws hz)
   rw[hm z hz] at nz

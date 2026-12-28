@@ -517,7 +517,7 @@ theorem basic (gn:0≤ G):0≤ r ∧ -i≤ K∧2*w-r-6*i≤4*K:=by
  omega
 theorem atZero (z:G=0) :
   w≤ r+i∧(e=1 → w< r)∧(w<0 → -w≤ K):=by
- have h0:=s.basic z.ge
+ subst z
  have a0:=s.lead
  have b0:=s.mid
  have u0:=s.first
@@ -527,22 +527,32 @@ theorem atZero (z:G=0) :
  have y0:=s.org
  have e0:=s.src
  have o:=s.origin
- have d:=s.zero z
+ have d:=s.zero rfl
  have m0:=s.nonneg
  have fa:=s.factor
  have ur:=s.pay
  have pe:=s.parity
  have mp:=s.midpay
- have t:=s.triP
  have k:=s.triK
  have sh:=s.shift
  have wr:=s.wr
- have nn:0≤ u:=by omega
+ have nn:0≤ u:=by
+  clear * - a0 b0 u0 i0 y0 e0 o d fa ur pe g0
+  rcases i0 with rfl|rfl
+  · omega
+  · have := d rfl; have := o rfl; split_ifs at * <;> omega
  refine ⟨?_,?_,?_⟩
- ·split_ifs at o<;>omega
+ ·clear * - a0 b0 u0 p0 g0 i0 y0 e0 o d m0 fa ur pe mp sh wr nn
+  rcases i0 with rfl|rfl
+  · rcases e0 with rfl|rfl <;> omega
+  · have := d rfl; have := o rfl; split_ifs at * <;> omega
  ·intro he
+  clear * - a0 b0 u0 p0 g0 i0 y0 d m0 fa ur pe mp sh wr nn he
+  rcases i0 with rfl|rfl
+  · subst he; omega
+  · have := d rfl; omega
+ ·clear * - a0 p0 g0 nn k
   omega
- ·omega
 theorem atFar (pos:0< G) (pg:G≤ p):2*G-i≤ r∧w≤ r:=by
  have h0:=s.basic pos.le
  have gg:=(s.cross pos).2 pg
@@ -594,19 +604,19 @@ theorem t_s47 (d L i B a b u y wr m K w e:ℤ)
   (ka:min (a-1+max L B) (wr+(b+i+max L B)/2)≤2*K+2*i)
   (qw:4*w≤e+max (a+3*i-max L B) (max (4*m+3*i) (2*m+a+2*i-b))) :
   B-3*i≤2*(K-2*d)-(w-d+L):=by
- have wu:a+b+i≤2*wr+1:=by omega
+ have wu:a+b+i≤2*wr+1:=by clear * - ff ya wy wl i0 i1; omega
  have ak:a-4*d+2*L≤4*(K-2*d)+4*i+1:=by
   clear * - al bl k0 ka wu l0 bc i1
   omega
  have ex:B=1 → K-2*d= -1 → a-4*d+e≤1:=by
   intro b1 k
-  have:=min_le_iff.mp ka
-  have wr0:3*d-1≤u:=by omega
-  have wr1:a>4*d → wr≤3*d:=by omega
+  have hka:=min_le_iff.mp ka
+  have wr0:3*d-1≤u:=by clear * - al bl ff ya l0 i0 i1; omega
+  have wr1:a>4*d → wr≤3*d:=by clear * - hka al bl k0 b1 k l0 l1 i0 i1 bc bi; omega
   by_cases gt:a>4*d
-  ·have uu:u=3*d:=by omega
-   omega
-  omega
+  ·have uu:u=3*d:=by clear * - gt wr0 wr1 wy al bl ff ya wl b1 l0 l1 i0 i1; omega
+   clear * - gt uu al bl ff ya wl wr1 wy pe b1 k l0 l1 i0 i1 e0 e1; omega
+  clear * - gt e1; omega
  obtain h|h:=le_total (max (4*m+3*i) (2*m+a+2*i-b)) (a+3*i-max L B)
  ·rw[max_eq_left h] at qw
   clear * - qw ak k0 i1 i0 bc bi e1 l0 l1 ex

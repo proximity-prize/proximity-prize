@@ -11,7 +11,7 @@ set_option maxHeartbeats 1400000
 set_option maxRecDepth 6600
 open FifthJet
 def uAZX:Line53:=⟨7115904,3557952,-3368640,1495120,1288880,-2784000,-463920,0,145859,0,0,412480,-1092444,571187,111186,103096,28201⟩
-def uAZY:Line53:=⟨1308672,654336,-619520,228152,283848,-512000,-21704,0,116395,369664,0,131072,-287328,67387,20448,1556,16739⟩
+def uAZY:Line53:=⟨9970174080,5070816000,-4801029120,1717171776,2250619456,-2949108480,-133361920,0,957281409,1931812672,0,1058628768,-2264189724,547017948,155783970,0,136754487⟩
 theorem uApW {m b ν y z:ℤ} (hr:Trial.Local .aux m b ν y)
  (mr:2≤m→0<ν→2*ν-2≤y) (nr:m=1→b=0→3≤ν→4≤y):
  Info solo70 m b ν y z:=by
@@ -22,7 +22,7 @@ theorem uDbP {db dt δ R z K U y low b v a j c x S k i p L:ℤ}
  (cc:4*c≤4*z+y) (xx:4*x≤8*z+y)
  (hk:2*k=K) (hi:i≤low) (hl:L≤ -16) (db0:0≤db) (dt0:0≤dt) (del:0≤δ)
  (fee:2*S≤3*(4*z+y))
- (hj:j≤y) (band:32255≤y ∨ 320*j≤2097152+133*y) (pair:13520≤y ∨ 448*j≤2097152+199*y)
+ (hj:j≤y) (band:32255≤y ∨ 320*j≤2097152+133*y) (pair:17248≤y ∨ y≤4500 ∨ 512*j≤262144+281*y)
  (sumHigh:0≤uAZX.val (k-2*db-dt) (U-db-dt-δ) y (524288+z-R+db-δ) (a-uAZX.offset*dt) (524288+z)
     c b v i p (2*δ) z L x S j)
  (sumJ:0≤uAZY.val (k-2*db-dt) (U-db-dt-δ) y (524288+z-R+db-δ) (a-uAZY.offset*dt) (524288+z)
@@ -47,10 +47,8 @@ theorem uDbP {db dt δ R z K U y low b v a j c x S k i p L:ℤ}
  rcases band with high|cap
  ·refine Or.inl ⟨by exact_mod_cast high,?_⟩
   linarith only[cc,xx,hk,hi,hl,db0,dt0,del,fee,sumHigh]
- ·have band74:(13520:ℚ)≤y ∨ 448*(j:ℚ)≤2097152+199*(y:ℚ):=by
-   rcases pair with lo|fee74
-   ·exact .inl (by exact_mod_cast lo)
-   ·exact .inr (by exact_mod_cast fee74)
+ ·have band74:(17248:ℚ)≤y ∨ (y:ℚ)≤4500 ∨ 512*(j:ℚ)≤262144+281*(y:ℚ):=by
+   exact_mod_cast pair
   refine Or.inr ⟨(j:ℚ),hj,by exact_mod_cast cap,band74,?_⟩
   linarith only[cc,xx,hk,hi,hl,db0,dt0,del,fee,sumJ]
 end ProximityPrize.SubmissionBinaryLower.ube.ubf

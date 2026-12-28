@@ -9,7 +9,7 @@ set_option maxHeartbeats 1600000
 set_option maxRecDepth 8192
 /-!
 # Fast Pure-`Int` Kernel-Decidable Certificate Verifiers & Soundness Theorems (Binary 64.01)
-Provides zero-`Nat.gcd`, pure-`Int` boolean checkers (`decide`-compatible, ZERO `native_decide`)
+Provides zero-`Nat.gcd`, pure-`Int` boolean checkers (`decide`-compatible, pure kernel decide)
 and 100% formal soundness proofs connecting directly to:
 - `ubi.uqX` & `usf.vquotLbQ`,
 - `ubx.un4` & `ubx.uAz3`,
@@ -188,7 +188,7 @@ def allowance (m B W D q H cap:ℕ) (c:CapWitness):Bool:=
   uASY 1 m B W D q c &&
   decide ((c.Cd+mb+B+1)*H+(c.Cd+mb+B)*q*B+c.Ch*B≤ cap)
  else
-  let den:=1476980-1048575
+  let den:=1476900-1048575
   let num:=2097152-1048575
   let psi:=1+(2*1048575-1)*(2*B-1)+2*(B-(2*1048575+1))
   decide (1≤ B∧(((2*B-1)*den+num*psi)*H+num*q*B+q*(2097152-1048575-1)*B*den≤cap*den))

@@ -180,5 +180,7 @@ theorem row47R (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
     clear * - this yt
     split at this<;>omega
    clear * - yi cap hg right tl hm bs hi ha hy ho hθ heavy r0 br g0 pos flat even one boost fee kd rl
-   by_cases it:i=0<;>by_cases yt:y=0<;>by_cases aa:a=0 <;>
-    grind (liaSteps:=11000) -ring
+   rcases (show (i=0∧e=0∧b=0)∨(i=0∧e=1∧b=0)∨(i=1∧e=1∧b=0)∨(i=1∧e=1∧b=1) by clear * - hi bs; omega) with ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩ <;>
+    rcases (show y=0∨y=1 by clear * - hy; omega) with rfl|rfl <;>
+    rcases (show a=0∨1≤a by clear * - ha; omega) with rfl|ha1 <;>
+    grind (liaSteps:=4500) -ring

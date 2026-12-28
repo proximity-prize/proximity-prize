@@ -560,7 +560,17 @@ theorem Point6435.near (q:Point6435 K r w e v i a H G c L X)
  obtain ⟨M,hM,hML,hMX,high2,high3⟩:=hN
  rcases hG with h|h
  ·by_cases big:3*H≤4*r
-  ·omega
+  ·subst G;obtain ⟨he0,he2⟩:=he;obtain ⟨hv0,hiv⟩:=hv
+   clear hM hML hMX high2 high3 hv3 hv1 he1 hp
+   by_cases h16:H=16
+   ·subst H
+    by_cases hr12:r=12
+    ·subst r;have hw8:w≤8+i-2*v:=by clear * - hs3 hv0 hiv hi;omega
+     linarith
+    ·have hr13:13≤r:=by clear * - big hr12;omega
+     linarith
+   ·have h18:18≤H:=by clear * - hH hH2 h16;omega
+    linarith
   by_cases mid:H-2≤2*r
   ·have:=high2 (by omega)
    omega

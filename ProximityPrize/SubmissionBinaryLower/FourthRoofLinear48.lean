@@ -208,7 +208,7 @@ theorem swap (L:Finset K) (l:L.Nonempty) (M:ℕ)
  exact ⟨z,hz,L.filter (fun y=>ok z y),Finset.filter_subset _ _,
   Nat.le_of_mul_le_mul_left e (Finset.card_pos.mpr l),fun _ h=>(Finset.mem_filter.mp h).2⟩
 def graph (w:f.Rich) (z:K):=f.a z*(w.P z)^4+f.H*f.b z*(w.P z)^2+f.c z
-theorem deg (w:f.Rich) (y:K) (hy:y∈S):(graph w y).natDegree≤4560790:=by
+theorem deg (w:f.Rich) (y:K) (hy:y∈S):(graph w y).natDegree≤4563098:=by
  apply (natDegree_add_le _ _).trans
  refine max_le ((natDegree_add_le _ _).trans (max_le ?_ ?_)) ((f.cd y hy).trans (by decide))
  ·apply natDegree_mul_le.trans
@@ -252,7 +252,7 @@ theorem uBdV (w:f.Rich) (wide:f.Wider) (hq:q=1∨q=2) (u:p.FlatFamily)
  rw[natDegree_mul nn (mul_ne_zero v.tn j.an),natDegree_mul v.tn j.an,udu] at szl
  have lu:L⊆u.U:=sl.trans sub
  have lo (y:K) (hy:y∈L):
-   ∃W⊆L,L.card≤ W.card+(306586+4560790+40000000)∧∀z∈W,IsCoprime (p.r z) (p.xh y*graph w y*B y):=by
+   ∃W⊆L,L.card≤ W.card+(311041+4563098+40000000)∧∀z∈W,IsCoprime (p.r z) (p.xh y*graph w y*B y):=by
   have gh:=u.good y (lu hy)
   have xn:p.xh y≠0:=mul_ne_zero (j.hn y gh.mem) gh.rn
   have fn:graph w y≠0:=w.fn y gh.mem
@@ -262,7 +262,7 @@ theorem uBdV (w:f.Rich) (wide:f.Wider) (hq:q=1∨q=2) (u:p.FlatFamily)
   have:=p.xhd gh
   have:=unc.deg w y gh.mem
   exact ⟨V,st,by omega,l⟩
- obtain ⟨z,hzL,V,sv,szv,gv⟩:=unc.swap L (Finset.card_pos.mp (by omega)) (306586+4560790+40000000)
+ obtain ⟨z,hzL,V,sv,szv,gv⟩:=unc.swap L (Finset.card_pos.mp (by omega)) (311041+4563098+40000000)
   (fun z y=> IsCoprime (p.r z) (p.xh y*graph w y*B y)) lo
  have hz':=sl hzL
  have hz:=sub hz'

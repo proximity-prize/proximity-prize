@@ -20,6 +20,8 @@ open ucs
 open ProximityPrize.SubmissionBinaryLower.IntSum67
 set_option maxRecDepth 19000
 private def bKA:=tree85 jP (fun i=>[jGf9,jGCY,jGAL,jGAUL,jGAUM,jGEf,jGGp,jGgA,jGEg,jGAUN,jGgB,jGKS,jGKT,jG6,jGAUO,jGgC,jGAUP,jGAUQ,jGAUR,jGGq,jGAUS,jGAUT,jGBJ,jGGr,jGgD,jGAUU,jGT,jGgE,jGAUV,jGAUW,jGAUX,jGRA,jGgF,jGRB,jGKU,jGAUY,jGAUZ,jGv,jGRC,jGAUa,jGgG,jGAUe,jGKV,jGRD,jGAUh,jGRE,jGgJ,jGEh,jGAUj,jGgK,jGEi,jGAUl,jGAUm,jGAUn,jGgH,jGAUo,jGAUq,jGgM,jGAUr,jGAUs,jGGs,jGgN,jGAUt,jGAUu,jGgO,jGgQ,jGAUv,jGAUw,jGRF,jGAUx,jGAUy,jGAUz,jGAUc,jGAU0,jGgR,jGKW,jGAUf,jGAU1,jGRG,jGAU2,jGAU3,jGGt,jGKX,jGAU4,jGAU5,jGAU6,jGRH,jGBl,jGAU7,jGAU8,jGAU9,jGKY,jGAVA,jGgL,jGAVB,jGAVC,jGAVD,jGAVE,jGAVF,jGAUg,jGAVG,jGAVH,jGAVI,jGAVJ,jGAVK,jGAVL,jGAVM,jGAVN,jGAVO,jGAVP,jGAVQ,jGgP,jGEj,jGAVR,jGAUk,jGAVS,jGAVT,jGRI,jGAVU,jGgS,jGgT,jGAVX,jGAVY,jGAVZ,jGAVa,jGAVb,jGCZ,jGAVc,jGA2,jGD,jGgU,jGRJ,jGgW,jGgX,jGKZ,jGAVf,jGgY,jGRK,jGAVg,jGAVh,jGAVi,jGAVj,jGAVk,jGgZ,jGAVl,jGAVm,jGAVn,jGga,jGRL,jGCa,jGAVV,jGAVW,jGgb,jGAVo,jGAVp,jGgc,jGRM,jGAVq,jGGu,jGgd,jGge,jGgV,jGgf,jGAVe,jGGL,jGAVr,jGgg,jGAVs,jGAVd,jGAVt,jGAVu,jGAVv,jGAVw,jGAVx,jGAVy,jGCb,jGAVz,jGAV0,jGAV1,jGAV2,jGAV3,jGAV4,jGAV5,jGAV6,jGGv,jGgh,jGgi,jGgj,jGAV7,jGAV8,jGAV9,jGAWA,jGAWB,jGgk,jGgl,jGRN,jGAWC,jGAWH,jGAWI,jGBm,jGAWJ,jGAWK,jGAWG,jGAWL,jGAWM,jGAWO,jGAWP,jGAWD,jGAWE,jGAWF,jGEk,jGAWQ,jGgm,jGAWR,jGAWS,jGAWT,jGgn,jGAWU,jGAWV,jGgo,jGAWW,jGDP,jGAWX,jGAWY,jGAWZ,jGgp,jGAWa,jGRO,jGAWb,jGgq,jGAWc,jGAWd,jGAWe,jGAWf,jGAUb,jGgr,jGgs,jGgt,jGAWg,jGAWh,jGgu,jGAUp,jGRP,jGAWi,jGAWj,jGAWk,jGAWl,jGAWm,jGAWn,jGAWo,jGAWp,jGAWq,jGAWr,jGAWs,jGAWt,jGAWv,jGGx,jGAWw,jGgI,jGAWx,jGAWy,jGgv,jGAWz,jGAW0,jGAW1,jGAW2,jGAW3,jGGw,jGAW4,jGAW5,jGAW6,jGAW7,jGAW8,jGAW9,jGAXA,jGAXB,jGAXC,jGAXD,jGAXE,jGAXF,jGRQ,jGAWN,jGGy,jGRR,jGAt,jGgw,jGgx,jGAXG,jGAXH,jGRS,jGgy,jGgz,jGg0,jGg1,jGGz,jGAXI,jGg2,jGKa,jGAXJ,jGAXK,jGAXL,jGAXM,jGAXN,jGAXO,jGAXP,jGg3,jGAXQ,jGAXR,jGAXS,jGAXT,jGAXU,jGAXV,jGAXW,jGAXX,jGAXY,jGAXZ,jGg4,jGAXa,jGAXb,jGAXc,jGAXd,jGg5,jGAXe,jGAXf,jGAXg,jGAUd,jGAXh,jGAXi,jGAXj,jGAXk,jGAXl,jGAXm,jGAXn,jGg6,jGAXo,jGAXp].getD i jGf9) (fun i=>[(wJH),(wN2),(wBD),(wAU),(wBO),(wA3),(wM7),(wMo),(wHf),(wGW),(wAo),(wOY),(wJe),(wP0),(wZ),(wUc),((fun t=>jD (t%268435456) (t >>> 28))),(wRP),(wbC),(wHP),(wEa),(wFM),(wAh),(wDH),(wBu),(wId),(wDq),(wMG),(wFR),(wFb),(wO1),(wVk),(wRL),(wM2),(wDr),(wC0),(wIm),(wBz),(wHO),(wJF),(wHx),(wFf),(wOV),(wAa),(wAE),(wAN),(wAw),(wBe),(wEB),(wAk),(wHv),(wF6),(wAF),(wEE),(wBM),(wan),(wMB),(wJD),(wPz),(wQ3),(wBn),(wO9),(wHK),(wGZ),(wFj),(wF9),(wAZ),(wXK),(wZV),(wDC),(wCF),(wLH),(wJ4),(wHZ),(wBB),(wBw),(wMS),(wKL),(wE4),(wDk),(wJZ),(wba),(wAB),(wIv),(wGc),(wVu),(wB8),(wCR),(wAX),(wLI),(wIJ),(wOC),(wKx),(wLq),(wDf),(wAA),(wA0),(wDu),(wNe),(wAq),(wKz),(wBm),(wH2),(wRx),(wFw),(wCu),(wBb),(wBf),(wCN),(wEF),(wAD),(wTC),(wCT),(wB1),(wAT),(wHl),(wRw),(wZ3),(wX2),(wWm),(wWZ),(wBy),(wFO),(wGP),(wZj),(wFx),(wPM),(wHS),(wDw),(wPH),(wa9),(wGT),(wEl),(wM0),(wFL),(wC),(wB6),(wFP),(wSv),(wUz),(wQL),(wAu),(wJj),(wCq),(wEC),(wPb),(wSm),(wFS),(wEr),(wGh),(wPt),(wBl),(wHo),(wWn),(wIk),(wUs),(wKJ),(wb4),(wO5),(wE6),(wDh),(wHA),(wCf),(wBV),(wBA),(wNo),(wJ1),(wI9),(wDd),(wb3),(wJg),(wDc),(wG6),(wPu),(wI8),(wKf),(wBP),(wCp),(wB0),(wAW),(wIR),(wJR),(wEA),(wAy),(wO0),(wF4),(wDm),(wOj),(wSC),(wA),(wZW),(wJX),(waD),(wBs),(wPp),(wEf),(wSM),(wI7),(wDF),(wAS),(wVh),(wG7),(wBX),(wCa),(wCg),(wVe),(wbd),(wFV),(wTO),(wAg),(wAH),(wVI),(wGn),(wBE),(wQB),(wMC),(wDj),(wBT),(wK8),(wAd),(wDB),(wBY),(wCr),(wTi),(wCk),(wBS),(wCl),(wOu),(wDE),(wCS),(wX),(wY8),(wEU),(wU),(wM),(wMl),(wJr),(wG8),(wTT),(wN8),(wYk),(wJ9),(wO6),(wAl),(wW),(wNF),(wVS),(wHs),(wBg),(wG4),(wCG),(wIf),(wOb),(wGt),(wFo),(wIq),(wHz),(wSA),(wAs),(wFu),(wUQ),(wY5),(wDx),(wAc),(wBc),(wZh),(wXM),(wCd),(wBq),(wGR),(war),(wVi),(wMp),(wKt),(wT2),(wQ4),(wXa),(wOP),(wHG),(wHm),(wC1),(wa5),(wCy),(wCO),(wGf),(wZf),(wQz),(wC7),(wPf),(wEK),(wBr),(wCb),(wZH),(wNW),(wZG),(wFG),(wC6),(wGd),(wE7),(wLJ),(wA2),(wVz),(wCj),(wAQ),(wCH),(wVP),(wAt),(wFv),(wRZ),(wEP),(wX4),(wB5),(wCJ),(wL0),(waC),(wBK),(wEv),(wNn),(wAb),(wEL),(wEy),(wFr),(wS),(wBC),(wQm),(wCt),(wJS),(wCY),(wPN),(wI5),(wKY),(wET),(wJs),(wPA),(wOI),(wHa),(wSk),(wF0),(wJ),(wY6),(wNE),(wMa),(wKK),(wKk),(waJ),(wMO),(wI1),(wEx),(wQR),(wQ0),(wT),(wVm),(wWK),(wS7),(wMZ),(wJz),(waU),(wMQ),(wW2),(wY7),(wVG),(wBx),(wFC),(wQ1),(wUX),(wDP),(wHd),(wDX),(wGJ),(wIN),(wLw),(wFs),(wbo),(wbO),(wBj),(wGj),(wBF),(wLD),(wGA),(wIb),(wbt),(wB4),(wLY),(wEd),(wD9),(wE8),(wIi),(wRK),(wIU),(wLK),(wEt),(wFU),(wRX),(wRY),(wW6),(wJu),(wR9),(wFc),(wGa),(wDo),(wG9),(wAK),(wRz),(wMW),(wQZ),(wBh),(wER),(wZn),(wZu),(wRa),(wA9),(wIe),(wRb),(wAV),(wFd),(wIl),(wEo),(wD1),(wXh),(wOM),(wB7),(wK),(wPv),(wKc),(wJN),(wXe),(wS4),(wTH),(wJb),(wKG),(wCA),(wOz),(wDN),(wPx),(wXH),(wIO),(wM8),(wXt),(wV2),(wag),(wFg),(wWi),(wYz),(wOp),(wZI),(wNJ),(wSl),(wHp),(wD7),(wEW),(wYg),(wAO),(wKB),(wNg),(wNs),(wMz),(wGV),(wQF),(wRQ),(wFk),(wB3),(wX5),(wLR),(wGl),(wTD),(wWv),(wLp),(wJw),(wam),(wG2),(wHN),(wBk),(wCs),(wOk),(wWW),(wD2),(wZL),(wPK),(wCV),(wDs),(wMI),(wAC),(wH0),(wV7),(wDS),(wLQ),(wE5),(wEg),(wIQ),(wZv),(wPh),(wQh),(wLi),(wNO),(wGB),(wRr),(wUU),(wN0),(wMe),(wEc),(wDO),(wHb),(wMK)].getD i (wJH)) (wJH) 7 9 9
+private theorem _c1_1f3e (c1 c2 x : ℤ) (h : c1 + 1 = c2) : 0 ≤ c1 - x ∨ 0 ≤ x - c2 := by omega
+
 set_option maxHeartbeats 140000000 in
 private theorem uDxH {k l s a d o z i b yy R H T v g e m π₀ xr yr uu zz y g₁ zd P rA rB rC:ℤ}
  (M:0≤ i)
@@ -187,6 +189,7 @@ theorem r72ns (r:Cell .ns o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  have reuse70:=r70ns r pr common67
  have reuse71:=r71ns r pr common67
 
+ have _pol : (o - l) % 2 = 0 := by clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5; omega
  refine uDxH (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (v:=v) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (y:=y) (g₁:=g₁) (zd:=zd) (P:=P) (rA:=((-yy+g)%2)) (rB:=((xr)%2)) (rC:=((yr)%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
  ·clear * - r0;omega
  ·clear * - r3;omega
@@ -243,7 +246,7 @@ theorem r72ns (r:Cell .ns o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - r26;omega
  ·clear * - r26;omega
  ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
- ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
+ ·clear * - h2 h4;omega
  ·clear * - r0;omega
  ·clear * - r3 r0;omega
  ·clear * - r3 r0;omega
@@ -260,20 +263,20 @@ theorem r72ns (r:Cell .ns o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
  ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
  ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
+ ·clear * - h4;omega
+ ·exact _c1_1f3e _ _ _ rfl
+ ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
+ ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
+ ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
+ ·clear * - _pol;omega
+ ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
+ ·clear * - r32 h1;omega
  ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
  ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
  ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
  ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
- ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
- ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
- ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
- ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
- ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
- ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
- ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
- ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
- ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
- ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
+ ·clear * - h5;omega
+ ·clear * - h5;omega
  ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
  ·clear * - r32 r30 r18 r45 ex ey eu ez h0 h1 h2 h3 h4 h5;omega
  ·clear * - ;omega

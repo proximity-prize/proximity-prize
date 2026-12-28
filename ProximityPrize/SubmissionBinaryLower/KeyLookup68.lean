@@ -113,5 +113,5 @@ def recoveryRow (c:T3Cert):Bool:=
  uBDk c || (uBDl c || (uBDw c || (uBD7 c || (uBEI c || (uBET c || (uBEX c || (uBEY c || (uBEZ c || (uBEa c || (uBDm c || (uBDn c || (uBDo c || (uBDp c || (uBDq c || (uBDr c || (uBDs c || (uBDt c || (uBDu c || (uBDv c || (uBDx c || (uBDy c || (uBDz c || (uBD0 c || (uBD1 c || (uBD2 c || (uBD3 c || (uBD4 c || (uBD5 c || (uBD6 c || (uBD8 c || (uBD9 c || (uBEA c || (uBEB c || (uBEC c || (uBED c || (uBEE c || (uBEF c || (uBEG c || (uBEH c || (uBEJ c || (uBEK c || (uBEL c || (uBEM c || (uBEN c || (uBEO c || (uBEP c || (uBEQ c || (uBER c || (uBES c || (uBEU c || (uBEV c || (uBEW c))))))))))))))))))))))))))))))))))))))))))))))))))))
 def uAXe (c:T2Cert):Bool:=
  c.d1 == 1 && c.d2 == 0 &&
-  c.cLoNum == 1139 && c.cLoDen == 500 && c.cHiNum == 29 && c.cHiDen == 10
+  c.cLoNum == 1138 && c.cLoDen == 500 && c.cHiNum == 29 && c.cHiDen == 10
 end ProximityPrize.SubmissionBinaryLower.uje

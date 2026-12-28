@@ -37,7 +37,7 @@ private theorem uAm1 {A B C₀ D E G p e u:F[X]} [PerfectRing F 2] (η:BF64 →+
  (eu:u=linear η low3*e^32+p^32)
  (dA:A.natDegree≤6000) (dB:B.natDegree≤6000) (dC:C₀.natDegree≤6000)
  (dD:D.natDegree≤6000) (dE:E.natDegree≤6000) (dG:G.natDegree≤6000)
- (nz:A≠0∨B≠0∨(C₀≠0∧e.natDegree≤500)) (dp:p.natDegree≤1200) (de67:e.natDegree≤500) (large:1000≤max p.natDegree e.natDegree) (cn:C₀≠0)
+ (nz:A≠0∨B≠0∨(C₀≠0∧e.natDegree≤500)) (dp:p.natDegree≤1200) (de67:e.natDegree≤500) (large:969≤max p.natDegree e.natDegree) (cn:C₀≠0)
  (eq:linear η high3*form65 A B C₀ u (e^32)+form65 D E G u (e^32)=0)
  (mix:p*C₀=e*G):False:=by
  let y:=linear η rowY
@@ -84,7 +84,7 @@ private theorem uAm1 {A B C₀ D E G p e u:F[X]} [PerfectRing F 2] (η:BF64 →+
 
 theorem uAbE [PerfectRing F 2] (η:BF64 →+* F) (block:uz1 ((algebraMap F (AlgebraicClosure F)).comp η)) {S:Source F} {p A B C₀ D E G:F[X]}
  (f:Frame S 32 65536 (linear η high3) (linear η low3) p)
- (lo:32000≤S.U.natDegree) (hi:S.U.natDegree≤38000) (den:S.e.natDegree≤500)
+ (lo:31000≤S.U.natDegree) (hi:S.U.natDegree≤38000) (den:S.e.natDegree≤500)
  (dA:A.natDegree≤6000) (dB:B.natDegree≤6000) (dC:C₀.natDegree≤6000)
  (dD:D.natDegree≤6000) (dE:E.natDegree≤6000) (dG:G.natDegree≤6000)
  (eq:linear η high3*form65 A B C₀ S.U (S.e^S.ℓ)+form65 D E G S.U (S.e^S.ℓ)=0)
@@ -157,7 +157,7 @@ local notation "ηK" => (algebraMap BF64 K)
 local notation "hiK" => linear ηK high3
 local notation "loK" => linear ηK low3
 private theorem uAnM (block:uz1 ((jK).comp ηK)) (f:Frame S 32 65536 hiK loK p)
- (lo:32000≤S.U.natDegree) (hi:S.U.natDegree≤38000) (den:S.e.natDegree≤500)
+ (lo:31000≤S.U.natDegree) (hi:S.U.natDegree≤38000) (den:S.e.natDegree≤500)
  (cc:max S.e.natDegree p.natDegree≤1200)
  {B:ℕ} (cheap:1200+6000≤B) (no:¬Witness S B)
  (w:Fin 3→Bool→K[X]) (dw:∀j i,(w j i).natDegree≤6000)
@@ -215,7 +215,7 @@ private theorem uAnM (block:uz1 ((jK).comp ηK)) (f:Frame S 32 65536 hiK loK p)
  ·exact z5
 
 theorem Frame.uCDd (block:uz1 ((jK).comp ηK)) (f:Frame S 32 65536 hiK loK p)
- (lo:32000≤S.U.natDegree) (hi:S.U.natDegree≤38000) (den:S.e.natDegree≤500)
+ (lo:31000≤S.U.natDegree) (hi:S.U.natDegree≤38000) (den:S.e.natDegree≤500)
  (k n c r B:ℕ) (ek:k≤6000) (ene:n=2) (ec:c≤1200)
  (cc:max S.e.natDegree p.natDegree≤c)
  (cheap:1200+6000≤B) (pos:0<r) (low:r≤32)

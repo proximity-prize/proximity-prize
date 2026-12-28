@@ -57,17 +57,13 @@ theorem uBVe (a b n:ℕ) :
 theorem fastEq (a b:ℕ):fastBits a b=bitProd a b 64:=by
  unfold fastBits
  simp only [uBVe,show bitProd a b 0=0 by rfl]
-def fm (a b:BF64):BF64:=
- BF64.ofBitVec (BF64.lowHalf (speedFold (speedFold (BitVec.ofNat 128 (fastBits a.toBitVec.toNat b.toBitVec.toNat)))))
-theorem fm_eq (a b:BF64):fm a b=a*b:=by
- unfold fm
- rw[uBOB,uBOB,fastEq,bitProof]
- rfl
+def fm (a b:BF64):BF64:=FastBF64.fastMul a b
+theorem fm_eq (a b:BF64):fm a b=a*b:=FastBF64.fastMul_eq a b
 
 
 def fpow (x:BF64) : ℕ → BF64
  | 0 => x
- | n+1 => let w:=fpow x n; fm w w
+ | n+1 => FastBF64.fastSq (fpow x n)
 abbrev V := List BF64
 def plus : V → V → V
  | [], b => b
@@ -105,7 +101,7 @@ theorem sqBF (x:BF64) (n:ℕ):fpow x n=x^(2^n):=by
  induction n generalizing x with
  | zero=>simp [fpow]
  | succ n ih=>
-  rw[fpow]; rw[fm_eq,ih,←_root_.sq,←pow_mul,pow_succ]
+  rw[fpow,FastBF64.fastSq_eq,ih,←pow_mul,pow_succ]
 theorem vpow (xs:List F) (k:ℕ) (p:V) :
  val η (xs.map (·^(2^k))) (p.map (fun x=>fpow x k))=(val η xs p)^(2^k) := by
  induction p generalizing xs with

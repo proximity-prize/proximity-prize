@@ -9,8 +9,8 @@ set_option linter.all false
 -- and the earlier binary lower certificates credited in the submission note.
 
 namespace ProximityPrize.Benchmark.Binary
-/-- The binary 64.74-bit certificate at radius 79,382,143 / 2^28. -/
-theorem candidate : ProtocolClaim 6474 79382143 268435456 := by
+/-- The binary 64.75-bit certificate at radius 79,392,383 / 2^28. -/
+theorem candidate : ProtocolClaim 6475 79392383 268435456 := by
  letI : ProximityPrize.SubmissionBinaryLower.ucl.ExpenseProof69 := ⟨@ProximityPrize.SubmissionBinaryLower.ucl.uCBz⟩
  letI : ProximityPrize.SubmissionBinaryLower.T60.MoveProof69 := by
   constructor

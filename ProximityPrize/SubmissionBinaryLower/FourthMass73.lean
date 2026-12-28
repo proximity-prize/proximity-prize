@@ -170,18 +170,46 @@ theorem uCRw  (p:Site d h e n l u a r A B y s)
    rcases tr with hv|⟨hv,he,hn,hn',hv'⟩ <;>
    rcases hmark with hmk|hmk|hmk|hmk <;>
    (interval_cases A <;> omega)
-theorem wk74 {w z:ℤ} (p:Site d h e n l u a r A B y s)
+theorem first75 {w:ℤ} (p:Site d h e n l u a r A B y s)
+ (tr:u3k B u e n a v) (pc:uADE n a e A B) (wn:0≤w) (lo:A+B-1≤w):
+ 2*(d+2*u)+5*v≤e+s+l+3*w:=by
+ have dd:=p.dom73
+ have rr:=p.rem73 tr
+ have nd:=p.node
+ have ev:=p.d2
+ have l0:=p.low
+ have e0:=p.e0
+ have s0:=p.s0
+ have b0:=p.B0
+ have ou:=p.off
+ have dis:=p.disj
+ have hh:=p.first w wn lo
+ have clip:=(p.clip73 tr).2
+ clear p
+ rcases tr with hv|⟨hv,he,hn,hn',hv'⟩
+ ·by_cases hz:e=0
+  ·specialize clip hz;omega
+  omega
+ ·obtain ⟨pc,pp⟩:=pc
+  have ap:1≤A:=by by_contra! ab; specialize pc (by omega);omega
+  omega
+theorem knot75  (p:Site d h e n l u a r A B y s)
  (tr:u3k B u e n a v)
  (pc:uADE n a e A B) (pair:(A+B)%2=0)
- (wn:0≤w) (wlow:A+B-2≤w) (w4:(A-B)%4=0 → A+B≤w)
- (zn:0≤z) (zle:A≤B+2*(a+e) → 3*A≤z) (zsym:2*A+B+2*(a+e)-4≤z):
- 459*(d+2*u)+1000*v≤347*A+140*e+104*s+205*l+47*w+20*z:=by
+ (ne:A≠B+2*(a+e)+2)
+ (ne4:B+2*(a+e)≠A+4) (ne6:B+2*(a+e)≠A+6):
+ 12*(d+2*u)+20*v≤10*A+4*e+4*s+6*l:=by
+ have old:=p.uCRw tr pc pair ne ne4 ne6
+ have pos:=p.low
+ rcases (show v=0 ∨ v=1 by rcases tr with h|h<;>omega) with h0 | h1
+ ·omega
+ clear old pos
  obtain ⟨pc,pp⟩:=pc
  have ⟨hp,hq⟩:=p.clip73 tr
  have dc:=p.dom73
  have hc:=p.rem73 tr
  have ha:=p.adv73 tr ⟨pc,pp⟩ pair
- obtain ⟨hpl1,hpl2⟩:=p.pole74
+ obtain ⟨hpl,hpl2⟩:=p.pole74
  obtain ⟨d0,d2,hk,e0,nd,l0,u0,dis,ap,rp,An,Bn,df,eq,co,off,pole,out,odd,ev,op,sn,mk⟩:=p
  have ou:2*a≤e+2+3*n:=by omega
  have ab:(A+2≤B∧a+e=4*A) ∨ (A=B∧4*A≤a+e) ∨ (B+2≤A∧a+e=n+4*B):=by
@@ -200,8 +228,56 @@ theorem wk74 {w z:ℤ} (p:Site d h e n l u a r A B y s)
     ·exact .inr (.inr (.inr (mk hn1 hl0 ha1)))
    ·exact .inr (.inl hl1)
  clear mk
+ obtain ⟨hv,he,hn,hn',hv'⟩:= tr.resolve_left (by omega)
+ by_cases hA:22≤A
+ ·rcases ab with ⟨ab,q⟩|⟨ab,q⟩|⟨ab,q⟩ <;>
+   rcases hmark with hmk|hmk|hmk|hmk <;>
+   linarith
+ ·have hAl:A≤21:=by omega
+  clear hA
+  rcases ab with ⟨ab,q⟩|⟨ab,q⟩|⟨ab,q⟩ <;>
+   rcases hmark with hmk|hmk|hmk|hmk <;>
+   (interval_cases A <;> first | omega | rcases hpl2 with h|h|h <;> omega)
+theorem wk74 {w z:ℤ} (p:Site d h e n l u a r A B y s)
+ (tr:u3k B u e n a v)
+ (pc:uADE n a e A B) (pair:(A+B)%2=0)
+ (wn:0≤w) (wlow:A+B-2≤w) (w4:(A-B)%4=0 → A+B≤w)
+ (zn:0≤z) (zle:A≤B+2*(a+e) → 3*A≤z) (zsym:2*A+B+2*(a+e)-4≤z):
+ 24*(d+2*u)+74*v≤5*e+11*s+25*l+12*w+5*z+7*(h+l):=by
+ obtain ⟨pc,pp⟩:=pc
+ have ⟨hp,hq⟩:=p.clip73 tr
+ have dc:=p.dom73
+ have hc:=p.rem73 tr
+ have ha:=p.adv73 tr ⟨pc,pp⟩ pair
+ obtain ⟨hpl1,hpl2⟩:=p.pole74
+ obtain ⟨d0,d2,hk,e0,nd,l0,u0,dis,ap,rp,An,Bn,df,eq,co,off,pole,out,odd,ev,op,sn,mk⟩:=p
+ have ou:2*a≤e+2+3*n:=by omega
+ have ab:(A+2≤B∧a+e=4*A) ∨ (A=B∧4*A≤a+e) ∨ (B+2≤A∧a+e=n+4*B):=by
+  clear * - nd pc pp pair
+  omega
+ have rare:d+2*u=2 → n=1 → a=0 → A=2 → e≤1 → 2≤h:=by
+  intro j n1 a0 A2 e1
+  by_cases dd:0<d
+  ·have r0:r=0:=by have:=co dd;have:=odd dd;omega
+   have:=pole dd (by omega)
+   omega
+  have:=out (by omega) (by omega) a0
+  omega
+ clear pc pp co off out odd ev pole df eq rp op
+ have n0:0≤d+2*u:=by omega
+ have evd:(d+2*u)%2=0:=by omega
+ clear d0 d2
+ have hmark:n=0 ∨ 1≤l ∨ a=0 ∨ 1≤s:=by
+  rcases (show n=0 ∨ n=1 by omega) with hn0|hn1
+  ·exact .inl hn0
+  ·rcases (show l=0 ∨ 1≤l by omega) with hl0|hl1
+   ·rcases (show a=0 ∨ 1≤a by omega) with ha0|ha1
+    ·exact .inr (.inr (.inl ha0))
+    ·exact .inr (.inr (.inr (mk hn1 hl0 ha1)))
+   ·exact .inr (.inl hl1)
+ clear mk
  by_cases hA:12≤A
- ·clear hpl2 hq w4
+ ·clear hpl2 hq w4 rare
   rcases ab with ⟨ab,q⟩|⟨ab,q⟩|⟨ab,q⟩ <;>
    rcases tr with hv|⟨hv,he,hn,hn',hv'⟩ <;>
    rcases hmark with hmk|hmk|hmk|hmk <;>
@@ -244,10 +320,10 @@ namespace Jet73
 variable {F:Type*} [Field F] [CharP F 2]
 local notation (priority := high) "X" => Polynomial.X
 def Band (t l s v:ℤ):Prop:=
- s+2*v≤275570 ∧
- 952193*t+1268492*l+86174*s≤311142000000+1095331*v ∧
- 925483*t+1209020*l+33050*s≤293299000000+1142406*v ∧
- 945591*t+1241726*l+71386*s≤305906000000+1098262*v
+ s+2*v≤279038 ∧
+ 952193*t+1268492*l+86174*s≤311933000000+1095331*v ∧
+ 925483*t+1209020*l+33050*s≤293958000000+1142406*v ∧
+ 945591*t+1241726*l+71386*s≤306642794421+1098262*v
 
 theorem gate {t l v D u T e A s:ℤ}
  (cap:Caps t l v D u T e)
@@ -256,19 +332,22 @@ theorem gate {t l v D u T e A s:ℤ}
  (mark:Band t l s v) (hn:0≤s)
  (dom:D+2*u≤A)
  (rem:5*(D+2*u)+12*v≤4*A+4*e+2*s+2*l):
- t+e<D+2*u ∧
+ 2*e+2*s+2*l+3*(t+e)<4*(D+2*u)+10*v ∧
  10*A+8*e+2*s+2*l<12*(D+2*u)+24*v ∧
- 10*A+4*e+4*s+4*l<12*(D+2*u)+18*v ∧
- (9*(D+2*u)+16*v≤8*A+4*e+2*s+2*l →
-  ∀w z:ℤ,2*w≤t+e → 2*z≤2*A+5*(t+e) →
-  347*A+140*e+104*s+205*l+47*w+20*z<459*(D+2*u)+1000*v):=by
+ (10*A+4*e+4*s+4*l<12*(D+2*u)+18*v ∨ 10*A+4*e+4*s+6*l<12*(D+2*u)+20*v) ∧
+ (t+e<2097152 ∧
+  ∀w z b:ℤ,4*w+2097152≤4*A+t+e → 4*z+2097152≤8*A+9*(t+e) →
+  2*b+T≤2*t+2*l →
+  5*e+11*s+25*l+12*w+5*z+7*b<24*(D+2*u)+74*v):=by
  obtain ⟨h0,h1,h2,h3⟩:=mark
  obtain ⟨_,_,_,_,_,_,_,_,_,_⟩:=cap
  refine ⟨?_,?_,?_,?_⟩
  ·linarith
  ·linarith
- ·linarith
- ·intro ha w z hw hz
+ ·by_contra! h
+  linarith
+ ·refine ⟨by linarith,?_⟩
+  intro w z b hw hz hb
   linarith
 end Jet73
 end
@@ -369,6 +448,7 @@ theorem prep {M A B P:F[X]}
  (eq:P=A^4+M*B^4) (bn:B≠0):
  4*B.natDegree≤P.natDegree ∧
  (∀j:ℕ,2*(hasseD j A B).natDegree≤P.natDegree) ∧
+ (∀j:ℕ,4*(hasseD j A B).natDegree≤4*B.natDegree+P.natDegree) ∧
  ∃ c:F,hasseDeriv 2 P=C c*P.derivative:=by
  have z1 (u:F[X]):hasseDeriv 1 (u^4)=0:=
   unl 2 1 (by decide) u
@@ -379,7 +459,12 @@ theorem prep {M A B P:F[X]}
    u7Q M lin 1 (by decide),mul_zero,add_zero,zero_add]
  have db:=Polynomial.natDegree_derivative_le P
  rw[dp,natDegree_mul (C_ne_zero.mpr one) (pow_ne_zero 4 bn),natDegree_C,natDegree_pow,zero_add] at db
- refine ⟨by omega,?_,M.coeff 2/M.coeff 1,?_⟩
+ refine ⟨by omega,?_,?_,M.coeff 2/M.coeff 1,?_⟩
+ ·intro j
+  have hp:A^4=M*B^4+P:=by
+   rw[eq,add_left_comm,CharTwo.add_self_eq_zero,add_zero]
+  have h:=uAg8 M A B P 0 j lin hp
+  norm_num at h;omega
  ·intro j
   have hp:A^4=M*B^4+P:=by
    rw[eq,add_left_comm,CharTwo.add_self_eq_zero,add_zero]
@@ -406,18 +491,18 @@ theorem uCBx (c:F) (A B P:F[X]) (hp:hasseDeriv 2 P=C c*P.derivative):
  linear_combination (A^2*B*C c^2*P.derivative^2)*CharTwo.two_eq_zero (R:=F[X])
 
 theorem uBkv (c:F) (A B P:F[X]) (hp:hasseDeriv 2 P=C c*P.derivative)
- (ds:∀j:ℕ,2*(hasseD j A B).natDegree≤P.natDegree):
- 2*(knot (C c^2) A (B*P^2)).natDegree≤2*A.natDegree+5*P.natDegree:=by
+ (ds:∀j:ℕ,4*(hasseD j A B).natDegree≤4*B.natDegree+P.natDegree):
+ 4*(knot (C c^2) A (B*P^2)).natDegree≤4*A.natDegree+4*B.natDegree+9*P.natDegree:=by
  rw[uCBx c A B P hp]
  have m (p q:F[X]) (j:ℕ) (u:p.natDegree≤A.natDegree) (v:q.natDegree≤P.natDegree):
-   2*(p*hasseD j A B*q^2).natDegree≤2*A.natDegree+5*P.natDegree:=by
+   4*(p*hasseD j A B*q^2).natDegree≤4*A.natDegree+4*B.natDegree+9*P.natDegree:=by
   have h:=natDegree_mul_le (p:=p*hasseD j A B) (q:=q^2)
   rw[natDegree_pow] at h
   have:=natDegree_mul_le (p:=p) (q:=hasseD j A B)
   specialize ds j;omega
- have w (p q:F[X]) (u:2*p.natDegree≤2*A.natDegree+5*P.natDegree)
-  (v:2*q.natDegree≤2*A.natDegree+5*P.natDegree):
-  2*(p+q).natDegree≤2*A.natDegree+5*P.natDegree:=by
+ have w (p q:F[X]) (u:4*p.natDegree≤4*A.natDegree+4*B.natDegree+9*P.natDegree)
+  (v:4*q.natDegree≤4*A.natDegree+4*B.natDegree+9*P.natDegree):
+  4*(p+q).natDegree≤4*A.natDegree+4*B.natDegree+9*P.natDegree:=by
   have:=natDegree_add_le p q;omega
  refine w _ _ (w _ _ (w _ _ (m A P 4 le_rfl le_rfl)
   (m _ P 2 (natDegree_hasseDeriv_le _ _) le_rfl))

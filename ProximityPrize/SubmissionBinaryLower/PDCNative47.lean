@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.PriceFacts50
-set_option Elab.async false
 set_option linter.all false
+set_option Elab.async false
 section UnitPDCGlobal47
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet.Trial
 set_option maxHeartbeats 2600000
@@ -101,6 +101,17 @@ theorem uASn (x0 x1 x2 x3 x6 x7:F) (g0:Gpoly x0 x1 x2 x3 x6 x7=0)
  exact ⟨g,z,q⟩
 end
 section
+private lemma shift_gr47 (m k l e x3 d c:F) (G:m*e+k*d+l*c=0) (T:m*x3+k*e+l*d=0):
+  m*(e+x3)+k*(d+e)+l*(c+d)=0:=by linear_combination G+T
+private lemma shift_gp47 (a b c d e x3:F)
+  (G:(a*c+b^2)*e+(a*d+b*c)*d+(b*d+c^2)*c=0) (T:(a*c+b^2)*x3+(a*d+b*c)*e+(b*d+c^2)*d=0):
+  (a*c+b^2)*(e+x3+c+d)+(a*d+b*c)*(d+e+c+b)+(b*d+c^2)*(c+d+a+b)=0:=by
+ linear_combination G+T+CharTwo.two_eq_zero (R:=F)*(a*c^2+a*c*d+a*b*d+b*c^2+b^2*c+b^2*d)
+private lemma shift_end47 (m k l P R x0 x1 x2 x3 x4 x5 x6 x7 u:F)
+  (gp:m*x0+k*(x0+x7)+l*(x0+x6)=0) (gr:m*x2+k*(x1+x2)+l*(x0+x2)=0):
+  m*(P^2*(x0+x4)+R^2*(x2+x6))+k*(P^2*(x0+x4+x3+x7)+R^2*(x1+x2+x5+x6+u))+l*(P^2*(x0+x2+x4+x6)+R^2*(x0+x2+x4+x6)) =
+   (m+k+l)*(P^2*x4+R^2*x6)+k*(P^2*x3+R^2*(x5+u))+l*(P^2*x2+R^2*x4):=by
+ linear_combination P^2*gp+R^2*gr
 theorem uDLQ (x0 x1 x2 x3 x4 x5 x6 x7 u:F) (z:Gpoly x0 x1 x2 x3 x6 x7=0)
   (zt:oddG47 x0 x1 x2 x3 x6 x7=0):
   let a:=x2+x3+x6+x7
@@ -116,12 +127,17 @@ theorem uDLQ (x0 x1 x2 x3 x4 x5 x6 x7 u:F) (z:Gpoly x0 x1 x2 x3 x6 x7=0)
    (m+k+l)*(P^2*x4+R^2*x6)+k*(P^2*x3+R^2*(x5+u))+l*(P^2*x2+R^2*x4):=by
  intro a b c d m k l P R
  obtain ⟨G,T,_⟩:=uASn x0 x1 x2 x3 x6 x7 z zt
- have gp:m*x0+k*(x0+x7)+l*(x0+x6)=0:=by
-  unfold m k l a b c d
-  linear_combination G+T+CharTwo.two_eq_zero (R:=F)*(-x0^2*x1+x0^2*x6+x0^2*x7-2*x0*x1^2-2*x0*x1*x2-3*x0*x1*x3+2*x0*x1*x6+x0*x1*x7-x0*x2^2-3*x0*x2*x3+x0*x2*x6-2*x0*x3^2+x0*x3*x6+x0*x3*x7+x0*x7^2-x1^3-3*x1^2*x2-5*x1^2*x3-2*x1^2*x7-3*x1*x2^2-10*x1*x2*x3-2*x1*x2*x7-9*x1*x3^2-x1*x3*x6-5*x1*x3*x7+x1*x6*x7+x1*x7^2-x2^3-5*x2^2*x3-x2^2*x7-9*x2*x3^2-x2*x3*x6-4*x2*x3*x7-6*x3^3-x3^2*x6-5*x3^2*x7+x3*x6*x7)
+ let e:=x2+x3
+ have hgr0:x2=e+x3:=by unfold e; linear_combination -CharTwo.two_eq_zero (R:=F)*x3
+ have hgr1:x1+x2=d+e:=by unfold d e; linear_combination -CharTwo.two_eq_zero (R:=F)*x3
+ have hgr2:x0+x2=c+d:=by unfold c d; linear_combination -CharTwo.two_eq_zero (R:=F)*(x1+x3)
  have gr:m*x2+k*(x1+x2)+l*(x0+x2)=0:=by
-  unfold m k l a b c d
-  linear_combination G+T+CharTwo.two_eq_zero (R:=F)*(-x0^2*x1-x0^2*x3-2*x0*x1^2-2*x0*x1*x2-4*x0*x1*x3-3*x0*x2*x3-4*x0*x3^2-x0*x3*x6-2*x0*x3*x7-x1^3-2*x1^2*x2-4*x1^2*x3-x1^2*x7-x1*x2^2-6*x1*x2*x3-8*x1*x3^2-2*x1*x3*x6-5*x1*x3*x7-2*x2^2*x3-6*x2*x3^2-x2*x3*x6-2*x2*x3*x7-6*x3^3-2*x3^2*x6-6*x3^2*x7-x3*x7^2)
+  rw[hgr2,hgr1,hgr0]; exact shift_gr47 m k l e x3 d c G T
+ have hgp0:x0=e+x3+c+d:=by unfold e c d; linear_combination -CharTwo.two_eq_zero (R:=F)*(x1+x2+2*x3)
+ have hgp1:x0+x7=d+e+c+b:=by unfold d e c b; linear_combination -CharTwo.two_eq_zero (R:=F)*(x1+x2+2*x3)
+ have hgp2:x0+x6=c+d+a+b:=by unfold c d a b; linear_combination -CharTwo.two_eq_zero (R:=F)*(x1+x2+2*x3+x7)
+ have gp:m*x0+k*(x0+x7)+l*(x0+x6)=0:=by
+  rw[hgp2,hgp1,hgp0]; exact shift_gp47 a b c d e x3 G T
  let f:=x0+x1+x2+x3+x4+x5+x6+x7+u
  have fp:f=P+R:=by unfold f P R;ring
  have sum:f+P=R:=by rw[fp,add_comm P R,add_assoc,CharTwo.add_self_eq_zero,add_zero]
@@ -150,7 +166,7 @@ theorem uDLQ (x0 x1 x2 x3 x4 x5 x6 x7 u:F) (z:Gpoly x0 x1 x2 x3 x6 x7=0)
   ring
  change m*(f^2*(f+P+a+b)+(f+P)^3)+k*(f^2*(f+P+a)+f*(f+P)^2)+l*f^2*(f+P)=_
  rw[sum,a0,a1,mul_assoc l,a2]
- linear_combination P^2*gp+R^2*gr
+ exact shift_end47 m k l P R x0 x1 x2 x3 x4 x5 x6 x7 u gp gr
 omit [CharP F 2] in
 theorem uBPe (p:Place F) (L m a b c x y z u v w:F) (q:ℤ)
   (a3:a^3=m^2*u) (b3:b^3=m^2*v) (c3:c^3=m^2*w)
@@ -202,7 +218,7 @@ theorem uCQz (s:Coeff F) (u A:F) (hu:u≠0) (hg:g s u≠0) (an:A≠0)
   apply nz
   dsimp only[rawP45,VP45]
   rw[hz,kz,lz]
-  ring
+  simp only[zero_mul,add_zero]
  exact mul_ne_zero (div_ne_zero (pow_ne_zero 24 an)
   (mul_ne_zero (pow_ne_zero 15 hu) (pow_ne_zero 11 hg)))
   (div_ne_zero (pow_ne_zero 3 nz) (pow_ne_zero 2 mn))
@@ -836,6 +852,22 @@ def pW45 (x0 x1 x2 x3 x4 x5 x6 x7:F):F:=
  x0*x0*x0+x0*x0*x2+x0*x0*x4+x0*x0*x6+x0*x1*x1+x0*x3*x5+x0*x3*x7+x0*x5*x7+x0*x6*x6+x1*x1*x4+x1*x2*x5+x1*x2*x7+x1*x3*x4+x1*x3*x6+x1*x4*x7+x1*x5*x6+x2*x2*x4+x2*x2*x6+x2*x5*x7+x2*x6*x6+x2*x7*x7+x3*x4*x7+x3*x5*x6+x6*x7*x7
 def pK45 (x0 x1 x2 x3 _x4 _x5 x6 x7:F):F:=
  x0*x3+x0*x7+x1*x2+x1*x6+x2*x7+x3*x6
+private lemma vp45_t1 (p a3 I s t1:F):
+  ((p+a3)*s+a3^2)*I+((p+a3)*t1+a3*s)*(I+a3)+(a3*t1+s^2)*(I+p) =
+   (I+p)*s^2+a3^2*(I+s+t1)+p*I*(s+t1):=by
+ linear_combination CharTwo.two_eq_zero (R:=F)*(a3*I*s+p*a3*t1+a3*I*t1)
+private lemma vp45_w5 (p a3 I s t1 x3:F):
+  ((I+p)*s^2+a3^2*(I+s+t1)+p*I*(s+t1))+((p+a3)*s+a3^2)*(I+p)+((p+a3)*t1+a3*s)*(I+p+a3+t1+x3) =
+   p^2*s+p^2*t1+p*a3^2+p*s^2+p*t1^2+p*t1*x3+a3*I*t1+a3*s*t1+a3*s*x3+a3*t1^2+a3*t1*x3+I*s^2:=by
+ linear_combination CharTwo.two_eq_zero (R:=F)*(p*a3*s+p*a3*t1+p*I*s+p*I*t1+a3^2*I+a3^2*s+a3^2*t1+a3*I*s)
+private lemma vp45_weq (I p a3 x0 x1 x2 x3:F):
+  x0^3+x0^2*x2+x0^2*(I+x0)+x0^2*(p+x2)+x0*x1^2+x0*x3*(a3+x3)+x0*(p+x2)^2+x1^2*(I+x0)+x1*x2*(a3+x3)+x1*x3*(I+x0)+x1*x3*(p+x2)+x1*(I+x0)*(a3+x3)+x2^2*(I+x0)+x2^2*(p+x2)+x2*(p+x2)^2+x2*(a3+x3)^2+x3*(I+x0)*(a3+x3)+(p+x2)*(a3+x3)^2 =
+   p^2*(x0+x2)+p*a3^2+p*(x0^2+x2^2+x3^2+x1*x3)+a3*I*(x1+x3)+a3*x1*(x0+x2)+I*(x0^2+x1^2+x2^2+x3^2):=by
+ linear_combination CharTwo.two_eq_zero (R:=F)*(p*a3*x3+p*x0*x2+p*x2^2+a3^2*x2+a3*x0*x3+2*a3*x2*x3+I*x1*x3+x0^3+x0^2*x2+x0*x1^2+x0*x1*x3+x0*x2^2+x0*x3^2+x1*x2*x3+x2^3+x2*x3^2)
+private lemma vp45_end (m k l R a a1 I a3:F):
+  m*((R^2+a1^2)*I+R^3)+k*((R^2+a1^2)*(I+a3)+a*R^2)+l*(R^2+a1^2)*R =
+   a1^2*(m*I+k*(I+a3)+l*R)+R^2*(m*I+k*(I+a3)+l*R+m*R+k*a):=by ring
+private lemma vp45_wend (A K x5 u:F): A+K*(x5+u) = (A+x5*K)+u*K := by ring
 theorem uAou (x0 x1 x2 x3 x4 x5 x6 x7 u:F):
   VP45 x0 x1 x2 x3 x4 x5 x6 x7 u =
    (x1+x3+x5+x7+u)^2*pT45 x0 x1 x2 x3 x4 x5 x6 x7 +
@@ -849,12 +881,55 @@ theorem uAou (x0 x1 x2 x3 x4 x5 x6 x7 u:F):
  let l:=a3*(x1+x3)+(x0+x1+x2+x3)^2
  let R:=x0+x2+x4+x6
  let I:=x0+x4
+ let p:=x2+x6
+ let s:=x0+x1+x2+x3
+ let t1:=x1+x3
+ have ha2:a2=p+a3:=by unfold a2 p a3; ring
+ have hR:R=I+p:=by unfold R I p; ring
+ have hs_sq:s^2=x0^2+x1^2+x2^2+x3^2:=by unfold s; simp only[add_pow_char _ _ 2]
+ have ha3_sq:a3^2=x3^2+x7^2:=by unfold a3; simp only[add_pow_char _ _ 2]
+ have hst1:s+t1=x0+x2:=by unfold s t1; linear_combination CharTwo.two_eq_zero (R:=F)*(x1+x3)
+ have hIst1:I+s+t1=x2+x4:=by rw[add_assoc,hst1]; unfold I; linear_combination CharTwo.two_eq_zero (R:=F)*x0
+ have ht_mid:pT45 x0 x1 x2 x3 x4 x5 x6 x7=(I+p)*s^2+a3^2*(I+s+t1)+p*I*(s+t1):=by
+  rw[← hR,hs_sq,ha3_sq,hst1,hIst1]
+  unfold R p I pT45
+  linear_combination -CharTwo.two_eq_zero (R:=F)*(x0^2*(x2+x6)+x2^2*(x0+x4)+x3^2*(x2+x4))
  have t:m*I+k*(I+a3)+l*R=pT45 x0 x1 x2 x3 x4 x5 x6 x7:=by
-  unfold m k l R I a2 a3 pT45
-  linear_combination CharTwo.two_eq_zero (R:=F)*(x0^2*x1+2*x0^2*x2+2*x0^2*x3+x0^2*x6+x0^2*x7+3*x0*x1*x2+3*x0*x1*x3+x0*x1*x4+2*x0*x1*x6+2*x0*x1*x7+2*x0*x2^2+4*x0*x2*x3+x0*x2*x4+x0*x2*x6+x0*x2*x7+3*x0*x3^2+2*x0*x3*x4+2*x0*x3*x6+4*x0*x3*x7+x0*x4*x7+x0*x7^2+x1*x2^2+2*x1*x2*x3+2*x1*x2*x4+x1*x2*x6+x1*x2*x7+x1*x3^2+3*x1*x3*x4+2*x1*x3*x6+2*x1*x3*x7+x1*x4*x6+2*x1*x4*x7+x1*x6*x7+x1*x7^2+x2^2*x3+x2^2*x4+2*x2*x3^2+3*x2*x3*x4+x2*x3*x6+2*x2*x3*x7+x2*x4*x7+x3^3+3*x3^2*x4+x3^2*x6+2*x3^2*x7+x3*x4*x6+3*x3*x4*x7+x3*x6*x7+x3*x7^2)
+  rw[ht_mid]
+  have hm':m=(p+a3)*s+a3^2:=by unfold m; rw[ha2]
+  have hk':k=(p+a3)*t1+a3*s:=by unfold k; rw[ha2]
+  have hl':l=a3*t1+s^2:=by unfold l; rfl
+  rw[hm',hk',hl',hR]
+  exact vp45_t1 p a3 I s t1
  have w:pT45 x0 x1 x2 x3 x4 x5 x6 x7+m*R+k*a=pW45 x0 x1 x2 x3 x4 x5 x6 x7+u*pK45 x0 x1 x2 x3 x4 x5 x6 x7:=by
-  unfold m R a k a2 a3 pT45 pW45 pK45
-  linear_combination CharTwo.two_eq_zero (R:=F)*(x0^2*x3+x0^2*x7+x0*x1*x2+2*x0*x1*x3+x0*x1*x6+2*x0*x1*x7+x0*x2^2+3*x0*x2*x3+x0*x2*x4+2*x0*x2*x6+2*x0*x2*x7+3*x0*x3^2+x0*x3*x4+2*x0*x3*x6+3*x0*x3*x7+x0*x4*x6+x0*x4*x7+x0*x6*x7+x0*x7^2+x1^2*x2+x1^2*x3+x1^2*x6+x1^2*x7+x1*x2^2+3*x1*x2*x3+x1*x2*x4+2*x1*x2*x6+2*x1*x2*x7+2*x1*x3^2+x1*x3*x4+x1*x3*x5+2*x1*x3*x6+3*x1*x3*x7+x1*x3*u+x1*x4*x6+x1*x4*x7+x1*x5*x7+x1*x6^2+2*x1*x6*x7+x1*x7^2+x1*x7*u+x2^3+2*x2^2*x3+x2^2*x6+x2^2*x7+3*x2*x3^2+2*x2*x3*x4+x2*x3*x5+3*x2*x3*x6+4*x2*x3*x7+x2*x3*u+x2*x4*x6+x2*x4*x7+x2*x6*x7+x2*x7^2+x3^3+2*x3^2*x4+x3^2*x5+3*x3^2*x6+2*x3^2*x7+x3^2*u+x3*x4*x6+2*x3*x4*x7+x3*x5*x7+x3*x6^2+3*x3*x6*x7+x3*x7^2+x3*x7*u+x4*x7^2)
+  have hk:k=pK45 x0 x1 x2 x3 x4 x5 x6 x7:=by
+   unfold k a2 a3 pK45
+   linear_combination CharTwo.two_eq_zero (R:=F)*(x2*x3+(x1+x3)*(x3+x7))
+  have ha_sp:a=(I+p+a3+t1+x3)+(x5+u):=by
+   unfold a I p a3 t1
+   linear_combination -CharTwo.two_eq_zero (R:=F)*x3
+  have hm':m=(p+a3)*s+a3^2:=by unfold m; rw[ha2]
+  have hk':k=(p+a3)*t1+a3*s:=by unfold k; rw[ha2]
+  have hw5:((I+p)*s^2+a3^2*(I+s+t1)+p*I*(s+t1))+m*R+k*(I+p+a3+t1+x3) =
+    p^2*s+p^2*t1+p*a3^2+p*s^2+p*t1^2+p*t1*x3+a3*I*t1+a3*s*t1+a3*s*x3+a3*t1^2+a3*t1*x3+I*s^2:=by
+   rw[hm',hk',hR]; exact vp45_w5 p a3 I s t1 x3
+  have hx1:x1=t1+x3:=by unfold t1; linear_combination -CharTwo.two_eq_zero (R:=F)*x3
+  have hsq1:x0^2+x2^2+x3^2+x1*x3=s^2+t1^2+t1*x3:=by
+   rw[hs_sq,hx1]; linear_combination -CharTwo.two_eq_zero (R:=F)*(t1^2+t1*x3)
+  have hw_s1:p^2*(x0+x2)+p*a3^2+p*(x0^2+x2^2+x3^2+x1*x3)+a3*I*(x1+x3)+a3*x1*(x0+x2)+I*(x0^2+x1^2+x2^2+x3^2) =
+    p^2*s+p^2*t1+p*a3^2+p*s^2+p*t1^2+p*t1*x3+a3*I*t1+a3*s*t1+a3*s*x3+a3*t1^2+a3*t1*x3+I*s^2:=by
+   rw[← hst1,← hs_sq,hsq1,show x1+x3=t1 from rfl,hx1]; ring
+  have hw_nox5:pW45 x0 x1 x2 x3 x4 x5 x6 x7 =
+    (x0^3+x0^2*x2+x0^2*x4+x0^2*x6+x0*x1^2+x0*x3*x7+x0*x6^2+x1^2*x4+x1*x2*x7+x1*x3*x4+x1*x3*x6+x1*x4*x7+x2^2*x4+x2^2*x6+x2*x6^2+x2*x7^2+x3*x4*x7+x6*x7^2)+x5*pK45 x0 x1 x2 x3 x4 x5 x6 x7:=by
+   unfold pW45 pK45; ring
+  have hx4:x4=I+x0:=by unfold I; linear_combination -CharTwo.two_eq_zero (R:=F)*x0
+  have hx6:x6=p+x2:=by unfold p; linear_combination -CharTwo.two_eq_zero (R:=F)*x2
+  have hx7:x7=a3+x3:=by unfold a3; linear_combination -CharTwo.two_eq_zero (R:=F)*x3
+  have hw_eq:x0^3+x0^2*x2+x0^2*x4+x0^2*x6+x0*x1^2+x0*x3*x7+x0*x6^2+x1^2*x4+x1*x2*x7+x1*x3*x4+x1*x3*x6+x1*x4*x7+x2^2*x4+x2^2*x6+x2*x6^2+x2*x7^2+x3*x4*x7+x6*x7^2 =
+    p^2*(x0+x2)+p*a3^2+p*(x0^2+x2^2+x3^2+x1*x3)+a3*I*(x1+x3)+a3*x1*(x0+x2)+I*(x0^2+x1^2+x2^2+x3^2):=by
+   rw[hx4,hx6,hx7]; exact vp45_weq I p a3 x0 x1 x2 x3
+  rw[ht_mid,ha_sp,mul_add k,← add_assoc,hw5,← hw_s1,← hw_eq,hw_nox5,hk]
+  exact vp45_wend _ _ x5 u
  have ra:a=R+a1:=by unfold a R a1;ring
  have h1:a+a1=R:=by rw[ra,add_assoc,CharTwo.add_self_eq_zero,add_zero]
  have h2:R+a2=I+a3:=by
@@ -865,7 +940,7 @@ theorem uAou (x0 x1 x2 x3 x4 x5 x6 x7 u:F):
  change m*(a^2*(a+a1+a2+a3)+(a+a1)^3)+k*(a^2*(a+a1+a2)+a*(a+a1)^2)+l*a^2*(a+a1) =
   a1^2*pT45 x0 x1 x2 x3 x4 x5 x6 x7+R^2*(pW45 x0 x1 x2 x3 x4 x5 x6 x7+u*pK45 x0 x1 x2 x3 x4 x5 x6 x7)
  rw[h1,h2,h3,← w,← t,sq]
- ring
+ exact vp45_end m k l R a a1 I a3
 end
 section
 end

@@ -2360,6 +2360,16 @@ def turn (r μ:K[X]) (n w:ℕ):BiPoly K→ₗ[K] BiPoly K where
   intro a A
   rw[RingHom.id_apply,mulScalar,mulScalar,Finset.mul_sum]
   simp only[coeff_C_mul,map_mul,mul_assoc]
+omit [CharP K 2] in
+private theorem eval₂_turn {E':Type*} [CommRing E'] (f:K[X]→+*E') (y:E')
+    (r μ:K[X]) (n w:ℕ) (A:BiPoly K):
+    eval₂RingHom f y (turn r μ n w A) =
+    ∑ l∈Finset.range (n+1), f (A.coeff (2*l)) * (f r)^(2*(w-l)) * (y + f μ)^(2*l) := by
+  change eval₂RingHom f y (∑ l∈Finset.range (n+1), C (A.coeff (2*l)) * C (r^(2*(w-l))) * (X + C μ)^(2*l)) = _
+  rw [map_sum]
+  refine Finset.sum_congr rfl fun l _ => ?_
+  rw [map_mul, map_mul, map_pow, map_pow, map_pow, map_add]
+  simp only [Polynomial.coe_eval₂RingHom, eval₂_C, eval₂_X]
 variable (r μ:K[X]) (n w:ℕ) (A:BiPoly K)
 omit [CharP K 2] in
 theorem turn_deg:(turn r μ n w A).natDegree≤2*n:=by
@@ -2387,9 +2397,14 @@ theorem turn_inj (rn:r≠0) (ad:A.natDegree≤2*n) (yd:A.derivative=0)
   (zero:turn r μ n w A=0):A=0:=by
  have zz:(∑ l∈ Finset.range (n+1),C (A.coeff (2*l)*r^(2*(w-l)))*X^(2*l))=0:=by
   have e:=congrArg (taylor μ) zero
-  simp only[turn,LinearMap.coe_mk,AddHom.coe_mk,map_sum,map_zero,taylor_mul,taylor_pow,
-   map_add,taylor_X,taylor_C,add_assoc,CharTwo.add_self_eq_zero,add_zero,←map_mul] at e
-  exact e
+  change taylor μ (∑ l∈Finset.range (n+1), C (A.coeff (2*l))*C (r^(2*(w-l)))*(X+C μ)^(2*l)) = taylor μ 0 at e
+  rw [map_sum, map_zero] at e
+  have e' : (∑ l∈Finset.range (n+1), C (A.coeff (2*l)*r^(2*(w-l)))*X^(2*l)) =
+      ∑ l∈Finset.range (n+1), taylor μ (C (A.coeff (2*l))*C (r^(2*(w-l)))*(X+C μ)^(2*l)) := by
+    refine Finset.sum_congr rfl fun l _ => ?_
+    rw [taylor_mul, taylor_mul, taylor_pow, map_add, taylor_X, taylor_C, taylor_C, taylor_C,
+      add_assoc, CharTwo.add_self_eq_zero, add_zero, ← map_mul]
+  exact e'.trans e
  apply Polynomial.ext
  intro i
  rw[coeff_zero]
@@ -2461,10 +2476,11 @@ theorem Travel51.clear (n M j k L i:ℕ) (A:BiPoly K) (hi:i≤ j)
   rw[pow_add]
   exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (mul_dvd_mul
    (dvd_mul_of_dvd_left (pd l le) _) (pow_dvd_pow_of_dvd tb _)) _) _
- ·simp only[map_sum,Finset.sum_mul,T,map_mul,map_pow,turn,LinearMap.coe_mk,AddHom.coe_mk,
-   Finset.mul_sum,map_add,evX,evC]
+ ·rw [map_sum, Finset.sum_mul, eval₂_turn, Finset.mul_sum, Finset.sum_mul, Finset.sum_mul]
   apply Finset.sum_congr rfl
   intro l hl
+  dsimp only [T]
+  rw [map_mul, map_mul, map_mul, map_mul, map_pow, map_pow, map_pow, map_pow]
   have m:=pay.1
   have le:=Nat.le_of_lt_succ (Finset.mem_range.mp hl)
   have rdot:2*(M-6*i)=2*l+4*k+12*(j-i)+2*(M-6*j-2*k-l):=by omega
@@ -2983,8 +2999,7 @@ variable (q:Layout) (p:L→ₗ[K]K) (r m:K[X]) (a:q.space L)
 variable (y z:FractionRing K[X]) (h f:BiPoly K)
 theorem across_pol (j:Fin 3) (k:Fin 2):
   Across p (ψ(σ y) (q.pol (μ r) (μ m) j k a)) (φ(y) (q.pol r m j k (q.projSpace p a))):=by
-  simp only[pol,LinearMap.comp_apply,turn,LinearMap.coe_mk,AddHom.coe_mk,
-   map_sum,map_mul,map_add,map_pow,evC,evX]
+  rw [pol, pol, LinearMap.comp_apply, LinearMap.comp_apply, eval₂_turn, eval₂_turn]
   apply Across.sum
   intro i hi
   have lt:i< q.n j k+1:=Finset.mem_range.mp hi

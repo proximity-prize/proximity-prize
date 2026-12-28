@@ -594,7 +594,7 @@ theorem product (r:Quad g h x y u z) (en:Bool)
    rw[ufR,eq,←two_mul,CharTwo.two_eq_zero,zero_mul]
   have even:=flat_order ne dxz t
   rw[ordz,oz] at even
-  contradiction
+  clear * - even; omega
  have aux : uAYH .pa g h x y u z (∂ (R*T)) (dl u) n d:=by
   by_cases mn:mix g h x u=0
   ·obtain ⟨dg,dx,dy⟩:=(r.vanish mn).resolve_left (fun t=>nh t.1)
@@ -980,7 +980,7 @@ theorem lowBoth (dh:∂ h₁=0) (dg:∂ g₁=0) (dx:∂ x₁=0)
   simp only[unC,if_true,ord_pow t g0,q1,q2,q3,q4,q5,q6]
   refine ⟨by omega,by omega,by omega,?_⟩
   rw[←b.hf dz]
-  convert b.mixLow (b.here t) mf using 1<;>first | rfl | omega
+  convert b.mixLow (b.here t) mf using 1<;>first | omega | rfl
  have vc:=uBlJ tn td rd low eq dz
  have vn:=mul_ne_zero (pow_ne_zero 4 dz) (pow_ne_zero 2 tn)
  refine ⟨.four,_,1,?_,⟨rfl,vn,one_ne_zero,vc,by simp[Tag.limit,spatialDegree],?_,by simp⟩⟩
@@ -1002,7 +1002,7 @@ theorem lowBoth (dh:∂ h₁=0) (dg:∂ g₁=0) (dx:∂ x₁=0)
    simp only[unC,ujk,Bool.false_eq_true,if_false,q1,q3,q4,q5,q6]
    refine ⟨by omega,by omega,by omega,by omega,by omega,?_⟩
    have l:ULow (ord t x₂) (ord t y₂) (ord t u₂) (ord t z₂) (ord t (dl u₂)):=⟨a₁,a₂,a₃⟩
-   convert l using 1<;> first | rfl | omega
+   convert l using 1<;> first | omega | rfl
   have hlim:deg (mix g₂ h₂ x₂ u₂)≤max 0 ((n+2097152-4*d+28)/16):=by
    have eqg:g+h=(g₂+h₂)^4:=by
     rw[ag,ah,fg,fh,←pow_mul,←pow_mul]
@@ -1351,7 +1351,7 @@ theorem native
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (tr:deg R=deg T+524288)
-  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963):∃ c v l,Pass A r c v l:=by
+  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<525072):∃ c v l,Pass A r c v l:=by
  let a:=planeMap (D.gj 2)
  let f:=A.layer.next
  let d:=planeMap A.layer.den

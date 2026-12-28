@@ -310,7 +310,7 @@ theorem uBSX (S:ubh D):
  omega
 theorem uBEo (S:ubh D) (κ E:K[X]) (kd:κ.natDegree≤0)
   (en:E≠0) (he:OpSite S κ=loc (ueL S)^4*E) (eh:3*D.n3≤E.natDegree)
-  (sh:1000*cost D+1278*(D.n0+D.n1)≤315615000+1210*D.n3):
+  (sh:1000*cost D+1278*(D.n0+D.n1)≤316180000+1210*D.n3):
   Caps (cost D) (loc (low D)).natDegree D.n3 (delta S).natDegree
    (loc (off S)).natDegree (over47 S) E.natDegree ∧
   (E.natDegree:ℤ)≤2*((D.gj 2).natDegree:ℤ)+cost D-2097156+
@@ -908,8 +908,8 @@ structure Twin {D:ubN} (S:ubh D) where
    (loc (off S)).natDegree (over47 S) E.natDegree
  slack:(E.natDegree:ℤ)≤2*((D.gj 2).natDegree:ℤ)+cost D-2097156+
    2*((delta S).natDegree+2*(((loc (low D)).natDegree:ℤ)+(loc (off S)).natDegree)+over47 S)
- width63:1000*(cost D:ℤ)+1266*((loc (low D)).natDegree:ℤ)≤316002000+1186*D.n3
- wr72:1000*(cost D:ℤ)+1275*((loc (low D)).natDegree:ℤ)≤315708000+1200*D.n3
+ width63:1000*(cost D:ℤ)+1266*((loc (low D)).natDegree:ℤ)≤316568000+1186*D.n3
+ wr72:1000*(cost D:ℤ)+1275*((loc (low D)).natDegree:ℤ)≤316277000+1200*D.n3
 namespace Twin
 variable {S:ubh D} (f:Twin S)
 noncomputable def H:=loc (off S)^2*(D.gj 2*f.Δ*loc (low D)*f.B).derivative
@@ -986,12 +986,12 @@ structure Frame {D:ubN} (S:ubh D) where
    (loc (off S)).natDegree (over47 S) E.natDegree
  slack:(E.natDegree:ℤ)≤2*((D.gj 2).natDegree:ℤ)+cost D-2097156+
    2*((delta S).natDegree+2*(((loc (low D)).natDegree:ℤ)+(loc (off S)).natDegree)+over47 S)
- width63:1000*(cost D:ℤ)+1266*((loc (low D)).natDegree:ℤ)≤316002000+1186*D.n3
+ width63:1000*(cost D:ℤ)+1266*((loc (low D)).natDegree:ℤ)≤316568000+1186*D.n3
 theorem uCGd (S:ubh D) (p q r κ:K[X])
   (p0:S.P0=0) (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (sh:1000*cost D+1278*(D.n0+D.n1)≤315615000+1210*D.n3)
-  (sh63:1000*cost D+1266*(D.n0+D.n1)≤316002000+1186*D.n3)
+  (sh:1000*cost D+1278*(D.n0+D.n1)≤316180000+1210*D.n3)
+  (sh63:1000*cost D+1266*(D.n0+D.n1)≤316568000+1186*D.n3)
   (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0)
   (ne:OpSite S κ≠0):Nonempty (Frame S):=by
  obtain ⟨md,mn,_⟩:=ue4
@@ -1578,7 +1578,7 @@ theorem wr_eq:p.wr^2=C f.μ*D.gj 2*(p.g^2*f.E+p.m*p.J^2):=by
  unfold wr
  rw[add_pow_char _ _ 2,mul_pow,mul_pow,p.qq]
  linear_combination -p.g^2*p.hj
-theorem wr_small (wrBound:1000*(cost D:ℤ)+1275*((loc (low D)).natDegree:ℤ)≤315708000+1200*(D.n3:ℤ)) (wn:p.wr≠0):
+theorem wr_small (wrBound:1000*(cost D:ℤ)+1275*((loc (low D)).natDegree:ℤ)≤316277000+1200*(D.n3:ℤ)) (wn:p.wr≠0):
   p.wr.natDegree<(delta S).natDegree+2*(loc (off S)).natDegree+2*D.n3:=by
  have v:=congrArg natDegree p.wr_eq
  rw[natDegree_pow] at v
@@ -2027,7 +2027,7 @@ theorem vFull (P:K[X]) (s:Finset F) (ss:(P.map i).roots.toFinset ⊆ s):
  simpa only [v4,mult,Nat.cast_sum] using b
 namespace Panel
 variable {S:ubh D} {f:Frame S} (p:Panel f)
-theorem wr_zero [CharP F 2] (i:K →+* F) (wrBound:1000*(cost D:ℤ)+1275*((loc (low D)).natDegree:ℤ)≤315708000+1200*(D.n3:ℤ)):p.wr=0:=by
+theorem wr_zero [CharP F 2] (i:K →+* F) (wrBound:1000*(cost D:ℤ)+1275*((loc (low D)).natDegree:ℤ)≤316277000+1200*(D.n3:ℤ)):p.wr=0:=by
  by_contra wn
  let A:=loc (Frame.ueZ D)
  let s:=(((delta S).map i).roots.toFinset ∪ ((loc (off S)).map i).roots.toFinset) ∪ (A.map i).roots.toFinset
@@ -2799,7 +2799,7 @@ theorem uBSn [CharP F 2] [IsAlgClosed F] (i:K →+* F) (nz:f.C0.derivative≠0) 
  have o:=vSum i (loc (off S)) s
  omega
 theorem uBSp (nz:f.C0.derivative≠0)
- (wide:1000*(cost D:ℤ)+1266*((loc (low D)).natDegree:ℤ)≤316002000+1186*D.n3):f.V=0:=by
+ (wide:1000*(cost D:ℤ)+1266*((loc (low D)).natDegree:ℤ)≤316568000+1186*D.n3):f.V=0:=by
  by_contra vn
  have g:=f.uBSo nz vn
  have sy:=f.cap.syz
@@ -2844,9 +2844,9 @@ theorem twin47 (uAEY:upf D) (S:ubh D) (p q r κ:K[X])
   (p0:S.P0≠0) (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (mid:D.gj 1≠0) (qn:q≠0)
-  (sh:1000*cost D+1278*(D.n0+D.n1)≤315615000+1210*D.n3)
-  (wrBound:1000*cost D+1275*(D.n0+D.n1)≤315708000+1200*D.n3)
-  (sh63:1000*cost D+1266*(D.n0+D.n1)≤316002000+1186*D.n3)
+  (sh:1000*cost D+1278*(D.n0+D.n1)≤316180000+1210*D.n3)
+  (wrBound:1000*cost D+1275*(D.n0+D.n1)≤316277000+1200*D.n3)
+  (sh63:1000*cost D+1266*(D.n0+D.n1)≤316568000+1186*D.n3)
   (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative) (kd:κ.natDegree≤0)
   (ne:OpSite S κ≠0):Nonempty (Twin S):=by
  obtain ⟨md,mn,_⟩:=ue4
@@ -3082,13 +3082,13 @@ variable {S:ubh D} {f:Frame S} (p:Panel f)
 include p
 theorem onSites [CharP F 2] (A B:K[X]) (h:f.H=A^2)
   (hn:f.H≠0) (rel:f.Q^2*f.E=p.m*f.H^2):
-  ∃ b r y:ℤ,Site (v4 i x (delta S)) b (v4 i x f.E) (v4 i x Ndom)
+  ∃ b r y:ℤ,b+v4 i x (loc (low D))=v4 i x f.B ∧ Site (v4 i x (delta S)) b (v4 i x f.E) (v4 i x Ndom)
    (v4 i x (loc (low D))) (v4 i x (loc (off S))) (v4 i x (D.gj 2)) r
    (v4 i x A) (v4 i x B) y (if x∈uy2 i D then 1 else 0):=by
  have a:A≠0:=by intro z;simp[h,z] at hn
  have ah:=congrArg (v4 i x) h
  rw[vpow i x a] at ah
- refine ⟨v4 i x f.B-v4 i x (loc (low D)),v4 i x S.R,v4 i x (ph S)-4*v4 i x (delta S),
+ refine ⟨v4 i x f.B-v4 i x (loc (low D)),v4 i x S.R,v4 i x (ph S)-4*v4 i x (delta S),by omega,
   vnn i x _,veven i x S,f.vh i x,vnn i x _,⟨vnn i x _,vnode i x⟩,
   vnn i x _,vnn i x _,?_,vnn i x _,vnn i x _,vnn i x _,vnn i x _,?_,?_,
   fun d=> (dR_mul i x S d).2,dR_off i x S,?_,?_,?_,?_,f.ve_bound i x,?_,?_⟩
@@ -3149,9 +3149,9 @@ theorem uCef (hn:f.H≠0) (rel:f.Q^2*f.E=p.m*f.H^2) :
   rw[natDegree_mul (uiH _) (pow_ne_zero 2 (udS _)),natDegree_pow] at hb
   unfold Frame.H flatH
   omega
-theorem noPanel [CharP F 2] [IsAlgClosed F] (i:K →+* F) (wrBound:1000*(cost D:ℤ)+1275*((loc (low D)).natDegree:ℤ)≤315708000+1200*(D.n3:ℤ)) (small:((tags47 D).card+2*D.n3≤275570 ∧ 952193*cost D+1268492*(D.n0+D.n1)+86174*(tags47 D).card≤311142000000+1095181*D.n3 ∧
-    925483*cost D+1209020*(D.n0+D.n1)+33050*(tags47 D).card≤293299000000+1142317*D.n3 ∧
-    945591*cost D+1241726*(D.n0+D.n1)+71386*(tags47 D).card≤305906000000+1098115*D.n3)):
+theorem noPanel [CharP F 2] [IsAlgClosed F] (i:K →+* F) (wrBound:1000*(cost D:ℤ)+1275*((loc (low D)).natDegree:ℤ)≤316277000+1200*(D.n3:ℤ)) (small:((tags47 D).card+2*D.n3≤279038 ∧ 952193*cost D+1268492*(D.n0+D.n1)+86174*(tags47 D).card≤311933000000+1095181*D.n3 ∧
+    925483*cost D+1209020*(D.n0+D.n1)+33050*(tags47 D).card≤293958000000+1142317*D.n3 ∧
+    945591*cost D+1241726*(D.n0+D.n1)+71386*(tags47 D).card≤306642794421+1098115*D.n3)):
   False:=by
  obtain ⟨hn,jn,rel⟩:=p.uD1w (p.wr_zero i wrBound)
  obtain ⟨A,h⟩:=(uiP _).mp f.hflat
@@ -3166,6 +3166,7 @@ theorem noPanel [CharP F 2] [IsAlgClosed F] (i:K →+* F) (wrBound:1000*(cost D:
   ((D.gj 2).map i) (A.map i) (B.map i) (i f.μ) (uy2 i D)
   (mapN i an) (mapN i bn) (mapN i D.ucc) (mapN i f.en) ((_root_.map_ne_zero i).mpr f.mn)
   pell (t:=cost D) (v:=D.n3) (T:=over47 S) ?_ ?_ ?_ ?_ ?_
+  (f.B.map i) (by simp only[mapD47];have b:=f.bh;omega)
   ((loc (Frame.ueZ D)).map i) (by rw[mapD47,Frame.urk])
   (fun x ht=> Frame.ukR i x p A B an bn id ht)
   (fun z=> p.onSites i z A B h hn rel)

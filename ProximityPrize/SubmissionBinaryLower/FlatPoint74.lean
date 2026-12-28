@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.IntSum73
 import ProximityPrize.SubmissionBinaryLower.FlatCuts72
 import ProximityPrize.SubmissionBinaryLower.GroupOfThirdGlobal6438
-local macro "om955" xs:ident* : tactic => `(tactic| (clear * - $xs*; omega))
 set_option Elab.async false
 set_option linter.all false
 set_option maxHeartbeats 15000000
@@ -37,66 +36,66 @@ theorem row (ft:Frame 5 0 i b v k r e w g a z u n D)
  have sn:0≤uhd i v r w g:=by unfold uhd;split <;> simp
  have sm0:=mid.small g0
  by_contra! bad
- have f0 : 0 ≤ i := by (om955 ii)
- have f1 : 0 ≤ (-b)+i := by (om955 bi)
- have f2 : 0 ≤ b := by (om955 bn)
- have f3 : 0 ≤ v := by (om955 vn)
- have f4 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
- have f5 : 0 ≤ e := by (om955 en)
- have f6 : 0 ≤ 1+(-e) := by (om955 eu)
- have f7 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
- have f8 : 0 ≤ ((r-e)/2) := by (om955 er rn en eu)
- have f9 : 0 ≤ r := by (om955 rn)
- have f10 : 0 ≤ i+k := by (om955 ki)
- have f11 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
- have f12 : 0 ≤ a := by (om955 an)
- have f13 : 0 ≤ z := by (om955 zn)
- have f14 : 0 ≤ (-32)*(g/32)+g := by (om955 gd)
- have f15 : 0 ≤ (32)*(g/32)+(-g) := by (om955 gd)
- have f16 : 0 ≤ (-32)*(z/32)+z := by (om955 zd)
- have f17 : 0 ≤ (32)*(z/32)+(-z) := by (om955 zd)
- have f18 : 0 ≤ (g/32)+(-2)*(((g-z)/32)/2)+(-(z/32)) := by (om955 gd zd)
- have f19 : 0 ≤ 1+(-(g/32))+(2)*(((g-z)/32)/2)+(z/32) := by (om955 gd zd)
- have f20 : 0 ≤ k+(-r)+(-u)+w+z := by (om955 ord)
- have f21 : 0 ≤ (-k)+r+u+(-w)+(-z) := by (om955 ord)
- have f22 : 0 ≤ (-8)*((e+u)/8)+e+u := by (om955 tw)
- have f23 : 0 ≤ 1+(8)*((e+u)/8)+(-e)+(-u) := by (om955 tw)
- have f24 : 0 ≤ D+(-8)*((e+u)/8)+(2)*e+u := by (om955 tw en eu lo)
- have f25 : 0 ≤ 2+D+(8)*((e+u)/8)+(-2)*e+(-u) := by (om955 tw en eu lo)
- have f26 : 0 ≤ (-4458)*(((g-z)/32)/2)+(-1600)*((e+u)/8)+(-4458)*(z/32)+d+(200)*e+(200)*u := by (om955 pay zd)
- have f27 : 0 ≤ xx := by (om955 xn)
- have f28 : 0 ≤ i+r+(-2)*xx := by (om955 xu)
- have f29 : 0 ≤ 1+(-y0) := by (om955 yu)
- have f30 : 0 ≤ (2)*(χ/2)+(-χ) := by (om955 xe)
- have f31 : 0 ≤ (-2)*(χ/2)+χ := by (om955 xe)
- have f32 : 0 ≤ 1+χ+xx := by (om955 xl)
- have f33 : (0 ≤ (-a)+χ+e+(-g)+r+w+(-4)*xx+y0+(-z) ∨ 0 ≤ (-D)+χ+g+(-u)) := by (om955 tie)
- have f34 : 0 ≤ (uhd i v r w g) := by (om955 sn)
- have f35 : 0 ≤ (-g) := by (om955 g0)
- have f36 : 0 ≤ g := by (om955 g0)
- have f37 : 0 ≤ i+r+(-w) := by (om955 wi)
- have f38 : 0 ≤ i+k+w := by (om955 zero ki ii)
- have f39 : (0 ≤ (-v) ∨ (0 ≤ (-2)+r ∧ 0 ≤ (-w))) := by (om955 z3 vn iv ii)
- have f40 : (0 ≤ (-w) ∨ (0 ≤ (-1)+i ∨ 0 ≤ (-2)+a)) := by (om955 pol g0)
- have f41 : (0 ≤ (-e) ∨ 0 ≤ (-i)+(-v)) := by (om955 src g0 eu)
- have f42 : 0 ≤ (-1600)*((e+u)/8)+d+(200)*e+(200)*u := by (om955 pay gd zd g0 zn)
- have f43 : 0 ≤ (-1)+(-D)+(-88)*(uhd i v r w g)+(13)*b+(-78)*χ+(-d)+(85)*e+(101)*g+(-389)*i+(-201)*k+(-86)*r+(573)*v+(68)*w := by (om955 bad)
- have f44 : (0 ≤ (-1)+(-((e+u)/8)) ∨ 0 ≤ ((e+u)/8)) := by (om955 ii)
- have f45 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by (om955 ii)
- have f46 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by (om955 ii)
- have f47 : (0 ≤ (-k) ∨ 0 ≤ (-1)+k) := by (om955 ii)
- have f48 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by (om955 ii)
- have f49 : (0 ≤ (-2)+(-w) ∨ 0 ≤ 1+w) := by (om955 ii)
- have f50 : (0 ≤ 7+(-r) ∨ 0 ≤ (-8)+r) := by (om955 ii)
- have f51 : (0 ≤ 5+(χ/2)+(-χ)+(-i)+(-r) ∨ 0 ≤ (-6)+(-(χ/2))+χ+i+r) := by (om955 ii)
- have f52 : (0 ≤ (-1)+(-(((g-z)/32)/2)) ∨ 0 ≤ (((g-z)/32)/2)) := by (om955 ii)
- have f53 : (0 ≤ (-1)+(-2)*i+(-k)+(2)*v ∨ 0 ≤ (2)*i+k+(-2)*v) := by (om955 ii)
- have f54 : (0 ≤ 4+(-xx) ∨ 0 ≤ (-5)+xx) := by (om955 ii)
- have f55 : (0 ≤ (-1)+(-(χ/2)) ∨ 0 ≤ (χ/2)) := by (om955 ii)
- have f56 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by (om955 ii)
- have f57 : (0 ≤ 2+(-w) ∨ 0 ≤ (-3)+w) := by (om955 ii)
- have f58 : (0 ≤ 1+(-k) ∨ 0 ≤ (-2)+k) := by (om955 ii)
- have f59 : (0 ≤ (-((e+u)/8)) ∨ 0 ≤ (-1)+((e+u)/8)) := by (om955 ii)
+ have f0 : 0 ≤ i := by clear * - ii;omega
+ have f1 : 0 ≤ (-b)+i := by clear * - bi;omega
+ have f2 : 0 ≤ b := by clear * - bn;omega
+ have f3 : 0 ≤ v := by clear * - vn;omega
+ have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+ have f5 : 0 ≤ e := by clear * - en;omega
+ have f6 : 0 ≤ 1+(-e) := by clear * - eu;omega
+ have f7 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+ have f8 : 0 ≤ ((r-e)/2) := by clear * - er rn en eu;omega
+ have f9 : 0 ≤ r := by clear * - rn;omega
+ have f10 : 0 ≤ i+k := by clear * - ki;omega
+ have f11 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+ have f12 : 0 ≤ a := by clear * - an;omega
+ have f13 : 0 ≤ z := by clear * - zn;omega
+ have f14 : 0 ≤ (-32)*(g/32)+g := by clear * - gd;omega
+ have f15 : 0 ≤ (32)*(g/32)+(-g) := by clear * - gd;omega
+ have f16 : 0 ≤ (-32)*(z/32)+z := by clear * - zd;omega
+ have f17 : 0 ≤ (32)*(z/32)+(-z) := by clear * - zd;omega
+ have f18 : 0 ≤ (g/32)+(-2)*(((g-z)/32)/2)+(-(z/32)) := by clear * - gd zd;omega
+ have f19 : 0 ≤ 1+(-(g/32))+(2)*(((g-z)/32)/2)+(z/32) := by clear * - gd zd;omega
+ have f20 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+ have f21 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+ have f22 : 0 ≤ (-8)*((e+u)/8)+e+u := by clear * - tw;omega
+ have f23 : 0 ≤ 1+(8)*((e+u)/8)+(-e)+(-u) := by clear * - tw;omega
+ have f24 : 0 ≤ D+(-8)*((e+u)/8)+(2)*e+u := by clear * - tw en eu lo;omega
+ have f25 : 0 ≤ 2+D+(8)*((e+u)/8)+(-2)*e+(-u) := by clear * - tw en eu lo;omega
+ have f26 : 0 ≤ (-4458)*(((g-z)/32)/2)+(-1600)*((e+u)/8)+(-4458)*(z/32)+d+(200)*e+(200)*u := by clear * - pay zd;omega
+ have f27 : 0 ≤ xx := by clear * - xn;omega
+ have f28 : 0 ≤ i+r+(-2)*xx := by clear * - xu;omega
+ have f29 : 0 ≤ 1+(-y0) := by clear * - yu;omega
+ have f30 : 0 ≤ (2)*(χ/2)+(-χ) := by clear * - xe;omega
+ have f31 : 0 ≤ (-2)*(χ/2)+χ := by clear * - xe;omega
+ have f32 : 0 ≤ 1+χ+xx := by clear * - xl;omega
+ have f33 : (0 ≤ (-a)+χ+e+(-g)+r+w+(-4)*xx+y0+(-z) ∨ 0 ≤ (-D)+χ+g+(-u)) := by clear * - tie;omega
+ have f34 : 0 ≤ (uhd i v r w g) := by clear * - sn;omega
+ have f35 : 0 ≤ (-g) := by clear * - g0;omega
+ have f36 : 0 ≤ g := by clear * - g0;omega
+ have f37 : 0 ≤ i+r+(-w) := by clear * - wi;omega
+ have f38 : 0 ≤ i+k+w := by clear * - zero ki ii;omega
+ have f39 : (0 ≤ (-v) ∨ (0 ≤ (-2)+r ∧ 0 ≤ (-w))) := by clear * - z3 vn iv ii;omega
+ have f40 : (0 ≤ (-w) ∨ (0 ≤ (-1)+i ∨ 0 ≤ (-2)+a)) := by clear * - pol g0;omega
+ have f41 : (0 ≤ (-e) ∨ 0 ≤ (-i)+(-v)) := by clear * - src g0 eu;omega
+ have f42 : 0 ≤ (-1600)*((e+u)/8)+d+(200)*e+(200)*u := by clear * - pay gd zd g0 zn;omega
+ have f43 : 0 ≤ (-1)+(-D)+(-88)*(uhd i v r w g)+(13)*b+(-78)*χ+(-d)+(85)*e+(101)*g+(-389)*i+(-201)*k+(-86)*r+(573)*v+(68)*w := by clear * - bad;omega
+ have f44 : (0 ≤ (-1)+(-((e+u)/8)) ∨ 0 ≤ ((e+u)/8)) := by clear * - ii;omega
+ have f45 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by clear * - ii;omega
+ have f46 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by clear * - ii;omega
+ have f47 : (0 ≤ (-k) ∨ 0 ≤ (-1)+k) := by clear * - ii;omega
+ have f48 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by clear * - ii;omega
+ have f49 : (0 ≤ (-2)+(-w) ∨ 0 ≤ 1+w) := by clear * - ii;omega
+ have f50 : (0 ≤ 7+(-r) ∨ 0 ≤ (-8)+r) := by clear * - ii;omega
+ have f51 : (0 ≤ 5+(χ/2)+(-χ)+(-i)+(-r) ∨ 0 ≤ (-6)+(-(χ/2))+χ+i+r) := by clear * - ii;omega
+ have f52 : (0 ≤ (-1)+(-(((g-z)/32)/2)) ∨ 0 ≤ (((g-z)/32)/2)) := by clear * - ii;omega
+ have f53 : (0 ≤ (-1)+(-2)*i+(-k)+(2)*v ∨ 0 ≤ (2)*i+k+(-2)*v) := by clear * - ii;omega
+ have f54 : (0 ≤ 4+(-xx) ∨ 0 ≤ (-5)+xx) := by clear * - ii;omega
+ have f55 : (0 ≤ (-1)+(-(χ/2)) ∨ 0 ≤ (χ/2)) := by clear * - ii;omega
+ have f56 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by clear * - ii;omega
+ have f57 : (0 ≤ 2+(-w) ∨ 0 ≤ (-3)+w) := by clear * - ii;omega
+ have f58 : (0 ≤ 1+(-k) ∨ 0 ≤ (-2)+k) := by clear * - ii;omega
+ have f59 : (0 ≤ (-((e+u)/8)) ∨ 0 ≤ (-1)+((e+u)/8)) := by clear * - ii;omega
  exact cert (.branch 11 (.branch 5 (.branch 2 (.branch 1 (.leaf (χ/2)) (.leaf D)) (.branch 3 (.leaf (g/32)) (.branch 4 (.leaf (((g-z)/32)/2)) (.leaf ((r-e)/2))))) (.branch 8 (.branch 6 (.leaf (uhd i v r w g)) (.branch 7 (.leaf ((e+u)/8)) (.leaf (z/32)))) (.branch 9 (.leaf a) (.branch 10 (.leaf b) (.leaf χ))))) (.branch 17 (.branch 14 (.branch 12 (.leaf d) (.branch 13 (.leaf e) (.leaf g))) (.branch 15 (.leaf i) (.branch 16 (.leaf k) (.leaf r)))) (.branch 20 (.branch 18 (.leaf u) (.branch 19 (.leaf v) (.leaf w))) (.branch 21 (.leaf xx) (.branch 22 (.leaf y0) (.leaf z)))))) ⟨⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨⟨f3,f4⟩,⟨f5,f6⟩⟩⟩,⟨⟨⟨f7,f8⟩,⟨f9,f10⟩⟩,⟨⟨f11,f12⟩,⟨f13,f14⟩⟩⟩⟩,⟨⟨⟨f15,⟨f16,f17⟩⟩,⟨⟨f18,f19⟩,⟨f20,f21⟩⟩⟩,⟨⟨⟨f22,f23⟩,⟨f24,f25⟩⟩,⟨⟨f26,f27⟩,⟨f28,f29⟩⟩⟩⟩⟩,⟨⟨⟨⟨f30,⟨f31,f32⟩⟩,⟨⟨f33,f34⟩,⟨f35,f36⟩⟩⟩,⟨⟨⟨f37,f38⟩,⟨f39,f40⟩⟩,⟨⟨f41,f42⟩,⟨f43,f44⟩⟩⟩⟩,⟨⟨⟨f45,⟨f46,f47⟩⟩,⟨⟨f48,f49⟩,⟨f50,f51⟩⟩⟩,⟨⟨⟨f52,f53⟩,⟨f54,f55⟩⟩,⟨⟨f56,f57⟩,⟨f58,f59⟩⟩⟩⟩⟩⟩
 end F74A0
 namespace F74A1
@@ -127,65 +126,65 @@ theorem row (ft:Frame 5 0 i b v k r e w g a z u n D)
  have sn:0≤uhd i v r w g:=by unfold uhd;split <;> simp
  have sm0:=mid.small g0
  by_contra! bad
- have f0 : 0 ≤ i := by (om955 ii)
- have f1 : 0 ≤ b := by (om955 bn)
- have f2 : 0 ≤ v := by (om955 vn)
- have f3 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
- have f4 : 0 ≤ e := by (om955 en)
- have f5 : 0 ≤ 1+(-e) := by (om955 eu)
- have f6 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
- have f7 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
- have f8 : 0 ≤ ((r-e)/2) := by (om955 er rn en eu)
- have f9 : 0 ≤ r := by (om955 rn)
- have f10 : 0 ≤ i+k := by (om955 ki)
- have f11 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
- have f12 : 0 ≤ a := by (om955 an)
- have f13 : 0 ≤ z := by (om955 zn)
- have f14 : 0 ≤ (32)*(g/32)+(-g) := by (om955 gd)
- have f15 : 0 ≤ (-32)*(z/32)+z := by (om955 zd)
- have f16 : 0 ≤ (32)*(z/32)+(-z) := by (om955 zd)
- have f17 : 0 ≤ 1+(-(g/32))+(2)*(((g-z)/32)/2)+(z/32) := by (om955 gd zd)
- have f18 : 0 ≤ k+(-r)+(-u)+w+z := by (om955 ord)
- have f19 : 0 ≤ (-k)+r+u+(-w)+(-z) := by (om955 ord)
- have f20 : 0 ≤ 1+D := by (om955 lo)
- have f21 : 0 ≤ (-8)*((e+u)/8)+e+u := by (om955 tw)
- have f22 : 0 ≤ 1+(8)*((e+u)/8)+(-e)+(-u) := by (om955 tw)
- have f23 : 0 ≤ D+(-8)*((e+u)/8)+(2)*e+u := by (om955 tw en eu lo)
- have f24 : 0 ≤ 2+D+(8)*((e+u)/8)+(-2)*e+(-u) := by (om955 tw en eu lo)
- have f25 : 0 ≤ (-4458)*(((g-z)/32)/2)+(-1600)*((e+u)/8)+(-4458)*(z/32)+d+(200)*e+(200)*u := by (om955 pay zd)
- have f26 : 0 ≤ xx := by (om955 xn)
- have f27 : 0 ≤ i+r+(-2)*xx := by (om955 xu)
- have f28 : 0 ≤ 1+(-y0) := by (om955 yu)
- have f29 : 0 ≤ (2)*(χ/2)+(-χ) := by (om955 xe)
- have f30 : 0 ≤ (-2)*(χ/2)+χ := by (om955 xe)
- have f31 : 0 ≤ 1+χ+xx := by (om955 xl)
- have f32 : (0 ≤ (-a)+χ+e+(-g)+r+w+(-4)*xx+y0+(-z) ∨ 0 ≤ (-D)+χ+g+(-u)) := by (om955 tie)
- have f33 : 0 ≤ (-g) := by (om955 g0)
- have f34 : 0 ≤ g := by (om955 g0)
- have f35 : 0 ≤ i+r+(-w) := by (om955 wi)
- have f36 : 0 ≤ i+k+w := by (om955 zero ki ii)
- have f37 : (0 ≤ (-v) ∨ (0 ≤ (-2)+r ∧ 0 ≤ (-w))) := by (om955 z3 vn iv ii)
- have f38 : 0 ≤ (-1600)*((e+u)/8)+d+(200)*e+(200)*u := by (om955 pay gd zd g0 zn)
- have f39 : 0 ≤ (-1)+(-141)*D+(-141)*χ+(-d)+(520)*e+(241)*g+(-948)*i+(-341)*k+(-661)*r+(1211)*v+(325)*w+(129)*z := by (om955 bad)
- have f40 : (0 ≤ (-z) ∨ 0 ≤ (-1)+z) := by (om955 ii)
- have f41 : (0 ≤ (-1)+(-((e+u)/8)) ∨ 0 ≤ ((e+u)/8)) := by (om955 ii)
- have f42 : (0 ≤ (-1)+(-(χ/2)) ∨ 0 ≤ (χ/2)) := by (om955 ii)
- have f43 : (0 ≤ 1+(-r) ∨ 0 ≤ (-2)+r) := by (om955 ii)
- have f44 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by (om955 ii)
- have f45 : (0 ≤ (-xx) ∨ 0 ≤ (-1)+xx) := by (om955 ii)
- have f46 : (0 ≤ (-((e+u)/8)) ∨ 0 ≤ (-1)+((e+u)/8)) := by (om955 ii)
- have f47 : (0 ≤ (-w) ∨ 0 ≤ (-1)+w) := by (om955 ii)
- have f48 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by (om955 ii)
- have f49 : (0 ≤ (-(z/32)) ∨ 0 ≤ (-1)+(z/32)) := by (om955 ii)
- have f50 : (0 ≤ 3+(-((e+u)/8)) ∨ 0 ≤ (-4)+((e+u)/8)) := by (om955 ii)
- have f51 : (0 ≤ (-2)+(-(((g-z)/32)/2)) ∨ 0 ≤ 1+(((g-z)/32)/2)) := by (om955 ii)
- have f52 : (0 ≤ 15+(-(χ/2)) ∨ 0 ≤ (-16)+(χ/2)) := by (om955 ii)
- have f53 : (0 ≤ (-1)+(-2)*i+(-k)+(2)*v+w ∨ 0 ≤ (2)*i+k+(-2)*v+(-w)) := by (om955 ii)
- have f54 : (0 ≤ 29+(-χ) ∨ 0 ≤ (-30)+χ) := by (om955 ii)
- have f55 : (0 ≤ 14+(-(χ/2)) ∨ 0 ≤ (-15)+(χ/2)) := by (om955 ii)
- have f56 : (0 ≤ 4+(-((e+u)/8)) ∨ 0 ≤ (-5)+((e+u)/8)) := by (om955 ii)
- have f57 : (0 ≤ (-1)+(-k) ∨ 0 ≤ k) := by (om955 ii)
- have f58 : (0 ≤ (-((r-e)/2)) ∨ 0 ≤ (-1)+((r-e)/2)) := by (om955 ii)
+ have f0 : 0 ≤ i := by clear * - ii;omega
+ have f1 : 0 ≤ b := by clear * - bn;omega
+ have f2 : 0 ≤ v := by clear * - vn;omega
+ have f3 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+ have f4 : 0 ≤ e := by clear * - en;omega
+ have f5 : 0 ≤ 1+(-e) := by clear * - eu;omega
+ have f6 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+ have f7 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+ have f8 : 0 ≤ ((r-e)/2) := by clear * - er rn en eu;omega
+ have f9 : 0 ≤ r := by clear * - rn;omega
+ have f10 : 0 ≤ i+k := by clear * - ki;omega
+ have f11 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+ have f12 : 0 ≤ a := by clear * - an;omega
+ have f13 : 0 ≤ z := by clear * - zn;omega
+ have f14 : 0 ≤ (32)*(g/32)+(-g) := by clear * - gd;omega
+ have f15 : 0 ≤ (-32)*(z/32)+z := by clear * - zd;omega
+ have f16 : 0 ≤ (32)*(z/32)+(-z) := by clear * - zd;omega
+ have f17 : 0 ≤ 1+(-(g/32))+(2)*(((g-z)/32)/2)+(z/32) := by clear * - gd zd;omega
+ have f18 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+ have f19 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+ have f20 : 0 ≤ 1+D := by clear * - lo;omega
+ have f21 : 0 ≤ (-8)*((e+u)/8)+e+u := by clear * - tw;omega
+ have f22 : 0 ≤ 1+(8)*((e+u)/8)+(-e)+(-u) := by clear * - tw;omega
+ have f23 : 0 ≤ D+(-8)*((e+u)/8)+(2)*e+u := by clear * - tw en eu lo;omega
+ have f24 : 0 ≤ 2+D+(8)*((e+u)/8)+(-2)*e+(-u) := by clear * - tw en eu lo;omega
+ have f25 : 0 ≤ (-4458)*(((g-z)/32)/2)+(-1600)*((e+u)/8)+(-4458)*(z/32)+d+(200)*e+(200)*u := by clear * - pay zd;omega
+ have f26 : 0 ≤ xx := by clear * - xn;omega
+ have f27 : 0 ≤ i+r+(-2)*xx := by clear * - xu;omega
+ have f28 : 0 ≤ 1+(-y0) := by clear * - yu;omega
+ have f29 : 0 ≤ (2)*(χ/2)+(-χ) := by clear * - xe;omega
+ have f30 : 0 ≤ (-2)*(χ/2)+χ := by clear * - xe;omega
+ have f31 : 0 ≤ 1+χ+xx := by clear * - xl;omega
+ have f32 : (0 ≤ (-a)+χ+e+(-g)+r+w+(-4)*xx+y0+(-z) ∨ 0 ≤ (-D)+χ+g+(-u)) := by clear * - tie;omega
+ have f33 : 0 ≤ (-g) := by clear * - g0;omega
+ have f34 : 0 ≤ g := by clear * - g0;omega
+ have f35 : 0 ≤ i+r+(-w) := by clear * - wi;omega
+ have f36 : 0 ≤ i+k+w := by clear * - zero ki ii;omega
+ have f37 : (0 ≤ (-v) ∨ (0 ≤ (-2)+r ∧ 0 ≤ (-w))) := by clear * - z3 vn iv ii;omega
+ have f38 : 0 ≤ (-1600)*((e+u)/8)+d+(200)*e+(200)*u := by clear * - pay gd zd g0 zn;omega
+ have f39 : 0 ≤ (-1)+(-141)*D+(-141)*χ+(-d)+(520)*e+(241)*g+(-948)*i+(-341)*k+(-661)*r+(1211)*v+(325)*w+(129)*z := by clear * - bad;omega
+ have f40 : (0 ≤ (-z) ∨ 0 ≤ (-1)+z) := by clear * - ii;omega
+ have f41 : (0 ≤ (-1)+(-((e+u)/8)) ∨ 0 ≤ ((e+u)/8)) := by clear * - ii;omega
+ have f42 : (0 ≤ (-1)+(-(χ/2)) ∨ 0 ≤ (χ/2)) := by clear * - ii;omega
+ have f43 : (0 ≤ 1+(-r) ∨ 0 ≤ (-2)+r) := by clear * - ii;omega
+ have f44 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by clear * - ii;omega
+ have f45 : (0 ≤ (-xx) ∨ 0 ≤ (-1)+xx) := by clear * - ii;omega
+ have f46 : (0 ≤ (-((e+u)/8)) ∨ 0 ≤ (-1)+((e+u)/8)) := by clear * - ii;omega
+ have f47 : (0 ≤ (-w) ∨ 0 ≤ (-1)+w) := by clear * - ii;omega
+ have f48 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by clear * - ii;omega
+ have f49 : (0 ≤ (-(z/32)) ∨ 0 ≤ (-1)+(z/32)) := by clear * - ii;omega
+ have f50 : (0 ≤ 3+(-((e+u)/8)) ∨ 0 ≤ (-4)+((e+u)/8)) := by clear * - ii;omega
+ have f51 : (0 ≤ (-2)+(-(((g-z)/32)/2)) ∨ 0 ≤ 1+(((g-z)/32)/2)) := by clear * - ii;omega
+ have f52 : (0 ≤ 15+(-(χ/2)) ∨ 0 ≤ (-16)+(χ/2)) := by clear * - ii;omega
+ have f53 : (0 ≤ (-1)+(-2)*i+(-k)+(2)*v+w ∨ 0 ≤ (2)*i+k+(-2)*v+(-w)) := by clear * - ii;omega
+ have f54 : (0 ≤ 29+(-χ) ∨ 0 ≤ (-30)+χ) := by clear * - ii;omega
+ have f55 : (0 ≤ 14+(-(χ/2)) ∨ 0 ≤ (-15)+(χ/2)) := by clear * - ii;omega
+ have f56 : (0 ≤ 4+(-((e+u)/8)) ∨ 0 ≤ (-5)+((e+u)/8)) := by clear * - ii;omega
+ have f57 : (0 ≤ (-1)+(-k) ∨ 0 ≤ k) := by clear * - ii;omega
+ have f58 : (0 ≤ (-((r-e)/2)) ∨ 0 ≤ (-1)+((r-e)/2)) := by clear * - ii;omega
  exact cert (.branch 11 (.branch 5 (.branch 2 (.branch 1 (.leaf (χ/2)) (.leaf D)) (.branch 3 (.leaf (g/32)) (.branch 4 (.leaf (((g-z)/32)/2)) (.leaf ((r-e)/2))))) (.branch 8 (.branch 6 (.leaf ((e+u)/8)) (.branch 7 (.leaf (z/32)) (.leaf a))) (.branch 9 (.leaf b) (.branch 10 (.leaf χ) (.leaf d))))) (.branch 16 (.branch 13 (.branch 12 (.leaf e) (.leaf g)) (.branch 14 (.leaf i) (.branch 15 (.leaf k) (.leaf r)))) (.branch 19 (.branch 17 (.leaf u) (.branch 18 (.leaf v) (.leaf w))) (.branch 20 (.leaf xx) (.branch 21 (.leaf y0) (.leaf z)))))) ⟨⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨⟨f3,f4⟩,⟨f5,f6⟩⟩⟩,⟨⟨f7,⟨f8,f9⟩⟩,⟨⟨f10,f11⟩,⟨f12,f13⟩⟩⟩⟩,⟨⟨⟨f14,⟨f15,f16⟩⟩,⟨⟨f17,f18⟩,⟨f19,f20⟩⟩⟩,⟨⟨⟨f21,f22⟩,⟨f23,f24⟩⟩,⟨⟨f25,f26⟩,⟨f27,f28⟩⟩⟩⟩⟩,⟨⟨⟨⟨f29,⟨f30,f31⟩⟩,⟨⟨f32,f33⟩,⟨f34,f35⟩⟩⟩,⟨⟨⟨f36,f37⟩,⟨f38,f39⟩⟩,⟨⟨f40,f41⟩,⟨f42,f43⟩⟩⟩⟩,⟨⟨⟨f44,⟨f45,f46⟩⟩,⟨⟨f47,f48⟩,⟨f49,f50⟩⟩⟩,⟨⟨⟨f51,f52⟩,⟨f53,f54⟩⟩,⟨⟨f55,f56⟩,⟨f57,f58⟩⟩⟩⟩⟩⟩
 end F74A1
 namespace F74T0
@@ -219,61 +218,61 @@ theorem row (ft:Frame 5 0 i b v k r e w g a z u n D)
  obtain ⟨nd1,nd2⟩:=nd un np gp
  obtain ⟨near1,near2⟩:=near un np gp
  by_contra! bad
- have f0 : 0 ≤ i := by (om955 ii)
- have f1 : 0 ≤ (-b)+i := by (om955 bi)
- have f2 : 0 ≤ b := by (om955 bn)
- have f3 : 0 ≤ v := by (om955 vn)
- have f4 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
- have f5 : 0 ≤ 1+(-e) := by (om955 eu)
- have f6 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
- have f7 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
- have f8 : 0 ≤ ((r-e)/2) := by (om955 er rn en eu)
- have f9 : 0 ≤ i+k := by (om955 ki)
- have f10 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
- have f11 : 0 ≤ a := by (om955 an)
- have f12 : 0 ≤ z := by (om955 zn)
- have f13 : 0 ≤ (32)*(g/32)+(-g) := by (om955 gd)
- have f14 : 0 ≤ (32)*(z/32)+(-z) := by (om955 zd)
- have f15 : 0 ≤ 1+(-(g/32))+(2)*(((g-z)/32)/2)+(z/32) := by (om955 gd zd)
- have f16 : 0 ≤ k+(-r)+(-u)+w+z := by (om955 ord)
- have f17 : 0 ≤ (-k)+r+u+(-w)+(-z) := by (om955 ord)
- have f18 : 0 ≤ i+r+(-2)*xx := by (om955 xu)
- have f19 : 0 ≤ (2)*(χ/2)+(-χ) := by (om955 xe)
- have f20 : 0 ≤ (-2)*(χ/2)+χ := by (om955 xe)
- have f21 : 0 ≤ 1+χ+xx := by (om955 xl)
- have f22 : 0 ≤ (uhd i v r w g) := by (om955 sn)
- have f23 : 0 ≤ (-32)+g := by (om955 ge gd)
- have f24 : 0 ≤ (-1)+(g/32) := by (om955 ge gd)
- have f25 : 0 ≤ (-z) := by (om955 zz)
- have f26 : 0 ≤ e+(-i) := by (om955 ge no)
- have f27 : 0 ≤ e+(-v) := by (om955 ve vn iv ii en)
- have f28 : 0 ≤ (uhd i v r w g)+(-2)*i+(-2)*r+(4)*v+w := by (om955 sg)
- have f29 : (0 ≤ (-a)+(-2)*g+n+r+w ∨ 0 ≤ (-2)*g+i+(2)*n+r) := by (om955 nv)
- have f30 : 0 ≤ D+(-g)+i+r := by (om955 lg)
- have f31 : (0 ≤ (-v) ∨ 0 ≤ (-2)+r) := by (om955 vr ii vn iv)
- have f32 : 0 ≤ (-u) := by (om955 un)
- have f33 : 0 ≤ u := by (om955 un)
- have f34 : 0 ≤ (-8)*((n+e)/8)+e+n := by (om955 np near1)
- have f35 : 0 ≤ 1+(8)*((n+e)/8)+(-e)+(-n) := by (om955 np near1)
- have f36 : 0 ≤ ((n+e)/8)+(-2)*(((n+e)/8)/2) := by (om955 np near1)
- have f37 : 0 ≤ 1+(-((n+e)/8))+(2)*(((n+e)/8)/2) := by (om955 np near1)
- have f38 : 0 ≤ 1+D+(-n) := by (om955 nd1)
- have f39 : 0 ≤ (-4458)*(((g-z)/32)/2)+(-1600)*(((n+e)/8)/2)+(-4458)*(z/32)+d+(200)*e := by (om955 near2 zd)
- have f40 : 0 ≤ (-1)+(-D)+(-88)*(uhd i v r w g)+(13)*b+(-78)*χ+(-d)+(85)*e+(101)*g+(-389)*i+(-201)*k+(-86)*r+(573)*v+(68)*w := by (om955 bad)
- have f41 : (0 ≤ 5+(-((n+e)/8)) ∨ 0 ≤ (-6)+((n+e)/8)) := by (om955 ii)
- have f42 : (0 ≤ (-(uhd i v r w g)) ∨ 0 ≤ (-1)+(uhd i v r w g)) := by (om955 ii)
- have f43 : (0 ≤ (-1)+(-(χ/2)) ∨ 0 ≤ (χ/2)) := by (om955 ii)
- have f44 : (0 ≤ 1+(-(((n+e)/8)/2)) ∨ 0 ≤ (-2)+(((n+e)/8)/2)) := by (om955 ii)
- have f45 : (0 ≤ (-(((g-z)/32)/2)) ∨ 0 ≤ (-1)+(((g-z)/32)/2)) := by (om955 ii)
- have f46 : (0 ≤ (-1)+(-k) ∨ 0 ≤ k) := by (om955 ii)
- have f47 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by (om955 ii)
- have f48 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by (om955 ii)
- have f49 : (0 ≤ (-w) ∨ 0 ≤ (-1)+w) := by (om955 ii)
- have f50 : (0 ≤ (-((r-e)/2)) ∨ 0 ≤ (-1)+((r-e)/2)) := by (om955 ii)
- have f51 : (0 ≤ (-3)+(-χ) ∨ 0 ≤ 2+χ) := by (om955 ii)
- have f52 : (0 ≤ 1+(-w) ∨ 0 ≤ (-2)+w) := by (om955 ii)
- have f53 : (0 ≤ 2+(-k) ∨ 0 ≤ (-3)+k) := by (om955 ii)
- have f54 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by (om955 ii)
+ have f0 : 0 ≤ i := by clear * - ii;omega
+ have f1 : 0 ≤ (-b)+i := by clear * - bi;omega
+ have f2 : 0 ≤ b := by clear * - bn;omega
+ have f3 : 0 ≤ v := by clear * - vn;omega
+ have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+ have f5 : 0 ≤ 1+(-e) := by clear * - eu;omega
+ have f6 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+ have f7 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+ have f8 : 0 ≤ ((r-e)/2) := by clear * - er rn en eu;omega
+ have f9 : 0 ≤ i+k := by clear * - ki;omega
+ have f10 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+ have f11 : 0 ≤ a := by clear * - an;omega
+ have f12 : 0 ≤ z := by clear * - zn;omega
+ have f13 : 0 ≤ (32)*(g/32)+(-g) := by clear * - gd;omega
+ have f14 : 0 ≤ (32)*(z/32)+(-z) := by clear * - zd;omega
+ have f15 : 0 ≤ 1+(-(g/32))+(2)*(((g-z)/32)/2)+(z/32) := by clear * - gd zd;omega
+ have f16 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+ have f17 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+ have f18 : 0 ≤ i+r+(-2)*xx := by clear * - xu;omega
+ have f19 : 0 ≤ (2)*(χ/2)+(-χ) := by clear * - xe;omega
+ have f20 : 0 ≤ (-2)*(χ/2)+χ := by clear * - xe;omega
+ have f21 : 0 ≤ 1+χ+xx := by clear * - xl;omega
+ have f22 : 0 ≤ (uhd i v r w g) := by clear * - sn;omega
+ have f23 : 0 ≤ (-32)+g := by clear * - ge gd;omega
+ have f24 : 0 ≤ (-1)+(g/32) := by clear * - ge gd;omega
+ have f25 : 0 ≤ (-z) := by clear * - zz;omega
+ have f26 : 0 ≤ e+(-i) := by clear * - ge no;omega
+ have f27 : 0 ≤ e+(-v) := by clear * - ve vn iv ii en;omega
+ have f28 : 0 ≤ (uhd i v r w g)+(-2)*i+(-2)*r+(4)*v+w := by clear * - sg;omega
+ have f29 : (0 ≤ (-a)+(-2)*g+n+r+w ∨ 0 ≤ (-2)*g+i+(2)*n+r) := by clear * - nv;omega
+ have f30 : 0 ≤ D+(-g)+i+r := by clear * - lg;omega
+ have f31 : (0 ≤ (-v) ∨ 0 ≤ (-2)+r) := by clear * - vr ii vn iv;omega
+ have f32 : 0 ≤ (-u) := by clear * - un;omega
+ have f33 : 0 ≤ u := by clear * - un;omega
+ have f34 : 0 ≤ (-8)*((n+e)/8)+e+n := by clear * - np near1;omega
+ have f35 : 0 ≤ 1+(8)*((n+e)/8)+(-e)+(-n) := by clear * - np near1;omega
+ have f36 : 0 ≤ ((n+e)/8)+(-2)*(((n+e)/8)/2) := by clear * - np near1;omega
+ have f37 : 0 ≤ 1+(-((n+e)/8))+(2)*(((n+e)/8)/2) := by clear * - np near1;omega
+ have f38 : 0 ≤ 1+D+(-n) := by clear * - nd1;omega
+ have f39 : 0 ≤ (-4458)*(((g-z)/32)/2)+(-1600)*(((n+e)/8)/2)+(-4458)*(z/32)+d+(200)*e := by clear * - near2 zd;omega
+ have f40 : 0 ≤ (-1)+(-D)+(-88)*(uhd i v r w g)+(13)*b+(-78)*χ+(-d)+(85)*e+(101)*g+(-389)*i+(-201)*k+(-86)*r+(573)*v+(68)*w := by clear * - bad;omega
+ have f41 : (0 ≤ 5+(-((n+e)/8)) ∨ 0 ≤ (-6)+((n+e)/8)) := by clear * - ii;omega
+ have f42 : (0 ≤ (-(uhd i v r w g)) ∨ 0 ≤ (-1)+(uhd i v r w g)) := by clear * - ii;omega
+ have f43 : (0 ≤ (-1)+(-(χ/2)) ∨ 0 ≤ (χ/2)) := by clear * - ii;omega
+ have f44 : (0 ≤ 1+(-(((n+e)/8)/2)) ∨ 0 ≤ (-2)+(((n+e)/8)/2)) := by clear * - ii;omega
+ have f45 : (0 ≤ (-(((g-z)/32)/2)) ∨ 0 ≤ (-1)+(((g-z)/32)/2)) := by clear * - ii;omega
+ have f46 : (0 ≤ (-1)+(-k) ∨ 0 ≤ k) := by clear * - ii;omega
+ have f47 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by clear * - ii;omega
+ have f48 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by clear * - ii;omega
+ have f49 : (0 ≤ (-w) ∨ 0 ≤ (-1)+w) := by clear * - ii;omega
+ have f50 : (0 ≤ (-((r-e)/2)) ∨ 0 ≤ (-1)+((r-e)/2)) := by clear * - ii;omega
+ have f51 : (0 ≤ (-3)+(-χ) ∨ 0 ≤ 2+χ) := by clear * - ii;omega
+ have f52 : (0 ≤ 1+(-w) ∨ 0 ≤ (-2)+w) := by clear * - ii;omega
+ have f53 : (0 ≤ 2+(-k) ∨ 0 ≤ (-3)+k) := by clear * - ii;omega
+ have f54 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by clear * - ii;omega
  exact cert (.branch 12 (.branch 6 (.branch 3 (.branch 1 (.leaf (χ/2)) (.branch 2 (.leaf D) (.leaf (g/32)))) (.branch 4 (.leaf (((g-z)/32)/2)) (.branch 5 (.leaf ((n+e)/8)) (.leaf (((n+e)/8)/2))))) (.branch 9 (.branch 7 (.leaf ((r-e)/2)) (.branch 8 (.leaf (uhd i v r w g)) (.leaf (z/32)))) (.branch 10 (.leaf a) (.branch 11 (.leaf b) (.leaf χ))))) (.branch 18 (.branch 15 (.branch 13 (.leaf d) (.branch 14 (.leaf e) (.leaf g))) (.branch 16 (.leaf i) (.branch 17 (.leaf k) (.leaf n)))) (.branch 21 (.branch 19 (.leaf r) (.branch 20 (.leaf u) (.leaf v))) (.branch 22 (.leaf w) (.branch 23 (.leaf xx) (.leaf z)))))) ⟨⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨f3,⟨f4,f5⟩⟩⟩,⟨⟨f6,⟨f7,f8⟩⟩,⟨⟨f9,f10⟩,⟨f11,f12⟩⟩⟩⟩,⟨⟨⟨f13,⟨f14,f15⟩⟩,⟨⟨f16,f17⟩,⟨f18,f19⟩⟩⟩,⟨⟨f20,⟨f21,f22⟩⟩,⟨⟨f23,f24⟩,⟨f25,f26⟩⟩⟩⟩⟩,⟨⟨⟨⟨f27,⟨f28,f29⟩⟩,⟨⟨f30,f31⟩,⟨f32,f33⟩⟩⟩,⟨⟨f34,⟨f35,f36⟩⟩,⟨⟨f37,f38⟩,⟨f39,f40⟩⟩⟩⟩,⟨⟨⟨f41,⟨f42,f43⟩⟩,⟨⟨f44,f45⟩,⟨f46,f47⟩⟩⟩,⟨⟨f48,⟨f49,f50⟩⟩,⟨⟨f51,f52⟩,⟨f53,f54⟩⟩⟩⟩⟩⟩
 end F74T0
 namespace F74T1
@@ -307,54 +306,54 @@ theorem row (ft:Frame 5 0 i b v k r e w g a z u n D)
  obtain ⟨nd1,nd2⟩:=nd un np gp
  obtain ⟨near1,near2⟩:=near un np gp
  by_contra! bad
- have f0 : 0 ≤ i := by (om955 ii)
- have f1 : 0 ≤ b := by (om955 bn)
- have f2 : 0 ≤ v := by (om955 vn)
- have f3 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
- have f4 : 0 ≤ 1+(-e) := by (om955 eu)
- have f5 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
- have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
- have f7 : 0 ≤ (-e)+r := by (om955 er rn en eu)
- have f8 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
- have f9 : 0 ≤ a := by (om955 an)
- have f10 : 0 ≤ z := by (om955 zn)
- have f11 : 0 ≤ (32)*(g/32)+(-g) := by (om955 gd)
- have f12 : 0 ≤ (-32)*(z/32)+z := by (om955 zd)
- have f13 : 0 ≤ (32)*(z/32)+(-z) := by (om955 zd)
- have f14 : 0 ≤ 1+(-(g/32))+(2)*(((g-z)/32)/2)+(z/32) := by (om955 gd zd)
- have f15 : 0 ≤ k+(-r)+(-u)+w+z := by (om955 ord)
- have f16 : 0 ≤ (-k)+r+u+(-w)+(-z) := by (om955 ord)
- have f17 : 0 ≤ i+r+(-2)*xx := by (om955 xu)
- have f18 : 0 ≤ (2)*(χ/2)+(-χ) := by (om955 xe)
- have f19 : 0 ≤ (-2)*(χ/2)+χ := by (om955 xe)
- have f20 : 0 ≤ 1+χ+xx := by (om955 xl)
- have f21 : 0 ≤ (-32)+g := by (om955 ge gd)
- have f22 : 0 ≤ (-z) := by (om955 zz)
- have f23 : 0 ≤ e+(-i) := by (om955 ge no)
- have f24 : 0 ≤ e+(-v) := by (om955 ve vn iv ii en)
- have f25 : (0 ≤ (-a)+(-2)*g+n+r+w ∨ 0 ≤ (-2)*g+i+(2)*n+r) := by (om955 nv)
- have f26 : 0 ≤ D+(-g)+i+r := by (om955 lg)
- have f27 : (0 ≤ (-v) ∨ 0 ≤ (-2)+r) := by (om955 vr ii vn iv)
- have f28 : 0 ≤ (-u) := by (om955 un)
- have f29 : 0 ≤ u := by (om955 un)
- have f30 : 0 ≤ (-8)*((n+e)/8)+e+n := by (om955 np near1)
- have f31 : 0 ≤ 1+(8)*((n+e)/8)+(-e)+(-n) := by (om955 np near1)
- have f32 : 0 ≤ ((n+e)/8)+(-2)*(((n+e)/8)/2) := by (om955 np near1)
- have f33 : 0 ≤ 1+(-((n+e)/8))+(2)*(((n+e)/8)/2) := by (om955 np near1)
- have f34 : 0 ≤ 1+D+(-n) := by (om955 nd1)
- have f35 : 0 ≤ (-4458)*(((g-z)/32)/2)+(-1600)*(((n+e)/8)/2)+(-4458)*(z/32)+d+(200)*e := by (om955 near2 zd)
- have f36 : 0 ≤ (-1)+(-141)*D+(-141)*χ+(-d)+(520)*e+(241)*g+(-948)*i+(-341)*k+(-661)*r+(1211)*v+(325)*w+(129)*z := by (om955 bad)
- have f37 : (0 ≤ (-1)+(-k) ∨ 0 ≤ k) := by (om955 ii)
- have f38 : (0 ≤ 1+(-(((n+e)/8)/2)) ∨ 0 ≤ (-2)+(((n+e)/8)/2)) := by (om955 ii)
- have f39 : (0 ≤ (-3)+(-χ) ∨ 0 ≤ 2+χ) := by (om955 ii)
- have f40 : (0 ≤ (-((r-e)/2)) ∨ 0 ≤ (-1)+((r-e)/2)) := by (om955 ii)
- have f41 : (0 ≤ (-(((g-z)/32)/2)) ∨ 0 ≤ (-1)+(((g-z)/32)/2)) := by (om955 ii)
- have f42 : (0 ≤ 31+(-n) ∨ 0 ≤ (-32)+n) := by (om955 ii)
- have f43 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by (om955 ii)
- have f44 : (0 ≤ (-xx) ∨ 0 ≤ (-1)+xx) := by (om955 ii)
- have f45 : (0 ≤ (-w) ∨ 0 ≤ (-1)+w) := by (om955 ii)
- have f46 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by (om955 ii)
- have f47 : (0 ≤ (-1)+(-(χ/2)) ∨ 0 ≤ (χ/2)) := by (om955 ii)
+ have f0 : 0 ≤ i := by clear * - ii;omega
+ have f1 : 0 ≤ b := by clear * - bn;omega
+ have f2 : 0 ≤ v := by clear * - vn;omega
+ have f3 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+ have f4 : 0 ≤ 1+(-e) := by clear * - eu;omega
+ have f5 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+ have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+ have f7 : 0 ≤ (-e)+r := by clear * - er rn en eu;omega
+ have f8 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+ have f9 : 0 ≤ a := by clear * - an;omega
+ have f10 : 0 ≤ z := by clear * - zn;omega
+ have f11 : 0 ≤ (32)*(g/32)+(-g) := by clear * - gd;omega
+ have f12 : 0 ≤ (-32)*(z/32)+z := by clear * - zd;omega
+ have f13 : 0 ≤ (32)*(z/32)+(-z) := by clear * - zd;omega
+ have f14 : 0 ≤ 1+(-(g/32))+(2)*(((g-z)/32)/2)+(z/32) := by clear * - gd zd;omega
+ have f15 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+ have f16 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+ have f17 : 0 ≤ i+r+(-2)*xx := by clear * - xu;omega
+ have f18 : 0 ≤ (2)*(χ/2)+(-χ) := by clear * - xe;omega
+ have f19 : 0 ≤ (-2)*(χ/2)+χ := by clear * - xe;omega
+ have f20 : 0 ≤ 1+χ+xx := by clear * - xl;omega
+ have f21 : 0 ≤ (-32)+g := by clear * - ge gd;omega
+ have f22 : 0 ≤ (-z) := by clear * - zz;omega
+ have f23 : 0 ≤ e+(-i) := by clear * - ge no;omega
+ have f24 : 0 ≤ e+(-v) := by clear * - ve vn iv ii en;omega
+ have f25 : (0 ≤ (-a)+(-2)*g+n+r+w ∨ 0 ≤ (-2)*g+i+(2)*n+r) := by clear * - nv;omega
+ have f26 : 0 ≤ D+(-g)+i+r := by clear * - lg;omega
+ have f27 : (0 ≤ (-v) ∨ 0 ≤ (-2)+r) := by clear * - vr ii vn iv;omega
+ have f28 : 0 ≤ (-u) := by clear * - un;omega
+ have f29 : 0 ≤ u := by clear * - un;omega
+ have f30 : 0 ≤ (-8)*((n+e)/8)+e+n := by clear * - np near1;omega
+ have f31 : 0 ≤ 1+(8)*((n+e)/8)+(-e)+(-n) := by clear * - np near1;omega
+ have f32 : 0 ≤ ((n+e)/8)+(-2)*(((n+e)/8)/2) := by clear * - np near1;omega
+ have f33 : 0 ≤ 1+(-((n+e)/8))+(2)*(((n+e)/8)/2) := by clear * - np near1;omega
+ have f34 : 0 ≤ 1+D+(-n) := by clear * - nd1;omega
+ have f35 : 0 ≤ (-4458)*(((g-z)/32)/2)+(-1600)*(((n+e)/8)/2)+(-4458)*(z/32)+d+(200)*e := by clear * - near2 zd;omega
+ have f36 : 0 ≤ (-1)+(-141)*D+(-141)*χ+(-d)+(520)*e+(241)*g+(-948)*i+(-341)*k+(-661)*r+(1211)*v+(325)*w+(129)*z := by clear * - bad;omega
+ have f37 : (0 ≤ (-1)+(-k) ∨ 0 ≤ k) := by clear * - ii;omega
+ have f38 : (0 ≤ 1+(-(((n+e)/8)/2)) ∨ 0 ≤ (-2)+(((n+e)/8)/2)) := by clear * - ii;omega
+ have f39 : (0 ≤ (-3)+(-χ) ∨ 0 ≤ 2+χ) := by clear * - ii;omega
+ have f40 : (0 ≤ (-((r-e)/2)) ∨ 0 ≤ (-1)+((r-e)/2)) := by clear * - ii;omega
+ have f41 : (0 ≤ (-(((g-z)/32)/2)) ∨ 0 ≤ (-1)+(((g-z)/32)/2)) := by clear * - ii;omega
+ have f42 : (0 ≤ 31+(-n) ∨ 0 ≤ (-32)+n) := by clear * - ii;omega
+ have f43 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by clear * - ii;omega
+ have f44 : (0 ≤ (-xx) ∨ 0 ≤ (-1)+xx) := by clear * - ii;omega
+ have f45 : (0 ≤ (-w) ∨ 0 ≤ (-1)+w) := by clear * - ii;omega
+ have f46 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by clear * - ii;omega
+ have f47 : (0 ≤ (-1)+(-(χ/2)) ∨ 0 ≤ (χ/2)) := by clear * - ii;omega
  exact cert (.branch 11 (.branch 5 (.branch 2 (.branch 1 (.leaf (χ/2)) (.leaf D)) (.branch 3 (.leaf (g/32)) (.branch 4 (.leaf (((g-z)/32)/2)) (.leaf ((n+e)/8))))) (.branch 8 (.branch 6 (.leaf (((n+e)/8)/2)) (.branch 7 (.leaf ((r-e)/2)) (.leaf (z/32)))) (.branch 9 (.leaf a) (.branch 10 (.leaf b) (.leaf χ))))) (.branch 17 (.branch 14 (.branch 12 (.leaf d) (.branch 13 (.leaf e) (.leaf g))) (.branch 15 (.leaf i) (.branch 16 (.leaf k) (.leaf n)))) (.branch 20 (.branch 18 (.leaf r) (.branch 19 (.leaf u) (.leaf v))) (.branch 21 (.leaf w) (.branch 22 (.leaf xx) (.leaf z)))))) ⟨⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨f3,⟨f4,f5⟩⟩⟩,⟨⟨f6,⟨f7,f8⟩⟩,⟨f9,⟨f10,f11⟩⟩⟩⟩,⟨⟨⟨f12,⟨f13,f14⟩⟩,⟨f15,⟨f16,f17⟩⟩⟩,⟨⟨f18,⟨f19,f20⟩⟩,⟨f21,⟨f22,f23⟩⟩⟩⟩⟩,⟨⟨⟨⟨f24,⟨f25,f26⟩⟩,⟨f27,⟨f28,f29⟩⟩⟩,⟨⟨f30,⟨f31,f32⟩⟩,⟨f33,⟨f34,f35⟩⟩⟩⟩,⟨⟨⟨f36,⟨f37,f38⟩⟩,⟨f39,⟨f40,f41⟩⟩⟩,⟨⟨f42,⟨f43,f44⟩⟩,⟨f45,⟨f46,f47⟩⟩⟩⟩⟩⟩
 end F74T1
 namespace F74L0
@@ -386,62 +385,62 @@ theorem row (ft:Frame 5 0 i b v k r e w g a z u n D)
  have gp:0<g:=by omega
  have sg:2*r-w+2*i-4*v≤uhd i v r w g:=by unfold uhd;rw [if_neg gp.ne'];exact le_max_right _ _
  by_contra! bad
- have f0 : 0 ≤ i := by (om955 ii)
- have f1 : 0 ≤ (-b)+i := by (om955 bi)
- have f2 : 0 ≤ b := by (om955 bn)
- have f3 : 0 ≤ v := by (om955 vn)
- have f4 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
- have f5 : 0 ≤ 1+(-e) := by (om955 eu)
- have f6 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
- have f7 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
- have f8 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
- have f9 : 0 ≤ a := by (om955 an)
- have f10 : 0 ≤ z := by (om955 zn)
- have f11 : 0 ≤ (32)*(g/32)+(-g) := by (om955 gd)
- have f12 : 0 ≤ (32)*(z/32)+(-z) := by (om955 zd)
- have f13 : 0 ≤ 1+(-(g/32))+(2)*(((g-z)/32)/2)+(z/32) := by (om955 gd zd)
- have f14 : 0 ≤ k+(-r)+(-u)+w+z := by (om955 ord)
- have f15 : 0 ≤ (-k)+r+u+(-w)+(-z) := by (om955 ord)
- have f16 : 0 ≤ 1+D := by (om955 lo)
- have f17 : 0 ≤ (-8)*((e+u)/8)+e+u := by (om955 tw)
- have f18 : 0 ≤ 1+(8)*((e+u)/8)+(-e)+(-u) := by (om955 tw)
- have f19 : 0 ≤ 2+D+(8)*((e+u)/8)+(-2)*e+(-u) := by (om955 tw en eu lo)
- have f20 : 0 ≤ (-4458)*(((g-z)/32)/2)+(-1600)*((e+u)/8)+(-4458)*(z/32)+d+(200)*e+(200)*u := by (om955 pay zd)
- have f21 : 0 ≤ i+r+(-2)*xx := by (om955 xu)
- have f22 : 0 ≤ y0 := by (om955 yn)
- have f23 : 0 ≤ 1+(-y0) := by (om955 yu)
- have f24 : 0 ≤ (2)*(χ/2)+(-χ) := by (om955 xe)
- have f25 : 0 ≤ (-2)*(χ/2)+χ := by (om955 xe)
- have f26 : 0 ≤ 1+χ+xx := by (om955 xl)
- have f27 : 0 ≤ (-2)*(xx/2)+xx := by (om955 xn)
- have f28 : (0 ≤ (-xx) ∨ (0 ≤ (-g)+xx ∨ (0 ≤ (2)*(xx/2)+(-xx) ∨ 0 ≤ (-1)+(-χ)+(-xx)))) := by (om955 odd)
- have f29 : (0 ≤ (-D)+a+(-e)+(2)*g+(-r)+(-u)+(-w)+(4)*xx+(-y0)+z ∨ 0 ≤ a+(-χ)+(-e)+g+(-r)+(-w)+(4)*xx+(-y0)+z) := by (om955 tie)
- have f30 : (0 ≤ (-a)+χ+e+(-g)+r+w+(-4)*xx+y0+(-z) ∨ 0 ≤ (-D)+χ+g+(-u)) := by (om955 tie)
- have f31 : 0 ≤ (uhd i v r w g) := by (om955 sn)
- have f32 : 0 ≤ (-32)+g := by (om955 ge gd)
- have f33 : 0 ≤ (-1)+(g/32) := by (om955 ge gd)
- have f34 : 0 ≤ (-z) := by (om955 zz)
- have f35 : 0 ≤ e+(-i) := by (om955 ge no)
- have f36 : 0 ≤ e+(-v) := by (om955 ve vn iv ii en)
- have f37 : 0 ≤ (uhd i v r w g)+(-2)*i+(-2)*r+(4)*v+w := by (om955 sg)
- have f38 : 0 ≤ a+(2)*g+(-r)+(-w) := by (om955 wm)
- have f39 : 0 ≤ (-a)+(-2)*g+r+w := by (om955 wm)
- have f40 : 0 ≤ 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by (om955 wp)
- have f41 : 0 ≤ (-1)+(-D)+(-88)*(uhd i v r w g)+(13)*b+(-78)*χ+(-d)+(85)*e+(101)*g+(-389)*i+(-201)*k+(-86)*r+(573)*v+(68)*w := by (om955 bad)
- have f42 : (0 ≤ 6+(-xx) ∨ 0 ≤ (-7)+xx) := by (om955 ii)
- have f43 : (0 ≤ 3+(-(xx/2)) ∨ 0 ≤ (-4)+(xx/2)) := by (om955 ii)
- have f44 : (0 ≤ 5+(-((e+u)/8)) ∨ 0 ≤ (-6)+((e+u)/8)) := by (om955 ii)
- have f45 : (0 ≤ 10+(-((r-e)/2)) ∨ 0 ≤ (-11)+((r-e)/2)) := by (om955 ii)
- have f46 : (0 ≤ (-(((g-z)/32)/2)) ∨ 0 ≤ (-1)+(((g-z)/32)/2)) := by (om955 ii)
- have f47 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by (om955 ii)
- have f48 : (0 ≤ 15+(χ/2)+(-χ)+(-e)+(-g)+(2)*xx ∨ 0 ≤ (-16)+(-(χ/2))+χ+e+g+(-2)*xx) := by (om955 ii)
- have f49 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by (om955 ii)
- have f50 : (0 ≤ 23+(-r) ∨ 0 ≤ (-24)+r) := by (om955 ii)
- have f51 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by (om955 ii)
- have f52 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by (om955 ii)
- have f53 : (0 ≤ (-2)+(-(χ/2)) ∨ 0 ≤ 1+(χ/2)) := by (om955 ii)
- have f54 : (0 ≤ 1+(-(g/32)) ∨ 0 ≤ (-2)+(g/32)) := by (om955 ii)
- have f55 : (0 ≤ 11+(-((r-e)/2)) ∨ 0 ≤ (-12)+((r-e)/2)) := by (om955 ii)
+ have f0 : 0 ≤ i := by clear * - ii;omega
+ have f1 : 0 ≤ (-b)+i := by clear * - bi;omega
+ have f2 : 0 ≤ b := by clear * - bn;omega
+ have f3 : 0 ≤ v := by clear * - vn;omega
+ have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+ have f5 : 0 ≤ 1+(-e) := by clear * - eu;omega
+ have f6 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+ have f7 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+ have f8 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+ have f9 : 0 ≤ a := by clear * - an;omega
+ have f10 : 0 ≤ z := by clear * - zn;omega
+ have f11 : 0 ≤ (32)*(g/32)+(-g) := by clear * - gd;omega
+ have f12 : 0 ≤ (32)*(z/32)+(-z) := by clear * - zd;omega
+ have f13 : 0 ≤ 1+(-(g/32))+(2)*(((g-z)/32)/2)+(z/32) := by clear * - gd zd;omega
+ have f14 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+ have f15 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+ have f16 : 0 ≤ 1+D := by clear * - lo;omega
+ have f17 : 0 ≤ (-8)*((e+u)/8)+e+u := by clear * - tw;omega
+ have f18 : 0 ≤ 1+(8)*((e+u)/8)+(-e)+(-u) := by clear * - tw;omega
+ have f19 : 0 ≤ 2+D+(8)*((e+u)/8)+(-2)*e+(-u) := by clear * - tw en eu lo;omega
+ have f20 : 0 ≤ (-4458)*(((g-z)/32)/2)+(-1600)*((e+u)/8)+(-4458)*(z/32)+d+(200)*e+(200)*u := by clear * - pay zd;omega
+ have f21 : 0 ≤ i+r+(-2)*xx := by clear * - xu;omega
+ have f22 : 0 ≤ y0 := by clear * - yn;omega
+ have f23 : 0 ≤ 1+(-y0) := by clear * - yu;omega
+ have f24 : 0 ≤ (2)*(χ/2)+(-χ) := by clear * - xe;omega
+ have f25 : 0 ≤ (-2)*(χ/2)+χ := by clear * - xe;omega
+ have f26 : 0 ≤ 1+χ+xx := by clear * - xl;omega
+ have f27 : 0 ≤ (-2)*(xx/2)+xx := by clear * - xn;omega
+ have f28 : (0 ≤ (-xx) ∨ (0 ≤ (-g)+xx ∨ (0 ≤ (2)*(xx/2)+(-xx) ∨ 0 ≤ (-1)+(-χ)+(-xx)))) := by clear * - odd;omega
+ have f29 : (0 ≤ (-D)+a+(-e)+(2)*g+(-r)+(-u)+(-w)+(4)*xx+(-y0)+z ∨ 0 ≤ a+(-χ)+(-e)+g+(-r)+(-w)+(4)*xx+(-y0)+z) := by clear * - tie;omega
+ have f30 : (0 ≤ (-a)+χ+e+(-g)+r+w+(-4)*xx+y0+(-z) ∨ 0 ≤ (-D)+χ+g+(-u)) := by clear * - tie;omega
+ have f31 : 0 ≤ (uhd i v r w g) := by clear * - sn;omega
+ have f32 : 0 ≤ (-32)+g := by clear * - ge gd;omega
+ have f33 : 0 ≤ (-1)+(g/32) := by clear * - ge gd;omega
+ have f34 : 0 ≤ (-z) := by clear * - zz;omega
+ have f35 : 0 ≤ e+(-i) := by clear * - ge no;omega
+ have f36 : 0 ≤ e+(-v) := by clear * - ve vn iv ii en;omega
+ have f37 : 0 ≤ (uhd i v r w g)+(-2)*i+(-2)*r+(4)*v+w := by clear * - sg;omega
+ have f38 : 0 ≤ a+(2)*g+(-r)+(-w) := by clear * - wm;omega
+ have f39 : 0 ≤ (-a)+(-2)*g+r+w := by clear * - wm;omega
+ have f40 : 0 ≤ 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by clear * - wp;omega
+ have f41 : 0 ≤ (-1)+(-D)+(-88)*(uhd i v r w g)+(13)*b+(-78)*χ+(-d)+(85)*e+(101)*g+(-389)*i+(-201)*k+(-86)*r+(573)*v+(68)*w := by clear * - bad;omega
+ have f42 : (0 ≤ 6+(-xx) ∨ 0 ≤ (-7)+xx) := by clear * - ii;omega
+ have f43 : (0 ≤ 3+(-(xx/2)) ∨ 0 ≤ (-4)+(xx/2)) := by clear * - ii;omega
+ have f44 : (0 ≤ 5+(-((e+u)/8)) ∨ 0 ≤ (-6)+((e+u)/8)) := by clear * - ii;omega
+ have f45 : (0 ≤ 10+(-((r-e)/2)) ∨ 0 ≤ (-11)+((r-e)/2)) := by clear * - ii;omega
+ have f46 : (0 ≤ (-(((g-z)/32)/2)) ∨ 0 ≤ (-1)+(((g-z)/32)/2)) := by clear * - ii;omega
+ have f47 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by clear * - ii;omega
+ have f48 : (0 ≤ 15+(χ/2)+(-χ)+(-e)+(-g)+(2)*xx ∨ 0 ≤ (-16)+(-(χ/2))+χ+e+g+(-2)*xx) := by clear * - ii;omega
+ have f49 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by clear * - ii;omega
+ have f50 : (0 ≤ 23+(-r) ∨ 0 ≤ (-24)+r) := by clear * - ii;omega
+ have f51 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by clear * - ii;omega
+ have f52 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by clear * - ii;omega
+ have f53 : (0 ≤ (-2)+(-(χ/2)) ∨ 0 ≤ 1+(χ/2)) := by clear * - ii;omega
+ have f54 : (0 ≤ 1+(-(g/32)) ∨ 0 ≤ (-2)+(g/32)) := by clear * - ii;omega
+ have f55 : (0 ≤ 11+(-((r-e)/2)) ∨ 0 ≤ (-12)+((r-e)/2)) := by clear * - ii;omega
  exact cert (.branch 12 (.branch 6 (.branch 3 (.branch 1 (.leaf (χ/2)) (.branch 2 (.leaf D) (.leaf (g/32)))) (.branch 4 (.leaf (((g-z)/32)/2)) (.branch 5 (.leaf ((r-e)/2)) (.leaf (uhd i v r w g))))) (.branch 9 (.branch 7 (.leaf ((e+u)/8)) (.branch 8 (.leaf (xx/2)) (.leaf (z/32)))) (.branch 10 (.leaf a) (.branch 11 (.leaf b) (.leaf χ))))) (.branch 18 (.branch 15 (.branch 13 (.leaf d) (.branch 14 (.leaf e) (.leaf g))) (.branch 16 (.leaf i) (.branch 17 (.leaf k) (.leaf r)))) (.branch 21 (.branch 19 (.leaf u) (.branch 20 (.leaf v) (.leaf w))) (.branch 22 (.leaf xx) (.branch 23 (.leaf y0) (.leaf z)))))) ⟨⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨⟨f3,f4⟩,⟨f5,f6⟩⟩⟩,⟨⟨f7,⟨f8,f9⟩⟩,⟨⟨f10,f11⟩,⟨f12,f13⟩⟩⟩⟩,⟨⟨⟨f14,⟨f15,f16⟩⟩,⟨⟨f17,f18⟩,⟨f19,f20⟩⟩⟩,⟨⟨f21,⟨f22,f23⟩⟩,⟨⟨f24,f25⟩,⟨f26,f27⟩⟩⟩⟩⟩,⟨⟨⟨⟨f28,⟨f29,f30⟩⟩,⟨⟨f31,f32⟩,⟨f33,f34⟩⟩⟩,⟨⟨f35,⟨f36,f37⟩⟩,⟨⟨f38,f39⟩,⟨f40,f41⟩⟩⟩⟩,⟨⟨⟨f42,⟨f43,f44⟩⟩,⟨⟨f45,f46⟩,⟨f47,f48⟩⟩⟩,⟨⟨f49,⟨f50,f51⟩⟩,⟨⟨f52,f53⟩,⟨f54,f55⟩⟩⟩⟩⟩⟩
 end F74L0
 namespace F74L1
@@ -473,59 +472,59 @@ theorem row (ft:Frame 5 0 i b v k r e w g a z u n D)
  have gp:0<g:=by omega
  have sg:2*r-w+2*i-4*v≤uhd i v r w g:=by unfold uhd;rw [if_neg gp.ne'];exact le_max_right _ _
  by_contra! bad
- have f0 : 0 ≤ i := by (om955 ii)
- have f1 : 0 ≤ b := by (om955 bn)
- have f2 : 0 ≤ v := by (om955 vn)
- have f3 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
- have f4 : 0 ≤ 1+(-e) := by (om955 eu)
- have f5 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
- have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
- have f7 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
- have f8 : 0 ≤ a := by (om955 an)
- have f9 : 0 ≤ z := by (om955 zn)
- have f10 : 0 ≤ (32)*(g/32)+(-g) := by (om955 gd)
- have f11 : 0 ≤ (-32)*(z/32)+z := by (om955 zd)
- have f12 : 0 ≤ (32)*(z/32)+(-z) := by (om955 zd)
- have f13 : 0 ≤ 1+(-(g/32))+(2)*(((g-z)/32)/2)+(z/32) := by (om955 gd zd)
- have f14 : 0 ≤ k+(-r)+(-u)+w+z := by (om955 ord)
- have f15 : 0 ≤ (-k)+r+u+(-w)+(-z) := by (om955 ord)
- have f16 : 0 ≤ 1+D := by (om955 lo)
- have f17 : 0 ≤ (-8)*((e+u)/8)+e+u := by (om955 tw)
- have f18 : 0 ≤ 1+(8)*((e+u)/8)+(-e)+(-u) := by (om955 tw)
- have f19 : 0 ≤ 2+D+(8)*((e+u)/8)+(-2)*e+(-u) := by (om955 tw en eu lo)
- have f20 : 0 ≤ (-4458)*(((g-z)/32)/2)+(-1600)*((e+u)/8)+(-4458)*(z/32)+d+(200)*e+(200)*u := by (om955 pay zd)
- have f21 : 0 ≤ i+r+(-2)*xx := by (om955 xu)
- have f22 : 0 ≤ y0 := by (om955 yn)
- have f23 : 0 ≤ 1+(-y0) := by (om955 yu)
- have f24 : 0 ≤ (2)*(χ/2)+(-χ) := by (om955 xe)
- have f25 : 0 ≤ (-2)*(χ/2)+χ := by (om955 xe)
- have f26 : 0 ≤ 1+χ+xx := by (om955 xl)
- have f27 : 0 ≤ (-2)*(xx/2)+xx := by (om955 xn)
- have f28 : (0 ≤ (-xx) ∨ (0 ≤ (-g)+xx ∨ (0 ≤ (2)*(xx/2)+(-xx) ∨ 0 ≤ (-1)+(-χ)+(-xx)))) := by (om955 odd)
- have f29 : (0 ≤ (-D)+a+(-e)+(2)*g+(-r)+(-u)+(-w)+(4)*xx+(-y0)+z ∨ 0 ≤ a+(-χ)+(-e)+g+(-r)+(-w)+(4)*xx+(-y0)+z) := by (om955 tie)
- have f30 : (0 ≤ (-a)+χ+e+(-g)+r+w+(-4)*xx+y0+(-z) ∨ 0 ≤ (-D)+χ+g+(-u)) := by (om955 tie)
- have f31 : 0 ≤ (-32)+g := by (om955 ge gd)
- have f32 : 0 ≤ (-1)+(g/32) := by (om955 ge gd)
- have f33 : 0 ≤ (-z) := by (om955 zz)
- have f34 : 0 ≤ e+(-i) := by (om955 ge no)
- have f35 : 0 ≤ e+(-v) := by (om955 ve vn iv ii en)
- have f36 : (0 ≤ (-g)+r ∨ 0 ≤ i+(2)*r+(-4)*v+(-w)) := by (om955 wv)
- have f37 : 0 ≤ a+(2)*g+(-r)+(-w) := by (om955 wm)
- have f38 : 0 ≤ (-a)+(-2)*g+r+w := by (om955 wm)
- have f39 : 0 ≤ 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by (om955 wp)
- have f40 : 0 ≤ (-1)+(-141)*D+(-141)*χ+(-d)+(520)*e+(241)*g+(-948)*i+(-341)*k+(-661)*r+(1211)*v+(325)*w+(129)*z := by (om955 bad)
- have f41 : (0 ≤ 6+(-xx) ∨ 0 ≤ (-7)+xx) := by (om955 ii)
- have f42 : (0 ≤ (-3)+(-(χ/2)) ∨ 0 ≤ 2+(χ/2)) := by (om955 ii)
- have f43 : (0 ≤ (-(((g-z)/32)/2)) ∨ 0 ≤ (-1)+(((g-z)/32)/2)) := by (om955 ii)
- have f44 : (0 ≤ 3+(-(xx/2)) ∨ 0 ≤ (-4)+(xx/2)) := by (om955 ii)
- have f45 : (0 ≤ 43+(-u) ∨ 0 ≤ (-44)+u) := by (om955 ii)
- have f46 : (0 ≤ 5+(-((e+u)/8)) ∨ 0 ≤ (-6)+((e+u)/8)) := by (om955 ii)
- have f47 : (0 ≤ 10+(-((r-e)/2)) ∨ 0 ≤ (-11)+((r-e)/2)) := by (om955 ii)
- have f48 : (0 ≤ (-1)+(-(χ/2)) ∨ 0 ≤ (χ/2)) := by (om955 ii)
- have f49 : (0 ≤ 21+(-k) ∨ 0 ≤ (-22)+k) := by (om955 ii)
- have f50 : (0 ≤ 23+(-r) ∨ 0 ≤ (-24)+r) := by (om955 ii)
- have f51 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by (om955 ii)
- have f52 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by (om955 ii)
+ have f0 : 0 ≤ i := by clear * - ii;omega
+ have f1 : 0 ≤ b := by clear * - bn;omega
+ have f2 : 0 ≤ v := by clear * - vn;omega
+ have f3 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+ have f4 : 0 ≤ 1+(-e) := by clear * - eu;omega
+ have f5 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+ have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+ have f7 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+ have f8 : 0 ≤ a := by clear * - an;omega
+ have f9 : 0 ≤ z := by clear * - zn;omega
+ have f10 : 0 ≤ (32)*(g/32)+(-g) := by clear * - gd;omega
+ have f11 : 0 ≤ (-32)*(z/32)+z := by clear * - zd;omega
+ have f12 : 0 ≤ (32)*(z/32)+(-z) := by clear * - zd;omega
+ have f13 : 0 ≤ 1+(-(g/32))+(2)*(((g-z)/32)/2)+(z/32) := by clear * - gd zd;omega
+ have f14 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+ have f15 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+ have f16 : 0 ≤ 1+D := by clear * - lo;omega
+ have f17 : 0 ≤ (-8)*((e+u)/8)+e+u := by clear * - tw;omega
+ have f18 : 0 ≤ 1+(8)*((e+u)/8)+(-e)+(-u) := by clear * - tw;omega
+ have f19 : 0 ≤ 2+D+(8)*((e+u)/8)+(-2)*e+(-u) := by clear * - tw en eu lo;omega
+ have f20 : 0 ≤ (-4458)*(((g-z)/32)/2)+(-1600)*((e+u)/8)+(-4458)*(z/32)+d+(200)*e+(200)*u := by clear * - pay zd;omega
+ have f21 : 0 ≤ i+r+(-2)*xx := by clear * - xu;omega
+ have f22 : 0 ≤ y0 := by clear * - yn;omega
+ have f23 : 0 ≤ 1+(-y0) := by clear * - yu;omega
+ have f24 : 0 ≤ (2)*(χ/2)+(-χ) := by clear * - xe;omega
+ have f25 : 0 ≤ (-2)*(χ/2)+χ := by clear * - xe;omega
+ have f26 : 0 ≤ 1+χ+xx := by clear * - xl;omega
+ have f27 : 0 ≤ (-2)*(xx/2)+xx := by clear * - xn;omega
+ have f28 : (0 ≤ (-xx) ∨ (0 ≤ (-g)+xx ∨ (0 ≤ (2)*(xx/2)+(-xx) ∨ 0 ≤ (-1)+(-χ)+(-xx)))) := by clear * - odd;omega
+ have f29 : (0 ≤ (-D)+a+(-e)+(2)*g+(-r)+(-u)+(-w)+(4)*xx+(-y0)+z ∨ 0 ≤ a+(-χ)+(-e)+g+(-r)+(-w)+(4)*xx+(-y0)+z) := by clear * - tie;omega
+ have f30 : (0 ≤ (-a)+χ+e+(-g)+r+w+(-4)*xx+y0+(-z) ∨ 0 ≤ (-D)+χ+g+(-u)) := by clear * - tie;omega
+ have f31 : 0 ≤ (-32)+g := by clear * - ge gd;omega
+ have f32 : 0 ≤ (-1)+(g/32) := by clear * - ge gd;omega
+ have f33 : 0 ≤ (-z) := by clear * - zz;omega
+ have f34 : 0 ≤ e+(-i) := by clear * - ge no;omega
+ have f35 : 0 ≤ e+(-v) := by clear * - ve vn iv ii en;omega
+ have f36 : (0 ≤ (-g)+r ∨ 0 ≤ i+(2)*r+(-4)*v+(-w)) := by clear * - wv;omega
+ have f37 : 0 ≤ a+(2)*g+(-r)+(-w) := by clear * - wm;omega
+ have f38 : 0 ≤ (-a)+(-2)*g+r+w := by clear * - wm;omega
+ have f39 : 0 ≤ 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by clear * - wp;omega
+ have f40 : 0 ≤ (-1)+(-141)*D+(-141)*χ+(-d)+(520)*e+(241)*g+(-948)*i+(-341)*k+(-661)*r+(1211)*v+(325)*w+(129)*z := by clear * - bad;omega
+ have f41 : (0 ≤ 6+(-xx) ∨ 0 ≤ (-7)+xx) := by clear * - ii;omega
+ have f42 : (0 ≤ (-3)+(-(χ/2)) ∨ 0 ≤ 2+(χ/2)) := by clear * - ii;omega
+ have f43 : (0 ≤ (-(((g-z)/32)/2)) ∨ 0 ≤ (-1)+(((g-z)/32)/2)) := by clear * - ii;omega
+ have f44 : (0 ≤ 3+(-(xx/2)) ∨ 0 ≤ (-4)+(xx/2)) := by clear * - ii;omega
+ have f45 : (0 ≤ 43+(-u) ∨ 0 ≤ (-44)+u) := by clear * - ii;omega
+ have f46 : (0 ≤ 5+(-((e+u)/8)) ∨ 0 ≤ (-6)+((e+u)/8)) := by clear * - ii;omega
+ have f47 : (0 ≤ 10+(-((r-e)/2)) ∨ 0 ≤ (-11)+((r-e)/2)) := by clear * - ii;omega
+ have f48 : (0 ≤ (-1)+(-(χ/2)) ∨ 0 ≤ (χ/2)) := by clear * - ii;omega
+ have f49 : (0 ≤ 21+(-k) ∨ 0 ≤ (-22)+k) := by clear * - ii;omega
+ have f50 : (0 ≤ 23+(-r) ∨ 0 ≤ (-24)+r) := by clear * - ii;omega
+ have f51 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by clear * - ii;omega
+ have f52 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by clear * - ii;omega
  exact cert (.branch 11 (.branch 5 (.branch 2 (.branch 1 (.leaf (χ/2)) (.leaf D)) (.branch 3 (.leaf (g/32)) (.branch 4 (.leaf (((g-z)/32)/2)) (.leaf ((r-e)/2))))) (.branch 8 (.branch 6 (.leaf ((e+u)/8)) (.branch 7 (.leaf (xx/2)) (.leaf (z/32)))) (.branch 9 (.leaf a) (.branch 10 (.leaf b) (.leaf χ))))) (.branch 17 (.branch 14 (.branch 12 (.leaf d) (.branch 13 (.leaf e) (.leaf g))) (.branch 15 (.leaf i) (.branch 16 (.leaf k) (.leaf r)))) (.branch 20 (.branch 18 (.leaf u) (.branch 19 (.leaf v) (.leaf w))) (.branch 21 (.leaf xx) (.branch 22 (.leaf y0) (.leaf z)))))) ⟨⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨f3,⟨f4,f5⟩⟩⟩,⟨⟨f6,⟨f7,f8⟩⟩,⟨⟨f9,f10⟩,⟨f11,f12⟩⟩⟩⟩,⟨⟨⟨f13,⟨f14,f15⟩⟩,⟨f16,⟨f17,f18⟩⟩⟩,⟨⟨f19,⟨f20,f21⟩⟩,⟨⟨f22,f23⟩,⟨f24,f25⟩⟩⟩⟩⟩,⟨⟨⟨⟨f26,⟨f27,f28⟩⟩,⟨f29,⟨f30,f31⟩⟩⟩,⟨⟨f32,⟨f33,f34⟩⟩,⟨⟨f35,f36⟩,⟨f37,f38⟩⟩⟩⟩,⟨⟨⟨f39,⟨f40,f41⟩⟩,⟨⟨f42,f43⟩,⟨f44,f45⟩⟩⟩,⟨⟨f46,⟨f47,f48⟩⟩,⟨⟨f49,f50⟩,⟨f51,f52⟩⟩⟩⟩⟩⟩
 end F74L1
 namespace F74B0
@@ -558,25 +557,25 @@ theorem row (ft:Frame 5 0 i b v k r e w g a z u n D)
  have gp:0<g:=by omega
  have sg:2*r-w+2*i-4*v≤uhd i v r w g:=by unfold uhd;rw [if_neg gp.ne'];exact le_max_right _ _
  by_contra! bad
- have f0 : 0 ≤ i := by (om955 ii)
- have f1 : 0 ≤ b := by (om955 bn)
- have f2 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
- have f3 : 0 ≤ 1+(-e) := by (om955 eu)
- have f4 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
- have f5 : 0 ≤ z := by (om955 zn)
- have f6 : 0 ≤ (32)*(z/32)+(-z) := by (om955 zd)
- have f7 : 0 ≤ 1+(-(g/32))+(2)*(((g-z)/32)/2)+(z/32) := by (om955 gd zd)
- have f8 : 0 ≤ 1+(8)*((e+u)/8)+(-e)+(-u) := by (om955 tw)
- have f9 : 0 ≤ 2+D+(8)*((e+u)/8)+(-2)*e+(-u) := by (om955 tw en eu lo)
- have f10 : 0 ≤ (-4458)*(((g-z)/32)/2)+(-1600)*((e+u)/8)+(-4458)*(z/32)+d+(200)*e+(200)*u := by (om955 pay zd)
- have f11 : 0 ≤ i+r+(-2)*xx := by (om955 xu)
- have f12 : 0 ≤ 1+χ+xx := by (om955 xl)
- have f13 : 0 ≤ (-32)+g := by (om955 ge gd)
- have f14 : 0 ≤ (-1)+(g/32) := by (om955 ge gd)
- have f15 : 0 ≤ (uhd i v r w g)+(-2)*i+(-2)*r+(4)*v+w := by (om955 sg)
- have f16 : 0 ≤ (-g)+r := by (om955 gr)
- have f17 : 0 ≤ i+r+(-w) := by (om955 wi)
- have f18 : 0 ≤ (-1)+(-D)+(-88)*(uhd i v r w g)+(13)*b+(-78)*χ+(-d)+(85)*e+(101)*g+(-389)*i+(-201)*k+(-86)*r+(573)*v+(68)*w := by (om955 bad)
+ have f0 : 0 ≤ i := by clear * - ii;omega
+ have f1 : 0 ≤ b := by clear * - bn;omega
+ have f2 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+ have f3 : 0 ≤ 1+(-e) := by clear * - eu;omega
+ have f4 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+ have f5 : 0 ≤ z := by clear * - zn;omega
+ have f6 : 0 ≤ (32)*(z/32)+(-z) := by clear * - zd;omega
+ have f7 : 0 ≤ 1+(-(g/32))+(2)*(((g-z)/32)/2)+(z/32) := by clear * - gd zd;omega
+ have f8 : 0 ≤ 1+(8)*((e+u)/8)+(-e)+(-u) := by clear * - tw;omega
+ have f9 : 0 ≤ 2+D+(8)*((e+u)/8)+(-2)*e+(-u) := by clear * - tw en eu lo;omega
+ have f10 : 0 ≤ (-4458)*(((g-z)/32)/2)+(-1600)*((e+u)/8)+(-4458)*(z/32)+d+(200)*e+(200)*u := by clear * - pay zd;omega
+ have f11 : 0 ≤ i+r+(-2)*xx := by clear * - xu;omega
+ have f12 : 0 ≤ 1+χ+xx := by clear * - xl;omega
+ have f13 : 0 ≤ (-32)+g := by clear * - ge gd;omega
+ have f14 : 0 ≤ (-1)+(g/32) := by clear * - ge gd;omega
+ have f15 : 0 ≤ (uhd i v r w g)+(-2)*i+(-2)*r+(4)*v+w := by clear * - sg;omega
+ have f16 : 0 ≤ (-g)+r := by clear * - gr;omega
+ have f17 : 0 ≤ i+r+(-w) := by clear * - wi;omega
+ have f18 : 0 ≤ (-1)+(-D)+(-88)*(uhd i v r w g)+(13)*b+(-78)*χ+(-d)+(85)*e+(101)*g+(-389)*i+(-201)*k+(-86)*r+(573)*v+(68)*w := by clear * - bad;omega
  exact cert (.branch 9 (.branch 4 (.branch 2 (.branch 1 (.leaf D) (.leaf (g/32))) (.branch 3 (.leaf (((g-z)/32)/2)) (.leaf (uhd i v r w g)))) (.branch 6 (.branch 5 (.leaf ((e+u)/8)) (.leaf (z/32))) (.branch 7 (.leaf b) (.branch 8 (.leaf χ) (.leaf d))))) (.branch 14 (.branch 11 (.branch 10 (.leaf e) (.leaf g)) (.branch 12 (.leaf i) (.branch 13 (.leaf k) (.leaf r)))) (.branch 16 (.branch 15 (.leaf u) (.leaf v)) (.branch 17 (.leaf w) (.branch 18 (.leaf xx) (.leaf z)))))) ⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,⟨f7,f8⟩⟩⟩⟩,⟨⟨⟨f9,f10⟩,⟨f11,⟨f12,f13⟩⟩⟩,⟨⟨f14,f15⟩,⟨f16,⟨f17,f18⟩⟩⟩⟩⟩
 end F74B0
 namespace F74B1
@@ -609,24 +608,24 @@ theorem row (ft:Frame 5 0 i b v k r e w g a z u n D)
  have gp:0<g:=by omega
  have sg:2*r-w+2*i-4*v≤uhd i v r w g:=by unfold uhd;rw [if_neg gp.ne'];exact le_max_right _ _
  by_contra! bad
- have f0 : 0 ≤ i := by (om955 ii)
- have f1 : 0 ≤ b := by (om955 bn)
- have f2 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
- have f3 : 0 ≤ 1+(-e) := by (om955 eu)
- have f4 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
- have f5 : 0 ≤ (32)*(z/32)+(-z) := by (om955 zd)
- have f6 : 0 ≤ 1+(-(g/32))+(2)*(((g-z)/32)/2)+(z/32) := by (om955 gd zd)
- have f7 : 0 ≤ 1+D := by (om955 lo)
- have f8 : 0 ≤ 1+(8)*((e+u)/8)+(-e)+(-u) := by (om955 tw)
- have f9 : 0 ≤ (-4458)*(((g-z)/32)/2)+(-1600)*((e+u)/8)+(-4458)*(z/32)+d+(200)*e+(200)*u := by (om955 pay zd)
- have f10 : 0 ≤ i+r+(-2)*xx := by (om955 xu)
- have f11 : 0 ≤ 1+χ+xx := by (om955 xl)
- have f12 : 0 ≤ (-32)+g := by (om955 ge gd)
- have f13 : 0 ≤ (-1)+(g/32) := by (om955 ge gd)
- have f14 : 0 ≤ (-z) := by (om955 zz)
- have f15 : 0 ≤ (-g)+r := by (om955 gr)
- have f16 : 0 ≤ i+r+(-w) := by (om955 wi)
- have f17 : 0 ≤ (-1)+(-141)*D+(-141)*χ+(-d)+(520)*e+(241)*g+(-948)*i+(-341)*k+(-661)*r+(1211)*v+(325)*w+(129)*z := by (om955 bad)
+ have f0 : 0 ≤ i := by clear * - ii;omega
+ have f1 : 0 ≤ b := by clear * - bn;omega
+ have f2 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+ have f3 : 0 ≤ 1+(-e) := by clear * - eu;omega
+ have f4 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+ have f5 : 0 ≤ (32)*(z/32)+(-z) := by clear * - zd;omega
+ have f6 : 0 ≤ 1+(-(g/32))+(2)*(((g-z)/32)/2)+(z/32) := by clear * - gd zd;omega
+ have f7 : 0 ≤ 1+D := by clear * - lo;omega
+ have f8 : 0 ≤ 1+(8)*((e+u)/8)+(-e)+(-u) := by clear * - tw;omega
+ have f9 : 0 ≤ (-4458)*(((g-z)/32)/2)+(-1600)*((e+u)/8)+(-4458)*(z/32)+d+(200)*e+(200)*u := by clear * - pay zd;omega
+ have f10 : 0 ≤ i+r+(-2)*xx := by clear * - xu;omega
+ have f11 : 0 ≤ 1+χ+xx := by clear * - xl;omega
+ have f12 : 0 ≤ (-32)+g := by clear * - ge gd;omega
+ have f13 : 0 ≤ (-1)+(g/32) := by clear * - ge gd;omega
+ have f14 : 0 ≤ (-z) := by clear * - zz;omega
+ have f15 : 0 ≤ (-g)+r := by clear * - gr;omega
+ have f16 : 0 ≤ i+r+(-w) := by clear * - wi;omega
+ have f17 : 0 ≤ (-1)+(-141)*D+(-141)*χ+(-d)+(520)*e+(241)*g+(-948)*i+(-341)*k+(-661)*r+(1211)*v+(325)*w+(129)*z := by clear * - bad;omega
  exact cert (.branch 9 (.branch 4 (.branch 2 (.branch 1 (.leaf D) (.leaf (g/32))) (.branch 3 (.leaf (((g-z)/32)/2)) (.leaf ((e+u)/8)))) (.branch 6 (.branch 5 (.leaf (z/32)) (.leaf b)) (.branch 7 (.leaf χ) (.branch 8 (.leaf d) (.leaf e))))) (.branch 13 (.branch 11 (.branch 10 (.leaf g) (.leaf i)) (.branch 12 (.leaf k) (.leaf r))) (.branch 15 (.branch 14 (.leaf u) (.leaf v)) (.branch 16 (.leaf w) (.branch 17 (.leaf xx) (.leaf z)))))) ⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,⟨f7,f8⟩⟩⟩⟩,⟨⟨⟨f9,f10⟩,⟨f11,f12⟩⟩,⟨⟨f13,f14⟩,⟨f15,⟨f16,f17⟩⟩⟩⟩⟩
 end F74B1
 theorem uCD4 (ft:Frame 5 0 i b v k r e w g a z u n D)
@@ -667,10 +666,441 @@ theorem uCD4 (ft:Frame 5 0 i b v k r e w g a z u n D)
           F74L1.row ft tw nd no pol src mid strong pay near cuts ge zz ve wm wp (.inl gr) (.inl gr)⟩
    obtain ⟨un,np,nv⟩:=strong gp (by omega) (by omega)
    have lo:=(nd un np gp).1
-   exact ⟨help0 (by om955 un ord zz) (by om955 gr ii lo np) (by om955 ge gr) un np nv,
-          help1 (by om955 un ord zz) (by om955 gr ii lo np) (by om955 ge gr) un np nv⟩
+   exact ⟨help0 (by clear * - un ord zz;omega) (by clear * - gr ii lo np;omega) (by clear * - ge gr;omega) un np nv,
+          help1 (by clear * - un ord zz;omega) (by clear * - gr ii lo np;omega) (by clear * - ge gr;omega) un np nv⟩
  · exact ⟨help0 kn lg vr un np nv0,
           help1 kn lg vr un np nv0⟩
  · exact ⟨F74L0.row ft tw nd no pol src mid strong pay near cuts ge zz ve wm wp (.inr wv) (.inr va),
           F74L1.row ft tw nd no pol src mid strong pay near cuts ge zz ve wm wp (.inr wv) (.inr va)⟩
+variable {d₁ d₂:ℤ}
+namespace F75A
+open ugQ
+private def tbl : Lean.RArray Formula := (.branch 35 (.branch 17 (.branch 8 (.branch 4 (.branch 2 (.branch 1 (.leaf (.le (.num 0) (.var 0))) (.leaf (.le (.num 0) (.var 1)))) (.branch 3 (.leaf (.le (.num 0) (.add (.var 0) (.neg (.var 1))))) (.leaf (.le (.num 0) (.var 2))))) (.branch 6 (.branch 5 (.leaf (.le (.num 0) (.add (.add (.num 1) (.neg (.var 0))) (.neg (.var 2))))) (.leaf (.le (.num 0) (.var 3)))) (.branch 7 (.leaf (.le (.num 0) (.add (.num 1) (.neg (.var 3))))) (.leaf (.le (.num 0) (.var 4)))))) (.branch 12 (.branch 10 (.branch 9 (.leaf (.le (.num 0) (.var 5))) (.leaf (.le (.num 0) (.var 6)))) (.branch 11 (.leaf (.le (.num 0) (.add (.add (.var 4) (.neg (.var 3))) (.mulL (-2) (.var 7))))) (.leaf (.le (.num 0) (.add (.add (.neg (.var 4)) (.var 3)) (.mulL (2) (.var 7))))))) (.branch 14 (.branch 13 (.leaf (.le (.num 0) (.var 7))) (.leaf (.le (.num 0) (.add (.var 8) (.var 0))))) (.branch 15 (.leaf (.le (.num 0) (.add (.add (.add (.add (.mulL (2) (.var 8)) (.neg (.var 9))) (.mulL (3) (.var 0))) (.neg (.var 1))) (.mulL (-4) (.var 2))))) (.branch 16 (.leaf (.le (.num 0) (.add (.var 10) (.mulL (-32) (.var 11))))) (.leaf (.le (.num 0) (.add (.neg (.var 10)) (.mulL (32) (.var 11)))))))))) (.branch 26 (.branch 21 (.branch 19 (.branch 18 (.leaf (.le (.num 0) (.add (.var 6) (.mulL (-32) (.var 12))))) (.leaf (.le (.num 0) (.add (.neg (.var 6)) (.mulL (32) (.var 12)))))) (.branch 20 (.leaf (.le (.num 0) (.add (.add (.var 11) (.neg (.var 12))) (.mulL (-2) (.var 13))))) (.leaf (.le (.num 0) (.add (.add (.add (.num 1) (.neg (.var 11))) (.var 12)) (.mulL (2) (.var 13))))))) (.branch 23 (.branch 22 (.leaf (.le (.num 0) (.add (.add (.add (.add (.var 8) (.neg (.var 4))) (.var 9)) (.var 6)) (.neg (.var 14))))) (.leaf (.le (.num 0) (.add (.add (.add (.add (.neg (.var 8)) (.var 4)) (.neg (.var 9))) (.neg (.var 6))) (.var 14))))) (.branch 24 (.leaf (.le (.num 0) (.add (.add (.var 3) (.var 14)) (.mulL (-8) (.var 15))))) (.branch 25 (.leaf (.le (.num 0) (.add (.add (.add (.num 1) (.neg (.var 3))) (.neg (.var 14))) (.mulL (8) (.var 15))))) (.leaf (.le (.num 0) (.add (.add (.add (.add (.num 2) (.mulL (-2) (.var 3))) (.var 16)) (.neg (.var 14))) (.mulL (8) (.var 15))))))))) (.branch 30 (.branch 28 (.branch 27 (.leaf (.le (.num 0) (.add (.add (.var 17) (.mulL (-2) (.var 12))) (.mulL (-2) (.var 13))))) (.leaf (.le (.num 0) (.var 18)))) (.branch 29 (.leaf (.le (.num 0) (.add (.add (.var 4) (.var 0)) (.mulL (-2) (.var 18))))) (.leaf (.le (.num 0) (.add (.num 1) (.neg (.var 19))))))) (.branch 32 (.branch 31 (.leaf (.le (.num 0) (.add (.var 20) (.mulL (-2) (.var 21))))) (.leaf (.le (.num 0) (.add (.neg (.var 20)) (.mulL (2) (.var 21)))))) (.branch 33 (.leaf (.le (.num 0) (.add (.add (.num 1) (.var 20)) (.var 18)))) (.branch 34 (.leaf (.le (.num 0) (.add (.var 18) (.mulL (-2) (.var 22))))) (.leaf (.le (.num 0) (.add (.add (.num 1) (.neg (.var 18))) (.mulL (2) (.var 22))))))))))) (.branch 53 (.branch 44 (.branch 39 (.branch 37 (.branch 36 (.leaf (.alt (.le (.num 0) (.add (.add (.add (.add (.add (.add (.add (.add (.var 4) (.var 3)) (.var 9)) (.neg (.var 10))) (.neg (.var 6))) (.neg (.var 5))) (.var 20)) (.mulL (-4) (.var 18))) (.var 19))) (.le (.num 0) (.add (.add (.add (.var 10) (.neg (.var 16))) (.neg (.var 14))) (.var 20))))) (.leaf (.alt (.le (.num 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.var 4) (.var 3)) (.var 9)) (.mulL (-2) (.var 10))) (.var 16)) (.neg (.var 6))) (.neg (.var 5))) (.var 14)) (.mulL (-4) (.var 18))) (.var 19))) (.le (.num 0) (.add (.add (.add (.neg (.var 10)) (.var 16)) (.var 14)) (.neg (.var 20))))))) (.branch 38 (.leaf (.le (.num 0) (.var 10))) (.leaf (.le (.num 0) (.neg (.var 10)))))) (.branch 41 (.branch 40 (.leaf (.le (.num 0) (.add (.add (.var 4) (.neg (.var 9))) (.var 0)))) (.leaf (.alt (.le (.num 0) (.var 9)) (.le (.num 0) (.add (.var 8) (.var 9)))))) (.branch 42 (.leaf (.alt (.le (.num 0) (.neg (.var 2))) (.both (.le (.num 0) (.add (.neg (.num 2)) (.var 4))) (.le (.num 0) (.neg (.var 9)))))) (.branch 43 (.leaf (.alt (.le (.num 0) (.add (.add (.add (.var 8) (.neg (.var 4))) (.var 9)) (.var 16))) (.le (.num 0) (.add (.add (.add (.neg (.var 8)) (.var 4)) (.neg (.var 9))) (.var 16))))) (.leaf (.alt (.le (.num 0) (.neg (.var 9))) (.alt (.le (.num 0) (.add (.neg (.num 1)) (.var 0))) (.le (.num 0) (.add (.neg (.num 2)) (.var 5)))))))))) (.branch 48 (.branch 46 (.branch 45 (.leaf (.alt (.le (.num 0) (.neg (.var 3))) (.le (.num 0) (.add (.neg (.var 0)) (.neg (.var 2)))))) (.leaf (.le (.num 0) (.var 17)))) (.branch 47 (.leaf (.le (.num 0) (.add (.add (.var 8) (.var 9)) (.var 0)))) (.leaf (.le (.num 0) (.var 23))))) (.branch 50 (.branch 49 (.leaf (.le (.num 0) (.add (.add (.add (.mulL (2) (.var 3)) (.mulL (2) (.var 14))) (.mulL (-16) (.var 15))) (.var 24)))) (.leaf (.le (.num 0) (.add (.num 2) (.var 24))))) (.branch 51 (.leaf (.le (.num 0) (.add (.add (.add (.mulL (2) (.var 3)) (.var 16)) (.var 14)) (.mulL (-8) (.var 15))))) (.branch 52 (.leaf (.le (.num 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.neg (.num 1)) (.mulL (-54) (.var 8))) (.mulL (-19) (.var 4))) (.mulL (19) (.var 3))) (.mulL (16) (.var 9))) (.mulL (27) (.var 10))) (.mulL (-108) (.var 0))) (.mulL (38) (.var 1))) (.mulL (108) (.var 2))) (.mulL (-174) (.var 17))) (.mulL (12) (.var 6))) (.mulL (-19) (.var 20))) (.mulL (-27) (.var 24))) (.mulL (-19) (.var 23))))) (.leaf (.alt (.le (.num 0) (.neg (.var 21))) (.le (.num 0) (.add (.neg (.num 1)) (.var 21)))))))))) (.branch 62 (.branch 57 (.branch 55 (.branch 54 (.leaf (.alt (.le (.num 0) (.add (.neg (.num 1)) (.neg (.var 13)))) (.le (.num 0) (.var 13)))) (.leaf (.alt (.le (.num 0) (.neg (.var 8))) (.le (.num 0) (.add (.neg (.num 1)) (.var 8)))))) (.branch 56 (.leaf (.alt (.le (.num 0) (.add (.neg (.num 1)) (.neg (.var 15)))) (.le (.num 0) (.var 15)))) (.leaf (.alt (.le (.num 0) (.neg (.var 2))) (.le (.num 0) (.add (.neg (.num 1)) (.var 2))))))) (.branch 59 (.branch 58 (.leaf (.alt (.le (.num 0) (.neg (.var 9))) (.le (.num 0) (.add (.neg (.num 1)) (.var 9))))) (.leaf (.alt (.le (.num 0) (.neg (.var 4))) (.le (.num 0) (.add (.neg (.num 1)) (.var 4)))))) (.branch 60 (.leaf (.alt (.le (.num 0) (.add (.neg (.num 1)) (.neg (.var 21)))) (.le (.num 0) (.var 21)))) (.branch 61 (.leaf (.alt (.le (.num 0) (.neg (.var 22))) (.le (.num 0) (.add (.neg (.num 1)) (.var 22))))) (.leaf (.alt (.le (.num 0) (.add (.num 1) (.neg (.var 7)))) (.le (.num 0) (.add (.neg (.num 2)) (.var 7))))))))) (.branch 66 (.branch 64 (.branch 63 (.leaf (.alt (.le (.num 0) (.neg (.var 15))) (.le (.num 0) (.add (.neg (.num 1)) (.var 15))))) (.leaf (.alt (.le (.num 0) (.add (.num 2) (.neg (.var 16)))) (.le (.num 0) (.add (.neg (.num 3)) (.var 16)))))) (.branch 65 (.leaf (.alt (.le (.num 0) (.add (.num 3) (.neg (.var 7)))) (.le (.num 0) (.add (.neg (.num 4)) (.var 7))))) (.leaf (.alt (.le (.num 0) (.neg (.var 3))) (.le (.num 0) (.add (.neg (.num 1)) (.var 3))))))) (.branch 68 (.branch 67 (.leaf (.alt (.le (.num 0) (.add (.num 3) (.neg (.var 16)))) (.le (.num 0) (.add (.neg (.num 4)) (.var 16))))) (.leaf (.alt (.le (.num 0) (.add (.neg (.num 1)) (.neg (.var 20)))) (.le (.num 0) (.var 20))))) (.branch 69 (.leaf (.alt (.le (.num 0) (.add (.neg (.num 3)) (.neg (.var 21)))) (.le (.num 0) (.add (.num 2) (.var 21))))) (.branch 70 (.leaf (.alt (.le (.num 0) (.add (.num 4) (.neg (.var 18)))) (.le (.num 0) (.add (.neg (.num 5)) (.var 18))))) (.leaf (.alt (.le (.num 0) (.add (.num 1) (.neg (.var 8)))) (.le (.num 0) (.add (.neg (.num 2)) (.var 8))))))))))))
+private theorem cert (c:Int.Internal.Linear.Context) (h:present c tbl) : False :=
+ sumFalse c tbl
+  (.step 35 (.step 53 (.step 43 (.sum 20 18 0xe006a00c660dc6209c5e5745a0405600c4c0984609c3a264367042803c2203c200dc1c09c101340c05c0408400) (.step 43 (.sum 19 19 0x1801a806330dc62138bd5d168302b0244e098981e118122007c3a3886cc10a00e1101c201b8381f0408a0605c04) (.sum 19 19 0x1801a806330dc62138bd5d1683c2b0244e098981e118122007c3a3886cc10a00e1101c201b838450302e0206400))) (.step 59 (.step 43 (.step 54 (.step 55 (.sum 24 19 0x85006e04e06c011c661d8c6214cc5e17845cbe545a19644c04284610a440042c3a10a43010a42c1c8c1c07ac12042c1008540c0404080d0c04) (.sum 15 13 0x507680dc21b082b0c4a108c910161f0c3a185c30a8608140c)) (.step 44 (.sum 19 17 0x4c076018cc371884e2f5745a260b0101582226098464c880990f84e1d0dc1c07824270402e0208400) (.sum 19 18 0x2603b1b06c018cc371884e2f5745a6c0b0461582226098464c880990f84e1d03c12138204d0309a0259400))) (.step 43 (.step 44 (.step 54 (.sum 19 17 0x4c076100d8031986e3109c5eae8b44c1602226098464c880990f84e1d11c1c0782427040820301c04) (.sum 22 19 0x7006ca401a802c6610f1882fc5e1ad168390585481582644e0e91300984609910009c3a5210d014c2402f07009c1038102053c04)) (.sum 12 3 0x858856c06)) (.step 60 (.step 61 (.step 62 (.sum 20 21 0x5807c2f07ac907600c660dc6209c5e5745a1605608c4a160465844064c3e1643a0b4300b42c1341c17c161b4122c40c0340819406) (.sum 21 20 0x6c03e2041ea6e0ec00c6606e30027178ae8b4210562222704f1284208c844404de1f0850e83685440c16432060d90202680815400)) (.step 54 (.sum 19 17 0x4c076100d8031986e3109c5eae8b4261582226098464c880990f84e1d11c1c078244d030820301c04) (.step 41 (.sum 23 19 0x2601e84c03c05806cd200d40111983623104c45e1600a41c31302622204c44057086824109818212004c1e0808381310502c202098400) (.sum 19 17 0x4c076018cc371884e2f5745a130ac1014c2226098464c880990f84e1d0dc1c078244d0302e0208400)))) (.sum 19 17 0x38078018cc371884e2f5745a0f0ac0913832260784638884091003e1d0dc1c03824450302e0206400)))) (.step 54 (.step 55 (.sum 19 16 0x260ed301b8143600c661b8c427178722e5745a1b898270f04e1809c2c198380f048220406c04) (.step 43 (.sum 26 20 0x2601d86c006e03601b3c9006a001119806c46001311780ac056052313004c43c0ae10d00d842a6e41098108424037307806c41c092106012441400b1010040400) (.step 43 (.step 44 (.sum 26 19 0x980761b001bbc9006a001119806c460013117812405806c015811844e052313004c43c0ae10d00d842a6e41098108424037307800c40e06c1020098404) (.sum 12 3 0x858856c06)) (.step 44 (.step 41 (.sum 26 22 0x2301d86c006eec401a800446601b118004c45e04a816000605606a814811e44e04f313000604601190f000643a00610d82b843403610a9ad042604090900d6c1e0019020098404) (.sum 26 22 0x1b001b80d806ca6401a800446601b118004c45e05c016004c05603e014c0d805202c313004c04601310e81304360ae10d00d842a48410980bc424024307806c41c00b1010040400)) (.sum 26 20 0x2601d86c006e08c01b3c9006a001119806c4600131178198058052313004c43c0ae10d00d842a6e41098108424037307811841c09210601244141121018080402))))) (.step 41 (.step 43 (.sum 23 18 0x4c03b0d806cd200d40111983623104c45e0800ac6c01483862604c43c57086824109818212004c1e1308301310504c202118400) (.step 43 (.sum 23 19 0x2601d86c03669006a0088cc1b11882622f0d80563600a41011383862604c43c57086824109818212004c1e03083003105020206098404) (.step 57 (.sum 23 18 0x4c03b0400721b00d9a401a80223306c4620988bc6c01483862604c43c57086824109818212004c1e1308301310504c202118400) (.step 62 (.sum 19 16 0x980f84c1d80c392486c018cc371884e2f5745a6c0a4371304e1e09c30138580f0489a0223400) (.sum 26 22 0x1b001f008c076ec401a800446601b118004c45e00181581aa052047913813cc4c001811804643c00190e80184360ae10d00d842a6b41098102424035b07812a40c0019020098404))))) (.step 44 (.step 55 (.sum 21 16 0x1c83b3901b8038cc28c620e62f09f1720a8b428c4c0e61e0730c0398582341c056090590202c80811c00) (.sum 26 19 0x980761b001bbc9006a001119806c4600131178124058046014c124052052313004c43c0ae10d00d842a6e4109810842403730781b040802610102c8400)) (.sum 23 18 0x4c03b0d806cd200d40111983623104c45e3600b010014c26029070c4c098878ae10d04821303042400983c1310304c2022c8400)))))) (.step 42 (.step 53 (.sum 22 19 0x2a006a00719828c620731780b45c4151681c8540eb1301c8460730b15042802b0880ac2008d07039418073050164080590102e400) (.step 54 (.step 55 (.sum 19 16 0x980dc0a1b006330dc62138bc39172ba2d098542e898261184e181342c1983835048220406c04) (.step 44 (.step 41 (.sum 26 18 0x1b001ba99006a001119806c460013117812405801301501b00520461138148c4c01301182b843402310a921042602f1090090c1e0031038098404) (.sum 24 19 0x47806e08f06cae006a008466090c62047c6009845e12705809805403705312705217044c09804657043400942c0574240d841c058404080400)) (.sum 26 20 0x1b001b823006ca6401a800446601b118004c45e066016004c054052313004c0460ae10d008c42a48410980bc424024307811841c09210601244141121018080402))) (.step 41 (.sum 19 17 0x2306c018cc27188223009c5eae8b406151b0291744c1308c210c84e1603418038280f0489a0223400) (.step 44 (.step 55 (.sum 21 16 0x72037007198518c41cc5e13e2e415168390a84544c0e4230730c0728582341c13a090590202c80811c00) (.sum 26 19 0x6c006ea6401a800446601b118004c45e049016004c054046014c124052052313004c0460ae10d008c42a48410980bc42402430781b040802610102c8400)) (.sum 19 16 0x360d8031986e3109c5eae8b4d81604c2a08053130a45d1304c2309c2c07824270309a0259400))))) (.step 53 (.sum 23 18 0x2a00350034660698c40731801ca2f04f45c4148b41d51301c823039432072858a810a00aa1101542008c8380b102016202023400) (.step 52 (.step 40 (.step 43 (.step 55 (.step 63 (.step 36 (.sum 21 20 0x4c3f4c01b8048cc364621322f073172b88b40c85011a260261204c88009c3a132180730b06c8380e41204e080270302c80803c00) (.sum 24 21 0x5807e29006e81006a00446606c46204c45e02305001ec4c0580480a44400524382b843405243000642a15042603642400ac1e06941c00640a00c40802f404)) (.step 64 (.step 44 (.sum 21 15 0x981f8048cc364621322f0a5172b88b42605808c281711304c08c2642c1a60e0390480c81017c04) (.sum 15 9 0x108080dc317042c0c30185830586090c06)) (.step 44 (.sum 20 18 0x70800c07e014661b4621345e0c45cae45a0f8580b0502744c0c0460744003c380c42c1b41c03c140b40400c00) (.step 65 (.sum 20 18 0xf882070800c07e014661b4621345e0c45cae45a0b0502744c0c0460744003c380c42c1b41c03c140b40400c00) (.step 66 (.step 36 (.sum 21 21 0x98840e0403001b8048cc364621322f03b172b88b40c85011a260261204c88009c3a0c21803b0b06c8380e41404e080270302c80811c00) (.sum 26 21 0xd80840118208124080f2401a800446601b118804c45e06c016011805601c31300d804804911000924380ae10d00d842a6e4109810842403730780924140261010236400)) (.sum 21 15 0x98210048cc364621322f0a5172b88b40605808c281711304c08c2642c1a60e0390484c81817c04)))))) (.step 41 (.step 67 (.step 58 (.sum 15 8 0x110c41d20370c641898211920c1414) (.step 59 (.sum 26 20 0xf201d800c0741b001bbc9006a001119806c460013117811805606c0148148c4c08c11001e443e04610e02b843403610a9b9042604210900dcc1e0491030098404) (.sum 13 3 0x221a0ecc3c))) (.sum 26 18 0x1302186c006ef2401a800446601b118004c45e04601581b005205231302b843403610a9b9042604210900dcc1e09210601244140261010118400)) (.step 44 (.sum 26 21 0x6c006e86401a8040068001119806c460013117812405801b015004c05200b0140148c4c01b011802043e0ae10d006c42a384109809c42401c307806c41c00b1010040400) (.sum 26 19 0x6c006ef2401a800446601b118004c45e06c016011805303f8148148c4c01311000264380ae10d00d842a6e41098108424037307812440c02610102a2400)))) (.step 43 (.step 59 (.step 44 (.step 55 (.step 63 (.step 36 (.sum 20 21 0xd87e460769806e014661b4621345e0345cae45a0d8580a8560d848364402343e0dc3a1343005c2c1b41c02c1a074120dc100b404) (.sum 26 21 0x19407e27801ba9b006a0031198144462039117808c056005713019404809e110013c43820a10d013c43001610a8cb042603a1090065c1e046107005840a02c10200b0404)) (.sum 21 15 0x981f8048cc364621322f0a5172b88b42605808c281711304c08c2642c1a60e0390480c81017c04)) (.sum 15 7 0x41da0370c6420b031304230c3e)) (.sum 12 3 0x858856c06)) (.step 55 (.sum 21 16 0x2603b4c01b8048cc364621322f0a5172b88b4118501b2260990f04c8602642c1a60e0390480c81017c04) (.step 44 (.sum 27 21 0x144006edf600d401a01a0006233014446001c88bc0db01600e402b011805407b3898046011801a21f082843402e0854bec1098100212017dc1e023083804f103805820400b0404) (.sum 12 3 0x858856c06)))) (.step 44 (.step 55 (.step 63 (.step 36 (.sum 21 20 0x4c3f4c01b8048cc364621322f073172b88b40985804c2b0321404689809848132200270e84c8601cc2c1b20e0390482c80803c00) (.sum 24 21 0x5807e29006e81006a00446606c46204c45e02305001ec4c0580480a44400524382b843405243000642a15042603642400ac1e06941c00640a00c40802f404)) (.sum 21 15 0x981f8048cc364621322f0a5172b88b42605808c281711304c08c2642c1a60e0390480c81017c04)) (.sum 25 21 0x6c006ecc803502001a00088cc06c46002622f01011702480b008c054016028052313011808c04043e15c21a01310a942084c07c42402860f01b107001881c02c404)) (.step 55 (.step 64 (.sum 15 9 0x108080dc317042c0c30185830586090c06) (.step 65 (.sum 23 18 0x1304104c080d200d40111983623104c45e0580a01c31302622002643857086824109818212004c1e0d88380990501620201a400) (.step 54 (.step 66 (.step 36 (.sum 21 21 0x98840e0403001b8190d8024661b231099178368b95c45a04c2b08d130130902644004e1d0610c01d8583641c0720a0270302c80805400) (.sum 19 17 0x1084011040420018364006a070b0041200a2000c3802854810980a120141e02838030503e0301402)) (.sum 21 15 0x98210048cc364621322f0a5172b88b40605808c281711304c08c2642c1a60e0390484c81817c04)) (.sum 20 19 0x4c06e3286c5006a014661b4621345e8645a520581b44c1344009c382843409c3009c2c02c2406c1c09c0c1fc0481c00)))) (.step 54 (.step 67 (.step 59 (.sum 18 18 0x81d8406e061b2006a081600c4c05100143e030e00c2e030a90426030900c1e030700c0c110180c02) (.sum 13 3 0x221a0ecc3c)) (.sum 26 19 0x4c0861b001b823006cf2401a800446601b118004c45e0660160148c4c0ae10d00d842a6e41098108424037307811841c09210601244141121018080402)) (.sum 20 15 0x4906c0146611c6209c601345eae45a6c058030502e44c13046134321342c0741226404b2400)))))) (.step 55 (.step 63 (.step 36 (.sum 23 20 0x390fce401b8032330a24620e48bc1bb1720a22d06944c0390901c91000e61d0724300ab8582570701520901cc100398180c90202760203cc00) (.step 68 (.sum 26 21 0x27808801601fa9b006a00311981444620391178151c4c016012027844004f10f813c43820a10d005842a32c10980e8424019707811841c03910300b040802c101008c400) (.sum 15 8 0x211021fa0370c4a109030f06180c0a))) (.step 64 (.sum 15 7 0x42020370850186030b060b0c12) (.step 54 (.step 69 (.sum 23 18 0x260450980800580d9a401a80223306c4620988bc0b11703862604c44057086824109818212004c1e0d883813105016202014400) (.sum 23 18 0x2604502606cd200d40111983623104c45e0540a01c31302622004c43857086824109818212004c1e0d48381310300420402e404)) (.step 56 (.sum 20 18 0x30801007e6c0704606c014661b4621345eae45a2b44c100460344001c381042c01c140441211c0c2640444c00) (.step 70 (.sum 14 6 0x62338702140c1c7020c02) (.sum 20 18 0x4608c030801007e014661b4621345eae45a2b44c100460344001c381042c01c140441211c0c6c40826404b0c00)))))) (.step 54 (.step 44 (.sum 25 21 0x6c006e01603660401a81180d000446603623001311780808b812405804902a00e014029189809204602321f0ae10d008c85495042603b212012b0780d883802c404) (.step 67 (.step 59 (.sum 18 18 0x81d8406e061b2006a081600c4c05100143e030e00c2e030a90426030900c1e030700c0c110180c02) (.sum 13 3 0x221a0ecc3c)) (.sum 26 19 0x4c0861b001b823006cf2401a800446601b118004c45e0660160148c4c0ae10d00d842a6e41098108424037307811841c09210601244141121018080402))) (.step 41 (.sum 19 17 0xc06e460d803198423105c60138bd5d169b0291744c1308c270c842160341803828090489a0223400) (.step 44 (.sum 27 21 0x144006edf600d401a01a0006233014446001c88bc0db016008c02a013c05207b3898046011801a21f082843402e0854bec1098100212017dc1e023083802c102005820201c8400) (.sum 24 19 0x47806e1b906cae006a008466044c62093c6009845e36005807705308f05217044c09804657043409843200942c05742408f40c130404590400)))))) (.step 41 (.step 55 (.sum 21 16 0x720370e41a0038cc28c620e62f09f1720a8b411852146260730f0398601cc2c11a0e02b0480981016404) (.step 54 (.sum 25 20 0x13003702301b33200d4098068002233011918804c8c004c45e05e62601310f057086804c42a50821301f10900a183c08c41c09820c026105010080c00c404) (.sum 19 20 0x460d9001a8583400c661b8c427179ba2d040546c0a447130202305c3c40868110b012120341803828210309a0223400))) (.step 44 (.sum 25 18 0x27600d41c806800623305111881c88bc05845c07202c03901482a38980e443c41421a06c109812084800dc1e08c20e02c1020160808170400) (.sum 25 18 0x27600d41c806800623305111881c88bc05845c05802c03901482a38980e443c41421a06c109812084800dc1e08c20e0391030160808170400)))))))
+  h (by decide +kernel)
+theorem row (ft:Frame 5 0 i b v k r e w g a z u n D)
+ (tw:(e+u)%8 ≤ 1)
+ (nd:u=0 → 0<n → 0<g → n-n%2 ≤ D ∧ (D+e≤0 ∨ 8∣D+2*e))
+ (no:0<g → i≤e) (pol:g=0 → w≤0 ∨ 1≤ i ∨ 2≤ a) (src:g=0 → e=1 → i+v=0)
+ (mid:Middle69 i v k r e w g a)
+ (strong:0<g → r+i<2*g → w+r<a+2*g → u=0 ∧ 0<n ∧
+   (a+2*g-w-r≤n ∨ 2*g-r-i≤2*n))
+ (pay1:(g-z)/32-((g-z)/32)%2+2*(z/32)≤d₁)
+ (pay2:-2*((e+u)%8)≤d₂)
+ (near:u=0 → 0<n → 0<g → (n+e)%8≤1 ∧
+  8*((n+e)/8-((n+e)/8)%2)-2*e≤d₂)
+ (cuts:ush i r e w g a z u D χ)
+ (g0:g=0) (wi:w≤r+i) (zero:w<0 → -w≤k) (z3:v=1 → 2≤r∧w≤0∧(w<0 → 1-w≤k)) (zl:-(k-r+w)≤D ∨ k-r+w≤D) :
+ 0≤54*k+19*r-19*e-16*w-27*g+108*i-38*b-108*v+19*χ+174*d₁+19*uhd i v r w g-12*z+27*d₂ := by
+ obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft
+ obtain ⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩:=st
+ norm_num at ord gd zd
+ obtain ⟨xx,y0,xn,xu,yn,yu,xe,xl,odd,tie⟩:=cuts
+ dsimp only at tie
+ have sn:0≤uhd i v r w g:=by unfold uhd;split <;> simp
+ have sm0:=mid.small g0
+ by_contra! bad
+ have f0 : 0 ≤ i := by clear * - ii;omega
+ have f1 : 0 ≤ b := by clear * - bn;omega
+ have f2 : 0 ≤ i+(-b) := by clear * - bi;omega
+ have f3 : 0 ≤ v := by clear * - vn;omega
+ have f4 : 0 ≤ (1)+(-i)+(-v) := by clear * - iv;omega
+ have f5 : 0 ≤ e := by clear * - en;omega
+ have f6 : 0 ≤ (1)+(-e) := by clear * - eu;omega
+ have f7 : 0 ≤ r := by clear * - rn;omega
+ have f8 : 0 ≤ a := by clear * - an;omega
+ have f9 : 0 ≤ z := by clear * - zn;omega
+ have f10 : 0 ≤ r+(-e)+(-2)*((r-e)/2) := by clear * - er;omega
+ have f11 : 0 ≤ (-r)+e+(2)*((r-e)/2) := by clear * - er;omega
+ have f12 : 0 ≤ ((r-e)/2) := by clear * - er rn en eu;omega
+ have f13 : 0 ≤ k+i := by clear * - ki;omega
+ have f14 : 0 ≤ (2)*k+(-w)+(3)*i+(-b)+(-4)*v := by clear * - so;omega
+ have f15 : 0 ≤ g+(-32)*(g/32) := by clear * - gd;omega
+ have f16 : 0 ≤ (-g)+(32)*(g/32) := by clear * - gd;omega
+ have f17 : 0 ≤ z+(-32)*(z/32) := by clear * - zd;omega
+ have f18 : 0 ≤ (-z)+(32)*(z/32) := by clear * - zd;omega
+ have f19 : 0 ≤ (g/32)+(-(z/32))+(-2)*(((g-z)/32)/2) := by clear * - gd zd;omega
+ have f20 : 0 ≤ (1)+(-(g/32))+(z/32)+(2)*(((g-z)/32)/2) := by clear * - gd zd;omega
+ have f21 : 0 ≤ k+(-r)+w+z+(-u) := by clear * - ord;omega
+ have f22 : 0 ≤ (-k)+r+(-w)+(-z)+u := by clear * - ord;omega
+ have f23 : 0 ≤ e+u+(-8)*((e+u)/8) := by clear * - tw;omega
+ have f24 : 0 ≤ (1)+(-e)+(-u)+(8)*((e+u)/8) := by clear * - tw;omega
+ have f25 : 0 ≤ (2)+(-2)*e+D+(-u)+(8)*((e+u)/8) := by clear * - tw en eu lo;omega
+ have f26 : 0 ≤ d₁+(-2)*(z/32)+(-2)*(((g-z)/32)/2) := by clear * - pay1 zd;omega
+ have f27 : 0 ≤ xx := by clear * - xn;omega
+ have f28 : 0 ≤ r+i+(-2)*xx := by clear * - xu;omega
+ have f29 : 0 ≤ (1)+(-y0) := by clear * - yu;omega
+ have f30 : 0 ≤ χ+(-2)*(χ/2) := by clear * - xe;omega
+ have f31 : 0 ≤ (-χ)+(2)*(χ/2) := by clear * - xe;omega
+ have f32 : 0 ≤ (1)+χ+xx := by clear * - xl;omega
+ have f33 : 0 ≤ xx+(-2)*(xx/2) := by clear * - xn;omega
+ have f34 : 0 ≤ (1)+(-xx)+(2)*(xx/2) := by clear * - xn;omega
+ have f35 : (0 ≤ r+e+w+(-g)+(-z)+(-a)+χ+(-4)*xx+y0 ∨ 0 ≤ g+(-D)+(-u)+χ) := by clear * - tie;omega
+ have f36 : (0 ≤ r+e+w+(-2)*g+D+(-z)+(-a)+u+(-4)*xx+y0 ∨ 0 ≤ (-g)+D+u+(-χ)) := by clear * - tie;omega
+ have f37 : 0 ≤ g := by clear * - g0;omega
+ have f38 : 0 ≤ (-g) := by clear * - g0;omega
+ have f39 : 0 ≤ r+(-w)+i := by clear * - wi;omega
+ have f40 : (0 ≤ w ∨ 0 ≤ k+w) := by clear * - zero;omega
+ have f41 : (0 ≤ (-v) ∨ (0 ≤ (-2)+r ∧ 0 ≤ (-w))) := by clear * - z3 vn iv ii;omega
+ have f42 : (0 ≤ k+(-r)+w+D ∨ 0 ≤ (-k)+r+(-w)+D) := by clear * - zl;omega
+ have f43 : (0 ≤ (-w) ∨ (0 ≤ (-1)+i ∨ 0 ≤ (-2)+a)) := by clear * - pol g0;omega
+ have f44 : (0 ≤ (-e) ∨ 0 ≤ (-i)+(-v)) := by clear * - src g0 eu;omega
+ have f45 : 0 ≤ d₁ := by clear * - pay1 g0 gd zd zn;omega
+ have f46 : 0 ≤ k+w+i := by clear * - zero ki ii;omega
+ have f47 : 0 ≤ (uhd i v r w g) := by clear * - sn;omega
+ have f48 : 0 ≤ (2)*e+(2)*u+(-16)*((e+u)/8)+d₂ := by clear * - pay2;omega
+ have f49 : 0 ≤ (2)+d₂ := by clear * - pay2 tw;omega
+ have f50 : 0 ≤ (2)*e+D+u+(-8)*((e+u)/8) := by clear * - tw en eu lo;omega
+ have f51 : 0 ≤ (-1)+(-54)*k+(-19)*r+(19)*e+(16)*w+(27)*g+(-108)*i+(38)*b+(108)*v+(-174)*d₁+(12)*z+(-19)*χ+(-27)*d₂+(-19)*(uhd i v r w g) := by clear * - bad;omega
+ have f52 : (0 ≤ (-(χ/2)) ∨ 0 ≤ (-1)+(χ/2)) := by clear * - ii;omega
+ have f53 : (0 ≤ (-1)+(-(((g-z)/32)/2)) ∨ 0 ≤ (((g-z)/32)/2)) := by clear * - ii;omega
+ have f54 : (0 ≤ (-k) ∨ 0 ≤ (-1)+k) := by clear * - ii;omega
+ have f55 : (0 ≤ (-1)+(-((e+u)/8)) ∨ 0 ≤ ((e+u)/8)) := by clear * - ii;omega
+ have f56 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by clear * - ii;omega
+ have f57 : (0 ≤ (-w) ∨ 0 ≤ (-1)+w) := by clear * - ii;omega
+ have f58 : (0 ≤ (-r) ∨ 0 ≤ (-1)+r) := by clear * - ii;omega
+ have f59 : (0 ≤ (-1)+(-(χ/2)) ∨ 0 ≤ (χ/2)) := by clear * - ii;omega
+ have f60 : (0 ≤ (-(xx/2)) ∨ 0 ≤ (-1)+(xx/2)) := by clear * - ii;omega
+ have f61 : (0 ≤ (1)+(-((r-e)/2)) ∨ 0 ≤ (-2)+((r-e)/2)) := by clear * - ii;omega
+ have f62 : (0 ≤ (-((e+u)/8)) ∨ 0 ≤ (-1)+((e+u)/8)) := by clear * - ii;omega
+ have f63 : (0 ≤ (2)+(-D) ∨ 0 ≤ (-3)+D) := by clear * - ii;omega
+ have f64 : (0 ≤ (3)+(-((r-e)/2)) ∨ 0 ≤ (-4)+((r-e)/2)) := by clear * - ii;omega
+ have f65 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by clear * - ii;omega
+ have f66 : (0 ≤ (3)+(-D) ∨ 0 ≤ (-4)+D) := by clear * - ii;omega
+ have f67 : (0 ≤ (-1)+(-χ) ∨ 0 ≤ χ) := by clear * - ii;omega
+ have f68 : (0 ≤ (-3)+(-(χ/2)) ∨ 0 ≤ (2)+(χ/2)) := by clear * - ii;omega
+ have f69 : (0 ≤ (4)+(-xx) ∨ 0 ≤ (-5)+xx) := by clear * - ii;omega
+ have f70 : (0 ≤ (1)+(-k) ∨ 0 ≤ (-2)+k) := by clear * - ii;omega
+ exact cert (.branch 12 (.branch 6 (.branch 3 (.branch 1 (.leaf i) (.branch 2 (.leaf b) (.leaf v))) (.branch 4 (.leaf e) (.branch 5 (.leaf r) (.leaf a)))) (.branch 9 (.branch 7 (.leaf z) (.branch 8 (.leaf ((r-e)/2)) (.leaf k))) (.branch 10 (.leaf w) (.branch 11 (.leaf g) (.leaf (g/32)))))) (.branch 18 (.branch 15 (.branch 13 (.leaf (z/32)) (.branch 14 (.leaf (((g-z)/32)/2)) (.leaf u))) (.branch 16 (.leaf ((e+u)/8)) (.branch 17 (.leaf D) (.leaf d₁)))) (.branch 21 (.branch 19 (.leaf xx) (.branch 20 (.leaf y0) (.leaf χ))) (.branch 23 (.branch 22 (.leaf (χ/2)) (.leaf (xx/2))) (.branch 24 (.leaf (uhd i v r w g)) (.leaf d₂)))))) ⟨⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,f7⟩⟩⟩,⟨⟨⟨f8,f9⟩,⟨f10,f11⟩⟩,⟨⟨f12,f13⟩,⟨f14,⟨f15,f16⟩⟩⟩⟩⟩,⟨⟨⟨⟨f17,f18⟩,⟨f19,f20⟩⟩,⟨⟨f21,f22⟩,⟨f23,⟨f24,f25⟩⟩⟩⟩,⟨⟨⟨f26,f27⟩,⟨f28,f29⟩⟩,⟨⟨f30,f31⟩,⟨f32,⟨f33,f34⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨f35,f36⟩,⟨f37,f38⟩⟩,⟨⟨f39,f40⟩,⟨f41,⟨f42,f43⟩⟩⟩⟩,⟨⟨⟨f44,f45⟩,⟨f46,f47⟩⟩,⟨⟨f48,f49⟩,⟨f50,⟨f51,f52⟩⟩⟩⟩⟩,⟨⟨⟨⟨f53,f54⟩,⟨f55,f56⟩⟩,⟨⟨f57,f58⟩,⟨f59,⟨f60,f61⟩⟩⟩⟩,⟨⟨⟨f62,f63⟩,⟨f64,f65⟩⟩,⟨⟨f66,f67⟩,⟨f68,⟨f69,f70⟩⟩⟩⟩⟩⟩⟩
+end F75A
+namespace F75B
+open ugQ
+private def tbl : Lean.RArray Formula := (.branch 8 (.branch 4 (.branch 2 (.branch 1 (.leaf (.le (.num 0) (.var 0))) (.leaf (.le (.num 0) (.add (.var 0) (.neg (.var 1)))))) (.branch 3 (.leaf (.le (.num 0) (.add (.add (.num 1) (.neg (.var 0))) (.neg (.var 2))))) (.leaf (.le (.num 0) (.add (.num 1) (.neg (.var 3))))))) (.branch 6 (.branch 5 (.leaf (.le (.num 0) (.add (.add (.add (.add (.mulL (2) (.var 4)) (.neg (.var 5))) (.mulL (3) (.var 0))) (.neg (.var 1))) (.mulL (-4) (.var 2))))) (.leaf (.le (.num 0) (.add (.neg (.var 6)) (.mulL (32) (.var 7)))))) (.branch 7 (.leaf (.le (.num 0) (.add (.add (.var 8) (.var 0)) (.mulL (-2) (.var 9))))) (.leaf (.le (.num 0) (.add (.add (.num 1) (.var 10)) (.var 9))))))) (.branch 12 (.branch 10 (.branch 9 (.leaf (.le (.num 0) (.add (.neg (.num 32)) (.var 6)))) (.leaf (.le (.num 0) (.neg (.var 11))))) (.branch 11 (.leaf (.le (.num 0) (.add (.var 8) (.neg (.var 6))))) (.leaf (.le (.num 0) (.add (.add (.var 8) (.neg (.var 5))) (.var 0)))))) (.branch 14 (.branch 13 (.leaf (.le (.num 0) (.add (.add (.add (.add (.mulL (-2) (.var 8)) (.var 5)) (.mulL (-2) (.var 0))) (.mulL (4) (.var 2))) (.var 12)))) (.leaf (.le (.num 0) (.add (.add (.num 1) (.var 13)) (.neg (.var 7)))))) (.branch 15 (.leaf (.le (.num 0) (.add (.num 2) (.var 14)))) (.leaf (.le (.num 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.neg (.num 1)) (.mulL (-54) (.var 4))) (.mulL (-19) (.var 8))) (.mulL (19) (.var 3))) (.mulL (16) (.var 5))) (.mulL (27) (.var 6))) (.mulL (-108) (.var 0))) (.mulL (38) (.var 1))) (.mulL (108) (.var 2))) (.mulL (-174) (.var 13))) (.mulL (12) (.var 11))) (.mulL (-19) (.var 10))) (.mulL (-27) (.var 14))) (.mulL (-19) (.var 12)))))))))
+private theorem cert (c:Int.Internal.Linear.Context) (h:present c tbl) : False :=
+ sumFalse c tbl
+  (.sum 23 16 0x1083c361072b820d09841808082c4f10503020908fc1013081c13103015e050d840813080c9810102c201384400)
+  h (by decide +kernel)
+theorem row (ft:Frame 5 0 i b v k r e w g a z u n D)
+ (tw:(e+u)%8 ≤ 1)
+ (nd:u=0 → 0<n → 0<g → n-n%2 ≤ D ∧ (D+e≤0 ∨ 8∣D+2*e))
+ (no:0<g → i≤e) (pol:g=0 → w≤0 ∨ 1≤ i ∨ 2≤ a) (src:g=0 → e=1 → i+v=0)
+ (mid:Middle69 i v k r e w g a)
+ (strong:0<g → r+i<2*g → w+r<a+2*g → u=0 ∧ 0<n ∧
+   (a+2*g-w-r≤n ∨ 2*g-r-i≤2*n))
+ (pay1:(g-z)/32-((g-z)/32)%2+2*(z/32)≤d₁)
+ (pay2:-2*((e+u)%8)≤d₂)
+ (near:u=0 → 0<n → 0<g → (n+e)%8≤1 ∧
+  8*((n+e)/8-((n+e)/8)%2)-2*e≤d₂)
+ (cuts:ush i r e w g a z u D χ)
+ (ge:4≤g) (zz:z=0) (ve:v=1 → e=1) (gr:g≤r) (far:2*g≤w+r∨2*g-i≤r) (fd:5*g≤4*r∨2*g≤w+r)
+ (wi:w≤r+i) (wc:w≤2*r+i) (away:2*g≤r+i ∨ a+2*g≤w+r) :
+ 0≤54*k+19*r-19*e-16*w-27*g+108*i-38*b-108*v+19*χ+174*d₁+19*uhd i v r w g-12*z+27*d₂ := by
+ obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft
+ obtain ⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩:=st
+ norm_num at ord gd zd
+ obtain ⟨xx,y0,xn,xu,yn,yu,xe,xl,odd,tie⟩:=cuts
+ dsimp only at tie
+ have sn:0≤uhd i v r w g:=by unfold uhd;split <;> simp
+ have gp:0<g:=by omega
+ have sg:2*r-w+2*i-4*v≤uhd i v r w g:=by unfold uhd;rw [if_neg gp.ne'];exact le_max_right _ _
+ by_contra! bad
+ have f0 : 0 ≤ i := by clear * - ii;omega
+ have f1 : 0 ≤ i+(-b) := by clear * - bi;omega
+ have f2 : 0 ≤ (1)+(-i)+(-v) := by clear * - iv;omega
+ have f3 : 0 ≤ (1)+(-e) := by clear * - eu;omega
+ have f4 : 0 ≤ (2)*k+(-w)+(3)*i+(-b)+(-4)*v := by clear * - so;omega
+ have f5 : 0 ≤ (-g)+(32)*(g/32) := by clear * - gd;omega
+ have f6 : 0 ≤ r+i+(-2)*xx := by clear * - xu;omega
+ have f7 : 0 ≤ (1)+χ+xx := by clear * - xl;omega
+ have f8 : 0 ≤ (-32)+g := by clear * - ge gd;omega
+ have f9 : 0 ≤ (-z) := by clear * - zz;omega
+ have f10 : 0 ≤ r+(-g) := by clear * - gr;omega
+ have f11 : 0 ≤ r+(-w)+i := by clear * - wi;omega
+ have f12 : 0 ≤ (-2)*r+w+(-2)*i+(4)*v+(uhd i v r w g) := by clear * - sg;omega
+ have f13 : 0 ≤ (1)+d₁+(-(g/32)) := by clear * - pay1 zz gd;omega
+ have f14 : 0 ≤ (2)+d₂ := by clear * - pay2 tw;omega
+ have f15 : 0 ≤ (-1)+(-54)*k+(-19)*r+(19)*e+(16)*w+(27)*g+(-108)*i+(38)*b+(108)*v+(-174)*d₁+(12)*z+(-19)*χ+(-27)*d₂+(-19)*(uhd i v r w g) := by clear * - bad;omega
+ exact cert (.branch 7 (.branch 3 (.branch 1 (.leaf i) (.branch 2 (.leaf b) (.leaf v))) (.branch 5 (.branch 4 (.leaf e) (.leaf k)) (.branch 6 (.leaf w) (.leaf g)))) (.branch 11 (.branch 9 (.branch 8 (.leaf (g/32)) (.leaf r)) (.branch 10 (.leaf xx) (.leaf χ))) (.branch 13 (.branch 12 (.leaf z) (.leaf (uhd i v r w g))) (.branch 14 (.leaf d₁) (.leaf d₂))))) ⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,f7⟩⟩⟩,⟨⟨⟨f8,f9⟩,⟨f10,f11⟩⟩,⟨⟨f12,f13⟩,⟨f14,f15⟩⟩⟩⟩
+end F75B
+namespace F75L
+open ugQ
+private def tbl : Lean.RArray Formula := (.branch 47 (.branch 23 (.branch 11 (.branch 5 (.branch 2 (.branch 1 (.leaf (.le (.num 0) (.var 0))) (.leaf (.le (.num 0) (.var 1)))) (.branch 3 (.leaf (.le (.num 0) (.add (.var 0) (.neg (.var 1))))) (.branch 4 (.leaf (.le (.num 0) (.var 2))) (.leaf (.le (.num 0) (.add (.add (.num 1) (.neg (.var 0))) (.neg (.var 2)))))))) (.branch 8 (.branch 6 (.leaf (.le (.num 0) (.var 3))) (.branch 7 (.leaf (.le (.num 0) (.add (.num 1) (.neg (.var 3))))) (.leaf (.le (.num 0) (.var 4))))) (.branch 9 (.leaf (.le (.num 0) (.var 5))) (.branch 10 (.leaf (.le (.num 0) (.add (.add (.var 6) (.neg (.var 3))) (.mulL (-2) (.var 7))))) (.leaf (.le (.num 0) (.add (.add (.neg (.var 6)) (.var 3)) (.mulL (2) (.var 7))))))))) (.branch 17 (.branch 14 (.branch 12 (.leaf (.le (.num 0) (.add (.add (.add (.add (.mulL (2) (.var 8)) (.neg (.var 9))) (.mulL (3) (.var 0))) (.neg (.var 1))) (.mulL (-4) (.var 2))))) (.branch 13 (.leaf (.le (.num 0) (.add (.var 10) (.mulL (-32) (.var 11))))) (.leaf (.le (.num 0) (.add (.neg (.var 10)) (.mulL (32) (.var 11))))))) (.branch 15 (.leaf (.le (.num 0) (.add (.var 5) (.mulL (-32) (.var 12))))) (.branch 16 (.leaf (.le (.num 0) (.add (.neg (.var 5)) (.mulL (32) (.var 12))))) (.leaf (.le (.num 0) (.add (.add (.add (.num 1) (.neg (.var 11))) (.var 12)) (.mulL (2) (.var 13)))))))) (.branch 20 (.branch 18 (.leaf (.le (.num 0) (.add (.add (.add (.add (.var 8) (.neg (.var 6))) (.var 9)) (.var 5)) (.neg (.var 14))))) (.branch 19 (.leaf (.le (.num 0) (.add (.add (.add (.add (.neg (.var 8)) (.var 6)) (.neg (.var 9))) (.neg (.var 5))) (.var 14)))) (.leaf (.le (.num 0) (.add (.add (.add (.num 1) (.neg (.var 3))) (.neg (.var 14))) (.mulL (8) (.var 15))))))) (.branch 21 (.leaf (.le (.num 0) (.add (.add (.add (.add (.num 2) (.mulL (-2) (.var 3))) (.var 16)) (.neg (.var 14))) (.mulL (8) (.var 15))))) (.branch 22 (.leaf (.le (.num 0) (.add (.add (.var 17) (.mulL (-2) (.var 12))) (.mulL (-2) (.var 13))))) (.leaf (.le (.num 0) (.var 18)))))))) (.branch 35 (.branch 29 (.branch 26 (.branch 24 (.leaf (.le (.num 0) (.add (.num 1) (.neg (.var 18))))) (.branch 25 (.leaf (.le (.num 0) (.add (.var 19) (.mulL (-2) (.var 20))))) (.leaf (.le (.num 0) (.add (.neg (.var 19)) (.mulL (2) (.var 20))))))) (.branch 27 (.leaf (.le (.num 0) (.add (.add (.num 1) (.var 19)) (.var 21)))) (.branch 28 (.leaf (.le (.num 0) (.add (.var 21) (.mulL (-2) (.var 22))))) (.leaf (.le (.num 0) (.add (.add (.num 1) (.neg (.var 21))) (.mulL (2) (.var 22)))))))) (.branch 32 (.branch 30 (.leaf (.alt (.le (.num 0) (.neg (.var 21))) (.alt (.le (.num 0) (.add (.neg (.var 10)) (.var 21))) (.alt (.le (.num 0) (.add (.neg (.var 21)) (.mulL (2) (.var 22)))) (.le (.num 0) (.add (.add (.neg (.num 1)) (.neg (.var 19))) (.neg (.var 21)))))))) (.branch 31 (.leaf (.alt (.le (.num 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.neg (.var 6)) (.neg (.var 3))) (.neg (.var 9))) (.mulL (2) (.var 10))) (.neg (.var 16))) (.var 5)) (.var 4)) (.neg (.var 14))) (.mulL (4) (.var 21))) (.neg (.var 18)))) (.le (.num 0) (.add (.add (.add (.add (.add (.add (.add (.add (.neg (.var 6)) (.neg (.var 3))) (.neg (.var 9))) (.var 10)) (.var 5)) (.var 4)) (.neg (.var 19))) (.mulL (4) (.var 21))) (.neg (.var 18)))))) (.leaf (.alt (.le (.num 0) (.add (.add (.add (.add (.add (.add (.add (.add (.var 6) (.var 3)) (.var 9)) (.neg (.var 10))) (.neg (.var 5))) (.neg (.var 4))) (.var 19)) (.mulL (-4) (.var 21))) (.var 18))) (.le (.num 0) (.add (.add (.add (.var 10) (.neg (.var 16))) (.neg (.var 14))) (.var 19))))))) (.branch 33 (.leaf (.le (.num 0) (.add (.neg (.num 32)) (.var 10)))) (.branch 34 (.leaf (.le (.num 0) (.neg (.var 5)))) (.leaf (.le (.num 0) (.add (.var 3) (.neg (.var 0))))))))) (.branch 41 (.branch 38 (.branch 36 (.leaf (.le (.num 0) (.add (.var 3) (.neg (.var 2))))) (.branch 37 (.leaf (.le (.num 0) (.add (.add (.add (.neg (.var 6)) (.neg (.var 9))) (.mulL (2) (.var 10))) (.var 4)))) (.leaf (.le (.num 0) (.add (.add (.add (.var 6) (.var 9)) (.mulL (-2) (.var 10))) (.neg (.var 4))))))) (.branch 39 (.leaf (.le (.num 0) (.add (.add (.add (.add (.add (.num 2) (.mulL (4) (.var 6))) (.mulL (-2) (.var 3))) (.mulL (-5) (.var 9))) (.mulL (4) (.var 10))) (.mulL (5) (.var 0))))) (.branch 40 (.leaf (.alt (.le (.num 0) (.add (.var 6) (.neg (.var 10)))) (.le (.num 0) (.add (.add (.add (.mulL (2) (.var 6)) (.neg (.var 9))) (.var 0)) (.mulL (-4) (.var 2)))))) (.leaf (.alt (.le (.num 0) (.add (.var 6) (.neg (.var 10)))) (.alt (.le (.num 0) (.neg (.var 2))) (.both (.le (.num 0) (.add (.neg (.num 1)) (.var 4))) (.le (.num 0) (.add (.num 1) (.neg (.var 4))))))))))) (.branch 44 (.branch 42 (.leaf (.le (.num 0) (.add (.add (.add (.add (.mulL (-2) (.var 6)) (.var 9)) (.mulL (-2) (.var 0))) (.mulL (4) (.var 2))) (.var 23)))) (.branch 43 (.leaf (.le (.num 0) (.add (.add (.num 1) (.var 17)) (.neg (.var 11))))) (.leaf (.le (.num 0) (.var 23))))) (.branch 45 (.leaf (.le (.num 0) (.add (.add (.add (.mulL (2) (.var 3)) (.mulL (2) (.var 14))) (.mulL (-16) (.var 15))) (.var 24)))) (.branch 46 (.leaf (.le (.num 0) (.add (.num 2) (.var 24)))) (.leaf (.le (.num 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.neg (.num 1)) (.mulL (-54) (.var 8))) (.mulL (-19) (.var 6))) (.mulL (19) (.var 3))) (.mulL (16) (.var 9))) (.mulL (27) (.var 10))) (.mulL (-108) (.var 0))) (.mulL (38) (.var 1))) (.mulL (108) (.var 2))) (.mulL (-174) (.var 17))) (.mulL (12) (.var 5))) (.mulL (-19) (.var 19))) (.mulL (-27) (.var 24))) (.mulL (-19) (.var 23))))))))))) (.branch 71 (.branch 59 (.branch 53 (.branch 50 (.branch 48 (.leaf (.alt (.le (.num 0) (.add (.num 5) (.neg (.var 15)))) (.le (.num 0) (.add (.neg (.num 6)) (.var 15))))) (.branch 49 (.leaf (.alt (.le (.num 0) (.add (.neg (.num 4)) (.neg (.var 20)))) (.le (.num 0) (.add (.num 3) (.var 20))))) (.leaf (.alt (.le (.num 0) (.add (.num 3) (.neg (.var 22)))) (.le (.num 0) (.add (.neg (.num 4)) (.var 22))))))) (.branch 51 (.leaf (.alt (.le (.num 0) (.add (.num 12) (.neg (.var 7)))) (.le (.num 0) (.add (.neg (.num 13)) (.var 7))))) (.branch 52 (.leaf (.alt (.le (.num 0) (.neg (.var 17))) (.le (.num 0) (.add (.neg (.num 1)) (.var 17))))) (.leaf (.alt (.le (.num 0) (.add (.num 26) (.neg (.var 6)))) (.le (.num 0) (.add (.neg (.num 27)) (.var 6)))))))) (.branch 56 (.branch 54 (.leaf (.alt (.le (.num 0) (.add (.neg (.num 1)) (.neg (.var 19)))) (.le (.num 0) (.var 19)))) (.branch 55 (.leaf (.alt (.le (.num 0) (.add (.neg (.num 1)) (.neg (.var 20)))) (.le (.num 0) (.var 20)))) (.leaf (.alt (.le (.num 0) (.add (.num 22) (.neg (.var 6)))) (.le (.num 0) (.add (.neg (.num 23)) (.var 6))))))) (.branch 57 (.leaf (.alt (.le (.num 0) (.add (.num 10) (.neg (.var 7)))) (.le (.num 0) (.add (.neg (.num 11)) (.var 7))))) (.branch 58 (.leaf (.alt (.le (.num 0) (.add (.num 21) (.neg (.var 8)))) (.le (.num 0) (.add (.neg (.num 22)) (.var 8))))) (.leaf (.alt (.le (.num 0) (.add (.num 23) (.neg (.var 6)))) (.le (.num 0) (.add (.neg (.num 24)) (.var 6))))))))) (.branch 65 (.branch 62 (.branch 60 (.leaf (.alt (.le (.num 0) (.add (.num 11) (.neg (.var 7)))) (.le (.num 0) (.add (.neg (.num 12)) (.var 7))))) (.branch 61 (.leaf (.alt (.le (.num 0) (.add (.num 36) (.neg (.var 10)))) (.le (.num 0) (.add (.neg (.num 37)) (.var 10))))) (.leaf (.alt (.le (.num 0) (.neg (.var 1))) (.le (.num 0) (.add (.neg (.num 1)) (.var 1))))))) (.branch 63 (.leaf (.alt (.le (.num 0) (.add (.num 24) (.neg (.var 8)))) (.le (.num 0) (.add (.neg (.num 25)) (.var 8))))) (.branch 64 (.leaf (.alt (.le (.num 0) (.add (.num 6) (.neg (.var 15)))) (.le (.num 0) (.add (.neg (.num 7)) (.var 15))))) (.leaf (.alt (.le (.num 0) (.add (.neg (.num 5)) (.neg (.var 20)))) (.le (.num 0) (.add (.num 4) (.var 20)))))))) (.branch 68 (.branch 66 (.leaf (.alt (.le (.num 0) (.add (.num 4) (.neg (.var 22)))) (.le (.num 0) (.add (.neg (.num 5)) (.var 22))))) (.branch 67 (.leaf (.alt (.le (.num 0) (.add (.num 57) (.neg (.var 9)))) (.le (.num 0) (.add (.neg (.num 58)) (.var 9))))) (.leaf (.alt (.le (.num 0) (.add (.num 30) (.neg (.var 6)))) (.le (.num 0) (.add (.neg (.num 31)) (.var 6))))))) (.branch 69 (.leaf (.alt (.le (.num 0) (.add (.num 14) (.neg (.var 7)))) (.le (.num 0) (.add (.neg (.num 15)) (.var 7))))) (.branch 70 (.leaf (.alt (.le (.num 0) (.add (.num 1) (.neg (.var 11)))) (.le (.num 0) (.add (.neg (.num 2)) (.var 11))))) (.leaf (.alt (.le (.num 0) (.add (.num 7) (.neg (.var 15)))) (.le (.num 0) (.add (.neg (.num 8)) (.var 15)))))))))) (.branch 83 (.branch 77 (.branch 74 (.branch 72 (.leaf (.alt (.le (.num 0) (.neg (.var 13))) (.le (.num 0) (.add (.neg (.num 1)) (.var 13))))) (.branch 73 (.leaf (.alt (.le (.num 0) (.add (.num 49) (.neg (.var 8)))) (.le (.num 0) (.add (.neg (.num 50)) (.var 8))))) (.leaf (.alt (.le (.num 0) (.add (.num 73) (.neg (.var 10)))) (.le (.num 0) (.add (.neg (.num 74)) (.var 10))))))) (.branch 75 (.leaf (.alt (.le (.num 0) (.add (.num 24) (.neg (.var 7)))) (.le (.num 0) (.add (.neg (.num 25)) (.var 7))))) (.branch 76 (.leaf (.alt (.le (.num 0) (.add (.num 7) (.neg (.var 22)))) (.le (.num 0) (.add (.neg (.num 8)) (.var 22))))) (.leaf (.alt (.le (.num 0) (.add (.num 2) (.neg (.var 11)))) (.le (.num 0) (.add (.neg (.num 3)) (.var 11)))))))) (.branch 80 (.branch 78 (.leaf (.alt (.le (.num 0) (.add (.neg (.num 9)) (.neg (.var 20)))) (.le (.num 0) (.add (.num 8) (.var 20))))) (.branch 79 (.leaf (.alt (.le (.num 0) (.add (.num 19) (.neg (.var 21)))) (.le (.num 0) (.add (.neg (.num 20)) (.var 21))))) (.leaf (.alt (.le (.num 0) (.add (.num 2) (.neg (.var 23)))) (.le (.num 0) (.add (.neg (.num 3)) (.var 23))))))) (.branch 81 (.leaf (.alt (.le (.num 0) (.add (.num 63) (.neg (.var 8)))) (.le (.num 0) (.add (.neg (.num 64)) (.var 8))))) (.branch 82 (.leaf (.alt (.le (.num 0) (.add (.num 64) (.neg (.var 6)))) (.le (.num 0) (.add (.neg (.num 65)) (.var 6))))) (.leaf (.alt (.le (.num 0) (.add (.num 2) (.neg (.var 17)))) (.le (.num 0) (.add (.neg (.num 3)) (.var 17))))))))) (.branch 89 (.branch 86 (.branch 84 (.leaf (.alt (.le (.num 0) (.add (.num 15) (.neg (.var 15)))) (.le (.num 0) (.add (.neg (.num 16)) (.var 15))))) (.branch 85 (.leaf (.alt (.le (.num 0) (.add (.num 128) (.neg (.var 9)))) (.le (.num 0) (.add (.neg (.num 129)) (.var 9))))) (.leaf (.alt (.le (.num 0) (.add (.num 130) (.neg (.var 14)))) (.le (.num 0) (.add (.neg (.num 131)) (.var 14))))))) (.branch 87 (.leaf (.alt (.le (.num 0) (.add (.num 31) (.neg (.var 7)))) (.le (.num 0) (.add (.neg (.num 32)) (.var 7))))) (.branch 88 (.leaf (.alt (.le (.num 0) (.add (.num 20) (.neg (.var 15)))) (.le (.num 0) (.add (.neg (.num 21)) (.var 15))))) (.leaf (.alt (.le (.num 0) (.add (.num 41) (.neg (.var 7)))) (.le (.num 0) (.add (.neg (.num 42)) (.var 7)))))))) (.branch 92 (.branch 90 (.leaf (.alt (.le (.num 0) (.add (.num 1) (.neg (.var 13)))) (.le (.num 0) (.add (.neg (.num 2)) (.var 13))))) (.branch 91 (.leaf (.alt (.le (.num 0) (.add (.num 41) (.neg (.var 10)))) (.le (.num 0) (.add (.neg (.num 42)) (.var 10))))) (.leaf (.alt (.le (.num 0) (.add (.num 58) (.neg (.var 9)))) (.le (.num 0) (.add (.neg (.num 59)) (.var 9))))))) (.branch 93 (.leaf (.alt (.le (.num 0) (.add (.neg (.num 18)) (.neg (.var 19)))) (.le (.num 0) (.add (.num 17) (.var 19))))) (.branch 94 (.leaf (.alt (.le (.num 0) (.neg (.var 2))) (.le (.num 0) (.add (.neg (.num 1)) (.var 2))))) (.leaf (.alt (.le (.num 0) (.add (.num 13) (.neg (.var 7)))) (.le (.num 0) (.add (.neg (.num 14)) (.var 7))))))))))))
+private theorem cert (c:Int.Internal.Linear.Context) (h:present c tbl) : False :=
+ sumFalse c tbl
+  (.step 31 (.step 30 (.sum 25 20 0xc22e06911681c88b008c45682822a04f11484f089416044609162007200f83900781c84280e4212020b0686d882c0a841013c2070581030048808230400) (.step 39 (.sum 25 18 0x508b843845ad9822a0be1148fd009c04044c04c22405211085e388009803e13021a02610b81b38344384161882062f81020370809310400) (.step 47 (.step 48 (.step 51 (.sum 17 11 0x40198a0c104540624020f848682c3206170306818200c0c) (.sum 20 20 0x570669c0606805e00c5c0dc5a09c52024481183e464344e43211c2e0d4260d4241441618c100fc0e0e40c0c4080140219400)) (.step 49 (.step 29 (.sum 14 8 0x3128c42310083ca0e8c3430b0c0a) (.step 29 (.sum 13 4 0x8313101074c38) (.step 29 (.sum 15 10 0x2031106018943108620083c407430c06160c0a) (.sum 15 9 0x506018943108620083c4074b0c06160c0a)))) (.step 53 (.step 54 (.step 55 (.step 56 (.sum 16 14 0x5070805e1c4a3440142614240c162c1414101c0e1c0c1c083c060c02) (.sum 17 19 0x1c1c0c0dc606cc0312017838901c44181f310d86864342e0a1305090182c3c12220807038480c0c02)) (.step 51 (.step 40 (.sum 25 18 0x7200c040005e00c22e0a2116a0a08a81c845226c02818811181408842d2c400e42180201098100848082c1a16420b1da1030190808490400) (.step 40 (.sum 24 21 0x4d86e79b0660e406204005e001c5c028c5a8a045401cc5206205001cc4801c83e07243601cc2e00842600842404541a02cc16012c1003140c00cc04049400) (.step 57 (.sum 26 21 0x6e287216941b9c8006227b017803045c144116a0a04540e411483cd85000f712839003e39010d839042e04f709813dc2404150689204160a370405e2c0c0801018200402) (.step 58 (.sum 15 14 0x83a087220d9018a02f0850188020f921b0c32185c30986121410) (.step 59 (.sum 13 4 0x83b21d1828c0c) (.sum 22 20 0x1041db8906613018800c5c03716be0454027148040510371200dc460260f8264360270b81f41a03705820c1200f04018c0801701033c00)))))) (.sum 19 20 0xae0cd30189c02f00c5c1b8b41515826290244a1307c990d84e17074260e8484505856080bc0e188181102012020e400))) (.sum 13 3 0x41b10d4c30)) (.step 40 (.sum 25 17 0x1c806a20002f00611705108b50504540e422913601401408842d2c4004021302010901058342c84160a42061881020190808ab0400) (.step 40 (.sum 23 18 0x4c03568005e0108b836116ab822a0984521100a03e11281c223143c401a084c34109015e0d1404160e08203e1038082010d0400) (.sum 23 18 0x4c03568005e0108b836116ab822a0984521f00a03e11281c223143c401a084c34109015e0d1404160e082022102008201158400)))))) (.step 60 (.step 51 (.sum 28 18 0x834e066195005e000f45c0195458011d4568d8045400d484e00a7c4c0039448030244603a5442003903e00e4434003942e032a422046c41a063340c023a404) (.step 49 (.sum 24 20 0x366066a0006259805e00545c02dc5a059c5805f45605604e019c4c0ed44a00e4461dc4420ed03c50043814c4340ed42c0b342202dc16090c0402dc00) (.step 59 (.sum 20 21 0x78076570664c062b805e00c5c0245a0bc5809c523204e0244a13c420983e2643609c2e17422024163c4140bc0e6640c7440611404) (.sum 20 21 0x2e07826076ae066980625805e0145c15c5a05c58134560584e13448044421303e4c4361342e0b42215c16134121e40c10c0415c00)))) (.step 51 (.sum 17 4 0x43c4019a08a80c1a) (.step 48 (.step 49 (.sum 15 9 0x878a0c43128621083c587030d06160c0a) (.step 50 (.step 61 (.sum 21 20 0x2c3d15c199040c95c062220300031701b8b409c521042703d1205707cae436112190af0b81b82c4141412e08073038ec8185c406) (.step 62 (.sum 21 19 0x1041f0360f457066ae031110180018b80dc5a04e2903d1205707cae436112190af0b85c82c25c100e6070d5030828109d406) (.sum 19 19 0x6c1f0c83d57066a40c930188062e0dc5a138a47413812250983e4c86c270b94a0a03c101781cf1030c2032c404))) (.step 52 (.step 63 (.sum 21 22 0x1300fc290682b8330d0192380c4340600062e037168138a40b44811c1f2390d83486423c2e09a1304d0902e82c1a412186080630380880404400) (.sum 23 19 0x10e01f8e90341b30662dc0c800b17021e2c02fc521ef09c0131301322509bc4201307c0990d004e1708742216e8240bf0390920305f404)) (.step 40 (.sum 21 17 0x21878d983300b170878b42fc523f4280111301389014c4204c1f0990d01385c43c1618a062f90203780931400) (.step 40 (.step 64 (.step 63 (.sum 20 20 0x9c0806807e5706600c5c0dc5a09c520c050024481183e464344e43211c2e0d4260d4241441618c100fc0e0e40c014020d400) (.step 65 (.step 66 (.sum 22 19 0x64084ef0200d807e15c19800c5c03716009c521701402a4481860f9864347790c861c2e06d08840c100df0388640c04d01036400) (.step 67 (.step 68 (.step 69 (.sum 26 19 0x3e0008a01c82201838840d9819800545c021d16805f452037a140055c4c004d120029442004c0f804c434004d0b81f041a021d0580394140277020037404) (.sum 19 9 0x6008a0910c03130162501444068300b0380e0401c06)) (.step 70 (.sum 17 18 0x10118708830437820038901c44181f310d1e864342e0a1305090182c3c12220807038480c0c02) (.sum 23 19 0x10e0230b70441d20863660cc00b17021e2c02fc521ef09c0131301322509bc4201307c0990d004e1708742216e8240bf0390920305f404))) (.step 69 (.sum 25 18 0x2e4011402288603984206cc1980058b8043c5a017e2902f8140036898009c4800a62100260f804c868009c2e05ca0d010f05800681801bc04) (.sum 17 10 0x20114508206250310810782c38061a030b018300c0a)))) (.step 69 (.sum 17 11 0x40228810410800624020f8486c0c3206170306818200c0c) (.step 71 (.sum 18 5 0x2008e402280c42410800c1c) (.step 72 (.step 73 (.sum 28 18 0x270092f4b008e00b445c12fc45a0d5c45600a044c083044a02ac03e0ab043402ac42e7a5842a07a5c1e12fc41601e1c100adc40e0ec840c07bc4040820400) (.sum 25 19 0x5b0248514121b3008e00a22e08711682f88a414504e0cf22501300f826086804c42e6cc21503670786c282c035c100f5207072103087080c069402)) (.step 74 (.sum 27 20 0x378012832a02428c8047003c45c0ca88b411d115832a027005844c06d089403900f81c821a00e442e51908540a330786f020a00a0c10089881c4a21030474202085c400) (.step 75 (.sum 25 21 0x8c00960e804a6cc02380288b821c45a0b222b00611480c00a015844a05562102500f08c087021043404a21636610a81b383c21c41607420903110381b8808170400) (.step 76 (.sum 26 22 0x940026026009603a02500d809015c023800445c01b116804c4520b3014001c44c013112001444601300f813043601310b82b842a00af07812841a01d1048047c100261010124400) (.step 77 (.step 78 (.step 79 (.step 80 (.sum 20 16 0x30a00089e1189cb009800c5204c4a03c4403c420383c03c3403c2c05c1801c160140e0440601c02) (.step 81 (.step 83 (.sum 27 20 0xff3814c834e28008684f005045c10e08b4d98115037ea2934e0850058d894234f11809801f04c0434026085c3fcf0987f9e1201b341a1ac78200fdb0385f020223da400) (.sum 22 18 0x360298218a2300273370980031700dc580271585745408c13824c4a1171082483c0b90d024c2c06d0881741815901813404)) (.step 84 (.sum 23 18 0x200541c80a27ed1380211706c22d5704541308a492e14056625014c462198842b20f0a261a0acc2c0578343610582c2021b0400) (.step 83 (.sum 16 11 0x10a880a6089e0c520c44142614240c1614100c0a0c02) (.sum 27 19 0x10e0029831c0514b7089c00508b810e1160d9822a02f845228330a00b2113073f62508a6c46319d88439fa0f08bb61a0e7ec2c10e084403670682f820202f8400))))) (.sum 23 18 0xe44f0ab09c94a1300071701462d10545400809c0c51281762101c83c0728680730b00ea0c028c1602981c04101808602014400)) (.step 85 (.step 82 (.step 80 (.step 83 (.sum 23 21 0x6800a6a1c13855c2680422e0d845aae08a82611486002804bc4828707c2af0c8a1e170d04261a08480af068a020b1b3c101f081c42f030082010d0400) (.sum 22 20 0x36029a290a40982802609c0031700dc58a0115009c5206c1380844805f1080983e0270b81b422051068134160070382e40c02d02067406)) (.step 81 (.step 86 (.sum 26 20 0xc5002b08700a0bb1827117309a00a117043845a6cc11502f84521cc01381f044c0127120bb183e22e70c8bb1c2e03670698a04142747040b6840e8da70305f0404) (.sum 15 14 0x185630a2813882684270c48188840f8a19142e382450406072406)) (.sum 25 18 0x1d5a14807e8a205f04e000b1700878b5060454017e2902f814000889802fc48017c1f00bf0b8106834043c16008e08015d030037808073400))) (.sum 22 18 0x342ab660a40151708745a16315806c5200d1304044a0711081303e1310d01342e0350908dc1614d0386c40c0c301041400)) (.step 82 (.sum 26 18 0x2882a9ff60a4039027000345c0145168039456880115009a05000aa138021c4c00e512008d44200e40f803942e028908811041a00bd030072404) (.step 87 (.sum 22 19 0x680aed982900545c21d16858c5601b1480344c1011281c44204c0f84c43404d0b80d4260350908dc1614d0385f40c0c301041400) (.step 88 (.sum 23 19 0x8d82c21c0571b30a40058b810f16017e290f784e0098980991284de2100983e04c8680270b843a1111b41405f81c7490310920305f404) (.step 89 (.sum 26 22 0xff002c80c70b010e02b81b30a4000b170043c5800bf1481cc05000b3130009c48066b10800983e00990d0009c2e021d089fe042003fd0700ff41a018f048003c0c017d01002fc00) (.sum 27 19 0x162c02c805a22e12fc45a1ab88ad3801150050226083044a05fd8840ab00f855821a02ac42e58b08540b1707813820d12fc41615b881c3b210303de2020820400))))))) (.sum 22 16 0x2ac26b3f09801317079c5a15715b0f45401113045c4a0d910855c3000706079c161170384dc0c0c701034400)))))))))) (.step 63 (.sum 22 18 0x1c82015807e15e1a20a06600d1705145a0e51488e0500a3128394300ad0982b42419b058074100a30380e40c02f01077400) (.step 90 (.sum 23 15 0x35c2d03904051007e4140cc00d17028a2c0394561340a00aa13810e260c64420728602890884c206072404) (.step 69 (.sum 17 3 0x22d201140c1a) (.step 71 (.sum 18 5 0x2008e402280c42410800c1c) (.sum 26 18 0xc3c023818008a156020002445c0f311682ac456008113022c44a00a31082ac43061e10a8187c1e00310603cc41608b103826c40c06310101a0400)))))) (.step 64 (.step 65 (.step 91 (.step 69 (.sum 17 10 0x2011450800624020f848682c3206170306818200c0c) (.sum 25 18 0x14516da0008a0d9833000b1700878b402fc52047428021512817c88c014c42004c1f00990d001385c0d0418021e0b03dd030037808087400)) (.step 68 (.sum 17 14 0x12111e0801428031301890303e621a3d0c8685c4c141a081b03058102c06) (.step 69 (.sum 21 9 0x60b69004500c220070a200c4c01e2400b1101283401c12) (.sum 17 10 0x20114508206250310810782c38061a030b018300c0a)))) (.step 69 (.sum 17 11 0x40228810410800624020f8486c0c3206170306818200c0c) (.step 71 (.sum 18 5 0x2008e402280c42410800c1c) (.step 92 (.step 76 (.sum 17 9 0x28b8804c03120107c243406170306818200c0c) (.step 78 (.step 81 (.sum 20 12 0x48a20789c900980285000c4c0444a02c4401c420183c01c3401c2c04c18) (.sum 22 18 0x82288f709ce5c26000c5c03716857454027148040510af128264460d71082f83c0e50d02fc2c0690600dc160170101b400)) (.step 80 (.sum 26 18 0x4022e05d80a0528827003845c17a116a61045410a11486a005004f01380d844c05df12852883e14a30b8130c1a2351058288c101e83030084402) (.step 81 (.sum 26 18 0x22e62e18a00a221c0282ec609c00a117043845a6cc11502f84522da014073004e07c1130049c482ec60f8bb1c2e03670689d1c102b270305f0404) (.step 82 (.step 83 (.sum 23 20 0x157171a0029a8704e00845c1b08b55c11504c2290f805009789050e0f8a1e170d04261a08480af068a020b1b3c1021781830102008201190400) (.step 93 (.sum 22 18 0x982eb890a40822882609c0031700dc5af8115009c520101440dc480260f809c2e07d0680dc1600f0401340c0170101b400) (.sum 25 19 0x1f02e851014cffb0a403904e00071700518b001cc5688022a008614408f09c03e44802362100720f803985c05142204420d0229030072808021c00))) (.step 89 (.sum 25 19 0x4e002c9e96148016c5c12fe2d06af1582b70a001444c083225041b1080ab07c15643402ae17270108009c83804e41a12fe0b07650301ef808104400) (.sum 27 19 0x162c02c805a22e12fc45a1ab88ad380115056e02800a044c10608940bfb10815601f0ab0434055885cb1610a8162e0f027041a25f882c3b210303de2020820400))))))) (.step 76 (.sum 28 19 0x4e00098f4b008e00b445c12fc45a0d5c4560adc05000a044c083044a02ac03e0ab043402ac42e7a5842a07a5c1e027041a12fc41601e1c100ec840c07bc4040820400) (.sum 22 15 0x558b8cfc26004c5c1e716855c56c3d1504585001113045c4a0d910801c181e70584dc0c0c701034400)))))) (.step 63 (.sum 20 21 0x6807e570668c0621006000c5c0dc5a09c520f850024481183e464360843211c2e0d4260d4241441618c100e40c0c4080140219400) (.step 94 (.sum 25 18 0x10cc17817c08087003f1b301980148b810e45805f22909001402d709c0dcc4c1202250a5110817c86021c422219a0a155103030481017c404) (.step 65 (.step 29 (.sum 14 8 0x21e0c4a310883ca0e8c3430b0c0a) (.step 29 (.sum 14 9 0x18784180c4820fa03a30c8c2e3040c0c) (.step 29 (.sum 25 20 0x86604115402019500fc519066003e2e032b16011d8ac02d85105742700f51303d889407044620462108660f10cc0742a843010ce16065508823a80802dc00) (.sum 22 20 0x23c2f3560803601f8570660031700dc58027158230510c3128364461d31085383c5380e9ab43014f0b01b42211f04840c0a04d01023400)))) (.step 69 (.sum 17 11 0x40228810410600624020f8486c0c3206170306818200c0c) (.step 71 (.sum 18 5 0x2008e402280c42410800c1c) (.sum 26 18 0xc3c023818008a156020002445c0f311682ac45608b014002044c08b1128028c420ab10c187842a061f07800c4180f3105826c40c06310101a0400)))))))))))) (.sum 22 15 0x1878c3c198ab06001317079c5a1571580444c117128364421570c079c161170384dc0c0c701034400))))))) (.sum 25 18 0x308b81a445a07222c023115a0a08a813c45213c225048b10039007c1c84280e4212020b0686d882c0a841013c2070581020048808390400))
+  h (by decide +kernel)
+theorem row (ft:Frame 5 0 i b v k r e w g a z u n D)
+ (tw:(e+u)%8 ≤ 1)
+ (nd:u=0 → 0<n → 0<g → n-n%2 ≤ D ∧ (D+e≤0 ∨ 8∣D+2*e))
+ (no:0<g → i≤e) (pol:g=0 → w≤0 ∨ 1≤ i ∨ 2≤ a) (src:g=0 → e=1 → i+v=0)
+ (mid:Middle69 i v k r e w g a)
+ (strong:0<g → r+i<2*g → w+r<a+2*g → u=0 ∧ 0<n ∧
+   (a+2*g-w-r≤n ∨ 2*g-r-i≤2*n))
+ (pay1:(g-z)/32-((g-z)/32)%2+2*(z/32)≤d₁)
+ (pay2:-2*((e+u)%8)≤d₂)
+ (near:u=0 → 0<n → 0<g → (n+e)%8≤1 ∧
+  8*((n+e)/8-((n+e)/8)%2)-2*e≤d₂)
+ (cuts:ush i r e w g a z u D χ)
+ (ge:4≤g) (zz:z=0) (ve:v=1 → e=1) (wm:w=2*g+a-r) (wp:5*w≤4*g+4*r-2*e+5*i+2) (wv:g≤r ∨ w≤2*r+i-4*v) (va:g≤r ∨ (v=1 → a=1)) :
+ 0≤54*k+19*r-19*e-16*w-27*g+108*i-38*b-108*v+19*χ+174*d₁+19*uhd i v r w g-12*z+27*d₂ := by
+ obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft
+ obtain ⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩:=st
+ norm_num at ord gd zd
+ obtain ⟨xx,y0,xn,xu,yn,yu,xe,xl,odd,tie⟩:=cuts
+ dsimp only at tie
+ have sn:0≤uhd i v r w g:=by unfold uhd;split <;> simp
+ have gp:0<g:=by omega
+ have sg:2*r-w+2*i-4*v≤uhd i v r w g:=by unfold uhd;rw [if_neg gp.ne'];exact le_max_right _ _
+ by_contra! bad
+ have f0 : 0 ≤ i := by clear * - ii;omega
+ have f1 : 0 ≤ b := by clear * - bn;omega
+ have f2 : 0 ≤ i+(-b) := by clear * - bi;omega
+ have f3 : 0 ≤ v := by clear * - vn;omega
+ have f4 : 0 ≤ (1)+(-i)+(-v) := by clear * - iv;omega
+ have f5 : 0 ≤ e := by clear * - en;omega
+ have f6 : 0 ≤ (1)+(-e) := by clear * - eu;omega
+ have f7 : 0 ≤ a := by clear * - an;omega
+ have f8 : 0 ≤ z := by clear * - zn;omega
+ have f9 : 0 ≤ r+(-e)+(-2)*((r-e)/2) := by clear * - er;omega
+ have f10 : 0 ≤ (-r)+e+(2)*((r-e)/2) := by clear * - er;omega
+ have f11 : 0 ≤ (2)*k+(-w)+(3)*i+(-b)+(-4)*v := by clear * - so;omega
+ have f12 : 0 ≤ g+(-32)*(g/32) := by clear * - gd;omega
+ have f13 : 0 ≤ (-g)+(32)*(g/32) := by clear * - gd;omega
+ have f14 : 0 ≤ z+(-32)*(z/32) := by clear * - zd;omega
+ have f15 : 0 ≤ (-z)+(32)*(z/32) := by clear * - zd;omega
+ have f16 : 0 ≤ (1)+(-(g/32))+(z/32)+(2)*(((g-z)/32)/2) := by clear * - gd zd;omega
+ have f17 : 0 ≤ k+(-r)+w+z+(-u) := by clear * - ord;omega
+ have f18 : 0 ≤ (-k)+r+(-w)+(-z)+u := by clear * - ord;omega
+ have f19 : 0 ≤ (1)+(-e)+(-u)+(8)*((e+u)/8) := by clear * - tw;omega
+ have f20 : 0 ≤ (2)+(-2)*e+D+(-u)+(8)*((e+u)/8) := by clear * - tw en eu lo;omega
+ have f21 : 0 ≤ d₁+(-2)*(z/32)+(-2)*(((g-z)/32)/2) := by clear * - pay1 zd;omega
+ have f22 : 0 ≤ y0 := by clear * - yn;omega
+ have f23 : 0 ≤ (1)+(-y0) := by clear * - yu;omega
+ have f24 : 0 ≤ χ+(-2)*(χ/2) := by clear * - xe;omega
+ have f25 : 0 ≤ (-χ)+(2)*(χ/2) := by clear * - xe;omega
+ have f26 : 0 ≤ (1)+χ+xx := by clear * - xl;omega
+ have f27 : 0 ≤ xx+(-2)*(xx/2) := by clear * - xn;omega
+ have f28 : 0 ≤ (1)+(-xx)+(2)*(xx/2) := by clear * - xn;omega
+ have f29 : (0 ≤ (-xx) ∨ (0 ≤ (-g)+xx ∨ (0 ≤ (-xx)+(2)*(xx/2) ∨ 0 ≤ (-1)+(-χ)+(-xx)))) := by clear * - odd;omega
+ have f30 : (0 ≤ (-r)+(-e)+(-w)+(2)*g+(-D)+z+a+(-u)+(4)*xx+(-y0) ∨ 0 ≤ (-r)+(-e)+(-w)+g+z+a+(-χ)+(4)*xx+(-y0)) := by clear * - tie;omega
+ have f31 : (0 ≤ r+e+w+(-g)+(-z)+(-a)+χ+(-4)*xx+y0 ∨ 0 ≤ g+(-D)+(-u)+χ) := by clear * - tie;omega
+ have f32 : 0 ≤ (-32)+g := by clear * - ge gd;omega
+ have f33 : 0 ≤ (-z) := by clear * - zz;omega
+ have f34 : 0 ≤ e+(-i) := by clear * - ge no;omega
+ have f35 : 0 ≤ e+(-v) := by clear * - ve vn iv ii en;omega
+ have f36 : 0 ≤ (-r)+(-w)+(2)*g+a := by clear * - wm;omega
+ have f37 : 0 ≤ r+w+(-2)*g+(-a) := by clear * - wm;omega
+ have f38 : 0 ≤ (2)+(4)*r+(-2)*e+(-5)*w+(4)*g+(5)*i := by clear * - wp;omega
+ have f39 : (0 ≤ r+(-g) ∨ 0 ≤ (2)*r+(-w)+i+(-4)*v) := by clear * - wv;omega
+ have f40 : (0 ≤ r+(-g) ∨ (0 ≤ (-v) ∨ (0 ≤ (-1)+a ∧ 0 ≤ (1)+(-a)))) := by clear * - va vn iv ii;omega
+ have f41 : 0 ≤ (-2)*r+w+(-2)*i+(4)*v+(uhd i v r w g) := by clear * - sg;omega
+ have f42 : 0 ≤ (1)+d₁+(-(g/32)) := by clear * - pay1 zz gd;omega
+ have f43 : 0 ≤ (uhd i v r w g) := by clear * - sn;omega
+ have f44 : 0 ≤ (2)*e+(2)*u+(-16)*((e+u)/8)+d₂ := by clear * - pay2;omega
+ have f45 : 0 ≤ (2)+d₂ := by clear * - pay2 tw;omega
+ have f46 : 0 ≤ (-1)+(-54)*k+(-19)*r+(19)*e+(16)*w+(27)*g+(-108)*i+(38)*b+(108)*v+(-174)*d₁+(12)*z+(-19)*χ+(-27)*d₂+(-19)*(uhd i v r w g) := by clear * - bad;omega
+ have f47 : (0 ≤ (5)+(-((e+u)/8)) ∨ 0 ≤ (-6)+((e+u)/8)) := by clear * - ii;omega
+ have f48 : (0 ≤ (-4)+(-(χ/2)) ∨ 0 ≤ (3)+(χ/2)) := by clear * - ii;omega
+ have f49 : (0 ≤ (3)+(-(xx/2)) ∨ 0 ≤ (-4)+(xx/2)) := by clear * - ii;omega
+ have f50 : (0 ≤ (12)+(-((r-e)/2)) ∨ 0 ≤ (-13)+((r-e)/2)) := by clear * - ii;omega
+ have f51 : (0 ≤ (-d₁) ∨ 0 ≤ (-1)+d₁) := by clear * - ii;omega
+ have f52 : (0 ≤ (26)+(-r) ∨ 0 ≤ (-27)+r) := by clear * - ii;omega
+ have f53 : (0 ≤ (-1)+(-χ) ∨ 0 ≤ χ) := by clear * - ii;omega
+ have f54 : (0 ≤ (-1)+(-(χ/2)) ∨ 0 ≤ (χ/2)) := by clear * - ii;omega
+ have f55 : (0 ≤ (22)+(-r) ∨ 0 ≤ (-23)+r) := by clear * - ii;omega
+ have f56 : (0 ≤ (10)+(-((r-e)/2)) ∨ 0 ≤ (-11)+((r-e)/2)) := by clear * - ii;omega
+ have f57 : (0 ≤ (21)+(-k) ∨ 0 ≤ (-22)+k) := by clear * - ii;omega
+ have f58 : (0 ≤ (23)+(-r) ∨ 0 ≤ (-24)+r) := by clear * - ii;omega
+ have f59 : (0 ≤ (11)+(-((r-e)/2)) ∨ 0 ≤ (-12)+((r-e)/2)) := by clear * - ii;omega
+ have f60 : (0 ≤ (36)+(-g) ∨ 0 ≤ (-37)+g) := by clear * - ii;omega
+ have f61 : (0 ≤ (-b) ∨ 0 ≤ (-1)+b) := by clear * - ii;omega
+ have f62 : (0 ≤ (24)+(-k) ∨ 0 ≤ (-25)+k) := by clear * - ii;omega
+ have f63 : (0 ≤ (6)+(-((e+u)/8)) ∨ 0 ≤ (-7)+((e+u)/8)) := by clear * - ii;omega
+ have f64 : (0 ≤ (-5)+(-(χ/2)) ∨ 0 ≤ (4)+(χ/2)) := by clear * - ii;omega
+ have f65 : (0 ≤ (4)+(-(xx/2)) ∨ 0 ≤ (-5)+(xx/2)) := by clear * - ii;omega
+ have f66 : (0 ≤ (57)+(-w) ∨ 0 ≤ (-58)+w) := by clear * - ii;omega
+ have f67 : (0 ≤ (30)+(-r) ∨ 0 ≤ (-31)+r) := by clear * - ii;omega
+ have f68 : (0 ≤ (14)+(-((r-e)/2)) ∨ 0 ≤ (-15)+((r-e)/2)) := by clear * - ii;omega
+ have f69 : (0 ≤ (1)+(-(g/32)) ∨ 0 ≤ (-2)+(g/32)) := by clear * - ii;omega
+ have f70 : (0 ≤ (7)+(-((e+u)/8)) ∨ 0 ≤ (-8)+((e+u)/8)) := by clear * - ii;omega
+ have f71 : (0 ≤ (-(((g-z)/32)/2)) ∨ 0 ≤ (-1)+(((g-z)/32)/2)) := by clear * - ii;omega
+ have f72 : (0 ≤ (49)+(-k) ∨ 0 ≤ (-50)+k) := by clear * - ii;omega
+ have f73 : (0 ≤ (73)+(-g) ∨ 0 ≤ (-74)+g) := by clear * - ii;omega
+ have f74 : (0 ≤ (24)+(-((r-e)/2)) ∨ 0 ≤ (-25)+((r-e)/2)) := by clear * - ii;omega
+ have f75 : (0 ≤ (7)+(-(xx/2)) ∨ 0 ≤ (-8)+(xx/2)) := by clear * - ii;omega
+ have f76 : (0 ≤ (2)+(-(g/32)) ∨ 0 ≤ (-3)+(g/32)) := by clear * - ii;omega
+ have f77 : (0 ≤ (-9)+(-(χ/2)) ∨ 0 ≤ (8)+(χ/2)) := by clear * - ii;omega
+ have f78 : (0 ≤ (19)+(-xx) ∨ 0 ≤ (-20)+xx) := by clear * - ii;omega
+ have f79 : (0 ≤ (2)+(-(uhd i v r w g)) ∨ 0 ≤ (-3)+(uhd i v r w g)) := by clear * - ii;omega
+ have f80 : (0 ≤ (63)+(-k) ∨ 0 ≤ (-64)+k) := by clear * - ii;omega
+ have f81 : (0 ≤ (64)+(-r) ∨ 0 ≤ (-65)+r) := by clear * - ii;omega
+ have f82 : (0 ≤ (2)+(-d₁) ∨ 0 ≤ (-3)+d₁) := by clear * - ii;omega
+ have f83 : (0 ≤ (15)+(-((e+u)/8)) ∨ 0 ≤ (-16)+((e+u)/8)) := by clear * - ii;omega
+ have f84 : (0 ≤ (128)+(-w) ∨ 0 ≤ (-129)+w) := by clear * - ii;omega
+ have f85 : (0 ≤ (130)+(-u) ∨ 0 ≤ (-131)+u) := by clear * - ii;omega
+ have f86 : (0 ≤ (31)+(-((r-e)/2)) ∨ 0 ≤ (-32)+((r-e)/2)) := by clear * - ii;omega
+ have f87 : (0 ≤ (20)+(-((e+u)/8)) ∨ 0 ≤ (-21)+((e+u)/8)) := by clear * - ii;omega
+ have f88 : (0 ≤ (41)+(-((r-e)/2)) ∨ 0 ≤ (-42)+((r-e)/2)) := by clear * - ii;omega
+ have f89 : (0 ≤ (1)+(-(((g-z)/32)/2)) ∨ 0 ≤ (-2)+(((g-z)/32)/2)) := by clear * - ii;omega
+ have f90 : (0 ≤ (41)+(-g) ∨ 0 ≤ (-42)+g) := by clear * - ii;omega
+ have f91 : (0 ≤ (58)+(-w) ∨ 0 ≤ (-59)+w) := by clear * - ii;omega
+ have f92 : (0 ≤ (-18)+(-χ) ∨ 0 ≤ (17)+χ) := by clear * - ii;omega
+ have f93 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by clear * - ii;omega
+ have f94 : (0 ≤ (13)+(-((r-e)/2)) ∨ 0 ≤ (-14)+((r-e)/2)) := by clear * - ii;omega
+ exact cert (.branch 12 (.branch 6 (.branch 3 (.branch 1 (.leaf i) (.branch 2 (.leaf b) (.leaf v))) (.branch 4 (.leaf e) (.branch 5 (.leaf a) (.leaf z)))) (.branch 9 (.branch 7 (.leaf r) (.branch 8 (.leaf ((r-e)/2)) (.leaf k))) (.branch 10 (.leaf w) (.branch 11 (.leaf g) (.leaf (g/32)))))) (.branch 18 (.branch 15 (.branch 13 (.leaf (z/32)) (.branch 14 (.leaf (((g-z)/32)/2)) (.leaf u))) (.branch 16 (.leaf ((e+u)/8)) (.branch 17 (.leaf D) (.leaf d₁)))) (.branch 21 (.branch 19 (.leaf y0) (.branch 20 (.leaf χ) (.leaf (χ/2)))) (.branch 23 (.branch 22 (.leaf xx) (.leaf (xx/2))) (.branch 24 (.leaf (uhd i v r w g)) (.leaf d₂)))))) ⟨⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,⟨f3,f4⟩⟩⟩,⟨⟨f5,⟨f6,f7⟩⟩,⟨f8,⟨f9,f10⟩⟩⟩⟩,⟨⟨⟨f11,⟨f12,f13⟩⟩,⟨f14,⟨f15,f16⟩⟩⟩,⟨⟨f17,⟨f18,f19⟩⟩,⟨f20,⟨f21,f22⟩⟩⟩⟩⟩,⟨⟨⟨⟨f23,⟨f24,f25⟩⟩,⟨f26,⟨f27,f28⟩⟩⟩,⟨⟨f29,⟨f30,f31⟩⟩,⟨f32,⟨f33,f34⟩⟩⟩⟩,⟨⟨⟨f35,⟨f36,f37⟩⟩,⟨f38,⟨f39,f40⟩⟩⟩,⟨⟨f41,⟨f42,f43⟩⟩,⟨f44,⟨f45,f46⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨f47,⟨f48,f49⟩⟩,⟨f50,⟨f51,f52⟩⟩⟩,⟨⟨f53,⟨f54,f55⟩⟩,⟨f56,⟨f57,f58⟩⟩⟩⟩,⟨⟨⟨f59,⟨f60,f61⟩⟩,⟨f62,⟨f63,f64⟩⟩⟩,⟨⟨f65,⟨f66,f67⟩⟩,⟨f68,⟨f69,f70⟩⟩⟩⟩⟩,⟨⟨⟨⟨f71,⟨f72,f73⟩⟩,⟨f74,⟨f75,f76⟩⟩⟩,⟨⟨f77,⟨f78,f79⟩⟩,⟨f80,⟨f81,f82⟩⟩⟩⟩,⟨⟨⟨f83,⟨f84,f85⟩⟩,⟨f86,⟨f87,f88⟩⟩⟩,⟨⟨f89,⟨f90,f91⟩⟩,⟨f92,⟨f93,f94⟩⟩⟩⟩⟩⟩⟩
+end F75L
+namespace F75T
+open ugQ
+private def tbl : Lean.RArray Formula := (.branch 40 (.branch 20 (.branch 10 (.branch 5 (.branch 2 (.branch 1 (.leaf (.le (.num 0) (.var 0))) (.leaf (.le (.num 0) (.var 1)))) (.branch 3 (.leaf (.le (.num 0) (.add (.var 0) (.neg (.var 1))))) (.branch 4 (.leaf (.le (.num 0) (.var 2))) (.leaf (.le (.num 0) (.add (.add (.num 1) (.neg (.var 0))) (.neg (.var 2)))))))) (.branch 7 (.branch 6 (.leaf (.le (.num 0) (.var 3))) (.leaf (.le (.num 0) (.add (.num 1) (.neg (.var 3)))))) (.branch 8 (.leaf (.le (.num 0) (.var 4))) (.branch 9 (.leaf (.le (.num 0) (.var 5))) (.leaf (.le (.num 0) (.var 6))))))) (.branch 15 (.branch 12 (.branch 11 (.leaf (.le (.num 0) (.add (.add (.var 4) (.neg (.var 3))) (.mulL (-2) (.var 7))))) (.leaf (.le (.num 0) (.add (.add (.neg (.var 4)) (.var 3)) (.mulL (2) (.var 7)))))) (.branch 13 (.leaf (.le (.num 0) (.var 7))) (.branch 14 (.leaf (.le (.num 0) (.add (.add (.add (.add (.mulL (2) (.var 8)) (.neg (.var 9))) (.mulL (3) (.var 0))) (.neg (.var 1))) (.mulL (-4) (.var 2))))) (.leaf (.le (.num 0) (.add (.var 10) (.mulL (-32) (.var 11)))))))) (.branch 17 (.branch 16 (.leaf (.le (.num 0) (.add (.neg (.var 10)) (.mulL (32) (.var 11))))) (.leaf (.le (.num 0) (.add (.var 6) (.mulL (-32) (.var 12)))))) (.branch 18 (.leaf (.le (.num 0) (.add (.neg (.var 6)) (.mulL (32) (.var 12))))) (.branch 19 (.leaf (.le (.num 0) (.add (.add (.add (.num 1) (.neg (.var 11))) (.var 12)) (.mulL (2) (.var 13))))) (.leaf (.le (.num 0) (.add (.add (.add (.add (.var 8) (.neg (.var 4))) (.var 9)) (.var 6)) (.neg (.var 14)))))))))) (.branch 30 (.branch 25 (.branch 22 (.branch 21 (.leaf (.le (.num 0) (.add (.add (.add (.add (.neg (.var 8)) (.var 4)) (.neg (.var 9))) (.neg (.var 6))) (.var 14)))) (.leaf (.le (.num 0) (.add (.add (.var 15) (.mulL (-2) (.var 12))) (.mulL (-2) (.var 13)))))) (.branch 23 (.leaf (.le (.num 0) (.var 16))) (.branch 24 (.leaf (.le (.num 0) (.add (.add (.var 4) (.var 0)) (.mulL (-2) (.var 16))))) (.leaf (.le (.num 0) (.add (.num 1) (.neg (.var 17)))))))) (.branch 27 (.branch 26 (.leaf (.le (.num 0) (.add (.var 18) (.mulL (-2) (.var 19))))) (.leaf (.le (.num 0) (.add (.neg (.var 18)) (.mulL (2) (.var 19)))))) (.branch 28 (.leaf (.le (.num 0) (.add (.add (.num 1) (.var 18)) (.var 16)))) (.branch 29 (.leaf (.le (.num 0) (.add (.var 16) (.mulL (-2) (.var 20))))) (.leaf (.le (.num 0) (.add (.add (.num 1) (.neg (.var 16))) (.mulL (2) (.var 20))))))))) (.branch 35 (.branch 32 (.branch 31 (.leaf (.alt (.le (.num 0) (.neg (.var 16))) (.alt (.le (.num 0) (.add (.neg (.var 10)) (.var 16))) (.alt (.le (.num 0) (.add (.neg (.var 16)) (.mulL (2) (.var 20)))) (.le (.num 0) (.add (.add (.neg (.num 1)) (.neg (.var 18))) (.neg (.var 16)))))))) (.leaf (.alt (.le (.num 0) (.add (.add (.add (.add (.add (.add (.add (.add (.var 4) (.var 3)) (.var 9)) (.neg (.var 10))) (.neg (.var 6))) (.neg (.var 5))) (.var 18)) (.mulL (-4) (.var 16))) (.var 17))) (.le (.num 0) (.add (.add (.add (.var 10) (.neg (.var 21))) (.neg (.var 14))) (.var 18)))))) (.branch 33 (.leaf (.alt (.le (.num 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.var 4) (.var 3)) (.var 9)) (.mulL (-2) (.var 10))) (.var 21)) (.neg (.var 6))) (.neg (.var 5))) (.var 14)) (.mulL (-4) (.var 16))) (.var 17))) (.le (.num 0) (.add (.add (.add (.neg (.var 10)) (.var 21)) (.var 14)) (.neg (.var 18)))))) (.branch 34 (.leaf (.le (.num 0) (.add (.neg (.num 32)) (.var 10)))) (.leaf (.le (.num 0) (.neg (.var 6))))))) (.branch 37 (.branch 36 (.leaf (.le (.num 0) (.add (.var 3) (.neg (.var 0))))) (.leaf (.le (.num 0) (.add (.var 3) (.neg (.var 2)))))) (.branch 38 (.leaf (.le (.num 0) (.var 14))) (.branch 39 (.leaf (.le (.num 0) (.neg (.var 14)))) (.leaf (.le (.num 0) (.add (.add (.num 1) (.var 21)) (.neg (.var 22))))))))))) (.branch 60 (.branch 50 (.branch 45 (.branch 42 (.branch 41 (.leaf (.le (.num 0) (.add (.add (.add (.var 4) (.neg (.var 10))) (.var 0)) (.var 21)))) (.leaf (.alt (.le (.num 0) (.neg (.var 2))) (.le (.num 0) (.add (.neg (.num 2)) (.var 4)))))) (.branch 43 (.leaf (.le (.num 0) (.add (.add (.var 3) (.var 22)) (.mulL (-8) (.var 23))))) (.branch 44 (.leaf (.le (.num 0) (.add (.add (.add (.num 1) (.neg (.var 3))) (.neg (.var 22))) (.mulL (8) (.var 23))))) (.leaf (.le (.num 0) (.add (.add (.num 1) (.neg (.var 23))) (.mulL (2) (.var 24)))))))) (.branch 47 (.branch 46 (.leaf (.le (.num 0) (.add (.add (.mulL (2) (.var 3)) (.mulL (-16) (.var 24))) (.var 25)))) (.leaf (.alt (.le (.num 0) (.add (.add (.add (.add (.var 4) (.var 9)) (.mulL (-2) (.var 10))) (.neg (.var 5))) (.var 22))) (.le (.num 0) (.add (.add (.add (.var 4) (.mulL (-2) (.var 10))) (.var 0)) (.mulL (2) (.var 22))))))) (.branch 48 (.leaf (.alt (.le (.num 0) (.add (.neg (.var 3)) (.neg (.var 21)))) (.both (.le (.num 0) (.add (.add (.mulL (2) (.var 3)) (.var 21)) (.mulL (-8) (.var 26)))) (.le (.num 0) (.add (.add (.mulL (-2) (.var 3)) (.neg (.var 21))) (.mulL (8) (.var 26))))))) (.branch 49 (.leaf (.le (.num 0) (.add (.mulL (2) (.var 3)) (.var 25)))) (.leaf (.le (.num 0) (.add (.add (.add (.add (.mulL (-2) (.var 4)) (.var 9)) (.mulL (-2) (.var 0))) (.mulL (4) (.var 2))) (.var 27)))))))) (.branch 55 (.branch 52 (.branch 51 (.leaf (.le (.num 0) (.add (.add (.num 1) (.var 15)) (.neg (.var 11))))) (.leaf (.le (.num 0) (.var 27)))) (.branch 53 (.leaf (.le (.num 0) (.add (.num 2) (.var 25)))) (.branch 54 (.leaf (.le (.num 0) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.neg (.num 1)) (.mulL (-54) (.var 8))) (.mulL (-19) (.var 4))) (.mulL (19) (.var 3))) (.mulL (16) (.var 9))) (.mulL (27) (.var 10))) (.mulL (-108) (.var 0))) (.mulL (38) (.var 1))) (.mulL (108) (.var 2))) (.mulL (-174) (.var 15))) (.mulL (12) (.var 6))) (.mulL (-19) (.var 18))) (.mulL (-27) (.var 25))) (.mulL (-19) (.var 27))))) (.leaf (.alt (.le (.num 0) (.add (.num 1) (.neg (.var 24)))) (.le (.num 0) (.add (.neg (.num 2)) (.var 24)))))))) (.branch 57 (.branch 56 (.leaf (.alt (.le (.num 0) (.add (.num 31) (.neg (.var 25)))) (.le (.num 0) (.add (.neg (.num 32)) (.var 25))))) (.leaf (.alt (.le (.num 0) (.add (.num 31) (.neg (.var 22)))) (.le (.num 0) (.add (.neg (.num 32)) (.var 22)))))) (.branch 58 (.leaf (.alt (.le (.num 0) (.neg (.var 7))) (.le (.num 0) (.add (.neg (.num 1)) (.var 7))))) (.branch 59 (.leaf (.alt (.le (.num 0) (.neg (.var 20))) (.le (.num 0) (.add (.neg (.num 1)) (.var 20))))) (.leaf (.alt (.le (.num 0) (.add (.neg (.num 1)) (.neg (.var 8)))) (.le (.num 0) (.var 8))))))))) (.branch 70 (.branch 65 (.branch 62 (.branch 61 (.leaf (.alt (.le (.num 0) (.neg (.var 16))) (.le (.num 0) (.add (.neg (.num 1)) (.var 16))))) (.leaf (.alt (.le (.num 0) (.add (.neg (.num 1)) (.neg (.var 19)))) (.le (.num 0) (.var 19))))) (.branch 63 (.leaf (.alt (.le (.num 0) (.neg (.var 4))) (.le (.num 0) (.add (.neg (.num 1)) (.var 4))))) (.branch 64 (.leaf (.alt (.le (.num 0) (.neg (.var 8))) (.le (.num 0) (.add (.neg (.num 1)) (.var 8))))) (.leaf (.alt (.le (.num 0) (.neg (.var 0))) (.le (.num 0) (.add (.neg (.num 1)) (.var 0)))))))) (.branch 67 (.branch 66 (.leaf (.alt (.le (.num 0) (.add (.num 36) (.neg (.var 10)))) (.le (.num 0) (.add (.neg (.num 37)) (.var 10))))) (.leaf (.alt (.le (.num 0) (.add (.num 4) (.neg (.var 23)))) (.le (.num 0) (.add (.neg (.num 5)) (.var 23)))))) (.branch 68 (.leaf (.alt (.le (.num 0) (.add (.num 5) (.neg (.var 26)))) (.le (.num 0) (.add (.neg (.num 6)) (.var 26))))) (.branch 69 (.leaf (.alt (.le (.num 0) (.neg (.var 15))) (.le (.num 0) (.add (.neg (.num 1)) (.var 15))))) (.leaf (.alt (.le (.num 0) (.add (.num 38) (.neg (.var 10)))) (.le (.num 0) (.add (.neg (.num 39)) (.var 10))))))))) (.branch 75 (.branch 72 (.branch 71 (.leaf (.alt (.le (.num 0) (.add (.num 4) (.neg (.var 26)))) (.le (.num 0) (.add (.neg (.num 5)) (.var 26))))) (.leaf (.alt (.le (.num 0) (.add (.num 1) (.neg (.var 11)))) (.le (.num 0) (.add (.neg (.num 2)) (.var 11)))))) (.branch 73 (.leaf (.alt (.le (.num 0) (.add (.num 32) (.neg (.var 22)))) (.le (.num 0) (.add (.neg (.num 33)) (.var 22))))) (.branch 74 (.leaf (.alt (.le (.num 0) (.add (.num 1) (.neg (.var 7)))) (.le (.num 0) (.add (.neg (.num 2)) (.var 7))))) (.leaf (.alt (.le (.num 0) (.add (.num 32) (.neg (.var 10)))) (.le (.num 0) (.add (.neg (.num 33)) (.var 10)))))))) (.branch 78 (.branch 76 (.leaf (.alt (.le (.num 0) (.neg (.var 13))) (.le (.num 0) (.add (.neg (.num 1)) (.var 13))))) (.branch 77 (.leaf (.alt (.le (.num 0) (.add (.num 39) (.neg (.var 10)))) (.le (.num 0) (.add (.neg (.num 40)) (.var 10))))) (.leaf (.alt (.le (.num 0) (.add (.neg (.num 2)) (.neg (.var 19)))) (.le (.num 0) (.add (.num 1) (.var 19))))))) (.branch 79 (.leaf (.alt (.le (.num 0) (.add (.num 2) (.neg (.var 8)))) (.le (.num 0) (.add (.neg (.num 3)) (.var 8))))) (.branch 80 (.leaf (.alt (.le (.num 0) (.neg (.var 2))) (.le (.num 0) (.add (.neg (.num 1)) (.var 2))))) (.leaf (.alt (.le (.num 0) (.add (.num 44) (.neg (.var 22)))) (.le (.num 0) (.add (.neg (.num 45)) (.var 22))))))))))))
+private theorem cert (c:Int.Internal.Linear.Context) (h:present c tbl) : False :=
+ sumFalse c tbl
+  (.step 46 (.sum 25 21 0x2846a0222346cc11905f08c43f405c1fa22d7e811607e88ac37844c244e210be10d82f885c37842806ce0f17d10683308243f441037620613c1020008804868400) (.step 31 (.sum 23 22 0x4235027466ae08c81c51883602e0d845ad808b03611583b2260c3c4213007c2610c13021607642805783c44d068572090984104108183610200ea02158400) (.step 47 (.sum 25 19 0x611a84c88d10504640e42310091180fd00bc3f405c3f42270201130bb08900a04442f162107210d81c885c08042804160f0b210680908100c8404) (.step 54 (.sum 27 20 0xac000d800611a882823201c846207e80b80a21169fa022c07e84560100898044112005022205e2c42039086c03910b80402140082c1e0590834144102006420204c8400) (.step 41 (.step 55 (.step 56 (.step 57 (.step 59 (.sum 14 11 0x18763128c463110c2630694183051408d018c02) (.sum 24 20 0x2c8076560072590070d8006c00846a5704640984622c805c0d845a5c005209845008044c4e3c4209803e11842802bc1e2b04160b84124f840c130404)) (.sum 27 21 0xbc507208160e144001b001823520a046407208c40a1617028822d0c40052020089c050111008001f0290436029085c04010a0082a0f059041a0bc58281f370300c82020552c00)) (.step 60 (.step 61 (.sum 13 4 0x83d21e186cc34) (.step 62 (.sum 16 6 0x107c086e806c0c5a24181414) (.step 63 (.step 64 (.sum 14 9 0x188061f887c3128c443098c1a9018c02) (.step 59 (.sum 14 9 0x87c61d8c4a3110c263069c08f018c02) (.step 65 (.step 66 (.sum 25 20 0x564042184e2001670f826007a2c803b6c001b00208d4ae046409823102b21703608b41594565c002908c113026086423042802ba0f05c104866e818260404) (.sum 24 20 0x4c00841448823600800b007c2c8076d8006c00846a5704640984620d845a0984545c005209844e08044c09803e11842802bc1e0b84122e040c130404)) (.step 57 (.step 67 (.step 32 (.sum 15 14 0x2043108210ec81c842f944c108030c12160c28282c50486080c0c) (.step 68 (.sum 17 4 0x80440220a08c80c1e) (.sum 20 19 0x570886c086360800b07c2e07a2c876d806c00c6a09c620d85f0dc5a5c0521f44c0d8401743211c280bc1209c0c13404))) (.step 68 (.sum 22 19 0x2890881302183608002c1f02c8763601b000c6ab8119009c620261780dc5a1701480844c0260f811c2805d0780bc120df03013404) (.sum 20 21 0x570884c0862a8802c876010720986e00c6a09c620985e0b85c1745ab8458174565c0520844c0983e11c2800c160bc123440c13404))) (.step 69 (.sum 24 19 0xac88a1000800c807e13007a3c0072d8006c00846a5704640984620d845a10005201844a07844409843201842602bc1e13041a1e041406840c) (.step 67 (.step 32 (.sum 26 22 0xb4a228c4008608201fa88006c00611a9050464072118818805f0a2116839044c0d401001c803e0d410c0d4042c08210a0082c1e12410684384120d4104071840c0401018100402) (.sum 15 9 0x88a810c420083d085f189851184200c32)) (.step 68 (.sum 17 4 0x4454022208c80c1e) (.sum 20 21 0x570884c086048800c87e250720986e00c6a09c620985e0b85c1745ab845817456100520b44a07c440983e01c261341a12c142140c)))))))) (.step 70 (.sum 24 21 0x92008c2c807e13007a074070d8006c00846a57046409846212405f0d845a5c00520b045007444e11844c003c4209843211842802bc1e0b84121304042b0400) (.step 57 (.step 68 (.sum 22 19 0x4c08ca242202c87e02c1f0d806c0031aae04640271880985e0371685c0520211300983e0470a01741e02f04837c0c04d01036400) (.step 67 (.sum 20 20 0x570886c0862c87e1307a05072d806c00c6a09c620d85f0dc5a5c0520dc5011c4c09c3211c2802c160bc120c40c1340428c00) (.sum 20 21 0x570884c0862c87e010720986e00c6a09c620985e0b85c1745ab8458174565c0520844c0983e11c2800c160bc123440c134042ac00))) (.step 68 (.sum 24 20 0xe408c79b08809b07228806c001c6a8a046401cc6201c85e028c5a062052014c4a00a44401c83e00842804541e02cc1a04dc1405940c00cc04049400) (.sum 22 19 0x20a0881c81e8e507200d1a8394620a21705145aa21160514563101481044c051110394320410a05941a1cb05017c0c06501069c00))))))) (.step 57 (.step 58 (.step 30 (.sum 12 2 0x87883c) (.step 30 (.sum 13 4 0x83a3109078c3a) (.step 30 (.sum 13 3 0x21e20e883c) (.step 70 (.sum 15 9 0x408c20f041c8438085f189c31186170c16) (.step 67 (.step 71 (.sum 17 9 0x1008e2046021e010bc0c4a041f020f0183c140c) (.sum 17 8 0x80471021820e4085f06280311818380c16)) (.sum 16 15 0x808610781072106e105e085c145a84581456144a0c46103e103c0c16440c)))))) (.sum 14 7 0x207441c8c4650e0c2e305940c)) (.step 58 (.step 72 (.sum 27 21 0x40b0900e400e83d541ca880036003046a41408c80e41188102c2e051045a18800a404011300a0222039043a072086c04010a0082a0f059041a0f5582818170300c8202071ac00) (.step 63 (.step 65 (.sum 26 20 0x81620855807e0e401d0d40072a2001b001846a41411901c84620a2116814844a09a11101c843a07210d8148426020b07849041a1a8105003840c0401018100402) (.step 66 (.sum 26 21 0x22c00840eae2081ac07e04c01d0d8006c00211a8570464026118822c05c03611684584560191128210446031111009843a02610d806442600af07817c41a00c101804c402) (.step 67 (.step 30 (.sum 12 2 0x87883c) (.step 30 (.sum 13 4 0x44141d1078c3a) (.step 30 (.sum 13 3 0x21e20e883c) (.step 68 (.sum 17 11 0x4022081080878823203150189c0c4a041f020f0183c0c0c) (.sum 21 22 0x15c110d80862f03f0981d1160e5b006c00a3504d188360be0d85c0da2d06d1383489432c461322204d0e82686c1a4261ea0d1170507880c17402))))) (.step 30 (.sum 12 2 0x87883c) (.step 30 (.sum 13 4 0x44141d1078c3a) (.step 30 (.sum 13 3 0x21e20e883c) (.sum 16 19 0x8086187e1078106e105e085c145a845814561c4a0c44103e103c0c260c1a340c240844060c02))))))) (.step 66 (.sum 25 22 0x507121ee40842c803f09801d02ce0e5b0006c0082352b811902608c40ac85c0d822d0f731597000a423044c09821d04c10d846085005741e059e0a05c10484c0808613c00) (.step 64 (.step 30 (.sum 12 2 0x87883c) (.step 30 (.sum 13 4 0x83a3109078c3a) (.step 30 (.sum 13 3 0x21e20e883c) (.step 68 (.sum 17 11 0x4022081080878823203150189c0c4a041f020f0183c0c0c) (.step 67 (.step 32 (.sum 20 20 0x5708844078d806c00c6a09c620dc5a0c0520d44c024420f8400f83e0603c0fc300d4281441a16c120fc103440c014020d400) (.sum 21 21 0xae0886c0431641f8b80e82c07200c377201b0028d4134620d82f873169700a43e44c0d8200b90e85c86c234280b20a05d0484c8086c400)) (.sum 23 21 0x10508872810c0122002b03c07286e0038d40731883942f04d85c1368b53611604da2b0620520d58940291103941f05603c0108500b3068ce60600cc04)))))) (.step 68 (.sum 22 21 0x289088130210360800b21f8160723601b000c6ab8119009c6203716809c5417014809c4e0211300983e0470a01741e02d0500bc1208d03013404) (.sum 20 20 0xae0885e8805907e26074110720146a134620d85c1b45ad84581b456b80522344c1343a134362342808c141741225c0c26404)))))) (.step 73 (.step 66 (.sum 27 23 0x8160210aa503a0120072a2000d800c11a90502320390462050b0b81441168205a2b0c40052020089c050111008001f0aa5438052086c1a6b0b8080214010541e0b20834024105048aa060190404) (.step 61 (.step 63 (.step 67 (.step 68 (.sum 17 11 0x402208108107a823203150189c0c4a041f030d0183c0c0c) (.sum 21 22 0x15c110d80860c83f0d81d05e0e5b006c00a3504d188360be0d85c0da2d0801483689c0344a0262303d11036870134360ba1700d0984c83417c14)) (.sum 16 16 0x10928086207a106e105e085c145a84581456144a103e14340c163c0c0c080c06)) (.step 67 (.step 68 (.sum 17 11 0x402208108107a823203150189c0c4a041f030d0183c0c0c) (.sum 21 22 0x158124ae0886c0431641faa80e9b006c00a3504d188360be0d85c0da2d2e01483689c2344c5521c04d0d8bd85c234282b20b05d048d281826404)) (.sum 16 16 0x10928086207a106e105e085c145a84581456144a103e14340c163c0c0c080c06))) (.step 63 (.step 67 (.step 32 (.sum 25 24 0x410049720021a88010956007800c23541411903908c439005f14422d5101160f408986e2c422ac02007200f8ab086041042804160f124106882082c8484122ac208248103020080c100402) (.sum 24 24 0xac8086d800841a687e51207a7a60743bc07201046aae046413046215905f1b045ad804581e2052121c4c0f7c441590403d34382894321e9c2e037c2605741e267c1a1de414007c02)) (.step 68 (.sum 24 20 0x79b0880e408605587e0d407228806c001c6a8a046401cc6201c85e028c5a03144a026c4401c83e014c2604541e04941a06a41403cc0c010406010402) (.sum 20 21 0x570884c0861107e280720986e00c6a09c620985e0b85c1745ab8458174560a0520cc4a094440983e0342614c1a144141fc0c01c02))) (.step 67 (.step 32 (.sum 25 24 0x410049720021a88010956007800c23541411903908c439005f14422d5101160f408986e2c422ac02007200f8ab086041042804160f124106882082c8484122ac208248103020080c100402) (.sum 24 24 0x5600925640866c00842c807e28907ad8007400846a5704640984620ac85f0d845a6c04585c00521c4c4c0ac8406c0438144c3236042e11842802bc1e2b04160b841239f40c130404)) (.sum 25 24 0x5600492600218b200fd5ee07406c83700411a95c08c813046209802f05121705128b5448458144a2b2e0014820089813003e57ba1c15ef0b846085005741e2b020b05c10496f2818260404))))) (.step 66 (.sum 27 22 0x5e28492058084a2000d800c11a90502320390462050b0b81441168205a2b0c40052020089c050111008001f0290436029085c04010a0082a0f059041a0bc58280f0b0300c82020552c00) (.step 68 (.sum 24 21 0x9b09279b0880e408428806c001c6a8a046401cc62028c5a01cc5406205201cc4e014c4a00a44401c83e00842804541e02cc1a04dc1403cc0c00cc04049400) (.sum 22 19 0xac0928282200346a0e51882885c14516a88458145158c4052041130144440e50d81cc2e0410a05941a1590503440c0650104d400)))))))) (.step 63 (.step 74 (.sum 23 18 0x5644a08007e1b00dc0211a83923357046404c8c40c01484c2280e444a1588882600f82621302bc1e1e48344c10604c20a03e404) (.step 58 (.step 57 (.step 61 (.step 59 (.sum 14 11 0x18763128c463110c2630694183051408d018c02) (.step 66 (.sum 24 21 0xac808440707a1400762200721b006e01046aae04641304620ac85c1594565c0052333c50273c4a33383e203c340c042805741e17041a1104160e740c0f0404) (.step 67 (.step 68 (.sum 17 11 0x402208108107a823203150189c0c4a041f030d0183c0c0c) (.sum 19 19 0x15c22360433e07a590ed581c86c3700c6a138c43617ee029364502e894a20f8fa1a11c285682c2f048ce0613404)) (.step 71 (.sum 17 9 0x1008e2043041e810bc0c4a041f030d0183c140c) (.step 75 (.sum 18 5 0x20096402380c44410900c20) (.sum 25 22 0x20a012c18407a00623503911881440b814445a51022c05111586200a41a64500b322506980f818486882842a020214020b0882c883404841801220a00cb048408818064404)))))) (.step 62 (.step 67 (.step 66 (.step 68 (.sum 17 4 0x44a4022208c80c1e) (.sum 22 19 0x20a088a202103707a1441b80346a0e51982885c1451581405207714033c4a0611203a4440760f81bc320590984641a0250382c404)) (.step 70 (.sum 15 6 0x2046408410be31506270c0a) (.step 68 (.sum 22 19 0x4c08ca242201087e00a1f00d86e0031a804466b8119005c620261780f44a02f1100983e0170981741e04d0683941807305008400) (.step 71 (.sum 22 19 0x2e008e130230570880421f80287c0361b800c6a01119805c620261780f44a02f1100983e0170981741e04d0683941807305008400) (.sum 17 8 0x80471021810f8085f06280311818380c0a))))) (.step 68 (.sum 22 19 0x2890881302180587e0361f00d86e0031a809c66b811900985e03d1280bc440260f805c2605d0780dc1a0e50601cc1401701008400) (.step 71 (.sum 22 19 0x2e008e15c2204c0860421f80287c0361b800c6a01119805c620261780f44a02f1100983e0170981741e04d0683941807305008400) (.step 75 (.sum 18 5 0x20096402380c44410900c20) (.sum 23 21 0x5700960580fc1d81f04c03d00446a0988cc0d81703622d3604580d88ac0b11281862204c4325708540b109815e1106c41a2e08302e10501620200a400))))) (.step 64 (.sum 14 9 0x188061f887c3128c443098c1a9018c02) (.step 67 (.step 59 (.sum 14 9 0x87c61d8c4a3110c263069c08f018c02) (.step 66 (.sum 24 19 0xac808463c8800b387c26007a5900761b006e01046aae04641304620ac85c159456b8005223044c02944613043223042805741e170412260404) (.step 32 (.sum 24 21 0xa408610008001487e1b006e01046a0dbc66ae0464054c6201485f0a944c14484013003e144c3051242c094c2805741e204c1a119412144c1024bc0c05bc04) (.step 68 (.sum 22 19 0x2890881302103608002c1f02c8760361b800c6ab8119009c620271505c0520271380844c0260f811c2805d0780bc1204d03013404) (.sum 19 18 0x2b8446c086611005a1f1703d0a0761b0dc031a84e310d85f5c0a44f1308e230d8402e864190a05e0d07c04))))) (.step 68 (.sum 24 18 0x79b0880e408604908004d87c02886e001c6a8a046401cc6201c85e062052014c4a00a44401c83e00842804541e02cc1a055c0c00cc04) (.step 71 (.sum 24 18 0x8a008e1050880e408604908004d87c02886e001c6a01cc6201c85e062052014c4a00a44401c83e00842804541e02cc1a055c0c00cc04) (.step 75 (.sum 18 5 0x20096402380c44410900c20) (.sum 25 20 0x82804b06982003940f81c807a00623503911881440b814445a51022c05111586200a404044c07221920a10a8080850082c220b220d00cb048450818064404)))))))) (.step 66 (.sum 24 20 0xac80846a007e8570721b006e01046aae04641304620ac85c1594561e044a454c462a044413043609842e1e042605741e41041a42bc144c04061b0402) (.step 67 (.step 30 (.step 32 (.sum 23 21 0x5b89438010c0e01f86c03700846a0808cd5c11902c23103805f1608983401004c01f0d04306808581e10a015e0f13041a1d08243410407c206080400) (.sum 23 20 0xac810d8e61fbb08390d806e0108d55c11904c2310ac85f2788951c7119246220ac8402890785130d8f461302bc1e601834ec3053212031d0c02)) (.step 30 (.sum 13 4 0x44a41d1078c3a) (.step 30 (.step 32 (.sum 23 21 0x5b89438010c0e01f86c03700846a0808cd5c11902c23103805f1608983401004c01f0d04306808581e10a015e0f13041a1d08243410407c206080400) (.sum 23 21 0x564086c730fca241d3b08390d806e0108d55c11904c2310ac85f2788951c7119246220ac8402890785130d8f461302bc1e601834ec3053212031d0c02)) (.step 60 (.step 32 (.sum 25 20 0xa544a08201f85100dc01846a82823207211884108983500401a801f06200f06a0860ec842c104214020b0789208344384121a8208146103020080c100402) (.sum 23 20 0xac810d8e61f8a243c7610721b00dc0211aab82320984621590be4f112a38e23248c441590805130d8f461302bc1e601834ec3053212031d0c02)) (.step 68 (.sum 17 11 0x4022081080878823203150189c0c4a041f020f0183c0c0c) (.sum 20 21 0xae088d8086af07e26074c10721b06e0146a134621b05f0d85c1b44e3544a83c46414441343a13436354265841a60c14a840632402)))))) (.step 30 (.step 68 (.sum 24 19 0x79b0880e408605587e0d407202886e001c6a8a046401cc6201c85e03144a026c4401c83e014c2604541e04941a06a414014c0a010406010402) (.sum 20 19 0xae0883587e700720146a134620d85c1b45ad84581b4560cc4a0a44618c441303c134360cc262fc1a384140640609c02)) (.step 30 (.sum 13 4 0x44a41d1078c3a) (.step 30 (.step 68 (.sum 24 19 0x79b0880e408605587e0d407202886e001c6a8a046401cc6201c85e03144a026c4401c83e014c2604541e04941a06a414014c0a010406010402) (.sum 20 20 0xae0883587e26074700720146a134620d85c1b45ad84581b4560cc4a0a44618c441303c134360cc262fc1a384140640609c02)) (.step 61 (.step 68 (.sum 17 10 0x201104086083d4119010bc0c4a041f030d0183c140c) (.sum 20 20 0xae0883587e26074700720146a134620d85c1b45ad84581b4560cc4a0a44618c441343a134360cc262fc1a384140640609c02)) (.sum 13 4 0x83d20f1864c2c)))))))) (.step 66 (.sum 24 20 0xac808419007e9ee0741b006e01046aae04641304620ac85c15945606905203044a0294460f04444f7438130436313c2e03042605741e26041a197408) (.step 68 (.sum 22 21 0x2890881302100c87e1e01d00d86e0031aae046402718809c5400814809c4e02d12807c440260f83c4380790b801c2605d0781341a04d0300e408) (.step 67 (.sum 21 20 0xae0446c0218790fd360741b0370091a84c8c43605f0d82e0c81486c89c09c4a232230871113687026436306170270989f83403c02) (.step 71 (.sum 24 20 0x8a008e1050880e408613607402886e001c6a01cc6201c85e05d852014c4a00a44401c83e09b43804dc2e00842804541e02cc1a055c0c004c0800cc04) (.step 75 (.sum 18 5 0x20096402380c44410900c20) (.sum 23 20 0xae012c1001f91003a00446a0988c40d81703622d3604580d88ac1901480262211043809886c2b90b95c21502bc221188342e10302620400c404)))))))) (.step 58 (.step 61 (.step 57 (.step 76 (.sum 23 19 0x2b22616403f59007aac00e43601b8042355704641308c5700149b022824844a6c007cb210d08c21402bc1e56082c2e1049a4206130404) (.step 67 (.step 68 (.sum 17 4 0x44c4022208c80c1e) (.sum 19 19 0x15c22360432c87e7c0f5581c86c3700c6a138c43617ee029364502e894a20f8fa1a11c285682c2f048ce0613404)) (.step 68 (.sum 17 10 0x201104086083d4119010bc0c4a041f030d0183c140c) (.sum 20 20 0xae0885907e9707aac0720146a134620d85c1b45ad84581b456b80525ec503bc4a5e83e4bc342342856416174128440c26404)))) (.step 70 (.sum 23 19 0x15902316403f0d806e0108d55c11904c2310ac85f1290b93fc1480de2812944e1008983051204c01f11842805783c2e1048982022b0400) (.step 68 (.sum 17 10 0x81190088083d4119010bc0c4a041f030d0183c140c) (.step 67 (.step 71 (.sum 25 20 0xbf004708b023061e1101c107203cc3700131a80ab8c404585e09302900b712803c88804583e00821b00210b80308500bf41e042e0d038305004b8080d3400) (.sum 24 23 0xe5008e105088394086039074001c6a01cc6207285f04d85c028c5a144458028c56072c4e00844c062448004c4600a44401cc3a01cc36008428072c1c02cc1a039c0a00cc04)) (.step 71 (.sum 17 9 0x1008e2043041e810bc0c4a041f030d0183c140c) (.step 75 (.sum 18 5 0x20096402380c44410900c20) (.sum 25 22 0x20a012c1c80741ca03900311a81c88c40a205c0a222d28811602888ac31005202022603910e81c886c82842a020214020b0882c88341ca41401960901790300c88081a6400))))))) (.step 66 (.sum 24 20 0xac808459007e0f907a1b006e01046aae04641304620ac85c159456b570520b3c5017cc4c0294480b383e07cc3223042805741e170412260404560400) (.step 76 (.step 68 (.sum 22 20 0xa242204c0840b21f80d86e0031aae046402718809c5417014809c4e0211300983e0470a01741e0590600b41402f0480840c04d01036400) (.sum 19 18 0x6c4c57088590fc401e86c3700c6a138c5701480e281044c0307c210c88e1413418138282f0489a0234c00)) (.step 62 (.step 68 (.sum 17 4 0x44c4022208c80c1e) (.sum 20 19 0xae0885907e3887c0146a134620d85c1b45ad84581b456b8052134501044c1303e234285c4182e41417412264044bc00)) (.step 71 (.sum 17 3 0x2262011c0c1e) (.step 75 (.sum 18 5 0x20096402380c44410900c20) (.sum 23 20 0xae012c5901f81103e09807a0088d41311881b02e06c45a6c08b01b11597002908c44c098864ae10a84621402bc2210f8242e10304c20217a400))))))) (.step 77 (.step 64 (.step 66 (.sum 26 21 0x178a09a816021009008014401b803046a82811903904620a1617040b4562f1414810044e01ed12014044404000f8e554362f150d072ac2e04010a010541e1641068190404) (.step 68 (.sum 17 11 0x426a01104084823203150189c0c4a041f030d0183c0c0c) (.sum 22 20 0x56026a0a0880242000346a0e51883085c14516a88458145158c4052041138144440400f8d54362b10d06ac2e0410a05941a22903019404))) (.step 66 (.sum 25 21 0xbb709a816042002a1f85100dc01846a82823207211882890b8205c56317029020f13807b88c09cc44041c1f1c810d8bb786839042e041e14020b0785898340cbc04) (.step 67 (.step 68 (.sum 17 11 0x426a01104084823203150189c0c4a041f030d0183c0c0c) (.sum 22 20 0x56026a0a088a20218600801441b80346a0e51885105f0a2170c40521451381044c1a5118144443950d8ac4341cb0b81042816506819404)) (.step 68 (.sum 17 10 0x2135008820434119010bc0c4a041f030d0183c140c) (.sum 22 19 0x14c09a8282200907e00d1a8394620a21705145aa21160514563401481344c045110df4362990d06fc2e04d0a05641a2290301c404))))) (.step 64 (.step 66 (.sum 26 21 0x72009a81602100900807aa81d051006e00c11aa0a04640e4118820585c102d158bc5052040113007b4480501110f554380e410c87aac2e04010a010541e1641068190404) (.step 67 (.step 68 (.sum 24 21 0x79b0880e408400488013607402886e001c6a8a046401cc6201cc5406205201cc4e014c4a00a44401c83e09b43804dc2e00842804541e02cc1a03940c00cc04) (.sum 22 23 0x7209a82822170086024201ca0740b81b80346a0e51882e05f0a21702345a461160234563101482e44e041130144443950e0394321cb0b81042816506819404)) (.step 68 (.sum 24 20 0x79b0880e408600488013607402886e001c6a8a046401cc6201c85e062052014c4a00a44401c83e09b43804dc2e00842804541e02cc1a055c0c00cc04) (.sum 22 20 0x1c826a0a088024201ca07400d1a8394620a21705145aa21160514563101481044c051110e54380e50c872c2e0410a05941a22903019404)))) (.step 67 (.sum 24 22 0x26009aac80866e208059007e2ce0741b006e01046aae046413046215905f0ac85cb8005215944e23044c1824461674381304320b3c2e23042805741e170412260404) (.step 68 (.sum 22 20 0xa242204c0860ac2002c87e0b01d00d86e0031aae04640271880985e1701480844c0260f81643802d0b811c2805d0780bc1207303013404) (.sum 20 20 0x2609aae088560805907e220740146a134620d85c1b45ad84581b456b80522344c114381343208c2e23428174122e40c26404)))))))) (.step 58 (.step 56 (.step 57 (.sum 13 4 0x839214982cc0c) (.step 74 (.step 78 (.step 79 (.sum 26 20 0x18802782058940e401d09b0072a2001b001846a41411901c84620a2116808044c02811101c843a07210d8080428020b0782c841a136105020040c0321010490400) (.sum 15 11 0x10278c4e1072189431206220c2618343050e040c02)) (.sum 24 20 0x2c809c0ac894130074160072d8006c00846a5704640984620d845a11844c09843a09843611842802bc1e0b04140b841219840c5c0408130404920400)) (.sum 26 20 0x1eaa25039007426c01c288006c00611a905046407211884d805c0a2116808044c02811101c843a07210d8080428020b0782c841a1b6103062040803210105d8400))) (.step 57 (.sum 13 4 0x839214982cc0c) (.step 30 (.step 61 (.sum 13 4 0x83d20f186cc34) (.step 70 (.sum 28 22 0x922c08c0e4007a1eaa0720a2f870a20006c006046a41404640720462124585f040b05c0a2045a1245c4e020044c1880448028044407204320200428020a41e0b2041a0f5541403204040e35400) (.step 68 (.sum 24 20 0xe408c79b08809b07228806c001c6a8a046401cc6201c85e028c5a014c4a00a44401c83e00842804541e02cc1a04dc1405940c06240800cc040ab400) (.step 55 (.step 67 (.step 32 (.sum 20 21 0x5708830086d806c00c6a09c620605f0dc5a1344c084420f8400983e0fc303e42c0d4281441a16c120fc102840c0c4080140219400) (.sum 22 20 0x414221440862281e89b072a201b001c6a0731882885f0a316830c4c0c51200a4440a2100454320210a02cc1a137050314080330107a400)) (.sum 22 21 0x105088390218560720721b801c6a0731881c85e08a1704545a8a1160454560531280a4440720f8084280b30682b4141bf0306240803301088c00)) (.step 63 (.sum 20 19 0xae0883587e2607a700720146a134620d85c1b45ad84581b4560cc4a0a44618c44134320cc262fc1a384140640609c02) (.step 67 (.sum 23 20 0x6cc1110e02180bc3f0be07a2dc0e421c1b802a3505f46210e0be10e17043a27022c4c2cc8900671102fa19022c281198342dd05018e020bfc00) (.step 80 (.step 71 (.sum 24 19 0x8a008e1050880e408604f07202886e001c6a01cc6601c85e027c4a01d44401c83e00b42604541e02341a027c1402e40c016408016404039400) (.sum 24 18 0x9b0a0e5008e10508803907a02886e001c6a01cc6204d85c00844c00a44401cc32008428072c1c02cc1a01cc0c06240800cc0405dc00)) (.step 71 (.sum 24 21 0x450a08a008e10508804f072001c6a01cc66028c5a144458028c5601cc4e027c4a01d44401c83e00b42604541e02341a027c1401dc0c016408016404039400) (.step 75 (.sum 18 5 0x20096402380c44410900c20) (.sum 25 21 0x10500960e403d0e501c80188d40e446205102e05111694408b014445602022603910c90508540404280416110591068394828032c1202f2060c410200c88084b6400)))))))))) (.step 30 (.sum 13 4 0x83a3109078c3a) (.step 30 (.step 61 (.sum 13 5 0x107a83a20f186cc34) (.step 70 (.sum 28 22 0x922c08c0e4007a1eaa0720a2f870a20006c006046a41404640720462124585f040b05c0a2045a1245c4e020044c1880448028044407204320200428020a41e0b2041a0f5541403204040e35400) (.step 68 (.sum 24 20 0xe408c79b08809b07228806c001c6a8a046401cc6201c85e028c5a014c4a00a44401c83e00842804541e02cc1a04dc1405940c06240800cc040ab400) (.step 55 (.step 67 (.step 32 (.sum 20 21 0x5708830086d806c00c6a09c620605f0dc5a1344c084420f8400983e0fc303e42c0d4281441a16c120fc102840c0c4080140219400) (.sum 22 20 0x414221440862281e89b072a201b001c6a0731882885f0a316830c4c0c51200a4440a2100454320210a02cc1a137050314080330107a400)) (.sum 22 21 0x105088390218560720721b801c6a0731881c85e08a1704545a8a1160454560531280a4440720f8084280b30682b4141bf0306240803301088c00)) (.step 63 (.sum 20 19 0xae0883587e2607a700720146a134620d85c1b45ad84581b4560cc4a0a44618c44134320cc262fc1a384140640609c02) (.step 67 (.sum 23 20 0x6cc1110e02180bc3f0be07a2dc0e421c1b802a3505f46210e0be10e17043a27022c4c2cc8900671102fa19022c281198342dd05018e020bfc00) (.step 80 (.step 71 (.sum 24 19 0x8a008e1050880e408604f07202886e001c6a01cc6601c85e027c4a01d44401c83e00b42604541e02341a027c1402e40c016408016404039400) (.sum 24 18 0x9b0a0e5008e10508803907a02886e001c6a01cc6204d85c00844c00a44401cc32008428072c1c02cc1a01cc0c06240800cc0405dc00)) (.step 71 (.sum 24 21 0x450a08a008e10508804f072001c6a01cc66028c5a144458028c5601cc4e027c4a01d44401c83e00b42604541e02341a027c1401dc0c016408016404039400) (.step 75 (.sum 18 5 0x20096402380c44410900c20) (.sum 25 21 0x10500960e403d0e501c80188d40e446205102e05111694408b014445602022603910c90508540404280416110591068394828032c1202f2060c410200c88084b6400)))))))))) (.step 61 (.step 78 (.step 68 (.sum 17 9 0x10088083d021c208c80c4e0625020f818680c1e) (.step 66 (.sum 22 21 0x5789c570221b00841301d0d3072d801b00246a0991881b05c0d91683645604b1280dc480ab1102643a0990d812c2616306869c140030200cc02) (.step 71 (.sum 17 10 0x2011c4084083d03150189c0c4a041f030d0183c0c0c) (.step 75 (.sum 18 5 0x20096402380c44410900c20) (.sum 23 22 0x5784e5700961300e86981c80223504c46206c0b81b1169b022c06c45604a89406d12014e2204c43a09886cae10a812a1302bc2216283434d05000a04019402))))) (.step 66 (.sum 25 22 0xb20138ac808413003a059c1cb6000d801046a57023204c11881590b81b045a0aca2b08c113170089013043a09821b08c10a00ae83c0b3c140b8209380f0304c0808613c00) (.step 71 (.sum 17 10 0x2011c4084083d03150189c0c4a041f030d0183c0c0c) (.step 75 (.sum 18 5 0x20096402380c44410900c20) (.sum 23 22 0xb204e5700961300e81101c80223504c46206c0b81b1169b022c06c4561188981310e82621b2b842a1188500af0881120a087c1212c818b810204c20245a400))))) (.sum 13 4 0x83d20f1864c2c))))))) (.step 73 (.step 63 (.step 66 (.sum 25 21 0xac80840d403f28381d36000d801046a57023204c11881590b81b045a0aca2b00e11281f088850743809821b0c6f0b807084c05741e13420d0cdd0303c0810008402) (.step 67 (.step 32 (.sum 25 24 0x62004351002104100fda8007400c23541411903908c418805f14422d51011607208982d2c421a802007200f9a80870350430104214020b0789208344384121a82081c6103020080c100402) (.step 61 (.step 68 (.sum 17 11 0x402208108107a823203150189c0c4a041f030d0183c0c0c) (.sum 22 21 0x15c0886c02183507e4b01d36006c0091a8264620d817c1785c0d91682f44e07d110070402590e02d4361870b8074261350682640c0f102001402)) (.sum 24 22 0x5640860d407e28907a790074d8006c00846a5704640984620ac85f0d845a090c4c07c4440ac8403c8438144c321e442e01c42602bc1e13441a0ef40c0f0408004402))) (.step 68 (.sum 23 21 0x51208813010c06a1f87903a1b006c0028d570119009a3101305e0368b405b12807e2201303e0f28700f30b801e1302e41e04d8341bd0300f204000c02) (.step 71 (.sum 23 21 0x5c008e15c1102602180d43f0f20743600d80051a809a3101305e0368b405b12807e2201303e0f28700f30b801e1302e41e04d8341bd0300f204000c02) (.step 75 (.sum 18 5 0x20096402380c44410900c20) (.sum 23 21 0x5700960d40fc9601d00223504c46206c0b81b1169b022c06c45601c89404b1109621c04c43617885cae10a80721302bc221348342e10303c204002402)))))) (.step 66 (.sum 27 23 0x8700248564042059007e87dc0e86c001b00082350ae046402608c405121700d822d0159456026089c040113009801f21f743821f785c08c10a002ba0f10e041602e0824505d0305c02040260404) (.step 68 (.sum 24 23 0xbb09279b0880e40842ac07428806c001c6a8a046401cc62028c5a01cc5401cc4e014c4a00a44401c83e1564380ab42e00842804541e02cc1a05dc160e7c0c06240800cc04) (.sum 23 20 0x4381242b82202c83f4340740028d404d18806c2e01b45a1b08b006d15811a2621a43802686c45b0b811a1410e41602e8244f10305c204026404)))) (.step 66 (.sum 27 22 0x5e28492058084a2000d800c11a90502320390462050b0b81441168205a2b010044e028088804000f814821b014842e020085004150782c820d05e2c14078581831010200c82021192c00) (.step 61 (.step 70 (.sum 15 6 0x2046408410be31506270c0a) (.step 71 (.sum 17 9 0x1008e2046041e810bc0c4a041f030d0183c140c) (.step 75 (.sum 18 5 0x20096402380c44410900c20) (.sum 25 21 0x105009615804900311a81c88c40a205c0a222d28811602888ac04044c07221b01c90b905085404042804161105910682b0828032c120682060c410200c8808444400)))) (.step 68 (.sum 24 21 0x9b09279b0880e408428806c001c6a8a046401cc62028c5a01cc5401cc4e014c4a00a44401c83e00842804541e02cc1a04dc1403cc0c06240800cc040ab400) (.sum 22 19 0xe50928282207207a00d1a8394620a21705145aa2116051456041130144440e50c81042816506872c1405f030c44080650112dc00)))))))))))
+  h (by decide +kernel)
+theorem row (ft:Frame 5 0 i b v k r e w g a z u n D)
+ (tw:(e+u)%8 ≤ 1)
+ (nd:u=0 → 0<n → 0<g → n-n%2 ≤ D ∧ (D+e≤0 ∨ 8∣D+2*e))
+ (no:0<g → i≤e) (pol:g=0 → w≤0 ∨ 1≤ i ∨ 2≤ a) (src:g=0 → e=1 → i+v=0)
+ (mid:Middle69 i v k r e w g a)
+ (strong:0<g → r+i<2*g → w+r<a+2*g → u=0 ∧ 0<n ∧
+   (a+2*g-w-r≤n ∨ 2*g-r-i≤2*n))
+ (pay1:(g-z)/32-((g-z)/32)%2+2*(z/32)≤d₁)
+ (pay2:-2*((e+u)%8)≤d₂)
+ (near:u=0 → 0<n → 0<g → (n+e)%8≤1 ∧
+  8*((n+e)/8-((n+e)/8)%2)-2*e≤d₂)
+ (cuts:ush i r e w g a z u D χ)
+ (ge:4≤g) (zz:z=0) (ve:v=1 → e=1) (kn:k=r-w) (lg:g-D≤r+i) (vr:v=1 → 2≤r) (un:u=0) (np:0<n) (nv:a+2*g-w-r≤n ∨ 2*g-r-i≤2*n) :
+ 0≤54*k+19*r-19*e-16*w-27*g+108*i-38*b-108*v+19*χ+174*d₁+19*uhd i v r w g-12*z+27*d₂ := by
+ obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft
+ obtain ⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩:=st
+ norm_num at ord gd zd
+ obtain ⟨xx,y0,xn,xu,yn,yu,xe,xl,odd,tie⟩:=cuts
+ dsimp only at tie
+ have sn:0≤uhd i v r w g:=by unfold uhd;split <;> simp
+ have gp:0<g:=by omega
+ have sg:2*r-w+2*i-4*v≤uhd i v r w g:=by unfold uhd;rw [if_neg gp.ne'];exact le_max_right _ _
+ obtain ⟨nd1,nd2⟩:=nd un np gp
+ obtain ⟨near1,near2⟩:=near un np gp
+ by_contra! bad
+ have f0 : 0 ≤ i := by clear * - ii;omega
+ have f1 : 0 ≤ b := by clear * - bn;omega
+ have f2 : 0 ≤ i+(-b) := by clear * - bi;omega
+ have f3 : 0 ≤ v := by clear * - vn;omega
+ have f4 : 0 ≤ (1)+(-i)+(-v) := by clear * - iv;omega
+ have f5 : 0 ≤ e := by clear * - en;omega
+ have f6 : 0 ≤ (1)+(-e) := by clear * - eu;omega
+ have f7 : 0 ≤ r := by clear * - rn;omega
+ have f8 : 0 ≤ a := by clear * - an;omega
+ have f9 : 0 ≤ z := by clear * - zn;omega
+ have f10 : 0 ≤ r+(-e)+(-2)*((r-e)/2) := by clear * - er;omega
+ have f11 : 0 ≤ (-r)+e+(2)*((r-e)/2) := by clear * - er;omega
+ have f12 : 0 ≤ ((r-e)/2) := by clear * - er rn en eu;omega
+ have f13 : 0 ≤ (2)*k+(-w)+(3)*i+(-b)+(-4)*v := by clear * - so;omega
+ have f14 : 0 ≤ g+(-32)*(g/32) := by clear * - gd;omega
+ have f15 : 0 ≤ (-g)+(32)*(g/32) := by clear * - gd;omega
+ have f16 : 0 ≤ z+(-32)*(z/32) := by clear * - zd;omega
+ have f17 : 0 ≤ (-z)+(32)*(z/32) := by clear * - zd;omega
+ have f18 : 0 ≤ (1)+(-(g/32))+(z/32)+(2)*(((g-z)/32)/2) := by clear * - gd zd;omega
+ have f19 : 0 ≤ k+(-r)+w+z+(-u) := by clear * - ord;omega
+ have f20 : 0 ≤ (-k)+r+(-w)+(-z)+u := by clear * - ord;omega
+ have f21 : 0 ≤ d₁+(-2)*(z/32)+(-2)*(((g-z)/32)/2) := by clear * - pay1 zd;omega
+ have f22 : 0 ≤ xx := by clear * - xn;omega
+ have f23 : 0 ≤ r+i+(-2)*xx := by clear * - xu;omega
+ have f24 : 0 ≤ (1)+(-y0) := by clear * - yu;omega
+ have f25 : 0 ≤ χ+(-2)*(χ/2) := by clear * - xe;omega
+ have f26 : 0 ≤ (-χ)+(2)*(χ/2) := by clear * - xe;omega
+ have f27 : 0 ≤ (1)+χ+xx := by clear * - xl;omega
+ have f28 : 0 ≤ xx+(-2)*(xx/2) := by clear * - xn;omega
+ have f29 : 0 ≤ (1)+(-xx)+(2)*(xx/2) := by clear * - xn;omega
+ have f30 : (0 ≤ (-xx) ∨ (0 ≤ (-g)+xx ∨ (0 ≤ (-xx)+(2)*(xx/2) ∨ 0 ≤ (-1)+(-χ)+(-xx)))) := by clear * - odd;omega
+ have f31 : (0 ≤ r+e+w+(-g)+(-z)+(-a)+χ+(-4)*xx+y0 ∨ 0 ≤ g+(-D)+(-u)+χ) := by clear * - tie;omega
+ have f32 : (0 ≤ r+e+w+(-2)*g+D+(-z)+(-a)+u+(-4)*xx+y0 ∨ 0 ≤ (-g)+D+u+(-χ)) := by clear * - tie;omega
+ have f33 : 0 ≤ (-32)+g := by clear * - ge gd;omega
+ have f34 : 0 ≤ (-z) := by clear * - zz;omega
+ have f35 : 0 ≤ e+(-i) := by clear * - ge no;omega
+ have f36 : 0 ≤ e+(-v) := by clear * - ve vn iv ii en;omega
+ have f37 : 0 ≤ u := by clear * - un;omega
+ have f38 : 0 ≤ (-u) := by clear * - un;omega
+ have f39 : 0 ≤ (1)+D+(-n) := by clear * - nd1;omega
+ have f40 : 0 ≤ r+(-g)+i+D := by clear * - lg;omega
+ have f41 : (0 ≤ (-v) ∨ 0 ≤ (-2)+r) := by clear * - vr vn iv ii;omega
+ have f42 : 0 ≤ e+n+(-8)*((n+e)/8) := by clear * - near1;omega
+ have f43 : 0 ≤ (1)+(-e)+(-n)+(8)*((n+e)/8) := by clear * - near1;omega
+ have f44 : 0 ≤ (1)+(-((n+e)/8))+(2)*(((n+e)/8)/2) := by clear * - near1;omega
+ have f45 : 0 ≤ (2)*e+(-16)*(((n+e)/8)/2)+d₂ := by clear * - near2;omega
+ have f46 : (0 ≤ r+w+(-2)*g+(-a)+n ∨ 0 ≤ r+(-2)*g+i+(2)*n) := by clear * - nv;omega
+ have f47 : (0 ≤ (-e)+(-D) ∨ (0 ≤ (2)*e+D+(-8)*((D+2*e)/8) ∧ 0 ≤ (-2)*e+(-D)+(8)*((D+2*e)/8))) := by clear * - nd2;omega
+ have f48 : 0 ≤ (2)*e+d₂ := by clear * - near2 np en;omega
+ have f49 : 0 ≤ (-2)*r+w+(-2)*i+(4)*v+(uhd i v r w g) := by clear * - sg;omega
+ have f50 : 0 ≤ (1)+d₁+(-(g/32)) := by clear * - pay1 zz gd;omega
+ have f51 : 0 ≤ (uhd i v r w g) := by clear * - sn;omega
+ have f52 : 0 ≤ (2)+d₂ := by clear * - pay2 tw;omega
+ have f53 : 0 ≤ (-1)+(-54)*k+(-19)*r+(19)*e+(16)*w+(27)*g+(-108)*i+(38)*b+(108)*v+(-174)*d₁+(12)*z+(-19)*χ+(-27)*d₂+(-19)*(uhd i v r w g) := by clear * - bad;omega
+ have f54 : (0 ≤ (1)+(-(((n+e)/8)/2)) ∨ 0 ≤ (-2)+(((n+e)/8)/2)) := by clear * - ii;omega
+ have f55 : (0 ≤ (31)+(-d₂) ∨ 0 ≤ (-32)+d₂) := by clear * - ii;omega
+ have f56 : (0 ≤ (31)+(-n) ∨ 0 ≤ (-32)+n) := by clear * - ii;omega
+ have f57 : (0 ≤ (-((r-e)/2)) ∨ 0 ≤ (-1)+((r-e)/2)) := by clear * - ii;omega
+ have f58 : (0 ≤ (-(xx/2)) ∨ 0 ≤ (-1)+(xx/2)) := by clear * - ii;omega
+ have f59 : (0 ≤ (-1)+(-k) ∨ 0 ≤ k) := by clear * - ii;omega
+ have f60 : (0 ≤ (-xx) ∨ 0 ≤ (-1)+xx) := by clear * - ii;omega
+ have f61 : (0 ≤ (-1)+(-(χ/2)) ∨ 0 ≤ (χ/2)) := by clear * - ii;omega
+ have f62 : (0 ≤ (-r) ∨ 0 ≤ (-1)+r) := by clear * - ii;omega
+ have f63 : (0 ≤ (-k) ∨ 0 ≤ (-1)+k) := by clear * - ii;omega
+ have f64 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by clear * - ii;omega
+ have f65 : (0 ≤ (36)+(-g) ∨ 0 ≤ (-37)+g) := by clear * - ii;omega
+ have f66 : (0 ≤ (4)+(-((n+e)/8)) ∨ 0 ≤ (-5)+((n+e)/8)) := by clear * - ii;omega
+ have f67 : (0 ≤ (5)+(-((D+2*e)/8)) ∨ 0 ≤ (-6)+((D+2*e)/8)) := by clear * - ii;omega
+ have f68 : (0 ≤ (-d₁) ∨ 0 ≤ (-1)+d₁) := by clear * - ii;omega
+ have f69 : (0 ≤ (38)+(-g) ∨ 0 ≤ (-39)+g) := by clear * - ii;omega
+ have f70 : (0 ≤ (4)+(-((D+2*e)/8)) ∨ 0 ≤ (-5)+((D+2*e)/8)) := by clear * - ii;omega
+ have f71 : (0 ≤ (1)+(-(g/32)) ∨ 0 ≤ (-2)+(g/32)) := by clear * - ii;omega
+ have f72 : (0 ≤ (32)+(-n) ∨ 0 ≤ (-33)+n) := by clear * - ii;omega
+ have f73 : (0 ≤ (1)+(-((r-e)/2)) ∨ 0 ≤ (-2)+((r-e)/2)) := by clear * - ii;omega
+ have f74 : (0 ≤ (32)+(-g) ∨ 0 ≤ (-33)+g) := by clear * - ii;omega
+ have f75 : (0 ≤ (-(((g-z)/32)/2)) ∨ 0 ≤ (-1)+(((g-z)/32)/2)) := by clear * - ii;omega
+ have f76 : (0 ≤ (39)+(-g) ∨ 0 ≤ (-40)+g) := by clear * - ii;omega
+ have f77 : (0 ≤ (-2)+(-(χ/2)) ∨ 0 ≤ (1)+(χ/2)) := by clear * - ii;omega
+ have f78 : (0 ≤ (2)+(-k) ∨ 0 ≤ (-3)+k) := by clear * - ii;omega
+ have f79 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by clear * - ii;omega
+ have f80 : (0 ≤ (44)+(-n) ∨ 0 ≤ (-45)+n) := by clear * - ii;omega
+ exact cert (.branch 14 (.branch 7 (.branch 3 (.branch 1 (.leaf i) (.branch 2 (.leaf b) (.leaf v))) (.branch 5 (.branch 4 (.leaf e) (.leaf r)) (.branch 6 (.leaf a) (.leaf z)))) (.branch 10 (.branch 8 (.leaf ((r-e)/2)) (.branch 9 (.leaf k) (.leaf w))) (.branch 12 (.branch 11 (.leaf g) (.leaf (g/32))) (.branch 13 (.leaf (z/32)) (.leaf (((g-z)/32)/2)))))) (.branch 21 (.branch 17 (.branch 15 (.leaf u) (.branch 16 (.leaf d₁) (.leaf xx))) (.branch 19 (.branch 18 (.leaf y0) (.leaf χ)) (.branch 20 (.leaf (χ/2)) (.leaf (xx/2))))) (.branch 24 (.branch 22 (.leaf D) (.branch 23 (.leaf n) (.leaf ((n+e)/8)))) (.branch 26 (.branch 25 (.leaf (((n+e)/8)/2)) (.leaf d₂)) (.branch 27 (.leaf ((D+2*e)/8)) (.leaf (uhd i v r w g))))))) ⟨⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,⟨f3,f4⟩⟩⟩,⟨⟨f5,f6⟩,⟨f7,⟨f8,f9⟩⟩⟩⟩,⟨⟨⟨f10,f11⟩,⟨f12,⟨f13,f14⟩⟩⟩,⟨⟨f15,f16⟩,⟨f17,⟨f18,f19⟩⟩⟩⟩⟩,⟨⟨⟨⟨f20,f21⟩,⟨f22,⟨f23,f24⟩⟩⟩,⟨⟨f25,f26⟩,⟨f27,⟨f28,f29⟩⟩⟩⟩,⟨⟨⟨f30,f31⟩,⟨f32,⟨f33,f34⟩⟩⟩,⟨⟨f35,f36⟩,⟨f37,⟨f38,f39⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨f40,f41⟩,⟨f42,⟨f43,f44⟩⟩⟩,⟨⟨f45,f46⟩,⟨f47,⟨f48,f49⟩⟩⟩⟩,⟨⟨⟨f50,f51⟩,⟨f52,⟨f53,f54⟩⟩⟩,⟨⟨f55,f56⟩,⟨f57,⟨f58,f59⟩⟩⟩⟩⟩,⟨⟨⟨⟨f60,f61⟩,⟨f62,⟨f63,f64⟩⟩⟩,⟨⟨f65,f66⟩,⟨f67,⟨f68,f69⟩⟩⟩⟩,⟨⟨⟨f70,f71⟩,⟨f72,⟨f73,f74⟩⟩⟩,⟨⟨f75,⟨f76,f77⟩⟩,⟨f78,⟨f79,f80⟩⟩⟩⟩⟩⟩⟩
+end F75T
+theorem uCD4_75 (ft:Frame 5 0 i b v k r e w g a z u n D)
+ (tw:(e+u)%8 ≤ 1)
+ (nd:u=0 → 0<n → 0<g → n-n%2 ≤ D ∧ (D+e≤0 ∨ 8∣D+2*e))
+ (no:0<g → i≤e) (pol:g=0 → w≤0 ∨ 1≤ i ∨ 2≤ a) (src:g=0 → e=1 → i+v=0)
+ (mid:Middle69 i v k r e w g a)
+ (strong:0<g → r+i<2*g → w+r<a+2*g → u=0 ∧ 0<n ∧
+   (a+2*g-w-r≤n ∨ 2*g-r-i≤2*n))
+ (pay1:(g-z)/32-((g-z)/32)%2+2*(z/32)≤d₁)
+ (pay2:-2*((e+u)%8)≤d₂)
+ (near:u=0 → 0<n → 0<g → (n+e)%8≤1 ∧
+  8*((n+e)/8-((n+e)/8)%2)-2*e≤d₂)
+ (cuts:ush i r e w g a z u D χ) :
+ 0≤54*k+19*r-19*e-16*w-27*g+108*i-38*b-108*v+19*χ+174*d₁+19*uhd i v r w g-12*z+27*d₂ := by
+ have ii:=ft.st.ii
+ have cs:=ft.cases
+ have ord:=ft.ord
+ simp only [pow_zero, one_mul, cond_true] at cs ord
+ rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
+ · exact F75A.row ft tw nd no pol src mid strong pay1 pay2 near cuts g0 wi zero z3 zl
+ have gp:0<g:=by omega
+ have help0:=F75T.row ft tw nd no pol src mid strong pay1 pay2 near cuts ge zz ve
+ rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
+ · by_cases away:2*g≤r+i ∨ a+2*g≤w+r
+   · by_cases wi:w≤r+i
+     · exact F75B.row ft tw nd no pol src mid strong pay1 pay2 near cuts ge zz ve gr far fd wi wc away
+     have wm:=wf.resolve_left wi
+     have wp:5*w≤4*g+4*r-2*e+5*i+2:=by
+      have ml:=mid.large
+      have en:=ft.st.en
+      clear * - ml gr wi ge en
+      omega
+     exact F75L.row ft tw nd no pol src mid strong pay1 pay2 near cuts ge zz ve wm wp (.inl gr) (.inl gr)
+   obtain ⟨un,np,nv⟩:=strong gp (by omega) (by omega)
+   have lo:=(nd un np gp).1
+   exact help0 (by clear * - un ord zz;omega) (by clear * - gr ii lo np;omega) (by clear * - ge gr;omega) un np nv
+ · exact help0 kn lg vr un np nv0
+ · exact F75L.row ft tw nd no pol src mid strong pay1 pay2 near cuts ge zz ve wm wp (.inr wv) (.inr va)
 end ProximityPrize.SubmissionBinaryLower.T60

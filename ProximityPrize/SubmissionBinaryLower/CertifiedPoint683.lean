@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.Binary6410PointSurplus
-set_option Elab.async false
 set_option linter.all false
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.ukI
 open Polynomial ubi ubw umb ucq
 open ubl
@@ -18,6 +18,29 @@ local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
+private lemma t3_sub_add_le1 (K0 rB k0 rr0 d : ℕ) (hrem : 2*K0-rB ≤ 2*k0-rr0) (hd : d+1 ≤ 2*K0-rB) :
+    (2*K0-1-rB-d) + ((2*k0-rr0)-(2*K0-rB)) ≤ 2*k0-1-rr0-d := by omega
+private lemma t3_sub_add_le2 (K0 rB k0 rr0 d : ℕ) (hrem : 2*K0-rB ≤ 2*k0-rr0) (hd : d+2 ≤ 2*K0-rB) :
+    (2*K0-2-rB-d) + ((2*k0-rr0)-(2*K0-rB)) ≤ 2*k0-2-rr0-d := by omega
+private lemma t3_sub_add_le0 (K0 rB k0 rr0 : ℕ) (hrem : 2*K0-rB ≤ 2*k0-rr0) (hd : 2 ≤ 2*K0-rB) :
+    (2*K0-2-rB) + ((2*k0-rr0)-(2*K0-rB)) ≤ 2*k0-2-rr0 := by omega
+private lemma t3_sub_add_eq1 (K0 rB k0 rr0 : ℕ) (hrem : 2*K0-rB ≤ 2*k0-rr0) (hd : 1 ≤ 2*K0-rB) :
+    (2*K0-1-rB) + ((2*k0-rr0)-(2*K0-rB)) = 2*k0-1-rr0 := by omega
+private lemma t3_sub_add_eq2 (K0 rB k0 rr0 : ℕ) (hrem : 2*K0-rB ≤ 2*k0-rr0) (hd : 2 ≤ 2*K0-rB) :
+    (2*K0-2-rB) + ((2*k0-rr0)-(2*K0-rB)) = 2*k0-2-rr0 := by omega
+private lemma t3_sub_le_sub1 (a b d : ℕ) (h : a ≤ b) : a-1-d ≤ b-1-d := by omega
+private lemma t3_sub_le_sub2 (a b d : ℕ) (h : a ≤ b) : a-2-d ≤ b-2-d := by omega
+private lemma t3_sub_eq1 (K0 rB k0 rr0 : ℕ) (hrem : 2*K0-rB ≤ 2*k0-rr0) (hp0 : (2*k0-rr0)-(2*K0-rB) = 0) :
+    2*k0-1-rr0 = 2*K0-1-rB := by omega
+private lemma t3_sub_eq2 (K0 rB k0 rr0 : ℕ) (hrem : 2*K0-rB ≤ 2*k0-rr0) (hp0 : (2*k0-rr0)-(2*K0-rB) = 0) :
+    2*k0-2-rr0 = 2*K0-2-rB := by omega
+private lemma t3_ite_mul (P : Prop) [Decidable P] (a b : ℚ) :
+    (if P then a else 0) * b = if P then a * b else 0 := by split <;> simp
+private lemma t3_sub_eq_aux (un N uZ lin mDen w8 cD vx vq cgD : ℚ)
+    (hN : N ≠ 0) (hm : mDen ≠ 0) (hc : cD ≠ 0) (hcg : cgD ≠ 0) (hw : w8 ≠ 0) (hu : uZ = cD * cgD) :
+    (un * N * uZ + lin * mDen) / (N * mDen * uZ) - vx * (vq / (N * mDen * (w8 * cD) * cD)) =
+    ((un * N * uZ + lin * mDen) * (w8 * cD) - vx * vq * cgD) / (N * mDen * (w8 * cD) * uZ) := by
+  subst hu; field_simp
 theorem uBc1 (c:T3Cert) (hchk:uAD6 c=true)
   (cVal cgVal:ℚ)
   (hlo:(c.cLoNum:ℚ)/(c.cLoDen:ℚ)≤cVal)
@@ -364,54 +387,52 @@ theorem uBc1 (c:T3Cert) (hchk:uAD6 c=true)
     exact_mod_cast ul8.uArc c.d2 c.dg c.d1 rB rr0 q hrB_le_rr rfl hq_hinge
    have hlch1_g:((2*K0-1-rB-dh1:ℕ):ℚ)+(p:ℚ)≤((2*k0-1-rr0-dh1:ℕ):ℚ):=by
     by_cases hp0:p=0
-    ·rw[hp0,Nat.cast_zero,add_zero];exact_mod_cast (by clear * - hrem_le;omega:2*K0-1-rB-dh1≤2*k0-1-rr0-dh1)
+    ·rw[hp0,Nat.cast_zero,add_zero];exact_mod_cast (by rw[Nat.sub_right_comm (2*K0) 1 rB,Nat.sub_right_comm (2*k0) 1 rr0];exact t3_sub_le_sub1 _ _ dh1 hrem_le)
     ·have hM_rB:=hp_hinge (Nat.pos_of_ne_zero hp0)
-     exact_mod_cast (by dsimp[M] at hM_rB;clear * - hrem_le hM_rB;omega:(2*K0-1-rB-dh1)+p≤2*k0-1-rr0-dh1)
+     exact_mod_cast t3_sub_add_le1 K0 rB k0 rr0 dh1 hrem_le ((le_max_left _ _).trans hM_rB)
    have hlch2_g:((2*K0-2-rB-dh2:ℕ):ℚ)+(p:ℚ)≤((2*k0-2-rr0-dh2:ℕ):ℚ):=by
     by_cases hp0:p=0
-    ·rw[hp0,Nat.cast_zero,add_zero];exact_mod_cast (by clear * - hrem_le;omega:2*K0-2-rB-dh2≤2*k0-2-rr0-dh2)
+    ·rw[hp0,Nat.cast_zero,add_zero];exact_mod_cast (by rw[Nat.sub_right_comm (2*K0) 2 rB,Nat.sub_right_comm (2*k0) 2 rr0];exact t3_sub_le_sub2 _ _ dh2 hrem_le)
     ·have hM_rB:=hp_hinge (Nat.pos_of_ne_zero hp0)
-     exact_mod_cast (by dsimp[M] at hM_rB;clear * - hrem_le hM_rB;omega:(2*K0-2-rB-dh2)+p≤2*k0-2-rr0-dh2)
+     exact_mod_cast t3_sub_add_le2 K0 rB k0 rr0 dh2 hrem_le ((le_max_right _ _).trans hM_rB)
    have hh11_g:((2*K0-2-rB:ℕ):ℚ)+(p:ℚ)≤((2*k0-2-rr0:ℕ):ℚ):=by
     by_cases hp0:p=0
-    ·rw[hp0,Nat.cast_zero,add_zero];exact_mod_cast (by clear * - hrem_le;omega:2*K0-2-rB≤2*k0-2-rr0)
+    ·rw[hp0,Nat.cast_zero,add_zero];exact_mod_cast (by rw[Nat.sub_right_comm (2*K0) 2 rB,Nat.sub_right_comm (2*k0) 2 rr0];exact Nat.sub_le_sub_right hrem_le 2)
     ·have hM_rB:=hp_hinge (Nat.pos_of_ne_zero hp0)
-     exact_mod_cast (by dsimp[M] at hM_rB;clear * - hrem_le hM_rB;omega:(2*K0-2-rB)+p≤2*k0-2-rr0)
+     exact_mod_cast t3_sub_add_le0 K0 rB k0 rr0 hrem_le ((Nat.le_add_left 2 dh2).trans ((le_max_right _ _).trans hM_rB))
    have hrh_g:(if 1≤dh1∧2≤dh2 then
      (c.vrh:ℚ)*(ug0 dh1 (2*K0-1-rB) dh2 (2*K0-2-rB):ℚ) +
      ((dh1:ℚ)+(dh2:ℚ))*(c.vrh:ℚ)*(p:ℚ) else 0) ≤
      (if 1≤dh1∧2≤dh2 then (c.vrh:ℚ)*(ug0 dh1 (2*k0-1-rr0) dh2 (2*k0-2-rr0):ℚ) else 0):=by
     split_ifs with hr
     ·by_cases hp0:p=0
-     ·have h1:2*k0-1-rr0=2*K0-1-rB:=by clear * - hrem_le hp0;omega
-      have h2:2*k0-2-rr0=2*K0-2-rB:=by clear * - hrem_le hp0;omega
+     ·have h1:2*k0-1-rr0=2*K0-1-rB:=t3_sub_eq1 K0 rB k0 rr0 hrem_le hp0
+      have h2:2*k0-2-rr0=2*K0-2-rB:=t3_sub_eq2 K0 rB k0 rr0 hrem_le hp0
       rw[hp0,h1,h2,Nat.cast_zero,mul_zero,add_zero]
      ·have hM_rB:=hp_hinge (Nat.pos_of_ne_zero hp0)
       have hre:ug0 dh1 (2*K0-1-rB) dh2 (2*K0-2-rB)+(dh1+dh2)*p ≤
         ug0 dh1 (2*k0-1-rr0) dh2 (2*k0-2-rr0):=by
        unfold ug0
-       have hd1ne:dh1≠0:=by clear * - hr;omega
-       have hd2ne:dh2≠0:=by clear * - hr;omega
+       have hd1ne:dh1≠0:=Nat.ne_of_gt hr.1
+       have hd2ne:dh2≠0:=Nat.ne_of_gt (lt_of_lt_of_le (by decide) hr.2)
        simp only[hd1ne,hd2ne, ↓reduceIte]
-       have hd1_leK:dh1≤2*K0-1-rB:=by dsimp[M] at hM_rB;clear * - hM_rB;omega
-       have hd2_leK:dh2≤2*K0-2-rB:=by dsimp[M] at hM_rB;clear * - hM_rB;omega
-       have hd1_lek:dh1≤2*k0-1-rr0:=by clear * - hd1_leK hrem_le;omega
-       have hd2_lek:dh2≤2*k0-2-rr0:=by clear * - hd2_leK hrem_le;omega
+       have hM1 : dh1 + 1 ≤ 2*K0 - rB := (le_max_left _ _).trans hM_rB
+       have hM2 : dh2 + 2 ≤ 2*K0 - rB := (le_max_right _ _).trans hM_rB
+       have hd1_leK:dh1≤2*K0-1-rB:=by rw[Nat.sub_right_comm];exact Nat.le_sub_of_add_le hM1
+       have hd2_leK:dh2≤2*K0-2-rB:=by rw[Nat.sub_right_comm];exact Nat.le_sub_of_add_le hM2
+       have hp1:(2*K0-1-rB)+p=2*k0-1-rr0:=t3_sub_add_eq1 K0 rB k0 rr0 hrem_le ((Nat.le_add_left 1 dh1).trans hM1)
+       have hp2:(2*K0-2-rB)+p=2*k0-2-rr0:=t3_sub_add_eq2 K0 rB k0 rr0 hrem_le ((Nat.le_add_left 2 dh2).trans hM2)
+       have hd1_lek:dh1≤2*k0-1-rr0:=hp1 ▸ hd1_leK.trans (Nat.le_add_right _ _)
+       have hd2_lek:dh2≤2*k0-2-rr0:=hp2 ▸ hd2_leK.trans (Nat.le_add_right _ _)
        have hza:dh1-(2*K0-1-rB)=0:=Nat.sub_eq_zero_of_le hd1_leK
        have hzb:dh2-(2*K0-2-rB)=0:=Nat.sub_eq_zero_of_le hd2_leK
        have hzc:dh1-(2*k0-1-rr0)=0:=Nat.sub_eq_zero_of_le hd1_lek
        have hzd:dh2-(2*k0-2-rr0)=0:=Nat.sub_eq_zero_of_le hd2_lek
        rw[hza,hzb,hzc,hzd,Nat.zero_mul,Nat.add_zero,Nat.add_zero]
-       have hle1:dh1*dh2≤dh2*(2*K0-1-rB)+dh1*(2*K0-2-rB):=by
-        have h1:dh1≤2*K0-1-rB:=hd1_leK
-        have h2:dh2≤2*K0-2-rB:=hd2_leK
-        nlinarith only[h1,h2]
-       have hle2:dh1*dh2≤dh2*(2*k0-1-rr0)+dh1*(2*k0-2-rr0):=by
-        have h1:dh1≤2*k0-1-rr0:=hd1_lek
-        have h2:dh2≤2*k0-2-rr0:=hd2_lek
-        nlinarith only[h1,h2]
-       have hp1:(2*K0-1-rB)+p=2*k0-1-rr0:=by dsimp[M] at hM_rB;clear * - hrem_le hM_rB;omega
-       have hp2:(2*K0-2-rB)+p=2*k0-2-rr0:=by dsimp[M] at hM_rB;clear * - hrem_le hM_rB;omega
+       have hle1:dh1*dh2≤dh2*(2*K0-1-rB)+dh1*(2*K0-2-rB):=
+        (Nat.mul_le_mul_left dh1 hd2_leK).trans (Nat.le_add_left _ _)
+       have hle2:dh1*dh2≤dh2*(2*k0-1-rr0)+dh1*(2*k0-2-rr0):=
+        (Nat.mul_le_mul_left dh1 hd2_lek).trans (Nat.le_add_left _ _)
        zify [hle1,hle2]
        have hp1Z:((2*K0-1-rB:ℕ):ℤ)+(p:ℤ)=((2*k0-1-rr0:ℕ):ℤ):=by exact_mod_cast hp1
        have hp2Z:((2*K0-2-rB:ℕ):ℤ)+(p:ℤ)=((2*k0-2-rr0:ℕ):ℤ):=by exact_mod_cast hp2
@@ -460,7 +481,18 @@ theorem uBc1 (c:T3Cert) (hchk:uAD6 c=true)
     rw[hstep_split]
     have hA:=mul_le_mul_of_nonneg_right hslA hp_nn
     have hB:=mul_le_mul_of_nonneg_right hslB hq_nn
-    split_ifs at hA hB ⊢<;>linarith only[hA,hB]
+    simp only[add_mul,t3_ite_mul] at hA hB
+    have hds_add : (if c.hasDStar=true then 2*(c.dg:ℚ)*(c.vrf0:ℚ)*((p:ℚ)/2) else 0) +
+      (if c.hasDStar=true then 2*((c.dg:ℚ)+(dStarEff:ℚ))*(c.vrf0:ℚ)*((q:ℚ)/2) else 0) =
+      (if c.hasDStar=true then ((c.dg:ℚ)*(p:ℚ)+((c.dg:ℚ)+(dStarEff:ℚ))*(q:ℚ))*(c.vrf0:ℚ) else 0) := by
+     split_ifs <;> ring
+    have hrh_eq : (if 1≤dh1∧2≤dh2 then 2*((dh1:ℚ)+(dh2:ℚ))*(c.vrh:ℚ)*((p:ℚ)/2) else 0) =
+      (if 1≤dh1∧2≤dh2 then ((dh1:ℚ)+(dh2:ℚ))*(c.vrh:ℚ)*(p:ℚ) else 0) := by
+     split_ifs <;> ring
+    have hm2_eq : (if c.mode=2 then 2*(c.vh11:ℚ)*((p:ℚ)/2) else 0) =
+      (if c.mode=2 then (c.vh11:ℚ)*(p:ℚ) else 0) := by
+     split_ifs <;> ring
+    linarith only[hA,hB,hds_add,hrh_eq,hm2_eq]
    have hrk_mul:=mul_le_mul_of_nonneg_left htail_rk hvx_nn
    have h1:=mul_le_mul_of_nonneg_left hlcg_g (show (0:ℚ)≤(c.vlcg:ℚ) by positivity)
    have h2:=mul_le_mul_of_nonneg_left hlch1_g (show (0:ℚ)≤(c.vlch1:ℚ) by positivity)
@@ -602,31 +634,27 @@ theorem uBc1 (c:T3Cert) (hchk:uAD6 c=true)
     dsimp only[cgZ,uZ];push_cast;field_simp[hcDQ.ne',hcgDQ.ne']
    rw[hc_eq,hcg_eq,eq_div_iff (by positivity)]
    set cQ:ℚ:=(cZ:ℚ);set cgQ:ℚ:=(cgZ:ℚ);set uQ:ℚ:=(uZ:ℚ)
-   have hcl: ∀ a b:ℚ,(a*(b/(N:ℚ)))*((N:ℚ)*(mDen:ℚ)*uQ)=(a*(b*uQ))*(mDen:ℚ):=
-    fun a b=> by field_simp[hNQ.ne']
+   have hcU : (cQ/uQ)*uQ = cQ := div_mul_cancel₀ cQ huQ_ne
+   have hcgU : (cgQ/uQ)*uQ = cgQ := div_mul_cancel₀ cgQ huQ_ne
+   have hcl: ∀ a b:ℚ,(a*(b/(N:ℚ)))*((N:ℚ)*(mDen:ℚ)*uQ)=(a*(b*uQ))*(mDen:ℚ):=fun a b=> by
+    rw[mul_assoc a,mul_assoc (N:ℚ),← mul_assoc (b/(N:ℚ)) (N:ℚ),div_mul_cancel₀ b hNQ.ne'];ring
    have h0:((c.unNum:ℚ)/(mDen:ℚ))*((N:ℚ)*(mDen:ℚ)*uQ)=(c.unNum:ℚ)*(N:ℚ)*uQ:=by
-    field_simp[hmDenQ.ne']
+    rw[mul_comm (N:ℚ),mul_assoc (mDen:ℚ),← mul_assoc _ (mDen:ℚ),div_mul_cancel₀ _ hmDenQ.ne'];ring
    have ha:((c.ua:ℚ)*((A:ℚ)/(N:ℚ)))*((N:ℚ)*(mDen:ℚ)*uQ)=((c.ua:ℚ)*(A:ℚ)*uQ)*(mDen:ℚ):=by
     rw[hcl];ring
-   have h1:(cgQ/uQ*(wY:ℚ))*uQ=cgQ*(wY:ℚ):=by field_simp[huQ_ne]
-   have h2:((cQ/uQ-1-cgQ/uQ)*(wY:ℚ)+1)*uQ=(cQ-uQ-cgQ)*(wY:ℚ)+uQ:=by
-    field_simp[huQ_ne]
-   have h3:((cQ/uQ-2-cgQ/uQ)*(wY:ℚ)+2)*uQ=(cQ-2*uQ-cgQ)*(wY:ℚ)+2*uQ:=by
-    field_simp[huQ_ne]
-   have h4:((cgQ/uQ-(c.dg:ℚ))*(wY:ℚ))*uQ=(cgQ-(c.dg:ℚ)*uQ)*(wY:ℚ):=by
-    field_simp[huQ_ne]
-   have h5:((cQ/uQ-1-cgQ/uQ-(dh1:ℚ))*(wY:ℚ)+1)*uQ =
-     (cQ-(1+(dh1:ℚ))*uQ-cgQ)*(wY:ℚ)+uQ:=by field_simp[huQ_ne];ring
-   have h6:((cQ/uQ-2-cgQ/uQ-(dh2:ℚ))*(wY:ℚ)+2)*uQ =
-     (cQ-(2+(dh2:ℚ))*uQ-cgQ)*(wY:ℚ)+2*uQ:=by field_simp[huQ_ne];ring
-   have h7:(((dh2:ℚ)*(cQ/uQ-1-cgQ/uQ)+(dh1:ℚ)*(cQ/uQ-2-cgQ/uQ) -
-      (dh1:ℚ)*(dh2:ℚ))*(wY:ℚ)+((dh2:ℚ)+2*(dh1:ℚ)))*uQ =
-     ((dh2:ℚ)*(cQ-uQ-cgQ)+(dh1:ℚ)*(cQ-2*uQ-cgQ)-(dh1:ℚ)*(dh2:ℚ)*uQ)*(wY:ℚ) +
-      ((dh2:ℚ)+2*(dh1:ℚ))*uQ:=by field_simp[huQ_ne]
+   have h1:(cgQ/uQ*(wY:ℚ))*uQ=cgQ*(wY:ℚ):=by rw[mul_right_comm,hcgU]
+   have h2:((cQ/uQ-1-cgQ/uQ)*(wY:ℚ)+1)*uQ=(cQ-uQ-cgQ)*(wY:ℚ)+uQ:=by linear_combination (wY:ℚ)*hcU-(wY:ℚ)*hcgU
+   have h3:((cQ/uQ-2-cgQ/uQ)*(wY:ℚ)+2)*uQ=(cQ-2*uQ-cgQ)*(wY:ℚ)+2*uQ:=by linear_combination (wY:ℚ)*hcU-(wY:ℚ)*hcgU
+   have h4:((cgQ/uQ-(c.dg:ℚ))*(wY:ℚ))*uQ=(cgQ-(c.dg:ℚ)*uQ)*(wY:ℚ):=by linear_combination (wY:ℚ)*hcgU
+   have h5:((cQ/uQ-1-cgQ/uQ-(dh1:ℚ))*(wY:ℚ)+1)*uQ=(cQ-(1+(dh1:ℚ))*uQ-cgQ)*(wY:ℚ)+uQ:=by linear_combination (wY:ℚ)*hcU-(wY:ℚ)*hcgU
+   have h6:((cQ/uQ-2-cgQ/uQ-(dh2:ℚ))*(wY:ℚ)+2)*uQ=(cQ-(2+(dh2:ℚ))*uQ-cgQ)*(wY:ℚ)+2*uQ:=by linear_combination (wY:ℚ)*hcU-(wY:ℚ)*hcgU
+   have h7:(((dh2:ℚ)*(cQ/uQ-1-cgQ/uQ)+(dh1:ℚ)*(cQ/uQ-2-cgQ/uQ)-(dh1:ℚ)*(dh2:ℚ))*(wY:ℚ)+((dh2:ℚ)+2*(dh1:ℚ)))*uQ =
+     ((dh2:ℚ)*(cQ-uQ-cgQ)+(dh1:ℚ)*(cQ-2*uQ-cgQ)-(dh1:ℚ)*(dh2:ℚ)*uQ)*(wY:ℚ)+((dh2:ℚ)+2*(dh1:ℚ))*uQ:=by
+    linear_combination ((dh2:ℚ)+(dh1:ℚ))*(wY:ℚ)*hcU-((dh2:ℚ)+(dh1:ℚ))*(wY:ℚ)*hcgU
    have h8:(((c.dg:ℚ)*(cQ/uQ-(dStarEff:ℚ))+(dStarEff:ℚ)*(cgQ/uQ))*(wY:ℚ))*uQ =
-     ((c.dg:ℚ)*(cQ-(dStarEff:ℚ)*uQ)+(dStarEff:ℚ)*cgQ)*(wY:ℚ):=by field_simp[huQ_ne]
-   have h9:((cQ/uQ-4-cgQ/uQ)*(wY:ℚ)+1)*uQ=(cQ-4*uQ-cgQ)*(wY:ℚ)+uQ:=by
-    field_simp[huQ_ne]
+     ((c.dg:ℚ)*(cQ-(dStarEff:ℚ)*uQ)+(dStarEff:ℚ)*cgQ)*(wY:ℚ):=by
+    linear_combination (c.dg:ℚ)*(wY:ℚ)*hcU+(dStarEff:ℚ)*(wY:ℚ)*hcgU
+   have h9:((cQ/uQ-4-cgQ/uQ)*(wY:ℚ)+1)*uQ=(cQ-4*uQ-cgQ)*(wY:ℚ)+uQ:=by linear_combination (wY:ℚ)*hcU-(wY:ℚ)*hcgU
    have hlinQ:(linZ:ℚ) =
      -(c.ua:ℚ)*(A:ℚ)*uQ +
      (c.vg:ℚ)*(cgQ*(wY:ℚ)) +
@@ -692,10 +720,11 @@ theorem uBc1 (c:T3Cert) (hchk:uAD6 c=true)
      (((c.unNum:ℚ)*(N:ℚ)*(uZ:ℚ)+(linZ:ℚ)*(mDen:ℚ))*(8*(wY:ℚ)*(cDen:ℚ)) -
       (c.vx:ℚ)*(vquotNum 2 c.m c.s cNum cDen:ℚ)*(cgDen:ℚ)) /
      ((N:ℚ)*(mDen:ℚ)*(8*(wY:ℚ)*(cDen:ℚ))*(uZ:ℚ)):=by
-    rw[hL_eq,← hv,hvD_eq,huQ]
-    field_simp[hNQ.ne',hmDenQ.ne',hcDQ.ne',hcgDQ.ne',hwYQ.ne']
+    rw[hL_eq,← hv,hvD_eq]
+    exact t3_sub_eq_aux _ _ _ _ _ (8*(wY:ℚ)) _ _ _ _ hNQ.ne' hmDenQ.ne' hcDQ.ne' hcgDQ.ne' (mul_ne_zero (by norm_num) hwYQ.ne') huQ
    rw[hsub_eq]
-   have hDpos:(0:ℚ)<(N:ℚ)*(mDen:ℚ)*(8*(wY:ℚ)*(cDen:ℚ))*(uZ:ℚ):=by positivity
+   have hDpos:(0:ℚ)<(N:ℚ)*(mDen:ℚ)*(8*(wY:ℚ)*(cDen:ℚ))*(uZ:ℚ):=
+    mul_pos (mul_pos (mul_pos hNQ hmDenQ) (mul_pos (mul_pos (by norm_num) hwYQ) hcDQ)) huPos
    rw[show -(c.vx:ℚ)*((c.δNum:ℚ)/(c.δDen:ℚ)) = -((c.vx:ℚ)*(c.δNum:ℚ))/(c.δDen:ℚ) by ring]
    rw[div_lt_div_iff₀ hDpos hδDQ]
    have hZ':((c.unNum*(N:ℤ)*uZ+linZ*mDen)*(8*(wY:ℤ)*(cDen:ℤ)) -

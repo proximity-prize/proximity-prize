@@ -24,7 +24,7 @@ variable (a:udI D U P S r t u g ix loss)
 variable {M:Finset L}
 namespace Ledger
 variable {C:Finset I} (b:Ledger U D P S r t u g ix C) (w:Ground M U D P S r t u g)
-/- The scalar application has at least 2081 units of loss. This permits
+/- The scalar application has at least 2161 units of loss. This permits
    moving the high cut down to 1477900 while keeping the same high budget. -/
 include w
 omit w in
@@ -45,7 +45,7 @@ theorem uAtS (j:K) (hj:j∈U) (lim:good D P S t j C≤1477900) :
 variable {s:ℤ} (ct:ChartNative47 D) (ok:rate D r t u ix loss s C.card)
 variable (fm:∀j∈U,1479061≤ good D P S t j C+loss)
 include a ct ok fm in
-theorem side72 (wide:2081≤loss) (j:K) (hj:j∈U) (k:K) (hk:k∈U) (ne:j≠k) :
+theorem side72 (wide:2161≤loss) (j:K) (hj:j∈U) (k:K) (hk:k∈U) (ne:j≠k) :
   gram (b.sites M) b.row j k ≤ s*10000000000-7000000*(bad D:ℤ) ∧
   (s≤516 → 1477900< good D P S t j C → 1477900< good D P S t k C →
    gram (b.sites M) b.row j k ≤ -1000000000000):=by
@@ -67,7 +67,7 @@ def uAXv (D:ubN) (span:ℕ) (s:ℤ) (B:ℕ):Prop :=
   s*10000≤e+7*(bad D:ℤ) ∧
   umd.level B l ((e:ℝ)/10000) m h k p N
 include a b w
-theorem uCW0 (wide:2081≤loss) (ct:ChartNative47 D) (s:ℤ) (B:ℕ)
+theorem uCW0 (wide:2161≤loss) (ct:ChartNative47 D) (s:ℤ) (B:ℕ)
   (qt:uAXv D (3*(r.natDegree+t.natDegree+ix)+2*loss) s B)
   (fm:∀j∈U,1479061≤good D P S t j C+loss)
   (ok:rate D r t u ix loss s C.card) :
@@ -113,7 +113,7 @@ end udI
 theorem uCR8 (ct:ChartNative47 D) (cap:∀i,D.k i≤3)
   (U:Finset K) (P:K→ K[X]) (inj:Set.InjOn P U) (deg:∀y∈U,(P y).natDegree≤1048575)
   (graph:∀y∈U,D.f0.eval (P y)=D.f1.eval (P y)*(P y).derivative∧D.f1.eval (P y)≠0)
-  (loss:ℕ) (wide:2081≤loss) (C:Finset I) (loC:∀i∈C,D.k i=0)
+  (loss:ℕ) (wide:2161≤loss) (C:Finset I) (loC:∀i∈C,D.k i=0)
   (fits:∀y∈U,1479061≤((uff D (P y) 1 1)\C).card+loss)
   (s:ℤ) (B:ℕ) (qt:udI.Ledger.uAXv D (2*loss) s B)
   (ok:udI.Ledger.rate D 1 1 1 0 loss s C.card) :

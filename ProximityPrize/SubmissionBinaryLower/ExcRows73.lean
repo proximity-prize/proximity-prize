@@ -19,9 +19,9 @@ section
 def height (d k:ℕ):ℕ:=
  -- This short initial interval has a separate height ceiling.
  if k<2768 then
-  (24583740000+260114800*d+210000000-1048575*k-2065700*(15776-k))/2+1
+  (24622740000+260114800*d+210000000-1048575*k-2065700*(15776-k))/2+1
  else if k<10776 then
-  (24525740000+260114800*d+210000000-1048575*k-2065700*(15776-k))/2+1
+  (24511740000+260114800*d+210000000-1048575*k-2065700*(15776-k))/2+1
  else
   (24510000000+260114800*d+210000000-1048575*k-2094152*(15776-k))/2+1
 def charge (d k:ℕ):ℤ:=(5250-free 2200 1050 k:ℕ)*(height d k:ℤ)
@@ -54,7 +54,7 @@ theorem total (d:ℕ) (lo:36≤ d):
   simp[charge,e]
  let e:ℤ:=24510000002+260114800*(d:ℤ)+210000000
  let f:ℤ:=e-2094152*15776
- let g:ℤ:=24525740002+260114800*(d:ℤ)+210000000-2065700*15776
+ let g:ℤ:=24511740002+260114800*(d:ℤ)+210000000-2065700*15776
  have t1:=chunk d 4600 8800 5 (-23000) 1017125 g (by decide)
   (fun k hk=>by rw[Finset.mem_Ico] at hk;dsimp[free,height,g];split_ifs<;>omega)
  have t2:=chunk d 8800 10776 0 21000 1017125 g (by decide)
@@ -109,8 +109,8 @@ theorem u88 (d:ℕ) (lo:36≤ d):
   simp[uji,e]
  let e:ℤ:=24510000002+260114800*(d:ℤ)+210000000
  let f:ℤ:=e-2094152*15776
- let g0:ℤ:=24583740002+260114800*(d:ℤ)+210000000-2065700*15776
- let g:ℤ:=24525740002+260114800*(d:ℤ)+210000000-2065700*15776
+ let g0:ℤ:=24622740002+260114800*(d:ℤ)+210000000-2065700*15776
+ let g:ℤ:=24511740002+260114800*(d:ℤ)+210000000-2065700*15776
  have t0:=uoq d 1696 2768 5 (-8480) 1017125 g0 (by decide)
   (fun k hk=>by rw[Finset.mem_Ico] at hk;dsimp[free,height,g0];split_ifs<;>omega)
  have t1:=uoq d 2768 8800 5 (-8480) 1017125 g (by decide)
@@ -168,8 +168,8 @@ theorem uAmy (d:ℕ) (lo:36≤ d):
   simp[uop,e]
  let e:ℤ:=24510000002+260114800*(d:ℤ)+210000000
  let f:ℤ:=e-2094152*15776
- let g0:ℤ:=24583740002+260114800*(d:ℤ)+210000000-2065700*15776
- let g:ℤ:=24525740002+260114800*(d:ℤ)+210000000-2065700*15776
+ let g0:ℤ:=24622740002+260114800*(d:ℤ)+210000000-2065700*15776
+ let g:ℤ:=24511740002+260114800*(d:ℤ)+210000000-2065700*15776
  have t0:=uxu d 608 2768 5 (-3040) 1017125 g0 (by decide)
   (fun k hk=>by rw[Finset.mem_Ico] at hk;dsimp[free,height,g0];split_ifs<;>omega)
  have t1:=uxu d 2768 8800 5 (-3040) 1017125 g (by decide)
@@ -236,9 +236,9 @@ private theorem ups (x a b u m W C:ℕ) (ax:a≤x) (xb:x≤b)
   omega
 theorem u7L (a:ℕ) (al:a≤2048) [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
   (w W j h:ℕ) (B:K→ℕ) (A:K[X]) (x:ι↪K) (y:ι→ K[X]) (U:Finset ι) (yd:∀i,(y i).natDegree≤ q)
-  (lo:36≤ d) (hi:d≤9360) (nz:A≠0) (ad:A.natDegree≤366488)
+  (lo:36≤ d) (hi:d≤9680) (nz:A≠0) (ad:A.natDegree≤368796)
   (sz:100000000000≤ g.S.card) (room:1000000000000000≤ Fintype.card K)
-  (hd:W+15776*2097152≤24602000000+651000000+15776*13000+15776*U.card)
+  (hd:W+15776*2097152≤24602000000+690000000+15776*13000+15776*U.card)
   (hm:W+5000*2097152≤24200000000+380000000+5000*13000+5000*U.card)
   (low:1940000≤ U.card) (hiU:U.card≤2097152) (wc:W≤24330000000+75000000)
   (hw:w=1048575) (jh:j=22337) (hh:h=15738)
@@ -267,13 +267,13 @@ theorem u7L (a:ℕ) (al:a≤2048) [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d
   omega
  unfold height
  split
- ·have e:=ups (15776-k) 5000 15776 U.card 2065700 W (24311740000+651000000)
+ ·have e:=ups (15776-k) 5000 15776 U.card 2065700 W (24311740000+690000000)
    (by omega) (by omega) (by linarith only[hm]) (by linarith only[hd])
   rw[mul_comm _ 2065700] at e
   omega
  -- On the charged rows the interpolation stops at 15776 - 2768.
  split
- ·have e:=ups (15776-k) 5000 13008 U.card 2065700 W (24311740000+604000000)
+ ·have e:=ups (15776-k) 5000 13008 U.card 2065700 W (24311740000+584000000)
    (by omega) (by omega) (by linarith only[hm]) (by linarith only[hm,hd])
   rw[mul_comm _ 2065700] at e
   omega
@@ -458,7 +458,7 @@ private theorem ups (x a b u m W C:ℕ) (ax:a≤x) (xb:x≤b)
   omega
 theorem u7L (a:ℕ) (al:a≤1642) [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
   (w W j h:ℕ) (B:K→ℕ) (A:K[X]) (x:ι↪K) (y:ι→ K[X]) (U:Finset ι) (yd:∀i,(y i).natDegree≤ q)
-  (lo:36≤ d) (hi:d≤9360) (nz:A≠0) (ad:A.natDegree≤366488)
+  (lo:36≤ d) (hi:d≤9680) (nz:A≠0) (ad:A.natDegree≤368796)
   (sz:100000000000≤ g.S.card) (room:1000000000000000≤ Fintype.card K)
   (hd:W+13028*2097152≤21840000000+385000000+13028*13000+13028*U.card)
   (hm:W+4000*2097152≤21600000000+380000000+4000*13000+4000*U.card)

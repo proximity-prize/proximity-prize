@@ -13,8 +13,10 @@ variable {F : Type} [Field F] [CharP F 2]
 
 private theorem wlin :
     atIndex coW62 0 + coh62 * atIndex coV62 0 =
-    (cod62 + cog62 * coj62) * atIndex low6 0 := by decide +kernel
-private theorem tlin : atIndex coT62 0 = coj62 * atIndex low6 0 := by decide +kernel
+    (cod62 + cog62 * coj62) * atIndex low6 0 := by
+  simp only [← FastBF64.fastMul_eq]; decide +kernel
+private theorem tlin : atIndex coT62 0 = coj62 * atIndex low6 0 := by
+  simp only [← FastBF64.fastMul_eq]; decide +kernel
 
 theorem uBNv (η : BF64 →+* F) (g:F[X]) (dg:g.natDegree=0)
     (nz:C (η cod62)-(C (η cog62)+g)*C (η coj62)≠0) :
@@ -146,8 +148,22 @@ private theorem baseFree {p q r s u v w z : F[X]} {k t:ℕ}
    rw [dp,dq,dr,ds,du,dv,dw,dz,natDegree_X_pow]
    let T : Fin 9 → ℕ := ![0,128,64,t,192,128+t,64+t,192+t,m]
    have ih : Function.Injective T := by
-    intro x y
-    fin_cases x <;> fin_cases y <;> simp [T] <;> omega
+    clear * - tp tl mm
+    let q : Fin 9 → ℕ := ![0,2,1,0,3,2,1,3,0]
+    let r : Fin 9 → ℕ := ![0,0,0,t,0,t,t,t,m]
+    let g : Fin 9 → Fin 3 := ![0,0,0,1,0,1,1,1,2]
+    have hqr : ∀ a : Fin 9, T a = 64 * q a + r a ∧ r a < 64 := by
+     intro a; fin_cases a <;> dsimp [T, q, r] <;> omega
+    have hgi : ∀ a : Fin 9, r a = match g a with | 0 => 0 | 1 => t | 2 => m := by
+     intro a; fin_cases a <;> rfl
+    have hrm : ∀ a b : Fin 3, (match a with | 0 => 0 | 1 => t | 2 => m) = (match b with | 0 => 0 | 1 => t | 2 => m) → a = b := by
+     intro a b hab; fin_cases a <;> fin_cases b <;> dsimp at hab <;> first | rfl | omega
+    have hpair : Function.Injective (fun a : Fin 9 => (g a, q a)) := by decide
+    intro x y h
+    have hx := hqr x; have hy := hqr y
+    have hq : q x = q y := by omega
+    have hrr : r x = r y := by omega
+    exact hpair (Prod.ext (hrm (g x) (g y) (by rw [← hgi x, ← hgi y, hrr])) hq)
    have bd (x:Fin 9):T x < 256 := by fin_cases x <;> simp [T] <;> omega
    have eq : ![k,k+128,k+64,k+t,k+192,k+128+t,k+64+t,k+192+t,k+m]=
     fun j => k+T j := by funext j;fin_cases j <;> simp [T,add_assoc]
@@ -522,9 +538,9 @@ private theorem uAp5 (η:BF64 →+* F) {e p K A B J:F[X]}
   rw[id,natDegree_add_eq_left_of_natDegree_lt (by omega)] at d
   omega
 
-theorem uDih [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (cop:IsCoprime p e)
+theorem uDih75 [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (cop:IsCoprime p e)
     (lo:8192 < max (256 * e.natDegree + 128) (256 * p.natDegree))
-    (hi:max e.natDegree p.natDegree ≤ 55) (gap:p.natDegree=e.natDegree+32) :
+    (hi:e.natDegree ≤ 31) (gap:p.natDegree=e.natDegree+32) :
     uvA.Independent e (e*linear η high6+p) (linear η low6) ∨
       (12288≤256*p.natDegree ∧ uvA.u56 e (e*linear η high6+p) (linear η low6)):=by
   obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,
@@ -608,6 +624,13 @@ theorem uDih [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (cop:IsCopr
   exact uAz6 (v:=V.natDegree-e.natDegree) en dl dt (V:=V) (W:=W) (by omega)
     (by omega) (by omega) (by omega) bn D da db dd dg' dh' dj pa pb pj pk pc' pd pg' ph' pu' ll rv rw0
 
+theorem uDih [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (cop:IsCoprime p e)
+    (lo:8192 < max (256 * e.natDegree + 128) (256 * p.natDegree))
+    (_hi:max e.natDegree p.natDegree ≤ 55) (gap:p.natDegree=e.natDegree+32) :
+    uvA.Independent e (e*linear η high6+p) (linear η low6) ∨
+      (12288≤256*p.natDegree ∧ uvA.u56 e (e*linear η high6+p) (linear η low6)):=
+  uDih75 η en cop lo (by omega) gap
+
 end
 end ProximityPrize.SubmissionBinaryLower.ucG.umz
 end UnitNarrow62Tall
@@ -629,8 +652,27 @@ private def uAVq {K : Type} [Field K] (h w₀ w₁ w₂ w₃ w₄ w₅ : K) :=
 private def at16 (i:ℕ) :=
  cob62^2 * atIndex coW62 i + cob62*(cog62+cob62*coh62)*atIndex coV62 i
 
+private def at16Fast (i : ℕ) : BF64 :=
+  FastBF64.fastMul (FastBF64.fastSq cob62) (atIndex coW62 i) +
+  FastBF64.fastMul (FastBF64.fastMul cob62 (cog62 + FastBF64.fastMul cob62 coh62)) (atIndex coV62 i)
+private theorem at16Fast_eq (i : ℕ) : at16Fast i = at16 i := by
+  simp only [at16Fast, at16, FastBF64.fastMul_eq, FastBF64.fastSq_eq]
+private def uAVqFast (h w₀ w₁ w₂ w₃ w₄ w₅ : BF64) : BF64 :=
+  let h2 := FastBF64.fastSq h; let h4 := FastBF64.fastSq h2; let h6 := FastBF64.fastMul h4 h2
+  let h8 := FastBF64.fastSq h4; let h14 := FastBF64.fastMul h8 h6; let h16 := FastBF64.fastSq h8
+  let h30 := FastBF64.fastMul h16 h14; let h32 := FastBF64.fastSq h16; let h62 := FastBF64.fastMul h32 h30
+  let t1 := FastBF64.fastSq w₀ + FastBF64.fastMul h2 w₁
+  let t2 := FastBF64.fastSq t1 + FastBF64.fastMul h6 w₂
+  let t3 := FastBF64.fastSq t2 + FastBF64.fastMul h14 w₃
+  let t4 := FastBF64.fastSq t3 + FastBF64.fastMul h30 w₄
+  FastBF64.fastSq t4 + FastBF64.fastMul h62 w₅
+private theorem uAVqFast_eq (h w₀ w₁ w₂ w₃ w₄ w₅ : BF64) :
+    uAVqFast h w₀ w₁ w₂ w₃ w₄ w₅ = uAVq h w₀ w₁ w₂ w₃ w₄ w₅ := by
+  simp only [uAVqFast, uAVq, FastBF64.fastMul_eq, FastBF64.fastSq_eq]; ring
 private theorem uBUb :
- uAVq cog62 (at16 0) (at16 1) (at16 2) (at16 3) (at16 4) (at16 5) ≠ 0 := by decide +kernel
+ uAVq cog62 (at16 0) (at16 1) (at16 2) (at16 3) (at16 4) (at16 5) ≠ 0 := by
+ rw [← uAVqFast_eq, ← at16Fast_eq 0, ← at16Fast_eq 1, ← at16Fast_eq 2, ← at16Fast_eq 3, ← at16Fast_eq 4, ← at16Fast_eq 5]
+ decide +kernel
 
 private theorem uD0t (h x₀ x₁ x₂ x₃ x₄ : F) :
  uAVq h (h*x₀) (x₀^2+h*x₁) (x₁^2+h*x₂) (x₂^2+h*x₃) (x₃^2+h*x₄) (x₄^2)=0 := by
@@ -765,9 +807,9 @@ private theorem low16 (η:BF64 →+* F) {e p B J:F[X]}
   rw [add_zero,←map_mul,←map_mul,←map_sub,←map_sub]
   exact C_ne_zero.mpr ((map_ne_zero η).mpr (by rw [CharTwo.sub_eq_add];decide +kernel))
 
-theorem uDPm [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (cop:IsCoprime p e)
+theorem uDPm75 [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (cop:IsCoprime p e)
     (lo:8192 < max (256 * e.natDegree + 128) (256 * p.natDegree))
-    (_hi:max e.natDegree p.natDegree ≤ 55) (gap:p.natDegree=e.natDegree+16) :
+    (gap:p.natDegree=e.natDegree+16) :
     uvA.Independent e (e*linear η high6+p) (linear η low6) ∨
       (12288≤256*p.natDegree ∧ uvA.u56 e (e*linear η high6+p) (linear η low6)):=by
   obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,
@@ -841,6 +883,13 @@ theorem uDPm [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (cop:IsCopr
   refine ⟨by omega,?_⟩
   exact uAz6 en dl dt dv (W:=W) (by omega) (by decide) (by decide)
     bn D da db dd dg dh' dj pa pb pj pk pc pd pg ph' pu' ll rv rw0
+
+theorem uDPm [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (cop:IsCoprime p e)
+    (lo:8192 < max (256 * e.natDegree + 128) (256 * p.natDegree))
+    (_hi:max e.natDegree p.natDegree ≤ 55) (gap:p.natDegree=e.natDegree+16) :
+    uvA.Independent e (e*linear η high6+p) (linear η low6) ∨
+      (12288≤256*p.natDegree ∧ uvA.u56 e (e*linear η high6+p) (linear η low6)):=
+  uDPm75 η en cop lo gap
 
 end
 end ProximityPrize.SubmissionBinaryLower.ucG.umz
@@ -2367,22 +2416,22 @@ theorem uDL5 {D:ubN} (S:ubh D)
  have r:=uACl D hn eq i
  have nz:n.rootMultiplicity (ufu i)=0:=by
   unfold n
-  rw[uxS,ite_eq_right (by omega)]
+  rw[uxS,ite_eq_right (by clear * - case1;omega)]
  have bz:H.rootMultiplicity (ufu i)+m.rootMultiplicity (ufu i)=1:=by
-  unfold m;rw[uxS];split<;>omega
+  unfold m;rw[uxS];clear * - case1;split<;>omega
  have kt:2*D.k i-1+2*m.rootMultiplicity (ufu i)=3:=by
-  unfold m;rw[uxS];split<;>omega
+  unfold m;rw[uxS];clear * - case1;split<;>omega
  have pp:(D.ResY.map ι).rootMultiplicity (ufu i)=a.rootMultiplicity (ufu i)+4*(2*D.k i-1):=by
-  unfold a;split_ifs at r<;>omega
+  unfold a;clear * - r hord case1;split_ifs at r<;>omega
  have aa:=uDMD a c W M (D.ResY.map ι) (a*l+c*u) u l n m H (d.map ι) (v.map ι) (ι μ)
   (ufu i) m0 (hmap_ne d dn) (z43_an D) hCne (hmap_ne _ wn) (z43_fn D) z43_mn nn mm hn
   md ff rr gg eq rfl du dl _ hits bz0 space hM nz bz _ kt hCge
-  ((pow_dvd_pow _ (Nat.sub_le _ _)).trans hL) (by unfold a W;omega) pp
+  ((pow_dvd_pow _ (Nat.sub_le _ _)).trans hL) (by unfold a W;clear * - hmod hm_ge h1 hform hord hCge r pp case1;omega) pp
  refine ⟨aa,?_⟩
  intro hk
  unfold a at aa pp
  rw[hk] at hord pp hCge
- omega
+ clear * - hord pp hCge hmod hm_ge h1 hform r hk aa case1;omega
 end ProximityPrize.SubmissionBinaryLower.umy
 section
 set_option maxHeartbeats 1600000

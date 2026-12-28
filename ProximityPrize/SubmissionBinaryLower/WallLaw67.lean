@@ -363,7 +363,7 @@ theorem uCat
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<525072)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -408,16 +408,16 @@ theorem uCat
   terminalSupport zV ∪
   ((terminalSupport gV ∪ terminalSupport rV) ∪ (terminalSupport kV ∪ terminalSupport dV)) ∪
   ((terminalSupport yV ∪ terminalSupport log) ∪ ((terminalSupport Rexpr ∪ terminalSupport root) ∪ uil D))
- have hsub_z:terminalSupport zV ⊆ sites:=by intro x hx; simp[sites,hx]
- have hsub_g:terminalSupport gV ⊆ sites:=by intro x hx; simp[sites,hx]
- have hsub_r:terminalSupport rV ⊆ sites:=by intro x hx; simp[sites,hx]
- have hsub_k:terminalSupport kV ⊆ sites:=by intro x hx; simp[sites,hx]
- have hsub_d:terminalSupport dV ⊆ sites:=by intro x hx; simp[sites,hx]
- have hsub_y:terminalSupport yV ⊆ sites:=by intro x hx; simp[sites,hx]
- have hsub_log:terminalSupport log ⊆ sites:=by intro x hx; simp[sites,hx]
- have hsub_R:terminalSupport Rexpr ⊆ sites:=by intro x hx; simp[sites,hx]
- have hsub_root:terminalSupport root ⊆ sites:=by intro x hx; simp[sites,hx]
- have hsub_th:uil D ⊆ sites:=by intro x hx; simp[sites,hx]
+ have hsub_z:terminalSupport zV ⊆ sites:=by intro x hx; simp only[sites,Finset.mem_union,hx,true_or,or_true]
+ have hsub_g:terminalSupport gV ⊆ sites:=by intro x hx; simp only[sites,Finset.mem_union,hx,true_or,or_true]
+ have hsub_r:terminalSupport rV ⊆ sites:=by intro x hx; simp only[sites,Finset.mem_union,hx,true_or,or_true]
+ have hsub_k:terminalSupport kV ⊆ sites:=by intro x hx; simp only[sites,Finset.mem_union,hx,true_or,or_true]
+ have hsub_d:terminalSupport dV ⊆ sites:=by intro x hx; simp only[sites,Finset.mem_union,hx,true_or,or_true]
+ have hsub_y:terminalSupport yV ⊆ sites:=by intro x hx; simp only[sites,Finset.mem_union,hx,true_or,or_true]
+ have hsub_log:terminalSupport log ⊆ sites:=by intro x hx; simp only[sites,Finset.mem_union,hx,true_or,or_true]
+ have hsub_R:terminalSupport Rexpr ⊆ sites:=by intro x hx; simp only[sites,Finset.mem_union,hx,true_or,or_true]
+ have hsub_root:terminalSupport root ⊆ sites:=by intro x hx; simp only[sites,Finset.mem_union,hx,true_or,or_true]
+ have hsub_th:uil D ⊆ sites:=by intro x hx; simp only[sites,Finset.mem_union,hx,true_or,or_true]
  have hHpos:(0:ℤ)<H:=by dsimp only[H]; positivity
  have hpoint:∀ x∈sites,
    260*udQ D x-260*ucY D x ≤

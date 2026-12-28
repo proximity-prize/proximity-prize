@@ -174,6 +174,8 @@ private abbrev JBa:=(jI 529934 0x160b69857861b76e3fc1955b9a75eef85804107f)
 private abbrev JBb:=(jI 1066377 0x3c9e027d5d5b04408f9a7f8276089f)
 set_option maxRecDepth 19000
 private def bKF:=tree85 WD (fun i=>[JA,JB,JC,JD,JE,JF,JG,JH,JI,JJ,JK,JL,JM,JN,JO,JP,JQ,JR,JS,JT,JU,JV,JW,JX,JY,JZ,Ja,Jb,Jc,Jd,Je,Jf,Jp,Jq,Jr,Js,Jt,Ju,Jv,Jw,Jx,Jy,Jz,J0,J1,J2,J3,J4,J5,J6,J7,J8,J9,JAA,JAB,JAC,JAD,JAE,JAF,JAG,JAH,JAI,JAJ,JAK,JAL,JAM,JAN,JAO,JAP,JAQ,JAR,JAS,JAT,JAU,JAX,JAY,JAZ,JAa,JAb,JAh,JAi,JAj,JAk,JAl,JAm,JAn,JAo,JAp,JAq,JAr,JAs,JAt,JAu,JAv,JAw,JAx,JA6,JA7,JA8,JA9,JBA,JBB,JBC,JBD,JBE,JBF,JBG,JBH,JAg,JBI,JBJ,JBK,JBL,JBN,JBO,JBP,JBQ,JBR,JBS,JBT,JBU,JBV,JBW,JBX,JBY,JBZ,JBa,JBb].getD i JA) (fun i=>[((fun t=>jI (t%268435456) (t >>> 28))),(nIe),(nOn),(nO6),(nFb),(nG6),(nBB),(nFR),(nEX),(nGw),(nOr),(nIj),(nJZ),(nPz),(nRa),(nC8),(nJg),(nQM),(nPA),(nC7),(nC0),(nKr),(nFQ),(nIp),(nGx),(nKs),(nLn),(nFX),(nPD),(nBp),(nIk),(nEN),(nHv),(nIm),(nEI),(nAt),(nDR),(nDS),(nIc),(nC1),(nFP),(nJV),(nPg),(nA6),(nCX),(nLM),(nE9),(nPt),(nPJ),(nLS),(nLh),(nKb),(nCB),(nIC),(nGe),(nIi),(nAf),(nKe),(nIZ),(nIa),(nPZ),(nFW),(nLA),(nO7),(nLa),(nMI),(nPb),(nEd),(nDD),(nG1),(nEe),(nEk),(nLD),(nPG),(nPR),(nLV),(nOo),(nLN),(nLe),(nDi),(nGP),(nCL),(nEP),(nGU),(nFh),(nPW),(nAU),(nEO),(nO1),(nLL),(nIY),(nOy),(nFO),(nLG),(nGk),(nIt),(nGm),(nLT),(nPL),(nJU),(nMW),(nIW),(nML),(nOd),(nOk),(nIb),(nIf),(nLg),(nC3),(nJD),(nG),(nK4),(nLj),(nLi),(nGl),(nP7),(nA4),(nKt),(nOz),(nAg),(nPF),(nPE),(nK7),(nCa),(nGy),(nDG),(nEV),(nM),(nJO),(nId),(nLC),(nQE),(nBL),(nT),(nAK),(nGO),(nOp),(nOq),(nCI),(nEc),(nRL),(nDj),(nPq),(nIz),(nLm),(nHH),(nFt),(nOU),(nA2),(nKu),(nFf),(nI1),(nPp),(nQW),(nI),(nJd),(nDT),(nC2),(nLU),(nNZ),(nPr),(nKA),(nK8),(nEQ),(nGd),(nCt),(nCu),(nN9),(nIU),(nKa),(nFM),(nI6),(nAV),(nFV),(nFF),(nCd),(nFY),(nOZ),(nAs),(nO2),(nO5),(nDr),(nEn),(nIy),(nQj),(nO0),(nCe),(nCF)].getD i ((fun t=>jI (t%268435456) (t >>> 28)))) ((fun t=>jI (t%268435456) (t >>> 28))) 7 7 8
+private theorem _c1_c350 (c1 c2 x : ℤ) (h : c1 + 1 = c2) : 0 ≤ c1 - x ∨ 0 ≤ x - c2 := by omega
+
 set_option maxHeartbeats 140000000 in
 private theorem uDxn {k l s a d o z i b yy R H T g e m π₀ xr yr uu zz fee:ℤ}
  (w:0≤ H)
@@ -365,6 +367,8 @@ theorem uDB7 (r:Cell .eight o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H
  rw[show x₀=xr by omega,show y₀=yr by omega,show u₀=uu by omega,show z₀=zz by omega] at det
  simp only[unC,Bool.false_eq_true,if_false,if_true] at det
  obtain ⟨a₀,a₁,a₂⟩:=det
+ have _pol : (o - l) % 2 = 0 := by clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂; omega
+ have _m0 : (2*k) % 4 = 0 := by clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂; omega
  refine uDxn (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (fee:=fee) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
  ·clear * - r34;omega
  ·clear * - r5;omega
@@ -430,6 +434,21 @@ theorem uDB7 (r:Cell .eight o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H
  ·exact uAkq r pr det73
  ·exact uAkr r pr det73
  ·exact uAks r pr det73
+ ·exact _c1_c350 _ _ _ rfl
+ ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
+ ·exact _c1_c350 _ _ _ rfl
+ ·clear * -;omega
+ ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
+ ·exact _c1_c350 _ _ _ rfl
+ ·exact _c1_c350 _ _ _ rfl
+ ·exact _c1_c350 _ _ _ rfl
+ ·exact _c1_c350 _ _ _ rfl
+ ·clear * -;omega
+ ·exact _c1_c350 _ _ _ rfl
  ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
  ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
  ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
@@ -437,46 +456,31 @@ theorem uDB7 (r:Cell .eight o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H
  ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
  ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
  ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - _m0;omega
+ ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - _pol;omega
  ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
  ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
  ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
+ ·exact _c1_c350 _ _ _ rfl
  ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
  ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - r32;omega
+ ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
+ ·clear * -;omega
+ ·exact _c1_c350 _ _ _ rfl
+ ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
+ ·exact _c1_c350 _ _ _ rfl
+ ·clear * - _m0;omega
  ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
  ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
+ ·exact _c1_c350 _ _ _ rfl
  ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
+ ·exact _c1_c350 _ _ _ rfl
+ ·clear * - r32;omega
  ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
+ ·exact _c1_c350 _ _ _ rfl
+ ·exact _c1_c350 _ _ _ rfl
  ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
  ·clear * - red r32 r30 r18 na op we je ex ey a₀ a₁ a₂;omega
 end ProximityPrize.SubmissionBinaryLower.ubQ.Cp60

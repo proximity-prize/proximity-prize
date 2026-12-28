@@ -21,6 +21,94 @@ local notation (priority := high) "X" => Polynomial.X
 variable {D:ubN}
 attribute [local irreducible] Ndom
 open ubr ube
+
+theorem minor75 (S:ubh D) (i:I) (hi:2≤D.k i) (m:utl D i):
+  (X-C (BinaryIRSProfile.domain i))^8∣S.Q2.comp (X^2):=by
+ let x:=BinaryIRSProfile.domain i
+ let y:=D.y i
+ let t0:=x^2
+ let V:=X-C t0
+ have der {e:ℕ} {P:K[X]} (d:(X-C x)^(2*e)∣P):
+    (X-C x)^(2*e)∣P.derivative:=by
+  obtain ⟨R,r⟩:=d
+  rw[r,show 2*e=e*2 by omega,pow_mul,derivative_mul,uc9,zero_mul,zero_add]
+  exact dvd_mul_right _ _
+ have b1:V^1∣D.Bsh y 1:=by
+  apply (u03 (D.Bj 1) x 1).mp
+  rw[←ulj]
+  exact der m.1
+ have b0:V^2∣D.Bsh y 0:=by
+  apply (u03 _ x 2).mp
+  have q:=der (e:=2) m.2
+  change (X-C x)^4∣(D.gj 2*C y^4+D.gj 1*C y^2+D.gj 0).derivative at q
+  rw[derivative_add,derivative_add,derivative_mul,derivative_mul,ulj,ulj,ulj,
+   ←map_pow,←map_pow,derivative_C,derivative_C] at q
+  change (X-C x)^4∣(D.Bj 0+C (y^2)*D.Bj 1+C (y^4)*D.Bj 2).comp (X^2)
+  rw[add_comp,add_comp,mul_comp,mul_comp,C_comp,C_comp]
+  convert q using 1
+  ring
+ have hloc0:=D.upQ i 0
+ have hloc1:=D.upQ i 1
+ have hloc2:=D.upQ i 2
+ have ⟨⟨hp21,hc21,hu21⟩,⟨hp20,hc20,hu20⟩,⟨hp10,hc10,hu10⟩⟩:=S.uBGC x y
+ have hmul_ord: ∀ {a b m:ℕ} {f g:K[X]},m≤a+b →
+   V^a∣f→V^b∣g→V^m∣f*g:=fun hle hf hg=>
+  (pow_dvd_pow V hle).trans (by rw[pow_add];exact mul_dvd_mul hf hg)
+ have hh21:V^1∣S.M21:=by
+  apply S.uAkT (x0:=x) (y0:=y)
+  ·rw[hp21];exact dvd_add (hmul_ord (by norm_num<;>omega) hloc2.2.1 b1) (hmul_ord (by norm_num<;>omega) hloc1.2.1 hloc2.2.2)
+  ·rw[hc21];exact dvd_add (hmul_ord (by norm_num<;>omega) hloc2.1 b1) (hmul_ord (by norm_num<;>omega) hloc1.1 hloc2.2.2)
+  ·rw[hu21];exact dvd_add (hmul_ord (by norm_num<;>omega) hloc2.1 hloc1.2.1) (hmul_ord (by norm_num<;>omega) hloc1.1 hloc2.2.1)
+ have hh20:V^2∣S.M20sh y:=by
+  apply S.uAkT (x0:=x) (y0:=y)
+  ·rw[hp20];exact dvd_add (hmul_ord (by norm_num<;>omega) hloc2.2.1 b0) (hmul_ord (by norm_num<;>omega) hloc0.2.1 hloc2.2.2)
+  ·rw[hc20];exact dvd_add (hmul_ord (by norm_num<;>omega) hloc2.1 b0) (hmul_ord (by norm_num<;>omega) hloc0.1 hloc2.2.2)
+  ·rw[hu20];exact dvd_add (hmul_ord (by norm_num<;>omega) hloc2.1 hloc0.2.1) (hmul_ord (by norm_num<;>omega) hloc0.1 hloc2.2.1)
+ have hh10:V^3∣S.M10sh y:=by
+  apply S.uAkT (x0:=x) (y0:=y)
+  ·rw[hp10];exact dvd_add (hmul_ord (by norm_num<;>omega) hloc1.2.1 b0) (hmul_ord (by norm_num<;>omega) hloc0.2.1 b1)
+  ·rw[hc10];exact dvd_add (hmul_ord (by norm_num<;>omega) hloc1.1 b0) (hmul_ord (by norm_num<;>omega) hloc0.1 b1)
+  ·rw[hu10];exact dvd_add (hmul_ord (by norm_num<;>omega) hloc1.1 hloc0.2.1) (hmul_ord (by norm_num<;>omega) hloc0.1 hloc1.2.1)
+
+ apply (u03 _ x 4).mpr
+ rw[S.uAoh y]
+ exact dvd_add (by simpa only[←sq] using hmul_ord (m:=4) (by decide) hh20 hh20)
+   (hmul_ord (by decide) hh21 hh10)
+namespace Twin
+variable {s:ubh D} (f:Twin s)
+include f
+theorem m4Max75 (i:I) (hi:2≤D.k i) (m:utl D i) (d:ℕ)
+  (div:∀j,(X-C (BinaryIRSProfile.domain i))^d∣D.gj j):
+  3*d≤(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain i):=by
+  let x:=BinaryIRSProfile.domain i
+  let l:=X-C x
+  have b:l^(d*3)∣OpSite s f.κ:=by
+   obtain ⟨A,u⟩:=div 2
+   obtain ⟨B,v⟩:=div 1
+   obtain ⟨C,w⟩:=div 0
+   unfold OpSite
+   rw[u,v,w]
+   change _∣op (l^d*A) f.κ (Ndom*(l^d*B*s.R^2+l^d*C*(delta s)^2))
+   rw[show Ndom*(l^d*B*s.R^2+l^d*C*(delta s)^2)=l^d*(Ndom*(B*s.R^2+C*(delta s)^2)) by ring,
+     ujV.u0w,pow_mul]
+   exact dvd_mul_right _ _
+
+  obtain ⟨ab,ac,bc⟩:=uuj s
+  have hh:(f.p^2+f.q*f.r)^2=(delta s)^2*s.Q2.comp (X^2):=by
+   rw[add_pow_char _ _ 2,mul_pow,f.p2,f.q2,f.r2,ab,ac,bc]
+   unfold delta ubh.Q2
+   rw[add_comp,mul_comp,pow_comp]
+   ring
+  have eq:s.Q2.comp (X^2)=loc (ueL s)^4*loc (off s)^8*f.C0^2:=by
+   apply mul_left_cancel₀ (pow_ne_zero 2 (uiH s))
+   rw[←hh,f.ck];ring
+  apply (le_rootMultiplicity_iff (mul_ne_zero f.en (pow_ne_zero _ f.cn))).mpr
+  apply f.u8i (u:=8) x f.md _ (ujw i)
+  rw[loc_split s,show 8+3*d=d*3+8 by omega,pow_add]
+  convert dvd_mul_of_dvd_left (mul_dvd_mul b (minor75 s i hi m)) (loc (low D)^8) using 1
+  rw[f.oe,eq];ring
+end Twin
+
 namespace uhr
 noncomputable section
 set_option maxHeartbeats 2600000

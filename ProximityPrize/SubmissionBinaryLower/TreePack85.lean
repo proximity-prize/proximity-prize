@@ -1,34 +1,35 @@
 set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower
-section
-local infixl:75 " >>>ₙ " => Nat.shiftRight
-local infixl:75 " <<<ₙ " => Nat.shiftLeft
-local infixl:70 " %ₙ " => Nat.mod
-local infixl:70 " *ₙ " => Nat.mul
-local infixl:65 " +ₙ " => Nat.add
-/-- Build the usual proof tree from a postorder traversal. The input is a list of
-split positions, previously checked subtrees, and weighted sum constructor calls. -/
-def uDGX {α : Type} (d : Nat → α → α → α) (a : Nat → α)
-    (f : Nat → Nat → α) (v : Nat → α) (i j u : Nat) : Nat → Nat → List α → List α :=
+/-- Build the usual proof tree from a postorder traversal (fast Nat.land mask edition). -/
+def uDGXLoop {α : Type} (d : Nat → α → α → α) (a : Nat → α)
+    (f : Nat → Nat → α) (v : Nat → α) (i mi i1 j mj j2 u mu u3 : Nat) :
+    Nat → Nat → List α → List α :=
  Nat.rec (motive := fun _ => Nat → List α → List α) (fun _ stack => stack)
   (fun _ rest k stack =>
-   bif Nat.beq (k%ₙ2) 0 then
-    let x := (k >>>ₙ 1) %ₙ (1 <<<ₙ i)
+   bif Nat.beq (Nat.land k 1) 0 then
+    let x := Nat.land (Nat.shiftRight k 1) mi
     match stack with
-    | r::l::s => rest (k >>>ₙ (i+ₙ1)) (d x l r :: s)
+    | r::l::s => rest (Nat.shiftRight k i1) (d x l r :: s)
     | _ => []
-   else bif Nat.beq (k%ₙ4) 1 then
-    rest (k >>>ₙ (j+ₙ2)) (a ((k >>>ₙ 2) %ₙ (1 <<<ₙ j)) :: stack)
-   else bif Nat.beq (k%ₙ8) 3 then
-    rest (k >>>ₙ 25) (v ((k >>>ₙ 3) %ₙ 4194304) :: stack)
+   else bif Nat.beq (Nat.land k 3) 1 then
+    rest (Nat.shiftRight k j2) (a (Nat.land (Nat.shiftRight k 2) mj) :: stack)
+   else bif Nat.beq (Nat.land k 7) 3 then
+    rest (Nat.shiftRight k 25) (v (Nat.land (Nat.shiftRight k 3) 4194303) :: stack)
    else
-    let ix := (k >>>ₙ 3) %ₙ (1 <<<ₙ u)
-    let b := k >>>ₙ (u+ₙ3)
-    let t := 4 *ₙ (b%ₙ1024)
-    rest (b >>>ₙ (t+ₙ10)) (f ix ((b >>>ₙ 10) %ₙ (1 <<<ₙ t)) :: stack))
+    let ix := Nat.land (Nat.shiftRight k 3) mu
+    let b := Nat.shiftRight k u3
+    let t := Nat.shiftLeft (Nat.land b 1023) 2
+    rest (Nat.shiftRight b (Nat.add t 10))
+      (f ix (Nat.land (Nat.shiftRight b 10) (Nat.sub (Nat.shiftLeft 1 t) 1)) :: stack))
+
+def uDGX {α : Type} (d : Nat → α → α → α) (a : Nat → α)
+    (f : Nat → Nat → α) (v : Nat → α) (i j u n k : Nat) (stack : List α) : List α :=
+ uDGXLoop d a f v i (Nat.sub (Nat.shiftLeft 1 i) 1) (Nat.add i 1)
+   j (Nat.sub (Nat.shiftLeft 1 j) 1) (Nat.add j 2)
+   u (Nat.sub (Nat.shiftLeft 1 u) 1) (Nat.add u 3) n k stack
+
 def tree85 {α:Type} (d : Nat → α → α → α) (a : Nat → α) (f : Nat → Nat → α) (v : Nat → α)
     (i j u k:Nat) : α :=
- (uDGX d a f v i j u (k%ₙ512) (k >>>ₙ 9) []).headD (a 0)
-end
+ (uDGX d a f v i j u (Nat.land k 511) (Nat.shiftRight k 9) []).headD (a 0)
 end ProximityPrize.SubmissionBinaryLower

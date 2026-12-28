@@ -3,7 +3,6 @@ import ProximityPrize.SubmissionBinaryLower.Props85
 import ProximityPrize.SubmissionBinaryLower.CompanionNqFlatEven72
 import ProximityPrize.SubmissionBinaryLower.IntSum73
 import ProximityPrize.SubmissionBinaryLower.CompanionNqEighthRoot72
-local macro "om955" xs:ident* : tactic => `(tactic| (clear * - $xs*; omega))
 set_option Elab.async false
 set_option linter.all false
 open ProximityPrize.SubmissionBinaryLower.ue5
@@ -316,6 +315,8 @@ private abbrev JDy:=(jI 1799 0x2011e1ff560ccc4)
 private abbrev JDz:=(WD 28 (jI 1049880 0x1234f0a7ed8e0c6231191854c13fca166c11d1b3859d2841880b30de9b8fe8eaef9630a3dced77ad28055f) (jI 795927 0x186fc2ff73e13c49d2bc11fc2d584b8f78779d0d9870c5b6ffe0eadfccfcaf5a56a7055f))
 set_option maxRecDepth 19000
 private def bKA:=tree85 WD (fun i=>[JA,JB,JC,JF,JG,JH,JI,JJ,JK,JL,JM,JN,JO,JP,JT,JW,JU,JV,JX,JQ,JY,JZ,Ja,Jb,Jc,Jd,Je,Jf,Jg,Jh,JR,Ji,Jj,Jk,Jl,Jm,Jn,Jo,Jp,Jq,Jr,Jt,Ju,Jv,Jw,Jy,Jz,J0,J1,J2,J3,JS,J4,J7,JAB,JAC,JAD,JAE,JAF,JAG,JAA,JAH,JAI,JAJ,JD,JE,J5,J6,JAK,JAL,JAM,JAN,JAO,JAP,JAQ,JAR,JAS,JAT,JAU,JAW,JAX,JAY,JAZ,J8,J9,JAa,JAb,JAc,JAd,JAe,JAf,JAg,JAh,JAi,JAj,JAk,JAl,JAm,JAo,JAp,JAq,JAr,JAu,JAv,JAw,JAx,JAy,JAz,JA0,JA1,JA2,JA3,JA4,JAt,JA5,JA6,JA7,Jx,JAs,JA9,JBA,JBB,JBC,JBD,JBE,JBF,JBG,JBH,JBI,JBJ,JBK,JBL,JBM,JBN,JBO,JBP,JBS,JBT,JBU,JBR,JBV,JBW,JBX,JBY,JBZ,JBa,JBb,JBc,JBd,JBe,JBf,JBg,JBh,JBi,JBj,JBQ,JBk,JBl,JBm,JBn,JBo,JBp,JBq,JBr,JBs,JBt,JBv,JBw,JBx,JB0,JBu,JBz,JB1,JB2,JB3,JB4,JB5,JB6,JB8,JB9,JCA,JCB,JCC,JCD,JCE,JAn,JCG,JCF,JCH,JCI,JCJ,JCK,JCL,JCM,JCN,JCO,JCQ,JCR,JCS,JCT,JCU,JCV,JCW,JCX,JCY,JCZ,JCa,JCb,JCc,JCd,JCe,JCg,JCh,JCi,JCj,JCP,JCf,JCk,JCl,JCm,JCn,JCp,JCq,JCo,JCr,JCs,JCt,JCu,JCv,JCw,JCx,JCy,JCz,JC0,JC1,JC2,JC4,JC5,JC6,JC3,JC7,JC8,JC9,JDA,JDB,JDC,JDD,JDE,JDF,JDG,JDH,JDI,JDK,JDL,JDM,JDN,JDP,JDQ,JDO,JDR,JDU,JDJ,JDV,JDW,JDS,JDT,JDX,JDY,JDZ,JDa,JDb,JDc,JDd,JDe,JDf,JDg,JDh,JDi,JDk,JDl,JDm,JDn,JDo,JDp,JDq,JDr,JDs,JDt,JDu,JDv,JDw,JDx,JDy,JDz].getD i JA) (fun i=>[(nFd),(nAI),(nPT),(nA5),(nBh),(nP0),(nCI),(nGa),(nAN),(nBC),((fun t=>jI (t%268435456) (t >>> 28))),(nDp),(nBL),(nEj),(nIv),(nGZ),(nGg),(nCJ),(nAA),(nAF),(nAy),(nBy),(nBz),(nC5),(nBP),(nAJ),(nBv),(nEo),(nNZ),(nCN),(nHI),(nBu),(nIz),(nQn),(nDF),(nHO),(nP1),(nEU),(nPG),(nBJ),(nMQ),(nK5),(nGt),(nFK),(nOg),(nBK),(nDn),(nI8),(nBb),(nIn),(nEl),(nP2),(nHR),(nMD),(nLw),(nGr),(nHA),(nBA),(nIV),(nBq),(nLI),(nGu),(nL9),(nDH),(nCY),(nC2),(nJZ),(nIp),(nJS),(nJC),(nMb),(nAi),(nLm),(nBr),(nBO),(nCi),(nLX),(nAj),(nCL),(nHP),(nEn),(nFM),(nEf),(nBM),(nEe),(nBa),(nFT),(nIs),(nAS),(nBt),(nAE),(nMs),(nDL),(nDK),(nFY),(nJE),(nHG),(nEh),(nDh),(nOj),(nAs),(nPy),(nLy),(nJx),(nAM),(nOA),(nAr),(nFU),(nK3),(nK2),(nOf),(nFN),(nGc),(nP3),(nLF),(nCl),(nPf),(nDz),(nCZ),(nBT),(nFJ),(nFt),(nPw),(nC6),(nJF),(nPA),(WS 14 3),(nCO),(nIS),(nKA),(nCz),(nIT),(nFI),(nGn),(nI1),(nEL),(nGb),(nMk),(nAm),(nIU),(nGj),(nIr),(nBR),(nJK),(nJi),(nJj),(nOO),(nDR),(nAK),(nOl),(nEk),(nLY),(nK1),(nK6),(nHH),(nGf),(nDP),(nAD),(nIB),(nPF),(nJH),(nAx),(nOb),(nDC),(nFS),(nIX),(nGp),(nOa),(nAl),(nI3),(nKa),(nAo),(nOB),(nA9),(nCF),(nIx),(nOi),(nK4),(nBD),(nM7),(nOm),(nGY),(nLE),(nBN),(nAY),(nDJ),(nOq),(nG),(nI),(nBc),(nKC),(nT),(nA7),(nFs),(nAu),(nAO),(nPn),(nDE),(nAk),(WS 14 4),(nD3),(nK),(nIW),(nLW),(nBE),(nQb),(nDk),(WS 15 4),(nK9),(nOR),(nPP),(nIq),(nAg),(nD4),(nKu),(nMP),(nEp),(nOv),(nAW),(nLp),(nOu),(nJo),(nPI),(nE3),(nAR),(nDm),(nHB),(nAd),(nO3),(nLR),(nI0),(nAf),(nLJ),(nCG),(nO8),(nLs),(nEx),(nMi),(nFa)].getD i (nFd)) (nFd) 7 9 8
+private theorem _c1_3b80 (c1 c2 x : ℤ) (h : c1 + 1 = c2) : 0 ≤ c1 - x ∨ 0 ≤ x - c2 := by omega
+
 set_option maxHeartbeats 140000000 in
 private theorem uDxd {k l s a d o z i b yy R H T v g e m π₀ xr yr uu zz y g₁ zd P Pay rem67 mc w oddU:ℤ}
  (q0:0 ≤ i)
@@ -499,115 +500,116 @@ theorem uDBy (r:Cell .nq o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy
  have score62:=row62q r pr
  have flatOld:=uBCq r pr exc exc0 exc1 red72 sec72 even16 common67 strong67 pole66
  by_contra! bd73
+ have _m0 : (R+31*T) % 32 = 0 := by clear * - r32 r30 r18 r45 ex eu na even16 more32 sec72; omega
  refine uDxd (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (v:=v) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (y:=y) (g₁:=g₁) (zd:=zd) (P:=P) (Pay:=(R-T-(R-T)%32)) (rem67:=((R-T)%32)) (mc:=((m+1)/2)) (w:=w) (oddU:=((xr+uu)%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
- ·(om955 r0)
- ·(om955 r0)
- ·(om955 r0)
- ·(om955 r5)
- ·(om955 r5)
- ·(om955 r5)
- ·(om955 r9)
- ·(om955 r10 r8)
- ·(om955 r11)
- ·(om955 r11)
- ·(om955)
- ·(om955 r15 r18)
- ·(om955 r15 r18)
- ·(om955 r7 r6 r13)
- ·(om955 r7 r6 r13)
- ·(om955 r23)
- ·(om955 r27)
- ·(om955 r31)
- ·(om955 r38)
- ·(om955 r24)
- ·(om955 r39)
- ·(om955 r23 r6 r9)
- ·(om955 r23 r7)
- ·(om955 r13)
- ·(om955 r13)
- ·(om955 r21 r8)
- ·(om955 r21 r8 r10 r9)
- ·(om955 r20 r8)
- ·(om955 r25 r24 r15 r17)
- ·(om955 r25 r18)
- ·(om955 r25)
- ·(om955 r17)
- ·(om955 r28)
- ·(om955 r41 r8 r19)
- ·(om955 r42 r19)
- ·(om955 r0 r15 r18 r7 hardZ)
- ·(om955 r9 r26 r0 r5)
- ·(om955 r34)
- ·(om955 r35)
- ·(om955 r36)
- ·(om955 ex)
- ·(om955 eu)
- ·(om955 ey)
- ·(om955 ez)
- ·(om955 tx ty tz)
- ·(om955 tx ty tz)
- ·(om955 tx ty tz)
- ·(om955 tu tv tw)
- ·(om955 tu tv tw)
- ·(om955 tu tv tw)
+ ·clear * - r0;omega
+ ·clear * - r0;omega
+ ·clear * - r0;omega
+ ·clear * - r5;omega
+ ·clear * - r5;omega
+ ·clear * - r5;omega
+ ·clear * - r9;omega
+ ·clear * - r10 r8;omega
+ ·clear * - r11;omega
+ ·clear * - r11;omega
+ ·clear * - ;omega
+ ·clear * - r15 r18;omega
+ ·clear * - r15 r18;omega
+ ·clear * - r7 r6 r13;omega
+ ·clear * - r7 r6 r13;omega
+ ·clear * - r23;omega
+ ·clear * - r27;omega
+ ·clear * - r31;omega
+ ·clear * - r38;omega
+ ·clear * - r24;omega
+ ·clear * - r39;omega
+ ·clear * - r23 r6 r9;omega
+ ·clear * - r23 r7;omega
+ ·clear * - r13;omega
+ ·clear * - r13;omega
+ ·clear * - r21 r8;omega
+ ·clear * - r21 r8 r10 r9;omega
+ ·clear * - r20 r8;omega
+ ·clear * - r25 r24 r15 r17;omega
+ ·clear * - r25 r18;omega
+ ·clear * - r25;omega
+ ·clear * - r17;omega
+ ·clear * - r28;omega
+ ·clear * - r41 r8 r19;omega
+ ·clear * - r42 r19;omega
+ ·clear * - r0 r15 r18 r7 hardZ;omega
+ ·clear * - r9 r26 r0 r5;omega
+ ·clear * - r34;omega
+ ·clear * - r35;omega
+ ·clear * - r36;omega
+ ·clear * - ex;omega
+ ·clear * - eu;omega
+ ·clear * - ey;omega
+ ·clear * - ez;omega
+ ·clear * - tx ty tz;omega
+ ·clear * - tx ty tz;omega
+ ·clear * - tx ty tz;omega
+ ·clear * - tu tv tw;omega
+ ·clear * - tu tv tw;omega
+ ·clear * - tu tv tw;omega
  ·clear * - r0 r15 r18 r29 r28;split_ifs at r29 <;> omega
  ·clear * - r0 r13 r29 r27;split_ifs at r29 <;> omega
- ·(om955 yr0)
- ·(om955 red)
- ·(om955 r12 r8)
- ·(om955 r10 r8 r12 r9)
- ·(om955 r3)
- ·(om955 r3)
- ·(om955 r43)
- ·(om955 r44)
- ·(om955 common67)
- ·(om955 r46 r7 r8)
- ·(om955 nonzero)
- ·(om955 score62)
- ·(om955 flatOld)
- ·(om955 old62)
- ·(om955 nb)
- ·(om955 nb)
- ·(om955 nd)
- ·(om955 bd73)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
- ·(om955 r32 r30 r18 r45 ex eu na even16 more32 sec72)
+ ·clear * - yr0;omega
+ ·clear * - red;omega
+ ·clear * - r12 r8;omega
+ ·clear * - r10 r8 r12 r9;omega
+ ·clear * - r3;omega
+ ·clear * - r3;omega
+ ·clear * - r43;omega
+ ·clear * - r44;omega
+ ·clear * - common67;omega
+ ·clear * - r46 r7 r8;omega
+ ·clear * - nonzero;omega
+ ·clear * - score62;omega
+ ·clear * - flatOld;omega
+ ·clear * - old62;omega
+ ·clear * - nb;omega
+ ·clear * - nb;omega
+ ·clear * - nd;omega
+ ·clear * - bd73;omega
+ ·clear * - _m0;omega
+ ·clear * - _m0;omega
+ ·clear * -;omega
+ ·clear * - r32 r30 r18 r45 ex eu na even16 more32 sec72;omega
+ ·clear * - sec72;omega
+ ·exact _c1_3b80 _ _ _ rfl
+ ·exact _c1_3b80 _ _ _ rfl
+ ·clear * - r32 r30 r18 r45 ex eu na even16 more32 sec72;omega
+ ·exact _c1_3b80 _ _ _ rfl
+ ·clear * - r32 r30 r18 r45 ex eu na even16 more32 sec72;omega
+ ·exact _c1_3b80 _ _ _ rfl
+ ·clear * - r32 r30 r18 r45 ex eu na even16 more32 sec72;omega
+ ·exact _c1_3b80 _ _ _ rfl
+ ·clear * - r32 r30 r18 r45 ex eu na even16 more32 sec72;omega
+ ·clear * - r32 r30 r18 r45 ex eu na even16 more32 sec72;omega
+ ·clear * - r32 r30 r18 r45 ex eu na even16 more32 sec72;omega
+ ·clear * - r32 r30 r18 r45 ex eu na even16 more32 sec72;omega
+ ·clear * - r32;omega
+ ·clear * - r32 r30 r18 r45 ex eu na even16 more32 sec72;omega
+ ·clear * - r32 r30 r18 r45 ex eu na even16 more32 sec72;omega
+ ·clear * - r32 r30 r18 r45 ex eu na even16 more32 sec72;omega
+ ·clear * - r32;omega
+ ·clear * - r32 r30 r18 r45 ex eu na even16 more32 sec72;omega
+ ·clear * - _m0;omega
+ ·clear * - r32 r30 r18 r45 ex eu na even16 more32 sec72;omega
+ ·clear * - sec72;omega
+ ·exact _c1_3b80 _ _ _ rfl
+ ·exact _c1_3b80 _ _ _ rfl
+ ·exact _c1_3b80 _ _ _ rfl
+ ·clear * - r32 r30 r18 r45 ex eu na even16 more32 sec72;omega
+ ·clear * - r45;omega
+ ·clear * -;omega
+ ·exact _c1_3b80 _ _ _ rfl
+ ·exact _c1_3b80 _ _ _ rfl
+ ·clear * - r32 r30 r18 r45 ex eu na even16 more32 sec72;omega
+ ·clear * - r32 r30 r18 r45 ex eu na even16 more32 sec72;omega
+ ·clear * - r32 r30 r18 r45 ex eu na even16 more32 sec72;omega
+ ·clear * - r32 r30 r18 r45 ex eu na even16 more32 sec72;omega
+ ·clear * - r32 r30 r18 r45 ex eu na even16 more32 sec72;omega
+ ·clear * - r32;omega
 end ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
