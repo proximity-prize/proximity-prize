@@ -275,12 +275,12 @@ theorem uABi (r:Cell .nr o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy
  ·clear * - ;omega
  ·clear * - common67;omega
  ·clear * - rootLoc sec72 r32 r30 r18 r45 na nb;omega
- ·clear * - rootLoc sec72 r32 r30 r18 r45 na nb;omega
- ·clear * - rootLoc sec72 r32 r30 r18 r45 na nb;omega
- ·clear * - rootLoc sec72 r32 r30 r18 r45 na nb;omega
- ·clear * - rootLoc sec72 r32 r30 r18 r45 na nb;omega
- ·clear * - rootLoc sec72 r32 r30 r18 r45 na nb;omega
- ·clear * - rootLoc sec72 r32 r30 r18 r45 na nb;omega
+ ·clear * -;omega
+ ·clear * - sec72;omega
+ ·clear * - r32;omega
+ ·clear * -;omega
+ ·clear * - sec72;omega
+ ·clear * -;omega
  ·clear * - r45;omega
  ·clear * - sec72;omega
  ·clear * - strong67 r7 r18 r15 r13 r0;by_contra! bad;have b67:=strong67 (by omega) (by omega) (by omega) d (by omega) (by omega);omega

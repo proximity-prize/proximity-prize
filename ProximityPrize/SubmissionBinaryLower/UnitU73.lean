@@ -98,7 +98,7 @@ private theorem unU {m:ℕ} {a:F[X]} {x:F} (u:a.eval x=0) (d:a.natDegree≤m):
 
 theorem uAkh [IsAlgClosed F] [PerfectRing F 2] (η:BF64 →+* F) (small:uz1 η)
  {e p a b c d f g:F[X]} {m:ℕ}
- (cp:IsCoprime e p) (en:e≠0) (top:1000≤max p.natDegree e.natDegree)
+ (cp:IsCoprime e p) (en:e≠0) (top:969≤max p.natDegree e.natDegree)
  (dp:p.natDegree≤1200) (de:e.natDegree≤500) (dm:m≤200)
  (da:a.natDegree≤m) (db:b.natDegree≤m) (dc:c.natDegree≤m)
  (dd:d.natDegree≤m) (df:f.natDegree≤m) (dg:g.natDegree≤m)
@@ -153,7 +153,7 @@ variable {F:Type} [Field F] [CharP F 2]
 
 theorem uAlB (η:BF64 →+* F) (small:uz1 ((algebraMap F (AlgebraicClosure F)).comp η))
  {e p a b c d f g:F[X]}
- (cp:IsCoprime e p) (en:e≠0) (top:1000≤max p.natDegree e.natDegree)
+ (cp:IsCoprime e p) (en:e≠0) (top:969≤max p.natDegree e.natDegree)
  (dp:p.natDegree≤1200) (de:e.natDegree≤500)
  (da:a.natDegree≤200) (db:b.natDegree≤200) (dc:c.natDegree≤200)
  (dd:d.natDegree≤200) (df:f.natDegree≤200) (dg:g.natDegree≤200)

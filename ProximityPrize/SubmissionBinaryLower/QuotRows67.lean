@@ -580,14 +580,14 @@ lemma uDg6 (a b n:ℕ) (ha:n≤a) (hb:n≤b):
      rw[h2a] at hsq1 ⊢
      rw[h2b] at hsq0 ⊢
      have hid:(k+2)*(k+1)*(2*k+3)=(k+1)*k*(2*k+1)+6*((k+1)*(k+1)):=by ring
-     linarith
+     linarith only[hsq0,hsq1,hid]
    have hlin_step:(n+1)*n/2=n*(n-1)/2+n:=by
     cases n with
     | zero=> simp
     | succ k=>
      have hid:(k+2)*(k+1)=(k+1)*k+2*(k+1):=by ring
      simp only[Nat.add_sub_cancel] at hlin0 hlin1 ⊢
-     linarith
+     linarith only[hlin0,hlin1,hid]
    simp only[Nat.add_sub_cancel]
    rw[hsq_step,hlin_step,
     show (((a-n)*(b-n):ℕ):ℤ)=((a:ℤ)-(n:ℤ))*((b:ℤ)-(n:ℤ)) by
@@ -824,7 +824,7 @@ lemma uBEk (d0 d1 k:ℕ) (hd1:2≤d1) (hk:max d0 (d1+1)+3≤k):
    have hdp:dp=d1+1:=by dsimp[dp];omega
    simp only[↓reduceIte,Nat.sub_zero]
    have h1:d1≤2*k-1:=by omega
-   have hsub4:dp*d1≤(d1+dp)*(2*k-1):=by nlinarith
+   have hsub4:dp*d1≤(d1+dp)*(2*k-1):=Nat.mul_le_mul (Nat.le_add_left dp d1) h1
    zify [h1,hsub4]
    ring
   ·have hd1ne:d1≠0:=by omega
@@ -832,9 +832,10 @@ lemma uBEk (d0 d1 k:ℕ) (hd1:2≤d1) (hk:max d0 (d1+1)+3≤k):
    have h0a:d0-(2*k-1)=0:=by omega
    have h1a:d1-(2*k-1)=0:=by omega
    rw[h0a,h1a,Nat.zero_mul,Nat.add_zero]
-   have hsub1:d0*d1≤d1*(2*k-1)+d0*(2*k-1):=by nlinarith
    have hsub3:d1≤2*k-1:=by omega
-   have hsub4:dp*d1≤(d1+dp)*(2*k-1):=by nlinarith
+   have hsub1:d0*d1≤d1*(2*k-1)+d0*(2*k-1):=
+    (Nat.mul_le_mul_left d0 hsub3).trans (Nat.le_add_left _ _)
+   have hsub4:dp*d1≤(d1+dp)*(2*k-1):=Nat.mul_le_mul (Nat.le_add_left dp d1) hsub3
    zify [hsub1,hd0_le_dp,hsub3,hsub4]
    ring
  rw[hker,hpln]
@@ -852,46 +853,39 @@ lemma uAlG (d0 d1 k:ℕ) (hd1:2≤d1) (hk:max d0 (d1+1)+3≤k):
  rw[uBEk d0 d1 K0 hd1 le_rfl,uBEk d0 d1 k hd1 hk]
  have h2dg:2*dg≤d1:=Nat.mul_div_le d1 2
  have hdg_pos:1≤dg:=by dsimp[dg];omega
+ have hsub_ker : ∀ m, 2*dp+5 ≤ 2*m-1 →
+   2*dp*dg ≤ dg*(4*m+2)+dp*(2*m-1) ∧ 2*dg ≤ dg*(4*m+2)+dp*(2*m-1)-2*dp*dg := by
+  intro m hm
+  have h2m : 2*dp+2 ≤ 4*m+2 := by omega
+  have h2a : 2*dp*dg + 2*dg ≤ dg*(4*m+2) := by
+   have := Nat.mul_le_mul_left dg h2m
+   linarith only[this]
+  exact ⟨by omega, by omega⟩
+ have hle1 : dp*d1 ≤ (d1+dp)*(2*K0-1) := Nat.mul_le_mul (Nat.le_add_left dp d1) (by omega)
+ have hle2 : dp*d1 ≤ (d1+dp)*(2*k-1) := Nat.mul_le_mul (Nat.le_add_left dp d1) (by omega)
+ have hK0_le : K0 ≤ k := hk
+ have hpln_eq : ((d1+dp)*(2*K0-1)-dp*d1)+2*(d1+dp)*(k-K0) = (d1+dp)*(2*k-1)-dp*d1 := by
+  zify [hle1,hle2,hK0_le,show 1≤2*K0 by omega,show 1≤2*k by omega]; ring
  by_cases heven:2*dg=d1
- ·have hK_ker:dg*(4*K0+2)+dp*(2*K0-1)-2*dp*dg-2*dg =
-    (d1+dp)*(2*K0-1)-dp*d1+d1:=by
-   have h1:dp*d1≤(d1+dp)*(2*K0-1):=by nlinarith
-   have h2:2*dp*dg≤dg*(4*K0+2)+dp*(2*K0-1):=by nlinarith
-   have h3:2*dg≤dg*(4*K0+2)+dp*(2*K0-1)-2*dp*dg:=by
-    zify [h2];nlinarith
-   zify [h1,h2,h3,show 1≤2*K0 by omega];nlinarith
-  have hk_ker:dg*(4*k+2)+dp*(2*k-1)-2*dp*dg-2*dg =
-    (d1+dp)*(2*k-1)-dp*d1+d1:=by
-   have h1:dp*d1≤(d1+dp)*(2*k-1):=by nlinarith
-   have h2:2*dp*dg≤dg*(4*k+2)+dp*(2*k-1):=by nlinarith
-   have h3:2*dg≤dg*(4*k+2)+dp*(2*k-1)-2*dp*dg:=by
-    zify [h2];nlinarith
-   zify [h1,h2,h3,show 1≤2*k by omega];nlinarith
-  rw[hK_ker,hk_ker]
-  have hm1:max ((d1+dp)*(2*K0-1)-dp*d1+d1) ((d1+dp)*(2*K0-1)-dp*d1) =
-    (d1+dp)*(2*K0-1)-dp*d1+d1:=Nat.max_eq_left (by omega)
-  have hm2:max ((d1+dp)*(2*k-1)-dp*d1+d1) ((d1+dp)*(2*k-1)-dp*d1) =
-    (d1+dp)*(2*k-1)-dp*d1+d1:=Nat.max_eq_left (by omega)
-  rw[hm1,hm2]
-  have hle1:dp*d1≤(d1+dp)*(2*K0-1):=by nlinarith
-  have hle2:dp*d1≤(d1+dp)*(2*k-1):=by nlinarith
-  have hK0_le:K0≤k:=hk
-  zify [hle1,hle2,hK0_le,show 1≤2*K0 by omega,show 1≤2*k by omega];ring_nf;linarith
+ ·have hker_eq : ∀ m, 2*dp+5 ≤ 2*m-1 →
+    dg*(4*m+2)+dp*(2*m-1)-2*dp*dg-2*dg = (d1+dp)*(2*m-1)-dp*d1+d1 := by
+   intro m hm
+   have h1 : dp*d1 ≤ (d1+dp)*(2*m-1) := Nat.mul_le_mul (Nat.le_add_left dp d1) (by omega)
+   obtain ⟨h2,h3⟩ := hsub_ker m hm
+   zify [h1,h2,h3,show 1≤2*m by omega]
+   rw [← heven]; push_cast; ring
+  rw [hker_eq K0 h2K0_ge, hker_eq k h2k_ge,
+      Nat.max_eq_left (Nat.le_add_right _ _), Nat.max_eq_left (Nat.le_add_right _ _)]
+  omega
  ·have hodd:d1=2*dg+1:=by omega
-  have hleK:dg*(4*K0+2)+dp*(2*K0-1)-2*dp*dg-2*dg ≤
-    (d1+dp)*(2*K0-1)-dp*d1:=by
-   have h1:dp*d1≤(d1+dp)*(2*K0-1):=by nlinarith
-   have h2:2*dp*dg≤dg*(4*K0+2)+dp*(2*K0-1):=by nlinarith
-   have h3:2*dg≤dg*(4*K0+2)+dp*(2*K0-1)-2*dp*dg:=by
-    zify [h2];nlinarith
-   zify [h1,h2,h3,show 1≤2*K0 by omega];nlinarith
+  have hleK:dg*(4*K0+2)+dp*(2*K0-1)-2*dp*dg-2*dg ≤ (d1+dp)*(2*K0-1)-dp*d1:=by
+   obtain ⟨h2,h3⟩ := hsub_ker K0 h2K0_ge
+   zify [hle1,h2,h3,show 1≤2*K0 by omega]
+   have hd1z : (d1:ℤ) = 2*(dg:ℤ)+1 := by exact_mod_cast hodd
+   have hbound : (2*(dg:ℤ)+dp+1) ≤ 2*(K0:ℤ) := by omega
+   rw [hd1z]; linarith only[hbound]
   rw[Nat.max_eq_right hleK]
-  refine le_trans ?_ (le_max_right _ _)
-  change ((d1+dp)*(2*K0-1)-dp*d1)+2*(d1+dp)*(k-K0)≤(d1+dp)*(2*k-1)-dp*d1
-  have hle1:dp*d1≤(d1+dp)*(2*K0-1):=by nlinarith
-  have hle2:dp*d1≤(d1+dp)*(2*k-1):=by nlinarith
-  have hK0_le:K0≤k:=hk
-  zify [hle1,hle2,hK0_le,show 1≤2*K0 by omega,show 1≤2*k by omega];ring_nf;linarith
+  exact le_trans (le_of_eq hpln_eq) (le_max_right _ _)
 lemma uDHV (d1 d0Eff k:ℕ) (hd1:2≤d1) (hk:max d0Eff (d1+1)+3≤k):
   upu d1 d0Eff (max d0Eff (d1+1)+3) +
    2*(d1+max d0Eff (d1+1))*(k-(max d0Eff (d1+1)+3)) ≤

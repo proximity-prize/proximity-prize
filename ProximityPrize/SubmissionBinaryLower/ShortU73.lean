@@ -12,7 +12,7 @@ def Prim67 (a b c d f g:F[X]):Prop:=∀x:F,
  a.eval x=0→b.eval x=0→c.eval x=0→d.eval x=0→f.eval x=0→g.eval x=0→False
 
 private theorem shortTop {a b c d f g e p h:F[X]}
- (hp:1000≤p.natDegree) (dp:p.natDegree≤1200) (de:e.natDegree≤500)
+ (hp:969≤p.natDegree) (dp:p.natDegree≤1200) (de:e.natDegree≤500)
  (en:e≠0) (dh:h.natDegree=2048)
  (db:b.natDegree≤200) (dc:c.natDegree≤200) (dd:d.natDegree≤200)
  (df:f.natDegree≤200) (dg:g.natDegree≤200) (nz:a≠0∨b≠0∨c≠0)
@@ -60,7 +60,7 @@ private theorem shortTop {a b c d f g e p h:F[X]}
 
 private theorem smallCoef [IsAlgClosed F] {c d f g e p l y:F[X]}
  (s:Shape l y) (dl:∀x:F,(derivative l).eval x≠0)
- (hp:1000≤p.natDegree) (de:e.natDegree≤500)
+ (hp:969≤p.natDegree) (de:e.natDegree≤500)
  (cp:IsCoprime e p) (en:e≠0) (cn:c≠0) (dn:d≠0) (dv:e∣d)
  (prim:Prim67 0 0 c d f g)
  (top:c.natDegree+2*e.natDegree+2048=d.natDegree+2*p.natDegree)
@@ -137,7 +137,7 @@ private theorem smallCoef [IsAlgClosed F] {c d f g e p l y:F[X]}
 
 theorem uAmV [IsAlgClosed F] {p e h l y a b c d f g:F[X]}
  (s:Shape l y) (dh:h.natDegree=2048) (dl:∀x:F,(derivative l).eval x≠0)
- (cp:IsCoprime e p) (en:e≠0) (hp:1000≤p.natDegree)
+ (cp:IsCoprime e p) (en:e≠0) (hp:969≤p.natDegree)
  (dp:p.natDegree≤1200) (de:e.natDegree≤500)
  (db:b.natDegree≤200) (dc:c.natDegree≤200)
  (dd:d.natDegree≤200) (df:f.natDegree≤200) (dg:g.natDegree≤200)

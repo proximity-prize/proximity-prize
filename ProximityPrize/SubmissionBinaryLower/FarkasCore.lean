@@ -1,5 +1,6 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import Mathlib.Algebra.Order.Ring.Abs
 set_option Elab.async false
 set_option linter.all false
 /-! Reflexive Farkas certificates for linear integer arithmetic (speed only).
@@ -517,9 +518,384 @@ structure C where
 def bb (n : Nat) : Int :=
   if n ≤ 10 then 2147483648 else if 22 ≤ n then 33554432 else 72057594037927936
 
+
+/-! ## Fast Pure-Nat GMP `okC` (zero `geoList`, zero `Int` arithmetic, skips `w = 0`) -/
+section FastOKC
+
+private abbrev ZVec := Nat → Int
+private abbrev ZForm := ZVec → Int
+private def ztail (x : ZVec) : ZVec := fun i => x (i + 1)
+private noncomputable def zinputs (env : List Int) : ZVec
+  | 0 => 1
+  | i + 1 => get env i
+
+private inductive FitsZ (B : Int) : Int → Int → ZForm → Prop
+  | done {r : Int} (h : 0 ≤ r) : FitsZ B 0 r (fun _ => 0)
+  | put {p r : Int} {f : ZForm} (a : Int) (ha : |a| ≤ r) (h : FitsZ B p r f) :
+      FitsZ B (a + B * p) r (fun x => a * x 0 + f (ztail x))
+
+private theorem FitsZ.weaken {B p r s f} (u : FitsZ B p r f) (h : r ≤ s) : FitsZ B p s f := by
+  induction u with
+  | done hn => exact .done (hn.trans h)
+  | put a ha _ ih => exact .put a (ha.trans h) (ih h)
+
+private theorem FitsZ.total {B p q r t f g} (u : FitsZ B p r f) (v : FitsZ B q t g) :
+    FitsZ B (p + q) (r + t) (fun x => f x + g x) := by
+  induction u generalizing q g t with
+  | done h =>
+    simp only [zero_add]
+    exact v.weaken (le_add_of_nonneg_left h)
+  | @put p r f a ha u ih =>
+    cases v with
+    | done ht =>
+      simp only [add_zero]
+      exact (FitsZ.put a ha u).weaken (le_add_of_nonneg_right ht)
+    | @put q t g b hb v =>
+      have h := FitsZ.put (a + b) ((abs_add_le a b).trans (add_le_add ha hb)) (ih v)
+      rw [show a + B * p + (b + B * q) = a + b + B * (p + q) by ring]
+      convert h using 1
+      funext x; ring
+
+private theorem FitsZ.scale {B p r f} (k : Int) (u : FitsZ B p r f) :
+    FitsZ B (k * p) (|k| * r) (fun x => k * f x) := by
+  induction u with
+  | done h =>
+    simp only [mul_zero]
+    exact .done (mul_nonneg (abs_nonneg _) h)
+  | @put p r f a ha _ ih =>
+    have h := FitsZ.put (k * a) (by rw [abs_mul]; exact mul_le_mul_of_nonneg_left ha (abs_nonneg _)) ih
+    rw [show k * (a + B * p) = k * a + B * (k * p) by ring]
+    convert h using 1
+    funext x; ring
+
+private theorem FitsZ.zero {B p r f} (u : FitsZ B p r f) (hB : 0 < B) (bound : r < B)
+    (bal : p = 0) (x : ZVec) : f x = 0 := by
+  induction u generalizing x with
+  | done => rfl
+  | @put p r f a ha _ ih =>
+    have t := abs_lt.mp (lt_of_le_of_lt ha bound)
+    have z : a = 0 ∧ p = 0 := by
+      have h1 : B * p = -a := by linarith
+      have h2 : p = 0 := by
+        by_contra hp
+        rcases lt_or_gt_of_ne hp with hlt | hgt
+        · nlinarith
+        · nlinarith
+      subst h2; exact ⟨by linarith, rfl⟩
+    simp only [z.1, zero_mul, zero_add]
+    exact ih bound z.2 _
+
+private theorem FitsZ.atom (B c : Int) : FitsZ B c |c| (fun x => c * x 0) := by
+  simpa using FitsZ.put (B := B) c le_rfl (.done (abs_nonneg _))
+
+private theorem FitsZ.coeff (B : Int) : ∀ i : Nat, FitsZ B (B ^ i) 1 (fun x => x i)
+  | 0 => by
+    have a := FitsZ.put (B := B) 1 (show |(1 : Int)| ≤ 1 by decide) (.done (by decide))
+    simpa using a
+  | i + 1 => by
+    have a := FitsZ.put (B := B) 0 (show |(0 : Int)| ≤ 1 by decide) (FitsZ.coeff B i)
+    simpa [ztail, pow_succ'] using a
+
+private structure ZN3 where
+  p : Nat
+  n : Nat
+  r : Nat
+
+private noncomputable def evNZ (sh : Nat) (e : E) : ZN3 :=
+  @E.rec (fun _ => ZN3)
+    (fun i => ⟨Nat.shiftLeft 1 (Nat.mul sh (Nat.succ i)), 0, 1⟩)
+    (fun c => @Int.casesOn (fun _ => ZN3) c
+      (fun m => ⟨m, 0, m⟩)
+      (fun m => let m' := Nat.succ m; ⟨0, m', m'⟩))
+    (fun _ _ a b => @ZN3.casesOn (fun _ => ZN3) a fun ap an ar =>
+      @ZN3.casesOn (fun _ => ZN3) b fun bp bn br =>
+        ⟨Nat.add ap bp, Nat.add an bn, Nat.add ar br⟩)
+    (fun _ _ a b => @ZN3.casesOn (fun _ => ZN3) a fun ap an ar =>
+      @ZN3.casesOn (fun _ => ZN3) b fun bp bn br =>
+        ⟨Nat.add ap bn, Nat.add an bp, Nat.add ar br⟩)
+    (fun c _ a => @Int.casesOn (fun _ => ZN3) c
+      (fun m => @ZN3.casesOn (fun _ => ZN3) a fun ap an ar => ⟨Nat.mul m ap, Nat.mul m an, Nat.mul m ar⟩)
+      (fun m => let m' := Nat.succ m; @ZN3.casesOn (fun _ => ZN3) a fun ap an ar => ⟨Nat.mul m' an, Nat.mul m' ap, Nat.mul m' ar⟩))
+    (fun _ c a => @Int.casesOn (fun _ => ZN3) c
+      (fun m => @ZN3.casesOn (fun _ => ZN3) a fun ap an ar => ⟨Nat.mul m ap, Nat.mul m an, Nat.mul m ar⟩)
+      (fun m => let m' := Nat.succ m; @ZN3.casesOn (fun _ => ZN3) a fun ap an ar => ⟨Nat.mul m' an, Nat.mul m' ap, Nat.mul m' ar⟩))
+    (fun _ a => @ZN3.casesOn (fun _ => ZN3) a fun ap an ar => ⟨an, ap, ar⟩)
+    e
+
+private noncomputable def valNZ (sh : Nat) (r : R) : ZN3 :=
+  @R.casesOn (fun _ => ZN3) r
+    (fun a b => @ZN3.casesOn (fun _ => ZN3) (evNZ sh a) fun ap an ar =>
+      @ZN3.casesOn (fun _ => ZN3) (evNZ sh b) fun bp bn br =>
+        ⟨Nat.add ap bn, Nat.add an bp, Nat.add ar br⟩)
+    (fun a b => @ZN3.casesOn (fun _ => ZN3) (evNZ sh a) fun ap an ar =>
+      @ZN3.casesOn (fun _ => ZN3) (evNZ sh b) fun bp bn br =>
+        ⟨Nat.succ (Nat.add ap bn), Nat.add an bp, Nat.succ (Nat.add ar br)⟩)
+    (fun a b => @ZN3.casesOn (fun _ => ZN3) (evNZ sh a) fun ap an ar =>
+      @ZN3.casesOn (fun _ => ZN3) (evNZ sh b) fun bp bn br =>
+        ⟨Nat.add bp an, Nat.add bn ap, Nat.add ar br⟩)
+    (fun a b => @ZN3.casesOn (fun _ => ZN3) (evNZ sh a) fun ap an ar =>
+      @ZN3.casesOn (fun _ => ZN3) (evNZ sh b) fun bp bn br =>
+        ⟨Nat.succ (Nat.add bp an), Nat.add bn ap, Nat.succ (Nat.add ar br)⟩)
+    (fun a b => @ZN3.casesOn (fun _ => ZN3) (evNZ sh a) fun ap an ar =>
+      @ZN3.casesOn (fun _ => ZN3) (evNZ sh b) fun bp bn br =>
+        ⟨Nat.add ap bn, Nat.add an bp, Nat.add ar br⟩)
+
+private def CanZ (env : List Int) (B v rad : Int) : Prop :=
+  ∃ f : ZForm, FitsZ B v rad f ∧ f (zinputs env) ≤ 0
+
+private theorem evNZ_v (sh i : Nat) : evNZ sh (.v i) = ⟨Nat.shiftLeft 1 (Nat.mul sh (Nat.succ i)), 0, 1⟩ := rfl
+private theorem evNZ_k (sh : Nat) (c : Int) : evNZ sh (.k c) = @Int.casesOn (fun _ => ZN3) c (fun m => ⟨m, 0, m⟩) (fun m => let m' := Nat.succ m; ⟨0, m', m'⟩) := rfl
+private theorem evNZ_add (sh : Nat) (a b : E) : evNZ sh (.add a b) =
+    @ZN3.casesOn (fun _ => ZN3) (evNZ sh a) (fun ap an ar =>
+      @ZN3.casesOn (fun _ => ZN3) (evNZ sh b) fun bp bn br => ⟨Nat.add ap bp, Nat.add an bn, Nat.add ar br⟩) := rfl
+private theorem evNZ_sub (sh : Nat) (a b : E) : evNZ sh (.sub a b) =
+    @ZN3.casesOn (fun _ => ZN3) (evNZ sh a) (fun ap an ar =>
+      @ZN3.casesOn (fun _ => ZN3) (evNZ sh b) fun bp bn br => ⟨Nat.add ap bn, Nat.add an bp, Nat.add ar br⟩) := rfl
+private theorem evNZ_mul (sh : Nat) (c : Int) (a : E) : evNZ sh (.mul c a) =
+    @Int.casesOn (fun _ => ZN3) c
+      (fun m => @ZN3.casesOn (fun _ => ZN3) (evNZ sh a) fun ap an ar => ⟨Nat.mul m ap, Nat.mul m an, Nat.mul m ar⟩)
+      (fun m => let m' := Nat.succ m; @ZN3.casesOn (fun _ => ZN3) (evNZ sh a) fun ap an ar => ⟨Nat.mul m' an, Nat.mul m' ap, Nat.mul m' ar⟩) := rfl
+private theorem evNZ_mulr (sh : Nat) (a : E) (c : Int) : evNZ sh (.mulr a c) =
+    @Int.casesOn (fun _ => ZN3) c
+      (fun m => @ZN3.casesOn (fun _ => ZN3) (evNZ sh a) fun ap an ar => ⟨Nat.mul m ap, Nat.mul m an, Nat.mul m ar⟩)
+      (fun m => let m' := Nat.succ m; @ZN3.casesOn (fun _ => ZN3) (evNZ sh a) fun ap an ar => ⟨Nat.mul m' an, Nat.mul m' ap, Nat.mul m' ar⟩) := rfl
+private theorem evNZ_neg (sh : Nat) (a : E) : evNZ sh (.neg a) =
+    @ZN3.casesOn (fun _ => ZN3) (evNZ sh a) (fun ap an ar => ⟨an, ap, ar⟩) := rfl
+
+private theorem evNZ_fits (env : List Int) (sh : Nat) : ∀ e : E,
+    ∃ f : ZForm, FitsZ ((2 : Int) ^ sh) ((evNZ sh e).p - (evNZ sh e).n) (evNZ sh e).r f ∧
+      f (zinputs env) = den env e
+  | .v i => by
+    rw [evNZ_v]
+    refine ⟨fun x => x (i + 1), ?_, rfl⟩
+    change FitsZ ((2 : Int) ^ sh) (((1 <<< (sh * (i + 1)) : Nat) : Int) - (0 : Nat)) (1 : Nat) _
+    rw [Nat.shiftLeft_eq, one_mul, Nat.cast_zero, sub_zero, Nat.cast_one, Nat.cast_pow, pow_mul]
+    exact FitsZ.coeff ((2 : Int) ^ sh) (i + 1)
+  | .k c => by
+    rw [evNZ_k]
+    cases c with
+    | ofNat m =>
+      refine ⟨fun x => (m : Int) * x 0, ?_, by simp [den, zinputs]⟩
+      change FitsZ ((2 : Int) ^ sh) ((m : Int) - (0 : Nat)) (m : Nat) _
+      simpa using FitsZ.atom ((2 : Int) ^ sh) (m : Int)
+    | negSucc m =>
+      refine ⟨fun x => (Int.negSucc m) * x 0, ?_, by simp [den, zinputs]⟩
+      change FitsZ ((2 : Int) ^ sh) ((0 : Nat) - ((Nat.succ m : Nat) : Int)) ((Nat.succ m : Nat) : Int) _
+      have h := FitsZ.atom ((2 : Int) ^ sh) (Int.negSucc m)
+      rw [abs_of_neg (Int.negSucc_lt_zero m)] at h
+      convert h using 1
+      · rw [Int.negSucc_eq]; push_cast; ring
+      · rw [Int.negSucc_eq]; push_cast; ring
+  | .add a b => by
+    obtain ⟨fa, hfa, eva⟩ := evNZ_fits env sh a
+    obtain ⟨fb, hfb, evb⟩ := evNZ_fits env sh b
+    rw [evNZ_add]
+    cases h1 : evNZ sh a with | mk ap an ar =>
+    cases h2 : evNZ sh b with | mk bp bn br =>
+    rw [h1] at hfa; rw [h2] at hfb; dsimp only at hfa hfb ⊢
+    refine ⟨fun x => fa x + fb x, ?_, by simp [den, eva, evb]⟩
+    convert hfa.total hfb using 1 <;> simp only [Nat.add_eq, Nat.cast_add] <;> ring
+  | .sub a b => by
+    obtain ⟨fa, hfa, eva⟩ := evNZ_fits env sh a
+    obtain ⟨fb, hfb, evb⟩ := evNZ_fits env sh b
+    rw [evNZ_sub]
+    cases h1 : evNZ sh a with | mk ap an ar =>
+    cases h2 : evNZ sh b with | mk bp bn br =>
+    rw [h1] at hfa; rw [h2] at hfb; dsimp only at hfa hfb ⊢
+    refine ⟨fun x => fa x + (-1) * fb x, ?_, by simp [den, eva, evb]; ring⟩
+    convert hfa.total (hfb.scale (-1)) using 1 <;> simp only [Nat.add_eq, Nat.cast_add, abs_neg, abs_one, one_mul] <;> ring
+  | .mul c a => by
+    obtain ⟨fa, hfa, eva⟩ := evNZ_fits env sh a
+    rw [evNZ_mul]
+    cases h1 : evNZ sh a with | mk ap an ar =>
+    rw [h1] at hfa; dsimp only at hfa
+    cases c with
+    | ofNat m =>
+      dsimp only
+      refine ⟨fun x => (m : Int) * fa x, ?_, by simp [den, eva]⟩
+      convert hfa.scale (m : Int) using 1
+      · simp only [Nat.mul_eq, Nat.cast_mul]; ring
+      · simp only [Nat.mul_eq, Nat.cast_mul, abs_of_nonneg (Int.natCast_nonneg m)]
+    | negSucc m =>
+      dsimp only
+      refine ⟨fun x => Int.negSucc m * fa x, ?_, by simp [den, eva]⟩
+      convert hfa.scale (Int.negSucc m) using 1
+      · simp only [Nat.mul_eq, Nat.cast_mul, Int.negSucc_eq]; push_cast; ring
+      · rw [abs_of_neg (Int.negSucc_lt_zero m), Int.negSucc_eq]; simp only [Nat.mul_eq, Nat.cast_mul]; push_cast; ring
+  | .mulr a c => by
+    obtain ⟨fa, hfa, eva⟩ := evNZ_fits env sh a
+    rw [evNZ_mulr]
+    cases h1 : evNZ sh a with | mk ap an ar =>
+    rw [h1] at hfa; dsimp only at hfa
+    cases c with
+    | ofNat m =>
+      dsimp only
+      refine ⟨fun x => (m : Int) * fa x, ?_, by simp [den, eva, mul_comm]⟩
+      convert hfa.scale (m : Int) using 1
+      · simp only [Nat.mul_eq, Nat.cast_mul]; ring
+      · simp only [Nat.mul_eq, Nat.cast_mul, abs_of_nonneg (Int.natCast_nonneg m)]
+    | negSucc m =>
+      dsimp only
+      refine ⟨fun x => Int.negSucc m * fa x, ?_, by simp [den, eva, mul_comm]⟩
+      convert hfa.scale (Int.negSucc m) using 1
+      · simp only [Nat.mul_eq, Nat.cast_mul, Int.negSucc_eq]; push_cast; ring
+      · rw [abs_of_neg (Int.negSucc_lt_zero m), Int.negSucc_eq]; simp only [Nat.mul_eq, Nat.cast_mul]; push_cast; ring
+  | .neg a => by
+    obtain ⟨fa, hfa, eva⟩ := evNZ_fits env sh a
+    rw [evNZ_neg]
+    cases h1 : evNZ sh a with | mk ap an ar =>
+    rw [h1] at hfa; dsimp only at hfa ⊢
+    refine ⟨fun x => (-1) * fa x, ?_, by simp [den, eva]⟩
+    convert hfa.scale (-1) using 1 <;> simp [abs_neg, abs_one] <;> ring
+
+private theorem valNZ_pos {env : List Int} {sh : Nat} {r : R} (hr : rden env r) :
+    CanZ env ((2 : Int) ^ sh) ((valNZ sh r).p - (valNZ sh r).n) (valNZ sh r).r := by
+  cases r with
+  | le a b =>
+    obtain ⟨fa, hfa, eva⟩ := evNZ_fits env sh a; obtain ⟨fb, hfb, evb⟩ := evNZ_fits env sh b
+    dsimp only [valNZ]; cases h1 : evNZ sh a; cases h2 : evNZ sh b
+    rw [h1] at hfa; rw [h2] at hfb; dsimp only at hfa hfb ⊢
+    refine ⟨fun x => fa x + (-1) * fb x, ?_, ?_⟩
+    · convert hfa.total (hfb.scale (-1)) using 1 <;> simp only [Nat.add_eq, Nat.cast_add, abs_neg, abs_one, one_mul] <;> ring
+    · change den env a ≤ den env b at hr; linarith
+  | lt a b =>
+    obtain ⟨fa, hfa, eva⟩ := evNZ_fits env sh a; obtain ⟨fb, hfb, evb⟩ := evNZ_fits env sh b
+    dsimp only [valNZ]; cases h1 : evNZ sh a; cases h2 : evNZ sh b
+    rw [h1] at hfa; rw [h2] at hfb; dsimp only at hfa hfb ⊢
+    refine ⟨fun x => (fa x + (-1) * fb x) + 1 * x 0, ?_, ?_⟩
+    · convert (hfa.total (hfb.scale (-1))).total (FitsZ.atom ((2 : Int) ^ sh) 1) using 1
+      · simp only [Nat.succ_eq_add_one, Nat.add_eq, Nat.cast_add, Nat.cast_one]; ring
+      · have h1a : |(1 : Int)| = 1 := by decide
+        simp only [Nat.succ_eq_add_one, Nat.add_eq, Nat.cast_add, Nat.cast_one, abs_neg, abs_one, one_mul, h1a]; try ring
+    · simp only [zinputs, eva, evb]; change den env a < den env b at hr; omega
+  | ge a b =>
+    obtain ⟨fa, hfa, eva⟩ := evNZ_fits env sh a; obtain ⟨fb, hfb, evb⟩ := evNZ_fits env sh b
+    dsimp only [valNZ]; cases h1 : evNZ sh a; cases h2 : evNZ sh b
+    rw [h1] at hfa; rw [h2] at hfb; dsimp only at hfa hfb ⊢
+    refine ⟨fun x => fb x + (-1) * fa x, ?_, ?_⟩
+    · convert hfb.total (hfa.scale (-1)) using 1 <;> simp only [Nat.add_eq, Nat.cast_add, abs_neg, abs_one, one_mul] <;> ring
+    · change den env a ≥ den env b at hr; linarith
+  | gt a b =>
+    obtain ⟨fa, hfa, eva⟩ := evNZ_fits env sh a; obtain ⟨fb, hfb, evb⟩ := evNZ_fits env sh b
+    dsimp only [valNZ]; cases h1 : evNZ sh a; cases h2 : evNZ sh b
+    rw [h1] at hfa; rw [h2] at hfb; dsimp only at hfa hfb ⊢
+    refine ⟨fun x => (fb x + (-1) * fa x) + 1 * x 0, ?_, ?_⟩
+    · convert (hfb.total (hfa.scale (-1))).total (FitsZ.atom ((2 : Int) ^ sh) 1) using 1
+      · simp only [Nat.succ_eq_add_one, Nat.add_eq, Nat.cast_add, Nat.cast_one]; ring
+      · have h1a : |(1 : Int)| = 1 := by decide
+        simp only [Nat.succ_eq_add_one, Nat.add_eq, Nat.cast_add, Nat.cast_one, abs_neg, abs_one, one_mul, h1a]; try ring
+    · simp only [zinputs, eva, evb]; change den env a > den env b at hr; omega
+  | eq a b =>
+    obtain ⟨fa, hfa, eva⟩ := evNZ_fits env sh a; obtain ⟨fb, hfb, evb⟩ := evNZ_fits env sh b
+    dsimp only [valNZ]; cases h1 : evNZ sh a; cases h2 : evNZ sh b
+    rw [h1] at hfa; rw [h2] at hfb; dsimp only at hfa hfb ⊢
+    refine ⟨fun x => fa x + (-1) * fb x, ?_, ?_⟩
+    · convert hfa.total (hfb.scale (-1)) using 1 <;> simp only [Nat.add_eq, Nat.cast_add, abs_neg, abs_one, one_mul] <;> ring
+    · change den env a = den env b at hr; linarith
+
+private theorem valNZ_neg {env : List Int} {sh : Nat} {r : R} (hr : rden env r) (heq : isEq r = true) :
+    CanZ env ((2 : Int) ^ sh) ((valNZ sh r).n - (valNZ sh r).p) (valNZ sh r).r := by
+  cases r with
+  | le _ _ | lt _ _ | ge _ _ | gt _ _ => cases heq
+  | eq a b =>
+    obtain ⟨fa, hfa, eva⟩ := evNZ_fits env sh a; obtain ⟨fb, hfb, evb⟩ := evNZ_fits env sh b
+    dsimp only [valNZ]; cases h1 : evNZ sh a; cases h2 : evNZ sh b
+    rw [h1] at hfa; rw [h2] at hfb; dsimp only at hfa hfb ⊢
+    refine ⟨fun x => fb x + (-1) * fa x, ?_, ?_⟩
+    · convert hfb.total (hfa.scale (-1)) using 1 <;> simp only [Nat.add_eq, Nat.cast_add, abs_neg, abs_one, one_mul] <;> ring
+    · change den env a = den env b at hr; linarith
+
+private theorem CanZ_add {env : List Int} {B : Int} {p neg rad k rp rn rr : Nat}
+    (hc : CanZ env B ((p : Int) - neg) rad) (hr : CanZ env B ((rp : Int) - rn) rr) :
+    CanZ env B (((Nat.add p (Nat.mul k rp) : Nat) : Int) - (Nat.add neg (Nat.mul k rn) : Nat))
+      (Nat.add rad (Nat.mul k rr) : Nat) := by
+  obtain ⟨fc, hfc, ufc⟩ := hc; obtain ⟨fr, hfr, ufr⟩ := hr
+  refine ⟨fun x => fc x + (k : Int) * fr x, ?_, ?_⟩
+  · convert hfc.total (hfr.scale (k : Int)) using 1
+    · simp only [Nat.add_eq, Nat.mul_eq, Nat.cast_add, Nat.cast_mul]; ring
+    · simp only [Nat.add_eq, Nat.mul_eq, Nat.cast_add, Nat.cast_mul, abs_of_nonneg (Int.natCast_nonneg k)]
+  · exact add_nonpos ufc (mul_nonpos_of_nonneg_of_nonpos (Int.natCast_nonneg k) ufr)
+
+private def overNatZ (lim vp vn m : Nat) : Bool :=
+  Nat.ble (Nat.add vn 1) vp && Nat.ble (Nat.add m vp) (Nat.add vn lim)
+
+private theorem overNatZ_sound {env : List Int} {sh vp vn m : Nat}
+    (hc : CanZ env ((2 : Int) ^ sh) ((vp : Int) - vn) m)
+    (ho : overNatZ (Nat.sub (Nat.shiftLeft 1 sh) 1) vp vn m = true) : False := by
+  have hB : (0 : Int) < (2 : Int) ^ sh := by positivity
+  have hlim : ((Nat.sub (Nat.shiftLeft 1 sh) 1 : Nat) : Int) = (2 : Int) ^ sh - 1 := by
+    have h1 : 1 ≤ (1 <<< sh : Nat) := by rw [Nat.shiftLeft_eq, one_mul]; exact Nat.one_le_two_pow
+    change (((1 <<< sh) - 1 : Nat) : Int) = (2 : Int) ^ sh - 1
+    rw [Nat.cast_sub h1, Nat.shiftLeft_eq, one_mul, Nat.cast_pow, Nat.cast_ofNat, Nat.cast_one]
+  obtain ⟨f, hf, uf⟩ := hc
+  unfold overNatZ at ho
+  simp only [Bool.and_eq_true, Nat.ble_eq, Nat.add_eq] at ho
+  have hpos : (0 : Int) < (vp : Int) - vn := by omega
+  have hsmall : (m : Int) + |(vp : Int) - vn| < (2 : Int) ^ sh := by rw [abs_of_pos hpos]; omega
+  have hz := hf.total ((FitsZ.atom ((2 : Int) ^ sh) ((vp : Int) - vn)).scale (-1))
+  have hzero := hz.zero hB (by simpa [abs_neg, abs_one] using hsmall) (by ring) (zinputs env)
+  simp only [zinputs, mul_one] at hzero
+  linarith
+
+private noncomputable def runNZ (sh lim : Nat) (rs : List R) : List Int → Nat → Nat → Nat → Bool :=
+  @List.rec R (fun _ => List Int → Nat → Nat → Nat → Bool)
+    (fun _ vp vn m => overNatZ lim vp vn m)
+    (fun r _ ih ws vp vn m =>
+      @List.casesOn Int (fun _ => Bool) ws (overNatZ lim vp vn m) fun w ws' =>
+        @Int.casesOn (fun _ => Bool) w
+          (fun k => @Bool.casesOn (fun _ => Bool) (Nat.beq k 0)
+            (@ZN3.casesOn (fun _ => Bool) (valNZ sh r) fun rp rn rr =>
+              ih ws' (Nat.add vp (Nat.mul k rp)) (Nat.add vn (Nat.mul k rn)) (Nat.add m (Nat.mul k rr)))
+            (ih ws' vp vn m))
+          (fun k => @Bool.casesOn (fun _ => Bool) (isEq r) false
+            (let k' := Nat.succ k
+             @ZN3.casesOn (fun _ => Bool) (valNZ sh r) fun rp rn rr =>
+               ih ws' (Nat.add vp (Nat.mul k' rn)) (Nat.add vn (Nat.mul k' rp)) (Nat.add m (Nat.mul k' rr)))))
+    rs
+
+private theorem runNZ_sound {env : List Int} {sh : Nat} :
+    ∀ (rs : List R) (ws : List Int) (vp vn m : Nat),
+      All env rs → CanZ env ((2 : Int) ^ sh) ((vp : Int) - vn) m →
+      runNZ sh (Nat.sub (Nat.shiftLeft 1 sh) 1) rs ws vp vn m = true → False
+  | [], _, vp, vn, m, _, hc, hok => overNatZ_sound hc hok
+  | _ :: _, [], vp, vn, m, _, hc, hok => overNatZ_sound hc hok
+  | r :: rs, w :: ws, vp, vn, m, ⟨hr, hrs⟩, hc, hok => by
+    cases w with
+    | ofNat k =>
+      change (@Bool.casesOn (fun _ => Bool) (Nat.beq k 0)
+        (@ZN3.casesOn (fun _ => Bool) (valNZ sh r) fun rp rn rr =>
+          runNZ sh (Nat.sub (Nat.shiftLeft 1 sh) 1) rs ws (Nat.add vp (Nat.mul k rp)) (Nat.add vn (Nat.mul k rn)) (Nat.add m (Nat.mul k rr)))
+        (runNZ sh (Nat.sub (Nat.shiftLeft 1 sh) 1) rs ws vp vn m)) = true at hok
+      cases hk : Nat.beq k 0 with
+      | true => rw [hk] at hok; exact runNZ_sound rs ws vp vn m hrs hc hok
+      | false =>
+        rw [hk] at hok
+        have hvr := valNZ_pos (sh := sh) hr
+        cases hv : valNZ sh r with
+        | mk rp rn rr =>
+          rw [hv] at hok hvr
+          exact runNZ_sound rs ws _ _ _ hrs (CanZ_add hc hvr) hok
+    | negSucc k =>
+      change (@Bool.casesOn (fun _ => Bool) (isEq r) false
+        (let k' := Nat.succ k
+         @ZN3.casesOn (fun _ => Bool) (valNZ sh r) fun rp rn rr =>
+           runNZ sh (Nat.sub (Nat.shiftLeft 1 sh) 1) rs ws (Nat.add vp (Nat.mul k' rn)) (Nat.add vn (Nat.mul k' rp)) (Nat.add m (Nat.mul k' rr)))) = true at hok
+      cases heq : isEq r with
+      | false => rw [heq] at hok; cases hok
+      | true =>
+        rw [heq] at hok; dsimp only at hok
+        have hvr := valNZ_neg (sh := sh) hr heq
+        cases hv : valNZ sh r with
+        | mk rp rn rr =>
+          rw [hv] at hok hvr
+          exact runNZ_sound rs ws _ _ _ hrs (CanZ_add hc hvr) hok
+
+def shB (n : Nat) : Nat :=
+  if n ≤ 10 then 31 else if 22 ≤ n then 25 else 56
+
 noncomputable def okC (n : Nat) (c : C) : Bool :=
-  @C.casesOn (fun _ => Bool) c (fun rs ws =>
-    fin (bb n) (run (geoList (bb n) n (bb n)) rs ws))
+  let sh := shB n
+  @C.casesOn (fun _ => Bool) c (fun rs ws => runNZ sh (Nat.sub (Nat.shiftLeft 1 sh) 1) rs ws 0 0 0)
 
 noncomputable def allOk (n : Nat) (cs : List C) : Bool :=
   @List.rec C (fun _ => Bool) true (fun c _ ih => okC n c && ih) cs
@@ -540,9 +916,7 @@ theorem uAwN (B : Int) (m : Nat) : ∀ p : Int, isGeo B p (geoList B m p) = true
     rw [ih]; simp
 
 theorem okC_dflt (n : Nat) : okC n dflt = true := by
-  show fin (bb n) (run (geoList (bb n) n (bb n)) [.le (.k 1) (.k 0)] [1]) = true
-  generalize geoList (bb n) n (bb n) = l
-  unfold bb
+  unfold okC shB dflt
   split_ifs <;> rfl
 
 theorem okC_getC (n : Nat) : ∀ (cs : List C) (i : Nat), allOk n cs = true → okC n (getC cs i) = true
@@ -555,16 +929,15 @@ theorem okC_getC (n : Nat) : ∀ (cs : List C) (i : Nat), allOk n cs = true → 
     | succ j => exact okC_getC n cs j h'.2
 
 theorem refuteC (env : List Int) (n : Nat) (cs : List C) (h : allOk n cs = true) (i : Nat)
-    (hs : All env (getC cs i).rs) (hlen : env.length = n) : False := by
+    (hs : All env (getC cs i).rs) (_hlen : env.length = n) : False := by
   have hc := okC_getC n cs i h
   revert hs hc
   cases getC cs i with
   | mk rs ws =>
     intro hs hc
-    apply uAkm env n (bb n) rs ws hs hlen
-    rw [checkB_eq, uAwN]
-    exact hc
+    exact runNZ_sound rs ws 0 0 0 hs ⟨fun _ => 0, .done le_rfl, le_rfl⟩ hc
 
+end FastOKC
 
 /-- Continuation form of a list of certified hypotheses.
 The empty continuation is a contradiction. Each cons consumes one proof. -/

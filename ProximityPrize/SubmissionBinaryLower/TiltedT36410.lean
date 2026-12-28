@@ -40,7 +40,7 @@ def Recovery {E:Type*} [Fintype E] (WF:ℕ) (k:E→ℕ) (fits:Finset E):Prop:=
  (∃ (d2 dg d1 ds mode:ℕ) (l u:ℚ),Covers d2 dg d1 ds mode l u ∧
   ∃ r:E→ℕ,∃ g:ℚ,l≤(WF:ℚ)/wY∧(WF:ℚ)/wY≤u ∧
   (dg:ℚ)≤g∧g≤top d2 dg d1 ((WF:ℚ)/wY)∧Profile d2 dg d1 ds mode k r fits ((WF:ℚ)/wY) g) ∨
- ((1139:ℚ)/500≤(WF:ℚ)/wY∧(WF:ℚ)/wY≤29/10∧T2Profile k fits ((WF:ℚ)/wY))
+ ((1138:ℚ)/500≤(WF:ℚ)/wY∧(WF:ℚ)/wY≤29/10∧T2Profile k fits ((WF:ℚ)/wY))
 theorem uDhZ {E:Type*} [Fintype E] (c:T2Cert) (W_F d1 d2:ℕ)
   (k:E→ℕ) (Az:Finset E)
   (recover:uAXe c=true)
@@ -54,7 +54,7 @@ theorem uDhZ {E:Type*} [Fintype E] (c:T2Cert) (W_F d1 d2:ℕ)
   Recovery W_F k Az:=by
  simp only[uAXe,Bool.and_eq_true,beq_iff_eq] at recover
  have e1:c.d1=1:=by clear * - recover;tauto
- have loN:c.cLoNum=1139:=by clear * - recover;tauto
+ have loN:c.cLoNum=1138:=by clear * - recover;tauto
  have loD:c.cLoDen=500:=by clear * - recover;tauto
  have hiN:c.cHiNum=29:=by clear * - recover;tauto
  have hiD:c.cHiDen=10:=by clear * - recover;tauto
@@ -1559,22 +1559,22 @@ theorem u4h (v : Window) (ok : Checks v) {u₀ u₁:I→K} (f:Model u₀ u₁) (
  exact urM.un4 u₀ u₁ 1 le_rfl R _ _ ne rb cap S P Az deg
   (fun z hz=> zero z _ _ (deg z hz) (many z hz) (matchP z hz) (onF z hz) (nonzero z hz))
   many (fun z hz i hi=> by simpa only [pow_one] using matchP z hz i hi) bad
-def uAhS : Window := ⟨1139/500,2381/1000,124153007,1021047920,2496658,562496554513/47215503759900672⟩
+def uAhS : Window := ⟨1138/500,2377/1000,124158632,1020857250,2492463,16071794759/1348762478837760⟩
 private theorem ok0 : Checks uAhS := by
   constructor <;> decide +kernel
-def uAhT : Window := ⟨2381/1000,1243/500,123822707,1016784669,2606758,2807708286065/235091808238436352⟩
+def uAhT : Window := ⟨2377/1000,62/25,123834623,1016594795,2600466,5560159469/465441400553472⟩
 private theorem ok1 : Checks uAhT := by
   constructor <;> decide +kernel
-def uAhU : Window := ⟨1243/500,519/200,123479822,1016784669,2721053,1597414802581/134338176136249344⟩
+def uAhU : Window := ⟨62/25,1293/500,123501176,1016594795,2711615,5591558300003/470095814559006720⟩
 private theorem ok2 : Checks uAhU := by
   constructor <;> decide +kernel
-def uAhV : Window := ⟨519/200,2707/1000,123127502,1016784669,2838493,11161890608947/940367232953745408⟩
+def uAhV : Window := ⟨1293/500,337/125,123155144,1016594795,2826959,5581730385647/470095814559006720⟩
 private theorem ok3 : Checks uAhV := by
   constructor <;> decide +kernel
-def uAhW : Window := ⟨2707/1000,141/50,122772035,1016784669,2956982,11141698835761/940367232953745408⟩
+def uAhW : Window := ⟨337/125,2807/1000,122805968,1016594795,2943351,5571813176189/470095814559006720⟩
 private theorem ok4 : Checks uAhW := by
   constructor <;> decide +kernel
-def uAhX : Window := ⟨141/50,29/10,122520377,1016784669,3040868,51382904771/4353552004415488⟩
+def uAhX : Window := ⟨2807/1000,29/10,122513417,1016594795,3040868,154143315093/13058217071083520⟩
 private theorem ok5 : Checks uAhX := by
   constructor <;> decide +kernel
 end uhs
@@ -1586,7 +1586,7 @@ theorem usY:
   ul5≤99950∧ukn<2^192 :=
  ⟨uhs.ok0.price,uhs.ok0.degree,uhs.ok0.height⟩
 theorem uqv {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
-  (S:Finset I) (lo:(1139:ℚ)/500≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤2381/1000)
+  (S:Finset I) (lo:(1138:ℚ)/500≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤2377/1000)
   (geom:T2Profile f.k S ((f.WF:ℚ)/wY)):
   ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤ul5 ∧
    (∀ j a,((R.coeff j).coeff a).natDegree≤ukn) ∧
@@ -1604,7 +1604,7 @@ theorem usY:
   ul5≤99950∧ukn<2^192 :=
  ⟨uhs.ok1.price,uhs.ok1.degree,uhs.ok1.height⟩
 theorem uqv {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
-  (S:Finset I) (lo:(2381:ℚ)/1000≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤1243/500)
+  (S:Finset I) (lo:(2377:ℚ)/1000≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤62/25)
   (geom:T2Profile f.k S ((f.WF:ℚ)/wY)):
   ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤ul5 ∧
    (∀ j a,((R.coeff j).coeff a).natDegree≤ukn) ∧
@@ -1622,7 +1622,7 @@ theorem usY:
   ul5≤99950∧ukn<2^192 :=
  ⟨uhs.ok2.price,uhs.ok2.degree,uhs.ok2.height⟩
 theorem uqv {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
-  (S:Finset I) (lo:(1243:ℚ)/500≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤519/200)
+  (S:Finset I) (lo:(62:ℚ)/25≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤1293/500)
   (geom:T2Profile f.k S ((f.WF:ℚ)/wY)):
   ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤ul5 ∧
    (∀ j a,((R.coeff j).coeff a).natDegree≤ukn) ∧
@@ -1640,7 +1640,7 @@ theorem usY:
   ul5≤99950∧ukn<2^192 :=
  ⟨uhs.ok3.price,uhs.ok3.degree,uhs.ok3.height⟩
 theorem uqv {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
-  (S:Finset I) (lo:(519:ℚ)/200≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤2707/1000)
+  (S:Finset I) (lo:(1293:ℚ)/500≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤337/125)
   (geom:T2Profile f.k S ((f.WF:ℚ)/wY)):
   ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤ul5 ∧
    (∀ j a,((R.coeff j).coeff a).natDegree≤ukn) ∧
@@ -1658,7 +1658,7 @@ theorem usY:
   ul5≤99950∧ukn<2^192 :=
  ⟨uhs.ok4.price,uhs.ok4.degree,uhs.ok4.height⟩
 theorem uqv {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
-  (S:Finset I) (lo:(2707:ℚ)/1000≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤141/50)
+  (S:Finset I) (lo:(337:ℚ)/125≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤2807/1000)
   (geom:T2Profile f.k S ((f.WF:ℚ)/wY)):
   ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤ul5 ∧
    (∀ j a,((R.coeff j).coeff a).natDegree≤ukn) ∧
@@ -1676,7 +1676,7 @@ theorem usY:
   ul5≤99950∧ukn<2^192 :=
  ⟨uhs.ok5.price,uhs.ok5.degree,uhs.ok5.height⟩
 theorem uqv {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
-  (S:Finset I) (lo:(141:ℚ)/50≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤29/10)
+  (S:Finset I) (lo:(2807:ℚ)/1000≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤29/10)
   (geom:T2Profile f.k S ((f.WF:ℚ)/wY)):
   ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤ul5 ∧
    (∀ j a,((R.coeff j).coeff a).natDegree≤ukn) ∧
@@ -1687,7 +1687,7 @@ theorem uqv {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
  exact uhs.uqv _ uhs.ok5 f seed S lo hi geom
 end uART
 theorem u4h {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
-  (fits:Finset I) (lo:(1139:ℚ)/500≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤29/10)
+  (fits:Finset I) (lo:(1138:ℚ)/500≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤29/10)
   (geom:T2Profile f.k fits ((f.WF:ℚ)/wY))
   (S:Finset K) (P:K→K[X]) (Az:K→Finset I)
   (deg: ∀ z∈S,(P z).natDegree≤wY) (many: ∀ z∈S,A≤(Az z).card)
@@ -1695,14 +1695,14 @@ theorem u4h {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
   (onF: ∀ z∈S,evalContact (ubu f.F z) (P z)=0)
   (nonzero: ∀ z∈S,triEval (f.F.coeff 1) z (P z)≠0) (bad: ∀ z∈S,ufs u₀ u₁ (Az z)):
   (S.card:ℚ)≤5000000000000000000:=by
- rcases le_total ((f.WF:ℚ)/wY) (2381/1000) with cut0 | cut0
+ rcases le_total ((f.WF:ℚ)/wY) (2377/1000) with cut0 | cut0
  ·exact uhs.u4h _ uhs.ok0 f seed fits lo cut0 geom S P Az deg many matchP onF nonzero bad
- rcases le_total ((f.WF:ℚ)/wY) (1243/500) with cut1 | cut1
+ rcases le_total ((f.WF:ℚ)/wY) (62/25) with cut1 | cut1
  ·exact uhs.u4h _ uhs.ok1 f seed fits cut0 cut1 geom S P Az deg many matchP onF nonzero bad
- rcases le_total ((f.WF:ℚ)/wY) (519/200) with cut2 | cut2
+ rcases le_total ((f.WF:ℚ)/wY) (1293/500) with cut2 | cut2
  ·exact uhs.u4h _ uhs.ok2 f seed fits cut1 cut2 geom S P Az deg many matchP onF nonzero bad
- rcases le_total ((f.WF:ℚ)/wY) (2707/1000) with cut3 | cut3
+ rcases le_total ((f.WF:ℚ)/wY) (337/125) with cut3 | cut3
  ·exact uhs.u4h _ uhs.ok3 f seed fits cut2 cut3 geom S P Az deg many matchP onF nonzero bad
- rcases le_total ((f.WF:ℚ)/wY) (141/50) with cut4 | cut4
+ rcases le_total ((f.WF:ℚ)/wY) (2807/1000) with cut4 | cut4
  ·exact uhs.u4h _ uhs.ok4 f seed fits cut3 cut4 geom S P Az deg many matchP onF nonzero bad
  exact uhs.u4h _ uhs.ok5 f seed fits cut4 hi geom S P Az deg many matchP onF nonzero bad

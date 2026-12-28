@@ -1080,8 +1080,8 @@ theorem uAiY {s:ubh D} (h:uqd s) :
   ∃ (u v w:K[X]) (R T:RatK) (A:NativeAlphaData s u v R T)
    (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q),
    NativeInputs A w ∧
-   1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))≤316483000+1197*(D.n3:ℤ) ∧
-   1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤319855000+1145*(D.n3:ℤ) ∧
+   1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))≤317102000+1197*(D.n3:ℤ) ∧
+   1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤320561000+1145*(D.n3:ℤ) ∧
    ¬ujH D∧A.secondPhi B=0∧
    StableGuard63 (terminalCoordinates A B w) ((uby.denominator (D.gj 2)).natDegree:ℚ) ∧
    (FitsBare69 (terminalCoordinates A B w) ((uby.denominator (D.gj 2)).natDegree:ℚ) ∧ (((Fits60 (terminalCoordinates A B w) ((uby.denominator (D.gj 2)).natDegree:ℚ) ∨ T60.u9Z A B w) ∧ ¬T60.uoJ A B w) ∨ T60.uoJ A B w)) ∧Nonempty (A.TerminalData B w):=by

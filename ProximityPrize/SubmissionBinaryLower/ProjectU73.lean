@@ -210,7 +210,7 @@ theorem uAiS [PerfectRing F 2] (η:BF64 →+* F) (block:uz1 ((algebraMap F (Alge
  {A B C₀ D E G p e:F[X]}
  (dA:A.natDegree≤6032) (dB:B.natDegree≤6032) (dC:C₀.natDegree≤6032)
  (dD:D.natDegree≤6032) (dE:E.natDegree≤6032) (dG:G.natDegree≤6048)
- (nz:A≠0∨B≠0∨(C₀≠0∧e.natDegree≤500)) (dp:p.natDegree≤1200) (de67:e.natDegree≤500) (large:1000≤max p.natDegree e.natDegree)
+ (nz:A≠0∨B≠0∨(C₀≠0∧e.natDegree≤500)) (dp:p.natDegree≤1200) (de67:e.natDegree≤500) (large:969≤max p.natDegree e.natDegree)
  (en:e≠0) (cp:IsCoprime (e^32) (p^32))
  (top:12800<max (p^32).natDegree (e^32).natDegree)
  (live:form65 A B C₀ (linear η low3) 1≠0)

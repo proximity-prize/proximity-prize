@@ -33,7 +33,7 @@ theorem uChU {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l j:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),uAC6 p r h l j→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=1∨h=2) (jl:l=5):
- Rate.paid ulU 3993024 W n0 n1 v den E i m:=by
+ Rate.paid ulU 3997610 W n0 n1 v den E i m:=by
  subst l
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid
@@ -63,7 +63,7 @@ set_option maxHeartbeats 6000000
 
 theorem uDzQ {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole72 a H ρ τ):
- 771437*(a%2)≤512126*(8*a+20*ρ-8*τ)+150392*H-247400*a+2203*τ-3965147:=by
+ 771437*(a%2)≤512518*(8*a+20*ρ-8*τ)+150246*H-250390*a+424479*y-3965147:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl (by omega)
@@ -79,7 +79,7 @@ theorem uDzQ {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem uDzR {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole72 a H ρ τ):
- 771437*(a%2)≤512126*(8*a+20*ρ-8*τ)+150392*H-247400*a+2203*τ:=by
+ 771437*(a%2)≤512518*(8*a+20*ρ-8*τ)+150246*H-250390*a+424479*y:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl (by omega)
@@ -129,21 +129,23 @@ theorem uDzR {l:ℕ} {a H ρ τ y t φ i m:ℤ}
      omega
    have gap69:a=2→128≤τ:=by clear * - dv de big;omega
    have edge71:a=2→H=2→256≤τ:=by clear * - dv de big tt hy hru;omega
-   clear * - edge71 gap69 de hH ho cc hy big ha tiny68
+   have hne:3≤a→a≠H:=fun ha3 eq=>ext1 de eq (by omega) (by omega) (by omega) ha3
+   clear * - edge71 gap69 de hH ho cc hy big ha tiny68 tt hrz hru dv hne
    by_cases odd:a%2=1
    ·omega
    rcases (show a=0∨a=2∨4≤a by clear * - ha odd;omega) with h|h|h <;> omega
  have good:4≤8*a+20*ρ-8*τ:=by clear * - de d;omega
  have h:=uARj big (by omega) good pol' (by omega) cc
  clear * - h;omega
-theorem uBYj {h:ℤ} {l:ℕ} (level:64∣h) (jl:l=4):
- u9R ⟨512126,150392,-247400,0,2203,0,0⟩ uka h l:=by
+theorem uBYj {h:ℤ} {l:ℕ} (level:64∣h) (hpos:0<h) (h5:¬(5:ℤ)∣h) (jl:l=4):
+ u9R ⟨512518,150246,-250390,424479,0,10000,0⟩ uka h l:=by
  intro k a H ρ τ y t φ i m row dv pole
  have hi:=row.nn;have hm:=row.mn;have cap:=row.kind
  have dw:=level.trans dv
+ have hq0:0≤ucQ h τ:=by have ht:=row.ht;unfold ucQ;split_ifs <;> omega
  interval_cases k
  ·have c:=uDzN row dw jl pole;simp [uka,Rate.pen,Rate.node,Mix.eval];omega
- ·have c:=uDzO row dw jl pole;simp [uka,Rate.pen,Rate.node,Mix.eval];omega
+ ·have c:=uDzO row level hpos h5 dv jl pole;simp [uka,Rate.pen,Rate.node,Mix.eval];omega
  ·have c:=uDzP row dw jl pole;simp [uka,Rate.pen,Rate.node,Mix.eval];omega
  ·have c:=uDzQ row dw jl pole;simp [uka,Rate.pen,Rate.node,Mix.eval];omega
  ·have c:=uDzR row dw jl pole;simp [uka,Rate.pen,Rate.node,Mix.eval];omega
@@ -151,9 +153,9 @@ theorem uChd {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (b:Bounds W A R H Y₀ S U C B)
  (invoice:∀ (p:Mix) (r:Rate),u9R p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
- (level:64∣h) (jl:l=4):
- Rate.paid uka 4094787 W n0 n1 v den E i m:=by
- have data:=invoice _ _ (uBYj level jl)
+ (level:64∣h) (hpos:0<h) (h5:¬(5:ℤ)∣h) (jl:l=4):
+ Rate.paid uka 4100005 W n0 n1 v den E i m:=by
+ have data:=invoice _ _ (uBYj level hpos h5 jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data
  rcases ha with ha|ha<;>linarith only[hm,hu,hy,he,hc,hn,hb,data,ha]
@@ -246,13 +248,13 @@ abbrev threeDepth:ℕ:=786
 abbrev finiteDepth:ℕ:=318
 abbrev ordinateCap:ℕ:=8304
 abbrev priceDegree:ℕ:=15624
-abbrev priceWeight:ℕ:=16860797183
+abbrev priceWeight:ℕ:=16864709885
 abbrev priceGap:ℕ:=175934999
-abbrev auxSeed (q:ℕ):=859249956*q
-abbrev priceSeed (q:ℕ):=859326816*q
+abbrev auxSeed (q:ℕ):=859089846*q
+abbrev priceSeed (q:ℕ):=859166706*q
 abbrev priceBudget (q:ℕ):=5939900000000000000*q
 def usQ (q:ℕ):CapWitness:=
- ⟨true,673,9465587533,114,177,428228,6911767856,(if q=1 then 16375258237 else 29295713281),0,0⟩
+ ⟨true,673,9467795061,114,177,428148,6913055805,(if q=1 then 16378753714 else 29302060268),0,0⟩
 theorem uzE (q:ℕ) (hq:q=1∨q=2):
   uhe.allowance base priceDegree priceWeight priceGap q (priceSeed q)
    (priceBudget q) (usQ q)=true:=by
@@ -264,7 +266,7 @@ theorem uyx (q H:ℕ) (height:H≤42*q):
 def sourceWeight (nReg nThree nFinite:ℕ):ℕ:=
  2*(base*A6430+(regularDepth*nReg+threeDepth*nThree)+finiteDepth*nFinite)-1
 theorem ufw {W WF nReg nThree nFinite:ℕ}
-  (wf:WF≤5664000) (three:nFinite≤45000) (hv:nThree≤91857)
+  (wf:WF≤5665389) (three:nFinite≤45000) (hv:nThree≤93013)
   (raw:W+2*regularDepth*nReg≤ sourceWeight nReg nThree nFinite+slopeCap*(WF-1048574)):
   W≤ priceWeight:=by
  have raw':=raw.trans (Nat.add_le_add_left
@@ -690,19 +692,19 @@ private theorem tail_debt (n₁ n₂ n₄ T H:ℕ) (ht:H≤ T):
  rw[add_sub_add_comm,add_sub_add_comm]
  rw[←add_assoc];exact add_le_add (add_le_add a b) c
 def affineWeight (n₀ n₁ n₃ E f:ℤ):ℤ:=
- 11680877679-1640*(n₀+n₁+E)-68*n₃+636*f
+ 11680431279-1640*(n₀+n₁+E)-68*n₃+636*f
 def sourcePart (q h:ℕ) (W tau:ℤ):ℤ:=
- let T:ℤ:=859249956*q
+ let T:ℤ:=859089846*q
  (W+1)*((T+1)*15202303-q*77026270221-h*1022252335) -
   (T+1)*80767807390676910+q*505304901919884445570+h*9882189317635527635 -
   tau*((T+1)*1022252335-q*9424400467825-h*935617077985)
 def cofactorPart (q H h:ℕ) (W WF tau:ℤ):ℤ:=
- let T:ℤ:=859249956*q
+ let T:ℤ:=859089846*q
  (W-WF+2)*((T-H+1)*15186680-q*76909145685-h*1020577885) -
   (T-H+1)*80644993552225190+q*504289285469161592670+h*9861186599839682825 -
   tau*((T-H+1)*1020577885-q*9404370693265-h*933574247765)
 def affineDebt (q H:ℕ) (n₀ n₁ n₃ nReg f r₄:ℤ):ℤ:=
- let T:ℕ:=859249956*q
+ let T:ℕ:=859089846*q
  let c:=primaryCost q T H 2790 2
  let a:=primaryCost q T H 2790 1
  2097152*c+n₀*(primaryCost q T H 2790 0-c)+n₁*(a-c) +
@@ -902,7 +904,7 @@ theorem ux3 (q:ℕ) (hq:q=1∨q=2) (corner:Fin 3)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ}
   (hn0:0≤ n₀) (hn1:0≤ n₁) (hn3:0≤ n₃) (hE:0≤ E) (htau:0≤ tau)
   (hf:0≤ f) (hr:0≤ r₄) (hfail:uos q corner t n₀ n₁ n₃ E f r₄ tau≤0):
-  -1127863669331+4000000*t+8990289*n₀+4494195*n₁-4447079*n₃-441041*tau+242887*f+719649*r₄+29*E≤0:=by
+  -1129700685799+4000000*t+8990289*n₀+4494195*n₁-4447079*n₃-441041*tau+242887*f+719649*r₄+29*E≤0:=by
  rcases hq with rfl | rfl<;>fin_cases corner <;>
   norm_num[rawMargin,sourcePart,cofactorPart,affineWeight,affineDebt,primaryCost,uos,
    umq.1,umq.2,umr.1,umr.2,
@@ -913,20 +915,20 @@ theorem ux3 (q:ℕ) (hq:q=1∨q=2) (corner:Fin 3)
 private theorem paid42 (q:ℕ) (hq:q=1∨q=2) (corner:Fin 3)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ} (hn0:0≤ n₀) (hn1:0≤ n₁) (hn3:0≤ n₃) (hE:0≤ E)
   (htau:0≤ tau) (hf:0≤ f) (hr:0≤ r₄)
-  (tauCap:tau≤421126) (fCap:f≤45000)
-  (hh:4302421*262144+10000000+441041*tau≤4000000*t+8990289*n₀+4494195*n₁-4447079*n₃+242886*f+719648*r₄-0*E):0<uos q corner t n₀ n₁ n₃ E f r₄ tau:=by
+  (tauCap:tau≤422515) (fCap:f≤45000)
+  (hh:4309428*262144+10000000+441041*tau≤4000000*t+8990289*n₀+4494195*n₁-4447079*n₃+242886*f+719648*r₄-0*E):0<uos q corner t n₀ n₁ n₃ E f r₄ tau:=by
  by_contra! bad
  have hc:=ux3 q hq corner hn0 hn1 hn3 hE htau hf hr bad
  linarith only[hc,hh,htau,hf,hr,hE,hn0,hn1,hn3,tauCap,fCap]
 theorem uxc (q:ℕ) (hq:q=1∨q=2)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (ht0:0≤ t) (hthi:t≤421126)
+  (ht0:0≤ t) (hthi:t≤422515)
   (hn0:0≤ n₀) (hn1:0≤ n₁) (hn3:0≤ n₃) (hE:0≤ E) (htau0:0≤ tau)
-  (h01:t+2*(n₀+n₁)≤522962) (hEn3:E+n₃≤275571) (htau_le:tau≤ t)
-  (hf:0≤ f) (hr:0≤ r₄)
-  (mid47:1000*t+1317*(n₀+n₁)≤319855000+1145*n₃) (ev47:E+3*n₃ ≤275571)
-  (sh69:1000*t+1278*(2*n₀+n₁)≤315615000+1210*n₃) (fCap:f≤45000)
-  (hineq:4302421*262144+10000000+441041*tau≤4000000*t+8990289*n₀+4494195*n₁-4447079*n₃+242886*f+719648*r₄-0*E):
+  (h01:t+2*(n₀+n₁)≤525071) (hEn3:E+n₃≤279039) (htau_le:tau≤ t)
+  (hf:0≤ f) (hr:0≤ r₄) (hr_le:r₄≤ f)
+  (mid47:1000*t+1317*(n₀+n₁)≤320561000+1145*n₃) (ev47:E+3*n₃ ≤279039)
+  (sh69:1000*t+1278*(2*n₀+n₁)≤316180000+1210*n₃) (fCap:f≤45000)
+  (hineq:4309428*262144+10000000+441041*tau≤4000000*t+8990289*n₀+4494195*n₁-4447079*n₃+242886*f+719648*r₄-0*E):
   AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
  unfold AffinePass
  refine ⟨?_,?_,?_⟩
@@ -945,11 +947,11 @@ private theorem uxt {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q):
   (regular f).card≤2097152:=
  (Finset.card_le_univ _).trans (le_of_eq BinaryLargeGap.index_card)
 theorem uzB {u₀ u₁:I→K} {q:ℕ} {marks:Bool} (hq:q=1∨q=2)
-  (f:Model u₀ u₁ q) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5664000)
+  (f:Model u₀ u₁ q) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5665389)
   (height:mixed q f.F≤42*q)
   (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
-  (cap: ∀ i,f.k i≤3) (ev:exceptionalCount f+3*(three f).card≤275571)
-  (smallOnes:count f.k 1≤261481)
+  (cap: ∀ i,f.k i≤3) (ev:exceptionalCount f+3*(three f).card≤279039)
+  (smallOnes:count f.k 1≤262535)
   (S:Finset K) (P:K→K[X]) (Az:K→Finset I)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
   (gap: ∀ z∈S,G_val f.WF f.k (Az z)<80501)

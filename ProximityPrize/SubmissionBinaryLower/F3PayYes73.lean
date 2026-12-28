@@ -2,7 +2,6 @@ import ProximityPrize.SubmissionBinaryLower.IntSum73
 import ProximityPrize.SubmissionBinaryLower.F3Parity73
 import ProximityPrize.SubmissionBinaryLower.F3Contact73
 import ProximityPrize.SubmissionBinaryLower.Mid72
-local macro "om955" xs:ident* : tactic => `(tactic| (clear * - $xs*; omega))
 set_option Elab.async false
 set_option linter.all false
 set_option maxHeartbeats 18500000
@@ -321,223 +320,223 @@ theorem uBRf {i b v k r e w g a z u n D m t xx0 yn H:ℤ}
  by_contra! bd73
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,far|near|high⟩
  ·refine uDxz (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (m:=m) (t:=t) (xx0:=xx0) (yn:=yn) (remG:=(g%16)) (remU:=(u%2)) (H:=H) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  ·(om955 ii)
-  ·(om955 bi)
-  ·(om955 bn)
-  ·(om955 vn)
-  ·(om955 iv)
-  ·(om955 en)
-  ·(om955 eu)
-  ·(om955 rn)
-  ·(om955 ki)
-  ·(om955 so)
-  ·(om955 an)
-  ·(om955 zn)
-  ·(om955 ml)
-  ·(om955 tl)
-  ·(om955 xx)
-  ·(om955 yn₁)
-  ·(om955 rt)
-  ·(om955 factor)
-  ·(om955 ord)
-  ·(om955 lo)
-  ·(om955)
-  ·(om955 gd)
-  ·(om955 g0)
-  ·(om955 wi)
-  ·(om955 zero)
-  ·(om955 z3 vn iv ii)
-  ·(om955 z3 vn iv ii)
-  ·(om955 zl)
-  ·(om955 qlo)
-  ·(om955 qrel)
-  ·(om955 qrel)
-  ·(om955 qrel)
-  ·(om955 bd73)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
+  ·clear * - ii; omega
+  ·clear * - bi; omega
+  ·clear * - bn; omega
+  ·clear * - vn; omega
+  ·clear * - iv; omega
+  ·clear * - en; omega
+  ·clear * - eu; omega
+  ·clear * - rn; omega
+  ·clear * - ki; omega
+  ·clear * - so; omega
+  ·clear * - an; omega
+  ·clear * - zn; omega
+  ·clear * - ml; omega
+  ·clear * - tl; omega
+  ·clear * - xx; omega
+  ·clear * - yn₁; omega
+  ·clear * - rt; omega
+  ·clear * - factor; omega
+  ·clear * - ord; omega
+  ·clear * - lo; omega
+  ·clear * - ; omega
+  ·clear * - gd; omega
+  ·clear * - g0; omega
+  ·clear * - wi; omega
+  ·clear * - zero; omega
+  ·clear * - z3 vn iv ii; omega
+  ·clear * - z3 vn iv ii; omega
+  ·clear * - zl; omega
+  ·clear * - qlo; omega
+  ·clear * - qrel; omega
+  ·clear * - qrel; omega
+  ·clear * - qrel; omega
+  ·clear * - bd73; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
  ·refine uDx0 (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (m:=m) (t:=t) (xx0:=xx0) (yn:=yn) (remG:=(g%16)) (remU:=(u%2)) (H:=H) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  ·(om955 ii)
-  ·(om955 bi)
-  ·(om955 bn)
-  ·(om955 iv)
-  ·(om955 eu)
-  ·(om955 so)
-  ·(om955 an)
-  ·(om955 zn)
-  ·(om955 ml)
-  ·(om955 xx)
-  ·(om955 yn₁)
-  ·(om955 rt)
-  ·(om955 factor)
-  ·(om955 ord)
-  ·(om955 lo)
-  ·(om955)
-  ·(om955 gd)
-  ·(om955 ge gd)
-  ·(om955 zz)
-  ·(om955 far)
-  ·(om955 far)
-  ·(om955 far)
-  ·(om955 qlo)
-  ·(om955 qrel)
-  ·(om955 qrel)
-  ·(om955 bd73)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
+  ·clear * - ii; omega
+  ·clear * - bi; omega
+  ·clear * - bn; omega
+  ·clear * - iv; omega
+  ·clear * - eu; omega
+  ·clear * - so; omega
+  ·clear * - an; omega
+  ·clear * - zn; omega
+  ·clear * - ml; omega
+  ·clear * - xx; omega
+  ·clear * - yn₁; omega
+  ·clear * - rt; omega
+  ·clear * - factor; omega
+  ·clear * - ord; omega
+  ·clear * - lo; omega
+  ·clear * - ; omega
+  ·clear * - gd; omega
+  ·clear * - ge gd; omega
+  ·clear * - zz; omega
+  ·clear * - far; omega
+  ·clear * - far; omega
+  ·clear * - far; omega
+  ·clear * - qlo; omega
+  ·clear * - qrel; omega
+  ·clear * - qrel; omega
+  ·clear * - bd73; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
  ·refine uDx1 (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (m:=m) (t:=t) (xx0:=xx0) (yn:=yn) (remG:=(g%16)) (remU:=(u%2)) (H:=H) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  ·(om955 ii)
-  ·(om955 bn)
-  ·(om955 vn)
-  ·(om955 iv)
-  ·(om955 eu)
-  ·(om955 rn)
-  ·(om955 so)
-  ·(om955 an)
-  ·(om955 zn)
-  ·(om955 ml)
-  ·(om955 xx)
-  ·(om955 yn₁)
-  ·(om955 rt)
-  ·(om955 factor)
-  ·(om955 ord)
-  ·(om955 gd)
-  ·(om955 ge gd)
-  ·(om955 zz)
-  ·(om955 near)
-  ·(om955 near)
-  ·(om955 near)
-  ·(om955 near iv ii)
-  ·(om955 qlo)
-  ·(om955 qrel)
-  ·(om955 qrel)
-  ·(om955 bd73)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
+  ·clear * - ii; omega
+  ·clear * - bn; omega
+  ·clear * - vn; omega
+  ·clear * - iv; omega
+  ·clear * - eu; omega
+  ·clear * - rn; omega
+  ·clear * - so; omega
+  ·clear * - an; omega
+  ·clear * - zn; omega
+  ·clear * - ml; omega
+  ·clear * - xx; omega
+  ·clear * - yn₁; omega
+  ·clear * - rt; omega
+  ·clear * - factor; omega
+  ·clear * - ord; omega
+  ·clear * - gd; omega
+  ·clear * - ge gd; omega
+  ·clear * - zz; omega
+  ·clear * - near; omega
+  ·clear * - near; omega
+  ·clear * - near; omega
+  ·clear * - near iv ii; omega
+  ·clear * - qlo; omega
+  ·clear * - qrel; omega
+  ·clear * - qrel; omega
+  ·clear * - bd73; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
  ·refine uDx2 (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (m:=m) (t:=t) (xx0:=xx0) (yn:=yn) (remG:=(g%16)) (remU:=(u%2)) (H:=H) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  ·(om955 ii)
-  ·(om955 bi)
-  ·(om955 bn)
-  ·(om955 vn)
-  ·(om955 iv)
-  ·(om955 en)
-  ·(om955 eu)
-  ·(om955 so)
-  ·(om955 an)
-  ·(om955 zn)
-  ·(om955 ml)
-  ·(om955 tl)
-  ·(om955 xx)
-  ·(om955 yn₀)
-  ·(om955 yn₁)
-  ·(om955 rt)
-  ·(om955 factor)
-  ·(om955 ord)
-  ·(om955 lo)
-  ·(om955)
-  ·(om955 gd)
-  ·(om955 gd)
+  ·clear * - ii; omega
+  ·clear * - bi; omega
+  ·clear * - bn; omega
+  ·clear * - vn; omega
+  ·clear * - iv; omega
+  ·clear * - en; omega
+  ·clear * - eu; omega
+  ·clear * - so; omega
+  ·clear * - an; omega
+  ·clear * - zn; omega
+  ·clear * - ml; omega
+  ·clear * - tl; omega
+  ·clear * - xx; omega
+  ·clear * - yn₀; omega
+  ·clear * - yn₁; omega
+  ·clear * - rt; omega
+  ·clear * - factor; omega
+  ·clear * - ord; omega
+  ·clear * - lo; omega
+  ·clear * - ; omega
+  ·clear * - gd; omega
+  ·clear * - gd; omega
   ·clear * - special; by_contra! nope; have lim:=special (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega); omega
-  ·(om955 ge gd)
-  ·(om955 zz)
-  ·(om955 ve iv ii)
-  ·(om955 high)
-  ·(om955 high)
-  ·(om955 high)
-  ·(om955 high iv ii)
-  ·(om955 high iv ii)
-  ·(om955 qlo)
-  ·(om955 qrel)
-  ·(om955 qrel)
-  ·(om955 qrel)
-  ·(om955 bd73)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh qodd qlo)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh qodd qlo)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh qodd qlo)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh qodd qlo)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
-  ·(om955 er gd zd par qh)
+  ·clear * - ge gd; omega
+  ·clear * - zz; omega
+  ·clear * - ve iv ii; omega
+  ·clear * - high; omega
+  ·clear * - high; omega
+  ·clear * - high; omega
+  ·clear * - high iv ii; omega
+  ·clear * - high iv ii; omega
+  ·clear * - qlo; omega
+  ·clear * - qrel; omega
+  ·clear * - qrel; omega
+  ·clear * - qrel; omega
+  ·clear * - bd73; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh qodd qlo; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh qodd qlo; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh qodd qlo; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh qodd qlo; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
+  ·clear * - er gd zd par qh; omega
 
 end ProximityPrize.SubmissionBinaryLower.T60

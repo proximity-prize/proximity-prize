@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.WeightedDegree67
 import Mathlib.FieldTheory.SplittingField.Construction
-set_option Elab.async false
 set_option linter.all false
+set_option Elab.async false
 set_option maxHeartbeats 4000000
 namespace ProximityPrize.SubmissionBinaryLower
 namespace ukp
@@ -436,6 +436,29 @@ private lemma uAVI {k1 r1:ℕ} (hr:r1<2) (h:k1+r1≤1):
  (k1=0∧r1=0)∨(k1=1∧r1=0)∨(k1=0∧r1=1):=by omega
 private lemma u0f {k1 r1:ℕ} (hr:r1<2) (h:k1+r1≤2):
  (k1=0∧r1=0)∨(k1=1∧r1=0)∨(k1=2∧r1=0)∨(k1=0∧r1=1)∨(k1=1∧r1=1):=by omega
+private theorem cpoly_00 (c:F) (a1 b1:ℕ) :
+  C (C (C c))*((C (C (X:Polynomial F)) ^ 2) ^ a1*(C (X:BiPoly F) ^ 2) ^ b1) =
+  C (C (C c)*C ((X:Polynomial F) ^ 2) ^ a1*((X:BiPoly F) ^ 2) ^ b1) := by
+  simp only [map_mul, map_pow]; ring
+private theorem cpoly_10 (c:F) (a1 b1:ℕ) :
+  C (C (C c))*((X:ContactPoly F)*(C (C (X:Polynomial F)) ^ 2) ^ a1*(C (X:BiPoly F) ^ 2) ^ b1) =
+  (X:ContactPoly F)*C (C (C c)*C ((X:Polynomial F) ^ 2) ^ a1*((X:BiPoly F) ^ 2) ^ b1) := by
+  simp only [map_mul, map_pow]; ring
+private theorem cpoly_20 (c:F) (a1 b1:ℕ) :
+  C (C (C c))*((X:ContactPoly F)*(X:ContactPoly F)*(C (C (X:Polynomial F)) ^ 2) ^ a1*(C (X:BiPoly F) ^ 2) ^ b1) =
+  (X:ContactPoly F)*((X:ContactPoly F)*C (C (C c)*C ((X:Polynomial F) ^ 2) ^ a1*((X:BiPoly F) ^ 2) ^ b1)) := by
+  simp only [map_mul, map_pow]; ring
+private theorem cpoly_01 (c:F) (a1 b1:ℕ) :
+  C (C (C c))*((C (X:BiPoly F)+C (C (X:Polynomial F))*(X:ContactPoly F))*(C (C (X:Polynomial F)) ^ 2) ^ a1*(C (X:BiPoly F) ^ 2) ^ b1) =
+  C (C (C c)*(X:BiPoly F)*C ((X:Polynomial F) ^ 2) ^ a1*((X:BiPoly F) ^ 2) ^ b1) +
+  (X:ContactPoly F)*C (C (C c)*C (X:Polynomial F)*C ((X:Polynomial F) ^ 2) ^ a1*((X:BiPoly F) ^ 2) ^ b1) := by
+  simp only [map_mul, map_pow, map_add]; ring
+private theorem cpoly_11 (c:F) (a1 b1:ℕ) :
+  C (C (C c))*((X:ContactPoly F)*(C (X:BiPoly F)+C (C (X:Polynomial F))*(X:ContactPoly F))*(C (C (X:Polynomial F)) ^ 2) ^ a1*(C (X:BiPoly F) ^ 2) ^ b1) =
+  (X:ContactPoly F)*C (C (C c)*(X:BiPoly F)*C ((X:Polynomial F) ^ 2) ^ a1*((X:BiPoly F) ^ 2) ^ b1) +
+  (X:ContactPoly F)*((X:ContactPoly F)*C (C (C c)*C (X:Polynomial F)*C ((X:Polynomial F) ^ 2) ^ a1*((X:BiPoly F) ^ 2) ^ b1)) := by
+  simp only [map_mul, map_pow, map_add]; ring
+
 theorem uCRn {wY W_F k:ℕ} (hwY:0<wY) (x0 y0:F)
   (f_coord:KerDIdx wY W_F 1 → F)
   (hvan:twOrdGE (∑ e:KerDIdx wY W_F 1,locC (f_coord e)*udF x0 y0 e.1) k) :
@@ -587,18 +610,13 @@ theorem uCRn {wY W_F k:ℕ} (hwY:0<wY) (x0 y0:F)
     ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
    ·simp only[true_and, ↓reduceIte]; unfold ucS cC cR cY cX; dsimp only
     rw[pow_zero,pow_zero,one_mul,one_mul,
-     show C (C (C (f_coord ⟨(0,0,b1,a1),he⟩)))*((C (C X) ^ 2) ^ a1*(C X ^ 2) ^ b1) =
-      C (C (C (f_coord ⟨(0,0,b1,a1),he⟩))*C (X ^ 2) ^ a1*(X ^ 2) ^ b1) by
-     simp only[map_mul,map_pow]; ring,coeff_C,if_pos rfl]
+     cpoly_00 (f_coord ⟨(0,0,b1,a1),he⟩) a1 b1,coeff_C,if_pos rfl]
    ·simp only[one_ne_zero,false_and, ↓reduceIte]; unfold ucS cC cR cY cX; dsimp only
     rw[pow_one,pow_zero,mul_one,
-     show ∀ (p q r:ContactPoly F),p*(X*q*r)=X*(p*q*r) by intros; ring,coeff_X_mul_zero]
+     show ∀ (p q r:ContactPoly F),p*(X*q*r)=X*(p*q*r) by intro p q r; simp only [mul_assoc, mul_left_comm p X],coeff_X_mul_zero]
    ·simp only[one_ne_zero,and_false, ↓reduceIte,true_and]; unfold ucS cC cR cY cX; dsimp only
     rw[pow_zero,pow_one,one_mul,
-     show C (C (C (f_coord ⟨(0,1,b1,a1),he⟩)))*((C X+C (C X)*X)*(C (C X) ^ 2) ^ a1*(C X ^ 2) ^ b1) =
-      C (C (C (f_coord ⟨(0,1,b1,a1),he⟩))*X*C (X ^ 2) ^ a1*(X ^ 2) ^ b1) +
-      X*C (C (C (f_coord ⟨(0,1,b1,a1),he⟩))*C X*C (X ^ 2) ^ a1*(X ^ 2) ^ b1) by
-     simp only[map_mul,map_pow]; ring,coeff_add,coeff_C,if_pos rfl,coeff_X_mul_zero,add_zero]
+     cpoly_01 (f_coord ⟨(0,1,b1,a1),he⟩) a1 b1,coeff_add,coeff_C,if_pos rfl,coeff_X_mul_zero,add_zero]
   rw[hf0,uAB2,udi,udi]
   have hR:(if i % 2=0∧j % 2=0 then A0 (i/2) (j/2)
     else if i % 2=0∧j % 2=1 then C0 (i/2) (j/2) else 0) =
@@ -622,7 +640,7 @@ theorem uCRn {wY W_F k:ℕ} (hwY:0<wY) (x0 y0:F)
   ·by_cases he2:e.1.1=0∧e.1.2.1=1
    ·simp only[he1,he2, ↓reduceIte]
     exact uAln x0 y0 (f_coord e) e.1.2.2.2 e.1.2.2.1 i j
-   ·simp only[he1,he2, ↓reduceIte]; unfold shiftBi; simp
+   ·simp only[he1,he2, ↓reduceIte]; simp only [shiftBi, Polynomial.map_zero, Polynomial.zero_comp, coeff_zero]
  have hshift_f1:∀ i j,((shiftBi x0 y0 (Fpoly.coeff 1)).coeff j).coeff i =
    if i % 2=0∧j % 2=0 then A1 (i/2) (j/2)
    else if i % 2=1∧j % 2=0 then C0 (i/2) (j/2)
@@ -638,20 +656,13 @@ theorem uCRn {wY W_F k:ℕ} (hwY:0<wY) (x0 y0:F)
     ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
    ·simp only[zero_ne_one,one_ne_zero,false_and,and_false, ↓reduceIte]; unfold ucS cC cR cY cX; dsimp only
     rw[pow_zero,pow_zero,one_mul,one_mul,
-     show C (C (C (f_coord ⟨(0,0,b1,a1),he⟩)))*((C (C X) ^ 2) ^ a1*(C X ^ 2) ^ b1) =
-      C (C (C (f_coord ⟨(0,0,b1,a1),he⟩))*C (X ^ 2) ^ a1*(X ^ 2) ^ b1) by
-     simp only[map_mul,map_pow]; ring,coeff_C,if_neg one_ne_zero]
+     cpoly_00 (f_coord ⟨(0,0,b1,a1),he⟩) a1 b1,coeff_C,if_neg one_ne_zero]
    ·simp only[true_and, ↓reduceIte]; unfold ucS cC cR cY cX; dsimp only
     rw[pow_one,pow_zero,mul_one,
-     show C (C (C (f_coord ⟨(1,0,b1,a1),he⟩)))*(X*(C (C X) ^ 2) ^ a1*(C X ^ 2) ^ b1) =
-      X*C (C (C (f_coord ⟨(1,0,b1,a1),he⟩))*C (X ^ 2) ^ a1*(X ^ 2) ^ b1) by
-     simp only[map_mul,map_pow]; ring,coeff_X_mul,coeff_C,if_pos rfl]
+     cpoly_10 (f_coord ⟨(1,0,b1,a1),he⟩) a1 b1,coeff_X_mul,coeff_C,if_pos rfl]
    ·simp only[zero_ne_one,false_and, ↓reduceIte,true_and]; unfold ucS cC cR cY cX; dsimp only
     rw[pow_zero,pow_one,one_mul,
-     show C (C (C (f_coord ⟨(0,1,b1,a1),he⟩)))*((C X+C (C X)*X)*(C (C X) ^ 2) ^ a1*(C X ^ 2) ^ b1) =
-      C (C (C (f_coord ⟨(0,1,b1,a1),he⟩))*X*C (X ^ 2) ^ a1*(X ^ 2) ^ b1) +
-      X*C (C (C (f_coord ⟨(0,1,b1,a1),he⟩))*C X*C (X ^ 2) ^ a1*(X ^ 2) ^ b1) by
-     simp only[map_mul,map_pow]; ring,coeff_add,coeff_C,if_neg one_ne_zero,zero_add,coeff_X_mul,coeff_C,if_pos rfl]
+     cpoly_01 (f_coord ⟨(0,1,b1,a1),he⟩) a1 b1,coeff_add,coeff_C,if_neg one_ne_zero,zero_add,coeff_X_mul,coeff_C,if_pos rfl]
   rw[hf1,uAB2,udi,udi]
   have hR:(if i % 2=0∧j % 2=0 then A1 (i/2) (j/2)
     else if i % 2=1∧j % 2=0 then C0 (i/2) (j/2) else 0) =
@@ -675,7 +686,7 @@ theorem uCRn {wY W_F k:ℕ} (hwY:0<wY) (x0 y0:F)
   ·by_cases he2:e.1.1=0∧e.1.2.1=1
    ·simp only[he1,he2, ↓reduceIte]
     exact uAW3 x0 y0 (f_coord e) e.1.2.2.2 e.1.2.2.1 i j
-   ·simp only[he1,he2, ↓reduceIte]; unfold shiftBi; simp
+   ·simp only[he1,he2, ↓reduceIte]; simp only [shiftBi, Polynomial.map_zero, Polynomial.zero_comp, coeff_zero]
  have hshift_deg:∀ g:BiPoly F,(shiftBi x0 y0 g).natDegree≤g.natDegree:=by
   intro g; unfold shiftBi
   refine natDegree_comp_le.trans ?_
@@ -1347,8 +1358,8 @@ theorem uAUX {wY W_F k:ℕ} (hwY:0<wY) (x0 y0:F)
       simp only[idx,Prod.mk.injEq,show (2:ℕ)≠0 by decide,false_and, ↓reduceIte,zero_add,
        Nat.add_right_cancel_iff]
       by_cases heq:a0=a''∧b0=b'
-      ·rcases heq with ⟨rfl,rfl⟩; simp[show a0+1+b0<k by omega]
-      ·split_ifs<;>simp_all
+      ·rcases heq with ⟨rfl,rfl⟩; simp only[show a0+1+b0<k by omega, ↓reduceIte, and_self, Nat.cast_one]
+      ·simp only[heq, and_false, false_and, true_and, ↓reduceIte, ite_self, Nat.cast_zero]
    simp_rw[h2]; have h1:=uqf x0 y0 a1 b1 (a0+1) b0 (1:F)
    simp only[one_mul] at h1; rw[h1]; ring
   ·simp[hred_lt2 0 0 _ _ idx (by decide),hred_lt2 0 1 _ _ idx (by decide),hred_lt2 1 0 _ _ idx (by decide),idx]
@@ -1362,8 +1373,8 @@ theorem uAUX {wY W_F k:ℕ} (hwY:0<wY) (x0 y0:F)
       simp only[idx,Prod.mk.injEq,show (2:ℕ)≠0 by decide,false_and, ↓reduceIte,zero_add,
        Nat.add_right_cancel_iff]
       by_cases heq:a0=a''∧b0=b'
-      ·rcases heq with ⟨rfl,rfl⟩; simp[show a0+1+b0<k by omega]
-      ·split_ifs<;>simp_all
+      ·rcases heq with ⟨rfl,rfl⟩; simp only[show a0+1+b0<k by omega, ↓reduceIte, and_self, Nat.cast_one]
+      ·simp only[heq, and_false, false_and, true_and, ↓reduceIte, ite_self, Nat.cast_zero]
    simp_rw[hred_lt2 0 1 _ _ idx (by decide),h2,hred_lt2 1 1 _ _ idx (by decide)]
    simp only[idx,Prod.mk.injEq,show (2:ℕ)≠0 by decide,show (2:ℕ)≠1 by decide,zero_ne_one,one_ne_zero,
     false_and,and_false, ↓reduceIte,Nat.cast_zero,mul_zero,zero_add,add_zero]
@@ -1426,8 +1437,8 @@ theorem uAUX {wY W_F k:ℕ} (hwY:0<wY) (x0 y0:F)
      simp only[idx,Prod.mk.injEq,show (0:ℕ)≠2 by decide,false_and, ↓reduceIte,add_zero,
       Nat.add_right_cancel_iff]
      by_cases heq:a0=a''∧b0=b'
-     ·rcases heq with ⟨rfl,rfl⟩; simp[show a0+1+b0<k by omega]
-     ·split_ifs<;>simp_all
+     ·rcases heq with ⟨rfl,rfl⟩; simp only[show a0+1+b0<k by omega, ↓reduceIte, and_self, Nat.cast_one]
+     ·simp only[heq, and_false, false_and, true_and, ↓reduceIte, ite_self, Nat.cast_zero]
   rcases u0f hm.1 hm.2.1 with
    ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩
   ·simp only[true_and,show (0:ℕ)≠2 by decide,zero_ne_one,one_ne_zero,false_and,and_false, ↓reduceIte,add_zero,
@@ -1471,24 +1482,21 @@ theorem uAUX {wY W_F k:ℕ} (hwY:0<wY) (x0 y0:F)
     ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩
    ·simp only[true_and, ↓reduceIte]; unfold ucS cC cR cY cX; dsimp only
     rw[pow_zero,pow_zero,one_mul,one_mul,
-     show C (C (C (f_coord ⟨(0,0,b1,a1),he⟩)))*((C (C X) ^ 2) ^ a1*(C X ^ 2) ^ b1) =
-      C (C (C (f_coord ⟨(0,0,b1,a1),he⟩))*C (X ^ 2) ^ a1*(X ^ 2) ^ b1) by simp only[map_mul,map_pow]; ring,
+     cpoly_00 (f_coord ⟨(0,0,b1,a1),he⟩) a1 b1,
      coeff_C,if_pos rfl]
    ·simp only[one_ne_zero,false_and, ↓reduceIte]; unfold ucS cC cR cY cX; dsimp only
     rw[pow_one,pow_zero,mul_one,
-     show ∀ (p q r:ContactPoly F),p*(X*q*r)=X*(p*q*r) by intros; ring,coeff_X_mul_zero]
+     show ∀ (p q r:ContactPoly F),p*(X*q*r)=X*(p*q*r) by intro p q r; simp only [mul_assoc, mul_left_comm p X],coeff_X_mul_zero]
    ·simp only[show (2:ℕ)≠0 by decide,false_and, ↓reduceIte]; unfold ucS cC cR cY cX; dsimp only
     rw[pow_zero,mul_one,sq,
-     show ∀ (p q r:ContactPoly F),p*(X*X*q*r)=X*(p*X*q*r) by intros; ring,coeff_X_mul_zero]
+     show ∀ (p q r:ContactPoly F),p*(X*X*q*r)=X*(p*X*q*r) by intro p q r; simp only [mul_assoc, mul_left_comm p X],coeff_X_mul_zero]
    ·simp only[zero_ne_one,one_ne_zero,and_false,false_and,true_and, ↓reduceIte]; unfold ucS cC cR cY cX; dsimp only
     rw[pow_zero,pow_one,one_mul,
-     show C (C (C (f_coord ⟨(0,1,b1,a1),he⟩)))*((C X+C (C X)*X)*(C (C X) ^ 2) ^ a1*(C X ^ 2) ^ b1) =
-      C (C (C (f_coord ⟨(0,1,b1,a1),he⟩))*X*C (X ^ 2) ^ a1*(X ^ 2) ^ b1) +
-      X*C (C (C (f_coord ⟨(0,1,b1,a1),he⟩))*C X*C (X ^ 2) ^ a1*(X ^ 2) ^ b1) by simp only[map_mul,map_pow]; ring,
+     cpoly_01 (f_coord ⟨(0,1,b1,a1),he⟩) a1 b1,
      coeff_add,coeff_C,if_pos rfl,coeff_X_mul_zero,add_zero]
    ·simp only[one_ne_zero,false_and, ↓reduceIte]; unfold ucS cC cR cY cX; dsimp only
     rw[pow_one,pow_one,
-     show ∀ (p q r s:ContactPoly F),p*(X*q*r*s)=X*(p*q*r*s) by intros; ring,coeff_X_mul_zero]
+     show ∀ (p q r s:ContactPoly F),p*(X*q*r*s)=X*(p*q*r*s) by intro p q r s; simp only [mul_assoc, mul_left_comm p X],coeff_X_mul_zero]
   rw[hf0,uAB2,udi,udi]
   have hR:(if i % 2=0∧j % 2=0 then A0 (i/2) (j/2)
     else if i % 2=0∧j % 2=1 then C0 (i/2) (j/2) else 0) =
@@ -1507,11 +1515,11 @@ theorem uAUX {wY W_F k:ℕ} (hwY:0<wY) (x0 y0:F)
    ⟨h1,h2⟩|⟨h1,h2⟩|⟨h1,h2⟩|⟨h1,h2⟩|⟨h1,h2⟩
   ·simp only[h1,h2,true_and, ↓reduceIte]
    simpa [binomWt] using uxI x0 y0 (f_coord e) e.1.2.2.2 e.1.2.2.1 i j
-  ·simp only[h1,h2,one_ne_zero,zero_ne_one,false_and,and_false, ↓reduceIte]; unfold shiftBi; simp
-  ·simp only[h1,h2,show (2:ℕ)≠0 by decide,false_and, ↓reduceIte]; unfold shiftBi; simp
+  ·simp only[h1,h2,one_ne_zero,zero_ne_one,false_and,and_false, ↓reduceIte]; simp only [shiftBi, Polynomial.map_zero, Polynomial.zero_comp, coeff_zero]
+  ·simp only[h1,h2,show (2:ℕ)≠0 by decide,false_and, ↓reduceIte]; simp only [shiftBi, Polynomial.map_zero, Polynomial.zero_comp, coeff_zero]
   ·simp only[h1,h2,one_ne_zero,zero_ne_one,and_false,true_and, ↓reduceIte]
    rw[uAln]; dsimp[binomWt]; split_ifs<;>ring
-  ·simp only[h1,h2,one_ne_zero,false_and, ↓reduceIte]; unfold shiftBi; simp
+  ·simp only[h1,h2,one_ne_zero,false_and, ↓reduceIte]; simp only [shiftBi, Polynomial.map_zero, Polynomial.zero_comp, coeff_zero]
  have hshift_f1:∀ i j,((shiftBi x0 y0 (Fpoly.coeff 1)).coeff j).coeff i =
    if i % 2=0∧j % 2=0 then A1 (i/2) (j/2)
    else if i % 2=1∧j % 2=0 then C0 (i/2) (j/2)
@@ -1528,31 +1536,24 @@ theorem uAUX {wY W_F k:ℕ} (hwY:0<wY) (x0 y0:F)
     ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩
    ·simp only[zero_ne_one,one_ne_zero,false_and,and_false, ↓reduceIte]; unfold ucS cC cR cY cX; dsimp only
     rw[pow_zero,pow_zero,one_mul,one_mul,
-     show C (C (C (f_coord ⟨(0,0,b1,a1),he⟩)))*((C (C X) ^ 2) ^ a1*(C X ^ 2) ^ b1) =
-      C (C (C (f_coord ⟨(0,0,b1,a1),he⟩))*C (X ^ 2) ^ a1*(X ^ 2) ^ b1) by simp only[map_mul,map_pow]; ring,
+     cpoly_00 (f_coord ⟨(0,0,b1,a1),he⟩) a1 b1,
      coeff_C,if_neg one_ne_zero]
    ·simp only[true_and, ↓reduceIte]; unfold ucS cC cR cY cX; dsimp only
     rw[pow_one,pow_zero,mul_one,
-     show C (C (C (f_coord ⟨(1,0,b1,a1),he⟩)))*(X*(C (C X) ^ 2) ^ a1*(C X ^ 2) ^ b1) =
-      X*C (C (C (f_coord ⟨(1,0,b1,a1),he⟩))*C (X ^ 2) ^ a1*(X ^ 2) ^ b1) by simp only[map_mul,map_pow]; ring,
+     cpoly_10 (f_coord ⟨(1,0,b1,a1),he⟩) a1 b1,
      coeff_X_mul,coeff_C,if_pos rfl]
    ·simp only[show (2:ℕ)≠1 by decide,show (2:ℕ)≠0 by decide,false_and, ↓reduceIte]
     unfold ucS cC cR cY cX; dsimp only
     rw[pow_zero,mul_one,sq,
-     show ∀ (p q r:ContactPoly F),p*(X*X*q*r)=X*(X*(p*q*r)) by intros; ring,
+     show ∀ (p q r:ContactPoly F),p*(X*X*q*r)=X*(X*(p*q*r)) by intro p q r; simp only [mul_assoc, mul_left_comm p X],
      coeff_X_mul,coeff_X_mul_zero]
    ·simp only[zero_ne_one,false_and,true_and, ↓reduceIte]; unfold ucS cC cR cY cX; dsimp only
     rw[pow_zero,pow_one,one_mul,
-     show C (C (C (f_coord ⟨(0,1,b1,a1),he⟩)))*((C X+C (C X)*X)*(C (C X) ^ 2) ^ a1*(C X ^ 2) ^ b1) =
-      C (C (C (f_coord ⟨(0,1,b1,a1),he⟩))*X*C (X ^ 2) ^ a1*(X ^ 2) ^ b1) +
-      X*C (C (C (f_coord ⟨(0,1,b1,a1),he⟩))*C X*C (X ^ 2) ^ a1*(X ^ 2) ^ b1) by simp only[map_mul,map_pow]; ring,
+     cpoly_01 (f_coord ⟨(0,1,b1,a1),he⟩) a1 b1,
      coeff_add,coeff_C,if_neg one_ne_zero,zero_add,coeff_X_mul,coeff_C,if_pos rfl]
    ·simp only[one_ne_zero,and_false,false_and,true_and, ↓reduceIte]; unfold ucS cC cR cY cX; dsimp only
     rw[pow_one,pow_one,
-     show C (C (C (f_coord ⟨(1,1,b1,a1),he⟩)))*(X*(C X+C (C X)*X)*(C (C X) ^ 2) ^ a1*(C X ^ 2) ^ b1) =
-      X*C (C (C (f_coord ⟨(1,1,b1,a1),he⟩))*X*C (X ^ 2) ^ a1*(X ^ 2) ^ b1) +
-      X*(X*C (C (C (f_coord ⟨(1,1,b1,a1),he⟩))*C X*C (X ^ 2) ^ a1*(X ^ 2) ^ b1)) by
-     simp only[map_mul,map_pow]; ring,
+     cpoly_11 (f_coord ⟨(1,1,b1,a1),he⟩) a1 b1,
      coeff_add,coeff_X_mul,coeff_C,if_pos rfl,coeff_X_mul,coeff_X_mul_zero,add_zero]
   rw[hf1,uAB2,udi,udi]
   have hR:(if i % 2=0∧j % 2=0 then A1 (i/2) (j/2)
@@ -1574,10 +1575,10 @@ theorem uAUX {wY W_F k:ℕ} (hwY:0<wY) (x0 y0:F)
   have hm:=(uew wY W_F 2 hwY e.1.1 e.1.2.1 e.1.2.2.1 e.1.2.2.2).mp e.2
   rcases (show (e.1.1=0∧e.1.2.1=0)∨(e.1.1=1∧e.1.2.1=0)∨(e.1.1=2∧e.1.2.1=0)∨(e.1.1=0∧e.1.2.1=1)∨(e.1.1=1∧e.1.2.1=1) by omega) with
    ⟨h1,h2⟩|⟨h1,h2⟩|⟨h1,h2⟩|⟨h1,h2⟩|⟨h1,h2⟩
-  ·simp only[h1,h2,zero_ne_one,one_ne_zero,false_and,and_false, ↓reduceIte]; unfold shiftBi; simp
+  ·simp only[h1,h2,zero_ne_one,one_ne_zero,false_and,and_false, ↓reduceIte]; simp only [shiftBi, Polynomial.map_zero, Polynomial.zero_comp, coeff_zero]
   ·simp only[h1,h2,true_and, ↓reduceIte]
    simpa [binomWt] using uxI x0 y0 (f_coord e) e.1.2.2.2 e.1.2.2.1 i j
-  ·simp only[h1,h2,show (2:ℕ)≠1 by decide,show (2:ℕ)≠0 by decide,false_and, ↓reduceIte]; unfold shiftBi; simp
+  ·simp only[h1,h2,show (2:ℕ)≠1 by decide,show (2:ℕ)≠0 by decide,false_and, ↓reduceIte]; simp only [shiftBi, Polynomial.map_zero, Polynomial.zero_comp, coeff_zero]
   ·simp only[h1,h2,zero_ne_one,one_ne_zero,false_and,true_and, ↓reduceIte]
    rw[uAW3]; dsimp[binomWt]; split_ifs<;>ring
   ·simp only[h1,h2,one_ne_zero,zero_ne_one,and_false,false_and,true_and, ↓reduceIte]
@@ -1596,32 +1597,23 @@ theorem uAUX {wY W_F k:ℕ} (hwY:0<wY) (x0 y0:F)
     ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩
    ·simp only[show (0:ℕ)≠2 by decide,zero_ne_one,false_and, ↓reduceIte]; unfold ucS cC cR cY cX; dsimp only
     rw[pow_zero,pow_zero,one_mul,one_mul,
-     show C (C (C (f_coord ⟨(0,0,b1,a1),he⟩)))*((C (C X) ^ 2) ^ a1*(C X ^ 2) ^ b1) =
-      C (C (C (f_coord ⟨(0,0,b1,a1),he⟩))*C (X ^ 2) ^ a1*(X ^ 2) ^ b1) by simp only[map_mul,map_pow]; ring,
+     cpoly_00 (f_coord ⟨(0,0,b1,a1),he⟩) a1 b1,
      coeff_C,if_neg (by omega)]
    ·simp only[show (1:ℕ)≠2 by decide,zero_ne_one,false_and,and_false, ↓reduceIte]; unfold ucS cC cR cY cX; dsimp only
     rw[pow_one,pow_zero,mul_one,
-     show C (C (C (f_coord ⟨(1,0,b1,a1),he⟩)))*(X*(C (C X) ^ 2) ^ a1*(C X ^ 2) ^ b1) =
-      X*C (C (C (f_coord ⟨(1,0,b1,a1),he⟩))*C (X ^ 2) ^ a1*(X ^ 2) ^ b1) by simp only[map_mul,map_pow]; ring,
+     cpoly_10 (f_coord ⟨(1,0,b1,a1),he⟩) a1 b1,
      coeff_X_mul,coeff_C,if_neg one_ne_zero]
    ·simp only[true_and, ↓reduceIte]; unfold ucS cC cR cY cX; dsimp only
     rw[pow_zero,mul_one,sq,
-     show C (C (C (f_coord ⟨(2,0,b1,a1),he⟩)))*(X*X*(C (C X) ^ 2) ^ a1*(C X ^ 2) ^ b1) =
-      X*(X*C (C (C (f_coord ⟨(2,0,b1,a1),he⟩))*C (X ^ 2) ^ a1*(X ^ 2) ^ b1)) by
-     simp only[map_mul,map_pow]; ring,
+     cpoly_20 (f_coord ⟨(2,0,b1,a1),he⟩) a1 b1,
      coeff_X_mul,coeff_X_mul,coeff_C,if_pos rfl]
    ·simp only[show (0:ℕ)≠2 by decide,zero_ne_one,false_and, ↓reduceIte]; unfold ucS cC cR cY cX; dsimp only
     rw[pow_zero,pow_one,one_mul,
-     show C (C (C (f_coord ⟨(0,1,b1,a1),he⟩)))*((C X+C (C X)*X)*(C (C X) ^ 2) ^ a1*(C X ^ 2) ^ b1) =
-      C (C (C (f_coord ⟨(0,1,b1,a1),he⟩))*X*C (X ^ 2) ^ a1*(X ^ 2) ^ b1) +
-      X*C (C (C (f_coord ⟨(0,1,b1,a1),he⟩))*C X*C (X ^ 2) ^ a1*(X ^ 2) ^ b1) by simp only[map_mul,map_pow]; ring,
+     cpoly_01 (f_coord ⟨(0,1,b1,a1),he⟩) a1 b1,
      coeff_add,coeff_C,if_neg (by omega),zero_add,coeff_X_mul,coeff_C,if_neg one_ne_zero]
    ·simp only[show (1:ℕ)≠2 by decide,false_and,true_and, ↓reduceIte]; unfold ucS cC cR cY cX; dsimp only
     rw[pow_one,pow_one,
-     show C (C (C (f_coord ⟨(1,1,b1,a1),he⟩)))*(X*(C X+C (C X)*X)*(C (C X) ^ 2) ^ a1*(C X ^ 2) ^ b1) =
-      X*C (C (C (f_coord ⟨(1,1,b1,a1),he⟩))*X*C (X ^ 2) ^ a1*(X ^ 2) ^ b1) +
-      X*(X*C (C (C (f_coord ⟨(1,1,b1,a1),he⟩))*C X*C (X ^ 2) ^ a1*(X ^ 2) ^ b1)) by
-     simp only[map_mul,map_pow]; ring,
+     cpoly_11 (f_coord ⟨(1,1,b1,a1),he⟩) a1 b1,
      coeff_add,coeff_X_mul,coeff_C,if_neg one_ne_zero,zero_add,coeff_X_mul,coeff_X_mul,coeff_C,if_pos rfl]
   rw[hf2,uAB2,udi,udi]
   have hR:(if i % 2=0∧j % 2=0 then A2 (i/2) (j/2)
@@ -1639,11 +1631,11 @@ theorem uAUX {wY W_F k:ℕ} (hwY:0<wY) (x0 y0:F)
   have hm:=(uew wY W_F 2 hwY e.1.1 e.1.2.1 e.1.2.2.1 e.1.2.2.2).mp e.2
   rcases (show (e.1.1=0∧e.1.2.1=0)∨(e.1.1=1∧e.1.2.1=0)∨(e.1.1=2∧e.1.2.1=0)∨(e.1.1=0∧e.1.2.1=1)∨(e.1.1=1∧e.1.2.1=1) by omega) with
    ⟨h1,h2⟩|⟨h1,h2⟩|⟨h1,h2⟩|⟨h1,h2⟩|⟨h1,h2⟩
-  ·simp only[h1,h2,show (0:ℕ)≠2 by decide,zero_ne_one,false_and, ↓reduceIte]; unfold shiftBi; simp
-  ·simp only[h1,h2,show (1:ℕ)≠2 by decide,zero_ne_one,false_and,and_false, ↓reduceIte]; unfold shiftBi; simp
+  ·simp only[h1,h2,show (0:ℕ)≠2 by decide,zero_ne_one,false_and, ↓reduceIte]; simp only [shiftBi, Polynomial.map_zero, Polynomial.zero_comp, coeff_zero]
+  ·simp only[h1,h2,show (1:ℕ)≠2 by decide,zero_ne_one,false_and,and_false, ↓reduceIte]; simp only [shiftBi, Polynomial.map_zero, Polynomial.zero_comp, coeff_zero]
   ·simp only[h1,h2,true_and, ↓reduceIte]
    simpa [binomWt] using uxI x0 y0 (f_coord e) e.1.2.2.2 e.1.2.2.1 i j
-  ·simp only[h1,h2,show (0:ℕ)≠2 by decide,zero_ne_one,false_and, ↓reduceIte]; unfold shiftBi; simp
+  ·simp only[h1,h2,show (0:ℕ)≠2 by decide,zero_ne_one,false_and, ↓reduceIte]; simp only [shiftBi, Polynomial.map_zero, Polynomial.zero_comp, coeff_zero]
   ·simp only[h1,h2,show (1:ℕ)≠2 by decide,false_and,true_and, ↓reduceIte]
    rw[uAW3]; dsimp[binomWt]; split_ifs<;>ring
  have hbm0:biMultGE x0 y0 (Fpoly.coeff 0) (2*k-2):=by

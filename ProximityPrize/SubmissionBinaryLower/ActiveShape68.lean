@@ -28,14 +28,14 @@ def uADa (D:ubN) (t:K[X]) (gain o d i β:ℕ):Prop:=
 def Dual68 (D:ubN) (t:K[X]) (gain o d i β:ℕ):Prop:=
  ukD D t gain o d i β ∨ o=1 ∧ uADa D t gain o d i β
 def Weak68 (D:ubN) (t:K[X]) (db ix:ℕ):Prop:=
- 734967*D.n0+940500*D.n3+242356622931 ≤767295*(D.W_F-5242874)+783783*D.n1+2460375*db+759600*t.natDegree+382410*ix+1708830*ucL D t+3868830*D.n0
+ 797967*D.n0+878625*D.n3+225531934281 ≤712170*(D.W_F-5242874)+720783*D.n1+2554875*db+901350*t.natDegree+524160*ix+1748205*ucL D t+3868830*D.n0
 def uAn1 (D:ubN) (t:K[X]) (db ix:ℕ) (lite:Bool) (loss gap:ℕ):Prop:=
  ¬ukD D t (5580*loss+(5*ub7.ufN.ufI lite*db-4*ub7.ufN.ufI lite*gap)) 1 (ub7.ufN.ue2 lite db) ix 0 ∧
  (¬uADa D t (5580*loss+(5*ub7.ufN.ufI lite*db-4*ub7.ufN.ufI lite*gap)) 1 (ub7.ufN.ue2 lite db) ix 0 ∨
   Weak68 D t db ix ∧ ¬ukD D t (5580*loss+((5*ub7.ufN.ufI lite+2000)*db-(4*ub7.ufN.ufI lite+2000)*gap)) 4 (ub7.ufN.ue2 lite db) ix 0)
 theorem ukD.uAnG {D:ubN} {t:K[X]} {B o d i β:ℕ}
   (h:ukD D t B o d i β) (tn:t≠0):
-  31592890804176+121346493*D.n3 ≤
+  31645861700176+121346493*D.n3 ≤
    100000000*(D.W_F-5242874)+130003752*D.n0+125922976*D.n1+478575429*t.natDegree+
    226996932*i+91946*B:=by
  have jt:=ulf D tn
@@ -44,30 +44,30 @@ theorem ukD.uAnG {D:ubN} {t:K[X]} {B o d i β:ℕ}
 structure Bound68 (D:ubN) (t:K[X]) (db ix:ℕ) (lite:Bool):Prop where
  marked:∀ B o d β:ℕ,ukD D t B o d ix β →
   B≤5580*D.n0+10210*db →
-  382*(D.n0+D.n1+D.n3+nativeExceptional D)≤382*319170+B+8800*t.natDegree
- toll:8800*t.natDegree≤58900000 ∨
-  2200*(D.W_F-5242874+4*D.n0+2*D.n1)+8800*t.natDegree≤2200*(236640+2*D.n3)+236000000
- pass:31592890804176+121346493*D.n3+9247244609+561293197*db+1+91946*(8800*t.natDegree) ≤
-   100000000*(D.W_F-5242874)+130003752*D.n0+125922976*D.n1+190561562*t.natDegree+91946*58900000 ∨
-   31592890804176+121346493*D.n3+9247244609+561293197*db+1+91946*(8800*t.natDegree)+91946*(2200*(D.W_F-5242874+4*D.n0+2*D.n1)) ≤
-   100000000*(D.W_F-5242874)+130003752*D.n0+125922976*D.n1+190561562*t.natDegree+91946*(2200*(236640+2*D.n3)+236000000)
- counts73:D.n0+D.n1+D.n3≤98659 ∧ nativeExceptional D≤395000
- eff:7200*1476980+382*2097152+1400*D.n3+12322*ucL D t+8800*t.natDegree+
+  382*(D.n0+D.n1+D.n3+nativeExceptional D)≤382*317500+B+8800*t.natDegree
+ toll:8800*t.natDegree≤59010000 ∨
+  2200*(D.W_F-5242874+4*D.n0+2*D.n1)+8800*t.natDegree≤2200*(236400+2*D.n3)+236110000
+ pass:31645861700176+121346493*D.n3+9247244609+561293197*db+1+91946*(8800*t.natDegree) ≤
+   100000000*(D.W_F-5242874)+130003752*D.n0+125922976*D.n1+190561562*t.natDegree+91946*59010000 ∨
+   31645861700176+121346493*D.n3+9247244609+561293197*db+1+91946*(8800*t.natDegree)+91946*(2200*(D.W_F-5242874+4*D.n0+2*D.n1)) ≤
+   100000000*(D.W_F-5242874)+130003752*D.n0+125922976*D.n1+190561562*t.natDegree+91946*(2200*(236400+2*D.n3)+236110000)
+ counts73:D.n0+D.n1+D.n3≤102047 ∧ nativeExceptional D≤397000
+ eff:7200*1476900+382*2097152+1400*D.n3+12322*ucL D t+8800*t.natDegree+
   5580*D.n0+10210*db+2200*(D.W_F-1048574)≤21805000000+1+382*(D.n0+D.n1+D.n3)
- mid:7200*1476980+382*2097152+1400*D.n3+12322*ucL D t+8800*t.natDegree+
+ mid:7200*1476900+382*2097152+1400*D.n3+12322*ucL D t+8800*t.natDegree+
   5580*D.n0+10210*db+2200*(D.W_F-1048574)+4000*(D.n0+D.n1+D.n3)≤
   21980000000+1+382*(D.n0+D.n1+D.n3)+4000*13000
- blend:7200*1476980+382*2097152+1400*D.n3+12322*ucL D t+8800*t.natDegree+
+ blend:7200*1476900+382*2097152+1400*D.n3+12322*ucL D t+8800*t.natDegree+
   5580*D.n0+10210*db+2200*(D.W_F-1048574)+13028*(D.n0+D.n1+D.n3)≤
   22225000000+1+382*(D.n0+D.n1+D.n3)+13028*13000
 theorem Bound68.reduce {D:ubN} {t:K[X]} {db B o d i β:ℕ} {lite:Bool}
   (h:Bound68 D t db i lite) (ps:ukD D t B o (ub7.ufN.ue2 lite d) i β)
   (op:o≤4) (dd:d≤ db):
   ∃C:ℕ,C≤ B∧ukD D t C o (ub7.ufN.ue2 lite d) i β ∧
-   (8800*t.natDegree+C≤58900000 ∨
-    2200*(D.W_F-5242874+4*D.n0+2*D.n1)+8800*t.natDegree+C≤2200*(236640+2*D.n3)+236000000):=by
+   (8800*t.natDegree+C≤59010000 ∨
+    2200*(D.W_F-5242874+4*D.n0+2*D.n1)+8800*t.natDegree+C≤2200*(236400+2*D.n3)+236110000):=by
  -- Use the better of the pointwise and the aggregate line-order bounds.
- let allowance68:=max 58900000 ((2200*(236640+2*D.n3)+236000000)-(2200*(D.W_F-5242874+4*D.n0+2*D.n1)))
+ let allowance68:=max 59010000 ((2200*(236400+2*D.n3)+236110000)-(2200*(D.W_F-5242874+4*D.n0+2*D.n1)))
  have hp:=h.pass
  have ht:=h.toll
  by_cases ok:8800*t.natDegree+B≤allowance68
@@ -79,34 +79,34 @@ theorem Bound68.reduce {D:ubN} {t:K[X]} {db B o d i β:ℕ} {lite:Bool}
 theorem Bound68.refused {D:ubN} {t:K[X]} {db B o d i β:ℕ} {lite:Bool}
   (h:Bound68 D t db i lite) (ps:¬ukD D t B o (ub7.ufN.ue2 lite d) i β)
   (op:o≤4) (dd:d≤ db):
-   (8800*t.natDegree+B≤58900000 ∨
-    2200*(D.W_F-5242874+4*D.n0+2*D.n1)+8800*t.natDegree+B≤2200*(236640+2*D.n3)+236000000):=by
+   (8800*t.natDegree+B≤59010000 ∨
+    2200*(D.W_F-5242874+4*D.n0+2*D.n1)+8800*t.natDegree+B≤2200*(236400+2*D.n3)+236110000):=by
  have hp:=h.pass
  unfold ukD ugR ub7.ufN.ue2 at ps
  split_ifs at hp ps <;> omega
 def uAYG (D:ubN) (t:K[X]) (db ix:ℕ) (cut U:K[X]) (lite:Bool) (packet:ℕ→ℕ→Prop) (loss gap:ℕ):Prop:=
  (36<db ∧ Weak68 D t db ix) ∧ gap<db ∧ ukD D t (5580*loss+((5*ub7.ufN.ufI lite+2000)*db-(4*ub7.ufN.ufI lite+2000)*gap)) 4 (ub7.ufN.ue2 lite db) ix 0 ∧
- ∀l c:ℕ,l≤D.n0 → c≤db→ ¬udI.Ledger.uij D cut t U ix (2081+l+ucL D t) c 504 →
+ ∀l c:ℕ,l≤D.n0 → c≤db→ ¬udI.Ledger.uij D cut t U ix (2161+l+ucL D t) c 504 →
  ¬ukD D t (5580*l+(5*ub7.ufN.ufI lite*db-4*ub7.ufN.ufI lite*c)) 4 (ub7.ufN.ue2 lite db) ix 0 →
  ∀c₀ l₀:ℕ,c₀≤c→ ¬ukD D t (5580*l₀+(5*ub7.ufN.ufI lite*db-4*ub7.ufN.ufI lite*c₀)) 4 (ub7.ufN.ue2 lite db) ix 0 →
  packet c₀ ((5*(D.n0-l)+8*(c-c₀))/8) ∧ (ukD D t (5580*l+(5*ub7.ufN.ufI lite*db-4*ub7.ufN.ufI lite*c)) 1 (ub7.ufN.ue2 lite db) ix 0 → 4352500000+22736000*db+202281200*c<202281200*db)
 structure Ledger68 (D:ubN) (t:K[X]) (db du ix:ℕ) (cut U:K[X]) (eligible:ℕ→ℕ→Prop) (lite:Bool) (packet:ℕ→ℕ→Prop):Prop where
- room:3*(db+t.natDegree+ix)+2*(D.n0+t.natDegree)≤28700
- small:100*db+150*t.natDegree≤935000∧t.natDegree≤5610
- few:D.n0+t.natDegree≤11350
+ room:3*(db+t.natDegree+ix)+2*(D.n0+t.natDegree)≤29700
+ small:100*db+150*t.natDegree≤968000∧t.natDegree≤5820
+ few:D.n0+t.natDegree≤11750
  active:∀ (loss gap:ℕ),loss≤ D.n0 →
-  ¬udI.Ledger.uij D cut t U ix (2081+loss+ucL D t) gap 504→Bound68 D t db ix lite
+  ¬udI.Ledger.uij D cut t U ix (2161+loss+ucL D t) gap 504→Bound68 D t db ix lite
  offer:∀ (loss gap:ℕ),loss≤ D.n0 → eligible loss gap →
   ((¬ukD D t (5580*loss) 0 0 ix 0)∧db≤36 ∨
    (¬ukD D t (5580*loss) 0 0 ix 1)∧gap=db ∨
    (36≤ db∧uAn1 D t db ix lite loss gap)) →
-  udI.Ledger.uij D cut t U ix (2081+loss+ucL D t) gap 504 ∨
+  udI.Ledger.uij D cut t U ix (2161+loss+ucL D t) gap 504 ∨
   uAYG D t db ix cut U lite packet loss gap
 
 structure JoinedLedger68 (D:ubN) (t:K[X]) (db du ix:ℕ) (cut U:K[X]) (eligible:ℕ→ℕ→Prop) (lite:Bool) (packet:ℕ→ℕ→Prop):Prop where
- room:3*(db+t.natDegree+ix)+2*(D.n0+t.natDegree)≤28700
- small:100*db+150*t.natDegree≤935000∧t.natDegree≤5610
- few:D.n0+t.natDegree≤11350
+ room:3*(db+t.natDegree+ix)+2*(D.n0+t.natDegree)≤29700
+ small:100*db+150*t.natDegree≤968000∧t.natDegree≤5820
+ few:D.n0+t.natDegree≤11750
  branch : Ledger52 D t db du ix cut U eligible (decide (db+D.n0≤32)) packet ∨ Ledger68 D t db du ix cut U eligible lite packet
 
 end ProximityPrize.SubmissionBinaryLower.ucl
@@ -117,50 +117,50 @@ namespace ProximityPrize.SubmissionBinaryLower.ubQ.ub2.uhr
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 theorem uCSi (t n m v e b u z i a J τ c:ℤ)
-  (width:1000*t+1278*(2*n+m)≤315615000+1210*v) (ct:n+m+v≤98659)
+  (width:1000*t+1278*(2*n+m)≤316180000+1210*v) (ct:n+m+v≤102047)
   (pn:0≤ n) (pm:0≤ m) (pv:0≤ v)
   (hn:0≤ e) (hb:0≤ b) (hu:0≤ u) (hz:0≤ z) (hi:0≤ i) (ha:0≤ a)
   (jp:0≤ J) (jn:J≤ m) (jt:J≤ z)
   (big:2097163+11*v≤ 7*t+8*(n+m))
-  (small:1000*t+1300*(2*n+m)≤ 316483000+1197*v)
+  (small:1000*t+1300*(2*n+m)≤ 317102000+1197*v)
   (cap:12*b+7*u+18*z+18*i+2*a+11*v+5*J≤7*t-2097166+8*(n+m))
   (de:τ+4*z+4*i+a≤t) (ec:e≤c)
-  (mp:1000000*t+2350477*n+1175133*m-1103560*v-85519*τ<289067000000)
-  (bonus:1000000*t+2434298*n+1217079*m-1122903*v-74742*τ<293474000000)
-  (tail:1000000*t+2416768*n+1208279*m-1107703*v-74453*τ+33295*(c-v)<293453000000):
-  n+m+v≤98659∧3*(b+z+i)+2*(n+z)≤28700∧100*b+150*z≤935000∧n+z≤11350:=by
+  (mp:1000000*t+2350477*n+1175133*m-1103560*v-85519*τ<289600000000)
+  (bonus:1000000*t+2434298*n+1217079*m-1122903*v-74742*τ<294060000000)
+  (tail:1000000*t+2416768*n+1208279*m-1107703*v-74453*τ+33295*(c-v)<294126000000):
+  n+m+v≤102047∧3*(b+z+i)+2*(n+z)≤29700∧100*b+150*z≤968000∧n+z≤11750:=by
  refine ⟨?_,?_,?_,?_⟩<;>linarith
-theorem toll68 (t n m v e b u z i a J:ℤ) (hot:291077≤t)
+theorem toll68 (t n m v e b u z i a J:ℤ) (hot:288000≤t)
   (pn:0≤ n) (pm:0≤ m) (pv:0≤ v)
   (hn:0≤ e) (hb:0≤ b) (hu:0≤ u) (hz:0≤ z) (hi:0≤ i) (ha:0≤ a)
   (jp:0≤ J) (jn:J≤ m) (jt:J≤ z)
-  (upz:1000*t+1278*(2*n+m)≤315615000+1210*v)
+  (upz:1000*t+1278*(2*n+m)≤316180000+1210*v)
   (big:2097163+11*v≤ 7*t+8*(n+m))
-  (small:1000*t+1300*(2*n+m)≤ 316483000+1197*v)
+  (small:1000*t+1300*(2*n+m)≤ 317102000+1197*v)
   (cap:12*b+7*u+18*z+18*i+2*a+11*v+5*J≤7*t-2097166+8*(n+m))
   (τ c:ℤ) (de:τ+4*z+4*i+a≤t) (ec:e≤c)
-  (mp:1000000*t+2350477*n+1175133*m-1103560*v-85519*τ<289067000000)
-  (bonus:1000000*t+2434298*n+1217079*m-1122903*v-74742*τ<293474000000)
-  (ra:1000000*t+2475327*n+1237537*m-1099190*v-63112*τ+48622*(c-v)<299255421020)
-  (rb:1000000*t+2449384*n+1224559*m-1102810*v-68473*τ+40456*(c-v)<296275943971)
-  (tail:1000000*t+2416768*n+1208279*m-1107703*v-74453*τ+33295*(c-v)<293453000000):
-  e≤395000 ∧ z≤5610 ∧ (∀B:ℤ,0≤ B → B≤5580*n+10210*b →
-   31592890804176+121346493*v≤100000000*t+130003752*n+125922976*m+478575429*z+
-    226996932*i+91946*B → 382*(n+m+v+e)≤382*319170+B+8800*z) ∧
-  (8800*z≤58900000 ∨
-   2200*(t+4*n+2*m)+8800*z≤2200*(236640+2*v)+236000000) ∧
-  (31592890804176+121346493*v+9247244609+561293197*b+1+91946*(8800*z) ≤
-   100000000*t+130003752*n+125922976*m+190561562*z+91946*58900000 ∨
-  31592890804176+121346493*v+9247244609+561293197*b+1+91946*(8800*z)+91946*(2200*(t+4*n+2*m)) ≤
-   100000000*t+130003752*n+125922976*m+190561562*z+91946*(2200*(236640+2*v)+236000000)) ∧
-  7200*1476980+382*(2097152-n-m-v)+1400*v+12322*J-1+8800*z+5580*n+10210*b+
+  (mp:1000000*t+2350477*n+1175133*m-1103560*v-85519*τ<289600000000)
+  (bonus:1000000*t+2434298*n+1217079*m-1122903*v-74742*τ<294060000000)
+  (ra:1000000*t+2475327*n+1237537*m-1099190*v-63112*τ+48622*(c-v)<299964578305)
+  (rb:1000000*t+2449384*n+1224559*m-1102810*v-68473*τ+40456*(c-v)<296958230639)
+  (tail:1000000*t+2416768*n+1208279*m-1107703*v-74453*τ+33295*(c-v)<294126000000):
+  e≤397000 ∧ z≤5820 ∧ (∀B:ℤ,0≤ B → B≤5580*n+10210*b →
+   31645861700176+121346493*v≤100000000*t+130003752*n+125922976*m+478575429*z+
+    226996932*i+91946*B → 382*(n+m+v+e)≤382*317500+B+8800*z) ∧
+  (8800*z≤59010000 ∨
+   2200*(t+4*n+2*m)+8800*z≤2200*(236400+2*v)+236110000) ∧
+  (31645861700176+121346493*v+9247244609+561293197*b+1+91946*(8800*z) ≤
+   100000000*t+130003752*n+125922976*m+190561562*z+91946*59010000 ∨
+  31645861700176+121346493*v+9247244609+561293197*b+1+91946*(8800*z)+91946*(2200*(t+4*n+2*m)) ≤
+   100000000*t+130003752*n+125922976*m+190561562*z+91946*(2200*(236400+2*v)+236110000)) ∧
+  7200*1476900+382*(2097152-n-m-v)+1400*v+12322*J-1+8800*z+5580*n+10210*b+
    2200*(4194300+t)≤21805000000 ∧
-  7200*1476980+382*(2097152-n-m-v)+1400*v+12322*J-1+8800*z+5580*n+10210*b+
+  7200*1476900+382*(2097152-n-m-v)+1400*v+12322*J-1+8800*z+5580*n+10210*b+
    2200*(4194300+t)+4000*(n+m+v)≤21980000000+4000*13000 ∧
   (820250000*n+5040000000000+2580250000*J≤
     330408028000000-1100000000*t-3050000000*n-1420000000*m+1329750000*v+
-    7000000*(n+m+v)+8000000000*b+9500000000*z+8400000000*i+1100000000*u+8100000000*(2081+n+J) →
-  7200*1476980+382*(2097152-n-m-v)+1400*v+12322*J-1+8800*z+5580*n+10210*b+
+    7000000*(n+m+v)+8000000000*b+9500000000*z+8400000000*i+1100000000*u+8100000000*(2161+n+J) →
+  7200*1476900+382*(2097152-n-m-v)+1400*v+12322*J-1+8800*z+5580*n+10210*b+
    2200*(4194300+t)+13028*(n+m+v)≤22225000000+13028*13000):=by
  refine ⟨by linarith,by linarith,?_,?_,?_,?_,?_,?_⟩
  ·intro B bp capB hp
@@ -196,23 +196,23 @@ section
 open ucD.uc3 ubr.LinearJet.Pencil.Reduced.uez
 open ucl
 open ucu (nativeExceptional)
-theorem uBS7 (hot:291077≤cost D) (unpaid:ui1 s) (tp:uh7 D t)
+theorem uBS7 (hot:288000≤cost D) (unpaid:ui1 s) (tp:uh7 D t)
   (r U:K[X]) (i:ℕ) (jG:ucL D t≤(EuclideanDomain.gcd t (D.gj 0)).natDegree)
   (H:uj3 D i)
   (cap:12*(r.natDegree:ℤ)+7*U.natDegree+18*t.natDegree+18*i+2*uhK D i+11*D.n3+
    5*(ucL D t:ℤ)+5*((EuclideanDomain.gcd t (D.gj 0)).natDegree:ℤ)≤7*(cost D:ℤ)-2097166+8*((D.n0:ℤ)+D.n1)):
-  D.n0+D.n1+D.n3≤98659 ∧
-  3*(r.natDegree+t.natDegree+i)+2*(D.n0+t.natDegree)≤28700 ∧
-  (100*r.natDegree+150*t.natDegree≤935000∧t.natDegree≤5610)∧D.n0+t.natDegree≤11350 ∧
+  D.n0+D.n1+D.n3≤102047 ∧
+  3*(r.natDegree+t.natDegree+i)+2*(D.n0+t.natDegree)≤29700 ∧
+  (100*r.natDegree+150*t.natDegree≤968000∧t.natDegree≤5820)∧D.n0+t.natDegree≤11750 ∧
   (∀loss gap:ℕ,loss≤D.n0→
-   ¬udI.Ledger.uij D r t U i (2081+loss+ucL D t) gap 504→
+   ¬udI.Ledger.uij D r t U i (2161+loss+ucL D t) gap 504→
    Bound68 D t r.natDegree i false):=by
  have mp:=unpaid.mu63
  have ct:=unpaid.all60.2.1
  obtain ⟨fr,_,bad,high,short,_,wd,tail,ra,rb,_⟩:=unpaid
  unfold cost wY at wd mp
  have bonus:1000000*((D.W_F:ℤ)-5242874)+2434298*(D.n0:ℤ)+
-   1217079*(D.n1:ℤ)-1122903*(D.n3:ℤ)-74742*((denominator (D.gj 2)).natDegree:ℤ)<293474000000:=by
+   1217079*(D.n1:ℤ)-1122903*(D.n3:ℤ)-74742*((denominator (D.gj 2)).natDegree:ℤ)<294060000000:=by
   by_contra! paid
   apply bad
   unfold ujH
@@ -229,7 +229,7 @@ theorem uBS7 (hot:291077≤cost D) (unpaid:ui1 s) (tp:uh7 D t)
  unfold cost at high short cap hot
  rw[show wY=1048575 from rfl] at high short lo cap hot
  have hi:2097163+11*(D.n3:ℤ)≤7*((D.W_F:ℤ)-5242874)+8*((D.n0:ℤ)+D.n1):=by clear * - high lo;lia
- have sh:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+D.n1)≤316483000+1197*(D.n3:ℤ):=by clear * - short lo;lia
+ have sh:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+D.n1)≤317102000+1197*(D.n3:ℤ):=by clear * - short lo;lia
  have cp:12*(r.natDegree:ℤ)+7*U.natDegree+18*t.natDegree+18*i+2*uhK D i+11*D.n3+
    5*(ucL D t:ℤ)≤7*((D.W_F:ℤ)-5242874)-2097166+8*((D.n0:ℤ)+D.n1):=by clear * - cap lo jG;lia
  obtain ⟨_,_,a0,_,e0,_⟩:=tp.charges
@@ -254,7 +254,7 @@ theorem uBS7 (hot:291077≤cost D) (unpaid:ui1 s) (tp:uh7 D t)
  have pass65 : 820250000*(D.n0:ℤ)+5040000000000+2580250000*ucL D t ≤
     330408028000000-1100000000*((D.W_F:ℤ)-5242874)-3050000000*D.n0-1420000000*D.n1+1329750000*D.n3+
     7000000*((D.n0:ℤ)+D.n1+D.n3)+8000000000*r.natDegree+9500000000*t.natDegree+
-    8400000000*i+1100000000*U.natDegree+8100000000*(2081+(D.n0:ℤ)+ucL D t):=by
+    8400000000*i+1100000000*U.natDegree+8100000000*(2161+(D.n0:ℤ)+ucL D t):=by
   unfold udI.Ledger.uij at unpaid65
   clear * - unpaid65 hl
   lia

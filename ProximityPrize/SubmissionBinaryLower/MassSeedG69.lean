@@ -2494,6 +2494,46 @@ theorem uC87 (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
   ·omega
   ·decide
  omega
+theorem uC87_4608 (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
+  (e:S.e.natDegree=0) (dp:p.natDegree=9):Cut S 642:=by
+ have t:=f.top
+ obtain ⟨u,v⟩:=f.axes e (T:=4608) (c:=9) (by omega) (by omega)
+ apply grid u v (flat S) 8 63 0 511 504 642 (by decide) (by rw[f.len];decide)
+ ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  dsimp only at eq
+  ext<;>dsimp only<;>omega
+ ·omega
+ ·decide
+theorem uC87_5120 (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
+  (e:S.e.natDegree=0) (dp:p.natDegree=10):Cut S 1090:=by
+ have t:=f.top
+ obtain ⟨u,v⟩:=f.axes e (T:=5120) (c:=10) (by omega) (by omega)
+ apply grid u v (flat S) 4 105 0 1023 509 1090 (by decide) (by rw[f.len];decide)
+ ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  dsimp only at eq
+  ext<;>dsimp only<;>omega
+ ·omega
+ ·decide
+theorem uC87_5632 (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
+  (e:S.e.natDegree=0) (dp:p.natDegree=11):Cut S 694:=by
+ have t:=f.top
+ obtain ⟨u,v⟩:=f.axes e (T:=5632) (c:=11) (by omega) (by omega)
+ apply grid u v (flat S) 10 55 0 511 506 694 (by decide) (by rw[f.len];decide)
+ ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  dsimp only at eq
+  ext<;>dsimp only<;>omega
+ ·omega
+ ·decide
+theorem uC87_6144 (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
+  (e:S.e.natDegree=0) (dp:p.natDegree=12):Cut S 2080:=by
+ have t:=f.top
+ obtain ⟨u,v⟩:=f.axes e (T:=6144) (c:=12) (by omega) (by omega)
+ apply grid u v (flat S) 2 170 0 2047 507 2080 (by decide) (by rw[f.len];decide)
+ ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  dsimp only at eq
+  ext<;>dsimp only<;>omega
+ ·omega
+ ·decide
 end unL
 end
 end ProximityPrize.SubmissionBinaryLower.ucG

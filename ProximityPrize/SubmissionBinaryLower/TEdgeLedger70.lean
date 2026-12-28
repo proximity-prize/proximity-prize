@@ -43,5 +43,6 @@ structure EdgeLedger70 (x:ℕ→ℚ) (h H y m:ℤ) (db dp:ℕ) (fund:ℚ) : Prop
  hh:H=4*h
  ht:2*H≤y
  mass:m≤y
+ extra75:H=64→(y≤2560→20*m≤40+11*y) ∧ 3*m≤4550+y
 
 end ProximityPrize.SubmissionBinaryLower.T60

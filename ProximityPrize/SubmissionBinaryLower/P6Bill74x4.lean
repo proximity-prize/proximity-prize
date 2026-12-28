@@ -2,7 +2,6 @@ import ProximityPrize.SubmissionBinaryLower.TreePack85
 import ProximityPrize.SubmissionBinaryLower.Arrays85
 import ProximityPrize.SubmissionBinaryLower.Props85
 import ProximityPrize.SubmissionBinaryLower.P6Local74
-local macro "om955" xs:ident* : tactic => `(tactic| (clear * - $xs*; omega))
 set_option Elab.async false
 set_option linter.all false
 open ProximityPrize.SubmissionBinaryLower.Ar85
@@ -845,123 +844,123 @@ theorem uBcG {zF zH zQ zR zT zU zX zY zZz za zb zd ze zg zg1 zh zi zk zl zm zo z
   let zdq25:ℤ:=((zdq20)/2)
   let zdq26:ℤ:=((zdq21)/2)
   exact uCjH (x0:=zF) (x1:=zQ) (x2:=zR) (x3:=zT) (x4:=zU) (x5:=zX) (x6:=zY) (x7:=zZz) (x8:=za) (x9:=zd) (x10:=zdq0) (x11:=zdq1) (x12:=zdq12) (x13:=zdq17) (x14:=zdq18) (x15:=zdq19) (x16:=zdq20) (x17:=zdq21) (x18:=zdq22) (x19:=zdq23) (x20:=zdq25) (x21:=zdq26) (x22:=zdq5) (x23:=zg) (x24:=zg1) (x25:=zh) (x26:=zk) (x27:=zl) (x28:=zm) (x29:=zmx2) (x30:=zmx3) (x31:=zmx4) (x32:=zmx6) (x33:=zmx7) (x34:=zmx9) (x35:=zo) (x36:=zpi) (x37:=zs) (x38:=zth) (x39:=zw) (x40:=zy) (x41:=zyy) (x42:=zzd)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955 r4)
-   (by om955 r5)
-   (by om955 r6)
-   (by om955 r7)
-   (by om955 r7)
-   (by om955 r8)
-   (by om955 r8)
-   (by om955 r9)
-   (by om955 r10)
-   (by om955 r11)
-   (by om955 r12)
-   (by om955 r13)
-   (by om955 r14)
-   (by om955 r17)
-   (by om955 r18)
-   (by om955 r19)
-   (by om955 r20)
-   (by om955 r21)
-   (by om955 r22)
-   (by om955 r23)
-   (by om955 r23)
-   (by om955 r24)
-   (by om955 r25)
-   (by om955 r28)
-   (by om955 r29)
-   (by om955 r31)
-   (by om955 r31)
-   (by om955 r32)
-   (by om955 r37)
-   (by om955 r38)
-   (by om955 r44)
-   (by om955 r44)
-   (by om955 r45)
-   (by om955 r45)
-   (by om955 r46)
-   (by om955 r46)
-   (by om955 r47)
-   (by om955 r47)
-   (by om955 r48)
-   (by om955 r48)
-   (by om955 r49)
-   (by om955 r49)
-   (by om955 r54)
-   (by om955 r55)
-   (by om955 r55)
-   (by om955 r56)
-   (by om955 r56)
-   (by om955 r57)
-   (by om955 r59)
-   (by om955 r60)
-   (by om955 r60)
-   (by om955 r61)
-   (by om955 r62)
-   (by om955 r63)
-   (by om955 r64)
-   (by om955 r67)
-   (by om955 r68)
-   (by om955 r70)
-   (by om955 r71)
-   (by om955 r73)
-   (by om955 r80)
-   (by om955 r81)
-   (by om955 r82)
-   (by om955 r83)
-   (by om955 r86)
-   (by om955 r87)
-   (by om955 r89)
-   (by om955 no)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
+   om548
+   (by clear * -;omega)
+   om30
+   om5
+   om41
+   om43
+   om22
+   om54
+   om51
+   om44
+   om15
+   om16
+   om137
+   om160
+   om138
+   om205
+   om170
+   om139
+   om115
+   om116
+   om73
+   om2
+   om0
+   om2
+   om0
+   om39
+   om66
+   om31
+   om31
+   om39
+   om165
+   om140
+   om140
+   (om551 r4)
+   r5
+   (om27 r6)
+   (om32 r7)
+   (om7 r7)
+   (om4 r8)
+   (om1 r8)
+   r9
+   (om10 r10)
+   (om34 r11)
+   (om49 r12)
+   r13
+   (om3 r14)
+   r17
+   (om9 r18)
+   (om1 r19)
+   (om58 r20)
+   (om91 r21)
+   (om17 r22)
+   (om206 r23)
+   (om141 r23)
+   (om12 r24)
+   (om83 r25)
+   r28
+   r29
+   (om176 r31)
+   (om153 r31)
+   r32
+   (om61 r37)
+   (om220 r38)
+   (by clear * - r44;omega)
+   (by clear * - r44;omega)
+   (om25 r45)
+   (om26 r45)
+   (om21 r46)
+   (om23 r46)
+   (om19 r47)
+   (om68 r47)
+   (om53 r48)
+   (om55 r48)
+   (om46 r49)
+   (om29 r49)
+   (om38 r54)
+   (om11 r55)
+   (om13 r55)
+   (om11 r56)
+   (om13 r56)
+   (om92 r57)
+   (om149 r59)
+   (om11 r60)
+   (om13 r60)
+   (om150 r61)
+   (om48 r62)
+   (om84 r63)
+   (om37 r64)
+   (om37 r67)
+   (om196 r68)
+   (om537 r70)
+   (om538 r71)
+   (by clear * - r73;omega)
+   (by clear * - r80;omega)
+   (by clear * - r81;omega)
+   (om838 r82)
+   (by clear * - r83;omega)
+   (om839 r86)
+   (by clear * - r87;omega)
+   (by clear * - r89;omega)
+   (by clear * - no;omega)
+   om6
+   om210
+   om410
+   om108
+   om207
+   om130
+   om173
+   om18
+   om557
+   (by clear * -;omega)
+   om109
+   om109
+   (by clear * -;omega)
+   (by clear * -;omega)
+   om148
+   om840
  ·let zdq0:ℤ:=((za+1-0-zm)/2)
   let zdq1:ℤ:=((1+zm)/2)
   let zmx2:ℤ:=(max (0) (2*zm-zth))
@@ -982,129 +981,129 @@ theorem uBcG {zF zH zQ zR zT zU zX zY zZz za zb zd ze zg zg1 zh zi zk zl zm zo z
   let zdq25:ℤ:=((zdq20)/2)
   let zdq26:ℤ:=((zdq21)/2)
   exact uCjI (x0:=zF) (x1:=zQ) (x2:=zR) (x3:=zT) (x4:=zU) (x5:=zX) (x6:=zY) (x7:=zZz) (x8:=za) (x9:=zd) (x10:=zdq0) (x11:=zdq1) (x12:=zdq12) (x13:=zdq14) (x14:=zdq17) (x15:=zdq18) (x16:=zdq19) (x17:=zdq20) (x18:=zdq21) (x19:=zdq22) (x20:=zdq23) (x21:=zdq25) (x22:=zdq26) (x23:=zg) (x24:=zg1) (x25:=zh) (x26:=zk) (x27:=zl) (x28:=zm) (x29:=zmx10) (x30:=zmx13) (x31:=zmx2) (x32:=zmx6) (x33:=zmx7) (x34:=zmx8) (x35:=zo) (x36:=zpi) (x37:=zs) (x38:=zth) (x39:=zw) (x40:=zy) (x41:=zyy) (x42:=zzd)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955 r4)
-   (by om955 r5)
-   (by om955 r6)
-   (by om955 r7)
-   (by om955 r7)
-   (by om955 r8)
-   (by om955 r8)
-   (by om955 r9)
-   (by om955 r10)
-   (by om955 r11)
-   (by om955 r12)
-   (by om955 r16)
-   (by om955 r17)
-   (by om955 r18)
-   (by om955 r18)
-   (by om955 r19)
-   (by om955 r20)
-   (by om955 r23)
-   (by om955 r24)
-   (by om955 r25)
-   (by om955 r28)
-   (by om955 r30)
-   (by om955 r31)
-   (by om955 r31)
-   (by om955 r32)
-   (by om955 r37)
-   (by om955 r38)
-   (by om955 r40)
-   (by om955 r44)
-   (by om955 r44)
-   (by om955 r45)
-   (by om955 r45)
-   (by om955 r46)
-   (by om955 r46)
-   (by om955 r47)
-   (by om955 r47)
-   (by om955 r48)
-   (by om955 r48)
-   (by om955 r48)
-   (by om955 r49)
-   (by om955 r49)
-   (by om955 r54)
-   (by om955 r55)
-   (by om955 r55)
-   (by om955 r56)
-   (by om955 r56)
-   (by om955 r57)
-   (by om955 r60)
-   (by om955 r60)
-   (by om955 r61)
-   (by om955 r62)
-   (by om955 r63)
-   (by om955 r64)
-   (by om955 r65)
-   (by om955 r67)
-   (by om955 r68)
-   (by om955 r70)
-   (by om955 r71)
-   (by om955 r73)
-   (by om955 r80)
-   (by om955 r81)
-   (by om955 r82)
-   (by om955 r83)
-   (by om955 r86)
-   (by om955 r89)
-   (by om955 no)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
+   om278
+   om30
+   om5
+   om41
+   om43
+   om22
+   om85
+   om88
+   om75
+   om103
+   om100
+   om76
+   om67
+   om35
+   om45
+   om2
+   om172
+   om162
+   om163
+   om2
+   om0
+   om39
+   om66
+   om31
+   om31
+   om31
+   om39
+   om165
+   om140
+   om140
+   (om382 r4)
+   r5
+   (om27 r6)
+   (om32 r7)
+   (om7 r7)
+   (om4 r8)
+   (om1 r8)
+   r9
+   (om10 r10)
+   (om34 r11)
+   (om49 r12)
+   (om14 r16)
+   r17
+   (om9 r18)
+   (om20 r18)
+   (om1 r19)
+   (om58 r20)
+   (om78 r23)
+   (om12 r24)
+   (om36 r25)
+   r28
+   (om118 r30)
+   (om176 r31)
+   (om153 r31)
+   r32
+   (om61 r37)
+   (om64 r38)
+   (om164 r40)
+   (by clear * - r44;omega)
+   (by clear * - r44;omega)
+   (om25 r45)
+   (om26 r45)
+   (om21 r46)
+   (om23 r46)
+   (om19 r47)
+   (om68 r47)
+   (om53 r48)
+   (om55 r48)
+   (om47 r48)
+   (om46 r49)
+   (om29 r49)
+   (om38 r54)
+   (om11 r55)
+   (om13 r55)
+   (om11 r56)
+   (om13 r56)
+   (om92 r57)
+   (om11 r60)
+   (om13 r60)
+   (om150 r61)
+   (om48 r62)
+   (om84 r63)
+   (om37 r64)
+   (om37 r65)
+   (om37 r67)
+   (om196 r68)
+   (om537 r70)
+   (om538 r71)
+   (by clear * - r73;omega)
+   (by clear * - r80;omega)
+   (by clear * - r81;omega)
+   (om838 r82)
+   (by clear * - r83;omega)
+   (om839 r86)
+   (by clear * - r89;omega)
+   (by clear * - no;omega)
+   om305
+   (by clear * -;omega)
+   om685
+   (by clear * -;omega)
+   om397
+   om210
+   om410
+   om6
+   (by clear * -;omega)
+   om18
+   om840
+   om480
+   om108
+   om109
+   om117
+   (by clear * -;omega)
+   (by clear * -;omega)
+   om128
+   (by clear * -;omega)
+   (by clear * -;omega)
+   (by clear * -;omega)
+   (by clear * -;omega)
+   (by clear * -;omega)
+   (by clear * -;omega)
+   om661
+   om748
+   om267
  ·let zdq0:ℤ:=((za+1-0-zm)/2)
   let zdq1:ℤ:=((1+zm)/2)
   let zmx2:ℤ:=(max (0) (2*zm-zth))
@@ -1125,114 +1124,114 @@ theorem uBcG {zF zH zQ zR zT zU zX zY zZz za zb zd ze zg zg1 zh zi zk zl zm zo z
   let zdq25:ℤ:=((zdq20)/2)
   let zdq26:ℤ:=((zdq21)/2)
   exact uCjJ (x0:=zF) (x1:=zQ) (x2:=zR) (x3:=zT) (x4:=zU) (x5:=zX) (x6:=zY) (x7:=zZz) (x8:=za) (x9:=zd) (x10:=zdq0) (x11:=zdq1) (x12:=zdq12) (x13:=zdq16) (x14:=zdq17) (x15:=zdq18) (x16:=zdq19) (x17:=zdq20) (x18:=zdq21) (x19:=zdq22) (x20:=zdq23) (x21:=zdq24) (x22:=zdq25) (x23:=zdq26) (x24:=zdq5) (x25:=zg) (x26:=zg1) (x27:=zh) (x28:=zk) (x29:=zl) (x30:=zm) (x31:=zmx11) (x32:=zmx2) (x33:=zmx4) (x34:=zmx8) (x35:=zo) (x36:=zs) (x37:=zth) (x38:=zw) (x39:=zy) (x40:=zyy) (x41:=zzd)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955 r5)
-   (by om955 r6)
-   (by om955 r7)
-   (by om955 r8)
-   (by om955 r8)
-   (by om955 r9)
-   (by om955 r10)
-   (by om955 r11)
-   (by om955 r12)
-   (by om955 r16)
-   (by om955 r18)
-   (by om955 r18)
-   (by om955 r19)
-   (by om955 r22)
-   (by om955 r25)
-   (by om955 r29)
-   (by om955 r30)
-   (by om955 r31)
-   (by om955 r31)
-   (by om955 r32)
-   (by om955 r37)
-   (by om955 r42)
-   (by om955 r44)
-   (by om955 r44)
-   (by om955 r45)
-   (by om955 r45)
-   (by om955 r46)
-   (by om955 r46)
-   (by om955 r47)
-   (by om955 r47)
-   (by om955 r48)
-   (by om955 r55)
-   (by om955 r55)
-   (by om955 r56)
-   (by om955 r57)
-   (by om955 r60)
-   (by om955 r60)
-   (by om955 r61)
-   (by om955 r62)
-   (by om955 r63)
-   (by om955 r64)
-   (by om955 r67)
-   (by om955 r68)
-   (by om955 r69)
-   (by om955 r70)
-   (by om955 r71)
-   (by om955 r73)
-   (by om955 r82)
-   (by om955 r83)
-   (by om955 r86)
-   (by om955 no)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
+   om278
+   om381
+   om30
+   om5
+   om22
+   om33
+   om15
+   om16
+   om107
+   om35
+   om45
+   om2
+   om2
+   om0
+   om2
+   om0
+   om39
+   om66
+   om31
+   om31
+   om165
+   om841
+   om200
+   om140
+   om140
+   r5
+   (om27 r6)
+   (om7 r7)
+   (om4 r8)
+   (om1 r8)
+   r9
+   (om10 r10)
+   (om34 r11)
+   (om49 r12)
+   (om14 r16)
+   (om9 r18)
+   (om20 r18)
+   (om1 r19)
+   (om17 r22)
+   (om36 r25)
+   r29
+   (om77 r30)
+   (om176 r31)
+   (om153 r31)
+   r32
+   (om61 r37)
+   r42
+   (by clear * - r44;omega)
+   (by clear * - r44;omega)
+   (om25 r45)
+   (om26 r45)
+   (om21 r46)
+   (om23 r46)
+   (om19 r47)
+   (om68 r47)
+   (om55 r48)
+   (om11 r55)
+   (om13 r55)
+   (om13 r56)
+   (om92 r57)
+   (om11 r60)
+   (om13 r60)
+   (om150 r61)
+   (om48 r62)
+   (om84 r63)
+   (om37 r64)
+   (om37 r67)
+   (om196 r68)
+   (om842 r69)
+   (om537 r70)
+   (om538 r71)
+   (by clear * - r73;omega)
+   (om838 r82)
+   (by clear * - r83;omega)
+   (om839 r86)
+   (by clear * - no;omega)
+   om18
+   om305
+   om760
+   (by clear * -;omega)
+   om69
+   om93
+   (by clear * -;omega)
+   om108
+   (by clear * -;omega)
+   om636
+   (by clear * -;omega)
+   (by clear * -;omega)
+   (by clear * -;omega)
+   om210
+   (by clear * -;omega)
+   (by clear * -;omega)
+   om231
+   (by clear * -;omega)
+   om6
+   om6
+   (by clear * -;omega)
+   (by clear * -;omega)
+   (by clear * -;omega)
+   (by clear * -;omega)
+   (by clear * -;omega)
+   om637
+   om383
+   (by clear * -;omega)
+   (by clear * -;omega)
+   (by clear * -;omega)
+   (by clear * -;omega)
+   om173
  ·let zdq0:ℤ:=((za+1-1-zm)/2)
   let zdq1:ℤ:=((1+zm)/2)
   let zmx2:ℤ:=(max (0) (2*zm-zth))
@@ -1252,128 +1251,128 @@ theorem uBcG {zF zH zQ zR zT zU zX zY zZz za zb zd ze zg zg1 zh zi zk zl zm zo z
   let zdq25:ℤ:=((zdq20)/2)
   let zdq26:ℤ:=((zdq21)/2)
   exact uCjK (x0:=zF) (x1:=zR) (x2:=zT) (x3:=zU) (x4:=zX) (x5:=zY) (x6:=zZz) (x7:=za) (x8:=zd) (x9:=zdq0) (x10:=zdq1) (x11:=zdq12) (x12:=zdq17) (x13:=zdq18) (x14:=zdq19) (x15:=zdq20) (x16:=zdq21) (x17:=zdq23) (x18:=zdq24) (x19:=zdq25) (x20:=zdq26) (x21:=zg) (x22:=zg1) (x23:=zh) (x24:=zk) (x25:=zl) (x26:=zm) (x27:=zmx11) (x28:=zmx2) (x29:=zmx3) (x30:=zmx6) (x31:=zmx7) (x32:=zmx8) (x33:=zo) (x34:=zpi) (x35:=zs) (x36:=zth) (x37:=zw) (x38:=zy) (x39:=zyy) (x40:=zzd)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955 r4)
-   (by om955 r5)
-   (by om955 r6)
-   (by om955 r7)
-   (by om955 r7)
-   (by om955 r8)
-   (by om955 r8)
-   (by om955 r9)
-   (by om955 r10)
-   (by om955 r11)
-   (by om955 r12)
-   (by om955 r13)
-   (by om955 r16)
-   (by om955 r17)
-   (by om955 r18)
-   (by om955 r18)
-   (by om955 r20)
-   (by om955 r21)
-   (by om955 r23)
-   (by om955 r24)
-   (by om955 r25)
-   (by om955 r29)
-   (by om955 r30)
-   (by om955 r30)
-   (by om955 r31)
-   (by om955 r31)
-   (by om955 r32)
-   (by om955 r37)
-   (by om955 r38)
-   (by om955 r42)
-   (by om955 r44)
-   (by om955 r44)
-   (by om955 r45)
-   (by om955 r45)
-   (by om955 r46)
-   (by om955 r46)
-   (by om955 r47)
-   (by om955 r48)
-   (by om955 r48)
-   (by om955 r55)
-   (by om955 r55)
-   (by om955 r56)
-   (by om955 r57)
-   (by om955 r60)
-   (by om955 r60)
-   (by om955 r61)
-   (by om955 r62)
-   (by om955 r63)
-   (by om955 r64)
-   (by om955 r65)
-   (by om955 r68)
-   (by om955 r69)
-   (by om955 r70)
-   (by om955 r71)
-   (by om955 r76)
-   (by om955 r80)
-   (by om955 r82)
-   (by om955 r86)
-   (by om955 r87)
-   (by om955 no)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
+   om250
+   om276
+   om30
+   om5
+   om43
+   om22
+   om54
+   om51
+   om44
+   om70
+   om80
+   om62
+   om97
+   om89
+   om63
+   om35
+   om45
+   om42
+   om2
+   om0
+   om2
+   om0
+   om39
+   om66
+   om31
+   om31
+   om165
+   om841
+   om140
+   om140
+   (om477 r4)
+   r5
+   (om50 r6)
+   (om32 r7)
+   (om7 r7)
+   (om4 r8)
+   (om1 r8)
+   r9
+   (om10 r10)
+   (om59 r11)
+   (om90 r12)
+   r13
+   (om14 r16)
+   r17
+   (om9 r18)
+   (om20 r18)
+   (om101 r20)
+   (om121 r21)
+   (om65 r23)
+   (om12 r24)
+   (om36 r25)
+   r29
+   (om77 r30)
+   (om102 r30)
+   (om176 r31)
+   (om153 r31)
+   r32
+   (om112 r37)
+   (om64 r38)
+   r42
+   (by clear * - r44;omega)
+   (by clear * - r44;omega)
+   (om25 r45)
+   (om26 r45)
+   (om21 r46)
+   (om23 r46)
+   (om68 r47)
+   (om53 r48)
+   (om55 r48)
+   (om11 r55)
+   (om13 r55)
+   (om13 r56)
+   (om92 r57)
+   (om11 r60)
+   (om13 r60)
+   (om376 r61)
+   (om48 r62)
+   (om84 r63)
+   (om37 r64)
+   (om37 r65)
+   (om196 r68)
+   (om842 r69)
+   (om537 r70)
+   (om538 r71)
+   (by clear * - r76;omega)
+   (by clear * - r80;omega)
+   (by clear * - r82;omega)
+   (by clear * - r86;omega)
+   (by clear * - r87;omega)
+   (by clear * - no;omega)
+   om6
+   (by clear * -;omega)
+   om247
+   (by clear * -;omega)
+   om636
+   (by clear * -;omega)
+   (by clear * -;omega)
+   (by clear * -;omega)
+   om69
+   om6
+   om247
+   (by clear * -;omega)
+   (by clear * -;omega)
+   (by clear * -;omega)
+   om447
+   om410
+   (by clear * -;omega)
+   om637
+   (by clear * -;omega)
+   om128
+   (by clear * -;omega)
+   (by clear * -;omega)
+   (by clear * -;omega)
+   (by clear * -;omega)
+   (by clear * -;omega)
+   om577
+   (by clear * -;omega)
+   om148
+   (by clear * -;omega)
+   om252
+   om173
+   om237
  ·let zdq0:ℤ:=((za+1-1-zm)/2)
   let zdq1:ℤ:=((1+zm)/2)
   let zmx3:ℤ:=(min (zdq1) (zth-zm))
@@ -1395,154 +1394,154 @@ theorem uBcG {zF zH zQ zR zT zU zX zY zZz za zb zd ze zg zg1 zh zi zk zl zm zo z
   let zdq25:ℤ:=((zdq20)/2)
   let zdq26:ℤ:=((zdq21)/2)
   exact uCjL (x0:=zF) (x1:=zQ) (x2:=zR) (x3:=zT) (x4:=zU) (x5:=zX) (x6:=zY) (x7:=zZz) (x8:=za) (x9:=zd) (x10:=zdq0) (x11:=zdq1) (x12:=zdq12) (x13:=zdq15) (x14:=zdq16) (x15:=zdq17) (x16:=zdq18) (x17:=zdq19) (x18:=zdq20) (x19:=zdq21) (x20:=zdq22) (x21:=zdq23) (x22:=zdq24) (x23:=zdq25) (x24:=zdq26) (x25:=zdq5) (x26:=zg) (x27:=zg1) (x28:=zh) (x29:=zk) (x30:=zl) (x31:=zm) (x32:=zmx3) (x33:=zmx4) (x34:=zmx6) (x35:=zmx7) (x36:=zo) (x37:=zpi) (x38:=zs) (x39:=zth) (x40:=zw) (x41:=zy) (x42:=zyy)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955 r4)
-   (by om955 r5)
-   (by om955 r6)
-   (by om955 r7)
-   (by om955 r7)
-   (by om955 r8)
-   (by om955 r8)
-   (by om955 r9)
-   (by om955 r10)
-   (by om955 r11)
-   (by om955 r13)
-   (by om955 r14)
-   (by om955 r18)
-   (by om955 r19)
-   (by om955 r20)
-   (by om955 r21)
-   (by om955 r22)
-   (by om955 r23)
-   (by om955 r24)
-   (by om955 r28)
-   (by om955 r31)
-   (by om955 r31)
-   (by om955 r32)
-   (by om955 r33)
-   (by om955 r33)
-   (by om955 r37)
-   (by om955 r38)
-   (by om955 r42)
-   (by om955 r43)
-   (by om955 r44)
-   (by om955 r44)
-   (by om955 r45)
-   (by om955 r45)
-   (by om955 r46)
-   (by om955 r46)
-   (by om955 r47)
-   (by om955 r47)
-   (by om955 r48)
-   (by om955 r48)
-   (by om955 r49)
-   (by om955 r49)
-   (by om955 r55)
-   (by om955 r56)
-   (by om955 r56)
-   (by om955 r57)
-   (by om955 r59)
-   (by om955 r61)
-   (by om955 r62)
-   (by om955 r62)
-   (by om955 r63)
-   (by om955 r63)
-   (by om955 r64)
-   (by om955 r64)
-   (by om955 r65)
-   (by om955 r65)
-   (by om955 r67)
-   (by om955 r67)
-   (by om955 r68)
-   (by om955 r69)
-   (by om955 r69)
-   (by om955 r70)
-   (by om955 r71)
-   (by om955 r76)
-   (by om955 r80)
-   (by om955 r81)
-   (by om955 r82)
-   (by om955 r83)
-   (by om955 r86)
-   (by om955 r87)
-   (by om955 r89)
-   (by om955 no)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
-   (by om955)
+   om250
+   om276
+   om30
+   om5
+   om54
+   om51
+   om44
+   om33
+   om28
+   om15
+   om16
+   om81
+   om70
+   om80
+   om62
+   om97
+   om89
+   om63
+   om2
+   om0
+   om31
+   om111
+   om2
+   om0
+   om2
+   om0
+   om39
+   om66
+   om31
+   om31
+   om31
+   om165
+   om841
+   om140
+   om200
+   om140
+   (om477 r4)
+   r5
+   (om50 r6)
+   (om32 r7)
+   (om7 r7)
+   (om4 r8)
+   (om1 r8)
+   r9
+   (om10 r10)
+   (om59 r11)
+   r13
+   (om3 r14)
+   (om9 r18)
+   (om1 r19)
+   (om101 r20)
+   (om121 r21)
+   (om17 r22)
+   (om65 r23)
+   (om12 r24)
+   r28
+   (om176 r31)
+   (om153 r31)
+   r32
+   (om472 r33)
+   (om254 r33)
+   (om112 r37)
+   (om64 r38)
+   r42
+   (om38 r43)
+   (by clear * - r44;omega)
+   (by clear * - r44;omega)
+   (om25 r45)
+   (om26 r45)
+   (om21 r46)
+   (om23 r46)
+   (om19 r47)
+   (om68 r47)
+   (om53 r48)
+   (om55 r48)
+   (om46 r49)
+   (om29 r49)
+   (om11 r55)
+   (om11 r56)
+   (om13 r56)
+   (om92 r57)
+   (om149 r59)
+   (om377 r61)
+   (om567 r62)
+   (om48 r62)
+   (om587 r63)
+   (om84 r63)
+   (om470 r64)
+   (om37 r64)
+   (om470 r65)
+   (om37 r65)
+   (om470 r67)
+   (om37 r67)
+   (om196 r68)
+   (by clear * - r69;omega)
+   (om842 r69)
+   (om537 r70)
+   (om538 r71)
+   (by clear * - r76;omega)
+   (by clear * - r80;omega)
+   (by clear * - r81;omega)
+   (by clear * - r82;omega)
+   (by clear * - r83;omega)
+   (by clear * - r86;omega)
+   (by clear * - r87;omega)
+   (by clear * - r89;omega)
+   (by clear * - no;omega)
+   om6
+   (by clear * -;omega)
+   om360
+   om247
+   om108
+   (by clear * -;omega)
+   om447
+   om130
+   (by clear * -;omega)
+   om108
+   om305
+   om18
+   om109
+   (by clear * -;omega)
+   om577
+   om74
+   (by clear * -;omega)
+   (by clear * -;omega)
+   (by clear * -;omega)
+   (by clear * -;omega)
+   om207
+   (by clear * -;omega)
+   om173
+   om234
+   om383
+   (by clear * -;omega)
+   (by clear * -;omega)
+   (by clear * -;omega)
+   om840
+   (by clear * -;omega)
+   (by clear * -;omega)
+   om148
+   om146
+   om231
+   (by clear * -;omega)
+   om661
+   (by clear * -;omega)
+   (by clear * -;omega)
+   om108
+   om305
+   om208
+   om74
 
 end ProximityPrize.SubmissionBinaryLower.uhf

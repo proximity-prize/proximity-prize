@@ -25,15 +25,12 @@ private structure Row where
 private def val3 (q:Tri) (x y:F):F:=η q.a+η q.b*x+η q.c*y
 private def val7 (q:Row) (x y:F):F:=η q.a+η q.b*x+η q.c*y+
  η q.d*(x*x^64)+η q.e*(x*y^64+y*x^128)+η q.f*(y*y^128)+η q.g*(y*x^128)
-private theorem squaring (x:BF64) (n:ℕ):BF64.powTwoPow x n=x^(2^n):=by
- induction n generalizing x with
- | zero=>simp [BF64.powTwoPow]
- | succ n ih=>
-  rw[BF64.powTwoPow,ih,←_root_.sq,←pow_mul,pow_succ']
-private theorem powSix (x:BF64):BF64.powTwoPow x 6=x^64:=squaring x 6
-private theorem powSeven (x:BF64):BF64.powTwoPow x 7=x^128:=squaring x 7
+private theorem squaring (x:BF64) (n:ℕ):FastBF64.fastPow2 x n=x^(2^n):=
+ FastBF64.fastPow2_eq x n
+private theorem powSix (x:BF64):FastBF64.fastPow2 x 6=x^64:=squaring x 6
+private theorem powSeven (x:BF64):FastBF64.fastPow2 x 7=x^128:=squaring x 7
 private def step (n:BF64) (a b:Tri):Row:=
- ⟨n,BF64.powTwoPow a.a 6,BF64.powTwoPow b.a 7,BF64.powTwoPow a.b 6,BF64.powTwoPow a.c 6,BF64.powTwoPow b.c 7,BF64.powTwoPow b.b 7+BF64.powTwoPow a.c 6⟩
+ ⟨n,FastBF64.fastPow2 a.a 6,FastBF64.fastPow2 b.a 7,FastBF64.fastPow2 a.b 6,FastBF64.fastPow2 a.c 6,FastBF64.fastPow2 b.c 7,FastBF64.fastPow2 b.b 7+FastBF64.fastPow2 a.c 6⟩
 private def plus7 (p q:Row):Row:=
  ⟨p.a+q.a,p.b+q.b,p.c+q.c,p.d+q.d,p.e+q.e,p.f+q.f,p.g+q.g⟩
 private def sc7 (a:BF64) (q:Row):Row:=
@@ -57,7 +54,7 @@ private theorem first (n a b:BF64) (x y:F):
  simp only[val3,map_pow];ring
 private def nt (j:ℕ):BF64:=atIndex row21 j
 private def early (j:ℕ):Tri:=
- ⟨nt j,if 6≤j then BF64.powTwoPow (nt (j-6)) 6 else 0,if 7≤j then BF64.powTwoPow (nt (j-7)) 7 else 0⟩
+ ⟨nt j,if 6≤j then FastBF64.fastPow2 (nt (j-6)) 6 else 0,if 7≤j then FastBF64.fastPow2 (nt (j-7)) 7 else 0⟩
 private def part (j:ℕ):Row:=step (nt j) (early (j-6)) (early (j-7))
 
 private theorem low (U:F[X]) (i j:ℕ) (h:i<j):

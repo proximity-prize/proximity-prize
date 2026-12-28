@@ -23,7 +23,7 @@ variable {D:ubN}
 open ucD ucD.N47 ucD.uc3
 open ucH.Push
 namespace Twin
-noncomputable def unit60 (e:ℕ):ℝ:=(if e=13 then 19 else if e=14 then 102/5 else 27)/3
+noncomputable def unit60 (e:ℕ):ℝ:=(if e=13 then 19 else if e=14 then 387/20 else 27)/3
 noncomputable def uig (D:ubN) (i:I) (q e:ℕ):ℝ:=
  if utl D i∧q≤2 then 22-unit60 e else 0
 variable {s:ubh D} (f:Twin s)
@@ -34,7 +34,7 @@ theorem uCWZ (ct:ChartNative47 D) (i:I) (hi:2≤ D.k i) (cap:D.k i≤3) (d e:ℕ
    tag60 e*(if i∈tags47 D then (1:ℝ) else 0)+
    unit60 e*(((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain i):ℝ)-
     11*(if 3≤ D.k i then 1 else 0))+
-    (if e=14 then 37 else 37)*(if 3≤ D.k i then 1 else 0)+
+    (if e=14 then 182/5 else 37)*(if 3≤ D.k i then 1 else 0)+
    uig D i ((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain i)) e:=by
   let x:=BinaryIRSProfile.domain i
   let l:=X-C x
@@ -93,9 +93,9 @@ theorem uCWZ (ct:ChartNative47 D) (i:I) (hi:2≤ D.k i) (cap:D.k i≤3) (d e:ℕ
    norm_num[debt60,unit60];split_ifs<;>linarith only[h2]
   refine le_trans ?_ (le_add_of_nonneg_right exn)
   have hh:3≤ q:=f.uAiN i hi m ((dvd_pow_self _ hd).trans (div 2))
-  have ht:3*d≤ q+4:=f.m4Tall i d div
+  have ht:3*d≤ q:=f.m4Max75 i hi m d div
   have hq':(3:ℝ)≤ q:=by exact_mod_cast hh
-  have ht':3*(d:ℝ)≤ q+4:=by exact_mod_cast ht
+  have ht':3*(d:ℝ)≤ q:=by exact_mod_cast ht
   dsimp only[q,x] at hq' ht'
   by_cases d1:d=1
   ·norm_num[debt60,unit60,d1,h3]<;>split_ifs<;>linarith only[hq']
@@ -105,7 +105,8 @@ theorem uCWZ (ct:ChartNative47 D) (i:I) (hi:2≤ D.k i) (cap:D.k i≤3) (d e:ℕ
    norm_num[debt60,unit60,hd,d1,deep]
    split_ifs<;>linarith only[s0]
   norm_num[debt60,unit60,hd,d1,deep]
-  split_ifs<;>linarith only[hq',ht']
+  have d2:(2:ℝ)≤d:=by exact_mod_cast (by omega:2≤d)
+  split_ifs<;>linarith only[hq',ht',d2]
 end Twin
 end
 section
@@ -201,7 +202,7 @@ theorem uAl3 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)≠0)
    tag60 t.tier.e*(if j∈tags47 D then (1:ℝ) else 0)+
    unit60 t.tier.e*(((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j):ℝ)-
     11*(if 3≤ D.k j then 1 else 0))+
-    (if t.tier.e=14 then 37 else 37)*(if 3≤ D.k j then 1 else 0)+
+    (if t.tier.e=14 then 182/5 else 37)*(if 3≤ D.k j then 1 else 0)+
    uig D j ((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)) t.tier.e:=by
   letI:Nonempty (↥t.labels):=Finset.card_pos.mp (lt_of_lt_of_le (by decide:0<70000000) t.n) |>.to_subtype
   let x:=some (point j)
@@ -641,7 +642,7 @@ theorem uBGJ (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)≠0)
    tag60 t.tier.e*(if j∈tags47 D then (1:ℝ) else 0)+
    unit60 t.tier.e*(((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j):ℝ)-
     11*(if 3≤ D.k j then 1 else 0))+
-    (if t.tier.e=14 then 37 else 37)*(if 3≤ D.k j then 1 else 0):=by
+    (if t.tier.e=14 then 182/5 else 37)*(if 3≤ D.k j then 1 else 0):=by
   by_cases small:utl D j∧(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)≤2
   case neg =>
    have u:=t.uAl3 NL clear f j hj
@@ -834,7 +835,7 @@ theorem Bench.uCWB [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   (recov:∀i,V(y i) B=φ r*(V(y i) h^3*d.d2 (y i)))
   (reward:ℝ) (r14:e=14→ reward=0) (paid:reward=0∨reward=1∧A₄.eval 0=0∧(B.coeff e).eval 0=0∧∀i,(Q i).eval 0≠0):
   uqx h B e P Q a p g+reward≤uiI e+(0:ℝ)+
-   (if e=13 then (19:ℝ) else if e=14 then 102/5 else 27)*d₀:=by
+   (if e=13 then (19:ℝ) else if e=14 then 387/20 else 27)*d₀:=by
  obtain ⟨v',eq,_⟩:=v.toWall.reduce fac
  have unique:=uCEa N src ex fe v.pq ye slo v.hit
  have kh(i:I):X^(a i)∣form h 4 (P i) (Q i):=by
@@ -849,9 +850,9 @@ theorem Bench.uCWB [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   exact pp
  have nn:(0:ℝ)≤0:=le_rfl
  have lift (fee:uqx h B e P Q a p g≤unT e+(0:ℝ)+
-      (if e=13 then (19:ℝ) else if e=14 then 102/5 else 27)*d₀):
+      (if e=13 then (19:ℝ) else if e=14 then 387/20 else 27)*d₀):
     uqx h B e P Q a p g+reward≤uiI e+(0:ℝ)+
-      (if e=13 then (19:ℝ) else if e=14 then 102/5 else 27)*d₀:=by
+      (if e=13 then (19:ℝ) else if e=14 then 387/20 else 27)*d₀:=by
    have r1:reward≤1:=by rcases paid with u|⟨u,_⟩<;>rw[u]<;>norm_num
    have rz:reward≤(if e=14 then (0:ℝ) else 1):=by split;exact (r14 ‹_›).le;exact r1
    unfold uiI unT at *
@@ -882,7 +883,7 @@ theorem Bench.uCWB [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
  subst d₀
  have same:h=H:=by simpa using fac
  subst H
- have base:unT e≤unT e+(0:ℝ)+ (if e=13 then (19:ℝ) else if e=14 then 102/5 else 27)*(0:ℕ):=by
+ have base:unT e≤unT e+(0:ℝ)+ (if e=13 then (19:ℝ) else if e=14 then 387/20 else 27)*(0:ℕ):=by
   rw[Nat.cast_zero,mul_zero,add_zero]
   exact le_add_of_le_of_nonneg le_rfl nn
  by_cases two:X^2∣h.eval (C x)
@@ -953,10 +954,7 @@ theorem Bench.uCWB [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
     linarith only[fee,bill]
    exact light.trans (by rw[Nat.cast_zero,mul_zero,add_zero];linarith only[nn])
   apply lift
-  have fan5:fan54 P Q p 5:=by
-   obtain ⟨S,h,k⟩:=fan
-   exact ⟨S,by omega,k⟩
-  exact v.uAGP he fac pr tr (.inr gg) nn (ρ:=5/6) (.inr (.inl ⟨rfl,rfl,rfl,fan5⟩)) fd fp (by intro h;omega) (by intro;omega)
+  exact v.uAGP he fac pr tr (.inr gg) nn (ρ:=3/4) (.inr (.inl ⟨rfl,rfl,rfl,fan⟩)) fd fp (by intro h;omega) (by intro;omega)
  have ne:A₄.eval 0≠0:=by
   intro a4
   apply pr
@@ -1059,7 +1057,7 @@ theorem uCWD (j:I) (hj:D.k j=1)
   (reward:ℝ) (paid:reward=0∨reward=1∧(μ (D.gj 2)).eval (point j)=0∧t.tier.e=13∧μ (D.gj 2)∣A.coeff 13):
   ∃d:ℕ,(C (X^d):BiPoly L)∣Push.chart W₀ H₀ h₀ (some (point j))∧
    t.uk6 (some (point j))+reward≤uiI t.tier.e+
-    (if t.tier.e=13 then (19:ℝ) else if t.tier.e=14 then 102/5 else 27)*d:=by
+    (if t.tier.e=13 then (19:ℝ) else if t.tier.e=14 then 387/20 else 27)*d:=by
   letI:Nonempty (↥t.labels):=Finset.card_pos.mp
    (lt_of_lt_of_le (by decide:0<70000000) t.n) |>.to_subtype
   let x:=some (point j)

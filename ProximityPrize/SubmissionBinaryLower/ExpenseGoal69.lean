@@ -17,8 +17,8 @@ when the two independent parts of the certificate are combined. -/
 class ExpenseProof69 : Prop where
  settle {x:ℕ → ℚ} {z:ℚ} (row:DegreeRows x)
   (hz:z≤x 8)
-  (short39:1000*x 1+1300*(2*x 4+x 5)≤316483000+1197*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)≤319855000+1145*x 6)
+  (short39:1000*x 1+1300*(2*x 4+x 5)≤317102000+1197*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)≤320561000+1145*x 6)
   (extra65:StableGuard63 x z)
   (e8gate:uqt x z)
   (log:Bill x z):terminalPrices x z
@@ -192,7 +192,23 @@ theorem uAuG (data:A.TerminalData B r) (input:NativeInputs A r)
   push_cast
   linarith only[pp]
  have ledger:EdgeLedger70 (terminalCoordinates A B r) h H y m cut.natDegree pole.natDegree (ujD D cut pole):=by
-  refine ⟨?_,?_,ye,hh,ht,ucG.uA2h _ _ _⟩
+  have num:2^j*J.natDegree=524288+B.den.natDegree:=by
+   have d:=(A.uln B input.bn input.width).2
+   rw[gPow,natDegree_pow] at d
+   exact d
+  have cap75:=ucG.usJ A B j J e Jn en gPow dPow num sites
+  refine ⟨?_,?_,ye,hh,ht,ucG.uA2h _ _ _,?_⟩
+  case refine_3 =>
+   intro h64
+   refine ⟨?_,cap75.triple64x73 h64⟩
+   intro yl
+   have c:=cap75.low6471 h64
+   have b:=cap75.ujm h64
+   change 2304<y ∨ 2*m≤y+8 ∨ (768≤y ∧ 256*m≤8768+129*y) at c
+   change y≤2304 ∨ 32768≤y ∨ _ at b
+   clear * - b c y m yl ht h64
+   unfold y m ySrc at *
+   omega
   ·intro q proof
    refine ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,ac,dn,bc,?_⟩
    have pp:=Finset.sum_le_sum (s:=sites) (fun x _ =>

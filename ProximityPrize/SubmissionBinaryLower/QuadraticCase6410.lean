@@ -191,16 +191,16 @@ theorem uBOw {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
    have hQ:((∑ i∈Az,(2*k i-1):ℕ):ℚ)≤((W_F-(wY-1):ℕ):ℚ):=by exact_mod_cast hnat
    rw[Nat.cast_sum,Nat.cast_sub (by omega),Nat.cast_sub (by omega),Nat.cast_one] at hQ
    have heq:((W_F:ℚ)/(wY:ℚ)-1)*(wY:ℚ)+1=(W_F:ℚ)-((wY:ℚ)-1):=by
-    field_simp[hwYQ.ne'];ring
-   linarith
+    linear_combination div_mul_cancel₀ (W_F:ℚ) hwYQ.ne'
+   linarith only[hQ,heq]
   have hf2_sum:(∑ i∈Az,((2*k i-2:ℕ):ℚ))≤((W_F:ℚ)/(wY:ℚ)-2)*(wY:ℚ)+2:=by
    have hnat:=u8v BinaryIRSProfile.domain Az wY (W_F-2*(wY-1)) f2 P
     (fun i=> 2*k i-2) hPdeg (by omega) hf2_P_ne (fun i hi=> by rw[hagree i hi];exact (hords_all i).2)
    have hQ:((∑ i∈Az,(2*k i-2):ℕ):ℚ)≤((W_F-2*(wY-1):ℕ):ℚ):=by exact_mod_cast hnat
    rw[Nat.cast_sum,Nat.cast_sub (by omega),Nat.cast_mul,Nat.cast_sub (by omega),Nat.cast_ofNat,Nat.cast_one] at hQ
    have heq:((W_F:ℚ)/(wY:ℚ)-2)*(wY:ℚ)+2=(W_F:ℚ)-2*((wY:ℚ)-1):=by
-    field_simp[hwYQ.ne'];ring
-   linarith
+    linear_combination div_mul_cancel₀ (W_F:ℚ) hwYQ.ne'
+   linarith only[hQ,heq]
   have hlc1_sum:(∑ i:Idx,((2*k i-1-c.d1:ℕ):ℚ)) ≤
     ((W_F:ℚ)/(wY:ℚ)-1-(c.d1:ℚ))*(wY:ℚ)+1:=by
    rw[hcd1]
@@ -210,8 +210,8 @@ theorem uBOw {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
    rw[Nat.cast_sum,Nat.cast_sub (by omega),Nat.cast_sub (by omega),Nat.cast_sub (by omega),
     Nat.cast_mul,Nat.cast_one] at hQ
    have heq:((W_F:ℚ)/(wY:ℚ)-1-(d1:ℚ))*(wY:ℚ)+1 =
-     (W_F:ℚ)-((wY:ℚ)-1)-(d1:ℚ)*(wY:ℚ):=by field_simp[hwYQ.ne'];ring
-   linarith
+     (W_F:ℚ)-((wY:ℚ)-1)-(d1:ℚ)*(wY:ℚ):=by linear_combination div_mul_cancel₀ (W_F:ℚ) hwYQ.ne'
+   linarith only[hQ,heq]
   have hlc2_sum:(∑ i:Idx,((2*k i-2-c.d2:ℕ):ℚ)) ≤
     ((W_F:ℚ)/(wY:ℚ)-2-(c.d2:ℚ))*(wY:ℚ)+2:=by
    rw[hcd2]
@@ -221,8 +221,8 @@ theorem uBOw {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
    rw[Nat.cast_sum,Nat.cast_sub (by omega),Nat.cast_sub (by omega),Nat.cast_mul,
     Nat.cast_sub (by omega),Nat.cast_mul,Nat.cast_ofNat,Nat.cast_one] at hQ
    have heq:((W_F:ℚ)/(wY:ℚ)-2-(d2:ℚ))*(wY:ℚ)+2 =
-     (W_F:ℚ)-2*((wY:ℚ)-1)-(d2:ℚ)*(wY:ℚ):=by field_simp[hwYQ.ne'];ring
-   linarith
+     (W_F:ℚ)-2*((wY:ℚ)-1)-(d2:ℚ)*(wY:ℚ):=by linear_combination div_mul_cancel₀ (W_F:ℚ) hwYQ.ne'
+   linarith only[hQ,heq]
   have hres_sum:1≤ c.d1∧2≤ c.d2 →
     (∑ i:Idx,(ug0 c.d1 (2*k i-1) c.d2 (2*k i-2):ℚ)) ≤
      ((c.d2:ℚ)*((W_F:ℚ)/(wY:ℚ)-1)+(c.d1:ℚ)*((W_F:ℚ)/(wY:ℚ)-2) -
@@ -279,8 +279,8 @@ theorem uBOw {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
    have heq:((d2:ℚ)*((W_F:ℚ)/(wY:ℚ)-1)+(d1:ℚ)*((W_F:ℚ)/(wY:ℚ)-2) -
      (d1:ℚ)*(d2:ℚ))*(wY:ℚ)+((d2:ℚ)+2*(d1:ℚ)) =
      (d2:ℚ)*((W_F:ℚ)-((wY:ℚ)-1))+(d1:ℚ)*((W_F:ℚ)-2*((wY:ℚ)-1)) -
-      (d1:ℚ)*(d2:ℚ)*(wY:ℚ):=by field_simp[hwYQ.ne'];ring
-   linarith [hQ,heq]
+      (d1:ℚ)*(d2:ℚ)*(wY:ℚ):=by linear_combination ((d2:ℚ)+(d1:ℚ))*div_mul_cancel₀ (W_F:ℚ) hwYQ.ne'
+   linarith only[hQ,heq]
   by_cases recover:uje.uAXe c=true
   ·exact Or.inr (uje.uDhZ c W_F d1 d2 k Az recover hcd1 hc_lo hc_hi hAz hf1_sum hlc1_sum)
   have hchk:ukI.uAD5 c=true:=by
@@ -383,8 +383,8 @@ theorem uBOw {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
    dsimp[cgVal]
    have heq:(W_F:ℚ)/(wY:ℚ)-((max (2+(d2-dg)) (1+(d1-dg)):ℕ):ℚ)+2/(wY:ℚ) =
      ((W_F:ℚ)+2-((max (2+(d2-dg)) (1+(d1-dg)):ℕ):ℚ)*(wY:ℚ))/(wY:ℚ):=by
-    field_simp[hwYQ.ne'];ring
-   rw[heq];exact div_le_div_of_nonneg_right (by linarith) hwYQ.le
+    rw[sub_div,add_div,mul_div_cancel_right₀ _ hwYQ.ne'];ring
+   rw[heq];exact div_le_div_of_nonneg_right (by linarith only[hQ]) hwYQ.le
   set rr:Idx→ℕ:=fun i=> min (2*k i) (biMult (BinaryIRSProfile.domain i) (y i) g)
   have hrr_le: ∀ i,rr i≤2*k i:=fun i=> Nat.min_le_left _ _
   have hbm_g: ∀ i,biMultGE (BinaryIRSProfile.domain i) (y i) g (rr i):=fun i=>
@@ -412,8 +412,8 @@ theorem uBOw {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
    rw[Nat.cast_sum,Nat.cast_sub (by omega),Nat.cast_sub (by omega),Nat.cast_sub (by omega),Nat.cast_one] at hQ
    dsimp[cgVal]
    have heq:((W_F:ℚ)/(wY:ℚ)-1-(W_g:ℚ)/(wY:ℚ))*(wY:ℚ)+1 =
-     (W_F:ℚ)-((wY:ℚ)-1)-(W_g:ℚ):=by field_simp[hwYQ.ne'];ring
-   linarith
+     (W_F:ℚ)-((wY:ℚ)-1)-(W_g:ℚ):=by linear_combination div_mul_cancel₀ (W_F:ℚ) hwYQ.ne'-div_mul_cancel₀ (W_g:ℚ) hwYQ.ne'
+   linarith only[hQ,heq]
   have hh2_sum:(∑ i∈Az,((2*k i-2-rr i:ℕ):ℚ))≤((W_F:ℚ)/(wY:ℚ)-2-cgVal)*(wY:ℚ)+2:=by
    have hnat:=u8v BinaryIRSProfile.domain Az wY (W_F-2*(wY-1)-W_g) h2 P
     (fun i=> 2*k i-2-rr i) hPdeg (by omega) hh2_P_ne
@@ -423,8 +423,8 @@ theorem uBOw {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
     Nat.cast_sub (by omega),Nat.cast_ofNat,Nat.cast_one] at hQ
    dsimp[cgVal]
    have heq:((W_F:ℚ)/(wY:ℚ)-2-(W_g:ℚ)/(wY:ℚ))*(wY:ℚ)+2 =
-     (W_F:ℚ)-2*((wY:ℚ)-1)-(W_g:ℚ):=by field_simp[hwYQ.ne'];ring
-   linarith
+     (W_F:ℚ)-2*((wY:ℚ)-1)-(W_g:ℚ):=by linear_combination div_mul_cancel₀ (W_F:ℚ) hwYQ.ne'-div_mul_cancel₀ (W_g:ℚ) hwYQ.ne'
+   linarith only[hQ,heq]
   have hlcg_sum:(∑ i:Idx,((ul8.charge d2 dg d1 (rr i)):ℚ))≤(cgVal-(dg:ℚ))*(wY:ℚ):=by
    have hnat:(∑ i:Idx,ul8.charge d2 dg d1 (rr i))≤ W_g-dg*wY:=by
     by_cases shape:d2=8∧dg=8∧d1=9
@@ -440,8 +440,8 @@ theorem uBOw {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
    have hQ:((∑ i:Idx,(ul8.charge d2 dg d1 (rr i)):ℕ):ℚ)≤((W_g-dg*wY:ℕ):ℚ):=by exact_mod_cast hnat
    rw[Nat.cast_sum,Nat.cast_sub hWg_lo,Nat.cast_mul] at hQ
    dsimp[cgVal];have heq:((W_g:ℚ)/(wY:ℚ)-(dg:ℚ))*(wY:ℚ)=(W_g:ℚ)-(dg:ℚ)*(wY:ℚ):=by
-    field_simp[hwYQ.ne']
-   linarith
+    linear_combination div_mul_cancel₀ (W_g:ℚ) hwYQ.ne'
+   linarith only[hQ,heq]
   have hlch1_sum:(∑ i:Idx,((2*k i-1-rr i-(d1-dg):ℕ):ℚ)) ≤
     ((W_F:ℚ)/(wY:ℚ)-1-cgVal-((d1-dg:ℕ):ℚ))*(wY:ℚ)+1:=by
    have hnat:=hsum_lc h1 hh1_ne (W_F-(wY-1)-W_g) (by omega) (fun i=> 2*k i-1-rr i) hbm_h1
@@ -453,8 +453,8 @@ theorem uBOw {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
    dsimp[cgVal]
    have heq:((W_F:ℚ)/(wY:ℚ)-1-(W_g:ℚ)/(wY:ℚ)-((d1-dg:ℕ):ℚ))*(wY:ℚ)+1 =
      (W_F:ℚ)-((wY:ℚ)-1)-(W_g:ℚ)-((d1-dg:ℕ):ℚ)*(wY:ℚ):=by
-    field_simp[hwYQ.ne'];ring
-   linarith
+    linear_combination div_mul_cancel₀ (W_F:ℚ) hwYQ.ne'-div_mul_cancel₀ (W_g:ℚ) hwYQ.ne'
+   linarith only[hQ,heq]
   have hlch2_sum:(∑ i:Idx,((2*k i-2-rr i-(d2-dg):ℕ):ℚ)) ≤
     ((W_F:ℚ)/(wY:ℚ)-2-cgVal-((d2-dg:ℕ):ℚ))*(wY:ℚ)+2:=by
    have hnat:=hsum_lc h2 hh2_ne (W_F-2*(wY-1)-W_g) (by omega) (fun i=> 2*k i-2-rr i) hbm_h2
@@ -466,8 +466,8 @@ theorem uBOw {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
    dsimp[cgVal]
    have heq:((W_F:ℚ)/(wY:ℚ)-2-(W_g:ℚ)/(wY:ℚ)-((d2-dg:ℕ):ℚ))*(wY:ℚ)+2 =
      (W_F:ℚ)-2*((wY:ℚ)-1)-(W_g:ℚ)-((d2-dg:ℕ):ℚ)*(wY:ℚ):=by
-    field_simp[hwYQ.ne'];ring
-   linarith
+    linear_combination div_mul_cancel₀ (W_F:ℚ) hwYQ.ne'-div_mul_cancel₀ (W_g:ℚ) hwYQ.ne'
+   linarith only[hQ,heq]
   have hrh_sum:1≤ d1-dg∧2≤ d2-dg →
     (∑ i:Idx,(ug0 (d1-dg) (2*k i-1-rr i) (d2-dg) (2*k i-2-rr i):ℚ)) ≤
      (((d2-dg:ℕ):ℚ)*((W_F:ℚ)/(wY:ℚ)-1-cgVal) +
@@ -509,8 +509,9 @@ theorem uBOw {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
      (((d2-dg:ℕ):ℚ)+2*((d1-dg:ℕ):ℚ)) =
      ((d2-dg:ℕ):ℚ)*((W_F:ℚ)-((wY:ℚ)-1)-(W_g:ℚ)) +
      ((d1-dg:ℕ):ℚ)*((W_F:ℚ)-2*((wY:ℚ)-1)-(W_g:ℚ)) -
-     ((d1-dg:ℕ):ℚ)*((d2-dg:ℕ):ℚ)*(wY:ℚ):=by field_simp[hwYQ.ne'];ring
-   linarith [hQ,heq]
+     ((d1-dg:ℕ):ℚ)*((d2-dg:ℕ):ℚ)*(wY:ℚ):=by
+    linear_combination (((d2-dg:ℕ):ℚ)+((d1-dg:ℕ):ℚ))*(div_mul_cancel₀ (W_F:ℚ) hwYQ.ne'-div_mul_cancel₀ (W_g:ℚ) hwYQ.ne')
+   linarith only[hQ,heq]
   have hrf0_std: ∀ (mode:ℕ),mode=0∨mode=1 →
     (∑ i:Idx,(uja mode dg dStar (k i) (rr i):ℚ)) ≤
      ((dg:ℚ)*((W_F:ℚ)/(wY:ℚ)-(dStar:ℚ))+(dStar:ℚ)*cgVal)*(wY:ℚ):=by
@@ -583,8 +584,8 @@ theorem uBOw {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
    dsimp[cgVal]
    have heq:((dg:ℚ)*((W_F:ℚ)/(wY:ℚ)-(dStar:ℚ))+(dStar:ℚ)*((W_g:ℚ)/(wY:ℚ)))*(wY:ℚ) =
      (dg:ℚ)*(W_F:ℚ)+(dStar:ℚ)*(W_g:ℚ)-(dg:ℚ)*(dStar:ℚ)*(wY:ℚ):=by
-    field_simp[hwYQ.ne'];ring
-   linarith
+    linear_combination (dg:ℚ)*div_mul_cancel₀ (W_F:ℚ) hwYQ.ne'+(dStar:ℚ)*div_mul_cancel₀ (W_g:ℚ) hwYQ.ne'
+   linarith only[hQ,heq]
   have hrf0_2A:(∀ j i,(gPrim.coeff j).coeff i≠0→i % 2=0∧j % 2=0) →
     dStar=11 →
     (∑ i:Idx,(uja 3 dg 10 (k i) (rr i):ℚ)) ≤
@@ -689,8 +690,8 @@ theorem uBOw {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
    dsimp[cgVal]
    have heq:((dg:ℚ)*((W_F:ℚ)/(wY:ℚ)-10)+10*((W_g:ℚ)/(wY:ℚ)))*(wY:ℚ) =
      (dg:ℚ)*(W_F:ℚ)+10*(W_g:ℚ)-(dg:ℚ)*10*(wY:ℚ):=by
-    field_simp[hwYQ.ne'];ring
-   linarith
+    linear_combination (dg:ℚ)*div_mul_cancel₀ (W_F:ℚ) hwYQ.ne'+10*div_mul_cancel₀ (W_g:ℚ) hwYQ.ne'
+   linarith only[hQ,heq]
   have hfinish_t3: ∀ c∈u6R,c.d2=d2→ c.dg=dg→ c.d1=d1→ ujj c=true →
     (c.cLoNum:ℚ)/(c.cLoDen:ℚ)≤(W_F:ℚ)/(wY:ℚ) →
     (W_F:ℚ)/(wY:ℚ)≤(c.cHiNum:ℚ)/(c.cHiDen:ℚ) →

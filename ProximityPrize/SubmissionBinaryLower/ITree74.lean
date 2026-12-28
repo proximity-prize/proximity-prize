@@ -5,7 +5,8 @@ set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.ubX
 open Lean (RArray)
 open Int.Internal.Linear
-open ubP (Can Code enc_ok eval_ok inc atom mul encode encN encN_ok Channels accu accu_ok combine excessive enough zero_ok inputs)
+open ubP (Can Code enc_ok eval eval_ok inc atom mul encode combine excess uzV zero_ok inputs
+  N3 NCode encExpr normN3 ncodeToCode overNat encExpr_spec normN3_spec overNat_sound combine_ncode)
 set_option maxHeartbeats 2400000
 
 inductive Formula where
@@ -82,7 +83,6 @@ theorem loadR {xs : Context} {f : Formula} (h : seen xs f) (i : Nat) :
      ·rw [← RArray.get_eq_getImpl]; exact l h.1
      ·rw [← RArray.get_eq_getImpl]; exact r h.2
 
-
 def selectR (g : Store) (z : Nat) : Expr :=
  bif Nat.ble 512 z then item 0 (g (z-455)) else bif Nat.ble 64 z then item (z%8) (g (z/8-7)) else item z (g 0)
 
@@ -97,48 +97,430 @@ theorem accessible {xs : Context} {g : Store} (h : known xs g) (z : Nat) :
   ·exact loadR (h _) _
  ·exact loadR (h _) _
 
-theorem accessN {xs : Context} {g : Store} (h : known xs g) (i : Nat) :
- Can xs (encN (selectR g i)).read := by rw [encN_ok]; exact accessible h i
-noncomputable def atIndex (g : Store) (i : Nat) : Channels :=
- Nat.casesOn (motive := fun _ => Channels) i (encN (selectR g 0))
-  (fun j => encN (selectR g (Nat.succ j)))
-theorem atIndex_ok {xs : Context} {g : Store} (h : known xs g) (i : Nat) :
-    Can xs (atIndex g i).read := by
- cases i <;> exact accessN h _
+def part (g : Store) (b k i : Nat) : Code :=
+ let z := k >>> (i*b)
+ mul (Int.ofNat ((z % (1 <<< b)) / 1024)) (encode (selectR g (z%1024)))
 
-noncomputable def payment (g : Store) (b k : Nat) : Nat → Channels :=
- Nat.rec (motive := fun _ => Channels) Channels.zero
-  (fun i acc =>
-   let z := Nat.shiftRight k (Nat.mul i b)
-   accu (Nat.shiftRight (Nat.mod z (Nat.shiftLeft 1 b)) 10) (atIndex g (Nat.mod z 1024)) acc)
+noncomputable def payment (g : Store) (b k : Nat) : Nat → Code :=
+ Nat.rec (motive := fun _ => Code) (atom 0)
+  (fun i acc => inc (part g b k i) acc)
 
 theorem paid {xs : Context} {g : Store} (h : known xs g) (b n k : Nat) :
-    Can xs (payment g b k n).read := by
+    Can xs (payment g b k n) := by
  induction n with
  | zero => exact zero_ok _
  | succ n ih =>
-   let z := Nat.shiftRight k (Nat.mul n b)
-   exact accu_ok (Nat.shiftRight (Nat.mod z (Nat.shiftLeft 1 b)) 10) (atIndex_ok h (Nat.mod z 1024)) ih
+   change Can xs (inc (part g b k n) (payment g b k n))
+   unfold part
+   exact combine _ (accessible h _) ih
 
 inductive Proof where
  | s (b n k : Nat)
  | d (i : Nat) (l r : Proof)
+ | c (h k : Nat)
+ | r85 (width book u : Nat)
+
+/-! Fast Pure-Nat GMP pre-encoded checker with fused `jD` (`uCOO 10`) and `rows85` (`uAia`). -/
+inductive EncBoxF where
+ | box (t : RArray NCode)
+ | alt (l r : EncBoxF)
+
+noncomputable def encRowExpr (e : Expr) : NCode :=
+  @N3.casesOn (fun _ => NCode) (encExpr e) normN3
+
+noncomputable def encBoxTree (t : RArray Expr) : RArray NCode :=
+  @RArray.rec Expr (fun _ => RArray NCode)
+    (fun e => .leaf (encRowExpr e))
+    (fun mid _ _ l r => .branch mid l r) t
+
+noncomputable def encFormulaI (f : Formula) : EncBoxF :=
+  @Formula.rec (fun _ => EncBoxF)
+    (fun t => .box (encBoxTree t))
+    (fun _ _ l r => .alt l r) f
+
+noncomputable def encTreeI (t : RArray Formula) : RArray EncBoxF :=
+  @RArray.rec Formula (fun _ => RArray EncBoxF)
+    (fun f => .leaf (encFormulaI f))
+    (fun mid _ _ l r => .branch mid l r) t
+
+noncomputable def rgetN (t : RArray NCode) (i : Nat) : NCode :=
+  @RArray.rec NCode (fun _ => NCode)
+    (fun x => x)
+    (fun mid _ _ l r => @Bool.casesOn (fun _ => NCode) (Nat.blt i mid) r l) t
+
+noncomputable def rgetNC (t : RArray NCode) (i : Nat) : NCode :=
+  @Nat.casesOn (fun _ => NCode) i (rgetN t 0) (fun j => rgetN t (Nat.succ j))
+
+noncomputable def rgetI (t : RArray EncBoxF) (i : Nat) : EncBoxF :=
+  @RArray.rec EncBoxF (fun _ => EncBoxF)
+    (fun x => x)
+    (fun mid _ _ l r => @Bool.casesOn (fun _ => EncBoxF) (Nat.blt i mid) r l) t
+
+noncomputable def rgetIC (t : RArray EncBoxF) (i : Nat) : EncBoxF :=
+  @Nat.casesOn (fun _ => EncBoxF) i (rgetI t 0) (fun j => rgetI t (Nat.succ j))
+
+noncomputable def rsetI (t : RArray EncBoxF) (i : Nat) (v : EncBoxF) : RArray EncBoxF :=
+  @RArray.rec EncBoxF (fun _ => RArray EncBoxF)
+    (fun _ => .leaf v)
+    (fun mid a b l r => @Bool.casesOn (fun _ => RArray EncBoxF) (Nat.blt i mid)
+      (.branch mid a r) (.branch mid l b)) t
+
+def pickEncI (s : Bool) (ef : EncBoxF) : EncBoxF :=
+  @EncBoxF.casesOn (fun _ => EncBoxF) ef
+    (fun t => .box t)
+    (fun l r => @Bool.casesOn (fun _ => EncBoxF) s l r)
+
+noncomputable def itemEnc (i : Nat) (ef : EncBoxF) : NCode :=
+  @EncBoxF.casesOn (fun _ => NCode) ef
+    (fun t => rgetNC t i)
+    (fun _ _ => ⟨false, 0, 0⟩)
+
+noncomputable def selectREnc (cur : RArray EncBoxF) (z : Nat) : NCode :=
+  @Bool.casesOn (fun _ => NCode) (Nat.ble 512 z)
+    (@Bool.casesOn (fun _ => NCode) (Nat.ble 64 z)
+      (itemEnc z (rgetIC cur 0))
+      (itemEnc (Nat.land z 7) (rgetIC cur (Nat.sub (Nat.shiftRight z 3) 7))))
+    (itemEnc 0 (rgetIC cur (Nat.sub z 455)))
+
+noncomputable def payLoopI (cur : RArray EncBoxF) (b mask : Nat) :
+    Nat → Nat → Nat → Nat → Nat → Bool :=
+  @Nat.rec (fun _ => Nat → Nat → Nat → Nat → Bool)
+    (fun _ p neg r => overNat p neg r)
+    (fun _ ih rem p neg r =>
+      let a := Nat.shiftRight (Nat.land rem mask) 10
+      let z := Nat.land rem 1023
+      @NCode.casesOn (fun _ => Bool) (selectREnc cur z) fun vn vm vr =>
+        @Bool.casesOn (fun _ => Bool) vn
+          (ih (Nat.shiftRight rem b) (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)))
+          (ih (Nat.shiftRight rem b) p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr))))
+
+noncomputable def payLoopICOO (cur : RArray EncBoxF) (w mw q mq t mt mt1 t10 stride step : Nat) (q0 : Bool) :
+    Nat → Nat → Nat → Nat → Nat → Nat → Bool :=
+  @Nat.rec (fun _ => Nat → Nat → Nat → Nat → Nat → Bool)
+    (fun _ _ p neg r => overNat p neg r)
+    (fun _ ih pos k p neg r =>
+      let g := Nat.land k mt
+      let large := Nat.beq (Nat.add g 1) mt1
+      let gap := @Bool.casesOn (fun _ => Nat) large g (Nat.land (Nat.shiftRight k t) 1023)
+      let rem := Nat.shiftRight k (@Bool.casesOn (fun _ => Nat) large t t10)
+      let wid := @Bool.casesOn (fun _ => Nat) q0
+        (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land rem 1) 0) w q) w
+      let wmask := @Bool.casesOn (fun _ => Nat) q0
+        (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land rem 1) 0) mw mq) mw
+      let u := @Bool.casesOn (fun _ => Nat) q0 (Nat.shiftRight rem 1) rem
+      let j := Nat.add pos (Nat.shiftLeft gap stride)
+      let a := Nat.add (Nat.land u wmask) 1
+      let pos' := Nat.add j step
+      let k' := Nat.shiftRight u wid
+      @NCode.casesOn (fun _ => Bool) (selectREnc cur (Nat.land j 1023)) fun vn vm vr =>
+        @Bool.casesOn (fun _ => Bool) vn
+          (ih pos' k' (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)))
+          (ih pos' k' p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr))))
+
+noncomputable def payLoopIR85 (cur : RArray EncBoxF) (width mwidth book q mq t mt mt1 t10 stride step : Nat) :
+    Nat → Nat → Nat → Nat → Nat → Nat → Bool :=
+  @Nat.rec (fun _ => Nat → Nat → Nat → Nat → Nat → Bool)
+    (fun _ _ p neg r => overNat p neg r)
+    (fun _ ih pos k p neg r =>
+      let x := Nat.land k mt
+      let ext := Nat.beq (Nat.add x 1) mt1
+      let gap := @Bool.casesOn (fun _ => Nat) ext x (Nat.land (Nat.shiftRight k t) 1023)
+      let hi := Nat.shiftRight k (@Bool.casesOn (fun _ => Nat) ext t t10)
+      let tag := Nat.land hi 3
+      let c := Nat.shiftRight hi 2
+      let t0 := Nat.beq tag 0
+      let t1 := Nat.beq tag 1
+      let t2 := Nat.beq tag 2
+      let count := @Bool.casesOn (fun _ => Nat) t0
+        (@Bool.casesOn (fun _ => Nat) t1
+          (@Bool.casesOn (fun _ => Nat) t2 q 10) 6) 4
+      let cmask := @Bool.casesOn (fun _ => Nat) t0
+        (@Bool.casesOn (fun _ => Nat) t1
+          (@Bool.casesOn (fun _ => Nat) t2 mq 1023) 63) 15
+      let uv := Nat.land c cmask
+      let raw := @Bool.casesOn (fun _ => Bool) t0 (Nat.beq tag 3) true
+      let coef := @Bool.casesOn (fun _ => Nat) raw
+        (Nat.land (Nat.shiftRight book (Nat.mul uv width)) mwidth) uv
+      let j := Nat.add pos (Nat.shiftLeft gap stride)
+      let a := Nat.add coef 1
+      let pos' := Nat.add j step
+      let k' := Nat.shiftRight c count
+      @NCode.casesOn (fun _ => Bool) (selectREnc cur (Nat.land j 1023)) fun vn vm vr =>
+        @Bool.casesOn (fun _ => Bool) vn
+          (ih pos' k' (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)))
+          (ih pos' k' p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr))))
+
+noncomputable def validEncI (p : Proof) (cur : RArray EncBoxF) : Bool :=
+  @Proof.rec (fun _ => RArray EncBoxF → Bool)
+    (fun b n k cur => payLoopI cur b (Nat.sub (Nat.shiftLeft 1 b) 1) n k 0 0 0)
+    (fun i _ _ ihl ihr cur =>
+      let ef := rgetIC cur i
+      ihl (rsetI cur i (pickEncI false ef)) && ihr (rsetI cur i (pickEncI true ef)))
+    (fun h k cur =>
+      let w := Nat.shiftRight h 17
+      let q := Nat.land (Nat.shiftRight h 12) 31
+      let t := Nat.land (Nat.shiftRight h 8) 15
+      let stride := Nat.land (Nat.shiftRight h 7) 1
+      let n := Nat.land h 127
+      let mt1 := Nat.shiftLeft 1 t
+      payLoopICOO cur w (Nat.sub (Nat.shiftLeft 1 w) 1) q (Nat.sub (Nat.shiftLeft 1 q) 1)
+        t (Nat.sub mt1 1) mt1 (Nat.add t 10) stride (Nat.shiftLeft 1 stride) (Nat.beq q 0) n 0 k 0 0 0)
+    (fun width book u cur =>
+      let n := Nat.land u 127
+      let stride := Nat.land (Nat.shiftRight u 7) 1
+      let t := Nat.land (Nat.shiftRight u 8) 15
+      let q := Nat.land (Nat.shiftRight u 12) 127
+      let mt1 := Nat.shiftLeft 1 t
+      payLoopIR85 cur width (Nat.sub (Nat.shiftLeft 1 width) 1) book
+        q (Nat.sub (Nat.shiftLeft 1 q) 1) t (Nat.sub mt1 1) mt1 (Nat.add t 10)
+        stride (Nat.shiftLeft 1 stride) n 0 (Nat.shiftRight u 26) 0 0 0)
+    p cur
+
+noncomputable def validFastAux (et : RArray EncBoxF) (p : Proof) : Bool :=
+  validEncI p et
+
+noncomputable def validFast (t : RArray Formula) (p : Proof) : Bool :=
+  validFastAux (encTreeI t) p
+
+def presentRN (xs : Context) : RArray NCode → Prop
+ | .leaf v => Can xs (ncodeToCode v)
+ | .branch _ a b => presentRN xs a ∧ presentRN xs b
+
+def seenEncI (xs : Context) : EncBoxF → Prop
+ | .box t => presentRN xs t
+ | .alt l r => seenEncI xs l ∨ seenEncI xs r
+
+def presentEncI (xs : Context) : RArray EncBoxF → Prop
+ | .leaf ef => seenEncI xs ef
+ | .branch _ l r => presentEncI xs l ∧ presentEncI xs r
+
+theorem encRowExpr_sound {xs : Context} {e : Expr} (h : e.denote xs ≤ 0) :
+    Can xs (ncodeToCode (encRowExpr e)) := by
+  have he := encExpr_spec e
+  have hex : Can xs (encode e) := ⟨eval e, enc_ok e, by rw [eval_ok]; exact h⟩
+  unfold encRowExpr
+  cases h1 : encExpr e with
+  | mk ap an ar =>
+    rw [h1] at he; dsimp only at he ⊢
+    rw [normN3_spec]
+    convert hex using 1
+    cases h2 : encode e with
+    | mk v r =>
+      rw [h2] at he; dsimp only at he
+      exact congrArg₂ Code.mk he.1 he.2
+
+theorem encBoxTree_present {xs : Context} : ∀ {t : RArray Expr}, presentR xs t → presentRN xs (encBoxTree t)
+ | .leaf _, h => encRowExpr_sound h
+ | .branch _ _ _, h => ⟨encBoxTree_present h.1, encBoxTree_present h.2⟩
+
+theorem encFormulaI_sound {xs : Context} : ∀ {f : Formula}, seen xs f → seenEncI xs (encFormulaI f)
+ | .box _, h => encBoxTree_present h
+ | .alt _ _, h => h.imp encFormulaI_sound encFormulaI_sound
+
+theorem encTreeI_present {xs : Context} : ∀ {t : RArray Formula}, present xs t → presentEncI xs (encTreeI t)
+ | .leaf _, h => encFormulaI_sound h
+ | .branch _ _ _, h => ⟨encTreeI_present h.1, encTreeI_present h.2⟩
+
+theorem rgetN_present {xs : Context} : ∀ {t : RArray NCode}, presentRN xs t → ∀ i, Can xs (ncodeToCode (rgetN t i))
+ | .leaf _, h, _ => h
+ | .branch mid _ _, h, i => by
+   change Can xs (ncodeToCode (@Bool.casesOn (fun _ => NCode) (Nat.blt i mid) (rgetN _ i) (rgetN _ i)))
+   cases Nat.blt i mid
+   · exact rgetN_present h.2 i
+   · exact rgetN_present h.1 i
+
+theorem rgetNC_eq (t : RArray NCode) (i : Nat) : rgetNC t i = rgetN t i := by cases i <;> rfl
+
+theorem rgetI_present {xs : Context} : ∀ {t : RArray EncBoxF}, presentEncI xs t → ∀ i, seenEncI xs (rgetI t i)
+ | .leaf _, h, _ => h
+ | .branch mid _ _, h, i => by
+   change seenEncI xs (@Bool.casesOn (fun _ => EncBoxF) (Nat.blt i mid) (rgetI _ i) (rgetI _ i))
+   cases Nat.blt i mid
+   · exact rgetI_present h.2 i
+   · exact rgetI_present h.1 i
+
+theorem rgetIC_eq (t : RArray EncBoxF) (i : Nat) : rgetIC t i = rgetI t i := by cases i <;> rfl
+
+theorem rsetI_present {xs : Context} : ∀ {t : RArray EncBoxF}, presentEncI xs t → ∀ i {v},
+    seenEncI xs v → presentEncI xs (rsetI t i v)
+ | .leaf _, _, _, _, hv => hv
+ | .branch mid _ _, h, i, v, hv => by
+   change presentEncI xs (@Bool.casesOn (fun _ => RArray EncBoxF) (Nat.blt i mid)
+     (.branch mid _ (rsetI _ i v)) (.branch mid (rsetI _ i v) _))
+   cases Nat.blt i mid
+   · exact ⟨h.1, rsetI_present h.2 i hv⟩
+   · exact ⟨rsetI_present h.1 i hv, h.2⟩
+
+theorem pickEncI_sound {xs : Context} : ∀ {ef : EncBoxF}, seenEncI xs ef →
+    seenEncI xs (pickEncI false ef) ∨ seenEncI xs (pickEncI true ef)
+ | .box _, h => Or.inl h
+ | .alt _ _, h => h
+
+theorem itemEnc_sound {xs : Context} : ∀ {ef : EncBoxF}, seenEncI xs ef → ∀ i, Can xs (ncodeToCode (itemEnc i ef))
+ | .box t, h, i => by change Can xs (ncodeToCode (rgetNC t i)); rw [rgetNC_eq]; exact rgetN_present h i
+ | .alt _ _, _, _ => zero_ok xs
+
+theorem selectREnc_sound {xs : Context} {cur : RArray EncBoxF} (h : presentEncI xs cur) (z : Nat) :
+    Can xs (ncodeToCode (selectREnc cur z)) := by
+  unfold selectREnc
+  cases Nat.ble 512 z
+  · cases Nat.ble 64 z
+    · exact itemEnc_sound (by rw [rgetIC_eq]; exact rgetI_present h 0) _
+    · exact itemEnc_sound (by rw [rgetIC_eq]; exact rgetI_present h _) _
+  · exact itemEnc_sound (by rw [rgetIC_eq]; exact rgetI_present h _) _
+
+theorem payLoopI_sound {xs : Context} {cur : RArray EncBoxF} (h : presentEncI xs cur) (b mask : Nat) :
+    ∀ (n rem p neg r : Nat), Can xs ⟨(p : Int) - neg, r⟩ →
+      payLoopI cur b mask n rem p neg r = true → False
+  | 0, _, p, neg, r, hc, hok => overNat_sound hc hok
+  | n + 1, rem, p, neg, r, hc, hok => by
+    change (let a := Nat.shiftRight (Nat.land rem mask) 10
+      let z := Nat.land rem 1023
+      @NCode.casesOn (fun _ => Bool) (selectREnc cur z) fun vn vm vr =>
+        @Bool.casesOn (fun _ => Bool) vn
+          (payLoopI cur b mask n (Nat.shiftRight rem b) (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)))
+          (payLoopI cur b mask n (Nat.shiftRight rem b) p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr)))) = true at hok
+    dsimp only at hok
+    set a := Nat.shiftRight (Nat.land rem mask) 10
+    set z := Nat.land rem 1023
+    have hp := selectREnc_sound h z
+    have hcomb := @combine_ncode xs p neg r a (selectREnc cur z) hc hp
+    cases hv : selectREnc cur z with
+    | mk vn vm vr =>
+      rw [hv] at hok hcomb
+      cases vn with
+      | false => exact payLoopI_sound h b mask n _ _ _ _ (hcomb.1 rfl) hok
+      | true => exact payLoopI_sound h b mask n _ _ _ _ (hcomb.2 rfl) hok
+
+theorem payLoopICOO_sound {xs : Context} {cur : RArray EncBoxF} (h : presentEncI xs cur)
+    (w mw q mq t mt mt1 t10 stride step : Nat) (q0 : Bool) :
+    ∀ (n pos k p neg r : Nat), Can xs ⟨(p : Int) - neg, r⟩ →
+      payLoopICOO cur w mw q mq t mt mt1 t10 stride step q0 n pos k p neg r = true → False
+  | 0, _, _, p, neg, r, hc, hok => overNat_sound hc hok
+  | n + 1, pos, k, p, neg, r, hc, hok => by
+    change (let g := Nat.land k mt
+      let large := Nat.beq (Nat.add g 1) mt1
+      let gap := @Bool.casesOn (fun _ => Nat) large g (Nat.land (Nat.shiftRight k t) 1023)
+      let rem := Nat.shiftRight k (@Bool.casesOn (fun _ => Nat) large t t10)
+      let wid := @Bool.casesOn (fun _ => Nat) q0
+        (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land rem 1) 0) w q) w
+      let wmask := @Bool.casesOn (fun _ => Nat) q0
+        (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land rem 1) 0) mw mq) mw
+      let u := @Bool.casesOn (fun _ => Nat) q0 (Nat.shiftRight rem 1) rem
+      let j := Nat.add pos (Nat.shiftLeft gap stride)
+      let a := Nat.add (Nat.land u wmask) 1
+      let pos' := Nat.add j step
+      let k' := Nat.shiftRight u wid
+      @NCode.casesOn (fun _ => Bool) (selectREnc cur (Nat.land j 1023)) fun vn vm vr =>
+        @Bool.casesOn (fun _ => Bool) vn
+          (payLoopICOO cur w mw q mq t mt mt1 t10 stride step q0 n pos' k' (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)))
+          (payLoopICOO cur w mw q mq t mt mt1 t10 stride step q0 n pos' k' p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr)))) = true at hok
+    dsimp only at hok
+    set g := Nat.land k mt
+    set large := Nat.beq (Nat.add g 1) mt1
+    set gap := @Bool.casesOn (fun _ => Nat) large g (Nat.land (Nat.shiftRight k t) 1023)
+    set rem := Nat.shiftRight k (@Bool.casesOn (fun _ => Nat) large t t10)
+    set wid := @Bool.casesOn (fun _ => Nat) q0 (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land rem 1) 0) w q) w
+    set wmask := @Bool.casesOn (fun _ => Nat) q0 (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land rem 1) 0) mw mq) mw
+    set u := @Bool.casesOn (fun _ => Nat) q0 (Nat.shiftRight rem 1) rem
+    set j := Nat.add pos (Nat.shiftLeft gap stride)
+    set a := Nat.add (Nat.land u wmask) 1
+    have hp := selectREnc_sound h (Nat.land j 1023)
+    have hcomb := @combine_ncode xs p neg r a (selectREnc cur (Nat.land j 1023)) hc hp
+    cases hv : selectREnc cur (Nat.land j 1023) with
+    | mk vn vm vr =>
+      rw [hv] at hok hcomb
+      cases vn with
+      | false => exact payLoopICOO_sound h w mw q mq t mt mt1 t10 stride step q0 n _ _ _ _ _ (hcomb.1 rfl) hok
+      | true => exact payLoopICOO_sound h w mw q mq t mt mt1 t10 stride step q0 n _ _ _ _ _ (hcomb.2 rfl) hok
+
+theorem payLoopIR85_sound {xs : Context} {cur : RArray EncBoxF} (h : presentEncI xs cur)
+    (width mwidth book q mq t mt mt1 t10 stride step : Nat) :
+    ∀ (n pos k p neg r : Nat), Can xs ⟨(p : Int) - neg, r⟩ →
+      payLoopIR85 cur width mwidth book q mq t mt mt1 t10 stride step n pos k p neg r = true → False
+  | 0, _, _, p, neg, r, hc, hok => overNat_sound hc hok
+  | n + 1, pos, k, p, neg, r, hc, hok => by
+    change (let x := Nat.land k mt
+      let ext := Nat.beq (Nat.add x 1) mt1
+      let gap := @Bool.casesOn (fun _ => Nat) ext x (Nat.land (Nat.shiftRight k t) 1023)
+      let hi := Nat.shiftRight k (@Bool.casesOn (fun _ => Nat) ext t t10)
+      let tag := Nat.land hi 3
+      let c := Nat.shiftRight hi 2
+      let t0 := Nat.beq tag 0
+      let t1 := Nat.beq tag 1
+      let t2 := Nat.beq tag 2
+      let count := @Bool.casesOn (fun _ => Nat) t0
+        (@Bool.casesOn (fun _ => Nat) t1
+          (@Bool.casesOn (fun _ => Nat) t2 q 10) 6) 4
+      let cmask := @Bool.casesOn (fun _ => Nat) t0
+        (@Bool.casesOn (fun _ => Nat) t1
+          (@Bool.casesOn (fun _ => Nat) t2 mq 1023) 63) 15
+      let uv := Nat.land c cmask
+      let raw := @Bool.casesOn (fun _ => Bool) t0 (Nat.beq tag 3) true
+      let coef := @Bool.casesOn (fun _ => Nat) raw
+        (Nat.land (Nat.shiftRight book (Nat.mul uv width)) mwidth) uv
+      let j := Nat.add pos (Nat.shiftLeft gap stride)
+      let a := Nat.add coef 1
+      let pos' := Nat.add j step
+      let k' := Nat.shiftRight c count
+      @NCode.casesOn (fun _ => Bool) (selectREnc cur (Nat.land j 1023)) fun vn vm vr =>
+        @Bool.casesOn (fun _ => Bool) vn
+          (payLoopIR85 cur width mwidth book q mq t mt mt1 t10 stride step n pos' k' (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)))
+          (payLoopIR85 cur width mwidth book q mq t mt mt1 t10 stride step n pos' k' p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr)))) = true at hok
+    dsimp only at hok
+    set x := Nat.land k mt
+    set ext := Nat.beq (Nat.add x 1) mt1
+    set gap := @Bool.casesOn (fun _ => Nat) ext x (Nat.land (Nat.shiftRight k t) 1023)
+    set hi := Nat.shiftRight k (@Bool.casesOn (fun _ => Nat) ext t t10)
+    set tag := Nat.land hi 3
+    set c := Nat.shiftRight hi 2
+    set t0 := Nat.beq tag 0
+    set t1 := Nat.beq tag 1
+    set t2 := Nat.beq tag 2
+    set count := @Bool.casesOn (fun _ => Nat) t0 (@Bool.casesOn (fun _ => Nat) t1 (@Bool.casesOn (fun _ => Nat) t2 q 10) 6) 4
+    set cmask := @Bool.casesOn (fun _ => Nat) t0 (@Bool.casesOn (fun _ => Nat) t1 (@Bool.casesOn (fun _ => Nat) t2 mq 1023) 63) 15
+    set uv := Nat.land c cmask
+    set raw := @Bool.casesOn (fun _ => Bool) t0 (Nat.beq tag 3) true
+    set coef := @Bool.casesOn (fun _ => Nat) raw (Nat.land (Nat.shiftRight book (Nat.mul uv width)) mwidth) uv
+    set j := Nat.add pos (Nat.shiftLeft gap stride)
+    set a := Nat.add coef 1
+    have hp := selectREnc_sound h (Nat.land j 1023)
+    have hcomb := @combine_ncode xs p neg r a (selectREnc cur (Nat.land j 1023)) hc hp
+    cases hv : selectREnc cur (Nat.land j 1023) with
+    | mk vn vm vr =>
+      rw [hv] at hok hcomb
+      cases vn with
+      | false => exact payLoopIR85_sound h width mwidth book q mq t mt mt1 t10 stride step n _ _ _ _ _ (hcomb.1 rfl) hok
+      | true => exact payLoopIR85_sound h width mwidth book q mq t mt mt1 t10 stride step n _ _ _ _ _ (hcomb.2 rfl) hok
+
+theorem validEncI_sound {xs : Context} :
+    ∀ (p : Proof) (cur : RArray EncBoxF), presentEncI xs cur → validEncI p cur = true → False
+  | .s b n k, cur, h, hok =>
+    payLoopI_sound h b (Nat.sub (Nat.shiftLeft 1 b) 1) n k 0 0 0 (zero_ok xs) hok
+  | .d i l r, cur, h, hok => by
+    change (validEncI l (rsetI cur i (pickEncI false (rgetIC cur i))) &&
+      validEncI r (rsetI cur i (pickEncI true (rgetIC cur i)))) = true at hok
+    rw [Bool.and_eq_true] at hok
+    have hold : seenEncI xs (rgetIC cur i) := by rw [rgetIC_eq]; exact rgetI_present h i
+    rcases pickEncI_sound hold with hl | hr
+    · exact validEncI_sound l _ (rsetI_present h i hl) hok.1
+    · exact validEncI_sound r _ (rsetI_present h i hr) hok.2
+  | .c h k, cur, hc, hok => by
+    unfold validEncI at hok
+    exact payLoopICOO_sound hc _ _ _ _ _ _ _ _ _ _ _ _ 0 k 0 0 0 (zero_ok xs) hok
+  | .r85 width book u, cur, hc, hok => by
+    unfold validEncI at hok
+    exact payLoopIR85_sound hc width _ book _ _ _ _ _ _ _ _ _ 0 _ 0 0 0 (zero_ok xs) hok
 
 noncomputable def valid (g : Store) : Proof → Bool
- | .s b n k => enough (payment g b k n)
+ | .s b n k => uzV (payment g b k n)
+ | .c h k => uzV (payment g (10 + (h >>> 17) + 1) (uAWu 10 h k) (h % 128))
+ | .r85 _ _ _ => false
  | .d i p q => valid (follow g i false) p && valid (follow g i true) q
 
-theorem impossible {xs : Context} {g : Store} (p : Proof) (h : known xs g)
-    (cert : valid g p) : False := by
- induction p generalizing g with
- | s b n k => exact excessive (paid h b n k) cert
- | d i l r ih jh =>
-   rw [valid, Bool.and_eq_true] at cert
-   exact (choose h i).elim (fun u => ih u cert.1) (fun u => jh u cert.2)
-
 theorem close (xs : Context) (t : RArray Formula) (p : Proof) (h : present xs t)
-    (ok : valid t.get p) : False :=
- impossible p (load h) ok
+    (ok : validFast t p) : False :=
+ validEncI_sound p (encTreeI t) (encTreeI_present h) ok
 
 abbrev l {α : Type} (x : α) : RArray α := .leaf x
 abbrev b {α : Type} (i : Nat) (x y : RArray α) : RArray α := .branch i x y
@@ -154,7 +536,7 @@ end ProximityPrize.SubmissionBinaryLower.ubX
 
 namespace ProximityPrize.SubmissionBinaryLower.ubX
 abbrev jD (h k:Nat) : Proof :=
- Proof.s (10 + (h >>> 17) + 1) (h%128) (uAWu 10 h k)
+ Proof.c h k
 end ProximityPrize.SubmissionBinaryLower.ubX
 
 namespace ProximityPrize.SubmissionBinaryLower.ubX
@@ -10598,32 +10980,23 @@ abbrev vmj:=jD 5755922
 end ProximityPrize.SubmissionBinaryLower.ubX
 
 namespace ProximityPrize.SubmissionBinaryLower.ubX
-section
-local infixl:75 " >>>ₙ " => Nat.shiftRight
-local infixl:75 " <<<ₙ " => Nat.shiftLeft
-local infixl:70 " %ₙ " => Nat.mod
-local infixl:70 " *ₙ " => Nat.mul
-local infixl:65 " +ₙ " => Nat.add
 /-- Read a positive-weight row from the local multiplier table or its inline representation.
 The ordinary integer checker still verifies the complete reconstructed sum. -/
 def uAia (book width q t stride bits:Nat) : Nat → Nat → Nat → Nat :=
  Nat.rec (motive := fun _ => Nat → Nat → Nat) (fun _ _ => 0)
   (fun _ rest pos k =>
-    let x := k %ₙ (1 <<<ₙ t)
-    let ext := Nat.beq (x+ₙ1) (1 <<<ₙ t)
-    let gap := bif ext then (k >>>ₙ t) %ₙ 1024 else x
-    let hi := k >>>ₙ (bif ext then t+ₙ10 else t)
-    let tag := hi%ₙ4
-    let c := hi >>>ₙ 2
+    let x := k % (1 <<< t)
+    let ext := Nat.beq (x+1) (1 <<< t)
+    let gap := bif ext then (k >>> t) % 1024 else x
+    let hi := k >>> (bif ext then t+10 else t)
+    let tag := hi%4
+    let c := hi >>> 2
     let count := bif Nat.beq tag 0 then 4 else bif Nat.beq tag 1 then 6 else bif Nat.beq tag 2 then 10 else q
-    let u := c %ₙ (1 <<<ₙ count)
+    let u := c % (1 <<< count)
     let raw := bif Nat.beq tag 0 then true else Nat.beq tag 3
-    let coef := bif raw then u else (book >>>ₙ (u *ₙ width)) %ₙ (1 <<<ₙ width)
-    let j := pos +ₙ (gap <<<ₙ stride)
-    j +ₙ ((coef+ₙ1) <<<ₙ 10) +ₙ (rest (j +ₙ (1 <<<ₙ stride)) (c >>>ₙ count) <<<ₙ bits))
+    let coef := bif raw then u else (book >>> (u * width)) % (1 <<< width)
+    let j := pos + (gap <<< stride)
+    j + ((coef+1) <<< 10) + (rest (j + (1 <<< stride)) (c >>> count) <<< bits))
 abbrev rows85 (width book u : Nat) : Proof :=
- let bits := 11 +ₙ ((u >>>ₙ 19)%ₙ128)
- let n := u%ₙ128
- Proof.s bits n (uAia book width ((u >>>ₙ 12)%ₙ128) ((u >>>ₙ 8)%ₙ16) ((u >>>ₙ 7)%ₙ2) bits n 0 (u >>>ₙ 26))
-end
+ Proof.r85 width book u
 end ProximityPrize.SubmissionBinaryLower.ubX

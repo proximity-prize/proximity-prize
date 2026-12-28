@@ -27,7 +27,7 @@ namespace udl.Exc73
 section
 noncomputable def uhu {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q):Finset I:=
  Finset.univ.filter fun i=>f.k i=2∧i ∉ regular f
-def A48:ℕ:=1476980
+def A48:ℕ:=1476900
 noncomputable def ufJ {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (U:Finset I) (L:ℕ):ℕ:=
  9138*A48+392*(regular f).card+392*(uhu f).card+6262*L+2200*(three f).card+10384*(U).card-1
 noncomputable def ucC {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (U:Finset I) (i:I):ℕ:=
@@ -84,7 +84,7 @@ theorem un7 {u₀ u₁:I→K} {q:ℕ}
 end
 section
 theorem un6 {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
-  (U:Finset I) (u1:∀i∈U,f.k i=1) (kcap: ∀ i,f.k i≤3) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5609362)
+  (U:Finset I) (u1:∀i∈U,f.k i=1) (kcap: ∀ i,f.k i≤3) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5611670)
   (L:ℕ) (Az:Finset I) (low:L≤(Az.filter fun i=>f.k i=0).card) (many:A48≤ Az.card) (forced:three f ⊆ Az) (joint:U ⊆ Az)
   :
   ufJ f U L < ∑ i:I,if i∈Az then 2*ub7.fitted (f.k i) (ucC f U i) 7700 (9761) (i∈U) else 2*ufg f i:=by
@@ -131,12 +131,12 @@ def uj2 (u₀ u₁:I→K) (q:ℕ) (S:Finset K) (P:K→K[X]) (Az:K→Finset I):Pr
    (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
    2*(4569:ℤ)*((Az z).card-(A48:ℤ))≤390000000)
 def gateWitness (q:ℕ):CapWitness:=
- ⟨true,969,8959992043,175,135,428270,15296985212,(if q=1 then 24254880103 else 40862362906),0,0⟩
+ if q=1 then ⟨true,953,9799991296,160,135,428190,15299839649,25097733793,0,0⟩ else ⟨true,953,9799991296,160,135,428190,15299839649,42546643068,0,0⟩
 open ucb
 theorem pay47 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   {S:Finset K} {P:K→K[X]} {Az:K→Finset I}
   (paid:uj2 u₀ u₁ q S P Az):
-  FamilyPayment u₀ u₁ q S P Az (4283000000000000000*q):=by
+  FamilyPayment u₀ u₁ q S P Az (4284000000000000000*q):=by
  obtain ⟨Q,E,qn,qd,exc,ht,wt,van,deficit⟩:=paid
  have ticket:SliceTicket u₀ u₁ q (S \ E) P Az (4282999999900000000*q):=
   SliceTicket.lineOrder Q 4569 22337 (260092400*q) 24500000000 390000000
@@ -236,7 +236,7 @@ def uhF (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ):ℤ:=
  ueB q (W+11000*e) WF H n₀ n₁ n₃ nᵣ nₑ M dt o d
     + 2*ula q H M dt β-uky q H e β
 def ugR (t n₀ n₁ n₃ L M dt B o d e β E:ℕ):Prop:=
- 31609138046775+120384519*n₃+8807519647*o+555162605*d <
+ 31668855007735+120384519*n₃+8807519647*o+555162605*d <
  100000000*t+138041932*n₀+129266907*n₁+511442709*L+217246502*M+148387888*dt+81674*B+2298235*E+
   (if β=0 then 176774920*e+12129838*dt+32373060*M else 159070331*e)
 theorem u7U (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ)

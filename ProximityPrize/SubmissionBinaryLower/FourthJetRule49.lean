@@ -205,9 +205,9 @@ theorem at_three {p q:BiPoly L} (a:OrdinaryOrder q 5) (b:¬OrdinaryOrder q 6)
  | zero=> simpa using t
  | succ j=>rw[coeff_X_mul,a (i+1) j (by omega),add_zero] at t;exact t
 def bump (r k:ℕ):=20000000*(r-(45+21*(if k≤1 then 1 else 0)))
-theorem rate_cap (d:Deck L) (r k n:ℕ) {e:ℕ} (rate:Rate d n r e) (cap:45+21*(if k≤1 then 1 else 0)≤ r+e)
+theorem rate_cap (d:Deck L) (r k n:ℕ) {e:ℕ} (rate:Rate d n r e) (cap:45+21*(if k≤1 then 1 else 0)≤ r+e+(if n=3 then 8 else 0))
   (low:k≤3) (shape:n=2*k-1∨n=2*k) (t:n≤5):
-  d.cost+bump (r+e) k+3050000000*(if k=0 then 1 else 0)+1420000000*(if k=1 then 1 else 0)≤
+  d.cost+bump (r+e+(if n=3 then 8 else 0)) k+3050000000*(if k=0 then 1 else 0)+1420000000*(if k=1 then 1 else 0)≤
    10000^2*r+3870250000+3229750000*(if 3≤ k then 1 else 0):=by
  have a:(n=0)↔k=0:=by omega
  have b:(n=1∨n=2)↔k=1:=by omega
@@ -234,9 +234,9 @@ theorem earn_cap (r d c k n:ℕ) (low:k≤3) (shape:n=2*k-1∨n=2*k) (t:n≤5)
  split_ifs at *<;> omega
 theorem Shift.strong [Infinite L] {p q:BiPoly L} {x y:L} (s:Shift p q x y) (B k n:ℕ)
   (a:At (shiftBi x y p) (shiftBi x y q) k n) (low:k≤3)
-  {bon:ℕ} (cap:45+21*(if k≤1 then 1 else 0)≤(resultant p q 5 4).rootMultiplicity x+bon)
+  {bon:ℕ} (cap:45+21*(if k≤1 then 1 else 0)≤(resultant p q 5 4).rootMultiplicity x+bon+(if n=3 then 8 else 0))
   (force:k=3→∀P:L[X],p.eval P=q.eval P*P.derivative→ P.eval x=y) (check:Shift.uAC5 p q x y n B bon):
-  ∃d:Deck L,d.cost+bump ((resultant p q 5 4).rootMultiplicity x+bon) k+
+  ∃d:Deck L,d.cost+bump ((resultant p q 5 4).rootMultiplicity x+bon+(if n=3 then 8 else 0)) k+
    3050000000*(if k=0 then 1 else 0)+1420000000*(if k=1 then 1 else 0)≤
    10000^2*(resultant p q 5 4).rootMultiplicity x+3870250000+3229750000*(if 3≤ k then 1 else 0) ∧
    (k=2→ [y]∈d.keys∧d.wt [y]=70500) ∧

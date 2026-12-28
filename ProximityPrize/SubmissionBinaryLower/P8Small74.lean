@@ -1,9 +1,17 @@
 import ProximityPrize.SubmissionBinaryLower.TreePack85
 import ProximityPrize.SubmissionBinaryLower.LightIdentity54
 import ProximityPrize.SubmissionBinaryLower.IntSum73
-local macro "om955" xs:ident* : tactic => `(tactic| (clear * - $xs*; omega))
 set_option Elab.async false
 set_option linter.all false
+-- P8_FAST_CUTS_V1
+private theorem _p8l74_c0 (x : ℤ) : 0 ≤ (-1)+(-x) ∨ 0 ≤ x := by omega
+private theorem _p8l74_c1 (x : ℤ) : 0 ≤ (-x) ∨ 0 ≤ (-1)+x := by omega
+private theorem _p8l74_ck (a b x : ℤ) (h : a + b = -1) : 0 ≤ a+(-x) ∨ 0 ≤ b+x := by omega
+private theorem _p8l74_dm2 (x : ℤ) : 0 ≤ 1+(2)*(x/2)+(-x) := by omega
+private theorem _p8l74_dp2 (x : ℤ) : 0 ≤ (-2)*(x/2)+x := by omega
+private theorem _p8l74_dm4 (x : ℤ) : 0 ≤ 3+(4)*(x/4)+(-x) := by omega
+private theorem _p8l74_dm2p1 (x : ℤ) : 0 ≤ 1+x+(-2)*((x+1)/2) := by omega
+private theorem _p8l74_dp2p1 (x : ℤ) : 0 ≤ (-x)+(2)*((x+1)/2) := by omega
 namespace ProximityPrize.SubmissionBinaryLower.ugQ.ZPP8Small74
 open Lean (RArray)
 open Int.Internal.Linear
@@ -423,59 +431,38 @@ theorem row (n:TerminalPointNumbers) (pr:TerminalPointRows .zero n)
   have aux:=pr.zero_resultant rfl;clear * - aux;try simp only [TerminalSiteKind.lowAllowance, TerminalSiteKind.isNode, TerminalPointNumbers.middlePayment, TerminalPointNumbers.halfPole] at aux
   omega
  have f41 : 0 ≤ 3+(2)*n.determinantRoot+n.firstDirection+(-n.secondNumerator) := by
-  (om955 sr)
+  clear * - sr;omega
  have f42 : 0 ≤ n.finalSource+(2)*n.terminalDenominator := by
-  (om955 rn)
+  clear * - rn;omega
  have f43 : 0 ≤ 1+n.determinantRoot := by
-  (om955 kn)
+  clear * - kn;omega
  have f44 : 0 ≤ (-1001)+(-88)*(n.leading/2)+(-101)*n.finalSource+(-700)*n.firstDirection+(-1576)*(n.secondNumerator/2)+(-300)*n.middle+(700)*n.secondNumerator+(-1226)*n.terminalDenominator := by
-  (om955 bad)
- have f45 : 0 ≤ 1+n.effectivePole+(-2)*((n.effectivePole+1)/2) := by
-  (om955)
- have f46 : 0 ≤ (-n.effectivePole)+(2)*((n.effectivePole+1)/2) := by
-  (om955)
+  clear * - bad;omega
+ have f45 : 0 ≤ 1+n.effectivePole+(-2)*((n.effectivePole+1)/2) := _p8l74_dm2p1 _
+ have f46 : 0 ≤ (-n.effectivePole)+(2)*((n.effectivePole+1)/2) := _p8l74_dp2p1 _
  have f47 : (0 ≤ (-(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1))) ∨ 0 ≤ (-1)+(-((n.effectivePole+1)/2))+(-n.middle)+(-(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1)))+n.wronskianOrder) := by
-  (om955)
+  clear * -;omega
  have f48 : 0 ≤ 1+(-2)*(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1))+1)/2)+(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1)) := by
-  (om955)
- have f49 : 0 ≤ 1+(2)*(n.leading/2)+(-n.leading) := by
-  (om955)
- have f50 : 0 ≤ (-2)*(n.secondNumerator/2)+n.secondNumerator := by
-  (om955)
- have f51 : 0 ≤ 1+(2)*(n.secondNumerator/2)+(-n.secondNumerator) := by
-  (om955)
- have f52 : (0 ≤ (-1)+(-(n.secondNumerator/2)) ∨ 0 ≤ (n.secondNumerator/2)) := by
-  (om955)
- have f53 : (0 ≤ (-n.initialSource) ∨ 0 ≤ (-1)+n.initialSource) := by
-  (om955)
- have f54 : (0 ≤ (-n.firstNumerator) ∨ 0 ≤ (-1)+n.firstNumerator) := by
-  (om955)
- have f55 : (0 ≤ (-1)+(-n.polarOrder) ∨ 0 ≤ n.polarOrder) := by
-  (om955)
- have f56 : (0 ≤ (-1)+(-n.firstDirection) ∨ 0 ≤ n.firstDirection) := by
-  (om955)
- have f57 : (0 ≤ 1+(-(n.leading/2)) ∨ 0 ≤ (-2)+(n.leading/2)) := by
-  (om955)
- have f58 : (0 ≤ (-1)+(-n.determinantRoot) ∨ 0 ≤ n.determinantRoot) := by
-  (om955)
- have f59 : (0 ≤ 1+(-(n.secondNumerator/2)) ∨ 0 ≤ (-2)+(n.secondNumerator/2)) := by
-  (om955)
- have f60 : (0 ≤ 1+(-n.crossOrder) ∨ 0 ≤ (-2)+n.crossOrder) := by
-  (om955)
- have f61 : (0 ≤ (-(n.secondNumerator/2)) ∨ 0 ≤ (-1)+(n.secondNumerator/2)) := by
-  (om955)
- have f62 : (0 ≤ (-3)+(-n.shiftedRoot) ∨ 0 ≤ 2+n.shiftedRoot) := by
-  (om955)
- have f63 : (0 ≤ (-(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1))+1)/2)) ∨ 0 ≤ (-1)+(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1))+1)/2)) := by
-  (om955)
- have f64 : (0 ≤ (-n.crossOrder) ∨ 0 ≤ (-1)+n.crossOrder) := by
-  (om955)
- have f65 : (0 ≤ 1+(-n.effectivePole) ∨ 0 ≤ (-2)+n.effectivePole) := by
-  (om955)
- have f66 : (0 ≤ (-((n.effectivePole+1)/2)) ∨ 0 ≤ (-1)+((n.effectivePole+1)/2)) := by
-  (om955)
- have f67 : (0 ≤ (-n.finalSource) ∨ 0 ≤ (-1)+n.finalSource) := by
-  (om955)
+  clear * -;omega
+ have f49 : 0 ≤ 1+(2)*(n.leading/2)+(-n.leading) := _p8l74_dm2 _
+ have f50 : 0 ≤ (-2)*(n.secondNumerator/2)+n.secondNumerator := _p8l74_dp2 _
+ have f51 : 0 ≤ 1+(2)*(n.secondNumerator/2)+(-n.secondNumerator) := _p8l74_dm2 _
+ have f52 : (0 ≤ (-1)+(-(n.secondNumerator/2)) ∨ 0 ≤ (n.secondNumerator/2)) := _p8l74_c0 _
+ have f53 : (0 ≤ (-n.initialSource) ∨ 0 ≤ (-1)+n.initialSource) := _p8l74_c1 _
+ have f54 : (0 ≤ (-n.firstNumerator) ∨ 0 ≤ (-1)+n.firstNumerator) := _p8l74_c1 _
+ have f55 : (0 ≤ (-1)+(-n.polarOrder) ∨ 0 ≤ n.polarOrder) := _p8l74_c0 _
+ have f56 : (0 ≤ (-1)+(-n.firstDirection) ∨ 0 ≤ n.firstDirection) := _p8l74_c0 _
+ have f57 : (0 ≤ 1+(-(n.leading/2)) ∨ 0 ≤ (-2)+(n.leading/2)) := _p8l74_ck 1 (-2) _ rfl
+ have f58 : (0 ≤ (-1)+(-n.determinantRoot) ∨ 0 ≤ n.determinantRoot) := _p8l74_c0 _
+ have f59 : (0 ≤ 1+(-(n.secondNumerator/2)) ∨ 0 ≤ (-2)+(n.secondNumerator/2)) := _p8l74_ck 1 (-2) _ rfl
+ have f60 : (0 ≤ 1+(-n.crossOrder) ∨ 0 ≤ (-2)+n.crossOrder) := _p8l74_ck 1 (-2) _ rfl
+ have f61 : (0 ≤ (-(n.secondNumerator/2)) ∨ 0 ≤ (-1)+(n.secondNumerator/2)) := _p8l74_c1 _
+ have f62 : (0 ≤ (-3)+(-n.shiftedRoot) ∨ 0 ≤ 2+n.shiftedRoot) := _p8l74_ck (-3) 2 _ rfl
+ have f63 : (0 ≤ (-(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1))+1)/2)) ∨ 0 ≤ (-1)+(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1))+1)/2)) := _p8l74_c1 _
+ have f64 : (0 ≤ (-n.crossOrder) ∨ 0 ≤ (-1)+n.crossOrder) := _p8l74_c1 _
+ have f65 : (0 ≤ 1+(-n.effectivePole) ∨ 0 ≤ (-2)+n.effectivePole) := _p8l74_ck 1 (-2) _ rfl
+ have f66 : (0 ≤ (-((n.effectivePole+1)/2)) ∨ 0 ≤ (-1)+((n.effectivePole+1)/2)) := _p8l74_c1 _
+ have f67 : (0 ≤ (-n.finalSource) ∨ 0 ≤ (-1)+n.finalSource) := _p8l74_c1 _
  exact cert (.branch 13 (.branch 6 (.branch 3 (.branch 1 (.leaf (n.leading/2)) (.branch 2 (.leaf n.crossOrder) (.leaf n.crossPolynomial))) (.branch 4 (.leaf n.determinant) (.branch 5 (.leaf n.determinantRoot) (.leaf n.effectivePole)))) (.branch 9 (.branch 7 (.leaf n.finalSource) (.branch 8 (.leaf n.firstCoefficient) (.leaf n.firstCompanion))) (.branch 11 (.branch 10 (.leaf n.firstDenominator) (.leaf n.firstDirection)) (.branch 12 (.leaf n.firstNumerator) (.leaf (n.secondNumerator/2)))))) (.branch 20 (.branch 16 (.branch 14 (.leaf ((n.effectivePole+1)/2)) (.branch 15 (.leaf n.initialSource) (.leaf n.leading))) (.branch 18 (.branch 17 (.leaf n.middle) (.leaf (((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1))+1)/2))) (.branch 19 (.leaf n.polarOrder) (.leaf (max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1)))))) (.branch 23 (.branch 21 (.leaf n.resultantDirection) (.branch 22 (.leaf n.secondCoefficient) (.leaf n.secondDenominator))) (.branch 25 (.branch 24 (.leaf n.secondNumerator) (.leaf n.shiftedRoot)) (.branch 26 (.leaf n.terminalDenominator) (.leaf n.wronskianOrder)))))) ⟨⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,f7⟩⟩⟩,⟨⟨⟨f8,f9⟩,⟨f10,f11⟩⟩,⟨⟨f12,f13⟩,⟨f14,⟨f15,f16⟩⟩⟩⟩⟩,⟨⟨⟨⟨f17,f18⟩,⟨f19,f20⟩⟩,⟨⟨f21,f22⟩,⟨f23,f24⟩⟩⟩,⟨⟨⟨f25,f26⟩,⟨f27,f28⟩⟩,⟨⟨f29,f30⟩,⟨f31,⟨f32,f33⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨f34,f35⟩,⟨f36,f37⟩⟩,⟨⟨f38,f39⟩,⟨f40,f41⟩⟩⟩,⟨⟨⟨f42,f43⟩,⟨f44,f45⟩⟩,⟨⟨f46,f47⟩,⟨f48,⟨f49,f50⟩⟩⟩⟩⟩,⟨⟨⟨⟨f51,f52⟩,⟨f53,f54⟩⟩,⟨⟨f55,f56⟩,⟨f57,f58⟩⟩⟩,⟨⟨⟨f59,f60⟩,⟨f61,f62⟩⟩,⟨⟨f63,f64⟩,⟨f65,⟨f66,f67⟩⟩⟩⟩⟩⟩⟩
 end Sm740zero
 namespace Sm740one
@@ -603,65 +590,42 @@ theorem row (n:TerminalPointNumbers) (pr:TerminalPointRows .one n)
   have aux:=pr.originY1 rfl;clear * - aux;try simp only [TerminalSiteKind.lowAllowance, TerminalSiteKind.isNode, TerminalPointNumbers.middlePayment, TerminalPointNumbers.halfPole] at aux
   omega
  have f37 : 0 ≤ 2+(2)*n.determinantRoot+n.firstDirection+(-n.secondNumerator) := by
-  (om955 sr)
+  clear * - sr;omega
  have f38 : 0 ≤ n.finalSource+(2)*n.terminalDenominator := by
-  (om955 rn)
+  clear * - rn;omega
  have f39 : 0 ≤ (-1185)+(-88)*(n.leading/2)+(-101)*n.finalSource+(-700)*n.firstDirection+(-1576)*(n.secondNumerator/2)+(-300)*n.middle+(700)*n.secondNumerator+(-1226)*n.terminalDenominator := by
-  (om955 bad)
- have f40 : 0 ≤ 1+n.effectivePole+(-2)*((n.effectivePole+1)/2) := by
-  (om955)
- have f41 : 0 ≤ (-n.effectivePole)+(2)*((n.effectivePole+1)/2) := by
-  (om955)
+  clear * - bad;omega
+ have f40 : 0 ≤ 1+n.effectivePole+(-2)*((n.effectivePole+1)/2) := _p8l74_dm2p1 _
+ have f41 : 0 ≤ (-n.effectivePole)+(2)*((n.effectivePole+1)/2) := _p8l74_dp2p1 _
  have f42 : 0 ≤ (max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1)) := by
-  (om955)
+  clear * -;omega
  have f43 : 0 ≤ 1+((n.effectivePole+1)/2)+n.middle+(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1))+(-n.wronskianOrder) := by
-  (om955)
+  clear * -;omega
  have f44 : (0 ≤ (-(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1))) ∨ 0 ≤ (-1)+(-((n.effectivePole+1)/2))+(-n.middle)+(-(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1)))+n.wronskianOrder) := by
-  (om955)
+  clear * -;omega
  have f45 : 0 ≤ 1+(-2)*(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1))+1)/2)+(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1)) := by
-  (om955)
- have f46 : 0 ≤ 1+(2)*(n.leading/2)+(-n.leading) := by
-  (om955)
- have f47 : 0 ≤ 1+(2)*(n.secondNumerator/2)+(-n.secondNumerator) := by
-  (om955)
- have f48 : (0 ≤ (-1)+(-(n.secondNumerator/2)) ∨ 0 ≤ (n.secondNumerator/2)) := by
-  (om955)
- have f49 : (0 ≤ (-(n.secondNumerator/2)) ∨ 0 ≤ (-1)+(n.secondNumerator/2)) := by
-  (om955)
- have f50 : (0 ≤ (-1)+(-n.determinantRoot) ∨ 0 ≤ n.determinantRoot) := by
-  (om955)
- have f51 : (0 ≤ (-1)+(-(n.leading/2)) ∨ 0 ≤ (n.leading/2)) := by
-  (om955)
- have f52 : (0 ≤ (-n.effectivePole) ∨ 0 ≤ (-1)+n.effectivePole) := by
-  (om955)
- have f53 : (0 ≤ (-((n.effectivePole+1)/2)) ∨ 0 ≤ (-1)+((n.effectivePole+1)/2)) := by
-  (om955)
- have f54 : (0 ≤ (-n.terminalDenominator) ∨ 0 ≤ (-1)+n.terminalDenominator) := by
-  (om955)
- have f55 : (0 ≤ (-n.determinantRoot) ∨ 0 ≤ (-1)+n.determinantRoot) := by
-  (om955)
- have f56 : (0 ≤ (-n.secondCoefficient) ∨ 0 ≤ (-1)+n.secondCoefficient) := by
-  (om955)
- have f57 : (0 ≤ (-1)+(-n.middle) ∨ 0 ≤ n.middle) := by
-  (om955)
- have f58 : (0 ≤ (-n.secondNumerator) ∨ 0 ≤ (-1)+n.secondNumerator) := by
-  (om955)
- have f59 : (0 ≤ (-n.crossPolynomial) ∨ 0 ≤ (-1)+n.crossPolynomial) := by
-  (om955)
- have f60 : (0 ≤ (-3)+(-n.firstCompanion) ∨ 0 ≤ 2+n.firstCompanion) := by
-  (om955)
- have f61 : (0 ≤ (-3)+(-n.firstDirection) ∨ 0 ≤ 2+n.firstDirection) := by
-  (om955)
- have f62 : (0 ≤ 1+(-(n.secondNumerator/2)) ∨ 0 ≤ (-2)+(n.secondNumerator/2)) := by
-  (om955)
- have f63 : (0 ≤ (-(n.leading/2)) ∨ 0 ≤ (-1)+(n.leading/2)) := by
-  (om955)
- have f64 : (0 ≤ (-n.firstNumerator) ∨ 0 ≤ (-1)+n.firstNumerator) := by
-  (om955)
- have f65 : (0 ≤ (-(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1))) ∨ 0 ≤ (-1)+(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1))) := by
-  (om955)
- have f66 : (0 ≤ (-3)+(-n.polarOrder) ∨ 0 ≤ 2+n.polarOrder) := by
-  (om955)
+  clear * -;omega
+ have f46 : 0 ≤ 1+(2)*(n.leading/2)+(-n.leading) := _p8l74_dm2 _
+ have f47 : 0 ≤ 1+(2)*(n.secondNumerator/2)+(-n.secondNumerator) := _p8l74_dm2 _
+ have f48 : (0 ≤ (-1)+(-(n.secondNumerator/2)) ∨ 0 ≤ (n.secondNumerator/2)) := _p8l74_c0 _
+ have f49 : (0 ≤ (-(n.secondNumerator/2)) ∨ 0 ≤ (-1)+(n.secondNumerator/2)) := _p8l74_c1 _
+ have f50 : (0 ≤ (-1)+(-n.determinantRoot) ∨ 0 ≤ n.determinantRoot) := _p8l74_c0 _
+ have f51 : (0 ≤ (-1)+(-(n.leading/2)) ∨ 0 ≤ (n.leading/2)) := _p8l74_c0 _
+ have f52 : (0 ≤ (-n.effectivePole) ∨ 0 ≤ (-1)+n.effectivePole) := _p8l74_c1 _
+ have f53 : (0 ≤ (-((n.effectivePole+1)/2)) ∨ 0 ≤ (-1)+((n.effectivePole+1)/2)) := _p8l74_c1 _
+ have f54 : (0 ≤ (-n.terminalDenominator) ∨ 0 ≤ (-1)+n.terminalDenominator) := _p8l74_c1 _
+ have f55 : (0 ≤ (-n.determinantRoot) ∨ 0 ≤ (-1)+n.determinantRoot) := _p8l74_c1 _
+ have f56 : (0 ≤ (-n.secondCoefficient) ∨ 0 ≤ (-1)+n.secondCoefficient) := _p8l74_c1 _
+ have f57 : (0 ≤ (-1)+(-n.middle) ∨ 0 ≤ n.middle) := _p8l74_c0 _
+ have f58 : (0 ≤ (-n.secondNumerator) ∨ 0 ≤ (-1)+n.secondNumerator) := _p8l74_c1 _
+ have f59 : (0 ≤ (-n.crossPolynomial) ∨ 0 ≤ (-1)+n.crossPolynomial) := _p8l74_c1 _
+ have f60 : (0 ≤ (-3)+(-n.firstCompanion) ∨ 0 ≤ 2+n.firstCompanion) := _p8l74_ck (-3) 2 _ rfl
+ have f61 : (0 ≤ (-3)+(-n.firstDirection) ∨ 0 ≤ 2+n.firstDirection) := _p8l74_ck (-3) 2 _ rfl
+ have f62 : (0 ≤ 1+(-(n.secondNumerator/2)) ∨ 0 ≤ (-2)+(n.secondNumerator/2)) := _p8l74_ck 1 (-2) _ rfl
+ have f63 : (0 ≤ (-(n.leading/2)) ∨ 0 ≤ (-1)+(n.leading/2)) := _p8l74_c1 _
+ have f64 : (0 ≤ (-n.firstNumerator) ∨ 0 ≤ (-1)+n.firstNumerator) := _p8l74_c1 _
+ have f65 : (0 ≤ (-(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1))) ∨ 0 ≤ (-1)+(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1))) := _p8l74_c1 _
+ have f66 : (0 ≤ (-3)+(-n.polarOrder) ∨ 0 ≤ 2+n.polarOrder) := _p8l74_ck (-3) 2 _ rfl
  exact cert (.branch 13 (.branch 6 (.branch 3 (.branch 1 (.leaf (n.leading/2)) (.branch 2 (.leaf n.crossOrder) (.leaf n.crossPolynomial))) (.branch 4 (.leaf n.determinant) (.branch 5 (.leaf n.determinantRoot) (.leaf n.effectivePole)))) (.branch 9 (.branch 7 (.leaf n.finalSource) (.branch 8 (.leaf n.firstCoefficient) (.leaf n.firstCompanion))) (.branch 11 (.branch 10 (.leaf n.firstDenominator) (.leaf n.firstDirection)) (.branch 12 (.leaf n.firstNumerator) (.leaf (n.secondNumerator/2)))))) (.branch 19 (.branch 16 (.branch 14 (.leaf ((n.effectivePole+1)/2)) (.branch 15 (.leaf n.initialSource) (.leaf n.leading))) (.branch 17 (.leaf n.middle) (.branch 18 (.leaf (((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1))+1)/2)) (.leaf n.polarOrder)))) (.branch 22 (.branch 20 (.leaf (max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1))) (.branch 21 (.leaf n.secondCoefficient) (.leaf n.secondDenominator))) (.branch 24 (.branch 23 (.leaf n.secondNumerator) (.leaf n.shiftedRoot)) (.branch 25 (.leaf n.terminalDenominator) (.leaf n.wronskianOrder)))))) ⟨⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,f7⟩⟩⟩,⟨⟨⟨f8,f9⟩,⟨f10,f11⟩⟩,⟨⟨f12,f13⟩,⟨f14,f15⟩⟩⟩⟩,⟨⟨⟨⟨f16,f17⟩,⟨f18,f19⟩⟩,⟨⟨f20,f21⟩,⟨f22,f23⟩⟩⟩,⟨⟨⟨f24,f25⟩,⟨f26,f27⟩⟩,⟨⟨f28,f29⟩,⟨f30,⟨f31,f32⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨f33,f34⟩,⟨f35,f36⟩⟩,⟨⟨f37,f38⟩,⟨f39,f40⟩⟩⟩,⟨⟨⟨f41,f42⟩,⟨f43,f44⟩⟩,⟨⟨f45,f46⟩,⟨f47,⟨f48,f49⟩⟩⟩⟩⟩,⟨⟨⟨⟨f50,f51⟩,⟨f52,f53⟩⟩,⟨⟨f54,f55⟩,⟨f56,f57⟩⟩⟩,⟨⟨⟨f58,f59⟩,⟨f60,f61⟩⟩,⟨⟨f62,f63⟩,⟨f64,⟨f65,f66⟩⟩⟩⟩⟩⟩⟩
 end Sm740one
 namespace Sm740three
@@ -756,17 +720,12 @@ theorem row (n:TerminalPointNumbers) (pr:TerminalPointRows .three n)
   have aux:=pr.three_effective_pole_cap rfl;clear * - aux;try simp only [TerminalSiteKind.lowAllowance, TerminalSiteKind.isNode, TerminalPointNumbers.middlePayment, TerminalPointNumbers.halfPole] at aux
   omega
  have f26 : 0 ≤ 999+(-88)*(n.leading/2)+(-101)*n.finalSource+(-700)*n.firstDirection+(-1576)*(n.secondNumerator/2)+(-300)*n.middle+(700)*n.secondNumerator+(-1226)*n.terminalDenominator := by
-  (om955 bad)
- have f27 : 0 ≤ 1+(2)*(n.leading/2)+(-n.leading) := by
-  (om955)
- have f28 : 0 ≤ 1+(2)*(n.secondNumerator/2)+(-n.secondNumerator) := by
-  (om955)
- have f29 : (0 ≤ 1+(-n.firstCoefficient) ∨ 0 ≤ (-2)+n.firstCoefficient) := by
-  (om955)
- have f30 : (0 ≤ (-n.crossPolynomial) ∨ 0 ≤ (-1)+n.crossPolynomial) := by
-  (om955)
- have f31 : (0 ≤ (-1)+(-(n.secondNumerator/2)) ∨ 0 ≤ (n.secondNumerator/2)) := by
-  (om955)
+  clear * - bad;omega
+ have f27 : 0 ≤ 1+(2)*(n.leading/2)+(-n.leading) := _p8l74_dm2 _
+ have f28 : 0 ≤ 1+(2)*(n.secondNumerator/2)+(-n.secondNumerator) := _p8l74_dm2 _
+ have f29 : (0 ≤ 1+(-n.firstCoefficient) ∨ 0 ≤ (-2)+n.firstCoefficient) := _p8l74_ck 1 (-2) _ rfl
+ have f30 : (0 ≤ (-n.crossPolynomial) ∨ 0 ≤ (-1)+n.crossPolynomial) := _p8l74_c1 _
+ have f31 : (0 ≤ (-1)+(-(n.secondNumerator/2)) ∨ 0 ≤ (n.secondNumerator/2)) := _p8l74_c0 _
  exact cert (.branch 11 (.branch 5 (.branch 2 (.branch 1 (.leaf (n.leading/2)) (.leaf n.crossPolynomial)) (.branch 3 (.leaf n.determinant) (.branch 4 (.leaf n.determinantRoot) (.leaf n.effectivePole)))) (.branch 8 (.branch 6 (.leaf n.finalSource) (.branch 7 (.leaf n.firstCoefficient) (.leaf n.firstCompanion))) (.branch 9 (.leaf n.firstDenominator) (.branch 10 (.leaf n.firstDirection) (.leaf n.firstNumerator))))) (.branch 17 (.branch 14 (.branch 12 (.leaf (n.secondNumerator/2)) (.branch 13 (.leaf n.initialSource) (.leaf n.leading))) (.branch 15 (.leaf n.middle) (.branch 16 (.leaf n.polarOrder) (.leaf n.resultantDirection)))) (.branch 20 (.branch 18 (.leaf n.secondCoefficient) (.branch 19 (.leaf n.secondDenominator) (.leaf n.secondNumerator))) (.branch 21 (.leaf n.shiftedRoot) (.branch 22 (.leaf n.terminalDenominator) (.leaf n.wronskianOrder)))))) ⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,f7⟩⟩⟩,⟨⟨⟨f8,f9⟩,⟨f10,f11⟩⟩,⟨⟨f12,f13⟩,⟨f14,f15⟩⟩⟩⟩,⟨⟨⟨⟨f16,f17⟩,⟨f18,f19⟩⟩,⟨⟨f20,f21⟩,⟨f22,f23⟩⟩⟩,⟨⟨⟨f24,f25⟩,⟨f26,f27⟩⟩,⟨⟨f28,f29⟩,⟨f30,f31⟩⟩⟩⟩⟩
 end Sm740three
 namespace Sm740high
@@ -873,23 +832,16 @@ theorem row (n:TerminalPointNumbers) (pr:TerminalPointRows .high n)
   have aux:=pr.high_leading rfl;clear * - aux;try simp only [TerminalSiteKind.lowAllowance, TerminalSiteKind.isNode, TerminalPointNumbers.middlePayment, TerminalPointNumbers.halfPole] at aux
   omega
  have f30 : 0 ≤ (-1)+(-88)*(n.leading/2)+(-101)*n.finalSource+(-700)*n.firstDirection+(-1576)*(n.secondNumerator/2)+(-300)*n.middle+(700)*n.secondNumerator+(-1226)*n.terminalDenominator := by
-  (om955 bad)
- have f31 : 0 ≤ (-n.effectivePole)+(2)*((n.effectivePole+1)/2) := by
-  (om955)
+  clear * - bad;omega
+ have f31 : 0 ≤ (-n.effectivePole)+(2)*((n.effectivePole+1)/2) := _p8l74_dp2p1 _
  have f32 : (0 ≤ (-(max 0 (2*n.effectivePole-n.wronskianOrder))) ∨ 0 ≤ (2)*n.effectivePole+(-(max 0 (2*n.effectivePole-n.wronskianOrder)))+(-n.wronskianOrder)) := by
-  (om955)
- have f33 : 0 ≤ 1+(2)*(n.leading/2)+(-n.leading) := by
-  (om955)
- have f34 : 0 ≤ 1+(2)*(n.secondNumerator/2)+(-n.secondNumerator) := by
-  (om955)
- have f35 : (0 ≤ (-1)+(-n.secondCoefficient) ∨ 0 ≤ n.secondCoefficient) := by
-  (om955)
- have f36 : (0 ≤ (-1)+(-(n.secondNumerator/2)) ∨ 0 ≤ (n.secondNumerator/2)) := by
-  (om955)
- have f37 : (0 ≤ (-1)+(-(n.leading/2)) ∨ 0 ≤ (n.leading/2)) := by
-  (om955)
- have f38 : (0 ≤ (-(n.secondNumerator/2)) ∨ 0 ≤ (-1)+(n.secondNumerator/2)) := by
-  (om955)
+  clear * -;omega
+ have f33 : 0 ≤ 1+(2)*(n.leading/2)+(-n.leading) := _p8l74_dm2 _
+ have f34 : 0 ≤ 1+(2)*(n.secondNumerator/2)+(-n.secondNumerator) := _p8l74_dm2 _
+ have f35 : (0 ≤ (-1)+(-n.secondCoefficient) ∨ 0 ≤ n.secondCoefficient) := _p8l74_c0 _
+ have f36 : (0 ≤ (-1)+(-(n.secondNumerator/2)) ∨ 0 ≤ (n.secondNumerator/2)) := _p8l74_c0 _
+ have f37 : (0 ≤ (-1)+(-(n.leading/2)) ∨ 0 ≤ (n.leading/2)) := _p8l74_c0 _
+ have f38 : (0 ≤ (-(n.secondNumerator/2)) ∨ 0 ≤ (-1)+(n.secondNumerator/2)) := _p8l74_c1 _
  exact cert (.branch 13 (.branch 6 (.branch 3 (.branch 1 (.leaf (n.leading/2)) (.branch 2 (.leaf n.crossOrder) (.leaf n.crossPolynomial))) (.branch 4 (.leaf n.determinant) (.branch 5 (.leaf n.determinantRoot) (.leaf n.effectivePole)))) (.branch 9 (.branch 7 (.leaf n.finalSource) (.branch 8 (.leaf n.firstCoefficient) (.leaf n.firstCompanion))) (.branch 11 (.branch 10 (.leaf n.firstDenominator) (.leaf n.firstDirection)) (.branch 12 (.leaf n.firstNumerator) (.leaf (n.secondNumerator/2)))))) (.branch 19 (.branch 16 (.branch 14 (.leaf ((n.effectivePole+1)/2)) (.branch 15 (.leaf n.initialSource) (.leaf n.leading))) (.branch 17 (.leaf n.middle) (.branch 18 (.leaf n.polarOrder) (.leaf n.secondCoefficient)))) (.branch 22 (.branch 20 (.leaf n.secondDenominator) (.branch 21 (.leaf n.secondNumerator) (.leaf (max 0 (2*n.effectivePole-n.wronskianOrder))))) (.branch 24 (.branch 23 (.leaf n.shiftedLoss) (.leaf n.shiftedRoot)) (.branch 25 (.leaf n.terminalDenominator) (.leaf n.wronskianOrder)))))) ⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,⟨f7,f8⟩⟩⟩⟩,⟨⟨⟨f9,f10⟩,⟨f11,⟨f12,f13⟩⟩⟩,⟨⟨f14,f15⟩,⟨f16,⟨f17,f18⟩⟩⟩⟩⟩,⟨⟨⟨⟨f19,f20⟩,⟨f21,⟨f22,f23⟩⟩⟩,⟨⟨f24,f25⟩,⟨f26,⟨f27,f28⟩⟩⟩⟩,⟨⟨⟨f29,f30⟩,⟨f31,⟨f32,f33⟩⟩⟩,⟨⟨f34,f35⟩,⟨f36,⟨f37,f38⟩⟩⟩⟩⟩⟩
 end Sm740high
 namespace Sm740exception
@@ -1017,89 +969,55 @@ theorem row (n:TerminalPointNumbers) (pr:TerminalPointRows .exception n)
   have aux:=pr.exception_leading rfl;clear * - aux;try simp only [TerminalSiteKind.lowAllowance, TerminalSiteKind.isNode, TerminalPointNumbers.middlePayment, TerminalPointNumbers.halfPole] at aux
   omega
  have f37 : 0 ≤ (-1)+(-88)*(n.leading/2)+(-101)*n.finalSource+(-700)*n.firstDirection+(-1576)*(n.secondNumerator/2)+(-300)*n.middle+(700)*n.secondNumerator+(-1226)*n.terminalDenominator := by
-  (om955 bad)
- have f38 : 0 ≤ 1+n.effectivePole+(-2)*((n.effectivePole+1)/2) := by
-  (om955)
- have f39 : 0 ≤ (-n.effectivePole)+(2)*((n.effectivePole+1)/2) := by
-  (om955)
+  clear * - bad;omega
+ have f38 : 0 ≤ 1+n.effectivePole+(-2)*((n.effectivePole+1)/2) := _p8l74_dm2p1 _
+ have f39 : 0 ≤ (-n.effectivePole)+(2)*((n.effectivePole+1)/2) := _p8l74_dp2p1 _
  have f40 : 0 ≤ (max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0)) := by
-  (om955)
+  clear * -;omega
  have f41 : 0 ≤ ((n.effectivePole+1)/2)+n.middle+(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))+(-n.wronskianOrder) := by
-  (om955)
+  clear * -;omega
  have f42 : (0 ≤ (-(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))) ∨ 0 ≤ (-((n.effectivePole+1)/2))+(-n.middle)+(-(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0)))+n.wronskianOrder) := by
-  (om955)
+  clear * -;omega
  have f43 : 0 ≤ (max 0 (2*n.effectivePole-n.wronskianOrder)) := by
-  (om955)
+  clear * -;omega
  have f44 : (0 ≤ (-(max 0 (2*n.effectivePole-n.wronskianOrder))) ∨ 0 ≤ (2)*n.effectivePole+(-(max 0 (2*n.effectivePole-n.wronskianOrder)))+(-n.wronskianOrder)) := by
-  (om955)
+  clear * -;omega
  have f45 : 0 ≤ 1+(-2)*(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))+1)/2)+(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0)) := by
-  (om955)
+  clear * -;omega
  have f46 : 0 ≤ (2)*(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))+1)/2)+(-(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))) := by
-  (om955)
- have f47 : 0 ≤ (-2)*(n.leading/2)+n.leading := by
-  (om955)
- have f48 : 0 ≤ 1+(2)*(n.leading/2)+(-n.leading) := by
-  (om955)
- have f49 : 0 ≤ 1+(2)*(n.secondNumerator/2)+(-n.secondNumerator) := by
-  (om955)
- have f50 : (0 ≤ (-1)+(-(n.secondNumerator/2)) ∨ 0 ≤ (n.secondNumerator/2)) := by
-  (om955)
- have f51 : (0 ≤ (-n.wronskianOrder) ∨ 0 ≤ (-1)+n.wronskianOrder) := by
-  (om955)
- have f52 : (0 ≤ (-n.firstNumerator) ∨ 0 ≤ (-1)+n.firstNumerator) := by
-  (om955)
- have f53 : (0 ≤ (-n.determinantRoot) ∨ 0 ≤ (-1)+n.determinantRoot) := by
-  (om955)
- have f54 : (0 ≤ (-(n.leading/2)) ∨ 0 ≤ (-1)+(n.leading/2)) := by
-  (om955)
- have f55 : (0 ≤ (-(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))) ∨ 0 ≤ (-1)+(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))) := by
-  (om955)
- have f56 : (0 ≤ 1+(-(max 0 (2*n.effectivePole-n.wronskianOrder))) ∨ 0 ≤ (-2)+(max 0 (2*n.effectivePole-n.wronskianOrder))) := by
-  (om955)
- have f57 : (0 ≤ 1+(-(n.leading/2)) ∨ 0 ≤ (-2)+(n.leading/2)) := by
-  (om955)
- have f58 : (0 ≤ (-n.crossOrder) ∨ 0 ≤ (-1)+n.crossOrder) := by
-  (om955)
- have f59 : (0 ≤ (-(n.secondNumerator/2)) ∨ 0 ≤ (-1)+(n.secondNumerator/2)) := by
-  (om955)
- have f60 : (0 ≤ (-n.firstCoefficient) ∨ 0 ≤ (-1)+n.firstCoefficient) := by
-  (om955)
- have f61 : (0 ≤ (-(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))+1)/2)) ∨ 0 ≤ (-1)+(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))+1)/2)) := by
-  (om955)
- have f62 : (0 ≤ (-1)+(-n.secondCoefficient) ∨ 0 ≤ n.secondCoefficient) := by
-  (om955)
- have f63 : (0 ≤ (-n.effectivePole) ∨ 0 ≤ (-1)+n.effectivePole) := by
-  (om955)
- have f64 : (0 ≤ (-((n.effectivePole+1)/2)) ∨ 0 ≤ (-1)+((n.effectivePole+1)/2)) := by
-  (om955)
- have f65 : (0 ≤ 1+(-n.polarOrder) ∨ 0 ≤ (-2)+n.polarOrder) := by
-  (om955)
- have f66 : (0 ≤ (-1)+(-n.firstCompanion) ∨ 0 ≤ n.firstCompanion) := by
-  (om955)
- have f67 : (0 ≤ 1+(-n.firstCoefficient) ∨ 0 ≤ (-2)+n.firstCoefficient) := by
-  (om955)
- have f68 : (0 ≤ (-4)+(-n.firstCompanion) ∨ 0 ≤ 3+n.firstCompanion) := by
-  (om955)
- have f69 : (0 ≤ (-n.secondCoefficient) ∨ 0 ≤ (-1)+n.secondCoefficient) := by
-  (om955)
- have f70 : (0 ≤ 1+(-n.determinantRoot) ∨ 0 ≤ (-2)+n.determinantRoot) := by
-  (om955)
- have f71 : (0 ≤ 1+(-n.crossOrder) ∨ 0 ≤ (-2)+n.crossOrder) := by
-  (om955)
- have f72 : (0 ≤ 2+(-(n.leading/2)) ∨ 0 ≤ (-3)+(n.leading/2)) := by
-  (om955)
- have f73 : (0 ≤ 3+(-n.firstCoefficient) ∨ 0 ≤ (-4)+n.firstCoefficient) := by
-  (om955)
- have f74 : (0 ≤ 3+(-((n.effectivePole+1)/2)) ∨ 0 ≤ (-4)+((n.effectivePole+1)/2)) := by
-  (om955)
- have f75 : (0 ≤ 2+(-(max 0 (2*n.effectivePole-n.wronskianOrder))) ∨ 0 ≤ (-3)+(max 0 (2*n.effectivePole-n.wronskianOrder))) := by
-  (om955)
- have f76 : (0 ≤ (-n.crossPolynomial) ∨ 0 ≤ (-1)+n.crossPolynomial) := by
-  (om955)
- have f77 : (0 ≤ 3+(-n.wronskianOrder) ∨ 0 ≤ (-4)+n.wronskianOrder) := by
-  (om955)
- have f78 : (0 ≤ 1+(-(n.secondNumerator/2)) ∨ 0 ≤ (-2)+(n.secondNumerator/2)) := by
-  (om955)
+  clear * -;omega
+ have f47 : 0 ≤ (-2)*(n.leading/2)+n.leading := _p8l74_dp2 _
+ have f48 : 0 ≤ 1+(2)*(n.leading/2)+(-n.leading) := _p8l74_dm2 _
+ have f49 : 0 ≤ 1+(2)*(n.secondNumerator/2)+(-n.secondNumerator) := _p8l74_dm2 _
+ have f50 : (0 ≤ (-1)+(-(n.secondNumerator/2)) ∨ 0 ≤ (n.secondNumerator/2)) := _p8l74_c0 _
+ have f51 : (0 ≤ (-n.wronskianOrder) ∨ 0 ≤ (-1)+n.wronskianOrder) := _p8l74_c1 _
+ have f52 : (0 ≤ (-n.firstNumerator) ∨ 0 ≤ (-1)+n.firstNumerator) := _p8l74_c1 _
+ have f53 : (0 ≤ (-n.determinantRoot) ∨ 0 ≤ (-1)+n.determinantRoot) := _p8l74_c1 _
+ have f54 : (0 ≤ (-(n.leading/2)) ∨ 0 ≤ (-1)+(n.leading/2)) := _p8l74_c1 _
+ have f55 : (0 ≤ (-(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))) ∨ 0 ≤ (-1)+(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))) := _p8l74_c1 _
+ have f56 : (0 ≤ 1+(-(max 0 (2*n.effectivePole-n.wronskianOrder))) ∨ 0 ≤ (-2)+(max 0 (2*n.effectivePole-n.wronskianOrder))) := _p8l74_ck 1 (-2) _ rfl
+ have f57 : (0 ≤ 1+(-(n.leading/2)) ∨ 0 ≤ (-2)+(n.leading/2)) := _p8l74_ck 1 (-2) _ rfl
+ have f58 : (0 ≤ (-n.crossOrder) ∨ 0 ≤ (-1)+n.crossOrder) := _p8l74_c1 _
+ have f59 : (0 ≤ (-(n.secondNumerator/2)) ∨ 0 ≤ (-1)+(n.secondNumerator/2)) := _p8l74_c1 _
+ have f60 : (0 ≤ (-n.firstCoefficient) ∨ 0 ≤ (-1)+n.firstCoefficient) := _p8l74_c1 _
+ have f61 : (0 ≤ (-(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))+1)/2)) ∨ 0 ≤ (-1)+(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))+1)/2)) := _p8l74_c1 _
+ have f62 : (0 ≤ (-1)+(-n.secondCoefficient) ∨ 0 ≤ n.secondCoefficient) := _p8l74_c0 _
+ have f63 : (0 ≤ (-n.effectivePole) ∨ 0 ≤ (-1)+n.effectivePole) := _p8l74_c1 _
+ have f64 : (0 ≤ (-((n.effectivePole+1)/2)) ∨ 0 ≤ (-1)+((n.effectivePole+1)/2)) := _p8l74_c1 _
+ have f65 : (0 ≤ 1+(-n.polarOrder) ∨ 0 ≤ (-2)+n.polarOrder) := _p8l74_ck 1 (-2) _ rfl
+ have f66 : (0 ≤ (-1)+(-n.firstCompanion) ∨ 0 ≤ n.firstCompanion) := _p8l74_c0 _
+ have f67 : (0 ≤ 1+(-n.firstCoefficient) ∨ 0 ≤ (-2)+n.firstCoefficient) := _p8l74_ck 1 (-2) _ rfl
+ have f68 : (0 ≤ (-4)+(-n.firstCompanion) ∨ 0 ≤ 3+n.firstCompanion) := _p8l74_ck (-4) 3 _ rfl
+ have f69 : (0 ≤ (-n.secondCoefficient) ∨ 0 ≤ (-1)+n.secondCoefficient) := _p8l74_c1 _
+ have f70 : (0 ≤ 1+(-n.determinantRoot) ∨ 0 ≤ (-2)+n.determinantRoot) := _p8l74_ck 1 (-2) _ rfl
+ have f71 : (0 ≤ 1+(-n.crossOrder) ∨ 0 ≤ (-2)+n.crossOrder) := _p8l74_ck 1 (-2) _ rfl
+ have f72 : (0 ≤ 2+(-(n.leading/2)) ∨ 0 ≤ (-3)+(n.leading/2)) := _p8l74_ck 2 (-3) _ rfl
+ have f73 : (0 ≤ 3+(-n.firstCoefficient) ∨ 0 ≤ (-4)+n.firstCoefficient) := _p8l74_ck 3 (-4) _ rfl
+ have f74 : (0 ≤ 3+(-((n.effectivePole+1)/2)) ∨ 0 ≤ (-4)+((n.effectivePole+1)/2)) := _p8l74_ck 3 (-4) _ rfl
+ have f75 : (0 ≤ 2+(-(max 0 (2*n.effectivePole-n.wronskianOrder))) ∨ 0 ≤ (-3)+(max 0 (2*n.effectivePole-n.wronskianOrder))) := _p8l74_ck 2 (-3) _ rfl
+ have f76 : (0 ≤ (-n.crossPolynomial) ∨ 0 ≤ (-1)+n.crossPolynomial) := _p8l74_c1 _
+ have f77 : (0 ≤ 3+(-n.wronskianOrder) ∨ 0 ≤ (-4)+n.wronskianOrder) := _p8l74_ck 3 (-4) _ rfl
+ have f78 : (0 ≤ 1+(-(n.secondNumerator/2)) ∨ 0 ≤ (-2)+(n.secondNumerator/2)) := _p8l74_ck 1 (-2) _ rfl
  exact cert (.branch 14 (.branch 7 (.branch 3 (.branch 1 (.leaf (n.leading/2)) (.branch 2 (.leaf n.crossOrder) (.leaf n.crossPolynomial))) (.branch 5 (.branch 4 (.leaf n.determinant) (.leaf n.determinantRoot)) (.branch 6 (.leaf n.effectivePole) (.leaf n.finalSource)))) (.branch 10 (.branch 8 (.leaf n.firstCoefficient) (.branch 9 (.leaf n.firstCompanion) (.leaf n.firstDenominator))) (.branch 12 (.branch 11 (.leaf n.firstDirection) (.leaf n.firstNumerator)) (.branch 13 (.leaf (n.secondNumerator/2)) (.leaf ((n.effectivePole+1)/2)))))) (.branch 21 (.branch 17 (.branch 15 (.leaf n.initialSource) (.branch 16 (.leaf n.leading) (.leaf n.middle))) (.branch 19 (.branch 18 (.leaf (((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))+1)/2)) (.leaf n.polarOrder)) (.branch 20 (.leaf (max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))) (.leaf n.secondCoefficient)))) (.branch 24 (.branch 22 (.leaf n.secondDenominator) (.branch 23 (.leaf n.secondNumerator) (.leaf (max 0 (2*n.effectivePole-n.wronskianOrder))))) (.branch 26 (.branch 25 (.leaf n.shiftedLoss) (.leaf n.shiftedRoot)) (.branch 27 (.leaf n.terminalDenominator) (.leaf n.wronskianOrder)))))) ⟨⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,⟨f7,f8⟩⟩⟩⟩,⟨⟨⟨f9,f10⟩,⟨f11,⟨f12,f13⟩⟩⟩,⟨⟨f14,f15⟩,⟨f16,⟨f17,f18⟩⟩⟩⟩⟩,⟨⟨⟨⟨f19,f20⟩,⟨f21,⟨f22,f23⟩⟩⟩,⟨⟨f24,f25⟩,⟨f26,⟨f27,f28⟩⟩⟩⟩,⟨⟨⟨f29,f30⟩,⟨f31,⟨f32,f33⟩⟩⟩,⟨⟨f34,f35⟩,⟨f36,⟨f37,f38⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨f39,f40⟩,⟨f41,⟨f42,f43⟩⟩⟩,⟨⟨f44,f45⟩,⟨f46,⟨f47,f48⟩⟩⟩⟩,⟨⟨⟨f49,f50⟩,⟨f51,⟨f52,f53⟩⟩⟩,⟨⟨f54,f55⟩,⟨f56,⟨f57,f58⟩⟩⟩⟩⟩,⟨⟨⟨⟨f59,f60⟩,⟨f61,⟨f62,f63⟩⟩⟩,⟨⟨f64,f65⟩,⟨f66,⟨f67,f68⟩⟩⟩⟩,⟨⟨⟨f69,f70⟩,⟨f71,⟨f72,f73⟩⟩⟩,⟨⟨f74,f75⟩,⟨f76,⟨f77,f78⟩⟩⟩⟩⟩⟩⟩
 end Sm740exception
 namespace Sm740exterior
@@ -1230,77 +1148,49 @@ theorem row (n:TerminalPointNumbers) (pr:TerminalPointRows .exterior n)
   have aux:=pr.coprime_second;clear * - aux;try simp only [TerminalSiteKind.lowAllowance, TerminalSiteKind.isNode, TerminalPointNumbers.middlePayment, TerminalPointNumbers.halfPole] at aux
   omega
  have f38 : 0 ≤ (2)*n.determinantRoot+n.firstDirection+(-n.secondNumerator) := by
-  (om955 sr)
+  clear * - sr;omega
  have f39 : 0 ≤ (-1)+(-88)*(n.leading/2)+(-101)*n.finalSource+(-700)*n.firstDirection+(-1576)*(n.secondNumerator/2)+(-300)*n.middle+(700)*n.secondNumerator+(-1226)*n.terminalDenominator := by
-  (om955 bad)
- have f40 : 0 ≤ 1+n.effectivePole+(-2)*((n.effectivePole+1)/2) := by
-  (om955)
- have f41 : 0 ≤ (-n.effectivePole)+(2)*((n.effectivePole+1)/2) := by
-  (om955)
+  clear * - bad;omega
+ have f40 : 0 ≤ 1+n.effectivePole+(-2)*((n.effectivePole+1)/2) := _p8l74_dm2p1 _
+ have f41 : 0 ≤ (-n.effectivePole)+(2)*((n.effectivePole+1)/2) := _p8l74_dp2p1 _
  have f42 : 0 ≤ (max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0)) := by
-  (om955)
+  clear * -;omega
  have f43 : 0 ≤ ((n.effectivePole+1)/2)+n.middle+(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))+(-n.wronskianOrder) := by
-  (om955)
+  clear * -;omega
  have f44 : (0 ≤ (-(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))) ∨ 0 ≤ (-((n.effectivePole+1)/2))+(-n.middle)+(-(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0)))+n.wronskianOrder) := by
-  (om955)
+  clear * -;omega
  have f45 : 0 ≤ (max 0 (2*n.effectivePole-n.wronskianOrder)) := by
-  (om955)
+  clear * -;omega
  have f46 : (0 ≤ (-(max 0 (2*n.effectivePole-n.wronskianOrder))) ∨ 0 ≤ (2)*n.effectivePole+(-(max 0 (2*n.effectivePole-n.wronskianOrder)))+(-n.wronskianOrder)) := by
-  (om955)
+  clear * -;omega
  have f47 : 0 ≤ 1+(-2)*(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))+1)/2)+(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0)) := by
-  (om955)
- have f48 : 0 ≤ (-2)*(n.leading/2)+n.leading := by
-  (om955)
- have f49 : 0 ≤ 1+(2)*(n.leading/2)+(-n.leading) := by
-  (om955)
- have f50 : 0 ≤ (-2)*(n.secondNumerator/2)+n.secondNumerator := by
-  (om955)
- have f51 : 0 ≤ 1+(2)*(n.secondNumerator/2)+(-n.secondNumerator) := by
-  (om955)
- have f52 : (0 ≤ (-1)+(-(n.secondNumerator/2)) ∨ 0 ≤ (n.secondNumerator/2)) := by
-  (om955)
- have f53 : (0 ≤ (-1)+(-(n.leading/2)) ∨ 0 ≤ (n.leading/2)) := by
-  (om955)
- have f54 : (0 ≤ (-1)+(-n.secondCoefficient) ∨ 0 ≤ n.secondCoefficient) := by
-  (om955)
- have f55 : (0 ≤ (-n.shiftedRoot) ∨ 0 ≤ (-1)+n.shiftedRoot) := by
-  (om955)
- have f56 : (0 ≤ (-(n.leading/2)) ∨ 0 ≤ (-1)+(n.leading/2)) := by
-  (om955)
- have f57 : (0 ≤ (-n.determinant) ∨ 0 ≤ (-1)+n.determinant) := by
-  (om955)
- have f58 : (0 ≤ 1+(-n.polarOrder) ∨ 0 ≤ (-2)+n.polarOrder) := by
-  (om955)
- have f59 : (0 ≤ (-1)+(-n.firstCompanion) ∨ 0 ≤ n.firstCompanion) := by
-  (om955)
- have f60 : (0 ≤ 1+(-n.determinant) ∨ 0 ≤ (-2)+n.determinant) := by
-  (om955)
- have f61 : (0 ≤ (-n.terminalDenominator) ∨ 0 ≤ (-1)+n.terminalDenominator) := by
-  (om955)
- have f62 : (0 ≤ 1+(-n.shiftedRoot) ∨ 0 ≤ (-2)+n.shiftedRoot) := by
-  (om955)
- have f63 : (0 ≤ 1+(-n.firstNumerator) ∨ 0 ≤ (-2)+n.firstNumerator) := by
-  (om955)
- have f64 : (0 ≤ 2+(-(n.leading/2)) ∨ 0 ≤ (-3)+(n.leading/2)) := by
-  (om955)
- have f65 : (0 ≤ (-((n.effectivePole+1)/2)) ∨ 0 ≤ (-1)+((n.effectivePole+1)/2)) := by
-  (om955)
- have f66 : (0 ≤ (-(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))+1)/2)) ∨ 0 ≤ (-1)+(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))+1)/2)) := by
-  (om955)
- have f67 : (0 ≤ 1+(-(n.leading/2)) ∨ 0 ≤ (-2)+(n.leading/2)) := by
-  (om955)
- have f68 : (0 ≤ (-(n.secondNumerator/2)) ∨ 0 ≤ (-1)+(n.secondNumerator/2)) := by
-  (om955)
- have f69 : (0 ≤ 1+(-n.crossOrder) ∨ 0 ≤ (-2)+n.crossOrder) := by
-  (om955)
- have f70 : (0 ≤ (-n.firstNumerator) ∨ 0 ≤ (-1)+n.firstNumerator) := by
-  (om955)
- have f71 : (0 ≤ 1+(-n.firstCoefficient) ∨ 0 ≤ (-2)+n.firstCoefficient) := by
-  (om955)
- have f72 : (0 ≤ (-n.secondCoefficient) ∨ 0 ≤ (-1)+n.secondCoefficient) := by
-  (om955)
- have f73 : (0 ≤ (-n.crossPolynomial) ∨ 0 ≤ (-1)+n.crossPolynomial) := by
-  (om955)
+  clear * -;omega
+ have f48 : 0 ≤ (-2)*(n.leading/2)+n.leading := _p8l74_dp2 _
+ have f49 : 0 ≤ 1+(2)*(n.leading/2)+(-n.leading) := _p8l74_dm2 _
+ have f50 : 0 ≤ (-2)*(n.secondNumerator/2)+n.secondNumerator := _p8l74_dp2 _
+ have f51 : 0 ≤ 1+(2)*(n.secondNumerator/2)+(-n.secondNumerator) := _p8l74_dm2 _
+ have f52 : (0 ≤ (-1)+(-(n.secondNumerator/2)) ∨ 0 ≤ (n.secondNumerator/2)) := _p8l74_c0 _
+ have f53 : (0 ≤ (-1)+(-(n.leading/2)) ∨ 0 ≤ (n.leading/2)) := _p8l74_c0 _
+ have f54 : (0 ≤ (-1)+(-n.secondCoefficient) ∨ 0 ≤ n.secondCoefficient) := _p8l74_c0 _
+ have f55 : (0 ≤ (-n.shiftedRoot) ∨ 0 ≤ (-1)+n.shiftedRoot) := _p8l74_c1 _
+ have f56 : (0 ≤ (-(n.leading/2)) ∨ 0 ≤ (-1)+(n.leading/2)) := _p8l74_c1 _
+ have f57 : (0 ≤ (-n.determinant) ∨ 0 ≤ (-1)+n.determinant) := _p8l74_c1 _
+ have f58 : (0 ≤ 1+(-n.polarOrder) ∨ 0 ≤ (-2)+n.polarOrder) := _p8l74_ck 1 (-2) _ rfl
+ have f59 : (0 ≤ (-1)+(-n.firstCompanion) ∨ 0 ≤ n.firstCompanion) := _p8l74_c0 _
+ have f60 : (0 ≤ 1+(-n.determinant) ∨ 0 ≤ (-2)+n.determinant) := _p8l74_ck 1 (-2) _ rfl
+ have f61 : (0 ≤ (-n.terminalDenominator) ∨ 0 ≤ (-1)+n.terminalDenominator) := _p8l74_c1 _
+ have f62 : (0 ≤ 1+(-n.shiftedRoot) ∨ 0 ≤ (-2)+n.shiftedRoot) := _p8l74_ck 1 (-2) _ rfl
+ have f63 : (0 ≤ 1+(-n.firstNumerator) ∨ 0 ≤ (-2)+n.firstNumerator) := _p8l74_ck 1 (-2) _ rfl
+ have f64 : (0 ≤ 2+(-(n.leading/2)) ∨ 0 ≤ (-3)+(n.leading/2)) := _p8l74_ck 2 (-3) _ rfl
+ have f65 : (0 ≤ (-((n.effectivePole+1)/2)) ∨ 0 ≤ (-1)+((n.effectivePole+1)/2)) := _p8l74_c1 _
+ have f66 : (0 ≤ (-(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))+1)/2)) ∨ 0 ≤ (-1)+(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))+1)/2)) := _p8l74_c1 _
+ have f67 : (0 ≤ 1+(-(n.leading/2)) ∨ 0 ≤ (-2)+(n.leading/2)) := _p8l74_ck 1 (-2) _ rfl
+ have f68 : (0 ≤ (-(n.secondNumerator/2)) ∨ 0 ≤ (-1)+(n.secondNumerator/2)) := _p8l74_c1 _
+ have f69 : (0 ≤ 1+(-n.crossOrder) ∨ 0 ≤ (-2)+n.crossOrder) := _p8l74_ck 1 (-2) _ rfl
+ have f70 : (0 ≤ (-n.firstNumerator) ∨ 0 ≤ (-1)+n.firstNumerator) := _p8l74_c1 _
+ have f71 : (0 ≤ 1+(-n.firstCoefficient) ∨ 0 ≤ (-2)+n.firstCoefficient) := _p8l74_ck 1 (-2) _ rfl
+ have f72 : (0 ≤ (-n.secondCoefficient) ∨ 0 ≤ (-1)+n.secondCoefficient) := _p8l74_c1 _
+ have f73 : (0 ≤ (-n.crossPolynomial) ∨ 0 ≤ (-1)+n.crossPolynomial) := _p8l74_c1 _
  exact cert (.branch 14 (.branch 7 (.branch 3 (.branch 1 (.leaf (n.leading/2)) (.branch 2 (.leaf n.crossOrder) (.leaf n.crossPolynomial))) (.branch 5 (.branch 4 (.leaf n.determinant) (.leaf n.determinantRoot)) (.branch 6 (.leaf n.effectivePole) (.leaf n.finalSource)))) (.branch 10 (.branch 8 (.leaf n.firstCoefficient) (.branch 9 (.leaf n.firstCompanion) (.leaf n.firstDenominator))) (.branch 12 (.branch 11 (.leaf n.firstDirection) (.leaf n.firstNumerator)) (.branch 13 (.leaf (n.secondNumerator/2)) (.leaf ((n.effectivePole+1)/2)))))) (.branch 21 (.branch 17 (.branch 15 (.leaf n.initialSource) (.branch 16 (.leaf n.leading) (.leaf n.middle))) (.branch 19 (.branch 18 (.leaf (((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))+1)/2)) (.leaf n.polarOrder)) (.branch 20 (.leaf (max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))) (.leaf n.secondCoefficient)))) (.branch 24 (.branch 22 (.leaf n.secondDenominator) (.branch 23 (.leaf n.secondNumerator) (.leaf (max 0 (2*n.effectivePole-n.wronskianOrder))))) (.branch 26 (.branch 25 (.leaf n.shiftedLoss) (.leaf n.shiftedRoot)) (.branch 27 (.leaf n.terminalDenominator) (.leaf n.wronskianOrder)))))) ⟨⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,⟨f7,f8⟩⟩⟩⟩,⟨⟨⟨f9,f10⟩,⟨f11,f12⟩⟩,⟨⟨f13,f14⟩,⟨f15,⟨f16,f17⟩⟩⟩⟩⟩,⟨⟨⟨⟨f18,f19⟩,⟨f20,f21⟩⟩,⟨⟨f22,f23⟩,⟨f24,⟨f25,f26⟩⟩⟩⟩,⟨⟨⟨f27,f28⟩,⟨f29,⟨f30,f31⟩⟩⟩,⟨⟨f32,f33⟩,⟨f34,⟨f35,f36⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨f37,f38⟩,⟨f39,f40⟩⟩,⟨⟨f41,f42⟩,⟨f43,⟨f44,f45⟩⟩⟩⟩,⟨⟨⟨f46,f47⟩,⟨f48,f49⟩⟩,⟨⟨f50,f51⟩,⟨f52,⟨f53,f54⟩⟩⟩⟩⟩,⟨⟨⟨⟨f55,f56⟩,⟨f57,f58⟩⟩,⟨⟨f59,f60⟩,⟨f61,⟨f62,f63⟩⟩⟩⟩,⟨⟨⟨f64,f65⟩,⟨f66,⟨f67,f68⟩⟩⟩,⟨⟨f69,f70⟩,⟨f71,⟨f72,f73⟩⟩⟩⟩⟩⟩⟩
 end Sm740exterior
 namespace Sm741zero
@@ -1380,35 +1270,27 @@ theorem row (n:TerminalPointNumbers) (pr:TerminalPointRows .zero n)
   have aux:=pr.zero_resultant rfl;clear * - aux;try simp only [TerminalSiteKind.lowAllowance, TerminalSiteKind.isNode, TerminalPointNumbers.middlePayment, TerminalPointNumbers.halfPole] at aux
   omega
  have f21 : 0 ≤ (-2)*(n.secondNumerator/2)+n.secondNumerator := by
-  (om955 dg)
+  clear * - dg;omega
  have f22 : 0 ≤ (2)*(n.secondNumerator/2)+(-n.secondNumerator) := by
-  (om955 dg)
+  clear * - dg;omega
  have f23 : 0 ≤ 3+(2)*n.determinantRoot+n.firstDirection+(-n.secondNumerator) := by
-  (om955 sr)
+  clear * - sr;omega
  have f24 : (0 ≤ 1+n.finalSource+n.firstDirection+(-n.secondNumerator)+(2)*n.terminalDenominator ∨ 0 ≤ n.finalSource+(-n.firstDirection)+(-n.leading)+(-n.secondNumerator)+(2)*n.terminalDenominator) := by
-  (om955 cs)
+  clear * - cs;omega
  have f25 : 0 ≤ (-1001)+(-108)*(n.leading/2)+(-154)*n.determinantRoot+(-254)*n.finalSource+(-418)*n.firstDirection+(-764)*(n.secondNumerator/4)+(418)*n.secondNumerator+(-982)*n.terminalDenominator := by
-  (om955 bad)
- have f26 : 0 ≤ (-n.effectivePole)+(2)*((n.effectivePole+1)/2) := by
-  (om955)
+  clear * - bad;omega
+ have f26 : 0 ≤ (-n.effectivePole)+(2)*((n.effectivePole+1)/2) := _p8l74_dp2p1 _
  have f27 : (0 ≤ (-(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1))) ∨ 0 ≤ (-1)+(-((n.effectivePole+1)/2))+(-n.middle)+(-(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1)))+n.wronskianOrder) := by
-  (om955)
+  clear * -;omega
  have f28 : 0 ≤ 1+(-2)*(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1))+1)/2)+(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1)) := by
-  (om955)
- have f29 : 0 ≤ 1+(2)*(n.leading/2)+(-n.leading) := by
-  (om955)
- have f30 : 0 ≤ 3+(4)*(n.secondNumerator/4)+(-n.secondNumerator) := by
-  (om955)
- have f31 : (0 ≤ (-1)+(-(n.secondNumerator/4)) ∨ 0 ≤ (n.secondNumerator/4)) := by
-  (om955)
- have f32 : (0 ≤ (-1)+(-(n.leading/2)) ∨ 0 ≤ (n.leading/2)) := by
-  (om955)
- have f33 : (0 ≤ (-(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1))+1)/2)) ∨ 0 ≤ (-1)+(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1))+1)/2)) := by
-  (om955)
- have f34 : (0 ≤ 1+(-(n.secondNumerator/2)) ∨ 0 ≤ (-2)+(n.secondNumerator/2)) := by
-  (om955)
- have f35 : (0 ≤ (-(n.secondNumerator/4)) ∨ 0 ≤ (-1)+(n.secondNumerator/4)) := by
-  (om955)
+  clear * -;omega
+ have f29 : 0 ≤ 1+(2)*(n.leading/2)+(-n.leading) := _p8l74_dm2 _
+ have f30 : 0 ≤ 3+(4)*(n.secondNumerator/4)+(-n.secondNumerator) := _p8l74_dm4 _
+ have f31 : (0 ≤ (-1)+(-(n.secondNumerator/4)) ∨ 0 ≤ (n.secondNumerator/4)) := _p8l74_c0 _
+ have f32 : (0 ≤ (-1)+(-(n.leading/2)) ∨ 0 ≤ (n.leading/2)) := _p8l74_c0 _
+ have f33 : (0 ≤ (-(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1))+1)/2)) ∨ 0 ≤ (-1)+(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1))+1)/2)) := _p8l74_c1 _
+ have f34 : (0 ≤ 1+(-(n.secondNumerator/2)) ∨ 0 ≤ (-2)+(n.secondNumerator/2)) := _p8l74_ck 1 (-2) _ rfl
+ have f35 : (0 ≤ (-(n.secondNumerator/4)) ∨ 0 ≤ (-1)+(n.secondNumerator/4)) := _p8l74_c1 _
  exact cert (.branch 12 (.branch 6 (.branch 3 (.branch 1 (.leaf (n.leading/2)) (.branch 2 (.leaf n.crossOrder) (.leaf n.crossPolynomial))) (.branch 4 (.leaf n.determinant) (.branch 5 (.leaf n.determinantRoot) (.leaf n.effectivePole)))) (.branch 9 (.branch 7 (.leaf n.finalSource) (.branch 8 (.leaf n.firstCoefficient) (.leaf n.firstDenominator))) (.branch 10 (.leaf n.firstDirection) (.branch 11 (.leaf n.firstNumerator) (.leaf (n.secondNumerator/2)))))) (.branch 18 (.branch 15 (.branch 13 (.leaf (n.secondNumerator/4)) (.branch 14 (.leaf ((n.effectivePole+1)/2)) (.leaf n.leading))) (.branch 16 (.leaf n.middle) (.branch 17 (.leaf (((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1))+1)/2)) (.leaf (max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-1)))))) (.branch 21 (.branch 19 (.leaf n.resultantDirection) (.branch 20 (.leaf n.secondCoefficient) (.leaf n.secondDenominator))) (.branch 22 (.leaf n.secondNumerator) (.branch 23 (.leaf n.terminalDenominator) (.leaf n.wronskianOrder)))))) ⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,⟨f7,f8⟩⟩⟩⟩,⟨⟨⟨f9,f10⟩,⟨f11,f12⟩⟩,⟨⟨f13,f14⟩,⟨f15,⟨f16,f17⟩⟩⟩⟩⟩,⟨⟨⟨⟨f18,f19⟩,⟨f20,f21⟩⟩,⟨⟨f22,f23⟩,⟨f24,⟨f25,f26⟩⟩⟩⟩,⟨⟨⟨f27,f28⟩,⟨f29,f30⟩⟩,⟨⟨f31,f32⟩,⟨f33,⟨f34,f35⟩⟩⟩⟩⟩⟩
 end Sm741zero
 namespace Sm741one
@@ -1470,57 +1352,39 @@ theorem row (n:TerminalPointNumbers) (pr:TerminalPointRows .one n)
   have aux:=pr.one_resultant rfl;clear * - aux;try simp only [TerminalSiteKind.lowAllowance, TerminalSiteKind.isNode, TerminalPointNumbers.middlePayment, TerminalPointNumbers.halfPole] at aux
   omega
  have f15 : 0 ≤ (-2)*(n.secondNumerator/2)+n.secondNumerator := by
-  (om955 dg)
+  clear * - dg;omega
  have f16 : 0 ≤ (2)*(n.secondNumerator/2)+(-n.secondNumerator) := by
-  (om955 dg)
+  clear * - dg;omega
  have f17 : 0 ≤ 2+(2)*n.determinantRoot+n.firstDirection+(-n.secondNumerator) := by
-  (om955 sr)
+  clear * - sr;omega
  have f18 : 0 ≤ n.finalSource+(2)*n.terminalDenominator := by
-  (om955 rn)
+  clear * - rn;omega
  have f19 : (0 ≤ 1+n.finalSource+n.firstDirection+(-n.secondNumerator)+(2)*n.terminalDenominator ∨ 0 ≤ n.finalSource+(-n.firstDirection)+(-n.leading)+(-n.secondNumerator)+(2)*n.terminalDenominator) := by
-  (om955 cs)
+  clear * - cs;omega
  have f20 : (0 ≤ 1+n.finalSource+n.firstDirection+(-n.secondNumerator)+(2)*n.terminalDenominator ∨ 0 ≤ 7+(2)*n.finalSource+(5)*n.firstDirection+(-n.secondNumerator)+(8)*n.terminalDenominator) := by
-  (om955 cs)
+  clear * - cs;omega
  have f21 : 0 ≤ (-847)+(-108)*(n.leading/2)+(-154)*n.determinantRoot+(-254)*n.finalSource+(-418)*n.firstDirection+(-764)*(n.secondNumerator/4)+(418)*n.secondNumerator+(-982)*n.terminalDenominator := by
-  (om955 bad)
- have f22 : 0 ≤ 1+(2)*(n.leading/2)+(-n.leading) := by
-  (om955)
- have f23 : 0 ≤ 3+(4)*(n.secondNumerator/4)+(-n.secondNumerator) := by
-  (om955)
- have f24 : (0 ≤ (-1)+(-(n.secondNumerator/4)) ∨ 0 ≤ (n.secondNumerator/4)) := by
-  (om955)
- have f25 : (0 ≤ (-1)+(-(n.leading/2)) ∨ 0 ≤ (n.leading/2)) := by
-  (om955)
- have f26 : (0 ≤ (-n.secondNumerator) ∨ 0 ≤ (-1)+n.secondNumerator) := by
-  (om955)
- have f27 : (0 ≤ (-(n.secondNumerator/2)) ∨ 0 ≤ (-1)+(n.secondNumerator/2)) := by
-  (om955)
- have f28 : (0 ≤ (-1)+(-n.secondCoefficient) ∨ 0 ≤ n.secondCoefficient) := by
-  (om955)
- have f29 : (0 ≤ (-n.crossPolynomial) ∨ 0 ≤ (-1)+n.crossPolynomial) := by
-  (om955)
- have f30 : (0 ≤ (-n.determinantRoot) ∨ 0 ≤ (-1)+n.determinantRoot) := by
-  (om955)
- have f31 : (0 ≤ (-3)+(-n.firstCompanion) ∨ 0 ≤ 2+n.firstCompanion) := by
-  (om955)
- have f32 : (0 ≤ (-n.terminalDenominator) ∨ 0 ≤ (-1)+n.terminalDenominator) := by
-  (om955)
+  clear * - bad;omega
+ have f22 : 0 ≤ 1+(2)*(n.leading/2)+(-n.leading) := _p8l74_dm2 _
+ have f23 : 0 ≤ 3+(4)*(n.secondNumerator/4)+(-n.secondNumerator) := _p8l74_dm4 _
+ have f24 : (0 ≤ (-1)+(-(n.secondNumerator/4)) ∨ 0 ≤ (n.secondNumerator/4)) := _p8l74_c0 _
+ have f25 : (0 ≤ (-1)+(-(n.leading/2)) ∨ 0 ≤ (n.leading/2)) := _p8l74_c0 _
+ have f26 : (0 ≤ (-n.secondNumerator) ∨ 0 ≤ (-1)+n.secondNumerator) := _p8l74_c1 _
+ have f27 : (0 ≤ (-(n.secondNumerator/2)) ∨ 0 ≤ (-1)+(n.secondNumerator/2)) := _p8l74_c1 _
+ have f28 : (0 ≤ (-1)+(-n.secondCoefficient) ∨ 0 ≤ n.secondCoefficient) := _p8l74_c0 _
+ have f29 : (0 ≤ (-n.crossPolynomial) ∨ 0 ≤ (-1)+n.crossPolynomial) := _p8l74_c1 _
+ have f30 : (0 ≤ (-n.determinantRoot) ∨ 0 ≤ (-1)+n.determinantRoot) := _p8l74_c1 _
+ have f31 : (0 ≤ (-3)+(-n.firstCompanion) ∨ 0 ≤ 2+n.firstCompanion) := _p8l74_ck (-3) 2 _ rfl
+ have f32 : (0 ≤ (-n.terminalDenominator) ∨ 0 ≤ (-1)+n.terminalDenominator) := _p8l74_c1 _
  have f33 : (0 ≤ (-2)+(n.secondNumerator/2)+(-2)*(n.secondNumerator/4) ∨ 0 ≤ 1+(-(n.secondNumerator/2))+(2)*(n.secondNumerator/4)) := by
-  (om955)
- have f34 : (0 ≤ (-(n.secondNumerator/4)) ∨ 0 ≤ (-1)+(n.secondNumerator/4)) := by
-  (om955)
- have f35 : (0 ≤ 6+(-n.determinant) ∨ 0 ≤ (-7)+n.determinant) := by
-  (om955)
- have f36 : (0 ≤ (-4)+(-n.firstCompanion) ∨ 0 ≤ 3+n.firstCompanion) := by
-  (om955)
- have f37 : (0 ≤ 1+(-n.leading) ∨ 0 ≤ (-2)+n.leading) := by
-  (om955)
- have f38 : (0 ≤ (-3)+(-n.firstDirection) ∨ 0 ≤ 2+n.firstDirection) := by
-  (om955)
- have f39 : (0 ≤ (-2)+(-n.finalSource) ∨ 0 ≤ 1+n.finalSource) := by
-  (om955)
- have f40 : (0 ≤ 1+(-n.terminalDenominator) ∨ 0 ≤ (-2)+n.terminalDenominator) := by
-  (om955)
+  clear * -;omega
+ have f34 : (0 ≤ (-(n.secondNumerator/4)) ∨ 0 ≤ (-1)+(n.secondNumerator/4)) := _p8l74_c1 _
+ have f35 : (0 ≤ 6+(-n.determinant) ∨ 0 ≤ (-7)+n.determinant) := _p8l74_ck 6 (-7) _ rfl
+ have f36 : (0 ≤ (-4)+(-n.firstCompanion) ∨ 0 ≤ 3+n.firstCompanion) := _p8l74_ck (-4) 3 _ rfl
+ have f37 : (0 ≤ 1+(-n.leading) ∨ 0 ≤ (-2)+n.leading) := _p8l74_ck 1 (-2) _ rfl
+ have f38 : (0 ≤ (-3)+(-n.firstDirection) ∨ 0 ≤ 2+n.firstDirection) := _p8l74_ck (-3) 2 _ rfl
+ have f39 : (0 ≤ (-2)+(-n.finalSource) ∨ 0 ≤ 1+n.finalSource) := _p8l74_ck (-2) 1 _ rfl
+ have f40 : (0 ≤ 1+(-n.terminalDenominator) ∨ 0 ≤ (-2)+n.terminalDenominator) := _p8l74_ck 1 (-2) _ rfl
  exact cert (.branch 8 (.branch 4 (.branch 2 (.branch 1 (.leaf (n.leading/2)) (.leaf n.crossOrder)) (.branch 3 (.leaf n.crossPolynomial) (.leaf n.determinant))) (.branch 6 (.branch 5 (.leaf n.determinantRoot) (.leaf n.finalSource)) (.branch 7 (.leaf n.firstCoefficient) (.leaf n.firstCompanion)))) (.branch 12 (.branch 10 (.branch 9 (.leaf n.firstDirection) (.leaf (n.secondNumerator/2))) (.branch 11 (.leaf (n.secondNumerator/4)) (.leaf n.leading))) (.branch 14 (.branch 13 (.leaf n.resultantDirection) (.leaf n.secondCoefficient)) (.branch 15 (.leaf n.secondNumerator) (.leaf n.terminalDenominator))))) ⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,⟨f3,f4⟩⟩⟩,⟨⟨f5,f6⟩,⟨f7,⟨f8,f9⟩⟩⟩⟩,⟨⟨⟨f10,f11⟩,⟨f12,⟨f13,f14⟩⟩⟩,⟨⟨f15,f16⟩,⟨f17,⟨f18,f19⟩⟩⟩⟩⟩,⟨⟨⟨⟨f20,f21⟩,⟨f22,⟨f23,f24⟩⟩⟩,⟨⟨f25,f26⟩,⟨f27,⟨f28,f29⟩⟩⟩⟩,⟨⟨⟨f30,f31⟩,⟨f32,⟨f33,f34⟩⟩⟩,⟨⟨f35,⟨f36,f37⟩⟩,⟨f38,⟨f39,f40⟩⟩⟩⟩⟩⟩
 end Sm741one
 namespace Sm741three
@@ -1609,23 +1473,15 @@ theorem row (n:TerminalPointNumbers) (pr:TerminalPointRows .three n)
   have aux:=pr.three_effective_pole_cap rfl;clear * - aux;try simp only [TerminalSiteKind.lowAllowance, TerminalSiteKind.isNode, TerminalPointNumbers.middlePayment, TerminalPointNumbers.halfPole] at aux
   omega
  have f24 : 0 ≤ 782+(-108)*(n.leading/2)+(-154)*n.determinantRoot+(-254)*n.finalSource+(-418)*n.firstDirection+(-764)*(n.secondNumerator/4)+(418)*n.secondNumerator+(-982)*n.terminalDenominator := by
-  (om955 bad)
- have f25 : 0 ≤ 1+(2)*(n.leading/2)+(-n.leading) := by
-  (om955)
- have f26 : 0 ≤ 3+(4)*(n.secondNumerator/4)+(-n.secondNumerator) := by
-  (om955)
- have f27 : (0 ≤ (-1)+(-(n.secondNumerator/4)) ∨ 0 ≤ (n.secondNumerator/4)) := by
-  (om955)
- have f28 : (0 ≤ (-n.firstNumerator) ∨ 0 ≤ (-1)+n.firstNumerator) := by
-  (om955)
- have f29 : (0 ≤ 3+(-n.determinant) ∨ 0 ≤ (-4)+n.determinant) := by
-  (om955)
- have f30 : (0 ≤ (-n.firstDirection) ∨ 0 ≤ (-1)+n.firstDirection) := by
-  (om955)
- have f31 : (0 ≤ 3+(-n.determinantRoot) ∨ 0 ≤ (-4)+n.determinantRoot) := by
-  (om955)
- have f32 : (0 ≤ (-(n.secondNumerator/4)) ∨ 0 ≤ (-1)+(n.secondNumerator/4)) := by
-  (om955)
+  clear * - bad;omega
+ have f25 : 0 ≤ 1+(2)*(n.leading/2)+(-n.leading) := _p8l74_dm2 _
+ have f26 : 0 ≤ 3+(4)*(n.secondNumerator/4)+(-n.secondNumerator) := _p8l74_dm4 _
+ have f27 : (0 ≤ (-1)+(-(n.secondNumerator/4)) ∨ 0 ≤ (n.secondNumerator/4)) := _p8l74_c0 _
+ have f28 : (0 ≤ (-n.firstNumerator) ∨ 0 ≤ (-1)+n.firstNumerator) := _p8l74_c1 _
+ have f29 : (0 ≤ 3+(-n.determinant) ∨ 0 ≤ (-4)+n.determinant) := _p8l74_ck 3 (-4) _ rfl
+ have f30 : (0 ≤ (-n.firstDirection) ∨ 0 ≤ (-1)+n.firstDirection) := _p8l74_c1 _
+ have f31 : (0 ≤ 3+(-n.determinantRoot) ∨ 0 ≤ (-4)+n.determinantRoot) := _p8l74_ck 3 (-4) _ rfl
+ have f32 : (0 ≤ (-(n.secondNumerator/4)) ∨ 0 ≤ (-1)+(n.secondNumerator/4)) := _p8l74_c1 _
  exact cert (.branch 11 (.branch 5 (.branch 2 (.branch 1 (.leaf (n.leading/2)) (.leaf n.crossPolynomial)) (.branch 3 (.leaf n.determinant) (.branch 4 (.leaf n.determinantRoot) (.leaf n.effectivePole)))) (.branch 8 (.branch 6 (.leaf n.finalSource) (.branch 7 (.leaf n.firstCoefficient) (.leaf n.firstCompanion))) (.branch 9 (.leaf n.firstDenominator) (.branch 10 (.leaf n.firstDirection) (.leaf n.firstNumerator))))) (.branch 17 (.branch 14 (.branch 12 (.leaf (n.secondNumerator/4)) (.branch 13 (.leaf n.initialSource) (.leaf n.leading))) (.branch 15 (.leaf n.middle) (.branch 16 (.leaf n.polarOrder) (.leaf n.resultantDirection)))) (.branch 20 (.branch 18 (.leaf n.secondCoefficient) (.branch 19 (.leaf n.secondDenominator) (.leaf n.secondNumerator))) (.branch 21 (.leaf n.shiftedRoot) (.branch 22 (.leaf n.terminalDenominator) (.leaf n.wronskianOrder)))))) ⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,f7⟩⟩⟩,⟨⟨⟨f8,f9⟩,⟨f10,f11⟩⟩,⟨⟨f12,f13⟩,⟨f14,f15⟩⟩⟩⟩,⟨⟨⟨⟨f16,f17⟩,⟨f18,f19⟩⟩,⟨⟨f20,f21⟩,⟨f22,f23⟩⟩⟩,⟨⟨⟨f24,f25⟩,⟨f26,f27⟩⟩,⟨⟨f28,f29⟩,⟨f30,⟨f31,f32⟩⟩⟩⟩⟩⟩
 end Sm741three
 namespace Sm741high
@@ -1756,85 +1612,51 @@ theorem row (n:TerminalPointNumbers) (pr:TerminalPointRows .high n)
   have aux:=pr.high_leading rfl;clear * - aux;try simp only [TerminalSiteKind.lowAllowance, TerminalSiteKind.isNode, TerminalPointNumbers.middlePayment, TerminalPointNumbers.halfPole] at aux
   omega
  have f38 : 0 ≤ (-2)*(n.secondNumerator/2)+n.secondNumerator := by
-  (om955 dg)
+  clear * - dg;omega
  have f39 : 0 ≤ (2)*(n.secondNumerator/2)+(-n.secondNumerator) := by
-  (om955 dg)
+  clear * - dg;omega
  have f40 : 0 ≤ (2)*n.determinantRoot+n.firstDirection+(-n.secondNumerator) := by
-  (om955 sr)
+  clear * - sr;omega
  have f41 : 0 ≤ (-1)+(-108)*(n.leading/2)+(-154)*n.determinantRoot+(-254)*n.finalSource+(-418)*n.firstDirection+(-764)*(n.secondNumerator/4)+(418)*n.secondNumerator+(-982)*n.terminalDenominator := by
-  (om955 bad)
- have f42 : 0 ≤ (-n.effectivePole)+(2)*((n.effectivePole+1)/2) := by
-  (om955)
+  clear * - bad;omega
+ have f42 : 0 ≤ (-n.effectivePole)+(2)*((n.effectivePole+1)/2) := _p8l74_dp2p1 _
  have f43 : (0 ≤ (-(max 0 (2*n.effectivePole-n.wronskianOrder))) ∨ 0 ≤ (2)*n.effectivePole+(-(max 0 (2*n.effectivePole-n.wronskianOrder)))+(-n.wronskianOrder)) := by
-  (om955)
- have f44 : 0 ≤ 1+(2)*(n.leading/2)+(-n.leading) := by
-  (om955)
- have f45 : 0 ≤ 3+(4)*(n.secondNumerator/4)+(-n.secondNumerator) := by
-  (om955)
- have f46 : (0 ≤ (-1)+(-(n.leading/2)) ∨ 0 ≤ (n.leading/2)) := by
-  (om955)
- have f47 : (0 ≤ (-1)+(-(n.secondNumerator/4)) ∨ 0 ≤ (n.secondNumerator/4)) := by
-  (om955)
- have f48 : (0 ≤ (-1)+(-n.secondCoefficient) ∨ 0 ≤ n.secondCoefficient) := by
-  (om955)
- have f49 : (0 ≤ (-(max 0 (2*n.effectivePole-n.wronskianOrder))) ∨ 0 ≤ (-1)+(max 0 (2*n.effectivePole-n.wronskianOrder))) := by
-  (om955)
- have f50 : (0 ≤ (-n.determinantRoot) ∨ 0 ≤ (-1)+n.determinantRoot) := by
-  (om955)
- have f51 : (0 ≤ (-(n.secondNumerator/2)) ∨ 0 ≤ (-1)+(n.secondNumerator/2)) := by
-  (om955)
- have f52 : (0 ≤ (-n.crossPolynomial) ∨ 0 ≤ (-1)+n.crossPolynomial) := by
-  (om955)
- have f53 : (0 ≤ (-1)+(-n.polarOrder) ∨ 0 ≤ n.polarOrder) := by
-  (om955)
- have f54 : (0 ≤ 1+(-n.firstCoefficient) ∨ 0 ≤ (-2)+n.firstCoefficient) := by
-  (om955)
- have f55 : (0 ≤ (-1)+(-n.firstDirection) ∨ 0 ≤ n.firstDirection) := by
-  (om955)
- have f56 : (0 ≤ (-n.secondCoefficient) ∨ 0 ≤ (-1)+n.secondCoefficient) := by
-  (om955)
- have f57 : (0 ≤ (-(n.secondNumerator/4)) ∨ 0 ≤ (-1)+(n.secondNumerator/4)) := by
-  (om955)
- have f58 : (0 ≤ 1+(-n.resultantDirection) ∨ 0 ≤ (-2)+n.resultantDirection) := by
-  (om955)
- have f59 : (0 ≤ 1+(-n.terminalVOrder) ∨ 0 ≤ (-2)+n.terminalVOrder) := by
-  (om955)
- have f60 : (0 ≤ 12+(-n.shiftedLoss) ∨ 0 ≤ (-13)+n.shiftedLoss) := by
-  (om955)
- have f61 : (0 ≤ 4+(-((n.effectivePole+1)/2)) ∨ 0 ≤ (-5)+((n.effectivePole+1)/2)) := by
-  (om955)
- have f62 : (0 ≤ 4+(-n.secondNumerator) ∨ 0 ≤ (-5)+n.secondNumerator) := by
-  (om955)
- have f63 : (0 ≤ 6+(-n.determinant) ∨ 0 ≤ (-7)+n.determinant) := by
-  (om955)
- have f64 : (0 ≤ 3+(-n.wronskianOrder) ∨ 0 ≤ (-4)+n.wronskianOrder) := by
-  (om955)
- have f65 : (0 ≤ 1+(-n.terminalDenominator) ∨ 0 ≤ (-2)+n.terminalDenominator) := by
-  (om955)
- have f66 : (0 ≤ (-4)+(-n.shiftedRoot) ∨ 0 ≤ 3+n.shiftedRoot) := by
-  (om955)
- have f67 : (0 ≤ 10+(-n.determinant) ∨ 0 ≤ (-11)+n.determinant) := by
-  (om955)
- have f68 : (0 ≤ 7+(-n.secondNumerator) ∨ 0 ≤ (-8)+n.secondNumerator) := by
-  (om955)
- have f69 : (0 ≤ 4+(-n.determinantRoot) ∨ 0 ≤ (-5)+n.determinantRoot) := by
-  (om955)
- have f70 : (0 ≤ 3+(-(n.secondNumerator/2)) ∨ 0 ≤ (-4)+(n.secondNumerator/2)) := by
-  (om955)
- have f71 : (0 ≤ 10+(-n.effectivePole) ∨ 0 ≤ (-11)+n.effectivePole) := by
-  (om955)
- have f72 : (0 ≤ 5+(-((n.effectivePole+1)/2)) ∨ 0 ≤ (-6)+((n.effectivePole+1)/2)) := by
-  (om955)
- have f73 : (0 ≤ 2+(-n.terminalDenominator) ∨ 0 ≤ (-3)+n.terminalDenominator) := by
-  (om955)
- have f74 : (0 ≤ (-14)+(-n.firstCompanion) ∨ 0 ≤ 13+n.firstCompanion) := by
-  (om955)
- have f75 : (0 ≤ 10+(-n.secondNumerator) ∨ 0 ≤ (-11)+n.secondNumerator) := by
-  (om955)
- have f76 : (0 ≤ 7+(-n.wronskianOrder) ∨ 0 ≤ (-8)+n.wronskianOrder) := by
-  (om955)
+  clear * -;omega
+ have f44 : 0 ≤ 1+(2)*(n.leading/2)+(-n.leading) := _p8l74_dm2 _
+ have f45 : 0 ≤ 3+(4)*(n.secondNumerator/4)+(-n.secondNumerator) := _p8l74_dm4 _
+ have f46 : (0 ≤ (-1)+(-(n.leading/2)) ∨ 0 ≤ (n.leading/2)) := _p8l74_c0 _
+ have f47 : (0 ≤ (-1)+(-(n.secondNumerator/4)) ∨ 0 ≤ (n.secondNumerator/4)) := _p8l74_c0 _
+ have f48 : (0 ≤ (-1)+(-n.secondCoefficient) ∨ 0 ≤ n.secondCoefficient) := _p8l74_c0 _
+ have f49 : (0 ≤ (-(max 0 (2*n.effectivePole-n.wronskianOrder))) ∨ 0 ≤ (-1)+(max 0 (2*n.effectivePole-n.wronskianOrder))) := _p8l74_c1 _
+ have f50 : (0 ≤ (-n.determinantRoot) ∨ 0 ≤ (-1)+n.determinantRoot) := _p8l74_c1 _
+ have f51 : (0 ≤ (-(n.secondNumerator/2)) ∨ 0 ≤ (-1)+(n.secondNumerator/2)) := _p8l74_c1 _
+ have f52 : (0 ≤ (-n.crossPolynomial) ∨ 0 ≤ (-1)+n.crossPolynomial) := _p8l74_c1 _
+ have f53 : (0 ≤ (-1)+(-n.polarOrder) ∨ 0 ≤ n.polarOrder) := _p8l74_c0 _
+ have f54 : (0 ≤ 1+(-n.firstCoefficient) ∨ 0 ≤ (-2)+n.firstCoefficient) := _p8l74_ck 1 (-2) _ rfl
+ have f55 : (0 ≤ (-1)+(-n.firstDirection) ∨ 0 ≤ n.firstDirection) := _p8l74_c0 _
+ have f56 : (0 ≤ (-n.secondCoefficient) ∨ 0 ≤ (-1)+n.secondCoefficient) := _p8l74_c1 _
+ have f57 : (0 ≤ (-(n.secondNumerator/4)) ∨ 0 ≤ (-1)+(n.secondNumerator/4)) := _p8l74_c1 _
+ have f58 : (0 ≤ 1+(-n.resultantDirection) ∨ 0 ≤ (-2)+n.resultantDirection) := _p8l74_ck 1 (-2) _ rfl
+ have f59 : (0 ≤ 1+(-n.terminalVOrder) ∨ 0 ≤ (-2)+n.terminalVOrder) := _p8l74_ck 1 (-2) _ rfl
+ have f60 : (0 ≤ 12+(-n.shiftedLoss) ∨ 0 ≤ (-13)+n.shiftedLoss) := _p8l74_ck 12 (-13) _ rfl
+ have f61 : (0 ≤ 4+(-((n.effectivePole+1)/2)) ∨ 0 ≤ (-5)+((n.effectivePole+1)/2)) := _p8l74_ck 4 (-5) _ rfl
+ have f62 : (0 ≤ 4+(-n.secondNumerator) ∨ 0 ≤ (-5)+n.secondNumerator) := _p8l74_ck 4 (-5) _ rfl
+ have f63 : (0 ≤ 6+(-n.determinant) ∨ 0 ≤ (-7)+n.determinant) := _p8l74_ck 6 (-7) _ rfl
+ have f64 : (0 ≤ 3+(-n.wronskianOrder) ∨ 0 ≤ (-4)+n.wronskianOrder) := _p8l74_ck 3 (-4) _ rfl
+ have f65 : (0 ≤ 1+(-n.terminalDenominator) ∨ 0 ≤ (-2)+n.terminalDenominator) := _p8l74_ck 1 (-2) _ rfl
+ have f66 : (0 ≤ (-4)+(-n.shiftedRoot) ∨ 0 ≤ 3+n.shiftedRoot) := _p8l74_ck (-4) 3 _ rfl
+ have f67 : (0 ≤ 10+(-n.determinant) ∨ 0 ≤ (-11)+n.determinant) := _p8l74_ck 10 (-11) _ rfl
+ have f68 : (0 ≤ 7+(-n.secondNumerator) ∨ 0 ≤ (-8)+n.secondNumerator) := _p8l74_ck 7 (-8) _ rfl
+ have f69 : (0 ≤ 4+(-n.determinantRoot) ∨ 0 ≤ (-5)+n.determinantRoot) := _p8l74_ck 4 (-5) _ rfl
+ have f70 : (0 ≤ 3+(-(n.secondNumerator/2)) ∨ 0 ≤ (-4)+(n.secondNumerator/2)) := _p8l74_ck 3 (-4) _ rfl
+ have f71 : (0 ≤ 10+(-n.effectivePole) ∨ 0 ≤ (-11)+n.effectivePole) := _p8l74_ck 10 (-11) _ rfl
+ have f72 : (0 ≤ 5+(-((n.effectivePole+1)/2)) ∨ 0 ≤ (-6)+((n.effectivePole+1)/2)) := _p8l74_ck 5 (-6) _ rfl
+ have f73 : (0 ≤ 2+(-n.terminalDenominator) ∨ 0 ≤ (-3)+n.terminalDenominator) := _p8l74_ck 2 (-3) _ rfl
+ have f74 : (0 ≤ (-14)+(-n.firstCompanion) ∨ 0 ≤ 13+n.firstCompanion) := _p8l74_ck (-14) 13 _ rfl
+ have f75 : (0 ≤ 10+(-n.secondNumerator) ∨ 0 ≤ (-11)+n.secondNumerator) := _p8l74_ck 10 (-11) _ rfl
+ have f76 : (0 ≤ 7+(-n.wronskianOrder) ∨ 0 ≤ (-8)+n.wronskianOrder) := _p8l74_ck 7 (-8) _ rfl
  have f77 : (0 ≤ 3+(-n.firstNumerator)+(-n.secondCoefficient) ∨ 0 ≤ (-4)+n.firstNumerator+n.secondCoefficient) := by
-  (om955)
+  clear * -;omega
  exact cert (.branch 13 (.branch 6 (.branch 3 (.branch 1 (.leaf (n.leading/2)) (.branch 2 (.leaf n.crossOrder) (.leaf n.crossPolynomial))) (.branch 4 (.leaf n.determinant) (.branch 5 (.leaf n.determinantRoot) (.leaf n.effectivePole)))) (.branch 9 (.branch 7 (.leaf n.finalSource) (.branch 8 (.leaf n.firstCoefficient) (.leaf n.firstCompanion))) (.branch 11 (.branch 10 (.leaf n.firstDenominator) (.leaf n.firstDirection)) (.branch 12 (.leaf n.firstNumerator) (.leaf (n.secondNumerator/2)))))) (.branch 20 (.branch 16 (.branch 14 (.leaf (n.secondNumerator/4)) (.branch 15 (.leaf ((n.effectivePole+1)/2)) (.leaf n.leading))) (.branch 18 (.branch 17 (.leaf n.polarOrder) (.leaf n.resultantDirection)) (.branch 19 (.leaf n.secondCoefficient) (.leaf n.secondDenominator)))) (.branch 23 (.branch 21 (.leaf n.secondNumerator) (.branch 22 (.leaf (max 0 (2*n.effectivePole-n.wronskianOrder))) (.leaf n.shiftedLoss))) (.branch 25 (.branch 24 (.leaf n.shiftedRoot) (.leaf n.terminalDenominator)) (.branch 26 (.leaf n.terminalVOrder) (.leaf n.wronskianOrder)))))) ⟨⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,⟨f7,f8⟩⟩⟩⟩,⟨⟨⟨f9,f10⟩,⟨f11,⟨f12,f13⟩⟩⟩,⟨⟨f14,f15⟩,⟨f16,⟨f17,f18⟩⟩⟩⟩⟩,⟨⟨⟨⟨f19,f20⟩,⟨f21,⟨f22,f23⟩⟩⟩,⟨⟨f24,f25⟩,⟨f26,⟨f27,f28⟩⟩⟩⟩,⟨⟨⟨f29,f30⟩,⟨f31,⟨f32,f33⟩⟩⟩,⟨⟨f34,f35⟩,⟨f36,⟨f37,f38⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨f39,f40⟩,⟨f41,f42⟩⟩,⟨⟨f43,f44⟩,⟨f45,⟨f46,f47⟩⟩⟩⟩,⟨⟨⟨f48,f49⟩,⟨f50,⟨f51,f52⟩⟩⟩,⟨⟨f53,f54⟩,⟨f55,⟨f56,f57⟩⟩⟩⟩⟩,⟨⟨⟨⟨f58,f59⟩,⟨f60,⟨f61,f62⟩⟩⟩,⟨⟨f63,f64⟩,⟨f65,⟨f66,f67⟩⟩⟩⟩,⟨⟨⟨f68,f69⟩,⟨f70,⟨f71,f72⟩⟩⟩,⟨⟨f73,f74⟩,⟨f75,⟨f76,f77⟩⟩⟩⟩⟩⟩⟩
 end Sm741high
 namespace Sm741exception
@@ -1944,63 +1766,43 @@ theorem row (n:TerminalPointNumbers) (pr:TerminalPointRows .exception n)
   have aux:=pr.exception_leading rfl;clear * - aux;try simp only [TerminalSiteKind.lowAllowance, TerminalSiteKind.isNode, TerminalPointNumbers.middlePayment, TerminalPointNumbers.halfPole] at aux
   omega
  have f31 : 0 ≤ (-2)*(n.secondNumerator/2)+n.secondNumerator := by
-  (om955 dg)
+  clear * - dg;omega
  have f32 : 0 ≤ (2)*(n.secondNumerator/2)+(-n.secondNumerator) := by
-  (om955 dg)
+  clear * - dg;omega
  have f33 : 0 ≤ (2)*n.determinantRoot+n.firstDirection+(-n.secondNumerator) := by
-  (om955 sr)
+  clear * - sr;omega
  have f34 : 0 ≤ (-22)+(-108)*(n.leading/2)+(-154)*n.determinantRoot+(-254)*n.finalSource+(-418)*n.firstDirection+(-764)*(n.secondNumerator/4)+(418)*n.secondNumerator+(-982)*n.terminalDenominator := by
-  (om955 bad)
- have f35 : 0 ≤ 1+n.effectivePole+(-2)*((n.effectivePole+1)/2) := by
-  (om955)
- have f36 : 0 ≤ (-n.effectivePole)+(2)*((n.effectivePole+1)/2) := by
-  (om955)
+  clear * - bad;omega
+ have f35 : 0 ≤ 1+n.effectivePole+(-2)*((n.effectivePole+1)/2) := _p8l74_dm2p1 _
+ have f36 : 0 ≤ (-n.effectivePole)+(2)*((n.effectivePole+1)/2) := _p8l74_dp2p1 _
  have f37 : 0 ≤ (max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0)) := by
-  (om955)
+  clear * -;omega
  have f38 : 0 ≤ ((n.effectivePole+1)/2)+n.middle+(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))+(-n.wronskianOrder) := by
-  (om955)
+  clear * -;omega
  have f39 : (0 ≤ (-(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))) ∨ 0 ≤ (-((n.effectivePole+1)/2))+(-n.middle)+(-(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0)))+n.wronskianOrder) := by
-  (om955)
+  clear * -;omega
  have f40 : (0 ≤ (-(max 0 (2*n.effectivePole-n.wronskianOrder))) ∨ 0 ≤ (2)*n.effectivePole+(-(max 0 (2*n.effectivePole-n.wronskianOrder)))+(-n.wronskianOrder)) := by
-  (om955)
+  clear * -;omega
  have f41 : 0 ≤ 1+(-2)*(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))+1)/2)+(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0)) := by
-  (om955)
- have f42 : 0 ≤ 1+(2)*(n.leading/2)+(-n.leading) := by
-  (om955)
- have f43 : 0 ≤ 3+(4)*(n.secondNumerator/4)+(-n.secondNumerator) := by
-  (om955)
- have f44 : (0 ≤ (-1)+(-(n.secondNumerator/4)) ∨ 0 ≤ (n.secondNumerator/4)) := by
-  (om955)
- have f45 : (0 ≤ (-n.firstCoefficient) ∨ 0 ≤ (-1)+n.firstCoefficient) := by
-  (om955)
- have f46 : (0 ≤ (-n.crossOrder) ∨ 0 ≤ (-1)+n.crossOrder) := by
-  (om955)
- have f47 : (0 ≤ (-(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))+1)/2)) ∨ 0 ≤ (-1)+(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))+1)/2)) := by
-  (om955)
- have f48 : (0 ≤ (-n.secondCoefficient) ∨ 0 ≤ (-1)+n.secondCoefficient) := by
-  (om955)
- have f49 : (0 ≤ 1+(-n.determinantRoot) ∨ 0 ≤ (-2)+n.determinantRoot) := by
-  (om955)
- have f50 : (0 ≤ (-4)+(-n.firstCompanion) ∨ 0 ≤ 3+n.firstCompanion) := by
-  (om955)
- have f51 : (0 ≤ 2+(-n.secondNumerator) ∨ 0 ≤ (-3)+n.secondNumerator) := by
-  (om955)
- have f52 : (0 ≤ 1+(-(n.secondNumerator/2)) ∨ 0 ≤ (-2)+(n.secondNumerator/2)) := by
-  (om955)
- have f53 : (0 ≤ (-(n.secondNumerator/4)) ∨ 0 ≤ (-1)+(n.secondNumerator/4)) := by
-  (om955)
- have f54 : (0 ≤ 2+(-n.effectivePole) ∨ 0 ≤ (-3)+n.effectivePole) := by
-  (om955)
- have f55 : (0 ≤ 1+(-((n.effectivePole+1)/2)) ∨ 0 ≤ (-2)+((n.effectivePole+1)/2)) := by
-  (om955)
- have f56 : (0 ≤ 1+(-n.wronskianOrder) ∨ 0 ≤ (-2)+n.wronskianOrder) := by
-  (om955)
- have f57 : (0 ≤ (-(n.leading/2)) ∨ 0 ≤ (-1)+(n.leading/2)) := by
-  (om955)
- have f58 : (0 ≤ 3+(-(n.secondNumerator/2)) ∨ 0 ≤ (-4)+(n.secondNumerator/2)) := by
-  (om955)
- have f59 : (0 ≤ (-1)+(-n.secondCoefficient) ∨ 0 ≤ n.secondCoefficient) := by
-  (om955)
+  clear * -;omega
+ have f42 : 0 ≤ 1+(2)*(n.leading/2)+(-n.leading) := _p8l74_dm2 _
+ have f43 : 0 ≤ 3+(4)*(n.secondNumerator/4)+(-n.secondNumerator) := _p8l74_dm4 _
+ have f44 : (0 ≤ (-1)+(-(n.secondNumerator/4)) ∨ 0 ≤ (n.secondNumerator/4)) := _p8l74_c0 _
+ have f45 : (0 ≤ (-n.firstCoefficient) ∨ 0 ≤ (-1)+n.firstCoefficient) := _p8l74_c1 _
+ have f46 : (0 ≤ (-n.crossOrder) ∨ 0 ≤ (-1)+n.crossOrder) := _p8l74_c1 _
+ have f47 : (0 ≤ (-(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))+1)/2)) ∨ 0 ≤ (-1)+(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))+1)/2)) := _p8l74_c1 _
+ have f48 : (0 ≤ (-n.secondCoefficient) ∨ 0 ≤ (-1)+n.secondCoefficient) := _p8l74_c1 _
+ have f49 : (0 ≤ 1+(-n.determinantRoot) ∨ 0 ≤ (-2)+n.determinantRoot) := _p8l74_ck 1 (-2) _ rfl
+ have f50 : (0 ≤ (-4)+(-n.firstCompanion) ∨ 0 ≤ 3+n.firstCompanion) := _p8l74_ck (-4) 3 _ rfl
+ have f51 : (0 ≤ 2+(-n.secondNumerator) ∨ 0 ≤ (-3)+n.secondNumerator) := _p8l74_ck 2 (-3) _ rfl
+ have f52 : (0 ≤ 1+(-(n.secondNumerator/2)) ∨ 0 ≤ (-2)+(n.secondNumerator/2)) := _p8l74_ck 1 (-2) _ rfl
+ have f53 : (0 ≤ (-(n.secondNumerator/4)) ∨ 0 ≤ (-1)+(n.secondNumerator/4)) := _p8l74_c1 _
+ have f54 : (0 ≤ 2+(-n.effectivePole) ∨ 0 ≤ (-3)+n.effectivePole) := _p8l74_ck 2 (-3) _ rfl
+ have f55 : (0 ≤ 1+(-((n.effectivePole+1)/2)) ∨ 0 ≤ (-2)+((n.effectivePole+1)/2)) := _p8l74_ck 1 (-2) _ rfl
+ have f56 : (0 ≤ 1+(-n.wronskianOrder) ∨ 0 ≤ (-2)+n.wronskianOrder) := _p8l74_ck 1 (-2) _ rfl
+ have f57 : (0 ≤ (-(n.leading/2)) ∨ 0 ≤ (-1)+(n.leading/2)) := _p8l74_c1 _
+ have f58 : (0 ≤ 3+(-(n.secondNumerator/2)) ∨ 0 ≤ (-4)+(n.secondNumerator/2)) := _p8l74_ck 3 (-4) _ rfl
+ have f59 : (0 ≤ (-1)+(-n.secondCoefficient) ∨ 0 ≤ n.secondCoefficient) := _p8l74_c0 _
  exact cert (.branch 14 (.branch 7 (.branch 3 (.branch 1 (.leaf (n.leading/2)) (.branch 2 (.leaf n.crossOrder) (.leaf n.crossPolynomial))) (.branch 5 (.branch 4 (.leaf n.determinant) (.leaf n.determinantRoot)) (.branch 6 (.leaf n.effectivePole) (.leaf n.finalSource)))) (.branch 10 (.branch 8 (.leaf n.firstCoefficient) (.branch 9 (.leaf n.firstCompanion) (.leaf n.firstDenominator))) (.branch 12 (.branch 11 (.leaf n.firstDirection) (.leaf n.firstNumerator)) (.branch 13 (.leaf (n.secondNumerator/2)) (.leaf (n.secondNumerator/4)))))) (.branch 21 (.branch 17 (.branch 15 (.leaf ((n.effectivePole+1)/2)) (.branch 16 (.leaf n.initialSource) (.leaf n.leading))) (.branch 19 (.branch 18 (.leaf n.middle) (.leaf (((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))+1)/2))) (.branch 20 (.leaf n.polarOrder) (.leaf (max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0)))))) (.branch 25 (.branch 23 (.branch 22 (.leaf n.secondCoefficient) (.leaf n.secondDenominator)) (.branch 24 (.leaf n.secondNumerator) (.leaf (max 0 (2*n.effectivePole-n.wronskianOrder))))) (.branch 27 (.branch 26 (.leaf n.shiftedLoss) (.leaf n.shiftedRoot)) (.branch 28 (.leaf n.terminalDenominator) (.leaf n.wronskianOrder)))))) ⟨⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨⟨f3,f4⟩,⟨f5,f6⟩⟩⟩,⟨⟨⟨f7,f8⟩,⟨f9,f10⟩⟩,⟨⟨f11,f12⟩,⟨f13,f14⟩⟩⟩⟩,⟨⟨⟨f15,⟨f16,f17⟩⟩,⟨⟨f18,f19⟩,⟨f20,f21⟩⟩⟩,⟨⟨⟨f22,f23⟩,⟨f24,f25⟩⟩,⟨⟨f26,f27⟩,⟨f28,f29⟩⟩⟩⟩⟩,⟨⟨⟨⟨f30,⟨f31,f32⟩⟩,⟨⟨f33,f34⟩,⟨f35,f36⟩⟩⟩,⟨⟨⟨f37,f38⟩,⟨f39,f40⟩⟩,⟨⟨f41,f42⟩,⟨f43,f44⟩⟩⟩⟩,⟨⟨⟨f45,⟨f46,f47⟩⟩,⟨⟨f48,f49⟩,⟨f50,f51⟩⟩⟩,⟨⟨⟨f52,f53⟩,⟨f54,f55⟩⟩,⟨⟨f56,f57⟩,⟨f58,f59⟩⟩⟩⟩⟩⟩
 end Sm741exception
 namespace Sm741exterior
@@ -2110,89 +1912,58 @@ theorem row (n:TerminalPointNumbers) (pr:TerminalPointRows .exterior n)
   have aux:=pr.quartic_first;clear * - aux;try simp only [TerminalSiteKind.lowAllowance, TerminalSiteKind.isNode, TerminalPointNumbers.middlePayment, TerminalPointNumbers.halfPole] at aux
   omega
  have f31 : 0 ≤ (-2)*(n.secondNumerator/2)+n.secondNumerator := by
-  (om955 dg)
+  clear * - dg;omega
  have f32 : 0 ≤ (2)*(n.secondNumerator/2)+(-n.secondNumerator) := by
-  (om955 dg)
+  clear * - dg;omega
  have f33 : 0 ≤ (2)*n.determinantRoot+n.firstDirection+(-n.secondNumerator) := by
-  (om955 sr)
+  clear * - sr;omega
  have f34 : 0 ≤ n.finalSource+(2)*n.terminalDenominator := by
-  (om955 rn)
+  clear * - rn;omega
  have f35 : 0 ≤ (-1)+(-108)*(n.leading/2)+(-154)*n.determinantRoot+(-254)*n.finalSource+(-418)*n.firstDirection+(-764)*(n.secondNumerator/4)+(418)*n.secondNumerator+(-982)*n.terminalDenominator := by
-  (om955 bad)
- have f36 : 0 ≤ (-n.effectivePole)+(2)*((n.effectivePole+1)/2) := by
-  (om955)
+  clear * - bad;omega
+ have f36 : 0 ≤ (-n.effectivePole)+(2)*((n.effectivePole+1)/2) := _p8l74_dp2p1 _
  have f37 : 0 ≤ (max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0)) := by
-  (om955)
+  clear * -;omega
  have f38 : 0 ≤ ((n.effectivePole+1)/2)+n.middle+(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))+(-n.wronskianOrder) := by
-  (om955)
+  clear * -;omega
  have f39 : (0 ≤ (-(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))) ∨ 0 ≤ (-((n.effectivePole+1)/2))+(-n.middle)+(-(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0)))+n.wronskianOrder) := by
-  (om955)
+  clear * -;omega
  have f40 : 0 ≤ (max 0 (2*n.effectivePole-n.wronskianOrder)) := by
-  (om955)
+  clear * -;omega
  have f41 : (0 ≤ (-(max 0 (2*n.effectivePole-n.wronskianOrder))) ∨ 0 ≤ (2)*n.effectivePole+(-(max 0 (2*n.effectivePole-n.wronskianOrder)))+(-n.wronskianOrder)) := by
-  (om955)
+  clear * -;omega
  have f42 : 0 ≤ 1+(-2)*(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))+1)/2)+(max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0)) := by
-  (om955)
- have f43 : 0 ≤ 1+(2)*(n.leading/2)+(-n.leading) := by
-  (om955)
- have f44 : 0 ≤ 3+(4)*(n.secondNumerator/4)+(-n.secondNumerator) := by
-  (om955)
- have f45 : (0 ≤ (-1)+(-(n.leading/2)) ∨ 0 ≤ (n.leading/2)) := by
-  (om955)
- have f46 : (0 ≤ (-1)+(-(n.secondNumerator/4)) ∨ 0 ≤ (n.secondNumerator/4)) := by
-  (om955)
- have f47 : (0 ≤ (-n.finalSource) ∨ 0 ≤ (-1)+n.finalSource) := by
-  (om955)
- have f48 : (0 ≤ (-1)+(-n.secondCoefficient) ∨ 0 ≤ n.secondCoefficient) := by
-  (om955)
- have f49 : (0 ≤ 1+(-(n.secondNumerator/2)) ∨ 0 ≤ (-2)+(n.secondNumerator/2)) := by
-  (om955)
- have f50 : (0 ≤ (-n.wronskianOrder) ∨ 0 ≤ (-1)+n.wronskianOrder) := by
-  (om955)
- have f51 : (0 ≤ (-n.crossOrder) ∨ 0 ≤ (-1)+n.crossOrder) := by
-  (om955)
- have f52 : (0 ≤ (-1)+(-n.polarOrder) ∨ 0 ≤ n.polarOrder) := by
-  (om955)
- have f53 : (0 ≤ (-2)+(-n.firstCompanion) ∨ 0 ≤ 1+n.firstCompanion) := by
-  (om955)
- have f54 : (0 ≤ (-(n.secondNumerator/2)) ∨ 0 ≤ (-1)+(n.secondNumerator/2)) := by
-  (om955)
- have f55 : (0 ≤ 3+(-n.effectivePole) ∨ 0 ≤ (-4)+n.effectivePole) := by
-  (om955)
- have f56 : (0 ≤ 2+(-n.determinant) ∨ 0 ≤ (-3)+n.determinant) := by
-  (om955)
- have f57 : (0 ≤ 1+(-n.determinantRoot) ∨ 0 ≤ (-2)+n.determinantRoot) := by
-  (om955)
- have f58 : (0 ≤ 1+(-((n.effectivePole+1)/2)) ∨ 0 ≤ (-2)+((n.effectivePole+1)/2)) := by
-  (om955)
- have f59 : (0 ≤ 1+(-n.wronskianOrder) ∨ 0 ≤ (-2)+n.wronskianOrder) := by
-  (om955)
- have f60 : (0 ≤ 5+(-(max 0 (2*n.effectivePole-n.wronskianOrder))) ∨ 0 ≤ (-6)+(max 0 (2*n.effectivePole-n.wronskianOrder))) := by
-  (om955)
- have f61 : (0 ≤ (-3)+(-n.firstCompanion) ∨ 0 ≤ 2+n.firstCompanion) := by
-  (om955)
- have f62 : (0 ≤ (-n.secondCoefficient) ∨ 0 ≤ (-1)+n.secondCoefficient) := by
-  (om955)
- have f63 : (0 ≤ (-(n.secondNumerator/4)) ∨ 0 ≤ (-1)+(n.secondNumerator/4)) := by
-  (om955)
- have f64 : (0 ≤ 2+(-n.crossOrder) ∨ 0 ≤ (-3)+n.crossOrder) := by
-  (om955)
- have f65 : (0 ≤ (-3)+(-n.firstDirection) ∨ 0 ≤ 2+n.firstDirection) := by
-  (om955)
- have f66 : (0 ≤ 2+(-n.terminalDenominator) ∨ 0 ≤ (-3)+n.terminalDenominator) := by
-  (om955)
- have f67 : (0 ≤ (-(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))+1)/2)) ∨ 0 ≤ (-1)+(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))+1)/2)) := by
-  (om955)
- have f68 : (0 ≤ 7+(-n.determinant) ∨ 0 ≤ (-8)+n.determinant) := by
-  (om955)
- have f69 : (0 ≤ 1+(-n.secondCoefficient) ∨ 0 ≤ (-2)+n.secondCoefficient) := by
-  (om955)
- have f70 : (0 ≤ 4+(-n.wronskianOrder) ∨ 0 ≤ (-5)+n.wronskianOrder) := by
-  (om955)
- have f71 : (0 ≤ 11+(-(max 0 (2*n.effectivePole-n.wronskianOrder))) ∨ 0 ≤ (-12)+(max 0 (2*n.effectivePole-n.wronskianOrder))) := by
-  (om955)
- have f72 : (0 ≤ 3+(-n.crossOrder) ∨ 0 ≤ (-4)+n.crossOrder) := by
-  (om955)
+  clear * -;omega
+ have f43 : 0 ≤ 1+(2)*(n.leading/2)+(-n.leading) := _p8l74_dm2 _
+ have f44 : 0 ≤ 3+(4)*(n.secondNumerator/4)+(-n.secondNumerator) := _p8l74_dm4 _
+ have f45 : (0 ≤ (-1)+(-(n.leading/2)) ∨ 0 ≤ (n.leading/2)) := _p8l74_c0 _
+ have f46 : (0 ≤ (-1)+(-(n.secondNumerator/4)) ∨ 0 ≤ (n.secondNumerator/4)) := _p8l74_c0 _
+ have f47 : (0 ≤ (-n.finalSource) ∨ 0 ≤ (-1)+n.finalSource) := _p8l74_c1 _
+ have f48 : (0 ≤ (-1)+(-n.secondCoefficient) ∨ 0 ≤ n.secondCoefficient) := _p8l74_c0 _
+ have f49 : (0 ≤ 1+(-(n.secondNumerator/2)) ∨ 0 ≤ (-2)+(n.secondNumerator/2)) := _p8l74_ck 1 (-2) _ rfl
+ have f50 : (0 ≤ (-n.wronskianOrder) ∨ 0 ≤ (-1)+n.wronskianOrder) := _p8l74_c1 _
+ have f51 : (0 ≤ (-n.crossOrder) ∨ 0 ≤ (-1)+n.crossOrder) := _p8l74_c1 _
+ have f52 : (0 ≤ (-1)+(-n.polarOrder) ∨ 0 ≤ n.polarOrder) := _p8l74_c0 _
+ have f53 : (0 ≤ (-2)+(-n.firstCompanion) ∨ 0 ≤ 1+n.firstCompanion) := _p8l74_ck (-2) 1 _ rfl
+ have f54 : (0 ≤ (-(n.secondNumerator/2)) ∨ 0 ≤ (-1)+(n.secondNumerator/2)) := _p8l74_c1 _
+ have f55 : (0 ≤ 3+(-n.effectivePole) ∨ 0 ≤ (-4)+n.effectivePole) := _p8l74_ck 3 (-4) _ rfl
+ have f56 : (0 ≤ 2+(-n.determinant) ∨ 0 ≤ (-3)+n.determinant) := _p8l74_ck 2 (-3) _ rfl
+ have f57 : (0 ≤ 1+(-n.determinantRoot) ∨ 0 ≤ (-2)+n.determinantRoot) := _p8l74_ck 1 (-2) _ rfl
+ have f58 : (0 ≤ 1+(-((n.effectivePole+1)/2)) ∨ 0 ≤ (-2)+((n.effectivePole+1)/2)) := _p8l74_ck 1 (-2) _ rfl
+ have f59 : (0 ≤ 1+(-n.wronskianOrder) ∨ 0 ≤ (-2)+n.wronskianOrder) := _p8l74_ck 1 (-2) _ rfl
+ have f60 : (0 ≤ 5+(-(max 0 (2*n.effectivePole-n.wronskianOrder))) ∨ 0 ≤ (-6)+(max 0 (2*n.effectivePole-n.wronskianOrder))) := _p8l74_ck 5 (-6) _ rfl
+ have f61 : (0 ≤ (-3)+(-n.firstCompanion) ∨ 0 ≤ 2+n.firstCompanion) := _p8l74_ck (-3) 2 _ rfl
+ have f62 : (0 ≤ (-n.secondCoefficient) ∨ 0 ≤ (-1)+n.secondCoefficient) := _p8l74_c1 _
+ have f63 : (0 ≤ (-(n.secondNumerator/4)) ∨ 0 ≤ (-1)+(n.secondNumerator/4)) := _p8l74_c1 _
+ have f64 : (0 ≤ 2+(-n.crossOrder) ∨ 0 ≤ (-3)+n.crossOrder) := _p8l74_ck 2 (-3) _ rfl
+ have f65 : (0 ≤ (-3)+(-n.firstDirection) ∨ 0 ≤ 2+n.firstDirection) := _p8l74_ck (-3) 2 _ rfl
+ have f66 : (0 ≤ 2+(-n.terminalDenominator) ∨ 0 ≤ (-3)+n.terminalDenominator) := _p8l74_ck 2 (-3) _ rfl
+ have f67 : (0 ≤ (-(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))+1)/2)) ∨ 0 ≤ (-1)+(((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))+1)/2)) := _p8l74_c1 _
+ have f68 : (0 ≤ 7+(-n.determinant) ∨ 0 ≤ (-8)+n.determinant) := _p8l74_ck 7 (-8) _ rfl
+ have f69 : (0 ≤ 1+(-n.secondCoefficient) ∨ 0 ≤ (-2)+n.secondCoefficient) := _p8l74_ck 1 (-2) _ rfl
+ have f70 : (0 ≤ 4+(-n.wronskianOrder) ∨ 0 ≤ (-5)+n.wronskianOrder) := _p8l74_ck 4 (-5) _ rfl
+ have f71 : (0 ≤ 11+(-(max 0 (2*n.effectivePole-n.wronskianOrder))) ∨ 0 ≤ (-12)+(max 0 (2*n.effectivePole-n.wronskianOrder))) := _p8l74_ck 11 (-12) _ rfl
+ have f72 : (0 ≤ 3+(-n.crossOrder) ∨ 0 ≤ (-4)+n.crossOrder) := _p8l74_ck 3 (-4) _ rfl
  exact cert (.branch 13 (.branch 6 (.branch 3 (.branch 1 (.leaf (n.leading/2)) (.branch 2 (.leaf n.crossOrder) (.leaf n.crossPolynomial))) (.branch 4 (.leaf n.determinant) (.branch 5 (.leaf n.determinantRoot) (.leaf n.effectivePole)))) (.branch 9 (.branch 7 (.leaf n.finalSource) (.branch 8 (.leaf n.firstCoefficient) (.leaf n.firstCompanion))) (.branch 11 (.branch 10 (.leaf n.firstDirection) (.leaf n.firstNumerator)) (.branch 12 (.leaf (n.secondNumerator/2)) (.leaf (n.secondNumerator/4)))))) (.branch 20 (.branch 16 (.branch 14 (.leaf ((n.effectivePole+1)/2)) (.branch 15 (.leaf n.initialSource) (.leaf n.leading))) (.branch 18 (.branch 17 (.leaf n.middle) (.leaf (((max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0))+1)/2))) (.branch 19 (.leaf n.polarOrder) (.leaf (max 0 (n.wronskianOrder-(n.effectivePole+1)/2-n.middle-0)))))) (.branch 23 (.branch 21 (.leaf n.secondCoefficient) (.branch 22 (.leaf n.secondNumerator) (.leaf (max 0 (2*n.effectivePole-n.wronskianOrder))))) (.branch 25 (.branch 24 (.leaf n.shiftedLoss) (.leaf n.shiftedRoot)) (.branch 26 (.leaf n.terminalDenominator) (.leaf n.wronskianOrder)))))) ⟨⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,⟨f7,f8⟩⟩⟩⟩,⟨⟨⟨f9,f10⟩,⟨f11,f12⟩⟩,⟨⟨f13,f14⟩,⟨f15,⟨f16,f17⟩⟩⟩⟩⟩,⟨⟨⟨⟨f18,f19⟩,⟨f20,f21⟩⟩,⟨⟨f22,f23⟩,⟨f24,⟨f25,f26⟩⟩⟩⟩,⟨⟨⟨f27,f28⟩,⟨f29,f30⟩⟩,⟨⟨f31,f32⟩,⟨f33,⟨f34,f35⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨f36,f37⟩,⟨f38,f39⟩⟩,⟨⟨f40,f41⟩,⟨f42,⟨f43,f44⟩⟩⟩⟩,⟨⟨⟨f45,f46⟩,⟨f47,f48⟩⟩,⟨⟨f49,f50⟩,⟨f51,⟨f52,f53⟩⟩⟩⟩⟩,⟨⟨⟨⟨f54,f55⟩,⟨f56,f57⟩⟩,⟨⟨f58,f59⟩,⟨f60,⟨f61,f62⟩⟩⟩⟩,⟨⟨⟨f63,f64⟩,⟨f65,⟨f66,f67⟩⟩⟩,⟨⟨f68,f69⟩,⟨f70,⟨f71,f72⟩⟩⟩⟩⟩⟩⟩
 end Sm741exterior
 end ProximityPrize.SubmissionBinaryLower.ubQ

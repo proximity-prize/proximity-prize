@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.Layer74
 import ProximityPrize.SubmissionBinaryLower.ProbeClaim72
 import ProximityPrize.SubmissionBinaryLower.ShiftPass73
 import ProximityPrize.SubmissionBinaryLower.PoleBonus72
@@ -91,7 +92,7 @@ namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
 theorem uCrW (f:ℕ→ℤ) (y z t:ℤ) (nn:0≤t) (bound:4*z+t≤y)
  (cap:∀i,f i≤8*z+(y-4*z-t)):
  ∃d:ℤ,0≤d ∧ 0≤y-4*z-d ∧ (∀i,f i≤8*z+(y-4*z-d)) ∧
- (∀k:ℤ,k=1024∨k=4096→4*z+k≤y→(∀i,f i≤8*z+(y-4*z-k))→k≤d) ∧ t≤d ∧
+ (∀k:ℤ,k=1024∨k=2048∨k=4096→4*z+k≤y→(∀i,f i≤8*z+(y-4*z-k))→k≤d) ∧ t≤d ∧
  (∀k:ℤ,k=512∨k=4096→4*z+k≤y→(∀i,f i≤8*z+(y-4*z-k))→k≤d):=by
  obtain ⟨d,dn,rest,ok,top,ex⟩:=plus72 f y z t nn bound cap
  by_cases h:d<512 ∧ 4*z+512≤y ∧ (∀i,f i≤8*z+(y-4*z-512))
@@ -99,11 +100,11 @@ theorem uCrW (f:ℕ→ℤ) (y z t:ℤ) (nn:0≤t) (bound:4*z+t≤y)
   ·intro k a b c;exact (top k a b c).trans h.1.le
   ·rintro k (rfl|rfl) b c
    ·exact le_rfl
-   ·exact (top _ (.inr rfl) b c).trans h.1.le
+   ·exact (top _ (.inr (.inr rfl)) b c).trans h.1.le
  refine ⟨d,dn,rest,ok,top,ex,?_⟩
  rintro k (rfl|rfl) b c
  ·by_contra! bd;exact h ⟨bd,b,c⟩
- ·exact top _ (.inr rfl) b c
+ ·exact top _ (.inr (.inr rfl)) b c
 end ProximityPrize.SubmissionBinaryLower.ube.ubf
 end ProofsShiftNative73
 
@@ -1000,7 +1001,7 @@ theorem uCau
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<525072)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -1682,7 +1683,7 @@ theorem uCau
   exact ubf.uDbP (db:=(cut.natDegree:ℤ)) (dt:=(pole.natDegree:ℤ)) (δ:=(T₀.natDegree:ℤ))
    (a:=(((D.gj 2).natDegree:ℤ)-((uby.denominator (D.gj 2)).natDegree:ℤ)))
    hc_cap hsum_R_mul hdK hlow_sum (by exact hlog_le0.trans (by rw[H70]))
-   (by positivity) (by positivity) (by positivity) fee70 caps.direct uAl1 (caps.pair1671 H70).2 totalHigh totalJ
+   (by positivity) (by positivity) (by positivity) fee70 caps.direct uAl1 (ucG.pair75 A B j J e Jn en gPow dPow num43 sites H70) totalHigh totalJ
  have paid:=ubf.uBU5 t sel H (spatialDegree R) (B.den.natDegree:ℤ)
    (spatialDegree (udG p q r)) U ((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
    ((D.n0+D.n1:ℕ):ℤ) (D.n1:ℤ) (D.n3:ℤ) _ _ _ _ _ _ _ _ (cut.natDegree:ℤ) (pole.natDegree:ℤ) (ujD D cut pole:ℤ) (by positivity) (by positivity) hdK hc_cap hlog_le0 hsum_R_mul hlow_sum
