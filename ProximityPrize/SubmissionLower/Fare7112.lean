@@ -48,7 +48,6 @@ theorem atPanel21 : Surveyed panel21 := ⟨by decide +kernel,audited2,by decide 
 theorem atPanel22 : Surveyed panel22 := ⟨by decide +kernel,audited3,by decide +kernel⟩
 theorem atPanel23 : Surveyed panel23 := ⟨by decide +kernel,audited3,by decide +kernel⟩
 theorem atPanel24 : Surveyed panel24 := ⟨by decide +kernel,audited3,by decide +kernel⟩
-theorem atPanel25 : Surveyed panel25 := ⟨by decide +kernel,audited4,by decide +kernel⟩
 theorem atPanel26 : Surveyed panel26 := ⟨by decide +kernel,audited0,by decide +kernel⟩
 theorem atPanel27 : Surveyed panel27 := ⟨by decide +kernel,audited0,by decide +kernel⟩
 theorem atPanel28 : Surveyed panel28 := ⟨by decide +kernel,audited0,by decide +kernel⟩
@@ -74,7 +73,6 @@ theorem atPanel47 : Surveyed panel47 := ⟨by decide +kernel,audited2,by decide 
 theorem atPanel48 : Surveyed panel48 := ⟨by decide +kernel,audited3,by decide +kernel⟩
 theorem atPanel49 : Surveyed panel49 := ⟨by decide +kernel,audited3,by decide +kernel⟩
 theorem atPanel50 : Surveyed panel50 := ⟨by decide +kernel,audited3,by decide +kernel⟩
-theorem atPanel51 : Surveyed panel51 := ⟨by decide +kernel,audited4,by decide +kernel⟩
 theorem atPanel52 : Surveyed panel52 := ⟨by decide +kernel,audited0,by decide +kernel⟩
 theorem atPanel53 : Surveyed panel53 := ⟨by decide +kernel,audited0,by decide +kernel⟩
 theorem atPanel54 : Surveyed panel54 := ⟨by decide +kernel,audited0,by decide +kernel⟩
@@ -100,7 +98,6 @@ theorem atPanel73 : Surveyed panel73 := ⟨by decide +kernel,audited3,by decide 
 theorem atPanel74 : Surveyed panel74 := ⟨by decide +kernel,audited3,by decide +kernel⟩
 theorem atPanel75 : Surveyed panel75 := ⟨by decide +kernel,audited3,by decide +kernel⟩
 theorem atPanel76 : Surveyed panel76 := ⟨by decide +kernel,audited3,by decide +kernel⟩
-theorem atPanel77 : Surveyed panel77 := ⟨by decide +kernel,audited4,by decide +kernel⟩
 theorem atPanel78 : Surveyed panel78 := ⟨by decide +kernel,audited0,by decide +kernel⟩
 theorem atPanel79 : Surveyed panel79 := ⟨by decide +kernel,audited0,by decide +kernel⟩
 theorem atPanel80 : Surveyed panel80 := ⟨by decide +kernel,audited0,by decide +kernel⟩
@@ -126,7 +123,6 @@ theorem atPanel99 : Surveyed panel99 := ⟨by decide +kernel,audited3,by decide 
 theorem atPanel100 : Surveyed panel100 := ⟨by decide +kernel,audited3,by decide +kernel⟩
 theorem atPanel101 : Surveyed panel101 := ⟨by decide +kernel,audited3,by decide +kernel⟩
 theorem atPanel102 : Surveyed panel102 := ⟨by decide +kernel,audited4,by decide +kernel⟩
-theorem atPanel103 : Surveyed panel103 := ⟨by decide +kernel,audited4,by decide +kernel⟩
 theorem survey0 : ∀ i ∈ Settlement.lane 0, Surveyed (venue 0 i) :=
   consSurvey atPanel0 <|
   consSurvey atPanel26 <|
@@ -236,11 +232,7 @@ theorem survey3 : ∀ i ∈ Settlement.lane 3, Surveyed (venue 3 i) :=
   (by simp)
 theorem survey4 : ∀ i ∈ Settlement.lane 4, Surveyed (venue 4 i) :=
   consSurvey atPanel102 <|
-  consSurvey atPanel25 <|
-  consSurvey atPanel51 <|
-  consSurvey atPanel77 <|
-  consSurvey atPanel103 <|
-  (by simp)
+  (by simp [lane4])
 
 theorem Item.atVenue {i : Bin} {k : ℕ} {e : Dual.Entry}
     (hk : k ≤ 4) (hi : i ∈ Settlement.lane k) (o : Observed (venue k i) e)

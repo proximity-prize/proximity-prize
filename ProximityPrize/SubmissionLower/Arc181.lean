@@ -120,7 +120,7 @@ variable {p q : ℕ}
 
 variable {D : Polynomial k} {S : Banner.Axis k}
 
-theorem advance {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 132040)
+theorem advance {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 132078)
     (τ : Swell.Trace ρ fam D S)
     (h : Rich fam jets R H floor) (pick : ShortPick fam jets R H)
     (early : ∀ {G : Form k} {n : ℕ}, Rich fam jets R G n → Raw.index G ≤ 4 →
@@ -149,7 +149,7 @@ theorem advance {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 132040)
   rcases of_decide_eq_true ht with he|⟨hd₁,hd₂,hf₁,hf₂,fee,choice⟩
   · exact h'.reject q src.seed (graph_sound he)
   let V := next G.totalDegree (Raw.index G)
-  have hm : (hits fam jets G).card ≤ target-(n+229+V.price (98-Raw.index H-Raw.index G))-1 := by
+  have hm : (hits fam jets G).card ≤ target-(n+247+V.price (106-Raw.index H-Raw.index G))-1 := by
     rcases choice with he|⟨hl,hu',he⟩|⟨ha,hb'⟩|⟨ha,hb',hc⟩|⟨hu',hl,hh,hc⟩
     · exact h'.graph q src.seed (graph_sound he) (fun _ => rfl)
     · exact (early h' hl (by omega)).trans he
@@ -157,8 +157,8 @@ theorem advance {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 132040)
     · exact (pick.2 G h'.toAtom ha hb').trans (hn.trans hc)
     · exact (six h' hu' hl hh).trans hc
   have hp := hG.reserve q.toSetup h h' hd₁ hd₂ hf₁.sound hf₂.sound
-  have cut : n+(target-(n+229+V.price (98-Raw.index H-Raw.index G))-1)+229+
-        V.price (98-Raw.index H-Raw.index G) < target := by
+  have cut : n+(target-(n+247+V.price (106-Raw.index H-Raw.index G))-1)+247+
+        V.price (106-Raw.index H-Raw.index G) < target := by
     unfold V
     omega
   obtain ⟨Q,hQ⟩ := src.seed.retry_two q.toSetup hG h hn hm cut

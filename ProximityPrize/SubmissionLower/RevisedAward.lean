@@ -21,7 +21,7 @@ structure Pressure72 : Prop where
   second : AllRows 1 12176043
   third : AllRows 2 12559854
   fourth : AllRows 3 12087628
-  last : AllRows 4 13895017
+  last : AllRows 4 13747660
 
 theorem Pressure72.applies (u : Pressure72) (h m : ℕ) :
     AllRows (band h m) (panel h m).mass := by

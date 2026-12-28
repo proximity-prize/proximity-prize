@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.ScalarLongPoint
 -- Scalar list estimates adapted from the Koala 71.00, 71.01 and 71.08 proofs.
 import ProximityPrize.SubmissionLower.ScalarJointTable
 set_option linter.all false
@@ -108,26 +109,52 @@ open ProximityPrize.Benchmark Koala73.Protocol
 variable {fam : Family} {ρ : K →+* k} {z : K}
 
 structure TwoSurpluses : Prop where
-  one : 262144*cost 7619 3284 3284 5645 + 42430793418922533329 ≤
-    columns 7619 3284 3284 131071 (5645*178353)
-  two : 262144*cost 148213 63000 63000 110383 + 114354394662104863223534797 ≤
-    columns 148213 63000 63000 131071 (110383*178353)
+  one : 262144*cost 7619 3284 3284 5645 + 42124189063772259389 ≤
+    columns 7619 3284 3284 131071 (5645*178344)
+  two : 3*columns 148213 20813 20813 131071 (110060*178344) +
+    3*columns 146311 18851 18851 131071 (110060*178344) +
+    3*columns 144293 16757 16757 131071 (110060*178344) +
+    3*columns 142131 14495 14495 131071 (110060*178344) +
+    3*columns 139780 12003 12003 131071 (110060*178344) +
+    3*columns 137166 9164 9164 131071 (110060*178344) +
+    3*columns 134148 5673 5673 131071 (110060*178344) +
+    262144*cost 148213 63000 63000 110060 + 114763409872937696099840102 ≤
+    columns 148213 63000 63000 131071 (110060*178344) + 3*columns 146311 20813 20813 131071 (110060*178344) +
+    3*columns 144293 18851 18851 131071 (110060*178344) +
+    3*columns 142131 16757 16757 131071 (110060*178344) +
+    3*columns 139780 14495 14495 131071 (110060*178344) +
+    3*columns 137166 12003 12003 131071 (110060*178344) +
+    3*columns 134148 9164 9164 131071 (110060*178344) +
+    3*columns 130356 5673 5673 131071 (110060*178344) +
+    262144*18698897990438665334
 
-theorem step_scalar {r a b n : ℕ} {s : ℚ} (he : 47282*s=(r:ℚ))
-    (hh : a+r ≤ b) (ht : b ≤ a+47282*n) : s ≤ (n:ℚ) := by
-  apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<47282)
+theorem step_scalar {r a b n : ℕ} {s : ℚ} (he : 47273*s=(r:ℚ))
+    (hh : a+r ≤ b) (ht : b ≤ a+47273*n) : s ≤ (n:ℚ) := by
+  apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<47273)
   rw [he]
-  have hx : r ≤ 47282*n := Nat.le_of_add_le_add_left (hh.trans ht)
+  have hx : r ≤ 47273*n := Nat.le_of_add_le_add_left (hh.trans ht)
   exact_mod_cast hx
 
 variable [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
 
 def long_supply (h : TwoSurpluses) (ρ : K →+* k) (fam : Family) (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 131071) :
     Supply fam.labels (fieldJet E ρ fam) 148213 63000 148213 (fun _ _ => True) longSum where
-  spaces := tier E ρ fam 110383 148213 63000
-  proper := fun j _ => tier_stage ρ fam hdeg 110383 148213 63000 j
+  spaces := tier E ρ fam 110060 148213 63000
+  proper := fun j _ => tier_stage ρ fam hdeg 110060 148213 63000 j
   rows := fun _ _ _ _ => Submodule.subset_span trivial
-  lower := step_scalar (by unfold longSum;norm_num) h.two (tier_bill ρ fam hdeg 110383 148213 63000)
+  lower := by
+    have hr := Aster71.Contact.ScalarLongCut.corner_bound (grid ρ) (word ρ fam) 131071 (110060*178344)
+    rw [IRSProfile.card_index] at hr
+    have ht : finrank k (vault (grid ρ) (word ρ fam) 110060 148213 63000 63000 131071 (110060*178344)) ≤
+        47273*∑ j ∈ range 148213,finrank E (tier E ρ fam 110060 148213 63000 j) := by
+      apply tally (fun n => finrank k (vault (grid ρ) (word ρ fam) 110060 148213 63000 63000 131071 n))
+        (fun j => finrank E (tier E ρ fam 110060 148213 63000 j)) (110060*178344) 47273 148213
+      · rw [vault_zero,finrank_bot]
+      · exact fun j i hi => strata_step hi
+      obtain ⟨z,hz,_⟩ := fam.pair
+      rw [(tier_stage ρ fam hdeg 110060 148213 63000 148213).small (Nat.lt_succ_self _) ⟨z,hz⟩,finrank_bot]
+    have hx := h.two
+    exact step_scalar (r:=114763409872937696099840102) (a:=0) (b:=finrank k (vault (grid ρ) (word ρ fam) 110060 148213 63000 63000 131071 (110060*178344))) (by unfold longSum;norm_num) (by omega) (by simpa using ht)
 
 def short_supply (h : TwoSurpluses) (ρ : K →+* k) (fam : Family) (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 131071) :
     Supply fam.labels (fieldJet E ρ fam) 7619 3284 7619

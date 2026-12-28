@@ -7,18 +7,18 @@ set_option maxRecDepth 14000
 noncomputable section
 namespace Aster71.Trace
 
-theorem costs {r : Rate} {l : ℕ} (hc : r.c+1 ≤ 117300) (hm : r.surface ≤ 74968)
-    (hprod : 79000*r.surface + (r.c+1)*1380 ≤ 6060800000) :
-    ((r.c+1:ℚ)/l)*(50000/l) ≤ 6060800000/(l:ℚ)^2 ∧
-    (79000/(l:ℚ))*(r.surface/l) + ((r.c+1:ℚ)/l)*(1380/l) ≤ 6060800000/(l:ℚ)^2 ∧
-    6060800000/(l:ℚ)^2 + ((r.c+1:ℚ)/l)*(1/l) ≤ 6061300000/(l:ℚ)^2 := by
-  have hh : (r.c:ℚ)+1 ≤ 117300 := by exact_mod_cast hc
-  have hv : (r.surface:ℚ) ≤ 74968 := by exact_mod_cast hm
+theorem costs {r : Rate} {l : ℕ} (hc : r.c+1 ≤ 117445) (hm : r.surface ≤ 75084)
+    (hprod : 79000*r.surface + (r.c+1)*1380 ≤ 6067000000) :
+    ((r.c+1:ℚ)/l)*(50000/l) ≤ 6087100000/(l:ℚ)^2 ∧
+    (79200/(l:ℚ))*(r.surface/l) + ((r.c+1:ℚ)/l)*(1380/l) ≤ 6087100000/(l:ℚ)^2 ∧
+    6087100000/(l:ℚ)^2 + ((r.c+1:ℚ)/l)*(1/l) ≤ 6087300000/(l:ℚ)^2 := by
+  have hh : (r.c:ℚ)+1 ≤ 117445 := by exact_mod_cast hc
+  have hv : (r.surface:ℚ) ≤ 75084 := by exact_mod_cast hm
   rw [pow_two,div_mul_div_comm,div_mul_div_comm,div_mul_div_comm,div_mul_div_comm,←add_div,←add_div]
   refine ⟨div_le_div_of_nonneg_right ?_ (by positivity),
     div_le_div_of_nonneg_right ?_ (by positivity),div_le_div_of_nonneg_right ?_ (by positivity)⟩
   · linarith only [hh]
-  · exact_mod_cast hprod
+  · exact_mod_cast (show 79200*r.surface + (r.c+1)*1380 ≤ 6087100000 by omega)
   · linarith only [hh]
 
 end Aster71.Trace

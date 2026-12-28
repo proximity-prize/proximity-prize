@@ -9,13 +9,15 @@ namespace Aster71.Contact.JointSeed
 open Finset
 open scoped Classical
 
-theorem sum0 : subtotal capacity 0 = 5391319825800 ∧ subtotal demand 0 = 18068966 := by decide +kernel
-theorem sum7 : subtotal capacity 7 = 3521396679800 ∧ subtotal demand 7 = 13081298 := by decide +kernel
-theorem sum11 : subtotal capacity 11 = 2593251097400 ∧ subtotal demand 11 = 10269856 := by decide +kernel
-theorem sum12 : subtotal capacity 12 = 2378439774800 ∧ subtotal demand 12 = 9574428 := by decide +kernel
-theorem sum18 : subtotal capacity 18 = 1265540795640 ∧ subtotal demand 18 = 5634636 := by decide +kernel
-theorem sum21 : subtotal capacity 21 = 830404224690 ∧ subtotal demand 21 = 3895191 := by decide +kernel
-theorem sum25 : subtotal capacity 25 = 386397175060 ∧ subtotal demand 25 = 1950504 := by decide +kernel
+theorem sum0 : subtotal capacity 0 = 7241919511092 ∧ subtotal demand 0 = 24251582 := by decide +kernel
+theorem sum4 : subtotal capacity 4 = 5865892073952 ∧ subtotal demand 4 = 20707826 := by decide +kernel
+theorem sum8 : subtotal capacity 8 = 4601963808300 ∧ subtotal demand 8 = 17195782 := by decide +kernel
+theorem sum12 : subtotal capacity 12 = 3458971900440 ∧ subtotal demand 12 = 13720186 := by decide +kernel
+theorem sum16 : subtotal capacity 16 = 2448464310168 ∧ subtotal demand 16 = 10329049 := by decide +kernel
+theorem sum20 : subtotal capacity 20 = 1596027705270 ∧ subtotal demand 20 = 7173416 := by decide +kernel
+theorem sum24 : subtotal capacity 24 = 914465097198 ∧ subtotal demand 24 = 4388676 := by decide +kernel
+theorem sum28 : subtotal capacity 28 = 414040566456 ∧ subtotal demand 28 = 2133753 := by decide +kernel
+theorem sum32 : subtotal capacity 32 = 0 ∧ subtotal demand 32 = 0 := by decide +kernel
 
 end Aster71.Contact.JointSeed
 end

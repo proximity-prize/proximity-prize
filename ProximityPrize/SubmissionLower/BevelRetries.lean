@@ -38,7 +38,7 @@ variable [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
 structure Inlet (ρ : K →+* k) (fam : Family) (R : Form k) (E : Type)
     [Field E] [Algebra (Polynomial k) E] : Prop where
   seed : Seed fam (fieldJet E ρ fam) R
-  small : Fits fam 132040
+  small : Fits fam 132078
   table : Nonempty (Concrete k fam (fieldJet E ρ fam))
 
 namespace Inlet
@@ -46,10 +46,10 @@ variable {δ : ℕ}
 local notation "jets" => fieldJet E ρ fam
 open Tests
 theorem tall_cost (h : Rich fam jets R H n) (g : Inlet ρ fam R E)
-    (hh : (H.totalDegree+Raw.index H)*178353 ≤ altitude d H)
-    (hd : d ≤ 132040) (ht : Fits fam d) :
+    (hh : (H.totalDegree+Raw.index H)*178344 ≤ altitude d H)
+    (hd : d ≤ 132078) (ht : Fits fam d) :
     (n:ℚ) < Layers.slice H.totalDegree (Raw.index H)
-      (229+H.totalDegree) (98+Raw.index H) := by
+      (247+H.totalDegree) (106+Raw.index H) := by
   obtain ⟨P₀,hs,h₀⟩ := new_seed (E:=E) ρ fam (fun {_} hz => g.small _ hz) g.seed.count
   obtain ⟨G,hb,hn,t,hg,ha⟩ := remove_tall h.toAtom hh hs.ne
     ((altitude_mono hd P₀).trans_lt hs.height) h₀
@@ -84,8 +84,8 @@ theorem grid_cost (h : Rich fam jets R H n) (g : Inlet ρ fam R E)
 
 theorem grid_reject (g : Inlet ρ fam R E) (h : Rich fam jets R H n)
     (hh : GridCertificate d H.totalDegree (Raw.index H) n)
-    (hd : d ≤ 132040) (hf : Fits fam d) : False := by
-  by_cases he : (H.totalDegree+Raw.index H)*178353 ≤ altitude d H
+    (hd : d ≤ 132078) (hf : Fits fam d) : False := by
+  by_cases he : (H.totalDegree+Raw.index H)*178344 ≤ altitude d H
   · exact hh.tall.sound.not_ge (tall_cost h g he hd hf).le
   have hs := Aster71.Bevel.slope_range H
   rcases hh.supply (altitude d H) (altitude_degree d h.prime.ne_zero) (le_of_not_ge he)
@@ -96,7 +96,7 @@ theorem grid_reject (g : Inlet ρ fam R E) (h : Rich fam jets R H n)
 
 theorem early_bound_wide (src : Inlet ρ fam R E)
     (h : Rich fam jets R H n)
-    (hu : Raw.index H ≤ 4) (hb : H.totalDegree ≤ 32) :
+    (hu : Raw.index H ≤ 4) (hb : H.totalDegree ≤ 40) :
     (hits fam jets H).card ≤ due (Raw.index H) := by
   obtain ⟨q⟩ := src.table
   rcases early h.full.low hu hb with he|hc
@@ -115,97 +115,36 @@ theorem early_bound (src : Inlet ρ fam R E)
     (hits fam jets H).card ≤ due (Raw.index H) := by
   exact early_bound_wide src h hu (hb.trans (by decide))
 
-theorem initial_bound (src : Inlet ρ fam R E)
-    (h : Rich fam jets R H n) (hu : Raw.index H ≤ 4) (hb : H.totalDegree ≤ 30) :
-    (hits fam jets H).card ≤ firstDue H.totalDegree (Raw.index H) := by
-  obtain ⟨q⟩ := src.table
-  unfold firstDue
-  split
-  · rename_i he
-    apply h.graph q src.seed _ (fun _ => rfl)
-    apply graph_sound
-    rw [he.1]
-    have hh := he.2
-    generalize H.totalDegree = i at hh ⊢
-    interval_cases i <;> decide +kernel
-  split
-  · rename_i he
-    apply h.graph q src.seed _ (fun _ => rfl)
-    apply graph_sound
-    rw [he.1,he.2]
-    decide +kernel
-  exact early_bound src h hu hb
 
-theorem short_next (b u : ℕ) : limits (nextTry b u) (fun e v => decide (v≤12 ∧ e≤broad.limit v)) = true := by
-  unfold nextTry
-  split_ifs <;> decide +kernel
+theorem early_bound40 (src : Inlet ρ fam R E) (h : Rich fam jets R H n)
+    (hu : Raw.index H ≤ 4) (hb : H.totalDegree ≤ 40) :
+    (hits fam jets H).card ≤ due (Raw.index H) :=
+  src.early_bound_wide h hu hb
 
-theorem beyond_four (src : Inlet ρ fam R E)
-    (h : Rich fam jets R H (primary.price (Raw.index H))) (pick : ShortPick fam jets R H) (hg : garden H.totalDegree (Raw.index H)) :
+theorem lowGrid_bound (src : Inlet ρ fam R E) (h : Rich fam jets R H n)
+    (hg : LowGrid H.totalDegree (Raw.index H)) :
+    (hits fam jets H).card ≤ primary.price (Raw.index H) := by
+  apply le_of_not_gt
+  intro hb
+  exact grid_reject src ⟨h.toAtom,h.full,hb⟩ (lowGrid_certificate hg) le_rfl src.small
+
+theorem beyond_four (src : Source ρ fam R E) (fit : Fits fam 132078)
+    (h : Rich fam jets R H (primary.price (Raw.index H)))
+    (pick : ShortPick fam jets R H) (hg : garden H.totalDegree (Raw.index H)) :
     5 ≤ Raw.index H := by
-  obtain ⟨q⟩ := src.table
-  by_contra! hsmall
-  have hu : Raw.index H ≤ 4 := by omega
-  have hb : H.totalDegree ≤ 30 := by unfold garden at hg;omega
-  have hn := initial_bound src h hu hb
-  have htest := retry_ok hg hu
-  rw [retryI,Bool.and_eq_true,decide_eq_true_eq] at htest
-  obtain ⟨⟨h₁,h₂,h₃,h₄⟩,h₅⟩ := htest
-  have hd := h.reserve q.toSetup h₁ h₂ h₃.sound
-  obtain ⟨G,hG⟩ := src.seed.retry q.toSetup h.divides
-    (lt_of_le_of_lt (Nat.add_le_add_right (Nat.add_le_add_right hn 229) _) h₄)
-  obtain ⟨h',hk⟩ := hG.focus q src.seed (next_checked _ _) hd
-  have ht := of_decide_eq_true (limits_sound h₅ (h'.possible src.seed hk))
-  rcases ht with he|⟨hd₁,hd₂,hf₁,hf₂,fee,hb',hs,hpair,h75,h75'⟩
-  · exact h'.reject q src.seed (graph_sound he)
-  have hm : (hits fam jets G).card ≤ due (Raw.index G) := by
-    by_cases hq : Raw.index G ≤ 4
-    · exact early_bound_wide src h' hq hb'
-    have hh := of_decide_eq_true (limits_sound (short_next _ _) (h'.possible src.seed hk))
-    exact (pick.1 G h'.toAtom hh (by unfold priority;omega)).trans (hs.resolve_left hq)
-  have hp := hG.reserve q.toSetup h h' hd₁ hd₂ hf₁.sound hf₂.sound
-  obtain ⟨Q,hQ⟩ := src.seed.retry_two q.toSetup hG h hn hm fee
-  obtain ⟨hq,hq'⟩ := hQ.focus q src.seed (last_checked _ _ _) hp
-  have ht := third_ok H.totalDegree (Raw.index H) (Raw.index G)
-  have he := of_decide_eq_true (limits_sound ht (hq.possible src.seed hq'))
-  rcases he with he | ⟨hb₃,hu₃,hz,hoff,htot,hbq,hjq,hgq,hsq⟩
-  · exact hq.reject q src.seed (graph_sound he)
-  have hqsmall : (hits fam jets Q).card ≤ due (Raw.index Q) := by
-    by_cases hj : Raw.index Q ≤ 4
-    · exact early_bound_wide src hq hj hbq
-    exact (pick.1 Q hq.toAtom ⟨hjq,hgq⟩ (by unfold priority;omega)).trans (hsq.resolve_left hj)
-  let V := lastTry H.totalDegree (Raw.index H) (Raw.index G)
-  let U := endTry V (Raw.index Q)
-  have hu₇₅ : U.z = 75 := hz
-  have ha₁ : Offset H.totalDegree (Raw.index H) (primary.price (Raw.index H)) U.z := by
-    rw [hu₇₅]
-    exact h75.sound
-  have ha₂ : Offset G.totalDegree (Raw.index G)
-      ((nextTry H.totalDegree (Raw.index H)).price (Raw.index G)) U.z := by
-    rw [hu₇₅]
-    exact h75'.sound
-  have hr : Reserve fam jets R (H*G*Q) U := by
-    refine ⟨hQ.joint,?_⟩
-    rw [map_mul]
-    have h12 := (h.prior q.toSetup ha₁).two (h'.prior q.toSetup ha₂) hG.coprime
-    rw [← map_mul] at h12
-    exact (h12.two (hq.prior q.toSetup hoff.sound) hQ.coprime).narrow le_rfl le_rfl
-      (hb₃.trans (Nat.add_le_add_right hd₁ _)) (hu₃.trans (Nat.add_le_add_right hd₂ _)) le_rfl
-  have hused : (hits fam jets (H*G*Q)).card ≤ pairDue V.t + due (Raw.index Q) := by
-    unfold hits
-    rw [locus_mul,locus_mul]
-    exact (card_union_le ..).trans (Nat.add_le_add
-      ((card_union_le ..).trans ((Nat.add_le_add hn hm).trans hpair)) hqsmall)
-  have hleft : 98 - Raw.index (H*G*Q) ≤ 98 - V.t - Raw.index Q := by
-    rw [index_mul (mul_ne_zero h.prime.ne_zero h'.prime.ne_zero) hq.prime.ne_zero,
-      index_mul h.prime.ne_zero h'.prime.ne_zero]
-    exact (Nat.sub_le_sub_left (Nat.add_le_add_right hd₂ _) _).trans (Nat.sub_sub ..).ge
-  obtain ⟨P₁,hZ⟩ := src.seed.retry (W:=U) q.toSetup hQ.joint
-    (lt_of_le_of_lt (Nat.add_le_add (Nat.add_le_add_right hused 229) (U.price_mono hleft)) htot)
-  obtain ⟨hz',hx⟩ := hZ.focus q src.seed (end_checked _ _) hr
-  exact end_stop _ _ (hz'.possible src.seed hx)
+  by_contra! hs
+  have hb := hg
+  unfold garden at hb
+  have hu : Raw.index H = 3 ∨ Raw.index H = 4 := by omega
+  rcases hu with hu|hu
+  · apply reject_gardenDirect src fit h pick
+    rw [hu]
+    exact garden_three (by omega) (by omega)
+  · refine reject_gardenFour src fit h pick (fun hG hg' =>
+      lowGrid_bound ⟨src.seed,fit,src.table⟩ hG hg') ?_
+    rw [hu]
+    exact garden_four (by omega) (by omega)
 
 end Inlet
 end Aster71.Contact
-end
 end

@@ -1,0 +1,6 @@
+import ProximityPrize.SubmissionLower.NarrowFourPlansA
+import ProximityPrize.SubmissionLower.NarrowFourPlansB
+import ProximityPrize.SubmissionLower.NarrowFourPlansC
+import ProximityPrize.SubmissionLower.NarrowFourPlansD
+set_option Elab.async false
+set_option linter.all false

@@ -2,7 +2,7 @@ import ProximityPrize.SubmissionLower.Slateord9_14
 set_option linter.all false
 set_option Elab.async false
 set_option autoImplicit false
-set_option maxHeartbeats 1800000
+set_option maxHeartbeats 1982000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
@@ -11,12 +11,12 @@ namespace Aster71.Tests
 open Layers Raw Census Finset
 variable {b u v i j a r t : ℕ} {W : Trial}
 
-def shadowTrial (W : Trial) (a v : ℕ) : Trial := ⟨W.c,229-a,98-v,W.z,[]⟩
+def shadowTrial (W : Trial) (a v : ℕ) : Trial := ⟨W.c,247-a,106-v,W.z,[]⟩
 
 structure Taxed (W : Trial) (a v : ℕ) : Prop where
   rate : 0 < W.c
   project : checkProjection (shadowTrial W a v) = true
-  foreign : ∀ b u,3 ≤ u → u ≤ 3*b → 2*b+W.r ≤ 229 → 2*u+W.t ≤ 98 →
+  foreign : ∀ b u,3 ≤ u → u ≤ 3*b → 2*b+W.r ≤ 247 → 2*u+W.t ≤ 106 →
     discard b u < W.price (2*u) ∨ Plain b u W.r W.t W.z (W.price (2*u))
   charge : ∀ b u, 3≤u → u≤3*b → b≤limitA W a → u≤limitU W v → W.limit u<b →
     Afford b u W.r W.t W.z (W.price u)
@@ -31,7 +31,7 @@ theorem taxTest.sound {M N : List (List Window)} (h : taxTest W a v M N = true) 
   refine ⟨hc,hp,?_,?_⟩
   · intro b u hu he hb ht
     exact scan_ok hf hu hu ht (b:=b)
-      (by simp [lowerI];omega) (by simp [upperI];change 2*b+W.r≤229 at hb;omega)
+      (by simp [lowerI];omega) (by simp [upperI];change 2*b+W.r≤247 at hb;omega)
   exact fun _ _ hu => scanHere.sound hs hu hu
 
 theorem Taxed.positive (h : Taxed W a v) (hu : 0 < u) : 0 < W.price u := by
@@ -74,7 +74,7 @@ local notation "ρ" => MvPolynomial.map (σ:=Coord) (algebraMap E L)
 theorem descent (h : Taxed W a₁ v₁) (g : Setup f y) (hh : Full f y H b u T)
     (hp : Prior D f.labels y 144500 63000 W.r W.t W.z)
     (hd : ∀ x ∈ T,eval (y x) D ≠ 0)
-    (hb : b+W.r ≤ 229) (hw : u+W.t ≤ 98) (hx : W.price u ≤ T.card) :
+    (hb : b+W.r ≤ 247) (hw : u+W.t ≤ 106) (hx : W.price u ≤ T.card) :
     Prime (ρ H) := by
   by_contra hn
   obtain ⟨P,hP,hp'⟩ := first_factor (L:=L) hh.toTypeCap
@@ -94,7 +94,7 @@ theorem descent (h : Taxed W a₁ v₁) (g : Setup f y) (hh : Full f y H b u T)
 theorem focus (h : Taxed W a₁ v₁) (g : Concrete k f y) (hh : Incidence f y H b u T)
     (hp : Prior D f.labels y 144500 63000 W.r W.t W.z)
     (hd : ∀ x ∈ T,eval (y x) D ≠ 0)
-    (hu : 0 < u) (hb : b+W.r ≤ 229) (hw : u+W.t ≤ 98)
+    (hu : 0 < u) (hb : b+W.r ≤ 247) (hw : u+W.t ≤ 106)
     (ha : b ≤ a₁) (hv : u ≤ v₁)
     (hF : PolyBox k m H) (hm : m ≤ 1100000000)
     (hx : W.price u ≤ T.card) :
@@ -103,7 +103,7 @@ theorem focus (h : Taxed W a₁ v₁) (g : Concrete k f y) (hh : Incidence f y H
     refine ⟨hh,?_,by omega⟩
     by_contra hn
     obtain ⟨h₁,h₂⟩ := projection_sound h.project hu
-      (show u+(shadowTrial W a₁ v₁).t ≤ 98 by unfold shadowTrial; dsimp; omega)
+      (show u+(shadowTrial W a₁ v₁).t ≤ 106 by unfold shadowTrial; dsimp; omega)
     exact h₂.not_ge ((Nat.cast_le.mpr hx).trans (hh.projected g hF hm hu hn
       (show b ≤ (shadowTrial W a₁ v₁).width by unfold Trial.width shadowTrial; dsimp;omega)
       (Nat.sub_le ..) h₁))
@@ -158,7 +158,7 @@ theorem Excess.focus_tax (h : Excess f y R D H W) (g : Concrete k f y) (hr : See
   rw [totalDegree_mul_of_isDomain hn h.prime.ne_zero] at h₁
   rw [index_mul hn h.prime.ne_zero] at h₂
   obtain ⟨hf,ha⟩ := hw.focus g h.incidence hd.prior
-    (fun _ hx => (site_mem.mp hx).1.2) h.positive (by change H.totalDegree+W.r≤229;omega) (by change index H+W.t≤98;omega)
+    (fun _ hx => (site_mem.mp hx).1.2) h.positive (by change H.totalDegree+W.r≤247;omega) (by change index H+W.t≤106;omega)
     (by rw [limitA,ite_eq_right (Nat.ne_of_gt ha)] at h₁;omega)
     (by rw [limitU,ite_eq_right (Nat.ne_of_gt hv)] at h₂;omega)
     (h.toAtom.box hr) (by decide) h.large.le

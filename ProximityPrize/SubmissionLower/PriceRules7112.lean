@@ -462,3 +462,92 @@ theorem Verified.covered {p : QuotePanel} {e : Entry} (h : Verified p) (he : p.C
   · exact ⟨p.free,u,h.free⟩
   exact Script.sound hp hq (h.rows.mem hs)
 end Iris71.Certificate.Corridor.Auction
+
+namespace Iris71.Certificate.Corridor.Auction
+namespace Script
+
+/-- Subtree check indexed by a path of branch choices. -/
+def branch (s : Script) (m : Sheet) : List Bool → Nat → Part → Nat → Bool
+  | [], n, p, i => s.check m n p i
+  | _::_, 0, _, _ => false
+  | r::rs, n+1, p, i =>
+    let c := s.op i
+    let t := c%4
+    if t=0 then r || s.check m (n+1) p i
+    else decide (t=1 ∨ 9 ≤ s.kind ∨ 3 < s.kind ∧ (m.book p.tag).l ≠ 0) &&
+      s.branch m rs n (m.child p s.kind t r) (if r then i+c/4 else i+1)
+
+theorem glue (s : Script) (m : Sheet) (rs : List Bool) (n : Nat) (p : Part) (i : Nat)
+    (a : s.branch m (rs ++ [false]) n p i = true)
+    (b : s.branch m (rs ++ [true]) n p i = true) :
+    s.branch m rs n p i = true := by
+  induction rs generalizing n p i with
+  | nil =>
+    cases n with
+    | zero => simp [branch] at a
+    | succ n =>
+      simp only [List.nil_append, branch] at a b ⊢
+      by_cases h : s.op i%4 = 0
+      · simpa only [if_pos h, Bool.false_or] using a
+      simp only [if_neg h, Bool.and_eq_true, Bool.false_eq_true, if_false, if_true] at a b
+      rw [Script.check]
+      simp only [if_neg h, Bool.and_eq_true]
+      exact ⟨⟨a.1, a.2⟩, b.2⟩
+  | cons r rs ih =>
+    cases n with
+    | zero => simp [branch] at a
+    | succ n =>
+      simp only [List.cons_append, branch] at a b ⊢
+      by_cases h : s.op i%4 = 0
+      · simpa only [if_pos h] using a
+      simp only [if_neg h, Bool.and_eq_true] at a b ⊢
+      exact ⟨a.1, ih _ _ _ a.2 b.2⟩
+
+def bits (d mask : Nat) : List Bool :=
+  match d with
+  | 0 => []
+  | d+1 => bits d (mask / 2) ++ [mask % 2 == 1]
+
+def pc (s : Script) (m : Sheet) (d mask : Nat) : Bool :=
+  s.branch m (bits d mask) 30 (m.beginAt s) 0
+
+private theorem step (s : Script) (m : Sheet) (d mask : Nat)
+    (a : s.pc m (d+1) (2*mask) = true) (b : s.pc m (d+1) (2*mask+1) = true) :
+    s.pc m d mask = true := by
+  have h0 : bits (d+1) (2*mask) = bits d mask ++ [false] := by
+    simp [bits, show (2*mask)/2 = mask by omega, show (2*mask)%2 = 0 by omega]
+  have h1 : bits (d+1) (2*mask+1) = bits d mask ++ [true] := by
+    simp [bits, show (2*mask+1)/2 = mask by omega, show (2*mask+1)%2 = 1 by omega]
+  unfold pc at a b ⊢
+  rw [h0] at a
+  rw [h1] at b
+  exact glue s m (bits d mask) 30 (m.beginAt s) 0 a b
+
+theorem g8 (s : Script) (m : Sheet)
+    (c0 : s.pc m 3 0 = true) (c1 : s.pc m 3 1 = true)
+    (c2 : s.pc m 3 2 = true) (c3 : s.pc m 3 3 = true)
+    (c4 : s.pc m 3 4 = true) (c5 : s.pc m 3 5 = true)
+    (c6 : s.pc m 3 6 = true) (c7 : s.pc m 3 7 = true) :
+    s.fits m = true :=
+  step s m 0 0
+    (step s m 1 0 (step s m 2 0 c0 c1) (step s m 2 1 c2 c3))
+    (step s m 1 1 (step s m 2 2 c4 c5) (step s m 2 3 c6 c7))
+
+theorem g16 (s : Script) (m : Sheet)
+    (c0 : s.pc m 4 0 = true) (c1 : s.pc m 4 1 = true)
+    (c2 : s.pc m 4 2 = true) (c3 : s.pc m 4 3 = true)
+    (c4 : s.pc m 4 4 = true) (c5 : s.pc m 4 5 = true)
+    (c6 : s.pc m 4 6 = true) (c7 : s.pc m 4 7 = true)
+    (c8 : s.pc m 4 8 = true) (c9 : s.pc m 4 9 = true)
+    (c10 : s.pc m 4 10 = true) (c11 : s.pc m 4 11 = true)
+    (c12 : s.pc m 4 12 = true) (c13 : s.pc m 4 13 = true)
+    (c14 : s.pc m 4 14 = true) (c15 : s.pc m 4 15 = true) :
+    s.fits m = true :=
+  g8 s m
+    (step s m 3 0 c0 c1) (step s m 3 1 c2 c3)
+    (step s m 3 2 c4 c5) (step s m 3 3 c6 c7)
+    (step s m 3 4 c8 c9) (step s m 3 5 c10 c11)
+    (step s m 3 6 c12 c13) (step s m 3 7 c14 c15)
+
+end Script
+end Iris71.Certificate.Corridor.Auction

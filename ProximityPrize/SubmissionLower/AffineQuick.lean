@@ -827,6 +827,156 @@ theorem Flow.cubic [CharP Φ 2130706433] [CharP E 2130706433]
 
 
 
+theorem Flow.cubicLow [CharP Φ 2130706433] [CharP E 2130706433]
+    (hp : Banner.principal φ H) (hφ : Fractions φ.toRingHom) (hH : φ (pd 3 H) ≠ 0)
+    (hd : H.degreeOf 3 = 2) (ha₀ : pd 3 (pd 3 H) ≠ 0)
+    (hf : Flow φ d₀ D₀) (hz : D₀ z=0) (ht : Transcendental (base φ 2) z)
+    (hs : axis φ 2 ∈ IntermediateField.adjoin (base φ 2) {z})
+    (hw : WeightCap Fin.val 6 H) (hb : H.totalDegree ≤ b) (hbl : 8 ≤ b) (hbh : b ≤ 15)
+    (h12 : 9≤b) (hpair : DoubleCut.topPair H=3) :
+    ∃ R V, Quick d₀ H R V (3*b-9) 3 := by
+  let G := pd 3 H
+  let A := pd 3 G
+  let B := middle H
+  let C₀ := rootPart H
+  let Δ := B^2-A*C₀
+  have he : Δ=G^2-A*(H+H) := by
+    unfold Δ B A G C₀ rootPart middle
+    ring
+  have hh : φ H=0 := (hp _).mpr dvd_rfl
+  have he' : φ G^2=φ Δ := by rw [he,map_sub,map_pow,map_mul,map_add,hh];ring
+  have hg : G.degreeOf 3 = 1 := by
+    have hl := degree_if_partial ha₀
+    have hu := degreeOf_pderiv_le_sub_one 3 H
+    unfold G;omega
+  have hh' : G=A*TT+B := by unfold B A G middle;ring
+  obtain ⟨hA,hB,hC⟩ := quad_active hw (hb.trans (by omega))
+  have hAn : φ A≠0 := low_ne hp hH (hA.weaken (by decide)) ha₀
+  have hΔ : active Δ 2 := by
+    rw [show Δ=B*B-A*C₀ by unfold Δ;ring]
+    exact kept_iff.mp ((kept_iff.mpr (mult_active hB hB)).sub
+      (kept_iff.mpr (mult_active (hA.weaken (by decide)) hC)))
+  have hn : Δ≠0 := fun h => pow_ne_zero 2 hH (he'.trans (by rw [h,map_zero]))
+  obtain ⟨ha,hb',hc⟩ := quad_ranges hw (by decide)
+  have hc' : WeightCap Fin.val 6 Δ := by
+    rw [show Δ=B*B-A*C₀ by unfold Δ;ring]
+    exact (hb'.mul hb').sub (ha.mul hc)
+  obtain ⟨R,P,Q,U,V,hr,hf₁,hdq,hwp,hsq,htop,hwitness,hu,hv⟩ := hf.factored_quotients hp hφ hH hd hg hH hz ht hs hA hAn hB
+    (Finset.sup_le_iff.mpr hb') hΔ (Finset.sup_le_iff.mpr hc') he' hh' rfl
+  let L := 2*A*(P*R)
+  let F := numerator d₀ A B R P U V
+  have hΔ₀ : Δ=P*R*Q := by rw [hf₁,mul_assoc]
+  have hn' : P*R*Q≠0 := hΔ₀ ▸ hn
+  have hn₁ := left_ne_zero_of_mul hn'
+  have hn₂ := right_ne_zero_of_mul hn'
+  have hl : active (P*R) 2 := (low_factor (by rwa [←hΔ₀]) hn').1
+  have hL : active L 2 := mult_active (mult_active
+    (kept_iff.mp (by simpa only [map_ofNat] using WeightCap.const (w:=mask (2:Coord)) (2:E)))
+    (hA.weaken (by decide))) hl
+  have hdeg : 1 ≤ Δ.degreeOf 2 := by rw [hΔ₀,degreeOf_mul_eq hn₁ hn₂];omega
+  have hV : φ F=φ L*D₀ (φ TT) := hf.velocity hA hAn hB hΔ he' hh' hH rfl hf₁ hu hv
+  obtain ⟨ha₁,hb₁,hc₁⟩ := quad_ranges (WeightCap.of_total hb) (show 2*1≤b by omega)
+  have hwr : R.weightedTotalDegree Fin.val=0 := by
+    obtain ⟨D,hD⟩ := hr
+    have hh := univariate_degree hA
+    change A.weightedTotalDegree _ = 0 at hh
+    have hnA : A≠0 := ha₀
+    change A=R*D at hD
+    rw [hD] at hh hnA
+    rw [weightedTotalDegree_mul _ _ _ (left_ne_zero_of_mul hnA) (right_ne_zero_of_mul hnA)] at hh
+    omega
+  have hpr : WeightCap Fin.val 2 (P*R) :=
+    (show WeightCap Fin.val 2 P from Finset.sup_le_iff.mp hwp).mul
+      (show WeightCap Fin.val 0 R from Finset.sup_le_iff.mp hwr.le)
+  have hfast : (swift d₀ L F).Small Fin.val 3 :=
+    fast_size hf₁ hn hu hv ha hb' hc hpr (by decide) (by decide : (2:Coord).val+1=(3:Coord).val)
+    (by decide) (by decide) (by have := val_bound Δ;change 2≤_;omega) (after_index 3)
+  have hnA : A≠0 := ha₀
+  have hx := numerator_formula hf₁ hu hv
+  have hd₀ : Δ.totalDegree≤2*b-2 := by
+    apply total_of_cap
+    rw [show Δ=B*B-A*C₀ by unfold Δ;ring]
+    exact ((hb₁.mul hb₁).mono (by change b-1+(b-1)≤_;omega)).sub
+      ((ha₁.mul hc₁).mono (by change b-2*1+b≤_;omega))
+  have hd₁ : A.totalDegree≤b-2 := total_of_cap ha₁
+  have ht := ClearRate.third_disc hA (Finset.sup_le_iff.mpr hb') (show Δ=B^2-A*C₀ from rfl)
+  have htip : pd 2 (pd 2 (pd 2 C₀))≠0 := ClearRate.pair_cubic hpair hw ha₀
+  have ht' : pd 2 (pd 2 (pd 2 Δ))≠0 := by rw [ht];exact neg_ne_zero.mpr (mul_ne_zero hnA htip)
+  have hv' : A ∣ pd 2 (pd 2 (pd 2 Δ)) := by rw [ht]; exact dvd_neg.mpr (dvd_mul_right ..)
+  have htd : (pd 2 (pd 2 (pd 2 Δ))).totalDegree≤A.totalDegree+(b-3) := by
+    rw [ht,totalDegree_neg,totalDegree_mul_of_isDomain hnA htip]
+    have hx : (pd 2 (pd 2 (pd 2 C₀))).totalDegree≤b-3 :=
+      total_of_cap (by simpa only [Nat.sub_sub] using (((hc₁.pd 2).pd 2).pd 2))
+    omega
+  obtain ⟨U₀,A',Q',hx₀,hq₀,hrel⟩ := peel A Q
+  obtain ⟨W,hw₀,hw₁,hw₂⟩ := hwitness
+  obtain ⟨L₂,hL₂,hdiv,hdeg₂,hbound⟩ := ClearRate.third_pack hnA hA ⟨A',hx₀⟩ hr hf₁ hn
+    hq₀ htop (by have := (val_bound Δ).trans (show Δ.weightedTotalDegree Fin.val≤6 from Finset.sup_le_iff.mpr hc');omega)
+    ht' hv' hw₀ hw₁ hw₂
+  have hs₀ := ClearRate.short_square hA (show Δ=B^2-A*C₀ from rfl) hdiv hx
+  have hs₁ := ClearRate.clear_square hnA hx₀ hq₀ hrel hs₀
+  obtain ⟨K,J,N,hK,hN,hcut⟩ := ClearRate.extract_square hnA
+    (mul_ne_zero (left_ne_zero_of_mul (show U₀*A'≠0 by rwa [←hx₀])) hL₂) hs₁
+  have hnK : K*J≠0 := by rwa [←hK]
+  have hk := left_ne_zero_of_mul hnK
+  have hj := right_ne_zero_of_mul hnK
+  have htotal : A.totalDegree=K.totalDegree+J.totalDegree := by rw [hK,totalDegree_mul_of_isDomain hk hj]
+  have hal : (P*R).totalDegree+Q.totalDegree≤2*b-2 := by
+    rwa [hΔ₀,totalDegree_mul_of_isDomain hn₁ hn₂] at hd₀
+  have htarget : (P*R).totalDegree+(b-2)≤K.totalDegree+(3*b-9) := by omega
+  have hspeed : (swift d₀ L F).Small (fun _ => 1) (K.totalDegree+(3*b-9)) :=
+    fast_size hf₁ hn hu hv ha₁ hb₁ hc₁ (WeightCap.of_total le_rfl)
+      (by change 2*1≤b;omega) (by decide : 1+0=1)
+      (by change (P*R).totalDegree+(b-2*1)+0≤_;omega) (by change 1≤_;omega)
+      (by rw [weighed_singleton]; exact hdeg.trans (degreeOf_le_totalDegree Δ 2)) (after_one 3)
+  let L' := 2*J*(P*R)
+  change A=K*J at hK
+  have heL : L=K*L' := by unfold L L';rw [hK];ring
+  have hnL : φ L≠0 := by
+    have hhφ : φ (P*R)≠0 := low_ne hp hH hl hn₁
+    have htwo : (2:Φ)≠0 := by
+      rw [show (2:Φ)=(2:ℕ) by norm_num,Ne,CharP.cast_eq_zero_iff Φ 2130706433];decide
+    unfold L;rw [map_mul,map_mul,map_ofNat]
+    exact mul_ne_zero (mul_ne_zero htwo hAn) hhφ
+  rw [heL,map_mul] at hnL
+  have hvel : φ N=φ L'*D₀ (φ TT) := by
+    apply mul_left_cancel₀ (left_ne_zero_of_mul hnL)
+    change F=K*N at hN
+    rw [heL,hN,map_mul,map_mul,mul_assoc] at hV
+    exact hV
+  have hhL : active L' 2 := (low_factor (by rwa [←heL])
+    (show K*L' ≠ 0 from fun h => hnL (by rw [←map_mul,h,map_zero]))).2
+  change F=K*N at hN
+  rw [hN] at hspeed hfast
+  refine ⟨L',N,hhL,?_,?_,?_,rapid_contact hp hH hf hvel⟩
+  · have hh : WeightCap (fun _ : Coord => 1) (1+(K.totalDegree+(3*b-9))) (K*N) := by
+      simpa only [swift,ite_true] using hspeed.velocity 3
+    apply swift_small d₀ ((ClearRate.two_cap.mul (WeightCap.of_total (le_refl J.totalDegree))).mul
+      (WeightCap.of_total (le_refl (P*R).totalDegree))) _ _ _ (after_one 3)
+    · apply weight_cancel hk
+      rw [weighed_singleton]
+      exact hh.mono (by change 1+(K.totalDegree+(3*b-9))≤K.totalDegree+(1+(3*b-9));omega)
+    · omega
+    change 1≤_
+    omega
+  · have hJ : WeightCap Fin.val 0 J := by
+      change WeightCap Fin.val 0 A at ha
+      rw [hK] at ha
+      exact weight_cancel hk (ha.mono (Nat.zero_le _))
+    have hV : WeightCap Fin.val (Fin.val (3:Coord)+3) (K*N) := by
+      simpa only [swift,ite_true] using hfast.velocity 3
+    have htwo : WeightCap Fin.val 0 (2 : MvPolynomial Coord E) := by
+      simpa only [map_ofNat] using WeightCap.const (w:=Fin.val) (2:E)
+    exact swift_small d₀ ((htwo.mul hJ).mul hpr)
+      (weight_cancel hk (hV.mono (Nat.le_add_left _ _))) (by decide) (by decide) (after_index 3)
+  intro x hx₁ hx₂ hx₃
+  have h : eval x L≠0 := rapid_nonzero hf₁ he x hx₁ hx₂ hx₃
+  rw [heL,map_mul] at h
+  exact right_ne_zero_of_mul h
+
+
+
+
 end Aster71.Plane
 end
 end
@@ -1058,9 +1208,9 @@ theorem shorten_edge [CharP E 2130706433] (ha : active A₀ 0) (hn : A₀≠0)
 theorem tilt_top [CharP E 2130706433]
     (ha : active A₀ 0) (hB : B₁.weightedTotalDegree Fin.val ≤ 3)
     (he : Δ=B₁^2-A₀*C₁) (hl : Δ.degreeOf 2=1)
-    (hC : WeightCap sl 14 C₁) :
-    2*cost (pd 2 B₁) ≤ A₀.totalDegree+10 ∧
-    cost (pd 2 Δ) ≤ max (cost B₁ + cost (pd 2 B₁)) (A₀.totalDegree+12) := by
+    (hC : WeightCap sl 15 C₁) :
+    2*cost (pd 2 B₁) ≤ A₀.totalDegree+11 ∧
+    cost (pd 2 Δ) ≤ max (cost B₁ + cost (pd 2 B₁)) (A₀.totalDegree+13) := by
   have h₀ := ha.silent (show (0:Coord)<2 by decide)
   have hc : pd 2 (pd 2 Δ)=0 :=
     pderiv_eq_zero_of_degreeOf_eq_zero (by have := degreeOf_pderiv_le_sub_one 2 Δ;omega)
@@ -1080,9 +1230,9 @@ theorem tilt_top [CharP E 2130706433]
       linear_combination hc
     by_cases hz : pd 2 B₁=0
     · simp [hz,weightedTotalDegree]
-    have hv : WeightCap sl (A₀.totalDegree+10) (2*(pd 2 B₁*pd 2 B₁)) := by
+    have hv : WeightCap sl (A₀.totalDegree+11) (2*(pd 2 B₁*pd 2 B₁)) := by
       rw [eq]
-      exact (ha₁.mul ((hC.pd 2).pd 2)).mono (by change _+(14-2-2)≤_;omega)
+      exact (ha₁.mul ((hC.pd 2).pd 2)).mono (by change _+(15-2-2)≤_;omega)
     have hdeg : cost (2*(pd 2 B₁*pd 2 B₁)) ≤ _ := Finset.sup_le_iff.mpr hv
     rw [weightedTotalDegree_mul _ _ _ two (mul_ne_zero hz hz),weightedTotalDegree_mul _ _ _ hz hz] at hdeg
     omega
@@ -1090,7 +1240,7 @@ theorem tilt_top [CharP E 2130706433]
     rw [hh]
     have hv : WeightCap sl (cost (pd 2 B₁)) (pd 2 B₁) := Finset.sup_le_iff.mp le_rfl
     exact (((ht.mul hb₁).mul hv).mono (by omega)).sub
-      ((ha₁.mul (hC.pd 2)).mono (by change A₀.totalDegree + (14-2) ≤ _;omega))
+      ((ha₁.mul (hC.pd 2)).mono (by change A₀.totalDegree + (15-2) ≤ _;omega))
 theorem lower_edge [CharP E 2130706433]
     (ha : active A₀ 0) (hB : B₁.weightedTotalDegree Fin.val ≤ 3)
     (he : Δ=B₁^2-A₀*C₁) (hl : Δ.degreeOf 2=1)
@@ -1146,7 +1296,7 @@ theorem cut_edge [CharP E 2130706433]
     (h₂ : J.totalDegree+2 ≤ (pd 2 Q).totalDegree)
     (h₃ : Δ=P*(R*Q)) (h₄ : pd 2 Δ=P*(R*pd 2 Q))
     (hc : Q*(K₁*N₁)=pathD d₀ Δ*(A₀*TT+B₁)-pd 2 Δ*(B₁*TT+C₁) - 2*Δ*headRise d₀ A₀ B₁)
-    (h12 : b=12) (hsC : WeightCap sl 14 C₁)
+    (h12 : b=12) (hsC : WeightCap sl 15 C₁)
     (hT : (J.totalDegree+3 ≤ (pd 2 Q).totalDegree ∧ J.totalDegree+4 ≤ Q.totalDegree) ∨
       (pd 2 Δ).totalDegree+4 ≤ cost (pd 2 Δ))
     (hN : (P*R).totalDegree+10≤K₁.totalDegree+18 → cap (1+(K₁.totalDegree+18)) (K₁*N₁))
@@ -1276,7 +1426,7 @@ theorem Flow.edge [CharP Φ 2130706433] [CharP E 2130706433]
     (hf : Flow φ d₀ D₀) (hz : D₀ z=0) (ht : Transcendental (base φ 2) z)
     (hs : axis φ 2 ∈ IntermediateField.adjoin (base φ 2) {z})
     (hw : WeightCap Fin.val 6 H) (hb : H.totalDegree ≤ b) (hbl : 8 ≤ b) (hbh : b ≤ 15)
-    (h12 : b=12) (hslope : WeightCap Bevel.slope 14 H)
+    (h12 : b=12) (hslope : WeightCap Bevel.slope 15 H)
     (hsmall : (middle H^2-pd 3 (pd 3 H)*rootPart H).degreeOf 2 ≤ 2) :
     ∃ R V s t, Quick d₀ H R V s t ∧ ((s=3*b-6 ∧ t=2) ∨ (s=2*b-6 ∧ t=3)) := by
   let G := pd 3 H

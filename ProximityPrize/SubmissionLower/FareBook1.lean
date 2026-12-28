@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.FarePoint7112
 import ProximityPrize.SubmissionLower.AxisBook1
+import ProximityPrize.SubmissionLower.FareBook0
 set_option linter.all false
 set_option Elab.async false
 set_option autoImplicit false

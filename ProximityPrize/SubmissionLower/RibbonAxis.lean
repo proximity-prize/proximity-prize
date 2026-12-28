@@ -28,7 +28,7 @@ def touch : ℕ → ℚ
   | _ => 97/197
 
 def Checks (f : Tax) :=
-  f.L ≤ 55762 ∧ 1670000000 ≤ f.loss ∧ f.A 0 ≤ 5221135959472 ∧
+  f.L ≤ 55775 ∧ 1670000000 ≤ f.loss ∧ f.A 0 ≤ 5221135959472 ∧
   ∀ j : Fin 10, let i := j.val+1; let v := touch i
                 val (f.A i)*val 101000000*p ≤ (2*v-2*v^2)/(4001/1000)*scale ∧
                 (2*v-v^2)*f.L*val 101000000/274860000/(4001/1000)*scale ≤ val (f.U i)*val 101000000*p
@@ -91,7 +91,7 @@ theorem adjusted (hd : 0 < d) (hc : d*r ≤ val f.C) (h : Checks f) :
     apply le_trans _ (mul_le_mul_of_nonneg_right (reciprocal_tangent
       (mul_nonneg (Nat.cast_nonneg f.L) (mul_nonneg (val_nn 101000000) hd.le))) scale_pos.le)
     have h₁ := mul_le_mul_of_nonneg_right (val_le.mpr h.2.1) hd.le
-    have h₂ := mul_le_mul_of_nonneg_right (show (f.L:ℚ) ≤ 55762 by exact_mod_cast h.1) hd.le
+    have h₂ := mul_le_mul_of_nonneg_right (show (f.L:ℚ) ≤ 55775 by exact_mod_cast h.1) hd.le
     norm_num [val,Certificate.rat,unit,p,scale] at h₁ ⊢
     linarith only [hd,h₁,h₂]
   unfold Tax.lossAt

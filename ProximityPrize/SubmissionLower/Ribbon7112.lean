@@ -1478,13 +1478,13 @@ open Iris71.Geo
 def mG0 : Motion :=
   ⟨3,(15959/1000),(179983597752/1332089297027),(88024/21672),(359044779565521/166511162128375),11,(1270500968659183/1000000000000000000),(3/100),Or.inl rfl,
     by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dG0 : DualRate := ⟨1000000000000000000000,4061646363971945367294,2156280545857391139494,2300426581411732414946,23168789,10328497009004204,22587668,5981749139843208,1066849388328096797915,196025504168853739954,424589783367142790636⟩
+def dG0 : DualRate := ⟨1000000000000000000000,4061646363971945367294,2156280545857391139494,2300426581411732414946,23168789,10328497009004204,22587668,5981749139843208,1069589422407794015310,196025504168853739954,424589783367142790636⟩
 theorem okG0 : dG0.Valid mG0 100000000 (109/100) := by
   constructor <;> norm_num [dG0,mG0,rat]
 def mH0 : Motion :=
   ⟨4,(15959/1000),(179983597752/1332089297027),(88024/28896),(478726372754028/166511162128375),11,(1270500968659183/1000000000000000000),(303/10000),Or.inr rfl,
     by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dH0 : DualRate := ⟨1000000000000000000000,3046234772978959025470,2156280545857391139494,2300426581411732414946,30891719,7746372756753153,30116891,4486311854882406,1066849388328096797915,261367338891804986606,996470338668761958221⟩
+def dH0 : DualRate := ⟨1000000000000000000000,3046234772978959025470,2156280545857391139494,2300426581411732414946,30891719,7746372756753153,30116891,4486311854882406,1069589422407794015310,261367338891804986606,996470338668761958221⟩
 theorem okH0 : dH0.Valid mH0 100000000 (109/100) := by
   constructor <;> norm_num [dH0,mH0,rat]
 def highBill0 : Terms (15959/1000) where
@@ -1592,15 +1592,15 @@ def highBill3 : Terms (16095/1000) where
     convert okH3 using 1
     norm_num [Lens.cutoff,Projection.lens,topRate,mH3]
 def mG4 : Motion :=
-  ⟨3,(1107/100),(179983597752/1332089297027),(88024/21672),(49810460677866/33302232425675),11,(773/500000),(3/100),Or.inl rfl,
+  ⟨3,(1107/100),(179983597752/1332089297027),(88024/21672),(49810460677866/33302232425675),11,(154705/100000000),(3/100),Or.inl rfl,
     by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dG4 : DualRate := ⟨1000000000000000000000,4061646363971945367294,1495709357894687631694,1644240575163276274364,22580744,10066350414335992,22587668,5981749139843208,1099304865938430983119,135973577990426148336,172436765261582070382⟩
+def dG4 : DualRate := ⟨1000000000000000000000,4061646363971945367294,1495709357894687631694,1644240575163276274364,22580744,10066350414335992,22587668,5981749139843208,1099304865938430983119,135973577990426148336,172553879494133597662⟩
 theorem okG4 : dG4.Valid mG4 100000000 (109/100) := by
   constructor <;> norm_num [dG4,mG4,rat]
 def mH4 : Motion :=
-  ⟨4,(1107/100),(179983597752/1332089297027),(88024/28896),(66413947570488/33302232425675),11,(773/500000),(303/10000),Or.inr rfl,
+  ⟨4,(1107/100),(179983597752/1332089297027),(88024/28896),(66413947570488/33302232425675),11,(154705/100000000),(303/10000),Or.inr rfl,
     by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dH4 : DualRate := ⟨1000000000000000000000,3046234772978959025470,1495709357894687631694,1644240575163276274364,30107659,7549762810751994,30116891,4486311854882406,1099304865938430983119,181298103987234864448,404692078355014759971⟩
+def dH4 : DualRate := ⟨1000000000000000000000,3046234772978959025470,1495709357894687631694,1644240575163276274364,30107659,7549762810751994,30116891,4486311854882406,1099304865938430983119,181298103987234864448,404966933906290804925⟩
 theorem okH4 : dH4.Valid mH4 100000000 (109/100) := by
   constructor <;> norm_num [dH4,mH4,rat]
 def highBill4 : Terms (11070/1000) where
@@ -1672,6 +1672,60 @@ def Bundle72.test {E : ℚ} (u : Bundle72) (k M : ℕ) (i : Bin) (p : Sheet)
   u.outer M i p a.hl xx &&
   (if Docket.needed k i 0 then u.g.timed a.gl d.jet 292000000000 else true) &&
   (if Docket.needed k i 1 then u.h.timed a.hl d.front 146000000000 else true)
+
+/-- Partition the rows of a table by their three low bits. -/
+def priceSlice (n : ℕ) (f : ℕ → Bool) (j : ℕ) : Bool :=
+  allN ((n+7)/8) fun k => if 8*k+j < n then f (8*k+j) else true
+
+theorem priceSlice_full (n : ℕ) (f : ℕ → Bool)
+    (p0 : priceSlice n f 0 = true) (p1 : priceSlice n f 1 = true)
+    (p2 : priceSlice n f 2 = true) (p3 : priceSlice n f 3 = true)
+    (p4 : priceSlice n f 4 = true) (p5 : priceSlice n f 5 = true)
+    (p6 : priceSlice n f 6 = true) (p7 : priceSlice n f 7 = true) :
+    allN n f = true := by
+  have sliced : ∀ j < 8, priceSlice n f j = true := by
+    intro j hj
+    interval_cases j <;> assumption
+  apply allN_eq.mpr
+  intro i hi
+  have k := allN_eq.mp (sliced (i%8) (by omega)) (i/8) (by omega)
+  rw [show 8*(i/8)+i%8 = i by omega, if_pos hi] at k
+  exact k
+
+def Bundle72.sliceRows (u : Bundle72) (M : ℕ) (i : Bin) (p : Sheet) (C : DualRate) (xx : ℕ → ℕ) (r : ℕ) :=
+  priceSlice (p.n+1) (fun j =>
+    let z := p.tick (max 1 j)+1
+    decide (p.tick j+1 ≤ z) &&
+    chargeOuter C i.gap M z (p.row j).C (u.side (max 1 j-1)) r4 p4 (maxClock i xx) u4 v4) r
+
+def Bundle72.nonOuter {E : ℚ} (u : Bundle72) (k M : ℕ) (i : Bin) (p : Sheet)
+    (a b : Terms E) (d : Docket) :=
+  let xx := d.parcel.cap i
+  u.G.test i M 2 Span.G 2 b.gl r3 p3 xx p &&
+  u.H.test i M 3 Span.H 1 b.hl r4 p4 xx p &&
+  u.g.test i M 2 Span.g 2 a.gl r3 p3 xx p &&
+  u.h.test i M 3 Span.h 1 a.hl r4 p4 xx p &&
+  (if Docket.needed k i 0 then u.g.timed a.gl d.jet 292000000000 else true) &&
+  (if Docket.needed k i 1 then u.h.timed a.hl d.front 146000000000 else true)
+
+theorem Bundle72.combine8 {E : ℚ} (u : Bundle72) (k M : ℕ) (i : Bin) (p : Sheet)
+    (a b : Terms E) (d : Docket)
+    (pn : u.nonOuter k M i p a b d = true)
+    (r0 : u.sliceRows M i p a.hl (d.parcel.cap i) 0 = true)
+    (r1 : u.sliceRows M i p a.hl (d.parcel.cap i) 1 = true)
+    (r2 : u.sliceRows M i p a.hl (d.parcel.cap i) 2 = true)
+    (r3 : u.sliceRows M i p a.hl (d.parcel.cap i) 3 = true)
+    (r4 : u.sliceRows M i p a.hl (d.parcel.cap i) 4 = true)
+    (r5 : u.sliceRows M i p a.hl (d.parcel.cap i) 5 = true)
+    (r6 : u.sliceRows M i p a.hl (d.parcel.cap i) 6 = true)
+    (r7 : u.sliceRows M i p a.hl (d.parcel.cap i) 7 = true) :
+    u.test k M i p a b d = true := by
+  have ho : u.outer M i p a.hl (d.parcel.cap i) = true := by
+    unfold Bundle72.outer
+    exact priceSlice_full _ _ r0 r1 r2 r3 r4 r5 r6 r7
+  simp only [Bundle72.nonOuter, Bool.and_eq_true] at pn
+  simp only [Bundle72.test, Bool.and_eq_true]
+  exact ⟨⟨⟨⟨⟨⟨pn.1.1.1.1.1, pn.1.1.1.1.2⟩, pn.1.1.1.2⟩, pn.1.1.2⟩, ho⟩, pn.1.2⟩, pn.2⟩
 
 def Stamped {E : ℚ} (k M : ℕ) (i : Bin) (p : Sheet)
     (a b : Terms E) (d : Docket) := ∃ u : Bundle72, u.test k M i p a b d = true

@@ -1,4 +1,3 @@
-import ProximityPrize.SubmissionLower.FourthMotion
 import ProximityPrize.SubmissionLower.Slateord7_19
 set_option linter.all false
 set_option Elab.async false
@@ -19,19 +18,6 @@ variable {E F : Type} [Field E] [Field F] {d : Derivation ℤ E E} {δ : Derivat
 
 def Normal (d : Derivation ℤ E E) (M : Motion E Coord) :=
   M.differential d M.D = M.D * M.R
-
-open Contact.JointSeed.Fourth in
-theorem Contact.JointSeed.Fourth.engine_rate (d : Derivation ℤ E E)
-    (U V : MvPolynomial Coord E) : Normal d (engine d U V) := by
-  have he (P : MvPolynomial Coord E) :
-      (engine d U V).differential d P = V * dr d V (dir U V) P := by
-    unfold Motion.differential
-    rw [dr_apply,dr_apply]
-    simp only [engine,mul_add,mul_sum,mul_assoc]
-  unfold Normal
-  rw [he]
-  simp only [engine,Derivation.leibniz,smul_eq_mul]
-  ring
 
 theorem Orbit.flow_eq (h : Orbit φ M d δ) (g : Orbit φ N d δ) (hv : M.value = N.value)
     (hc : ∀ i, i+1 < n → (i+1:E) ≠ 0) :
@@ -143,12 +129,12 @@ variable {B : Box Coord} {s v l r : ℕ} {c : ℚ} {J : Type}
   {T : Finset J} {u : J → Coord → E}
 theorem Heavy.fast_tangent [CharP E p] [Infinite E]
     (h : Heavy B P T u s v l c r) (hs : Speeds B l s v) (hc : Controlled B D T u s v)
-    (hp : 17000 < p) (hr : 49000 ≤ r)
-    (hH : H ∈ P) (hH' : pderiv 3 H ∉ P) (hb : H.totalDegree ≤ 229)
+    (hp : 18700 < p) (hr : 49000 ≤ r)
+    (hH : H ∈ P) (hH' : pderiv 3 H ∉ P) (hb : H.totalDegree ≤ 259)
     (haux : ∀ Q ∈ P, Prime Q → Q ∣ H → pderiv 3 Q ∉ P →
       ∃ F, F ∉ Ideal.span {Q} ∧ F.totalDegree ≤ 7652 ∧ ∀ z ∈ T, eval (u z) F = 0) :
     Tangent D P := by
-  have ht := h.impose hs hc (F:=H) (n:=17000)
+  have ht := h.impose hs hc (F:=H) (n:=18700)
     (fun z hz => by rw [←aeval_eq_eval]; exact h.sites z hz H hH) (by omega)
   obtain ⟨Q,hq,hq',hd,hq₁,hq₂⟩ := regular_factor h.prime hH hH' ht
   have h₀ : H ≠ 0 := by rintro rfl; exact hH' (by simp)
@@ -159,9 +145,9 @@ theorem Heavy.fast_tangent [CharP E p] [Infinite E]
     have hl : F.totalDegree ≤ 106 := by exact_mod_cast hf'.trans he
     exact h.impose hs hc (fun z hz => by rw [←aeval_eq_eval]; exact h.sites z hz F hf) (by omega)
   obtain ⟨F,hf,hf',hfv⟩ := haux Q hq hq' hd hq₁
-  have t := h.impose hs hc hfv (n:=17000) (by omega)
+  have t := h.impose hs hc hfv (n:=18700) (by omega)
   apply Tangent.test h.prime h.dim_eq hq' hf hq₂ t hp
-  have h₁ : (Q.totalDegree:ℚ) ≤ 229 := by exact_mod_cast hb'
+  have h₁ : (Q.totalDegree:ℚ) ≤ 259 := by exact_mod_cast hb'
   have h₂ : (F.totalDegree:ℚ) ≤ 7652 := by exact_mod_cast hf'
   have h₃ := mul_le_mul h₁ h₂ (by positivity) (by positivity)
   norm_num
@@ -188,12 +174,12 @@ variable {E : Type} [Field E] {d : Derivation ℤ E E}
 variable {M : Motion E Coord} {R : MvPolynomial Coord E} {c : ℚ} {m : ℕ}
 
 theorem Heavy.fast_implies_tangent [CharP E p] [Infinite E]
-    (h : Heavy B P T j s v l c m) (hs : Speeds B l s v) (hp : 17000 < p)
+    (h : Heavy B P T j s v l c m) (hs : Speeds B l s v) (hp : 18700 < p)
     (hr : 49000 ≤ m)
     {M : Motion E Coord} (hQ : Law Q 3 b w)
     (h₁ : M.Small B.S s) (h₂ : M.Small B.T v) (hx : ∀ z ∈ T, M.Regular d (j z))
-    (hH : Q ∈ P) (hH' : pderiv 3 Q ∉ P) (bmax : b ≤ 229)
-    (hR : R ∈ P) (hR' : Prime R) (hR'' : R.totalDegree ≤ 229)
+    (hH : Q ∈ P) (hH' : pderiv 3 Q ∉ P) (bmax : b ≤ 259)
+    (hR : R ∈ P) (hR' : Prime R) (hR'' : R.totalDegree ≤ 259)
     (haux : ∃ F, F ∉ Ideal.span {R} ∧ F.totalDegree ≤ 7652 ∧
       ∀ z ∈ T, eval (j z) F = 0) :
     Tangent (M.differential d) P := by

@@ -1,169 +1,565 @@
 import ProximityPrize.SubmissionLower.TaxChoice
-import ProximityPrize.SubmissionLower.DoubleSeed7
-import ProximityPrize.SubmissionLower.Firm7List0
-import ProximityPrize.SubmissionLower.Firm7List1
-import ProximityPrize.SubmissionLower.Firm7List2
-import ProximityPrize.SubmissionLower.Firm7List3
 import ProximityPrize.SubmissionLower.Firm7List4
-import ProximityPrize.SubmissionLower.HingeGross
-import ProximityPrize.SubmissionLower.DebitHigh
-import ProximityPrize.SubmissionLower.DebitEnd
-import ProximityPrize.SubmissionLower.DebitTen
-import ProximityPrize.SubmissionLower.DebitEleven
-import ProximityPrize.SubmissionLower.DebitExtra
+import ProximityPrize.SubmissionLower.DoubleSeed7
+import ProximityPrize.SubmissionLower.FirmTop
 set_option linter.all false
 set_option Elab.async false
-set_option autoImplicit false
+set_option maxHeartbeats 24000000
 set_option maxRecDepth 24000
-set_option maxHeartbeats 5000000
 noncomputable section
 namespace Aster71.Tests
 open Layers Raw Census Finset
 
-theorem paid7x3 : Funded 3 7 := by
-  refine ⟨109300000000000000, ?_, by decide +kernel⟩
-  refine ⟨firm7x3,165,69,[⟨12,5,10230000000000000,Or.inr Biv.owed7_3_5_12⟩,
-    ⟨13,5,10230000000000000,Or.inr Biv.owed7_3_5_13⟩,
-    ⟨6,6,12276000000000000,Or.inr Biv.owed7_3_6_6⟩],
-    finalPath [0, 0, 3371549327360, 69632],⟨by decide, by decide, Biv.reduced_7_3⟩, Passfirm7x3.valid, ?_⟩
+theorem billfirm7x3f16520 : CompactBill 3 7 109300000000000000 16520000000000000 := by
+  refine ⟨firm7x3f16520,164,69,[⟨11,5,10210000000000000,Or.inl Swell.owed7_3_16520_5_11⟩,
+    ⟨12,5,10210000000000000,Or.inl Swell.owed7_3_16520_5_12⟩,
+    ⟨13,5,10210000000000000,Or.inl Swell.owed7_3_16520_5_13⟩,
+    ⟨14,5,10210000000000000,Or.inl Swell.owed7_3_16520_5_14⟩,
+    ⟨15,5,10210000000000000,Or.inl Swell.owed7_3_16520_5_15⟩,
+    ⟨17,5,10210000000000000,Or.inl Swell.owed7_3_16520_5_17⟩,
+    ⟨19,5,10210000000000000,Or.inl Swell.owed7_3_16520_5_19⟩,
+    ⟨20,5,10210000000000000,Or.inl Swell.owed7_3_16520_5_20⟩,
+    ⟨21,5,10210000000000000,Or.inl Swell.owed7_3_16520_5_21⟩,
+    ⟨3,6,12252000000000000,Or.inr Biv.owed7_3_16520_6_3⟩,
+    ⟨4,6,12252000000000000,Or.inr Biv.owed7_3_16520_6_4⟩,
+    ⟨5,6,12252000000000000,Or.inr Biv.owed7_3_16520_6_5⟩,
+    ⟨6,6,12252000000000000,Or.inr Biv.owed7_3_16520_6_6⟩,
+    ⟨7,6,12252000000000000,Or.inr Biv.owed7_3_16520_6_7⟩,
+    ⟨8,6,12252000000000000,Or.inr Biv.owed7_3_16520_6_8⟩,
+    ⟨9,6,12252000000000000,Or.inr Biv.owed7_3_16520_6_9⟩,
+    ⟨10,6,12252000000000000,Or.inr Biv.owed7_3_16520_6_10⟩,
+    ⟨11,6,12252000000000000,Or.inr Biv.owed7_3_16520_6_11⟩,
+    ⟨12,6,12252000000000000,Or.inr Biv.owed7_3_16520_6_12⟩,
+    ⟨13,6,12252000000000000,Or.inr Biv.owed7_3_16520_6_13⟩,
+    ⟨14,6,12252000000000000,Or.inr Biv.owed7_3_16520_6_14⟩,
+    ⟨15,6,12252000000000000,Or.inr Biv.owed7_3_16520_6_15⟩,
+    ⟨3,7,14294000000000000,Or.inr Biv.owed7_3_16520_7_3⟩],
+    finalPath [0, 0, 2961858927747717718405699033722565622235136],Or.inl ⟨by decide,by decide,Biv.joint7x3f16520⟩,Passfirm7x3f16520.valid,?_⟩
   decide +kernel
+theorem paid7x3 : Funded 3 7 :=
+  ⟨109300000000000000,Climb.step (Climb.base) billfirm7x3f16520,by decide +kernel⟩
 
-theorem paid7x4 : Funded 4 7 := by
-  refine ⟨146600000000000000, ?_, by decide +kernel⟩
-  refine ⟨firm7x4,165,69,[⟨9,5,7525000000000000,Or.inr Biv.owed7_4_5_9⟩,
-    ⟨10,5,7525000000000000,Or.inr Biv.owed7_4_5_10⟩,
-    ⟨11,5,7525000000000000,Or.inr Biv.owed7_4_5_11⟩,
-    ⟨12,5,7525000000000000,Or.inr Biv.owed7_4_5_12⟩,
-    ⟨4,6,9030000000000000,Or.inr Biv.owed7_4_6_4⟩,
-    ⟨5,6,9030000000000000,Or.inr Biv.owed7_4_6_5⟩],
-    finalPath [0, 20148762459283918946304, 286261248, 272],⟨by decide, by decide, Biv.reduced_7_4⟩, Passfirm7x4.valid, ?_⟩
+theorem billfirm7x4f16520 : CompactBill 4 7 146600000000000000 16520000000000000 := by
+  refine ⟨firm7x4f16520,165,69,[⟨8,5,7505000000000000,Or.inr Biv.owed7_4_16520_5_8⟩,
+    ⟨9,5,7505000000000000,Or.inr Biv.owed7_4_16520_5_9⟩,
+    ⟨10,5,7505000000000000,Or.inl Swell.owed7_4_16520_5_10⟩,
+    ⟨11,5,7505000000000000,Or.inl Swell.owed7_4_16520_5_11⟩,
+    ⟨12,5,7505000000000000,Or.inl Swell.owed7_4_16520_5_12⟩,
+    ⟨13,5,7505000000000000,Or.inl Swell.owed7_4_16520_5_13⟩,
+    ⟨14,5,7505000000000000,Or.inl Swell.owed7_4_16520_5_14⟩,
+    ⟨15,5,7505000000000000,Or.inl Swell.owed7_4_16520_5_15⟩,
+    ⟨16,5,7505000000000000,Or.inl Swell.owed7_4_16520_5_16⟩,
+    ⟨17,5,7505000000000000,Or.inl Swell.owed7_4_16520_5_17⟩,
+    ⟨18,5,7505000000000000,Or.inl Swell.owed7_4_16520_5_18⟩,
+    ⟨19,5,7505000000000000,Or.inl Swell.owed7_4_16520_5_19⟩,
+    ⟨20,5,7505000000000000,Or.inl Swell.owed7_4_16520_5_20⟩,
+    ⟨3,6,9006000000000000,Or.inr Biv.owed7_4_16520_6_3⟩,
+    ⟨4,6,9006000000000000,Or.inr Biv.owed7_4_16520_6_4⟩,
+    ⟨5,6,9006000000000000,Or.inr Biv.owed7_4_16520_6_5⟩,
+    ⟨6,6,9006000000000000,Or.inr Biv.owed7_4_16520_6_6⟩,
+    ⟨7,6,9006000000000000,Or.inr Biv.owed7_4_16520_6_7⟩,
+    ⟨8,6,9006000000000000,Or.inr Biv.owed7_4_16520_6_8⟩,
+    ⟨9,6,9006000000000000,Or.inr Biv.owed7_4_16520_6_9⟩,
+    ⟨10,6,9006000000000000,Or.inr Biv.owed7_4_16520_6_10⟩,
+    ⟨11,6,9006000000000000,Or.inr Biv.owed7_4_16520_6_11⟩,
+    ⟨12,6,9006000000000000,Or.inr Biv.owed7_4_16520_6_12⟩,
+    ⟨13,6,9006000000000000,Or.inr Biv.owed7_4_16520_6_13⟩,
+    ⟨14,6,9006000000000000,Or.inr Biv.owed7_4_16520_6_14⟩,
+    ⟨3,7,10507000000000000,Or.inr Biv.owed7_4_16520_7_3⟩,
+    ⟨4,7,10507000000000000,Or.inr Biv.owed7_4_16520_7_4⟩],
+    finalPath [0, 44112024744364438936440680397425740738027782637091505045504, 1694347418402816, 4352, 5519032975360],Or.inl ⟨by decide,by decide,Biv.joint7x4f16520⟩,Passfirm7x4f16520.valid,?_⟩
   decide +kernel
+theorem paid7x4 : Funded 4 7 :=
+  ⟨146600000000000000,Climb.step (Climb.base) billfirm7x4f16520,by decide +kernel⟩
 
-theorem paid7x5 : Funded 5 7 := by
-  refine ⟨149700000000000000, ?_, by decide +kernel⟩
-  refine ⟨firm7x5,165,69,[⟨9,5,7300000000000000,Or.inr Biv.owed7_5_5_9⟩,
-    ⟨10,5,7300000000000000,Or.inr Biv.owed7_5_5_10⟩,
-    ⟨11,5,7300000000000000,Or.inr Biv.owed7_5_5_11⟩,
-    ⟨4,6,8760000000000000,Or.inr Biv.owed7_5_6_4⟩],
-    finalPath [0, 1259297653705244934144, 823132160, 272],⟨by decide, by decide, Biv.reduced_7_5⟩, Passfirm7x5.valid, ?_⟩
+theorem billfirm7x5f16520 : CompactBill 5 7 149700000000000000 16520000000000000 := by
+  refine ⟨firm7x5f16520,148,62,[⟨8,5,8105000000000000,Or.inr Biv.owed7_5_16520_5_8⟩,
+    ⟨9,5,8105000000000000,Or.inl Swell.owed7_5_16520_5_9⟩,
+    ⟨10,5,8105000000000000,Or.inl Swell.owed7_5_16520_5_10⟩,
+    ⟨11,5,8105000000000000,Or.inl Swell.owed7_5_16520_5_11⟩,
+    ⟨12,5,8105000000000000,Or.inl Swell.owed7_5_16520_5_12⟩,
+    ⟨13,5,8105000000000000,Or.inl Swell.owed7_5_16520_5_13⟩,
+    ⟨14,5,8105000000000000,Or.inl Swell.owed7_5_16520_5_14⟩,
+    ⟨15,5,8105000000000000,Or.inl Swell.owed7_5_16520_5_15⟩,
+    ⟨16,5,8105000000000000,Or.inl Swell.owed7_5_16520_5_16⟩,
+    ⟨17,5,8105000000000000,Or.inl Swell.owed7_5_16520_5_17⟩,
+    ⟨18,5,8105000000000000,Or.inl Swell.owed7_5_16520_5_18⟩,
+    ⟨19,5,8105000000000000,Or.inl Swell.owed7_5_16520_5_19⟩,
+    ⟨3,6,9726000000000000,Or.inr Biv.owed7_5_16520_6_3⟩,
+    ⟨4,6,9726000000000000,Or.inr Biv.owed7_5_16520_6_4⟩,
+    ⟨5,6,9726000000000000,Or.inr Biv.owed7_5_16520_6_5⟩,
+    ⟨6,6,9726000000000000,Or.inr Biv.owed7_5_16520_6_6⟩,
+    ⟨7,6,9726000000000000,Or.inr Biv.owed7_5_16520_6_7⟩,
+    ⟨8,6,9726000000000000,Or.inr Biv.owed7_5_16520_6_8⟩,
+    ⟨9,6,9726000000000000,Or.inr Biv.owed7_5_16520_6_9⟩,
+    ⟨10,6,9726000000000000,Or.inr Biv.owed7_5_16520_6_10⟩,
+    ⟨11,6,9726000000000000,Or.inr Biv.owed7_5_16520_6_11⟩,
+    ⟨12,6,9726000000000000,Or.inr Biv.owed7_5_16520_6_12⟩,
+    ⟨13,6,9726000000000000,Or.inr Biv.owed7_5_16520_6_13⟩,
+    ⟨3,7,11347000000000000,Or.inr Biv.owed7_5_16520_7_3⟩,
+    ⟨4,7,11347000000000000,Or.inr Biv.owed7_5_16520_7_4⟩,
+    ⟨5,7,11347000000000000,Or.inr Biv.owed7_5_16520_7_5⟩],
+    finalPath [0, 172312596657673589590154434972075825311294525843263455232, 1412872441692160, 1280],Or.inl ⟨by decide,by decide,Biv.joint7x5f16520⟩,Passfirm7x5f16520.valid,?_⟩
   decide +kernel
+theorem paid7x5 : Funded 5 7 :=
+  ⟨149700000000000000,Climb.step (Climb.base) billfirm7x5f16520,by decide +kernel⟩
 
-theorem paid7x6 : Funded 6 7 := by
-  refine ⟨149700000000000000, ?_, by decide +kernel⟩
-  refine ⟨firm7x6,165,69,[⟨9,5,7300000000000000,Or.inr Biv.owed7_6_5_9⟩,
-    ⟨10,5,7300000000000000,Or.inr Biv.owed7_6_5_10⟩],
-    finalPath [0, 78706032987833630720, 823132160, 272],⟨by decide, by decide, Biv.reduced_7_6⟩, Passfirm7x6.valid, ?_⟩
+theorem billfirm7x6f16520 : CompactBill 6 7 149700000000000000 16520000000000000 := by
+  refine ⟨firm7x6f16520,148,62,[⟨8,5,8105000000000000,Or.inl Swell.owed7_6_16520_5_8⟩,
+    ⟨9,5,8105000000000000,Or.inl Swell.owed7_6_16520_5_9⟩,
+    ⟨10,5,8105000000000000,Or.inl Swell.owed7_6_16520_5_10⟩,
+    ⟨11,5,8105000000000000,Or.inl Swell.owed7_6_16520_5_11⟩,
+    ⟨12,5,8105000000000000,Or.inl Swell.owed7_6_16520_5_12⟩,
+    ⟨13,5,8105000000000000,Or.inl Swell.owed7_6_16520_5_13⟩,
+    ⟨14,5,8105000000000000,Or.inl Swell.owed7_6_16520_5_14⟩,
+    ⟨15,5,8105000000000000,Or.inl Swell.owed7_6_16520_5_15⟩,
+    ⟨16,5,8105000000000000,Or.inl Swell.owed7_6_16520_5_16⟩,
+    ⟨17,5,8105000000000000,Or.inl Swell.owed7_6_16520_5_17⟩,
+    ⟨18,5,8105000000000000,Or.inl Swell.owed7_6_16520_5_18⟩,
+    ⟨3,6,9726000000000000,Or.inr Biv.owed7_6_16520_6_3⟩,
+    ⟨4,6,9726000000000000,Or.inr Biv.owed7_6_16520_6_4⟩,
+    ⟨5,6,9726000000000000,Or.inr Biv.owed7_6_16520_6_5⟩,
+    ⟨6,6,9726000000000000,Or.inr Biv.owed7_6_16520_6_6⟩,
+    ⟨7,6,9726000000000000,Or.inr Biv.owed7_6_16520_6_7⟩,
+    ⟨8,6,9726000000000000,Or.inr Biv.owed7_6_16520_6_8⟩,
+    ⟨9,6,9726000000000000,Or.inr Biv.owed7_6_16520_6_9⟩,
+    ⟨10,6,9726000000000000,Or.inr Biv.owed7_6_16520_6_10⟩,
+    ⟨11,6,9726000000000000,Or.inr Biv.owed7_6_16520_6_11⟩,
+    ⟨12,6,9726000000000000,Or.inr Biv.owed7_6_16520_6_12⟩,
+    ⟨3,7,11347000000000000,Or.inr Biv.owed7_6_16520_7_3⟩,
+    ⟨4,7,11347000000000000,Or.inr Biv.owed7_6_16520_7_4⟩],
+    finalPath [0, 673096080694037454019567931241196745995744158700011520, 1412872441692160, 1280],Or.inl ⟨by decide,by decide,Biv.joint7x6f16520⟩,Passfirm7x6f16520.valid,?_⟩
   decide +kernel
+theorem paid7x6 : Funded 6 7 :=
+  ⟨149700000000000000,Climb.step (Climb.base) billfirm7x6f16520,by decide +kernel⟩
 
-theorem paid7x7 : Funded 7 7 := by
-  refine ⟨149700000000000000, ?_, by decide +kernel⟩
-  refine ⟨firm7x7,165,69,[⟨9,5,7300000000000000,Or.inr Biv.owed7_7_5_9⟩],
-    finalPath [0, 4919056692995424256, 823132160, 16],⟨by decide, by decide, Biv.reduced_7_7⟩, Passfirm7x7.valid, ?_⟩
+theorem billfirm7x7f16520 : CompactBill 7 7 149700000000000000 16520000000000000 := by
+  refine ⟨firm7x7f16520,148,62,[⟨8,5,8105000000000000,Or.inl Swell.owed7_7_16520_5_8⟩,
+    ⟨9,5,8105000000000000,Or.inl Swell.owed7_7_16520_5_9⟩,
+    ⟨10,5,8105000000000000,Or.inl Swell.owed7_7_16520_5_10⟩,
+    ⟨11,5,8105000000000000,Or.inl Swell.owed7_7_16520_5_11⟩,
+    ⟨12,5,8105000000000000,Or.inl Swell.owed7_7_16520_5_12⟩,
+    ⟨13,5,8105000000000000,Or.inl Swell.owed7_7_16520_5_13⟩,
+    ⟨14,5,8105000000000000,Or.inl Swell.owed7_7_16520_5_14⟩,
+    ⟨15,5,8105000000000000,Or.inl Swell.owed7_7_16520_5_15⟩,
+    ⟨16,5,8105000000000000,Or.inl Swell.owed7_7_16520_5_16⟩,
+    ⟨17,5,8105000000000000,Or.inl Swell.owed7_7_16520_5_17⟩,
+    ⟨3,6,9726000000000000,Or.inr Biv.owed7_7_16520_6_3⟩,
+    ⟨4,6,9726000000000000,Or.inr Biv.owed7_7_16520_6_4⟩,
+    ⟨5,6,9726000000000000,Or.inr Biv.owed7_7_16520_6_5⟩,
+    ⟨6,6,9726000000000000,Or.inr Biv.owed7_7_16520_6_6⟩,
+    ⟨7,6,9726000000000000,Or.inr Biv.owed7_7_16520_6_7⟩,
+    ⟨8,6,9726000000000000,Or.inr Biv.owed7_7_16520_6_8⟩,
+    ⟨9,6,9726000000000000,Or.inr Biv.owed7_7_16520_6_9⟩,
+    ⟨10,6,9726000000000000,Or.inr Biv.owed7_7_16520_6_10⟩,
+    ⟨11,6,9726000000000000,Or.inr Biv.owed7_7_16520_6_11⟩,
+    ⟨3,7,11347000000000000,Or.inr Biv.owed7_7_16520_7_3⟩],
+    finalPath [0, 2629281565211078487791106862936478162545792744685568, 1412872441692160, 1280],Or.inl ⟨by decide,by decide,Biv.joint7x7f16520⟩,Passfirm7x7f16520.valid,?_⟩
   decide +kernel
+theorem paid7x7 : Funded 7 7 :=
+  ⟨149700000000000000,Climb.step (Climb.base) billfirm7x7f16520,by decide +kernel⟩
 
-theorem paid7x8 : Funded 8 7 := by
-  refine ⟨151200000000000000, ?_, by decide +kernel⟩
-  refine ⟨firm7x8,165,69,[],
-    finalPath [0, 307370674568036352, 823132160],⟨by decide, by decide, Biv.reduced_7_8⟩, Passfirm7x8.valid, ?_⟩
+theorem billfirm7x8f16520 : CompactBill 8 7 163800000000000000 16520000000000000 := by
+  refine ⟨firm7x8f16520,165,69,[⟨7,5,6260000000000000,Or.inl Swell.owed7_8_16520_5_7⟩,
+    ⟨8,5,6260000000000000,Or.inl Swell.owed7_8_16520_5_8⟩,
+    ⟨9,5,6260000000000000,Or.inl Swell.owed7_8_16520_5_9⟩,
+    ⟨10,5,6260000000000000,Or.inl Swell.owed7_8_16520_5_10⟩,
+    ⟨11,5,6260000000000000,Or.inl Swell.owed7_8_16520_5_11⟩,
+    ⟨12,5,6260000000000000,Or.inl Swell.owed7_8_16520_5_12⟩,
+    ⟨13,5,6260000000000000,Or.inl Swell.owed7_8_16520_5_13⟩,
+    ⟨14,5,6260000000000000,Or.inl Swell.owed7_8_16520_5_14⟩,
+    ⟨15,5,6260000000000000,Or.inl Swell.owed7_8_16520_5_15⟩,
+    ⟨16,5,6260000000000000,Or.inl Swell.owed7_8_16520_5_16⟩,
+    ⟨2,6,7512000000000000,Or.inr Biv.owed7_8_16520_6_2⟩,
+    ⟨3,6,7512000000000000,Or.inr Biv.owed7_8_16520_6_3⟩,
+    ⟨4,6,7512000000000000,Or.inr Biv.owed7_8_16520_6_4⟩,
+    ⟨5,6,7512000000000000,Or.inr Biv.owed7_8_16520_6_5⟩,
+    ⟨6,6,7512000000000000,Or.inr Biv.owed7_8_16520_6_6⟩,
+    ⟨7,6,7512000000000000,Or.inr Biv.owed7_8_16520_6_7⟩,
+    ⟨8,6,7512000000000000,Or.inr Biv.owed7_8_16520_6_8⟩,
+    ⟨9,6,7512000000000000,Or.inr Biv.owed7_8_16520_6_9⟩,
+    ⟨10,6,7512000000000000,Or.inr Biv.owed7_8_16520_6_10⟩,
+    ⟨3,7,8764000000000000,Or.inr Biv.owed7_8_16520_7_3⟩],
+    finalPath [0, 11737864130406619008835885284907121967676673490944, 6618544603136],Or.inl ⟨by decide,by decide,Biv.joint7x8f16520⟩,Passfirm7x8f16520.valid,?_⟩
   decide +kernel
+theorem paid7x8 : Funded 8 7 :=
+  ⟨163800000000000000,Climb.step (Climb.base) billfirm7x8f16520,by decide +kernel⟩
 
-theorem paid7x9 : Funded 9 7 := by
-  refine ⟨151200000000000000, ?_, by decide +kernel⟩
-  refine ⟨firm7x9,165,69,[],
-    finalPath [0, 19140298416324608, 823132160],⟨by decide, by decide, Biv.reduced_7_9⟩, Passfirm7x9.valid, ?_⟩
+theorem billfirm7x9f16520 : CompactBill 9 7 165400000000000000 16520000000000000 := by
+  refine ⟨firm7x9f16520,165,69,[⟨7,5,6145000000000000,Or.inl Swell.owed7_9_16520_5_7⟩,
+    ⟨8,5,6145000000000000,Or.inl Swell.owed7_9_16520_5_8⟩,
+    ⟨9,5,6145000000000000,Or.inl Swell.owed7_9_16520_5_9⟩,
+    ⟨10,5,6145000000000000,Or.inl Swell.owed7_9_16520_5_10⟩,
+    ⟨11,5,6145000000000000,Or.inl Swell.owed7_9_16520_5_11⟩,
+    ⟨12,5,6145000000000000,Or.inl Swell.owed7_9_16520_5_12⟩,
+    ⟨13,5,6145000000000000,Or.inl Swell.owed7_9_16520_5_13⟩,
+    ⟨14,5,6145000000000000,Or.inl Swell.owed7_9_16520_5_14⟩,
+    ⟨15,5,6145000000000000,Or.inl Swell.owed7_9_16520_5_15⟩,
+    ⟨2,6,7374000000000000,Or.inr Biv.owed7_9_16520_6_2⟩,
+    ⟨3,6,7374000000000000,Or.inr Biv.owed7_9_16520_6_3⟩,
+    ⟨4,6,7374000000000000,Or.inr Biv.owed7_9_16520_6_4⟩,
+    ⟨5,6,7374000000000000,Or.inr Biv.owed7_9_16520_6_5⟩,
+    ⟨6,6,7374000000000000,Or.inr Biv.owed7_9_16520_6_6⟩,
+    ⟨7,6,7374000000000000,Or.inr Biv.owed7_9_16520_6_7⟩,
+    ⟨8,6,7374000000000000,Or.inr Biv.owed7_9_16520_6_8⟩,
+    ⟨9,6,7374000000000000,Or.inr Biv.owed7_9_16520_6_9⟩],
+    finalPath [0, 45851031759400855503265158004486340925542367232, 6618544603136],Or.inl ⟨by decide,by decide,Biv.joint7x9f16520⟩,Passfirm7x9f16520.valid,?_⟩
   decide +kernel
+theorem paid7x9 : Funded 9 7 :=
+  ⟨165400000000000000,Climb.step (Climb.base) billfirm7x9f16520,by decide +kernel⟩
 
-theorem paid7x10 : Funded 10 7 := by
-  refine ⟨129000000000000000, ?_, by decide +kernel⟩
-  refine ⟨firm7x10,165,69,[],
-    finalPath [1888946593147750711296, 1200959900614656, 17895696],⟨by decide, by decide, Biv.reduced_7_10⟩, Passfirm7x10.valid, ?_⟩
+theorem billfirm7x10f16520 : CompactBill 10 7 129000000000000000 16520000000000000 := by
+  refine ⟨firm7x10f16520,156,65,[⟨10,5,9320000000000000,Or.inl Swell.owed7_10_16520_5_10⟩,
+    ⟨11,5,9320000000000000,Or.inl Swell.owed7_10_16520_5_11⟩,
+    ⟨12,5,9320000000000000,Or.inl Swell.owed7_10_16520_5_12⟩,
+    ⟨13,5,9320000000000000,Or.inl Swell.owed7_10_16520_5_13⟩,
+    ⟨14,5,9320000000000000,Or.inl Swell.owed7_10_16520_5_14⟩,
+    ⟨3,6,11184000000000000,Or.inr Biv.owed7_10_16520_6_3⟩,
+    ⟨4,6,11184000000000000,Or.inr Biv.owed7_10_16520_6_4⟩,
+    ⟨5,6,11184000000000000,Or.inr Biv.owed7_10_16520_6_5⟩,
+    ⟨6,6,11184000000000000,Or.inr Biv.owed7_10_16520_6_6⟩,
+    ⟨7,6,11184000000000000,Or.inr Biv.owed7_10_16520_6_7⟩,
+    ⟨8,6,11184000000000000,Or.inr Biv.owed7_10_16520_6_8⟩],
+    finalPath [288469748868873196867453558051822904934742139779153920, 67164597303809876755684045621152712249835520, 147935088296266630400, 1280],Or.inl ⟨by decide,by decide,Biv.joint7x10f16520⟩,Passfirm7x10f16520.valid,?_⟩
   decide +kernel
-
-theorem paid7x11 : Funded 11 7 := by
-  refine ⟨155000000000000000, ?_, by decide +kernel⟩
-  refine ⟨firm7x11,165,69,[],
-    finalPath [118059162071734419456, 75059993788416, 1118480],⟨by decide, by decide, Biv.reduced_7_11⟩, Passfirm7x11.valid, ?_⟩
+theorem billfirm7x10f129000 : CompactBill 10 7 225000000000000000 129000000000000000 := by
+  refine ⟨firm7x10f129000,115,48,[⟨4,3,1575000000000000,Or.inl Swell.owed7_10_129000_3_4⟩,
+    ⟨5,3,1575000000000000,Or.inl Swell.owed7_10_129000_3_5⟩,
+    ⟨6,3,1575000000000000,Or.inl Swell.owed7_10_129000_3_6⟩,
+    ⟨7,3,1575000000000000,Or.inl Swell.owed7_10_129000_3_7⟩,
+    ⟨8,3,1575000000000000,Or.inl Swell.owed7_10_129000_3_8⟩,
+    ⟨9,3,1575000000000000,Or.inl Swell.owed7_10_129000_3_9⟩,
+    ⟨10,3,1575000000000000,Or.inl Swell.owed7_10_129000_3_10⟩,
+    ⟨11,3,1575000000000000,Or.inl Swell.owed7_10_129000_3_11⟩,
+    ⟨12,3,1575000000000000,Or.inl Swell.owed7_10_129000_3_12⟩,
+    ⟨13,3,1575000000000000,Or.inl Swell.owed7_10_129000_3_13⟩,
+    ⟨14,3,1575000000000000,Or.inl Swell.owed7_10_129000_3_14⟩,
+    ⟨15,3,1575000000000000,Or.inl Swell.owed7_10_129000_3_15⟩,
+    ⟨16,3,1575000000000000,Or.inl Swell.owed7_10_129000_3_16⟩,
+    ⟨17,3,1575000000000000,Or.inl Swell.owed7_10_129000_3_17⟩,
+    ⟨18,3,1575000000000000,Or.inl Swell.owed7_10_129000_3_18⟩,
+    ⟨19,3,1575000000000000,Or.inl Swell.owed7_10_129000_3_19⟩,
+    ⟨20,3,1575000000000000,Or.inl Swell.owed7_10_129000_3_20⟩,
+    ⟨21,3,1575000000000000,Or.inr Biv.owed7_10_129000_3_21⟩,
+    ⟨22,3,1575000000000000,Or.inr Biv.owed7_10_129000_3_22⟩,
+    ⟨23,3,1575000000000000,Or.inr Biv.owed7_10_129000_3_23⟩,
+    ⟨2,4,2100000000000000,Or.inl Swell.owed7_10_129000_4_2⟩,
+    ⟨3,4,2100000000000000,Or.inl Swell.owed7_10_129000_4_3⟩,
+    ⟨4,4,2100000000000000,Or.inl Swell.owed7_10_129000_4_4⟩,
+    ⟨5,4,2100000000000000,Or.inl Swell.owed7_10_129000_4_5⟩,
+    ⟨6,4,2100000000000000,Or.inl Swell.owed7_10_129000_4_6⟩,
+    ⟨7,4,2100000000000000,Or.inl Swell.owed7_10_129000_4_7⟩,
+    ⟨8,4,2100000000000000,Or.inl Swell.owed7_10_129000_4_8⟩,
+    ⟨9,4,2100000000000000,Or.inl Swell.owed7_10_129000_4_9⟩,
+    ⟨10,4,2100000000000000,Or.inl Swell.owed7_10_129000_4_10⟩,
+    ⟨11,4,2100000000000000,Or.inl Swell.owed7_10_129000_4_11⟩,
+    ⟨12,4,2100000000000000,Or.inl Swell.owed7_10_129000_4_12⟩,
+    ⟨13,4,2100000000000000,Or.inl Swell.owed7_10_129000_4_13⟩,
+    ⟨14,4,2100000000000000,Or.inl Swell.owed7_10_129000_4_14⟩,
+    ⟨15,4,2100000000000000,Or.inl Swell.owed7_10_129000_4_15⟩,
+    ⟨16,4,2100000000000000,Or.inl Swell.owed7_10_129000_4_16⟩,
+    ⟨17,4,2100000000000000,Or.inl Swell.owed7_10_129000_4_17⟩,
+    ⟨18,4,2100000000000000,Or.inl Swell.owed7_10_129000_4_18⟩,
+    ⟨19,4,2100000000000000,Or.inl Swell.owed7_10_129000_4_19⟩,
+    ⟨2,5,2625000000000000,Or.inr Biv.owed7_10_129000_5_2⟩,
+    ⟨3,5,2625000000000000,Or.inr Biv.owed7_10_129000_5_3⟩,
+    ⟨4,5,2625000000000000,Or.inl Swell.owed7_10_129000_5_4⟩,
+    ⟨5,5,2625000000000000,Or.inl Swell.owed7_10_129000_5_5⟩,
+    ⟨6,5,2625000000000000,Or.inl Swell.owed7_10_129000_5_6⟩,
+    ⟨7,5,2625000000000000,Or.inl Swell.owed7_10_129000_5_7⟩,
+    ⟨8,5,2625000000000000,Or.inl Swell.owed7_10_129000_5_8⟩,
+    ⟨9,5,2625000000000000,Or.inl Swell.owed7_10_129000_5_9⟩,
+    ⟨10,5,2625000000000000,Or.inl Swell.owed7_10_129000_5_10⟩,
+    ⟨11,5,2625000000000000,Or.inl Swell.owed7_10_129000_5_11⟩,
+    ⟨12,5,2625000000000000,Or.inl Swell.owed7_10_129000_5_12⟩,
+    ⟨13,5,2625000000000000,Or.inl Swell.owed7_10_129000_5_13⟩,
+    ⟨14,5,2625000000000000,Or.inl Swell.owed7_10_129000_5_14⟩,
+    ⟨2,6,3150000000000000,Or.inr Biv.owed7_10_129000_6_2⟩,
+    ⟨3,6,3150000000000000,Or.inr Biv.owed7_10_129000_6_3⟩,
+    ⟨4,6,3150000000000000,Or.inr Biv.owed7_10_129000_6_4⟩,
+    ⟨5,6,3150000000000000,Or.inr Biv.owed7_10_129000_6_5⟩,
+    ⟨6,6,3150000000000000,Or.inr Biv.owed7_10_129000_6_6⟩,
+    ⟨7,6,3150000000000000,Or.inr Biv.owed7_10_129000_6_7⟩],
+    finalPath [],Or.inr ⟨by decide,by decide,Contact.joint7x10f129000⟩,Passfirm7x10f129000.valid,?_⟩
   decide +kernel
+theorem paid7x10 : Funded 10 7 :=
+  ⟨225000000000000000,Climb.step (Climb.step (Climb.base) billfirm7x10f16520) billfirm7x10f129000,by decide +kernel⟩
 
-theorem paid7x12 : Funded 12 7 := by
-  refine ⟨155000000000000000, ?_, by decide +kernel⟩
-  refine ⟨firm7x12,165,69,[],
-    finalPath [7378697629477109760, 4691249610752, 69904],⟨by decide, by decide, Biv.reduced_7_12⟩, Passfirm7x12.valid, ?_⟩
+theorem billfirm7x11f16520 : CompactBill 11 7 166000000000000000 16520000000000000 := by
+  refine ⟨firm7x11f16520,164,69,[⟨7,5,6100000000000000,Or.inl Swell.owed7_11_16520_5_7⟩,
+    ⟨8,5,6100000000000000,Or.inl Swell.owed7_11_16520_5_8⟩,
+    ⟨9,5,6100000000000000,Or.inl Swell.owed7_11_16520_5_9⟩,
+    ⟨10,5,6100000000000000,Or.inl Swell.owed7_11_16520_5_10⟩,
+    ⟨11,5,6100000000000000,Or.inl Swell.owed7_11_16520_5_11⟩,
+    ⟨12,5,6100000000000000,Or.inl Swell.owed7_11_16520_5_12⟩,
+    ⟨13,5,6100000000000000,Or.inl Swell.owed7_11_16520_5_13⟩,
+    ⟨2,6,7320000000000000,Or.inr Biv.owed7_11_16520_6_2⟩,
+    ⟨3,6,7320000000000000,Or.inr Biv.owed7_11_16520_6_3⟩,
+    ⟨4,6,7320000000000000,Or.inr Biv.owed7_11_16520_6_4⟩,
+    ⟨5,6,7320000000000000,Or.inr Biv.owed7_11_16520_6_5⟩,
+    ⟨6,6,7320000000000000,Or.inr Biv.owed7_11_16520_6_6⟩,
+    ⟨7,6,7320000000000000,Or.inr Biv.owed7_11_16520_6_7⟩],
+    finalPath [1126834956519035925263490461139933223249059948527616, 699631221894324267721236138330187760664576, 6618595132672],Or.inl ⟨by decide,by decide,Biv.joint7x11f16520⟩,Passfirm7x11f16520.valid,?_⟩
   decide +kernel
-
-theorem paid7x13 : Funded 13 7 := by
-  refine ⟨155000000000000000, ?_, by decide +kernel⟩
-  refine ⟨firm7x13,165,69,[],
-    finalPath [461168601836027904, 293203099648, 4368],⟨by decide, by decide, Biv.reduced_7_13⟩, Passfirm7x13.valid, ?_⟩
+theorem billfirm7x11f166000 : CompactBill 11 7 199000000000000000 166000000000000000 := by
+  refine ⟨firm7x11f166000,128,54,[⟨12,4,3792000000000000,Or.inl Swell.owed7_11_166000_4_12⟩,
+    ⟨13,4,3792000000000000,Or.inl Swell.owed7_11_166000_4_13⟩,
+    ⟨14,4,3792000000000000,Or.inl Swell.owed7_11_166000_4_14⟩,
+    ⟨15,4,3792000000000000,Or.inl Swell.owed7_11_166000_4_15⟩,
+    ⟨16,4,3792000000000000,Or.inl Swell.owed7_11_166000_4_16⟩,
+    ⟨17,4,3792000000000000,Or.inl Swell.owed7_11_166000_4_17⟩,
+    ⟨5,5,4740000000000000,Or.inl Swell.owed7_11_166000_5_5⟩,
+    ⟨6,5,4740000000000000,Or.inl Swell.owed7_11_166000_5_6⟩,
+    ⟨7,5,4740000000000000,Or.inl Swell.owed7_11_166000_5_7⟩,
+    ⟨8,5,4740000000000000,Or.inl Swell.owed7_11_166000_5_8⟩,
+    ⟨9,5,4740000000000000,Or.inl Swell.owed7_11_166000_5_9⟩,
+    ⟨10,5,4740000000000000,Or.inl Swell.owed7_11_166000_5_10⟩,
+    ⟨11,5,4740000000000000,Or.inl Swell.owed7_11_166000_5_11⟩,
+    ⟨12,5,4740000000000000,Or.inl Swell.owed7_11_166000_5_12⟩,
+    ⟨2,6,5688000000000000,Or.inr Biv.owed7_11_166000_6_2⟩,
+    ⟨3,6,5688000000000000,Or.inr Biv.owed7_11_166000_6_3⟩,
+    ⟨4,6,5688000000000000,Or.inr Biv.owed7_11_166000_6_4⟩,
+    ⟨5,6,5688000000000000,Or.inr Biv.owed7_11_166000_6_5⟩,
+    ⟨6,6,5688000000000000,Or.inr Biv.owed7_11_166000_6_6⟩],
+    finalPath [3380504869557107775790471383419836129194328991989760, 43559256590381001031548928, 101058048],Or.inr ⟨by decide,by decide,Contact.joint7x11f166000⟩,Passfirm7x11f166000.valid,?_⟩
   decide +kernel
+theorem paid7x11 : Funded 11 7 :=
+  ⟨199000000000000000,Climb.step (Climb.step (Climb.base) billfirm7x11f16520) billfirm7x11f166000,by decide +kernel⟩
 
-theorem paid7x14 : Funded 14 7 := by
-  refine ⟨155000000000000000, ?_, by decide +kernel⟩
-  refine ⟨firm7x14,165,69,[],
-    finalPath [33626877209870336, 18325192704, 272],⟨by decide, by decide, Biv.reduced_7_14⟩, Passfirm7x14.valid, ?_⟩
+theorem billfirm7x12f16520 : CompactBill 12 7 166000000000000000 16520000000000000 := by
+  refine ⟨firm7x12f16520,165,69,[⟨7,5,6100000000000000,Or.inl Swell.owed7_12_16520_5_7⟩,
+    ⟨8,5,6100000000000000,Or.inl Swell.owed7_12_16520_5_8⟩,
+    ⟨9,5,6100000000000000,Or.inl Swell.owed7_12_16520_5_9⟩,
+    ⟨10,5,6100000000000000,Or.inl Swell.owed7_12_16520_5_10⟩,
+    ⟨11,5,6100000000000000,Or.inl Swell.owed7_12_16520_5_11⟩,
+    ⟨12,5,6100000000000000,Or.inl Swell.owed7_12_16520_5_12⟩,
+    ⟨13,5,6100000000000000,Or.inl Swell.owed7_12_16520_5_13⟩,
+    ⟨2,6,7320000000000000,Or.inr Biv.owed7_12_16520_6_2⟩,
+    ⟨3,6,7320000000000000,Or.inr Biv.owed7_12_16520_6_3⟩,
+    ⟨4,6,7320000000000000,Or.inr Biv.owed7_12_16520_6_4⟩,
+    ⟨5,6,7320000000000000,Or.inr Biv.owed7_12_16520_6_5⟩,
+    ⟨6,6,7320000000000000,Or.inr Biv.owed7_12_16520_6_6⟩],
+    finalPath [1126834956519035925263490461139933223249059948527616, 699631221894324267721236138330187760664576, 6618595132160],Or.inl ⟨by decide,by decide,Biv.joint7x12f16520⟩,Passfirm7x12f16520.valid,?_⟩
   decide +kernel
-
-theorem paid7x15 : Funded 15 7 := by
-  refine ⟨155000000000000000, ?_, by decide +kernel⟩
-  refine ⟨firm7x15,165,69,[],
-    finalPath [2101679818276864, 1145323520, 16],⟨by decide, by decide, Biv.reduced_7_15⟩, Passfirm7x15.valid, ?_⟩
+theorem billfirm7x12f166000 : CompactBill 12 7 199000000000000000 166000000000000000 := by
+  refine ⟨firm7x12f166000,120,50,[⟨13,4,4096000000000000,Or.inl Swell.owed7_12_166000_4_13⟩,
+    ⟨14,4,4096000000000000,Or.inl Swell.owed7_12_166000_4_14⟩,
+    ⟨15,4,4096000000000000,Or.inl Swell.owed7_12_166000_4_15⟩,
+    ⟨16,4,4096000000000000,Or.inl Swell.owed7_12_166000_4_16⟩,
+    ⟨5,5,5120000000000000,Or.inl Swell.owed7_12_166000_5_5⟩,
+    ⟨6,5,5120000000000000,Or.inl Swell.owed7_12_166000_5_6⟩,
+    ⟨7,5,5120000000000000,Or.inl Swell.owed7_12_166000_5_7⟩,
+    ⟨8,5,5120000000000000,Or.inl Swell.owed7_12_166000_5_8⟩,
+    ⟨9,5,5120000000000000,Or.inl Swell.owed7_12_166000_5_9⟩,
+    ⟨10,5,5120000000000000,Or.inl Swell.owed7_12_166000_5_10⟩,
+    ⟨11,5,5120000000000000,Or.inl Swell.owed7_12_166000_5_11⟩,
+    ⟨2,6,6144000000000000,Or.inr Biv.owed7_12_166000_6_2⟩,
+    ⟨3,6,6144000000000000,Or.inr Biv.owed7_12_166000_6_3⟩,
+    ⟨4,6,6144000000000000,Or.inr Biv.owed7_12_166000_6_4⟩,
+    ⟨5,6,6144000000000000,Or.inr Biv.owed7_12_166000_6_5⟩],
+    finalPath [51582410729325985348358065036814192561539252224, 11151169687137536264126857216, 84215040],Or.inr ⟨by decide,by decide,Contact.joint7x12f166000⟩,Passfirm7x12f166000.valid,?_⟩
   decide +kernel
+theorem paid7x12 : Funded 12 7 :=
+  ⟨199000000000000000,Climb.step (Climb.step (Climb.base) billfirm7x12f16520) billfirm7x12f166000,by decide +kernel⟩
 
-theorem paid7x16 : Funded 16 7 := by
-  refine ⟨155000000000000000, ?_, by decide +kernel⟩
-  refine ⟨firm7x16,165,69,[],
-    finalPath [131354981302272, 1145323520, 48],⟨by decide, by decide, Biv.reduced_7_16⟩, Passfirm7x16.valid, ?_⟩
+theorem billfirm7x13f16520 : CompactBill 13 7 110000000000000000 16520000000000000 := by
+  refine ⟨firm7x13f16520,210,88,[⟨17,4,6372000000000000,Or.inl Swell.owed7_13_16520_4_17⟩,
+    ⟨7,5,7965000000000000,Or.inl Swell.owed7_13_16520_5_7⟩,
+    ⟨8,5,7965000000000000,Or.inl Swell.owed7_13_16520_5_8⟩,
+    ⟨9,5,7965000000000000,Or.inl Swell.owed7_13_16520_5_9⟩,
+    ⟨10,5,7965000000000000,Or.inl Swell.owed7_13_16520_5_10⟩,
+    ⟨11,5,7965000000000000,Or.inl Swell.owed7_13_16520_5_11⟩,
+    ⟨12,5,7965000000000000,Or.inl Swell.owed7_13_16520_5_12⟩,
+    ⟨2,6,9558000000000000,Or.inr Biv.owed7_13_16520_6_2⟩,
+    ⟨3,6,9558000000000000,Or.inr Biv.owed7_13_16520_6_3⟩,
+    ⟨4,6,9558000000000000,Or.inr Biv.owed7_13_16520_6_4⟩,
+    ⟨5,6,9558000000000000,Or.inr Biv.owed7_13_16520_6_5⟩,
+    ⟨6,6,9558000000000000,Or.inr Biv.owed7_13_16520_6_6⟩],
+    finalPath [64558252717236433218220807669475328481844260765696, 61384270110606717624653738300680437760, 50767254531072],Or.inl ⟨by decide,by decide,Biv.joint7x13f16520⟩,Passfirm7x13f16520.valid,?_⟩
   decide +kernel
-
-theorem paid7x17 : Funded 17 7 := by
-  refine ⟨155000000000000000, ?_, by decide +kernel⟩
-  refine ⟨firm7x17,165,69,[],
-    finalPath [8209678991360, 71581696],⟨by decide, by decide, Biv.reduced_7_17⟩, Passfirm7x17.valid, ?_⟩
+theorem billfirm7x13f110000 : CompactBill 13 7 205000000000000000 110000000000000000 := by
+  refine ⟨firm7x13f110000,146,61,[⟨5,3,2223000000000000,Or.inl Swell.owed7_13_110000_3_5⟩,
+    ⟨6,3,2223000000000000,Or.inl Swell.owed7_13_110000_3_6⟩,
+    ⟨7,3,2223000000000000,Or.inl Swell.owed7_13_110000_3_7⟩,
+    ⟨8,4,2964000000000000,Or.inl Swell.owed7_13_110000_4_8⟩,
+    ⟨10,4,2964000000000000,Or.inl Swell.owed7_13_110000_4_10⟩,
+    ⟨11,4,2964000000000000,Or.inl Swell.owed7_13_110000_4_11⟩,
+    ⟨12,4,2964000000000000,Or.inl Swell.owed7_13_110000_4_12⟩,
+    ⟨13,4,2964000000000000,Or.inl Swell.owed7_13_110000_4_13⟩,
+    ⟨14,4,2964000000000000,Or.inl Swell.owed7_13_110000_4_14⟩,
+    ⟨15,4,2964000000000000,Or.inl Swell.owed7_13_110000_4_15⟩,
+    ⟨16,4,2964000000000000,Or.inl Swell.owed7_13_110000_4_16⟩,
+    ⟨2,5,3705000000000000,Or.inl Swell.owed7_13_110000_5_2⟩,
+    ⟨3,5,3705000000000000,Or.inl Swell.owed7_13_110000_5_3⟩,
+    ⟨4,5,3705000000000000,Or.inl Swell.owed7_13_110000_5_4⟩,
+    ⟨5,5,3705000000000000,Or.inl Swell.owed7_13_110000_5_5⟩,
+    ⟨6,5,3705000000000000,Or.inl Swell.owed7_13_110000_5_6⟩,
+    ⟨7,5,3705000000000000,Or.inl Swell.owed7_13_110000_5_7⟩,
+    ⟨8,5,3705000000000000,Or.inl Swell.owed7_13_110000_5_8⟩,
+    ⟨9,5,3705000000000000,Or.inl Swell.owed7_13_110000_5_9⟩,
+    ⟨10,5,3705000000000000,Or.inl Swell.owed7_13_110000_5_10⟩,
+    ⟨2,6,4446000000000000,Or.inr Biv.owed7_13_110000_6_2⟩,
+    ⟨3,6,4446000000000000,Or.inr Biv.owed7_13_110000_6_3⟩,
+    ⟨4,6,4446000000000000,Or.inr Biv.owed7_13_110000_6_4⟩],
+    finalPath [51582410729325985348365347037042739837478633472, 664085047283928205056],Or.inr ⟨by decide,by decide,Contact.joint7x13f110000⟩,Passfirm7x13f110000.valid,?_⟩
   decide +kernel
+theorem paid7x13 : Funded 13 7 :=
+  ⟨205000000000000000,Climb.step (Climb.step (Climb.base) billfirm7x13f16520) billfirm7x13f110000,by decide +kernel⟩
 
-theorem paid7x18 : Funded 18 7 := by
-  refine ⟨116200000000000000, ?_, by decide +kernel⟩
-  refine ⟨firm7x18,165,69,[],
-    finalPath [511101108224, 7798784],⟨by decide, by decide, Biv.reduced_7_18⟩, Passfirm7x18.valid, ?_⟩
+theorem billfirm7x14f16520 : CompactBill 14 7 85000000000000000 16520000000000000 := by
+  refine ⟨firm7x14f16520,213,89,[⟨8,5,9280000000000000,Or.inl Swell.owed7_14_16520_5_8⟩,
+    ⟨9,5,9280000000000000,Or.inl Swell.owed7_14_16520_5_9⟩,
+    ⟨10,5,9280000000000000,Or.inl Swell.owed7_14_16520_5_10⟩,
+    ⟨11,5,9280000000000000,Or.inl Swell.owed7_14_16520_5_11⟩,
+    ⟨2,6,11136000000000000,Or.inr Biv.owed7_14_16520_6_2⟩,
+    ⟨3,6,11136000000000000,Or.inr Biv.owed7_14_16520_6_3⟩,
+    ⟨4,6,11136000000000000,Or.inr Biv.owed7_14_16520_6_4⟩,
+    ⟨5,6,11136000000000000,Or.inr Biv.owed7_14_16520_6_5⟩],
+    finalPath [246449295706779707775523324729439058235433680896, 58715388802044283891719539001326043136, 12996417159965696],Or.inl ⟨by decide,by decide,Biv.joint7x14f16520⟩,Passfirm7x14f16520.valid,?_⟩
   decide +kernel
-
-theorem paid7x19 : Funded 19 7 := by
-  refine ⟨116200000000000000, ?_, by decide +kernel⟩
-  refine ⟨firm7x19,165,69,[],
-    finalPath [511101108224, 458752],⟨by decide, by decide, Biv.reduced_7_19⟩, Passfirm7x19.valid, ?_⟩
+theorem billfirm7x14f85000 : CompactBill 14 7 166000000000000000 85000000000000000 := by
+  refine ⟨firm7x14f85000,172,71,[⟨7,5,5930000000000000,Or.inl Swell.owed7_14_85000_5_7⟩,
+    ⟨8,5,5930000000000000,Or.inl Swell.owed7_14_85000_5_8⟩,
+    ⟨9,5,5930000000000000,Or.inl Swell.owed7_14_85000_5_9⟩,
+    ⟨2,6,7116000000000000,Or.inr Biv.owed7_14_85000_6_2⟩,
+    ⟨3,6,7116000000000000,Or.inr Biv.owed7_14_85000_6_3⟩],
+    finalPath [0, 162816048857474822257708873285632, 8817618387712],Or.inl ⟨by decide,by decide,Biv.joint7x14f85000⟩,Passfirm7x14f85000.valid,?_⟩
   decide +kernel
-
-theorem paid7x20 : Funded 20 7 := by
-  refine ⟨116200000000000000, ?_, by decide +kernel⟩
-  refine ⟨firm7x20,165,69,[],
-    finalPath [51539607552],⟨by decide, by decide, Biv.reduced_7_20⟩, Passfirm7x20.valid, ?_⟩
+theorem billfirm7x14f166000 : CompactBill 14 7 199000000000000000 166000000000000000 := by
+  refine ⟨firm7x14f166000,121,51,[⟨12,4,4016000000000000,Or.inl Swell.owed7_14_166000_4_12⟩,
+    ⟨13,4,4016000000000000,Or.inl Swell.owed7_14_166000_4_13⟩,
+    ⟨14,4,4016000000000000,Or.inl Swell.owed7_14_166000_4_14⟩,
+    ⟨5,5,5020000000000000,Or.inl Swell.owed7_14_166000_5_5⟩,
+    ⟨6,5,5020000000000000,Or.inl Swell.owed7_14_166000_5_6⟩,
+    ⟨7,5,5020000000000000,Or.inl Swell.owed7_14_166000_5_7⟩,
+    ⟨8,5,5020000000000000,Or.inl Swell.owed7_14_166000_5_8⟩,
+    ⟨9,5,5020000000000000,Or.inl Swell.owed7_14_166000_5_9⟩,
+    ⟨2,6,6024000000000000,Or.inr Biv.owed7_14_166000_6_2⟩,
+    ⟨3,6,6024000000000000,Or.inr Biv.owed7_14_166000_6_3⟩],
+    finalPath [787085124654021993202227096220173254787072, 43559256518323406926512128, 101058048],Or.inr ⟨by decide,by decide,Contact.joint7x14f166000⟩,Passfirm7x14f166000.valid,?_⟩
   decide +kernel
+theorem paid7x14 : Funded 14 7 :=
+  ⟨199000000000000000,Climb.step (Climb.step (Climb.step (Climb.base) billfirm7x14f16520) billfirm7x14f85000) billfirm7x14f166000,by decide +kernel⟩
 
-theorem paid7x21 : Funded 21 7 := by
-  refine ⟨116200000000000000, ?_, by decide +kernel⟩
-  refine ⟨firm7x21,165,69,[],
-    finalPath [],⟨by decide, by decide, Biv.reduced_7_21⟩, Passfirm7x21.valid, ?_⟩
+theorem billfirm7x15f16520 : CompactBill 15 7 85000000000000000 16520000000000000 := by
+  refine ⟨firm7x15f16520,212,89,[⟨8,5,9280000000000000,Or.inl Swell.owed7_15_16520_5_8⟩,
+    ⟨9,5,9280000000000000,Or.inl Swell.owed7_15_16520_5_9⟩,
+    ⟨10,5,9280000000000000,Or.inl Swell.owed7_15_16520_5_10⟩,
+    ⟨2,6,11136000000000000,Or.inr Biv.owed7_15_16520_6_2⟩,
+    ⟨3,6,11136000000000000,Or.inr Biv.owed7_15_16520_6_3⟩,
+    ⟨4,6,11136000000000000,Or.inr Biv.owed7_15_16520_6_4⟩],
+    finalPath [962692561354608233498137984125894777601261568, 229356987507985483952028348990881792, 12996417159965696],Or.inl ⟨by decide,by decide,Biv.joint7x15f16520⟩,Passfirm7x15f16520.valid,?_⟩
   decide +kernel
-
-theorem paid7x22 : Funded 22 7 := by
-  refine ⟨116200000000000000, ?_, by decide +kernel⟩
-  refine ⟨firm7x22,165,69,[],
-    finalPath [],⟨by decide, by decide, Biv.reduced_7_22⟩, Passfirm7x22.valid, ?_⟩
+theorem billfirm7x15f85000 : CompactBill 15 7 166000000000000000 85000000000000000 := by
+  refine ⟨firm7x15f85000,170,70,[⟨8,5,6015000000000000,Or.inl Swell.owed7_15_85000_5_8⟩,
+    ⟨2,6,7218000000000000,Or.inr Biv.owed7_15_85000_6_2⟩],
+    finalPath [0, 556772009371776761870168358912, 9578966826550016],Or.inl ⟨by decide,by decide,Biv.joint7x15f85000⟩,Passfirm7x15f85000.valid,?_⟩
   decide +kernel
-
-theorem paid7x23 : Funded 23 7 := by
-  refine ⟨176000000000000000, ?_, by decide +kernel⟩
-  refine ⟨firm7x23,165,69,[],
-    finalPath [12582912],⟨by decide, by decide, Biv.reduced_7_23⟩, Passfirm7x23.valid, ?_⟩
+theorem billfirm7x15f166000 : CompactBill 15 7 215000000000000000 166000000000000000 := by
+  refine ⟨firm7x15f166000,129,54,[⟨4,3,1956000000000000,Or.inl Swell.owed7_15_166000_3_4⟩,
+    ⟨5,3,1956000000000000,Or.inl Swell.owed7_15_166000_3_5⟩,
+    ⟨6,4,2608000000000000,Or.inl Swell.owed7_15_166000_4_6⟩,
+    ⟨7,4,2608000000000000,Or.inl Swell.owed7_15_166000_4_7⟩,
+    ⟨8,4,2608000000000000,Or.inl Swell.owed7_15_166000_4_8⟩,
+    ⟨9,4,2608000000000000,Or.inl Swell.owed7_15_166000_4_9⟩,
+    ⟨10,4,2608000000000000,Or.inl Swell.owed7_15_166000_4_10⟩,
+    ⟨11,4,2608000000000000,Or.inl Swell.owed7_15_166000_4_11⟩,
+    ⟨12,4,2608000000000000,Or.inl Swell.owed7_15_166000_4_12⟩,
+    ⟨13,4,2608000000000000,Or.inl Swell.owed7_15_166000_4_13⟩,
+    ⟨2,5,3260000000000000,Or.inl Swell.owed7_15_166000_5_2⟩,
+    ⟨3,5,3260000000000000,Or.inl Swell.owed7_15_166000_5_3⟩,
+    ⟨4,5,3260000000000000,Or.inl Swell.owed7_15_166000_5_4⟩,
+    ⟨5,5,3260000000000000,Or.inl Swell.owed7_15_166000_5_5⟩,
+    ⟨6,5,3260000000000000,Or.inl Swell.owed7_15_166000_5_6⟩,
+    ⟨7,5,3260000000000000,Or.inl Swell.owed7_15_166000_5_7⟩,
+    ⟨8,5,3260000000000000,Or.inl Swell.owed7_15_166000_5_8⟩,
+    ⟨2,6,3912000000000000,Or.inr Biv.owed7_15_166000_6_2⟩],
+    finalPath [874539027395347795278880989991338860609536, 34494482432],Or.inr ⟨by decide,by decide,Contact.joint7x15f166000⟩,Passfirm7x15f166000.valid,?_⟩
   decide +kernel
+theorem paid7x15 : Funded 15 7 :=
+  ⟨215000000000000000,Climb.step (Climb.step (Climb.step (Climb.base) billfirm7x15f16520) billfirm7x15f85000) billfirm7x15f166000,by decide +kernel⟩
 
-theorem paid7x24 : Funded 24 7 := by
-  refine ⟨176000000000000000, ?_, by decide +kernel⟩
-  refine ⟨firm7x24,165,69,[],
-    finalPath [],⟨by decide, by decide, Biv.reduced_7_24⟩, Passfirm7x24.valid, ?_⟩
+theorem billfirm7x16f16520 : CompactBill 16 7 85000000000000000 16520000000000000 := by
+  refine ⟨firm7x16f16520,209,88,[⟨8,5,9385000000000000,Or.inl Swell.owed7_16_16520_5_8⟩,
+    ⟨9,5,9385000000000000,Or.inl Swell.owed7_16_16520_5_9⟩,
+    ⟨3,6,11262000000000000,Or.inr Biv.owed7_16_16520_6_3⟩],
+    finalPath [3760517817791438412102098402015232844103680, 895925732453068296686510505197568, 12996417159965696, 11776],Or.inl ⟨by decide,by decide,Biv.joint7x16f16520⟩,Passfirm7x16f16520.valid,?_⟩
   decide +kernel
+theorem billfirm7x16f85000 : CompactBill 16 7 166000000000000000 85000000000000000 := by
+  refine ⟨firm7x16f85000,170,70,[],
+    finalPath [0, 2174871771926398715360706560, 9578966826550016],Or.inl ⟨by decide,by decide,Biv.joint7x16f85000⟩,Passfirm7x16f85000.valid,?_⟩
+  decide +kernel
+theorem billfirm7x16f166000 : CompactBill 16 7 199000000000000000 166000000000000000 := by
+  refine ⟨firm7x16f166000,129,54,[⟨5,5,4740000000000000,Or.inl Swell.owed7_16_166000_5_5⟩,
+    ⟨6,5,4740000000000000,Or.inl Swell.owed7_16_166000_5_6⟩,
+    ⟨7,5,4740000000000000,Or.inl Swell.owed7_16_166000_5_7⟩],
+    finalPath [12009965891327239886508592166395183104, 10256564580694768268949323776, 101058048],Or.inr ⟨by decide,by decide,Contact.joint7x16f166000⟩,Passfirm7x16f166000.valid,?_⟩
+  decide +kernel
+theorem paid7x16 : Funded 16 7 :=
+  ⟨199000000000000000,Climb.step (Climb.step (Climb.step (Climb.base) billfirm7x16f16520) billfirm7x16f85000) billfirm7x16f166000,by decide +kernel⟩
 
-theorem fund7 (b : ℕ) (hl : 3≤b) (hh : b≤24)  : Funded b 7 := by
+theorem billfirm7x17f16520 : CompactBill 17 7 186000000000000000 16520000000000000 := by
+  refine ⟨firm7x17f16520,165,69,[⟨11,4,3720000000000000,Or.inl Swell.owed7_17_16520_4_11⟩,
+    ⟨13,4,3720000000000000,Or.inl Swell.owed7_17_16520_4_13⟩,
+    ⟨6,5,4650000000000000,Or.inl Swell.owed7_17_16520_5_6⟩,
+    ⟨7,5,4650000000000000,Or.inl Swell.owed7_17_16520_5_7⟩,
+    ⟨8,5,4650000000000000,Or.inl Swell.owed7_17_16520_5_8⟩,
+    ⟨2,6,5580000000000000,Or.inr Biv.owed7_17_16520_6_2⟩],
+    finalPath [3416168075755305003730387515177835692032, 3094921210918236047435366400, 55935632896],Or.inl ⟨by decide,by decide,Biv.joint7x17f16520⟩,Passfirm7x17f16520.valid,?_⟩
+  decide +kernel
+theorem paid7x17 : Funded 17 7 :=
+  ⟨186000000000000000,Climb.step (Climb.base) billfirm7x17f16520,by decide +kernel⟩
+
+theorem billfirm7x18f16520 : CompactBill 18 7 151200000000000000 16520000000000000 := by
+  refine ⟨firm7x18f16520,164,69,[],
+    finalPath [5337762618367662171974499230694768640, 1242794706106107256369053696, 1695464177271808],Or.inl ⟨by decide,by decide,Biv.joint7x18f16520⟩,Passfirm7x18f16520.valid,?_⟩
+  decide +kernel
+theorem paid7x18 : Funded 18 7 :=
+  ⟨151200000000000000,Climb.step (Climb.base) billfirm7x18f16520,by decide +kernel⟩
+
+theorem billfirm7x19f16520 : CompactBill 19 7 152600000000000000 16520000000000000 := by
+  refine ⟨firm7x19f16520,148,62,[],
+    finalPath [20850635227998680358145089666547712, 4854666820726981469929472, 1695464177271808],Or.inl ⟨by decide,by decide,Biv.joint7x19f16520⟩,Passfirm7x19f16520.valid,?_⟩
+  decide +kernel
+theorem paid7x19 : Funded 19 7 :=
+  ⟨152600000000000000,Climb.step (Climb.base) billfirm7x19f16520,by decide +kernel⟩
+
+theorem billfirm7x20f16520 : CompactBill 20 7 116200000000000000 16520000000000000 := by
+  refine ⟨firm7x20f16520,148,62,[],
+    finalPath [203619484648239422041083399372800, 47409579072889972326400, 6622940628480],Or.inl ⟨by decide,by decide,Biv.joint7x20f16520⟩,Passfirm7x20f16520.valid,?_⟩
+  decide +kernel
+theorem paid7x20 : Funded 20 7 :=
+  ⟨116200000000000000,Climb.step (Climb.base) billfirm7x20f16520,by decide +kernel⟩
+
+theorem billfirm7x21f16520 : CompactBill 21 7 116200000000000000 16520000000000000 := by
+  refine ⟨firm7x21f16520,148,62,[],
+    finalPath [795388611722717801610886512640, 47408858496949593047040, 68988964864],Or.inl ⟨by decide,by decide,Biv.joint7x21f16520⟩,Passfirm7x21f16520.valid,?_⟩
+  decide +kernel
+theorem paid7x21 : Funded 21 7 :=
+  ⟨116200000000000000,Climb.step (Climb.base) billfirm7x21f16520,by decide +kernel⟩
+
+theorem billfirm7x22f16520 : CompactBill 22 7 116200000000000000 16520000000000000 := by
+  refine ⟨firm7x22f16520,148,62,[],
+    finalPath [3106986580074425675447009280, 185190853503373803520, 269488128],Or.inl ⟨by decide,by decide,Biv.joint7x22f16520⟩,Passfirm7x22f16520.valid,?_⟩
+  decide +kernel
+theorem paid7x22 : Funded 22 7 :=
+  ⟨116200000000000000,Climb.step (Climb.base) billfirm7x22f16520,by decide +kernel⟩
+
+theorem billfirm7x23f16520 : CompactBill 23 7 176000000000000000 16520000000000000 := by
+  refine ⟨firm7x23f16520,147,62,[],
+    finalPath [3106986765265268097805189120, 723401771497553920, 1184256],Or.inl ⟨by decide,by decide,Biv.joint7x23f16520⟩,Passfirm7x23f16520.valid,?_⟩
+  decide +kernel
+theorem paid7x23 : Funded 23 7 :=
+  ⟨176000000000000000,Climb.step (Climb.base) billfirm7x23f16520,by decide +kernel⟩
+
+theorem billfirm7x24f16520 : CompactBill 24 7 176000000000000000 16520000000000000 := by
+  refine ⟨firm7x24f16520,145,61,[],
+    finalPath [12136667051817410557378560, 2825788168601600, 1184256],Or.inl ⟨by decide,by decide,Biv.joint7x24f16520⟩,Passfirm7x24f16520.valid,?_⟩
+  decide +kernel
+theorem paid7x24 : Funded 24 7 :=
+  ⟨176000000000000000,Climb.step (Climb.base) billfirm7x24f16520,by decide +kernel⟩
+
+theorem fund7 (b : ℕ) (hl : 3≤b) (hh : b≤24) : Funded b 7 := by
   interval_cases b
   · exact paid7x3
   · exact paid7x4

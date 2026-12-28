@@ -133,11 +133,11 @@ open scoped Classical
 namespace Pressure
 abbrev d₀ : ℕ := 131071
 abbrev sites : ℕ := 262144
-abbrev target : ℕ := 178353
+abbrev target : ℕ := 178344
 abbrev misses : ℕ := 192
-abbrev slack : ℕ := 47090
+abbrev slack : ℕ := 47081
 abbrev cap : ℕ := 309234
-abbrev far : ℕ := 215054
+abbrev far : ℕ := 215063
 def cols (B w : ℕ) := ∑ l ∈ range (B+1), (min l w + 1)
 def weights (B w : ℕ) := ∑ l ∈ range (B+1), l * (min l w + 1)
 def area (B w m : ℕ) := ∑ l ∈ range (B+1),

@@ -191,7 +191,7 @@ theorem pair_deg :
     h.A.natDegree = h.pair.A.natDegree ∧ h.B.natDegree = h.pair.B.natDegree :=
   ⟨back_degree _ _ h.normalizer _,back_degree _ _ h.normalizer _⟩
 
-theorem fit (hx : x ≤ 37236) : Fit 132042 234368 h.num h.den := by
+theorem fit (hx : x ≤ 37236) : Fit 132080 234368 h.num h.den := by
   let g := b.lift ((baseMap φ).comp ι)
   apply g.fitL.combine g.fitR h.A h.B
   · change b.a + h.A.natDegree ≤ _
@@ -270,7 +270,7 @@ theorem rawJet_fixed (hP : coeffDer δ P = 0) (hQ : coeffDer δ Q = 0) (i : ℕ)
     simp
 
 theorem rawJet_degree (hp : P.natDegree ≤ 234368) (hq : Q.natDegree ≤ 102332)
-    (i : ℕ) : (rawJet P Q i).natDegree ≤ 132042 + (i+1)*102332 := by
+    (i : ℕ) : (rawJet P Q i).natDegree ≤ 132080 + (i+1)*102332 := by
   induction i with
   | zero => exact hp.trans (by decide)
   | succ i ih =>
@@ -496,7 +496,7 @@ variable {P Q : Polynomial F} {δ₀ : Derivation ℤ F F}
 variable {r : σ → ℕ} {N g : ℕ}
 
 theorem Physical.jet_cleared (h : Physical δ₀ v x P Q) (i : ℕ) :
-    Cleared δ₀ v Q (i+1) 132042 (δ₀^[i] x) (newJet H P Q i) :=
+    Cleared δ₀ v Q (i+1) 132080 (δ₀^[i] x) (newJet H P Q i) :=
   ⟨rawJet P Q i,rawJet_fixed h.left h.right _,rawJet_degree h.num h.den _,
     rawJet_value h _,(div_mul_cancel₀ _ (pow_ne_zero _ h.new_live)).symm⟩
 
@@ -510,9 +510,9 @@ theorem Cleared.continue_value (h : Cleared δ₀ v Q N g x a)
     (pow_ne_zero _ ((map_ne_zero_iff κ (IsFractionRing.injective ..)).mpr hq))
 
 theorem clear_product [Fintype σ]
-    (hc : ∀ j,Cleared δ₀ v Q (r j+1) 132042
+    (hc : ∀ j,Cleared δ₀ v Q (r j+1) 132080
       (φ (MvPolynomial.X j)) (ψ (MvPolynomial.X j))) (a : σ →₀ ℕ) :
-    Cleared δ₀ v Q (a.degree+Finsupp.weight r a) (132042*a.degree)
+    Cleared δ₀ v Q (a.degree+Finsupp.weight r a) (132080*a.degree)
       (φ (∏ j,MvPolynomial.X j ^ a j)) (ψ (∏ j,MvPolynomial.X j ^ a j)) := by
   rw [map_prod,map_prod]
   simp_rw [map_pow]
@@ -522,19 +522,19 @@ theorem clear_product [Fintype σ]
     simp
   rw [Finsupp.weight_eq_sum,he]
   simp only [mul_add,mul_one,sum_add_distrib,←sum_mul] at h
-  rw [add_comm,mul_comm 132042]
+  rw [add_comm,mul_comm 132080]
   exact h
 
 def Height (t g : ℕ) (R : MvPolynomial σ (Polynomial k)) :=
   ∀ a ∈ R.support, (R.coeff a).natDegree+t*a.degree ≤ g
 
 def Sheet (r : σ → ℕ) (N g : ℕ) (R : MvPolynomial σ (Polynomial k)) :=
-  Height 132042 g R ∧ ∀ a ∈ R.support, a.degree+Finsupp.weight r a ≤ N
+  Height 132080 g R ∧ ∀ a ∈ R.support, a.degree+Finsupp.weight r a ≤ N
 
 theorem clear_terms [Fintype σ] {R : MvPolynomial σ (Polynomial k)}
     (hc : ∀ p : Polynomial k,Cleared δ₀ v Q 0 p.natDegree
       (φ (MvPolynomial.C (ν p))) (ψ (MvPolynomial.C (ν p))))
-    (hv : ∀ j,Cleared δ₀ v Q (r j+1) 132042
+    (hv : ∀ j,Cleared δ₀ v Q (r j+1) 132080
       (φ (MvPolynomial.X j)) (ψ (MvPolynomial.X j)))
     (hQ : coeffDer δ₀ Q = 0) (hd : Q.natDegree ≤ 102332)
     (h : Sheet r N g R) :
