@@ -1,16 +1,13 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfTerminalJetRank9144
 import ProximityPrize.SubmissionBinaryLower.Root67
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section ProofsTwoBand69
-set_option linter.all false
-set_option Elab.async false
 set_option maxHeartbeats 1200000
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
+namespace ProximityPrize.SubmissionBinaryLower.ucG
 open Polynomial
 variable {F : Type} [Field F] {S:Source F} {P D:ℕ} {h l p:F[X]}
-
-private theorem shift_row69 {b T k d:ℕ} (hk:k<T)
+private theorem uBF9 {b T k d:ℕ} (hk:k<T)
   (x y:Fin (b+1) × Fin (k+1))
   (e:d+x.1.val*T+x.2.val=d+y.1.val*T+y.2.val) : x=y:=by
  have v : x.1.val=y.1.val := by
@@ -24,8 +21,7 @@ private theorem shift_row69 {b T k d:ℕ} (hk:k<T)
    omega
  rw[v] at e
  exact Prod.ext (Fin.ext v) (Fin.ext (by omega))
-
-private theorem shift_cross69 {b T k u d D:ℕ} (hu:T+u<D) (hk:b≤1 ∨ D+k<2*T)
+private theorem uBF7 {b T k u d D:ℕ} (hu:T+u<D) (hk:b≤1 ∨ D+k<2*T)
   (x:Fin (b+1) × Fin (u+1)) (y:Fin (b+1) × Fin (k+1)) :
   d+x.1.val*T+x.2.val≠d+D+y.1.val*T+y.2.val:=by
  intro e
@@ -36,10 +32,7 @@ private theorem shift_cross69 {b T k u d D:ℕ} (hu:T+u<D) (hk:b≤1 ∨ D+k<2*T
  have r:=Nat.mul_le_mul_right T (show y.1.val+2≤x.1.val by omega)
  rw[Nat.add_mul] at r
  omega
-
-/-- On the lower row, the denominator costs just twice its degree.
-Using the unspent degree for additional shifts increases the interpolation dimension. -/
-theorem Frame.twoRows69 (f:Frame S P D h l p) {d c T:ℕ}
+theorem Frame.uDy9 (f:Frame S P D h l p) {d c T:ℕ}
  (ed:S.e.natDegree=d) (yd:S.U.natDegree=P*d+T)
  (hd:h.natDegree=D) (hn:h≠0) (cc:max d p.natDegree≤c)
  (b u k r M:ℕ) (pos:0<r) (low:r≤P)
@@ -89,10 +82,10 @@ theorem Frame.twoRows69 (f:Frame S P D h l p) {d c T:ℕ}
     omega
  apply schedule deg offer r M pos (by rw[f.len];exact low)
  ·rintro (x|x) (y|y) e
-  ·exact congrArg Sum.inl (shift_row69 (d:=b*(P*d)) uu x y e)
-  ·exact False.elim (shift_cross69 (d:=b*(P*d)) hu hk x y e)
-  ·exact False.elim (shift_cross69 (d:=b*(P*d)) hu hk y x e.symm)
-  ·exact congrArg Sum.inr (shift_row69 (d:=b*(P*d)+D) ku x y e)
+  ·exact congrArg Sum.inl (uBF9 (d:=b*(P*d)) uu x y e)
+  ·exact False.elim (uBF7 (d:=b*(P*d)) hu hk x y e)
+  ·exact False.elim (uBF7 (d:=b*(P*d)) hu hk y x e.symm)
+  ·exact congrArg Sum.inr (uBF9 (d:=b*(P*d)+D) ku x y e)
  ·rw[Nat.mul_add b] at high
   rintro (x|x)
   ·have := Nat.mul_le_mul_right T (show x.1.val≤b by omega)
@@ -102,17 +95,13 @@ theorem Frame.twoRows69 (f:Frame S P D h l p) {d c T:ℕ}
    change b*(P*d)+D+x.1.val*T+x.2.val<_
    omega
  ·simpa only[RowX,RowY,Fintype.card_sum,Fintype.card_prod,Fintype.card_fin] using count
-
-end ProximityPrize.SubmissionBinaryLower.B6444Jet
+end ProximityPrize.SubmissionBinaryLower.ucG
 end ProofsTwoBand69
-
 section ProofsShiftLayer70
-set_option linter.all false
-set_option Elab.async false
 section UnitJointLayer70
 set_option maxHeartbeats 5400000
 set_option maxRecDepth 5800
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
+namespace ProximityPrize.SubmissionBinaryLower.ucG
 open Polynomial
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators Classical
@@ -121,10 +110,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "jK" => (algebraMap K L)
 variable {S:Source K} {P D:ℕ} {h l p:K[X]}
-
-/- Only the roots of U missed by a previous witness are needed to
-   separate the coefficients in the next layer. -/
-theorem remainder70 (f:Frame S P D h l p) (sep:S.U.Separable)
+theorem uABo (f:Frame S P D h l p) (sep:S.U.Separable)
     {M k:ℕ} (w:Witness S M) (room:M+k<S.U.natDegree)
     {b:K[X]} (db:b.natDegree≤k) (div:S.U∣S.J*b):b=0:=by
  by_contra bn
@@ -157,8 +143,7 @@ theorem remainder70 (f:Frame S P D h l p) (sep:S.U.Separable)
  rw[add_mul (M+1),mul_comm k r] at sl
  have:=Nat.mul_le_mul_left r db
  omega
-
-private theorem separate70 (f:Frame S P D h l p)
+private theorem uDKv (f:Frame S P D h l p)
     {B k c l₀:ℕ} (lowCost:S.e.natDegree+l₀≤c+k) (drop:∀ b:K[X], b.natDegree≤k → S.U∣S.J*b → b=0)
     (cc:max S.e.natDegree p.natDegree≤c) (cheap:c+k≤B)
     (no:¬Witness S B) {a b:K[X]} (da:a.natDegree≤l₀) (db:b.natDegree≤k)
@@ -186,10 +171,7 @@ private theorem separate70 (f:Frame S P D h l p)
   exact dvd_mul_of_dvd_right div _
  rw[zero,mul_zero,sub_zero] at short
  exact ⟨(mul_eq_zero.mp short).resolve_left f.en,zero⟩
-
-/-- The lower polynomial can be longer because it is multiplied by the
-denominator. Only the upper shift range must fit the remaining roots. -/
-theorem Frame.layer70 (f:Frame S P D h l p)
+theorem Frame.u7a (f:Frame S P D h l p)
     (hd:h.natDegree=D) (c l₀ k n r B:ℕ) (cap:S.e.natDegree+l₀≤c+k) (deg:l₀≤D+k)
     (drop:∀ b:K[X], b.natDegree≤k → S.U∣S.J*b → b=0)
     (cc:max S.e.natDegree p.natDegree≤c)
@@ -220,7 +202,9 @@ theorem Frame.layer70 (f:Frame S P D h l p)
  let H:I→K[X]:=Sum.elim (fun i=> 1 * Polynomial.X^i.val) (fun i=>h*Polynomial.X^i.val)
  let R (z:Fin (n+1) × I):=H z.2*v^z.1.val*S.U^(n-z.1.val)
  have hpack (i:I):Packed S 1 0 (c+k) (H i):=by
-  rcases i with i|i;exact (e0.shift i.val).raise (by omega);exact (e1.shift i.val).raise (by omega)
+  rcases i with i|i
+  ·exact (e0.shift i.val).raise (by omega)
+  ·exact (e1.shift i.val).raise (by omega)
  have pk (z:Fin (n+1) × I):Packed S 1 (n*S.ℓ) (c+k) (R z):=by
   have p1:=hpack z.2
   have u:= (p1.mul (pv.pow z.1.val)).mul (pu.pow (n-z.1.val))
@@ -255,7 +239,7 @@ theorem Frame.layer70 (f:Frame S P D h l p)
     intro i _
     ring
    rw[eq] at div
-   obtain ⟨a,b⟩:=separate70 f cap drop cc cheap no (row_deg _) (row_deg _) div
+   obtain ⟨a,b⟩:=uDKv f cap drop cc cheap no (row_deg _) (row_deg _) div
    rintro (z|z)
    ·exact row_zero _ a z
    exact row_zero _ b z
@@ -272,7 +256,7 @@ theorem Frame.layer70 (f:Frame S P D h l p)
    apply Finset.sum_congr rfl
    intro i _
    simp only[R,mul_assoc]
-  have z:=Pole53.layers f.un f.redU n W pass u0
+  have z:=uk4.layers f.un f.redU n W pass u0
   apply ne
   funext ⟨j,i⟩
   exact red j (by rw[z];exact dvd_zero _) i
@@ -280,8 +264,7 @@ theorem Frame.layer70 (f:Frame S P D h l p)
   simpa only[I,Fintype.card_prod,Fintype.card_fin,Fintype.card_sum] using count
  obtain ⟨g,gn,dg,hg⟩:=interpolateWith S R 1 (n*S.ℓ) (c+k) r _ pk top inj (by rwa[f.len]) nc
  exact no (f.witness ⟨r,pos,g,gn,dg.trans_lt high,hg⟩)
-
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet
+end ProximityPrize.SubmissionBinaryLower.ucG
 end UnitJointLayer70
 end ProofsShiftLayer70

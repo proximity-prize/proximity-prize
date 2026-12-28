@@ -1,26 +1,23 @@
 import ProximityPrize.SubmissionBinaryLower.HasseEliminantRoot6407
-set_option linter.all false
 set_option Elab.async false
-/-! Agreement-specialized ArkLib and P64 pricing for 64.10, and the high-height
-resultant ticket. Re-exports the `A = 1478101` ArkLib/P64 pricing machinery from
-`Binary6407Hybrid12` and `B6407CapSound`. -/
+set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower
-namespace B6410HybridP64
-abbrev A:ℕ:=B6407HybridP64.A
-abbrev arklibBoundPowQ:=B6407HybridP64.arklibBoundPowQ
-abbrev card_le_of_biPoly_pow:= @B6407HybridP64.card_le_of_biPoly_pow
-end B6410HybridP64
-namespace B6410CapSound
-end B6410CapSound
+namespace u1T
+abbrev A:ℕ:=ubx.A
+abbrev uhQ:=ubx.uhQ
+abbrev un4:= @ubx.un4
+end u1T
+namespace uBQ0
+end uBQ0
 end ProximityPrize.SubmissionBinaryLower
-namespace ProximityPrize.SubmissionBinaryLower.BinaryHighFactor6410
+namespace ProximityPrize.SubmissionBinaryLower.uAYd
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open B6401Params
-open B6401ContactKerD B6401QuotInterp B6401ResLineOrd
-open B6402DimensionBudget B6402QuotientSpace B6402SeedCoordinates B6402MixedDegree B6402ResidualGap
-open B6402HardFactor BinaryWeightedMultiplicity BCHKSSubstitutionVanish P64Caps.Weighted
-open B6410HybridP64 (A)
-open B6407HybridP64 (BadOn6407 linePow)
+open ubl
+open ubi ubw ucq
+open ubt uf8 uck ucK ucU
+open ucZ BinaryWeightedMultiplicity BCHKSSubstitutionVanish ucT.Weighted
+open u1T (A)
+open ubx (ufs linePow)
 open scoped BigOperators
 set_option maxHeartbeats 500000
 set_option maxRecDepth 3000
@@ -34,59 +31,61 @@ private abbrev maxWF:ℕ:=5872020
 private abbrev delay (q:ℕ):ℕ:=q*max (W/(wY-1)) (s+2*m)
 private abbrev B:ℕ:=(W+s*(maxWF-(wY-1)))/wY
 private abbrev seedCap (q:ℕ):ℕ:=(s+1)*(1902+q)+delay q
-theorem source_mono {w xWt yWt d q T:ℕ} (hw:1< w) (hXY:xWt≤ yWt)
+theorem uAXM {w xWt yWt d q T:ℕ} (hw:1< w) (hXY:xWt≤ yWt)
   (cap:q*(yWt/(w-1))≤ T+1):
   sourceSize w xWt d q T≤sourceSize w yWt d q T:=by
  have capX:=(Nat.mul_le_mul_left q (Nat.div_le_div_right hXY)).trans cap
- rw[←sourceSize_eq w xWt d q T hw capX,←sourceSize_eq w yWt d q T hw cap]
+ rw[←u25 w xWt d q T hw capX,←u25 w yWt d q T hw cap]
  apply Int.ofNat_le.mpr
  let lift (e:KerDIdx w xWt d):KerDIdx w yWt d:=by
   refine ⟨e.1,?_⟩
   rcases e with ⟨⟨a,b,c,f⟩,he⟩
-  have h:=(mem_kerDIdxFinset_iff w xWt d (by omega) a b c f).mp he
-  exact (mem_kerDIdxFinset_iff w yWt d (by omega) a b c f).mpr ⟨h.1,h.2.1,h.2.2.trans hXY⟩
+  have h:=(uew w xWt d (by omega) a b c f).mp he
+  exact (uew w yWt d (by omega) a b c f).mpr ⟨h.1,h.2.1,h.2.2.trans hXY⟩
  let incl (e:Slots w xWt d q T):Slots w yWt d q T:=⟨lift e.1,e.2⟩
  apply Fintype.card_le_of_injective incl
  rintro ⟨e,i⟩ ⟨f,j⟩ h
  have ef:e=f:=Subtype.ext (congrArg (fun z:Slots w yWt d q T=> z.1.val) h)
  subst f
  exact congrArg (Sigma.mk e) (Fin.ext (congrArg (fun z:Slots w yWt d q T=> z.2.val) h))
-open B6402LocalMoments
+open ueS
 set_option maxRecDepth 8000
-private theorem globalCost69_0:varsKerDExact wY W s=30497161850435 ∧ gMoment wY W s=10510139495658910:=by
+private theorem unD:udw wY W s=30493417058435 ∧ gMoment wY W s=10508370517674910:=by
  rw[fmE_eq,fmG_eq];decide +kernel
-private theorem globalCost69_1:varsKerDExact wY (W-5242874) (s-1)=29985250459077 ∧ gMoment wY (W-5242874) (s-1)=10274432210769020:=by
+private theorem u7O:udw wY (W-5242874) (s-1)=29981546083077 ∧ gMoment wY (W-5242874) (s-1)=10272692480049020:=by
  rw[fmE_eq,fmG_eq];decide +kernel
-private theorem globalCost69_2:varsKerDExact wY (W-5279030) (s-1)=29982460137855 ∧ gMoment wY (W-5279030) (s-1)=10273121758604180:=by
+private theorem uAzP:udw wY (W-5272529) (s-1)=29979257473490 ∧ gMoment wY (W-5272529) (s-1)=10271617652751980:=by
  rw[fmE_eq,fmG_eq];decide +kernel
-private theorem globalCost69_3:varsKerDExact wY (W-5320968) (s-1)=29979223593674 ∧ gMoment wY (W-5320968) (s-1)=10271601741376360:=by
+private theorem uAzQ:udw wY (W-5306927) (s-1)=29976602825039 ∧ gMoment wY (W-5306927) (s-1)=10270370918224760:=by
  rw[fmE_eq,fmG_eq];decide +kernel
-private theorem globalCost69_4:varsKerDExact wY (W-5369612) (s-1)=29975469517296 ∧ gMoment wY (W-5369612) (s-1)=10269838669269200:=by
+private theorem uAzR:udw wY (W-5346825) (s-1)=29973523716838 ∧ gMoment wY (W-5346825) (s-1)=10268924839552540:=by
  rw[fmE_eq,fmG_eq];decide +kernel
-private theorem globalCost69_5:varsKerDExact wY (W-5426036) (s-1)=29971115023308 ∧ gMoment wY (W-5426036) (s-1)=10267793615807840:=by
+private theorem uAzS:udw wY (W-5393103) (s-1)=29969953071170 ∧ gMoment wY (W-5393103) (s-1)=10267248223780240:=by
  rw[fmE_eq,fmG_eq];decide +kernel
-private theorem globalCost69_6:varsKerDExact wY (W-5491482) (s-1)=29966070361430 ∧ gMoment wY (W-5491482) (s-1)=10265426689837060:=by
+private theorem uAzT:udw wY (W-5446783) (s-1)=29965815953570 ∧ gMoment wY (W-5446783) (s-1)=10265307336955440:=by
  rw[fmE_eq,fmG_eq];decide +kernel
-private theorem globalCost69_7:varsKerDExact wY (W-5567394) (s-1)=29960219823590 ∧ gMoment wY (W-5567394) (s-1)=10262681969258740:=by
+private theorem uAzU:udw wY (W-5509045) (s-1)=29961017421230 ∧ gMoment wY (W-5509045) (s-1)=10263056154103620:=by
  rw[fmE_eq,fmG_eq];decide +kernel
-private theorem globalCost69_8:varsKerDExact wY (W-5655444) (s-1)=29953433810090 ∧ gMoment wY (W-5655444) (s-1)=10259498379748240:=by
+private theorem uAzV:udw wY (W-5581263) (s-1)=29955451579970 ∧ gMoment wY (W-5581263) (s-1)=10260444996042640:=by
  rw[fmE_eq,fmG_eq];decide +kernel
-private theorem globalCost69_9:varsKerDExact wY (W-5757572) (s-1)=29945562805130 ∧ gMoment wY (W-5757572) (s-1)=10255805777482160:=by
+private theorem uAzW:udw wY (W-5665029) (s-1)=29948995734350 ∧ gMoment wY (W-5665029) (s-1)=10257416301449380:=by
  rw[fmE_eq,fmG_eq];decide +kernel
-private theorem localCost69_0:rankKerD m s=13905115 ∧ localMoment m s=3875864580:=
- fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-private theorem localCost69_1:rankKerD (m-0) (s-1)=13855870 ∧ localMoment (m-0) (s-1)=3856280260:=
- fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-private theorem localCost69_2:rankKerD (m-1) (s-1)=13752115 ∧ localMoment (m-1) (s-1)=3818674015:=
- fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-private theorem localCost69_3:rankKerD (m-2) (s-1)=13648779 ∧ localMoment (m-2) (s-1)=3781318332:=
- fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-private theorem localCost69_4:rankKerD (m-3) (s-1)=13545862 ∧ localMoment (m-3) (s-1)=3744212373:=
- fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-private theorem local_cofactor {q k:ℕ} (hq:q=1∨q=2) (hk:k≤3):
+private theorem uAzO:udw wY (W-5762189) (s-1)=29941507613150 ∧ gMoment wY (W-5762189) (s-1)=10253903325221780:=by
+ rw[fmE_eq,fmG_eq];decide +kernel
+private theorem unE:rankKerD m s=13905115 ∧ localMoment m s=3875864580:=
+ ubs _ _ _ _ (by decide +kernel) (by decide +kernel)
+private theorem u7i:rankKerD (m-0) (s-1)=13855870 ∧ localMoment (m-0) (s-1)=3856280260:=
+ ubs _ _ _ _ (by decide +kernel) (by decide +kernel)
+private theorem u7j:rankKerD (m-1) (s-1)=13752115 ∧ localMoment (m-1) (s-1)=3818674015:=
+ ubs _ _ _ _ (by decide +kernel) (by decide +kernel)
+private theorem ump:rankKerD (m-2) (s-1)=13648779 ∧ localMoment (m-2) (s-1)=3781318332:=
+ ubs _ _ _ _ (by decide +kernel) (by decide +kernel)
+private theorem umL:rankKerD (m-3) (s-1)=13545862 ∧ localMoment (m-3) (s-1)=3744212373:=
+ ubs _ _ _ _ (by decide +kernel) (by decide +kernel)
+private theorem uCTZ {q k:ℕ} (hq:q=1∨q=2) (hk:k≤3):
   localSize (m-3) (s-1) q (delay q)≤localSize (m-k) (s-1) q (delay q):=by
  rcases hq with rfl | rfl<;>interval_cases k<;>
-  simp only[localSize,localCost69_1.1,localCost69_1.2,localCost69_2.1,localCost69_2.2,localCost69_3.1,localCost69_3.2,localCost69_4.1,localCost69_4.2] <;> decide +kernel
+  simp only[localSize,u7i.1,u7i.2,u7j.1,u7j.2,ump.1,ump.2,umL.1,umL.2] <;> decide +kernel
 private def surplus (q H:ℕ):ℤ:=
  sourceSize wY W s q (H+delay q)-sourceSize wY (W-minWF) (s-1) q (delay q)
   - (N:ℤ)*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q))
@@ -94,10 +93,10 @@ private theorem scalar {q H:ℕ} (hq:q=1∨q=2) (hH:124*q+1≤ H):0< surplus q H
  have start:0< surplus q (124*q+1):=by
   unfold surplus minWF
   change 0<sourceSize wY W s q (124*q+1+delay q)-sourceSize wY (W-5242874) (s-1) q (delay q) - (N:ℤ)*(localSize m s q (124*q+1+delay q)-localSize (m-3) (s-1) q (delay q))
-  simp only[sourceSize,localSize,globalCost69_0.1,globalCost69_0.2,globalCost69_1.1,globalCost69_1.2,localCost69_0.1,localCost69_0.2,localCost69_4.1,localCost69_4.2]
+  simp only[sourceSize,localSize,unD.1,unD.2,u7O.1,u7O.2,unE.1,unE.2,umL.1,umL.2]
   rcases hq with rfl | rfl<;>decide +kernel
- let slope:ℤ:=(varsKerDExact wY W s:ℤ)-(N:ℤ)*rankKerD m s
- have slope_nonneg:0≤ slope:=by dsimp only[slope];rw[globalCost69_0.1,localCost69_0.1];decide +kernel
+ let slope:ℤ:=(udw wY W s:ℤ)-(N:ℤ)*rankKerD m s
+ have slope_nonneg:0≤ slope:=by dsimp only[slope];rw[unD.1,unE.1];decide +kernel
  have step:surplus q H=surplus q (124*q+1)+slope*((H:ℤ)-(124*q+1:ℕ)):=by
   unfold surplus slope sourceSize localSize
   push_cast
@@ -105,7 +104,7 @@ private theorem scalar {q H:ℕ} (hq:q=1∨q=2) (hH:124*q+1≤ H):0< surplus q H
  rw[step]
  have h:(0:ℤ)≤(H:ℤ)-(124*q+1:ℕ):=sub_nonneg.mpr (by exact_mod_cast hH)
  exact add_pos_of_pos_of_nonneg start (mul_nonneg slope_nonneg h)
-private theorem interpolation_budget {q H WF:ℕ} (hq:q=1∨q=2) (high:124*q+1≤ H)
+private theorem uCPU {q H WF:ℕ} (hq:q=1∨q=2) (high:124*q+1≤ H)
   (wf:minWF≤ WF) (k:I→ℕ) (hk: ∀ i,k i≤3):
   (∑ i,(localSize (mult m 0 (k i)) s q (H+delay q) -
    localSize (mult m 0 (k i)-k i) (s-1) q (H+delay q-H))) <
@@ -116,16 +115,16 @@ private theorem interpolation_budget {q H WF:ℕ} (hq:q=1∨q=2) (high:124*q+1�
  have fcap:q*((W-minWF)/(wY-1))≤ delay q+1:=by
   exact (((Nat.mul_le_mul_left q (Nat.div_le_div_right (Nat.sub_le W minWF))).trans
    (Nat.mul_le_mul_left q (le_max_left _ _)))).trans (Nat.le_succ _)
- have cf:=source_mono (w:=wY) (xWt:=W-WF) (yWt:=W-minWF) (d:=s-1) (q:=q) (T:=delay q)
+ have cf:=uAXM (w:=wY) (xWt:=W-WF) (yWt:=W-minWF) (d:=s-1) (q:=q) (T:=delay q)
   (by decide) (Nat.sub_le_sub_left wf W) fcap
  have cost:=Finset.sum_le_sum (s:=Finset.univ) (fun i (_:i∈(Finset.univ:Finset I))=>
-  sub_le_sub_left (local_cofactor hq (hk i)) (localSize m s q (H+delay q)))
+  sub_le_sub_left (uCTZ hq (hk i)) (localSize m s q (H+delay q)))
  have card:Fintype.card I=N:=by rw[BinaryIRSProfile.card_index];rfl
  simp only[Finset.sum_const,Finset.card_univ,card,nsmul_eq_mul] at cost
  have bound:=scalar hq high
  change 0<_-_-_ at bound
  linarith only[cf,cost,bound]
-theorem charge_window (k:I→ℕ) (S:Finset I):
+theorem uAaa (k:I→ℕ) (S:Finset I):
   (-5*(N:ℤ)≤0-∑ i∈S,charge (k i))∧(0-∑ i∈S,charge (k i)≤(N:ℤ)):=by
  have low (i:I) (_:i∈S):(-1:ℤ)≤ charge (k i):=by unfold charge;omega
  have high (i:I) (_:i∈S):charge (k i)≤(5:ℤ):=by unfold charge;omega
@@ -135,12 +134,12 @@ theorem charge_window (k:I→ℕ) (S:Finset I):
  have count:S.card≤ N:=card ▸ Finset.card_le_univ S
  simp only[Finset.sum_const,nsmul_eq_mul] at a b
  omega
-private theorem ark_ceiling {q:ℕ} (hq:q=1∨q=2):
-  max (seedCap q:ℚ) (B6410HybridP64.arklibBoundPowQ q B (seedCap q)) ≤
+private theorem uARk {q:ℕ} (hq:q=1∨q=2):
+  max (seedCap q:ℚ) (u1T.uhQ q B (seedCap q)) ≤
    if q=1 then 3000000000000000000 else 3000000000000000000:=by
  rcases hq with rfl | rfl<;>decide +kernel
 attribute [local irreducible] Polynomial.resultant in
-private theorem resultant_seed_bound {L:Type} [Field L] [CharP L 2]
+private theorem uAlJ {L:Type} [Field L] [CharP L 2]
   (F G:ContactPoly (Polynomial L)) (d q H U D:ℕ)
   (hf:mixed q F≤ H) (hg:mixed q G≤ H+D) (hu:H≤ U) (j a:ℕ):
   (((resultant F G 1 d).coeff j).coeff a).natDegree≤(d+1)*U+D:=by
@@ -152,18 +151,18 @@ private theorem resultant_seed_bound {L:Type} [Field L] [CharP L 2]
  have ne:p.coeff p.natDegree≠0:=by
   rw[coeff_natDegree]
   exact leadingCoeff_ne_zero.mpr zero
- have hh:=B6402RegularSystem.resultant_weight F G q H (H+D) d hf hg a j p.natDegree ne
+ have hh:=ubo.uv9 F G q H (H+D) d hf hg a j p.natDegree ne
  simp only[zero_mul,zero_add,one_mul] at hh
  have hb:p.natDegree≤(d+1)*H+D:=by
   rw[Nat.add_mul,one_mul]
   clear * - hh
   omega
  exact hb.trans (Nat.add_le_add_right (Nat.mul_le_mul_left _ hu) _)
-private theorem ark_below_limit {q:ℕ} (hq:q=1∨q=2):
+private theorem uApG {q:ℕ} (hq:q=1∨q=2):
   (if q=1 then (3000000000000000000:ℚ) else 3000000000000000000)<3001000000000000000:=by
  rcases hq with rfl | rfl<;>decide +kernel
-attribute [local irreducible] B6407HybridP64.arklibBoundPowQ Polynomial.resultant in
-private theorem ark_from_uniform_budget {u₀ u₁:I→K} {q:ℕ} (qpos:1≤ q)
+attribute [local irreducible] ubx.uhQ Polynomial.resultant in
+private theorem uApH {u₀ u₁:I→K} {q:ℕ} (qpos:1≤ q)
   (f:Model u₀ u₁ q) (seed:wYZ q f.F≤1902)
   (μ σ weight delayCap wfCap:ℕ) (hi:f.WF≤ wfCap) (hs:1≤σ)
   (wc:q*(weight/(wY-1))≤ delayCap+1) (mc:q*(σ+2*μ)≤ delayCap+1)
@@ -175,29 +174,29 @@ private theorem ark_from_uniform_budget {u₀ u₁:I→K} {q:ℕ} (qpos:1≤ q)
   (S:Finset K) (P:K→K[X]) (Az:K→Finset I)
   (deg: ∀ z∈S,(P z).natDegree≤ wY) (many: ∀ z∈S,A≤(Az z).card)
   (agree: ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
-  (onF: ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
-  (bad: ∀ z∈S,BadOn6407 u₀ u₁ (Az z)):
+  (onF: ∀ z∈S,evalContact (ubu f.F z) (P z)=0)
+  (bad: ∀ z∈S,ufs u₀ u₁ (Az z)):
   let β:=(weight+σ*(wfCap-(wY-1)))/wY
   let cap:=(σ+1)*(1902+q)+delayCap
-  (S.card:ℚ)≤max (cap:ℚ) (B6410HybridP64.arklibBoundPowQ q β cap):=by
+  (S.card:ℚ)≤max (cap:ℚ) (u1T.uhQ q β cap):=by
  classical
  let H:=mixed q f.F
  let T:=H+delayCap
- have hH:H≤1902+q:=(at_most_input q f.F).trans (by rw[f.slope,mul_one];omega)
+ have hH:H≤1902+q:=(uADo q f.F).trans (by rw[f.slope,mul_one];omega)
  have ht:H≤ T:=Nat.le_add_right _ _
  have tsub:T-H=delayCap:=by omega
  have capW:q*(weight/(wY-1))≤ T-H+1:=by rwa [tsub]
  have capM i:q*(σ+2*mult μ 0 (f.k i))≤ T-H+1:=by
   simpa only [tsub,mult,Nat.sub_zero,Nat.mul_zero,Nat.add_zero] using mc
  have rootLoad:(weight:ℤ)<(2*(μ:ℤ)+3*0)*A-0*(0-(-5*(N:ℤ))):=by simpa only [mul_zero,zero_mul,add_zero,sub_zero] using load
- obtain ⟨G,proper,gW,gT,_,each⟩:=resultant_for_slot (W:=weight) (s:=σ) (m:=μ) (d:=0) (A:=A)
+ obtain ⟨G,proper,gW,gT,_,each⟩:=uBEs (W:=weight) (s:=σ) (m:=μ) (d:=0) (A:=A)
   (by decide:1< wY) hs ht (Nat.zero_le μ)
-  BinaryIRSProfile.domain (linePow u₀ u₁ q) (B6407HybridP64.linePow_natDegree_le u₀ u₁ q)
+  BinaryIRSProfile.domain (linePow u₀ u₁ q) (ubx.ugF u₀ u₁ q)
   f.k f.fc f.F f.eq f.fw rfl f.slope f.invariant f.irreducible f.lifted f.ord f.exactOrd
   capW capM budget 0 (-5*(N:ℤ)) (N:ℤ) rootLoad
  let R:=resultant f.F G 1 σ
- have original:=weightedSupportDegree_resultant_le f.F G wY f.WF weight 1 σ f.fw.le gW (by simpa using f.lower)
- have within:weightedSupportDegree R wY≤weight+σ*(f.WF-(wY-1)):=by
+ have original:=uu4 f.F G wY f.WF weight 1 σ f.fw.le gW (by simpa using f.lower)
+ have within:ubm R wY≤weight+σ*(f.WF-(wY-1)):=by
   simpa only [R,Nat.one_mul] using original
  have room:=within.trans
   (Nat.add_le_add_left (Nat.mul_le_mul_left σ (Nat.sub_le_sub_right hi (wY-1))) weight)
@@ -205,67 +204,67 @@ private theorem ark_from_uniform_budget {u₀ u₁:I→K} {q:ℕ} (qpos:1≤ q)
   have rcoeff:R.coeff R.natDegree≠0:=by
    rw[coeff_natDegree]
    exact leadingCoeff_ne_zero.mpr proper
-  have wr:=coeffWeight_le_of_ne R wY R.natDegree rcoeff
+  have wr:=ukg R wY R.natDegree rcoeff
   apply (Nat.le_div_iff_mul_le (by decide:0< wY)).mpr
   rw[Nat.mul_comm]
   exact (Nat.le_add_left _ _).trans (wr.trans room)
  have capR j a:((R.coeff j).coeff a).natDegree≤(σ+1)*(1902+q)+delayCap:=
-  resultant_seed_bound f.F G σ q H (1902+q) delayCap le_rfl gT hH j a
+  uAlJ f.F G σ q H (1902+q) delayCap le_rfl gT hH j a
  have van z (hz:z∈S):triEval R z (P z)=0:=by
-  obtain ⟨low,upper⟩:=charge_window f.k (Az z)
+  obtain ⟨low,upper⟩:=uAaa f.k (Az z)
   exact (each z (P z) (Az z) (deg z hz) (many z hz)
-   (fun i hi=> by simpa only [B6407HybridP64.eval_linePow] using agree z hz i hi)
+   (fun i hi=> by simpa only [ubx.udz] using agree z hz i hi)
    (onF z hz) low upper).1
- exact B6410HybridP64.card_le_of_biPoly_pow u₀ u₁ q qpos R _ _ proper rb capR
+ exact u1T.un4 u₀ u₁ q qpos R _ _ proper rb capR
   S P Az deg van many agree bad
-theorem high_factor {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
+theorem uCNr {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   (f:Model u₀ u₁ q) (seed:wYZ q f.F≤1902)
   (lo:5242874≤ f.WF) (hi:f.WF≤5872020) (high:124*q+1≤ mixed q f.F)
   (S:Finset K) (P:K→K[X]) (Az:K→Finset I)
   (deg: ∀ z∈S,(P z).natDegree≤ wY) (many: ∀ z∈S,A≤(Az z).card)
   (agree: ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
-  (onF: ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
-  (bad: ∀ z∈S,BadOn6407 u₀ u₁ (Az z)):
+  (onF: ∀ z∈S,evalContact (ubu f.F z) (P z)=0)
+  (bad: ∀ z∈S,ufs u₀ u₁ (Az z)):
   S.card<3001000000000000000:=by
  have qpos:1≤ q:=by clear * - hq;omega
- have hk i:=BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
- have budget:=interpolation_budget hq high lo f.k hk
+ have hk i:=BinaryOrderCap.uv1 (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
+ have budget:=uCPU hq high lo f.k hk
  have wc:q*(W/(wY-1))≤ delay q+1:=
   (Nat.mul_le_mul_left q (le_max_left _ _)).trans (Nat.le_succ _)
  have mc:q*(s+2*m)≤ delay q+1:=
   (Nat.mul_le_mul_left q (le_max_right _ _)).trans (Nat.le_succ _)
  apply (Nat.cast_lt (α:=ℚ)).mp
- refine lt_of_le_of_lt ?_ (ark_below_limit hq)
- refine le_trans ?_ (ark_ceiling hq)
- exact ark_from_uniform_budget qpos f seed m s W (delay q) maxWF hi (by decide) wc mc
+ refine lt_of_le_of_lt ?_ (uApG hq)
+ refine le_trans ?_ (uARk hq)
+ exact uApH qpos f seed m s W (delay q) maxWF hi (by decide) wc mc
   (by decide +kernel) budget S P Az deg many agree onF bad
 def bandSurplus (v₀ w₀ q H:ℕ):ℤ:=
  sourceSize wY W s q (H+delay q)-sourceSize wY (W-w₀) (s-1) q (delay q)-
   ((N:ℤ)-(v₀:ℤ))*(localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q))-
   (v₀:ℤ)*(localSize m s q (H+delay q)-localSize (m-3) (s-1) q (delay q))
-private def rebate53 (q:ℕ):ℤ:=if q=1 then 50066573 else 100029810
+private def umX (q:ℕ):ℤ:=if q=1 then 50066573 else 100029810
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 7200
-private theorem sparse_scalar53 {q H:ℕ} (v₀ w₀ h₀:ℕ) (r₀:ℤ) (start:0<bandSurplus v₀ w₀ q ((h₀*q+1))+(r₀:ℤ)*rebate53 q)
+private theorem uAmH {q H:ℕ} (v₀ w₀ h₀:ℕ) (r₀:ℤ) (start:0<bandSurplus v₀ w₀ q ((h₀*q+1))+(r₀:ℤ)*umX q)
   (hq:q=1∨q=2) (high:(h₀*q+1)≤ H):
-  0< bandSurplus v₀ w₀ q H+(r₀:ℤ)*rebate53 q:=by
- let slope:ℤ:=(varsKerDExact wY W s:ℤ)-(N:ℤ)*rankKerD m s
- have nonnegative:0≤ slope:=by dsimp only[slope];rw[globalCost69_0.1,localCost69_0.1];decide +kernel
- have changeH:bandSurplus v₀ w₀ q H+(r₀:ℤ)*rebate53 q=bandSurplus v₀ w₀ q ((h₀*q+1))+(r₀:ℤ)*rebate53 q+slope*((H:ℤ)-((h₀*q+1):ℕ)):=by
+  0< bandSurplus v₀ w₀ q H+(r₀:ℤ)*umX q:=by
+ let slope:ℤ:=(udw wY W s:ℤ)-(N:ℤ)*rankKerD m s
+ have nonnegative:0≤ slope:=by dsimp only[slope];rw[unD.1,unE.1];decide +kernel
+ have changeH:bandSurplus v₀ w₀ q H+(r₀:ℤ)*umX q=bandSurplus v₀ w₀ q ((h₀*q+1))+(r₀:ℤ)*umX q+slope*((H:ℤ)-((h₀*q+1):ℕ)):=by
   unfold bandSurplus slope sourceSize localSize
   push_cast
   ring
  rw[changeH]
  exact add_pos_of_pos_of_nonneg start
   (mul_nonneg nonnegative (sub_nonneg.mpr (by exact_mod_cast high)))
-private theorem local_price53 {q j:ℕ} (hq:q=1∨q=2) (hj:j≤3):
+private theorem uAh3 {q j:ℕ} (hq:q=1∨q=2) (hj:j≤3):
   localSize (m-2) (s-1) q (delay q)-localSize (m-j) (s-1) q (delay q) ≤
-   (if j=3 then rebate53 q else 0)
-   - (if j=0 then 2*rebate53 q else 0)-(if j=1 then rebate53 q else 0):=by
+   (if j=3 then umX q else 0)
+   - (if j=0 then 2*umX q else 0)-(if j=1 then umX q else 0):=by
  rcases hq with rfl|rfl<;>interval_cases j<;>
-  simp only[localSize,localCost69_1.1,localCost69_1.2,localCost69_2.1,localCost69_2.2,localCost69_3.1,localCost69_3.2,localCost69_4.1,localCost69_4.2] <;> decide +kernel
-private theorem interpolation53 {q H WF:ℕ} (r₀:ℤ) (w₀:ℕ)
-  (start:0<bandSurplus 0 w₀ q (40*q+1)+(r₀:ℤ)*rebate53 q)
+  simp only[localSize,u7i.1,u7i.2,u7j.1,u7j.2,ump.1,ump.2,umL.1,umL.2] <;> decide +kernel
+private theorem uw2 {q H WF:ℕ} (r₀:ℤ) (w₀:ℕ)
+  (start:0<bandSurplus 0 w₀ q (40*q+1)+(r₀:ℤ)*umX q)
   (hq:q=1∨q=2) (high:40*q+1≤ H) (wf:w₀≤ WF) (k:I→ℕ) (hk:∀ i,k i≤3)
   (short:r₀+((Finset.univ.filter fun i=> k i=3).card:ℤ)≤
    2*((Finset.univ.filter fun i=> k i=0).card:ℤ)+(Finset.univ.filter fun i=> k i=1).card):
@@ -276,12 +275,12 @@ private theorem interpolation53 {q H WF:ℕ} (r₀:ℤ) (w₀:ℕ)
  have mi (i:I):mult m 0 (k i)=m:=by simp[mult]
  simp only[ht,mi]
  let a:=localSize m s q (H+delay q)-localSize (m-2) (s-1) q (delay q)
- let c:=rebate53 q
+ let c:=umX q
  have cp:0≤c:=by rcases hq with rfl|rfl<;>decide +kernel
  have site (i:I):
    localSize m s q (H+delay q)-localSize (m-k i) (s-1) q (delay q)≤
     a+(if k i=3 then c else 0)-(if k i=0 then 2*c else 0)-(if k i=1 then c else 0):=by
-  have hh:=local_price53 hq (hk i)
+  have hh:=uAh3 hq (hk i)
   dsimp only[a,c]
   linarith only[hh]
  have total:=Finset.sum_le_sum (s:=(Finset.univ:Finset I)) (fun i (_:i∈(Finset.univ:Finset I))=> site i)
@@ -297,90 +296,96 @@ private theorem interpolation53 {q H WF:ℕ} (r₀:ℤ) (w₀:ℕ)
  have fcap:q*((W-w₀)/(wY-1))≤ delay q+1:=
   ((Nat.mul_le_mul_left q (Nat.div_le_div_right (Nat.sub_le W w₀))).trans
    (Nat.mul_le_mul_left q (le_max_left _ _))).trans (Nat.le_succ _)
- have cofactor:=source_mono (w:=wY) (xWt:=W-WF) (yWt:=W-w₀) (d:=s-1) (q:=q) (T:=delay q)
+ have cofactor:=uAXM (w:=wY) (xWt:=W-WF) (yWt:=W-w₀) (d:=s-1) (q:=q) (T:=delay q)
   (by decide) (Nat.sub_le_sub_left wf W) fcap
- have surplus:=sparse_scalar53 0 w₀ 40 r₀ start hq high
+ have surplus:=uAmH 0 w₀ 40 r₀ start hq high
  unfold bandSurplus at surplus
  dsimp only[a,c] at bound
  push_cast at surplus
  linarith only[bound,cofactor,surplus]
-private theorem band73_0 {q:ℕ} (hq:q=1∨q=2):
-  0<bandSurplus 0 5242874 q (40*q+1)+(100362:ℤ)*rebate53 q:=by
- simp only[bandSurplus,sourceSize,localSize,globalCost69_0.1,globalCost69_0.2,globalCost69_1.1,globalCost69_1.2,localCost69_0.1,localCost69_0.2,localCost69_3.1,localCost69_3.2,localCost69_4.1,localCost69_4.2]
+private theorem uAZw {q:ℕ} (hq:q=1∨q=2):
+  0<bandSurplus 0 5242874 q (40*q+1)+(103493:ℤ)*umX q:=by
+ simp only[bandSurplus,sourceSize,localSize,unD.1,unD.2,u7O.1,u7O.2,unE.1,unE.2,ump.1,ump.2,umL.1,umL.2]
  rcases hq with rfl | rfl<;>decide +kernel
-private theorem band73_1 {q:ℕ} (hq:q=1∨q=2):
-  0<bandSurplus 0 5279030 q (40*q+1)+(79393:ℤ)*rebate53 q:=by
- simp only[bandSurplus,sourceSize,localSize,globalCost69_0.1,globalCost69_0.2,globalCost69_2.1,globalCost69_2.2,localCost69_0.1,localCost69_0.2,localCost69_3.1,localCost69_3.2,localCost69_4.1,localCost69_4.2]
+private theorem uBUf {q:ℕ} (hq:q=1∨q=2):
+  0<bandSurplus 0 5272529 q (40*q+1)+(86294:ℤ)*umX q:=by
+ simp only[bandSurplus,sourceSize,localSize,unD.1,unD.2,uAzP.1,uAzP.2,unE.1,unE.2,ump.1,ump.2,umL.1,umL.2]
  rcases hq with rfl | rfl<;>decide +kernel
-private theorem band73_2 {q:ℕ} (hq:q=1∨q=2):
-  0<bandSurplus 0 5320968 q (40*q+1)+(55071:ℤ)*rebate53 q:=by
- simp only[bandSurplus,sourceSize,localSize,globalCost69_0.1,globalCost69_0.2,globalCost69_3.1,globalCost69_3.2,localCost69_0.1,localCost69_0.2,localCost69_3.1,localCost69_3.2,localCost69_4.1,localCost69_4.2]
+private theorem uBUg {q:ℕ} (hq:q=1∨q=2):
+  0<bandSurplus 0 5306927 q (40*q+1)+(66345:ℤ)*umX q:=by
+ simp only[bandSurplus,sourceSize,localSize,unD.1,unD.2,uAzQ.1,uAzQ.2,unE.1,unE.2,ump.1,ump.2,umL.1,umL.2]
  rcases hq with rfl | rfl<;>decide +kernel
-private theorem band73_3 {q:ℕ} (hq:q=1∨q=2):
-  0<bandSurplus 0 5369612 q (40*q+1)+(26859:ℤ)*rebate53 q:=by
- simp only[bandSurplus,sourceSize,localSize,globalCost69_0.1,globalCost69_0.2,globalCost69_4.1,globalCost69_4.2,localCost69_0.1,localCost69_0.2,localCost69_3.1,localCost69_3.2,localCost69_4.1,localCost69_4.2]
+private theorem uBUh {q:ℕ} (hq:q=1∨q=2):
+  0<bandSurplus 0 5346825 q (40*q+1)+(43206:ℤ)*umX q:=by
+ simp only[bandSurplus,sourceSize,localSize,unD.1,unD.2,uAzR.1,uAzR.2,unE.1,unE.2,ump.1,ump.2,umL.1,umL.2]
  rcases hq with rfl | rfl<;>decide +kernel
-private theorem band73_4 {q:ℕ} (hq:q=1∨q=2):
-  0<bandSurplus 0 5426036 q (40*q+1)+(-5864:ℤ)*rebate53 q:=by
- simp only[bandSurplus,sourceSize,localSize,globalCost69_0.1,globalCost69_0.2,globalCost69_5.1,globalCost69_5.2,localCost69_0.1,localCost69_0.2,localCost69_3.1,localCost69_3.2,localCost69_4.1,localCost69_4.2]
+private theorem uBUi {q:ℕ} (hq:q=1∨q=2):
+  0<bandSurplus 0 5393103 q (40*q+1)+(16366:ℤ)*umX q:=by
+ simp only[bandSurplus,sourceSize,localSize,unD.1,unD.2,uAzS.1,uAzS.2,unE.1,unE.2,ump.1,ump.2,umL.1,umL.2]
  rcases hq with rfl | rfl<;>decide +kernel
-private theorem band73_5 {q:ℕ} (hq:q=1∨q=2):
-  0<bandSurplus 0 5491482 q (40*q+1)+(-43820:ℤ)*rebate53 q:=by
- simp only[bandSurplus,sourceSize,localSize,globalCost69_0.1,globalCost69_0.2,globalCost69_6.1,globalCost69_6.2,localCost69_0.1,localCost69_0.2,localCost69_3.1,localCost69_3.2,localCost69_4.1,localCost69_4.2]
+private theorem uBUj {q:ℕ} (hq:q=1∨q=2):
+  0<bandSurplus 0 5446783 q (40*q+1)+(-14765:ℤ)*umX q:=by
+ simp only[bandSurplus,sourceSize,localSize,unD.1,unD.2,uAzT.1,uAzT.2,unE.1,unE.2,ump.1,ump.2,umL.1,umL.2]
  rcases hq with rfl | rfl<;>decide +kernel
-private theorem band73_6 {q:ℕ} (hq:q=1∨q=2):
-  0<bandSurplus 0 5567394 q (40*q+1)+(-87845:ℤ)*rebate53 q:=by
- simp only[bandSurplus,sourceSize,localSize,globalCost69_0.1,globalCost69_0.2,globalCost69_7.1,globalCost69_7.2,localCost69_0.1,localCost69_0.2,localCost69_3.1,localCost69_3.2,localCost69_4.1,localCost69_4.2]
+private theorem uBUk {q:ℕ} (hq:q=1∨q=2):
+  0<bandSurplus 0 5509045 q (40*q+1)+(-50874:ℤ)*umX q:=by
+ simp only[bandSurplus,sourceSize,localSize,unD.1,unD.2,uAzU.1,uAzU.2,unE.1,unE.2,ump.1,ump.2,umL.1,umL.2]
  rcases hq with rfl | rfl<;>decide +kernel
-private theorem band73_7 {q:ℕ} (hq:q=1∨q=2):
-  0<bandSurplus 0 5655444 q (40*q+1)+(-138909:ℤ)*rebate53 q:=by
- simp only[bandSurplus,sourceSize,localSize,globalCost69_0.1,globalCost69_0.2,globalCost69_8.1,globalCost69_8.2,localCost69_0.1,localCost69_0.2,localCost69_3.1,localCost69_3.2,localCost69_4.1,localCost69_4.2]
+private theorem uBUl {q:ℕ} (hq:q=1∨q=2):
+  0<bandSurplus 0 5581263 q (40*q+1)+(-92757:ℤ)*umX q:=by
+ simp only[bandSurplus,sourceSize,localSize,unD.1,unD.2,uAzV.1,uAzV.2,unE.1,unE.2,ump.1,ump.2,umL.1,umL.2]
  rcases hq with rfl | rfl<;>decide +kernel
-private theorem band73_8 {q:ℕ} (hq:q=1∨q=2):
-  0<bandSurplus 0 5757572 q (40*q+1)+(-198138:ℤ)*rebate53 q:=by
- simp only[bandSurplus,sourceSize,localSize,globalCost69_0.1,globalCost69_0.2,globalCost69_9.1,globalCost69_9.2,localCost69_0.1,localCost69_0.2,localCost69_3.1,localCost69_3.2,localCost69_4.1,localCost69_4.2]
+private theorem uBUm {q:ℕ} (hq:q=1∨q=2):
+  0<bandSurplus 0 5665029 q (40*q+1)+(-141337:ℤ)*umX q:=by
+ simp only[bandSurplus,sourceSize,localSize,unD.1,unD.2,uAzW.1,uAzW.2,unE.1,unE.2,ump.1,ump.2,umL.1,umL.2]
  rcases hq with rfl | rfl<;>decide +kernel
-theorem high_factor_of_low_orders60 {u₀ u₁:I→K} {q:ℕ}
+private theorem uBUn {q:ℕ} (hq:q=1∨q=2):
+  0<bandSurplus 0 5762189 q (40*q+1)+(-197685:ℤ)*umX q:=by
+ simp only[bandSurplus,sourceSize,localSize,unD.1,unD.2,uAzO.1,uAzO.2,unE.1,unE.2,ump.1,ump.2,umL.1,umL.2]
+ rcases hq with rfl | rfl<;>decide +kernel
+theorem uCNs {u₀ u₁:I→K} {q:ℕ}
   (hq:q=1∨q=2)
   (f:Model u₀ u₁ q) (seed:wYZ q f.F≤1902)
   (lo:5242874≤ f.WF) (hi:f.WF≤5872020) (high:(40*q+1)≤ mixed q f.F)
-  (short:236880+2*(Finset.univ.filter fun i=> f.k i=3).card≤ f.WF-5242874+4*(Finset.univ.filter fun i=> f.k i=0).card+
+  (short:236640+2*(Finset.univ.filter fun i=> f.k i=3).card≤ f.WF-5242874+4*(Finset.univ.filter fun i=> f.k i=0).card+
    2*(Finset.univ.filter fun i=> f.k i=1).card)
   (S:Finset K) (P:K→K[X]) (Az:K→Finset I)
   (deg: ∀ z∈S,(P z).natDegree≤ wY) (many: ∀ z∈S,A≤(Az z).card)
   (agree: ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
-  (onF: ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
-  (bad: ∀ z∈S,BadOn6407 u₀ u₁ (Az z)):
+  (onF: ∀ z∈S,evalContact (ubu f.F z) (P z)=0)
+  (bad: ∀ z∈S,ufs u₀ u₁ (Az z)):
   S.card<3001000000000000000:=by
  have qpos:1≤ q:=by omega
- have hk i:=BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
+ have hk i:=BinaryOrderCap.uv1 (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
  have budget :
   (∑ i,(localSize (mult m 0 (f.k i)) s q (mixed q f.F+delay q)-
    localSize (mult m 0 (f.k i)-f.k i) (s-1) q (mixed q f.F+delay q-mixed q f.F)))<
    sourceSize wY W s q (mixed q f.F+delay q)-sourceSize wY (W-f.WF) (s-1) q (mixed q f.F+delay q-mixed q f.F):=by
-  by_cases h0:f.WF<5279030
-  ·exact interpolation53 (100362) 5242874 (band73_0 hq) hq high (by omega) f.k hk (by omega)
-  by_cases h1:f.WF<5320968
-  ·exact interpolation53 (79393) 5279030 (band73_1 hq) hq high (by omega) f.k hk (by omega)
-  by_cases h2:f.WF<5369612
-  ·exact interpolation53 (55071) 5320968 (band73_2 hq) hq high (by omega) f.k hk (by omega)
-  by_cases h3:f.WF<5426036
-  ·exact interpolation53 (26859) 5369612 (band73_3 hq) hq high (by omega) f.k hk (by omega)
-  by_cases h4:f.WF<5491482
-  ·exact interpolation53 (-5864) 5426036 (band73_4 hq) hq high (by omega) f.k hk (by omega)
-  by_cases h5:f.WF<5567394
-  ·exact interpolation53 (-43820) 5491482 (band73_5 hq) hq high (by omega) f.k hk (by omega)
-  by_cases h6:f.WF<5655444
-  ·exact interpolation53 (-87845) 5567394 (band73_6 hq) hq high (by omega) f.k hk (by omega)
-  by_cases h7:f.WF<5757572
-  ·exact interpolation53 (-138909) 5655444 (band73_7 hq) hq high (by omega) f.k hk (by omega)
-  exact interpolation53 (-198138) 5757572 (band73_8 hq) hq high (by omega) f.k hk (by omega)
+  by_cases h0:f.WF<5272529
+  ·exact uw2 (103493) 5242874 (uAZw hq) hq high (by omega) f.k hk (by omega)
+  by_cases h1:f.WF<5306927
+  ·exact uw2 (86294) 5272529 (uBUf hq) hq high (by omega) f.k hk (by omega)
+  by_cases h2:f.WF<5346825
+  ·exact uw2 (66345) 5306927 (uBUg hq) hq high (by omega) f.k hk (by omega)
+  by_cases h3:f.WF<5393103
+  ·exact uw2 (43206) 5346825 (uBUh hq) hq high (by omega) f.k hk (by omega)
+  by_cases h4:f.WF<5446783
+  ·exact uw2 (16366) 5393103 (uBUi hq) hq high (by omega) f.k hk (by omega)
+  by_cases h5:f.WF<5509045
+  ·exact uw2 (-14765) 5446783 (uBUj hq) hq high (by omega) f.k hk (by omega)
+  by_cases h6:f.WF<5581263
+  ·exact uw2 (-50874) 5509045 (uBUk hq) hq high (by omega) f.k hk (by omega)
+  by_cases h7:f.WF<5665029
+  ·exact uw2 (-92757) 5581263 (uBUl hq) hq high (by omega) f.k hk (by omega)
+  by_cases h8:f.WF<5762189
+  ·exact uw2 (-141337) 5665029 (uBUm hq) hq high (by omega) f.k hk (by omega)
+  exact uw2 (-197685) 5762189 (uBUn hq) hq high (by omega) f.k hk (by omega)
  have wc:q*(W/(wY-1))≤ delay q+1:=
   (Nat.mul_le_mul_left q (le_max_left _ _)).trans (Nat.le_succ _)
  have mc:q*(s+2*m)≤ delay q+1:=
   (Nat.mul_le_mul_left q (le_max_right _ _)).trans (Nat.le_succ _)
  apply (Nat.cast_lt (α:=ℚ)).mp
- refine lt_of_le_of_lt ?_ (ark_below_limit hq)
- refine le_trans ?_ (ark_ceiling hq)
- exact ark_from_uniform_budget qpos f seed m s W (delay q) maxWF hi (by decide) wc mc
+ refine lt_of_le_of_lt ?_ (uApG hq)
+ refine le_trans ?_ (uARk hq)
+ exact uApH qpos f seed m s W (delay q) maxWF hi (by decide) wc mc
   (by decide +kernel) budget S P Az deg many agree onF bad

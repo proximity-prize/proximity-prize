@@ -1,14 +1,14 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionCuts6430
 import Mathlib.Tactic.IntervalCases
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 6800
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ:ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
 section
-theorem row47E1 (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
+theorem uDIY (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   (bs:0≤b∧b ≤ i) (at_node:e=1 → y=(if 0<g then 1 else 0))
   (rel:l≤2*Z-o) (par:l%2=y) (z0:0≤Z)
   (boost:b=1 → a=0 → m+1≤k+2*i)
@@ -90,7 +90,7 @@ theorem row47E1 (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
  grind (liaSteps:=8500) (splits:=40) -ring
 end
 section
-theorem row47E2 (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
+theorem uBFH (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   (bs:0≤b∧b ≤ i) (at_node:e=1 → y=(if 0<g then 1 else 0))
   (rel:l≤2*Z-o) (par:l%2=y) (z0:0≤Z)
   (boost:b=1 → a=0 → m+1≤k+2*i)

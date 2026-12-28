@@ -1,13 +1,13 @@
 import ProximityPrize.SubmissionBinaryLower.AbRank60
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ub2
+open Polynomial ucn ubl ubi ubY ubY.ubN
+open ueP ucP udk uef uby
+open ucF (ueT)
+open ubY.ubh uee ucB uea
+open ueD
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxHeartbeats 1950000
@@ -16,26 +16,24 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-variable {D:KerD45Data}
+variable {D:ubN}
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1300000
-namespace Family47
+namespace ubr
 open Matrix
-variable {S:Finset K} {q:ℕ} {f:Family47 S q}
+variable {S:Finset K} {q:ℕ} {f:ubr S q}
 noncomputable section
-namespace Span47
-variable {s:f.Span47}
+namespace udK
+variable {s:f.udK}
 namespace Square
 variable (g:s.Square) {r:f.Rich} (p:Parts (s:=s) r)
-open B6407NativeLabelAssembly
+open ucb
 namespace Batch
 variable {F:Type*} [Field F] [CharP F 2] [IsAlgClosed F] {i:K →+* F}
 variable {g:s.Square} {p:Parts (s:=s) r} (b:Batch g p i)
-namespace Five65
+namespace uzv
 set_option maxHeartbeats 2500000
-/-- A pencil has at most one exceptional label on which its degree
-drops. On the others remove the common divisor against a fixed test. -/
-theorem factor_degree {a b R:K[X]} (cp:IsCoprime a b)
+theorem uAus {a b R:K[X]} (cp:IsCoprime a b)
   (hq:q=1∨q=2) (size:23900≤S.card) (rn:R≠0) (rd:R.natDegree≤3500000)
   {u:ℕ} (div:∀z∈S,a+C (z^q)*b=0∨∃L:K[X],L≠0∧L.natDegree≤u∧a+C (z^q)*b∣R*L):
   a.natDegree≤u+150∧b.natDegree≤u+150:=by
@@ -86,8 +84,7 @@ theorem factor_degree {a b R:K[X]} (cp:IsCoprime a b)
  have x:=natDegree_mul_le (p:=C (z^q)) (q:=b)
  rw[natDegree_C] at x
  omega
-
-theorem pencil_degree {a b A B C₀ D E:K[X]} (cp:IsCoprime a b)
+theorem uCn0 {a b A B C₀ D E:K[X]} (cp:IsCoprime a b)
   (hq:q=1∨q=2) (size:23900≤S.card)
   (small:∀Q∈([A,B,C₀,D,E]:List K[X]),Q.natDegree≤700000)
   (fac:∀z:K,a+C (z^q)*b∣A+C (z^q)*B)
@@ -108,7 +105,7 @@ theorem pencil_degree {a b A B C₀ D E:K[X]} (cp:IsCoprime a b)
   linear_combination -((C (z^q)*B)^2*B^2*D+(C (z^q)*B)^4*E+
     A^2*(C (z^q)*B)^2*E)*CharTwo.two_eq_zero (R:=K[X])
  by_cases rn:R=0
- ·apply factor_degree cp hq size (pow_ne_zero 4 bn) (by rw[natDegree_pow];omega)
+ ·apply uAus cp hq size (pow_ne_zero 4 bn) (by rw[natDegree_pow];omega)
   intro z hz
   obtain ⟨L,M,ln,mn,ld,md,e⟩:=rel z hz
   by_cases n:A+C (z^q)*B=0
@@ -132,7 +129,7 @@ theorem pencil_degree {a b A B C₀ D E:K[X]} (cp:IsCoprime a b)
    rw[natDegree_pow,natDegree_pow] at h
    omega
   ·apply natDegree_mul_le.trans;rw[natDegree_pow];omega
- apply factor_degree cp hq size rn rd
+ apply uAus cp hq size rn rd
  intro z hz
  obtain ⟨L,M,ln,mn,ld,md,e⟩:=rel z hz
  right
@@ -140,7 +137,6 @@ theorem pencil_degree {a b A B C₀ D E:K[X]} (cp:IsCoprime a b)
  rw[test z,add_mul,mul_comm (B^4*_),←mul_assoc,mul_comm L (B^4),mul_assoc,←e]
  exact dvd_add (dvd_mul_of_dvd_right (dvd_mul_right _ _) _)
    (dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (dvd_pow_self _ (by decide:2≠0)) _) _)
-
 abbrev Rows65:=Fin 4 → Fin 5 → K[X]
 def box (a:Rows65) (y:Fin 5→K[X]):Matrix (Fin 5) (Fin 5) K[X]:=
  Matrix.of (Fin.cons y a)
@@ -176,7 +172,6 @@ theorem cof_bound (a:Rows65) (width:Fin 5→ℕ)
  apply order
  intro i k
  simpa [box] using bounds i (j.succAbove k)
-
 theorem expense {t h₀ h₁ B₀ B₁:K[X]} (tn:t≠0)
  (d0:t∣(h₀+B₀)^2) (d1:t∣(h₁+B₁)^2)
  {A B C₀ D E:K[X]} (rel:t∣B*h₀+A*h₁)
@@ -206,7 +201,7 @@ theorem expense {t h₀ h₁ B₀ B₁:K[X]} (tn:t≠0)
  have eb:B=g*b:=(EuclideanDomain.mul_div_cancel' gn (GCDMonoid.gcd_dvd_right A B)).symm
  have cp:IsCoprime a b:=isCoprime_div_gcd_div_gcd bn
  have eq (z:K):A+C (z^q)*B=g*(a+C (z^q)*b):=by rw[mul_add,←ea,mul_left_comm g,←eb]
- obtain ⟨da,db⟩:=pencil_degree cp hq size small (fun z=>⟨g,(eq z).trans (mul_comm ..)⟩)
+ obtain ⟨da,db⟩:=uCn0 cp hq size small (fun z=>⟨g,(eq z).trans (mul_comm ..)⟩)
   (fun z h=> (mul_eq_zero.mp ((eq z).symm.trans h)).resolve_left gn) id bn
  have d:t∣(B*B₀+A*B₁)*(b*B₀+a*B₁):=by
   have d:=dvd_add (dvd_mul_of_dvd_left rel (b*h₀+a*h₁))
@@ -280,7 +275,7 @@ theorem close (a:Rows65) {t h₀ h₁ B₀ B₁ E G J:K[X]}
  (bounds:∀i j,(a i j).natDegree≤cap m u j)
  (test:∀z∈S,∃L M:K[X],L≠0∧M≠0∧L.natDegree≤u∧M.natDegree≤m∧
    rowrel t h₀ h₁ E G J (row M (C (z^q)) L (C (z^q)^4)))
- (mb:m≤280000) (ub:u≤51703)
+ (mb:m≤280000) (ub:u≤54032)
  (gap:m+3*u+max m u+2*w+150<t.natDegree):
  cof a 1*B₀+cof a 0*B₁=0:=by
  by_contra nz

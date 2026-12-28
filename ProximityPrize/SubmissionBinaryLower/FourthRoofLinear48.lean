@@ -1,13 +1,13 @@
 import ProximityPrize.SubmissionBinaryLower.PackOfFourthTVal47
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ub2
+open Polynomial ucn ubl ubi ubY ubY.ubN
+open ueP ucP udk uef uby
+open ucF (ueT)
+open ubY.ubh uee ucB uea
+open ueD
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxHeartbeats 1950000
@@ -16,16 +16,16 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-variable {D:KerD45Data}
+variable {D:ubN}
 attribute [local irreducible] Ndom
-open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
-open B6407Prefix
-namespace Family47
+open ucb ucZ ucK ubw
+open ucD
+namespace ubr
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
-variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
+variable {f:ubr S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 noncomputable section
 namespace LinearJet.Pencil.Reduced
-namespace Roof47
+namespace uez
 variable (v:p.Reduced)
 section
 def gap (z y:K):=LinearJet.x q z+LinearJet.x q y
@@ -37,7 +37,7 @@ theorem gapn (hq:q=1∨q=2) {y z:K} (ne:y≠z):gap (q:=q) y z≠0:=by
  unfold gap at t
  change (LinearJet.x q y+LinearJet.x q z)^2=0^2 at t
  rw[add_pow_char _ _ 2,zero_pow (by decide:2≠0)] at t
- apply (zc47_unit hq ne).ne_zero
+ apply (uoh hq ne).ne_zero
  rw[sub_eq_add_neg,CharTwo.neg_eq]
  exact t
 theorem gapd (z y:K):(gap (q:=q) z y).natDegree=0:=
@@ -181,9 +181,9 @@ theorem roof (X₀:Pin f w g P Az) (hq:q=1∨q=2) (u:p.FlatFamily):
  unfold L at k
  omega
 end
-end Roof47
+end uez
 end LinearJet.Pencil.Reduced
-namespace Anchor47
+namespace unc
 theorem swap (L:Finset K) (l:L.Nonempty) (M:ℕ)
   (ok:K→ K→ Prop) [∀z y,Decidable (ok z y)]
   (v:∀y∈L,∃V⊆L,L.card≤ V.card+M∧∀z∈V,ok z y):
@@ -208,7 +208,7 @@ theorem swap (L:Finset K) (l:L.Nonempty) (M:ℕ)
  exact ⟨z,hz,L.filter (fun y=>ok z y),Finset.filter_subset _ _,
   Nat.le_of_mul_le_mul_left e (Finset.card_pos.mpr l),fun _ h=>(Finset.mem_filter.mp h).2⟩
 def graph (w:f.Rich) (z:K):=f.a z*(w.P z)^4+f.H*f.b z*(w.P z)^2+f.c z
-theorem deg (w:f.Rich) (y:K) (hy:y∈S):(graph w y).natDegree≤4558478:=by
+theorem deg (w:f.Rich) (y:K) (hy:y∈S):(graph w y).natDegree≤4560790:=by
  apply (natDegree_add_le _ _).trans
  refine max_le ((natDegree_add_le _ _).trans (max_le ?_ ?_)) ((f.cd y hy).trans (by decide))
  ·apply natDegree_mul_le.trans
@@ -221,38 +221,38 @@ theorem deg (w:f.Rich) (y:K) (hy:y∈S):(graph w y).natDegree≤4558478:=by
   rw[natDegree_pow]
   have:=w.pd y hy
   omega
-end Anchor47
+end unc
 namespace LinearJet.Pencil.Reduced
 variable (v:p.Reduced)
-open Anchor47
+open unc
 structure Chosen {v:p.Reduced} {w:f.Rich} (u:v.Equiv w) (g:Model u₀ u₁ q) (B:K→ K[X]):Prop where
  rn:IsCoprime (p.r u.z) Ndom
  rt:IsCoprime (p.r u.z) v.t
  ra:IsCoprime (p.r u.z) j.A
- safe:Roof47.safe v g u.z
+ safe:uez.safe v g u.z
  cover: ∃U⊆u.V,u.V.card≤ U.card+55000000 ∧
-  ∀y∈U,IsCoprime (p.r u.z) (p.xh y*graph w y*B y)∧Roof47.safe v g y
-theorem choose_anchor47 (w:f.Rich) (wide:f.Wider) (hq:q=1∨q=2) (u:p.FlatFamily)
-  (pin:Pin f w g P Az) (pa:Span47.Param47 S 84 f.a) (B:K→ K[X]) (ok:∀y:K,p.Good y→ B y≠0∧(B y).natDegree≤40000000):
+  ∀y∈U,IsCoprime (p.r u.z) (p.xh y*graph w y*B y)∧uez.safe v g y
+theorem uBdV (w:f.Rich) (wide:f.Wider) (hq:q=1∨q=2) (u:p.FlatFamily)
+  (pin:Pin f w g P Az) (pa:udK.ueG S 84 f.a) (B:K→ K[X]) (ok:∀y:K,p.Good y→ B y≠0∧(B y).natDegree≤40000000):
   ∃e:v.Equiv w,Chosen e g B:=by
  have sz:=u.size
  have cost:=u.loss
  obtain ⟨x,hx⟩:=Finset.card_pos.mp (by omega:0< u.U.card)
  have nx:p.xh x≠0:=mul_ne_zero (j.hn x (u.good x hx).mem) (u.good x hx).rn
- obtain ⟨F₀,fsub,fsz,roof⟩:=Roof47.roof v pin hq u
+ obtain ⟨F₀,fsub,fsz,roof⟩:=uez.roof v pin hq u
  obtain ⟨W,subF,szW,cop⟩:=p.clean hq F₀ _ nx
  have sub:=subF.trans fsub
  have:=p.xhd (u.good x hx)
  have nn:Ndom≠0:=by
   intro e
-  simpa [e] using locator_degree
+  simpa [e] using udu
  obtain ⟨L,sl,szl,cl⟩:=p.clean hq W _ (mul_ne_zero nn (mul_ne_zero v.tn j.an))
  have td:=v.td wide (u.good x hx)
  have ad:=j.ad
- rw[natDegree_mul nn (mul_ne_zero v.tn j.an),natDegree_mul v.tn j.an,locator_degree] at szl
+ rw[natDegree_mul nn (mul_ne_zero v.tn j.an),natDegree_mul v.tn j.an,udu] at szl
  have lu:L⊆u.U:=sl.trans sub
  have lo (y:K) (hy:y∈L):
-   ∃W⊆L,L.card≤ W.card+(302202+4558478+40000000)∧∀z∈W,IsCoprime (p.r z) (p.xh y*graph w y*B y):=by
+   ∃W⊆L,L.card≤ W.card+(306586+4560790+40000000)∧∀z∈W,IsCoprime (p.r z) (p.xh y*graph w y*B y):=by
   have gh:=u.good y (lu hy)
   have xn:p.xh y≠0:=mul_ne_zero (j.hn y gh.mem) gh.rn
   have fn:graph w y≠0:=w.fn y gh.mem
@@ -260,9 +260,9 @@ theorem choose_anchor47 (w:f.Rich) (wide:f.Wider) (hq:q=1∨q=2) (u:p.FlatFamily
   obtain ⟨V,st,k,l⟩:=p.clean hq L _ (mul_ne_zero (mul_ne_zero xn fn) bn)
   rw[natDegree_mul (mul_ne_zero xn fn) bn,natDegree_mul xn fn] at k
   have:=p.xhd gh
-  have:=Anchor47.deg w y gh.mem
+  have:=unc.deg w y gh.mem
   exact ⟨V,st,by omega,l⟩
- obtain ⟨z,hzL,V,sv,szv,gv⟩:=Anchor47.swap L (Finset.card_pos.mp (by omega)) (302202+4558478+40000000)
+ obtain ⟨z,hzL,V,sv,szv,gv⟩:=unc.swap L (Finset.card_pos.mp (by omega)) (306586+4560790+40000000)
   (fun z y=> IsCoprime (p.r z) (p.xh y*graph w y*B y)) lo
  have hz':=sl hzL
  have hz:=sub hz'
@@ -318,7 +318,7 @@ theorem choose_anchor47 (w:f.Rich) (wide:f.Wider) (hq:q=1∨q=2) (u:p.FlatFamily
  by_contra n
  exact b.not_two a wide reg (ct y hy) n
 end LinearJet.Pencil.Reduced
-namespace Anchor47
+namespace unc
 theorem separate (R H:K[X]) (n:H≠0) (k:ℕ) (d:H.natDegree≤ k):
   ∃U V:K[X],H=U*V∧U∣R^k∧IsCoprime R V:=by
  induction k generalizing H with
@@ -327,7 +327,7 @@ theorem separate (R H:K[X]) (n:H≠0) (k:ℕ) (d:H.natDegree≤ k):
   obtain ⟨b,hb⟩:=isUnit_iff_exists_inv.mp u
   exact ⟨1,H,by simp,one_dvd _,0,b,by rw[zero_mul,zero_add,mul_comm,hb]⟩
  | succ k ih=>
-  obtain ⟨g,r,t,gn,c,er,et⟩:=Span47.split_pair (A:=R) (B:=H) (Or.inr n)
+  obtain ⟨g,r,t,gn,c,er,et⟩:=udK.split_pair (A:=R) (B:=H) (Or.inr n)
   by_cases h:g.natDegree=0
   ·obtain ⟨b,hb⟩:=isUnit_iff_exists_inv.mp ((unit47 gn).mpr h)
    have cp:IsCoprime g t:=⟨b,0,by rw[zero_mul,add_zero,mul_comm,hb]⟩
@@ -338,10 +338,10 @@ theorem separate (R H:K[X]) (n:H≠0) (k:ℕ) (d:H.natDegree≤ k):
    rw[et,natDegree_mul gn nt] at d
    obtain ⟨U,V,e,a,b⟩:=ih t nt (by omega)
    exact ⟨g*U,V,by rw[et,e,mul_assoc],by rw[pow_succ'];exact mul_dvd_mul ⟨r,er⟩ a,b⟩
-end Anchor47
+end unc
 namespace LinearJet.Pencil.Reduced.Equiv
 variable (u:v.Equiv w)
-open Anchor47
+open unc
 theorem movdivbig (x:Pin f w g P Az) {y:K} (hy:y∈u.V)
   (cop:IsCoprime (p.r u.z) (p.xh y)) {U:K[X]} (hu:U∣j.h u.z) (ur:U∣p.r u.z^98000):
   p.r u.z^20*U^9∣(x.d u.z u.hz.mem).D.ResY:=by
@@ -379,15 +379,15 @@ theorem hprofile (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B) {y:K} (hy:y�
  exact ((hc.mul_right ch.rt.pow_right).mul_right cop.of_mul_right_right).symm
 end LinearJet.Pencil.Reduced.Equiv
 end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+end ubr
+end ProximityPrize.SubmissionBinaryLower.ubQ.ub2
 end
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ub2
+open Polynomial ucn ubl ubi ubY ubY.ubN
+open ueP ucP udk uef uby
+open ucF (ueT)
+open ubY.ubh uee ucB uea
+open ueD
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxHeartbeats 1950000
@@ -396,18 +396,18 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-variable {D:KerD45Data}
+variable {D:ubN}
 attribute [local irreducible] Ndom
-open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
-open B6407Prefix
-namespace Family47
+open ucb ucZ ucK ubw
+open ucD
+namespace ubr
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
-variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
+variable {f:ubr S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 noncomputable section
 namespace LinearJet.Pencil.Reduced
-namespace Roof47
+namespace uez
 section
-theorem contact48 {M₀ M₁ M₂ A B C P₀ Q₀:K[X]} {W d ix w:ℕ}
+theorem uBhN {M₀ M₁ M₂ A B C P₀ Q₀:K[X]} {W d ix w:ℕ}
   (pn:P₀≠0) (qn:Q₀≠0) (pd:P₀.natDegree=d+w+ix) (qd:Q₀.natDegree=d)
   (md:M₀.natDegree≤ W)
   (ad:A.natDegree+4*(w+ix)+w≤ W+1)
@@ -464,7 +464,7 @@ theorem contact48 {M₀ M₁ M₂ A B C P₀ Q₀:K[X]} {W d ix w:ℕ}
  lia
 end
 section
-theorem solve48 {M₁ M₂ P₁ Q₁ P₂ Q₂:K[X]} {W d ix w:ℕ}
+theorem uDbQ {M₁ M₂ P₁ Q₁ P₂ Q₂:K[X]} {W d ix w:ℕ}
   (b:4*(w+ix)≤ W) (pd₁:P₁.natDegree=d+w+ix) (qd₁:Q₁.natDegree=d)
   (pd₂:P₂.natDegree=d+w+ix) (qd₂:Q₂.natDegree=d)
   (dn:P₁*Q₂+P₂*Q₁≠0) (dd:(P₁*Q₂+P₂*Q₁).natDegree=2*d+w+ix)
@@ -503,7 +503,7 @@ theorem solve48 {M₁ M₂ P₁ Q₁ P₂ Q₂:K[X]} {W d ix w:ℕ}
 end
 section
 variable (v:p.Reduced)
-theorem triangle48 (z y x:K):
+theorem uBPb (z y x:K):
   p.r y*v.t*v.u z x+v.u z y*(p.r x*v.t)=p.r z*v.t*v.u y x:=by
  have t:=show gap (q:=q) z y*p.r x+gap (q:=q) z x*p.r y=gap (q:=q) y x*p.r z by
   unfold gap LinearJet.Pencil.r
@@ -513,20 +513,20 @@ theorem triangle48 (z y x:K):
  unfold LinearJet.Pencil.Reduced.u
  linear_combination v.V*v.t*t
 variable {v}
-theorem corner48 (u:v.Equiv w) {y:K} (hy:y=u.z∨y∈u.V) (x:K):
+theorem uAsP (u:v.Equiv w) {y:K} (hy:y=u.z∨y∈u.V) (x:K):
   (j.h u.z^2*(p.r u.z*v.t)^6)*p.con w y (v.u y x) (p.r x*v.t)=
   (p.xh u.z*v.t^6*p.con w u.z (v.u u.z x) (p.r x*v.t))*(p.xh y*p.r y^4):=by
  rcases hy with rfl|hy
  ·unfold LinearJet.Pencil.xh
   ring
  have h:=u.pull y hy (v.u u.z x) (p.r x*v.t)
- rw[triangle48,p.con_mul] at h
+ rw[uBPb,p.con_mul] at h
  linear_combination h
-theorem crossing48 (u:v.Equiv w) {y x:K} (hy:y=u.z∨y∈u.V) (hx:x∈u.V):
+theorem uBjW (u:v.Equiv w) {y x:K} (hy:y=u.z∨y∈u.V) (hx:x∈u.V):
   (p.xh x*p.r x^4)*p.con w y (v.u y x) (p.r x*v.t)=
   (p.xh y*p.r y^4)*((p.r x*v.t)^6*w.M0 x):=by
- have q:=(corner48 u hy x)
- have r:=(corner48 u (Or.inr hx) x)
+ have q:=(uAsP u hy x)
+ have r:=(uAsP u (Or.inr hx) x)
  have xx:v.u x x=0:=by
   unfold LinearJet.Pencil.Reduced.u
   rw[CharTwo.add_self_eq_zero,zero_mul]
@@ -536,14 +536,14 @@ theorem crossing48 (u:v.Equiv w) {y x:K} (hy:y=u.z∨y∈u.V) (hx:x∈u.V):
  apply mul_left_cancel₀ (mul_ne_zero (pow_ne_zero 2 (j.hn u.z u.hz.mem))
   (pow_ne_zero 6 (mul_ne_zero u.hz.rn v.tn)))
  linear_combination (p.xh x*p.r x^4)*q-(p.xh y*p.r y^4)*r
-theorem crossing_cap48 (u:v.Equiv w) {y x:K} (hy:y=u.z∨y∈u.V) (hx:x∈u.V)
+theorem uAsk (u:v.Equiv w) {y x:K} (hy:y=u.z∨y∈u.V) (hx:x∈u.V)
   (yn:p.Good y) (sm:(p.r y).natDegree=(p.r x).natDegree)
   (hh:(j.h y).natDegree≤(j.h x).natDegree) (W:ℕ) (d:(w.M0 x).natDegree≤ W):
   (p.con w y (v.u y x) (p.r x*v.t)).natDegree ≤
    6*((p.r x).natDegree+v.t.natDegree)+W:=by
  by_cases n:p.con w y (v.u y x) (p.r x*v.t)=0
  ·simp[n]
- have h:=congrArg natDegree (crossing48 u hy hx)
+ have h:=congrArg natDegree (uBjW u hy hx)
  have rn:=(u.good x hx).rn
  have hn:=j.hn _ (u.good x hx).mem
  have xx:p.xh x≠0:=mul_ne_zero hn rn
@@ -554,7 +554,7 @@ theorem crossing_cap48 (u:v.Equiv w) {y x:K} (hy:y=u.z∨y∈u.V) (hx:x∈u.V)
  lia
 end
 section
-theorem enough48 (u:v.Equiv w) (a:Span47.Param47 S 84 f.a) {z:K} (hz:z∈S):
+theorem uAuK (u:v.Equiv w) (a:udK.ueG S 84 f.a) {z:K} (hz:z∈S):
   ∃ x∈u.V,∃ y∈u.V,z≠x∧z≠y∧x≠y∧(j.h z).natDegree≤(j.h x).natDegree ∧
     (j.h z).natDegree≤(j.h y).natDegree:=by
  obtain ⟨F,fd,fe⟩:=a (f.a z).natDegree
@@ -594,15 +594,15 @@ theorem enough48 (u:v.Equiv w) (a:Span47.Param47 S 84 f.a) {z:K} (hz:z∈S):
  obtain ⟨yz,ly⟩:=Finset.mem_erase.mp hy
  obtain ⟨xz,lx⟩:=Finset.mem_erase.mp hx
  exact ⟨x,(Finset.mem_sdiff.mp lx).1,y,(Finset.mem_sdiff.mp ly).1,xz.symm,yz.symm,yx.symm,low x lx,low y ly⟩
-theorem ugap_degree48 (hq:q=1∨q=2) (vn:v.V≠0) {x y:K} (ne:x≠y):
+theorem uAnB (hq:q=1∨q=2) (vn:v.V≠0) {x y:K} (ne:x≠y):
   v.u x y≠0∧(v.u x y).natDegree=v.V.natDegree:=by
  change gap (q:=q) x y*v.V≠0∧(gap (q:=q) x y*v.V).natDegree=_
  exact ⟨mul_ne_zero (gapn hq ne) vn,by rw[natDegree_mul (gapn hq ne) vn,gapd,zero_add]⟩
 end
 section
-theorem mf_cap48 (D:KerD45Data) (i:Fin 3):(Mi D i).natDegree+2*i.val*wY≤ D.W_F:=by
-  rw[Mi,natDegree_comp_X_sq]
-  have b:=D.two_mul_natDegree_Pj_le i
+theorem uvy (D:ubN) (i:Fin 3):(Mi D i).natDegree+2*i.val*wY≤ D.W_F:=by
+  rw[Mi,ujX]
+  have b:=D.ulA i
   have w:=D.hWF_lo
   have g:=i.isLt
   simp only[wY] at *
@@ -612,7 +612,7 @@ theorem form48 {z:K} (hz:z∈S) (P Q:K[X]):
  rw[j.ea _ hz,p.br _ hz,j.ec _ hz]
  unfold LinearJet.Pencil.form LinearJet.Pz
  ring
-theorem mlinear48 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
+theorem uA9C (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
   {z y:K} (h0:z=u.z∨z∈u.V) (hy:y∈u.V) (zy:z≠y)
   (hz:p.Good z) (rr:(p.r z).natDegree=(p.r y).natDegree)
   (hv:v.V≠0) (hh:(j.h z).natDegree≤(j.h y).natDegree)
@@ -620,17 +620,17 @@ theorem mlinear48 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
   ((p.r y*v.t)^2*w.M1 z+(v.u z y)^2*w.M2 z).natDegree+2*wY+e≤
    g.WF+2*((p.r z).natDegree+v.t.natDegree):=by
  have cap₀(x:K)(hx:x∈S):(w.M0 x).natDegree≤ g.WF:=by
-  have d:=mf_cap48 (pin.d x hx).D 0
+  have d:=uvy (pin.d x hx).D 0
   rw[pin.m0 x hx]
   simpa only [Fin.val_zero,mul_zero,zero_mul,add_zero,(pin.d x hx).weight] using d
  have qn:=mul_ne_zero (u.good y hy).rn v.tn
  have qd:(p.r y*v.t).natDegree=(p.r z).natDegree+v.t.natDegree:=by
   rw[natDegree_mul (u.good y hy).rn v.tn,rr]
- obtain ⟨pn,d⟩:=ugap_degree48 hq hv zy
+ obtain ⟨pn,d⟩:=uAnB hq hv zy
  have pd:(v.u z y).natDegree=(p.r z).natDegree+v.t.natDegree+wY+e:=by
   unfold excess at de
   lia
- have cm:=crossing_cap48 u h0 hy hz rr hh g.WF (cap₀ y (u.good y hy).mem)
+ have cm:=uAsk u h0 hy hz rr hh g.WF (cap₀ y (u.good y hy).mem)
  unfold LinearJet.Pencil.con at cm
  rw[form48 hz.mem,←rr] at cm
  obtain ⟨ad,bd⟩:=h
@@ -638,5 +638,5 @@ theorem mlinear48 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
  have wf:=(pin.d z hz.mem).D.hWF_lo
  rw[←pin.c,cost,(pin.d z hz.mem).weight] at cd
  rw[(pin.d z hz.mem).weight] at wf
- refine contact48 pn qn pd qd (cap₀ z hz.mem) (A:=f.a z) (B:=f.H*f.b z) (C:=f.c z) ?_ ?_ ?_ cm
+ refine uBhN pn qn pd qd (cap₀ z hz.mem) (A:=f.a z) (B:=f.H*f.b z) (C:=f.c z) ?_ ?_ ?_ cm
  all_goals simp only[wY] at *;lia

@@ -1,16 +1,13 @@
 import ProximityPrize.SubmissionBinaryLower.Mid72
 import ProximityPrize.SubmissionBinaryLower.ScoreSiteE32x60
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section ProofsTFrame70
-set_option linter.all false
-set_option Elab.async false
 set_option maxHeartbeats 1200000
 namespace ProximityPrize.SubmissionBinaryLower.T60
-open AstraLog6430 B6430Wall1R
-
-theorem shifted_frame70 {j l:ℕ} (lj:l+2≤j) (hl:4≤j) {i b k r e w g a z u n D t y F c m h d₁:ℤ}
-  (s:TShape47 i a h t y F g e c m k w r)
+open ugh ube
+theorem uAW6 {j l:ℕ} (lj:l+2≤j) (hl:4≤j) {i b k r e w g a z u n D t y F c m h d₁:ℤ}
+  (s:uuC i a h t y F g e c m k w r)
   (credit:0≤b ∧ b≤ i)
   (so:b-3*i≤2*k-w)
   (gd:(2:ℤ)^j∣g) (zd:(2:ℤ)^j∣z) (gn:0≤g) (zn:0≤z)
@@ -39,7 +36,7 @@ theorem shifted_frame70 {j l:ℕ} (lj:l+2≤j) (hl:4≤j) {i b k r e w g a z u n
  simp only[cond_true,show (0:ℤ)≠1 by decide,false_implies,true_and,and_true,mul_zero,sub_zero]
  by_cases gz:g=0
  ·obtain ⟨wi,_,ww⟩:=s.atZero gz
-  exact Or.inl ⟨gz,wi,ww,away_log_bound hh (h2.trans zd)
+  exact Or.inl ⟨gz,wi,ww,uAR7 hh (h2.trans zd)
     (by linarith only[ho] : (2:ℤ)^l*u=z+(k-r+w)) lo⟩
  have gp:0<g:=by omega
  have g8:4*(2:ℤ)^l≤g:=by
@@ -77,32 +74,29 @@ theorem shifted_frame70 {j l:ℕ} (lj:l+2≤j) (hl:4≤j) {i b k r e w g a z u n
     have :=mul_nonneg hh.le hz
     omega
    have bound:w-g+(2:ℤ)^l≤ i:=by omega
-   exact near_log_bound hh (h2.trans gd) cr cp fd al bound
+   exact uAVj hh (h2.trans gd) cr cp fd al bound
     (mul_le_mul_of_nonneg_left nd hh.le) pm
   have pn:0<n:=by
    by_contra! hn
    exact (not_le_of_gt (lt_min lf (by omega))) (pm.trans (mul_nonpos_of_nonneg_of_nonpos hh.le hn))
   right;left
   refine ⟨kw,bd,un,pn,?_⟩
-  rcases min_le_iff.mp pm with x|x;exact .inl (by omega);exact .inr (by omega)
+  rcases min_le_iff.mp pm with x|x
+  ·exact .inl (by omega)
+  ·exact .inr (by omega)
  by_cases rw:r<w
  ·right;right
   simpa only[show (0:ℤ)≠1 by decide,false_implies,and_true,mul_zero,sub_zero] using s.atMain (by omega) cg (by omega) rw
  left
  exact ⟨by omega,.inl (by omega),.inr (by omega),.inl (by omega),by omega⟩
-
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsTFrame70
-
 section ProofsTMoveShape69
-set_option linter.all false
-set_option Elab.async false
 set_option maxHeartbeats 1200000
 namespace ProximityPrize.SubmissionBinaryLower.T60
-open AstraLog6430 B6430Wall1R
-
-theorem moving_shape69 {i b k r e w g a z u n D t y F c m h d₁:ℤ}
-  (s:TShape47 i a h t y F g e c m k w r)
+open ugh ube
+theorem uCYq {i b k r e w g a z u n D t y F c m h d₁:ℤ}
+  (s:uuC i a h t y F g e c m k w r)
   (credit:0≤b ∧ b≤ i)
   (so:b-3*i≤2*k-w)
   (gd:(2:ℤ)^9∣g) (zd:(2:ℤ)^9∣z) (gn:0≤g) (zn:0≤z)
@@ -122,7 +116,7 @@ theorem moving_shape69 {i b k r e w g a z u n D t y F c m h d₁:ℤ}
   omega
  have node (hg:g=0) (hv:i=1∨(0:ℤ)=1) : e=0:=s.zero hg (hv.resolve_right (by decide))
  suffices fm:Frame 9 6 i b 0 k r e w g a z u n D by
-  have pay:=frllnarrow68 node sh fm (by decide) (by decide) (by decide) (by decide) rfl
+  have pay:=uAvy node sh fm (by decide) (by decide) (by decide) (by decide) rfl
   norm_num at pay
   simpa using pay
  refine ⟨st,s.lead,zn,gd,zd,by norm_num;exact ho,lo,?_⟩
@@ -131,7 +125,7 @@ theorem moving_shape69 {i b k r e w g a z u n D t y F c m h d₁:ℤ}
  ·obtain ⟨wi,_,ww⟩:=s.atZero gz
   left
   refine ⟨gz,wi,ww,?_⟩
-  have away:=away_log_bound (show (0:ℤ)<64 by decide) (show 2*64∣z from dvd_trans (by decide:(2:ℤ)*64∣2^9) zd)
+  have away:=uAR7 (show (0:ℤ)<64 by decide) (show 2*64∣z from dvd_trans (by decide:(2:ℤ)*64∣2^9) zd)
    (by linarith only[ho] : 64*u=z+(k-r+w)) lo
   clear * - away
   omega
@@ -160,20 +154,21 @@ theorem moving_shape69 {i b k r e w g a z u n D t y F c m h d₁:ℤ}
    left
    exact ⟨by omega,.inl wide,.inr wide,.inl h1,by omega⟩
   have bound:w-g+64≤ i:=by omega
-  have bd:=near_log_bound (show (0:ℤ)<64 by decide)
+  have bd:=uAVj (show (0:ℤ)<64 by decide)
    (dvd_trans (show (2:ℤ)*64∣2^9 by decide) gd) cr cp fd al bound
    (mul_le_mul_of_nonneg_left nd (show (0:ℤ)≤64 by decide)) pm
   right;left
   refine ⟨kw,by omega,un,by omega,?_⟩
-  rcases min_le_iff.mp pm with x|x;exact .inl (by omega);exact .inr (by omega)
+  rcases min_le_iff.mp pm with x|x
+  ·exact .inl (by omega)
+  ·exact .inr (by omega)
  by_cases rw:r<w
  ·right;right
   exact s.atMain (by omega) cg (by omega) rw
  left
  exact ⟨by omega,.inl (by omega),.inr (by omega),.inl (by omega),by omega⟩
-
-theorem moving_shape71 {i b k r e w g a z u n D t y F c m h d₁:ℤ}
-  (s:TShape47 i a h t y F g e c m k w r)
+theorem uCYr {i b k r e w g a z u n D t y F c m h d₁:ℤ}
+  (s:uuC i a h t y F g e c m k w r)
   (credit:0≤b ∧ b≤ i)
   (so:b-3*i≤2*k-w)
   (gd:(2:ℤ)^9∣g) (zd:(2:ℤ)^9∣z) (gn:0≤g) (zn:0≤z)
@@ -193,7 +188,7 @@ theorem moving_shape71 {i b k r e w g a z u n D t y F c m h d₁:ℤ}
   omega
  have node (hg:g=0) (hv:i=1∨(0:ℤ)=1) : e=0:=s.zero hg (hv.resolve_right (by decide))
  suffices fm:Frame 9 6 i b 0 k r e w g a z u n D by
-  have pay:=frllreserve71 node sh fm (by decide) (by decide) (by decide) (by decide) rfl pos floor
+  have pay:=uAvz node sh fm (by decide) (by decide) (by decide) (by decide) rfl pos floor
   norm_num at pay
   simpa using pay
  refine ⟨st,s.lead,zn,gd,zd,by norm_num;exact ho,lo,?_⟩
@@ -202,7 +197,7 @@ theorem moving_shape71 {i b k r e w g a z u n D t y F c m h d₁:ℤ}
  ·obtain ⟨wi,_,ww⟩:=s.atZero gz
   left
   refine ⟨gz,wi,ww,?_⟩
-  have away:=away_log_bound (show (0:ℤ)<64 by decide) (show 2*64∣z from dvd_trans (by decide:(2:ℤ)*64∣2^9) zd)
+  have away:=uAR7 (show (0:ℤ)<64 by decide) (show 2*64∣z from dvd_trans (by decide:(2:ℤ)*64∣2^9) zd)
    (by linarith only[ho] : 64*u=z+(k-r+w)) lo
   clear * - away
   omega
@@ -231,17 +226,18 @@ theorem moving_shape71 {i b k r e w g a z u n D t y F c m h d₁:ℤ}
    left
    exact ⟨by omega,.inl wide,.inr wide,.inl h1,by omega⟩
   have bound:w-g+64≤ i:=by omega
-  have bd:=near_log_bound (show (0:ℤ)<64 by decide)
+  have bd:=uAVj (show (0:ℤ)<64 by decide)
    (dvd_trans (show (2:ℤ)*64∣2^9 by decide) gd) cr cp fd al bound
    (mul_le_mul_of_nonneg_left nd (show (0:ℤ)≤64 by decide)) pm
   right;left
   refine ⟨kw,by omega,un,by omega,?_⟩
-  rcases min_le_iff.mp pm with x|x;exact .inl (by omega);exact .inr (by omega)
+  rcases min_le_iff.mp pm with x|x
+  ·exact .inl (by omega)
+  ·exact .inr (by omega)
  by_cases rw:r<w
  ·right;right
   exact s.atMain (by omega) cg (by omega) rw
  left
  exact ⟨by omega,.inl (by omega),.inr (by omega),.inl (by omega),by omega⟩
-
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsTMoveShape69

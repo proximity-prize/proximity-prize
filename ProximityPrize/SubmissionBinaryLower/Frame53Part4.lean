@@ -1,9 +1,9 @@
-import ProximityPrize.SubmissionBinaryLower.TMoveShape69
+import ProximityPrize.SubmissionBinaryLower.Rates85TMoveShape69
 import Mathlib.Tactic
 import ProximityPrize.SubmissionBinaryLower.FarkasCore
-open ProximityPrize.SubmissionBinaryLower.JCells73
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
+open ProximityPrize.SubmissionBinaryLower.uiD
 open ProximityPrize.SubmissionBinaryLower.FQ renaming f1 → jf1
 open ProximityPrize.SubmissionBinaryLower.FQ renaming f13 → jf13
 open ProximityPrize.SubmissionBinaryLower.FQ renaming f14 → jf14
@@ -1573,10 +1573,10 @@ private theorem Yst:FQ.allOk 19 Yte=true:=by decide +kernel
 private abbrev Ytf:List FQ.C:=[⟨[Yd,Ql,Wi,Uy,WT,Vt,Js,JR,YaB,Jp,Yk,Yme,Y4,Ycg,Kk,YfG,Yax,QM,Wfa,UD,Bh],[912,96,2560,4532,1464,2736,1311,18076,1280,48,1140,235,1128,1280,3809,1368,1140,2280,470,10616,18076]⟩]
 private theorem Ytm:FQ.allOk 20 Ytf=true:=by decide +kernel
 end ProximityPrize.SubmissionBinaryLower
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 set_option maxRecDepth 9000
 set_option maxHeartbeats 63100500 in
-theorem companionFrame53_4 {k l s a d o Z i b t R H T v g e m C J W:ℤ}
+theorem uBgf {k l s a d o Z i b t R H T v g e m C J W:ℤ}
   (r:0 ≤ i)
   (G:0≤b)
   (q:0 ≤ -i+e)

@@ -1,10 +1,10 @@
 import ProximityPrize.SubmissionBinaryLower.OuterRank72
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 5000
-namespace ProximityPrize.SubmissionBinaryLower.Outer72
-open Polynomial B6401ContactKerD B6402SeedCoordinates B6402MixedDegree
+namespace ProximityPrize.SubmissionBinaryLower.uiU
+open Polynomial ubi uck ucK
 open scoped BigOperators Classical
 noncomputable section
 variable {K:Type} [Field K] [CharP K 2]
@@ -13,14 +13,14 @@ local notation "B" => Polynomial (Polynomial K)
 local notation "P" => ContactPoly (Polynomial K)
 local notation (priority:=high) "X" => Polynomial.X
 def strip (p:B):B:=p+X*derivative p
-theorem coeff_strip (p:B) (i:ℕ):
+theorem uAat (p:B) (i:ℕ):
  (strip p).coeff i=p.coeff i*(1+i):=by
  cases i with
  | zero=>simp[strip]
  | succ i=>rw[strip,coeff_add,coeff_X_mul,coeff_derivative,Nat.cast_add_one,mul_add _ (1:A),mul_one]
 theorem dstrip (p:B):derivative (strip p)=0:=by
  apply Polynomial.ext;intro i
- rw[coeff_derivative,coeff_zero,coeff_strip,Nat.cast_add_one]
+ rw[coeff_derivative,coeff_zero,uAat,Nat.cast_add_one]
  rcases Nat.even_or_odd i with ⟨i,rfl⟩|⟨i,rfl⟩
  ·rw[Nat.cast_add,(CharTwo.add_self_eq_zero (R:=A)),zero_add,(CharTwo.add_self_eq_zero (R:=A)),mul_zero,zero_mul]
  ·rw[Nat.cast_add_one,Nat.cast_mul,Nat.cast_ofNat,(CharTwo.two_eq_zero (R:=A)),zero_mul,zero_add,
@@ -28,7 +28,7 @@ theorem dstrip (p:B):derivative (strip p)=0:=by
 theorem strip_scan (p:B) (M N:ℕ):scan M N (strip p)=scan M N p:=by
  ext i j
  change ((strip p).coeff (2*i.val)).coeff j.val=(p.coeff (2*i.val)).coeff j.val
- rw[coeff_strip,Nat.cast_mul,Nat.cast_ofNat,(CharTwo.two_eq_zero (R:=A)),zero_mul,add_zero,mul_one]
+ rw[uAat,Nat.cast_mul,Nat.cast_ofNat,(CharTwo.two_eq_zero (R:=A)),zero_mul,add_zero,mul_one]
 theorem force {p h:B} {M N H b j w L T:ℕ}
  (hp:Box p j w L T) (lx:L<2*M) (tz:T<N)
  (hh:peak h H) (hit:test h b M N H p=0) (pd:h^(2*b)∣derivative p):
@@ -37,16 +37,15 @@ theorem force {p h:B} {M N H b j w L T:ℕ}
  obtain ⟨v,vh⟩:=e
  have eq:strip p=h^(2*b)*writeRect _ _ v:=by
   apply scan_ext _ (inside_box hh b M N v) _ (dstrip p)
-  ·rw[derivative_mul,d_square,derivative_write];simp
+  ·rw[derivative_mul,d_square,uAc3];simp
   ·intro i hi
-   rw[coeff_strip] at hi ⊢
+   rw[uAat] at hi ⊢
    obtain ⟨x,y⟩:=hp i (left_ne_zero_of_mul hi)
    have z:(1+(i:A)).natDegree=0:=by
     rw[←map_natCast C,←map_one C,←map_add,natDegree_C]
    exact ⟨by omega,natDegree_mul_le.trans_lt (by omega)⟩
   ·rw[strip_scan];exact vh.symm
  exact (dvd_add_left (dvd_mul_of_dvd_right pd X)).mp (show h^(2*b)∣strip p from ⟨_,eq⟩)
-
 def coeffMap (r y:ℕ):P→ₗ[K]B where
  toFun:=fun g=>cf g r y
  map_add':=by intros;simp[cf]
@@ -77,7 +76,7 @@ theorem force_all {f g:P} {h:B} {H w D L T s b n M N:ℕ}
   have e:test h b M N H (cf p r y)=0:=congrFun (congrFun hit ⟨r,by omega⟩) ⟨y,by omega⟩
   refine force (fits_rem hf hp hq n _ _) lx tz hh e ?_
   have ee:=congrArg (fun q:P=>(q.coeff r).coeff y) dc
-  rw[coeff_contactDeriv,coeff_zero,coeff_zero,coeff_add,coeff_dXBi] at ee
+  rw[uhv,coeff_zero,coeff_zero,coeff_add,coeff_dXBi] at ee
   by_cases hr:r=0
   ·rw[if_pos hr,coeff_zero,add_zero] at ee;rw[cf,ee];exact dvd_zero _
   rw[if_neg hr,coeff_derivative] at ee
@@ -85,4 +84,4 @@ theorem force_all {f g:P} {h:B} {H w D L T s b n M N:ℕ}
   rw[cf,t]
   exact dvd_neg.mpr (dvd_mul_of_dvd_left (ih (r-1) (by omega) (y+1)) _)
 end
-end ProximityPrize.SubmissionBinaryLower.Outer72
+end ProximityPrize.SubmissionBinaryLower.uiU

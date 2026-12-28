@@ -1,41 +1,31 @@
 import ProximityPrize.SubmissionBinaryLower.B6401KerD2
-set_option linter.all false
 set_option Elab.async false
-set_option autoImplicit false
+set_option linter.all false
 set_option maxHeartbeats 1000000
-namespace ProximityPrize.SubmissionBinaryLower.CubicPolar67
-open Polynomial B6401ContactKerD B6401QuotInterp
+namespace ProximityPrize.SubmissionBinaryLower.upb
+open Polynomial ubi ubw
 open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
 noncomputable section
 variable {K : Type*} [Field K] [CharP K 2]
-
-/- At a fitted point allow the slope to vary by (X - x) S. Both local
-coordinates remain divisible by (X - x)^2. The polar of a cubic scales
-by the cube of the slope multiplier under this substitution. -/
 def slope (x : K) (P : K[X]) : K[X][X] :=
  C P.derivative + C (X - C x) * X
-
 def lineMap (P : K[X]) (R : K[X][X]) : ContactPoly K →+* K[X][X] :=
  eval₂RingHom (C.comp (evalRingHom P)) R
-
 def locMap (x y : K) (P : K[X]) (R : K[X][X]) : LocalPoly K →+* K[X][X] :=
  eval₂RingHom
   (eval₂RingHom (eval₂RingHom (C.comp C) R)
    (C (P - C y) - C (X - C x) * R))
   (C (X - C x) ^ 2)
-
 private theorem ceq {L : Type*} [CommRing L] [CharP L 2] (a b : L) :
     (a-b)^2 = a^2+b^2 := by
  calc
   _ = a^2+b^2-2*a*b := by ring
   _ = _ := by rw [show (2:L)=0 from CharTwo.two_eq_zero]; ring
-
 private theorem plusSelf {L : Type*} [CommRing L] [CharP L 2] (a : L) : a + a = 0 := by
  rw [← two_mul, CharTwo.two_eq_zero, zero_mul]
-
 private theorem loc_basis (x y : K) (P : K[X]) (R : K[X][X]) (e : ℕ × ℕ × ℕ × ℕ) :
-    locMap x y P R (kerDLocalPoly x y e) = lineMap P R (kerDBasisPoly e) := by
+    locMap x y P R (udF x y e) = lineMap P R (ucS e) := by
  have lC (a : K) : locMap x y P R (locC a) = C (C a) := by simp [locMap,locC]
  have lR : locMap x y P R locR = R := by simp [locMap,locR]
  have lW : locMap x y P R locW = C (P-C y)- C (X-C x)*R := by simp [locMap,locW]
@@ -54,15 +44,14 @@ private theorem loc_basis (x y : K) (P : K[X]) (R : K[X][X]) (e : ℕ × ℕ × 
  have r : lineMap P R cR = R := by simp [lineMap,cR]
  have u : lineMap P R cX = C X := by simp [lineMap,cX]
  have v : lineMap P R cY = C P := by simp [lineMap,cY]
- unfold kerDBasisPoly kerDLocalPoly
+ unfold ucS udF
  rw [map_mul,map_mul,map_mul,map_pow,map_pow,map_pow,map_pow,lR,c,a,b]
  simp only [map_mul,map_pow,map_add,r,v,u]
-
 theorem loc_div {x y : K} {P : K[X]} (fit : P.eval x = y)
     {k : ℕ} {H : LocalPoly K} (ord : twOrdGE H k) :
     C (X-C x) ^ (2*k) ∣ locMap x y P (slope x P) H := by
  have hd : C (X-C x) ^ 2 ∣ C (P-C y) - C (X-C x) * slope x P := by
-  have hh := map_dvd (C : K[X] →+* K[X][X]) (sq_dvd_contact_w x P)
+  have hh := map_dvd (C : K[X] →+* K[X][X]) (uBOL x P)
   rw [map_pow,map_sub _ (P-C (P.eval x)),map_mul,fit] at hh
   rw [slope,mul_add,← sub_sub,← mul_assoc,← sq]
   exact dvd_sub hh (dvd_mul_right _ _)
@@ -83,30 +72,24 @@ theorem loc_div {x y : K} {P : K[X]} (fit : P.eval x = y)
    rw [←pow_add]; exact pow_dvd_pow _ (by omega)
   rw [←h2,mul_assoc]
   exact h3.trans (dvd_mul_of_dvd_right (mul_dvd_mul h1 dvd_rfl) _)
-
 theorem slope_div {x y : K} {P : K[X]} {w W k : ℕ} (fit : P.eval x = y)
     (f : KerDIdx w W 3 → K)
-    (ord : twOrdGE (∑ e,locC (f e) * kerDLocalPoly x y e.1) k) :
-    C (X-C x) ^ (2*k) ∣ lineMap P (slope x P) (∑ e,cC (f e)*kerDBasisPoly e.1) := by
+    (ord : twOrdGE (∑ e,locC (f e) * udF x y e.1) k) :
+    C (X-C x) ^ (2*k) ∣ lineMap P (slope x P) (∑ e,cC (f e)*ucS e.1) := by
  have h := loc_div fit ord
  have lc (a : K) : locMap x y P (slope x P) (locC a) = lineMap P (slope x P) (cC a) := by
   simp [lineMap,locMap,cC,locC]
  simpa only [map_sum,map_mul,lc,loc_basis] using h
-
 section
 variable {L : Type*} [CommRing L]
-
 def polar (Q : L[X]) : L := Q.coeff 0 * Q.coeff 3 - Q.coeff 1 * Q.coeff 2
-
 theorem four (Q : L[X]) (hd : Q.natDegree ≤ 3) :
     Q = C (Q.coeff 0) + C (Q.coeff 1)*X + C (Q.coeff 2)*X^2 + C (Q.coeff 3)*X^3 := by
  conv_lhs => rw [Q.as_sum_range_C_mul_X_pow' (show Q.natDegree < 4 by omega)]
  simp [Finset.sum_range_succ]
-
 private theorem polar_four (a b c d : L) :
     polar (C a + C b*X + C c*X^2 + C d*X^3) = a*d - b*c := by
  simp [polar,coeff_add,coeff_C_mul,coeff_X_pow,coeff_C]
-
 theorem polar_ne [IsDomain L] (Q : L[X])
     (hi : Irreducible Q) (hd : Q.natDegree = 3) (pr : Prime Q) : polar Q ≠ 0 := by
  intro hz
@@ -138,8 +121,7 @@ theorem polar_ne [IsDomain L] (Q : L[X])
   omega
  ·have := natDegree_le_of_dvd h (by intro z; rw [z,natDegree_zero] at h2; omega)
   omega
-
-theorem change_slope [CharP L 2] (a b c d u v : L) :
+theorem uBbq [CharP L 2] (a b c d u v : L) :
    polar (C a + C b * (C u + C v*X) + C c * (C u + C v*X)^2 + C d * (C u + C v*X)^3)
     = v^3 * (a*d-b*c) := by
  have hs : (C u + C v*X)^2 = C u ^ 2 + (C v * X)^2 := by
@@ -151,11 +133,10 @@ theorem change_slope [CharP L 2] (a b c d u v : L) :
   simp only [map_add,map_mul,map_pow]; ring
  rw [eq,polar_four]; ring
 end
-
-theorem order_of_fit {x y : K} {P : K[X]} {w W k : ℕ} (fit : P.eval x = y)
+theorem uCdA {x y : K} {P : K[X]} {w W k : ℕ} (fit : P.eval x = y)
     (f : KerDIdx w W 3 → K) (Q : ContactPoly K)
-    (eq : Q = ∑ e,cC (f e)*kerDBasisPoly e.1) (hd : Q.natDegree ≤ 3)
-    (ord : twOrdGE (∑ e,locC (f e) * kerDLocalPoly x y e.1) k) :
+    (eq : Q = ∑ e,cC (f e)*ucS e.1) (hd : Q.natDegree ≤ 3)
+    (ord : twOrdGE (∑ e,locC (f e) * udF x y e.1) k) :
     (X-C x)^(4*k-3) ∣ (polar Q).eval P := by
  have hh := slope_div fit f ord
  rw [←eq] at hh
@@ -167,7 +148,7 @@ theorem order_of_fit {x y : K} {P : K[X]} {w W k : ℕ} (fit : P.eval x = y)
   have r : lineMap P (slope x P) X = slope x P := by simp [lineMap]
   simp only [map_add,map_mul,map_pow,c,r]
   unfold slope
-  rw [change_slope]
+  rw [uBbq]
   simp only [polar,eval_mul,eval_sub]
  have hdv (j:ℕ) : (X-C x)^(2*k) ∣ H.coeff j := by
   change C (X-C x) ^ (2*k) ∣ H at hh
@@ -181,8 +162,7 @@ theorem order_of_fit {x y : K} {P : K[X]} {w W k : ℕ} (fit : P.eval x = y)
  ·simp [hk]
  rw [e,show 4*k=3+(4*k-3) by omega,pow_add] at h
  exact (mul_dvd_mul_iff_left (pow_ne_zero 3 (X_sub_C_ne_zero x))).mp h
-
-open B6401KerD2
+open ukp
 private theorem evbound {Q : ContactPoly K} {w W : ℕ} (hw : wdeg w Q ≤ W)
     {P : K[X]} (hp : P.natDegree ≤ w) (j : ℕ) :
     ((Q.coeff j).eval P).natDegree ≤ W-j*(w-1) := by
@@ -191,24 +171,23 @@ private theorem evbound {Q : ContactPoly K} {w W : ℕ} (hw : wdeg w Q ≤ W)
  by_cases hc : (Q.coeff j).coeff i=0
  ·simp [hc]
  ·refine natDegree_mul_le.trans ?_
-  have h := (wdegBi_le_iff _ _ _).mp (wdegBi_coeff_le hw j) i _
+  have h := (uoe _ _ _).mp (uBP9 hw j) i _
     (leadingCoeff_ne_zero.mpr hc)
   have hpj : (P^i).natDegree ≤ i*w := natDegree_pow_le.trans (Nat.mul_le_mul_left i hp)
   omega
-
 theorem hit_bound {ι : Type*} [DecidableEq ι] [Fintype ι] {w W : ℕ}
     (x : ι ↪ K) (y : ι → K) (S : Finset ι) {P : K[X]} (hp : P.natDegree ≤ w)
     (fit : ∀ i∈S, P.eval (x i) = y i)
     (f : KerDIdx w W 3 → K) (Q : ContactPoly K)
-    (eq : Q = ∑ e,cC (f e)*kerDBasisPoly e.1) (hd : Q.natDegree ≤ 3)
+    (eq : Q = ∑ e,cC (f e)*ucS e.1) (hd : Q.natDegree ≤ 3)
     (hw : wdeg w Q ≤ W) (lo : 3*(w-1) ≤ W)
     (ne : (polar Q).eval P ≠ 0)
-    (k : ι → ℕ) (ord : ∀ i,twOrdGE (∑ e,locC (f e) * kerDLocalPoly (x i) (y i) e.1) (k i)) :
+    (k : ι → ℕ) (ord : ∀ i,twOrdGE (∑ e,locC (f e) * udF (x i) (y i) e.1) (k i)) :
     (∑ i, if i∈S then 4*k i-3 else 0) ≤ 2*W-3*(w-1) := by
- refine (sum_ord_univariate_le x Finset.univ _ ne _ ?_).trans ?_
+ refine (uxL x Finset.univ _ ne _ ?_).trans ?_
  ·intro i _
   split_ifs with h
-  ·exact order_of_fit (fit i h) f Q eq hd (ord i)
+  ·exact uCdA (fit i h) f Q eq hd (ord i)
   ·simp
  ·rw [polar,eval_sub,eval_mul,eval_mul]
   have h0 := evbound hw hp 0
@@ -217,14 +196,13 @@ theorem hit_bound {ι : Type*} [DecidableEq ι] [Fintype ι] {w W : ℕ}
   have h3 := evbound hw hp 3
   apply (natDegree_sub_le _ _).trans
   apply max_le <;> apply natDegree_mul_le.trans <;> omega
-
 theorem y_bound {L : Type*} [CommRing L] [IsDomain L] (Q : ContactPoly L)
     {w W B : ℕ} (hw : wdeg w Q ≤ W) (bound : W < (B+1)*w) :
     (polar Q).natDegree ≤ B+B := by
  have h (j:ℕ) : (Q.coeff j).natDegree ≤ B := by
   by_cases hz : Q.coeff j=0
   ·simp [hz]
-  have htop := (wdeg_le_iff _ _ _).mp hw j _ _
+  have htop := (ug4 _ _ _).mp hw j _ _
     (leadingCoeff_ne_zero.mpr (leadingCoeff_ne_zero.mpr hz))
   by_contra! hl
   have hh : (B+1)*w ≤ (Q.coeff j).natDegree*w := Nat.mul_le_mul_right w (Nat.succ_le_of_lt hl)
@@ -232,23 +210,20 @@ theorem y_bound {L : Type*} [CommRing L] [IsDomain L] (Q : ContactPoly L)
  exact (natDegree_sub_le _ _).trans (max_le
   (natDegree_mul_le.trans (Nat.add_le_add (h 0) (h 3)))
   (natDegree_mul_le.trans (Nat.add_le_add (h 1) (h 2))))
-
 theorem seed_bound (Q : ContactPoly K[X]) {H : ℕ} (hw : wYZ 1 Q ≤ H) (j i : ℕ) :
     (((polar Q).coeff j).coeff i).natDegree ≤ H+H := by
  have h (a b:ℕ) : (((Q.coeff a * Q.coeff b).coeff j).coeff i).natDegree ≤ H+H := by
-  rw [coeff_mul,finset_sum_coeff]
+  rw [coeff_mul,udi]
   refine natDegree_sum_le_of_forall_le _ _ fun r _ => ?_
   simp only [Function.comp_apply, coeff_mul]
   refine natDegree_sum_le_of_forall_le _ _ fun s _ => ?_
-  exact natDegree_mul_le.trans (Nat.add_le_add (natDegree_Z_le_of_wYZ hw a r.1 s.1)
-    (natDegree_Z_le_of_wYZ hw b r.2 s.2))
+  exact natDegree_mul_le.trans (Nat.add_le_add (unG hw a r.1 s.1)
+    (unG hw b r.2 s.2))
  rw [polar,coeff_sub,coeff_sub]
  exact (natDegree_sub_le _ _).trans (max_le (h 0 3) (h 1 2))
-
 theorem special (Q : ContactPoly K[X]) (P : K[X]) (z : K) :
-    (polar (evalZContact Q z)).eval P =
+    (polar (ubu Q z)).eval P =
      ((polar Q).map (Polynomial.mapRingHom (evalRingHom z))).eval P := by
- simp [polar,evalZContact,coeff_map]
-
+ simp [polar,ubu,coeff_map]
 end
-end ProximityPrize.SubmissionBinaryLower.CubicPolar67
+end ProximityPrize.SubmissionBinaryLower.upb

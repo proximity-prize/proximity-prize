@@ -1,9 +1,9 @@
 import ProximityPrize.SubmissionBinaryLower.FlatLeading6430
-set_option linter.all false
 set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Flat70
-open B6407ExteriorNative
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
+set_option linter.all false
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.uxW
+open ucP
+open Polynomial ubl ubY ucB
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxHeartbeats 2300000
@@ -20,15 +20,14 @@ theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
  fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
 noncomputable def support (u:G):Finset L:=
  (ratModel u).num.roots.toFinset∪(ratModel u).denom.roots.toFinset
-theorem sum_extension (u:E) (un:u≠0) (s:Finset L) (h:support (ext u)⊆s):
+theorem ujZ (u:E) (un:u≠0) (s:Finset L) (h:support (ext u)⊆s):
   (∑ x∈s,ord x (ext u))=spatialDegree u:=by
- rw[sum_ord_eq_intDegree _ _ (Finset.subset_union_left.trans h) (Finset.subset_union_right.trans h)]
- exact spatialDegree_extend jK u un
+ rw[ujp _ _ (Finset.subset_union_left.trans h) (Finset.subset_union_right.trans h)]
+ exact uec jK u un
 theorem Mn:planeMap Ndom≠0:=nz _ (fun z => by
- have h:=locator_degree
+ have h:=udu
  rw[z,natDegree_zero] at h
  omega)
-
 structure Data where
  a : E
  Q : E
@@ -51,7 +50,6 @@ structure Data where
  rel : u=o*R^2+Q*T^2
  key : Q*u=k+lam*a^2*R^4
  od : rationalDerivative o=0
-
 namespace Data
 variable (d:Data)
 noncomputable def P:E:=d.k*d.T
@@ -59,17 +57,14 @@ noncomputable def V:E:=d.k*d.u
 noncomputable def den:E:=d.P^2+d.o*d.R^2*d.V
 noncomputable def num:E:=d.o^2*d.V^4+d.lam*d.a^2*d.P^6
 noncomputable def aux:E:=d.k*d.o^2*d.V^2+d.lam*d.a^2*d.P^2*d.den
-
 theorem pn:d.P≠0:=mul_ne_zero d.kn d.tn
 theorem vn:d.V≠0:=mul_ne_zero d.kn d.un
-
 theorem pivot:d.V^2+d.lam*d.a^2*d.R^4*d.P^2=d.k*d.den:=by
  unfold den P V
  have e:=congrArg (·*d.u) d.rel
  have h:d.u^2=d.o*d.R^2*d.u+(d.k+d.lam*d.a^2*d.R^4)*d.T^2:=by
   rw[← d.key];linear_combination e
  linear_combination d.k^2*h + (d.k^2*d.lam*d.a^2*d.R^4*d.T^2)*CharTwo.two_eq_zero (R:=E)
-
 theorem cancel:d.num=d.aux*d.den:=by
  have h:=d.pivot
  unfold aux num
@@ -79,7 +74,6 @@ theorem cancel:d.num=d.aux*d.den:=by
     d.lam*d.a^2*d.P^2*(d.P^2+d.o*d.R^2*d.V)^2 by ring,add_pow_char _ _ 2]
  linear_combination -(d.o^2*d.V^2*d.lam*d.a^2*d.R^4*d.P^2)*CharTwo.two_eq_zero (R:=E)
 end Data
-
 theorem cost70 {a q o k u r t i l:ℤ}
   (lo:l=0∨l=1) (one:i=0∨i=1) (sub:i≤l)
   (ha:0≤a) (hq:0≤q) (ho:0≤o) (hk:-2*l≤k)
@@ -98,8 +92,7 @@ theorem cost70 {a q o k u r t i l:ℤ}
   have h:a+2*r<0:=by omega
   by_cases g:k≤2*a+4*r <;> by_cases s:u≤q+2*t <;> omega
  constructor <;> omega
-
-theorem costThree72 {a q o k u r t i l:ℤ}
+theorem uBh7 {a q o k u r t i l:ℤ}
   (lo:l=0∨l=1) (one:i=0∨i=1) (sub:i≤l)
   (ha:0≤a) (hq:0≤q) (ho:0≤o) (hk:4-3*l≤k)
   (ek:k%2=0) (ev:(k+u)%2=0)
@@ -117,8 +110,7 @@ theorem costThree72 {a q o k u r t i l:ℤ}
   have h:a+2*r<0:=by omega
   by_cases g:k≤2*a+4*r <;> by_cases s:u≤q+2*t <;> omega
  constructor <;> omega
-
-theorem halfParity72 {y a o v p r w i l:ℤ}
+theorem uCNP {y a o v p r w i l:ℤ}
   (lo:l=0∨l=1) (one:i=0∨i=1) (sub:i≤l)
   (ha:0≤a) (ho:0≤o) (eo:o%2=0) (ev:v%2=0)
   (ht:-3*l≤p) (hv:i≤2*v+8*l+a)
@@ -132,7 +124,7 @@ theorem halfParity72 {y a o v p r w i l:ℤ}
   2*i-(a-i)-(p+3*l)-(2*v+8*l+a-i)-4*(l-i)≤y-y%2:=by
  have nonneg:0≤y:=by
   clear * - lo sub ha ho hv ww rel dy one
-  rcases le_total 0 (a+v-p) with h|h
+  obtain h|h:=le_total 0 (a+v-p)
   ·rw[min_eq_left h] at ww;omega
   rw[min_eq_right h] at ww
   have hl:l≤1:=by omega
@@ -162,8 +154,7 @@ theorem halfParity72 {y a o v p r w i l:ℤ}
   omega
  clear * - strong nonneg rr ha fj
  constructor <;> omega
-
-theorem parity70 {a o v p r w i l:ℤ}
+theorem uAjZ {a o v p r w i l:ℤ}
   (lo:l=0∨l=1) (one:i=0∨i=1) (sub:i≤l)
   (ha:0≤a) (ho:0≤o) (eo:o%2=0) (ev:v%2=0)
   (ht:-3*l≤p) (hv:i≤2*v+8*l+a)
@@ -186,19 +177,15 @@ theorem parity70 {a o v p r w i l:ℤ}
    constructor <;> omega
   constructor <;> omega
  constructor <;> omega
-
 theorem en70 {z:E} (h:z≠0):ext z≠0:=(_root_.map_ne_zero ext).mpr h
-
 theorem oa (x:L) {a b c:G} (cn:c≠0) (eq:c=a+b):
  min (ord x a) (ord x b) ≤ ord x c:=by
  rw[eq] at cn ⊢
- exact general_ord_add_lower x cn (.inr le_rfl) (.inr le_rfl)
-
+ exact uhn x cn (.inr le_rfl) (.inr le_rfl)
 theorem even70 (x:L) {z:E} (hn:z≠0) (hd:rationalDerivative z=0):
  ord x (ext z)%2=0:=by
- apply Companion32.flat_order (en70 hn)
- rw[rationalDerivative_extend,hd,map_zero]
-
+ apply ucs.flat_order (en70 hn)
+ rw[uh8,hd,map_zero]
 namespace Data
 variable (d:Data)
 noncomputable def atX (x:L) (v:E):ℤ:=ord x (ext v)
@@ -218,12 +205,10 @@ structure Site (d:Data) (x:L) (i l:ℤ):Prop where
  fj:2*max 0 (-(atX x d.a+2*atX x d.R))≤atX x d.a-atX x d.a%2+2*l
  v0:-4*l≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R))
  reg:i=1→atX x d.a=1→atX x d.V= -4→0≤atX x d.R
-
 theorem atV (x:L):atX x d.V=atX x d.k+atX x d.u:=by
  unfold V atX;rw[map_mul,ord_mul x (en70 d.kn) (en70 d.un)]
 theorem atP (x:L):atX x d.P=atX x d.k+atX x d.T:=by
  unfold P atX;rw[map_mul,ord_mul x (en70 d.kn) (en70 d.tn)]
-
 theorem bound (x:L) {i l:ℤ} (s:Site d x i l) (dn:d.den≠0) (hn:d.aux≠0)
   (j:ℤ) (credit:j=0 ∨ j=1 ∧ 4-3*l≤atX x d.k ∧ 4-3*l≤atX x d.P ∧
     4≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R))):
@@ -248,7 +233,7 @@ theorem bound (x:L) {i l:ℤ} (s:Site d x i l) (dn:d.den≠0) (hn:d.aux≠0)
       (by rw[←d.atV];exact s.ev) (by rw[←d.atP];exact s.ht)
       (by rw[←d.atV];exact s.hv) s.fj (by rw[←d.atV];exact s.v0) o1 o2 s.keep71 (even70 x d.onz d.od)
   rw[h1,mul_one]
-  exact costThree72 (u:=atX x d.u) (t:=atX x d.T) s.lo s.one s.sub s.ha s.hq s.ho hk s.ek
+  exact uBh7 (u:=atX x d.u) (t:=atX x d.T) s.lo s.one s.sub s.ha s.hq s.ho hk s.ek
       (by rw[←d.atV];exact s.ev) (by rw[←d.atP];exact hp)
       (by rw[←d.atV];exact s.hv) s.fj (by rw[←d.atV];exact hv) o1 o2 s.keep71 (even70 x d.onz d.od)
  have hD:=oa x dr (a:=(ext d.P)^2) (b:=ext d.o*(ext d.R)^2*ext d.V)
@@ -272,14 +257,12 @@ theorem bound (x:L) {i l:ℤ} (s:Site d x i l) (dn:d.den≠0) (hn:d.aux≠0)
 end Data
 namespace Data
 variable (d:Data)
-
 theorem sqeq (a b:E) (h:a^2+b^2=0):a=b:=by
  have f:(a+b)^2=0:=by rw[add_pow_char _ _ 2,h]
  have e:=eq_zero_of_pow_eq_zero f
  calc
   a=a+(b+b):=by rw[CharTwo.add_self_eq_zero,add_zero]
   _=b:=by rw[←add_assoc,e,zero_add]
-
 theorem spec (dn:d.den≠0) (nn:d.num=0) {g:E} (gl:g^2=d.lam):
     d.o*d.V^2=g*d.a*d.P^3 ∧
     (d.lam*d.a^2*d.R^3*d.P/d.V)^2=d.Q*d.o+g*d.a*d.V/d.P:=by
@@ -326,7 +309,6 @@ variable (d:Data)
 noncomputable def root:E:=d.lam*d.a^2*d.R^3*d.P/d.V
 theorem nzroot:d.root≠0:=div_ne_zero (mul_ne_zero (mul_ne_zero
  (mul_ne_zero d.ln (pow_ne_zero _ d.an)) (pow_ne_zero _ d.rn)) d.pn) d.vn
-
 theorem local_root (x:L) {i l:ℤ} (s:Site d x i l)
    (dn:d.den≠0) (nn:d.num=0) {g:E} (gl:g^2=d.lam):
   atX x d.a%2≤atX x d.P+4*l ∧
@@ -365,13 +347,12 @@ theorem local_root (x:L) {i l:ℤ} (s:Site d x i l)
   clear * - rel hp eo lo
   unfold atX at *
   omega
- apply parity70 s.lo s.one s.sub s.ha s.ho (even70 x d.onz d.od) s.ev s.ht s.hv s.fj s.v0 s.reg rel h
+ apply uAjZ s.lo s.one s.sub s.ha s.ho (even70 x d.onz d.od) s.ev s.ht s.hv s.fj s.v0 s.reg rel h
  have hq:=s.hq;have ho:=s.ho
  clear * - ww hq ho
  unfold atX at *
  omega
-
-theorem root_bounds72 (x:L) {i l:ℤ} (s:Site d x i l)
+theorem uDIJ (x:L) {i l:ℤ} (s:Site d x i l)
    (dn:d.den≠0) (nn:d.num=0) {g:E} (gl:g^2=d.lam)
    (z:rationalDerivative d.root=0) {y₀:E} (yn:y₀≠0) (ys:d.root*d.o=y₀^2):
   (atX x y₀%2=0→3*i-2*(atX x d.a-i)-2*(atX x d.P+3*l)-
@@ -407,28 +388,14 @@ theorem root_bounds72 (x:L) {i l:ℤ} (s:Site d x i l)
   unfold atX
   rw[←ord_mul x (en70 d.nzroot) ox,←map_mul,ys,map_pow,ord_pow x (en70 yn)]
   norm_num
- apply halfParity72 s.lo s.one s.sub s.ha s.ho (even70 x d.onz d.od) s.ev s.ht s.hv s.fj s.v0 s.reg rel h _ dy (even70 x d.nzroot z)
+ apply uCNP s.lo s.one s.sub s.ha s.ho (even70 x d.onz d.od) s.ev s.ht s.hv s.fj s.v0 s.reg rel h _ dy (even70 x d.nzroot z)
  have hq:=s.hq;have ho:=s.ho
  clear * - ww hq ho
  unfold atX at *
  omega
-
 theorem simple (x:L) {i l:ℤ} (s:Site d x i l)
    (dn:d.den≠0) (nn:d.num=0) {g:E} (gl:g^2=d.lam) (z:rationalDerivative d.root=0):
    2*i-2*(l-i)-atX x d.a-2*(atX x d.P+3*l)≤atX x d.R:=
  (d.local_root x s dn nn gl).2.1 (even70 x d.nzroot z)
-
-theorem ramified (x:L) {i l:ℤ} (s:Site d x i l)
-   (dn:d.den≠0) (nn:d.num=0) {g:E} (gl:g^2=d.lam) (z:rationalDerivative d.root≠0):
-   4*i-(atX x d.a-i)-2*(atX x d.P+3*l)-(2*atX x d.V+8*l+atX x d.a-i)≤
-     2*atX x (rationalDerivative d.root):=by
- apply (d.local_root x s dn nn gl).2.2.trans
- apply mul_le_mul_of_nonneg_left _ (by decide)
- unfold atX
- rw[←rationalDerivative_extend]
- apply rational_derivative_lower_order x (en70 d.nzroot)
- rw[rationalDerivative_extend]
- exact en70 z
 end Data
-
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Flat70
+end ProximityPrize.SubmissionBinaryLower.ubQ.uxW

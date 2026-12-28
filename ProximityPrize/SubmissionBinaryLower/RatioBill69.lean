@@ -1,15 +1,13 @@
 import ProximityPrize.SubmissionBinaryLower.LightAccount72
 import ProximityPrize.SubmissionBinaryLower.LogAccount72
 import ProximityPrize.SubmissionBinaryLower.CapsBilling65
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.T60
-open AlphaTerminalLog6430
-
-def HardRow72 (x:ℕ→ℚ) (db dp dt:ℚ) : Prop :=
- LogRow72 x db dp dt ∨ FlatRow72 x db dp dt ∨ FlatNilRow72 x db dp dt
-
-def RatioBill69 (x:ℕ→ℚ) (z db dp dt:ℚ) : Prop :=
+open ucl
+def uAn7 (x:ℕ→ℚ) (db dp dt:ℚ) : Prop :=
+ uAQx x db dp dt ∨ (uAQq x db dp dt ∧ uAYo x) ∨ uAQp x db dp dt
+def uARB (x:ℕ→ℚ) (z db dp dt:ℚ) : Prop :=
   721*db+373*dp ≤ 443*(x 10/2)+294*uDegree x-115*yDegree x-128*(qDegree x-x 14)-311*qDegree x+
     900*(x 4+x 5)-328*x 5-891*x 6 ∧
   0 ≤ 1729*(x 10/2)+1271*uDegree x-1226*yDegree x-813*(qDegree x-x 14)-887*qDegree x+
@@ -22,5 +20,5 @@ def RatioBill69 (x:ℕ→ℚ) (z db dp dt:ℚ) : Prop :=
     12*(x 4+x 5)-4*x 5-8*x 6+2*x 23 ∧
   (106*db+62*dp-49*dt ≤ 38*(x 10/2)+24*uDegree x-10*yDegree x-6*(qDegree x-x 14)-32*qDegree x+75*(x 4+x 5)-75*x 6 ∨
    908*db+481*dp+41*dt ≤ 359*(x 10/2)+122*uDegree x-43*yDegree x-68*(qDegree x-x 14)-219*qDegree x+662*(x 4+x 5)-160*x 5-578*x 6 ∧
-      (LightRow72 x ∨ HardRow72 x db dp dt))
+      (uADN x ∨ uAn7 x db dp dt))
 end ProximityPrize.SubmissionBinaryLower.T60

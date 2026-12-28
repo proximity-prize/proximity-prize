@@ -1,10 +1,10 @@
 import ProximityPrize.SubmissionBinaryLower.OuterRect72
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 5000
-namespace ProximityPrize.SubmissionBinaryLower.Outer72
-open Polynomial B6401ContactKerD B6402SeedCoordinates B6402MixedDegree
+namespace ProximityPrize.SubmissionBinaryLower.uiU
+open Polynomial ubi uck ucK
 open scoped BigOperators Classical
 noncomputable section
 variable {K:Type} [Field K] [CharP K 2]
@@ -52,7 +52,7 @@ theorem inside_inj {h:B} {H:ℕ} (hh:peak h H) (hn:h≠0) (b M N:ℕ):
  Function.Injective (inside h b M N H):=by
  intro u v he
  have eq:=scan_ext (inside_box hh b M N u) (inside_box hh b M N v) he
-   (by rw[derivative_mul,derivative_write,d_square];simp) (by rw[derivative_mul,derivative_write,d_square];simp)
+   (by rw[derivative_mul,uAc3,d_square];simp) (by rw[derivative_mul,uAc3,d_square];simp)
  have eq':=mul_left_cancel₀ (pow_ne_zero _ hn) eq
  simpa only[read_write] using congrArg (scan (M-b*h.natDegree) (N-2*b*H)) eq'
 abbrev Tests (h:B) (b M N H:ℕ):=Rect K M N ⧸ LinearMap.range (inside h b M N H)
@@ -71,4 +71,4 @@ theorem test_rank {h:B} {H:ℕ} (hh:peak h H) (hn:h≠0) (b M N:ℕ):
  rw[Nat.mul_add] at v
  unfold Tests;omega
 end
-end ProximityPrize.SubmissionBinaryLower.Outer72
+end ProximityPrize.SubmissionBinaryLower.uiU

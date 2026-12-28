@@ -1,22 +1,20 @@
+import ProximityPrize.SubmissionBinaryLower.TreePack85
+import ProximityPrize.SubmissionBinaryLower.Arrays85
 import ProximityPrize.SubmissionBinaryLower.IntSum67
 import ProximityPrize.SubmissionBinaryLower.CpBoost62
-import ProximityPrize.SubmissionBinaryLower.TopFour72
-set_option linter.all false
 set_option Elab.async false
-section
-open ProximityPrize.SubmissionBinaryLower.IntSum67
-private def Za:Proof:=0x101205018b0f851a8d068411ab0290132a17a119b301080b
-private def Zb:Proof:=0x1b022dc00051a8fc0c03050341a29109644428158b04c341780c165101090d
-private def Zc:Proof:=0x1e00e01c40801f09007c029ef0002846a0f10801c05019013818440079040078266410e85c0540601598a4228201785c4660b90cbd84040f10d8b15
-end
-set_option autoImplicit false
+set_option linter.all false
+open ProximityPrize.SubmissionBinaryLower.Ar85
+open ProximityPrize.SubmissionBinaryLower.IntSum67.Hdr74
+open ProximityPrize.SubmissionBinaryLower.IntSum67.ubO
 set_option linter.unusedVariables false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
-open Companion32
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
+open ucs
 open ProximityPrize.SubmissionBinaryLower.IntSum67
 set_option maxRecDepth 19000
+private def bKA:=tree85 jP (fun _=>(wRl 0)) (fun i=>[(wRl),(wUU),(wHz),((fun t=>jD (t%268435456) (t >>> 28))),(wPE),(wDX),(wU),(wAZ),(wHs),(wS),(wFE),(wI5),(wAJ),(wAU),(wMN),(wLV),(wEC),(wIa),(wBe),(wI8),(wFj),(wD2),(wD9),(wKl),(wHy),(wJY),(wGT),(wKp),(wQn),(wLY),(wB4),(wB5),(wN9),(wB7),(wAs),(wBE),(wZ1)].getD i (wRl)) (wRl) 6 1 6
 set_option maxHeartbeats 140000000 in
-private theorem tree69PaFlat {k l s a d o z i b yy R H T v w g e m π₀ xr yr uu zz rA rB rC rD rE rG:ℤ}
+private theorem uDrP {k l s a d o z i b yy R H T v w g e m π₀ xr yr uu zz rA rB rC rD rE rG:ℤ}
  (a4:0≤ i)
  (a2:0≤ -i+e)
  (t:0≤ H)
@@ -62,27 +60,26 @@ private theorem tree69PaFlat {k l s a d o z i b yy R H T v w g e m π₀ xr yr u
  (k7:0≤ -k+xr-rC∨0≤ -2+k-xr+rC)
  (l1:0≤ -4-R-T+rA∨0≤ 2+R+T-rA)
  (k3:0≤ -2-k-R-T-rA∨0≤ k+R+T+rA)
- (plusaug26:0≤ 1-i)
- (plusaug29:0≤ 1-b)
- (plusaug30:0≤ -b∨0≤ i-1)
- (pluscut0:0≤ (2)-(g-yy-rG)∨0≤ (g-yy-rG)-(4))
- (pluscut4:0≤ (0)-(g-yy-rG)∨0≤ (g-yy-rG)-(2))
+ (ub3:0≤ 1-i)
+ (ubn:0≤ 1-b)
+ (ubd:0≤ -b∨0≤ i-1)
+ (ub0:0≤ (2)-(g-yy-rG)∨0≤ (g-yy-rG)-(4))
+ (ubp:0≤ (0)-(g-yy-rG)∨0≤ (g-yy-rG)-(2))
  (plusflat:0≤ -rG)
  (plusflatx:0≤ -rC)
  (plusrG:0≤ rG∧0≤ 1-rG):
  0≤11*k+3*s+6*a+1*o+46*i-13*b+20*H+10*v:=by
  by_contra! bad62
- exact FastSum72.sumFalse
-  (ProximityPrize.SubmissionBinaryLower.ContextRows67.Ycv k l s a d o z i b yy R H T v w g e m π₀ xr yr uu zz rA rB rC rD rE rG)
-  (open ProximityPrize.SubmissionBinaryLower.ContextRows67 in (Yj (YQ (Y1 (Y0 Xn8 XwE) (YT (YR X3 (YW XbK XcI)) (YY (YX Xb7 XP) XvV))) (YH (YC (YG XaN (YD XC XdL)) (YJ Xv0 (YO Xf5 (Yd (Ye (Yc Xa (Yb (Ya Xgp XcR) Xl)) XqC))))) (YF (Yy Xcg (Yw Xex (Yd (Ye Xep (Ye XiE (Yc Xa (Yb Xsg XG))))))) (YB (Yi Xb5 Xk1) (Yl Xfq Xej))))) (Yr (Yt (Yf (Yh Xe8 (Ys Xka Xgy)) (Ym (Yd (Yc Xa (Ya (Yb (Ya (Yb (Ya (Ya (Yb XlF XcK) Xdd) Xt) XB) Xpo) Xb8) Xb9))) (Yo XiR XeS))) (Yk (Yz (Yd (Yc Xa (Ya XsF Xe))) (Yv XcD XiK)) (Yx (Yg Xan Xbo) (Yn (Yd (Ye (Yc Xa (Ya Xd7 XY)) (Yc Xa (Yb XdV XY)))) Xh4)))) (YL (Yu (Yp XdY (Yq (Yd (Ye (Yc Xa (Ya Xgl XY)) (Yc Xa (Yb XdW XY)))) (Yd (Ye (Yc Xa (Yb Xvz Xf)) (Yc Xa (Ya Xy6 Xf)))))) (YE (YA (Yd (Ye (Yc Xa (Ya (Yb Xr5 Xb) Xe)) (Yc Xa (Yb (Ya (Ya Xu Xd) Xb) Xe)))) (Yd (Ye (Yc Xa (Yb (Yb (Yb XcT Xd) Xb) Xe)) (Yc Xa (Ya (Ya (Ya XF Xd) Xb) Xe))))) XwF)) (YS (YP X8 (YN (Yd (Ye (Yc Xa (Yb Xu XFY)) (Yc Xa (Yb XFY XD)))) (Yd (Ye (Yc Xa (Yb Xa XFY)) (Yc Xa (Yb XFY Xu)))))) (YV (YU Xys (Yd Xw6)) (YZ XoR (Yd (Yah (Ya (Ya (Yb (Ya (Ya (Ya (Ya XK6 Xg3) Xfw) Xbc) (.mulL 46 Xo)) (.mulL 13 Xal)) (.mulL 20 XR)) (.mulL 10 XE)) Xa)))))))))
-  (.d 47 (.d 28 (.d 35 0x100705d0181e1f0346a2882825069282303c0a20874410891c2f14416088650701098e (.d 36 (.d 38 Za (.d 43 0x681c0d400048d4150300a0a0641a0a88819100a21d060560509869088d02f014160d86509010990 Zb)) 0x200e0a024034060787c0d1a84a0d0304607814410e882112385e088650701098d)) (.d 35 0x180e18406050f8246a0d08164149c118140a050a81c1003039043a41089905e5905a54040d0d8911 (.d 36 (.d 38 Za (.d 43 (.d 19 0x6c0701bc24152092790003087c1246a0da1005b0503088800c2a0d2200370403704c5443a0d02b030131a40bc16c169020206d0d8a94 (.d 42 (.d 15 (.d 40 (.d 44 0xcc0e1540781909019008670f8451a867080891086702851110290d0290a88904018098890e888160501513908b0e17b7f010670d8a15 (.d 37 0x1640e07d02114079d01282d1a8b30801414369111510d09f0a8d91009f040390f0d90e8d8162a015064131cc1781d058b30d8a14 0x181c05020a03c0c248825030099800143e0a3507080488824100413190e820984422602f070d8892)) 0xcc0e045021540781109011008890f8451a867080cc141191108d0d0490a88904010098890e9181504908aec17989010670d8a14) (.d 49 (.d 40 (.d 44 0xcc0e1540781909019008670f8451a867080891086702851110290d0290a88904018098890e888160501513908b0e17954189551937f010670d8a17 (.d 37 0x1640e07d02114079d01282d1a8b30801414369111510d09f0a8d91009f040390f0d90e8d8162a015064131cc17914189151901d058b30d8a16 0x60701408280f0309220940c026600050f828d41c20122209040104c643a08261108980bc50622a32070d8894)) 0xcc0e045021540781109011008890f8451a867080cc141191108d0d0490a88904010098890e9181504908aec179541895519189010670d8a16) (.d 44 (.d 39 (.d 48 0x3038d8241c0782824146a0e10110514884904e1e150b04140b14422682f1c180e8c84416a202070d8893 0xc0e0d0705019104851a8708101199110d0d110aa90e98152908b4178c180d1a2101070d8812) 0xc070241c2609091a86840444230271511058685c2a0a08410e880b05054c2116817840c42468f2020d0d8894) 0x16070b41c2a031904a8800146a0e10201184850a4442a1a2110148748058502a09089a0bcb0625a34170d8894))) (.d 49 (.d 15 (.d 40 0x60701408280f0309018054c000a350708060a0244412080209948742054102621089a0bc1432c202070d8894 (.d 39 0xe1228078309030085051c13830a89100b04020988158505880c Zc)) (.d 39 0xe1228078309030085051c13830a89100b0402098815a818a9190505880e (.d 40 0x181c05020a03c0c2406015300028d41c2018280911048200826521d0815040988422682f14188a8c81432c202070d8896 Zc))) 0xc0e0683814068200051a838404046521d081514844d05e18310919868d01432c202070d8891))) Zb)) 0x6038581202406050f8246a0d080504605028142a070400c0e410e904226417a54040d0d8910))) (.d 41 0x609502981c852a2d5198686 (.d 43 (.d 28 (.d 38 (.d 40 (.d 22 0x681c1a02c048d405050320d050500a88819100a21d028520c0ac69088682f014160d86509010990 (.d 19 (.d 22 0x140e060581c240a3503050683530509a220609948749852221135173a0bc0c16161979010891 0x140e060581c240a35030506834d0506a220609948746852221135172e0bc0c16161979010891) (.d 22 (.d 39 0xd00e1a00b069090690080b1a8950501f069ac1411e139ad1113d10068098650e8d61493c1588317095058690ca69010a13 0x181c180b038481c02063507069c0a0084e722205100304c543a382904158d8b9285e0e1941010892) 0xd038340581b09036010246a02828190682828054440c8801a098a21d028520c0ac691709c2f014160d86509010993))) (.d 39 0x40e0a0a3050409c910102b184c4845d169a3314161864901078d 0x40e0b0f851a8d06b61404138910081596130908a916ab172d19830cbb01080f)) 0x50380e04051a8b8180c141a0d1d1114874384c521135171f0bc0c1616197901088f) (.d 19 (.d 38 (.d 40 (.d 22 0x6c070d202c0de120a90483087c1246a0da1005b0503088800c2a0d2200370403704c5443a060290681593c0bc16c169020206d0d8a94 (.d 22 0xc0e0582c0b090146a070801c1458140141859110142a030402826290e8b05235172305e070594404070d8913 0x30382c160b09028d41c200e0a2c1402830b4440a1503040504ca43a2c293517300bc1c16a202070d8893)) 0xc0e0587c146a0e1009052d0a0341832201815940986422c22d2b17288cc24166602070d8891) 0x180e04c24250480c3e091a834204f0302c14511101c2a070404826490e8a04c67172d05e0b05a6c040d0d8913) (.d 22 0xc0386205825018061200c020687c111a832100541406814050a81a080082638874690892c2f054168e808190d8993 (.d 22 0x10c0e26c0b08709087008590f8351a84f080850510d0601d0a0591117110086098a90e82c149701580f16a4d1708505b09010870d8a15 (.d 38 0x300e1fc160ec241d804111a83210054144e814230a89220034101d04ca10e8902b1384c118b4d11713a3305416a0808190d8995 0x6038520b0340807018542415008246a0d0802c140d110242a070405026510e8184c69171d85e0b05a84040d0d8914))))) (.d 23 0xa30203f0f9fe0b82d1a81705085068c1108e111070148c015afa1781705ab7010a0d (.d 23 0x59020f82e051a80c140d068a44259110b05228158d45cb61780c165101090d (.d 23 0x16824682e0a35030506834a4425a0728159a8b9785e060b5101088c (.d 23 0x350207c170246a0282819068a2210d4440d0a450158d22e5b05e0282ca101098d (.d 24 0xe50203e0c0f80b8111a80905031068a1108e511072148a0158d1172d81780905849010a0e (.d 35 0x2d02031aa1050706be119510ad11161494159b173c17a105a901080d 0x50408108180690f82c8d4214201b8231d1108d488810c10086070d4148e80ad0445cf602f399010a8f)))))))))
-  ⟨⟨⟨⟨⟨a4,⟨a2,t⟩⟩,⟨S,⟨E,f2⟩⟩⟩,⟨⟨c2,⟨h0,g7⟩⟩,⟨⟨W,c3⟩,⟨q,f1⟩⟩⟩⟩,⟨⟨⟨d1,⟨I,J⟩⟩,⟨⟨c1,n⟩,⟨V,g8⟩⟩⟩,⟨⟨f5,⟨g0,C⟩⟩,⟨⟨b9,P⟩,⟨r,f9⟩⟩⟩⟩⟩,⟨⟨⟨⟨y,⟨A,j⟩⟩,⟨g9,⟨a8,g3⟩⟩⟩,⟨⟨e1,⟨f7,d4⟩⟩,⟨⟨G,a1⟩,⟨m6,e2⟩⟩⟩⟩,⟨⟨⟨d7,⟨k8,k7⟩⟩,⟨⟨l1,k3⟩,⟨plusaug26,plusaug29⟩⟩⟩,⟨⟨plusaug30,⟨pluscut0,pluscut4⟩⟩,⟨⟨plusflat,plusflatx⟩,⟨plusrG,bad62⟩⟩⟩⟩⟩⟩
+ exact IntSum67.sumFalse
+  (ebd k l s a d o z i b yy R H T v w g e m π₀ xr yr uu zz rA rB rC rD rE rG)
+   jFF6
+  (jP 47 (bKA 0x711a41aa413f0d14867e0a3a00024160499d2fb1a95c026617e05c9f9959012eae26027ca20001f85829e6d4e87c9cd2a04dc0394e34300fa6a98840a035538502474e040d28817c2fce77e82cc8c6e35702d4b9e9d427822df25e131f87b836c61c031383b8eec36e0faf807013da743f03e35e00b785b8031ea1df40e4c5043911301ff9138c14c00f847c686f800a273bc98b34c22c748b8064c07f8728f13c475020d0209260e7fe728e36c46c01cef00a158e0ac3f4274f045be4bc263f0f706d8c3806270771dd86dc1f5f00e027b4e87e07c6bc016f0b70063d43be81c98a087ea041a04124c1d5f8e36c46c01cef00a158c0903e52c44e18146003e087c341be000a2743ecc9822c3922d0064de1997cf62b1056047a73e49cd04a991810ab96b253ce775659af14fbd9581ce1a1fe7181808f90737e541128ef851348015ee74398e74e3256015ec07386a7fc0214047af27282a739c21a9d483e747d0ce2fbb501ce159dc846e09ca85c1cf021381c02041679d1f9b03312722316b3d30dbc3537d02112a603fd1728618616408a44620e046064786342161c038e7faa6375a22e39579501c6a980ff138cf6251089bf0904b8620007821f0d080189cef930af4204340b4019378685f15244c07fd9ceb1361ac6c029f2725841a538de8e9744cb96b58d3e448b1073c04758c06744c07f13cae844a980ff9c0438e4121c7202644c4581370c8e439642df40b1cff54c70d221c676997058d5301fe2813e842922e2860c3059011444610701180c87861a105870071d1fdd6445c394bca4070d53788c3fb128a584825c310003c10f868400c4e87d7a1021a05a00c9bc2e23aa96ce1d609b0358360053c9384b020d0a706f4753ee58b5834f84482c4073d0b1b113788e3f214a700870e4090e1c804c44c22c04dc190e438b20b7d0163a3fc3444386734cb4161aa6f1246e8d2bc1cc0bc129e1d45002d81d44b00b0014e06858fe14ee743ed1c7988b9235d1b26228bd05f9c468f4848189d2fd28e0f00811fc2007980af227e6a933f1515c2b940048af8933a5d8c05f9bc2e073864278d2155c08fc7c71f8c467c0d020a74be8d513c1460ff0040d634300fccac80975713013e510000fc2c14f36a743e4e695026e01ca71a1807c694836113c78399c76088021c870708cce87cce3b110919f0310ba0bf388d1e9090313a5fa51c1e01023f8400f155303f0ce3fc38824f013c8604b60829d2fa3569333dc0b80e39) (bKA 0x29565cb972e6118acd03ecd381cf166e82740040227e2e5ce97faf339e3a4bb5504063c051d23c3f0fb3005fa84813e22f0fb5333a5fad2557c08f80501c68561f71b397c409e997041800c5e20a31d2fdae39e0b840f01ed70c24e6319d79009f358210022e414f9d2fdac64f0b11f2e020ab1a1887e33362798b08000ac2ac93ce97ee8d3cccdc03056302a0f918cd6ae02798584005570a79d2fda8c9c25713db8070ac68601faa5bc0be09e46082280142d006b53a5fbe477c16e8bfb7012758d0d43ee132c5931999ed489e2a53148548804090d40409f091d1f75824d9544a404fc368f8e14da33c20c23927c56580b8159120484a24d94fc383abe47426cdcafd2e009f8831732692c03295856f0561a618461a18414c342c208209f070843abeb78956216b35942013f1221ee02bd44de6d44800ce2d2424549444623600747a5409717d61a0013e1c41e63332da790051c54a4280a91008023020a69cc9d2fb38279b44009f86cffa0867a290bf85c20d24b821d03033b13ade5cac8a79a039e172bd62c999dab44e28a4502864080820b3ce97df52a0aee94a94013f0c5ef319daba138a29140a190202082a79d2f8b52b057ba51528027e19bbe3012f78e617894f3aa805b0ea96058029c34b1fce974eef315c0338d7ad1d6c027c4373cc999d9b44e70e9ce84000ca8a0f73a5ef6324981cf0a5bf42710d69484f980950f8cbae4eb7e2d4102b280e784cd72d779983e5409f1d6fc4b0c12501cf0799eb132c6633dc86c44f3c3612c22013c1c30747c9a761404ac66a672c013f0d98f3b19b6e28899c68929f843a3f24d09b06e0285a972804fc2d5fc3405b5629d9311b333320e0c90493cce0cc757d3b1d406ac11dace567c99809f882b759333b6689ce19038e84001fb9d2fb6a6419d935a24027e16abe66772d139c32071d08003f73a5fcd5284bb26b44804fc2d578d2906c2278f07338ec110047839d2f8cc760a01258cca67b06217117181033b7fa90394e33))
+  ⟨⟨⟨⟨⟨a4,⟨a2,t⟩⟩,⟨S,⟨E,f2⟩⟩⟩,⟨⟨c2,⟨h0,g7⟩⟩,⟨⟨W,c3⟩,⟨q,f1⟩⟩⟩⟩,⟨⟨⟨d1,⟨I,J⟩⟩,⟨⟨c1,n⟩,⟨V,g8⟩⟩⟩,⟨⟨f5,⟨g0,C⟩⟩,⟨⟨b9,P⟩,⟨r,f9⟩⟩⟩⟩⟩,⟨⟨⟨⟨y,⟨A,j⟩⟩,⟨g9,⟨a8,g3⟩⟩⟩,⟨⟨e1,⟨f7,d4⟩⟩,⟨⟨G,a1⟩,⟨m6,e2⟩⟩⟩⟩,⟨⟨⟨d7,⟨k8,k7⟩⟩,⟨⟨l1,k3⟩,⟨ub3,ubn⟩⟩⟩,⟨⟨ubd,⟨ub0,ubp⟩⟩,⟨⟨plusflat,plusflatx⟩,⟨plusrG,bad62⟩⟩⟩⟩⟩⟩
   (by decide +kernel)
-
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w fee:ℤ}
 set_option maxHeartbeats 7000000 in
-theorem r69PaFlat (r:Cell .pa o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .pa k l s a d o i b yy P R H T v)
- (det0:BonusSite63 .pa false (k+4*H) o l a g yy R T v fee):
+theorem uDBi (r:Cell .pa o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .pa k l s a d o i b yy P R H T v)
+ (det0:umA .pa false (k+4*H) o l a g yy R T v fee):
  0≤11*k+3*s+6*a+1*o+46*i-13*b+20*H+10*v:=by
  have r0:=r.data.site
  have r3:=r.bs
@@ -131,9 +128,9 @@ theorem r69PaFlat (r:Cell .pa o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b
  obtain ⟨previous,Ext,old₁,old₂⟩:=pr.2 rfl
  obtain ⟨pb,pc⟩:=old₁ true
  obtain ⟨pa,pd⟩:=old₁ false
- simp only[Tag.route,score,bonus43,ite_true,ite_false,Bool.false_eq_true] at pa pb pc pd
+ simp only[Tag.route,score,ufZ,ite_true,ite_false,Bool.false_eq_true] at pa pb pc pd
  have pe:=old₂ (by simp[Tag.route])
- simp only[Tag.route,extra53] at pe
+ simp only[Tag.route,uey] at pe
  obtain ⟨xr,yr,uu,zz,ex,ey,eu,ez,⟨tx,ty,tz⟩,⟨tu,tv,tw⟩,spec⟩:=r.raw.atPlace
  have he:=spec.new
  simp only[Tag.extra] at he
@@ -141,9 +138,9 @@ theorem r69PaFlat (r:Cell .pa o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b
  subst zd
  obtain ⟨x₀,y₀,u₀,z₀,hx,hy,hu,hz,det⟩:=det0
  rw[show x₀=xr by omega,show y₀=yr by omega,show u₀=uu by omega,show z₀=zz by omega] at det
- simp only[detail63,Bool.false_eq_true,ite_false,ite_true] at det
+ simp only[ujk,Bool.false_eq_true,ite_false,ite_true] at det
  have flat69:=det
- refine tree69PaFlat (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (v:=v) (w:=w) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (rA:=((R+T)%2)) (rB:=((uu)%2)) (rC:=((xr)%2)) (rD:=((zz)%2)) (rE:=((yr)%2)) (rG:=((g-yy)%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+ refine uDrP (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (v:=v) (w:=w) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (rA:=((R+T)%2)) (rB:=((uu)%2)) (rC:=((xr)%2)) (rD:=((zz)%2)) (rE:=((yr)%2)) (rG:=((g-yy)%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
  ·clear * - r0;omega
  ·clear * - r0;omega
  ·clear * - r34;omega
@@ -197,4 +194,4 @@ theorem r69PaFlat (r:Cell .pa o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b
  ·clear * - flat69;omega
  ·clear * - flat69;omega
  ·clear * - ;omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
+end ProximityPrize.SubmissionBinaryLower.ubQ.Cp60

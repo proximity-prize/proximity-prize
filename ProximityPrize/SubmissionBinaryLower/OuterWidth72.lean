@@ -1,10 +1,10 @@
 import ProximityPrize.SubmissionBinaryLower.OuterReduce72
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 5000
-namespace ProximityPrize.SubmissionBinaryLower.Outer72
-open Polynomial B6401ContactKerD B6402SeedCoordinates B6402MixedDegree
+namespace ProximityPrize.SubmissionBinaryLower.uiU
+open Polynomial ubi uck ucK
 open scoped BigOperators Classical
 noncomputable section
 variable {K:Type} [Field K] [CharP K 2]
@@ -16,8 +16,8 @@ def Box (a:B) (j w L N:ℕ):Prop:=∀ i,a.coeff i≠0→i+j*w≤L∧(a.coeff i).
 def Fits (f:P) (w L N:ℕ):Prop:=∀r y,Box (cf f r y) y w L N
 theorem fits_of {f:P} {w L q N:ℕ} (hw:wdeg w f≤L) (hm:mixed q f≤N):Fits f w L N:=by
  intro r y i hi
- exact ⟨(Nat.le_add_right _ _).trans ((wdeg_le_iff ..).mp hw r y i hi),
-  (Nat.le_add_right _ _).trans ((mixed_le_iff ..).mp hm r y i hi)⟩
+ exact ⟨(Nat.le_add_right _ _).trans ((ug4 ..).mp hw r y i hi),
+  (Nat.le_add_right _ _).trans ((ujW ..).mp hm r y i hi)⟩
 theorem Box.sum {a b:B} {j w L N:ℕ} (p:Box a j w L N) (q:Box b j w L N):
  Box (a+b) j w L N:=by
  intro i hi;rw[coeff_add] at hi ⊢
@@ -65,4 +65,4 @@ theorem fits_rem {f g:P} {w D L H N:ℕ} (hf:Five f) (hp:Fits f w (D+5*w) H) (hq
   rw[reduce,add_mul,add_mul,one_mul,one_mul,add_comm (n*D),add_comm (n*H),←add_assoc,←add_assoc]
   exact ih (fits_step hf hp hq)
 end
-end ProximityPrize.SubmissionBinaryLower.Outer72
+end ProximityPrize.SubmissionBinaryLower.uiU

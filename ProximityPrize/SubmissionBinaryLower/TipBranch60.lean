@@ -1,10 +1,10 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfWeightedResultant
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
+namespace ProximityPrize.SubmissionBinaryLower.ucD
 section
-open Polynomial B6401ContactKerD B6401KerDOrders
+open Polynomial ubi ucn
 open scoped Classical BigOperators
 set_option maxHeartbeats 2000000
 structure Deck (L:Type*) where
@@ -20,7 +20,7 @@ noncomputable def Deck.count (d:Deck L) (P:L[X]):ℕ :=
  ∑k∈d.keys,if keyMatches k P then 1 else 0
 end
 section
-open Polynomial B6401ContactKerD B6401KerDOrders B6407Table4Common
+open Polynomial ubi ucn ubY
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxHeartbeats 2000000
@@ -32,17 +32,17 @@ local notation (priority := high) "X" => Polynomial.X
 namespace N47
 noncomputable abbrev ι:K →+* L:=algebraMap K L
 noncomputable abbrev x (i:I):=ι (BinaryIRSProfile.domain i)
-noncomputable abbrev y (D:KerD45Data) (i:I):=ι (D.y i)
-noncomputable abbrev a (D:KerD45Data) (i:I):=ι ((D.gj 2).eval (BinaryIRSProfile.domain i))
-noncomputable abbrev f (D:KerD45Data):BiPoly L:=D.f0.map (mapRingHom ι)
-noncomputable abbrev h (D:KerD45Data):BiPoly L:=D.f1.map (mapRingHom ι)
-abbrev H (D:KerD45Data):=D.W_F-1048574
-abbrev R (D:KerD45Data):=4*D.W_F+5*H D-20*1048575
-noncomputable abbrev sf (D:KerD45Data) (i:I):=shiftBi (x i) (y D i) (f D)
-noncomputable abbrev sh (D:KerD45Data) (i:I):=shiftBi (x i) (y D i) (h D)
+noncomputable abbrev y (D:ubN) (i:I):=ι (D.y i)
+noncomputable abbrev a (D:ubN) (i:I):=ι ((D.gj 2).eval (BinaryIRSProfile.domain i))
+noncomputable abbrev f (D:ubN):BiPoly L:=D.f0.map (mapRingHom ι)
+noncomputable abbrev h (D:ubN):BiPoly L:=D.f1.map (mapRingHom ι)
+abbrev H (D:ubN):=D.W_F-1048574
+abbrev R (D:ubN):=4*D.W_F+5*H D-20*1048575
+noncomputable abbrev sf (D:ubN) (i:I):=shiftBi (x i) (y D i) (f D)
+noncomputable abbrev sh (D:ubN) (i:I):=shiftBi (x i) (y D i) (h D)
 end N47
 open N47
-structure ChartNative47 (D:KerD45Data):Prop where
+structure ChartNative47 (D:ubN):Prop where
  fc:(f D).natDegree≤5
  hc:(h D).natDegree=4
  rn:resultant (f D) (h D) 5 4≠0
@@ -69,13 +69,13 @@ structure ChartNative47 (D:KerD45Data):Prop where
   P.eval (x i)=y D i
 end
 section
-open Polynomial B6401ContactKerD B6401KerDOrders
+open Polynomial ubi ucn
 open scoped Classical BigOperators
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 5500
 variable {L:Type*} [Field L] [CharP L 2]
 section
-theorem raw_deck47 (E:List (Event L)) (distinct:E.Pairwise (fun x y=>x.1≠y.1))
+theorem u8R (E:List (Event L)) (distinct:E.Pairwise (fun x y=>x.1≠y.1))
   (pos:∀e∈E,0< e.2) (nonempty:∀e∈E,e.1≠[]) :
   ∃ d:Deck L,d.cost=10000^2*eventCost E ∧
    (∀P:L[X],d.reward P=10000*eventReward E P∧d.count P≤eventReward E P) ∧
@@ -102,7 +102,9 @@ theorem raw_deck47 (E:List (Event L)) (distinct:E.Pairwise (fun x y=>x.1≠y.1))
    wt:=w
    pos:=by
     intro k hk
-    rcases Finset.mem_insert.mp hk with rfl | hk;exact nonempty _ (List.mem_cons_self ..);exact d.pos _ hk
+    rcases Finset.mem_insert.mp hk with rfl | hk
+    ·exact nonempty _ (List.mem_cons_self ..)
+    ·exact d.pos _ hk
    unit:=by
     intro k hk
     rcases Finset.mem_insert.mp hk with rfl | hk
@@ -153,7 +155,9 @@ noncomputable def overlay (d e:Deck L):Deck L where
  wt:=fun k => (if k∈d.keys then d.wt k else 0)+(if k∈e.keys then e.wt k else 0)
  pos:=by
   intro k hk
-  rcases Finset.mem_union.mp hk with h|h;exact d.pos _ h;exact e.pos _ h
+  rcases Finset.mem_union.mp hk with h|h
+  ·exact d.pos _ h
+  ·exact e.pos _ h
  unit:=by
   intro k hk
   constructor
@@ -176,7 +180,7 @@ theorem sum_extend {J:Type*} {s t:Finset J} (h:s⊆t) (f:J→ℕ) :
   ext k
   exact Finset.mem_filter.trans (and_iff_right_of_imp fun x=>h x)
  rw[u]
-theorem overlay_cost (d e:Deck L) :
+theorem u7x (d e:Deck L) :
   (d.overlay e).cost=d.cost+e.cost+2*(∑ k∈e.keys,if k∈d.keys then d.wt k*e.wt k else 0):=by
  unfold cost
  let t:=d.keys ∪ e.keys
@@ -190,7 +194,7 @@ theorem overlay_cost (d e:Deck L) :
  intro k _
  simp only[overlay]
  split_ifs<;>ring
-theorem overlay_reward (d e:Deck L) (P:L[X]) :
+theorem u49 (d e:Deck L) (P:L[X]) :
   (d.overlay e).reward P=d.reward P+e.reward P:=by
  unfold reward
  let t:=d.keys ∪ e.keys
@@ -203,7 +207,7 @@ theorem overlay_reward (d e:Deck L) (P:L[X]) :
  intro k _
  simp only[overlay]
  split_ifs<;>ring
-theorem overlay_count (d e:Deck L) (P:L[X]) :
+theorem u48 (d e:Deck L) (P:L[X]) :
   (d.overlay e).count P≤ d.count P+e.count P:=by
  unfold count
  let t:=d.keys ∪ e.keys
@@ -221,10 +225,10 @@ theorem overlay_count (d e:Deck L) (P:L[X]) :
   exact Nat.le_add_left _ _
 end Deck
 end
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix
+end ProximityPrize.SubmissionBinaryLower.ucD
 end
-namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Tip52
-open Polynomial B6401ContactKerD B6401KerDOrders
+namespace ProximityPrize.SubmissionBinaryLower.ucD.Tip52
+open Polynomial ubi ucn
 open scoped Classical BigOperators
 section
 set_option maxHeartbeats 650000
@@ -335,10 +339,10 @@ theorem key60 {d:Deck L} {y z:L} {m lc:ℕ} (l:0<lc) (P:L[X]) (py:P.eval 0=y) (p
  rw[Nat.mul_assoc,Nat.mul_comm m] at x
  exact x.not_ge lim
 end
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Tip52
+end ProximityPrize.SubmissionBinaryLower.ucD.Tip52
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
-open Polynomial B6401ContactKerD B6401KerDOrders
+namespace ProximityPrize.SubmissionBinaryLower.ucD
+open Polynomial ubi ucn
 open scoped Classical BigOperators
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 5500
@@ -460,7 +464,7 @@ private theorem stiff (p q:BiPoly L)
   rw[←g,step p f,step q h,a]
   ring
  exact ne (mul_left_cancel₀ n d)
-theorem stiff_shift (f h:BiPoly L) (x y:L) (fc:f.natDegree≤5) (hc:h.natDegree=4)
+theorem uDfv (f h:BiPoly L) (x y:L) (fc:f.natDegree≤5) (hc:h.natDegree=4)
   (fo:OrdinaryOrder (shiftBi x y f) 2) (ho:OrdinaryOrder (shiftBi x y h) 2)
   (ex:¬OrdinaryOrder (shiftBi x y f) 3∨¬OrdinaryOrder (shiftBi x y h) 3)
   (hodd:∀j:ℕ,j%2=1→(shiftBi x y h).coeff j=0)
@@ -480,13 +484,13 @@ theorem stiff_shift (f h:BiPoly L) (x y:L) (fc:f.natDegree≤5) (hc:h.natDegree=
    ((taylor x (h.eval R)).coeff 2=0→(taylor x (h.eval R)).coeff 3=0→
     side a ((taylor x R).coeff 1)+(a.coeff 2).coeff 0*((taylor x R).coeff 2)^2=
     (side b ((taylor x R).coeff 1)+(b.coeff 2).coeff 0*((taylor x R).coeff 2)^2)*(taylor x R).coeff 1):=by
-  have c:=contact a b ((shift_degree f x y).le.trans fc)
-   ((shift_degree h x y).le.trans (by omega)) fo ho hodd fodd fe (taylor x R-C y)
+  have c:=contact a b ((uo8 f x y).le.trans fc)
+   ((uo8 h x y).le.trans (by omega)) fo ho hodd fodd fe (taylor x R-C y)
    (by rw[coeff_zero_eq_eval_zero,eval_sub,r0,eval_C,sub_self]) (by
     unfold a b
-    rw[shifted_eval,shifted_eval,rg,taylor_mul,taylor_derivative,derivative_sub,derivative_C,sub_zero])
+    rw[unu,unu,rg,taylor_mul,taylor_derivative,derivative_sub,derivative_C,sub_zero])
   unfold b at c
-  rw[shifted_eval] at c
+  rw[unu] at c
   simpa only [coeff_sub,coeff_C,ite_eq_right (show (1:ℕ)≠0 by decide),ite_eq_right (show (2:ℕ)≠0 by decide),sub_zero] using c
  obtain ⟨pf,ph,pd⟩:=contact' P p0 pg
  obtain ⟨wf,wh,_⟩:=contact' W w0 wg
@@ -495,14 +499,14 @@ theorem stiff_shift (f h:BiPoly L) (x y:L) (fc:f.natDegree≤5) (hc:h.natDegree=
  exact ⟨wh ▸ n,c⟩
 private theorem take (d:Deck L) (e:Deck L):
   (d.overlay e).cost=d.cost+e.cost+2*(∑ k∈e.keys,weight d k*e.wt k):=by
- rw[Deck.overlay_cost]
+ rw[Deck.u7x]
  simp only[weight,ite_mul,zero_mul]
-theorem base_reward (d:Deck L) {y z:L} {P:L[X]} (py:P.eval 0=y) (pz:P.coeff 1=z):
+theorem uApj (d:Deck L) {y z:L} {P:L[X]} (py:P.eval 0=y) (pz:P.coeff 1=z):
   weight d [y]+weight d [y,z]≤d.reward P:=by
  have h:keyMatches [y] P:=by simp[keyMatches,coeff_zero_eq_eval_zero,py]
  have g:keyMatches [y,z] P:=by
-  rw[matches_cons]
-  simp only[keyMatches,List.length_singleton,Fin.forall_fin_one,Fin.val_zero,sectionTail_coeff,zero_add]
+  rw[us6]
+  simp only[keyMatches,List.length_singleton,Fin.forall_fin_one,Fin.val_zero,u2w,zero_add]
   simp[py,pz]
  let U:Finset (List L):={[y],[y,z]}
  have sub:U.filter (·∈d.keys) ⊆ d.keys:=fun _ t=>(Finset.mem_filter.mp t).2
@@ -513,34 +517,31 @@ theorem base_reward (d:Deck L) {y z:L} {P:L[X]} (py:P.eval 0=y) (pz:P.coeff 1=z)
  rw[Finset.sum_insert (by simp),Finset.sum_singleton]
  simp[h,g,weight]
 private theorem two (P:L[X]) (y z:L):keyMatches [y,z] P↔P.eval 0=y∧P.coeff 1=z:=by
- rw[matches_cons]
+ rw[us6]
  simp only[keyMatches,List.length_singleton,Fin.forall_fin_one,Fin.val_zero,
-  sectionTail_coeff,zero_add]
+  u2w,zero_add]
  simp[eq_comm]
 private theorem one (P:L[X]) (y:L):keyMatches [y] P↔P.eval 0=y:=by
  simp[keyMatches,coeff_zero_eq_eval_zero]
-
-/-- A key of weight at most one unit can take the entire bonus at the
-first coefficient. The extra cross term fits exactly at one unit. -/
-private noncomputable def single70 (y:L):Deck L where
+private noncomputable def uAB3 (y:L):Deck L where
  keys:={[y]}
  wt:=fun _=>40500
  pos:=by intro k hk;simp at hk;subst k;simp
  unit:=by intro k _;exact ⟨by decide,by decide⟩
-theorem bonus70 (d:Deck L) (y:L) (sm:weight d [y]≤10000):
+theorem ufk (d:Deck L) (y:L) (sm:weight d [y]≤10000):
  ∃e:Deck L,e.cost≤d.cost+2450250000∧[y]∈e.keys∧40500≤e.wt [y]∧∀P:L[X],
   d.reward P+(if P.eval 0=y then 40500 else 0)≤e.reward P∧e.count P≤d.count P+2:=by
- refine ⟨d.overlay (single70 y),?_,Finset.mem_union.mpr (Or.inr (by simp[single70])),?_,?_⟩
+ refine ⟨d.overlay (uAB3 y),?_,Finset.mem_union.mpr (Or.inr (by simp[uAB3])),?_,?_⟩
  ·rw[take]
-  simp only[Deck.cost,single70,Finset.sum_singleton]
+  simp only[Deck.cost,uAB3,Finset.sum_singleton]
   omega
- ·simp[Deck.overlay,single70]
+ ·simp[Deck.overlay,uAB3]
  intro P
  constructor
- ·rw[Deck.overlay_reward]
-  simp only[Deck.reward,single70,Finset.sum_singleton,one,le_refl]
- refine (Deck.overlay_count _ _ _).trans (Nat.add_le_add_left ?_ _)
- simp only[Deck.count,single70,Finset.sum_singleton]
+ ·rw[Deck.u49]
+  simp only[Deck.reward,uAB3,Finset.sum_singleton,one,le_refl]
+ refine (Deck.u48 _ _ _).trans (Nat.add_le_add_left ?_ _)
+ simp only[Deck.count,uAB3,Finset.sum_singleton]
  split <;> decide
 private noncomputable def twin (y w:L) (c:List L) (len:2≤c.length):Deck L where
  keys:={[y],c,[y,w]}
@@ -570,13 +571,13 @@ theorem branch (f h:BiPoly L) (x y:L) (fc:f.natDegree≤5) (hc:h.natDegree=4)
    d.reward (taylor x P)+(if (taylor x P).eval 0=y then 40500 else 0)≤e.reward (taylor x P) ∧
    e.count (taylor x P)≤d.count (taylor x P)+2:=by
  by_cases sm:weight d [y]≤10000
- ·obtain ⟨e,c,k,w,pay⟩:=bonus70 d y sm
+ ·obtain ⟨e,c,k,w,pay⟩:=ufk d y sm
   exact ⟨e,c,k,w,fun P _=>pay (taylor x P)⟩
  have lo:=weight_eq [y] rfl
  have main70:weight d [y]=20000:=by omega
  have v (P:L[X]) (hp:F P) (py:(taylor x P).eval 0=y) {z:L} (pz:(taylor x P).coeff 1=z)
    (i:ℕ) (budget:10000*i<weight d [y]+weight d [y,z]):(taylor x (h.eval P)).coeff i=0:=by
-  have a:=base_reward d py pz
+  have a:=uApj d py pz
   rw[raw P hp] at a
   have ne:= (graph P hp).1
   have lb:i+1≤rootMultiplicity x (h.eval P):=by omega
@@ -587,7 +588,7 @@ theorem branch (f h:BiPoly L) (x y:L) (fc:f.natDegree≤5) (hc:h.natDegree=4)
   simp[taylor_apply,add_comm]
  obtain ⟨z,w,ne,eq,larger⟩:∃z w:L,z≠w∧V={z,w}∧weight d [y,w]≤weight d [y,z]:=by
   obtain ⟨z,w,ne,eq⟩:=Finset.card_eq_two.mp size
-  rcases le_total (weight d [y,w]) (weight d [y,z]) with a|a
+  obtain a|a:=le_total (weight d [y,w]) (weight d [y,z])
   ·exact ⟨z,w,ne,eq,a⟩
   ·exact ⟨w,z,ne.symm,eq.trans (Finset.pair_comm z w),a⟩
  have zc:=weight_eq [y,z] rfl
@@ -601,14 +602,14 @@ theorem branch (f h:BiPoly L) (x y:L) (fc:f.natDegree≤5) (hc:h.natDegree=4)
   obtain ⟨P,hp,py,pz⟩:=full z (by simp[eq])
   obtain ⟨W,hw,wy,wz⟩:=full w (by simp[eq])
   have n:(taylor x P).coeff 1≠(taylor x W).coeff 1:=by rwa [pz,wz]
-  obtain ⟨r,u⟩:=stiff_shift f h x y fc hc fo ho ex hodd fodd fe py wy (graph P hp).2
+  obtain ⟨r,u⟩:=uDfv f h x y fc hc fo ho ex hodd fodd fe py wy (graph P hp).2
    (graph W hw).2 n (v P hp py pz 2 (by omega))
   have h0:weight d [y]=20000∧weight d [y,z]=20000∧weight d [y,w]=0:=by
    have hw0:weight d [y]+weight d [y,w]≤20000:=by
     by_contra! hg
     exact r (v W hw wy wz 2 (by omega))
    omega
-  have br:=base_reward d py pz
+  have br:=uApj d py pz
   rw[raw P hp] at br
   obtain ⟨c,len,cost,atZ,common⟩:=key60 (lc:=10000) (by decide) _ py pz (raw P hp) (by omega) h0.1 h0.2.1 weight_eq
   have neq:c≠[y,w]:=by intro a;rw[a] at len;simp at len
@@ -616,14 +617,14 @@ theorem branch (f h:BiPoly L) (x y:L) (fc:f.natDegree≤5) (hc:h.natDegree=4)
   intro Q hq qy qz
   apply common
   have conv (S:L[X]) (hs:F S):(shiftBi x y f).eval (taylor x S-C y)=(shiftBi x y h).eval (taylor x S-C y)*(taylor x S-C y).derivative:=by
-   rw[shifted_eval,shifted_eval,(graph S hs).2,taylor_mul,taylor_derivative,derivative_sub,derivative_C,sub_zero]
+   rw[unu,unu,(graph S hs).2,taylor_mul,taylor_derivative,derivative_sub,derivative_C,sub_zero]
   rw[←sub_sub_sub_cancel_right (taylor x Q) (taylor x P) (C y)]
-  apply meet60 _ _ ((shift_degree f x y).le.trans fc) ((shift_degree h x y).le.trans (by omega))
+  apply meet60 _ _ ((uo8 f x y).le.trans fc) ((uo8 h x y).le.trans (by omega))
    hodd fe _ _ (conv P hp) (conv Q hq)
   ·simp[py]
   ·simp[qy]
   ·simpa [coeff_sub,pz,qz] using u
-  ·rw[shifted_eval,taylor_power_dvd]
+  ·rw[unu,uqU]
    exact (le_rootMultiplicity_iff (graph P hp).1).mp le_rfl
  have a:c≠[y]:=by intro e;rw[e] at len;simp at len
  refine ⟨d.overlay (twin y w c len),?_,Finset.mem_union.mpr (Or.inr (by simp[twin])),?_,?_⟩
@@ -639,7 +640,7 @@ theorem branch (f h:BiPoly L) (x y:L) (fc:f.natDegree≤5) (hc:h.natDegree=4)
   intro h
   simpa [eq] using hit P hp h
  constructor
- ·rw[Deck.overlay_reward]
+ ·rw[Deck.u49]
   apply Nat.add_le_add_left
   unfold Deck.reward
   by_cases h:(taylor x P).eval 0=y
@@ -647,7 +648,7 @@ theorem branch (f h:BiPoly L) (x y:L) (fc:f.natDegree≤5) (hc:h.natDegree=4)
    ·simp[twin,a,Ne.symm a,neq,h,one,two,onZ P hp h r];omega
    ·simp[twin,a,Ne.symm a,neq,h,one,two,r];omega
   ·simp[h]
- refine (Deck.overlay_count _ _ _).trans (Nat.add_le_add_left ?_ _)
+ refine (Deck.u48 _ _ _).trans (Nat.add_le_add_left ?_ _)
  change (∑k∈({[y],c,[y,w]}:Finset (List L)),if keyMatches k (taylor x P) then 1 else 0)≤_
  rw[Finset.sum_insert (by simp[Ne.symm a]),Finset.sum_insert (by simp[neq]),Finset.sum_singleton]
  by_cases h:keyMatches c (taylor x P)

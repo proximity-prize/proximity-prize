@@ -3,16 +3,16 @@ import Mathlib.RingTheory.EuclideanDomain
 import Mathlib.RingTheory.Polynomial.GaussLemma
 import Mathlib.Algebra.Polynomial.HasseDeriv
 import Mathlib.FieldTheory.Separable
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407ShearOrdinate
-open Polynomial B6401ContactKerD
+namespace ProximityPrize.SubmissionBinaryLower.uAYR
+open Polynomial ubi
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 4000
 local notation (priority := high) "X" => Polynomial.X
-theorem slope_resultant_translation {R:Type*} [CommRing R] (f g:R[X]) (a:R) (d s:ℕ)
+theorem uBNz {R:Type*} [CommRing R] (f g:R[X]) (a:R) (d s:ℕ)
   (df:f.natDegree=d) (dg:g.natDegree≤ s):
   (taylor a f).resultant (taylor a g) d s=f.resultant g d s:=by
  obtain ⟨k,e⟩:=Nat.exists_eq_add_of_le dg
@@ -30,36 +30,36 @@ theorem slope_resultant_translation {R:Type*} [CommRing R] (f g:R[X]) (a:R) (d s
  rw[natDegree_taylor,natDegree_taylor,df] at e
  rw[lc,tg,e]
 variable {K:Type*} [Field K] [CharP K 2]
-end ProximityPrize.SubmissionBinaryLower.B6407ShearOrdinate
+end ProximityPrize.SubmissionBinaryLower.uAYR
 end
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407ScaledShearPullback
-open Polynomial B6401ContactKerD B6401QuotInterp
+namespace ProximityPrize.SubmissionBinaryLower.uby
+open Polynomial ubi ubw
 open scoped Classical
 set_option maxHeartbeats 1200000
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type*} [Field K]
-end ProximityPrize.SubmissionBinaryLower.B6407ScaledShearPullback
+end ProximityPrize.SubmissionBinaryLower.uby
 end
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407ScaledShearPullback
-open Polynomial B6401ContactKerD B6401QuotInterp
+namespace ProximityPrize.SubmissionBinaryLower.uby
+open Polynomial ubi ubw
 open scoped BigOperators Classical
 set_option maxHeartbeats 900000
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type*} [Field K]
-end ProximityPrize.SubmissionBinaryLower.B6407ScaledShearPullback
+end ProximityPrize.SubmissionBinaryLower.uby
 end
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407ScaledShearPullback
-open Polynomial B6401ContactKerD B6401QuotInterp
+namespace ProximityPrize.SubmissionBinaryLower.uby
+open Polynomial ubi ubw
 set_option maxHeartbeats 900000
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type*} [Field K] [CharP K 2]
-end ProximityPrize.SubmissionBinaryLower.B6407ScaledShearPullback
+end ProximityPrize.SubmissionBinaryLower.uby
 end
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407HomogeneousShear
+namespace ProximityPrize.SubmissionBinaryLower.ucF
 open Polynomial
 open scoped Classical BigOperators
 set_option maxHeartbeats 1200000
@@ -72,7 +72,7 @@ def Homogeneous (d:ℕ) (P:PP R):Prop:=
 noncomputable def dehom:(PP R)→+*R[X]:=mapRingHom (evalRingHom 1)
 noncomputable def homogenize (d:ℕ) (p:R[X]):PP R:=
  ∑ k∈Finset.range (d+1),monomial k (monomial (d-k) (p.coeff k))
-theorem homogenize_coeff (d k j:ℕ) (p:R[X]):
+theorem uAhJ (d k j:ℕ) (p:R[X]):
   ((homogenize d p).coeff k).coeff j=if k+j=d then p.coeff k else 0:=by
  classical
  unfold homogenize
@@ -96,10 +96,10 @@ theorem homogenize_coeff (d k j:ℕ) (p:R[X]):
   intro i hi
   have ne:i≠k:=fun e=> hk (e ▸ hi)
   simp[ne]
-theorem homogeneous_homogenize (d:ℕ) (p:R[X]):Homogeneous d (homogenize d p):=by
+theorem uAUO (d:ℕ) (p:R[X]):Homogeneous d (homogenize d p):=by
  intro k j ne
- rw[homogenize_coeff,if_neg ne]
-theorem eval_coeff_of_homogeneous {d:ℕ} {P:PP R}
+ rw[uAhJ,if_neg ne]
+theorem uAAc {d:ℕ} {P:PP R}
   (hP:Homogeneous d P) (k:ℕ):
   (dehom P).coeff k=if k≤ d then (P.coeff k).coeff (d-k) else 0:=by
  change (P.map (evalRingHom 1)).coeff k=_
@@ -122,27 +122,27 @@ theorem eval_coeff_of_homogeneous {d:ℕ} {P:PP R}
    ext j
    exact hP k j (by omega)
   rw[e,eval_zero]
-theorem dehom_degree {P:PP R} {d:ℕ} (hP:Homogeneous d P):(dehom P).natDegree≤ d:=by
+theorem uAs3 {P:PP R} {d:ℕ} (hP:Homogeneous d P):(dehom P).natDegree≤ d:=by
  apply natDegree_le_iff_coeff_eq_zero.mpr
  intro k hk
- rw[eval_coeff_of_homogeneous hP,if_neg (by omega)]
-theorem dehom_homogenize (d:ℕ) (p:R[X]) (hp:p.natDegree≤ d):
+ rw[uAAc hP,if_neg (by omega)]
+theorem uAs4 (d:ℕ) (p:R[X]) (hp:p.natDegree≤ d):
   dehom (homogenize d p)=p:=by
  ext k
- rw[eval_coeff_of_homogeneous (homogeneous_homogenize d p)]
+ rw[uAAc (uAUO d p)]
  split_ifs with h
- ·rw[homogenize_coeff,if_pos (by omega)]
+ ·rw[uAhJ,if_pos (by omega)]
  ·exact (coeff_eq_zero_of_natDegree_lt (by omega)).symm
-theorem dehom_inj_on {P Q:PP R} {d:ℕ}
+theorem uAs5 {P Q:PP R} {d:ℕ}
   (hP:Homogeneous d P) (hQ:Homogeneous d Q) (e:dehom P=dehom Q):P=Q:=by
  ext k j
  by_cases h:k+j=d
  ·have eq:=congrArg (fun p:R[X]=> p.coeff k) e
-  rw[eval_coeff_of_homogeneous hP,eval_coeff_of_homogeneous hQ,
+  rw[uAAc hP,uAAc hQ,
    if_pos (by omega),if_pos (by omega),show d-k=j by omega] at eq
   exact eq
  ·rw[hP k j h,hQ k j h]
-theorem homogeneous_mul {P Q:PP R} {d e:ℕ}
+theorem u7S {P Q:PP R} {d e:ℕ}
   (hp:Homogeneous d P) (hq:Homogeneous e Q):Homogeneous (d+e) (P*Q):=by
  intro k j bad
  rw[coeff_mul,finsetSum_coeff]
@@ -157,15 +157,15 @@ theorem homogeneous_mul {P Q:PP R} {d e:ℕ}
  ·rw[hq uv.2 xy.2 (by omega),mul_zero]
  ·rw[hp uv.1 xy.1 a,zero_mul]
 end Ring
-end ProximityPrize.SubmissionBinaryLower.B6407HomogeneousShear
+end ProximityPrize.SubmissionBinaryLower.ucF
 end
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407ScaledShearPullback
+namespace ProximityPrize.SubmissionBinaryLower.uby
 open Polynomial
 open scoped Classical
 set_option maxHeartbeats 1100000
 variable {K:Type*} [Field K] [CharP K 2]
-theorem derivative_twice_zero (a:K[X]):a.derivative.derivative=0:=by
+theorem ukK (a:K[X]):a.derivative.derivative=0:=by
  ext n
  rw[coeff_derivative,coeff_derivative,coeff_zero]
  rcases Nat.mod_two_eq_zero_or_one n with even | odd
@@ -177,7 +177,7 @@ theorem derivative_twice_zero (a:K[X]):a.derivative.derivative=0:=by
   simp[h]
 noncomputable def denominator (a:K[X]):K[X]:=
  a/EuclideanDomain.gcd a a.derivative
-theorem denominator_nonzero_and_relation (a:K[X]) (an:a≠0):
+theorem uta (a:K[X]) (an:a≠0):
   denominator a≠0∧denominator a*a.derivative=(denominator a).derivative*a:=by
  let g:=EuclideanDomain.gcd a a.derivative
  have ga:g∣a:=EuclideanDomain.gcd_dvd_left _ _
@@ -185,7 +185,7 @@ theorem denominator_nonzero_and_relation (a:K[X]) (an:a≠0):
  have gn:g≠0:=fun z=> an (by simpa [z] using ga)
  have fact:g*denominator a=a:=EuclideanDomain.mul_div_cancel' gn ga
  have eg:=congrArg derivative (EuclideanDomain.gcd_eq_gcd_ab a a.derivative)
- simp only[derivative_add,derivative_mul,derivative_twice_zero,zero_mul,zero_add] at eg
+ simp only[derivative_add,derivative_mul,ukK,zero_mul,zero_add] at eg
  have dg:g∣g.derivative:=by
   rw[eg]
   exact dvd_add (dvd_add (dvd_mul_of_dvd_left gd _) (dvd_mul_of_dvd_left ga _))
@@ -207,22 +207,22 @@ theorem denominator_nonzero_and_relation (a:K[X]) (an:a≠0):
     congrArg (denominator a * ·) rel.symm
    _=(denominator a).derivative*(g*denominator a):=by ring
    _=(denominator a).derivative*a:=congrArg ((denominator a).derivative * ·) fact
-end ProximityPrize.SubmissionBinaryLower.B6407ScaledShearPullback
+end ProximityPrize.SubmissionBinaryLower.uby
 end
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407HomogeneousShear
-open Polynomial B6407ScaledShearPullback
+namespace ProximityPrize.SubmissionBinaryLower.ucF
+open Polynomial uby
 open scoped Classical
 set_option maxHeartbeats 800000
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type*} [Field K] [CharP K 2]
-theorem reduced_coprime (a:K[X]) (an:a≠0):
+theorem ueT (a:K[X]) (an:a≠0):
   IsCoprime (denominator a) (denominator a).derivative:=by
  let g:=EuclideanDomain.gcd a a.derivative
  have ga:g∣a:=EuclideanDomain.gcd_dvd_left _ _
  have gn:g≠0:=fun z=> an (by simpa [z] using ga)
  have fact:g*denominator a=a:=EuclideanDomain.mul_div_cancel' gn ga
- obtain ⟨dn,rel⟩:=denominator_nonzero_and_relation a an
+ obtain ⟨dn,rel⟩:=uta a an
  have gd:g*(denominator a).derivative=a.derivative:=by
   apply mul_left_cancel₀ dn
   calc
@@ -240,33 +240,33 @@ theorem reduced_coprime (a:K[X]) (an:a≠0):
     rw[←mul_assoc,←mul_assoc,fact,gd]
   _=g:=(EuclideanDomain.gcd_eq_gcd_ab _ _).symm
   _=_:=(mul_one _).symm
-end ProximityPrize.SubmissionBinaryLower.B6407HomogeneousShear
+end ProximityPrize.SubmissionBinaryLower.ucF
 end
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407ExteriorHasse
+namespace ProximityPrize.SubmissionBinaryLower.udk
 open Polynomial
 open scoped Classical BigOperators
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 5000
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type*} [Field K] [CharP K 2]
-theorem hasse2_mul (P Q:K[X]):
+theorem unR (P Q:K[X]):
   hasseDeriv 2 (P*Q)=hasseDeriv 2 P*Q+P.derivative*Q.derivative+P*hasseDeriv 2 Q:=by
  rw[hasseDeriv_mul]
  have e:Finset.antidiagonal 2={(0,2),(1,1),(2,0)}:=by decide
  rw[e]
  simp[hasseDeriv_zero,hasseDeriv_one]<;>ring
-theorem derivative_square (P:K[X]):(P^2).derivative=0:=by
+theorem uc9 (P:K[X]):(P^2).derivative=0:=by
  rw[pow_two,derivative_mul,mul_comm (derivative P) P]
  exact CharTwo.add_self_eq_zero _
-theorem hasse2_square (P:K[X]):hasseDeriv 2 (P^2)=(P.derivative)^2:=by
- rw[pow_two,hasse2_mul]
+theorem ulk (P:K[X]):hasseDeriv 2 (P^2)=(P.derivative)^2:=by
+ rw[pow_two,unR]
  have htwo:(2:K[X])=0:=CharP.cast_eq_zero _ 2
  linear_combination htwo*P*hasseDeriv 2 P
-theorem derivative_fourth (P:K[X]):(P^4).derivative=0:=by
- rw[show (4:ℕ)=2*2 by decide,pow_mul,derivative_square]
-theorem hasse2_fourth (P:K[X]):hasseDeriv 2 (P^4)=0:=by
- rw[show (4:ℕ)=2*2 by decide,pow_mul,hasse2_square,derivative_square]
+theorem ufG (P:K[X]):(P^4).derivative=0:=by
+ rw[show (4:ℕ)=2*2 by decide,pow_mul,uc9]
+theorem uku (P:K[X]):hasseDeriv 2 (P^4)=0:=by
+ rw[show (4:ℕ)=2*2 by decide,pow_mul,ulk,uc9]
  simp
 noncomputable def op (a κ J:K[X]):K[X]:=
  a^2*hasseDeriv 2 J+(a*a.derivative+κ*a^2)*J.derivative+
@@ -275,19 +275,19 @@ theorem op_add (a κ U V:K[X]):op a κ (U+V)=op a κ U+op a κ V:=by
  unfold op
  rw[map_add,derivative_add]
  ring
-theorem op_mul_flat (a κ U V:K[X]) (d:U.derivative=0) (h:hasseDeriv 2 U=0):
+theorem ukk (a κ U V:K[X]) (d:U.derivative=0) (h:hasseDeriv 2 U=0):
   op a κ (U*V)=U*op a κ V:=by
  unfold op
- simp only[hasse2_mul,derivative_mul,d,h,zero_mul,zero_add]
+ simp only[unR,derivative_mul,d,h,zero_mul,zero_add]
  ring
-theorem op_fourth_dvd (a κ U V:K[X]) (h:U^4∣V):U^4∣op a κ V:=by
+theorem uAVy (a κ U V:K[X]) (h:U^4∣V):U^4∣op a κ V:=by
  obtain ⟨Q,e⟩:=h
- rw[e,op_mul_flat a κ _ _ (derivative_fourth U) (hasse2_fourth U)]
+ rw[e,ukk a κ _ _ (ufG U) (uku U)]
  exact dvd_mul_right _ _
 theorem op_aM (a κ M:K[X]) (h:hasseDeriv 2 M=κ*M.derivative):
   op a κ (a*M)=0:=by
  unfold op
- rw[hasse2_mul,derivative_mul,h]
+ rw[unR,derivative_mul,h]
  have htwo:(2:K[X])=0:=CharP.cast_eq_zero _ 2
  linear_combination htwo*(a^2*hasseDeriv 2 a*M+a^2*a.derivative*M.derivative+
   κ*a^2*a.derivative*M+a*a.derivative^2*M+κ*a^3*M.derivative)
@@ -315,17 +315,17 @@ theorem op_degree (a κ J:K[X]) (T D:ℕ)
   natDegree_mul_le.trans (by omega)
  unfold op
  exact (natDegree_add_le _ _).trans (max_le ((natDegree_add_le _ _).trans (max_le q1 q2)) q3)
-end ProximityPrize.SubmissionBinaryLower.B6407ExteriorHasse
+end ProximityPrize.SubmissionBinaryLower.udk
 end
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407ExteriorHasse
+namespace ProximityPrize.SubmissionBinaryLower.udk
 open Polynomial
 open scoped Classical BigOperators
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 5000
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type*} [Field K] [CharP K 2]
-theorem square_dvd_of_root_derivative_zero (δ:K[X]) (x:K)
+theorem uBOP (δ:K[X]) (x:K)
   (root:δ.eval x=0) (flat:δ.derivative=0):
   (X-C x)^2∣δ:=by
  obtain ⟨p,h⟩:=dvd_iff_isRoot.mpr (show IsRoot δ x from root)
@@ -335,7 +335,7 @@ theorem square_dvd_of_root_derivative_zero (δ:K[X]) (x:K)
  obtain ⟨q,hq⟩:=dvd_iff_isRoot.mpr (show IsRoot p x from pz)
  refine ⟨q,?_⟩
  rw[h,hq,pow_two,mul_assoc]
-theorem on_plane_cube (a b c δ B:K[X]) (x y:K)
+theorem uCcU (a b c δ B:K[X]) (x y:K)
   (plane:B.eval x=δ.eval x*y) (xb:b.eval x=0)
   (root:(X-C x)^3∣a*(C y)^4+b*(C y)^2+c):
   (X-C x)^3∣a*B^4+δ^2*(b*B^2+c*δ^2):=by
@@ -365,10 +365,10 @@ theorem op_plane (a b c δ B M κ:K[X]) (hκ:hasseDeriv 2 M=κ*M.derivative)
    δ^2*op a κ (M*(b*B^2+c*δ^2)):=by
  have eq:M*(a*B^4+δ^2*(b*B^2+c*δ^2))=
    B^4*(a*M)+δ^2*(M*(b*B^2+c*δ^2)):=by ring
- have flat:hasseDeriv 2 (δ^2)=0:=by rw[hasse2_square,δflat];simp
- rw[eq,op_add,op_mul_flat _ _ (B^4) _ (derivative_fourth B) (hasse2_fourth B),op_aM a κ M hκ,
-  mul_zero,zero_add,op_mul_flat _ _ (δ^2) _ (derivative_square δ) flat]
-theorem op_local_dvd (a b c δ B M κ:K[X]) (hκ:hasseDeriv 2 M=κ*M.derivative)
+ have flat:hasseDeriv 2 (δ^2)=0:=by rw[ulk,δflat];simp
+ rw[eq,op_add,ukk _ _ (B^4) _ (ufG B) (uku B),op_aM a κ M hκ,
+  mul_zero,zero_add,ukk _ _ (δ^2) _ (uc9 δ) flat]
+theorem u42 (a b c δ B M κ:K[X]) (hκ:hasseDeriv 2 M=κ*M.derivative)
   (δflat:δ.derivative=0) (x y:K) (dom:M.eval x=0)
   (plane:B.eval x=δ.eval x*y) (xb:b.eval x=0)
   (root:(X-C x)^3∣a*(C y)^4+b*(C y)^2+c):
@@ -386,49 +386,49 @@ theorem op_local_dvd (a b c δ B M κ:K[X]) (hκ:hasseDeriv 2 M=κ*M.derivative)
    apply dvd_mul_of_dvd_right
    apply (pow_dvd_pow ℓ (by decide:3≤4)).trans
    rw[show ℓ^4=(ℓ^2)^2 by ring]
-   exact pow_dvd_pow_of_dvd (square_dvd_of_root_derivative_zero δ x ndz δflat) 2
-  apply op_fourth_dvd
+   exact pow_dvd_pow_of_dvd (uBOP δ x ndz δflat) 2
+  apply uAVy
   rw[show ℓ^4=ℓ*ℓ^3 by ring]
   exact mul_dvd_mul Md (dvd_add hd1 hd2)
  ·have cop:IsCoprime ℓ δ:=(irreducible_X_sub_C x).coprime_iff_not_dvd.mpr
    (fun h=> ndz (dvd_iff_isRoot.mp h))
   have ml:ℓ^4∣M*(a*B^4+δ^2*(b*B^2+c*δ^2)):=by
    rw[show ℓ^4=ℓ*ℓ^3 by ring]
-   exact mul_dvd_mul Md (on_plane_cube a b c δ B x y plane xb root)
-  have dd:=op_fourth_dvd a κ ℓ _ ml
+   exact mul_dvd_mul Md (uCcU a b c δ B x y plane xb root)
+  have dd:=uAVy a κ ℓ _ ml
   rw[op_plane a b c δ B M κ hκ δflat] at dd
   exact (show IsCoprime (ℓ^4) (δ^2) from cop.pow).dvd_of_dvd_mul_left dd
-end ProximityPrize.SubmissionBinaryLower.B6407ExteriorHasse
+end ProximityPrize.SubmissionBinaryLower.udk
 end
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407ExteriorHasse
+namespace ProximityPrize.SubmissionBinaryLower.udk
 open Polynomial
 open scoped Classical BigOperators
 set_option maxHeartbeats 2000000
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type*} [Field K] [CharP K 2]
-theorem derivative_comp_square (P:K[X]):(P.comp (X^2)).derivative=0:=by
- rw[derivative_comp,derivative_square,zero_mul]
-theorem syzygy_numerator_derivative (b c:K[X]):
+theorem uif (P:K[X]):(P.comp (X^2)).derivative=0:=by
+ rw[derivative_comp,uc9,zero_mul]
+theorem uAXb (b c:K[X]):
   (b.comp (X^2)+X*c.comp (X^2)).derivative=c.comp (X^2):=by
- rw[derivative_add,derivative_mul,derivative_comp_square,derivative_comp_square,
+ rw[derivative_add,derivative_mul,uif,uif,
   derivative_X,one_mul,mul_zero,add_zero,zero_add]
-end ProximityPrize.SubmissionBinaryLower.B6407ExteriorHasse
+end ProximityPrize.SubmissionBinaryLower.udk
 end
-namespace ProximityPrize.SubmissionBinaryLower.B6407ExteriorHasse
-open Polynomial B6407ScaledShearPullback B6407HomogeneousShear
+namespace ProximityPrize.SubmissionBinaryLower.udk
+open Polynomial uby ucF
 open scoped Classical BigOperators
 set_option maxHeartbeats 1600000
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type*} [Field K] [CharP K 2]
-theorem denominator_factor (a:K[X]) (an:a≠0):
+theorem u6m (a:K[X]) (an:a≠0):
   ∃ g:K[X],g≠0∧g.derivative=0∧g*denominator a=a:=by
  let d:=denominator a
  let g:=EuclideanDomain.gcd a a.derivative
  have ga:g∣a:=EuclideanDomain.gcd_dvd_left _ _
  have gn:g≠0:=fun z=> an (by simpa [z] using ga)
  have fact:g*d=a:=EuclideanDomain.mul_div_cancel' gn ga
- obtain ⟨dn,rel⟩:=denominator_nonzero_and_relation a an
+ obtain ⟨dn,rel⟩:=uta a an
  have df:d*a.derivative=d.derivative*a:=rel
  have dg:=congrArg derivative fact
  rw[derivative_mul] at dg
@@ -438,14 +438,14 @@ theorem denominator_factor (a:K[X]) (an:a≠0):
    linear_combination d*dg+df-e
   exact ((mul_eq_zero.mp ((mul_eq_zero.mp zero).resolve_right dn)).resolve_right dn)
  exact ⟨g,gn,flat,fact⟩
-end ProximityPrize.SubmissionBinaryLower.B6407ExteriorHasse
-namespace ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddle
-open Polynomial B6407ExteriorHasse
+end ProximityPrize.SubmissionBinaryLower.udk
+namespace ProximityPrize.SubmissionBinaryLower.ujV
+open Polynomial udk
 open scoped Classical BigOperators
 set_option maxHeartbeats 1800000
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type*} [Field K] [CharP K 2]
-theorem operator_zero {I:Type*} [Fintype I] (x:I↪K) (y:I→ K)
+theorem uCco {I:Type*} [Fintype I] (x:I↪K) (y:I→ K)
   (a c M κ:K[X]) (hκ:hasseDeriv 2 M=κ*M.derivative)
   (kDeg:κ.natDegree≤0)
   (localCube: ∀ i,(X-C (x i))^3∣a*(C (y i))^4+c)
@@ -459,9 +459,9 @@ theorem operator_zero {I:Type*} [Fintype I] (x:I↪K) (y:I→ K)
   have mult:(u i)^4∣M*(a*(C (y i))^4+c):=by
    rw[show (u i)^4=u i*(u i)^3 by ring]
    exact mul_dvd_mul Md (localCube i)
-  have kill:=op_fourth_dvd a κ (u i) _ mult
+  have kill:=uAVy a κ (u i) _ mult
   rw[show M*(a*(C (y i))^4+c)=(C (y i))^4*(a*M)+M*c by ring,
-   op_add,op_mul_flat _ _ _ _ (derivative_fourth _) (hasse2_fourth _),op_aM _ _ _ hκ,
+   op_add,ukk _ _ _ _ (ufG _) (uku _),op_aM _ _ _ hκ,
    mul_zero,zero_add] at kill
   exact kill
  have prod:(∏ i:I,(u i)^4)∣op a κ (M*c):=by
@@ -477,8 +477,8 @@ theorem operator_zero {I:Type*} [Fintype I] (x:I↪K) (y:I→ K)
  simp only[u,natDegree_pow,natDegree_X_sub_C,mul_one,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Nat.cast_id] at dg
  have bd:=op_degree a κ (M*c) _ (M.natDegree+c.natDegree) le_rfl kDeg natDegree_mul_le
  omega
-end ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddle
-namespace ProximityPrize.SubmissionBinaryLower.B6407QuarticPencil
+end ProximityPrize.SubmissionBinaryLower.ujV
+namespace ProximityPrize.SubmissionBinaryLower.uzq
 open Polynomial
 open scoped Classical BigOperators
 set_option maxHeartbeats 1600000

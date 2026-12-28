@@ -1,10 +1,10 @@
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralPoleContacts6407
-set_option linter.all false
 set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
+set_option linter.all false
+namespace ProximityPrize.SubmissionBinaryLower.ubQ
 section
-open Polynomial B6401Params B6407Table4Common B6407Table4Common.KerD45Data
-open B6407ExteriorNative B6407TerminalResultant B6407Table4NonK
+open Polynomial ubl ubY ubY.ubN
+open ucP ucB uu7
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 6500
@@ -12,19 +12,19 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 local notation (priority := high) "X" => Polynomial.X
 private theorem loc_ne:Ndom≠0:=fun e=> by
- have h:=locator_degree
+ have h:=udu
  rw[e,natDegree_zero] at h
  omega
-theorem native_square_middle_q_degree {D:KerD45Data} {q:K[X]}
+theorem uCam {D:ubN} {q:K[X]}
   (bn:D.gj 1≠0) (qn:q≠0)
   (qSquare:C (Ndom.coeff 1)*(D.gj 2*D.gj 1)=Ndom*q^2):
   2*(q.natDegree:ℤ)=((D.gj 2).natDegree:ℤ)+(D.gj 1).natDegree-2097152:=by
  have e:=congrArg natDegree qSquare
- rw[natDegree_C_mul locator_structure.2.1,
-  natDegree_mul D.g2_ne_zero bn,natDegree_mul loc_ne (pow_ne_zero _ qn),
-  natDegree_pow,locator_degree] at e
+ rw[natDegree_C_mul ue4.2.1,
+  natDegree_mul D.ucc bn,natDegree_mul loc_ne (pow_ne_zero _ qn),
+  natDegree_pow,udu] at e
  omega
-theorem three_term_degree {a b c:E} {da db dc:ℤ}
+theorem uBPI {a b c:E} {da db dc:ℤ}
   (ha:a=0∨spatialDegree a≤ da) (hb:b=0∨spatialDegree b≤ db)
   (hc:c=0∨spatialDegree c≤ dc) (hn:a+b+c≠0):
   spatialDegree (a+b+c)≤ max (max da db) dc:=by
@@ -37,14 +37,14 @@ theorem three_term_degree {a b c:E} {da db dc:ℤ}
   rcases hv with vz | vb
   ·rw[vz,add_zero] at h ⊢
    exact ub.trans (le_max_left _ _)
-  exact (spatialDegree_add_le h).trans (max_le_max ub vb)
+  exact (ukm h).trans (max_le_max ub vb)
  by_cases z:a+b=0
  ·exact pair (Or.inl z) hc hn
  exact pair (Or.inr (pair ha hb z)) hc hn
 end
 section
-open Polynomial B6401Params B6407Table4Common B6407ExteriorNative
-open B6407TerminalResultant B6407ProfileTowerMinors
+open Polynomial ubl ubY ucP
+open ucB ueD
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 6400
@@ -54,10 +54,10 @@ local notation (priority := high) "X" => Polynomial.X
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
  fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
 private theorem mn:planeMap Ndom≠0:=nz _ (fun e=> by
- have d:=locator_degree
+ have d:=udu
  rw[e,natDegree_zero] at d
  omega)
-theorem native_wronskian_cap_with_excess {D:KerD45Data} (S:KerD45Syzygy D)
+theorem u2V {D:ubN} (S:ubh D)
   (i j:Fin 3) (u:K[X]) (un:u≠0) (sq:u^2=(D.gj i*D.gj j).derivative):
   2*(u.natDegree:ℤ)+max 0 (spatialDegree (planeValue S)-wY)≤
    2*(D.W_F:ℤ)+1-2*(i.val:ℤ)*wY-2*(j.val:ℤ)*wY-2*wY:=by
@@ -82,7 +82,7 @@ theorem native_wronskian_cap_with_excess {D:KerD45Data} (S:KerD45Syzygy D)
  have jp:J≤ D.W_F:=by
   have pos:0< w:=by decide
   omega
- have gNat (k:Fin 3):=D.natDegree_gj_le k
+ have gNat (k:Fin 3):=D.uh3 k
  have gi:((D.gj i).natDegree:ℤ)≤(D.W_F:ℤ)+1-I-w:=by
   have h:(D.gj i).natDegree≤ D.W_F+1-(I+w):=by
    simpa only [Nat.add_mul,one_mul,I] using gNat i
@@ -105,21 +105,21 @@ theorem native_wronskian_cap_with_excess {D:KerD45Data} (S:KerD45Syzygy D)
   let Cᵢ:=(D.Pj i).comp (X^2)
   let Cⱼ:=(D.Pj j).comp (X^2)
   have ci:(Cᵢ.natDegree:ℤ)≤(D.W_F:ℤ)-I:=by
-   have d:=D.two_mul_natDegree_Pj_le i
+   have d:=D.ulA i
    change 2*(D.Pj i).natDegree≤ D.W_F-I at d
-   have h:Cᵢ.natDegree=2*(D.Pj i).natDegree:=natDegree_comp_X_sq _
+   have h:Cᵢ.natDegree=2*(D.Pj i).natDegree:=ujX _
    omega
   have cj:(Cⱼ.natDegree:ℤ)≤(D.W_F:ℤ)-J:=by
-   have d:=D.two_mul_natDegree_Pj_le j
+   have d:=D.ulA j
    change 2*(D.Pj j).natDegree≤ D.W_F-J at d
-   have h:Cⱼ.natDegree=2*(D.Pj j).natDegree:=natDegree_comp_X_sq _
+   have h:Cⱼ.natDegree=2*(D.Pj j).natDegree:=ujX _
    omega
-  have rel:=native_plane_wronskian_product S i j
+  have rel:=uy7 S i j
   change planeMap (D.gj i*D.gj j).derivative*planeValue S=
    planeMap (D.gj i*Cⱼ+D.gj j*Cᵢ) at rel
   rw[←sq,map_pow] at rel
   have deg:=congrArg spatialDegree rel
-  rw[spatialDegree_mul (pow_ne_zero _ (nz _ un)) vn,spatialDegree_pow (nz _ un),
+  rw[uc8 (pow_ne_zero _ (nz _ un)) vn,udA (nz _ un),
    spatialDegree_algebraMap,spatialDegree_algebraMap] at deg
   have h:((D.gj i*Cⱼ+D.gj j*Cᵢ).natDegree:ℤ)≤
     max (((D.gj i).natDegree:ℤ)+Cⱼ.natDegree) (((D.gj j).natDegree:ℤ)+Cᵢ.natDegree):=by
@@ -131,7 +131,7 @@ theorem native_wronskian_cap_with_excess {D:KerD45Data} (S:KerD45Syzygy D)
   omega
  ·rw[max_eq_left (by omega),add_zero]
   exact plain
-theorem native_wronskian_sum_cap {D:KerD45Data} (S:KerD45Syzygy D)
+theorem uCa0 {D:ubN} (S:ubh D)
   {p q r:K[X]} (det_ne:p^2+q*r≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
   (r2:r^2=(D.gj 1*D.gj 0).derivative):
@@ -140,7 +140,7 @@ theorem native_wronskian_sum_cap {D:KerD45Data} (S:KerD45Syzygy D)
  let ε:=max 0 (spatialDegree (planeValue S)-wY)
  change ((p^2+q*r).natDegree:ℤ)+ε≤_
  have eps (u:K[X]) (i j:Fin 3) (un:u≠0) (sq:u^2=(D.gj i*D.gj j).derivative):=
-  native_wronskian_cap_with_excess S i j u un sq
+  u2V S i j u un sq
  have pBound:p=0∨(2*(p.natDegree:ℤ)+ε≤2*(D.W_F:ℤ)+1-6*wY):=by
   by_cases z:p=0
   ·exact Or.inl z
@@ -174,7 +174,7 @@ theorem native_wronskian_sum_cap {D:KerD45Data} (S:KerD45Syzygy D)
    rw[←max_add_add_right] at le
    exact le.trans (max_le h k)
  exact sumBound
-theorem native_wronskian_quotient_cap {D:KerD45Data} (S:KerD45Syzygy D)
+theorem u4z {D:ubN} (S:ubh D)
   {p q r:K[X]} (nonzero:((planeMap p)^2+planeMap q*planeMap r)/(planeMap Ndom)^2≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
   (r2:r^2=(D.gj 1*D.gj 0).derivative):
@@ -183,9 +183,9 @@ theorem native_wronskian_quotient_cap {D:KerD45Data} (S:KerD45Syzygy D)
  have eq:((planeMap p)^2+planeMap q*planeMap r)/(planeMap Ndom)^2=
    planeMap (p^2+q*r)/(planeMap Ndom)^2:=by simp only[map_add,map_mul,map_pow]
  have det_ne:p^2+q*r≠0:=fun h=> nonzero (by rw[eq,h,map_zero,zero_div])
- have cap:=native_wronskian_sum_cap S det_ne p2 q2 r2
- rw[eq,spatialDegree_div (nz _ det_ne) (pow_ne_zero _ mn),spatialDegree_pow mn,
-  spatialDegree_algebraMap,spatialDegree_algebraMap,locator_degree]
+ have cap:=uCa0 S det_ne p2 q2 r2
+ rw[eq,ufz (nz _ det_ne) (pow_ne_zero _ mn),udA mn,
+  spatialDegree_algebraMap,spatialDegree_algebraMap,udu]
  have w:(2:ℤ)*wY+2=2097152:=by decide
  push_cast
  linarith only[cap,w]

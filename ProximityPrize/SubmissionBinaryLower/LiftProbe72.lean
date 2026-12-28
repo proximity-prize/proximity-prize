@@ -1,17 +1,14 @@
 import ProximityPrize.SubmissionBinaryLower.LevelBalance71
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 5800
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.Probe72
+namespace ProximityPrize.SubmissionBinaryLower.ucG.umB
 open Polynomial
 open scoped Classical BigOperators
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
 variable {S:Source F} {B:ℕ}
--- A low degree identity on all the joint jets extends coefficient by
--- coefficient to the entire line. Otherwise a single coefficient
--- already gives a witness with multiplicity one.
 theorem probe (no:¬Cut S B) (W:F[X][X]) (wd:W.natDegree≤B)
  (zero:∀ (R:Type) [CommRing R] [CharP R 2] (σ:F →+* R) (x y:R),
     y^S.ℓ=0 → S.J.eval₂ σ x=0 → S.U.eval₂ σ x=0 → IsUnit (S.e.eval₂ σ x) →
@@ -73,4 +70,4 @@ theorem probe (no:¬Cut S B) (W:F[X][X]) (wd:W.natDegree≤B)
   simpa [T,finsetSum_coeff,coeff_C_mul_X_pow,Finset.mem_range,e] using t
  rw[coeff_eq_zero_of_natDegree_lt (show W.natDegree < i by omega),coeff_zero]
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet.Probe72
+end ProximityPrize.SubmissionBinaryLower.ucG.umB
