@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.IntSum67
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.IntSum67.M71
 open Int.Internal.Linear
 open Lean (RArray)

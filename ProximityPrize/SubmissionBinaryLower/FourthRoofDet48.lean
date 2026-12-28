@@ -1,9 +1,9 @@
 import ProximityPrize.SubmissionBinaryLower.FourthRoofWr48
-set_option linter.all false
 set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-open Polynomial B6401Params B6407Table4Common B6407ExteriorNative
-open B6407TerminalResultant B6407ProfileTowerMinors
+set_option linter.all false
+namespace ProximityPrize.SubmissionBinaryLower.ubQ
+open Polynomial ubl ubY ucP
+open ucB ueD
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 6400
@@ -13,11 +13,11 @@ local notation (priority := high) "X" => Polynomial.X
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
  fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
 private theorem mn:planeMap Ndom≠0:=nz _ (fun e=> by
- have d:=locator_degree
+ have d:=udu
  rw[e,natDegree_zero] at d
  omega)
-open Fourth47 Fourth47.Family47 Fourth47.Family47.LinearJet.Pencil.Reduced.Roof47
-theorem native_wronskian_sum_cap48 {D:KerD45Data} (S:KerD45Syzygy D) {ix:ℕ} (H:JetRoof48 D ix)
+open ub2 ub2.ubr ub2.ubr.LinearJet.Pencil.Reduced.uez
+theorem uAi1 {D:ubN} (S:ubh D) {ix:ℕ} (H:uj3 D ix)
   {p q r:K[X]} (det_ne:p^2+q*r≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
   (r2:r^2=(D.gj 1*D.gj 0).derivative):
@@ -26,7 +26,7 @@ theorem native_wronskian_sum_cap48 {D:KerD45Data} (S:KerD45Syzygy D) {ix:ℕ} (H
  let ε:=max (2*(ix:ℤ)) (max 0 (spatialDegree (planeValue S)-wY))
  change ((p^2+q*r).natDegree:ℤ)+ε≤_
  have eps (u:K[X]) (i j:Fin 3) (un:u≠0) (sq:u^2=(D.gj i*D.gj j).derivative):=
-  native_wronskian_mx49 S H i j u un sq
+  uA9x S H i j u un sq
  have pBound:p=0∨(2*(p.natDegree:ℤ)+ε≤2*(D.W_F:ℤ)+1-6*wY-3*ix):=by
   by_cases z:p=0
   ·exact Or.inl z
@@ -60,7 +60,7 @@ theorem native_wronskian_sum_cap48 {D:KerD45Data} (S:KerD45Syzygy D) {ix:ℕ} (H
    rw[←max_add_add_right] at le
    exact le.trans (max_le h k)
  exact sumBound
-theorem native_wronskian_quotient_cap48 {D:KerD45Data} (S:KerD45Syzygy D) {ix:ℕ} (H:JetRoof48 D ix)
+theorem uCaz {D:ubN} (S:ubh D) {ix:ℕ} (H:uj3 D ix)
   {p q r:K[X]} (nonzero:((planeMap p)^2+planeMap q*planeMap r)/(planeMap Ndom)^2≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
   (r2:r^2=(D.gj 1*D.gj 0).derivative):
@@ -69,9 +69,9 @@ theorem native_wronskian_quotient_cap48 {D:KerD45Data} (S:KerD45Syzygy D) {ix:�
  have eq:((planeMap p)^2+planeMap q*planeMap r)/(planeMap Ndom)^2=
    planeMap (p^2+q*r)/(planeMap Ndom)^2:=by simp only[map_add,map_mul,map_pow]
  have det_ne:p^2+q*r≠0:=fun h=> nonzero (by rw[eq,h,map_zero,zero_div])
- have cap:=native_wronskian_sum_cap48 S H det_ne p2 q2 r2
- rw[eq,spatialDegree_div (nz _ det_ne) (pow_ne_zero _ mn),spatialDegree_pow mn,
-  spatialDegree_algebraMap,spatialDegree_algebraMap,locator_degree]
+ have cap:=uAi1 S H det_ne p2 q2 r2
+ rw[eq,ufz (nz _ det_ne) (pow_ne_zero _ mn),udA mn,
+  spatialDegree_algebraMap,spatialDegree_algebraMap,udu]
  have w:(2:ℤ)*wY+2=2097152:=by decide
  push_cast
  linarith only[cap,w]

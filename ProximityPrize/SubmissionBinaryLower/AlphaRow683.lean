@@ -1,9 +1,9 @@
-import ProximityPrize.SubmissionBinaryLower.AlphaFrame68
+import ProximityPrize.SubmissionBinaryLower.AlphaScalar684
 import Mathlib.Tactic.IntervalCases
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 section
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 6500

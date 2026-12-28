@@ -1,14 +1,12 @@
 import ProximityPrize.SubmissionBinaryLower.RatioLocal069
-
-
 import ProximityPrize.SubmissionBinaryLower.ScoreSiteE32x60
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 1800000
 namespace ProximityPrize.SubmissionBinaryLower.T60
-open AstraLog6430 B6430Wall1R B6407NativePlace
-theorem ratio_point69 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {db dp dt b u n D y:ℤ}
-  (pr:TerminalPointRows kind s) (mv:TMove51 db dp dt kind s)
+open ugh ube ubQ
+theorem uDF3 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {db dp dt b u n D y:ℤ}
+  (pr:TerminalPointRows kind s) (mv:ukf db dp dt kind s)
   (ft:Frame 5 0 kind.lowAllowance b kind.threeCredit s.determinantRoot
     (2*s.terminalDenominator+s.finalSource) s.finalSource (s.secondNumerator-s.firstDirection)
     s.secondNumerator s.leading s.secondDenominator u n D)
@@ -37,9 +35,9 @@ theorem ratio_point69 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {db dp dt
  have hw:3*(0:ℤ)≤2*s.determinantRoot-(s.secondNumerator-s.firstDirection)+
      3*kind.lowAllowance-b-4*kind.threeCredit:=by clear * - si;omega
  have hr:3*(0:ℤ)≤2*s.terminalDenominator+s.finalSource+kind.lowAllowance:=by clear * - rn ii;omega
- refine ⟨?_,ratio69_1 ft tw yl ny no ha hk hw hr (.inl rfl),ratio69_2 ft tw yl ny no ha hk hw hr (.inl rfl)⟩
+ refine ⟨?_,uDFw ft tw yl ny no ha hk hw hr (.inl rfl),uDFx ft tw yl ny no ha hk hw hr (.inl rfl)⟩
  rcases mv with ⟨rfl,rfl,_⟩|⟨rfl,_,raw⟩|⟨rfl,rfl,B,m,raw⟩
- ·have p:=ratio69_0 ft tw yl ny no ha hk hw hr (.inl rfl)
+ ·have p:=uBDc ft tw yl ny no ha hk hw hr (.inl rfl)
   simpa only [mul_zero,add_zero] using p
  ·obtain ⟨k,r,w,e⟩:=raw.paid pr
   have ord:=ft.ord
@@ -65,7 +63,7 @@ theorem ratio_point69 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {db dp dt
   have q:=pr.D_eq
   clear * - ca cb a b1 c cp q ii
   omega
- have p:=ratio69_0 ft tw yl ny no (c:=dt) (by clear * - ca;omega)
+ have p:=uBDc ft tw yl ny no (c:=dt) (by clear * - ca;omega)
    (by clear * - ck;omega) (by clear * - so;omega) cr (.inr raw.three)
  clear * - p
  omega

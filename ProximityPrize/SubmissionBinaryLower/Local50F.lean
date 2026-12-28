@@ -1,14 +1,14 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionCuts6430
 import Mathlib.Tactic.IntervalCases
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
 set_option maxHeartbeats 1100000
 set_option maxRecDepth 6800
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ:ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-theorem near48F (hm:0≤ m) (hi:0≤ i∧i≤ e∧e≤1) (ha:0≤ a)
+theorem uCa6 (hm:0≤ m) (hi:0≤ i∧i≤ e∧e≤1) (ha:0≤ a)
   (hy:0≤ y∧y≤1) (fee:a≤4*d+3*y+i) (bs:0≤ b∧b≤ i) (hz:0≤ zd)
   (hn:0≤ H) (hc:H+i≤1) (even:(k+2*a)%4=0)
   (kd:2*((m+1)/2)-2*i≤k)
@@ -94,17 +94,17 @@ theorem near48F (hm:0≤ m) (hi:0≤ i∧i≤ e∧e≤1) (ha:0≤ a)
    have mi:m=1:=by grind (liaSteps:=800) -ring
    have a4:a=0∨a=2∨a=4:=by clear * - small ze mi it hi bs kd even ha;omega
    rcases a4 with u|u|u<;>grind (liaSteps:=800) -ring
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+end ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 end
 section
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 6800
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ:ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
 section
 variable {r s D u:ℤ}
-theorem heavy48F (ha:0≤a) (fee:a≤4*d+3*y+i) (hi:0 ≤ i∧i≤e∧e≤1)
+theorem uCNc (ha:0≤a) (fee:a≤4*d+3*y+i) (hi:0 ≤ i∧i≤e∧e≤1)
   (hy:0≤y∧y≤1) (bs:0≤b∧b ≤ i) (boost:b=1 → 0< D)
   (cut:r≤a-y-i∨3*r≤4*d+2-2*e)
   (se:0 ≤ s∧s≤3) (du:0≤D∧0≤u) (even:(r+D-2*i+2*a)%4=0)
@@ -214,7 +214,7 @@ theorem row48F (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   rcases le_max_iff.mp h1 with h|h
   ·exfalso
    have rate:4*Z≤2*m+a+3*i+1-y∨Z≤ m+i:=by clear * - cc h4 hi hy; omega
-   exact near48F hm hi ha hy fee bs hz hn hc even kd root0 rl one boost br angle tilt go ho eq h pos rate
+   exact uCa6 hm hi ha hy fee bs hz hn hc even kd root0 rl one boost br angle tilt go ho eq h pos rate
   ·clear * - h; omega
  have small:m=0 → -i≤ T → False:=by
   intro m0 tl
@@ -276,7 +276,7 @@ theorem row48F (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
     unfold r s; clear * - z m0; omega
    have an:(3*r+D+4*H-4*d-2*y)%8=0:=by
     unfold r D; clear * - pp angle hθ ho; omega
-   apply heavy48F ha fee hi hy bs bt cu se du ev fl pm nd ⟨hn,hc⟩ an
+   apply uCNc ha fee hi hy bs bt cu se du ev fl pm nd ⟨hn,hc⟩ an
    unfold r s D u; clear * - br gv right pp ho hθ; omega
   ·have r0:(m+1)/2-i≤ a+2*R:=by clear * - pl heavy; omega
    have m0:0< m:=by
@@ -297,12 +297,12 @@ theorem row48F (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
    have contr:=parity m0 (by clear * - forced m0; omega)
    clear * - forced contr; omega
 end
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+end ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 end
 section
 set_option maxHeartbeats 600000
 set_option maxRecDepth 6800
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ:ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
 private theorem low49F (fee:a≤4*d+3*y+i) (hi:0≤ i∧i≤ e∧e≤1)
@@ -322,7 +322,7 @@ private theorem low49F (fee:a≤4*d+3*y+i) (hi:0≤ i∧i≤ e∧e≤1)
   omega
  have hh:a≤4*d+i:=by clear * - fee hy tt;omega
  clear * - ba b1 aa hh hn mz;omega
-private theorem medium49F (ha:0≤ a) (fee:a≤4*d+3*y+i) (hi:0≤ i∧i≤ e∧e≤1)
+private theorem uCXG (ha:0≤ a) (fee:a≤4*d+3*y+i) (hi:0≤ i∧i≤ e∧e≤1)
   (hy:0≤ y∧y≤1) (hm:0≤ m) (hn:0≤ H)
   (kk:m-2*i≤ k) (even:(k+2*a)%4=0)
   (z:Z≤ m+i) (zr:Z≤ -R) (rl : -m-2*i-2*a≤4*R)
@@ -336,7 +336,7 @@ private theorem medium49F (ha:0≤ a) (fee:a≤4*d+3*y+i) (hi:0≤ i∧i≤ e∧
  have eq:d=0∧a%2=1∧i=0∧H=0∧k=m:=by clear * - cap kk hi hn dn;omega
  have km:m=2∧a=3:=by clear * - eq kk even ba fee hy hm ha zr rl;omega
  clear * - eq km angle ba zr rl;omega
-private theorem upper49F (ha:0≤ a) (fee:a≤4*d+3*y+i) (hi:0≤ i∧i≤ e∧e≤1)
+private theorem uD0J (ha:0≤ a) (fee:a≤4*d+3*y+i) (hi:0≤ i∧i≤ e∧e≤1)
   (hy:0≤ y∧y≤1) (hm:0≤ m) (hn:0≤ H)
   (kk:m-2*i≤ k) (even:(k+2*a)%4=0)
   (pe:0< m → a+e-i< m → (a+e-i-m)%2=0)
@@ -419,9 +419,9 @@ theorem row49F (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   by_cases ii:i=0<;>by_cases aa:a=1<;>omega
  have hg:Z+g≤ m+i:=by
   rcases le_max_iff.mp (pc pos).1 with h|h
-  ·exact (medium49F ha fee hi hy hm hn kk even hz0 (by clear * - h hz;omega) rl angle ba).elim
+  ·exact (uCXG ha fee hi hy hm hn kk even hz0 (by clear * - h hz;omega) rl angle ba).elim
   ·clear * - h tt; omega
- apply upper49F ha fee hi hy hm hn kk even pe angle hg _ ba
+ apply uD0J ha fee hi hy hm hn kk even pe angle hg _ ba
  by_cases q:θ-m<(m+1)/2
  ·have eq:=po q
   clear * - sharp hq hθ ho eq
@@ -438,11 +438,11 @@ theorem row49F (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
    clear * - this yy;split at this<;>omega
   clear * - eg hi hy ho hθ g0 q
   by_cases ee:e=1<;>by_cases yy:y=1<;>omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+end ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 end
 set_option maxHeartbeats 1350000
 set_option maxRecDepth 6800
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ:ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
 theorem row50F (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)

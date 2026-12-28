@@ -1,14 +1,14 @@
 import ProximityPrize.SubmissionBinaryLower.PriceFacts50
 import ProximityPrize.SubmissionBinaryLower.TDich60
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet.Trial
-open Polynomial B6407NativePlace B6430Wall1Hasse2
+open Polynomial ubQ ufC
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 4500
 noncomputable section
 variable {F:Type*} [Field F] [CharP F 2]
-private theorem transfer60 (d:Hasse F) (s:Coeff F) (J e P Q u z:F)
+private theorem uDjX (d:Hasse F) (s:Coeff F) (J e P Q u z:F)
   (he:e*u=J) (hp:P*z=Q) (hg:g s u=u*z) :
   let A:=e*d.d1 J+J*d.d1 e
   let B:=e*d.d2 J+J*d.d2 e
@@ -17,24 +17,24 @@ private theorem transfer60 (d:Hasse F) (s:Coeff F) (J e P Q u z:F)
   A^3*g2 s u*P^3 =
    e^3*(A*(T*J*P+W*(d.d1 J*P+J*d.d1 P))+B*W*J*P):=by
  intro A B W T
- have c:=(first_chain s u d J e he).2.1
+ have c:=(uATT s u d J e he).2.1
  rw[hg,d.m1,d.m2] at c
- have d2u:e^3*d.d2 u=e*B+d.d1 e*A:=(ratio_chain d J e u he).2.1
- have d1u:e^2*d.d1 u=A:=(ratio_chain d J e u he).1
+ have d2u:e^3*d.d2 u=e*B+d.d1 e*A:=(uzI d J e u he).2.1
+ have d1u:e^2*d.d1 u=A:=(uzI d J e u he).1
  have k:A^3*g2 s u=e^3*(J*A*d.d2 z+(A*d.d1 J+J*B)*d.d1 z):=by
   change A^3*g2 s u=A*e^4*_+e^3*(e*B+d.d1 e*A)*_ at c
   rw[c,← he]
   have a:A=e*d.d1 (e*u)+e*u*d.d1 e:=by unfold A; rw[←he]
   linear_combination e*A*z*d2u+(e*(e*B+d.d1 e*A)*z+e^2*A*d.d1 z)*d1u +
    e^2*A*d.d1 z*a+CharTwo.two_eq_zero (R:=F)*(e*A*(e*B+d.d1 e*A)*z+e^3*A*u*d.d1 e*d.d1 z)
- have d1z:P^2*d.d1 z=W:=(ratio_chain d Q P z hp).1
- have d2z:P^3*d.d2 z=P*T+d.d1 P*W:=(ratio_chain d Q P z hp).2.1
+ have d1z:P^2*d.d1 z=W:=(uzI d Q P z hp).1
+ have d2z:P^3*d.d2 z=P*T+d.d1 P*W:=(uzI d Q P z hp).2.1
  rw[k]
  linear_combination e^3*J*A*d2z+e^3*(A*d.d1 J+J*B)*P*d1z
 omit [CharP F 2] in
-private theorem power60 {p:Place F} {u v w:F} {m:ℤ} (hu:u≠0) (us:p.ord u=1)
+private theorem uBB7 {p:Place F} {u v w:F} {m:ℤ} (hu:u≠0) (us:p.ord u=1)
   (h:p.lb (v^8+u^4*w^8) m) (lo : -4 < m):p.lb (v^8+u^4*w^8) 0:=by
- obtain ⟨v0,w0⟩:=(p.cross_split u hu (Or.inl us) v w m).2 h
+ obtain ⟨v0,w0⟩:=(p.u1s u hu (Or.inl us) v w m).2 h
  have hv:=improve p (b:=0) v0 (by omega)
  have hw:=improve p (b:=0) w0 (by omega)
  exact hv.add (((p.power_lb hu 4).mul hw).weaken (by omega))
@@ -45,10 +45,10 @@ private theorem five60 (p:Place F) (s:Coeff F) (u:F) {f:F} (hu:u≠0)
  have go:p.ord (g s u) = -4:=by rw[hf,p.div hu fn,us,b]; norm_num
  have z1:p.lb u 1:=Or.inr us.ge
  have tw:t2 s u 1≠0:=div_ne_zero (mul_ne_zero (pow_ne_zero 3 one_ne_zero) gn) hg
- have h:=((simple_two41 p s u hu us hg one_ne_zero (one_zero p) fn fp hf alt0 tw).2.2 rfl).2.1 b
+ have h:=((uBGI p s u hu us hg one_ne_zero (one_zero p) fn fp hf alt0 tw).2.2 rfl).2.1 b
  rw[t2,one_pow,one_mul,p.div gn hg,go] at h
  have lo:p.lb (g2 s u) (-3):=Or.inr (by omega)
- obtain ⟨a₀,b₀,c₀,d₀,_⟩:=p.weight_lower s u hu (Or.inl us) (-4) (Or.inr go.ge)
+ obtain ⟨a₀,b₀,c₀,d₀,_⟩:=p.uqY s u hu (Or.inl us) (-4) (Or.inr go.ge)
  have l:p.lb (lowPart s u+u) 0:=by
   have av:=improve p (b:=0) a₀ (by omega)
   have bv:=improve p (b:=0) b₀ (by omega)
@@ -68,14 +68,14 @@ private theorem five60 (p:Place F) (s:Coeff F) (u:F) {f:F} (hu:u≠0)
   have v:=ll.resolve_left (mul_ne_zero (pow_ne_zero 4 hu) (pow_ne_zero 2 n))
   rw[p.mul (pow_ne_zero 4 hu) (pow_ne_zero 2 n),p.pow hu,p.pow n,us] at v
   right; omega
- have ud:=z1.mul (power60 (v:=s.d) (w:=s.j) hu us ld (by omega))
+ have ud:=z1.mul (uBB7 (v:=s.d) (w:=s.j) hu us ld (by omega))
  have lc:=lo.add (ud.weaken (by omega))
  have eq:g2 s u+u*c3 s u=c2 s u:=by
   unfold g2
   linear_combination CharTwo.two_eq_zero (R:=F)*(u*c3 s u)
  change p.lb (g2 s u+u*c3 s u) (-3) at lc
  rw[eq] at lc
- exact ((power60 (v:=s.c) (w:=s.i) hu us lc (by omega)).add
+ exact ((uBB7 (v:=s.c) (w:=s.i) hu us lc (by omega)).add
   (ud.weaken (by omega))).resolve_left gn
 local notation "E" => FractionRing F[X]
 local notation "φ" => algebraMap F[X] E
@@ -87,7 +87,7 @@ theorem earn60 [PerfectRing F 2] {J e:F[X]} (jn:J≠0) (en:e≠0)
   (nr:hasseR J e (ratModel f).num (ratModel f).denom≠0)
   (x:F) (jx:(J.rootMultiplicity x:ℤ)=1) (ex:(e.rootMultiplicity x:ℤ)=0)
   (b:ord x f=5):4≤ord x (hasseR J e (ratModel f).num (ratModel f).denom)-|ord x f|:=by
- obtain ⟨d,N⟩:=native_exists F
+ obtain ⟨d,N⟩:=us7 F
  obtain ⟨s,hg,raw0,alt0⟩:=hf
  let P:=(ratModel f).num
  let Q:=(ratModel f).denom
@@ -97,14 +97,14 @@ theorem earn60 [PerfectRing F 2] {J e:F[X]} (jn:J≠0) (en:e≠0)
   apply ratModel.injective
   rw[map_div₀,AlgEquiv.commutes,AlgEquiv.commutes]
   exact (ratModel f).num_div_denom.symm
- obtain ⟨np,nq,_,ho,_⟩:=ratModel_root_relations f fn
+ obtain ⟨np,nq,_,ho,_⟩:=utr f fn
  have nz (w:F[X]) (n:w≠0):φ w≠0 :=
   (_root_.map_ne_zero_iff (algebraMap F[X] E) (IsFractionRing.injective F[X] E)).mpr n
  have ne:=nz _ en
  have nj:=nz _ jn
  have pn:=nz P np
  have un:=div_ne_zero nj ne
- have ht:=transfer60 d s (φ J) (φ e) (φ P) (φ Q) u (φ Q/φ P) (mul_div_cancel₀ _ ne)
+ have ht:=uDjX d s (φ J) (φ e) (φ P) (φ Q) u (φ Q/φ P) (mul_div_cancel₀ _ ne)
    (mul_div_cancel₀ _ pn) (by rw[hg,eq,div_eq_mul_inv _ (_/_),inv_div])
  dsimp only at ht
  let A:=(J*e).derivative
@@ -115,7 +115,7 @@ theorem earn60 [PerfectRing F 2] {J e:F[X]} (jn:J≠0) (en:e≠0)
   rw[mul_comm P Q]
   simp only[hasseDeriv_one,derivative_mul,map_add,map_mul] at ht ⊢
   convert ht using 1<;>ring
- have nn:=nz _ ((hasseR_ne_zero_iff J e P Q jn np).mp nr)
+ have nn:=nz _ ((uw1 J e P Q jn np).mp nr)
  have nzprod:=mul_ne_zero (pow_ne_zero 3 ne) nn
  rw[← iden] at nzprod
  have w:=(mul_ne_zero_iff.mp (mul_ne_zero_iff.mp nzprod).1)
@@ -136,7 +136,7 @@ theorem earn60 [PerfectRing F 2] {J e:F[X]} (jn:J≠0) (en:e≠0)
  omega
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial
-namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
+namespace ProximityPrize.SubmissionBinaryLower.ube
 section
 set_option maxHeartbeats 4300000
 set_option maxRecDepth 5300
@@ -247,10 +247,10 @@ end
 section
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 5000
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
-open B6430Wall1Hasse2
+open Polynomial ubl ubY ucB ubQ
+open ufC
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-theorem applySk60 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
+theorem uBTx {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (pr:TerminalPointRows kind n) (j:ℕ) (hj:4≤j)
   (b Λ h c bc:ℤ) (bc0:0≤bc)
   (so:4*kind.threeCredit-3*kind.lowAllowance+bc≤n.resultantDirection):
@@ -275,20 +275,20 @@ theorem applySk60 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   0≤pay60 K r w G e c Λ (H*h) v δ:=by
  intro H r w δ v G K e hGdiv hzdiv hc hb hL hL0 hh hh0 hh4 no five hnear
  obtain ⟨hH,h16,_,_⟩:=H_properties j hj
- obtain ⟨hc0,hGcase,hG2⟩:=charge_properties H G c hH pr.second_numerator_nonneg hGdiv hc
- obtain ⟨hr,_,hK,hs,hshift,he1,hi,hv,hv1,src⟩:=wall1_basic pr
+ obtain ⟨hc0,hGcase,hG2⟩:=unj H G c hH pr.second_numerator_nonneg hGdiv hc
+ obtain ⟨hr,_,hK,hs,hshift,he1,hi,hv,hv1,src⟩:=uod pr
  have he:e=0∨e=1:=pr.second_source_simple
  have hi':0≤δ:=by clear * - hi;omega
  have hz:0≤n.secondDenominator:=pr.second_denominator_nonneg
  have hX: -2*H≤H*h:=by nlinarith only[hH,hh]
  have hr0:0≤r:=by
   by_cases h:n.secondNumerator=0
-  ·exact (wall1_caseA_bounds pr h).2.1
+  ·exact (ul6 pr h).2.1
   have hgp:0<n.secondNumerator:=by have:=pr.second_numerator_nonneg;clear * - this h;omega
   by_cases hd:n.secondNumerator≤n.crossPolynomial
-  ·have:=(wall1_caseB_ge pr hgp hd).2.1
+  ·have:=(unb pr hgp hd).2.1
    clear * - this hgp hi;omega
-  exact (wall1_caseB_lt pr hgp (lt_of_not_ge hd)).2.2.1
+  exact (ukb pr hgp (lt_of_not_ge hd)).2.2.1
  have hv':v+δ≤1:=by
   by_cases h:v=1
   ·have:=(hv1 h).1;clear * - this h;omega
@@ -305,7 +305,7 @@ theorem applySk60 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   unfold v δ K w
   linarith only[so,pr.S_eq,pr.det_eq,bc0]
  rcases hGcase with h0|hg
- ·obtain ⟨_,_,_,hw,hn,hv3⟩:=wall1_caseA_bounds pr h0
+ ·obtain ⟨_,_,_,hw,hn,hv3⟩:=ul6 pr h0
   rw[h0] at q ⊢
   refine q.zt60 so' hw hn hv3 ?_
   obtain ⟨z,hz'⟩:=hzdiv
@@ -319,7 +319,7 @@ theorem applySk60 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  have gp:0<G:=by clear * - hH hg;omega
  have zz:n.secondDenominator=0:=by rcases pr.coprime_second with h|h<;>clear * - h gp<;>omega
  have hgh:H≤G:=by clear * - hH hg;omega
- have hm:=charge37 hH hGdiv hc hgh
+ have hm:=upk hH hGdiv hc hgh
  have cc:part60 G H c:=by
   have ch:G-H≤c:=by
    have m0:(G/H)%2≤1:=by omega
@@ -330,21 +330,21 @@ theorem applySk60 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  have far:w≤r→(2*G-δ≤r∨2*G+n.leading≤w+r)→0≤pay60 K r w G e c Λ (H*h) v δ:=
   fun hw ca => q.ft60 h16 so' cc hw ca
  by_cases hcG:n.secondNumerator≤n.crossPolynomial
- ·obtain ⟨_,h2g,hw⟩:=wall1_caseB_ge pr gp hcG
+ ·obtain ⟨_,h2g,hw⟩:=unb pr gp hcG
   exact far hw (Or.inl h2g)
- obtain ⟨_,hθ,_,hLs,hv3⟩:=wall1_caseB_lt pr gp (lt_of_not_ge hcG)
+ obtain ⟨_,hθ,_,hLs,hv3⟩:=ukb pr gp (lt_of_not_ge hcG)
  by_cases hLf:0<n.leading+2*G-w-r
  ·obtain ⟨hb0,ν,hν,hMin,hΛ,hx,hx4⟩:=hnear gp hLf hLs
   have hkw:K=r-w:=by rw[hb0,zz] at hb;linarith only[hb]
   have hwit:4*(n.leading+2*G-w-r)≤H*ν∨4*G-2*(r+δ)≤H*ν:=by
    have:=pr.first_denominator_nonneg
-   have:=pr.source_lower
+   have:=pr.uiX
    rcases min_cases (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial) with h|h
    ·rw[h.1] at hMin
     exact Or.inl hMin
    rw[h.1] at hMin
    right
-   linarith only[pr.source_lower,pr.first_denominator_nonneg,hr,hMin]
+   linarith only[pr.uiX,pr.first_denominator_nonneg,hr,hMin]
   apply q.nt60 h16 so' cc hkw hwit
   ·have r2:ν%2≤1:=by omega
    nlinarith only[hH,hΛ,r2]
@@ -356,12 +356,12 @@ theorem applySk60 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    ·left; rw[he,mul_one]
    ·right;left;rw[he,mul_comm]
    ·right;right;left;nlinarith only[hH,he]
-  ·rcases lt_or_ge ν 4 with h|h
+  ·obtain h|h:=lt_or_ge ν 4
    ·left;nlinarith only[hH,h]
    right;constructor<;>nlinarith only[hH,h,hx4 h]
  by_cases hw:w≤r
  ·exact far hw (Or.inr (by clear * - hLf;omega))
- obtain ⟨_,_,_,_,hcase⟩:=wall1_caseC_dichotomy pr (by clear * - hH hgh;omega) (lt_of_not_ge hw)
+ obtain ⟨_,_,_,_,hcase⟩:=uwK pr (by clear * - hH hgh;omega) (lt_of_not_ge hw)
  rcases hcase with ⟨hwr,_,h2r,_,h5,_⟩|bad
  ·have ht:H*b=4*(K-r+w):=by linarith only[zz,hb]
   refine q.mt60 h16 so' cc hwr h2r h5 ?_

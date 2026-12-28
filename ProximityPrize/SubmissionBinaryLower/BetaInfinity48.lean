@@ -1,17 +1,17 @@
 import ProximityPrize.SubmissionBinaryLower.BetaKOne42
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
 section
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
-open B6407NativePlace
+open ubQ
 open scoped Classical BigOperators
 structure ExteriorPole where
  order:ℤ
  sourceOrder:ℤ
  leading:ℤ
  middle:ℤ
-def tauTwoClass (j:Fin 5) (a H ρ m:ℤ):Prop:=
+def uDh2 (j:Fin 5) (a H ρ m:ℤ):Prop:=
  match j.val with
  | 0=> a=2∧H=2∧ρ=0∧m=4
  | 1=> a=1∧H=1∧ρ=1∧m=3
@@ -20,13 +20,13 @@ def tauTwoClass (j:Fin 5) (a H ρ m:ℤ):Prop:=
  | _=> 6≤ a+H+2*ρ
 section Native
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open B6401Params B6407Table4Common
-open B6407TerminalResultant
+open ubl ubY
+open ucB
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure Fld
 local notation "emb" => algebraMap Fld L
 local notation "I" => BinaryIRSProfile.Index
-structure PlaceInputs (D:KerD45Data) (p q r:Fld[X]):Prop where
+structure PlaceInputs (D:ubN) (p q r:Fld[X]):Prop where
  middle:D.gj 1≠0
  qNonzero:q≠0
  pSquare:p^2=(D.gj 2*D.gj 0).derivative
@@ -34,45 +34,45 @@ structure PlaceInputs (D:KerD45Data) (p q r:Fld[X]):Prop where
  rSquare:r^2=(D.gj 1*D.gj 0).derivative
 abbrev Outside (x:L):=
  ∀ i:BinaryIRSProfile.Index,emb (BinaryIRSProfile.domain i)≠x
-noncomputable def leadingOrder (D:KerD45Data) (x:L):ℤ:=
+noncomputable def leadingOrder (D:ubN) (x:L):ℤ:=
  ((D.gj 2).map emb).rootMultiplicity x
-noncomputable def middleExteriorOrder (D:KerD45Data) (x:L):ℤ:=
+noncomputable def u2P (D:ubN) (x:L):ℤ:=
  ((D.gj 1).map emb).rootMultiplicity x
-noncomputable def ROrder {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
+noncomputable def ROrder {D:ubN} {S:ubh D} {p q r:Fld[X]}
   (data:NativeFlatBetaData S p q r) (x:L):ℤ:=ord x (extend emb data.R)
-structure TauTwoAssignment {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
+structure TauTwoAssignment {D:ubN} {S:ubh D} {p q r:Fld[X]}
   (data:NativeFlatBetaData S p q r) (sites:Finset L) where
  tag:L→Fin 5
  pole:L→ℤ
- fits: ∀ x∈sites,tauTwoClass (tag x) (leadingOrder D x) (middleExteriorOrder D x)
+ fits: ∀ x∈sites,uDh2 (tag x) (leadingOrder D x) (u2P D x)
   (ROrder data x) (pole x)
-noncomputable def nodeMiddle (D:KerD45Data) (i:I):ℤ:=
+noncomputable def nodeMiddle (D:ubN) (i:I):ℤ:=
  ord (BinaryIRSProfile.domain i) (planeMap (D.gj 1)/planeMap Ndom)
 end Native
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
-open Polynomial B6401Params B6407NativePlace B6407Table4Common B6407TerminalResultant
+open Polynomial ubl ubQ ubY ucB
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxRecDepth 6000
 set_option maxHeartbeats 2500000
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-noncomputable def nodeROrder {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
+noncomputable def nodeROrder {D:ubN} {S:ubh D} {p q r:Fld[X]}
   (data:NativeFlatBetaData S p q r) (i:I):ℤ:=
  ord (BinaryIRSProfile.domain i) data.R
-noncomputable def nodeLeading (D:KerD45Data) (i:I):ℤ:=
+noncomputable def nodeLeading (D:ubN) (i:I):ℤ:=
  (D.gj 2).rootMultiplicity (BinaryIRSProfile.domain i)
-noncomputable def nodeTau {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
+noncomputable def nodeTau {D:ubN} {S:ubh D} {p q r:Fld[X]}
   (data:NativeFlatBetaData S p q r) (i:I):ℤ:=
  data.d.rootMultiplicity (BinaryIRSProfile.domain i)
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
-open Polynomial B6407NativePlace B6407Table4Common
+open Polynomial ubQ ubY
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxRecDepth 6500
@@ -90,33 +90,33 @@ end ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
 end
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open B6407Table4Common B6407NativePlace B6407TerminalResultant
+open ubY ubQ ucB
 open scoped Classical BigOperators
 set_option maxRecDepth 6200
 set_option maxHeartbeats 2500000
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure Fld
 local notation "emb" => algebraMap Fld L
-def exteriorRootClass (c:Fin 3) (a H rho tau m:ℤ):Prop:=
+def uCCE (c:Fin 3) (a H rho tau m:ℤ):Prop:=
  match c.val with
  | 0=> 2*tau≤ m+rho
  | 1=> 8*tau+H≤2*m+4*rho+a
  | _=> 8*tau≤4*rho+a
-noncomputable def tauOrder {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
+noncomputable def tauOrder {D:ubN} {S:ubh D} {p q r:Fld[X]}
   (data:NativeFlatBetaData S p q r) (x:L):ℤ:=
  (data.d.map emb).rootMultiplicity x
-structure ExteriorRootAssignment {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
+structure ExteriorRootAssignment {D:ubN} {S:ubh D} {p q r:Fld[X]}
   (data:NativeFlatBetaData S p q r) (sites:Finset L) where
  tag:L→Fin 3
  m:L→ℤ
  positive: ∀ x∈sites,0< tauOrder data x
  shape: ∀ x∈sites,
   let a:=leadingOrder D x
-  let H:=middleExteriorOrder D x
+  let H:=u2P D x
   let r:=ROrder data x
   let t:=tauOrder data x
   0≤ a∧0≤ H∧0≤ m x∧0≤ a+2*r∧m x≤2*(a+2*r)∧5*m x≤ a+H+8*t ∧
-   exteriorRootClass (tag x) a H r t (m x)
+   uCCE (tag x) a H r t (m x)
 structure ExteriorRootTotals where
  tau:ℤ
  count:ℤ
@@ -125,8 +125,8 @@ structure ExteriorRootTotals where
  planePole:ℤ
  ROrder:ℤ
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-open Polynomial B6407Table4Common B6407Table4Common.KerD45Data
+namespace ProximityPrize.SubmissionBinaryLower.ubQ
+open Polynomial ubY ubY.ubN
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators Classical
 set_option maxRecDepth 5500
@@ -135,10 +135,10 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
+end ProximityPrize.SubmissionBinaryLower.ubQ
 section
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
-open Polynomial B6401Params B6407Table4Common B6407NativePlace
+open Polynomial ubl ubY ubQ
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxRecDepth 6200
@@ -147,28 +147,28 @@ local notation "Fld" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure Fld
 local notation "I" => BinaryIRSProfile.Index
 local notation "j" => algebraMap Fld L
-variable {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
+variable {D:ubN} {S:ubh D} {p q r:Fld[X]}
 noncomputable def betaRoots (data:NativeFlatBetaData S p q r):Finset L:=
  (data.d.map j).roots.toFinset
-theorem mem_betaRoots (data:NativeFlatBetaData S p q r) (x:L):
+theorem uAVT (data:NativeFlatBetaData S p q r) (x:L):
   x∈betaRoots data↔0< tauOrder data x:=by
  have ne:=(Polynomial.map_ne_zero_iff (j).injective).mpr data.d_ne
  unfold betaRoots tauOrder
  rw[Multiset.mem_toFinset,mem_roots ne,←rootMultiplicity_pos ne]
  exact_mod_cast (Iff.rfl:(0<(data.d.map j).rootMultiplicity x)↔_)
-theorem node_tau_mapped (data:NativeFlatBetaData S p q r) (i:I):
-  tauOrder data (nativeDomainEmbedding i)=nodeTau data i:=by
+theorem uAGs (data:NativeFlatBetaData S p q r) (i:I):
+  tauOrder data (uh4 i)=nodeTau data i:=by
  unfold tauOrder nodeTau
- rw[show nativeDomainEmbedding i=j (BinaryIRSProfile.domain i) from rfl]
+ rw[show uh4 i=j (BinaryIRSProfile.domain i) from rfl]
  rw[←eq_rootMultiplicity_map (j).injective]
-theorem node_rOrder_mapped (data:NativeFlatBetaData S p q r) (i:I):
-  ROrder data (nativeDomainEmbedding i)=nodeROrder data i:=by
+theorem uAi3 (data:NativeFlatBetaData S p q r) (i:I):
+  ROrder data (uh4 i)=nodeROrder data i:=by
  exact ord_extend j _ _ data.R_ne
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
 end
 section
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
-open Polynomial B6407NativePlace B6407Table4Common
+open Polynomial ubQ ubY
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxRecDepth 6200
@@ -177,7 +177,7 @@ local notation "Fld" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure Fld
 local notation "I" => BinaryIRSProfile.Index
 local notation "j" => algebraMap Fld L
-variable {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
+variable {D:ubN} {S:ubh D} {p q r:Fld[X]}
 structure BigPoleTotals where
  count:ℤ
  leading:ℤ
@@ -186,7 +186,7 @@ structure BigPoleTotals where
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
 end
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
-open Polynomial B6401Params B6407Table4Common B6407NativePlace B6407TerminalResultant
+open Polynomial ubl ubY ubQ ucB
 section
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
@@ -197,20 +197,20 @@ local notation "L" => AlgebraicClosure Fld
 local notation "I" => BinaryIRSProfile.Index
 local notation "j" => algebraMap Fld L
 local notation "J" => algebraMap L[X] (FractionRing L[X])
-variable {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
-noncomputable def betaFirstDegree (data:NativeFlatBetaData S p q r):ℤ:=
- spatialDegree (rationalOdd (nativeBetaCoefficient D)/(planeMap data.e)^4)
-noncomputable def middleOrder (D:KerD45Data) (x:L):ℤ:=
+variable {D:ubN} {S:ubh D} {p q r:Fld[X]}
+noncomputable def u90 (data:NativeFlatBetaData S p q r):ℤ:=
+ spatialDegree (rationalOdd (udN D)/(planeMap data.e)^4)
+noncomputable def middleOrder (D:ubN) (x:L):ℤ:=
  ord x (J ((D.gj 1).map j)/J (Ndom.map j))
 noncomputable def sourceOrder (data:NativeFlatBetaData S p q r) (x:L):ℤ:=
  (data.source.map j).rootMultiplicity x
-theorem tau_exact_degree (data:NativeFlatBetaData S p q r):
+theorem uBO6 (data:NativeFlatBetaData S p q r):
   ∑ x∈betaRoots data,tauOrder data x=(data.d.natDegree:ℤ):=by
- have h:=(native_beta_source_root_partition data).2.2.2
+ have h:=(uCZp data).2.2.2
  simp only[tauOrder,←Nat.cast_sum,betaRoots,h]
 end
 section
-open B6407ExteriorNative
+open ucP
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxRecDepth 6500
@@ -220,15 +220,15 @@ local notation "L" => AlgebraicClosure Fld
 local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => algebraMap Fld L
 local notation "J" => algebraMap L[X] (FractionRing L[X])
-variable {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
-theorem node_leading_mapped (D:KerD45Data) (i:I):
-  leadingOrder D (nativeDomainEmbedding i)=nodeLeading D i:=by
+variable {D:ubN} {S:ubh D} {p q r:Fld[X]}
+theorem uAVl (D:ubN) (i:I):
+  leadingOrder D (uh4 i)=nodeLeading D i:=by
  unfold leadingOrder nodeLeading
  change (((D.gj 2).map jK).rootMultiplicity (jK (BinaryIRSProfile.domain i)):ℤ)=_
  rw[←eq_rootMultiplicity_map (jK).injective]
-theorem node_middle_mapped (D:KerD45Data) (bn:D.gj 1≠0) (i:I):
-  middleOrder D (nativeDomainEmbedding i)=nodeMiddle D i:=by
- have Mn:Ndom≠0:=fun z=> by have e:=locator_degree;rw[z,natDegree_zero] at e;omega
+theorem uAi2 (D:ubN) (bn:D.gj 1≠0) (i:I):
+  middleOrder D (uh4 i)=nodeMiddle D i:=by
+ have Mn:Ndom≠0:=fun z=> by have e:=udu;rw[z,natDegree_zero] at e;omega
  have mapNe (t:Fld[X]) (tn:t≠0):planeMap t≠0:=by
   intro z
   exact tn ((IsFractionRing.injective Fld[X] (FractionRing Fld[X])) (by simpa using z))
@@ -237,51 +237,51 @@ theorem node_middle_mapped (D:KerD45Data) (bn:D.gj 1≠0) (i:I):
  change ord (jK (BinaryIRSProfile.domain i)) (J ((D.gj 1).map jK)/J (Ndom.map jK))=_
  rw[←extend_algebraMap jK (D.gj 1),←extend_algebraMap jK Ndom,←map_div₀]
  exact ord_extend jK _ _ h
-theorem exterior_middle_eq (D:KerD45Data) (bn:D.gj 1≠0) (x:L) (out:Outside x):
-  middleOrder D x=middleExteriorOrder D x:=by
- have unit:=map_locator_at x out
+theorem uAeI (D:ubN) (bn:D.gj 1≠0) (x:L) (out:Outside x):
+  middleOrder D x=u2P D x:=by
+ have unit:=u0m x out
  have mn:Ndom.map jK≠0:=fun z=> unit (by rw[z,eval_zero])
  have bn':=(Polynomial.map_ne_zero_iff (jK).injective).mpr bn
- unfold middleOrder middleExteriorOrder
- rw[ord_fraction _ bn' mn,rootMultiplicity_eq_zero unit,Nat.cast_zero,sub_zero]
+ unfold middleOrder u2P
+ rw[uo4 _ bn' mn,rootMultiplicity_eq_zero unit,Nat.cast_zero,sub_zero]
 end
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
+namespace ProximityPrize.SubmissionBinaryLower.ubQ
 section
-open Polynomial B6407Table4Common B6407Table4K B6407Table4Common.KerD45Syzygy
-open B6407ZeroP0TowerDegrees B6407ExteriorNative B6407TerminalResultant
+open Polynomial ubY u1R ubY.ubh
+open uAQT ucP ucB
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 set_option maxRecDepth 5400
 set_option maxHeartbeats 1900000
 local notation (priority := high) "X" => Polynomial.X
 local notation "K" => BinaryIRSProfile.Field
-theorem native_beta_table4B_signed_degree_links {D:KerD45Data} {S:KerD45Syzygy D}
+theorem uCZq {D:ubN} {S:ubh D}
   {p q r:K[X]} (data:NativeFlatBetaData S p q r) (p0:S.P0=0) (m21:S.M21≠0) (qn:q≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
   (r2:r^2=(D.gj 1*D.gj 0).derivative):
-  let tbl:=mkKerD45KData S p0 m21
+  let tbl:=uABD S p0 m21
   q.natDegree+2*S.D2.natDegree=
    5*((S.p.comp (X^2)).natDegree/2)+tbl.K1.natDegree+tbl.Lam1.natDegree ∧
   spatialDegree data.rootK+2097152=
    ((S.p.comp (X^2)).natDegree/2:ℕ)+tbl.Lam1.natDegree+tbl.M0s.natDegree:=by
- let tbl:=mkKerD45KData S p0 m21
- refine ⟨natDegree_q tbl q qn q2,?_⟩
- have d:=data.degree_rootK_Q2 p2 q2 r2
+ let tbl:=uABD S p0 m21
+ refine ⟨uCZK tbl q qn q2,?_⟩
+ have d:=data.uBkw p2 q2 r2
  have f:=congrArg natDegree tbl.hQ2_fac
  rw[natDegree_pow,natDegree_mul tbl.hLam1_ne tbl.hM0s_ne] at f
- have δ:=natDegree_comp_X_sq S.p
+ have δ:=ujX S.p
  change spatialDegree data.rootK+2097152=
   ((S.p.comp (X^2)).natDegree/2:ℕ)+tbl.Lam1.natDegree+tbl.M0s.natDegree
  omega
 end
 section
-open Polynomial B6407Table4Common B6401Params
+open Polynomial ubY ubl
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical
 set_option maxRecDepth 5400
 set_option maxHeartbeats 1900000
 local notation "K" => BinaryIRSProfile.Field
-theorem native_beta_exact_level_data {D:KerD45Data} {S:KerD45Syzygy D}
+theorem uCZk {D:ubN} {S:ubh D}
   {p q r:K[X]} (data:NativeFlatBetaData S p q r):
   let f:=algebraMap K (AlgebraicClosure K)
   ∃ j:ℕ,∃ d₀ e₀:K[X],j≤18∧d₀≠0∧e₀≠0∧IsCoprime d₀ e₀ ∧
@@ -314,9 +314,9 @@ theorem native_beta_exact_level_data {D:KerD45Data} {S:KerD45Syzygy D}
  have cop:=(data.coprime.of_isCoprime_of_dvd_left dD).of_isCoprime_of_dvd_right eD
  have diff:(d₀*e₀).derivative≠0:=by
   intro z
-  obtain ⟨da,ea⟩:=(derivative_mul_zero_iff_coprime cop).mp z
-  obtain ⟨d₁,dR⟩:=(derivative_eq_zero_iff_sq _).mp da
-  obtain ⟨e₁,eR⟩:=(derivative_eq_zero_iff_sq _).mp ea
+  obtain ⟨da,ea⟩:=(uAtG cop).mp z
+  obtain ⟨d₁,dR⟩:=(uiP _).mp da
+  obtain ⟨e₁,eR⟩:=(uiP _).mp ea
   have next:Level (j+1):=by
    refine ⟨d₁,e₁,?_,?_⟩
    ·rw[df,dR,←pow_mul,pow_succ,Nat.mul_comm 2]
@@ -325,8 +325,8 @@ theorem native_beta_exact_level_data {D:KerD45Data} {S:KerD45Syzygy D}
   omega
  have source:data.source=Ndom*e₀^(2^(j+3))+d₀^(2^(j+3)):=by
   rw[data.source_form,df,ef,←pow_mul,←pow_mul,pow_add]<;>rfl
- obtain ⟨low,high,lo,hi,linear,split⟩:=native_locator_power_split (j+3) (by omega)
- have cap:=beta_level_derivative_cap (j+3) Ndom low high d₀ e₀ data.source ⟨lo,hi⟩ en linear split source
+ obtain ⟨low,high,lo,hi,linear,split⟩:=usP (j+3) (by omega)
+ have cap:=uASE (j+3) Ndom low high d₀ e₀ data.source ⟨lo,hi⟩ en linear split source
  let f:=algebraMap K (AlgebraicClosure K)
  have nz (p:K[X]) (pn:p≠0):p.map f≠0:=(Polynomial.map_ne_zero_iff f.injective).mpr pn
  have mapDiff:((d₀.map f)*(e₀.map f)).derivative=((d₀*e₀).derivative).map f:=by
@@ -342,7 +342,7 @@ theorem native_beta_exact_level_data {D:KerD45Data} {S:KerD45Syzygy D}
   ·intro z
    by_contra h
    exact pow_ne_zero _ h z
- have budget:=beta_level_zero_excess_root_budget (d₀.map f) (e₀.map f) (nz _ dn) (nz _ en)
+ have budget:=uBVC (d₀.map f) (e₀.map f) (nz _ dn) (nz _ en)
   (by rw[mapDiff];exact nz _ diff)
  rw[mapDiff,roots,natDegree_map_eq_of_injective f.injective,natDegree_map_eq_of_injective f.injective] at budget
  refine ⟨j,d₀,e₀,jh,dn,en,cop,df,ef,diff,cap,budget,?_⟩
@@ -355,9 +355,9 @@ theorem native_beta_exact_level_data {D:KerD45Data} {S:KerD45Syzygy D}
  | succ i ih=>
   rw[pow_succ,rootMultiplicity_mul (mul_ne_zero (pow_ne_zero i (nz _ dn)) (nz _ dn)),ih,Nat.succ_mul]
 end
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
+end ProximityPrize.SubmissionBinaryLower.ubQ
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
-open Polynomial B6407NativePlace B6407Table4Common
+open Polynomial ubQ ubY
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxRecDepth 6400
@@ -365,7 +365,7 @@ set_option maxHeartbeats 2700000
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure Fld
 local notation "jK" => algebraMap Fld L
-variable {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
+variable {D:ubN} {S:ubh D} {p q r:Fld[X]}
 structure NativeRootLevel (data:NativeFlatBetaData S p q r) where
  j:ℕ
  d0:Fld[X]
@@ -380,8 +380,8 @@ structure NativeRootLevel (data:NativeFlatBetaData S p q r) where
  derivative_cap:(d0*e0).derivative.natDegree≤ e0.natDegree+data.source.natDegree/(2^(j+3))
  root_budget:d0.natDegree≤(betaRoots data).card+(d0*e0).derivative.natDegree
  multiplicity: ∀ x:L,(data.d.map jK).rootMultiplicity x=2^j*((d0.map jK).rootMultiplicity x)
-theorem native_root_level_exists (data:NativeFlatBetaData S p q r):Nonempty (NativeRootLevel data):=by
- obtain ⟨j,d0,e0,bound,dn,en,red,ds,es,df,cap,rc,rm⟩:=native_beta_exact_level_data data
+theorem uCaf (data:NativeFlatBetaData S p q r):Nonempty (NativeRootLevel data):=by
+ obtain ⟨j,d0,e0,bound,dn,en,red,ds,es,df,cap,rc,rm⟩:=uCZk data
  exact ⟨⟨j,d0,e0,bound,dn,en,red,ds,es,df,cap,rc,rm⟩⟩
 namespace NativeRootLevel
 variable {data:NativeFlatBetaData S p q r} (F:NativeRootLevel data)
@@ -392,25 +392,25 @@ theorem root_order (x:L):
  have e:=F.multiplicity x
  unfold tauOrder order
  exact_mod_cast e
-theorem order_divides (x:L):(F.order:ℤ)∣tauOrder data x:=
+theorem u45 (x:L):(F.order:ℤ)∣tauOrder data x:=
  ⟨(F.d0.map jK).rootMultiplicity x,F.root_order x⟩
-theorem root_sum_excess:
+theorem uDIO:
   (∑ x∈betaRoots data,((tauOrder data x:ℚ)/(F.order:ℚ)-1))=
    (F.d0.natDegree:ℚ)-(betaRoots data).card:=by
  have gd:(data.d.natDegree:ℤ)=(F.order:ℤ)*F.d0.natDegree:=by
   have df:=F.numerator
   rw[df,natDegree_pow]
   simp only[order,Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat]
- have g:=congrArg (fun n:ℤ=>(n:ℚ)) (tau_exact_degree data)
+ have g:=congrArg (fun n:ℤ=>(n:ℚ)) (uBO6 data)
  have gdq:=congrArg (fun n:ℤ=>(n:ℚ)) gd
  push_cast at g gdq
  have no:(F.order:ℚ)≠0:=by exact_mod_cast Nat.ne_of_gt F.order_pos
  rw[Finset.sum_sub_distrib,←Finset.sum_div,Finset.sum_const,nsmul_eq_mul,mul_one,g,gdq]
  field_simp
-theorem derivative_excess_budget:
+theorem uBlF:
   (∑ x∈betaRoots data,((tauOrder data x:ℚ)/(F.order:ℚ)-1))≤
    (data.e.natDegree:ℚ)/(F.order:ℚ)+(data.source.natDegree:ℚ)/(8*(F.order:ℚ)):=by
- rw[F.root_sum_excess]
+ rw[F.uDIO]
  have cap:=F.derivative_cap
  have deg:=F.root_budget
  have divQ:((data.source.natDegree/(2^(F.j+3)):ℕ):ℚ)≤
@@ -435,10 +435,10 @@ theorem derivative_excess_budget:
  linarith only[divQ,eQ,dQ,cQ]
 end NativeRootLevel
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
-namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430
-open Polynomial B6401Params B6407Table4Common B6407Table4Common.KerD45Data B6407Table4K
-open B6407NativePlace B6407TerminalResultant B6407ExteriorNative B6407ExteriorHasse
-open B6407HighThreeProfile B6407ScaledShearPullback
+namespace ProximityPrize.SubmissionBinaryLower.ufn
+open Polynomial ubl ubY ubY.ubN u1R
+open ubQ ucB ucP udk
+open ujA uby
 open BetaKernel.NativeTypes
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
@@ -451,16 +451,16 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "E" => FractionRing Fld[X]
 local notation "jK" => algebraMap Fld L
 section
-def betaNodeIndicator (k:ℕ):ℤ:=
+def u6J (k:ℕ):ℤ:=
  if k=0 then 13 else if k=1 then 8 else if k=3 then -10 else 0
 def betaD (a ρ τ:ℤ):ℤ:=8*a+20*ρ-8*τ
-def betaNodeL (k:ℕ) (a ρ τ:ℤ):ℤ:=betaD a ρ τ+betaNodeIndicator k
+def betaNodeL (k:ℕ) (a ρ τ:ℤ):ℤ:=betaD a ρ τ+u6J k
 end
 section
-theorem node_polar48 {k:ℕ} {a H ρ τ y θ γ m:ℤ}
+theorem uCba {k:ℕ} {a H ρ τ y θ γ m:ℤ}
   (B:BetaNodeOrders k a H ρ τ y θ γ m):
-  (τ=0∧a≤ betaD a ρ τ+betaNodePoleAllowance k) ∨
-  (0<τ∧(a≤ betaD a ρ τ∨4*a≤ betaD a ρ τ+4*H+16-4*betaWronskianConstant k)):=by
+  (τ=0∧a≤ betaD a ρ τ+uqe k) ∨
+  (0<τ∧(a≤ betaD a ρ τ∨4*a≤ betaD a ρ τ+4*H+16-4*uhx k)):=by
  have ha:=B.leading_nonnegative
  have ht:=B.numerator_order
  have hh:=B.middle_lower
@@ -468,15 +468,15 @@ theorem node_polar48 {k:ℕ} {a H ρ τ y θ γ m:ℤ}
  by_cases z:τ=0
  ·have off:=B.off_numerator_pole z
   left;refine ⟨z,?_⟩
-  unfold betaNodePoleAllowance at *
+  unfold uqe at *
   split_ifs at *<;>omega
  have hm:=B.middle_wronskian_contact
  have hw:=B.wronskian_order
  have hy:y=1:=B.source_order.trans (ite_eq_left (by omega))
  have alt:=B.third_term_alternative
- unfold betaContactConstant betaWronskianConstant at *
+ unfold ufX uhx at *
  split_ifs at *<;>omega
-theorem ext_polar48 {a H ρ τ y θ γ m:ℤ} (B:BetaExteriorOrders a H ρ τ y θ γ m):
+theorem uAeD {a H ρ τ y θ γ m:ℤ} (B:BetaExteriorOrders a H ρ τ y θ γ m):
   a≤ betaD a ρ τ+3*y∨4*a≤ betaD a ρ τ+4*H:=by
  have hh:=B.middle_nonnegative
  have ha:=B.leading_nonnegative
@@ -486,7 +486,7 @@ theorem ext_polar48 {a H ρ τ y θ γ m:ℤ} (B:BetaExteriorOrders a H ρ τ y 
  have hc:=B.middle_wronskian_contact
  unfold betaD
  rcases B.minimum_alternative with h|h|h<;>omega
-theorem k2_order42 {a H ρ τ y θ γ m:ℤ}
+theorem uAhi {a H ρ τ y θ γ m:ℤ}
   (B:BetaNodeOrders 2 a H ρ τ y θ γ m)
   (hard:betaD a ρ τ=0) (pos:0<τ):
   a+1≤ H∧m≤2*τ-ρ-1:=by
@@ -498,10 +498,10 @@ theorem k2_order42 {a H ρ τ y θ γ m:ℤ}
  have hp:=B.plane_pole
  have hmin:=B.third_term_alternative
  have hy:y=1:=B.source_order.trans (ite_eq_left pos)
- norm_num[betaContactConstant,betaWronskianConstant] at hc hp hmin
+ norm_num[ufX,uhx] at hc hp hmin
  unfold betaD at hard
  rcases hmin with h|h|h<;>omega
-theorem k1_limit42 {a H ρ τ y θ γ m:ℤ}
+theorem uCRg {a H ρ τ y θ γ m:ℤ}
   (B:BetaNodeOrders 1 a H ρ τ y θ γ m) (hard:betaD a ρ τ = -8):
   0<τ∧m≤2*τ-ρ-1:=by
  have ha:=B.leading_nonnegative
@@ -509,13 +509,13 @@ theorem k1_limit42 {a H ρ τ y θ γ m:ℤ}
  have hγ:=B.determinant_order
  have hp:=B.plane_pole
  have ho:=B.off_numerator_pole
- norm_num[betaContactConstant,betaNodePoleAllowance] at hp ho
+ norm_num[ufX,uqe] at hp ho
  unfold betaD at hard
  by_cases z:τ=0
  ·have:=ho z (by omega)
   omega
  omega
-theorem ext_order42 {a H ρ τ y θ γ m:ℤ}
+theorem uCB4 {a H ρ τ y θ γ m:ℤ}
   (B:BetaExteriorOrders a H ρ τ y θ γ m) (hard:betaD a ρ τ=0)
   (pos:0<τ):a≤ H∧(8∣τ→ a%2=1→23≤ a):=by
  have ha:=B.leading_nonnegative
@@ -532,17 +532,17 @@ theorem ext_order42 {a H ρ τ y θ γ m:ℤ}
  ·have:=par h
   omega
  omega
-theorem zero_two47 {a H ρ τ y θ γ m:ℤ} (B:BetaNodeOrders 2 a H ρ τ y θ γ m)
+theorem uD2Q {a H ρ τ y θ γ m:ℤ} (B:BetaNodeOrders 2 a H ρ τ y θ γ m)
   (hard:betaD a ρ τ=0) (nt: ¬ 0<τ):a=0:=by
  have ha:=B.leading_nonnegative
  have ht:=B.numerator_order
  have hp:=B.off_numerator_pole
- norm_num[betaNodePoleAllowance] at hp
+ norm_num[uqe] at hp
  unfold betaD at hard
  by_contra n
  have h:=hp (by omega) (by omega)
  omega
-theorem first_contact49 {a H ρ τ y θ γ m:ℤ}
+theorem uCDg {a H ρ τ y θ γ m:ℤ}
   (B:BetaNodeOrders 1 a H ρ τ y θ γ m) (hard:betaD a ρ τ = -4):
   (τ=0→a=7→5≤ H)∧(τ=4→a=1→1≤ H):=by
  have wr:=B.wronskian_order
@@ -552,10 +552,10 @@ theorem first_contact49 {a H ρ τ y θ γ m:ℤ}
  have hh:=B.middle_lower
  have lp:=B.leading_parity
  have mp:=B.middle_parity
- norm_num[betaContactConstant,betaWronskianConstant] at hc hm
+ norm_num[ufX,uhx] at hc hm
  unfold betaD at hard
  constructor<;>intro t a0<;>split_ifs at hy<;>omega
-theorem ext_odd45 {a H ρ τ y θ γ m:ℤ}
+theorem uCB3 {a H ρ τ y θ γ m:ℤ}
   (B:BetaExteriorOrders a H ρ τ y θ γ m) (hard:betaD a ρ τ=0)
   (pos:0<τ) (odd:a%2=1):8*τ≤3*a∧a≤ H:=by
  have ha:=B.leading_nonnegative
@@ -572,10 +572,10 @@ theorem ext_odd45 {a H ρ τ y θ γ m:ℤ}
   omega
  omega
 end
-end ProximityPrize.SubmissionBinaryLower.BetaDirect6430
+end ProximityPrize.SubmissionBinaryLower.ufn
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
 section
-open Polynomial B6407NativePlace B6407Table4Common
+open Polynomial ubQ ubY
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxRecDepth 6500
@@ -584,10 +584,10 @@ local notation "Fld" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure Fld
 local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => algebraMap Fld L
-variable {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
+variable {D:ubN} {S:ubh D} {p q r:Fld[X]}
 end
 section
-open Polynomial B6401Params B6407NativePlace B6407Table4Common B6407TerminalResultant B6407ExteriorNative
+open Polynomial ubl ubQ ubY ucB ucP
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
 set_option maxHeartbeats 650000
@@ -596,18 +596,18 @@ local notation "Fld" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure Fld
 local notation "I" => BinaryIRSProfile.Index
 local notation "E" => FractionRing Fld[X]
-variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:Fld[X]}
+variable {D:ubN} {s:ubh D} {p q r:Fld[X]}
 open scoped Classical
-theorem native_positive_at_three (data:NativeFlatBetaData s p q r)
+theorem uCaW (data:NativeFlatBetaData s p q r)
   (G:PlaceInputs D p q r) (i:I) (h:D.k i=3)
   (primitive:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0):
   nodeLeading D i=1∧0< nodeROrder data i:=by
  obtain ⟨gamma,g4,form⟩:=data.rootK_form
- have gn:gamma≠0:=fun z=> locator_structure.2.1 (by rw[←g4,z,zero_pow (by decide)])
+ have gn:gamma≠0:=fun z=> ue4.2.1 (by rw[←g4,z,zero_pow (by decide)])
  have ge:planeMap (C gamma)≠0:=fun z=> C_ne_zero.mpr gn
   (IsFractionRing.injective Fld[X] E (by simpa [planeMap] using z))
- have e:=beta_order_three_rational_row i h primitive G.middle p q r data.rootK
+ have e:=uBVD i h primitive G.middle p q r data.rootK
   (planeMap (C gamma)*data.R) data.rootK_ne (mul_ne_zero ge data.R_ne)
   G.pSquare G.qSquare G.rSquare data.determinant form
  obtain ⟨a,_,rho⟩:=e
@@ -618,10 +618,10 @@ theorem native_positive_at_three (data:NativeFlatBetaData s p q r)
 end
 end ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
 end
-namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430
-open Polynomial B6401Params B6407Table4Common B6407Table4Common.KerD45Data B6407Table4K
-open B6407NativePlace B6407TerminalResultant B6407ExteriorNative B6407ExteriorHasse
-open B6407HighThreeProfile B6407ScaledShearPullback
+namespace ProximityPrize.SubmissionBinaryLower.ufn
+open Polynomial ubl ubY ubY.ubN u1R
+open ubQ ucB ucP udk
+open ujA uby
 open BetaKernel.NativeTypes
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
@@ -634,16 +634,16 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "E" => FractionRing Fld[X]
 local notation "jK" => algebraMap Fld L
 attribute [local irreducible] Ndom
-theorem beta_infinity48 {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
+theorem uAZ0 {D:ubN} {S:ubh D} {p q r:Fld[X]}
   (data:NativeFlatBetaData S p q r) (G:PlaceInputs D p q r):
   ((D.gj 2).natDegree:ℤ)+4*spatialDegree data.R≤(D.W_F:ℤ)-5242874-4 ∨
   3*((D.gj 2).natDegree:ℤ)+8*spatialDegree data.R+data.source.natDegree-
    8*(data.e.natDegree:ℤ)≤3*((D.W_F:ℤ)-5242874)-8:=by
  have nz (P:Fld[X]) (hn:P≠0):planeMap P≠0:=
   fun z=> hn ((IsFractionRing.injective Fld[X] E) (by simpa using z))
- have an:=nz _ D.g2_ne_zero
+ have an:=nz _ D.ucc
  have bn:=nz _ G.middle
- have Mn:planeMap Ndom≠0:=nz _ (fun h=> by have hm:=locator_degree;rw[h,natDegree_zero] at hm;omega)
+ have Mn:planeMap Ndom≠0:=nz _ (fun h=> by have hm:=udu;rw[h,natDegree_zero] at hm;omega)
  have ys:=data.degree_source
  have Yn:planeMap data.source≠0:=nz _ (fun h=> by rw[h,natDegree_zero] at ys;omega)
  have dn:=nz _ data.d_ne
@@ -656,14 +656,14 @@ theorem beta_infinity48 {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
  have jd:spatialDegree J=((D.gj 2).natDegree:ℤ)+4194304+data.source.natDegree +
    4*spatialDegree data.R-8*data.e.natDegree:=by
   unfold J
-  rw[spatialDegree_div n₃ (pow_ne_zero 8 dn),spatialDegree_mul n₂ (pow_ne_zero 4 data.R_ne),
-   spatialDegree_mul n₁ Yn,spatialDegree_mul an (pow_ne_zero 3 Mn),spatialDegree_pow Mn,
-   spatialDegree_pow data.R_ne,spatialDegree_pow dn,spatialDegree_algebraMap,spatialDegree_algebraMap,
-   spatialDegree_algebraMap,spatialDegree_algebraMap,locator_degree]
+  rw[ufz n₃ (pow_ne_zero 8 dn),uc8 n₂ (pow_ne_zero 4 data.R_ne),
+   uc8 n₁ Yn,uc8 an (pow_ne_zero 3 Mn),udA Mn,
+   udA data.R_ne,udA dn,spatialDegree_algebraMap,spatialDegree_algebraMap,
+   spatialDegree_algebraMap,spatialDegree_algebraMap,udu]
   push_cast
   omega
- have hB:=D.natDegree_gj_le 1
- have hC:=D.natDegree_gj_le 0
+ have hB:=D.uh3 1
+ have hC:=D.uh3 0
  have wf:=D.hWF_lo
  norm_num[wY] at hB hC wf
  let T:=planeMap (D.gj 2)*(planeValue S)^4+planeMap (D.gj 1)*(planeValue S)^2
@@ -672,7 +672,7 @@ theorem beta_infinity48 {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
   rw[data.quartic_value]
   change J=T+(T+J)
   rw[←add_assoc,CharTwo.add_self_eq_zero,zero_add]
- have bound:=spatialDegree_add_le (quartic ▸ Jn)
+ have bound:=ukm (quartic ▸ Jn)
  rw[←quartic,spatialDegree_algebraMap] at bound
  rcases le_max_iff.mp bound with hT | hc
  ·by_cases Tz:T=0
@@ -684,13 +684,13 @@ theorem beta_infinity48 {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
    intro h
    apply Tz
    simp[T,h]
-  have hn:=spatialDegree_add_le Tz
-  rw[spatialDegree_mul an (pow_ne_zero 4 vn),spatialDegree_mul bn (pow_ne_zero 2 vn),
-   spatialDegree_pow vn,spatialDegree_pow vn,spatialDegree_algebraMap,spatialDegree_algebraMap] at hn
+  have hn:=ukm Tz
+  rw[uc8 an (pow_ne_zero 4 vn),uc8 bn (pow_ne_zero 2 vn),
+   udA vn,udA vn,spatialDegree_algebraMap,spatialDegree_algebraMap] at hn
   have hq:=data.degree_wronskian
   have hc:=data.degree_coefficient_source G.middle
   have hr:=congrArg spatialDegree data.centre
-  rw[spatialDegree_mul (nz _ G.qNonzero) (pow_ne_zero 2 vn),spatialDegree_pow vn,
+  rw[uc8 (nz _ G.qNonzero) (pow_ne_zero 2 vn),udA vn,
    spatialDegree_algebraMap,spatialDegree_algebraMap] at hr
   have hd:=natDegree_derivative_le (D.gj 1*D.gj 0)
   rw[←G.rSquare,natDegree_pow] at hd

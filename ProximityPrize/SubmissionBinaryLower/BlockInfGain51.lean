@@ -1,21 +1,21 @@
 import ProximityPrize.SubmissionBinaryLower.BlockInfClear51
 import ProximityPrize.SubmissionBinaryLower.FourthRoofLift49
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
-namespace ProximityPrize.SubmissionBinaryLower.Pole48
-open Infinity51
-open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
-open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402RegularSystem
-open P64Found P64LineOrder
+namespace ProximityPrize.SubmissionBinaryLower.ub7
+open ulB
+open Polynomial ubi ubw ucq
+open ucK uck ucz ubo
+open ufW ucV
 open scoped BigOperators Classical
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 5200
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weighted
-theorem capture51
+open uda udC udH ucT.Weighted
+theorem uBXE
   {K':Type} [Field K'] [CharP K' 2] [Fintype K']
   {I' R':Type} [Fintype I'] [DecidableEq I'] [Fintype R']
   {w W WF s q T H J d d1 h e β:ℕ} {bonus:K'→ℕ} (hw:1<w) (hs:1≤ s) (hH:H≤ T)
@@ -25,7 +25,7 @@ theorem capture51
   (cover: ∀ i∈R₀,∃ r,reg r=i∧br r=extra)
   (marks: ∀ i,b i≠0 → ∃ r,reg r=i∧br r=b i)
   (fc:KerDIdx w WF 1→K'[X]) (F:ContactPoly (Polynomial K'))
-  (heq:F = ∑ e,cC (fc e)*kerDBasisPoly e.1) (height:mixed q F≤ H)
+  (heq:F = ∑ e,cC (fc e)*ucS e.1) (height:mixed q F≤ H)
   (hirr:Irreducible F) (slope:F.natDegree=1) (inv:contactDeriv F=0)
   (fweight:wdeg w F≤ WF) (hwf:w-1≤ WF)
   (hirrK:Irreducible (liftCRat F)) (total:totalDegree F=5)
@@ -42,18 +42,18 @@ theorem capture51
   (ww:w=1048575) (ss:s=2200) (jj:J=13537)
   (lo:w*(J+4*s)≤ W+s*(WF-(w-1))) (r:Ready F S (WF-(w-1)) e β)
   (surplus:(∑ i,Fintype.card (Seeds (m i) s q T)) +
-    (∑ r,Fintype.card (B6402RegularSystem.Tests (m (reg r)) s (br r) J (T+s*H))) +
+    (∑ r,Fintype.card (ubo.Tests (m (reg r)) s (br r) J (T+s*H))) +
     Fintype.card (Rows e (β*2200) (T+s*H)⊕A⊕p.Charge s J (T+s*H) d d1) +
     Fintype.card (TotalSlots w (W+11000*e-wdeg w F) (s-1) q (T-mixed q F) (J-5)) <
    Fintype.card (TotalSlots w (W+11000*e) s q T J) +
     (∑ i,Fintype.card (Seeds (m i-k i) (s-1) q (T-H)))):
   ∃ (Q:BiPoly (Polynomial K')) (E:Finset K'),Q≠0∧Q.natDegree≤ J+4*s ∧
    E.card≤ Fintype.card R'*H∧(∀ j a,((Q.coeff j).coeff a).natDegree≤ T+s*H) ∧
-   weightedSupportDegree Q w+2*extra*R₀.card≤ W+s*(WF-(w-1)) ∧
-   (∀ i,(k i=0→Tangent47.fibre F (x i) (y i) 1≠0)→bill (k i) (m i) s d d1 (i∈U)≤ lineOrd Q (x i) (y i)+(if i∈R₀ then 2*extra else 0)) ∧
-   ∀ z ∉ E,z∈S → ∀ (Az:Finset I'),(P₀ z).natDegree≤ w→evalContact (evalZContact F z) (P₀ z)=0 →
+   ubm Q w+2*extra*R₀.card≤ W+s*(WF-(w-1)) ∧
+   (∀ i,(k i=0→uht.fibre F (x i) (y i) 1≠0)→bill (k i) (m i) s d d1 (i∈U)≤ lineOrd Q (x i) (y i)+(if i∈R₀ then 2*extra else 0)) ∧
+   ∀ z ∉ E,z∈S → ∀ (Az:Finset I'),(P₀ z).natDegree≤ w→evalContact (ubu F z) (P₀ z)=0 →
     (∀ i,i∈Az↔(P₀ z).eval (x i)=(y i).eval z) →
-    (∀i,k i=0→i∈Az→(Tangent47.fibre F (x i) (y i) 1).eval z≠0) →
+    (∀i,k i=0→i∈Az→(uht.fibre F (x i) (y i) 1).eval z≠0) →
     W<(∑ i,if i∈Az then 2*fitted (k i) (m i) d d1 (i∈U) else 2*b i)+4*s*t.natDegree+bonus z →
     BCHKSSubstitutionVanish.triEval Q z (P₀ z)=0:=by
  let JB:=(W+11000*e)/(w-1)
@@ -63,7 +63,7 @@ theorem capture51
   simp only[ExceptionalColumns,Fintype.card_sigma,Fintype.sum_empty]
  have hae:
    (∑ i,Fintype.card (Seeds (m i) s q T)) +
-    (∑ r,Fintype.card (B6402RegularSystem.Tests (m (reg r)) s (br r) J (T+s*H))) +
+    (∑ r,Fintype.card (ubo.Tests (m (reg r)) s (br r) J (T+s*H))) +
     Fintype.card (ExceptionalRows Empty s JB T H Empty.elim) +
     Fintype.card (Rows e (β*2200) (T+s*H)⊕A⊕p.Charge s J (T+s*H) d d1) +
     Fintype.card (TotalSlots w (W+11000*e-wdeg w F) (s-1) q (T-mixed q F) (J-5)) <
@@ -72,27 +72,27 @@ theorem capture51
     Fintype.card (ExceptionalColumns Empty s JB T H Empty.elim Empty.elim):=by
   rw[exRows,exCols,add_zero,add_zero]
   exact surplus
- obtain ⟨e,law⟩:=p.sweep51 w W WF s q T J d d1 e β bonus h R mov hw slope.le inv fweight hwf hy height
+ obtain ⟨e,law⟩:=p.uBOt w W WF s q T J d d1 e β bonus h R mov hw slope.le inv fweight hwf hy height
   room tr size qh sj even ww ss jj lo r
- obtain ⟨u,v,n,td,pr,re,_,ez⟩:=B6407MixedTotal.interpolate47 hw hs hH (le_refl JB) x y hy k m reg
+ obtain ⟨u,v,n,td,pr,re,_,ez⟩:=udj.uA0C hw hs hH (le_refl JB) x y hy k m reg
   (Empty.elim:Empty→I') br Empty.elim fc F heq height hirr slope inv hirrK total fdeg ord exactOrd
   Empty.elim Empty.elim Empty.elim (fun x=> x.elim) (fun x=> x.elim)
   (fun x=> x.elim) (fun x=> x.elim) e hae
- have deg:=B6407MixedTotal.resultant_ordinate_cap F (source q T u) s J (fdeg 0) quartic.le td
- refine cleared51 (W:=W) hw hs x y reg R₀ extra k m b br cover marks
+ have deg:=udj.uq4 F (source q T u) s J (fdeg 0) quartic.le td
+ refine uAru (W:=W) hw hs x y reg R₀ extra k m b br cover marks
   fc F heq height hirr slope inv fweight hwf quartic ord kreg regF
   u v n deg pr re U S P₀ t p ww ss r ?_
  intro ord
  exact law u td n deg (fun i hi a b hh=>ord i a b (hh.trans_le (high i hi))) ez
 end
-end ProximityPrize.SubmissionBinaryLower.Pole48
-namespace ProximityPrize.SubmissionBinaryLower.Pole48.Infinity51
-open Polynomial B6401KerDOrders B6401ContactKerD B6407Table4Common B6401Params
+end ProximityPrize.SubmissionBinaryLower.ub7
+namespace ProximityPrize.SubmissionBinaryLower.ub7.ulB
+open Polynomial ucn ubi ubY ubl
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open B6407Prefix B6407Prefix.N47 B6407Prefix.Sphere47
-open B6407NativePlace B6407NativePlace.Fourth47 B6407NativePlace.Fourth47.Family47
-open B6407NativePlace.Fourth47.Family47.LinearJet.Pencil.Reduced.Roof47
-open B6407ExteriorNative (gj_derivative)
+open ucD ucD.N47 ucD.uc3
+open ubQ ubQ.ub2 ubQ.ub2.ubr
+open ubQ.ub2.ubr.LinearJet.Pencil.Reduced.uez
+open ucP (ulj)
 open scoped Classical BigOperators
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
@@ -101,35 +101,35 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "L" => AlgebraicClosure K
 local notation (priority := high) "X" => Polynomial.X
 noncomputable section
-variable {D:KerD45Data}
+variable {D:ubN}
 section
-theorem oddF (D:KerD45Data) (i:Fin 3):D.f0.coeff (2*i.val+1)=(D.gj i).derivative:=by
- rw[D.f0_coeff_odd,gj_derivative]
-theorem evenF (D:KerD45Data) (i:Fin 3):D.f0.coeff (2*i.val)=Mi D i:=D.f0_coeff_even i
-theorem odd_one (D:KerD45Data):D.f0.coeff 1=(D.f1.coeff 0).derivative:=by
- rw[show D.f1.coeff 0=D.gj 0 from D.f1_coeff_even 0]
+theorem oddF (D:ubN) (i:Fin 3):D.f0.coeff (2*i.val+1)=(D.gj i).derivative:=by
+ rw[D.uqE,ulj]
+theorem evenF (D:ubN) (i:Fin 3):D.f0.coeff (2*i.val)=Mi D i:=D.uvp i
+theorem odd_one (D:ubN):D.f0.coeff 1=(D.f1.coeff 0).derivative:=by
+ rw[show D.f1.coeff 0=D.gj 0 from D.ukh 0]
  exact oddF D 0
 theorem drop_der (P:K[X]) (h:P.derivative≠0):P.derivative.natDegree+1≤ P.natDegree:=by
  apply natDegree_derivative_lt
  intro z
  exact h (by rw[eq_C_of_natDegree_eq_zero z,derivative_C])
-theorem grade_h {e:ℕ} (jet:JetRoof48 D e):
+theorem grade_h {e:ℕ} (jet:uj3 D e):
   Cap (1048575+e) (D.W_F-1048574) D.f1:=by
  intro j hj
  have b:=le_natDegree_of_ne_zero hj
- rw[D.f1_natDegree_eq] at b
- have nz:j%2≠1:=fun h=>hj (D.f1_coeff_odd j h)
+ rw[D.uhq] at b
+ have nz:j%2≠1:=fun h=>hj (D.uAAj j h)
  let i:Fin 3:=⟨j/2,by omega⟩
- have t:=(roofheight48 jet i).1
+ have t:=(u07 jet i).1
  have ij:2*i.val=j:=by dsimp only[i];omega
  rw[ij,show wY=1048575 by rfl] at t
- rw[show D.f1.coeff j=D.gj i by rw[←ij,D.f1_coeff_even],mul_comm _ j,mul_add]
+ rw[show D.f1.coeff j=D.gj i by rw[←ij,D.ukh],mul_comm _ j,mul_add]
  omega
-theorem grade_f {e:ℕ} (jet:JetRoof48 D e) (j:ℕ) (nz:D.f0.coeff j≠0):
+theorem grade_f {e:ℕ} (jet:uj3 D e) (j:ℕ) (nz:D.f0.coeff j≠0):
   (D.f0.coeff j).natDegree+(1048575+e)*j+1≤(D.W_F-1048574)+(1048575+e):=by
- have b:=(le_natDegree_of_ne_zero nz).trans D.f0_natDegree_le
+ have b:=(le_natDegree_of_ne_zero nz).trans D.uj0
  let i:Fin 3:=⟨j/2,by omega⟩
- have t:=roofheight48 jet i
+ have t:=u07 jet i
  simp only[wY] at t
  by_cases z:2*i.val=j
  ·rw[show D.f0.coeff j=Mi D i by rw[←z,evenF],mul_comm _ j,mul_add]
@@ -140,12 +140,12 @@ theorem grade_f {e:ℕ} (jet:JetRoof48 D e) (j:ℕ) (nz:D.f0.coeff j≠0):
  have d:=drop_der _ nz
  rw[mul_comm _ (2*i.val+1),add_mul,one_mul,mul_add]
  omega
-theorem grade_zero (D:KerD45Data):(D.f0.coeff 0).natDegree+1≤(D.W_F-1048574)+1048575:=by
+theorem grade_zero (D:ubN):(D.f0.coeff 0).natDegree+1≤(D.W_F-1048574)+1048575:=by
  rw[show D.f0.coeff 0=Mi D 0 from evenF D 0]
- have c:=mf_cap48 D 0
+ have c:=uvy D 0
  simp only[Fin.val_zero,mul_zero,zero_mul,add_zero] at c
  omega
-theorem head_degree {e:ℕ} (ep:0< e) (jet:JetRoof48 D e) (ct:ChartNative47 D):
+theorem uCNZ {e:ℕ} (ep:0< e) (jet:uj3 D e) (ct:ChartNative47 D):
   (D.f1.coeff 0).natDegree=D.W_F-1048574∧D.f1.coeff 0≠0:=by
  have low:5242875≤ D.W_F+1:=D.hWF_lo
  suffices hi:D.W_F-1048574≤(D.f1.coeff 0).natDegree by
@@ -181,9 +181,9 @@ theorem head_degree {e:ℕ} (ep:0< e) (jet:JetRoof48 D e) (ct:ChartNative47 D):
   intro j jn
   rw[coeff_divX] at jn ⊢
   exact fsmall j jn
- have h0:=native_top51 D tail cap
+ have h0:=uAi0 D tail cap
  rcases ct.inf with t|t
- ·obtain ⟨j,jn,eq⟩:=primitive_weight47 _ _ ct.fw t
+ ·obtain ⟨j,jn,eq⟩:=uABd _ _ ct.fw t
   unfold f at eq jn
   rw[coeff_map,show mapRingHom ι (D.f0.coeff j)=(D.f0.coeff j).map ι from rfl,natDegree_map] at eq
   rw[coeff_map] at jn
@@ -191,7 +191,7 @@ theorem head_degree {e:ℕ} (ep:0< e) (jet:JetRoof48 D e) (ct:ChartNative47 D):
   cases j with
   | zero=>omega
   | succ i=>have t:=fsmall i n;rw[Nat.succ_mul] at eq;omega
- ·obtain ⟨j,jn,eq⟩:=primitive_weight47 _ _ ct.hw t
+ ·obtain ⟨j,jn,eq⟩:=uABd _ _ ct.hw t
   unfold h at eq jn
   rw[coeff_map,show mapRingHom ι (D.f1.coeff j)=(D.f1.coeff j).map ι from rfl,natDegree_map] at eq
   rw[coeff_map] at jn
@@ -202,15 +202,15 @@ theorem head_degree {e:ℕ} (ep:0< e) (jet:JetRoof48 D e) (ct:ChartNative47 D):
 end
 section
 def adjust (u b:K[X]):K[X][X]:=C u.derivative*X+C b*X^2
-def remJet (D:KerD45Data) (u b:K[X]):=C u*D.f0+adjust u b*D.f1
-theorem adjust_degree (u b:K[X]) (β:ℕ) (flat:β=0→ b=0):
+def remJet (D:ubN) (u b:K[X]):=C u*D.f0+adjust u b*D.f1
+theorem uAo1 (u b:K[X]) (β:ℕ) (flat:β=0→ b=0):
   (adjust u b).natDegree≤1+β:=by
  apply natDegree_add_le_of_degree_le
  ·exact natDegree_mul_le.trans (by rw[natDegree_C,natDegree_X];omega)
  by_cases z:β=0
  ·rw[flat z,C_0,zero_mul,natDegree_zero];omega
  exact natDegree_mul_le.trans (by rw[natDegree_C,natDegree_X_pow];omega)
-theorem adjust_cost (u b:K[X]) (d:ℕ) (ud:0< u.natDegree)
+theorem uBTI (u b:K[X]) (d:ℕ) (ud:0< u.natDegree)
   (bd:b≠0→ b.natDegree+d+1≤ u.natDegree):
   Cap d (u.natDegree+(d-1)) (adjust u b):=by
  have x:Cap d d (X:K[X][X]):=by
@@ -224,23 +224,23 @@ theorem adjust_cost (u b:K[X]) (d:ℕ) (ud:0< u.natDegree)
  ·rw[h,C_0,zero_mul];exact Cap.zero
  have:=bd h
  exact ((Cap.const b le_rfl).mul (x.pow 2)).mono (by omega)
-theorem rem_form (D:KerD45Data) (u b:K[X]):
+theorem rem_form (D:ubN) (u b:K[X]):
   remJet D u b=C u*D.f0+(C u.derivative*(X*D.f1)+C b*(X*(X*D.f1))):=by
  rw[remJet,adjust,add_mul,pow_two,mul_assoc,mul_assoc,mul_assoc]
-theorem rem_zero (D:KerD45Data) (u b:K[X]):(remJet D u b).coeff 0=u*Mi D 0:=by
+theorem rem_zero (D:ubN) (u b:K[X]):(remJet D u b).coeff 0=u*Mi D 0:=by
  rw[rem_form,coeff_add,coeff_add,coeff_C_mul,coeff_C_mul,coeff_C_mul,
   show D.f0.coeff 0=Mi D 0 from evenF D 0]
  simp[mul_coeff_zero]
-theorem rem_one (D:KerD45Data) (u b:K[X]):(remJet D u b).coeff 1=(u*D.gj 0).derivative:=by
+theorem rem_one (D:ubN) (u b:K[X]):(remJet D u b).coeff 1=(u*D.gj 0).derivative:=by
  rw[rem_form,coeff_add,coeff_add,coeff_C_mul,coeff_C_mul,coeff_C_mul,
   show D.f0.coeff 1=(D.gj 0).derivative from oddF D 0,coeff_X_mul,coeff_X_mul,
-  show D.f1.coeff 0=D.gj 0 from D.f1_coeff_even 0,derivative_mul]
+  show D.f1.coeff 0=D.gj 0 from D.ukh 0,derivative_mul]
  simp[mul_coeff_zero,add_comm]
-theorem rem_more (D:KerD45Data) (u b:K[X]) (i:ℕ):
+theorem rem_more (D:ubN) (u b:K[X]) (i:ℕ):
   (remJet D u b).coeff (i+1+1)=u*D.f0.coeff (i+1+1)+
    (u.derivative*D.f1.coeff (i+1)+b*D.f1.coeff i):=by
  rw[rem_form,coeff_add,coeff_add,coeff_C_mul,coeff_C_mul,coeff_C_mul,coeff_X_mul,coeff_X_mul,coeff_X_mul]
-theorem rem_odd (D:KerD45Data) (u b:K[X]) (i:Fin 3):
+theorem rem_odd (D:ubN) (u b:K[X]) (i:Fin 3):
   (remJet D u b).coeff (2*i.val+1)=(u*D.gj i).derivative:=by
  by_cases z:i=0
  ·subst i;exact rem_one D u b
@@ -248,11 +248,11 @@ theorem rem_odd (D:KerD45Data) (u b:K[X]) (i:Fin 3):
  have e:j+1=2*i.val:=by
   have q:i.val≠0:=by intro he;exact z (Fin.ext he)
   dsimp only[j];omega
- rw[←e,rem_more,e,oddF,D.f1_coeff_even,D.f1_coeff_odd j (by omega),mul_zero,add_zero,derivative_mul,add_comm]
-theorem rem_even (D:KerD45Data) (u b:K[X]) (i:Fin 3):
+ rw[←e,rem_more,e,oddF,D.ukh,D.uAAj j (by omega),mul_zero,add_zero,derivative_mul,add_comm]
+theorem rem_even (D:ubN) (u b:K[X]) (i:Fin 3):
   (remJet D u b).coeff (2*i.val+1+1)=
    u*D.f0.coeff (2*i.val+1+1)+b*D.gj i:=by
- rw[rem_more,D.f1_coeff_odd _ (by omega),mul_zero,zero_add,D.f1_coeff_even]
+ rw[rem_more,D.uAAj _ (by omega),mul_zero,zero_add,D.ukh]
 theorem clear_even (T R V M g:K[X]):
   (T*V*M+(R*T).derivative*g)*V=
    T*(M*V^2+(R*V*g).derivative)+R*(T*V*g).derivative:=by
@@ -275,7 +275,7 @@ theorem clear_cost (T R V M g:K[X]) (W d k:ℕ)
  omega
 end
 section
-structure Columns (D:KerD45Data) (T R V:K[X]) (d:ℕ):Prop where
+structure Columns (D:ubN) (T R V:K[X]) (d:ℕ):Prop where
  tn:T≠0
  vn:V≠0
  vd:V.natDegree=T.natDegree+d
@@ -291,17 +291,17 @@ theorem Columns.residual (a:Columns D T R V d):
   Cap d ((T*V).natDegree+D.W_F) (remJet D (T*V) (R*T).derivative):=by
  let δ:=remJet D (T*V) (R*T).derivative
  have b:δ.natDegree≤6:=natDegree_add_le_of_degree_le
-  (natDegree_mul_le.trans (by rw[natDegree_C];have h:=D.f0_natDegree_le;omega))
+  (natDegree_mul_le.trans (by rw[natDegree_C];have h:=D.uj0;omega))
   (natDegree_mul_le.trans (by
-   have h:=adjust_degree (T*V) (R*T).derivative 1 (by intro h;contradiction)
-   rw[D.f1_natDegree_eq]
+   have h:=uAo1 (T*V) (R*T).derivative 1 (by intro h;contradiction)
+   rw[D.uhq]
    omega))
  intro j hj
  have jb:=(le_natDegree_of_ne_zero hj).trans b
  have td:=(natDegree_mul a.tn a.vn).trans (congrArg (T.natDegree+·) a.vd)
  interval_cases j
  ·rw[rem_zero,mul_zero,add_zero]
-  have m:=mf_cap48 D 0
+  have m:=uvy D 0
   simp only[Fin.val_zero,mul_zero,zero_mul,add_zero] at m
   exact natDegree_mul_le.trans (Nat.add_le_add_left m _)
  ·rw[rem_one,mul_one]
@@ -330,7 +330,7 @@ theorem Columns.residual (a:Columns D T R V d):
   omega
  ·have eq:(remJet D (T*V) (R*T).derivative).coeff 6=T*V*0+(R*T).derivative*D.gj 2:=by
    rw[show (6:ℕ)=2*(2:Fin 3).val+1+1 by rfl,rem_even,
-    coeff_eq_zero_of_natDegree_lt (D.f0_natDegree_le.trans_lt (by decide))]
+    coeff_eq_zero_of_natDegree_lt (D.uj0.trans_lt (by decide))]
   rw[eq] at hj ⊢
   have h:=clear_cost T R V 0 (D.gj 2) D.W_F d (4*d) a.tn a.vn a.vd a.rd
    (by simpa using a.m3) a.p2 hj
@@ -340,13 +340,13 @@ theorem Columns.correction {e β:ℕ} (a:Columns D T R V (1048575+e))
   Nonempty (Shift D.f0 D.f1 (1048575+e) (D.W_F-1048574) e β):=by
  let u:=T*V
  let b:=(R*T).derivative
- have ad:=adjust_degree u b β flat
+ have ad:=uAo1 u b β flat
  refine ⟨⟨u,adjust u b,remJet D u b,mul_ne_zero a.tn a.vn,?_,?_,?_,ad,?_⟩⟩
  ·rw[remJet,add_assoc,CharTwo.add_self_eq_zero,add_zero]
  ·have du:u.natDegree=T.natDegree+T.natDegree+(1048575+e):=by
    unfold u
    rw[natDegree_mul a.tn a.vn,a.vd,add_assoc]
-  apply adjust_cost _ _ _ (by omega)
+  apply uBTI _ _ _ (by omega)
   intro bn
   have r:=(drop_der _ bn).trans natDegree_mul_le
   have h:=a.rd
@@ -355,32 +355,32 @@ theorem Columns.correction {e β:ℕ} (a:Columns D T R V (1048575+e))
  ·have lo:5242875≤ D.W_F+1:=D.hWF_lo
   exact a.residual.mono (by unfold u;omega)
  ·apply natDegree_add_le_of_degree_le
-  ·exact natDegree_mul_le.trans (by rw[natDegree_C];have h:=D.f0_natDegree_le;omega)
-  exact natDegree_mul_le.trans (by rw[D.f1_natDegree_eq];omega)
-theorem native_roof {e β:ℕ} (ep:0< e) (jet:JetRoof48 D e)
+  ·exact natDegree_mul_le.trans (by rw[natDegree_C];have h:=D.uj0;omega)
+  exact natDegree_mul_le.trans (by rw[D.uhq];omega)
+theorem uCac {e β:ℕ} (ep:0< e) (jet:uj3 D e)
   (ct:ChartNative47 D) (sl:D.F.natDegree≤1)
   (a:Columns D T R V (1048575+e))
   (flat:β=0→(R*T).derivative=0):
   Roof D.F (D.W_F-1048574) e β:=by
- obtain ⟨hd,hn⟩:=head_degree ep jet ct
+ obtain ⟨hd,hn⟩:=uCNZ ep jet ct
  have hc:=grade_h jet
- have hy:=D.f1_natDegree_eq.le
+ have hy:=D.uhq.le
  have fc:=grade_f jet
  have fz:=grade_zero D
  have fo:=odd_one D
  have sh:=a.correction flat
- unfold KerD45Data.f1 at hn hd hc hy fo sh
- unfold KerD45Data.f0 at fc fz fo sh
+ unfold ubN.f1 at hn hd hc hy fo sh
+ unfold ubN.f0 at fc fz fo sh
  exact ⟨sl,hn,hd,hc,hy,fc,fz,fo,sh⟩
 end
 end
-end ProximityPrize.SubmissionBinaryLower.Pole48.Infinity51
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
+end ProximityPrize.SubmissionBinaryLower.ub7.ulB
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ub2
+open Polynomial ucn ubl ubi ubY ubY.ubN
+open ueP ucP udk uef uby
+open ucF (ueT)
+open ubY.ubh uee ucB uea
+open ueD
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxHeartbeats 2000000
@@ -389,23 +389,23 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-variable {D:KerD45Data}
+variable {D:ubN}
 attribute [local irreducible] Ndom
-open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
-open B6407Prefix
-namespace Family47
+open ucb ucZ ucK ubw
+open ucD
+namespace ubr
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
-variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
+variable {f:ubr S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 noncomputable section
 namespace LinearJet.Pencil.Reduced
-namespace Roof47
-open Pole48.Infinity51
-theorem measure51 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
-  (pa:Span47.Param47 S 84 f.a)
+namespace uez
+open ub7.ulB
+theorem uCXE (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
+  (pa:udK.ueG S 84 f.a)
   {z:K} (hz:z∈S) (h0:z=u.z∨z∈u.V) (h:safe v g z) {e:ℕ} (de:excess v z=e)
   (ep:0< e):
   Columns (pin.d z hz).D (p.r z*v.t) (p.r₁*v.t) v.V (wY+e):=by
- let D:KerD45Data:=(pin.d z hz).D
+ let D:ubN:=(pin.d z hz).D
  have good:p.Good z:=h0.elim (fun h=> h.symm ▸ u.hz) (u.good z)
  let T:=p.r z*v.t
  have tn:T≠0:=mul_ne_zero good.rn v.tn
@@ -419,7 +419,7 @@ theorem measure51 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
   rw[natDegree_mul good.rn v.tn]
   unfold excess at de
   omega
- obtain ⟨U,sz,rd,sm⟩:=samples49 u pin hq pa h0 good
+ obtain ⟨U,sz,rd,sm⟩:=uAlV u pin hq pa h0 good
  obtain ⟨p0,p1,p2⟩:=odd49 U sz _ _ _ _ _ _ _ _ _ _ sm
  have wide:4*(wY+e)≤ g.WF:=by
   have:=h.1
@@ -428,12 +428,12 @@ theorem measure51 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
   clear * - lo this de
   simp only[wY] at *
   omega
- obtain ⟨co,bo,ao⟩:=power49 _ _ _ _ _ _ _ _ _ _ tn rfl rd vn vd wide p0 p1 p2
+ obtain ⟨co,bo,ao⟩:=uAkX _ _ _ _ _ _ _ _ _ _ tn rfl rd vn vd wide p0 p1 p2
  obtain ⟨q0,q1,q2⟩:=even49 U sz _ _ _ _ _ _ _ _ _ _ sm
  have m0:(w.M0 z).natDegree≤ g.WF:=by
   rw[pin.m0 z hz,←(pin.d z hz).weight]
-  simpa using mf_cap48 D 0
- obtain ⟨c1,b1,a1⟩:=mirror49 _ _ _ _ _ _ _ _ _ _ (wY+e) _ tn rfl rd vn (by simpa only [add_assoc] using vd) wide m0 q0 q1 q2
+  simpa using uvy D 0
+ obtain ⟨c1,b1,a1⟩:=uA86 _ _ _ _ _ _ _ _ _ _ (wY+e) _ tn rfl rd vn (by simpa only [add_assoc] using vd) wide m0 q0 q1 q2
  rw[←(pin.d z hz).weight] at co bo ao c1 b1 a1 wide
  rw[pin.c z hz] at co c1
  rw[pin.b z hz] at bo b1
@@ -441,8 +441,8 @@ theorem measure51 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
  rw[pin.m1 z hz] at c1
  rw[pin.m2 z hz] at b1
  exact ⟨tn,vn,by simpa only [add_assoc] using vd,rd,co,bo,ao,c1,b1,a1⟩
-theorem ready51 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
-  (pa:Span47.Param47 S 84 f.a)
+theorem uAWg (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
+  (pa:udK.ueG S 84 f.a)
   (M:Finset K) (ok:∀z∈M,z∈u.V∧safe v g z)
   (β:ℕ) (flat:β=0→ p.r₀.derivative=0∧p.r₁.derivative=0):
   Ready g.F M (g.WF-1048574) (excess v u.z) β:=by
@@ -463,63 +463,63 @@ theorem ready51 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
   rw[show p.r₁*v.t*(p.r z*v.t)=p.r₁*p.r z*v.t^2 by ring,derivative_mul,
    derivative_mul,d1,rz,derivative_pow,CharTwo.natCast_eq_mod]
   simp
- have cols:=measure51 u pin hq pa zS (.inr h0) h he ep
+ have cols:=uCXE u pin hq pa zS (.inr h0) h he ep
  have jet:=roof48 u pin hq pa zS (.inr h0) h he
- have ans:=native_roof ep jet (pin.chart z zS) sr cols b
+ have ans:=uCac ep jet (pin.chart z zS) sr cols b
  rw[(pin.d z zS).contact,(pin.d z zS).weight] at ans
  exact ans
-end Roof47
+end uez
 end LinearJet.Pencil.Reduced
 end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-namespace ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates
+end ubr
+end ProximityPrize.SubmissionBinaryLower.ubQ.ub2
+namespace ProximityPrize.SubmissionBinaryLower.ueX
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open B6401Params (wY N)
-open B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6402HardFactor
-open B6401FactorBound (G_val)
-open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402ExceptionalSystem B6402LocalMoments
-open B6407TotalDegree B6407MixedGradedShear B6407GradedShear
-open B6407HomogeneousShear (cut)
-open B6407MixedTotal (regular three interpolate)
-open B6407GateOrdinary (count)
-open B6407HybridP64 (linePow eval_linePow)
-open B6407IntFarkas (CapWitness)
-open P64LineOrder (evalXAt lineOrd)
-open P64Caps.Weighted (weightedSupportDegree)
+open ubl (wY N)
+open ubi ubw ucq ucZ
+open udD (G_val)
+open ucK uck ucz udC ueS
+open udH uda udR
+open ucF (cut)
+open udj (regular three interpolate)
+open ucg (count)
+open ubx (linePow udz)
+open udo (CapWitness)
+open ucV (evalXAt lineOrd)
+open ucT.Weighted (ubm)
 open scoped Classical BigOperators
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 attribute [local irreducible] rankKerD localMoment
-open Tangent47
-namespace Motion48
-open Pole48.Infinity51
+open uht
+namespace udl
+open ub7.ulB
 section
-def tester51 (q H e β:ℕ):ℤ:=
+def uky (q H e β:ℕ):ℤ:=
  (197321300+4840000*(β:ℤ))*e*(470000000*q+2200*H+1)
-def taper51 (q H M dt β:ℕ):ℤ:=
+def ula (q H M dt β:ℕ):ℤ:=
  (1-(β:ℤ))*(1658000*dt+4425000*M)*(470000000*q+2200*H+1)
-def margin51 (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ):ℤ:=
- gate2ExactMargin q (W+11000*e) WF H n₀ n₁ n₃ nᵣ nₑ M dt o d
-    + 2*taper51 q H M dt β-tester51 q H e β
-def Pressure51 (t n₀ n₁ n₃ L M dt B o d e β:ℕ):Prop:=
- 31547371000000+120384304*n₃+6000000000*o+555046128*d <
- 100000000*t+138298658*n₀+129266102*n₁+511436326*L+218679125*M+148440476*dt+81673*B+
+def uhF (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ):ℤ:=
+ ueB q (W+11000*e) WF H n₀ n₁ n₃ nᵣ nₑ M dt o d
+    + 2*ula q H M dt β-uky q H e β
+def ugR (t n₀ n₁ n₃ L M dt B o d e β:ℕ):Prop:=
+ 31606721820281+120384304*n₃+(if 2≤o then 6226023222+562117906*d else 4872183446*o+555046127*d) <
+ 100000000*t+138298658*n₀+129266102*n₁+511440277*L+218679125*M+148440476*dt+81673*B+
   (if β=0 then 176824320*e+12127759*dt+32367513*M else 159122765*e)
-theorem interpolate51 (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ)
+theorem u7U (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ)
   (hp:0<q) (hl:5*q≤ H) (hi:H≤42*q)
-  (p0:0 < margin51 q W WF (5*q) n₀ n₁ n₃ nᵣ nₑ M dt o d e β)
-  (p1:0 < margin51 q W WF (42*q) n₀ n₁ n₃ nᵣ nₑ M dt o d e β):
-  0 < margin51 q W WF H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:=by
- have eq:(37*(q:ℤ))*margin51 q W WF H n₀ n₁ n₃ nᵣ nₑ M dt o d e β =
-   ((42*(q:ℤ))-H)*margin51 q W WF (5*q) n₀ n₁ n₃ nᵣ nₑ M dt o d e β +
-   ((H:ℤ)-5*q)*margin51 q W WF (42*q) n₀ n₁ n₃ nᵣ nₑ M dt o d e β:=by
-  unfold margin51 gate2ExactMargin taper51 tester51 gate2GroupedCost gate2LocalCost slot
+  (p0:0 < uhF q W WF (5*q) n₀ n₁ n₃ nᵣ nₑ M dt o d e β)
+  (p1:0 < uhF q W WF (42*q) n₀ n₁ n₃ nᵣ nₑ M dt o d e β):
+  0 < uhF q W WF H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:=by
+ have eq:(37*(q:ℤ))*uhF q W WF H n₀ n₁ n₃ nᵣ nₑ M dt o d e β =
+   ((42*(q:ℤ))-H)*uhF q W WF (5*q) n₀ n₁ n₃ nᵣ nₑ M dt o d e β +
+   ((H:ℤ)-5*q)*uhF q W WF (42*q) n₀ n₁ n₃ nᵣ nₑ M dt o d e β:=by
+  unfold uhF ueB ula uky uhE uc6 slot
   push_cast;ring
  by_contra! hle
- have hL:37*(q:ℤ)*margin51 q W WF H n₀ n₁ n₃ nᵣ nₑ M dt o d e β≤0:=
+ have hL:37*(q:ℤ)*uhF q W WF H n₀ n₁ n₃ nᵣ nₑ M dt o d e β≤0:=
   mul_nonpos_of_nonneg_of_nonpos (by positivity) hle
  have h1:0≤(H:ℤ)-5*q:=by omega
  have h2:0≤42*(q:ℤ)-H:=by omega
@@ -528,101 +528,105 @@ theorem interpolate51 (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e 
  ·have:=mul_pos a p0;have:=mul_nonneg h1 p1.le;omega
 end
 section
-theorem ep51_1_5
+theorem u7B
   (t n₀ n₁ n₃ nᵣ nₑ L M dt B o d e β:ℕ)
   (part:n₀+n₁+n₃+nᵣ+nₑ=2097152)
-  (bl:β≤1) (pass:Pressure51 t n₀ n₁ n₃ L M dt B o d e β):
-  0 < margin51 1 (9138*A48-1+392*(nᵣ:ℤ)+6262*L+2200*n₃+10384*M+8800*dt+B)
+  (bl:β≤1) (pass:ugR t n₀ n₁ n₃ L M dt B o d e β):
+  0 < uhF 1 (9138*A48-1+392*(nᵣ:ℤ)+6262*L+2200*n₃+10384*M+8800*dt+B)
     ((t:ℤ)+5242874) (5*1) n₀ n₁ n₃ nᵣ nₑ M dt o d e β:=by
  have nr:(nᵣ:ℤ)=2097152-(n₀:ℤ)-n₁-n₃-nₑ:=by omega
  rcases (show β=0∨β=1 by omega) with rfl|rfl <;>
-  norm_num[Pressure51,margin51,taper51,tester51,gate2ExactMargin,gate2GroupedCost,gate2LocalCost,feeRows,A48,slot,graphBill,
-   local_0_2200.1,local_0_2200.2,
-   local_0_2199.1,local_0_2199.2,
-   local_4569_2200.1,local_4569_2200.2,
-   local_4568_2199.1,local_4568_2199.2,
-   local_4567_2199.1,local_4567_2199.2,
-   local_4765_2200.1,local_4765_2200.2,
-   local_4763_2199.1,local_4763_2199.2,
-   local_5669_2200.1,local_5669_2200.2,
-   local_5666_2199.1,local_5666_2199.2,nr] at pass ⊢<;>omega
-theorem ep51_1_42
+  norm_num[ugR,uhF,ula,uky,ueB,uhE,uc6,feeRows,A48,slot,graphBill,
+   ulu.1,ulu.2,
+   ult.1,ult.2,
+   ulx.1,ulx.2,
+   ulw.1,ulw.2,
+   ulv.1,ulv.2,
+   ulz.1,ulz.2,
+   uly.1,uly.2,
+   ul1.1,ul1.2,
+   ul0.1,ul0.2,nr] at pass ⊢<;>split_ifs at pass ⊢<;>omega
+theorem u7A
   (t n₀ n₁ n₃ nᵣ nₑ L M dt B o d e β:ℕ)
   (part:n₀+n₁+n₃+nᵣ+nₑ=2097152)
-  (bl:β≤1) (pass:Pressure51 t n₀ n₁ n₃ L M dt B o d e β):
-  0 < margin51 1 (9138*A48-1+392*(nᵣ:ℤ)+6262*L+2200*n₃+10384*M+8800*dt+B)
+  (bl:β≤1) (pass:ugR t n₀ n₁ n₃ L M dt B o d e β):
+  0 < uhF 1 (9138*A48-1+392*(nᵣ:ℤ)+6262*L+2200*n₃+10384*M+8800*dt+B)
     ((t:ℤ)+5242874) (42*1) n₀ n₁ n₃ nᵣ nₑ M dt o d e β:=by
  have nr:(nᵣ:ℤ)=2097152-(n₀:ℤ)-n₁-n₃-nₑ:=by omega
  rcases (show β=0∨β=1 by omega) with rfl|rfl <;>
-  norm_num[Pressure51,margin51,taper51,tester51,gate2ExactMargin,gate2GroupedCost,gate2LocalCost,feeRows,A48,slot,graphBill,
-   local_0_2200.1,local_0_2200.2,
-   local_0_2199.1,local_0_2199.2,
-   local_4569_2200.1,local_4569_2200.2,
-   local_4568_2199.1,local_4568_2199.2,
-   local_4567_2199.1,local_4567_2199.2,
-   local_4765_2200.1,local_4765_2200.2,
-   local_4763_2199.1,local_4763_2199.2,
-   local_5669_2200.1,local_5669_2200.2,
-   local_5666_2199.1,local_5666_2199.2,nr] at pass ⊢<;>omega
+  norm_num[ugR,uhF,ula,uky,ueB,uhE,uc6,feeRows,A48,slot,graphBill,
+   ulu.1,ulu.2,
+   ult.1,ult.2,
+   ulx.1,ulx.2,
+   ulw.1,ulw.2,
+   ulv.1,ulv.2,
+   ulz.1,ulz.2,
+   uly.1,uly.2,
+   ul1.1,ul1.2,
+   ul0.1,ul0.2,nr] at pass ⊢<;>split_ifs at pass ⊢<;>omega
 end
 section
-theorem ep51_2_5
+theorem u7D
   (t n₀ n₁ n₃ nᵣ nₑ L M dt B o d e β:ℕ)
   (part:n₀+n₁+n₃+nᵣ+nₑ=2097152)
-  (bl:β≤1) (pass:Pressure51 t n₀ n₁ n₃ L M dt B o d e β):
-  0 < margin51 2 (9138*A48-1+392*(nᵣ:ℤ)+6262*L+2200*n₃+10384*M+8800*dt+B)
+  (bl:β≤1) (pass:ugR t n₀ n₁ n₃ L M dt B o d e β):
+  0 < uhF 2 (9138*A48-1+392*(nᵣ:ℤ)+6262*L+2200*n₃+10384*M+8800*dt+B)
     ((t:ℤ)+5242874) (5*2) n₀ n₁ n₃ nᵣ nₑ M dt o d e β:=by
  have nr:(nᵣ:ℤ)=2097152-(n₀:ℤ)-n₁-n₃-nₑ:=by omega
  rcases (show β=0∨β=1 by omega) with rfl|rfl <;>
-  norm_num[Pressure51,margin51,taper51,tester51,gate2ExactMargin,gate2GroupedCost,gate2LocalCost,feeRows,A48,slot,graphBill,
-   local_0_2200.1,local_0_2200.2,
-   local_0_2199.1,local_0_2199.2,
-   local_4569_2200.1,local_4569_2200.2,
-   local_4568_2199.1,local_4568_2199.2,
-   local_4567_2199.1,local_4567_2199.2,
-   local_4765_2200.1,local_4765_2200.2,
-   local_4763_2199.1,local_4763_2199.2,
-   local_5669_2200.1,local_5669_2200.2,
-   local_5666_2199.1,local_5666_2199.2,nr] at pass ⊢<;>omega
-theorem ep51_2_42
+  norm_num[ugR,uhF,ula,uky,ueB,uhE,uc6,feeRows,A48,slot,graphBill,
+   ulu.1,ulu.2,
+   ult.1,ult.2,
+   ulx.1,ulx.2,
+   ulw.1,ulw.2,
+   ulv.1,ulv.2,
+   ulz.1,ulz.2,
+   uly.1,uly.2,
+   ul1.1,ul1.2,
+   ul0.1,ul0.2,nr] at pass ⊢<;>split_ifs at pass ⊢<;>omega
+theorem u7C
   (t n₀ n₁ n₃ nᵣ nₑ L M dt B o d e β:ℕ)
   (part:n₀+n₁+n₃+nᵣ+nₑ=2097152)
-  (bl:β≤1) (pass:Pressure51 t n₀ n₁ n₃ L M dt B o d e β):
-  0 < margin51 2 (9138*A48-1+392*(nᵣ:ℤ)+6262*L+2200*n₃+10384*M+8800*dt+B)
+  (bl:β≤1) (pass:ugR t n₀ n₁ n₃ L M dt B o d e β):
+  0 < uhF 2 (9138*A48-1+392*(nᵣ:ℤ)+6262*L+2200*n₃+10384*M+8800*dt+B)
     ((t:ℤ)+5242874) (42*2) n₀ n₁ n₃ nᵣ nₑ M dt o d e β:=by
  have nr:(nᵣ:ℤ)=2097152-(n₀:ℤ)-n₁-n₃-nₑ:=by omega
  rcases (show β=0∨β=1 by omega) with rfl|rfl <;>
-  norm_num[Pressure51,margin51,taper51,tester51,gate2ExactMargin,gate2GroupedCost,gate2LocalCost,feeRows,A48,slot,graphBill,
-   local_0_2200.1,local_0_2200.2,
-   local_0_2199.1,local_0_2199.2,
-   local_4569_2200.1,local_4569_2200.2,
-   local_4568_2199.1,local_4568_2199.2,
-   local_4567_2199.1,local_4567_2199.2,
-   local_4765_2200.1,local_4765_2200.2,
-   local_4763_2199.1,local_4763_2199.2,
-   local_5669_2200.1,local_5669_2200.2,
-   local_5666_2199.1,local_5666_2199.2,nr] at pass ⊢<;>omega
+  norm_num[ugR,uhF,ula,uky,ueB,uhE,uc6,feeRows,A48,slot,graphBill,
+   ulu.1,ulu.2,
+   ult.1,ult.2,
+   ulx.1,ulx.2,
+   ulw.1,ulw.2,
+   ulv.1,ulv.2,
+   ulz.1,ulz.2,
+   uly.1,uly.2,
+   ul1.1,ul1.2,
+   ul0.1,ul0.2,nr] at pass ⊢<;>split_ifs at pass ⊢<;>omega
 end
 section
 variable {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
 def Allowance (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S P t) (β:ℕ):Prop:=
   (Fintype.card (p.Charge 2200 13537 (470000000*q+2200*mixed q f.F) 7700 9761):ℤ)
-   + taper51 q (mixed q f.F) U.card t.natDegree β ≤
+   + ula q (mixed q f.F) U.card t.natDegree β ≤
    slot q (mixed q f.F) (count f.k 0) U.card t.natDegree
-theorem positive51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (U:Finset I) (L dt B o d e β:ℕ) (bl:β≤1)
+theorem u8B (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (U:Finset I) (L dt B o d e β:ℕ) (bl:β≤1)
   (height:mixed q f.F≤42*q) (lower:5*q≤ mixed q f.F)
   (nₑ:ℕ) (part:count f.k 0+count f.k 1+count f.k 3+(regular f).card+nₑ=2097152)
-  (pass:Pressure51 (f.WF-5242874) (count f.k 0) (count f.k 1) (count f.k 3) L U.card dt B o d e β):
-  0< margin51 q ((gate2Weight f U L+8800*dt+B:ℕ):ℤ) f.WF (mixed q f.F)
+  (pass:ugR (f.WF-5242874) (count f.k 0) (count f.k 1) (count f.k 3) L U.card dt B o d e β):
+  0< uhF q ((ufJ f U L+8800*dt+B:ℕ):ℤ) f.WF (mixed q f.F)
    (count f.k 0) (count f.k 1) (count f.k 3) (regular f).card nₑ U.card dt o d e β:=by
- have W:((gate2Weight f U L+8800*dt+B:ℕ):ℤ)=9138*A48-1+392*((regular f).card:ℤ)+6262*L+
+ have W:((ufJ f U L+8800*dt+B:ℕ):ℤ)=9138*A48-1+392*((regular f).card:ℤ)+6262*L+
    2200*(count f.k 3:ℤ)+10384*U.card+8800*dt+B:=by
   have hc:(three f).card=count f.k 3:=rfl
-  unfold gate2Weight A48
+  unfold ufJ A48
   omega
  rw[W]
  have F:(f.WF:ℤ)=((f.WF-5242874:ℕ):ℤ)+5242874:=by omega
  rw[F]
- apply interpolate51 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (by omega) lower height
- ·rcases hq with rfl|rfl;exact ep51_1_5 _ _ _ _ _ _ _ _ _ _ _ _ _ _ part bl pass;exact ep51_2_5 _ _ _ _ _ _ _ _ _ _ _ _ _ _ part bl pass
- ·rcases hq with rfl|rfl;exact ep51_1_42 _ _ _ _ _ _ _ _ _ _ _ _ _ _ part bl pass;exact ep51_2_42 _ _ _ _ _ _ _ _ _ _ _ _ _ _ part bl pass
+ apply u7U _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (by omega) lower height
+ ·rcases hq with rfl|rfl
+  ·exact u7B _ _ _ _ _ _ _ _ _ _ _ _ _ _ part bl pass
+  ·exact u7D _ _ _ _ _ _ _ _ _ _ _ _ _ _ part bl pass
+ ·rcases hq with rfl|rfl
+  ·exact u7A _ _ _ _ _ _ _ _ _ _ _ _ _ _ part bl pass
+  ·exact u7C _ _ _ _ _ _ _ _ _ _ _ _ _ _ part bl pass

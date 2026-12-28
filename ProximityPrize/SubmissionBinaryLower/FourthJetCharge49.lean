@@ -1,12 +1,12 @@
 import ProximityPrize.SubmissionBinaryLower.Net4964BigK0
-set_option linter.all false
 set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
+set_option linter.all false
+namespace ProximityPrize.SubmissionBinaryLower.ube
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 6300
-open Point39
-open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
-open B6430Wall1Hasse2
+open ubf
+open ubl ubY ucB ubQ
+open ufC
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 section
 private theorem threeSource {kind:TerminalSiteKind} {n:TerminalPointNumbers}
@@ -14,29 +14,29 @@ private theorem threeSource {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   n.finalSource=(if 0< n.secondNumerator then 1 else 0):=by
  apply pr.originY1
  cases kind<;>simp[TerminalSiteKind.threeCredit,TerminalSiteKind.isNode] at hx ⊢
-private theorem charge4 {H G c:ℤ} (hH:16≤H) (hd:H∣G)
+private theorem upl {H G c:ℤ} (hH:16≤H) (hd:H∣G)
   (hc:c=G-H*((G/H)%2)) (hg:4*H≤G):4*H≤c:=by
  obtain ⟨m,rfl⟩:=hd
  rw[Int.mul_ediv_cancel_left m (by omega:H≠0)] at hc
  have hp:4≤m:=by by_contra! h;nlinarith only[h,hg,hH]
  have mm:4≤m-m%2:=by omega
  nlinarith only[mm,hH,hc]
-private theorem bucket15 {H b t:ℤ} (hH:16≤H) (ht:H*b=4*t)
+private theorem upj {H b t:ℤ} (hH:16≤H) (ht:H*b=4*t)
   (le:4*t≤15*H):4*t≤14*H∨4*t=15*H:=by
  by_cases hb:b≤14
  ·left;nlinarith only[hb,hH,ht]
  right
  nlinarith only[le,ht,hH,hb]
-private theorem zero_gap43 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
+private theorem uzl {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (pr:TerminalPointRows kind n) (hg:n.secondNumerator=0) (he:n.finalSource=1):
   n.secondNumerator-n.firstDirection<2*n.terminalDenominator+n.finalSource:=by
- obtain ⟨wf,hr,src,hw,_,_⟩:=wall1_caseA_bounds pr hg
+ obtain ⟨wf,hr,src,hw,_,_⟩:=ul6 pr hg
  have ha:=pr.first_numerator_nonneg
  have hc:=pr.cross_polynomial_nonneg
  have hv:=pr.wronskian
  have hD:=pr.D_eq
  have hF:=pr.second_factor
- have hE:=pr.cross_formula
+ have hE:=pr.umD
  have hi:kind.lowAllowance=0:=by
   have hh:kind.lowAllowance=0∨kind.lowAllowance=1:=by cases kind<;>decide
   rcases hh with h|h
@@ -50,12 +50,12 @@ private theorem zero_gap43 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  have en:=pr.effective_pole_nonneg
  unfold TerminalPointNumbers.middlePayment TerminalPointNumbers.halfPole at hm
  omega
-theorem Point39.apply49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
+theorem ubf.uBTp {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (pr:TerminalPointRows kind n)
   (j:ℕ) (hj:4≤j)
   (b Λ h c:ℤ) (t:ℤ) (bc:ℤ) (V:ℤ)
-  (S:ℤ) (P:Weight) (pzero:P.V=0) (Q:ℤ) (qp:0≤ Q) (val:Valid49 t gSpec45 P Q)
-  (range:Range43 t ((2^j:ℕ):ℤ)) (bc0:0≤bc) (bci:bc≤kind.lowAllowance)
+  (S:ℤ) (P:Weight) (pzero:P.V=0) (Q:ℤ) (qp:0≤ Q) (val:Valid49 t ubL P Q)
+  (range:ufo t ((2^j:ℕ):ℤ)) (bc0:0≤bc) (bci:bc≤kind.lowAllowance)
   (so:4*kind.threeCredit-3*kind.lowAllowance+bc≤n.resultantDirection)
   (hsp:t= -512→n.secondDenominator=0):
   let H:ℤ:=((2^j:ℕ):ℤ)
@@ -72,16 +72,16 @@ theorem Point39.apply49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   -H≤Λ→(b % 2=0→0≤Λ) →
   -2≤h→(G=0→4∣b→0≤h)→(4∣b → -1≤h) →
   (G=H→0<b→b % 4=1→0≤h) →
-  FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b (min 0 b) S →
+  FifthJet.Trial.un2 (G/H) (n.secondDenominator/H) b (min 0 b) S →
   (0<G→0<n.leading+2*G-w-r→0<G+n.firstDenominator-n.crossPolynomial →
    b=0∧∃ ν:ℤ,0<ν ∧
     4*min (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial)≤H*ν ∧
     H*(ν-ν % 2)≤Λ∧ν-2≤h∧(4≤ν→3≤h) ∧
-    FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b ν S) →
+    FifthJet.Trial.un2 (G/H) (n.secondDenominator/H) b ν S) →
   ∀ρ:ℤ,0≤ρ→8*K-4*w-34-31*δ≤ρ →
   0≤P.score K r w G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0< G then e else 0) (H*S)+Q*ρ:=by
  intro H r w δ v G K e hGdiv hzdiv hc hb hL hL0 hh hh0 hh4 hh1 fresh hnear ρ n0 n1
- let spec:=gSpec45
+ let spec:=ubL
  let τ:=S
  have eq:P.score K r w G e c Λ (H*h) (H*V) n.secondDenominator v δ bc
    (if 0< G then e else 0) (H*S)=P.localPrice K r w G e c Λ (H*h) (H*τ)
@@ -91,20 +91,20 @@ theorem Point39.apply49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   ring
  rw[eq]
  obtain ⟨hH,h16,_,_⟩:=H_properties j hj
- obtain ⟨hc0,hGcase,hG2⟩:=charge_properties H G c hH pr.second_numerator_nonneg hGdiv hc
- obtain ⟨hr,_,hK,hs,hshift,he1,hi,hv,hv1,src⟩:=wall1_basic pr
+ obtain ⟨hc0,hGcase,hG2⟩:=unj H G c hH pr.second_numerator_nonneg hGdiv hc
+ obtain ⟨hr,_,hK,hs,hshift,he1,hi,hv,hv1,src⟩:=uod pr
  have he:e=0∨e=1:=pr.second_source_simple
  have hi':0≤δ:=by clear * - hi;omega
  have hz:0≤n.secondDenominator:=pr.second_denominator_nonneg
  have hX: -2*H≤H*h:=by nlinarith only[hH,hh]
  have hr0:0≤r:=by
   by_cases h:n.secondNumerator=0
-  ·exact (wall1_caseA_bounds pr h).2.1
+  ·exact (ul6 pr h).2.1
   have hgp:0<n.secondNumerator:=by have:=pr.second_numerator_nonneg;clear * - this h;omega
   by_cases hd:n.secondNumerator≤n.crossPolynomial
-  ·have:=(wall1_caseB_ge pr hgp hd).2.1
+  ·have:=(unb pr hgp hd).2.1
    clear * - this hgp hi;omega
-  exact (wall1_caseB_lt pr hgp (lt_of_not_ge hd)).2.2.1
+  exact (ukb pr hgp (lt_of_not_ge hd)).2.2.1
  have hv':v+δ≤1:=by
   by_cases h:v=1
   ·have:=(hv1 h).1;clear * - this h;omega
@@ -121,7 +121,7 @@ theorem Point39.apply49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   unfold v δ K w
   linarith only[so,pr.S_eq,pr.det_eq]
  rcases hGcase with h0|hg
- ·obtain ⟨_,_,src0,hw,hn,hv3⟩:=wall1_caseA_bounds pr h0
+ ·obtain ⟨_,_,src0,hw,hn,hv3⟩:=ul6 pr h0
   rw[h0] at q fresh ⊢
   rw[ite_eq_right (lt_irrefl (0:ℤ))]
   have zz:=zero45 (K-r+w) hH hz hzdiv
@@ -133,12 +133,12 @@ theorem Point39.apply49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    change n.secondNumerator=0 at h0
    rw[h0] at hY
    simpa [e] using hY
-  exact val.zero q range bc0 bci so' src0 hz hsp mod16 hw (zero_gap43 pr h0) hn (fun h=> ⟨src3 h,hv3 h⟩) zz ρ n0 n1
+  exact val.zero q range bc0 bci so' src0 hz hsp mod16 hw (uzl pr h0) hn (fun h=> ⟨src3 h,hv3 h⟩) zz ρ n0 n1
  have gp:0<G:=by clear * - hH hg;omega
  have zz:n.secondDenominator=0:=by rcases pr.coprime_second with h|h<;>clear * - h gp<;>omega
  have hgh:H≤G:=by clear * - hH hg;omega
  have mg:1≤ G/H:=(Int.le_ediv_iff_mul_le (by omega:0< H)).mpr (by rw[one_mul];exact hgh)
- have hm:=charge37 hH hGdiv hc hgh
+ have hm:=upk hH hGdiv hc hgh
  rw[ite_eq_left gp]
  have he':=src gp
  have ve44:v=1→e=1:=by
@@ -150,13 +150,13 @@ theorem Point39.apply49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  have far:w≤ r→(2*G-δ≤ r∨2*G+n.leading≤ w+r) →
    0≤P.localPrice K r w G e c Λ (H*h) (H*τ) n.secondDenominator v δ bc e:=by
   intro hw ca
-  have py:=far_parity6438 (K:=K) (r:=r) (w:=w) hH (by linarith only[hb,zz]) hL0
+  have py:=uqu (K:=K) (r:=r) (w:=w) hH (by linarith only[hb,zz]) hL0
   exact val.far q range bc0 bci so' he' ve44 hz h16 hgh (by clear * - hH hm;omega) hw ca py
    (far45 hH (by linarith only[hb,zz]) mg fresh)
  by_cases hcG:n.secondNumerator≤n.crossPolynomial
- ·obtain ⟨_,h2g,hw⟩:=wall1_caseB_ge pr gp hcG
+ ·obtain ⟨_,h2g,hw⟩:=unb pr gp hcG
   exact add_nonneg (far hw (Or.inl h2g)) (mul_nonneg qp n0)
- obtain ⟨_,hθ,_,hLs,hv3⟩:=wall1_caseB_lt pr gp (lt_of_not_ge hcG)
+ obtain ⟨_,hθ,_,hLs,hv3⟩:=ukb pr gp (lt_of_not_ge hcG)
  by_cases hLf:0<n.leading+2*G-w-r
  ·obtain ⟨hb0,ν,hν,hMin,hΛ,hx,hx4,two⟩:=hnear gp hLf hLs
   have hkw:K=r-w:=by rw[hb0,zz] at hb;linarith only[hb]
@@ -169,13 +169,13 @@ theorem Point39.apply49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    linarith only[this,h,hkw,hi']
   have hwit:4*(n.leading+2*G-w-r)≤H*ν∨4*G-2*(r+δ)≤H*ν:=by
    have:=pr.first_denominator_nonneg
-   have:=pr.source_lower
+   have:=pr.uiX
    rcases min_cases (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial) with h|h
    ·rw[h.1] at hMin
     exact Or.inl hMin
    rw[h.1] at hMin
    right
-   linarith only[pr.source_lower,pr.first_denominator_nonneg,hr,hMin]
+   linarith only[pr.uiX,pr.first_denominator_nonneg,hr,hMin]
   have hhL:0≤Λ:=hL0 (by rw[hb0];decide)
   have hhX: -H≤H*h:=by nlinarith only[hH,hh4 (by rw[hb0];exact dvd_zero 4)]
   have haG:G=H∨(G=2*H∧c=G)∨(3*H≤ G∧2*G≤3*c):=by
@@ -184,7 +184,7 @@ theorem Point39.apply49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    ·exact .inr (.inl hs')
    ·exact .inr (.inr ⟨le_of_eq hs'.1.symm,hs'.2⟩)
    ·exact .inr (.inr ⟨by clear * - hs' hH;omega,by clear * - hs' hH;omega⟩)
-  have nw:=nearCost hH hGdiv hg (gInfo45 mg (by omega) hν.le two) hb0 hν hwit hΛ hx hx4
+  have nw:=nearCost hH hGdiv hg (uys mg (by omega) hν.le two) hb0 hν hwit hΛ hx hx4
   have src3:v=1→e=1:=by
    intro hx
    have hY:=threeSource pr hx
@@ -194,14 +194,14 @@ theorem Point39.apply49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   exact add_nonneg (val.near q range bc0 bci so' he' hz haG hkw h3w ⟨h16,fun h=> ⟨hv3 h,src3 h⟩⟩ hhL hhX nw) (mul_nonneg qp n0)
  by_cases hw:w≤r
  ·exact add_nonneg (far hw (Or.inr (by clear * - hLf;omega))) (mul_nonneg qp n0)
- obtain ⟨_,_,_,_,hcase⟩:=wall1_caseC_dichotomy pr (by clear * - hH hgh;omega) (lt_of_not_ge hw)
+ obtain ⟨_,_,_,_,hcase⟩:=uwK pr (by clear * - hH hgh;omega) (lt_of_not_ge hw)
  rcases hcase with ⟨hwr,_,h2r,_,h5,_⟩|bad
  ·have ht:H*b=4*(K-r+w):=by linarith only[zz,hb]
   have hw':r<w:=lt_of_not_ge hw
   have ht0:0≤K-r+w:=by clear * - hw' hK hi;omega
-  have tm:=costMainMult37 hH ht hL0 hh4
+  have tm:=uve hH ht hL0 hh4
   have bt:0≤b:=by by_contra! h';nlinarith only[ht,ht0,h',hH]
-  have lp:=gInfo45 mg bt (by omega) fresh
+  have lp:=uys mg bt (by omega) fresh
   rw[min_eq_left bt] at lp
   have m2:2*H≤ G→spec.rest*H≤H*τ:=by
    intro mg
@@ -215,9 +215,9 @@ theorem Point39.apply49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    ·exact .inl hs'
    ·exact .inr (.inl hs')
    ·exact .inr (.inr (.inl hs'))
-   ·exact .inr (.inr (.inr ⟨hs'.1,charge4 hH hGdiv hc hs'.1,ch⟩))
+   ·exact .inr (.inr (.inr ⟨hs'.1,upl hH hGdiv hc hs'.1,ch⟩))
   refine val.main q range bc0 bci so' he' ve44 hz hm' hw' hwr h2r h5 m2 (fun _=> tm.1)
-   (fun _=> tm.2.imp (fun le=> ⟨le,bucket15 hH ht le⟩) id)
+   (fun _=> tm.2.imp (fun le=> ⟨le,upj hH ht le⟩) id)
    (fun hq=> mainCost hH ht ht0 hL0 hh4 (hh1 hq) lp hq) ?_ ρ n0 n1
   intro hq seven
   have bg:7≤ b:=by by_contra! h';nlinarith only[ht,h',hH,seven]
@@ -229,11 +229,11 @@ theorem Point39.apply49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  exact False.elim (hLf bad.2.2.2.2.2.1)
 end
 section
-def MoveCharge49 (db dt:ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers):Prop:= ∀
+def u9e (db dt:ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers):Prop:= ∀
   (j:ℕ) (hj:4≤j)
   (b Λ h c:ℤ) (t:ℤ) (bc:ℤ) (V:ℤ)
-  (S:ℤ) (P:Weight) (pzero:P.V=0) (Q:ℤ) (qp:0≤ Q) (val:Valid49 t gSpec45 P Q) (plus:0≤ P.A∧0≤ P.B∧P.C+4*Q≤ P.B)
-  (range:Range43 t ((2^j:ℕ):ℤ)) (bc0:0≤bc) (bci:bc≤kind.lowAllowance) (bcz:kind=.zero→bc=0)
+  (S:ℤ) (P:Weight) (pzero:P.V=0) (Q:ℤ) (qp:0≤ Q) (val:Valid49 t ubL P Q) (plus:0≤ P.A∧0≤ P.B∧P.C+4*Q≤ P.B)
+  (range:ufo t ((2^j:ℕ):ℤ)) (bc0:0≤bc) (bci:bc≤kind.lowAllowance) (bcz:kind=.zero→bc=0)
   (so:4*kind.threeCredit-3*kind.lowAllowance+bc≤n.resultantDirection)
   (hsp:t= -512→n.secondDenominator=0),
   let H:ℤ:=((2^j:ℕ):ℤ)
@@ -250,25 +250,25 @@ def MoveCharge49 (db dt:ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers):Pr
   -H≤Λ→(b % 2=0→0≤Λ) →
   -2≤h→(G=0→4∣b→0≤h)→(4∣b → -1≤h) →
   (G=H→0<b→b % 4=1→0≤h) →
-  FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b (min 0 b) S →
+  FifthJet.Trial.un2 (G/H) (n.secondDenominator/H) b (min 0 b) S →
   (0<G→0<n.leading+2*G-w-r→0<G+n.firstDenominator-n.crossPolynomial →
    b=0∧∃ ν:ℤ,0<ν ∧
     4*min (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial)≤H*ν ∧
     H*(ν-ν % 2)≤Λ∧ν-2≤h∧(4≤ν→3≤h) ∧
-    FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b ν S) →
+    FifthJet.Trial.un2 (G/H) (n.secondDenominator/H) b ν S) →
   ∀ρ:ℤ,0≤ρ→8*(K-2*db-dt)-4*(w+db)-34-31*δ≤ρ →
   0≤P.score (K-2*db-dt) (r-db-dt) (w+db) G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0< G then e else 0) (H*S)+Q*ρ
-theorem MoveCharge49.free {kind:TerminalSiteKind} {n:TerminalPointNumbers}
-  (pr:TerminalPointRows kind n):MoveCharge49 0 0 kind n:=by
+theorem u9e.free {kind:TerminalSiteKind} {n:TerminalPointNumbers}
+  (pr:TerminalPointRows kind n):u9e 0 0 kind n:=by
  intro j hj b Λ h c t bc V S P pzero Q qp val plus range bc0 bci bcz so hsp
  simpa only [mul_zero,sub_zero,add_zero] using
-  Point39.apply49 pr j hj b Λ h c t bc V S P pzero Q qp val range bc0 bci so hsp
-theorem Point39.move_full49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
+  ubf.uBTp pr j hj b Λ h c t bc V S P pzero Q qp val range bc0 bci so hsp
+theorem ubf.uCXz {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (pr:TerminalPointRows kind n) (db:ℤ) (raw:MoveRaw47 db kind n)
   (j:ℕ) (hj:4≤j)
   (b Λ h c:ℤ) (t:ℤ) (bc:ℤ) (V:ℤ)
-  (S:ℤ) (P:Weight) (pzero:P.V=0) (Q:ℤ) (qp:0≤ Q) (val:Valid49 t gSpec45 P Q) (plus:0≤ P.A∧0≤ P.B)
-  (range:Range43 t ((2^j:ℕ):ℤ)) (bc0:0≤bc) (bci:bc≤kind.lowAllowance)
+  (S:ℤ) (P:Weight) (pzero:P.V=0) (Q:ℤ) (qp:0≤ Q) (val:Valid49 t ubL P Q) (plus:0≤ P.A∧0≤ P.B)
+  (range:ufo t ((2^j:ℕ):ℤ)) (bc0:0≤bc) (bci:bc≤kind.lowAllowance)
   (so:4*kind.threeCredit-3*kind.lowAllowance+bc≤n.resultantDirection)
   (hsp:t= -512→n.secondDenominator=0):
   let H:ℤ:=((2^j:ℕ):ℤ)
@@ -285,12 +285,12 @@ theorem Point39.move_full49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   -H≤Λ→(b % 2=0→0≤Λ) →
   -2≤h→(G=0→4∣b→0≤h)→(4∣b → -1≤h) →
   (G=H→0<b→b % 4=1→0≤h) →
-  FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b (min 0 b) S →
+  FifthJet.Trial.un2 (G/H) (n.secondDenominator/H) b (min 0 b) S →
   (0<G→0<n.leading+2*G-w-r→0<G+n.firstDenominator-n.crossPolynomial →
    b=0∧∃ ν:ℤ,0<ν ∧
     4*min (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial)≤H*ν ∧
     H*(ν-ν % 2)≤Λ∧ν-2≤h∧(4≤ν→3≤h) ∧
-    FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b ν S) →
+    FifthJet.Trial.un2 (G/H) (n.secondDenominator/H) b ν S) →
   ∀ρ:ℤ,0≤ρ→8*(K-2*db-n.leading)-4*(w+db)-34-31*δ≤ρ →
   0≤P.score (K-2*db-n.leading) (r-db-n.leading) (w+db) G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0< G then e else 0) (H*S)+Q*ρ:=by
  intro H r w δ v G K e hGdiv hzdiv hc hb hL hL0 hh hh0 hh4 hh1 fresh hnear ρ n0 n1
@@ -322,8 +322,8 @@ theorem Point39.move_full49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (by decide) (by decide) zz ρ n0 (by omega)
  simp only[Weight.score,Weight.localPrice,pzero,ite_self,mul_zero,zero_mul,zero_add,sub_self] at v ⊢
  linarith only[v]
-theorem MoveRaw47.charge49 {db:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumbers}
-  (raw:MoveRaw47 db kind n) (pr:TerminalPointRows kind n):MoveCharge49 db n.leading kind n:=by
+theorem MoveRaw47.u99 {db:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumbers}
+  (raw:MoveRaw47 db kind n) (pr:TerminalPointRows kind n):u9e db n.leading kind n:=by
  intro j hj b Λ h c t bc V S P pzero Q qp val plus range bc0 bci bcz so hsp
- exact Point39.move_full49 pr db raw j hj b Λ h c t bc V S P pzero Q qp val
+ exact ubf.uCXz pr db raw j hj b Λ h c t bc V S P pzero Q qp val
   ⟨plus.1,plus.2.1⟩ range bc0 bci so hsp

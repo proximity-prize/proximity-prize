@@ -1,16 +1,16 @@
-import ProximityPrize.SubmissionBinaryLower.TZ5Log67
-set_option linter.all false
+import ProximityPrize.SubmissionBinaryLower.LogRate72
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 1400000
 namespace ProximityPrize.SubmissionBinaryLower.T60
-open AstraLog6430 B6430Wall1R B6407NativePlace
+open ugh ube ubQ
 
-private theorem log_middle72 {kind:TerminalSiteKind} {s:TerminalPointNumbers}
+private theorem uCTv {kind:TerminalSiteKind} {s:TerminalPointNumbers}
  (pr:TerminalPointRows kind s)
  (gz:s.secondNumerator=0) (r:2*s.terminalDenominator+s.finalSource=1)
  (k:s.determinantRoot=0) (w:s.secondNumerator-s.firstDirection=0)
  (i:kind.lowAllowance=0) : 2≤s.middle:=by
- have h0:=pr.source_lower
+ have h0:=pr.uiX
  have h1:=pr.first_factor
  have h2:=pr.second_factor
  have h3:=pr.first_source_simple
@@ -26,8 +26,8 @@ private theorem log_middle72 {kind:TerminalSiteKind} {s:TerminalPointNumbers}
  clear * - h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 gz r k w i
  omega
 
-theorem log_toll72 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {db dp dt b u n D h:ℤ}
-  (pr:TerminalPointRows kind s) (mv:TMove51 db dp dt kind s)
+theorem uCT3 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {db dp dt b u n D h:ℤ}
+  (pr:TerminalPointRows kind s) (mv:ukf db dp dt kind s)
   (ft:Frame 5 0 kind.lowAllowance b kind.threeCredit s.determinantRoot
     (2*s.terminalDenominator+s.finalSource) s.finalSource (s.secondNumerator-s.firstDirection)
     s.secondNumerator s.leading s.secondDenominator u n D)
@@ -50,11 +50,11 @@ theorem log_toll72 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {db dp dt b 
   let v:=kind.threeCredit
   27*db+16*dp-32*dt≤9*k+7*r-2*e-2*w-9*g+17*i-22*v+9*D+2*h:=by
  dsimp only
- have ok:=log_rate72 ft mid nd (h:=h) (by
+ have ok:=uCTy ft mid nd (h:=h) (by
    have lm:=fee _ pr.middle_lower
    refine ⟨lm.1,?_,?_⟩
    ·intro gz r k w i
-    have pp:=(fee 2 (log_middle72 pr gz r k w i)).1
+    have pp:=(fee 2 (uCTv pr gz r k w i)).1
     rw[w] at pp
     exact pp
    ·intro up rg

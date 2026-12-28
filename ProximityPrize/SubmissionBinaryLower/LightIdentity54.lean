@@ -1,10 +1,10 @@
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalResultantOrders6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalSourceOrders6407
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
+namespace ProximityPrize.SubmissionBinaryLower.ubQ
+open Polynomial ubl ubY ucB ucP
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical
 section
@@ -28,7 +28,7 @@ def TerminalSiteKind.lowAllowance:TerminalSiteKind→ℤ
 def TerminalSiteKind.threeCredit:TerminalSiteKind→ℤ
  | .three=> 1
  | _=> 0
-inductive TerminalSiteAt (D:KerD45Data) (x:L):TerminalSiteKind→Prop
+inductive TerminalSiteAt (D:ubN) (x:L):TerminalSiteKind→Prop
  | exterior (away: ¬∃ i:I,x=jK (BinaryIRSProfile.domain i)):TerminalSiteAt D x .exterior
  | high (i:I) (atNode:x=jK (BinaryIRSProfile.domain i)) (two:D.k i=2)
    (regular: ¬terminalExceptional D i):TerminalSiteAt D x .high
@@ -37,7 +37,7 @@ inductive TerminalSiteAt (D:KerD45Data) (x:L):TerminalSiteKind→Prop
  | three (i:I) (atNode:x=jK (BinaryIRSProfile.domain i)) (three:D.k i=3):TerminalSiteAt D x .three
  | one (i:I) (atNode:x=jK (BinaryIRSProfile.domain i)) (one:D.k i=1):TerminalSiteAt D x .one
  | zero (i:I) (atNode:x=jK (BinaryIRSProfile.domain i)) (zero:D.k i=0):TerminalSiteAt D x .zero
-theorem exists_terminalSiteAt (D:KerD45Data) (cap: ∀ j,D.k j≤3) (site:L):
+theorem ujT (D:ubN) (cap: ∀ j,D.k j≤3) (site:L):
   ∃ kind,TerminalSiteAt D site kind:=by
  by_cases n: ∃ j:I,site=jK (BinaryIRSProfile.domain j)
  ·obtain ⟨j,jx⟩:=n
@@ -51,11 +51,11 @@ theorem exists_terminalSiteAt (D:KerD45Data) (cap: ∀ j,D.k j≤3) (site:L):
    ·exact ⟨.high,.high j jx k ex⟩
   ·exact ⟨.three,.three j jx k⟩
  ·exact ⟨.exterior,.exterior n⟩
-theorem terminal_allowance_at {D:KerD45Data} {j:I} {x:L}
+theorem u3I {D:ubN} {j:I} {x:L}
   (jx:x=jK (BinaryIRSProfile.domain j)):
-  squarePolarAllowance D x=(if D.k j<2 then 1 else 0):=by
- unfold squarePolarAllowance
- have e:x∈squarePolarLowNodes D↔D.k j<2:=by
+  ucY D x=(if D.k j<2 then 1 else 0):=by
+ unfold ucY
+ have e:x∈uxJ D↔D.k j<2:=by
   constructor
   ·intro hit
    obtain ⟨i,im,ix⟩:=Finset.mem_map.mp hit
@@ -67,34 +67,34 @@ theorem terminal_allowance_at {D:KerD45Data} {j:I} {x:L}
   ·intro l
    exact Finset.mem_map.mpr ⟨j,Finset.mem_filter.mpr ⟨Finset.mem_univ _,l⟩,jx.symm⟩
  simp only[e]
-theorem TerminalSiteAt.site_values {D:KerD45Data} {x:L} {kind:TerminalSiteKind}
+theorem TerminalSiteAt.site_values {D:ubN} {x:L} {kind:TerminalSiteKind}
   (site:TerminalSiteAt D x kind):
   ord x (ext (planeMap Ndom))=kind.isNode ∧
-  squarePolarAllowance D x=kind.lowAllowance∧alphaThreeCredit D x=kind.threeCredit:=by
+  ucY D x=kind.lowAllowance∧udQ D x=kind.threeCredit:=by
  cases site with
  | exterior n=>
-  have i0:squarePolarAllowance D x=0:=by
-   unfold squarePolarAllowance
+  have i0:ucY D x=0:=by
+   unfold ucY
    apply if_neg
    intro h
    obtain ⟨j,_,hj⟩:=Finset.mem_map.mp h
    exact n ⟨j,hj.symm⟩
-  exact ⟨square_polar_order_locator_exterior x n,i0,alphaThreeCredit_exterior D x n⟩
+  exact ⟨usX x n,i0,u6F D x n⟩
  | high j jx n h=>
-  exact ⟨square_polar_order_locator x ⟨j,jx⟩,by rw[terminal_allowance_at jx,n];decide,
-   by rw[alphaThreeCredit_at D j x jx,n];decide⟩
+  exact ⟨ulo x ⟨j,jx⟩,by rw[u3I jx,n];decide,
+   by rw[upg D j x jx,n];decide⟩
  | exception j jx h=>
-  exact ⟨square_polar_order_locator x ⟨j,jx⟩,by rw[terminal_allowance_at jx,h.1];decide,
-   by rw[alphaThreeCredit_at D j x jx,h.1];decide⟩
+  exact ⟨ulo x ⟨j,jx⟩,by rw[u3I jx,h.1];decide,
+   by rw[upg D j x jx,h.1];decide⟩
  | three j jx n=>
-  exact ⟨square_polar_order_locator x ⟨j,jx⟩,by rw[terminal_allowance_at jx,n];decide,
-   by rw[alphaThreeCredit_at D j x jx,n];decide⟩
+  exact ⟨ulo x ⟨j,jx⟩,by rw[u3I jx,n];decide,
+   by rw[upg D j x jx,n];decide⟩
  | one j jx n=>
-  exact ⟨square_polar_order_locator x ⟨j,jx⟩,by rw[terminal_allowance_at jx,n];decide,
-   by rw[alphaThreeCredit_at D j x jx,n];decide⟩
+  exact ⟨ulo x ⟨j,jx⟩,by rw[u3I jx,n];decide,
+   by rw[upg D j x jx,n];decide⟩
  | zero j jx n=>
-  exact ⟨square_polar_order_locator x ⟨j,jx⟩,by rw[terminal_allowance_at jx,n];decide,
-   by rw[alphaThreeCredit_at D j x jx,n];decide⟩
+  exact ⟨ulo x ⟨j,jx⟩,by rw[u3I jx,n];decide,
+   by rw[upg D j x jx,n];decide⟩
 structure TerminalPointNumbers where
  leading:ℤ
  middle:ℤ
@@ -132,7 +132,7 @@ end TerminalPointNumbers
 structure TerminalPointRows (kind:TerminalSiteKind) (n:TerminalPointNumbers):Prop where
  leading_nonneg:0≤ n.leading
  middle_lower: -kind.lowAllowance≤ n.middle
- source_lower: -kind.lowAllowance≤ n.firstCoefficient
+ uiX: -kind.lowAllowance≤ n.firstCoefficient
  first_numerator_nonneg:0≤ n.firstNumerator
  second_numerator_nonneg:0≤ n.secondNumerator
  first_denominator_nonneg:0≤ n.firstDenominator
@@ -152,7 +152,7 @@ structure TerminalPointRows (kind:TerminalSiteKind) (n:TerminalPointNumbers):Pro
   n.wronskianOrder-n.effectivePole-kind.lowAllowance-n.leading=2*n.firstDirection
  middle_plane:n.firstNumerator-kind.lowAllowance-n.firstDirection-
   n.middlePayment kind.lowAllowance≤ n.crossOrder
- cross_formula:n.crossOrder=n.secondCoefficient+2*n.crossPolynomial
+ umD:n.crossOrder=n.secondCoefficient+2*n.crossPolynomial
  cross_low:min (n.firstNumerator+n.secondDenominator) (n.secondNumerator+n.firstDenominator)≤ n.crossPolynomial
  cross_upper_first:min n.crossPolynomial (n.secondNumerator+n.firstDenominator)≤ n.firstNumerator+n.secondDenominator
  cross_upper_second:min n.crossPolynomial (n.firstNumerator+n.secondDenominator)≤ n.secondNumerator+n.firstDenominator
@@ -197,7 +197,7 @@ structure TerminalPointRows (kind:TerminalSiteKind) (n:TerminalPointNumbers):Pro
  one_resultant:kind=.one→1≤11+n.leading+n.finalSource+4*n.resultantDirection
  three_effective_pole_cap:kind=.three→n.effectivePole+4≤2*n.wronskianOrder
 noncomputable def NativeAlphaData.TerminalData.pointNumbers
-  {D:KerD45Data} {s:KerD45Syzygy D}
+  {D:ubN} {s:ubh D}
   {p q:K[X]} {R T:E} {A:NativeAlphaData s p q R T}
   {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q} {r:K[X]}
   (data:A.TerminalData B r) (x:L) (m:ℤ):TerminalPointNumbers where
@@ -209,9 +209,9 @@ noncomputable def NativeAlphaData.TerminalData.pointNumbers
  initialSource:=ord x (ext (planeMap A.Y))
  finalSource:=ord x (ext (planeMap (alphaY (C A.eta) B.num B.den)))
  effectivePole:=m
- determinant:=ord x (ext (nativeDeterminantValue p q r))
+ determinant:=ord x (ext (udG p q r))
  crossOrder:=ord x (ext A.P)
- shiftedLoss:= -ord x (ext (nativeShiftedQuotient s q r))
+ shiftedLoss:= -ord x (ext (ud5 s q r))
  firstDirection:=ord x (ext R)
  wronskianOrder:=ord x (ext (planeMap q))
  secondCoefficient:=ord x (ext B.next)
@@ -238,9 +238,9 @@ local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 private theorem nz (p:K[X]) (h:p≠0):planeMap p≠0:=
  (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
-private theorem le_drop_credit (m i c k:ℤ) (c0:0≤ c)
+private theorem uCSB (m i c k:ℤ) (c0:0≤ c)
   (h:2*m-2*i+4*c≤ k):2*m-2*i≤ k:=by omega
-theorem NativeAlphaData.TerminalData.point_rows {D:KerD45Data} {s:KerD45Syzygy D}
+theorem NativeAlphaData.TerminalData.point_rows {D:ubN} {s:ubh D}
   {p q:K[X]} {R T:E} {A:NativeAlphaData s p q R T}
   {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q} {r:K[X]}
   (data:A.TerminalData B r) (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0)
@@ -248,7 +248,7 @@ theorem NativeAlphaData.TerminalData.point_rows {D:KerD45Data} {s:KerD45Syzygy D
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L)
@@ -256,7 +256,7 @@ theorem NativeAlphaData.TerminalData.point_rows {D:KerD45Data} {s:KerD45Syzygy D
   ∃ m,TerminalPointRows kind (data.pointNumbers x m):=by
  obtain ⟨y,e,m,site,me,aReg,bh,ol,factor,qOrd,m0,mθ,kC,uC,vO,pos,cO,zB,yB,oB,
   polar,polarLower,payer,wL,tL,nodes⟩:=
-  native_alpha_terminal_plane_orders_credit A B p0 bn qn r p2 q2 r2 data.R_ne Tn data norm width cap primitive x
+  uAil A B p0 bn qn r p2 q2 r2 data.R_ne Tn data norm width cap primitive x
  let n:=data.pointNumbers x m
  obtain ⟨me',allow,three⟩:=atSite.site_values
  have en:e=kind.isNode:=me.symm.trans me'
@@ -270,13 +270,13 @@ theorem NativeAlphaData.TerminalData.point_rows {D:KerD45Data} {s:KerD45Syzygy D
  let R₀:=ext R
  let T₀:=ext T
  let W:=R₀^4+M*T₀^4
- have pol (u:K[X]):0≤ ord x (ext (planeMap u)):=by rw[extended_polynomial_order];positivity
- have an:a≠0:=(_root_.map_ne_zero ext).mpr (nz _ D.g2_ne_zero)
+ have pol (u:K[X]):0≤ ord x (ext (planeMap u)):=by rw[ucj];positivity
+ have an:a≠0:=(_root_.map_ne_zero ext).mpr (nz _ D.ucc)
  have bn':b≠0:=(_root_.map_ne_zero ext).mpr (nz _ bn)
  have Rn':R₀≠0:=(_root_.map_ne_zero ext).mpr data.R_ne
  have Tn':T₀≠0:=(_root_.map_ne_zero ext).mpr Tn
  have MN:Ndom≠0:=fun z=> by
-  have h:=locator_degree
+  have h:=udu
   rw[z,natDegree_zero] at h
   omega
  have mn:M≠0:=(_root_.map_ne_zero ext).mpr (nz _ MN)
@@ -289,11 +289,11 @@ theorem NativeAlphaData.TerminalData.point_rows {D:KerD45Data} {s:KerD45Syzygy D
   change 0≤ ord x (ext (A.terminalCross B))
   unfold NativeAlphaData.terminalCross
   rw[map_mul,ord_mul x ((_root_.map_ne_zero ext).mpr (nz _ (C_ne_zero.mpr A.gamma_ne)))
-   ((_root_.map_ne_zero ext).mpr (nz _ data.cross_ne)),extended_constant_order,zero_add]
+   ((_root_.map_ne_zero ext).mpr (nz _ data.cross_ne)),uiZ,zero_add]
   exact pol _
- have third0:0≤ alphaThreeCredit D x:=by unfold alphaThreeCredit;split<;>decide
+ have third0:0≤ udQ D x:=by unfold udQ;split<;>decide
  have kLower:2*n.halfPole-2*kind.lowAllowance≤ n.determinant:=by
-  have hh:=le_drop_credit _ _ _ _ third0 kC
+  have hh:=uCSB _ _ _ _ third0 kC
   rw[allow] at hh
   exact hh
  have sourceU:=(data.source_orders x)
@@ -305,7 +305,7 @@ theorem NativeAlphaData.TerminalData.point_rows {D:KerD45Data} {s:KerD45Syzygy D
    4*n.resultantDirection:=by
   rw[me'] at rBound
   exact rBound
- obtain ⟨Hn,hSlope⟩:=data.slope_order x
+ obtain ⟨Hn,hSlope⟩:=data.uAB7 x
  change H≠0 at Hn
  change ord x H=n.leading+3*ord x M+n.finalSource+4*(n.firstDirection-n.secondNumerator) at hSlope
  have hSlope':ord x H=n.leading+3*kind.isNode+n.finalSource+
@@ -341,13 +341,13 @@ theorem NativeAlphaData.TerminalData.point_rows {D:KerD45Data} {s:KerD45Syzygy D
   let c:=ext (planeMap (D.f1.eval (C y)))
   obtain ⟨vn,vo⟩:=pos hm
   change V≠0 at vn
-  change ord x V=ord x M-squarePolarAllowance D x-n.effectivePole at vo
+  change ord x V=ord x M-ucY D x-n.effectivePole at vo
   rw[me',allow] at vo
   have eq:H=a*V^4+b*V^2+c:=by
    simpa only [H,a,b,V,c,map_add,map_mul,map_pow] using
-    congrArg ext (native_alpha_terminal_shifted_slope_eq s y)
+    congrArg ext (uA9d s y)
   rw[me',allow] at cO
-  have hh:=terminal_quartic_first_bound x an bn' vn Hn eq (3*(kind.isNode-kind.lowAllowance)) cO
+  have hh:=uDiJ x an bn' vn Hn eq (3*(kind.isNode-kind.lowAllowance)) cO
   rw[vo,hSlope'] at hh
   have ag:ord x a+4*(kind.isNode-kind.lowAllowance-n.effectivePole)=
     n.leading+4*(kind.isNode-kind.lowAllowance)-4*n.effectivePole:=by
@@ -363,16 +363,16 @@ theorem NativeAlphaData.TerminalData.point_rows {D:KerD45Data} {s:KerD45Syzygy D
  refine ⟨m,{
   leading_nonneg:=aReg
   middle_lower:= ?_
-  source_lower:= ?_
+  uiX:= ?_
   first_numerator_nonneg:=pol _
   second_numerator_nonneg:=pol _
   first_denominator_nonneg:=pol _
   second_denominator_nonneg:=pol _
-  cross_nonneg:=A.cross_order_nonnegative bn x Pn
+  cross_nonneg:=A.uAEa bn x Pn
   cross_polynomial_nonneg:=cross0
   effective_pole_nonneg:=m0
   effective_pole_cap:=by
-   change n.effectivePole+4*alphaThreeCredit D x≤2*n.wronskianOrder at mθ
+   change n.effectivePole+4*udQ D x≤2*n.wronskianOrder at mθ
    linarith only[mθ,third0]
   first_source_simple:=yB
   second_source_simple:=zB
@@ -383,7 +383,7 @@ theorem NativeAlphaData.TerminalData.point_rows {D:KerD45Data} {s:KerD45Syzygy D
   shift_cap:= ?_
   polar_exact:= ?_
   middle_plane:= ?_
-  cross_formula:=data.cross_order x
+  umD:=data.cross_order x
   cross_low:=wpC.1
   cross_upper_first:= ?_
   cross_upper_second:= ?_
@@ -437,49 +437,49 @@ theorem NativeAlphaData.TerminalData.point_rows {D:KerD45Data} {s:KerD45Syzygy D
  ·rw[←W_eq]
   exact Wlower
  ·intro h
-  exact terminal_node_quartic_R_bound x Rn' Tn' mn (me'.trans h) _ Wlower
+  exact uDiE x Rn' Tn' mn (me'.trans h) _ Wlower
  ·rw[allow] at polarLower
   exact polarLower
  ·intro h
   subst kind
   cases atSite with
   | high j jx two reg=>
-   have h:=terminal_middle_charge_at_two j two x jx
+   have h:=uBO9 j two x jx
    rw[if_neg reg] at h
    exact h
  ·intro h
   subst kind
   cases atSite with
   | exception j jx ex=>
-   have h:=terminal_middle_charge_at_two j ex.1 x jx
+   have h:=uBO9 j ex.1 x jx
    rw[if_pos ex] at h
    exact h
  ·intro h
   subst kind
   cases atSite with
-  | three j jx th=> exact terminal_leading_at_three j th (primitive j) x jx
+  | three j jx th=> exact uDiB j th (primitive j) x jx
  ·intro h
   subst kind
   cases atSite with
   | three j jx th=>
    change 2≤ ord x b-ord x M
    rw[me']
-   exact terminal_middle_at_three j th bn x jx
+   exact uDiD j th bn x jx
  ·intro h knd
   rw[h,mul_one] at ordRes
   rw[←ordRes]
   rcases knd with hh|hh|hh<;>subst kind
   ·cases atSite with
    | high j jx two reg=>
-    have t:=terminal_resultant_lower (D:=D) j x jx
+    have t:=uAPz (D:=D) j x jx
     rwa [two] at t
   ·cases atSite with
    | exception j jx ex=>
-    have t:=terminal_resultant_lower (D:=D) j x jx
+    have t:=uAPz (D:=D) j x jx
     rwa [ex.1] at t
   ·cases atSite with
    | three j jx th=>
-    have t:=terminal_resultant_lower (D:=D) j x jx
+    have t:=uAPz (D:=D) j x jx
     rw[th] at t
     exact le_trans (by decide:(11:ℤ)≤29) t
  ·intro h
@@ -493,7 +493,7 @@ theorem NativeAlphaData.TerminalData.point_rows {D:KerD45Data} {s:KerD45Syzygy D
   rw[←ordRes]
   cases atSite with
   | three j jx th=>
-   have u:=terminal_resultant_lower (D:=D) j x jx
+   have u:=uAPz (D:=D) j x jx
    rwa [th] at u
  ·intro h
   subst kind
@@ -501,15 +501,15 @@ theorem NativeAlphaData.TerminalData.point_rows {D:KerD45Data} {s:KerD45Syzygy D
   rw[←ordRes]
   cases atSite with
   | one j jx th=>
-   have u:=terminal_resultant_lower (D:=D) j x jx
+   have u:=uAPz (D:=D) j x jx
    rwa [th] at u
  ·intro h
   subst kind
   cases atSite with
   | three j jx th=>
-   have tc:alphaThreeCredit D x=1:=by
-    rw[alphaThreeCredit_at D j x jx,if_pos th]
-   change n.effectivePole+4*alphaThreeCredit D x≤2*n.wronskianOrder at mθ
+   have tc:udQ D x=1:=by
+    rw[upg D j x jx,if_pos th]
+   change n.effectivePole+4*udQ D x≤2*n.wronskianOrder at mθ
    rw[tc] at mθ
    linarith only[mθ]
 end
@@ -526,39 +526,39 @@ local notation "ext" => (extend jK)
 open scoped BigOperators
 attribute [local irreducible] Ndom
 noncomputable section
-namespace Light54
+namespace uct
 section
 def form (p:K[X][X]) (P:EL):EL:=((p.map planeMap).map ext).eval P
-def quad (D:KerD45Data) (P:EL):EL:=
+def quad (D:ubN) (P:EL):EL:=
  ext (planeMap (D.f0.coeff 2))+rationalDerivative (ext (planeMap (D.gj 1))*P)
-def minimum60 (D:KerD45Data) (x:L):ℕ:=
- (3*(((Ndom.map jK).rootMultiplicity x):ℤ)+alphaThreeCredit D x-2*squarePolarAllowance D x).toNat
-def Valid (D:KerD45Data) (x:L) (O:ℕ):Prop:=
- minimum60 D x≤max 1 O∧D.gj 1≠0 ∧
+def uw5 (D:ubN) (x:L):ℕ:=
+ (3*(((Ndom.map jK).rootMultiplicity x):ℤ)+udQ D x-2*ucY D x).toNat
+def Valid (D:ubN) (x:L) (O:ℕ):Prop:=
+ uw5 D x≤max 1 O∧D.gj 1≠0 ∧
  ∀P:EL,form D.f1 P≠0→form D.f0 P=form D.f1 P*rationalDerivative P→
  ord x (form D.f1 P)≤O ∨
  ord x (form D.f1 P)+ord x (ext (planeMap (D.gj 1)))≤2*O ∨
  (quad D P≠0∧ord x (quad D P)<O)
-def light (D:KerD45Data) (x:L) (R:ℕ):ℕ:=
+def light (D:ubN) (x:L) (R:ℕ):ℕ:=
  if h:∃O,Valid D x O then (3*R+20+(if ((D.gj 2).map jK).rootMultiplicity x≠1 then 10 else 0)-(20*Nat.find h+15*min (((D.gj 2).map jK).rootMultiplicity x) (max 1 (((D.gj 1).map jK).rootMultiplicity x))))/2 else 0
-def amount (D:KerD45Data) (x:L) (R:ℕ):ℕ:=
+def amount (D:ubN) (x:L) (R:ℕ):ℕ:=
  if Valid D x 0 then 4*R else light D x R
-def cash (D:KerD45Data) (x:L) (R due:ℕ):ℕ:=
+def cash (D:ubN) (x:L) (R due:ℕ):ℕ:=
  R+amount D x R-due
-theorem cash_le (D:KerD45Data) (x:L) {R due:ℕ} (h:25≤due):cash D x R due≤5*R:=by
+theorem cash_le (D:ubN) (x:L) {R due:ℕ} (h:25≤due):cash D x R due≤5*R:=by
  unfold cash amount light
  split_ifs<;>omega
-theorem cash_bound72 {D:KerD45Data} {x:L} {O R due:ℕ} (h:Valid D x O) (hd:25≤due) (ok:0<O∨R≠5∨0<((D.gj 2).map jK).rootMultiplicity x∨27≤due):
+theorem uBX9 {D:ubN} {x:L} {O R due:ℕ} (h:Valid D x O) (hd:25≤due) (ok:0<O∨R≠5∨0<((D.gj 2).map jK).rootMultiplicity x∨27≤due):
  5*(R:ℤ)+19+(if ((D.gj 2).map jK).rootMultiplicity x≠1 then 10 else 0)-2*due-20*O-15*min (((D.gj 2).map jK).rootMultiplicity x:ℤ) (max 1 (((D.gj 1).map jK).rootMultiplicity x:ℤ))≤2*(cash D x R due:ℤ):=by
  have z:∃u,Valid D x u:=⟨O,h⟩
  have lo:=Nat.find_min' z h
  rw[cash,amount,light,dif_pos z]
  split_ifs<;>omega
-theorem cash_zero {D:KerD45Data} {x:L} {R due:ℕ} (h:Valid D x 0):
+theorem cash_zero {D:ubN} {x:L} {R due:ℕ} (h:Valid D x 0):
  5*(R:ℤ)-due≤(cash D x R due:ℤ):=by
  rw[cash,amount,ite_eq_left h]
  omega
-theorem amount_spec (D:KerD45Data) (x:L) (R:ℕ):
+theorem uBTk (D:ubN) (x:L) (R:ℕ):
  amount D x R=0∨(Valid D x 0∧amount D x R≤4*R)∨∃O,0<O∧Valid D x O ∧
  2*amount D x R+20*O+15*min (((D.gj 2).map jK).rootMultiplicity x) (max 1 (((D.gj 1).map jK).rootMultiplicity x))≤3*R+20+(if ((D.gj 2).map jK).rootMultiplicity x≠1 then 10 else 0):=by
  by_cases zero:amount D x R=0
@@ -589,14 +589,14 @@ theorem zw (a b c p q P U:W) (qn:q≠0)
   field_simp
  have d:∂ (a*h)=(q*P+p)^2:=by
   rw[show a*h=(a*P^2)^2+(a*b)*P^2+a*c by dsimp[h];ring,
-   rationalDerivative_add,rationalDerivative_add,rationalDerivative_square,rationalDerivative_mul,
-   ab,ac,rationalDerivative_square,mul_zero,add_zero,zero_add,add_pow_char _ _ 2,mul_pow]
+   ufR,ufR,uhJ,ugO,
+   ab,ac,uhJ,mul_zero,add_zero,zero_add,add_pow_char _ _ 2,mul_pow]
  have e:(q*P+p)^2*U=h*∂ (a*U):=by
-  rw[←d,rationalDerivative_mul,rationalDerivative_mul]
+  rw[←d,ugO,ugO]
   change U*∂ h=h*∂ U at eq
   linear_combination a*eq
  have f:q^2*U+a*∂ (b*U)=b*∂ (a*U):=by
-  rw[←ab,rationalDerivative_mul,rationalDerivative_mul,rationalDerivative_mul]
+  rw[←ab,ugO,ugO,ugO]
   linear_combination (norm:=ring) a*U*(CharTwo.add_self_eq_zero (∂ b))
  rw[z,e,f]
  dsimp[h]
@@ -607,7 +607,7 @@ theorem hplus (a b c P V:W):
  linear_combination -(a*P^4+b*P^2)*(CharTwo.add_self_eq_zero (1:W))
 theorem qsum (b V P p q:W):
  ∂ (b*(V+p/q))=∂ (b*(V+P))+∂ (b*(P+p/q)):=by
- rw[←rationalDerivative_add,←mul_add,add_assoc,←add_assoc P P,CharTwo.add_self_eq_zero,zero_add]
+ rw[←ufR,←mul_add,add_assoc,←add_assoc P P,CharTwo.add_self_eq_zero,zero_add]
 theorem capU (x:F) {a b h v U:W} (an:a≠0) (bn:b≠0) (hn:h≠0) (vn:v≠0)
  (ev:v=h+b*U^2+a*U^4) (hh:ord x v<ord x h) :
  U≠0∧(ord x b+2*ord x U≤ord x v∨ord x a+4*ord x U≤ord x v):=by
@@ -623,8 +623,8 @@ theorem capU (x:F) {a b h v U:W} (an:a≠0) (bn:b≠0) (hn:h≠0) (vn:v≠0)
  have mid:h+b*U^2=0∨min (ord x h) (ord x (b*U^2))≤ord x (h+b*U^2):=by
   by_cases z:h+b*U^2=0
   ·exact .inl z
-  exact .inr (general_ord_add_lower x z (.inr le_rfl) (.inr le_rfl))
- have l:=general_ord_add_lower x t mid (.inr le_rfl)
+  exact .inr (uhn x z (.inr le_rfl) (.inr le_rfl))
+ have l:=uhn x t mid (.inr le_rfl)
  rw[←ev,ord_mul x bn (pow_ne_zero 2 un),ord_mul x an (pow_ne_zero 4 un),
   ord_pow x un,ord_pow x un] at l
  norm_num only [Nat.cast_ofNat] at l
@@ -674,13 +674,13 @@ theorem bound (x:F) {a b c V P p q:W} (an:a≠0) (bn:b≠0) (qn:q≠0)
   intro t
   rw[qsum b V P,show ∂ (b*(P+p/q))=0 from t,add_zero] at ds dn
   exact not_le.mpr ds (dl.resolve_left dn)
- have zn:phiZ≠0:=fun z=>nz (by rw[z,general_derivative_zero])
+ have zn:phiZ≠0:=fun z=>nz (by rw[z,umm])
  have id:phiZ^2*(q^2*U)=h*b*(q^2*U+a*∂ (b*U)):=zw a b c p q P U qn ab ac eq
  have rn:q^2*U+a*∂ (b*U)≠0:=by
   intro z
   rw[z,mul_zero] at id
   exact mul_ne_zero (pow_ne_zero 2 zn) qu id
- have add:=general_ord_add_lower x rn (.inr le_rfl) la
+ have add:=uhn x rn (.inr le_rfl) la
  have r:=congrArg (ord x) id
  rw[ord_mul x (pow_ne_zero 2 zn) qu,ord_pow x zn,ord_mul x (mul_ne_zero hn bn) rn,ord_mul x hn bn] at r
  norm_num only [Nat.cast_ofNat] at r
@@ -689,12 +689,12 @@ theorem bound (x:F) {a b c V P p q:W} (an:a≠0) (bn:b≠0) (qn:q≠0)
   simp only [h,U,d,min_def] at med uq r add ds' ⊢
   clear * - med uq r add ds'
   split_ifs at add <;> omega
- have zlo:=rational_derivative_lower_of_bound x zn nz (d+2) lg
+ have zlo:=usS x zn nz (d+2) lg
  have hi:d+1≤ord x (∂ phiZ):=by omega
  have du:∂ (b*U)=0∨d+1≤ord x (∂ (b*U)):=by
   exact dl.imp_right fun hh=>by omega
  have deq:ord x (∂ (b*(V+p/q)))=d:=rfl
  rw[qsum b V P] at dn deq
- have l:=general_ord_add_lower x dn du (.inr hi)
+ have l:=uhn x dn du (.inr hi)
  rw[deq,min_self] at l
  omega

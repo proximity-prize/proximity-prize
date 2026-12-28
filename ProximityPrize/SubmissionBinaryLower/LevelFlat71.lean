@@ -1,11 +1,11 @@
 import ProximityPrize.SubmissionBinaryLower.ZFlat64
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section EarlierProof
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 5500
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.Flat63
-open Polynomial B6444Field B6407SeedResidue
+namespace ProximityPrize.SubmissionBinaryLower.ucG.uAYm
+open Polynomial ucw uoI
 open scoped BigOperators Classical
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
@@ -17,9 +17,9 @@ private def vec:List BF64:=[elt 10791671675667486613,elt 15333871742774600047,
 
 /-- Detect the high part on the four coordinates 16 through 128. -/
 private theorem readHigh:readVec η 4 vec Hi=1:=by
- rw[read_linear,show dot 4 vec high6=1 by decide +kernel,map_one]
+ rw[ui0,show dot 4 vec high6=1 by decide +kernel,map_one]
 private theorem readLow (k:ℕ) (hk:k≤2):readVec η 4 vec (Lo^(2^k))=0:=by
- rw[linear_shift,read_linear]
+ rw[ujc,ui0]
  have z:dot 4 vec (shift k low6)=0:=by interval_cases k<;>decide +kernel
  rw[z,map_zero]
 
@@ -50,7 +50,7 @@ private theorem Clean.multiple {q:F[X]} (c:Clean q) (hi:128<q.natDegree):
 private theorem cleanLinear (xs:List BF64):Clean (linear η xs):=by
  intro i hi ni
  by_contra ne
- obtain ⟨j,rfl⟩:=linear_shape η xs i ne
+ obtain ⟨j,rfl⟩:=usv η xs i ne
  have j8:8≤j:=by
   by_contra! lo
   interval_cases j <;> norm_num at hi
@@ -87,7 +87,7 @@ private theorem basis (f:Frame S 256 8192 Hi Lo p) (ed:S.e.natDegree=0)
    rw[form]
    constructor
    ·intro i hi ni
-    rw[coeff_add,coeff_C_mul,pure_coeff _ 8 i ni,linear_shift,cleanLinear η _ i hi ni,mul_zero,add_zero]
+    rw[coeff_add,coeff_C_mul,pure_coeff _ 8 i ni,ujc,cleanLinear η _ i hi ni,mul_zero,add_zero]
    ·rw[read_add,read_scale,readLow η k hk,mul_zero,zero_add,←read_zero η 4 vec]
     apply read_agree
     intro j lo hi
@@ -127,7 +127,7 @@ private theorem cube (f:Frame S 256 8192 Hi Lo p) (ed:S.e.natDegree=0) (dy:S.U.n
  obtain ⟨z,nz,dz⟩:=cutTop x (S.U^3) 6144 dx (by rw[natDegree_pow,dy]) (by decide)
  let y:=Lo*S.e^256
  have yl:y.natDegree=128:=by
-  have dl:(Lo).natDegree=128:=linear_degree η low6 7 degreeCheck67low6.1 degreeCheck67low6.2
+  have dl:(Lo).natDegree=128:=udv η low6 7 ujt.1 ujt.2
   have ln:Lo≠0:=by intro h;rw[h,natDegree_zero] at dl;omega
   unfold y
   rw[natDegree_mul ln (pow_ne_zero _ f.en),natDegree_pow,ed,dl]
@@ -233,5 +233,5 @@ theorem price (f:Frame S 256 8192 Hi Lo p) (ed:S.e.natDegree=0) (dy:S.U.natDegre
    exact priceAxis u f.len pz (lower η rz) (by omega)
  exact priceAxis u f.len py (lower η ry) (by omega)
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet.Flat63
+end ProximityPrize.SubmissionBinaryLower.ucG.uAYm
 end EarlierProof

@@ -1,12 +1,12 @@
 import ProximityPrize.SubmissionBinaryLower.JAffine53
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 2600000
 set_option maxRecDepth 6400
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
+namespace ProximityPrize.SubmissionBinaryLower.ucG
 open Polynomial
 variable {F:Type} [Field F] [CharP F 2] {S:Source F} {h l p:F[X]}
-theorem Frame.grid69p3 (f:Frame S 512 4096 h l p)
+theorem Frame.uCMz (f:Frame S 512 4096 h l p)
   (e:S.e.natDegree=0) (deg:S.U.natDegree=1536):Cut S 532:=by
  have tt:S.U.natDegree=max (512*S.e.natDegree+256) (512*p.natDegree):=f.top
  obtain ⟨u,v⟩:=f.axes e (T:=1536) (c:=3) (by omega) (by omega)
@@ -17,7 +17,7 @@ theorem Frame.grid69p3 (f:Frame S 512 4096 h l p)
   ext<;>dsimp only<;>omega
  ·decide
  ·decide
-theorem Frame.grid69p5 (f:Frame S 512 4096 h l p)
+theorem Frame.uAzf (f:Frame S 512 4096 h l p)
   (e:S.e.natDegree=0) (deg:S.U.natDegree=2560):Cut S 560:=by
  have tt:S.U.natDegree=max (512*S.e.natDegree+256) (512*p.natDegree):=f.top
  obtain ⟨u,v⟩:=f.axes e (T:=2560) (c:=5) (by omega) (by omega)
@@ -28,7 +28,7 @@ theorem Frame.grid69p5 (f:Frame S 512 4096 h l p)
   ext<;>dsimp only<;>omega
  ·decide
  ·decide
-theorem Frame.grid69p6 (f:Frame S 512 4096 h l p)
+theorem Frame.uCM0 (f:Frame S 512 4096 h l p)
   (e:S.e.natDegree=0) (deg:S.U.natDegree=3072):Cut S 1048:=by
  have tt:S.U.natDegree=max (512*S.e.natDegree+256) (512*p.natDegree):=f.top
  obtain ⟨u,v⟩:=f.axes e (T:=3072) (c:=6) (by omega) (by omega)
@@ -39,7 +39,7 @@ theorem Frame.grid69p6 (f:Frame S 512 4096 h l p)
   ext<;>dsimp only<;>omega
  ·decide
  ·decide
-theorem Frame.grid69p7 (f:Frame S 512 4096 h l p)
+theorem Frame.uAzg (f:Frame S 512 4096 h l p)
   (e:S.e.natDegree=0) (deg:S.U.natDegree=3584):Cut S 596:=by
  have tt:S.U.natDegree=max (512*S.e.natDegree+256) (512*p.natDegree):=f.top
  obtain ⟨u,v⟩:=f.axes e (T:=3584) (c:=7) (by omega) (by omega)
@@ -50,7 +50,7 @@ theorem Frame.grid69p7 (f:Frame S 512 4096 h l p)
   ext<;>dsimp only<;>omega
  ·decide
  ·decide
-theorem Frame.grid69p9 (f:Frame S 512 4096 h l p)
+theorem Frame.uCM1 (f:Frame S 512 4096 h l p)
   (e:S.e.natDegree=0) (deg:S.U.natDegree=4608):Cut S 640:=by
  have tt:S.U.natDegree=max (512*S.e.natDegree+256) (512*p.natDegree):=f.top
  obtain ⟨u,v⟩:=f.axes e (T:=4608) (c:=9) (by omega) (by omega)
@@ -61,7 +61,7 @@ theorem Frame.grid69p9 (f:Frame S 512 4096 h l p)
   ext<;>dsimp only<;>omega
  ·decide
  ·decide
-theorem Frame.grid69p10 (f:Frame S 512 4096 h l p)
+theorem Frame.uCMw (f:Frame S 512 4096 h l p)
   (e:S.e.natDegree=0) (deg:S.U.natDegree=5120):Cut S 1088:=by
  have tt:S.U.natDegree=max (512*S.e.natDegree+256) (512*p.natDegree):=f.top
  obtain ⟨u,v⟩:=f.axes e (T:=5120) (c:=10) (by omega) (by omega)
@@ -72,7 +72,7 @@ theorem Frame.grid69p10 (f:Frame S 512 4096 h l p)
   ext<;>dsimp only<;>omega
  ·decide
  ·decide
-theorem Frame.grid69p11 (f:Frame S 512 4096 h l p)
+theorem Frame.uCMx (f:Frame S 512 4096 h l p)
   (e:S.e.natDegree=0) (deg:S.U.natDegree=5632):Cut S 692:=by
  have tt:S.U.natDegree=max (512*S.e.natDegree+256) (512*p.natDegree):=f.top
  obtain ⟨u,v⟩:=f.axes e (T:=5632) (c:=11) (by omega) (by omega)
@@ -83,7 +83,7 @@ theorem Frame.grid69p11 (f:Frame S 512 4096 h l p)
   ext<;>dsimp only<;>omega
  ·decide
  ·decide
-theorem Frame.grid69p12 (f:Frame S 512 4096 h l p)
+theorem Frame.uCMy (f:Frame S 512 4096 h l p)
   (e:S.e.natDegree=0) (deg:S.U.natDegree=6144):Cut S 2080:=by
  have tt:S.U.natDegree=max (512*S.e.natDegree+256) (512*p.natDegree):=f.top
  obtain ⟨u,v⟩:=f.axes e (T:=6144) (c:=12) (by omega) (by omega)
@@ -94,7 +94,7 @@ theorem Frame.grid69p12 (f:Frame S 512 4096 h l p)
   ext<;>dsimp only<;>omega
  ·decide
  ·decide
-theorem Frame.grid69p13 (f:Frame S 512 4096 h l p)
+theorem Frame.uAg4 (f:Frame S 512 4096 h l p)
   (e:S.e.natDegree=0) (deg:S.U.natDegree=6656):Cut S 752:=by
  have tt:S.U.natDegree=max (512*S.e.natDegree+256) (512*p.natDegree):=f.top
  obtain ⟨u,v⟩:=f.axes e (T:=6656) (c:=13) (by omega) (by omega)
@@ -105,7 +105,7 @@ theorem Frame.grid69p13 (f:Frame S 512 4096 h l p)
   ext<;>dsimp only<;>omega
  ·decide
  ·decide
-theorem Frame.grid69p14 (f:Frame S 512 4096 h l p)
+theorem Frame.uAg5 (f:Frame S 512 4096 h l p)
   (e:S.e.natDegree=0) (deg:S.U.natDegree=7168):Cut S 1144:=by
  have tt:S.U.natDegree=max (512*S.e.natDegree+256) (512*p.natDegree):=f.top
  obtain ⟨u,v⟩:=f.axes e (T:=7168) (c:=14) (by omega) (by omega)
@@ -116,7 +116,7 @@ theorem Frame.grid69p14 (f:Frame S 512 4096 h l p)
   ext<;>dsimp only<;>omega
  ·decide
  ·decide
-theorem Frame.grid69p15 (f:Frame S 512 4096 h l p)
+theorem Frame.uAg6 (f:Frame S 512 4096 h l p)
   (e:S.e.natDegree=0) (deg:S.U.natDegree=7680):Cut S 821:=by
  have tt:S.U.natDegree=max (512*S.e.natDegree+256) (512*p.natDegree):=f.top
  obtain ⟨u,v⟩:=f.axes e (T:=7680) (c:=15) (by omega) (by omega)
@@ -127,4 +127,4 @@ theorem Frame.grid69p15 (f:Frame S 512 4096 h l p)
   ext<;>dsimp only<;>omega
  ·decide
  ·decide
-end ProximityPrize.SubmissionBinaryLower.B6444Jet
+end ProximityPrize.SubmissionBinaryLower.ucG

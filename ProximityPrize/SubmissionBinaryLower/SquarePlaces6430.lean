@@ -1,9 +1,9 @@
 import ProximityPrize.SubmissionBinaryLower.FlatNative70
-set_option linter.all false
 set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-open B6407ExteriorNative
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
+set_option linter.all false
+namespace ProximityPrize.SubmissionBinaryLower.ubQ
+open ucP
+open Polynomial ubl ubY ucB
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxHeartbeats 770000
@@ -20,55 +20,60 @@ private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
  fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
 private noncomputable def support (u:G):Finset L:=
  (ratModel u).num.roots.toFinset∪(ratModel u).denom.roots.toFinset
-private theorem sum_extension (u:E) (un:u≠0) (s:Finset L) (h:support (ext u)⊆s):
+private theorem ujZ (u:E) (un:u≠0) (s:Finset L) (h:support (ext u)⊆s):
   (∑ x∈s,ord x (ext u))=spatialDegree u:=by
- rw[sum_ord_eq_intDegree _ _ (Finset.subset_union_left.trans h) (Finset.subset_union_right.trans h)]
- exact spatialDegree_extend jK u un
+ rw[ujp _ _ (Finset.subset_union_left.trans h) (Finset.subset_union_right.trans h)]
+ exact uec jK u un
 private theorem Mn:planeMap Ndom≠0:=nz _ (fun z => by
- have h:=locator_degree
+ have h:=udu
  rw[z,natDegree_zero] at h
  omega)
-private theorem flat_degree69 {F:Type*} [Field F] [CharP F 2] (p:F[X]) (pn:p≠0):
-  ((B6407ScaledShearPullback.denominator p).natDegree:ℤ)≤(p.natDegree:ℤ):=by
- have dv:B6407ScaledShearPullback.denominator p ∣ p:=by
+private theorem uAvD {F:Type*} [Field F] [CharP F 2] (p:F[X]) (pn:p≠0):
+  ((uby.denominator p).natDegree:ℤ)≤(p.natDegree:ℤ):=by
+ have dv:uby.denominator p ∣ p:=by
   let g:=EuclideanDomain.gcd p p.derivative
   have gd:g∣p:=EuclideanDomain.gcd_dvd_left _ _
   have gn:=ne_zero_of_dvd_ne_zero pn gd
   exact ⟨g,by rw[mul_comm];exact (EuclideanDomain.mul_div_cancel' gn gd).symm⟩
  exact Int.ofNat_le.mpr (Polynomial.natDegree_le_of_dvd dv pn)
-private theorem flat_finish69 (D:KerD45Data)
+private theorem uCED (D:ubN)
   (aCap:((D.gj 2).natDegree:ℤ)≤(D.W_F:ℤ)-5242874)
-  (gateI:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<330350001+1053*(D.n3:ℤ))
-  (short39:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))≤315865000+1197*(D.n3:ℤ))
-  (pr:291502*1000000≤1000000*((D.W_F:ℤ)-5242874)+2438450*(D.n0:ℤ)+1219161*(D.n1:ℤ)
-    -1153087*(D.n3:ℤ)-81240*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)):
-  CrossObjective6430 D:=by
+  (gateI:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<331268001+1053*(D.n3:ℤ))
+  (short39:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))≤316483000+1197*(D.n3:ℤ))
+  (pr:292100*1000000≤1000000*((D.W_F:ℤ)-5242874)+2438450*(D.n0:ℤ)+1219161*(D.n1:ℤ)
+    -1153087*(D.n3:ℤ)-81240*((uby.denominator (D.gj 2)).natDegree:ℤ)):
+  ujH D:=by
  let t:ℤ:=(D.W_F:ℤ)-5242874
  let l:ℤ:=(D.n0+D.n1:ℕ)
- let z:ℤ:=(B6407ScaledShearPullback.denominator (D.gj 2)).natDegree
- have za:z≤((D.gj 2).natDegree:ℤ):=flat_degree69 _ D.g2_ne_zero
+ let z:ℤ:=(uby.denominator (D.gj 2)).natDegree
+ have za:z≤((D.gj 2).natDegree:ℤ):=uAvD _ D.ucc
  change ((D.gj 2).natDegree:ℤ)≤t at aCap
- unfold CrossObjective6430
- by_cases heavy73:295018*1000000≤1000000*t+2478426*(D.n0:ℤ)+1239127*(D.n1:ℤ)-
-   1147673*(D.n3:ℤ)-72576*z+22780*(B6407H16Total.nativeExceptional D:ℤ)
+ unfold ujH
+ by_cases heavy73:295622*1000000≤1000000*t+2478426*(D.n0:ℤ)+1239127*(D.n1:ℤ)-
+   1147673*(D.n3:ℤ)-72576*z+22780*(ucu.nativeExceptional D:ℤ)
  ·iterate 9 right
   exact Or.inl (Or.inl heavy73)
  push Not at heavy73
  iterate 16 right
+ left
  refine ⟨?_,pr⟩
  intro actual73
- change 1000*t+1360*l<330350001+1053*(D.n3:ℤ) at gateI
+ change 1000*t+1360*l<331268001+1053*(D.n3:ℤ) at gateI
  have lval:l=(D.n0:ℤ)+D.n1:=by simp[l]
  have n0:0≤(D.n0:ℤ):=by positivity
  have n1:0≤(D.n1:ℤ):=by positivity
  have n3:0≤(D.n3:ℤ):=by positivity
- change 0≤1789442784-t-3288*z-2770*(D.n0:ℤ)-2770*(D.n1:ℤ)-66*(D.n3:ℤ)-2770*(B6407H16Total.nativeExceptional D:ℤ)
+ change 0≤1790421374-t-3288*z-2770*(D.n0:ℤ)-2770*(D.n1:ℤ)-66*(D.n3:ℤ)-2770*(ucu.nativeExceptional D:ℤ)
  linarith only[heavy73,actual73,za,aCap,n0,n1,n3]
-open Flat70 in
-private theorem flat_project (t a k e φ ε z v l n0 n1 ρ T u b ex:ℤ)
+set_option maxHeartbeats 4200000 in
+open uxW in
+private theorem uCEO (t a k e φ ε z v l n0 n1 ρ T u b ex:ℤ)
   (same:4*ρ=2097152+4*T) (loss:(1048576+φ)-e= -u)
   (bc:b≤2*t-2) (ep:0≤ex)
-  (y:1000000*t+2316888*n0+1158323*n1-1124016*v-98910*z+129*ex<284610*1000000)
+  (y:1000000*t+2316888*n0+1158323*n1-1124016*v-98910*z+129*ex<285101*1000000)
+  (x5:1000000*t+2284487*n0+1142110*n1-1125920*v-108072*z+117*ex<283146*1000000)
+  (x8:1000000*t+2276421*n0+1138094*n1-1113172*v-105408*z+125*ex<283206*1000000)
+  (x18:1000000*t+2418879*n0+1209322*n1-1118652*v-76475*z+30003*ex<292833*1000000)
   (bd:Bound a φ k u ρ T l n1 b z v)
   (p:l=n0+n1) (n0p:0≤ n0) (n1p:0≤ n1) (vp:0≤ v) (zp:0≤ z)
   (za:z≤a) (aCap:a≤ t) (ecap:0≤ε) (kcap:k+ε+5≤2*t)
@@ -77,223 +82,254 @@ private theorem flat_project (t a k e φ ε z v l n0 n1 ρ T u b ex:ℤ)
   (cmp:e≤φ+t-4∨e≤2*φ+2*ε-2)
   (comb:2097152+2*φ+8*v+z≤2*e+2*k+8*l+a)
   (more:2097152+2*φ+8*v+n1≤2*e+2*k+8*l+a):
-  291502*1000000≤1000000*t+2438450*n0+1219161*n1-1153087*v-81240*z:=by
+  292100*1000000≤1000000*t+2438450*n0+1219161*n1-1153087*v-81240*z ∨
+   (ex+3*v≤275570 → ut2.uARE t n0 n1 v ex z):=by
  rcases le_max_iff.mp pole with h|h
- ·rcases cmp with h1|h1<;>linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more]
+ ·rcases cmp with h1|h1<;>(left; linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more])
  rcases cmp with h1|h1
- ·linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more]
+ ·(left; linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more])
  unfold Bound at bd
  dsimp only at bd
  rcases bd with w|w|⟨eq,odd71,(w|w)|w⟩
- ·linarith only[p,n0p,n1p,zp,aCap,kcap,phiCap,Rlo,h,h1,comb,w,same,loss]
+ ·(left; linarith only[p,n0p,n1p,zp,aCap,kcap,phiCap,Rlo,h,h1,comb,w,same,loss])
  ·rcases max_choice (2*φ+4*(k+u)) (2*a+6*(k+T)) with f|f
   ·rw[f] at w
-   linarith only[p,n0p,n1p,vp,zp,za,aCap,kcap,phiCap,Rlo,h,h1,comb,more,w,same,loss]
+   (left; linarith only[p,n0p,n1p,vp,zp,za,aCap,kcap,phiCap,Rlo,h,h1,comb,more,w,same,loss])
   rw[f] at w
-  linarith only[p,n0p,n1p,vp,zp,za,aCap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,w,same,loss]
- ·linarith only[p,n0p,n1p,vp,zp,za,aCap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,eq,odd71,same,loss,bc,w]
+  by_cases ok:292100*1000000≤1000000*t+2438450*n0+1219161*n1-1153087*v-81240*z
+  ·exact .inl ok
+  right
+  intro ec
+  have neg:=lt_of_not_ge ok
+  unfold ut2.uARE
+  refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩ <;>
+   linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,w,same,loss,bc,ec,neg,x5,x8,x18]
+ ·(left; linarith only[p,n0p,n1p,vp,zp,za,aCap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,eq,odd71,same,loss,bc,w])
  ·rcases le_max_iff.mp w with r1|r1
   ·rcases le_max_iff.mp r1 with r2|r2
-   ·linarith only[p,n0p,n1p,vp,zp,za,aCap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,eq,odd71,same,loss,bc,r2]
-   linarith only[p,n0p,n1p,vp,zp,za,aCap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,eq,odd71,same,loss,bc,r2]
-  linarith only[p,n0p,n1p,vp,zp,za,aCap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,eq,odd71,same,loss,bc,r1]
+   ·(left; linarith only[p,n0p,n1p,vp,zp,za,aCap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,eq,odd71,same,loss,bc,r2])
+   (left; linarith only[p,n0p,n1p,vp,zp,za,aCap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,eq,odd71,same,loss,bc,r2])
+  (left; linarith only[p,n0p,n1p,vp,zp,za,aCap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,eq,odd71,same,loss,bc,r1])
  ·rcases le_max_iff.mp w with b1|b1
   ·rcases le_max_iff.mp b1 with b2|b2
-   ·linarith only[p,n0p,vp,aCap,kcap,phiCap,Rlo,h,h1,comb,eq,b2,bc,same,loss,more,y,ep,odd71]
-   linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,eq,odd71,same,loss,bc,b2]
-  linarith only[p,n0p,vp,za,kcap,phiCap,Rlo,h,h1,comb,eq,b1,same,loss]
-theorem flat_objective6430 {D:KerD45Data}
-  (s:KerD45Syzygy D) (p0:s.P0≠0)
+   ·(left; linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,eq,odd71,same,loss,bc,b2])
+   (left; linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,eq,odd71,same,loss,bc,b2])
+  (left; linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,eq,odd71,same,loss,bc,b1])
+theorem uCEK {D:ubN}
+  (s:ubh D) (p0:s.P0≠0)
   (p q r:K[X]) (qn:q≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (On:rationalOdd (nativeBetaCoefficient D)≠0)
-  (qd:q.derivative=0) (prod:nativeDifferentiatedProduct D q=0)
+  (On:rationalOdd (udN D)≠0)
+  (qd:q.derivative=0) (prod:umN D q=0)
   (R T:E) (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
-  (gateI:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<330350001+1053*(D.n3:ℤ))
-  (short39:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))≤315865000+1197*(D.n3:ℤ))
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963)
+  (gateI:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<331268001+1053*(D.n3:ℤ))
+  (short39:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))≤316483000+1197*(D.n3:ℤ))
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0):
-  CrossObjective6430 D:=by
+  ujH D:=by
  let t:ℤ:=(D.W_F:ℤ)-5242874
  let l:ℤ:=(D.n0+D.n1:ℕ)
  let a:ℤ:=(D.gj 2).natDegree
- let Kd:=nativeDeterminantValue p q r
+ let Kd:=udG p q r
  let k:=spatialDegree Kd
- let E₀:=planeMap q*nativeShiftedQuotient s q r
+ let E₀:=planeMap q*ud5 s q r
  let e:=spatialDegree E₀
  let ε:=max 0 (spatialDegree (planeValue s)-wY)
- let φ:=spatialDegree (rationalOdd (nativeBetaCoefficient D))
+ let φ:=spatialDegree (rationalOdd (udN D))
  let ρ:=spatialDegree R
- have bn:D.gj 1≠0:=fun z=> p0 (native_P0_zero_of_middle_zero s z)
+ have bn:D.gj 1≠0:=fun z=> p0 (uAVd s z)
  have w0:5242874≤ D.W_F:=by
   have h:=D.hWF_lo
   change 5242875≤ D.W_F+1 at h
   omega
  have w:(wY:ℤ)=1048575:=by decide
- have qdeg:=native_nonsquare_q_degree bn q qn q2 width On
- have uN:=native_shifted_quotient_nonzero s p0 q r q2 r2
- have kN:Kd≠0:=native_determinant_nonzero s p q r p2 q2 r2
+ have qdeg:=utm bn q qn q2 width On
+ have uN:=ukT s p0 q r q2 r2
+ have kN:Kd≠0:=ukF s p q r p2 q2 r2
  have EN:E₀≠0:=mul_ne_zero (nz _ qn) uN
  have phiCap:2*φ+ε+3≤2*t:=by
-  have u:=native_wronskian_cap_with_excess s 2 1 q qn q2
+  have u:=u2V s 2 1 q qn q2
   change 2*(q.natDegree:ℤ)+ε≤2*(D.W_F:ℤ)+1-2*(2:ℤ)*wY-2*(1:ℤ)*wY-2*wY at u
   change (q.natDegree:ℤ)=1048576+φ at qdeg
   unfold t
   omega
  have kcap:k+ε+5≤2*t:=by
-  have h:=native_wronskian_quotient_cap s kN p2 q2 r2
+  have h:=u4z s kN p2 q2 r2
   change k+ε+5≤2*((D.W_F:ℤ)+1-5242875) at h
   unfold t
   omega
  have aCap:a≤ t:=by
-  have e:=D.natDegree_gj_le 2
+  have e:=D.uh3 2
   change (D.gj 2).natDegree≤ D.W_F+1-5242875 at e
   unfold a t
   omega
- have ⟨Rn,same,Rlo⟩:=Flat70.flat_infinity70 s p0 bn p q r qn p2 q2 r2 R T Tn norm cap gateI
+ have ⟨Rn,same,Rlo⟩:=uxW.uCEF s p0 bn p q r qn p2 q2 r2 R T Tn norm cap gateI
  have Rlo':524288+4*(D.n3:ℤ)≤ρ+k+3*l:=Rlo
- have loss:(1048576+φ)-e= -spatialDegree (nativeShiftedQuotient s q r):=by
+ have loss:(1048576+φ)-e= -spatialDegree (ud5 s q r):=by
   unfold e E₀
-  rw[spatialDegree_mul (nz _ qn) uN,spatialDegree_algebraMap,qdeg]
+  rw[uc8 (nz _ qn) uN,spatialDegree_algebraMap,qdeg]
   ring
- have rcap:=native_r_wronskian_degree_cap s r r2
- have cmp:=native_shifted_degree_max s q r qn uN qdeg rcap
- have polar:=native_polar_degree_comparison s p q r p2 q2 r2 R T Rn norm
- let u:=nativeShiftedQuotient s q r
+ have rcap:=uAGm s r r2
+ have cmp:=uAGp s q r qn uN qdeg rcap
+ have polar:=uCaS s p q r p2 q2 r2 R T Rn norm
+ let u:=ud5 s q r
  let a₀:=planeMap (D.gj 2)
  let lead:=((D.gj 2).map jK).roots.toFinset
  let set:=(support (ext Kd) ∪ support (ext u)) ∪
-   (support (ext a₀) ∪ (lead ∪ (threePolarNodes D∪orderOneSites D)))
- have ks:=sum_extension Kd kN set (Finset.subset_union_left.trans Finset.subset_union_left)
- have us:=sum_extension u uN set (Finset.subset_union_right.trans Finset.subset_union_left)
+   (support (ext a₀) ∪ (lead ∪ (uqV D∪ui8 D)))
+ have ks:=ujZ Kd kN set (Finset.subset_union_left.trans Finset.subset_union_left)
+ have us:=ujZ u uN set (Finset.subset_union_right.trans Finset.subset_union_left)
  have ca:support (ext a₀)⊆set:=Finset.subset_union_left.trans Finset.subset_union_right
- have co:lead ∪ (threePolarNodes D∪orderOneSites D)⊆set:=Finset.subset_union_right.trans Finset.subset_union_right
- have three:=sum_threeSiteIndicator_eq D cap set ((Finset.subset_union_left.trans Finset.subset_union_right).trans co)
- have one:=sum_one_credit D set ((Finset.subset_union_right.trans Finset.subset_union_right).trans co)
- have slots:=sum_allowance_le D set
- have asum:=sum_extension a₀ (nz _ D.g2_ne_zero) set ca
+ have co:lead ∪ (uqV D∪ui8 D)⊆set:=Finset.subset_union_right.trans Finset.subset_union_right
+ have three:=u8w D cap set ((Finset.subset_union_left.trans Finset.subset_union_right).trans co)
+ have one:=urE D set ((Finset.subset_union_right.trans Finset.subset_union_right).trans co)
+ have slots:=umP D set
+ have asum:=ujZ a₀ (nz _ D.ucc) set ca
  have asum':(∑ x∈set,ord x (ext a₀))=((D.gj 2).natDegree:ℤ):=by
   dsimp only[a₀] at asum
   rw[spatialDegree_algebraMap] at asum
   exact asum
- let z:ℤ:=(B6407ScaledShearPullback.denominator (D.gj 2)).natDegree
+ let z:ℤ:=(uby.denominator (D.gj 2)).natDegree
  let odd (x:L):=ord x (ext a₀)%2
  have osum:(∑ x∈set,odd x)=z:=by
-  have h:=reduced_leading_degree_eq_odd_sum jK (D.gj 2) D.g2_ne_zero set
+  have h:=unq jK (D.gj 2) D.ucc set
    (Finset.subset_union_left.trans co)
   unfold z
   rw[h,Nat.cast_sum]
   apply Finset.sum_congr rfl
   intro x _
   dsimp only[odd,a₀]
-  rw[extended_polynomial_order];omega
+  rw[ucj];omega
  have row (x:L) (_:x∈set):
-   8*threeSiteIndicator D x+odd x≤2*ord x (ext Kd)+2*ord x (ext u)+
-    8*squarePolarAllowance D x+ord x (ext a₀):=by
-  let J:=ext (nativePolarQuotient s p q)
-  let i:=squarePolarAllowance D x
+   8*uk3 D x+odd x≤2*ord x (ext Kd)+2*ord x (ext u)+
+    8*ucY D x+ord x (ext a₀):=by
+  let J:=ext (ukS s p q)
+  let i:=ucY D x
   have al:2*max 0 (-ord x J)≤ ord x (ext a₀)-odd x+2*i:=
-   flat_leading6430 s bn p q r qn p2 q2 r2 On qd prod R T norm cap x
-  have aa:0≤ ord x (ext a₀):=by unfold a₀;rw[extended_polynomial_order];positivity
-  have ii:i=0∨i=1:=by unfold i squarePolarAllowance;split<;>simp
-  change 8*threeSiteIndicator D x+odd x≤2*ord x (ext Kd)+2*ord x (ext u)+8*i+ord x (ext a₀)
-  by_cases tr:x∈threePolarNodes D
-  ·have ht:threeSiteIndicator D x=1:=if_pos tr
+   uAef s bn p q r qn p2 q2 r2 On qd prod R T norm cap x
+  have aa:0≤ ord x (ext a₀):=by unfold a₀;rw[ucj];positivity
+  have ii:i=0∨i=1:=by unfold i ucY;split<;>simp
+  change 8*uk3 D x+odd x≤2*ord x (ext Kd)+2*ord x (ext u)+8*i+ord x (ext a₀)
+  by_cases tr:x∈uqV D
+  ·have ht:uk3 D x=1:=if_pos tr
    have h:4≤ ord x (ext Kd)+max 0 (-ord x J)+ord x (ext u):=
-    companion_three6430 s p0 bn p q r qn p2 q2 r2 cap primitive x tr
+    uAsC s p0 bn p q r qn p2 q2 r2 cap primitive x tr
    clear * - al ii ht h
    omega
-  have ht:threeSiteIndicator D x=0:=if_neg tr
+  have ht:uk3 D x=0:=if_neg tr
   have h: -4*i≤ ord x (ext Kd)+max 0 (-ord x J)+ord x (ext u):=
-   (native_general_companion_places s p0 bn p q r qn p2 q2 r2 R T Tn norm cap x).1
+   (uAis s p0 bn p q r qn p2 q2 r2 R T Tn norm cap x).1
   rcases ii with i0|i1
   ·clear * - al h i0 ht
    omega
   by_cases jp:ord x J<0
   ·have h': -3≤ ord x (ext Kd)+(-ord x J)+ord x (ext u):=
-    native_general_companion_place_low_neg_J s p0 p q r qn p2 q2 r2 x i1 jp
+    uA9j s p0 p q r qn p2 q2 r2 x i1 jp
    clear * - al h' i1 jp ht
    omega
   ·clear * - h aa ht jp i1
    unfold odd at *
    omega
  have row1 (x:L) (hx:x∈set):
-   8*threeSiteIndicator D x+orderOneCredit D x≤2*ord x (ext Kd)+2*ord x (ext u)+
-    8*squarePolarAllowance D x+ord x (ext a₀):=by
-  by_cases is1:orderOneCredit D x=1
+   8*uk3 D x+uem D x≤2*ord x (ext Kd)+2*ord x (ext u)+
+    8*ucY D x+ord x (ext a₀):=by
+  by_cases is1:uem D x=1
   swap
   ·have h:=row x hx
    unfold odd at h
    clear * - h is1
-   have z:orderOneCredit D x=0:=by
-    unfold orderOneCredit at is1 ⊢
-    by_cases v:x∈orderOneSites D
+   have z:uem D x=0:=by
+    unfold uem at is1 ⊢
+    by_cases v:x∈ui8 D
     ·rw[if_pos v] at is1;exact (is1 rfl).elim
     exact if_neg v
    omega
-  have i:squarePolarAllowance D x=1:=by
-   have h:=(one_allowance6430 D x).2
+  have i:ucY D x=1:=by
+   have h:=(u0v D x).2
    rw[is1] at h
    clear * - h
-   unfold squarePolarAllowance at h ⊢
-   by_cases v:x∈squarePolarLowNodes D
+   unfold ucY at h ⊢
+   by_cases v:x∈uxJ D
    ·exact if_pos v
    rw[if_neg v] at h;omega
-  have zero:threeSiteIndicator D x=0:=by
+  have zero:uk3 D x=0:=by
    clear * - is1
-   unfold orderOneCredit at is1
-   unfold threeSiteIndicator
+   unfold uem at is1
+   unfold uk3
    split
    ·rename_i tr
     obtain ⟨j,hj,ej⟩:=Finset.mem_map.mp tr
-    obtain ⟨h,hh,eh⟩:=Finset.mem_map.mp (show x∈orderOneSites D from by by_contra h;rw[if_neg h] at is1;omega)
+    obtain ⟨h,hh,eh⟩:=Finset.mem_map.mp (show x∈ui8 D from by by_contra h;rw[if_neg h] at is1;omega)
     have eq:=BinaryIRSProfile.domain.injective ((jK).injective (ej.trans eh.symm))
     have t: D.k j=3:=(Finset.mem_filter.mp hj).2
     have s1:D.k h=1:=(Finset.mem_filter.mp hh).2
     rw[eq] at t
     omega
    rfl
-  have al:=flat_leading6430 s bn p q r qn p2 q2 r2 On qd prod R T norm cap x
-  have v:=(Flat70.flat_one70 s p0 p q r qn p2 q2 r2 x i is1 R T norm cap (by clear * - al i;dsimp only at al;omega)).1
+  have al:=uAef s bn p q r qn p2 q2 r2 On qd prod R T norm cap x
+  have v:=(uxW.uAvF s p0 p q r qn p2 q2 r2 x i is1 R T norm cap (by clear * - al i;dsimp only at al;omega)).1
   rw[zero,is1,i]
   exact (by simpa only [mul_zero,zero_add,mul_one,Kd,u,a₀] using v)
  have sum1:=Finset.sum_le_sum row1
  simp only[Finset.sum_add_distrib,←Finset.mul_sum,ks,us,asum',one,three] at sum1
- change 8*(D.n3:ℤ)+(D.n1:ℤ)≤2*k+2*spatialDegree u+8*(∑ x∈set,squarePolarAllowance D x)+a at sum1
+ change 8*(D.n3:ℤ)+(D.n1:ℤ)≤2*k+2*spatialDegree u+8*(∑ x∈set,ucY D x)+a at sum1
  have summed:=Finset.sum_le_sum row
  simp only[Finset.sum_add_distrib,←Finset.mul_sum,ks,us,asum',osum,three] at summed
- change 8*(D.n3:ℤ)+z≤2*k+2*spatialDegree u+8*(∑ x∈set,squarePolarAllowance D x)+a at summed
+ change 8*(D.n3:ℤ)+z≤2*k+2*spatialDegree u+8*(∑ x∈set,ucY D x)+a at summed
  have combo:2097152+2*φ+8*(D.n3:ℤ)+z≤2*e+2*k+8*l+a:=by
-  change (∑ x∈set,squarePolarAllowance D x)≤l at slots
+  change (∑ x∈set,ucY D x)≤l at slots
   change (1048576+φ)-e= -spatialDegree u at loss
   linarith only[summed,slots,loss]
  have combo1:2097152+2*φ+8*(D.n3:ℤ)+D.n1≤2*e+2*k+8*l+a:=by
-  change (∑ x∈set,squarePolarAllowance D x)≤l at slots
+  change (∑ x∈set,ucY D x)≤l at slots
   change (1048576+φ)-e= -spatialDegree u at loss
   linarith only[sum1,slots,loss]
  by_contra no
  have y:1000000*t+2316888*(D.n0:ℤ)+1158323*(D.n1:ℤ)-1124016*(D.n3:ℤ)-98910*z+
-    129*(B6407H16Total.nativeExceptional D:ℤ)<284610*1000000:=by
+    129*(ucu.nativeExceptional D:ℤ)<285101*1000000:=by
   apply lt_of_not_ge;intro bad;apply no
-  unfold CrossObjective6430
+  unfold ujH
   iterate 6 right
   exact .inl bad
- have bound:=Flat70.native_bound70 s p0 p q r qn p2 q2 r2 On qd prod R T Tn norm cap Rn primitive
+ have x5:1000000*t+2284487*(D.n0:ℤ)+1142110*(D.n1:ℤ)-1125920*(D.n3:ℤ)-108072*z+117*(ucu.nativeExceptional D:ℤ)<283146*1000000:=by
+  apply lt_of_not_ge;intro bad;apply no
+  unfold ujH
+  iterate 5 right
+  exact .inl bad
+ have x8:1000000*t+2276421*(D.n0:ℤ)+1138094*(D.n1:ℤ)-1113172*(D.n3:ℤ)-105408*z+125*(ucu.nativeExceptional D:ℤ)<283206*1000000:=by
+  apply lt_of_not_ge;intro bad;apply no
+  unfold ujH
+  iterate 8 right
+  exact .inl bad
+ have x18:1000000*t+2418879*(D.n0:ℤ)+1209322*(D.n1:ℤ)-1118652*(D.n3:ℤ)-76475*z+30003*(ucu.nativeExceptional D:ℤ)<292833*1000000:=by
+  apply lt_of_not_ge;intro bad;apply no
+  unfold ujH
+  iterate 9 right
+  left
+  iterate 9 right
+  exact .inl bad
+ have bound:=uxW.uCZr s p0 p q r qn p2 q2 r2 On qd prod R T Tn norm cap Rn primitive
  have lval:l=(D.n0:ℤ)+D.n1:=by simp[l]
  rw[←lval] at bound
- have pr:=flat_project t a k e φ ε z D.n3 l D.n0 D.n1 ρ _ _ _ _ same loss
-  (native_beta_coefficient_degree bn) (by exact Int.ofNat_nonneg _) y bound lval
+ have pr:=uCEO t a k e φ ε z D.n3 l D.n0 D.n1 ρ _ _ _ _ same loss
+  (uAGe bn) (by exact Int.ofNat_nonneg _) y x5 x8 x18 bound lval
   (by positivity) (by positivity) (by positivity) (by unfold z;positivity)
-  (flat_degree69 _ D.g2_ne_zero) aCap (le_max_left _ _) kcap phiCap Rlo' polar cmp combo combo1
- exact no (flat_finish69 D aCap gateI short39 pr)
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-namespace ProximityPrize.SubmissionBinaryLower.FirstDiscriminant6430
-open Polynomial B6401Params B6407Table4Common B6407NativePlace B6407NativeLabelAssembly
-open B6407TerminalResultant B6407ExteriorNative B6402HardFactor
+  (uAvD _ D.ucc) aCap (le_max_left _ _) kcap phiCap Rlo' polar cmp combo combo1
+ rcases pr with pr|ridge
+ ·exact no (uCED D aCap gateI short39 pr)
+ apply no
+ unfold ujH
+ iterate 16 right
+ right
+ exact ridge
+end ProximityPrize.SubmissionBinaryLower.ubQ
+namespace ProximityPrize.SubmissionBinaryLower.ujB
+open Polynomial ubl ubY ubQ ucb
+open ucB ucP ucZ
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxHeartbeats 1950000
@@ -302,14 +338,14 @@ section GenericOddOrder
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
 local notation "ι" => (algebraMap F[X] E)
-theorem alpha_odd_order_exact (x:F) {f:E} (fn:f≠0) (hodd:ord x f % 2≠0):
+theorem uBTe (x:F) {f:E} (fn:f≠0) (hodd:ord x f % 2≠0):
   rationalOdd f≠0∧ord x (rationalOdd f)=ord x f/2:=by
  let U:=rationalOdd f
  let ev:=rationalEven f
  have un:U≠0:=by
   intro z
   have hf:f=ev^2:=by
-   have h:=rational_even_add_odd f
+   have h:=utC f
    change f=ev^2+ι (Polynomial.X:F[X])*U^2 at h
    rw[z,zero_pow (by decide:(2:ℕ)≠0),mul_zero,add_zero] at h
    exact h
@@ -341,7 +377,7 @@ theorem alpha_odd_order_exact (x:F) {f:E} (fn:f≠0) (hodd:ord x f % 2≠0):
   rw[← Polynomial.C_pow,hs]
   ring
  have hf_eq:f=E₁^2+T₁:=by
-  have h:=rational_even_add_odd f
+  have h:=utC f
   change f=ev^2+ι (Polynomial.X:F[X])*U^2 at h
   rw[hX_split,map_add,map_pow] at h
   have hsq:E₁^2=ev^2+(ι (Polynomial.C s))^2*U^2:=by
@@ -357,13 +393,13 @@ theorem alpha_odd_order_exact (x:F) {f:E} (fn:f≠0) (hodd:ord x f % 2≠0):
  ·have hE2_ne:E₁^2≠0:=pow_ne_zero 2 hE
   have hE2_ord:ord x (E₁^2)=2*ord x E₁:=by rw[ord_pow x hE 2];norm_num
   rcases lt_or_gt_of_ne (show ord x (E₁^2)≠ord x T₁ by omega) with hlt | hgt
-  ·have ha:=(ord_add_of_lt x hE2_ne hT₁_ne hlt).2
+  ·have ha:=(uiJ x hE2_ne hT₁_ne hlt).2
    rw[← hf_eq,hE2_ord] at ha
    omega
-  ·have ha:=(ord_add_of_lt x hT₁_ne hE2_ne hgt).2
+  ·have ha:=(uiJ x hT₁_ne hE2_ne hgt).2
    rw[add_comm,← hf_eq,hT₁_ord] at ha
    omega
-theorem alpha_odd_order_min_le (x:F) {f V P Q yn yd nu gamma G:E}
+theorem uBTf (x:F) {f V P Q yn yd nu gamma G:E}
   (fn:f≠0) (pn:P≠0) (qn:Q≠0) (gn:gamma≠0) (Gn:G≠0)
   (g0:ord x gamma=0) (dy:0≤ord x yd)
   (Peq:P=rationalOdd f*yn^2+V*yd^2)
@@ -371,7 +407,7 @@ theorem alpha_odd_order_min_le (x:F) {f V P Q yn yd nu gamma G:E}
   (Geq:G=gamma*yn+nu*yd)
   (hodd:ord x f % 2≠0):
   min (ord x P) (ord x Q)≤ord x f/2+2*ord x G:=by
- obtain ⟨un,hu⟩:=alpha_odd_order_exact x fn hodd
+ obtain ⟨un,hu⟩:=uBTe x fn hodd
  have hid:rationalOdd f*G^2=gamma^2*P+yd^2*Q:=by
   rw[Peq,Qeq,Geq,add_pow_char _ _ 2,mul_pow,mul_pow]
   linear_combination -(gamma^2*V*yd^2)*CharTwo.two_eq_zero (R:=E)
@@ -386,7 +422,7 @@ theorem alpha_odd_order_min_le (x:F) {f V P Q yn yd nu gamma G:E}
   ·right
    rw[ord_mul x (pow_ne_zero 2 hyn) qn,ord_pow x hyn]
    omega
- have hlo:=general_ord_add_lower x (hid ▸ hUG_ne) h1 h2
+ have hlo:=uhn x (hid ▸ hUG_ne) h1 h2
  rw[← hid,ord_mul x un (pow_ne_zero 2 Gn),ord_pow x Gn,hu] at hlo
  exact hlo
 end GenericOddOrder
@@ -404,7 +440,7 @@ local notation (priority := high) "X" => Polynomial.X
 attribute [local irreducible] Ndom
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
  fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-theorem native_odd_order_min_le {D:KerD45Data} {s:KerD45Syzygy D}
+theorem uCaP {D:ubN} {s:ubh D}
   {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
   (qn:q≠0) (Cn:A.discriminant≠0) (x:L)
   (hodd:ord x (ext A.layer.next) % 2≠0):
@@ -419,10 +455,10 @@ theorem native_odd_order_min_le {D:KerD45Data} {s:KerD45Syzygy D}
  let nu:=ext (planeMap A.nu)
  let g:=ext (planeMap A.G)
  have fn:f≠0:=(_root_.map_ne_zero ext).mpr A.layer.next_ne
- obtain ⟨pn,Qn,_,_,_,_⟩:=A.discriminant_payer_orders Cn x
+ obtain ⟨pn,Qn,_,_,_,_⟩:=A.uAtW Cn x
  have gn:γ≠0:=(_root_.map_ne_zero ext).mpr (nz _ (C_ne_zero.mpr A.gamma_ne))
- have go:ord x γ=0:=extended_constant_order x _
- have dy:0≤ord x d:=by rw[extended_polynomial_order];positivity
+ have go:ord x γ=0:=uiZ x _
+ have dy:0≤ord x d:=by rw[ucj];positivity
  have qN:ext (planeMap q)≠0:=(_root_.map_ne_zero ext).mpr (nz _ qn)
  have hGdef:A.G=C A.gamma*A.layer.num+A.nu*A.layer.den:=by
   unfold NativeAlphaData.G alphaG;exact add_comm _ _
@@ -435,24 +471,24 @@ theorem native_odd_order_min_le {D:KerD45Data} {s:KerD45Syzygy D}
   exact qN hq
  have Peq:ext A.P=rationalOdd f*y^2+v*d^2:=by
   have h:A.P=rationalOdd A.layer.next*(planeMap A.layer.num)^2+V*(planeMap A.layer.den)^2:=
-   odd_mul_alphaY _ _ _ _
+   uAVt _ _ _ _
   rw[h,map_add,map_mul,map_mul,map_pow,map_pow]
   change ext (rationalOdd A.layer.next)*y^2+v*d^2=_
-  rw[← rationalOdd_extend]
+  rw[← uts]
  have Qeq:ext A.Q=γ^2*v+nu^2*rationalOdd f:=by
   have h:A.Q=(planeMap (C A.gamma))^2*V+(planeMap A.nu)^2*rationalOdd A.layer.next:=
-   alpha_locator_odd A.loc A.layer.next
+   uADl A.loc A.layer.next
   rw[h,map_add,map_mul,map_mul,map_pow,map_pow]
   change γ^2*v+nu^2*ext (rationalOdd A.layer.next)=_
-  rw[← rationalOdd_extend]
+  rw[← uts]
  have Geq:g=γ*y+nu*d:=by
   simpa only [g,γ,y,nu,d,map_add,map_mul] using congrArg (fun u=> ext (planeMap u)) hGdef
- exact alpha_odd_order_min_le x fn pn Qn gn Gn go dy Peq Qeq Geq hodd
+ exact uBTf x fn pn Qn gn Gn go dy Peq Qeq Geq hodd
 end NativeGlobal311
-end ProximityPrize.SubmissionBinaryLower.FirstDiscriminant6430
-namespace ProximityPrize.SubmissionBinaryLower.Square6430
-open Polynomial B6401Params B6407Table4Common B6407NativePlace B6407NativeLabelAssembly
-open B6407TerminalResultant B6407ExteriorNative B6402HardFactor
+end ProximityPrize.SubmissionBinaryLower.ujB
+namespace ProximityPrize.SubmissionBinaryLower.uxZ
+open Polynomial ubl ubY ubQ ucb
+open ucB ucP ucZ
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxHeartbeats 1950000
@@ -470,10 +506,10 @@ attribute [local irreducible] Ndom
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0 :=
  fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
 private theorem Mn:planeMap Ndom≠0:=nz _ (fun z => by
- have h:=locator_degree
+ have h:=udu
  rw[z,natDegree_zero] at h
  omega)
-private theorem square_local {a b Q M k u V:G} (x:L) (e m i c:ℤ)
+private theorem uBOQ {a b Q M k u V:G} (x:L) (e m i c:ℤ)
   (bn:b≠0) (me:ord x M=e) (site:i=0∨i=1) (cs:c=0∨c=1)
   (a0:0≤ ord x a) (bH : -i≤ ord x b-e)
   (ab:ord x a+ord x b=ord x M+2*ord x Q)
@@ -495,7 +531,7 @@ private theorem square_local {a b Q M k u V:G} (x:L) (e m i c:ℤ)
   have bv:ord x (b*V)=2*e-ord x a:=by
    rw[ord_mul x bn vn]
    linarith only[ii,mm,vo,ab,me]
-  obtain ⟨nd,od⟩:=rational_derivative_odd_order x (mul_ne_zero bn vn)
+  obtain ⟨nd,od⟩:=uq2 x (mul_ne_zero bn vn)
    (by clear * - ao bv; omega)
   have cb:=bd.resolve_left nd
   clear * - cb od ii a0 bv; omega
@@ -503,19 +539,19 @@ private theorem square_local {a b Q M k u V:G} (x:L) (e m i c:ℤ)
  refine ⟨h,?_,h₃,?_⟩
  ·clear * - mC kC uC m0 cs site h ab me a0 bH outside; omega
  ·clear * - mC uC m0 cs site h₃ ab me a0 bH outside; omega
-theorem square_places {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
+theorem uBOR {D:ubN} {s:ubh D} {p q r:K[X]}
   (d:NativeNonzeroSquareData s p q r) (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0)
   (p2:p ^ 2=(D.gj 2*D.gj 0).derivative)
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L) :
-  let k:=ext (nativeDeterminantValue p q r)
-  let u:=ext (nativeShiftedQuotient s q r)
+  let k:=ext (udG p q r)
+  let u:=ext (ud5 s q r)
   let Q:=ext (planeMap q)
   let a:=ext (planeMap (D.gj 2))
-  let i:=squarePolarAllowance D x
-  let c:=alphaThreeCredit D x
+  let i:=ucY D x
+  let c:=udQ D x
   6*c≤ ord x k+ord x u+ord x Q+4*i ∧
    5*c+ord x a%2≤ ord x k+ord x u+ord x Q+5*i ∧
    6*c≤ ord x u+3*ord x Q+2*i ∧
@@ -527,37 +563,37 @@ theorem square_places {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
  let P₀:=ext (planeMap p)
  let Q₀:=ext (planeMap q)
  let B₀:=ext (planeMap r)
- let k:=ext (nativeDeterminantValue p q r)
- let u:=ext (nativeShiftedQuotient s q r)
- let i₀:=squarePolarAllowance D x
- let c₀:=alphaThreeCredit D x
- have aN:a≠0:=(_root_.map_ne_zero ext).mpr (nz _ D.g2_ne_zero)
+ let k:=ext (udG p q r)
+ let u:=ext (ud5 s q r)
+ let i₀:=ucY D x
+ let c₀:=udQ D x
+ have aN:a≠0:=(_root_.map_ne_zero ext).mpr (nz _ D.ucc)
  have bN:b≠0:=(_root_.map_ne_zero ext).mpr (nz _ bn)
  have mN:M≠0:=(_root_.map_ne_zero ext).mpr Mn
  have qN:Q₀≠0:=(_root_.map_ne_zero ext).mpr (nz _ qn)
- have kN:k≠0:=(_root_.map_ne_zero ext).mpr (native_determinant_nonzero s p q r p2 q2 r2)
- have uN:u≠0:=(_root_.map_ne_zero ext).mpr (native_shifted_quotient_nonzero s p0 q r q2 r2)
+ have kN:k≠0:=(_root_.map_ne_zero ext).mpr (ukF s p q r p2 q2 r2)
+ have uN:u≠0:=(_root_.map_ne_zero ext).mpr (ukT s p0 q r q2 r2)
  let l:=ext (planeMap (C (Ndom.coeff 1)))
- have ln:l≠0:=(_root_.map_ne_zero ext).mpr (nz _ (C_ne_zero.mpr locator_structure.2.1))
- have lc:ord x l=0:=extended_constant_order x _
+ have ln:l≠0:=(_root_.map_ne_zero ext).mpr (nz _ (C_ne_zero.mpr ue4.2.1))
+ have lc:ord x l=0:=uiZ x _
  have ab:l*(a*b)=M*Q₀^2:=by
   simpa only [l,a,b,M,Q₀,map_mul,map_pow] using congrArg (fun z => ext (planeMap z)) d.q_square
  have abOrd:=congrArg (ord x) ab
  rw[ord_mul x ln (mul_ne_zero aN bN),lc,zero_add,ord_mul x aN bN,
   ord_mul x mN (pow_ne_zero 2 qN),ord_pow x qN] at abOrd
  change ord x a+ord x b=ord x M+2*ord x Q₀ at abOrd
- have cs:c₀=0∨c₀=1:=by unfold c₀ alphaThreeCredit; split<;>simp
+ have cs:c₀=0∨c₀=1:=by unfold c₀ udQ; split<;>simp
  have det:M ^ 2*k=P₀ ^ 2+Q₀*B₀:=by
-  have h:(planeMap Ndom) ^ 2*nativeDeterminantValue p q r=(planeMap p) ^ 2+planeMap q*planeMap r:=by
-   unfold nativeDeterminantValue
+  have h:(planeMap Ndom) ^ 2*udG p q r=(planeMap p) ^ 2+planeMap q*planeMap r:=by
+   unfold udG
    rw[mul_comm ((planeMap Ndom) ^ 2),div_mul_cancel₀ _ (pow_ne_zero _ Mn)]
   simpa only [M,k,P₀,Q₀,B₀,map_mul,map_pow,map_add] using congrArg ext h
  have quo:M ^ 2*u=B₀+Q₀*v ^ 2:=by
-  have h:(planeMap Ndom) ^ 2*nativeShiftedQuotient s q r=planeMap r+planeMap q*(planeValue s) ^ 2:=by
-   unfold nativeShiftedQuotient
+  have h:(planeMap Ndom) ^ 2*ud5 s q r=planeMap r+planeMap q*(planeValue s) ^ 2:=by
+   unfold ud5
    rw[mul_comm ((planeMap Ndom) ^ 2),div_mul_cancel₀ _ (pow_ne_zero _ Mn)]
   simpa only [M,u,B₀,Q₀,v,map_mul,map_pow,map_add] using congrArg ext h
- have poll (p:K[X]):0≤ord x (ext (planeMap p)):=by rw[extended_polynomial_order]; positivity
+ have poll (p:K[X]):0≤ord x (ext (planeMap p)):=by rw[ucj]; positivity
  have a0:0≤ord x a:=poll _
  have b0:0≤ord x b:=poll _
  let shiftedV (y:K):=ext (planeValue s+planeMap (C y))
@@ -568,24 +604,24 @@ theorem square_places {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
    5*c₀+ord x a%2≤ ord x k+ord x u+ord x Q₀+5*i₀ ∧
    6*c₀≤ ord x u+3*ord x Q₀+2*i₀ ∧
    5*c₀+ord x a%2≤ ord x u+3*ord x Q₀+3*i₀:=by
-  have Pv:0≤ord x (P₀ ^ 2*v):=polynomial_product_regular s 2 0 p p2 x
-  have Qv:0≤ord x (Q₀ ^ 2*v):=polynomial_product_regular s 2 1 q q2 x
-  have Bv:0≤ord x (B₀ ^ 2*v):=polynomial_product_regular s 1 0 r r2 x
-  obtain ⟨m,m0,mC,kC,uC,_,_,deep⟩:=alpha_plane_off_high_full (p:=P₀) (q:=Q₀) (r:=B₀) (V:=v)
+  have Pv:0≤ord x (P₀ ^ 2*v):=umt s 2 0 p p2 x
+  have Qv:0≤ord x (Q₀ ^ 2*v):=umt s 2 1 q q2 x
+  have Bv:0≤ord x (B₀ ^ 2*v):=umt s 1 0 r r2 x
+  obtain ⟨m,m0,mC,kC,uC,_,_,deep⟩:=uAZb (p:=P₀) (q:=Q₀) (r:=B₀) (V:=v)
    (M:=M) (k:=k) (U:=u) x qN mN kN uN det quo e me (poll _) (poll _) (poll _) Pv Qv Bv
-  have bd:=coefficient_derivative_regular s 1 x
+  have bd:=u1m s 1 x
   rw[credit,low]
-  exact square_local (a:=a) (Q:=Q₀) (k:=k) (u:=u) (V:=v) x e m e 0
+  exact uBOQ (a:=a) (Q:=Q₀) (k:=k) (u:=u) (V:=v) x e m e 0
    bN me site (Or.inl rfl) a0 (by linarith only[b0]) abOrd m0
    (by simpa using mC) (by simpa using kC) uC
    (by simpa only [sub_self,zero_sub] using deep) (Or.inr (by rw[sub_self,mul_zero]; exact bd))
  by_cases loc:∃ j:I,x=jK (BinaryIRSProfile.domain j)
  ·obtain ⟨j,ix⟩:=loc
-  have me:ord x M=1:=square_polar_order_locator x ⟨j,ix⟩
-  have cr:=alphaThreeCredit_at D j x ix
+  have me:ord x M=1:=ulo x ⟨j,ix⟩
+  have cr:=upg D j x ix
   by_cases hi:2≤D.k j
   ·have low:i₀=0:=by
-    unfold i₀ squarePolarAllowance
+    unfold i₀ ucY
     apply if_neg
     intro hx
     obtain ⟨i,mi,h⟩:=Finset.mem_map.mp hx
@@ -598,12 +634,12 @@ theorem square_places {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
    have vY:shiftedV y=v+yy:=by simp only[shiftedV,v,yy,map_add]
    have pY:shiftedP y=P₀+Q₀*yy:=by simp only[shiftedP,P₀,Q₀,yy,map_add,map_mul]
    have rY:shiftedR y=B₀+Q₀*yy ^ 2:=by simp only[shiftedR,B₀,Q₀,yy,map_add,map_mul,map_pow]
-   obtain ⟨_,e₂,e₃⟩:=translated_sums Q₀ P₀ B₀ v yy
+   obtain ⟨_,e₂,e₃⟩:=uuy Q₀ P₀ B₀ v yy
    have dY:M ^ 2*k=(shiftedP y) ^ 2+Q₀*shiftedR y:=by rw[pY,rY,e₂]; exact det
    have uY:M ^ 2*u=shiftedR y+Q₀*(shiftedV y) ^ 2:=by rw[vY,rY,e₃]; exact quo
    have credit:c₀=(if D.k j=3 then 1 else 0):=cr
    have c0:0 ≤ c₀:=by rw[credit]; split<;>omega
-   have co:=alpha_high_contact_extension s j hi (cap j) (primitive j) bn p q r qn p2 q2 r2 x ix
+   have co:=uADj s j hi (cap j) (primitive j) bn p q r qn p2 q2 r2 x ix
    have co':(shiftedP y=0∨1+2*c₀≤ord x (shiftedP y))∧2*c₀≤ord x Q₀ ∧
      (shiftedR y=0∨2+2*c₀≤ord x (shiftedR y)) ∧
      (shiftedV y≠0 → ord x (shiftedV y)≤0 →
@@ -612,36 +648,36 @@ theorem square_places {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
        (shiftedR y=0∨5+4*c₀≤2*ord x (shiftedR y)+ord x (shiftedV y))):=by
     rw[credit]; exact co
    obtain ⟨pC,qC,rC,mix⟩:=co'
-   obtain ⟨m,m0,mC,kC,uC,_,_,deep⟩:=alpha_plane_high_full (p:=shiftedP y) (q:=Q₀)
+   obtain ⟨m,m0,mC,kC,uC,_,_,deep⟩:=uADn (p:=shiftedP y) (q:=Q₀)
     (r:=shiftedR y) (V:=shiftedV y) (M:=M) (k:=k) (U:=u)
     x qN mN kN uN dY uY me c₀ c0 pC qC rC mix
    have b1:1≤ord x b:=by
     dsimp only[b]
-    rw[ix,extended_polynomial_order,← eq_rootMultiplicity_map (jK).injective]
-    have d:=(rootMultiplicity_pos bn).mpr (native_middle_root_of_high_site j hi)
+    rw[ix,ucj,← eq_rootMultiplicity_map (jK).injective]
+    have d:=(rootMultiplicity_pos bn).mpr (upT j hi)
     omega
-   obtain ⟨ad,bd⟩:=native_high_shifted_contacts s j (cap j)
+   obtain ⟨ad,bd⟩:=u4x s j (cap j)
    have bd':rationalDerivative (b*shiftedV y)=0∨2*(1-i₀)≤ord x (rationalDerivative (b*shiftedV y)):=by
     dsimp only[b,shiftedV]
-    rw[low,← map_mul,rationalDerivative_extend,ix]
+    rw[low,← map_mul,uh8,ix]
     have d:(2:ℤ)≤↑(2*D.k j-2:ℕ):=by omega
-    exact extended_order_at_least _ _ 2 (bd.imp_right (d.trans ·))
-   exact square_local (a:=a) (Q:=Q₀) (k:=k) (u:=u) (V:=shiftedV y) x 1 m i₀ c₀
+    exact uqD _ _ 2 (bd.imp_right (d.trans ·))
+   exact uBOQ (a:=a) (Q:=Q₀) (k:=k) (u:=u) (V:=shiftedV y) x 1 m i₀ c₀
     bN me (Or.inl low) cs a0 (by rw[low]; linarith only[b1]) abOrd m0 mC
     (by simpa only [low,mul_zero,sub_zero] using kC)
     (by simpa only [low,mul_zero,add_zero] using uC)
     (by simpa only [low,sub_zero] using deep) bd'
   ·have low:i₀=1:=by
-    unfold i₀ squarePolarAllowance
+    unfold i₀ ucY
     apply if_pos
     exact Finset.mem_map.mpr ⟨j,Finset.mem_filter.mpr ⟨Finset.mem_univ _,by omega⟩,ix.symm⟩
-   have credit:c₀=0:=by rw[show c₀=alphaThreeCredit D x from rfl,cr,if_neg (by omega)]
+   have credit:c₀=0:=by rw[show c₀=udQ D x from rfl,cr,if_neg (by omega)]
    exact off 1 me low (Or.inr rfl) credit
- ·have me:ord x M=0:=square_polar_order_locator_exterior x loc
+ ·have me:ord x M=0:=usX x loc
   have low:i₀=0:=by
-   unfold i₀ squarePolarAllowance
+   unfold i₀ ucY
    apply if_neg
    intro h
    obtain ⟨i,_,e⟩:=Finset.mem_map.mp h
    exact loc ⟨i,e.symm⟩
-  exact off 0 me low (Or.inl rfl) (alphaThreeCredit_exterior D x loc)
+  exact off 0 me low (Or.inl rfl) (u6F D x loc)

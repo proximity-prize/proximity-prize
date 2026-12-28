@@ -10,8 +10,8 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.Tactic
 import CompPoly.ToMathlib.Polynomial.BivariateMultiplicity
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
 namespace ProximityPrize.SubmissionBinaryLower
 namespace BCHKSSubstitutionVanish
@@ -22,7 +22,7 @@ noncomputable def specializeZ {F:Type*} [Field F]
 noncomputable def triEval {F:Type*} [Field F]
   (Q:Polynomial (Polynomial (Polynomial F))) (z:F) (P:Polynomial F):
   Polynomial F:=Polynomial.eval P (specializeZ Q z)
-lemma map_comp_X_add_C {F:Type*} [Field F]
+lemma uCWh {F:Type*} [Field F]
   (A:Polynomial (Polynomial F)) (x:Polynomial F) (z:F):
   Polynomial.map (Polynomial.evalRingHom z)
     (A.comp (Polynomial.X+Polynomial.C x)) =
@@ -30,7 +30,7 @@ lemma map_comp_X_add_C {F:Type*} [Field F]
     (Polynomial.X+Polynomial.C (Polynomial.eval z x)):=by
  rw[Polynomial.map_comp]
  simp
-lemma specializeZ_shift {F:Type*} [Field F]
+lemma uAmL {F:Type*} [Field F]
   (Q:Polynomial (Polynomial (Polynomial F))) (x y:Polynomial F) (z:F):
   specializeZ (Polynomial.Bivariate.shift Q x y) z =
    Polynomial.Bivariate.shift (specializeZ Q z)
@@ -51,8 +51,8 @@ lemma specializeZ_shift {F:Type*} [Field F]
         simp[Polynomial.Bivariate.shift,specializeZ]
  | monomial n A=>
    simp[Polynomial.Bivariate.shift,specializeZ,Polynomial.monomial_comp,
-    Polynomial.map_monomial,map_comp_X_add_C]
-lemma comp_eval_eq_shift_eval_tail {F:Type*} [Field F]
+    Polynomial.map_monomial,uCWh]
+lemma uAsB {F:Type*} [Field F]
   (B:Polynomial (Polynomial F)) (P:Polynomial F) (ω y:F):
   (Polynomial.eval P B).comp (Polynomial.X+Polynomial.C ω) =
    Polynomial.eval (P.comp (Polynomial.X+Polynomial.C ω)-Polynomial.C y)
@@ -114,7 +114,7 @@ lemma X_pow_dvd_eval_of_total_coeff_zero {F:Type*} [Field F]
  intro b hb
  exact X_pow_dvd_mul_pow_of_total_coeff_zero (m:=m) (b:=b) hU
   (fun a ha=> hzero a b ha)
-lemma specialize_shift_total_coeff_zero {F:Type*} [Field F]
+lemma uDdC {F:Type*} [Field F]
   (Q:Polynomial (Polynomial (Polynomial F))) (ω z:F) (yZ:Polynomial F)
   (m:Nat)
   (hvan: ∀ s t h,s+t < m →
@@ -127,11 +127,11 @@ lemma specialize_shift_total_coeff_zero {F:Type*} [Field F]
   apply Polynomial.ext
   intro h
   exact hvan s t h hst
- have hshift:=specializeZ_shift Q (Polynomial.C ω) yZ z
+ have hshift:=uAmL Q (Polynomial.C ω) yZ z
  simp only[Polynomial.eval_C] at hshift
  rw[← hshift]
  simp[specializeZ,hpoly]
-theorem rootMultiplicity_triEval_ge_of_shift_coeff_zero
+theorem uDIC
   {F:Type*} [Field F]
   (Q:Polynomial (Polynomial (Polynomial F))) (ω z:F)
   (yZ P:Polynomial F) (m:Nat)
@@ -145,13 +145,13 @@ theorem rootMultiplicity_triEval_ge_of_shift_coeff_zero
  let U:=P.comp (Polynomial.X+Polynomial.C ω)-Polynomial.C y
  have hzero: ∀ a b,a+b < m →
    (((Polynomial.Bivariate.shift B ω y).coeff b).coeff a)=0:=by
-  exact specialize_shift_total_coeff_zero Q ω z yZ m hvan
+  exact uDdC Q ω z yZ m hvan
  have hU:Polynomial.X∣U:=
   X_dvd_comp_sub_C_eval P ω y (by simpa [y] using hmatch)
  have hdvd:Polynomial.X^m ∣
    (triEval Q z P).comp (Polynomial.X+Polynomial.C ω):=by
   rw[show triEval Q z P=Polynomial.eval P B by rfl]
-  rw[comp_eval_eq_shift_eval_tail B P ω y]
+  rw[uAsB B P ω y]
   exact X_pow_dvd_eval_of_total_coeff_zero hU hzero
  rw[Polynomial.rootMultiplicity_eq_rootMultiplicity]
  have hshiftne:
@@ -159,7 +159,7 @@ theorem rootMultiplicity_triEval_ge_of_shift_coeff_zero
   exact (Polynomial.comp_X_add_C_eq_zero_iff.not.mpr hne)
  rw[Polynomial.le_rootMultiplicity_iff hshiftne]
  simpa using hdvd
-theorem triEval_natDegree_le_of_weighted_X_cap
+theorem uAm3
   {F:Type*} [Field F]
   (Q:Polynomial (Polynomial (Polynomial F))) (z:F) (P:Polynomial F)
   (k DX:Nat) (hP:P.natDegree≤k)
@@ -195,7 +195,7 @@ theorem triEval_natDegree_le_of_weighted_X_cap
   _=A.natDegree+k*j:=by rw[Nat.mul_comm j k]
   _≤DX:=hAdeg
 end BCHKSSubstitutionVanish
-namespace P64LineOrder
+namespace ucV
 open Polynomial
 section Homog
 variable {K:Type*} [CommRing K]
@@ -207,20 +207,20 @@ noncomputable def homogX:K[X] →+* Polynomial (Polynomial (Polynomial K)):=
 noncomputable def homog:Polynomial (Polynomial K) →+* Polynomial (Polynomial (Polynomial K)):=
  Polynomial.eval₂RingHom (R:=Polynomial K) (S:=Polynomial (Polynomial (Polynomial K)))
   homogX (Polynomial.C Polynomial.X*Polynomial.X)
-lemma homogX_monomial (a:ℕ) (c:K):
+lemma uCN0 (a:ℕ) (c:K):
   homogX (monomial a c)=monomial a (Polynomial.C (monomial a c)):=by
  simp only[homogX,coe_eval₂RingHom,eval₂_monomial,RingHom.coe_comp,Function.comp_apply]
  rw[← C_mul_X_pow_eq_monomial,← C_mul_X_pow_eq_monomial]
  simp only[map_mul,map_pow]
  ring
-lemma homog_monomial (a b:ℕ) (c:K):
+lemma uCN1 (a b:ℕ) (c:K):
   homog (monomial b (monomial a c))=monomial (a+b) (monomial b (monomial a c)):=by
- simp only[homog,coe_eval₂RingHom,eval₂_monomial,homogX_monomial]
+ simp only[homog,coe_eval₂RingHom,eval₂_monomial,uCN0]
  rw[← C_mul_X_pow_eq_monomial,← C_mul_X_pow_eq_monomial (n:=a+b),
   ← C_mul_X_pow_eq_monomial (n:=b)]
  simp only[map_mul,map_pow]
  ring
-lemma coeff_homog (S:Polynomial (Polynomial K)) (k b a:ℕ):
+lemma uAar (S:Polynomial (Polynomial K)) (k b a:ℕ):
   (((homog S).coeff k).coeff b).coeff a=if a+b=k then (S.coeff b).coeff a else 0:=by
  induction S using Polynomial.induction_on' with
  | add p q hp hq=>
@@ -232,7 +232,7 @@ lemma coeff_homog (S:Polynomial (Polynomial K)) (k b a:ℕ):
      rw[map_add,map_add,coeff_add,coeff_add,coeff_add,hf,hg,coeff_add,coeff_add]
      split_ifs<;>simp
    | monomial a' c=>
-     rw[homog_monomial]
+     rw[uCN1]
      simp only[coeff_monomial,Finsupp.single_apply]
      by_cases h2:b'=b
      ·subst h2
@@ -242,29 +242,29 @@ lemma coeff_homog (S:Polynomial (Polynomial K)) (k b a:ℕ):
       ·have:((monomial a') c).coeff a=0:=by simp[coeff_monomial,Finsupp.single_apply,h3]
        split_ifs<;>simp[Finsupp.single_apply,h3]
      ·split_ifs<;>simp[coeff_monomial,Finsupp.single_apply,h2]
-lemma homog_eq_zero_iff (S:Polynomial (Polynomial K)):homog S=0↔S=0:=by
+lemma uAhH (S:Polynomial (Polynomial K)):homog S=0↔S=0:=by
  constructor
  ·intro h
   ext b a
-  have:=coeff_homog S (a+b) b a
+  have:=uAar S (a+b) b a
   simp only[h,coeff_zero,ite_true] at this
   simpa using this.symm
  ·rintro rfl
   simp
 noncomputable def tord (S:Polynomial (Polynomial K)):ℕ:=(homog S).natTrailingDegree
-lemma le_tord_iff {S:Polynomial (Polynomial K)} (hS:S≠0) {r:ℕ}:
+lemma u7c {S:Polynomial (Polynomial K)} (hS:S≠0) {r:ℕ}:
   r≤tord S↔∀ a b,a+b < r→(S.coeff b).coeff a=0:=by
  constructor
  ·intro h a b hab
   have h0:=coeff_eq_zero_of_lt_natTrailingDegree (lt_of_lt_of_le hab h)
-  have:=coeff_homog S (a+b) b a
+  have:=uAar S (a+b) b a
   rw[h0] at this
   simpa using this.symm
  ·intro h
-  apply le_natTrailingDegree ((homog_eq_zero_iff S).not.mpr hS)
+  apply le_natTrailingDegree ((uAhH S).not.mpr hS)
   intro k hk
   ext b a
-  rw[coeff_homog]
+  rw[uAar]
   split_ifs with hab
   ·simpa using h a b (by omega)
   ·simp
@@ -272,18 +272,18 @@ lemma tord_mul [IsDomain K] {S S':Polynomial (Polynomial K)} (hS:S≠0) (hS':S'�
   tord (S*S')=tord S+tord S':=by
  unfold tord
  rw[map_mul]
- exact natTrailingDegree_mul ((homog_eq_zero_iff S).not.mpr hS)
-  ((homog_eq_zero_iff S').not.mpr hS')
+ exact natTrailingDegree_mul ((uAhH S).not.mpr hS)
+  ((uAhH S').not.mpr hS')
 end Homog
 section Line
 variable {F:Type*} [Field F]
 noncomputable def lineShift (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[X]):
   Polynomial (Polynomial (Polynomial F)):=
  Polynomial.Bivariate.shift G (Polynomial.C x) y
-lemma lineShift_mul (G H:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[X]):
+lemma uA3A (G H:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[X]):
   lineShift (G*H) x y=lineShift G x y*lineShift H x y:=by
  simp[lineShift,Polynomial.Bivariate.shift,mul_comp,Polynomial.map_mul]
-lemma lineShift_eq_zero_iff (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[X]):
+lemma u4k (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[X]):
   lineShift G x y=0↔G=0:=by
  unfold lineShift Polynomial.Bivariate.shift
  have hinj:Function.Injective
@@ -294,7 +294,7 @@ lemma lineShift_eq_zero_iff (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:
   rw[Polynomial.coe_compRingHom_apply] at hq
   exact comp_X_add_C_eq_zero_iff.mp hq
  rw[Polynomial.map_eq_zero_iff hinj,comp_X_add_C_eq_zero_iff]
-lemma lineShift_derivative (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[X]):
+lemma uCSr (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[X]):
   lineShift (derivative G) x y=derivative (lineShift G x y):=by
  simp[lineShift,Polynomial.Bivariate.shift,derivative_map,derivative_comp]
 def OrdGE (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[X]) (r:ℕ):Prop:=
@@ -303,21 +303,21 @@ noncomputable def lineOrd (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[
  tord (lineShift G x y)
 lemma ordGE_iff {G:Polynomial (Polynomial (Polynomial F))} (hG:G≠0) (x:F) (y:F[X])
   (r:ℕ):OrdGE G x y r↔r≤lineOrd G x y:=
- (le_tord_iff ((lineShift_eq_zero_iff G x y).not.mpr hG)).symm
-lemma ordGE_lineOrd (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[X]):
+ (u7c ((u4k G x y).not.mpr hG)).symm
+lemma uAGv (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[X]):
   OrdGE G x y (lineOrd G x y):=by
  by_cases hG:G=0
  ·subst hG
   intro a b _
   simp[lineShift,Polynomial.Bivariate.shift]
  ·exact (ordGE_iff hG x y _).mpr le_rfl
-theorem lineOrd_mul {G H:Polynomial (Polynomial (Polynomial F))} (hG:G≠0) (hH:H≠0)
+theorem u7g {G H:Polynomial (Polynomial (Polynomial F))} (hG:G≠0) (hH:H≠0)
   (x:F) (y:F[X]):lineOrd (G*H) x y=lineOrd G x y+lineOrd H x y:=by
  unfold lineOrd
- rw[lineShift_mul]
- exact tord_mul ((lineShift_eq_zero_iff G x y).not.mpr hG)
-  ((lineShift_eq_zero_iff H x y).not.mpr hH)
-theorem lineOrd_pow {G:Polynomial (Polynomial (Polynomial F))} (hG:G≠0) (x:F)
+ rw[uA3A]
+ exact tord_mul ((u4k G x y).not.mpr hG)
+  ((u4k H x y).not.mpr hH)
+theorem uAF7 {G:Polynomial (Polynomial (Polynomial F))} (hG:G≠0) (x:F)
   (y:F[X]) (a:ℕ):lineOrd (G^a) x y=a*lineOrd G x y:=by
  induction a with
  | zero=>
@@ -328,35 +328,35 @@ theorem lineOrd_pow {G:Polynomial (Polynomial (Polynomial F))} (hG:G≠0) (x:F)
     simp[lineShift,Polynomial.Bivariate.shift] at h
    simpa using h1
  | succ a ih=>
-   rw[pow_succ,lineOrd_mul (pow_ne_zero a hG) hG,ih]
+   rw[pow_succ,u7g (pow_ne_zero a hG) hG,ih]
    ring
-theorem ordGE_cofactor {G H:Polynomial (Polynomial (Polynomial F))} (hG:G≠0) (hH:H≠0)
+theorem uCcr {G H:Polynomial (Polynomial (Polynomial F))} (hG:G≠0) (hH:H≠0)
   (x:F) (y:F[X]) (r:ℕ) (h:OrdGE (G*H) x y r):
   OrdGE H x y (r-lineOrd G x y):=by
- rw[ordGE_iff (mul_ne_zero hG hH),lineOrd_mul hG hH] at h
+ rw[ordGE_iff (mul_ne_zero hG hH),u7g hG hH] at h
  rw[ordGE_iff hH]
  omega
-theorem le_rootMultiplicity_triEval (G:Polynomial (Polynomial (Polynomial F))) (x z:F)
+theorem uAF2 (G:Polynomial (Polynomial (Polynomial F))) (x z:F)
   (y P:F[X]) (s:ℕ) (hord:OrdGE G x y s) (hmatch:P.eval x=y.eval z)
   (hne:BCHKSSubstitutionVanish.triEval G z P≠0):
   s≤(BCHKSSubstitutionVanish.triEval G z P).rootMultiplicity x:=by
- apply BCHKSSubstitutionVanish.rootMultiplicity_triEval_ge_of_shift_coeff_zero G x z y P s
+ apply BCHKSSubstitutionVanish.uDIC G x z y P s
   _ hmatch hne
  intro a b k hab
  have:=hord a b hab
  simp only[lineShift] at this
  rw[this,coeff_zero]
-theorem ordGE_derivative (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[X])
+theorem uCcs (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[X])
   (r:ℕ) (h:OrdGE G x y r):OrdGE (derivative G) x y (r-1):=by
  intro a b hab
- rw[lineShift_derivative,coeff_derivative]
+ rw[uCSr,coeff_derivative]
  have hc:((b:Polynomial (Polynomial F))+1)=Polynomial.C ((b:Polynomial F)+1):=by
   simp
  rw[hc,coeff_mul_C,h a (b+1) (by omega),zero_mul]
 noncomputable def evalXAt (G:Polynomial (Polynomial (Polynomial F))) (x:F):
   Polynomial (Polynomial F):=
  G.map (Polynomial.evalRingHom (Polynomial.C x))
-lemma lineShift_coeff_zero (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[X])
+lemma uAF9 (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[X])
   (b:ℕ):((lineShift G x y).coeff b).coeff 0=((evalXAt G x).comp ((Polynomial.X:Polynomial (Polynomial F))+C y)).coeff b:=by
  have hcomp:(evalXAt G x).comp ((Polynomial.X:Polynomial (Polynomial F))+C y) =
    (G.comp ((Polynomial.X:Polynomial (Polynomial (Polynomial F)))+C (C y))).map
@@ -366,7 +366,7 @@ lemma lineShift_coeff_zero (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F
  rw[hcomp,coeff_map]
  simp[lineShift,Polynomial.Bivariate.shift,coeff_map,Polynomial.coe_compRingHom_apply,
   coeff_zero_eq_eval_zero,eval_comp]
-theorem lineOrd_le_natDegree {G:Polynomial (Polynomial (Polynomial F))} (x:F) (y:F[X])
+theorem uAh0 {G:Polynomial (Polynomial (Polynomial F))} (x:F) (y:F[X])
   (hx:evalXAt G x≠0):lineOrd G x y≤G.natDegree:=by
  have hG:G≠0:=by
   rintro rfl
@@ -384,9 +384,9 @@ theorem lineOrd_le_natDegree {G:Polynomial (Polynomial (Polynomial F))} (x:F) (y
  by_contra hlt
  push Not at hlt
  have:=(ordGE_iff hG x y (b+1)).mpr (by omega) 0 b (by omega)
- rw[lineShift_coeff_zero] at this
+ rw[uAF9] at this
  exact hb this
-theorem evalXAt_ne_zero_of_irreducible {G:Polynomial (Polynomial (Polynomial F))}
+theorem uAd3 {G:Polynomial (Polynomial (Polynomial F))}
   (hirr:Irreducible G) (hdeg:1≤G.natDegree) (x:F):evalXAt G x≠0:=by
  intro h0
  have hdvd:Polynomial.C (Polynomial.X-Polynomial.C (Polynomial.C x))∣G:=by
@@ -406,29 +406,29 @@ theorem evalXAt_ne_zero_of_irreducible {G:Polynomial (Polynomial (Polynomial F))
      rw[Ne,Polynomial.C_eq_zero];exact Polynomial.X_sub_C_ne_zero _)
     (by rintro rfl;simp at hu),natDegree_C,natDegree_eq_zero_of_isUnit hu]
   omega
-theorem lineOrd_le_natDegree_of_irreducible {G:Polynomial (Polynomial (Polynomial F))}
+theorem uy0 {G:Polynomial (Polynomial (Polynomial F))}
   (hirr:Irreducible G) (hdeg:1≤G.natDegree) (x:F) (y:F[X]):
   lineOrd G x y≤G.natDegree:=
- lineOrd_le_natDegree x y (evalXAt_ne_zero_of_irreducible hirr hdeg x)
+ uAh0 x y (uAd3 hirr hdeg x)
 end Line
-end P64LineOrder
-namespace P64Caps
+end ucV
+namespace ucT
 open Polynomial
 namespace Weighted
 variable {A:Type*} [CommSemiring A]
-noncomputable def weightedSupportDegree (p:Polynomial (Polynomial A)) (k:Nat):Nat:=
+noncomputable def ubm (p:Polynomial (Polynomial A)) (k:Nat):Nat:=
  p.support.sup fun j=> (p.coeff j).natDegree+k*j
-theorem coeffWeight_le_of_ne (p:Polynomial (Polynomial A)) (k j:Nat)
+theorem ukg (p:Polynomial (Polynomial A)) (k j:Nat)
   (hj:p.coeff j≠0):
-  (p.coeff j).natDegree+k*j≤weightedSupportDegree p k:=by
+  (p.coeff j).natDegree+k*j≤ubm p k:=by
  classical
- unfold weightedSupportDegree
+ unfold ubm
  exact Finset.le_sup (f:=fun i=> (p.coeff i).natDegree+k*i)
   (Polynomial.mem_support_iff.mpr hj)
-theorem weightedSupportDegree_mul_le [IsDomain A]
+theorem uAnX [IsDomain A]
   (p q:Polynomial (Polynomial A)) (k:Nat) (hp:p≠0) (hq:q≠0):
-  weightedSupportDegree (p*q) k ≤
-   weightedSupportDegree p k+weightedSupportDegree q k:=by
+  ubm (p*q) k ≤
+   ubm p k+ubm q k:=by
  classical
  change (p*q).support.sup
   (fun n=> ((p*q).coeff n).natDegree+k*n)≤_
@@ -439,16 +439,16 @@ theorem weightedSupportDegree_mul_le [IsDomain A]
   rw[Polynomial.natDegree_mul hp hq] at h
   exact h
  have hpdeg:(p.coeff p.natDegree).natDegree+k*p.natDegree ≤
-   weightedSupportDegree p k:=
-  coeffWeight_le_of_ne p k p.natDegree (by rw[Polynomial.coeff_natDegree];exact Polynomial.leadingCoeff_ne_zero.mpr hp)
+   ubm p k:=
+  ukg p k p.natDegree (by rw[Polynomial.coeff_natDegree];exact Polynomial.leadingCoeff_ne_zero.mpr hp)
  have hqdeg:(q.coeff q.natDegree).natDegree+k*q.natDegree ≤
-   weightedSupportDegree q k:=
-  coeffWeight_le_of_ne q k q.natDegree (by rw[Polynomial.coeff_natDegree];exact Polynomial.leadingCoeff_ne_zero.mpr hq)
- have hkn:k*n≤weightedSupportDegree p k+weightedSupportDegree q k:=by
+   ubm q k:=
+  ukg q k q.natDegree (by rw[Polynomial.coeff_natDegree];exact Polynomial.leadingCoeff_ne_zero.mpr hq)
+ have hkn:k*n≤ubm p k+ubm q k:=by
   calc
    k*n≤k*(p.natDegree+q.natDegree):=Nat.mul_le_mul_left k hnle
    _=k*p.natDegree+k*q.natDegree:=Nat.mul_add _ _ _
-   _≤weightedSupportDegree p k+weightedSupportDegree q k:=by
+   _≤ubm p k+ubm q k:=by
     apply Nat.add_le_add
     ·exact (Nat.le_add_left _ _).trans hpdeg
     ·exact (Nat.le_add_left _ _).trans hqdeg
@@ -456,39 +456,39 @@ theorem weightedSupportDegree_mul_le [IsDomain A]
  have hsum:=Polynomial.natDegree_sum_le_of_forall_le
   (s:=Finset.antidiagonal n)
   (f:=fun ij:Nat × Nat=> p.coeff ij.1*q.coeff ij.2)
-  (n:=weightedSupportDegree p k+weightedSupportDegree q k-k*n)
+  (n:=ubm p k+ubm q k-k*n)
  have hterm: ∀ ij∈Finset.antidiagonal n,
    (p.coeff ij.1*q.coeff ij.2).natDegree ≤
-    weightedSupportDegree p k+weightedSupportDegree q k-k*n:=by
+    ubm p k+ubm q k-k*n:=by
   intro ij hij
   by_cases hpij:p.coeff ij.1=0
   ·simp[hpij]
   by_cases hqij:q.coeff ij.2=0
   ·simp[hqij]
   have hsumidx:ij.1+ij.2=n:=by simpa [Finset.mem_antidiagonal] using hij
-  have hpw:=coeffWeight_le_of_ne p k ij.1 hpij
-  have hqw:=coeffWeight_le_of_ne q k ij.2 hqij
+  have hpw:=ukg p k ij.1 hpij
+  have hqw:=ukg q k ij.2 hqij
   have hm:=Polynomial.natDegree_mul_le (p:=p.coeff ij.1) (q:=q.coeff ij.2)
   have hkidx:k*ij.1+k*ij.2=k*n:=by
    rw[← Nat.mul_add,hsumidx]
   omega
  have hdeg:=hsum hterm
  omega
-theorem exists_max_index_weighted (p:Polynomial (Polynomial A)) (k:Nat)
+theorem uAua (p:Polynomial (Polynomial A)) (k:Nat)
   (hp:p≠0):
   ∃ m∈p.support,
-   (p.coeff m).natDegree+k*m=weightedSupportDegree p k ∧
+   (p.coeff m).natDegree+k*m=ubm p k ∧
    ∀ n,m<n →
-    (p.coeff n).natDegree+k*n<weightedSupportDegree p k∨p.coeff n=0:=by
+    (p.coeff n).natDegree+k*n<ubm p k∨p.coeff n=0:=by
  classical
  let s:Finset Nat:=p.support.filter fun n=>
-  (p.coeff n).natDegree+k*n=weightedSupportDegree p k
+  (p.coeff n).natDegree+k*n=ubm p k
  have hs:s.Nonempty:=by
   have hsupp:p.support.Nonempty:=(Polynomial.support_nonempty).2 hp
   obtain ⟨m,hm,hsup⟩:=Finset.exists_mem_eq_sup (s:=p.support) hsupp
    (fun n=> (p.coeff n).natDegree+k*n)
   refine ⟨m,Finset.mem_filter.mpr ⟨hm, ?_⟩⟩
-  unfold weightedSupportDegree
+  unfold ubm
   exact hsup.symm
  let mm:=s.max' hs
  have hmm:mm∈s:=Finset.max'_mem s hs
@@ -498,19 +498,19 @@ theorem exists_max_index_weighted (p:Polynomial (Polynomial A)) (k:Nat)
  ·exact Or.inr hn0
  left
  have hnmem:n∈p.support:=Polynomial.mem_support_iff.mpr hn0
- have hnle:=coeffWeight_le_of_ne p k n hn0
+ have hnle:=ukg p k n hn0
  apply lt_of_le_of_ne hnle
  intro heq
  have hnS:n∈s:=by simp[s,hnmem,heq]
  have hnlemax:n≤mm:=Finset.le_max' s n hnS
  exact (Nat.not_le_of_lt hmn) hnlemax
-theorem weightedSupportDegree_mul_ge [IsDomain A]
+theorem uD1S [IsDomain A]
   (p q:Polynomial (Polynomial A)) (k:Nat) (hp:p≠0) (hq:q≠0):
-  weightedSupportDegree p k+weightedSupportDegree q k ≤
-   weightedSupportDegree (p*q) k:=by
+  ubm p k+ubm q k ≤
+   ubm (p*q) k:=by
  classical
- rcases exists_max_index_weighted p k hp with ⟨mp,hmp,hmpdeg,hmpmax⟩
- rcases exists_max_index_weighted q k hq with ⟨mq,hmq,hmqdeg,hmqmax⟩
+ rcases uAua p k hp with ⟨mp,hmp,hmpdeg,hmpmax⟩
+ rcases uAua q k hq with ⟨mq,hmq,hmqdeg,hmqmax⟩
  let N:=mp+mq
  let deg:=(p.coeff mp).natDegree+(q.coeff mq).natDegree
  let term:Nat × Nat→Polynomial A:=fun ij=> p.coeff ij.1*q.coeff ij.2
@@ -520,7 +520,7 @@ theorem weightedSupportDegree_mul_ge [IsDomain A]
  have hterm_mx:(term (mp,mq)).natDegree=deg:=by
   simpa [term,deg] using Polynomial.natDegree_mul hp0 hq0
  have hleaderWeight:deg+k*N =
-   weightedSupportDegree p k+weightedSupportDegree q k:=by
+   ubm p k+ubm q k:=by
   dsimp[deg,N]
   rw[Nat.mul_add]
   omega
@@ -543,7 +543,7 @@ theorem weightedSupportDegree_mul_ge [IsDomain A]
     ·right;simp[term,qj0]
     ·left
      have hnat:=Polynomial.natDegree_mul_le (p:=p.coeff i) (q:=q.coeff j)
-     have hqle:=coeffWeight_le_of_ne q k j qj0
+     have hqle:=ukg q k j qj0
      have hkidx:k*i+k*j=k*N:=by
       rw[← Nat.mul_add,hij]
      dsimp[term] at hnat ⊢
@@ -554,7 +554,7 @@ theorem weightedSupportDegree_mul_ge [IsDomain A]
     ·right;simp[term,pi0]
     ·left
      have hnat:=Polynomial.natDegree_mul_le (p:=p.coeff i) (q:=q.coeff j)
-     have hple:=coeffWeight_le_of_ne p k i pi0
+     have hple:=ukg p k i pi0
      have hkidx:k*i+k*j=k*N:=by
       rw[← Nat.mul_add,hij]
      dsimp[term] at hnat ⊢
@@ -583,22 +583,22 @@ theorem weightedSupportDegree_mul_ge [IsDomain A]
  have hprodcoeff:(p*q).coeff N≠0:=by
   rw[Polynomial.coeff_mul]
   exact hsum0
- have hle:=coeffWeight_le_of_ne (p*q) k N hprodcoeff
+ have hle:=ukg (p*q) k N hprodcoeff
  rw[hcoeff] at hle
  omega
-theorem weightedSupportDegree_mul [IsDomain A]
+theorem uwM [IsDomain A]
   (p q:Polynomial (Polynomial A)) (k:Nat) (hp:p≠0) (hq:q≠0):
-  weightedSupportDegree (p*q) k =
-   weightedSupportDegree p k+weightedSupportDegree q k:=
- le_antisymm (weightedSupportDegree_mul_le p q k hp hq)
-  (weightedSupportDegree_mul_ge p q k hp hq)
+  ubm (p*q) k =
+   ubm p k+ubm q k:=
+ le_antisymm (uAnX p q k hp hq)
+  (uD1S p q k hp hq)
 end Weighted
 namespace Weighted
 variable {A:Type*} [CommSemiring A]
-theorem weightedSupportDegree_lt_of_coeff_cap
+theorem uD1R
   (p:Polynomial (Polynomial A)) (k B:Nat) (hp:p≠0)
   (hcap: ∀ j a,(p.coeff j).coeff a≠0→a+k*j<B):
-  weightedSupportDegree p k<B:=by
+  ubm p k<B:=by
  classical
  have hB:0<B:=by
   obtain ⟨j,hj⟩:=(Polynomial.support_nonempty.mpr hp)
@@ -607,7 +607,7 @@ theorem weightedSupportDegree_lt_of_coeff_cap
    rw[Polynomial.coeff_natDegree]
    exact Polynomial.leadingCoeff_ne_zero.mpr hc
   exact lt_of_le_of_lt (Nat.zero_le _) (hcap j _ hlc)
- rw[weightedSupportDegree,Finset.sup_lt_iff hB]
+ rw[ubm,Finset.sup_lt_iff hB]
  intro j hj
  have hc:p.coeff j≠0:=Polynomial.mem_support_iff.mp hj
  have hlc:(p.coeff j).coeff (p.coeff j).natDegree≠0:=by
@@ -620,7 +620,7 @@ variable {F:Type*} [Field F]
 end Weighted
 namespace YZ
 variable {F:Type*} [CommSemiring F]
-lemma natDegree_sum_le_of_forall {α:Type*} (s:Finset α)
+lemma uCZO {α:Type*} (s:Finset α)
   (f:α→Polynomial F) (n:ℕ) (h: ∀ a∈s,(f a).natDegree≤n):
   (∑ a∈s,f a).natDegree≤n:=by
  letI:=Classical.decEq α
@@ -630,7 +630,7 @@ lemma natDegree_sum_le_of_forall {α:Type*} (s:Finset α)
    rw[Finset.sum_insert ha]
    exact (Polynomial.natDegree_add_le _ _).trans
     (max_le (h a (by simp)) (ih (fun b hb=> h b (by simp[hb]))))
-theorem degreeX_sum_le_of_forall {α:Type*} (s:Finset α)
+theorem uAs1 {α:Type*} (s:Finset α)
   (f:α→Polynomial (Polynomial F)) (n:ℕ) (h: ∀ a∈s,Polynomial.Bivariate.degreeX (f a)≤n):
   Polynomial.Bivariate.degreeX (∑ a∈s,f a)≤n:=by
  classical
@@ -639,15 +639,15 @@ theorem degreeX_sum_le_of_forall {α:Type*} (s:Finset α)
  intro i hi
  have heq:(∑ a∈s,f a).coeff i = ∑ a∈s,(f a).coeff i:=by simp
  rw[heq]
- exact natDegree_sum_le_of_forall _ _ _ (fun a ha=>
+ exact uCZO _ _ _ (fun a ha=>
   (Polynomial.Bivariate.coeff_natDegree_le_degreeX (f a) i).trans (h a ha))
-theorem degreeX_sum_eq_of_unique {α:Type*} [DecidableEq α] {s:Finset α}
+theorem uBks {α:Type*} [DecidableEq α] {s:Finset α}
   {f:α→Polynomial (Polynomial F)} {deg:ℕ} (mx:α) (hmx:mx∈s)
   (hfmx:f mx≠0) (hdeg:Polynomial.Bivariate.degreeX (f mx)=deg)
   (hother: ∀ y∈s,y≠mx →
    Polynomial.Bivariate.degreeX (f y)<deg∨f y=0):
   Polynomial.Bivariate.degreeX (∑ y∈s,f y)=deg:=by
- have hle:=degreeX_sum_le_of_forall s f deg (by
+ have hle:=uAs1 s f deg (by
   intro y hy
   by_cases h:y=mx
   ·subst y;exact hdeg.le
@@ -668,19 +668,19 @@ theorem degreeX_sum_eq_of_unique {α:Type*} [DecidableEq α] {s:Finset α}
    ·right;simp[hz]
  apply le_antisymm hle
   ((by rw[← hcoeff];exact Polynomial.Bivariate.coeff_natDegree_le_degreeX _ r))
-noncomputable def yzSupportDegree (p:Polynomial (Polynomial (Polynomial F))) (k:Nat):Nat:=
+noncomputable def uiM (p:Polynomial (Polynomial (Polynomial F))) (k:Nat):Nat:=
  p.support.sup fun j=> Polynomial.Bivariate.degreeX (p.coeff j)+k*j
-theorem coeffWeight_le_of_ne (p:Polynomial (Polynomial (Polynomial F))) (k j:Nat)
+theorem ukg (p:Polynomial (Polynomial (Polynomial F))) (k j:Nat)
   (hj:p.coeff j≠0):
-  Polynomial.Bivariate.degreeX (p.coeff j)+k*j≤yzSupportDegree p k:=by
+  Polynomial.Bivariate.degreeX (p.coeff j)+k*j≤uiM p k:=by
  classical
- unfold yzSupportDegree
+ unfold uiM
  exact Finset.le_sup (f:=fun i=> Polynomial.Bivariate.degreeX (p.coeff i)+k*i)
   (Polynomial.mem_support_iff.mpr hj)
-theorem yzSupportDegree_mul_le [IsDomain F]
+theorem uD13 [IsDomain F]
   (p q:Polynomial (Polynomial (Polynomial F))) (k:Nat) (hp:p≠0) (hq:q≠0):
-  yzSupportDegree (p*q) k ≤
-   yzSupportDegree p k+yzSupportDegree q k:=by
+  uiM (p*q) k ≤
+   uiM p k+uiM q k:=by
  classical
  change (p*q).support.sup
   (fun n=> Polynomial.Bivariate.degreeX ((p*q).coeff n)+k*n)≤_
@@ -691,27 +691,27 @@ theorem yzSupportDegree_mul_le [IsDomain F]
   rw[Polynomial.natDegree_mul hp hq] at h
   exact h
  have hpdeg:Polynomial.Bivariate.degreeX (p.coeff p.natDegree)+k*p.natDegree ≤
-   yzSupportDegree p k:=
-  coeffWeight_le_of_ne p k p.natDegree (by rw[Polynomial.coeff_natDegree];exact Polynomial.leadingCoeff_ne_zero.mpr hp)
+   uiM p k:=
+  ukg p k p.natDegree (by rw[Polynomial.coeff_natDegree];exact Polynomial.leadingCoeff_ne_zero.mpr hp)
  have hqdeg:Polynomial.Bivariate.degreeX (q.coeff q.natDegree)+k*q.natDegree ≤
-   yzSupportDegree q k:=
-  coeffWeight_le_of_ne q k q.natDegree (by rw[Polynomial.coeff_natDegree];exact Polynomial.leadingCoeff_ne_zero.mpr hq)
- have hkn:k*n≤yzSupportDegree p k+yzSupportDegree q k:=by
+   uiM q k:=
+  ukg q k q.natDegree (by rw[Polynomial.coeff_natDegree];exact Polynomial.leadingCoeff_ne_zero.mpr hq)
+ have hkn:k*n≤uiM p k+uiM q k:=by
   calc
    k*n≤k*(p.natDegree+q.natDegree):=Nat.mul_le_mul_left k hnle
    _=k*p.natDegree+k*q.natDegree:=Nat.mul_add _ _ _
-   _≤yzSupportDegree p k+yzSupportDegree q k:=by
+   _≤uiM p k+uiM q k:=by
     apply Nat.add_le_add
     ·exact (Nat.le_add_left _ _).trans hpdeg
     ·exact (Nat.le_add_left _ _).trans hqdeg
  rw[Polynomial.coeff_mul]
- have hsum:=degreeX_sum_le_of_forall
+ have hsum:=uAs1
   (s:=Finset.antidiagonal n)
   (f:=fun ij:Nat × Nat=> p.coeff ij.1*q.coeff ij.2)
-  (n:=yzSupportDegree p k+yzSupportDegree q k-k*n)
+  (n:=uiM p k+uiM q k-k*n)
  have hterm: ∀ ij∈Finset.antidiagonal n,
    Polynomial.Bivariate.degreeX (p.coeff ij.1*q.coeff ij.2) ≤
-    yzSupportDegree p k+yzSupportDegree q k-k*n:=by
+    uiM p k+uiM q k-k*n:=by
   intro ij hij
   by_cases hpij:p.coeff ij.1=0
   ·rw[hpij,zero_mul]
@@ -722,29 +722,29 @@ theorem yzSupportDegree_mul_le [IsDomain F]
    change 0≤_
    omega
   have hsumidx:ij.1+ij.2=n:=by simpa [Finset.mem_antidiagonal] using hij
-  have hpw:=coeffWeight_le_of_ne p k ij.1 hpij
-  have hqw:=coeffWeight_le_of_ne q k ij.2 hqij
+  have hpw:=ukg p k ij.1 hpij
+  have hqw:=ukg q k ij.2 hqij
   have hm:=Polynomial.Bivariate.degreeX_mul_le (p.coeff ij.1) (q.coeff ij.2)
   have hkidx:k*ij.1+k*ij.2=k*n:=by
    rw[← Nat.mul_add,hsumidx]
   omega
  have hdeg:=hsum hterm
  omega
-theorem exists_max_index_yz (p:Polynomial (Polynomial (Polynomial F))) (k:Nat)
+theorem uAub (p:Polynomial (Polynomial (Polynomial F))) (k:Nat)
   (hp:p≠0):
   ∃ m∈p.support,
-   Polynomial.Bivariate.degreeX (p.coeff m)+k*m=yzSupportDegree p k ∧
+   Polynomial.Bivariate.degreeX (p.coeff m)+k*m=uiM p k ∧
    ∀ n,m<n →
-    Polynomial.Bivariate.degreeX (p.coeff n)+k*n<yzSupportDegree p k∨p.coeff n=0:=by
+    Polynomial.Bivariate.degreeX (p.coeff n)+k*n<uiM p k∨p.coeff n=0:=by
  classical
  let s:Finset Nat:=p.support.filter fun n=>
-  Polynomial.Bivariate.degreeX (p.coeff n)+k*n=yzSupportDegree p k
+  Polynomial.Bivariate.degreeX (p.coeff n)+k*n=uiM p k
  have hs:s.Nonempty:=by
   have hsupp:p.support.Nonempty:=(Polynomial.support_nonempty).2 hp
   obtain ⟨m,hm,hsup⟩:=Finset.exists_mem_eq_sup (s:=p.support) hsupp
    (fun n=> Polynomial.Bivariate.degreeX (p.coeff n)+k*n)
   refine ⟨m,Finset.mem_filter.mpr ⟨hm, ?_⟩⟩
-  unfold yzSupportDegree
+  unfold uiM
   exact hsup.symm
  let mm:=s.max' hs
  have hmm:mm∈s:=Finset.max'_mem s hs
@@ -754,19 +754,19 @@ theorem exists_max_index_yz (p:Polynomial (Polynomial (Polynomial F))) (k:Nat)
  ·exact Or.inr hn0
  left
  have hnmem:n∈p.support:=Polynomial.mem_support_iff.mpr hn0
- have hnle:=coeffWeight_le_of_ne p k n hn0
+ have hnle:=ukg p k n hn0
  apply lt_of_le_of_ne hnle
  intro heq
  have hnS:n∈s:=by simp[s,hnmem,heq]
  have hnlemax:n≤mm:=Finset.le_max' s n hnS
  exact (Nat.not_le_of_lt hmn) hnlemax
-theorem yzSupportDegree_mul_ge [IsDomain F]
+theorem uD12 [IsDomain F]
   (p q:Polynomial (Polynomial (Polynomial F))) (k:Nat) (hp:p≠0) (hq:q≠0):
-  yzSupportDegree p k+yzSupportDegree q k ≤
-   yzSupportDegree (p*q) k:=by
+  uiM p k+uiM q k ≤
+   uiM (p*q) k:=by
  classical
- rcases exists_max_index_yz p k hp with ⟨mp,hmp,hmpdeg,hmpmax⟩
- rcases exists_max_index_yz q k hq with ⟨mq,hmq,hmqdeg,hmqmax⟩
+ rcases uAub p k hp with ⟨mp,hmp,hmpdeg,hmpmax⟩
+ rcases uAub q k hq with ⟨mq,hmq,hmqdeg,hmqmax⟩
  let N:=mp+mq
  let deg:=Polynomial.Bivariate.degreeX (p.coeff mp)+Polynomial.Bivariate.degreeX (q.coeff mq)
  let term:Nat × Nat→Polynomial (Polynomial F):=fun ij=> p.coeff ij.1*q.coeff ij.2
@@ -776,7 +776,7 @@ theorem yzSupportDegree_mul_ge [IsDomain F]
  have hterm_mx:Polynomial.Bivariate.degreeX (term (mp,mq))=deg:=by
   simpa [term,deg] using Polynomial.Bivariate.degreeX_mul _ _ hp0 hq0
  have hleaderWeight:deg+k*N =
-   yzSupportDegree p k+yzSupportDegree q k:=by
+   uiM p k+uiM q k:=by
   dsimp[deg,N]
   rw[Nat.mul_add]
   omega
@@ -799,7 +799,7 @@ theorem yzSupportDegree_mul_ge [IsDomain F]
     ·right;simp[term,qj0]
     ·left
      have hnat:=Polynomial.Bivariate.degreeX_mul_le (p.coeff i) (q.coeff j)
-     have hqle:=coeffWeight_le_of_ne q k j qj0
+     have hqle:=ukg q k j qj0
      have hkidx:k*i+k*j=k*N:=by
       rw[← Nat.mul_add,hij]
      dsimp[term] at hnat ⊢
@@ -810,14 +810,14 @@ theorem yzSupportDegree_mul_ge [IsDomain F]
     ·right;simp[term,pi0]
     ·left
      have hnat:=Polynomial.Bivariate.degreeX_mul_le (p.coeff i) (q.coeff j)
-     have hple:=coeffWeight_le_of_ne p k i pi0
+     have hple:=ukg p k i pi0
      have hkidx:k*i+k*j=k*N:=by
       rw[← Nat.mul_add,hij]
      dsimp[term] at hnat ⊢
      omega
    ·right;simp[term,hj0]
  have hsum:Polynomial.Bivariate.degreeX (∑ y∈Finset.antidiagonal N,term y)=deg:=
-  degreeX_sum_eq_of_unique
+  uBks
    (mx:=(mp,mq)) hmx (mul_ne_zero hp0 hq0) hterm_mx hterm_other
  have hcoeff:Polynomial.Bivariate.degreeX ((p*q).coeff N)=deg:=by
   rw[Polynomial.coeff_mul]
@@ -840,33 +840,33 @@ theorem yzSupportDegree_mul_ge [IsDomain F]
  have hprodcoeff:(p*q).coeff N≠0:=by
   rw[Polynomial.coeff_mul]
   exact hsum0
- have hle:=coeffWeight_le_of_ne (p*q) k N hprodcoeff
+ have hle:=ukg (p*q) k N hprodcoeff
  rw[hcoeff] at hle
  omega
-theorem yzSupportDegree_mul [IsDomain F]
+theorem uBQS [IsDomain F]
   (p q:Polynomial (Polynomial (Polynomial F))) (k:Nat) (hp:p≠0) (hq:q≠0):
-  yzSupportDegree (p*q) k =
-   yzSupportDegree p k+yzSupportDegree q k:=
- le_antisymm (yzSupportDegree_mul_le p q k hp hq)
-  (yzSupportDegree_mul_ge p q k hp hq)
+  uiM (p*q) k =
+   uiM p k+uiM q k:=
+ le_antisymm (uD13 p q k hp hq)
+  (uD12 p q k hp hq)
 end YZ
 namespace YZ
 variable {F:Type*} [CommSemiring F]
 end YZ
-end P64Caps
-namespace P64Cofactor
-open Polynomial P64LineOrder BCHKSSubstitutionVanish
+end ucT
+namespace uiw
+open Polynomial ucV BCHKSSubstitutionVanish
 variable {F ι:Type*} [Field F]
 noncomputable def triEvalHom (z:F) (P:F[X]):
   Polynomial (Polynomial (Polynomial F)) →+* F[X]:=
  (Polynomial.evalRingHom P).comp
   (Polynomial.mapRingHom (Polynomial.mapRingHom (Polynomial.evalRingHom z)))
-lemma triEvalHom_apply (z:F) (P:F[X]) (G:Polynomial (Polynomial (Polynomial F))):
+lemma uAP2 (z:F) (P:F[X]) (G:Polynomial (Polynomial (Polynomial F))):
   triEvalHom z P G=triEval G z P:=rfl
-lemma triEval_mul (z:F) (P:F[X]) (G H:Polynomial (Polynomial (Polynomial F))):
+lemma u89 (z:F) (P:F[X]) (G H:Polynomial (Polynomial (Polynomial F))):
   triEval (G*H) z P=triEval G z P*triEval H z P:=by
- simp only[← triEvalHom_apply,map_mul]
-theorem sum_rootMultiplicity_le_natDegree [DecidableEq F] (f:F[X]) (ω:ι ↪ F)
+ simp only[← uAP2,map_mul]
+theorem uzU [DecidableEq F] (f:F[X]) (ω:ι ↪ F)
   (A:Finset ι): ∑ i∈A,f.rootMultiplicity (ω i)≤f.natDegree:=by
  classical
  let xs:Finset F:=A.map ω
@@ -889,35 +889,35 @@ theorem sum_rootMultiplicity_le_natDegree [DecidableEq F] (f:F[X]) (ω:ι ↪ F)
   _≤f.roots.card:=hselected
   _≤f.natDegree:=card_roots' f
 section Weighted
-open P64Caps.Weighted
-lemma weightedSupportDegree_pow (R:Polynomial (Polynomial (Polynomial F))) (hR:R≠0)
-  (k a:ℕ):weightedSupportDegree (R^a) k=a*weightedSupportDegree R k:=by
+open ucT.Weighted
+lemma uAnY (R:Polynomial (Polynomial (Polynomial F))) (hR:R≠0)
+  (k a:ℕ):ubm (R^a) k=a*ubm R k:=by
  induction a with
  | zero=>
    rw[pow_zero,zero_mul,← C_1]
-   unfold weightedSupportDegree
+   unfold ubm
    rw[support_C one_ne_zero]
    simp
  | succ a ih=>
-   rw[pow_succ,weightedSupportDegree_mul _ _ _ (pow_ne_zero a hR) hR,ih]
+   rw[pow_succ,uwM _ _ _ (pow_ne_zero a hR) hR,ih]
    ring
-lemma natDegree_mul_le_weightedSupportDegree (R:Polynomial (Polynomial (Polynomial F)))
-  (hR:R≠0) (k:ℕ):k*R.natDegree≤weightedSupportDegree R k:=by
- have h:=coeffWeight_le_of_ne R k R.natDegree (by
+lemma uA9R (R:Polynomial (Polynomial (Polynomial F)))
+  (hR:R≠0) (k:ℕ):k*R.natDegree≤ubm R k:=by
+ have h:=ukg R k R.natDegree (by
   rw[coeff_natDegree];exact leadingCoeff_ne_zero.mpr hR)
  omega
-lemma natDegree_triEval_le (G:Polynomial (Polynomial (Polynomial F))) (z:F) (P:F[X])
+lemma uA9S (G:Polynomial (Polynomial (Polynomial F))) (z:F) (P:F[X])
   (k:ℕ) (hP:P.natDegree≤k):
-  (triEval G z P).natDegree≤weightedSupportDegree G k:=by
- apply triEval_natDegree_le_of_weighted_X_cap G z P k _ hP
+  (triEval G z P).natDegree≤ubm G k:=by
+ apply uAm3 G z P k _ hP
  intro j a ha
  have hj:G.coeff j≠0:=fun h=> ha (by simp[h])
- have h1:=coeffWeight_le_of_ne G k j hj
+ have h1:=ukg G k j hj
  have h2:a≤(G.coeff j).natDegree:=le_natDegree_of_ne_zero ha
  omega
 end Weighted
-open P64Caps.Weighted
-theorem exists_normalizedFactor_triEval_eq_zero [DecidableEq F] [NormalizationMonoid F]
+open ucT.Weighted
+theorem uAud [DecidableEq F] [NormalizationMonoid F]
   (G:Polynomial (Polynomial (Polynomial F))) (hG:G≠0) (z:F) (P:F[X])
   (h0:triEval G z P=0):
   ∃ p∈UniqueFactorizationMonoid.normalizedFactors G,triEval p z P=0:=by
@@ -927,13 +927,15 @@ theorem exists_normalizedFactor_triEval_eq_zero [DecidableEq F] [NormalizationMo
  have hprod:triEvalHom z P (UniqueFactorizationMonoid.normalizedFactors G).prod=0:=by
   have:triEvalHom z P G=0:=h0
   rw[← hu,map_mul] at this
-  rcases mul_eq_zero.mp this with h | h;exact h;exact absurd h ((u.isUnit.map (triEvalHom z P)).ne_zero)
+  rcases mul_eq_zero.mp this with h | h
+  ·exact h
+  ·exact absurd h ((u.isUnit.map (triEvalHom z P)).ne_zero)
  rw[map_multiset_prod,Multiset.prod_eq_zero_iff] at hprod
  obtain ⟨q,hq,hq0⟩:=Multiset.mem_map.mp hprod
  exact ⟨q,hq,hq0⟩
-end P64Cofactor
-namespace P64Charging
-open Polynomial P64LineOrder BCHKSSubstitutionVanish P64Cofactor
+end uiw
+namespace usk
+open Polynomial ucV BCHKSSubstitutionVanish uiw
 variable {F:Type*} [Field F] [DecidableEq F] [NormalizationMonoid F]
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
 noncomputable abbrev factors (Q:Tri):Finset Tri:=
@@ -946,14 +948,14 @@ noncomputable def casePair (Q:Tri) (S:Finset F) (P:F→F[X]):Finset F:=
 noncomputable def caseSingle (Q:Tri) (S:Finset F) (P:F→F[X]) (R:Tri):Finset F:=
  S.filter fun z=> specializeZ Q z≠0∧triEval R z (P z)=0 ∧
   ∀ R'∈factors Q,triEval R' z (P z)=0→R'=R
-theorem subset_cover (Q:Tri) (hQ:Q≠0) (S:Finset F) (P:F→F[X])
+theorem uDgy (Q:Tri) (hQ:Q≠0) (S:Finset F) (P:F→F[X])
   (hbad: ∀ z∈S,triEval Q z (P z)=0):
   S ⊆ caseY0 Q S ∪ casePair Q S P ∪ (factors Q).biUnion (caseSingle Q S P):=by
  classical
  intro z hz
  by_cases hY0:specializeZ Q z=0
  ·simp[caseY0,hz,hY0]
- obtain ⟨R,hR,hR0⟩:=exists_normalizedFactor_triEval_eq_zero Q hQ z (P z) (hbad z hz)
+ obtain ⟨R,hR,hR0⟩:=uAud Q hQ z (P z) (hbad z hz)
  by_cases hpair: ∃ R'∈factors Q,R'≠R∧triEval R' z (P z)=0
  ·obtain ⟨R',hR',hne,hR'0⟩:=hpair
   apply Finset.mem_union_left
@@ -968,14 +970,14 @@ theorem subset_cover (Q:Tri) (hQ:Q≠0) (S:Finset F) (P:F→F[X])
   refine ⟨hz,hY0,hR0,fun R' hR' h0=> ?_⟩
   by_contra hne
   exact hpair R' hR' hne h0
-theorem card_le_cover (Q:Tri) (hQ:Q≠0) (S:Finset F) (P:F→F[X])
+theorem uBXV (Q:Tri) (hQ:Q≠0) (S:Finset F) (P:F→F[X])
   (hbad: ∀ z∈S,triEval Q z (P z)=0):
   S.card≤(caseY0 Q S).card+(casePair Q S P).card +
    ∑ R∈factors Q,(caseSingle Q S P R).card:=by
  classical
  calc
   S.card≤(caseY0 Q S ∪ casePair Q S P ∪ (factors Q).biUnion (caseSingle Q S P)).card:=
-    Finset.card_le_card (subset_cover Q hQ S P hbad)
+    Finset.card_le_card (uDgy Q hQ S P hbad)
   _≤(caseY0 Q S ∪ casePair Q S P).card+((factors Q).biUnion (caseSingle Q S P)).card:=
     Finset.card_union_le _ _
   _≤(caseY0 Q S).card+(casePair Q S P).card +
@@ -983,11 +985,11 @@ theorem card_le_cover (Q:Tri) (hQ:Q≠0) (S:Finset F) (P:F→F[X])
     gcongr
     ·exact Finset.card_union_le _ _
     ·exact Finset.card_biUnion_le
-noncomputable def specializeZHom (z:F):Tri →+* Polynomial (Polynomial F):=
+noncomputable def uDdA (z:F):Tri →+* Polynomial (Polynomial F):=
  Polynomial.mapRingHom (Polynomial.mapRingHom (Polynomial.evalRingHom z))
 omit [DecidableEq F] [NormalizationMonoid F] in
-lemma specializeZHom_apply (z:F) (G:Tri):specializeZHom z G=specializeZ G z:=rfl
-theorem caseSingle_eq_empty_of_natDegree_eq_zero (Q:Tri) (S:Finset F) (P:F→F[X])
+lemma uAXQ (z:F) (G:Tri):uDdA z G=specializeZ G z:=rfl
+theorem uBXf (Q:Tri) (S:Finset F) (P:F→F[X])
   (R:Tri) (hR:R∈factors Q) (h0:R.natDegree=0):caseSingle Q S P R = ∅ :=by
  classical
  apply Finset.eq_empty_of_forall_notMem
@@ -1006,8 +1008,8 @@ theorem caseSingle_eq_empty_of_natDegree_eq_zero (Q:Tri) (S:Finset F) (P:F→F[X
  have hdvd:R∣Q:=UniqueFactorizationMonoid.dvd_of_mem_normalizedFactors (α:=Tri)
   (Multiset.mem_toFinset.mp hR)
  obtain ⟨c,hc⟩:=hdvd
- rw[hc,← specializeZHom_apply,map_mul,specializeZHom_apply,hspec,zero_mul]
-theorem sum_factors_le (φ:Tri→ℕ) (hφ: ∀ G H:Tri,G≠0→H≠0→φ (G*H)=φ G+φ H)
+ rw[hc,← uAXQ,map_mul,uAXQ,hspec,zero_mul]
+theorem uAmY (φ:Tri→ℕ) (hφ: ∀ G H:Tri,G≠0→H≠0→φ (G*H)=φ G+φ H)
   (Q:Tri) (hQ:Q≠0): ∑ R∈factors Q,φ R≤φ Q:=by
  classical
  have hne: ∀ R∈factors Q,R≠0:=fun R hR=>
@@ -1036,13 +1038,13 @@ theorem sum_factors_le (φ:Tri→ℕ) (hφ: ∀ G H:Tri,G≠0→H≠0→φ (G*H)
   conv_lhs=> rw[hc]
   rw[hφ _ _ hp0 hc0,hpφ]
  omega
-theorem sum_natDegree_le (Q:Tri) (hQ:Q≠0):
+theorem uAmb (Q:Tri) (hQ:Q≠0):
   ∑ R∈factors Q,R.natDegree≤Q.natDegree:=
- sum_factors_le _ (fun _ _ hG hH=> natDegree_mul hG hH) Q hQ
-theorem sum_weighted_le (Q:Tri) (hQ:Q≠0) (k:ℕ):
-  ∑ R∈factors Q,P64Caps.Weighted.weightedSupportDegree R k ≤
-   P64Caps.Weighted.weightedSupportDegree Q k:=
- sum_factors_le _ (fun G H hG hH=> P64Caps.Weighted.weightedSupportDegree_mul G H k hG hH) Q hQ
+ uAmY _ (fun _ _ hG hH=> natDegree_mul hG hH) Q hQ
+theorem uDhC (Q:Tri) (hQ:Q≠0) (k:ℕ):
+  ∑ R∈factors Q,ucT.Weighted.ubm R k ≤
+   ucT.Weighted.ubm Q k:=
+ uAmY _ (fun G H hG hH=> ucT.Weighted.uwM G H k hG hH) Q hQ
 theorem sum_yz_le (Q:Tri) (hQ:Q≠0) (k:ℕ):
-  ∑ R∈factors Q,P64Caps.YZ.yzSupportDegree R k≤P64Caps.YZ.yzSupportDegree Q k:=
- sum_factors_le _ (fun G H hG hH=> P64Caps.YZ.yzSupportDegree_mul G H k hG hH) Q hQ
+  ∑ R∈factors Q,ucT.YZ.uiM R k≤ucT.YZ.uiM Q k:=
+ uAmY _ (fun G H hG hH=> ucT.YZ.uBQS G H k hG hH) Q hQ

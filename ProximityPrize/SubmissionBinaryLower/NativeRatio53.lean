@@ -1,8 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionNormalized6432
-set_option linter.all false
 set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
+set_option linter.all false
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ucs
+open Polynomial ubl ubY ucB
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxHeartbeats 2800000
@@ -18,39 +18,39 @@ attribute [local irreducible] Ndom
 private noncomputable def support (u:G):Finset L:=
  (ratModel u).num.roots.toFinset∪(ratModel u).denom.roots.toFinset
 local notation "∂" => rationalDerivative
-private theorem all_even53 {u:G} (un:u≠0) (ev:∀ x:L,ord x u%2=0) : ∂ u=0:=by
+private theorem uBTT {u:G} (un:u≠0) (ev:∀ x:L,ord x u%2=0) : ∂ u=0:=by
  by_contra bad
  let s:=support u∪support (∂ u)
  have h (v:G) (hc:support v⊆s):(∑ x∈s,ord x v)=spatialDegree v:=
-  sum_ord_eq_intDegree v s (Finset.subset_union_left.trans hc) (Finset.subset_union_right.trans hc)
+  ujp v s (Finset.subset_union_left.trans hc) (Finset.subset_union_right.trans hc)
  have cmp:spatialDegree u ≤ spatialDegree (∂ u):=by
   rw[←h u Finset.subset_union_left,←h (∂ u) Finset.subset_union_right]
   apply Finset.sum_le_sum
   intro x _
-  simpa only [ev x,sub_zero] using rational_derivative_lower_order x un bad
- have drop:=rational_derivative_spatial_degree_le u bad
+  simpa only [ev x,sub_zero] using ugV x un bad
+ have drop:=ujh u bad
  omega
-def secondCap53 (flag:Bool) (n:ℤ):ℤ:=if flag then n/4 else 0
-def secondPoint53 (flag:Bool) (R T w:ℤ):Prop:=
+def uAWv (flag:Bool) (n:ℤ):ℤ:=if flag then n/4 else 0
+def uAlb (flag:Bool) (R T w:ℤ):Prop:=
  if flag then ∃ u:ℤ,2*u=R-T∧T+u-u%2≤w else (R-T)%4=0
-theorem ratio53 {D:KerD45Data} {s:KerD45Syzygy D}
+theorem uDFu {D:ubN} {s:ubh D}
   {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
   (Rn:R≠0) (Tn:T≠0)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (t:Route) (ev:A.P=0→t=.quotient→∀ x:L,(ord x (ext R)+ord x (ext T))%2=0):
   ∃ (flag:Bool) (w:G),w≠0 ∧
-   spatialDegree w≤secondCap53 flag ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T) ∧
-   (A.P=0→t=.quotient→∀ x:L,secondPoint53 flag (ord x (ext R)) (ord x (ext T)) (ord x w)):=by
+   spatialDegree w≤uAWv flag ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T) ∧
+   (A.P=0→t=.quotient→∀ x:L,uAlb flag (ord x (ext R)) (ord x (ext T)) (ord x w)):=by
  by_cases pass:A.P=0∧t=.quotient
  ·have rn:=(_root_.map_ne_zero ext).mpr Rn
   have tn:=(_root_.map_ne_zero ext).mpr Tn
   have flat:∂ (ext R*ext T)=0:=by
-   apply all_even53 (mul_ne_zero rn tn)
+   apply uBTT (mul_ne_zero rn tn)
    intro x
    rw[ord_mul x rn tn]
    exact ev pass.1 pass.2 x
-  obtain ⟨U,ue⟩:=ratio_square_of_flat_product (ext R) (ext T) tn flat
+  obtain ⟨U,ue⟩:=uAk4 (ext R) (ext T) tn flat
   have un:U≠0:=fun z=>div_ne_zero rn tn (by rw[←ue,z,zero_pow (by decide)])
   have eo (x:L):ord x (ext R)-ord x (ext T)=2*ord x U:=by
    rw[←ord_div x rn tn,←ue,ord_pow x un]
@@ -58,25 +58,25 @@ theorem ratio53 {D:KerD45Data} {s:KerD45Syzygy D}
   by_cases du:∂ U=0
   ·refine ⟨false,1,one_ne_zero,?_,fun _ _ x=>?_⟩
    ·change spatialDegree (1:G)≤0
-    exact le_of_eq (by simpa using spatialDegree_pow (one_ne_zero:(1:G)≠0) 0)
+    exact le_of_eq (by simpa using udA (one_ne_zero:(1:G)≠0) 0)
    ·change (ord x (ext R)-ord x (ext T))%4=0
     have u2:=flat_order un du x
     rw[eo]
     clear * - u2
     omega
-  obtain ⟨td,rd⟩:=A.quartic_infinity Tn norm
+  obtain ⟨td,rd⟩:=A.u2l Tn norm
   have tl:4*spatialDegree (ext T)≤NativeAlphaData.bound4 D s-2097152:=by
-   rwa [spatialDegree_extend jK _ Tn]
+   rwa [uec jK _ Tn]
   have rl:ext R+ext (planeMap A.nu)*ext T=0 ∨
     4*spatialDegree (ext R+ext (planeMap A.nu)*ext T)≤NativeAlphaData.bound4 D s-2097152:=by
    rw[←map_mul,←map_add]
    by_cases zero:R+planeMap A.nu*T=0
    ·left;rw[zero,map_zero]
    right
-   rw[spatialDegree_extend jK _ zero]
+   rw[uec jK _ zero]
    exact rd.resolve_left zero
-  have hb:=square_degree39 (ext R) (ext T) (ext (planeMap A.nu)) U _ tn tl rl (nu_split39 A) ue.symm du
-  rw[spatialDegree_extend jK _ Tn] at hb
+  have hb:=uBOO (ext R) (ext T) (ext (planeMap A.nu)) U _ tn tl rl (uABQ A) ue.symm du
+  rw[uec jK _ Tn] at hb
   refine ⟨true,ext T*∂ U,mul_ne_zero tn du,?_,fun _ _ x=>?_⟩
   ·change _≤((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)/4
    clear * - hb
@@ -84,9 +84,9 @@ theorem ratio53 {D:KerD45Data} {s:KerD45Syzygy D}
   ·change ∃ u:ℤ,2*u=ord x (ext R)-ord x (ext T)∧ord x (ext T)+u-u%2≤ord x (ext T*∂ U)
    refine ⟨ord x U,(eo x).symm,?_⟩
    rw[ord_mul x tn du]
-   have h:=rational_derivative_lower_order x un du
+   have h:=ugV x un du
    clear * - h
    omega
  ·refine ⟨false,1,one_ne_zero,?_,fun he ht=> False.elim (pass ⟨he,ht⟩)⟩
   change spatialDegree (1:G)≤0
-  exact le_of_eq (by simpa using spatialDegree_pow (one_ne_zero:(1:G)≠0) 0)
+  exact le_of_eq (by simpa using udA (one_ne_zero:(1:G)≠0) 0)

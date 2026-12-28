@@ -1,19 +1,19 @@
 import ProximityPrize.SubmissionBinaryLower.NarrowStart67
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 5200
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
-open Polynomial B6444Field
+namespace ProximityPrize.SubmissionBinaryLower.ucG
+open Polynomial ucw
 open scoped BigOperators Classical
 noncomputable section
 
 section RectAndAxis61
 variable {F : Type} [Field F] {S : Source F} {P D : ℕ} {h l p : F[X]}
 
-private theorem outer61 {m : ℕ} (hn : h ≠ 0) (v : Fin (m + 1) → F[X])
+private theorem uCdO {m : ℕ} (hn : h ≠ 0) (v : Fin (m + 1) → F[X])
     (cap : ∀ i, (v i).natDegree < h.natDegree) (z : (∑ i, h ^ i.val * v i) = 0) :
     ∀ i, v i = 0 := by
   intro i
@@ -42,7 +42,7 @@ private theorem outer61 {m : ℕ} (hn : h ≠ 0) (v : Fin (m + 1) → F[X])
     omega
   · simp
 
-theorem Frame.hiAxis61 (f : Frame S P D h l p) (hd : h.natDegree = D) (_hp : 0 < D) (c : ℕ)
+theorem Frame.u4e (f : Frame S P D h l p) (hd : h.natDegree = D) (_hp : 0 < D) (c : ℕ)
     (cc : max S.e.natDegree p.natDegree ≤ c) :
     Packed S 1 0 c (1 : F[X]) ∧ Packed S 1 0 c h := by
   have e0 : Packed S 1 0 c (1 : F[X]) := by
@@ -63,13 +63,13 @@ theorem Frame.hiAxis61 (f : Frame S P D h l p) (hd : h.natDegree = D) (_hp : 0 <
     linear_combination hJ
   exact ⟨e0, e1⟩
 
-theorem Frame.rectHiInner61 (f : Frame S P D h l p) (hd : h.natDegree = D)
+theorem Frame.uDGl (f : Frame S P D h l p) (hd : h.natDegree = D)
     (m n k c r M : ℕ) (cc : max S.e.natDegree p.natDegree ≤ c)
     (dk : k < D) (du : m * D + k < S.U.natDegree)
     (pos : 0 < r) (low : r ≤ P) (high : m * D + n * S.U.natDegree + k < (M + 1) * r)
     (count : (m * c + k + 1) * r < (m + 1) * (n + 1) * (k + 1)) : Cut S M := by
   have hn : h ≠ 0 := by intro z; rw [z, natDegree_zero] at hd; omega
-  obtain ⟨e0, e1⟩ := f.hiAxis61 hd (by omega) c cc
+  obtain ⟨e0, e1⟩ := f.u4e hd (by omega) c cc
   obtain ⟨_, _, pu, pv⟩ := f.pack (le_refl _)
   have dv : (S.e ^ S.ℓ).natDegree ≤ S.U.natDegree := by rw [natDegree_pow, f.len, f.top]; omega
   let v := S.e ^ S.ℓ
@@ -140,12 +140,12 @@ theorem Frame.rectHiInner61 (f : Frame S P D h l p) (hd : h.natDegree = D)
       unfold B
       ring
     rw [← rev] at eq0
-    have zrev := Pole53.layers f.un f.redU n (fun j => W (Fin.rev j))
+    have zrev := uk4.layers f.un f.redU n (fun j => W (Fin.rev j))
       (fun j => pass (Fin.rev j)) eq0
     have zW : ∀ j, W j = 0 := fun j => by simpa [Fin.rev_rev] using zrev (Fin.rev j)
     apply ne
     funext ⟨j, i, t⟩
-    have zi := outer61 hn (rrow j) (fun a => (row_deg _).trans_lt (by rwa [hd])) (zW j) i
+    have zi := uCdO hn (rrow j) (fun a => (row_deg _).trans_lt (by rwa [hd])) (zW j) i
     exact row_zero _ zi t
   have nc : (m * c + k + 1) * r < Fintype.card (Fin (n + 1) × Fin (m + 1) × Fin (k + 1)) := by
     simp only [Fintype.card_prod, Fintype.card_fin]
@@ -157,7 +157,7 @@ theorem Frame.rectHiInner61 (f : Frame S P D h l p) (hd : h.natDegree = D)
 
 end RectAndAxis61
 
-namespace Narrow61
+namespace uADQ
 variable {F : Type} [Field F]
 
 def base61 : List BF64 :=
@@ -169,10 +169,10 @@ def top61 : List BF64 :=
   [elt 9365273550423700524, elt 12196315139988160447, elt 4351768033929145628,
    elt 13314419174675038603, elt 17020920402517488704, 1]
 
-theorem split61 [CharP F 2] (η : BF64 →+* F) :
+theorem uAmN [CharP F 2] (η : BF64 →+* F) :
     linear η high6 = linear η base61 + (linear η top61) ^ 256 := by
   have h : high6 = plus base61 (shift 8 top61) := by decide +kernel
-  rw [show (256 : ℕ) = 2 ^ 8 by decide, linear_shift, h]
+  rw [show (256 : ℕ) = 2 ^ 8 by decide, ujc, h]
   unfold linear
   rw [lplus]
 
@@ -188,48 +188,48 @@ private theorem factor {p q : F[X]} {m : ℕ} (h : (p * q).coeff m ≠ 0) :
   obtain ⟨⟨i, j⟩, mem, ne⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
   exact ⟨i, j, Finset.mem_antidiagonal.mp mem, left_ne_zero_of_mul ne, right_ne_zero_of_mul ne⟩
 
-private theorem linear_coeff_zero (η : BF64 →+* F) (xs : List BF64) :
+private theorem uA3H (η : BF64 →+* F) (xs : List BF64) :
     (linear η xs).coeff 0 = 0 := by
   have ev0 : ∀ (ys : List BF64) (q : F[X]), q.coeff 0 = 0 →
-      (B6444Field.leval (C.comp η) ys q).coeff 0 = 0 := by
+      (ucw.leval (C.comp η) ys q).coeff 0 = 0 := by
     intro ys
     induction ys with
-    | nil => intro q _; simp [B6444Field.leval]
+    | nil => intro q _; simp [ucw.leval]
     | cons a as iha =>
       intro q hq
-      rw [B6444Field.leval, coeff_add, coeff_mul, Finset.Nat.antidiagonal_zero, Finset.sum_singleton]
+      rw [ucw.leval, coeff_add, coeff_mul, Finset.Nat.antidiagonal_zero, Finset.sum_singleton]
       simp only [RingHom.comp_apply, coeff_C_zero, hq, mul_zero, zero_add]
       exact iha (q ^ 2) (by rw [_root_.sq, coeff_mul, Finset.Nat.antidiagonal_zero, Finset.sum_singleton, hq, mul_zero])
   exact ev0 xs Polynomial.X (by simp)
 
-private theorem linSup_linear (η : BF64 →+* F) (xs : List BF64) (hi : ℕ) (hl : xs.length ≤ hi + 1) :
+private theorem u7f (η : BF64 →+* F) (xs : List BF64) (hi : ℕ) (hl : xs.length ≤ hi + 1) :
     LinSup 0 hi (linear η xs) := by
   intro n hn
-  have hdeg : n ≤ 2 ^ hi := (le_natDegree_of_ne_zero hn).trans (linear_degree_le η xs hi hl)
+  have hdeg : n ≤ 2 ^ hi := (le_natDegree_of_ne_zero hn).trans (ujC η xs hi hl)
   have hpos : 0 < n := by
     by_contra! h0
     have hz : n = 0 := by omega
     subst hz
-    exact hn (linear_coeff_zero η xs)
-  obtain ⟨k, hk⟩ := sparse_linear η xs n hpos hn
+    exact hn (uA3H η xs)
+  obtain ⟨k, hk⟩ := ueW η xs n hpos hn
   have hle : k ≤ hi := (Nat.pow_le_pow_iff_right (by decide : 1 < (2 : ℕ))).mp (hk ▸ hdeg)
   exact ⟨k, Nat.zero_le k, hle, hk⟩
 
 private theorem linSup_sq {lo hi : ℕ} {f : F[X]} (hf : LinSup lo hi f) :
     LinSup (lo + 1) (hi + 1) (f ^ 2) := by
   intro n hn
-  obtain ⟨j, hj, hc⟩ := support_pow f 1 n (by simpa using hn)
+  obtain ⟨j, hj, hc⟩ := uiL f 1 n (by simpa using hn)
   obtain ⟨k, hlo, hhi, rfl⟩ := hf j hc
   refine ⟨k + 1, by omega, by omega, ?_⟩
   rw [pow_succ', Nat.mul_comm]
   simpa using hj
 
-private theorem linSup_pow4 {lo hi : ℕ} {f : F[X]} (hf : LinSup lo hi f) :
+private theorem uAhz {lo hi : ℕ} {f : F[X]} (hf : LinSup lo hi f) :
     LinSup (lo + 2) (hi + 2) (f ^ 4) := by
   have h := linSup_sq (linSup_sq hf)
   rwa [← pow_mul] at h
 
-private theorem pow256_coeff_exact (u : F[X]) (q : ℕ) :
+private theorem uC8a (u : F[X]) (q : ℕ) :
     (u ^ 256).coeff (256 * q) = u.coeff q ^ 256 := by
   have eq : u = ∑ n ∈ u.support, monomial n (u.coeff n) := u.sum_monomial_eq.symm
   conv_lhs => rw [eq]
@@ -247,20 +247,20 @@ private theorem pow256_coeff_exact (u : F[X]) (q : ℕ) :
       have hbq : b ≠ q := fun h => hq (h ▸ hb)
       simp only [monomial_pow, coeff_monomial, Finsupp.single_apply, if_neg (show b * 2 ^ 8 ≠ 2 ^ 8 * q by omega)]
 
-private theorem pow256_mul_support_mod {u v : F[X]} {n : ℕ}
+private theorem uC8b {u v : F[X]} {n : ℕ}
     (hn : (u ^ 256 * v).coeff n ≠ 0) :
     ∃ k j : ℕ, 256 * k + j = n ∧ u.coeff k ≠ 0 ∧ v.coeff j ≠ 0 := by
   obtain ⟨a, j, e, ha, hj⟩ := factor hn
-  obtain ⟨k, hk, huk⟩ := support_pow u 8 a (by simpa using ha)
+  obtain ⟨k, hk, huk⟩ := uiL u 8 a (by simpa using ha)
   exact ⟨k, j, by norm_num at hk; omega, huk, hj⟩
 
-private theorem coeff_pow256_small_poly {u v P : F[X]} {q r s D : ℕ}
+private theorem uwf {u v P : F[X]} {q r s D : ℕ}
     (dv : v.natDegree ≤ D) (hs : s ≤ D) (hr : r + s < 256)
     (clean : ∀ e d : ℕ, d ≤ D → P.coeff e ≠ 0 → (e + d) % 256 = r + s → e = r ∧ d = s) :
     (u ^ 256 * v * P).coeff (256 * q + (r + s)) = u.coeff q ^ 256 * v.coeff s * P.coeff r := by
   rw [mul_assoc, coeff_mul]
   rw [Finset.sum_eq_single (256 * q, r + s)]
-  · rw [pow256_coeff_exact, coeff_mul, Finset.sum_eq_single (s, r)]
+  · rw [uC8a, coeff_mul, Finset.sum_eq_single (s, r)]
     · ring
     · rintro ⟨d, e⟩ mem ne
       have hde : d + e = r + s := Finset.mem_antidiagonal.mp mem
@@ -278,7 +278,7 @@ private theorem coeff_pow256_small_poly {u v P : F[X]} {q r s D : ℕ}
     · rw [ha, zero_mul]
     by_cases hb : (v * P).coeff b = 0
     · rw [hb, mul_zero]
-    obtain ⟨m, hm, _⟩ := support_pow u 8 a (by simpa using ha)
+    obtain ⟨m, hm, _⟩ := uiL u 8 a (by simpa using ha)
     obtain ⟨d, e, hde, hvd, hpe⟩ := factor hb
     have hd : d ≤ D := (le_natDegree_of_ne_zero hvd).trans dv
     have hmod : (e + d) % 256 = r + s := by
@@ -292,13 +292,13 @@ private theorem coeff_pow256_small_poly {u v P : F[X]} {q r s D : ℕ}
     exact absurd (Prod.ext haq hbr) ne
   · intro h; exact absurd (Finset.mem_antidiagonal.mpr (rfl : 256 * q + (r + s) = 256 * q + (r + s))) h
 
-private theorem coeff_pow256_small_poly_zero {u v P : F[X]} {q r s D : ℕ}
+private theorem uAD9 {u v P : F[X]} {q r s D : ℕ}
     (dv : v.natDegree ≤ D) (hr : r + s < 256)
     (miss : ∀ e d : ℕ, d ≤ D → P.coeff e ≠ 0 → (e + d) % 256 ≠ r + s) :
     (u ^ 256 * v * P).coeff (256 * q + (r + s)) = 0 := by
   rw [mul_assoc]
   by_contra hnz
-  obtain ⟨k, b, e, _, hb⟩ := pow256_mul_support_mod hnz
+  obtain ⟨k, b, e, _, hb⟩ := uC8b hnz
   obtain ⟨d, ep, hde, hvd, hpe⟩ := factor hb
   have hd : d ≤ D := (le_natDegree_of_ne_zero hvd).trans dv
   have hmod : (ep + d) % 256 = r + s := by
@@ -307,10 +307,10 @@ private theorem coeff_pow256_small_poly_zero {u v P : F[X]} {q r s D : ℕ}
     rwa [add_comm, hde]
   exact miss ep d hd hpe hmod
 
-private theorem coeff_pow256_small_zero {u v : F[X]} {q r s D : ℕ}
+private theorem uxx {u v : F[X]} {q r s D : ℕ}
     (dv : v.natDegree ≤ D) (hr : r + s < 256) (hlo : D < r + s) :
     (u ^ 256 * v).coeff (256 * q + (r + s)) = 0 := by
-  have h := coeff_pow256_small_poly_zero (u := u) (v := v) (P := 1) (q := q) (r := r) (s := s)
+  have h := uAD9 (u := u) (v := v) (P := 1) (q := q) (r := r) (s := s)
     (D := D) dv hr (by
       intro e d hd h1
       have he : e = 0 := by
@@ -323,7 +323,7 @@ private theorem coeff_pow256_small_zero {u v : F[X]} {q r s D : ℕ}
 private def cAt (xs : List BF64) (sh : ℕ) (k : ℕ) : BF64 :=
   if k < sh then 0 else (atIndex xs (k - sh)) ^ (2 ^ sh)
 
-private theorem linPow_coeff (η : BF64 →+* F) (xs : List BF64) (sh k : ℕ) :
+private theorem uyz (η : BF64 →+* F) (xs : List BF64) (sh k : ℕ) :
     ((linear η xs) ^ (2 ^ sh)).coeff (2 ^ k) = η (cAt xs sh k) := by
   let p := linear η xs
   have eq : p = ∑ n ∈ p.support, monomial n (p.coeff n) := p.sum_monomial_eq.symm
@@ -339,7 +339,7 @@ private theorem linPow_coeff (η : BF64 →+* F) (xs : List BF64) (sh k : ℕ) :
       by_contra! h0
       have hz : n = 0 := by omega
       subst hz
-      exact (mem_support_iff.mp hn) (linear_coeff_zero η xs)
+      exact (mem_support_iff.mp hn) (uA3H η xs)
     have hlt : 2 ^ k < 2 ^ sh := Nat.pow_lt_pow_right (by decide : 1 < 2) h
     have hge : 2 ^ sh ≤ n * 2 ^ sh := Nat.le_mul_of_pos_left _ hpos
     simp only [monomial_pow, coeff_monomial, Finsupp.single_apply, if_neg (show n * 2 ^ sh ≠ 2 ^ k by omega)]
@@ -347,7 +347,7 @@ private theorem linPow_coeff (η : BF64 →+* F) (xs : List BF64) (sh k : ℕ) :
     have hpow : 2 ^ (k - sh) * 2 ^ sh = 2 ^ k := by rw [← pow_add, Nat.sub_add_cancel (by omega)]
     by_cases hmem : 2 ^ (k - sh) ∈ p.support
     · rw [Finset.sum_eq_single (2 ^ (k - sh))]
-      · simp only [monomial_pow, coeff_monomial, Finsupp.single_apply, if_pos hpow, p, coeff_linear]
+      · simp only [monomial_pow, coeff_monomial, Finsupp.single_apply, if_pos hpow, p, uek]
       · intro b _ hb
         have hne : b * 2 ^ sh ≠ 2 ^ k := fun heq =>
           hb (Nat.eq_of_mul_eq_mul_right (by positivity : 0 < 2 ^ sh) (heq.trans hpow.symm))
@@ -355,14 +355,14 @@ private theorem linPow_coeff (η : BF64 →+* F) (xs : List BF64) (sh k : ℕ) :
       · intro h'; exact absurd hmem h'
     · rw [Finset.sum_eq_zero]
       · have hz : p.coeff (2 ^ (k - sh)) = 0 := notMem_support_iff.mp hmem
-        simp only [p, coeff_linear] at hz
+        simp only [p, uek] at hz
         rw [hz, zero_pow (by positivity)]
       · intro b hb
         have hne : b * 2 ^ sh ≠ 2 ^ k := fun heq =>
           hmem ((Nat.eq_of_mul_eq_mul_right (by positivity : 0 < 2 ^ sh) (heq.trans hpow.symm)) ▸ hb)
         simp only [monomial_pow, coeff_monomial, Finsupp.single_apply, if_neg hne]
 
-private theorem prod3_coeff {p q r : F[X]} {lo1 hi1 lo2 hi2 lo3 hi3 : ℕ}
+private theorem uDAB {p q r : F[X]} {lo1 hi1 lo2 hi2 lo3 hi3 : ℕ}
     (hp : LinSup lo1 hi1 p) (hq : LinSup lo2 hi2 q) (hr : LinSup lo3 hi3 r)
     {a b c : ℕ} (ha : a < b) (hb : b < c) :
     (p * q * r).coeff (2 ^ a + 2 ^ b + 2 ^ c) =
@@ -535,7 +535,7 @@ private def m3 (xs1 : List BF64) (sh1 : ℕ) (xs2 : List BF64) (sh2 : ℕ)
   (cAt xs1 sh1 a * cAt xs2 sh2 c + cAt xs1 sh1 c * cAt xs2 sh2 a) * cAt xs3 sh3 b +
   (cAt xs1 sh1 b * cAt xs2 sh2 c + cAt xs1 sh1 c * cAt xs2 sh2 b) * cAt xs3 sh3 a
 
-private theorem prod3_linPow_coeff (η : BF64 →+* F)
+private theorem uABe (η : BF64 →+* F)
     (xs1 : List BF64) (sh1 hi1 : ℕ) (hl1 : xs1.length ≤ hi1 + 1)
     (xs2 : List BF64) (sh2 hi2 : ℕ) (hl2 : xs2.length ≤ hi2 + 1)
     (xs3 : List BF64) (sh3 hi3 : ℕ) (hl3 : xs3.length ≤ hi3 + 1)
@@ -545,14 +545,14 @@ private theorem prod3_linPow_coeff (η : BF64 →+* F)
       (2 ^ a + 2 ^ b + 2 ^ c) = η (m3 xs1 sh1 xs2 sh2 xs3 sh3 a b c) := by
   have supPow (xs : List BF64) (sh hi : ℕ) (hl : xs.length ≤ hi + 1) (hsh : sh ≤ 2) :
       LinSup sh (hi + sh) ((linear η xs) ^ (2 ^ sh)) := by
-    have base := linSup_linear η xs hi hl
+    have base := u7f η xs hi hl
     interval_cases sh
     · simpa using base
     · simpa using linSup_sq base
-    · simpa using linSup_pow4 base
-  rw [prod3_coeff (supPow xs1 sh1 hi1 hl1 hsh1) (supPow xs2 sh2 hi2 hl2 hsh2)
+    · simpa using uAhz base
+  rw [uDAB (supPow xs1 sh1 hi1 hl1 hsh1) (supPow xs2 sh2 hi2 hl2 hsh2)
     (supPow xs3 sh3 hi3 hl3 hsh3) ha hb]
-  simp only [linPow_coeff, m3, map_add, map_mul]
+  simp only [uyz, m3, map_add, map_mul]
 
 private def row5 (a b c : ℕ) : List BF64 :=
   [m3 low6 0 base61 1 top61 2 a b c,
@@ -564,20 +564,20 @@ private def row5 (a b c : ℕ) : List BF64 :=
 private def mat5 : List (List BF64) :=
   [row5 5 6 7, row5 4 6 7, row5 4 5 7, row5 3 6 7, row5 3 5 7]
 
-private def invM5_0 : List BF64 :=
+private def uA0F : List BF64 :=
   [elt 2766782908488194472, elt 4996257441767376419, elt 1497832288131543609, elt 10210815654308734616, elt 3132232426705442836]
-private def invM5_3 : List BF64 :=
+private def uA0G : List BF64 :=
   [elt 5844952066999373899, elt 2639307455967139970, elt 4118573422198086002, elt 12845074370936924841, elt 15693949636383653629]
-private def invM5_4 : List BF64 :=
+private def uA0H : List BF64 :=
   [elt 4838483714056839030, elt 1902061068131175622, elt 5347996088619925015, elt 8430610341997764968, elt 3508821424207969727]
 
-private def vecMat5 (v : List BF64) : List BF64 :=
+private def uACe (v : List BF64) : List BF64 :=
   List.ofFn (fun j : Fin 5 =>
     ∑ i : Fin 5, atIndex v i.val * atIndex (mat5.getD i.val []) j.val)
 
-private theorem cert_invM5_0 : vecMat5 invM5_0 = [1, 0, 0, 0, 0] := by decide +kernel
-private theorem cert_invM5_3 : vecMat5 invM5_3 = [0, 0, 0, 1, 0] := by decide +kernel
-private theorem cert_invM5_4 : vecMat5 invM5_4 = [0, 0, 0, 0, 1] := by decide +kernel
+private theorem uBYq : uACe uA0F = [1, 0, 0, 0, 0] := by decide +kernel
+private theorem uBYr : uACe uA0G = [0, 0, 0, 1, 0] := by decide +kernel
+private theorem uBYs : uACe uA0H = [0, 0, 0, 0, 1] := by decide +kernel
 
 private theorem solve5 (η : BF64 →+* F) (x0 x1 x2 x3 x4 : F)
     (h : ∀ i : Fin 5,
@@ -588,7 +588,7 @@ private theorem solve5 (η : BF64 →+* F) (x0 x1 x2 x3 x4 : F)
       x4 * η (atIndex (mat5.getD i.val []) 4) = 0) :
     x0 = 0 ∧ x3 = 0 ∧ x4 = 0 := by
   have combine (v : List BF64) (b0 b1 b2 b3 b4 : BF64)
-      (hc : vecMat5 v = [b0, b1, b2, b3, b4]) :
+      (hc : uACe v = [b0, b1, b2, b3, b4]) :
       x0 * η b0 + x1 * η b1 + x2 * η b2 + x3 * η b3 + x4 * η b4 = 0 := by
     have comb : ∑ i : Fin 5, η (atIndex v i.val) *
         (x0 * η (atIndex (mat5.getD i.val []) 0) +
@@ -599,10 +599,10 @@ private theorem solve5 (η : BF64 →+* F) (x0 x1 x2 x3 x4 : F)
       apply Finset.sum_eq_zero
       intro i _
       rw [h i, mul_zero]
-    have col (j : Fin 5) (bj : BF64) (hj : (vecMat5 v).getD j.val 0 = bj) :
+    have col (j : Fin 5) (bj : BF64) (hj : (uACe v).getD j.val 0 = bj) :
         ∑ i : Fin 5, η (atIndex v i.val) * η (atIndex (mat5.getD i.val []) j.val) = η bj := by
       rw [← hj]
-      unfold vecMat5
+      unfold uACe
       simp only [List.getD_eq_getElem?_getD, List.getElem?_ofFn, j.isLt, ↓reduceDIte,
         Option.getD_some, map_sum, map_mul]
     have c0 := col 0 b0 (by rw [hc]; rfl)
@@ -623,101 +623,101 @@ private theorem solve5 (η : BF64 →+* F) (x0 x1 x2 x3 x4 : F)
       x4 * (η (atIndex v i.val) * η (atIndex (mat5.getD i.val []) 4)) = _
     ring
   refine ⟨?_, ?_, ?_⟩
-  · have := combine invM5_0 1 0 0 0 0 cert_invM5_0; simpa using this
-  · have := combine invM5_3 0 0 0 1 0 cert_invM5_3; simpa using this
-  · have := combine invM5_4 0 0 0 0 1 cert_invM5_4; simpa using this
+  · have := combine uA0F 1 0 0 0 0 uBYq; simpa using this
+  · have := combine uA0G 0 0 0 1 0 uBYr; simpa using this
+  · have := combine uA0H 0 0 0 0 1 uBYs; simpa using this
 
 -- Decidable collision-freedom checkers for general case (r in {224, 208, 176, 200, 168})
 private def rs5 : Fin 5 → ℕ
   | 0 => 224 | 1 => 208 | 2 => 176 | 3 => 200 | 4 => 168
 
-private theorem narrow_bins68 :
+private theorem uAic :
     ∀ i : Fin 9, 2 ^ i.val = 256 ∨ 2 ^ i.val = 128 ∨ 2 ^ i.val = 64 ∨ (1 ≤ 2 ^ i.val ∧ 2 ^ i.val ≤ 32) := by decide
 
-private theorem narrow_shape68 :
+private theorem uA9N :
     ∀ i : Fin 9, 2 ^ i.val = 256 ∨ (1 ≤ 2 ^ i.val ∧ 2 ^ i.val ≤ 4) ∨ (8 ≤ 2 ^ i.val ∧ 2 ^ i.val ≤ 128 ∧ 8 ∣ 2 ^ i.val) := by decide
 
-private theorem narrow_windows68 :
+private theorem uAGY :
     ∀ r : Fin 5, 168 ≤ rs5 r ∧ rs5 r ≤ 224 ∧ (rs5 r ≤ 176 ∨ 200 ≤ rs5 r) ∧ 8 ∣ rs5 r := by decide
 
 /-- A pair can reach the enlarged range only at 192, which lies in the gap. -/
-private theorem narrow_gap68 (i j : Fin 9) (ri : Fin 5) :
+private theorem uA9M (i j : Fin 9) (ri : Fin 5) :
     let n := (2 ^ i.val + 2 ^ j.val) % 256
     n + 6 < rs5 ri ∨ rs5 ri + 5 < n := by
-  have hi := narrow_bins68 i
-  have hj := narrow_bins68 j
-  obtain ⟨lo, up, cut, _⟩ := narrow_windows68 ri
+  have hi := uAic i
+  have hj := uAic j
+  obtain ⟨lo, up, cut, _⟩ := uAGY ri
   dsimp only
   omega
 
 /-- Every summand in a triple hitting the window is a multiple of eight. -/
-private theorem narrow_term68 (i j k : Fin 9) (ri : Fin 5)
+private theorem uAid (i j k : Fin 9) (ri : Fin 5)
     (lo : rs5 ri ≤ (2 ^ i.val + 2 ^ j.val + 2 ^ k.val) % 256)
     (up : (2 ^ i.val + 2 ^ j.val + 2 ^ k.val) % 256 ≤ rs5 ri + 5) :
     8 ≤ 2 ^ i.val ∧ 2 ^ i.val ≤ 128 ∧ 8 ∣ 2 ^ i.val := by
-  have gap := narrow_gap68 j k ri
+  have gap := uA9M j k ri
   dsimp only at gap
-  have low := (narrow_windows68 ri).1
-  rcases narrow_shape68 i with e|e|e
+  have low := (uAGY ri).1
+  rcases uA9N i with e|e|e
   · omega
   · omega
   · exact e
 
-private theorem narrow_powers68 (i : Fin 8) (j : Fin 9) (k : Fin 8) (ri : Fin 5) :
+private theorem uCZA (i : Fin 8) (j : Fin 9) (k : Fin 8) (ri : Fin 5) :
     let n : ℕ := 2 ^ i.val + 2 ^ j.val + 2 ^ k.val
     rs5 ri ≤ n % 256 → n % 256 ≤ rs5 ri + 5 → n = rs5 ri := by
   dsimp only
   intro lo up
   let a : Fin 9 := ⟨i.val, by omega⟩
   let b : Fin 9 := ⟨k.val, by omega⟩
-  have h1 := narrow_term68 a j b ri lo up
-  have h2 := narrow_term68 j a b ri (by dsimp [a,b]; omega) (by dsimp [a,b]; omega)
-  have h3 := narrow_term68 b j a ri (by dsimp [a,b]; omega) (by dsimp [a,b]; omega)
+  have h1 := uAid a j b ri lo up
+  have h2 := uAid j a b ri (by dsimp [a,b]; omega) (by dsimp [a,b]; omega)
+  have h3 := uAid b j a ri (by dsimp [a,b]; omega) (by dsimp [a,b]; omega)
   dsimp [a,b] at h1 h2 h3
-  have hw := narrow_windows68 ri
+  have hw := uAGY ri
   omega
 
-private theorem narrow_clean68 (ri : Fin 5) (s : Fin 6)
+private theorem uA9L (ri : Fin 5) (s : Fin 6)
     (i : Fin 8) (j : Fin 9) (k : Fin 8) (d : ℕ) (hd : d ≤ s.val)
     (he : (2 ^ i.val + 2 ^ j.val + 2 ^ k.val + d) % 256 = rs5 ri + s.val) :
     2 ^ i.val + 2 ^ j.val + 2 ^ k.val = rs5 ri ∧ d = s.val := by
- have hn := narrow_powers68 i j k ri
+ have hn := uCZA i j k ri
  dsimp only at hn
  have h := hn (by omega) (by omega)
  exact ⟨h, by omega⟩
 
-private theorem check_miss_one :
+private theorem uBc5 :
     ∀ ri : Fin 5, ∀ s : Fin 6, ∀ i : Fin 9, ∀ d : Fin 9,
       (2 ^ i.val + d.val) % 256 ≠ rs5 ri + s.val := by
   intro ri s i d he
-  have hcap := narrow_bins68 i
-  have hlow := (narrow_windows68 ri).1
+  have hcap := uAic i
+  have hlow := (uAGY ri).1
   omega
 
-private theorem check_miss_two :
+private theorem uBc6 :
     ∀ ri : Fin 5, ∀ s : Fin 6, ∀ i : Fin 9, ∀ j : Fin 9, ∀ d : Fin 7,
       (2 ^ i.val + 2 ^ j.val + d.val) % 256 ≠ rs5 ri + s.val := by
   intro ri s i j d he
-  have h := narrow_gap68 i j ri
-  have hlow := (narrow_windows68 ri).1
+  have h := uA9M i j ri
+  have hlow := (uAGY ri).1
   dsimp only at h
   omega
 
-private theorem check_clean_three_even :
+private theorem uAad :
     ∀ ri : Fin 5, ∀ s : Fin 6, ∀ i : Fin 8, ∀ j : Fin 9, ∀ k : Fin 8, ∀ d : Fin 5,
       d.val ≤ 2 * (s.val / 2) →
       (2 ^ i.val + 2 ^ j.val + 2 ^ k.val + d.val) % 256 = rs5 ri + s.val →
       2 ^ i.val + 2 ^ j.val + 2 ^ k.val = rs5 ri ∧ d.val = s.val := by
   intro ri s i j k d hd he
-  exact narrow_clean68 ri s i j k d.val (by omega) he
+  exact uA9L ri s i j k d.val (by omega) he
 
-private theorem check_clean_three_h3 :
+private theorem uBc4 :
     ∀ ri : Fin 5, ∀ s : Fin 6, ∀ i : Fin 8, ∀ j : Fin 6, ∀ k : Fin 7, ∀ d : Fin 6,
       d.val ≤ s.val →
       (2 ^ i.val + 2 ^ j.val + 2 ^ k.val + d.val) % 256 = rs5 ri + s.val →
       2 ^ i.val + 2 ^ j.val + 2 ^ k.val = rs5 ri ∧ d.val = s.val := by
   intro ri s i j k d hd he
-  exact narrow_clean68 ri s i ⟨j.val, by omega⟩ ⟨k.val, by omega⟩ d.val hd he
+  exact uA9L ri s i ⟨j.val, by omega⟩ ⟨k.val, by omega⟩ d.val hd he
 
 -- A2 = A1 = 0 subcase certificates: [h4, y2, y, l, h2, h] at [128, 64, 32, 16, 8]
 private def row6 (k : ℕ) : List BF64 :=
@@ -737,25 +737,25 @@ private def vNull : List BF64 :=
   [elt 17104541956494579945, elt 987040169234610725, elt 17365624989232508239,
    elt 2148142692749721718, elt 4195241168797977147]
 
-private def vecMat56 (v : List BF64) : List BF64 :=
+private def u5w (v : List BF64) : List BF64 :=
   List.ofFn (fun j : Fin 6 =>
     ∑ i : Fin 5, atIndex v i.val * atIndex (mat56.getD i.val []) j.val)
 
-private theorem cert_invA5_0 : vecMat56 (invA5.getD 0 []) = [1, 0, 0, 0, 0, atIndex vNull 0] := by decide +kernel
-private theorem cert_invA5_1 : vecMat56 (invA5.getD 1 []) = [0, 1, 0, 0, 0, atIndex vNull 1] := by decide +kernel
-private theorem cert_invA5_2 : vecMat56 (invA5.getD 2 []) = [0, 0, 1, 0, 0, atIndex vNull 2] := by decide +kernel
-private theorem cert_invA5_3 : vecMat56 (invA5.getD 3 []) = [0, 0, 0, 1, 0, atIndex vNull 3] := by decide +kernel
-private theorem cert_invA5_4 : vecMat56 (invA5.getD 4 []) = [0, 0, 0, 0, 1, atIndex vNull 4] := by decide +kernel
+private theorem uBYl : u5w (invA5.getD 0 []) = [1, 0, 0, 0, 0, atIndex vNull 0] := by decide +kernel
+private theorem uBYm : u5w (invA5.getD 1 []) = [0, 1, 0, 0, 0, atIndex vNull 1] := by decide +kernel
+private theorem uBYn : u5w (invA5.getD 2 []) = [0, 0, 1, 0, 0, atIndex vNull 2] := by decide +kernel
+private theorem uBYo : u5w (invA5.getD 3 []) = [0, 0, 0, 1, 0, atIndex vNull 3] := by decide +kernel
+private theorem uBYp : u5w (invA5.getD 4 []) = [0, 0, 0, 0, 1, atIndex vNull 4] := by decide +kernel
 
-private theorem cert_syzygy_nz :
+private theorem uBYt :
     atIndex vNull 1 * atIndex vNull 4 ^ 2 * atIndex vNull 2 ^ 4 +
     atIndex vNull 1 ^ 3 * 1 ^ 4 +
     atIndex vNull 0 * atIndex vNull 2 ^ 6 ≠ 0 := by decide +kernel
 
-private theorem cert_det2_nz :
+private theorem uBYk :
     cAt base61 0 7 * cAt low6 0 6 + cAt base61 0 6 * cAt low6 0 7 ≠ 0 := by decide +kernel
 
-private theorem solve56 (η : BF64 →+* F) (q0 q1 q2 q3 q4 q5 : F)
+private theorem uBN1 (η : BF64 →+* F) (q0 q1 q2 q3 q4 q5 : F)
     (h : ∀ i : Fin 5,
       q0 * η (atIndex (mat56.getD i.val []) 0) +
       q1 * η (atIndex (mat56.getD i.val []) 1) +
@@ -766,7 +766,7 @@ private theorem solve56 (η : BF64 →+* F) (q0 q1 q2 q3 q4 q5 : F)
     (syz : q1 * q4 ^ 2 * q2 ^ 4 + q1 ^ 3 * q5 ^ 4 + q0 * q2 ^ 6 = 0) :
     q0 = 0 ∧ q1 = 0 ∧ q2 = 0 ∧ q3 = 0 ∧ q4 = 0 ∧ q5 = 0 := by
   have combine (v : List BF64) (b0 b1 b2 b3 b4 b5 : BF64)
-      (hc : vecMat56 v = [b0, b1, b2, b3, b4, b5]) :
+      (hc : u5w v = [b0, b1, b2, b3, b4, b5]) :
       q0 * η b0 + q1 * η b1 + q2 * η b2 + q3 * η b3 + q4 * η b4 + q5 * η b5 = 0 := by
     have comb : ∑ i : Fin 5, η (atIndex v i.val) *
         (q0 * η (atIndex (mat56.getD i.val []) 0) +
@@ -778,10 +778,10 @@ private theorem solve56 (η : BF64 →+* F) (q0 q1 q2 q3 q4 q5 : F)
       apply Finset.sum_eq_zero
       intro i _
       rw [h i, mul_zero]
-    have col (j : Fin 6) (bj : BF64) (hj : (vecMat56 v).getD j.val 0 = bj) :
+    have col (j : Fin 6) (bj : BF64) (hj : (u5w v).getD j.val 0 = bj) :
         ∑ i : Fin 5, η (atIndex v i.val) * η (atIndex (mat56.getD i.val []) j.val) = η bj := by
       rw [← hj]
-      unfold vecMat56
+      unfold u5w
       simp only [List.getD_eq_getElem?_getD, List.getElem?_ofFn, j.isLt, ↓reduceDIte,
         Option.getD_some, map_sum, map_mul]
     have c0 := col 0 b0 (by rw [hc]; rfl)
@@ -805,23 +805,23 @@ private theorem solve56 (η : BF64 →+* F) (q0 q1 q2 q3 q4 q5 : F)
       q5 * (η (atIndex v i.val) * η (atIndex (mat56.getD i.val []) 5)) = _
     ring
   have e0 : q0 = η (atIndex vNull 0) * q5 := by
-    have := combine (invA5.getD 0 []) 1 0 0 0 0 (atIndex vNull 0) cert_invA5_0
+    have := combine (invA5.getD 0 []) 1 0 0 0 0 (atIndex vNull 0) uBYl
     simp only [map_one, map_zero, mul_one, mul_zero, add_zero, zero_add] at this
     linear_combination this - (η (atIndex vNull 0) * q5) * CharTwo.two_eq_zero (R := F)
   have e1 : q1 = η (atIndex vNull 1) * q5 := by
-    have := combine (invA5.getD 1 []) 0 1 0 0 0 (atIndex vNull 1) cert_invA5_1
+    have := combine (invA5.getD 1 []) 0 1 0 0 0 (atIndex vNull 1) uBYm
     simp only [map_one, map_zero, mul_one, mul_zero, add_zero, zero_add] at this
     linear_combination this - (η (atIndex vNull 1) * q5) * CharTwo.two_eq_zero (R := F)
   have e2 : q2 = η (atIndex vNull 2) * q5 := by
-    have := combine (invA5.getD 2 []) 0 0 1 0 0 (atIndex vNull 2) cert_invA5_2
+    have := combine (invA5.getD 2 []) 0 0 1 0 0 (atIndex vNull 2) uBYn
     simp only [map_one, map_zero, mul_one, mul_zero, add_zero, zero_add] at this
     linear_combination this - (η (atIndex vNull 2) * q5) * CharTwo.two_eq_zero (R := F)
   have e3 : q3 = η (atIndex vNull 3) * q5 := by
-    have := combine (invA5.getD 3 []) 0 0 0 1 0 (atIndex vNull 3) cert_invA5_3
+    have := combine (invA5.getD 3 []) 0 0 0 1 0 (atIndex vNull 3) uBYo
     simp only [map_one, map_zero, mul_one, mul_zero, add_zero, zero_add] at this
     linear_combination this - (η (atIndex vNull 3) * q5) * CharTwo.two_eq_zero (R := F)
   have e4 : q4 = η (atIndex vNull 4) * q5 := by
-    have := combine (invA5.getD 4 []) 0 0 0 0 1 (atIndex vNull 4) cert_invA5_4
+    have := combine (invA5.getD 4 []) 0 0 0 0 1 (atIndex vNull 4) uBYp
     simp only [map_one, map_zero, mul_one, mul_zero, add_zero, zero_add] at this
     linear_combination this - (η (atIndex vNull 4) * q5) * CharTwo.two_eq_zero (R := F)
   rw [e0, e1, e2, e4] at syz
@@ -831,14 +831,14 @@ private theorem solve56 (η : BF64 →+* F) (q0 q1 q2 q3 q4 q5 : F)
     linear_combination syz
   have hnz : η (atIndex vNull 1 * atIndex vNull 4 ^ 2 * atIndex vNull 2 ^ 4 +
       atIndex vNull 1 ^ 3 * 1 ^ 4 + atIndex vNull 0 * atIndex vNull 2 ^ 6) ≠ 0 :=
-    (map_ne_zero η).mpr cert_syzygy_nz
+    (map_ne_zero η).mpr uBYt
   have hq5 : q5 = 0 := eq_zero_of_pow_eq_zero ((mul_eq_zero.mp fac).resolve_right hnz)
   simp [e0, e1, e2, e3, e4, hq5]
 
 private def rs6 : Fin 5 → ℕ
   | 0 => 128 | 1 => 64 | 2 => 32 | 3 => 16 | 4 => 8
 
-private theorem check_clean_one6 :
+private theorem uBc3 :
     ∀ ri : Fin 5, ∀ d : Fin 3, ∀ i : Fin 9, ∀ j : Fin 5,
       j.val ≤ 2 * d.val →
       (2 ^ i.val + j.val) % 256 = rs6 ri + 2 * d.val →
@@ -846,11 +846,11 @@ private theorem check_clean_one6 :
   have dense : ∀ r : Fin 5, 8 ≤ rs6 r ∧ 8 ∣ rs6 r := by decide
   intro ri d i j hj he
   obtain ⟨low, div⟩ := dense ri
-  have hi := narrow_shape68 i
+  have hi := uA9N i
   omega
 
 -- Main algebraic obstruction 1: a2 ≠ 0 ∨ a1 ≠ 0
-theorem general_obstruction (η : BF64 →+* F)
+theorem uCIN (η : BF64 →+* F)
     {a2 a1 c0 b2 b1 d0 : F[X]}
     (da2 : a2.natDegree ≤ 2) (da1 : a1.natDegree ≤ 2) (dc0 : c0.natDegree ≤ 3)
     (db2 : b2.natDegree ≤ 3) (db1 : b1.natDegree ≤ 3) (dd0 : d0.natDegree ≤ 4)
@@ -866,32 +866,32 @@ theorem general_obstruction (η : BF64 →+* F)
   let l := linear η low6
   let E := a2 * h ^ 2 + a1 * h + c0
   let P := b2 * h ^ 2 + b1 * h + d0
-  have sh1 : LinSup 0 5 h := linSup_linear η top61 5 (by decide)
+  have sh1 : LinSup 0 5 h := u7f η top61 5 (by decide)
   have sh2 : LinSup 1 6 (h ^ 2) := linSup_sq sh1
-  have sh4 : LinSup 2 7 (h ^ 4) := linSup_pow4 sh1
-  have sy1 : LinSup 0 7 y := linSup_linear η base61 7 (by decide)
+  have sh4 : LinSup 2 7 (h ^ 4) := uAhz sh1
+  have sy1 : LinSup 0 7 y := u7f η base61 7 (by decide)
   have sy2 : LinSup 1 8 (y ^ 2) := linSup_sq sy1
-  have sl1 : LinSup 0 7 l := linSup_linear η low6 7 (by decide)
+  have sl1 : LinSup 0 7 l := u7f η low6 7 (by decide)
   have h2F : (2 : F[X]) = 0 := CharTwo.two_eq_zero
   -- Helper: deg of two-factor sum
   have miss1 {u v P0 : F[X]} {lo hi q s D : ℕ} (ri : Fin 5) (hs : s ≤ 5) (hD : D ≤ 8)
       (hhi : hi ≤ 8) (dv : v.natDegree ≤ D) (hP : LinSup lo hi P0) :
       (u ^ 256 * v * P0).coeff (256 * q + (rs5 ri + s)) = 0 := by
-    apply coeff_pow256_small_poly_zero dv (by fin_cases ri <;> simp [rs5] <;> omega)
+    apply uAD9 dv (by fin_cases ri <;> simp [rs5] <;> omega)
     intro e d hd he
     obtain ⟨k, _, hkh, rfl⟩ := hP e he
-    exact check_miss_one ri ⟨s, by omega⟩ ⟨k, by omega⟩ ⟨d, by omega⟩
+    exact uBc5 ri ⟨s, by omega⟩ ⟨k, by omega⟩ ⟨d, by omega⟩
   have miss2 {u v P1 P2 : F[X]} {lo1 hi1 lo2 hi2 q s D : ℕ} (ri : Fin 5) (hs : s ≤ 5) (hD : D ≤ 6)
       (h1 : hi1 ≤ 8) (h2 : hi2 ≤ 8) (dv : v.natDegree ≤ D)
       (hP1 : LinSup lo1 hi1 P1) (hP2 : LinSup lo2 hi2 P2) :
       (u ^ 256 * v * (P1 * P2)).coeff (256 * q + (rs5 ri + s)) = 0 := by
-    apply coeff_pow256_small_poly_zero dv (by fin_cases ri <;> simp [rs5] <;> omega)
+    apply uAD9 dv (by fin_cases ri <;> simp [rs5] <;> omega)
     intro e d hd he
     obtain ⟨e1, e2, he12, hp1, hp2⟩ := factor he
     obtain ⟨k1, _, hk1, rfl⟩ := hP1 e1 hp1
     obtain ⟨k2, _, hk2, rfl⟩ := hP2 e2 hp2
     rw [← he12]
-    exact check_miss_two ri ⟨s, by omega⟩ ⟨k1, by omega⟩ ⟨k2, by omega⟩ ⟨d, by omega⟩
+    exact uBc6 ri ⟨s, by omega⟩ ⟨k1, by omega⟩ ⟨k2, by omega⟩ ⟨d, by omega⟩
   have expEq :
       a2 ^ 256 * a2 ^ 2 * (l * y ^ 2 * h ^ 4) +
       a2 ^ 256 * a1 ^ 2 * (l * y ^ 2 * h ^ 2) +
@@ -984,7 +984,7 @@ theorem general_obstruction (η : BF64 →+* F)
           (u ^ 256 * v * (P1 * P2 * P3)).coeff (256 * q + (rs5 ri + s)) =
             u.coeff q ^ 256 * v.coeff s * (P1 * P2 * P3).coeff (rs5 ri) := by
         by_cases hev : s ≤ 2 * (s / 2)
-        · exact coeff_pow256_small_poly dv hev hhr (by
+        · exact uwf dv hev hhr (by
             intro e d hd he hmod
             obtain ⟨e12, e3, h123, h12, h3⟩ := factor he
             obtain ⟨e1, e2, h12', h1, h2⟩ := factor h12
@@ -992,10 +992,10 @@ theorem general_obstruction (η : BF64 →+* F)
             obtain ⟨k2, _, hk2, rfl⟩ := hP2 e2 h2
             obtain ⟨k3, _, hk3, rfl⟩ := hP3 e3 h3
             rw [← h123, ← h12'] at hmod ⊢
-            exact check_clean_three_even ri ⟨s, by omega⟩ ⟨k1, by omega⟩ ⟨k2, by omega⟩ ⟨k3, by omega⟩ ⟨d, by omega⟩ hd hmod)
+            exact uAad ri ⟨s, by omega⟩ ⟨k1, by omega⟩ ⟨k2, by omega⟩ ⟨k3, by omega⟩ ⟨d, by omega⟩ hd hmod)
         · have hvs : v.coeff s = 0 := coeff_eq_zero_of_natDegree_lt (by omega)
           rw [hvs, mul_zero, zero_mul]
-          apply coeff_pow256_small_poly_zero dv hhr
+          apply uAD9 dv hhr
           intro e d hd he hmod
           obtain ⟨e12, e3, h123, h12, h3⟩ := factor he
           obtain ⟨e1, e2, h12', h1, h2⟩ := factor h12
@@ -1003,14 +1003,14 @@ theorem general_obstruction (η : BF64 →+* F)
           obtain ⟨k2, _, hk2, rfl⟩ := hP2 e2 h2
           obtain ⟨k3, _, hk3, rfl⟩ := hP3 e3 h3
           rw [← h123, ← h12'] at hmod
-          have hd_eq := (check_clean_three_even ri ⟨s, by omega⟩ ⟨k1, by omega⟩ ⟨k2, by omega⟩ ⟨k3, by omega⟩ ⟨d, by omega⟩ hd hmod).2
+          have hd_eq := (uAad ri ⟨s, by omega⟩ ⟨k1, by omega⟩ ⟨k2, by omega⟩ ⟨k3, by omega⟩ ⟨d, by omega⟩ hd hmod).2
           dsimp only at hd_eq
           omega
       have s0 := sigEven (u := a2) (v := a2 ^ 2) ha2sq le_rfl le_rfl le_rfl sl1 sy2 sh4
       have s1 := sigEven (u := a2) (v := a1 ^ 2) ha1sq le_rfl le_rfl (by decide) sl1 sy2 sh2
       have s2 := sigEven (u := a1) (v := a2 ^ 2) ha2sq le_rfl (by decide) le_rfl sl1 sy1 sh4
       have s3 := sigEven (u := a1) (v := a1 ^ 2) ha1sq le_rfl (by decide) (by decide) sl1 sy1 sh2
-      have s4 := coeff_pow256_small_poly (u := a1) (v := a2 * b1 + a1 * b2) (P := l * h * h ^ 2)
+      have s4 := uwf (u := a1) (v := a2 * b1 + a1 * b2) (P := l * h * h ^ 2)
         (q := q) (r := rs5 ri) (s := s) (D := s) h5 le_rfl hhr (by
           intro e d hd he hmod
           obtain ⟨e12, e3, h123, h12, h3⟩ := factor he
@@ -1019,13 +1019,13 @@ theorem general_obstruction (η : BF64 →+* F)
           obtain ⟨k2, _, hk2, rfl⟩ := sh1 e2 h2
           obtain ⟨k3, _, hk3, rfl⟩ := sh2 e3 h3
           rw [← h123, ← h12'] at hmod ⊢
-          exact check_clean_three_h3 ri ⟨s, by omega⟩ ⟨k1, by omega⟩ ⟨k2, by omega⟩ ⟨k3, by omega⟩ ⟨d, by omega⟩ hd hmod)
+          exact uBc4 ri ⟨s, by omega⟩ ⟨k1, by omega⟩ ⟨k2, by omega⟩ ⟨k3, by omega⟩ ⟨d, by omega⟩ hd hmod)
       have bg0 : (b2 ^ 256 * d0 ^ 2).coeff (256 * q + (rs5 ri + s)) = 0 :=
-        coeff_pow256_small_zero dd0_2 hhr (by fin_cases ri <;> simp [rs5] <;> omega)
+        uxx dd0_2 hhr (by fin_cases ri <;> simp [rs5] <;> omega)
       have bg1 : (b1 ^ 256 * (c0 * d0)).coeff (256 * q + (rs5 ri + s)) = 0 :=
-        coeff_pow256_small_zero dcd hhr (by fin_cases ri <;> simp [rs5] <;> omega)
+        uxx dcd hhr (by fin_cases ri <;> simp [rs5] <;> omega)
       have bg2 : (d0 ^ 256 * c0 ^ 2).coeff (256 * q + (rs5 ri + s)) = 0 :=
-        coeff_pow256_small_zero dc0_2 hhr (by fin_cases ri <;> simp [rs5] <;> omega)
+        uxx dc0_2 hhr (by fin_cases ri <;> simp [rs5] <;> omega)
       simp only [coeff_add, s0, s1, s2, s3, s4, bg0, bg1, bg2,
         miss2 ri hs (by decide) (by decide) (by decide) dc0_2 sl1 sy2,
         miss2 ri hs (by decide) (by decide) (by decide) db2_2 sl1 sh4,
@@ -1062,11 +1062,11 @@ theorem general_obstruction (η : BF64 →+* F)
           (l * h * h ^ 2).coeff (rs5 ri) = η (m3 low6 0 top61 0 top61 1 a b c) := by
         rw [hr]
         refine ⟨?_, ?_, ?_, ?_, ?_⟩
-        · simpa [l, y, h] using prod3_linPow_coeff η low6 0 7 (by decide) base61 1 7 (by decide) top61 2 5 (by decide) (by decide) (by decide) (by decide) ha hb
-        · simpa [l, y, h] using prod3_linPow_coeff η low6 0 7 (by decide) base61 1 7 (by decide) top61 1 5 (by decide) (by decide) (by decide) (by decide) ha hb
-        · simpa [l, y, h] using prod3_linPow_coeff η low6 0 7 (by decide) base61 0 7 (by decide) top61 2 5 (by decide) (by decide) (by decide) (by decide) ha hb
-        · simpa [l, y, h] using prod3_linPow_coeff η low6 0 7 (by decide) base61 0 7 (by decide) top61 1 5 (by decide) (by decide) (by decide) (by decide) ha hb
-        · simpa [l, h] using prod3_linPow_coeff η low6 0 7 (by decide) top61 0 5 (by decide) top61 1 5 (by decide) (by decide) (by decide) (by decide) ha hb
+        · simpa [l, y, h] using uABe η low6 0 7 (by decide) base61 1 7 (by decide) top61 2 5 (by decide) (by decide) (by decide) (by decide) ha hb
+        · simpa [l, y, h] using uABe η low6 0 7 (by decide) base61 1 7 (by decide) top61 1 5 (by decide) (by decide) (by decide) (by decide) ha hb
+        · simpa [l, y, h] using uABe η low6 0 7 (by decide) base61 0 7 (by decide) top61 2 5 (by decide) (by decide) (by decide) (by decide) ha hb
+        · simpa [l, y, h] using uABe η low6 0 7 (by decide) base61 0 7 (by decide) top61 1 5 (by decide) (by decide) (by decide) (by decide) ha hb
+        · simpa [l, h] using uABe η low6 0 7 (by decide) top61 0 5 (by decide) top61 1 5 (by decide) (by decide) (by decide) (by decide) ha hb
       fin_cases ri
       · obtain ⟨e0, e1, e2, e3, e4⟩ := evalC 5 6 7 (by decide) (by decide) (by decide)
         simp only [mat5, row5, atIndex, List.getD, List.getElem?_cons_succ, List.getElem?_cons_zero,
@@ -1136,7 +1136,7 @@ theorem general_obstruction (η : BF64 →+* F)
       rw [coeff_zero] at hz
       have hhr : rs5 0 + 2 * d < 256 := by simp [rs5]; omega
       have hdsq : (a2 ^ 2).natDegree ≤ 2 * d := by rw [natDegree_pow]; omega
-      have s0 := coeff_pow256_small_poly (u := a2) (v := a2 ^ 2) (P := l * y ^ 2 * h ^ 4)
+      have s0 := uwf (u := a2) (v := a2 ^ 2) (P := l * y ^ 2 * h ^ 4)
         (q := d) (r := rs5 0) (s := 2 * d) (D := 2 * d) hdsq le_rfl hhr (by
           intro e j hj he hmod
           obtain ⟨e12, e3, h123, h12, h3⟩ := factor he
@@ -1145,13 +1145,13 @@ theorem general_obstruction (η : BF64 →+* F)
           obtain ⟨k2, _, hk2, rfl⟩ := sy2 e2 h2
           obtain ⟨k3, _, hk3, rfl⟩ := sh4 e3 h3
           rw [← h123, ← h12'] at hmod ⊢
-          exact check_clean_three_even 0 ⟨2 * d, by omega⟩ ⟨k1, by omega⟩ ⟨k2, by omega⟩ ⟨k3, by omega⟩ ⟨j, by omega⟩ (by dsimp; omega) hmod)
+          exact uAad 0 ⟨2 * d, by omega⟩ ⟨k1, by omega⟩ ⟨k2, by omega⟩ ⟨k3, by omega⟩ ⟨j, by omega⟩ (by dsimp; omega) hmod)
       have bg0 : (b2 ^ 256 * d0 ^ 2).coeff (256 * d + (rs5 0 + 2 * d)) = 0 :=
-        coeff_pow256_small_zero dd0_2 hhr (by simp [rs5]; omega)
+        uxx dd0_2 hhr (by simp [rs5]; omega)
       have bg1 : (b1 ^ 256 * (c0 * d0)).coeff (256 * d + (rs5 0 + 2 * d)) = 0 :=
-        coeff_pow256_small_zero dcd hhr (by simp [rs5]; omega)
+        uxx dcd hhr (by simp [rs5]; omega)
       have bg2 : (d0 ^ 256 * c0 ^ 2).coeff (256 * d + (rs5 0 + 2 * d)) = 0 :=
-        coeff_pow256_small_zero dc0_2 hhr (by simp [rs5]; omega)
+        uxx dc0_2 hhr (by simp [rs5]; omega)
       have d5_0 : (a2 * b1).natDegree ≤ 5 := by simpa only [zero_mul, add_zero] using d5_init
       have dmid_0 : (a2 * d0 + c0 * b2).natDegree ≤ 6 := by simpa only [zero_mul, add_zero] using dmid
       have dlow_0 : (c0 * b1).natDegree ≤ 6 := by simpa only [zero_mul, zero_add] using dlow
@@ -1176,7 +1176,7 @@ theorem general_obstruction (η : BF64 →+* F)
         miss1 (q := d) (s := 2 * d) 0 (by omega) (by decide) (by decide) da2_2 sh4] at hz
       have hc224 : (l * y ^ 2 * h ^ 4).coeff (rs5 0) ≠ 0 := by
         rw [show rs5 0 = 2 ^ 5 + 2 ^ 6 + 2 ^ 7 by decide]
-        have := prod3_linPow_coeff η low6 0 7 (by decide) base61 1 7 (by decide) top61 2 5 (by decide) (by decide) (by decide) (by decide) (by decide : 5 < 6) (by decide : 6 < 7)
+        have := uABe η low6 0 7 (by decide) base61 1 7 (by decide) top61 2 5 (by decide) (by decide) (by decide) (by decide) (by decide : 5 < 6) (by decide : 6 < 7)
         rw [show l * y ^ 2 * h ^ 4 = (linear η low6) ^ (2 ^ 0) * (linear η base61) ^ (2 ^ 1) * (linear η top61) ^ (2 ^ 2) by simp [l, y, h], this]
         exact (map_ne_zero η).mpr (by decide +kernel)
       have hsq : a2.coeff d ^ 256 * (a2 ^ 2).coeff (2 * d) = 0 := (mul_eq_zero.mp hz).resolve_right hc224
@@ -1189,7 +1189,11 @@ theorem general_obstruction (η : BF64 →+* F)
     have h0 : a2.coeff 0 = 0 := kill_a2 0 (by decide) d0'
     apply ha2nz
     ext n
-    rcases n with _ | _ | _ | n;exact h0;exact h1;exact h2;exact coeff_eq_zero_of_natDegree_lt (by omega)
+    rcases n with _ | _ | _ | n
+    · exact h0
+    · exact h1
+    · exact h2
+    · exact coeff_eq_zero_of_natDegree_lt (by omega)
   -- Now a1 ≠ 0! Do exact 6-step descent s = 5, 4, 3, 2, 1, 0!
   have kill_d5 (s : ℕ) (hs : s ≤ 5) (ha2 : a2.natDegree ≤ s / 2) (ha1 : a1.natDegree ≤ s / 2)
       (h5 : (a2 * b1 + a1 * b2).natDegree ≤ s) : (a2 * b1 + a1 * b2).coeff s = 0 := by
@@ -1221,10 +1225,14 @@ theorem general_obstruction (η : BF64 →+* F)
   obtain ⟨_, a1_0⟩ := kill_even 0 (by decide) da2_0 da1_0 d5_0 rfl
   apply ha1z
   ext n
-  rcases n with _ | _ | _ | n;exact a1_0;exact a1_1;exact a1_2;exact coeff_eq_zero_of_natDegree_lt (by omega)
+  rcases n with _ | _ | _ | n
+  · exact a1_0
+  · exact a1_1
+  · exact a1_2
+  · exact coeff_eq_zero_of_natDegree_lt (by omega)
 
 -- Main algebraic obstruction 2: a2 = a1 = 0, c0 ≠ 0
-theorem a2a1_zero_obstruction (η : BF64 →+* F)
+theorem uBSv (η : BF64 →+* F)
     {c0 b2 b1 d0 : F[X]}
     (dc0 : c0.natDegree ≤ 2) (db2 : b2.natDegree ≤ 2) (db1 : b1.natDegree ≤ 2) (dd0 : d0.natDegree ≤ 3)
     (hc0 : c0 ≠ 0)
@@ -1237,12 +1245,12 @@ theorem a2a1_zero_obstruction (η : BF64 →+* F)
   let y := linear η base61
   let l := linear η low6
   let P := b2 * h ^ 2 + b1 * h + d0
-  have sh1 : LinSup 0 5 h := linSup_linear η top61 5 (by decide)
+  have sh1 : LinSup 0 5 h := u7f η top61 5 (by decide)
   have sh2 : LinSup 1 6 (h ^ 2) := linSup_sq sh1
-  have sh4 : LinSup 2 7 (h ^ 4) := linSup_pow4 sh1
-  have sy1 : LinSup 0 7 y := linSup_linear η base61 7 (by decide)
+  have sh4 : LinSup 2 7 (h ^ 4) := uAhz sh1
+  have sy1 : LinSup 0 7 y := u7f η base61 7 (by decide)
   have sy2 : LinSup 1 8 (y ^ 2) := linSup_sq sy1
-  have sl1 : LinSup 0 7 l := linSup_linear η low6 7 (by decide)
+  have sl1 : LinSup 0 7 l := u7f η low6 7 (by decide)
   have h2F : (2 : F[X]) = 0 := CharTwo.two_eq_zero
   have expEq :
       b2 ^ 256 * b2 ^ 2 * h ^ 4 +
@@ -1308,10 +1316,10 @@ theorem a2a1_zero_obstruction (η : BF64 →+* F)
           · change (2 ^ k + j) % 256 = 64 + s at hmod
             change 2 ^ k = 64 ∧ j = s
             interval_cases k <;> omega
-        have sy := coeff_pow256_small_poly (u := b1) (v := c0 ^ 2) (P := y) (q := q) dc0_2 hs hhr (hclean sy1)
-        have sl := coeff_pow256_small_poly (u := c0) (v := c0 ^ 2) (P := l) (q := q) dc0_2 hs hhr (hclean sl1)
+        have sy := uwf (u := b1) (v := c0 ^ 2) (P := y) (q := q) dc0_2 hs hhr (hclean sy1)
+        have sl := uwf (u := c0) (v := c0 ^ 2) (P := l) (q := q) dc0_2 hs hhr (hclean sl1)
         have shz : (b1 ^ 256 * (c0 * b1) * h).coeff (256 * q + (r + s)) = 0 := by
-          apply coeff_pow256_small_poly_zero dc0b1 hhr
+          apply uAD9 dc0b1 hhr
           intro e j hj he
           obtain ⟨k, _, hk, rfl⟩ := sh1 e he
           have : 2 ^ k ≤ 32 := Nat.pow_le_pow_right (by decide) hk
@@ -1320,19 +1328,19 @@ theorem a2a1_zero_obstruction (η : BF64 →+* F)
           · change (2 ^ k + j) % 256 ≠ 128 + s; rw [Nat.mod_eq_of_lt hlt]; omega
           · change (2 ^ k + j) % 256 ≠ 64 + s; rw [Nat.mod_eq_of_lt hlt]; omega
         have bg1 : (b1 ^ 256 * (c0 * d0)).coeff (256 * q + (r + s)) = 0 :=
-          coeff_pow256_small_zero dcd hhr (by fin_cases ri <;> simp [r] <;> omega)
+          uxx dcd hhr (by fin_cases ri <;> simp [r] <;> omega)
         have bg2 : (d0 ^ 256 * c0 ^ 2).coeff (256 * q + (r + s)) = 0 :=
-          coeff_pow256_small_zero dc0_2 hhr (by fin_cases ri <;> simp [r] <;> omega)
+          uxx dc0_2 hhr (by fin_cases ri <;> simp [r] <;> omega)
         simp only [zero_pow (by decide : (256 : ℕ) ≠ 0), zero_pow (by decide : (2 : ℕ) ≠ 0),
           zero_mul, mul_zero, zero_add, add_zero, coeff_add, sy, sl, shz, bg1, bg2] at hz
         exact hz
       have e7 := eqAt 0
       have e6 := eqAt 1
       simp only [↓reduceIte, Fin.isValue, Fin.reduceEq] at e7 e6
-      have hy7 : y.coeff 128 = η (cAt base61 0 7) := by simpa [y] using linPow_coeff η base61 0 7
-      have hy6 : y.coeff 64 = η (cAt base61 0 6) := by simpa [y] using linPow_coeff η base61 0 6
-      have hl7 : l.coeff 128 = η (cAt low6 0 7) := by simpa [l] using linPow_coeff η low6 0 7
-      have hl6 : l.coeff 64 = η (cAt low6 0 6) := by simpa [l] using linPow_coeff η low6 0 6
+      have hy7 : y.coeff 128 = η (cAt base61 0 7) := by simpa [y] using uyz η base61 0 7
+      have hy6 : y.coeff 64 = η (cAt base61 0 6) := by simpa [y] using uyz η base61 0 6
+      have hl7 : l.coeff 128 = η (cAt low6 0 7) := by simpa [l] using uyz η low6 0 7
+      have hl6 : l.coeff 64 = η (cAt low6 0 6) := by simpa [l] using uyz η low6 0 6
       rw [hy7, hl7] at e7
       rw [hy6, hl6] at e6
       have detEq : (c0.coeff q ^ 256 * (c0 ^ 2).coeff s) *
@@ -1341,7 +1349,7 @@ theorem a2a1_zero_obstruction (η : BF64 →+* F)
         simp only [map_add, map_mul]
         linear_combination η (cAt base61 0 7) * e6 - η (cAt base61 0 6) * e7 +
           (c0.coeff q ^ 256 * (c0 ^ 2).coeff s * η (cAt base61 0 6) * η (cAt low6 0 7)) * h2f
-      exact (mul_eq_zero.mp detEq).resolve_right ((map_ne_zero η).mpr cert_det2_nz)
+      exact (mul_eq_zero.mp detEq).resolve_right ((map_ne_zero η).mpr uBYk)
     have c2 : c0.coeff 2 = 0 := by
       have h := hkill 2 4 (by decide)
       rw [sq_top c0 2 dc0] at h
@@ -1358,8 +1366,12 @@ theorem a2a1_zero_obstruction (η : BF64 →+* F)
       exact eq_zero_of_pow_eq_zero (show c0.coeff 0 ^ 258 = 0 by linear_combination h)
     apply hc0
     ext n
-    rcases n with _ | _ | _ | n;exact c0z;exact c1;exact c2;exact coeff_eq_zero_of_natDegree_lt (by omega)
-  -- Case 2: b2 ≠ 0! Step down d = 2, 1, 0 via solve56!
+    rcases n with _ | _ | _ | n
+    · exact c0z
+    · exact c1
+    · exact c2
+    · exact coeff_eq_zero_of_natDegree_lt (by omega)
+  -- Case 2: b2 ≠ 0! Step down d = 2, 1, 0 via uBN1!
   have stepA (d : ℕ) (hd : d ≤ 2) (hb2 : b2.natDegree ≤ d) (hb1 : b1.natDegree ≤ d)
       (hc : c0.natDegree ≤ d) :
       b2.coeff d = 0 ∧ b1.coeff d = 0 ∧ c0.coeff d = 0 := by
@@ -1387,25 +1399,25 @@ theorem a2a1_zero_obstruction (η : BF64 →+* F)
               e = rs6 ri ∧ j = 2 * d := by
           intro e j hj he hmod
           obtain ⟨k, _, hk, rfl⟩ := hP e he
-          exact check_clean_one6 ri ⟨d, by omega⟩ ⟨k, by omega⟩ ⟨j, by omega⟩ hj hmod
+          exact uBc3 ri ⟨d, by omega⟩ ⟨k, by omega⟩ ⟨j, by omega⟩ hj hmod
         have db2s : (b2 ^ 2).natDegree ≤ 2 * d := by rw [natDegree_pow]; omega
         have db1s : (b1 ^ 2).natDegree ≤ 2 * d := by rw [natDegree_pow]; omega
         have dc0s : (c0 ^ 2).natDegree ≤ 2 * d := by rw [natDegree_pow]; omega
         have dcb2 : (c0 * b2).natDegree ≤ 2 * d := natDegree_mul_le.trans (by omega)
         have dcb1 : (c0 * b1).natDegree ≤ 2 * d := natDegree_mul_le.trans (by omega)
-        have s0 := coeff_pow256_small_poly (u := b2) (v := b2 ^ 2) (P := h ^ 4) (q := q) db2s le_rfl hhr (cl (by decide) sh4)
-        have s1 := coeff_pow256_small_poly (u := b2) (v := c0 ^ 2) (P := y ^ 2) (q := q) dc0s le_rfl hhr (cl (by decide) sy2)
-        have s2 := coeff_pow256_small_poly (u := b1) (v := c0 ^ 2) (P := y) (q := q) dc0s le_rfl hhr (cl (by decide) sy1)
-        have s3 := coeff_pow256_small_poly (u := c0) (v := c0 ^ 2) (P := l) (q := q) dc0s le_rfl hhr (cl (by decide) sl1)
-        have s4a := coeff_pow256_small_poly (u := b2) (v := b1 ^ 2) (P := h ^ 2) (q := q) db1s le_rfl hhr (cl (by decide) sh2)
-        have s4b := coeff_pow256_small_poly (u := b1) (v := c0 * b2) (P := h ^ 2) (q := q) dcb2 le_rfl hhr (cl (by decide) sh2)
-        have s5 := coeff_pow256_small_poly (u := b1) (v := c0 * b1) (P := h) (q := q) dcb1 le_rfl hhr (cl (by decide) sh1)
+        have s0 := uwf (u := b2) (v := b2 ^ 2) (P := h ^ 4) (q := q) db2s le_rfl hhr (cl (by decide) sh4)
+        have s1 := uwf (u := b2) (v := c0 ^ 2) (P := y ^ 2) (q := q) dc0s le_rfl hhr (cl (by decide) sy2)
+        have s2 := uwf (u := b1) (v := c0 ^ 2) (P := y) (q := q) dc0s le_rfl hhr (cl (by decide) sy1)
+        have s3 := uwf (u := c0) (v := c0 ^ 2) (P := l) (q := q) dc0s le_rfl hhr (cl (by decide) sl1)
+        have s4a := uwf (u := b2) (v := b1 ^ 2) (P := h ^ 2) (q := q) db1s le_rfl hhr (cl (by decide) sh2)
+        have s4b := uwf (u := b1) (v := c0 * b2) (P := h ^ 2) (q := q) dcb2 le_rfl hhr (cl (by decide) sh2)
+        have s5 := uwf (u := b1) (v := c0 * b1) (P := h) (q := q) dcb1 le_rfl hhr (cl (by decide) sh1)
         have bg0 : (b2 ^ 256 * d0 ^ 2).coeff (256 * q + (rs6 ri + 2 * d)) = 0 :=
-          coeff_pow256_small_zero dd0_2 hhr (by fin_cases ri <;> simp [rs6] <;> omega)
+          uxx dd0_2 hhr (by fin_cases ri <;> simp [rs6] <;> omega)
         have bg1 : (b1 ^ 256 * (c0 * d0)).coeff (256 * q + (rs6 ri + 2 * d)) = 0 :=
-          coeff_pow256_small_zero dcd hhr (by fin_cases ri <;> simp [rs6] <;> omega)
+          uxx dcd hhr (by fin_cases ri <;> simp [rs6] <;> omega)
         have bg2 : (d0 ^ 256 * c0 ^ 2).coeff (256 * q + (rs6 ri + 2 * d)) = 0 :=
-          coeff_pow256_small_zero dc0_2 hhr (by fin_cases ri <;> simp [rs6] <;> omega)
+          uxx dc0_2 hhr (by fin_cases ri <;> simp [rs6] <;> omega)
         simp only [coeff_add, s0, s1, s2, s3, s4a, s4b, s5, bg0, bg1, bg2, add_zero,
           sq_top b2 d hb2, sq_top b1 d hb1, sq_top c0 d hc,
           mul_top c0 b2 d hc hb2, mul_top c0 b1 d hc hb1] at hz
@@ -1418,12 +1430,12 @@ theorem a2a1_zero_obstruction (η : BF64 →+* F)
             h.coeff (rs6 ri) = η (cAt top61 0 k) := by
           rw [hr]
           refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-          · simpa [h] using linPow_coeff η top61 2 k
-          · simpa [y] using linPow_coeff η base61 1 k
-          · simpa [y] using linPow_coeff η base61 0 k
-          · simpa [l] using linPow_coeff η low6 0 k
-          · simpa [h] using linPow_coeff η top61 1 k
-          · simpa [h] using linPow_coeff η top61 0 k
+          · simpa [h] using uyz η top61 2 k
+          · simpa [y] using uyz η base61 1 k
+          · simpa [y] using uyz η base61 0 k
+          · simpa [l] using uyz η low6 0 k
+          · simpa [h] using uyz η top61 1 k
+          · simpa [h] using uyz η top61 0 k
         fin_cases ri
         · obtain ⟨e0, e1, e2, e3, e4, e5⟩ := eval6 7 (by decide)
           simp only [mat56, row6, atIndex, List.getD, List.getElem?_cons_succ, List.getElem?_cons_zero,
@@ -1454,7 +1466,7 @@ theorem a2a1_zero_obstruction (η : BF64 →+* F)
             b2.coeff q ^ 256 * c0.coeff d ^ 2 * (b1.coeff q ^ 256 * c0.coeff d ^ 2) ^ 4 +
            b2.coeff q ^ 768 * b1.coeff q ^ 1024 * b1.coeff d ^ 4 * c0.coeff d ^ 10 +
            b2.coeff q ^ 256 * b1.coeff q ^ 1536 * b2.coeff d ^ 2 * c0.coeff d ^ 12) * h2
-      exact solve56 η _ _ _ _ _ _ hsys syz
+      exact uBN1 η _ _ _ _ _ _ hsys syz
     have hb2d : b2.coeff d = 0 := by
       have h := (atQ d).1
       rw [← pow_add] at h; exact eq_zero_of_pow_eq_zero h
@@ -1478,12 +1490,16 @@ theorem a2a1_zero_obstruction (η : BF64 →+* F)
   obtain ⟨_, _, c0_0⟩ := stepA 0 (by decide) db2_0 db1_0 dc0_0
   apply hc0
   ext n
-  rcases n with _ | _ | _ | n;exact c0_0;exact c0_1;exact c0_2;exact coeff_eq_zero_of_natDegree_lt (by omega)
+  rcases n with _ | _ | _ | n
+  · exact c0_0
+  · exact c0_1
+  · exact c0_2
+  · exact coeff_eq_zero_of_natDegree_lt (by omega)
 
 end BitHelpers
-end Narrow61
+end uADQ
 
 
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet
+end ProximityPrize.SubmissionBinaryLower.ucG
 end
