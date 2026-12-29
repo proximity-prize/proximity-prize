@@ -6,6 +6,7 @@ import ProximityPrize.SubmissionBinaryLower.Rates85EdgePrice70
 import ProximityPrize.SubmissionBinaryLower.Rates85PayCore85
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 open ProximityPrize.SubmissionBinaryLower.uvB
 namespace ProximityPrize.SubmissionBinaryLower.uAoZ
 noncomputable section

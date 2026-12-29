@@ -5,6 +5,7 @@ import ProximityPrize.SubmissionBinaryLower.AffineZero68
 import ProximityPrize.SubmissionBinaryLower.Rates85LocalPay72PriceProofG25663x236
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 open ProximityPrize.SubmissionBinaryLower.FQ renaming f17 → q0
 open ProximityPrize.SubmissionBinaryLower.LPR
 section ProofsLocalPay71PriceProofG25663x478gen71s0r18

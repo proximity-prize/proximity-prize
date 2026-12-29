@@ -5,6 +5,7 @@ import ProximityPrize.SubmissionBinaryLower.Rates85PayCore85
 import ProximityPrize.SubmissionBinaryLower.Rates85TMoveShape69
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 open ProximityPrize.SubmissionBinaryLower.FQ renaming f14 → q0
 open ProximityPrize.SubmissionBinaryLower.FQ renaming f11 → w0
 open ProximityPrize.SubmissionBinaryLower.FQ renaming f13 → j0

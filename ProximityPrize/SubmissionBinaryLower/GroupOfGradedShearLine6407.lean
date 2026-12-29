@@ -2,6 +2,7 @@ import ProximityPrize.SubmissionBinaryLower.QuarticPencil6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfHardScalarResidual6407
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 section
 namespace ProximityPrize.SubmissionBinaryLower.uACu
 open Polynomial ubi ubw ucq
@@ -23,12 +24,12 @@ private theorem swap_coeff {R:Type*} [CommRing R] (P:Polynomial R[X]) (a b:ℕ):
    simp only[coeff_monomial,Finsupp.single_apply]
    by_cases a=i<;>by_cases b=j<;>simp[*,eq_comm]
 theorem uD11 {A:Type*} [CommRing A] (P:ContactPoly A) (d:ℕ):
-  ydeg P≤ d↔∀ k,(P.coeff k).natDegree≤ d:=by
+  ydeg P<= d↔∀ k,(P.coeff k).natDegree<= d:=by
  constructor
  ·intro h k
   apply natDegree_le_iff_coeff_eq_zero.mpr
   intro j hj
-  rw[←swap_coeff P j k]
+  rw[<-swap_coeff P j k]
   rw[coeff_eq_zero_of_natDegree_lt (h.trans_lt hj),coeff_zero]
  ·intro h
   unfold ydeg
@@ -48,7 +49,7 @@ local notation (priority := high) "X" => Polynomial.X
 local notation "PP" R => Polynomial (Polynomial R)
 section Ring
 variable {R:Type*} [CommRing R]
-theorem uCN3 {ι:Type*} (s:Finset ι) (p:ι→ PP R) (d:ℕ)
+theorem uCN3 {ι:Type*} (s:Finset ι) (p:ι-> PP R) (d:ℕ)
   (h: ∀ i∈s,Homogeneous d (p i)):Homogeneous d (∑ i∈s,p i):=by
  intro k j ne
  simp only[finsetSum_coeff]
@@ -82,19 +83,19 @@ theorem uAUP {p:PP R} {d:ℕ} (hp:Homogeneous d p) (r:R):
   have h₂:=uAA0 r 0 1 k j ne
   have e₁:monomial 1 (monomial 0 (1:R))=(X:PP R):=by simp[monomial_one_one_eq_X]
   have e₂:monomial 0 (monomial 1 r:R[X])=C (C r*X):=by
-   simp[←C_mul_X_pow_eq_monomial]
+   simp[<-C_mul_X_pow_eq_monomial]
   rw[e₁] at h₁
   rw[e₂] at h₂
   rw[coeff_add,coeff_add,h₁ (by omega),h₂,add_zero]
- rw[←pform]
+ rw[<-pform]
  unfold homogenize
  rw[map_sum]
  apply uCN3
  intro k hk
- have kh:k≤ d:=Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
+ have kh:k<= d:=Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
  have ee:shift r (monomial k (monomial (d-k) ((dehom p).coeff k)))=
    C (monomial (d-k) ((dehom p).coeff k))*((X:PP R)+C (C r*X))^k:=by
-  simp[shift,←C_mul_X_pow_eq_monomial]
+  simp[shift,<-C_mul_X_pow_eq_monomial]
  rw[ee]
  have h₀:Homogeneous (d-k) (C (monomial (d-k) ((dehom p).coeff k)):PP R):=by
   simpa only [zero_add,monomial_zero_left] using uAA0 ((dehom p).coeff k) 0 (d-k)
@@ -111,7 +112,7 @@ section Field
 variable {K:Type*} [Field K] [CharP K 2]
 theorem uAz0 {R:Type*} [CommRing R] {p:PP R} {d J:ℕ}
   (h:Homogeneous d p):
-  (∀ k,(p.coeff k).natDegree≤ J)↔(X:R[X])^(d-J)∣dehom p:=by
+  (∀ k,(p.coeff k).natDegree<= J)↔(X:R[X])^(d-J)∣dehom p:=by
  rw[X_pow_dvd_iff]
  constructor
  ·intro bound k hk
@@ -177,11 +178,11 @@ theorem uBCJ {a b:R} (an:a≠0) (hab:(line a b).IsPrimitive)
   change taylor (loc b/loc a) ((line a b).map loc)=_
   simp only[line,Polynomial.map_add,Polynomial.map_mul,Polynomial.map_C,Polynomial.map_X,
    LinearMap.map_add,taylor_mul,taylor_C,taylor_X]
-  rw[mul_add,←C_mul,mul_div_cancel₀ (loc b) ae,add_assoc,←map_add,CharTwo.add_self_eq_zero,
+  rw[mul_add,<-C_mul,mul_div_cancel₀ (loc b) ae,add_assoc,<-map_add,CharTwo.add_self_eq_zero,
    map_zero,add_zero]
  change _↔X^ell∣e (P.map loc)
  have ee:=map_dvd_iff (a:=((line a b).map loc)^ell) (b:=P.map loc) e
- rw[←ee,map_pow]
+ rw[<-ee,map_pow]
  change e ((line a b).map loc)^ell∣_↔_
  rw[moved,mul_pow]
  rw[mul_comm]
@@ -190,7 +191,7 @@ noncomputable def nativeLinear (a b:R):PP R:=
  C (C a)*X+C (C b*X)
 theorem uA9W (a b:R):Homogeneous 1 (nativeLinear a b):=by
  have e:nativeLinear a b=monomial 1 (monomial 0 a)+monomial 0 (monomial 1 b):=by
-  simp[nativeLinear,←C_mul_X_pow_eq_monomial,monomial_zero_left]
+  simp[nativeLinear,<-C_mul_X_pow_eq_monomial,monomial_zero_left]
  rw[e]
  intro k j h
  rw[coeff_add,coeff_add,uAA0 a 1 0 k j (by omega),
@@ -205,15 +206,15 @@ theorem line_slope {a b:R} (an:a≠0):(line a b).natDegree=1:=by
 theorem uC99 {a b:R} (an:a≠0) (ab:(line a b).IsPrimitive)
   {P:PP R} (d J:ℕ) (H:Homogeneous d P)
   (cap: ∀ k,((shift (algebraMap R F b/algebraMap R F a)
-   (baseChange (F:=F) P)).coeff k).natDegree≤ J):
-  ∃ Q:PP R,Homogeneous (d-(d-J)) Q ∧
+   (baseChange (F:=F) P)).coeff k).natDegree<= J):
+  ∃ Q:PP R,Homogeneous (d-(d-J)) Q /\
    P=nativeLinear a b^(d-J)*Q:=by
  let ell:=d-J
  let r:=algebraMap R F b/algebraMap R F a
  have dv:=(uAz0 (uAUP (uAUN (F:=F) H) r)).mp cap
  rw[uAs7,uAs2] at dv
  obtain ⟨q,e⟩:=(uBCJ (F:=F) an ab (dehom P) ell).mpr dv
- have qd:q.natDegree≤ d-ell:=by
+ have qd:q.natDegree<= d-ell:=by
   by_cases qn:q=0
   ·rw[qn,natDegree_zero]
    exact Nat.zero_le _
@@ -230,7 +231,7 @@ theorem uC99 {a b:R} (an:a≠0) (ab:(line a b).IsPrimitive)
  refine ⟨Q,hQ,?_⟩
  apply uAs5 H
  ·have hN:=u7S (uAhI (uA9W a b) ell) hQ
-  simpa only [Nat.mul_one,Nat.add_sub_of_le (show ell≤ d from Nat.sub_le d J)] using hN
+  simpa only [Nat.mul_one,Nat.add_sub_of_le (show ell<= d from Nat.sub_le d J)] using hN
  ·rw[map_mul,map_pow,uAs6]
   change dehom P=line a b^ell*dehom (homogenize (d-ell) q)
   rw[uAs4 _ _ qd,e]
@@ -253,8 +254,8 @@ theorem uBFe (p:A[X]):p.derivative.derivative=0:=by
   simp only[Nat.cast_add,Nat.cast_one] at h
   simp[h]
 theorem uAuf [IsGCDMonoid A[X]] (a:A[X]) (an:a≠0):
-  ∃ g d:A[X],g≠0∧d≠0∧g.derivative=0∧a=g*d ∧
-   a.derivative=g*d.derivative∧(line d d.derivative).IsPrimitive:=by
+  ∃ g d:A[X],g≠0/\d≠0/\g.derivative=0/\a=g*d /\
+   a.derivative=g*d.derivative/\(line d d.derivative).IsPrimitive:=by
  letI:NormalizedGCDMonoid A[X]:=Classical.choice inferInstance
  let g:=gcd a a.derivative
  obtain ⟨d,e,ad,ae,ude⟩:=extract_gcd a a.derivative
@@ -295,8 +296,8 @@ theorem uAuf [IsGCDMonoid A[X]] (a:A[X]) (an:a≠0):
  have hd:q∣d:=by simpa [line,coeff_mul_X] using all 1
  exact isUnit_of_dvd_unit (dvd_gcd hd he) ude
 example (K:Type*) [Field K] [CharP K 2] (a:K[X][X]) (an:a≠0):
-  ∃ g d:K[X][X],g≠0∧d≠0∧g.derivative=0∧a=g*d ∧
-   a.derivative=g*d.derivative∧(line d d.derivative).IsPrimitive:=
+  ∃ g d:K[X][X],g≠0/\d≠0/\g.derivative=0/\a=g*d /\
+   a.derivative=g*d.derivative/\(line d d.derivative).IsPrimitive:=
  uAuf a an
 end ProximityPrize.SubmissionBinaryLower.udR
 end
@@ -311,7 +312,7 @@ local notation "CP" => ContactPoly (Polynomial K)
 local notation "R" => Polynomial (Polynomial K)
 noncomputable def seedDegree (a:R):ℕ:=mixed 0 (C (C a):CP)
 theorem uur (a:R) (h:ℕ):
-  seedDegree a≤ h↔∀ i,(a.coeff i).natDegree≤ h:=by
+  seedDegree a<= h↔∀ i,(a.coeff i).natDegree<= h:=by
  rw[seedDegree,ujW]
  constructor
  ·intro h i
@@ -330,15 +331,15 @@ theorem uAWx {a b:R} (an:a≠0) (bn:b≠0):
   seedDegree (a*b)=seedDegree a+seedDegree b:=by
  unfold seedDegree
  rw[map_mul,map_mul,mixed_mul _ (C_ne_zero.mpr (C_ne_zero.mpr an)) (C_ne_zero.mpr (C_ne_zero.mpr bn))]
-theorem uDKj (a:R):seedDegree a.derivative≤ seedDegree a:=by
+theorem uDKj (a:R):seedDegree a.derivative<= seedDegree a:=by
  apply (uur _ _).mpr
  intro i
  rw[coeff_derivative]
- have n:((i:K[X])+1).natDegree=0:=by rw[←Nat.cast_succ,←C_eq_natCast,natDegree_C]
+ have n:((i:K[X])+1).natDegree=0:=by rw[<-Nat.cast_succ,<-C_eq_natCast,natDegree_C]
  exact natDegree_mul_le.trans (by rw[n,add_zero];exact (uur _ _).mp le_rfl (i+1))
 theorem u2L (a b:R) (k j:ℕ):
   ((nativeLinear a b).coeff k).coeff j =
-   if k=1∧j=0 then a else if k=0∧j=1 then b else 0:=by
+   if k=1/\j=0 then a else if k=0/\j=1 then b else 0:=by
  unfold nativeLinear
  simp only[coeff_add,coeff_C_mul_X,coeff_C]
  split_ifs<;>simp_all [coeff_C,coeff_C_mul_X,coeff_X]<;>(intro eq;omega)
@@ -357,7 +358,7 @@ theorem uAGA {a b:R} (an:a≠0):(nativeLinear a b).natDegree=1:=by
   have t:=u2L a b 1 0
   rw[z,coeff_zero] at t
   exact an (by simpa using t.symm)
-theorem uA3L (w:ℕ) (hw:1≤ w) {a:R} (an:a≠0):
+theorem uA3L (w:ℕ) (hw:1<= w) {a:R} (an:a≠0):
   wdeg w (nativeLinear a a.derivative)=w-1+a.natDegree:=by
  apply Nat.le_antisymm
  ·apply (ug4 _ _ _).mpr
@@ -391,7 +392,7 @@ theorem uA3K (q:ℕ) {a:R} (an:a≠0):
    have v:=(uur _ _).mp (uDKj a) i
    omega
   ·simp at nz
- ·have h:seedDegree a≤ mixed q (nativeLinear a a.derivative)-q:=by
+ ·have h:seedDegree a<= mixed q (nativeLinear a a.derivative)-q:=by
    apply (uur _ _).mpr
    intro i
    by_cases z:a.coeff i=0
@@ -431,7 +432,7 @@ noncomputable def evAt (x:K) (y:K[X]) (z:K) (P:K[X]):
   LocalPoly (Polynomial K) →+* K[X]:=
  (evalLocal x (y.eval z) P).comp
   (mapRingHom (mapRingHom (mapRingHom (evalRingHom z))))
-theorem uATJ {w W s:ℕ} (x:K) (y:K[X]) (z:K) (P:K[X]) (fc:KerDIdx w W s→K[X]):
+theorem uATJ {w W s:ℕ} (x:K) (y:K[X]) (z:K) (P:K[X]) (fc:KerDIdx w W s->K[X]):
   evAt x y z P (localized x y fc)=
    evalContact (ubu (∑ e,cC (fc e)*ucS e.1) z) P:=by
  have hZ: ∀ f g:ContactPoly (Polynomial K),ubu (f*g) z=ubu f z*ubu g z:=by
@@ -445,7 +446,7 @@ theorem uATJ {w W s:ℕ} (x:K) (y:K[X]) (z:K) (P:K[X]) (fc:KerDIdx w W s→K[X])
  rw[usr,uwo,uya,map_mul,uwm,u4K,
   hZ,utc,utd,upN,u4I]
 theorem uATK {w WF W s d:ℕ} (x:K) (y:K[X]) (z:K) (P:K[X])
-  (fc:KerDIdx w WF d→K[X]) (gc:KerDIdx w W s→K[X]) (h b:ℕ) (L:Fibre K)
+  (fc:KerDIdx w WF d->K[X]) (gc:KerDIdx w W s->K[X]) (h b:ℕ) (L:Fibre K)
   (hF:(localized x y fc).coeff 0=(Polynomial.X:Fibre K)^h*L)
   (rows:remainderConditions (localized x y fc) ((Polynomial.X:Fibre K)^h) L b (localized x y gc))
   (onF:evalContact (ubu (∑ e,cC (fc e)*ucS e.1) z) P=0)
@@ -469,7 +470,7 @@ theorem uATK {w WF W s d:ℕ} (x:K) (y:K[X]) (z:K) (P:K[X])
   calc
    _=ev ((C (Polynomial.X:Fibre K))^h):=congrArg ev (map_pow _ _ _)
    _=_:=map_pow ev _ _
- rw[←uATJ x y z P gc]
+ rw[<-uATJ x y z P gc]
  exact miss_dvd ev _ _ _ ((Polynomial.X:Fibre K)^h) L hF b rows
   ((uATJ x y z P fc).trans onF) he (hpow ▸ hunit.pow_right)
 end ProximityPrize.SubmissionBinaryLower.u9N
@@ -479,8 +480,8 @@ open u9N ul7 BCHKSSubstitutionVanish
 open scoped BigOperators
 set_option maxHeartbeats 1800000
 variable {K I:Type*} [Field K] [CharP K 2] [Fintype I] [DecidableEq I]
-theorem uzR (w W:ℕ) (G:ContactPoly (Polynomial K)) (hw:wdeg w G≤ W) (z:K):
-  wdeg w (ubu G z)≤ W:=by
+theorem uzR (w W:ℕ) (G:ContactPoly (Polynomial K)) (hw:wdeg w G<= W) (z:K):
+  wdeg w (ubu G z)<= W:=by
  rw[ug4] at hw ⊢
  intro k j i hn
  apply hw k j i
@@ -488,7 +489,7 @@ theorem uzR (w W:ℕ) (G:ContactPoly (Polynomial K)) (hw:wdeg w G≤ W) (z:K):
  apply hn
  simp[ubu,coeff_map,h]
 theorem fitted {w W WF s d:ℕ} (x:K) (y:K[X]) (z:K) (P:K[X])
-  (fc:KerDIdx w WF d→K[X]) (gc:KerDIdx w W s→K[X]) (V:LocalPoly (Polynomial K))
+  (fc:KerDIdx w WF d->K[X]) (gc:KerDIdx w W s->K[X]) (V:LocalPoly (Polynomial K))
   (m:ℕ) (hc:twOrdGE (localized x y gc-localized x y fc*V) m)
   (onF:evalContact (ubu (∑ e,cC (fc e)*ucS e.1) z) P=0) (fit:P.eval x=y.eval z):
   (Polynomial.X-C x)^(2*m)∣evalContact (ubu (∑ e,cC (gc e)*ucS e.1) z) P:=by
@@ -505,7 +506,7 @@ set_option maxHeartbeats 2600000
 set_option maxRecDepth 5000
 variable {K:Type} [Field K] [CharP K 2] {I:Type*} [Fintype I]
 local notation (priority := high) "X" => Polynomial.X
-theorem uAYC (x:I↪K) (Q:K[X]) (n:I→ℕ)
+theorem uAYC (x:I↪K) (Q:K[X]) (n:I->ℕ)
   (root: ∀ i,(X-C (x i))^(n i)∣Q) (load:Q.natDegree<∑ i,n i):Q=0:=by
  have dv:(∏ i:I,(X-C (x i))^(n i))∣Q:=by
   apply Finset.prod_dvd_of_coprime

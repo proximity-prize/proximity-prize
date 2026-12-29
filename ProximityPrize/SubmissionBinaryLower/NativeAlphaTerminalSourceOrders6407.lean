@@ -1,7 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalPowerOrders6407
-import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalSlopeOrders6407
+import ProximityPrize.SubmissionBinaryLower.GroupOfCrossPlan430
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.ubQ
 open Polynomial ubl ubY ucB ucP
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -50,7 +51,7 @@ theorem NativeAlphaData.TerminalData.source_orders {D:ubN} {s:ubh D}
   let g:=ord x (ext (planeMap (A.secondG B)))
   let zd:=ord x (ext (planeMap B.den))
   let zz:=ord x (ext (planeMap (alphaY (C A.eta) B.num B.den)))
-  (g=0∨zd=0)∧(0< zd→ zz=0)∧(M=0→0< g→ zz=0):=by
+  (g=0\/zd=0)/\(0< zd-> zz=0)/\(M=0->0< g-> zz=0):=by
  let a:=(A.secondG B).map jK
  let b:=B.den.map jK
  let source:=(alphaY (C A.eta) B.num B.den).map jK
@@ -75,9 +76,9 @@ theorem NativeAlphaData.TerminalData.source_orders {D:ubN} {s:ubh D}
    eval_mul,eval_pow,eval_add,eval_C] using e
  dsimp only
  simp only[ucj]
- change ((a.rootMultiplicity x:ℤ)=0∨(b.rootMultiplicity x:ℤ)=0) ∧
-  (0<(b.rootMultiplicity x:ℤ)→(source.rootMultiplicity x:ℤ)=0) ∧
-  ((M.rootMultiplicity x:ℤ)=0→0<(a.rootMultiplicity x:ℤ)→(source.rootMultiplicity x:ℤ)=0)
+ change ((a.rootMultiplicity x:ℤ)=0\/(b.rootMultiplicity x:ℤ)=0) /\
+  (0<(b.rootMultiplicity x:ℤ)->(source.rootMultiplicity x:ℤ)=0) /\
+  ((M.rootMultiplicity x:ℤ)=0->0<(a.rootMultiplicity x:ℤ)->(source.rootMultiplicity x:ℤ)=0)
  have z (h:source.eval x≠0):(source.rootMultiplicity x:ℤ)=0:=by rw[rootMultiplicity_eq_zero h,Nat.cast_zero]
  constructor
  ·by_cases ar:a.eval x=0

@@ -2,6 +2,7 @@ import ProximityPrize.SubmissionBinaryLower.QuarticPencil6407
 import ProximityPrize.SubmissionBinaryLower.B6401Params
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.ucP
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary ubl
 open scoped Classical BigOperators
@@ -16,7 +17,7 @@ private theorem uBdX (n:ℕ) (h:4∣n):2∣n.choose 2:=by
  rw[e,Nat.mul_div_cancel_left _ (by decide)]
  exact dvd_mul_right _ _
 theorem ue4:
-  Ndom.derivative=C (Ndom.coeff 1)∧Ndom.coeff 1≠0 ∧
+  Ndom.derivative=C (Ndom.coeff 1)/\Ndom.coeff 1≠0 /\
    hasseDeriv 2 Ndom=C (Ndom.coeff 2):=by
  obtain ⟨hlin,hnz⟩:=uzT 21 le_rfl
  rw[upX] at hlin hnz
@@ -30,7 +31,7 @@ theorem ue4:
    by_cases h:Ndom.coeff (i+1)=0
    ·simp[h]
    obtain ⟨d,e⟩:=hlin (i+1) h
-   have dp:1≤ d:=by
+   have dp:1<= d:=by
     by_contra! q
     have dz:d=0:=by omega
     simp[dz] at e
@@ -50,7 +51,7 @@ theorem ue4:
    by_cases h:Ndom.coeff (i+2)=0
    ·simp[h]
    obtain ⟨d,e⟩:=hlin (i+2) h
-   have dp:2≤ d:=by
+   have dp:2<= d:=by
     by_contra! q
     interval_cases d<;>norm_num at e<;>omega
    have dd:4∣i+2:=by
@@ -59,10 +60,10 @@ theorem ue4:
    rw[(CharP.cast_eq_zero_iff K 2 _).mpr (uBdX _ dd),zero_mul]
   simpa [hasseDeriv_coeff,coeff_C,zero] using bound
 theorem u7l:
-  ∃ κ:K[X],κ.natDegree≤0∧hasseDeriv 2 Ndom=κ*Ndom.derivative:=by
+  ∃ κ:K[X],κ.natDegree<=0/\hasseDeriv 2 Ndom=κ*Ndom.derivative:=by
  obtain ⟨d,nd,h⟩:=ue4
  refine ⟨C (Ndom.coeff 2/Ndom.coeff 1),(natDegree_C _).le,?_⟩
- rw[d,h,←C_mul,div_mul_cancel₀ _ nd]
+ rw[d,h,<-C_mul,div_mul_cancel₀ _ nd]
 theorem udu:Ndom.natDegree=2097152:=by
  unfold Ndom
  rw[natDegree_prod _ _ (fun i _=> X_sub_C_ne_zero (BinaryIRSProfile.domain i))]

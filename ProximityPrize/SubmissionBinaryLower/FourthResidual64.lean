@@ -1,22 +1,15 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceSquareBranch6407
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 set_option autoImplicit false
 namespace ProximityPrize.SubmissionBinaryLower.ubQ
 open Polynomial ubY uby
 open ucF (ueT)
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-
-/-- A weakened direct cross inequality, available after the first cross
-    payment has been excluded. Retain the actual reduced denominator
-    until the vanishing derivative determines what divides the residual. -/
 def upf (D:ubN):Prop:=
- 1000*(D.W_F-5242874)+1200*(D.n0+D.n1) ≤
-   296879000+1090*D.n3+68*(denominator (D.gj 2)).natDegree
-
-/-- Cancelling the common factor with the derivative leaves a polynomial
-    coprime to its own derivative. A square product then forces that
-    reduced polynomial into its other factor. -/
+ 1000*(D.W_F-5242874)+1200*(D.n0+D.n1) <=
+   297205000+1090*D.n3+68*(denominator (D.gj 2)).natDegree
 theorem uBGF {K:Type*} [Field K] [CharP K 2]
     (a e h:K[X]) (u:K) (an:a≠0) (un:u≠0) (sq:C u*a*e=h^2):
     denominator a ∣ e:=by

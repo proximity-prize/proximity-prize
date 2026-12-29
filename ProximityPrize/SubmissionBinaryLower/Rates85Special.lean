@@ -4,6 +4,7 @@ import ProximityPrize.SubmissionBinaryLower.Extra53
 import ProximityPrize.SubmissionBinaryLower.AffineZero68
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
 set_option maxHeartbeats 60000000
 set_option maxRecDepth 12000

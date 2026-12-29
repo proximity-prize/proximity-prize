@@ -2,6 +2,7 @@ import ProximityPrize.SubmissionBinaryLower.JetComplete
 import ProximityPrize.SubmissionBinaryLower.NativePlaceBetaPoleForms6407
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 section
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 section
@@ -54,16 +55,16 @@ inductive Trial where
  | psi
  | aux
  | skip
-def Trial.Local (d:Trial) (m b ν T:ℤ):Prop :=
+noncomputable def Trial.Local (d:Trial) (m b ν T:ℤ):Prop :=
  match d with
- | .psi => min 0 b-6≤T∧(2 ≤ m → min 0 b-2≤T) ∧
-   (m=0 → (b=0 → 0≤T)∧(b= -1 → -2≤T)∧(b=1 → -3≤T)) ∧
-   (m=1 → (b=3 → -4≤T)∧(b=4 → -2≤T)∧(b=5 → 0≤T)∧(b=6 → -3≤T) ∧
-    (b=0 → (1≤ν → -4≤T)∧(2≤ν → 0≤T)∧(4≤ν → 6≤T)))
- | .aux => -4≤T∧(2 ≤ m → -2≤T) ∧
-   (m=0 → (b=0 → 0≤T)∧(b= -1 → -2≤T)∧(b=1 → -2≤T)) ∧
-   (m=1 → (b=3 → 2≤T)∧(b=4 → 4≤T)∧(b=5 → -2≤T)∧(b=0 → (1≤ν → 0≤T)∧(4≤ν → 12≤T)))
- | .skip => T=0∧(m=1 → b≠6)
+ | .psi => min 0 b-6<=T/\(2 <= m -> min 0 b-2<=T) /\
+   (m=0 -> (b=0 -> 0<=T)/\(b= -1 -> -2<=T)/\(b=1 -> -3<=T)) /\
+   (m=1 -> (b=3 -> -4<=T)/\(b=4 -> -2<=T)/\(b=5 -> 0<=T)/\(b=6 -> -3<=T) /\
+    (b=0 -> (1<=ν -> -4<=T)/\(2<=ν -> 0<=T)/\(4<=ν -> 6<=T)))
+ | .aux => -4<=T/\(2 <= m -> -2<=T) /\
+   (m=0 -> (b=0 -> 0<=T)/\(b= -1 -> -2<=T)/\(b=1 -> -2<=T)) /\
+   (m=1 -> (b=3 -> 2<=T)/\(b=4 -> 4<=T)/\(b=5 -> -2<=T)/\(b=0 -> (1<=ν -> 0<=T)/\(4<=ν -> 12<=T)))
+ | .skip => T=0/\(m=1 -> b≠6)
 theorem Trial.Local.forget {k:Trial} {m b ν T:ℤ}
   (h:Trial.Local k m b ν T):Trial.Local k m b 0 T:=by
  cases k<;>simp only[Trial.Local] at h ⊢
@@ -90,17 +91,17 @@ include N
 theorem certificatePole
   (src:∀ v:E,∃ a b:E,v=a^2+φ X*b^2)
   (ip:Place E) (infty:∀ a:F[X],ip.ord (φ a) = -(a.natDegree:ℤ))
-  (fp:F → Place E)
+  (fp:F -> Place E)
   (place:∀ (x:F) (a:F[X]),(fp x).ord (φ a)=(a.rootMultiplicity x:ℤ))
   (J e:F[X]) (hJ:φ J≠0) (he:φ e≠0) (ha:(J*e).derivative≠0)
-  (cop:∀ x:F,(fp x).ord (φ J)=1 → (fp x).ord (φ e)=0)
+  (cop:∀ x:F,(fp x).ord (φ J)=1 -> (fp x).ord (φ e)=0)
   (f:E) (fn:f≠0) (fd:d.d1 f≠0)
-  (H Z Y:ℤ) (hh:0<H) (hz:Z=H*(e.natDegree:ℤ)) (hy:0≤Y)
-  (cap:∀ i:ℕ,4*H*((e*hasseDeriv i J+J*hasseDeriv i e).natDegree:ℤ)≤8*Z+Y) :
-  ∃ (k:Branch) (w:E),w≠0 ∧ -(H*ip.ord w)≤Price k Z Y ∧
-   (∀ x:F,k=.d → ((fp x).ord w+2*((fp x).ord f-(fp x).ord (φ J)+(fp x).ord (φ e)))%8=0) ∧
+  (H Z Y:ℤ) (hh:0<H) (hz:Z=H*(e.natDegree:ℤ)) (hy:0<=Y)
+  (cap:∀ i:ℕ,4*H*((e*hasseDeriv i J+J*hasseDeriv i e).natDegree:ℤ)<=8*Z+Y) :
+  ∃ (k:Branch) (w:E),w≠0 /\ -(H*ip.ord w)<=Price k Z Y /\
+   (∀ x:F,k=.d -> ((fp x).ord w+2*((fp x).ord f-(fp x).ord (φ J)+(fp x).ord (φ e)))%8=0) /\
    ∀ x:F,Local k ((fp x).ord (φ J)) ((fp x).ord f) ((fp x).ord (f+1))
-    ((fp x).ord (d.d1 f/f)) ((fp x).ord w)∧(1≤(fp x).ord (φ e) → 0≤(fp x).ord w):=by
+    ((fp x).ord (d.d1 f/f)) ((fp x).ord w)/\(1<=(fp x).ord (φ e) -> 0<=(fp x).ord w):=by
  let u:=φ J/φ e
  let A:=φ ((J*e).derivative)
  have hn:A≠0 :=
@@ -112,15 +113,15 @@ theorem certificatePole
  subst f
  have hg:g s u≠0:=by intro h; apply fn; rw[h,mul_zero]
  let P:=(8*Z+Y)/(4*H)
- have hp:2*(e.natDegree:ℤ)≤P:=by
+ have hp:2*(e.natDegree:ℤ)<=P:=by
   apply (Int.le_ediv_iff_mul_le (by omega:0<4*H)).mpr
   rw[hz]
   linarith
- have cap' (i:ℕ):((e*hasseDeriv i J+J*hasseDeriv i e).natDegree:ℤ)≤P:=by
+ have cap' (i:ℕ):((e*hasseDeriv i J+J*hasseDeriv i e).natDegree:ℤ)<=P:=by
   apply (Int.le_ediv_iff_mul_le (by omega:0<4*H)).mpr
   rw[mul_comm]
   exact cap i
- have cost:P*(4*H)≤8*Z+Y :=
+ have cost:P*(4*H)<=8*Z+Y :=
   (Int.le_ediv_iff_mul_le (by omega:0<4*H)).mp (le_refl P)
  obtain ⟨highE,highD⟩:=N.uAzY ip src infty s J e he hg P hp cap'
  have localcap (x:F):=N.uye (fp x) src x (place x) s J e hJ he hn hg
@@ -148,8 +149,8 @@ theorem certificatePole
   ·let w:=A^4*determinant s u/(g s u)^2
    have wn:w≠0:=div_ne_zero (mul_ne_zero (pow_ne_zero 4 hn) dd) (pow_ne_zero 2 hg)
    refine ⟨.d,w,wn,?_,?_,?_⟩
-   ·have hd : -(4*P) ≤ ip.ord w:=highD.resolve_left wn
-    change -(H*ip.ord w)≤8*Z+Y
+   ·have hd : -(4*P) <= ip.ord w:=highD.resolve_left wn
+    change -(H*ip.ord w)<=8*Z+Y
     linarith only[mul_le_mul_of_nonneg_left hd hh.le,cost]
    ·intro x _
     classical
@@ -172,7 +173,7 @@ theorem certificatePole
    intro x
    obtain ⟨_,low,_,pole,reg,_,unit⟩:=localcap x
    refine ⟨?_,fun h => (pole h).2.resolve_left wn⟩
-   have ld : -3≤(fp x).ord w:=low.resolve_left wn
+   have ld : -3<=(fp x).ord w:=low.resolve_left wn
    obtain ⟨z,hz'⟩:=uAEi s u ns ee
    have zn:z≠0:=by intro h; rw[hz',h,zero_pow (by decide:8≠0)] at dd; contradiction
    have even:(fp x).ord w % 2=0:=by
@@ -188,8 +189,8 @@ theorem certificatePole
  ·let w:=A^8*detector s u/(g s u)^2
   have wn:w≠0:=div_ne_zero (mul_ne_zero (pow_ne_zero 8 hn) ee) (pow_ne_zero 2 hg)
   refine ⟨.e,w,wn,?_,(fun _ h=>by cases h),?_⟩
-  ·have he' : -(8*P) ≤ ip.ord w:=highE.resolve_left wn
-   change -(H*ip.ord w)≤16*Z+2*Y
+  ·have he' : -(8*P) <= ip.ord w:=highE.resolve_left wn
+   change -(H*ip.ord w)<=16*Z+2*Y
    linarith only[mul_le_mul_of_nonneg_left he' hh.le,cost]
   intro x
   obtain ⟨low,_,mult,pole,reg,reg2,unit⟩:=localcap x
@@ -214,21 +215,21 @@ local notation "φ" => algebraMap F[X] E
 variable [CharP F 2] [PerfectRing F 2]
 theorem uA9g (J e:F[X]) (hJ:J≠0) (he:e≠0)
   (ha:(J*e).derivative≠0)
-  (cop:∀ x:F,(J.rootMultiplicity x:ℤ)=1 → (e.rootMultiplicity x:ℤ)=0)
+  (cop:∀ x:F,(J.rootMultiplicity x:ℤ)=1 -> (e.rootMultiplicity x:ℤ)=0)
   (f:E) (fn:f≠0) (fd:rationalDerivative f≠0)
-  (H Z Y:ℤ) (hh:0<H) (hz:Z=H*(e.natDegree:ℤ)) (hy:0≤Y)
-  (cap:∀ i:ℕ,4*H*((e*hasseDeriv i J+J*hasseDeriv i e).natDegree:ℤ)≤8*Z+Y) :
-  ∃ (k:Branch) (w:E),w≠0∧H*spatialDegree w≤Price k Z Y ∧
-   (∀ x:F,k=.d → (ord x w+2*(ord x f-(J.rootMultiplicity x:ℤ)+(e.rootMultiplicity x:ℤ)))%8=0) ∧
+  (H Z Y:ℤ) (hh:0<H) (hz:Z=H*(e.natDegree:ℤ)) (hy:0<=Y)
+  (cap:∀ i:ℕ,4*H*((e*hasseDeriv i J+J*hasseDeriv i e).natDegree:ℤ)<=8*Z+Y) :
+  ∃ (k:Branch) (w:E),w≠0/\H*spatialDegree w<=Price k Z Y /\
+   (∀ x:F,k=.d -> (ord x w+2*(ord x f-(J.rootMultiplicity x:ℤ)+(e.rootMultiplicity x:ℤ)))%8=0) /\
    ∀ x:F,Local k (J.rootMultiplicity x:ℤ) (ord x f) (ord x (f+1))
-    (ord x (rationalDerivative f/f)) (ord x w)∧(1≤(e.rootMultiplicity x:ℤ) → 0≤ord x w):=by
+    (ord x (rationalDerivative f/f)) (ord x w)/\(1<=(e.rootMultiplicity x:ℤ) -> 0<=ord x w):=by
  obtain ⟨d,N⟩:=us7 F
  have hd:(nativeDerivative F).dx (φ X)=1:=by
   change rationalDerivative (φ X)=1
   rw[ufU,derivative_X,map_one]
  have heq:d.d1 f=rationalDerivative f :=
   N.d1_eq ukv (nativeDerivative F) hd f
- have hx:∀ P:F[X],P≠0 → φ P≠0:=fun P hp =>
+ have hx:∀ P:F[X],P≠0 -> φ P≠0:=fun P hp =>
   (_root_.map_ne_zero_iff (algebraMap F[X] E) (IsFractionRing.injective F[X] E)).mpr hp
  have ip (a:F[X]):(infinity F).ord (φ a) = -(a.natDegree:ℤ) :=
   congrArg Neg.neg (spatialDegree_algebraMap a)
@@ -238,7 +239,7 @@ theorem uA9g (J e:F[X]) (hJ:J≠0) (he:e≠0)
   (infinity F) ip finite ep J e (hx J hJ) (hx e he) ha
   (fun x => by rw[ep,ep]; exact cop x) f fn (by rwa [heq]) H Z Y hh hz hy cap
  refine ⟨k,w,wn,?_,?_,?_⟩
- ·change -(H * -spatialDegree w)≤_ at deg
+ ·change -(H * -spatialDegree w)<=_ at deg
   simpa only [mul_neg,neg_neg] using deg
  ·intro x h
   have dx:=div72 x h
@@ -314,7 +315,7 @@ section
 variable (p:Place F) (s:Coeff F) (u:F)
 omit [CharP F 2] in
 theorem improve {x:F} {a b:ℤ} (h:p.lb (x^8) a)
-  (test:∀ n:ℤ,a≤n → n % 8=0 → b≤n):p.lb (x^8) b:=by
+  (test:∀ n:ℤ,a<=n -> n % 8=0 -> b<=n):p.lb (x^8) b:=by
  by_cases z:x^8=0
  ·exact Or.inl z
  exact Or.inr (test _ (h.resolve_left z) (p.uATG x z))
@@ -325,7 +326,7 @@ theorem one_zero:p.ord (1:F)=0:=by
  omega
 theorem standard (hu:u≠0) (us:p.ord u=1) (n:ℤ)
   (h:p.lb (g s u) n) :
-  p.lb (raw s u) (n-2+min n 1)∧p.lb (alt s u) (2*n-2):=by
+  p.lb (raw s u) (n-2+min n 1)/\p.lb (alt s u) (2*n-2):=by
  obtain ⟨a,b,c,d,e,t,i,j⟩:=p.uqY s u hu (Or.inl us) n h
  have u1:p.lb u 1:=Or.inr us.ge
  have u2:=p.power_lb hu 2
@@ -342,9 +343,9 @@ theorem standard (hu:u≠0) (us:p.ord u=1) (n:ℤ)
  have J:=u4.mul (D.power 2 (by decide))
  exact ⟨(J.weaken (by omega)).add (N.mul L),((Z.mul C).weaken (by omega)).add (J.weaken (by omega))⟩
 theorem principal (hu:u≠0) (us:p.ord u=1) (n:ℤ)
-  (h:p.lb (g s u) n) (n0 : -4≤n) (n1:n ≤ -2) :
-  p.lb (raw s u) (-4) ∧
-  (raw s u=0 → (∀ z:F,z^2≠u) → p.lb (alt s u) (if n= -4 then -8 else 0)):=by
+  (h:p.lb (g s u) n) (n0 : -4<=n) (n1:n <= -2) :
+  p.lb (raw s u) (-4) /\
+  (raw s u=0 -> (∀ z:F,z^2≠u) -> p.lb (alt s u) (if n= -4 then -8 else 0)):=by
  obtain ⟨a,b,c,d,e,_,i,j⟩:=p.uqY s u hu (Or.inl us) n h
  have u1:p.lb u 1:=Or.inr us.ge
  have u2:=p.power_lb hu 2
@@ -371,7 +372,7 @@ theorem principal (hu:u≠0) (us:p.ord u=1) (n:ℤ)
  ·have e0:=improve p (b:=0) e (by omega)
   exact (u4.mul ((e0.mul C).add ((d0.mul D).weaken (by omega)))).weaken (by omega)
 theorem sixth (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0) (h:p.ord (g s u)= -5) :
-  p.lb (raw s u) (-9)∧alt s u≠0:=by
+  p.lb (raw s u) (-9)/\alt s u≠0:=by
  obtain ⟨a,b,c,d,e,t,i,j⟩:=p.uqY s u hu (Or.inl us) (-5) (Or.inr h.ge)
  have u1:p.lb u 1:=Or.inr us.ge
  have u2:=p.power_lb hu 2
@@ -432,12 +433,12 @@ theorem shift_g:g (plusOne s) u=g s u +u:=by
  simp only[show (s.b+1)^8=s.b^8+1 by simpa using add_pow_char_pow s.b (1:F) 2 3]
  ring
 theorem near (hu:u≠0) (us:p.ord u=1) (ν:ℤ)
-  (h:p.lb (g s u+u) (1+ν)) (v:1≤ν) :
-  p.lb (raw s u) 2∧(2≤ν → p.lb (raw s u) 6) ∧
-  (raw s u=0 → (∀ z:F,z^2≠u) → p.lb (alt s u) 4) ∧
-  (4≤ν → p.lb (raw s u) 12 ∧
-   (raw s u=0 → (∀ z:F,z^2≠u) → p.lb (alt s u) 16)):=by
- rw[← shift_g] at h
+  (h:p.lb (g s u+u) (1+ν)) (v:1<=ν) :
+  p.lb (raw s u) 2/\(2<=ν -> p.lb (raw s u) 6) /\
+  (raw s u=0 -> (∀ z:F,z^2≠u) -> p.lb (alt s u) 4) /\
+  (4<=ν -> p.lb (raw s u) 12 /\
+   (raw s u=0 -> (∀ z:F,z^2≠u) -> p.lb (alt s u) 16)):=by
+ rw[<- shift_g] at h
  obtain ⟨a,b,c,d,e,_,i,j⟩:=p.uqY (plusOne s) u hu (Or.inl us) (1+ν) h
  simp only[plusOne] at a b c d e i j
  have u1:p.lb u 1:=Or.inr us.ge
@@ -505,9 +506,9 @@ theorem near (hu:u≠0) (us:p.ord u=1) (ν:ℤ)
 theorem simple_all {A f:F} (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
   (hn:A≠0) (az:p.ord A=0) (fn:f≠0) (fp:f+1≠0)
   (hf:g s u=u/f) (ns:∀ z:F,z^2≠u) :
-  (psiV s u A≠0 → Trial.Local .psi 1 (p.ord f) (p.ord (f+1)) (p.ord (psiV s u A))) ∧
-  (raw s u=0 → auxV s u A≠0 → Trial.Local .aux 1 (p.ord f) (p.ord (f+1)) (p.ord (auxV s u A))) ∧
-  (alt s u=0 → p.ord f≠6):=by
+  (psiV s u A≠0 -> Trial.Local .psi 1 (p.ord f) (p.ord (f+1)) (p.ord (psiV s u A))) /\
+  (raw s u=0 -> auxV s u A≠0 -> Trial.Local .aux 1 (p.ord f) (p.ord (f+1)) (p.ord (auxV s u A))) /\
+  (alt s u=0 -> p.ord f≠6):=by
  have go:p.ord (g s u)=1-p.ord f:=by rw[hf,p.div hu fn,us]
  have p1 (n:ℤ) (a:p.lb (raw s u) n) :
    p.lb (psiV s u A) (n-4-2*(1-p.ord f)):=by
@@ -524,9 +525,9 @@ theorem simple_all {A f:F} (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
   rw[p.mul (pow_ne_zero 2 hu) (pow_ne_zero 2 hg),p.pow hu,p.pow hg]
   omega
  have base:=standard p s u hu us (1-p.ord f) (Or.inr go.ge)
- have princ (lo:3≤ p.ord f) (hi:p.ord f≤5) :=
+ have princ (lo:3<= p.ord f) (hi:p.ord f<=5) :=
   principal p s u hu us (1-p.ord f) (Or.inr go.ge) (by omega) (by omega)
- have nr (h:p.ord f=0) (e:1≤ p.ord (f+1)) :=
+ have nr (h:p.ord f=0) (e:1<= p.ord (f+1)) :=
   near p s u hu us (p.ord (f+1)) (by
    have z:g s u+u=u*(f+1)/f:=by rw[hf]; field_simp; ring
    rw[z]
@@ -536,7 +537,7 @@ theorem simple_all {A f:F} (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
  refine ⟨?_,?_,fun a b => (s6 b).2 a⟩
  ·intro nz
   have v:=(p1 _ base.1).resolve_left nz
-  have pc (lo:3≤ p.ord f) (hi:p.ord f≤5) :=
+  have pc (lo:3<= p.ord f) (hi:p.ord f<=5) :=
    (p1 _ (princ lo hi).1).resolve_left nz
   refine ⟨by omega,by omega,by omega,fun _ => ⟨?_,?_,?_,?_,?_⟩⟩
   ·intro h; have:=pc (by omega) (by omega); omega
@@ -550,7 +551,7 @@ theorem simple_all {A f:F} (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
    ·have:=(p1 _ ((nr h (by omega)).2.2.2 x).1).resolve_left nz; omega
  ·intro zero nz
   have v:=(p2 _ base.2).resolve_left nz
-  have pc (lo:3≤ p.ord f) (hi:p.ord f≤5) :=
+  have pc (lo:3<= p.ord f) (hi:p.ord f<=5) :=
    (p2 _ ((princ lo hi).2 zero ns)).resolve_left nz
   refine ⟨by omega,by omega,by omega,fun _ => ⟨?_,?_,?_,?_⟩⟩
   ·intro h; have:=pc (by omega) (by omega); split_ifs at this<;>omega
@@ -573,7 +574,7 @@ def t3:F:=A^4*g3 s u/g s u
 def t4:F:=A^7*g4 s u/g s u
 theorem cleared (hu:u≠0) (hg:g s u≠0) :
   psiV s u A=A^2*(t3 s u A)^2+t2 s u A*t4 s u A+
-   t2 s u A*A^3*(A/u)^4*(1+u/g s u) ∧
+   t2 s u A*A^3*(A/u)^4*(1+u/g s u) /\
   auxV s u A=A*(A/u+t1 s u A)*(A/u*t2 s u A+t3 s u A)+(t2 s u A)^2:=by
  unfold psiV auxV raw t1 t2 t3 t4
  rw[low_eq,alt_eq]
@@ -584,13 +585,13 @@ theorem uATT (he:e*u=J) :
   let B:=num2 d J e
   let C:=num3 d J e
   let f:=g s u
-  A*g1 s u=e^2*d.d1 f ∧
-  A^3*g2 s u=A*e^4*d.d2 f+e^3*B*d.d1 f ∧
+  A*g1 s u=e^2*d.d1 f /\
+  A^3*g2 s u=A*e^4*d.d2 f+e^3*B*d.d1 f /\
   A^4*g3 s u=A*e^6*d.d3 f+e^4*C*d.d1 f:=by
  dsimp only
  obtain ⟨a,b,c,_⟩:=uzI d J e u he
  obtain ⟨x,y,z,_⟩:=d.chain s u
- rw[←a,←b,←c,x,y,z]
+ rw[<-a,<-b,<-c,x,y,z]
  refine ⟨by ring,?_,?_⟩
  ·linear_combination -CharTwo.two_eq_zero (R:=F)*(e^6*d.d1 u*d.d2 u*g1 s u)
  ·linear_combination -CharTwo.two_eq_zero (R:=F)*(e^8*d.d1 u*d.d3 u*g1 s u)
@@ -603,12 +604,12 @@ theorem jet_lowers (h:e*u=J) (hg:g s u≠0)
   (h3:p.lb (d.d3 (g s u)) n₃) (h4:p.lb (d.d4 (g s u)) n₄)
   (cap :
    let n:=p.ord (g s u)
-   j₁+n≤2*t+n₁∧j₂+n≤a+4*t+n₂∧j₂+n≤3*t+b+n₁ ∧
-   j₃+n≤a+6*t+n₃∧j₃+n≤4*t+c+n₁ ∧
-   j₄+n≤3*a+8*t+n₄∧j₄+n≤2*a+7*t+b+n₃∧j₄+n≤a+6*t+2*b+n₂ ∧
-   j₄+n≤5*t+2*a+r+n₁∧j₄+n≤5*t+3*b+n₁∧j₄+n≤5*t+a+b+c+n₁) :
+   j₁+n<=2*t+n₁/\j₂+n<=a+4*t+n₂/\j₂+n<=3*t+b+n₁ /\
+   j₃+n<=a+6*t+n₃/\j₃+n<=4*t+c+n₁ /\
+   j₄+n<=3*a+8*t+n₄/\j₄+n<=2*a+7*t+b+n₃/\j₄+n<=a+6*t+2*b+n₂ /\
+   j₄+n<=5*t+2*a+r+n₁/\j₄+n<=5*t+3*b+n₁/\j₄+n<=5*t+a+b+c+n₁) :
   let A:=e*d.d1 J+J*d.d1 e
-  p.lb (t1 s u A) j₁∧p.lb (t2 s u A) j₂∧p.lb (t3 s u A) j₃∧p.lb (t4 s u A) j₄:=by
+  p.lb (t1 s u A) j₁/\p.lb (t2 s u A) j₂/\p.lb (t3 s u A) j₃/\p.lb (t4 s u A) j₄:=by
  dsimp only[t1,t2,t3,t4] at cap ⊢
  obtain ⟨x,y,z⟩:=uATT s u d J e h
  rw[x,y,z]
@@ -626,9 +627,9 @@ theorem u2W (hu:u≠0) (hg:g s u≠0)
   (h1:p.lb (t1 s u A) j₁) (h2:p.lb (t2 s u A) j₂) (h3:p.lb (t3 s u A) j₃)
   (h4:p.lb (t4 s u A) j₄)
   (cap :
-   v≤2*a+2*j₃∧v≤j₂+j₄∧v≤j₂+3*a+4*l+min 0 b ∧
-   w≤a+min l j₁+min (l+j₂) j₃∧w≤2*j₂) :
-  p.lb (psiV s u A) v∧p.lb (auxV s u A) w:=by
+   v<=2*a+2*j₃/\v<=j₂+j₄/\v<=j₂+3*a+4*l+min 0 b /\
+   w<=a+min l j₁+min (l+j₂) j₃/\w<=2*j₂) :
+  p.lb (psiV s u A) v/\p.lb (auxV s u A) w:=by
  obtain ⟨x,y⟩:=cleared s u A hu hg
  rw[x,y]
  have z:p.lb (1:F) 0:=Or.inr (one_zero p).ge
@@ -640,12 +641,12 @@ theorem u2W (hu:u≠0) (hg:g s u≠0)
    ((((h2.mul (ha.power 3 (by decide))).mul (hl.power 4 (by decide))).mul f).weaken (by omega))),
   (((ha.mul P).mul Q).weaken (by omega)).add ((h2.power 2 (by decide)).weaken (by omega))⟩
 theorem uCL9 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t= -1)
-  (hu:e*u=J) (un:u≠0) (hg:g s u≠0) (u0:p.ord u≤0) {P z:ℤ}
-  (hz:2*z≤ P) (z0:0≤ z) (den:p.lb e (-z))
+  (hu:e*u=J) (un:u≠0) (hg:g s u≠0) (u0:p.ord u<=0) {P z:ℤ}
+  (hz:2*z<= P) (z0:0<= z) (den:p.lb e (-z))
   (a:p.lb (e*d.d1 J+J*d.d1 e) (-P)) (b:p.lb (e*d.d2 J+J*d.d2 e) (-P))
   (c:p.lb (e*d.d3 J+J*d.d3 e) (-P)) (r:p.lb (e*d.d4 J+J*d.d4 e) (-P)) :
   let A:=e*d.d1 J+J*d.d1 e
-  p.lb (psiV s u A) (-10*P+min 0 (p.ord (u/g s u)-4*p.ord u))∧p.lb (auxV s u A) (-6*P):=by
+  p.lb (psiV s u A) (-10*P+min 0 (p.ord (u/g s u)-4*p.ord u))/\p.lb (auxV s u A) (-6*P):=by
  obtain ⟨e1,e2,e3,_⟩:=p.jet_bounds d hc ht (Or.inr htv) e (-z) den
  obtain ⟨B,C,D⟩:=p.coeff_lb d den (e1.weaken (by omega)) (e2.weaken (by omega))
   (e3.weaken (by omega)) a b c r
@@ -659,17 +660,17 @@ end
 section
 variable (s y:Coeff F) (u:F) (d:Hasse F)
 theorem inv_jets (du:d.d1 u≠0) (inv:g s u*g y u=1) :
-  g1 s u*g y u+g s u*g1 y u=0 ∧
-  g2 s u*g y u+g1 s u*g1 y u+g s u*g2 y u=0 ∧
-  g3 s u*g y u+g2 s u*g1 y u+g1 s u*g2 y u+g s u*g3 y u=0 ∧
+  g1 s u*g y u+g s u*g1 y u=0 /\
+  g2 s u*g y u+g1 s u*g1 y u+g s u*g2 y u=0 /\
+  g3 s u*g y u+g2 s u*g1 y u+g1 s u*g2 y u+g s u*g3 y u=0 /\
   g4 s u*g y u+g3 s u*g1 y u+g2 s u*g2 y u+g1 s u*g3 y u+g s u*g4 y u=0:=by
  obtain ⟨a,b,c,e⟩:=d.chain s u
  obtain ⟨f,g',h,i⟩:=d.chain y u
  obtain ⟨l,m,n,o⟩:=d.pow8 1
- rw[one_pow,←inv,d.m1,a,f] at l
- rw[one_pow,←inv,d.m2,a,b,f,g'] at m
- rw[one_pow,←inv,d.m3,a,b,c,f,g',h] at n
- rw[one_pow,←inv,d.m4,a,b,c,e,f,g',h,i] at o
+ rw[one_pow,<-inv,d.m1,a,f] at l
+ rw[one_pow,<-inv,d.m2,a,b,f,g'] at m
+ rw[one_pow,<-inv,d.m3,a,b,c,f,g',h] at n
+ rw[one_pow,<-inv,d.m4,a,b,c,e,f,g',h,i] at o
  have v1:g1 s u*g y u+g s u*g1 y u=0:=by
   apply mul_left_cancel₀ du
   linear_combination l
@@ -686,7 +687,7 @@ theorem inv_jets (du:d.d1 u≠0) (inv:g s u*g y u=1) :
 private theorem inv_terms (a b c d P Q R S:F)
   (l:a+P=0) (m:b+a*P+Q=0) (n:c+b*P+a*Q+R=0)
   (o:d+c*P+b*Q+a*R+S=0) :
-  a=P∧b=P^2+Q∧c=P^3+R∧d=P^4+P^2*Q+Q^2+S:=by
+  a=P/\b=P^2+Q/\c=P^3+R/\d=P^4+P^2*Q+Q^2+S:=by
  have a1:a=P:=by linear_combination l-CharTwo.two_eq_zero (R:=F)*P
  subst a
  have b1:b=P^2+Q:=by linear_combination m-CharTwo.two_eq_zero (R:=F)*(P^2+Q)
@@ -703,7 +704,7 @@ theorem inv_normal (du:d.d1 u≠0) (inv:g s u*g y u=1) (hs:g s u≠0) (hy:g y u�
   let Q:=g2 y u/g y u
   let R:=g3 y u/g y u
   let S:=g4 y u/g y u
-  a=P∧b=P^2+Q∧c=P^3+R∧e=P^4+P^2*Q+Q^2+S:=by
+  a=P/\b=P^2+Q/\c=P^3+R/\e=P^4+P^2*Q+Q^2+S:=by
  dsimp only
  obtain ⟨l,m,n,o⟩:=inv_jets s y u d du inv
  apply inv_terms
@@ -717,7 +718,7 @@ theorem uA0I (du:d.d1 u≠0) (inv:g s u*g y u=1) (hs:g s u≠0) (hy:g y u≠0)
   let Q:=g2 y u/g y u
   let R:=g3 y u/g y u
   let S:=g4 y u/g y u
-  psiV s u A=A^10*(R^2+Q^3+P^2*S+Q*S+(P^2+Q)*(1+u/g s u)/u^4) ∧
+  psiV s u A=A^10*(R^2+Q^3+P^2*S+Q*S+(P^2+Q)*(1+u/g s u)/u^4) /\
   auxV s u A=A^6*((P^2+Q)/u^2+(P*Q+R)/u+P*R+Q^2):=by
  dsimp only
  have p0:psiV s u A=A^10*((g3 s u/g s u)^2+(g2 s u/g s u)*(g4 s u/g s u)+
@@ -742,7 +743,7 @@ theorem inv_finite (du:d.d1 u≠0) (un:u≠0) (us:p.ord u=0)
   (hy:g y u≠0) (l:p.ord (g y u)=1)
   (v:p.lb (u/g s u) 1) (a:p.lb (g1 y u) 0) (b:p.lb (g2 y u) 0)
   (c:p.lb (g3 y u) 0) (r:p.lb (g4 y u) 0) :
-  p.lb (psiV s u A) (-3)∧p.lb (auxV s u A) (-2):=by
+  p.lb (psiV s u A) (-3)/\p.lb (auxV s u A) (-2):=by
  obtain ⟨i,j⟩:=uA0I s y u d du inv hg hy un A
  rw[i,j]
  have P:=(a.div hy).weaken (m:= -1) (by omega)
@@ -767,19 +768,19 @@ theorem uCDM {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
   (hu:e*u=J) (un:u≠0) (du:d.d1 u≠0) (hg:g s u≠0)
   {f:F} (hf:u/g s u=f) (ns:∀ z:F,z^2≠u)
   (hn:e*d.d1 J+J*d.d1 e≠0) {m z:ℤ}
-  (hm:0≤ m) (hz:0≤ z) (eo:p.ord e=z) (uo:p.ord u=m-z)
-  (a:0≤ p.ord (e*d.d1 J+J*d.d1 e)) (am:m-1≤ p.ord (e*d.d1 J+J*d.d1 e))
+  (hm:0<= m) (hz:0<= z) (eo:p.ord e=z) (uo:p.ord u=m-z)
+  (a:0<= p.ord (e*d.d1 J+J*d.d1 e)) (am:m-1<= p.ord (e*d.d1 J+J*d.d1 e))
   (b:p.lb (num2 d J e) 0) (c:p.lb (num3 d J e) 0) (r:p.lb (num4 d J e) 0)
   (mm:m≠1) (ν:ℤ) :
   let A:=e*d.d1 J+J*d.d1 e
-  (psiV s u A≠0 → Trial.Local .psi m (p.ord f) ν (p.ord (psiV s u A)-6*z) ∧
-   (m=0 → 0< z → min 0 (p.ord f)≤ p.ord (psiV s u A)-6*z)) ∧
-  (auxV s u A≠0 → Trial.Local .aux m (p.ord f) ν (p.ord (auxV s u A))):=by
+  (psiV s u A≠0 -> Trial.Local .psi m (p.ord f) ν (p.ord (psiV s u A)-6*z) /\
+   (m=0 -> 0< z -> min 0 (p.ord f)<= p.ord (psiV s u A)-6*z)) /\
+  (auxV s u A≠0 -> Trial.Local .aux m (p.ord f) ν (p.ord (auxV s u A))):=by
  let A:=e*d.d1 J+J*d.d1 e
  have ac:p.lb A (p.ord A):=Or.inr (le_refl _)
  have a0:p.lb A 0:=Or.inr a
- change 0≤p.ord A at a
- change m-1≤p.ord A at am
+ change 0<=p.ord A at a
+ change m-1<=p.ord A at am
  have den:p.lb e z:=Or.inr eo.ge
  have fv:p.lb (u/g s u) (p.ord f):=Or.inr (by rw[hf])
  have go:p.ord (g s u)=m-z-p.ord f:=by
@@ -788,31 +789,31 @@ theorem uCDM {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
   omega
  have gv:p.lb (g s u) (p.ord (g s u)):=Or.inr (le_refl _)
  obtain ⟨a1,a2,a3,a4⟩:=p.jet_bounds d hc ht (Or.inl htv) _ _ gv
- have base:p.lb (psiV s u A) (min 0 (p.ord f)-6)∧p.lb (auxV s u A) (-4):=by
+ have base:p.lb (psiV s u A) (min 0 (p.ord f)-6)/\p.lb (auxV s u A) (-4):=by
   obtain ⟨l1,l2,l3,l4⟩:=jet_lowers s u d J e p hu hg ac b c r den a1 a2 a3 a4
    (j₁:= -1) (j₂:= -2) (j₃:= -3) (j₄:= -4) (by omega)
   exact u2W s u A p un hg ac (ac.div un) fv l1 l2 l3 l4 (by omega)
- have strong (m1:1≤ p.ord A) :
-   p.lb (psiV s u A) (min 0 (p.ord f)-2)∧p.lb (auxV s u A) (-2):=by
+ have strong (m1:1<= p.ord A) :
+   p.lb (psiV s u A) (min 0 (p.ord f)-2)/\p.lb (auxV s u A) (-2):=by
   obtain ⟨l1,l2,l3,l4⟩:=jet_lowers s u d J e p hu hg ac b c r den a1 a2 a3 a4
    (j₁:= -1) (j₂:= -1) (j₃:= -2) (j₄:= -1) (by omega)
   exact u2W s u A p un hg ac (ac.div un) fv l1 l2 l3 l4 (by omega)
  have zerom (zero:m=0) :
-   (p.ord f=0 → p.lb (psiV s u A) 0∧p.lb (auxV s u A) 0) ∧
-   (p.ord f= -1 → p.lb (psiV s u A) (-2)∧p.lb (auxV s u A) (-2)) ∧
-   (p.ord f=1 → p.lb (psiV s u A) (-3)∧p.lb (auxV s u A) (-2)):=by
-  by_cases hz1:1≤ z
+   (p.ord f=0 -> p.lb (psiV s u A) 0/\p.lb (auxV s u A) 0) /\
+   (p.ord f= -1 -> p.lb (psiV s u A) (-2)/\p.lb (auxV s u A) (-2)) /\
+   (p.ord f=1 -> p.lb (psiV s u A) (-3)/\p.lb (auxV s u A) (-2)):=by
+  by_cases hz1:1<= z
   ·obtain ⟨l1,l2,l3,l4⟩:=jet_lowers s u d J e p hu hg ac b c r den a1 a2 a3 a4
     (j₁:=1) (j₂:=2) (j₃:=3) (j₄:=4) (by omega)
-   have pole (f0 : -1≤ p.ord f):p.lb (psiV s u A) 0∧p.lb (auxV s u A) 0 :=
+   have pole (f0 : -1<= p.ord f):p.lb (psiV s u A) 0/\p.lb (auxV s u A) 0 :=
     u2W s u A p un hg ac (ac.div un) fv l1 l2 l3 l4 (by omega)
    exact ⟨fun h => pole (by omega),fun h => ⟨(pole (by omega)).1.weaken (by decide),
     (pole (by omega)).2.weaken (by decide)⟩,
     fun h => ⟨(pole (by omega)).1.weaken (by decide),(pole (by omega)).2.weaken (by decide)⟩⟩
   have den0:p.lb e 0:=den.weaken hz
   have unit:p.ord u=0:=by omega
-  have reg (h0:p.ord f≤0) :
-    p.lb (psiV s u A) (2*p.ord f)∧p.lb (auxV s u A) (2*p.ord f):=by
+  have reg (h0:p.ord f<=0) :
+    p.lb (psiV s u A) (2*p.ord f)/\p.lb (auxV s u A) (2*p.ord f):=by
    obtain ⟨r1,r2,r3,r4⟩:=p.umY d hc ht htv (g s u) (gv.weaken (by omega))
    obtain ⟨l1,l2,l3,l4⟩:=jet_lowers s u d J e p hu hg ac b c r den0 r1 r2 r3 r4
     (j₁:=p.ord f) (j₂:=p.ord f) (j₃:=p.ord f) (j₄:=p.ord f) (by omega)
@@ -820,12 +821,12 @@ theorem uCDM {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
   refine ⟨fun h => ⟨(reg (by omega)).1.weaken (by omega),(reg (by omega)).2.weaken (by omega)⟩,
    fun h => ⟨(reg (by omega)).1.weaken (by omega),(reg (by omega)).2.weaken (by omega)⟩,?_⟩
   intro so
-  by_cases hp:1≤ p.ord A
+  by_cases hp:1<= p.ord A
   ·exact ⟨(strong hp).1.weaken (by omega),(strong hp).2⟩
   have az:p.ord A=0:=by omega
   obtain ⟨y,iy⟩:=u1z (u4r hc.split ns) (g s u)⁻¹
-  have yn:g y u≠0:=by rw[←iy]; exact inv_ne_zero hg
-  have inv:g s u*g y u=1:=by rw[←iy,mul_inv_cancel₀ hg]
+  have yn:g y u≠0:=by rw[<-iy]; exact inv_ne_zero hg
+  have inv:g s u*g y u=1:=by rw[<-iy,mul_inv_cancel₀ hg]
   have yo:p.ord (g y u)=1:=by
    have:=p.mul hg yn
    rw[inv,one_zero] at this
@@ -887,21 +888,21 @@ theorem uAgz (p:Place E)
   (infty:∀ a:F[X],p.ord (φ a) = -(a.natDegree:ℤ))
   (s:Coeff E) (J e:F[X]) (hJ:φ J≠0) (he:φ e≠0)
   (hg:g s (φ J/φ e)≠0) (P:ℤ)
-  (hz:2*(e.natDegree:ℤ)≤P) (deg:e.natDegree≤J.natDegree)
-  (cap:∀ i:ℕ,((e*hasseDeriv i J+J*hasseDeriv i e).natDegree:ℤ)≤P) :
+  (hz:2*(e.natDegree:ℤ)<=P) (deg:e.natDegree<=J.natDegree)
+  (cap:∀ i:ℕ,((e*hasseDeriv i J+J*hasseDeriv i e).natDegree:ℤ)<=P) :
   let A:=φ ((J*e).derivative)
   let u:=φ J/φ e
-  p.lb (psiV s u A) (-10*P+min 0 (p.ord (u/g s u)-4*p.ord u))∧p.lb (auxV s u A) (-6*P):=by
+  p.lb (psiV s u A) (-10*P+min 0 (p.ord (u/g s u)-4*p.ord u))/\p.lb (auxV s u A) (-6*P):=by
  have xn:φ (X:F[X])≠0 :=
   (_root_.map_ne_zero_iff (algebraMap F[X] E) (IsFractionRing.injective F[X] E)).mpr X_ne_zero
  have xt:p.ord (φ X) = -1:=by rw[infty,natDegree_X]; norm_num
  have q (i:ℕ):p.lb (φ e*φ (hasseDeriv i J)+φ J*φ (hasseDeriv i e)) (-P):=by
   right
-  rw[← map_mul,← map_mul,← map_add,infty]
+  rw[<- map_mul,<- map_mul,<- map_add,infty]
   exact neg_le_neg (cap i)
  dsimp only
- rw[← N.Wronskian J e]
- have uo:p.ord (φ J/φ e) ≤0:=by rw[p.div hJ he,infty,infty]; omega
+ rw[<- N.Wronskian J e]
+ have uo:p.ord (φ J/φ e) <=0:=by rw[p.div hJ he,infty,infty]; omega
  apply uCL9 s (φ J/φ e) d (φ J) (φ e) p (N.u9J src) xn xt
   (mul_div_cancel₀ _ he) (div_ne_zero hJ he) hg uo hz (by omega)
  ·exact Or.inr (infty e).ge
@@ -919,15 +920,15 @@ theorem uAeV (p:Place E)
   (s:Coeff E) (J e:F[X]) (hJ:φ J≠0) (he:φ e≠0)
   (ha:φ ((J*e).derivative)≠0)
   (du:d.d1 (φ J/φ e)≠0) (ns:∀ z:E,z^2≠φ J/φ e)
-  (hg:g s (φ J/φ e)≠0) (cop:p.ord (φ J)=1 → p.ord (φ e)=0)
+  (hg:g s (φ J/φ e)≠0) (cop:p.ord (φ J)=1 -> p.ord (φ e)=0)
   (f:E) (fn:f≠0) (fp:f+1≠0) (hf:g s (φ J/φ e)=φ J/φ e/f) :
   let A:=φ ((J*e).derivative)
   let u:=φ J/φ e
   let m:=p.ord (φ J)
-  (psiV s u A≠0 → Trial.Local .psi m (p.ord f) (p.ord (f+1)) (p.ord (psiV s u A)-6*p.ord (φ e)) ∧
-   (m=0 → 0< p.ord (φ e) → min 0 (p.ord f)≤ p.ord (psiV s u A)-6*p.ord (φ e))) ∧
-  (raw s u=0 → auxV s u A≠0 → Trial.Local .aux m (p.ord f) (p.ord (f+1)) (p.ord (auxV s u A))) ∧
-  (alt s u=0 → m=1 → p.ord f≠6):=by
+  (psiV s u A≠0 -> Trial.Local .psi m (p.ord f) (p.ord (f+1)) (p.ord (psiV s u A)-6*p.ord (φ e)) /\
+   (m=0 -> 0< p.ord (φ e) -> min 0 (p.ord f)<= p.ord (psiV s u A)-6*p.ord (φ e))) /\
+  (raw s u=0 -> auxV s u A≠0 -> Trial.Local .aux m (p.ord f) (p.ord (f+1)) (p.ord (auxV s u A))) /\
+  (alt s u=0 -> m=1 -> p.ord f≠6):=by
  dsimp only
  by_cases hm:p.ord (φ J)=1
  ·obtain ⟨av,us,_⟩:=(N.uye p src x place s J e hJ he ha hg).2.2.2.2.2.2 hm (cop hm)
@@ -939,7 +940,7 @@ theorem uAeV (p:Place E)
   (_root_.map_ne_zero_iff (algebraMap F[X] E) (IsFractionRing.injective F[X] E)).mpr (X_sub_C_ne_zero _)
  have xt:p.ord (φ (X-C x))=1:=by
   rw[place,rootMultiplicity_X_sub_C]; simp
- have regular (a:F[X]):0≤p.ord (φ a):=by rw[place]; exact Int.natCast_nonneg _
+ have regular (a:F[X]):0<=p.ord (φ a):=by rw[place]; exact Int.natCast_nonneg _
  have den:p.lb (φ e) 0:=Or.inr (regular _)
  have jd:=p.umY d (N.ulb src x) xn xt (φ J) (Or.inr (regular _))
  have ed:=p.umY d (N.ulb src x) xn xt (φ e) den
@@ -952,19 +953,19 @@ theorem uAeV (p:Place E)
   rw[N.Wronskian]
   exact Or.inr (le_refl _)
  have mt:=p.mul hJ he
- rw[← map_mul] at mt
+ rw[<- map_mul] at mt
  have hd:=(p.jet_bounds d (N.ulb src x) xn (Or.inl xt)
    (φ (J*e)) (p.ord (φ (J*e))) (Or.inr (le_refl _))).1
  rw[N.map1,hasseDeriv_one] at hd
  have low:=hd.resolve_left ha
  have z0:=regular e
- have am:p.ord (φ J)-1≤p.ord (φ ((J*e).derivative)):=by omega
+ have am:p.ord (φ J)-1<=p.ord (φ ((J*e).derivative)):=by omega
  have fh:φ J/φ e/g s (φ J/φ e)=f:=by
   rw[hf]
   exact div_div_cancel₀ (div_ne_zero hJ he)
- rw[←N.Wronskian] at ha am
+ rw[<-N.Wronskian] at ha am
  have a0:=regular ((J*e).derivative)
- rw[←N.Wronskian] at a0
+ rw[<-N.Wronskian] at a0
  have m:=uCDM s (φ J/φ e) d (φ J) (φ e) p (N.ulb src x) xn xt
   (mul_div_cancel₀ _ he) (div_ne_zero hJ he) du hg fh ns ha (regular J) z0 rfl
   (p.div hJ he) a0 am (b.weaken (by decide)) (c.weaken (by decide)) (r.weaken (by decide)) hm (p.ord (f+1))
@@ -998,18 +999,18 @@ structure Weight where
  N:ℤ
  J:ℤ
  S:ℤ
-def Weight.score (t:Weight) (K r w G e c Λ X V z v i b joint S:ℤ):ℤ :=
+noncomputable def Weight.score (t:Weight) (K r w G e c Λ X V z v i b joint S:ℤ):ℤ :=
  t.A*K+t.B*r-t.C*w-t.D*G-t.F*e+t.E*c+t.L*Λ+t.X*X+t.V*V+
   t.T*z-t.P*v+t.I*i-t.N*b+t.J*joint+t.S*S
 inductive Window where
  | h16 | h32 | h64 | h128 | h512 | sp
-def Window.bound (t:Window) (H:ℤ):Prop :=
+noncomputable def Window.bound (t:Window) (H:ℤ):Prop :=
  match t with
  | .h16 => H=16
  | .h32 => H=32
  | .h64 => H=64
- | .h128 => H=128∨H=256
- | .h512 => 512≤ H
+ | .h128 => H=128\/H=256
+ | .h512 => 512<= H
  | .sp => H=512
 inductive Method where
  | simple | psi0 | psi1 | aux | skip
@@ -1020,7 +1021,7 @@ set_option maxHeartbeats 2500000
 set_option maxRecDepth 5000
 open ubf
 namespace ubf
-def table (t:Window) (d:FifthJet.Branch) (m:Method):Weight :=
+noncomputable def table (t:Window) (d:FifthJet.Branch) (m:Method):Weight :=
  match t,d,m with
  | .h16,.e,.simple => ⟨120,129,73,72,48,14,10,8,2,0,291,652,331,0,0⟩
  | .h16,.d,.simple => ⟨120,127,76,66,50,14,9,10,0,0,291,652,331,0,0⟩
@@ -1069,107 +1070,107 @@ end ubf
 end
 section
 inductive Outcome43 (degR zDen degK degU degY nLow nOne nThree:ℚ):Prop where
- | low0 (b0:4*zDen+32≤degY)
-   (row:580*524288+332*zDen+154*degY+1164*nThree+1324*nOne≤240*degK+516*degU+292*degR+2608*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | low1 (b0:4*zDen+32≤degY)
-   (row:568*524288+432*zDen+176*degY+1164*nThree+1324*nOne≤240*degK+508*degU+304*degR+2608*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | skip (b0:4*zDen+64≤degY)
-   (row:572*524288-32*zDen+300*degY+1164*nThree≤194*degK+600*degU+444*degR+1312*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P4316ZOpenm0 (b0:4*zDen+32≤degY)
-   (row:1189089024+1424*zDen+1006*degY+4684*nThree+5192*nOne≤822*degK+2312*degU+580*degR+10388*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P4432PsiMidm0 (b0:4*zDen+64≤degY) (b1:degY≤15104)
-   (row:44265159168+64248*zDen+29145*degY+177096*nThree+194136*nOne≤34632*degK+79044*degU+41280*degR+388380*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P4432PsiMidm1 (b0:4*zDen+64≤degY) (b1:degY≤15104)
-   (row:44265159168+32280*zDen+29145*degY+177096*nThree+194136*nOne≤42624*degK+63060*degU+25296*degR+388380*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P4432AuxMidm0 (b0:4*zDen+64≤degY) (b1:degY≤15104)
-   (row:44368573440+33384*zDen+26193*degY+177096*nThree+194136*nOne≤41232*degK+66012*degU+26712*degR+388548*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P4432PsiBigm0 (b0:4*zDen+64≤degY) (b1:15104≤degY)
-   (row:28422773888+41832*zDen+91715*degY+118064*nThree+129428*nOne≤22672*degK+53508*degU+27460*degR+258904*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P4432PsiBigm1 (b0:4*zDen+64≤degY) (b1:15104≤degY)
-   (row:28422773888+19976*zDen+91715*degY+118064*nThree+129428*nOne≤28136*degK+42580*degU+16532*degR+258904*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P4432AuxBigm0 (b0:4*zDen+64≤degY) (b1:15104≤degY)
-   (row:14170494592+14584*zDen+47234*degY+59032*nThree+64712*nOne≤13928*degK+21572*degU+10576*degR+129452*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P4464PsiMidm0 (b0:4*zDen+128≤degY) (b1:degY≤7808)
-   (row:44188893696+62544*zDen+28982*degY+177096*nThree+194136*nOne≤34536*degK+79164*degU+42288*degR+388308*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P4464PsiMidm1 (b0:4*zDen+128≤degY) (b1:degY≤7808)
-   (row:44188893696+27312*zDen+28982*degY+177096*nThree+194136*nOne≤43344*degK+61548*degU+24672*degR+388308*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P4464AuxMidm0 (b0:4*zDen+128≤degY) (b1:degY≤7808)
-   (row:44190860544+41772*zDen+23012*degY+177096*nThree+194136*nOne≤43320*degK+61644*degU+31056*degR+388356*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P4464PsiBigm0 (b0:4*zDen+128≤degY) (b1:7808≤degY)
-   (row:144406550784+212624*zDen+457411*degY+590328*nThree+647140*nOne≤114794*degK+264448*degU+134728*degR+1294312*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P4464PsiBigm1 (b0:4*zDen+128≤degY) (b1:7808≤degY)
-   (row:144406550784+100048*zDen+457411*degY+590328*nThree+647140*nOne≤142938*degK+208160*degU+78440*degR+1294312*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P4464AuxBigm0 (b0:4*zDen+128≤degY) (b1:7808≤degY)
-   (row:28856987392+28136*zDen+94064*degY+118064*nThree+129428*nOne≤28424*degK+41956*degU+20128*degR+258856*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44128PsiMidm0 (b0:4*zDen+256≤degY) (b1:degY≤4096)
-   (row:20605493561600+29977200*zDen+13698220*degY+82646000*nThree+90599600*nOne≤16108000*degK+36944400*degU+19093200*degR+181199200*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44128PsiMidm1 (b0:4*zDen+256≤degY) (b1:degY≤4096)
-   (row:20605493561600+14054000*zDen+13698220*degY+82646000*nThree+90599600*nOne≤20088800*degK+28982800*degU+11131600*degR+181199200*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44128AuxMidm0 (b0:4*zDen+256≤degY) (b1:degY≤4096)
-   (row:14723647629600+7121200*zDen+10294852*degY+59032800*nThree+64714000*nOne≤12621600*degK+24165200*degU+8452800*degR+129436000*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44128PsiBigm0 (b0:4*zDen+256≤degY) (b1:4352≤degY)
-   (row:145682551296+213372*zDen+456527*degY+590328*nThree+647140*nOne≤115496*degK+263044*degU+134844*degR+1294312*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44128PsiBigm1 (b0:4*zDen+256≤degY) (b1:4352≤degY)
-   (row:145682551296+98940*zDen+456527*degY+590328*nThree+647140*nOne≤144104*degK+205828*degU+77628*degR+1294312*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44128AuxBigm0 (b0:4*zDen+256≤degY) (b1:4352≤degY)
-   (row:58198806016+57200*zDen+188180*degY+236132*nThree+258856*nOne≤57116*degK+83372*degU+40312*degR+517712*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44256PsiOnem0 (b0:4*zDen+512≤degY) (b1:degY=512) (b2:zDen=0)
-   (row:58796810304+85172*zDen+182145*degY+236132*nThree+258856*nOne≤46192*degK+105220*degU+54612*degR+517712*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44256PsiOnem1 (b0:4*zDen+512≤degY) (b1:degY=512) (b2:zDen=0)
-   (row:58796810304+38708*zDen+182145*degY+236132*nThree+258856*nOne≤57808*degK+81988*degU+31380*degR+517712*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44256AuxOnem0 (b0:4*zDen+512≤degY) (b1:degY=512) (b2:zDen=0)
-   (row:205946047516+7200*zDen+609751*degY+826460*nThree+905996*nOne≤152352*degK+386972*degU+102724*degR+1812064*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44256PsiTwom0 (b0:4*zDen+512≤degY) (b1:degY=1024) (b2:zDen=0)
-   (row:58746619904+85172*zDen+182145*degY+236132*nThree+258856*nOne≤46192*degK+105220*degU+54612*degR+517712*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44256PsiTwom1 (b0:4*zDen+512≤degY) (b1:degY=1024) (b2:zDen=0)
-   (row:58746619904+38708*zDen+182145*degY+236132*nThree+258856*nOne≤57808*degK+81988*degU+31380*degR+517712*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44256AuxTwom0 (b0:4*zDen+512≤degY) (b1:degY=1024) (b2:zDen=0)
-   (row:205822115328+7200*zDen+609751*degY+826460*nThree+905996*nOne≤152352*degK+386972*degU+102724*degR+1812064*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44256PsiThreem0 (b0:4*zDen+512≤degY) (b1:degY=1536) (b2:zDen=256)
-   (row:146629278976+214724*zDen+456483*degY+590328*nThree+647140*nOne≤114064*degK+265892*degU+136680*degR+1294296*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44256PsiThreem1 (b0:4*zDen+512≤degY) (b1:degY=1536) (b2:zDen=256)
-   (row:146629278976+101668*zDen+456483*degY+590328*nThree+647140*nOne≤142328*degK+209364*degU+80152*degR+1294296*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44256AuxThreem0 (b0:4*zDen+512≤degY) (b1:degY=1536) (b2:zDen=256)
-   (row:29351207296+15836*zDen+90680*degY+118064*nThree+129428*nOne≤25474*degK+47856*degU+17224*degR+258856*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44256PsiFourm0 (b0:4*zDen+512≤degY) (b1:degY=2048)
-   (row:146483355776+214724*zDen+456483*degY+590328*nThree+647140*nOne≤114064*degK+265892*degU+136680*degR+1294296*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44256PsiFourm1 (b0:4*zDen+512≤degY) (b1:degY=2048)
-   (row:146483355776+101668*zDen+456483*degY+590328*nThree+647140*nOne≤142328*degK+209364*degU+80152*degR+1294296*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44256AuxFourm0 (b0:4*zDen+512≤degY) (b1:degY=2048)
-   (row:29323938496+15836*zDen+90680*degY+118064*nThree+129428*nOne≤25474*degK+47856*degU+17224*degR+258856*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44256PsiFivem0 (b0:4*zDen+512≤degY) (b1:degY=2560) (b2:zDen=512)
-   (row:146220694016+214724*zDen+456483*degY+590328*nThree+647140*nOne≤114064*degK+265892*degU+136680*degR+1294296*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44256PsiFivem1 (b0:4*zDen+512≤degY) (b1:degY=2560) (b2:zDen=512)
-   (row:146220694016+101668*zDen+456483*degY+590328*nThree+647140*nOne≤142328*degK+209364*degU+80152*degR+1294296*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44256AuxFivem0 (b0:4*zDen+512≤degY) (b1:degY=2560) (b2:zDen=512)
-   (row:29274854656+15836*zDen+90680*degY+118064*nThree+129428*nOne≤25474*degK+47856*degU+17224*degR+258856*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44256PsiBigm0 (b0:4*zDen+512≤degY) (b1:3072≤degY)
-   (row:58486872064+86012*zDen+182749*degY+236132*nThree+258856*nOne≤45560*degK+106492*degU+54304*degR+517720*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44256PsiBigm1 (b0:4*zDen+512≤degY) (b1:3072≤degY)
-   (row:58486872064+40860*zDen+182749*degY+236132*nThree+258856*nOne≤56848*degK+83916*degU+31728*degR+517720*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44256AuxBigm0 (b0:4*zDen+512≤degY) (b1:3072≤degY)
-   (row:58509908992+32624*zDen+181688*degY+236132*nThree+258856*nOne≤50888*degK+95916*degU+34612*degR+517800*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44512PsiOnem0 (b0:4*zDen+1024≤degY) (b1:degY=1024) (b2:zDen=0)
-   (row:293641664804+429628*zDen+912896*degY+1180660*nThree+1294280*nOne≤228968*degK+530124*degU+272156*degR+2588616*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44512PsiOnem1 (b0:4*zDen+1024≤degY) (b1:degY=1024) (b2:zDen=0)
-   (row:293641664804+202972*zDen+912896*degY+1180660*nThree+1294280*nOne≤285632*degK+416796*degU+158828*degR+2588616*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44512AuxOnem0 (b0:4*zDen+1024≤degY) (b1:degY=1024) (b2:zDen=0)
-   (row:881110833260+35624*zDen+2614849*degY+3541980*nThree+3882840*nOne≤655128*degK+1653796*degU+432384*degR+7765728*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44512PsiTwom0 (b0:4*zDen+1024≤degY) (b1:degY=2048) (b2:zDen=0)
-   (row:293137777664+429628*zDen+912896*degY+1180660*nThree+1294280*nOne≤228968*degK+530124*degU+272156*degR+2588616*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44512PsiTwom1 (b0:4*zDen+1024≤degY) (b1:degY=2048) (b2:zDen=0)
-   (row:293137777664+202972*zDen+912896*degY+1180660*nThree+1294280*nOne≤285632*degK+416796*degU+158828*degR+2588616*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44512AuxTwom0 (b0:4*zDen+1024≤degY) (b1:degY=2048) (b2:zDen=0)
-   (row:880058024960+35624*zDen+2614849*degY+3541980*nThree+3882840*nOne≤655128*degK+1653796*degU+432384*degR+7765728*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44512PsiBigm0 (b0:4*zDen+1024≤degY) (b1:3072≤degY)
-   (row:146124224512+214268*zDen+456371*degY+590328*nThree+647140*nOne≤114432*degK+265196*degU+135972*degR+1294336*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44512PsiBigm1 (b0:4*zDen+1024≤degY) (b1:3072≤degY)
-   (row:146124224512+99484*zDen+456371*degY+590328*nThree+647140*nOne≤143128*degK+207804*degU+78580*degR+1294336*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P44512AuxBigm0 (b0:4*zDen+1024≤degY) (b1:3072≤degY)
-   (row:204606013440+124112*zDen+638498*degY+826460*nThree+905996*nOne≤181360*degK+328924*degU+124152*degR+1812032*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P441024PsiOnem0 (b0:4*zDen+2048≤degY) (b1:degY=2048) (b2:zDen=0)
-   (row:205118956428+299824*zDen+638637*degY+826460*nThree+905996*nOne≤160440*degK+370820*degU+190880*degR+1812088*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P441024PsiOnem1 (b0:4*zDen+2048≤degY) (b1:degY=2048) (b2:zDen=0)
-   (row:205118956428+139184*zDen+638637*degY+826460*nThree+905996*nOne≤200600*degK+290500*degU+110560*degR+1812088*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
- | P441024AuxOnem0 (b0:4*zDen+2048≤degY) (b1:degY=2048) (b2:zDen=0)
-   (row:293412639772+10432*zDen+871434*degY+1180660*nThree+1294280*nOne≤217872*degK+552348*degU+144664*degR+2588648*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | low0 (b0:4*zDen+32<=degY)
+   (row:580*524288+332*zDen+154*degY+1164*nThree+1324*nOne<=240*degK+516*degU+292*degR+2608*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | low1 (b0:4*zDen+32<=degY)
+   (row:568*524288+432*zDen+176*degY+1164*nThree+1324*nOne<=240*degK+508*degU+304*degR+2608*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | skip (b0:4*zDen+64<=degY)
+   (row:572*524288-32*zDen+300*degY+1164*nThree<=194*degK+600*degU+444*degR+1312*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P4316ZOpenm0 (b0:4*zDen+32<=degY)
+   (row:1189089024+1424*zDen+1006*degY+4684*nThree+5192*nOne<=822*degK+2312*degU+580*degR+10388*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P4432PsiMidm0 (b0:4*zDen+64<=degY) (b1:degY<=15104)
+   (row:44265159168+64248*zDen+29145*degY+177096*nThree+194136*nOne<=34632*degK+79044*degU+41280*degR+388380*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P4432PsiMidm1 (b0:4*zDen+64<=degY) (b1:degY<=15104)
+   (row:44265159168+32280*zDen+29145*degY+177096*nThree+194136*nOne<=42624*degK+63060*degU+25296*degR+388380*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P4432AuxMidm0 (b0:4*zDen+64<=degY) (b1:degY<=15104)
+   (row:44368573440+33384*zDen+26193*degY+177096*nThree+194136*nOne<=41232*degK+66012*degU+26712*degR+388548*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P4432PsiBigm0 (b0:4*zDen+64<=degY) (b1:15104<=degY)
+   (row:28422773888+41832*zDen+91715*degY+118064*nThree+129428*nOne<=22672*degK+53508*degU+27460*degR+258904*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P4432PsiBigm1 (b0:4*zDen+64<=degY) (b1:15104<=degY)
+   (row:28422773888+19976*zDen+91715*degY+118064*nThree+129428*nOne<=28136*degK+42580*degU+16532*degR+258904*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P4432AuxBigm0 (b0:4*zDen+64<=degY) (b1:15104<=degY)
+   (row:14170494592+14584*zDen+47234*degY+59032*nThree+64712*nOne<=13928*degK+21572*degU+10576*degR+129452*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P4464PsiMidm0 (b0:4*zDen+128<=degY) (b1:degY<=7808)
+   (row:44188893696+62544*zDen+28982*degY+177096*nThree+194136*nOne<=34536*degK+79164*degU+42288*degR+388308*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P4464PsiMidm1 (b0:4*zDen+128<=degY) (b1:degY<=7808)
+   (row:44188893696+27312*zDen+28982*degY+177096*nThree+194136*nOne<=43344*degK+61548*degU+24672*degR+388308*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P4464AuxMidm0 (b0:4*zDen+128<=degY) (b1:degY<=7808)
+   (row:44190860544+41772*zDen+23012*degY+177096*nThree+194136*nOne<=43320*degK+61644*degU+31056*degR+388356*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P4464PsiBigm0 (b0:4*zDen+128<=degY) (b1:7808<=degY)
+   (row:144406550784+212624*zDen+457411*degY+590328*nThree+647140*nOne<=114794*degK+264448*degU+134728*degR+1294312*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P4464PsiBigm1 (b0:4*zDen+128<=degY) (b1:7808<=degY)
+   (row:144406550784+100048*zDen+457411*degY+590328*nThree+647140*nOne<=142938*degK+208160*degU+78440*degR+1294312*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P4464AuxBigm0 (b0:4*zDen+128<=degY) (b1:7808<=degY)
+   (row:28856987392+28136*zDen+94064*degY+118064*nThree+129428*nOne<=28424*degK+41956*degU+20128*degR+258856*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44128PsiMidm0 (b0:4*zDen+256<=degY) (b1:degY<=4096)
+   (row:20605493561600+29977200*zDen+13698220*degY+82646000*nThree+90599600*nOne<=16108000*degK+36944400*degU+19093200*degR+181199200*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44128PsiMidm1 (b0:4*zDen+256<=degY) (b1:degY<=4096)
+   (row:20605493561600+14054000*zDen+13698220*degY+82646000*nThree+90599600*nOne<=20088800*degK+28982800*degU+11131600*degR+181199200*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44128AuxMidm0 (b0:4*zDen+256<=degY) (b1:degY<=4096)
+   (row:0xd641dc96920+7121200*zDen+10294852*degY+59032800*nThree+64714000*nOne<=12621600*degK+24165200*degU+8452800*degR+129436000*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44128PsiBigm0 (b0:4*zDen+256<=degY) (b1:4352<=degY)
+   (row:145682551296+213372*zDen+456527*degY+590328*nThree+647140*nOne<=115496*degK+263044*degU+134844*degR+1294312*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44128PsiBigm1 (b0:4*zDen+256<=degY) (b1:4352<=degY)
+   (row:145682551296+98940*zDen+456527*degY+590328*nThree+647140*nOne<=144104*degK+205828*degU+77628*degR+1294312*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44128AuxBigm0 (b0:4*zDen+256<=degY) (b1:4352<=degY)
+   (row:58198806016+57200*zDen+188180*degY+236132*nThree+258856*nOne<=57116*degK+83372*degU+40312*degR+517712*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44256PsiOnem0 (b0:4*zDen+512<=degY) (b1:degY=512) (b2:zDen=0)
+   (row:58796810304+85172*zDen+182145*degY+236132*nThree+258856*nOne<=46192*degK+105220*degU+54612*degR+517712*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44256PsiOnem1 (b0:4*zDen+512<=degY) (b1:degY=512) (b2:zDen=0)
+   (row:58796810304+38708*zDen+182145*degY+236132*nThree+258856*nOne<=57808*degK+81988*degU+31380*degR+517712*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44256AuxOnem0 (b0:4*zDen+512<=degY) (b1:degY=512) (b2:zDen=0)
+   (row:205946047516+7200*zDen+609751*degY+826460*nThree+905996*nOne<=152352*degK+386972*degU+102724*degR+1812064*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44256PsiTwom0 (b0:4*zDen+512<=degY) (b1:degY=1024) (b2:zDen=0)
+   (row:58746619904+85172*zDen+182145*degY+236132*nThree+258856*nOne<=46192*degK+105220*degU+54612*degR+517712*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44256PsiTwom1 (b0:4*zDen+512<=degY) (b1:degY=1024) (b2:zDen=0)
+   (row:58746619904+38708*zDen+182145*degY+236132*nThree+258856*nOne<=57808*degK+81988*degU+31380*degR+517712*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44256AuxTwom0 (b0:4*zDen+512<=degY) (b1:degY=1024) (b2:zDen=0)
+   (row:205822115328+7200*zDen+609751*degY+826460*nThree+905996*nOne<=152352*degK+386972*degU+102724*degR+1812064*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44256PsiThreem0 (b0:4*zDen+512<=degY) (b1:degY=1536) (b2:zDen=256)
+   (row:146629278976+214724*zDen+456483*degY+590328*nThree+647140*nOne<=114064*degK+265892*degU+136680*degR+1294296*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44256PsiThreem1 (b0:4*zDen+512<=degY) (b1:degY=1536) (b2:zDen=256)
+   (row:146629278976+101668*zDen+456483*degY+590328*nThree+647140*nOne<=142328*degK+209364*degU+80152*degR+1294296*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44256AuxThreem0 (b0:4*zDen+512<=degY) (b1:degY=1536) (b2:zDen=256)
+   (row:29351207296+15836*zDen+90680*degY+118064*nThree+129428*nOne<=25474*degK+47856*degU+17224*degR+258856*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44256PsiFourm0 (b0:4*zDen+512<=degY) (b1:degY=2048)
+   (row:146483355776+214724*zDen+456483*degY+590328*nThree+647140*nOne<=114064*degK+265892*degU+136680*degR+1294296*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44256PsiFourm1 (b0:4*zDen+512<=degY) (b1:degY=2048)
+   (row:146483355776+101668*zDen+456483*degY+590328*nThree+647140*nOne<=142328*degK+209364*degU+80152*degR+1294296*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44256AuxFourm0 (b0:4*zDen+512<=degY) (b1:degY=2048)
+   (row:29323938496+15836*zDen+90680*degY+118064*nThree+129428*nOne<=25474*degK+47856*degU+17224*degR+258856*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44256PsiFivem0 (b0:4*zDen+512<=degY) (b1:degY=2560) (b2:zDen=512)
+   (row:146220694016+214724*zDen+456483*degY+590328*nThree+647140*nOne<=114064*degK+265892*degU+136680*degR+1294296*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44256PsiFivem1 (b0:4*zDen+512<=degY) (b1:degY=2560) (b2:zDen=512)
+   (row:146220694016+101668*zDen+456483*degY+590328*nThree+647140*nOne<=142328*degK+209364*degU+80152*degR+1294296*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44256AuxFivem0 (b0:4*zDen+512<=degY) (b1:degY=2560) (b2:zDen=512)
+   (row:29274854656+15836*zDen+90680*degY+118064*nThree+129428*nOne<=25474*degK+47856*degU+17224*degR+258856*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44256PsiBigm0 (b0:4*zDen+512<=degY) (b1:3072<=degY)
+   (row:58486872064+86012*zDen+182749*degY+236132*nThree+258856*nOne<=45560*degK+106492*degU+54304*degR+517720*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44256PsiBigm1 (b0:4*zDen+512<=degY) (b1:3072<=degY)
+   (row:58486872064+40860*zDen+182749*degY+236132*nThree+258856*nOne<=56848*degK+83916*degU+31728*degR+517720*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44256AuxBigm0 (b0:4*zDen+512<=degY) (b1:3072<=degY)
+   (row:58509908992+32624*zDen+181688*degY+236132*nThree+258856*nOne<=50888*degK+95916*degU+34612*degR+517800*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44512PsiOnem0 (b0:4*zDen+1024<=degY) (b1:degY=1024) (b2:zDen=0)
+   (row:293641664804+429628*zDen+912896*degY+1180660*nThree+1294280*nOne<=228968*degK+530124*degU+272156*degR+2588616*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44512PsiOnem1 (b0:4*zDen+1024<=degY) (b1:degY=1024) (b2:zDen=0)
+   (row:293641664804+202972*zDen+912896*degY+1180660*nThree+1294280*nOne<=285632*degK+416796*degU+158828*degR+2588616*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44512AuxOnem0 (b0:4*zDen+1024<=degY) (b1:degY=1024) (b2:zDen=0)
+   (row:881110833260+35624*zDen+2614849*degY+3541980*nThree+3882840*nOne<=655128*degK+1653796*degU+432384*degR+7765728*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44512PsiTwom0 (b0:4*zDen+1024<=degY) (b1:degY=2048) (b2:zDen=0)
+   (row:293137777664+429628*zDen+912896*degY+1180660*nThree+1294280*nOne<=228968*degK+530124*degU+272156*degR+2588616*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44512PsiTwom1 (b0:4*zDen+1024<=degY) (b1:degY=2048) (b2:zDen=0)
+   (row:293137777664+202972*zDen+912896*degY+1180660*nThree+1294280*nOne<=285632*degK+416796*degU+158828*degR+2588616*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44512AuxTwom0 (b0:4*zDen+1024<=degY) (b1:degY=2048) (b2:zDen=0)
+   (row:880058024960+35624*zDen+2614849*degY+3541980*nThree+3882840*nOne<=655128*degK+1653796*degU+432384*degR+7765728*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44512PsiBigm0 (b0:4*zDen+1024<=degY) (b1:3072<=degY)
+   (row:146124224512+214268*zDen+456371*degY+590328*nThree+647140*nOne<=114432*degK+265196*degU+135972*degR+1294336*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44512PsiBigm1 (b0:4*zDen+1024<=degY) (b1:3072<=degY)
+   (row:146124224512+99484*zDen+456371*degY+590328*nThree+647140*nOne<=143128*degK+207804*degU+78580*degR+1294336*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P44512AuxBigm0 (b0:4*zDen+1024<=degY) (b1:3072<=degY)
+   (row:204606013440+124112*zDen+638498*degY+826460*nThree+905996*nOne<=181360*degK+328924*degU+124152*degR+1812032*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P441024PsiOnem0 (b0:4*zDen+2048<=degY) (b1:degY=2048) (b2:zDen=0)
+   (row:205118956428+299824*zDen+638637*degY+826460*nThree+905996*nOne<=160440*degK+370820*degU+190880*degR+1812088*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P441024PsiOnem1 (b0:4*zDen+2048<=degY) (b1:degY=2048) (b2:zDen=0)
+   (row:205118956428+139184*zDen+638637*degY+826460*nThree+905996*nOne<=200600*degK+290500*degU+110560*degR+1812088*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree
+ | P441024AuxOnem0 (b0:4*zDen+2048<=degY) (b1:degY=2048) (b2:zDen=0)
+   (row:293412639772+10432*zDen+871434*degY+1180660*nThree+1294280*nOne<=217872*degK+552348*degU+144664*degR+2588648*nLow):Outcome43 degR zDen degK degU degY nLow nOne nThree

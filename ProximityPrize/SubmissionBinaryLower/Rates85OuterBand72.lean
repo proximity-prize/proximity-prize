@@ -1,11 +1,12 @@
 import ProximityPrize.SubmissionBinaryLower.PriceFacts50
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 set_option maxHeartbeats 1800000
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
 variable {G H a r w i L X Y Z W M R N:ℤ} {d f g:Spec}
 
-def uAnv (d:Spec) (H M L X Y:ℤ):Prop:=
+noncomputable def uAnv (d:Spec) (H M L X Y:ℤ):Prop:=
  (M≤H ∧ d.near1*H≤Y) ∨
  (M≤2*H ∧ 2*H≤L ∧ 0≤X ∧ d.near2*H≤Y) ∨
  (M≤3*H ∧ 2*H≤L ∧ H≤X ∧ d.near3*H≤Y) ∨
