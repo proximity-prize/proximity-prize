@@ -11,7 +11,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1476820`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1476740`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -173,7 +173,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1476820`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1476740`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -265,7 +265,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1476820`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1476740`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -486,7 +486,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1476820`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1476740`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -553,8 +553,9 @@ theorem uDi1 (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
   rw[he]
   have ht:=mul_le_mul_of_nonneg_right (hτ z hz) (show 0≤(μ:ℤ)^2 by positivity)
   push_cast;nlinarith only[ht]
-theorem uDi0 (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
-  (w q d C:ℕ) (hC:0<C)
+set_option maxHeartbeats 1600000
+theorem match77 (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
+  (w q d C:ℕ) (hqh:q*R.natDegree≤d) (hC:0<C)
   (hRw:wd R wY≤w) (hRyz:WtLE 0 q 1 d R)
   (y:Idx→Fld[X]) (hy: ∀ j,(y j).natDegree≤q) (i:Idx)
   (S:Finset Fld) (P:Fld→Fld[X]) (Aset:Fld→Finset Idx) (τ:Fld→ℕ)
@@ -566,21 +567,30 @@ theorem uDi0 (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
   (hi: ∀ z∈S,i∈Aset z)
   (hτ: ∀ z∈S,2*(τ z:ℤ)*normalDefect R BinaryIRSProfile.domain y (Aset z) w wY≤C):
   ∑ z∈S,τ z*(R.natDegree-lineOrd R (BinaryIRSProfile.domain i) (y i))^2 ≤
-   C*R.natDegree^2*(2*d+2*q*R.natDegree+1):=by
+   C*R.natDegree^2*(2*d+1):=by
  classical
  let h:=R.natDegree
  let μ:=lineOrd R (BinaryIRSProfile.domain i) (y i)
- change ∑ z∈S,τ z*(h-μ)^2≤C*h^2*(2*d+2*q*h+1)
+ change ∑ z∈S,τ z*(h-μ)^2≤C*h^2*(2*d+1)
  have hμh:μ≤h:=uy0 hirr hh (BinaryIRSProfile.domain i) (y i)
  by_cases hfull:μ=h
  ·simp[hfull]
  have hμlt:μ<h:=by omega
  let σ:Idx→ℕ:=fun j=> if j=i then 2*h else 0
  let U:=h+μ
- let E:=u9m.positiveParameter h q d μ
+ let E:=2*h*d/(h-μ)+1
+ have hEm:2*h*d<(h-μ)*E:=Nat.lt_mul_div_succ _ (Nat.sub_pos_of_lt hμlt)
+ have hqE:q*(2*h)<E:=by
+  have hp:0<h-μ:=by omega
+  apply Nat.lt_of_mul_lt_mul_left (a:=h-μ)
+  calc
+   (h-μ)*(q*(2*h)) ≤ h*(q*(2*h)):=Nat.mul_le_mul_right _ (Nat.sub_le _ _)
+   _ = 2*h*(q*h):=by ring
+   _ ≤ 2*h*d:=Nat.mul_le_mul_left _ hqh
+   _ < (h-μ)*E:=hEm
  have hσ: ∀ j,q*σ j<E:=by
   intro j;by_cases hj:j=i
-  ·simpa [σ,hj] using u9m.uBB5 h q d μ
+  ·simpa [σ,hj] using hqE
   ·simp only[σ,if_neg hj,Nat.mul_zero];exact Nat.succ_pos _
  have hlead:(∑ j,urO.quadraticCost q d E (σ j) (lineOrd R (BinaryIRSProfile.domain j) (y j))) <
    6*(h:ℤ)*U*E:=by
@@ -591,7 +601,14 @@ theorem uDi0 (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
     intro j;by_cases hj:j=i<;>simp[σ,hj,μ,urO.quadraticCost]
    simp_rw[ht];simp
   rw[he]
-  exact u9m.uBB4 h q d μ (by omega) hμlt
+  have he:2*(h:ℤ)*d<((h:ℤ)-μ)*E:=by exact_mod_cast (show 2*(h:ℤ)*d<((h:ℤ)-μ)*E from by
+    zify [hμlt.le] at hEm
+    exact hEm)
+  unfold urO.quadraticCost
+  have hp:0<(h:ℤ):=by omega
+  unfold U
+  push_cast
+  nlinarith only [mul_lt_mul_of_pos_left he hp, show 0≤(q:ℤ)*μ*h^2 by positivity]
  have hb: ∀ z∈S,umQ.bias σ (Aset z) U=(h-μ:ℕ):=by
   intro z hz
   have hs: ∑ j∈Aset z,σ j=2*h:=by simp[σ,hi z hz]
@@ -602,24 +619,24 @@ theorem uDi0 (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
   BinaryIRSProfile.domain y hy σ (by dsimp[U,h];omega) (Nat.succ_pos _)
   (Nat.mul_pos hC (Nat.sub_pos_of_lt hμlt)) hσ hlead S P Aset
   (fun z=> τ z*(h-μ)^2) hP hcurve hderiv hμ hmatch (fun z hz=> ?_) (fun z hz=> ?_)
- ·have hE:(h-μ)*E≤2*h*d+2*q*h^2+h:=by
+ ·have hE:(h-μ)*E≤2*h*d+h:=by
    have he:=Nat.mul_div_le (2*h*d) (h-μ)
-   have ht:h-μ≤h:=Nat.sub_le _ _
-   have hm:=Nat.mul_le_mul_right (2*q*h) ht
-   unfold E u9m.positiveParameter
-   nlinarith
+   unfold E
+   rw[Nat.mul_add,Nat.mul_one]
+   omega
   calc
    ∑ z∈S,τ z*(h-μ)^2≤h*(C*(h-μ))*E:=hc
    _=C*h*((h-μ)*E):=by ring
-   _≤C*h*(2*h*d+2*q*h^2+h):=Nat.mul_le_mul_left _ hE
-   _=C*h^2*(2*d+2*q*h+1):=by ring
+   _≤C*h*(2*h*d+h):=Nat.mul_le_mul_left _ hE
+   _=C*h^2*(2*d+1):=by ring
  ·rw[hb z hz];exact_mod_cast Nat.sub_pos_of_lt hμlt
  ·rw[hb z hz]
   have ht:=mul_le_mul_of_nonneg_right (hτ z hz)
    (show 0≤((h-μ:ℕ):ℤ)^2 by positivity)
   push_cast;nlinarith only[ht]
-theorem uBPK (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
-  (w q d C:ℕ) (hqh:q*R.natDegree≤d) (hC:0<C)
+
+theorem sparse77 (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
+  (w q d C:ℕ) (hd:0<d) (hqh:q*R.natDegree≤d) (hC:0<C)
   (hRw:wd R wY≤w) (hRyz:WtLE 0 q 1 d R)
   (y:Idx→Fld[X]) (hy: ∀ j,(y j).natDegree≤q)
   (S:Finset Fld) (P:Fld→Fld[X]) (Aset:Fld→Finset Idx) (τ:Fld→ℕ)
@@ -628,18 +645,164 @@ theorem uBPK (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
   (hderiv: ∀ z∈S,derivativeAlong R (P z) z≠0)
   (hμ: ∀ z∈S,∀ j∈Aset z,1≤lineOrd R (BinaryIRSProfile.domain j) (y j))
   (hmatch: ∀ z∈S,∀ j,j∈Aset z↔(P z).eval (BinaryIRSProfile.domain j)=(y j).eval z)
-  (hτ: ∀ z∈S,2*(τ z:ℤ)*normalDefect R BinaryIRSProfile.domain y (Aset z) w wY≤C):
+  (hτ: ∀ z∈S,2*(τ z:ℤ)*normalDefect R BinaryIRSProfile.domain y (Aset z) w wY≤C)
+  (hcard:∀z∈S,A≤(Aset z).card)
+  (hsmall:(∑i,lineOrd R (BinaryIRSProfile.domain i) (y i))≤1468007*R.natDegree) :
+  (∑ z∈S,τ z) ≤ C*d := by
+ classical
+ let h:=R.natDegree
+ let μ:Idx→ℕ:=fun i=> lineOrd R (BinaryIRSProfile.domain i) (y i)
+ let σ:Idx→ℕ:=fun _=>h
+ let U:=1470000*h
+ let E:=1000*d
+ have hp : 0<h:=hh
+ have hlead:(∑ j,urO.quadraticCost q d E (σ j) (lineOrd R (BinaryIRSProfile.domain j) (y j))) <
+   6*(h:ℤ)*U*E:=by
+  have lim : (∑ i,(μ i:ℤ)) ≤ 1468007*(h:ℤ) := by exact_mod_cast hsmall
+  calc
+   _ ≤ ∑ j:Idx, (6*(μ j:ℤ)*h*E + 3*(d:ℤ)*h^2) := by
+    apply Finset.sum_le_sum
+    intro i _
+    change urO.quadraticCost q d E h (μ i) ≤ _
+    unfold urO.quadraticCost
+    nlinarith only [show 0 ≤ (q:ℤ)*μ i*h^2 by positivity]
+   _ < _ := by
+    simp only [Finset.sum_add_distrib,←Finset.sum_mul,←Finset.mul_sum,Finset.sum_const,
+     Finset.card_univ,BinaryIRSProfile.card_index,nsmul_eq_mul]
+    dsimp only [E,U]
+    push_cast
+    have hb:=mul_le_mul_of_nonneg_right lim (show (0:ℤ) ≤ h*d by positivity)
+    have hpos : (0:ℤ)<(h:ℤ)^2*d := by positivity
+    nlinarith only [hb,hpos]
+ have hb : ∀ z∈S,(1000:ℤ)*h ≤ umQ.bias σ (Aset z) U := by
+  intro z hz
+  have ha : (1471000:ℤ) ≤ (Aset z).card := by
+   exact_mod_cast ((by decide : 1471000 ≤ A).trans (hcard z hz))
+  simp only [umQ.bias,σ,U,Finset.sum_const,nsmul_eq_mul,Nat.cast_mul,Nat.cast_ofNat]
+  nlinarith only [mul_le_mul_of_nonneg_right ha (Nat.cast_nonneg (α:=ℤ) h)]
+ have hc:=umQ.uAQD R hirr wY w q d U E C hRw hRyz
+  BinaryIRSProfile.domain y hy σ (by unfold U; positivity) (by unfold E; positivity)
+  hC (fun i=>by dsimp [σ,E,h];omega) hlead S P Aset
+  (fun z=> τ z*(1000*h)) hP hcurve hderiv hμ
+  (fun z hz i hi => (hmatch z hz i).mp hi) (fun z hz=>(by positivity : (0:ℤ)<1000*h).trans_le (hb z hz))
+  (fun z hz=> ?_)
+ ·rw [← Finset.sum_mul] at hc
+  apply Nat.le_of_mul_le_mul_right (c:=1000*h) _ (by positivity)
+  exact hc.trans_eq (by dsimp only [E,h];ring)
+ ·push_cast
+  have h1:=mul_le_mul_of_nonneg_right (hτ z hz) (show (0:ℤ)≤1000*h by positivity)
+  have h2:=mul_le_mul_of_nonneg_left (hb z hz) (Nat.cast_nonneg (α:=ℤ) C)
+  nlinarith only [h1,h2]
+
+theorem mass77 (h w Nz Δ_prof pow2 P₀ : ℕ) (μ : Idx → ℕ) (Aset : Finset Idx)
+  (hh : 80 ≤ h) (hp : P₀ ≤ 1500) (hpow2 : 1 ≤ pow2)
+  (hμh : ∀ i, μ i ≤ h) (hμ : ∀ i ∈ Aset, 1 ≤ μ i)
+  (hcard : A ≤ Aset.card)
+  (hN : (Nz : ℤ) = (w : ℤ) - wY - ∑ i ∈ Aset, ((μ i - 1 : ℕ) : ℤ))
+  (hNlow : Δ_prof = 0 ∨ (Δ_prof : ℤ) ≤ (pow2 : ℤ) * ((Nz : ℤ) - ((A : ℤ) - wY)))
+  (hprofile : (pow2 : ℤ) * (2 * (h : ℤ) * w - h ^ 2 * wY - (∑ i, (μ i : ℤ) ^ 2)) ≤
+    (pow2 : ℤ) * P₀ * h ^ 2 + 2 * (Δ_prof : ℤ) * h) :
+  415000 * h ^ 2 ≤ uoM.mass h μ Aset := by
+ have hm := u6A.uA8o h μ Aset hμh
+ have hN' : (Nz : ℤ) = (w : ℤ) - wY - (∑ i ∈ Aset, (μ i : ℤ)) + Aset.card :=
+  hN.trans (u6A.uASz μ Aset w wY hμ)
+ have he : (uoM.mass h μ Aset : ℤ) =
+   ((h : ℤ) ^ 2 - 2 * h) * ((Aset.card : ℤ) - wY) + 2 * h * Nz -
+    (2 * h * w - h ^ 2 * wY - (∑ i, (μ i : ℤ) ^ 2)) := by
+  nlinarith only [hm, congrArg (fun t : ℤ => 2 * h * t) hN']
+
+ have hD : (Δ_prof:ℤ) ≤ (pow2:ℤ) * Nz := by
+  have ha : (wY:ℤ) ≤ A := by decide
+  rcases hNlow with hz|hz
+  · rw [hz]; positivity
+  · exact hz.trans (mul_le_mul_of_nonneg_left (by omega) (by positivity))
+ have hz := mul_le_mul_of_nonneg_right hD (Nat.cast_nonneg (α:=ℤ) h)
+ have hpw : (0:ℤ)<pow2 := by omega
+ have h0 : ((h:ℤ)^2 - 2*h)*((Aset.card:ℤ)-wY) - P₀*(h:ℤ)^2 ≤ (uoM.mass h μ Aset:ℤ) := by
+  apply le_of_mul_le_mul_left _ hpw
+  have e := congrArg (fun n:ℤ => (pow2:ℤ)*n) he
+  nlinarith only [e,hz,hprofile]
+ have hh' : (80:ℤ) ≤ h := by omega
+ have hcard' : (428165:ℤ) ≤ (Aset.card:ℤ) - wY := by
+  have hA : 428165+wY ≤ A := by decide
+  omega
+ have hp' : (P₀:ℤ) ≤ 1500 := by omega
+ have h1 := mul_le_mul_of_nonneg_left hh' (Nat.cast_nonneg (α:=ℤ) h)
+ have h2 := mul_le_mul_of_nonneg_left hcard' (show 0 ≤ (h:ℤ)^2-2*h by nlinarith)
+ have h3 := mul_le_mul_of_nonneg_right hp' (sq_nonneg (h:ℤ))
+ zify
+ nlinarith only [h0,h1,h2,h3,sq_nonneg (h:ℤ)]
+
+
+theorem pair77 (h m r a b K:ℕ) (hm:m≤h)
+ (ha:a*(h-m)^2≤K) (hb:b*m^2≤K)
+ (hs:a+b=r) (hw:100*r*h^2≤1011*K):
+ 100*h*(a*(h-m)^2+b*m^2)+300*m*K≤401*h*K:=by
+ by_cases lo:100*m≤67*h
+ ·nlinarith only [Nat.mul_le_mul_right K lo,Nat.mul_le_mul_left h ha,Nat.mul_le_mul_left h hb]
+ have hsq:m^2≤h^2:=Nat.pow_le_pow_left hm _
+ have hi:100*(h-m)≤33*h:=by omega
+ have h1:100*h*(a*(h-m)^2) ≤ 33*(h-m)*(a*h^2):=by
+  have h2:=Nat.mul_le_mul_right (a*(h-m)*h) hi
+  nlinarith only [h2]
+ have h2:a*h^2+b*m^2≤r*h^2:=by
+  rw[←hs,Nat.add_mul]
+  exact Nat.add_le_add_left (Nat.mul_le_mul_left b hsq) _
+ have h3:=Nat.mul_le_mul_left (33*(h-m)) h2
+ have h4:=Nat.mul_le_mul_left (33*(h-m)) hw
+ have h5:=Nat.mul_le_mul_left (100*h-33*(h-m)) hb
+ have he:=Nat.sub_add_cancel (show 33*(h-m)≤100*h by omega)
+ have h6:=congrArg (fun x:ℕ=>x*(b*m^2)) he
+ have h7:=congrArg (fun x:ℕ=>x*K) he
+ have h8:=congrArg (fun x:ℕ=>x*K) (Nat.sub_add_cancel hm)
+ nlinarith only [h1,h3,h4,h5,h6,h7,h8,show 0≤(h-m)*K by omega,show 0≤m*K by omega]
+theorem combine77 (h K:ℕ) (hl:0<h) (μ L:Idx→ℕ)
+
+ (hs:1468007*h≤∑i,μ i)
+ (hb:∀ i,100*h*L i+300*μ i*K≤401*h*K):
+ (∑ i, L i) ≤ 2*2003000*K := by
+ have ht:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=>hb i)
+ simp only [Finset.sum_add_distrib,←Finset.sum_mul,←Finset.mul_sum,Finset.sum_const,
+  Finset.card_univ,BinaryIRSProfile.card_index,smul_eq_mul] at ht
+ refine Nat.le_of_mul_le_mul_left ?_ hl
+ nlinarith only [ht,Nat.mul_le_mul_right K hs,show 0≤h*K by omega]
+
+theorem budget77 (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
+  (w q d C:ℕ) (hd:0<d) (hqh:q*R.natDegree≤d) (hC:0<C)
+  (hRw:wd R wY≤w) (hRyz:WtLE 0 q 1 d R)
+  (y:Idx→Fld[X]) (hy: ∀ j,(y j).natDegree≤q)
+  (S:Finset Fld) (P:Fld→Fld[X]) (Aset:Fld→Finset Idx) (τ:Fld→ℕ)
+  (hP: ∀ z∈S,(P z).natDegree≤wY)
+  (hcurve: ∀ z∈S,triEval R z (P z)=0)
+  (hderiv: ∀ z∈S,derivativeAlong R (P z) z≠0)
+  (hμ: ∀ z∈S,∀ j∈Aset z,1≤lineOrd R (BinaryIRSProfile.domain j) (y j))
+  (hmatch: ∀ z∈S,∀ j,j∈Aset z↔(P z).eval (BinaryIRSProfile.domain j)=(y j).eval z)
+  (hτ: ∀ z∈S,2*(τ z:ℤ)*normalDefect R BinaryIRSProfile.domain y (Aset z) w wY≤C)
+  (hcard:∀z∈S,A≤(Aset z).card)
+  (hmin:∀z∈S,415000*R.natDegree^2≤uoM.mass R.natDegree
+    (fun i=> lineOrd R (BinaryIRSProfile.domain i) (y i)) (Aset z)):
   ∑ z∈S,τ z*uoM.mass R.natDegree
     (fun i=> lineOrd R (BinaryIRSProfile.domain i) (y i)) (Aset z) ≤
-   C*R.natDegree^2*N*(4*d+2*q*R.natDegree+2):=by
+   C*R.natDegree^2*2003000*(4*d+2*q*R.natDegree+2):=by
  classical
+ let h:=R.natDegree
  let μ:Idx→ℕ:=fun i=> lineOrd R (BinaryIRSProfile.domain i) (y i)
- have hline: ∀ i,(∑ z∈S,τ z*(if i∈Aset z then (R.natDegree-μ i)^2 else μ i^2)) ≤
-   C*R.natDegree^2*(4*d+2*q*R.natDegree+2):=by
+ let K:=C*h^2*(2*d+1)
+ let r:=∑ z∈S,τ z
+ let L:Idx→ℕ:=fun i=>∑ z∈S,τ z*(if i∈Aset z then (h-μ i)^2 else μ i^2)
+ have hL:(∑ z∈S, τ z*uoM.mass h μ (Aset z))=∑i,L i:=by
+  dsimp [L,uoM.mass]
+  simp only [Finset.mul_sum]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl;intro i _;apply Finset.sum_congr rfl;intro z _;by_cases hz:i∈Aset z<;>simp [hz]
+ have hN:Fintype.card Idx=2097152:=BinaryIRSProfile.card_index
+ have hp:0<h:=hh
+ have hhμ:∀i,μ i≤h:=fun i=>uy0 hirr hh _ _
+ have hline:∀ i,L i≤2*K ∧ (100*r*h^2≤1011*K → 100*h*L i+300*μ i*K≤401*h*K):=by
   intro i
   let Sm:=S.filter fun z=> i∈Aset z
   let Su:=S.filter fun z=> i ∉ Aset z
-  have hm:=uDi0 R hirr hh w q d C hC hRw hRyz y hy i Sm P Aset τ
+  have hm:=match77 R hirr hh w q d C hqh hC hRw hRyz y hy i Sm P Aset τ
    (fun z hz=> hP z (Finset.mem_filter.mp hz).1)
    (fun z hz=> hcurve z (Finset.mem_filter.mp hz).1)
    (fun z hz=> hderiv z (Finset.mem_filter.mp hz).1)
@@ -659,15 +822,49 @@ theorem uBPK (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
     (∑ z∈Sm,τ z*(R.natDegree-μ i)^2)+(∑ z∈Su,τ z*μ i^2):=by
    simp only[Sm,Su,Finset.sum_filter,← Finset.sum_add_distrib]
    apply Finset.sum_congr rfl;intro z _;split_ifs<;>simp_all
-  rw[he];dsimp only[μ];nlinarith only[hm,hu]
- simp only[uoM.mass,Finset.mul_sum]
- rw[Finset.sum_comm]
- calc
-  _ ≤ ∑ _:Idx,C*R.natDegree^2*(4*d+2*q*R.natDegree+2):=
-    Finset.sum_le_sum (fun i _=> hline i)
-  _=C*R.natDegree^2*N*(4*d+2*q*R.natDegree+2):=by
-    rw[Finset.sum_const,Finset.card_univ,BinaryIRSProfile.card_index,smul_eq_mul]
-    change 2097152*_=_;dsimp only[N];ring
+  simp only [←Finset.sum_mul] at hm hu
+  have hi:L i=(∑ z∈Sm,τ z)*(h-μ i)^2+(∑ z∈Su,τ z)*μ i^2:=by
+   simpa only [←Finset.sum_mul] using he
+  have hr:(∑z∈Sm,τ z)+(∑z∈Su,τ z)=r:=by
+   simp only [Sm,Su,r,Finset.sum_filter,←Finset.sum_add_distrib]
+   apply Finset.sum_congr rfl
+   intro z _
+   split_ifs<;>simp_all
+  rw[hi]
+  exact ⟨(Nat.add_le_add hm hu).trans_eq (two_mul K).symm,
+    pair77 h (μ i) r _ _ K (hhμ i) hm hu hr⟩
+ change (∑ z∈S,τ z*uoM.mass h μ (Aset z))≤_
+ rw[hL]
+ suffices hx:(∑ i,L i)≤2*2003000*K by
+  apply hx.trans
+  dsimp only [K,h]
+  nlinarith only [show 0≤C*R.natDegree^2*q*R.natDegree by positivity]
+ by_cases hsm:(∑ i,μ i)≤1468007*h
+ ·have hr:r≤C*d:=sparse77 R hirr hh w q d C hd hqh hC hRw hRyz y hy S P Aset τ
+   hP hcurve hderiv hμ hmatch hτ hcard hsm
+  have hLK:∀i,L i≤K:=by
+   intro i
+   calc
+    _ ≤ ∑ z∈S,τ z*h^2 := by
+     apply Finset.sum_le_sum
+     intro z _
+     apply Nat.mul_le_mul_left
+     split_ifs
+     ·exact Nat.pow_le_pow_left (Nat.sub_le _ _) _
+     ·exact Nat.pow_le_pow_left (hhμ i) _
+    _ = r*h^2:=by rw[←Finset.sum_mul]
+    _ ≤ K:=by dsimp only [K];nlinarith only [Nat.mul_le_mul_right (h^2) hr,show 0≤C*h^2*d by omega,show 0≤C*h^2 by omega]
+  have htot:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=>hLK i)
+  rw[Finset.sum_const,Finset.card_univ,hN,smul_eq_mul] at htot
+  exact htot.trans (Nat.mul_le_mul_right _ (by decide))
+ ·have ht:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=>(hline i).1)
+  rw[Finset.sum_const,Finset.card_univ,hN,smul_eq_mul] at ht
+  have hbot:=Finset.sum_le_sum (s:=S) (fun z hz=>Nat.mul_le_mul_left (τ z) (hmin z hz))
+  rw[←Finset.sum_mul,hL] at hbot
+  have hw:100*r*h^2≤1011*K:=by
+   change r*(415000*h^2)≤_ at hbot
+   nlinarith only [hbot,ht,show 0≤K by omega]
+  exact combine77 h K hp μ L (by omega) (fun i=>(hline i).2 hw)
 end ubx
 end ProximityPrize.SubmissionBinaryLower
 end
@@ -677,7 +874,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1476820`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1476740`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -700,66 +897,6 @@ local notation "Idx" => BinaryIRSProfile.Index
 local notation "Tri" => Polynomial (Polynomial (Polynomial Fld))
 local notation "wd" => ucT.Weighted.ubm
 local notation "yzd" => ucT.YZ.uiM
-theorem uCW8 (h w Nz Δ P₀ M₀ N_eff:ℕ) (μ:Idx→ℕ) (Aset:Finset Idx)
-  (hμh: ∀ i,μ i≤h) (hμ: ∀ i∈Aset,1≤μ i)
-  (hcard:A≤Aset.card)
-  (hN:(Nz:ℤ)=(w:ℤ)-wY - ∑ i∈Aset,((μ i-1:ℕ):ℤ))
-  (hM0:(M₀:ℤ)+P₀=(A:ℤ)-wY)
-  (hNeff:(N_eff:ℤ)=(A:ℤ)-wY+Δ)
-  (hMh:2*N_eff≤M₀*h)
-  (hNbound:(Nz:ℤ)≤(Aset.card:ℤ)-wY∨(Nz:ℤ)≤N_eff)
-  (hprofile:2*(h:ℤ)*w-h^2*wY-(∑ i,(μ i:ℤ)^2)≤P₀*h^2+2*Δ*h):
-  M₀*h^2*Nz≤N_eff*uoM.mass h μ Aset:=by
- have hm:=u6A.uA8o h μ Aset hμh
- have hN':(Nz:ℤ)=(w:ℤ)-wY-(∑ i∈Aset,(μ i:ℤ))+Aset.card:=
-  hN.trans (u6A.uASz μ Aset w wY hμ)
- have he:(uoM.mass h μ Aset:ℤ) =
-   ((h:ℤ)^2-2*h)*((Aset.card:ℤ)-wY)+2*h*Nz -
-    (2*h*w-h^2*wY-(∑ i,(μ i:ℤ)^2)):=by
-  nlinarith only[hm,congrArg (fun t:ℤ=> 2*h*t) hN']
- have hmass_lb:(uoM.mass h μ Aset:ℤ) ≥
-   ((h:ℤ)^2-2*h)*((Aset.card:ℤ)-wY)+2*h*Nz-P₀*h^2-2*Δ*h:=by
-  linarith
- have hMhZ:2*(N_eff:ℤ)≤(M₀:ℤ)*h:=by exact_mod_cast hMh
- have hcardZ:(A:ℤ)≤Aset.card:=by exact_mod_cast hcard
- have hE_nn:(0:ℤ)≤(Aset.card:ℤ)-A:=by linarith
- have hh_nn:(0:ℤ)≤h:=Nat.cast_nonneg h
- have hPΔ_nn:(0:ℤ)≤(P₀:ℤ)+Δ:=by positivity
- have hgoal:(M₀:ℤ)*h^2*Nz≤N_eff*uoM.mass h μ Aset:=by
-  rcases hNbound with hbr1 | hbr2
-  ·set δ:ℤ:=((Aset.card:ℤ)-wY)-Nz
-   set E:ℤ:=(Aset.card:ℤ)-A
-   have hδ_nn:0≤δ:=by dsimp[δ];linarith
-   have h1:0≤(h:ℤ)*((Δ:ℤ)+δ)*((M₀:ℤ)*h-2*N_eff):=
-    mul_nonneg (mul_nonneg hh_nn (by linarith)) (by linarith)
-   have h2:0≤(h:ℤ)^2*E*((P₀:ℤ)+Δ):=
-    mul_nonneg (mul_nonneg (sq_nonneg _) hE_nn) hPΔ_nn
-   have hNeff_nn:(0:ℤ)≤N_eff:=Nat.cast_nonneg N_eff
-   have hm1:=mul_le_mul_of_nonneg_left hmass_lb hNeff_nn
-   have hid:(N_eff:ℤ)*(((h:ℤ)^2-2*h)*((Aset.card:ℤ)-wY)+2*h*Nz-P₀*h^2-2*Δ*h) -
-     (M₀:ℤ)*h^2*Nz =
-     (h:ℤ)*((Δ:ℤ)+δ)*((M₀:ℤ)*h-2*N_eff)+(h:ℤ)^2*E*((P₀:ℤ)+Δ):=by
-    have hP0:(P₀:ℤ)=(A:ℤ)-wY-M₀:=by linarith
-    rw[hP0,hNeff];dsimp[δ,E];ring
-   linarith
-  ·have h1:0≤(h:ℤ)*((N_eff:ℤ)-Nz)*((M₀:ℤ)*h-2*N_eff):=
-    mul_nonneg (mul_nonneg hh_nn (by linarith)) (by linarith)
-   have hNeff_pos:(0:ℤ)<N_eff:=by
-    have:(0:ℤ)<(A:ℤ)-wY:=by dsimp[A,wY];norm_num
-    linarith
-   have h2:0≤(N_eff:ℤ)*(((h:ℤ)^2-2*h)*((Aset.card:ℤ)-A)):=by
-    have hMle:(M₀:ℤ)≤N_eff:=by linarith
-    have hh2:(2:ℤ)≤h:=by nlinarith only[hMhZ,hMle,hNeff_pos]
-    exact mul_nonneg hNeff_pos.le (mul_nonneg (by nlinarith only[hh2]) hE_nn)
-   have hm1:=mul_le_mul_of_nonneg_left hmass_lb hNeff_pos.le
-   have hid2:(N_eff:ℤ)*(((h:ℤ)^2-2*h)*((Aset.card:ℤ)-wY)+2*h*Nz-P₀*h^2-2*Δ*h) -
-     (M₀:ℤ)*h^2*Nz =
-     (h:ℤ)*((N_eff:ℤ)-Nz)*((M₀:ℤ)*h-2*N_eff) +
-      (N_eff:ℤ)*(((h:ℤ)^2-2*h)*((Aset.card:ℤ)-A)):=by
-    have hP0:(P₀:ℤ)=(A:ℤ)-wY-M₀:=by linarith
-    rw[hP0,hNeff];ring
-   linarith
- exact_mod_cast hgoal
 theorem uCW7 (h w Nz Δ Δ_prof pow2 P₀ M₀ N_eff : ℕ) (μ : Idx → ℕ) (Aset : Finset Idx)
   (hh2 : 2 ≤ h) (hpow2 : 1 ≤ pow2) (hΔ_le : Δ_prof ≤ Δ)
   (hμh : ∀ i, μ i ≤ h) (hμ : ∀ i ∈ Aset, 1 ≤ μ i)
@@ -899,7 +1036,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1476820`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1476740`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -922,110 +1059,9 @@ local notation "Idx" => BinaryIRSProfile.Index
 local notation "Tri" => Polynomial (Polynomial (Polynomial Fld))
 local notation "wd" => ucT.Weighted.ubm
 local notation "yzd" => ucT.YZ.uiM
-theorem uDiy (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
-  (hsep:Polynomial.derivative R≠0) (w q d Δ P₀ M₀ N_eff:ℕ) (hq:0<q)
-  (hRw:wd R wY≤w) (hRyz:WtLE 0 q 1 d R)
-  (hF:2*R.natDegree*w<Fintype.card Fld)
-  (y:Idx→Fld[X]) (hy: ∀ i,(y i).natDegree≤q)
-  (hM0:(M₀:ℤ)+P₀=(A:ℤ)-wY) (hM0pos:0<M₀)
-  (hNeff:(N_eff:ℤ)=(A:ℤ)-wY+Δ)
-  (hMh:2*N_eff≤M₀*R.natDegree)
-  (hprofile:2*(R.natDegree:ℤ)*w-R.natDegree^2*wY -
-   (∑ i,(lineOrd R (BinaryIRSProfile.domain i) (y i):ℤ)^2) ≤
-   P₀*R.natDegree^2+2*Δ*R.natDegree)
-  (hfull:(urs.fullLines R BinaryIRSProfile.domain y).card<A)
-  (S:Finset Fld) (P:Fld→Fld[X]) (Aset:Fld→Finset Idx)
-  (hP: ∀ z∈S,(P z).natDegree≤wY)
-  (hcurve: ∀ z∈S,triEval R z (P z)=0)
-  (hcard: ∀ z∈S,A≤(Aset z).card)
-  (hmatch: ∀ z∈S,∀ i,i∈Aset z↔(P z).eval (BinaryIRSProfile.domain i)=(y i).eval z)
-  (hNbound: ∀ z∈S,
-   normalDefect R BinaryIRSProfile.domain y (Aset z) w wY≤((Aset z).card:ℤ)-wY ∨
-   normalDefect R BinaryIRSProfile.domain y (Aset z) w wY≤N_eff):
-  M₀*S.card≤2*N_eff*N*(4*d+2*q*R.natDegree+2) +
-   M₀*(N*d+2*R.natDegree*d):=by
- classical
- let good:=S.filter fun z=> Aset z ⊆ lam BinaryIRSProfile.domain y R∧derivativeAlong R (P z) z≠0
- let missing:=S.filter fun z=> ¬ Aset z ⊆ lam BinaryIRSProfile.domain y R
- let dead:=S.filter fun z=> derivativeAlong R (P z) z=0
- have hqh:=uADT.uAV3 R hirr.ne_zero q d hRyz
- have hd:1≤d:=by have:=Nat.mul_pos hq (by omega:0<R.natDegree);omega
- have hμgood: ∀ z∈good,∀ i∈Aset z,1≤lineOrd R (BinaryIRSProfile.domain i) (y i):=by
-  intro z hz i hi
-  have hline:=(Finset.mem_filter.mp hz).2.1 hi
-  have hp:=(Finset.mem_filter.mp hline).2;omega
- have hproper: ∀ z∈good,∃ i∈Aset z,lineOrd R (BinaryIRSProfile.domain i) (y i)<R.natDegree:=by
-  intro z hz;by_contra hn;push_neg at hn
-  have hsub:Aset z ⊆ urs.fullLines R BinaryIRSProfile.domain y:=by
-   intro i hi;apply Finset.mem_filter.mpr
-   exact ⟨Finset.mem_univ _,le_antisymm (uy0 hirr hh _ _) (hn i hi)⟩
-  have:=(Finset.card_le_card hsub).trans_lt hfull
-  have:=hcard z (Finset.mem_filter.mp hz).1;omega
- have hgood:M₀*good.card≤2*N_eff*N*(4*d+2*q*R.natDegree+2):=by
-  let h:=R.natDegree
-  let μ:Idx→ℕ:=fun i=> lineOrd R (BinaryIRSProfile.domain i) (y i)
-  let Nz:Fld→ℕ:=fun z=> (normalDefect R BinaryIRSProfile.domain y (Aset z) w wY).toNat
-  have hN: ∀ z∈good,0<normalDefect R BinaryIRSProfile.domain y (Aset z) w wY:=by
-   intro z hz;obtain ⟨i,hi,hin⟩:=hproper z hz
-   exact uoM.uBB3 R hirr hh wY w q d hd hqh hRw hRyz
-    BinaryIRSProfile.domain y hy z (P z) (Aset z)
-    (hP z (Finset.mem_filter.mp hz).1) (hcurve z (Finset.mem_filter.mp hz).1)
-    (Finset.mem_filter.mp hz).2.2 (hμgood z hz)
-    (fun j hj=> (hmatch z (Finset.mem_filter.mp hz).1 j).mp hj) i hi hin
-  have hNeq: ∀ z∈good,(Nz z:ℤ)=normalDefect R BinaryIRSProfile.domain y (Aset z) w wY:=
-   fun z hz=> Int.toNat_of_nonneg (hN z hz).le
-  have hNp: ∀ z∈good,0<Nz z:=fun z hz=> by have:=hNeq z hz;have:=hN z hz;omega
-  let C:= ∏ z∈good,(2*Nz z)
-  let τ:Fld→ℕ:=fun z=> C/(2*Nz z)
-  have hC:0<C:=Finset.prod_pos (fun z hz=> Nat.mul_pos (by norm_num) (hNp z hz))
-  have hτeq: ∀ z∈good,2*τ z*Nz z=C:=by
-   intro z hz
-   have hdvd:2*Nz z∣C:=Finset.dvd_prod_of_mem (fun z=> 2*Nz z) hz
-   have he:=Nat.mul_div_cancel' hdvd
-   change 2*(C/(2*Nz z))*Nz z=C;nlinarith only[he]
-  have hτ: ∀ z∈good,2*(τ z:ℤ)*normalDefect R BinaryIRSProfile.domain y (Aset z) w wY≤C:=by
-   intro z hz;rw[← hNeq z hz];exact_mod_cast (hτeq z hz).le
-  have hc:=uBPK R hirr hh w q d C hqh hC hRw hRyz y hy good P Aset τ
-   (fun z hz=> hP z (Finset.mem_filter.mp hz).1)
-   (fun z hz=> hcurve z (Finset.mem_filter.mp hz).1)
-   (fun _ hz=> (Finset.mem_filter.mp hz).2.2) hμgood
-   (fun z hz=> hmatch z (Finset.mem_filter.mp hz).1) hτ
-  have hμh: ∀ i,μ i≤h:=fun i=> uy0 hirr hh _ _
-  have hpoint: ∀ z∈good,M₀*(C*h^2)≤2*N_eff*(τ z*uoM.mass h μ (Aset z)):=by
-   intro z hz
-   have hzS:=(Finset.mem_filter.mp hz).1
-   have hNb:(Nz z:ℤ)≤((Aset z).card:ℤ)-wY∨(Nz z:ℤ)≤N_eff:=by
-    rw[hNeq z hz];exact hNbound z hzS
-   have hl:=uCW8 h w (Nz z) Δ P₀ M₀ N_eff μ (Aset z) hμh (hμgood z hz)
-    (hcard z hzS) (hNeq z hz) hM0 hNeff hMh hNb hprofile
-   have hm:=Nat.mul_le_mul_left (2*τ z) hl
-   have he:=congrArg (fun k:ℕ=> M₀*k*h^2) (hτeq z hz)
-   nlinarith only[hm,he]
-  have hs:=Finset.sum_le_sum hpoint
-  simp only[Finset.sum_const,nsmul_eq_mul,← Finset.mul_sum] at hs
-  have htot:(C*h^2)*(M₀*good.card) ≤
-    (C*h^2)*(2*N_eff*N*(4*d+2*q*h+2)):=by
-   nlinarith only[hc,hs]
-  exact Nat.le_of_mul_le_mul_left htot (Nat.mul_pos hC (pow_pos (by dsimp[h];omega) 2))
- have hmissing:missing.card≤N*d:=uAaH R hirr.ne_zero q d N hRyz
-  (by rw[BinaryIRSProfile.card_index];rfl) BinaryIRSProfile.domain y hy S P Aset hcurve
-  (fun z hz i hi=> (hmatch z hz i).mp hi)
- have hdead:dead.card≤2*R.natDegree*d:=
-  uAaF R hirr (by omega) hsep wY w q d hRw hRyz hF S P hcurve
- have hcover:S ⊆ good ∪ missing ∪ dead:=by
-  intro z hz
-  by_cases ha:Aset z ⊆ lam BinaryIRSProfile.domain y R
-  ·by_cases hd0:derivativeAlong R (P z) z=0
-   ·exact Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hz,hd0⟩)
-   ·exact Finset.mem_union_left _ (Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hz,ha,hd0⟩))
-  ·exact Finset.mem_union_left _ (Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hz,ha⟩))
- have hScard:S.card≤good.card+missing.card+dead.card:=
-  (Finset.card_le_card hcover).trans ((Finset.card_union_le _ _).trans
-   (Nat.add_le_add_right (Finset.card_union_le _ _) _))
- nlinarith only[hScard,hgood,hmissing,hdead]
-theorem uDiz (R : Tri) (hirr : Irreducible R) (hh : 2 ≤ R.natDegree)
+theorem uDiz77 (R : Tri) (hirr : Irreducible R) (hh : 2 ≤ R.natDegree)
   (hsep : Polynomial.derivative R ≠ 0) (w q d Δ Δ_prof pow2 P₀ M₀ N_eff : ℕ)
-  (hq : 0 < q) (hpow2 : 1 ≤ pow2) (hΔ_le : Δ_prof ≤ Δ)
+  (hsize : 80 ≤ R.natDegree) (hPtop : P₀ ≤ 1500) (hq : 0 < q) (hpow2 : 1 ≤ pow2) (hΔ_le : Δ_prof ≤ Δ)
   (hRw : wd R wY ≤ w) (hRyz : WtLE 0 q 1 d R)
   (hF : 2 * R.natDegree * w < Fintype.card Fld)
   (y : Idx → Fld[X]) (hy : ∀ i, (y i).natDegree ≤ q)
@@ -1047,7 +1083,7 @@ theorem uDiz (R : Tri) (hirr : Irreducible R) (hh : 2 ≤ R.natDegree)
   (hlow_def : Δ_prof = 0 ∨ ∀ z ∈ S,
    (Δ_prof : ℤ) ≤ (pow2 : ℤ) * ((w : ℤ) - (∑ i ∈ Aset z, (lineOrd R (BinaryIRSProfile.domain i) (y i) : ℤ)) +
     ((Aset z).card - (A : ℤ)))) :
-  M₀ * S.card ≤ 2 * N_eff * N * (4 * d + 2 * q * R.natDegree + 2) +
+  M₀ * S.card ≤ 2 * N_eff * 2003000 * (4 * d + 2 * q * R.natDegree + 2) +
    M₀ * (N * d + 2 * R.natDegree * d) := by
  classical
  have hh1 : 1 ≤ R.natDegree := by omega
@@ -1067,7 +1103,7 @@ theorem uDiz (R : Tri) (hirr : Irreducible R) (hh : 2 ≤ R.natDegree)
    exact ⟨Finset.mem_univ _, le_antisymm (uy0 hirr hh1 _ _) (hn i hi)⟩
   have := (Finset.card_le_card hsub).trans_lt hfull
   have := hcard z (Finset.mem_filter.mp hz).1; omega
- have hgood : M₀ * good.card ≤ 2 * N_eff * N * (4 * d + 2 * q * R.natDegree + 2) := by
+ have hgood : M₀ * good.card ≤ 2 * N_eff * 2003000 * (4 * d + 2 * q * R.natDegree + 2) := by
   let h := R.natDegree
   let μ : Idx → ℕ := fun i => lineOrd R (BinaryIRSProfile.domain i) (y i)
   let Nz : Fld → ℕ := fun z => (normalDefect R BinaryIRSProfile.domain y (Aset z) w wY).toNat
@@ -1091,13 +1127,8 @@ theorem uDiz (R : Tri) (hirr : Irreducible R) (hh : 2 ≤ R.natDegree)
    change 2 * (C / (2 * Nz z)) * Nz z = C; nlinarith only [he]
   have hτ : ∀ z ∈ good, 2 * (τ z : ℤ) * normalDefect R BinaryIRSProfile.domain y (Aset z) w wY ≤ C := by
    intro z hz; rw [← hNeq z hz]; exact_mod_cast (hτeq z hz).le
-  have hc := uBPK R hirr hh1 w q d C hqh hC hRw hRyz y hy good P Aset τ
-   (fun z hz => hP z (Finset.mem_filter.mp hz).1)
-   (fun z hz => hcurve z (Finset.mem_filter.mp hz).1)
-   (fun _ hz => (Finset.mem_filter.mp hz).2.2) hμgood
-   (fun z hz => hmatch z (Finset.mem_filter.mp hz).1) hτ
   have hμh : ∀ i, μ i ≤ h := fun i => uy0 hirr hh1 _ _
-  have hpoint : ∀ z ∈ good, M₀ * (C * h ^ 2) ≤ 2 * N_eff * (τ z * uoM.mass h μ (Aset z)) := by
+  have hpoint : ∀ z ∈ good, 415000*h^2 ≤ uoM.mass h μ (Aset z) ∧ M₀ * (C * h ^ 2) ≤ 2 * N_eff * (τ z * uoM.mass h μ (Aset z)) := by
    intro z hz
    have hzS := (Finset.mem_filter.mp hz).1
    have hNb : (Nz z : ℤ) ≤ ((Aset z).card : ℤ) - wY ∨ (Nz z : ℤ) ≤ N_eff := by
@@ -1113,15 +1144,23 @@ theorem uDiz (R : Tri) (hirr : Irreducible R) (hh : 2 ≤ R.natDegree)
         (w : ℤ) - (∑ i ∈ Aset z, (μ i : ℤ)) + ((Aset z).card - (A : ℤ)) := by
        linarith only [hNz_id]
       rwa [heq_z]
+   refine ⟨mass77 h w (Nz z) Δ_prof pow2 P₀ μ (Aset z)
+     hsize hPtop hpow2 hμh (hμgood z hz) (hcard z hzS) (hNeq z hz) hNlow_z hprofile, ?_⟩
    have hl := uCW7 h w (Nz z) Δ Δ_prof pow2 P₀ M₀ N_eff μ (Aset z)
     hh hpow2 hΔ_le hμh (hμgood z hz) (hcard z hzS) (hNeq z hz) hM0 hNeff hMhA hNb hNlow_z hprofile
    have hm := Nat.mul_le_mul_left (2 * τ z) hl
    have he := congrArg (fun k : ℕ => M₀ * k * h ^ 2) (hτeq z hz)
    nlinarith only [hm, he]
-  have hs := Finset.sum_le_sum hpoint
+  have hc := budget77 R hirr hh1 w q d C hd hqh hC hRw hRyz y hy good P Aset τ
+   (fun z hz => hP z (Finset.mem_filter.mp hz).1)
+   (fun z hz => hcurve z (Finset.mem_filter.mp hz).1)
+   (fun _ hz => (Finset.mem_filter.mp hz).2.2) hμgood
+   (fun z hz => hmatch z (Finset.mem_filter.mp hz).1) hτ
+   (fun z hz=>hcard z (Finset.mem_filter.mp hz).1) (fun z hz=>(hpoint z hz).1)
+  have hs := Finset.sum_le_sum (s:=good) (fun z hz=>(hpoint z hz).2)
   simp only [Finset.sum_const, nsmul_eq_mul, ← Finset.mul_sum] at hs
   have htot : (C * h ^ 2) * (M₀ * good.card) ≤
-    (C * h ^ 2) * (2 * N_eff * N * (4 * d + 2 * q * h + 2)) := by
+    (C * h ^ 2) * (2 * N_eff * 2003000 * (4 * d + 2 * q * h + 2)) := by
    nlinarith only [hc, hs]
   exact Nat.le_of_mul_le_mul_left htot (Nat.mul_pos hC (pow_pos (by dsimp [h]; omega) 2))
  have hmissing : missing.card ≤ N * d := uAaH R hirr.ne_zero q d N hRyz
@@ -1149,7 +1188,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1476820`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1476740`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -1342,7 +1381,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1476820`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1476740`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -1365,206 +1404,9 @@ local notation "Idx" => BinaryIRSProfile.Index
 local notation "Tri" => Polynomial (Polynomial (Polynomial Fld))
 local notation "wd" => ucT.Weighted.ubm
 local notation "yzd" => ucT.YZ.uiM
-theorem uBXX
-  (u₀ u₁:Idx→Fld) (q₀ h_orig h₀ d Δ P₀ M₀ N_eff:ℕ)
-  (hq₀:1≤q₀) (hh₀:1≤h₀) (hM0pos:0<M₀)
-  (hM0:(M₀:ℤ)+P₀=(A:ℤ)-wY)
-  (hNeff:(N_eff:ℤ)=(A:ℤ)-wY+Δ)
-  (hMh:2*N_eff≤M₀*(h₀+1))
-  (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
-  (q:ℕ) (hq:1≤q) (hqh_eq:q*R.natDegree=q₀*h_orig) (hRle:R.natDegree≤h_orig)
-  (hRyz:WtLE 0 q 1 d R)
-  (hF:2*R.natDegree*wd R wY<Fintype.card Fld)
-  (hfull:(urs.fullLines R BinaryIRSProfile.domain (linePow u₀ u₁ q)).card<A)
-  (hprofile:2*(R.natDegree:ℤ)*wd R wY-R.natDegree^2*wY -
-   (∑ i,(lineOrd R (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)^2) ≤
-   P₀*R.natDegree^2+2*Δ*R.natDegree)
-  (S:Finset Fld) (P:Fld→Fld[X]) (Aset:Fld→Finset Idx)
-  (hP: ∀ z∈S,(P z).natDegree≤wY)
-  (hcurve: ∀ z∈S,triEval R z (P z)=0)
-  (hcard: ∀ z∈S,A≤(Aset z).card)
-  (hmatch: ∀ z∈S,∀ i,i∈Aset z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
-  (hbad: ∀ z∈S,ufs u₀ u₁ (Aset z))
-  (hNbound: ∀ z∈S,
-   normalDefect R BinaryIRSProfile.domain (linePow u₀ u₁ q) (Aset z) (wd R wY) wY ≤
-    ((Aset z).card:ℤ)-wY ∨
-   normalDefect R BinaryIRSProfile.domain (linePow u₀ u₁ q) (Aset z) (wd R wY) wY≤N_eff)
-  (C_per_d C_per_h:ℚ)
-  (hCd_ark:(2*(h₀:ℚ)-1)+(((N-wY:ℕ):ℚ)/((A-wY:ℕ):ℚ)) *
-   (1+(2*(wY:ℚ)-1)*(2*(h₀:ℚ)-1)+2*((h₀-(2*wY+1):ℕ):ℚ))≤C_per_d)
-  (hCd_1:(1:ℚ)≤C_per_d)
-  (hCd_c7:((2*N_eff*N*4:ℕ):ℚ)/(M₀:ℚ)+(N:ℚ)≤C_per_d)
-  (hCh_ark:(q₀:ℚ)*((((N-wY:ℕ):ℚ)/((A-wY:ℕ):ℚ))+((N-wY-1:ℕ):ℚ))≤C_per_h)
-  (hCh_c7:((2*N_eff*N*(2*q₀+2):ℕ):ℚ)/(M₀:ℚ)≤C_per_h):
-  (S.card:ℚ)≤C_per_d*(d:ℚ)+4*(h_orig:ℚ)*(d:ℚ)+C_per_h*(h_orig:ℚ):=by
- classical
- generalize heq:R.natDegree=h
- induction h using Nat.strong_induction_on generalizing R q S P Aset with
- | ind h ih=>
-  subst heq
-  by_cases hsmall:R.natDegree≤h₀
-  ·
-   have hH: ∀ j a,((R.coeff j).coeff a).natDegree≤d:=
-    uwg R q d hRyz
-   have hark:=un4 u₀ u₁ q hq R R.natDegree d hirr.ne_zero le_rfl hH
-    S P Aset hP hcurve hcard (fun z hz i hi=> (hmatch z hz i).mp hi) hbad
-   have hmax_le:max (d:ℚ) (uhQ q R.natDegree d) ≤
-     C_per_d*(d:ℚ)+4*(h_orig:ℚ)*(d:ℚ)+C_per_h*(h_orig:ℚ):=by
-    apply max_le
-    ·have h1:(0:ℚ)≤4*(h_orig:ℚ)*(d:ℚ):=by positivity
-     have h2:(0:ℚ)≤C_per_h*(h_orig:ℚ):=by
-      have:(0:ℚ)≤C_per_h:=le_trans (by positivity) hCh_ark
-      positivity
-     nlinarith only[hCd_1,h1,h2,show (0:ℚ)≤(d:ℚ) by positivity]
-    ·unfold uhQ
-     dsimp only
-     have hqh_q:(q:ℚ)*(R.natDegree:ℚ)=(q₀:ℚ)*(h_orig:ℚ):=by exact_mod_cast hqh_eq
-     have hRle0:(R.natDegree:ℚ)≤(h₀:ℚ):=by exact_mod_cast hsmall
-     have hsub_le:((R.natDegree-(2*wY+1):ℕ):ℚ)≤((h₀-(2*wY+1):ℕ):ℚ):=by
-      exact_mod_cast Nat.sub_le_sub_right hsmall (2*wY+1)
-     have htheta_nn:(0:ℚ)≤((N-wY:ℕ):ℚ)/((A-wY:ℕ):ℚ):=by positivity
-     have hwY_ge1:(1:ℚ)≤2*(wY:ℚ)-1:=by dsimp[wY];norm_num
-     have hpsi_le:1+(2*(wY:ℚ)-1)*(2*(R.natDegree:ℚ)-1) +
-       2*((R.natDegree-(2*wY+1):ℕ):ℚ) ≤
-       1+(2*(wY:ℚ)-1)*(2*(h₀:ℚ)-1)+2*((h₀-(2*wY+1):ℕ):ℚ):=by
-      nlinarith only[hRle0,hsub_le,hwY_ge1]
-     have hd_nn:(0:ℚ)≤(d:ℚ):=Nat.cast_nonneg d
-     have hh_nn:(0:ℚ)≤(h_orig:ℚ):=Nat.cast_nonneg h_orig
-     have htdpsi:=mul_le_mul_of_nonneg_left hpsi_le (mul_nonneg htheta_nn hd_nn)
-     rw[hqh_q,mul_right_comm (q:ℚ) ((N-wY-1:ℕ):ℚ) (R.natDegree:ℚ),hqh_q]
-     nlinarith only[hCd_ark,hCh_ark,hRle0,htdpsi,hd_nn,hh_nn,
-      show (0:ℚ)≤4*(h_orig:ℚ)*(d:ℚ) by positivity]
-   exact hark.trans hmax_le
-  ·
-   have hbig:h₀+1≤R.natDegree:=by omega
-   by_cases hY:Polynomial.derivative R=0
-   ·by_cases hX:unf.dXPoly R=0
-    ·
-     let T:=twistPoly R
-     have hback:frobLift T=R:=uATd R hY hX
-     have hTi:Irreducible T:=uAha R hirr hY hX
-     have hdeg:R.natDegree=T.natDegree*2:=by rw[← hback,uAGc]
-     have hTpos:1≤T.natDegree:=by omega
-     have hTlt:T.natDegree<R.natDegree:=by omega
-     have hspace:wd R wY=2*wd T wY:=by
-      rw[← hback,uAmJ T hTi.ne_zero wY]
-     let S':=S.image (sqrtF:Fld→Fld)
-     let P':Fld→Fld[X]:=fun t=> P (t^2)
-     let A':Fld→Finset Idx:=fun t=> Aset (t^2)
-     have hSq: ∀ t∈S',t^2∈S:=by
-      intro t ht;obtain ⟨z,hz,rfl⟩:=Finset.mem_image.mp ht;simpa using hz
-     have hScard:S'.card=S.card:=Finset.card_image_of_injective S uAmT
-     have hwt:WtLE 0 (2*q) 1 d T:=uAjY T q d (by rwa [hback])
-     have hF':2*T.natDegree*wd T wY<Fintype.card Fld:=
-      (Nat.mul_le_mul (Nat.mul_le_mul_left 2 (by omega)) (by omega)).trans_lt hF
-     have hexp: ∀ i,Polynomial.expand Fld 2 (linePow u₀ u₁ q i)=linePow u₀ u₁ (2*q) i:=
-      uATN u₀ u₁ q
-     have hm: ∀ i,lineOrd R (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) =
-       2*lineOrd T (BinaryIRSProfile.domain i) (linePow u₀ u₁ (2*q) i):=by
-      intro i;rw[← hback,uAUg T hTi.ne_zero,hexp]
-     have hfull':(urs.fullLines T BinaryIRSProfile.domain (linePow u₀ u₁ (2*q))).card<A:=by
-      have heq_fl:urs.fullLines R BinaryIRSProfile.domain (linePow u₀ u₁ q) =
-        urs.fullLines T BinaryIRSProfile.domain (linePow u₀ u₁ (2*q)):=by
-       rw[← hback,uAoL.uAv1 T hTi.ne_zero]
-       simp only[hexp]
-      exact heq_fl ▸ hfull
-     have hprofile':2*(T.natDegree:ℤ)*wd T wY-T.natDegree^2*wY -
-       (∑ i,(lineOrd T (BinaryIRSProfile.domain i) (linePow u₀ u₁ (2*q) i):ℤ)^2) ≤
-       P₀*T.natDegree^2+2*Δ*T.natDegree:=by
-      rw[hdeg,hspace] at hprofile
-      simp_rw[hm,Nat.cast_mul,Nat.cast_ofNat,mul_pow] at hprofile
-      rw[← Finset.mul_sum] at hprofile
-      have hΔnn:(0:ℤ)≤Δ*T.natDegree:=by positivity
-      nlinarith only[hprofile,hΔnn]
-     have hcurve': ∀ t∈S',triEval T t (P' t)=0:=by
-      intro t ht
-      have hc:=hcurve _ (hSq t ht)
-      rw[← hback] at hc
-      exact eq_zero_of_pow_eq_zero ((uAm2 T t (P' t)).symm.trans hc)
-     have hmatch': ∀ t∈S',∀ i,i∈A' t ↔
-       (P' t).eval (BinaryIRSProfile.domain i)=u₀ i+t^(2*q)*u₁ i:=by
-      intro t ht i
-      have hm0:=hmatch _ (hSq t ht) i
-      rwa [show (t^2)^q=t^(2*q) by rw[← pow_mul]] at hm0
-     have hNbound': ∀ t∈S',
-       normalDefect T BinaryIRSProfile.domain (linePow u₀ u₁ (2*q)) (A' t) (wd T wY) wY ≤
-        ((A' t).card:ℤ)-wY ∨
-       normalDefect T BinaryIRSProfile.domain (linePow u₀ u₁ (2*q)) (A' t) (wd T wY) wY≤N_eff:=by
-      intro t ht
-      have htS:=hSq t ht
-      let sT:ℤ:= ∑ i∈A' t,(lineOrd T (BinaryIRSProfile.domain i) (linePow u₀ u₁ (2*q) i):ℤ)
-      let sR:ℤ:= ∑ i∈Aset (t^2),(lineOrd R (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)
-      have hs_eq:sR=2*sT:=by
-       dsimp[sR,sT,A'];simp_rw[hm,Nat.cast_mul,Nat.cast_ofNat];rw[← Finset.mul_sum]
-      let sumT:ℤ:= ∑ i∈A' t,((lineOrd T (BinaryIRSProfile.domain i) (linePow u₀ u₁ (2*q) i)-1:ℕ):ℤ)
-      let sumR:ℤ:= ∑ i∈A' t,((lineOrd R (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)-1:ℕ):ℤ)
-      have hsum_rel:sumR≤2*sumT+(A' t).card:=by
-       have hpt: ∀ i∈A' t,
-         ((lineOrd R (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)-1:ℕ):ℤ) ≤
-         2*((lineOrd T (BinaryIRSProfile.domain i) (linePow u₀ u₁ (2*q) i)-1:ℕ):ℤ)+1:=by
-        intro i _;rw[hm i];omega
-       calc
-        sumR ≤ ∑ i∈A' t,(2*((lineOrd T (BinaryIRSProfile.domain i) (linePow u₀ u₁ (2*q) i)-1:ℕ):ℤ)+1):=
-          Finset.sum_le_sum hpt
-        _=2*sumT+(A' t).card:=by
-          rw[Finset.sum_add_distrib,← Finset.mul_sum,Finset.sum_const,nsmul_eq_mul,mul_one]
-      by_cases hcase:(wd T wY:ℤ)-sumT≤(A' t).card
-      ·left;change (wd T wY:ℤ)-wY-sumT≤_;linarith
-      ·have hT_le_R:normalDefect T BinaryIRSProfile.domain (linePow u₀ u₁ (2*q)) (A' t) (wd T wY) wY ≤
-         normalDefect R BinaryIRSProfile.domain (linePow u₀ u₁ q) (Aset (t^2)) (wd R wY) wY:=by
-        change (wd T wY:ℤ)-wY-sumT≤(wd R wY:ℤ)-wY-sumR
-        have hw2:(wd R wY:ℤ)=2*(wd T wY:ℤ):=by exact_mod_cast hspace
-        linarith
-       rcases hNbound (t^2) htS with h1 | h2
-       ·left;exact hT_le_R.trans h1
-       ·right;exact hT_le_R.trans h2
-     have hbT:=ih T.natDegree hTlt T hTi hTpos (2*q) (by omega)
-      (by rw[← hqh_eq,hdeg];ring) (by omega) hwt hF' hfull' hprofile'
-      S' P' A' (fun t ht=> hP _ (hSq t ht)) hcurve' (fun t ht=> hcard _ (hSq t ht))
-      hmatch' (fun t ht=> hbad _ (hSq t ht)) hNbound' rfl
-     rwa [hScard] at hbT
-    ·
-     have hc:=unf.uAaG R hirr (by omega) hY hX (wd R wY)
-      (uoN.u32 R wY) hF S P hcurve
-     have hyz:=uAQ1.uAnb R hirr.ne_zero q d (by omega) hRyz
-     have hm:S.card≤4*h_orig*d:=by nlinarith only[hc,hyz,hRle]
-     have h1:(0:ℚ)≤C_per_d*(d:ℚ):=mul_nonneg (le_trans (by norm_num) hCd_1) (Nat.cast_nonneg _)
-     have h2:(0:ℚ)≤C_per_h*(h_orig:ℚ):=mul_nonneg (le_trans (by positivity) hCh_ark) (Nat.cast_nonneg _)
-     have hmQ:(S.card:ℚ)≤4*(h_orig:ℚ)*(d:ℚ):=by exact_mod_cast hm
-     linarith only[hmQ,h1,h2]
-   ·
-    have hMh':2*N_eff≤M₀*R.natDegree:=hMh.trans (Nat.mul_le_mul_left M₀ hbig)
-    have hc:=uDiy R hirr hh hY (wd R wY) q d Δ P₀ M₀ N_eff (by omega) le_rfl hRyz hF
-     (linePow u₀ u₁ q) (ugF u₀ u₁ q) hM0 hM0pos hNeff hMh' hprofile hfull
-     S P Aset hP hcurve hcard (fun z hz i=> by rw[udz];exact hmatch z hz i) hNbound
-    have hM0Q:(0:ℚ)<(M₀:ℚ):=by exact_mod_cast hM0pos
-    have hcQ:(M₀:ℚ)*(S.card:ℚ) ≤
-      (2*N_eff*N:ℕ)*(4*(d:ℚ)+2*(q:ℚ)*(R.natDegree:ℚ)+2) +
-      (M₀:ℚ)*((N:ℚ)*(d:ℚ)+2*(R.natDegree:ℚ)*(d:ℚ)):=by
-     have hc':((M₀*S.card:ℕ):ℚ) ≤
-       ((2*N_eff*N*(4*d+2*q*R.natDegree+2)+M₀*(N*d+2*R.natDegree*d):ℕ):ℚ):=by
-      exact_mod_cast hc
-     push_cast at hc' ⊢;linarith only[hc']
-    have hqh_q:(q:ℚ)*(R.natDegree:ℚ)=(q₀:ℚ)*(h_orig:ℚ):=by exact_mod_cast hqh_eq
-    have h1_le_h:(1:ℚ)≤(h_orig:ℚ):=by exact_mod_cast (le_trans hh hRle)
-    have hRle_q:(R.natDegree:ℚ)≤(h_orig:ℚ):=by exact_mod_cast hRle
-    have hdiv:(S.card:ℚ) ≤
-      (((2*N_eff*N*4:ℕ):ℚ)/(M₀:ℚ)+(N:ℚ))*(d:ℚ) +
-      2*(R.natDegree:ℚ)*(d:ℚ) +
-      (((2*N_eff*N*(2*q₀+2):ℕ):ℚ)/(M₀:ℚ))*(h_orig:ℚ):=by
-     refine le_of_mul_le_mul_left ?_ hM0Q
-     have hNE:(0:ℚ)≤2*((2*N_eff*N:ℕ):ℚ):=by positivity
-     have h2h:=mul_le_mul_of_nonneg_left h1_le_h hNE
-     field_simp[hM0Q.ne']
-     push_cast at hcQ h2h ⊢
-     rw[mul_assoc (2:ℚ) (q:ℚ) (R.natDegree:ℚ),hqh_q] at hcQ
-     linarith only[hcQ,h2h]
-    have hd_nn:(0:ℚ)≤(d:ℚ):=Nat.cast_nonneg d
-    have hh_nn:(0:ℚ)≤(h_orig:ℚ):=Nat.cast_nonneg h_orig
-    nlinarith only[hdiv,hCd_c7,hCh_c7,hRle_q,hd_nn,hh_nn]
-theorem uAqF
+theorem uAqF77
   (u₀ u₁ : Idx → Fld) (q₀ h_orig h₀ d Δ Δ_prof P₀ M₀ N_eff : ℕ)
-  (hq₀ : 1 ≤ q₀) (hh₀ : 1 ≤ h₀) (hM0pos : 0 < M₀) (hΔ_le : Δ_prof ≤ Δ)
+  (hq₀ : 1 ≤ q₀) (hh₀ : 1 ≤ h₀) (hsize : 79 ≤ h₀) (hPtop : P₀ ≤ 1500) (hM0pos : 0 < M₀) (hΔ_le : Δ_prof ≤ Δ)
   (hM0 : (M₀ : ℤ) + P₀ = (A : ℤ) - wY)
   (hNeff : (N_eff : ℤ) = (A : ℤ) - wY + Δ)
   (hMhA : 2 * (A - wY) ≤ M₀ * (h₀ + 1))
@@ -1595,9 +1437,9 @@ theorem uAqF
   (hCd_ark : (2 * (h₀ : ℚ) - 1) + (((N - wY : ℕ) : ℚ) / ((A - wY : ℕ) : ℚ)) *
    (1 + (2 * (wY : ℚ) - 1) * (2 * (h₀ : ℚ) - 1) + 2 * ((h₀ - (2 * wY + 1) : ℕ) : ℚ)) ≤ C_per_d)
   (hCd_1 : (1 : ℚ) ≤ C_per_d)
-  (hCd_c7 : ((2 * N_eff * N * 4 : ℕ) : ℚ) / (M₀ : ℚ) + (N : ℚ) ≤ C_per_d)
+  (hCd_c7 : ((2 * N_eff * 2003000 * 4 : ℕ) : ℚ) / (M₀ : ℚ) + (N : ℚ) ≤ C_per_d)
   (hCh_ark : (q₀ : ℚ) * ((((N - wY : ℕ) : ℚ) / ((A - wY : ℕ) : ℚ)) + ((N - wY - 1 : ℕ) : ℚ)) ≤ C_per_h)
-  (hCh_c7 : ((2 * N_eff * N * (2 * q₀ + 2) : ℕ) : ℚ) / (M₀ : ℚ) ≤ C_per_h) :
+  (hCh_c7 : ((2 * N_eff * 2003000 * (2 * q₀ + 2) : ℕ) : ℚ) / (M₀ : ℚ) ≤ C_per_h) :
   (S.card : ℚ) ≤ C_per_d * (d : ℚ) + 4 * (h_orig : ℚ) * (d : ℚ) + C_per_h * (h_orig : ℚ) := by
  classical
  generalize heq : R.natDegree = h
@@ -1750,27 +1592,27 @@ theorem uAqF
         linarith only [hmQ, h1, h2]
     · have hh2 : 2 ≤ R.natDegree := by omega
       have hMhA' : 2 * (A - wY) ≤ M₀ * R.natDegree := hMhA.trans (Nat.mul_le_mul_left M₀ hbig)
-      have hc := uDiz R hirr hh2 hY (wd R wY) q d Δ Δ_prof pow2 P₀ M₀ N_eff
-       (by omega) hpow2 hΔ_le le_rfl hRyz hF (linePow u₀ u₁ q) (ugF u₀ u₁ q)
+      have hc := uDiz77 R hirr hh2 hY (wd R wY) q d Δ Δ_prof pow2 P₀ M₀ N_eff
+       (by omega) hPtop (by omega) hpow2 hΔ_le le_rfl hRyz hF (linePow u₀ u₁ q) (ugF u₀ u₁ q)
        hM0 hM0pos hNeff hMhA' hprofile hfull S P Aset hP hcurve hcard
        (fun z hz i => by rw [udz]; exact hmatch z hz i) hNbound hlow_def
       have hM0Q : (0 : ℚ) < (M₀ : ℚ) := by exact_mod_cast hM0pos
       have hcQ : (M₀ : ℚ) * (S.card : ℚ) ≤
-        (2 * N_eff * N : ℕ) * (4 * (d : ℚ) + 2 * (q : ℚ) * (R.natDegree : ℚ) + 2) +
+        (2 * N_eff * 2003000 : ℕ) * (4 * (d : ℚ) + 2 * (q : ℚ) * (R.natDegree : ℚ) + 2) +
         (M₀ : ℚ) * ((N : ℚ) * (d : ℚ) + 2 * (R.natDegree : ℚ) * (d : ℚ)) := by
        have hc' : ((M₀ * S.card : ℕ) : ℚ) ≤
-         ((2 * N_eff * N * (4 * d + 2 * q * R.natDegree + 2) + M₀ * (N * d + 2 * R.natDegree * d) : ℕ) : ℚ) := by
+         ((2 * N_eff * 2003000 * (4 * d + 2 * q * R.natDegree + 2) + M₀ * (N * d + 2 * R.natDegree * d) : ℕ) : ℚ) := by
         exact_mod_cast hc
        push_cast at hc' ⊢; linarith only [hc']
       have hqh_q : (q : ℚ) * (R.natDegree : ℚ) = (q₀ : ℚ) * (h_orig : ℚ) := by exact_mod_cast hqh_eq
       have h1_le_h : (1 : ℚ) ≤ (h_orig : ℚ) := by exact_mod_cast (le_trans hh hRle)
       have hRle_q : (R.natDegree : ℚ) ≤ (h_orig : ℚ) := by exact_mod_cast hRle
       have hdiv : (S.card : ℚ) ≤
-        (((2 * N_eff * N * 4 : ℕ) : ℚ) / (M₀ : ℚ) + (N : ℚ)) * (d : ℚ) +
+        (((2 * N_eff * 2003000 * 4 : ℕ) : ℚ) / (M₀ : ℚ) + (N : ℚ)) * (d : ℚ) +
         2 * (R.natDegree : ℚ) * (d : ℚ) +
-        (((2 * N_eff * N * (2 * q₀ + 2) : ℕ) : ℚ) / (M₀ : ℚ)) * (h_orig : ℚ) := by
+        (((2 * N_eff * 2003000 * (2 * q₀ + 2) : ℕ) : ℚ) / (M₀ : ℚ)) * (h_orig : ℚ) := by
        refine le_of_mul_le_mul_left ?_ hM0Q
-       have hNE : (0 : ℚ) ≤ 2 * ((2 * N_eff * N : ℕ) : ℚ) := by positivity
+       have hNE : (0 : ℚ) ≤ 2 * ((2 * N_eff * 2003000 : ℕ) : ℚ) := by positivity
        have h2h := mul_le_mul_of_nonneg_left h1_le_h hNE
        field_simp [hM0Q.ne']
        push_cast at hcQ h2h ⊢
@@ -1788,7 +1630,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1476820`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1476740`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -1991,7 +1833,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1476820`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1476740`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -2051,7 +1893,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1476820`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1476740`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -2154,7 +1996,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1476820`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1476740`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -2206,24 +2048,24 @@ theorem uAz3
   (hM0:(M₀:ℤ)+P₀=(A:ℤ)-wY)
   (hNeff:(N_eff:ℤ)=(A:ℤ)-wY+Δ_max)
   (C_per_d C_per_h:ℚ)
-  (hMh:2*N_eff≤M₀*(h₀+1) ∨
+  (hMh:79≤h₀ ∧ P₀≤1500 ∧
    (2*(A-wY)≤M₀*(h₀+1) ∧
     (2*(h₀:ℚ)-1)+(((N-wY:ℕ):ℚ)/((A-wY:ℕ):ℚ)) *
      (1+(2*(wY:ℚ)-1)*(2*(h₀:ℚ)-1)+2*((h₀-(2*wY+1):ℕ):ℚ)) +
      ((max (4*W_Φ/wY) (4*B):ℕ):ℚ)≤C_per_d ∧
     (1:ℚ)+((max (4*W_Φ/wY) (4*B):ℕ):ℚ)≤C_per_d ∧
-    ((2*N_eff*N*4:ℕ):ℚ)/(M₀:ℚ)+(N:ℚ)+((max (4*W_Φ/wY) (4*B):ℕ):ℚ)≤C_per_d ∧
+    ((2*N_eff*2003000*4:ℕ):ℚ)/(M₀:ℚ)+(N:ℚ)+((max (4*W_Φ/wY) (4*B):ℕ):ℚ)≤C_per_d ∧
     (q₀:ℚ)*((((N-wY:ℕ):ℚ)/((A-wY:ℕ):ℚ))+((N-wY-1:ℕ):ℚ)) +
      (q₀:ℚ)*((q_aux:ℚ)+(4*W_Φ/wY:ℕ))≤C_per_h ∧
-    ((2*N_eff*N*(2*q₀+2):ℕ):ℚ)/(M₀:ℚ)+(q₀:ℚ)*((q_aux:ℚ)+(4*W_Φ/wY:ℕ))≤C_per_h))
+    ((2*N_eff*2003000*(2*q₀+2):ℕ):ℚ)/(M₀:ℚ)+(q₀:ℚ)*((q_aux:ℚ)+(4*W_Φ/wY:ℕ))≤C_per_h))
   (hCd_ark:(2*(h₀:ℚ)-1)+(((N-wY:ℕ):ℚ)/((A-wY:ℕ):ℚ)) *
    (1+(2*(wY:ℚ)-1)*(2*(h₀:ℚ)-1)+2*((h₀-(2*wY+1):ℕ):ℚ))≤C_per_d)
   (hCd_light:(208984:ℚ)≤C_per_d)
-  (hCd_c7:((2*N_eff*N*4:ℕ):ℚ)/(M₀:ℚ)+(N:ℚ)≤C_per_d)
+  (hCd_c7:((2*N_eff*2003000*4:ℕ):ℚ)/(M₀:ℚ)+(N:ℚ)≤C_per_d)
   (hCd_c6:((16*N_eff*N:ℕ):ℚ)/(10000^2:ℚ)+(N:ℚ)≤C_per_d)
   (hCh_aux:(q₀:ℚ)*((q_aux:ℚ)+(4*W_Φ/wY:ℕ))≤C_per_h)
   (hCh_ark:(q₀:ℚ)*((((N-wY:ℕ):ℚ)/((A-wY:ℕ):ℚ))+((N-wY-1:ℕ):ℚ))≤C_per_h)
-  (hCh_c7:((2*N_eff*N*(2*q₀+2):ℕ):ℚ)/(M₀:ℚ)≤C_per_h)
+  (hCh_c7:((2*N_eff*2003000*(2*q₀+2):ℕ):ℚ)/(M₀:ℚ)≤C_per_h)
   (hCh_c6:((2*N_eff*(4*q₀+1):ℕ):ℚ)/(10000:ℚ)≤C_per_h):
   let D_tot:ℚ:=(H:ℚ)+(q₀:ℚ)*(B:ℚ)
   (S.card:ℚ)≤C_per_d*D_tot +
@@ -2460,16 +2302,7 @@ theorem uAz3
        rw[← hsubA];exact_mod_cast this
       have h4le:(4*R.natDegree:ℚ)≤(M_B:ℚ):=by
        exact_mod_cast (Nat.mul_le_mul_left 4 hRleB).trans (le_max_right _ _)
-      rcases hMh with hMh_old | ⟨hMhA, hCd_ark_b, hCd_1_b, hCd_c7_b, hCh_ark_b, hCh_c7_b⟩
-      · have hprof:=uBCL R.natDegree (wd R wY) (∑ i,(μ i:ℤ)) (∑ i,(μ i:ℤ)^2)
-         Δ_max slack 10000 (h₀+1) P₀ (by exact_mod_cast hbig) (by omega) (Nat.cast_nonneg _)
-         (by norm_num) hS₁ hP₀ hcount
-        have hc7:=uBXX u₀ u₁ q₀ R.natDegree h₀ (yzd R q₀) Δ_max P₀ M₀ N_eff
-         hq₀pos hh₀ hM0pos hM0 hNeff hMh_old R hirr hRpos q₀ hq₀pos rfl le_rfl hRyz hFR hfull_lt hprof
-         Vs P Az (fun z hz=> hP z (hVsS z hz)) hVsR (fun z hz=> hcard z (hVsS z hz))
-         (fun z hz=> hmatch z (hVsS z hz)) (fun z hz=> hbad z (hVsS z hz)) hNbound
-         C_per_d C_per_h hCd_ark hCd_1 hCd_c7 hCh_ark hCh_c7
-        nlinarith only[hc7,h4le,show (0:ℚ)≤(yzd R q₀:ℚ) by positivity]
+      obtain ⟨hsize,hPtop,hMhA,hCd_ark_b,hCd_1_b,hCd_c7_b,hCh_ark_b,hCh_c7_b⟩:=hMh
       · let Wf : ℕ → ℕ := fun d' => 4 * wd R wY - (A + 4 * d' + 1)
         let Jf : ℕ → ℕ := fun d' => Wf d' / wY
         have hprof_of_ge : ∀ d' ≤ Δ_max, q_aux * unz.Mbox (Wf d') ≤ (q_aux + Jf d') * c4 →
@@ -2561,8 +2394,8 @@ theorem uAz3
              (R.natDegree : ℚ) * ((q₀ : ℚ) * ((q_aux : ℚ) + (4 * W_Φ / wY : ℕ))) := by exact_mod_cast hlo_nat
            linarith only [this]
           have hprof_hi := hprof_of_ge (d1 + 1) hd1_succ_le hd1_succ_ge
-          have hhiQ := uAqF u₀ u₁ q₀ R.natDegree h₀ (yzd R q₀) Δ_max (d1 + 1) P₀ M₀ N_eff
-           hq₀pos hh₀ hM0pos hd1_succ_le hM0 hNeff hMhA R hirr hRpos q₀ 1 hq₀pos le_rfl rfl le_rfl hRyz hFR hfull_lt
+          have hhiQ := uAqF77 u₀ u₁ q₀ R.natDegree h₀ (yzd R q₀) Δ_max (d1 + 1) P₀ M₀ N_eff
+           hq₀pos hh₀ hsize hPtop hM0pos hd1_succ_le hM0 hNeff hMhA R hirr hRpos q₀ 1 hq₀pos le_rfl rfl le_rfl hRyz hFR hfull_lt
            hprof_hi Vs_hi P Az
            (fun z hz => hP z (hVsS z (Finset.mem_filter.mp hz).1))
            (fun z hz => hVsR z (Finset.mem_filter.mp hz).1)
@@ -2582,8 +2415,8 @@ theorem uAz3
            by_contra hlt; push_neg at hlt
            exact hSc ⟨0, Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (Nat.succ_pos _), hlt⟩⟩
           have hprof0 := hprof_of_ge 0 (Nat.zero_le _) h0_ge
-          have hc7 := uAqF u₀ u₁ q₀ R.natDegree h₀ (yzd R q₀) Δ_max 0 P₀ M₀ N_eff
-           hq₀pos hh₀ hM0pos (Nat.zero_le _) hM0 hNeff hMhA R hirr hRpos q₀ 1 hq₀pos le_rfl rfl le_rfl hRyz hFR hfull_lt
+          have hc7 := uAqF77 u₀ u₁ q₀ R.natDegree h₀ (yzd R q₀) Δ_max 0 P₀ M₀ N_eff
+           hq₀pos hh₀ hsize hPtop hM0pos (Nat.zero_le _) hM0 hNeff hMhA R hirr hRpos q₀ 1 hq₀pos le_rfl rfl le_rfl hRyz hFR hfull_lt
            hprof0 Vs P Az
            (fun z hz => hP z (hVsS z hz)) hVsR (fun z hz => hcard z (hVsS z hz))
            (fun z hz => hmatch z (hVsS z hz)) (fun z hz => hbad z (hVsS z hz)) hNbound

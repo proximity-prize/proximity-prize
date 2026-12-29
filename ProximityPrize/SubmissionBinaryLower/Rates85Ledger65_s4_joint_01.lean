@@ -8,31 +8,6 @@ set_option maxRecDepth 6600
 namespace ProximityPrize.SubmissionBinaryLower.AP73
 open FQ
 noncomputable section
-def pc73 := C.mk
-def vw0:E:=.v 0
-def vw1:E:=.v 1
 def vw2:E:=.v 2
-def vw3:E:=.v 3
-def vw4:E:=.v 4
-def vw5:E:=.v 5
-def vw6:E:=.v 6
-def vw7:E:=.v 7
-def vw8:E:=.v 8
-def vw9:E:=.v 9
-def vw10:E:=.v 10
-def vw11:E:=.v 11
-def vw12:E:=.v 12
-def vw13:E:=.v 13
-def vw14:E:=.v 14
-def vw15:E:=.v 15
-def vw16:E:=.v 16
-def vw17:E:=.v 17
-def kw0:E:=.k 0
-def kw1:E:=.k 1
-def kw2:E:=.k 2
-def kw3:E:=.k 3
-def kw4:E:=.k 4
-def kw6:E:=.k 6
-def kw10:E:=.k 10
 end
 end ProximityPrize.SubmissionBinaryLower.AP73

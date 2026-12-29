@@ -1,5 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.CollectNative68
-import ProximityPrize.SubmissionBinaryLower.FourthAb47
+import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionNormalized6432
 set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.ubQ

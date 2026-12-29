@@ -9,7 +9,6 @@ open ProximityPrize.SubmissionBinaryLower.Ar85
 open ProximityPrize.SubmissionBinaryLower.ue5
 open ProximityPrize.SubmissionBinaryLower.IntSum67.Hdr74
 open ProximityPrize.SubmissionBinaryLower.IntSum67.ubO
-
 open ProximityPrize.SubmissionBinaryLower.IntSum67
 set_option autoImplicit false
 set_option linter.unusedVariables false
@@ -19,33 +18,33 @@ set_option maxRecDepth 19000
 private def bKA:=tree85 jP (fun i=>[jGCJ,jGAHl,jGAHm,jGJV,jGcH,jGcI,jGAHn,jGCK,jGAHo,jGGH,jGCL,jGAHp,jGAHq,jGAHr,jGcK,jGcJ,jGcL,jGPY,jGAHs,jGAHt,jGAHu,jGAHv,jGPZ,jGPa,jGAHw,jGAHx,jGAHy,jGAHz,jGAH0,jGED,jGAH2,jGcN,jGAH3,jGAH4,jGAH5,jGAH6,jGAH7,jGAH8,jGAH9,jGAIA,jGAIB,jGAIC,jGAID,jGPb,jGAIE,jGAIF,jGAm,jGAIG,jGAIH,jGAII,jGAIJ,jGAIK,jGAIL,jGAIM,jGAIN,jGAIO,jGAIP,jGAIQ,jGAIR,jGPc,jGGI,jGcO,jGAIS,jGAIT,jGJA,jGAIU].getD i jGCJ) (fun i=>[(wEA),(wP8),(wUQ),((fun t=>jD (t%268435456) (t >>> 28))),(wAr),(wAn),(wJ4),(wH2),(wAx),(wSC),(wCE),(wKy),(wM),(wBn),(wHx),(wCV),(wGm),(wC8),(wCc),(wD0),(wGf),(wKa),(wFp),(wKV),(wA6),(wGi),(wL8),(wT2),(wC9),(wF5),(wSR),(wHI),(wCP),(wYM),(wCX),(wKT),(wRA),(wSM),(wJR),(wAZ),(wOc),(wRB),(wXR),(wLA),(wEZ),(wSL),(wE0),(wKP),(wBr),(wTu),(wPz),(wIo),(wPR),(wAO),(wJN),(wIn),(wGM),(wVS),(wQ3),(wPv),(wPQ),(wCd),(wJD),(wIT),(wAM),(wX),(wYP),(wDQ),(wLC),(wBU),(wAm),(wH6),(wAp),(wBW),(wA),(wQ5),(wTd),(wGJ),(wVb),(wNg),(wT),(wAW),(wAG),(wCy),(wDK),(wIw),(wBM),(wJV),(wCQ),(wJT),(wCC),(wA2),(wYO),(wSD),(wGz),(wG1),(wIv),(wFd),(wAS),(wCp),(wal),(wA1),(wV),(wNm),(wSN),(wPu),(wVY),(wL5),(wT0),(wMA),(wA8),(wDw),(wCb),(wHD),(wIL),(wB8),(wHJ),(wW8),(wDz),(wMB),(wNl),(wJx),(wa7),(wS),(wHk),(wF6),(wXt),(wQq),(wBk),(wAE),(wFb),(wBK),(wQ6)].getD i (wEA)) (wEA) 7 7 8
 set_option maxHeartbeats 140000000 in
 private theorem uDkd {k l s a d o z i b yy R H T v g e m π₀ xr yr uu zz y g₁ zd P rA rB rC:ℤ}
- (M:0≤ i)
- (j4:0≤ b)
- (U:0≤ -i+e)
- (d0:0≤ 1-e)
- (a4:0≤ H)
- (W:0≤ 1-i-H)
- (d9:0≤ -H+e)
- (a0:0≤ a)
- (j:0≤ a-z)
- (d1:0≤ z)
- (N:0≤ 1-z)
- (d4:0≤ m)
+ (M:0<= i)
+ (j4:0<= b)
+ (U:0<= -i+e)
+ (d0:0<= 1-e)
+ (a4:0<= H)
+ (W:0<= 1-i-H)
+ (d9:0<= -H+e)
+ (a0:0<= a)
+ (j:0<= a-z)
+ (d1:0<= z)
+ (N:0<= 1-z)
+ (d4:0<= m)
  (a9:bZAT o g m)
- (Q:0≤ k+2*i-m)
- (w:0≤ -2*d+o)
- (e2:0≤ 1+2*d-o)
- (f3:0≤ y)
- (b9:0≤ 1-y)
- (b0:0≤ g₁)
+ (Q:0<= k+2*i-m)
+ (w:0<= -2*d+o)
+ (e2:0<= 1+2*d-o)
+ (f3:0<= y)
+ (b9:0<= 1-y)
+ (b0:0<= g₁)
  (b1:bZBk a o i y)
- (b3:0≤ g)
- (a1:0≤ zd)
- (n:0≤ yy)
- (x:0≤ -d+P)
- (rowX63:0≤ d+P)
+ (b3:0<= g)
+ (a1:0<= zd)
+ (n:0<= yy)
+ (x:0<= -d+P)
+ (rowX63:0<= d+P)
  (c5:bZAa i R g P a o m y)
- (p:0≤ k+3*i+T)
+ (p:0<= k+3*i+T)
  (s3:bZBl R e π₀)
  (L:bZAh T π₀)
  (d6:bZN a i m π₀ e)
@@ -61,22 +60,22 @@ private theorem uDkd {k l s a d o z i b yy R H T v g e m π₀ xr yr uu zz y g�
  (B:bZh l a o R g yr)
  (J:bZAs a o R T g uu)
  (a8:bZBJ a o R T g uu)
- (c8:0≤ a-o-yy+R-g+zz)
+ (c8:0<= a-o-yy+R-g+zz)
  (r:bZF3 a o yy R g zz)
  (n3:bZ9 xr yr)
  (c4:bZAR xr yr)
  (a2:bZAZ uu zz yr)
  (C:bZ2 yr uu zz)
- (q:0≤ 1+yy+v-g)
+ (q:0<= 1+yy+v-g)
  (K:bZFx yy v g zz)
  (c0:bZFv yy v g xr yr zz)
  (F:bZL k l s a d o z i b P)
- (h1:0≤ rB)
- (e0:0≤ 1-rB)
- (c9:0≤ yy+v-g+zz+rB)
+ (h1:0<= rB)
+ (e0:0<= 1-rB)
+ (c9:0<= yy+v-g+zz+rB)
  (f4:bZCd uu rB)
  (e1:bZAB d)
- (f1:0≤ -2-k+l-2*d+o∨0≤ k-l+2*d-o)
+ (f1:0<= -2-k+l-2*d+o\/0<= k-l+2*d-o)
  (r9:bZk d g₁ P)
  (g5:bZEN k o i T)
  (g8:bZAn k o i R)
@@ -85,8 +84,8 @@ private theorem uDkd {k l s a d o z i b yy R H T v g e m π₀ xr yr uu zz y g�
  (old62:bZAS k l s a d o z i b P R v yy)
  (score61:bZt k l s a d o z i b P R v yy)
  (ubc:bZC a e i m k z)
- (ubT:0≤ 1-i)
- (ubU:0≤ 1-b)
+ (ubT:0<= 1-i)
+ (ubU:0<= 1-b)
  (ub5:bZA1 k i m)
  (ucX:bZAl e g y)
  (ubk:bZR e g₁ o d)
@@ -95,16 +94,16 @@ private theorem uDkd {k l s a d o z i b yy R H T v g e m π₀ xr yr uu zz y g�
  (ucA:bZn s)
  (udO:bZAA a z)
  (ueu:bZAO R g₁)
- (uxC:0≤ (-2)-(-1*xr-1*uu+2*P)∨0≤ (-1*xr-1*uu+2*P)-(0))
- (uAHI:0≤ (0)-(-1*xr+2*P+rB)∨0≤ (-1*xr+2*P+rB)-(2))
- (uAHK:0≤ (4)-(k-2*P)∨0≤ (k-2*P)-(6))
+ (uxC:0<= (-2)-(-1*xr-1*uu+2*P)\/0<= (-1*xr-1*uu+2*P)-(0))
+ (uAHI:0<= (0)-(-1*xr+2*P+rB)\/0<= (-1*xr+2*P+rB)-(2))
+ (uAHK:0<= (4)-(k-2*P)\/0<= (k-2*P)-(6))
  (plusintB:bZBZ b)
  (plusintH:bZBZ H)
- (plusn64:0≤ 17*k-3*l-19*s+4*a+7*d+o-4*z+60*i-8*b+8*yy+P-R+4*v)
- (plusn65:0≤ 74*k-8*l-92*s+24*a+38*d+6*o-24*z+265*i-56*b+50*yy-3*R+25*v)
- (plusp4:0≤ -e∨0≤ i-1∨0≤ -a∨0≤ a-2∨0≤ -y∨0≤ 1-o∨0≤ o-3∨0≤ 2-m)
- (ubb:0≤ 1-a∨0≤ a-3∨0≤ -z):
- 0≤161*k-26*l-188*s+42*a+86*d-42*z+568*i-68*b+68*yy+18*P-6*R+34*v:=by
+ (plusn64:0<= 17*k-3*l-19*s+4*a+7*d+o-4*z+60*i-8*b+8*yy+P-R+4*v)
+ (plusn65:0<= 74*k-8*l-92*s+24*a+38*d+6*o-24*z+265*i-56*b+50*yy-3*R+25*v)
+ (plusp4:0<= -e\/0<= i-1\/0<= -a\/0<= a-2\/0<= -y\/0<= 1-o\/0<= o-3\/0<= 2-m)
+ (ubb:0<= 1-a\/0<= a-3\/0<= -z):
+ 0<=161*k-26*l-188*s+42*a+86*d-42*z+568*i-68*b+68*yy+18*P-6*R+34*v:=by
  by_contra! bad62
  exact ProximityPrize.SubmissionBinaryLower.IntSum67.sumFalse
   (ebd k l s a d o z i b yy R H T v g e m π₀ xr yr uu zz y g₁ zd P rA rB rC)
@@ -115,8 +114,8 @@ private theorem uDkd {k l s a d o z i b yy R H T v g e m π₀ xr yr uu zz y g�
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w fee:ℤ}
 set_option maxHeartbeats 7000000 in
 theorem r66nr (r:Cell .nr o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .nr k l s a d o i b yy P R H T v)
- (pole4:e=1→i=0→a=1→h=4→m≤2):
- 0≤161*k-26*l-188*s+42*a+86*d-42*(a%2)+568*i-68*b+68*yy+18*P-6*R+34*v:=by
+ (pole4:e=1→i=0→a=1->h=4→m<=2):
+ 0<=161*k-26*l-188*s+42*a+86*d-42*(a%2)+568*i-68*b+68*yy+18*P-6*R+34*v:=by
  have old62:=row_r r pr
  simp only[grade] at old62
  have score61:=u2t r pr
@@ -171,89 +170,89 @@ theorem r66nr (r:Cell .nr o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  have old64:=r64nr r pr
  have old65:=r65nr r pr
  refine uDkd (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (v:=v) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (y:=y) (g₁:=g₁) (zd:=zd) (P:=P) (rA:=((-yy+g)%2)) (rB:=((xr)%2)) (rC:=((yr)%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
- ·clear * - r0;omega
- ·clear * - r3;omega
- ·clear * - r0;omega
- ·clear * - r0;omega
- ·clear * - r34;omega
- ·clear * - r35;omega
- ·clear * - hh;omega
- ·clear * - r5;omega
- ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - r9;omega
- ·clear * - r10 r8;omega
- ·clear * - r11;omega
- ·clear * - r15 r18;omega
- ·clear * - r15 r18;omega
- ·clear * - r13;omega
- ·clear * - r13;omega
- ·clear * - r28;omega
- ·clear * - r6 r7;omega
- ·clear * - r27;omega
- ·clear * - r17;omega
- ·clear * - yr0;omega
- ·clear * - r43;omega
- ·clear * - r44;omega
- ·clear * - r46 r7 r8;omega
- ·clear * - r38;omega
- ·clear * - r39;omega
- ·clear * - r24;omega
- ·clear * - r23 r6 r7 r9;omega
- ·clear * - r10 r12 r8 r9;omega
- ·clear * - r10 r21 r8 r9;omega
- ·clear * - r0 r3 r33;omega
- ·clear * - r18 r25;omega
- ·clear * - r18 r19 r41 r8;omega
- ·clear * - r18 r19 r42;omega
- ·clear * - ex;omega
- ·clear * - ex;omega
- ·clear * - ey;omega
- ·clear * - ey;omega
- ·clear * - eu;omega
- ·clear * - eu;omega
- ·clear * - ez;omega
- ·clear * - ez;omega
- ·clear * - tx;omega
- ·clear * - ty;omega
- ·clear * - tu;omega
- ·clear * - tw;omega
- ·clear * - ext₀;omega
- ·clear * - nc;omega
- ·clear * - nd;omega
- ·clear * - nonzero;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - nc;omega
- ·clear * - nb;omega
- ·clear * - ;omega
- ·clear * - r18 r30 r32;omega
- ·clear * - r45;omega
- ·clear * - eu ex nb;omega
- ·clear * - eu ex na nb;omega
- ·clear * - eu ex nb;omega
- ·clear * - ex;omega
- ·clear * - old62;omega
- ·clear * - score61;simp only[ue7] at score61;omega
- ·clear * - r26 r32 r0 r11;omega
- ·clear * - r0;omega
- ·clear * - r3 r0;omega
- ·clear * - r11;omega
- ·clear * - r0 r29;omega
- ·clear * - r0 r29 r18;omega
- ·clear * - r0 r29 r18;omega
- ·clear * - r32 r30 na nb;omega
- ·clear * - r32 r30 na nb;omega
- ·clear * - ;omega
- ·clear * - r32 r30 na nb;omega
- ·clear * - r32 r30 na nb;omega
- ·clear * - r32 r30 na nb;omega
- ·clear * - r32 r30 na nb;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - old64;omega
- ·clear * - old65;omega
- ·clear * - pole4 r0 r7 r13;omega
- ·clear * - ;omega
+ .clear * - r0;omega
+ .clear * - r3;omega
+ .clear * - r0;omega
+ .clear * - r0;omega
+ .clear * - r34;omega
+ .clear * - r35;omega
+ .clear * - hh;omega
+ .clear * - r5;omega
+ .clear * - r5;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - r9;omega
+ .clear * - r10 r8;omega
+ .clear * - r11;omega
+ .clear * - r15 r18;omega
+ .clear * - r15 r18;omega
+ .clear * - r13;omega
+ .clear * - r13;omega
+ .clear * - r28;omega
+ .clear * - r6 r7;omega
+ .clear * - r27;omega
+ .clear * - r17;omega
+ .clear * - yr0;omega
+ .clear * - r43;omega
+ .clear * - r44;omega
+ .clear * - r46 r7 r8;omega
+ .clear * - r38;omega
+ .clear * - r39;omega
+ .clear * - r24;omega
+ .clear * - r23 r6 r7 r9;omega
+ .clear * - r10 r12 r8 r9;omega
+ .clear * - r10 r21 r8 r9;omega
+ .clear * - r0 r3 r33;omega
+ .clear * - r18 r25;omega
+ .clear * - r18 r19 r41 r8;omega
+ .clear * - r18 r19 r42;omega
+ .clear * - ex;omega
+ .clear * - ex;omega
+ .clear * - ey;omega
+ .clear * - ey;omega
+ .clear * - eu;omega
+ .clear * - eu;omega
+ .clear * - ez;omega
+ .clear * - ez;omega
+ .clear * - tx;omega
+ .clear * - ty;omega
+ .clear * - tu;omega
+ .clear * - tw;omega
+ .clear * - ext₀;omega
+ .clear * - nc;omega
+ .clear * - nd;omega
+ .clear * - nonzero;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - nc;omega
+ .clear * - nb;omega
+ .clear * - ;omega
+ .clear * - r18 r30 r32;omega
+ .clear * - r45;omega
+ .clear * - eu ex nb;omega
+ .clear * - eu ex na nb;omega
+ .clear * - eu ex nb;omega
+ .clear * - ex;omega
+ .clear * - old62;omega
+ .clear * - score61;simp only[ue7] at score61;omega
+ .clear * - r26 r32 r0 r11;omega
+ .clear * - r0;omega
+ .clear * - r3 r0;omega
+ .clear * - r11;omega
+ .clear * - r0 r29;omega
+ .clear * - r0 r29 r18;omega
+ .clear * - r0 r29 r18;omega
+ .clear * - r32 r30 na nb;omega
+ .clear * - r32 r30 na nb;omega
+ .clear * - ;omega
+ .clear * - r32 r30 na nb;omega
+ .clear * - r32 r30 na nb;omega
+ .clear * - r32 r30 na nb;omega
+ .clear * - r32 r30 na nb;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - old64;omega
+ .clear * - old65;omega
+ .clear * - pole4 r0 r7 r13;omega
+ .clear * - ;omega
 end ProximityPrize.SubmissionBinaryLower.ubQ.Cp60

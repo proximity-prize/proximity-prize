@@ -2,11 +2,8 @@ import Mathlib.Tactic.Ring
 set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower
-/-- The outer record holds the length, multiplier sizes and index gap size.
-An all-ones gap is followed by an absolute-width gap. An optional bit allows
-small multipliers to use fewer bits. Each weight stores its predecessor. -/
-def uCOO (r w q t stride : Nat) : Nat → Nat → Nat → Nat :=
- Nat.rec (motive := fun _ => Nat → Nat → Nat) (fun _ _ => 0)
+def uCOO (r w q t stride : Nat) : Nat -> Nat -> Nat -> Nat :=
+ Nat.rec (motive := fun _ => Nat -> Nat -> Nat) (fun _ _ => 0)
   (fun _ rest pos k =>
     let g := k % (1 <<< t)
     let large := Nat.beq (g+1) (1 <<< t)
@@ -17,12 +14,10 @@ def uCOO (r w q t stride : Nat) : Nat → Nat → Nat → Nat :=
     let j := pos + (gap <<< stride)
     let wt := (u % (1 <<< wid)) + 1
     j + (wt <<< r) + (rest (j + (1 <<< stride)) (u >>> wid) <<< (r+w+1)))
-
 def uAWu (r h k : Nat) : Nat :=
  uCOO r (h >>> 17) ((h >>> 12) % 32) ((h >>> 8) % 16) ((h >>> 7) % 2)
    (h%128) 0 k
 end ProximityPrize.SubmissionBinaryLower
-
 namespace ProximityPrize.SubmissionBinaryLower
 section
 private abbrev b {α:Type}:=@Lean.RArray.branch α
@@ -71,27 +66,7 @@ abbrev jYs (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x1
 abbrev jYu (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25 x26 x27 x28 x29 x30 x31 x32 x33 x34 x35 x36 x37 x38 x39 x40 x41 x42:ℤ) : Lean.RArray ℤ:=(b 21 (b 10 (b 5 (b 2 (b 1 (l x0) (l x1)) (b 3 (l x2) (b 4 (l x3) (l x4)))) (b 7 (b 6 (l x5) (l x6)) (b 8 (l x7) (b 9 (l x8) (l x9))))) (b 15 (b 12 (b 11 (l x10) (l x11)) (b 13 (l x12) (b 14 (l x13) (l x14)))) (b 18 (b 16 (l x15) (b 17 (l x16) (l x17))) (b 19 (l x18) (b 20 (l x19) (l x20)))))) (b 32 (b 26 (b 23 (b 22 (l x21) (l x22)) (b 24 (l x23) (b 25 (l x24) (l x25)))) (b 29 (b 27 (l x26) (b 28 (l x27) (l x28))) (b 30 (l x29) (b 31 (l x30) (l x31))))) (b 37 (b 34 (b 33 (l x32) (l x33)) (b 35 (l x34) (b 36 (l x35) (l x36)))) (b 40 (b 38 (l x37) (b 39 (l x38) (l x39))) (b 41 (l x40) (b 42 (l x41) (l x42)))))))
 end
 end ProximityPrize.SubmissionBinaryLower
-
 namespace ProximityPrize.SubmissionBinaryLower
 section
-abbrev tYrA (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18:ℤ) : Lean.RArray ℤ:=(b 9 (b 4 (b 2 (b 1 (l x0) (l x1)) (b 3 (l x2) (l x3))) (b 6 (b 5 (l x4) (l x5)) (b 7 (l x6) (b 8 (l x7) (l x8))))) (b 14 (b 11 (b 10 (l x9) (l x10)) (b 12 (l x11) (b 13 (l x12) (l x13)))) (b 16 (b 15 (l x14) (l x15)) (b 17 (l x16) (b 18 (l x17) (l x18))))))
-abbrev tYrB (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22:ℤ) : Lean.RArray ℤ:=(b 11 (b 5 (b 2 (b 1 (l x0) (l x1)) (b 3 (l x2) (b 4 (l x3) (l x4)))) (b 8 (b 6 (l x5) (b 7 (l x6) (l x7))) (b 9 (l x8) (b 10 (l x9) (l x10))))) (b 17 (b 14 (b 12 (l x11) (b 13 (l x12) (l x13))) (b 15 (l x14) (b 16 (l x15) (l x16)))) (b 20 (b 18 (l x17) (b 19 (l x18) (l x19))) (b 21 (l x20) (b 22 (l x21) (l x22))))))
-abbrev tYrC (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25 x26 x27 x28 x29 x30:ℤ) : Lean.RArray ℤ:=(b 15 (b 7 (b 3 (b 1 (l x0) (b 2 (l x1) (l x2))) (b 5 (b 4 (l x3) (l x4)) (b 6 (l x5) (l x6)))) (b 11 (b 9 (b 8 (l x7) (l x8)) (b 10 (l x9) (l x10))) (b 13 (b 12 (l x11) (l x12)) (b 14 (l x13) (l x14))))) (b 23 (b 19 (b 17 (b 16 (l x15) (l x16)) (b 18 (l x17) (l x18))) (b 21 (b 20 (l x19) (l x20)) (b 22 (l x21) (l x22)))) (b 27 (b 25 (b 24 (l x23) (l x24)) (b 26 (l x25) (l x26))) (b 29 (b 28 (l x27) (l x28)) (b 30 (l x29) (l x30))))))
-abbrev tYrD (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24:ℤ) : Lean.RArray ℤ:=(b 12 (b 6 (b 3 (b 1 (l x0) (b 2 (l x1) (l x2))) (b 4 (l x3) (b 5 (l x4) (l x5)))) (b 9 (b 7 (l x6) (b 8 (l x7) (l x8))) (b 10 (l x9) (b 11 (l x10) (l x11))))) (b 18 (b 15 (b 13 (l x12) (b 14 (l x13) (l x14))) (b 16 (l x15) (b 17 (l x16) (l x17)))) (b 21 (b 19 (l x18) (b 20 (l x19) (l x20))) (b 23 (b 22 (l x21) (l x22)) (b 24 (l x23) (l x24))))))
-abbrev tYrE (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20:ℤ) : Lean.RArray ℤ:=(b 10 (b 5 (b 2 (b 1 (l x0) (l x1)) (b 3 (l x2) (b 4 (l x3) (l x4)))) (b 7 (b 6 (l x5) (l x6)) (b 8 (l x7) (b 9 (l x8) (l x9))))) (b 15 (b 12 (b 11 (l x10) (l x11)) (b 13 (l x12) (b 14 (l x13) (l x14)))) (b 18 (b 16 (l x15) (b 17 (l x16) (l x17))) (b 19 (l x18) (b 20 (l x19) (l x20))))))
-abbrev tYrF (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25 x26:ℤ) : Lean.RArray ℤ:=(b 13 (b 6 (b 3 (b 1 (l x0) (b 2 (l x1) (l x2))) (b 4 (l x3) (b 5 (l x4) (l x5)))) (b 9 (b 7 (l x6) (b 8 (l x7) (l x8))) (b 11 (b 10 (l x9) (l x10)) (b 12 (l x11) (l x12))))) (b 20 (b 16 (b 14 (l x13) (b 15 (l x14) (l x15))) (b 18 (b 17 (l x16) (l x17)) (b 19 (l x18) (l x19)))) (b 23 (b 21 (l x20) (b 22 (l x21) (l x22))) (b 25 (b 24 (l x23) (l x24)) (b 26 (l x25) (l x26))))))
-abbrev tYrH (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19:ℤ) : Lean.RArray ℤ:=(b 10 (b 5 (b 2 (b 1 (l x0) (l x1)) (b 3 (l x2) (b 4 (l x3) (l x4)))) (b 7 (b 6 (l x5) (l x6)) (b 8 (l x7) (b 9 (l x8) (l x9))))) (b 15 (b 12 (b 11 (l x10) (l x11)) (b 13 (l x12) (b 14 (l x13) (l x14)))) (b 17 (b 16 (l x15) (l x16)) (b 18 (l x17) (b 19 (l x18) (l x19))))))
-abbrev tYrI (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21:ℤ) : Lean.RArray ℤ:=(b 11 (b 5 (b 2 (b 1 (l x0) (l x1)) (b 3 (l x2) (b 4 (l x3) (l x4)))) (b 8 (b 6 (l x5) (b 7 (l x6) (l x7))) (b 9 (l x8) (b 10 (l x9) (l x10))))) (b 16 (b 13 (b 12 (l x11) (l x12)) (b 14 (l x13) (b 15 (l x14) (l x15)))) (b 19 (b 17 (l x16) (b 18 (l x17) (l x18))) (b 20 (l x19) (b 21 (l x20) (l x21))))))
-abbrev tYrJ (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25:ℤ) : Lean.RArray ℤ:=(b 13 (b 6 (b 3 (b 1 (l x0) (b 2 (l x1) (l x2))) (b 4 (l x3) (b 5 (l x4) (l x5)))) (b 9 (b 7 (l x6) (b 8 (l x7) (l x8))) (b 11 (b 10 (l x9) (l x10)) (b 12 (l x11) (l x12))))) (b 19 (b 16 (b 14 (l x13) (b 15 (l x14) (l x15))) (b 17 (l x16) (b 18 (l x17) (l x18)))) (b 22 (b 20 (l x19) (b 21 (l x20) (l x21))) (b 24 (b 23 (l x22) (l x23)) (b 25 (l x24) (l x25))))))
-abbrev tYrK (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23:ℤ) : Lean.RArray ℤ:=(b 12 (b 6 (b 3 (b 1 (l x0) (b 2 (l x1) (l x2))) (b 4 (l x3) (b 5 (l x4) (l x5)))) (b 9 (b 7 (l x6) (b 8 (l x7) (l x8))) (b 10 (l x9) (b 11 (l x10) (l x11))))) (b 18 (b 15 (b 13 (l x12) (b 14 (l x13) (l x14))) (b 16 (l x15) (b 17 (l x16) (l x17)))) (b 21 (b 19 (l x18) (b 20 (l x19) (l x20))) (b 22 (l x21) (b 23 (l x22) (l x23))))))
-abbrev tYrL (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15:ℤ) : Lean.RArray ℤ:=(b 8 (b 4 (b 2 (b 1 (l x0) (l x1)) (b 3 (l x2) (l x3))) (b 6 (b 5 (l x4) (l x5)) (b 7 (l x6) (l x7)))) (b 12 (b 10 (b 9 (l x8) (l x9)) (b 11 (l x10) (l x11))) (b 14 (b 13 (l x12) (l x13)) (b 15 (l x14) (l x15)))))
-abbrev tYrM (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12:ℤ) : Lean.RArray ℤ:=(b 6 (b 3 (b 1 (l x0) (b 2 (l x1) (l x2))) (b 4 (l x3) (b 5 (l x4) (l x5)))) (b 9 (b 7 (l x6) (b 8 (l x7) (l x8))) (b 11 (b 10 (l x9) (l x10)) (b 12 (l x11) (l x12)))))
-abbrev tYrN (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14:ℤ) : Lean.RArray ℤ:=(b 7 (b 3 (b 1 (l x0) (b 2 (l x1) (l x2))) (b 5 (b 4 (l x3) (l x4)) (b 6 (l x5) (l x6)))) (b 11 (b 9 (b 8 (l x7) (l x8)) (b 10 (l x9) (l x10))) (b 13 (b 12 (l x11) (l x12)) (b 14 (l x13) (l x14)))))
-abbrev tYrO (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25 x26 x27 x28 x29:ℤ) : Lean.RArray ℤ:=(b 15 (b 7 (b 3 (b 1 (l x0) (b 2 (l x1) (l x2))) (b 5 (b 4 (l x3) (l x4)) (b 6 (l x5) (l x6)))) (b 11 (b 9 (b 8 (l x7) (l x8)) (b 10 (l x9) (l x10))) (b 13 (b 12 (l x11) (l x12)) (b 14 (l x13) (l x14))))) (b 22 (b 18 (b 16 (l x15) (b 17 (l x16) (l x17))) (b 20 (b 19 (l x18) (l x19)) (b 21 (l x20) (l x21)))) (b 26 (b 24 (b 23 (l x22) (l x23)) (b 25 (l x24) (l x25))) (b 28 (b 27 (l x26) (l x27)) (b 29 (l x28) (l x29))))))
-abbrev tYrP (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16:ℤ) : Lean.RArray ℤ:=(b 8 (b 4 (b 2 (b 1 (l x0) (l x1)) (b 3 (l x2) (l x3))) (b 6 (b 5 (l x4) (l x5)) (b 7 (l x6) (l x7)))) (b 12 (b 10 (b 9 (l x8) (l x9)) (b 11 (l x10) (l x11))) (b 14 (b 13 (l x12) (l x13)) (b 15 (l x14) (b 16 (l x15) (l x16))))))
-abbrev tYrQ (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13:ℤ) : Lean.RArray ℤ:=(b 7 (b 3 (b 1 (l x0) (b 2 (l x1) (l x2))) (b 5 (b 4 (l x3) (l x4)) (b 6 (l x5) (l x6)))) (b 10 (b 8 (l x7) (b 9 (l x8) (l x9))) (b 12 (b 11 (l x10) (l x11)) (b 13 (l x12) (l x13)))))
-abbrev tYrR (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17:ℤ) : Lean.RArray ℤ:=(b 9 (b 4 (b 2 (b 1 (l x0) (l x1)) (b 3 (l x2) (l x3))) (b 6 (b 5 (l x4) (l x5)) (b 7 (l x6) (b 8 (l x7) (l x8))))) (b 13 (b 11 (b 10 (l x9) (l x10)) (b 12 (l x11) (l x12))) (b 15 (b 14 (l x13) (l x14)) (b 16 (l x15) (b 17 (l x16) (l x17))))))
-abbrev tYrS (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25 x26 x27:ℤ) : Lean.RArray ℤ:=(b 14 (b 7 (b 3 (b 1 (l x0) (b 2 (l x1) (l x2))) (b 5 (b 4 (l x3) (l x4)) (b 6 (l x5) (l x6)))) (b 10 (b 8 (l x7) (b 9 (l x8) (l x9))) (b 12 (b 11 (l x10) (l x11)) (b 13 (l x12) (l x13))))) (b 21 (b 17 (b 15 (l x14) (b 16 (l x15) (l x16))) (b 19 (b 18 (l x17) (l x18)) (b 20 (l x19) (l x20)))) (b 24 (b 22 (l x21) (b 23 (l x22) (l x23))) (b 26 (b 25 (l x24) (l x25)) (b 27 (l x26) (l x27))))))
-abbrev tYrT (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25 x26 x27 x28:ℤ) : Lean.RArray ℤ:=(b 14 (b 7 (b 3 (b 1 (l x0) (b 2 (l x1) (l x2))) (b 5 (b 4 (l x3) (l x4)) (b 6 (l x5) (l x6)))) (b 10 (b 8 (l x7) (b 9 (l x8) (l x9))) (b 12 (b 11 (l x10) (l x11)) (b 13 (l x12) (l x13))))) (b 21 (b 17 (b 15 (l x14) (b 16 (l x15) (l x16))) (b 19 (b 18 (l x17) (l x18)) (b 20 (l x19) (l x20)))) (b 25 (b 23 (b 22 (l x21) (l x22)) (b 24 (l x23) (l x24))) (b 27 (b 26 (l x25) (l x26)) (b 28 (l x27) (l x28))))))
 end
 end ProximityPrize.SubmissionBinaryLower

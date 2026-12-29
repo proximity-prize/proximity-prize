@@ -16,20 +16,20 @@ private def uCoB:uk4.Certificate 6 1 high5:=
 local notation "emb" => (algebraMap BF64 K)
 local notation "Hi" => linear emb high5
 local notation "Lo" => linear emb low5
-private theorem uDKs (u:ℕ) (lo:1472≤u) (hi:u≤2432)
+private theorem uDKs (u:ℕ) (lo:1472<=u) (hi:u<=2432)
  (dv:128∣u) (ne:u≠2048):
  Function.Injective (fun z:Fin (1+1) × Fin (73+1) × Fin (0+1) × Fin (127+1) =>
    z.1.val*16384+z.2.1.val*u+z.2.2.1.val*0+z.2.2.2.val):=by
- have aux (i j i' j' x x' : ℕ) (li : i ≤ 1) (lxx : x ≤ 127) (lx : x' ≤ 127)
-     (h : i * 16384 + j * u + x = i' * 16384 + j' * u + x') (li' : i' ≤ 1) : j ≤ j' := by
+ have aux (i j i' j' x x' : ℕ) (li : i <= 1) (lxx : x <= 127) (lx : x' <= 127)
+     (h : i * 16384 + j * u + x = i' * 16384 + j' * u + x') (li' : i' <= 1) : j <= j' := by
    by_contra! neq
    obtain ⟨v, hv⟩ := Nat.exists_eq_add_of_le neq.le
    rw [hv, add_mul] at h
-   have sm : v ≤ 11 := by
+   have sm : v <= 11 := by
      by_contra! bad
-     have bound : 12 * 1472 ≤ v * u := Nat.mul_le_mul bad lo
+     have bound : 12 * 1472 <= v * u := Nat.mul_le_mul bad lo
      omega
-   have big : 1 ≤ v := by omega
+   have big : 1 <= v := by omega
    interval_cases v <;> omega
  rintro ⟨i, j, k, x⟩ ⟨i', j', k', x'⟩ eq
  simp only [Nat.mul_zero, add_zero] at eq
@@ -37,30 +37,29 @@ private theorem uDKs (u:ℕ) (lo:1472≤u) (hi:u≤2432)
  have jj' := aux _ _ _ _ _ _ (by omega) (by omega) (by omega) eq.symm (by omega)
  rw [le_antisymm jj jj'] at eq
  ext <;> dsimp only <;> omega
-
 theorem uAA3 (f:Frame S 128 16384 Hi Lo p) (sep:S.U.Separable)
-  (lo:1472≤S.U.natDegree) (hi:S.U.natDegree≤7040)
-  (ex:S.U.natDegree=2048 → S.e.natDegree≠0) :
-  ∃ M:ℕ,Witness S M ∧ 128*M≤17408+68*S.U.natDegree:=by
+  (lo:1472<=S.U.natDegree) (hi:S.U.natDegree<=7040)
+  (ex:S.U.natDegree=2048 -> S.e.natDegree≠0) :
+  ∃ M:ℕ,Witness S M /\ 128*M<=17408+68*S.U.natDegree:=by
  have hd:(Hi).natDegree=16384:=udv emb high5 14 uhw.1 uhw.2
  have top:S.U.natDegree=max (128*S.e.natDegree+64) (128*p.natDegree):=f.top
- by_cases low:S.U.natDegree≤2432
- ·have start:∃ M:ℕ,Witness S M ∧ M+304<S.U.natDegree:=by
+ by_cases low:S.U.natDegree<=2432
+ .have start:∃ M:ℕ,Witness S M /\ M+304<S.U.natDegree:=by
    by_cases ep:0<S.e.natDegree
-   ·let M:=(16447+83*S.U.natDegree)/128
+   .let M:=(16447+83*S.U.natDegree)/128
     have cut:Cut S M:=Frame.uv6 emb uCoB f hd ep 1 63 19 83 128 _
      (by decide) (by decide) (by omega) (by decide) (by decide) (by unfold M;omega) (by decide)
     exact ⟨M,f.witness cut,by unfold M;omega⟩
    have ed:S.e.natDegree=0:=by omega
    have ne:S.U.natDegree≠2048:=fun e=>ex e ed
-   have cheap:0+max 0 p.natDegree≤19:=by omega
+   have cheap:0+max 0 p.natDegree<=19:=by omega
    obtain ⟨u,v⟩:=f.axes ed (T:=S.U.natDegree) (by omega) cheap
    let M:=(16511+73*S.U.natDegree)/128
    have cut:Cut S M:=by
     apply grid u v (flat S) 1 73 0 127 128 _ (by decide) (by rw[f.len] <;> decide)
-    ·exact uDKs _ lo low (by omega) ne
-    ·unfold M;omega
-    ·decide
+    .exact uDKs _ lo low (by omega) ne
+    .unfold M;omega
+    .decide
    exact ⟨M,f.witness cut,by unfold M;omega⟩
   obtain ⟨M,w,room⟩:=start
   let T:=(16688+68*S.U.natDegree)/128

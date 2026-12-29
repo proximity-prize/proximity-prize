@@ -20,14 +20,14 @@ private theorem uAgx (D:ubN) (i j:Fin 3):
  linear_combination CharTwo.add_self_eq_zero (X*(D.Bj i).comp (X^2)*(D.Bj j).comp (X^2))
 theorem uuj {D:ubN} (S:ubh D):
   let δ:=S.p.comp (X^2)
-  (D.gj 2*D.gj 1).derivative=δ*S.M21.comp (X^2) ∧
-  (D.gj 2*D.gj 0).derivative=δ*S.M20.comp (X^2) ∧
+  (D.gj 2*D.gj 1).derivative=δ*S.M21.comp (X^2) /\
+  (D.gj 2*D.gj 0).derivative=δ*S.M20.comp (X^2) /\
   (D.gj 1*D.gj 0).derivative=δ*S.M10.comp (X^2):=by
  dsimp only
  refine ⟨?_,?_,?_⟩
- ·rw[uAgx,←mul_comp,S.u2d]
- ·rw[uAgx,←mul_comp,S.u5B]
- ·rw[uAgx,←mul_comp,S.u5A]
+ .rw[uAgx,<-mul_comp,S.u2d]
+ .rw[uAgx,<-mul_comp,S.u5B]
+ .rw[uAgx,<-mul_comp,S.u5A]
 theorem uCZN {D:ubN} (S:ubh D)
   (q:K[X]) (qn:q≠0) (square:q^2=(D.gj 2*D.gj 1).derivative):
   2*q.natDegree=(S.p.comp (X^2)).natDegree+2*S.M21.natDegree:=by
@@ -119,10 +119,10 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
 noncomputable def ugY (D:ubN):Finset I:=
- Finset.univ.filter fun i=> 2≤ D.k i
+ Finset.univ.filter fun i=> 2<= D.k i
 theorem uk0 (D:ubN):(ugY D).card=D.n2+D.n3:=by
  let highTwo:=(Finset.univ:Finset I).filter fun i=> D.k i=2
- let highThree:=(Finset.univ:Finset I).filter fun i=> 3≤ D.k i
+ let highThree:=(Finset.univ:Finset I).filter fun i=> 3<= D.k i
  have highEq:ugY D=highTwo ∪ highThree:=by
   ext i
   simp only[ugY,highTwo,highThree,Finset.mem_filter,Finset.mem_univ,true_and,Finset.mem_union]
@@ -143,13 +143,13 @@ theorem uk0 (D:ubN):(ugY D).card=D.n2+D.n3:=by
   ext i
   simp only[highThree,Finset.mem_filter]
  rw[t,h]
-theorem upT {D:ubN} (i:I) (hi:2≤ D.k i):
+theorem upT {D:ubN} (i:I) (hi:2<= D.k i):
   (D.gj 1).eval (BinaryIRSProfile.domain i)=0:=by
  apply dvd_iff_isRoot.mp
- rw[← pow_one (X-C (BinaryIRSProfile.domain i))]
- exact (pow_dvd_pow _ (by omega:1≤2*D.k i-3)).trans (ul2 (D:=D) i)
+ rw[<- pow_one (X-C (BinaryIRSProfile.domain i))]
+ exact (pow_dvd_pow _ (by omega:1<=2*D.k i-3)).trans (ul2 (D:=D) i)
 theorem uAGj {D:ubN} (bn:D.gj 1≠0)
-  (gate:D.W_F+1-5*wY+2*(D.n0+D.n1)<527182):
+  (gate:D.W_F+1-5*wY+2*(D.n0+D.n1)<529290):
   (D.gj 2*D.gj 1).derivative≠0:=by
  intro deriv
  let a:=D.gj 2
@@ -162,7 +162,7 @@ theorem uAGj {D:ubN} (bn:D.gj 1≠0)
  let high:=ugY D
  have roots (i:I) (hi:i∈high):(X-C (BinaryIRSProfile.domain i))^1∣g:=by
   let x:=BinaryIRSProfile.domain i
-  have oi:2≤D.k i:=(Finset.mem_filter.mp hi).2
+  have oi:2<=D.k i:=(Finset.mem_filter.mp hi).2
   have bv:=upT i oi
   have v:=congrArg (eval x) sq
   rw[eval_mul,eval_pow,bv,mul_zero] at v
@@ -170,7 +170,7 @@ theorem uAGj {D:ubN} (bn:D.gj 1≠0)
   exact dvd_iff_isRoot.mpr (sq_eq_zero_iff.mp v.symm)
  have rootCount:=utE high BinaryIRSProfile.domain
   BinaryIRSProfile.domain.injective g gn (fun _=> 1) roots
- have rootCount':D.n2+D.n3≤g.natDegree:=by
+ have rootCount':D.n2+D.n3<=g.natDegree:=by
   simpa only [Finset.sum_const,Nat.nsmul_eq_mul,mul_one,high,uk0] using rootCount
  have d:=congrArg natDegree sq
  rw[natDegree_mul D.ucc bn,natDegree_pow] at d
@@ -181,7 +181,7 @@ theorem uAGj {D:ubN} (bn:D.gj 1≠0)
  norm_num[wY,N] at gate la lb lo num
  omega
 theorem uA9X {D:ubN} (S:ubh D)
-  (bn:D.gj 1≠0) (gate:D.W_F+1-5*wY+2*(D.n0+D.n1)<527182):S.M21≠0:=by
+  (bn:D.gj 1≠0) (gate:D.W_F+1-5*wY+2*(D.n0+D.n1)<529290):S.M21≠0:=by
  intro m
  have p:=(uuj S).1
  rw[m,zero_comp,mul_zero] at p
@@ -200,9 +200,9 @@ theorem uAVd {D:ubN} (S:ubh D) (bz:D.gj 1=0):
  apply (uhb _).mp
  simp only[uAVc S,m21,m10,zero_comp,mul_zero,add_zero]
 theorem uABN {D:ubN} (bn:D.gj 1≠0)
-  (gate:D.W_F+1-5*wY+2*(D.n0+D.n1)<527182):
-  ∃ p q r:K[X],q≠0∧p^2=(D.gj 2*D.gj 0).derivative ∧
-   q^2=(D.gj 2*D.gj 1).derivative∧r^2=(D.gj 1*D.gj 0).derivative:=by
+  (gate:D.W_F+1-5*wY+2*(D.n0+D.n1)<529290):
+  ∃ p q r:K[X],q≠0/\p^2=(D.gj 2*D.gj 0).derivative /\
+   q^2=(D.gj 2*D.gj 1).derivative/\r^2=(D.gj 1*D.gj 0).derivative:=by
  have square (A:K[X]): ∃ Q:K[X],A.derivative=Q^2:=
   (uiP _).mp (ukK A)
  obtain ⟨p,hp⟩:=square (D.gj 2*D.gj 0)
@@ -223,24 +223,24 @@ local notation (priority := high) "X" => Polynomial.X
 noncomputable def udN (D:ubN):E:=
  planeMap (D.gj 2*D.gj 1)/planeMap Ndom
 theorem uCZo {D:ubN} (bn:D.gj 1≠0)
-  (gate:D.W_F+1-5*wY+2*(D.n0+D.n1)<527182)
+  (gate:D.W_F+1-5*wY+2*(D.n0+D.n1)<529290)
   (q:K[X]) (qd:q^2=(D.gj 2*D.gj 1).derivative)
   (nonsquare:rationalDerivative (udN D)≠0)
   (L:E) (ratio:L^2=planeMap q/rationalOdd (udN D))
   (flat:rationalDerivative L=0):
-  ∃ d e Mn:K[X],d≠0∧e≠0∧IsCoprime d e∧L=(planeMap d/planeMap e)^2 ∧
-   Mn=Ndom*e^8+d^8∧Mn.derivative=C (Ndom.coeff 1)*e^8∧Squarefree Mn ∧
-   d.natDegree=262144+e.natDegree∧8*e.natDegree+1≤ Mn.natDegree ∧
+  ∃ d e Mn:K[X],d≠0/\e≠0/\IsCoprime d e/\L=(planeMap d/planeMap e)^2 /\
+   Mn=Ndom*e^8+d^8/\Mn.derivative=C (Ndom.coeff 1)*e^8/\Squarefree Mn /\
+   d.natDegree=262144+e.natDegree/\8*e.natDegree+1<= Mn.natDegree /\
    let f₁:=rationalOdd (udN D)/(planeMap e)^4
-   planeMap q=f₁*(planeMap d)^4 ∧
-    planeMap (C (Ndom.coeff 1))*udN D=f₁^2*planeMap Mn ∧
+   planeMap q=f₁*(planeMap d)^4 /\
+    planeMap (C (Ndom.coeff 1))*udN D=f₁^2*planeMap Mn /\
     (q.natDegree:ℤ)=1048576+spatialDegree f₁+4*e.natDegree:=by
  let f:=udN D
  let O:=rationalOdd f
  have On:O≠0:=fun z=> nonsquare (by change O^2=0;simp[z])
  have nz (P:K[X]) (Pn:P≠0):planeMap P≠0:=
   fun z=> Pn ((IsFractionRing.injective K[X] E) (by simpa using z))
- have qn:q≠0:=fun z=> uAGj bn gate (by rw[← qd,z,zero_pow (by decide)])
+ have qn:q≠0:=fun z=> uAGj bn gate (by rw[<- qd,z,zero_pow (by decide)])
  have Mdeg:=udu
  have Mn:Ndom≠0:=fun z=> by rw[z,natDegree_zero] at Mdeg;omega
  have Mn':=nz _ Mn
@@ -250,7 +250,7 @@ theorem uCZo {D:ubN} (bn:D.gj 1≠0)
   unfold f udN
   field_simp
  have qform:rationalDerivative (planeMap Ndom*f)=(planeMap q)^2:=by
-  rw[prod,ufU,← qd,map_pow]
+  rw[prod,ufU,<- qd,map_pow]
  obtain ⟨Mdot,lam_ne,_⟩:=ue4
  obtain ⟨d,e,MnPoly,dn,en,cop,le,eq,Md,sqf,qform',src⟩:=uBU9
   Ndom (Ndom.coeff 1) lam_ne (planeMap q) O f L On (nz _ qn) Mdot rfl qform ratio flat
@@ -269,20 +269,20 @@ theorem uCZo {D:ubN} (bn:D.gj 1≠0)
   have degb:=D.uh3 1
   have lo:=D.hWF_lo
   have nsum:=D.n_sum_eq_N
-  change (D.gj 2).natDegree≤ D.W_F+1-5242875 at dega
-  change (D.gj 1).natDegree≤ D.W_F+1-3145725 at degb
-  change 5242875≤ D.W_F+1 at lo
+  change (D.gj 2).natDegree<= D.W_F+1-5242875 at dega
+  change (D.gj 1).natDegree<= D.W_F+1-3145725 at degb
+  change 5242875<= D.W_F+1 at lo
   change D.n0+D.n1+D.n2+D.n3=2097152 at nsum
-  change D.W_F+1-5242875+2*(D.n0+D.n1)<527182 at gate
+  change D.W_F+1-5242875+2*(D.n0+D.n1)<529290 at gate
   change spatialDegree (planeMap (D.gj 2*D.gj 1)/planeMap Ndom)<_
   rw[ufz (nz _ ABnon) Mn',spatialDegree_algebraMap,spatialDegree_algebraMap,
    natDegree_mul D.ucc bn,Mdeg]
   omega
  have qSq:(planeMap q)^2=planeMap (C (Ndom.coeff 1))*f+planeMap Ndom*O^2:=by
-  rw[← qform,ugO,ufU,Mdot]
+  rw[<- qform,ugO,ufU,Mdot]
   rfl
  have qr:planeMap q/O=(planeMap d/planeMap e)^4:=by
-  rw[← ratio,le,← pow_mul]
+  rw[<- ratio,le,<- pow_mul]
  obtain ⟨dd,md,dq⟩:=uBU8 Ndom d e MnPoly (Ndom.coeff 1) lam_ne
   (planeMap q) O f (nz _ qn) On fn dn en Mn qSq qr Mdeg Md fdeg
  have f₁d:spatialDegree f₁=spatialDegree O-4*e.natDegree:=by

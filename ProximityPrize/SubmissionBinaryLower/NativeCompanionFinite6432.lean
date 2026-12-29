@@ -32,13 +32,13 @@ theorem total {D:ubN} {s:ubh D}
   (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<527182)
-  (cap: ∀ i,D.k i≤3)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<529290)
+  (cap: ∀ i,D.k i<=3)
+  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 \/
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-  (t:Route) (v:G) (hv:A.P=0→v≠0 ∧
-   spatialDegree v≤t.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)
-    ((max B.num.natDegree B.den.natDegree:ℤ)-A.layer.den.natDegree) (spatialDegree R) ∧
+  (t:Route) (v:G) (hv:A.P=0->v≠0 /\
+   spatialDegree v<=t.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)
+    ((max B.num.natDegree B.den.natDegree:ℤ)-A.layer.den.natDegree) (spatialDegree R) /\
    ∀ x:L,
     let o:=ord x (ext A.layer.next)
     let l:= -ord x (ext (ud5 s q r))
@@ -46,7 +46,7 @@ theorem total {D:ubN} {s:ubh D}
     let g:=ord x (ext (planeMap A.G))
     let z:=ord x (ext (planeMap B.den))
     let H:=ord x (ext (udG p q r))
-    ∃ J W:ℤ,2*J=o-l+2*z-2*a∧2*W=H-2*a ∧
+    ∃ J W:ℤ,2*J=o-l+2*z-2*a/\2*W=H-2*a /\
      t.point (g-z) J W (ord x (ext R)) (ord x (ext T)) (ord x v)):
   let k:=spatialDegree (udG p q r)-4*(D.n3:ℤ)
   let l:= -spatialDegree (ud5 s q r)
@@ -59,14 +59,14 @@ theorem total {D:ubN} {s:ubh D}
   let z:ℤ:=(uby.denominator (D.gj 2)).natDegree
   let y:ℤ:=A.layer.den.natDegree
   let u:ℤ:=max B.num.natDegree B.den.natDegree
-  (A.P≠0→0≤6*k-4*l-2*pole+a+11*d-4*o-z+28*i-6*b+3*spatialDegree A.P) ∧
-  (A.P=0 →
-   0≤15*k-20*pole+3*a+6*d+2*o-z+50*i-2*b∧z≤o-d+i ∧
-   ∃ (aux:Bool),∀ flag:Bool,(0≤score flag t k l pole a d o z i b y
-    (t.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T) (u-y) (spatialDegree R)) ((ucu.nativeExceptional D:ℤ)+D.n3) (spatialDegree R) (D.n3:ℤ) ∧
-    0≤ufZ flag t k l pole a d z i b y
-    (t.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T) (u-y) (spatialDegree R)) D.n3 (spatialDegree R) (spatialDegree T)) ∧
-    0≤uey aux t k l pole a d o z i b y (spatialDegree R) D.n3
+  (A.P≠0->0<=6*k-4*l-2*pole+a+11*d-4*o-z+28*i-6*b+3*spatialDegree A.P) /\
+  (A.P=0 ->
+   0<=15*k-20*pole+3*a+6*d+2*o-z+50*i-2*b/\z<=o-d+i /\
+   ∃ (aux:Bool),∀ flag:Bool,(0<=score flag t k l pole a d o z i b y
+    (t.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T) (u-y) (spatialDegree R)) ((ucu.nativeExceptional D:ℤ)+D.n3) (spatialDegree R) (D.n3:ℤ) /\
+    0<=ufZ flag t k l pole a d z i b y
+    (t.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T) (u-y) (spatialDegree R)) D.n3 (spatialDegree R) (spatialDegree T)) /\
+    0<=uey aux t k l pole a d o z i b y (spatialDegree R) D.n3
      (t.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T) (u-y) (spatialDegree R))
      (uAWv aux ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T))):=by
  obtain ⟨aux,w,wn,wcap,wpoint⟩:=uDFu A Rn Tn norm t (by
@@ -140,45 +140,45 @@ theorem total {D:ubN} {s:ubh D}
  let pole (x:L):=((-ord x Φ).toNat:ℤ)
  have zs:(∑ x∈set,pole x)=((A.secondPhiPoleDegree B):ℤ):=by
   dsimp only[pole]
-  rw[← Nat.cast_sum,ts]
+  rw[<- Nat.cast_sum,ts]
   rfl
  have pn (x:L):pole x=max 0 (-ord x Φ):=by dsimp only[pole];omega
  let val (x:L):=ord x (ext k)-4*udQ D x
  have vs:(∑ x∈set,val x)=spatialDegree k-4*(D.n3:ℤ):=by
   dsimp only[val]
-  rw[Finset.sum_sub_distrib,← Finset.mul_sum,ks,three]
+  rw[Finset.sum_sub_distrib,<- Finset.mul_sum,ks,three]
  refine ⟨?_,?_⟩
- ·intro Pn
+ .intro Pn
   have ps:=ujZ A.P Pn _ cp
   have row (x:L) (_:x∈set):
-    0≤6*val x-4*(-ord x (ext u))-2*pole x+ord x (ext a)+11*ord x (ext B.next)-
+    0<=6*val x-4*(-ord x (ext u))-2*pole x+ord x (ext a)+11*ord x (ext B.next)-
      4*ord x (ext A.layer.next)-odd x+28*ucY D x-6*b x+3*ord x (ext A.P):=by
    rw[pn]
    exact (point x).1 Pn
   have total:=Finset.sum_nonneg row
   simp only[Finset.sum_add_distrib,Finset.sum_sub_distrib,Finset.sum_neg_distrib,
-   ← Finset.mul_sum,vs,us,zs,asum',fs,ls,osum,bs,ps] at total
-  change 0≤6*(spatialDegree k-4*(D.n3:ℤ))-4*(-spatialDegree u)-2*(A.secondPhiPoleDegree B:ℤ)+
+   <- Finset.mul_sum,vs,us,zs,asum',fs,ls,osum,bs,ps] at total
+  change 0<=6*(spatialDegree k-4*(D.n3:ℤ))-4*(-spatialDegree u)-2*(A.secondPhiPoleDegree B:ℤ)+
    ((D.gj 2).natDegree:ℤ)+11*spatialDegree B.next-4*spatialDegree A.layer.next-z+
    28*((D.n0+D.n1:ℕ):ℤ)-6*(D.n1:ℤ)+3*spatialDegree A.P
   linarith only[total,slots]
- ·intro hp
+ .intro hp
   constructor
-  ·have row (x:L) (_:x∈set):
-     0≤15*val x-20*pole x+3*ord x (ext a)+6*ord x (ext B.next)+
+  .have row (x:L) (_:x∈set):
+     0<=15*val x-20*pole x+3*ord x (ext a)+6*ord x (ext B.next)+
       2*ord x (ext A.layer.next)-odd x+50*ucY D x-2*b x:=by
     rw[pn]
     exact ((point x).2 hp).1
    have total:=Finset.sum_nonneg row
-   simp only[Finset.sum_add_distrib,Finset.sum_sub_distrib,← Finset.mul_sum,
+   simp only[Finset.sum_add_distrib,Finset.sum_sub_distrib,<- Finset.mul_sum,
     vs,zs,asum',fs,ls,osum,bs] at total
-   change 0≤15*(spatialDegree k-4*(D.n3:ℤ))-20*(A.secondPhiPoleDegree B:ℤ)+
+   change 0<=15*(spatialDegree k-4*(D.n3:ℤ))-20*(A.secondPhiPoleDegree B:ℤ)+
     3*((D.gj 2).natDegree:ℤ)+6*spatialDegree B.next+2*spatialDegree A.layer.next-
     z+50*((D.n0+D.n1:ℕ):ℤ)-2*(D.n1:ℤ)
    linarith only[total,slots]
-  ·refine ⟨?_,?_⟩
-   ·have row (x:L) (_:x∈set):
-      odd x≤ord x (ext A.layer.next)-ord x (ext B.next)+ucY D x:=
+  .refine ⟨?_,?_⟩
+   .have row (x:L) (_:x∈set):
+      odd x<=ord x (ext A.layer.next)-ord x (ext B.next)+ucY D x:=
      ((point x).2 hp).2.1
     have total:=Finset.sum_le_sum row
     rw[osum,Finset.sum_add_distrib,Finset.sum_sub_distrib,ls,fs] at total
@@ -194,15 +194,15 @@ theorem total {D:ubN} {s:ubh D}
     rw[spatialDegree_algebraMap,(A.uAld B hp Φn).1] at hs
     exact hs
    refine ⟨⟨?_,?_⟩,?_⟩
-   ·have row (x:L) (_:x∈set):
-      0≤score flag t (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
+   .have row (x:L) (_:x∈set):
+      0<=score flag t (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
        (ord x (ext A.layer.next)) (odd x) (ucY D x) (b x)
        (ord x (ext den)) (ord x v) (uwp D x+udQ D x) (ord x (ext R)) (udQ D x):=by
      obtain ⟨J,W,je,we,pt⟩:=vpoint x
      rw[pn]
      exact (((point x).2 hp).2.2 flag t _ J W je we pt).1.1
     have total:=Finset.sum_nonneg row
-    change 0≤score flag t (spatialDegree k-4*(D.n3:ℤ)) (-spatialDegree u) (A.secondPhiPoleDegree B)
+    change 0<=score flag t (spatialDegree k-4*(D.n3:ℤ)) (-spatialDegree u) (A.secondPhiPoleDegree B)
      (D.gj 2).natDegree (spatialDegree B.next) (spatialDegree A.layer.next) z
      ((D.n0+D.n1:ℕ):ℤ) (D.n1:ℤ) (A.layer.den.natDegree:ℤ)
      (t.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)
@@ -211,17 +211,17 @@ theorem total {D:ubN} {s:ubh D}
     have ex:=uCBO D set
     cases t<;>cases flag <;>
      simp only[score,Bool.false_eq_true,ite_true,ite_false,Finset.sum_add_distrib,Finset.sum_sub_distrib,Finset.sum_neg_distrib,
-      ← Finset.mul_sum,vs,us,zs,asum',fs,ls,osum,bs,ds,dv,three,rs] at total ⊢ <;>
+      <- Finset.mul_sum,vs,us,zs,asum',fs,ls,osum,bs,ds,dv,three,rs] at total ⊢ <;>
      linarith only[total,slots,bound,ex]
-   ·have row (x:L) (_:x∈set):
-      0≤ufZ flag t (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
+   .have row (x:L) (_:x∈set):
+      0<=ufZ flag t (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
        (odd x) (ucY D x) (b x)
        (ord x (ext den)) (ord x v) (udQ D x) (ord x (ext R)) (ord x (ext T)):=by
      obtain ⟨J,W,je,we,pt⟩:=vpoint x
      rw[pn]
      exact (((point x).2 hp).2.2 flag t _ J W je we pt).1.2
     have total:=Finset.sum_nonneg row
-    change 0≤ufZ flag t (spatialDegree k-4*(D.n3:ℤ)) (-spatialDegree u) (A.secondPhiPoleDegree B)
+    change 0<=ufZ flag t (spatialDegree k-4*(D.n3:ℤ)) (-spatialDegree u) (A.secondPhiPoleDegree B)
      (D.gj 2).natDegree (spatialDegree B.next) z
      ((D.n0+D.n1:ℕ):ℤ) (D.n1:ℤ) (A.layer.den.natDegree:ℤ)
      (t.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)
@@ -229,19 +229,19 @@ theorem total {D:ubN} {s:ubh D}
      D.n3 (spatialDegree R) (spatialDegree T)
     cases t<;>cases flag <;>
      simp only[ufZ,Bool.false_eq_true,ite_true,ite_false,Finset.sum_add_distrib,Finset.sum_sub_distrib,Finset.sum_neg_distrib,
-      ← Finset.mul_sum,vs,us,zs,asum',fs,ls,osum,bs,ds,dv,three,rs,tsT] at total ⊢ <;>
+      <- Finset.mul_sum,vs,us,zs,asum',fs,ls,osum,bs,ds,dv,three,rs,tsT] at total ⊢ <;>
      first | exact le_rfl | linarith only[total,slots,bound]
-   ·have dw:(∑ x∈set,ord x w)=spatialDegree w:=
+   .have dw:(∑ x∈set,ord x w)=spatialDegree w:=
      ujp w set (Finset.subset_union_left.trans cw) (Finset.subset_union_right.trans cw)
     have row (x:L) (_:x∈set):
-      0≤uey aux t (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
+      0<=uey aux t (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
        (ord x (ext A.layer.next)) (odd x) (ucY D x) (b x)
        (ord x (ext den)) (ord x (ext R)) (udQ D x) (ord x v) (ord x w):=by
      obtain ⟨J,W,je,we,pt⟩:=vpoint x
      rw[pn]
      exact (((point x).2 hp).2.2 flag t _ J W je we pt).2 aux _ (fun ht=>wpoint hp ht x)
     have total:=Finset.sum_nonneg row
-    change 0≤uey aux t (spatialDegree k-4*(D.n3:ℤ)) (-spatialDegree u) (A.secondPhiPoleDegree B)
+    change 0<=uey aux t (spatialDegree k-4*(D.n3:ℤ)) (-spatialDegree u) (A.secondPhiPoleDegree B)
      (D.gj 2).natDegree (spatialDegree B.next) (spatialDegree A.layer.next) z
      ((D.n0+D.n1:ℕ):ℤ) (D.n1:ℤ) (A.layer.den.natDegree:ℤ) (spatialDegree R) (D.n3:ℤ)
      (t.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)
@@ -249,5 +249,5 @@ theorem total {D:ubN} {s:ubh D}
      (uAWv aux ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T))
     cases t<;>cases aux <;>
      simp only[uey,Bool.false_eq_true,ite_true,ite_false,Finset.sum_add_distrib,Finset.sum_sub_distrib,Finset.sum_neg_distrib,
-      ← Finset.mul_sum,vs,us,zs,asum',fs,ls,osum,bs,ds,dv,three,rs,dw] at total ⊢ <;>
+      <- Finset.mul_sum,vs,us,zs,asum',fs,ls,osum,bs,ds,dv,three,rs,dw] at total ⊢ <;>
      first | exact le_rfl | linarith only[total,slots,bound,wcap]

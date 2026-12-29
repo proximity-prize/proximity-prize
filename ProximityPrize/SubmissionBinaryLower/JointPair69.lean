@@ -24,7 +24,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.ucw
 end
 end
-
 section
 set_option maxHeartbeats 5500000
 set_option maxRecDepth 6000
@@ -39,14 +38,13 @@ local notation "emb" => (algebraMap BF64 K)
 attribute [local irreducible] Ndom
 variable {D:ubN} {s:ubh D} {p q:K[X]} {R T:E}
 def uAYe (heightU denZ m:ℤ) : Prop :=
- 4*denZ+8≤heightU ∧
- (116480≤heightU ∨
-  (14*heightU≤68*denZ ∧ 2097152≤18*heightU+4*denZ) ∨
-  (59*heightU≤4194400+52*denZ ∧ 239*heightU≤16777216+196*denZ ∧ 48*m≤2097152+8*denZ+17*heightU ∧
-   (63*heightU≤4194304+268*denZ ∨ 128*m≤4194304+65*heightU+12*denZ) ∧
-   (301*heightU≤20971520+236*denZ ∨ 2560*m≤20971520+1923*heightU+52*denZ)) ∨
-  (heightU≤116480 ∧ 240*m≤2097152+130*heightU+12*denZ))
-
+ 4*denZ+8<=heightU /\
+ (116480<=heightU \/
+  (14*heightU<=68*denZ /\ 2097152<=18*heightU+4*denZ) \/
+  (59*heightU<=4194400+52*denZ /\ 239*heightU<=16777216+196*denZ /\ 48*m<=2097152+8*denZ+17*heightU /\
+   (63*heightU<=4194304+268*denZ \/ 128*m<=4194304+65*heightU+12*denZ) /\
+   (301*heightU<=20971520+236*denZ \/ 2560*m<=20971520+1923*heightU+52*denZ)) \/
+  (heightU<=116480 /\ 240*m<=2097152+130*heightU+12*denZ))
 theorem uCRO (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
   (J e:K[X]) (jn:J≠0) (en:e≠0)
@@ -60,17 +58,17 @@ theorem uCRO (A:NativeAlphaData s p q R T)
   (by decide) (udv emb uvw 3 (by decide) (by decide +kernel)) uBOG
  change S.U.natDegree=U.natDegree at dy
  change B.den.natDegree=4*S.e.natDegree at dz
- change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
+ change ∀ M:ℕ,Witness S M->Mass (A.secondG B) U sites<=(M:ℤ) at bound
  have t:S.U.natDegree=max (16*S.e.natDegree+8) (16*a.natDegree):=f.top
  unfold uAYe
  let v:=S.U.natDegree-16*S.e.natDegree
  constructor
- ·omega
- by_cases big:116480≤S.U.natDegree
- ·left;omega
+ .omega
+ by_cases big:116480<=S.U.natDegree
+ .left;omega
  right
- by_cases lo:2097152≤18*S.U.natDegree+4*B.den.natDegree ∧ 14*S.U.natDegree≤68*B.den.natDegree
- ·left;omega
+ by_cases lo:2097152<=18*S.U.natDegree+4*B.den.natDegree /\ 14*S.U.natDegree<=68*B.den.natDegree
+ .left;omega
  right
  have hd:(linear emb uth).natDegree=131072:=
    udv emb uth 17 (by decide) (by decide +kernel)
@@ -80,12 +78,12 @@ theorem uCRO (A:NativeAlphaData s p q R T)
  let k:=c+2*d
  let u:=2*c+d
  have hv:S.U.natDegree=16*d+v:=by unfold v d;omega
- have cc:max d a.natDegree≤c:=by unfold c d;omega
- have pk:d+u≤c+k:=by unfold u k c;omega
+ have cc:max d a.natDegree<=c:=by unfold c d;omega
+ have pk:d+u<=c+k:=by unfold u k c;omega
  let M:=(131072+S.U.natDegree+k)/3
  have cut:Cut S M:=by
   by_cases uu:u<v
-  ·have ku:k<v:=by unfold u c at uu;unfold k c;omega
+  .have ku:k<v:=by unfold u c at uu;unfold k c;omega
    have hu:v+u<131072:=by unfold u c;omega
    exact f.uDy9 (d:=d) rfl hv hd hn cc 1 u k 3 M (by decide) (by decide)
     pk uu ku hu (.inl le_rfl) (by unfold M;omega) (by unfold k u;omega)
@@ -95,26 +93,26 @@ theorem uCRO (A:NativeAlphaData s p q R T)
  let y:=S.U.natDegree/16
  let k₁:=(4*y+12*d)/8
  let k₀:=(3*y+11*d)/8
- by_cases stop:S.U.natDegree≤M+k₁ ∧ S.U.natDegree≤M+k₀
- ·let j:=Mass (A.secondG B) U sites
-  have axis : 63*(S.U.natDegree:ℤ)≤4194304+268*(B.den.natDegree:ℤ) ∨
-      128*j≤4194304+65*(S.U.natDegree:ℤ)+12*(B.den.natDegree:ℤ):=by
+ by_cases stop:S.U.natDegree<=M+k₁ /\ S.U.natDegree<=M+k₀
+ .let j:=Mass (A.secondG B) U sites
+  have axis : 63*(S.U.natDegree:ℤ)<=4194304+268*(B.den.natDegree:ℤ) \/
+      128*j<=4194304+65*(S.U.natDegree:ℤ)+12*(B.den.natDegree:ℤ):=by
    let kₐ:=(y+3*d)/2
    let uₐ:=y+kₐ-d
    let Wₐ:=(131072+2*S.U.natDegree+kₐ)/4
    by_cases wide:131072+kₐ<2*v
-   ·right
+   .right
     have qa:Cut S Wₐ:=by
      apply f.uDy9 (d:=d) rfl hv hd hn (by simpa only[y,c] using cc) 2 uₐ kₐ 4 Wₐ
-     ·decide
-     ·decide
-     ·unfold uₐ d at *;omega
-     ·unfold uₐ kₐ y d v at *;omega
-     ·unfold kₐ y d v at *;omega
-     ·unfold uₐ kₐ y d v at *;omega
-     ·exact Or.inr wide
-     ·unfold Wₐ;omega
-     ·unfold uₐ kₐ d;omega
+     .decide
+     .decide
+     .unfold uₐ d at *;omega
+     .unfold uₐ kₐ y d v at *;omega
+     .unfold kₐ y d v at *;omega
+     .unfold uₐ kₐ y d v at *;omega
+     .exact Or.inr wide
+     .unfold Wₐ;omega
+     .unfold uₐ kₐ d;omega
     have pay:=bound _ (f.witness qa)
     unfold Wₐ kₐ y d at pay
     unfold j
@@ -122,24 +120,24 @@ theorem uCRO (A:NativeAlphaData s p q R T)
    left
    unfold kₐ y d v at wide
    omega
-  have step : 301*(S.U.natDegree:ℤ)≤20971520+236*(B.den.natDegree:ℤ) ∨
-      2560*j≤20971520+1923*(S.U.natDegree:ℤ)+52*(B.den.natDegree:ℤ):=by
+  have step : 301*(S.U.natDegree:ℤ)<=20971520+236*(B.den.natDegree:ℤ) \/
+      2560*j<=20971520+1923*(S.U.natDegree:ℤ)+52*(B.den.natDegree:ℤ):=by
    let kₐ:=(3*y+13*d)/10
    let Wₐ:=(131072+12*S.U.natDegree+kₐ)/16
    by_cases room:M+kₐ<S.U.natDegree
-   ·right
+   .right
     have wa:Witness S Wₐ:=by
      apply f.u7a hd y (y+kₐ-d) kₐ 12 16 Wₐ
-     ·unfold d;omega
-     ·unfold y;omega
-     ·intro b db div
+     .unfold d;omega
+     .unfold y;omega
+     .intro b db div
       exact uABo f sep (f.witness cut) room db div
-     ·simpa only[y,c] using cc
-     ·unfold Wₐ kₐ y d;omega
-     ·decide
-     ·decide
-     ·unfold Wₐ;omega
-     ·unfold kₐ;omega
+     .simpa only[y,c] using cc
+     .unfold Wₐ kₐ y d;omega
+     .decide
+     .decide
+     .unfold Wₐ;omega
+     .unfold kₐ;omega
     have pay:=bound _ wa
     unfold Wₐ kₐ y d at pay
     unfold j
@@ -154,50 +152,50 @@ theorem uCRO (A:NativeAlphaData s p q R T)
   unfold k₀ y d at stop₀
   left
   exact ⟨by omega,by omega,by omega,dy ▸ axis,dy ▸ step⟩
- have few:max S.e.natDegree a.natDegree≤y:=by unfold y;omega
+ have few:max S.e.natDegree a.natDegree<=y:=by unfold y;omega
  let k₃:=(5*y+11*d)/6
  let M₃:=(131072+k₃+10*S.U.natDegree)/16
  have w₃:Witness S M₃:=by
   apply f.u7a hd y (y+k₃-d) k₃ 10 16 M₃
-  ·unfold d;omega
-  ·unfold y;omega
-  ·intro b db div
-   by_cases short:S.U.natDegree≤M+k₁
-   ·have room:M+k₀<S.U.natDegree:=by omega
+  .unfold d;omega
+  .unfold y;omega
+  .intro b db div
+   by_cases short:S.U.natDegree<=M+k₁
+   .have room:M+k₀<S.U.natDegree:=by omega
     let M₀:=(131072+k₀+10*S.U.natDegree)/14
     have w₀:Witness S M₀:=by
      apply f.u7a hd y (y+k₀-d) k₀ 10 14 M₀
-     ·unfold d;omega
-     ·unfold y;omega
-     ·intro a da ha
+     .unfold d;omega
+     .unfold y;omega
+     .intro a da ha
       exact uABo f sep (f.witness cut) room da ha
-     ·exact few
-     ·unfold M₀ k₀ y d;omega
-     ·decide
-     ·decide
-     ·unfold M₀;omega
-     ·unfold k₀;omega
+     .exact few
+     .unfold M₀ k₀ y d;omega
+     .decide
+     .decide
+     .unfold M₀;omega
+     .unfold k₀;omega
     exact uABo f sep w₀ (by unfold M₀ k₀ k₃ M k c y at *;omega) db div
    let M₁:=(131072+k₁+11*S.U.natDegree)/16
    have w₁:Witness S M₁:=by
     apply f.u7a hd y (y+k₁-d) k₁ 11 16 M₁
-    ·unfold d;omega
-    ·unfold y;omega
-    ·intro a da ha
+    .unfold d;omega
+    .unfold y;omega
+    .intro a da ha
      exact uABo f sep (f.witness cut) (by omega : M+k₁<S.U.natDegree) da ha
-    ·exact few
-    ·unfold M₁ k₁ y;omega
-    ·decide
-    ·decide
-    ·unfold M₁;omega
-    ·unfold k₁;omega
+    .exact few
+    .unfold M₁ k₁ y;omega
+    .decide
+    .decide
+    .unfold M₁;omega
+    .unfold k₁;omega
    exact uABo f sep w₁ (by unfold M₁ k₁ k₃ y;omega) db div
-  ·exact few
-  ·unfold M₃ k₃ y;omega
-  ·decide
-  ·decide
-  ·unfold M₃;omega
-  ·unfold k₃;omega
+  .exact few
+  .unfold M₃ k₃ y;omega
+  .decide
+  .decide
+  .unfold M₃;omega
+  .unfold k₃;omega
  let k₂:=(6*y+10*d)/4
  let M₂:=(131072+k₂+9*S.U.natDegree)/16
  have room:M₃+k₂<S.U.natDegree:=by
@@ -205,19 +203,19 @@ theorem uCRO (A:NativeAlphaData s p q R T)
   omega
  have w₂:Witness S M₂:=by
   apply f.u7a hd y (y+k₂-d) k₂ 9 16 M₂
-  ·unfold d;omega
-  ·unfold y;omega
-  ·intro b db div
+  .unfold d;omega
+  .unfold y;omega
+  .intro b db div
    exact uABo f sep w₃ room db div
-  ·exact few
-  ·unfold M₂ k₂ y;omega
-  ·decide
-  ·decide
-  ·unfold M₂;omega
-  ·unfold k₂;omega
+  .exact few
+  .unfold M₂ k₂ y;omega
+  .decide
+  .decide
+  .unfold M₂;omega
+  .unfold k₂;omega
  let k₄:=2*y+3*d
- by_cases full:S.U.natDegree≤M₂+k₄
- ·left
+ by_cases full:S.U.natDegree<=M₂+k₄
+ .left
   have pay:=bound _ w₂
   unfold M₂ k₂ y d at pay
   unfold M₂ k₄ k₂ y d at full
@@ -226,16 +224,16 @@ theorem uCRO (A:NativeAlphaData s p q R T)
  let M₄:=(131072+k₄+8*S.U.natDegree)/15
  have w₄:Witness S M₄:=by
   apply f.u7a hd y (y+k₄-d) k₄ 8 15 M₄
-  ·unfold d;omega
-  ·unfold y;omega
-  ·intro b db div
+  .unfold d;omega
+  .unfold y;omega
+  .intro b db div
    exact uABo f sep w₂ (by omega : M₂+k₄<S.U.natDegree) db div
-  ·exact few
-  ·unfold M₄ k₄ y;omega
-  ·decide
-  ·decide
-  ·unfold M₄;omega
-  ·unfold k₄;omega
+  .exact few
+  .unfold M₄ k₄ y;omega
+  .decide
+  .decide
+  .unfold M₄;omega
+  .unfold k₄;omega
  have pay:=bound _ w₄
  unfold M₄ k₄ y d at pay
  omega

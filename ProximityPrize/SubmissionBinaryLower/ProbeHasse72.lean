@@ -8,33 +8,33 @@ namespace ProximityPrize.SubmissionBinaryLower.ucG.umB
 open Polynomial ucw ufC
 variable {F:Type} [Field F] [CharP F 2] {S:Source F} {h l p:F[X]}
 theorem uBDe {J e m q:F[X]} (hs:Sparse m) (hz:m.coeff 0=0)
- (eq:J=m*e+q) (bound:e.natDegree≤q.natDegree) (i:ℕ):
- (hasseD i J e).natDegree≤e.natDegree+q.natDegree:=by
- have sm:∀n:ℕ,(m^4).coeff n≠0→∃j,n=2^j:=by
+ (eq:J=m*e+q) (bound:e.natDegree<=q.natDegree) (i:ℕ):
+ (hasseD i J e).natDegree<=e.natDegree+q.natDegree:=by
+ have sm:∀n:ℕ,(m^4).coeff n≠0->∃j,n=2^j:=by
   intro n nz
   by_cases nn:n=0
-  ·subst n
+  .subst n
    obtain ⟨u,hu,h⟩:=uiL m 2 0 nz
    rw[show u=0 by norm_num at hu;omega,hz] at h
    contradiction
   exact (hs.twist 2) n (by omega) nz
- have le:4*(2^0*e.natDegree)≤(q^4).natDegree:=by rw[natDegree_pow];omega
+ have le:4*(2^0*e.natDegree)<=(q^4).natDegree:=by rw[natDegree_pow];omega
  have pow:J^4=m^4*e^4+q^4:=by
   rw[eq,show 4=2^2 by decide,add_pow_char_pow _ _ 2,mul_pow]
  have v:=uAg9 _ J e _ 0 i sm pow le
  rw[natDegree_pow] at v
  omega
 theorem uAqA {s b:ℕ} {a:F} (f:Frame S 256 8192 h l p)
- (sp:Sparse h) (hz:h.coeff 0=0) (pow:s=16∨s=32)
- (pos:1≤b) (lo:(p+C a*(Polynomial.X^s*S.e)).natDegree≤S.e.natDegree+b)
- (i:ℕ): (hasseD i S.J S.e).natDegree≤2*S.e.natDegree+b:=by
+ (sp:Sparse h) (hz:h.coeff 0=0) (pow:s=16\/s=32)
+ (pos:1<=b) (lo:(p+C a*(Polynomial.X^s*S.e)).natDegree<=S.e.natDegree+b)
+ (i:ℕ): (hasseD i S.J S.e).natDegree<=2*S.e.natDegree+b:=by
  let m:=h+C a*Polynomial.X^s
  let q:=p+C a*(Polynomial.X^s*S.e)
  have sm:Sparse m:=by
   apply sp.add
   intro n _ nz
   by_cases g:n=s
-  ·rw[g];rcases pow with rfl|rfl;exact ⟨4,rfl⟩;exact ⟨5,rfl⟩
+  .rw[g];rcases pow with rfl|rfl;exact ⟨4,rfl⟩;exact ⟨5,rfl⟩
   simp[coeff_C_mul,coeff_X_pow,g] at nz
  have mz:m.coeff 0=0:=by
   rw[show m=h+_ from rfl,coeff_add,coeff_C_mul,coeff_X_pow,if_neg (by omega),hz,mul_zero,add_zero]
@@ -42,9 +42,9 @@ theorem uAqA {s b:ℕ} {a:F} (f:Frame S 256 8192 h l p)
   unfold m q
   rw[f.ej]
   linear_combination -CharTwo.add_self_eq_zero (C a*(Polynomial.X^s*S.e))
- by_cases v:S.e.natDegree≤q.natDegree
- ·have hh:=uBDe sm mz eq v i
-  change q.natDegree≤S.e.natDegree+b at lo
+ by_cases v:S.e.natDegree<=q.natDegree
+ .have hh:=uBDe sm mz eq v i
+  change q.natDegree<=S.e.natDegree+b at lo
   omega
  let M:=m+Polynomial.X
  let Q:=q+Polynomial.X*S.e

@@ -11,30 +11,28 @@ set_option linter.unusedVariables false
 set_option linter.unusedSimpArgs false
 structure RulesSp73 (m:Mode53) (P:ℤ) (d:Line53) (u73:ℤ):Prop where
  zero:∀ {k r e w a H c b v i p T u z L xT yT:ℤ},
-  uba k r e w a H 0 c b v i p T u z L xT → ubJ P H → H∣4*(k-r+w) →
-  Zero53 k r e w v i → m.zero H (k-r+w) z L xT yT →
-  0≤d.price k r e w a 0 c b v i p T u z L xT yT 0
+  uba k r e w a H 0 c b v i p T u z L xT -> ubJ P H -> H∣4*(k-r+w) ->
+  Zero53 k r e w v i -> m.zero H (k-r+w) z L xT yT ->
+  0<=d.price k r e w a 0 c b v i p T u z L xT yT 0
  far:∀ {k r e w a H G c b v i p T u z L xT yT sp:ℤ},
-  0≤sp → 2*r-w+2*i-4*v-u≤sp →
-  uba k r e w a H G c b v i p T u z L xT → ubJ P H → H∣4*(k-r+w) →
-  H≤G → i+v≤e → w≤r → (2*G-i≤r∨2*G+a≤w+r) →
-  (4*(k-r+w)≤H∨(4*(k-r+w)=2*H∧0≤L)∨3*H≤4*(k-r+w)) →
-  m.far H (k-r+w) G a k r w i xT yT →
-  0≤d.price k r e w a G c b v i p T u z L xT yT e+u73*sp
+  0<=sp -> 2*r-w+2*i-4*v-u<=sp ->
+  uba k r e w a H G c b v i p T u z L xT -> ubJ P H -> H∣4*(k-r+w) ->
+  H<=G -> i+v<=e -> w<=r -> (2*G-i<=r\/2*G+a<=w+r) ->
+  (4*(k-r+w)<=H\/(4*(k-r+w)=2*H/\0<=L)\/3*H<=4*(k-r+w)) ->
+  m.far H (k-r+w) G a k r w i xT yT ->
+  0<=d.price k r e w a G c b v i p T u z L xT yT e+u73*sp
  near:∀ {k r e w a H G c b v i p T u z L xT yT sp:ℤ},
-  0≤sp → 2*r-w+2*i-4*v-u≤sp →
-  uba k r e w a H G c b v i p T u z L xT → ubJ P H →
-  H≤G → i+v≤e → k=r-w → 3*w≤2*r+3*i-4*v → (v=1 → 2≤r) → 0≤L → -H≤xT →
-  Near m.spec G H a r w i L xT yT → 0≤d.price k r e w a G c b v i p T u z L xT yT e+u73*sp
+  0<=sp -> 2*r-w+2*i-4*v-u<=sp ->
+  uba k r e w a H G c b v i p T u z L xT -> ubJ P H ->
+  H<=G -> i+v<=e -> k=r-w -> 3*w<=2*r+3*i-4*v -> (v=1 -> 2<=r) -> 0<=L -> -H<=xT ->
+  Near m.spec G H a r w i L xT yT -> 0<=d.price k r e w a G c b v i p T u z L xT yT e+u73*sp
  main:∀ {k r e w a H G c b v i p T u z L xT yT sp:ℤ},
-  0≤sp → 2*r-w+2*i-4*v-u≤sp →
-  uba k r e w a H G c b v i p T u z L xT → ubJ P H → H∣4*(k-r+w) →
-  High53 k r e w a H G b v i → m.main H (k-r+w) G L xT yT →
-  0≤d.price k r e w a G c b v i p T u z L xT yT e+u73*sp
-
+  0<=sp -> 2*r-w+2*i-4*v-u<=sp ->
+  uba k r e w a H G c b v i p T u z L xT -> ubJ P H -> H∣4*(k-r+w) ->
+  High53 k r e w a H G b v i -> m.main H (k-r+w) G L xT yT ->
+  0<=d.price k r e w a G c b v i p T u z L xT yT e+u73*sp
 end ProximityPrize.SubmissionBinaryLower.ube.ubf
 end ProofsSpRateF73
-
 section ProofsScoreGUpper70
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
 set_option autoImplicit false
@@ -42,10 +40,10 @@ set_option maxHeartbeats 49000000
 set_option maxRecDepth 7200
 set_option linter.unusedVariables false
 set_option linter.unusedSimpArgs false
-theorem uAQu {P:ℤ} (hp0:128≤P):Rules53 .g P ⟨10000450,350,-9438278,3510745,4290117,-2742769,-2150216,0,121076,50,0,5000000000,-2239049,20,210649,0,155691⟩:=by
+theorem uAQu {P:ℤ} (hp0:128<=P):Rules53 .g P ⟨10000450,350,-9438278,3510745,4290117,-2742769,-2150216,0,121076,50,0,5000000000,-2239049,20,210649,0,155691⟩:=by
  constructor
- ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
-  have hmin:128≤H:=by unfold ubJ at lev;split at lev<;>omega
+ .intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
+  have hmin:128<=H:=by unfold ubJ at lev;split at lev<;>omega
   obtain ⟨⟨m,W,um,I,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩,C,D,j,F,J,s,S,_,_,_,N,Q,_,_,l,_,_,_,_,_⟩:=h.udq
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   have h4:4∣k-r+w:=by have :=dvd_trans h.hd hb0;omega
@@ -53,27 +51,27 @@ theorem uAQu {P:ℤ} (hp0:128≤P):Rules53 .g P ⟨10000450,350,-9438278,3510745
   obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
   change Zero45 _ _ _ _ _ at cost
   rcases cost with ⟨A,B,x,K⟩|⟨A,B⟩|⟨A,B⟩|⟨A,B⟩|⟨A,B⟩
-  ·rcases h.ucJ with ⟨R,E⟩|⟨R,E⟩|⟨R,E,O,U⟩|⟨R,E,O,U⟩|⟨R,E,O,U⟩|⟨R,E,O,U⟩|⟨R,E,O,U⟩
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[C,J,N,l,F,S,D,m,ezr,A,B,K,R]
-   ·obtain d|d:=step53 k (-1)
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[C,J,N,l,S,D,Q,m,I,A,B,K,d]
-    ·rcases h.vCases with V|⟨V,n,A0,B0,C0,o⟩
-     ·obtain f|f:=step53 e 0
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[C,s,l,F,D,Q,I,A,B,K,d,V,f]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[C,J,F,D,Q,m,I,ez,erz,A,B,K,f]
-     ·obtain ⟨ve,vr,vw,_⟩:=hz.hv V
+  .rcases h.ucJ with ⟨R,E⟩|⟨R,E⟩|⟨R,E,O,U⟩|⟨R,E,O,U⟩|⟨R,E,O,U⟩|⟨R,E,O,U⟩|⟨R,E,O,U⟩
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[C,J,N,l,F,S,D,m,ezr,A,B,K,R]
+   .obtain d|d:=step53 k (-1)
+    .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[C,J,N,l,S,D,Q,m,I,A,B,K,d]
+    .rcases h.vCases with V|⟨V,n,A0,B0,C0,o⟩
+     .obtain f|f:=step53 e 0
+      .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[C,s,l,F,D,Q,I,A,B,K,d,V,f]
+      .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[C,J,F,D,Q,m,I,ez,erz,A,B,K,f]
+     .obtain ⟨ve,vr,vw,_⟩:=hz.hv V
       linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[C,s,F,D,Q,A,B,K,E,V,n,o,ve,vr]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[C,J,N,F,S,D,Q,I,ez,A,B,K,E,O]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[C,J,N,F,S,D,Q,I,ez,A,B,K,E,O]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[C,J,N,F,S,D,Q,I,ez,A,B,K,E,O]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[C,J,N,F,S,D,Q,I,ez,A,B,K,E,O]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[C,J,N,F,S,D,Q,I,ez,A,B,K,E,O]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[C,j,J,N,l,F,D,W,I,hmin,erz,hz.hw,A,B]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[C,j,J,N,F,D,W,I,hmin,ez,ezr,hz.hw,A,B]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[C,j,J,N,F,D,W,I,hmin,ez,ezr,hz.hw,A,B]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[C,j,J,N,F,S,D,W,I,hmin,ez,kwz,A,B]
- ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 hg ie hw hf hp cost
-  have hmin:128≤H:=by unfold ubJ at lev;split at lev<;>omega
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[C,J,N,F,S,D,Q,I,ez,A,B,K,E,O]
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[C,J,N,F,S,D,Q,I,ez,A,B,K,E,O]
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[C,J,N,F,S,D,Q,I,ez,A,B,K,E,O]
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[C,J,N,F,S,D,Q,I,ez,A,B,K,E,O]
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[C,J,N,F,S,D,Q,I,ez,A,B,K,E,O]
+  .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[C,j,J,N,l,F,D,W,I,hmin,erz,hz.hw,A,B]
+  .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[C,j,J,N,F,D,W,I,hmin,ez,ezr,hz.hw,A,B]
+  .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[C,j,J,N,F,D,W,I,hmin,ez,ezr,hz.hw,A,B]
+  .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[C,j,J,N,F,S,D,W,I,hmin,ez,kwz,A,B]
+ .intro k r e w a H G c b v i p T u z L xT yT h lev hb0 hg ie hw hf hp cost
+  have hmin:128<=H:=by unfold ubJ at lev;split at lev<;>omega
   obtain ⟨⟨re,F,um,I,x,av,uk,ur,ue,yn,ya,ay,U,rb⟩,W,J,K,O,Q,C0,N,D,_,_,E,_,B0,_,_,_,S,_,_,E0⟩:=h.udq
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   have h4:4∣k-r+w:=by have :=dvd_trans h.hd hb0;omega
@@ -81,78 +79,78 @@ theorem uAQu {P:ℤ} (hp0:128≤P):Rules53 .g P ⟨10000450,350,-9438278,3510745
   obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
   obtain ⟨cost,more⟩:=cost
   rcases cost with ⟨A,B⟩|⟨A,B⟩|⟨A,B,d⟩|⟨A,B,d⟩|⟨A,B⟩
-  ·rcases hf with C|C
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[W,K,D,E,E0,O,N,J,F,I,x,hmin,hg,B,C]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[W,K,D,Q,E,S,O,N,J,F,I,hmin,hg,A,B,C]
-  ·rcases hf with C|C
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[W,K,D,Q,E,O,N,J,F,I,hmin,hg,A,B,C]
-   ·rcases h.far1 hg more A with A0|A0
-    ·obtain f|f:=ubV hwke (by decide) 85
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[D,Q,E,S,B0,N,hmin,hg,A,C,f]
-     ·obtain j|j:=h.byH74 8
-      ·rcases h.bucket hg with R|⟨R,V⟩|⟨R,V⟩|⟨R,V⟩
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[W,K,Q,E,O,N,J,F,I,ie,A,B,f,j,R]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,D,Q,E,S,O,N,J,F,I,hmin,A,B,C,R,V]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,D,Q,E,S,O,N,J,F,I,hmin,A,B,C,R,V]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,D,Q,E,S,O,N,J,F,I,hmin,A,B,C,R,V]
-      ·obtain R|R:=ubV hwke (by decide) 96
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[D,Q,E,S,B0,N,hg,A,C,j,R]
-       ·obtain l|l:=h.byH74 9
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,D,Q,E,S,O,N,J,F,I,U,A,B,C,R,l]
-        ·obtain m|m:=ubV hwke (by decide) 107
-         ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[D,Q,E,S,B0,N,hg,A,C,l,m]
-         ·obtain n|n:=h.byH74 10
-          ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,D,Q,E,S,O,N,J,F,I,U,A,B,C,m,n]
-          ·obtain o|o:=step53 k 78
-           ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[W,K,D,Q,E,S,N,J,F,I,hg,A,B,C,n,o]
-           ·obtain s|s:=h.byH74 11
-            ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,D,E,O,N,J,F,I,av,U,hg,A,B,C,o,s]
-            ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[W,K,D,Q,E,S,O,N,J,F,I,hg,A,B,C,s]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,D,Q,E,S,O,N,J,F,I,U,hmin,A,B,C,A0]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,D,E,O,J,F,I,U,hmin,ef,gr,her,hw,A,d]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,D,C0,O,J,F,I,x,U,hmin,gr,her,hw,A,d]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,D,C0,O,J,F,I,x,U,hmin,gr,her,hw,A,B]
- ·intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
-  have hmin:128≤H:=by unfold ubJ at lev;split at lev<;>omega
+  .rcases hf with C|C
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[W,K,D,E,E0,O,N,J,F,I,x,hmin,hg,B,C]
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[W,K,D,Q,E,S,O,N,J,F,I,hmin,hg,A,B,C]
+  .rcases hf with C|C
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[W,K,D,Q,E,O,N,J,F,I,hmin,hg,A,B,C]
+   .rcases h.far1 hg more A with A0|A0
+    .obtain f|f:=ubV hwke (by decide) 85
+     .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[D,Q,E,S,B0,N,hmin,hg,A,C,f]
+     .obtain j|j:=h.byH74 8
+      .rcases h.bucket hg with R|⟨R,V⟩|⟨R,V⟩|⟨R,V⟩
+       .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[W,K,Q,E,O,N,J,F,I,ie,A,B,f,j,R]
+       .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,D,Q,E,S,O,N,J,F,I,hmin,A,B,C,R,V]
+       .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,D,Q,E,S,O,N,J,F,I,hmin,A,B,C,R,V]
+       .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,D,Q,E,S,O,N,J,F,I,hmin,A,B,C,R,V]
+      .obtain R|R:=ubV hwke (by decide) 96
+       .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[D,Q,E,S,B0,N,hg,A,C,j,R]
+       .obtain l|l:=h.byH74 9
+        .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,D,Q,E,S,O,N,J,F,I,U,A,B,C,R,l]
+        .obtain m|m:=ubV hwke (by decide) 107
+         .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[D,Q,E,S,B0,N,hg,A,C,l,m]
+         .obtain n|n:=h.byH74 10
+          .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,D,Q,E,S,O,N,J,F,I,U,A,B,C,m,n]
+          .obtain o|o:=step53 k 78
+           .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[W,K,D,Q,E,S,N,J,F,I,hg,A,B,C,n,o]
+           .obtain s|s:=h.byH74 11
+            .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,D,E,O,N,J,F,I,av,U,hg,A,B,C,o,s]
+            .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[W,K,D,Q,E,S,O,N,J,F,I,hg,A,B,C,s]
+    .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,D,Q,E,S,O,N,J,F,I,U,hmin,A,B,C,A0]
+  .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,D,E,O,J,F,I,U,hmin,ef,gr,her,hw,A,d]
+  .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,D,C0,O,J,F,I,x,U,hmin,gr,her,hw,A,d]
+  .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,D,C0,O,J,F,I,x,U,hmin,gr,her,hw,A,B]
+ .intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
+  have hmin:128<=H:=by unfold ubJ at lev;split at lev<;>omega
   obtain ⟨⟨f,E,um,F,uv,av,n,ur,ue,yn,ya,ay,j,rb⟩,J,C,_,D,O,_,I,K,_,_,Q,B0,_,_,m,_,d,_,_,_⟩:=h.udq
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v≤r:=by have :=h.q.hv;have :=m;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
+  have rv:2*v<=r:=by have :=h.q.hv;have :=m;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
   obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
   obtain N|N:=h.step hg
-  ·specialize eqn N
+  .specialize eqn N
    simp only[Mode53.spec,ubL,ubM] at eqn
    rcases eqn with ⟨B,R⟩|⟨B,R,S,U⟩|⟨B,R,S,U⟩|⟨B,R,S⟩
-   ·rcases nu with A|A
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[J,K,O,d,D,I,C,E,F,hmin,hg,ie,hk,lmu,B,R,A]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[J,K,O,Q,D,I,C,E,F,hmin,hg,hk,lmu,B,R,A]
-   ·rcases nu with A|A
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[J,K,O,Q,d,D,I,C,E,F,hmin,hg,hk,B,R,U,A]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[J,K,O,Q,D,I,C,E,F,hmin,hg,hk,B,R,U,A]
-   ·rcases nu with A|A
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[J,K,O,Q,d,D,I,C,E,F,hmin,hg,hk,lmu,B,U,A]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[J,K,O,Q,D,I,C,E,F,hmin,hg,hk,lmu,B,U,A]
-   ·obtain A|A:=step53 w 1
-    ·rcases h.vCases with V|⟨V,o,s,x,A0,l⟩
-     ·obtain W|W:=step53 e 0
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[J,m,D,C,E,F,n,hmin,ie,hs,N,B,S,V,W]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[J,D,I,C,f,E,F,hmin,hk,N,B,S,A,V,W]
-     ·have vr:=hv V
+   .rcases nu with A|A
+    .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[J,K,O,d,D,I,C,E,F,hmin,hg,ie,hk,lmu,B,R,A]
+    .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[J,K,O,Q,D,I,C,E,F,hmin,hg,hk,lmu,B,R,A]
+   .rcases nu with A|A
+    .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[J,K,O,Q,d,D,I,C,E,F,hmin,hg,hk,B,R,U,A]
+    .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[J,K,O,Q,D,I,C,E,F,hmin,hg,hk,B,R,U,A]
+   .rcases nu with A|A
+    .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[J,K,O,Q,d,D,I,C,E,F,hmin,hg,hk,lmu,B,U,A]
+    .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[J,K,O,Q,D,I,C,E,F,hmin,hg,hk,lmu,B,U,A]
+   .obtain A|A:=step53 w 1
+    .rcases h.vCases with V|⟨V,o,s,x,A0,l⟩
+     .obtain W|W:=step53 e 0
+      .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[J,m,D,C,E,F,n,hmin,ie,hs,N,B,S,V,W]
+      .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[J,D,I,C,f,E,F,hmin,hk,N,B,S,A,V,W]
+     .have vr:=hv V
       linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[J,K,Q,D,I,C,B0,hmin,hs,N,B,S,V,l,vr]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[J,K,O,Q,D,I,C,E,F,hmin,hk,N,B,S,A]
-  ·have y:=rest (by omega)
+    .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[J,K,O,Q,D,I,C,E,F,hmin,hk,N,B,S,A]
+  .have y:=rest (by omega)
    simp only[Mode53.spec,ubL,ubM] at y
    rcases nu with A|A
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,O,Q,d,D,I,C,E,F,j,hmin,hk,hL,lmu,N,y,A]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,O,Q,D,I,C,f,E,F,j,hmin,hk,lmu,N,y,A]
- ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
-  have hmin:128≤H:=by unfold ubJ at lev;split at lev<;>omega
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,O,Q,d,D,I,C,E,F,j,hmin,hk,hL,lmu,N,y,A]
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,O,Q,D,I,C,f,E,F,j,hmin,hk,lmu,N,y,A]
+ .intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
+  have hmin:128<=H:=by unfold ubJ at lev;split at lev<;>omega
   obtain ⟨⟨re,O,um,E,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩,d,D,K,I,F,_,U,N,_,J0,C,j,E0,_,_,_,l,_,_,_⟩:=h.udq
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   have h4:4∣k-r+w:=by have :=dvd_trans h.hd hb0;omega
   have hwke:2∣k+w-e:=by have:=h.q.hp;omega
   have hg:=high.hi
   have ie:=high.src
-  have hw:r+1≤w:=high.hw
+  have hw:r+1<=w:=high.hw
   obtain ⟨lm,la,lb⟩:=h.peak high
   have g4:16∣G:=dvd_trans h.hd h.hg
   have hgap:4∣w-r-a+2*e:=by have:=h.q.hp;have:=high.eq;omega
@@ -162,61 +160,60 @@ theorem uAQu {P:ℤ} (hp0:128≤P):Rules53 .g P ⟨10000450,350,-9438278,3510745
   have hrp:2∣r-G-e:=by have:=h.q.hp;omega
   obtain ⟨rest,hb2,hb3,one,se⟩:=cost
   rcases h.bucket hg with A|⟨A,S⟩|⟨A,S⟩|⟨A,S⟩
-  ·specialize one A
+  .specialize one A
    simp only[Main,Mode53.spec,ubL,ubM] at one
    rcases one with ⟨J,Q,V,C0⟩|⟨J,Q,V⟩|⟨J,Q,V⟩|⟨J,Q⟩|⟨J,Q,V,C0⟩|⟨J,Q,V⟩|⟨J,Q,V,_⟩|⟨J,Q⟩
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[F,C,l,E0,U,hmin,hg,hw,high.eq,J]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[F,C,l,E0,U,hmin,hg,hw,high.eq,J]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[d,F,C,U,D,O,E,hmin,hg,ie,la,hw,high.eq,J,Q,V]
-   ·obtain B|B:=ubV hgre (by decide) (-44)
-    ·obtain R|R:=h.byH74 8
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[d,K,F,C,I,U,D,O,E,ie,high.eq,A,J,Q,B,R]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[d,K,N,F,C,I,U,D,O,E,hg,la,high.eq,J,Q,R]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[d,K,N,F,C,I,D,O,E,hmin,hg,la,high.eq,J,Q,B]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[d,N,F,C,I,U,D,O,E,hmin,hg,la,high.eq,J,Q,C0]
-   ·obtain B|B:=ubV hrp (by decide) (-20)
-    ·obtain R|R:=h.byH74 8
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[d,K,N,F,C,D,O,E,yn,ya,la,high.eq,A,J,V,B,R]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[d,K,N,F,C,I,U,D,O,E,hg,la,high.eq,J,V,R]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[d,K,F,C,I,U,D,O,E,hmin,hg,ie,J,V,B]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[d,N,F,C,I,D,O,E,hmin,lm,high.eq,high.w2,A,J,Q,V]
-   ·rcases se A J with ⟨eq7,y7⟩|ge8
-    ·try simp only at y7
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[F,C,l,E0,U,hmin,hg,hw,high.eq,J]
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[F,C,l,E0,U,hmin,hg,hw,high.eq,J]
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[d,F,C,U,D,O,E,hmin,hg,ie,la,hw,high.eq,J,Q,V]
+   .obtain B|B:=ubV hgre (by decide) (-44)
+    .obtain R|R:=h.byH74 8
+     .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[d,K,F,C,I,U,D,O,E,ie,high.eq,A,J,Q,B,R]
+     .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[d,K,N,F,C,I,U,D,O,E,hg,la,high.eq,J,Q,R]
+    .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[d,K,N,F,C,I,D,O,E,hmin,hg,la,high.eq,J,Q,B]
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[d,N,F,C,I,U,D,O,E,hmin,hg,la,high.eq,J,Q,C0]
+   .obtain B|B:=ubV hrp (by decide) (-20)
+    .obtain R|R:=h.byH74 8
+     .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[d,K,N,F,C,D,O,E,yn,ya,la,high.eq,A,J,V,B,R]
+     .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[d,K,N,F,C,I,U,D,O,E,hg,la,high.eq,J,V,R]
+    .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[d,K,F,C,I,U,D,O,E,hmin,hg,ie,J,V,B]
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[d,N,F,C,I,D,O,E,hmin,lm,high.eq,high.w2,A,J,Q,V]
+   .rcases se A J with ⟨eq7,y7⟩|ge8
+    .try simp only at y7
      linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[d,K,N,F,C,I,D,O,E,hmin,lm,high.eq,high.w2,A,J,y7]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[d,K,N,F,C,I,D,O,E,hmin,lm,high.eq,high.w2,A,Q,ge8]
-  ·have y:=rest (by omega)
+    .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[d,K,N,F,C,I,D,O,E,hmin,lm,high.eq,high.w2,A,Q,ge8]
+  .have y:=rest (by omega)
    simp only[Mode53.spec,ubL,ubM] at y
    rcases hb2 A with B|⟨B,m⟩|B
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,N,F,C,I,U,D,O,E,hmin,la,high.eq,A,S,y,B]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,F,C,I,U,D,O,E,hmin,la,high.eq,A,S,y,B,m]
-   ·rcases h.ubv high with ⟨R,W⟩|⟨R,W,f,n⟩|⟨R,W,f,n⟩|⟨R,W,f,n,D0⟩|⟨R,W,f,n,D0⟩
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,N,F,C,I,D,av,hmin,lm,high.eq,high.w2,A,S,y,B,R]
-    ·obtain o|o:=ubV hkpe (by decide) 45
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[J0,l,hmin,high.eq,A,B,W,o]
-     ·obtain s|s:=h.byH74 8
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,N,C,I,D,j,E,high.eq,high.w2,A,S,y,B,f,o,s]
-      ·obtain x|x:=ubV hrp (by decide) (-49)
-       ·obtain A0|A0:=h.byH74 9
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,F,C,l,lm,A,x,A0]
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,N,C,l,I,D,j,E,high.eq,high.w2,A,S,y,B,W,A0]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,I,D,j,E,ie,high.eq,high.w2,A,S,y,B,W,f,s,x]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,N,C,I,D,j,E,hmin,lm,high.eq,high.w2,A,S,y,B,W]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,F,C,I,D,j,E,hmin,ie,lm,high.eq,A,S,y,B,W]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,F,C,I,D,j,E,hmin,ie,lm,high.eq,A,S,y,B,W]
-  ·have y:=rest (by omega)
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,N,F,C,I,U,D,O,E,hmin,la,high.eq,A,S,y,B]
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,F,C,I,U,D,O,E,hmin,la,high.eq,A,S,y,B,m]
+   .rcases h.ubv high with ⟨R,W⟩|⟨R,W,f,n⟩|⟨R,W,f,n⟩|⟨R,W,f,n,D0⟩|⟨R,W,f,n,D0⟩
+    .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,N,F,C,I,D,av,hmin,lm,high.eq,high.w2,A,S,y,B,R]
+    .obtain o|o:=ubV hkpe (by decide) 45
+     .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[J0,l,hmin,high.eq,A,B,W,o]
+     .obtain s|s:=h.byH74 8
+      .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,N,C,I,D,j,E,high.eq,high.w2,A,S,y,B,f,o,s]
+      .obtain x|x:=ubV hrp (by decide) (-49)
+       .obtain A0|A0:=h.byH74 9
+        .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,F,C,l,lm,A,x,A0]
+        .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,N,C,l,I,D,j,E,high.eq,high.w2,A,S,y,B,W,A0]
+       .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,I,D,j,E,ie,high.eq,high.w2,A,S,y,B,W,f,s,x]
+    .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,N,C,I,D,j,E,hmin,lm,high.eq,high.w2,A,S,y,B,W]
+    .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,F,C,I,D,j,E,hmin,ie,lm,high.eq,A,S,y,B,W]
+    .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,F,C,I,D,j,E,hmin,ie,lm,high.eq,A,S,y,B,W]
+  .have y:=rest (by omega)
    simp only[Mode53.spec,ubL,ubM] at y
    rcases hb3 A with B|⟨B,m,I0⟩|B
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,N,F,C,I,U,D,O,E,cm,hmin,la,high.eq,A,y,B]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,F,C,I,U,D,O,E,cm,hmin,la,high.eq,A,y,B,m]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,N,F,C,I,D,O,E,cm,hmin,lm,high.eq,high.w2,A,y,B]
-  ·have y:=rest (by omega)
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,N,F,C,I,U,D,O,E,cm,hmin,la,high.eq,A,y,B]
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,F,C,I,U,D,O,E,cm,hmin,la,high.eq,A,y,B,m]
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,N,F,C,I,D,O,E,cm,hmin,lm,high.eq,high.w2,A,y,B]
+  .have y:=rest (by omega)
    simp only[Mode53.spec,ubL,ubM] at y
    linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,N,F,C,I,D,O,E,hmin,lm,la,high.eq,high.w2,A,S,y]
-
-theorem uAYx {P:ℤ} (hp0:128≤P):Rules53 .g P ⟨31204381,15602316,-24569925,5404605,6880958,-12284962,-3327712,0,225234,16163223,0,5000000000,-3652927,20,350285,0,250204⟩:=by
+theorem uAYx {P:ℤ} (hp0:128<=P):Rules53 .g P ⟨31204381,15602316,-24569925,5404605,6880958,-12284962,-3327712,0,225234,16163223,0,5000000000,-3652927,20,350285,0,250204⟩:=by
  constructor
- ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
-  have hmin:128≤H:=by unfold ubJ at lev;split at lev<;>omega
+ .intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
+  have hmin:128<=H:=by unfold ubJ at lev;split at lev<;>omega
   obtain ⟨⟨V,C,W,D,d,f,j,l,m,n,o,s,x,rb⟩,E,F,K,I,R,J,S,_,_,N,_,_,_,_,U,_,_,_,_,_⟩:=h.udq
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   have h4:4∣k-r+w:=by have :=dvd_trans h.hd hb0;omega
@@ -224,13 +221,13 @@ theorem uAYx {P:ℤ} (hp0:128≤P):Rules53 .g P ⟨31204381,15602316,-24569925,5
   obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
   change Zero45 _ _ _ _ _ at cost
   rcases cost with ⟨A,B,Q,O⟩|⟨A,B⟩|⟨A,B⟩|⟨A,B⟩|⟨A,B⟩
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[E,J,R,I,F,C,D,ezr,erz,kz,A,B,O]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[E,K,N,J,U,I,F,C,D,hmin,ezr,erz,A,B]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[E,K,N,J,I,F,C,D,hmin,ezr,erz,hz.hw,A,B]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[E,K,N,J,I,F,C,D,hmin,ezr,erz,hz.hw,A,B]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[E,K,J,I,S,F,C,D,hmin,ez,kz,kwz,A,B]
- ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 hg ie hw hf hp cost
-  have hmin:128≤H:=by unfold ubJ at lev;split at lev<;>omega
+  .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[E,J,R,I,F,C,D,ezr,erz,kz,A,B,O]
+  .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[E,K,N,J,U,I,F,C,D,hmin,ezr,erz,A,B]
+  .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[E,K,N,J,I,F,C,D,hmin,ezr,erz,hz.hw,A,B]
+  .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[E,K,N,J,I,F,C,D,hmin,ezr,erz,hz.hw,A,B]
+  .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[E,K,J,I,S,F,C,D,hmin,ez,kz,kwz,A,B]
+ .intro k r e w a H G c b v i p T u z L xT yT h lev hb0 hg ie hw hf hp cost
+  have hmin:128<=H:=by unfold ubJ at lev;split at lev<;>omega
   obtain ⟨⟨f,D,j,E,N,U,l,m,n,o,s,x,R,rb⟩,S,F,K,I,_,J,Q,_,_,W,_,_,_,_,_,_,_,_,_,d⟩:=h.udq
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   have h4:4∣k-r+w:=by have :=dvd_trans h.hd hb0;omega
@@ -238,52 +235,52 @@ theorem uAYx {P:ℤ} (hp0:128≤P):Rules53 .g P ⟨31204381,15602316,-24569925,5
   obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
   obtain ⟨cost,more⟩:=cost
   rcases cost with ⟨B,C⟩|⟨B,C⟩|⟨B,C,O⟩|⟨B,C,O⟩|⟨B,C⟩
-  ·rcases hf with A|A
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[S,K,J,d,I,Q,F,D,E,N,hmin,hg,ie,C,A]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[S,K,W,J,I,Q,F,D,E,U,hmin,hg,ie,B,C,A]
-  ·rcases hf with A|A
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[S,K,J,I,Q,F,D,E,N,hmin,hg,ie,B,C,A]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[S,K,W,J,I,Q,F,D,E,U,hmin,hg,ie,B,C,A]
-  ·rcases id hp with A|⟨A,V⟩|A
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[hmin,B,A]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[J,I,Q,F,D,E,N,R,hmin,ie,gr,her,B,O,V]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,J,I,F,D,E,N,R,hmin,ie,gr,her,hw,O,A]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,J,I,F,D,E,N,R,hmin,ie,gr,her,hw,B,O]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,J,I,F,D,E,N,R,hmin,ie,gr,her,hw,B,C]
- ·intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
-  have hmin:128≤H:=by unfold ubJ at lev;split at lev<;>omega
+  .rcases hf with A|A
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[S,K,J,d,I,Q,F,D,E,N,hmin,hg,ie,C,A]
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[S,K,W,J,I,Q,F,D,E,U,hmin,hg,ie,B,C,A]
+  .rcases hf with A|A
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[S,K,J,I,Q,F,D,E,N,hmin,hg,ie,B,C,A]
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[S,K,W,J,I,Q,F,D,E,U,hmin,hg,ie,B,C,A]
+  .rcases id hp with A|⟨A,V⟩|A
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[hmin,B,A]
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[J,I,Q,F,D,E,N,R,hmin,ie,gr,her,B,O,V]
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,J,I,F,D,E,N,R,hmin,ie,gr,her,hw,O,A]
+  .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,J,I,F,D,E,N,R,hmin,ie,gr,her,hw,B,O]
+  .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,J,I,F,D,E,N,R,hmin,ie,gr,her,hw,B,C]
+ .intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
+  have hmin:128<=H:=by unfold ubJ at lev;split at lev<;>omega
   obtain ⟨⟨j,C,l,D,R,S,m,n,o,s,x,ay,W,rb⟩,N,E,_,F,_,I,J,_,_,V,_,_,_,_,d,_,f,_,_,_⟩:=h.udq
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v≤r:=by have :=h.q.hv;have :=d;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
+  have rv:2*v<=r:=by have :=h.q.hv;have :=d;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
   obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
   obtain O|O:=h.step hg
-  ·specialize eqn O
+  .specialize eqn O
    simp only[Mode53.spec,ubL,ubM] at eqn
    rcases eqn with ⟨B,K⟩|⟨B,K,U,Q⟩|⟨B,K,U,Q⟩|⟨B,K,U⟩
-   ·rcases nu with A|A
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,V,I,F,J,E,C,D,S,hmin,hg,ie,hs,hL,B,K,A]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,I,F,J,E,C,D,R,hmin,hg,ie,hk,hL,B,K,A]
-   ·rcases nu with A|A
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,V,I,F,J,E,C,D,S,hmin,hg,ie,hs,B,K,Q,A]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,I,F,J,E,C,D,R,hmin,hg,ie,hk,B,K,Q,A]
-   ·rcases nu with A|A
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,V,I,F,J,E,C,D,S,hmin,hg,ie,hs,lmu,B,Q,A]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,I,F,J,E,C,D,R,hmin,hg,ie,hk,lmu,B,Q,A]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,V,I,d,F,J,E,C,D,hmin,hs,rv,O,B,U]
-  ·have y:=rest (by omega)
+   .rcases nu with A|A
+    .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,V,I,F,J,E,C,D,S,hmin,hg,ie,hs,hL,B,K,A]
+    .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,I,F,J,E,C,D,R,hmin,hg,ie,hk,hL,B,K,A]
+   .rcases nu with A|A
+    .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,V,I,F,J,E,C,D,S,hmin,hg,ie,hs,B,K,Q,A]
+    .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,I,F,J,E,C,D,R,hmin,hg,ie,hk,B,K,Q,A]
+   .rcases nu with A|A
+    .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,V,I,F,J,E,C,D,S,hmin,hg,ie,hs,lmu,B,Q,A]
+    .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,I,F,J,E,C,D,R,hmin,hg,ie,hk,lmu,B,Q,A]
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,V,I,d,F,J,E,C,D,hmin,hs,rv,O,B,U]
+  .have y:=rest (by omega)
    simp only[Mode53.spec,ubL,ubM] at y
    rcases nu with A|A
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[I,f,F,J,E,C,D,S,W,hmin,ie,hs,hL,lmu,O,y,A]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[I,F,J,E,C,D,R,W,hmin,ie,hs,rv,lmu,O,y,A]
- ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
-  have hmin:128≤H:=by unfold ubJ at lev;split at lev<;>omega
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[I,f,F,J,E,C,D,S,W,hmin,ie,hs,hL,lmu,O,y,A]
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[I,F,J,E,C,D,R,W,hmin,ie,hs,rv,lmu,O,y,A]
+ .intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
+  have hmin:128<=H:=by unfold ubJ at lev;split at lev<;>omega
   obtain ⟨⟨re,U,um,J,uv,j,uk,ur,ue,yn,ya,ay,cm,rb⟩,O,E,R,F,F0,C,V,G0,_,f,H0,W,I0,_,_,_,C0,_,_,_⟩:=h.udq
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   have h4:4∣k-r+w:=by have :=dvd_trans h.hd hb0;omega
   have hwke:2∣k+w-e:=by have:=h.q.hp;omega
   have hg:=high.hi
   have ie:=high.src
-  have hw:r+1≤w:=high.hw
+  have hw:r+1<=w:=high.hw
   obtain ⟨lm,la,lb⟩:=h.peak high
   have g4:16∣G:=dvd_trans h.hd h.hg
   have hgap:4∣w-r-a+2*e:=by have:=h.q.hp;have:=high.eq;omega
@@ -293,398 +290,57 @@ theorem uAYx {P:ℤ} (hp0:128≤P):Rules53 .g P ⟨31204381,15602316,-24569925,5
   have hrp:2∣r-G-e:=by have:=h.q.hp;omega
   obtain ⟨rest,hb2,hb3,one,se⟩:=cost
   rcases h.bucket hg with A|⟨A,l⟩|⟨A,l⟩|⟨A,l⟩
-  ·specialize one A
+  .specialize one A
    simp only[Main,Mode53.spec,ubL,ubM] at one
    rcases one with ⟨B,N,S,E0⟩|⟨B,N,S⟩|⟨B,N,S⟩|⟨B,N⟩|⟨B,N,S,E0⟩|⟨B,N,S⟩|⟨B,N,S,_⟩|⟨B,N⟩
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[F0,H0,C0,I0,V,hmin,hg,hw,high.eq,B]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[F0,H0,C0,I0,V,hmin,hg,hw,high.eq,B]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,F0,V,E,U,J,j,hmin,hg,ie,la,hw,high.eq,B,N,S]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,R,f,C,F,V,E,U,J,j,hmin,hg,ie,high.eq,B,N]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,f,C,F,V,E,U,J,j,hmin,hg,ie,high.eq,B,N,E0]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,R,f,C,F,V,E,U,J,j,hmin,hg,ie,high.eq,B,S]
-   ·rcases h.ubv high with ⟨D,I⟩|⟨D,I,Q,m⟩|⟨D,I,Q,m⟩|⟨D,I,Q,m,B0⟩|⟨D,I,Q,m,B0⟩
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,C,F,E,uv,hmin,ie,lm,high.eq,high.w2,high.w5,A,B,N,S,D]
-    ·rcases h.vCases with K|⟨K,d,o,s,x,n⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,f,C,F,E,W,J,hmin,high.eq,high.w2,A,B,N,S,I,K]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,C,F,E,W,hmin,ie,high.eq,high.w2,A,B,N,S,K,d,n]
-    ·rcases h.vCases with K|⟨K,d,o,s,x,n⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,C,C0,F,E,W,J,hmin,lm,high.eq,A,B,N,S,I,K]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[G0,C,high.w2,Q,K,d]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,C,F,E,W,J,hmin,ie,lm,high.eq,A,B,N,S,I,Q]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,C,F,E,W,J,hmin,ie,lm,high.eq,A,B,N,S,I,Q]
-   ·rcases se A B with ⟨eq7,y7⟩|ge8
-    ·try simp only at y7
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[F0,H0,C0,I0,V,hmin,hg,hw,high.eq,B]
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[F0,H0,C0,I0,V,hmin,hg,hw,high.eq,B]
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,F0,V,E,U,J,j,hmin,hg,ie,la,hw,high.eq,B,N,S]
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,R,f,C,F,V,E,U,J,j,hmin,hg,ie,high.eq,B,N]
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,f,C,F,V,E,U,J,j,hmin,hg,ie,high.eq,B,N,E0]
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,R,f,C,F,V,E,U,J,j,hmin,hg,ie,high.eq,B,S]
+   .rcases h.ubv high with ⟨D,I⟩|⟨D,I,Q,m⟩|⟨D,I,Q,m⟩|⟨D,I,Q,m,B0⟩|⟨D,I,Q,m,B0⟩
+    .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,C,F,E,uv,hmin,ie,lm,high.eq,high.w2,high.w5,A,B,N,S,D]
+    .rcases h.vCases with K|⟨K,d,o,s,x,n⟩
+     .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,f,C,F,E,W,J,hmin,high.eq,high.w2,A,B,N,S,I,K]
+     .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,C,F,E,W,hmin,ie,high.eq,high.w2,A,B,N,S,K,d,n]
+    .rcases h.vCases with K|⟨K,d,o,s,x,n⟩
+     .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,C,C0,F,E,W,J,hmin,lm,high.eq,A,B,N,S,I,K]
+     .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[G0,C,high.w2,Q,K,d]
+    .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,C,F,E,W,J,hmin,ie,lm,high.eq,A,B,N,S,I,Q]
+    .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,C,F,E,W,J,hmin,ie,lm,high.eq,A,B,N,S,I,Q]
+   .rcases se A B with ⟨eq7,y7⟩|ge8
+    .try simp only at y7
      rcases h.ubv high with ⟨D,I⟩|⟨D,I,Q,m⟩|⟨D,I,Q,m⟩|⟨D,I,Q,m,B0⟩|⟨D,I,Q,m,B0⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,R,C,F,E,uv,hmin,ie,lm,high.eq,high.w2,high.w5,A,B,y7,D]
-     ·rcases h.vCases with K|⟨K,d,o,s,x,n⟩
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,R,f,C,F,E,W,J,hmin,high.eq,high.w2,A,B,y7,I,K]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,R,C,F,E,W,hmin,ie,high.eq,high.w2,A,B,y7,K,d,n]
-     ·rcases h.vCases with K|⟨K,d,o,s,x,n⟩
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,R,C,C0,F,E,W,J,hmin,lm,high.eq,A,B,y7,I,K]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[G0,C,high.w2,Q,K,d]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,R,C,F,E,W,J,hmin,ie,lm,high.eq,A,B,y7,I,Q]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,R,C,F,E,W,J,hmin,ie,lm,high.eq,A,B,y7,I,Q]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,R,C,F,E,U,J,uv,hmin,ie,high.w2,high.w5,A,N,ge8]
-  ·have y:=rest (by omega)
+     .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,R,C,F,E,uv,hmin,ie,lm,high.eq,high.w2,high.w5,A,B,y7,D]
+     .rcases h.vCases with K|⟨K,d,o,s,x,n⟩
+      .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,R,f,C,F,E,W,J,hmin,high.eq,high.w2,A,B,y7,I,K]
+      .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,R,C,F,E,W,hmin,ie,high.eq,high.w2,A,B,y7,K,d,n]
+     .rcases h.vCases with K|⟨K,d,o,s,x,n⟩
+      .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,R,C,C0,F,E,W,J,hmin,lm,high.eq,A,B,y7,I,K]
+      .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[G0,C,high.w2,Q,K,d]
+     .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,R,C,F,E,W,J,hmin,ie,lm,high.eq,A,B,y7,I,Q]
+     .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,R,C,F,E,W,J,hmin,ie,lm,high.eq,A,B,y7,I,Q]
+    .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,R,C,F,E,U,J,uv,hmin,ie,high.w2,high.w5,A,N,ge8]
+  .have y:=rest (by omega)
    simp only[Mode53.spec,ubL,ubM] at y
    rcases hb2 A with D|⟨D,I⟩|D
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,f,C,F,V,E,U,J,j,hmin,ie,high.eq,A,l,y,D]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[f,C,F,V,E,U,J,j,hmin,ie,high.eq,A,l,y,D,I]
-   ·rcases h.vCases with K|⟨K,d,o,s,x,n⟩
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,f,C,F,E,U,J,hmin,lm,high.eq,high.w2,A,l,y,D,K]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,C,F,E,W,hmin,ie,high.eq,high.w2,A,l,y,D,K,d,n]
-  ·have y:=rest (by omega)
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,f,C,F,V,E,U,J,j,hmin,ie,high.eq,A,l,y,D]
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[f,C,F,V,E,U,J,j,hmin,ie,high.eq,A,l,y,D,I]
+   .rcases h.vCases with K|⟨K,d,o,s,x,n⟩
+    .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,f,C,F,E,U,J,hmin,lm,high.eq,high.w2,A,l,y,D,K]
+    .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,C,F,E,W,hmin,ie,high.eq,high.w2,A,l,y,D,K,d,n]
+  .have y:=rest (by omega)
    simp only[Mode53.spec,ubL,ubM] at y
    rcases hb3 A with D|⟨D,I,Q⟩|D
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,f,C,F,V,E,U,J,j,cm,hmin,ie,high.eq,A,y,D]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[C,F,V,E,U,J,j,cm,hmin,ie,lm,high.w2,A,y,D,I]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,C,F,E,U,J,uv,cm,hmin,ie,high.w2,high.w5,A,y,D]
-  ·have y:=rest (by omega)
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,f,C,F,V,E,U,J,j,cm,hmin,ie,high.eq,A,y,D]
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[C,F,V,E,U,J,j,cm,hmin,ie,lm,high.w2,A,y,D,I]
+   .linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,C,F,E,U,J,uv,cm,hmin,ie,high.w2,high.w5,A,y,D]
+  .have y:=rest (by omega)
    simp only[Mode53.spec,ubL,ubM] at y
    linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,f,C,F,V,E,U,J,j,hmin,ie,high.eq,high.w2,A,l,y]
-
-theorem uDBG:Rules53 .g 128 ⟨31203934204,15601968602,-24570021570,5432177391,6852850894,-4430800756,-3337834626,0,300611302,16715818041,0,100000006000,-3691263584,100,363242458,0,248699972⟩:=by
- constructor
- ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨⟨V,C,W,D,Q,d,f,j,l,m,n,o,s,x⟩,E,F,K,I,_,J,S,_,_,N,_,_,_,_,O,_,_,_,U,_⟩:=h.udq
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  change Zero45 _ _ _ _ _ at cost
-  rcases cost with ⟨A,B,R,P⟩|⟨A,B⟩|⟨A,B⟩|⟨A,B⟩|⟨A,B⟩
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[E,N,J,U,I,S,F,C,D,ezr,A,B,P]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[E,K,N,J,O,I,F,C,D,ezr,erz,A,B]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[E,K,N,J,O,I,F,C,D,ezr,erz,A,B]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[E,K,N,J,O,I,F,C,D,ezr,erz,A,B]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[E,K,J,I,F,C,D,Q,ez,kz,kwz,A,B]
- ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 hg ie hw hf hp cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨⟨n,D,o,E,U,s,x,ur,ue,yn,ya,ay,O,rb⟩,j,F,K,I,l,J,N,_,_,R,_,_,_,_,_,_,S,_,_,m⟩:=h.udq
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
-  obtain ⟨cost,more⟩:=cost
-  rcases cost with ⟨A,C⟩|⟨A,C⟩|⟨A,C,V⟩|⟨A,C,V⟩|⟨A,C⟩
-  ·rcases hf with B|B
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,J,m,I,N,F,D,E,U,O,hg,ie,C,B]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,R,J,S,I,N,F,D,E,O,hg,ie,A,C,B]
-  ·rcases hf with B|B
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,J,I,N,F,D,E,U,O,hg,ie,A,C,B]
-   ·rcases h.far1 hg more A with d|d
-    ·obtain W|W:=h.byR74 70
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,J,l,S,I,N,F,D,E,O,hg,A,C,B,W]
-     ·rcases h.bucket hg with P|⟨P,Q⟩|⟨P,Q⟩|⟨P,Q⟩
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[j,K,R,J,I,N,F,D,E,ie,A,C,W,P]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,R,J,S,I,N,F,D,E,ie,A,C,B,P,Q]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,R,J,S,I,N,F,D,E,ie,A,C,B,P,Q]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,R,J,S,I,N,F,D,E,ie,A,C,B,P,Q]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,R,J,S,I,N,F,D,E,O,ie,A,C,B,d]
-  ·rcases id hp with B|⟨B,f⟩|B
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[A,B]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[J,I,N,F,D,E,O,hg,ie,gr,her,A,V,f]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,J,I,F,D,E,U,O,ie,gr,her,hw,V,B]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,J,I,F,D,E,U,O,ie,gr,her,hw,A,V]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[K,J,I,F,D,E,U,O,ie,gr,her,hw,A,C]
- ·intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨⟨j,D,l,E,U,m,n,o,d,s,x,ay,V,rb⟩,N,F,_,I,_,J,K,_,_,Q,_,_,_,_,W,_,S,_,f,_⟩:=h.udq
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v≤r:=by have :=h.q.hv;have :=W;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
-  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
-  obtain O|O:=h.step hg
-  ·specialize eqn O
-   simp only[Mode53.spec,ubL,ubM] at eqn
-   rcases eqn with ⟨B,C⟩|⟨B,C,R,P⟩|⟨B,C,R,P⟩|⟨B,C,R⟩
-   ·rcases nu with A|A
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,Q,J,S,I,K,F,D,E,hg,ie,hk,hL,B,C,A]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,J,I,K,F,D,E,U,hg,ie,hk,hL,B,C,A]
-   ·rcases nu with A|A
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,Q,J,S,I,K,F,D,E,hg,ie,hk,B,C,P,A]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,J,I,K,F,D,E,U,hg,ie,hk,B,C,P,A]
-   ·rcases nu with A|A
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,Q,J,S,I,K,F,D,E,hg,ie,hk,B,C,P,A]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,J,I,K,F,D,E,U,hg,ie,hk,B,C,P,A]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,Q,J,W,I,K,F,D,E,hk,rv,O,B,R]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   rcases nu with A|A
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[Q,J,S,I,K,F,D,E,V,ie,hk,hL,lmu,O,y,A]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[J,f,I,K,F,D,E,d,V,ie,hs,lmu,O,y,A]
- ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨⟨re,d,um,I,uv,l,uk,ur,ue,yn,ya,ay,cm,rb⟩,N,C,R,F,V,O,f,D0,_,j,L0,W,J0,_,_,_,C0,_,_,_⟩:=h.udq
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high
-  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
-  rcases h.bucket hg with E|⟨E,n⟩|⟨E,n⟩|⟨E,n⟩
-  ·specialize one E
-   simp only[Main,Mode53.spec,ubL,ubM] at one
-   rcases one with ⟨B,P,S,K0⟩|⟨B,P,S⟩|⟨B,P,S⟩|⟨B,P⟩|⟨B,P,S,K0⟩|⟨B,P,S⟩|⟨B,P,S,_⟩|⟨B,P⟩
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[V,L0,C0,J0,f,hg,hw,high.eq,B]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[V,L0,C0,J0,f,hg,hw,high.eq,B]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,V,f,C,d,I,l,hg,ie,la,hw,high.eq,B,P,S]
-   ·obtain D|D:=h.byR74 57
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,R,V,f,C,d,I,l,hg,ie,la,high.eq,B,P,D]
-    ·rcases h.ueM high with ⟨A,U⟩|A|⟨A,U,o,s⟩|⟨A,U,o,s⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,R,j,O,F,f,C,l,ie,high.eq,E,B,P,D,A]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,R,j,O,F,C,d,I,ie,high.eq,E,B,P,D,A]
-     ·obtain J|J:=byA74 a 0
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[ay,U,J]
-      ·obtain Q|Q:=step53 r 116
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[V,J0,f,hg,ie,high.eq,B,D,U,Q]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,R,O,F,f,C,W,I,ie,high.eq,E,B,P,U,Q]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[D0,V,L0,J0,f,hg,hw,high.eq,B,o]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,j,O,F,f,C,d,I,l,hg,ie,high.eq,B,P,K0]
-   ·obtain D|D:=step53 r 89
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,R,D0,V,f,C,d,I,l,hg,ie,high.eq,B,S,D]
-    ·rcases h.vCases with A|⟨A,U,o,s,B0,x⟩
-     ·obtain J|J:=step53 a 0
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,R,j,O,F,C,d,I,high.eq,E,B,S,D,A,J]
-      ·obtain Q|Q:=step53 k 83
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,R,V,F,f,C,d,I,ie,E,B,S,D,Q]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,R,j,O,F,C,d,I,high.eq,E,B,S,A,J,Q]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,R,O,F,f,C,W,hg,ie,high.eq,B,S,A,U,x]
-   ·rcases h.ubv high with ⟨D,K⟩|⟨D,K,m,A0⟩|⟨D,K,m,A0⟩|⟨D,K,m,A0,G0⟩|⟨D,K,m,A0,G0⟩
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,O,F,C,uv,l,ie,lm,high.eq,high.w2,E,B,P,S,D]
-    ·obtain A|A:=h.byR74 42
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,D0,V,C0,F,C,W,I,hg,high.eq,high.w2,B,P,S,A]
-     ·rcases h.vCases with J|⟨J,H0,N0,O0,P0,I0⟩
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,j,O,F,C,W,I,high.eq,E,B,P,S,K,A,J]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,O,F,C,W,ie,high.eq,E,B,P,S,A,J,H0,I0]
-    ·rcases h.vCases with A|⟨A,U,o,s,B0,x⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,O,C0,F,C,W,I,lm,high.eq,E,B,P,S,K,A]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[D0,O,high.w2,m,A,U]
-    ·rcases h.vCases with A|⟨A,U,o,s,B0,x⟩
-     ·obtain J|J:=byA74 a 0
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[V,ay,ie,lm,high.eq,K,J]
-      ·obtain Q|Q:=step53 k 106
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,V,F,C,W,I,ya,ie,lm,high.eq,E,B,P,S,J,Q]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,j,O,F,C,W,I,hg,high.eq,B,P,S,K,A,Q]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[ie,high.w2,K,A,U]
-    ·rcases h.vCases with A|⟨A,U,o,s,B0,x⟩
-     ·obtain J|J:=byA74 a 0
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[V,ay,ie,lm,high.eq,K,J]
-      ·obtain Q|Q:=step53 k 106
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,V,F,C,W,I,ya,ie,lm,high.eq,E,B,P,S,J,Q]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,j,O,F,C,W,I,hg,high.eq,B,P,S,K,A,Q]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[ie,high.w2,K,A,U]
-   ·rcases se E B with ⟨eq7,y7⟩|ge8
-    ·simp only at y7
-     rcases h.ubv high with ⟨D,K⟩|⟨D,K,m,A0⟩|⟨D,K,m,A0⟩|⟨D,K,m,A0,G0⟩|⟨D,K,m,A0,G0⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,R,O,F,C,uv,l,ie,lm,high.eq,high.w2,E,B,y7,D]
-     ·obtain A|A:=h.byR74 42
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,R,D0,V,C0,F,C,W,I,hg,high.eq,high.w2,B,y7,A]
-      ·rcases h.vCases with J|⟨J,H0,N0,O0,P0,I0⟩
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,R,j,O,F,C,W,I,high.eq,E,B,y7,K,A,J]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,R,O,F,C,W,ie,high.eq,E,B,y7,A,J,H0,I0]
-     ·rcases h.vCases with A|⟨A,U,o,s,B0,x⟩
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,R,O,C0,F,C,W,I,lm,high.eq,E,B,y7,K,A]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[D0,O,high.w2,m,A,U]
-     ·rcases h.vCases with A|⟨A,U,o,s,B0,x⟩
-      ·obtain J|J:=byA74 a 0
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[V,ay,ie,lm,high.eq,K,J]
-       ·obtain Q|Q:=step53 k 138
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,R,V,F,C,W,I,ya,ie,lm,high.eq,E,B,y7,J,Q]
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,R,j,O,F,C,W,I,hg,high.eq,eq7,y7,K,A,Q]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[ie,high.w2,K,A,U]
-     ·rcases h.vCases with A|⟨A,U,o,s,B0,x⟩
-      ·obtain J|J:=byA74 a 0
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[V,ay,ie,lm,high.eq,K,J]
-       ·obtain Q|Q:=step53 k 138
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,R,V,F,C,W,I,ya,ie,lm,high.eq,E,B,y7,J,Q]
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,R,j,O,F,C,W,I,hg,high.eq,eq7,y7,K,A,Q]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[ie,high.w2,K,A,U]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,R,O,F,C,d,I,l,ie,lm,high.eq,high.w2,E,P,ge8]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   rcases hb2 E with D|⟨D,K⟩|D
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,j,O,F,f,C,d,I,l,ie,high.eq,E,n,y,D]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[j,O,F,f,C,d,I,l,ie,high.eq,E,n,y,D,K]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,O,F,C,d,I,l,ie,lm,high.eq,high.w2,E,n,y,D]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   rcases hb3 E with D|⟨D,K,m⟩|D
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,j,O,F,f,C,d,I,l,ie,high.eq,E,n,y,D]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[j,O,F,f,C,d,I,l,ie,lm,E,n,y,D,K]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,O,F,C,d,I,l,ie,lm,high.eq,high.w2,E,n,y,D]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,j,O,C0,F,C,d,I,ie,lm,la,high.w2,E,n,y]
-
-theorem uDBH:Rules53 .g 256 ⟨31203934204,15601968602,-24570021570,5381490481,6903537804,-12285012285,-3338924790,0,230528927,8084015582,0,100000006000,-3639736110,16012,350090408,0,248820053⟩:=by
- constructor
- ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨⟨S,C,U,D,V,W,d,f,j,l,m,n,o,s⟩,E,F,K,I,N,J,Q,_,_,_,_,_,_,_,O,_,_,_,_,_⟩:=h.udq
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  change Zero45 _ _ _ _ _ at cost
-  rcases cost with ⟨A,B,R,P⟩|⟨A,B⟩|⟨A,B⟩|⟨A,B⟩|⟨A,B⟩
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[E,J,N,I,Q,F,C,D,ezr,erz,A,B,P]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[E,K,J,N,O,I,F,C,D,ezr,erz,A,B]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[E,K,J,N,O,I,F,C,D,ezr,erz,A,B]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[E,K,J,N,O,I,F,C,D,ezr,erz,A,B]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[E,K,J,I,Q,F,C,D,ez,kz,kwz,A,B]
- ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 hg ie hw hf hp cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨⟨W,D,d,E,F,S,f,j,l,m,n,o,I,s⟩,_,J,P,K,_,N,R,O,_,_,_,_,_,_,_,_,_,_,_,V⟩:=h.udq
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
-  obtain ⟨cost,more⟩:=cost
-  rcases cost with ⟨B,C⟩|⟨B,C⟩|⟨B,C,Q⟩|⟨B,C,Q⟩|⟨B,C⟩
-  ·rcases hf with A|A
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[P,O,N,V,K,R,J,D,E,F,I,hg,C,A]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[P,O,N,K,R,J,D,E,F,S,I,hg,B,C,A]
-  ·rcases hf with A|A
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[P,O,N,K,R,J,D,E,F,I,hg,B,C,A]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[P,O,N,K,R,J,D,E,F,S,I,hg,B,C,A]
-  ·rcases id hp with A|⟨A,U⟩|A
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[B,A]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[O,N,K,R,J,D,E,F,I,gr,her,B,Q,U]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[P,O,N,K,J,D,E,F,I,gr,her,hw,Q,A]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[P,O,N,K,J,D,E,F,I,gr,her,hw,B,Q]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[P,O,N,K,J,D,E,F,I,gr,her,hw,B,C]
- ·intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨⟨re,I,um,J,O,U,uk,ur,j,yn,ya,ay,W,rb⟩,P,D,_,E,_,F,K,N,_,_,_,s,_,_,f,_,_,_,x,_⟩:=h.udq
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v≤r:=by have :=h.q.hv;have :=f;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
-  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
-  obtain Q|Q:=h.step hg
-  ·specialize eqn Q
-   simp only[Mode53.spec,ubL,ubM] at eqn
-   rcases eqn with ⟨B,C⟩|⟨B,C,S,R⟩|⟨B,C,S,R⟩|⟨B,C,S⟩
-   ·rcases nu with A|A
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[P,N,F,E,K,D,I,J,O,U,hg,hk,hL,B,C,A]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[P,N,F,E,K,D,I,J,O,hg,hk,hL,B,C,A]
-   ·rcases nu with A|A
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[P,N,F,E,K,D,I,J,O,U,hg,hk,B,C,R,A]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[P,N,F,E,K,D,I,J,O,hg,hk,B,C,R,A]
-   ·rcases nu with A|A
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[P,N,F,E,K,D,I,J,O,U,hg,hk,B,C,R,A]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[P,N,F,E,K,D,I,J,O,hg,hk,B,C,R,A]
-   ·rcases h.vCases with A|⟨A,l,m,n,o,d⟩
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[P,F,f,x,E,D,I,J,j,hk,Q,B,S,A]
-    ·have vr:=hv A
-     obtain V|V:=h.byR74 0
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,vr,V]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[P,F,E,K,D,s,ie,hk,Q,B,S,A,d,V]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   rcases nu with A|A
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,F,E,K,D,I,J,O,U,W,hk,hL,lmu,Q,y,A]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,F,E,K,D,I,J,O,W,hs,rv,lmu,Q,y,A]
- ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨⟨re,l,um,O,n,av,uk,ur,ue,yn,ya,ay,cm,rb⟩,R,E,Q,I,G0,K,s,N,_,D0,B0,V,J0,_,_,_,x,_,_,_⟩:=h.udq
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high
-  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
-  rcases h.bucket hg with B|⟨B,d⟩|⟨B,d⟩|⟨B,d⟩
-  ·specialize one B
-   simp only[Main,Mode53.spec,ubL,ubM] at one
-   rcases one with ⟨F,S,W,H0⟩|⟨F,S,W⟩|⟨F,S,W⟩|⟨F,S⟩|⟨F,S,W,H0⟩|⟨F,S,W⟩|⟨F,S,W,_⟩|⟨F,S⟩
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[G0,B0,x,J0,s,hg,hw,high.eq,F]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[G0,B0,x,J0,s,hg,hw,high.eq,F]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,G0,B0,s,E,l,O,hg,ie,la,hw,high.eq,F,S,W]
-   ·obtain C|C:=h.byR74 115
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,Q,N,K,I,E,l,O,av,hg,la,high.eq,F,S,C]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,Q,K,I,s,E,l,O,n,ie,B,F,S,C]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,N,K,I,s,E,l,O,n,av,hg,high.eq,F,S,H0]
-   ·obtain C|C:=step53 r 180
-    ·rcases h.vCases with A|⟨A,J,U,f,m,j⟩
-     ·obtain D|D:=h.byR74 89
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,Q,N,G0,x,J0,E,l,O,hg,la,high.eq,F,W,D]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,Q,D0,K,I,s,E,l,O,B,F,W,A,D]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[hg,high.eq,F,C,J,f]
-    ·rcases h.vCases with A|⟨A,J,U,f,m,j⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,Q,N,K,I,s,E,l,O,B,F,W,C,A]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,Q,N,K,I,E,V,high.eq,B,F,W,C,A,J,j]
-   ·rcases h.ubv high with ⟨C,P⟩|⟨C,P,o,A0⟩|⟨C,P,o,A0⟩|⟨C,P,o,A0,E0⟩|⟨C,P,o,A0,E0⟩
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,N,K,B0,I,E,n,high.w2,high.w5,B,F,S,W,C]
-    ·rcases h.vCases with A|⟨A,J,U,f,m,j⟩
-     ·obtain D|D:=step53 k 213
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,x,I,E,V,O,lm,high.eq,high.w2,B,F,S,W,A,D]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,N,K,x,I,E,V,O,high.eq,B,F,S,W,A,D]
-     ·obtain D|D:=h.byR74 85
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,B0,hg,high.eq,high.w2,A,J,D]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,K,I,E,V,ie,high.eq,B,F,S,W,A,J,j,D]
-    ·rcases h.vCases with A|⟨A,J,U,f,m,j⟩
-     ·obtain D|D:=step53 k 213
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,lm,high.eq,B,F,P,A,D]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,N,K,x,I,E,V,O,high.eq,B,F,S,W,A,D]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,K,high.w2,o,A,J]
-    ·rcases h.vCases with A|⟨A,J,U,f,m,j⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,D0,I,E,V,O,ie,lm,high.eq,B,F,S,W,P,A]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[ie,high.w2,P,A,J]
-    ·rcases h.vCases with A|⟨A,J,U,f,m,j⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,D0,I,E,V,O,ie,lm,high.eq,B,F,S,W,P,A]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[ie,high.w2,P,A,J]
-   ·rcases se B F with ⟨eq7,y7⟩|ge8
-    ·simp only at y7
-     rcases h.ubv high with ⟨C,P⟩|⟨C,P,o,A0⟩|⟨C,P,o,A0⟩|⟨C,P,o,A0,E0⟩|⟨C,P,o,A0,E0⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,Q,N,K,B0,I,E,n,high.w2,high.w5,B,F,y7,C]
-     ·rcases h.vCases with A|⟨A,J,U,f,m,j⟩
-      ·obtain D|D:=step53 k 277
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,Q,x,I,E,V,O,lm,high.eq,high.w2,B,F,y7,A,D]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,Q,N,K,x,I,E,V,O,high.eq,B,eq7,y7,A,D]
-      ·obtain D|D:=h.byR74 85
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,B0,hg,high.eq,high.w2,A,J,D]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,Q,K,I,E,V,ie,high.eq,B,F,y7,A,J,j,D]
-     ·rcases h.vCases with A|⟨A,J,U,f,m,j⟩
-      ·obtain D|D:=step53 k 277
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,lm,high.eq,B,F,P,A,D]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,Q,N,K,x,I,E,V,O,high.eq,B,eq7,y7,A,D]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,K,high.w2,o,A,J]
-     ·rcases h.vCases with A|⟨A,J,U,f,m,j⟩
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,Q,D0,I,E,V,O,ie,lm,high.eq,B,F,y7,P,A]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[ie,high.w2,P,A,J]
-     ·rcases h.vCases with A|⟨A,J,U,f,m,j⟩
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,Q,D0,I,E,V,O,ie,lm,high.eq,B,F,y7,P,A]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[ie,high.w2,P,A,J]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[R,Q,N,K,I,E,l,O,n,high.w2,high.w5,B,S,ge8]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   rcases hb2 B with C|⟨C,P⟩|C
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[Q,N,K,I,s,E,l,O,n,av,high.eq,B,d,y,C]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,K,I,s,E,l,O,n,av,high.eq,B,d,y,C,P]
-   ·rcases h.ubv high with ⟨A,J⟩|⟨A,J,U,f⟩|⟨A,J,U,f⟩|⟨A,J,U,f,m⟩|⟨A,J,U,f,m⟩
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[Q,N,K,B0,I,E,n,high.w2,high.w5,B,d,y,C,A]
-    ·rcases h.vCases with D|⟨D,F0,K0,L0,M0,I0⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[Q,K,I,E,V,O,yn,ya,lm,high.eq,B,d,y,C,U,D]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[Q,N,K,I,E,V,high.eq,high.w2,B,d,y,C,D,F0,I0]
-    ·rcases h.vCases with D|⟨D,F0,K0,L0,M0,I0⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[Q,N,K,x,I,E,V,O,lm,high.eq,B,d,y,C,D]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,K,high.w2,U,D,F0]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[Q,K,I,E,V,O,ie,lm,high.eq,B,d,y,C,J,U]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[Q,K,I,E,V,O,ie,lm,high.eq,B,d,y,C,J,U]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   rcases hb3 B with C|⟨C,P,o⟩|C
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[Q,N,K,I,s,E,l,O,n,av,high.eq,B,d,y,C]
-   ·rcases h.vCases with A|⟨A,J,U,f,m,j⟩
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,K,I,E,l,O,lm,la,high.eq,B,d,y,C,P,A]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[N,K,I,E,V,high.eq,high.w2,B,d,y,C,P,A,J,j]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[Q,N,K,I,E,l,O,n,high.w2,high.w5,B,d,y,C]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[Q,N,K,I,s,E,l,O,n,av,high.eq,high.w2,B,d,y]
 end ProximityPrize.SubmissionBinaryLower.ube.ubf
 end ProofsScoreGUpper70
-
 section ZCert76Sec
 set_option maxHeartbeats 12000000
 set_option maxRecDepth 8000
@@ -700,19 +356,17 @@ structure ZRow where
   p : Nat
   n : Nat
   r : Nat
-/-- Base-`B` polynomial encoding of a coefficient function `f : Nat → Int`,
-    recording its encoded integer value `v = ∑ f j * B^j` and coefficient bound `m`. -/
-inductive Fits (B : Int) : (Nat → Int) → Int → Nat → Prop where
+inductive Fits (B : Int) : (Nat -> Int) -> Int -> Nat -> Prop where
   | done {m : Nat} : Fits B (fun _ => 0) 0 m
-  | step {f : Nat → Int} {v : Int} {m : Nat} (c : Int) :
-      Fits B f v m → |c| ≤ (m : Int) →
+  | step {f : Nat -> Int} {v : Int} {m : Nat} (c : Int) :
+      Fits B f v m -> |c| <= (m : Int) ->
       Fits B (fun j => match j with | 0 => c | j + 1 => f j) (c + B * v) m
-theorem Fits.weaken {B : Int} {f : Nat → Int} {v : Int} {m₁ m₂ : Nat}
-    (hf : Fits B f v m₁) (hle : m₁ ≤ m₂) : Fits B f v m₂ := by
+theorem Fits.weaken {B : Int} {f : Nat -> Int} {v : Int} {m₁ m₂ : Nat}
+    (hf : Fits B f v m₁) (hle : m₁ <= m₂) : Fits B f v m₂ := by
   induction hf with
   | done => exact .done
   | step c _ hc ih => exact .step c (ih hle) (le_trans hc (Int.ofNat_le.mpr hle))
-theorem Fits.add {B : Int} {f₁ f₂ : Nat → Int} {v₁ v₂ : Int} {m₁ m₂ : Nat}
+theorem Fits.add {B : Int} {f₁ f₂ : Nat -> Int} {v₁ v₂ : Int} {m₁ m₂ : Nat}
     (h₁ : Fits B f₁ v₁ m₁) (h₂ : Fits B f₂ v₂ m₂) :
     Fits B (fun j => f₁ j + f₂ j) (v₁ + v₂) (m₁ + m₂) := by
   induction h₁ generalizing f₂ v₂ m₂ with
@@ -732,10 +386,10 @@ theorem Fits.add {B : Int} {f₁ f₂ : Nat → Int} {v₁ v₂ : Int} {m₁ m�
       have hval : (c₁ + B * v₁') + (c₂ + B * v₂') = (c₁ + c₂) + B * (v₁' + v₂') := by ring
       rw [hval]
       refine .step (c₁ + c₂) (ih hf₂) ?_
-      calc |c₁ + c₂| ≤ |c₁| + |c₂| := abs_add_le c₁ c₂
-        _ ≤ (m₁' : Int) + (m₂ : Int) := add_le_add hc₁ hc₂
+      calc |c₁ + c₂| <= |c₁| + |c₂| := abs_add_le c₁ c₂
+        _ <= (m₁' : Int) + (m₂ : Int) := add_le_add hc₁ hc₂
         _ = ((m₁' + m₂ : Nat) : Int) := by push_cast; rfl
-theorem Fits.scale {B : Int} {f : Nat → Int} {v : Int} {m : Nat} (k : Nat)
+theorem Fits.scale {B : Int} {f : Nat -> Int} {v : Int} {m : Nat} (k : Nat)
     (hf : Fits B f v m) : Fits B (fun j => (k : Int) * f j) ((k : Int) * v) (k * m) := by
   induction hf with
   | done =>
@@ -752,21 +406,21 @@ theorem Fits.scale {B : Int} {f : Nat → Int} {v : Int} {m : Nat} (k : Nat)
     rw [abs_mul, abs_of_nonneg (Int.natCast_nonneg k)]
     have := mul_le_mul_of_nonneg_left hc (Int.natCast_nonneg k)
     simpa [Nat.cast_mul] using this
-def evalEnv : List Int → (Nat → Int) → Int
+def evalEnv : List Int -> (Nat -> Int) -> Int
   | [], _ => 0
   | x :: xs, f => f 0 * x + evalEnv xs (fun j => f (j + 1))
 theorem evalEnv_zero (env : List Int) : evalEnv env (fun _ => 0) = 0 := by
   induction env with
   | nil => rfl
   | cons x xs ih => simp [evalEnv, ih]
-theorem evalEnv_add (env : List Int) (f₁ f₂ : Nat → Int) :
+theorem evalEnv_add (env : List Int) (f₁ f₂ : Nat -> Int) :
     evalEnv env (fun j => f₁ j + f₂ j) = evalEnv env f₁ + evalEnv env f₂ := by
   induction env generalizing f₁ f₂ with
   | nil => simp [evalEnv]
   | cons x xs ih =>
     simp only [evalEnv, ih]
     ring
-theorem evalEnv_scale (env : List Int) (k : Int) (f : Nat → Int) :
+theorem evalEnv_scale (env : List Int) (k : Int) (f : Nat -> Int) :
     evalEnv env (fun j => k * f j) = k * evalEnv env f := by
   induction env generalizing f with
   | nil => simp [evalEnv]
@@ -774,9 +428,9 @@ theorem evalEnv_scale (env : List Int) (k : Int) (f : Nat → Int) :
     simp only [evalEnv, ih]
     ring
 def ZValid (env : List Int) (row : ZRow) : Prop :=
-  ∃ f : Nat → Int,
-    Fits (B80 : Int) f ((row.p : Int) - (row.n : Int)) row.r ∧
-    evalEnv env f ≤ 0
+  ∃ f : Nat -> Int,
+    Fits (B80 : Int) f ((row.p : Int) - (row.n : Int)) row.r /\
+    evalEnv env f <= 0
 theorem ZValid_zero (env : List Int) : ZValid env ⟨0, 0, 0⟩ :=
   ⟨fun _ => 0, by simpa using (Fits.done (B := (B80 : Int)) (m := 0)), by simp [evalEnv_zero]⟩
 theorem ZValid_addScale {env : List Int} {acc row : ZRow} {w : Nat}
@@ -785,18 +439,18 @@ theorem ZValid_addScale {env : List Int} {acc row : ZRow} {w : Nat}
   obtain ⟨fa, hfa, hea⟩ := ha
   obtain ⟨fr, hfr, her⟩ := hr
   refine ⟨fun j => fa j + (w : Int) * fr j, ?_, ?_⟩
-  · have hcomb := hfa.add (hfr.scale w)
+  . have hcomb := hfa.add (hfr.scale w)
     have hv : ((acc.p : Int) - (acc.n : Int)) + (w : Int) * ((row.p : Int) - (row.n : Int)) =
         ((Nat.add acc.p (Nat.mul w row.p) : Nat) : Int) - ((Nat.add acc.n (Nat.mul w row.n) : Nat) : Int) := by
       simp only [Nat.add_eq, Nat.mul_eq, Nat.cast_add, Nat.cast_mul]; ring
     rw [hv] at hcomb
     exact hcomb
-  · rw [evalEnv_add, evalEnv_scale]
+  . rw [evalEnv_add, evalEnv_scale]
     exact add_nonpos hea (mul_nonpos_of_nonneg_of_nonpos (Int.natCast_nonneg w) her)
-def NNEnv : List Int → Nat → Prop
+def NNEnv : List Int -> Nat -> Prop
   | [], _ => True
-  | x :: xs, mask => (Nat.land mask 1 = 1 → 0 ≤ x) ∧ NNEnv xs (Nat.shiftRight mask 1)
-def checkTail (m : Nat) : Nat → Nat → Nat → Bool
+  | x :: xs, mask => (Nat.land mask 1 = 1 -> 0 <= x) /\ NNEnv xs (Nat.shiftRight mask 1)
+def checkTail (m : Nat) : Nat -> Nat -> Nat -> Bool
   | 0, _, D => Nat.beq D 0
   | Nat.succ fuel, nnMask, D =>
     let d := Nat.land D M80
@@ -804,11 +458,6 @@ def checkTail (m : Nat) : Nat → Nat → Nat → Bool
       (Nat.beq d 0) (Nat.ble d m)
     @Bool.casesOn (fun _ => Bool) ok false
       (checkTail m fuel (Nat.shiftRight nnMask 1) (Nat.shiftRight D SH))
-/-- Top-level nonneg-slack contradiction test on `(vp, vn, m)`:
-    1) `2 * m < B80`
-    2) `vn ≤ vp`
-    3) limb 0 of `D = vp - vn` satisfies `1 ≤ d₀ ≤ m`
-    4) remaining limbs satisfy `checkTail m nVars (nnMask >>> 1) (D >>> SH) = true`! -/
 def checkContra (nVars nnMask vp vn m : Nat) : Bool :=
   @Bool.casesOn (fun _ => Bool) (Nat.ble (Nat.add (Nat.mul 2 m) 1) B80) false
     (@Bool.casesOn (fun _ => Bool) (Nat.ble vn vp) false
@@ -833,14 +482,14 @@ private theorem dvd_small_zero {x : Int} (hd : (B80 : Int) ∣ x) (hs : |x| < (B
   by_contra hne
   have hda : (B80 : Int) ∣ |x| := by
     rcases abs_choice x with h | h <;> rw [h]
-    · exact hd
-    · exact dvd_neg.mpr hd
+    . exact hd
+    . exact dvd_neg.mpr hd
   have hle := Int.le_of_dvd (abs_pos.mpr hne) hda
   linarith
-private theorem fits_zero_eq {f : Nat → Int} {m : Nat}
+private theorem fits_zero_eq {f : Nat -> Int} {m : Nat}
     (hf : Fits (B80 : Int) f 0 m) (hm : (m : Int) < (B80 : Int)) :
     ∀ j, f j = 0 := by
-  have aux : ∀ {f : Nat → Int} {v : Int} {m : Nat}, Fits (B80 : Int) f v m → (m : Int) < (B80 : Int) → v = 0 → ∀ j, f j = 0 := by
+  have aux : ∀ {f : Nat -> Int} {v : Int} {m : Nat}, Fits (B80 : Int) f v m -> (m : Int) < (B80 : Int) -> v = 0 -> ∀ j, f j = 0 := by
     intro f v m h
     induction h with
     | done => intro _ _ _; rfl
@@ -855,12 +504,12 @@ private theorem fits_zero_eq {f : Nat → Int} {m : Nat}
       | succ j => exact ih hm' hv' j
   exact aux hf hm rfl
 private theorem checkTail_sound :
-    ∀ (fuel : Nat) (env : List Int) (nnMask D m : Nat) (f : Nat → Int),
-      Fits (B80 : Int) f (D : Int) m →
-      2 * (m : Int) < (B80 : Int) →
-      NNEnv env nnMask →
-      checkTail m fuel nnMask D = true →
-      0 ≤ evalEnv env f
+    ∀ (fuel : Nat) (env : List Int) (nnMask D m : Nat) (f : Nat -> Int),
+      Fits (B80 : Int) f (D : Int) m ->
+      2 * (m : Int) < (B80 : Int) ->
+      NNEnv env nnMask ->
+      checkTail m fuel nnMask D = true ->
+      0 <= evalEnv env f
   | 0, env, _, D, m, f, hf, hm, _, hchk => by
     have hD : D = 0 := Nat.eq_of_beq_eq_true hchk
     subst hD
@@ -905,7 +554,7 @@ private theorem checkTail_sound :
       | false => rw [hdm] at hchk; cases hchk
       | true =>
         rw [hdm] at hchk; dsimp only at hchk
-        have hd_le : D % B80 ≤ m := Nat.le_of_ble_eq_true hdm
+        have hd_le : D % B80 <= m := Nat.le_of_ble_eq_true hdm
         generalize hv_eq : (D : Int) = v at hf
         cases hf with
         | done =>
@@ -914,9 +563,9 @@ private theorem checkTail_sound :
           have hveq : c + (B80 : Int) * v' = ((D % B80 : Nat) : Int) + (B80 : Int) * ((D / B80 : Nat) : Int) := by
             linarith
           have habs : |((D % B80 : Nat) : Int) - c| < (B80 : Int) := by
-            have h1 : |((D % B80 : Nat) : Int)| ≤ (m : Int) := by
+            have h1 : |((D % B80 : Nat) : Int)| <= (m : Int) := by
               rw [abs_of_nonneg (Int.natCast_nonneg _)]; exact Int.ofNat_le.mpr hd_le
-            have h2 : |((D % B80 : Nat) : Int) - c| ≤ |((D % B80 : Nat) : Int)| + |c| := abs_sub _ _
+            have h2 : |((D % B80 : Nat) : Int) - c| <= |((D % B80 : Nat) : Int)| + |c| := abs_sub _ _
             linarith
           have hdiff : ((D % B80 : Nat) : Int) - c = 0 :=
             dvd_small_zero ⟨v' - ((D / B80 : Nat) : Int), by linarith⟩ habs
@@ -928,7 +577,7 @@ private theorem checkTail_sound :
           cases env with
           | nil => simp [evalEnv]
           | cons x xs =>
-            have hx0 : 0 ≤ x := hnn.1 (Nat.eq_of_beq_eq_true hbit)
+            have hx0 : 0 <= x := hnn.1 (Nat.eq_of_beq_eq_true hbit)
             have htail := checkTail_sound fuel xs (Nat.shiftRight nnMask 1) (D / B80) m f' hf' hm hnn.2 hchk
             simp only [evalEnv, hc_eq]
             exact add_nonneg (mul_nonneg (Int.natCast_nonneg _) hx0) htail
@@ -949,7 +598,7 @@ theorem checkContra_sound {xs : List Int} {nVars nnMask : Nat} {acc : ZRow}
         have hle := Nat.le_of_ble_eq_true hm_ok
         simp only [Nat.add_eq, Nat.mul_eq] at hle
         omega
-      have hnp : acc.n ≤ acc.p := Nat.le_of_ble_eq_true hvp
+      have hnp : acc.n <= acc.p := Nat.le_of_ble_eq_true hvp
       set D := Nat.sub acc.p acc.n
       have hD_eq : ((acc.p : Int) - (acc.n : Int)) = (D : Int) := by
         dsimp [D]; omega
@@ -962,8 +611,8 @@ theorem checkContra_sound {xs : List Int} {nVars nnMask : Nat} {acc : ZRow}
         | false => rw [hdm] at hchk; cases hchk
         | true =>
           rw [hdm] at hchk; dsimp only at hchk
-          have hd_ge : 1 ≤ D % B80 := Nat.le_of_ble_eq_true hd1
-          have hd_le : D % B80 ≤ acc.r := Nat.le_of_ble_eq_true hdm
+          have hd_ge : 1 <= D % B80 := Nat.le_of_ble_eq_true hd1
+          have hd_le : D % B80 <= acc.r := Nat.le_of_ble_eq_true hdm
           obtain ⟨f, hf, heval⟩ := hvalid
           rw [hD_eq] at hf
           have hdiv_eq : (D : Int) = ((D % B80 : Nat) : Int) + (B80 : Int) * ((D / B80 : Nat) : Int) := by
@@ -977,9 +626,9 @@ theorem checkContra_sound {xs : List Int} {nVars nnMask : Nat} {acc : ZRow}
             have hveq : c + (B80 : Int) * v' = ((D % B80 : Nat) : Int) + (B80 : Int) * ((D / B80 : Nat) : Int) := by
               linarith
             have habs : |((D % B80 : Nat) : Int) - c| < (B80 : Int) := by
-              have h1 : |((D % B80 : Nat) : Int)| ≤ (acc.r : Int) := by
+              have h1 : |((D % B80 : Nat) : Int)| <= (acc.r : Int) := by
                 rw [abs_of_nonneg (Int.natCast_nonneg _)]; exact Int.ofNat_le.mpr hd_le
-              have h2 : |((D % B80 : Nat) : Int) - c| ≤ |((D % B80 : Nat) : Int)| + |c| := abs_sub _ _
+              have h2 : |((D % B80 : Nat) : Int) - c| <= |((D % B80 : Nat) : Int)| + |c| := abs_sub _ _
               linarith
             have hdiff : ((D % B80 : Nat) : Int) - c = 0 :=
               dvd_small_zero ⟨v' - ((D / B80 : Nat) : Int), by linarith⟩ habs
@@ -990,13 +639,13 @@ theorem checkContra_sound {xs : List Int} {nVars nnMask : Nat} {acc : ZRow}
             rw [hv'] at hf'
             have htail := checkTail_sound nVars xs (Nat.shiftRight nnMask 1) (D / B80) acc.r f' hf' hm_lt hnn hchk
             simp only [evalEnv, hc_eq, mul_one] at heval
-            have heval' : ((D % B80 : Nat) : Int) + evalEnv xs f' ≤ 0 := heval
+            have heval' : ((D % B80 : Nat) : Int) + evalEnv xs f' <= 0 := heval
             omega
-def dropZ : Nat → List ZRow → List ZRow
+def dropZ : Nat -> List ZRow -> List ZRow
   | 0, rs => rs
   | Nat.succ _, [] => []
   | Nat.succ k, _ :: rs => dropZ k rs
-def runLeafAux (nVars nnMask : Nat) : Nat → List ZRow → Nat → ZRow → Bool
+def runLeafAux (nVars nnMask : Nat) : Nat -> List ZRow -> Nat -> ZRow -> Bool
   | 0, _, _, acc => checkContra nVars nnMask acc.p acc.n acc.r
   | Nat.succ fuel, ctx, wpack, acc =>
     @Bool.casesOn (fun _ => Bool) (Nat.beq wpack 0)
@@ -1012,18 +661,18 @@ def runLeafAux (nVars nnMask : Nat) : Nat → List ZRow → Nat → ZRow → Boo
       (checkContra nVars nnMask acc.p acc.n acc.r)
 def runLeaf (nVars nnMask : Nat) (ctx : List ZRow) (wpack : Nat) : Bool :=
   runLeafAux nVars nnMask 32 ctx wpack ⟨0, 0, 0⟩
-def AllZ (env : List Int) : List ZRow → Prop
+def AllZ (env : List Int) : List ZRow -> Prop
   | [] => True
-  | r :: rs => ZValid env r ∧ AllZ env rs
-theorem AllZ_drop {env : List Int} : ∀ (k : Nat) (rs : List ZRow), AllZ env rs → AllZ env (dropZ k rs)
+  | r :: rs => ZValid env r /\ AllZ env rs
+theorem AllZ_drop {env : List Int} : ∀ (k : Nat) (rs : List ZRow), AllZ env rs -> AllZ env (dropZ k rs)
   | 0, _, h => h
   | Nat.succ _, [], _ => True.intro
   | Nat.succ k, _ :: rs, ⟨_, hrs⟩ => AllZ_drop k rs hrs
 theorem runLeafAux_sound {xs : List Int} {nVars nnMask : Nat} :
     ∀ (fuel : Nat) (ctx : List ZRow) (wpack : Nat) (acc : ZRow),
-      AllZ (1 :: xs) ctx → ZValid (1 :: xs) acc →
-      NNEnv xs (Nat.shiftRight nnMask 1) →
-      runLeafAux nVars nnMask fuel ctx wpack acc = true → False
+      AllZ (1 :: xs) ctx -> ZValid (1 :: xs) acc ->
+      NNEnv xs (Nat.shiftRight nnMask 1) ->
+      runLeafAux nVars nnMask fuel ctx wpack acc = true -> False
   | 0, _, _, acc, _, hacc, hnn, hok => by
     unfold runLeafAux at hok
     exact checkContra_sound hacc hnn hok
@@ -1047,6 +696,145 @@ theorem runLeaf_sound {xs : List Int} {nVars nnMask : Nat} {ctx : List ZRow} {wp
     (hctx : AllZ (1 :: xs) ctx) (hnn : NNEnv xs (Nat.shiftRight nnMask 1))
     (hok : runLeaf nVars nnMask ctx wpack = true) : False :=
   runLeafAux_sound 32 ctx wpack ⟨0, 0, 0⟩ hctx (ZValid_zero _) hnn hok
+theorem ZValid_comb {env : List Int} {acc row : ZRow} {m1 m2 : Nat}
+    (ha : ZValid env acc) (hr : ZValid env row) :
+    ZValid env ⟨Nat.add (Nat.mul m1 acc.p) (Nat.mul m2 row.p),
+                Nat.add (Nat.mul m1 acc.n) (Nat.mul m2 row.n),
+                Nat.add (Nat.mul m1 acc.r) (Nat.mul m2 row.r)⟩ := by
+  obtain ⟨fa, hfa, hea⟩ := ha
+  obtain ⟨fr, hfr, her⟩ := hr
+  refine ⟨fun j => (m1 : Int) * fa j + (m2 : Int) * fr j, ?_, ?_⟩
+  . have hcomb := (hfa.scale m1).add (hfr.scale m2)
+    have hv : (m1 : Int) * ((acc.p : Int) - (acc.n : Int)) + (m2 : Int) * ((row.p : Int) - (row.n : Int)) =
+        ((Nat.add (Nat.mul m1 acc.p) (Nat.mul m2 row.p) : Nat) : Int) -
+        ((Nat.add (Nat.mul m1 acc.n) (Nat.mul m2 row.n) : Nat) : Int) := by
+      simp only [Nat.add_eq, Nat.mul_eq, Nat.cast_add, Nat.cast_mul]; ring
+    rw [hv] at hcomb; exact hcomb
+  . rw [evalEnv_add, evalEnv_scale, evalEnv_scale]
+    exact add_nonpos (mul_nonpos_of_nonneg_of_nonpos (Int.natCast_nonneg m1) hea)
+      (mul_nonpos_of_nonneg_of_nonpos (Int.natCast_nonneg m2) her)
+def getZ (i : Nat) (ctx : List ZRow) : ZRow :=
+  @List.casesOn ZRow (fun _ => ZRow) (dropZ i ctx) ⟨0, 0, 0⟩ (fun r _ => r)
+theorem getZ_valid {env : List Int} (i : Nat) (ctx : List ZRow) (hctx : AllZ env ctx) :
+    ZValid env (getZ i ctx) := by
+  unfold getZ
+  have hd := AllZ_drop i ctx hctx
+  cases h : dropZ i ctx with
+  | nil => exact ZValid_zero env
+  | cons r rs => rw [h] at hd; exact hd.1
+def gcdP : Nat -> Nat -> Nat -> Nat
+  | 0, a, _ => a
+  | Nat.succ k, a, b => @Bool.casesOn (fun _ => Nat) (Nat.beq b 0) (gcdP k b (Nat.mod a b)) a
+def combAB (acc row : ZRow) (a b : Nat) : ZRow :=
+  @Bool.casesOn (fun _ => ZRow) (Nat.beq b 1)
+    (let g := gcdP 24 b (Nat.mod a b)
+     let m1 := Nat.div b g
+     let m2 := Nat.div a g
+     ⟨Nat.add (Nat.mul m1 acc.p) (Nat.mul m2 row.p),
+      Nat.add (Nat.mul m1 acc.n) (Nat.mul m2 row.n),
+      Nat.add (Nat.mul m1 acc.r) (Nat.mul m2 row.r)⟩)
+    ⟨Nat.add acc.p (Nat.mul a row.p),
+     Nat.add acc.n (Nat.mul a row.n),
+     Nat.add acc.r (Nat.mul a row.r)⟩
+theorem combAB_valid {env : List Int} {acc row : ZRow} {a b : Nat}
+    (ha : ZValid env acc) (hr : ZValid env row) : ZValid env (combAB acc row a b) := by
+  unfold combAB
+  cases Nat.beq b 1 with
+  | false => exact ZValid_comb ha hr
+  | true => exact ZValid_addScale ha hr
+def peel1StepAux (acc row : ZRow) (ap an rp rn : Nat) : ZRow :=
+  @Bool.casesOn (fun _ => ZRow) (Nat.ble ap an)
+    (@Bool.casesOn (fun _ => ZRow) (Nat.ble rn rp) (combAB acc row (Nat.sub ap an) (Nat.sub rn rp)) acc)
+    (@Bool.casesOn (fun _ => ZRow) (Nat.ble an ap)
+      (@Bool.casesOn (fun _ => ZRow) (Nat.ble rp rn) (combAB acc row (Nat.sub an ap) (Nat.sub rp rn)) acc)
+      acc)
+theorem peel1StepAux_valid {env : List Int} {acc row : ZRow} {ap an rp rn : Nat}
+    (ha : ZValid env acc) (hr : ZValid env row) : ZValid env (peel1StepAux acc row ap an rp rn) := by
+  unfold peel1StepAux
+  cases Nat.ble ap an with
+  | false =>
+    cases Nat.ble rn rp with
+    | false => exact combAB_valid ha hr
+    | true => exact ha
+  | true =>
+    cases Nat.ble an ap with
+    | false =>
+      cases Nat.ble rp rn with
+      | false => exact combAB_valid ha hr
+      | true => exact ha
+    | true => exact ha
+def peel1Step (acc row : ZRow) (v : Nat) : ZRow :=
+  let sh := Nat.mul v SH
+  peel1StepAux acc row
+    (Nat.land (Nat.shiftRight acc.p sh) M80) (Nat.land (Nat.shiftRight acc.n sh) M80)
+    (Nat.land (Nat.shiftRight row.p sh) M80) (Nat.land (Nat.shiftRight row.n sh) M80)
+theorem peel1Step_valid {env : List Int} {acc row : ZRow} {v : Nat}
+    (ha : ZValid env acc) (hr : ZValid env row) : ZValid env (peel1Step acc row v) :=
+  peel1StepAux_valid ha hr
+def runSeedAux : Nat -> List ZRow -> Nat -> ZRow -> ZRow
+  | 0, _, _, acc => acc
+  | Nat.succ fuel, ctx, wpack, acc =>
+    @Bool.casesOn (fun _ => ZRow) (Nat.beq wpack 0)
+      (let skip := Nat.land wpack 63
+       let nb := Nat.land (Nat.shiftRight wpack 6) 15
+       let bits := @Bool.casesOn (fun _ => Nat) (Nat.beq nb 15) (Nat.mul (Nat.add nb 1) 4) 128
+       let rest0 := Nat.shiftRight wpack 10
+       let w := Nat.land rest0 (Nat.sub (Nat.shiftLeft 1 bits) 1)
+       let rest := Nat.shiftRight rest0 bits
+       @List.casesOn ZRow (fun _ => ZRow) (dropZ skip ctx) acc fun row tail =>
+         runSeedAux fuel tail rest
+           ⟨Nat.add acc.p (Nat.mul w row.p), Nat.add acc.n (Nat.mul w row.n), Nat.add acc.r (Nat.mul w row.r)⟩)
+      acc
+theorem runSeedAux_valid {env : List Int} :
+    ∀ (fuel : Nat) (ctx : List ZRow) (wpack : Nat) (acc : ZRow),
+      AllZ env ctx -> ZValid env acc -> ZValid env (runSeedAux fuel ctx wpack acc)
+  | 0, _, _, _, _, hacc => hacc
+  | Nat.succ fuel, ctx, wpack, acc, hctx, hacc => by
+    unfold runSeedAux
+    cases Nat.beq wpack 0 with
+    | true => exact hacc
+    | false =>
+      dsimp only
+      have hdrop := AllZ_drop (Nat.land wpack 63) ctx hctx
+      generalize dropZ (Nat.land wpack 63) ctx = dl at hdrop ⊢
+      cases dl with
+      | nil => exact hacc
+      | cons row tail => exact runSeedAux_valid fuel tail _ _ hdrop.2 (ZValid_addScale hacc hdrop.1)
+def runPeelAux (nVars nnMask : Nat) : Nat -> List ZRow -> Nat -> ZRow -> Bool
+  | 0, _, _, acc => checkContra nVars nnMask acc.p acc.n acc.r
+  | Nat.succ fuel, ctx, pp, acc =>
+    @Bool.casesOn (fun _ => Bool) (Nat.beq pp 0)
+      (let rIdx := Nat.land pp 63
+       let vIdx := Nat.land (Nat.shiftRight pp 6) 31
+       let rest := Nat.shiftRight pp 11
+       runPeelAux nVars nnMask fuel ctx rest (peel1Step acc (getZ rIdx ctx) vIdx))
+      (checkContra nVars nnMask acc.p acc.n acc.r)
+theorem runPeelAux_sound {xs : List Int} {nVars nnMask : Nat} :
+    ∀ (fuel : Nat) (ctx : List ZRow) (pp : Nat) (acc : ZRow),
+      AllZ (1 :: xs) ctx -> ZValid (1 :: xs) acc ->
+      NNEnv xs (Nat.shiftRight nnMask 1) ->
+      runPeelAux nVars nnMask fuel ctx pp acc = true -> False
+  | 0, _, _, acc, _, hacc, hnn, hok => by
+    unfold runPeelAux at hok; exact checkContra_sound hacc hnn hok
+  | Nat.succ fuel, ctx, pp, acc, hctx, hacc, hnn, hok => by
+    unfold runPeelAux at hok
+    cases hz : Nat.beq pp 0 with
+    | true => rw [hz] at hok; dsimp only at hok; exact checkContra_sound hacc hnn hok
+    | false =>
+      rw [hz] at hok; dsimp only at hok
+      exact runPeelAux_sound fuel ctx _ _ hctx (peel1Step_valid hacc (getZ_valid _ ctx hctx)) hnn hok
+def runPeel1 (nVars nnMask : Nat) (ctx : List ZRow) (code : Nat) : Bool :=
+  runPeelAux nVars nnMask 32 ctx (Nat.shiftRight code 6) (getZ (Nat.land code 63) ctx)
+theorem runPeel1_sound {xs : List Int} {nVars nnMask : Nat} {ctx : List ZRow} {code : Nat}
+    (hctx : AllZ (1 :: xs) ctx) (hnn : NNEnv xs (Nat.shiftRight nnMask 1))
+    (hok : runPeel1 nVars nnMask ctx code = true) : False :=
+  runPeelAux_sound 32 ctx _ _ hctx (getZ_valid _ ctx hctx) hnn hok
+def runPeel2 (nVars nnMask : Nat) (ctx : List ZRow) (sp pp : Nat) : Bool :=
+  runPeelAux nVars nnMask 32 ctx pp (runSeedAux 16 ctx sp ⟨0, 0, 0⟩)
+theorem runPeel2_sound {xs : List Int} {nVars nnMask : Nat} {ctx : List ZRow} {sp pp : Nat}
+    (hctx : AllZ (1 :: xs) ctx) (hnn : NNEnv xs (Nat.shiftRight nnMask 1))
+    (hok : runPeel2 nVars nnMask ctx sp pp = true) : False :=
+  runPeelAux_sound 32 ctx pp _ hctx (runSeedAux_valid 16 ctx sp ⟨0, 0, 0⟩ hctx (ZValid_zero _)) hnn hok
 def addTerm (acc : ZRow) (idx : Nat) (c : Int) : ZRow :=
   let sh := Nat.mul idx SH
   @Int.casesOn (fun _ => ZRow) c
@@ -1055,11 +843,11 @@ def addTerm (acc : ZRow) (idx : Nat) (c : Int) : ZRow :=
 def mkRow (ts : List (Nat × Int)) : ZRow :=
   @List.rec (Nat × Int) (fun _ => ZRow) ⟨0, 0, 0⟩
     (fun t _ ih => addTerm ih t.1 t.2) ts
-def evalAt : List Int → Nat → Int
+def evalAt : List Int -> Nat -> Int
   | [], _ => 0
   | x :: _, 0 => x
   | _ :: xs, Nat.succ j => evalAt xs j
-def termsVal (env : List Int) : List (Nat × Int) → Int
+def termsVal (env : List Int) : List (Nat × Int) -> Int
   | [] => 0
   | (idx, c) :: ts => c * evalAt env idx + termsVal env ts
 private theorem fits_basis (idx : Nat) (c : Int) :
@@ -1090,10 +878,10 @@ private theorem shiftLeft_mul_SH (k idx : Nat) :
     ((Nat.shiftLeft k (Nat.mul idx SH) : Nat) : Int) = (k : Int) * (B80 : Int) ^ idx := by
   have h1 : B80 = 2 ^ SH := by decide
   change ((k <<< (idx * SH) : Nat) : Int) = (k : Int) * (B80 : Int) ^ idx
-  rw [Nat.shiftLeft_eq, h1, Nat.cast_mul, Nat.cast_pow, Nat.cast_pow, ← pow_mul, mul_comm SH idx]
+  rw [Nat.shiftLeft_eq, h1, Nat.cast_mul, Nat.cast_pow, Nat.cast_pow, <- pow_mul, mul_comm SH idx]
 private theorem fits_mkRow (env : List Int) (ts : List (Nat × Int)) :
-    ∃ f : Nat → Int,
-      Fits (B80 : Int) f (((mkRow ts).p : Int) - ((mkRow ts).n : Int)) (mkRow ts).r ∧
+    ∃ f : Nat -> Int,
+      Fits (B80 : Int) f (((mkRow ts).p : Int) - ((mkRow ts).n : Int)) (mkRow ts).r /\
       evalEnv env f = termsVal env ts := by
   induction ts with
   | nil =>
@@ -1102,7 +890,7 @@ private theorem fits_mkRow (env : List Int) (ts : List (Nat × Int)) :
     rcases t with ⟨idx, c⟩
     obtain ⟨f, hf, hev⟩ := ih
     refine ⟨fun j => f j + (if j = idx then c else 0), ?_, ?_⟩
-    · have hcomb := hf.add (fits_basis idx c)
+    . have hcomb := hf.add (fits_basis idx c)
       change Fits (B80 : Int) _ _ _ at hcomb
       have heq : mkRow ((idx, c) :: ts) = addTerm (mkRow ts) idx c := rfl
       rw [heq]
@@ -1126,15 +914,12 @@ private theorem fits_mkRow (env : List Int) (ts : List (Nat × Int)) :
           rw [hneg, Nat.add_eq, Nat.cast_add, shiftLeft_mul_SH]; ring
         rw [hv] at hcomb
         exact hcomb
-    · rw [evalEnv_add, hev, evalEnv_basis, termsVal]; ring
-theorem mkRow_valid {env : List Int} {ts : List (Nat × Int)} (h : termsVal env ts ≤ 0) :
+    . rw [evalEnv_add, hev, evalEnv_basis, termsVal]; ring
+theorem mkRow_valid {env : List Int} {ts : List (Nat × Int)} (h : termsVal env ts <= 0) :
     ZValid env (mkRow ts) := by
   obtain ⟨f, hf, hev⟩ := fits_mkRow env ts
   exact ⟨f, hf, by rw [hev]; exact h⟩
-def zzDec (n : Nat) : Int :=
-  @Bool.casesOn (fun _ => Int) (Nat.beq (Nat.land n 1) 0)
-    (Int.negSucc (Nat.shiftRight n 1))
-    (Int.ofNat (Nat.shiftRight n 1))
+private abbrev _mv := @mkRow_valid
 end Core
 end ProximityPrize.SubmissionBinaryLower.ZCert76
 namespace ProximityPrize.SubmissionBinaryLower.ZCert76
@@ -1144,14 +929,14 @@ set_option maxHeartbeats 8000000
 set_option maxRecDepth 8000
 inductive ZTree where
   | L (w : Nat) : ZTree
+  | P (c : Nat) : ZTree
+  | Q (s p : Nat) : ZTree
   | B2 (op : Nat) (t : Int) (a b : ZTree) : ZTree
   | B3 (op : Nat) (t : Int) (a b c : ZTree) : ZTree
   | B4 (op : Nat) (a b c d : ZTree) : ZTree
   | B5 (op : Nat) (a b c d e : ZTree) : ZTree
   | B7 (op : Nat) (a b c d e f g : ZTree) : ZTree
   | B8 (op : Nat) (a b c d e f g h : ZTree) : ZTree
-/-- Non-negative variable mask for the 15 base variables (indices 1..15):
-    k(1) and w(4) are FREE (0); r(2),e(3),a(5),ae(6),H(7),G(8),c(9),b(10),v(11),i(12),p(13),T(14),u(15) are NONNEG (1). -/
 def NN_EVEN : Nat := 0b1111111111101100
 def r_hH   : ZRow := mkRow [(0, 16), (7, -1)]
 def r_he2  : ZRow := mkRow [(0, -1), (3, 1)]
@@ -1263,92 +1048,161 @@ def r_z67_3b: ZRow := mkRow [(0, -76), (1, 40), (4, 20), (5, -10), (3, 30), (12,
 def r_z67_4 : ZRow := mkRow [(0, -76), (1, 40), (4, -20), (5, 30), (3, 50), (12, -42), (2, -60), (13, -2)]
 def r_z67_5 : ZRow := mkRow [(0, -456), (1, 240), (4, 120), (5, -40), (3, 200), (12, -272), (2, -160), (13, -12)]
 def r_z67_6 : ZRow := mkRow [(0, -892), (1, 480), (4, 160), (5, -40), (3, 400), (12, -504), (2, -320), (13, -24)]
-def r_ubv_a : ZRow := mkRow [(2, -2), (4, 1), (3, -1), (5, 1)]                       -- 0 ≤ 2r-w+e-a
-def r_ubv_b : ZRow := mkRow [(0, -1), (3, 2), (11, 1), (12, -2), (2, -2), (4, 1), (5, 1)] -- 3e+v-2i ≤ 2r-w+1+e-a
+def r_ubv_a : ZRow := mkRow [(2, -2), (4, 1), (3, -1), (5, 1)]
+def r_ubv_b : ZRow := mkRow [(0, -1), (3, 2), (11, 1), (12, -2), (2, -2), (4, 1), (5, 1)]
 def r_ubv_c : ZRow := mkRow [(0, -51), (1, 40), (4, 0), (5, 10), (3, 0), (12, -42), (2, -40), (13, -2)]
-def r_ubv_d : ZRow := mkRow [(0, 2), (3, -3), (11, -1), (12, 2)]                     -- 2 ≤ 3e+v-2i
-def r_ubv_e : ZRow := mkRow [(0, 1), (2, 2), (4, -1), (3, -2), (5, -1), (11, -1), (12, 2)] -- 2r-w+1+e-a ≤ 3e+v-2i
+def r_ubv_d : ZRow := mkRow [(0, 2), (3, -3), (11, -1), (12, 2)]
+def r_ubv_e : ZRow := mkRow [(0, 1), (2, 2), (4, -1), (3, -2), (5, -1), (11, -1), (12, 2)]
 def r_ubv_f : ZRow := mkRow [(0, -31), (1, 40), (4, -20), (5, -10), (3, -40), (12, -2), (11, -20), (13, -2)]
-def r_ubv_g : ZRow := mkRow [(0, 1), (2, 2), (4, -1), (3, 1), (5, -1)]               -- 2r-w+1+e-a ≤ 0
-def r_ubv_h : ZRow := mkRow [(0, -1), (3, 3), (11, 1), (12, -2)]                     -- 3e+v-2i ≤ 1
+def r_ubv_g : ZRow := mkRow [(0, 1), (2, 2), (4, -1), (3, 1), (5, -1)]
+def r_ubv_h : ZRow := mkRow [(0, -1), (3, 3), (11, 1), (12, -2)]
 def r_ubv_i : ZRow := mkRow [(0, -25), (1, 40), (4, -20), (5, 5), (3, 40), (12, -21), (13, -1)]
 def r_ueM_c : ZRow := mkRow [(0, -41), (1, 40), (5, 10), (12, -42), (2, -40), (13, -2)]
 def r_ueM_f : ZRow := mkRow [(0, -21), (1, 40), (4, -20), (5, -10), (3, -40), (12, -2), (11, -20), (13, -2)]
+def r_a_le0  : ZRow := mkRow [(5, 1)]
+def r_a_ge1  : ZRow := mkRow [(0, 1), (5, -1)]
+def r_e_ge2  : ZRow := mkRow [(0, 2), (3, -1)]
+def r_e_le1  : ZRow := mkRow [(0, -1), (3, 1)]
+def r_i_ge1  : ZRow := mkRow [(0, 1), (12, -1)]
+def r_i0     : ZRow := mkRow [(12, 1)]
+def r_l2_rw  : ZRow := mkRow [(5, 1), (2, -2), (4, 1)]
+def r_l2_lt  : ZRow := mkRow [(0, 1), (2, 2), (4, -1), (5, -1)]
+def r_l2_pay : ZRow := mkRow [(0, -152), (1, 80), (4, 5), (5, 40), (13, -4), (2, -90)]
+private theorem litH_a0 {k r e w a H G c b v i p T u z L xT : Int}
+    (h : uba k r e w a H G c b v i p T u z L xT) (q : High53 k r e w a H G b v i) :
+    (2 <= T /\ 40 * k - 20 * w + 5 * a + 5 * e - 18 * T + 10 * u <= p) \/
+    (1 <= a) \/
+    (T <= 0 /\ a <= 0 /\ 3 * e + v - 2 * i <= 2 * r - w + 1 + e - a /\
+      5 * (8 * k - 4 * w + a + e) + 15 * e - 42 * i - 21 - 15 * a - 20 * (2 * r - w + 1 + e - a) <= 2 * p) \/
+    (T <= 0 /\ a <= 0 /\ 2 * r - w + 1 + e - a <= 3 * e + v - 2 * i /\
+      5 * (8 * k - 4 * w + a + e) + 15 * e - 42 * i - 21 - 15 * a - 20 * (3 * e + v - 2 * i) <= 2 * p) := by
+  rcases h.fix with t | ⟨t, _, g⟩
+  . right
+    by_cases ha : 1 <= a
+    . exact .inl ha
+    right
+    have ha0 : a <= 0 := by omega
+    have hne : a ≠ 1 := by omega
+    obtain ⟨l, _⟩ := h.pay.litH (by have := q.hi; have := h.q.hH; omega) q.hw q.eq (le_antisymm t h.pay.pole.1)
+    unfold ProximityPrize.SubmissionBinaryLower.ubQ.uct.HighLimit at l
+    rw [if_pos hne] at l
+    rcases le_total (3 * e + v - 2 * i) (2 * r - w + 1 + e - a) with hle | hle
+    . left; rw [max_eq_left hle] at l; exact ⟨t, ha0, hle, by omega⟩
+    . right; rw [max_eq_right hle] at l; exact ⟨t, ha0, hle, by omega⟩
+  . exact .inl ⟨t, by omega⟩
+private theorem litH_p3 {k r e w a H G c b v i p T u z L xT : Int}
+    (h : uba k r e w a H G c b v i p T u z L xT) (q : High53 k r e w a H G b v i) :
+    (2 <= T /\ 40 * k - 20 * w + 5 * a + 5 * e - 18 * T + 10 * u <= p) \/
+    (e <= 0) \/ (2 <= e) \/ (1 <= i) \/ (a <= 1) \/ (a <= 2 * r - w) \/
+    (T <= 0 /\ e <= 1 /\ i <= 0 /\ 2 <= a /\ 2 * r - w + 1 <= a /\
+      80 * k + 5 * w + 40 * a <= 4 * p + 90 * r + 152) := by
+  rcases h.fix with t | ⟨t, _, g⟩
+  . right
+    by_cases he0 : e <= 0
+    . exact .inl he0
+    right
+    by_cases he2 : 2 <= e
+    . exact .inl he2
+    right
+    by_cases hi1 : 1 <= i
+    . exact .inl hi1
+    right
+    by_cases ha1 : a <= 1
+    . exact .inl ha1
+    right
+    by_cases hrw : a <= 2 * r - w
+    . exact .inl hrw
+    right
+    have he1 : e = 1 := by have := h.q.he.1; omega
+    have hi0 : i = 0 := by have := h.q.hi; omega
+    obtain ⟨_, _, h3⟩ := h.pay.litH (by have := q.hi; have := h.q.hH; omega) q.hw q.eq (le_antisymm t h.pay.pole.1)
+    exact ⟨t, by omega, by omega, by omega, by omega, h3 he1 hi0 (by omega) (by omega)⟩
+  . exact .inl ⟨t, by omega⟩
 inductive EvenField where
   | zero | small | main
   deriving DecidableEq
-def pushRows : List ZRow → List ZRow → List ZRow
+def pushRows : List ZRow -> List ZRow -> List ZRow
   | [], ctx => ctx
   | r :: rs, ctx => r :: pushRows rs ctx
-theorem AllZ_push {env : List Int} : ∀ {rs ctx : List ZRow}, AllZ env rs → AllZ env ctx → AllZ env (pushRows rs ctx)
+theorem AllZ_push {env : List Int} : ∀ {rs ctx : List ZRow}, AllZ env rs -> AllZ env ctx -> AllZ env (pushRows rs ctx)
   | [], _, _, hctx => hctx
   | _ :: _, _, ⟨hr, hrs⟩, hctx => ⟨hr, AllZ_push hrs hctx⟩
-def checkEvenTree (fld : EvenField) (ctx : List ZRow) : ZTree → Bool
+def checkEvenTree (fld : EvenField) (ctx : List ZRow) : ZTree -> Bool
   | .L w => runLeaf 15 NN_EVEN ctx w
+  | .P c => runPeel1 15 NN_EVEN ctx c
+  | .Q s p => runPeel2 15 NN_EVEN ctx s p
   | .B2 op t a b =>
     if op < 15 then
       let idx := Nat.add op 1
       checkEvenTree fld (mkRow [(0, -t), (idx, 1)] :: ctx) a &&
       checkEvenTree fld (mkRow [(0, t + 1), (idx, -1)] :: ctx) b
-    else if op == 30 then -- ubS h.q.hp: r-e ≤ 2t ∨ 2t+2 ≤ r-e
+    else if op == 30 then
       checkEvenTree fld (mkRow [(0, -(2 * t)), (2, 1), (3, -1)] :: ctx) a &&
       checkEvenTree fld (mkRow [(0, 2 * t + 2), (2, -1), (3, 1)] :: ctx) b
-    else if op == 31 then -- ubS ae: ae ≤ 2t ∨ 2t+2 ≤ ae
+    else if op == 31 then
       checkEvenTree fld (mkRow [(0, -(2 * t)), (6, 1)] :: ctx) a &&
       checkEvenTree fld (mkRow [(0, 2 * t + 2), (6, -1)] :: ctx) b
-    else if op == 32 then -- ubS modT: T-2u ≤ 4t ∨ 4t+4 ≤ T-2u
+    else if op == 32 then
       checkEvenTree fld (mkRow [(0, -(4 * t)), (14, 1), (15, -2)] :: ctx) a &&
       checkEvenTree fld (mkRow [(0, 4 * t + 4), (14, -1), (15, 2)] :: ctx) b
-    else if op == 33 then -- h.vCases
+    else if op == 33 then
       checkEvenTree fld (r_v0 :: ctx) a &&
       checkEvenTree fld (pushRows [r_v1p, r_v1m, r_a1p, r_a1m, r_r1, r_2kw4, r_T0, r_u0] ctx) b
-    else if op == 34 then -- h.uCases
+    else if op == 34 then
       checkEvenTree fld (r_u0 :: ctx) a &&
       checkEvenTree fld (pushRows [r_u1, r_T2, r_a3, r_ri2, r_ki1] ctx) b
-    else if op == 35 then -- h.fix
+    else if op == 35 then
       checkEvenTree fld (r_T0 :: ctx) a &&
       checkEvenTree fld (pushRows [r_T2, r_v0, r_fix2] ctx) b
-    else if op == 36 then -- h.cash67
+    else if op == 36 then
       checkEvenTree fld (r_T0 :: ctx) a &&
       checkEvenTree fld (pushRows [r_T2, r_c67] ctx) b
-    else if op == 40 then -- ubV hb0 (H ∣ 2*(k-r+w))
+    else if op == 40 then
       checkEvenTree fld (mkRow [(1, 2), (2, -2), (4, 2), (7, -t)] :: ctx) a &&
       checkEvenTree fld (mkRow [(1, -2), (2, 2), (4, -2), (7, t + 1)] :: ctx) b
-    else if op == 41 && fld == .zero then -- h.neg hz
+    else if op == 41 && fld == .zero then
       checkEvenTree fld (r_wpos :: ctx) a &&
       checkEvenTree fld (pushRows [r_wm1, r_vkw] ctx) b
-    else if op == 42 && fld == .zero then -- h.vCases + hz.hv
+    else if op == 42 && fld == .zero then
       checkEvenTree fld (r_v0 :: ctx) a &&
       checkEvenTree fld (pushRows [r_v1p, r_v1m, r_a1p, r_a1m, r_r1, r_2kw4, r_T0, r_u0, r_e0, r_r2, r_w0] ctx) b
+    else if op == 48 && fld != .zero then
+      checkEvenTree fld (mkRow [(7, -t), (8, 1)] :: ctx) a &&
+      checkEvenTree fld (mkRow [(7, t + 1), (8, -1)] :: ctx) b
     else false
   | .B3 op t a b c =>
-    if op == 0 && fld == .zero then -- cost
+    if op == 0 && fld == .zero then
       checkEvenTree fld (pushRows [r_c0p, r_c0m] ctx) a &&
       checkEvenTree fld (r_c1 :: ctx) b &&
       checkEvenTree fld (r_c2 :: ctx) c
-    else if op == 1 && fld == .main then -- high.step66 t
+    else if op == 1 && fld == .main then
       checkEvenTree fld (r_s66 :: ctx) a &&
       checkEvenTree fld (mkRow [(0, -(4 * t)), (5, 1)] :: ctx) b &&
       checkEvenTree fld (mkRow [(0, 4 * t + 4), (5, -1)] :: ctx) c
-    else if op == 2 && fld == .zero then -- h.noGPay
+    else if op == 2 && fld == .zero then
       checkEvenTree fld (r_ngp0 :: ctx) a &&
       checkEvenTree fld (pushRows [r_T2, r_fix2] ctx) b &&
       checkEvenTree fld (r_ngp2 :: ctx) c
     else false
   | .B4 op a b c d =>
-    if op == 0 && fld != .zero then -- h.bucket
+    if op == 0 && fld != .zero then
       checkEvenTree fld (pushRows [r_GHp, r_GHm] ctx) a &&
       checkEvenTree fld (pushRows [r_G2Hp, r_G2Hm, r_cGp, r_cGm] ctx) b &&
       checkEvenTree fld (pushRows [r_G3Hp, r_G3Hm, r_2G3c] ctx) c &&
       checkEvenTree fld (pushRows [r_4HG, r_4Hc] ctx) d
-    else if op == 1 && fld == .main then -- h.ueM
+    else if op == 1 && fld == .main then
       checkEvenTree fld (pushRows [r_T2, r_fix2] ctx) a &&
       checkEvenTree fld (r_a_le1 :: ctx) b &&
       checkEvenTree fld (pushRows [r_T0, r_a_ge2, r_ubv_b, r_ueM_c] ctx) c &&
       checkEvenTree fld (pushRows [r_T0, r_a_ge2, r_ubv_e, r_ueM_f] ctx) d
+    else if op == 2 && fld == .main then
+      checkEvenTree fld (pushRows [r_T2, r_fix2] ctx) a &&
+      checkEvenTree fld (r_a_ge1 :: ctx) b &&
+      checkEvenTree fld (pushRows [r_T0, r_a_le0, r_ubv_b, r_ueM_c] ctx) c &&
+      checkEvenTree fld (pushRows [r_T0, r_a_le0, r_ubv_e, r_ueM_f] ctx) d
     else false
   | .B5 op a b c d e =>
-    if op == 0 && fld == .main then -- h.ubv
+    if op == 0 && fld == .main then
       checkEvenTree fld (pushRows [r_T2, r_fix2] ctx) a &&
       checkEvenTree fld (pushRows [r_T0, r_ubv_a, r_ubv_b, r_ubv_c] ctx) b &&
       checkEvenTree fld (pushRows [r_T0, r_ubv_d, r_ubv_e, r_ubv_f] ctx) c &&
@@ -1356,7 +1210,7 @@ def checkEvenTree (fld : EvenField) (ctx : List ZRow) : ZTree → Bool
       checkEvenTree fld (pushRows [r_T0, r_ubv_g, r_ubv_h, r_ubv_i, r_ubv_f] ctx) e
     else false
   | .B7 op a b c d e f g =>
-    if op == 0 && fld == .zero then -- h.ucJ
+    if op == 0 && fld == .zero then
       checkEvenTree fld (pushRows [r_T2, r_fix2] ctx) a &&
       checkEvenTree fld (pushRows [r_T0, r_kaw] ctx) b &&
       checkEvenTree fld (pushRows [r_T0, r_awk, r_r2w, r_ucJ2] ctx) c &&
@@ -1364,7 +1218,7 @@ def checkEvenTree (fld : EvenField) (ctx : List ZRow) : ZTree → Bool
       checkEvenTree fld (pushRows [r_T0, r_awk, r_r2w, r_ucJ4] ctx) e &&
       checkEvenTree fld (pushRows [r_T0, r_awk, r_r2w, r_ucJ5] ctx) f &&
       checkEvenTree fld (pushRows [r_T0, r_awk, r_r2w, r_ucJ6] ctx) g
-    else if op == 1 && fld == .zero then -- h.zero67
+    else if op == 1 && fld == .zero then
       checkEvenTree fld (r_T2 :: ctx) a &&
       checkEvenTree fld (r_kaw :: ctx) b &&
       checkEvenTree fld (r_z67_2 :: ctx) c &&
@@ -1372,9 +1226,17 @@ def checkEvenTree (fld : EvenField) (ctx : List ZRow) : ZTree → Bool
       checkEvenTree fld (r_z67_4 :: ctx) e &&
       checkEvenTree fld (r_z67_5 :: ctx) f &&
       checkEvenTree fld (r_z67_6 :: ctx) g
+    else if op == 2 && fld == .main then
+      checkEvenTree fld (pushRows [r_T2, r_fix2] ctx) a &&
+      checkEvenTree fld (r_e0 :: ctx) b &&
+      checkEvenTree fld (r_e_ge2 :: ctx) c &&
+      checkEvenTree fld (r_i_ge1 :: ctx) d &&
+      checkEvenTree fld (r_a_le1 :: ctx) e &&
+      checkEvenTree fld (r_l2_rw :: ctx) f &&
+      checkEvenTree fld (pushRows [r_T0, r_e_le1, r_i0, r_a_ge2, r_l2_lt, r_l2_pay] ctx) g
     else false
   | .B8 op a b c d e f g h =>
-    if op == 0 && fld == .zero then -- h.ucM
+    if op == 0 && fld == .zero then
       checkEvenTree fld (r_T2 :: ctx) a &&
       checkEvenTree fld (r_kaw :: ctx) b &&
       checkEvenTree fld (r_a_le1 :: ctx) c &&
@@ -1395,9 +1257,9 @@ def checkEvenRules53 (P : Int) (d : Line53) (tz ts tm : ZTree) : Bool :=
   checkEvenTree .small (evenGoalRow d true  :: pushRows smallExtraRows base) ts &&
   checkEvenTree .main  (evenGoalRow d true  :: pushRows mainExtraRows base) tm
 private theorem nnEnv_even {k r e w a H G c b v i p T u : Int}
-    (hr : 0 ≤ r) (he : 0 ≤ e) (ha : 0 ≤ a) (hae : 0 ≤ a - a % 2)
-    (hH : 0 ≤ H) (hG : 0 ≤ G) (hc : 0 ≤ c) (hb : 0 ≤ b)
-    (hv : 0 ≤ v) (hi : 0 ≤ i) (hp : 0 ≤ p) (hT : 0 ≤ T) (hu : 0 ≤ u) :
+    (hr : 0 <= r) (he : 0 <= e) (ha : 0 <= a) (hae : 0 <= a - a % 2)
+    (hH : 0 <= H) (hG : 0 <= G) (hc : 0 <= c) (hb : 0 <= b)
+    (hv : 0 <= v) (hi : 0 <= i) (hp : 0 <= p) (hT : 0 <= T) (hu : 0 <= u) :
     NNEnv [k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u] (Nat.shiftRight NN_EVEN 1) := by
   refine ⟨fun h => absurd h (by decide), fun _ => hr, fun _ => he,
           fun h => absurd h (by decide), fun _ => ha, fun _ => hae,
@@ -1420,52 +1282,52 @@ private theorem allZ_ubaBase {k r e w a H G c b v i p T u z L xT P : Int}
   have hrest : AllZ [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u]
       [r_hH, r_he2, r_hv2, r_hK, r_hs, r_bi, r_so, r_lim, r_olim, r_flr,
        r_re, r_um, r_ut, r_uv, r_av, r_uk, r_ur, r_ue, r_ya, r_ay, r_cm, r_rb] := by
-    refine ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩
+    refine ⟨_mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega), trivial⟩
   unfold ubaBaseRows
   unfold ubJ at lev
   by_cases hP : P = 2048
-  · subst hP
+  . subst hP
     simp only [↓reduceIte] at lev
     simp only [beq_self_eq_true, ↓reduceIte, List.cons_append, List.nil_append]
-    exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hrest⟩
-  · have hPb : (P == 2048) = false := beq_false_of_ne hP
+    exact ⟨_mv (by simp [termsVal, evalAt]; omega), hrest⟩
+  . have hPb : (P == 2048) = false := beq_false_of_ne hP
     simp only [hPb, Bool.false_eq_true, ↓reduceIte, List.cons_append, List.nil_append]
     simp only [hP, ↓reduceIte] at lev
-    exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-           mkRow_valid (by simp [termsVal, evalAt]; omega), hrest⟩
+    exact ⟨_mv (by simp [termsVal, evalAt]; omega),
+           _mv (by simp [termsVal, evalAt]; omega), hrest⟩
 private theorem checkEvenTree_sound {k r e w a H G c b v i p T u : Int} {fld : EvenField}
     (h : uba k r e w a H G c b v i p T u 0 0 0)
     (hb0 : H ∣ 2 * (k - r + w))
-    (hG0 : 0 ≤ G)
+    (hG0 : 0 <= G)
     (hfld : match fld with
-      | .zero  => G = 0 ∧ Zero53 k r e w v i ∧ Mode53.even.zero H (k - r + w) 0 0 0 0
-      | .small => H ≤ G
+      | .zero  => G = 0 /\ Zero53 k r e w v i /\ Mode53.even.zero H (k - r + w) 0 0 0 0
+      | .small => H <= G
       | .main  => EvenHigh66 k r e w a H G b v i T)
     (tree : ZTree) :
     ∀ (ctx : List ZRow),
-      AllZ [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u] ctx →
-      checkEvenTree fld ctx tree = true → False := by
+      AllZ [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u] ctx ->
+      checkEvenTree fld ctx tree = true -> False := by
   have hnn : NNEnv [k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u] (Nat.shiftRight NN_EVEN 1) := by
     obtain ⟨_, un, _, _, _, _, _, _, _, yn, _, _, _, _⟩ := h.basics
     exact nnEnv_even h.q.hr h.q.he.1 h.q.ha yn (by have := h.q.hH; omega) hG0
@@ -1474,295 +1336,344 @@ private theorem checkEvenTree_sound {k r e w a H G c b v i p T u : Int} {fld : E
   | L wpack =>
     intro ctx hctx hok
     exact runLeaf_sound hctx hnn hok
+  | P code =>
+    intro ctx hctx hok
+    exact runPeel1_sound hctx hnn hok
+  | Q sp pp =>
+    intro ctx hctx hok
+    exact runPeel2_sound hctx hnn hok
   | B2 op t ta tb iha ihb =>
     intro ctx hctx hok
     unfold checkEvenTree at hok
     by_cases h0 : op < 15
-    · simp only [h0, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h0, ↓reduceIte, Bool.and_eq_true] at hok
       set idx := Nat.add op 1
       rcases le_or_gt (evalAt [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u] idx) t with hle | hgt
-      · apply iha _ _ hok.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
     simp only [h0, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h30 : (op == 30) = true
-    · simp only [h30, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h30, ↓reduceIte, Bool.and_eq_true] at hok
       rcases ubS h.q.hp (by decide) t with h1 | h2
-      · apply iha _ _ hok.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
     simp only [h30, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h31 : (op == 31) = true
-    · simp only [h31, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h31, ↓reduceIte, Bool.and_eq_true] at hok
       rcases byA74 a t with h1 | h2
-      · apply iha _ _ hok.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
     simp only [h31, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h32 : (op == 32) = true
-    · simp only [h32, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h32, ↓reduceIte, Bool.and_eq_true] at hok
       rcases ubS h.modT (by decide) t with h1 | h2
-      · apply iha _ _ hok.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
     simp only [h32, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h33 : (op == 33) = true
-    · simp only [h33, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h33, ↓reduceIte, Bool.and_eq_true] at hok
       rcases h.vCases with h1 | ⟨h1, h2, h3, h4, h5, h6⟩
-      · apply iha _ _ hok.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
     simp only [h33, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h34 : (op == 34) = true
-    · simp only [h34, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h34, ↓reduceIte, Bool.and_eq_true] at hok
       rcases h.uCases with h1 | ⟨h1, h2, h3, h4, h5⟩
-      · apply iha _ _ hok.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
     simp only [h34, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h35 : (op == 35) = true
-    · simp only [h35, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h35, ↓reduceIte, Bool.and_eq_true] at hok
       rcases h.fix with h1 | ⟨h1, h2, h3⟩
-      · apply iha _ _ hok.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
     simp only [h35, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h36 : (op == 36) = true
-    · simp only [h36, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h36, ↓reduceIte, Bool.and_eq_true] at hok
       rcases h.cash67 with h1 | ⟨h1, h2⟩
-      · apply iha _ _ hok.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
     simp only [h36, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h40 : (op == 40) = true
-    · simp only [h40, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h40, ↓reduceIte, Bool.and_eq_true] at hok
       rcases ubV hb0 (by have := h.q.hH; omega) t with h1 | h2
-      · apply iha _ _ hok.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; linarith), hctx⟩
-      · apply ihb _ _ hok.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; linarith), hctx⟩
+      . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; linarith), hctx⟩
+      . apply ihb _ _ hok.2; exact ⟨_mv (by simp [termsVal, evalAt]; linarith), hctx⟩
     simp only [h40, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h41 : ((op == 41) && (fld == .zero)) = true
-    · simp only [h41, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h41, ↓reduceIte, Bool.and_eq_true] at hok
       have hfz : fld = .zero := by simp at h41; exact h41.2
       subst hfz
       rcases hfld with ⟨hGe, hz, _⟩
       subst hGe
       rcases h.neg hz with h1 | ⟨h1, h2⟩
-      · apply iha _ _ hok.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
     simp only [h41, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h42 : ((op == 42) && (fld == .zero)) = true
-    · simp only [h42, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h42, ↓reduceIte, Bool.and_eq_true] at hok
       have hfz : fld = .zero := by simp at h42; exact h42.2
       subst hfz
       rcases hfld with ⟨hGe, hz, _⟩
       subst hGe
       rcases h.vCases with h1 | ⟨h1, h2, h3, h4, h5, h6⟩
-      · apply iha _ _ hok.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · obtain ⟨he0, hr2, hw0, _⟩ := hz.hv h1
+      . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . obtain ⟨he0, hr2, hw0, _⟩ := hz.hv h1
         apply ihb _ _ hok.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
     simp only [h42, Bool.false_eq_true, ↓reduceIte] at hok
+    by_cases h48 : ((op == 48) && (fld != .zero)) = true
+    . simp only [h48, ↓reduceIte, Bool.and_eq_true] at hok
+      rcases ubV h.hg (by have := h.q.hH; omega) t with h1 | h2
+      . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; linarith), hctx⟩
+      . apply ihb _ _ hok.2; exact ⟨_mv (by simp [termsVal, evalAt]; linarith), hctx⟩
+    simp only [h48, Bool.false_eq_true, ↓reduceIte] at hok
   | B3 op t ta tb tc iha ihb ihc =>
     intro ctx hctx hok
     unfold checkEvenTree at hok
     by_cases h0 : ((op == 0) && (fld == .zero)) = true
-    · simp only [h0, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h0, ↓reduceIte, Bool.and_eq_true] at hok
       have hfz : fld = .zero := by simp at h0; exact h0.2
       subst hfz
       rcases hfld with ⟨hGe, _, hcost⟩
-      change k - r + w = 0 ∨ H ≤ 2 * (k - r + w) ∨ 2 * (k - r + w) ≤ -H at hcost
+      change k - r + w = 0 \/ H <= 2 * (k - r + w) \/ 2 * (k - r + w) <= -H at hcost
       rcases hcost with hc | hc | hc
-      · apply iha _ _ hok.1.1
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihb _ _ hok.1.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihc _ _ hok.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply iha _ _ hok.1.1
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihb _ _ hok.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihc _ _ hok.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
     simp only [h0, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h1 : ((op == 1) && (fld == .main)) = true
-    · simp only [h1, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h1, ↓reduceIte, Bool.and_eq_true] at hok
       have hfm : fld = .main := by simp at h1; exact h1.2
       subst hfm
       rcases hfld.step66 t h.q.hi h.q.he.1 h.pay.pole.1 with hs | hs | hs
-      · apply iha _ _ hok.1.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.1.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihc _ _ hok.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply iha _ _ hok.1.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihc _ _ hok.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
     simp only [h1, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h2 : ((op == 2) && (fld == .zero)) = true
-    · simp only [h2, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h2, ↓reduceIte, Bool.and_eq_true] at hok
       have hfz : fld = .zero := by simp at h2; exact h2.2
       subst hfz
       rcases hfld with ⟨hGe, _, _⟩
       subst hGe
       rcases h.noGPay with h0 | ⟨h1, h2⟩ | h3
-      · apply iha _ _ hok.1.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihc _ _ hok.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply iha _ _ hok.1.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihc _ _ hok.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
     simp only [h2, Bool.false_eq_true, ↓reduceIte] at hok
   | B4 op ta tb tc td iha ihb ihc ihd =>
     intro ctx hctx hok
     unfold checkEvenTree at hok
     by_cases h0 : ((op == 0) && (fld != .zero)) = true
-    · simp only [h0, ↓reduceIte, Bool.and_eq_true] at hok
-      have hhg : H ≤ G := by
+    . simp only [h0, ↓reduceIte, Bool.and_eq_true] at hok
+      have hhg : H <= G := by
         cases fld with
         | zero => simp at h0
         | small => exact hfld
         | main => exact hfld.hi
       rcases h.bucket hhg with hb | ⟨hb, hc⟩ | ⟨hb, hc⟩ | ⟨hb, hc⟩
-      · apply iha _ _ hok.1.1.1
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihb _ _ hok.1.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihc _ _ hok.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihd _ _ hok.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply iha _ _ hok.1.1.1
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihb _ _ hok.1.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihc _ _ hok.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihd _ _ hok.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
     simp only [h0, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h1 : ((op == 1) && (fld == .main)) = true
-    · simp only [h1, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h1, ↓reduceIte, Bool.and_eq_true] at hok
       have hfm : fld = .main := by simp at h1; exact h1.2
       subst hfm
       rcases h.ueM hfld.toHigh53 with ⟨h1, h2⟩ | h1 | ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩
-      · apply iha _ _ hok.1.1.1
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihb _ _ hok.1.1.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihc _ _ hok.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihd _ _ hok.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply iha _ _ hok.1.1.1
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihb _ _ hok.1.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihc _ _ hok.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihd _ _ hok.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
     simp only [h1, Bool.false_eq_true, ↓reduceIte] at hok
+    by_cases h2 : ((op == 2) && (fld == .main)) = true
+    . simp only [h2, ↓reduceIte, Bool.and_eq_true] at hok
+      have hfm : fld = .main := by simp at h2; exact h2.2
+      subst hfm
+      rcases litH_a0 h hfld.toHigh53 with ⟨h1, h2⟩ | h1 | ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩
+      . apply iha _ _ hok.1.1.1
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihb _ _ hok.1.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihc _ _ hok.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihd _ _ hok.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+    simp only [h2, Bool.false_eq_true, ↓reduceIte] at hok
   | B5 op ta tb tc td te iha ihb ihc ihd ihe =>
     intro ctx hctx hok
     unfold checkEvenTree at hok
     by_cases h0 : ((op == 0) && (fld == .main)) = true
-    · simp only [h0, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h0, ↓reduceIte, Bool.and_eq_true] at hok
       have hfm : fld = .main := by simp at h0; exact h0.2
       subst hfm
       rcases h.ubv hfld.toHigh53 with ⟨h1, h2⟩ | ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4, h5⟩ | ⟨h1, h2, h3, h4, h5⟩
-      · apply iha _ _ hok.1.1.1.1
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihb _ _ hok.1.1.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihc _ _ hok.1.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihd _ _ hok.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihe _ _ hok.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply iha _ _ hok.1.1.1.1
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihb _ _ hok.1.1.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihc _ _ hok.1.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihd _ _ hok.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihe _ _ hok.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
     simp only [h0, Bool.false_eq_true, ↓reduceIte] at hok
   | B7 op ta tb tc td te tf tg iha ihb ihc ihd ihe ihf ihg =>
     intro ctx hctx hok
     unfold checkEvenTree at hok
     by_cases h0 : ((op == 0) && (fld == .zero)) = true
-    · simp only [h0, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h0, ↓reduceIte, Bool.and_eq_true] at hok
       have hfz : fld = .zero := by simp at h0; exact h0.2
       subst hfz
       rcases hfld with ⟨hGe, _, _⟩
       subst hGe
       rcases h.ucJ with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩
-      · apply iha _ _ hok.1.1.1.1.1.1
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihb _ _ hok.1.1.1.1.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihc _ _ hok.1.1.1.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihd _ _ hok.1.1.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihe _ _ hok.1.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihf _ _ hok.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihg _ _ hok.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply iha _ _ hok.1.1.1.1.1.1
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihb _ _ hok.1.1.1.1.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihc _ _ hok.1.1.1.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihd _ _ hok.1.1.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihe _ _ hok.1.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihf _ _ hok.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihg _ _ hok.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
     simp only [h0, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h1 : ((op == 1) && (fld == .zero)) = true
-    · simp only [h1, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h1, ↓reduceIte, Bool.and_eq_true] at hok
       have hfz : fld = .zero := by simp at h1; exact h1.2
       subst hfz
       rcases hfld with ⟨hGe, _, _⟩
       subst hGe
       rcases h.zero67 with h1 | h1 | h1 | ⟨h1, h2⟩ | h1 | h1 | h1
-      · apply iha _ _ hok.1.1.1.1.1.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.1.1.1.1.1.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihc _ _ hok.1.1.1.1.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihd _ _ hok.1.1.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihe _ _ hok.1.1.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihf _ _ hok.1.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihg _ _ hok.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply iha _ _ hok.1.1.1.1.1.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.1.1.1.1.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihc _ _ hok.1.1.1.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihd _ _ hok.1.1.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihe _ _ hok.1.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihf _ _ hok.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihg _ _ hok.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
     simp only [h1, Bool.false_eq_true, ↓reduceIte] at hok
+    by_cases h2 : ((op == 2) && (fld == .main)) = true
+    . simp only [h2, ↓reduceIte, Bool.and_eq_true] at hok
+      have hfm : fld = .main := by simp at h2; exact h2.2
+      subst hfm
+      rcases litH_p3 h hfld.toHigh53 with ⟨h1, h2⟩ | h1 | h1 | h1 | h1 | h1 | ⟨h1, h2, h3, h4, h5, h6⟩
+      . apply iha _ _ hok.1.1.1.1.1.1
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihb _ _ hok.1.1.1.1.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihc _ _ hok.1.1.1.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihd _ _ hok.1.1.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihe _ _ hok.1.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihf _ _ hok.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihg _ _ hok.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+    simp only [h2, Bool.false_eq_true, ↓reduceIte] at hok
   | B8 op ta tb tc td te tf tg th iha ihb ihc ihd ihe ihf ihg ihh =>
     intro ctx hctx hok
     unfold checkEvenTree at hok
     by_cases h0 : ((op == 0) && (fld == .zero)) = true
-    · simp only [h0, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h0, ↓reduceIte, Bool.and_eq_true] at hok
       have hfz : fld = .zero := by simp at h0; exact h0.2
       subst hfz
       rcases hfld with ⟨hGe, _, _⟩
       subst hGe
       rcases h.ucM with h1 | h1 | h1 | h1 | ⟨h1, h2⟩ | h1 | h1 | h1
-      · apply iha _ _ hok.1.1.1.1.1.1.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.1.1.1.1.1.1.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihc _ _ hok.1.1.1.1.1.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihd _ _ hok.1.1.1.1.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihe _ _ hok.1.1.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihf _ _ hok.1.1.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihg _ _ hok.1.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihh _ _ hok.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply iha _ _ hok.1.1.1.1.1.1.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.1.1.1.1.1.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihc _ _ hok.1.1.1.1.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihd _ _ hok.1.1.1.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihe _ _ hok.1.1.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihf _ _ hok.1.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihg _ _ hok.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihh _ _ hok.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
     simp only [h0, Bool.false_eq_true, ↓reduceIte] at hok
 theorem evenRules53_cert (P : Int) (d : Line53) (tz ts tm : ZTree)
     (hok : checkEvenRules53 P d tz ts tm = true) : EvenRules53 P d := by
   unfold checkEvenRules53 at hok
   simp only [Bool.and_eq_true] at hok
   constructor
-  · intro k r e w a H c b v i p T u h lev hb0 hz cost
+  . intro k r e w a H c b v i p T u h lev hb0 hz cost
     by_contra hneg
     have hgoal : ZValid [1, k, r, e, w, a, a - a % 2, H, 0, c, b, v, i, p, T, u] (evenGoalRow d false) := by
       refine mkRow_valid ?_
@@ -1773,17 +1684,17 @@ theorem evenRules53_cert (P : Int) (d : Line53) (tz ts tm : ZTree)
     have hhw := hz.hw
     have hex : AllZ [1, k, r, e, w, a, a - a % 2, H, 0, c, b, v, i, p, T, u] zeroExtraRows := by
       unfold zeroExtraRows
-      exact ⟨mkRow_valid (by simp [termsVal, evalAt]),
-       mkRow_valid (by simp [termsVal, evalAt]; omega),
-       mkRow_valid (by simp [termsVal, evalAt]; omega),
-       mkRow_valid (by simp [termsVal, evalAt]; omega),
-       mkRow_valid (by simp [termsVal, evalAt]; omega),
-       mkRow_valid (by simp [termsVal, evalAt]; omega),
-       mkRow_valid (by simp [termsVal, evalAt]; omega),
-       mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩
+      exact ⟨_mv (by simp [termsVal, evalAt]),
+       _mv (by simp [termsVal, evalAt]; omega),
+       _mv (by simp [termsVal, evalAt]; omega),
+       _mv (by simp [termsVal, evalAt]; omega),
+       _mv (by simp [termsVal, evalAt]; omega),
+       _mv (by simp [termsVal, evalAt]; omega),
+       _mv (by simp [termsVal, evalAt]; omega),
+       _mv (by simp [termsVal, evalAt]; omega), trivial⟩
     apply checkEvenTree_sound (fld := .zero) h hb0 le_rfl ⟨rfl, hz, cost⟩ tz _ _ hok.1.1
     exact ⟨hgoal, AllZ_push hex (allZ_ubaBase h lev)⟩
-  · intro k r e w a H G c b v i p T u h lev hb0 hg ie hw
+  . intro k r e w a H G c b v i p T u h lev hb0 hg ie hw
     by_contra hneg
     have hgoal : ZValid [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u] (evenGoalRow d true) := by
       refine mkRow_valid ?_
@@ -1792,12 +1703,12 @@ theorem evenRules53_cert (P : Int) (d : Line53) (tz ts tm : ZTree)
       linarith
     have hex : AllZ [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u] smallExtraRows := by
       unfold smallExtraRows
-      exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-       mkRow_valid (by simp [termsVal, evalAt]; omega),
-       mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩
+      exact ⟨_mv (by simp [termsVal, evalAt]; omega),
+       _mv (by simp [termsVal, evalAt]; omega),
+       _mv (by simp [termsVal, evalAt]; omega), trivial⟩
     apply checkEvenTree_sound (fld := .small) h hb0 (by have := h.q.hH; omega) hg ts _ _ hok.1.2
     exact ⟨hgoal, AllZ_push hex (allZ_ubaBase h lev)⟩
-  · intro k r e w a H G c b v i p T u h lev hb0 high
+  . intro k r e w a H G c b v i p T u h lev hb0 high
     by_contra hneg
     have hgoal : ZValid [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u] (evenGoalRow d true) := by
       refine mkRow_valid ?_
@@ -1813,16 +1724,16 @@ theorem evenRules53_cert (P : Int) (d : Line53) (tz ts tm : ZTree)
     obtain ⟨lm, la, lb⟩ := h.peak high.toHigh53
     have hex : AllZ [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u] mainExtraRows := by
       unfold mainExtraRows
-      exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-       mkRow_valid (by simp [termsVal, evalAt]; omega),
-       mkRow_valid (by simp [termsVal, evalAt]; omega),
-       mkRow_valid (by simp [termsVal, evalAt]; omega),
-       mkRow_valid (by simp [termsVal, evalAt]; omega),
-       mkRow_valid (by simp [termsVal, evalAt]; omega),
-       mkRow_valid (by simp [termsVal, evalAt]; omega),
-       mkRow_valid (by simp [termsVal, evalAt]; omega),
-       mkRow_valid (by simp [termsVal, evalAt]; omega),
-       mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩
+      exact ⟨_mv (by simp [termsVal, evalAt]; omega),
+       _mv (by simp [termsVal, evalAt]; omega),
+       _mv (by simp [termsVal, evalAt]; omega),
+       _mv (by simp [termsVal, evalAt]; omega),
+       _mv (by simp [termsVal, evalAt]; omega),
+       _mv (by simp [termsVal, evalAt]; omega),
+       _mv (by simp [termsVal, evalAt]; omega),
+       _mv (by simp [termsVal, evalAt]; omega),
+       _mv (by simp [termsVal, evalAt]; omega),
+       _mv (by simp [termsVal, evalAt]; omega), trivial⟩
     apply checkEvenTree_sound (fld := .main) h hb0 (by have := h.q.hH; omega) high tm _ _ hok.2
     exact ⟨hgoal, AllZ_push hex (allZ_ubaBase h lev)⟩
 end TreeAndEven53
@@ -1832,69 +1743,63 @@ open ProximityPrize.SubmissionBinaryLower.ube.ubf
 section Full24AndRules53
 set_option maxHeartbeats 12000000
 set_option maxRecDepth 8000
-/-- Non-negative mask for 24 variables (indices 1..24):
-    0=const(0), 1=k(0), 2=r(1), 3=e(1), 4=w(0), 5=a(1), 6=ae(1), 7=H(1), 8=G(1), 9=c(1),
-    10=b(1), 11=v(1), 12=i(1), 13=p(1), 14=T(1), 15=u(1),
-    16=z(1), 17=L(0), 18=xT(0), 19=yT(0), 20=yW(0), 21=yJ(0), 22=mt(1), 23=sp(1), 24=M(0). -/
 def NN_FULL : Nat := 0x00C1FFEC
-def r_hL   : ZRow := mkRow [(7, -1), (17, -1)]                                    -- -H ≤ L
-def r_hX   : ZRow := mkRow [(7, -2), (18, -1)]                                    -- -2H ≤ xT
-def r_sp   : ZRow := mkRow [(2, 2), (4, -1), (12, 2), (11, -4), (15, -1), (23, -1)] -- 2r-w+2i-4v-u ≤ sp
-def r_f_wr : ZRow := mkRow [(4, 1), (2, -1)]                                      -- w ≤ r
-def r_f_ef : ZRow := mkRow [(3, 1), (1, -2), (4, 2), (12, -4), (11, 4), (10, 1), (2, -1)] -- e ≤ 2k-w+4i-4v-b+r-w
-def r_f_gr : ZRow := mkRow [(8, 1), (2, -1)]                                      -- G ≤ r
-def r_f_hr : ZRow := mkRow [(7, 1), (3, 1), (2, -1)]                              -- H + e ≤ r
-def r_hf0  : ZRow := mkRow [(8, 2), (12, -1), (2, -1)]                            -- 2G - i ≤ r
-def r_hf1  : ZRow := mkRow [(8, 2), (5, 1), (4, -1), (2, -1)]                     -- 2G + a ≤ w + r
-def r_hp0  : ZRow := mkRow [(1, 4), (2, -4), (4, 4), (7, -1)]                     -- 4(k-r+w) ≤ H
-def r_hp1p : ZRow := mkRow [(1, 4), (2, -4), (4, 4), (7, -2)]                     -- 4(k-r+w) ≤ 2H
-def r_hp1m : ZRow := mkRow [(1, -4), (2, 4), (4, -4), (7, 2)]                     -- 2H ≤ 4(k-r+w)
-def r_L0   : ZRow := mkRow [(17, -1)]                                             -- 0 ≤ L
-def r_hp2  : ZRow := mkRow [(7, 3), (1, -4), (2, 4), (4, -4)]                     -- 3H ≤ 4(k-r+w)
-def r_n_kp : ZRow := mkRow [(1, 1), (2, -1), (4, 1)]                              -- k ≤ r - w
-def r_n_km : ZRow := mkRow [(1, -1), (2, 1), (4, -1)]                             -- r - w ≤ k
-def r_n_3w : ZRow := mkRow [(4, 3), (2, -2), (12, -3), (11, 4)]                   -- 3w ≤ 2r + 3i - 4v
-def r_n_2v : ZRow := mkRow [(11, 2), (2, -1)]                                     -- 2v ≤ r
-def r_n_X  : ZRow := mkRow [(7, -1), (18, -1)]                                    -- -H ≤ xT
-def r_n_lM : ZRow := mkRow [(24, 1), (7, -1), (17, -1)]                           -- M - H ≤ L
-def r_n_xM : ZRow := mkRow [(24, 1), (7, -2), (18, -1)]                           -- M - 2H ≤ xT
-def r_nu0  : ZRow := mkRow [(5, 4), (8, 8), (4, -4), (2, -4), (24, -1)]           -- 4(a+2G-w-r) ≤ M
-def r_nu1  : ZRow := mkRow [(8, 4), (2, -2), (12, -2), (24, -1)]                  -- 4G - 2(r+i) ≤ M
-def r_uq0  : ZRow := mkRow [(24, 1), (8, -4), (7, 1)]                             -- M ≤ 4G - H
-def r_uq1a : ZRow := mkRow [(8, 4), (17, -1)]                                     -- 4G ≤ L
-def r_uq1b : ZRow := mkRow [(8, 4), (24, -1)]                                     -- 4G ≤ M
-def r_hb2_0  : ZRow := mkRow [(1, 4), (2, -4), (4, 4), (7, -9)]                   -- 4t ≤ 9H
+def r_hL   : ZRow := mkRow [(7, -1), (17, -1)]
+def r_hX   : ZRow := mkRow [(7, -2), (18, -1)]
+def r_sp   : ZRow := mkRow [(2, 2), (4, -1), (12, 2), (11, -4), (15, -1), (23, -1)]
+def r_f_wr : ZRow := mkRow [(4, 1), (2, -1)]
+def r_f_ef : ZRow := mkRow [(3, 1), (1, -2), (4, 2), (12, -4), (11, 4), (10, 1), (2, -1)]
+def r_f_gr : ZRow := mkRow [(8, 1), (2, -1)]
+def r_f_hr : ZRow := mkRow [(7, 1), (3, 1), (2, -1)]
+def r_hf0  : ZRow := mkRow [(8, 2), (12, -1), (2, -1)]
+def r_hf1  : ZRow := mkRow [(8, 2), (5, 1), (4, -1), (2, -1)]
+def r_hp0  : ZRow := mkRow [(1, 4), (2, -4), (4, 4), (7, -1)]
+def r_hp1p : ZRow := mkRow [(1, 4), (2, -4), (4, 4), (7, -2)]
+def r_hp1m : ZRow := mkRow [(1, -4), (2, 4), (4, -4), (7, 2)]
+def r_L0   : ZRow := mkRow [(17, -1)]
+def r_hp2  : ZRow := mkRow [(7, 3), (1, -4), (2, 4), (4, -4)]
+def r_n_kp : ZRow := mkRow [(1, 1), (2, -1), (4, 1)]
+def r_n_km : ZRow := mkRow [(1, -1), (2, 1), (4, -1)]
+def r_n_3w : ZRow := mkRow [(4, 3), (2, -2), (12, -3), (11, 4)]
+def r_n_2v : ZRow := mkRow [(11, 2), (2, -1)]
+def r_n_X  : ZRow := mkRow [(7, -1), (18, -1)]
+def r_n_lM : ZRow := mkRow [(24, 1), (7, -1), (17, -1)]
+def r_n_xM : ZRow := mkRow [(24, 1), (7, -2), (18, -1)]
+def r_nu0  : ZRow := mkRow [(5, 4), (8, 8), (4, -4), (2, -4), (24, -1)]
+def r_nu1  : ZRow := mkRow [(8, 4), (2, -2), (12, -2), (24, -1)]
+def r_uq0  : ZRow := mkRow [(24, 1), (8, -4), (7, 1)]
+def r_uq1a : ZRow := mkRow [(8, 4), (17, -1)]
+def r_uq1b : ZRow := mkRow [(8, 4), (24, -1)]
+def r_hb2_0  : ZRow := mkRow [(1, 4), (2, -4), (4, 4), (7, -9)]
 def r_hb2_1p : ZRow := mkRow [(1, 4), (2, -4), (4, 4), (7, -10)]
 def r_hb2_1m : ZRow := mkRow [(1, -4), (2, 4), (4, -4), (7, 10)]
-def r_hb2_2  : ZRow := mkRow [(7, 11), (1, -4), (2, 4), (4, -4)]                  -- 11H ≤ 4t
-def r_hb3_0  : ZRow := mkRow [(1, 4), (2, -4), (4, 4), (7, -15)]                  -- 4t ≤ 15H
+def r_hb2_2  : ZRow := mkRow [(7, 11), (1, -4), (2, 4), (4, -4)]
+def r_hb3_0  : ZRow := mkRow [(1, 4), (2, -4), (4, 4), (7, -15)]
 def r_hb3_1p : ZRow := mkRow [(1, 4), (2, -4), (4, 4), (7, -16)]
 def r_hb3_1m : ZRow := mkRow [(1, -4), (2, 4), (4, -4), (7, 16)]
-def r_hb3_2  : ZRow := mkRow [(7, 17), (1, -4), (2, 4), (4, -4)]                  -- 17H ≤ 4t
-def r_4t_le (m : Int) : ZRow := mkRow [(1, 4), (2, -4), (4, 4), (7, -m)]          -- 4(k-r+w) ≤ m*H
-def r_4t_ge (m : Int) : ZRow := mkRow [(7, m), (1, -4), (2, 4), (4, -4)]          -- m*H ≤ 4(k-r+w)
-def r_y_ge  (slot : Nat) (c : Int) : ZRow := mkRow [(7, c), (slot, -1)]           -- c*H ≤ y_slot
+def r_hb3_2  : ZRow := mkRow [(7, 17), (1, -4), (2, 4), (4, -4)]
+def r_4t_le (m : Int) : ZRow := mkRow [(1, 4), (2, -4), (4, 4), (7, -m)]
+def r_4t_ge (m : Int) : ZRow := mkRow [(7, m), (1, -4), (2, 4), (4, -4)]
+def r_y_ge  (slot : Nat) (c : Int) : ZRow := mkRow [(7, c), (slot, -1)]
 def r_y_pen (slot : Nat) (lo pen : Int) : ZRow :=
-  mkRow [(7, lo), (1, 4 * pen), (2, -4 * pen), (4, 4 * pen), (slot, -1)]          -- lo*H + pen*4t ≤ y_slot
+  mkRow [(7, lo), (1, 4 * pen), (2, -4 * pen), (4, 4 * pen), (slot, -1)]
 def r_y_mul (slot : Nat) (rst mul : Int) : ZRow :=
-  mkRow [(7, rst), (24, mul), (slot, -1)]                                         -- rst*H + mul*M ≤ y_slot
-def r_X0   : ZRow := mkRow [(18, -1)]                                             -- 0 ≤ xT
-def r_XH   : ZRow := mkRow [(7, 1), (18, -1)]                                     -- H ≤ xT
-def r_X3H  : ZRow := mkRow [(7, 3), (18, -1)]                                     -- 3H ≤ xT
-def r_L2H  : ZRow := mkRow [(7, 2), (17, -1)]                                     -- 2H ≤ L
-def r_L4H  : ZRow := mkRow [(7, 4), (17, -1)]                                     -- 4H ≤ L
-def r_Mle  (m : Int) : ZRow := mkRow [(24, 1), (7, -m)]                           -- M ≤ m*H
-def r_Hz   : ZRow := mkRow [(7, 1), (16, -1)]                                     -- H ≤ z
-def r_2HG  : ZRow := mkRow [(7, 2), (8, -1)]                                      -- 2H ≤ G
-def r_farN0 : ZRow := mkRow [(5, 1), (8, 2), (1, -1), (4, -2)]                    -- a + 2G ≤ k + 2w
-def r_farN1 : ZRow := mkRow [(8, 2), (2, 1), (12, -1), (1, -2), (4, -2)]          -- 2G + r - i ≤ 2k + 2w
-def r_mt_le2 : ZRow := mkRow [(0, -2), (14, 1)]                                   -- T ≤ 2
-def r_mt_0p  : ZRow := mkRow [(22, 1)]                                            -- mt ≤ 0
-def r_mt_ep  : ZRow := mkRow [(22, 1), (14, -1), (0, 2)]                          -- mt ≤ T - 2
-def r_mt_em  : ZRow := mkRow [(22, -1), (14, 1), (0, -2)]                         -- T - 2 ≤ mt
-def r_Lm1    : ZRow := mkRow [(0, 1), (17, 1)]                                    -- L ≤ -1
-def r_L4Hm1  : ZRow := mkRow [(0, 1), (17, 1), (7, -4)]                           -- L ≤ 4H - 1
-def r_L6H    : ZRow := mkRow [(7, 6), (17, -1)]                                   -- 6H ≤ L
+  mkRow [(7, rst), (24, mul), (slot, -1)]
+def r_X0   : ZRow := mkRow [(18, -1)]
+def r_XH   : ZRow := mkRow [(7, 1), (18, -1)]
+def r_X3H  : ZRow := mkRow [(7, 3), (18, -1)]
+def r_L2H  : ZRow := mkRow [(7, 2), (17, -1)]
+def r_L4H  : ZRow := mkRow [(7, 4), (17, -1)]
+def r_Mle  (m : Int) : ZRow := mkRow [(24, 1), (7, -m)]
+def r_Hz   : ZRow := mkRow [(7, 1), (16, -1)]
+def r_2HG  : ZRow := mkRow [(7, 2), (8, -1)]
+def r_farN0 : ZRow := mkRow [(5, 1), (8, 2), (1, -1), (4, -2)]
+def r_farN1 : ZRow := mkRow [(8, 2), (2, 1), (12, -1), (1, -2), (4, -2)]
+def r_mt_le2 : ZRow := mkRow [(0, -2), (14, 1)]
+def r_mt_0p  : ZRow := mkRow [(22, 1)]
+def r_mt_ep  : ZRow := mkRow [(22, 1), (14, -1), (0, 2)]
+def r_mt_em  : ZRow := mkRow [(22, -1), (14, 1), (0, -2)]
+def r_L6H    : ZRow := mkRow [(7, 6), (17, -1)]
 def ubaBaseRows24 (P : Int) : List ZRow :=
   r_hL :: r_hX :: ubaBaseRows P
 def farExtraRows : List ZRow := [r_hg, r_ie, r_f_wr, r_f_ef, r_f_gr, r_f_hr, r_pk3]
@@ -1917,88 +1822,98 @@ def ffIs2H   (f : FullField) : Bool := f == .main2H || f == .main2HMt
 def ffIs3H   (f : FullField) : Bool := f == .main3H || f == .main3HMt
 def ffHasMt  (f : FullField) : Bool := f == .zeroMt || f == .farMt || f == .nearMt || f == .mainMt || f == .main2HMt || f == .main3HMt
 def ffHasHb0 (f : FullField) : Bool := !ffIsNear f
-def checkTree24 (fld : FullField) (ctx : List ZRow) : ZTree → Bool
+def checkTree24 (fld : FullField) (ctx : List ZRow) : ZTree -> Bool
   | .L w => runLeaf 24 NN_FULL ctx w
+  | .P c => runPeel1 24 NN_FULL ctx c
+  | .Q s p => runPeel2 24 NN_FULL ctx s p
   | .B2 op t a b =>
     if op < 24 then
       let idx := Nat.add op 1
       checkTree24 fld (mkRow [(0, -t), (idx, 1)] :: ctx) a &&
       checkTree24 fld (mkRow [(0, t + 1), (idx, -1)] :: ctx) b
-    else if op == 30 then -- ubS h.q.hp: r-e ≤ 2t ∨ 2t+2 ≤ r-e
+    else if op == 30 then
       checkTree24 fld (mkRow [(0, -(2 * t)), (2, 1), (3, -1)] :: ctx) a &&
       checkTree24 fld (mkRow [(0, 2 * t + 2), (2, -1), (3, 1)] :: ctx) b
-    else if op == 31 then -- ubS ae: ae ≤ 2t ∨ 2t+2 ≤ ae
+    else if op == 31 then
       checkTree24 fld (mkRow [(0, -(2 * t)), (6, 1)] :: ctx) a &&
       checkTree24 fld (mkRow [(0, 2 * t + 2), (6, -1)] :: ctx) b
-    else if op == 32 then -- ubS modT: T-2u ≤ 4t ∨ 4t+4 ≤ T-2u
+    else if op == 32 then
       checkTree24 fld (mkRow [(0, -(4 * t)), (14, 1), (15, -2)] :: ctx) a &&
       checkTree24 fld (mkRow [(0, 4 * t + 4), (14, -1), (15, 2)] :: ctx) b
-    else if op == 33 then -- h.vCases
+    else if op == 33 then
       checkTree24 fld (r_v0 :: ctx) a &&
       checkTree24 fld (pushRows [r_v1p, r_v1m, r_a1p, r_a1m, r_r1, r_2kw4, r_T0, r_u0] ctx) b
-    else if op == 34 then -- h.uCases
+    else if op == 34 then
       checkTree24 fld (r_u0 :: ctx) a &&
       checkTree24 fld (pushRows [r_u1, r_T2, r_a3, r_ri2, r_ki1] ctx) b
-    else if op == 35 then -- h.fix
+    else if op == 35 then
       checkTree24 fld (r_T0 :: ctx) a &&
       checkTree24 fld (pushRows [r_T2, r_v0, r_fix2] ctx) b
-    else if op == 36 then -- h.cash67
+    else if op == 36 then
       checkTree24 fld (r_T0 :: ctx) a &&
       checkTree24 fld (pushRows [r_T2, r_c67] ctx) b
-    else if op == 41 && ffIsZero fld then -- h.neg hz
+    else if op == 41 && ffIsZero fld then
       checkTree24 fld (r_wpos :: ctx) a &&
       checkTree24 fld (pushRows [r_wm1, r_vkw] ctx) b
-    else if op == 42 && ffIsZero fld then -- h.vCases + hz.hv
+    else if op == 42 && ffIsZero fld then
       checkTree24 fld (r_v0 :: ctx) a &&
       checkTree24 fld (pushRows [r_v1p, r_v1m, r_a1p, r_a1m, r_r1, r_2kw4, r_T0, r_u0, r_e0, r_r2, r_w0] ctx) b
-    else if op == 43 && ffHasHb0 fld then -- ubV hb0 (H ∣ 4*(k-r+w))
+    else if op == 43 && ffHasHb0 fld then
       checkTree24 fld (mkRow [(1, 4), (2, -4), (4, 4), (7, -t)] :: ctx) a &&
       checkTree24 fld (mkRow [(1, -4), (2, 4), (4, -4), (7, t + 1)] :: ctx) b
-    else if op == 44 && ffIsFar fld then -- hf: 2G-i ≤ r ∨ 2G+a ≤ w+r
+    else if op == 44 && ffIsFar fld then
       checkTree24 fld (r_hf0 :: ctx) a &&
       checkTree24 fld (r_hf1 :: ctx) b
-    else if op == 45 && ffIsNear fld then -- nu: 4(a+2G-w-r) ≤ M ∨ 4G-2(r+i) ≤ M
+    else if op == 45 && ffIsNear fld then
       checkTree24 fld (r_nu0 :: ctx) a &&
       checkTree24 fld (r_nu1 :: ctx) b
-    else if op == 46 && ffIsNear fld then -- uca nuq: M ≤ 4G-H ∨ (4G ≤ L ∧ 4G ≤ M)
+    else if op == 46 && ffIsNear fld then
       checkTree24 fld (r_uq0 :: ctx) a &&
       checkTree24 fld (pushRows [r_uq1a, r_uq1b] ctx) b
-    else if op == 47 && ffHasMt fld then -- mt = max (T-2) 0 split
+    else if op == 47 && ffHasMt fld then
       checkTree24 fld (pushRows [r_mt_le2, r_mt_0p] ctx) a &&
       checkTree24 fld (pushRows [r_T2, r_mt_ep, r_mt_em] ctx) b
+    else if op == 48 && !ffIsZero fld then
+      checkTree24 fld (mkRow [(7, -t), (8, 1)] :: ctx) a &&
+      checkTree24 fld (mkRow [(7, t + 1), (8, -1)] :: ctx) b
     else false
   | .B3 op _ a b c =>
-    if op == 2 && ffIsZero fld then -- h.noGPay
+    if op == 2 && ffIsZero fld then
       checkTree24 fld (r_ngp0 :: ctx) a &&
       checkTree24 fld (pushRows [r_T2, r_fix2] ctx) b &&
       checkTree24 fld (r_ngp2 :: ctx) c
-    else if op == 3 && ffIsFar fld then -- hp
+    else if op == 3 && ffIsFar fld then
       checkTree24 fld (r_hp0 :: ctx) a &&
       checkTree24 fld (pushRows [r_hp1p, r_hp1m, r_L0] ctx) b &&
       checkTree24 fld (r_hp2 :: ctx) c
-    else if op == 4 && ffIs2H fld then -- hb2
+    else if op == 4 && ffIs2H fld then
       checkTree24 fld (r_hb2_0 :: ctx) a &&
       checkTree24 fld (pushRows [r_hb2_1p, r_hb2_1m, r_L0] ctx) b &&
       checkTree24 fld (r_hb2_2 :: ctx) c
-    else if op == 5 && ffIs3H fld then -- hb3
+    else if op == 5 && ffIs3H fld then
       checkTree24 fld (r_hb3_0 :: ctx) a &&
       checkTree24 fld (pushRows [r_hb3_1p, r_hb3_1m, r_L0, r_n_X] ctx) b &&
       checkTree24 fld (r_hb3_2 :: ctx) c
     else false
   | .B4 op a b c d =>
-    if op == 0 && !ffIsZero fld then -- h.bucket
+    if op == 0 && !ffIsZero fld then
       checkTree24 fld (pushRows [r_GHp, r_GHm] ctx) a &&
       checkTree24 fld (pushRows [r_G2Hp, r_G2Hm, r_cGp, r_cGm] ctx) b &&
       checkTree24 fld (pushRows [r_G3Hp, r_G3Hm, r_2G3c] ctx) c &&
       checkTree24 fld (pushRows [r_4HG, r_4Hc] ctx) d
-    else if op == 1 && ffIsMain fld then -- h.ueM
+    else if op == 1 && ffIsMain fld then
       checkTree24 fld (pushRows [r_T2, r_fix2] ctx) a &&
       checkTree24 fld (r_a_le1 :: ctx) b &&
       checkTree24 fld (pushRows [r_T0, r_a_ge2, r_ubv_b, r_ueM_c] ctx) c &&
       checkTree24 fld (pushRows [r_T0, r_a_ge2, r_ubv_e, r_ueM_f] ctx) d
+    else if op == 2 && ffIsMain fld then
+      checkTree24 fld (pushRows [r_T2, r_fix2] ctx) a &&
+      checkTree24 fld (r_a_ge1 :: ctx) b &&
+      checkTree24 fld (pushRows [r_T0, r_a_le0, r_ubv_b, r_ueM_c] ctx) c &&
+      checkTree24 fld (pushRows [r_T0, r_a_le0, r_ubv_e, r_ueM_f] ctx) d
     else false
   | .B5 op a b c d e =>
-    if op == 0 && ffIsMain fld then -- h.ubv
+    if op == 0 && ffIsMain fld then
       checkTree24 fld (pushRows [r_T2, r_fix2] ctx) a &&
       checkTree24 fld (pushRows [r_T0, r_ubv_a, r_ubv_b, r_ubv_c] ctx) b &&
       checkTree24 fld (pushRows [r_T0, r_ubv_d, r_ubv_e, r_ubv_f] ctx) c &&
@@ -2006,7 +1921,7 @@ def checkTree24 (fld : FullField) (ctx : List ZRow) : ZTree → Bool
       checkTree24 fld (pushRows [r_T0, r_ubv_g, r_ubv_h, r_ubv_i, r_ubv_f] ctx) e
     else false
   | .B7 op a b c d e f g =>
-    if op == 0 && ffIsZero fld then -- h.ucJ
+    if op == 0 && ffIsZero fld then
       checkTree24 fld (pushRows [r_T2, r_fix2] ctx) a &&
       checkTree24 fld (pushRows [r_T0, r_kaw] ctx) b &&
       checkTree24 fld (pushRows [r_T0, r_awk, r_r2w, r_ucJ2] ctx) c &&
@@ -2014,7 +1929,7 @@ def checkTree24 (fld : FullField) (ctx : List ZRow) : ZTree → Bool
       checkTree24 fld (pushRows [r_T0, r_awk, r_r2w, r_ucJ4] ctx) e &&
       checkTree24 fld (pushRows [r_T0, r_awk, r_r2w, r_ucJ5] ctx) f &&
       checkTree24 fld (pushRows [r_T0, r_awk, r_r2w, r_ucJ6] ctx) g
-    else if op == 1 && ffIsZero fld then -- h.zero67
+    else if op == 1 && ffIsZero fld then
       checkTree24 fld (r_T2 :: ctx) a &&
       checkTree24 fld (r_kaw :: ctx) b &&
       checkTree24 fld (r_z67_2 :: ctx) c &&
@@ -2022,9 +1937,17 @@ def checkTree24 (fld : FullField) (ctx : List ZRow) : ZTree → Bool
       checkTree24 fld (r_z67_4 :: ctx) e &&
       checkTree24 fld (r_z67_5 :: ctx) f &&
       checkTree24 fld (r_z67_6 :: ctx) g
+    else if op == 2 && ffIsMain fld then
+      checkTree24 fld (pushRows [r_T2, r_fix2] ctx) a &&
+      checkTree24 fld (r_e0 :: ctx) b &&
+      checkTree24 fld (r_e_ge2 :: ctx) c &&
+      checkTree24 fld (r_i_ge1 :: ctx) d &&
+      checkTree24 fld (r_a_le1 :: ctx) e &&
+      checkTree24 fld (r_l2_rw :: ctx) f &&
+      checkTree24 fld (pushRows [r_T0, r_e_le1, r_i0, r_a_ge2, r_l2_lt, r_l2_pay] ctx) g
     else false
   | .B8 op a b c d e f g h =>
-    if op == 0 && ffIsZero fld then -- h.ucM
+    if op == 0 && ffIsZero fld then
       checkTree24 fld (r_T2 :: ctx) a &&
       checkTree24 fld (r_kaw :: ctx) b &&
       checkTree24 fld (r_a_le1 :: ctx) c &&
@@ -2034,14 +1957,11 @@ def checkTree24 (fld : FullField) (ctx : List ZRow) : ZTree → Bool
       checkTree24 fld (r_ucM6 :: ctx) g &&
       checkTree24 fld (r_ucM7 :: ctx) h
     else false
-def checkCases24 (baseCtx : List ZRow) : List (FullField × List ZRow × ZTree) → Bool
-  | [] => true
-  | (fld, ex, t) :: rest => checkTree24 fld (pushRows ex baseCtx) t && checkCases24 baseCtx rest
 private theorem nnEnv_full {k r e w a H G c b v i p T u z L xT yT yW yJ mt sp M : Int}
-    (hr : 0 ≤ r) (he : 0 ≤ e) (ha : 0 ≤ a) (hae : 0 ≤ a - a % 2)
-    (hH : 0 ≤ H) (hG : 0 ≤ G) (hc : 0 ≤ c) (hb : 0 ≤ b)
-    (hv : 0 ≤ v) (hi : 0 ≤ i) (hp : 0 ≤ p) (hT : 0 ≤ T) (hu : 0 ≤ u)
-    (hz : 0 ≤ z) (hmt : 0 ≤ mt) (hsp : 0 ≤ sp) :
+    (hr : 0 <= r) (he : 0 <= e) (ha : 0 <= a) (hae : 0 <= a - a % 2)
+    (hH : 0 <= H) (hG : 0 <= G) (hc : 0 <= c) (hb : 0 <= b)
+    (hv : 0 <= v) (hi : 0 <= i) (hp : 0 <= p) (hT : 0 <= T) (hu : 0 <= u)
+    (hz : 0 <= z) (hmt : 0 <= mt) (hsp : 0 <= sp) :
     NNEnv [k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, yW, yJ, mt, sp, M]
       (Nat.shiftRight NN_FULL 1) := by
   refine ⟨fun h => absurd h (by decide), fun _ => hr, fun _ => he,
@@ -2063,64 +1983,64 @@ private theorem allZ_ubaBase24 {k r e w a H G c b v i p T u z L xT yT yW yJ mt s
   have hrest : AllZ [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, yW, yJ, mt, sp, M]
       [r_hH, r_he2, r_hv2, r_hK, r_hs, r_bi, r_so, r_lim, r_olim, r_flr,
        r_re, r_um, r_ut, r_uv, r_av, r_uk, r_ur, r_ue, r_ya, r_ay, r_cm, r_rb] := by
-    refine ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩
+    refine ⟨_mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega), trivial⟩
   unfold ubaBaseRows24 ubaBaseRows
   unfold ubJ at lev
-  refine ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), ?_⟩
+  refine ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), ?_⟩
   by_cases hP : P = 2048
-  · subst hP
+  . subst hP
     simp only [↓reduceIte] at lev
     simp only [beq_self_eq_true, ↓reduceIte, List.cons_append, List.nil_append]
-    exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hrest⟩
-  · have hPb : (P == 2048) = false := beq_false_of_ne hP
+    exact ⟨_mv (by simp [termsVal, evalAt]; omega), hrest⟩
+  . have hPb : (P == 2048) = false := beq_false_of_ne hP
     simp only [hPb, Bool.false_eq_true, ↓reduceIte, List.cons_append, List.nil_append]
     simp only [hP, ↓reduceIte] at lev
-    exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-           mkRow_valid (by simp [termsVal, evalAt]; omega), hrest⟩
+    exact ⟨_mv (by simp [termsVal, evalAt]; omega),
+           _mv (by simp [termsVal, evalAt]; omega), hrest⟩
 structure FieldWit (k r e w a H G c b v i p T u z L xT yT yW yJ mt sp M : Int) (fld : FullField) : Prop where
-  hG0   : 0 ≤ G
-  hmt0  : 0 ≤ mt
-  hsp0  : 0 ≤ sp
-  hmtEq : ffHasMt fld = true → mt = max (T - 2) 0
-  hhb0  : ffHasHb0 fld = true → H ∣ 4 * (k - r + w)
-  hZero : ffIsZero fld = true → G = 0 ∧ Zero53 k r e w v i
-  hHG   : ffIsZero fld = false → H ≤ G
-  hFar  : ffIsFar fld = true → (2 * G - i ≤ r ∨ 2 * G + a ≤ w + r) ∧
-            (4 * (k - r + w) ≤ H ∨ (4 * (k - r + w) = 2 * H ∧ 0 ≤ L) ∨ 3 * H ≤ 4 * (k - r + w))
-  hNear : ffIsNear fld = true → (4 * (a + 2 * G - w - r) ≤ M ∨ 4 * G - 2 * (r + i) ≤ M) ∧
-            (4 * G - H < M → 4 * G ≤ L ∧ 4 * G ≤ M)
-  hMain : ffIsMain fld = true → High53 k r e w a H G b v i
-  h2H   : ffIs2H fld = true → 4 * (k - r + w) ≤ 9 * H ∨ (4 * (k - r + w) = 10 * H ∧ 0 ≤ L) ∨ 11 * H ≤ 4 * (k - r + w)
-  h3H   : ffIs3H fld = true → 4 * (k - r + w) ≤ 15 * H ∨ (4 * (k - r + w) = 16 * H ∧ 0 ≤ L ∧ -H ≤ xT) ∨ 17 * H ≤ 4 * (k - r + w)
+  hG0   : 0 <= G
+  hmt0  : 0 <= mt
+  hsp0  : 0 <= sp
+  hmtEq : ffHasMt fld = true -> mt = max (T - 2) 0
+  hhb0  : ffHasHb0 fld = true -> H ∣ 4 * (k - r + w)
+  hZero : ffIsZero fld = true -> G = 0 /\ Zero53 k r e w v i
+  hHG   : ffIsZero fld = false -> H <= G
+  hFar  : ffIsFar fld = true -> (2 * G - i <= r \/ 2 * G + a <= w + r) /\
+            (4 * (k - r + w) <= H \/ (4 * (k - r + w) = 2 * H /\ 0 <= L) \/ 3 * H <= 4 * (k - r + w))
+  hNear : ffIsNear fld = true -> (4 * (a + 2 * G - w - r) <= M \/ 4 * G - 2 * (r + i) <= M) /\
+            (4 * G - H < M -> 4 * G <= L /\ 4 * G <= M)
+  hMain : ffIsMain fld = true -> High53 k r e w a H G b v i
+  h2H   : ffIs2H fld = true -> 4 * (k - r + w) <= 9 * H \/ (4 * (k - r + w) = 10 * H /\ 0 <= L) \/ 11 * H <= 4 * (k - r + w)
+  h3H   : ffIs3H fld = true -> 4 * (k - r + w) <= 15 * H \/ (4 * (k - r + w) = 16 * H /\ 0 <= L /\ -H <= xT) \/ 17 * H <= 4 * (k - r + w)
 private theorem checkTree24_sound {k r e w a H G c b v i p T u z L xT yT yW yJ mt sp M : Int} {fld : FullField}
     (h : uba k r e w a H G c b v i p T u z L xT)
     (fw : FieldWit k r e w a H G c b v i p T u z L xT yT yW yJ mt sp M fld)
     (tree : ZTree) :
     ∀ (ctx : List ZRow),
-      AllZ [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, yW, yJ, mt, sp, M] ctx →
-      checkTree24 fld ctx tree = true → False := by
+      AllZ [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, yW, yJ, mt, sp, M] ctx ->
+      checkTree24 fld ctx tree = true -> False := by
   have hnn : NNEnv [k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, yW, yJ, mt, sp, M]
       (Nat.shiftRight NN_FULL 1) := by
     obtain ⟨_, un, _, _, _, _, _, _, _, yn, _, _, _, _⟩ := h.basics
@@ -2130,321 +2050,368 @@ private theorem checkTree24_sound {k r e w a H G c b v i p T u z L xT yT yW yJ m
   | L wpack =>
     intro ctx hctx hok
     exact runLeaf_sound hctx hnn hok
+  | P code =>
+    intro ctx hctx hok
+    exact runPeel1_sound hctx hnn hok
+  | Q sp pp =>
+    intro ctx hctx hok
+    exact runPeel2_sound hctx hnn hok
   | B2 op t ta tb iha ihb =>
     intro ctx hctx hok
     unfold checkTree24 at hok
     by_cases h0 : op < 24
-    · simp only [h0, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h0, ↓reduceIte, Bool.and_eq_true] at hok
       set idx := Nat.add op 1
       rcases le_or_gt (evalAt [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, yW, yJ, mt, sp, M] idx) t with hle | hgt
-      · apply iha _ _ hok.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
     simp only [h0, ↓reduceIte] at hok
     by_cases h30 : (op == 30) = true
-    · simp only [h30, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h30, ↓reduceIte, Bool.and_eq_true] at hok
       rcases ubS h.q.hp (by decide) t with h1 | h2
-      · apply iha _ _ hok.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
     simp only [h30, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h31 : (op == 31) = true
-    · simp only [h31, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h31, ↓reduceIte, Bool.and_eq_true] at hok
       rcases byA74 a t with h1 | h2
-      · apply iha _ _ hok.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
     simp only [h31, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h32 : (op == 32) = true
-    · simp only [h32, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h32, ↓reduceIte, Bool.and_eq_true] at hok
       rcases ubS h.modT (by decide) t with h1 | h2
-      · apply iha _ _ hok.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
     simp only [h32, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h33 : (op == 33) = true
-    · simp only [h33, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h33, ↓reduceIte, Bool.and_eq_true] at hok
       rcases h.vCases with h1 | ⟨h1, h2, h3, h4, h5, h6⟩
-      · apply iha _ _ hok.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
     simp only [h33, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h34 : (op == 34) = true
-    · simp only [h34, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h34, ↓reduceIte, Bool.and_eq_true] at hok
       rcases h.uCases with h1 | ⟨h1, h2, h3, h4, h5⟩
-      · apply iha _ _ hok.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
     simp only [h34, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h35 : (op == 35) = true
-    · simp only [h35, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h35, ↓reduceIte, Bool.and_eq_true] at hok
       rcases h.fix with h1 | ⟨h1, h2, h3⟩
-      · apply iha _ _ hok.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
     simp only [h35, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h36 : (op == 36) = true
-    · simp only [h36, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h36, ↓reduceIte, Bool.and_eq_true] at hok
       rcases h.cash67 with h1 | ⟨h1, h2⟩
-      · apply iha _ _ hok.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
     simp only [h36, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h41 : ((op == 41) && ffIsZero fld) = true
-    · simp only [h41, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h41, ↓reduceIte, Bool.and_eq_true] at hok
       have hfz : ffIsZero fld = true := (Bool.and_eq_true _ _).mp h41 |>.2
       obtain ⟨hGe, hz⟩ := fw.hZero hfz
       subst hGe
       rcases h.neg hz with h1 | ⟨h1, h2⟩
-      · apply iha _ _ hok.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
     simp only [h41, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h42 : ((op == 42) && ffIsZero fld) = true
-    · simp only [h42, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h42, ↓reduceIte, Bool.and_eq_true] at hok
       have hfz : ffIsZero fld = true := (Bool.and_eq_true _ _).mp h42 |>.2
       obtain ⟨hGe, hz⟩ := fw.hZero hfz
       subst hGe
       rcases h.vCases with h1 | ⟨h1, h2, h3, h4, h5, h6⟩
-      · apply iha _ _ hok.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · obtain ⟨he0, hr2, hw0, _⟩ := hz.hv h1
+      . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . obtain ⟨he0, hr2, hw0, _⟩ := hz.hv h1
         apply ihb _ _ hok.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
     simp only [h42, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h43 : ((op == 43) && ffHasHb0 fld) = true
-    · simp only [h43, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h43, ↓reduceIte, Bool.and_eq_true] at hok
       have hhb := fw.hhb0 ((Bool.and_eq_true _ _).mp h43 |>.2)
       rcases ubV hhb (by have := h.q.hH; omega) t with h1 | h2
-      · apply iha _ _ hok.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; linarith), hctx⟩
-      · apply ihb _ _ hok.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; linarith), hctx⟩
+      . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; linarith), hctx⟩
+      . apply ihb _ _ hok.2; exact ⟨_mv (by simp [termsVal, evalAt]; linarith), hctx⟩
     simp only [h43, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h44 : ((op == 44) && ffIsFar fld) = true
-    · simp only [h44, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h44, ↓reduceIte, Bool.and_eq_true] at hok
       rcases (fw.hFar ((Bool.and_eq_true _ _).mp h44 |>.2)).1 with h1 | h2
-      · apply iha _ _ hok.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
     simp only [h44, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h45 : ((op == 45) && ffIsNear fld) = true
-    · simp only [h45, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h45, ↓reduceIte, Bool.and_eq_true] at hok
       rcases (fw.hNear ((Bool.and_eq_true _ _).mp h45 |>.2)).1 with h1 | h2
-      · apply iha _ _ hok.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
     simp only [h45, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h46 : ((op == 46) && ffIsNear fld) = true
-    · simp only [h46, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h46, ↓reduceIte, Bool.and_eq_true] at hok
       rcases uca (fw.hNear ((Bool.and_eq_true _ _).mp h46 |>.2)).2 with h1 | ⟨h1, h2⟩
-      · apply iha _ _ hok.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
     simp only [h46, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h47 : ((op == 47) && ffHasMt fld) = true
-    · simp only [h47, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h47, ↓reduceIte, Bool.and_eq_true] at hok
       have hmt := fw.hmtEq ((Bool.and_eq_true _ _).mp h47 |>.2)
       rcases le_or_gt T 2 with hT | hT
-      · apply iha _ _ hok.1
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihb _ _ hok.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply iha _ _ hok.1
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihb _ _ hok.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
     simp only [h47, Bool.false_eq_true, ↓reduceIte] at hok
+    by_cases h48 : ((op == 48) && !ffIsZero fld) = true
+    . simp only [h48, ↓reduceIte, Bool.and_eq_true] at hok
+      rcases ubV h.hg (by have := h.q.hH; omega) t with h1 | h2
+      . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; linarith), hctx⟩
+      . apply ihb _ _ hok.2; exact ⟨_mv (by simp [termsVal, evalAt]; linarith), hctx⟩
+    simp only [h48, Bool.false_eq_true, ↓reduceIte] at hok
   | B3 op _ ta tb tc iha ihb ihc =>
     intro ctx hctx hok
     unfold checkTree24 at hok
     by_cases h2 : ((op == 2) && ffIsZero fld) = true
-    · simp only [h2, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h2, ↓reduceIte, Bool.and_eq_true] at hok
       obtain ⟨hGe, _⟩ := fw.hZero ((Bool.and_eq_true _ _).mp h2 |>.2)
       subst hGe
       rcases h.noGPay with h0 | ⟨h1, h2⟩ | h3
-      · apply iha _ _ hok.1.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihc _ _ hok.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply iha _ _ hok.1.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihc _ _ hok.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
     simp only [h2, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h3 : ((op == 3) && ffIsFar fld) = true
-    · simp only [h3, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h3, ↓reduceIte, Bool.and_eq_true] at hok
       rcases (fw.hFar ((Bool.and_eq_true _ _).mp h3 |>.2)).2 with h0 | ⟨h1, h2⟩ | h3
-      · apply iha _ _ hok.1.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihc _ _ hok.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply iha _ _ hok.1.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihc _ _ hok.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
     simp only [h3, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h4 : ((op == 4) && ffIs2H fld) = true
-    · simp only [h4, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h4, ↓reduceIte, Bool.and_eq_true] at hok
       rcases fw.h2H ((Bool.and_eq_true _ _).mp h4 |>.2) with h0 | ⟨h1, h2⟩ | h3
-      · apply iha _ _ hok.1.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihc _ _ hok.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply iha _ _ hok.1.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihc _ _ hok.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
     simp only [h4, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h5 : ((op == 5) && ffIs3H fld) = true
-    · simp only [h5, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h5, ↓reduceIte, Bool.and_eq_true] at hok
       rcases fw.h3H ((Bool.and_eq_true _ _).mp h5 |>.2) with h0 | ⟨h1, h2, h3⟩ | h4
-      · apply iha _ _ hok.1.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihc _ _ hok.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply iha _ _ hok.1.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihc _ _ hok.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
     simp only [h5, Bool.false_eq_true, ↓reduceIte] at hok
   | B4 op ta tb tc td iha ihb ihc ihd =>
     intro ctx hctx hok
     unfold checkTree24 at hok
     by_cases h0 : ((op == 0) && !ffIsZero fld) = true
-    · simp only [h0, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h0, ↓reduceIte, Bool.and_eq_true] at hok
       have hnz : ffIsZero fld = false := by
         have := (Bool.and_eq_true _ _).mp h0 |>.2; simpa using this
       rcases h.bucket (fw.hHG hnz) with hb | ⟨hb, hc⟩ | ⟨hb, hc⟩ | ⟨hb, hc⟩
-      · apply iha _ _ hok.1.1.1
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihb _ _ hok.1.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihc _ _ hok.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihd _ _ hok.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply iha _ _ hok.1.1.1
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihb _ _ hok.1.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihc _ _ hok.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihd _ _ hok.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
     simp only [h0, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h1 : ((op == 1) && ffIsMain fld) = true
-    · simp only [h1, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h1, ↓reduceIte, Bool.and_eq_true] at hok
       have hhigh := fw.hMain ((Bool.and_eq_true _ _).mp h1 |>.2)
       rcases h.ueM hhigh with ⟨h1, h2⟩ | h1 | ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩
-      · apply iha _ _ hok.1.1.1
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihb _ _ hok.1.1.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihc _ _ hok.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihd _ _ hok.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply iha _ _ hok.1.1.1
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihb _ _ hok.1.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihc _ _ hok.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihd _ _ hok.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
     simp only [h1, Bool.false_eq_true, ↓reduceIte] at hok
+    by_cases h2 : ((op == 2) && ffIsMain fld) = true
+    . simp only [h2, ↓reduceIte, Bool.and_eq_true] at hok
+      have hhigh := fw.hMain ((Bool.and_eq_true _ _).mp h2 |>.2)
+      rcases litH_a0 h hhigh with ⟨h1, h2⟩ | h1 | ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩
+      . apply iha _ _ hok.1.1.1
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihb _ _ hok.1.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihc _ _ hok.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihd _ _ hok.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+    simp only [h2, Bool.false_eq_true, ↓reduceIte] at hok
   | B5 op ta tb tc td te iha ihb ihc ihd ihe =>
     intro ctx hctx hok
     unfold checkTree24 at hok
     by_cases h0 : ((op == 0) && ffIsMain fld) = true
-    · simp only [h0, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h0, ↓reduceIte, Bool.and_eq_true] at hok
       have hhigh := fw.hMain ((Bool.and_eq_true _ _).mp h0 |>.2)
       rcases h.ubv hhigh with ⟨h1, h2⟩ | ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4, h5⟩ | ⟨h1, h2, h3, h4, h5⟩
-      · apply iha _ _ hok.1.1.1.1
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihb _ _ hok.1.1.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihc _ _ hok.1.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihd _ _ hok.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihe _ _ hok.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply iha _ _ hok.1.1.1.1
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihb _ _ hok.1.1.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihc _ _ hok.1.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihd _ _ hok.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihe _ _ hok.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
     simp only [h0, Bool.false_eq_true, ↓reduceIte] at hok
   | B7 op ta tb tc td te tf tg iha ihb ihc ihd ihe ihf ihg =>
     intro ctx hctx hok
     unfold checkTree24 at hok
     by_cases h0 : ((op == 0) && ffIsZero fld) = true
-    · simp only [h0, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h0, ↓reduceIte, Bool.and_eq_true] at hok
       obtain ⟨hGe, _⟩ := fw.hZero ((Bool.and_eq_true _ _).mp h0 |>.2)
       subst hGe
       rcases h.ucJ with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩
-      · apply iha _ _ hok.1.1.1.1.1.1
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihb _ _ hok.1.1.1.1.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihc _ _ hok.1.1.1.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihd _ _ hok.1.1.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihe _ _ hok.1.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihf _ _ hok.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihg _ _ hok.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply iha _ _ hok.1.1.1.1.1.1
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihb _ _ hok.1.1.1.1.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihc _ _ hok.1.1.1.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihd _ _ hok.1.1.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihe _ _ hok.1.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihf _ _ hok.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihg _ _ hok.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
     simp only [h0, Bool.false_eq_true, ↓reduceIte] at hok
     by_cases h1 : ((op == 1) && ffIsZero fld) = true
-    · simp only [h1, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h1, ↓reduceIte, Bool.and_eq_true] at hok
       obtain ⟨hGe, _⟩ := fw.hZero ((Bool.and_eq_true _ _).mp h1 |>.2)
       subst hGe
       rcases h.zero67 with h1 | h1 | h1 | ⟨h1, h2⟩ | h1 | h1 | h1
-      · apply iha _ _ hok.1.1.1.1.1.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.1.1.1.1.1.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihc _ _ hok.1.1.1.1.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihd _ _ hok.1.1.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihe _ _ hok.1.1.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihf _ _ hok.1.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihg _ _ hok.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply iha _ _ hok.1.1.1.1.1.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.1.1.1.1.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihc _ _ hok.1.1.1.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihd _ _ hok.1.1.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihe _ _ hok.1.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihf _ _ hok.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihg _ _ hok.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
     simp only [h1, Bool.false_eq_true, ↓reduceIte] at hok
+    by_cases h2 : ((op == 2) && ffIsMain fld) = true
+    . simp only [h2, ↓reduceIte, Bool.and_eq_true] at hok
+      have hhigh := fw.hMain ((Bool.and_eq_true _ _).mp h2 |>.2)
+      rcases litH_p3 h hhigh with ⟨h1, h2⟩ | h1 | h1 | h1 | h1 | h1 | ⟨h1, h2, h3, h4, h5, h6⟩
+      . apply iha _ _ hok.1.1.1.1.1.1
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihb _ _ hok.1.1.1.1.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihc _ _ hok.1.1.1.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihd _ _ hok.1.1.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihe _ _ hok.1.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihf _ _ hok.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihg _ _ hok.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+    simp only [h2, Bool.false_eq_true, ↓reduceIte] at hok
   | B8 op ta tb tc td te tf tg th iha ihb ihc ihd ihe ihf ihg ihh =>
     intro ctx hctx hok
     unfold checkTree24 at hok
     by_cases h0 : ((op == 0) && ffIsZero fld) = true
-    · simp only [h0, ↓reduceIte, Bool.and_eq_true] at hok
+    . simp only [h0, ↓reduceIte, Bool.and_eq_true] at hok
       obtain ⟨hGe, _⟩ := fw.hZero ((Bool.and_eq_true _ _).mp h0 |>.2)
       subst hGe
       rcases h.ucM with h1 | h1 | h1 | h1 | ⟨h1, h2⟩ | h1 | h1 | h1
-      · apply iha _ _ hok.1.1.1.1.1.1.1; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihb _ _ hok.1.1.1.1.1.1.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihc _ _ hok.1.1.1.1.1.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihd _ _ hok.1.1.1.1.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihe _ _ hok.1.1.1.2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
-      · apply ihf _ _ hok.1.1.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihg _ _ hok.1.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
-      · apply ihh _ _ hok.2; exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply iha _ _ hok.1.1.1.1.1.1.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.1.1.1.1.1.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihc _ _ hok.1.1.1.1.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihd _ _ hok.1.1.1.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihe _ _ hok.1.1.1.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+      . apply ihf _ _ hok.1.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihg _ _ hok.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihh _ _ hok.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
     simp only [h0, Bool.false_eq_true, ↓reduceIte] at hok
-def checkTreeList (fld : FullField) (baseCtx : List ZRow) : List (List ZRow) → List ZTree → Bool
+def checkTreeList (fld : FullField) (baseCtx : List ZRow) : List (List ZRow) -> List ZTree -> Bool
   | [], [] => true
   | r :: rs, t :: ts => checkTree24 fld (pushRows r baseCtx) t && checkTreeList fld baseCtx rs ts
   | _, _ => false
-def r_zero_neg : ZRow := mkRow [(7, 1), (2, -4), (3, 4), (12, -8)] -- H ≤ 4*r - 4*e + 8*i
+def r_zero_neg : ZRow := mkRow [(7, 1), (2, -4), (3, 4), (12, -8)]
 def spRows (useSp : Bool) : List ZRow := match useSp with | true => [r_sp] | false => []
 def mainK7 (m : Mode53) : Int := match m with | .g => -8 | .f => -9 | _ => -6
 private theorem AllZ_append {xs : List Int} {rs1 rs2 : List ZRow}
@@ -2453,11 +2420,11 @@ private theorem AllZ_append {xs : List Int} {rs1 rs2 : List ZRow}
   | nil => exact h2
   | cons r rs ih => exact ⟨h1.1, ih h1.2⟩
 private theorem allZ_spRows {k r e w a H G c b v i p T u z L xT yT yW yJ mt sp M : Int} {useSp : Bool}
-    (hspB : useSp = true → 2 * r - w + 2 * i - 4 * v - u ≤ sp) :
+    (hspB : useSp = true -> 2 * r - w + 2 * i - 4 * v - u <= sp) :
     AllZ [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, yW, yJ, mt, sp, M] (spRows useSp) := by
   cases useSp
-  · trivial
-  · exact ⟨mkRow_valid (by have := hspB rfl; simp [termsVal, evalAt]; omega), trivial⟩
+  . trivial
+  . exact ⟨mkRow_valid (by have := hspB rfl; simp [termsVal, evalAt]; omega), trivial⟩
 def modeZeroRows (m : Mode53) : List (List ZRow) :=
   match m with
   | .g => [
@@ -2535,7 +2502,7 @@ def modeMainCases (m : Mode53) : List (FullField × List ZRow) :=
     (.main3H, [r_G3Hp, r_G3Hm, r_2G3c, r_y_ge 19 s.rest]),
     (.main, [r_4HG, r_4Hc, r_y_ge 19 s.rest])
   ]
-def checkMainList (baseCtx : List ZRow) : List (FullField × List ZRow) → List ZTree → Bool
+def checkMainList (baseCtx : List ZRow) : List (FullField × List ZRow) -> List ZTree -> Bool
   | [], [] => true
   | (fld, r) :: rs, t :: ts => checkTree24 fld (pushRows r baseCtx) t && checkMainList baseCtx rs ts
   | _, _ => false
@@ -2551,7 +2518,7 @@ private theorem rules53_zero_aux {k r e w a H c b v i p T u z L xT yT P : Int} {
     (hmne : m ≠ .even) (h : uba k r e w a H 0 c b v i p T u z L xT) (lev : ubJ P H) (hb0 : H ∣ 4 * (k - r + w))
     (hz : Zero53 k r e w v i) (cost : m.zero H (k - r + w) z L xT yT)
     (hok : checkTreeList .zero (goalRow24 d false 0 0 0 0 :: pushRows zeroExtraRows (ubaBaseRows24 P)) (modeZeroRows m) tz = true) :
-    0 ≤ d.price k r e w a 0 c b v i p T u z L xT yT 0 := by
+    0 <= d.price k r e w a 0 c b v i p T u z L xT yT 0 := by
   by_contra hneg
   have hgoal : ZValid [1, k, r, e, w, a, a - a % 2, H, 0, c, b, v, i, p, T, u, z, L, xT, yT, 0, 0, 0, 0, 0]
       (goalRow24 d false 0 0 0 0) := by
@@ -2563,11 +2530,11 @@ private theorem rules53_zero_aux {k r e w a H c b v i p T u z L xT yT P : Int} {
   have hhw := hz.hw
   have hex : AllZ [1, k, r, e, w, a, a - a % 2, H, 0, c, b, v, i, p, T, u, z, L, xT, yT, 0, 0, 0, 0, 0] zeroExtraRows := by
     unfold zeroExtraRows
-    exact ⟨mkRow_valid (by simp [termsVal, evalAt]),
-     mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-     mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-     mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-     mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩
+    exact ⟨_mv (by simp [termsVal, evalAt]),
+     _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+     _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+     _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+     _mv (by simp [termsVal, evalAt]; omega), trivial⟩
   have hbase : AllZ [1, k, r, e, w, a, a - a % 2, H, 0, c, b, v, i, p, T, u, z, L, xT, yT, 0, 0, 0, 0, 0]
       (goalRow24 d false 0 0 0 0 :: pushRows zeroExtraRows (ubaBaseRows24 P)) :=
     ⟨hgoal, AllZ_push hex (allZ_ubaBase24 h lev)⟩
@@ -2575,7 +2542,7 @@ private theorem rules53_zero_aux {k r e w a H c b v i p T u z L xT yT P : Int} {
     ⟨le_rfl, le_rfl, le_rfl, (by intro h; cases h), fun _ => hb0, fun _ => ⟨rfl, hz⟩,
      (by intro h; cases h), (by intro h; cases h), (by intro h; cases h), (by intro h; cases h),
      (by intro h; cases h), (by intro h; cases h)⟩
-  have hzn : 4 * (k - r + w) ≤ -H → H ≤ 4 * r - 4 * e + 8 * i := by
+  have hzn : 4 * (k - r + w) <= -H -> H <= 4 * r - 4 * e + 8 * i := by
     intro h4
     obtain ⟨qH, hqH⟩ := h.hd
     have hhp := h.q.hp; have he0 := h.q.he.1; have hi0 := h.q.hi; have hv0 := h.q.hv.1
@@ -2587,40 +2554,40 @@ private theorem rules53_zero_aux {k r e w a H c b v i p T u z L xT yT P : Int} {
     obtain ⟨h0, h1, h2, h3, h4⟩ := hok
     change Zero45 H (k - r + w) L xT yT at cost
     rcases cost with ⟨c1, c2, c3, c4⟩ | ⟨c1, c2⟩ | ⟨c1, c2⟩ | ⟨c1, c2⟩ | ⟨c1, c2⟩
-    · apply checkTree24_sound h fw t0 _ _ h0
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
-    · apply checkTree24_sound h fw t1 _ _ h1
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
-    · apply checkTree24_sound h fw t2 _ _ h2
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
-    · apply checkTree24_sound h fw t3 _ _ h3
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
-    · have := hzn c1
+    . apply checkTree24_sound h fw t0 _ _ h0
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
+    . apply checkTree24_sound h fw t1 _ _ h1
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
+    . apply checkTree24_sound h fw t2 _ _ h2
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
+    . apply checkTree24_sound h fw t3 _ _ h3
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
+    . have := hzn c1
       apply checkTree24_sound h fw t4 _ _ h4
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
   | f =>
     rcases tz with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | _⟩⟩⟩ <;>
       simp only [modeZeroRows, checkTreeList, Bool.and_true, Bool.and_false, Bool.and_eq_true, Bool.false_eq_true] at hok <;> try contradiction
     obtain ⟨h0, h1, h2⟩ := hok
     change udL H (k - r + w) L xT yT at cost
     rcases cost with ⟨c1, c2, c3, c4⟩ | ⟨c1, c2⟩ | ⟨c1, c2⟩
-    · apply checkTree24_sound h fw t0 _ _ h0
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
-    · apply checkTree24_sound h fw t1 _ _ h1
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
-    · have hH := h.q.hH
-      have hc1 : 4 * (k - r + w) ≤ -H := by rcases c1 with c1 | c1 <;> omega
+    . apply checkTree24_sound h fw t0 _ _ h0
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
+    . apply checkTree24_sound h fw t1 _ _ h1
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
+    . have hH := h.q.hH
+      have hc1 : 4 * (k - r + w) <= -H := by rcases c1 with c1 | c1 <;> omega
       have := hzn hc1
       apply checkTree24_sound h fw t2 _ _ h2
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
   | p =>
     rcases tz with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨t3, _ | ⟨t4, _ | ⟨t5, _ | ⟨t6, _ | ⟨t7, _ | _⟩⟩⟩⟩⟩⟩⟩⟩ <;>
       simp only [modeZeroRows, checkTreeList, Bool.and_true, Bool.and_false, Bool.and_eq_true, Bool.false_eq_true] at hok <;> try contradiction
@@ -2628,36 +2595,36 @@ private theorem rules53_zero_aux {k r e w a H c b v i p T u z L xT yT P : Int} {
     change ube.ubf.Zero Mode53.p.spec H (k - r + w) z L xT yT at cost
     simp [ube.ubf.Zero, Mode53.spec] at cost
     rcases cost with ⟨c1,c2,c3,c4⟩ | ⟨c1,c2,c3,c4,c5⟩ | ⟨c1,c2⟩ | ⟨c1,c2,c3⟩ | ⟨c1,c2⟩ | ⟨c1,c2,c3⟩ | ⟨c1,c2,c3⟩ | ⟨c1,c2⟩
-    · apply checkTree24_sound h fw t0 _ _ h0
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
-    · apply checkTree24_sound h fw t1 _ _ h1
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega), trivial⟩ hbase
-    · apply checkTree24_sound h fw t2 _ _ h2
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
+    . apply checkTree24_sound h fw t0 _ _ h0
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
+    . apply checkTree24_sound h fw t1 _ _ h1
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega), trivial⟩ hbase
+    . apply checkTree24_sound h fw t2 _ _ h2
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
         mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega), trivial⟩ hbase
-    · apply checkTree24_sound h fw t3 _ _ h3
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega), trivial⟩ hbase
-    · apply checkTree24_sound h fw t4 _ _ h4
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega), trivial⟩ hbase
-    · have := hzn (by omega)
+    . apply checkTree24_sound h fw t3 _ _ h3
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega), trivial⟩ hbase
+    . apply checkTree24_sound h fw t4 _ _ h4
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega), trivial⟩ hbase
+    . have := hzn (by omega)
       apply checkTree24_sound h fw t5 _ _ h5
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
-    · have := hzn (by omega)
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
+    . have := hzn (by omega)
       apply checkTree24_sound h fw t6 _ _ h6
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
-    · have hH := h.q.hH; have := hzn (by omega)
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
+    . have hH := h.q.hH; have := hzn (by omega)
       apply checkTree24_sound h fw t7 _ _ h7
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
   | a =>
     rcases tz with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨t3, _ | ⟨t4, _ | ⟨t5, _ | ⟨t6, _ | ⟨t7, _ | _⟩⟩⟩⟩⟩⟩⟩⟩ <;>
       simp only [modeZeroRows, checkTreeList, Bool.and_true, Bool.and_false, Bool.and_eq_true, Bool.false_eq_true] at hok <;> try contradiction
@@ -2665,48 +2632,48 @@ private theorem rules53_zero_aux {k r e w a H c b v i p T u z L xT yT P : Int} {
     change ube.ubf.Zero Mode53.a.spec H (k - r + w) z L xT yT at cost
     simp [ube.ubf.Zero, Mode53.spec] at cost
     rcases cost with ⟨c1,c2,c3,c4⟩ | ⟨c1,c2,c3,c4,c5⟩ | ⟨c1,c2⟩ | ⟨c1,c2,c3⟩ | ⟨c1,c2⟩ | ⟨c1,c2,c3⟩ | ⟨c1,c2,c3⟩ | ⟨c1,c2⟩
-    · apply checkTree24_sound h fw t0 _ _ h0
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
-    · apply checkTree24_sound h fw t1 _ _ h1
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega), trivial⟩ hbase
-    · apply checkTree24_sound h fw t2 _ _ h2
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
+    . apply checkTree24_sound h fw t0 _ _ h0
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
+    . apply checkTree24_sound h fw t1 _ _ h1
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega), trivial⟩ hbase
+    . apply checkTree24_sound h fw t2 _ _ h2
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
         mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega), trivial⟩ hbase
-    · apply checkTree24_sound h fw t3 _ _ h3
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega), trivial⟩ hbase
-    · apply checkTree24_sound h fw t4 _ _ h4
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega), trivial⟩ hbase
-    · have := hzn (by omega)
+    . apply checkTree24_sound h fw t3 _ _ h3
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega), trivial⟩ hbase
+    . apply checkTree24_sound h fw t4 _ _ h4
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega), trivial⟩ hbase
+    . have := hzn (by omega)
       apply checkTree24_sound h fw t5 _ _ h5
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
-    · have := hzn (by omega)
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
+    . have := hzn (by omega)
       apply checkTree24_sound h fw t6 _ _ h6
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
-    · have hH := h.q.hH; have := hzn (by omega)
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
+    . have hH := h.q.hH; have := hzn (by omega)
       apply checkTree24_sound h fw t7 _ _ h7
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
   | even => exact (hmne rfl).elim
 private theorem rules53_far_aux {k r e w a H G c b v i p T u z L xT yT sp P S : Int}
     {m : Mode53} {d : Line53} {useSp : Bool} {tf : List ZTree}
     (hmne : m ≠ .even)
-    (hsp0 : 0 ≤ sp) (hspB : useSp = true → 2 * r - w + 2 * i - 4 * v - u ≤ sp)
+    (hsp0 : 0 <= sp) (hspB : useSp = true -> 2 * r - w + 2 * i - 4 * v - u <= sp)
     (h : uba k r e w a H G c b v i p T u z L xT) (lev : ubJ P H) (hb0 : H ∣ 4 * (k - r + w))
-    (hg : H ≤ G) (ie : i + v ≤ e) (hw : w ≤ r)
-    (hf : 2 * G - i ≤ r ∨ 2 * G + a ≤ w + r)
-    (hp : 4 * (k - r + w) ≤ H ∨ (4 * (k - r + w) = 2 * H ∧ 0 ≤ L) ∨ 3 * H ≤ 4 * (k - r + w))
+    (hg : H <= G) (ie : i + v <= e) (hw : w <= r)
+    (hf : 2 * G - i <= r \/ 2 * G + a <= w + r)
+    (hp : 4 * (k - r + w) <= H \/ (4 * (k - r + w) = 2 * H /\ 0 <= L) \/ 3 * H <= 4 * (k - r + w))
     (cost : m.far H (k - r + w) G a k r w i xT yT)
     (hok : checkTreeList .far (goalRow24 d true 0 0 0 S :: pushRows (spRows useSp ++ farExtraRows) (ubaBaseRows24 P)) (modeFarRows m) tf = true) :
-    0 ≤ d.price k r e w a G c b v i p T u z L xT yT e + S * sp := by
+    0 <= d.price k r e w a G c b v i p T u z L xT yT e + S * sp := by
   by_contra hneg
   have hgoal : ZValid [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, 0, 0, 0, sp, 0]
       (goalRow24 d true 0 0 0 S) := by
@@ -2717,10 +2684,10 @@ private theorem rules53_far_aux {k r e w a H G c b v i p T u z L xT yT sp P S : 
   obtain ⟨ef, gr, her, lf⟩ := h.outside hg hw hf
   have hfarEx : AllZ [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, 0, 0, 0, sp, 0] farExtraRows := by
     unfold farExtraRows
-    exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩
+    exact ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; omega), trivial⟩
   have hbase : AllZ [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, 0, 0, 0, sp, 0]
       (goalRow24 d true 0 0 0 S :: pushRows (spRows useSp ++ farExtraRows) (ubaBaseRows24 P)) :=
     ⟨hgoal, AllZ_push (AllZ_append (allZ_spRows hspB) hfarEx) (allZ_ubaBase24 h lev)⟩
@@ -2737,32 +2704,32 @@ private theorem rules53_far_aux {k r e w a H G c b v i p T u z L xT yT sp P S : 
     obtain ⟨qf, more⟩ := cost
     change Far45 H (k - r + w) yT at qf
     rcases qf with ⟨c1, c2⟩ | ⟨c1, c2⟩ | ⟨c1, c2, c3⟩ | ⟨c1, c2, c3⟩ | ⟨c1, c2⟩
-    · rcases ubV hb0 (by omega) (-1) with hneg4 | hge0
-      · rcases more.2 (by omega) with hn0 | hn1
-        · apply checkTree24_sound h fw t1 _ _ h1
-          exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
-        · apply checkTree24_sound h fw t2 _ _ h2
-          exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
-      · apply checkTree24_sound h fw t0 _ _ h0
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
-    · rcases h.far1 hg more c1 with hx0 | h2hg
-      · apply checkTree24_sound h fw t3 _ _ h3
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
-      · apply checkTree24_sound h fw t4 _ _ h4
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
-    · apply checkTree24_sound h fw t5 _ _ h5
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
-    · apply checkTree24_sound h fw t6 _ _ h6
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
-    · apply checkTree24_sound h fw t7 _ _ h7
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
+    . rcases ubV hb0 (by omega) (-1) with hneg4 | hge0
+      . rcases more.2 (by omega) with hn0 | hn1
+        . apply checkTree24_sound h fw t1 _ _ h1
+          exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
+        . apply checkTree24_sound h fw t2 _ _ h2
+          exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
+      . apply checkTree24_sound h fw t0 _ _ h0
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
+    . rcases h.far1 hg more c1 with hx0 | h2hg
+      . apply checkTree24_sound h fw t3 _ _ h3
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
+      . apply checkTree24_sound h fw t4 _ _ h4
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
+    . apply checkTree24_sound h fw t5 _ _ h5
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
+    . apply checkTree24_sound h fw t6 _ _ h6
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
+    . apply checkTree24_sound h fw t7 _ _ h7
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
   | f =>
     rcases tf with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | _⟩⟩⟩ <;>
       simp only [modeFarRows, checkTreeList, Bool.and_true, Bool.and_false, Bool.and_eq_true, Bool.false_eq_true] at hok <;> try contradiction
@@ -2770,67 +2737,67 @@ private theorem rules53_far_aux {k r e w a H G c b v i p T u z L xT yT sp P S : 
     obtain ⟨qf, fx⟩ := cost
     change FarP45 H (k - r + w) yT at qf
     rcases qf with ⟨c1, c2⟩ | ⟨c1, c2⟩
-    · rcases fx (by omega) with hn0 | hn1
-      · apply checkTree24_sound h fw t0 _ _ h0
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
-      · apply checkTree24_sound h fw t1 _ _ h1
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
-    · apply checkTree24_sound h fw t2 _ _ h2
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
+    . rcases fx (by omega) with hn0 | hn1
+      . apply checkTree24_sound h fw t0 _ _ h0
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
+      . apply checkTree24_sound h fw t1 _ _ h1
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
+    . apply checkTree24_sound h fw t2 _ _ h2
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
   | p =>
     rcases tf with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨t3, _ | _⟩⟩⟩⟩ <;>
       simp only [modeFarRows, checkTreeList, Bool.and_true, Bool.and_false, Bool.and_eq_true, Bool.false_eq_true] at hok <;> try contradiction
     obtain ⟨h0, h1, h2, h3⟩ := hok
-    change Mode53.p.spec.low * H + Mode53.p.spec.penalty * min 0 (4 * (k - r + w)) ≤ yT at cost
+    change Mode53.p.spec.low * H + Mode53.p.spec.penalty * min 0 (4 * (k - r + w)) <= yT at cost
     have hcost := ucN cost hp
     simp [Mode53.spec] at hcost
     rcases hcost with ⟨c1, c2⟩ | ⟨c1, c2, c3⟩ | ⟨c1, c2, c3⟩ | ⟨c1, c2⟩
-    · apply checkTree24_sound h fw t0 _ _ h0
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega), trivial⟩ hbase
-    · apply checkTree24_sound h fw t1 _ _ h1
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
+    . apply checkTree24_sound h fw t0 _ _ h0
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega), trivial⟩ hbase
+    . apply checkTree24_sound h fw t1 _ _ h1
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
         mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega), trivial⟩ hbase
-    · apply checkTree24_sound h fw t2 _ _ h2
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega), trivial⟩ hbase
-    · apply checkTree24_sound h fw t3 _ _ h3
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega), trivial⟩ hbase
+    . apply checkTree24_sound h fw t2 _ _ h2
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega), trivial⟩ hbase
+    . apply checkTree24_sound h fw t3 _ _ h3
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega), trivial⟩ hbase
   | a =>
     rcases tf with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨t3, _ | _⟩⟩⟩⟩ <;>
       simp only [modeFarRows, checkTreeList, Bool.and_true, Bool.and_false, Bool.and_eq_true, Bool.false_eq_true] at hok <;> try contradiction
     obtain ⟨h0, h1, h2, h3⟩ := hok
-    change Mode53.a.spec.low * H + Mode53.a.spec.penalty * min 0 (4 * (k - r + w)) ≤ yT at cost
+    change Mode53.a.spec.low * H + Mode53.a.spec.penalty * min 0 (4 * (k - r + w)) <= yT at cost
     have hcost := ucN cost hp
     simp [Mode53.spec] at hcost
     rcases hcost with ⟨c1, c2⟩ | ⟨c1, c2, c3⟩ | ⟨c1, c2, c3⟩ | ⟨c1, c2⟩
-    · apply checkTree24_sound h fw t0 _ _ h0
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega), trivial⟩ hbase
-    · apply checkTree24_sound h fw t1 _ _ h1
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
+    . apply checkTree24_sound h fw t0 _ _ h0
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega), trivial⟩ hbase
+    . apply checkTree24_sound h fw t1 _ _ h1
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
         mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega), trivial⟩ hbase
-    · apply checkTree24_sound h fw t2 _ _ h2
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega), trivial⟩ hbase
-    · apply checkTree24_sound h fw t3 _ _ h3
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega), trivial⟩ hbase
+    . apply checkTree24_sound h fw t2 _ _ h2
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega), trivial⟩ hbase
+    . apply checkTree24_sound h fw t3 _ _ h3
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec]; omega), trivial⟩ hbase
   | even => exact (hmne rfl).elim
 private theorem rules53_near_aux {k r e w a H G c b v i p T u z L xT yT sp P S : Int}
     {m : Mode53} {d : Line53} {useSp : Bool} {tn : List ZTree}
-    (hsp0 : 0 ≤ sp) (hspB : useSp = true → 2 * r - w + 2 * i - 4 * v - u ≤ sp)
+    (hsp0 : 0 <= sp) (hspB : useSp = true -> 2 * r - w + 2 * i - 4 * v - u <= sp)
     (h : uba k r e w a H G c b v i p T u z L xT) (lev : ubJ P H)
-    (hg : H ≤ G) (ie : i + v ≤ e) (hk : k = r - w) (hs : 3 * w ≤ 2 * r + 3 * i - 4 * v)
-    (hv : v = 1 → 2 ≤ r) (hL : 0 ≤ L) (hX : -H ≤ xT)
+    (hg : H <= G) (ie : i + v <= e) (hk : k = r - w) (hs : 3 * w <= 2 * r + 3 * i - 4 * v)
+    (hv : v = 1 -> 2 <= r) (hL : 0 <= L) (hX : -H <= xT)
     (cost : Near m.spec G H a r w i L xT yT)
     (hok : checkTreeList .near (goalRow24 d true 0 0 0 S :: pushRows (spRows useSp ++ nearExtraRows) (ubaBaseRows24 P)) (modeNearRows m) tn = true) :
-    0 ≤ d.price k r e w a G c b v i p T u z L xT yT e + S * sp := by
+    0 <= d.price k r e w a G c b v i p T u z L xT yT e + S * sp := by
   by_contra hneg
   rcases tn with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨t3, _ | ⟨t4, _ | _⟩⟩⟩⟩⟩ <;>
     simp only [modeNearRows, checkTreeList, Bool.and_true, Bool.and_false, Bool.and_eq_true, Bool.false_eq_true] at hok <;> try contradiction
   obtain ⟨h0, h1, h2, h3, h4⟩ := hok
   obtain ⟨M, nu, lmu, xmu, nuq, rest, eqn⟩ := cost
-  have rv : 2 * v ≤ r := h.twoV73 hv
+  have rv : 2 * v <= r := h.twoV73 hv
   have hH := h.q.hH
   have hgoal : ZValid [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, 0, 0, 0, sp, M]
       (goalRow24 d true 0 0 0 S) := by
@@ -2840,11 +2807,11 @@ private theorem rules53_near_aux {k r e w a H G c b v i p T u z L xT yT sp P S :
     linarith
   have hnearEx : AllZ [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, 0, 0, 0, sp, M] nearExtraRows := by
     unfold nearExtraRows
-    exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩
+    exact ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega), trivial⟩
   have hbase : AllZ [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, 0, 0, 0, sp, M]
       (goalRow24 d true 0 0 0 S :: pushRows (spRows useSp ++ nearExtraRows) (ubaBaseRows24 P)) :=
     ⟨hgoal, AllZ_push (AllZ_append (allZ_spRows hspB) hnearEx) (allZ_ubaBase24 h lev)⟩
@@ -2853,33 +2820,33 @@ private theorem rules53_near_aux {k r e w a H G c b v i p T u z L xT yT sp P S :
      fun _ => hg, (by intro h; cases h), fun _ => ⟨nu, nuq⟩, (by intro h; cases h),
      (by intro h; cases h), (by intro h; cases h)⟩
   rcases h.step hg with hGH | h2HG
-  · rcases eqn hGH with ⟨c1, c2⟩ | ⟨c1, c2, c3, c4⟩ | ⟨c1, c2, c3, c4⟩ | ⟨c1, c2, c3⟩
-    · apply checkTree24_sound h fw t0 _ _ h0
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-    · apply checkTree24_sound h fw t1 _ _ h1
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-    · apply checkTree24_sound h fw t2 _ _ h2
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-    · apply checkTree24_sound h fw t3 _ _ h3
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-  · have hy := rest (by omega)
+  . rcases eqn hGH with ⟨c1, c2⟩ | ⟨c1, c2, c3, c4⟩ | ⟨c1, c2, c3, c4⟩ | ⟨c1, c2, c3⟩
+    . apply checkTree24_sound h fw t0 _ _ h0
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+    . apply checkTree24_sound h fw t1 _ _ h1
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+    . apply checkTree24_sound h fw t2 _ _ h2
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+    . apply checkTree24_sound h fw t3 _ _ h3
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+  . have hy := rest (by omega)
     apply checkTree24_sound h fw t4 _ _ h4
-    exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+    exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
 private theorem rules53_main_aux {k r e w a H G c b v i p T u z L xT yT sp P S : Int}
     {m : Mode53} {d : Line53} {useSp : Bool} {tm : List ZTree}
-    (hsp0 : 0 ≤ sp) (hspB : useSp = true → 2 * r - w + 2 * i - 4 * v - u ≤ sp)
+    (hsp0 : 0 <= sp) (hspB : useSp = true -> 2 * r - w + 2 * i - 4 * v - u <= sp)
     (h : uba k r e w a H G c b v i p T u z L xT) (lev : ubJ P H) (hb0 : H ∣ 4 * (k - r + w))
     (high : High53 k r e w a H G b v i) (cost : m.main H (k - r + w) G L xT yT)
     (hok : checkMainList (goalRow24 d true 0 0 0 S :: pushRows (spRows useSp ++ mainExtraRows) (ubaBaseRows24 P)) (modeMainCases m) tm = true) :
-    0 ≤ d.price k r e w a G c b v i p T u z L xT yT e + S * sp := by
+    0 <= d.price k r e w a G c b v i p T u z L xT yT e + S * sp := by
   by_contra hneg
   rcases tm with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨t3, _ | ⟨t4, _ | ⟨t5, _ | ⟨t6, _ | ⟨t7, _ | ⟨t8, _ | ⟨t9, _ | ⟨t10, _ | ⟨t11, _ | _⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩ <;>
     simp only [modeMainCases, checkMainList, Bool.and_true, Bool.and_false, Bool.and_eq_true, Bool.false_eq_true] at hok <;> try contradiction
@@ -2895,11 +2862,11 @@ private theorem rules53_main_aux {k r e w a H G c b v i p T u z L xT yT sp P S :
   obtain ⟨lm, la, lb⟩ := h.peak high
   have hmainEx : AllZ [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, 0, 0, 0, sp, 0] mainExtraRows := by
     unfold mainExtraRows
-    exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩
+    exact ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega), trivial⟩
   have hbase : AllZ [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, 0, 0, 0, sp, 0]
       (goalRow24 d true 0 0 0 S :: pushRows (spRows useSp ++ mainExtraRows) (ubaBaseRows24 P)) :=
     ⟨hgoal, AllZ_push (AllZ_append (allZ_spRows hspB) hmainEx) (allZ_ubaBase24 h lev)⟩
@@ -2910,83 +2877,83 @@ private theorem rules53_main_aux {k r e w a H G c b v i p T u z L xT yT sp P S :
      fun _ => hg, (by intro h; cases h), (by intro h; cases h), fun _ => high,
      (by intro h; cases h), (by intro h; cases h)⟩
   rcases h.bucket hg with hGH | ⟨hG2, hcG⟩ | ⟨hG3, hc3⟩ | ⟨hG4, hc4⟩
-  · rcases one hGH with ⟨c1,c2,c3,c4⟩ | ⟨c1,c2,c3⟩ | ⟨c1,c2,c3⟩ | ⟨c1,c2⟩ | ⟨c1,c2,c3,c4⟩ | ⟨c1,c2,c3⟩ | ⟨c1,c2,c3,_⟩ | ⟨c1,c2⟩
-    · apply checkTree24_sound h fwMain t0 _ _ h0
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-    · apply checkTree24_sound h fwMain t1 _ _ h1
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-    · apply checkTree24_sound h fwMain t2 _ _ h2
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-    · apply checkTree24_sound h fwMain t3 _ _ h3
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-    · apply checkTree24_sound h fwMain t4 _ _ h4
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-    · apply checkTree24_sound h fwMain t5 _ _ h5
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-    · apply checkTree24_sound h fwMain t6 _ _ h6
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-    · rcases se hGH c1 with ⟨e7, y7⟩ | ge8
-      · have hy7 : mainK7 m * H ≤ yT := by
+  . rcases one hGH with ⟨c1,c2,c3,c4⟩ | ⟨c1,c2,c3⟩ | ⟨c1,c2,c3⟩ | ⟨c1,c2⟩ | ⟨c1,c2,c3,c4⟩ | ⟨c1,c2,c3⟩ | ⟨c1,c2,c3,_⟩ | ⟨c1,c2⟩
+    . apply checkTree24_sound h fwMain t0 _ _ h0
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+    . apply checkTree24_sound h fwMain t1 _ _ h1
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+    . apply checkTree24_sound h fwMain t2 _ _ h2
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+    . apply checkTree24_sound h fwMain t3 _ _ h3
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+    . apply checkTree24_sound h fwMain t4 _ _ h4
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+    . apply checkTree24_sound h fwMain t5 _ _ h5
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+    . apply checkTree24_sound h fwMain t6 _ _ h6
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+    . rcases se hGH c1 with ⟨e7, y7⟩ | ge8
+      . have hy7 : mainK7 m * H <= yT := by
           cases m <;> simpa [mainK7] using y7
         apply checkTree24_sound h fwMain t7 _ _ h7
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-      · apply checkTree24_sound h fwMain t8 _ _ h8
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-  · have hy := rest (by omega)
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+      . apply checkTree24_sound h fwMain t8 _ _ h8
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+  . have hy := rest (by omega)
     have fw2 : FieldWit k r e w a H G c b v i p T u z L xT yT 0 0 0 sp 0 .main2H :=
       ⟨by omega, le_rfl, hsp0, (by intro h; cases h), fun _ => hb0, (by intro h; cases h),
        fun _ => hg, (by intro h; cases h), (by intro h; cases h), fun _ => high,
        fun _ => hb2 hG2, (by intro h; cases h)⟩
     apply checkTree24_sound h fw2 t9 _ _ h9
-    exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-  · have hy := rest (by omega)
+    exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+  . have hy := rest (by omega)
     have fw3 : FieldWit k r e w a H G c b v i p T u z L xT yT 0 0 0 sp 0 .main3H :=
       ⟨by omega, le_rfl, hsp0, (by intro h; cases h), fun _ => hb0, (by intro h; cases h),
        fun _ => hg, (by intro h; cases h), (by intro h; cases h), fun _ => high,
        (by intro h; cases h), fun _ => hb3 hG3⟩
     apply checkTree24_sound h fw3 t10 _ _ h10
-    exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-  · have hy := rest (by omega)
+    exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+  . have hy := rest (by omega)
     apply checkTree24_sound h fwMain t11 _ _ h11
-    exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+    exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
 theorem rules53_cert (m : Mode53) (P : Int) (d : Line53) (tz tf tn tm : List ZTree)
     (hmne : m ≠ .even)
     (hok : checkRules53Gen m P d 0 false tz tf tn tm = true) : Rules53 m P d := by
   unfold checkRules53Gen at hok
   simp only [Bool.and_eq_true] at hok
   refine ⟨?_, ?_, ?_, ?_⟩
-  · intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
+  . intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
     exact rules53_zero_aux hmne h lev hb0 hz cost hok.1.1.1
-  · intro k r e w a H G c b v i p T u z L xT yT h lev hb0 hg ie hw hf hp cost
+  . intro k r e w a H G c b v i p T u z L xT yT h lev hb0 hg ie hw hf hp cost
     have res := rules53_far_aux (useSp := false) hmne le_rfl (fun h => by cases h) h lev hb0 hg ie hw hf hp cost hok.1.1.2
     simpa using res
-  · intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
+  . intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
     have res := rules53_near_aux (useSp := false) le_rfl (fun h => by cases h) h lev hg ie hk hs hv hL hX cost hok.1.2
     simpa using res
-  · intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
+  . intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
     have res := rules53_main_aux (useSp := false) le_rfl (fun h => by cases h) h lev hb0 high cost hok.2
     simpa using res
 theorem rulesSp73_cert (m : Mode53) (P : Int) (d : Line53) (u73 : Int) (tz tf tn tm : List ZTree)
@@ -2995,121 +2962,121 @@ theorem rulesSp73_cert (m : Mode53) (P : Int) (d : Line53) (u73 : Int) (tz tf tn
   unfold checkRules53Gen at hok
   simp only [Bool.and_eq_true] at hok
   refine ⟨?_, ?_, ?_, ?_⟩
-  · intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
+  . intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
     exact rules53_zero_aux hmne h lev hb0 hz cost hok.1.1.1
-  · intro k r e w a H G c b v i p T u z L xT yT sp hsp0 hspB h lev hb0 hg ie hw hf hp cost
+  . intro k r e w a H G c b v i p T u z L xT yT sp hsp0 hspB h lev hb0 hg ie hw hf hp cost
     exact rules53_far_aux (useSp := true) hmne hsp0 (fun _ => hspB) h lev hb0 hg ie hw hf hp cost hok.1.1.2
-  · intro k r e w a H G c b v i p T u z L xT yT sp hsp0 hspB h lev hg ie hk hs hv hL hX cost
+  . intro k r e w a H G c b v i p T u z L xT yT sp hsp0 hspB h lev hg ie hk hs hv hL hX cost
     exact rules53_near_aux (useSp := true) hsp0 (fun _ => hspB) h lev hg ie hk hs hv hL hX cost hok.1.2
-  · intro k r e w a H G c b v i p T u z L xT yT sp hsp0 hspB h lev hb0 high cost
+  . intro k r e w a H G c b v i p T u z L xT yT sp hsp0 hspB h lev hb0 high cost
     exact rules53_main_aux (useSp := true) hsp0 (fun _ => hspB) h lev hb0 high cost hok.2
 end Full24AndRules53
 section MixJetAndUAos
 open ProximityPrize.SubmissionBinaryLower.ube ProximityPrize.SubmissionBinaryLower.ube.ubf
-def r_z0   : ZRow := mkRow [(16, 1)]                         -- z ≤ 0
-def r_zHm1 : ZRow := mkRow [(0, 1), (16, 1), (7, -1)]        -- z ≤ H - 1
-def r_xHm1 : ZRow := mkRow [(0, 1), (18, 1), (7, 1)]         -- xT ≤ -H - 1
+def r_z0   : ZRow := mkRow [(16, 1)]
+def r_zHm1 : ZRow := mkRow [(0, 1), (16, 1), (7, -1)]
+def r_xHm1 : ZRow := mkRow [(0, 1), (18, 1), (7, 1)]
 def mtRows (useMt : Bool) : List ZRow := match useMt with | true => [r_mt_em] | false => []
 def mtScale (useMt : Bool) : Int := match useMt with | true => 25 | false => 0
 def optRow (b : Bool) (r : ZRow) : List ZRow := match b with | true => [r] | false => []
 private theorem allZ_mtRows {k r e w a H G c b v i p T u z L xT yT yW yJ mt sp M : Int} {useMt : Bool}
-    (hmt : useMt = true → T - 2 ≤ mt) :
+    (hmt : useMt = true -> T - 2 <= mt) :
     AllZ [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, yW, yJ, mt, sp, M] (mtRows useMt) := by
   cases useMt
-  · trivial
-  · exact ⟨mkRow_valid (by have := hmt rfl; simp [termsVal, evalAt]; omega), trivial⟩
-private theorem allZ_optRow {env : List Int} {b : Bool} {r : ZRow} (h : b = true → ZValid env r) :
+  . trivial
+  . exact ⟨mkRow_valid (by have := hmt rfl; simp [termsVal, evalAt]; omega), trivial⟩
+private theorem allZ_optRow {env : List Int} {b : Bool} {r : ZRow} (h : b = true -> ZValid env r) :
     AllZ env (optRow b r) := by
   cases b
-  · trivial
-  · exact ⟨h rfl, trivial⟩
-def isBranchD : FifthJet.Branch → Bool | .d => true | _ => false
-def isBranchZ : FifthJet.Branch → Bool | .z => true | _ => false
-def isTrialPsi : FifthJet.Trial → Bool | .psi => true | _ => false
+  . trivial
+  . exact ⟨h rfl, trivial⟩
+def isBranchD : FifthJet.Branch -> Bool | .d => true | _ => false
+def isBranchZ : FifthJet.Branch -> Bool | .z => true | _ => false
+def isTrialPsi : FifthJet.Trial -> Bool | .psi => true | _ => false
 def SpecMono (s : Spec) : Prop :=
-  s.near1 ≤ s.near2 ∧ s.near2 ≤ s.near3 ∧ s.near3 ≤ s.near4 ∧ 0 ≤ s.multi
+  s.near1 <= s.near2 /\ s.near2 <= s.near3 /\ s.near3 <= s.near4 /\ 0 <= s.multi
 private theorem zeroSpec_cases {s : Spec} {H t z L xT y : Int}
-    (hH : 16 ≤ H) (hz : ube.ubf.Zero s H t z L xT y) :
-    (t = 0 → z < H → 0 ≤ y) ∧
-    (t = 0 → H ≤ z → min 0 s.zero * H ≤ y) ∧
-    (4 * t = H → z < H → s.one * H ≤ y) ∧
-    (4 * t = H → H ≤ z → min s.one s.zero * H ≤ y) ∧
-    (2 * H ≤ 4 * t → s.low * H ≤ y) ∧
-    (4 * t = -H → z < H → -H ≤ xT ∧ s.minus * H ≤ y) ∧
-    (4 * t = -H → H ≤ z → min s.minus s.zero * H ≤ y) ∧
-    (4 * t = -H → H ≤ z → xT < -H → s.zero * H ≤ y) ∧
-    (4 * t ≤ -2 * H → s.low * H + s.penalty * (4 * t) ≤ y) := by
+    (hH : 16 <= H) (hz : ube.ubf.Zero s H t z L xT y) :
+    (t = 0 -> z < H -> 0 <= y) /\
+    (t = 0 -> H <= z -> min 0 s.zero * H <= y) /\
+    (4 * t = H -> z < H -> s.one * H <= y) /\
+    (4 * t = H -> H <= z -> min s.one s.zero * H <= y) /\
+    (2 * H <= 4 * t -> s.low * H <= y) /\
+    (4 * t = -H -> z < H -> -H <= xT /\ s.minus * H <= y) /\
+    (4 * t = -H -> H <= z -> min s.minus s.zero * H <= y) /\
+    (4 * t = -H -> H <= z -> xT < -H -> s.zero * H <= y) /\
+    (4 * t <= -2 * H -> s.low * H + s.penalty * (4 * t) <= y) := by
   rcases hz with ⟨a,_,_,b⟩ | ⟨a,_,_,c,b⟩ | ⟨a,b⟩ | ⟨a,c,b⟩ | ⟨a,b⟩ | ⟨a,c,b⟩ | ⟨a,c,b⟩ | ⟨a,b⟩
-  · refine ⟨fun _ _ => b, fun _ _ => by have := min_le_left 0 s.zero; nlinarith,
+  . refine ⟨fun _ _ => b, fun _ _ => by have := min_le_left 0 s.zero; nlinarith,
       fun h _ => by omega, fun h _ => by omega, fun h => by omega,
       fun h _ => by omega, fun h _ => by omega, fun h _ _ => by omega, fun h => by omega⟩
-  · refine ⟨fun _ h => by omega, fun _ _ => by have := min_le_right 0 s.zero; nlinarith,
+  . refine ⟨fun _ h => by omega, fun _ _ => by have := min_le_right 0 s.zero; nlinarith,
       fun h _ => by omega, fun h _ => by omega, fun h => by omega,
       fun h _ => by omega, fun h _ => by omega, fun h _ _ => by omega, fun h => by omega⟩
-  · refine ⟨fun h _ => by omega, fun h _ => by omega,
+  . refine ⟨fun h _ => by omega, fun h _ => by omega,
       fun _ _ => b, fun _ _ => by have := min_le_left s.one s.zero; nlinarith,
       fun h => by omega, fun h _ => by omega, fun h _ => by omega, fun h _ _ => by omega, fun h => by omega⟩
-  · refine ⟨fun h _ => by omega, fun h _ => by omega,
+  . refine ⟨fun h _ => by omega, fun h _ => by omega,
       fun _ h => by omega, fun _ _ => by have := min_le_right s.one s.zero; nlinarith,
       fun h => by omega, fun h _ => by omega, fun h _ => by omega, fun h _ _ => by omega, fun h => by omega⟩
-  · refine ⟨fun h _ => by omega, fun h _ => by omega,
+  . refine ⟨fun h _ => by omega, fun h _ => by omega,
       fun h _ => by omega, fun h _ => by omega,
       fun _ => b, fun h _ => by omega, fun h _ => by omega, fun h _ _ => by omega, fun h => by omega⟩
-  · refine ⟨fun h _ => by omega, fun h _ => by omega,
+  . refine ⟨fun h _ => by omega, fun h _ => by omega,
       fun h _ => by omega, fun h _ => by omega, fun h => by omega,
       fun _ _ => ⟨c, b⟩, fun _ _ => by have := min_le_left s.minus s.zero; nlinarith,
       fun _ _ h => by omega, fun h => by omega⟩
-  · refine ⟨fun h _ => by omega, fun h _ => by omega,
+  . refine ⟨fun h _ => by omega, fun h _ => by omega,
       fun h _ => by omega, fun h _ => by omega, fun h => by omega,
       fun _ h => by omega, fun _ _ => by have := min_le_right s.minus s.zero; nlinarith,
       fun _ _ _ => b, fun h => by omega⟩
-  · refine ⟨fun h _ => by omega, fun h _ => by omega,
+  . refine ⟨fun h _ => by omega, fun h _ => by omega,
       fun h _ => by omega, fun h _ => by omega, fun h => by omega,
       fun h _ => by omega, fun h _ => by omega, fun h _ _ => by omega, fun _ => b⟩
 private theorem nearSpec_cases {s : Spec} {H L xT y M U : Int}
-    (hH : 0 < H) (hm : SpecMono s) (hU : U ≤ M)
-    (eqn : (M ≤ H ∧ s.near1 * H ≤ y) ∨
-           (M ≤ 2 * H ∧ 2 * H ≤ L ∧ 0 ≤ xT ∧ s.near2 * H ≤ y) ∨
-           (M ≤ 3 * H ∧ 2 * H ≤ L ∧ H ≤ xT ∧ s.near3 * H ≤ y) ∨
-           (4 * H ≤ L ∧ 3 * H ≤ xT ∧ s.near4 * H ≤ y)) :
-    (U ≤ H → s.near1 * H ≤ y) ∧
-    (H < U → U ≤ 2 * H → 2 * H ≤ L ∧ 0 ≤ xT ∧ s.near2 * H ≤ y) ∧
-    (2 * H < U → U ≤ 3 * H → 2 * H ≤ L ∧ H ≤ xT ∧ s.near3 * H ≤ y) ∧
-    (3 * H < U → 4 * H ≤ L ∧ 3 * H ≤ xT ∧ s.near4 * H ≤ y) := by
+    (hH : 0 < H) (hm : SpecMono s) (hU : U <= M)
+    (eqn : (M <= H /\ s.near1 * H <= y) \/
+           (M <= 2 * H /\ 2 * H <= L /\ 0 <= xT /\ s.near2 * H <= y) \/
+           (M <= 3 * H /\ 2 * H <= L /\ H <= xT /\ s.near3 * H <= y) \/
+           (4 * H <= L /\ 3 * H <= xT /\ s.near4 * H <= y)) :
+    (U <= H -> s.near1 * H <= y) /\
+    (H < U -> U <= 2 * H -> 2 * H <= L /\ 0 <= xT /\ s.near2 * H <= y) /\
+    (2 * H < U -> U <= 3 * H -> 2 * H <= L /\ H <= xT /\ s.near3 * H <= y) /\
+    (3 * H < U -> 4 * H <= L /\ 3 * H <= xT /\ s.near4 * H <= y) := by
   obtain ⟨h12, h23, h34, _⟩ := hm
   rcases eqn with ⟨c1, c2⟩ | ⟨c1, c2, c3, c4⟩ | ⟨c1, c2, c3, c4⟩ | ⟨c1, c2, c3⟩
-  · exact ⟨fun _ => c2, fun h _ => by omega, fun h _ => by omega, fun h => by omega⟩
-  · exact ⟨fun _ => by nlinarith, fun _ _ => ⟨c2, c3, c4⟩, fun h _ => by omega, fun h => by omega⟩
-  · exact ⟨fun _ => by nlinarith, fun _ _ => ⟨c2, by omega, by nlinarith⟩,
+  . exact ⟨fun _ => c2, fun h _ => by omega, fun h _ => by omega, fun h => by omega⟩
+  . exact ⟨fun _ => by nlinarith, fun _ _ => ⟨c2, c3, c4⟩, fun h _ => by omega, fun h => by omega⟩
+  . exact ⟨fun _ => by nlinarith, fun _ _ => ⟨c2, by omega, by nlinarith⟩,
            fun _ _ => ⟨c2, c3, c4⟩, fun h => by omega⟩
-  · exact ⟨fun _ => by nlinarith, fun _ _ => ⟨by omega, by omega, by nlinarith⟩,
+  . exact ⟨fun _ => by nlinarith, fun _ _ => ⟨by omega, by omega, by nlinarith⟩,
            fun _ _ => ⟨by omega, by omega, by nlinarith⟩, fun _ => ⟨c1, c2, c3⟩⟩
 private theorem mainSpec_cases {s : Spec} {H t L xT y : Int}
-    (hH : 16 ≤ H) (hm : Main s H t L xT y) :
-    (4 * t = 0 → s.main0 * H ≤ y) ∧
-    (4 * t = H → s.main1 * H ≤ y) ∧
-    (4 * t = 2 * H → s.main2 * H ≤ y) ∧
-    (4 * t = 3 * H → s.main3 * H ≤ y) ∧
-    (4 * t = 4 * H → s.main4 * H ≤ y) ∧
-    (4 * t = 5 * H → s.main5 * H ≤ y) ∧
-    (4 * t = 6 * H → s.main6 * H ≤ y ∧ s.skip = false) ∧
-    (7 * H ≤ 4 * t → s.main7 * H ≤ y) := by
+    (hH : 16 <= H) (hm : Main s H t L xT y) :
+    (4 * t = 0 -> s.main0 * H <= y) /\
+    (4 * t = H -> s.main1 * H <= y) /\
+    (4 * t = 2 * H -> s.main2 * H <= y) /\
+    (4 * t = 3 * H -> s.main3 * H <= y) /\
+    (4 * t = 4 * H -> s.main4 * H <= y) /\
+    (4 * t = 5 * H -> s.main5 * H <= y) /\
+    (4 * t = 6 * H -> s.main6 * H <= y /\ s.skip = false) /\
+    (7 * H <= 4 * t -> s.main7 * H <= y) := by
   rcases hm with ⟨a,_,_,b⟩ | ⟨a,_,b⟩ | ⟨a,_,b⟩ | ⟨a,b⟩ | ⟨a,_,_,b⟩ | ⟨a,_,b⟩ | ⟨a,_,b,sk⟩ | ⟨a,b⟩
-  · exact ⟨fun _ => b, fun h => by omega, fun h => by omega, fun h => by omega,
+  . exact ⟨fun _ => b, fun h => by omega, fun h => by omega, fun h => by omega,
            fun h => by omega, fun h => by omega, fun h => by omega, fun h => by omega⟩
-  · exact ⟨fun h => by omega, fun _ => b, fun h => by omega, fun h => by omega,
+  . exact ⟨fun h => by omega, fun _ => b, fun h => by omega, fun h => by omega,
            fun h => by omega, fun h => by omega, fun h => by omega, fun h => by omega⟩
-  · exact ⟨fun h => by omega, fun h => by omega, fun _ => b, fun h => by omega,
+  . exact ⟨fun h => by omega, fun h => by omega, fun _ => b, fun h => by omega,
            fun h => by omega, fun h => by omega, fun h => by omega, fun h => by omega⟩
-  · exact ⟨fun h => by omega, fun h => by omega, fun h => by omega, fun _ => b,
+  . exact ⟨fun h => by omega, fun h => by omega, fun h => by omega, fun _ => b,
            fun h => by omega, fun h => by omega, fun h => by omega, fun h => by omega⟩
-  · exact ⟨fun h => by omega, fun h => by omega, fun h => by omega, fun h => by omega,
+  . exact ⟨fun h => by omega, fun h => by omega, fun h => by omega, fun h => by omega,
            fun _ => b, fun h => by omega, fun h => by omega, fun h => by omega⟩
-  · exact ⟨fun h => by omega, fun h => by omega, fun h => by omega, fun h => by omega,
+  . exact ⟨fun h => by omega, fun h => by omega, fun h => by omega, fun h => by omega,
            fun h => by omega, fun _ => b, fun h => by omega, fun h => by omega⟩
-  · exact ⟨fun h => by omega, fun h => by omega, fun h => by omega, fun h => by omega,
+  . exact ⟨fun h => by omega, fun h => by omega, fun h => by omega, fun h => by omega,
            fun h => by omega, fun h => by omega, fun _ => ⟨b, sk⟩, fun h => by omega⟩
-  · exact ⟨fun h => by omega, fun h => by omega, fun h => by omega, fun h => by omega,
+  . exact ⟨fun h => by omega, fun h => by omega, fun h => by omega, fun h => by omega,
            fun h => by omega, fun h => by omega, fun h => by omega, fun _ => b⟩
 def mixJetZeroRows (sW sJ : Spec) (useHz useD usePsi : Bool) : List (List ZRow) :=
   let zlt : ZRow := if useHz then r_z0 else r_zHm1
@@ -3150,7 +3117,7 @@ def mixJetNearRows (sW sJ : Spec) (useJLogZ : Bool) : List (List ZRow) :=
     [r_GHp, r_GHm, r_L4H, r_X3H, r_y_ge 19 9, r_y_ge 20 sW.near4, r_y_ge 21 sJ.near4] ++ jl ++ jl6,
     [r_2HG, r_y_mul 19 (-3) 3, r_y_mul 20 sW.rest sW.multi, r_y_mul 21 sJ.rest sJ.multi]
   ]
-def checkMainListOpt (baseCtx : List ZRow) : List (FullField × List ZRow × Bool) → List ZTree → Bool
+def checkMainListOpt (baseCtx : List ZRow) : List (FullField × List ZRow × Bool) -> List ZTree -> Bool
   | [], [] => true
   | (fld, r, sk) :: rs, t :: ts =>
     (if sk then true else checkTree24 fld (pushRows r baseCtx) t) && checkMainListOpt baseCtx rs ts
@@ -3193,21 +3160,21 @@ private theorem mixJet_zero_aux {k r e w a H c b v i p T u z L xT yT yW yJ P C E
     (h : uba k r e w a H 0 c b v i p T u z L xT) (lev : ubJ P H) (hb0 : H ∣ 4 * (k - r + w))
     (hz : Zero53 k r e w v i) (cost : Mode53.g.zero H (k - r + w) z L xT yT)
     (mix : ube.ubf.Zero sW H (k - r + w) z L xT yW) (jet : ube.ubf.Zero sJ H (k - r + w) z L xT yJ)
-    (hdivZ : useHz = true → H ∣ z)
-    (hd1 : (useHz && useD) = true → z = 0 → 4 * (k - r + w) = -H → 2 * H ≤ yJ)
-    (hd2 : (useHz && useD) = true → z = 0 → 4 * (k - r + w) = -2 * H → 4 * H ≤ yJ)
-    (hp2 : (useHz && usePsi) = true → z = 0 → 4 * (k - r + w) = -2 * H → -4 * H ≤ yW)
+    (hdivZ : useHz = true -> H ∣ z)
+    (hd1 : (useHz && useD) = true -> z = 0 -> 4 * (k - r + w) = -H -> 2 * H <= yJ)
+    (hd2 : (useHz && useD) = true -> z = 0 -> 4 * (k - r + w) = -2 * H -> 4 * H <= yJ)
+    (hp2 : (useHz && usePsi) = true -> z = 0 -> 4 * (k - r + w) = -2 * H -> -4 * H <= yW)
     (hok : checkTreeList (if useMt then FullField.zeroMt else FullField.zero)
       (goalRow24 d false (mtScale useMt) C E 0 :: pushRows (mtRows useMt ++ zeroExtraRows) (ubaBaseRows24 P))
       (mixJetZeroRows sW sJ useHz useD usePsi) tz = true) :
-    0 ≤ d.price k r e w a 0 c b v i (p + mtScale useMt * max (T - 2) 0) T u z L xT yT 0 + C * yW + E * yJ := by
+    0 <= d.price k r e w a 0 c b v i (p + mtScale useMt * max (T - 2) 0) T u z L xT yT 0 + C * yW + E * yJ := by
   by_contra hneg
   rcases tz with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨t3, _ | ⟨t4, _ | ⟨t5, _ | ⟨t6, _ | ⟨t7, _ | ⟨t8, _ | ⟨t9, _ | ⟨t10, _ | ⟨t11, _ | _⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩ <;>
     simp only [mixJetZeroRows, checkTreeList, Bool.and_true, Bool.and_false, Bool.and_eq_true, Bool.false_eq_true] at hok <;> try contradiction
   obtain ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11⟩ := hok
   set mt : Int := max (T - 2) 0
-  have hmt0 : 0 ≤ mt := le_max_right _ _
-  have hmtT : T - 2 ≤ mt := le_max_left _ _
+  have hmt0 : 0 <= mt := le_max_right _ _
+  have hmtT : T - 2 <= mt := le_max_left _ _
   have hgoal : ZValid [1, k, r, e, w, a, a - a % 2, H, 0, c, b, v, i, p, T, u, z, L, xT, yT, yW, yJ, mt, 0, 0]
       (goalRow24 d false (mtScale useMt) C E 0) := by
     refine mkRow_valid ?_
@@ -3218,11 +3185,11 @@ private theorem mixJet_zero_aux {k r e w a H c b v i p T u z L xT yT yW yJ P C E
   have hhw := hz.hw
   have hex : AllZ [1, k, r, e, w, a, a - a % 2, H, 0, c, b, v, i, p, T, u, z, L, xT, yT, yW, yJ, mt, 0, 0] zeroExtraRows := by
     unfold zeroExtraRows
-    exact ⟨mkRow_valid (by simp [termsVal, evalAt]),
-     mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-     mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-     mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-     mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩
+    exact ⟨_mv (by simp [termsVal, evalAt]),
+     _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+     _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+     _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+     _mv (by simp [termsVal, evalAt]; omega), trivial⟩
   have hbase : AllZ [1, k, r, e, w, a, a - a % 2, H, 0, c, b, v, i, p, T, u, z, L, xT, yT, yW, yJ, mt, 0, 0]
       (goalRow24 d false (mtScale useMt) C E 0 :: pushRows (mtRows useMt ++ zeroExtraRows) (ubaBaseRows24 P)) :=
     ⟨hgoal, AllZ_push (AllZ_append (allZ_mtRows (fun _ => hmtT)) hex) (allZ_ubaBase24 h lev)⟩
@@ -3232,139 +3199,139 @@ private theorem mixJet_zero_aux {k r e w a H c b v i p T u z L xT yT yW yJ P C E
      (by cases useMt <;> simp [ffIsNear]), (by cases useMt <;> simp [ffIsMain]),
      (by cases useMt <;> simp [ffIs2H]), (by cases useMt <;> simp [ffIs3H])⟩
   have hH := h.q.hH; have hz0 := h.cz
-  have hzn : 4 * (k - r + w) ≤ -H → H ≤ 4 * r - 4 * e + 8 * i := by
+  have hzn : 4 * (k - r + w) <= -H -> H <= 4 * r - 4 * e + 8 * i := by
     intro h4; obtain ⟨qH, hqH⟩ := h.hd
     have hhp := h.q.hp; have he0 := h.q.he.1; have hi0 := h.q.hi; have hv0 := h.q.hv.1; omega
-  have hzlt_eq : z < H → useHz = true → z = 0 := by
+  have hzlt_eq : z < H -> useHz = true -> z = 0 := by
     intro hlt hu; obtain ⟨qz, hqz⟩ := hdivZ hu; have : qz = 0 := by nlinarith
     rw [hqz, this, mul_zero]
-  have hzlt_valid : z < H →
+  have hzlt_valid : z < H ->
       ZValid [1, k, r, e, w, a, a - a % 2, H, 0, c, b, v, i, p, T, u, z, L, xT, yT, yW, yJ, mt, 0, 0]
         (if useHz then r_z0 else r_zHm1) := by
     intro hlt
     by_cases hu : useHz = true
-    · rw [if_pos hu]; have := hzlt_eq hlt hu; exact mkRow_valid (by simp [r_z0, termsVal, evalAt]; omega)
-    · rw [if_neg hu]; exact mkRow_valid (by simp [r_zHm1, termsVal, evalAt]; omega)
+    . rw [if_pos hu]; have := hzlt_eq hlt hu; exact mkRow_valid (by simp [r_z0, termsVal, evalAt]; omega)
+    . rw [if_neg hu]; exact mkRow_valid (by simp [r_zHm1, termsVal, evalAt]; omega)
   obtain ⟨w0, w0z, w1, w1z, w2p, wm1, wm1z, wm1x, wm2⟩ := zeroSpec_cases hH mix
   obtain ⟨j0, j0z, j1, j1z, j2p, jm1, jm1z, jm1x, jm2⟩ := zeroSpec_cases hH jet
   change Zero45 H (k - r + w) L xT yT at cost
   rcases cost with ⟨c1, c2, c3, c4⟩ | ⟨c1, c2⟩ | ⟨c1, c2⟩ | ⟨c1, c2⟩ | ⟨c1, c2⟩
-  · by_cases hzh : z < H
-    · have := w0 c1 hzh; have := j0 c1 hzh
+  . by_cases hzh : z < H
+    . have := w0 c1 hzh; have := j0 c1 hzh
       apply checkTree24_sound h fw t0 _ _ h0
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), hzlt_valid hzh,
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
-    · have hHz : H ≤ z := by omega
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), hzlt_valid hzh,
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hbase
+    . have hHz : H <= z := by omega
       have := w0z c1 hHz; have := j0z c1 hHz
       apply checkTree24_sound h fw t1 _ _ h1
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-  · by_cases hzh : z < H
-    · have := w1 c1 hzh; have := j1 c1 hzh
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+  . by_cases hzh : z < H
+    . have := w1 c1 hzh; have := j1 c1 hzh
       apply checkTree24_sound h fw t2 _ _ h2
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), hzlt_valid hzh,
-        mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-    · have hHz : H ≤ z := by omega
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), hzlt_valid hzh,
+        _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+    . have hHz : H <= z := by omega
       have := w1z c1 hHz; have := j1z c1 hHz
       apply checkTree24_sound h fw t3 _ _ h3
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-  · have := w2p (by omega); have := j2p (by omega)
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+  . have := w2p (by omega); have := j2p (by omega)
     apply checkTree24_sound h fw t4 _ _ h4
-    exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-  · have := w2p (by omega); have := j2p (by omega)
+    exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+  . have := w2p (by omega); have := j2p (by omega)
     apply checkTree24_sound h fw t5 _ _ h5
-    exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-  · have hnegB := hzn c1
+    exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+  . have hnegB := hzn c1
     obtain ⟨qt, hqt⟩ := hb0
-    have hqcases : qt = -1 ∨ qt = -2 ∨ qt ≤ -3 := by
-      have : qt ≤ -1 := by nlinarith
+    have hqcases : qt = -1 \/ qt = -2 \/ qt <= -3 := by
+      have : qt <= -1 := by nlinarith
       omega
     rcases hqcases with rfl | rfl | hq3
-    · have h4m1 : 4 * (k - r + w) = -H := by linarith
+    . have h4m1 : 4 * (k - r + w) = -H := by linarith
       by_cases hzh : z < H
-      · obtain ⟨hx, hyw⟩ := wm1 h4m1 hzh
+      . obtain ⟨hx, hyw⟩ := wm1 h4m1 hzh
         obtain ⟨_, hyj⟩ := jm1 h4m1 hzh
         apply checkTree24_sound h fw t6 _ _ h6
         refine AllZ_push (AllZ_append ?_ (allZ_optRow fun hu => ?_)) hbase
-        · exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-            hzlt_valid hzh, mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩
-        · have hzE : z = 0 := hzlt_eq hzh (Bool.and_eq_true_iff.mp hu).1
+        . exact ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+            hzlt_valid hzh, _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩
+        . have hzE : z = 0 := hzlt_eq hzh (Bool.and_eq_true_iff.mp hu).1
           have := hd1 hu hzE h4m1
-          exact mkRow_valid (by simp [termsVal, evalAt]; omega)
-      · have hHz : H ≤ z := by omega
-        by_cases hx : -H ≤ xT
-        · have := wm1z h4m1 hHz; have := jm1z h4m1 hHz
+          exact _mv (by simp [termsVal, evalAt]; omega)
+      . have hHz : H <= z := by omega
+        by_cases hx : -H <= xT
+        . have := wm1z h4m1 hHz; have := jm1z h4m1 hHz
           apply checkTree24_sound h fw t7 _ _ h7
-          exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-        · have hxlt : xT < -H := by omega
+          exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+        . have hxlt : xT < -H := by omega
           have := wm1x h4m1 hHz hxlt; have := jm1x h4m1 hHz hxlt
           apply checkTree24_sound h fw t8 _ _ h8
-          exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [r_xHm1, termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-    · have h4m2 : 4 * (k - r + w) = -2 * H := by linarith
+          exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [r_xHm1, termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+    . have h4m2 : 4 * (k - r + w) = -2 * H := by linarith
       have := wm2 (by omega); have := jm2 (by omega)
       by_cases hzh : z < H
-      · apply checkTree24_sound h fw t9 _ _ h9
+      . apply checkTree24_sound h fw t9 _ _ h9
         refine AllZ_push (AllZ_append (AllZ_append ?_ (allZ_optRow fun hu => ?_)) (allZ_optRow fun hu => ?_)) hbase
-        · exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
+        . exact ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
             hzlt_valid hzh,
-            mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩
-        · have hzE : z = 0 := hzlt_eq hzh (Bool.and_eq_true_iff.mp hu).1
+            _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩
+        . have hzE : z = 0 := hzlt_eq hzh (Bool.and_eq_true_iff.mp hu).1
           have := hp2 hu hzE h4m2
-          exact mkRow_valid (by simp [termsVal, evalAt]; omega)
-        · have hzE : z = 0 := hzlt_eq hzh (Bool.and_eq_true_iff.mp hu).1
+          exact _mv (by simp [termsVal, evalAt]; omega)
+        . have hzE : z = 0 := hzlt_eq hzh (Bool.and_eq_true_iff.mp hu).1
           have := hd2 hu hzE h4m2
-          exact mkRow_valid (by simp [termsVal, evalAt]; omega)
-      · have hHz : H ≤ z := by omega
+          exact _mv (by simp [termsVal, evalAt]; omega)
+      . have hHz : H <= z := by omega
         apply checkTree24_sound h fw t10 _ _ h10
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-    · have h4m3 : 4 * (k - r + w) ≤ -3 * H := by nlinarith
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+    . have h4m3 : 4 * (k - r + w) <= -3 * H := by nlinarith
       have := wm2 (by omega); have := jm2 (by omega)
       apply checkTree24_sound h fw t11 _ _ h11
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
 private theorem mixJet_far_aux {k r e w a H G c b v i p T u z L xT yT yW yJ P C E : Int} {d : Line53}
     {sW sJ : Spec} {useMt : Bool} {tf : List ZTree}
     (h : uba k r e w a H G c b v i p T u z L xT) (lev : ubJ P H) (hb0 : H ∣ 4 * (k - r + w))
-    (hg : H ≤ G) (ie : i + v ≤ e) (hw : w ≤ r)
-    (hf : 2 * G - i ≤ r ∨ 2 * G + a ≤ w + r)
-    (hp : 4 * (k - r + w) ≤ H ∨ (4 * (k - r + w) = 2 * H ∧ 0 ≤ L) ∨ 3 * H ≤ 4 * (k - r + w))
+    (hg : H <= G) (ie : i + v <= e) (hw : w <= r)
+    (hf : 2 * G - i <= r \/ 2 * G + a <= w + r)
+    (hp : 4 * (k - r + w) <= H \/ (4 * (k - r + w) = 2 * H /\ 0 <= L) \/ 3 * H <= 4 * (k - r + w))
     (cost : Mode53.g.far H (k - r + w) G a k r w i xT yT)
-    (mix : sW.low * H + sW.penalty * min 0 (4 * (k - r + w)) ≤ yW)
-    (jet : sJ.low * H ≤ yJ)
+    (mix : sW.low * H + sW.penalty * min 0 (4 * (k - r + w)) <= yW)
+    (jet : sJ.low * H <= yJ)
     (hok : checkTreeList (if useMt then FullField.farMt else FullField.far)
       (goalRow24 d true (mtScale useMt) C E 0 :: pushRows (mtRows useMt ++ farExtraRows) (ubaBaseRows24 P))
       (mixJetFarRows sW sJ) tf = true) :
-    0 ≤ d.price k r e w a G c b v i (p + mtScale useMt * max (T - 2) 0) T u z L xT yT e + C * yW + E * yJ := by
+    0 <= d.price k r e w a G c b v i (p + mtScale useMt * max (T - 2) 0) T u z L xT yT e + C * yW + E * yJ := by
   by_contra hneg
   rcases tf with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨t3, _ | ⟨t4, _ | ⟨t5, _ | ⟨t6, _ | ⟨t7, _ | _⟩⟩⟩⟩⟩⟩⟩⟩ <;>
     simp only [mixJetFarRows, checkTreeList, Bool.and_true, Bool.and_false, Bool.and_eq_true, Bool.false_eq_true] at hok <;> try contradiction
   obtain ⟨h0, h1, h2, h3, h4, h5, h6, h7⟩ := hok
   set mt : Int := max (T - 2) 0
-  have hmt0 : 0 ≤ mt := le_max_right _ _
-  have hmtT : T - 2 ≤ mt := le_max_left _ _
+  have hmt0 : 0 <= mt := le_max_right _ _
+  have hmtT : T - 2 <= mt := le_max_left _ _
   have hgoal : ZValid [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, yW, yJ, mt, 0, 0]
       (goalRow24 d true (mtScale useMt) C E 0) := by
     refine mkRow_valid ?_
@@ -3374,10 +3341,10 @@ private theorem mixJet_far_aux {k r e w a H G c b v i p T u z L xT yT yW yJ P C 
   obtain ⟨ef, gr, her, lf⟩ := h.outside hg hw hf
   have hfarEx : AllZ [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, yW, yJ, mt, 0, 0] farExtraRows := by
     unfold farExtraRows
-    exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩
+    exact ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; omega), trivial⟩
   have hbase : AllZ [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, yW, yJ, mt, 0, 0]
       (goalRow24 d true (mtScale useMt) C E 0 :: pushRows (mtRows useMt ++ farExtraRows) (ubaBaseRows24 P)) :=
     ⟨hgoal, AllZ_push (AllZ_append (allZ_mtRows (fun _ => hmtT)) hfarEx) (allZ_ubaBase24 h lev)⟩
@@ -3386,97 +3353,97 @@ private theorem mixJet_far_aux {k r e w a H G c b v i p T u z L xT yT yW yJ P C 
     ⟨by omega, hmt0, le_rfl, (fun _ => rfl), (fun _ => hb0), (by cases useMt <;> simp [ffIsZero]),
      (fun _ => hg), (fun _ => ⟨hf, hp⟩), (by cases useMt <;> simp [ffIsNear]),
      (by cases useMt <;> simp [ffIsMain]), (by cases useMt <;> simp [ffIs2H]), (by cases useMt <;> simp [ffIs3H])⟩
-  have hmixLe : 4 * (k - r + w) ≤ 0 → sW.low * H + sW.penalty * (4 * (k - r + w)) ≤ yW := by
+  have hmixLe : 4 * (k - r + w) <= 0 -> sW.low * H + sW.penalty * (4 * (k - r + w)) <= yW := by
     intro hle; rw [min_eq_right hle] at mix; exact mix
-  have hmixGe : 0 ≤ 4 * (k - r + w) → sW.low * H ≤ yW := by
+  have hmixGe : 0 <= 4 * (k - r + w) -> sW.low * H <= yW := by
     intro hge; rw [min_eq_left hge, mul_zero, add_zero] at mix; exact mix
   obtain ⟨qf, more⟩ := cost
   change Far45 H (k - r + w) yT at qf
   rcases qf with ⟨c1, c2⟩ | ⟨c1, c2⟩ | ⟨c1, c2, c3⟩ | ⟨c1, c2, c3⟩ | ⟨c1, c2⟩
-  · have hmw := hmixLe c1
+  . have hmw := hmixLe c1
     rcases ubV hb0 (by omega) (-1) with hneg4 | hge0
-    · rcases more.2 (by omega) with hn0 | hn1
-      · apply checkTree24_sound h fw t1 _ _ h1
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-      · apply checkTree24_sound h fw t2 _ _ h2
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-    · apply checkTree24_sound h fw t0 _ _ h0
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-  · have hmw := hmixGe (by omega)
+    . rcases more.2 (by omega) with hn0 | hn1
+      . apply checkTree24_sound h fw t1 _ _ h1
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+      . apply checkTree24_sound h fw t2 _ _ h2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+    . apply checkTree24_sound h fw t0 _ _ h0
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+  . have hmw := hmixGe (by omega)
     rcases h.far1 hg more c1 with hx0 | h2hg
-    · apply checkTree24_sound h fw t3 _ _ h3
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-    · apply checkTree24_sound h fw t4 _ _ h4
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-  · have hmw := hmixGe (by omega)
+    . apply checkTree24_sound h fw t3 _ _ h3
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+    . apply checkTree24_sound h fw t4 _ _ h4
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+  . have hmw := hmixGe (by omega)
     apply checkTree24_sound h fw t5 _ _ h5
-    exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-  · have hmw := hmixGe (by omega)
+    exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+  . have hmw := hmixGe (by omega)
     apply checkTree24_sound h fw t6 _ _ h6
-    exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-  · have hmw := hmixGe (by omega)
+    exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+  . have hmw := hmixGe (by omega)
     apply checkTree24_sound h fw t7 _ _ h7
-    exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+    exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
 private theorem mixJet_near_aux {k r e w a H G c b v i p T u z L xT yT yW yJ P C E : Int} {d : Line53}
     {sW sJ : Spec} {useJLogZ useMt : Bool} {tn : List ZTree}
     (hmW : SpecMono sW) (hmJ : SpecMono sJ)
     (h : uba k r e w a H G c b v i p T u z L xT) (lev : ubJ P H)
-    (hg : H ≤ G) (ie : i + v ≤ e) (hk : k = r - w) (hs : 3 * w ≤ 2 * r + 3 * i - 4 * v)
-    (hv : v = 1 → 2 ≤ r) (hL : 0 ≤ L) (hX : -H ≤ xT)
+    (hg : H <= G) (ie : i + v <= e) (hk : k = r - w) (hs : 3 * w <= 2 * r + 3 * i - 4 * v)
+    (hv : v = 1 -> 2 <= r) (hL : 0 <= L) (hX : -H <= xT)
     (cost : Near Mode53.g.spec G H a r w i L xT yT)
     (mix : Near sW G H a r w i L xT yW)
     (jet : Near sJ G H a r w i L xT yJ)
-    (hjl : useJLogZ = true → G = H → (0 ≤ L → 2 * H ≤ L) ∧ (4 * H ≤ L → 6 * H ≤ L))
+    (hjl : useJLogZ = true -> G = H -> (0 <= L -> 2 * H <= L) /\ (4 * H <= L -> 6 * H <= L))
     (hok : checkTreeList (if useMt then FullField.nearMt else FullField.near)
       (goalRow24 d true (mtScale useMt) C E 0 :: pushRows (mtRows useMt ++ nearExtraRows) (ubaBaseRows24 P))
       (mixJetNearRows sW sJ useJLogZ) tn = true) :
-    0 ≤ d.price k r e w a G c b v i (p + mtScale useMt * max (T - 2) 0) T u z L xT yT e + C * yW + E * yJ := by
+    0 <= d.price k r e w a G c b v i (p + mtScale useMt * max (T - 2) 0) T u z L xT yT e + C * yW + E * yJ := by
   by_contra hneg
   rcases tn with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨t3, _ | ⟨t4, _ | _⟩⟩⟩⟩⟩ <;>
     simp only [mixJetNearRows, checkTreeList, Bool.and_true, Bool.and_false, Bool.and_eq_true, Bool.false_eq_true] at hok <;> try contradiction
   obtain ⟨h0, h1, h2, h3, h4⟩ := hok
   set mt : Int := max (T - 2) 0
-  have hmt0 : 0 ≤ mt := le_max_right _ _
-  have hmtT : T - 2 ≤ mt := le_max_left _ _
+  have hmt0 : 0 <= mt := le_max_right _ _
+  have hmtT : T - 2 <= mt := le_max_left _ _
   obtain ⟨M1, nu1, lmu1, xmu1, nuq1, rest1, eqn1⟩ := cost
   obtain ⟨M2, nu2, lmu2, xmu2, nuq2, rest2, eqn2⟩ := mix
   obtain ⟨M3, nu3, lmu3, xmu3, nuq3, rest3, eqn3⟩ := jet
   set U : Int := min M1 (min M2 M3)
-  have hU1 : U ≤ M1 := min_le_left _ _
-  have hU2 : U ≤ M2 := le_trans (min_le_right _ _) (min_le_left _ _)
-  have hU3 : U ≤ M3 := le_trans (min_le_right _ _) (min_le_right _ _)
-  have nuU : 4 * (a + 2 * G - w - r) ≤ U ∨ 4 * G - 2 * (r + i) ≤ U := by
-    by_cases hle : 4 * (a + 2 * G - w - r) ≤ 4 * G - 2 * (r + i)
-    · left; have : 4 * (a + 2 * G - w - r) ≤ M1 := by rcases nu1 with h | h <;> omega
-      have : 4 * (a + 2 * G - w - r) ≤ M2 := by rcases nu2 with h | h <;> omega
-      have : 4 * (a + 2 * G - w - r) ≤ M3 := by rcases nu3 with h | h <;> omega
+  have hU1 : U <= M1 := min_le_left _ _
+  have hU2 : U <= M2 := le_trans (min_le_right _ _) (min_le_left _ _)
+  have hU3 : U <= M3 := le_trans (min_le_right _ _) (min_le_right _ _)
+  have nuU : 4 * (a + 2 * G - w - r) <= U \/ 4 * G - 2 * (r + i) <= U := by
+    by_cases hle : 4 * (a + 2 * G - w - r) <= 4 * G - 2 * (r + i)
+    . left; have : 4 * (a + 2 * G - w - r) <= M1 := by rcases nu1 with h | h <;> omega
+      have : 4 * (a + 2 * G - w - r) <= M2 := by rcases nu2 with h | h <;> omega
+      have : 4 * (a + 2 * G - w - r) <= M3 := by rcases nu3 with h | h <;> omega
       exact le_min ‹_› (le_min ‹_› ‹_›)
-    · right; have : 4 * G - 2 * (r + i) ≤ M1 := by rcases nu1 with h | h <;> omega
-      have : 4 * G - 2 * (r + i) ≤ M2 := by rcases nu2 with h | h <;> omega
-      have : 4 * G - 2 * (r + i) ≤ M3 := by rcases nu3 with h | h <;> omega
+    . right; have : 4 * G - 2 * (r + i) <= M1 := by rcases nu1 with h | h <;> omega
+      have : 4 * G - 2 * (r + i) <= M2 := by rcases nu2 with h | h <;> omega
+      have : 4 * G - 2 * (r + i) <= M3 := by rcases nu3 with h | h <;> omega
       exact le_min ‹_› (le_min ‹_› ‹_›)
-  have nuqU : 4 * G - H < U → 4 * G ≤ L ∧ 4 * G ≤ U := by
+  have nuqU : 4 * G - H < U -> 4 * G <= L /\ 4 * G <= U := by
     intro hlt
     have ⟨qL, q1⟩ := nuq1 (by omega)
     have ⟨_, q2⟩ := nuq2 (by omega)
     have ⟨_, q3⟩ := nuq3 (by omega)
     exact ⟨qL, le_min q1 (le_min q2 q3)⟩
-  have rv : 2 * v ≤ r := h.twoV73 hv
+  have rv : 2 * v <= r := h.twoV73 hv
   have hH := h.q.hH
   have hgoal : ZValid [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, yW, yJ, mt, 0, U]
       (goalRow24 d true (mtScale useMt) C E 0) := by
@@ -3486,11 +3453,11 @@ private theorem mixJet_near_aux {k r e w a H G c b v i p T u z L xT yT yW yJ P C
     linarith
   have hnearEx : AllZ [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, yW, yJ, mt, 0, U] nearExtraRows := by
     unfold nearExtraRows
-    exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩
+    exact ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega), trivial⟩
   have hbase : AllZ [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, yW, yJ, mt, 0, U]
       (goalRow24 d true (mtScale useMt) C E 0 :: pushRows (mtRows useMt ++ nearExtraRows) (ubaBaseRows24 P)) :=
     ⟨hgoal, AllZ_push (AllZ_append (allZ_mtRows (fun _ => hmtT)) hnearEx) (allZ_ubaBase24 h lev)⟩
@@ -3500,76 +3467,76 @@ private theorem mixJet_near_aux {k r e w a H G c b v i p T u z L xT yT yW yJ P C
      (fun _ => ⟨nuU, nuqU⟩), (by cases useMt <;> simp [ffIsMain]),
      (by cases useMt <;> simp [ffIs2H]), (by cases useMt <;> simp [ffIs3H])⟩
   rcases h.step hg with hGH | h2HG
-  · have hMg : SpecMono Mode53.g.spec := by simp [SpecMono, Mode53.spec, ubL]
+  . have hMg : SpecMono Mode53.g.spec := by simp [SpecMono, Mode53.spec, ubL]
     obtain ⟨g1, g2, g3, g4⟩ := nearSpec_cases (by omega) hMg hU1 (eqn1 hGH)
     obtain ⟨w1, w2, w3, w4⟩ := nearSpec_cases (by omega) hmW hU2 (eqn2 hGH)
     obtain ⟨j1, j2, j3, j4⟩ := nearSpec_cases (by omega) hmJ hU3 (eqn3 hGH)
     have hjl2 : AllZ [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, yW, yJ, mt, 0, U] (optRow useJLogZ r_L2H) :=
       allZ_optRow fun hu => mkRow_valid (by have := (hjl hu hGH).1 hL; simp [termsVal, evalAt]; omega)
-    by_cases q1 : U ≤ H
-    · have := g1 q1; have := w1 q1; have := j1 q1
+    by_cases q1 : U <= H
+    . have := g1 q1; have := w1 q1; have := j1 q1
       apply checkTree24_sound h fw t0 _ _ h0
-      exact AllZ_push (AllZ_append ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec, ubL] at *; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hjl2) hbase
-    · by_cases q2 : U ≤ 2 * H
-      · obtain ⟨l2, x2, y2⟩ := g2 (by omega) q2
+      exact AllZ_push (AllZ_append ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec, ubL] at *; omega),
+        _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hjl2) hbase
+    . by_cases q2 : U <= 2 * H
+      . obtain ⟨l2, x2, y2⟩ := g2 (by omega) q2
         have ⟨_, _, wy2⟩ := w2 (by omega) q2
         have ⟨_, _, jy2⟩ := j2 (by omega) q2
         apply checkTree24_sound h fw t1 _ _ h1
-        exact AllZ_push (AllZ_append ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec, ubL] at *; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hjl2) hbase
-      · by_cases q3 : U ≤ 3 * H
-        · obtain ⟨l3, x3, y3⟩ := g3 (by omega) q3
+        exact AllZ_push (AllZ_append ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec, ubL] at *; omega),
+          _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hjl2) hbase
+      . by_cases q3 : U <= 3 * H
+        . obtain ⟨l3, x3, y3⟩ := g3 (by omega) q3
           have ⟨_, _, wy3⟩ := w3 (by omega) q3
           have ⟨_, _, jy3⟩ := j3 (by omega) q3
           apply checkTree24_sound h fw t2 _ _ h2
-          exact AllZ_push (AllZ_append ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec, ubL] at *; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hjl2) hbase
-        · obtain ⟨l4, x4, y4⟩ := g4 (by omega)
+          exact AllZ_push (AllZ_append ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt, Mode53.spec, ubL] at *; omega),
+            _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hjl2) hbase
+        . obtain ⟨l4, x4, y4⟩ := g4 (by omega)
           have ⟨_, _, wy4⟩ := w4 (by omega)
           have ⟨_, _, jy4⟩ := j4 (by omega)
           have hjl6 : AllZ [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, yW, yJ, mt, 0, U] (optRow useJLogZ r_L6H) :=
             allZ_optRow fun hu => mkRow_valid (by have := (hjl hu hGH).2 l4; simp [r_L6H, termsVal, evalAt]; omega)
           apply checkTree24_sound h fw t3 _ _ h3
-          exact AllZ_push (AllZ_append (AllZ_append ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
+          exact AllZ_push (AllZ_append (AllZ_append ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+            _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
             mkRow_valid (by simp [termsVal, evalAt, Mode53.spec, ubL] at *; omega),
-            mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hjl2) hjl6) hbase
-  · have hne : G ≠ H := by omega
+            _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hjl2) hjl6) hbase
+  . have hne : G ≠ H := by omega
     have yr1 := rest1 hne; have yr2 := rest2 hne; have yr3 := rest3 hne
     have hmw0 := hmW.2.2.2; have hmj0 := hmJ.2.2.2
-    have hy1 : -3 * H + 3 * U ≤ yT := by simp [Mode53.spec, ubL] at yr1; nlinarith
-    have hy2 : sW.rest * H + sW.multi * U ≤ yW := by nlinarith
-    have hy3 : sJ.rest * H + sJ.multi * U ≤ yJ := by nlinarith
+    have hy1 : -3 * H + 3 * U <= yT := by simp [Mode53.spec, ubL] at yr1; nlinarith
+    have hy2 : sW.rest * H + sW.multi * U <= yW := by nlinarith
+    have hy3 : sJ.rest * H + sJ.multi * U <= yJ := by nlinarith
     apply checkTree24_sound h fw t4 _ _ h4
-    exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; linarith),
-      mkRow_valid (by simp [termsVal, evalAt]; linarith),
-      mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+    exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; linarith),
+      _mv (by simp [termsVal, evalAt]; linarith),
+      _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
 private theorem mixJet_main_aux {k r e w a H G c b v i p T u z L xT yT yW yJ P C E : Int} {d : Line53}
     {sW sJ : Spec} {useJLogZ usePsi3H useMt : Bool} {tm : List ZTree}
     (h : uba k r e w a H G c b v i p T u z L xT) (lev : ubJ P H) (hb0 : H ∣ 4 * (k - r + w))
     (high : High53 k r e w a H G b v i) (cost : Mode53.g.main H (k - r + w) G L xT yT)
-    (restW : 2 * H ≤ G → sW.rest * H ≤ yW) (mainW : G = H → Main sW H (k - r + w) L xT yW)
-    (restJ : 2 * H ≤ G → sJ.rest * H ≤ yJ) (mainJ : G = H → Main sJ H (k - r + w) L xT yJ)
-    (hjl : useJLogZ = true → G = H → 0 ≤ L → 2 * H ≤ L)
-    (hp3 : usePsi3H = true → G = H → 4 * (k - r + w) = 3 * H → -3 * H ≤ yW)
+    (restW : 2 * H <= G -> sW.rest * H <= yW) (mainW : G = H -> Main sW H (k - r + w) L xT yW)
+    (restJ : 2 * H <= G -> sJ.rest * H <= yJ) (mainJ : G = H -> Main sJ H (k - r + w) L xT yJ)
+    (hjl : useJLogZ = true -> G = H -> 0 <= L -> 2 * H <= L)
+    (hp3 : usePsi3H = true -> G = H -> 4 * (k - r + w) = 3 * H -> -3 * H <= yW)
     (hok : checkMainListOpt
       (goalRow24 d true (mtScale useMt) C E 0 :: pushRows (mtRows useMt ++ mainExtraRows) (ubaBaseRows24 P))
       (mixJetMainCases sW sJ useJLogZ usePsi3H useMt) tm = true) :
-    0 ≤ d.price k r e w a G c b v i (p + mtScale useMt * max (T - 2) 0) T u z L xT yT e + C * yW + E * yJ := by
+    0 <= d.price k r e w a G c b v i (p + mtScale useMt * max (T - 2) 0) T u z L xT yT e + C * yW + E * yJ := by
   by_contra hneg
   rcases tm with _ | ⟨t0, _ | ⟨t1, _ | ⟨t2, _ | ⟨t3, _ | ⟨t4, _ | ⟨t5, _ | ⟨t6, _ | ⟨t7, _ | ⟨t8, _ | ⟨t9, _ | ⟨t10, _ | ⟨t11, _ | _⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩⟩ <;>
     simp only [mixJetMainCases, checkMainListOpt, Bool.and_true, Bool.and_false, Bool.and_eq_true, Bool.false_eq_true] at hok <;> try contradiction
   obtain ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11⟩ := hok
   set mt : Int := max (T - 2) 0
-  have hmt0 : 0 ≤ mt := le_max_right _ _
-  have hmtT : T - 2 ≤ mt := le_max_left _ _
+  have hmt0 : 0 <= mt := le_max_right _ _
+  have hmtT : T - 2 <= mt := le_max_left _ _
   have hgoal : ZValid [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, yW, yJ, mt, 0, 0]
       (goalRow24 d true (mtScale useMt) C E 0) := by
     refine mkRow_valid ?_
@@ -3581,11 +3548,11 @@ private theorem mixJet_main_aux {k r e w a H G c b v i p T u z L xT yT yW yJ P C
   obtain ⟨lm, la, lb⟩ := h.peak high
   have hmainEx : AllZ [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, yW, yJ, mt, 0, 0] mainExtraRows := by
     unfold mainExtraRows
-    exact ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega), trivial⟩
+    exact ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega), trivial⟩
   have hbase : AllZ [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, yW, yJ, mt, 0, 0]
       (goalRow24 d true (mtScale useMt) C E 0 :: pushRows (mtRows useMt ++ mainExtraRows) (ubaBaseRows24 P)) :=
     ⟨hgoal, AllZ_push (AllZ_append (allZ_mtRows (fun _ => hmtT)) hmainEx) (allZ_ubaBase24 h lev)⟩
@@ -3596,108 +3563,108 @@ private theorem mixJet_main_aux {k r e w a H G c b v i p T u z L xT yT yW yJ P C
      (fun _ => hg), (by cases useMt <;> simp [ffIsFar]), (by cases useMt <;> simp [ffIsNear]),
      (fun _ => high), (by cases useMt <;> simp [ffIs2H]), (by cases useMt <;> simp [ffIs3H])⟩
   rcases h.bucket hg with hGH | ⟨hG2, hcG⟩ | ⟨hG3, hc3⟩ | ⟨hG4, hc4⟩
-  · obtain ⟨w0, w1, w2, w3, w4, w5, w6, w7⟩ := mainSpec_cases hH (mainW hGH)
+  . obtain ⟨w0, w1, w2, w3, w4, w5, w6, w7⟩ := mainSpec_cases hH (mainW hGH)
     obtain ⟨j0, j1, j2, j3, j4, j5, j6, j7⟩ := mainSpec_cases hH (mainJ hGH)
     rcases one hGH with ⟨c1,c2,c3,c4⟩ | ⟨c1,c2,c3⟩ | ⟨c1,c2,c3⟩ | ⟨c1,c2⟩ | ⟨c1,c2,c3,c4⟩ | ⟨c1,c2,c3⟩ | ⟨c1,c2,c3,_⟩ | ⟨c1,c2⟩
-    · have := w0 (by omega); have := j0 (by omega)
+    . have := w0 (by omega); have := j0 (by omega)
       have hjl2 := allZ_optRow (b := useJLogZ) (r := r_L2H) (env := [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, yW, yJ, mt, 0, 0])
         (fun hu => mkRow_valid (by have := hjl hu hGH c2; simp [termsVal, evalAt]; omega))
       apply checkTree24_sound h fwMain t0 _ _ h0
-      exact AllZ_push (AllZ_append ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
+      exact AllZ_push (AllZ_append ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
         mkRow_valid (by simp [termsVal, evalAt, Mode53.spec, ubL] at *; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hjl2) hbase
-    · have := w1 (by omega); have := j1 (by omega)
+        _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hjl2) hbase
+    . have := w1 (by omega); have := j1 (by omega)
       apply checkTree24_sound h fwMain t1 _ _ h1
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega),
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega),
         mkRow_valid (by simp [termsVal, evalAt, Mode53.spec, ubL] at *; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-    · have := w2 (by omega); have := j2 (by omega)
+        _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+    . have := w2 (by omega); have := j2 (by omega)
       have hjl2 := allZ_optRow (b := useJLogZ) (r := r_L2H) (env := [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, yW, yJ, mt, 0, 0])
         (fun hu => mkRow_valid (by have := hjl hu hGH c2; simp [termsVal, evalAt]; omega))
       apply checkTree24_sound h fwMain t2 _ _ h2
-      exact AllZ_push (AllZ_append ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega),
+      exact AllZ_push (AllZ_append ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega),
         mkRow_valid (by simp [termsVal, evalAt, Mode53.spec, ubL] at *; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hjl2) hbase
-    · have := w3 (by omega); have := j3 (by omega)
+        _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hjl2) hbase
+    . have := w3 (by omega); have := j3 (by omega)
       have hp3r := allZ_optRow (b := usePsi3H) (r := r_y_ge 20 (-3)) (env := [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, yW, yJ, mt, 0, 0])
         (fun hu => mkRow_valid (by have := hp3 hu hGH (by omega); simp [termsVal, evalAt]; omega))
       apply checkTree24_sound h fwMain t3 _ _ h3
-      exact AllZ_push (AllZ_append ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
+      exact AllZ_push (AllZ_append ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
         mkRow_valid (by simp [termsVal, evalAt, Mode53.spec, ubL] at *; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hp3r) hbase
-    · have := w4 (by omega); have := j4 (by omega)
+        _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hp3r) hbase
+    . have := w4 (by omega); have := j4 (by omega)
       have hjl2 := allZ_optRow (b := useJLogZ) (r := r_L2H) (env := [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, yW, yJ, mt, 0, 0])
         (fun hu => mkRow_valid (by have := hjl hu hGH c2; simp [termsVal, evalAt]; omega))
       apply checkTree24_sound h fwMain t4 _ _ h4
-      exact AllZ_push (AllZ_append ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
+      exact AllZ_push (AllZ_append ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
         mkRow_valid (by simp [termsVal, evalAt, Mode53.spec, ubL] at *; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hjl2) hbase
-    · have := w5 (by omega); have := j5 (by omega)
+        _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hjl2) hbase
+    . have := w5 (by omega); have := j5 (by omega)
       apply checkTree24_sound h fwMain t5 _ _ h5
-      exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega),
+      exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega),
         mkRow_valid (by simp [termsVal, evalAt, Mode53.spec, ubL] at *; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-    · obtain ⟨wy6, skW⟩ := w6 (by omega)
+        _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+    . obtain ⟨wy6, skW⟩ := w6 (by omega)
       obtain ⟨jy6, skJ⟩ := j6 (by omega)
       have hskF : (sW.skip || sJ.skip) = false := by rw [skW, skJ]; rfl
       rw [if_neg (by rw [hskF]; decide)] at h6
       have hjl2 := allZ_optRow (b := useJLogZ) (r := r_L2H) (env := [1, k, r, e, w, a, a - a % 2, H, G, c, b, v, i, p, T, u, z, L, xT, yT, yW, yJ, mt, 0, 0])
         (fun hu => mkRow_valid (by have := hjl hu hGH c2; simp [termsVal, evalAt]; omega))
       apply checkTree24_sound h fwMain t6 _ _ h6
-      exact AllZ_push (AllZ_append ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; omega),
+      exact AllZ_push (AllZ_append ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+        _mv (by simp [termsVal, evalAt]; omega),
         mkRow_valid (by simp [termsVal, evalAt, Mode53.spec, ubL] at *; omega),
-        mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hjl2) hbase
-    · have := w7 c1; have := j7 c1
+        _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hjl2) hbase
+    . have := w7 c1; have := j7 c1
       rcases se hGH c1 with ⟨e7, y7⟩ | ge8
-      · apply checkTree24_sound h fwMain t7 _ _ h7
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
+      . apply checkTree24_sound h fwMain t7 _ _ h7
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
           mkRow_valid (by simp [termsVal, evalAt, Mode53.spec, ubL] at *; omega),
           mkRow_valid (by simp [termsVal, evalAt] at *; linarith),
-          mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-      · apply checkTree24_sound h fwMain t8 _ _ h8
-        exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+      . apply checkTree24_sound h fwMain t8 _ _ h8
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega),
           mkRow_valid (by simp [termsVal, evalAt, Mode53.spec, ubL] at *; omega),
-          mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-  · have hy := rest (by omega); have hyw := restW (by omega); have hyj := restJ (by omega)
+          _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+  . have hy := rest (by omega); have hyw := restW (by omega); have hyj := restJ (by omega)
     have fw2 : FieldWit k r e w a H G c b v i p T u z L xT yT yW yJ mt 0 0 (if useMt then FullField.main2HMt else FullField.main2H) :=
       ⟨by omega, hmt0, le_rfl, (fun _ => rfl), (fun _ => hb0), (by cases useMt <;> simp [ffIsZero]),
        (fun _ => hg), (by cases useMt <;> simp [ffIsFar]), (by cases useMt <;> simp [ffIsNear]),
        (fun _ => high), (fun _ => hb2 hG2), (by cases useMt <;> simp [ffIs3H])⟩
     apply checkTree24_sound h fw2 t9 _ _ h9
-    exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
+    exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
       mkRow_valid (by simp [termsVal, evalAt, Mode53.spec, ubL] at *; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-  · have hy := rest (by omega); have hyw := restW (by omega); have hyj := restJ (by omega)
+      _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+  . have hy := rest (by omega); have hyw := restW (by omega); have hyj := restJ (by omega)
     have fw3 : FieldWit k r e w a H G c b v i p T u z L xT yT yW yJ mt 0 0 (if useMt then FullField.main3HMt else FullField.main3H) :=
       ⟨by omega, hmt0, le_rfl, (fun _ => rfl), (fun _ => hb0), (by cases useMt <;> simp [ffIsZero]),
        (fun _ => hg), (by cases useMt <;> simp [ffIsFar]), (by cases useMt <;> simp [ffIsNear]),
        (fun _ => high), (by cases useMt <;> simp [ffIs2H]), (fun _ => hb3 hG3)⟩
     apply checkTree24_sound h fw3 t10 _ _ h10
-    exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; omega),
+    exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+      _mv (by simp [termsVal, evalAt]; omega),
       mkRow_valid (by simp [termsVal, evalAt, Mode53.spec, ubL] at *; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
-  · have hy := rest (by omega); have hyw := restW (by omega); have hyj := restJ (by omega)
+      _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+  . have hy := rest (by omega); have hyw := restW (by omega); have hyj := restJ (by omega)
     apply checkTree24_sound h fwMain t11 _ _ h11
-    exact AllZ_push ⟨mkRow_valid (by simp [termsVal, evalAt]; omega), mkRow_valid (by simp [termsVal, evalAt]; omega),
+    exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
       mkRow_valid (by simp [termsVal, evalAt, Mode53.spec, ubL] at *; omega),
-      mkRow_valid (by simp [termsVal, evalAt]; linarith), mkRow_valid (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
+      _mv (by simp [termsVal, evalAt]; linarith), _mv (by simp [termsVal, evalAt]; linarith), trivial⟩ hbase
 theorem mixRules62_cert (sel : FifthJet.Trial) (P : Int) (d : Line53) (C : Int)
     (tz tf tn tm : List ZTree)
     (hok : checkMixJetGen (ubq sel) ujE false false false false false P d C 0 tz tf tn tm = true) :
@@ -3707,47 +3674,47 @@ theorem mixRules62_cert (sel : FifthJet.Trial) (P : Int) (d : Line53) (C : Int)
   have hmW : SpecMono (ubq sel) := by cases sel <;> simp [SpecMono, ubq, psiSpec, auxSpec, skipSpec]
   have hmJ : SpecMono ujE := by simp [SpecMono, ujE]
   refine ⟨?_, ?_, ?_, ?_⟩
-  · intro k r e w a H c b v i p T u z L xT yT yW h lev hb0 hz cost mix
+  . intro k r e w a H c b v i p T u z L xT yT yW h lev hb0 hz cost mix
     have hzj : ube.ubf.Zero ujE H (k - r + w) z L xT 0 := by
       rcases mix with ⟨a,b,c,_⟩|⟨a,b,c,d,_⟩|⟨a,_⟩|⟨a,d,_⟩|⟨a,_⟩|⟨a,c,_⟩|⟨a,d,_⟩|⟨a,_⟩
-      · exact .inl ⟨a,b,c,le_rfl⟩
-      · exact .inr (.inl ⟨a,b,c,d,by simp [ujE]⟩)
-      · exact .inr (.inr (.inl ⟨a,by simp [ujE]⟩))
-      · exact .inr (.inr (.inr (.inl ⟨a,d,by simp [ujE]⟩)))
-      · exact .inr (.inr (.inr (.inr (.inl ⟨a,by simp [ujE]⟩))))
-      · exact .inr (.inr (.inr (.inr (.inr (.inl ⟨a,c,by simp [ujE]⟩)))))
-      · exact .inr (.inr (.inr (.inr (.inr (.inr (.inl ⟨a,d,by simp [ujE]⟩))))))
-      · exact .inr (.inr (.inr (.inr (.inr (.inr (.inr ⟨a,by simp [ujE]⟩))))))
+      . exact .inl ⟨a,b,c,le_rfl⟩
+      . exact .inr (.inl ⟨a,b,c,d,by simp [ujE]⟩)
+      . exact .inr (.inr (.inl ⟨a,by simp [ujE]⟩))
+      . exact .inr (.inr (.inr (.inl ⟨a,d,by simp [ujE]⟩)))
+      . exact .inr (.inr (.inr (.inr (.inl ⟨a,by simp [ujE]⟩))))
+      . exact .inr (.inr (.inr (.inr (.inr (.inl ⟨a,c,by simp [ujE]⟩)))))
+      . exact .inr (.inr (.inr (.inr (.inr (.inr (.inl ⟨a,d,by simp [ujE]⟩))))))
+      . exact .inr (.inr (.inr (.inr (.inr (.inr (.inr ⟨a,by simp [ujE]⟩))))))
     have res := mixJet_zero_aux (useHz := false) (useD := false) (usePsi := false) (useMt := false)
       h lev hb0 hz cost mix hzj (fun h => by cases h) (fun h => by cases h) (fun h => by cases h) (fun h => by cases h) hok.1.1.1
     simpa [mtScale] using res
-  · intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 hg ie hw hf hp cost mix
+  . intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 hg ie hw hf hp cost mix
     have res := mixJet_far_aux (useMt := false) (sJ := ujE) (yJ := 0)
       h lev hb0 hg ie hw hf hp cost mix (by simp [ujE]) hok.1.1.2
     simpa [mtScale] using res
-  · intro k r e w a H G c b v i p T u z L xT yT yW h lev hg ie hk hs hv hL hX cost mix
+  . intro k r e w a H G c b v i p T u z L xT yT yW h lev hg ie hk hs hv hL hX cost mix
     have hnj : Near ujE G H a r w i L xT 0 := by
       obtain ⟨M, nu, lmu, xmu, nuq, _, eqn⟩ := cost
       refine ⟨M, nu, lmu, xmu, nuq, fun _ => by simp [ujE], fun hGH => ?_⟩
       rcases eqn hGH with ⟨a,_⟩|⟨a,b,c,_⟩|⟨a,b,c,_⟩|⟨a,b,_⟩
-      · exact .inl ⟨a, by simp [ujE]⟩
-      · exact .inr (.inl ⟨a, b, c, by simp [ujE]⟩)
-      · exact .inr (.inr (.inl ⟨a, b, c, by simp [ujE]⟩))
-      · exact .inr (.inr (.inr ⟨a, b, by simp [ujE]⟩))
+      . exact .inl ⟨a, by simp [ujE]⟩
+      . exact .inr (.inl ⟨a, b, c, by simp [ujE]⟩)
+      . exact .inr (.inr (.inl ⟨a, b, c, by simp [ujE]⟩))
+      . exact .inr (.inr (.inr ⟨a, b, by simp [ujE]⟩))
     have res := mixJet_near_aux (useJLogZ := false) (useMt := false) hmW hmJ
       h lev hg ie hk hs hv hL hX cost mix hnj (fun h => by cases h) hok.1.2
     simpa [mtScale] using res
-  · intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 high cost restY mainY _
-    have hmj : G = H → Main ujE H (k - r + w) L xT 0 := fun hGH => by
+  . intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 high cost restY mainY _
+    have hmj : G = H -> Main ujE H (k - r + w) L xT 0 := fun hGH => by
       rcases cost.2.2.2.1 hGH with ⟨a,b,c,_⟩|⟨a,b,_⟩|⟨a,b,_⟩|⟨a,_⟩|⟨a,b,c,_⟩|⟨a,b,_⟩|⟨a,b,_,_⟩|⟨a,_⟩
-      · exact .inl ⟨a,b,c,by simp [ujE]⟩
-      · exact .inr (.inl ⟨a,b,by simp [ujE]⟩)
-      · exact .inr (.inr (.inl ⟨a,b,by simp [ujE]⟩))
-      · exact .inr (.inr (.inr (.inl ⟨a,by simp [ujE]⟩)))
-      · exact .inr (.inr (.inr (.inr (.inl ⟨a,b,c,by simp [ujE]⟩))))
-      · exact .inr (.inr (.inr (.inr (.inr (.inl ⟨a,b,by simp [ujE]⟩)))))
-      · exact .inr (.inr (.inr (.inr (.inr (.inr (.inl ⟨a,b,by simp [ujE],rfl⟩))))))
-      · exact .inr (.inr (.inr (.inr (.inr (.inr (.inr ⟨a,by simp [ujE]⟩))))))
+      . exact .inl ⟨a,b,c,by simp [ujE]⟩
+      . exact .inr (.inl ⟨a,b,by simp [ujE]⟩)
+      . exact .inr (.inr (.inl ⟨a,b,by simp [ujE]⟩))
+      . exact .inr (.inr (.inr (.inl ⟨a,by simp [ujE]⟩)))
+      . exact .inr (.inr (.inr (.inr (.inl ⟨a,b,c,by simp [ujE]⟩))))
+      . exact .inr (.inr (.inr (.inr (.inr (.inl ⟨a,b,by simp [ujE]⟩)))))
+      . exact .inr (.inr (.inr (.inr (.inr (.inr (.inl ⟨a,b,by simp [ujE],rfl⟩))))))
+      . exact .inr (.inr (.inr (.inr (.inr (.inr (.inr ⟨a,by simp [ujE]⟩))))))
     have res := mixJet_main_aux (useJLogZ := false) (usePsi3H := false) (useMt := false)
       h lev hb0 high cost restY mainY (fun _ => by simp [ujE]) hmj (fun h => by cases h) (fun h => by cases h) hok.2
     simpa [mtScale] using res
@@ -3760,7 +3727,7 @@ theorem jRulesB72_cert (mode : FifthJet.Branch) (sel : FifthJet.Trial) (P : Int)
   have hmW : SpecMono (ubq sel) := by cases sel <;> simp [SpecMono, ubq, psiSpec, auxSpec, skipSpec]
   have hmJ : SpecMono (urn mode) := by cases mode <;> simp [SpecMono, urn, eSpec, dSpec, ujE]
   refine ⟨?_, ?_, ?_, ?_⟩
-  · intro k r e w a H c b v i p T u z L xT yT yW yJ h lev hb0 hz cost mix jet hay hdiv hpsi2
+  . intro k r e w a H c b v i p T u z L xT yT yW yJ h lev hb0 hz cost mix jet hay hdiv hpsi2
     have res := mixJet_zero_aux (useHz := true) (useD := isBranchD mode) (usePsi := isTrialPsi sel) (useMt := true)
       h lev hb0 hz cost mix jet (fun _ => hdiv)
       (fun hu hz0 h4 => by cases mode <;> simp [isBranchD] at hu; exact (hay rfl hz0).1 h4)
@@ -3768,16 +3735,16 @@ theorem jRulesB72_cert (mode : FifthJet.Branch) (sel : FifthJet.Trial) (P : Int)
       (fun hu hz0 h4 => by cases sel <;> simp [isTrialPsi] at hu; exact hpsi2 rfl hz0 h4)
       hok.1.1.1
     simpa [mtScale] using res
-  · intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 hg ie hw hf hp cost mix jet
+  . intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 hg ie hw hf hp cost mix jet
     have res := mixJet_far_aux (useMt := true) h lev hb0 hg ie hw hf hp cost mix jet hok.1.1.2
     simpa [mtScale] using res
-  · intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hg ie hk hs hv hL hX cost mix jet logs
+  . intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hg ie hk hs hv hL hX cost mix jet logs
     have res := mixJet_near_aux (useJLogZ := isBranchZ mode) (useMt := true) hmW hmJ
       h lev hg ie hk hs hv hL hX cost mix jet
       (fun hu hGH => by cases mode <;> simp [isBranchZ] at hu; exact logs rfl hGH)
       hok.1.2
     simpa [mtScale] using res
-  · intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 high cost restY mainY jr jm logs ex3
+  . intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 high cost restY mainY jr jm logs ex3
     have res := mixJet_main_aux (useJLogZ := isBranchZ mode) (usePsi3H := true && isTrialPsi sel && isBranchD mode) (useMt := true)
       h lev hb0 high cost restY mainY jr jm
       (fun hu hGH hL => by cases mode <;> simp [isBranchZ] at hu; exact (logs rfl hGH).1 hL)
@@ -3793,18 +3760,18 @@ theorem uAos_cert (sel : FifthJet.Trial) (P : Int) (d : Line53) (C E : Int)
   have hmW : SpecMono (ubq sel) := by cases sel <;> simp [SpecMono, ubq, psiSpec, auxSpec, skipSpec]
   have hmJ : SpecMono urj := by simp [SpecMono, urj]
   refine ⟨?_, ?_, ?_, ?_⟩
-  · intro k r e w a H c b v i p T u z L xT yT yW yJ h lev hb0 hz cost mix jet _
+  . intro k r e w a H c b v i p T u z L xT yT yW yJ h lev hb0 hz cost mix jet _
     have res := mixJet_zero_aux (useHz := false) (useD := false) (usePsi := false) (useMt := false)
       h lev hb0 hz cost mix jet (fun h => by cases h) (fun h => by cases h) (fun h => by cases h) (fun h => by cases h) hok.1.1.1
     simpa [mtScale] using res
-  · intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 hg ie hw hf hp cost mix jet
+  . intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 hg ie hw hf hp cost mix jet
     have res := mixJet_far_aux (useMt := false) h lev hb0 hg ie hw hf hp cost mix jet hok.1.1.2
     simpa [mtScale] using res
-  · intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hg ie hk hs hv hL hX cost mix jet _
+  . intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hg ie hk hs hv hL hX cost mix jet _
     have res := mixJet_near_aux (useJLogZ := false) (useMt := false) hmW hmJ
       h lev hg ie hk hs hv hL hX cost mix jet (fun h => by cases h) hok.1.2
     simpa [mtScale] using res
-  · intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 high cost restY mainY jr jm _
+  . intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 high cost restY mainY jr jm _
     have res := mixJet_main_aux (useJLogZ := false) (usePsi3H := false) (useMt := false)
       h lev hb0 high cost restY mainY jr jm (fun h => by cases h) (fun h => by cases h) hok.2
     simpa [mtScale] using res
@@ -3831,3 +3798,23 @@ theorem aC {sel : FifthJet.Trial} {P : Int} {d : Line53} {C E : Int} (tz tf tn t
 end MixJetAndUAos
 end ProximityPrize.SubmissionBinaryLower.ZCert76
 end ZCert76Sec
+section ProofsUDBG
+namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
+open ProximityPrize.SubmissionBinaryLower.ZCert76
+open ProximityPrize.SubmissionBinaryLower.ZCert76.ZTree
+set_option maxHeartbeats 16000000
+private def z0:=P 0x1631471aa2059
+private def z1:=P 0x163a95210158e0cc28988103
+private def z2:=L 0x803600880810054071000801
+private def z3:=L 0x803600840810054061000801
+private def z4:=Q 0x2d4d502eb81c40e 0x58cc404010242477266c4c7d2a893884b
+private def z5:=P 0x1db99b131f4ac65448213888022a12ce
+private def z6:=Q 0x2d4d502eb81c40e 0x58cc404010242477266c597d2a893884b
+private def z7:=P 0x1db99b165f4ac65448213888022a12ce
+private def z8:=P 0x1633243c2838a40e31004619
+theorem uDBG:Rules53 .g 128 ⟨31203934204,15601968602,-24570021570,5432177391,6852850894,-4430800756,-3337834626,0,300611302,16715818041,0,100000006000,-3691263584,100,363242458,0,248699972⟩:=
+ rC [(P 0x4c4884b254ba062141605),z1,z1,(P 0x16329420e154e04c189680c2),(P 0x5baa54e784922c318414c18988103)] [(B2 44 0 (Q 0xae3e967b744404 0x2c652a73c45042987131eea00) (Q 0x4e6fa6b2e845404 0x58ca544004138b30e263de)),(Q 0x4e6fa6b2e845403 0x58aa50211c410130625bdd),(Q 0xae3e967b744403 0x2c55287384484098312dee202),(B2 44 0 (Q 0xae3e967b744405 0x2c752c74045841987135ef200) (B2 30 70 (Q 0x7c338e7f3845406 0x1d1989139f029740e20460042) (B4 0 (Q 0x400c62d2e81dc4 0x1652993a42082d4c68a0f8100268) (Q 0x4e6fa6b2e84540a 0x383322292cc7c8a6c42846) (Q 0x4e6fa6b2e845409 0x38331e28acb7c6a6842045) (Q 0x4e6fa6b2e845408 0x1c098d141653e253290441844)))),(Q 0xae3e967b744404 0x2c652a73d0188908130a263dd),(B3 3 0 (P 0x39e1001) (Q 0xae3e967b744406 0x2c852e7444604198b109efa0b) (Q 0xae3e967b744404 0x2c652a73c45040987131eea09)),(Q 0xae3e967b744403 0x2c55287384484198512dee208),(Q 0x8005f35489b5c0 0x1cd983129623db52622103846)] [(B2 45 0 (Q 0x70104988a0ed200 0x1639c340422c854c489cf894c85a) (P 0x1d3c07312272c77c2a65010802141685)),(B2 45 0 (Q 0x11f1f2a4720407 0xe1c4498cb25f229b11a4310005c) (P 0x1d5c0731a222c97c6a6d010802181707)),(B2 45 0 (P 0xc0731a282c97c8a6c4690c4001707) (P 0x1d5c0731a2822a100b35f1a9b2181707)),(Q 0x176c329405 0xe14c47c029165a994009a08505a),(B2 45 0 (P 0x58a2248460038330a253e052e1603) (P 0x2c53a280444e00985131efa972101603))] [z2,z3,(Q 0xd07728a3751006 0xea4c5888a690088929610967be2),(B2 30 57 (P 0x3a931628a9a4042008584359ef8c6) (B4 1 (Q 0x47f447055811408 0xb294e1d5408174a888598f14df2b80) (P 0xea4c68a4f8964a9b4049a8a00812161147) (B2 31 0 (P 0x30050ad) (B2 30 58 (P 0x1da99715df3aa041050c40111092b84c) (Q 0xc0084988991d609 0x1672a03b220030ccb8ae555f4a11))) (Q 0x1010802 0xc6cec08d0be818a78da))),(Q 0x47f447055811407 0x164a9b3aa8042e15010531a223e3),(B2 30 44 (P 0x98c7562929b404200860435a0f907) (B4 2 (Q 0x47f447055811409 0xb2d4e9d6408178a9085991151f3380) (B2 30 45 (B2 2 0 (P 0x6030c3b0814a108121e17c6) (Q 0x47f44705581140a 0x3016629e3ae8142f95310d3262abe7)) (Q 0xb0b722c1750409 0x1320eb454596a74400452a4f990726c)) (P 0x2651d88acb34a0be853e8153708421e120b) (P 0x3b05046d88420411d4))),(B4 2 (Q 0x13938df25819808 0xb28eaa0211d31e233807c6a7135845) (B2 33 0 (B5 0 (Q 0x13938df2581980a 0xb08eba04121326243807caa7936847) (Q 0x13938df2580cc0c 0x5887650314519c20665c4a7cea8137849) (Q 0x13938df2581980c 0xb10eca0618224a65c4a7cea8137849) (B2 30 43 z4 z5) (B2 30 43 z4 z5)) (Q 0x13938df2580cc0f 0x5827710494212b33a26bea5469c86884c)) (B2 30 42 (P 0x1d999512440213224b45f429f4dc120b) (P 0xec4ca892b34a13e853e8153708021e120b)) (Q 0x2711d1c613c2baa42 0x3ae810a088e5a034a64c487caa7936847)),(B4 2 (Q 0x13938df25819808 0xb28eaa0211d31e29b807c6a7135845) (B2 33 0 (B5 0 (Q 0x13938df2581980a 0xb08eba041213262ab807caa7936847) (Q 0x13938df2580cc0c 0x5887650314519c20665c577cea8137849) (Q 0x13938df2581980c 0xb10eca0618224a65c577cea8137849) (B2 30 43 z6 z7) (B2 30 43 z6 z7)) (Q 0x13938df2580cc0f 0x5827710494212b33a2d3ea5469c86884c)) (B2 30 42 (P 0x1d999515840213224b45f429f4dc120b) (P 0xec4ca8acb34a13e853e8153708021e120b)) (Q 0x2711d1c613c2baa42 0x3ae810a088e5a034a64c557caa7936847)),(Q 0x13938df25819804 0x1631d240022a61c4f7c0a6133842),(B3 4 0 (Q 0x47f447055811406 0xb214d1d440416ca788098b145f1244) (Q 0x47f447055811408 0xb294e1d6408174a888098f109f2246) (Q 0x13938df25819806 0x1641d440223262c517c4a6922040)),(B3 5 0 (Q 0x47f447055811405 0xb1d4c9d3404168a7080989141f0a43) (Q 0x801858f2b03dc1 0xb294e1d611c17663c422a2f9506a46) (Q 0x3460db411c44011626ae9edc0 0x14c9d3116169f0a012c531228243)),(Q 0xeeaf85588803 0x21964a973a29042c14c41130a273df)] (by decide +kernel)
+theorem uDBH:Rules53 .g 256 ⟨31203934204,15601968602,-24570021570,5381490481,6903537804,-12285012285,-3338924790,0,230528927,8084015582,0,100000006000,-3639736110,16012,350090408,0,248820053⟩:=
+ rC [(Q 0x1f40348405 0x138b254b90a08331221206),(P 0x38563a95210158e0cc28988103),(Q 0x1f40348403 0xa158ea54e790808330a26204),(Q 0x1f40348402 0x9958ca50e710708130625a03),(Q 0x40f8df44e2521810091bab06f602 0x39e31843a9509530626204)] [(B2 44 0 (Q 0x207c6fa27844c04 0x2d252a108e7cc3898f75000ca) (Q 0x2743ff5be844c04 0x16929539e34445042987130af200)),(Q 0x2743ff5be844c03 0x168a9439c3404484098312caea02),(Q 0x207c6fa27844c03 0x2d1528738204c1896f71010c9),(B2 44 0 (Q 0xc00d35137aedc1 0x1d098713569bde52c80065857) (Q 0x5011214b80ba600 0x169a963a0818af85710330e268d2)),(Q 0xc00d35137aedc0 0x73e6144c5a4f754aa034c834444856),(B2 33 0 (Q 0x207c6fa27844c04 0xb014a9cf1a222820cc3898f7504a64) (B2 44 0 (Q 0x207c6fa27844c0c 0x2c153a75c24ccb8a8f95000d2) (B3 3 0 (P 0x3b0100a) (Q 0x2743ff5be844c0f 0x1622a03b43704a84199d108b4a03) (Q 0x2743ff5be844c0d 0x16129e3b036849840999154b3a01)))),(Q 0xc00535137aedc1 0x73a6144b5a2f714a0d011282131855),(Q 0xcba179e170c802 0xb41499cd0a8200644c1894f6d03a62)] [(B2 45 0 (Q 0x14111214b80ba600 0x74f01ae1404588454c489ca646a85a) (P 0x1d3c07312272e15328084010a1aa1685)),(B2 45 0 (P 0xeae0398d11171a9b2c8234862001ae1707) (P 0x1d5c0731a222e35368084010c1ae1707)),(B2 45 0 (P 0xeae0398d14171a9b2c8234862001ae1707) (P 0xeae0398d1411508059af8d4d90c1ae1707)),(B2 45 0 (P 0xb88ea2012c623085e0098b13d4d2691ac16c6) (B2 33 0 (P 0xeacc6888b00468e07cea6d0126a2181707) (B2 30 0 (P 0xdf100b095) (P 0xeecce898b05f5aa34149c84a914180190f)))),(B2 45 0 (P 0x16a1d140258044908c0130a252971a61603) (P 0x16a1d1402227004c2898f7d4b9081a61603))] [z2,z3,(Q 0x648998b5750806 0x2256629a3a810a62c447c4804a58cf),(B2 33 0 (Q 0x4852e02e9811406 0xb014d1d44043582d94f10731628be2) (B2 30 115 (P 0x1dc4145106f080226118b) (Q 0xc008498db57a60b 0xb05511db1a020031ccd8b2fa8aba13))),(Q 0x4852e02e9811407 0x171a9b3aa8046b85c2a020a63444),(B2 33 0 (B4 2 (Q 0x4852e02e9811409 0x584a74eba041b2178a9085991151f2b80) (B2 30 89 (P 0x18d1d74085046c88021c1785) (Q 0xcafdd266710409 0xb094e9d6408178428c02a53222a3e4)) (Q 0x7050945140b 0xb114f9d940c50448047995159f40d4) (Q 0x202c414 0x765031411b624181047)) (B2 30 89 (P 0x1dd4145106f880228118b) (P 0x1338ee45a582fad51a094e450c68880226130f))),(B2 33 0 (B4 2 (Q 0x1334f4c91819809 0x58475d018d911f32223be5700a7536046) (P 0x75a63c467c6b054e2024d65006c0902181148) (B2 30 85 (Q 0x1023abee67d5c3 0x3b48184031458a44265c4a7d2a8137849) (Q 0x22db56bf080cc0c 0x58a7650314212532e253e95409bc60049)) (B2 30 84 (P 0xc74ed2071b82014) (B2 0 213 (Q 0x807302100a 0x50c40a15222b10e3840) (Q 0x100c803163c5c9 0x58c7684984099912d038dd2aafa950a70)))) (B5 0 (P 0xe008) (B2 30 85 z8 (Q 0x22db56bf080cc13 0x7dcbbcf020d28e2666945154e9d860050)) (P 0x1629461c42602) z0 z0)),(B2 33 0 (B4 2 (Q 0x1334f4c91819809 0x58475d018d911f3222a3e5700a7536046) (P 0x75a63c537c6b054e2024d65006c0902181148) (B2 30 85 (Q 0x1023abee67d5c3 0x3b48184031458a44265c577d2a8137849) (Q 0x22db56bf080cc0c 0x58a7650314212532e2bbe95409bc60049)) (B2 30 84 (P 0xc74ed2071b82014) (B2 0 277 (Q 0x19133004 0x3b681ca18401143058aad3) (Q 0x100c803163c5c9 0x58c76849840999161038dd2aafa950a70)))) (B5 0 (P 0xe008) (B2 30 85 z8 (Q 0x22db56bf080cc13 0x7dcbbcf020d28e2666945e54e9d860050)) (P 0x1629461c42602) z0 z0)),(Q 0x1334f4c91819804 0xb54e92001a822a61c4f7c0a6133842),(B3 4 0 (Q 0x4852e02e9811406 0xb894d1d44043582d94f10131628a44) (Q 0x4852e02e9811408 0x5b2a70eb2041b0174a888098f109f2246) (B2 33 0 (Q 0x1334f4c9181cc07 0x5807550108d29635e634527c4a6d22841) (Q 0x1334f4c9180cc0e 0x582771049421293362cbe95449306f048))),(B3 5 0 (Q 0x4852e02e9811405 0x5aca64e9a021aa168a7080989141f0a43) (B2 33 0 (Q 0x80185a259aadc2 0x580a74eb88f0bd32221be41b254907247) (Q 0x1334f4c9180cc10 0x5827790614212d33e253eb54893870049)) (Q 0x351e0d939c84011c7f54d55c0 0xa64e988b0b5312283e140290c6a94d)),(Q 0x6e1cb73e720403 0x10cb254b9d140052069858985139efa41)] (by decide +kernel)
+end ProximityPrize.SubmissionBinaryLower.ube.ubf
+end ProofsUDBG

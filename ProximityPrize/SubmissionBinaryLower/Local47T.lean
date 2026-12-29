@@ -65,14 +65,14 @@ theorem row47T (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
  have mid:3*k-l-2*Z+a-2*y+9*i+zd<0:=by clear * - bad ho;omega
  have high:m+a≤5∨l≤2*m-θ+2*i:=by
   clear * - sq mid base hl kk hi hm hy ha hz
-  grind (liaSteps:=2400) -ring
+  omega
  rcases sq with light|heavy
  ·have small:m≤2∧k+2*i=m∧d≤1:=by
    clear * - loss kk k2 base light hi hy hz dd hm
-   grind (liaSteps:=2600) -ring
+   omega
   clear * - small mid loss kk base light hi hy hz fee dd hm ha g0 hθ ho hq bo pc ft hl even ye flat go
   have le:=small.1
-  interval_cases m<;>grind (liaSteps:=6800) (splits:=40) -ring
+  interval_cases m <;> first | omega | grind (liaSteps:=6800) (splits:=40) -ring
  have alt:Z=0∨Z≤ -R∨Z≤ -g-T:=by
   by_cases pos:0< Z
   ·have:=(pc pos).1
@@ -89,24 +89,26 @@ theorem row47T (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   ·clear * - up hθ ho; omega
  have small:a≤5∧d≤5∧k+2*i≤ m+2:=by
   clear * - loss kk zz tlo alt bound rl hi hy dd ha hm bs g0 hz fee base heavy
-  grind (liaSteps:=5200) -ring
+  omega
  have tight:k+2*i=m∧m+i-g-2≤ Z:=by
   clear * - loss kk zz tlo alt bound rl hi hy dd ha hm bs g0 hz fee base heavy even small
-  grind (liaSteps:=4200) -ring
+  omega
  have angle:(o+2*zd-l-2*a)%4=0:=by clear * - ye go;omega
  have nt:0< Z:=by
-  clear * - loss mid tight even ha hm dd hy hi hz angle rel ho
-  grind (liaSteps:=3400) -ring
+  by_contra! hz0
+  have h1:Z=0∧y=1∧i=0∧m=0∧a=0∧zd=0∧d=0:=by
+   clear * - hz0 loss tight ha hm dd hy hi hz;omega
+  clear * - h1 mid rel ho angle tight;omega
  rcases alt with z|zr|zt
  ·omega
  ·have m5:m≤5:=by
    clear * - loss zr tight ha hm dd hy hi hz rl small;omega
   clear * - nt zr m5 loss mid high tight small hi hy fee dd ha hm g0 hθ ho hq bo pc ft hl even ye flat go hz pl po base heavy tlo zz bound rl angle
-  interval_cases m<;>grind (liaSteps:=3900) (splits:=50) -ring
+  interval_cases m <;> first | omega | grind (liaSteps:=6800) (splits:=40) -ring
  have u:4*g+a+2*d-y-i+zd< m:=by clear * - zt loss tight tlo;omega
  have n:m-4*g≤5∧zd≤4:=by
   clear * - u small bound hi hy dd ha hz fee g0 hm
-  grind (liaSteps:=2100) -ring
+  omega
  have cases:m=4*g-2∨m=4*g∨m=4*g+2∨m=4*g+4:=by
   clear * - u n even tight hi hy dd ha hz; omega
  have slack:3*m+a+2*d-y+3*i+zd+4*g+4*T<0:=by
@@ -119,7 +121,7 @@ theorem row47T (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   have phase:(2*d+y+2*zd-m-i-a-2*T)%8=0:=by
    clear * - eq flat go ho hθ;omega
   clear * - cases u n slack tlo low hi hy dd ha hz fee even tight phase go nt hm g0
-  rcases cases with eq|eq|eq|eq<;>subst m<;>grind (liaSteps:=3400) -ring
+  rcases cases with eq|eq|eq|eq<;>subst m<;>first | omega | grind (liaSteps:=3400) -ring
  have sm:m≤6:=by
   clear * - near u hi hy ha hz ho hθ dd small
   omega
@@ -131,4 +133,4 @@ theorem row47T (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   rcases hg2 with rfl|rfl|rfl <;>
   first | omega |
    (rcases (show (i=0∧e=0)∨(i=0∧e=1)∨(i=1∧e=1) by clear * - hi; omega) with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;>
-    (have hk : k = _ := eq_sub_of_add_eq tight.1; subst hk; first | omega | grind (liaSteps:=4500) (splits:=25) -ring))
+    (have hk : k = _ := eq_sub_of_add_eq tight.1; subst hk; omega))

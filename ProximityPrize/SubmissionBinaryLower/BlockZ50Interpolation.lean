@@ -26,8 +26,8 @@ set_option maxRecDepth 34000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 private def _cfg : UgZCore.Cfg :=
-  ⟨7200, 3140, 1440, 1800, 1, 20857, 33417, 36108417043, 255847006, 590686471, 590818351, 5936200000000000000, false, 0, 3,
-   ⟨true,978,11110227338,208,138,428107,10045483992,21153614178,0,0⟩, ⟨true,978,11110227338,208,138,428107,10045483992,37285603807,0,0⟩,
+  ⟨7200, 3140, 1440, 1800, 1, 20857, 33417, 36117796703, 258460087, 590686471, 590818351, 5936200000000000000, false, 0, 3,
+   ⟨true,933,11113131087,208,144,428021,9694341977,20805375912,0,0⟩, ⟨true,933,11113131087,208,144,428021,9694341977,36764698300,0,0⟩,
    65504549, 785939952432, 5162321710, 824116882795616000, 12434617971525754095810, 121400518977546933355, 115776678953980, 8106135048510,
    65471133, 785375341078, 5157391910, 823524845530285783, 12423166158964337511808, 121260250989591840955, 115642908834120, 8095815334890,
    132480124410, 785540294457045, 132445956980, 785286284925265, 132405676410, 784960821845835, 132520422521, 785865951651615, 132405676410, 784960821845835, 197017022730, 1354448012902965, 196865927479, 1353075606610967, 215186291310, 1530375271154445, 214973884607, 1528358784735943⟩
@@ -35,39 +35,39 @@ abbrev affineWeight := _cfg.affineWeight
 abbrev rawMargin := _cfg.rawMargin
 abbrev udx := _cfg.udx
 private theorem _cert : UgZCore.Cert _cfg :=
-  ⟨ufc, ufa, priced 1 (.inl rfl), priced 2 (.inr rfl), (.inl rfl), by decide +kernel, uA7V, uA7U, uA7T, uA7X, uA7T, uA8F, uA8E, uA8J, uA8I⟩
-private theorem _aw : _cfg.checkAW 25162654275 3140 25157411400 3139 27306005759 (-2880) 720 (-2878) = true := by decide +kernel
-private theorem _rm10 : _cfg.checkRM 1 5 0 (-11419780774632831764864) 38672126866916033 95164792822561658 47579068584628138 (-44342251369784080) 4676014482432 (-2911858186505290) = true := by decide +kernel
-private theorem _rm11 : _cfg.checkRM 1 42 0 (-11420392226786164186300) 38672124444484112 95165312615594904 47579591358423564 (-44339117888479632) 5198055190568 (-2912049010005960) = true := by decide +kernel
-private theorem _rm12 : _cfg.checkRM 1 42 37 (-11421183461057492968410) 38671933620983442 95165837935082904 47580116677911564 (-44339249218351632) 5723009873368 (-2911667180602020) = true := by decide +kernel
-private theorem _rm20 : _cfg.checkRM 2 10 0 (-22839561529936676182156) 77344253668360933 190329585484013594 95158137088707694 (-88684502664496936) 9352028958236 (-5823716368080780) = true := by decide +kernel
-private theorem _rm21 : _cfg.checkRM 2 84 0 (-22840784434243341025028) 77344248823497091 190330625070080086 95159182636298546 (-88678235701888040) 10396110374508 (-5824098015082120) = true := by decide +kernel
-private theorem _rm22 : _cfg.checkRM 2 84 74 (-22842366902785998589248) 77343867176495751 190331675709056086 95160233275274546 (-88678498361632040) 11446019740108 (-5823334356274240) = true := by decide +kernel
-theorem cross_pass (q:ℕ) (hq:q=1∨q=2) (t n₀ n₁ n₃ E tau:ℤ)
-  (hn0:0≤n₀) (hn1:0≤n₁) (hv:0≤n₃) (he:0≤E) (hz:0≤tau)
-  (plane:t+2*(n₀+n₁)≤527181) (ec:E+3*n₃≤282503)
-  (tight42:1000*t+1317*(n₀+n₁)≤321267000+1145*n₃) (upper:t≤424556) (ht:tau≤t)
-  (row:295336*1000000≤1000000*t+2460846*n₀+1230349*n₁-1146553*n₃-75293*tau+144*E):
+  ⟨ufc, ufa, (by decide +kernel), (by decide +kernel), (.inl rfl), by decide +kernel, uA7V, uA7U, uA7T, uA7X, uA7T, uA8F, uA8E, uA8J, uA8I⟩
+private theorem _aw : _cfg.checkAW 25162654275 3140 25157411400 3139 27304853759 (-2880) 720 (-2878) = true := by decide +kernel
+private theorem _rm10 : _cfg.checkRM 1 5 0 (-11442519114093179540864) 38672126866916033 95164792822561658 47579068584628138 (-44342251369784080) 4676014482432 (-2911858186505290) = true := by decide +kernel
+private theorem _rm11 : _cfg.checkRM 1 42 0 (-11443133356888084954300) 38672124444484112 95165312615594904 47579591358423564 (-44339117888479632) 5198055190568 (-2912049010005960) = true := by decide +kernel
+private theorem _rm12 : _cfg.checkRM 1 42 37 (-11443924381031618536410) 38671933620983442 95165837935082904 47580116677911564 (-44339249218351632) 5723009873368 (-2911667180602020) = true := by decide +kernel
+private theorem _rm20 : _cfg.checkRM 2 10 0 (-22885038208818876502156) 77344253668360933 190329585484013594 95158137088707694 (-88684502664496936) 9352028958236 (-5823716368080780) = true := by decide +kernel
+private theorem _rm21 : _cfg.checkRM 2 84 0 (-22886266694408687329028) 77344248823497091 190330625070080086 95159182636298546 (-88678235701888040) 10396110374508 (-5824098015082120) = true := by decide +kernel
+private theorem _rm22 : _cfg.checkRM 2 84 74 (-22887848742695754493248) 77343867176495751 190331675709056086 95160233275274546 (-88678498361632040) 11446019740108 (-5823334356274240) = true := by decide +kernel
+theorem cross_pass (q:ℕ) (hq:q=1\/q=2) (t n₀ n₁ n₃ E tau:ℤ)
+  (hn0:0<=n₀) (hn1:0<=n₁) (hv:0<=n₃) (he:0<=E) (hz:0<=tau)
+  (plane:t+2*(n₀+n₁)<=529289) (ec:E+3*n₃<=285944)
+  (tight42:1000*t+1317*(n₀+n₁)<=321973000+1145*n₃) (upper:t<=426595) (ht:tau<=t)
+  (row:295924*1000000<=1000000*t+2460846*n₀+1230349*n₁-1146553*n₃-75293*tau+144*E):
   udx q t n₀ n₁ n₃ E tau:=by
  refine ⟨?_,?_,?_,?_,?_⟩
- · apply UgZCore.aw1_of_check _aw; linarith only[hn0,hn1,hv,he,hz,ec,tight42,upper,ht,plane]
- · apply UgZCore.aw2_of_check _aw; linarith only[hn0,hn1,hv,he,hz,ec,tight42,upper,ht,plane]
- · rcases hq with rfl | rfl
-   · rw [UgZCore.rawMargin_of_check _rm10]; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42]
-   · rw [UgZCore.rawMargin_of_check _rm20]; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42]
- · rcases hq with rfl | rfl
-   · rw [UgZCore.rawMargin_of_check _rm11]; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42]
-   · rw [UgZCore.rawMargin_of_check _rm21]; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42]
- · rcases hq with rfl | rfl
-   · rw [UgZCore.rawMargin_of_check _rm12]; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42]
-   · rw [UgZCore.rawMargin_of_check _rm22]; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42]
-theorem ugZ {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
+ . apply UgZCore.aw1_of_check _aw; linarith only[hn0,hn1,hv,he,hz,ec,tight42,upper,ht,plane]
+ . apply UgZCore.aw2_of_check _aw; linarith only[hn0,hn1,hv,he,hz,ec,tight42,upper,ht,plane]
+ . rcases hq with rfl | rfl
+   . rw [UgZCore.rawMargin_of_check _rm10]; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42]
+   . rw [UgZCore.rawMargin_of_check _rm20]; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42]
+ . rcases hq with rfl | rfl
+   . rw [UgZCore.rawMargin_of_check _rm11]; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42]
+   . rw [UgZCore.rawMargin_of_check _rm21]; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42]
+ . rcases hq with rfl | rfl
+   . rw [UgZCore.rawMargin_of_check _rm12]; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42]
+   . rw [UgZCore.rawMargin_of_check _rm22]; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42]
+theorem ugZ {u₀ u₁:I->K} {q:ℕ} (hq:q=1\/q=2)
   (f:Model u₀ u₁ q) (window:ResidualWindow f)
-  (kcap: ∀ i,f.k i≤3) (hi:f.WF≤5667430) (n3:(three f).card≤94168)
+  (kcap: ∀ i,f.k i<=3) (hi:f.WF<=5669469) (n3:(three f).card<=95315)
   (d:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) d)
-  (S:Finset K) (P:K→K[X]) (Az:K→Finset I)
+  (S:Finset K) (P:K->K[X]) (Az:K->Finset I)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<81301)
+  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<82131)
   (pass:udx q ((f.WF:ℤ)-5242874) (count f.k 0) (count f.k 1) (count f.k 3) (exceptionalCount f) d.natDegree):
   FamilyPayment u₀ u₁ q S P Az (5936200000000000000*q+2097152*(42*q)):= UgZCore.ugZ _cert rfl rfl hq f window kcap hi n3 d red S P Az native gap pass
 end ProximityPrize.SubmissionBinaryLower.uAC1
@@ -84,23 +84,23 @@ set_option maxHeartbeats 1950000
 set_option maxRecDepth 5500
 variable {K:Type} [Field K] [CharP K 2] {I R B:Type*} [Fintype I] [Fintype R] [Fintype B]
 theorem uCPL {w W WF s q T H J JB:ℕ}
-  (hw:1< w) (hs:1≤ s) (hH:H≤ T) (hJB:W/(w-1)≤ JB∨J+s≤ JB)
-  (x:I→ K) (y:I→ K[X]) (hy:∀ i,(y i).natDegree≤ q)
-  (orders primaryOrder:I→ℕ) (reg:R→ I) (bad:B→ I) (regularDepth regularPrimary:R→ℕ) (exceptionalDepth:B→ℕ)
-  (fc:KerDIdx w WF 1→ K[X]) (F:ContactPoly (Polynomial K))
-  (heq:F=∑ e,cC (fc e)*ucS e.1) (height:mixed q F≤ H)
+  (hw:1< w) (hs:1<= s) (hH:H<= T) (hJB:W/(w-1)<= JB\/J+s<= JB)
+  (x:I-> K) (y:I-> K[X]) (hy:∀ i,(y i).natDegree<= q)
+  (orders primaryOrder:I->ℕ) (reg:R-> I) (bad:B-> I) (regularDepth regularPrimary:R->ℕ) (exceptionalDepth:B->ℕ)
+  (fc:KerDIdx w WF 1-> K[X]) (F:ContactPoly (Polynomial K))
+  (heq:F=∑ e,cC (fc e)*ucS e.1) (height:mixed q F<= H)
   (hirr:Irreducible F) (slope:F.natDegree=1) (inv:contactDeriv F=0)
   (hirrK:Irreducible (liftCRat F))
   (d:K[X][X]) (dn:d≠0) (dp:(line d d.derivative).IsPrimitive)
   (cap:(changedOrdinate (shearRatio d) F).natDegree=4)
-  (fdeg:∀ j,(F.coeff j).natDegree≤5)
+  (fdeg:∀ j,(F.coeff j).natDegree<=5)
   (ord:∀ i,twOrdGE (localized (x i) (y i) fc) (orders i))
-  (exactOrd:∀ i,∃ a b,a+b=orders i∧twCoeff (localized (x i) (y i) fc) a b≠0)
-  (a L:B→ Fibre K) (db:B→ℕ)
-  (hd:∀ i,db i≤ JB) (hLne:∀ i,L i≠0)
+  (exactOrd:∀ i,∃ a b,a+b=orders i/\twCoeff (localized (x i) (y i) fc) a b≠0)
+  (a L:B-> Fibre K) (db:B->ℕ)
+  (hd:∀ i,db i<= JB) (hLne:∀ i,L i≠0)
   (ha:∀ i,Bounds (a i) 0 5 0) (hL:∀ i,Bounds (L i) 0 (db i) H)
   (bad0:∀j,evalXAt (F.coeff 1) (x (bad j))=0)
-  {A : Type*} [Fintype A] (externalRows : Global K w W s q T →ₗ[K] (A → K))
+  {A : Type*} [Fintype A] (externalRows : Global K w W s q T →ₗ[K] (A -> K))
   (surplus:(∑ i,Fintype.card (Seeds (primaryOrder i) s q T))+
     (∑ r,Fintype.card (ubo.TightTests (regularPrimary r) s (regularDepth r) J q (T+s*H)))+
     Fintype.card (ud2 B s JB T H exceptionalDepth)+Fintype.card A+
@@ -108,18 +108,18 @@ theorem uCPL {w W WF s q T H J JB:ℕ}
    Fintype.card (GradedSlots w W s q T J d.natDegree (seedDegree d))+
     (∑ i,Fintype.card (Seeds (primaryOrder i-orders i) (s-1) q (T-H)))+
     Fintype.card (ud7 B s JB T H exceptionalDepth db)) :
-  ∃ (u:Global K w W s q T) (v:Aux K primaryOrder orders s 1 q T H),externalRows u=0 ∧
-   resultant F (source q T u) 1 s≠0∧(changedOrdinate (shearRatio d) (source q T u)).natDegree≤ J ∧
+  ∃ (u:Global K w W s q T) (v:Aux K primaryOrder orders s 1 q T H),externalRows u=0 /\
+   resultant F (source q T u) 1 s≠0/\(changedOrdinate (shearRatio d) (source q T u)).natDegree<= J /\
    (∀ i,twOrdGE (localized (x i) (y i) (decode (width q T) u)-
-    localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (primaryOrder i)) ∧
-   (∀ r:R,∀ l< regularDepth r,∀ j,2*regularPrimary r+3*s≤2*l+j → j≤ J+4*s →
-    ((ubo.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0) ∧
+    localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (primaryOrder i)) /\
+   (∀ r:R,∀ l< regularDepth r,∀ j,2*regularPrimary r+3*s<=2*l+j -> j<= J+4*s ->
+    ((ubo.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0) /\
    (∀ r:B,remainderConditions (localized (x (bad r)) (y (bad r)) fc) (a r) (L r) (exceptionalDepth r)
     (localSource (x (bad r)) (y (bad r)) u)):=by
  classical
- let U:=GradedSlots w W s q T J d.natDegree (seedDegree d)→ K
+ let U:=GradedSlots w W s q T J d.natDegree (seedDegree d)-> K
  let V:=Aux K primaryOrder orders s 1 q T H
- let C:=ud7 B s JB T H exceptionalDepth db→ K
+ let C:=ud7 B s JB T H exceptionalDepth db-> K
  let bx:=x ∘ bad
  let byv:=y ∘ bad
  let bf (r:B):=localized (bx r) (byv r) fc
@@ -129,7 +129,7 @@ theorem uCPL {w W WF s q T H J JB:ℕ}
   ((LinearMap.fst K U V).comp (LinearMap.fst K (U×V) C))
  let primaryRows:=(primary primaryOrder orders x y fc).comp
   (L₁.comp (LinearMap.fst K (U×V) C))
- let regularRows : ((U×V)×C)→ₗ[K]((r : R)→ ubo.TightTests (regularPrimary r) s (regularDepth r) J q (T+s*H)→ K) :=
+ let regularRows : ((U×V)×C)→ₗ[K]((r : R)-> ubo.TightTests (regularPrimary r) s (regularDepth r) J q (T+s*H)-> K) :=
   LinearMap.pi (fun i =>
    (ubo.uACT F (x (reg i)) (y (reg i)) (regularPrimary i) (regularDepth i) J (T+s*H)).comp sourceRead)
  let zread (i : B) : C→ₗ[K] ut0 K s JB T H (db i) (exceptionalDepth i) :=
@@ -137,7 +137,7 @@ theorem uCPL {w W WF s q T H J JB:ℕ}
  let btests (i : B) : ((U×V)×C)→ₗ[K] Eqs49 K s JB T H (exceptionalDepth i) :=
   (ug8.urh (bf i) (a i) (L i) (localSource (bx i) (byv i))).comp
    (sourceRead.prod ((zread i).comp (LinearMap.snd K (U×V) C)))
- let BRows : ((U×V)×C)→ₗ[K](ud2 B s JB T H exceptionalDepth→ K) :=
+ let BRows : ((U×V)×C)→ₗ[K](ud2 B s JB T H exceptionalDepth-> K) :=
   LinearMap.pi fun r => (LinearMap.proj r.2.2).comp ((LinearMap.proj r.2.1).comp (btests r.1))
  let rows:=(primaryRows.prod (regularRows.prod BRows)).prod (externalRows.comp sourceRead)
  have bz (uvz:(U×V)×C) (h:BRows uvz=0) (i:B):btests i uvz=0:=by
@@ -148,7 +148,7 @@ theorem uCPL {w W WF s q T H J JB:ℕ}
  have hfc:=heq ▸ height
  have hf r j:Bounds ((bf r).coeff (j+1)) (2*(j+1)) 5 H :=
   umH.Sharp.uAHz (by omega) _ _ (hy (bad r)) fc F heq height fdeg slope (bad0 r) j
- have unique:∀ u,rows u=0 → out u=0 → u=0:=by
+ have unique:∀ u,rows u=0 -> out u=0 -> u=0:=by
   rintro ⟨⟨u,v⟩,z⟩ both eu
   have eq:=congrArg Prod.fst both
   have p:primary primaryOrder orders x y fc (gradedNative d w W s q T J u,v)=0 :=
@@ -175,9 +175,9 @@ theorem uCPL {w W WF s q T H J JB:ℕ}
   simp[eu,vz,zz]
  have sz :
    Module.finrank K ((Rows K primaryOrder s q T ×
-    (((r:R)→ ubo.TightTests (regularPrimary r) s (regularDepth r) J q (T+s*H)→ K)×(ud2 B s JB T H exceptionalDepth→ K))) × (A → K))+
+    (((r:R)-> ubo.TightTests (regularPrimary r) s (regularDepth r) J q (T+s*H)-> K)×(ud2 B s JB T H exceptionalDepth-> K))) × (A -> K))+
     Module.finrank K (GradedSlots w (W-wdeg w F) (s-1) q (T-mixed q F)
-     (J-4) d.natDegree (seedDegree d)→ K)<Module.finrank K ((U×V)×C):=by
+     (J-4) d.natDegree (seedDegree d)-> K)<Module.finrank K ((U×V)×C):=by
   simp only[Rows,U,V,C,Aux,Module.finrank_prod,Module.finrank_pi,Module.finrank_pi_fintype,
    Finset.card_univ,nsmul_eq_mul]
   simpa only [Nat.add_assoc,Nat.cast_id] using surplus
@@ -190,21 +190,21 @@ theorem uCPL {w W WF s q T H J JB:ℕ}
  have cap':=(u4c dn dp w W s q T J hw u).2.2.2.2
  have r:=u8S dn dp w W s q T J hw u
  refine ⟨U',v,congrArg Prod.snd both,r.symm ▸ proper,r.symm ▸ cap',?_,?_,?_⟩
- ·exact uyy primaryOrder orders x y fc hw0 hs hH hy hfc (U',v) hp
- ·have er:regularRows ((u,v),z)=0:=congrArg (fun p => p.2.1) zero
+ .exact uyy primaryOrder orders x y fc hw0 hs hH hy hfc (U',v) hp
+ .have er:regularRows ((u,v),z)=0:=congrArg (fun p => p.2.1) zero
   intro i l hl j lo hi
   have eo:ubo.uACT F (x (reg i)) (y (reg i)) (regularPrimary i) (regularDepth i) J (T+s*H) U'=0 :=
    congrFun er i
   exact ubo.uAms F (x (reg i)) (y (reg i)) (regularPrimary i) (regularDepth i) J H hw0
    (hy (reg i)) height U' eo l j hl lo hi
- ·have eb:BRows ((u,v),z)=0:=congrArg (fun p => p.2.2) zero
+ .have eb:BRows ((u,v),z)=0:=congrArg (fun p => p.2.2) zero
   intro i
   have e:=bz ((u,v),z) eb i
   let g:=localSource (w:=w) (W:=W) (s:=s) (q:=q) (T:=T) (bx i) (byv i)
   change ug8.urh (bf i) (a i) (L i) g (U',zread i z)=0 at e
   have gr j:Bounds ((g U').coeff j) (s+2*j) JB T:=by
    rcases hJB with h | h
-   ·exact (uAW9 hw (bx i) (byv i) (hy (bad i)) U' j).mono le_rfl h le_rfl
-   ·exact (uAlw dn dp hw (bx i) (byv i) (hy (bad i)) u j).mono le_rfl h le_rfl
+   .exact (uAW9 hw (bx i) (byv i) (hy (bad i)) U' j).mono le_rfl h le_rfl
+   .exact (uAlw dn dp hw (bx i) (byv i) (hy (bad i)) u j).mono le_rfl h le_rfl
   exact ug8.uAS7 (bf i) (a i) (L i) g (U',zread i z)
    hH (hd i) (hf i) (ha i) (hL i) gr e

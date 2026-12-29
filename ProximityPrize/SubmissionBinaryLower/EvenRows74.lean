@@ -4,2980 +4,2462 @@ set_option Elab.async false
 set_option linter.all false
 set_option maxHeartbeats 12000000
 set_option maxRecDepth 6000
+private def _x0 (a s d:Nat):Nat:=Nat.xor a (Nat.shiftLeft d s)
+private def _x2 (a s1 d1 s2 d2:Nat):Nat:=Nat.xor (Nat.xor a (Nat.shiftLeft d1 s1)) (Nat.shiftLeft d2 s2)
+private def _xL (a k s d:Nat):Nat:=Nat.xor (Nat.shiftLeft a k) (Nat.shiftLeft d s)
+private def _xR (a k s d:Nat):Nat:=Nat.xor (Nat.shiftRight a k) (Nat.shiftLeft d s)
+private def _h0:=0x2010482c930a30821a87218534e5a0649ec5ad222201e1c1a18161412100e0c0a08e
+private def _h1:=0x203d841cc28a40c4104e68e440eb320b2526a867209ee2223432301e2e142c2a00282610240a090
+private def _h2:=0x164040209051263d61a4208e320a69c660a85ad22236301e1c1a2e142a00100c0a08e
+private def _h3:=0x424101833c8834928ec0d0104411a62ce32855a09ce2221e46443442401816142a28100a08f
+private def _h4:=0x1043ce5b0930201868bcc4a6e354104310eb10a7345420a10222605e32562e5c4a2c2a02105248240a091
+private def _h5:=0x1868b8c50a6040188209cd1c892d043d05b0939ab5ee2226432562e622c2a0226105248240a090
+private def _h6:=0x1033cc5ac9282019a8bcc426e352104310ea10873053a0a1022260663432562e5c4a2c2a021052240a091
+private def _h7:=0xc30c48bcc48a5040104e68e4413371aa2d842cf39264120f222646c32562e6a622c2a02261068240a091
+private def _h8:=0x32c348280802047120e24c60cb226c34e7b4e50a55ef22272207034321c6e6a042c0212100c0b0
+private def _h9:=0x1069272ca08081869082208721a81967b0e50a65ce222762034321c2e142c7410520c0a08f
+private def _ha:=0x407b483985148188209cb1c881d6a24c6a466209cd222303432562e2c2a02282610240a08f
+private def _hb:=0x834931644d469cf602010432d149851463b8208685ef222467220366c781c6a046202260c0a090
+private def _hc:=0xcc41c49c10164452619359a83da104310ef10672852a0a102227a7220366c32786a04622c0210240a091
+private def _hd:=0xc3458624530200c4104e68e44170792a2ce410d59ee60f222762032782e14622c7426105248240a091
+private def _he:=0x40104310e43982a0c28c32d6498f69073549b9033e713dc8c92e422663032562e5c2c2a02261048240a090
+private def _hf:=0x6219a08115988148104e60e438ef79064dc6a4b51254120f2227c703632782e6a622c2a022610240a091
+private def _hg:=0x558200d2104e60e430e851e52d0490611a75ac2223282803e562e2c2a0210480a08e
+private def _hh:=0x204794b492449e6ac300c10548b8c38a81d873443043610222884e86845a6e564c4a2c2a02105248251
+private def _hi:=0x61a4f45c62054862040104e68e4392b590c3cc495381aa412302229894648684566a54622c2a021068240a092
+private def _hj:=0x40104770821908a8c2a4b14e73d069262c66a4f635c4f4ae260f422a6a47220a2785a6e5404623802100a091
+private def _hk:=0xc345e621270a90c4080209cd1c87256a218798929ab4120f22264a286845a5654622c2a021068240a091
+private def _hl:=0x41a494b124934e7ac65228308298771cf1060802086c610222a6ae721c7c36a2785a54046238020a091
+private def _hm:=0xc2088b48c345e61d270a81d842cf29243547344304061022260b6b4b2845a564c4a382a02489c240b1
+private def _hn:=0xc10dc0a51818549e29d069262c43ac851e34e26a0201cc10881a52222bc64b61c72b4b8846e6a4c0462382a02680b3
+private def _ho:=0x1821b81410449e6a4c10a741a498b18ea3982142030d920d6b96f422be1c72b4b8aa5a6e5404382a0228680b1
+private def _hp:=0x8087a0d24e590370e55aac1a483ca308d48413982196220f222423e72b4b2aa5a4c04382a0228480a091
+private def _hq:=0x200d830917987148104e68e430f071283525ac851e54120f2ca641e321c182e1614622c2a2610680a091
+private def _hr:=0x184111041868b8c3a4f1509b4d496b1d47304304540f2dc4e6632562e5c4c4a2c1052489c249b0
+private def _hs:=0xc10dc09d069252c43956aa1278d27986350730420404120f2cab61c72b4b8b2845a6e4c04382a02680b1
+private def _ht:=0x1030c2ab8b48ed39e2202090179cc2a4a24c32cd62444236fad0c84e4caf0ee845a6e4cec2c2a0212105248240b1
+private def _hu:=0x180108c2454611258a61d0aa4b290746b2f24eeeb2844cec4a52489c24c
+private def _hv:=0x6194c4204a9171890c2088829e72cc9bcd58401e2210e68a86523010c726c4e33086a044a2c2a022810489c240b3
+private def _hw:=0xc329483c9416545861d371a90c2088200f010872c531ed6313010c72e6207833086a04622c0210489c240b2
+private def _hx:=0xc3298840949674dc6a830822080410729cd15062cf7a068c4fd2fed0d050076205e33082e5c142c74261052489c240b2
+private def _hy:=0x186530b59264de6a4308220807b8838e439a2a0c5206844fd2fed0af500e0303308562e5c2c2a022610489c240b1
+private def _hz:=0xc3292834938ef2c88a8c326b3500b8411d014a7b020061631300d446ce72206c79086a04622c02480c240b2
+private def _hA:=0xce292834939644d66a0f60200828a8c30a31de74042862631300d8463672206c79086a0462380226240a092
+private def _hB:=0xc22928349302e080591280ef0c220ce50a530e9acd41ec631300507ace72206c33086a4c042c021048240b2
+private def _hC:=0xcf2900b9061252c69a8d38ed08018441229308940531eb6313005836ced672206c79086a5404620210240b2
+private def _hD:=0xc429683c94861044100418e52cc8b0c426d354740539ee631300d472206c79086a04622c0210480c9c240b2
+private def _hE:=0x2f0c2324a420d24c58d359a73d8101151851443b8e8084631300d8d0d672206c786f086a0462380226240b2
+private def _hF:=0xc2088f69051868bcc3a501509b8d496b1d47304304441025060663032562e5c4c4a2c2a10489c249b1
+private def _hG:=0xc22965a8929033cc93cd60600428c0c40a91da738438446313004e8886845b08564c4a2c2a021052489c252
+private def _hH:=0x30822196529081282ca2b886984492798d604039e21d848ec1940b07050072b4b8845a6f084c04382a0228109c240b2
+private def _hI:=0x40104310e3398298b490b3ca9389218845a31cd52c5c44168f81a0f51e30be9286845a564c622c2a0210240a091
+private def _hJ:=0x7b88220f24e58c780a93942143084110266a2b30c930d420a3031eb0727c36a27886aa5a04622ca80210240b2
+private def _hK:=0x3dc418b50ec39a21c308411826122f310924929ab615f5f78c08e51e607e86845a564c4a2c2a02281048240b1
+private def _hL:=0xce45e61d268a8040188209cc1c861d69216794921aa4120f31e6436a286845a5654622c2a0210240a091
+private def _hM:=0x40188208e539c2a15796a21879c6192645a625381ab40d1f21876b89051e70eec478846aec622c2a02105268240a092
+private def _hN:=0x1031848b4c48253ce5b09326f354100308eb1087385420a1032866324e562e5c4a2c2a0228105248240b1
+private def _hO:=0x45a304c38232087983520f250595270a91d8100411ab610328728a4eaa5a6e54044a2a02281210480b1
+private def _hP:=0x6122f310090829e61541847696c41c4a420083356741c3470ac32ac8f0528f04e76b2845a4c144a2c2a28121048240b2
+private def _hQ:=0x6104430d17187208795280a91d85ad0692835473c43040631328f2f44e76b2845a4c144a382a28489c240b2
+private def _hR:=0xc245a620119043cc940d5a0f252594550ec39c21c20061631328f8f6f44eaa5a54044a382a022812489c0b2
+private def _hS:=0x2020a93c552b02d23b0e6887082188f320e25030cd5b5de5aae2630528eac276b4aa5a54e814382a2810489c0a092
+private def _hT:=0x100510211c8b1d2430a698b39cc29032834a09ac21a18161412100e0c0a0806040200e
+private def _hU:=0x308c59a42ce2b47510538c48c460402901a410a09ce21a403e383c12100e1e2a0c08320200f
+private def _hV:=0x308c68a534c5a4760400d608441907390490a5209ce21a2c3c12100e1e2a0c280826320200f
+private def _hW:=0x501830543a44090438c488d29672903303584d611ce21a4a1412482e100e1e0c1c28080604f
+private def _hX:=0x20165246324c58ac204084739a4394234a30685ce21a306c241814122e60582a5e560200f
+private def _hY:=0x598818400423a4d620b330921cb28e23435208ed4bbaeb84c41a302c18122e7060582a5e56720200f
+private def _hZ:=0x6598d14a1a8200211c8c1d0238e5a0921a6292a19cd21a2c16881260581e2a285e26560200f
+private def _h00:=0x141831581a4258e46866510038a598911a428ea19cd21a16444c88124860581e2a0a5e2656f
+private def _h01:=0x2c440cd30c030e38454085488292245a16906a582a329
+private def _h02:=0x400b08c530e298710244672246c14209e9c58568
+private def _h03:=0x201022c831cc40a91ca0984506146a2aea6aa14209c5826565c00b
+private def _h04:=0x200ca316188560211d05a4839c434c48c46945611ce21ab2a6aa149eb09c70601e5e5c0200f
+private def _h05:=0x184628558402da084741073886989188c28a1a5221ce21a82b2b47e129e9c70601e08720200f
+private def _h06:=0x4006216730a29870823447284a4aa14209e9c568
+private def _h07:=0xc20d6100108e415a59c851c63186a492948488762fae98d06d41aaea2129c7060581e5e2656720200f
+private def _h08:=0x61189154698919cd2085b07388b080514340215ce21a1882b2c09812be7060bc08720200f
+private def _h09:=0x38e400b08c53102987102446827822a014209e9c581e9
+private def _h0a:=0x919cd208308c40a92d6398451ac080514338215ce21a18c682b2c22c12be60bc08720200f
+private def _h0b:=0x608283062a8d312239a410b60e7116514348405ce21a1882b26e1220be7060bc0a087202f
+private def _h0c:=0x3008096230e298718254872246c209e9c5856328
+private def _h0d:=0x20103184594c40a91cc09c4506148a2aed4d8209c582656325c00b
+private def _h0e:=0x400d4084718cb15a5a4841c531869c92146611dbbf726c04d41ab2ac88129e9c70601e5e26560200f
+private def _h0f:=0xcb0d4100108e315a598849c53186a092147488762fae98d04d41aaea688129c7060581e5e26560200f
+private def _h0g:=0x192628558402da084739063866949108c2881a1221ce21a82b2b47e88129e9c70601e080200f
+private def _h0h:=0x3008096730c29471024467284a8a4209e9c56328
+private def _h0i:=0x19462c568400d208472305594841c434e48ca3209cd21acaae3888129c7060581e5e260200f
+private def _h0j:=0x1a8260291c029c6596820c608e19a5242511a287cd73609cd41ab24a8812489eb09c70601e1c5e26f
+private def _h0k:=0x304c60292062b4300e82ce710d312211651425209ce21af434b24c48b09c70601e1c5e325cf
+private def _h0l:=0x1398120470c561a52405b47308b0d0128a3389a192d21a82f6b24c881248be70601e1c0a08f
+private def _h0m:=0xc92da1a0138e5316821c131868c90142116129621cd21a822cb24c8812489eb09c70601e08f
+private def _h0n:=0x202300c38a62d038c12085448284966ce8f89c0656329
+private def _h0o:=0x19062c5616d04c394821c1346480451420ce125221ce21a82b67eb24c8812489e9c70601e08f
+private def _h0p:=0xc90d009c250e11565b4831c331869491144488762fae98d00d41a84a2e84c8812489c70601e5e2656f
+private def _h0q:=0x320c5826202708561a42405b47288a28619c24a09ce21a826e38b24c881248be70601e1c08f
+private def _h0r:=0x3490b2da100108e541ee20ca3186984112328aa19cd21a84385488feb09c70601e5e260200f
+private def _h0s:=0x1008116535431cc40e404c2ac4486146b2dc6216241420582a26565c00c
+private def _h0t:=0xa46098b15a1a8200e460e811c62ce490d2948411cd30094162c122060581e2a5e26567202f
+private def _h0u:=0x6498d14a428138e62c4484459cc2881a020208e95cb64b86d5002c18306a884e202e7060582a5e02f
+private def _h0v:=0x8182b0c25b472a93630d4040108718928c228ea19cd300846c20b09c70601e5e2656725c02f
+private def _h0w:=0x2020a8b28cc1ca945c431a69c3584010448ca32229cd300e48812209e9c7060581e5e265602f
+private def _h0x:=0x521a8200e215a32cb418c34c41ce212328ab8a761830a2d02d500b2ac8812209e9c70601e5e265602f
+private def _h0y:=0xc93142ac1396d1cc414e11a4242230a1868080819ce30082b2c0988812209e9c70601e0802f
+private def _h0z:=0x23902182590c50a91ca0984406046a23516af06f89c582656325cb
+private def _h0A:=0x808602da0a472a0f630d304b104710918ca28aa19cd300846c4c8848b09c70601e5e26565cf
+private def _h0B:=0x80428340211ce598c69a511648c649cc288e19dc3f92cc04d500a018b26a88feb09c70605e260200f
 namespace ProximityPrize.SubmissionBinaryLower.T60
 structure HullMoving74 (i b v k r e w a c j G f t q aa gg ff d tt u z:ℤ):Prop where
- h0:0 ≤ i
- h1:0 ≤ b
- h2:0 ≤ i-b
- h3:0 ≤ v
- h4:0 ≤ -i-v+1
- h5:0 ≤ i+k
- h6:0 ≤ r
- h7:0 ≤ e
- h8:0 ≤ -e+1
- h9:0 ≤ a
- h10:0 ≤ 6*i+4*k+r-2*w
- h11:0 ≤ 3*i-b-4*v+2*k-w
- h12:0 ≤ i+f
- h13:0 ≤ r-f
- h14:0 ≤ i-a+2*f+1
- h15:0 ≤ G
- h16:0 ≤ -c+G
- h17:0 ≤ c-G+32
- h18:0 ≤ a-2*aa
- h19:0 ≤ -a+2*aa+1
- h20:0 ≤ k-r+w-16*q
- h21:0 ≤ -k+r-w+16*q
- h22:0 ≤ -e+f-2*ff
- h23:0 ≤ e-f+2*ff
- h24:0 ≤ c-64*gg
- h25:0 ≤ -c+64*gg
- h26:0 ≤ G-32*z
- h27:0 ≤ -G+32*z
- h28:0 ≤ r-f-2*d
- h29:0 ≤ -r+f+2*d
- h30:0 ≤ t
- h31:0 ≤ t-2*tt
- h32:0 ≤ -t+2*tt
- h33:0 ≤ w-a-G+f+t+1
- vt:(0 ≤ -v) ∨ (0 ≤ v-1 ∧ 0 ≤ -v+1 ∧ 0 ≤ a-1 ∧ 0 ≤ -a+1 ∧ 0 ≤ 2*k-w-4 ∧ 0 ≤ r-1)
- br:((0 ≤ G ∧ 0 ≤ -G ∧ 0 ≤ j ∧ 0 ≤ -j ∧ 0 ≤ 2*i-2*w+a ∧ 0 ≤ -i-e+1 ∧ 0 ≤ i+r-w ∧ 0 ≤ i+r-e-w) ∧ ((0 ≤ w) ∨ (0 ≤ k+w)) ∧ ((0 ≤ -v) ∨ (0 ≤ -e ∧ 0 ≤ r-2 ∧ 0 ≤ -w)) ∧ ((0 ≤ -v) ∨ (0 ≤ w) ∨ (0 ≤ k+w-1))) ∨ (0 ≤ G-32 ∧ 0 ≤ -e+j ∧ 0 ≤ e-j ∧ 0 ≤ -i-v+e ∧ 0 ≤ t-d+1 ∧ 0 ≤ i+r-w) ∨ (0 ≤ G-32 ∧ 0 ≤ -e+j ∧ 0 ≤ e-j ∧ 0 ≤ -i-v+e ∧ 0 ≤ t-d+1 ∧ 0 ≤ -i-r+w-1 ∧ 0 ≤ r+w-a-2*G ∧ 0 ≤ -r-w+a+2*G ∧ 0 ≤ i-4*v+2*r-w ∧ 0 ≤ 5*i+4*r-2*e-5*w+4*G+2)
-
+ h0:0 <= i
+ h1:0 <= b
+ h2:0 <= i-b
+ h3:0 <= v
+ h4:0 <= -i-v+1
+ h5:0 <= i+k
+ h6:0 <= r
+ h7:0 <= e
+ h8:0 <= -e+1
+ h9:0 <= a
+ h10:0 <= 6*i+4*k+r-2*w
+ h11:0 <= 3*i-b-4*v+2*k-w
+ h12:0 <= i+f
+ h13:0 <= r-f
+ h14:0 <= i-a+2*f+1
+ h15:0 <= G
+ h16:0 <= -c+G
+ h17:0 <= c-G+32
+ h18:0 <= a-2*aa
+ h19:0 <= -a+2*aa+1
+ h20:0 <= k-r+w-16*q
+ h21:0 <= -k+r-w+16*q
+ h22:0 <= -e+f-2*ff
+ h23:0 <= e-f+2*ff
+ h24:0 <= c-64*gg
+ h25:0 <= -c+64*gg
+ h26:0 <= G-32*z
+ h27:0 <= -G+32*z
+ h28:0 <= r-f-2*d
+ h29:0 <= -r+f+2*d
+ h30:0 <= t
+ h31:0 <= t-2*tt
+ h32:0 <= -t+2*tt
+ h33:0 <= w-a-G+f+t+1
+ vt:(0 <= -v) \/ (0 <= v-1 /\ 0 <= -v+1 /\ 0 <= a-1 /\ 0 <= -a+1 /\ 0 <= 2*k-w-4 /\ 0 <= r-1)
+ br:((0 <= G /\ 0 <= -G /\ 0 <= j /\ 0 <= -j /\ 0 <= 2*i-2*w+a /\ 0 <= -i-e+1 /\ 0 <= i+r-w /\ 0 <= i+r-e-w) /\ ((0 <= w) \/ (0 <= k+w)) /\ ((0 <= -v) \/ (0 <= -e /\ 0 <= r-2 /\ 0 <= -w)) /\ ((0 <= -v) \/ (0 <= w) \/ (0 <= k+w-1))) \/ (0 <= G-32 /\ 0 <= -e+j /\ 0 <= e-j /\ 0 <= -i-v+e /\ 0 <= t-d+1 /\ 0 <= i+r-w) \/ (0 <= G-32 /\ 0 <= -e+j /\ 0 <= e-j /\ 0 <= -i-v+e /\ 0 <= t-d+1 /\ 0 <= -i-r+w-1 /\ 0 <= r+w-a-2*G /\ 0 <= -r-w+a+2*G /\ 0 <= i-4*v+2*r-w /\ 0 <= 5*i+4*r-2*e-5*w+4*G+2)
 theorem PointEven74.uAA1 {i b v k r e w a c j G f t:ℤ} (p:PointEven74 i b v k r e w a c j G f)
- (h:0≤t ∧ t%2=0 ∧ a+G-w-f≤t+1 ∧ (G=0 ∨ (r-f)/2-(r-f)/2%2≤t)) :
+ (h:0<=t /\ t%2=0 /\ a+G-w-f<=t+1 /\ (G=0 \/ (r-f)/2-(r-f)/2%2<=t)) :
  HullMoving74 i b v k r e w a c j G f t ((k-r+w)/16) (a/2) ((G/32)/2) (f/2) ((r-f)/2) (t/2) 0 (G/32):=by
  obtain ⟨base,three,ords,fst,br⟩:=p
  refine ⟨?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ⟩
- ·clear * - base;omega
- ·clear * - base;omega
- ·clear * - base;omega
- ·clear * - base;omega
- ·clear * - base;omega
- ·clear * - base;omega
- ·clear * - base;omega
- ·clear * - base;omega
- ·clear * - base;omega
- ·clear * - base;omega
- ·clear * - base;omega
- ·clear * - base;omega
- ·clear * - fst;omega
- ·clear * - fst;omega
- ·clear * - fst;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - three; omega
+ .clear * - base;omega
+ .clear * - base;omega
+ .clear * - base;omega
+ .clear * - base;omega
+ .clear * - base;omega
+ .clear * - base;omega
+ .clear * - base;omega
+ .clear * - base;omega
+ .clear * - base;omega
+ .clear * - base;omega
+ .clear * - base;omega
+ .clear * - base;omega
+ .clear * - fst;omega
+ .clear * - fst;omega
+ .clear * - fst;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - three; omega
  clear three
  rcases br with ⟨hz,hj,ha,hie,hw,hew,hneg,h3⟩ | ⟨hg,hj,hie,hl | hh⟩
- ·left
+ .left
   refine ⟨?_,hneg.imp_right (by omega),?_,?_⟩
-  ·clear * - hz hj ha hie hw hew base;omega
-  ·clear * - h3;omega
-  ·clear * - h3;omega
- ·right;left
+  .clear * - hz hj ha hie hw hew base;omega
+  .clear * - h3;omega
+  .clear * - h3;omega
+ .right;left
   clear * - hg hj hie hl h
   omega
  right;right
  clear * - hg hj hie hh h
  omega
 structure HullFlat74 (i b v k r e w a c j G f t q aa gg ff d tt u z:ℤ):Prop where
- h0:0 ≤ i
- h1:0 ≤ b
- h2:0 ≤ i-b
- h3:0 ≤ v
- h4:0 ≤ -i-v+1
- h5:0 ≤ i+k
- h6:0 ≤ r
- h7:0 ≤ e
- h8:0 ≤ -e+1
- h9:0 ≤ a
- h10:0 ≤ 6*i+4*k+r-2*w
- h11:0 ≤ 3*i-b-4*v+2*k-w
- h12:0 ≤ i+f
- h13:0 ≤ r-f
- h14:0 ≤ i-a+2*f+1
- h15:0 ≤ G
- h16:0 ≤ -c+G
- h17:0 ≤ c-G+32
- h18:0 ≤ a-2*aa
- h19:0 ≤ -a+2*aa+1
- h20:0 ≤ k-r+w-16*q
- h21:0 ≤ -k+r-w+16*q
- h22:0 ≤ -e+f-2*ff
- h23:0 ≤ e-f+2*ff
- h24:0 ≤ c-64*gg
- h25:0 ≤ -c+64*gg
- h26:0 ≤ G-32*z
- h27:0 ≤ -G+32*z
- h28:0 ≤ r-f-2*d
- h29:0 ≤ -r+f+2*d
- h30:0 ≤ -r-w+a-2*u
- h31:0 ≤ r+w-a+2*u
- h32:0 ≤ r-f-4*tt
- h33:0 ≤ -r+f+4*tt
- h34:0 ≤ -a+t+2*aa
- h35:0 ≤ a-t-2*aa
- vt:(0 ≤ -v) ∨ (0 ≤ v-1 ∧ 0 ≤ -v+1 ∧ 0 ≤ a-1 ∧ 0 ≤ -a+1 ∧ 0 ≤ 2*k-w-4 ∧ 0 ≤ r-1)
- br:((0 ≤ G ∧ 0 ≤ -G ∧ 0 ≤ j ∧ 0 ≤ -j ∧ 0 ≤ 2*i-2*w+a ∧ 0 ≤ -i-e+1 ∧ 0 ≤ i+r-w ∧ 0 ≤ i+r-e-w) ∧ ((0 ≤ w) ∨ (0 ≤ k+w)) ∧ ((0 ≤ -v) ∨ (0 ≤ -e ∧ 0 ≤ r-2 ∧ 0 ≤ -w)) ∧ ((0 ≤ -v) ∨ (0 ≤ w) ∨ (0 ≤ k+w-1))) ∨ (0 ≤ G-32 ∧ 0 ≤ -e+j ∧ 0 ≤ e-j ∧ 0 ≤ -i-v+e ∧ 0 ≤ i+r-w) ∨ (0 ≤ G-32 ∧ 0 ≤ -e+j ∧ 0 ≤ e-j ∧ 0 ≤ -i-v+e ∧ 0 ≤ -i-r+w-1 ∧ 0 ≤ r+w-a-2*G ∧ 0 ≤ -r-w+a+2*G ∧ 0 ≤ i-4*v+2*r-w ∧ 0 ≤ 5*i+4*r-2*e-5*w+4*G+2)
-
+ h0:0 <= i
+ h1:0 <= b
+ h2:0 <= i-b
+ h3:0 <= v
+ h4:0 <= -i-v+1
+ h5:0 <= i+k
+ h6:0 <= r
+ h7:0 <= e
+ h8:0 <= -e+1
+ h9:0 <= a
+ h10:0 <= 6*i+4*k+r-2*w
+ h11:0 <= 3*i-b-4*v+2*k-w
+ h12:0 <= i+f
+ h13:0 <= r-f
+ h14:0 <= i-a+2*f+1
+ h15:0 <= G
+ h16:0 <= -c+G
+ h17:0 <= c-G+32
+ h18:0 <= a-2*aa
+ h19:0 <= -a+2*aa+1
+ h20:0 <= k-r+w-16*q
+ h21:0 <= -k+r-w+16*q
+ h22:0 <= -e+f-2*ff
+ h23:0 <= e-f+2*ff
+ h24:0 <= c-64*gg
+ h25:0 <= -c+64*gg
+ h26:0 <= G-32*z
+ h27:0 <= -G+32*z
+ h28:0 <= r-f-2*d
+ h29:0 <= -r+f+2*d
+ h30:0 <= -r-w+a-2*u
+ h31:0 <= r+w-a+2*u
+ h32:0 <= r-f-4*tt
+ h33:0 <= -r+f+4*tt
+ h34:0 <= -a+t+2*aa
+ h35:0 <= a-t-2*aa
+ vt:(0 <= -v) \/ (0 <= v-1 /\ 0 <= -v+1 /\ 0 <= a-1 /\ 0 <= -a+1 /\ 0 <= 2*k-w-4 /\ 0 <= r-1)
+ br:((0 <= G /\ 0 <= -G /\ 0 <= j /\ 0 <= -j /\ 0 <= 2*i-2*w+a /\ 0 <= -i-e+1 /\ 0 <= i+r-w /\ 0 <= i+r-e-w) /\ ((0 <= w) \/ (0 <= k+w)) /\ ((0 <= -v) \/ (0 <= -e /\ 0 <= r-2 /\ 0 <= -w)) /\ ((0 <= -v) \/ (0 <= w) \/ (0 <= k+w-1))) \/ (0 <= G-32 /\ 0 <= -e+j /\ 0 <= e-j /\ 0 <= -i-v+e /\ 0 <= i+r-w) \/ (0 <= G-32 /\ 0 <= -e+j /\ 0 <= e-j /\ 0 <= -i-v+e /\ 0 <= -i-r+w-1 /\ 0 <= r+w-a-2*G /\ 0 <= -r-w+a+2*G /\ 0 <= i-4*v+2*r-w /\ 0 <= 5*i+4*r-2*e-5*w+4*G+2)
 theorem PointEven74.uCN5 {i b v k r e w a c j G f t:ℤ} (p:PointEven74 i b v k r e w a c j G f)
- (h:(a-w-r)%2=0 ∧ (r-f)%4=0 ∧ t=a%2) :
+ (h:(a-w-r)%2=0 /\ (r-f)%4=0 /\ t=a%2) :
  HullFlat74 i b v k r e w a c j G f t ((k-r+w)/16) (a/2) ((G/32)/2) (f/2) ((r-f)/2) ((r-f)/4) ((a-w-r)/2) (G/32):=by
  obtain ⟨base,three,ords,fst,br⟩:=p
  refine ⟨?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ⟩
- ·clear * - base;omega
- ·clear * - base;omega
- ·clear * - base;omega
- ·clear * - base;omega
- ·clear * - base;omega
- ·clear * - base;omega
- ·clear * - base;omega
- ·clear * - base;omega
- ·clear * - base;omega
- ·clear * - base;omega
- ·clear * - base;omega
- ·clear * - base;omega
- ·clear * - fst;omega
- ·clear * - fst;omega
- ·clear * - fst;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - ords fst h;omega
- ·clear * - three; omega
+ .clear * - base;omega
+ .clear * - base;omega
+ .clear * - base;omega
+ .clear * - base;omega
+ .clear * - base;omega
+ .clear * - base;omega
+ .clear * - base;omega
+ .clear * - base;omega
+ .clear * - base;omega
+ .clear * - base;omega
+ .clear * - base;omega
+ .clear * - base;omega
+ .clear * - fst;omega
+ .clear * - fst;omega
+ .clear * - fst;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - ords fst h;omega
+ .clear * - three; omega
  clear three
  rcases br with ⟨hz,hj,ha,hie,hw,hew,hneg,h3⟩ | ⟨hg,hj,hie,hl | hh⟩
- ·left
+ .left
   refine ⟨?_,hneg.imp_right (by omega),?_,?_⟩
-  ·clear * - hz hj ha hie hw hew base;omega
-  ·clear * - h3;omega
-  ·clear * - h3;omega
- ·right;left
+  .clear * - hz hj ha hie hw hew base;omega
+  .clear * - h3;omega
+  .clear * - h3;omega
+ .right;left
   clear * - hg hj hie hl h
   omega
  right;right
  clear * - hg hj hie hh h
  omega
-
-private theorem ub4 (i b v k r e w a c j G f t q aa gg ff d tt u z:ℤ) {cs:List FQ.C} (h:FQ.allOk 21 cs = true) (idx:Nat):
- FQ.ApplyRows [i,b,v,k,r,e,w,a,c,j,G,f,t,q,aa,gg,ff,d,tt,u,z] (FQ.getC cs idx).rs :=
- FQ.applyC _ 21 cs h idx rfl
-private theorem uit (w:ℤ):(0 ≤ -w-1) ∨ (0 ≤ w):=by omega
-private theorem udm (w:ℤ):(0 ≤ -w) ∨ (0 ≤ w-1):=by omega
-private theorem uj8 (w:ℤ):(0 ≤ -w+1) ∨ (0 ≤ w-2):=by omega
-private theorem uoF (w:ℤ):(0 ≤ -w+2) ∨ (0 ≤ w-3):=by omega
-private theorem uDdN (w:ℤ):(0 ≤ -w+3) ∨ (0 ≤ w-4):=by omega
-private theorem uAmP (w:ℤ):(0 ≤ -w+4) ∨ (0 ≤ w-5):=by omega
-private theorem uAPm (w:ℤ):(0 ≤ -w+5) ∨ (0 ≤ w-6):=by omega
-private theorem uAPn (w:ℤ):(0 ≤ -w+7) ∨ (0 ≤ w-8):=by omega
-private theorem uACF (w:ℤ):(0 ≤ -w+8) ∨ (0 ≤ w-9):=by omega
-private theorem uBOE (w:ℤ):(0 ≤ -w+9) ∨ (0 ≤ w-10):=by omega
-private theorem u5a (w:ℤ):(0 ≤ -w+10) ∨ (0 ≤ w-11):=by omega
-private theorem uAPh (w:ℤ):(0 ≤ -w+11) ∨ (0 ≤ w-12):=by omega
-private theorem u3C (w:ℤ):(0 ≤ -w+12) ∨ (0 ≤ w-13):=by omega
-private theorem u3D (w:ℤ):(0 ≤ -w+13) ∨ (0 ≤ w-14):=by omega
-private theorem u3E (w:ℤ):(0 ≤ -w+14) ∨ (0 ≤ w-15):=by omega
-private theorem ure (w:ℤ):(0 ≤ -w+15) ∨ (0 ≤ w-16):=by omega
-private theorem uDdL (w:ℤ):(0 ≤ -w+16) ∨ (0 ≤ w-17):=by omega
-private theorem uDdM (w:ℤ):(0 ≤ -w+29) ∨ (0 ≤ w-30):=by omega
-private theorem uDdO (w:ℤ):(0 ≤ -w+30) ∨ (0 ≤ w-31):=by omega
-private theorem uAPi (w:ℤ):(0 ≤ -w+31) ∨ (0 ≤ w-32):=by omega
-private theorem uAPj (w:ℤ):(0 ≤ -w+32) ∨ (0 ≤ w-33):=by omega
-private theorem uAPk (w:ℤ):(0 ≤ -w+38) ∨ (0 ≤ w-39):=by omega
-private theorem uAPl (w:ℤ):(0 ≤ -w+39) ∨ (0 ≤ w-40):=by omega
-private def qR0:FQ.R:=.le (.k 0) (.v 10)
-private def qR1:FQ.R:=.le (.k 0) (.add (.sub (.v 8) (.v 10)) (.k 32))
-private def qR2:FQ.R:=.le (.k 0) (.add (.neg (.v 8)) (.mul 64 (.v 15)))
-private def qR3:FQ.R:=.le (.k 0) (.sub (.neg (.v 15)) (.k 1))
-private def qR4:FQ.R:=.le (.k 0) (.v 0)
-private def qR5:FQ.R:=.le (.k 0) (.sub (.v 0) (.v 1))
-private def qR6:FQ.R:=.le (.k 0) (.add (.v 0) (.v 3))
-private def qR7:FQ.R:=.le (.k 0) (.v 4)
-private def qR8:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.mul 3 (.v 0)) (.v 1)) (.mul 4 (.v 2))) (.mul 2 (.v 3))) (.v 6))
-private def qR9:FQ.R:=.le (.k 0) (.add (.v 0) (.v 11))
-private def qR10:FQ.R:=.le (.k 0) (.sub (.v 8) (.mul 64 (.v 15)))
-private def qR11:FQ.R:=.le (.k 0) (.v 12)
-private def qR12:FQ.R:=.le (.k 0) (.neg (.v 10))
-private def qR13:FQ.R:=.le (.k 0) (.sub (.sub (.add (.v 0) (.v 4)) (.v 5)) (.v 6))
-private def qR14:FQ.R:=.le (.k 0) (.neg (.v 2))
-private def qR15:FQ.R:=.le (.k 0) (.v 15)
-private def qR16:FQ.R:=.le (.k 0) (.neg (.v 14))
-private def qR17:FQ.R:=.lt (.sub (.add (.add (.sub (.add (.sub (.sub (.add (.add (.sub (.sub (.mul 100000000 (.v 0)) (.mul 41852423 (.v 1))) (.mul 73778485 (.v 2))) (.mul 30609576 (.v 3))) (.mul 18914689 (.v 4))) (.mul 9897803 (.v 5))) (.mul 22842762 (.v 6))) (.mul 6800069 (.v 8))) (.mul 10492696 (.v 10))) (.mul 10590105 (.v 11))) (.mul 10590105 (.v 12))) (.mul 13776892 (.v 14))) (.k 0)
-private def qR18:FQ.R:=.le (.k 0) (.v 2)
-private def qR19:FQ.R:=.le (.k 0) (.sub (.v 4) (.v 11))
-private def qR20:FQ.R:=.le (.k 0) (.add (.add (.sub (.v 0) (.v 7)) (.mul 2 (.v 11))) (.k 1))
-private def qR21:FQ.R:=.le (.k 0) (.sub (.v 7) (.mul 2 (.v 14)))
-private def qR22:FQ.R:=.le (.k 0) (.add (.sub (.add (.neg (.v 3)) (.v 4)) (.v 6)) (.mul 16 (.v 13)))
-private def qR23:FQ.R:=.le (.k 0) (.add (.add (.add (.sub (.sub (.v 6) (.v 7)) (.v 10)) (.v 11)) (.v 12)) (.k 1))
-private def qR24:FQ.R:=.le (.k 0) (.sub (.v 14) (.k 1))
-private def qR25:FQ.R:=.le (.k 0) (.neg (.v 13))
-private def qR26:FQ.R:=.le (.k 0) (.neg (.v 5))
-private def qR27:FQ.R:=.le (.k 0) (.sub (.v 5) (.k 1))
-private def qR28:FQ.R:=.le (.k 0) (.sub (.add (.sub (.v 3) (.v 4)) (.v 6)) (.mul 16 (.v 13)))
-private def qR29:FQ.R:=.le (.k 0) (.sub (.add (.v 0) (.v 4)) (.v 6))
-private def qR30:FQ.R:=.le (.k 0) (.sub (.v 13) (.k 1))
-private def qR31:FQ.R:=.le (.k 0) (.sub (.v 2) (.k 1))
-private def qR32:FQ.R:=.le (.k 0) (.add (.neg (.v 2)) (.k 1))
-private def qR33:FQ.R:=.le (.k 0) (.add (.neg (.v 7)) (.k 1))
-private def qR34:FQ.R:=.le (.k 0) (.sub (.v 4) (.k 2))
-private def qR35:FQ.R:=.le (.k 0) (.neg (.v 6))
-private def qR36:FQ.R:=.le (.k 0) (.add (.neg (.v 5)) (.k 1))
-private def qR37:FQ.R:=.le (.k 0) (.add (.sub (.v 5) (.v 11)) (.mul 2 (.v 16)))
-private def qR38:FQ.R:=.le (.k 0) (.add (.add (.neg (.v 4)) (.v 11)) (.mul 2 (.v 17)))
-private def qR39:FQ.R:=.le (.k 0) (.sub (.neg (.v 16)) (.k 1))
-private def qR40:FQ.R:=.le (.k 0) (.neg (.v 17))
-private def qR41:FQ.R:=.le (.k 0) (.v 7)
-private def qR42:FQ.R:=.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.mul 2 (.v 17)))
-private def qR43:FQ.R:=.le (.k 0) (.sub (.v 10) (.k 32))
-private def qR44:FQ.R:=.le (.k 0) (.sub (.v 17) (.k 1))
-private def qR45:FQ.R:=.le (.k 0) (.add (.sub (.v 12) (.v 17)) (.k 1))
-private def qR46:FQ.R:=.le (.k 0) (.add (.neg (.v 12)) (.mul 2 (.v 18)))
-private def qR47:FQ.R:=.le (.k 0) (.add (.neg (.v 18)) (.k 14))
-private def qR48:FQ.R:=.le (.k 0) (.neg (.v 16))
-private def qR49:FQ.R:=.le (.k 0) (.sub (.add (.neg (.v 5)) (.v 11)) (.mul 2 (.v 16)))
-private def qR50:FQ.R:=.le (.k 0) (.sub (.v 16) (.k 1))
-private def qR51:FQ.R:=.le (.k 0) (.add (.neg (.v 18)) (.k 15))
-private def qR52:FQ.R:=.le (.k 0) (.v 5)
-private def qR53:FQ.R:=.le (.k 0) (.sub (.v 12) (.mul 2 (.v 18)))
-private def qR54:FQ.R:=.le (.k 0) (.sub (.v 18) (.k 15))
-private def qR55:FQ.R:=.le (.k 0) (.add (.sub (.neg (.v 0)) (.v 2)) (.v 5))
-private def qR56:FQ.R:=.le (.k 0) (.sub (.v 18) (.k 16))
-private def qR57:FQ.R:=.le (.k 0) (.neg (.v 15))
-private def qR58:FQ.R:=.le (.k 0) (.add (.neg (.v 8)) (.v 10))
-private def qR59:FQ.R:=.le (.k 0) (.sub (.v 15) (.k 1))
-private def qR60:FQ.R:=.le (.k 0) (.v 16)
-private def qR61:FQ.R:=.le (.k 0) (.sub (.v 6) (.k 1))
-private def qR62:FQ.R:=.le (.k 0) (.add (.neg (.v 14)) (.k 1))
-private def qR63:FQ.R:=.le (.k 0) (.sub (.v 14) (.k 2))
-private def qR64:FQ.R:=.le (.k 0) (.sub (.v 7) (.k 1))
-private def qR65:FQ.R:=.le (.k 0) (.sub (.v 4) (.k 1))
-private def qR66:FQ.R:=.le (.k 0) (.sub (.sub (.add (.v 4) (.v 6)) (.v 7)) (.mul 2 (.v 10)))
-private def qR67:FQ.R:=.le (.k 0) (.add (.neg (.v 13)) (.k 2))
-private def qR68:FQ.R:=.le (.k 0) (.add (.neg (.v 17)) (.k 13))
-private def qR69:FQ.R:=.le (.k 0) (.sub (.v 17) (.k 14))
-private def qR70:FQ.R:=.le (.k 0) (.add (.neg (.v 17)) (.k 12))
-private def qR71:FQ.R:=.le (.k 0) (.add (.neg (.v 17)) (.k 11))
-private def qR72:FQ.R:=.le (.k 0) (.add (.neg (.v 16)) (.k 1))
-private def qR73:FQ.R:=.le (.k 0) (.sub (.v 16) (.k 2))
-private def qR74:FQ.R:=.le (.k 0) (.sub (.v 17) (.k 12))
-private def qR75:FQ.R:=.le (.k 0) (.add (.neg (.v 18)) (.k 5))
-private def qR76:FQ.R:=.le (.k 0) (.sub (.v 18) (.k 6))
-private def qR77:FQ.R:=.le (.k 0) (.v 1)
-private def qR78:FQ.R:=.le (.k 0) (.add (.sub (.neg (.v 0)) (.v 2)) (.k 1))
-private def qR79:FQ.R:=.le (.k 0) (.sub (.add (.sub (.neg (.v 0)) (.v 4)) (.v 6)) (.k 1))
-private def qR80:FQ.R:=.le (.k 0) (.add (.neg (.v 13)) (.k 1))
-private def qR81:FQ.R:=.le (.k 0) (.sub (.v 17) (.k 13))
-private def qR82:FQ.R:=.le (.k 0) (.add (.neg (.v 6)) (.k 38))
-private def qR83:FQ.R:=.le (.k 0) (.sub (.v 13) (.k 2))
-private def qR84:FQ.R:=.le (.k 0) (.add (.add (.neg (.v 7)) (.mul 2 (.v 14))) (.k 1))
-private def qR85:FQ.R:=.le (.k 0) (.add (.add (.sub (.neg (.v 4)) (.v 6)) (.v 7)) (.mul 2 (.v 10)))
-private def qR86:FQ.R:=.le (.k 0) (.sub (.v 6) (.k 39))
-private def qR87:FQ.R:=.le (.k 0) (.add (.neg (.v 6)) (.k 39))
-private def qR88:FQ.R:=.le (.k 0) (.sub (.v 6) (.k 40))
-private def qR89:FQ.R:=.le (.k 0) (.sub (.add (.sub (.v 0) (.mul 4 (.v 2))) (.mul 2 (.v 4))) (.v 6))
-private def qR90:FQ.R:=.le (.k 0) (.sub (.v 13) (.k 3))
-private def qR91:FQ.R:=.le (.k 0) (.add (.neg (.v 17)) (.k 10))
-private def qR92:FQ.R:=.le (.k 0) (.add (.add (.sub (.sub (.add (.mul 5 (.v 0)) (.mul 4 (.v 4))) (.mul 2 (.v 5))) (.mul 5 (.v 6))) (.mul 4 (.v 10))) (.k 2))
-private def qR93:FQ.R:=.le (.k 0) (.add (.neg (.v 18)) (.k 4))
-private def qR94:FQ.R:=.le (.k 0) (.sub (.v 18) (.k 5))
-private def qR95:FQ.R:=.le (.k 0) (.sub (.v 17) (.k 11))
-private def qR96:FQ.R:=.le (.k 0) (.add (.neg (.v 17)) (.k 31))
-private def qR97:FQ.R:=.le (.k 0) (.sub (.v 17) (.k 32))
-private def qR98:FQ.R:=.le (.k 0) (.add (.neg (.v 13)) (.k 8))
-private def qR99:FQ.R:=.le (.k 0) (.sub (.v 13) (.k 9))
-private def qR100:FQ.R:=.le (.k 0) (.add (.sub (.neg (.v 0)) (.v 5)) (.k 1))
-private def qR101:FQ.R:=.lt (.sub (.add (.add (.sub (.add (.sub (.add (.add (.add (.sub (.sub (.mul 100000000 (.v 0)) (.mul 54475607 (.v 1))) (.mul 88502303 (.v 2))) (.mul 32246323 (.v 3))) (.mul 18460210 (.v 4))) (.mul 6443582 (.v 5))) (.mul 19576194 (.v 6))) (.mul 6786479 (.v 8))) (.mul 18236899 (.v 10))) (.mul 18306049 (.v 11))) (.mul 18306049 (.v 12))) (.mul 24351248 (.v 14))) (.k 0)
-private def qR102:FQ.R:=.le (.k 0) (.neg (.v 18))
-private def qR103:FQ.R:=.le (.k 0) (.neg (.v 0))
-private def qR104:FQ.R:=.le (.k 0) (.sub (.v 0) (.k 1))
-private def qR105:FQ.R:=.le (.k 0) (.sub (.v 18) (.k 1))
-private def qR106:FQ.R:=.le (.k 0) (.sub (.neg (.v 13)) (.k 1))
-private def qR107:FQ.R:=.le (.k 0) (.add (.neg (.v 6)) (.k 1))
-private def qR108:FQ.R:=.le (.k 0) (.v 13)
-private def qR109:FQ.R:=.le (.k 0) (.sub (.v 6) (.k 2))
-private def qR110:FQ.R:=.le (.k 0) (.add (.neg (.v 17)) (.k 1))
-private def qR111:FQ.R:=.le (.k 0) (.sub (.v 17) (.k 2))
-private def qR112:FQ.R:=.le (.k 0) (.add (.neg (.v 18)) (.k 13))
-private def qR113:FQ.R:=.le (.k 0) (.add (.neg (.v 18)) (.k 12))
-private def qR114:FQ.R:=.le (.k 0) (.sub (.v 18) (.k 13))
-private def qR115:FQ.R:=.le (.k 0) (.sub (.v 18) (.k 14))
-private def qR116:FQ.R:=.le (.k 0) (.add (.neg (.v 10)) (.mul 32 (.v 20)))
-private def qR117:FQ.R:=.le (.k 0) (.add (.neg (.v 20)) (.k 2))
-private def qR118:FQ.R:=.le (.k 0) (.sub (.v 10) (.mul 32 (.v 20)))
-private def qR119:FQ.R:=.le (.k 0) (.sub (.v 20) (.k 3))
-private def qR120:FQ.R:=.le (.k 0) (.add (.neg (.v 13)) (.k 7))
-private def qR121:FQ.R:=.le (.k 0) (.add (.neg (.v 17)) (.k 32))
-private def qR122:FQ.R:=.le (.k 0) (.sub (.v 13) (.k 8))
-private def qR123:FQ.R:=.le (.k 0) (.add (.neg (.v 15)) (.k 1))
-private def qR124:FQ.R:=.le (.k 0) (.sub (.v 17) (.k 33))
-private def qR125:FQ.R:=.le (.k 0) (.sub (.v 15) (.k 2))
-private def qR126:FQ.R:=.le (.k 0) (.sub (.add (.add (.mul 6 (.v 0)) (.mul 4 (.v 3))) (.v 4)) (.mul 2 (.v 6)))
-private def qR127:FQ.R:=.le (.k 0) (.neg (.v 9))
-private def qR128:FQ.R:=.lt (.sub (.add (.add (.sub (.sub (.add (.sub (.sub (.add (.add (.add (.sub (.mul 100000000 (.v 0)) (.mul 56564734 (.v 1))) (.mul 100000000 (.v 2))) (.mul 44693814 (.v 3))) (.mul 26816288 (.v 4))) (.mul 24520084 (.v 5))) (.mul 34081441 (.v 6))) (.mul 7161387 (.v 8))) (.mul 1245188 (.v 9))) (.mul 10197310 (.v 10))) (.mul 10404842 (.v 11))) (.mul 10404842 (.v 12))) (.mul 20809684 (.v 14))) (.k 0)
-private def qR129:FQ.R:=.le (.k 0) (.add (.sub (.mul 2 (.v 0)) (.mul 2 (.v 6))) (.v 7))
-private def qR130:FQ.R:=.le (.k 0) (.add (.neg (.v 14)) (.k 2))
-private def qR131:FQ.R:=.le (.k 0) (.sub (.v 14) (.k 3))
-private def qR132:FQ.R:=.le (.k 0) (.sub (.v 5) (.v 9))
-private def qR133:FQ.R:=.le (.k 0) (.add (.neg (.v 6)) (.k 2))
-private def qR134:FQ.R:=.le (.k 0) (.sub (.v 6) (.k 3))
-private def qR135:FQ.R:=.le (.k 0) (.add (.neg (.v 18)) (.k 16))
-private def qR136:FQ.R:=.le (.k 0) (.add (.neg (.v 14)) (.k 3))
-private def qR137:FQ.R:=.le (.k 0) (.sub (.v 14) (.k 4))
-private def qR138:FQ.R:=.le (.k 0) (.sub (.v 18) (.k 17))
-private def qR139:FQ.R:=.le (.k 0) (.add (.neg (.v 17)) (.k 30))
-private def qR140:FQ.R:=.le (.k 0) (.add (.neg (.v 17)) (.k 29))
-private def qR141:FQ.R:=.le (.k 0) (.sub (.v 17) (.k 30))
-private def qR142:FQ.R:=.le (.k 0) (.sub (.v 17) (.k 31))
-private def qR143:FQ.R:=.lt (.sub (.add (.add (.sub (.add (.sub (.sub (.add (.add (.sub (.sub (.mul 100000000 (.v 0)) (.mul 48680213 (.v 1))) (.mul 51524029 (.v 2))) (.mul 28583737 (.v 3))) (.mul 16544327 (.v 4))) (.mul 5464633 (.v 5))) (.mul 20516770 (.v 6))) (.mul 6511679 (.v 8))) (.mul 10506138 (.v 10))) (.mul 10572848 (.v 11))) (.mul 10572848 (.v 12))) (.mul 11700076 (.v 14))) (.k 0)
-private def qR144:FQ.R:=.le (.k 0) (.add (.neg (.v 16)) (.k 2))
-private def qR145:FQ.R:=.le (.k 0) (.sub (.v 16) (.k 3))
-private def qR146:FQ.R:=.le (.k 0) (.add (.neg (.v 17)) (.k 9))
-private def qR147:FQ.R:=.le (.k 0) (.sub (.v 17) (.k 10))
-private def qR148:FQ.R:=.lt (.sub (.add (.add (.sub (.add (.sub (.sub (.add (.add (.sub (.sub (.mul 100000000 (.v 0)) (.mul 49922026 (.v 1))) (.mul 65455925 (.v 2))) (.mul 30137944 (.v 3))) (.mul 17252157 (.v 4))) (.mul 8740360 (.v 5))) (.mul 22102794 (.v 6))) (.mul 6493428 (.v 8))) (.mul 9592586 (.v 10))) (.mul 9649489 (.v 11))) (.mul 9649489 (.v 12))) (.mul 11859514 (.v 14))) (.k 0)
-private def qR149:FQ.R:=.le (.k 0) (.sub (.sub (.mul 2 (.v 3)) (.v 6)) (.k 4))
-private def qR150:FQ.R:=.lt (.sub (.add (.add (.sub (.add (.sub (.sub (.add (.add (.sub (.sub (.mul 100000000 (.v 0)) (.mul 51768206 (.v 1))) (.mul 64728014 (.v 2))) (.mul 29585629 (.v 3))) (.mul 17102110 (.v 4))) (.mul 7497531 (.v 5))) (.mul 21547848 (.v 6))) (.mul 6517487 (.v 8))) (.mul 10079672 (.v 10))) (.mul 10099577 (.v 11))) (.mul 10099577 (.v 12))) (.mul 10653042 (.v 14))) (.k 0)
-private def qR151:FQ.R:=.le (.k 0) (.sub (.neg (.v 14)) (.k 1))
-private def qR152:FQ.R:=.le (.k 0) (.add (.sub (.add (.v 4) (.v 6)) (.v 7)) (.mul 2 (.v 19)))
-private def qR153:FQ.R:=.le (.k 0) (.neg (.v 19))
-private def qR154:FQ.R:=.le (.k 0) (.sub (.sub (.v 7) (.v 12)) (.mul 2 (.v 14)))
-private def qR155:FQ.R:=.le (.k 0) (.v 14)
-private def qR156:FQ.R:=.lt (.add (.sub (.add (.sub (.add (.sub (.add (.add (.add (.sub (.sub (.mul 100000000 (.v 0)) (.mul 67076932 (.v 1))) (.mul 65015083 (.v 2))) (.mul 27532732 (.v 3))) (.mul 16636448 (.v 4))) (.mul 5830820 (.v 5))) (.mul 22467268 (.v 6))) (.mul 7146023 (.v 8))) (.mul 100000000 (.v 9))) (.mul 8536639 (.v 10))) (.mul 38338361 (.v 12))) (.mul 23323278 (.v 14))) (.k 0)
-private def qR157:FQ.R:=.le (.k 0) (.add (.add (.neg (.v 4)) (.v 11)) (.mul 4 (.v 18)))
-private def qR158:FQ.R:=.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.mul 4 (.v 18)))
-private def qR159:FQ.R:=.le (.k 0) (.sub (.add (.sub (.neg (.v 4)) (.v 6)) (.v 7)) (.mul 2 (.v 19)))
-private def qR160:FQ.R:=.le (.k 0) (.sub (.v 19) (.k 1))
-private def qR161:FQ.R:=.le (.k 0) (.sub (.neg (.v 19)) (.k 1))
-private def qR162:FQ.R:=.le (.k 0) (.v 19)
-private def qR163:FQ.R:=.le (.k 0) (.v 6)
-private def qR164:FQ.R:=.le (.k 0) (.sub (.add (.v 3) (.v 6)) (.k 1))
-private theorem ok0:FQ.allOk 21 [
- ⟨[qR0,qR1,qR2,qR3],[1,1,1,64]⟩,
- ⟨[qR4,qR5,qR6,qR7,qR8,qR9,qR10,qR11,qR12,qR13,qR14,qR15,qR16,qR17],[7050093,28907464,4719658,9016886,12944959,10590105,6800069,10590105,10492696,9897803,21998649,435204416,13776892,1]⟩,
- ⟨[qR4,qR5,qR18,qR8,qR19,qR20,qR0,qR21,qR22,qR10,qR23,qR15,qR24,qR25,qR26,qR17],[24075927,41009884,23222878,42694962,13658606,6829303,194818,28009513,24170772,13600138,21180210,870408832,28465242,386732352,19795606,2]⟩,
- ⟨[qR4,qR5,qR6,qR8,qR0,qR21,qR10,qR23,qR13,qR14,qR15,qR24,qR27,qR17],[8623312,27334245,1573220,14518178,97409,10590105,6800069,10590105,18914689,15705773,435204416,7403318,9016886,1]⟩,
- ⟨[qR4,qR5,qR8,qR19,qR20,qR21,qR28,qR10,qR11,qR12,qR29,qR13,qR14,qR15,qR30,qR17],[4921653,34737563,7114860,3186787,6888446,6888446,16379856,6800069,10590105,10492696,22209955,9897803,45319045,435204416,262077696,1]⟩,
- ⟨[qR31,qR14],[1,1]⟩,
- ⟨[qR0,qR1,qR2,qR3],[1,1,1,64]⟩,
- ⟨[qR4,qR5,qR8,qR20,qR21,qR10,qR11,qR12,qR32,qR33,qR26,qR34,qR35,qR15,qR17],[44485897,53095270,30609576,10590105,13776892,13600138,21180210,20985392,25118666,3186787,19795606,37829378,15075948,870408832,2]⟩,
- ⟨[qR7,qR36,qR37,qR38,qR39,qR40],[1,1,1,1,2,2]⟩,
- ⟨[qR5,qR18,qR36,qR41,qR8,qR20,qR1,qR21,qR22,qR37,qR42,qR23,qR43,qR39,qR25,qR44,qR17],[20504942,11611439,33973730,19154274,21347481,15452615,6800069,6888446,12085386,24075927,6829303,10590105,6897478,48151854,193366176,13658606,1]⟩,
- ⟨[qR5,qR36,qR41,qR8,qR20,qR1,qR21,qR28,qR37,qR38,qR23,qR45,qR29,qR14,qR39,qR30,qR17],[37680462,16798210,1978754,4171961,5174573,6800069,6888446,22265654,6900407,3448739,3692627,6897478,44629082,57090641,13800814,356250464,1]⟩,
- ⟨[qR4,qR5,qR18,qR36,qR41,qR8,qR1,qR21,qR22,qR37,qR46,qR23,qR43,qR25,qR47,qR48,qR17],[17246624,34180581,50540090,40283515,27891227,49524265,13600138,13776892,37829378,20487909,20487909,41668119,34282865,605270048,40975818,40975818,2]⟩]=true:=by decide +kernel
-private theorem ok1:FQ.allOk 21 [
- ⟨[qR4,qR5,qR18,qR36,qR41,qR8,qR19,qR1,qR21,qR22,qR49,qR23,qR43,qR25,qR50,qR17],[15452615,20504942,11611439,3068500,3701659,21347481,6829303,6800069,6888446,12085386,6829303,10590105,6897478,193366176,13658606,1]⟩,
- ⟨[qR4,qR5,qR18,qR41,qR8,qR1,qR21,qR22,qR37,qR46,qR23,qR43,qR25,qR26,qR51,qR48,qR17],[17246624,34180581,50540090,27891227,49524265,13600138,13776892,37829378,20487909,20487909,41668119,34282865,605270048,40283515,40975818,40975818,2]⟩,
- ⟨[qR4,qR5,qR18,qR52,qR8,qR19,qR1,qR21,qR22,qR49,qR53,qR23,qR43,qR25,qR54,qR50,qR17],[53761163,65216485,20027681,9302795,60340784,27891227,20400207,20665338,28852840,38996204,11104977,20665338,9587457,461645440,22209954,77992408,3]⟩,
- ⟨[qR5,qR6,qR8,qR9,qR1,qR22,qR2,qR53,qR55,qR14,qR25,qR26,qR56,qR16,qR57,qR17],[37924350,41668119,3928073,10590105,10492696,18914689,3692627,10590105,1966793,56099400,302635024,11864596,21180210,13776892,236328128,1]⟩,
- ⟨[qR4,qR5,qR6,qR41,qR8,qR58,qR22,qR10,qR23,qR14,qR25,qR26,qR16,qR59,qR17],[8623312,27334245,20487909,10590105,14518178,97409,18914689,6897478,10590105,15705773,302635024,9897803,13776892,441438592,1]⟩,
- ⟨[qR4,qR5,qR18,qR8,qR19,qR20,qR1,qR21,qR22,qR23,qR43,qR25,qR26,qR24,qR17],[24075927,41009884,23222878,42694962,13658606,6829303,13600138,28009513,24170772,21180210,13794956,386732352,19795606,28465242,2]⟩,
- ⟨[qR4,qR5,qR6,qR19,qR1,qR49,qR2,qR53,qR14,qR60,qR54,qR27,qR16,qR57,qR35,qR17],[27538001,41852423,30609576,18914689,10492696,29504794,3692627,10590105,73778485,59009588,21180210,19606991,13776892,236328128,22842762,1]⟩,
- ⟨[qR4,qR5,qR18,qR8,qR1,qR22,qR49,qR2,qR53,qR60,qR25,qR54,qR27,qR16,qR57,qR61,qR17],[17246624,34180581,50540090,49524265,20985392,37829378,21180210,7385254,21180210,42360420,605270048,42360420,1384604,27553784,472656256,41668119,2]⟩,
- ⟨[qR4,qR5,qR18,qR36,qR41,qR8,qR19,qR58,qR22,qR49,qR10,qR23,qR60,qR25,qR16,qR59,qR17],[15452615,20504942,11611439,3068500,10590105,21347481,6829303,97409,12085386,6829303,6897478,10590105,13658606,193366176,13776892,441438592,1]⟩,
- ⟨[qR4,qR5,qR18,qR36,qR8,qR19,qR1,qR21,qR22,qR46,qR23,qR43,qR25,qR24,qR51,qR17],[63604469,95695407,85374407,49489015,113566708,20487909,34000345,73438434,74085536,20487909,73438434,54975299,1185368576,77992408,40975818,5]⟩,
- ⟨[qR4,qR5,qR18,qR8,qR19,qR1,qR21,qR22,qR49,qR53,qR23,qR60,qR25,qR27,qR56,qR62,qR17],[60152801,68412304,7244405,57144965,34282865,20400207,11077881,22461202,54975299,20692434,11077881,109950598,359379232,25281890,41384868,19174914,3]⟩,
- ⟨[qR4,qR5,qR18,qR36,qR8,qR19,qR20,qR1,qR21,qR22,qR23,qR43,qR25,qR63,qR17],[24075927,41009884,23222878,19795606,42694962,13658606,6829303,13600138,28009513,24170772,21180210,13794956,386732352,28465242,2]⟩]=true:=by decide +kernel
-private theorem ok2:FQ.allOk 21 [
- ⟨[qR4,qR5,qR36,qR8,qR20,qR1,qR21,qR28,qR38,qR23,qR43,qR45,qR29,qR14,qR30,qR17],[14764959,104212689,29693409,21344580,3701659,20400207,20665338,49139568,7403318,16963679,5885798,14806636,113286953,135957135,786233088,3]⟩,
- ⟨[qR4,qR5,qR36,qR8,qR1,qR21,qR22,qR23,qR43,qR31,qR64,qR65,qR25,qR17],[15452615,20504942,9897803,21347481,6800069,6888446,12085386,10590105,6897478,11611439,3701659,6829303,193366176,1]⟩,
- ⟨[qR4,qR5,qR36,qR8,qR20,qR1,qR21,qR28,qR38,qR23,qR45,qR29,qR32,qR33,qR30,qR17],[6900407,75360924,19795606,8343922,3448739,13600138,13776892,44531308,6897478,7385254,13794956,89258164,114181282,2942899,712500928,2]⟩,
- ⟨[qR18,qR36,qR41,qR8,qR1,qR21,qR22,qR37,qR38,qR43,qR55,qR45,qR66,qR67,qR39,qR68,qR17],[119188476,131150479,65216485,41852423,6800069,6888446,53095270,95695407,106285512,140517235,25557269,10590105,72104931,849524320,191390814,201980919,1]⟩,
- ⟨[qR5,qR36,qR8,qR9,qR20,qR1,qR21,qR22,qR37,qR42,qR55,qR45,qR66,qR67,qR39,qR69,qR17],[140517235,89480132,110597303,97719759,30252795,40800414,41330676,37537150,29811616,64873103,281698,63540630,11077881,600594400,59623232,193286836,6]⟩,
- ⟨[qR18,qR36,qR41,qR8,qR1,qR21,qR22,qR37,qR38,qR43,qR55,qR45,qR66,qR67,qR70,qR48,qR17],[119188476,131150479,65216485,41852423,6800069,6888446,53095270,95695407,106285512,140517235,25557269,10590105,72104931,849524320,201980919,191390814,1]⟩,
- ⟨[qR18,qR36,qR41,qR8,qR1,qR21,qR22,qR37,qR38,qR43,qR55,qR45,qR66,qR67,qR71,qR72,qR17],[119188476,131150479,65216485,41852423,6800069,6888446,53095270,95695407,106285512,140517235,25557269,10590105,72104931,849524320,201980919,191390814,1]⟩,
- ⟨[qR4,qR5,qR18,qR36,qR41,qR8,qR1,qR21,qR22,qR49,qR38,qR43,qR45,qR66,qR67,qR73,qR17],[148389148,201980919,128388394,46027505,46222093,216543311,68000690,68884460,126990862,52950525,52950525,193286836,105901050,115106553,2031853792,105901050,10]⟩,
- ⟨[qR46,qR45,qR74,qR75],[1,1,1,2]⟩,
- ⟨[qR4,qR5,qR18,qR52,qR8,qR1,qR21,qR22,qR49,qR42,qR53,qR43,qR66,qR67,qR50,qR74,qR76,qR17],[53761163,65216485,20027681,9302795,60340784,20400207,20665338,28852840,38996204,7225889,31770315,30252795,20665338,461645440,77992408,14451778,63540630,3]⟩,
- ⟨[qR77,qR18,qR78,qR41,qR8,qR22,qR43,qR79,qR66,qR80],[2,9,1,1,2,4,2,5,1,64]⟩,
- ⟨[qR4,qR5,qR8,qR1,qR28,qR49,qR2,qR42,qR55,qR45,qR60,qR81,qR16,qR57,qR82,qR83,qR17],[61240308,30071464,11780959,10492696,7047658,36552452,3692627,25962347,26654649,10590105,73104904,62514799,13776892,236328128,18109461,112762528,1]⟩]=true:=by decide +kernel
-private theorem ok3:FQ.allOk 21 [
- ⟨[qR77,qR18,qR8,qR1,qR84,qR22,qR49,qR2,qR42,qR55,qR85,qR67,qR60,qR81,qR16,qR57,qR86],[1,7,1,10,5,2,3,10,3,3,5,32,6,6,10,640,8]⟩,
- ⟨[qR77,qR18,qR78,qR41,qR8,qR58,qR22,qR10,qR79,qR66,qR67,qR59],[2,9,1,1,2,2,4,2,5,1,64,128]⟩,
- ⟨[qR18,qR20,qR21,qR37,qR55,qR24,qR26,qR48],[1,1,1,2,1,2,3,4]⟩,
- ⟨[qR4,qR5,qR18,qR52,qR8,qR1,qR21,qR22,qR49,qR42,qR43,qR45,qR66,qR67,qR81,qR50,qR17],[53761163,65216485,20027681,9302795,60340784,20400207,20665338,28852840,38996204,7225889,30252795,31770315,20665338,461645440,46222093,77992408,3]⟩,
- ⟨[qR77,qR18,qR78,qR8,qR21,qR22,qR43,qR79,qR66,qR24,qR80],[2,9,1,2,1,4,2,5,1,2,64]⟩,
- ⟨[qR4,qR5,qR1,qR28,qR49,qR2,qR42,qR45,qR60,qR81,qR27,qR62,qR14,qR57,qR87,qR83,qR17],[58147577,41852423,10492696,30609576,60114370,3692627,49524265,10590105,120228740,109638635,50216567,13776892,73778485,236328128,53452338,489753216,1]⟩,
- ⟨[qR18,qR36,qR8,qR1,qR84,qR22,qR49,qR2,qR55,qR45,qR85,qR67,qR60,qR81,qR62,qR57,qR88,qR17],[119188476,24864967,41852423,78853858,34180581,53095270,10590105,72053789,25557269,10590105,34180581,849524320,21180210,10590105,82138054,4611442496,106285512,1]⟩,
- ⟨[qR77,qR18,qR78,qR8,qR58,qR21,qR22,qR10,qR79,qR66,qR67,qR24,qR59],[2,9,1,2,2,1,4,2,5,1,64,2,128]⟩,
- ⟨[qR21,qR24,qR33],[1,2,1]⟩,
- ⟨[qR4,qR5,qR18,qR36,qR8,qR20,qR1,qR21,qR22,qR38,qR43,qR45,qR66,qR67,qR63,qR17],[243827771,403961838,256776788,197956060,433086622,52950525,136001380,283163631,253981724,105901050,386573672,211802100,230213106,4063707584,290789422,20]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR1,qR21,qR28,qR37,qR38,qR43,qR45,qR66,qR89,qR90,qR91,qR48,qR17],[41852423,169777858,2193207,77353447,6800069,6888446,30609576,67455644,78045749,10084265,10590105,6888446,60340784,489753216,145501393,134911288,1]⟩,
- ⟨[qR5,qR52,qR1,qR21,qR28,qR2,qR38,qR46,qR55,qR45,qR66,qR89,qR92,qR90,qR57,qR14,qR93,qR17],[125557269,31182614,125058700,20665338,91828728,104658493,31770315,31770315,6579621,63540630,20665338,12383242,33727822,1469259648,6698143552,165222866,63540630,3]⟩]=true:=by decide +kernel
-private theorem ok4:FQ.allOk 21 [
- ⟨[qR5,qR52,qR1,qR21,qR28,qR49,qR2,qR38,qR53,qR55,qR66,qR92,qR90,qR57,qR14,qR91,qR50,qR94,qR17],[209262115,84993002,224942156,34442230,153047880,24766484,190941811,28184041,52950525,10966035,34442230,60340784,2448766080,12220275904,357926390,56368082,49532968,105901050,5]⟩,
- ⟨[qR5,qR52,qR20,qR1,qR21,qR28,qR2,qR42,qR55,qR45,qR85,qR92,qR90,qR57,qR14,qR95,qR17],[41852423,2138710,24766484,74708212,6888446,30609576,67908143,38942863,2193207,10590105,17878038,7114860,489753216,4346121152,71585278,88475831,1]⟩,
- ⟨[qR4,qR5,qR36,qR20,qR1,qR21,qR28,qR2,qR38,qR45,qR85,qR89,qR90,qR57,qR31,qR33,qR17],[232913987,502229076,118773636,31770315,542595220,82661352,367314912,460994392,63540630,127081260,208341434,433086622,5877038592,29503641088,847004668,259232471,12]⟩,
- ⟨[qR5,qR18,qR36,qR8,qR9,qR20,qR1,qR21,qR37,qR10,qR38,qR45,qR66,qR89,qR59,qR39,qR17],[159285810,178625726,152412167,91828728,78669486,23063089,26421002,41330676,93025349,14379412,31770315,63540630,18267587,63495431,920282368,186050698,6]⟩,
- ⟨[qR4,qR5,qR36,qR41,qR8,qR1,qR21,qR10,qR38,qR45,qR66,qR89,qR92,qR59,qR96,qR17],[325868674,955714860,135334762,146148242,550972368,31444752,247984056,213357732,381243780,381243780,394132298,113033997,110493073,13654894848,381243780,36]⟩,
- ⟨[qR4,qR5,qR18,qR52,qR8,qR20,qR21,qR22,qR49,qR10,qR42,qR45,qR66,qR59,qR60,qR97,qR98,qR17],[52119065,66858583,13459289,7660697,58698686,4926294,20665338,25568644,37354106,20400207,15436379,31770315,15739044,1305613248,74708212,62643073,409098304,3]⟩,
- ⟨[qR4,qR5,qR18,qR52,qR8,qR1,qR21,qR28,qR49,qR38,qR45,qR66,qR89,qR92,qR60,qR99,qR17],[48851471,109785393,7658912,1757528,57624299,27200276,27553784,7189706,21180210,21180210,42360420,27553784,18068914,10084265,42360420,115035296,4]⟩,
- ⟨[qR0,qR1,qR2,qR3],[1,1,1,64]⟩,
- ⟨[qR9,qR37,qR100,qR39],[1,1,1,2]⟩,
- ⟨[qR4,qR5,qR7,qR52,qR8,qR22,qR49,qR10,qR11,qR12,qR14,qR25,qR15,qR16,qR60,qR101],[32928145,111604304,48474565,74248893,51822517,6906065,54918147,20359437,54918147,54710697,58216841,110497040,1303003968,73053744,109836294,3]⟩,
- ⟨[qR5,qR6,qR0,qR21,qR37,qR10,qR38,qR46,qR23,qR13,qR14,qR15,qR24,qR102,qR48,qR40,qR103,qR101],[54475607,32246323,24972942,43209841,69229617,6786479,44325825,24903792,43209841,62786035,88502303,434334656,62068434,49807584,138459234,88651650,49507965,1]⟩,
- ⟨[qR18,qR8,qR0,qR21,qR22,qR37,qR10,qR38,qR46,qR23,qR100,qR25,qR15,qR24,qR102,qR48,qR40,qR104,qR101],[129400125,54475607,93367405,111604304,76704891,151542936,6786479,58244681,93298255,111604304,145099354,1227278256,434334656,198857360,186596510,303085872,116489362,81672533,1]⟩]=true:=by decide +kernel
-private theorem ok5:FQ.allOk 21 [
- ⟨[qR5,qR78,qR52,qR8,qR20,qR21,qR22,qR10,qR42,qR11,qR12,qR14,qR25,qR15,qR24,qR44,qR101],[111604304,18768211,19330746,51822517,51696356,51696356,6906065,20359437,48474565,54918147,54710697,39448630,110497040,1303003968,30338968,96949130,3]⟩,
- ⟨[qR4,qR5,qR52,qR8,qR19,qR21,qR22,qR49,qR10,qR11,qR23,qR12,qR14,qR25,qR15,qR50,qR101],[8576897,99428680,61845338,63998141,24123317,36526872,31257313,42514592,20359437,18391275,36526872,18183825,9514345,500117008,1303003968,85029184,3]⟩,
- ⟨[qR5,qR78,qR7,qR52,qR8,qR19,qR20,qR21,qR22,qR10,qR53,qR12,qR14,qR25,qR15,qR105,qR101],[111604304,3598727,30338968,19330746,51822517,18135597,36526872,36526872,6906065,20359437,54918147,54710697,54618114,110497040,1303003968,109836294,3]⟩,
- ⟨[qR5,qR78,qR52,qR8,qR19,qR20,qR1,qR21,qR28,qR11,qR12,qR29,qR14,qR30,qR101],[47314424,11312565,6443582,7161183,6045199,12175624,6786479,12175624,17923957,18306049,11450420,30338968,48545006,286783312,1]⟩,
- ⟨[qR31,qR14],[1,1]⟩,
- ⟨[qR0,qR1,qR2,qR3],[1,1,1,64]⟩,
- ⟨[qR4,qR5,qR52,qR8,qR20,qR21,qR10,qR11,qR12,qR32,qR33,qR34,qR35,qR15,qR101],[8250091,76704891,12887164,32246323,18306049,24351248,13572958,36612098,36473798,48019314,6045199,36920420,6906065,868669312,2]⟩,
- ⟨[qR41,qR37,qR38,qR46,qR23,qR43,qR29,qR51,qR48,qR103,qR40,qR26],[1,2,1,1,1,1,1,2,4,1,2,2]⟩,
- ⟨[qR36,qR9,qR37,qR103,qR39],[1,1,1,1,2]⟩,
- ⟨[qR36,qR41,qR37,qR38,qR46,qR23,qR43,qR29,qR48,qR103,qR40,qR47],[2,1,2,1,1,1,1,1,4,1,2,2]⟩,
- ⟨[qR4,qR5,qR8,qR19,qR1,qR22,qR49,qR2,qR53,qR14,qR25,qR27,qR60,qR54,qR16,qR57,qR101],[32928145,111604304,51822517,48474565,54710697,6906065,103392712,34351260,54918147,58216841,110497040,122723458,206785424,109836294,73053744,2198480640,3]⟩,
- ⟨[qR36,qR41,qR58,qR37,qR10,qR38,qR46,qR23,qR29,qR51,qR48,qR103,qR40,qR59],[2,1,1,2,1,1,1,1,1,2,4,1,2,64]⟩]=true:=by decide +kernel
-private theorem ok6:FQ.allOk 21 [
- ⟨[qR36,qR21,qR37,qR38,qR46,qR23,qR43,qR29,qR51,qR48,qR103,qR40,qR24],[2,1,2,1,1,1,1,1,2,4,1,2,2]⟩,
- ⟨[qR5,qR18,qR41,qR8,qR9,qR1,qR21,qR22,qR37,qR46,qR23,qR43,qR25,qR48,qR103,qR47,qR101],[58244681,25821526,24123317,50706533,1024697,13572958,24351248,36920420,12887164,11862467,48474565,25573725,590726720,25774328,11388977,23724934,2]⟩,
- ⟨[qR5,qR18,qR52,qR41,qR8,qR1,qR22,qR37,qR46,qR23,qR43,qR51,qR48,qR103,qR16,qR106,qR101],[58244681,25821526,1024697,48474565,50706533,13572958,36920420,11862467,11862467,48474565,25573725,23724934,23724934,10364280,48702496,590726720,2]⟩,
- ⟨[qR4,qR5,qR52,qR41,qR1,qR28,qR42,qR46,qR23,qR43,qR14,qR51,qR44,qR16,qR107,qR108,qR101],[45524393,54475607,6443582,69012582,6786479,32246323,50706533,50706533,69012582,57562162,88502303,101413066,101413066,24351248,120835099,515941168,1]⟩,
- ⟨[qR5,qR18,qR8,qR9,qR1,qR22,qR37,qR2,qR53,qR25,qR48,qR103,qR54,qR16,qR57,qR109,qR101],[58244681,25821526,50706533,49499262,36473798,36920420,12887164,22900840,36612098,590726720,25774328,59863542,73224196,48702496,1465653760,48474565,2]⟩,
- ⟨[qR5,qR18,qR41,qR8,qR9,qR58,qR22,qR37,qR10,qR46,qR23,qR25,qR51,qR48,qR103,qR16,qR59,qR101],[58244681,25821526,48474565,50706533,1024697,12000767,36920420,12887164,25573725,11862467,48474565,590726720,23724934,25774328,11388977,48702496,1636718400,2]⟩,
- ⟨[qR5,qR18,qR8,qR20,qR1,qR21,qR22,qR37,qR46,qR23,qR43,qR25,qR51,qR48,qR103,qR24,qR101],[116489362,51643052,101413066,1024697,27145916,97973827,73840840,25774328,23724934,96949130,51147450,1181453440,47449868,51548656,21753257,98542662,4]⟩,
- ⟨[qR77,qR18,qR78,qR36,qR41,qR8,qR22,qR37,qR38,qR46,qR23,qR43,qR25,qR51,qR39,qR110],[1,7,3,5,3,1,2,5,2,3,3,3,32,6,10,4]⟩,
- ⟨[qR5,qR18,qR41,qR8,qR9,qR1,qR21,qR22,qR42,qR23,qR43,qR55,qR25,qR104,qR111,qR101],[93298255,34338101,18391275,70128566,11862467,20359437,36526872,43518163,11862467,54918147,20566887,19330746,696290608,3784326,23724934,3]⟩,
- ⟨[qR77,qR18,qR78,qR36,qR41,qR8,qR22,qR37,qR38,qR46,qR23,qR43,qR25,qR48,qR47,qR40],[1,7,3,5,3,1,2,5,2,3,3,3,32,10,6,4]⟩,
- ⟨[qR5,qR18,qR41,qR8,qR1,qR21,qR22,qR49,qR42,qR23,qR43,qR55,qR25,qR104,qR60,qR44,qR101],[93298255,46200568,18391275,70128566,20359437,36526872,43518163,11862467,11862467,54918147,20566887,31193213,696290608,27509260,23724934,23724934,3]⟩,
- ⟨[qR5,qR18,qR8,qR19,qR1,qR21,qR22,qR49,qR53,qR23,qR43,qR55,qR25,qR104,qR60,qR54,qR101],[99428680,52330993,63998141,24123317,20359437,36526872,31257313,42514592,18391275,36526872,2175612,61845338,500117008,70422235,85029184,36782550,3]⟩]=true:=by decide +kernel
-private theorem ok7:FQ.allOk 21 [
- ⟨[qR5,qR18,qR52,qR41,qR8,qR1,qR21,qR22,qR37,qR46,qR23,qR43,qR25,qR112,qR72,qR103,qR101],[58244681,25821526,1024697,24123317,50706533,13572958,24351248,36920420,11862467,11862467,48474565,25573725,590726720,23724934,23724934,10364280,2]⟩,
- ⟨[qR5,qR18,qR41,qR8,qR19,qR1,qR21,qR22,qR49,qR23,qR43,qR55,qR25,qR50,qR104,qR101],[93298255,46200568,18391275,70128566,11862467,20359437,36526872,43518163,11862467,54918147,20566887,31193213,696290608,23724934,27509260,3]⟩,
- ⟨[qR5,qR18,qR52,qR41,qR8,qR19,qR1,qR21,qR22,qR46,qR23,qR43,qR55,qR25,qR113,qR101],[151542936,54877114,18169677,42514592,120835099,11862467,33932395,60878120,80438583,11862467,103392712,46140612,14048233,1287017328,23724934,5]⟩,
- ⟨[qR4,qR5,qR52,qR8,qR19,qR1,qR21,qR22,qR49,qR53,qR23,qR43,qR14,qR25,qR73,qR114,qR101],[8576897,99428680,61845338,63998141,24123317,20359437,36526872,31257313,42514592,18391275,36526872,2175612,9514345,500117008,85029184,36782550,3]⟩,
- ⟨[qR5,qR6,qR52,qR41,qR8,qR1,qR22,qR23,qR43,qR55,qR14,qR16,qR106,qR101],[35053574,11862467,1261442,18306049,19422033,6786479,18460210,18306049,6855629,5182140,5632031,24351248,295363360,1]⟩,
- ⟨[qR4,qR5,qR52,qR19,qR1,qR28,qR49,qR2,qR53,qR14,qR50,qR115,qR16,qR57,qR107,qR108,qR101],[45524393,54475607,75456164,50706533,18236899,32246323,69012582,11450420,18306049,88502303,138025164,36612098,24351248,732826880,51822517,515941168,1]⟩,
- ⟨[qR5,qR18,qR52,qR8,qR1,qR22,qR49,qR2,qR53,qR55,qR25,qR50,qR115,qR16,qR57,qR109,qR101],[58244681,36185806,39134982,50706533,36473798,36920420,36612098,22900840,36612098,10364280,590726720,73224196,73224196,48702496,1465653760,48474565,2]⟩,
- ⟨[qR5,qR18,qR52,qR41,qR8,qR19,qR58,qR22,qR10,qR46,qR23,qR55,qR25,qR51,qR16,qR59,qR101],[151542936,54877114,18169677,103392712,120835099,11862467,12208217,80438583,46140612,11862467,103392712,14048233,1287017328,23724934,121756240,2952999168,5]⟩,
- ⟨[qR5,qR18,qR52,qR8,qR19,qR1,qR21,qR22,qR49,qR23,qR43,qR55,qR25,qR50,qR24,qR101],[93298255,18691308,27509260,70128566,11862467,20359437,54918147,43518163,11862467,54918147,20566887,3683953,696290608,23724934,36782550,3]⟩,
- ⟨[qR5,qR78,qR7,qR8,qR9,qR1,qR22,qR2,qR53,qR55,qR14,qR25,qR56,qR16,qR57,qR101],[111604304,2659256,48474565,51822517,54918147,54710697,6906065,34351260,54918147,19330746,36226839,110497040,109836294,73053744,2198480640,3]⟩,
- ⟨[qR4,qR5,qR18,qR7,qR41,qR8,qR58,qR22,qR10,qR23,qR55,qR25,qR16,qR59,qR101],[15646793,93298255,34338101,11862467,54918147,70128566,207450,43518163,20566887,54918147,19330746,696290608,73053744,1316280768,3]⟩,
- ⟨[qR5,qR18,qR8,qR19,qR20,qR1,qR21,qR22,qR37,qR23,qR43,qR25,qR24,qR48,qR103,qR101],[186596510,30014710,140257132,23724934,31193213,40718874,141029507,87036326,38661492,109836294,41133774,1392581216,135951526,77322984,38561119,6]⟩]=true:=by decide +kernel
-private theorem ok8:FQ.allOk 21 [
- ⟨[qR5,qR18,qR7,qR8,qR1,qR21,qR22,qR23,qR43,qR55,qR25,qR24,qR104,qR101],[93298255,34338101,11862467,70128566,20359437,54918147,43518163,54918147,20566887,19330746,696290608,36782550,15646793,3]⟩,
- ⟨[qR4,qR5,qR52,qR8,qR19,qR1,qR21,qR22,qR49,qR53,qR23,qR43,qR14,qR25,qR56,qR50,qR101],[8576897,99428680,61845338,63998141,24123317,20359437,36526872,31257313,42514592,18391275,36526872,2175612,9514345,500117008,36782550,85029184,3]⟩,
- ⟨[qR5,qR78,qR8,qR20,qR1,qR21,qR28,qR2,qR38,qR23,qR55,qR45,qR29,qR14,qR30,qR57,qR101],[47314424,4868983,7161183,2043475,8104750,12175624,17923957,1318271,4086950,10132149,6443582,8173900,40471117,48545006,286783312,84369344,1]⟩,
- ⟨[qR5,qR78,qR41,qR8,qR9,qR1,qR21,qR10,qR38,qR23,qR55,qR45,qR29,qR14,qR59,qR101],[230114673,5626834,23587064,96738969,6597743,12780586,73053744,27938288,6597743,96640808,38661492,13195486,117359003,99769616,1788050432,6]⟩,
- ⟨[qR4,qR5,qR8,qR1,qR21,qR22,qR23,qR43,qR55,qR31,qR64,qR65,qR25,qR101],[15646793,93298255,70128566,20359437,36526872,43518163,54918147,20566887,19330746,34338101,18391275,11862467,696290608,3]⟩,
- ⟨[qR78,qR36,qR20,qR37,qR31,qR64,qR39],[1,2,1,2,1,1,4]⟩,
- ⟨[qR4,qR5,qR1,qR21,qR28,qR49,qR2,qR38,qR23,qR55,qR45,qR29,qR32,qR33,qR30,qR57,qR60,qR101],[1261442,54475607,12878872,12175624,32246323,6474011,6092393,6474011,5358027,12917593,12948022,57180544,75584710,6817597,515941168,389913152,12948022,1]⟩,
- ⟨[qR5,qR78,qR8,qR20,qR1,qR21,qR10,qR38,qR23,qR55,qR45,qR29,qR32,qR64,qR59,qR101],[460229346,4655925,193477938,6597743,25561172,146107488,55876576,13195486,193281616,77322984,26390972,234718006,206136975,53771871,3576100864,12]⟩,
- ⟨[qR77,qR18,qR36,qR41,qR8,qR22,qR37,qR38,qR43,qR66,qR67,qR103,qR70,qR48],[1,4,5,3,1,2,5,5,6,3,32,3,10,10]⟩,
- ⟨[qR5,qR18,qR52,qR41,qR8,qR1,qR21,qR22,qR38,qR43,qR45,qR66,qR67,qR103,qR71,qR101],[151542936,40828881,32217910,42514592,120835099,33932395,60878120,80438583,91530245,149533324,91530245,103392712,1287017328,14048233,91530245,5]⟩,
- ⟨[qR46,qR45,qR74,qR75],[1,1,1,2]⟩,
- ⟨[qR4,qR5,qR52,qR8,qR1,qR21,qR22,qR49,qR38,qR53,qR43,qR55,qR66,qR67,qR70,qR50,qR76,qR101],[18091242,99428680,52330993,63998141,20359437,36526872,31257313,42514592,12403555,54918147,38702484,9514345,36526872,500117008,24807110,85029184,109836294,3]⟩]=true:=by decide +kernel
-private theorem ok9:FQ.allOk 21 [
- ⟨[qR77,qR18,qR41,qR8,qR22,qR43,qR79,qR66,qR103,qR80],[2,8,1,2,4,2,5,1,1,64]⟩,
- ⟨[qR4,qR5,qR52,qR41,qR1,qR28,qR38,qR43,qR45,qR66,qR68,qR16,qR14,qR82,qR83,qR101],[45524393,54475607,6443582,69012582,6786479,32246323,18306049,126574744,18306049,69012582,18306049,24351248,88502303,120835099,515941168,1]⟩,
- ⟨[qR77,qR18,qR8,qR1,qR84,qR22,qR2,qR85,qR67,qR103,qR16,qR57,qR86],[1,4,1,4,2,2,4,2,32,3,4,256,5]⟩,
- ⟨[qR77,qR18,qR41,qR8,qR58,qR22,qR10,qR79,qR66,qR67,qR103,qR59],[2,8,1,2,2,4,2,5,1,64,1,128]⟩,
- ⟨[qR4,qR5,qR8,qR1,qR22,qR38,qR43,qR55,qR45,qR66,qR67,qR68,qR16,qR31,qR64,qR101],[18169677,151542936,120835099,33932395,80438583,91530245,149533324,32217910,91530245,103392712,1287017328,91530245,121756240,73046791,103392712,5]⟩,
- ⟨[qR20,qR21,qR37,qR103,qR24,qR48,qR26],[1,1,2,1,2,4,2]⟩,
- ⟨[qR36,qR20,qR21,qR37,qR103,qR24,qR39],[2,1,1,2,1,2,4]⟩,
- ⟨[qR4,qR5,qR8,qR1,qR21,qR49,qR42,qR45,qR66,qR81,qR27,qR60,qR14,qR62,qR87,qR101],[26556140,76704891,32246323,13572958,11450420,62082098,25470000,36612098,11450420,87552098,74969262,124164196,48019314,25801656,18356485,2]⟩,
- ⟨[qR77,qR18,qR36,qR8,qR22,qR37,qR38,qR67,qR68,qR103,qR48,qR88],[1,4,2,1,2,2,2,32,4,3,4,3]⟩,
- ⟨[qR77,qR18,qR36,qR8,qR58,qR21,qR22,qR37,qR10,qR38,qR66,qR67,qR68,qR103,qR24,qR48,qR59],[1,4,5,1,6,3,2,5,6,5,3,32,10,3,6,10,384]⟩,
- ⟨[qR36,qR20,qR21,qR37,qR103,qR48,qR63],[2,1,1,2,1,4,2]⟩,
- ⟨[qR21,qR24,qR33],[1,2,1]⟩]=true:=by decide +kernel
-private theorem ok10:FQ.allOk 21 [
- ⟨[qR4,qR5,qR52,qR8,qR1,qR21,qR22,qR49,qR38,qR43,qR55,qR45,qR66,qR67,qR81,qR50,qR101],[18091242,99428680,52330993,63998141,20359437,36526872,31257313,42514592,12403555,38702484,9514345,54918147,36526872,500117008,30111037,85029184,3]⟩,
- ⟨[qR18,qR36,qR41,qR8,qR1,qR21,qR22,qR37,qR38,qR43,qR55,qR45,qR66,qR67,qR68,qR39,qR101],[192826946,208526175,99428680,54475607,6786479,12175624,76704891,151542936,169848985,211758188,63426821,18306049,111604304,1227278256,321391921,303085872,1]⟩,
- ⟨[qR18,qR36,qR41,qR8,qR1,qR21,qR22,qR37,qR38,qR43,qR55,qR45,qR66,qR67,qR70,qR48,qR101],[192826946,208526175,99428680,54475607,6786479,12175624,76704891,151542936,169848985,211758188,63426821,18306049,111604304,1227278256,321391921,303085872,1]⟩,
- ⟨[qR5,qR18,qR41,qR8,qR1,qR21,qR22,qR49,qR38,qR43,qR55,qR45,qR66,qR67,qR104,qR50,qR101],[321391921,164399631,30111037,223364149,67864790,121756240,124265068,91530245,91530245,189230354,155966065,183060490,151867277,1988241088,164481697,183060490,10]⟩,
- ⟨[qR5,qR18,qR8,qR1,qR21,qR22,qR49,qR42,qR55,qR45,qR66,qR67,qR104,qR60,qR81,qR62,qR101],[105879094,58781407,57547727,20359437,17175630,18356485,74766662,19848515,94097408,54918147,17175630,293703760,115575133,149533324,94615177,38702484,3]⟩,
- ⟨[qR5,qR18,qR8,qR1,qR21,qR22,qR38,qR43,qR55,qR45,qR66,qR67,qR68,qR104,qR63,qR101],[151542936,73046791,120835099,33932395,103392712,80438583,91530245,149533324,32217910,91530245,103392712,1287017328,91530245,18169677,85029184,5]⟩,
- ⟨[qR4,qR5,qR36,qR8,qR9,qR20,qR1,qR21,qR2,qR42,qR55,qR45,qR85,qR69,qR57,qR101],[25394184,76704891,35132150,32246323,17923957,31257313,50285928,24351248,36712970,43826485,48019314,36612098,6906065,124265068,2349630080,2]⟩,
- ⟨[qR77,qR18,qR78,qR41,qR8,qR58,qR22,qR10,qR79,qR66,qR67,qR59],[2,9,1,1,2,2,4,2,5,1,64,128]⟩,
- ⟨[qR5,qR52,qR1,qR21,qR28,qR2,qR38,qR55,qR45,qR66,qR89,qR92,qR90,qR57,qR14,qR91,qR101],[163426821,35068826,123975601,36526872,96738969,103616164,54918147,55421244,54918147,36526872,14096113,35579662,1547823504,6631434496,153701213,54918147,3]⟩,
- ⟨[qR5,qR52,qR20,qR1,qR21,qR28,qR2,qR42,qR55,qR45,qR85,qR92,qR90,qR57,qR14,qR95,qR101],[54475607,2292200,28192226,78914835,12175624,32246323,72128356,38078403,18473748,18306049,16016602,7161183,515941168,4616214784,70028555,94462855,1]⟩,
- ⟨[qR4,qR5,qR20,qR1,qR21,qR28,qR2,qR38,qR55,qR45,qR85,qR89,qR90,qR57,qR31,qR33,qR101],[121969255,653707284,54918147,569126600,146107488,386955876,487688852,109836294,77322984,219672588,175141906,446728298,6191294016,31212086528,802208540,266331247,12]⟩,
- ⟨[qR5,qR52,qR8,qR9,qR20,qR21,qR10,qR116,qR38,qR55,qR45,qR66,qR89,qR92,qR59,qR117,qR101],[920458692,21459494,386955876,186987448,16342570,292214976,162875496,106370864,219672588,243401524,439345176,275872406,83207561,55107525,10424031744,3403867648,24]⟩]=true:=by decide +kernel
-private theorem ok11:FQ.allOk 21 [
- ⟨[qR5,qR18,qR52,qR8,qR1,qR21,qR22,qR118,qR38,qR46,qR45,qR66,qR89,qR98,qR119,qR103,qR51,qR101],[36685776,25171613,6443582,17789831,6786479,12175624,3333339,12900828,18306049,18306049,36612098,12175624,10628648,53333424,412826496,683917,36612098,1]⟩,
- ⟨[qR5,qR8,qR9,qR20,qR1,qR21,qR22,qR118,qR53,qR55,qR66,qR89,qR98,qR119,qR103,qR56,qR101],[271864819,163940037,106473168,19987612,54291832,97404992,69909490,63231400,146448392,51548656,77417380,177405,1118551840,2023404800,38774459,292896784,8]⟩,
- ⟨[qR5,qR18,qR36,qR41,qR8,qR9,qR1,qR21,qR22,qR118,qR38,qR55,qR45,qR66,qR119,qR120,qR101],[321391921,91448179,18578793,30111037,223364149,91530245,67864790,121756240,124265068,189230354,91530245,83014613,183060490,151867277,6055371328,1988241088,10]⟩,
- ⟨[qR18,qR78,qR36,qR41,qR37,qR118,qR38,qR66,qR89,qR119,qR39,qR121],[5,1,3,1,3,2,3,1,1,64,6,6]⟩,
- ⟨[qR5,qR36,qR20,qR1,qR21,qR28,qR37,qR2,qR42,qR55,qR45,qR85,qR104,qR39,qR122,qR123,qR124,qR101],[54475607,89219904,63998141,121881933,12175624,32246323,7161183,115095454,102529050,88502303,18306049,51822517,70028555,14322366,515941168,7366109056,223364149,1]⟩,
- ⟨[qR5,qR18,qR36,qR41,qR8,qR9,qR58,qR21,qR22,qR10,qR38,qR55,qR45,qR66,qR98,qR125,qR101],[321391921,91448179,18578793,30111037,223364149,91530245,121365564,121756240,124265068,189230354,91530245,83014613,183060490,151867277,1988241088,12110742656,10]⟩,
- ⟨[qR5,qR18,qR8,qR1,qR21,qR22,qR49,qR118,qR38,qR55,qR45,qR66,qR89,qR98,qR119,qR104,qR60,qR101],[275180159,179697364,160624697,54291832,97404992,63278810,73224196,103206624,73224196,124772852,146448392,97404992,30111037,1012460960,3302611968,137607565,146448392,8]⟩,
- ⟨[qR5,qR52,qR8,qR9,qR20,qR1,qR21,qR28,qR38,qR55,qR45,qR66,qR89,qR92,qR99,qR101],[2511061144,137273546,975377704,376206492,104793538,434334656,779239936,113009264,585793568,583148660,1171587136,674446398,294871979,154016479,1808148224,64]⟩,
- ⟨[qR0,qR1,qR2,qR3],[1,1,1,64]⟩,
- ⟨[qR5,qR18,qR6,qR126,qR8,qR9,qR10,qR11,qR12,qR127,qR13,qR103,qR15,qR16,qR128],[51595785,119875796,25571100,2296204,4968949,10404842,7161387,10404842,10197310,1245188,24520084,40775882,458328768,20809684,1]⟩,
- ⟨[qR5,qR18,qR6,qR36,qR8,qR0,qR21,qR22,qR10,qR23,qR127,qR103,qR15,qR106,qR128],[38894739,170679980,36170112,24520084,17669995,207532,10404842,26816288,7161387,10404842,1245188,28074836,458328768,429060608,1]⟩,
- ⟨[qR20,qR21,qR37,qR103,qR24,qR26,qR48],[1,1,2,1,2,2,4]⟩]=true:=by decide +kernel
-private theorem ok12:FQ.allOk 21 [
- ⟨[qR5,qR18,qR8,qR19,qR0,qR21,qR22,qR49,qR10,qR23,qR127,qR25,qR103,qR15,qR26,qR50,qR128],[26838035,218906796,29726699,12056704,207532,10404842,14759584,12056704,7161387,10404842,1245188,236153344,16018132,458328768,12463380,24113408,1]⟩,
- ⟨[qR5,qR18,qR8,qR0,qR21,qR28,qR10,qR23,qR127,qR13,qR103,qR15,qR108,qR27,qR128],[38894739,170679980,17669995,207532,10404842,9353824,7161387,10404842,1245188,36170112,28074836,458328768,149661184,11650028,1]⟩,
- ⟨[qR0,qR1,qR2,qR3],[1,1,1,64]⟩,
- ⟨[qR9,qR37,qR100,qR39],[1,1,1,2]⟩,
- ⟨[qR5,qR18,qR78,qR6,qR22,qR49,qR10,qR11,qR12,qR127,qR100,qR15,qR60,qR16,qR35,qR106,qR128],[56564734,113959594,13959594,71510102,26816288,10404842,7161387,10404842,10197310,1245188,14115242,458328768,20809684,20809684,7265153,429060608,1]⟩,
- ⟨[qR5,qR18,qR7,qR28,qR49,qR10,qR11,qR12,qR127,qR100,qR104,qR15,qR60,qR16,qR35,qR108,qR128],[56564734,100000000,71510102,44693814,10404842,7161387,10404842,10197310,1245188,14115242,57550508,458328768,20809684,20809684,78775255,715101024,1]⟩,
- ⟨[qR5,qR18,qR78,qR8,qR22,qR49,qR10,qR11,qR12,qR127,qR100,qR25,qR15,qR60,qR16,qR61,qR128],[20809683,256979798,13959594,35755051,26816288,10404842,7161387,10404842,10197310,1245188,14115242,429060608,458328768,20809684,20809684,28489898,1]⟩,
- ⟨[qR18,qR8,qR0,qR21,qR22,qR37,qR10,qR38,qR46,qR23,qR127,qR100,qR25,qR104,qR15,qR24,qR102,qR48,qR40,qR128],[326258936,56564734,80721637,90918947,68435654,122133471,7161387,41619366,80514105,90918947,1245188,146653555,1094970464,76959353,458328768,161028210,161028210,244266942,83238732,1]⟩,
- ⟨[qR5,qR18,qR78,qR8,qR20,qR21,qR49,qR10,qR42,qR11,qR12,qR127,qR129,qR100,qR15,qR60,qR44,qR128],[34217827,198809647,9422019,22346907,16272109,10404842,4676912,7161387,26816288,10404842,10197310,1245188,5867267,19843172,458328768,9353824,53632576,1]⟩,
- ⟨[qR5,qR18,qR78,qR52,qR8,qR19,qR22,qR49,qR10,qR11,qR12,qR127,qR25,qR15,qR50,qR130,qR128],[90918947,642345732,27244712,14634070,78775255,56979796,23469068,88194322,21484161,31214526,30591930,3735564,375505088,1374986304,176388644,62429052,3]⟩,
- ⟨[qR5,qR18,qR8,qR19,qR0,qR21,qR22,qR10,qR46,qR23,qR127,qR100,qR25,qR104,qR15,qR102,qR131,qR128],[122133471,1142760796,160690199,36170112,37207772,88194322,97911328,35806935,36170112,88194322,6225940,122600420,1566581248,18396352,2291643840,72340224,72340224,5]⟩,
- ⟨[qR5,qR18,qR78,qR6,qR0,qR21,qR22,qR10,qR23,qR127,qR100,qR15,qR35,qR106,qR128],[56564734,103554752,3554752,71510102,207532,10404842,26816288,7161387,10404842,1245188,24520084,458328768,17669995,429060608,1]⟩]=true:=by decide +kernel
-private theorem ok13:FQ.allOk 21 [
- ⟨[qR5,qR18,qR7,qR19,qR20,qR21,qR28,qR10,qR53,qR12,qR127,qR100,qR104,qR15,qR105,qR35,qR108,qR128],[56564734,100000000,61105260,10404842,10404842,10404842,44693814,7161387,10404842,10197310,1245188,24520084,57550508,458328768,20809684,78775255,715101024,1]⟩,
- ⟨[qR5,qR18,qR78,qR8,qR20,qR21,qR22,qR37,qR10,qR53,qR12,qR127,qR100,qR25,qR15,qR105,qR61,qR48,qR128],[20809683,246574956,3554752,35755051,10404842,10404842,26816288,10404842,7161387,10404842,10197310,1245188,34924926,429060608,458328768,20809684,28489898,20809684,1]⟩,
- ⟨[qR5,qR18,qR78,qR8,qR19,qR20,qR21,qR22,qR49,qR10,qR53,qR12,qR127,qR100,qR25,qR15,qR105,qR50,qR128],[90918947,625765276,10664256,78775255,56979796,31214526,31214526,23469068,25765270,21484161,31214526,30591930,3735564,47794982,375505088,1374986304,62429052,51530540,3]⟩,
- ⟨[qR0,qR1,qR2,qR3],[1,1,1,64]⟩,
- ⟨[qR5,qR18,qR78,qR8,qR19,qR20,qR21,qR28,qR10,qR11,qR12,qR127,qR100,qR29,qR30,qR15,qR128],[38894739,174234732,3554752,17669995,10404842,10404842,10404842,9353824,7161387,10404842,10197310,1245188,24520084,25765270,149661184,458328768,1]⟩,
- ⟨[qR7,qR36,qR37,qR38,qR39,qR40],[1,1,1,1,2,2]⟩,
- ⟨[qR77,qR18,qR78,qR36,qR41,qR8,qR22,qR37,qR38,qR46,qR23,qR43,qR25,qR39,qR51,qR110],[1,7,3,5,3,1,2,5,2,3,3,3,32,10,6,4]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR41,qR8,qR1,qR21,qR22,qR37,qR46,qR23,qR43,qR132,qR25,qR39,qR47,qR128],[20809683,271095040,28074836,43850328,18085056,35755051,7161387,10404842,26816288,18085056,18085056,28489898,25453975,1245188,429060608,36170112,36170112,1]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR41,qR8,qR1,qR21,qR42,qR46,qR23,qR43,qR132,qR51,qR111,qR133,qR128],[34217827,190646176,1258548,25765272,26816288,22346907,7161387,10404842,26816288,26816288,37221130,34185207,1245188,53632576,53632576,48955664,1]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR20,qR1,qR21,qR22,qR37,qR2,qR53,qR132,qR25,qR39,qR54,qR57,qR134,qR128],[20809683,281499882,38479678,36170114,35755051,10404842,10197310,10404842,26816288,10404842,3035923,10404842,1245188,429060608,20809684,20809684,194299072,28489898,1]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR41,qR8,qR58,qR21,qR22,qR37,qR10,qR46,qR23,qR132,qR25,qR39,qR51,qR59,qR128],[20809683,271095040,28074836,43850328,18085056,35755051,18292588,10404842,26816288,18085056,25453975,18085056,28489898,1245188,429060608,36170112,36170112,1629054400,1]⟩,
- ⟨[qR5,qR18,qR78,qR6,qR36,qR8,qR20,qR1,qR21,qR22,qR37,qR2,qR53,qR132,qR39,qR56,qR57,qR106,qR128],[49299581,167540290,38479678,56979796,36170114,7265153,10404842,10197310,10404842,26816288,10404842,3035923,10404842,1245188,20809684,20809684,194299072,429060608,1]⟩]=true:=by decide +kernel
-private theorem ok14:FQ.allOk 21 [
- ⟨[qR5,qR18,qR36,qR41,qR20,qR1,qR21,qR28,qR37,qR2,qR42,qR53,qR132,qR39,qR44,qR56,qR57,qR107,qR108,qR128],[56564734,100000000,30720860,33030424,43435266,10197310,10404842,44693814,4955588,3035923,71510102,10404842,1245188,9911176,143020204,20809684,194299072,78775255,715101024,1]⟩,
- ⟨[qR77,qR18,qR78,qR36,qR8,qR22,qR37,qR38,qR25,qR39,qR109,qR110],[1,7,3,2,1,2,2,2,32,4,3,4]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR41,qR8,qR20,qR1,qR21,qR22,qR2,qR42,qR53,qR132,qR25,qR56,qR57,qR111,qR128],[90918947,686442893,71341873,77295816,12882635,78775255,44097161,30591930,31214526,23469068,9107769,56979796,31214526,3735564,375505088,62429052,582897216,113959592,3]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR41,qR8,qR20,qR58,qR21,qR22,qR10,qR42,qR23,qR132,qR25,qR44,qR59,qR128],[26838035,240953280,22046484,25765272,6028352,29726699,6028352,207532,10404842,14759584,7368919,12056704,10404842,1245188,236153344,24113408,471610816,1]⟩,
- ⟨[qR77,qR18,qR78,qR36,qR41,qR8,qR22,qR37,qR38,qR46,qR23,qR43,qR25,qR47,qR48,qR40],[1,7,3,5,3,1,2,5,2,3,3,3,32,6,10,4]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR41,qR8,qR1,qR22,qR37,qR46,qR23,qR43,qR132,qR25,qR48,qR16,qR112,qR128],[20809683,271095040,28074836,43850328,28489898,35755051,7161387,26816288,18085056,18085056,28489898,25453975,1245188,429060608,36170112,20809684,36170112,1]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR41,qR8,qR1,qR42,qR46,qR23,qR43,qR132,qR47,qR44,qR16,qR133,qR128],[34217827,190646176,1258548,25765272,37221130,22346907,7161387,26816288,26816288,37221130,34185207,1245188,53632576,53632576,20809684,48955664,1]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR1,qR22,qR49,qR2,qR53,qR132,qR25,qR60,qR16,qR115,qR57,qR134,qR128],[20809683,271095040,28074836,15360430,35755051,10197310,26816288,10404842,3035923,10404842,1245188,429060608,20809684,20809684,20809684,194299072,28489898,1]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR41,qR8,qR58,qR22,qR37,qR10,qR46,qR23,qR132,qR25,qR47,qR48,qR16,qR59,qR128],[20809683,271095040,28074836,43850328,28489898,35755051,18292588,26816288,18085056,25453975,18085056,28489898,1245188,429060608,36170112,36170112,20809684,1629054400,1]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR1,qR21,qR22,qR37,qR46,qR23,qR43,qR132,qR25,qR47,qR48,qR24,qR128],[20809683,271095040,28074836,43850328,35755051,7161387,28489898,26816288,18085056,18085056,28489898,25453975,1245188,429060608,36170112,36170112,36170112,1]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR41,qR8,qR19,qR1,qR21,qR22,qR46,qR23,qR43,qR132,qR25,qR113,qR128],[122133471,1246964864,104204068,128826360,36170112,160690199,36170112,35806935,52024210,97911328,36170112,88194322,73014707,6225940,1566581248,72340224,5]⟩,
- ⟨[qR5,qR18,qR78,qR41,qR8,qR19,qR1,qR49,qR23,qR43,qR132,qR55,qR50,qR16,qR133,qR128],[34217827,190646176,207532,10404842,22346907,26816288,7161387,26816288,10404842,7368919,1245188,1051016,53632576,20809684,22139376,1]⟩]=true:=by decide +kernel
-private theorem ok15:FQ.allOk 21 [
- ⟨[qR5,qR18,qR78,qR36,qR8,qR1,qR22,qR49,qR2,qR53,qR132,qR25,qR50,qR114,qR16,qR57,qR134,qR128],[20809683,271095040,28074836,15360430,35755051,10197310,26816288,10404842,3035923,10404842,1245188,429060608,20809684,20809684,20809684,194299072,28489898,1]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR41,qR8,qR19,qR58,qR22,qR10,qR46,qR23,qR132,qR25,qR47,qR16,qR59,qR128],[122133471,1246964864,104204068,128826360,88194322,160690199,36170112,37207772,97911328,73014707,36170112,88194322,6225940,1566581248,72340224,104048420,4672941248,5]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR19,qR1,qR21,qR22,qR46,qR23,qR43,qR132,qR25,qR24,qR112,qR128],[122133471,1246964864,104204068,128826360,160690199,36170112,35806935,88194322,97911328,36170112,88194322,73014707,6225940,1566581248,72340224,72340224,5]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR19,qR1,qR21,qR46,qR23,qR43,qR132,qR47,qR24,qR133,qR128],[34217827,190646176,1258548,25765272,22346907,26816288,7161387,37221130,26816288,37221130,34185207,1245188,53632576,53632576,48955664,1]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR1,qR22,qR49,qR2,qR53,qR132,qR25,qR50,qR115,qR62,qR57,qR134,qR128],[20809683,271095040,28074836,15360430,35755051,10197310,26816288,10404842,3035923,10404842,1245188,429060608,20809684,20809684,20809684,194299072,28489898,1]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR19,qR58,qR21,qR22,qR10,qR46,qR23,qR132,qR25,qR47,qR24,qR59,qR128],[122133471,1246964864,104204068,128826360,160690199,36170112,37207772,88194322,97911328,73014707,36170112,88194322,6225940,1566581248,72340224,72340224,4672941248,5]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR19,qR1,qR21,qR22,qR46,qR23,qR43,qR132,qR25,qR47,qR63,qR128],[122133471,1246964864,104204068,128826360,160690199,36170112,35806935,88194322,97911328,36170112,88194322,73014707,6225940,1566581248,72340224,72340224,5]⟩,
- ⟨[qR5,qR18,qR41,qR8,qR19,qR1,qR22,qR46,qR23,qR43,qR132,qR25,qR16,qR103,qR26,qR51,qR128],[122133471,1142760796,88194322,160690199,36170112,35806935,97911328,36170112,88194322,73014707,6225940,1566581248,104048420,104204068,128826360,72340224,5]⟩,
- ⟨[qR5,qR18,qR6,qR8,qR9,qR1,qR22,qR2,qR53,qR132,qR25,qR16,qR57,qR103,qR26,qR56,qR128],[49299581,129060612,56979796,7265153,10404842,10197310,26816288,3035923,10404842,1245188,429060608,20809684,194299072,38479678,25765272,20809684,1]⟩,
- ⟨[qR5,qR18,qR6,qR36,qR1,qR22,qR49,qR2,qR53,qR132,qR60,qR54,qR16,qR57,qR103,qR35,qR106,qR128],[56564734,100000000,71510102,15360430,10197310,26816288,10404842,3035923,10404842,1245188,20809684,20809684,20809684,194299072,28074836,7265153,429060608,1]⟩,
- ⟨[qR4,qR5,qR18,qR19,qR1,qR28,qR49,qR2,qR53,qR132,qR60,qR54,qR16,qR57,qR27,qR35,qR108,qR128],[43435266,56564734,100000000,71510102,10197310,44693814,81914944,3035923,10404842,1245188,163829888,20809684,20809684,194299072,56149672,78775255,715101024,1]⟩,
- ⟨[qR5,qR18,qR36,qR8,qR1,qR22,qR2,qR38,qR53,qR132,qR25,qR54,qR16,qR57,qR103,qR61,qR40,qR128],[15607262,263829888,25765272,40957472,10197310,37221130,3035923,10404842,10404842,1245188,595538080,20809684,20809684,194299072,38479678,44097161,20809684,1]⟩]=true:=by decide +kernel
-private theorem ok16:FQ.allOk 21 [
- ⟨[qR5,qR18,qR8,qR1,qR49,qR2,qR42,qR53,qR132,qR60,qR54,qR16,qR57,qR107,qR103,qR27,qR44,qR128],[34217827,189387628,22346907,10197310,37221130,3035923,26816288,10404842,1245188,74442260,20809684,20809684,194299072,11734534,1258548,11455858,53632576,1]⟩,
- ⟨[qR5,qR18,qR78,qR6,qR36,qR8,qR1,qR22,qR49,qR2,qR53,qR132,qR60,qR54,qR16,qR57,qR106,qR128],[49299581,157135448,28074836,56979796,15360430,7265153,10197310,26816288,10404842,3035923,10404842,1245188,20809684,20809684,20809684,194299072,429060608,1]⟩,
- ⟨[qR5,qR18,qR19,qR1,qR28,qR49,qR2,qR53,qR132,qR55,qR60,qR54,qR16,qR57,qR107,qR104,qR108,qR128],[56564734,156149672,71510102,10197310,44693814,81914944,3035923,10404842,1245188,56149672,163829888,20809684,20809684,194299072,78775255,99584938,715101024,1]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR1,qR22,qR2,qR38,qR53,qR132,qR25,qR54,qR16,qR57,qR109,qR40,qR128],[15607262,302309566,38479678,25765272,40957472,10197310,37221130,3035923,10404842,10404842,1245188,595538080,20809684,20809684,194299072,44097161,20809684,1]⟩,
- ⟨[qR5,qR18,qR78,qR8,qR1,qR22,qR49,qR2,qR42,qR53,qR132,qR55,qR25,qR60,qR54,qR16,qR57,qR44,qR128],[90918947,642345732,16346206,78775255,30591930,23469068,88194322,9107769,56979796,31214526,3735564,10898506,375505088,176388644,62429052,62429052,582897216,113959592,3]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR41,qR8,qR19,qR58,qR22,qR49,qR10,qR23,qR132,qR25,qR60,qR16,qR59,qR128],[26838035,234924928,16018132,13708568,10404842,29726699,12056704,207532,14759584,12056704,7368919,10404842,1245188,236153344,24113408,20809684,471610816,1]⟩,
- ⟨[qR77,qR18,qR78,qR36,qR8,qR21,qR22,qR37,qR38,qR46,qR23,qR43,qR25,qR24,qR51,qR48,qR40],[1,7,3,5,1,3,2,5,2,3,3,3,32,6,6,10,4]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR1,qR21,qR42,qR46,qR23,qR43,qR132,qR24,qR51,qR44,qR133,qR128],[34217827,190646176,1258548,25765272,22346907,7161387,37221130,26816288,26816288,37221130,34185207,1245188,53632576,53632576,53632576,48955664,1]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR1,qR22,qR49,qR2,qR53,qR132,qR25,qR60,qR54,qR62,qR57,qR134,qR128],[20809683,271095040,28074836,15360430,35755051,10197310,26816288,10404842,3035923,10404842,1245188,429060608,20809684,20809684,20809684,194299072,28489898,1]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR58,qR21,qR22,qR37,qR10,qR46,qR23,qR132,qR25,qR24,qR51,qR48,qR59,qR128],[20809683,271095040,28074836,43850328,35755051,18292588,28489898,26816288,18085056,25453975,18085056,28489898,1245188,429060608,36170112,36170112,36170112,1629054400,1]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR1,qR21,qR22,qR37,qR46,qR23,qR43,qR132,qR25,qR51,qR48,qR63,qR128],[20809683,271095040,28074836,43850328,35755051,7161387,28489898,26816288,18085056,18085056,28489898,25453975,1245188,429060608,36170112,36170112,36170112,1]⟩,
- ⟨[qR5,qR18,qR78,qR8,qR19,qR1,qR21,qR49,qR23,qR43,qR132,qR55,qR50,qR133,qR128],[34217827,190646176,207532,22346907,26816288,7161387,10404842,26816288,10404842,7368919,1245188,1051016,53632576,22139376,1]⟩]=true:=by decide +kernel
-private theorem ok17:FQ.allOk 21 [
- ⟨[qR5,qR18,qR78,qR36,qR8,qR1,qR22,qR49,qR2,qR53,qR132,qR25,qR54,qR50,qR130,qR57,qR134,qR128],[20809683,271095040,28074836,15360430,35755051,10197310,26816288,10404842,3035923,10404842,1245188,429060608,20809684,20809684,20809684,194299072,28489898,1]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR19,qR58,qR21,qR22,qR10,qR46,qR23,qR132,qR25,qR24,qR51,qR59,qR128],[122133471,1246964864,104204068,128826360,160690199,36170112,37207772,88194322,97911328,73014707,36170112,88194322,6225940,1566581248,72340224,72340224,4672941248,5]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR19,qR1,qR21,qR22,qR46,qR23,qR43,qR132,qR25,qR51,qR131,qR128],[122133471,1246964864,104204068,128826360,160690199,36170112,35806935,88194322,97911328,36170112,88194322,73014707,6225940,1566581248,72340224,72340224,5]⟩,
- ⟨[qR5,qR18,qR8,qR19,qR20,qR1,qR21,qR22,qR23,qR43,qR132,qR25,qR24,qR103,qR26,qR128],[26838035,218906796,29726699,12056704,6028352,7161387,16433194,14759584,10404842,7368919,1245188,236153344,12056704,22046484,25765272,1]⟩,
- ⟨[qR5,qR18,qR6,qR36,qR1,qR22,qR49,qR2,qR53,qR132,qR60,qR56,qR62,qR57,qR103,qR35,qR106,qR128],[56564734,100000000,71510102,15360430,10197310,26816288,10404842,3035923,10404842,1245188,20809684,20809684,20809684,194299072,28074836,7265153,429060608,1]⟩,
- ⟨[qR4,qR5,qR18,qR19,qR1,qR28,qR49,qR2,qR53,qR132,qR60,qR56,qR62,qR57,qR27,qR35,qR108,qR128],[43435266,56564734,100000000,71510102,10197310,44693814,81914944,3035923,10404842,1245188,163829888,20809684,20809684,194299072,56149672,78775255,715101024,1]⟩,
- ⟨[qR5,qR18,qR36,qR8,qR1,qR22,qR2,qR38,qR53,qR132,qR25,qR56,qR62,qR57,qR103,qR61,qR40,qR128],[15607262,263829888,25765272,40957472,10197310,37221130,3035923,10404842,10404842,1245188,595538080,20809684,20809684,194299072,38479678,44097161,20809684,1]⟩,
- ⟨[qR5,qR18,qR8,qR1,qR49,qR2,qR42,qR53,qR132,qR60,qR56,qR62,qR57,qR107,qR103,qR27,qR44,qR128],[34217827,189387628,22346907,10197310,37221130,3035923,26816288,10404842,1245188,74442260,20809684,20809684,194299072,11734534,1258548,11455858,53632576,1]⟩,
- ⟨[qR5,qR18,qR78,qR6,qR36,qR8,qR1,qR22,qR49,qR2,qR53,qR132,qR60,qR56,qR62,qR57,qR106,qR128],[49299581,157135448,28074836,56979796,15360430,7265153,10197310,26816288,10404842,3035923,10404842,1245188,20809684,20809684,20809684,194299072,429060608,1]⟩,
- ⟨[qR5,qR18,qR19,qR1,qR28,qR49,qR2,qR53,qR132,qR55,qR60,qR56,qR62,qR57,qR107,qR104,qR108,qR128],[56564734,156149672,71510102,10197310,44693814,81914944,3035923,10404842,1245188,56149672,163829888,20809684,20809684,194299072,78775255,99584938,715101024,1]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR1,qR22,qR2,qR38,qR53,qR132,qR25,qR56,qR62,qR57,qR109,qR40,qR128],[15607262,302309566,38479678,25765272,40957472,10197310,37221130,3035923,10404842,10404842,1245188,595538080,20809684,20809684,194299072,44097161,20809684,1]⟩,
- ⟨[qR5,qR18,qR78,qR8,qR1,qR22,qR49,qR2,qR42,qR53,qR132,qR55,qR25,qR60,qR56,qR62,qR57,qR44,qR128],[90918947,642345732,16346206,78775255,30591930,23469068,88194322,9107769,56979796,31214526,3735564,10898506,375505088,176388644,62429052,62429052,582897216,113959592,3]⟩]=true:=by decide +kernel
-private theorem ok18:FQ.allOk 21 [
- ⟨[qR5,qR18,qR78,qR36,qR8,qR19,qR58,qR21,qR22,qR49,qR10,qR23,qR132,qR25,qR60,qR59,qR128],[26838035,234924928,16018132,13708568,29726699,12056704,207532,10404842,14759584,12056704,7368919,10404842,1245188,236153344,24113408,471610816,1]⟩,
- ⟨[qR77,qR18,qR78,qR36,qR8,qR21,qR22,qR37,qR38,qR46,qR23,qR43,qR25,qR63,qR135,qR48,qR40],[1,7,3,5,1,3,2,5,2,3,3,3,32,6,6,10,4]⟩,
- ⟨[qR5,qR18,qR78,qR8,qR1,qR21,qR49,qR42,qR46,qR23,qR43,qR132,qR60,qR63,qR135,qR44,qR133,qR128],[34217827,190646176,1258548,22346907,7161387,11455858,25765272,26816288,1051016,11455858,8419935,1245188,51530544,2102032,2102032,53632576,23190392,1]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR20,qR1,qR21,qR22,qR37,qR2,qR53,qR132,qR25,qR56,qR48,qR57,qR134,qR128],[20809683,281499882,38479678,36170114,35755051,10404842,10197310,10404842,26816288,10404842,3035923,10404842,1245188,429060608,20809684,20809684,194299072,28489898,1]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR58,qR21,qR22,qR37,qR10,qR46,qR23,qR132,qR25,qR63,qR135,qR48,qR59,qR128],[20809683,271095040,28074836,43850328,35755051,18292588,28489898,26816288,18085056,25453975,18085056,28489898,1245188,429060608,36170112,36170112,36170112,1629054400,1]⟩,
- ⟨[qR5,qR18,qR78,qR8,qR19,qR1,qR21,qR49,qR23,qR43,qR132,qR55,qR50,qR133,qR128],[34217827,190646176,207532,22346907,26816288,7161387,10404842,26816288,10404842,7368919,1245188,1051016,53632576,22139376,1]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR1,qR22,qR49,qR2,qR53,qR132,qR25,qR56,qR50,qR136,qR57,qR134,qR128],[20809683,271095040,28074836,15360430,35755051,10197310,26816288,10404842,3035923,10404842,1245188,429060608,20809684,20809684,20809684,194299072,28489898,1]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR19,qR58,qR21,qR22,qR10,qR46,qR23,qR132,qR25,qR63,qR135,qR59,qR128],[122133471,1246964864,104204068,128826360,160690199,36170112,37207772,88194322,97911328,73014707,36170112,88194322,6225940,1566581248,72340224,72340224,4672941248,5]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR19,qR1,qR21,qR22,qR46,qR23,qR43,qR132,qR25,qR135,qR137,qR128],[122133471,1246964864,104204068,128826360,160690199,36170112,35806935,88194322,97911328,36170112,88194322,73014707,6225940,1566581248,72340224,72340224,5]⟩,
- ⟨[qR5,qR18,qR78,qR6,qR36,qR8,qR1,qR21,qR22,qR23,qR43,qR132,qR106,qR128],[38894739,198754816,28074836,36170112,25765272,17669995,7161387,10404842,26816288,10404842,7368919,1245188,429060608,1]⟩,
- ⟨[qR5,qR18,qR36,qR8,qR19,qR20,qR1,qR21,qR28,qR2,qR53,qR132,qR63,qR138,qR57,qR107,qR108,qR128],[54086940,109911176,25765272,2477794,66554514,38479678,10197310,38479678,39738226,3035923,10404842,1245188,56149672,20809684,194299072,71341873,635811616,1]⟩,
- ⟨[qR77,qR18,qR78,qR36,qR8,qR22,qR37,qR38,qR25,qR109,qR48,qR40],[1,7,3,2,1,2,2,2,32,3,4,4]⟩]=true:=by decide +kernel
-private theorem ok19:FQ.allOk 21 [
- ⟨[qR5,qR18,qR78,qR36,qR8,qR20,qR1,qR21,qR22,qR49,qR2,qR42,qR53,qR132,qR25,qR60,qR138,qR57,qR44,qR128],[90918947,673560258,58459238,51530546,78775255,31214526,30591930,31214526,23469068,25765270,9107769,56979796,31214526,3735564,375505088,51530540,62429052,582897216,113959592,3]⟩,
- ⟨[qR5,qR18,qR78,qR8,qR19,qR1,qR21,qR49,qR23,qR43,qR132,qR55,qR50,qR133,qR128],[34217827,190646176,207532,22346907,26816288,7161387,10404842,26816288,10404842,7368919,1245188,1051016,53632576,22139376,1]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR19,qR20,qR1,qR21,qR22,qR2,qR53,qR132,qR25,qR138,qR57,qR134,qR128],[26012104,250285356,28074836,25765272,30552630,10404842,10404842,10197310,10404842,16411446,3035923,10404842,1245188,262583136,20809684,194299072,12882635,1]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR19,qR58,qR21,qR22,qR49,qR10,qR23,qR132,qR25,qR60,qR59,qR128],[26838035,234924928,16018132,13708568,29726699,12056704,207532,10404842,14759584,12056704,7368919,10404842,1245188,236153344,24113408,471610816,1]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR1,qR21,qR28,qR23,qR43,qR132,qR29,qR30,qR128],[38894739,198754816,28074836,25765272,17669995,7161387,10404842,9353824,10404842,7368919,1245188,36170112,149661184,1]⟩,
- ⟨[qR18,qR78,qR36,qR41,qR8,qR1,qR21,qR22,qR37,qR38,qR43,qR132,qR45,qR66,qR67,qR68,qR39,qR128],[395953138,69694202,147898743,80514105,56564734,7161387,10404842,68435654,122133471,132538313,178801971,1245188,10404842,90918947,1094970464,254671784,244266942,1]⟩,
- ⟨[qR18,qR78,qR36,qR41,qR8,qR1,qR21,qR22,qR37,qR38,qR43,qR132,qR45,qR66,qR67,qR70,qR48,qR128],[395953138,69694202,147898743,80514105,56564734,7161387,10404842,68435654,122133471,132538313,178801971,1245188,10404842,90918947,1094970464,254671784,244266942,1]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR41,qR8,qR1,qR21,qR22,qR49,qR38,qR43,qR132,qR45,qR66,qR67,qR50,qR128],[127335892,1215750338,93799226,102814255,20562849,155487778,35806935,52024210,87506486,26012105,26012105,129994503,6225940,52024210,72587059,1400103776,52024210,5]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR1,qR21,qR22,qR49,qR42,qR43,qR132,qR45,qR66,qR67,qR60,qR81,qR128],[26838035,234924928,16018132,13708568,29726699,7161387,10404842,14759584,12056704,1651862,17773761,1245188,10404842,10404842,236153344,24113408,13708566,1]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR9,qR20,qR1,qR21,qR22,qR42,qR132,qR45,qR66,qR67,qR69,qR128],[59600657,470264916,56149672,51530544,53528811,18188821,17773761,14322774,20809684,17669994,32926659,2490376,20809684,3035923,282719904,86663002,2]⟩,
- ⟨[qR5,qR18,qR78,qR8,qR20,qR1,qR21,qR28,qR2,qR38,qR132,qR55,qR45,qR66,qR92,qR90,qR57,qR128],[222716759,593605855,148222629,3542177,10404842,246911400,41619368,171690902,218265852,20809684,4980752,31214518,41619368,31214526,67137803,2747054432,13969014528,4]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR20,qR21,qR10,qR116,qR38,qR132,qR45,qR66,qR89,qR92,qR59,qR117,qR128],[410613924,2896808428,280775088,249738250,268162884,31214526,124858104,85936644,53970592,62429052,14942256,124858104,93643578,85845451,29722507,5499945216,1727058944,12]⟩]=true:=by decide +kernel
-private theorem ok20:FQ.allOk 21 [
- ⟨[qR5,qR18,qR78,qR36,qR41,qR8,qR20,qR1,qR21,qR22,qR118,qR38,qR132,qR45,qR66,qR119,qR120,qR128],[254671784,2457512781,213610557,257652720,67137803,310975556,26012105,71613870,104048420,175012972,259989006,52024210,12451880,104048420,145174118,8319648192,2800207552,10]⟩,
- ⟨[qR18,qR78,qR36,qR41,qR37,qR118,qR38,qR66,qR89,qR119,qR39,qR121],[5,1,3,1,3,2,3,1,1,64,6,6]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR20,qR1,qR21,qR28,qR37,qR2,qR42,qR132,qR45,qR85,qR39,qR122,qR123,qR124,qR128],[56564734,145744831,45744831,43435267,89180097,167747820,10404842,44693814,17669995,160586433,150285357,1245188,10404842,78775255,35339990,715101024,10277531712,310975556,1]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR41,qR8,qR20,qR58,qR21,qR22,qR10,qR38,qR132,qR45,qR66,qR98,qR125,qR128],[254671784,2457512781,213610557,257652720,67137803,310975556,26012105,188375136,104048420,175012972,259989006,52024210,12451880,104048420,145174118,2800207552,16639296384,10]⟩,
- ⟨[qR18,qR78,qR36,qR41,qR37,qR118,qR38,qR66,qR89,qR119,qR96,qR48],[5,1,3,1,3,2,3,1,1,64,6,6]⟩,
- ⟨[qR18,qR78,qR36,qR41,qR37,qR118,qR38,qR66,qR89,qR119,qR139,qR72],[5,1,3,1,3,2,3,1,1,64,6,6]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR1,qR21,qR22,qR118,qR38,qR132,qR45,qR66,qR89,qR98,qR119,qR140,qR128],[29852211,262052512,19032308,25765272,26712523,7161387,10404842,8731232,17773761,10404842,1245188,10404842,10404842,9042528,139699712,568760352,10404842,1]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR1,qR21,qR22,qR49,qR118,qR42,qR132,qR45,qR66,qR98,qR119,qR73,qR141,qR128],[26838035,234924928,16018132,13708568,29726699,7161387,10404842,14759584,12056704,17773761,1651862,1245188,10404842,10404842,236153344,568760352,24113408,13708566,1]⟩,
- ⟨[qR5,qR18,qR78,qR8,qR1,qR22,qR49,qR2,qR42,qR132,qR55,qR45,qR98,qR50,qR142,qR62,qR123,qR128],[90918947,642345732,16346206,78775255,30591930,23469068,88194322,9107769,56979796,3735564,10898506,31214526,375505088,176388644,145174118,62429052,582897216,3]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR41,qR8,qR58,qR21,qR22,qR10,qR38,qR132,qR45,qR66,qR98,qR96,qR125,qR128],[122133471,1246964864,104204068,128826360,36170112,160690199,125402094,52024210,97911328,161209029,52024210,6225940,52024210,88194322,1566581248,52024210,10317377856,5]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR1,qR21,qR22,qR118,qR38,qR132,qR45,qR66,qR98,qR119,qR96,qR63,qR128],[122133471,1246964864,104204068,128826360,160690199,35806935,88194322,97911328,161209029,52024210,6225940,52024210,88194322,1566581248,5158688928,52024210,72340224,5]⟩,
- ⟨[qR46,qR45,qR97,qR51],[1,1,1,2]⟩]=true:=by decide +kernel
-private theorem ok21:FQ.allOk 21 [
- ⟨[qR5,qR18,qR78,qR8,qR1,qR22,qR49,qR2,qR42,qR53,qR132,qR55,qR98,qR60,qR97,qR56,qR62,qR123,qR128],[90918947,642345732,16346206,78775255,30591930,23469068,88194322,9107769,56979796,31214526,3735564,10898506,375505088,176388644,113959592,62429052,62429052,582897216,3]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR41,qR8,qR58,qR21,qR22,qR49,qR10,qR38,qR132,qR45,qR66,qR98,qR60,qR125,qR128],[127335892,1215750338,93799226,102814255,20562849,155487778,94187568,52024210,87506486,26012105,129994503,26012105,6225940,52024210,72587059,1400103776,52024210,8319648192,5]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR1,qR21,qR22,qR118,qR38,qR53,qR132,qR66,qR98,qR119,qR56,qR63,qR121,qR128],[122133471,1246964864,104204068,128826360,160690199,35806935,88194322,97911328,161209029,52024210,52024210,6225940,88194322,1566581248,5158688928,104048420,72340224,104048420,5]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR20,qR1,qR21,qR22,qR42,qR53,qR132,qR66,qR98,qR56,qR63,qR124,qR128],[119201314,922341011,94110523,103061088,107057622,53736343,28645548,59808189,35339988,65853318,41619368,4980752,6071846,565439808,83238736,36377642,131706636,4]⟩,
- ⟨[qR5,qR18,qR78,qR8,qR20,qR1,qR21,qR28,qR2,qR38,qR132,qR55,qR45,qR66,qR92,qR99,qR123,qR128],[222716759,593605855,148222629,3542177,10404842,246911400,41619368,171690902,218265852,20809684,4980752,31214518,41619368,31214526,67137803,2747054432,13969014528,4]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR8,qR20,qR1,qR21,qR10,qR38,qR132,qR45,qR66,qR89,qR92,qR125,qR128],[410613924,2896808428,280775088,249738250,268162884,31214526,53970592,124858104,31966052,62429052,14942256,124858104,93643578,85845451,29722507,2045827328,12]⟩,
- ⟨[qR0,qR1,qR2,qR3],[1,1,1,64]⟩,
- ⟨[qR4,qR5,qR18,qR7,qR52,qR8,qR9,qR10,qR11,qR12,qR13,qR15,qR16,qR143],[11876601,68776689,11286890,20638851,1520537,28583737,21145696,13023358,21145696,21012276,12449803,833494912,23400152,2]⟩,
- ⟨[qR4,qR5,qR18,qR8,qR19,qR20,qR0,qR21,qR22,qR10,qR23,qR13,qR15,qR24,qR25,qR143],[15907729,61221278,41508534,36139148,7048566,3524283,133420,24669979,15110822,13023358,21145696,10929266,833494912,25939806,241773152,2]⟩,
- ⟨[qR4,qR5,qR78,qR8,qR19,qR20,qR21,qR28,qR10,qR11,qR12,qR29,qR13,qR15,qR30,qR143],[32594258,43580542,31125345,5099671,1127228,5850038,5850038,18384395,6511679,10572848,10506138,28336861,5464633,416747456,294150320,1]⟩,
- ⟨[qR7,qR36,qR37,qR38,qR39,qR40],[1,1,1,1,2,2]⟩,
- ⟨[qR5,qR18,qR36,qR41,qR8,qR9,qR1,qR21,qR22,qR37,qR42,qR23,qR43,qR25,qR39,qR44,qR143],[86367284,84121333,34969068,14168430,59673355,34612651,19535037,17550114,33595499,18575169,16037482,31718544,19735167,537527984,37150338,32074964,3]⟩]=true:=by decide +kernel
-private theorem ok22:FQ.allOk 21 [
- ⟨[qR4,qR5,qR18,qR36,qR41,qR8,qR1,qR21,qR22,qR37,qR46,qR23,qR43,qR25,qR47,qR48,qR143],[6191723,26116181,38732099,13483374,12741551,22564032,6511679,5850038,16544327,8018741,8018741,18591589,14597130,264709232,16037482,16037482,1]⟩,
- ⟨[qR4,qR5,qR18,qR36,qR41,qR8,qR19,qR1,qR21,qR22,qR49,qR23,qR43,qR25,qR50,qR143],[34612651,86367284,84121333,356417,14168430,59673355,16037482,19535037,17550114,33595499,16037482,31718544,19735167,537527984,32074964,3]⟩,
- ⟨[qR18,qR41,qR37,qR38,qR46,qR23,qR43,qR55,qR29,qR26,qR51,qR48,qR40],[1,1,2,1,1,1,1,1,1,3,2,4,2]⟩,
- ⟨[qR4,qR5,qR18,qR52,qR8,qR1,qR21,qR22,qR49,qR42,qR53,qR23,qR43,qR25,qR60,qR54,qR44,qR143],[44058271,91090094,65230093,23257633,54950545,19535037,17550114,24149879,39651532,25483102,14168430,17550114,5566737,386398064,79303064,28336860,50966204,3]⟩,
- ⟨[qR4,qR5,qR18,qR52,qR8,qR19,qR1,qR21,qR22,qR49,qR53,qR23,qR43,qR25,qR54,qR50,qR143],[44058271,91090094,65230093,23257633,54950545,25483102,19535037,17550114,24149879,39651532,14168430,17550114,5566737,386398064,28336860,79303064,3]⟩,
- ⟨[qR4,qR5,qR6,qR8,qR9,qR1,qR22,qR2,qR53,qR55,qR25,qR26,qR56,qR16,qR57,qR143],[31253132,44707770,37183178,3972443,10572848,10506138,16544327,3994459,10572848,35634257,264709232,41098890,21145696,11700076,255645376,1]⟩,
- ⟨[qR4,qR5,qR18,qR6,qR41,qR8,qR58,qR22,qR10,qR23,qR25,qR26,qR16,qR59,qR143],[6191723,34134922,6657135,16037482,10572848,14545291,66710,16544327,6578389,10572848,264709232,5464633,11700076,421016896,1]⟩,
- ⟨[qR4,qR5,qR18,qR8,qR19,qR20,qR1,qR21,qR22,qR23,qR43,qR25,qR26,qR24,qR143],[26593910,86367284,84121333,59673355,16037482,8018741,19535037,39737285,33595499,31718544,19735167,537527984,16393899,44374342,3]⟩,
- ⟨[qR4,qR5,qR18,qR8,qR19,qR1,qR49,qR2,qR53,qR60,qR54,qR27,qR16,qR57,qR35,qR143],[45472100,68776689,11286890,28583737,33088654,21012276,54234350,7988918,21145696,108468700,42291392,43305084,23400152,511290752,12449803,2]⟩,
- ⟨[qR4,qR5,qR18,qR8,qR1,qR22,qR49,qR2,qR53,qR25,qR60,qR54,qR27,qR16,qR57,qR61,qR143],[6191723,26116181,38732099,22564032,10506138,16544327,10572848,3994459,10572848,264709232,21145696,21145696,5108215,11700076,255645376,18591589,1]⟩,
- ⟨[qR4,qR5,qR18,qR36,qR41,qR8,qR19,qR58,qR22,qR49,qR10,qR23,qR25,qR60,qR16,qR59,qR143],[34612651,86367284,84121333,356417,31718544,59673355,16037482,200130,33595499,16037482,19735167,31718544,537527984,32074964,35100228,1263050688,3]⟩,
- ⟨[qR4,qR5,qR18,qR36,qR8,qR19,qR1,qR21,qR22,qR49,qR23,qR43,qR25,qR60,qR24,qR143],[34612651,86367284,84121333,356417,59673355,16037482,19535037,31718544,33595499,16037482,31718544,19735167,537527984,32074964,28336860,3]⟩]=true:=by decide +kernel
-private theorem ok23:FQ.allOk 21 [
- ⟨[qR4,qR5,qR78,qR36,qR8,qR20,qR1,qR21,qR28,qR38,qR23,qR43,qR45,qR29,qR30,qR143],[32594258,43580542,31125345,5464633,5099671,1574270,6511679,5850038,18384395,3148540,4275768,281309,6297080,38077262,294150320,1]⟩,
- ⟨[qR18,qR36,qR41,qR8,qR1,qR21,qR22,qR37,qR38,qR43,qR55,qR45,qR66,qR67,qR39,qR68,qR143],[189237462,190104918,91090094,48680213,6511679,5850038,68776689,138599646,149172494,189885805,46040639,10572848,96940132,1100427024,277199292,287772140,1]⟩,
- ⟨[qR5,qR18,qR36,qR8,qR9,qR20,qR1,qR21,qR37,qR2,qR42,qR45,qR85,qR39,qR69,qR57,qR143],[68776689,11286890,13867092,28583737,21322221,24149879,45911882,11700076,2937826,32888524,45538457,21145696,12449803,5875652,112222610,2104865536,2]⟩,
- ⟨[qR77,qR18,qR78,qR41,qR8,qR58,qR22,qR10,qR79,qR66,qR67,qR59],[2,9,1,1,2,2,4,2,5,1,64,128]⟩,
- ⟨[qR18,qR36,qR41,qR8,qR1,qR21,qR22,qR37,qR38,qR43,qR55,qR45,qR66,qR67,qR70,qR48,qR143],[189237462,190104918,91090094,48680213,6511679,5850038,68776689,138599646,149172494,189885805,46040639,10572848,96940132,1100427024,287772140,277199292,1]⟩,
- ⟨[qR18,qR36,qR41,qR8,qR1,qR21,qR22,qR37,qR38,qR43,qR55,qR45,qR66,qR67,qR71,qR72,qR143],[189237462,190104918,91090094,48680213,6511679,5850038,68776689,138599646,149172494,189885805,46040639,10572848,96940132,1100427024,287772140,277199292,1]⟩,
- ⟨[qR18,qR36,qR41,qR8,qR1,qR21,qR22,qR37,qR38,qR43,qR55,qR45,qR66,qR67,qR91,qR144,qR143],[189237462,190104918,91090094,48680213,6511679,5850038,68776689,138599646,149172494,189885805,46040639,10572848,96940132,1100427024,287772140,277199292,1]⟩,
- ⟨[qR4,qR5,qR18,qR36,qR41,qR8,qR1,qR21,qR22,qR49,qR38,qR43,qR45,qR66,qR67,qR145,qR143],[11513789,28777214,28087967,178209,4758452,19902999,6511679,5850038,11222261,5286424,5286424,17222521,10572848,10608490,179556176,10572848,1]⟩,
- ⟨[qR4,qR5,qR18,qR52,qR8,qR1,qR22,qR49,qR2,qR42,qR45,qR67,qR73,qR95,qR16,qR57,qR143],[55758347,96940132,41829941,52507823,49100507,31518414,12449803,68901722,11983377,37183178,31718544,199196848,137803444,106084900,35100228,766936128,3]⟩,
- ⟨[qR77,qR18,qR78,qR41,qR8,qR58,qR22,qR10,qR79,qR66,qR67,qR59],[2,9,1,1,2,2,4,2,5,1,64,128]⟩,
- ⟨[qR4,qR5,qR18,qR8,qR1,qR21,qR22,qR49,qR38,qR43,qR45,qR66,qR67,qR73,qR95,qR24,qR143],[57925363,144064279,139726999,99336786,32558395,52507823,55754887,27323165,25541075,85043351,52864240,52507823,892078192,54646330,1782090,46515266,5]⟩,
- ⟨[qR46,qR45,qR74,qR75],[1,1,1,2]⟩]=true:=by decide +kernel
-private theorem ok24:FQ.allOk 21 [
- ⟨[qR4,qR5,qR18,qR52,qR8,qR1,qR22,qR49,qR2,qR42,qR53,qR67,qR50,qR74,qR76,qR16,qR57,qR143],[55758347,96940132,41829941,52507823,49100507,31518414,12449803,68901722,11983377,37183178,31718544,199196848,137803444,74366356,63437088,35100228,766936128,3]⟩,
- ⟨[qR77,qR18,qR78,qR41,qR8,qR58,qR22,qR10,qR79,qR66,qR67,qR59],[2,9,1,1,2,2,4,2,5,1,64,128]⟩,
- ⟨[qR4,qR5,qR18,qR8,qR1,qR21,qR22,qR49,qR38,qR53,qR43,qR66,qR67,qR70,qR50,qR76,qR24,qR143],[57925363,144064279,139726999,99336786,32558395,52507823,55754887,27323165,25541075,52864240,85043351,52507823,892078192,51082150,54646330,105728480,46515266,5]⟩,
- ⟨[qR77,qR18,qR78,qR41,qR8,qR22,qR43,qR79,qR66,qR80],[2,9,1,1,2,4,2,5,1,64]⟩,
- ⟨[qR4,qR5,qR8,qR1,qR28,qR49,qR2,qR42,qR55,qR45,qR60,qR81,qR16,qR57,qR82,qR83,qR143],[98980566,48036338,643875,10506138,27295987,54413162,3994459,43840314,48948529,10572848,108826324,98253476,11700076,255645376,47168882,436735792,1]⟩,
- ⟨[qR77,qR18,qR8,qR1,qR84,qR22,qR49,qR2,qR42,qR55,qR85,qR67,qR60,qR81,qR16,qR57,qR86],[1,7,1,10,5,2,3,10,3,3,5,32,6,6,10,640,8]⟩,
- ⟨[qR77,qR18,qR78,qR41,qR8,qR58,qR22,qR10,qR79,qR66,qR67,qR59],[2,9,1,1,2,2,4,2,5,1,64,128]⟩,
- ⟨[qR18,qR20,qR21,qR37,qR55,qR24,qR26,qR48],[1,1,1,2,1,2,3,4]⟩,
- ⟨[qR4,qR5,qR18,qR52,qR8,qR1,qR21,qR22,qR49,qR42,qR43,qR45,qR66,qR67,qR81,qR50,qR143],[44058271,91090094,65230093,23257633,54950545,19535037,17550114,24149879,39651532,7932988,23116851,31718544,17550114,386398064,47584520,79303064,3]⟩,
- ⟨[qR77,qR18,qR78,qR8,qR21,qR22,qR43,qR79,qR66,qR24,qR80],[2,9,1,2,1,4,2,5,1,2,64]⟩,
- ⟨[qR4,qR5,qR1,qR28,qR49,qR2,qR42,qR45,qR60,qR81,qR27,qR62,qR57,qR87,qR83,qR14,qR143],[51319787,48680213,10506138,28583737,55700912,3994459,45128064,10572848,111401824,100828976,50236279,11700076,255645376,49100507,457339792,51524029,1]⟩,
- ⟨[qR21,qR24,qR33],[1,2,1]⟩]=true:=by decide +kernel
-private theorem ok25:FQ.allOk 21 [
- ⟨[qR5,qR18,qR8,qR1,qR84,qR22,qR49,qR2,qR45,qR85,qR67,qR60,qR81,qR27,qR62,qR57,qR88,qR143],[46040639,102231090,51319787,45779168,12383446,45472100,21145696,32755810,21145696,12383446,727553600,42291392,21145696,10216430,48167044,2096371840,68141793,2]⟩,
- ⟨[qR77,qR18,qR78,qR8,qR58,qR21,qR22,qR10,qR79,qR66,qR67,qR24,qR59],[2,9,1,2,2,1,4,2,5,1,64,2,128]⟩,
- ⟨[qR5,qR18,qR36,qR8,qR20,qR1,qR21,qR22,qR37,qR38,qR43,qR45,qR66,qR67,qR63,qR48,qR143],[28777214,28087967,23205787,19902999,11513789,6511679,22122279,11222261,17741154,5286424,17222521,10572848,10608490,179556176,32544482,35482308,1]⟩,
- ⟨[qR4,qR5,qR18,qR8,qR1,qR21,qR22,qR49,qR42,qR43,qR45,qR66,qR67,qR81,qR27,qR50,qR143],[44058271,91090094,65230093,54950545,19535037,17550114,24149879,39651532,7932988,23116851,31718544,17550114,386398064,47584520,23257633,79303064,3]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR1,qR21,qR28,qR37,qR38,qR43,qR45,qR66,qR89,qR90,qR91,qR48,qR143],[48680213,171908909,3630758,65514849,6511679,5850038,28583737,60050216,70623064,7705617,10572848,5850038,54950545,457339792,130673280,120100432,1]⟩,
- ⟨[qR5,qR52,qR1,qR21,qR28,qR2,qR38,qR55,qR45,qR66,qR89,qR92,qR90,qR57,qR14,qR146,qR143],[146040639,32764043,116518618,17550114,85751211,96983581,31718544,10892274,31718544,17550114,14726095,30025108,1372019376,6206949184,84775433,31718544,3]⟩,
- ⟨[qR46,qR45,qR147,qR93],[1,1,1,2]⟩,
- ⟨[qR5,qR52,qR1,qR21,qR28,qR49,qR2,qR38,qR53,qR55,qR66,qR92,qR90,qR57,qR14,qR91,qR50,qR94,qR143],[48680213,18775265,42766498,5850038,28583737,5890438,36254819,4682410,10572848,3630758,5850038,10990109,457339792,2320308416,47893271,9364820,11780876,21145696,1]⟩,
- ⟨[qR5,qR52,qR20,qR1,qR21,qR28,qR2,qR42,qR55,qR45,qR85,qR92,qR90,qR57,qR14,qR95,qR143],[48680213,1103951,29452190,78109126,5850038,28583737,71597447,48331532,3630758,10572848,23602152,5099671,457339792,4582236608,47893271,107235912,1]⟩,
- ⟨[qR4,qR5,qR36,qR20,qR1,qR21,qR28,qR2,qR38,qR45,qR85,qR89,qR90,qR57,qR31,qR33,qR143],[15504910,48680213,5464633,2643212,42363822,5850038,28583737,35852143,5286424,10572848,15928842,33171665,457339792,2294537152,81162631,19135668,1]⟩,
- ⟨[qR5,qR18,qR36,qR8,qR9,qR20,qR1,qR21,qR37,qR10,qR38,qR45,qR66,qR89,qR59,qR39,qR143],[206330067,258305890,97712581,85751211,63966663,16338332,25513036,35100228,64924783,13557038,31718544,63437088,18761896,56111305,867650432,129849566,6]⟩,
- ⟨[qR4,qR5,qR18,qR52,qR8,qR21,qR49,qR10,qR116,qR38,qR45,qR66,qR89,qR92,qR59,qR60,qR117,qR143],[63966663,206330067,160275898,15269078,85751211,35100228,31718544,39070074,25513036,31718544,63437088,35100228,31603807,8169166,2500484736,63437088,816417152,6]⟩]=true:=by decide +kernel
-private theorem ok26:FQ.allOk 21 [
- ⟨[qR4,qR5,qR18,qR36,qR41,qR8,qR1,qR21,qR22,qR118,qR38,qR45,qR66,qR98,qR119,qR96,qR143],[46996097,138599646,161585531,27323165,39651532,104801419,32558395,29250190,66684153,117831149,52864240,52864240,68901722,1066946448,3770596768,52864240,5]⟩,
- ⟨[qR46,qR45,qR97,qR51],[1,1,1,2]⟩,
- ⟨[qR4,qR5,qR18,qR52,qR41,qR8,qR1,qR21,qR22,qR49,qR118,qR53,qR66,qR60,qR98,qR119,qR56,qR143],[68141793,149172494,119294139,25541075,7932988,94228571,32558395,29250190,45538457,52864240,54394061,52864240,37183178,105728480,728615312,1740609952,105728480,5]⟩,
- ⟨[qR4,qR5,qR18,qR52,qR8,qR1,qR21,qR28,qR49,qR38,qR45,qR66,qR89,qR92,qR60,qR99,qR143],[78510365,281885275,177549096,29396796,107556429,52093432,46800304,13557038,42291392,42291392,84582784,46800304,39878903,15411234,84582784,216912608,8]⟩,
- ⟨[qR0,qR1,qR2,qR3],[1,1,1,64]⟩,
- ⟨[qR4,qR5,qR6,qR7,qR8,qR9,qR10,qR11,qR12,qR13,qR14,qR15,qR16,qR148],[1550181,36559592,3413076,8511797,13362434,9649489,6493428,9649489,9592586,8740360,12006189,415579392,11859514,1]⟩,
- ⟨[qR4,qR5,qR18,qR8,qR19,qR20,qR0,qR21,qR22,qR10,qR23,qR15,qR24,qR25,qR26,qR148],[34517087,175751702,102386266,123780454,36779698,18389849,341418,76286783,66733244,38960568,57896934,2493476352,81416482,1067731904,52442160,6]⟩,
- ⟨[qR4,qR5,qR6,qR8,qR0,qR21,qR10,qR23,qR13,qR14,qR15,qR24,qR27,qR148],[2687873,35421900,1137692,14500126,56903,9649489,6493428,9649489,17252157,7455421,415579392,7439464,8511797,1]⟩,
- ⟨[qR5,qR8,qR19,qR20,qR21,qR28,qR10,qR11,qR12,qR100,qR29,qR13,qR14,qR15,qR30,qR148],[42861364,7060662,2210025,5929757,5929757,16016620,6493428,9649489,9592586,1031859,23350251,7708501,37213277,415579392,256265920,1]⟩,
- ⟨[qR31,qR14],[1,1]⟩,
- ⟨[qR0,qR1,qR2,qR3],[1,1,1,64]⟩,
- ⟨[qR4,qR5,qR0,qR21,qR10,qR23,qR32,qR64,qR149,qR26,qR34,qR35,qR15,qR148],[50077974,49922026,56903,5929757,6493428,9649489,65455925,3719732,15068972,8740360,17252157,16683311,415579392,1]⟩]=true:=by decide +kernel
-private theorem ok27:FQ.allOk 21 [
- ⟨[qR7,qR36,qR37,qR38,qR39,qR40],[1,1,1,1,2,2]⟩,
- ⟨[qR5,qR18,qR36,qR41,qR8,qR20,qR1,qR21,qR22,qR37,qR46,qR23,qR43,qR39,qR25,qR51,qR148],[52453951,58648554,46622061,31205059,47390101,5375746,12986856,11859514,34504314,29141341,18389849,37688827,31490511,58282682,552069024,36779698,2]⟩,
- ⟨[qR5,qR18,qR36,qR41,qR8,qR20,qR1,qR21,qR22,qR37,qR42,qR53,qR23,qR39,qR25,qR44,qR56,qR148],[31475394,8330603,18062612,10354111,18446632,13184710,6493428,5929757,6755320,9322252,10496837,6550331,3099158,18644504,108085120,20993674,13100662,1]⟩,
- ⟨[qR5,qR78,qR36,qR8,qR20,qR1,qR21,qR28,qR37,qR38,qR23,qR45,qR29,qR14,qR39,qR30,qR148],[90494793,6835783,22252785,9349259,5661198,12986856,11859514,41577370,4772065,6550331,6198316,13100662,82632015,86679031,9544130,665237920,2]⟩,
- ⟨[qR4,qR5,qR18,qR36,qR41,qR8,qR1,qR21,qR22,qR37,qR46,qR23,qR43,qR25,qR47,qR48,qR148],[5375746,52453951,58648554,35870569,25829313,47390101,12986856,11859514,34504314,18389849,18389849,37688827,31490511,552069024,36779698,36779698,2]⟩,
- ⟨[qR4,qR5,qR18,qR36,qR41,qR8,qR19,qR1,qR21,qR22,qR49,qR23,qR43,qR25,qR50,qR148],[26453468,87875851,51193133,7831231,11159196,61890227,18389849,19480284,17789271,33366622,18389849,28948467,19650993,533865952,36779698,3]⟩,
- ⟨[qR4,qR5,qR18,qR41,qR8,qR1,qR21,qR22,qR37,qR46,qR23,qR43,qR25,qR26,qR51,qR48,qR148],[5375746,52453951,58648554,25829313,47390101,12986856,11859514,34504314,18389849,18389849,37688827,31490511,552069024,35870569,36779698,36779698,2]⟩,
- ⟨[qR4,qR5,qR18,qR52,qR8,qR19,qR1,qR21,qR22,qR49,qR53,qR23,qR43,qR25,qR54,qR50,qR148],[11297644,30531861,12104735,3589143,19390165,8609771,6493428,5929757,8642386,12329503,3719732,5929757,2830599,138278176,7439464,24659006,1]⟩,
- ⟨[qR5,qR6,qR8,qR9,qR1,qR22,qR2,qR53,qR55,qR14,qR25,qR26,qR56,qR16,qR57,qR148],[45071389,37688827,4850637,9649489,9592586,17252157,3099158,9649489,6961616,39091761,276034512,15701976,19298978,11859514,198346112,1]⟩,
- ⟨[qR4,qR5,qR6,qR41,qR8,qR58,qR22,qR10,qR23,qR14,qR25,qR26,qR16,qR59,qR148],[2687873,35421900,18389849,9649489,14500126,56903,17252157,6550331,9649489,7455421,276034512,8740360,11859514,419221184,1]⟩,
- ⟨[qR4,qR5,qR18,qR8,qR19,qR20,qR1,qR21,qR22,qR23,qR43,qR25,qR26,qR24,qR148],[34517087,175751702,102386266,123780454,36779698,18389849,38960568,76286783,66733244,57896934,39301986,1067731904,52442160,81416482,6]⟩,
- ⟨[qR4,qR5,qR6,qR19,qR1,qR49,qR2,qR53,qR14,qR60,qR54,qR27,qR16,qR57,qR35,qR148],[19940030,49922026,30137944,17252157,9592586,26901646,3099158,9649489,65455925,53803292,19298978,18161286,11859514,198346112,22102794,1]⟩]=true:=by decide +kernel
-private theorem ok28:FQ.allOk 21 [
- ⟨[qR4,qR5,qR18,qR8,qR1,qR22,qR49,qR2,qR53,qR60,qR25,qR54,qR27,qR16,qR57,qR61,qR148],[5375746,52453951,58648554,47390101,19185172,34504314,19298978,6198316,19298978,38597956,552069024,38597956,1818258,23719028,396692224,37688827,2]⟩,
- ⟨[qR4,qR5,qR18,qR36,qR41,qR8,qR19,qR58,qR22,qR49,qR10,qR23,qR60,qR25,qR16,qR59,qR148],[26453468,87875851,51193133,7831231,28948467,61890227,18389849,170709,33366622,18389849,19650993,28948467,36779698,533865952,35578542,1257663552,3]⟩,
- ⟨[qR4,qR5,qR18,qR36,qR8,qR19,qR1,qR21,qR22,qR46,qR23,qR43,qR25,qR24,qR51,qR148],[31829214,140329802,109841687,43701800,109280328,18389849,32467140,66637294,67870936,18389849,66637294,51141504,1085934976,73977018,36779698,5]⟩,
- ⟨[qR4,qR5,qR18,qR8,qR19,qR1,qR21,qR22,qR49,qR53,qR23,qR60,qR25,qR27,qR56,qR62,qR148],[13184710,31475394,8330603,18446632,10496837,6493428,3099158,6755320,17047168,6550331,3099158,34094336,108085120,8306808,13100662,5661198,1]⟩,
- ⟨[qR4,qR5,qR18,qR36,qR8,qR19,qR20,qR1,qR21,qR22,qR23,qR43,qR25,qR63,qR148],[34517087,175751702,102386266,52442160,123780454,36779698,18389849,38960568,76286783,66733244,57896934,39301986,1067731904,81416482,6]⟩,
- ⟨[qR5,qR78,qR36,qR8,qR20,qR1,qR21,qR28,qR38,qR23,qR43,qR45,qR29,qR14,qR30,qR148],[128584092,3095577,26221080,21181986,3719732,19480284,17789271,48049860,7439464,14069539,4772065,14878928,107245795,108544254,768797760,3]⟩,
- ⟨[qR4,qR5,qR36,qR8,qR1,qR21,qR22,qR23,qR43,qR31,qR64,qR65,qR25,qR148],[26453468,87875851,26221080,61890227,19480284,17789271,33366622,28948467,19650993,51193133,11159196,18389849,533865952,3]⟩,
- ⟨[qR5,qR78,qR36,qR8,qR20,qR1,qR21,qR28,qR38,qR23,qR45,qR29,qR32,qR33,qR30,qR148],[180989586,8899501,34961440,18698518,6550331,25973712,23719028,83154740,13100662,12396632,26201324,165264030,178130127,4772065,1330475840,4]⟩,
- ⟨[qR18,qR36,qR41,qR8,qR1,qR21,qR22,qR37,qR38,qR43,qR55,qR45,qR66,qR67,qR39,qR68,qR148],[183998257,198836240,91595583,49922026,6493428,5929757,69706108,140329802,149979291,191951522,49766078,9649489,97525340,1115297728,280659604,290309093,1]⟩,
- ⟨[qR5,qR36,qR8,qR9,qR20,qR1,qR21,qR37,qR2,qR42,qR55,qR45,qR85,qR39,qR69,qR57,qR148],[34853054,18068575,15068972,12156488,12963579,23660230,5929757,4148178,17166802,24285979,5180037,9649489,7033822,8296356,58221447,1098675328,1]⟩,
- ⟨[qR77,qR18,qR78,qR41,qR8,qR58,qR22,qR10,qR79,qR66,qR67,qR59],[2,9,1,1,2,2,4,2,5,1,64,128]⟩,
- ⟨[qR18,qR36,qR41,qR8,qR1,qR21,qR22,qR37,qR38,qR43,qR55,qR45,qR66,qR67,qR70,qR48,qR148],[183998257,198836240,91595583,49922026,6493428,5929757,69706108,140329802,149979291,191951522,49766078,9649489,97525340,1115297728,290309093,280659604,1]⟩]=true:=by decide +kernel
-private theorem ok29:FQ.allOk 21 [
- ⟨[qR18,qR36,qR41,qR8,qR1,qR21,qR22,qR37,qR38,qR43,qR55,qR45,qR66,qR67,qR71,qR72,qR148],[183998257,198836240,91595583,49922026,6493428,5929757,69706108,140329802,149979291,191951522,49766078,9649489,97525340,1115297728,290309093,280659604,1]⟩,
- ⟨[qR18,qR36,qR41,qR8,qR1,qR21,qR22,qR37,qR38,qR43,qR55,qR45,qR66,qR67,qR91,qR144,qR148],[183998257,198836240,91595583,49922026,6493428,5929757,69706108,140329802,149979291,191951522,49766078,9649489,97525340,1115297728,290309093,280659604,1]⟩,
- ⟨[qR4,qR5,qR18,qR36,qR41,qR8,qR1,qR21,qR22,qR49,qR38,qR43,qR45,qR66,qR67,qR145,qR148],[82957406,290309093,181085418,39156155,45028551,208911167,64934280,59297570,116442894,48247445,48247445,177660662,96494890,104326121,1863086304,96494890,10]⟩,
- ⟨[qR4,qR5,qR18,qR52,qR8,qR1,qR21,qR22,qR49,qR42,qR43,qR45,qR66,qR67,qR73,qR95,qR148],[11297644,30531861,12104735,3589143,19390165,6493428,5929757,8642386,12329503,2680014,8760356,9649489,5929757,138278176,24659006,15009517,1]⟩,
- ⟨[qR46,qR45,qR74,qR75],[1,1,1,2]⟩,
- ⟨[qR4,qR5,qR18,qR52,qR8,qR1,qR21,qR22,qR49,qR42,qR53,qR43,qR66,qR67,qR50,qR74,qR76,qR148],[11297644,30531861,12104735,3589143,19390165,6493428,5929757,8642386,12329503,2680014,9649489,8760356,5929757,138278176,24659006,5360028,19298978,1]⟩,
- ⟨[qR77,qR18,qR78,qR41,qR8,qR22,qR43,qR79,qR66,qR80],[2,9,1,1,2,4,2,5,1,64]⟩,
- ⟨[qR4,qR5,qR8,qR1,qR28,qR49,qR2,qR42,qR55,qR45,qR60,qR81,qR16,qR57,qR82,qR83,qR148],[128127628,82687357,17156695,19185172,25962498,79765790,6198316,60466812,62285070,19298978,159531580,140232602,23719028,396692224,53011391,415399968,2]⟩,
- ⟨[qR77,qR18,qR8,qR1,qR84,qR22,qR49,qR2,qR42,qR55,qR85,qR67,qR60,qR81,qR16,qR57,qR86],[1,7,1,10,5,2,3,10,3,3,5,32,6,6,10,640,8]⟩,
- ⟨[qR77,qR18,qR78,qR41,qR8,qR58,qR22,qR10,qR79,qR66,qR67,qR59],[2,9,1,1,2,2,4,2,5,1,64,128]⟩,
- ⟨[qR18,qR20,qR21,qR37,qR55,qR24,qR26,qR48],[1,1,1,2,1,2,3,4]⟩,
- ⟨[qR4,qR5,qR18,qR52,qR8,qR1,qR21,qR22,qR49,qR42,qR43,qR45,qR66,qR67,qR81,qR50,qR148],[11297644,30531861,12104735,3589143,19390165,6493428,5929757,8642386,12329503,2680014,8760356,9649489,5929757,138278176,15009517,24659006,1]⟩]=true:=by decide +kernel
-private theorem ok30:FQ.allOk 21 [
- ⟨[qR77,qR18,qR78,qR8,qR21,qR22,qR43,qR79,qR66,qR24,qR80],[2,9,1,2,1,4,2,5,1,2,64]⟩,
- ⟨[qR4,qR5,qR1,qR28,qR49,qR2,qR42,qR45,qR60,qR81,qR27,qR62,qR57,qR87,qR14,qR83,qR148],[50077974,49922026,9592586,30137944,57039590,3099158,47390101,9649489,114079180,104429691,48299230,11859514,198346112,52240738,65455925,482207104,1]⟩,
- ⟨[qR21,qR24,qR33],[1,2,1]⟩,
- ⟨[qR5,qR18,qR8,qR1,qR84,qR22,qR49,qR2,qR45,qR85,qR67,qR60,qR81,qR27,qR62,qR57,qR88,qR148],[24883039,34700023,25038987,14968332,2687873,19940030,9649489,8474904,9649489,2687873,319040480,19298978,9649489,909129,17235260,542393856,25564096,1]⟩,
- ⟨[qR77,qR18,qR78,qR8,qR58,qR21,qR22,qR10,qR79,qR66,qR67,qR24,qR59],[2,9,1,2,2,1,4,2,5,1,64,2,128]⟩,
- ⟨[qR5,qR18,qR36,qR8,qR20,qR1,qR21,qR22,qR37,qR38,qR43,qR45,qR66,qR67,qR63,qR48,qR148],[290309093,181085418,205070967,208911167,82957406,64934280,187283527,116442894,117667367,48247445,177660662,96494890,104326121,1863086304,255971914,235334734,10]⟩,
- ⟨[qR4,qR5,qR18,qR8,qR1,qR21,qR22,qR49,qR42,qR43,qR45,qR66,qR67,qR81,qR27,qR50,qR148],[11297644,30531861,12104735,19390165,6493428,5929757,8642386,12329503,2680014,8760356,9649489,5929757,138278176,15009517,3589143,24659006,1]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR1,qR21,qR28,qR37,qR38,qR43,qR45,qR66,qR89,qR90,qR91,qR48,qR148],[49922026,175318576,8092521,73971517,6493428,5929757,30137944,65231157,74880646,8760356,9649489,5929757,58170495,482207104,140111803,130462314,1]⟩,
- ⟨[qR5,qR52,qR1,qR21,qR28,qR49,qR2,qR38,qR55,qR45,qR66,qR92,qR90,qR57,qR14,qR91,qR50,qR148],[49922026,11008754,44269468,5929757,30137944,4573437,37776040,5076052,8092521,9649489,5929757,11634099,482207104,2417666560,57363404,502615,9146874,1]⟩,
- ⟨[qR5,qR36,qR20,qR1,qR21,qR28,qR2,qR42,qR55,qR45,qR85,qR92,qR90,qR57,qR14,qR95,qR148],[49922026,2711557,22867185,71710090,5929757,30137944,65216662,36084881,8092521,9649489,16937428,7060662,482207104,4173866368,57363404,81819251,1]⟩,
- ⟨[qR4,qR5,qR36,qR20,qR1,qR21,qR28,qR2,qR38,qR45,qR85,qR89,qR90,qR57,qR31,qR33,qR148],[154164887,599064312,104884320,28948467,533244076,71157084,361655328,455322940,57896934,115793868,209066522,417822334,5786485248,29140668160,885818236,251275139,12]⟩,
- ⟨[qR5,qR18,qR36,qR8,qR9,qR20,qR21,qR22,qR37,qR10,qR38,qR45,qR66,qR89,qR59,qR39,qR120,qR148],[266065189,235049440,118031199,133311019,68570851,9067712,47438056,25518486,48108319,51947424,38597956,77195912,38370344,56363191,3324635136,96216638,408295776,8]⟩]=true:=by decide +kernel
-private theorem ok31:FQ.allOk 21 [
- ⟨[qR5,qR18,qR78,qR36,qR20,qR21,qR28,qR37,qR10,qR38,qR45,qR66,qR89,qR59,qR39,qR122,qR121,qR148],[49922026,170784720,8092521,72838053,1133464,5929757,30137944,64097693,6493428,71480254,9649489,4796293,57037031,415579392,128195386,482207104,133311019,1]⟩,
- ⟨[qR5,qR78,qR36,qR9,qR20,qR1,qR21,qR28,qR37,qR2,qR42,qR45,qR85,qR39,qR122,qR123,qR124,qR148],[49922026,65455925,73164426,57363404,58170495,114074062,5929757,30137944,64424066,107580634,99630839,9649489,52240738,128848132,482207104,6885160576,208911167,1]⟩,
- ⟨[qR5,qR18,qR36,qR8,qR9,qR20,qR1,qR21,qR37,qR10,qR38,qR45,qR66,qR89,qR39,qR125,qR148],[69706108,67268522,34824151,30137944,13952902,6520009,8506162,11859514,17343431,4480694,9649489,19298978,5339505,19407149,34686862,286764416,2]⟩,
- ⟨[qR4,qR5,qR36,qR41,qR8,qR21,qR37,qR10,qR38,qR45,qR66,qR89,qR92,qR59,qR96,qR48,qR148],[13038134,418236648,39261998,70679278,180827664,71157084,18658524,77921136,134452392,115793868,141836362,15540111,42140423,4986952704,153110916,37317048,12]⟩,
- ⟨[qR4,qR5,qR18,qR41,qR8,qR1,qR21,qR49,qR10,qR38,qR45,qR66,qR89,qR92,qR59,qR50,qR148],[25283360,139412216,40562272,2622444,60275888,17012324,23719028,19298978,8961388,19298978,38597956,26341472,15320605,7831231,573528832,38597956,4]⟩,
- ⟨[qR4,qR5,qR78,qR36,qR8,qR20,qR21,qR28,qR10,qR116,qR42,qR45,qR85,qR90,qR59,qR97,qR117,qR148],[36181418,42861364,37213277,8740360,7060662,36988509,5929757,16016620,6493428,71710090,64327529,9649489,31058752,256265920,415579392,138304547,2294722880,1]⟩,
- ⟨[qR46,qR45,qR97,qR51],[1,1,1,2]⟩,
- ⟨[qR4,qR5,qR18,qR52,qR41,qR8,qR1,qR21,qR22,qR49,qR118,qR53,qR66,qR60,qR98,qR119,qR56,qR148],[51128192,149979291,71243731,4545645,8040042,99630839,32467140,29648785,48571958,48247445,59881864,48247445,37688827,96494890,777151328,1916219648,96494890,5]⟩,
- ⟨[qR4,qR5,qR18,qR52,qR8,qR1,qR21,qR28,qR49,qR38,qR45,qR66,qR89,qR92,qR60,qR99,qR148],[49090567,285545473,76748320,3716500,113830735,51947424,47438056,13442082,38597956,38597956,77195912,47438056,36268195,17520712,77195912,215073312,8]⟩,
- ⟨[qR0,qR1,qR2,qR3],[1,1,1,64]⟩,
- ⟨[qR4,qR5,qR6,qR7,qR8,qR9,qR10,qR11,qR12,qR13,qR14,qR15,qR16,qR150],[1049057,37717889,1484995,9604579,14050317,10099577,6517487,10099577,10079672,7497531,8526746,417119168,10653042,1]⟩,
- ⟨[qR4,qR5,qR18,qR8,qR19,qR20,qR0,qR21,qR22,qR10,qR23,qR13,qR15,qR24,qR25,qR150],[3227318,33856365,6919350,17911841,3366526,1683263,19905,11782840,6238053,6517487,10099577,7497531,417119168,12912638,99808848,1]⟩]=true:=by decide +kernel
-private theorem ok32:FQ.allOk 21 [
- ⟨[qR5,qR8,qR19,qR20,qR21,qR28,qR10,qR11,qR12,qR100,qR29,qR13,qR14,qR15,qR30,qR150],[46769003,4999203,553465,5326521,5326521,19587223,6517487,10099577,10079672,3229001,31867338,4268530,44731202,417119168,313395568,1]⟩,
- ⟨[qR31,qR14],[1,1]⟩,
- ⟨[qR0,qR1,qR2,qR3],[1,1,1,64]⟩,
- ⟨[qR4,qR5,qR8,qR20,qR21,qR10,qR11,qR12,qR32,qR33,qR26,qR34,qR35,qR15,qR150],[27192753,73950783,29585629,10099577,10653042,13034974,20199154,20159344,11113512,553465,14995062,34204220,13510067,834238336,2]⟩,
- ⟨[qR7,qR36,qR37,qR38,qR39,qR40],[1,1,1,1,2,2]⟩,
- ⟨[qR5,qR18,qR36,qR41,qR8,qR20,qR1,qR21,qR22,qR37,qR46,qR23,qR43,qR39,qR25,qR51,qR150],[56848673,57294928,38768391,30231331,46687739,3088110,13034974,10653042,34204220,23773329,17597109,37796263,30671893,47546658,547267520,35194218,2]⟩,
- ⟨[qR5,qR18,qR36,qR41,qR8,qR20,qR1,qR21,qR22,qR37,qR42,qR53,qR23,qR39,qR25,qR44,qR56,qR150],[100608956,24598606,42816640,30011050,54695662,35304058,19552461,15979563,20634437,20324047,30671893,19612176,10686555,40648094,330150992,61343786,39224352,3]⟩,
- ⟨[qR5,qR78,qR36,qR8,qR20,qR1,qR21,qR28,qR37,qR38,qR23,qR45,qR29,qR14,qR39,qR30,qR150],[47028979,3488977,7757507,4739227,1764336,6517487,5326521,20107175,259976,3268696,3562185,6537392,40477981,42282129,519952,321714800,1]⟩,
- ⟨[qR4,qR5,qR18,qR36,qR41,qR8,qR1,qR21,qR22,qR37,qR46,qR23,qR43,qR25,qR47,qR48,qR150],[3088110,56848673,57294928,32592171,27143221,46687739,13034974,10653042,34204220,17597109,17597109,37796263,30671893,547267520,35194218,35194218,2]⟩,
- ⟨[qR4,qR5,qR18,qR36,qR41,qR8,qR19,qR1,qR21,qR22,qR49,qR23,qR43,qR25,qR50,qR150],[7409758,31357188,16916058,1631828,4773056,20411018,5865703,6517487,5326521,11236407,5865703,10099577,6537392,179782512,11731406,1]⟩,
- ⟨[qR18,qR41,qR37,qR38,qR46,qR23,qR43,qR55,qR29,qR26,qR51,qR48,qR40],[1,1,2,1,1,1,1,1,1,3,2,4,2]⟩,
- ⟨[qR4,qR5,qR18,qR52,qR8,qR1,qR21,qR22,qR49,qR42,qR53,qR23,qR43,qR60,qR25,qR54,qR44,qR150],[31775386,98844620,31655950,18969796,56459998,19552461,15979563,24163109,41462389,27143221,14319168,15979563,5293008,82924778,386609744,28638336,54286442,3]⟩]=true:=by decide +kernel
-private theorem ok33:FQ.allOk 21 [
- ⟨[qR4,qR5,qR18,qR52,qR8,qR19,qR1,qR21,qR22,qR49,qR53,qR23,qR43,qR25,qR54,qR50,qR150],[31775386,98844620,31655950,18969796,56459998,27143221,19552461,15979563,24163109,41462389,14319168,15979563,5293008,386609744,28638336,82924778,3]⟩,
- ⟨[qR5,qR6,qR8,qR9,qR1,qR22,qR2,qR53,qR55,qR14,qR25,qR26,qR56,qR16,qR57,qR150],[47322468,37796263,4445738,10099577,10079672,17102110,3562185,10099577,8555522,38389540,273633760,16053053,20199154,10653042,227979840,1]⟩,
- ⟨[qR4,qR5,qR6,qR41,qR8,qR58,qR22,qR10,qR23,qR14,qR25,qR26,qR16,qR59,qR150],[1544055,37222891,17597109,10099577,14545315,19905,17102110,6537392,10099577,6546754,273633760,7497531,10653042,418393088,1]⟩,
- ⟨[qR4,qR5,qR18,qR8,qR19,qR20,qR1,qR21,qR22,qR23,qR43,qR25,qR26,qR24,qR150],[8953813,62714376,33832116,40822036,11731406,5865703,13034974,26064857,22472814,20199154,13074784,359565024,14995062,30823630,2]⟩,
- ⟨[qR4,qR5,qR6,qR19,qR1,qR49,qR2,qR53,qR14,qR60,qR54,qR27,qR16,qR57,qR35,qR150],[18646165,51768206,29585629,17102110,10079672,27201687,3562185,10099577,64728014,54403374,20199154,19704156,10653042,227979840,21547848,1]⟩,
- ⟨[qR4,qR5,qR18,qR8,qR1,qR22,qR49,qR2,qR53,qR60,qR25,qR54,qR27,qR16,qR57,qR61,qR150],[3088110,56848673,57294928,46687739,20159344,34204220,20199154,7124370,20199154,40398308,547267520,40398308,5204092,21306084,455959680,37796263,2]⟩,
- ⟨[qR4,qR5,qR18,qR36,qR41,qR8,qR19,qR58,qR22,qR49,qR10,qR23,qR60,qR25,qR16,qR59,qR150],[7409758,31357188,16916058,1631828,10099577,20411018,5865703,19905,11236407,5865703,6537392,10099577,11731406,179782512,10653042,418393088,1]⟩,
- ⟨[qR4,qR5,qR18,qR36,qR8,qR19,qR1,qR21,qR22,qR46,qR23,qR43,qR25,qR24,qR51,qR150],[25317384,150920237,108043102,37487655,107920793,17597109,32587435,68094994,67913441,17597109,68094994,50284069,1086615056,82924778,35194218,5]⟩,
- ⟨[qR4,qR5,qR18,qR8,qR19,qR1,qR21,qR22,qR49,qR53,qR23,qR43,qR60,qR25,qR27,qR56,qR150],[31775386,98844620,31655950,56459998,27143221,19552461,15979563,24163109,41462389,14319168,15979563,5293008,82924778,386609744,18969796,28638336,3]⟩,
- ⟨[qR5,qR78,qR36,qR8,qR20,qR1,qR21,qR28,qR38,qR23,qR43,qR45,qR29,qR14,qR30,qR150],[140307009,9687003,22492593,14997609,4773056,19552461,15979563,58761669,9546112,11206507,519952,19092224,119614111,124506603,940186704,3]⟩,
- ⟨[qR4,qR5,qR36,qR8,qR1,qR21,qR22,qR23,qR43,qR31,qR64,qR65,qR25,qR150],[7409758,31357188,7497531,20411018,6517487,5326521,11236407,10099577,6537392,16916058,4773056,5865703,179782512,1]⟩,
- ⟨[qR5,qR78,qR36,qR8,qR20,qR1,qR21,qR28,qR38,qR23,qR45,qR29,qR32,qR33,qR30,qR150],[47028979,3358989,7497531,4739227,1634348,6517487,5326521,20107175,3268696,3562185,6537392,40477981,42412117,129988,321714800,1]⟩]=true:=by decide +kernel
-private theorem ok34:FQ.allOk 21 [
- ⟨[qR18,qR36,qR41,qR8,qR1,qR21,qR22,qR37,qR38,qR43,qR55,qR45,qR66,qR67,qR39,qR68,qR150],[197649428,213722386,98844620,51768206,6517487,5326521,73950783,150920237,161019814,204780097,55304618,10099577,104171141,1183212528,301840474,311940051,1]⟩,
- ⟨[qR5,qR36,qR8,qR9,qR20,qR1,qR21,qR37,qR2,qR42,qR55,qR45,qR85,qR39,qR69,qR57,qR150],[73950783,30764084,29585629,24242733,24163109,47179478,10653042,4655510,34144504,47714287,11113512,20199154,13510067,9311020,115627728,2185248256,2]⟩,
- ⟨[qR77,qR18,qR78,qR41,qR8,qR58,qR22,qR10,qR79,qR66,qR67,qR59],[2,9,1,1,2,2,4,2,5,1,64,128]⟩,
- ⟨[qR18,qR36,qR41,qR8,qR1,qR21,qR22,qR37,qR38,qR43,qR55,qR45,qR66,qR67,qR70,qR48,qR150],[197649428,213722386,98844620,51768206,6517487,5326521,73950783,150920237,161019814,204780097,55304618,10099577,104171141,1183212528,311940051,301840474,1]⟩,
- ⟨[qR18,qR36,qR41,qR8,qR1,qR21,qR22,qR37,qR38,qR43,qR55,qR45,qR66,qR67,qR71,qR72,qR150],[197649428,213722386,98844620,51768206,6517487,5326521,73950783,150920237,161019814,204780097,55304618,10099577,104171141,1183212528,311940051,301840474,1]⟩,
- ⟨[qR18,qR36,qR41,qR8,qR1,qR21,qR22,qR37,qR38,qR43,qR55,qR45,qR66,qR67,qR91,qR144,qR150],[197649428,213722386,98844620,51768206,6517487,5326521,73950783,150920237,161019814,204780097,55304618,10099577,104171141,1183212528,311940051,301840474,1]⟩,
- ⟨[qR4,qR5,qR18,qR36,qR41,qR8,qR1,qR21,qR22,qR49,qR38,qR43,qR45,qR66,qR67,qR145,qR150],[70833922,311940051,175687896,24477425,52626047,205742009,65174870,53265210,115627728,50497885,50497885,176160664,100995770,105891257,1850043648,100995770,10]⟩,
- ⟨[qR4,qR5,qR18,qR52,qR41,qR8,qR1,qR22,qR49,qR42,qR45,qR66,qR67,qR73,qR95,qR16,qR150],[77732486,204780097,34948472,73393877,10686555,105829139,39104922,34144504,118379063,57781601,60597462,10686555,546312064,236758126,176160664,63918252,6]⟩,
- ⟨[qR4,qR5,qR18,qR8,qR1,qR21,qR22,qR49,qR38,qR43,qR45,qR66,qR67,qR73,qR95,qR24,qR150],[40312446,158417768,78052978,100423262,32587435,45602401,52918379,37487655,13010230,73393877,50497885,45602401,846694064,74975310,24477425,37939592,5]⟩,
- ⟨[qR46,qR45,qR74,qR75],[1,1,1,2]⟩,
- ⟨[qR4,qR5,qR18,qR52,qR41,qR8,qR1,qR22,qR49,qR42,qR53,qR66,qR67,qR50,qR74,qR76,qR16,qR150],[77732486,204780097,34948472,73393877,10686555,105829139,39104922,34144504,118379063,57781601,60597462,10686555,546312064,236758126,115563202,121194924,63918252,6]⟩,
- ⟨[qR4,qR5,qR18,qR8,qR1,qR21,qR22,qR49,qR38,qR53,qR43,qR66,qR67,qR70,qR50,qR76,qR24,qR150],[40312446,158417768,78052978,100423262,32587435,45602401,52918379,37487655,13010230,50497885,73393877,45602401,846694064,26020460,74975310,100995770,37939592,5]⟩]=true:=by decide +kernel
-private theorem ok35:FQ.allOk 21 [
- ⟨[qR77,qR18,qR78,qR41,qR8,qR22,qR43,qR79,qR66,qR80],[2,9,1,1,2,4,2,5,1,64]⟩,
- ⟨[qR4,qR5,qR8,qR1,qR28,qR49,qR2,qR42,qR55,qR45,qR60,qR81,qR16,qR57,qR82,qR83,qR150],[133290242,88098183,15438229,20159344,28294800,82698174,7124370,62499020,67703112,20199154,165396348,145197194,21306084,455959680,55952267,452716800,2]⟩,
- ⟨[qR77,qR18,qR8,qR1,qR84,qR22,qR49,qR2,qR42,qR55,qR85,qR67,qR60,qR81,qR16,qR57,qR86],[1,7,1,10,5,2,3,10,3,3,5,32,6,6,10,640,8]⟩,
- ⟨[qR77,qR18,qR78,qR41,qR8,qR58,qR22,qR10,qR79,qR66,qR67,qR59],[2,9,1,1,2,2,4,2,5,1,64,128]⟩,
- ⟨[qR18,qR20,qR21,qR37,qR55,qR24,qR26,qR48],[1,1,1,2,1,2,3,4]⟩,
- ⟨[qR4,qR5,qR18,qR52,qR8,qR1,qR21,qR22,qR49,qR42,qR43,qR45,qR66,qR67,qR81,qR50,qR150],[31775386,98844620,31655950,18969796,56459998,19552461,15979563,24163109,41462389,11163658,21272571,30298731,15979563,386609744,52626047,82924778,3]⟩,
- ⟨[qR77,qR18,qR78,qR8,qR21,qR22,qR43,qR79,qR66,qR24,qR80],[2,9,1,2,1,4,2,5,1,2,64]⟩,
- ⟨[qR4,qR5,qR1,qR28,qR49,qR2,qR42,qR45,qR60,qR81,qR27,qR62,qR57,qR87,qR14,qR83,qR150],[48231794,51768206,10079672,29585629,56787316,3562185,46687739,10099577,113574632,103475055,49289785,10653042,227979840,51133477,64728014,473370064,1]⟩,
- ⟨[qR21,qR24,qR33],[1,2,1]⟩,
- ⟨[qR5,qR18,qR8,qR1,qR84,qR22,qR49,qR2,qR45,qR85,qR67,qR60,qR81,qR27,qR62,qR57,qR88,qR150],[27652309,31735574,24115897,13167782,1544055,18646165,10099577,6650295,10099577,1544055,298338640,20199154,10099577,2602046,13741152,425618880,22758269,1]⟩,
- ⟨[qR77,qR18,qR78,qR8,qR58,qR21,qR22,qR10,qR79,qR66,qR67,qR24,qR59],[2,9,1,2,2,1,4,2,5,1,64,2,128]⟩,
- ⟨[qR5,qR18,qR36,qR8,qR20,qR1,qR21,qR22,qR37,qR38,qR43,qR45,qR66,qR67,qR63,qR48,qR150],[311940051,175687896,166145269,205742009,70833922,65174870,176725179,115627728,91169959,50497885,176160664,100995770,105891257,1850043648,246919938,182339918,10]⟩]=true:=by decide +kernel
-private theorem ok36:FQ.allOk 21 [
- ⟨[qR4,qR5,qR18,qR8,qR1,qR21,qR22,qR49,qR42,qR43,qR45,qR66,qR67,qR81,qR27,qR50,qR150],[31775386,98844620,31655950,56459998,19552461,15979563,24163109,41462389,11163658,21272571,30298731,15979563,386609744,52626047,18969796,82924778,3]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR1,qR21,qR28,qR37,qR38,qR43,qR45,qR66,qR89,qR90,qR91,qR48,qR150],[51768206,169340182,8228204,68956732,6517487,5326521,29585629,61459201,71558778,7090857,10099577,5326521,56459998,473370064,133017979,122918402,1]⟩,
- ⟨[qR5,qR52,qR1,qR21,qR28,qR2,qR38,qR55,qR45,qR66,qR89,qR92,qR90,qR57,qR14,qR146,qR150],[310609236,28563992,242396584,31959126,177513774,203291662,60597462,49369224,60597462,31959126,31463983,61459201,2840220384,13010666368,213142928,60597462,6]⟩,
- ⟨[qR46,qR45,qR147,qR93],[1,1,1,2]⟩,
- ⟨[qR5,qR52,qR1,qR21,qR28,qR49,qR2,qR38,qR53,qR55,qR66,qR92,qR90,qR57,qR14,qR91,qR50,qR94,qR150],[258841030,65755304,222973142,26632605,147928145,31463983,190385707,19033902,50497885,41141020,26632605,56459998,2366850320,12184685248,282499050,38067804,62927966,100995770,5]⟩,
- ⟨[qR5,qR36,qR20,qR1,qR21,qR28,qR2,qR42,qR55,qR45,qR85,qR92,qR90,qR57,qR14,qR95,qR150],[51768206,5727329,31463983,82351408,5326521,29585629,75833921,52828389,8228204,10099577,26137462,4999203,473370064,4853370944,56499810,115756355,1]⟩,
- ⟨[qR4,qR5,qR36,qR20,qR1,qR21,qR28,qR2,qR38,qR45,qR85,qR89,qR90,qR57,qR31,qR33,qR150],[136998779,621218472,89970372,30298731,525191476,63918252,355027548,446981632,60597462,121194924,202117706,411484018,5680440768,28606824448,869199904,235737227,12]⟩,
- ⟨[qR5,qR18,qR36,qR8,qR9,qR20,qR21,qR22,qR37,qR10,qR38,qR45,qR66,qR89,qR59,qR39,qR120,qR150],[282847779,229338952,89641137,131297869,65472237,2293480,42612168,25910706,29660889,52139896,40398308,80796616,40318688,55492897,3336953344,59321778,414571296,8]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR20,qR21,qR28,qR37,qR10,qR38,qR45,qR66,qR89,qR59,qR39,qR122,qR121,qR150],[51768206,168193442,8228204,68670047,286685,5326521,29585629,61172516,6517487,70698723,10099577,5039836,56173313,417119168,122345032,473370064,131297869,1]⟩,
- ⟨[qR5,qR78,qR36,qR9,qR20,qR1,qR21,qR28,qR37,qR2,qR42,qR45,qR85,qR39,qR122,qR123,qR124,qR150],[51768206,64728014,68996544,56499810,56459998,112346626,5326521,29585629,61499013,105829139,97821216,10099577,51133477,122998026,473370064,6773064896,205742009,1]⟩,
- ⟨[qR5,qR18,qR36,qR8,qR9,qR20,qR1,qR21,qR37,qR10,qR38,qR45,qR66,qR89,qR39,qR125,qR150],[73950783,65971640,27808348,29585629,13129221,4891821,8636902,10653042,12813286,4398072,10099577,20199154,5761221,19271288,25626572,281476608,2]⟩,
- ⟨[qR4,qR5,qR18,qR41,qR8,qR21,qR22,qR49,qR10,qR38,qR45,qR66,qR89,qR92,qR59,qR60,qR120,qR150],[48183777,282847779,111847312,17288460,131297869,42612168,25910706,40398308,52139896,40398308,80796616,59900628,26119987,9790970,3336953344,80796616,414571296,8]⟩]=true:=by decide +kernel
-private theorem ok37:FQ.allOk 21 [
- ⟨[qR5,qR18,qR78,qR36,qR21,qR28,qR37,qR10,qR38,qR45,qR66,qR89,qR92,qR59,qR96,qR48,qR122,qR150],[103536412,332946664,16456408,135619984,10653042,59171258,121198292,13034974,141397446,20199154,10653042,111486571,286685,834238336,262595738,242396584,946740128,2]⟩,
- ⟨[qR4,qR5,qR18,qR41,qR8,qR1,qR21,qR49,qR10,qR38,qR45,qR66,qR89,qR92,qR59,qR50,qR150],[26251114,147901566,73197460,7328,59171258,17273804,21306084,20199154,8796144,20199154,40398308,21313412,23856121,4895485,562953216,40398308,4]⟩,
- ⟨[qR4,qR5,qR78,qR36,qR8,qR20,qR21,qR28,qR10,qR116,qR42,qR45,qR85,qR90,qR59,qR97,qR117,qR150],[41502201,46769003,44731202,7497531,4999203,41462389,5326521,19587223,6517487,82351408,72825201,10099577,36135868,313395568,417119168,155749979,2635245056,1]⟩,
- ⟨[qR46,qR45,qR97,qR51],[1,1,1,2]⟩,
- ⟨[qR4,qR5,qR18,qR52,qR41,qR8,qR1,qR21,qR22,qR49,qR118,qR53,qR66,qR60,qR98,qR119,qR56,qR150],[45516538,161019814,67644794,13010230,11163658,97821216,32587435,26632605,47714287,50497885,57781601,50497885,37796263,100995770,763428592,1849011232,100995770,5]⟩,
- ⟨[qR4,qR5,qR18,qR52,qR8,qR1,qR21,qR28,qR49,qR38,qR45,qR66,qR89,qR92,qR60,qR99,qR150],[22959888,151200120,55649140,4390744,55872704,26069948,21306084,6597108,20199154,20199154,40398308,21306084,22767595,7090857,40398308,105553728,4]⟩,
- ⟨[qR0,qR1,qR2,qR3],[1,1,1,64]⟩,
- ⟨[qR41,qR84,qR151],[1,1,2]⟩,
- ⟨[qR6,qR36,qR41,qR22,qR37,qR38,qR152,qR100,qR153,qR48,qR40,qR106],[1,1,1,1,2,2,1,1,2,4,4,16]⟩,
- ⟨[qR5,qR126,qR0,qR28,qR37,qR10,qR38,qR152,qR154,qR127,qR13,qR14,qR15,qR155,qR153,qR48,qR40,qR103,qR108,qR156],[335384660,11661639,42683195,91017104,400876071,35730115,400876071,191691805,191691805,500000000,371721971,325075415,2286727360,500000000,383383610,801752142,801752142,277076465,1456273664,5]⟩,
- ⟨[qR5,qR6,qR0,qR37,qR10,qR38,qR152,qR154,qR127,qR100,qR14,qR15,qR155,qR153,qR48,qR40,qR104,qR35,qR156],[67076932,27532732,8536639,21701913,7146023,21701913,38338361,38338361,100000000,15871093,65015083,457345472,100000000,76676722,43403826,43403826,21261429,60805629,1]⟩,
- ⟨[qR18,qR8,qR0,qR22,qR37,qR10,qR38,qR152,qR154,qR127,qR100,qR25,qR15,qR155,qR153,qR48,qR40,qR104,qR61,qR156],[203292645,67076932,8536639,106621132,128323045,7146023,128323045,38338361,38338361,100000000,122492225,1705938112,457345472,100000000,76676722,256646090,256646090,21261429,112892435,1]⟩]=true:=by decide +kernel
-private theorem ok38:FQ.allOk 21 [
- ⟨[qR5,qR78,qR6,qR52,qR8,qR0,qR84,qR22,qR10,qR154,qR127,qR14,qR15,qR155,qR106,qR156],[61246112,11246112,32507540,5830820,5830820,8536639,38338361,16636448,7146023,38338361,100000000,30445691,457345472,23323278,266183168,1]⟩,
- ⟨[qR9,qR37,qR100,qR39],[1,1,1,2]⟩,
- ⟨[qR42,qR157,qR44,qR102],[1,1,2,4]⟩,
- ⟨[qR5,qR78,qR52,qR20,qR0,qR84,qR28,qR49,qR10,qR158,qR154,qR127,qR129,qR14,qR15,qR108,qR60,qR105,qR156],[67076932,30415293,23323278,13338361,8536639,50000000,27532732,17492458,7146023,44169180,38338361,100000000,25000000,34599790,457345472,440523712,34984916,176676720,1]⟩,
- ⟨[qR5,qR78,qR6,qR52,qR8,qR0,qR84,qR22,qR10,qR154,qR127,qR14,qR15,qR155,qR106,qR156],[61246112,11246112,32507540,5830820,5830820,8536639,38338361,16636448,7146023,38338361,100000000,30445691,457345472,23323278,266183168,1]⟩,
- ⟨[qR5,qR78,qR52,qR19,qR0,qR84,qR28,qR49,qR10,qR154,qR127,qR129,qR14,qR15,qR50,qR108,qR16,qR156],[67076932,17076932,50000000,44169180,8536639,63338361,27532732,44169180,7146023,38338361,100000000,25000000,47938151,457345472,88338360,440523712,26676722,1]⟩,
- ⟨[qR5,qR18,qR78,qR52,qR8,qR19,qR0,qR84,qR22,qR49,qR10,qR154,qR127,qR25,qR15,qR50,qR24,qR156],[151230796,6185547,1230796,50000000,50000000,32507540,25609917,115015083,17401804,32507540,21438069,115015083,300000000,278428864,1372036416,65015080,69969834,3]⟩,
- ⟨[qR5,qR78,qR6,qR52,qR0,qR84,qR22,qR10,qR159,qR154,qR127,qR14,qR15,qR155,qR160,qR106,qR156],[67076932,14161522,47084590,5830820,8536639,41253771,19551858,7146023,2915410,38338361,100000000,50853561,457345472,17492458,5830820,312829728,1]⟩,
- ⟨[qR5,qR78,qR7,qR52,qR19,qR20,qR0,qR84,qR28,qR10,qR159,qR154,qR127,qR14,qR15,qR160,qR108,qR156],[67076932,5415293,17492458,5830820,76676722,38338361,8536639,50000000,27532732,7146023,50000000,38338361,100000000,59599790,457345472,100000000,440523712,1]⟩,
- ⟨[qR5,qR78,qR7,qR52,qR0,qR1,qR84,qR28,qR154,qR127,qR129,qR29,qR14,qR30,qR156],[67076932,17076932,17492458,5830820,15682662,7146023,50000000,27532732,38338361,100000000,11661639,26676722,47938151,440523712,1]⟩,
- ⟨[qR31,qR14],[1,1]⟩,
- ⟨[qR0,qR1,qR2,qR3],[1,1,1,64]⟩]=true:=by decide +kernel
-private theorem ok39:FQ.allOk 21 [
- ⟨[qR4,qR5,qR52,qR0,qR84,qR10,qR152,qR154,qR127,qR32,qR64,qR149,qR35,qR15,qR161,qR156],[32923068,67076932,5830820,8536639,50000000,7146023,16636448,38338361,100000000,65015083,28298087,13766366,25337350,457345472,33272896,1]⟩,
- ⟨[qR31,qR14],[1,1]⟩,
- ⟨[qR159,qR33,qR34,qR162,qR163],[1,1,1,2,1]⟩,
- ⟨[qR4,qR5,qR52,qR0,qR84,qR10,qR159,qR154,qR127,qR32,qR33,qR34,qR15,qR162,qR164,qR156],[32923068,67076932,5830820,8536639,50000000,7146023,50000000,38338361,100000000,65015083,38338361,66636448,457345472,100000000,27532732,1]⟩,
- ⟨[qR4,qR5,qR52,qR20,qR0,qR84,qR10,qR158,qR154,qR127,qR32,qR64,qR149,qR35,qR15,qR105,qR156],[24604844,67076932,5830820,8318224,8536639,50000000,7146023,16636448,38338361,100000000,65015083,19979863,13766366,8700902,457345472,66545792,1]⟩,
- ⟨[qR4,qR5,qR78,qR7,qR36,qR41,qR8,qR1,qR84,qR154,qR43,qR132,qR29,qR156],[6639053,53310566,9949619,7935546,94169180,11661639,13766366,7146023,50000000,38338361,15682662,100000000,8700902,1]⟩,
- ⟨[qR5,qR18,qR78,qR36,qR41,qR8,qR1,qR84,qR154,qR43,qR132,qR85,qR89,qR156],[159931698,80666885,9166342,282507540,34219561,41299098,21438069,150000000,115015083,45517274,300000000,765356,25337350,3]⟩]=true:=by decide +kernel
+noncomputable section EvenPeel77
+private structure V4 (α : Type) where
+  a : α
+  b : α
+  c : α
+  d : α
+private def v4G {α : Type} (v : V4 α) (k : Nat) : α :=
+  @Nat.casesOn (fun _ => α) k v.a fun k =>
+  @Nat.casesOn (fun _ => α) k v.b fun k =>
+  @Nat.casesOn (fun _ => α) k v.c fun _ => v.d
+private def v4A {α : Type} (f : α -> Bool) (v : V4 α) : Bool :=
+  f v.a && f v.b && f v.c && f v.d
+private abbrev V64 (α : Type) := V4 (V4 (V4 α))
+private abbrev V256 (α : Type) := V4 (V64 α)
+private def v64G {α : Type} (v : V64 α) (k : Nat) : α :=
+  v4G (v4G (v4G v (Nat.shiftRight k 4)) (Nat.land (Nat.shiftRight k 2) 3)) (Nat.land k 3)
+private def v256G {α : Type} (v : V256 α) (k : Nat) : α :=
+  v4G (v4G (v4G (v4G v (Nat.shiftRight k 6)) (Nat.land (Nat.shiftRight k 4) 3)) (Nat.land (Nat.shiftRight k 2) 3)) (Nat.land k 3)
+private def v64A {α : Type} (f : α -> Bool) (v : V64 α) : Bool :=
+  v4A (v4A (v4A f)) v
+private def epNELGAux {α : Type} (c0 : α) : List α -> Nat -> α
+  | [], _ => c0
+  | x :: xs, k => @Nat.casesOn (fun _ => α) k x (fun j => epNELGAux c0 xs j)
+private def epNELG {α : Type} (c0 : α) (rest : List α) (k : Nat) : α :=
+  @Nat.casesOn (fun _ => α) k c0 (fun j => epNELGAux c0 rest j)
+private def epGetC (c0 : V64 Nat) (rest : List (V64 Nat)) (i : Nat) : Nat :=
+  v64G (epNELG c0 rest (Nat.shiftRight i 6)) (Nat.land i 63)
+private def epForceL (x : Nat) (f : Nat -> List FQ.R) : List FQ.R :=
+  @Nat.rec (fun _ => List FQ.R) (f 0) (fun m _ => f (Nat.succ m)) x
+private def epForceR (x : Nat) (f : Nat -> FQ.R) : FQ.R :=
+  @Nat.rec (fun _ => FQ.R) (f 0) (fun m _ => f (Nat.succ m)) x
+private def epGetR256 (arr : V256 FQ.R) (k : Nat) : FQ.R :=
+  epForceR k (v256G arr)
+private def epDecRowsAux (arr : V256 FQ.R) : Nat -> Nat -> List FQ.R :=
+  @Nat.rec (fun _ => Nat -> List FQ.R) (fun _ => [])
+    (fun _ ih u => epGetR256 arr (Nat.land u 255) :: epForceL (Nat.shiftRight u 8) ih)
+private def epDecRows (arr : V256 FQ.R) (u : Nat) : List FQ.R :=
+  epForceL u fun v => epForceL (Nat.shiftRight v 5) (epDecRowsAux arr (Nat.land v 31))
+private def epPcode (u : Nat) : Nat :=
+  Nat.shiftRight u (Nat.add 5 (Nat.mul 8 (Nat.land u 31)))
+private structure EP3 where
+  p : Nat
+  n : Nat
+  r : Nat
+private def epForce (x : Nat) (f : Nat -> Bool) : Bool :=
+  @Nat.rec (fun _ => Bool) (f 0) (fun m _ => f (Nat.succ m)) x
+private def epRowK (r : FQ.R) (f : FQ.R -> Bool) : Bool :=
+  @FQ.R.casesOn (fun _ => Bool) r
+    (fun a b => f (.le a b))
+    (fun a b => f (.lt a b))
+    (fun a b => f (.ge a b))
+    (fun a b => f (.gt a b))
+    (fun a b => f (.eq a b))
+private def epDiff (x y : Nat) : Nat :=
+  Nat.add (Nat.sub x y) (Nat.sub y x)
+private def epAdd (a b : EP3) : EP3 :=
+  @EP3.casesOn (fun _ => EP3) a fun ap an ar =>
+  @EP3.casesOn (fun _ => EP3) b fun bp bn br =>
+    ⟨Nat.add ap bp, Nat.add an bn, Nat.add ar br⟩
+private def epSub (a b : EP3) : EP3 :=
+  @EP3.casesOn (fun _ => EP3) a fun ap an ar =>
+  @EP3.casesOn (fun _ => EP3) b fun bp bn br =>
+    ⟨Nat.add ap bn, Nat.add an bp, Nat.add ar br⟩
+private def epMul (c : Int) (a : EP3) : EP3 :=
+  @Int.casesOn (fun _ => EP3) c
+    (fun k => @EP3.casesOn (fun _ => EP3) a fun ap an ar => ⟨Nat.mul k ap, Nat.mul k an, Nat.mul k ar⟩)
+    (fun k => let m := Nat.add k 1; @EP3.casesOn (fun _ => EP3) a fun ap an ar => ⟨Nat.mul m an, Nat.mul m ap, Nat.mul m ar⟩)
+private def epEncE : FQ.E -> EP3 :=
+  @FQ.E.rec (fun _ => EP3)
+    (fun i => ⟨Nat.shiftLeft 1 (Nat.mul (Nat.add i 1) 48), 0, 1⟩)
+    (fun c => @Int.casesOn (fun _ => EP3) c
+      (fun k => ⟨k, 0, k⟩)
+      (fun k => let m := Nat.add k 1; ⟨0, m, m⟩))
+    (fun _ _ ia ib => epAdd ia ib)
+    (fun _ _ ia ib => epSub ia ib)
+    (fun c _ ia => epMul c ia)
+    (fun _ c ia => epMul c ia)
+    (fun _ ia => @EP3.casesOn (fun _ => EP3) ia fun ap an ar => ⟨an, ap, ar⟩)
+private def epAdd1 (a : EP3) : EP3 :=
+  @EP3.casesOn (fun _ => EP3) a fun ap an ar => ⟨Nat.add ap 1, an, Nat.add ar 1⟩
+private def epEncR (r : FQ.R) : EP3 :=
+  @FQ.R.casesOn (fun _ => EP3) r
+    (fun a b => epSub (epEncE a) (epEncE b))
+    (fun a b => epAdd1 (epSub (epEncE a) (epEncE b)))
+    (fun a b => epSub (epEncE b) (epEncE a))
+    (fun a b => epAdd1 (epSub (epEncE b) (epEncE a)))
+    (fun a b => epSub (epEncE a) (epEncE b))
+private def epGetR (rs : List FQ.R) : Nat -> FQ.R :=
+  @List.rec FQ.R (fun _ => Nat -> FQ.R) (fun _ => .le (.k 0) (.k 0))
+    (fun r _ ih i => @Nat.casesOn (fun _ => FQ.R) i r (fun j => ih j)) rs
+private def epLim : Nat := Nat.sub (Nat.shiftLeft 1 48) 1
+private def epPeel1W (p n cp cn col : Nat) : Nat :=
+  let sh := Nat.mul col 48
+  Nat.div
+    (epDiff (Nat.land (Nat.shiftRight p sh) epLim) (Nat.land (Nat.shiftRight n sh) epLim))
+    (epDiff (Nat.land (Nat.shiftRight cp sh) epLim) (Nat.land (Nat.shiftRight cn sh) epLim))
+private def epPeel2W (p n p1 n1 p2 n2 c1 c2 : Nat) : Nat × Nat :=
+  let s1 := Nat.mul c1 48
+  let s2 := Nat.mul c2 48
+  let p11 := Nat.land (Nat.shiftRight p1 s1) epLim
+  let n11 := Nat.land (Nat.shiftRight n1 s1) epLim
+  let p12 := Nat.land (Nat.shiftRight p2 s1) epLim
+  let n12 := Nat.land (Nat.shiftRight n2 s1) epLim
+  let p21 := Nat.land (Nat.shiftRight p1 s2) epLim
+  let n21 := Nat.land (Nat.shiftRight n1 s2) epLim
+  let p22 := Nat.land (Nat.shiftRight p2 s2) epLim
+  let n22 := Nat.land (Nat.shiftRight n2 s2) epLim
+  let bp1 := Nat.land (Nat.shiftRight n s1) epLim
+  let bn1 := Nat.land (Nat.shiftRight p s1) epLim
+  let bp2 := Nat.land (Nat.shiftRight n s2) epLim
+  let bn2 := Nat.land (Nat.shiftRight p s2) epLim
+  let dP := Nat.add (Nat.add (Nat.mul p11 p22) (Nat.mul n11 n22))
+                    (Nat.add (Nat.mul p12 n21) (Nat.mul n12 p21))
+  let dN := Nat.add (Nat.add (Nat.mul p11 n22) (Nat.mul n11 p22))
+                    (Nat.add (Nat.mul p12 p21) (Nat.mul n12 n21))
+  let det := epDiff dP dN
+  let u1P := Nat.add (Nat.add (Nat.mul bp1 p22) (Nat.mul bn1 n22))
+                     (Nat.add (Nat.mul p12 bn2) (Nat.mul n12 bp2))
+  let u1N := Nat.add (Nat.add (Nat.mul bp1 n22) (Nat.mul bn1 p22))
+                     (Nat.add (Nat.mul p12 bp2) (Nat.mul n12 bn2))
+  let u2P := Nat.add (Nat.add (Nat.mul p11 bp2) (Nat.mul n11 bn2))
+                     (Nat.add (Nat.mul bp1 n21) (Nat.mul bn1 p21))
+  let u2N := Nat.add (Nat.add (Nat.mul p11 bn2) (Nat.mul n11 bp2))
+                     (Nat.add (Nat.mul bp1 p21) (Nat.mul bn1 n21))
+  (Nat.div (epDiff u1P u1N) det, Nat.div (epDiff u2P u2N) det)
+private def epOkAcc (p n r : Nat) : Bool :=
+  Nat.ble (Nat.add n 1) p && Nat.ble (Nat.add r p) (Nat.add n epLim)
+private def epRunPeels (rs : List FQ.R) : Nat -> Nat -> Nat -> Nat -> Nat -> Bool :=
+  @Nat.rec (fun _ => Nat -> Nat -> Nat -> Nat -> Bool)
+    (fun p n r _ => epOkAcc p n r)
+    (fun _ ih p n r u =>
+      @Bool.casesOn (fun _ => Bool) (Nat.beq (Nat.land u 1) 0)
+        (epForce (Nat.land (Nat.shiftRight u 1) 31) fun i1 =>
+         epForce (Nat.land (Nat.shiftRight u 6) 31) fun i2 =>
+         epForce (Nat.land (Nat.shiftRight u 11) 31) fun c1 =>
+         epForce (Nat.land (Nat.shiftRight u 16) 31) fun c2 =>
+         epForce (Nat.shiftRight u 21) fun u' =>
+         epRowK (epGetR rs i1) fun row1 =>
+         epRowK (epGetR rs i2) fun row2 =>
+         @EP3.casesOn (fun _ => Bool) (epEncR row1) fun p1 n1 r1 =>
+         @EP3.casesOn (fun _ => Bool) (epEncR row2) fun p2 n2 r2 =>
+         let ww := epPeel2W p n p1 n1 p2 n2 c1 c2
+         epForce ww.1 fun w1 =>
+         epForce ww.2 fun w2 =>
+         epForce (Nat.add (Nat.add p (Nat.mul w1 p1)) (Nat.mul w2 p2)) fun p' =>
+         epForce (Nat.add (Nat.add n (Nat.mul w1 n1)) (Nat.mul w2 n2)) fun n' =>
+         epForce (Nat.add (Nat.add r (Nat.mul w1 r1)) (Nat.mul w2 r2)) fun r' =>
+         ih p' n' r' u')
+        (epForce (Nat.land (Nat.shiftRight u 1) 31) fun idx =>
+         epForce (Nat.land (Nat.shiftRight u 6) 31) fun col =>
+         epForce (Nat.shiftRight u 11) fun u' =>
+         epRowK (epGetR rs idx) fun row =>
+         @EP3.casesOn (fun _ => Bool) (epEncR row) fun cp cn cr =>
+         epForce (epPeel1W p n cp cn col) fun w =>
+         epForce (Nat.add p (Nat.mul w cp)) fun p' =>
+         epForce (Nat.add n (Nat.mul w cn)) fun n' =>
+         epForce (Nat.add r (Nat.mul w cr)) fun r' =>
+         ih p' n' r' u'))
+private def epRunSeeds (rs : List FQ.R) (np : Nat) : Nat -> Nat -> Nat -> Nat -> Nat -> Bool :=
+  @Nat.rec (fun _ => Nat -> Nat -> Nat -> Nat -> Bool)
+    (fun p n r u => epRunPeels rs np p n r u)
+    (fun _ ih p n r u =>
+      epForce (Nat.land u 31) fun idx =>
+      epForce (Nat.shiftRight u 5) fun u1 =>
+      epRowK (epGetR rs idx) fun row =>
+      @EP3.casesOn (fun _ => Bool) (epEncR row) fun cp cn cr =>
+      @Bool.casesOn (fun _ => Bool) (Nat.beq (Nat.land u1 1) 1)
+        (epForce (Nat.land (Nat.shiftRight u1 1) 63) fun wb =>
+         epForce (Nat.shiftRight u1 7) fun u2 =>
+         epForce (Nat.add (Nat.land u2 (Nat.sub (Nat.shiftLeft 1 wb) 1)) 1) fun w =>
+         epForce (Nat.add p (Nat.mul w cp)) fun p' =>
+         epForce (Nat.add n (Nat.mul w cn)) fun n' =>
+         epForce (Nat.add r (Nat.mul w cr)) fun r' =>
+         epForce (Nat.shiftRight u2 wb) fun u' =>
+         ih p' n' r' u')
+        (epForce (Nat.add p cp) fun p' =>
+         epForce (Nat.add n cn) fun n' =>
+         epForce (Nat.add r cr) fun r' =>
+         epForce (Nat.shiftRight u1 1) fun u' =>
+         ih p' n' r' u'))
+private def epCheckOne (arr : V256 FQ.R) (u : Nat) : Bool :=
+  let rs := epDecRows arr u
+  let pcode := epPcode u
+  epForce (Nat.land pcode 7) fun ns =>
+  epForce (Nat.land (Nat.shiftRight pcode 3) 31) fun np =>
+  epForce (Nat.shiftRight pcode 8) fun u0 =>
+  epRunSeeds rs np ns 0 0 0 u0
+private def epCheckAux (f : V64 Nat -> Bool) : List (V64 Nat) -> Bool
+  | [] => true
+  | x :: xs => f x && epCheckAux f xs
+private def epCheckNEL (arr : V256 FQ.R) (c0 : V64 Nat) (rest : List (V64 Nat)) : Bool :=
+  v64A (epCheckOne arr) c0 && epCheckAux (v64A (epCheckOne arr)) rest
+section EPSound
+private def epEvalB (B : Int) : List Int -> Int
+  | [] => 0
+  | c :: cs => c + B * epEvalB B cs
+private def epSumAbs : List Int -> Nat
+  | [] => 0
+  | c :: cs => c.natAbs + epSumAbs cs
+private def epDotZV (env : List Int) : Nat -> List Int -> Int
+  | _, [] => 0
+  | i, c :: cs => c * FQ.get env i + epDotZV env (i + 1) cs
+private def epDotZ (env : List Int) : List Int -> Int
+  | [] => 0
+  | c :: cs => c + epDotZV env 0 cs
+private def epAddL : List Int -> List Int -> List Int
+  | [], ys => ys
+  | xs, [] => xs
+  | x :: xs, y :: ys => (x + y) :: epAddL xs ys
+private def epScaleL (k : Int) : List Int -> List Int
+  | [] => []
+  | x :: xs => (k * x) :: epScaleL k xs
+private def epUnitL : Nat -> List Int
+  | 0 => [1]
+  | n + 1 => 0 :: epUnitL n
+private theorem epForce_eq (x : Nat) (f : Nat -> Bool) : epForce x f = f x := by
+  cases x <;> rfl
+private theorem epRowK_eq (r : FQ.R) (f : FQ.R -> Bool) : epRowK r f = f r := by
+  cases r <;> rfl
+private theorem epEvalB_addL (B : Int) : ∀ xs ys, epEvalB B (epAddL xs ys) = epEvalB B xs + epEvalB B ys
+  | [], ys => by simp [epAddL, epEvalB]
+  | x :: xs, [] => by simp [epAddL, epEvalB]
+  | x :: xs, y :: ys => by simp [epAddL, epEvalB, epEvalB_addL B xs ys]; ring
+private theorem epEvalB_scaleL (B k : Int) : ∀ xs, epEvalB B (epScaleL k xs) = k * epEvalB B xs
+  | [] => by simp [epScaleL, epEvalB]
+  | x :: xs => by simp [epScaleL, epEvalB, epEvalB_scaleL B k xs]; ring
+private theorem epSumAbs_addL : ∀ xs ys, epSumAbs (epAddL xs ys) <= epSumAbs xs + epSumAbs ys
+  | [], ys => by simp [epAddL, epSumAbs]
+  | x :: xs, [] => by simp [epAddL, epSumAbs]
+  | x :: xs, y :: ys => by
+    simp only [epAddL, epSumAbs]
+    have h1 := epSumAbs_addL xs ys
+    have h2 : (x + y).natAbs <= x.natAbs + y.natAbs := Int.natAbs_add_le x y
+    omega
+private theorem epSumAbs_scaleL (k : Int) : ∀ xs, epSumAbs (epScaleL k xs) = k.natAbs * epSumAbs xs
+  | [] => by simp [epScaleL, epSumAbs]
+  | x :: xs => by
+    simp only [epScaleL, epSumAbs, Int.natAbs_mul, epSumAbs_scaleL k xs]
+    rw [Nat.mul_add]
+private theorem epDotZV_addL (env : List Int) : ∀ i xs ys,
+    epDotZV env i (epAddL xs ys) = epDotZV env i xs + epDotZV env i ys
+  | _, [], ys => by simp [epAddL, epDotZV]
+  | _, x :: xs, [] => by simp [epAddL, epDotZV]
+  | i, x :: xs, y :: ys => by simp [epAddL, epDotZV, epDotZV_addL env (i + 1) xs ys]; ring
+private theorem epDotZ_addL (env : List Int) : ∀ xs ys,
+    epDotZ env (epAddL xs ys) = epDotZ env xs + epDotZ env ys
+  | [], ys => by simp [epAddL, epDotZ]
+  | x :: xs, [] => by simp [epAddL, epDotZ]
+  | x :: xs, y :: ys => by simp [epAddL, epDotZ, epDotZV_addL]; ring
+private theorem epDotZV_scaleL (env : List Int) (k : Int) : ∀ i xs,
+    epDotZV env i (epScaleL k xs) = k * epDotZV env i xs
+  | _, [] => by simp [epScaleL, epDotZV]
+  | i, x :: xs => by simp [epScaleL, epDotZV, epDotZV_scaleL env k (i + 1) xs]; ring
+private theorem epDotZ_scaleL (env : List Int) (k : Int) : ∀ xs,
+    epDotZ env (epScaleL k xs) = k * epDotZ env xs
+  | [] => by simp [epScaleL, epDotZ]
+  | x :: xs => by simp [epScaleL, epDotZ, epDotZV_scaleL]; ring
+private theorem epDotZV_unitL (env : List Int) : ∀ i k, epDotZV env i (epUnitL k) = FQ.get env (i + k)
+  | i, 0 => by simp [epUnitL, epDotZV]
+  | i, k + 1 => by
+    simp only [epUnitL, epDotZV, zero_mul, zero_add, epDotZV_unitL env (i + 1) k]
+    congr 1; omega
+private theorem epEvalB_unitL (B : Int) : ∀ n, epEvalB B (epUnitL n) = B ^ n
+  | 0 => by simp [epUnitL, epEvalB]
+  | n + 1 => by simp [epUnitL, epEvalB, epEvalB_unitL B n, pow_succ, mul_comm]
+private theorem epSumAbs_unitL : ∀ n, epSumAbs (epUnitL n) = 1
+  | 0 => rfl
+  | n + 1 => by simp [epUnitL, epSumAbs, epSumAbs_unitL n]
+private theorem epShift1 (k : Nat) :
+    ((Nat.shiftLeft 1 (Nat.mul k 48) : Nat) : Int) = ((Nat.shiftLeft 1 48 : Nat) : Int) ^ k := by
+  have h1 : Nat.shiftLeft 1 (Nat.mul k 48) = 2 ^ (48 * k) := by
+    change 1 <<< (Nat.mul k 48) = 2 ^ (48 * k)
+    rw [Nat.shiftLeft_eq, one_mul, Nat.mul_eq, Nat.mul_comm]
+  have h2 : Nat.shiftLeft 1 48 = 2 ^ 48 := by
+    change 1 <<< 48 = 2 ^ 48
+    rw [Nat.shiftLeft_eq, one_mul]
+  rw [h1, h2, pow_mul]; push_cast; rfl
+private def EPFitsE (env : List Int) (v : Int) (a : EP3) : Prop :=
+  ∃ f : List Int, epDotZ env f = v /\
+    ((a.p : Int) - (a.n : Int)) = epEvalB ((Nat.shiftLeft 1 48 : Nat) : Int) f /\
+    epSumAbs f <= a.r
+private theorem epFitsE_add {env : List Int} {v1 v2 : Int} {a b : EP3}
+    (ha : EPFitsE env v1 a) (hb : EPFitsE env v2 b) : EPFitsE env (v1 + v2) (epAdd a b) := by
+  cases a with | mk ap an ar =>
+  cases b with | mk bp bn br =>
+  rcases ha with ⟨f, hfv, hfe, hfr⟩; rcases hb with ⟨g, hgv, hge, hgr⟩
+  dsimp only at hfe hfr hge hgr
+  refine ⟨epAddL f g, by rw [epDotZ_addL, hfv, hgv], ?_, ?_⟩
+  . dsimp only [epAdd]; rw [epEvalB_addL, <- hfe, <- hge]; simp only [Nat.add_eq]; push_cast; ring
+  . dsimp only [epAdd]; have := epSumAbs_addL f g; simp only [Nat.add_eq]; omega
+private theorem epFitsE_sub {env : List Int} {v1 v2 : Int} {a b : EP3}
+    (ha : EPFitsE env v1 a) (hb : EPFitsE env v2 b) : EPFitsE env (v1 - v2) (epSub a b) := by
+  cases a with | mk ap an ar =>
+  cases b with | mk bp bn br =>
+  rcases ha with ⟨f, hfv, hfe, hfr⟩; rcases hb with ⟨g, hgv, hge, hgr⟩
+  dsimp only at hfe hfr hge hgr
+  refine ⟨epAddL f (epScaleL (-1) g), by rw [epDotZ_addL, epDotZ_scaleL, hfv, hgv]; ring, ?_, ?_⟩
+  . dsimp only [epSub]; rw [epEvalB_addL, epEvalB_scaleL, <- hfe, <- hge]; simp only [Nat.add_eq]; push_cast; ring
+  . dsimp only [epSub]; have h1 := epSumAbs_addL f (epScaleL (-1) g); have h2 := epSumAbs_scaleL (-1) g
+    simp only [Nat.add_eq] at h1 ⊢; simp at h2; omega
+private theorem epFitsE_mul {env : List Int} (c : Int) {v : Int} {a : EP3}
+    (ha : EPFitsE env v a) : EPFitsE env (c * v) (epMul c a) := by
+  cases a; rcases ha with ⟨f, hfv, hfe, hfr⟩
+  refine ⟨epScaleL c f, by rw [epDotZ_scaleL, hfv], ?_, ?_⟩
+  . rw [epEvalB_scaleL, <- hfe]; cases c with
+    | ofNat k => simp only [epMul, Int.ofNat_eq_natCast, Nat.mul_eq]; push_cast; ring
+    | negSucc k => simp only [epMul, Int.negSucc_eq, Nat.add_eq, Nat.mul_eq]; push_cast; ring
+  . rw [epSumAbs_scaleL]; cases c with
+    | ofNat k => exact Nat.mul_le_mul_left k hfr
+    | negSucc k => exact Nat.mul_le_mul_left (k + 1) hfr
+private theorem epEncE_fits (env : List Int) : ∀ e : FQ.E, EPFitsE env (FQ.den env e) (epEncE e)
+  | .v i => by
+    refine ⟨epUnitL (i + 1), ?_, ?_, by rw [epSumAbs_unitL]; exact le_refl _⟩
+    . simp [epUnitL, epDotZ, epDotZV_unitL, FQ.den]
+    . simp only [epEncE, Nat.cast_zero, sub_zero, epEvalB_unitL]; exact epShift1 (i + 1)
+  | .k c => by
+    refine ⟨[c], by simp [epDotZ, epDotZV, FQ.den], ?_, ?_⟩
+    . cases c with
+      | ofNat k => simp [epEncE, epEvalB]
+      | negSucc k => simp [epEncE, epEvalB, Int.negSucc_eq, Nat.add_eq]
+    . cases c with
+      | ofNat k => simp [epEncE, epSumAbs]
+      | negSucc k => simp [epEncE, epSumAbs, Nat.add_eq]
+  | .add a b => epFitsE_add (epEncE_fits env a) (epEncE_fits env b)
+  | .sub a b => epFitsE_sub (epEncE_fits env a) (epEncE_fits env b)
+  | .mul c a => epFitsE_mul c (epEncE_fits env a)
+  | .mulr a c => by
+    have h := epFitsE_mul c (epEncE_fits env a)
+    simpa [FQ.den, mul_comm, epEncE] using h
+  | .neg a => by
+    rcases epEncE_fits env a with ⟨f, hfv, hfe, hfr⟩
+    have hneg : epEncE (.neg a) = ⟨(epEncE a).n, (epEncE a).p, (epEncE a).r⟩ := by
+      change (@EP3.casesOn (fun _ => EP3) (epEncE a) fun ap an ar => ⟨an, ap, ar⟩) = _
+      cases epEncE a; rfl
+    refine ⟨epScaleL (-1) f, by rw [epDotZ_scaleL, hfv]; simp [FQ.den], ?_, ?_⟩
+    . rw [hneg]; dsimp only; rw [epEvalB_scaleL, <- hfe]; ring
+    . rw [hneg]; dsimp only; rw [epSumAbs_scaleL]; simpa using hfr
+private def EPFitsR (env : List Int) (p n r : Nat) : Prop :=
+  ∃ f : List Int, epDotZ env f <= 0 /\
+    ((p : Int) - (n : Int)) = epEvalB ((Nat.shiftLeft 1 48 : Nat) : Int) f /\
+    epSumAbs f <= r
+private theorem epFitsR_zero (env : List Int) : EPFitsR env 0 0 0 :=
+  ⟨[], by simp [epDotZ], by simp [epEvalB], by simp [epSumAbs]⟩
+private theorem epFitsR_add1 {env : List Int} {v : Int} {a : EP3}
+    (ha : EPFitsE env v a) (hv : v + 1 <= 0) :
+    EPFitsR env (epAdd1 a).p (epAdd1 a).n (epAdd1 a).r := by
+  cases a with | mk ap an ar =>
+  rcases ha with ⟨f, hfv, hfe, hfr⟩
+  dsimp only at hfe hfr
+  refine ⟨epAddL f [1], by rw [epDotZ_addL, hfv]; simp [epDotZ, epDotZV]; omega, ?_, ?_⟩
+  . dsimp only [epAdd1]; rw [epEvalB_addL, <- hfe]; simp only [epEvalB, mul_zero, add_zero, Nat.add_eq]; push_cast; ring
+  . dsimp only [epAdd1]; have := epSumAbs_addL f [1]; simp only [epSumAbs, add_zero, Nat.add_eq] at this ⊢; omega
+private theorem epEncR_fits {env : List Int} {r : FQ.R} (hr : FQ.rden env r) :
+    EPFitsR env (epEncR r).p (epEncR r).n (epEncR r).r := by
+  cases r with
+  | le a b =>
+    rcases epFitsE_sub (epEncE_fits env a) (epEncE_fits env b) with ⟨f, hfv, hfe, hfr⟩
+    have : FQ.den env a <= FQ.den env b := hr
+    exact ⟨f, by omega, hfe, hfr⟩
+  | lt a b =>
+    have : FQ.den env a < FQ.den env b := hr
+    exact epFitsR_add1 (epFitsE_sub (epEncE_fits env a) (epEncE_fits env b)) (by omega)
+  | ge a b =>
+    rcases epFitsE_sub (epEncE_fits env b) (epEncE_fits env a) with ⟨f, hfv, hfe, hfr⟩
+    have : FQ.den env a >= FQ.den env b := hr
+    exact ⟨f, by omega, hfe, hfr⟩
+  | gt a b =>
+    have : FQ.den env a > FQ.den env b := hr
+    exact epFitsR_add1 (epFitsE_sub (epEncE_fits env b) (epEncE_fits env a)) (by omega)
+  | eq a b =>
+    rcases epFitsE_sub (epEncE_fits env a) (epEncE_fits env b) with ⟨f, hfv, hfe, hfr⟩
+    have : FQ.den env a = FQ.den env b := hr
+    exact ⟨f, by omega, hfe, hfr⟩
+private theorem epFitsR_step {env : List Int} {p n r cp cn cr : Nat}
+    (w : Nat) (ha : EPFitsR env p n r) (hc : EPFitsR env cp cn cr) :
+    EPFitsR env (Nat.add p (Nat.mul w cp)) (Nat.add n (Nat.mul w cn)) (Nat.add r (Nat.mul w cr)) := by
+  rcases ha with ⟨f, hf, hfe, hfr⟩; rcases hc with ⟨g, hg, hge, hgr⟩
+  refine ⟨epAddL f (epScaleL (w : Int) g), ?_, ?_, ?_⟩
+  . rw [epDotZ_addL, epDotZ_scaleL]
+    have : (w : Int) * epDotZ env g <= 0 := mul_nonpos_of_nonneg_of_nonpos (Int.natCast_nonneg w) hg
+    omega
+  . rw [epEvalB_addL, epEvalB_scaleL, <- hfe, <- hge]; simp only [Nat.add_eq, Nat.mul_eq]; push_cast; ring
+  . have h1 := epSumAbs_addL f (epScaleL (w : Int) g)
+    have h2 := epSumAbs_scaleL (w : Int) g
+    rw [Int.natAbs_natCast] at h2
+    have h3 : w * epSumAbs g <= w * cr := Nat.mul_le_mul_left w hgr
+    simp only [Nat.add_eq, Nat.mul_eq]; omega
+private theorem epGetR_holds {env : List Int} : ∀ (rs : List FQ.R) (i : Nat),
+    FQ.All env rs -> FQ.rden env (epGetR rs i)
+  | [], _, _ => le_refl 0
+  | r :: rs, 0, ⟨hr, _⟩ => hr
+  | _ :: rs, i + 1, ⟨_, hrs⟩ => epGetR_holds rs i hrs
+private theorem epEvalB_eq_zero {B : Int} (hB : 0 < B) : ∀ (cs : List Int),
+    (epSumAbs cs : Int) < B -> epEvalB B cs = 0 -> ∀ c ∈ cs, c = 0
+  | [], _, _, _, hm => nomatch hm
+  | c :: rest, hsum, heq, x, hx => by
+    simp only [epSumAbs, epEvalB, Nat.cast_add] at hsum heq
+    have hr0 : epEvalB B rest = 0 := by
+      by_contra hne
+      rcases lt_or_gt_of_ne hne with hlt | hgt
+      . have hle : epEvalB B rest <= -1 := by omega
+        have hm1 : B * epEvalB B rest <= -B := by nlinarith
+        have hc : c <= (c.natAbs : Int) := Int.le_natAbs; omega
+      . have hge : 1 <= epEvalB B rest := by omega
+        have hm1 : B <= B * epEvalB B rest := by nlinarith
+        have hc : -(c.natAbs : Int) <= c := by omega
+        omega
+    have hc0 : c = 0 := by rw [hr0, mul_zero, add_zero] at heq; exact heq
+    rcases List.mem_cons.mp hx with rfl | hmem
+    . exact hc0
+    . exact epEvalB_eq_zero hB rest (by omega) hr0 x hmem
+private theorem epDotZV_zero (env : List Int) : ∀ i cs, (∀ c ∈ cs, c = 0) -> epDotZV env i cs = 0
+  | _, [], _ => rfl
+  | i, c :: cs, h => by
+    have hc0 : c = 0 := h c (List.mem_cons_self ..)
+    rw [epDotZV, hc0, zero_mul, zero_add, epDotZV_zero env (i + 1) cs (fun x hx => h x (List.mem_cons_of_mem c hx))]
+private theorem epOkAcc_false {env : List Int} {p n r : Nat}
+    (ha : EPFitsR env p n r) (hok : epOkAcc p n r = true) : False := by
+  unfold epOkAcc epLim at hok
+  simp only [Bool.and_eq_true, Nat.ble_eq, Nat.add_eq] at hok
+  have hB_eq : (Nat.shiftLeft 1 48 : Nat) = 2 ^ 48 := by
+    change 1 <<< 48 = 2 ^ 48
+    rw [Nat.shiftLeft_eq, one_mul]
+  have hB_pos : (0 : Int) < ((Nat.shiftLeft 1 48 : Nat) : Int) := by rw [hB_eq]; positivity
+  have hlim_eq : ((Nat.sub (Nat.shiftLeft 1 48) 1 : Nat) : Int) = ((Nat.shiftLeft 1 48 : Nat) : Int) - 1 := by
+    have h1 : 1 <= Nat.shiftLeft 1 48 := by rw [hB_eq]; exact Nat.one_le_two_pow
+    change (((Nat.shiftLeft 1 48) - 1 : Nat) : Int) = _; rw [Nat.cast_sub h1]; simp
+  rcases ha with ⟨f, hfle, hfe, hfr⟩
+  cases f with
+  | nil => simp [epEvalB] at hfe; omega
+  | cons c0 rest =>
+    simp only [epEvalB, epSumAbs, epDotZ] at hfle hfe hfr
+    have hr0 : epEvalB ((Nat.shiftLeft 1 48 : Nat) : Int) rest = 0 := by
+      by_contra hne
+      rcases lt_or_gt_of_ne hne with hlt | hgt
+      . have hle : epEvalB ((Nat.shiftLeft 1 48 : Nat) : Int) rest <= -1 := by omega
+        have hm1 : ((Nat.shiftLeft 1 48 : Nat) : Int) * epEvalB ((Nat.shiftLeft 1 48 : Nat) : Int) rest <= -((Nat.shiftLeft 1 48 : Nat) : Int) := by nlinarith
+        have hc : c0 <= (c0.natAbs : Int) := Int.le_natAbs; omega
+      . have hge : 1 <= epEvalB ((Nat.shiftLeft 1 48 : Nat) : Int) rest := by omega
+        have hm1 : ((Nat.shiftLeft 1 48 : Nat) : Int) <= ((Nat.shiftLeft 1 48 : Nat) : Int) * epEvalB ((Nat.shiftLeft 1 48 : Nat) : Int) rest := by nlinarith
+        have hc : -(c0.natAbs : Int) <= c0 := by omega
+        omega
+    have hall0 := epEvalB_eq_zero hB_pos rest (by omega) hr0
+    have hdz0 := epDotZV_zero env 0 rest hall0
+    rw [hr0, mul_zero, add_zero] at hfe; rw [hdz0, add_zero] at hfle; omega
+private theorem epRunPeels_succ (rs : List FQ.R) (k p n r u : Nat) :
+    epRunPeels rs (k + 1) p n r u =
+      @Bool.casesOn (fun _ => Bool) (Nat.beq (Nat.land u 1) 0)
+        (epForce (Nat.land (Nat.shiftRight u 1) 31) fun i1 =>
+         epForce (Nat.land (Nat.shiftRight u 6) 31) fun i2 =>
+         epForce (Nat.land (Nat.shiftRight u 11) 31) fun c1 =>
+         epForce (Nat.land (Nat.shiftRight u 16) 31) fun c2 =>
+         epForce (Nat.shiftRight u 21) fun u' =>
+         epRowK (epGetR rs i1) fun row1 =>
+         epRowK (epGetR rs i2) fun row2 =>
+         @EP3.casesOn (fun _ => Bool) (epEncR row1) fun p1 n1 r1 =>
+         @EP3.casesOn (fun _ => Bool) (epEncR row2) fun p2 n2 r2 =>
+         let ww := epPeel2W p n p1 n1 p2 n2 c1 c2
+         epForce ww.1 fun w1 =>
+         epForce ww.2 fun w2 =>
+         epForce (Nat.add (Nat.add p (Nat.mul w1 p1)) (Nat.mul w2 p2)) fun p' =>
+         epForce (Nat.add (Nat.add n (Nat.mul w1 n1)) (Nat.mul w2 n2)) fun n' =>
+         epForce (Nat.add (Nat.add r (Nat.mul w1 r1)) (Nat.mul w2 r2)) fun r' =>
+         epRunPeels rs k p' n' r' u')
+        (epForce (Nat.land (Nat.shiftRight u 1) 31) fun idx =>
+         epForce (Nat.land (Nat.shiftRight u 6) 31) fun col =>
+         epForce (Nat.shiftRight u 11) fun u' =>
+         epRowK (epGetR rs idx) fun row =>
+         @EP3.casesOn (fun _ => Bool) (epEncR row) fun cp cn cr =>
+         epForce (epPeel1W p n cp cn col) fun w =>
+         epForce (Nat.add p (Nat.mul w cp)) fun p' =>
+         epForce (Nat.add n (Nat.mul w cn)) fun n' =>
+         epForce (Nat.add r (Nat.mul w cr)) fun r' =>
+         epRunPeels rs k p' n' r' u') := rfl
+private theorem epRunPeels_false {env : List Int} {rs : List FQ.R} (hrs : FQ.All env rs) :
+    ∀ (k p n r u : Nat), EPFitsR env p n r -> epRunPeels rs k p n r u = true -> False
+  | 0, p, n, r, _, ha, hok => epOkAcc_false ha hok
+  | k + 1, p, n, r, u, ha, hok => by
+    rw [epRunPeels_succ] at hok
+    simp only [epForce_eq, epRowK_eq] at hok
+    cases ht : Nat.beq (Nat.land u 1) 0 with
+    | true =>
+      rw [ht] at hok; dsimp only at hok
+      have hc := epEncR_fits (epGetR_holds rs (Nat.land (Nat.shiftRight u 1) 31) hrs)
+      cases hq : epEncR (epGetR rs (Nat.land (Nat.shiftRight u 1) 31)) with | mk cp cn cr =>
+      simp only [hq] at hok hc
+      exact epRunPeels_false hrs k _ _ _ _ (epFitsR_step _ ha hc) hok
+    | false =>
+      rw [ht] at hok; dsimp only at hok
+      have hc1 := epEncR_fits (epGetR_holds rs (Nat.land (Nat.shiftRight u 1) 31) hrs)
+      have hc2 := epEncR_fits (epGetR_holds rs (Nat.land (Nat.shiftRight u 6) 31) hrs)
+      cases hq1 : epEncR (epGetR rs (Nat.land (Nat.shiftRight u 1) 31)) with | mk p1 n1 r1 =>
+      cases hq2 : epEncR (epGetR rs (Nat.land (Nat.shiftRight u 6) 31)) with | mk p2 n2 r2 =>
+      simp only [hq1, hq2] at hok hc1 hc2
+      exact epRunPeels_false hrs k _ _ _ _ (epFitsR_step _ (epFitsR_step _ ha hc1) hc2) hok
+private theorem epRunSeeds_succ (rs : List FQ.R) (np k p n r u : Nat) :
+    epRunSeeds rs np (k + 1) p n r u =
+      (epForce (Nat.land u 31) fun idx =>
+       epForce (Nat.shiftRight u 5) fun u1 =>
+       epRowK (epGetR rs idx) fun row =>
+       @EP3.casesOn (fun _ => Bool) (epEncR row) fun cp cn cr =>
+       @Bool.casesOn (fun _ => Bool) (Nat.beq (Nat.land u1 1) 1)
+         (epForce (Nat.land (Nat.shiftRight u1 1) 63) fun wb =>
+          epForce (Nat.shiftRight u1 7) fun u2 =>
+          epForce (Nat.add (Nat.land u2 (Nat.sub (Nat.shiftLeft 1 wb) 1)) 1) fun w =>
+          epForce (Nat.add p (Nat.mul w cp)) fun p' =>
+          epForce (Nat.add n (Nat.mul w cn)) fun n' =>
+          epForce (Nat.add r (Nat.mul w cr)) fun r' =>
+          epForce (Nat.shiftRight u2 wb) fun u' =>
+          epRunSeeds rs np k p' n' r' u')
+         (epForce (Nat.add p cp) fun p' =>
+          epForce (Nat.add n cn) fun n' =>
+          epForce (Nat.add r cr) fun r' =>
+          epForce (Nat.shiftRight u1 1) fun u' =>
+          epRunSeeds rs np k p' n' r' u')) := rfl
+private theorem epRunSeeds_false {env : List Int} {rs : List FQ.R} {np : Nat} (hrs : FQ.All env rs) :
+    ∀ (k p n r u : Nat), EPFitsR env p n r -> epRunSeeds rs np k p n r u = true -> False
+  | 0, p, n, r, u, ha, hok => epRunPeels_false hrs np p n r u ha hok
+  | k + 1, p, n, r, u, ha, hok => by
+    rw [epRunSeeds_succ] at hok
+    simp only [epForce_eq, epRowK_eq] at hok
+    have hc := epEncR_fits (epGetR_holds rs (Nat.land u 31) hrs)
+    cases hq : epEncR (epGetR rs (Nat.land u 31)) with | mk cp cn cr =>
+    simp only [hq] at hok hc
+    cases ht : Nat.beq (Nat.land (Nat.shiftRight u 5) 1) 1 with
+    | true =>
+      rw [ht] at hok; dsimp only at hok
+      have h1 := epFitsR_step 1 ha hc
+      simp only [Nat.mul_eq, one_mul] at h1
+      exact epRunSeeds_false hrs k _ _ _ _ h1 hok
+    | false =>
+      rw [ht] at hok; dsimp only at hok
+      exact epRunSeeds_false hrs k _ _ _ _ (epFitsR_step _ ha hc) hok
+private theorem epCheckOne_false {env : List Int} {arr : V256 FQ.R} {u : Nat}
+    (hok : epCheckOne arr u = true) (hrs : FQ.All env (epDecRows arr u)) : False := by
+  unfold epCheckOne at hok; simp only [epForce_eq] at hok
+  exact epRunSeeds_false hrs _ 0 0 0 _ (epFitsR_zero env) hok
+private theorem v4A_g {α : Type} {f : α -> Bool} {v : V4 α}
+    (h : v4A f v = true) (k : Nat) : f (v4G v k) = true := by
+  simp only [v4A, Bool.and_eq_true] at h
+  rcases k with _ | _ | _ | _ | _
+  . exact h.1.1.1
+  . exact h.1.1.2
+  . exact h.1.2
+  . exact h.2
+  . exact h.2
+private theorem v64A_g {α : Type} {f : α -> Bool} {v : V64 α}
+    (h : v64A f v = true) (k : Nat) : f (v64G v k) = true :=
+  v4A_g (v4A_g (v4A_g h _) _) _
+private theorem epCheckAux_g {f : V64 Nat -> Bool} {c0 : V64 Nat} (h0 : f c0 = true) :
+    ∀ (xs : List (V64 Nat)) (k : Nat), epCheckAux f xs = true -> f (epNELGAux c0 xs k) = true
+  | [], _, _ => h0
+  | x :: xs, 0, h => (Bool.and_eq_true _ _ |>.mp h).1
+  | _ :: xs, k + 1, h => epCheckAux_g h0 xs k ((Bool.and_eq_true _ _ |>.mp h).2)
+private theorem epCheckNEL_g (arr : V256 FQ.R) (c0 : V64 Nat) (rest : List (V64 Nat))
+    (h : epCheckNEL arr c0 rest = true) (i : Nat) :
+    epCheckOne arr (epGetC c0 rest i) = true := by
+  have ⟨h0, hr⟩ := Bool.and_eq_true _ _ |>.mp h
+  apply v64A_g
+  cases Nat.shiftRight i 6 with
+  | zero => exact h0
+  | succ j => exact epCheckAux_g h0 rest j hr
+private theorem epRefute (env : List Int) (arr : V256 FQ.R) (c0 : V64 Nat) (rest : List (V64 Nat))
+    (hok : epCheckNEL arr c0 rest = true) (i : Nat) (hrs : FQ.All env (epDecRows arr (epGetC c0 rest i))) : False :=
+  epCheckOne_false (epCheckNEL_g arr c0 rest hok i) hrs
+end EPSound
+end EvenPeel77
+private def epQArrp0 : V64 (FQ.R) := ⟨⟨⟨(.le (.k 0) (.v 10)),(.le (.k 0) (.add (.sub (.v 8) (.v 10)) (.k 32))),(.le (.k 0) (.add (.neg (.v 8)) (.mul 64 (.v 15)))),(.le (.k 0) (.sub (.neg (.v 15)) (.k 1)))⟩,⟨(.le (.k 0) (.v 0)),(.le (.k 0) (.sub (.v 0) (.v 1))),(.le (.k 0) (.add (.v 0) (.v 3))),(.le (.k 0) (.v 4))⟩,⟨(.le (.k 0) (.sub (.add (.sub (.sub (.mul 3 (.v 0)) (.v 1)) (.mul 4 (.v 2))) (.mul 2 (.v 3))) (.v 6))),(.le (.k 0) (.add (.v 0) (.v 11))),(.le (.k 0) (.sub (.v 8) (.mul 64 (.v 15)))),(.le (.k 0) (.v 12))⟩,⟨(.le (.k 0) (.neg (.v 10))),(.le (.k 0) (.sub (.sub (.add (.v 0) (.v 4)) (.v 5)) (.v 6))),(.le (.k 0) (.neg (.v 2))),(.le (.k 0) (.v 15))⟩⟩,⟨⟨(.le (.k 0) (.neg (.v 14))),(.lt (.sub (.add (.add (.sub (.add (.sub (.sub (.add (.add (.sub (.sub (.mul 100000000 (.v 0)) (.mul 41852423 (.v 1))) (.mul 73778485 (.v 2))) (.mul 30609576 (.v 3))) (.mul 18914689 (.v 4))) (.mul 9897803 (.v 5))) (.mul 22842762 (.v 6))) (.mul 6800069 (.v 8))) (.mul 10492696 (.v 10))) (.mul 10590105 (.v 11))) (.mul 10590105 (.v 12))) (.mul 13776892 (.v 14))) (.k 0)),(.le (.k 0) (.v 2)),(.le (.k 0) (.sub (.v 4) (.v 11)))⟩,⟨(.le (.k 0) (.add (.add (.sub (.v 0) (.v 7)) (.mul 2 (.v 11))) (.k 1))),(.le (.k 0) (.sub (.v 7) (.mul 2 (.v 14)))),(.le (.k 0) (.add (.sub (.add (.neg (.v 3)) (.v 4)) (.v 6)) (.mul 16 (.v 13)))),(.le (.k 0) (.add (.add (.add (.sub (.sub (.v 6) (.v 7)) (.v 10)) (.v 11)) (.v 12)) (.k 1)))⟩,⟨(.le (.k 0) (.sub (.v 14) (.k 1))),(.le (.k 0) (.neg (.v 13))),(.le (.k 0) (.neg (.v 5))),(.le (.k 0) (.sub (.v 5) (.k 1)))⟩,⟨(.le (.k 0) (.sub (.add (.sub (.v 3) (.v 4)) (.v 6)) (.mul 16 (.v 13)))),(.le (.k 0) (.sub (.add (.v 0) (.v 4)) (.v 6))),(.le (.k 0) (.sub (.v 13) (.k 1))),(.le (.k 0) (.sub (.v 2) (.k 1)))⟩⟩,⟨⟨(.le (.k 0) (.add (.neg (.v 2)) (.k 1))),(.le (.k 0) (.add (.neg (.v 7)) (.k 1))),(.le (.k 0) (.sub (.v 4) (.k 2))),(.le (.k 0) (.neg (.v 6)))⟩,⟨(.le (.k 0) (.add (.neg (.v 5)) (.k 1))),(.le (.k 0) (.add (.sub (.v 5) (.v 11)) (.mul 2 (.v 16)))),(.le (.k 0) (.add (.add (.neg (.v 4)) (.v 11)) (.mul 2 (.v 17)))),(.le (.k 0) (.sub (.neg (.v 16)) (.k 1)))⟩,⟨(.le (.k 0) (.neg (.v 17))),(.le (.k 0) (.v 7)),(.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.mul 2 (.v 17)))),(.le (.k 0) (.sub (.v 10) (.k 32)))⟩,⟨(.le (.k 0) (.sub (.v 17) (.k 1))),(.le (.k 0) (.add (.sub (.v 12) (.v 17)) (.k 1))),(.le (.k 0) (.add (.neg (.v 12)) (.mul 2 (.v 18)))),(.le (.k 0) (.add (.neg (.v 18)) (.k 14)))⟩⟩,⟨⟨(.le (.k 0) (.neg (.v 16))),(.le (.k 0) (.sub (.add (.neg (.v 5)) (.v 11)) (.mul 2 (.v 16)))),(.le (.k 0) (.sub (.v 16) (.k 1))),(.le (.k 0) (.add (.neg (.v 18)) (.k 15)))⟩,⟨(.le (.k 0) (.v 5)),(.le (.k 0) (.sub (.v 12) (.mul 2 (.v 18)))),(.le (.k 0) (.sub (.v 18) (.k 15))),(.le (.k 0) (.add (.sub (.neg (.v 0)) (.v 2)) (.v 5)))⟩,⟨(.le (.k 0) (.sub (.v 18) (.k 16))),(.le (.k 0) (.neg (.v 15))),(.le (.k 0) (.add (.neg (.v 8)) (.v 10))),(.le (.k 0) (.sub (.v 15) (.k 1)))⟩,⟨(.le (.k 0) (.v 16)),(.le (.k 0) (.sub (.v 6) (.k 1))),(.le (.k 0) (.add (.neg (.v 14)) (.k 1))),(.le (.k 0) (.sub (.v 14) (.k 2)))⟩⟩⟩
+private def epQArrp1 : V64 (FQ.R) := ⟨⟨⟨(.le (.k 0) (.sub (.v 7) (.k 1))),(.le (.k 0) (.sub (.v 4) (.k 1))),(.le (.k 0) (.sub (.sub (.add (.v 4) (.v 6)) (.v 7)) (.mul 2 (.v 10)))),(.le (.k 0) (.add (.neg (.v 13)) (.k 2)))⟩,⟨(.le (.k 0) (.add (.neg (.v 17)) (.k 13))),(.le (.k 0) (.sub (.v 17) (.k 14))),(.le (.k 0) (.add (.neg (.v 17)) (.k 12))),(.le (.k 0) (.add (.neg (.v 17)) (.k 11)))⟩,⟨(.le (.k 0) (.add (.neg (.v 16)) (.k 1))),(.le (.k 0) (.sub (.v 16) (.k 2))),(.le (.k 0) (.sub (.v 17) (.k 12))),(.le (.k 0) (.add (.neg (.v 18)) (.k 5)))⟩,⟨(.le (.k 0) (.sub (.v 18) (.k 6))),(.le (.k 0) (.v 1)),(.le (.k 0) (.add (.sub (.neg (.v 0)) (.v 2)) (.k 1))),(.le (.k 0) (.sub (.add (.sub (.neg (.v 0)) (.v 4)) (.v 6)) (.k 1)))⟩⟩,⟨⟨(.le (.k 0) (.add (.neg (.v 13)) (.k 1))),(.le (.k 0) (.sub (.v 17) (.k 13))),(.le (.k 0) (.add (.neg (.v 6)) (.k 38))),(.le (.k 0) (.sub (.v 13) (.k 2)))⟩,⟨(.le (.k 0) (.add (.add (.neg (.v 7)) (.mul 2 (.v 14))) (.k 1))),(.le (.k 0) (.add (.add (.sub (.neg (.v 4)) (.v 6)) (.v 7)) (.mul 2 (.v 10)))),(.le (.k 0) (.sub (.v 6) (.k 39))),(.le (.k 0) (.add (.neg (.v 6)) (.k 39)))⟩,⟨(.le (.k 0) (.sub (.v 6) (.k 40))),(.le (.k 0) (.sub (.add (.sub (.v 0) (.mul 4 (.v 2))) (.mul 2 (.v 4))) (.v 6))),(.le (.k 0) (.sub (.v 13) (.k 3))),(.le (.k 0) (.add (.neg (.v 17)) (.k 10)))⟩,⟨(.le (.k 0) (.add (.add (.sub (.sub (.add (.mul 5 (.v 0)) (.mul 4 (.v 4))) (.mul 2 (.v 5))) (.mul 5 (.v 6))) (.mul 4 (.v 10))) (.k 2))),(.le (.k 0) (.add (.neg (.v 18)) (.k 4))),(.le (.k 0) (.sub (.v 18) (.k 5))),(.le (.k 0) (.sub (.v 17) (.k 11)))⟩⟩,⟨⟨(.le (.k 0) (.add (.neg (.v 17)) (.k 31))),(.le (.k 0) (.sub (.v 17) (.k 32))),(.le (.k 0) (.add (.neg (.v 13)) (.k 8))),(.le (.k 0) (.sub (.v 13) (.k 9)))⟩,⟨(.le (.k 0) (.add (.sub (.neg (.v 0)) (.v 5)) (.k 1))),(.lt (.sub (.add (.add (.sub (.add (.sub (.add (.add (.add (.sub (.sub (.mul 100000000 (.v 0)) (.mul 54475607 (.v 1))) (.mul 88502303 (.v 2))) (.mul 32246323 (.v 3))) (.mul 18460210 (.v 4))) (.mul 6443582 (.v 5))) (.mul 19576194 (.v 6))) (.mul 6786479 (.v 8))) (.mul 18236899 (.v 10))) (.mul 18306049 (.v 11))) (.mul 18306049 (.v 12))) (.mul 24351248 (.v 14))) (.k 0)),(.le (.k 0) (.neg (.v 18))),(.le (.k 0) (.neg (.v 0)))⟩,⟨(.le (.k 0) (.sub (.v 0) (.k 1))),(.le (.k 0) (.sub (.v 18) (.k 1))),(.le (.k 0) (.sub (.neg (.v 13)) (.k 1))),(.le (.k 0) (.add (.neg (.v 6)) (.k 1)))⟩,⟨(.le (.k 0) (.v 13)),(.le (.k 0) (.sub (.v 6) (.k 2))),(.le (.k 0) (.add (.neg (.v 17)) (.k 1))),(.le (.k 0) (.sub (.v 17) (.k 2)))⟩⟩,⟨⟨(.le (.k 0) (.add (.neg (.v 18)) (.k 13))),(.le (.k 0) (.add (.neg (.v 18)) (.k 12))),(.le (.k 0) (.sub (.v 18) (.k 13))),(.le (.k 0) (.sub (.v 18) (.k 14)))⟩,⟨(.le (.k 0) (.add (.neg (.v 10)) (.mul 32 (.v 20)))),(.le (.k 0) (.add (.neg (.v 20)) (.k 2))),(.le (.k 0) (.sub (.v 10) (.mul 32 (.v 20)))),(.le (.k 0) (.sub (.v 20) (.k 3)))⟩,⟨(.le (.k 0) (.add (.neg (.v 13)) (.k 7))),(.le (.k 0) (.add (.neg (.v 17)) (.k 32))),(.le (.k 0) (.sub (.v 13) (.k 8))),(.le (.k 0) (.add (.neg (.v 15)) (.k 1)))⟩,⟨(.le (.k 0) (.sub (.v 17) (.k 33))),(.le (.k 0) (.sub (.v 15) (.k 2))),(.le (.k 0) (.sub (.add (.add (.mul 6 (.v 0)) (.mul 4 (.v 3))) (.v 4)) (.mul 2 (.v 6)))),(.le (.k 0) (.neg (.v 9)))⟩⟩⟩
+private def epQArrp2 : V64 (FQ.R) := ⟨⟨⟨(.lt (.sub (.add (.add (.sub (.sub (.add (.sub (.sub (.add (.add (.add (.sub (.mul 100000000 (.v 0)) (.mul 56564734 (.v 1))) (.mul 100000000 (.v 2))) (.mul 44693814 (.v 3))) (.mul 26816288 (.v 4))) (.mul 24520084 (.v 5))) (.mul 34081441 (.v 6))) (.mul 7161387 (.v 8))) (.mul 1245188 (.v 9))) (.mul 10197310 (.v 10))) (.mul 10404842 (.v 11))) (.mul 10404842 (.v 12))) (.mul 20809684 (.v 14))) (.k 0)),(.le (.k 0) (.add (.sub (.mul 2 (.v 0)) (.mul 2 (.v 6))) (.v 7))),(.le (.k 0) (.add (.neg (.v 14)) (.k 2))),(.le (.k 0) (.sub (.v 14) (.k 3)))⟩,⟨(.le (.k 0) (.sub (.v 5) (.v 9))),(.le (.k 0) (.add (.neg (.v 6)) (.k 2))),(.le (.k 0) (.sub (.v 6) (.k 3))),(.le (.k 0) (.add (.neg (.v 18)) (.k 16)))⟩,⟨(.le (.k 0) (.add (.neg (.v 14)) (.k 3))),(.le (.k 0) (.sub (.v 14) (.k 4))),(.le (.k 0) (.sub (.v 18) (.k 17))),(.le (.k 0) (.add (.neg (.v 17)) (.k 30)))⟩,⟨(.le (.k 0) (.add (.neg (.v 17)) (.k 29))),(.le (.k 0) (.sub (.v 17) (.k 30))),(.le (.k 0) (.sub (.v 17) (.k 31))),(.lt (.sub (.add (.add (.sub (.add (.sub (.sub (.add (.add (.sub (.sub (.mul 100000000 (.v 0)) (.mul 48680213 (.v 1))) (.mul 51524029 (.v 2))) (.mul 28583737 (.v 3))) (.mul 16544327 (.v 4))) (.mul 5464633 (.v 5))) (.mul 20516770 (.v 6))) (.mul 6511679 (.v 8))) (.mul 10506138 (.v 10))) (.mul 10572848 (.v 11))) (.mul 10572848 (.v 12))) (.mul 11700076 (.v 14))) (.k 0))⟩⟩,⟨⟨(.le (.k 0) (.add (.neg (.v 16)) (.k 2))),(.le (.k 0) (.sub (.v 16) (.k 3))),(.le (.k 0) (.add (.neg (.v 17)) (.k 9))),(.le (.k 0) (.sub (.v 17) (.k 10)))⟩,⟨(.lt (.sub (.add (.add (.sub (.add (.sub (.sub (.add (.add (.sub (.sub (.mul 100000000 (.v 0)) (.mul 49922026 (.v 1))) (.mul 65455925 (.v 2))) (.mul 30137944 (.v 3))) (.mul 17252157 (.v 4))) (.mul 8740360 (.v 5))) (.mul 22102794 (.v 6))) (.mul 6493428 (.v 8))) (.mul 9592586 (.v 10))) (.mul 9649489 (.v 11))) (.mul 9649489 (.v 12))) (.mul 11859514 (.v 14))) (.k 0)),(.le (.k 0) (.sub (.sub (.mul 2 (.v 3)) (.v 6)) (.k 4))),(.lt (.sub (.add (.add (.sub (.add (.sub (.sub (.add (.add (.sub (.sub (.mul 100000000 (.v 0)) (.mul 51768206 (.v 1))) (.mul 64728014 (.v 2))) (.mul 29585629 (.v 3))) (.mul 17102110 (.v 4))) (.mul 7497531 (.v 5))) (.mul 21547848 (.v 6))) (.mul 6517487 (.v 8))) (.mul 10079672 (.v 10))) (.mul 10099577 (.v 11))) (.mul 10099577 (.v 12))) (.mul 10653042 (.v 14))) (.k 0)),(.le (.k 0) (.sub (.neg (.v 14)) (.k 1)))⟩,⟨(.le (.k 0) (.add (.sub (.add (.v 4) (.v 6)) (.v 7)) (.mul 2 (.v 19)))),(.le (.k 0) (.neg (.v 19))),(.le (.k 0) (.sub (.sub (.v 7) (.v 12)) (.mul 2 (.v 14)))),(.le (.k 0) (.v 14))⟩,⟨(.lt (.add (.sub (.add (.sub (.add (.sub (.add (.add (.add (.sub (.sub (.mul 100000000 (.v 0)) (.mul 67076932 (.v 1))) (.mul 65015083 (.v 2))) (.mul 27532732 (.v 3))) (.mul 16636448 (.v 4))) (.mul 5830820 (.v 5))) (.mul 22467268 (.v 6))) (.mul 7146023 (.v 8))) (.mul 100000000 (.v 9))) (.mul 8536639 (.v 10))) (.mul 38338361 (.v 12))) (.mul 23323278 (.v 14))) (.k 0)),(.le (.k 0) (.add (.add (.neg (.v 4)) (.v 11)) (.mul 4 (.v 18)))),(.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.mul 4 (.v 18)))),(.le (.k 0) (.sub (.add (.sub (.neg (.v 4)) (.v 6)) (.v 7)) (.mul 2 (.v 19))))⟩⟩,⟨⟨(.le (.k 0) (.sub (.v 19) (.k 1))),(.le (.k 0) (.sub (.neg (.v 19)) (.k 1))),(.le (.k 0) (.v 19)),(.le (.k 0) (.v 6))⟩,⟨(.le (.k 0) (.sub (.add (.v 3) (.v 6)) (.k 1))),(.le (.k 0) (.v 10)),(.le (.k 0) (.v 10)),(.le (.k 0) (.v 10))⟩,⟨(.le (.k 0) (.v 10)),(.le (.k 0) (.v 10)),(.le (.k 0) (.v 10)),(.le (.k 0) (.v 10))⟩,⟨(.le (.k 0) (.v 10)),(.le (.k 0) (.v 10)),(.le (.k 0) (.v 10)),(.le (.k 0) (.v 10))⟩⟩,⟨⟨(.le (.k 0) (.v 10)),(.le (.k 0) (.v 10)),(.le (.k 0) (.v 10)),(.le (.k 0) (.v 10))⟩,⟨(.le (.k 0) (.v 10)),(.le (.k 0) (.v 10)),(.le (.k 0) (.v 10)),(.le (.k 0) (.v 10))⟩,⟨(.le (.k 0) (.v 10)),(.le (.k 0) (.v 10)),(.le (.k 0) (.v 10)),(.le (.k 0) (.v 10))⟩,⟨(.le (.k 0) (.v 10)),(.le (.k 0) (.v 10)),(.le (.k 0) (.v 10)),(.le (.k 0) (.v 10))⟩⟩⟩
+private def epQArr : V256 (FQ.R) := ⟨epQArrp0,epQArrp1,epQArrp2,epQArrp0⟩
+private def epQCp0 : V64 Nat := ⟨⟨⟨0x581019224232060402004,_h0,_h1,_h2⟩,⟨0x200821b0711ce14c60c821e541a49cd4169196bea5cb44c94e4223c1e1c1a3a181614382a2826100a090,0x6140121c3e2,_h3,0xc1448609228a34052504e4c4a480e6⟩,⟨0x24f1848b4c48aa0c240c1284039c39104bce5b0931ab60f22258324e562e544a2c2a0228105248240b1,0x10245c304c40a90486ac7616a3cc494e78870801b587f5170b06f4223c4e1c3a5a2e4c4a382a02281052480b1,_h4,_h5⟩,⟨_h6,_h7,_h8,_h9⟩⟩,⟨⟨_ha,_hb,_hc,_hd⟩,⟨_he,_hf,(_x0 _ha 31 0xf0060040000000e00027002004b5166000000009c0cc8f0040c50541c6cb),0x40104368e339c29cc416a356424f30c224ae1ee6961208fd813e50d98d6223c1c3a5a562e4c382a022810480a090⟩,⟨_hg,0x21a080c20a83543acb49e624a308e70870821b104ffea2e2b86e4223c42403a5a2e4c382a022810480a090,_hh,0x45c304c40230d493c5484039a390e2a085b0f3125356a1a0f2228a4e86845a6e544a2c2a02281210480b1⟩,⟨(_x0 (_x0 (_x0 _hh 277 0x1) 222 0x1) 117 0x7461),(_x0 (_x0 (_x0 _hh 277 0x1) 222 0x1) 122 0x63),(_x0 _h4 79 0x310200803137bbc90b60376cb56b864ee5bb2e57966738d72ba0503ec01e5b16c18f0205),0x908d0a63403296945a5c4⟩⟩,⟨⟨_hi,0x392394138610885988420811c476a0849e562c10529c249aa,_hj,0x807b88220f24e58c780aa39621526988458318308294502ac7220a27886aa6e5404622ca80210249b1⟩,⟨0xe50e60501842220b24e59484a0811c4967686849e142c7410529c249ac,0x180f290218c0911398342726034306e4a2a28248,_hk,0x1ca1ca09c308432cc420f4a08124486a030849e562c2a109c249ab⟩,⟨_hl,0xc1458619269a90c00a0f710441e49cb18f015472c42842631222b0727ca27886aa5a6e04622ca8021048252,0x728730280c210d061272c8424f5a0812c4a6763086849e142c2a74109c249ad,0x811e1402242302a3⟩,⟨0xc47b88396a1d873444041206c2a49186498d5a629fd110874e00d4227e86845a564c2c2a02281048240a090,_hm,0x6086f050838929621cac5d0a3c69c0d3a4930c100e688441230222ba1c72b4b8b2845a6e5c4c04382a02680b2,_hn⟩⟩,⟨⟨_ho,_hp,0x41c4a46122f310090829660c2395acc9479cd5840106a1a0f2224e76b2845a4c144a2a0228121048240b1,0x41a49cb28c220608072b151acf324e3106a4208844631ee222c076b8b2845a4c142a021052480a090⟩,⟨0x6186245c621278aa040104e80e43928296c3cc834949ab41230222c4c27876845a5414622c2a281068240a092,(_x0 _hk 62 0x310201e8c13da986dac185879ee62f2533807fbd2c50bd8d22800018028b68f8db783060005),0x6006122342324ec84a124,0x4028835041396390a4c1849c61a2e30c6a0b49ed411ee2ca78201e321c181614622c10680e0a090⟩,⟨0x588f610349e6181822e1883a4d426d416494408400d4be0037b23e304cace5060cc301e1c1a2e5c4c144a2a000c0b2,0x1061264a00c46522f30a29c301623da40d371a81d272c420416522cad05060cc301e32c82e5c4c144a2c2a0010253,0x6b0427b88298449e2a0201cc1c861cc241a49cd496a4120f2ca58301e321c181654142c2a2810689c0b1,_hq⟩,⟨0x6c042288201cd1c8824c330a838949063ce9bcd516b4120f2cad21e321c186a142c2a282610680e9c0b1,0x360211d673444040184610b512620a79cd4b6a2af2e1dcd4ca3c1c3a1816382a02282610689c0af,0x80850ec1848349306908220cc21e534e5a055a09ce2ca1e464442401816142a2810680a08f,0x32d14181494289339a32ca0a47310440b23450ce60663a562e5c4c4a52c⟩⟩⟩
+private def epQCp1 : V64 Nat := ⟨⟨⟨0x46605120c240424ece4a12485,0x3011418249428d359a42cc0a47390542b25e50ce603a562e5c4c4a5248c,0x201968b0c30a30d2104e50e428b079272c89b4d41ee4120f2ca72206c7836321c6a04622c0226100a091,0x10141a4906022a30693052a6934c0ac7416744d27650ce60663a2e5c4c144a745248e⟩,⟨0x1808a4c124b1469a0d216605439c829ec42c23050ce60663a562e5c4c4a2a48d,0x2e3085ac92a2d1909bcd49023cc184200ea10673053a0a102ca5ece6032562e5c4a2c2a02121052240b1,0xc22d4495161874d66a01686108040c7488439e298f720a102cad420ce6066562e5c4a2c02105268240b1,0x1845a49226b34e40c77188498298e78853da0802086a6102cad8d62058661c562e5c54380252680a091⟩,⟨0x22a05660c6306141c49c200ef104590e48a54d86a0f6a0a102cada72206cce60326a044a2c021210240b1,0x171844204a0b2a2d18e9b0d486108040875083396298f7a0a312ca7620ce6066322e5c144a2c74121052240b2,0x5c7bc829832d4491168c74d86a0308401d2208e58a6612102ca30ce606632562e5c4a2c2a022810240b1,_hr⟩,⟨0x5a611270a80c2100e60e438e8116a24a32cf31a9411ee2caded0326e562e542c2a02121052240b0,(_x2 _hr 214 0x300000000003 109 0x460803),0x2d0c232d1718749e2a0201cc1c861d022d4490f29a94120f2ca5878d0326e562e54622c2a021052240b1,0x6105a32d17187146100e60e430ab51244de6a0849e54120f2ca6c78d0326e562e6a622c2a022610240b1⟩⟩,⟨⟨0xc22d6495171884da6a4179033cc184200ea10873053a0a102cace90e032562e5c4a2c2a02105268240b1,0x5c18465a2d310290201cc1c871d022d4494f31a9411ee2cad064326e562e622c2a02261052240b0,0xc20c20b0200e439a2a0c29033ce5ac931aa4dc819f6a0384c12e4cae2326e562e5c2c2a0226105268240b0,(_x2 _hq 284 0x80f 47 0x1036501af186100000600000001011800009c00f8ec9c0c5)⟩,⟨0xc22d04943502910240c200e4398298d39eb5ad2cad4201c6e562e2c021052680c0ae,0x41a49cb20c2454618518ee39e215359a83d8080208696102cad8d67220e6641c6a0462380226680a091,0x611840a5071270803bc41964394295159864d86a0f6a0a102cada7220e664326e6a04622c021068240b1,0x61061056100721cc14e615369a941e4a08196a3dc81a17490b0c0cf4ca762066326e2e5c142c7426105268240b1⟩,⟨0xc230815a2d310290201cc1c871d6a24a7b8831a9411ee2ca3064326e562e622c2a02261068240b0,0xd408451040396390c3992611071272ca9b0d41ed411ee2ca722070321c6e6a042c0212100e9c0b0,0x805186208272c721cb83494166194410d49ec411cd2ca7620326e2e142c7410520e240a08f,0xb8f610630818451840396390e2ad4495168c8352a19ee2cace603032562e4a2c2a02282610240b0⟩,⟨0x5102c0c2100e50e430eb41241927ac829a7411ac2cad030326e562e2c2a02100e240ae,(_x2 _hq 284 0xf 47 0x1036501af1c610000060000000000dc00009c00f8ec9c0c5),0x368212062a0d58ec2d2491078ca3ca738430405075f951f0da8abcb84e6ca723c1c3a5a6e2e4c04382a0228109c0b1,0x3682130883893965204328f30401c66a45624b50cfc958dcb90e4ca761c3a5a6e2e4c142a021210529c0b0⟩⟩,⟨⟨0x100ab0d2104e60e428ab3923190428f21a6411ac2ca3282803e6e562e2c2a02100a08e,0x3202020a3051318344624e803e4a28489c7,0x200d83251818514e434d50eb2d078c911ce10810507b1b9ecd0b8d04ca78723c42403a5a6e2e4c0462382a020a092,0xd80848698341c498b20c93ca100711a8156929621f92b1bac0ee4ca7680403a5a6e2e4c142a0228109c0b0⟩,⟨0x402063091698649829cb40e93942141586148d2608cce8684564c4a2c105248249ae,0x309032d23ace6087082404c23cc49527188354819facb7d0c1ad4ca8ece86845a564c2c2a02105268240b0,0x1270c245e61c540200d6104e68e430eb5124218795381a9412302ca98648c86846e566a4c622c2a0210680a092,0x3923901306108659483a08144476a0ce849e562c1052249aa⟩,⟨0x308b39242063b4549ce10a928c31a83d60802086c5ef2caa6a41c2088845a564c380252680a090,0x807a88220b24c58c760a73902141486144c2ac7220ce86aa042ca80210249ad,0xe48e504e18421a0b24c5908420815449676ce86849e142c741052249ac,0x10e2cc3a4e50840da1044198e48d259853507b1033e2a7e98c80d4ca803e208886845a6e564c2c02100a090⟩,⟨0x118c644a608801e44262346030ce4a2a287,0x120c044c60c809e544624e30ce4a2a28487,0x3da4106522b30a924530ee2d048c1006c082208d3a09ef2caae7c1c7836a2845a54622a02100a090,0x1006122a30a920530eb38e2101486146b2b060ce88864c4a2c1048249ac⟩⟩,⟨⟨0x807b8828c24204a0b222f30e930548ea396218168614702766030ce8886844c144a2c2a741048249b1,0x120c044a60c809e644627e60ce4a2a28487,0x24e1848bcc38a80401a8209cd1c861d69248430f29ab4120f2ca64a286845a6e564c622c2a0210680a091,(_x0 (_x0 (_x0 _hh 277 0x6b1821ac60801) 222 0x1) 117 0x746363)⟩,⟨(_x0 (_x0 (_x0 _hh 277 0x6b1821ac60801) 222 0x1) 117 0x747461),0xc20b8200e339a298b490c3ca32917987490490d5a444396ea78c84f4ca64d086845a6e564c622c2a021052240b1,0x610583211698649c29c201cb1c8515ef2085a8919a94120f2ca7ca278d086845a6e54622c2a0210240b1,0x613dc410b38ea3962142088132091a4c30c6a5033e2a7e98c9ad4ca7ed08886845a6e564c2c2a0210240b0⟩,⟨0x4061082a0e250599268a91d83083504110679cd5a09ef2ca728aaa5a6e54042a02281210480a090,_hs,(_x0 _ho 135 0xb5046258f35f3125554cac2298924c52496000000754d400001d),(_x2 _hp 135 0x4038000000000101e4b49300031a524638000001d 25 0x11241e0914153)⟩,⟨0xc155e59c348e56b2c1a4841c49820082216794d52e2a1f2bc52c08e4caea76b8b2845a6e4ce8142a281210680b1,0x178c255c59c920611d842cf28401069c0d4a4a3107358e5b9b4b0d04ca66ceeec4b2845a5c4cec2c2a021068240b2,0x5c60881aad2ce490751cc10c100308c93ca9bcd43868569f8916f4ca70ceeec4b2846e6aec2c2a022812100b1,_ht⟩⟩⟩
+private def epQCp2 : V64 Nat := ⟨⟨⟨_hu,0x22d182618161023c883c939634a02a0759ce10a6a8200696312caf8f6f44ed0aa5a6e54044a382a0228480b2,(_x2 _ht 227 0x50840316488a30c9280b3c6279edb 53 0x515000000007c00003b),0x3082f080388e68a555c59c9190b3c8325181864906a9cb753c64ce1a304ca78d0eec4b2845a6e4cec622c2a0210240b2⟩,⟨0x304348ec080208e716d306494859e64906a9af189bdb1ff18fc7e0b82d88d6cac6b8b2845a6e4c382a02281210680b0,0xa482b104100308e41468309318534e5a0651ed5ce300201ece1afe1816141210fc0c240af,0xb294a4184a08302b080208308e435230ce68a75ce300d41ecefe2e142c2a0010480c240af,0x118c544c608801e44262603430ce4a2a287⟩,⟨0xce45e61c5182c080184e58e430ab214a41a4a0829a960f30064341ece32fe2e14622c2a002610240b1,0xcd054100308e2152730b1948416498821a7475d2fb02dcd50036d81ece1afe2e14382a0010240af,0x29282c930ee0c20886522c30a69cb408339e290f6840610300d44620781ec8fe181614622c0c9c240b1,0x29082c9282a1928b0c21a62ce7b4200a21dc73c41861610300d84620781ed0c8fe18161462380e240b1⟩,⟨0x292830930610443291698534e5a0200ef10672c521ee6103007a20781e32c8fe181614622c109c240b1,0x5290712605a32d189854a429cb11ef2069c0d40e9398210300416733005060cc301ed032c8fe2e5c4c144a2c2a0010254,0x14b0c2089178cd30c4107620e24e794d496a08020d280a863130058781ec902fe18165414622a28109c240b2,0xc30c20891718714a100e60e4312a5a0d2506a4b51ef4120f30104641e32fe181614622c2610689c240b1⟩⟩,⟨⟨0x60cb226f3507c0828e939821830841102a520e24e32d034631697ec9af50106cc1ed032c8fe2e5c142c2a002610240b2,0xb21490c20890592720a3b0d408339a298650405ce300d4461ec8fe2e142c2a000c9c240af,0x14a41a49c51183058410f2a6e3505a4658401de74043061631300d846d21ed0c8fe186a14382a28260e240b2,0xa58610448389423119861c821e54de6a4b50401e020ce68a6652300607ad21e32c8fe186a144a2c2a28109c240b3⟩,⟨0x184110cd4626205204039c390e3a98414f320f2529c0d516b4125130064d21e32c8fe186a14622c2a2826109c240b3,0x52c3082241e4a0829e61486a4b50ed08020c661ce611d74bec0ef5001e3c3ac8fe181614382a2826109c240b1,(_x2 _hr 214 0x300000000003 111 0x505),0xc329a5b0931043ce1841104045e625381aa1d6214e70a86313005e4e3308562e5c4a2c2a021052489c240b2⟩,⟨(_x0 _hm 40 0xd518f688285a514f158790b034900611d640e80001236a68d3bad2740a18603a3a5),_hv,(_x0 _hv 37 0xb1419a93cd58214660bc40b497ccf6cf581d00200c00000000bd0a113e9d931b080000003b1c21),0x6214d4204ac3082208020c72a2e314418f41674de6b0e88a9652300d472704f086a044a2c2a022810480c9c240b3⟩,⟨0x308a62102528b4c41033cc595379ab048101270aa1e274843861673300d8d67270584f086a54044a382a02285248240b4,0x184110c3452619258a71d47204284440b2dcda4e324c4a2c10489c249ac,0x4103082230c9445584039c391259865350812a3d059d379ac41251300de727033086a54042c2a02281052489c240b3,0x82061044619278ab0807387224b84095167186534f41ac630300765833082e54142c2a74281052489c240b2⟩⟩,⟨⟨(_x0 _hr 111 0x1185c7),0xc32985ac930610441008222e3109c0d48ea10a734539ef631300e020603308562e5c4a2c021052489c240b2,(_x0 _hm 40 0xd518868a285070470d2d9c26820046e00109ae0001236a96eced8c0c78101e3a3a5),_hw⟩,⟨(_x0 _hv 37 0x2712109b846a7021618de40ee002004558742925a8ac000000bd2906080000222c2f33033b1c21),(_x0 _hw 53 0x66c80348220e38ee7857a4e3548b8ac86e29e5aca50000009e095c09b832931b272703),0xc2088200e539c2a4c326f3545b0858c329a7a093a27e97f68481a0f500e23308562e5c2c2a02261052489c240b1,0x184110cb2945a49310345861c771a8080210529ed5ef3010a20646f08562e62022610529c240b0⟩,⟨(_x2 _hw 263 0x3 102 0xc00000000031b107),_hx,_hy,0x184110c32965a8930401dc211361a83da41cc48a55ef3010a305f08562e5c2a022610489c240b0⟩,⟨(_x2 _hw 263 0x3 102 0xc00000000026b187),(_x0 (_x0 (_x0 (_x0 _hx 332 0x1) 213 0x1d67889496524619) 128 0x60000001) 37 0x2f291b21),(_x0 (_x0 (_x0 _hy 313 0x1) 258 0x1) 117 0x4f37),0x19c528b49254de69c16840204184719cb14c620f6206844fd2fed08f5006634ce203308562e5c2c02261052240b1⟩⟩,⟨⟨0x19c5250612705a100410611c6610b2a6f350728531eb6103007034ce722033086a042c0212100c240b1,_hz,_hA,_hB⟩,⟨_hC,_hD,_hE,(_x0 _hw 61 0x203c8220e38ec2dfc88e14c62c2b10c74e43c00000000ae544a000a0000002433)⟩,⟨0x184110cb45a619288a808073072147529081272c89b8d49ef412513005872206c78326f086a5404622c02109c240b3,0x308221868b8c48a60807347220b84095167298410d59ef63030076207833082e14622c74261052489c240b2,_hF,(_x0 _hm 37 0x6a8c4345144838238686cc134640ac088b2073800091b5776941c6063c080f091409)⟩,⟨(_x2 _hw 263 0x3 110 0xc0000000002693),(_x0 _hv 46 0x1389084dce60a41471d6385ab3e77887a80d00000003c000005e84829f800011161799818a17),(_x0 _hw 53 0x66c80348220e38ee7857a4e3548b8ac86e29e5aca5000000b9094009b832931b272703),0x30822196528b492520c8b0c38ed350100418a45ce3010a646f08562e622a0226109c240af⟩⟩⟩
+private def epQCp3 : V64 Nat := ⟨⟨⟨(_x2 _hw 264 0x200001 102 0xc000000000789105),(_x0 (_x0 (_x0 _hx 213 0x801000000000001d47889496524619) 117 0x30000002337) 37 0x2f291b21),(_x0 (_x0 (_x0 _hy 313 0x1) 258 0x1) 117 0xf32b),0x3d841816984146100309cb1c8714ce2945a4929a85ee30034ce303308562e2c2a02282610240b0⟩,⟨(_x0 _hz 94 0x1707),(_x0 _hA 94 0x1707),(_x0 _hB 94 0x1707),(_x0 _hC 86 0x1707)⟩,⟨(_x0 _hD 110 0x1707),(_x0 _hE 94 0x1707),(_x0 _hw 61 0x203c8220e38ec2dfc88e14c62c2b10c74e43c00000000ae544a2e040000002433),0x184110cb45a619288a808073072147529081272c89b8d49ef4125130058727c7078326f086a5404622c02109c240b3⟩,⟨0x6104430d1718914a100e68e44130792a2cc530839ab60f300767833082e14622c2a742610489c240b1,(_x0 _hF 109 0xb427),0x610449b8d41ed20a5a878189458318a592408020d278a76313010a590e7e7908562e5c54622a02109c240b2,(_x0 (_x0 (_x0 _hv 315 0x1) 238 0x1) 117 0x61f)⟩⟩,⟨⟨(_x0 _hv 46 0x1389084dce60a41471d6385ab3e77887a80d00000003c000005e84d88c000011161799818a17),(_x2 _hw 264 0x200001 103 0x60000000003ec881),(_x0 (_x0 (_x0 _hx 213 0x801000000000001d47889496524619) 121 0x3000000971) 37 0x2f291b21),(_x0 (_x0 (_x0 _hy 313 0x1) 258 0x1) 117 0xf99f)⟩,⟨0xc42965a8931070c2088200831ca6a4e60a85ad300d508562e2c2a0210480c9c240ae,0x6114b41c4a4b326d3547b083825080290779d01101858cb9dc2b070500d8d673147f086a04382a0228261048240b2,0x184110c3454619258a71d27204284440b25060da324c4a2c10489c249ac,0x1868bcc48610449485584039c39104a9a844951053ce599381ac412723005873147833086a5404622c2a022810489c240b4⟩,⟨(_x0 _hw 46 0x3000004655269a545c4b4d608b38a7d8b60ac5901180000000007c84dc1643118b980109),0xc2088200e41567306194a2d2494831a8475d2fb03dac5003c3b08562e382a0210489c240ae,_hG,(_x0 _hG 126 0xb81)⟩,⟨0x30822080394e78a82d64386194c460625251e724c6b539c3a064481a305006486845b08564c622c2a021052489c240b2,0x61a2f31094054861044100e70e4392a596a24a434f31ac630300a27886845b085654622c2a0210489c240b2,0x3082230a93c5504039c39124a0c5b46194b24e7a0d620a0f3008a86845b08542c2a02281210489c240b1,_hH⟩⟩,⟨⟨0x5605a061861044395cda94430c2a493cc83c939ab08021162230300ea76b8b2845b084ce8142a2810489c240b2,0x184110401ca74054aaf2d44386194c30c92cf412735a800e214d8922230500f0ee845b084cec2c2a02281052489c240b2,(_x0 _hv 39 0xe0f85124f356594e23540964983f88224a16c3480205e000003e909300132a6c4a09ccc2450547),0x184110404204a8b38e539e2a4870c3298619259e835a800e214d8922230500fac4845b084c142c2a74281052489c240b2⟩,⟨(_x2 _hu 171 0x400001 85 0x4947),(_x2 _hu 171 0x400001 87 0xc6b),0xc2088768401087386194a55e5a09290c3cc940c49ab429d2fb03e3050118eec4b2845b084cec2c2a0210489c240b2,0x30d181884a22a830822080738721c952d5796924a434f31ac6513011a92eec4845b0854ec622c2a0210489c240b3⟩,⟨0x308221948b4c324e150100e60e428ea4a1024e590d59ef41230300f67d1c64c45a6f085404622c02109c240b2,0x61044101081292cc394e70a821a30ca59e749e628d6227e97f68481a30500fac0c4845b084c142c2a741052489c240b2,0xc2088200e439a29d571682187986194a24a93cc49ab44fd2ff6d081a305007ec0eec4845b084cec2c2a0210489c240b2,0x908d0a63403266c25a5c4⟩,⟨0x184110cb45a619270a808073072147529089272c89bcd49f041251300f67c70c278c46f086a5404622c02109c240b3,0x184110404224a8b30e539e2a0870c32988c0c4a4b3ce6b539c3a064481a51500fa78c4845b084c14622c2a741052489c240b3,0x61044100721cd14eab8b410c3cc30ca59254a2625379aa44fd2ff6d081a51500f27e70eec485086a4cec2c2a0210489c240b3,0xf79070c2088c2a50152100e68e4412b60c3296499371aa61230300f87e70c485086a542c2a022810489c240b2⟩⟩,⟨⟨(_x0 _hH 125 0x4239),0x83c94166186184110e5736a510c30a924f39ab0802116220f300fab8b2845b084c142a022810489c240b1,0x620200c482c938a31d4104429863505a4f6209ad31e201e1a1816141210680e240a08e,(_x0 _h1 94 0x800000000118230060000000001c001612c8000004f01808b81)⟩,⟨0x80310eb39c21c2098420a799069281986a4b526e84b2e1dee51e3c1e1a3a181614382a2826109c0a090,0xc245c625278aa04a100309cd1c8825033ce5b0931ab4120f31e584e32562e544a2c2a0212105248240b1,(_x0 _h4 134 0x418d271c649b895161b6f4beba4ae18e796f5219e8f2230004f),(_x0 _h5 126 0x61c341f73da881416e4f13465690a4e4e2d48c24ba90004f)⟩,⟨0xc03251598249828d351a42cc09c7410542c2506066343a6e562e5c4c4a5224d,(_x2 _hi 282 0x185d33d800010821 95 0x76c61301739611e0000027981f03969a4f),(_x2 _h7 198 0x126ba62582142100000000000604f1063 134 0x4f),0x80208821961a471a0e24e610b29ca14c9b0d41ed5ef31e72207034326e6a042c0212100c0a090⟩,⟨0x1069282cc080310cb106410208e539429cd49ec5ce31e762034322e142c7410520c240a08f,(_x0 _ha 118 0x30237612a3cf60e010a974966093c9f93e573d860004f),0x41a49c310ee040104418cb452618521654d46a0f6209ef31e467220366c786a0462022610240a090,(_x0 _hc 77 0x642ec6ae886d3469b2f26fc49de9a08d9260e7ef289a6e0009e00000000002525)⟩⟩⟩
+private def epQCp4 : V64 Nat := ⟨⟨⟨(_x0 _hd 101 0x61c371d13ba881416e4f1746529884a983647a62a5bd7a0009e00002525),0x1868b4c48a5040104311cc1c88256b24c7b8839aa411ee31e307832562e622c2a02261048240a090,0x80828a93583b4b51e7186498311ce11010512b7132ef9ba12cb88d71e3c3a5a562e4c382a022810489c0a090,(_x0 _hh 134 0x4f)⟩,⟨0x22d184620121053ce185079292cc938550ec08020cd5a0a1031e728a4eaa5a54044a2a0228121048240b1,(_x0 (_x0 (_x0 _hh 277 0x1) 222 0x1) 117 0x9e7461),(_x0 (_x0 (_x0 _hh 277 0x1) 222 0x1) 122 0x4f063),(_x0 (_x0 (_x0 _hh 277 0x1) 222 0x1) 119 0x27b51f)⟩,⟨(_x0 _h4 79 0x80228e580112a345682cb494677e99909aeb2cce5c7d39d8583ee7a85b16c18f0205),0x200c430d1618749a2a4209cb1c86260f250594d51ee4120f31e7220be92865a5404622c021068240a091,_hI,0x100621868b0c3a4d152104e58e4313081282ca9b8d51ef4123031e7220989464866a5404622c021068240a092⟩,⟨(_xL _hI 19 1 0x60000036a6d20000180078adb273e78354ec305fa4de20628572a1b1abd96991e5591203645049),(_x0 _hj 134 0x1ee78ff52186036356b4395fcc249900ba7a9c1a3c4b59618c0004f),(_x2 _hk 263 0x10821 134 0x4f),(_x2 _hl 321 0x1 101 0xc008000000000180009e5d046e37)⟩⟩,⟨⟨_hJ,_hK,_hL,(_x0 _hm 134 0x4f)⟩,⟨(_x0 _hs 125 0xeac9),0x908d0a634032bb265a5c4,(_xR _hn 9 0 0x630a40c425f18fad3a84477c8de2d82c5d792260093617693f3),(_x0 _ho 134 0x10a07e800004f)⟩,⟨(_x0 _hp 134 0x2029e04e9eb2a54c0e58feac53917c5205ac4d2a18a48d0004f),0x1848bcc402420a838949660c2395acc9479cd5840106a1a0f31e4e76b2845a4c144a2a0228121048240b1,0xc35605a0100621cad662f30c924859e541c49cd5041108a1a3031eea7876b8b2845a4ce814622a1068240a092,(_x0 _h4 77 0x20082180537bfcd4339b453862815fe28efb35e2a5bc764aa6a6d4fb9e50587b693a0853)⟩,⟨_hM,(_x0 _hk 62 0x4018875090690f75a332e314791302cf68edce5d52516ffeb282001cf28b68f8db783060005),(_x2 _h0 198 0x1582b 109 0x85),(_xL _h1 2 4 0x23e56ba0e4faf06696449c820088be50b4222d)⟩⟩,⟨⟨(_x2 _h2 199 0x608c1 109 0x85),0x750cb30440cf220d24c738429a72d0100363efac9426fd7796ab82d7283c1e1c1a3ac8181614382a2826100b0,0x16220e78d061241d6220d28c9154080208665ad3281e4644352a80402e142a000a08e,_hN⟩,⟨0x309031848b4c482549e2a8201ce1c8826703565b0f39266303287058324e2e6a544a2c2a0228105248240b2,0xda085170c2310410549ab1d85a8f312539e21c2020a11d5114c06f5283c4e1c3a5a2e4c4a382a022810489c0b1,(_x2 _h4 285 0x920e311612883 133 0x85),(_x0 _h5 125 0xc3c74d7eed5962c4d45e268cad2149c9c5a9184975200085)⟩,⟨(_x2 _h6 284 0x1231ca23427105 133 0x85),(_x0 _h7 133 0x61e7a65ea6cee468ad2f134652b9216dc3d4d46fb0fb3a00085),(_x2 _h8 227 0x16294f1c60a4548a251e71 125 0x85),(_x2 _h9 206 0x2d45a8618c3 117 0x85)⟩,⟨(_xL _ha 2 0 0x23ef9ba0f0e4fb0e969c820a88be50b4222b3),(_x0 _hb 125 0x85),(_x2 _hc 295 0x8b994907 133 0x85),(_x0 _hd 133 0x61e3a69b706cb1626a2f1346529884a983647a62a5bd7a00085)⟩⟩,⟨⟨(_x0 _he 125 0x254511450650d61a0e20e12886b0c186658c00002005bc00c0085),(_xR _hf 8 0 0x21d3da5e0c46044a5644084e06282436342e031),0x101ed210618528620827307224930cb5927354a19cd3287e32562e2c2a0228261048240a08f,0x7387382c0801b4c416a356424f30c224aa19b10b21f18466b09047de7830b02c9283c1c3a5a562e4c382a022810489c0b0⟩,⟨(_x0 _hg 109 0x82f9969612f17426a6c5cda7eb452013db73200085),0x10d0d8084c20a83543acb49e624a308e7087080c23e3aa22ac86e5283c42403a5a2e4c382a022810489c0b0,(_x0 _hh 133 0x85),_hO⟩,⟨(_x0 (_x0 (_x0 _hh 277 0x1) 222 0x1) 117 0x857461),(_x0 (_x0 (_x0 _hh 277 0x1) 222 0x1) 122 0x42863),(_x0 (_x0 (_x0 _hh 277 0x1) 222 0x1) 119 0x21751f),(_x0 _h4 79 0x100620803137bbc90b6037fe9baccabe38d32e5794731e5ad99db53ee1685b16c18f0205)⟩,⟨(_x0 _hk 120 0xc386a3e7062d1a54481a8bc4d19ba24f4ba61f0a082ea40010ada3),(_x0 _hi 141 0x30e2a8541f33a6951206a2f13466e89392a987c28d6915f5a00085),(_x0 _hj 133 0x1dc53cd01f371ec05416d0288b7698112bf7097a45ba3a8b6d21600085),(_x0 _hk 133 0x61c351e38316cd2a240d45e268cdd127a5d30f8504175200085)⟩⟩⟩
+private def epQCp5 : V64 Nat := ⟨⟨⟨(_x0 (_x0 (_x0 _hl 321 0x1) 211 0x3) 101 0x100008500596e37),(_xR _hJ 7 0 0x22452e8d1298cecf3c77a70eb06ae8f1521404433),(_xL _hK 13 0 0x53ae20cb0ab12b2927b0ae0dce93df09cf6c6f002114c9460b1),(_xR _hL 8 0 0x21d3db7a52942402de0c02364e062812342e031)⟩,⟨(_x0 _hm 133 0x85),0x24f1828c0c28a70dc0a1069262c43ac851e33527304204063132864b61c72b4b8845a6e4c0462382a02680b2,(_x0 (_x0 (_x0 _ho 246 0x16a08c4b000000000aa995981) 133 0x72cde0000085) 17 0x1),(_x0 _hp 133 0xc694a18e00000085)⟩,⟨_hP,_hQ,_hR,0x6122e31009082a0f252598308e56b2f3a4a08020cd5a0a0f328fa4eb2845a4c144a2a0228121048240b1⟩,⟨0x806122f30c40d270a82cec546b3ca834939a90822116220f32860c076b8b2845a4c144a2a1052480a091,(_x0 _h6 61 0x3e8086414a28af594a7dfa26583edb23c006188fce0c0f88502084640693a082f27),_hS,(_x2 _hM 265 0x24849 141 0x1d3fcda21f515001b)⟩⟩,⟨⟨(_x0 _hk 62 0x4018875090690f75a332e314791302cf68edce5d52a12cfeb282001c2a8b68f8db783060005),(_x0 _h0 109 0x2b056000a602219e68400000087),(_x0 _h1 94 0x81f7fd53ec3d511661bbd01621ab91bcf5b3b8fa2b0004381808b81),0x1d432cc11033c8834931a72d0738428400d8c51521626f989044b82d72c3c1e1c1a3ac8181614382a2826100b0⟩,⟨(_x0 _h3 117 0x420a215a30c920c135a0000000087),(_x0 _hN 134 0x1),0x309031848b4c4a4f154094201ce1c8825e74e06acb61264123032c7058324e2e6a544a2c2a0228105248240b2,0x45c308c406d042410549ab1d85a8f312539e21c203090a134b86f52c3c4e1c3a5a2e4c4a382a022810489c0b1⟩,⟨(_x2 _h4 285 0x920e311612883 133 0x87),(_x2 _h5 235 0x1073a425821811823 125 0x87),(_x0 _hi 95 0xe345abb5d292146422400003000000076c61301739611e0000021d81f0adfda4f),(_x2 _h7 198 0x38c002ec74c4b04280000000000604f1063 133 0x87)⟩,⟨(_x2 _h8 227 0x16294f1c60a4548a251e71 125 0x87),(_x0 _h9 117 0x5a851142000294a616300000000000087),(_x2 _ha 223 0x11823 117 0x2ca5940000087),(_x0 _hb 125 0x87)⟩⟩,⟨⟨(_x2 _hc 297 0x760000003b 133 0x87),(_x2 _hd 254 0x1063a525e21811823 133 0x87),(_x0 _he 125 0x254511450650d679c4118f1963a8659027c80000341c5000c0087),(_x0 _hf 93 0x210af1dc01c0000000000400000211b4bc714623000000000870623022517)⟩,⟨0x368212082a0d58ec2d27986112539c21c203f787a65411fc9b0d0c06d72c3c1c3a5a562e4c382a022810489c0b0,(_x2 _hg 233 0x22c4582805 109 0x1aa09879800000087),0x434360213082a0d50eb2d27986112539c21c202f90a134b86e52c3c42403a5a2e4c382a022810489c0b0,(_x0 _hh 133 0x87)⟩,⟨(_xL _hO 7 0 0x1020971537ad1b876d4456215f2b16211a344d831),(_x0 (_x0 (_x0 _hh 277 0x1) 222 0x1) 117 0x877461),(_x0 (_x0 (_x0 _hh 277 0x1) 222 0x1) 122 0x43863),(_x0 (_x0 (_x0 _hh 277 0x1) 222 0x1) 119 0x21f51f)⟩,⟨(_x0 _h4 79 0x100620803137bbc90b60376c89eccabe38d32e5791ee1d1f2ba0503ee1e85b16c18f0205),0xc430d1698849c2a410041398390e5a085ac931aa3dea1a0f32c20be9286845a54622c02105268240a091,(_x2 _hI 335 0x11823 133 0x2b0560000000004396e300000000019),0x621868b4c424e152080209cc1c872d042d6499379aa3e0a1a3032c2098946486846a54622c02105268240a092⟩⟩,⟨⟨0x200c4104719cc14c5a8859e549a6209222e18e9bcd4a42e98769081a3052c3098648c8684566a4c622c2a0210240a092,(_x0 _hj 133 0xee19eab29dd97cc44430029daa31dca7852561296668d0f6521600087),(_x2 _hk 263 0x10821 133 0x87),(_x0 (_x0 (_x0 _hl 321 0x1) 211 0x3) 101 0x100008700596e37)⟩,⟨(_x0 _hJ 141 0x3dbf99259d5623b07d435ad2d30008c903137fb354515ac4600019),(_xL _hK 13 0 0x53ae39eb61312b2923b0ae0dce93df09cf6c6f002114c9460b1),(_x0 _hL 133 0x19),(_x0 _hm 133 0x87)⟩,⟨(_xL _hs 1 0 0x23e116b8482497ddc9d78ceeb2d40c487e06b81d3),(_x2 _hn 303 0x978d607f24488447 149 0x87),(_x0 (_x0 (_x0 _ho 314 0x16a08c4b) 133 0x20d8490000087) 17 0x1),(_x0 _hp 133 0x1d6bad000000c694a18e00000087)⟩,⟨(_x2 _hP 364 0x176aed 142 0x71e120000001),(_x0 _hQ 142 0x1),(_x0 _hR 142 0x1),0x6122e31009082a0f252598308e56b2f3a4a08020cd5a0a0f32cfa4eb2845a4c144a2a0228121048240b1⟩⟩⟩
+private def epQCp6 : V64 Nat := ⟨⟨⟨0x100621d8104421d02065ac669e545e61d24a0e2506a98b5db1646e1a3052cf07876b8b2845a4c14622c2a1052240a092,0x308221868bcc324e1503acb610a3c8834939a93a02142020a3132cf460c076b8b2845a4c144a382a489c240b2,(_x0 _h6 61 0x3e8086414a28af594a7dfa26583edb23c006188fce0c0f88702084640693a082f27),(_x2 _hS 309 0x1fe70c7f9c3 142 0xb35931eb0004fe92e00000001)⟩,⟨(_x0 _hM 141 0x6014c30c97a523f1fc5df3140c2c35b5677537a417ef544fdbc1f5150019),(_x0 _hk 62 0x100621e8c13da986dac185879ee62f2533807fbd2d731acd2280001c3a8b68f8db783060005),0xf110140232ea8523,0x204a20731cb106928c2a2918809d042a4d4506132c9304c4a2c52480cc⟩,⟨0x162418495179844a0298188ea3a420d471073da6a0201490d681a763e28cc032538d8ce506133361e1c1aff35304c144a3800fc0b4,0x1059242c40c06488145c60d278a50803c5469063d869c3514865233846d0506133361e1cc8ff35304c144a000c0b3,0x83092962062329179844a0298791cb10618020a8e20e7b4d41496733387ad0506133361e32c8ff35304c144a2c0010254,0x30c358211041007220c250594e70a73da418d494a5ef338d5361e1cff34142ca80010680c9c0b0⟩,⟨0x98cc0a424032cc593a544,0x1071280da0846123030e40cb20ec4e22a4e78863ca100d514b652338d278d81e1d02ff353c146238a80028689c0b3,0x20d250590360213e0414758c245c61c519cf10c100d494a63133820d8641e1d02ff34146238a80026689c0b2,0x308221868bcc48a5080734722095990712a3e041cd594c4123033830641e32ff3414622ca8002610689c240b2⟩⟩,⟨⟨0x28e0d6084f688220a73c72a0d30d061272c8100d494a60f338d541361e1cff353e142ca800680c9c0b1,0x6d04230d071292cc288c210551e3a8e80883ce100d594c631338d9401e1cff353e1438a8002826680e9c0b2,0x6196424a1b0108a21d6428e68873cc100d41495ce3383c1c3b02ff3438a80200680e9c0af,0x309069251d822cb190a51c298101e408269c349485ef339421e472a8040ff353014a800680a090⟩,⟨0x144391419004243474444433e5,0x309061252c6080850ab51a398471e408269c349485ef33949441e444240ff353e14a800680a090,0x4042cc18c241c4987688c2c89bc539e50826a035149610338d21e472a8040ff353c14a80028680a091,0x201465a8938621d8104431053d06a46214b5ad3383b085734a8021052480e9c0a08e⟩,⟨0x308222085a472b17498200853ce6a06194a411ac338b2ab085734a8021052489c240ae,0x581019224232060402004,0x581019224232060402004,0x581019224232060402004⟩,⟨0x581019224232060402004,0x581019224232060402004,0x581019224232060402004,0x581019224232060402004⟩⟩,⟨⟨0x581019224232060402004,0x581019224232060402004,0x581019224232060402004,0x581019224232060402004⟩,⟨0x581019224232060402004,0x581019224232060402004,0x581019224232060402004,0x581019224232060402004⟩,⟨0x581019224232060402004,0x581019224232060402004,0x581019224232060402004,0x581019224232060402004⟩,⟨0x581019224232060402004,0x581019224232060402004,0x581019224232060402004,0x581019224232060402004⟩⟩,⟨⟨0x581019224232060402004,0x581019224232060402004,0x581019224232060402004,0x581019224232060402004⟩,⟨0x581019224232060402004,0x581019224232060402004,0x581019224232060402004,0x581019224232060402004⟩,⟨0x581019224232060402004,0x581019224232060402004,0x581019224232060402004,0x581019224232060402004⟩,⟨0x581019224232060402004,0x581019224232060402004,0x581019224232060402004,0x581019224232060402004⟩⟩⟩
+private theorem epQOk : epCheckNEL epQArr epQCp0 [epQCp1,epQCp2,epQCp3,epQCp4,epQCp5,epQCp6] = true := rfl
+private theorem ub4 (i b v k r e w a c j G f t q aa gg ff d tt u z:ℤ) (idx:Nat):
+ FQ.ApplyRows [i,b,v,k,r,e,w,a,c,j,G,f,t,q,aa,gg,ff,d,tt,u,z] (epDecRows epQArr (epGetC epQCp0 [epQCp1,epQCp2,epQCp3,epQCp4,epQCp5,epQCp6] idx)) :=
+ FQ.curryRows _ _ (fun hs => epRefute _ epQArr epQCp0 [epQCp1,epQCp2,epQCp3,epQCp4,epQCp5,epQCp6] epQOk idx hs)
+private theorem uit (w:ℤ):(0 <= -w-1) \/ (0 <= w):=by omega
+private theorem udm (w:ℤ):(0 <= -w) \/ (0 <= w-1):=by omega
+private theorem uj8 (w:ℤ):(0 <= -w+1) \/ (0 <= w-2):=by omega
+private theorem uoF (w:ℤ):(0 <= -w+2) \/ (0 <= w-3):=by omega
+private theorem uDdN (w:ℤ):(0 <= -w+3) \/ (0 <= w-4):=by omega
+private theorem uAmP (w:ℤ):(0 <= -w+4) \/ (0 <= w-5):=by omega
+private theorem uAPm (w:ℤ):(0 <= -w+5) \/ (0 <= w-6):=by omega
+private theorem uAPn (w:ℤ):(0 <= -w+7) \/ (0 <= w-8):=by omega
+private theorem uACF (w:ℤ):(0 <= -w+8) \/ (0 <= w-9):=by omega
+private theorem uBOE (w:ℤ):(0 <= -w+9) \/ (0 <= w-10):=by omega
+private theorem u5a (w:ℤ):(0 <= -w+10) \/ (0 <= w-11):=by omega
+private theorem uAPh (w:ℤ):(0 <= -w+11) \/ (0 <= w-12):=by omega
+private theorem u3C (w:ℤ):(0 <= -w+12) \/ (0 <= w-13):=by omega
+private theorem u3D (w:ℤ):(0 <= -w+13) \/ (0 <= w-14):=by omega
+private theorem u3E (w:ℤ):(0 <= -w+14) \/ (0 <= w-15):=by omega
+private theorem ure (w:ℤ):(0 <= -w+15) \/ (0 <= w-16):=by omega
+private theorem uDdL (w:ℤ):(0 <= -w+16) \/ (0 <= w-17):=by omega
+private theorem uDdM (w:ℤ):(0 <= -w+29) \/ (0 <= w-30):=by omega
+private theorem uDdO (w:ℤ):(0 <= -w+30) \/ (0 <= w-31):=by omega
+private theorem uAPi (w:ℤ):(0 <= -w+31) \/ (0 <= w-32):=by omega
+private theorem uAPj (w:ℤ):(0 <= -w+32) \/ (0 <= w-33):=by omega
+private theorem uAPk (w:ℤ):(0 <= -w+38) \/ (0 <= w-39):=by omega
+private theorem uAPl (w:ℤ):(0 <= -w+39) \/ (0 <= w-40):=by omega
 private theorem uBj9 {i b v k r e w a c j G f t q aa gg ff d tt u z:ℤ} (p:HullMoving74 i b v k r e w a c j G f t q aa gg ff d tt u z):
- 0 ≤ 100000000*i-41852423*b-73778485*v+30609576*k+18914689*r-9897803*e-22842762*w+6800069*c-10492696*G+10590105*f+10590105*t-13776892*aa:=by
+ 0 <= 100000000*i-41852423*b-73778485*v+30609576*k+18914689*r-9897803*e-22842762*w+6800069*c-10492696*G+10590105*f+10590105*t-13776892*aa:=by
+ let _u:=ub4 i b v k r e w a c j G f t q aa gg ff d tt u z
  by_contra! bad
  rcases p.br with zz|ll|hh
- ·exact Or.elim p.vt
+ .exact Or.elim p.vt
    (fun a42 => Or.elim (uit gg)
-    (fun a43 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok0 0 p.h15 p.h17 p.h25 a43)
+    (fun a43 => _u 0 p.h15 p.h17 p.h25 a43)
     (fun a43 => Or.elim (udm aa)
-     (fun a44 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok0 1 p.h0 p.h2 p.h5 p.h6 p.h11 p.h12 p.h24 p.h30 zz.1.2.1 zz.1.2.2.2.2.2.2.2 a42 a43 a44 bad)
+     (fun a44 => _u 1 p.h0 p.h2 p.h5 p.h6 p.h11 p.h12 p.h24 p.h30 zz.1.2.1 zz.1.2.2.2.2.2.2.2 a42 a43 a44 bad)
      (fun a44 => Or.elim (udm q)
       (fun a45 => Or.elim (udm e)
-       (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok0 2 p.h0 p.h2 p.h3 p.h11 p.h13 p.h14 p.h15 p.h18 p.h21 p.h24 p.h33 a43 a44 a45 a46 bad)
-       (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok0 3 p.h0 p.h2 p.h5 p.h11 p.h15 p.h18 p.h24 p.h33 zz.1.2.2.2.2.2.2.2 a42 a43 a44 a46 bad))
-      (fun a45 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok0 4 p.h0 p.h2 p.h11 p.h13 p.h14 p.h18 p.h20 p.h24 p.h30 zz.1.2.1 zz.1.2.2.2.2.2.2.1 zz.1.2.2.2.2.2.2.2 a42 a43 a45 bad))))
+       (fun a46 => _u 2 p.h0 p.h2 p.h3 p.h11 p.h13 p.h14 p.h15 p.h18 p.h21 p.h24 p.h33 a43 a44 a45 a46 bad)
+       (fun a46 => _u 3 p.h0 p.h2 p.h5 p.h11 p.h15 p.h18 p.h24 p.h33 zz.1.2.2.2.2.2.2.2 a42 a43 a44 a46 bad))
+      (fun a45 => _u 4 p.h0 p.h2 p.h11 p.h13 p.h14 p.h18 p.h20 p.h24 p.h30 zz.1.2.1 zz.1.2.2.2.2.2.2.1 zz.1.2.2.2.2.2.2.2 a42 a43 a45 bad))))
    (fun a42 => Or.elim zz.2.2.1
-    (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok0 5 a42.1 a48)
+    (fun a48 => _u 5 a42.1 a48)
     (fun a48 => Or.elim (uit gg)
-     (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok0 6 p.h15 p.h17 p.h25 a51)
-     (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok0 7 p.h0 p.h2 p.h11 p.h14 p.h18 p.h24 p.h30 zz.1.2.1 a42.2.1 a42.2.2.2.1 a48.1 a48.2.1 a48.2.2 a51 bad)))
- ·exact Or.elim p.vt
+     (fun a51 => _u 0 p.h15 p.h17 p.h25 a51)
+     (fun a51 => _u 6 p.h0 p.h2 p.h11 p.h14 p.h18 p.h24 p.h30 zz.1.2.1 a42.2.1 a42.2.2.2.1 a48.1 a48.2.1 a48.2.2 a51 bad)))
+ .exact Or.elim p.vt
    (fun a40 => Or.elim (uit ff)
     (fun a41 => Or.elim (udm q)
      (fun a42 => Or.elim (udm d)
-      (fun a43 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok0 8 p.h6 p.h8 p.h23 p.h29 a41 a43)
-      (fun a43 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok0 9 p.h2 p.h3 p.h8 p.h9 p.h11 p.h14 p.h17 p.h18 p.h21 p.h23 p.h28 p.h33 ll.1 a41 a42 a43 bad))
-     (fun a42 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok0 10 p.h2 p.h8 p.h9 p.h11 p.h14 p.h17 p.h18 p.h20 p.h23 p.h29 p.h33 ll.2.2.2.2.1 ll.2.2.2.2.2 a40 a41 a42 bad))
+      (fun a43 => _u 7 p.h6 p.h8 p.h23 p.h29 a41 a43)
+      (fun a43 => _u 8 p.h2 p.h3 p.h8 p.h9 p.h11 p.h14 p.h17 p.h18 p.h21 p.h23 p.h28 p.h33 ll.1 a41 a42 a43 bad))
+     (fun a42 => _u 9 p.h2 p.h8 p.h9 p.h11 p.h14 p.h17 p.h18 p.h20 p.h23 p.h29 p.h33 ll.2.2.2.2.1 ll.2.2.2.2.2 a40 a41 a42 bad))
     (fun a41 => Or.elim (udm q)
      (fun a42 => Or.elim (u3E tt)
       (fun a43 => Or.elim (udm ff)
-       (fun a44 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok0 11 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h32 p.h33 ll.1 a42 a43 a44 bad)
-       (fun a44 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok1 0 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h33 ll.1 a42 a44 bad))
+       (fun a44 => _u 10 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h32 p.h33 ll.1 a42 a43 a44 bad)
+       (fun a44 => _u 11 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h33 ll.1 a42 a44 bad))
       (fun a43 => Or.elim (udm e)
        (fun a44 => Or.elim (ure tt)
         (fun a45 => Or.elim (udm ff)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok1 1 p.h0 p.h2 p.h3 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h32 p.h33 ll.1 a42 a44 a45 a46 bad)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok1 2 p.h0 p.h2 p.h3 p.h7 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h31 p.h33 ll.1 a42 a43 a46 bad))
+         (fun a46 => _u 12 p.h0 p.h2 p.h3 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h32 p.h33 ll.1 a42 a44 a45 a46 bad)
+         (fun a46 => _u 13 p.h0 p.h2 p.h3 p.h7 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h31 p.h33 ll.1 a42 a43 a46 bad))
         (fun a45 => Or.elim (udm aa)
          (fun a46 => Or.elim (udm gg)
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok1 3 p.h2 p.h5 p.h11 p.h12 p.h17 p.h21 p.h25 p.h31 ll.2.2.2.1 a40 a42 a44 a45 a46 a47 bad)
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok1 4 p.h0 p.h2 p.h5 p.h9 p.h11 p.h16 p.h21 p.h24 p.h33 a40 a42 a44 a46 a47 bad))
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok1 5 p.h0 p.h2 p.h3 p.h11 p.h13 p.h14 p.h17 p.h18 p.h21 p.h33 ll.1 a42 a44 a46 bad)))
+          (fun a47 => _u 14 p.h2 p.h5 p.h11 p.h12 p.h17 p.h21 p.h25 p.h31 ll.2.2.2.1 a40 a42 a44 a45 a46 a47 bad)
+          (fun a47 => _u 15 p.h0 p.h2 p.h5 p.h9 p.h11 p.h16 p.h21 p.h24 p.h33 a40 a42 a44 a46 a47 bad))
+         (fun a46 => _u 16 p.h0 p.h2 p.h3 p.h11 p.h13 p.h14 p.h17 p.h18 p.h21 p.h33 ll.1 a42 a44 a46 bad)))
        (fun a44 => Or.elim (udm aa)
         (fun a45 => Or.elim (udm gg)
          (fun a46 => Or.elim (udm w)
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok1 6 p.h0 p.h2 p.h5 p.h13 p.h17 p.h22 p.h25 p.h31 a40 a41 a43 a44 a45 a46 a47 bad)
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok1 7 p.h0 p.h2 p.h3 p.h11 p.h17 p.h21 p.h22 p.h25 p.h31 a41 a42 a43 a44 a45 a46 a47 bad))
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok1 8 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h13 p.h16 p.h21 p.h22 p.h24 p.h33 a41 a42 a45 a46 bad))
+          (fun a47 => _u 17 p.h0 p.h2 p.h5 p.h13 p.h17 p.h22 p.h25 p.h31 a40 a41 a43 a44 a45 a46 a47 bad)
+          (fun a47 => _u 18 p.h0 p.h2 p.h3 p.h11 p.h17 p.h21 p.h22 p.h25 p.h31 a41 a42 a43 a44 a45 a46 a47 bad))
+         (fun a46 => _u 19 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h13 p.h16 p.h21 p.h22 p.h24 p.h33 a41 a42 a45 a46 bad))
         (fun a45 => Or.elim (ure tt)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok1 9 p.h0 p.h2 p.h3 p.h8 p.h11 p.h13 p.h17 p.h18 p.h21 p.h32 p.h33 ll.1 a42 a45 a46 bad)
+         (fun a46 => _u 20 p.h0 p.h2 p.h3 p.h8 p.h11 p.h13 p.h17 p.h18 p.h21 p.h32 p.h33 ll.1 a42 a45 a46 bad)
          (fun a46 => Or.elim (uj8 aa)
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok1 10 p.h0 p.h2 p.h3 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h31 p.h33 a41 a42 a44 a46 a47 bad)
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok1 11 p.h0 p.h2 p.h3 p.h8 p.h11 p.h13 p.h14 p.h17 p.h18 p.h21 p.h33 ll.1 a42 a47 bad))))))
-     (fun a42 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok2 0 p.h0 p.h2 p.h8 p.h11 p.h14 p.h17 p.h18 p.h20 p.h29 p.h33 ll.1 ll.2.2.2.2.1 ll.2.2.2.2.2 a40 a42 bad)))
+          (fun a47 => _u 21 p.h0 p.h2 p.h3 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h31 p.h33 a41 a42 a44 a46 a47 bad)
+          (fun a47 => _u 22 p.h0 p.h2 p.h3 p.h8 p.h11 p.h13 p.h14 p.h17 p.h18 p.h21 p.h33 ll.1 a42 a47 bad))))))
+     (fun a42 => _u 23 p.h0 p.h2 p.h8 p.h11 p.h14 p.h17 p.h18 p.h20 p.h29 p.h33 ll.1 ll.2.2.2.2.1 ll.2.2.2.2.2 a40 a42 bad)))
    (fun a40 => Or.elim (udm q)
-    (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok2 1 p.h0 p.h2 p.h8 p.h11 p.h17 p.h18 p.h21 p.h33 ll.1 a40.1 a40.2.2.1 a40.2.2.2.2.2 a46 bad)
-    (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok2 2 p.h0 p.h2 p.h8 p.h11 p.h14 p.h17 p.h18 p.h20 p.h29 p.h33 ll.2.2.2.2.1 ll.2.2.2.2.2 a40.2.1 a40.2.2.2.1 a46 bad))
- ·exact Or.elim (uoF q)
+    (fun a46 => _u 24 p.h0 p.h2 p.h8 p.h11 p.h17 p.h18 p.h21 p.h33 ll.1 a40.1 a40.2.2.1 a40.2.2.2.2.2 a46 bad)
+    (fun a46 => _u 25 p.h0 p.h2 p.h8 p.h11 p.h14 p.h17 p.h18 p.h20 p.h29 p.h33 ll.2.2.2.2.1 ll.2.2.2.2.2 a40.2.1 a40.2.2.2.1 a46 bad))
+ .exact Or.elim (uoF q)
    (fun a44 => Or.elim (uit ff)
     (fun a45 => Or.elim (u3D d)
-     (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok2 3 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a45 a46 bad)
-     (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok2 4 p.h2 p.h8 p.h11 p.h12 p.h14 p.h17 p.h18 p.h21 p.h23 p.h28 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a45 a46 bad))
+     (fun a46 => _u 26 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a45 a46 bad)
+     (fun a46 => _u 27 p.h2 p.h8 p.h11 p.h12 p.h14 p.h17 p.h18 p.h21 p.h23 p.h28 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a45 a46 bad))
     (fun a45 => Or.elim (u3C d)
      (fun a46 => Or.elim (udm ff)
-      (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok2 5 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a47 bad)
+      (fun a47 => _u 28 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a47 bad)
       (fun a47 => Or.elim (uAPh d)
        (fun a48 => Or.elim (uj8 ff)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok2 6 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a48 a49 bad)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok2 7 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h22 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a49 bad))
+        (fun a49 => _u 29 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a48 a49 bad)
+        (fun a49 => _u 30 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h22 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a49 bad))
        (fun a48 => Or.elim (uAPm tt)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok2 8 p.h32 hh.2.2.2.2.1 a48 a49)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok2 9 p.h0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h18 p.h21 p.h22 p.h28 p.h31 hh.1 hh.2.2.2.2.2.2.1 a44 a47 a48 a49 bad))))
+        (fun a49 => _u 31 p.h32 hh.2.2.2.2.1 a48 a49)
+        (fun a49 => _u 32 p.h0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h18 p.h21 p.h22 p.h28 p.h31 hh.1 hh.2.2.2.2.2.2.1 a44 a47 a48 a49 bad))))
      (fun a46 => Or.elim (udm aa)
       (fun a47 => Or.elim (udm gg)
        (fun a48 => Or.elim (uAPk w)
         (fun a49 => Or.elim (uj8 q)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok2 10 p.h1 p.h3 p.h4 p.h9 p.h11 p.h21 hh.1 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a50)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok2 11 p.h0 p.h2 p.h11 p.h17 p.h20 p.h22 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.1 a45 a46 a47 a48 a49 a50 bad))
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok3 0 p.h1 p.h3 p.h11 p.h17 p.h19 p.h21 p.h22 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.2.2.2.1 a44 a45 a46 a47 a48 a49))
-       (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok3 1 p.h1 p.h3 p.h4 p.h9 p.h11 p.h16 p.h21 p.h24 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a48))
+         (fun a50 => _u 33 p.h1 p.h3 p.h4 p.h9 p.h11 p.h21 hh.1 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a50)
+         (fun a50 => _u 34 p.h0 p.h2 p.h11 p.h17 p.h20 p.h22 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.1 a45 a46 a47 a48 a49 a50 bad))
+        (fun a49 => _u 35 p.h1 p.h3 p.h11 p.h17 p.h19 p.h21 p.h22 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.2.2.2.1 a44 a45 a46 a47 a48 a49))
+       (fun a48 => _u 36 p.h1 p.h3 p.h4 p.h9 p.h11 p.h16 p.h21 p.h24 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a48))
       (fun a47 => Or.elim (udm e)
        (fun a48 => Or.elim (udm ff)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok3 2 p.h3 p.h14 p.h18 p.h23 hh.2.2.2.1 a47 a48 a49)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok3 3 p.h0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h18 p.h21 p.h22 p.h28 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a49 bad))
+        (fun a49 => _u 37 p.h3 p.h14 p.h18 p.h23 hh.2.2.2.1 a47 a48 a49)
+        (fun a49 => _u 38 p.h0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h18 p.h21 p.h22 p.h28 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a49 bad))
        (fun a48 => Or.elim (uj8 aa)
         (fun a49 => Or.elim p.vt
          (fun a50 => Or.elim (udm gg)
           (fun a51 => Or.elim (uAPl w)
            (fun a52 => Or.elim (uj8 q)
-            (fun a53 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok3 4 p.h1 p.h3 p.h4 p.h11 p.h18 p.h21 hh.1 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a47 a53)
-            (fun a53 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok3 5 p.h0 p.h2 p.h17 p.h20 p.h22 p.h25 p.h28 hh.2.2.2.2.1 a45 a46 a48 a49 a50 a51 a52 a53 bad))
-           (fun a52 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok3 6 p.h3 p.h8 p.h11 p.h17 p.h19 p.h21 p.h22 p.h25 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 a44 a45 a46 a49 a51 a52 bad))
-          (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok3 7 p.h1 p.h3 p.h4 p.h11 p.h16 p.h18 p.h21 p.h24 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a47 a51))
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok3 8 p.h18 a47 a50.2.2.2.1))
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok3 9 p.h0 p.h2 p.h3 p.h8 p.h11 p.h14 p.h17 p.h18 p.h21 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a49 bad))))))
+            (fun a53 => _u 39 p.h1 p.h3 p.h4 p.h11 p.h18 p.h21 hh.1 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a47 a53)
+            (fun a53 => _u 40 p.h0 p.h2 p.h17 p.h20 p.h22 p.h25 p.h28 hh.2.2.2.2.1 a45 a46 a48 a49 a50 a51 a52 a53 bad))
+           (fun a52 => _u 41 p.h3 p.h8 p.h11 p.h17 p.h19 p.h21 p.h22 p.h25 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 a44 a45 a46 a49 a51 a52 bad))
+          (fun a51 => _u 42 p.h1 p.h3 p.h4 p.h11 p.h16 p.h18 p.h21 p.h24 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a47 a51))
+         (fun a50 => _u 43 p.h18 a47 a50.2.2.2.1))
+        (fun a49 => _u 44 p.h0 p.h2 p.h3 p.h8 p.h11 p.h14 p.h17 p.h18 p.h21 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a49 bad))))))
    (fun a44 => Or.elim (udm gg)
     (fun a45 => Or.elim p.vt
      (fun a46 => Or.elim (u5a d)
       (fun a47 => Or.elim (udm ff)
-       (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok3 10 p.h2 p.h3 p.h4 p.h8 p.h17 p.h18 p.h20 p.h23 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a44 a47 a48 bad)
+       (fun a48 => _u 45 p.h2 p.h3 p.h4 p.h8 p.h17 p.h18 p.h20 p.h23 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a44 a47 a48 bad)
        (fun a48 => Or.elim (uAmP tt)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok3 11 p.h2 p.h7 p.h17 p.h18 p.h20 p.h25 p.h29 p.h32 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a44 a45 a46 a49 bad)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok4 0 p.h2 p.h7 p.h17 p.h18 p.h20 p.h22 p.h25 p.h29 p.h31 hh.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a44 a45 a46 a47 a48 a49 bad)))
-      (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok4 1 p.h2 p.h7 p.h14 p.h17 p.h18 p.h20 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a44 a45 a46 a47 bad))
-     (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok4 2 p.h0 p.h2 p.h8 p.h14 p.h17 p.h18 p.h20 p.h25 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a44 a45 a46.1 a46.2.2.2.1 bad))
+        (fun a49 => _u 46 p.h2 p.h7 p.h17 p.h18 p.h20 p.h25 p.h29 p.h32 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a44 a45 a46 a49 bad)
+        (fun a49 => _u 47 p.h2 p.h7 p.h17 p.h18 p.h20 p.h22 p.h25 p.h29 p.h31 hh.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a44 a45 a46 a47 a48 a49 bad)))
+      (fun a47 => _u 48 p.h2 p.h7 p.h14 p.h17 p.h18 p.h20 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a44 a45 a46 a47 bad))
+     (fun a46 => _u 49 p.h0 p.h2 p.h8 p.h14 p.h17 p.h18 p.h20 p.h25 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a44 a45 a46.1 a46.2.2.2.1 bad))
     (fun a45 => Or.elim (uit ff)
-     (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok4 3 p.h2 p.h3 p.h8 p.h11 p.h12 p.h14 p.h17 p.h18 p.h23 p.h24 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a45 a46 bad)
+     (fun a46 => _u 50 p.h2 p.h3 p.h8 p.h11 p.h12 p.h14 p.h17 p.h18 p.h23 p.h24 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a45 a46 bad)
      (fun a46 => Or.elim (uAPi d)
-      (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok4 4 p.h0 p.h2 p.h8 p.h9 p.h11 p.h17 p.h18 p.h24 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a45 a47 bad)
+      (fun a47 => _u 51 p.h0 p.h2 p.h8 p.h9 p.h11 p.h17 p.h18 p.h24 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a45 a47 bad)
       (fun a47 => Or.elim (uACF q)
-       (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok4 5 p.h0 p.h2 p.h3 p.h7 p.h11 p.h14 p.h18 p.h21 p.h22 p.h24 p.h28 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a45 a46 a47 a48 bad)
-       (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok4 6 p.h0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h18 p.h20 p.h22 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a46 a48 bad)))))
+       (fun a48 => _u 52 p.h0 p.h2 p.h3 p.h7 p.h11 p.h14 p.h18 p.h21 p.h22 p.h24 p.h28 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a45 a46 a47 a48 bad)
+       (fun a48 => _u 53 p.h0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h18 p.h20 p.h22 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a46 a48 bad)))))
 theorem PointEven74.cut0 {i b v k r e w a c j G f t:ℤ} (p:PointEven74 i b v k r e w a c j G f)
- (h:0≤t ∧ t%2=0 ∧ a+G-w-f≤t+1 ∧ (G=0 ∨ (r-f)/2-(r-f)/2%2≤t)):
- 0 ≤ 100000000*i-41852423*b-73778485*v+30609576*k+18914689*r-9897803*e-22842762*w+6800069*c-10492696*G+10590105*f+10590105*t-13776892*(a/2):=by
+ (h:0<=t /\ t%2=0 /\ a+G-w-f<=t+1 /\ (G=0 \/ (r-f)/2-(r-f)/2%2<=t)):
+ 0 <= 100000000*i-41852423*b-73778485*v+30609576*k+18914689*r-9897803*e-22842762*w+6800069*c-10492696*G+10590105*f+10590105*t-13776892*(a/2):=by
  have pp:=p.uAA1 h
  clear p h
  revert pp
  apply uBj9
 private theorem uBkA {i b v k r e w a c j G f t q aa gg ff d tt u z:ℤ} (p:HullMoving74 i b v k r e w a c j G f t q aa gg ff d tt u z):
- 0 ≤ 100000000*i-54475607*b-88502303*v+32246323*k+18460210*r+6443582*e-19576194*w+6786479*c-18236899*G+18306049*f+18306049*t-24351248*aa:=by
+ 0 <= 100000000*i-54475607*b-88502303*v+32246323*k+18460210*r+6443582*e-19576194*w+6786479*c-18236899*G+18306049*f+18306049*t-24351248*aa:=by
+ let _u:=ub4 i b v k r e w a c j G f t q aa gg ff d tt u z
  by_contra! bad
  rcases p.br with zz|ll|hh
- ·exact Or.elim p.vt
+ .exact Or.elim p.vt
    (fun a42 => Or.elim (udm q)
     (fun a43 => Or.elim (uit gg)
-     (fun a44 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok4 7 p.h15 p.h17 p.h25 a44)
+     (fun a44 => _u 0 p.h15 p.h17 p.h25 a44)
      (fun a44 => Or.elim (udm aa)
       (fun a45 => Or.elim (uit ff)
-       (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok4 8 p.h12 p.h23 zz.1.2.2.2.2.2.1 a46)
-       (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok4 9 p.h0 p.h2 p.h6 p.h7 p.h11 p.h21 p.h22 p.h24 p.h30 zz.1.2.1 a42 a43 a44 a45 a46 bad))
+       (fun a46 => _u 54 p.h12 p.h23 zz.1.2.2.2.2.2.1 a46)
+       (fun a46 => _u 55 p.h0 p.h2 p.h6 p.h7 p.h11 p.h21 p.h22 p.h24 p.h30 zz.1.2.1 a42 a43 a44 a45 a46 bad))
       (fun a45 => Or.elim (udm tt)
        (fun a46 => Or.elim (udm ff)
         (fun a47 => Or.elim (udm d)
          (fun a48 => Or.elim (udm i)
-          (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok4 10 p.h2 p.h5 p.h15 p.h18 p.h23 p.h24 p.h29 p.h32 p.h33 zz.1.2.2.2.2.2.2.2 a42 a44 a45 a46 a47 a48 a49 bad)
-          (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok4 11 p.h3 p.h11 p.h15 p.h18 p.h21 p.h23 p.h24 p.h29 p.h32 p.h33 zz.1.2.2.2.2.2.1 a43 a44 a45 a46 a47 a48 a49 bad))
-         (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok5 0 p.h2 p.h4 p.h7 p.h11 p.h14 p.h18 p.h21 p.h24 p.h28 p.h30 zz.1.2.1 a42 a43 a44 a45 a48 bad))
-        (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok5 1 p.h0 p.h2 p.h7 p.h11 p.h13 p.h18 p.h21 p.h22 p.h24 p.h30 p.h33 zz.1.2.1 a42 a43 a44 a47 bad))
-       (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok5 2 p.h2 p.h4 p.h6 p.h7 p.h11 p.h13 p.h14 p.h18 p.h21 p.h24 p.h31 zz.1.2.1 a42 a43 a44 a46 bad))))
-    (fun a43 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok5 3 p.h2 p.h4 p.h7 p.h11 p.h13 p.h14 p.h17 p.h18 p.h20 p.h30 zz.1.2.1 zz.1.2.2.2.2.2.2.1 a42 a43 bad))
+          (fun a49 => _u 56 p.h2 p.h5 p.h15 p.h18 p.h23 p.h24 p.h29 p.h32 p.h33 zz.1.2.2.2.2.2.2.2 a42 a44 a45 a46 a47 a48 a49 bad)
+          (fun a49 => _u 57 p.h3 p.h11 p.h15 p.h18 p.h21 p.h23 p.h24 p.h29 p.h32 p.h33 zz.1.2.2.2.2.2.1 a43 a44 a45 a46 a47 a48 a49 bad))
+         (fun a48 => _u 58 p.h2 p.h4 p.h7 p.h11 p.h14 p.h18 p.h21 p.h24 p.h28 p.h30 zz.1.2.1 a42 a43 a44 a45 a48 bad))
+        (fun a47 => _u 59 p.h0 p.h2 p.h7 p.h11 p.h13 p.h18 p.h21 p.h22 p.h24 p.h30 p.h33 zz.1.2.1 a42 a43 a44 a47 bad))
+       (fun a46 => _u 60 p.h2 p.h4 p.h6 p.h7 p.h11 p.h13 p.h14 p.h18 p.h21 p.h24 p.h31 zz.1.2.1 a42 a43 a44 a46 bad))))
+    (fun a43 => _u 61 p.h2 p.h4 p.h7 p.h11 p.h13 p.h14 p.h17 p.h18 p.h20 p.h30 zz.1.2.1 zz.1.2.2.2.2.2.2.1 a42 a43 bad))
    (fun a42 => Or.elim zz.2.2.1
-    (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok5 4 a42.1 a48)
+    (fun a48 => _u 5 a42.1 a48)
     (fun a48 => Or.elim (uit gg)
-     (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok5 5 p.h15 p.h17 p.h25 a51)
-     (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok5 6 p.h0 p.h2 p.h7 p.h11 p.h14 p.h18 p.h24 p.h30 zz.1.2.1 a42.2.1 a42.2.2.2.1 a48.2.1 a48.2.2 a51 bad)))
- ·exact Or.elim p.vt
+     (fun a51 => _u 0 p.h15 p.h17 p.h25 a51)
+     (fun a51 => _u 62 p.h0 p.h2 p.h7 p.h11 p.h14 p.h18 p.h24 p.h30 zz.1.2.1 a42.2.1 a42.2.2.2.1 a48.2.1 a48.2.2 a51 bad)))
+ .exact Or.elim p.vt
    (fun a40 => Or.elim (udm q)
     (fun a41 => Or.elim (ure tt)
      (fun a42 => Or.elim (udm ff)
       (fun a43 => Or.elim (udm i)
        (fun a44 => Or.elim (udm d)
         (fun a45 => Or.elim (udm e)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok5 7 p.h9 p.h23 p.h29 p.h32 p.h33 ll.1 ll.2.2.2.2.2 a42 a43 a44 a45 a46)
+         (fun a46 => _u 63 p.h9 p.h23 p.h29 p.h32 p.h33 ll.1 ll.2.2.2.2.2 a42 a43 a44 a45 a46)
          (fun a46 => Or.elim (uit ff)
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok5 8 p.h8 p.h12 p.h23 a44 a47)
+          (fun a47 => _u 64 p.h8 p.h12 p.h23 a44 a47)
           (fun a47 => Or.elim (u3E tt)
-           (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok5 9 p.h8 p.h9 p.h23 p.h29 p.h32 p.h33 ll.1 ll.2.2.2.2.2 a43 a44 a45 a48)
+           (fun a48 => _u 65 p.h8 p.h9 p.h23 p.h29 p.h32 p.h33 ll.1 ll.2.2.2.2.2 a43 a44 a45 a48)
            (fun a48 => Or.elim (udm aa)
             (fun a49 => Or.elim (udm gg)
-             (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok5 10 p.h0 p.h2 p.h11 p.h13 p.h17 p.h21 p.h22 p.h25 p.h31 a40 a41 a46 a47 a48 a49 a50 bad)
-             (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok5 11 p.h8 p.h9 p.h16 p.h23 p.h24 p.h29 p.h32 p.h33 ll.2.2.2.2.2 a42 a43 a44 a45 a50))
-            (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok6 0 p.h8 p.h18 p.h23 p.h29 p.h32 p.h33 ll.1 ll.2.2.2.2.2 a42 a43 a44 a45 a49)))))
+             (fun a50 => _u 66 p.h0 p.h2 p.h11 p.h13 p.h17 p.h21 p.h22 p.h25 p.h31 a40 a41 a46 a47 a48 a49 a50 bad)
+             (fun a50 => _u 67 p.h8 p.h9 p.h16 p.h23 p.h24 p.h29 p.h32 p.h33 ll.2.2.2.2.2 a42 a43 a44 a45 a50))
+            (fun a49 => _u 68 p.h8 p.h18 p.h23 p.h29 p.h32 p.h33 ll.1 ll.2.2.2.2.2 a42 a43 a44 a45 a49)))))
         (fun a45 => Or.elim (u3E tt)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok6 1 p.h2 p.h3 p.h9 p.h11 p.h12 p.h17 p.h18 p.h21 p.h23 p.h32 p.h33 ll.1 a41 a43 a44 a46 bad)
+         (fun a46 => _u 69 p.h2 p.h3 p.h9 p.h11 p.h12 p.h17 p.h18 p.h21 p.h23 p.h32 p.h33 ll.1 a41 a43 a44 a46 bad)
          (fun a46 => Or.elim (udm aa)
           (fun a47 => Or.elim (udm gg)
            (fun a48 => Or.elim (uj8 w)
             (fun a49 => Or.elim (uit q)
-             (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok6 2 p.h2 p.h3 p.h7 p.h9 p.h11 p.h17 p.h21 p.h23 p.h32 p.h33 ll.1 a42 a43 a44 a47 a50 bad)
-             (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok6 3 p.h0 p.h2 p.h7 p.h9 p.h17 p.h20 p.h28 p.h32 p.h33 ll.1 a40 a42 a45 a47 a49 a50 bad))
-            (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok6 4 p.h2 p.h3 p.h11 p.h12 p.h17 p.h21 p.h23 p.h25 p.h31 a41 a43 a44 a46 a47 a48 a49 bad))
-           (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok6 5 p.h2 p.h3 p.h9 p.h11 p.h12 p.h16 p.h21 p.h23 p.h24 p.h32 p.h33 a41 a42 a43 a44 a47 a48 bad))
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok6 6 p.h2 p.h3 p.h11 p.h14 p.h17 p.h18 p.h21 p.h23 p.h32 p.h33 ll.1 a41 a42 a43 a44 a47 bad))))
+             (fun a50 => _u 70 p.h2 p.h3 p.h7 p.h9 p.h11 p.h17 p.h21 p.h23 p.h32 p.h33 ll.1 a42 a43 a44 a47 a50 bad)
+             (fun a50 => _u 71 p.h0 p.h2 p.h7 p.h9 p.h17 p.h20 p.h28 p.h32 p.h33 ll.1 a40 a42 a45 a47 a49 a50 bad))
+            (fun a49 => _u 72 p.h2 p.h3 p.h11 p.h12 p.h17 p.h21 p.h23 p.h25 p.h31 a41 a43 a44 a46 a47 a48 a49 bad))
+           (fun a48 => _u 73 p.h2 p.h3 p.h9 p.h11 p.h12 p.h16 p.h21 p.h23 p.h24 p.h32 p.h33 a41 a42 a43 a44 a47 a48 bad))
+          (fun a47 => _u 74 p.h2 p.h3 p.h11 p.h14 p.h17 p.h18 p.h21 p.h23 p.h32 p.h33 ll.1 a41 a42 a43 a44 a47 bad))))
        (fun a44 => Or.elim (uit ff)
         (fun a45 => Or.elim (uj8 d)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok6 7 p.h1 p.h3 p.h4 p.h8 p.h9 p.h11 p.h21 p.h23 p.h29 p.h32 p.h33 ll.1 a41 a42 a45 a46)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok6 8 p.h2 p.h3 p.h9 p.h11 p.h12 p.h17 p.h18 p.h21 p.h28 p.h33 ll.1 ll.2.2.2.1 a41 a44 a46 bad))
+         (fun a46 => _u 75 p.h1 p.h3 p.h4 p.h8 p.h9 p.h11 p.h21 p.h23 p.h29 p.h32 p.h33 ll.1 a41 a42 a45 a46)
+         (fun a46 => _u 76 p.h2 p.h3 p.h9 p.h11 p.h12 p.h17 p.h18 p.h21 p.h28 p.h33 ll.1 ll.2.2.2.1 a41 a44 a46 bad))
         (fun a45 => Or.elim (u3E tt)
          (fun a46 => Or.elim (udm d)
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok6 9 p.h1 p.h3 p.h4 p.h8 p.h9 p.h11 p.h21 p.h23 p.h29 p.h32 p.h33 ll.1 a41 a43 a46 a47)
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok6 10 p.h2 p.h3 p.h9 p.h11 p.h17 p.h18 p.h21 p.h22 p.h28 p.h33 ll.1 ll.2.2.2.1 a41 a44 a45 a47 bad))
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok6 11 p.h2 p.h3 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h31 p.h33 ll.1 ll.2.2.2.1 a41 a44 a45 a46 bad))))
+          (fun a47 => _u 77 p.h1 p.h3 p.h4 p.h8 p.h9 p.h11 p.h21 p.h23 p.h29 p.h32 p.h33 ll.1 a41 a43 a46 a47)
+          (fun a47 => _u 78 p.h2 p.h3 p.h9 p.h11 p.h17 p.h18 p.h21 p.h22 p.h28 p.h33 ll.1 ll.2.2.2.1 a41 a44 a45 a47 bad))
+         (fun a46 => _u 79 p.h2 p.h3 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h31 p.h33 ll.1 ll.2.2.2.1 a41 a44 a45 a46 bad))))
       (fun a43 => Or.elim (u3D tt)
        (fun a44 => Or.elim (uj8 ff)
         (fun a45 => Or.elim (udm i)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok7 0 p.h2 p.h3 p.h7 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h32 p.h33 ll.1 a41 a44 a45 a46 bad)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok7 1 p.h2 p.h3 p.h9 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h33 ll.1 ll.2.2.2.1 a41 a43 a46 bad))
+         (fun a46 => _u 80 p.h2 p.h3 p.h7 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h32 p.h33 ll.1 a41 a44 a45 a46 bad)
+         (fun a46 => _u 81 p.h2 p.h3 p.h9 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h33 ll.1 ll.2.2.2.1 a41 a43 a46 bad))
         (fun a45 => Or.elim (u3C tt)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok7 2 p.h2 p.h3 p.h7 p.h9 p.h11 p.h13 p.h17 p.h18 p.h21 p.h32 p.h33 ll.1 ll.2.2.2.1 a41 a46 bad)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok7 3 p.h0 p.h2 p.h7 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h31 p.h33 ll.1 a40 a41 a45 a46 bad)))
+         (fun a46 => _u 82 p.h2 p.h3 p.h7 p.h9 p.h11 p.h13 p.h17 p.h18 p.h21 p.h32 p.h33 ll.1 ll.2.2.2.1 a41 a46 bad)
+         (fun a46 => _u 83 p.h0 p.h2 p.h7 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h31 p.h33 ll.1 a40 a41 a45 a46 bad)))
        (fun a44 => Or.elim (udm aa)
         (fun a45 => Or.elim (udm gg)
          (fun a46 => Or.elim (uj8 w)
           (fun a47 => Or.elim (uit q)
-           (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok7 4 p.h2 p.h5 p.h7 p.h9 p.h11 p.h17 p.h21 p.h33 ll.1 ll.2.2.2.1 a40 a45 a48 bad)
-           (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok7 5 p.h0 p.h2 p.h7 p.h13 p.h17 p.h20 p.h22 p.h25 p.h31 a40 a43 a44 a45 a46 a47 a48 bad))
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok7 6 p.h2 p.h3 p.h7 p.h11 p.h17 p.h21 p.h22 p.h25 p.h31 ll.2.2.2.1 a41 a43 a44 a45 a46 a47 bad))
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok7 7 p.h2 p.h3 p.h7 p.h9 p.h11 p.h13 p.h16 p.h21 p.h24 p.h32 p.h33 ll.2.2.2.1 a41 a42 a45 a46 bad))
-        (fun a45 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok7 8 p.h2 p.h3 p.h7 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h33 ll.1 ll.2.2.2.1 a41 a43 a45 bad))))
+           (fun a48 => _u 84 p.h2 p.h5 p.h7 p.h9 p.h11 p.h17 p.h21 p.h33 ll.1 ll.2.2.2.1 a40 a45 a48 bad)
+           (fun a48 => _u 85 p.h0 p.h2 p.h7 p.h13 p.h17 p.h20 p.h22 p.h25 p.h31 a40 a43 a44 a45 a46 a47 a48 bad))
+          (fun a47 => _u 86 p.h2 p.h3 p.h7 p.h11 p.h17 p.h21 p.h22 p.h25 p.h31 ll.2.2.2.1 a41 a43 a44 a45 a46 a47 bad))
+         (fun a46 => _u 87 p.h2 p.h3 p.h7 p.h9 p.h11 p.h13 p.h16 p.h21 p.h24 p.h32 p.h33 ll.2.2.2.1 a41 a42 a45 a46 bad))
+        (fun a45 => _u 88 p.h2 p.h3 p.h7 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h33 ll.1 ll.2.2.2.1 a41 a43 a45 bad))))
      (fun a42 => Or.elim (udm aa)
       (fun a43 => Or.elim (udm gg)
-       (fun a44 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok7 9 p.h2 p.h4 p.h6 p.h11 p.h12 p.h17 p.h21 p.h25 p.h31 ll.2.2.2.1 a40 a41 a42 a43 a44 bad)
-       (fun a44 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok7 10 p.h0 p.h2 p.h3 p.h6 p.h9 p.h11 p.h16 p.h21 p.h24 p.h33 ll.2.2.2.1 a41 a43 a44 bad))
+       (fun a44 => _u 89 p.h2 p.h4 p.h6 p.h11 p.h12 p.h17 p.h21 p.h25 p.h31 ll.2.2.2.1 a40 a41 a42 a43 a44 bad)
+       (fun a44 => _u 90 p.h0 p.h2 p.h3 p.h6 p.h9 p.h11 p.h16 p.h21 p.h24 p.h33 ll.2.2.2.1 a41 a43 a44 bad))
       (fun a43 => Or.elim (udm ff)
        (fun a44 => Or.elim (udm i)
-        (fun a45 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok7 11 p.h2 p.h3 p.h11 p.h13 p.h14 p.h17 p.h18 p.h21 p.h23 p.h33 ll.1 a41 a43 a44 a45 bad)
-        (fun a45 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok8 0 p.h2 p.h3 p.h6 p.h11 p.h17 p.h18 p.h21 p.h33 ll.1 ll.2.2.2.1 a41 a43 a45 bad))
-       (fun a44 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok8 1 p.h0 p.h2 p.h7 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h31 p.h33 ll.1 a40 a41 a42 a44 bad))))
+        (fun a45 => _u 91 p.h2 p.h3 p.h11 p.h13 p.h14 p.h17 p.h18 p.h21 p.h23 p.h33 ll.1 a41 a43 a44 a45 bad)
+        (fun a45 => _u 92 p.h2 p.h3 p.h6 p.h11 p.h17 p.h18 p.h21 p.h33 ll.1 ll.2.2.2.1 a41 a43 a45 bad))
+       (fun a44 => _u 93 p.h0 p.h2 p.h7 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h31 p.h33 ll.1 a40 a41 a42 a44 bad))))
     (fun a41 => Or.elim (udm gg)
-     (fun a42 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok8 2 p.h2 p.h4 p.h11 p.h14 p.h17 p.h18 p.h20 p.h25 p.h29 p.h33 ll.2.2.2.1 ll.2.2.2.2.1 ll.2.2.2.2.2 a40 a41 a42 bad)
-     (fun a42 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok8 3 p.h2 p.h4 p.h9 p.h11 p.h12 p.h17 p.h18 p.h24 p.h29 p.h33 ll.2.2.2.1 ll.2.2.2.2.1 ll.2.2.2.2.2 a40 a42 bad)))
+     (fun a42 => _u 94 p.h2 p.h4 p.h11 p.h14 p.h17 p.h18 p.h20 p.h25 p.h29 p.h33 ll.2.2.2.1 ll.2.2.2.2.1 ll.2.2.2.2.2 a40 a41 a42 bad)
+     (fun a42 => _u 95 p.h2 p.h4 p.h9 p.h11 p.h12 p.h17 p.h18 p.h24 p.h29 p.h33 ll.2.2.2.1 ll.2.2.2.2.1 ll.2.2.2.2.2 a40 a42 bad)))
    (fun a40 => Or.elim (udm q)
-    (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok8 4 p.h0 p.h2 p.h11 p.h17 p.h18 p.h21 p.h33 ll.1 ll.2.2.2.1 a40.1 a40.2.2.1 a40.2.2.2.2.2 a46 bad)
+    (fun a46 => _u 96 p.h0 p.h2 p.h11 p.h17 p.h18 p.h21 p.h33 ll.1 ll.2.2.2.1 a40.1 a40.2.2.1 a40.2.2.2.2.2 a46 bad)
     (fun a46 => Or.elim (udm gg)
      (fun a47 => Or.elim (uit ff)
-      (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok8 5 p.h4 p.h8 p.h14 p.h23 a40.1 a40.2.2.1 a48)
-      (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok8 6 p.h0 p.h2 p.h17 p.h18 p.h20 p.h22 p.h25 p.h29 p.h33 ll.2.2.2.1 ll.2.2.2.2.1 ll.2.2.2.2.2 a40.2.1 a40.2.2.2.1 a46 a47 a48 bad))
-     (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok8 7 p.h2 p.h4 p.h11 p.h14 p.h17 p.h18 p.h24 p.h29 p.h33 ll.2.2.2.1 ll.2.2.2.2.1 ll.2.2.2.2.2 a40.2.1 a40.2.2.1 a47 bad)))
- ·exact Or.elim (uoF q)
+      (fun a48 => _u 97 p.h4 p.h8 p.h14 p.h23 a40.1 a40.2.2.1 a48)
+      (fun a48 => _u 98 p.h0 p.h2 p.h17 p.h18 p.h20 p.h22 p.h25 p.h29 p.h33 ll.2.2.2.1 ll.2.2.2.2.1 ll.2.2.2.2.2 a40.2.1 a40.2.2.2.1 a46 a47 a48 bad))
+     (fun a47 => _u 99 p.h2 p.h4 p.h11 p.h14 p.h17 p.h18 p.h24 p.h29 p.h33 ll.2.2.2.1 ll.2.2.2.2.1 ll.2.2.2.2.2 a40.2.1 a40.2.2.1 a47 bad)))
+ .exact Or.elim (uoF q)
    (fun a44 => Or.elim (u3D d)
     (fun a45 => Or.elim (udm i)
      (fun a46 => Or.elim (u3C d)
       (fun a47 => Or.elim (udm ff)
-       (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok8 8 p.h1 p.h3 p.h8 p.h9 p.h11 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.2.2.2.1 a44 a46 a47 a48)
+       (fun a48 => _u 100 p.h1 p.h3 p.h8 p.h9 p.h11 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.2.2.2.1 a44 a46 a47 a48)
        (fun a48 => Or.elim (uAPh d)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok8 9 p.h2 p.h3 p.h7 p.h9 p.h11 p.h17 p.h18 p.h21 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a49 bad)
+        (fun a49 => _u 101 p.h2 p.h3 p.h7 p.h9 p.h11 p.h17 p.h18 p.h21 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a49 bad)
         (fun a49 => Or.elim (uAPm tt)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok8 10 p.h32 hh.2.2.2.2.1 a49 a50)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok8 11 p.h0 p.h2 p.h7 p.h11 p.h17 p.h18 p.h21 p.h22 p.h29 p.h31 hh.1 hh.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a47 a48 a50 bad))))
+         (fun a50 => _u 31 p.h32 hh.2.2.2.2.1 a49 a50)
+         (fun a50 => _u 102 p.h0 p.h2 p.h7 p.h11 p.h17 p.h18 p.h21 p.h22 p.h29 p.h31 hh.1 hh.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a47 a48 a50 bad))))
       (fun a47 => Or.elim (udm aa)
        (fun a48 => Or.elim p.vt
         (fun a49 => Or.elim (udm gg)
          (fun a50 => Or.elim (uAPk w)
           (fun a51 => Or.elim (uj8 q)
-           (fun a52 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok9 0 p.h1 p.h3 p.h9 p.h11 p.h21 hh.1 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a46 a52)
-           (fun a52 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok9 1 p.h0 p.h2 p.h7 p.h9 p.h17 p.h20 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a45 a48 a49 a51 a52 bad))
-          (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok9 2 p.h1 p.h3 p.h11 p.h17 p.h19 p.h21 p.h25 hh.2.2.2.2.2.2.2.1 a44 a46 a48 a50 a51))
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok9 3 p.h1 p.h3 p.h9 p.h11 p.h16 p.h21 p.h24 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a50))
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok9 4 p.h0 p.h2 p.h11 p.h17 p.h21 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a45 a48 a49.1 a49.2.2.1 bad))
+           (fun a52 => _u 103 p.h1 p.h3 p.h9 p.h11 p.h21 hh.1 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a46 a52)
+           (fun a52 => _u 104 p.h0 p.h2 p.h7 p.h9 p.h17 p.h20 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a45 a48 a49 a51 a52 bad))
+          (fun a51 => _u 105 p.h1 p.h3 p.h11 p.h17 p.h19 p.h21 p.h25 hh.2.2.2.2.2.2.2.1 a44 a46 a48 a50 a51))
+         (fun a50 => _u 106 p.h1 p.h3 p.h9 p.h11 p.h16 p.h21 p.h24 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a50))
+        (fun a49 => _u 107 p.h0 p.h2 p.h11 p.h17 p.h21 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a45 a48 a49.1 a49.2.2.1 bad))
        (fun a48 => Or.elim (udm ff)
         (fun a49 => Or.elim (udm e)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok9 5 p.h14 p.h18 p.h23 a46 a48 a49 a50)
+         (fun a50 => _u 108 p.h14 p.h18 p.h23 a46 a48 a49 a50)
          (fun a50 => Or.elim (uit ff)
-          (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok9 6 p.h8 p.h14 p.h18 p.h23 a46 a48 a51)
+          (fun a51 => _u 109 p.h8 p.h14 p.h18 p.h23 a46 a48 a51)
           (fun a51 => Or.elim p.vt
            (fun a52 => Or.elim (uj8 aa)
             (fun a53 => Or.elim (udm gg)
              (fun a54 => Or.elim (uAPl w)
-              (fun a55 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok9 7 p.h0 p.h2 p.h11 p.h17 p.h18 p.h22 p.h28 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a47 a50 a51 a52 a53 a55 bad)
-              (fun a55 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok9 8 p.h1 p.h3 p.h8 p.h11 p.h21 p.h23 p.h29 a44 a45 a46 a49 a55))
-             (fun a54 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok9 9 p.h1 p.h3 p.h8 p.h11 p.h16 p.h18 p.h21 p.h23 p.h24 p.h29 hh.2.2.2.2.2.2.1 a44 a45 a46 a48 a49 a54))
-            (fun a53 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok9 10 p.h8 p.h14 p.h18 p.h23 a46 a49 a53))
-           (fun a52 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok9 11 p.h18 a48 a52.2.2.2.1))))
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok10 0 p.h0 p.h2 p.h7 p.h11 p.h17 p.h18 p.h21 p.h22 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a47 a49 bad))))
+              (fun a55 => _u 110 p.h0 p.h2 p.h11 p.h17 p.h18 p.h22 p.h28 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a47 a50 a51 a52 a53 a55 bad)
+              (fun a55 => _u 111 p.h1 p.h3 p.h8 p.h11 p.h21 p.h23 p.h29 a44 a45 a46 a49 a55))
+             (fun a54 => _u 112 p.h1 p.h3 p.h8 p.h11 p.h16 p.h18 p.h21 p.h23 p.h24 p.h29 hh.2.2.2.2.2.2.1 a44 a45 a46 a48 a49 a54))
+            (fun a53 => _u 113 p.h8 p.h14 p.h18 p.h23 a46 a49 a53))
+           (fun a52 => _u 43 p.h18 a48 a52.2.2.2.1))))
+        (fun a49 => _u 114 p.h0 p.h2 p.h7 p.h11 p.h17 p.h18 p.h21 p.h22 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a47 a49 bad))))
      (fun a46 => Or.elim (uit ff)
-      (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok10 1 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a45 a47 bad)
+      (fun a47 => _u 115 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a45 a47 bad)
       (fun a47 => Or.elim (u3C d)
        (fun a48 => Or.elim (udm ff)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok10 2 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a48 a49 bad)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok10 3 p.h2 p.h3 p.h9 p.h11 p.h17 p.h18 p.h21 p.h22 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a49 bad))
+        (fun a49 => _u 116 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a48 a49 bad)
+        (fun a49 => _u 117 p.h2 p.h3 p.h9 p.h11 p.h17 p.h18 p.h21 p.h22 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a49 bad))
        (fun a48 => Or.elim (uj8 aa)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok10 4 p.h2 p.h3 p.h11 p.h17 p.h18 p.h21 p.h22 p.h28 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a47 a48 a49 bad)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok10 5 p.h2 p.h3 p.h11 p.h17 p.h18 p.h21 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a45 a46 a49 bad)))))
+        (fun a49 => _u 118 p.h2 p.h3 p.h11 p.h17 p.h18 p.h21 p.h22 p.h28 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a47 a48 a49 bad)
+        (fun a49 => _u 119 p.h2 p.h3 p.h11 p.h17 p.h18 p.h21 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a45 a46 a49 bad)))))
     (fun a45 => Or.elim (udm gg)
-     (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok10 6 p.h0 p.h2 p.h8 p.h11 p.h12 p.h14 p.h17 p.h18 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 a45 a46 bad)
-     (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok10 7 p.h1 p.h3 p.h4 p.h9 p.h11 p.h16 p.h21 p.h24 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46)))
+     (fun a46 => _u 120 p.h0 p.h2 p.h8 p.h11 p.h12 p.h14 p.h17 p.h18 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 a45 a46 bad)
+     (fun a46 => _u 36 p.h1 p.h3 p.h4 p.h9 p.h11 p.h16 p.h21 p.h24 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46)))
    (fun a44 => Or.elim (udm gg)
     (fun a45 => Or.elim p.vt
      (fun a46 => Or.elim (u5a d)
-      (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok10 8 p.h2 p.h7 p.h17 p.h18 p.h20 p.h25 p.h29 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a44 a45 a46 a47 bad)
-      (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok10 9 p.h2 p.h7 p.h14 p.h17 p.h18 p.h20 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a44 a45 a46 a47 bad))
-     (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok10 10 p.h0 p.h2 p.h14 p.h17 p.h18 p.h20 p.h25 p.h29 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a44 a45 a46.1 a46.2.2.2.1 bad))
+      (fun a47 => _u 121 p.h2 p.h7 p.h17 p.h18 p.h20 p.h25 p.h29 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a44 a45 a46 a47 bad)
+      (fun a47 => _u 122 p.h2 p.h7 p.h14 p.h17 p.h18 p.h20 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a44 a45 a46 a47 bad))
+     (fun a46 => _u 123 p.h0 p.h2 p.h14 p.h17 p.h18 p.h20 p.h25 p.h29 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a44 a45 a46.1 a46.2.2.2.1 bad))
     (fun a45 => Or.elim (uACF q)
      (fun a46 => Or.elim (uoF z)
-      (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok10 11 p.h2 p.h7 p.h11 p.h12 p.h14 p.h18 p.h24 p.h27 p.h29 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a45 a47 bad)
+      (fun a47 => _u 124 p.h2 p.h7 p.h11 p.h12 p.h14 p.h18 p.h24 p.h27 p.h29 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a45 a47 bad)
       (fun a47 => Or.elim (udm i)
        (fun a48 => Or.elim (ure tt)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok11 0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h18 p.h21 p.h26 p.h29 p.h32 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a46 a47 a48 a49 bad)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok11 1 p.h2 p.h11 p.h12 p.h14 p.h17 p.h18 p.h21 p.h26 p.h31 hh.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a46 a47 a48 a49 bad))
+        (fun a49 => _u 125 p.h2 p.h3 p.h7 p.h11 p.h17 p.h18 p.h21 p.h26 p.h29 p.h32 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a46 a47 a48 a49 bad)
+        (fun a49 => _u 126 p.h2 p.h11 p.h12 p.h14 p.h17 p.h18 p.h21 p.h26 p.h31 hh.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a46 a47 a48 a49 bad))
        (fun a48 => Or.elim (uit ff)
         (fun a49 => Or.elim (uAPn q)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok11 2 p.h2 p.h3 p.h8 p.h9 p.h11 p.h12 p.h17 p.h18 p.h21 p.h26 p.h29 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a47 a50 bad)
+         (fun a50 => _u 127 p.h2 p.h3 p.h8 p.h9 p.h11 p.h12 p.h17 p.h18 p.h21 p.h26 p.h29 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a47 a50 bad)
          (fun a50 => Or.elim (uj8 gg)
           (fun a51 => Or.elim (uAPj d)
-           (fun a52 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok11 3 p.h3 p.h4 p.h8 p.h9 p.h23 p.h26 p.h29 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a47 a49 a52)
-           (fun a52 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok11 4 p.h2 p.h8 p.h14 p.h17 p.h18 p.h20 p.h23 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 a48 a49 a50 a51 a52 bad))
-          (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok11 5 p.h2 p.h3 p.h8 p.h9 p.h11 p.h12 p.h16 p.h18 p.h21 p.h24 p.h29 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a46 a51 bad)))
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok11 6 p.h2 p.h3 p.h11 p.h17 p.h18 p.h21 p.h22 p.h26 p.h29 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a46 a47 a48 a49 bad))))
-     (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok11 7 p.h2 p.h7 p.h11 p.h12 p.h14 p.h17 p.h18 p.h20 p.h29 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a46 bad)))
+           (fun a52 => _u 128 p.h3 p.h4 p.h8 p.h9 p.h23 p.h26 p.h29 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a47 a49 a52)
+           (fun a52 => _u 129 p.h2 p.h8 p.h14 p.h17 p.h18 p.h20 p.h23 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 a48 a49 a50 a51 a52 bad))
+          (fun a51 => _u 130 p.h2 p.h3 p.h8 p.h9 p.h11 p.h12 p.h16 p.h18 p.h21 p.h24 p.h29 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a46 a51 bad)))
+        (fun a49 => _u 131 p.h2 p.h3 p.h11 p.h17 p.h18 p.h21 p.h22 p.h26 p.h29 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a46 a47 a48 a49 bad))))
+     (fun a46 => _u 132 p.h2 p.h7 p.h11 p.h12 p.h14 p.h17 p.h18 p.h20 p.h29 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a46 bad)))
 theorem PointEven74.cut1 {i b v k r e w a c j G f t:ℤ} (p:PointEven74 i b v k r e w a c j G f)
- (h:0≤t ∧ t%2=0 ∧ a+G-w-f≤t+1 ∧ (G=0 ∨ (r-f)/2-(r-f)/2%2≤t)):
- 0 ≤ 100000000*i-54475607*b-88502303*v+32246323*k+18460210*r+6443582*e-19576194*w+6786479*c-18236899*G+18306049*f+18306049*t-24351248*(a/2):=by
+ (h:0<=t /\ t%2=0 /\ a+G-w-f<=t+1 /\ (G=0 \/ (r-f)/2-(r-f)/2%2<=t)):
+ 0 <= 100000000*i-54475607*b-88502303*v+32246323*k+18460210*r+6443582*e-19576194*w+6786479*c-18236899*G+18306049*f+18306049*t-24351248*(a/2):=by
  have pp:=p.uAA1 h
  clear p h
  revert pp
  apply uBkA
 private theorem uBkB {i b v k r e w a c j G f t q aa gg ff d tt u z:ℤ} (p:HullMoving74 i b v k r e w a c j G f t q aa gg ff d tt u z):
- 0 ≤ 100000000*i-56564734*b+100000000*v+44693814*k+26816288*r-24520084*e-34081441*w+7161387*c-1245188*j-10197310*G+10404842*f+10404842*t-20809684*aa:=by
+ 0 <= 100000000*i-56564734*b+100000000*v+44693814*k+26816288*r-24520084*e-34081441*w+7161387*c-1245188*j-10197310*G+10404842*f+10404842*t-20809684*aa:=by
+ let _u:=ub4 i b v k r e w a c j G f t q aa gg ff d tt u z
  by_contra! bad
  rcases p.br with zz|ll|hh
- ·exact Or.elim (udm q)
+ .exact Or.elim (udm q)
    (fun a42 => Or.elim (udm i)
     (fun a43 => Or.elim (uit gg)
-     (fun a44 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok11 8 p.h15 p.h17 p.h25 a44)
+     (fun a44 => _u 0 p.h15 p.h17 p.h25 a44)
      (fun a44 => Or.elim (udm aa)
-      (fun a45 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok11 9 p.h2 p.h3 p.h5 p.h10 p.h11 p.h12 p.h24 p.h30 zz.1.2.1 zz.1.2.2.2.1 zz.1.2.2.2.2.2.2.2 a43 a44 a45 bad)
+      (fun a45 => _u 133 p.h2 p.h3 p.h5 p.h10 p.h11 p.h12 p.h24 p.h30 zz.1.2.1 zz.1.2.2.2.1 zz.1.2.2.2.2.2.2.2 a43 a44 a45 bad)
       (fun a45 => Or.elim (uit q)
-       (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok11 10 p.h2 p.h3 p.h5 p.h8 p.h11 p.h15 p.h18 p.h21 p.h24 p.h33 zz.1.2.2.2.1 a43 a44 a46 bad)
+       (fun a46 => _u 134 p.h2 p.h3 p.h5 p.h8 p.h11 p.h15 p.h18 p.h21 p.h24 p.h33 zz.1.2.2.2.1 a43 a44 a46 bad)
        (fun a46 => Or.elim (udm e)
         (fun a47 => Or.elim (udm ff)
-         (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok11 11 p.h14 p.h18 p.h23 a43 a45 a47 a48)
-         (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok12 0 p.h2 p.h3 p.h11 p.h13 p.h15 p.h18 p.h21 p.h22 p.h24 p.h33 zz.1.2.2.2.1 a42 a43 a44 a47 a48 bad))
-        (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok12 1 p.h2 p.h3 p.h11 p.h15 p.h18 p.h20 p.h24 p.h33 zz.1.2.2.2.1 zz.1.2.2.2.2.2.2.2 a43 a44 a46 a47 bad)))))
+         (fun a48 => _u 135 p.h14 p.h18 p.h23 a43 a45 a47 a48)
+         (fun a48 => _u 136 p.h2 p.h3 p.h11 p.h13 p.h15 p.h18 p.h21 p.h22 p.h24 p.h33 zz.1.2.2.2.1 a42 a43 a44 a47 a48 bad))
+        (fun a47 => _u 137 p.h2 p.h3 p.h11 p.h15 p.h18 p.h20 p.h24 p.h33 zz.1.2.2.2.1 zz.1.2.2.2.2.2.2.2 a43 a44 a46 a47 bad)))))
     (fun a43 => Or.elim (uit gg)
-     (fun a44 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok12 2 p.h15 p.h17 p.h25 a44)
+     (fun a44 => _u 0 p.h15 p.h17 p.h25 a44)
      (fun a44 => Or.elim (uit ff)
-      (fun a45 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok12 3 p.h12 p.h23 zz.1.2.2.2.2.2.1 a45)
+      (fun a45 => _u 54 p.h12 p.h23 zz.1.2.2.2.2.2.1 a45)
       (fun a45 => Or.elim (udm aa)
        (fun a46 => Or.elim (udm w)
         (fun a47 => Or.elim (uit q)
-         (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok12 4 p.h2 p.h3 p.h4 p.h5 p.h21 p.h22 p.h24 p.h30 zz.1.2.1 zz.1.2.2.2.1 zz.1.2.2.2.2.2.1 a44 a45 a46 a47 a48 bad)
-         (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok12 5 p.h2 p.h3 p.h6 p.h20 p.h22 p.h24 p.h30 zz.1.2.1 zz.1.2.2.2.1 zz.1.2.2.2.2.2.1 a43 a44 a45 a46 a47 a48 bad))
-        (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok12 6 p.h2 p.h3 p.h4 p.h11 p.h21 p.h22 p.h24 p.h30 zz.1.2.1 zz.1.2.2.2.1 zz.1.2.2.2.2.2.1 a42 a44 a45 a46 a47 bad))
+         (fun a48 => _u 138 p.h2 p.h3 p.h4 p.h5 p.h21 p.h22 p.h24 p.h30 zz.1.2.1 zz.1.2.2.2.1 zz.1.2.2.2.2.2.1 a44 a45 a46 a47 a48 bad)
+         (fun a48 => _u 139 p.h2 p.h3 p.h6 p.h20 p.h22 p.h24 p.h30 zz.1.2.1 zz.1.2.2.2.1 zz.1.2.2.2.2.2.1 a43 a44 a45 a46 a47 a48 bad))
+        (fun a47 => _u 140 p.h2 p.h3 p.h4 p.h11 p.h21 p.h22 p.h24 p.h30 zz.1.2.1 zz.1.2.2.2.1 zz.1.2.2.2.2.2.1 a42 a44 a45 a46 a47 bad))
        (fun a46 => Or.elim (udm tt)
         (fun a47 => Or.elim (udm ff)
          (fun a48 => Or.elim (udm d)
-          (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok12 7 p.h3 p.h11 p.h15 p.h18 p.h21 p.h23 p.h24 p.h29 p.h32 p.h33 zz.1.2.2.2.1 zz.1.2.2.2.2.2.1 a42 a43 a44 a46 a47 a48 a49 bad)
-          (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok12 8 p.h2 p.h3 p.h4 p.h11 p.h14 p.h18 p.h22 p.h24 p.h28 p.h30 zz.1.2.1 zz.1.2.2.2.1 zz.1.2.2.2.2.1 zz.1.2.2.2.2.2.1 a44 a45 a49 bad))
+          (fun a49 => _u 141 p.h3 p.h11 p.h15 p.h18 p.h21 p.h23 p.h24 p.h29 p.h32 p.h33 zz.1.2.2.2.1 zz.1.2.2.2.2.2.1 a42 a43 a44 a46 a47 a48 a49 bad)
+          (fun a49 => _u 142 p.h2 p.h3 p.h4 p.h11 p.h14 p.h18 p.h22 p.h24 p.h28 p.h30 zz.1.2.1 zz.1.2.2.2.1 zz.1.2.2.2.2.1 zz.1.2.2.2.2.2.1 a44 a45 a49 bad))
          (fun a48 => Or.elim (uoF aa)
-          (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok12 9 p.h2 p.h3 p.h4 p.h7 p.h11 p.h13 p.h21 p.h22 p.h24 p.h30 zz.1.2.1 zz.1.2.2.2.1 a42 a44 a48 a49 bad)
-          (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok12 10 p.h2 p.h3 p.h11 p.h13 p.h15 p.h18 p.h21 p.h24 p.h32 p.h33 zz.1.2.2.2.1 zz.1.2.2.2.2.2.1 a42 a43 a44 a47 a49 bad)))
+          (fun a49 => _u 143 p.h2 p.h3 p.h4 p.h7 p.h11 p.h13 p.h21 p.h22 p.h24 p.h30 zz.1.2.1 zz.1.2.2.2.1 a42 a44 a48 a49 bad)
+          (fun a49 => _u 144 p.h2 p.h3 p.h11 p.h13 p.h15 p.h18 p.h21 p.h24 p.h32 p.h33 zz.1.2.2.2.1 zz.1.2.2.2.2.2.1 a42 a43 a44 a47 a49 bad)))
         (fun a47 => Or.elim (udm w)
          (fun a48 => Or.elim (uit q)
-          (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok12 11 p.h2 p.h3 p.h4 p.h5 p.h15 p.h18 p.h21 p.h24 p.h33 zz.1.2.2.2.1 zz.1.2.2.2.2.2.1 a44 a48 a49 bad)
-          (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok13 0 p.h2 p.h3 p.h6 p.h13 p.h14 p.h18 p.h20 p.h24 p.h31 zz.1.2.1 zz.1.2.2.2.1 zz.1.2.2.2.2.2.1 a43 a44 a47 a48 a49 bad))
+          (fun a49 => _u 145 p.h2 p.h3 p.h4 p.h5 p.h15 p.h18 p.h21 p.h24 p.h33 zz.1.2.2.2.1 zz.1.2.2.2.2.2.1 a44 a48 a49 bad)
+          (fun a49 => _u 146 p.h2 p.h3 p.h6 p.h13 p.h14 p.h18 p.h20 p.h24 p.h31 zz.1.2.1 zz.1.2.2.2.1 zz.1.2.2.2.2.2.1 a43 a44 a47 a48 a49 bad))
          (fun a48 => Or.elim (udm ff)
-          (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok13 1 p.h2 p.h3 p.h4 p.h11 p.h14 p.h18 p.h21 p.h23 p.h24 p.h31 zz.1.2.1 zz.1.2.2.2.1 zz.1.2.2.2.2.2.1 a42 a44 a47 a48 a49 bad)
-          (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok13 2 p.h2 p.h3 p.h4 p.h11 p.h13 p.h14 p.h18 p.h21 p.h22 p.h24 p.h31 zz.1.2.1 zz.1.2.2.2.1 zz.1.2.2.2.2.2.1 a42 a44 a47 a49 bad))))))))
+          (fun a49 => _u 147 p.h2 p.h3 p.h4 p.h11 p.h14 p.h18 p.h21 p.h23 p.h24 p.h31 zz.1.2.1 zz.1.2.2.2.1 zz.1.2.2.2.2.2.1 a42 a44 a47 a48 a49 bad)
+          (fun a49 => _u 148 p.h2 p.h3 p.h4 p.h11 p.h13 p.h14 p.h18 p.h21 p.h22 p.h24 p.h31 zz.1.2.1 zz.1.2.2.2.1 zz.1.2.2.2.2.2.1 a42 a44 a47 a49 bad))))))))
    (fun a42 => Or.elim (uit gg)
-    (fun a43 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok13 3 p.h15 p.h17 p.h25 a43)
-    (fun a43 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok13 4 p.h2 p.h3 p.h4 p.h11 p.h13 p.h14 p.h18 p.h20 p.h24 p.h30 zz.1.2.1 zz.1.2.2.2.1 zz.1.2.2.2.2.2.1 zz.1.2.2.2.2.2.2.1 a42 a43 bad))
- ·exact Or.elim (udm q)
+    (fun a43 => _u 0 p.h15 p.h17 p.h25 a43)
+    (fun a43 => _u 149 p.h2 p.h3 p.h4 p.h11 p.h13 p.h14 p.h18 p.h20 p.h24 p.h30 zz.1.2.1 zz.1.2.2.2.1 zz.1.2.2.2.2.2.1 zz.1.2.2.2.2.2.2.1 a42 a43 bad))
+ .exact Or.elim (udm q)
    (fun a40 => Or.elim (uit ff)
     (fun a41 => Or.elim (udm d)
-     (fun a42 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok13 5 p.h6 p.h8 p.h23 p.h29 a41 a42)
+     (fun a42 => _u 7 p.h6 p.h8 p.h23 p.h29 a41 a42)
      (fun a42 => Or.elim (ure tt)
       (fun a43 => Or.elim (uj8 d)
-       (fun a44 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok13 6 p.h1 p.h3 p.h4 p.h8 p.h9 p.h11 p.h21 p.h23 p.h29 p.h32 p.h33 ll.1 a40 a41 a43 a44)
+       (fun a44 => _u 150 p.h1 p.h3 p.h4 p.h8 p.h9 p.h11 p.h21 p.h23 p.h29 p.h32 p.h33 ll.1 a40 a41 a43 a44)
        (fun a44 => Or.elim (u3E tt)
-        (fun a45 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok13 7 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h32 p.h33 ll.1 ll.2.2.1 a40 a41 a45 bad)
+        (fun a45 => _u 151 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h32 p.h33 ll.1 ll.2.2.1 a40 a41 a45 bad)
         (fun a45 => Or.elim (udm gg)
          (fun a46 => Or.elim (uoF w)
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok13 8 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h17 p.h18 p.h28 p.h32 p.h33 ll.1 ll.2.2.1 a43 a44 a47 bad)
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok13 9 p.h2 p.h3 p.h4 p.h8 p.h11 p.h14 p.h17 p.h18 p.h21 p.h23 p.h25 p.h31 ll.2.2.1 a40 a41 a45 a46 a47 bad))
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok13 10 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h16 p.h18 p.h21 p.h23 p.h24 p.h32 p.h33 ll.2.2.1 a40 a41 a43 a46 bad))))
+          (fun a47 => _u 152 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h17 p.h18 p.h28 p.h32 p.h33 ll.1 ll.2.2.1 a43 a44 a47 bad)
+          (fun a47 => _u 153 p.h2 p.h3 p.h4 p.h8 p.h11 p.h14 p.h17 p.h18 p.h21 p.h23 p.h25 p.h31 ll.2.2.1 a40 a41 a45 a46 a47 bad))
+         (fun a46 => _u 154 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h16 p.h18 p.h21 p.h23 p.h24 p.h32 p.h33 ll.2.2.1 a40 a41 a43 a46 bad))))
       (fun a43 => Or.elim (udm gg)
        (fun a44 => Or.elim (uj8 w)
         (fun a45 => Or.elim (uit q)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok13 11 p.h2 p.h3 p.h4 p.h5 p.h8 p.h11 p.h14 p.h17 p.h18 p.h21 p.h23 p.h25 p.h31 ll.2.2.1 a41 a43 a44 a46 bad)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok14 0 p.h2 p.h3 p.h8 p.h9 p.h14 p.h17 p.h18 p.h20 p.h23 p.h25 p.h28 p.h31 ll.2.2.1 a41 a42 a43 a44 a45 a46 bad))
+         (fun a46 => _u 155 p.h2 p.h3 p.h4 p.h5 p.h8 p.h11 p.h14 p.h17 p.h18 p.h21 p.h23 p.h25 p.h31 ll.2.2.1 a41 a43 a44 a46 bad)
+         (fun a46 => _u 156 p.h2 p.h3 p.h8 p.h9 p.h14 p.h17 p.h18 p.h20 p.h23 p.h25 p.h28 p.h31 ll.2.2.1 a41 a42 a43 a44 a45 a46 bad))
         (fun a45 => Or.elim (uj8 d)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok14 1 p.h1 p.h3 p.h4 p.h8 p.h11 p.h21 p.h23 p.h29 a40 a41 a45 a46)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok14 2 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h14 p.h17 p.h18 p.h21 p.h25 p.h28 p.h31 ll.2.2.1 a40 a43 a44 a46 bad)))
-       (fun a44 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok14 3 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h14 p.h16 p.h18 p.h21 p.h24 p.h28 p.h33 ll.2.2.1 a40 a42 a44 bad))))
+         (fun a46 => _u 157 p.h1 p.h3 p.h4 p.h8 p.h11 p.h21 p.h23 p.h29 a40 a41 a45 a46)
+         (fun a46 => _u 158 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h14 p.h17 p.h18 p.h21 p.h25 p.h28 p.h31 ll.2.2.1 a40 a43 a44 a46 bad)))
+       (fun a44 => _u 159 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h14 p.h16 p.h18 p.h21 p.h24 p.h28 p.h33 ll.2.2.1 a40 a42 a44 bad))))
     (fun a41 => Or.elim (u3E tt)
      (fun a42 => Or.elim (udm ff)
       (fun a43 => Or.elim (udm d)
-       (fun a44 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok14 4 p.h1 p.h3 p.h4 p.h8 p.h9 p.h11 p.h21 p.h23 p.h29 p.h32 p.h33 ll.1 a40 a42 a43 a44)
+       (fun a44 => _u 160 p.h1 p.h3 p.h4 p.h8 p.h9 p.h11 p.h21 p.h23 p.h29 p.h32 p.h33 ll.1 a40 a42 a43 a44)
        (fun a44 => Or.elim (udm aa)
         (fun a45 => Or.elim (u3D tt)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok14 5 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h17 p.h21 p.h23 p.h32 p.h33 ll.1 ll.2.2.1 a40 a43 a45 a46 bad)
+         (fun a46 => _u 161 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h17 p.h21 p.h23 p.h32 p.h33 ll.1 ll.2.2.1 a40 a43 a45 a46 bad)
          (fun a46 => Or.elim (udm gg)
           (fun a47 => Or.elim (uoF w)
-           (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok14 6 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h17 p.h28 p.h32 p.h33 ll.1 ll.2.2.1 a42 a44 a45 a48 bad)
-           (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok14 7 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h21 p.h22 p.h25 p.h31 ll.2.2.1 a40 a41 a45 a46 a47 a48 bad))
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok14 8 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h16 p.h21 p.h23 p.h24 p.h32 p.h33 ll.2.2.1 a40 a42 a43 a45 a47 bad)))
-        (fun a45 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok14 9 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h18 p.h21 p.h23 p.h32 p.h33 ll.1 ll.2.2.1 a40 a42 a43 a45 bad)))
+           (fun a48 => _u 162 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h17 p.h28 p.h32 p.h33 ll.1 ll.2.2.1 a42 a44 a45 a48 bad)
+           (fun a48 => _u 163 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h21 p.h22 p.h25 p.h31 ll.2.2.1 a40 a41 a45 a46 a47 a48 bad))
+          (fun a47 => _u 164 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h16 p.h21 p.h23 p.h24 p.h32 p.h33 ll.2.2.1 a40 a42 a43 a45 a47 bad)))
+        (fun a45 => _u 165 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h18 p.h21 p.h23 p.h32 p.h33 ll.1 ll.2.2.1 a40 a42 a43 a45 bad)))
       (fun a43 => Or.elim (u3C tt)
-       (fun a44 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok14 10 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h13 p.h17 p.h18 p.h21 p.h32 p.h33 ll.1 ll.2.2.1 a40 a44 bad)
+       (fun a44 => _u 166 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h13 p.h17 p.h18 p.h21 p.h32 p.h33 ll.1 ll.2.2.1 a40 a44 bad)
        (fun a44 => Or.elim (udm aa)
         (fun a45 => Or.elim (udm gg)
          (fun a46 => Or.elim (uoF w)
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok14 11 p.h2 p.h3 p.h4 p.h9 p.h11 p.h13 p.h17 p.h22 p.h33 ll.1 ll.2.2.1 ll.2.2.2.1 a43 a45 a47 bad)
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok15 0 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h21 p.h22 p.h25 p.h31 ll.2.2.1 a40 a43 a44 a45 a46 a47 bad))
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok15 1 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h13 p.h16 p.h21 p.h24 p.h32 p.h33 ll.2.2.1 a40 a42 a45 a46 bad))
+          (fun a47 => _u 167 p.h2 p.h3 p.h4 p.h9 p.h11 p.h13 p.h17 p.h22 p.h33 ll.1 ll.2.2.1 ll.2.2.2.1 a43 a45 a47 bad)
+          (fun a47 => _u 168 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h21 p.h22 p.h25 p.h31 ll.2.2.1 a40 a43 a44 a45 a46 a47 bad))
+         (fun a46 => _u 169 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h13 p.h16 p.h21 p.h24 p.h32 p.h33 ll.2.2.1 a40 a42 a45 a46 bad))
         (fun a45 => Or.elim (u3D tt)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok15 2 p.h2 p.h3 p.h4 p.h8 p.h11 p.h13 p.h17 p.h18 p.h21 p.h32 p.h33 ll.1 ll.2.2.1 a40 a45 a46 bad)
+         (fun a46 => _u 170 p.h2 p.h3 p.h4 p.h8 p.h11 p.h13 p.h17 p.h18 p.h21 p.h32 p.h33 ll.1 ll.2.2.1 a40 a45 a46 bad)
          (fun a46 => Or.elim (uj8 aa)
           (fun a47 => Or.elim (udm gg)
            (fun a48 => Or.elim (uoF w)
-            (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok15 3 p.h2 p.h3 p.h4 p.h8 p.h11 p.h13 p.h17 p.h18 p.h32 p.h33 ll.1 ll.2.2.1 a42 a45 a49 bad)
-            (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok15 4 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h21 p.h22 p.h25 p.h31 ll.2.2.1 a40 a43 a46 a47 a48 a49 bad))
-           (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok15 5 p.h2 p.h3 p.h4 p.h8 p.h11 p.h13 p.h16 p.h18 p.h21 p.h24 p.h32 p.h33 ll.2.2.1 a40 a42 a45 a48 bad))
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok15 6 p.h2 p.h3 p.h4 p.h8 p.h11 p.h13 p.h17 p.h18 p.h21 p.h32 p.h33 ll.1 ll.2.2.1 a40 a42 a47 bad))))))
+            (fun a49 => _u 171 p.h2 p.h3 p.h4 p.h8 p.h11 p.h13 p.h17 p.h18 p.h32 p.h33 ll.1 ll.2.2.1 a42 a45 a49 bad)
+            (fun a49 => _u 172 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h21 p.h22 p.h25 p.h31 ll.2.2.1 a40 a43 a46 a47 a48 a49 bad))
+           (fun a48 => _u 173 p.h2 p.h3 p.h4 p.h8 p.h11 p.h13 p.h16 p.h18 p.h21 p.h24 p.h32 p.h33 ll.2.2.1 a40 a42 a45 a48 bad))
+          (fun a47 => _u 174 p.h2 p.h3 p.h4 p.h8 p.h11 p.h13 p.h17 p.h18 p.h21 p.h32 p.h33 ll.1 ll.2.2.1 a40 a42 a47 bad))))))
      (fun a42 => Or.elim (udm aa)
       (fun a43 => Or.elim (udm gg)
        (fun a44 => Or.elim (uj8 w)
         (fun a45 => Or.elim (udm i)
          (fun a46 => Or.elim (udm e)
           (fun a47 => Or.elim (ure tt)
-           (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok15 7 p.h2 p.h3 p.h9 p.h11 p.h13 p.h17 p.h21 p.h32 p.h33 ll.1 ll.2.2.1 a40 a43 a46 a47 a48 bad)
-           (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok15 8 p.h2 p.h3 p.h5 p.h11 p.h12 p.h17 p.h21 p.h25 p.h31 ll.2.2.1 a40 a43 a44 a46 a47 a48 bad))
+           (fun a48 => _u 175 p.h2 p.h3 p.h9 p.h11 p.h13 p.h17 p.h21 p.h32 p.h33 ll.1 ll.2.2.1 a40 a43 a46 a47 a48 bad)
+           (fun a48 => _u 176 p.h2 p.h3 p.h5 p.h11 p.h12 p.h17 p.h21 p.h25 p.h31 ll.2.2.1 a40 a43 a44 a46 a47 a48 bad))
           (fun a47 => Or.elim (udm w)
            (fun a48 => Or.elim (uit q)
-            (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok15 9 p.h2 p.h3 p.h5 p.h8 p.h17 p.h21 p.h22 p.h25 p.h31 ll.2.2.1 a41 a42 a43 a44 a46 a48 a49 bad)
-            (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok15 10 p.h0 p.h2 p.h3 p.h13 p.h17 p.h20 p.h22 p.h25 p.h31 ll.2.2.1 a41 a42 a43 a44 a47 a48 a49 bad))
+            (fun a49 => _u 177 p.h2 p.h3 p.h5 p.h8 p.h17 p.h21 p.h22 p.h25 p.h31 ll.2.2.1 a41 a42 a43 a44 a46 a48 a49 bad)
+            (fun a49 => _u 178 p.h0 p.h2 p.h3 p.h13 p.h17 p.h20 p.h22 p.h25 p.h31 ll.2.2.1 a41 a42 a43 a44 a47 a48 a49 bad))
            (fun a48 => Or.elim (udm d)
-            (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok15 11 p.h2 p.h3 p.h8 p.h11 p.h17 p.h21 p.h25 p.h29 p.h31 ll.2.2.1 a40 a42 a43 a44 a46 a48 a49 bad)
-            (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok16 0 p.h2 p.h3 p.h11 p.h17 p.h22 p.h25 p.h28 p.h31 ll.2.2.1 a41 a42 a43 a44 a45 a46 a47 a49 bad))))
+            (fun a49 => _u 179 p.h2 p.h3 p.h8 p.h11 p.h17 p.h21 p.h25 p.h29 p.h31 ll.2.2.1 a40 a42 a43 a44 a46 a48 a49 bad)
+            (fun a49 => _u 180 p.h2 p.h3 p.h11 p.h17 p.h22 p.h25 p.h28 p.h31 ll.2.2.1 a41 a42 a43 a44 a45 a46 a47 a49 bad))))
          (fun a46 => Or.elim (uit q)
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok16 1 p.h2 p.h3 p.h4 p.h5 p.h8 p.h11 p.h17 p.h21 p.h22 p.h25 p.h31 ll.2.2.1 a41 a42 a43 a44 a47 bad)
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok16 2 p.h2 p.h3 p.h13 p.h17 p.h20 p.h22 p.h25 p.h31 ll.2.2.1 ll.2.2.2.1 a41 a42 a43 a44 a45 a46 a47 bad)))
+          (fun a47 => _u 181 p.h2 p.h3 p.h4 p.h5 p.h8 p.h11 p.h17 p.h21 p.h22 p.h25 p.h31 ll.2.2.1 a41 a42 a43 a44 a47 bad)
+          (fun a47 => _u 182 p.h2 p.h3 p.h13 p.h17 p.h20 p.h22 p.h25 p.h31 ll.2.2.1 ll.2.2.2.1 a41 a42 a43 a44 a45 a46 a47 bad)))
         (fun a45 => Or.elim (udm d)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok16 3 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h21 p.h25 p.h29 p.h31 ll.2.2.1 a40 a42 a43 a44 a45 a46 bad)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok16 4 p.h2 p.h3 p.h4 p.h11 p.h17 p.h21 p.h22 p.h25 p.h28 p.h31 ll.2.2.1 ll.2.2.2.1 a40 a41 a42 a43 a44 a46 bad)))
-       (fun a44 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok16 5 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h13 p.h16 p.h21 p.h22 p.h24 p.h33 ll.2.2.1 a40 a41 a43 a44 bad))
+         (fun a46 => _u 183 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h21 p.h25 p.h29 p.h31 ll.2.2.1 a40 a42 a43 a44 a45 a46 bad)
+         (fun a46 => _u 184 p.h2 p.h3 p.h4 p.h11 p.h17 p.h21 p.h22 p.h25 p.h28 p.h31 ll.2.2.1 ll.2.2.2.1 a40 a41 a42 a43 a44 a46 bad)))
+       (fun a44 => _u 185 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h13 p.h16 p.h21 p.h22 p.h24 p.h33 ll.2.2.1 a40 a41 a43 a44 bad))
       (fun a43 => Or.elim (ure tt)
        (fun a44 => Or.elim (udm ff)
         (fun a45 => Or.elim (udm d)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok16 6 p.h1 p.h3 p.h4 p.h8 p.h11 p.h18 p.h21 p.h23 p.h29 p.h32 p.h33 ll.1 a40 a43 a44 a45 a46)
+         (fun a46 => _u 186 p.h1 p.h3 p.h4 p.h8 p.h11 p.h18 p.h21 p.h23 p.h29 p.h32 p.h33 ll.1 a40 a43 a44 a45 a46)
          (fun a46 => Or.elim (uj8 aa)
           (fun a47 => Or.elim (udm gg)
            (fun a48 => Or.elim (uoF w)
-            (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok16 7 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h18 p.h28 p.h32 p.h33 ll.1 ll.2.2.1 a43 a44 a46 a49 bad)
-            (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok16 8 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h21 p.h22 p.h25 p.h31 ll.2.2.1 a40 a41 a42 a47 a48 a49 bad))
-           (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok16 9 p.h2 p.h3 p.h4 p.h8 p.h11 p.h16 p.h18 p.h21 p.h23 p.h24 p.h32 p.h33 ll.2.2.1 a40 a43 a44 a45 a48 bad))
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok16 10 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h18 p.h21 p.h23 p.h32 p.h33 ll.1 ll.2.2.1 a40 a44 a45 a47 bad)))
+            (fun a49 => _u 187 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h18 p.h28 p.h32 p.h33 ll.1 ll.2.2.1 a43 a44 a46 a49 bad)
+            (fun a49 => _u 188 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h21 p.h22 p.h25 p.h31 ll.2.2.1 a40 a41 a42 a47 a48 a49 bad))
+           (fun a48 => _u 189 p.h2 p.h3 p.h4 p.h8 p.h11 p.h16 p.h18 p.h21 p.h23 p.h24 p.h32 p.h33 ll.2.2.1 a40 a43 a44 a45 a48 bad))
+          (fun a47 => _u 190 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h18 p.h21 p.h23 p.h32 p.h33 ll.1 ll.2.2.1 a40 a44 a45 a47 bad)))
         (fun a45 => Or.elim (uoF aa)
          (fun a46 => Or.elim (udm gg)
           (fun a47 => Or.elim (uoF w)
-           (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok16 11 p.h2 p.h3 p.h4 p.h11 p.h13 p.h17 p.h18 p.h22 p.h33 ll.1 ll.2.2.1 ll.2.2.2.1 a45 a48 bad)
-           (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok17 0 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h21 p.h22 p.h25 p.h31 ll.2.2.1 a40 a42 a45 a46 a47 a48 bad))
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok17 1 p.h2 p.h3 p.h4 p.h8 p.h11 p.h13 p.h16 p.h18 p.h21 p.h24 p.h32 p.h33 ll.2.2.1 a40 a43 a44 a47 bad))
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok17 2 p.h2 p.h3 p.h4 p.h8 p.h11 p.h13 p.h17 p.h18 p.h21 p.h32 p.h33 ll.1 ll.2.2.1 a40 a44 a46 bad)))
+           (fun a48 => _u 191 p.h2 p.h3 p.h4 p.h11 p.h13 p.h17 p.h18 p.h22 p.h33 ll.1 ll.2.2.1 ll.2.2.2.1 a45 a48 bad)
+           (fun a48 => _u 192 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h21 p.h22 p.h25 p.h31 ll.2.2.1 a40 a42 a45 a46 a47 a48 bad))
+          (fun a47 => _u 193 p.h2 p.h3 p.h4 p.h8 p.h11 p.h13 p.h16 p.h18 p.h21 p.h24 p.h32 p.h33 ll.2.2.1 a40 a43 a44 a47 bad))
+         (fun a46 => _u 194 p.h2 p.h3 p.h4 p.h8 p.h11 p.h13 p.h17 p.h18 p.h21 p.h32 p.h33 ll.1 ll.2.2.1 a40 a44 a46 bad)))
        (fun a44 => Or.elim (uj8 aa)
         (fun a45 => Or.elim (udm gg)
          (fun a46 => Or.elim (uj8 w)
           (fun a47 => Or.elim (udm i)
            (fun a48 => Or.elim (udm e)
-            (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok17 3 p.h2 p.h3 p.h11 p.h13 p.h14 p.h17 p.h18 p.h21 p.h33 ll.1 ll.2.2.1 a40 a43 a48 a49 bad)
+            (fun a49 => _u 195 p.h2 p.h3 p.h11 p.h13 p.h14 p.h17 p.h18 p.h21 p.h33 ll.1 ll.2.2.1 a40 a43 a48 a49 bad)
             (fun a49 => Or.elim (udm w)
              (fun a50 => Or.elim (uit q)
-              (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok17 4 p.h2 p.h3 p.h5 p.h8 p.h17 p.h21 p.h22 p.h25 p.h31 ll.2.2.1 a41 a44 a45 a46 a48 a50 a51 bad)
-              (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok17 5 p.h0 p.h2 p.h3 p.h13 p.h17 p.h20 p.h22 p.h25 p.h31 ll.2.2.1 a41 a44 a45 a46 a49 a50 a51 bad))
+              (fun a51 => _u 196 p.h2 p.h3 p.h5 p.h8 p.h17 p.h21 p.h22 p.h25 p.h31 ll.2.2.1 a41 a44 a45 a46 a48 a50 a51 bad)
+              (fun a51 => _u 197 p.h0 p.h2 p.h3 p.h13 p.h17 p.h20 p.h22 p.h25 p.h31 ll.2.2.1 a41 a44 a45 a46 a49 a50 a51 bad))
              (fun a50 => Or.elim (udm d)
-              (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok17 6 p.h2 p.h3 p.h8 p.h11 p.h17 p.h21 p.h25 p.h29 p.h31 ll.2.2.1 a40 a44 a45 a46 a48 a50 a51 bad)
-              (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok17 7 p.h2 p.h3 p.h11 p.h17 p.h22 p.h25 p.h28 p.h31 ll.2.2.1 a41 a44 a45 a46 a47 a48 a49 a51 bad))))
+              (fun a51 => _u 198 p.h2 p.h3 p.h8 p.h11 p.h17 p.h21 p.h25 p.h29 p.h31 ll.2.2.1 a40 a44 a45 a46 a48 a50 a51 bad)
+              (fun a51 => _u 199 p.h2 p.h3 p.h11 p.h17 p.h22 p.h25 p.h28 p.h31 ll.2.2.1 a41 a44 a45 a46 a47 a48 a49 a51 bad))))
            (fun a48 => Or.elim (uit q)
-            (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok17 8 p.h2 p.h3 p.h4 p.h5 p.h8 p.h11 p.h17 p.h21 p.h22 p.h25 p.h31 ll.2.2.1 a41 a44 a45 a46 a49 bad)
-            (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok17 9 p.h2 p.h3 p.h13 p.h17 p.h20 p.h22 p.h25 p.h31 ll.2.2.1 ll.2.2.2.1 a41 a44 a45 a46 a47 a48 a49 bad)))
+            (fun a49 => _u 200 p.h2 p.h3 p.h4 p.h5 p.h8 p.h11 p.h17 p.h21 p.h22 p.h25 p.h31 ll.2.2.1 a41 a44 a45 a46 a49 bad)
+            (fun a49 => _u 201 p.h2 p.h3 p.h13 p.h17 p.h20 p.h22 p.h25 p.h31 ll.2.2.1 ll.2.2.2.1 a41 a44 a45 a46 a47 a48 a49 bad)))
           (fun a47 => Or.elim (udm d)
-           (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok17 10 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h21 p.h25 p.h29 p.h31 ll.2.2.1 a40 a44 a45 a46 a47 a48 bad)
-           (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok17 11 p.h2 p.h3 p.h4 p.h11 p.h17 p.h21 p.h22 p.h25 p.h28 p.h31 ll.2.2.1 ll.2.2.2.1 a40 a41 a44 a45 a46 a48 bad)))
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok18 0 p.h2 p.h3 p.h4 p.h8 p.h11 p.h13 p.h16 p.h18 p.h21 p.h22 p.h24 p.h33 ll.2.2.1 a40 a41 a46 bad))
+           (fun a48 => _u 202 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h21 p.h25 p.h29 p.h31 ll.2.2.1 a40 a44 a45 a46 a47 a48 bad)
+           (fun a48 => _u 203 p.h2 p.h3 p.h4 p.h11 p.h17 p.h21 p.h22 p.h25 p.h28 p.h31 ll.2.2.1 ll.2.2.2.1 a40 a41 a44 a45 a46 a48 bad)))
+         (fun a46 => _u 204 p.h2 p.h3 p.h4 p.h8 p.h11 p.h13 p.h16 p.h18 p.h21 p.h22 p.h24 p.h33 ll.2.2.1 a40 a41 a46 bad))
         (fun a45 => Or.elim (uDdL tt)
          (fun a46 => Or.elim (udm ff)
           (fun a47 => Or.elim (udm d)
-           (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok18 1 p.h1 p.h3 p.h4 p.h8 p.h11 p.h18 p.h21 p.h23 p.h29 p.h32 p.h33 ll.1 a40 a45 a46 a47 a48)
+           (fun a48 => _u 205 p.h1 p.h3 p.h4 p.h8 p.h11 p.h18 p.h21 p.h23 p.h29 p.h32 p.h33 ll.1 a40 a45 a46 a47 a48)
            (fun a48 => Or.elim (udm gg)
             (fun a49 => Or.elim (uoF w)
-             (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok18 2 p.h2 p.h3 p.h4 p.h11 p.h17 p.h18 p.h22 p.h28 p.h32 p.h33 ll.1 ll.2.2.1 a41 a45 a46 a48 a50 bad)
-             (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok18 3 p.h2 p.h3 p.h4 p.h8 p.h11 p.h14 p.h17 p.h18 p.h21 p.h23 p.h25 p.h31 ll.2.2.1 a40 a44 a47 a49 a50 bad))
-            (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok18 4 p.h2 p.h3 p.h4 p.h8 p.h11 p.h16 p.h18 p.h21 p.h23 p.h24 p.h32 p.h33 ll.2.2.1 a40 a45 a46 a47 a49 bad)))
+             (fun a50 => _u 206 p.h2 p.h3 p.h4 p.h11 p.h17 p.h18 p.h22 p.h28 p.h32 p.h33 ll.1 ll.2.2.1 a41 a45 a46 a48 a50 bad)
+             (fun a50 => _u 207 p.h2 p.h3 p.h4 p.h8 p.h11 p.h14 p.h17 p.h18 p.h21 p.h23 p.h25 p.h31 ll.2.2.1 a40 a44 a47 a49 a50 bad))
+            (fun a49 => _u 208 p.h2 p.h3 p.h4 p.h8 p.h11 p.h16 p.h18 p.h21 p.h23 p.h24 p.h32 p.h33 ll.2.2.1 a40 a45 a46 a47 a49 bad)))
           (fun a47 => Or.elim (uDdN aa)
            (fun a48 => Or.elim (udm gg)
             (fun a49 => Or.elim (uoF w)
-             (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok18 5 p.h2 p.h3 p.h4 p.h11 p.h13 p.h17 p.h18 p.h22 p.h33 ll.1 ll.2.2.1 ll.2.2.2.1 a47 a50 bad)
-             (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok18 6 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h21 p.h22 p.h25 p.h31 ll.2.2.1 a40 a44 a47 a48 a49 a50 bad))
-            (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok18 7 p.h2 p.h3 p.h4 p.h8 p.h11 p.h13 p.h16 p.h18 p.h21 p.h24 p.h32 p.h33 ll.2.2.1 a40 a45 a46 a49 bad))
-           (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok18 8 p.h2 p.h3 p.h4 p.h8 p.h11 p.h13 p.h17 p.h18 p.h21 p.h32 p.h33 ll.1 ll.2.2.1 a40 a46 a48 bad)))
+             (fun a50 => _u 191 p.h2 p.h3 p.h4 p.h11 p.h13 p.h17 p.h18 p.h22 p.h33 ll.1 ll.2.2.1 ll.2.2.2.1 a47 a50 bad)
+             (fun a50 => _u 209 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h21 p.h22 p.h25 p.h31 ll.2.2.1 a40 a44 a47 a48 a49 a50 bad))
+            (fun a49 => _u 210 p.h2 p.h3 p.h4 p.h8 p.h11 p.h13 p.h16 p.h18 p.h21 p.h24 p.h32 p.h33 ll.2.2.1 a40 a45 a46 a49 bad))
+           (fun a48 => _u 211 p.h2 p.h3 p.h4 p.h8 p.h11 p.h13 p.h17 p.h18 p.h21 p.h32 p.h33 ll.1 ll.2.2.1 a40 a46 a48 bad)))
          (fun a46 => Or.elim (udm gg)
           (fun a47 => Or.elim (uj8 w)
            (fun a48 => Or.elim (uit q)
-            (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok18 9 p.h2 p.h3 p.h4 p.h5 p.h8 p.h11 p.h17 p.h18 p.h21 p.h33 ll.1 ll.2.2.1 a49 bad)
-            (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok18 10 p.h2 p.h3 p.h8 p.h11 p.h13 p.h14 p.h17 p.h18 p.h20 p.h25 p.h31 ll.2.2.1 a45 a46 a47 a48 a49 bad))
+            (fun a49 => _u 212 p.h2 p.h3 p.h4 p.h5 p.h8 p.h11 p.h17 p.h18 p.h21 p.h33 ll.1 ll.2.2.1 a49 bad)
+            (fun a49 => _u 213 p.h2 p.h3 p.h8 p.h11 p.h13 p.h14 p.h17 p.h18 p.h20 p.h25 p.h31 ll.2.2.1 a45 a46 a47 a48 a49 bad))
            (fun a48 => Or.elim (udm ff)
             (fun a49 => Or.elim (udm d)
-             (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok18 11 p.h1 p.h3 p.h4 p.h8 p.h11 p.h21 p.h23 p.h29 a40 a48 a49 a50)
-             (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok19 0 p.h2 p.h3 p.h4 p.h8 p.h11 p.h14 p.h17 p.h18 p.h21 p.h22 p.h25 p.h28 p.h31 ll.2.2.1 a40 a41 a46 a47 a50 bad))
+             (fun a50 => _u 214 p.h1 p.h3 p.h4 p.h8 p.h11 p.h21 p.h23 p.h29 a40 a48 a49 a50)
+             (fun a50 => _u 215 p.h2 p.h3 p.h4 p.h8 p.h11 p.h14 p.h17 p.h18 p.h21 p.h22 p.h25 p.h28 p.h31 ll.2.2.1 a40 a41 a46 a47 a50 bad))
             (fun a49 => Or.elim (uoF w)
-             (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok19 1 p.h2 p.h3 p.h4 p.h11 p.h13 p.h17 p.h18 p.h22 p.h33 ll.1 ll.2.2.1 ll.2.2.2.1 a49 a50 bad)
-             (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok19 2 p.h2 p.h3 p.h4 p.h8 p.h11 p.h13 p.h14 p.h17 p.h18 p.h21 p.h25 p.h31 ll.2.2.1 a40 a46 a47 a50 bad))))
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok19 3 p.h2 p.h3 p.h4 p.h8 p.h11 p.h13 p.h16 p.h18 p.h21 p.h22 p.h24 p.h33 ll.2.2.1 a40 a41 a47 bad))))))))
-   (fun a40 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok19 4 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h18 p.h20 p.h33 ll.1 ll.2.2.1 ll.2.2.2.2.2 a40 bad)
- ·exact Or.elim (uoF q)
+             (fun a50 => _u 191 p.h2 p.h3 p.h4 p.h11 p.h13 p.h17 p.h18 p.h22 p.h33 ll.1 ll.2.2.1 ll.2.2.2.1 a49 a50 bad)
+             (fun a50 => _u 216 p.h2 p.h3 p.h4 p.h8 p.h11 p.h13 p.h14 p.h17 p.h18 p.h21 p.h25 p.h31 ll.2.2.1 a40 a46 a47 a50 bad))))
+          (fun a47 => _u 204 p.h2 p.h3 p.h4 p.h8 p.h11 p.h13 p.h16 p.h18 p.h21 p.h22 p.h24 p.h33 ll.2.2.1 a40 a41 a47 bad))))))))
+   (fun a40 => _u 217 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h18 p.h20 p.h33 ll.1 ll.2.2.1 ll.2.2.2.2.2 a40 bad)
+ .exact Or.elim (uoF q)
    (fun a44 => Or.elim (u3D d)
     (fun a45 => Or.elim (uit ff)
-     (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok19 5 p.h3 p.h4 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a45 a46 bad)
+     (fun a46 => _u 218 p.h3 p.h4 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a45 a46 bad)
      (fun a46 => Or.elim (u3C d)
       (fun a47 => Or.elim (udm ff)
-       (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok19 6 p.h3 p.h4 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a47 a48 bad)
-       (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok19 7 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h22 p.h29 hh.1 hh.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a48 bad))
-      (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok19 8 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h18 p.h21 p.h22 p.h28 hh.1 hh.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a47 bad)))
-    (fun a45 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok19 9 p.h2 p.h3 p.h4 p.h8 p.h11 p.h12 p.h14 p.h17 p.h18 p.h21 p.h28 hh.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a45 bad))
+       (fun a48 => _u 219 p.h3 p.h4 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a47 a48 bad)
+       (fun a48 => _u 220 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h22 p.h29 hh.1 hh.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a48 bad))
+      (fun a47 => _u 221 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h18 p.h21 p.h22 p.h28 hh.1 hh.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a47 bad)))
+    (fun a45 => _u 222 p.h2 p.h3 p.h4 p.h8 p.h11 p.h12 p.h14 p.h17 p.h18 p.h21 p.h28 hh.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a45 bad))
    (fun a44 => Or.elim (udm gg)
-    (fun a45 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok19 10 p.h2 p.h3 p.h4 p.h11 p.h14 p.h17 p.h18 p.h20 p.h25 p.h29 hh.2.2.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a44 a45 bad)
+    (fun a45 => _u 223 p.h2 p.h3 p.h4 p.h11 p.h14 p.h17 p.h18 p.h20 p.h25 p.h29 hh.2.2.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a44 a45 bad)
     (fun a45 => Or.elim (uACF q)
      (fun a46 => Or.elim (uoF z)
-      (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok19 11 p.h2 p.h3 p.h4 p.h8 p.h11 p.h14 p.h18 p.h24 p.h27 p.h29 hh.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a45 a47 bad)
+      (fun a47 => _u 224 p.h2 p.h3 p.h4 p.h8 p.h11 p.h14 p.h18 p.h24 p.h27 p.h29 hh.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a45 a47 bad)
       (fun a47 => Or.elim (uit ff)
        (fun a48 => Or.elim (uAPn q)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok20 0 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h14 p.h17 p.h18 p.h21 p.h26 p.h29 hh.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a47 a49 bad)
+        (fun a49 => _u 225 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h14 p.h17 p.h18 p.h21 p.h26 p.h29 hh.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a47 a49 bad)
         (fun a49 => Or.elim (uj8 gg)
          (fun a50 => Or.elim (uAPj d)
-          (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok20 1 p.h3 p.h4 p.h8 p.h9 p.h23 p.h26 p.h29 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a47 a48 a51)
-          (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok20 2 p.h2 p.h3 p.h4 p.h8 p.h14 p.h17 p.h18 p.h20 p.h23 p.h25 p.h28 hh.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 a48 a49 a50 a51 bad))
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok20 3 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h14 p.h16 p.h18 p.h21 p.h24 p.h29 hh.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a46 a50 bad)))
+          (fun a51 => _u 128 p.h3 p.h4 p.h8 p.h9 p.h23 p.h26 p.h29 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a47 a48 a51)
+          (fun a51 => _u 226 p.h2 p.h3 p.h4 p.h8 p.h14 p.h17 p.h18 p.h20 p.h23 p.h25 p.h28 hh.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 a48 a49 a50 a51 bad))
+         (fun a50 => _u 227 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h14 p.h16 p.h18 p.h21 p.h24 p.h29 hh.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a46 a50 bad)))
        (fun a48 => Or.elim (uAPi d)
         (fun a49 => Or.elim (udm ff)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok20 4 p.h3 p.h4 p.h8 p.h9 p.h23 p.h26 p.h29 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a47 a49 a50)
+         (fun a50 => _u 228 p.h3 p.h4 p.h8 p.h9 p.h23 p.h26 p.h29 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a47 a49 a50)
          (fun a50 => Or.elim (uDdO d)
           (fun a51 => Or.elim (uj8 ff)
-           (fun a52 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok20 5 p.h3 p.h4 p.h8 p.h9 p.h23 p.h26 p.h29 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a47 a51 a52)
+           (fun a52 => _u 229 p.h3 p.h4 p.h8 p.h9 p.h23 p.h26 p.h29 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a47 a51 a52)
            (fun a52 => Or.elim (uDdM d)
-            (fun a53 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok20 6 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h18 p.h21 p.h26 p.h29 hh.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a46 a47 a53 bad)
-            (fun a53 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok20 7 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h18 p.h21 p.h22 p.h26 p.h28 hh.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a46 a47 a52 a53 bad)))
+            (fun a53 => _u 230 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h18 p.h21 p.h26 p.h29 hh.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a46 a47 a53 bad)
+            (fun a53 => _u 231 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h18 p.h21 p.h22 p.h26 p.h28 hh.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a46 a47 a52 a53 bad)))
           (fun a51 => Or.elim (uj8 aa)
            (fun a52 => Or.elim (uj8 gg)
-            (fun a53 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok20 8 p.h2 p.h3 p.h4 p.h11 p.h17 p.h21 p.h22 p.h25 p.h28 hh.2.2.1 hh.2.2.2.1 hh.2.2.2.2.1 a46 a50 a51 a52 a53 bad)
-            (fun a53 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok20 9 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h16 p.h18 p.h21 p.h24 p.h29 hh.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a46 a49 a53 bad))
-           (fun a52 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok20 10 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h18 p.h21 p.h26 p.h29 hh.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a46 a47 a49 a52 bad))))
+            (fun a53 => _u 232 p.h2 p.h3 p.h4 p.h11 p.h17 p.h21 p.h22 p.h25 p.h28 hh.2.2.1 hh.2.2.2.1 hh.2.2.2.2.1 a46 a50 a51 a52 a53 bad)
+            (fun a53 => _u 233 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h16 p.h18 p.h21 p.h24 p.h29 hh.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a46 a49 a53 bad))
+           (fun a52 => _u 234 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h18 p.h21 p.h26 p.h29 hh.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a46 a47 a49 a52 bad))))
         (fun a49 => Or.elim (ure tt)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok20 11 p.h32 hh.2.2.2.2.1 a49 a50)
+         (fun a50 => _u 235 p.h32 hh.2.2.2.2.1 a49 a50)
          (fun a50 => Or.elim (uj8 aa)
           (fun a51 => Or.elim (uj8 gg)
-           (fun a52 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok21 0 p.h2 p.h3 p.h4 p.h11 p.h17 p.h21 p.h22 p.h25 p.h28 p.h31 hh.2.2.1 hh.2.2.2.1 a46 a48 a49 a50 a51 a52 bad)
-           (fun a52 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok21 1 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h16 p.h18 p.h21 p.h22 p.h24 p.h29 hh.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a46 a48 a52 bad))
+           (fun a52 => _u 236 p.h2 p.h3 p.h4 p.h11 p.h17 p.h21 p.h22 p.h25 p.h28 p.h31 hh.2.2.1 hh.2.2.2.1 a46 a48 a49 a50 a51 a52 bad)
+           (fun a52 => _u 237 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h16 p.h18 p.h21 p.h22 p.h24 p.h29 hh.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a46 a48 a52 bad))
           (fun a51 => Or.elim (uAPj d)
-           (fun a52 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok21 2 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h18 p.h21 p.h26 p.h29 p.h31 hh.2.2.1 hh.2.2.2.2.2.2.1 a46 a47 a50 a51 a52 bad)
-           (fun a52 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok21 3 p.h2 p.h3 p.h4 p.h8 p.h11 p.h14 p.h17 p.h18 p.h21 p.h28 p.h31 hh.2.2.1 hh.2.2.2.2.2.2.1 a46 a50 a51 a52 bad)))))))
+           (fun a52 => _u 238 p.h2 p.h3 p.h4 p.h8 p.h11 p.h17 p.h18 p.h21 p.h26 p.h29 p.h31 hh.2.2.1 hh.2.2.2.2.2.2.1 a46 a47 a50 a51 a52 bad)
+           (fun a52 => _u 239 p.h2 p.h3 p.h4 p.h8 p.h11 p.h14 p.h17 p.h18 p.h21 p.h28 p.h31 hh.2.2.1 hh.2.2.2.2.2.2.1 a46 a50 a51 a52 bad)))))))
      (fun a46 => Or.elim (uj8 gg)
-      (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok21 4 p.h2 p.h3 p.h4 p.h11 p.h14 p.h17 p.h18 p.h20 p.h25 p.h29 hh.2.2.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a46 a47 bad)
-      (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok21 5 p.h2 p.h3 p.h4 p.h8 p.h11 p.h14 p.h17 p.h18 p.h24 p.h29 hh.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a47 bad))))
+      (fun a47 => _u 240 p.h2 p.h3 p.h4 p.h11 p.h14 p.h17 p.h18 p.h20 p.h25 p.h29 hh.2.2.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a46 a47 bad)
+      (fun a47 => _u 241 p.h2 p.h3 p.h4 p.h8 p.h11 p.h14 p.h17 p.h18 p.h24 p.h29 hh.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a47 bad))))
 theorem PointEven74.cut2 {i b v k r e w a c j G f t:ℤ} (p:PointEven74 i b v k r e w a c j G f)
- (h:0≤t ∧ t%2=0 ∧ a+G-w-f≤t+1 ∧ (G=0 ∨ (r-f)/2-(r-f)/2%2≤t)):
- 0 ≤ 100000000*i-56564734*b+100000000*v+44693814*k+26816288*r-24520084*e-34081441*w+7161387*c-1245188*j-10197310*G+10404842*f+10404842*t-20809684*(a/2):=by
+ (h:0<=t /\ t%2=0 /\ a+G-w-f<=t+1 /\ (G=0 \/ (r-f)/2-(r-f)/2%2<=t)):
+ 0 <= 100000000*i-56564734*b+100000000*v+44693814*k+26816288*r-24520084*e-34081441*w+7161387*c-1245188*j-10197310*G+10404842*f+10404842*t-20809684*(a/2):=by
  have pp:=p.uAA1 h
  clear p h
  revert pp
  apply uBkB
 private theorem uBkC {i b v k r e w a c j G f t q aa gg ff d tt u z:ℤ} (p:HullMoving74 i b v k r e w a c j G f t q aa gg ff d tt u z):
- 0 ≤ 100000000*i-48680213*b-51524029*v+28583737*k+16544327*r-5464633*e-20516770*w+6511679*c-10506138*G+10572848*f+10572848*t-11700076*aa:=by
+ 0 <= 100000000*i-48680213*b-51524029*v+28583737*k+16544327*r-5464633*e-20516770*w+6511679*c-10506138*G+10572848*f+10572848*t-11700076*aa:=by
+ let _u:=ub4 i b v k r e w a c j G f t q aa gg ff d tt u z
  by_contra! bad
  rcases p.br with zz|ll|hh
- ·exact Or.elim (uit gg)
-   (fun a42 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok21 6 p.h15 p.h17 p.h25 a42)
+ .exact Or.elim (uit gg)
+   (fun a42 => _u 0 p.h15 p.h17 p.h25 a42)
    (fun a42 => Or.elim (udm aa)
-    (fun a43 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok21 7 p.h0 p.h2 p.h3 p.h6 p.h7 p.h11 p.h12 p.h24 p.h30 zz.1.2.1 zz.1.2.2.2.2.2.2.2 a42 a43 bad)
+    (fun a43 => _u 242 p.h0 p.h2 p.h3 p.h6 p.h7 p.h11 p.h12 p.h24 p.h30 zz.1.2.1 zz.1.2.2.2.2.2.2.2 a42 a43 bad)
     (fun a43 => Or.elim (udm q)
-     (fun a44 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok21 8 p.h0 p.h2 p.h3 p.h11 p.h13 p.h14 p.h15 p.h18 p.h21 p.h24 p.h33 zz.1.2.2.2.2.2.2.2 a42 a43 a44 bad)
-     (fun a44 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok21 9 p.h0 p.h2 p.h4 p.h11 p.h13 p.h14 p.h18 p.h20 p.h24 p.h30 zz.1.2.1 zz.1.2.2.2.2.2.2.1 zz.1.2.2.2.2.2.2.2 a42 a44 bad)))
- ·exact Or.elim (udm q)
+     (fun a44 => _u 243 p.h0 p.h2 p.h3 p.h11 p.h13 p.h14 p.h15 p.h18 p.h21 p.h24 p.h33 zz.1.2.2.2.2.2.2.2 a42 a43 a44 bad)
+     (fun a44 => _u 244 p.h0 p.h2 p.h4 p.h11 p.h13 p.h14 p.h18 p.h20 p.h24 p.h30 zz.1.2.1 zz.1.2.2.2.2.2.2.1 zz.1.2.2.2.2.2.2.2 a42 a44 bad)))
+ .exact Or.elim (udm q)
    (fun a40 => Or.elim (uit ff)
     (fun a41 => Or.elim (udm d)
-     (fun a42 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok21 10 p.h6 p.h8 p.h23 p.h29 a41 a42)
-     (fun a42 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok21 11 p.h2 p.h3 p.h8 p.h9 p.h11 p.h12 p.h17 p.h18 p.h21 p.h23 p.h28 p.h33 ll.1 a40 a41 a42 bad))
+     (fun a42 => _u 7 p.h6 p.h8 p.h23 p.h29 a41 a42)
+     (fun a42 => _u 245 p.h2 p.h3 p.h8 p.h9 p.h11 p.h12 p.h17 p.h18 p.h21 p.h23 p.h28 p.h33 ll.1 a40 a41 a42 bad))
     (fun a41 => Or.elim (u3E tt)
      (fun a42 => Or.elim (udm ff)
-      (fun a43 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok22 0 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h32 p.h33 ll.1 a40 a42 a43 bad)
-      (fun a43 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok22 1 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h33 ll.1 a40 a43 bad))
+      (fun a43 => _u 246 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h32 p.h33 ll.1 a40 a42 a43 bad)
+      (fun a43 => _u 247 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h33 ll.1 a40 a43 bad))
      (fun a42 => Or.elim (udm e)
       (fun a43 => Or.elim (ure tt)
        (fun a44 => Or.elim (udm ff)
         (fun a45 => Or.elim (udm d)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok22 2 p.h3 p.h9 p.h23 p.h29 p.h32 p.h33 ll.1 ll.2.2.2.1 ll.2.2.2.2.2 a43 a44 a45 a46)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok22 3 p.h0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h18 p.h21 p.h22 p.h28 p.h31 p.h33 ll.1 a40 a41 a42 a46 bad))
-        (fun a45 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok22 4 p.h0 p.h2 p.h3 p.h7 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h31 p.h33 ll.1 a40 a42 a45 bad))
+         (fun a46 => _u 248 p.h3 p.h9 p.h23 p.h29 p.h32 p.h33 ll.1 ll.2.2.2.1 ll.2.2.2.2.2 a43 a44 a45 a46)
+         (fun a46 => _u 249 p.h0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h18 p.h21 p.h22 p.h28 p.h31 p.h33 ll.1 a40 a41 a42 a46 bad))
+        (fun a45 => _u 250 p.h0 p.h2 p.h3 p.h7 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h31 p.h33 ll.1 a40 a42 a45 bad))
        (fun a44 => Or.elim (udm aa)
         (fun a45 => Or.elim (udm gg)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok22 5 p.h0 p.h2 p.h5 p.h11 p.h12 p.h17 p.h21 p.h25 p.h31 ll.2.2.2.1 a40 a43 a44 a45 a46 bad)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok22 6 p.h0 p.h2 p.h3 p.h5 p.h9 p.h11 p.h16 p.h21 p.h24 p.h33 a40 a43 a45 a46 bad))
-        (fun a45 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok22 7 p.h0 p.h2 p.h3 p.h11 p.h13 p.h14 p.h17 p.h18 p.h21 p.h33 ll.1 a40 a43 a45 bad)))
+         (fun a46 => _u 251 p.h0 p.h2 p.h5 p.h11 p.h12 p.h17 p.h21 p.h25 p.h31 ll.2.2.2.1 a40 a43 a44 a45 a46 bad)
+         (fun a46 => _u 252 p.h0 p.h2 p.h3 p.h5 p.h9 p.h11 p.h16 p.h21 p.h24 p.h33 a40 a43 a45 a46 bad))
+        (fun a45 => _u 253 p.h0 p.h2 p.h3 p.h11 p.h13 p.h14 p.h17 p.h18 p.h21 p.h33 ll.1 a40 a43 a45 bad)))
       (fun a43 => Or.elim (udm aa)
        (fun a44 => Or.elim (udm gg)
         (fun a45 => Or.elim (udm w)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok22 8 p.h0 p.h2 p.h3 p.h11 p.h13 p.h17 p.h22 p.h25 p.h31 a41 a42 a43 a44 a45 a46 bad)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok22 9 p.h0 p.h2 p.h3 p.h11 p.h17 p.h21 p.h22 p.h25 p.h31 a40 a41 a42 a43 a44 a45 a46 bad))
-        (fun a45 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok22 10 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h13 p.h16 p.h21 p.h22 p.h24 p.h33 a40 a41 a44 a45 bad))
-       (fun a44 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok22 11 p.h0 p.h2 p.h3 p.h8 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h33 ll.1 a40 a41 a44 bad)))))
-   (fun a40 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok23 0 p.h0 p.h2 p.h4 p.h8 p.h11 p.h14 p.h17 p.h18 p.h20 p.h29 p.h33 ll.1 ll.2.2.2.2.1 ll.2.2.2.2.2 a40 bad)
- ·exact Or.elim (uoF q)
+         (fun a46 => _u 254 p.h0 p.h2 p.h3 p.h11 p.h13 p.h17 p.h22 p.h25 p.h31 a41 a42 a43 a44 a45 a46 bad)
+         (fun a46 => _u 255 p.h0 p.h2 p.h3 p.h11 p.h17 p.h21 p.h22 p.h25 p.h31 a40 a41 a42 a43 a44 a45 a46 bad))
+        (fun a45 => _u 256 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h13 p.h16 p.h21 p.h22 p.h24 p.h33 a40 a41 a44 a45 bad))
+       (fun a44 => _u 257 p.h0 p.h2 p.h3 p.h8 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h33 ll.1 a40 a41 a44 bad)))))
+   (fun a40 => _u 258 p.h0 p.h2 p.h4 p.h8 p.h11 p.h14 p.h17 p.h18 p.h20 p.h29 p.h33 ll.1 ll.2.2.2.2.1 ll.2.2.2.2.2 a40 bad)
+ .exact Or.elim (uoF q)
    (fun a44 => Or.elim (uit ff)
     (fun a45 => Or.elim (u3D d)
-     (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok23 1 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a45 a46 bad)
+     (fun a46 => _u 259 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a45 a46 bad)
      (fun a46 => Or.elim (udm gg)
-      (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok23 2 p.h2 p.h3 p.h8 p.h11 p.h12 p.h14 p.h17 p.h18 p.h23 p.h25 p.h28 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 a45 a46 a47 bad)
-      (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok23 3 p.h1 p.h3 p.h4 p.h9 p.h11 p.h16 p.h21 p.h24 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a47)))
+      (fun a47 => _u 260 p.h2 p.h3 p.h8 p.h11 p.h12 p.h14 p.h17 p.h18 p.h23 p.h25 p.h28 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 a45 a46 a47 bad)
+      (fun a47 => _u 36 p.h1 p.h3 p.h4 p.h9 p.h11 p.h16 p.h21 p.h24 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a47)))
     (fun a45 => Or.elim (u3C d)
      (fun a46 => Or.elim (udm ff)
-      (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok23 4 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a47 bad)
+      (fun a47 => _u 261 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a47 bad)
       (fun a47 => Or.elim (uAPh d)
        (fun a48 => Or.elim (uj8 ff)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok23 5 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a48 a49 bad)
+        (fun a49 => _u 262 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a48 a49 bad)
         (fun a49 => Or.elim (u5a d)
          (fun a50 => Or.elim (uoF ff)
-          (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok23 6 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a50 a51 bad)
-          (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok23 7 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h22 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a51 bad))
+          (fun a51 => _u 263 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a50 a51 bad)
+          (fun a51 => _u 264 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h22 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a51 bad))
          (fun a50 => Or.elim (udm aa)
           (fun a51 => Or.elim (udm gg)
-           (fun a52 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok23 8 p.h0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h21 p.h22 p.h25 p.h28 hh.2.2.2.2.1 a44 a49 a50 a51 a52 bad)
-           (fun a52 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok23 9 p.h1 p.h3 p.h4 p.h9 p.h11 p.h16 p.h21 p.h24 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a52))
-          (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok23 10 p.h0 p.h2 p.h3 p.h11 p.h17 p.h18 p.h21 p.h22 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a49 a50 a51 bad))))
+           (fun a52 => _u 265 p.h0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h21 p.h22 p.h25 p.h28 hh.2.2.2.2.1 a44 a49 a50 a51 a52 bad)
+           (fun a52 => _u 36 p.h1 p.h3 p.h4 p.h9 p.h11 p.h16 p.h21 p.h24 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a52))
+          (fun a51 => _u 266 p.h0 p.h2 p.h3 p.h11 p.h17 p.h18 p.h21 p.h22 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a49 a50 a51 bad))))
        (fun a48 => Or.elim (uAPm tt)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok23 11 p.h32 hh.2.2.2.2.1 a48 a49)
+        (fun a49 => _u 31 p.h32 hh.2.2.2.2.1 a48 a49)
         (fun a49 => Or.elim (udm aa)
          (fun a50 => Or.elim (udm gg)
-          (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok24 0 p.h0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h21 p.h22 p.h25 p.h28 p.h31 a44 a47 a48 a49 a50 a51 bad)
-          (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok24 1 p.h1 p.h3 p.h4 p.h9 p.h11 p.h16 p.h21 p.h24 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a51))
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok24 2 p.h0 p.h2 p.h3 p.h11 p.h17 p.h18 p.h21 p.h22 p.h29 p.h31 hh.1 hh.2.2.2.2.2.2.1 a44 a46 a47 a49 a50 bad)))))
+          (fun a51 => _u 267 p.h0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h21 p.h22 p.h25 p.h28 p.h31 a44 a47 a48 a49 a50 a51 bad)
+          (fun a51 => _u 36 p.h1 p.h3 p.h4 p.h9 p.h11 p.h16 p.h21 p.h24 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a51))
+         (fun a50 => _u 268 p.h0 p.h2 p.h3 p.h11 p.h17 p.h18 p.h21 p.h22 p.h29 p.h31 hh.1 hh.2.2.2.2.2.2.1 a44 a46 a47 a49 a50 bad)))))
      (fun a46 => Or.elim (udm aa)
       (fun a47 => Or.elim (udm gg)
        (fun a48 => Or.elim (uAPk w)
         (fun a49 => Or.elim (uj8 q)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok24 3 p.h1 p.h3 p.h4 p.h9 p.h11 p.h21 hh.1 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a50)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok24 4 p.h0 p.h2 p.h11 p.h17 p.h20 p.h22 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.1 a45 a46 a47 a48 a49 a50 bad))
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok24 5 p.h1 p.h3 p.h11 p.h17 p.h19 p.h21 p.h22 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.2.2.2.1 a44 a45 a46 a47 a48 a49))
-       (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok24 6 p.h1 p.h3 p.h4 p.h9 p.h11 p.h16 p.h21 p.h24 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a48))
+         (fun a50 => _u 33 p.h1 p.h3 p.h4 p.h9 p.h11 p.h21 hh.1 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a50)
+         (fun a50 => _u 269 p.h0 p.h2 p.h11 p.h17 p.h20 p.h22 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.1 a45 a46 a47 a48 a49 a50 bad))
+        (fun a49 => _u 35 p.h1 p.h3 p.h11 p.h17 p.h19 p.h21 p.h22 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.2.2.2.1 a44 a45 a46 a47 a48 a49))
+       (fun a48 => _u 36 p.h1 p.h3 p.h4 p.h9 p.h11 p.h16 p.h21 p.h24 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a48))
       (fun a47 => Or.elim (udm e)
        (fun a48 => Or.elim (udm ff)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok24 7 p.h3 p.h14 p.h18 p.h23 hh.2.2.2.1 a47 a48 a49)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok24 8 p.h0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h18 p.h21 p.h22 p.h28 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a49 bad))
+        (fun a49 => _u 37 p.h3 p.h14 p.h18 p.h23 hh.2.2.2.1 a47 a48 a49)
+        (fun a49 => _u 270 p.h0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h18 p.h21 p.h22 p.h28 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a49 bad))
        (fun a48 => Or.elim (uj8 aa)
         (fun a49 => Or.elim (udm gg)
          (fun a50 => Or.elim (uAPl w)
           (fun a51 => Or.elim (uj8 q)
-           (fun a52 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok24 9 p.h1 p.h3 p.h4 p.h11 p.h18 p.h21 hh.1 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a47 a52)
+           (fun a52 => _u 39 p.h1 p.h3 p.h4 p.h11 p.h18 p.h21 hh.1 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a47 a52)
            (fun a52 => Or.elim p.vt
-            (fun a53 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok24 10 p.h0 p.h2 p.h17 p.h20 p.h22 p.h25 p.h28 hh.2.2.2.2.1 a45 a46 a48 a49 a50 a51 a52 a53 bad)
-            (fun a53 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok24 11 p.h18 a47 a53.2.2.2.1)))
-          (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok25 0 p.h2 p.h3 p.h11 p.h17 p.h19 p.h21 p.h22 p.h25 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 a44 a45 a46 a48 a49 a50 a51 bad))
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok25 1 p.h1 p.h3 p.h4 p.h11 p.h16 p.h18 p.h21 p.h24 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a47 a50))
+            (fun a53 => _u 271 p.h0 p.h2 p.h17 p.h20 p.h22 p.h25 p.h28 hh.2.2.2.2.1 a45 a46 a48 a49 a50 a51 a52 a53 bad)
+            (fun a53 => _u 43 p.h18 a47 a53.2.2.2.1)))
+          (fun a51 => _u 272 p.h2 p.h3 p.h11 p.h17 p.h19 p.h21 p.h22 p.h25 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 a44 a45 a46 a48 a49 a50 a51 bad))
+         (fun a50 => _u 42 p.h1 p.h3 p.h4 p.h11 p.h16 p.h18 p.h21 p.h24 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a47 a50))
         (fun a49 => Or.elim (udm ff)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok25 2 p.h2 p.h3 p.h8 p.h11 p.h14 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a49 a50 bad)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok25 3 p.h0 p.h2 p.h3 p.h11 p.h17 p.h18 p.h21 p.h22 p.h28 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a48 a50 bad)))))))
+         (fun a50 => _u 273 p.h2 p.h3 p.h8 p.h11 p.h14 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a49 a50 bad)
+         (fun a50 => _u 274 p.h0 p.h2 p.h3 p.h11 p.h17 p.h18 p.h21 p.h22 p.h28 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a48 a50 bad)))))))
    (fun a44 => Or.elim (udm gg)
     (fun a45 => Or.elim p.vt
      (fun a46 => Or.elim (u5a d)
       (fun a47 => Or.elim (udm ff)
-       (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok25 4 p.h2 p.h3 p.h4 p.h8 p.h17 p.h18 p.h20 p.h23 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a44 a47 a48 bad)
+       (fun a48 => _u 275 p.h2 p.h3 p.h4 p.h8 p.h17 p.h18 p.h20 p.h23 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a44 a47 a48 bad)
        (fun a48 => Or.elim (uBOE d)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok25 5 p.h2 p.h7 p.h17 p.h18 p.h20 p.h25 p.h29 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a44 a45 a46 a49 bad)
+        (fun a49 => _u 276 p.h2 p.h7 p.h17 p.h18 p.h20 p.h25 p.h29 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a44 a45 a46 a49 bad)
         (fun a49 => Or.elim (uAmP tt)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok25 6 p.h32 hh.2.2.2.2.1 a49 a50)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok25 7 p.h2 p.h7 p.h17 p.h18 p.h20 p.h22 p.h25 p.h29 p.h31 hh.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a44 a45 a46 a47 a48 a50 bad))))
-      (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok25 8 p.h2 p.h7 p.h14 p.h17 p.h18 p.h20 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a44 a45 a46 a47 bad))
-     (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok25 9 p.h0 p.h2 p.h8 p.h14 p.h17 p.h18 p.h20 p.h25 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a44 a45 a46.1 a46.2.2.2.1 bad))
+         (fun a50 => _u 277 p.h32 hh.2.2.2.2.1 a49 a50)
+         (fun a50 => _u 278 p.h2 p.h7 p.h17 p.h18 p.h20 p.h22 p.h25 p.h29 p.h31 hh.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a44 a45 a46 a47 a48 a50 bad))))
+      (fun a47 => _u 279 p.h2 p.h7 p.h14 p.h17 p.h18 p.h20 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a44 a45 a46 a47 bad))
+     (fun a46 => _u 280 p.h0 p.h2 p.h8 p.h14 p.h17 p.h18 p.h20 p.h25 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a44 a45 a46.1 a46.2.2.2.1 bad))
     (fun a45 => Or.elim (uit ff)
-     (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok25 10 p.h2 p.h3 p.h8 p.h11 p.h12 p.h14 p.h17 p.h18 p.h23 p.h24 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a45 a46 bad)
+     (fun a46 => _u 281 p.h2 p.h3 p.h8 p.h11 p.h12 p.h14 p.h17 p.h18 p.h23 p.h24 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a45 a46 bad)
      (fun a46 => Or.elim (uACF q)
       (fun a47 => Or.elim (uoF z)
-       (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok25 11 p.h0 p.h2 p.h3 p.h7 p.h11 p.h18 p.h22 p.h24 p.h27 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a45 a46 a48 bad)
+       (fun a48 => _u 282 p.h0 p.h2 p.h3 p.h7 p.h11 p.h18 p.h22 p.h24 p.h27 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a45 a46 a48 bad)
        (fun a48 => Or.elim (uAPi d)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok26 0 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h26 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a47 a48 a49 bad)
+        (fun a49 => _u 283 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h26 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a47 a48 a49 bad)
         (fun a49 => Or.elim (ure tt)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok26 1 p.h32 hh.2.2.2.2.1 a49 a50)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok26 2 p.h0 p.h2 p.h3 p.h7 p.h9 p.h11 p.h17 p.h18 p.h21 p.h22 p.h26 p.h31 hh.2.2.2.2.2.2.1 a46 a47 a48 a50 bad))))
-      (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok26 3 p.h0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h18 p.h20 p.h22 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a46 a47 bad))))
+         (fun a50 => _u 235 p.h32 hh.2.2.2.2.1 a49 a50)
+         (fun a50 => _u 284 p.h0 p.h2 p.h3 p.h7 p.h9 p.h11 p.h17 p.h18 p.h21 p.h22 p.h26 p.h31 hh.2.2.2.2.2.2.1 a46 a47 a48 a50 bad))))
+      (fun a47 => _u 285 p.h0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h18 p.h20 p.h22 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a46 a47 bad))))
 theorem PointEven74.cut3 {i b v k r e w a c j G f t:ℤ} (p:PointEven74 i b v k r e w a c j G f)
- (h:0≤t ∧ t%2=0 ∧ a+G-w-f≤t+1 ∧ (G=0 ∨ (r-f)/2-(r-f)/2%2≤t)):
- 0 ≤ 100000000*i-48680213*b-51524029*v+28583737*k+16544327*r-5464633*e-20516770*w+6511679*c-10506138*G+10572848*f+10572848*t-11700076*(a/2):=by
+ (h:0<=t /\ t%2=0 /\ a+G-w-f<=t+1 /\ (G=0 \/ (r-f)/2-(r-f)/2%2<=t)):
+ 0 <= 100000000*i-48680213*b-51524029*v+28583737*k+16544327*r-5464633*e-20516770*w+6511679*c-10506138*G+10572848*f+10572848*t-11700076*(a/2):=by
  have pp:=p.uAA1 h
  clear p h
  revert pp
  apply uBkC
 private theorem uBkD {i b v k r e w a c j G f t q aa gg ff d tt u z:ℤ} (p:HullMoving74 i b v k r e w a c j G f t q aa gg ff d tt u z):
- 0 ≤ 100000000*i-49922026*b-65455925*v+30137944*k+17252157*r-8740360*e-22102794*w+6493428*c-9592586*G+9649489*f+9649489*t-11859514*aa:=by
+ 0 <= 100000000*i-49922026*b-65455925*v+30137944*k+17252157*r-8740360*e-22102794*w+6493428*c-9592586*G+9649489*f+9649489*t-11859514*aa:=by
+ let _u:=ub4 i b v k r e w a c j G f t q aa gg ff d tt u z
  by_contra! bad
  rcases p.br with zz|ll|hh
- ·exact Or.elim p.vt
+ .exact Or.elim p.vt
    (fun a42 => Or.elim (uit gg)
-    (fun a43 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok26 4 p.h15 p.h17 p.h25 a43)
+    (fun a43 => _u 0 p.h15 p.h17 p.h25 a43)
     (fun a43 => Or.elim (udm aa)
-     (fun a44 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok26 5 p.h0 p.h2 p.h5 p.h6 p.h11 p.h12 p.h24 p.h30 zz.1.2.1 zz.1.2.2.2.2.2.2.2 a42 a43 a44 bad)
+     (fun a44 => _u 286 p.h0 p.h2 p.h5 p.h6 p.h11 p.h12 p.h24 p.h30 zz.1.2.1 zz.1.2.2.2.2.2.2.2 a42 a43 a44 bad)
      (fun a44 => Or.elim (udm q)
       (fun a45 => Or.elim (udm e)
-       (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok26 6 p.h0 p.h2 p.h3 p.h11 p.h13 p.h14 p.h15 p.h18 p.h21 p.h24 p.h33 a43 a44 a45 a46 bad)
-       (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok26 7 p.h0 p.h2 p.h5 p.h11 p.h15 p.h18 p.h24 p.h33 zz.1.2.2.2.2.2.2.2 a42 a43 a44 a46 bad))
-      (fun a45 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok26 8 p.h2 p.h11 p.h13 p.h14 p.h18 p.h20 p.h24 p.h30 zz.1.2.1 zz.1.2.2.2.2.2.1 zz.1.2.2.2.2.2.2.1 zz.1.2.2.2.2.2.2.2 a42 a43 a45 bad))))
+       (fun a46 => _u 287 p.h0 p.h2 p.h3 p.h11 p.h13 p.h14 p.h15 p.h18 p.h21 p.h24 p.h33 a43 a44 a45 a46 bad)
+       (fun a46 => _u 288 p.h0 p.h2 p.h5 p.h11 p.h15 p.h18 p.h24 p.h33 zz.1.2.2.2.2.2.2.2 a42 a43 a44 a46 bad))
+      (fun a45 => _u 289 p.h2 p.h11 p.h13 p.h14 p.h18 p.h20 p.h24 p.h30 zz.1.2.1 zz.1.2.2.2.2.2.1 zz.1.2.2.2.2.2.2.1 zz.1.2.2.2.2.2.2.2 a42 a43 a45 bad))))
    (fun a42 => Or.elim zz.2.2.1
-    (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok26 9 a42.1 a48)
+    (fun a48 => _u 5 a42.1 a48)
     (fun a48 => Or.elim (uit gg)
-     (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok26 10 p.h15 p.h17 p.h25 a51)
-     (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok26 11 p.h0 p.h2 p.h15 p.h18 p.h24 p.h33 a42.2.1 a42.2.2.1 a42.2.2.2.2.1 a48.1 a48.2.1 a48.2.2 a51 bad)))
- ·exact Or.elim p.vt
+     (fun a51 => _u 0 p.h15 p.h17 p.h25 a51)
+     (fun a51 => _u 290 p.h0 p.h2 p.h15 p.h18 p.h24 p.h33 a42.2.1 a42.2.2.1 a42.2.2.2.2.1 a48.1 a48.2.1 a48.2.2 a51 bad)))
+ .exact Or.elim p.vt
    (fun a40 => Or.elim (uit ff)
     (fun a41 => Or.elim (udm q)
      (fun a42 => Or.elim (udm d)
-      (fun a43 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok27 0 p.h6 p.h8 p.h23 p.h29 a41 a43)
+      (fun a43 => _u 7 p.h6 p.h8 p.h23 p.h29 a41 a43)
       (fun a43 => Or.elim (ure tt)
-       (fun a44 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok27 1 p.h2 p.h3 p.h8 p.h9 p.h11 p.h14 p.h17 p.h18 p.h21 p.h23 p.h32 p.h33 ll.1 a41 a42 a44 bad)
-       (fun a44 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok27 2 p.h2 p.h3 p.h8 p.h9 p.h11 p.h14 p.h17 p.h18 p.h21 p.h23 p.h28 p.h31 p.h33 a41 a42 a43 a44 bad)))
-     (fun a42 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok27 3 p.h2 p.h4 p.h8 p.h11 p.h14 p.h17 p.h18 p.h20 p.h23 p.h29 p.h33 ll.2.2.2.2.1 ll.2.2.2.2.2 a40 a41 a42 bad))
+       (fun a44 => _u 291 p.h2 p.h3 p.h8 p.h9 p.h11 p.h14 p.h17 p.h18 p.h21 p.h23 p.h32 p.h33 ll.1 a41 a42 a44 bad)
+       (fun a44 => _u 292 p.h2 p.h3 p.h8 p.h9 p.h11 p.h14 p.h17 p.h18 p.h21 p.h23 p.h28 p.h31 p.h33 a41 a42 a43 a44 bad)))
+     (fun a42 => _u 293 p.h2 p.h4 p.h8 p.h11 p.h14 p.h17 p.h18 p.h20 p.h23 p.h29 p.h33 ll.2.2.2.2.1 ll.2.2.2.2.2 a40 a41 a42 bad))
     (fun a41 => Or.elim (udm q)
      (fun a42 => Or.elim (u3E tt)
       (fun a43 => Or.elim (udm ff)
-       (fun a44 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok27 4 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h32 p.h33 ll.1 a42 a43 a44 bad)
-       (fun a44 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok27 5 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h33 ll.1 a42 a44 bad))
+       (fun a44 => _u 294 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h32 p.h33 ll.1 a42 a43 a44 bad)
+       (fun a44 => _u 295 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h33 ll.1 a42 a44 bad))
       (fun a43 => Or.elim (udm e)
        (fun a44 => Or.elim (ure tt)
         (fun a45 => Or.elim (udm ff)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok27 6 p.h0 p.h2 p.h3 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h32 p.h33 ll.1 a42 a44 a45 a46 bad)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok27 7 p.h0 p.h2 p.h3 p.h7 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h31 p.h33 ll.1 a42 a43 a46 bad))
+         (fun a46 => _u 296 p.h0 p.h2 p.h3 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h32 p.h33 ll.1 a42 a44 a45 a46 bad)
+         (fun a46 => _u 297 p.h0 p.h2 p.h3 p.h7 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h31 p.h33 ll.1 a42 a43 a46 bad))
         (fun a45 => Or.elim (udm aa)
          (fun a46 => Or.elim (udm gg)
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok27 8 p.h2 p.h5 p.h11 p.h12 p.h17 p.h21 p.h25 p.h31 ll.2.2.2.1 a40 a42 a44 a45 a46 a47 bad)
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok27 9 p.h0 p.h2 p.h5 p.h9 p.h11 p.h16 p.h21 p.h24 p.h33 a40 a42 a44 a46 a47 bad))
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok27 10 p.h0 p.h2 p.h3 p.h11 p.h13 p.h14 p.h17 p.h18 p.h21 p.h33 ll.1 a42 a44 a46 bad)))
+          (fun a47 => _u 298 p.h2 p.h5 p.h11 p.h12 p.h17 p.h21 p.h25 p.h31 ll.2.2.2.1 a40 a42 a44 a45 a46 a47 bad)
+          (fun a47 => _u 299 p.h0 p.h2 p.h5 p.h9 p.h11 p.h16 p.h21 p.h24 p.h33 a40 a42 a44 a46 a47 bad))
+         (fun a46 => _u 300 p.h0 p.h2 p.h3 p.h11 p.h13 p.h14 p.h17 p.h18 p.h21 p.h33 ll.1 a42 a44 a46 bad)))
        (fun a44 => Or.elim (udm aa)
         (fun a45 => Or.elim (udm gg)
          (fun a46 => Or.elim (udm w)
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok27 11 p.h0 p.h2 p.h5 p.h13 p.h17 p.h22 p.h25 p.h31 a40 a41 a43 a44 a45 a46 a47 bad)
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok28 0 p.h0 p.h2 p.h3 p.h11 p.h17 p.h21 p.h22 p.h25 p.h31 a41 a42 a43 a44 a45 a46 a47 bad))
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok28 1 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h13 p.h16 p.h21 p.h22 p.h24 p.h33 a41 a42 a45 a46 bad))
+          (fun a47 => _u 301 p.h0 p.h2 p.h5 p.h13 p.h17 p.h22 p.h25 p.h31 a40 a41 a43 a44 a45 a46 a47 bad)
+          (fun a47 => _u 302 p.h0 p.h2 p.h3 p.h11 p.h17 p.h21 p.h22 p.h25 p.h31 a41 a42 a43 a44 a45 a46 a47 bad))
+         (fun a46 => _u 303 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h13 p.h16 p.h21 p.h22 p.h24 p.h33 a41 a42 a45 a46 bad))
         (fun a45 => Or.elim (ure tt)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok28 2 p.h0 p.h2 p.h3 p.h8 p.h11 p.h13 p.h17 p.h18 p.h21 p.h32 p.h33 ll.1 a42 a45 a46 bad)
+         (fun a46 => _u 304 p.h0 p.h2 p.h3 p.h8 p.h11 p.h13 p.h17 p.h18 p.h21 p.h32 p.h33 ll.1 a42 a45 a46 bad)
          (fun a46 => Or.elim (uj8 aa)
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok28 3 p.h0 p.h2 p.h3 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h31 p.h33 a41 a42 a44 a46 a47 bad)
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok28 4 p.h0 p.h2 p.h3 p.h8 p.h11 p.h13 p.h14 p.h17 p.h18 p.h21 p.h33 ll.1 a42 a47 bad))))))
-     (fun a42 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok28 5 p.h2 p.h4 p.h8 p.h11 p.h14 p.h17 p.h18 p.h20 p.h29 p.h33 ll.1 ll.2.2.2.2.1 ll.2.2.2.2.2 a40 a42 bad)))
+          (fun a47 => _u 305 p.h0 p.h2 p.h3 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h31 p.h33 a41 a42 a44 a46 a47 bad)
+          (fun a47 => _u 306 p.h0 p.h2 p.h3 p.h8 p.h11 p.h13 p.h14 p.h17 p.h18 p.h21 p.h33 ll.1 a42 a47 bad))))))
+     (fun a42 => _u 307 p.h2 p.h4 p.h8 p.h11 p.h14 p.h17 p.h18 p.h20 p.h29 p.h33 ll.1 ll.2.2.2.2.1 ll.2.2.2.2.2 a40 a42 bad)))
    (fun a40 => Or.elim (udm q)
-    (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok28 6 p.h0 p.h2 p.h8 p.h11 p.h17 p.h18 p.h21 p.h33 ll.1 a40.1 a40.2.2.1 a40.2.2.2.2.2 a46 bad)
-    (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok28 7 p.h2 p.h4 p.h8 p.h11 p.h14 p.h17 p.h18 p.h20 p.h29 p.h33 ll.2.2.2.2.1 ll.2.2.2.2.2 a40.2.1 a40.2.2.2.1 a46 bad))
- ·exact Or.elim (uoF q)
+    (fun a46 => _u 308 p.h0 p.h2 p.h8 p.h11 p.h17 p.h18 p.h21 p.h33 ll.1 a40.1 a40.2.2.1 a40.2.2.2.2.2 a46 bad)
+    (fun a46 => _u 309 p.h2 p.h4 p.h8 p.h11 p.h14 p.h17 p.h18 p.h20 p.h29 p.h33 ll.2.2.2.2.1 ll.2.2.2.2.2 a40.2.1 a40.2.2.2.1 a46 bad))
+ .exact Or.elim (uoF q)
    (fun a44 => Or.elim (uit ff)
     (fun a45 => Or.elim (u3D d)
-     (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok28 8 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a45 a46 bad)
+     (fun a46 => _u 310 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a45 a46 bad)
      (fun a46 => Or.elim (udm gg)
-      (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok28 9 p.h2 p.h8 p.h11 p.h12 p.h14 p.h17 p.h18 p.h23 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 a45 a46 a47 bad)
-      (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok28 10 p.h1 p.h3 p.h4 p.h9 p.h11 p.h16 p.h21 p.h24 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a47)))
+      (fun a47 => _u 311 p.h2 p.h8 p.h11 p.h12 p.h14 p.h17 p.h18 p.h23 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 a45 a46 a47 bad)
+      (fun a47 => _u 36 p.h1 p.h3 p.h4 p.h9 p.h11 p.h16 p.h21 p.h24 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a47)))
     (fun a45 => Or.elim (u3C d)
      (fun a46 => Or.elim (udm ff)
-      (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok28 11 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a47 bad)
+      (fun a47 => _u 312 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a47 bad)
       (fun a47 => Or.elim (uAPh d)
        (fun a48 => Or.elim (uj8 ff)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok29 0 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a48 a49 bad)
+        (fun a49 => _u 313 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a48 a49 bad)
         (fun a49 => Or.elim (u5a d)
          (fun a50 => Or.elim (uoF ff)
-          (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok29 1 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a50 a51 bad)
-          (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok29 2 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h22 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a51 bad))
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok29 3 p.h0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h18 p.h21 p.h22 p.h28 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a49 a50 bad)))
+          (fun a51 => _u 314 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a50 a51 bad)
+          (fun a51 => _u 315 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h22 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a51 bad))
+         (fun a50 => _u 316 p.h0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h18 p.h21 p.h22 p.h28 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a49 a50 bad)))
        (fun a48 => Or.elim (uAPm tt)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok29 4 p.h32 hh.2.2.2.2.1 a48 a49)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok29 5 p.h0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h18 p.h21 p.h22 p.h28 p.h31 hh.1 hh.2.2.2.2.2.2.1 a44 a47 a48 a49 bad))))
+        (fun a49 => _u 31 p.h32 hh.2.2.2.2.1 a48 a49)
+        (fun a49 => _u 317 p.h0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h18 p.h21 p.h22 p.h28 p.h31 hh.1 hh.2.2.2.2.2.2.1 a44 a47 a48 a49 bad))))
      (fun a46 => Or.elim (udm aa)
       (fun a47 => Or.elim (udm gg)
        (fun a48 => Or.elim (uAPk w)
         (fun a49 => Or.elim (uj8 q)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok29 6 p.h1 p.h3 p.h4 p.h9 p.h11 p.h21 hh.1 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a50)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok29 7 p.h0 p.h2 p.h11 p.h17 p.h20 p.h22 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.1 a45 a46 a47 a48 a49 a50 bad))
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok29 8 p.h1 p.h3 p.h11 p.h17 p.h19 p.h21 p.h22 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.2.2.2.1 a44 a45 a46 a47 a48 a49))
-       (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok29 9 p.h1 p.h3 p.h4 p.h9 p.h11 p.h16 p.h21 p.h24 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a48))
+         (fun a50 => _u 33 p.h1 p.h3 p.h4 p.h9 p.h11 p.h21 hh.1 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a50)
+         (fun a50 => _u 318 p.h0 p.h2 p.h11 p.h17 p.h20 p.h22 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.1 a45 a46 a47 a48 a49 a50 bad))
+        (fun a49 => _u 35 p.h1 p.h3 p.h11 p.h17 p.h19 p.h21 p.h22 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.2.2.2.1 a44 a45 a46 a47 a48 a49))
+       (fun a48 => _u 36 p.h1 p.h3 p.h4 p.h9 p.h11 p.h16 p.h21 p.h24 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a48))
       (fun a47 => Or.elim (udm e)
        (fun a48 => Or.elim (udm ff)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok29 10 p.h3 p.h14 p.h18 p.h23 hh.2.2.2.1 a47 a48 a49)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok29 11 p.h0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h18 p.h21 p.h22 p.h28 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a49 bad))
+        (fun a49 => _u 37 p.h3 p.h14 p.h18 p.h23 hh.2.2.2.1 a47 a48 a49)
+        (fun a49 => _u 319 p.h0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h18 p.h21 p.h22 p.h28 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a49 bad))
        (fun a48 => Or.elim (uj8 aa)
         (fun a49 => Or.elim (udm gg)
          (fun a50 => Or.elim (uAPl w)
           (fun a51 => Or.elim p.vt
            (fun a52 => Or.elim (uj8 q)
-            (fun a53 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok30 0 p.h1 p.h3 p.h4 p.h11 p.h18 p.h21 hh.1 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a47 a53)
-            (fun a53 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok30 1 p.h0 p.h2 p.h17 p.h20 p.h22 p.h25 p.h28 hh.2.2.2.2.1 a45 a46 a48 a49 a50 a51 a52 a53 bad))
-           (fun a52 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok30 2 p.h18 a47 a52.2.2.2.1))
-          (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok30 3 p.h2 p.h3 p.h11 p.h17 p.h19 p.h21 p.h22 p.h25 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 a44 a45 a46 a48 a49 a50 a51 bad))
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok30 4 p.h1 p.h3 p.h4 p.h11 p.h16 p.h18 p.h21 p.h24 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a47 a50))
+            (fun a53 => _u 39 p.h1 p.h3 p.h4 p.h11 p.h18 p.h21 hh.1 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a47 a53)
+            (fun a53 => _u 320 p.h0 p.h2 p.h17 p.h20 p.h22 p.h25 p.h28 hh.2.2.2.2.1 a45 a46 a48 a49 a50 a51 a52 a53 bad))
+           (fun a52 => _u 43 p.h18 a47 a52.2.2.2.1))
+          (fun a51 => _u 321 p.h2 p.h3 p.h11 p.h17 p.h19 p.h21 p.h22 p.h25 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 a44 a45 a46 a48 a49 a50 a51 bad))
+         (fun a50 => _u 42 p.h1 p.h3 p.h4 p.h11 p.h16 p.h18 p.h21 p.h24 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a47 a50))
         (fun a49 => Or.elim (udm ff)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok30 5 p.h2 p.h3 p.h8 p.h11 p.h14 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a49 a50 bad)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok30 6 p.h0 p.h2 p.h3 p.h11 p.h17 p.h18 p.h21 p.h22 p.h28 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a48 a50 bad)))))))
+         (fun a50 => _u 322 p.h2 p.h3 p.h8 p.h11 p.h14 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a49 a50 bad)
+         (fun a50 => _u 323 p.h0 p.h2 p.h3 p.h11 p.h17 p.h18 p.h21 p.h22 p.h28 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a48 a50 bad)))))))
    (fun a44 => Or.elim (udm gg)
     (fun a45 => Or.elim p.vt
      (fun a46 => Or.elim (u5a d)
       (fun a47 => Or.elim (udm ff)
-       (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok30 7 p.h2 p.h3 p.h4 p.h8 p.h17 p.h18 p.h20 p.h23 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a44 a47 a48 bad)
-       (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok30 8 p.h2 p.h7 p.h17 p.h18 p.h20 p.h22 p.h25 p.h29 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a44 a45 a46 a47 a48 bad))
-      (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok30 9 p.h2 p.h8 p.h14 p.h17 p.h18 p.h20 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a44 a45 a46 a47 bad))
-     (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok30 10 p.h0 p.h2 p.h8 p.h14 p.h17 p.h18 p.h20 p.h25 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a44 a45 a46.1 a46.2.2.2.1 bad))
+       (fun a48 => _u 324 p.h2 p.h3 p.h4 p.h8 p.h17 p.h18 p.h20 p.h23 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a44 a47 a48 bad)
+       (fun a48 => _u 325 p.h2 p.h7 p.h17 p.h18 p.h20 p.h22 p.h25 p.h29 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a44 a45 a46 a47 a48 bad))
+      (fun a47 => _u 326 p.h2 p.h8 p.h14 p.h17 p.h18 p.h20 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a44 a45 a46 a47 bad))
+     (fun a46 => _u 327 p.h0 p.h2 p.h8 p.h14 p.h17 p.h18 p.h20 p.h25 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a44 a45 a46.1 a46.2.2.2.1 bad))
     (fun a45 => Or.elim (uit ff)
      (fun a46 => Or.elim (uAPn q)
-      (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok30 11 p.h2 p.h3 p.h8 p.h11 p.h12 p.h14 p.h18 p.h21 p.h23 p.h24 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a45 a46 a47 bad)
+      (fun a47 => _u 328 p.h2 p.h3 p.h8 p.h11 p.h12 p.h14 p.h18 p.h21 p.h23 p.h24 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a45 a46 a47 bad)
       (fun a47 => Or.elim (uj8 gg)
        (fun a48 => Or.elim (uAPj d)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok31 0 p.h2 p.h3 p.h4 p.h8 p.h14 p.h18 p.h20 p.h23 p.h24 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a45 a46 a47 a49 bad)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok31 1 p.h2 p.h4 p.h8 p.h12 p.h14 p.h17 p.h18 p.h20 p.h23 p.h25 p.h28 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 a46 a47 a48 a49 bad))
-       (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok31 2 p.h2 p.h3 p.h8 p.h11 p.h12 p.h14 p.h17 p.h18 p.h23 p.h24 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a46 a48 bad)))
+        (fun a49 => _u 329 p.h2 p.h3 p.h4 p.h8 p.h14 p.h18 p.h20 p.h23 p.h24 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a45 a46 a47 a49 bad)
+        (fun a49 => _u 330 p.h2 p.h4 p.h8 p.h12 p.h14 p.h17 p.h18 p.h20 p.h23 p.h25 p.h28 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 a46 a47 a48 a49 bad))
+       (fun a48 => _u 331 p.h2 p.h3 p.h8 p.h11 p.h12 p.h14 p.h17 p.h18 p.h23 p.h24 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a46 a48 bad)))
      (fun a46 => Or.elim (uAPi d)
       (fun a47 => Or.elim (udm ff)
-       (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok31 3 p.h0 p.h2 p.h8 p.h9 p.h11 p.h18 p.h23 p.h24 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a45 a47 a48 bad)
-       (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok31 4 p.h0 p.h2 p.h3 p.h9 p.h11 p.h17 p.h18 p.h22 p.h24 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a45 a48 bad))
+       (fun a48 => _u 332 p.h0 p.h2 p.h8 p.h9 p.h11 p.h18 p.h23 p.h24 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a45 a47 a48 bad)
+       (fun a48 => _u 333 p.h0 p.h2 p.h3 p.h9 p.h11 p.h17 p.h18 p.h22 p.h24 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a45 a48 bad))
       (fun a47 => Or.elim (uACF q)
        (fun a48 => Or.elim (uoF z)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok31 5 p.h0 p.h2 p.h4 p.h8 p.h11 p.h14 p.h18 p.h20 p.h24 p.h27 p.h28 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 a44 a45 a47 a49 bad)
+        (fun a49 => _u 334 p.h0 p.h2 p.h4 p.h8 p.h11 p.h14 p.h18 p.h20 p.h24 p.h27 p.h28 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 a44 a45 a47 a49 bad)
         (fun a49 => Or.elim (ure tt)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok31 6 p.h32 hh.2.2.2.2.1 a47 a50)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok31 7 p.h0 p.h2 p.h3 p.h7 p.h9 p.h11 p.h17 p.h18 p.h21 p.h22 p.h26 p.h31 hh.2.2.2.2.2.2.1 a46 a48 a49 a50 bad)))
-       (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok31 8 p.h0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h18 p.h20 p.h22 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a46 a48 bad)))))
+         (fun a50 => _u 235 p.h32 hh.2.2.2.2.1 a47 a50)
+         (fun a50 => _u 335 p.h0 p.h2 p.h3 p.h7 p.h9 p.h11 p.h17 p.h18 p.h21 p.h22 p.h26 p.h31 hh.2.2.2.2.2.2.1 a46 a48 a49 a50 bad)))
+       (fun a48 => _u 336 p.h0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h18 p.h20 p.h22 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a46 a48 bad)))))
 theorem PointEven74.cut4 {i b v k r e w a c j G f t:ℤ} (p:PointEven74 i b v k r e w a c j G f)
- (h:0≤t ∧ t%2=0 ∧ a+G-w-f≤t+1 ∧ (G=0 ∨ (r-f)/2-(r-f)/2%2≤t)):
- 0 ≤ 100000000*i-49922026*b-65455925*v+30137944*k+17252157*r-8740360*e-22102794*w+6493428*c-9592586*G+9649489*f+9649489*t-11859514*(a/2):=by
+ (h:0<=t /\ t%2=0 /\ a+G-w-f<=t+1 /\ (G=0 \/ (r-f)/2-(r-f)/2%2<=t)):
+ 0 <= 100000000*i-49922026*b-65455925*v+30137944*k+17252157*r-8740360*e-22102794*w+6493428*c-9592586*G+9649489*f+9649489*t-11859514*(a/2):=by
  have pp:=p.uAA1 h
  clear p h
  revert pp
  apply uBkD
 private theorem uBkE {i b v k r e w a c j G f t q aa gg ff d tt u z:ℤ} (p:HullMoving74 i b v k r e w a c j G f t q aa gg ff d tt u z):
- 0 ≤ 100000000*i-51768206*b-64728014*v+29585629*k+17102110*r-7497531*e-21547848*w+6517487*c-10079672*G+10099577*f+10099577*t-10653042*aa:=by
+ 0 <= 100000000*i-51768206*b-64728014*v+29585629*k+17102110*r-7497531*e-21547848*w+6517487*c-10079672*G+10099577*f+10099577*t-10653042*aa:=by
+ let _u:=ub4 i b v k r e w a c j G f t q aa gg ff d tt u z
  by_contra! bad
  rcases p.br with zz|ll|hh
- ·exact Or.elim p.vt
+ .exact Or.elim p.vt
    (fun a42 => Or.elim (uit gg)
-    (fun a43 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok31 9 p.h15 p.h17 p.h25 a43)
+    (fun a43 => _u 0 p.h15 p.h17 p.h25 a43)
     (fun a43 => Or.elim (udm aa)
-     (fun a44 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok31 10 p.h0 p.h2 p.h5 p.h6 p.h11 p.h12 p.h24 p.h30 zz.1.2.1 zz.1.2.2.2.2.2.2.2 a42 a43 a44 bad)
+     (fun a44 => _u 337 p.h0 p.h2 p.h5 p.h6 p.h11 p.h12 p.h24 p.h30 zz.1.2.1 zz.1.2.2.2.2.2.2.2 a42 a43 a44 bad)
      (fun a44 => Or.elim (udm q)
-      (fun a45 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok31 11 p.h0 p.h2 p.h3 p.h11 p.h13 p.h14 p.h15 p.h18 p.h21 p.h24 p.h33 zz.1.2.2.2.2.2.2.2 a43 a44 a45 bad)
-      (fun a45 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok32 0 p.h2 p.h11 p.h13 p.h14 p.h18 p.h20 p.h24 p.h30 zz.1.2.1 zz.1.2.2.2.2.2.1 zz.1.2.2.2.2.2.2.1 zz.1.2.2.2.2.2.2.2 a42 a43 a45 bad))))
+      (fun a45 => _u 338 p.h0 p.h2 p.h3 p.h11 p.h13 p.h14 p.h15 p.h18 p.h21 p.h24 p.h33 zz.1.2.2.2.2.2.2.2 a43 a44 a45 bad)
+      (fun a45 => _u 339 p.h2 p.h11 p.h13 p.h14 p.h18 p.h20 p.h24 p.h30 zz.1.2.1 zz.1.2.2.2.2.2.1 zz.1.2.2.2.2.2.2.1 zz.1.2.2.2.2.2.2.2 a42 a43 a45 bad))))
    (fun a42 => Or.elim zz.2.2.1
-    (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok32 1 a42.1 a48)
+    (fun a48 => _u 5 a42.1 a48)
     (fun a48 => Or.elim (uit gg)
-     (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok32 2 p.h15 p.h17 p.h25 a51)
-     (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok32 3 p.h0 p.h2 p.h11 p.h14 p.h18 p.h24 p.h30 zz.1.2.1 a42.2.1 a42.2.2.2.1 a48.1 a48.2.1 a48.2.2 a51 bad)))
- ·exact Or.elim p.vt
+     (fun a51 => _u 0 p.h15 p.h17 p.h25 a51)
+     (fun a51 => _u 340 p.h0 p.h2 p.h11 p.h14 p.h18 p.h24 p.h30 zz.1.2.1 a42.2.1 a42.2.2.2.1 a48.1 a48.2.1 a48.2.2 a51 bad)))
+ .exact Or.elim p.vt
    (fun a40 => Or.elim (uit ff)
     (fun a41 => Or.elim (udm q)
      (fun a42 => Or.elim (udm d)
-      (fun a43 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok32 4 p.h6 p.h8 p.h23 p.h29 a41 a43)
+      (fun a43 => _u 7 p.h6 p.h8 p.h23 p.h29 a41 a43)
       (fun a43 => Or.elim (ure tt)
-       (fun a44 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok32 5 p.h2 p.h3 p.h8 p.h9 p.h11 p.h14 p.h17 p.h18 p.h21 p.h23 p.h32 p.h33 ll.1 a41 a42 a44 bad)
-       (fun a44 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok32 6 p.h2 p.h3 p.h8 p.h9 p.h11 p.h14 p.h17 p.h18 p.h21 p.h23 p.h28 p.h31 p.h33 a41 a42 a43 a44 bad)))
-     (fun a42 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok32 7 p.h2 p.h4 p.h8 p.h11 p.h14 p.h17 p.h18 p.h20 p.h23 p.h29 p.h33 ll.2.2.2.2.1 ll.2.2.2.2.2 a40 a41 a42 bad))
+       (fun a44 => _u 341 p.h2 p.h3 p.h8 p.h9 p.h11 p.h14 p.h17 p.h18 p.h21 p.h23 p.h32 p.h33 ll.1 a41 a42 a44 bad)
+       (fun a44 => _u 342 p.h2 p.h3 p.h8 p.h9 p.h11 p.h14 p.h17 p.h18 p.h21 p.h23 p.h28 p.h31 p.h33 a41 a42 a43 a44 bad)))
+     (fun a42 => _u 343 p.h2 p.h4 p.h8 p.h11 p.h14 p.h17 p.h18 p.h20 p.h23 p.h29 p.h33 ll.2.2.2.2.1 ll.2.2.2.2.2 a40 a41 a42 bad))
     (fun a41 => Or.elim (udm q)
      (fun a42 => Or.elim (u3E tt)
       (fun a43 => Or.elim (udm ff)
-       (fun a44 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok32 8 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h32 p.h33 ll.1 a42 a43 a44 bad)
-       (fun a44 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok32 9 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h33 ll.1 a42 a44 bad))
+       (fun a44 => _u 344 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h32 p.h33 ll.1 a42 a43 a44 bad)
+       (fun a44 => _u 345 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h33 ll.1 a42 a44 bad))
       (fun a43 => Or.elim (udm e)
        (fun a44 => Or.elim (ure tt)
         (fun a45 => Or.elim (udm ff)
          (fun a46 => Or.elim (udm d)
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok32 10 p.h3 p.h9 p.h23 p.h29 p.h32 p.h33 ll.1 ll.2.2.2.1 ll.2.2.2.2.2 a44 a45 a46 a47)
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok32 11 p.h0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h18 p.h21 p.h22 p.h28 p.h31 p.h33 ll.1 a41 a42 a43 a47 bad))
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok33 0 p.h0 p.h2 p.h3 p.h7 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h31 p.h33 ll.1 a42 a43 a46 bad))
+          (fun a47 => _u 248 p.h3 p.h9 p.h23 p.h29 p.h32 p.h33 ll.1 ll.2.2.2.1 ll.2.2.2.2.2 a44 a45 a46 a47)
+          (fun a47 => _u 346 p.h0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h18 p.h21 p.h22 p.h28 p.h31 p.h33 ll.1 a41 a42 a43 a47 bad))
+         (fun a46 => _u 347 p.h0 p.h2 p.h3 p.h7 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h31 p.h33 ll.1 a42 a43 a46 bad))
         (fun a45 => Or.elim (udm aa)
          (fun a46 => Or.elim (udm gg)
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok33 1 p.h2 p.h5 p.h11 p.h12 p.h17 p.h21 p.h25 p.h31 ll.2.2.2.1 a40 a42 a44 a45 a46 a47 bad)
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok33 2 p.h0 p.h2 p.h5 p.h9 p.h11 p.h16 p.h21 p.h24 p.h33 a40 a42 a44 a46 a47 bad))
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok33 3 p.h0 p.h2 p.h3 p.h11 p.h13 p.h14 p.h17 p.h18 p.h21 p.h33 ll.1 a42 a44 a46 bad)))
+          (fun a47 => _u 348 p.h2 p.h5 p.h11 p.h12 p.h17 p.h21 p.h25 p.h31 ll.2.2.2.1 a40 a42 a44 a45 a46 a47 bad)
+          (fun a47 => _u 349 p.h0 p.h2 p.h5 p.h9 p.h11 p.h16 p.h21 p.h24 p.h33 a40 a42 a44 a46 a47 bad))
+         (fun a46 => _u 350 p.h0 p.h2 p.h3 p.h11 p.h13 p.h14 p.h17 p.h18 p.h21 p.h33 ll.1 a42 a44 a46 bad)))
        (fun a44 => Or.elim (udm aa)
         (fun a45 => Or.elim (udm gg)
          (fun a46 => Or.elim (udm w)
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok33 4 p.h0 p.h2 p.h5 p.h13 p.h17 p.h22 p.h25 p.h31 a40 a41 a43 a44 a45 a46 a47 bad)
-          (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok33 5 p.h0 p.h2 p.h3 p.h11 p.h17 p.h21 p.h22 p.h25 p.h31 a41 a42 a43 a44 a45 a46 a47 bad))
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok33 6 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h13 p.h16 p.h21 p.h22 p.h24 p.h33 a41 a42 a45 a46 bad))
+          (fun a47 => _u 351 p.h0 p.h2 p.h5 p.h13 p.h17 p.h22 p.h25 p.h31 a40 a41 a43 a44 a45 a46 a47 bad)
+          (fun a47 => _u 352 p.h0 p.h2 p.h3 p.h11 p.h17 p.h21 p.h22 p.h25 p.h31 a41 a42 a43 a44 a45 a46 a47 bad))
+         (fun a46 => _u 353 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h13 p.h16 p.h21 p.h22 p.h24 p.h33 a41 a42 a45 a46 bad))
         (fun a45 => Or.elim (ure tt)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok33 7 p.h0 p.h2 p.h3 p.h8 p.h11 p.h13 p.h17 p.h18 p.h21 p.h32 p.h33 ll.1 a42 a45 a46 bad)
-         (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok33 8 p.h0 p.h2 p.h3 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h31 p.h33 ll.1 a41 a42 a44 a46 bad)))))
-     (fun a42 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok33 9 p.h2 p.h4 p.h8 p.h11 p.h14 p.h17 p.h18 p.h20 p.h29 p.h33 ll.1 ll.2.2.2.2.1 ll.2.2.2.2.2 a40 a42 bad)))
+         (fun a46 => _u 354 p.h0 p.h2 p.h3 p.h8 p.h11 p.h13 p.h17 p.h18 p.h21 p.h32 p.h33 ll.1 a42 a45 a46 bad)
+         (fun a46 => _u 355 p.h0 p.h2 p.h3 p.h11 p.h13 p.h17 p.h18 p.h21 p.h22 p.h31 p.h33 ll.1 a41 a42 a44 a46 bad)))))
+     (fun a42 => _u 356 p.h2 p.h4 p.h8 p.h11 p.h14 p.h17 p.h18 p.h20 p.h29 p.h33 ll.1 ll.2.2.2.2.1 ll.2.2.2.2.2 a40 a42 bad)))
    (fun a40 => Or.elim (udm q)
-    (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok33 10 p.h0 p.h2 p.h8 p.h11 p.h17 p.h18 p.h21 p.h33 ll.1 a40.1 a40.2.2.1 a40.2.2.2.2.2 a46 bad)
-    (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok33 11 p.h2 p.h4 p.h8 p.h11 p.h14 p.h17 p.h18 p.h20 p.h29 p.h33 ll.2.2.2.2.1 ll.2.2.2.2.2 a40.2.1 a40.2.2.2.1 a46 bad))
- ·exact Or.elim (uoF q)
+    (fun a46 => _u 357 p.h0 p.h2 p.h8 p.h11 p.h17 p.h18 p.h21 p.h33 ll.1 a40.1 a40.2.2.1 a40.2.2.2.2.2 a46 bad)
+    (fun a46 => _u 358 p.h2 p.h4 p.h8 p.h11 p.h14 p.h17 p.h18 p.h20 p.h29 p.h33 ll.2.2.2.2.1 ll.2.2.2.2.2 a40.2.1 a40.2.2.2.1 a46 bad))
+ .exact Or.elim (uoF q)
    (fun a44 => Or.elim (uit ff)
     (fun a45 => Or.elim (u3D d)
-     (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok34 0 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a45 a46 bad)
+     (fun a46 => _u 359 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a45 a46 bad)
      (fun a46 => Or.elim (udm gg)
-      (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok34 1 p.h2 p.h8 p.h11 p.h12 p.h14 p.h17 p.h18 p.h23 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 a45 a46 a47 bad)
-      (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok34 2 p.h1 p.h3 p.h4 p.h9 p.h11 p.h16 p.h21 p.h24 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a47)))
+      (fun a47 => _u 360 p.h2 p.h8 p.h11 p.h12 p.h14 p.h17 p.h18 p.h23 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 a45 a46 a47 bad)
+      (fun a47 => _u 36 p.h1 p.h3 p.h4 p.h9 p.h11 p.h16 p.h21 p.h24 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a47)))
     (fun a45 => Or.elim (u3C d)
      (fun a46 => Or.elim (udm ff)
-      (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok34 3 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a47 bad)
+      (fun a47 => _u 361 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a47 bad)
       (fun a47 => Or.elim (uAPh d)
        (fun a48 => Or.elim (uj8 ff)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok34 4 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a48 a49 bad)
+        (fun a49 => _u 362 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a48 a49 bad)
         (fun a49 => Or.elim (u5a d)
          (fun a50 => Or.elim (uoF ff)
-          (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok34 5 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a50 a51 bad)
-          (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok34 6 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h22 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a51 bad))
+          (fun a51 => _u 363 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a50 a51 bad)
+          (fun a51 => _u 364 p.h0 p.h2 p.h3 p.h8 p.h9 p.h11 p.h17 p.h18 p.h21 p.h22 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a51 bad))
          (fun a50 => Or.elim (udm aa)
-          (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok34 7 p.h0 p.h2 p.h3 p.h7 p.h9 p.h11 p.h17 p.h21 p.h22 p.h28 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a49 a50 a51 bad)
-          (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok34 8 p.h0 p.h2 p.h3 p.h11 p.h17 p.h18 p.h21 p.h22 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a49 a50 a51 bad))))
+          (fun a51 => _u 365 p.h0 p.h2 p.h3 p.h7 p.h9 p.h11 p.h17 p.h21 p.h22 p.h28 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a49 a50 a51 bad)
+          (fun a51 => _u 366 p.h0 p.h2 p.h3 p.h11 p.h17 p.h18 p.h21 p.h22 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a49 a50 a51 bad))))
        (fun a48 => Or.elim (uAPm tt)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok34 9 p.h32 hh.2.2.2.2.1 a48 a49)
+        (fun a49 => _u 31 p.h32 hh.2.2.2.2.1 a48 a49)
         (fun a49 => Or.elim (udm aa)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok34 10 p.h0 p.h2 p.h3 p.h7 p.h9 p.h11 p.h17 p.h21 p.h22 p.h28 p.h31 hh.2.2.2.2.2.2.1 a44 a47 a48 a49 a50 bad)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok34 11 p.h0 p.h2 p.h3 p.h11 p.h17 p.h18 p.h21 p.h22 p.h29 p.h31 hh.1 hh.2.2.2.2.2.2.1 a44 a46 a47 a49 a50 bad)))))
+         (fun a50 => _u 367 p.h0 p.h2 p.h3 p.h7 p.h9 p.h11 p.h17 p.h21 p.h22 p.h28 p.h31 hh.2.2.2.2.2.2.1 a44 a47 a48 a49 a50 bad)
+         (fun a50 => _u 368 p.h0 p.h2 p.h3 p.h11 p.h17 p.h18 p.h21 p.h22 p.h29 p.h31 hh.1 hh.2.2.2.2.2.2.1 a44 a46 a47 a49 a50 bad)))))
      (fun a46 => Or.elim (udm aa)
       (fun a47 => Or.elim (udm gg)
        (fun a48 => Or.elim (uAPk w)
         (fun a49 => Or.elim (uj8 q)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok35 0 p.h1 p.h3 p.h4 p.h9 p.h11 p.h21 hh.1 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a50)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok35 1 p.h0 p.h2 p.h11 p.h17 p.h20 p.h22 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.1 a45 a46 a47 a48 a49 a50 bad))
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok35 2 p.h1 p.h3 p.h11 p.h17 p.h19 p.h21 p.h22 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.2.2.2.1 a44 a45 a46 a47 a48 a49))
-       (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok35 3 p.h1 p.h3 p.h4 p.h9 p.h11 p.h16 p.h21 p.h24 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a48))
+         (fun a50 => _u 33 p.h1 p.h3 p.h4 p.h9 p.h11 p.h21 hh.1 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a50)
+         (fun a50 => _u 369 p.h0 p.h2 p.h11 p.h17 p.h20 p.h22 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.1 a45 a46 a47 a48 a49 a50 bad))
+        (fun a49 => _u 35 p.h1 p.h3 p.h11 p.h17 p.h19 p.h21 p.h22 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.2.2.2.1 a44 a45 a46 a47 a48 a49))
+       (fun a48 => _u 36 p.h1 p.h3 p.h4 p.h9 p.h11 p.h16 p.h21 p.h24 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a48))
       (fun a47 => Or.elim (udm e)
        (fun a48 => Or.elim (udm ff)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok35 4 p.h3 p.h14 p.h18 p.h23 hh.2.2.2.1 a47 a48 a49)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok35 5 p.h0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h18 p.h21 p.h22 p.h28 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a49 bad))
+        (fun a49 => _u 37 p.h3 p.h14 p.h18 p.h23 hh.2.2.2.1 a47 a48 a49)
+        (fun a49 => _u 370 p.h0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h18 p.h21 p.h22 p.h28 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a49 bad))
        (fun a48 => Or.elim (uj8 aa)
         (fun a49 => Or.elim (udm gg)
          (fun a50 => Or.elim (uAPl w)
           (fun a51 => Or.elim p.vt
            (fun a52 => Or.elim (uj8 q)
-            (fun a53 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok35 6 p.h1 p.h3 p.h4 p.h11 p.h18 p.h21 hh.1 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a47 a53)
-            (fun a53 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok35 7 p.h0 p.h2 p.h17 p.h20 p.h22 p.h25 p.h28 hh.2.2.2.2.1 a45 a46 a48 a49 a50 a51 a52 a53 bad))
-           (fun a52 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok35 8 p.h18 a47 a52.2.2.2.1))
-          (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok35 9 p.h2 p.h3 p.h11 p.h17 p.h19 p.h21 p.h22 p.h25 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 a44 a45 a46 a48 a49 a50 a51 bad))
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok35 10 p.h1 p.h3 p.h4 p.h11 p.h16 p.h18 p.h21 p.h24 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a47 a50))
+            (fun a53 => _u 39 p.h1 p.h3 p.h4 p.h11 p.h18 p.h21 hh.1 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a47 a53)
+            (fun a53 => _u 371 p.h0 p.h2 p.h17 p.h20 p.h22 p.h25 p.h28 hh.2.2.2.2.1 a45 a46 a48 a49 a50 a51 a52 a53 bad))
+           (fun a52 => _u 43 p.h18 a47 a52.2.2.2.1))
+          (fun a51 => _u 372 p.h2 p.h3 p.h11 p.h17 p.h19 p.h21 p.h22 p.h25 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 a44 a45 a46 a48 a49 a50 a51 bad))
+         (fun a50 => _u 42 p.h1 p.h3 p.h4 p.h11 p.h16 p.h18 p.h21 p.h24 hh.2.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a47 a50))
         (fun a49 => Or.elim (udm ff)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok35 11 p.h2 p.h3 p.h8 p.h11 p.h14 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a49 a50 bad)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok36 0 p.h0 p.h2 p.h3 p.h11 p.h17 p.h18 p.h21 p.h22 p.h28 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a48 a50 bad)))))))
+         (fun a50 => _u 373 p.h2 p.h3 p.h8 p.h11 p.h14 p.h17 p.h18 p.h21 p.h23 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a49 a50 bad)
+         (fun a50 => _u 374 p.h0 p.h2 p.h3 p.h11 p.h17 p.h18 p.h21 p.h22 p.h28 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 a44 a46 a48 a50 bad)))))))
    (fun a44 => Or.elim (udm gg)
     (fun a45 => Or.elim p.vt
      (fun a46 => Or.elim (u5a d)
       (fun a47 => Or.elim (udm ff)
-       (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok36 1 p.h2 p.h3 p.h4 p.h8 p.h17 p.h18 p.h20 p.h23 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a44 a47 a48 bad)
+       (fun a48 => _u 375 p.h2 p.h3 p.h4 p.h8 p.h17 p.h18 p.h20 p.h23 p.h29 hh.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a44 a47 a48 bad)
        (fun a48 => Or.elim (uBOE d)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok36 2 p.h2 p.h7 p.h17 p.h18 p.h20 p.h25 p.h29 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a44 a45 a46 a49 bad)
+        (fun a49 => _u 376 p.h2 p.h7 p.h17 p.h18 p.h20 p.h25 p.h29 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a44 a45 a46 a49 bad)
         (fun a49 => Or.elim (uAmP tt)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok36 3 p.h32 hh.2.2.2.2.1 a49 a50)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok36 4 p.h2 p.h7 p.h17 p.h18 p.h20 p.h22 p.h25 p.h29 p.h31 hh.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a44 a45 a46 a47 a48 a50 bad))))
-      (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok36 5 p.h2 p.h8 p.h14 p.h17 p.h18 p.h20 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a44 a45 a46 a47 bad))
-     (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok36 6 p.h0 p.h2 p.h8 p.h14 p.h17 p.h18 p.h20 p.h25 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a44 a45 a46.1 a46.2.2.2.1 bad))
+         (fun a50 => _u 277 p.h32 hh.2.2.2.2.1 a49 a50)
+         (fun a50 => _u 377 p.h2 p.h7 p.h17 p.h18 p.h20 p.h22 p.h25 p.h29 p.h31 hh.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a44 a45 a46 a47 a48 a50 bad))))
+      (fun a47 => _u 378 p.h2 p.h8 p.h14 p.h17 p.h18 p.h20 p.h25 p.h28 hh.2.2.2.1 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a44 a45 a46 a47 bad))
+     (fun a46 => _u 379 p.h0 p.h2 p.h8 p.h14 p.h17 p.h18 p.h20 p.h25 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a44 a45 a46.1 a46.2.2.2.1 bad))
     (fun a45 => Or.elim (uit ff)
      (fun a46 => Or.elim (uAPn q)
-      (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok36 7 p.h2 p.h3 p.h8 p.h11 p.h12 p.h14 p.h18 p.h21 p.h23 p.h24 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a45 a46 a47 bad)
+      (fun a47 => _u 380 p.h2 p.h3 p.h8 p.h11 p.h12 p.h14 p.h18 p.h21 p.h23 p.h24 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a45 a46 a47 bad)
       (fun a47 => Or.elim (uj8 gg)
        (fun a48 => Or.elim (uAPj d)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok36 8 p.h2 p.h3 p.h4 p.h8 p.h14 p.h18 p.h20 p.h23 p.h24 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a45 a46 a47 a49 bad)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok36 9 p.h2 p.h4 p.h8 p.h12 p.h14 p.h17 p.h18 p.h20 p.h23 p.h25 p.h28 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 a46 a47 a48 a49 bad))
-       (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok36 10 p.h2 p.h3 p.h8 p.h11 p.h12 p.h14 p.h17 p.h18 p.h23 p.h24 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a46 a48 bad)))
+        (fun a49 => _u 381 p.h2 p.h3 p.h4 p.h8 p.h14 p.h18 p.h20 p.h23 p.h24 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a45 a46 a47 a49 bad)
+        (fun a49 => _u 382 p.h2 p.h4 p.h8 p.h12 p.h14 p.h17 p.h18 p.h20 p.h23 p.h25 p.h28 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 a46 a47 a48 a49 bad))
+       (fun a48 => _u 383 p.h2 p.h3 p.h8 p.h11 p.h12 p.h14 p.h17 p.h18 p.h23 p.h24 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 a46 a48 bad)))
      (fun a46 => Or.elim (uAPi d)
       (fun a47 => Or.elim (udm ff)
        (fun a48 => Or.elim (uAPn q)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok36 11 p.h0 p.h2 p.h3 p.h9 p.h11 p.h18 p.h21 p.h22 p.h24 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a45 a46 a49 bad)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok37 0 p.h2 p.h3 p.h4 p.h8 p.h18 p.h20 p.h23 p.h24 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a45 a47 a48 a49 bad))
-       (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok37 1 p.h0 p.h2 p.h3 p.h9 p.h11 p.h17 p.h18 p.h22 p.h24 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a45 a48 bad))
+        (fun a49 => _u 384 p.h0 p.h2 p.h3 p.h9 p.h11 p.h18 p.h21 p.h22 p.h24 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a45 a46 a49 bad)
+        (fun a49 => _u 385 p.h2 p.h3 p.h4 p.h8 p.h18 p.h20 p.h23 p.h24 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a45 a47 a48 a49 bad))
+       (fun a48 => _u 386 p.h0 p.h2 p.h3 p.h9 p.h11 p.h17 p.h18 p.h22 p.h24 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a45 a48 bad))
       (fun a47 => Or.elim (uACF q)
        (fun a48 => Or.elim (uoF z)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok37 2 p.h0 p.h2 p.h4 p.h8 p.h11 p.h14 p.h18 p.h20 p.h24 p.h27 p.h28 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 a44 a45 a47 a49 bad)
+        (fun a49 => _u 387 p.h0 p.h2 p.h4 p.h8 p.h11 p.h14 p.h18 p.h20 p.h24 p.h27 p.h28 hh.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 a44 a45 a47 a49 bad)
         (fun a49 => Or.elim (ure tt)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok37 3 p.h32 hh.2.2.2.2.1 a47 a50)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok37 4 p.h0 p.h2 p.h3 p.h7 p.h9 p.h11 p.h17 p.h18 p.h21 p.h22 p.h26 p.h31 hh.2.2.2.2.2.2.1 a46 a48 a49 a50 bad)))
-       (fun a48 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok37 5 p.h0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h18 p.h20 p.h22 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a46 a48 bad)))))
+         (fun a50 => _u 235 p.h32 hh.2.2.2.2.1 a47 a50)
+         (fun a50 => _u 388 p.h0 p.h2 p.h3 p.h7 p.h9 p.h11 p.h17 p.h18 p.h21 p.h22 p.h26 p.h31 hh.2.2.2.2.2.2.1 a46 a48 a49 a50 bad)))
+       (fun a48 => _u 389 p.h0 p.h2 p.h3 p.h7 p.h11 p.h17 p.h18 p.h20 p.h22 p.h29 hh.2.2.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.2.2 a46 a48 bad)))))
 theorem PointEven74.cut5 {i b v k r e w a c j G f t:ℤ} (p:PointEven74 i b v k r e w a c j G f)
- (h:0≤t ∧ t%2=0 ∧ a+G-w-f≤t+1 ∧ (G=0 ∨ (r-f)/2-(r-f)/2%2≤t)):
- 0 ≤ 100000000*i-51768206*b-64728014*v+29585629*k+17102110*r-7497531*e-21547848*w+6517487*c-10079672*G+10099577*f+10099577*t-10653042*(a/2):=by
+ (h:0<=t /\ t%2=0 /\ a+G-w-f<=t+1 /\ (G=0 \/ (r-f)/2-(r-f)/2%2<=t)):
+ 0 <= 100000000*i-51768206*b-64728014*v+29585629*k+17102110*r-7497531*e-21547848*w+6517487*c-10079672*G+10099577*f+10099577*t-10653042*(a/2):=by
  have pp:=p.uAA1 h
  clear p h
  revert pp
  apply uBkE
 private theorem uBkF {i b v k r e w a c j G f t q aa gg ff d tt u z:ℤ} (p:HullFlat74 i b v k r e w a c j G f t q aa gg ff d tt u z):
- 0 ≤ 100000000*i-67076932*b-65015083*v+27532732*k+16636448*r+5830820*e-22467268*w+7146023*c-100000000*j+8536639*G-38338361*t+23323278*aa:=by
+ 0 <= 100000000*i-67076932*b-65015083*v+27532732*k+16636448*r+5830820*e-22467268*w+7146023*c-100000000*j+8536639*G-38338361*t+23323278*aa:=by
+ let _u:=ub4 i b v k r e w a c j G f t q aa gg ff d tt u z
  by_contra! bad
  rcases p.br with zz|ll|hh
- ·exact Or.elim p.vt
+ .exact Or.elim p.vt
    (fun a44 => Or.elim (udm q)
     (fun a45 => Or.elim (uit gg)
-     (fun a46 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok37 6 p.h15 p.h17 p.h25 a46)
+     (fun a46 => _u 0 p.h15 p.h17 p.h25 a46)
      (fun a46 => Or.elim (uit aa)
-      (fun a47 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok37 7 p.h9 p.h19 a47)
+      (fun a47 => _u 390 p.h9 p.h19 a47)
       (fun a47 => Or.elim (udm u)
        (fun a48 => Or.elim (udm ff)
         (fun a49 => Or.elim (udm d)
          (fun a50 => Or.elim (udm i)
           (fun a51 => Or.elim (uit q)
-           (fun a52 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok37 8 p.h5 p.h8 p.h9 p.h21 p.h23 p.h29 p.h31 zz.1.2.2.2.2.2.1 a48 a49 a50 a52)
-           (fun a52 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok37 9 p.h2 p.h10 p.h15 p.h20 p.h23 p.h24 p.h29 p.h31 p.h35 zz.1.2.2.2.1 zz.1.2.2.2.2.2.2.2 a44 a46 a47 a48 a49 a50 a51 a52 bad))
+           (fun a52 => _u 391 p.h5 p.h8 p.h9 p.h21 p.h23 p.h29 p.h31 zz.1.2.2.2.2.2.1 a48 a49 a50 a52)
+           (fun a52 => _u 392 p.h2 p.h10 p.h15 p.h20 p.h23 p.h24 p.h29 p.h31 p.h35 zz.1.2.2.2.1 zz.1.2.2.2.2.2.2.2 a44 a46 a47 a48 a49 a50 a51 a52 bad))
           (fun a51 => Or.elim (udm w)
-           (fun a52 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok37 10 p.h2 p.h5 p.h15 p.h23 p.h24 p.h29 p.h31 p.h35 zz.1.2.2.2.1 zz.1.2.2.2.2.2.1 a44 a46 a47 a48 a49 a50 a51 a52 bad)
-           (fun a52 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok37 11 p.h3 p.h11 p.h15 p.h21 p.h23 p.h24 p.h29 p.h31 p.h35 zz.1.2.2.2.1 zz.1.2.2.2.2.2.1 a45 a46 a47 a48 a49 a50 a51 a52 bad)))
+           (fun a52 => _u 393 p.h2 p.h5 p.h15 p.h23 p.h24 p.h29 p.h31 p.h35 zz.1.2.2.2.1 zz.1.2.2.2.2.2.1 a44 a46 a47 a48 a49 a50 a51 a52 bad)
+           (fun a52 => _u 394 p.h3 p.h11 p.h15 p.h21 p.h23 p.h24 p.h29 p.h31 p.h35 zz.1.2.2.2.1 zz.1.2.2.2.2.2.1 a45 a46 a47 a48 a49 a50 a51 a52 bad)))
          (fun a50 => Or.elim (uit q)
-          (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok38 0 p.h2 p.h4 p.h5 p.h7 p.h11 p.h15 p.h19 p.h21 p.h24 p.h35 zz.1.2.2.2.1 a44 a46 a47 a51 bad)
+          (fun a51 => _u 395 p.h2 p.h4 p.h5 p.h7 p.h11 p.h15 p.h19 p.h21 p.h24 p.h35 zz.1.2.2.2.1 a44 a46 a47 a51 bad)
           (fun a51 => Or.elim (uit ff)
-           (fun a52 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok38 1 p.h12 p.h23 zz.1.2.2.2.2.2.1 a52)
+           (fun a52 => _u 54 p.h12 p.h23 zz.1.2.2.2.2.2.1 a52)
            (fun a52 => Or.elim (udm tt)
-            (fun a53 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok38 2 p.h28 p.h33 a50 a53)
-            (fun a53 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok38 3 p.h2 p.h4 p.h7 p.h14 p.h15 p.h19 p.h20 p.h22 p.h24 p.h32 p.h35 zz.1.2.2.2.1 zz.1.2.2.2.2.1 a44 a46 a51 a52 a53 bad)))))
+            (fun a53 => _u 396 p.h28 p.h33 a50 a53)
+            (fun a53 => _u 397 p.h2 p.h4 p.h7 p.h14 p.h15 p.h19 p.h20 p.h22 p.h24 p.h32 p.h35 zz.1.2.2.2.1 zz.1.2.2.2.2.1 a44 a46 a51 a52 a53 bad)))))
         (fun a49 => Or.elim (uit q)
-         (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok38 4 p.h2 p.h4 p.h5 p.h7 p.h11 p.h15 p.h19 p.h21 p.h24 p.h35 zz.1.2.2.2.1 a44 a46 a47 a50 bad)
+         (fun a50 => _u 395 p.h2 p.h4 p.h5 p.h7 p.h11 p.h15 p.h19 p.h21 p.h24 p.h35 zz.1.2.2.2.1 a44 a46 a47 a50 bad)
          (fun a50 => Or.elim (udm aa)
-          (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok38 5 p.h2 p.h4 p.h7 p.h13 p.h15 p.h19 p.h20 p.h22 p.h24 p.h35 zz.1.2.2.2.1 zz.1.2.2.2.2.1 a44 a46 a49 a50 a51 bad)
-          (fun a51 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok38 6 p.h2 p.h3 p.h4 p.h7 p.h11 p.h13 p.h15 p.h19 p.h21 p.h22 p.h24 p.h35 zz.1.2.2.2.1 a45 a46 a49 a51 bad))))
+          (fun a51 => _u 398 p.h2 p.h4 p.h7 p.h13 p.h15 p.h19 p.h20 p.h22 p.h24 p.h35 zz.1.2.2.2.1 zz.1.2.2.2.2.1 a44 a46 a49 a50 a51 bad)
+          (fun a51 => _u 399 p.h2 p.h3 p.h4 p.h7 p.h11 p.h13 p.h15 p.h19 p.h21 p.h22 p.h24 p.h35 zz.1.2.2.2.1 a45 a46 a49 a51 bad))))
        (fun a48 => Or.elim (uit q)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok38 7 p.h2 p.h4 p.h5 p.h7 p.h15 p.h19 p.h21 p.h24 p.h30 p.h35 zz.1.2.2.2.1 a44 a46 a47 a48 a49 bad)
-        (fun a49 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok38 8 p.h2 p.h4 p.h6 p.h7 p.h13 p.h14 p.h15 p.h19 p.h20 p.h24 p.h30 p.h35 zz.1.2.2.2.1 a44 a46 a48 a49 bad)))))
-    (fun a45 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok38 9 p.h2 p.h4 p.h6 p.h7 p.h15 p.h17 p.h19 p.h20 p.h35 zz.1.2.2.2.1 zz.1.2.2.2.2.1 zz.1.2.2.2.2.2.2.1 a44 a45 bad))
+        (fun a49 => _u 400 p.h2 p.h4 p.h5 p.h7 p.h15 p.h19 p.h21 p.h24 p.h30 p.h35 zz.1.2.2.2.1 a44 a46 a47 a48 a49 bad)
+        (fun a49 => _u 401 p.h2 p.h4 p.h6 p.h7 p.h13 p.h14 p.h15 p.h19 p.h20 p.h24 p.h30 p.h35 zz.1.2.2.2.1 a44 a46 a48 a49 bad)))))
+    (fun a45 => _u 402 p.h2 p.h4 p.h6 p.h7 p.h15 p.h17 p.h19 p.h20 p.h35 zz.1.2.2.2.1 zz.1.2.2.2.2.1 zz.1.2.2.2.2.2.2.1 a44 a45 bad))
    (fun a44 => Or.elim zz.2.2.1
-    (fun a50 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok38 10 a44.1 a50)
+    (fun a50 => _u 5 a44.1 a50)
     (fun a50 => Or.elim (uit gg)
-     (fun a53 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok38 11 p.h15 p.h17 p.h25 a53)
+     (fun a53 => _u 0 p.h15 p.h17 p.h25 a53)
      (fun a53 => Or.elim (udm tt)
       (fun a54 => Or.elim (uit u)
-       (fun a55 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok39 0 p.h0 p.h2 p.h7 p.h15 p.h19 p.h24 p.h31 p.h35 zz.1.2.2.2.1 a44.2.1 a44.2.2.1 a44.2.2.2.2.1 a50.2.2 a53 a55 bad)
+       (fun a55 => _u 403 p.h0 p.h2 p.h7 p.h15 p.h19 p.h24 p.h31 p.h35 zz.1.2.2.2.1 a44.2.1 a44.2.2.1 a44.2.2.2.2.1 a50.2.2 a53 a55 bad)
        (fun a55 => Or.elim zz.2.2.2
-        (fun a56 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok39 1 a44.1 a56)
-        (fun yz => Or.elim yz (fun a56 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok39 2 p.h30 a44.2.2.2.1 a50.2.1 a55 a56) (fun a56 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok39 3 p.h0 p.h2 p.h7 p.h15 p.h19 p.h24 p.h30 p.h35 zz.1.2.2.2.1 a44.2.1 a44.2.2.2.1 a50.2.1 a53 a55 a56 bad))))
-      (fun a54 => ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok39 4 p.h0 p.h2 p.h7 p.h14 p.h15 p.h19 p.h24 p.h32 p.h35 zz.1.2.2.2.1 a44.2.1 a44.2.2.1 a44.2.2.2.2.1 a50.2.2 a53 a54 bad))))
- ·exact ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok39 5 p.h0 p.h2 p.h4 p.h6 p.h8 p.h9 p.h11 p.h17 p.h19 p.h35 ll.1 ll.2.2.1 ll.2.2.2.2 bad
- ·exact ub4 i b v k r e w a c j G f t q aa gg ff d tt u z ok39 6 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h17 p.h19 p.h35 hh.1 hh.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 bad
+        (fun a56 => _u 5 a44.1 a56)
+        (fun yz => Or.elim yz (fun a56 => _u 404 p.h30 a44.2.2.2.1 a50.2.1 a55 a56) (fun a56 => _u 405 p.h0 p.h2 p.h7 p.h15 p.h19 p.h24 p.h30 p.h35 zz.1.2.2.2.1 a44.2.1 a44.2.2.2.1 a50.2.1 a53 a55 a56 bad))))
+      (fun a54 => _u 406 p.h0 p.h2 p.h7 p.h14 p.h15 p.h19 p.h24 p.h32 p.h35 zz.1.2.2.2.1 a44.2.1 a44.2.2.1 a44.2.2.2.2.1 a50.2.2 a53 a54 bad))))
+ .exact _u 407 p.h0 p.h2 p.h4 p.h6 p.h8 p.h9 p.h11 p.h17 p.h19 p.h35 ll.1 ll.2.2.1 ll.2.2.2.2 bad
+ .exact _u 408 p.h2 p.h3 p.h4 p.h8 p.h9 p.h11 p.h17 p.h19 p.h35 hh.1 hh.2.2.1 hh.2.2.2.2.2.2.1 hh.2.2.2.2.2.2.2.1 bad
 theorem PointEven74.cut6 {i b v k r e w a c j G f t:ℤ} (p:PointEven74 i b v k r e w a c j G f)
- (h:(a-w-r)%2=0 ∧ (r-f)%4=0 ∧ t=a%2):
- 0 ≤ 100000000*i-67076932*b-65015083*v+27532732*k+16636448*r+5830820*e-22467268*w+7146023*c-100000000*j+8536639*G-38338361*t+23323278*(a/2):=by
+ (h:(a-w-r)%2=0 /\ (r-f)%4=0 /\ t=a%2):
+ 0 <= 100000000*i-67076932*b-65015083*v+27532732*k+16636448*r+5830820*e-22467268*w+7146023*c-100000000*j+8536639*G-38338361*t+23323278*(a/2):=by
  have pp:=p.uCN5 h
  clear p h
  revert pp
  apply uBkF
 end ProximityPrize.SubmissionBinaryLower.T60
-
 section
 set_option maxHeartbeats 130000000
 set_option maxRecDepth 12000
 namespace ProximityPrize.SubmissionBinaryLower.T60
-private theorem ezUse (i b v k r e w a c j G f t u:ℤ) {cs:List FQ.C} (h:FQ.allOk 14 cs = true) (idx:Nat):
- FQ.ApplyRows [i,b,v,k,r,e,w,a,c,j,G,f,t,u] (FQ.getC cs idx).rs :=
- FQ.applyC _ 14 cs h idx rfl
-private def ezR0:FQ.R:=.le (.k 0) (.v 1)
-private def ezR1:FQ.R:=.le (.k 0) (.sub (.v 0) (.v 1))
-private def ezR2:FQ.R:=.le (.k 0) (.v 4)
-private def ezR3:FQ.R:=.le (.k 0) (.sub (.add (.add (.mul 6 (.v 0)) (.mul 4 (.v 3))) (.v 4)) (.mul 2 (.v 6)))
-private def ezR4:FQ.R:=.le (.k 0) (.v 8)
-private def ezR5:FQ.R:=.le (.k 0) (.add (.v 0) (.v 11))
-private def ezR6:FQ.R:=.le (.k 0) (.v 12)
-private def ezR7:FQ.R:=.le (.k 0) (.neg (.v 10))
-private def ezR8:FQ.R:=.le (.k 0) (.v 9)
-private def ezR9:FQ.R:=.le (.k 0) (.neg (.v 2))
-private def ezR10:FQ.R:=.le (.k 0) (.neg (.v 5))
-private def ezR11:FQ.R:=.le (.k 0) (.sub (.add (.neg (.v 3)) (.v 4)) (.v 6))
-private def ezR12:FQ.R:=.le (.k 0) (.neg (.v 13))
-private def ezR13:FQ.R:=.lt (.sub (.add (.add (.sub (.add (.add (.sub (.sub (.add (.add (.sub (.sub (.mul 100000000 (.v 0)) (.mul 69018393 (.v 1))) (.mul 44923180 (.v 2))) (.mul 12344199 (.v 3))) (.mul 10117405 (.v 4))) (.mul 20912516 (.v 5))) (.mul 8568324 (.v 6))) (.mul 6701436 (.v 8))) (.mul 20912519 (.v 9))) (.mul 8519910 (.v 10))) (.mul 8519916 (.v 11))) (.mul 8519918 (.v 12))) (.mul 10068987 (.v 13))) (.k 0)
-private def ezR14:FQ.R:=.le (.k 0) (.add (.add (.sub (.v 0) (.v 7)) (.mul 2 (.v 11))) (.k 1))
-private def ezR15:FQ.R:=.le (.k 0) (.sub (.v 7) (.mul 2 (.v 13)))
-private def ezR16:FQ.R:=.le (.k 0) (.neg (.v 0))
-private def ezR17:FQ.R:=.le (.k 0) (.sub (.v 13) (.k 1))
-private def ezR18:FQ.R:=.le (.k 0) (.sub (.v 5) (.v 11))
-private def ezR19:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.mul 3 (.v 0)) (.v 1)) (.mul 4 (.v 2))) (.mul 2 (.v 3))) (.v 6))
-private def ezR20:FQ.R:=.le (.k 0) (.sub (.v 4) (.v 11))
-private def ezR21:FQ.R:=.le (.k 0) (.add (.add (.add (.sub (.sub (.v 6) (.v 7)) (.v 10)) (.v 11)) (.v 12)) (.k 1))
-private def ezR22:FQ.R:=.le (.k 0) (.sub (.add (.neg (.v 5)) (.v 11)) (.k 2))
-private def ezR23:FQ.R:=.le (.k 0) (.sub (.add (.v 0) (.v 4)) (.v 6))
-private def ezR24:FQ.R:=.le (.k 0) (.sub (.add (.sub (.v 3) (.v 4)) (.v 6)) (.k 16))
-private def ezR25:FQ.R:=.le (.k 0) (.add (.neg (.v 5)) (.k 1))
-private def ezR26:FQ.R:=.le (.k 0) (.sub (.sub (.v 5) (.v 11)) (.k 2))
-private def ezR27:FQ.R:=.le (.k 0) (.add (.v 0) (.v 3))
-private def ezR28:FQ.R:=.le (.k 0) (.add (.neg (.v 5)) (.v 11))
-private def ezR29:FQ.R:=.le (.k 0) (.sub (.sub (.add (.neg (.v 3)) (.v 4)) (.v 6)) (.k 16))
-private def ezR30:FQ.R:=.le (.k 0) (.sub (.sub (.v 4) (.v 6)) (.k 1))
-private def ezR31:FQ.R:=.le (.k 0) (.add (.sub (.v 3) (.v 4)) (.v 6))
-private def ezR32:FQ.R:=.le (.k 0) (.add (.neg (.v 4)) (.v 11))
-private def ezR33:FQ.R:=.le (.k 0) (.add (.sub (.mul 2 (.v 0)) (.mul 2 (.v 6))) (.v 7))
-private def ezR34:FQ.R:=.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.k 2))
-private def ezR35:FQ.R:=.le (.k 0) (.sub (.v 12) (.k 2))
-private def ezR36:FQ.R:=.le (.k 0) (.sub (.v 0) (.k 1))
-private def ezR37:FQ.R:=.le (.k 0) (.neg (.v 1))
-private def ezR38:FQ.R:=.le (.k 0) (.add (.neg (.v 1)) (.k 1))
-private def ezR39:FQ.R:=.le (.k 0) (.add (.neg (.v 2)) (.k 1))
-private def ezR40:FQ.R:=.le (.k 0) (.sub (.v 4) (.k 2))
-private def ezR41:FQ.R:=.le (.k 0) (.neg (.v 6))
-private def ezR42:FQ.R:=.le (.k 0) (.add (.neg (.v 7)) (.k 1))
-private def ezR43:FQ.R:=.le (.k 0) (.v 7)
-private def ezR44:FQ.R:=.le (.k 0) (.sub (.v 10) (.k 32))
-private def ezR45:FQ.R:=.le (.k 0) (.add (.neg (.v 12)) (.k 30))
-private def ezR46:FQ.R:=.le (.k 0) (.v 2)
-private def ezR47:FQ.R:=.le (.k 0) (.add (.sub (.v 8) (.v 10)) (.k 32))
-private def ezR48:FQ.R:=.le (.k 0) (.add (.neg (.v 5)) (.v 9))
-private def ezR49:FQ.R:=.le (.k 0) (.add (.neg (.v 12)) (.k 28))
-private def ezR50:FQ.R:=.le (.k 0) (.sub (.v 12) (.k 30))
-private def ezR51:FQ.R:=.le (.k 0) (.add (.neg (.v 6)) (.k 1))
-private def ezR52:FQ.R:=.le (.k 0) (.sub (.v 6) (.k 2))
-private def ezR53:FQ.R:=.le (.k 0) (.sub (.v 7) (.k 1))
-private def ezR54:FQ.R:=.le (.k 0) (.add (.add (.neg (.v 4)) (.v 11)) (.k 20))
-private def ezR55:FQ.R:=.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.k 22))
-private def ezR56:FQ.R:=.le (.k 0) (.add (.add (.add (.neg (.v 4)) (.v 11)) (.mul 2 (.v 12))) (.k 2))
-private def ezR57:FQ.R:=.le (.k 0) (.v 5)
-private def ezR58:FQ.R:=.le (.k 0) (.add (.neg (.v 12)) (.k 26))
-private def ezR59:FQ.R:=.le (.k 0) (.sub (.v 12) (.k 28))
-private def ezR60:FQ.R:=.le (.k 0) (.add (.sub (.v 5) (.v 11)) (.k 4))
-private def ezR61:FQ.R:=.le (.k 0) (.sub (.add (.neg (.v 5)) (.v 11)) (.k 6))
-private def ezR62:FQ.R:=.le (.k 0) (.add (.sub (.v 5) (.v 11)) (.k 6))
-private def ezR63:FQ.R:=.le (.k 0) (.sub (.add (.neg (.v 5)) (.v 11)) (.k 8))
-private def ezR64:FQ.R:=.le (.k 0) (.sub (.v 12) (.k 32))
-private def ezR65:FQ.R:=.le (.k 0) (.add (.neg (.v 10)) (.k 32))
-private def ezR66:FQ.R:=.le (.k 0) (.sub (.v 10) (.k 64))
-private def ezR67:FQ.R:=.le (.k 0) (.sub (.add (.neg (.v 5)) (.v 11)) (.k 14))
-private def ezR68:FQ.R:=.le (.k 0) (.sub (.v 5) (.k 1))
-private def ezR69:FQ.R:=.le (.k 0) (.sub (.add (.neg (.v 5)) (.v 11)) (.k 16))
-private def ezR70:FQ.R:=.le (.k 0) (.sub (.add (.neg (.v 5)) (.v 11)) (.k 10))
-private def ezR71:FQ.R:=.le (.k 0) (.sub (.add (.neg (.v 5)) (.v 11)) (.k 12))
-private def ezR72:FQ.R:=.le (.k 0) (.sub (.sub (.mul 2 (.v 3)) (.v 6)) (.k 4))
-private def ezR73:FQ.R:=.le (.k 0) (.add (.add (.neg (.v 4)) (.v 11)) (.k 2))
-private def ezR74:FQ.R:=.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.k 4))
-private def ezR75:FQ.R:=.le (.k 0) (.add (.sub (.v 5) (.v 11)) (.k 2))
-private def ezR76:FQ.R:=.le (.k 0) (.sub (.add (.neg (.v 5)) (.v 11)) (.k 4))
-private def ezR77:FQ.R:=.le (.k 0) (.sub (.v 4) (.k 1))
-private def ezR78:FQ.R:=.le (.k 0) (.sub (.sub (.add (.v 4) (.v 6)) (.v 7)) (.mul 2 (.v 10)))
-private def ezR79:FQ.R:=.le (.k 0) (.add (.add (.sub (.sub (.add (.mul 5 (.v 0)) (.mul 4 (.v 4))) (.mul 2 (.v 5))) (.mul 5 (.v 6))) (.mul 4 (.v 10))) (.k 2))
-private def ezR80:FQ.R:=.le (.k 0) (.add (.add (.neg (.v 4)) (.v 11)) (.k 18))
-private def ezR81:FQ.R:=.le (.k 0) (.add (.add (.neg (.v 4)) (.v 11)) (.k 16))
-private def ezR82:FQ.R:=.le (.k 0) (.add (.add (.neg (.v 4)) (.v 11)) (.k 14))
-private def ezR83:FQ.R:=.le (.k 0) (.add (.add (.neg (.v 4)) (.v 11)) (.k 12))
-private def ezR84:FQ.R:=.le (.k 0) (.add (.sub (.v 5) (.v 11)) (.k 8))
-private def ezR85:FQ.R:=.le (.k 0) (.add (.sub (.v 5) (.v 11)) (.k 10))
-private def ezR86:FQ.R:=.le (.k 0) (.add (.add (.neg (.v 4)) (.v 11)) (.k 10))
-private def ezR87:FQ.R:=.le (.k 0) (.add (.sub (.add (.neg (.v 3)) (.v 4)) (.v 6)) (.k 32))
-private def ezR88:FQ.R:=.le (.k 0) (.sub (.add (.sub (.v 0) (.mul 4 (.v 2))) (.mul 2 (.v 4))) (.v 6))
-private def ezR89:FQ.R:=.le (.k 0) (.sub (.add (.sub (.v 3) (.v 4)) (.v 6)) (.k 48))
-private def ezR90:FQ.R:=.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.k 14))
-private def ezR91:FQ.R:=.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.k 16))
-private def ezR92:FQ.R:=.le (.k 0) (.add (.neg (.v 12)) (.k 6))
-private def ezR93:FQ.R:=.le (.k 0) (.sub (.v 12) (.k 8))
-private def ezR94:FQ.R:=.le (.k 0) (.add (.add (.neg (.v 7)) (.mul 2 (.v 13))) (.k 1))
-private def ezR95:FQ.R:=.le (.k 0) (.add (.add (.sub (.neg (.v 4)) (.v 6)) (.v 7)) (.mul 2 (.v 10)))
-private def ezR96:FQ.R:=.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.k 18))
-private def ezR97:FQ.R:=.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.k 20))
-private def ezR98:FQ.R:=.le (.k 0) (.add (.neg (.v 12)) (.k 8))
-private def ezR99:FQ.R:=.le (.k 0) (.sub (.v 12) (.k 10))
-private def ezR100:FQ.R:=.le (.k 0) (.add (.add (.neg (.v 4)) (.v 11)) (.k 24))
-private def ezR101:FQ.R:=.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.k 26))
-private def ezR102:FQ.R:=.le (.k 0) (.neg (.v 7))
-private def ezR103:FQ.R:=.le (.k 0) (.sub (.add (.sub (.neg (.v 0)) (.v 4)) (.v 6)) (.k 1))
-private def ezR104:FQ.R:=.le (.k 0) (.add (.neg (.v 13)) (.k 2))
-private def ezR105:FQ.R:=.le (.k 0) (.sub (.v 13) (.k 3))
-private def ezR106:FQ.R:=.le (.k 0) (.add (.add (.neg (.v 4)) (.v 11)) (.k 8))
-private def ezR107:FQ.R:=.le (.k 0) (.add (.sub (.v 5) (.v 11)) (.k 12))
-private def ezR108:FQ.R:=.le (.k 0) (.add (.sub (.v 5) (.v 11)) (.k 14))
-private def ezR109:FQ.R:=.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.k 10))
-private def ezR110:FQ.R:=.le (.k 0) (.add (.add (.neg (.v 4)) (.v 11)) (.k 4))
-private def ezR111:FQ.R:=.le (.k 0) (.add (.sub (.v 5) (.v 11)) (.k 16))
-private def ezR112:FQ.R:=.le (.k 0) (.add (.sub (.v 5) (.v 11)) (.k 18))
-private def ezR113:FQ.R:=.le (.k 0) (.sub (.add (.neg (.v 5)) (.v 11)) (.k 20))
-private def ezR114:FQ.R:=.le (.k 0) (.add (.add (.neg (.v 4)) (.v 11)) (.k 6))
-private def ezR115:FQ.R:=.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.k 12))
-private def ezR116:FQ.R:=.le (.k 0) (.add (.sub (.add (.neg (.v 3)) (.v 4)) (.v 6)) (.k 48))
-private def ezR117:FQ.R:=.le (.k 0) (.sub (.add (.sub (.v 3) (.v 4)) (.v 6)) (.k 64))
-private def ezR118:FQ.R:=.le (.k 0) (.add (.neg (.v 13)) (.k 1))
-private def ezR119:FQ.R:=.le (.k 0) (.sub (.v 13) (.k 2))
-private def ezR120:FQ.R:=.le (.k 0) (.sub (.add (.neg (.v 5)) (.v 11)) (.k 18))
-private def ezR121:FQ.R:=.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.k 6))
-private def ezR122:FQ.R:=.le (.k 0) (.add (.add (.neg (.v 4)) (.v 11)) (.k 22))
-private def ezR123:FQ.R:=.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.k 24))
-private def ezR124:FQ.R:=.le (.k 0) (.add (.neg (.v 0)) (.k 1))
-private def ezR125:FQ.R:=.le (.k 0) (.add (.neg (.v 13)) (.k 3))
-private def ezR126:FQ.R:=.le (.k 0) (.sub (.v 13) (.k 4))
-private def ezR127:FQ.R:=.le (.k 0) (.sub (.v 2) (.k 1))
-private def ezR128:FQ.R:=.lt (.sub (.add (.add (.sub (.add (.add (.sub (.sub (.add (.add (.sub (.sub (.mul 100000000 (.v 0)) (.mul 88854999 (.v 1))) (.mul 25572708 (.v 2))) (.mul 7840745 (.v 3))) (.mul 5078427 (.v 4))) (.mul 12579181 (.v 5))) (.mul 4738443 (.v 6))) (.mul 5035925 (.v 8))) (.mul 19793090 (.v 9))) (.mul 5439642 (.v 10))) (.mul 5439648 (.v 11))) (.mul 5439650 (.v 12))) (.mul 5779622 (.v 13))) (.k 0)
-private def ezR129:FQ.R:=.le (.k 0) (.add (.neg (.v 8)) (.v 10))
-private def ezR130:FQ.R:=.le (.k 0) (.v 10)
-private def ezR131:FQ.R:=.le (.k 0) (.sub (.v 1) (.k 1))
-private def ezR132:FQ.R:=.le (.k 0) (.neg (.v 12))
-private def ezR133:FQ.R:=.le (.k 0) (.add (.neg (.v 12)) (.k 24))
-private def ezR134:FQ.R:=.le (.k 0) (.sub (.v 12) (.k 26))
-private def ezR135:FQ.R:=.le (.k 0) (.add (.neg (.v 12)) (.k 10))
-private def ezR136:FQ.R:=.le (.k 0) (.sub (.v 12) (.k 12))
-private def ezR137:FQ.R:=.le (.k 0) (.add (.sub (.add (.neg (.v 3)) (.v 4)) (.v 6)) (.k 16))
-private def ezR138:FQ.R:=.le (.k 0) (.sub (.add (.sub (.v 3) (.v 4)) (.v 6)) (.k 32))
-private def ezR139:FQ.R:=.le (.k 0) (.add (.add (.neg (.v 4)) (.v 11)) (.k 26))
-private def ezR140:FQ.R:=.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.k 28))
-private def ezR141:FQ.R:=.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.k 8))
-private theorem ezOk0:FQ.allOk 14 [
-⟨[ezR0,ezR1,ezR2,ezR3,ezR4,ezR5,ezR6,ezR7,ezR8,ezR9,ezR10,ezR11,ezR12,ezR13],[3098336,141135122,10069003,6970841,13402872,17039832,17039836,17039820,41825038,89846360,41825032,3194966,20137974,2]⟩,
-⟨[ezR14,ezR15,ezR16,ezR10,ezR17,ezR18],[1,1,1,2,2,2]⟩,
-⟨[ezR0,ezR1,ezR19,ezR4,ezR20,ezR6,ezR21,ezR15,ezR7,ezR8,ezR9,ezR10,ezR11,ezR22,ezR13],[27367192,148105967,17298011,13402872,10327186,6970849,10068987,10068987,6970833,41825038,20654316,24527001,9907624,17298031,2]⟩,
-⟨[ezR0,ezR1,ezR2,ezR4,ezR20,ezR14,ezR6,ezR15,ezR7,ezR8,ezR23,ezR9,ezR10,ezR24,ezR13],[10069181,148105967,20,13402872,3098142,10068987,17039836,10068987,17039820,41825038,41825046,89846360,41825032,24688398,2]⟩,
-⟨[ezR25,ezR5,ezR16,ezR26],[1,1,1,1]⟩,
-⟨[ezR0,ezR1,ezR27,ezR25,ezR19,ezR4,ezR6,ezR21,ezR15,ezR7,ezR8,ezR9,ezR28,ezR29,ezR13],[17040006,148105967,30981558,34854187,6970825,13402872,6970849,10068987,10068987,6970833,41825038,61963060,6970845,20234810,2]⟩,
-⟨[ezR0,ezR1,ezR25,ezR4,ezR6,ezR21,ezR15,ezR7,ezR8,ezR9,ezR30,ezR28,ezR31,ezR32,ezR13],[61963214,200000000,41825012,13402872,6970849,10068987,10068987,6970833,41825038,89846360,51894033,20,24688398,6970825,2]⟩,
-⟨[ezR1,ezR25,ezR4,ezR14,ezR6,ezR15,ezR7,ezR8,ezR33,ezR16,ezR9,ezR28,ezR31,ezR34,ezR13],[138036786,41825012,13402872,30981510,17039836,10068987,17039820,41825038,20912523,10843342,89846360,20,24688398,44923208,2]⟩,
-⟨[ezR0,ezR1,ezR25,ezR19,ezR4,ezR20,ezR6,ezR21,ezR15,ezR7,ezR8,ezR9,ezR30,ezR22,ezR13],[37274816,162967403,29480813,12344199,13402872,5373374,6970849,10068987,10068987,6970833,41825038,40469564,14861436,12344219,2]⟩,
-⟨[ezR0,ezR1,ezR25,ezR4,ezR20,ezR14,ezR15,ezR7,ezR8,ezR9,ezR30,ezR28,ezR31,ezR35,ezR13],[51894227,189931013,41825012,13402872,3098162,10068987,10068987,17039820,41825038,89846360,41825046,20,24688398,17039836,2]⟩,
-⟨[ezR2,ezR3,ezR4,ezR20,ezR14,ezR6,ezR15,ezR7,ezR8,ezR23,ezR36,ezR9,ezR10,ezR37,ezR13],[12344239,12344199,26805744,6196284,20137974,34079672,20137974,34079640,83650076,9584898,296211934,179692720,83650064,276073572,4]⟩,
-⟨[ezR2,ezR19,ezR4,ezR20,ezR14,ezR6,ezR15,ezR7,ezR8,ezR23,ezR36,ezR9,ezR10,ezR38,ezR13],[12344219,12344199,13402872,3098142,10068987,17039836,10068987,17039820,41825038,4792449,148105967,40469564,41825032,125692587,2]⟩,
-⟨[ezR0,ezR1,ezR19,ezR4,ezR5,ezR6,ezR7,ezR8,ezR39,ezR10,ezR40,ezR41,ezR12,ezR13],[20234984,145927571,12344199,13402872,17039832,17039836,17039820,41825038,40469564,41825032,20234810,4792449,20137974,2]⟩,
-⟨[ezR15,ezR42,ezR17],[1,1,2]⟩,
-⟨[ezR43,ezR21,ezR44,ezR23,ezR16,ezR10,ezR45,ezR18,ezR32],[1,1,1,1,1,2,1,2,1]⟩,
-⟨[ezR0,ezR1,ezR46,ezR43,ezR19,ezR47,ezR21,ezR44,ezR48,ezR10,ezR12,ezR18,ezR11,ezR49,ezR13],[8520003,66307594,28,12779883,11230802,6701436,12779883,10961409,20912519,4259964,10068987,4259967,10117405,4259965,1]⟩,
-⟨[ezR0,ezR1,ezR43,ezR19,ezR4,ezR5,ezR21,ezR48,ezR9,ezR12,ezR18,ezR34,ezR50,ezR51,ezR13],[17039988,142732575,17039820,12344199,13402872,20234828,17039820,41825038,40469564,20137974,6,20234810,16,21832269,2]⟩,
-⟨[ezR0,ezR1,ezR46,ezR43,ezR19,ezR47,ezR5,ezR21,ezR48,ezR12,ezR18,ezR11,ezR50,ezR52,ezR13],[1818558,59606149,28,1818474,11230802,6701436,6701445,1818474,20912519,10068987,3,10117405,6701444,10961409,1]⟩,
-⟨[ezR0,ezR1,ezR46,ezR19,ezR47,ezR21,ezR44,ezR48,ezR10,ezR12,ezR45,ezR18,ezR11,ezR53,ezR13],[8520003,66307594,28,11230802,6701436,12779883,10961409,20912519,4259964,10068987,4259965,4259967,10117405,12779883,1]⟩,
-⟨[ezR0,ezR1,ezR43,ezR47,ezR21,ezR44,ezR48,ezR23,ezR9,ezR10,ezR12,ezR18,ezR54,ezR24,ezR13],[1549166,70567559,8519918,6701436,8519918,6701444,20912519,29432441,44923180,6970836,10068987,6970839,6970837,12344199,1]⟩,
-⟨[ezR0,ezR1,ezR43,ezR19,ezR47,ezR5,ezR21,ezR44,ezR48,ezR9,ezR12,ezR18,ezR55,ezR11,ezR13],[25560006,203182744,25559754,29432441,20104308,8519933,25559754,20104332,62737557,17039776,30206961,9,8519930,21832285,3]⟩,
-⟨[ezR0,ezR1,ezR43,ezR47,ezR5,ezR21,ezR48,ezR56,ezR23,ezR9,ezR12,ezR18,ezR55,ezR24,ezR13],[1818558,70836951,1818474,6701436,6432052,1818474,20912519,3350722,22730997,44923180,10068987,3,3081329,12344199,1]⟩,
-⟨[ezR0,ezR1,ezR57,ezR43,ezR19,ezR47,ezR20,ezR21,ezR44,ezR48,ezR9,ezR12,ezR11,ezR58,ezR13],[51119949,344317871,15,51119514,51894043,33507180,8519934,51119514,42027144,104562595,17039728,50344935,42067091,8519924,5]⟩,
-⟨[ezR0,ezR1,ezR57,ezR43,ezR19,ezR47,ezR20,ezR21,ezR48,ezR9,ezR12,ezR22,ezR59,ezR51,ezR13],[37274816,162967403,33637700,3636948,12344199,13402872,20234810,3636948,41825038,40469564,20137974,33637694,13402888,8429397,2]⟩,
-⟨[ezR0,ezR1,ezR46,ezR57,ezR43,ezR19,ezR47,ezR21,ezR48,ezR12,ezR32,ezR11,ezR59,ezR52,ezR13],[1818561,56255431,13402912,3,1818474,14581523,6701436,1818474,20912519,10068987,6701442,16818847,6701444,21013572,1]⟩,
-⟨[ezR0,ezR1,ezR57,ezR19,ezR47,ezR20,ezR21,ezR44,ezR48,ezR9,ezR12,ezR22,ezR11,ezR53,ezR13],[34079939,211702677,8519933,29432441,20104308,8519930,25559754,20104332,62737557,17039776,30206961,8519924,21832285,25559754,3]⟩,
-⟨[ezR0,ezR1,ezR43,ezR47,ezR21,ezR44,ezR48,ezR23,ezR9,ezR10,ezR12,ezR60,ezR32,ezR24,ezR13],[1549166,70567559,8519918,6701436,8519918,6701444,20912519,29432441,44923180,6970836,10068987,6970839,6970837,12344199,1]⟩,
-⟨[ezR0,ezR1,ezR57,ezR43,ezR19,ezR47,ezR21,ezR44,ezR48,ezR9,ezR12,ezR22,ezR34,ezR11,ezR13],[34079939,211702677,8519933,25559754,29432441,20104308,25559754,20104332,62737557,17039776,30206961,8519924,8519930,21832285,3]⟩,
-⟨[ezR0,ezR1,ezR57,ezR43,ezR47,ezR21,ezR44,ezR48,ezR56,ezR23,ezR9,ezR12,ezR22,ezR24,ezR13],[18589172,225644351,6970840,11618080,20104308,11618080,6162658,62737557,6970837,74355649,134769540,30206961,6970831,37032597,3]⟩,
-⟨[ezR0,ezR1,ezR57,ezR43,ezR19,ezR47,ezR20,ezR21,ezR44,ezR48,ezR9,ezR12,ezR61,ezR11,ezR13],[34079939,211702677,8519933,25559754,29432441,20104308,8519930,25559754,20104332,62737557,17039776,30206961,8519924,21832285,3]⟩,
-⟨[ezR0,ezR1,ezR43,ezR47,ezR21,ezR44,ezR48,ezR23,ezR9,ezR10,ezR12,ezR62,ezR32,ezR24,ezR13],[1549166,70567559,8519918,6701436,8519918,6701444,20912519,29432441,44923180,6970836,10068987,6970839,6970837,12344199,1]⟩,
-⟨[ezR0,ezR1,ezR57,ezR43,ezR19,ezR47,ezR21,ezR44,ezR48,ezR9,ezR12,ezR61,ezR34,ezR11,ezR13],[34079939,211702677,8519933,25559754,29432441,20104308,25559754,20104332,62737557,17039776,30206961,8519924,8519930,21832285,3]⟩,
-⟨[ezR0,ezR1,ezR57,ezR43,ezR47,ezR21,ezR44,ezR48,ezR56,ezR23,ezR9,ezR12,ezR61,ezR24,ezR13],[18589172,225644351,6970840,11618080,20104308,11618080,6162658,62737557,6970837,74355649,134769540,30206961,6970831,37032597,3]⟩,
-⟨[ezR0,ezR1,ezR57,ezR43,ezR19,ezR47,ezR20,ezR21,ezR44,ezR48,ezR9,ezR12,ezR63,ezR11,ezR13],[34079939,211702677,8519933,25559754,29432441,20104308,8519930,25559754,20104332,62737557,17039776,30206961,8519924,21832285,3]⟩,
-⟨[ezR0,ezR1,ezR57,ezR43,ezR47,ezR21,ezR44,ezR48,ezR56,ezR23,ezR9,ezR12,ezR63,ezR24,ezR13],[18589172,225644351,6970840,11618080,20104308,11618080,6162658,62737557,6970837,74355649,134769540,30206961,6970831,37032597,3]⟩,
-⟨[ezR0,ezR1,ezR2,ezR57,ezR3,ezR4,ezR5,ezR48,ezR23,ezR9,ezR12,ezR64,ezR65,ezR13],[6196672,282270244,18540523,12,12344199,26805744,34079664,83650076,9584898,179692720,40275948,34079672,34079640,4]⟩,
-⟨[ezR0,ezR1,ezR57,ezR43,ezR19,ezR47,ezR5,ezR21,ezR48,ezR23,ezR9,ezR12,ezR64,ezR66,ezR13],[15442535,141135122,6,15442361,12344199,13402872,1597471,15442361,41825038,20234810,40469564,20137974,1597475,11805413,2]⟩,
-⟨[ezR14,ezR15,ezR16,ezR10,ezR17,ezR18],[1,1,1,2,2,2]⟩,
-⟨[ezR0,ezR1,ezR57,ezR19,ezR47,ezR20,ezR21,ezR15,ezR44,ezR48,ezR9,ezR17,ezR22,ezR11,ezR13],[34079939,211702677,8519933,29432441,20104308,8519930,25559754,25559754,20104332,62737557,17039776,20912547,8519924,21832285,3]⟩,
-⟨[ezR0,ezR1,ezR57,ezR47,ezR14,ezR21,ezR15,ezR44,ezR48,ezR56,ezR23,ezR9,ezR22,ezR24,ezR13],[30207543,444317901,78,40208616,6970801,23236160,30206961,12325316,125475114,13941674,148711298,269539080,60,74065194,6]⟩,
-⟨[ezR0,ezR1,ezR57,ezR43,ezR19,ezR47,ezR20,ezR21,ezR15,ezR44,ezR48,ezR9,ezR67,ezR11,ezR13],[68159878,423405354,17039866,20912547,58864882,40208616,17039860,51119508,30206961,40208664,125475114,34079552,17039848,43664570,6]⟩,
-⟨[ezR0,ezR1,ezR57,ezR19,ezR47,ezR21,ezR15,ezR44,ezR48,ezR56,ezR23,ezR9,ezR67,ezR24,ezR13],[27109163,296211934,6970853,6970801,26805744,20137974,20137974,12864078,83650076,6970849,82875663,151809516,6970841,35435194,4]⟩,
-⟨[ezR25,ezR5,ezR16,ezR26],[1,1,1,1]⟩,
-⟨[ezR0,ezR1,ezR46,ezR25,ezR43,ezR19,ezR47,ezR21,ezR15,ezR44,ezR48,ezR11,ezR49,ezR18,ezR13],[17040006,132615188,56,8519928,15490779,22461604,13402872,25559766,10068987,21922818,41825038,20234810,8519930,8519934,2]⟩,
-⟨[ezR0,ezR1,ezR43,ezR19,ezR47,ezR20,ezR21,ezR15,ezR44,ezR48,ezR9,ezR68,ezR11,ezR22,ezR13],[68159878,423405354,20912547,58864882,40208616,17039860,51119508,30206961,40208664,125475114,34079552,17039866,43664570,17039848,6]⟩,
-⟨[ezR0,ezR1,ezR19,ezR4,ezR20,ezR48,ezR9,ezR68,ezR11,ezR28,ezR50,ezR12,ezR65,ezR13],[17039925,79087477,6970841,6701436,8519922,20912519,17039816,17039841,1597483,17039838,8519918,10068987,8519910,1]⟩,
-⟨[ezR0,ezR1,ezR43,ezR19,ezR47,ezR20,ezR21,ezR48,ezR9,ezR68,ezR11,ezR28,ezR12,ezR66,ezR13],[34079939,211702677,25559754,29432441,20104308,8519930,25559754,62737557,17039776,8519933,21832285,8519924,30206961,20104332,3]⟩,
-⟨[ezR0,ezR1,ezR19,ezR47,ezR20,ezR21,ezR15,ezR44,ezR48,ezR9,ezR68,ezR11,ezR28,ezR17,ezR13],[34079939,211702677,29432441,20104308,8519930,25559754,25559754,20104332,62737557,17039776,8519933,21832285,8519924,20912547,3]⟩,
-⟨[ezR0,ezR1,ezR47,ezR5,ezR14,ezR21,ezR15,ezR44,ezR48,ezR56,ezR23,ezR9,ezR68,ezR24,ezR13],[30207483,444317841,40208616,60,6970801,23236160,30206961,12325316,125475114,13941674,148711298,269539080,18,74065194,6]⟩,
-⟨[ezR0,ezR1,ezR43,ezR19,ezR47,ezR20,ezR21,ezR15,ezR44,ezR48,ezR9,ezR68,ezR69,ezR11,ezR13],[68159878,423405354,20912547,58864882,40208616,17039860,51119508,30206961,40208664,125475114,34079552,17039866,17039848,43664570,6]⟩,
-⟨[ezR0,ezR1,ezR19,ezR47,ezR21,ezR15,ezR44,ezR48,ezR56,ezR23,ezR9,ezR68,ezR69,ezR24,ezR13],[27109163,296211934,6970801,26805744,20137974,20137974,12864078,83650076,6970849,82875663,151809516,6970853,6970841,35435194,4]⟩,
-⟨[ezR43,ezR19,ezR47,ezR14,ezR21,ezR15,ezR44,ezR48,ezR56,ezR23,ezR36,ezR9,ezR68,ezR37,ezR13],[37032657,74065194,80417232,1597463,95849116,60413922,74027428,250950228,3194950,124603810,851603145,242817384,36,754155522,12]⟩,
-⟨[ezR2,ezR25,ezR26,ezR32],[1,1,1,1]⟩,
-⟨[ezR43,ezR19,ezR47,ezR5,ezR21,ezR15,ezR44,ezR48,ezR36,ezR9,ezR68,ezR38,ezR34,ezR11,ezR13],[20912547,58864882,40208616,17039848,51119508,30206961,40208664,125475114,406365506,34079552,18,355245476,17039860,43664570,6]⟩,
-⟨[ezR47,ezR5,ezR14,ezR21,ezR15,ezR44,ezR48,ezR56,ezR23,ezR36,ezR9,ezR68,ezR38,ezR24,ezR13],[40208616,60,6970801,23236160,30206961,12325316,125475114,13941674,148711298,444317841,269539080,18,414110358,74065194,6]⟩,
-⟨[ezR43,ezR19,ezR47,ezR20,ezR21,ezR15,ezR44,ezR48,ezR36,ezR9,ezR68,ezR38,ezR28,ezR11,ezR13],[20912547,58864882,40208616,17039860,51119508,30206961,40208664,125475114,423405354,34079552,17039866,355245476,17039848,43664570,6]⟩,
-⟨[ezR47,ezR14,ezR21,ezR15,ezR44,ezR48,ezR56,ezR23,ezR36,ezR9,ezR68,ezR38,ezR28,ezR24,ezR13],[40208616,6970801,23236160,30206961,12325316,125475114,13941674,148711298,444317901,269539080,78,414110358,60,74065194,6]⟩,
-⟨[ezR43,ezR19,ezR47,ezR20,ezR21,ezR15,ezR44,ezR48,ezR36,ezR9,ezR68,ezR38,ezR70,ezR11,ezR13],[20912547,58864882,40208616,17039860,51119508,30206961,40208664,125475114,423405354,34079552,17039866,355245476,17039848,43664570,6]⟩,
-⟨[ezR19,ezR47,ezR21,ezR15,ezR44,ezR48,ezR56,ezR23,ezR36,ezR9,ezR68,ezR38,ezR70,ezR24,ezR13],[6970801,26805744,20137974,20137974,12864078,83650076,6970849,82875663,296211934,151809516,6970853,269102771,6970841,35435194,4]⟩,
-⟨[ezR43,ezR19,ezR47,ezR20,ezR21,ezR15,ezR44,ezR48,ezR36,ezR9,ezR68,ezR38,ezR71,ezR11,ezR13],[20912547,58864882,40208616,17039860,51119508,30206961,40208664,125475114,423405354,34079552,17039866,355245476,17039848,43664570,6]⟩,
-⟨[ezR19,ezR47,ezR21,ezR15,ezR44,ezR48,ezR56,ezR23,ezR36,ezR9,ezR68,ezR38,ezR71,ezR24,ezR13],[6970801,26805744,20137974,20137974,12864078,83650076,6970849,82875663,296211934,151809516,6970853,269102771,6970841,35435194,4]⟩,
-⟨[ezR25,ezR21,ezR44,ezR53,ezR72,ezR11,ezR45,ezR18,ezR73],[5,3,3,3,1,2,3,5,2]⟩,
-⟨[ezR0,ezR1,ezR19,ezR47,ezR21,ezR15,ezR44,ezR48,ezR39,ezR68,ezR53,ezR11,ezR45,ezR74,ezR13],[102239898,688635742,103788086,67014360,102239028,50344935,84054288,209125190,34079456,30,51894093,84134182,17039848,17039868,10]⟩,
-⟨[ezR25,ezR21,ezR44,ezR53,ezR72,ezR11,ezR49,ezR75,ezR32],[5,3,3,3,1,2,3,5,2]⟩,
-⟨[ezR0,ezR1,ezR19,ezR47,ezR21,ezR15,ezR44,ezR48,ezR39,ezR68,ezR53,ezR11,ezR22,ezR34,ezR13],[68159878,423405354,58864882,40208616,51119508,30206961,40208664,125475114,34079552,17039866,20912547,43664570,17039848,17039860,6]⟩,
-⟨[ezR0,ezR1,ezR19,ezR47,ezR20,ezR21,ezR15,ezR44,ezR48,ezR39,ezR68,ezR53,ezR11,ezR76,ezR13],[68159878,423405354,58864882,40208616,17039860,51119508,30206961,40208664,125475114,34079552,17039866,20912547,43664570,17039848,6]⟩,
-⟨[ezR0,ezR1,ezR19,ezR47,ezR20,ezR21,ezR15,ezR48,ezR39,ezR68,ezR42,ezR11,ezR22,ezR50,ezR13],[31655218,154538006,15153998,13402872,14615212,3636948,10068987,41825038,29230368,28018102,6432039,5619598,28018096,13402888,2]⟩,
-⟨[ezR25,ezR14,ezR16,ezR53,ezR26],[2,1,1,1,2]⟩,
-⟨[ezR0,ezR1,ezR19,ezR4,ezR48,ezR39,ezR68,ezR77,ezR11,ezR64,ezR28,ezR65,ezR12,ezR13],[17039925,79087477,6970841,6701436,20912519,17039816,8519919,8519922,1597483,8519918,8519916,8519910,10068987,1]⟩,
-⟨[ezR15,ezR42,ezR17],[1,1,2]⟩,
-⟨[ezR0,ezR1,ezR19,ezR47,ezR20,ezR21,ezR15,ezR48,ezR39,ezR68,ezR53,ezR11,ezR28,ezR66,ezR13],[68159878,423405354,58864882,40208616,17039860,51119508,30206961,125475114,34079552,17039866,20912547,43664570,17039848,40208664,6]⟩,
-⟨[ezR25,ezR14,ezR16,ezR53,ezR26],[2,1,1,1,2]⟩,
-⟨[ezR0,ezR1,ezR47,ezR21,ezR44,ezR48,ezR56,ezR23,ezR39,ezR68,ezR53,ezR24,ezR12,ezR28,ezR13],[18589172,225644351,20104308,11618080,6162658,62737557,6970837,74355649,134769540,6970840,11618080,37032597,30206961,6970831,3]⟩,
-⟨[ezR15,ezR42,ezR17],[1,1,2]⟩,
-⟨[ezR0,ezR1,ezR19,ezR47,ezR20,ezR21,ezR15,ezR44,ezR48,ezR39,ezR68,ezR53,ezR69,ezR11,ezR13],[68159878,423405354,58864882,40208616,17039860,51119508,30206961,40208664,125475114,34079552,17039866,20912547,17039848,43664570,6]⟩,
-⟨[ezR0,ezR1,ezR47,ezR6,ezR21,ezR15,ezR48,ezR56,ezR23,ezR39,ezR68,ezR42,ezR69,ezR24,ezR13],[16501220,154538006,13402872,12325316,3636948,10068987,41825038,538786,45461994,89846360,12864104,6432039,12864098,24688398,2]⟩,
-⟨[ezR43,ezR44,ezR78,ezR79,ezR16,ezR10,ezR54,ezR18],[5,6,5,1,5,7,9,9]⟩,
-⟨[ezR43,ezR44,ezR78,ezR79,ezR16,ezR10,ezR80,ezR75],[5,6,5,1,5,7,9,9]⟩,
-⟨[ezR43,ezR44,ezR78,ezR79,ezR16,ezR10,ezR81,ezR60],[5,6,5,1,5,7,9,9]⟩,
-⟨[ezR43,ezR44,ezR78,ezR79,ezR16,ezR10,ezR82,ezR62],[5,6,5,1,5,7,9,9]⟩]=true:=by decide +kernel
-private theorem ezOk1:FQ.allOk 14 [
-⟨[ezR43,ezR44,ezR78,ezR79,ezR16,ezR10,ezR83,ezR84],[5,6,5,1,5,7,9,9]⟩,
-⟨[ezR43,ezR44,ezR78,ezR79,ezR16,ezR10,ezR85,ezR86],[5,6,5,1,5,7,9,9]⟩,
-⟨[ezR0,ezR46,ezR43,ezR19,ezR44,ezR78,ezR16,ezR10,ezR85,ezR83,ezR87],[1,4,3,1,6,3,3,5,5,5,2]⟩,
-⟨[ezR0,ezR1,ezR46,ezR47,ezR15,ezR48,ezR56,ezR78,ezR88,ezR79,ezR10,ezR85,ezR83,ezR89,ezR13],[20138362,296211934,70449284,26805744,20137974,83650076,17039836,20137974,62535501,8250513,37783910,54284948,71324776,49376796,4]⟩,
-⟨[ezR0,ezR46,ezR43,ezR19,ezR44,ezR78,ezR16,ezR10,ezR85,ezR82,ezR87],[1,4,3,1,6,3,3,5,5,5,2]⟩,
-⟨[ezR0,ezR1,ezR57,ezR4,ezR15,ezR48,ezR56,ezR78,ezR79,ezR9,ezR63,ezR90,ezR89,ezR65,ezR13],[50345905,740529835,155682229,67014360,50344935,209125190,42599590,50344935,51894033,449231800,51894133,9294563,123441990,192085362,10]⟩,
-⟨[ezR43,ezR78,ezR79,ezR16,ezR10,ezR85,ezR82,ezR66],[5,5,1,5,7,9,9,6]⟩,
-⟨[ezR0,ezR1,ezR57,ezR43,ezR19,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR9,ezR81,ezR87,ezR13],[102239898,688635742,30,51894093,103788086,67014360,50344935,186293316,209125190,42599590,102239028,34079456,42599570,84134182,10]⟩,
-⟨[ezR56,ezR91,ezR92],[1,1,2]⟩,
-⟨[ezR0,ezR1,ezR57,ezR4,ezR15,ezR48,ezR78,ezR79,ezR9,ezR81,ezR61,ezR89,ezR93,ezR65,ezR13],[50345905,740529835,155682229,67014360,50344935,209125190,50344935,51894033,449231800,33305027,51894133,123441990,85199180,192085362,10]⟩,
-⟨[ezR43,ezR78,ezR79,ezR16,ezR10,ezR85,ezR81,ezR66],[5,5,1,5,7,9,9,6]⟩,
-⟨[ezR0,ezR1,ezR57,ezR43,ezR19,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR9,ezR80,ezR87,ezR13],[102239898,688635742,30,51894093,103788086,67014360,50344935,186293316,209125190,42599590,102239028,34079456,42599570,84134182,10]⟩,
-⟨[ezR0,ezR1,ezR57,ezR4,ezR94,ezR48,ezR56,ezR95,ezR9,ezR76,ezR96,ezR89,ezR65,ezR12,ezR13],[30981607,100000000,51894046,6701436,20912523,20912519,4259959,20912523,44923180,51894043,47634086,12344199,50344956,51894033,1]⟩,
-⟨[ezR15,ezR44,ezR78,ezR79,ezR16,ezR10,ezR80,ezR17,ezR60],[5,6,5,1,5,7,9,10,9]⟩,
-⟨[ezR0,ezR1,ezR57,ezR4,ezR15,ezR48,ezR56,ezR78,ezR79,ezR9,ezR96,ezR89,ezR65,ezR61,ezR13],[50345905,740529835,155682229,67014360,50344935,209125190,42599590,50344935,51894033,449231800,9294563,123441990,192085362,51894133,10]⟩,
-⟨[ezR43,ezR78,ezR79,ezR16,ezR10,ezR85,ezR80,ezR66],[5,5,1,5,7,9,9,6]⟩,
-⟨[ezR0,ezR1,ezR57,ezR43,ezR19,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR9,ezR54,ezR87,ezR13],[102239898,688635742,30,51894093,103788086,67014360,50344935,186293316,209125190,42599590,102239028,34079456,42599570,84134182,10]⟩,
-⟨[ezR56,ezR97,ezR98],[1,1,2]⟩,
-⟨[ezR0,ezR1,ezR57,ezR4,ezR94,ezR48,ezR95,ezR9,ezR22,ezR97,ezR89,ezR65,ezR99,ezR12,ezR13],[30981607,100000000,51894046,6701436,20912523,20912519,20912523,44923180,51894043,43374127,12344199,50344956,8519918,51894033,1]⟩,
-⟨[ezR15,ezR44,ezR78,ezR79,ezR16,ezR10,ezR54,ezR17,ezR75],[5,6,5,1,5,7,9,10,9]⟩,
-⟨[ezR0,ezR1,ezR57,ezR4,ezR15,ezR48,ezR78,ezR79,ezR9,ezR54,ezR89,ezR65,ezR99,ezR76,ezR13],[50345905,740529835,155682229,67014360,50344935,209125190,50344935,51894033,449231800,33305027,123441990,192085362,85199180,51894133,10]⟩,
-⟨[ezR43,ezR78,ezR79,ezR16,ezR10,ezR85,ezR54,ezR66],[5,5,1,5,7,9,9,6]⟩,
-⟨[ezR0,ezR1,ezR57,ezR43,ezR19,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR9,ezR87,ezR100,ezR13],[102239898,688635742,30,51894093,103788086,67014360,50344935,186293316,209125190,42599590,102239028,34079456,84134182,42599570,10]⟩,
-⟨[ezR1,ezR57,ezR19,ezR4,ezR5,ezR48,ezR56,ezR95,ezR16,ezR9,ezR101,ezR12,ezR102,ezR65,ezR13],[125692587,6,12344199,13402872,42067091,41825038,8519918,4792449,4792275,40469564,33547177,20137974,4792449,26624718,2]⟩,
-⟨[ezR0,ezR46,ezR43,ezR19,ezR103,ezR78,ezR16,ezR87,ezR66],[2,8,1,2,5,1,1,4,2]⟩,
-⟨[ezR0,ezR1,ezR57,ezR19,ezR47,ezR5,ezR44,ezR48,ezR56,ezR78,ezR9,ezR87,ezR12,ezR53,ezR13],[38340078,335797957,15,47634086,33507180,21299785,67586916,104562595,21299795,38339643,34079556,33547177,50344935,38339643,5]⟩,
-⟨[ezR0,ezR1,ezR57,ezR19,ezR47,ezR14,ezR15,ezR44,ezR48,ezR56,ezR78,ezR9,ezR87,ezR17,ezR13],[97979941,692895699,30,95268172,67014360,21299785,97979071,135173832,209125190,42599590,76679286,68159112,67094354,95268272,10]⟩,
-⟨[ezR1,ezR57,ezR4,ezR5,ezR94,ezR48,ezR56,ezR95,ezR16,ezR9,ezR55,ezR89,ezR65,ezR12,ezR13],[69018393,3,6701436,51894043,20912523,20912519,4259959,20912523,20912436,44923180,47634086,12344199,50344956,51894033,1]⟩,
-⟨[ezR14,ezR15,ezR16,ezR10,ezR17,ezR18],[1,1,1,2,2,2]⟩,
-⟨[ezR0,ezR1,ezR57,ezR4,ezR94,ezR48,ezR56,ezR95,ezR9,ezR55,ezR89,ezR65,ezR22,ezR104,ezR13],[30981607,100000000,51894046,6701436,20912523,20912519,4259959,20912523,44923180,47634086,12344199,50344956,51894043,51894033,1]⟩,
-⟨[ezR14,ezR15,ezR16,ezR10,ezR105,ezR75],[1,1,1,2,2,2]⟩,
-⟨[ezR0,ezR1,ezR57,ezR4,ezR15,ezR48,ezR56,ezR78,ezR79,ezR9,ezR55,ezR89,ezR65,ezR76,ezR13],[50345905,740529835,155682229,67014360,50344935,209125190,42599590,50344935,51894033,449231800,9294563,123441990,192085362,51894133,10]⟩,
-⟨[ezR0,ezR1,ezR46,ezR57,ezR19,ezR47,ezR5,ezR14,ezR15,ezR48,ezR56,ezR78,ezR88,ezR66,ezR13],[63754660,440832421,12780016,18,37032597,40208616,3485480,11037131,30206961,125475114,25559754,19169830,33547177,27428816,6]⟩,
-⟨[ezR43,ezR44,ezR78,ezR79,ezR16,ezR10,ezR106,ezR107],[5,6,5,1,5,7,9,9]⟩,
-⟨[ezR0,ezR46,ezR43,ezR19,ezR44,ezR78,ezR16,ezR10,ezR108,ezR106,ezR87],[1,4,3,1,6,3,3,5,5,5,2]⟩,
-⟨[ezR0,ezR1,ezR46,ezR47,ezR15,ezR48,ezR56,ezR78,ezR88,ezR79,ezR10,ezR108,ezR106,ezR89,ezR13],[20138362,296211934,70449284,26805744,20137974,83650076,17039836,20137974,62535501,8250513,37783910,54284948,71324776,49376796,4]⟩,
-⟨[ezR0,ezR1,ezR57,ezR43,ezR19,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR9,ezR71,ezR87,ezR13],[119279726,714195484,42599600,26334351,95268172,67014360,50344935,135173832,209125190,42599590,76679286,68159112,42599570,67094354,10]⟩,
-⟨[ezR0,ezR1,ezR57,ezR4,ezR15,ezR48,ezR56,ezR78,ezR79,ezR9,ezR71,ezR109,ezR89,ezR65,ezR13],[50345905,740529835,155682229,67014360,50344935,209125190,42599590,50344935,51894033,449231800,51894133,9294563,123441990,192085362,10]⟩,
-⟨[ezR0,ezR1,ezR57,ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR88,ezR79,ezR9,ezR71,ezR66,ezR13],[134480280,888635802,73193782,74065194,80417232,60413922,250950228,51119508,60413922,33982961,11037131,106885540,51119484,54857632,12]⟩,
-⟨[ezR43,ezR44,ezR78,ezR79,ezR16,ezR10,ezR110,ezR111],[5,6,5,1,5,7,9,9]⟩,
-⟨[ezR43,ezR44,ezR78,ezR79,ezR16,ezR10,ezR112,ezR73],[5,6,5,1,5,7,9,9]⟩,
-⟨[ezR0,ezR46,ezR43,ezR19,ezR44,ezR78,ezR16,ezR10,ezR112,ezR110,ezR87],[1,4,3,1,6,3,3,5,5,5,2]⟩,
-⟨[ezR0,ezR1,ezR46,ezR47,ezR15,ezR48,ezR56,ezR78,ezR88,ezR79,ezR10,ezR112,ezR110,ezR89,ezR13],[20138362,296211934,70449284,26805744,20137974,83650076,17039836,20137974,62535501,8250513,37783910,54284948,71324776,49376796,4]⟩,
-⟨[ezR0,ezR1,ezR57,ezR43,ezR19,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR9,ezR69,ezR87,ezR13],[119279726,714195484,42599600,26334351,95268172,67014360,50344935,135173832,209125190,42599590,76679286,68159112,42599570,67094354,10]⟩,
-⟨[ezR0,ezR1,ezR57,ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR88,ezR79,ezR9,ezR69,ezR89,ezR13],[37969556,296211934,33540866,17831194,26805744,20137974,83650076,17039836,20137974,9041919,8250513,72200268,17039828,13714408,4]⟩,
-⟨[ezR0,ezR1,ezR57,ezR19,ezR47,ezR6,ezR15,ezR44,ezR48,ezR56,ezR78,ezR79,ezR9,ezR113,ezR13],[112066900,740529835,106305433,61720995,67014360,67965922,50344935,23059386,209125190,8616629,50344935,14861436,202347820,76582531,10]⟩,
-⟨[ezR25,ezR5,ezR16,ezR26],[1,1,1,1]⟩,
-⟨[ezR25,ezR43,ezR44,ezR78,ezR79,ezR16,ezR54,ezR18],[7,5,6,5,1,5,9,9]⟩,
-⟨[ezR25,ezR43,ezR44,ezR78,ezR79,ezR16,ezR80,ezR75],[7,5,6,5,1,5,9,9]⟩,
-⟨[ezR25,ezR43,ezR44,ezR78,ezR79,ezR16,ezR81,ezR60],[7,5,6,5,1,5,9,9]⟩,
-⟨[ezR25,ezR43,ezR44,ezR78,ezR79,ezR16,ezR82,ezR62],[7,5,6,5,1,5,9,9]⟩,
-⟨[ezR25,ezR43,ezR44,ezR78,ezR79,ezR16,ezR83,ezR84],[7,5,6,5,1,5,9,9]⟩,
-⟨[ezR25,ezR43,ezR44,ezR78,ezR79,ezR16,ezR86,ezR85],[7,5,6,5,1,5,9,9]⟩,
-⟨[ezR25,ezR43,ezR44,ezR78,ezR79,ezR16,ezR106,ezR107],[7,5,6,5,1,5,9,9]⟩,
-⟨[ezR25,ezR43,ezR44,ezR78,ezR79,ezR16,ezR108,ezR114],[7,5,6,5,1,5,9,9]⟩,
-⟨[ezR0,ezR46,ezR25,ezR43,ezR19,ezR44,ezR78,ezR16,ezR108,ezR106,ezR87],[1,4,5,3,1,6,3,3,5,5,2]⟩,
-⟨[ezR0,ezR1,ezR46,ezR25,ezR47,ezR15,ezR48,ezR56,ezR78,ezR88,ezR79,ezR108,ezR106,ezR89,ezR13],[20138362,296211934,70449284,37783910,26805744,20137974,83650076,17039836,20137974,62535501,8250513,54284948,71324776,49376796,4]⟩,
-⟨[ezR0,ezR46,ezR25,ezR43,ezR19,ezR44,ezR78,ezR16,ezR108,ezR86,ezR87],[1,4,5,3,1,6,3,3,5,5,2]⟩,
-⟨[ezR0,ezR1,ezR43,ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR79,ezR9,ezR68,ezR86,ezR89,ezR13],[19161739,281664074,14547860,13571237,26805744,20137974,83650076,17039836,34685834,15524443,125407772,31048898,17039828,22234322,4]⟩,
-⟨[ezR0,ezR1,ezR43,ezR19,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR9,ezR68,ezR83,ezR87,ezR13],[102239898,688635742,51894093,103788086,67014360,50344935,186293316,209125190,42599590,102239028,34079456,30,42599570,84134182,10]⟩,
-⟨[ezR0,ezR1,ezR46,ezR25,ezR47,ezR15,ezR48,ezR56,ezR78,ezR88,ezR79,ezR83,ezR89,ezR85,ezR13],[20138362,296211934,70449284,37783910,26805744,20137974,83650076,17039836,20137974,62535501,8250513,71324776,49376796,54284948,4]⟩,
-⟨[ezR0,ezR1,ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR79,ezR9,ezR68,ezR115,ezR89,ezR71,ezR13],[40983529,296211934,20845167,26805744,20137974,83650076,17039836,20137974,8250513,96312052,45596758,12055892,7686462,29095720,4]⟩,
-⟨[ezR0,ezR1,ezR43,ezR19,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR9,ezR68,ezR82,ezR87,ezR13],[102239898,688635742,51894093,103788086,67014360,50344935,186293316,209125190,42599590,102239028,34079456,30,42599570,84134182,10]⟩,
-⟨[ezR0,ezR1,ezR4,ezR15,ezR48,ezR56,ezR78,ezR79,ezR9,ezR68,ezR63,ezR90,ezR89,ezR65,ezR13],[50345905,740529835,67014360,50344935,209125190,42599590,50344935,51894033,449231800,155682229,51894133,9294563,123441990,192085362,10]⟩,
-⟨[ezR25,ezR43,ezR78,ezR79,ezR16,ezR82,ezR84,ezR66],[7,5,5,1,5,9,9,6]⟩,
-⟨[ezR0,ezR1,ezR4,ezR15,ezR48,ezR56,ezR78,ezR79,ezR9,ezR68,ezR90,ezR89,ezR70,ezR65,ezR13],[50345905,740529835,67014360,50344935,209125190,42599590,50344935,51894033,449231800,155682229,9294563,123441990,51894133,192085362,10]⟩,
-⟨[ezR25,ezR43,ezR78,ezR79,ezR16,ezR108,ezR82,ezR66],[7,5,5,1,5,9,9,6]⟩,
-⟨[ezR0,ezR1,ezR43,ezR19,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR9,ezR68,ezR81,ezR87,ezR13],[102239898,688635742,51894093,103788086,67014360,50344935,186293316,209125190,42599590,102239028,34079456,30,42599570,84134182,10]⟩,
-⟨[ezR0,ezR1,ezR4,ezR15,ezR48,ezR56,ezR78,ezR79,ezR9,ezR68,ezR61,ezR91,ezR89,ezR65,ezR13],[50345905,740529835,67014360,50344935,209125190,42599590,50344935,51894033,449231800,155682229,51894133,9294563,123441990,192085362,10]⟩,
-⟨[ezR25,ezR43,ezR78,ezR79,ezR16,ezR81,ezR62,ezR66],[7,5,5,1,5,9,9,6]⟩,
-⟨[ezR0,ezR1,ezR4,ezR15,ezR48,ezR56,ezR78,ezR79,ezR9,ezR68,ezR91,ezR89,ezR63,ezR65,ezR13],[50345905,740529835,67014360,50344935,209125190,42599590,50344935,51894033,449231800,155682229,9294563,123441990,51894133,192085362,10]⟩,
-⟨[ezR25,ezR43,ezR78,ezR79,ezR16,ezR108,ezR81,ezR66],[7,5,5,1,5,9,9,6]⟩,
-⟨[ezR0,ezR1,ezR43,ezR19,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR9,ezR68,ezR80,ezR87,ezR13],[102239898,688635742,51894093,103788086,67014360,50344935,186293316,209125190,42599590,102239028,34079456,30,42599570,84134182,10]⟩,
-⟨[ezR0,ezR1,ezR4,ezR15,ezR48,ezR56,ezR78,ezR79,ezR9,ezR68,ezR76,ezR96,ezR89,ezR65,ezR13],[50345905,740529835,67014360,50344935,209125190,42599590,50344935,51894033,449231800,155682229,51894133,9294563,123441990,192085362,10]⟩,
-⟨[ezR25,ezR43,ezR78,ezR79,ezR16,ezR80,ezR60,ezR66],[7,5,5,1,5,9,9,6]⟩,
-⟨[ezR0,ezR1,ezR4,ezR15,ezR48,ezR56,ezR78,ezR79,ezR9,ezR68,ezR96,ezR89,ezR61,ezR65,ezR13],[50345905,740529835,67014360,50344935,209125190,42599590,50344935,51894033,449231800,155682229,9294563,123441990,51894133,192085362,10]⟩,
-⟨[ezR25,ezR43,ezR78,ezR79,ezR16,ezR108,ezR80,ezR66],[7,5,5,1,5,9,9,6]⟩,
-⟨[ezR0,ezR1,ezR43,ezR19,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR9,ezR68,ezR54,ezR87,ezR13],[102239898,688635742,51894093,103788086,67014360,50344935,186293316,209125190,42599590,102239028,34079456,30,42599570,84134182,10]⟩,
-⟨[ezR56,ezR97,ezR98],[1,1,2]⟩,
-⟨[ezR0,ezR1,ezR4,ezR15,ezR48,ezR78,ezR79,ezR9,ezR68,ezR54,ezR22,ezR89,ezR99,ezR65,ezR13],[50345905,740529835,67014360,50344935,209125190,50344935,51894033,449231800,155682229,33305027,51894133,123441990,85199180,192085362,10]⟩]=true:=by decide +kernel
-private theorem ezOk2:FQ.allOk 14 [
-⟨[ezR25,ezR43,ezR78,ezR79,ezR16,ezR54,ezR75,ezR66],[7,5,5,1,5,9,9,6]⟩,
-⟨[ezR0,ezR1,ezR4,ezR15,ezR48,ezR56,ezR78,ezR79,ezR9,ezR68,ezR97,ezR89,ezR76,ezR65,ezR13],[50345905,740529835,67014360,50344935,209125190,42599590,50344935,51894033,449231800,155682229,9294563,123441990,51894133,192085362,10]⟩,
-⟨[ezR0,ezR46,ezR25,ezR43,ezR19,ezR78,ezR16,ezR108,ezR54,ezR116,ezR66],[1,4,5,3,1,3,3,5,5,2,6]⟩,
-⟨[ezR0,ezR1,ezR43,ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR79,ezR9,ezR68,ezR54,ezR117,ezR13],[19161739,281664074,14547860,13571237,26805744,20137974,83650076,17039836,34685834,15524443,125407772,31048898,17039828,22234322,4]⟩,
-⟨[ezR0,ezR1,ezR43,ezR19,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR9,ezR68,ezR87,ezR100,ezR13],[102239898,688635742,51894093,103788086,67014360,50344935,186293316,209125190,42599590,102239028,34079456,30,84134182,42599570,10]⟩,
-⟨[ezR0,ezR1,ezR19,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR9,ezR68,ezR28,ezR87,ezR101,ezR13],[27367192,148105967,17298011,13402872,10068987,16501026,41825038,8519918,10068987,20654316,17298037,17298031,9907624,8778117,2]⟩,
-⟨[ezR0,ezR1,ezR4,ezR48,ezR56,ezR79,ezR9,ezR68,ezR28,ezR55,ezR89,ezR65,ezR118,ezR13],[50345420,395437385,33507180,104562595,21299795,20912523,224615900,113082569,71257508,49957723,61720995,126249642,50344935,5]⟩,
-⟨[ezR25,ezR14,ezR15,ezR16,ezR119,ezR18],[2,1,1,1,2,2]⟩,
-⟨[ezR0,ezR1,ezR4,ezR15,ezR48,ezR56,ezR78,ezR79,ezR9,ezR68,ezR55,ezR89,ezR65,ezR22,ezR13],[50345905,740529835,67014360,50344935,209125190,42599590,50344935,51894033,449231800,155682229,9294563,123441990,192085362,51894133,10]⟩,
-⟨[ezR0,ezR1,ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR88,ezR79,ezR9,ezR68,ezR28,ezR66,ezR13],[134480280,888635802,74065194,80417232,60413922,250950228,51119508,60413922,33982961,11037131,106885540,73193782,51119484,54857632,12]⟩,
-⟨[ezR25,ezR43,ezR44,ezR78,ezR79,ezR16,ezR110,ezR111],[7,5,6,5,1,5,9,9]⟩,
-⟨[ezR0,ezR1,ezR19,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR88,ezR79,ezR9,ezR68,ezR120,ezR13],[134480280,888635802,74065194,80417232,60413922,54857632,250950228,51119508,60413922,33982961,11037131,106885540,73193782,51119484,12]⟩,
-⟨[ezR0,ezR1,ezR19,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR79,ezR9,ezR68,ezR69,ezR121,ezR13],[112066900,740529835,61720995,67014360,50344935,23059386,209125190,42599590,50344935,14861436,202347820,106305433,76582531,33982961,10]⟩,
-⟨[ezR43,ezR19,ezR47,ezR14,ezR15,ezR44,ezR48,ezR56,ezR78,ezR36,ezR9,ezR68,ezR37,ezR87,ezR13],[47634136,95268172,67014360,21299785,50344935,135173832,209125190,42599590,76679286,692895699,68159112,30,594915758,67094354,10]⟩,
-⟨[ezR19,ezR47,ezR14,ezR15,ezR48,ezR56,ezR78,ezR88,ezR79,ezR36,ezR9,ezR68,ezR37,ezR89,ezR13],[8915597,13402872,4259957,10068987,41825038,8519918,5809030,10910895,1995278,148105967,10540392,3990562,129121189,6857204,2]⟩,
-⟨[ezR43,ezR19,ezR47,ezR5,ezR15,ezR44,ezR48,ezR56,ezR78,ezR36,ezR9,ezR68,ezR38,ezR87,ezR13],[26334351,95268172,67014360,42599570,50344935,135173832,209125190,42599590,76679286,671595914,68159112,30,594915758,67094354,10]⟩,
-⟨[ezR46,ezR25,ezR47,ezR14,ezR15,ezR48,ezR56,ezR78,ezR88,ezR36,ezR38,ezR89,ezR26,ezR122,ezR13],[84727720,43643494,13402872,8250513,10068987,41825038,8519918,1818474,43643520,148105967,138036786,24688398,43643500,35662388,2]⟩,
-⟨[ezR4,ezR5,ezR14,ezR15,ezR48,ezR56,ezR95,ezR36,ezR9,ezR68,ezR38,ezR89,ezR123,ezR65,ezR13],[13402872,20,51894033,10068987,41825038,8519918,41825046,148105947,89846360,6,138036786,24688398,95268172,100689912,2]⟩,
-⟨[ezR43,ezR19,ezR47,ezR5,ezR15,ezR48,ezR56,ezR78,ezR36,ezR9,ezR68,ezR38,ezR116,ezR66,ezR13],[26334351,95268172,67014360,42599570,50344935,209125190,42599590,76679286,671595914,68159112,30,594915758,67094354,135173832,10]⟩,
-⟨[ezR46,ezR25,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR88,ezR36,ezR38,ezR89,ezR54,ezR18,ezR13],[117729772,51894007,13402872,10068987,16501026,41825038,8519918,10068987,51894033,148105967,138036786,24688398,60413927,51894013,2]⟩,
-⟨[ezR4,ezR15,ezR48,ezR56,ezR78,ezR88,ezR79,ezR36,ezR9,ezR68,ezR38,ezR89,ezR22,ezR65,ezR13],[80417232,60413922,250950228,51119508,60413922,9294563,60413927,888635802,501899908,171947374,828220716,148130388,51119484,223066784,12]⟩,
-⟨[ezR25,ezR43,ezR3,ezR78,ezR124,ezR116,ezR54,ezR75,ezR66],[11,6,1,6,6,4,11,11,12]⟩,
-⟨[ezR4,ezR15,ezR48,ezR56,ezR78,ezR88,ezR79,ezR36,ezR9,ezR68,ezR38,ezR89,ezR76,ezR65,ezR13],[80417232,60413922,250950228,51119508,60413922,9294563,60413927,888635802,501899908,171947374,828220716,148130388,51119484,223066784,12]⟩,
-⟨[ezR25,ezR43,ezR3,ezR78,ezR124,ezR116,ezR80,ezR60,ezR66],[11,6,1,6,6,4,11,11,12]⟩,
-⟨[ezR4,ezR15,ezR48,ezR56,ezR78,ezR88,ezR79,ezR36,ezR9,ezR68,ezR38,ezR89,ezR61,ezR65,ezR13],[80417232,60413922,250950228,51119508,60413922,9294563,60413927,888635802,501899908,171947374,828220716,148130388,51119484,223066784,12]⟩,
-⟨[ezR25,ezR43,ezR3,ezR78,ezR124,ezR116,ezR81,ezR62,ezR66],[11,6,1,6,6,4,11,11,12]⟩,
-⟨[ezR46,ezR25,ezR47,ezR15,ezR48,ezR56,ezR78,ezR88,ezR79,ezR36,ezR38,ezR89,ezR82,ezR84,ezR13],[70449284,37783910,26805744,20137974,83650076,17039836,20137974,62535501,8250513,296211934,276073572,49376796,71324776,54284948,4]⟩,
-⟨[ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR88,ezR79,ezR36,ezR9,ezR68,ezR38,ezR89,ezR83,ezR13],[13571237,26805744,20137974,83650076,17039836,20137974,21821790,8250513,296211934,38120612,16501038,262502335,22234322,17039828,4]⟩,
-⟨[ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR79,ezR36,ezR9,ezR68,ezR38,ezR89,ezR70,ezR90,ezR13],[20845167,26805744,20137974,83650076,17039836,20137974,8250513,296211934,96312052,45596758,255228405,7686462,29095720,12055892,4]⟩,
-⟨[ezR4,ezR15,ezR48,ezR56,ezR78,ezR79,ezR36,ezR9,ezR68,ezR38,ezR89,ezR63,ezR91,ezR65,ezR13],[67014360,50344935,209125190,42599590,50344935,51894033,740529835,449231800,155682229,690183930,123441990,51894133,9294563,192085362,10]⟩,
-⟨[ezR43,ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR36,ezR9,ezR68,ezR38,ezR116,ezR81,ezR66,ezR13],[51894093,103788086,67014360,50344935,209125190,42599590,102239028,688635742,34079456,30,586395844,84134182,42599570,186293316,10]⟩,
-⟨[ezR4,ezR15,ezR48,ezR56,ezR78,ezR79,ezR36,ezR9,ezR68,ezR38,ezR89,ezR61,ezR96,ezR65,ezR13],[67014360,50344935,209125190,42599590,50344935,51894033,740529835,449231800,155682229,690183930,123441990,51894133,9294563,192085362,10]⟩,
-⟨[ezR43,ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR36,ezR9,ezR68,ezR38,ezR116,ezR80,ezR66,ezR13],[51894093,103788086,67014360,50344935,209125190,42599590,102239028,688635742,34079456,30,586395844,84134182,42599570,186293316,10]⟩,
-⟨[ezR4,ezR15,ezR48,ezR56,ezR78,ezR79,ezR36,ezR9,ezR68,ezR38,ezR89,ezR76,ezR97,ezR65,ezR13],[67014360,50344935,209125190,42599590,50344935,51894033,740529835,449231800,155682229,690183930,123441990,51894133,9294563,192085362,10]⟩,
-⟨[ezR43,ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR36,ezR9,ezR68,ezR38,ezR116,ezR54,ezR66,ezR13],[51894093,103788086,67014360,50344935,209125190,42599590,102239028,688635742,34079456,30,586395844,84134182,42599570,186293316,10]⟩,
-⟨[ezR4,ezR14,ezR15,ezR48,ezR56,ezR95,ezR36,ezR9,ezR68,ezR38,ezR89,ezR28,ezR55,ezR65,ezR13],[13402872,51894033,10068987,41825038,8519918,41825046,148105967,89846360,26,138036786,24688398,20,95268172,100689912,2]⟩,
-⟨[ezR25,ezR43,ezR3,ezR78,ezR124,ezR116,ezR122,ezR18,ezR66],[11,6,1,6,6,4,11,11,12]⟩,
-⟨[ezR4,ezR94,ezR48,ezR56,ezR95,ezR36,ezR9,ezR68,ezR38,ezR89,ezR55,ezR22,ezR125,ezR65,ezR13],[6701436,20912523,20912519,4259959,20912523,100000000,44923180,51894046,69018393,12344199,47634086,51894043,51894033,50344956,1]⟩,
-⟨[ezR43,ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR36,ezR9,ezR68,ezR38,ezR116,ezR122,ezR66,ezR13],[51894093,103788086,67014360,50344935,209125190,42599590,102239028,688635742,34079456,30,586395844,84134182,42599570,186293316,10]⟩,
-⟨[ezR4,ezR15,ezR48,ezR56,ezR78,ezR79,ezR36,ezR9,ezR68,ezR38,ezR89,ezR122,ezR126,ezR65,ezR13],[60312924,71257508,188212671,38339631,71257508,51894043,640529785,404308620,103788113,621165537,111097791,38339613,51894133,141740346,9]⟩,
-⟨[ezR25,ezR43,ezR3,ezR78,ezR124,ezR116,ezR122,ezR60,ezR66],[11,6,1,6,6,4,11,11,12]⟩,
-⟨[ezR4,ezR15,ezR48,ezR56,ezR78,ezR79,ezR36,ezR9,ezR68,ezR38,ezR89,ezR55,ezR61,ezR65,ezR13],[67014360,50344935,209125190,42599590,50344935,51894033,740529835,449231800,155682229,690183930,123441990,9294563,51894133,192085362,10]⟩,
-⟨[ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR36,ezR9,ezR68,ezR38,ezR116,ezR122,ezR126,ezR66,ezR13],[51894043,33507180,51119514,104562595,21299795,51119514,344317871,17039728,15,293197922,42067091,21299785,51894093,93146658,5]⟩,
-⟨[ezR4,ezR14,ezR15,ezR48,ezR56,ezR95,ezR36,ezR9,ezR68,ezR38,ezR89,ezR28,ezR123,ezR65,ezR13],[13402872,51894033,10068987,41825038,8519918,41825046,148105967,89846360,26,138036786,24688398,20,95268172,100689912,2]⟩,
-⟨[ezR43,ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR36,ezR9,ezR68,ezR38,ezR116,ezR28,ezR66,ezR13],[26334351,95268172,67014360,50344935,209125190,42599590,76679286,714195484,68159112,42599600,594915758,67094354,42599570,135173832,10]⟩,
-⟨[ezR19,ezR47,ezR14,ezR15,ezR48,ezR56,ezR78,ezR88,ezR79,ezR36,ezR9,ezR68,ezR38,ezR117,ezR13],[8915597,13402872,4259957,10068987,41825038,8519918,5809030,10910895,1995278,148105967,10540392,3990562,129121189,6857204,2]⟩,
-⟨[ezR25,ezR14,ezR16,ezR53,ezR26],[2,1,1,1,2]⟩,
-⟨[ezR0,ezR1,ezR19,ezR47,ezR44,ezR48,ezR56,ezR78,ezR39,ezR68,ezR53,ezR28,ezR87,ezR12,ezR13],[59639863,357097742,47634086,33507180,67586916,104562595,21299795,38339643,34079556,21299800,38339643,21299785,33547177,50344935,5]⟩,
-⟨[ezR15,ezR42,ezR17],[1,1,2]⟩,
-⟨[ezR0,ezR1,ezR4,ezR15,ezR48,ezR56,ezR95,ezR88,ezR127,ezR68,ezR42,ezR28,ezR89,ezR65,ezR13],[90621470,504731828,40208616,30206961,125475114,25559754,30206966,95268172,111533608,25559760,60413927,25559742,74065194,111533392,6]⟩,
-⟨[ezR25,ezR78,ezR79,ezR16,ezR53,ezR107,ezR100,ezR66],[7,5,1,5,5,9,9,6]⟩,
-⟨[ezR0,ezR1,ezR4,ezR15,ezR48,ezR56,ezR95,ezR39,ezR68,ezR42,ezR28,ezR89,ezR101,ezR65,ezR13],[61963214,200000000,13402872,10068987,41825038,8519918,41825046,89846360,103788092,51894033,103788086,24688398,95268172,100689912,2]⟩,
-⟨[ezR0,ezR1,ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR88,ezR127,ezR68,ezR42,ezR28,ezR66,ezR13],[78277271,455355032,37032597,40208616,30206961,125475114,25559754,19169830,33547177,12780016,25559760,11037131,25559742,27428816,6]⟩,
-⟨[ezR0,ezR1,ezR19,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR39,ezR68,ezR53,ezR67,ezR87,ezR13],[119279726,714195484,95268172,67014360,50344935,135173832,209125190,42599590,76679286,68159112,42599600,26334351,42599570,67094354,10]⟩,
-⟨[ezR0,ezR1,ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR88,ezR127,ezR68,ezR42,ezR67,ezR89,ezR13],[27235291,156356480,8915597,13402872,10068987,41825038,8519918,1818474,16896729,13402944,8519920,8250513,8519914,6857204,2]⟩,
-⟨[ezR1,ezR27,ezR2,ezR4,ezR5,ezR6,ezR7,ezR8,ezR16,ezR9,ezR10,ezR11,ezR12,ezR128],[88854999,12579188,339984,5035925,5439648,5439650,5439642,19793090,6873835,25572708,12579181,4738443,5779622,1]⟩,
-⟨[ezR1,ezR19,ezR4,ezR129,ezR20,ezR14,ezR21,ezR15,ezR8,ezR16,ezR9,ezR10,ezR11,ezR17,ezR128],[248546159,18018838,15107799,24,2719840,1359917,16318950,17678867,59379270,3962590,4642772,37737543,12515441,18018868,3]⟩,
-⟨[ezR1,ezR4,ezR5,ezR14,ezR6,ezR21,ezR15,ezR7,ezR8,ezR23,ezR16,ezR9,ezR10,ezR24,ezR128],[88854999,5035925,10,2549827,5099666,339984,2889811,5099658,19793090,12919172,4324008,25572708,12579181,7840745,1]⟩,
-⟨[ezR25,ezR5,ezR16,ezR26],[1,1,1,1]⟩,
-⟨[ezR1,ezR27,ezR25,ezR19,ezR4,ezR6,ezR21,ezR15,ezR7,ezR8,ezR16,ezR9,ezR28,ezR29,ezR128],[86305172,7819518,10029344,2549827,5035925,2549839,2889811,2889811,2549831,19793090,1774171,15373400,2549837,5078427,1]⟩,
-⟨[ezR0,ezR1,ezR25,ezR4,ezR6,ezR21,ezR15,ezR7,ezR8,ezR9,ezR30,ezR28,ezR31,ezR32,ezR128],[11145001,100000000,12579171,5035925,2549839,2889811,2889811,2549831,19793090,25572708,15468999,10,7840745,2549827,1]⟩,
-⟨[ezR1,ezR25,ezR4,ezR14,ezR6,ezR15,ezR7,ezR8,ezR33,ezR16,ezR9,ezR28,ezR31,ezR34,ezR128],[88854999,12579171,5035925,9179405,5439650,2889811,5439642,19793090,6289594,10613592,25572708,10,7840745,12919172,1]⟩,
-⟨[ezR0,ezR1,ezR25,ezR19,ezR4,ezR20,ezR6,ezR21,ezR15,ezR7,ezR8,ezR9,ezR30,ezR22,ezR128],[6608512,176477765,17317597,7840745,10071850,2741091,5099678,5779622,5779622,5099662,39586180,19782436,7415763,7840765,2]⟩,
-⟨[ezR0,ezR1,ezR25,ezR4,ezR20,ezR14,ezR15,ezR7,ezR8,ezR9,ezR30,ezR28,ezR31,ezR35,ezR128],[8255190,97110189,12579171,5035925,339984,2889811,2889811,5439642,19793090,25572708,12579188,10,7840745,5439650,1]⟩,
-⟨[ezR2,ezR3,ezR4,ezR20,ezR14,ezR6,ezR15,ezR7,ezR8,ezR23,ezR36,ezR9,ezR10,ezR37,ezR128],[7840785,7840745,20143700,1359896,11559244,21758600,11559244,21758568,79172360,3272282,338124004,102290832,50316724,355419996,4]⟩,
-⟨[ezR43,ezR14,ezR124,ezR10,ezR26],[1,1,1,2,2]⟩,
-⟨[ezR2,ezR19,ezR4,ezR6,ezR7,ezR8,ezR36,ezR9,ezR10,ezR38,ezR28,ezR11,ezR12,ezR128],[13599140,12579188,15107775,16318950,16318926,59379270,262262436,26401372,21418599,253985809,16318944,1636141,17338866,3]⟩,
-⟨[ezR46,ezR19,ezR130,ezR21,ezR15,ezR124,ezR10,ezR131,ezR11,ezR17,ezR132,ezR18,ezR32],[4,1,3,3,3,3,5,1,2,6,3,5,2]⟩,
-⟨[ezR19,ezR4,ezR14,ezR6,ezR15,ezR7,ezR8,ezR33,ezR36,ezR9,ezR10,ezR38,ezR28,ezR34,ezR128],[15681490,20143700,13195385,21758600,11559244,21758568,79172360,1636141,336487863,39564872,34635194,339738506,15681530,20313708,4]⟩,
-⟨[ezR19,ezR4,ezR20,ezR6,ezR21,ezR15,ezR7,ezR8,ezR36,ezR9,ezR10,ezR38,ezR11,ezR22,ezR128],[5156333,5035925,2606506,2549839,2889811,2889811,2549831,19793090,84531001,4947376,7422838,83698666,2471921,5156343,1]⟩,
-⟨[ezR2,ezR19,ezR4,ezR20,ezR14,ezR15,ezR7,ezR8,ezR36,ezR9,ezR10,ezR38,ezR11,ezR35,ezR128],[12579218,12579188,15107775,1019922,8669433,8669433,16318926,59379270,253593003,26401372,37737543,253985809,1636141,16318950,3]⟩,
-⟨[ezR4,ezR14,ezR6,ezR21,ezR15,ezR7,ezR8,ezR23,ezR36,ezR9,ezR10,ezR38,ezR28,ezR24,ezR128],[5035925,2549827,5099666,339984,2889811,5099658,19793090,12919172,84531001,25572708,12579171,88854999,10,7840745,1]⟩,
-⟨[ezR1,ezR19,ezR4,ezR5,ezR6,ezR7,ezR8,ezR16,ezR39,ezR10,ezR40,ezR41,ezR12,ezR128],[169869253,7840745,10071850,10879296,10879300,10879284,39586180,4270784,19782436,25158362,10156854,1636141,11559244,2]⟩,
-⟨[ezR15,ezR42,ezR17],[1,1,2]⟩,
-⟨[ezR43,ezR21,ezR44,ezR23,ezR16,ezR10,ezR45,ezR18,ezR32],[1,1,1,1,1,2,1,2,1]⟩,
-⟨[ezR0,ezR46,ezR43,ezR19,ezR21,ezR44,ezR16,ezR10,ezR18,ezR11,ezR49,ezR110],[1,4,3,1,3,3,3,5,5,2,3,2]⟩,
-⟨[ezR1,ezR43,ezR19,ezR47,ezR5,ezR21,ezR15,ezR44,ezR48,ezR16,ezR9,ezR18,ezR11,ezR121,ezR128],[248546159,7649517,18018838,15107775,24361561,16318950,8669433,15107799,59379270,26964234,4642772,21641727,12515441,2719840,3]⟩,
-⟨[ezR1,ezR46,ezR43,ezR19,ezR4,ezR5,ezR21,ezR44,ezR48,ezR16,ezR45,ezR18,ezR12,ezR29,ezR128],[82395413,265636,6799570,6459586,5035925,5853987,6799570,1359928,19793090,7628158,1359920,7213909,5779622,5078427,1]⟩,
-⟨[ezR1,ezR4,ezR5,ezR48,ezR16,ezR9,ezR18,ezR34,ezR50,ezR12,ezR65,ezR51,ezR31,ezR128],[88854999,5035925,25572729,19793090,14427728,25572708,7213909,12919172,5439650,5779622,5439642,12579188,7840745,1]⟩,
-⟨[ezR1,ezR46,ezR19,ezR4,ezR5,ezR48,ezR16,ezR18,ezR11,ezR50,ezR12,ezR65,ezR52,ezR128],[82395413,265636,6459586,5035925,12653557,19793090,14427728,7213909,5078427,5439650,5779622,5439642,6799570,1]⟩]=true:=by decide +kernel
-private theorem ezOk3:FQ.allOk 14 [
-⟨[ezR1,ezR46,ezR43,ezR19,ezR47,ezR5,ezR21,ezR48,ezR16,ezR45,ezR18,ezR11,ezR12,ezR66,ezR128],[82395413,265636,6799570,6459586,5035925,5853987,6799570,19793090,7628158,1359920,7213909,5078427,5779622,6395853,1]⟩,
-⟨[ezR14,ezR15,ezR16,ezR10,ezR18,ezR17],[1,1,1,2,2,2]⟩,
-⟨[ezR1,ezR47,ezR5,ezR14,ezR21,ezR15,ezR44,ezR48,ezR56,ezR23,ezR16,ezR9,ezR18,ezR24,ezR128],[266564997,15107775,21641757,2549815,6119618,8669433,4908467,59379270,5099666,43857182,34613751,76718124,21641727,23522235,3]⟩,
-⟨[ezR0,ezR46,ezR43,ezR19,ezR21,ezR44,ezR16,ezR10,ezR11,ezR58,ezR75,ezR73],[1,4,3,1,3,3,3,5,2,3,5,2]⟩,
-⟨[ezR1,ezR57,ezR43,ezR19,ezR47,ezR21,ezR15,ezR44,ezR48,ezR16,ezR9,ezR22,ezR11,ezR74,ezR128],[248546159,24361561,7649517,18018838,15107775,16318950,8669433,15107799,59379270,2602673,4642772,2719834,12515441,2719840,3]⟩,
-⟨[ezR0,ezR46,ezR43,ezR19,ezR21,ezR44,ezR16,ezR10,ezR11,ezR133,ezR60,ezR32],[1,4,3,1,3,3,3,5,2,3,5,2]⟩,
-⟨[ezR1,ezR57,ezR43,ezR19,ezR47,ezR21,ezR15,ezR44,ezR48,ezR16,ezR9,ezR11,ezR76,ezR34,ezR128],[248546159,24361561,7649517,18018838,15107775,16318950,8669433,15107799,59379270,2602673,4642772,12515441,2719834,2719840,3]⟩,
-⟨[ezR1,ezR57,ezR43,ezR19,ezR47,ezR20,ezR21,ezR15,ezR44,ezR48,ezR16,ezR9,ezR11,ezR61,ezR128],[248546159,24361561,7649517,18018838,15107775,2719840,16318950,8669433,15107799,59379270,2602673,4642772,12515441,2719834,3]⟩,
-⟨[ezR0,ezR1,ezR57,ezR19,ezR47,ezR20,ezR21,ezR15,ezR44,ezR48,ezR9,ezR11,ezR76,ezR134,ezR128],[832335,84531001,12370252,5156333,5035925,2606506,2889811,2889811,2486094,19793090,4947376,2471921,5156343,2549839,1]⟩,
-⟨[ezR1,ezR27,ezR57,ezR43,ezR19,ezR47,ezR21,ezR44,ezR48,ezR16,ezR9,ezR59,ezR12,ezR29,ezR128],[83755335,2719844,7213909,5439648,5099664,5035925,5439648,5035931,19793090,1774171,5174052,2,5779622,5078427,1]⟩,
-⟨[ezR0,ezR1,ezR57,ezR43,ezR47,ezR20,ezR21,ezR48,ezR9,ezR22,ezR59,ezR12,ezR51,ezR31,ezR128],[11145001,100000000,25169012,403717,5035925,12919172,403717,19793090,25572708,17955103,5035933,5779622,12982905,7840745,1]⟩,
-⟨[ezR1,ezR46,ezR57,ezR43,ezR19,ezR47,ezR21,ezR48,ezR16,ezR22,ezR11,ezR59,ezR12,ezR52,ezR128],[82395413,265636,12249840,403717,6459586,5035925,403717,19793090,1774171,5035931,5078427,5035933,5779622,6395853,1]⟩,
-⟨[ezR1,ezR57,ezR19,ezR47,ezR20,ezR21,ezR44,ezR48,ezR16,ezR9,ezR22,ezR11,ezR12,ezR53,ezR128],[248546159,24361561,18018838,15107775,2719840,16318950,15107799,59379270,2602673,4642772,2719834,12515441,17338866,16318950,3]⟩,
-⟨[ezR1,ezR57,ezR19,ezR47,ezR20,ezR21,ezR15,ezR44,ezR48,ezR16,ezR9,ezR22,ezR11,ezR17,ezR128],[248546159,24361561,18018838,15107775,2719840,16318950,16318950,15107799,59379270,2602673,4642772,2719834,12515441,15299034,3]⟩,
-⟨[ezR1,ezR57,ezR43,ezR19,ezR47,ezR20,ezR21,ezR15,ezR44,ezR48,ezR16,ezR9,ezR11,ezR63,ezR128],[248546159,24361561,7649517,18018838,15107775,2719840,16318950,8669433,15107799,59379270,2602673,4642772,12515441,2719834,3]⟩,
-⟨[ezR1,ezR57,ezR47,ezR14,ezR21,ezR15,ezR44,ezR48,ezR56,ezR23,ezR16,ezR9,ezR22,ezR24,ezR128],[266564997,21641757,15107775,2549815,6119618,8669433,4908467,59379270,5099666,43857182,12971994,76718124,30,23522235,3]⟩,
-⟨[ezR1,ezR57,ezR43,ezR19,ezR47,ezR20,ezR21,ezR15,ezR44,ezR48,ezR16,ezR9,ezR69,ezR11,ezR128],[248546159,24361561,7649517,18018838,15107775,2719840,16318950,8669433,15107799,59379270,2602673,4642772,2719834,12515441,3]⟩,
-⟨[ezR1,ezR57,ezR19,ezR47,ezR21,ezR15,ezR44,ezR48,ezR56,ezR23,ezR16,ezR9,ezR69,ezR24,ezR128],[175160183,16977653,2549815,10071850,5779622,5779622,4972188,39586180,2549839,23288553,6098181,40946156,2549835,10581860,2]⟩,
-⟨[ezR1,ezR2,ezR57,ezR3,ezR4,ezR5,ezR48,ezR23,ezR16,ezR9,ezR64,ezR12,ezR65,ezR128],[355419996,9200681,28855636,7840745,20143700,21758592,79172360,3272282,27495340,102290832,21758600,23118488,21758568,4]⟩,
-⟨[ezR1,ezR57,ezR43,ezR19,ezR47,ezR5,ezR21,ezR48,ezR23,ezR16,ezR9,ezR64,ezR12,ezR66,ezR128],[169869253,14427818,8520713,7840745,10071850,2358583,8520713,39586180,10156854,5906925,19782436,2358587,11559244,7713279,2]⟩,
-⟨[ezR14,ezR15,ezR16,ezR10,ezR17,ezR18],[1,1,1,2,2,2]⟩,
-⟨[ezR1,ezR57,ezR19,ezR47,ezR20,ezR21,ezR15,ezR44,ezR48,ezR23,ezR16,ezR9,ezR64,ezR22,ezR128],[169869253,22268583,7840745,10071850,2741091,5779622,5779622,4972188,39586180,7415763,807251,19782436,5099678,7840765,2]⟩,
-⟨[ezR25,ezR5,ezR16,ezR26],[1,1,1,1]⟩,
-⟨[ezR1,ezR43,ezR19,ezR47,ezR20,ezR21,ezR15,ezR44,ezR48,ezR16,ezR9,ezR68,ezR28,ezR11,ezR128],[248546159,7649517,18018838,15107775,2719840,16318950,8669433,15107799,59379270,2602673,4642772,24361561,2719834,12515441,3]⟩,
-⟨[ezR1,ezR47,ezR14,ezR21,ezR15,ezR44,ezR48,ezR56,ezR23,ezR16,ezR9,ezR68,ezR28,ezR24,ezR128],[266564997,15107775,2549815,6119618,8669433,4908467,59379270,5099666,43857182,12971994,76718124,21641757,30,23522235,3]⟩,
-⟨[ezR1,ezR43,ezR19,ezR47,ezR20,ezR21,ezR15,ezR44,ezR48,ezR16,ezR9,ezR68,ezR69,ezR11,ezR128],[248546159,7649517,18018838,15107775,2719840,16318950,8669433,15107799,59379270,2602673,4642772,24361561,2719834,12515441,3]⟩,
-⟨[ezR1,ezR19,ezR47,ezR21,ezR15,ezR44,ezR48,ezR56,ezR23,ezR16,ezR9,ezR68,ezR69,ezR24,ezR128],[175160183,2549815,10071850,5779622,5779622,4972188,39586180,2549839,23288553,6098181,40946156,16977653,2549835,10581860,2]⟩,
-⟨[ezR43,ezR19,ezR47,ezR14,ezR21,ezR15,ezR44,ezR48,ezR56,ezR23,ezR36,ezR9,ezR68,ezR37,ezR128],[23522295,47044470,60431100,2358575,55841452,34677732,50996848,237517080,4717174,65658298,990849717,118694616,86566908,1019215518,12]⟩,
-⟨[ezR2,ezR43,ezR19,ezR47,ezR20,ezR21,ezR15,ezR44,ezR48,ezR36,ezR9,ezR68,ezR38,ezR11,ezR128],[2719834,7649517,18018838,15107775,6,16318950,8669433,15107799,59379270,245943486,4642772,21641727,248546159,12515441,3]⟩,
-⟨[ezR43,ezR47,ezR14,ezR21,ezR15,ezR44,ezR48,ezR56,ezR23,ezR36,ezR9,ezR68,ezR38,ezR24,ezR128],[15,15107775,2549830,6119618,8669433,4908467,59379270,5099666,43857182,253592988,76718124,21641727,266564997,23522235,3]⟩,
-⟨[ezR1,ezR19,ezR47,ezR20,ezR21,ezR15,ezR44,ezR48,ezR16,ezR39,ezR68,ezR53,ezR77,ezR11,ezR128],[248546159,18018838,15107775,6,16318950,8669433,15107799,59379270,2602673,4642772,21641727,7649517,2719834,12515441,3]⟩,
-⟨[ezR25,ezR14,ezR16,ezR53,ezR26],[2,1,1,1,2]⟩,
-⟨[ezR1,ezR47,ezR21,ezR44,ezR48,ezR23,ezR16,ezR39,ezR68,ezR53,ezR24,ezR12,ezR54,ezR18,ezR128],[88854999,5035925,5439650,5035933,19793090,18018838,6873837,25572708,2114241,5439650,7840745,5779622,5099666,5099668,1]⟩,
-⟨[ezR1,ezR47,ezR21,ezR44,ezR48,ezR56,ezR23,ezR16,ezR39,ezR68,ezR53,ezR24,ezR12,ezR22,ezR128],[266564997,15107775,6119618,4908467,59379270,5099666,43857182,10422179,76718124,26741387,6119618,23522235,17338866,5099660,3]⟩,
-⟨[ezR1,ezR4,ezR48,ezR56,ezR23,ezR16,ezR39,ezR68,ezR24,ezR12,ezR28,ezR55,ezR65,ezR128],[88854999,5035925,19793090,2719825,12579188,1434187,25572708,12993541,7840745,5779622,5779632,3059809,5439642,1]⟩,
-⟨[ezR1,ezR19,ezR47,ezR21,ezR48,ezR56,ezR23,ezR16,ezR39,ezR68,ezR53,ezR12,ezR28,ezR66,ezR128],[509607759,23522235,30215550,27920726,118758540,2358587,32829149,13003613,59347308,45642029,27920726,34677732,2358575,25498424,6]⟩,
-⟨[ezR1,ezR47,ezR21,ezR44,ezR48,ezR56,ezR23,ezR16,ezR39,ezR68,ezR53,ezR24,ezR12,ezR71,ezR128],[266564997,15107775,6119618,4908467,59379270,5099666,43857182,10422179,76718124,26741387,6119618,23522235,17338866,5099660,3]⟩,
-⟨[ezR15,ezR42,ezR17],[1,1,2]⟩,
-⟨[ezR1,ezR19,ezR47,ezR20,ezR21,ezR15,ezR44,ezR48,ezR16,ezR39,ezR68,ezR53,ezR69,ezR11,ezR128],[248546159,18018838,15107775,2719840,16318950,8669433,15107799,59379270,2602673,4642772,24361561,7649517,2719834,12515441,3]⟩,
-⟨[ezR1,ezR47,ezR6,ezR21,ezR15,ezR48,ezR56,ezR23,ezR16,ezR39,ezR68,ezR42,ezR69,ezR24,ezR128],[88854999,5035925,4908467,403717,2889811,19793090,63733,12982905,1837904,25572708,12186107,2486094,4972198,7840745,1]⟩,
-⟨[ezR43,ezR44,ezR78,ezR79,ezR16,ezR10,ezR54,ezR18],[5,6,5,1,5,7,9,9]⟩,
-⟨[ezR1,ezR57,ezR43,ezR19,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR16,ezR9,ezR54,ezR87,ezR128],[413336987,36069545,15469029,30938008,25179625,14449055,57817583,98965450,13599125,29918084,6151011,4111508,13599115,22672291,5]⟩,
-⟨[ezR43,ezR44,ezR78,ezR79,ezR16,ezR10,ezR80,ezR75],[5,6,5,1,5,7,9,9]⟩,
-⟨[ezR1,ezR57,ezR4,ezR15,ezR48,ezR56,ezR78,ezR88,ezR79,ezR16,ezR9,ezR89,ezR65,ezR81,ezR128],[533129994,74221432,30215550,17338866,118758540,16318950,17338866,15469049,15468989,25943988,91560052,47044470,59836076,16318938,6]⟩,
-⟨[ezR0,ezR1,ezR57,ezR4,ezR94,ezR48,ezR56,ezR95,ezR9,ezR89,ezR65,ezR76,ezR96,ezR12,ezR128],[11145001,100000000,38151917,5035925,12579188,19793090,2719825,12579188,25572708,7840745,30598018,30938008,28218185,30937998,1]⟩,
-⟨[ezR15,ezR44,ezR78,ezR79,ezR16,ezR10,ezR80,ezR17,ezR60],[5,6,5,1,5,7,9,10,9]⟩,
-⟨[ezR1,ezR57,ezR4,ezR15,ezR48,ezR56,ezR78,ezR79,ezR16,ezR9,ezR89,ezR65,ezR96,ezR61,ezR128],[444274995,82476592,25179625,14449055,98965450,13599125,14449055,15468999,21619990,127863540,39203725,60176096,1869934,15469049,5]⟩,
-⟨[ezR56,ezR97,ezR98],[1,1,2]⟩,
-⟨[ezR0,ezR1,ezR57,ezR4,ezR94,ezR48,ezR95,ezR9,ezR22,ezR89,ezR65,ezR97,ezR99,ezR12,ezR128],[11145001,100000000,38151917,5035925,12579188,19793090,12579188,25572708,30938008,7840745,30598018,25498360,5439650,30937998,1]⟩,
-⟨[ezR15,ezR44,ezR78,ezR79,ezR16,ezR10,ezR54,ezR17,ezR75],[5,6,5,1,5,7,9,10,9]⟩,
-⟨[ezR1,ezR57,ezR4,ezR15,ezR48,ezR78,ezR79,ezR16,ezR9,ezR54,ezR89,ezR65,ezR99,ezR76,ezR128],[444274995,82476592,25179625,14449055,98965450,14449055,15468999,21619990,127863540,11729191,39203725,60176096,27198250,15469049,5]⟩,
-⟨[ezR1,ezR46,ezR57,ezR43,ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR88,ezR16,ezR54,ezR66,ezR128],[509607759,31341856,43283454,425002,23522235,30215550,17338866,118758540,16318950,17763868,22672291,2846755,16318938,33105434,6]⟩,
-⟨[ezR0,ezR46,ezR43,ezR19,ezR44,ezR78,ezR16,ezR10,ezR122,ezR87,ezR75],[1,4,3,1,6,3,3,5,5,2,5]⟩,
-⟨[ezR0,ezR1,ezR57,ezR19,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR9,ezR55,ezR87,ezR76,ezR128],[832335,84531001,12370252,5156333,5035925,2889811,5375905,19793090,2719825,2889811,4947376,2436520,2471921,5156343,1]⟩,
-⟨[ezR1,ezR57,ezR4,ezR5,ezR94,ezR48,ezR56,ezR95,ezR16,ezR9,ezR55,ezR89,ezR65,ezR12,ezR128],[88854999,7213909,5035925,30938008,12579188,19793090,2719825,12579188,19793007,25572708,28218185,7840745,30598018,30937998,1]⟩,
-⟨[ezR14,ezR15,ezR16,ezR10,ezR17,ezR18],[1,1,1,2,2,2]⟩,
-⟨[ezR0,ezR1,ezR57,ezR4,ezR94,ezR48,ezR56,ezR95,ezR9,ezR55,ezR89,ezR65,ezR22,ezR104,ezR128],[11145001,100000000,38151917,5035925,12579188,19793090,2719825,12579188,25572708,28218185,7840745,30598018,30938008,30937998,1]⟩,
-⟨[ezR14,ezR15,ezR16,ezR10,ezR75,ezR105],[1,1,1,2,2,2]⟩,
-⟨[ezR43,ezR78,ezR79,ezR16,ezR10,ezR122,ezR75,ezR66],[5,5,1,5,7,9,9,6]⟩,
-⟨[ezR1,ezR57,ezR4,ezR15,ezR48,ezR56,ezR78,ezR79,ezR16,ezR9,ezR55,ezR89,ezR76,ezR65,ezR128],[444274995,82476592,25179625,14449055,98965450,13599125,14449055,15468999,21619990,127863540,1869934,39203725,15469049,60176096,5]⟩,
-⟨[ezR1,ezR46,ezR57,ezR43,ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR88,ezR16,ezR122,ezR66,ezR128],[509607759,31341856,43283454,425002,23522235,30215550,17338866,118758540,16318950,17763868,22672291,2846755,16318938,33105434,6]⟩,
-⟨[ezR0,ezR46,ezR43,ezR19,ezR44,ezR78,ezR16,ezR10,ezR87,ezR100,ezR18],[1,4,3,1,6,3,3,5,2,5,5]⟩,
-⟨[ezR56,ezR123,ezR135],[1,1,2]⟩,
-⟨[ezR0,ezR1,ezR57,ezR19,ezR4,ezR15,ezR44,ezR48,ezR78,ezR9,ezR87,ezR100,ezR22,ezR136,ezR128],[832335,84531001,12370252,5156333,5035925,2889811,339980,19793090,2889811,4947376,2471921,283305,5156343,5439650,1]⟩,
-⟨[ezR0,ezR46,ezR43,ezR19,ezR44,ezR103,ezR78,ezR16,ezR137],[2,8,1,2,2,5,1,1,4]⟩,
-⟨[ezR1,ezR57,ezR4,ezR5,ezR48,ezR56,ezR95,ezR16,ezR9,ezR65,ezR101,ezR12,ezR102,ezR138,ezR128],[88854999,7213909,5035925,30938008,19793090,2719825,12579188,19793007,25572708,30598018,28218185,5779622,12579188,7840745,1]⟩,
-⟨[ezR0,ezR46,ezR19,ezR44,ezR78,ezR16,ezR10,ezR87,ezR53,ezR139,ezR18],[1,4,1,6,3,3,5,2,3,5,5]⟩,
-⟨[ezR0,ezR1,ezR57,ezR19,ezR4,ezR94,ezR48,ezR56,ezR95,ezR9,ezR65,ezR101,ezR12,ezR22,ezR128],[6608512,176477765,37100109,7840745,10071850,1636141,39586180,5439650,1636141,19782436,14151566,17232645,14831526,22672291,2]⟩,
-⟨[ezR1,ezR57,ezR19,ezR4,ezR5,ezR94,ezR48,ezR56,ezR95,ezR16,ezR9,ezR65,ezR12,ezR140,ezR128],[169869253,14427818,7840745,10071850,22672291,1636141,39586180,5439650,1636141,16063779,19782436,14151566,14831526,17232645,2]⟩,
-⟨[ezR14,ezR15,ezR16,ezR10,ezR17,ezR18],[1,1,1,2,2,2]⟩,
-⟨[ezR0,ezR1,ezR57,ezR19,ezR4,ezR15,ezR44,ezR48,ezR56,ezR78,ezR9,ezR87,ezR101,ezR22,ezR128],[832335,84531001,12370252,5156333,5035925,2889811,339980,19793090,2719825,2889811,4947376,2471921,2436520,5156343,1]⟩,
-⟨[ezR1,ezR57,ezR4,ezR5,ezR14,ezR15,ezR48,ezR56,ezR95,ezR16,ezR9,ezR123,ezR65,ezR89,ezR128],[88854999,7213909,5035925,10,15468999,2889811,19793090,2719825,12579188,4324008,25572708,28218185,30598018,7840745,1]⟩,
-⟨[ezR1,ezR46,ezR57,ezR19,ezR47,ezR5,ezR14,ezR15,ezR48,ezR56,ezR78,ezR88,ezR16,ezR66,ezR128],[169869253,3194424,14427818,7840745,10071850,2096550,1671548,5779622,39586180,5439650,4108074,5744215,2903801,7408714,2]⟩,
-⟨[ezR25,ezR5,ezR16,ezR26],[1,1,1,1]⟩,
-⟨[ezR25,ezR43,ezR44,ezR78,ezR79,ezR16,ezR54,ezR18],[7,5,6,5,1,5,9,9]⟩,
-⟨[ezR25,ezR43,ezR44,ezR78,ezR79,ezR16,ezR80,ezR75],[7,5,6,5,1,5,9,9]⟩,
-⟨[ezR25,ezR43,ezR44,ezR78,ezR79,ezR16,ezR81,ezR60],[7,5,6,5,1,5,9,9]⟩,
-⟨[ezR25,ezR43,ezR44,ezR78,ezR79,ezR16,ezR82,ezR62],[7,5,6,5,1,5,9,9]⟩,
-⟨[ezR25,ezR43,ezR44,ezR78,ezR79,ezR16,ezR83,ezR84],[7,5,6,5,1,5,9,9]⟩,
-⟨[ezR25,ezR43,ezR44,ezR78,ezR79,ezR16,ezR86,ezR85],[7,5,6,5,1,5,9,9]⟩]=true:=by decide +kernel
-private theorem ezOk4:FQ.allOk 14 [
-⟨[ezR25,ezR43,ezR44,ezR78,ezR79,ezR16,ezR106,ezR107],[7,5,6,5,1,5,9,9]⟩,
-⟨[ezR1,ezR43,ezR19,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR79,ezR16,ezR9,ezR68,ezR114,ezR128],[1528823277,46619588,70566705,90646650,52016598,99316302,356275620,48956850,98636186,22672291,53884847,178041924,175194944,48956814,18]⟩,
-⟨[ezR1,ezR19,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR79,ezR16,ezR9,ezR68,ezR67,ezR141,ezR128],[849346265,39203725,50359250,28898110,24095998,197930900,27198250,28898110,7415763,4036255,98912180,133590204,46619588,19421358,10]⟩,
-⟨[ezR1,ezR43,ezR19,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR16,ezR9,ezR68,ezR86,ezR87,ezR128],[413336987,15469029,30938008,25179625,14449055,57817583,98965450,13599125,29918084,6151011,4111508,36069545,13599115,22672291,5]⟩,
-⟨[ezR1,ezR43,ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR79,ezR16,ezR9,ezR68,ezR86,ezR89,ezR128],[2088089187,51124306,44430789,120862200,69355464,475034160,65275800,120479770,57817583,110469469,436021836,288768982,65275752,99316302,24]⟩,
-⟨[ezR1,ezR43,ezR19,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR16,ezR9,ezR68,ezR83,ezR87,ezR128],[413336987,15469029,30938008,25179625,14449055,57817583,98965450,13599125,29918084,6151011,4111508,36069545,13599115,22672291,5]⟩,
-⟨[ezR1,ezR43,ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR79,ezR16,ezR9,ezR68,ezR83,ezR89,ezR128],[2088089187,51124306,44430789,120862200,69355464,475034160,65275800,120479770,57817583,110469469,436021836,288768982,65275752,99316302,24]⟩,
-⟨[ezR1,ezR43,ezR19,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR16,ezR9,ezR68,ezR82,ezR87,ezR128],[413336987,15469029,30938008,25179625,14449055,57817583,98965450,13599125,29918084,6151011,4111508,36069545,13599115,22672291,5]⟩,
-⟨[ezR1,ezR43,ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR79,ezR16,ezR9,ezR68,ezR82,ezR89,ezR128],[2088089187,51124306,44430789,120862200,69355464,475034160,65275800,120479770,57817583,110469469,436021836,288768982,65275752,99316302,24]⟩,
-⟨[ezR1,ezR43,ezR19,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR16,ezR9,ezR68,ezR81,ezR87,ezR128],[413336987,15469029,30938008,25179625,14449055,57817583,98965450,13599125,29918084,6151011,4111508,36069545,13599115,22672291,5]⟩,
-⟨[ezR1,ezR46,ezR47,ezR15,ezR48,ezR56,ezR78,ezR88,ezR79,ezR16,ezR68,ezR81,ezR89,ezR62,ezR128],[355419996,37695052,20143700,11559244,79172360,10879300,11559244,34996471,5375905,17295992,9986920,40499818,31362980,29620526,4]⟩,
-⟨[ezR1,ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR79,ezR16,ezR9,ezR68,ezR91,ezR89,ezR63,ezR128],[1031263517,34996471,60431100,34677732,237517080,32637900,34677732,16127715,16891505,166886612,169946644,18486430,24095998,51124306,12]⟩,
-⟨[ezR1,ezR43,ezR19,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR16,ezR9,ezR68,ezR80,ezR87,ezR128],[413336987,15469029,30938008,25179625,14449055,57817583,98965450,13599125,29918084,6151011,4111508,36069545,13599115,22672291,5]⟩,
-⟨[ezR1,ezR4,ezR15,ezR48,ezR56,ezR78,ezR79,ezR16,ezR9,ezR68,ezR76,ezR96,ezR89,ezR65,ezR128],[444274995,25179625,14449055,98965450,13599125,14449055,15468999,21619990,127863540,82476592,15469049,1869934,39203725,60176096,5]⟩,
-⟨[ezR25,ezR43,ezR78,ezR79,ezR16,ezR80,ezR60,ezR66],[7,5,5,1,5,9,9,6]⟩,
-⟨[ezR1,ezR4,ezR15,ezR48,ezR56,ezR78,ezR79,ezR16,ezR9,ezR68,ezR96,ezR89,ezR61,ezR65,ezR128],[444274995,25179625,14449055,98965450,13599125,14449055,15468999,21619990,127863540,82476592,1869934,39203725,15469049,60176096,5]⟩,
-⟨[ezR1,ezR43,ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR79,ezR16,ezR9,ezR68,ezR80,ezR66,ezR128],[1528823277,46619588,70566705,90646650,52016598,356275620,48956850,98636186,22672291,53884847,178041924,175194944,48956814,99316302,18]⟩,
-⟨[ezR1,ezR43,ezR19,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR16,ezR9,ezR68,ezR54,ezR87,ezR128],[413336987,15469029,30938008,25179625,14449055,57817583,98965450,13599125,29918084,6151011,4111508,36069545,13599115,22672291,5]⟩,
-⟨[ezR1,ezR4,ezR15,ezR48,ezR56,ezR78,ezR79,ezR16,ezR9,ezR68,ezR22,ezR97,ezR89,ezR65,ezR128],[444274995,25179625,14449055,98965450,13599125,14449055,15468999,21619990,127863540,82476592,15469049,1869934,39203725,60176096,5]⟩,
-⟨[ezR25,ezR43,ezR78,ezR79,ezR16,ezR54,ezR75,ezR66],[7,5,5,1,5,9,9,6]⟩,
-⟨[ezR1,ezR4,ezR15,ezR48,ezR56,ezR78,ezR79,ezR16,ezR9,ezR68,ezR97,ezR89,ezR76,ezR65,ezR128],[444274995,25179625,14449055,98965450,13599125,14449055,15468999,21619990,127863540,82476592,1869934,39203725,15469049,60176096,5]⟩,
-⟨[ezR1,ezR43,ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR79,ezR16,ezR9,ezR68,ezR54,ezR66,ezR128],[1528823277,46619588,70566705,90646650,52016598,356275620,48956850,98636186,22672291,53884847,178041924,175194944,48956814,99316302,18]⟩,
-⟨[ezR1,ezR43,ezR19,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR16,ezR9,ezR68,ezR87,ezR100,ezR128],[413336987,15469029,30938008,25179625,14449055,57817583,98965450,13599125,29918084,6151011,4111508,36069545,22672291,13599115,5]⟩,
-⟨[ezR0,ezR1,ezR19,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR9,ezR68,ezR28,ezR87,ezR101,ezR128],[832335,84531001,5156333,5035925,2889811,5375905,19793090,2719825,2889811,4947376,12370252,5156343,2471921,2436520,1]⟩,
-⟨[ezR1,ezR4,ezR15,ezR48,ezR56,ezR78,ezR79,ezR16,ezR9,ezR68,ezR28,ezR55,ezR89,ezR65,ezR128],[444274995,25179625,14449055,98965450,13599125,14449055,15468999,21619990,127863540,82476592,15469049,1869934,39203725,60176096,5]⟩,
-⟨[ezR1,ezR43,ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR79,ezR16,ezR9,ezR68,ezR100,ezR66,ezR128],[1528823277,46619588,70566705,90646650,52016598,356275620,48956850,98636186,22672291,53884847,178041924,175194944,48956814,99316302,18]⟩,
-⟨[ezR1,ezR4,ezR14,ezR15,ezR48,ezR56,ezR95,ezR16,ezR9,ezR68,ezR28,ezR89,ezR101,ezR65,ezR128],[88854999,5035925,15468999,2889811,19793090,2719825,12579188,4323998,25572708,7213919,10,7840745,28218185,30598018,1]⟩,
-⟨[ezR1,ezR43,ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR16,ezR9,ezR68,ezR28,ezR116,ezR66,ezR128],[83211362,1461912,5643637,5035925,2889811,19793090,2719825,4351723,142273,2998160,9933732,2719823,3446529,8299729,1]⟩,
-⟨[ezR1,ezR43,ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR79,ezR16,ezR9,ezR68,ezR28,ezR117,ezR128],[2071770249,18486430,60749727,120862200,69355464,475034160,65275800,87841894,41498645,61512655,370746084,321406858,65275752,66678426,24]⟩,
-⟨[ezR46,ezR19,ezR47,ezR5,ezR14,ezR15,ezR44,ezR48,ezR56,ezR78,ezR88,ezR36,ezR68,ezR37,ezR128],[3194424,7840745,10071850,2096550,1671548,5779622,7408714,39586180,5439650,4108074,5744215,166965452,14427818,169869253,2]⟩,
-⟨[ezR46,ezR25,ezR43,ezR19,ezR44,ezR78,ezR124,ezR131,ezR87,ezR139,ezR26],[4,5,3,1,6,3,3,1,2,5,5]⟩,
-⟨[ezR46,ezR25,ezR43,ezR19,ezR44,ezR78,ezR124,ezR131,ezR87,ezR100,ezR18],[4,5,3,1,6,3,3,1,2,5,5]⟩,
-⟨[ezR43,ezR19,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR36,ezR9,ezR68,ezR38,ezR87,ezR22,ezR128],[1461912,5643637,5035925,2889811,8299729,19793090,2719825,4351723,83069089,2998160,9933732,83211362,3446529,2719823,1]⟩,
-⟨[ezR19,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR36,ezR9,ezR68,ezR38,ezR87,ezR28,ezR101,ezR128],[5156333,5035925,2889811,5375905,19793090,2719825,2889811,84531001,4947376,12370252,83698666,2471921,5156343,2436520,1]⟩,
-⟨[ezR19,ezR47,ezR5,ezR14,ezR15,ezR48,ezR56,ezR78,ezR36,ezR9,ezR68,ezR38,ezR87,ezR140,ezR128],[25562093,30215550,25562153,16127715,17338866,118758540,16318950,1211151,481623853,51187876,43283454,507567901,4079716,41498645,6]⟩,
-⟨[ezR46,ezR25,ezR47,ezR14,ezR15,ezR48,ezR56,ezR78,ezR88,ezR36,ezR38,ezR89,ezR26,ezR122,ezR128],[51102956,11134255,10071850,5375905,5779622,39586180,5439650,403717,25562093,169062002,177709998,15681490,25562073,20249909,2]⟩,
-⟨[ezR4,ezR5,ezR14,ezR15,ezR48,ezR56,ezR95,ezR36,ezR9,ezR68,ezR38,ezR89,ezR123,ezR65,ezR128],[5035925,10,15468999,2889811,19793090,2719825,12579188,84530991,25572708,7213909,88854999,7840745,28218185,30598018,1]⟩,
-⟨[ezR25,ezR43,ezR78,ezR79,ezR124,ezR26,ezR100,ezR66],[7,5,5,1,5,9,9,6]⟩,
-⟨[ezR4,ezR5,ezR14,ezR15,ezR48,ezR56,ezR95,ezR36,ezR9,ezR68,ezR38,ezR89,ezR101,ezR65,ezR128],[5035925,10,15468999,2889811,19793090,2719825,12579188,84530991,25572708,7213909,88854999,7840745,28218185,30598018,1]⟩,
-⟨[ezR46,ezR19,ezR47,ezR5,ezR14,ezR15,ezR48,ezR56,ezR78,ezR88,ezR36,ezR68,ezR38,ezR66,ezR128],[3194424,7840745,10071850,2096550,1671548,5779622,39586180,5439650,4108074,5744215,166965452,14427818,169869253,7408714,2]⟩,
-⟨[ezR46,ezR25,ezR47,ezR15,ezR44,ezR48,ezR56,ezR78,ezR88,ezR36,ezR38,ezR89,ezR54,ezR18,ezR128],[36303288,8255080,5035925,2889811,5375905,19793090,2719825,2889811,15468999,84531001,88854999,7840745,18188812,15468989,1]⟩,
-⟨[ezR4,ezR15,ezR48,ezR56,ezR78,ezR88,ezR79,ezR36,ezR9,ezR68,ezR38,ezR89,ezR22,ezR65,ezR128],[15107775,8669433,59379270,8159475,8669433,934967,9094406,253593003,72978256,47990008,266564997,23522235,8159469,35357684,3]⟩,
-⟨[ezR25,ezR43,ezR78,ezR79,ezR124,ezR54,ezR75,ezR66],[7,5,5,1,5,9,9,6]⟩,
-⟨[ezR4,ezR15,ezR48,ezR56,ezR78,ezR88,ezR79,ezR36,ezR9,ezR68,ezR38,ezR89,ezR76,ezR65,ezR128],[15107775,8669433,59379270,8159475,8669433,934967,9094406,253593003,72978256,47990008,266564997,23522235,8159469,35357684,3]⟩,
-⟨[ezR46,ezR43,ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR88,ezR36,ezR68,ezR38,ezR54,ezR66,ezR128],[31341856,425002,23522235,30215550,17338866,118758540,16318950,17763868,22672291,506761004,43283454,509607759,16318938,33105434,6]⟩,
-⟨[ezR4,ezR14,ezR15,ezR48,ezR56,ezR79,ezR36,ezR9,ezR68,ezR38,ezR89,ezR28,ezR55,ezR65,ezR128],[25179625,14449055,14449055,98965450,13599125,12579188,422655005,127863540,73807159,444274995,39203725,12579238,27878233,77514962,5]⟩,
-⟨[ezR46,ezR43,ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR88,ezR36,ezR68,ezR38,ezR122,ezR66,ezR128],[31341856,425002,23522235,30215550,17338866,118758540,16318950,17763868,22672291,506761004,43283454,509607759,16318938,33105434,6]⟩,
-⟨[ezR4,ezR14,ezR15,ezR48,ezR56,ezR95,ezR36,ezR9,ezR68,ezR38,ezR89,ezR28,ezR123,ezR65,ezR128],[5035925,15468999,2889811,19793090,2719825,12579188,84531001,25572708,7213919,88854999,7840745,10,28218185,30598018,1]⟩,
-⟨[ezR46,ezR43,ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR88,ezR36,ezR68,ezR38,ezR100,ezR66,ezR128],[31341856,425002,23522235,30215550,17338866,118758540,16318950,17763868,22672291,506761004,43283454,509607759,16318938,33105434,6]⟩,
-⟨[ezR4,ezR14,ezR15,ezR48,ezR56,ezR95,ezR36,ezR9,ezR68,ezR38,ezR89,ezR28,ezR101,ezR65,ezR128],[5035925,15468999,2889811,19793090,2719825,12579188,84531001,25572708,7213919,88854999,7840745,10,28218185,30598018,1]⟩,
-⟨[ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR88,ezR79,ezR36,ezR9,ezR68,ezR38,ezR28,ezR66,ezR128],[7840745,10071850,5779622,39586180,5439650,5779622,3236893,835774,169062002,6834864,21539012,169869253,5439646,7408714,2]⟩,
-⟨[ezR25,ezR14,ezR16,ezR53,ezR26],[2,1,1,1,2]⟩,
-⟨[ezR1,ezR19,ezR47,ezR44,ezR48,ezR56,ezR78,ezR16,ezR39,ezR68,ezR53,ezR28,ezR87,ezR12,ezR128],[83211362,5643637,5035925,8299729,19793090,2719825,4351723,142273,2998160,9933732,4351723,2719823,3446529,5779622,1]⟩,
-⟨[ezR15,ezR42,ezR17],[1,1,2]⟩,
-⟨[ezR0,ezR1,ezR4,ezR94,ezR48,ezR56,ezR95,ezR88,ezR127,ezR68,ezR28,ezR89,ezR12,ezR65,ezR128],[5216818,271781815,15107775,9519379,59379270,8159475,9519379,28218185,36154616,29801196,8159469,23522235,36377624,35357684,3]⟩,
-⟨[ezR25,ezR78,ezR79,ezR16,ezR53,ezR100,ezR18,ezR66],[7,5,1,5,5,9,9,6]⟩,
-⟨[ezR0,ezR1,ezR4,ezR94,ezR48,ezR56,ezR95,ezR88,ezR127,ezR68,ezR89,ezR12,ezR22,ezR65,ezR128],[5216818,271781815,15107775,9519379,59379270,8159475,9519379,28218185,36154616,29801196,23522235,36377624,8159469,35357684,3]⟩,
-⟨[ezR25,ezR78,ezR79,ezR16,ezR53,ezR122,ezR75,ezR66],[7,5,1,5,5,9,9,6]⟩,
-⟨[ezR1,ezR25,ezR47,ezR48,ezR56,ezR78,ezR88,ezR16,ezR127,ezR53,ezR89,ezR12,ezR54,ezR60,ezR128],[177709998,382445,10071850,39586180,5439650,403717,25562093,3272091,51102956,403717,15681490,11559244,20249909,14810263,2]⟩,
-⟨[ezR0,ezR1,ezR19,ezR47,ezR48,ezR56,ezR78,ezR88,ezR127,ezR68,ezR53,ezR89,ezR12,ezR80,ezR128],[1721899,697751628,14810263,40287400,158344720,21758600,1614868,57817583,85929720,57711272,1614868,33105434,46236976,21758584,8]⟩,
-⟨[ezR0,ezR1,ezR19,ezR47,ezR48,ezR56,ezR78,ezR88,ezR39,ezR68,ezR53,ezR12,ezR61,ezR97,ezR128],[4568654,174437907,7840745,10071850,39586180,5439650,403717,2039858,11623004,30980535,403717,11559244,16552717,11113071,2]⟩,
-⟨[ezR0,ezR1,ezR19,ezR47,ezR48,ezR56,ezR78,ezR39,ezR68,ezR53,ezR12,ezR76,ezR55,ezR116,ezR128],[15745820,523313721,25562093,30215550,118758540,16318950,1211151,51187876,101101037,1211151,34677732,57817583,41498645,4079716,6]⟩,
-⟨[ezR0,ezR1,ezR19,ezR47,ezR48,ezR56,ezR78,ezR88,ezR127,ezR68,ezR53,ezR12,ezR122,ezR117,ezR128],[1721899,697751628,14810263,40287400,158344720,21758600,1614868,57817583,85929720,57711272,1614868,46236976,21758584,33105434,8]⟩,
-⟨[ezR0,ezR1,ezR4,ezR94,ezR48,ezR56,ezR95,ezR39,ezR68,ezR89,ezR12,ezR22,ezR123,ezR65,ezR128],[11145001,100000000,5035925,12579188,19793090,2719825,12579188,25572708,38151917,7840745,30937998,30938008,28218185,30598018,1]⟩,
-⟨[ezR1,ezR19,ezR47,ezR48,ezR56,ezR78,ezR16,ezR39,ezR68,ezR53,ezR100,ezR12,ezR116,ezR66,ezR128],[413336987,30938008,25179625,98965450,13599125,29918084,6151011,4111508,36069545,29918084,13599115,28898110,22672291,57817583,5]⟩,
-⟨[ezR0,ezR1,ezR19,ezR47,ezR48,ezR56,ezR78,ezR88,ezR127,ezR68,ezR53,ezR100,ezR12,ezR117,ezR128],[1721899,697751628,14810263,40287400,158344720,21758600,1614868,57817583,85929720,57711272,1614868,21758584,46236976,33105434,8]⟩,
-⟨[ezR15,ezR42,ezR17],[1,1,2]⟩,
-⟨[ezR0,ezR1,ezR4,ezR15,ezR48,ezR56,ezR95,ezR39,ezR68,ezR42,ezR28,ezR89,ezR101,ezR65,ezR128],[11145001,100000000,5035925,2889811,19793090,2719825,12579188,25572708,38151917,15468999,30938008,7840745,28218185,30598018,1]⟩,
-⟨[ezR1,ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR16,ezR39,ezR68,ezR53,ezR28,ezR116,ezR66,ezR128],[83211362,5643637,5035925,2889811,19793090,2719825,4351723,142273,2998160,9933732,1461912,2719823,3446529,8299729,1]⟩,
-⟨[ezR0,ezR1,ezR19,ezR47,ezR15,ezR48,ezR56,ezR78,ezR88,ezR127,ezR68,ezR42,ezR28,ezR117,ezR128],[7161545,697751628,20249909,40287400,23118488,158344720,21758600,1614868,41498645,42412552,79469856,21503620,21758584,22226142,8]⟩]=true:=by decide +kernel
+private def epEzArrp0 : V64 (FQ.R) := ⟨⟨⟨(.le (.k 0) (.v 1)),(.le (.k 0) (.sub (.v 0) (.v 1))),(.le (.k 0) (.v 4)),(.le (.k 0) (.sub (.add (.add (.mul 6 (.v 0)) (.mul 4 (.v 3))) (.v 4)) (.mul 2 (.v 6))))⟩,⟨(.le (.k 0) (.v 8)),(.le (.k 0) (.add (.v 0) (.v 11))),(.le (.k 0) (.v 12)),(.le (.k 0) (.neg (.v 10)))⟩,⟨(.le (.k 0) (.v 9)),(.le (.k 0) (.neg (.v 2))),(.le (.k 0) (.neg (.v 5))),(.le (.k 0) (.sub (.add (.neg (.v 3)) (.v 4)) (.v 6)))⟩,⟨(.le (.k 0) (.neg (.v 13))),(.lt (.sub (.add (.add (.sub (.add (.add (.sub (.sub (.add (.add (.sub (.sub (.mul 100000000 (.v 0)) (.mul 69018393 (.v 1))) (.mul 44923180 (.v 2))) (.mul 12344199 (.v 3))) (.mul 10117405 (.v 4))) (.mul 20912516 (.v 5))) (.mul 8568324 (.v 6))) (.mul 6701436 (.v 8))) (.mul 20912519 (.v 9))) (.mul 8519910 (.v 10))) (.mul 8519916 (.v 11))) (.mul 8519918 (.v 12))) (.mul 10068987 (.v 13))) (.k 0)),(.le (.k 0) (.add (.add (.sub (.v 0) (.v 7)) (.mul 2 (.v 11))) (.k 1))),(.le (.k 0) (.sub (.v 7) (.mul 2 (.v 13))))⟩⟩,⟨⟨(.le (.k 0) (.neg (.v 0))),(.le (.k 0) (.sub (.v 13) (.k 1))),(.le (.k 0) (.sub (.v 5) (.v 11))),(.le (.k 0) (.sub (.add (.sub (.sub (.mul 3 (.v 0)) (.v 1)) (.mul 4 (.v 2))) (.mul 2 (.v 3))) (.v 6)))⟩,⟨(.le (.k 0) (.sub (.v 4) (.v 11))),(.le (.k 0) (.add (.add (.add (.sub (.sub (.v 6) (.v 7)) (.v 10)) (.v 11)) (.v 12)) (.k 1))),(.le (.k 0) (.sub (.add (.neg (.v 5)) (.v 11)) (.k 2))),(.le (.k 0) (.sub (.add (.v 0) (.v 4)) (.v 6)))⟩,⟨(.le (.k 0) (.sub (.add (.sub (.v 3) (.v 4)) (.v 6)) (.k 16))),(.le (.k 0) (.add (.neg (.v 5)) (.k 1))),(.le (.k 0) (.sub (.sub (.v 5) (.v 11)) (.k 2))),(.le (.k 0) (.add (.v 0) (.v 3)))⟩,⟨(.le (.k 0) (.add (.neg (.v 5)) (.v 11))),(.le (.k 0) (.sub (.sub (.add (.neg (.v 3)) (.v 4)) (.v 6)) (.k 16))),(.le (.k 0) (.sub (.sub (.v 4) (.v 6)) (.k 1))),(.le (.k 0) (.add (.sub (.v 3) (.v 4)) (.v 6)))⟩⟩,⟨⟨(.le (.k 0) (.add (.neg (.v 4)) (.v 11))),(.le (.k 0) (.add (.sub (.mul 2 (.v 0)) (.mul 2 (.v 6))) (.v 7))),(.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.k 2))),(.le (.k 0) (.sub (.v 12) (.k 2)))⟩,⟨(.le (.k 0) (.sub (.v 0) (.k 1))),(.le (.k 0) (.neg (.v 1))),(.le (.k 0) (.add (.neg (.v 1)) (.k 1))),(.le (.k 0) (.add (.neg (.v 2)) (.k 1)))⟩,⟨(.le (.k 0) (.sub (.v 4) (.k 2))),(.le (.k 0) (.neg (.v 6))),(.le (.k 0) (.add (.neg (.v 7)) (.k 1))),(.le (.k 0) (.v 7))⟩,⟨(.le (.k 0) (.sub (.v 10) (.k 32))),(.le (.k 0) (.add (.neg (.v 12)) (.k 30))),(.le (.k 0) (.v 2)),(.le (.k 0) (.add (.sub (.v 8) (.v 10)) (.k 32)))⟩⟩,⟨⟨(.le (.k 0) (.add (.neg (.v 5)) (.v 9))),(.le (.k 0) (.add (.neg (.v 12)) (.k 28))),(.le (.k 0) (.sub (.v 12) (.k 30))),(.le (.k 0) (.add (.neg (.v 6)) (.k 1)))⟩,⟨(.le (.k 0) (.sub (.v 6) (.k 2))),(.le (.k 0) (.sub (.v 7) (.k 1))),(.le (.k 0) (.add (.add (.neg (.v 4)) (.v 11)) (.k 20))),(.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.k 22)))⟩,⟨(.le (.k 0) (.add (.add (.add (.neg (.v 4)) (.v 11)) (.mul 2 (.v 12))) (.k 2))),(.le (.k 0) (.v 5)),(.le (.k 0) (.add (.neg (.v 12)) (.k 26))),(.le (.k 0) (.sub (.v 12) (.k 28)))⟩,⟨(.le (.k 0) (.add (.sub (.v 5) (.v 11)) (.k 4))),(.le (.k 0) (.sub (.add (.neg (.v 5)) (.v 11)) (.k 6))),(.le (.k 0) (.add (.sub (.v 5) (.v 11)) (.k 6))),(.le (.k 0) (.sub (.add (.neg (.v 5)) (.v 11)) (.k 8)))⟩⟩⟩
+private def epEzArrp1 : V64 (FQ.R) := ⟨⟨⟨(.le (.k 0) (.sub (.v 12) (.k 32))),(.le (.k 0) (.add (.neg (.v 10)) (.k 32))),(.le (.k 0) (.sub (.v 10) (.k 64))),(.le (.k 0) (.sub (.add (.neg (.v 5)) (.v 11)) (.k 14)))⟩,⟨(.le (.k 0) (.sub (.v 5) (.k 1))),(.le (.k 0) (.sub (.add (.neg (.v 5)) (.v 11)) (.k 16))),(.le (.k 0) (.sub (.add (.neg (.v 5)) (.v 11)) (.k 10))),(.le (.k 0) (.sub (.add (.neg (.v 5)) (.v 11)) (.k 12)))⟩,⟨(.le (.k 0) (.sub (.sub (.mul 2 (.v 3)) (.v 6)) (.k 4))),(.le (.k 0) (.add (.add (.neg (.v 4)) (.v 11)) (.k 2))),(.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.k 4))),(.le (.k 0) (.add (.sub (.v 5) (.v 11)) (.k 2)))⟩,⟨(.le (.k 0) (.sub (.add (.neg (.v 5)) (.v 11)) (.k 4))),(.le (.k 0) (.sub (.v 4) (.k 1))),(.le (.k 0) (.sub (.sub (.add (.v 4) (.v 6)) (.v 7)) (.mul 2 (.v 10)))),(.le (.k 0) (.add (.add (.sub (.sub (.add (.mul 5 (.v 0)) (.mul 4 (.v 4))) (.mul 2 (.v 5))) (.mul 5 (.v 6))) (.mul 4 (.v 10))) (.k 2)))⟩⟩,⟨⟨(.le (.k 0) (.add (.add (.neg (.v 4)) (.v 11)) (.k 18))),(.le (.k 0) (.add (.add (.neg (.v 4)) (.v 11)) (.k 16))),(.le (.k 0) (.add (.add (.neg (.v 4)) (.v 11)) (.k 14))),(.le (.k 0) (.add (.add (.neg (.v 4)) (.v 11)) (.k 12)))⟩,⟨(.le (.k 0) (.add (.sub (.v 5) (.v 11)) (.k 8))),(.le (.k 0) (.add (.sub (.v 5) (.v 11)) (.k 10))),(.le (.k 0) (.add (.add (.neg (.v 4)) (.v 11)) (.k 10))),(.le (.k 0) (.add (.sub (.add (.neg (.v 3)) (.v 4)) (.v 6)) (.k 32)))⟩,⟨(.le (.k 0) (.sub (.add (.sub (.v 0) (.mul 4 (.v 2))) (.mul 2 (.v 4))) (.v 6))),(.le (.k 0) (.sub (.add (.sub (.v 3) (.v 4)) (.v 6)) (.k 48))),(.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.k 14))),(.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.k 16)))⟩,⟨(.le (.k 0) (.add (.neg (.v 12)) (.k 6))),(.le (.k 0) (.sub (.v 12) (.k 8))),(.le (.k 0) (.add (.add (.neg (.v 7)) (.mul 2 (.v 13))) (.k 1))),(.le (.k 0) (.add (.add (.sub (.neg (.v 4)) (.v 6)) (.v 7)) (.mul 2 (.v 10))))⟩⟩,⟨⟨(.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.k 18))),(.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.k 20))),(.le (.k 0) (.add (.neg (.v 12)) (.k 8))),(.le (.k 0) (.sub (.v 12) (.k 10)))⟩,⟨(.le (.k 0) (.add (.add (.neg (.v 4)) (.v 11)) (.k 24))),(.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.k 26))),(.le (.k 0) (.neg (.v 7))),(.le (.k 0) (.sub (.add (.sub (.neg (.v 0)) (.v 4)) (.v 6)) (.k 1)))⟩,⟨(.le (.k 0) (.add (.neg (.v 13)) (.k 2))),(.le (.k 0) (.sub (.v 13) (.k 3))),(.le (.k 0) (.add (.add (.neg (.v 4)) (.v 11)) (.k 8))),(.le (.k 0) (.add (.sub (.v 5) (.v 11)) (.k 12)))⟩,⟨(.le (.k 0) (.add (.sub (.v 5) (.v 11)) (.k 14))),(.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.k 10))),(.le (.k 0) (.add (.add (.neg (.v 4)) (.v 11)) (.k 4))),(.le (.k 0) (.add (.sub (.v 5) (.v 11)) (.k 16)))⟩⟩,⟨⟨(.le (.k 0) (.add (.sub (.v 5) (.v 11)) (.k 18))),(.le (.k 0) (.sub (.add (.neg (.v 5)) (.v 11)) (.k 20))),(.le (.k 0) (.add (.add (.neg (.v 4)) (.v 11)) (.k 6))),(.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.k 12)))⟩,⟨(.le (.k 0) (.add (.sub (.add (.neg (.v 3)) (.v 4)) (.v 6)) (.k 48))),(.le (.k 0) (.sub (.add (.sub (.v 3) (.v 4)) (.v 6)) (.k 64))),(.le (.k 0) (.add (.neg (.v 13)) (.k 1))),(.le (.k 0) (.sub (.v 13) (.k 2)))⟩,⟨(.le (.k 0) (.sub (.add (.neg (.v 5)) (.v 11)) (.k 18))),(.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.k 6))),(.le (.k 0) (.add (.add (.neg (.v 4)) (.v 11)) (.k 22))),(.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.k 24)))⟩,⟨(.le (.k 0) (.add (.neg (.v 0)) (.k 1))),(.le (.k 0) (.add (.neg (.v 13)) (.k 3))),(.le (.k 0) (.sub (.v 13) (.k 4))),(.le (.k 0) (.sub (.v 2) (.k 1)))⟩⟩⟩
+private def epEzArrp2 : V64 (FQ.R) := ⟨⟨⟨(.lt (.sub (.add (.add (.sub (.add (.add (.sub (.sub (.add (.add (.sub (.sub (.mul 100000000 (.v 0)) (.mul 88854999 (.v 1))) (.mul 25572708 (.v 2))) (.mul 7840745 (.v 3))) (.mul 5078427 (.v 4))) (.mul 12579181 (.v 5))) (.mul 4738443 (.v 6))) (.mul 5035925 (.v 8))) (.mul 19793090 (.v 9))) (.mul 5439642 (.v 10))) (.mul 5439648 (.v 11))) (.mul 5439650 (.v 12))) (.mul 5779622 (.v 13))) (.k 0)),(.le (.k 0) (.add (.neg (.v 8)) (.v 10))),(.le (.k 0) (.v 10)),(.le (.k 0) (.sub (.v 1) (.k 1)))⟩,⟨(.le (.k 0) (.neg (.v 12))),(.le (.k 0) (.add (.neg (.v 12)) (.k 24))),(.le (.k 0) (.sub (.v 12) (.k 26))),(.le (.k 0) (.add (.neg (.v 12)) (.k 10)))⟩,⟨(.le (.k 0) (.sub (.v 12) (.k 12))),(.le (.k 0) (.add (.sub (.add (.neg (.v 3)) (.v 4)) (.v 6)) (.k 16))),(.le (.k 0) (.sub (.add (.sub (.v 3) (.v 4)) (.v 6)) (.k 32))),(.le (.k 0) (.add (.add (.neg (.v 4)) (.v 11)) (.k 26)))⟩,⟨(.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.k 28))),(.le (.k 0) (.sub (.sub (.v 4) (.v 11)) (.k 8))),(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1))⟩⟩,⟨⟨(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1))⟩,⟨(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1))⟩,⟨(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1))⟩,⟨(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1))⟩⟩,⟨⟨(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1))⟩,⟨(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1))⟩,⟨(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1))⟩,⟨(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1))⟩⟩,⟨⟨(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1))⟩,⟨(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1))⟩,⟨(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1))⟩,⟨(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1)),(.le (.k 0) (.v 1))⟩⟩⟩
+private def epEzArr : V256 (FQ.R) := ⟨epEzArrp0,epEzArrp1,epEzArrp2,epEzArrp0⟩
+private def epEzCp0 : V64 Nat := ⟨⟨⟨_hT,0x22186614801c44252242214201e1c6,0x196634520400d408472305694b410638e48ca4a09cd21a2c161412100e1e2a0c2808260200f,0x288c2040042414e392334c5a07508d29233035a09ce21a3014122e100e1e0c1c2808040200f⟩,⟨0x88c08c3403234200a324,0x100108820d6390d3169186630839c824a2b4a5209ce21a3a3812100e1e2a0c082632360200f,_hU,0x304c5829206714910e83485985688c28e1a820209ce21a443e38122042100e1e0c1c083202f⟩,⟨_hV,(_x2 _hU 109 0x801271187bc618e5088198660e5242120000000003 38 0xd89),_hW,(_x2 _hW 109 0x3c0a143f13b2d291586b40518fb19a8ff33c15a0c0000003 17 0x1)⟩,⟨0x758400d008441123308694b30aa39851c64a09ad21a185250144e100e0c0a08260200e,0x809c2402222541e3,0x2c40906298715038cd3101408240245a14202e582a569,0x3116724a324c59ad08040c73021108728561485ce21a621624181460582a5e26565c0200f⟩⟩,⟨⟨0x100109851946b076868106490811663922aca3a09ce21a666444241812602a0a0826560200f,0x2002130c328311033583b4b3925108724559485ce21a6864162418602a0a5e26565c0200f,0x31166248320d518b08043472821106724561475ce21a6a16245a181460582a5e265c0200f,_hX⟩,⟨0x100109851581a47234732c81167248698e5148411cd21a166e24181260582a0a5e26560200f,0x2002130832c810ac34e3a0b2923394234a30695ce21a306e2418122e70602a0a5e560200f,0xd4100108e41586188196834e494e59467270401e6c1bc204c41a7416181260582a285e2656720200f,0x40cd60ed18462cb38400d20844212514c728a4209ce21a66762c1812602a285e2656720200f⟩,⟨0x618402081887682110a2acc51ac2ce498e49485ce21a6876164018602a5e2656725c0200f,0x308c58a50d2100108e460eb392421a698e5148411cd21a6a162c181260582a285e26720200f,(_x0 _hX 94 0xb17),0x308c58ac0d2100108e46928196724a698e5148411cd21a16442c181260582a5e2656720200f⟩,⟨_hY,0x308c60a60d4100108e46928196824a69ce5949411cd21a167a181260582a285e2656720200f,(_x0 _hX 95 0x58b),0x308c58ac0d2100108e46928196724a698e5148411cd21a16447a181260582a5e2656720200f⟩⟩,⟨⟨(_x0 _hY 101 0x2b),0x308c60a60d4100108e46928196824a69ce5949411cd21a167e181260582a285e2656720200f,(_x0 _hY 101 0x29),0x80288108e8108494c31ca3565b03494669f6206c21a828018122e600a080672040200e⟩,⟨0x2002130c6b08196d1ce1a84212515272ca3391a184d21a848018122e602a0a5e2656720200f,0x308c60a50d4100108e468eb412439641cd3149411cd21a162c221260581e2a285e26720200f,0xc231859c548400423a8829c62465204686b50ced4bb60b88d41a302c122e7060581e2a1c5e720200f,0x6118c14c1ac200211c8d25033905a4929a7294a19cd21a16861260581e2a285e2656720200f⟩,⟨0x200211d4234358c23186a4b390538c490a4352ed82e1e11cd41a3086122e7060581e2a5e26720200f,0x188821c81865a4931ac31a1007382110a2aca5209ce21a24621660581e2a5e2656325c0200f,_hZ,0x63989148100330211c88152335472cb61455ac21a82186438168812602808260200e⟩,⟨(_x0 _hZ 61 0x2bea44f78bc18018c96489c1971bf47dca01eaf04000005407580274253f),0x328c60a40d2100108e458ab392339a418d2948411cd21a223816881260581e2a285e260200f,0xcc080084c19671523a8829c62445204686b50ced4bb60b88d41a3088122e7060581e2a1c0a5e0200f,(_x0 (_x0 (_x0 _hZ 280 0x1) 220 0x1) 102 0xea7)⟩⟩,⟨⟨0x200211d2234350cb3186a0b310438a48ca3b52ed82e1611cd41a308a88122e7060581e2a5e260200f,0x400b302a1d26b1049987143584d102488a3ac43b0c02ca86c41a4a8812482e7060581e2a1c5e2656f,0x304c10a34032403432044,_h00⟩,⟨0xcb052604b28a71d040ce212028c2343504c50ced4bb60b84d41a304c8812482e7060581e2a1c0a5ef,(_x0 (_x0 (_x0 _h00 214 0x1c403c078000c62bdd3ad7) 102 0x1f) 29 0x11),0xca318590530281ce408e192028a2343484b50ced4bb60b82d41a30384c8812482e7060581e2a1c5ef,(_x0 (_x0 (_x0 _h00 214 0x1c403c078000c62bdd3ad7) 103 0x19) 29 0x11)⟩,⟨0x140e711a1a4258ca318698b2102386484a2b52ed82e0611cd41a308c4c8812482e7060581e2a5e26f,(_x0 (_x0 (_x0 _h00 214 0x1c403c078000c62bdd3ad7) 101 0x65) 29 0x11),0x140e711a1a4258ca318698b2102386484a2b52ed82e0611cd41a308e4c8812482e7060581e2a5e26f,_h01⟩,⟨0x340400423885598d214598d21c5246519c7c10079d933a292c41a945a166a884e60581e2a5e260200f,(_x0 _h01 55 0x1a5647),0x6498c15a1a0200211c8b150a38a598919a428ea19cd21a442c166a884e60581e2a5e260200f,0x6518d1481a4200211c8c150b38c59c919a5290a19cd21a98166a884e60581e2a285e260200f⟩⟩⟩
+private def epEzCp1 : V64 Nat := ⟨⟨⟨0x192630520400d0084722c5428d696538c48ca3a09cd21a642c1654884e601e2a285e260200f,0x4440c601844242346a201c325,0x538400ca0847220548c631a93145ace61445ac21a18823880169a884e6008260200e,0x6498c1481a0200211c8b150a38c5b4919a528ea19cd21a8438166a884e601e2a285e260200f⟩,⟨0x6498d14c428200211ce58c911cc28a22c34208ebc11c2b88d41a3818306a884e2e7060582a5e0200f,0x6518c1481a4200211c8d150b38c59c919a5290a19cd21a168a6a884e60581e2a285e260200f,0x68c6518c14e42c200211d0590e292211a51834a09ce21a308a54884e2e70601e2a0c5e0200f,_h02⟩,⟨(_x0 _h02 54 0x2cb3),(_x0 _h02 53 0x2e67),(_x0 _h02 55 0xb19),(_x0 _h02 53 0x4665)⟩,⟨(_x0 _h02 53 0x10020000000004463),_h03,_h04,(_x0 _h03 77 0x1)⟩⟩,⟨⟨_h05,_h06,_h07,0xc09a24022b8b6703⟩,⟨(_x0 _h05 54 0x40000000001e004000853504800000100000000000201812c2300bb),(_x0 _h06 53 0x3),(_x0 _h07 101 0x1),_h08⟩,⟨_h09,(_x0 (_x0 (_x0 _h05 249 0xe00400001) 172 0x7) 85 0x7c18035f),(_x0 _h06 54 0x1),(_x0 _h07 101 0x67)⟩,⟨0xc09a24022c4c2703,_h0a,(_x0 _h09 54 0x3b8033),(_x0 _h05 54 0x70040000300001e004000853524800000100000000069d0db31fa300bb)⟩⟩,⟨⟨(_x0 _h06 55 0x19),(_x2 _h07 221 0x100000000001 102 0x1983),0x1410c3082a8b68e70d2100411a624672ca338ba182d21a82cc18ca1220be70600a08267202f,0x390438610865a082a0813446684ae209cce26565c009⟩,⟨0x100350211c6434b30a930a6a0921cc28ce3fffc750c97c204c41a6a18ae129c7060580a5e26720200f,0x400d6084719cd20c59c55185352490a3391fff1d45a33a284c41a22ae129c7060581e1c5e26720200f,_h0b,(_x0 (_x0 (_x0 _h08 261 0x2803) 184 0x1c00001) 77 0x645718397b)⟩,⟨0x22186614801c4425296d214201e1c6,(_x0 (_x0 (_x0 _h05 249 0xe00400001) 172 0x7) 88 0x1a30061),0x2002130c1888396d1cac5cc33906a842125292a19cd21a84b09c70601e1c0a5e26725c0200f,(_x0 _h02 55 0x1e57)⟩,⟨(_x0 _h03 69 0x3939),(_x0 _h04 93 0x3939),(_x0 _h07 102 0x3882f4508a62ca0f5e23d269ca517db6f7b1b3134301e10600000000b),(_x0 _h05 88 0x6ef)⟩⟩,⟨⟨0x16d1841ac200211caa4d0838a630d3883248519621cd21a848e129eb09c70601e5e26720200f,(_x0 _h02 56 0xfab),(_x0 _h02 54 0x8010000000002da3),(_x0 _h03 69 0x3d25)⟩,⟨(_x0 _h04 93 0x3d25),(_x0 _h07 103 0x1c417a2845316507af11e934e528bedb7bd8d989a180f083000000005),0x400d6084718ad1845a8841c531869c92146611d13effcc12d41ab28a129eb09c70601e5e26720200f,0x184694c68a92ce100108eb0d820c851c6248521221ce21ae2129e9c7060581e0c5e26720200f⟩,⟨_h0c,(_x0 _h0c 54 0x2cb3),(_x0 _h0c 53 0x2e67),(_x0 _h0c 55 0xb19)⟩,⟨(_x0 _h0c 53 0x4665),(_x0 _h0c 58 0x23b),(_x0 _h0c 55 0x1e57),(_x0 _h0c 54 0x801000000000302d)⟩⟩⟩
+private def epEzCp2 : V64 Nat := ⟨⟨⟨_h0d,(_x2 _h04 280 0x9 30 0x80301e0040080700000c0000000001c9ca28b8b3b041f901b),(_x0 _h0d 79 0xf),_h0e⟩,⟨_h0f,0x200c331a188558211d25a8841c534e49046146611ce21aaab2a69eb09c70601e5e325c0200f,0x328c68ab0801a4108e460ab410738869891945611cd21a8eb2e688129e9c70601e5e260200f,(_x0 _h0f 101 0x1)⟩,⟨_h0g,_h0h,(_x0 (_x0 (_x0 _h0g 271 0x3001) 172 0x7) 85 0x1f0365),(_x2 _h0h 106 0x1803 46 0x31f)⟩,⟨(_x0 _h0f 102 0x1),(_x0 _h0g 86 0x81),(_x0 _h0h 45 0x6a03),(_x0 (_x0 (_x0 _h0g 271 0x3001) 172 0x7) 87 0x1980d9)⟩⟩,⟨⟨(_x2 _h0h 106 0x1803 46 0x29f),(_x0 _h0f 101 0x3),(_x0 _h0g 85 0x3a73),(_x0 _h0h 46 0x3401)⟩,⟨(_x0 (_x0 (_x0 _h0g 271 0x3001) 172 0x7) 85 0x64035f),(_x2 _h0h 106 0x1803 46 0x21f),(_x0 _h0f 101 0x65),0x190628548402da08473105386488459ac28819d221ce21a82c6b22c6c88129e9c601e080200f⟩,⟨(_x0 _h0h 47 0x7d9),(_x0 (_x0 (_x0 _h0g 271 0x3001) 172 0x7) 86 0xa81af),(_x0 _h0d 46 0xe224070c018010060000000a8f2d3e2f31),(_x0 _h0e 106 0x163)⟩,⟨(_x2 _h0f 221 0x100000000001 103 0xcc1),_h0i,0x8031cc40a92d6084729a4244228e61430cc819ad21aec82b26e3888129e7060080200e,0x23180614809c4445224ee201e1c326⟩⟩,⟨⟨(_x0 (_x0 (_x0 _h0g 249 0xe00400001) 172 0x7) 88 0xae30061),0x16d0d432c200211ca94507388630d3082246515621cd21a843888129eb09c70601e5e260200f,(_x0 _h0c 56 0xfab),(_x0 _h0i 77 0xbe25a7b3520161e171f9c36895867e5b6074dd214000001d13150b51)⟩,⟨(_x0 _h0i 78 0xb4dd380d8a4234a30ce969174293f964f03a6e80a00c000e092c26a3),0x6a052130708ad2ca420c19c434e488a338db5b5b5da03a296c41aae4a8812489c7060581e1c5e2656f,_h0j,0x3502909838456965210710c19a7244519c6e475239903a296c41aae4c8812489c7060581e0a5e2656f⟩,⟨_h0k,_h0l,0x348280963845616d20e710c19a6244519c5e475239903a294c41a84e84c8812489c70601e0a5e2656f,(_x0 (_x0 (_x0 _h0k 202 0x1a529a690d78cd09200030007) 103 0x1a0b) 29 0x2301)⟩,⟨_h0m,_h0n,(_x0 _h0m 102 0x2d),(_x0 _h0n 54 0x3bb3)⟩⟩,⟨⟨(_x0 _h0m 101 0x2b),(_x0 _h0n 53 0x7567),0x6098d0c02b0148e72d0418e19a524422ca204a611ce21aa8a4b24c489eb09c70601e5e325cf,0x690503984604b19459c829c231a69090943678a52300611cd41aa6b24c8812489eb09c70601e5e26f⟩,⟨0x324c60ad0d0128138e4582b310538469090943611cd21ab48cb24c8812489e9c70601e5e26f,_h0o,_h0p,(_x0 _h0o 94 0x1d81)⟩,⟨(_x0 _h0p 101 0x1),(_x0 _h0o 93 0x3a73),(_x0 _h0p 101 0x67),_h0q⟩,⟨(_x0 _h0n 55 0x1653),0x6398b15468c901cc2025b472089284198128485ce21a82fa2c6eb24c881248be7060bc08f,(_x0 _h0p 101 0x2b),(_x2 _h0o 217 0x2e217320edc3512f68225 93 0x10001800002545)⟩⟩⟩
+private def epEzCp3 : V64 Nat := ⟨⟨⟨(_x0 _h0n 55 0x1dd3),(_x2 _h0o 271 0x3807 96 0xcc1),0x320c59a42da484e61021ca228130490c050d033a0802dec8ed41a84fcf4e84c8812489c70601e5e26f,(_x0 _h0q 103 0x13)⟩,⟨(_x0 _h0p 101 0x7e87b8040ea5a41dbdc79ed3d4a2ef6ccf3366268603c20c00000004d),(_x0 _h0j 101 0x2c03),0x100340211c4428b20a719262cd312339a515ffe3a864c819cd41a18ae386a884e9c7060585e260200f,0x850400d05b4108e539ae18c931669491144118a19cd21a82b2385488feb0be70601e080200f⟩,⟨0x3008216730a29870823447284c8d66a209e9c328,0x424e18c83142b0d29222da3984584028819c10a09ce21a82cab23854884ebe70601e080200f,_h0r,(_x0 _h0i 78 0x801a410eb39eb0358428c385abcc6f7138b81dd5ad8cbb028180190a148017)⟩,⟨(_x0 _h0r 101 0xd21000ac6783d4acbbdb6b9b120b60af1c6f1cafffce08003001b5f),0xa22460a0c21a52cc204759cc19451c348405ad3001816141220100e0c0a08043602e,0xa4e690730a290350401c8c0d222c6698a40cb411cd3002216141220101e2a1c2902082602f,0x15182206690b38e538c4845488d198520358405ce300301412202e100e1e2a0c1c0a0802f⟩⟩,⟨⟨0x150810d6100719a52d0308c610638e490569495ce3003a381220100e1e2a0c0826323602f,(_xR _hU 7 0 0x1ddac474be444c6a342e02165810226604f),0x6098b05240ce28e8244690b30ad11851c350405ce300443e38122042100e1e0c1c083202f,(_x2 _hV 192 0x3cc614438611d061cf5 117 0x8d)⟩,⟨(_x2 _hU 109 0x1876a08ab2795abe0ab5a4623bf77098b5772864e0008d03 38 0xd89),(_x0 _hW 117 0x184308000000000008d),0x4430cc210140423414f81c565,0x5006704c124722c3488d1964190628e6145411ac3001816384c141248100e0c082604e⟩,⟨0x8e588e4904354318c58e304a2b04406042c240250822170614f81e2b04265cd,0x6518c05040873869096200e212134659456946611ce30044384c14124842100e1e0c1c0826f,0x328c68a20d20a0258e4602d1966208714909475cd3002c164c141248100e1e2a0c280826f,0x2803482809639181b06410e29222cc6b4a38ca411cd30046164c141248100e1e1c28082604f⟩,⟨0x6518c050404d11651c6710900a711a5183484b5ce30030384c1412482e100e1e2a0c1c08f,0x758270d010040922306690b28aa398324a3209ad300185250144e20100e0c0a082602e,_h0s,0xa4c20ad0d410072305404e316724669465948411cd300f21624122060581e2a0a5e265602f⟩⟩,⟨⟨0x30967354408149851cc10041924196730569485ce3003a18245a2060582a0a0826565c02f,0x121048608631a83925a8538eb11850c328405ad3003e6682186444241220600a0802e,0x611d809820082246610638a8352728b59455ad30068821864162420600a08265c02e,0x309a92040a0c296d1cc100419241942ace61475ce300841816245a20602a0a5e26565c02f⟩,⟨0x22186610801c54252222414201e1c6,0x15182206598541c52423307488d28e1ac20208ebac182b88d500302412202e7060581e2a1c0a5e02f,(_x0 _h0s 69 0x300000800000000004000000277a3119),_h0t⟩,⟨(_x0 _h0s 69 0x3000008000000000040000004e0d8e19),(_x2 _h0t 219 0xe000000000007 93 0x68471d),(_x2 _h0t 246 0xe82984b843801 45 0x80f00000c008000000077001f19201c231a01),0x1006118c14a1a8108e458eb41ad20c71c921495cd3010c98161260581e2a285e26720200f⟩,⟨0x52204611030d41007216724a698e60ad290ba096d5003a1876122060582a5e2656723602f,0x819aa1d8308c496624872c5288d08051c340215ce3003e6618762c12602a285e56720200f,0x30903184624d58ed2cc0a02008424a2a8e61475ce300681876162c20602a5e2656725c02f,0x304c50a40501a4200e458ab312321a694e6147411cd3006a18162c122060582a285e267202f⟩⟩,⟨⟨0x304c58a40521a8200e460ab392339a418d2948411cd30022162c122060581e2a285e267202f,(_x2 _h0t 246 0xe82984b843801 45 0x80f00000c008000000075001f19201c231a01),0x304c61661500a87490438a488469470d61010474dd06cb06d500302c12202e7060581e2a1c5e7202f,0x304c60a50541ac200e468e811c72d0490d3149411cd300168a122060581e2a285e26567202f⟩,⟨0x543a44686b080304c61a82cc410e292328e9ba0d960a09cd500308a12202e7060581e2a5e267202f,0xa105039c418c2248614d51cb2d851834840611ad30082188012202e600a0806720402e,0xa4c29ab2da4087306a08020c60924150730a3a09ce30084188012202e602a0a5e26567202f,0xa86098d1483a43584010459cd610538c48ca4209ce3002c8012202e60581e2a285e267202f⟩,⟨0x32cc60a40521a8200e468a809c62ce48cd2948411cd300163888122060581e2a285e265602f,0x32cc616514e0a474103388484469460d41010474dd06cb04d50030388812202e7060581e2a1c5e02f,0x32cc60a40521a8200e468a809c62ce48cd2948411cd300168a88122060581e2a285e265602f,0x523a04686a08032cc61a72ca40ce212228c9ba0d960609cd500308a8812202e7060581e2a5e2602f⟩,⟨0x801660543a4d62091ac2688138a48866147588747fa5cb06c5004a8812482e7060581e2a1c5e2656f,0x28035029098391a2a02718b3923196520d638ba188c300164c88124860581e2a285e265604f,0x200594148e835871dc424232c469460d41310474dd08ab04c500304c8812482e7060581e2a1c5e56f,0xa056069080391a1a16714b312219451cd6389a186c300169a6a884e2060581e2a285e2602f⟩⟩⟩
+private def epEzCp4 : V64 Nat := ⟨⟨⟨0x641632420988498d158394d108a396510338405ce300246c18306a884e202e60582a5e02f,_h0u,0x2518e628559a3242390441c92d8508330405ad300826e381830884e202e70600802e,0x9c7310a2da6b0a38d01004092219272ca2286747fa5cb18c5008438186a884e202e70602a5e2602f⟩,⟨(_x0 _h0u 109 0x51),0x328c60a30501a4200e4686859c52cc488d2147411cd300168a6a884e2060581e2a285e2602f,0xd10ca3182981410b1ce58ce212111a514348405ce300308a54884e202e70601e2a0c5e02f,0x1510238a630d41661d223420063248304a3a0677d7926b16d500ae6c12209c7060581e5e26567202f⟩,⟨0x1496c1821a872a0f634d290638648845944080a19cd300a282b212209eb09c70601e087202f,(_x0 (_x0 (_x0 _h08 262 0x803) 185 0xc00001) 77 0x8d0021152115),0xc131a2b01416b1ce418e19a5244228a2069080819ce3007ac082b212209e9c70601e087202f,(_x2 _h0a 195 0x38670000003 80 0x11a000040307)⟩,⟨0xc131a2a41396b1cc414e1922358228a2068080819ce30098c682b26c12209e9c601e087202f,_h0v,(_x0 _h03 69 0x80080000000c0000001c042f),0x1006118d1561a8108e460eb310938a6a0921475cd30098ae6e129c7060581e5e26720200f⟩⟩,⟨⟨(_x2 _h0b 239 0xe93564a486167 117 0x8d),(_x0 (_x0 (_x0 _h08 261 0x2803) 184 0x1c00001) 77 0x8d645718397b),0x22186610801c54252d29614201e1c6,(_x0 _h06 45 0x300600000000000192f)⟩,⟨0xc13182a81416d1ce418e19a524422ca2069080819ce3008298b26e12209e9c70601e087202f,(_x0 _h0v 103 0x13),(_x0 _h03 70 0x400000000004000000229b81),0xc09a240230ef6703⟩,⟨0x308c60ab0801a4108e450eb310838a490d69475cd301102cc8ae129c60581e0826720200f,0x394440610865908320813c46712209cce5826565c009,0x1398315469460922396430b48e611a510340405ce30114cc18ca821220be70600a087202f,0x201082c6318c50a91c80944386144a225166aae14209c58265c00b⟩,⟨0x7308296a184634558e80801a41088334e490a3209ce3002c18ca8212be7060bc0826720200f,0x730828292d6610568e80d4100411a718248ca3209ce3011818821220be7060bc0a08267202f,0x1006118d1581a8108e458eb310938a6a0921475cd3002ccaae129c7060581e0826720200f,0x14983208714559a7182488b60e811a518350405ce300b282f61220be70601e1c0a087202f⟩⟩,⟨⟨0x58614830612da3956a88020ce39a9184490a4209cd3008420b09c70601e1c0a5e26725c02f,_h0w,0x525906598c15a3a0839c334c1a820081244515221ce3011a868812209e9c7060581e5e2602f,(_x0 _h0w 77 0xa4808c534c308d480d5b8f21bc26d03a719811f8ed024c4030025124d195f)⟩,⟨_h0x,(_x0 _h0w 77 0xa4808c534c308d480d5b8f21bc26d03a719811f8ed024c4030025174d195f),(_x0 _h0x 101 0x5),(_x0 _h0w 77 0xa4808c534c308d480d5b8f21bc26d03a719811f8ed024c4030025164d195f)⟩,⟨(_x0 _h0x 103 0x1),(_x0 _h0w 77 0xa4808c534c308d480d5b8f21bc26d03a719811f8ed024c4030025154d195f),0x6502931a184558e72d0418e19a5244230a2040611ce3007cb2a288209eb09c70601e5e5c02f,0x281946345586908039181ace694831c3244511621cd3007eb2b68812209e9c70601e5e2602f⟩,⟨(_x0 _h0w 77 0xa4808c534c308d480d5b8f21bc26d03a719811f8ed024c4030025144d195f),_h0y,(_x0 (_x0 (_x0 _h0y 270 0x3001) 182 0x7) 87 0x190e4b),(_x0 _h0x 102 0x1486a08830ac45680174902400b592281e3ae68ca524803e781800d83)⟩⟩,⟨⟨(_x0 _h0w 77 0xa4808c534c308d480d5b8f21bc26d03a719811f8ed024c4030025724d195f),(_x0 _h0y 86 0xad),(_x0 (_x0 (_x0 _h0y 270 0x3001) 182 0x7) 85 0x15392d),(_x0 _h0x 106 0x1486a08830ac45680174902400b592281e3ae68ca524803e781800db)⟩,⟨(_x0 _h0w 77 0xa4808c534e308d480d5baf21bc26d03a719811f8ed024c4030016134d195f),(_x0 _h0i 117 0xcab1503878ab9d62bd6a1a9fd68a3de46a2dd3360008d),(_x0 _h0y 89 0x575),(_x0 _h0x 102 0x1486a08830ac45680174902400b592281e3ae68ca524803e781800d99)⟩,⟨0x6498a04e408e18ac34a484b68e6116510340405ce30082cab238881220be70601e1c0802f,0x2021a4b68e711810440b88328c59a6246515745780910c50084e8388812209c70601e5e265602f,(_xR _h0x 1 3 0x27062d74077f0166dd983661a3a490a022e26afa07),0x5660c820602cc3954989a204e29a8244330a3a09cd3004a8848b09c7060581e1c0a5e265cf⟩,⟨_h0z,(_x0 _h0z 77 0x8ef),0xd20a0258e1158590839c3194634d312228abac9d2ea80d5002cae4c8812489c7060581e5e2656f,0x324c60ad0d009c250e4582b1906384694909445cd300ca38ae4c8812489c7060581e5e26f⟩⟩⟩
+private def epEzCp5 : V64 Nat := ⟨⟨⟨0x141820d22b4258e46028196734c710908ca28aa19cd30118ae4c8812489c70601e1c0a5e26f,(_x0 _h0k 117 0x8d),(_x0 _h0l 117 0x9c5c50b3a5ad2624090dbabdf1f58826d9864f5e7188d),(_x0 _h0h 39 0xc01800000000000c121b)⟩,⟨(_x0 _h0l 102 0x4e2e2859d2d693120486dd5ef8fac4136cc327af38c46800f),0x5460c820602da39528898204e29a724432ca3209cd300844c8848b09c70601e1c0a5e265cf,0x6096431a2b0300291d041ce19a624422ca284a5ce300246cb24c48b09c7060581e5e325cf,(_x0 _h0m 117 0x7db364e40bb6e3e999cd4fcd3a6da0b06db8b19180008d)⟩,⟨(_x0 _h0h 39 0x7d91b),(_x0 _h0m 102 0x3ed9b27205db71f4cce6a7e69d36d05836dc58c8c00046802d),_h0A,(_x2 _h0q 117 0x7d1e9d4b4b52b4ce2d0628ffb1955144f3f65b1080008d 49 0x1)⟩,⟨(_x0 _h0A 103 0x13),(_xR _h0q 7 1 0xeed625bf97261940881361786406f10187),(_x0 _h0A 102 0x29),(_xR _h0q 7 1 0xeed625be77261940881361786406f10187)⟩⟩,⟨⟨0xd25b4650281ca7344b100414e118c348484a1a09cd30084384c8812489eb09c70601e5e26f,0xd058c850e61181042099262cd292239a51174578090ec50018ae386a884e209c7060585e2602f,0x100e61030d05b4108e539a6498a34a48845944411cd3008218b23888feb0be7060bc080200f,0x3008216730c2947082344728424c86a209e9c328⟩,⟨0x100e59030d05b4108e539a6498c34a48845144411cd300822c18b288feb0be7060bc080200f,0x3008216730c2947082344728496f46a209e9c328,0x3048482731a2b0340e62ca6909108a39650c20209ce300786c18b26afe20b09c70605e3202f,_h0B⟩,⟨0x42820068192630568211ce598411a524672ca2209ce300c27a186a884eb09c70605e260200f,0x2006719062c560211c8d15092cc694919ca288a19cd300e86e98186a884e9c70605e260200f,(_x2 _h0B 196 0x80000c00000007 93 0x257655),0x6418b158694911ca2065b473089080510338215ce30082f62c18b2884ebe7060bc080200f⟩,⟨0x1318a348424b68e511810030922396320a1a0677d7926b0ed50084e818c86a884e209c70605e2602f,(_x2 _h0B 230 0xc00003 93 0x25003d),0x849c3190628561a52445b47308b080510338215ce30082cab23854884ebe70601e080200f,0x2141a0b68e611810420b86324c59a524451174578090ec50084e8386a884e209c70601e5e2602f⟩⟩,⟨⟨(_x0 _h0r 109 0x8042c35269446894e288d1b89e940c3bebe2395a5696168c038d37),_hT,_hT,_hT⟩,⟨_hT,_hT,_hT,_hT⟩,⟨_hT,_hT,_hT,_hT⟩,⟨_hT,_hT,_hT,_hT⟩⟩,⟨⟨_hT,_hT,_hT,_hT⟩,⟨_hT,_hT,_hT,_hT⟩,⟨_hT,_hT,_hT,_hT⟩,⟨_hT,_hT,_hT,_hT⟩⟩⟩
+private theorem epEzOk : epCheckNEL epEzArr epEzCp0 [epEzCp1,epEzCp2,epEzCp3,epEzCp4,epEzCp5] = true := rfl
+private theorem ezUse (i b v k r e w a c j G f t u:ℤ) (idx:Nat):
+ FQ.ApplyRows [i,b,v,k,r,e,w,a,c,j,G,f,t,u] (epDecRows epEzArr (epGetC epEzCp0 [epEzCp1,epEzCp2,epEzCp3,epEzCp4,epEzCp5] idx)) :=
+ FQ.curryRows _ _ (fun hs => epRefute _ epEzArr epEzCp0 [epEzCp1,epEzCp2,epEzCp3,epEzCp4,epEzCp5] epEzOk idx hs)
 theorem PointEven74.ez0 {i b v k r e w a c j G f t:ℤ} (p:PointEven74 i b v k r e w a c j G f)
- (h:0≤t ∧ t%2=0 ∧ a+G-w-f≤t+1 ∧ (G=0 ∨ (r-f)/2-(r-f)/2%2≤t)):
- 0 ≤ 100000000*i-69018393*b-44923180*v+12344199*k+10117405*r-20912516*e-8568324*w+6701436*c+20912519*j-8519910*G+8519916*f+8519918*t-10068987*(a/2):=by
+ (h:0<=t /\ t%2=0 /\ a+G-w-f<=t+1 /\ (G=0 \/ (r-f)/2-(r-f)/2%2<=t)):
+ 0 <= 100000000*i-69018393*b-44923180*v+12344199*k+10117405*r-20912516*e-8568324*w+6701436*c+20912519*j-8519910*G+8519916*f+8519918*t-10068987*(a/2):=by
  let u:=a/2
+ let _e:=ezUse i b v k r e w a c j G f t u
  by_contra! bad
  obtain ⟨base,three,ords,fst,br⟩:=p
- have ezS0:(0 ≤ -k+r-w) ∨ (0 ≤ k-r+w-16):=by clear * - ords fst h u;omega
- have ezS1:(0 ≤ -u) ∨ (0 ≤ u-1):=by clear * - ords fst h u;omega
- have ezS2:(0 ≤ e-f) ∨ (0 ≤ -e+f-2):=by clear * - ords fst h u;omega
- have ezS3:(0 ≤ e-f-2) ∨ (0 ≤ -e+f):=by clear * - ords fst h u;omega
- have ezS4:(0 ≤ -k+r-w-16) ∨ (0 ≤ k-r+w):=by clear * - ords fst h u;omega
- have ezS5:(0 ≤ -t) ∨ (0 ≤ t-2):=by clear * - ords fst h u;omega
- have ezS6:(0 ≤ -r+f) ∨ (0 ≤ r-f-2):=by clear * - ords fst h u;omega
- have ezS7:(0 ≤ e-f+12) ∨ (0 ≤ -e+f-14):=by clear * - ords fst h u;omega
- have ezS8:(0 ≤ -t+30) ∨ (0 ≤ t-32):=by clear * - ords fst h u;omega
- have ezS9:(0 ≤ -r+f+20) ∨ (0 ≤ r-f-22):=by clear * - ords fst h u;omega
- have ezS10:(0 ≤ -t+28) ∨ (0 ≤ t-30):=by clear * - ords fst h u;omega
- have ezS11:(0 ≤ -a) ∨ (0 ≤ a-1):=by clear * - ords fst h u;omega
- have ezS12:(0 ≤ -w+1) ∨ (0 ≤ w-2):=by clear * - ords fst h u;omega
- have ezS13:(0 ≤ e-f+6) ∨ (0 ≤ -e+f-8):=by clear * - ords fst h u;omega
- have ezS14:(0 ≤ e-f+4) ∨ (0 ≤ -e+f-6):=by clear * - ords fst h u;omega
- have ezS15:(0 ≤ -t+26) ∨ (0 ≤ t-28):=by clear * - ords fst h u;omega
- have ezS16:(0 ≤ -G+32) ∨ (0 ≤ G-64):=by clear * - ords fst h u;omega
- have ezS17:(0 ≤ e-f+14) ∨ (0 ≤ -e+f-16):=by clear * - ords fst h u;omega
- have ezS18:(0 ≤ e-f+10) ∨ (0 ≤ -e+f-12):=by clear * - ords fst h u;omega
- have ezS19:(0 ≤ e-f+8) ∨ (0 ≤ -e+f-10):=by clear * - ords fst h u;omega
- have ezS20:(0 ≤ -r+f+2) ∨ (0 ≤ r-f-4):=by clear * - ords fst h u;omega
- have ezS21:(0 ≤ e-f+2) ∨ (0 ≤ -e+f-4):=by clear * - ords fst h u;omega
- have ezS22:(0 ≤ e-f+18) ∨ (0 ≤ -e+f-20):=by clear * - ords fst h u;omega
- have ezS23:(0 ≤ -r+f+18) ∨ (0 ≤ r-f-20):=by clear * - ords fst h u;omega
- have ezS24:(0 ≤ -r+f+16) ∨ (0 ≤ r-f-18):=by clear * - ords fst h u;omega
- have ezS25:(0 ≤ -r+f+14) ∨ (0 ≤ r-f-16):=by clear * - ords fst h u;omega
- have ezS26:(0 ≤ -r+f+12) ∨ (0 ≤ r-f-14):=by clear * - ords fst h u;omega
- have ezS27:(0 ≤ -r+f+10) ∨ (0 ≤ r-f-12):=by clear * - ords fst h u;omega
- have ezS28:(0 ≤ -k+r-w+32) ∨ (0 ≤ k-r+w-48):=by clear * - ords fst h u;omega
- have ezS29:(0 ≤ -t+6) ∨ (0 ≤ t-8):=by clear * - ords fst h u;omega
- have ezS30:(0 ≤ -t+8) ∨ (0 ≤ t-10):=by clear * - ords fst h u;omega
- have ezS31:(0 ≤ -r+f+24) ∨ (0 ≤ r-f-26):=by clear * - ords fst h u;omega
- have ezS32:(0 ≤ -u+2) ∨ (0 ≤ u-3):=by clear * - ords fst h u;omega
- have ezS33:(0 ≤ -r+f+8) ∨ (0 ≤ r-f-10):=by clear * - ords fst h u;omega
- have ezS34:(0 ≤ -r+f+4) ∨ (0 ≤ r-f-6):=by clear * - ords fst h u;omega
- have ezS35:(0 ≤ e-f+16) ∨ (0 ≤ -e+f-18):=by clear * - ords fst h u;omega
- have ezS36:(0 ≤ -r+f+6) ∨ (0 ≤ r-f-8):=by clear * - ords fst h u;omega
- have ezS37:(0 ≤ -k+r-w+48) ∨ (0 ≤ k-r+w-64):=by clear * - ords fst h u;omega
- have ezS38:(0 ≤ -u+1) ∨ (0 ≤ u-2):=by clear * - ords fst h u;omega
- have ezS39:(0 ≤ -r+f+22) ∨ (0 ≤ r-f-24):=by clear * - ords fst h u;omega
- have ezS40:(0 ≤ -u+3) ∨ (0 ≤ u-4):=by clear * - ords fst h u;omega
- have p0:0 ≤ i:=by clear * - base;omega
- have p1:0 ≤ b:=by clear * - base;omega
- have p2:0 ≤ i-b:=by clear * - base;omega
- have p3:0 ≤ v:=by clear * - base;omega
- have p4:0 ≤ -i-v+1:=by clear * - base;omega
- have p5:0 ≤ i+k:=by clear * - base;omega
- have p6:0 ≤ r:=by clear * - base;omega
- have p7:0 ≤ e:=by clear * - base;omega
- have p8:0 ≤ -e+1:=by clear * - base;omega
- have p9:0 ≤ a:=by clear * - base;omega
- have p10:0 ≤ 6*i+4*k+r-2*w:=by clear * - base;omega
- have p11:0 ≤ 3*i-b-4*v+2*k-w:=by clear * - base;omega
- have p12:0 ≤ G:=by clear * - ords;omega
- have p13:0 ≤ c:=by clear * - ords;omega
- have p14:0 ≤ -c+G:=by clear * - ords;omega
- have p15:0 ≤ c-G+32:=by clear * - ords;omega
- have p16:0 ≤ i+f:=by clear * - fst;omega
- have p17:0 ≤ r-f:=by clear * - fst;omega
- have p18:0 ≤ i-a+2*f+1:=by clear * - fst;omega
- have p19:0 ≤ t:=by clear * - h u;omega
- have p20:0 ≤ w-a-G+f+t+1:=by clear * - h u;omega
- have p21:0 ≤ a-2*u:=by clear * - h u;omega
- have p22:0 ≤ -a+2*u+1:=by clear * - h u;omega
+ have ezS0:(0 <= -k+r-w) \/ (0 <= k-r+w-16):=by clear * - ords fst h u;omega
+ have ezS1:(0 <= -u) \/ (0 <= u-1):=by clear * - ords fst h u;omega
+ have ezS2:(0 <= e-f) \/ (0 <= -e+f-2):=by clear * - ords fst h u;omega
+ have ezS3:(0 <= e-f-2) \/ (0 <= -e+f):=by clear * - ords fst h u;omega
+ have ezS4:(0 <= -k+r-w-16) \/ (0 <= k-r+w):=by clear * - ords fst h u;omega
+ have ezS5:(0 <= -t) \/ (0 <= t-2):=by clear * - ords fst h u;omega
+ have ezS6:(0 <= -r+f) \/ (0 <= r-f-2):=by clear * - ords fst h u;omega
+ have ezS7:(0 <= e-f+12) \/ (0 <= -e+f-14):=by clear * - ords fst h u;omega
+ have ezS8:(0 <= -t+30) \/ (0 <= t-32):=by clear * - ords fst h u;omega
+ have ezS9:(0 <= -r+f+20) \/ (0 <= r-f-22):=by clear * - ords fst h u;omega
+ have ezS10:(0 <= -t+28) \/ (0 <= t-30):=by clear * - ords fst h u;omega
+ have ezS11:(0 <= -a) \/ (0 <= a-1):=by clear * - ords fst h u;omega
+ have ezS12:(0 <= -w+1) \/ (0 <= w-2):=by clear * - ords fst h u;omega
+ have ezS13:(0 <= e-f+6) \/ (0 <= -e+f-8):=by clear * - ords fst h u;omega
+ have ezS14:(0 <= e-f+4) \/ (0 <= -e+f-6):=by clear * - ords fst h u;omega
+ have ezS15:(0 <= -t+26) \/ (0 <= t-28):=by clear * - ords fst h u;omega
+ have ezS16:(0 <= -G+32) \/ (0 <= G-64):=by clear * - ords fst h u;omega
+ have ezS17:(0 <= e-f+14) \/ (0 <= -e+f-16):=by clear * - ords fst h u;omega
+ have ezS18:(0 <= e-f+10) \/ (0 <= -e+f-12):=by clear * - ords fst h u;omega
+ have ezS19:(0 <= e-f+8) \/ (0 <= -e+f-10):=by clear * - ords fst h u;omega
+ have ezS20:(0 <= -r+f+2) \/ (0 <= r-f-4):=by clear * - ords fst h u;omega
+ have ezS21:(0 <= e-f+2) \/ (0 <= -e+f-4):=by clear * - ords fst h u;omega
+ have ezS22:(0 <= e-f+18) \/ (0 <= -e+f-20):=by clear * - ords fst h u;omega
+ have ezS23:(0 <= -r+f+18) \/ (0 <= r-f-20):=by clear * - ords fst h u;omega
+ have ezS24:(0 <= -r+f+16) \/ (0 <= r-f-18):=by clear * - ords fst h u;omega
+ have ezS25:(0 <= -r+f+14) \/ (0 <= r-f-16):=by clear * - ords fst h u;omega
+ have ezS26:(0 <= -r+f+12) \/ (0 <= r-f-14):=by clear * - ords fst h u;omega
+ have ezS27:(0 <= -r+f+10) \/ (0 <= r-f-12):=by clear * - ords fst h u;omega
+ have ezS28:(0 <= -k+r-w+32) \/ (0 <= k-r+w-48):=by clear * - ords fst h u;omega
+ have ezS29:(0 <= -t+6) \/ (0 <= t-8):=by clear * - ords fst h u;omega
+ have ezS30:(0 <= -t+8) \/ (0 <= t-10):=by clear * - ords fst h u;omega
+ have ezS31:(0 <= -r+f+24) \/ (0 <= r-f-26):=by clear * - ords fst h u;omega
+ have ezS32:(0 <= -u+2) \/ (0 <= u-3):=by clear * - ords fst h u;omega
+ have ezS33:(0 <= -r+f+8) \/ (0 <= r-f-10):=by clear * - ords fst h u;omega
+ have ezS34:(0 <= -r+f+4) \/ (0 <= r-f-6):=by clear * - ords fst h u;omega
+ have ezS35:(0 <= e-f+16) \/ (0 <= -e+f-18):=by clear * - ords fst h u;omega
+ have ezS36:(0 <= -r+f+6) \/ (0 <= r-f-8):=by clear * - ords fst h u;omega
+ have ezS37:(0 <= -k+r-w+48) \/ (0 <= k-r+w-64):=by clear * - ords fst h u;omega
+ have ezS38:(0 <= -u+1) \/ (0 <= u-2):=by clear * - ords fst h u;omega
+ have ezS39:(0 <= -r+f+22) \/ (0 <= r-f-24):=by clear * - ords fst h u;omega
+ have ezS40:(0 <= -u+3) \/ (0 <= u-4):=by clear * - ords fst h u;omega
+ have p0:0 <= i:=by clear * - base;omega
+ have p1:0 <= b:=by clear * - base;omega
+ have p2:0 <= i-b:=by clear * - base;omega
+ have p3:0 <= v:=by clear * - base;omega
+ have p4:0 <= -i-v+1:=by clear * - base;omega
+ have p5:0 <= i+k:=by clear * - base;omega
+ have p6:0 <= r:=by clear * - base;omega
+ have p7:0 <= e:=by clear * - base;omega
+ have p8:0 <= -e+1:=by clear * - base;omega
+ have p9:0 <= a:=by clear * - base;omega
+ have p10:0 <= 6*i+4*k+r-2*w:=by clear * - base;omega
+ have p11:0 <= 3*i-b-4*v+2*k-w:=by clear * - base;omega
+ have p12:0 <= G:=by clear * - ords;omega
+ have p13:0 <= c:=by clear * - ords;omega
+ have p14:0 <= -c+G:=by clear * - ords;omega
+ have p15:0 <= c-G+32:=by clear * - ords;omega
+ have p16:0 <= i+f:=by clear * - fst;omega
+ have p17:0 <= r-f:=by clear * - fst;omega
+ have p18:0 <= i-a+2*f+1:=by clear * - fst;omega
+ have p19:0 <= t:=by clear * - h u;omega
+ have p20:0 <= w-a-G+f+t+1:=by clear * - h u;omega
+ have p21:0 <= a-2*u:=by clear * - h u;omega
+ have p22:0 <= -a+2*u+1:=by clear * - h u;omega
  rcases br with hg|⟨hG,hj,hv,hh|hh⟩
- ·have p23:0 ≤ G:=by clear * - hg h fst;omega
-  have p23a:0 ≤ -G:=by clear * - hg h fst;omega
-  have p24:0 ≤ j:=by clear * - hg h fst;omega
-  have p24a:0 ≤ -j:=by clear * - hg h fst;omega
-  have p25:0 ≤ 2*i-2*w+a:=by clear * - hg h fst;omega
-  have p26:0 ≤ i+r-w:=by clear * - hg h fst;omega
-  have cs:(0 ≤ i ∧ 0 ≤ -i ∧ 0 ≤ v ∧ 0 ≤ -v ∧ 0 ≤ e ∧ 0 ≤ -e) ∨ (0 ≤ i ∧ 0 ≤ -i ∧ 0 ≤ v ∧ 0 ≤ -v ∧ 0 ≤ e-1 ∧ 0 ≤ -e+1) ∨ (0 ≤ i-1 ∧ 0 ≤ -i+1 ∧ 0 ≤ v ∧ 0 ≤ -v ∧ 0 ≤ e ∧ 0 ≤ -e ∧ 0 ≤ b ∧ 0 ≤ -b) ∨ (0 ≤ i-1 ∧ 0 ≤ -i+1 ∧ 0 ≤ v ∧ 0 ≤ -v ∧ 0 ≤ e ∧ 0 ≤ -e ∧ 0 ≤ b-1 ∧ 0 ≤ -b+1) ∨ (0 ≤ i ∧ 0 ≤ -i ∧ 0 ≤ v-1 ∧ 0 ≤ -v+1 ∧ 0 ≤ e ∧ 0 ≤ -e):=by
+ .have p23:0 <= G:=by clear * - hg h fst;omega
+  have p23a:0 <= -G:=by clear * - hg h fst;omega
+  have p24:0 <= j:=by clear * - hg h fst;omega
+  have p24a:0 <= -j:=by clear * - hg h fst;omega
+  have p25:0 <= 2*i-2*w+a:=by clear * - hg h fst;omega
+  have p26:0 <= i+r-w:=by clear * - hg h fst;omega
+  have cs:(0 <= i /\ 0 <= -i /\ 0 <= v /\ 0 <= -v /\ 0 <= e /\ 0 <= -e) \/ (0 <= i /\ 0 <= -i /\ 0 <= v /\ 0 <= -v /\ 0 <= e-1 /\ 0 <= -e+1) \/ (0 <= i-1 /\ 0 <= -i+1 /\ 0 <= v /\ 0 <= -v /\ 0 <= e /\ 0 <= -e /\ 0 <= b /\ 0 <= -b) \/ (0 <= i-1 /\ 0 <= -i+1 /\ 0 <= v /\ 0 <= -v /\ 0 <= e /\ 0 <= -e /\ 0 <= b-1 /\ 0 <= -b+1) \/ (0 <= i /\ 0 <= -i /\ 0 <= v-1 /\ 0 <= -v+1 /\ 0 <= e /\ 0 <= -e):=by
    clear * - base hg
    by_cases hi:i=1
-   ·by_cases hb:b=1
-    ·right; right; right; left; omega
-    ·right; right; left; omega
+   .by_cases hb:b=1
+    .right; right; right; left; omega
+    .right; right; left; omega
    by_cases hvv:v=1
-   ·right; right; right; right; omega
+   .right; right; right; right; omega
    by_cases he:e=1
-   ·right; left; omega
-   ·left; omega
+   .right; left; omega
+   .left; omega
   rcases cs with cas|cas|cas|cas|cas
-  ·have q0:0 ≤ i:=by clear * - cas three base hg;omega
-   have q0a:0 ≤ -i:=by clear * - cas three base hg;omega
-   have q1:0 ≤ v:=by clear * - cas three base hg;omega
-   have q1a:0 ≤ -v:=by clear * - cas three base hg;omega
-   have q2:0 ≤ e:=by clear * - cas three base hg;omega
-   have q2a:0 ≤ -e:=by clear * - cas three base hg;omega
-   have q3:0 ≤ k+w:=by clear * - cas three base hg;omega
-   exact Or.elim ezS0 (fun d0x0 => Or.elim ezS1 (fun d1x0 => ezUse i b v k r e w a c j G f t u ezOk0 0 p1 p2 p6 p10 p13 p16 p19 p23a p24 q1a q2a d0x0 d1x0 bad) (fun d1x0 => Or.elim ezS2 (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk0 1 p18 p21 q0a q2a d1x0 d2x0) (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk0 2 p1 p2 p11 p13 p17 p19 p20 p21 p23a p24 q1a q2a d0x0 d2x0 bad))) (fun d0x0 => ezUse i b v k r e w a c j G f t u ezOk0 3 p1 p2 p6 p13 p17 p18 p19 p21 p23a p24 p26 q1a q2a d0x0 bad)
-  ·have q0:0 ≤ i:=by clear * - cas three base hg;omega
-   have q0a:0 ≤ -i:=by clear * - cas three base hg;omega
-   have q1:0 ≤ v:=by clear * - cas three base hg;omega
-   have q1a:0 ≤ -v:=by clear * - cas three base hg;omega
-   have q2:0 ≤ e-1:=by clear * - cas three base hg;omega
-   have q2a:0 ≤ -e+1:=by clear * - cas three base hg;omega
-   have q3:0 ≤ r-w-1:=by clear * - cas three base hg;omega
-   have q4:0 ≤ k+w:=by clear * - cas three base hg;omega
-   exact Or.elim ezS3 (fun d0x0 => ezUse i b v k r e w a c j G f t u ezOk0 4 p8 p16 q0a d0x0) (fun d0x0 => Or.elim ezS4 (fun d1x0 => ezUse i b v k r e w a c j G f t u ezOk0 5 p1 p2 p5 p8 p11 p13 p19 p20 p21 p23a p24 q1a d0x0 d1x0 bad) (fun d1x0 => Or.elim ezS5 (fun d2x0 => Or.elim ezS2 (fun d3x0 => Or.elim ezS6 (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk0 6 p1 p2 p8 p13 p19 p20 p21 p23a p24 q1a q3 d0x0 d1x0 d4x0 bad) (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk0 7 p2 p8 p13 p18 p19 p21 p23a p24 p25 q0a q1a d0x0 d1x0 d4x0 bad)) (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk0 8 p1 p2 p8 p11 p13 p17 p19 p20 p21 p23a p24 q1a q3 d3x0 bad)) (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk0 9 p1 p2 p8 p13 p17 p18 p21 p23a p24 q1a q3 d0x0 d1x0 d2x0 bad)))
-  ·have q0:0 ≤ i-1:=by clear * - cas three base hg;omega
-   have q0a:0 ≤ -i+1:=by clear * - cas three base hg;omega
-   have q1:0 ≤ v:=by clear * - cas three base hg;omega
-   have q1a:0 ≤ -v:=by clear * - cas three base hg;omega
-   have q2:0 ≤ e:=by clear * - cas three base hg;omega
-   have q2a:0 ≤ -e:=by clear * - cas three base hg;omega
-   have q3:0 ≤ b:=by clear * - cas three base hg;omega
-   have q3a:0 ≤ -b:=by clear * - cas three base hg;omega
-   have q4:0 ≤ k+w+1:=by clear * - cas three base hg;omega
-   exact ezUse i b v k r e w a c j G f t u ezOk0 10 p6 p10 p13 p17 p18 p19 p21 p23a p24 p26 q0 q1a q2a q3a bad
-  ·have q0:0 ≤ i-1:=by clear * - cas three base hg;omega
-   have q0a:0 ≤ -i+1:=by clear * - cas three base hg;omega
-   have q1:0 ≤ v:=by clear * - cas three base hg;omega
-   have q1a:0 ≤ -v:=by clear * - cas three base hg;omega
-   have q2:0 ≤ e:=by clear * - cas three base hg;omega
-   have q2a:0 ≤ -e:=by clear * - cas three base hg;omega
-   have q3:0 ≤ b-1:=by clear * - cas three base hg;omega
-   have q3a:0 ≤ -b+1:=by clear * - cas three base hg;omega
-   have q4:0 ≤ k+w+1:=by clear * - cas three base hg;omega
-   exact ezUse i b v k r e w a c j G f t u ezOk0 11 p6 p11 p13 p17 p18 p19 p21 p23a p24 p26 q0 q1a q2a q3a bad
-  ·have q0:0 ≤ i:=by clear * - cas three base hg;omega
-   have q0a:0 ≤ -i:=by clear * - cas three base hg;omega
-   have q1:0 ≤ v-1:=by clear * - cas three base hg;omega
-   have q1a:0 ≤ -v+1:=by clear * - cas three base hg;omega
-   have q2:0 ≤ e:=by clear * - cas three base hg;omega
-   have q2a:0 ≤ -e:=by clear * - cas three base hg;omega
-   have q3:0 ≤ a-1:=by clear * - cas three base hg;omega
-   have q3a:0 ≤ -a+1:=by clear * - cas three base hg;omega
-   have q4:0 ≤ 2*k-w-4:=by clear * - cas three base hg;omega
-   have q5:0 ≤ r-1:=by clear * - cas three base hg;omega
-   have q6:0 ≤ r-2:=by clear * - cas three base hg;omega
-   have q7:0 ≤ -w:=by clear * - cas three base hg;omega
-   have q8:0 ≤ k+w:=by clear * - cas three base hg;omega
-   exact Or.elim ezS1 (fun d0x0 => ezUse i b v k r e w a c j G f t u ezOk0 12 p1 p2 p11 p13 p16 p19 p23a p24 q1a q2a q6 q7 d0x0 bad) (fun d0x0 => ezUse i b v k r e w a c j G f t u ezOk0 13 p21 q3a d0x0)
- ·have p23:0 ≤ G-32:=by clear * - hG hj hv hh h fst;omega
-  have p24:0 ≤ -e+j:=by clear * - hG hj hv hh h fst;omega
-  have p24a:0 ≤ e-j:=by clear * - hG hj hv hh h fst;omega
-  have p25:0 ≤ -i-v+e:=by clear * - hG hj hv hh h fst;omega
-  have p26:0 ≤ -r+f+2*t+2:=by clear * - hG hj hv hh h fst;omega
-  have p28:0 ≤ i+r-w:=by clear * - hG hj hv hh h fst;omega
-  have cs:(0 ≤ i ∧ 0 ≤ -i ∧ 0 ≤ v ∧ 0 ≤ -v ∧ 0 ≤ e ∧ 0 ≤ -e) ∨ (0 ≤ i ∧ 0 ≤ -i ∧ 0 ≤ v ∧ 0 ≤ -v ∧ 0 ≤ e-1 ∧ 0 ≤ -e+1) ∨ (0 ≤ i-1 ∧ 0 ≤ -i+1 ∧ 0 ≤ v ∧ 0 ≤ -v ∧ 0 ≤ e-1 ∧ 0 ≤ -e+1 ∧ 0 ≤ b ∧ 0 ≤ -b) ∨ (0 ≤ i-1 ∧ 0 ≤ -i+1 ∧ 0 ≤ v ∧ 0 ≤ -v ∧ 0 ≤ e-1 ∧ 0 ≤ -e+1 ∧ 0 ≤ b-1 ∧ 0 ≤ -b+1) ∨ (0 ≤ i ∧ 0 ≤ -i ∧ 0 ≤ v-1 ∧ 0 ≤ -v+1 ∧ 0 ≤ e-1 ∧ 0 ≤ -e+1):=by
+  .have q0:0 <= i:=by clear * - cas three base hg;omega
+   have q0a:0 <= -i:=by clear * - cas three base hg;omega
+   have q1:0 <= v:=by clear * - cas three base hg;omega
+   have q1a:0 <= -v:=by clear * - cas three base hg;omega
+   have q2:0 <= e:=by clear * - cas three base hg;omega
+   have q2a:0 <= -e:=by clear * - cas three base hg;omega
+   have q3:0 <= k+w:=by clear * - cas three base hg;omega
+   exact Or.elim ezS0 (fun d0x0 => Or.elim ezS1 (fun d1x0 => _e 0 p1 p2 p6 p10 p13 p16 p19 p23a p24 q1a q2a d0x0 d1x0 bad) (fun d1x0 => Or.elim ezS2 (fun d2x0 => _e 1 p18 p21 q0a q2a d1x0 d2x0) (fun d2x0 => _e 2 p1 p2 p11 p13 p17 p19 p20 p21 p23a p24 q1a q2a d0x0 d2x0 bad))) (fun d0x0 => _e 3 p1 p2 p6 p13 p17 p18 p19 p21 p23a p24 p26 q1a q2a d0x0 bad)
+  .have q0:0 <= i:=by clear * - cas three base hg;omega
+   have q0a:0 <= -i:=by clear * - cas three base hg;omega
+   have q1:0 <= v:=by clear * - cas three base hg;omega
+   have q1a:0 <= -v:=by clear * - cas three base hg;omega
+   have q2:0 <= e-1:=by clear * - cas three base hg;omega
+   have q2a:0 <= -e+1:=by clear * - cas three base hg;omega
+   have q3:0 <= r-w-1:=by clear * - cas three base hg;omega
+   have q4:0 <= k+w:=by clear * - cas three base hg;omega
+   exact Or.elim ezS3 (fun d0x0 => _e 4 p8 p16 q0a d0x0) (fun d0x0 => Or.elim ezS4 (fun d1x0 => _e 5 p1 p2 p5 p8 p11 p13 p19 p20 p21 p23a p24 q1a d0x0 d1x0 bad) (fun d1x0 => Or.elim ezS5 (fun d2x0 => Or.elim ezS2 (fun d3x0 => Or.elim ezS6 (fun d4x0 => _e 6 p1 p2 p8 p13 p19 p20 p21 p23a p24 q1a q3 d0x0 d1x0 d4x0 bad) (fun d4x0 => _e 7 p2 p8 p13 p18 p19 p21 p23a p24 p25 q0a q1a d0x0 d1x0 d4x0 bad)) (fun d3x0 => _e 8 p1 p2 p8 p11 p13 p17 p19 p20 p21 p23a p24 q1a q3 d3x0 bad)) (fun d2x0 => _e 9 p1 p2 p8 p13 p17 p18 p21 p23a p24 q1a q3 d0x0 d1x0 d2x0 bad)))
+  .have q0:0 <= i-1:=by clear * - cas three base hg;omega
+   have q0a:0 <= -i+1:=by clear * - cas three base hg;omega
+   have q1:0 <= v:=by clear * - cas three base hg;omega
+   have q1a:0 <= -v:=by clear * - cas three base hg;omega
+   have q2:0 <= e:=by clear * - cas three base hg;omega
+   have q2a:0 <= -e:=by clear * - cas three base hg;omega
+   have q3:0 <= b:=by clear * - cas three base hg;omega
+   have q3a:0 <= -b:=by clear * - cas three base hg;omega
+   have q4:0 <= k+w+1:=by clear * - cas three base hg;omega
+   exact _e 10 p6 p10 p13 p17 p18 p19 p21 p23a p24 p26 q0 q1a q2a q3a bad
+  .have q0:0 <= i-1:=by clear * - cas three base hg;omega
+   have q0a:0 <= -i+1:=by clear * - cas three base hg;omega
+   have q1:0 <= v:=by clear * - cas three base hg;omega
+   have q1a:0 <= -v:=by clear * - cas three base hg;omega
+   have q2:0 <= e:=by clear * - cas three base hg;omega
+   have q2a:0 <= -e:=by clear * - cas three base hg;omega
+   have q3:0 <= b-1:=by clear * - cas three base hg;omega
+   have q3a:0 <= -b+1:=by clear * - cas three base hg;omega
+   have q4:0 <= k+w+1:=by clear * - cas three base hg;omega
+   exact _e 11 p6 p11 p13 p17 p18 p19 p21 p23a p24 p26 q0 q1a q2a q3a bad
+  .have q0:0 <= i:=by clear * - cas three base hg;omega
+   have q0a:0 <= -i:=by clear * - cas three base hg;omega
+   have q1:0 <= v-1:=by clear * - cas three base hg;omega
+   have q1a:0 <= -v+1:=by clear * - cas three base hg;omega
+   have q2:0 <= e:=by clear * - cas three base hg;omega
+   have q2a:0 <= -e:=by clear * - cas three base hg;omega
+   have q3:0 <= a-1:=by clear * - cas three base hg;omega
+   have q3a:0 <= -a+1:=by clear * - cas three base hg;omega
+   have q4:0 <= 2*k-w-4:=by clear * - cas three base hg;omega
+   have q5:0 <= r-1:=by clear * - cas three base hg;omega
+   have q6:0 <= r-2:=by clear * - cas three base hg;omega
+   have q7:0 <= -w:=by clear * - cas three base hg;omega
+   have q8:0 <= k+w:=by clear * - cas three base hg;omega
+   exact Or.elim ezS1 (fun d0x0 => _e 12 p1 p2 p11 p13 p16 p19 p23a p24 q1a q2a q6 q7 d0x0 bad) (fun d0x0 => _e 13 p21 q3a d0x0)
+ .have p23:0 <= G-32:=by clear * - hG hj hv hh h fst;omega
+  have p24:0 <= -e+j:=by clear * - hG hj hv hh h fst;omega
+  have p24a:0 <= e-j:=by clear * - hG hj hv hh h fst;omega
+  have p25:0 <= -i-v+e:=by clear * - hG hj hv hh h fst;omega
+  have p26:0 <= -r+f+2*t+2:=by clear * - hG hj hv hh h fst;omega
+  have p28:0 <= i+r-w:=by clear * - hG hj hv hh h fst;omega
+  have cs:(0 <= i /\ 0 <= -i /\ 0 <= v /\ 0 <= -v /\ 0 <= e /\ 0 <= -e) \/ (0 <= i /\ 0 <= -i /\ 0 <= v /\ 0 <= -v /\ 0 <= e-1 /\ 0 <= -e+1) \/ (0 <= i-1 /\ 0 <= -i+1 /\ 0 <= v /\ 0 <= -v /\ 0 <= e-1 /\ 0 <= -e+1 /\ 0 <= b /\ 0 <= -b) \/ (0 <= i-1 /\ 0 <= -i+1 /\ 0 <= v /\ 0 <= -v /\ 0 <= e-1 /\ 0 <= -e+1 /\ 0 <= b-1 /\ 0 <= -b+1) \/ (0 <= i /\ 0 <= -i /\ 0 <= v-1 /\ 0 <= -v+1 /\ 0 <= e-1 /\ 0 <= -e+1):=by
    clear * - base hG hj hv hh
    by_cases hi:i=1
-   ·by_cases hb:b=1
-    ·right; right; right; left; omega
-    ·right; right; left; omega
+   .by_cases hb:b=1
+    .right; right; right; left; omega
+    .right; right; left; omega
    by_cases hvv:v=1
-   ·right; right; right; right; omega
+   .right; right; right; right; omega
    by_cases he:e=1
-   ·right; left; omega
-   ·left; omega
+   .right; left; omega
+   .left; omega
   rcases cs with cas|cas|cas|cas|cas
-  ·have q0:0 ≤ i:=by clear * - cas three base hG hj hv hh;omega
-   have q0a:0 ≤ -i:=by clear * - cas three base hG hj hv hh;omega
-   have q1:0 ≤ v:=by clear * - cas three base hG hj hv hh;omega
-   have q1a:0 ≤ -v:=by clear * - cas three base hG hj hv hh;omega
-   have q2:0 ≤ e:=by clear * - cas three base hG hj hv hh;omega
-   have q2a:0 ≤ -e:=by clear * - cas three base hG hj hv hh;omega
-   exact Or.elim ezS7 (fun d0x0 => Or.elim ezS1 (fun d1x0 => Or.elim ezS8 (fun d2x0 => Or.elim ezS2 (fun d3x0 => Or.elim ezS6 (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk0 14 p9 p20 p23 p28 q0a q2a d2x0 d3x0 d4x0) (fun d4x0 => Or.elim ezS9 (fun d5x0 => Or.elim ezS0 (fun d6x0 => Or.elim ezS10 (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk0 15 p1 p2 p3 p9 p11 p15 p20 p23 p24 q2a d1x0 d3x0 d6x0 d7x0 bad) (fun d7x0 => Or.elim ezS11 (fun d8x0 => Or.elim ezS12 (fun d9x0 => ezUse i b v k r e w a c j G f t u ezOk0 16 p1 p2 p9 p11 p13 p16 p20 p24 q1a d1x0 d3x0 d4x0 d7x0 d9x0 bad) (fun d9x0 => ezUse i b v k r e w a c j G f t u ezOk0 17 p1 p2 p3 p9 p11 p15 p16 p20 p24 d1x0 d3x0 d6x0 d7x0 d9x0 bad)) (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk0 18 p1 p2 p3 p11 p15 p20 p23 p24 q2a d1x0 d2x0 d3x0 d6x0 d8x0 bad))) (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk0 19 p1 p2 p9 p15 p20 p23 p24 p28 q1a q2a d1x0 d3x0 d5x0 d6x0 bad)) (fun d5x0 => Or.elim ezS0 (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk0 20 p1 p2 p9 p11 p15 p16 p20 p23 p24 q1a d1x0 d3x0 d5x0 d6x0 bad) (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk0 21 p1 p2 p9 p15 p16 p20 p24 p26 p28 q1a d1x0 d3x0 d5x0 d6x0 bad)))) (fun d3x0 => Or.elim ezS13 (fun d4x0 => Or.elim ezS14 (fun d5x0 => Or.elim ezS6 (fun d6x0 => Or.elim ezS0 (fun d7x0 => Or.elim ezS15 (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk0 22 p1 p2 p7 p9 p11 p15 p17 p20 p23 p24 q1a d1x0 d7x0 d8x0 bad) (fun d8x0 => Or.elim ezS11 (fun d9x0 => Or.elim ezS12 (fun d10x0 => ezUse i b v k r e w a c j G f t u ezOk0 23 p1 p2 p7 p9 p11 p15 p17 p20 p24 q1a d1x0 d3x0 d8x0 d10x0 bad) (fun d10x0 => ezUse i b v k r e w a c j G f t u ezOk0 24 p1 p2 p3 p7 p9 p11 p15 p20 p24 d1x0 d6x0 d7x0 d8x0 d10x0 bad)) (fun d9x0 => ezUse i b v k r e w a c j G f t u ezOk0 25 p1 p2 p7 p11 p15 p17 p20 p23 p24 q1a d1x0 d3x0 d7x0 d9x0 bad))) (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk0 26 p1 p2 p9 p15 p20 p23 p24 p28 q1a q2a d1x0 d5x0 d6x0 d7x0 bad)) (fun d6x0 => Or.elim ezS0 (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk0 27 p1 p2 p7 p9 p11 p15 p20 p23 p24 q1a d1x0 d3x0 d6x0 d7x0 bad) (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk0 28 p1 p2 p7 p9 p15 p20 p23 p24 p26 p28 q1a d1x0 d3x0 d7x0 bad))) (fun d5x0 => Or.elim ezS6 (fun d6x0 => Or.elim ezS0 (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk0 29 p1 p2 p7 p9 p11 p15 p17 p20 p23 p24 q1a d1x0 d5x0 d7x0 bad) (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk0 30 p1 p2 p9 p15 p20 p23 p24 p28 q1a q2a d1x0 d4x0 d6x0 d7x0 bad)) (fun d6x0 => Or.elim ezS0 (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk0 31 p1 p2 p7 p9 p11 p15 p20 p23 p24 q1a d1x0 d5x0 d6x0 d7x0 bad) (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk0 32 p1 p2 p7 p9 p15 p20 p23 p24 p26 p28 q1a d1x0 d5x0 d7x0 bad)))) (fun d4x0 => Or.elim ezS0 (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk0 33 p1 p2 p7 p9 p11 p15 p17 p20 p23 p24 q1a d1x0 d4x0 d5x0 bad) (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk0 34 p1 p2 p7 p9 p15 p20 p23 p24 p26 p28 q1a d1x0 d4x0 d5x0 bad)))) (fun d2x0 => Or.elim ezS16 (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk0 35 p1 p2 p6 p7 p10 p13 p16 p24 p28 q1a d1x0 d2x0 d3x0 bad) (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk0 36 p1 p2 p7 p9 p11 p15 p16 p20 p24 p28 q1a d1x0 d2x0 d3x0 bad))) (fun d1x0 => Or.elim ezS2 (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk0 37 p18 p21 q0a q2a d1x0 d2x0) (fun d2x0 => Or.elim ezS0 (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk0 38 p1 p2 p7 p11 p15 p17 p20 p21 p23 p24 q1a d1x0 d2x0 d3x0 bad) (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk0 39 p1 p2 p7 p15 p18 p20 p21 p23 p24 p26 p28 q1a d2x0 d3x0 bad)))) (fun d0x0 => Or.elim ezS0 (fun d1x0 => ezUse i b v k r e w a c j G f t u ezOk0 40 p1 p2 p7 p9 p11 p15 p17 p20 p21 p23 p24 q1a d0x0 d1x0 bad) (fun d1x0 => ezUse i b v k r e w a c j G f t u ezOk0 41 p1 p2 p7 p11 p15 p20 p21 p23 p24 p26 p28 q1a d0x0 d1x0 bad))
-  ·have q0:0 ≤ i:=by clear * - cas three base hG hj hv hh;omega
-   have q0a:0 ≤ -i:=by clear * - cas three base hG hj hv hh;omega
-   have q1:0 ≤ v:=by clear * - cas three base hG hj hv hh;omega
-   have q1a:0 ≤ -v:=by clear * - cas three base hG hj hv hh;omega
-   have q2:0 ≤ e-1:=by clear * - cas three base hG hj hv hh;omega
-   have q2a:0 ≤ -e+1:=by clear * - cas three base hG hj hv hh;omega
-   exact Or.elim ezS17 (fun d0x0 => Or.elim ezS0 (fun d1x0 => Or.elim ezS3 (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk0 42 p8 p16 q0a d2x0) (fun d2x0 => Or.elim ezS10 (fun d3x0 => Or.elim ezS2 (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk0 43 p1 p2 p3 p8 p9 p11 p15 p20 p21 p23 p24 d1x0 d3x0 d4x0 bad) (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk0 44 p1 p2 p9 p11 p15 p17 p20 p21 p23 p24 q1a q2 d1x0 d4x0 bad)) (fun d3x0 => Or.elim ezS1 (fun d4x0 => Or.elim ezS16 (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk0 45 p1 p2 p11 p13 p17 p24 q1a q2 d1x0 d2x0 d3x0 d4x0 d5x0 bad) (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk0 46 p1 p2 p9 p11 p15 p17 p20 p24 q1a q2 d1x0 d2x0 d4x0 d5x0 bad)) (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk0 47 p1 p2 p11 p15 p17 p20 p21 p23 p24 q1a q2 d1x0 d2x0 d4x0 bad)))) (fun d1x0 => ezUse i b v k r e w a c j G f t u ezOk0 48 p1 p2 p15 p16 p18 p20 p21 p23 p24 p26 p28 q1a q2 d1x0 bad)) (fun d0x0 => Or.elim ezS0 (fun d1x0 => ezUse i b v k r e w a c j G f t u ezOk0 49 p1 p2 p9 p11 p15 p17 p20 p21 p23 p24 q1a q2 d0x0 d1x0 bad) (fun d1x0 => ezUse i b v k r e w a c j G f t u ezOk0 50 p1 p2 p11 p15 p20 p21 p23 p24 p26 p28 q1a q2 d0x0 d1x0 bad))
-  ·have q0:0 ≤ i-1:=by clear * - cas three base hG hj hv hh;omega
-   have q0a:0 ≤ -i+1:=by clear * - cas three base hG hj hv hh;omega
-   have q1:0 ≤ v:=by clear * - cas three base hG hj hv hh;omega
-   have q1a:0 ≤ -v:=by clear * - cas three base hG hj hv hh;omega
-   have q2:0 ≤ e-1:=by clear * - cas three base hG hj hv hh;omega
-   have q2a:0 ≤ -e+1:=by clear * - cas three base hG hj hv hh;omega
-   have q3:0 ≤ b:=by clear * - cas three base hG hj hv hh;omega
-   have q3a:0 ≤ -b:=by clear * - cas three base hG hj hv hh;omega
-   exact ezUse i b v k r e w a c j G f t u ezOk0 51 p9 p11 p15 p18 p20 p21 p23 p24 p26 p28 q0 q1a q2 q3a bad
-  ·have q0:0 ≤ i-1:=by clear * - cas three base hG hj hv hh;omega
-   have q0a:0 ≤ -i+1:=by clear * - cas three base hG hj hv hh;omega
-   have q1:0 ≤ v:=by clear * - cas three base hG hj hv hh;omega
-   have q1a:0 ≤ -v:=by clear * - cas three base hG hj hv hh;omega
-   have q2:0 ≤ e-1:=by clear * - cas three base hG hj hv hh;omega
-   have q2a:0 ≤ -e+1:=by clear * - cas three base hG hj hv hh;omega
-   have q3:0 ≤ b-1:=by clear * - cas three base hG hj hv hh;omega
-   have q3a:0 ≤ -b+1:=by clear * - cas three base hG hj hv hh;omega
-   exact Or.elim ezS3 (fun d0x0 => Or.elim ezS6 (fun d1x0 => ezUse i b v k r e w a c j G f t u ezOk0 52 p6 p8 d0x0 d1x0) (fun d1x0 => Or.elim ezS0 (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk0 53 p9 p11 p15 p16 p20 p21 p23 p24 q0 q1a q2 q3a d1x0 d2x0 bad) (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk0 54 p15 p16 p18 p20 p21 p23 p24 p26 p28 q0 q1a q2 q3a d2x0 bad))) (fun d0x0 => Or.elim ezS18 (fun d1x0 => Or.elim ezS19 (fun d2x0 => Or.elim ezS0 (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk0 55 p9 p11 p15 p17 p20 p21 p23 p24 q0 q1a q2 q3a d0x0 d3x0 bad) (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk0 56 p15 p18 p20 p21 p23 p24 p26 p28 q0 q1a q2 q3a d0x0 d3x0 bad)) (fun d2x0 => Or.elim ezS0 (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk0 57 p9 p11 p15 p17 p20 p21 p23 p24 q0 q1a q2 q3a d2x0 d3x0 bad) (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk0 58 p11 p15 p20 p21 p23 p24 p26 p28 q0 q1a q2 q3a d2x0 d3x0 bad))) (fun d1x0 => Or.elim ezS0 (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk0 59 p9 p11 p15 p17 p20 p21 p23 p24 q0 q1a q2 q3a d1x0 d2x0 bad) (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk0 60 p11 p15 p20 p21 p23 p24 p26 p28 q0 q1a q2 q3a d1x0 d2x0 bad)))
-  ·have q0:0 ≤ i:=by clear * - cas three base hG hj hv hh;omega
-   have q0a:0 ≤ -i:=by clear * - cas three base hG hj hv hh;omega
-   have q1:0 ≤ v-1:=by clear * - cas three base hG hj hv hh;omega
-   have q1a:0 ≤ -v+1:=by clear * - cas three base hG hj hv hh;omega
-   have q2:0 ≤ e-1:=by clear * - cas three base hG hj hv hh;omega
-   have q2a:0 ≤ -e+1:=by clear * - cas three base hG hj hv hh;omega
-   have q3:0 ≤ a-1:=by clear * - cas three base hG hj hv hh;omega
-   have q3a:0 ≤ -a+1:=by clear * - cas three base hG hj hv hh;omega
-   have q4:0 ≤ 2*k-w-4:=by clear * - cas three base hG hj hv hh;omega
-   have q5:0 ≤ r-1:=by clear * - cas three base hG hj hv hh;omega
-   exact Or.elim ezS17 (fun d0x0 => Or.elim ezS0 (fun d1x0 => Or.elim ezS8 (fun d2x0 => Or.elim ezS2 (fun d3x0 => Or.elim ezS20 (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk0 61 p8 p20 p23 q3 q4 d1x0 d2x0 d3x0 d4x0) (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk0 62 p1 p2 p11 p15 p20 p21 p23 p24 q1a q2 q3 d1x0 d2x0 d4x0 bad)) (fun d3x0 => Or.elim ezS10 (fun d4x0 => Or.elim ezS21 (fun d5x0 => Or.elim ezS6 (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk0 63 p8 p20 p23 q3 q4 d1x0 d4x0 d5x0 d6x0) (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk0 64 p1 p2 p11 p15 p20 p21 p23 p24 q1a q2 q3 d1x0 d3x0 d6x0 bad)) (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk0 65 p1 p2 p11 p15 p17 p20 p21 p23 p24 q1a q2 q3 d1x0 d5x0 bad)) (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk0 66 p1 p2 p11 p15 p17 p20 p21 p24 q1a q2 q3a d1x0 d3x0 d4x0 bad))) (fun d2x0 => Or.elim ezS3 (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk0 67 p8 p18 q0a q3 d3x0) (fun d3x0 => Or.elim ezS16 (fun d4x0 => Or.elim ezS1 (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk0 68 p1 p2 p11 p13 p24 q1a q2 q5 d1x0 d2x0 d3x0 d4x0 d5x0 bad) (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk0 69 p21 q3a d5x0)) (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk0 70 p1 p2 p11 p15 p17 p20 p21 p24 q1a q2 q3 d1x0 d3x0 d4x0 bad)))) (fun d1x0 => Or.elim ezS1 (fun d2x0 => Or.elim ezS3 (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk0 71 p8 p18 q0a q3 d3x0) (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk0 72 p1 p2 p15 p20 p23 p24 p26 p28 q1a q2 q3 d1x0 d2x0 d3x0 bad)) (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk0 73 p21 q3a d2x0))) (fun d0x0 => Or.elim ezS0 (fun d1x0 => ezUse i b v k r e w a c j G f t u ezOk0 74 p1 p2 p11 p15 p17 p20 p21 p23 p24 q1a q2 q3 d0x0 d1x0 bad) (fun d1x0 => ezUse i b v k r e w a c j G f t u ezOk0 75 p1 p2 p15 p19 p20 p21 p24 p26 p28 q1a q2 q3a d0x0 d1x0 bad))
- ·have p23:0 ≤ G-32:=by clear * - hG hj hv hh h fst;omega
-  have p24:0 ≤ -e+j:=by clear * - hG hj hv hh h fst;omega
-  have p24a:0 ≤ e-j:=by clear * - hG hj hv hh h fst;omega
-  have p25:0 ≤ -i-v+e:=by clear * - hG hj hv hh h fst;omega
-  have p26:0 ≤ -r+f+2*t+2:=by clear * - hG hj hv hh h fst;omega
-  have p28:0 ≤ -i-r+w-1:=by clear * - hG hj hv hh h fst;omega
-  have p29:0 ≤ r+w-a-2*G:=by clear * - hG hj hv hh h fst;omega
-  have p29a:0 ≤ -r-w+a+2*G:=by clear * - hG hj hv hh h fst;omega
-  have p30:0 ≤ i-4*v+2*r-w:=by clear * - hG hj hv hh h fst;omega
-  have p31:0 ≤ 5*i+4*r-2*e-5*w+4*G+2:=by clear * - hG hj hv hh h fst;omega
-  have cs:(0 ≤ i ∧ 0 ≤ -i ∧ 0 ≤ v ∧ 0 ≤ -v ∧ 0 ≤ e ∧ 0 ≤ -e) ∨ (0 ≤ i ∧ 0 ≤ -i ∧ 0 ≤ v ∧ 0 ≤ -v ∧ 0 ≤ e-1 ∧ 0 ≤ -e+1) ∨ (0 ≤ i-1 ∧ 0 ≤ -i+1 ∧ 0 ≤ v ∧ 0 ≤ -v ∧ 0 ≤ e-1 ∧ 0 ≤ -e+1 ∧ 0 ≤ b ∧ 0 ≤ -b) ∨ (0 ≤ i-1 ∧ 0 ≤ -i+1 ∧ 0 ≤ v ∧ 0 ≤ -v ∧ 0 ≤ e-1 ∧ 0 ≤ -e+1 ∧ 0 ≤ b-1 ∧ 0 ≤ -b+1) ∨ (0 ≤ i ∧ 0 ≤ -i ∧ 0 ≤ v-1 ∧ 0 ≤ -v+1 ∧ 0 ≤ e-1 ∧ 0 ≤ -e+1):=by
+  .have q0:0 <= i:=by clear * - cas three base hG hj hv hh;omega
+   have q0a:0 <= -i:=by clear * - cas three base hG hj hv hh;omega
+   have q1:0 <= v:=by clear * - cas three base hG hj hv hh;omega
+   have q1a:0 <= -v:=by clear * - cas three base hG hj hv hh;omega
+   have q2:0 <= e:=by clear * - cas three base hG hj hv hh;omega
+   have q2a:0 <= -e:=by clear * - cas three base hG hj hv hh;omega
+   exact Or.elim ezS7 (fun d0x0 => Or.elim ezS1 (fun d1x0 => Or.elim ezS8 (fun d2x0 => Or.elim ezS2 (fun d3x0 => Or.elim ezS6 (fun d4x0 => _e 14 p9 p20 p23 p28 q0a q2a d2x0 d3x0 d4x0) (fun d4x0 => Or.elim ezS9 (fun d5x0 => Or.elim ezS0 (fun d6x0 => Or.elim ezS10 (fun d7x0 => _e 15 p1 p2 p3 p9 p11 p15 p20 p23 p24 q2a d1x0 d3x0 d6x0 d7x0 bad) (fun d7x0 => Or.elim ezS11 (fun d8x0 => Or.elim ezS12 (fun d9x0 => _e 16 p1 p2 p9 p11 p13 p16 p20 p24 q1a d1x0 d3x0 d4x0 d7x0 d9x0 bad) (fun d9x0 => _e 17 p1 p2 p3 p9 p11 p15 p16 p20 p24 d1x0 d3x0 d6x0 d7x0 d9x0 bad)) (fun d8x0 => _e 18 p1 p2 p3 p11 p15 p20 p23 p24 q2a d1x0 d2x0 d3x0 d6x0 d8x0 bad))) (fun d6x0 => _e 19 p1 p2 p9 p15 p20 p23 p24 p28 q1a q2a d1x0 d3x0 d5x0 d6x0 bad)) (fun d5x0 => Or.elim ezS0 (fun d6x0 => _e 20 p1 p2 p9 p11 p15 p16 p20 p23 p24 q1a d1x0 d3x0 d5x0 d6x0 bad) (fun d6x0 => _e 21 p1 p2 p9 p15 p16 p20 p24 p26 p28 q1a d1x0 d3x0 d5x0 d6x0 bad)))) (fun d3x0 => Or.elim ezS13 (fun d4x0 => Or.elim ezS14 (fun d5x0 => Or.elim ezS6 (fun d6x0 => Or.elim ezS0 (fun d7x0 => Or.elim ezS15 (fun d8x0 => _e 22 p1 p2 p7 p9 p11 p15 p17 p20 p23 p24 q1a d1x0 d7x0 d8x0 bad) (fun d8x0 => Or.elim ezS11 (fun d9x0 => Or.elim ezS12 (fun d10x0 => _e 23 p1 p2 p7 p9 p11 p15 p17 p20 p24 q1a d1x0 d3x0 d8x0 d10x0 bad) (fun d10x0 => _e 24 p1 p2 p3 p7 p9 p11 p15 p20 p24 d1x0 d6x0 d7x0 d8x0 d10x0 bad)) (fun d9x0 => _e 25 p1 p2 p7 p11 p15 p17 p20 p23 p24 q1a d1x0 d3x0 d7x0 d9x0 bad))) (fun d7x0 => _e 26 p1 p2 p9 p15 p20 p23 p24 p28 q1a q2a d1x0 d5x0 d6x0 d7x0 bad)) (fun d6x0 => Or.elim ezS0 (fun d7x0 => _e 27 p1 p2 p7 p9 p11 p15 p20 p23 p24 q1a d1x0 d3x0 d6x0 d7x0 bad) (fun d7x0 => _e 28 p1 p2 p7 p9 p15 p20 p23 p24 p26 p28 q1a d1x0 d3x0 d7x0 bad))) (fun d5x0 => Or.elim ezS6 (fun d6x0 => Or.elim ezS0 (fun d7x0 => _e 29 p1 p2 p7 p9 p11 p15 p17 p20 p23 p24 q1a d1x0 d5x0 d7x0 bad) (fun d7x0 => _e 30 p1 p2 p9 p15 p20 p23 p24 p28 q1a q2a d1x0 d4x0 d6x0 d7x0 bad)) (fun d6x0 => Or.elim ezS0 (fun d7x0 => _e 31 p1 p2 p7 p9 p11 p15 p20 p23 p24 q1a d1x0 d5x0 d6x0 d7x0 bad) (fun d7x0 => _e 32 p1 p2 p7 p9 p15 p20 p23 p24 p26 p28 q1a d1x0 d5x0 d7x0 bad)))) (fun d4x0 => Or.elim ezS0 (fun d5x0 => _e 33 p1 p2 p7 p9 p11 p15 p17 p20 p23 p24 q1a d1x0 d4x0 d5x0 bad) (fun d5x0 => _e 34 p1 p2 p7 p9 p15 p20 p23 p24 p26 p28 q1a d1x0 d4x0 d5x0 bad)))) (fun d2x0 => Or.elim ezS16 (fun d3x0 => _e 35 p1 p2 p6 p7 p10 p13 p16 p24 p28 q1a d1x0 d2x0 d3x0 bad) (fun d3x0 => _e 36 p1 p2 p7 p9 p11 p15 p16 p20 p24 p28 q1a d1x0 d2x0 d3x0 bad))) (fun d1x0 => Or.elim ezS2 (fun d2x0 => _e 1 p18 p21 q0a q2a d1x0 d2x0) (fun d2x0 => Or.elim ezS0 (fun d3x0 => _e 37 p1 p2 p7 p11 p15 p17 p20 p21 p23 p24 q1a d1x0 d2x0 d3x0 bad) (fun d3x0 => _e 38 p1 p2 p7 p15 p18 p20 p21 p23 p24 p26 p28 q1a d2x0 d3x0 bad)))) (fun d0x0 => Or.elim ezS0 (fun d1x0 => _e 39 p1 p2 p7 p9 p11 p15 p17 p20 p21 p23 p24 q1a d0x0 d1x0 bad) (fun d1x0 => _e 40 p1 p2 p7 p11 p15 p20 p21 p23 p24 p26 p28 q1a d0x0 d1x0 bad))
+  .have q0:0 <= i:=by clear * - cas three base hG hj hv hh;omega
+   have q0a:0 <= -i:=by clear * - cas three base hG hj hv hh;omega
+   have q1:0 <= v:=by clear * - cas three base hG hj hv hh;omega
+   have q1a:0 <= -v:=by clear * - cas three base hG hj hv hh;omega
+   have q2:0 <= e-1:=by clear * - cas three base hG hj hv hh;omega
+   have q2a:0 <= -e+1:=by clear * - cas three base hG hj hv hh;omega
+   exact Or.elim ezS17 (fun d0x0 => Or.elim ezS0 (fun d1x0 => Or.elim ezS3 (fun d2x0 => _e 4 p8 p16 q0a d2x0) (fun d2x0 => Or.elim ezS10 (fun d3x0 => Or.elim ezS2 (fun d4x0 => _e 41 p1 p2 p3 p8 p9 p11 p15 p20 p21 p23 p24 d1x0 d3x0 d4x0 bad) (fun d4x0 => _e 42 p1 p2 p9 p11 p15 p17 p20 p21 p23 p24 q1a q2 d1x0 d4x0 bad)) (fun d3x0 => Or.elim ezS1 (fun d4x0 => Or.elim ezS16 (fun d5x0 => _e 43 p1 p2 p11 p13 p17 p24 q1a q2 d1x0 d2x0 d3x0 d4x0 d5x0 bad) (fun d5x0 => _e 44 p1 p2 p9 p11 p15 p17 p20 p24 q1a q2 d1x0 d2x0 d4x0 d5x0 bad)) (fun d4x0 => _e 45 p1 p2 p11 p15 p17 p20 p21 p23 p24 q1a q2 d1x0 d2x0 d4x0 bad)))) (fun d1x0 => _e 46 p1 p2 p15 p16 p18 p20 p21 p23 p24 p26 p28 q1a q2 d1x0 bad)) (fun d0x0 => Or.elim ezS0 (fun d1x0 => _e 47 p1 p2 p9 p11 p15 p17 p20 p21 p23 p24 q1a q2 d0x0 d1x0 bad) (fun d1x0 => _e 48 p1 p2 p11 p15 p20 p21 p23 p24 p26 p28 q1a q2 d0x0 d1x0 bad))
+  .have q0:0 <= i-1:=by clear * - cas three base hG hj hv hh;omega
+   have q0a:0 <= -i+1:=by clear * - cas three base hG hj hv hh;omega
+   have q1:0 <= v:=by clear * - cas three base hG hj hv hh;omega
+   have q1a:0 <= -v:=by clear * - cas three base hG hj hv hh;omega
+   have q2:0 <= e-1:=by clear * - cas three base hG hj hv hh;omega
+   have q2a:0 <= -e+1:=by clear * - cas three base hG hj hv hh;omega
+   have q3:0 <= b:=by clear * - cas three base hG hj hv hh;omega
+   have q3a:0 <= -b:=by clear * - cas three base hG hj hv hh;omega
+   exact _e 49 p9 p11 p15 p18 p20 p21 p23 p24 p26 p28 q0 q1a q2 q3a bad
+  .have q0:0 <= i-1:=by clear * - cas three base hG hj hv hh;omega
+   have q0a:0 <= -i+1:=by clear * - cas three base hG hj hv hh;omega
+   have q1:0 <= v:=by clear * - cas three base hG hj hv hh;omega
+   have q1a:0 <= -v:=by clear * - cas three base hG hj hv hh;omega
+   have q2:0 <= e-1:=by clear * - cas three base hG hj hv hh;omega
+   have q2a:0 <= -e+1:=by clear * - cas three base hG hj hv hh;omega
+   have q3:0 <= b-1:=by clear * - cas three base hG hj hv hh;omega
+   have q3a:0 <= -b+1:=by clear * - cas three base hG hj hv hh;omega
+   exact Or.elim ezS3 (fun d0x0 => Or.elim ezS6 (fun d1x0 => _e 50 p6 p8 d0x0 d1x0) (fun d1x0 => Or.elim ezS0 (fun d2x0 => _e 51 p9 p11 p15 p16 p20 p21 p23 p24 q0 q1a q2 q3a d1x0 d2x0 bad) (fun d2x0 => _e 52 p15 p16 p18 p20 p21 p23 p24 p26 p28 q0 q1a q2 q3a d2x0 bad))) (fun d0x0 => Or.elim ezS18 (fun d1x0 => Or.elim ezS19 (fun d2x0 => Or.elim ezS0 (fun d3x0 => _e 53 p9 p11 p15 p17 p20 p21 p23 p24 q0 q1a q2 q3a d0x0 d3x0 bad) (fun d3x0 => _e 54 p15 p18 p20 p21 p23 p24 p26 p28 q0 q1a q2 q3a d0x0 d3x0 bad)) (fun d2x0 => Or.elim ezS0 (fun d3x0 => _e 55 p9 p11 p15 p17 p20 p21 p23 p24 q0 q1a q2 q3a d2x0 d3x0 bad) (fun d3x0 => _e 56 p11 p15 p20 p21 p23 p24 p26 p28 q0 q1a q2 q3a d2x0 d3x0 bad))) (fun d1x0 => Or.elim ezS0 (fun d2x0 => _e 57 p9 p11 p15 p17 p20 p21 p23 p24 q0 q1a q2 q3a d1x0 d2x0 bad) (fun d2x0 => _e 58 p11 p15 p20 p21 p23 p24 p26 p28 q0 q1a q2 q3a d1x0 d2x0 bad)))
+  .have q0:0 <= i:=by clear * - cas three base hG hj hv hh;omega
+   have q0a:0 <= -i:=by clear * - cas three base hG hj hv hh;omega
+   have q1:0 <= v-1:=by clear * - cas three base hG hj hv hh;omega
+   have q1a:0 <= -v+1:=by clear * - cas three base hG hj hv hh;omega
+   have q2:0 <= e-1:=by clear * - cas three base hG hj hv hh;omega
+   have q2a:0 <= -e+1:=by clear * - cas three base hG hj hv hh;omega
+   have q3:0 <= a-1:=by clear * - cas three base hG hj hv hh;omega
+   have q3a:0 <= -a+1:=by clear * - cas three base hG hj hv hh;omega
+   have q4:0 <= 2*k-w-4:=by clear * - cas three base hG hj hv hh;omega
+   have q5:0 <= r-1:=by clear * - cas three base hG hj hv hh;omega
+   exact Or.elim ezS17 (fun d0x0 => Or.elim ezS0 (fun d1x0 => Or.elim ezS8 (fun d2x0 => Or.elim ezS2 (fun d3x0 => Or.elim ezS20 (fun d4x0 => _e 59 p8 p20 p23 q3 q4 d1x0 d2x0 d3x0 d4x0) (fun d4x0 => _e 60 p1 p2 p11 p15 p20 p21 p23 p24 q1a q2 q3 d1x0 d2x0 d4x0 bad)) (fun d3x0 => Or.elim ezS10 (fun d4x0 => Or.elim ezS21 (fun d5x0 => Or.elim ezS6 (fun d6x0 => _e 61 p8 p20 p23 q3 q4 d1x0 d4x0 d5x0 d6x0) (fun d6x0 => _e 62 p1 p2 p11 p15 p20 p21 p23 p24 q1a q2 q3 d1x0 d3x0 d6x0 bad)) (fun d5x0 => _e 63 p1 p2 p11 p15 p17 p20 p21 p23 p24 q1a q2 q3 d1x0 d5x0 bad)) (fun d4x0 => _e 64 p1 p2 p11 p15 p17 p20 p21 p24 q1a q2 q3a d1x0 d3x0 d4x0 bad))) (fun d2x0 => Or.elim ezS3 (fun d3x0 => _e 65 p8 p18 q0a q3 d3x0) (fun d3x0 => Or.elim ezS16 (fun d4x0 => Or.elim ezS1 (fun d5x0 => _e 66 p1 p2 p11 p13 p24 q1a q2 q5 d1x0 d2x0 d3x0 d4x0 d5x0 bad) (fun d5x0 => _e 13 p21 q3a d5x0)) (fun d4x0 => _e 67 p1 p2 p11 p15 p17 p20 p21 p24 q1a q2 q3 d1x0 d3x0 d4x0 bad)))) (fun d1x0 => Or.elim ezS1 (fun d2x0 => Or.elim ezS3 (fun d3x0 => _e 65 p8 p18 q0a q3 d3x0) (fun d3x0 => _e 68 p1 p2 p15 p20 p23 p24 p26 p28 q1a q2 q3 d1x0 d2x0 d3x0 bad)) (fun d2x0 => _e 13 p21 q3a d2x0))) (fun d0x0 => Or.elim ezS0 (fun d1x0 => _e 69 p1 p2 p11 p15 p17 p20 p21 p23 p24 q1a q2 q3 d0x0 d1x0 bad) (fun d1x0 => _e 70 p1 p2 p15 p19 p20 p21 p24 p26 p28 q1a q2 q3a d0x0 d1x0 bad))
+ .have p23:0 <= G-32:=by clear * - hG hj hv hh h fst;omega
+  have p24:0 <= -e+j:=by clear * - hG hj hv hh h fst;omega
+  have p24a:0 <= e-j:=by clear * - hG hj hv hh h fst;omega
+  have p25:0 <= -i-v+e:=by clear * - hG hj hv hh h fst;omega
+  have p26:0 <= -r+f+2*t+2:=by clear * - hG hj hv hh h fst;omega
+  have p28:0 <= -i-r+w-1:=by clear * - hG hj hv hh h fst;omega
+  have p29:0 <= r+w-a-2*G:=by clear * - hG hj hv hh h fst;omega
+  have p29a:0 <= -r-w+a+2*G:=by clear * - hG hj hv hh h fst;omega
+  have p30:0 <= i-4*v+2*r-w:=by clear * - hG hj hv hh h fst;omega
+  have p31:0 <= 5*i+4*r-2*e-5*w+4*G+2:=by clear * - hG hj hv hh h fst;omega
+  have cs:(0 <= i /\ 0 <= -i /\ 0 <= v /\ 0 <= -v /\ 0 <= e /\ 0 <= -e) \/ (0 <= i /\ 0 <= -i /\ 0 <= v /\ 0 <= -v /\ 0 <= e-1 /\ 0 <= -e+1) \/ (0 <= i-1 /\ 0 <= -i+1 /\ 0 <= v /\ 0 <= -v /\ 0 <= e-1 /\ 0 <= -e+1 /\ 0 <= b /\ 0 <= -b) \/ (0 <= i-1 /\ 0 <= -i+1 /\ 0 <= v /\ 0 <= -v /\ 0 <= e-1 /\ 0 <= -e+1 /\ 0 <= b-1 /\ 0 <= -b+1) \/ (0 <= i /\ 0 <= -i /\ 0 <= v-1 /\ 0 <= -v+1 /\ 0 <= e-1 /\ 0 <= -e+1):=by
    clear * - base hG hj hv hh
    by_cases hi:i=1
-   ·by_cases hb:b=1
-    ·right; right; right; left; omega
-    ·right; right; left; omega
+   .by_cases hb:b=1
+    .right; right; right; left; omega
+    .right; right; left; omega
    by_cases hvv:v=1
-   ·right; right; right; right; omega
+   .right; right; right; right; omega
    by_cases he:e=1
-   ·right; left; omega
-   ·left; omega
+   .right; left; omega
+   .left; omega
   rcases cs with cas|cas|cas|cas|cas
-  ·have q0:0 ≤ i:=by clear * - cas three base hG hj hv hh;omega
-   have q0a:0 ≤ -i:=by clear * - cas three base hG hj hv hh;omega
-   have q1:0 ≤ v:=by clear * - cas three base hG hj hv hh;omega
-   have q1a:0 ≤ -v:=by clear * - cas three base hG hj hv hh;omega
-   have q2:0 ≤ e:=by clear * - cas three base hG hj hv hh;omega
-   have q2a:0 ≤ -e:=by clear * - cas three base hG hj hv hh;omega
-   exact Or.elim ezS22 (fun d0x0 => Or.elim ezS17 (fun d1x0 => Or.elim ezS18 (fun d2x0 => Or.elim ezS9 (fun d3x0 => Or.elim ezS2 (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk0 76 p9 p23 p29 p31 q0a q2a d3x0 d4x0) (fun d4x0 => Or.elim ezS23 (fun d5x0 => Or.elim ezS21 (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk0 77 p9 p23 p29 p31 q0a q2a d5x0 d6x0) (fun d6x0 => Or.elim ezS24 (fun d7x0 => Or.elim ezS14 (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk0 78 p9 p23 p29 p31 q0a q2a d7x0 d8x0) (fun d8x0 => Or.elim ezS25 (fun d9x0 => Or.elim ezS13 (fun d10x0 => ezUse i b v k r e w a c j G f t u ezOk0 79 p9 p23 p29 p31 q0a q2a d9x0 d10x0) (fun d10x0 => Or.elim ezS26 (fun d11x0 => Or.elim ezS19 (fun d12x0 => ezUse i b v k r e w a c j G f t u ezOk1 0 p9 p23 p29 p31 q0a q2a d11x0 d12x0) (fun d12x0 => Or.elim ezS27 (fun d13x0 => ezUse i b v k r e w a c j G f t u ezOk1 1 p9 p23 p29 p31 q0a q2a d2x0 d13x0) (fun d13x0 => Or.elim ezS28 (fun d14x0 => ezUse i b v k r e w a c j G f t u ezOk1 2 p1 p3 p9 p11 p23 p29 q0a q2a d2x0 d11x0 d14x0) (fun d14x0 => ezUse i b v k r e w a c j G f t u ezOk1 3 p1 p2 p3 p15 p21 p24 p26 p29 p30 p31 q2a d2x0 d11x0 d14x0 bad)))) (fun d11x0 => Or.elim ezS28 (fun d12x0 => ezUse i b v k r e w a c j G f t u ezOk1 4 p1 p3 p9 p11 p23 p29 q0a q2a d2x0 d9x0 d12x0) (fun d12x0 => Or.elim ezS16 (fun d13x0 => ezUse i b v k r e w a c j G f t u ezOk1 5 p1 p2 p7 p13 p21 p24 p26 p29 p31 q1a d10x0 d11x0 d12x0 d13x0 bad) (fun d13x0 => ezUse i b v k r e w a c j G f t u ezOk1 6 p9 p29 p31 q0a q2a d2x0 d9x0 d13x0))))) (fun d9x0 => Or.elim ezS28 (fun d10x0 => ezUse i b v k r e w a c j G f t u ezOk1 7 p1 p2 p7 p9 p11 p15 p21 p23 p24 p26 p29 q1a d7x0 d10x0 bad) (fun d10x0 => Or.elim ezS29 (fun d11x0 => ezUse i b v k r e w a c j G f t u ezOk1 8 p26 d9x0 d11x0) (fun d11x0 => Or.elim ezS16 (fun d12x0 => ezUse i b v k r e w a c j G f t u ezOk1 9 p1 p2 p7 p13 p21 p24 p29 p31 q1a d7x0 d8x0 d10x0 d11x0 d12x0 bad) (fun d12x0 => ezUse i b v k r e w a c j G f t u ezOk1 10 p9 p29 p31 q0a q2a d2x0 d7x0 d12x0)))))) (fun d7x0 => Or.elim ezS28 (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk1 11 p1 p2 p7 p9 p11 p15 p21 p23 p24 p26 p29 q1a d5x0 d8x0 bad) (fun d8x0 => Or.elim ezS16 (fun d9x0 => Or.elim ezS1 (fun d10x0 => ezUse i b v k r e w a c j G f t u ezOk1 12 p1 p2 p7 p13 p22 p24 p26 p29a q1a d6x0 d7x0 d8x0 d9x0 d10x0 bad) (fun d10x0 => Or.elim ezS14 (fun d11x0 => ezUse i b v k r e w a c j G f t u ezOk1 13 p21 p23 p29 p31 q0a q2a d5x0 d10x0 d11x0) (fun d11x0 => ezUse i b v k r e w a c j G f t u ezOk1 14 p1 p2 p7 p13 p21 p24 p26 p29 p31 q1a d7x0 d8x0 d9x0 d11x0 bad))) (fun d9x0 => ezUse i b v k r e w a c j G f t u ezOk1 15 p9 p29 p31 q0a q2a d2x0 d5x0 d9x0))))) (fun d5x0 => Or.elim ezS28 (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk1 16 p1 p2 p7 p9 p11 p15 p21 p23 p24 p26 p29 q1a d3x0 d6x0 bad) (fun d6x0 => Or.elim ezS16 (fun d7x0 => Or.elim ezS30 (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk1 17 p26 d5x0 d8x0) (fun d8x0 => Or.elim ezS1 (fun d9x0 => ezUse i b v k r e w a c j G f t u ezOk1 18 p1 p2 p7 p13 p22 p24 p29a q1a d4x0 d5x0 d6x0 d7x0 d8x0 d9x0 bad) (fun d9x0 => Or.elim ezS21 (fun d10x0 => ezUse i b v k r e w a c j G f t u ezOk1 19 p21 p23 p29 p31 q0a q2a d3x0 d9x0 d10x0) (fun d10x0 => ezUse i b v k r e w a c j G f t u ezOk1 20 p1 p2 p7 p13 p21 p24 p29 p31 q1a d3x0 d6x0 d7x0 d8x0 d10x0 bad)))) (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk1 21 p9 p29 p31 q0a q2a d2x0 d3x0 d7x0))))) (fun d3x0 => Or.elim ezS28 (fun d4x0 => Or.elim ezS31 (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk1 22 p1 p2 p7 p9 p11 p15 p21 p23 p24 p26 p29 q1a d4x0 d5x0 bad) (fun d5x0 => Or.elim ezS1 (fun d6x0 => Or.elim ezS11 (fun d7x0 => Or.elim ezS16 (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk1 23 p2 p7 p11 p13 p16 p24 p26 p29a q0a q1a d5x0 d6x0 d7x0 d8x0 bad) (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk1 24 p1 p3 p9 p11 p28 p29 q0a d4x0 d8x0)) (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk1 25 p1 p2 p7 p11 p15 p16 p23 p24 p26 p29 q1a d4x0 d6x0 d7x0 bad)) (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk1 26 p1 p2 p7 p11 p15 p18 p21 p23 p24 p26 p29 q1a d4x0 d6x0 bad))) (fun d4x0 => Or.elim ezS16 (fun d5x0 => Or.elim ezS1 (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk1 27 p2 p7 p13 p16 p22 p24 p26 p29a q0a q1a d3x0 d4x0 d5x0 d6x0 bad) (fun d6x0 => Or.elim ezS2 (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk1 28 p18 p21 q0a q2a d6x0 d7x0) (fun d7x0 => Or.elim ezS32 (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk1 29 p1 p2 p7 p13 p22 p24 p26 p29a q1a d3x0 d4x0 d5x0 d7x0 d8x0 bad) (fun d8x0 => Or.elim ezS21 (fun d9x0 => ezUse i b v k r e w a c j G f t u ezOk1 30 p18 p21 q0a q2a d8x0 d9x0) (fun d9x0 => ezUse i b v k r e w a c j G f t u ezOk1 31 p1 p2 p7 p13 p21 p24 p26 p29 p31 q1a d3x0 d4x0 d5x0 d9x0 bad))))) (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk1 32 p1 p2 p3 p7 p11 p15 p16 p18 p21 p24 p26 p29 p30 d5x0 bad)))) (fun d2x0 => Or.elim ezS33 (fun d3x0 => Or.elim ezS7 (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk1 33 p9 p23 p29 p31 q0a q2a d3x0 d4x0) (fun d4x0 => Or.elim ezS28 (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk1 34 p1 p3 p9 p11 p23 p29 q0a q2a d1x0 d3x0 d5x0) (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk1 35 p1 p2 p3 p15 p21 p24 p26 p29 p30 p31 q2a d1x0 d3x0 d5x0 bad))) (fun d3x0 => Or.elim ezS28 (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk1 36 p1 p2 p7 p9 p11 p15 p21 p23 p24 p26 p29 q1a d2x0 d4x0 bad) (fun d4x0 => Or.elim ezS16 (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk1 37 p1 p2 p7 p13 p21 p24 p26 p29 p31 q1a d2x0 d3x0 d4x0 d5x0 bad) (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk1 38 p1 p2 p7 p11 p15 p21 p24 p26 p29 p30 p31 q1a d2x0 d5x0 bad))))) (fun d1x0 => Or.elim ezS34 (fun d2x0 => Or.elim ezS35 (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk1 39 p9 p23 p29 p31 q0a q2a d2x0 d3x0) (fun d3x0 => Or.elim ezS20 (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk1 40 p9 p23 p29 p31 q0a q2a d0x0 d4x0) (fun d4x0 => Or.elim ezS28 (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk1 41 p1 p3 p9 p11 p23 p29 q0a q2a d0x0 d2x0 d5x0) (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk1 42 p1 p2 p3 p15 p21 p24 p26 p29 p30 p31 q2a d0x0 d2x0 d5x0 bad)))) (fun d2x0 => Or.elim ezS28 (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk1 43 p1 p2 p7 p9 p11 p15 p21 p23 p24 p26 p29 q1a d1x0 d3x0 bad) (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk1 44 p1 p2 p7 p11 p15 p21 p24 p26 p29 p30 p31 q1a d1x0 d3x0 bad)))) (fun d0x0 => ezUse i b v k r e w a c j G f t u ezOk1 45 p1 p2 p7 p11 p15 p19 p21 p23 p24 p26 p29 p31 q1a d0x0 bad)
-  ·have q0:0 ≤ i:=by clear * - cas three base hG hj hv hh;omega
-   have q0a:0 ≤ -i:=by clear * - cas three base hG hj hv hh;omega
-   have q1:0 ≤ v:=by clear * - cas three base hG hj hv hh;omega
-   have q1a:0 ≤ -v:=by clear * - cas three base hG hj hv hh;omega
-   have q2:0 ≤ e-1:=by clear * - cas three base hG hj hv hh;omega
-   have q2a:0 ≤ -e+1:=by clear * - cas three base hG hj hv hh;omega
-   exact Or.elim ezS17 (fun d0x0 => Or.elim ezS3 (fun d1x0 => ezUse i b v k r e w a c j G f t u ezOk1 46 p8 p16 q0a d1x0) (fun d1x0 => Or.elim ezS9 (fun d2x0 => Or.elim ezS2 (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk1 47 p8 p9 p23 p29 p31 q0a d2x0 d3x0) (fun d3x0 => Or.elim ezS23 (fun d4x0 => Or.elim ezS21 (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk1 48 p8 p9 p23 p29 p31 q0a d4x0 d5x0) (fun d5x0 => Or.elim ezS24 (fun d6x0 => Or.elim ezS14 (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk1 49 p8 p9 p23 p29 p31 q0a d6x0 d7x0) (fun d7x0 => Or.elim ezS25 (fun d8x0 => Or.elim ezS13 (fun d9x0 => ezUse i b v k r e w a c j G f t u ezOk1 50 p8 p9 p23 p29 p31 q0a d8x0 d9x0) (fun d9x0 => Or.elim ezS26 (fun d10x0 => Or.elim ezS19 (fun d11x0 => ezUse i b v k r e w a c j G f t u ezOk1 51 p8 p9 p23 p29 p31 q0a d10x0 d11x0) (fun d11x0 => Or.elim ezS27 (fun d12x0 => Or.elim ezS18 (fun d13x0 => ezUse i b v k r e w a c j G f t u ezOk1 52 p8 p9 p23 p29 p31 q0a d12x0 d13x0) (fun d13x0 => Or.elim ezS33 (fun d14x0 => Or.elim ezS7 (fun d15x0 => ezUse i b v k r e w a c j G f t u ezOk1 53 p8 p9 p23 p29 p31 q0a d14x0 d15x0) (fun d15x0 => Or.elim ezS36 (fun d16x0 => ezUse i b v k r e w a c j G f t u ezOk1 54 p8 p9 p23 p29 p31 q0a d0x0 d16x0) (fun d16x0 => Or.elim ezS28 (fun d17x0 => ezUse i b v k r e w a c j G f t u ezOk1 55 p1 p3 p8 p9 p11 p23 p29 q0a d0x0 d14x0 d17x0) (fun d17x0 => ezUse i b v k r e w a c j G f t u ezOk1 56 p1 p2 p3 p8 p15 p21 p24 p26 p29 p30 p31 d0x0 d14x0 d17x0 bad)))) (fun d14x0 => Or.elim ezS28 (fun d15x0 => ezUse i b v k r e w a c j G f t u ezOk1 57 p1 p3 p8 p9 p11 p23 p29 q0a d0x0 d12x0 d15x0) (fun d15x0 => ezUse i b v k r e w a c j G f t u ezOk1 58 p1 p2 p9 p11 p15 p21 p24 p26 p29 p31 q1a q2 d12x0 d15x0 bad)))) (fun d12x0 => Or.elim ezS28 (fun d13x0 => ezUse i b v k r e w a c j G f t u ezOk1 59 p1 p2 p9 p11 p15 p21 p23 p24 p26 p29 q1a q2 d10x0 d13x0 bad) (fun d13x0 => Or.elim ezS18 (fun d14x0 => ezUse i b v k r e w a c j G f t u ezOk1 60 p1 p2 p3 p8 p15 p21 p24 p26 p29 p30 p31 d10x0 d13x0 d14x0 bad) (fun d14x0 => ezUse i b v k r e w a c j G f t u ezOk1 61 p1 p2 p11 p15 p21 p24 p26 p29 p31 q1a q2 d12x0 d13x0 d14x0 bad))))) (fun d10x0 => Or.elim ezS28 (fun d11x0 => ezUse i b v k r e w a c j G f t u ezOk1 62 p1 p2 p9 p11 p15 p21 p23 p24 p26 p29 q1a q2 d8x0 d11x0 bad) (fun d11x0 => Or.elim ezS19 (fun d12x0 => Or.elim ezS16 (fun d13x0 => ezUse i b v k r e w a c j G f t u ezOk1 63 p1 p2 p13 p21 p24 p26 p29 p31 q1a q2 d9x0 d10x0 d11x0 d13x0 bad) (fun d13x0 => ezUse i b v k r e w a c j G f t u ezOk1 64 p8 p9 p29 p31 q0a d8x0 d12x0 d13x0)) (fun d12x0 => Or.elim ezS16 (fun d13x0 => ezUse i b v k r e w a c j G f t u ezOk1 65 p1 p2 p13 p21 p24 p26 p29 p31 q1a q2 d10x0 d11x0 d12x0 d13x0 bad) (fun d13x0 => ezUse i b v k r e w a c j G f t u ezOk1 66 p8 p9 p29 p31 q0a d0x0 d8x0 d13x0)))))) (fun d8x0 => Or.elim ezS28 (fun d9x0 => ezUse i b v k r e w a c j G f t u ezOk1 67 p1 p2 p9 p11 p15 p21 p23 p24 p26 p29 q1a q2 d6x0 d9x0 bad) (fun d9x0 => Or.elim ezS13 (fun d10x0 => Or.elim ezS16 (fun d11x0 => ezUse i b v k r e w a c j G f t u ezOk1 68 p1 p2 p13 p21 p24 p26 p29 p31 q1a q2 d7x0 d8x0 d9x0 d11x0 bad) (fun d11x0 => ezUse i b v k r e w a c j G f t u ezOk1 69 p8 p9 p29 p31 q0a d6x0 d10x0 d11x0)) (fun d10x0 => Or.elim ezS16 (fun d11x0 => ezUse i b v k r e w a c j G f t u ezOk1 70 p1 p2 p13 p21 p24 p26 p29 p31 q1a q2 d8x0 d9x0 d10x0 d11x0 bad) (fun d11x0 => ezUse i b v k r e w a c j G f t u ezOk1 71 p8 p9 p29 p31 q0a d0x0 d6x0 d11x0)))))) (fun d6x0 => Or.elim ezS28 (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk1 72 p1 p2 p9 p11 p15 p21 p23 p24 p26 p29 q1a q2 d4x0 d7x0 bad) (fun d7x0 => Or.elim ezS14 (fun d8x0 => Or.elim ezS16 (fun d9x0 => ezUse i b v k r e w a c j G f t u ezOk1 73 p1 p2 p13 p21 p24 p26 p29 p31 q1a q2 d5x0 d6x0 d7x0 d9x0 bad) (fun d9x0 => ezUse i b v k r e w a c j G f t u ezOk1 74 p8 p9 p29 p31 q0a d4x0 d8x0 d9x0)) (fun d8x0 => Or.elim ezS16 (fun d9x0 => ezUse i b v k r e w a c j G f t u ezOk1 75 p1 p2 p13 p21 p24 p26 p29 p31 q1a q2 d6x0 d7x0 d8x0 d9x0 bad) (fun d9x0 => ezUse i b v k r e w a c j G f t u ezOk1 76 p8 p9 p29 p31 q0a d0x0 d4x0 d9x0)))))) (fun d4x0 => Or.elim ezS28 (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk1 77 p1 p2 p9 p11 p15 p21 p23 p24 p26 p29 q1a q2 d2x0 d5x0 bad) (fun d5x0 => Or.elim ezS21 (fun d6x0 => Or.elim ezS30 (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk1 78 p26 d4x0 d7x0) (fun d7x0 => Or.elim ezS16 (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk1 79 p1 p2 p13 p21 p24 p29 p31 q1a q2 d2x0 d3x0 d5x0 d7x0 d8x0 bad) (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk2 0 p8 p9 p29 p31 q0a d2x0 d6x0 d8x0))) (fun d6x0 => Or.elim ezS37 (fun d7x0 => Or.elim ezS16 (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk2 1 p1 p2 p13 p21 p24 p26 p29 p31 q1a q2 d4x0 d5x0 d6x0 d8x0 bad) (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk2 2 p1 p3 p8 p9 p11 p29 q0a d0x0 d2x0 d7x0 d8x0)) (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk2 3 p1 p2 p9 p11 p15 p21 p24 p26 p29 p31 q1a q2 d2x0 d7x0 bad)))))) (fun d2x0 => Or.elim ezS28 (fun d3x0 => Or.elim ezS31 (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk2 4 p1 p2 p9 p11 p15 p21 p23 p24 p26 p29 q1a q2 d3x0 d4x0 bad) (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk2 5 p1 p2 p11 p15 p21 p23 p24 p26 p29 q1a q2 d1x0 d3x0 d4x0 bad)) (fun d3x0 => Or.elim ezS16 (fun d4x0 => Or.elim ezS38 (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk2 6 p1 p2 p13 p24 p26 p31 q1a q2 d1x0 d2x0 d3x0 d4x0 d5x0 bad) (fun d5x0 => Or.elim ezS2 (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk2 7 p8 p18 p21 q0a d5x0 d6x0) (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk2 8 p1 p2 p13 p21 p24 p26 p29 p31 q1a q2 d2x0 d3x0 d4x0 d6x0 bad))) (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk2 9 p1 p2 p11 p15 p21 p24 p26 p29 p30 p31 q1a q2 d1x0 d4x0 bad))))) (fun d0x0 => Or.elim ezS34 (fun d1x0 => Or.elim ezS35 (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk2 10 p8 p9 p23 p29 p31 q0a d1x0 d2x0) (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk2 11 p1 p2 p11 p15 p21 p23 p24 p26 p29 p30 p31 q1a q2 d2x0 bad)) (fun d1x0 => ezUse i b v k r e w a c j G f t u ezOk2 12 p1 p2 p11 p15 p21 p23 p24 p26 p29 p31 q1a q2 d0x0 d1x0 bad))
-  ·have q0:0 ≤ i-1:=by clear * - cas three base hG hj hv hh;omega
-   have q0a:0 ≤ -i+1:=by clear * - cas three base hG hj hv hh;omega
-   have q1:0 ≤ v:=by clear * - cas three base hG hj hv hh;omega
-   have q1a:0 ≤ -v:=by clear * - cas three base hG hj hv hh;omega
-   have q2:0 ≤ e-1:=by clear * - cas three base hG hj hv hh;omega
-   have q2a:0 ≤ -e+1:=by clear * - cas three base hG hj hv hh;omega
-   have q3:0 ≤ b:=by clear * - cas three base hG hj hv hh;omega
-   have q3a:0 ≤ -b:=by clear * - cas three base hG hj hv hh;omega
-   exact Or.elim ezS28 (fun d0x0 => ezUse i b v k r e w a c j G f t u ezOk2 13 p9 p11 p15 p18 p21 p23 p24 p26 p29 q0 q1a q2 q3a d0x0 bad) (fun d0x0 => ezUse i b v k r e w a c j G f t u ezOk2 14 p11 p15 p18 p21 p24 p26 p29 p30 p31 q0 q1a q2 q3a d0x0 bad)
-  ·have q0:0 ≤ i-1:=by clear * - cas three base hG hj hv hh;omega
-   have q0a:0 ≤ -i+1:=by clear * - cas three base hG hj hv hh;omega
-   have q1:0 ≤ v:=by clear * - cas three base hG hj hv hh;omega
-   have q1a:0 ≤ -v:=by clear * - cas three base hG hj hv hh;omega
-   have q2:0 ≤ e-1:=by clear * - cas three base hG hj hv hh;omega
-   have q2a:0 ≤ -e+1:=by clear * - cas three base hG hj hv hh;omega
-   have q3:0 ≤ b-1:=by clear * - cas three base hG hj hv hh;omega
-   have q3a:0 ≤ -b+1:=by clear * - cas three base hG hj hv hh;omega
-   exact Or.elim ezS28 (fun d0x0 => ezUse i b v k r e w a c j G f t u ezOk2 15 p9 p11 p15 p16 p21 p23 p24 p26 p29 q0 q1a q2 q3a d0x0 bad) (fun d0x0 => Or.elim ezS37 (fun d1x0 => Or.elim ezS3 (fun d2x0 => Or.elim ezS39 (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk2 16 p3 p8 p15 p18 p21 p24 p26 p29 p30 q0 q3a d0x0 d2x0 d3x0 bad) (fun d3x0 => Or.elim ezS16 (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk2 17 p13 p16 p18 p21 p24 p26 p29a q0 q1a q2 q3a d0x0 d3x0 d4x0 bad) (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk2 18 p9 p11 p15 p16 p21 p24 p26 p29 q0 q1a q2 q3a d1x0 d4x0 bad))) (fun d2x0 => Or.elim ezS39 (fun d3x0 => Or.elim ezS9 (fun d4x0 => Or.elim ezS2 (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk2 19 p3 p8 p15 p21 p23 p24 p26 p29 p30 q0 q3a d0x0 d4x0 d5x0 bad) (fun d5x0 => Or.elim ezS21 (fun d6x0 => Or.elim ezS16 (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk2 20 p13 p21 p24 p26 p29 p30 p31 q0 q1a q2 q3a d0x0 d5x0 d7x0 bad) (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk2 21 p8 p9 p10 p29 q0a d1x0 d4x0 d6x0 d7x0)) (fun d6x0 => Or.elim ezS23 (fun d7x0 => Or.elim ezS14 (fun d8x0 => Or.elim ezS16 (fun d9x0 => ezUse i b v k r e w a c j G f t u ezOk2 22 p13 p21 p24 p26 p29 p30 p31 q0 q1a q2 q3a d0x0 d6x0 d9x0 bad) (fun d9x0 => ezUse i b v k r e w a c j G f t u ezOk2 23 p8 p9 p10 p29 q0a d1x0 d7x0 d8x0 d9x0)) (fun d8x0 => Or.elim ezS24 (fun d9x0 => Or.elim ezS13 (fun d10x0 => Or.elim ezS16 (fun d11x0 => ezUse i b v k r e w a c j G f t u ezOk2 24 p13 p21 p24 p26 p29 p30 p31 q0 q1a q2 q3a d0x0 d8x0 d11x0 bad) (fun d11x0 => ezUse i b v k r e w a c j G f t u ezOk2 25 p8 p9 p10 p29 q0a d1x0 d9x0 d10x0 d11x0)) (fun d10x0 => Or.elim ezS25 (fun d11x0 => Or.elim ezS19 (fun d12x0 => ezUse i b v k r e w a c j G f t u ezOk2 26 p3 p8 p15 p21 p24 p26 p29 p30 p31 q0 q3a d0x0 d11x0 d12x0 bad) (fun d12x0 => Or.elim ezS26 (fun d13x0 => ezUse i b v k r e w a c j G f t u ezOk2 27 p11 p15 p21 p24 p26 p29 p30 p31 q0 q1a q2 q3a d0x0 d13x0 bad) (fun d13x0 => ezUse i b v k r e w a c j G f t u ezOk2 28 p11 p15 p21 p24 p26 p29 p31 q0 q1a q2 q3a d0x0 d12x0 d13x0 bad))) (fun d11x0 => Or.elim ezS16 (fun d12x0 => ezUse i b v k r e w a c j G f t u ezOk2 29 p13 p21 p24 p26 p29 p31 q0 q1a q2 q3a d0x0 d10x0 d11x0 d12x0 bad) (fun d12x0 => ezUse i b v k r e w a c j G f t u ezOk2 30 p9 p11 p15 p21 p24 p26 p29 q0 q1a q2 q3a d1x0 d9x0 d12x0 bad)))) (fun d9x0 => Or.elim ezS16 (fun d10x0 => ezUse i b v k r e w a c j G f t u ezOk2 31 p13 p21 p24 p26 p29 p31 q0 q1a q2 q3a d0x0 d8x0 d9x0 d10x0 bad) (fun d10x0 => ezUse i b v k r e w a c j G f t u ezOk2 32 p9 p11 p15 p21 p24 p26 p29 q0 q1a q2 q3a d1x0 d7x0 d10x0 bad)))) (fun d7x0 => Or.elim ezS16 (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk2 33 p13 p21 p24 p26 p29 p31 q0 q1a q2 q3a d0x0 d6x0 d7x0 d8x0 bad) (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk2 34 p9 p11 p15 p21 p24 p26 p29 q0 q1a q2 q3a d1x0 d4x0 d8x0 bad))))) (fun d4x0 => Or.elim ezS2 (fun d5x0 => Or.elim ezS16 (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk2 35 p13 p18 p21 p24 p26 p29a q0 q1a q2 q3a d0x0 d2x0 d4x0 d6x0 bad) (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk2 36 p8 p9 p10 p29 q0a d1x0 d3x0 d5x0 d6x0)) (fun d5x0 => Or.elim ezS40 (fun d6x0 => Or.elim ezS16 (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk2 37 p13 p22 p24 p26 p29a q0 q1a q2 q3a d0x0 d4x0 d5x0 d6x0 d7x0 bad) (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk2 38 p9 p11 p15 p21 p24 p26 p29 q0 q1a q2 q3a d1x0 d3x0 d7x0 bad)) (fun d6x0 => Or.elim ezS14 (fun d7x0 => Or.elim ezS16 (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk2 39 p13 p21 p24 p26 p29 p31 q0 q1a q2 q3a d0x0 d3x0 d6x0 d8x0 bad) (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk2 40 p8 p9 p10 p29 q0a d1x0 d3x0 d7x0 d8x0)) (fun d7x0 => Or.elim ezS16 (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk2 41 p13 p21 p24 p26 p29 p31 q0 q1a q2 q3a d0x0 d4x0 d7x0 d8x0 bad) (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk2 42 p11 p15 p21 p24 p26 p29 q0 q1a q2 q3a d1x0 d3x0 d6x0 d8x0 bad)))))) (fun d3x0 => Or.elim ezS16 (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk2 43 p13 p18 p21 p24 p26 p29a q0 q1a q2 q3a d0x0 d2x0 d3x0 d4x0 bad) (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk2 44 p9 p11 p15 p21 p24 p26 p29 q0 q1a q2 q3a d1x0 d2x0 d4x0 bad)))) (fun d1x0 => ezUse i b v k r e w a c j G f t u ezOk2 45 p11 p15 p18 p21 p24 p26 p29 p30 p31 q0 q1a q2 q3a d1x0 bad))
-  ·have q0:0 ≤ i:=by clear * - cas three base hG hj hv hh;omega
-   have q0a:0 ≤ -i:=by clear * - cas three base hG hj hv hh;omega
-   have q1:0 ≤ v-1:=by clear * - cas three base hG hj hv hh;omega
-   have q1a:0 ≤ -v+1:=by clear * - cas three base hG hj hv hh;omega
-   have q2:0 ≤ e-1:=by clear * - cas three base hG hj hv hh;omega
-   have q2a:0 ≤ -e+1:=by clear * - cas three base hG hj hv hh;omega
-   have q3:0 ≤ a-1:=by clear * - cas three base hG hj hv hh;omega
-   have q3a:0 ≤ -a+1:=by clear * - cas three base hG hj hv hh;omega
-   have q4:0 ≤ 2*k-w-4:=by clear * - cas three base hG hj hv hh;omega
-   have q5:0 ≤ r-1:=by clear * - cas three base hG hj hv hh;omega
-   exact Or.elim ezS7 (fun d0x0 => Or.elim ezS3 (fun d1x0 => ezUse i b v k r e w a c j G f t u ezOk2 46 p8 p18 q0a q3 d1x0) (fun d1x0 => Or.elim ezS28 (fun d2x0 => Or.elim ezS1 (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk2 47 p1 p2 p11 p15 p23 p24 p26 p29 q1a q2 q3 d1x0 d2x0 d3x0 bad) (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk2 48 p21 q3a d3x0)) (fun d2x0 => Or.elim ezS31 (fun d3x0 => Or.elim ezS16 (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk2 49 p1 p2 p13 p21 p24 p26 p29a p30 q1 q2 q3a d1x0 d2x0 d4x0 bad) (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk2 50 p8 p29 p31 q0a q3 d0x0 d3x0 d4x0)) (fun d3x0 => Or.elim ezS16 (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk2 51 p1 p2 p13 p21 p24 p26 p29a q1a q2 q3a d1x0 d2x0 d3x0 d4x0 bad) (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk2 52 p1 p2 p11 p15 p21 p24 p26 p29 p30 q1 q2 q3a d1x0 d4x0 bad))))) (fun d0x0 => Or.elim ezS28 (fun d1x0 => ezUse i b v k r e w a c j G f t u ezOk2 53 p1 p2 p11 p15 p21 p23 p24 p26 p29 q1a q2 q3 d0x0 d1x0 bad) (fun d1x0 => ezUse i b v k r e w a c j G f t u ezOk2 54 p1 p2 p11 p15 p21 p24 p26 p29 p30 q1 q2 q3a d0x0 d1x0 bad))
+  .have q0:0 <= i:=by clear * - cas three base hG hj hv hh;omega
+   have q0a:0 <= -i:=by clear * - cas three base hG hj hv hh;omega
+   have q1:0 <= v:=by clear * - cas three base hG hj hv hh;omega
+   have q1a:0 <= -v:=by clear * - cas three base hG hj hv hh;omega
+   have q2:0 <= e:=by clear * - cas three base hG hj hv hh;omega
+   have q2a:0 <= -e:=by clear * - cas three base hG hj hv hh;omega
+   exact Or.elim ezS22 (fun d0x0 => Or.elim ezS17 (fun d1x0 => Or.elim ezS18 (fun d2x0 => Or.elim ezS9 (fun d3x0 => Or.elim ezS2 (fun d4x0 => _e 71 p9 p23 p29 p31 q0a q2a d3x0 d4x0) (fun d4x0 => Or.elim ezS23 (fun d5x0 => Or.elim ezS21 (fun d6x0 => _e 72 p9 p23 p29 p31 q0a q2a d5x0 d6x0) (fun d6x0 => Or.elim ezS24 (fun d7x0 => Or.elim ezS14 (fun d8x0 => _e 73 p9 p23 p29 p31 q0a q2a d7x0 d8x0) (fun d8x0 => Or.elim ezS25 (fun d9x0 => Or.elim ezS13 (fun d10x0 => _e 74 p9 p23 p29 p31 q0a q2a d9x0 d10x0) (fun d10x0 => Or.elim ezS26 (fun d11x0 => Or.elim ezS19 (fun d12x0 => _e 75 p9 p23 p29 p31 q0a q2a d11x0 d12x0) (fun d12x0 => Or.elim ezS27 (fun d13x0 => _e 76 p9 p23 p29 p31 q0a q2a d2x0 d13x0) (fun d13x0 => Or.elim ezS28 (fun d14x0 => _e 77 p1 p3 p9 p11 p23 p29 q0a q2a d2x0 d11x0 d14x0) (fun d14x0 => _e 78 p1 p2 p3 p15 p21 p24 p26 p29 p30 p31 q2a d2x0 d11x0 d14x0 bad)))) (fun d11x0 => Or.elim ezS28 (fun d12x0 => _e 79 p1 p3 p9 p11 p23 p29 q0a q2a d2x0 d9x0 d12x0) (fun d12x0 => Or.elim ezS16 (fun d13x0 => _e 80 p1 p2 p7 p13 p21 p24 p26 p29 p31 q1a d10x0 d11x0 d12x0 d13x0 bad) (fun d13x0 => _e 81 p9 p29 p31 q0a q2a d2x0 d9x0 d13x0))))) (fun d9x0 => Or.elim ezS28 (fun d10x0 => _e 82 p1 p2 p7 p9 p11 p15 p21 p23 p24 p26 p29 q1a d7x0 d10x0 bad) (fun d10x0 => Or.elim ezS29 (fun d11x0 => _e 83 p26 d9x0 d11x0) (fun d11x0 => Or.elim ezS16 (fun d12x0 => _e 84 p1 p2 p7 p13 p21 p24 p29 p31 q1a d7x0 d8x0 d10x0 d11x0 d12x0 bad) (fun d12x0 => _e 85 p9 p29 p31 q0a q2a d2x0 d7x0 d12x0)))))) (fun d7x0 => Or.elim ezS28 (fun d8x0 => _e 86 p1 p2 p7 p9 p11 p15 p21 p23 p24 p26 p29 q1a d5x0 d8x0 bad) (fun d8x0 => Or.elim ezS16 (fun d9x0 => Or.elim ezS1 (fun d10x0 => _e 87 p1 p2 p7 p13 p22 p24 p26 p29a q1a d6x0 d7x0 d8x0 d9x0 d10x0 bad) (fun d10x0 => Or.elim ezS14 (fun d11x0 => _e 88 p21 p23 p29 p31 q0a q2a d5x0 d10x0 d11x0) (fun d11x0 => _e 89 p1 p2 p7 p13 p21 p24 p26 p29 p31 q1a d7x0 d8x0 d9x0 d11x0 bad))) (fun d9x0 => _e 90 p9 p29 p31 q0a q2a d2x0 d5x0 d9x0))))) (fun d5x0 => Or.elim ezS28 (fun d6x0 => _e 91 p1 p2 p7 p9 p11 p15 p21 p23 p24 p26 p29 q1a d3x0 d6x0 bad) (fun d6x0 => Or.elim ezS16 (fun d7x0 => Or.elim ezS30 (fun d8x0 => _e 92 p26 d5x0 d8x0) (fun d8x0 => Or.elim ezS1 (fun d9x0 => _e 93 p1 p2 p7 p13 p22 p24 p29a q1a d4x0 d5x0 d6x0 d7x0 d8x0 d9x0 bad) (fun d9x0 => Or.elim ezS21 (fun d10x0 => _e 94 p21 p23 p29 p31 q0a q2a d3x0 d9x0 d10x0) (fun d10x0 => _e 95 p1 p2 p7 p13 p21 p24 p29 p31 q1a d3x0 d6x0 d7x0 d8x0 d10x0 bad)))) (fun d7x0 => _e 96 p9 p29 p31 q0a q2a d2x0 d3x0 d7x0))))) (fun d3x0 => Or.elim ezS28 (fun d4x0 => Or.elim ezS31 (fun d5x0 => _e 97 p1 p2 p7 p9 p11 p15 p21 p23 p24 p26 p29 q1a d4x0 d5x0 bad) (fun d5x0 => Or.elim ezS1 (fun d6x0 => Or.elim ezS11 (fun d7x0 => Or.elim ezS16 (fun d8x0 => _e 98 p2 p7 p11 p13 p16 p24 p26 p29a q0a q1a d5x0 d6x0 d7x0 d8x0 bad) (fun d8x0 => _e 99 p1 p3 p9 p11 p28 p29 q0a d4x0 d8x0)) (fun d7x0 => _e 100 p1 p2 p7 p11 p15 p16 p23 p24 p26 p29 q1a d4x0 d6x0 d7x0 bad)) (fun d6x0 => _e 101 p1 p2 p7 p11 p15 p18 p21 p23 p24 p26 p29 q1a d4x0 d6x0 bad))) (fun d4x0 => Or.elim ezS16 (fun d5x0 => Or.elim ezS1 (fun d6x0 => _e 102 p2 p7 p13 p16 p22 p24 p26 p29a q0a q1a d3x0 d4x0 d5x0 d6x0 bad) (fun d6x0 => Or.elim ezS2 (fun d7x0 => _e 1 p18 p21 q0a q2a d6x0 d7x0) (fun d7x0 => Or.elim ezS32 (fun d8x0 => _e 103 p1 p2 p7 p13 p22 p24 p26 p29a q1a d3x0 d4x0 d5x0 d7x0 d8x0 bad) (fun d8x0 => Or.elim ezS21 (fun d9x0 => _e 104 p18 p21 q0a q2a d8x0 d9x0) (fun d9x0 => _e 105 p1 p2 p7 p13 p21 p24 p26 p29 p31 q1a d3x0 d4x0 d5x0 d9x0 bad))))) (fun d5x0 => _e 106 p1 p2 p3 p7 p11 p15 p16 p18 p21 p24 p26 p29 p30 d5x0 bad)))) (fun d2x0 => Or.elim ezS33 (fun d3x0 => Or.elim ezS7 (fun d4x0 => _e 107 p9 p23 p29 p31 q0a q2a d3x0 d4x0) (fun d4x0 => Or.elim ezS28 (fun d5x0 => _e 108 p1 p3 p9 p11 p23 p29 q0a q2a d1x0 d3x0 d5x0) (fun d5x0 => _e 109 p1 p2 p3 p15 p21 p24 p26 p29 p30 p31 q2a d1x0 d3x0 d5x0 bad))) (fun d3x0 => Or.elim ezS28 (fun d4x0 => _e 110 p1 p2 p7 p9 p11 p15 p21 p23 p24 p26 p29 q1a d2x0 d4x0 bad) (fun d4x0 => Or.elim ezS16 (fun d5x0 => _e 111 p1 p2 p7 p13 p21 p24 p26 p29 p31 q1a d2x0 d3x0 d4x0 d5x0 bad) (fun d5x0 => _e 112 p1 p2 p7 p11 p15 p21 p24 p26 p29 p30 p31 q1a d2x0 d5x0 bad))))) (fun d1x0 => Or.elim ezS34 (fun d2x0 => Or.elim ezS35 (fun d3x0 => _e 113 p9 p23 p29 p31 q0a q2a d2x0 d3x0) (fun d3x0 => Or.elim ezS20 (fun d4x0 => _e 114 p9 p23 p29 p31 q0a q2a d0x0 d4x0) (fun d4x0 => Or.elim ezS28 (fun d5x0 => _e 115 p1 p3 p9 p11 p23 p29 q0a q2a d0x0 d2x0 d5x0) (fun d5x0 => _e 116 p1 p2 p3 p15 p21 p24 p26 p29 p30 p31 q2a d0x0 d2x0 d5x0 bad)))) (fun d2x0 => Or.elim ezS28 (fun d3x0 => _e 117 p1 p2 p7 p9 p11 p15 p21 p23 p24 p26 p29 q1a d1x0 d3x0 bad) (fun d3x0 => _e 118 p1 p2 p7 p11 p15 p21 p24 p26 p29 p30 p31 q1a d1x0 d3x0 bad)))) (fun d0x0 => _e 119 p1 p2 p7 p11 p15 p19 p21 p23 p24 p26 p29 p31 q1a d0x0 bad)
+  .have q0:0 <= i:=by clear * - cas three base hG hj hv hh;omega
+   have q0a:0 <= -i:=by clear * - cas three base hG hj hv hh;omega
+   have q1:0 <= v:=by clear * - cas three base hG hj hv hh;omega
+   have q1a:0 <= -v:=by clear * - cas three base hG hj hv hh;omega
+   have q2:0 <= e-1:=by clear * - cas three base hG hj hv hh;omega
+   have q2a:0 <= -e+1:=by clear * - cas three base hG hj hv hh;omega
+   exact Or.elim ezS17 (fun d0x0 => Or.elim ezS3 (fun d1x0 => _e 4 p8 p16 q0a d1x0) (fun d1x0 => Or.elim ezS9 (fun d2x0 => Or.elim ezS2 (fun d3x0 => _e 120 p8 p9 p23 p29 p31 q0a d2x0 d3x0) (fun d3x0 => Or.elim ezS23 (fun d4x0 => Or.elim ezS21 (fun d5x0 => _e 121 p8 p9 p23 p29 p31 q0a d4x0 d5x0) (fun d5x0 => Or.elim ezS24 (fun d6x0 => Or.elim ezS14 (fun d7x0 => _e 122 p8 p9 p23 p29 p31 q0a d6x0 d7x0) (fun d7x0 => Or.elim ezS25 (fun d8x0 => Or.elim ezS13 (fun d9x0 => _e 123 p8 p9 p23 p29 p31 q0a d8x0 d9x0) (fun d9x0 => Or.elim ezS26 (fun d10x0 => Or.elim ezS19 (fun d11x0 => _e 124 p8 p9 p23 p29 p31 q0a d10x0 d11x0) (fun d11x0 => Or.elim ezS27 (fun d12x0 => Or.elim ezS18 (fun d13x0 => _e 125 p8 p9 p23 p29 p31 q0a d12x0 d13x0) (fun d13x0 => Or.elim ezS33 (fun d14x0 => Or.elim ezS7 (fun d15x0 => _e 126 p8 p9 p23 p29 p31 q0a d14x0 d15x0) (fun d15x0 => Or.elim ezS36 (fun d16x0 => _e 127 p8 p9 p23 p29 p31 q0a d0x0 d16x0) (fun d16x0 => Or.elim ezS28 (fun d17x0 => _e 128 p1 p3 p8 p9 p11 p23 p29 q0a d0x0 d14x0 d17x0) (fun d17x0 => _e 129 p1 p2 p3 p8 p15 p21 p24 p26 p29 p30 p31 d0x0 d14x0 d17x0 bad)))) (fun d14x0 => Or.elim ezS28 (fun d15x0 => _e 130 p1 p3 p8 p9 p11 p23 p29 q0a d0x0 d12x0 d15x0) (fun d15x0 => _e 131 p1 p2 p9 p11 p15 p21 p24 p26 p29 p31 q1a q2 d12x0 d15x0 bad)))) (fun d12x0 => Or.elim ezS28 (fun d13x0 => _e 132 p1 p2 p9 p11 p15 p21 p23 p24 p26 p29 q1a q2 d10x0 d13x0 bad) (fun d13x0 => Or.elim ezS18 (fun d14x0 => _e 133 p1 p2 p3 p8 p15 p21 p24 p26 p29 p30 p31 d10x0 d13x0 d14x0 bad) (fun d14x0 => _e 134 p1 p2 p11 p15 p21 p24 p26 p29 p31 q1a q2 d12x0 d13x0 d14x0 bad))))) (fun d10x0 => Or.elim ezS28 (fun d11x0 => _e 135 p1 p2 p9 p11 p15 p21 p23 p24 p26 p29 q1a q2 d8x0 d11x0 bad) (fun d11x0 => Or.elim ezS19 (fun d12x0 => Or.elim ezS16 (fun d13x0 => _e 136 p1 p2 p13 p21 p24 p26 p29 p31 q1a q2 d9x0 d10x0 d11x0 d13x0 bad) (fun d13x0 => _e 137 p8 p9 p29 p31 q0a d8x0 d12x0 d13x0)) (fun d12x0 => Or.elim ezS16 (fun d13x0 => _e 138 p1 p2 p13 p21 p24 p26 p29 p31 q1a q2 d10x0 d11x0 d12x0 d13x0 bad) (fun d13x0 => _e 139 p8 p9 p29 p31 q0a d0x0 d8x0 d13x0)))))) (fun d8x0 => Or.elim ezS28 (fun d9x0 => _e 140 p1 p2 p9 p11 p15 p21 p23 p24 p26 p29 q1a q2 d6x0 d9x0 bad) (fun d9x0 => Or.elim ezS13 (fun d10x0 => Or.elim ezS16 (fun d11x0 => _e 141 p1 p2 p13 p21 p24 p26 p29 p31 q1a q2 d7x0 d8x0 d9x0 d11x0 bad) (fun d11x0 => _e 142 p8 p9 p29 p31 q0a d6x0 d10x0 d11x0)) (fun d10x0 => Or.elim ezS16 (fun d11x0 => _e 143 p1 p2 p13 p21 p24 p26 p29 p31 q1a q2 d8x0 d9x0 d10x0 d11x0 bad) (fun d11x0 => _e 144 p8 p9 p29 p31 q0a d0x0 d6x0 d11x0)))))) (fun d6x0 => Or.elim ezS28 (fun d7x0 => _e 145 p1 p2 p9 p11 p15 p21 p23 p24 p26 p29 q1a q2 d4x0 d7x0 bad) (fun d7x0 => Or.elim ezS14 (fun d8x0 => Or.elim ezS16 (fun d9x0 => _e 146 p1 p2 p13 p21 p24 p26 p29 p31 q1a q2 d5x0 d6x0 d7x0 d9x0 bad) (fun d9x0 => _e 147 p8 p9 p29 p31 q0a d4x0 d8x0 d9x0)) (fun d8x0 => Or.elim ezS16 (fun d9x0 => _e 148 p1 p2 p13 p21 p24 p26 p29 p31 q1a q2 d6x0 d7x0 d8x0 d9x0 bad) (fun d9x0 => _e 149 p8 p9 p29 p31 q0a d0x0 d4x0 d9x0)))))) (fun d4x0 => Or.elim ezS28 (fun d5x0 => _e 150 p1 p2 p9 p11 p15 p21 p23 p24 p26 p29 q1a q2 d2x0 d5x0 bad) (fun d5x0 => Or.elim ezS21 (fun d6x0 => Or.elim ezS30 (fun d7x0 => _e 92 p26 d4x0 d7x0) (fun d7x0 => Or.elim ezS16 (fun d8x0 => _e 151 p1 p2 p13 p21 p24 p29 p31 q1a q2 d2x0 d3x0 d5x0 d7x0 d8x0 bad) (fun d8x0 => _e 152 p8 p9 p29 p31 q0a d2x0 d6x0 d8x0))) (fun d6x0 => Or.elim ezS37 (fun d7x0 => Or.elim ezS16 (fun d8x0 => _e 153 p1 p2 p13 p21 p24 p26 p29 p31 q1a q2 d4x0 d5x0 d6x0 d8x0 bad) (fun d8x0 => _e 154 p1 p3 p8 p9 p11 p29 q0a d0x0 d2x0 d7x0 d8x0)) (fun d7x0 => _e 155 p1 p2 p9 p11 p15 p21 p24 p26 p29 p31 q1a q2 d2x0 d7x0 bad)))))) (fun d2x0 => Or.elim ezS28 (fun d3x0 => Or.elim ezS31 (fun d4x0 => _e 156 p1 p2 p9 p11 p15 p21 p23 p24 p26 p29 q1a q2 d3x0 d4x0 bad) (fun d4x0 => _e 157 p1 p2 p11 p15 p21 p23 p24 p26 p29 q1a q2 d1x0 d3x0 d4x0 bad)) (fun d3x0 => Or.elim ezS16 (fun d4x0 => Or.elim ezS38 (fun d5x0 => _e 158 p1 p2 p13 p24 p26 p31 q1a q2 d1x0 d2x0 d3x0 d4x0 d5x0 bad) (fun d5x0 => Or.elim ezS2 (fun d6x0 => _e 159 p8 p18 p21 q0a d5x0 d6x0) (fun d6x0 => _e 160 p1 p2 p13 p21 p24 p26 p29 p31 q1a q2 d2x0 d3x0 d4x0 d6x0 bad))) (fun d4x0 => _e 161 p1 p2 p11 p15 p21 p24 p26 p29 p30 p31 q1a q2 d1x0 d4x0 bad))))) (fun d0x0 => Or.elim ezS34 (fun d1x0 => Or.elim ezS35 (fun d2x0 => _e 162 p8 p9 p23 p29 p31 q0a d1x0 d2x0) (fun d2x0 => _e 163 p1 p2 p11 p15 p21 p23 p24 p26 p29 p30 p31 q1a q2 d2x0 bad)) (fun d1x0 => _e 164 p1 p2 p11 p15 p21 p23 p24 p26 p29 p31 q1a q2 d0x0 d1x0 bad))
+  .have q0:0 <= i-1:=by clear * - cas three base hG hj hv hh;omega
+   have q0a:0 <= -i+1:=by clear * - cas three base hG hj hv hh;omega
+   have q1:0 <= v:=by clear * - cas three base hG hj hv hh;omega
+   have q1a:0 <= -v:=by clear * - cas three base hG hj hv hh;omega
+   have q2:0 <= e-1:=by clear * - cas three base hG hj hv hh;omega
+   have q2a:0 <= -e+1:=by clear * - cas three base hG hj hv hh;omega
+   have q3:0 <= b:=by clear * - cas three base hG hj hv hh;omega
+   have q3a:0 <= -b:=by clear * - cas three base hG hj hv hh;omega
+   exact Or.elim ezS28 (fun d0x0 => _e 165 p9 p11 p15 p18 p21 p23 p24 p26 p29 q0 q1a q2 q3a d0x0 bad) (fun d0x0 => _e 166 p11 p15 p18 p21 p24 p26 p29 p30 p31 q0 q1a q2 q3a d0x0 bad)
+  .have q0:0 <= i-1:=by clear * - cas three base hG hj hv hh;omega
+   have q0a:0 <= -i+1:=by clear * - cas three base hG hj hv hh;omega
+   have q1:0 <= v:=by clear * - cas three base hG hj hv hh;omega
+   have q1a:0 <= -v:=by clear * - cas three base hG hj hv hh;omega
+   have q2:0 <= e-1:=by clear * - cas three base hG hj hv hh;omega
+   have q2a:0 <= -e+1:=by clear * - cas three base hG hj hv hh;omega
+   have q3:0 <= b-1:=by clear * - cas three base hG hj hv hh;omega
+   have q3a:0 <= -b+1:=by clear * - cas three base hG hj hv hh;omega
+   exact Or.elim ezS28 (fun d0x0 => _e 167 p9 p11 p15 p16 p21 p23 p24 p26 p29 q0 q1a q2 q3a d0x0 bad) (fun d0x0 => Or.elim ezS37 (fun d1x0 => Or.elim ezS3 (fun d2x0 => Or.elim ezS39 (fun d3x0 => _e 168 p3 p8 p15 p18 p21 p24 p26 p29 p30 q0 q3a d0x0 d2x0 d3x0 bad) (fun d3x0 => Or.elim ezS16 (fun d4x0 => _e 169 p13 p16 p18 p21 p24 p26 p29a q0 q1a q2 q3a d0x0 d3x0 d4x0 bad) (fun d4x0 => _e 170 p9 p11 p15 p16 p21 p24 p26 p29 q0 q1a q2 q3a d1x0 d4x0 bad))) (fun d2x0 => Or.elim ezS39 (fun d3x0 => Or.elim ezS9 (fun d4x0 => Or.elim ezS2 (fun d5x0 => _e 171 p3 p8 p15 p21 p23 p24 p26 p29 p30 q0 q3a d0x0 d4x0 d5x0 bad) (fun d5x0 => Or.elim ezS21 (fun d6x0 => Or.elim ezS16 (fun d7x0 => _e 172 p13 p21 p24 p26 p29 p30 p31 q0 q1a q2 q3a d0x0 d5x0 d7x0 bad) (fun d7x0 => _e 173 p8 p9 p10 p29 q0a d1x0 d4x0 d6x0 d7x0)) (fun d6x0 => Or.elim ezS23 (fun d7x0 => Or.elim ezS14 (fun d8x0 => Or.elim ezS16 (fun d9x0 => _e 174 p13 p21 p24 p26 p29 p30 p31 q0 q1a q2 q3a d0x0 d6x0 d9x0 bad) (fun d9x0 => _e 175 p8 p9 p10 p29 q0a d1x0 d7x0 d8x0 d9x0)) (fun d8x0 => Or.elim ezS24 (fun d9x0 => Or.elim ezS13 (fun d10x0 => Or.elim ezS16 (fun d11x0 => _e 176 p13 p21 p24 p26 p29 p30 p31 q0 q1a q2 q3a d0x0 d8x0 d11x0 bad) (fun d11x0 => _e 177 p8 p9 p10 p29 q0a d1x0 d9x0 d10x0 d11x0)) (fun d10x0 => Or.elim ezS25 (fun d11x0 => Or.elim ezS19 (fun d12x0 => _e 178 p3 p8 p15 p21 p24 p26 p29 p30 p31 q0 q3a d0x0 d11x0 d12x0 bad) (fun d12x0 => Or.elim ezS26 (fun d13x0 => _e 179 p11 p15 p21 p24 p26 p29 p30 p31 q0 q1a q2 q3a d0x0 d13x0 bad) (fun d13x0 => _e 180 p11 p15 p21 p24 p26 p29 p31 q0 q1a q2 q3a d0x0 d12x0 d13x0 bad))) (fun d11x0 => Or.elim ezS16 (fun d12x0 => _e 181 p13 p21 p24 p26 p29 p31 q0 q1a q2 q3a d0x0 d10x0 d11x0 d12x0 bad) (fun d12x0 => _e 182 p9 p11 p15 p21 p24 p26 p29 q0 q1a q2 q3a d1x0 d9x0 d12x0 bad)))) (fun d9x0 => Or.elim ezS16 (fun d10x0 => _e 183 p13 p21 p24 p26 p29 p31 q0 q1a q2 q3a d0x0 d8x0 d9x0 d10x0 bad) (fun d10x0 => _e 184 p9 p11 p15 p21 p24 p26 p29 q0 q1a q2 q3a d1x0 d7x0 d10x0 bad)))) (fun d7x0 => Or.elim ezS16 (fun d8x0 => _e 185 p13 p21 p24 p26 p29 p31 q0 q1a q2 q3a d0x0 d6x0 d7x0 d8x0 bad) (fun d8x0 => _e 186 p9 p11 p15 p21 p24 p26 p29 q0 q1a q2 q3a d1x0 d4x0 d8x0 bad))))) (fun d4x0 => Or.elim ezS2 (fun d5x0 => Or.elim ezS16 (fun d6x0 => _e 187 p13 p18 p21 p24 p26 p29a q0 q1a q2 q3a d0x0 d2x0 d4x0 d6x0 bad) (fun d6x0 => _e 188 p8 p9 p10 p29 q0a d1x0 d3x0 d5x0 d6x0)) (fun d5x0 => Or.elim ezS40 (fun d6x0 => Or.elim ezS16 (fun d7x0 => _e 189 p13 p22 p24 p26 p29a q0 q1a q2 q3a d0x0 d4x0 d5x0 d6x0 d7x0 bad) (fun d7x0 => _e 190 p9 p11 p15 p21 p24 p26 p29 q0 q1a q2 q3a d1x0 d3x0 d7x0 bad)) (fun d6x0 => Or.elim ezS14 (fun d7x0 => Or.elim ezS16 (fun d8x0 => _e 191 p13 p21 p24 p26 p29 p31 q0 q1a q2 q3a d0x0 d3x0 d6x0 d8x0 bad) (fun d8x0 => _e 192 p8 p9 p10 p29 q0a d1x0 d3x0 d7x0 d8x0)) (fun d7x0 => Or.elim ezS16 (fun d8x0 => _e 193 p13 p21 p24 p26 p29 p31 q0 q1a q2 q3a d0x0 d4x0 d7x0 d8x0 bad) (fun d8x0 => _e 194 p11 p15 p21 p24 p26 p29 q0 q1a q2 q3a d1x0 d3x0 d6x0 d8x0 bad)))))) (fun d3x0 => Or.elim ezS16 (fun d4x0 => _e 195 p13 p18 p21 p24 p26 p29a q0 q1a q2 q3a d0x0 d2x0 d3x0 d4x0 bad) (fun d4x0 => _e 196 p9 p11 p15 p21 p24 p26 p29 q0 q1a q2 q3a d1x0 d2x0 d4x0 bad)))) (fun d1x0 => _e 197 p11 p15 p18 p21 p24 p26 p29 p30 p31 q0 q1a q2 q3a d1x0 bad))
+  .have q0:0 <= i:=by clear * - cas three base hG hj hv hh;omega
+   have q0a:0 <= -i:=by clear * - cas three base hG hj hv hh;omega
+   have q1:0 <= v-1:=by clear * - cas three base hG hj hv hh;omega
+   have q1a:0 <= -v+1:=by clear * - cas three base hG hj hv hh;omega
+   have q2:0 <= e-1:=by clear * - cas three base hG hj hv hh;omega
+   have q2a:0 <= -e+1:=by clear * - cas three base hG hj hv hh;omega
+   have q3:0 <= a-1:=by clear * - cas three base hG hj hv hh;omega
+   have q3a:0 <= -a+1:=by clear * - cas three base hG hj hv hh;omega
+   have q4:0 <= 2*k-w-4:=by clear * - cas three base hG hj hv hh;omega
+   have q5:0 <= r-1:=by clear * - cas three base hG hj hv hh;omega
+   exact Or.elim ezS7 (fun d0x0 => Or.elim ezS3 (fun d1x0 => _e 65 p8 p18 q0a q3 d1x0) (fun d1x0 => Or.elim ezS28 (fun d2x0 => Or.elim ezS1 (fun d3x0 => _e 198 p1 p2 p11 p15 p23 p24 p26 p29 q1a q2 q3 d1x0 d2x0 d3x0 bad) (fun d3x0 => _e 13 p21 q3a d3x0)) (fun d2x0 => Or.elim ezS31 (fun d3x0 => Or.elim ezS16 (fun d4x0 => _e 199 p1 p2 p13 p21 p24 p26 p29a p30 q1 q2 q3a d1x0 d2x0 d4x0 bad) (fun d4x0 => _e 200 p8 p29 p31 q0a q3 d0x0 d3x0 d4x0)) (fun d3x0 => Or.elim ezS16 (fun d4x0 => _e 201 p1 p2 p13 p21 p24 p26 p29a q1a q2 q3a d1x0 d2x0 d3x0 d4x0 bad) (fun d4x0 => _e 202 p1 p2 p11 p15 p21 p24 p26 p29 p30 q1 q2 q3a d1x0 d4x0 bad))))) (fun d0x0 => Or.elim ezS28 (fun d1x0 => _e 203 p1 p2 p11 p15 p21 p23 p24 p26 p29 q1a q2 q3 d0x0 d1x0 bad) (fun d1x0 => _e 204 p1 p2 p11 p15 p21 p24 p26 p29 p30 q1 q2 q3a d0x0 d1x0 bad))
 theorem PointEven74.ez1 {i b v k r e w a c j G f t:ℤ} (p:PointEven74 i b v k r e w a c j G f)
- (h:0≤t ∧ t%2=0 ∧ a+G-w-f≤t+1 ∧ (G=0 ∨ (r-f)/2-(r-f)/2%2≤t)):
- 0 ≤ 100000000*i-88854999*b-25572708*v+7840745*k+5078427*r-12579181*e-4738443*w+5035925*c+19793090*j-5439642*G+5439648*f+5439650*t-5779622*(a/2):=by
+ (h:0<=t /\ t%2=0 /\ a+G-w-f<=t+1 /\ (G=0 \/ (r-f)/2-(r-f)/2%2<=t)):
+ 0 <= 100000000*i-88854999*b-25572708*v+7840745*k+5078427*r-12579181*e-4738443*w+5035925*c+19793090*j-5439642*G+5439648*f+5439650*t-5779622*(a/2):=by
  let u:=a/2
+ let _e:=ezUse i b v k r e w a c j G f t u
  by_contra! bad
  obtain ⟨base,three,ords,fst,br⟩:=p
- have ezS0:(0 ≤ -k+r-w) ∨ (0 ≤ k-r+w-16):=by clear * - ords fst h u;omega
- have ezS1:(0 ≤ -u) ∨ (0 ≤ u-1):=by clear * - ords fst h u;omega
- have ezS2:(0 ≤ e-f-2) ∨ (0 ≤ -e+f):=by clear * - ords fst h u;omega
- have ezS3:(0 ≤ -k+r-w-16) ∨ (0 ≤ k-r+w):=by clear * - ords fst h u;omega
- have ezS4:(0 ≤ -t) ∨ (0 ≤ t-2):=by clear * - ords fst h u;omega
- have ezS5:(0 ≤ e-f) ∨ (0 ≤ -e+f-2):=by clear * - ords fst h u;omega
- have ezS6:(0 ≤ -r+f) ∨ (0 ≤ r-f-2):=by clear * - ords fst h u;omega
- have ezS7:(0 ≤ -t+30) ∨ (0 ≤ t-32):=by clear * - ords fst h u;omega
- have ezS8:(0 ≤ e-f+14) ∨ (0 ≤ -e+f-16):=by clear * - ords fst h u;omega
- have ezS9:(0 ≤ -t+28) ∨ (0 ≤ t-30):=by clear * - ords fst h u;omega
- have ezS10:(0 ≤ -r+f+4) ∨ (0 ≤ r-f-6):=by clear * - ords fst h u;omega
- have ezS11:(0 ≤ -G+32) ∨ (0 ≤ G-64):=by clear * - ords fst h u;omega
- have ezS12:(0 ≤ -w+1) ∨ (0 ≤ w-2):=by clear * - ords fst h u;omega
- have ezS13:(0 ≤ e-f+6) ∨ (0 ≤ -e+f-8):=by clear * - ords fst h u;omega
- have ezS14:(0 ≤ -t+26) ∨ (0 ≤ t-28):=by clear * - ords fst h u;omega
- have ezS15:(0 ≤ e-f+2) ∨ (0 ≤ -e+f-4):=by clear * - ords fst h u;omega
- have ezS16:(0 ≤ -r+f+2) ∨ (0 ≤ r-f-4):=by clear * - ords fst h u;omega
- have ezS17:(0 ≤ -t+24) ∨ (0 ≤ t-26):=by clear * - ords fst h u;omega
- have ezS18:(0 ≤ e-f+4) ∨ (0 ≤ -e+f-6):=by clear * - ords fst h u;omega
- have ezS19:(0 ≤ -a) ∨ (0 ≤ a-1):=by clear * - ords fst h u;omega
- have ezS20:(0 ≤ e-f+10) ∨ (0 ≤ -e+f-12):=by clear * - ords fst h u;omega
- have ezS21:(0 ≤ -r+f+20) ∨ (0 ≤ r-f-22):=by clear * - ords fst h u;omega
- have ezS22:(0 ≤ -k+r-w+32) ∨ (0 ≤ k-r+w-48):=by clear * - ords fst h u;omega
- have ezS23:(0 ≤ -r+f+18) ∨ (0 ≤ r-f-20):=by clear * - ords fst h u;omega
- have ezS24:(0 ≤ -r+f+16) ∨ (0 ≤ r-f-18):=by clear * - ords fst h u;omega
- have ezS25:(0 ≤ -t+8) ∨ (0 ≤ t-10):=by clear * - ords fst h u;omega
- have ezS26:(0 ≤ -r+f+22) ∨ (0 ≤ r-f-24):=by clear * - ords fst h u;omega
- have ezS27:(0 ≤ -u+2) ∨ (0 ≤ u-3):=by clear * - ords fst h u;omega
- have ezS28:(0 ≤ -r+f+24) ∨ (0 ≤ r-f-26):=by clear * - ords fst h u;omega
- have ezS29:(0 ≤ -t+10) ∨ (0 ≤ t-12):=by clear * - ords fst h u;omega
- have ezS30:(0 ≤ -k+r-w+16) ∨ (0 ≤ k-r+w-32):=by clear * - ords fst h u;omega
- have ezS31:(0 ≤ -r+f+26) ∨ (0 ≤ r-f-28):=by clear * - ords fst h u;omega
- have ezS32:(0 ≤ -r+f+14) ∨ (0 ≤ r-f-16):=by clear * - ords fst h u;omega
- have ezS33:(0 ≤ -r+f+12) ∨ (0 ≤ r-f-14):=by clear * - ords fst h u;omega
- have ezS34:(0 ≤ e-f+8) ∨ (0 ≤ -e+f-10):=by clear * - ords fst h u;omega
- have ezS35:(0 ≤ -r+f+10) ∨ (0 ≤ r-f-12):=by clear * - ords fst h u;omega
- have ezS36:(0 ≤ -r+f+8) ∨ (0 ≤ r-f-10):=by clear * - ords fst h u;omega
- have ezS37:(0 ≤ e-f+12) ∨ (0 ≤ -e+f-14):=by clear * - ords fst h u;omega
- have ezS38:(0 ≤ -r+f+6) ∨ (0 ≤ r-f-8):=by clear * - ords fst h u;omega
- have ezS39:(0 ≤ -k+r-w+48) ∨ (0 ≤ k-r+w-64):=by clear * - ords fst h u;omega
- have p0:0 ≤ i:=by clear * - base;omega
- have p1:0 ≤ b:=by clear * - base;omega
- have p2:0 ≤ i-b:=by clear * - base;omega
- have p3:0 ≤ v:=by clear * - base;omega
- have p4:0 ≤ -i-v+1:=by clear * - base;omega
- have p5:0 ≤ i+k:=by clear * - base;omega
- have p6:0 ≤ r:=by clear * - base;omega
- have p7:0 ≤ e:=by clear * - base;omega
- have p8:0 ≤ -e+1:=by clear * - base;omega
- have p9:0 ≤ a:=by clear * - base;omega
- have p10:0 ≤ 6*i+4*k+r-2*w:=by clear * - base;omega
- have p11:0 ≤ 3*i-b-4*v+2*k-w:=by clear * - base;omega
- have p12:0 ≤ G:=by clear * - ords;omega
- have p13:0 ≤ c:=by clear * - ords;omega
- have p14:0 ≤ -c+G:=by clear * - ords;omega
- have p15:0 ≤ c-G+32:=by clear * - ords;omega
- have p16:0 ≤ i+f:=by clear * - fst;omega
- have p17:0 ≤ r-f:=by clear * - fst;omega
- have p18:0 ≤ i-a+2*f+1:=by clear * - fst;omega
- have p19:0 ≤ t:=by clear * - h u;omega
- have p20:0 ≤ w-a-G+f+t+1:=by clear * - h u;omega
- have p21:0 ≤ a-2*u:=by clear * - h u;omega
- have p22:0 ≤ -a+2*u+1:=by clear * - h u;omega
+ have ezS0:(0 <= -k+r-w) \/ (0 <= k-r+w-16):=by clear * - ords fst h u;omega
+ have ezS1:(0 <= -u) \/ (0 <= u-1):=by clear * - ords fst h u;omega
+ have ezS2:(0 <= e-f-2) \/ (0 <= -e+f):=by clear * - ords fst h u;omega
+ have ezS3:(0 <= -k+r-w-16) \/ (0 <= k-r+w):=by clear * - ords fst h u;omega
+ have ezS4:(0 <= -t) \/ (0 <= t-2):=by clear * - ords fst h u;omega
+ have ezS5:(0 <= e-f) \/ (0 <= -e+f-2):=by clear * - ords fst h u;omega
+ have ezS6:(0 <= -r+f) \/ (0 <= r-f-2):=by clear * - ords fst h u;omega
+ have ezS7:(0 <= -t+30) \/ (0 <= t-32):=by clear * - ords fst h u;omega
+ have ezS8:(0 <= e-f+14) \/ (0 <= -e+f-16):=by clear * - ords fst h u;omega
+ have ezS9:(0 <= -t+28) \/ (0 <= t-30):=by clear * - ords fst h u;omega
+ have ezS10:(0 <= -r+f+4) \/ (0 <= r-f-6):=by clear * - ords fst h u;omega
+ have ezS11:(0 <= -G+32) \/ (0 <= G-64):=by clear * - ords fst h u;omega
+ have ezS12:(0 <= -w+1) \/ (0 <= w-2):=by clear * - ords fst h u;omega
+ have ezS13:(0 <= e-f+6) \/ (0 <= -e+f-8):=by clear * - ords fst h u;omega
+ have ezS14:(0 <= -t+26) \/ (0 <= t-28):=by clear * - ords fst h u;omega
+ have ezS15:(0 <= e-f+2) \/ (0 <= -e+f-4):=by clear * - ords fst h u;omega
+ have ezS16:(0 <= -r+f+2) \/ (0 <= r-f-4):=by clear * - ords fst h u;omega
+ have ezS17:(0 <= -t+24) \/ (0 <= t-26):=by clear * - ords fst h u;omega
+ have ezS18:(0 <= e-f+4) \/ (0 <= -e+f-6):=by clear * - ords fst h u;omega
+ have ezS19:(0 <= -a) \/ (0 <= a-1):=by clear * - ords fst h u;omega
+ have ezS20:(0 <= e-f+10) \/ (0 <= -e+f-12):=by clear * - ords fst h u;omega
+ have ezS21:(0 <= -r+f+20) \/ (0 <= r-f-22):=by clear * - ords fst h u;omega
+ have ezS22:(0 <= -k+r-w+32) \/ (0 <= k-r+w-48):=by clear * - ords fst h u;omega
+ have ezS23:(0 <= -r+f+18) \/ (0 <= r-f-20):=by clear * - ords fst h u;omega
+ have ezS24:(0 <= -r+f+16) \/ (0 <= r-f-18):=by clear * - ords fst h u;omega
+ have ezS25:(0 <= -t+8) \/ (0 <= t-10):=by clear * - ords fst h u;omega
+ have ezS26:(0 <= -r+f+22) \/ (0 <= r-f-24):=by clear * - ords fst h u;omega
+ have ezS27:(0 <= -u+2) \/ (0 <= u-3):=by clear * - ords fst h u;omega
+ have ezS28:(0 <= -r+f+24) \/ (0 <= r-f-26):=by clear * - ords fst h u;omega
+ have ezS29:(0 <= -t+10) \/ (0 <= t-12):=by clear * - ords fst h u;omega
+ have ezS30:(0 <= -k+r-w+16) \/ (0 <= k-r+w-32):=by clear * - ords fst h u;omega
+ have ezS31:(0 <= -r+f+26) \/ (0 <= r-f-28):=by clear * - ords fst h u;omega
+ have ezS32:(0 <= -r+f+14) \/ (0 <= r-f-16):=by clear * - ords fst h u;omega
+ have ezS33:(0 <= -r+f+12) \/ (0 <= r-f-14):=by clear * - ords fst h u;omega
+ have ezS34:(0 <= e-f+8) \/ (0 <= -e+f-10):=by clear * - ords fst h u;omega
+ have ezS35:(0 <= -r+f+10) \/ (0 <= r-f-12):=by clear * - ords fst h u;omega
+ have ezS36:(0 <= -r+f+8) \/ (0 <= r-f-10):=by clear * - ords fst h u;omega
+ have ezS37:(0 <= e-f+12) \/ (0 <= -e+f-14):=by clear * - ords fst h u;omega
+ have ezS38:(0 <= -r+f+6) \/ (0 <= r-f-8):=by clear * - ords fst h u;omega
+ have ezS39:(0 <= -k+r-w+48) \/ (0 <= k-r+w-64):=by clear * - ords fst h u;omega
+ have p0:0 <= i:=by clear * - base;omega
+ have p1:0 <= b:=by clear * - base;omega
+ have p2:0 <= i-b:=by clear * - base;omega
+ have p3:0 <= v:=by clear * - base;omega
+ have p4:0 <= -i-v+1:=by clear * - base;omega
+ have p5:0 <= i+k:=by clear * - base;omega
+ have p6:0 <= r:=by clear * - base;omega
+ have p7:0 <= e:=by clear * - base;omega
+ have p8:0 <= -e+1:=by clear * - base;omega
+ have p9:0 <= a:=by clear * - base;omega
+ have p10:0 <= 6*i+4*k+r-2*w:=by clear * - base;omega
+ have p11:0 <= 3*i-b-4*v+2*k-w:=by clear * - base;omega
+ have p12:0 <= G:=by clear * - ords;omega
+ have p13:0 <= c:=by clear * - ords;omega
+ have p14:0 <= -c+G:=by clear * - ords;omega
+ have p15:0 <= c-G+32:=by clear * - ords;omega
+ have p16:0 <= i+f:=by clear * - fst;omega
+ have p17:0 <= r-f:=by clear * - fst;omega
+ have p18:0 <= i-a+2*f+1:=by clear * - fst;omega
+ have p19:0 <= t:=by clear * - h u;omega
+ have p20:0 <= w-a-G+f+t+1:=by clear * - h u;omega
+ have p21:0 <= a-2*u:=by clear * - h u;omega
+ have p22:0 <= -a+2*u+1:=by clear * - h u;omega
  rcases br with hg|⟨hG,hj,hv,hh|hh⟩
- ·have p23:0 ≤ G:=by clear * - hg h fst;omega
-  have p23a:0 ≤ -G:=by clear * - hg h fst;omega
-  have p24:0 ≤ j:=by clear * - hg h fst;omega
-  have p24a:0 ≤ -j:=by clear * - hg h fst;omega
-  have p25:0 ≤ 2*i-2*w+a:=by clear * - hg h fst;omega
-  have p26:0 ≤ i+r-w:=by clear * - hg h fst;omega
-  have cs:(0 ≤ i ∧ 0 ≤ -i ∧ 0 ≤ v ∧ 0 ≤ -v ∧ 0 ≤ e ∧ 0 ≤ -e) ∨ (0 ≤ i ∧ 0 ≤ -i ∧ 0 ≤ v ∧ 0 ≤ -v ∧ 0 ≤ e-1 ∧ 0 ≤ -e+1) ∨ (0 ≤ i-1 ∧ 0 ≤ -i+1 ∧ 0 ≤ v ∧ 0 ≤ -v ∧ 0 ≤ e ∧ 0 ≤ -e ∧ 0 ≤ b ∧ 0 ≤ -b) ∨ (0 ≤ i-1 ∧ 0 ≤ -i+1 ∧ 0 ≤ v ∧ 0 ≤ -v ∧ 0 ≤ e ∧ 0 ≤ -e ∧ 0 ≤ b-1 ∧ 0 ≤ -b+1) ∨ (0 ≤ i ∧ 0 ≤ -i ∧ 0 ≤ v-1 ∧ 0 ≤ -v+1 ∧ 0 ≤ e ∧ 0 ≤ -e):=by
+ .have p23:0 <= G:=by clear * - hg h fst;omega
+  have p23a:0 <= -G:=by clear * - hg h fst;omega
+  have p24:0 <= j:=by clear * - hg h fst;omega
+  have p24a:0 <= -j:=by clear * - hg h fst;omega
+  have p25:0 <= 2*i-2*w+a:=by clear * - hg h fst;omega
+  have p26:0 <= i+r-w:=by clear * - hg h fst;omega
+  have cs:(0 <= i /\ 0 <= -i /\ 0 <= v /\ 0 <= -v /\ 0 <= e /\ 0 <= -e) \/ (0 <= i /\ 0 <= -i /\ 0 <= v /\ 0 <= -v /\ 0 <= e-1 /\ 0 <= -e+1) \/ (0 <= i-1 /\ 0 <= -i+1 /\ 0 <= v /\ 0 <= -v /\ 0 <= e /\ 0 <= -e /\ 0 <= b /\ 0 <= -b) \/ (0 <= i-1 /\ 0 <= -i+1 /\ 0 <= v /\ 0 <= -v /\ 0 <= e /\ 0 <= -e /\ 0 <= b-1 /\ 0 <= -b+1) \/ (0 <= i /\ 0 <= -i /\ 0 <= v-1 /\ 0 <= -v+1 /\ 0 <= e /\ 0 <= -e):=by
    clear * - base hg
    by_cases hi:i=1
-   ·by_cases hb:b=1
-    ·right; right; right; left; omega
-    ·right; right; left; omega
+   .by_cases hb:b=1
+    .right; right; right; left; omega
+    .right; right; left; omega
    by_cases hvv:v=1
-   ·right; right; right; right; omega
+   .right; right; right; right; omega
    by_cases he:e=1
-   ·right; left; omega
-   ·left; omega
+   .right; left; omega
+   .left; omega
   rcases cs with cas|cas|cas|cas|cas
-  ·have q0:0 ≤ i:=by clear * - cas three base hg;omega
-   have q0a:0 ≤ -i:=by clear * - cas three base hg;omega
-   have q1:0 ≤ v:=by clear * - cas three base hg;omega
-   have q1a:0 ≤ -v:=by clear * - cas three base hg;omega
-   have q2:0 ≤ e:=by clear * - cas three base hg;omega
-   have q2a:0 ≤ -e:=by clear * - cas three base hg;omega
-   have q3:0 ≤ k+w:=by clear * - cas three base hg;omega
-   exact Or.elim ezS0 (fun d0x0 => Or.elim ezS1 (fun d1x0 => ezUse i b v k r e w a c j G f t u ezOk2 55 p2 p5 p6 p13 p16 p19 p23a p24 q0a q1a q2a d0x0 d1x0 bad) (fun d1x0 => ezUse i b v k r e w a c j G f t u ezOk2 56 p2 p11 p13 p14 p17 p18 p20 p21 p24 q0a q1a q2a d0x0 d1x0 bad)) (fun d0x0 => ezUse i b v k r e w a c j G f t u ezOk2 57 p2 p13 p16 p18 p19 p20 p21 p23a p24 p26 q0a q1a q2a d0x0 bad)
-  ·have q0:0 ≤ i:=by clear * - cas three base hg;omega
-   have q0a:0 ≤ -i:=by clear * - cas three base hg;omega
-   have q1:0 ≤ v:=by clear * - cas three base hg;omega
-   have q1a:0 ≤ -v:=by clear * - cas three base hg;omega
-   have q2:0 ≤ e-1:=by clear * - cas three base hg;omega
-   have q2a:0 ≤ -e+1:=by clear * - cas three base hg;omega
-   have q3:0 ≤ r-w-1:=by clear * - cas three base hg;omega
-   have q4:0 ≤ k+w:=by clear * - cas three base hg;omega
-   exact Or.elim ezS2 (fun d0x0 => ezUse i b v k r e w a c j G f t u ezOk2 58 p8 p16 q0a d0x0) (fun d0x0 => Or.elim ezS3 (fun d1x0 => ezUse i b v k r e w a c j G f t u ezOk2 59 p2 p5 p8 p11 p13 p19 p20 p21 p23a p24 q0a q1a d0x0 d1x0 bad) (fun d1x0 => Or.elim ezS4 (fun d2x0 => Or.elim ezS5 (fun d3x0 => Or.elim ezS6 (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk2 60 p1 p2 p8 p13 p19 p20 p21 p23a p24 q1a q3 d0x0 d1x0 d4x0 bad) (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk2 61 p2 p8 p13 p18 p19 p21 p23a p24 p25 q0a q1a d0x0 d1x0 d4x0 bad)) (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk2 62 p1 p2 p8 p11 p13 p17 p19 p20 p21 p23a p24 q1a q3 d3x0 bad)) (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk2 63 p1 p2 p8 p13 p17 p18 p21 p23a p24 q1a q3 d0x0 d1x0 d2x0 bad)))
-  ·have q0:0 ≤ i-1:=by clear * - cas three base hg;omega
-   have q0a:0 ≤ -i+1:=by clear * - cas three base hg;omega
-   have q1:0 ≤ v:=by clear * - cas three base hg;omega
-   have q1a:0 ≤ -v:=by clear * - cas three base hg;omega
-   have q2:0 ≤ e:=by clear * - cas three base hg;omega
-   have q2a:0 ≤ -e:=by clear * - cas three base hg;omega
-   have q3:0 ≤ b:=by clear * - cas three base hg;omega
-   have q3a:0 ≤ -b:=by clear * - cas three base hg;omega
-   have q4:0 ≤ k+w+1:=by clear * - cas three base hg;omega
-   exact ezUse i b v k r e w a c j G f t u ezOk2 64 p6 p10 p13 p17 p18 p19 p21 p23a p24 p26 q0 q1a q2a q3a bad
-  ·have q0:0 ≤ i-1:=by clear * - cas three base hg;omega
-   have q0a:0 ≤ -i+1:=by clear * - cas three base hg;omega
-   have q1:0 ≤ v:=by clear * - cas three base hg;omega
-   have q1a:0 ≤ -v:=by clear * - cas three base hg;omega
-   have q2:0 ≤ e:=by clear * - cas three base hg;omega
-   have q2a:0 ≤ -e:=by clear * - cas three base hg;omega
-   have q3:0 ≤ b-1:=by clear * - cas three base hg;omega
-   have q3a:0 ≤ -b+1:=by clear * - cas three base hg;omega
-   have q4:0 ≤ k+w+1:=by clear * - cas three base hg;omega
-   exact Or.elim ezS2 (fun d0x0 => ezUse i b v k r e w a c j G f t u ezOk2 65 p9 p18 q0a q2a d0x0) (fun d0x0 => Or.elim ezS0 (fun d1x0 => Or.elim ezS1 (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk2 66 p6 p11 p13 p19 p23a p24 q0 q1a q2a q3a d0x0 d1x0 d2x0 bad) (fun d2x0 => Or.elim ezS4 (fun d3x0 => Or.elim ezS5 (fun d4x0 => Or.elim ezS6 (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk2 67 p3 p11 p12 p20 p21 q0a q2a q3 d1x0 d2x0 d3x0 d4x0 d5x0) (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk2 68 p11 p13 p18 p19 p21 p23a p24 p25 q0 q1a q2a q3a d0x0 d5x0 bad)) (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk2 69 p11 p13 p17 p19 p20 p21 p23a p24 q0 q1a q2a q3a d1x0 d4x0 bad)) (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk2 70 p6 p11 p13 p17 p18 p21 p23a p24 q0 q1a q2a q3a d1x0 d3x0 bad))) (fun d1x0 => ezUse i b v k r e w a c j G f t u ezOk2 71 p13 p18 p19 p20 p21 p23a p24 p26 q0 q1a q2a q3a d0x0 d1x0 bad))
-  ·have q0:0 ≤ i:=by clear * - cas three base hg;omega
-   have q0a:0 ≤ -i:=by clear * - cas three base hg;omega
-   have q1:0 ≤ v-1:=by clear * - cas three base hg;omega
-   have q1a:0 ≤ -v+1:=by clear * - cas three base hg;omega
-   have q2:0 ≤ e:=by clear * - cas three base hg;omega
-   have q2a:0 ≤ -e:=by clear * - cas three base hg;omega
-   have q3:0 ≤ a-1:=by clear * - cas three base hg;omega
-   have q3a:0 ≤ -a+1:=by clear * - cas three base hg;omega
-   have q4:0 ≤ 2*k-w-4:=by clear * - cas three base hg;omega
-   have q5:0 ≤ r-1:=by clear * - cas three base hg;omega
-   have q6:0 ≤ r-2:=by clear * - cas three base hg;omega
-   have q7:0 ≤ -w:=by clear * - cas three base hg;omega
-   have q8:0 ≤ k+w:=by clear * - cas three base hg;omega
-   exact Or.elim ezS1 (fun d0x0 => ezUse i b v k r e w a c j G f t u ezOk2 72 p2 p11 p13 p16 p19 p23a p24 q0a q1a q2a q6 q7 d0x0 bad) (fun d0x0 => ezUse i b v k r e w a c j G f t u ezOk2 73 p21 q3a d0x0)
- ·have p23:0 ≤ G-32:=by clear * - hG hj hv hh h fst;omega
-  have p24:0 ≤ -e+j:=by clear * - hG hj hv hh h fst;omega
-  have p24a:0 ≤ e-j:=by clear * - hG hj hv hh h fst;omega
-  have p25:0 ≤ -i-v+e:=by clear * - hG hj hv hh h fst;omega
-  have p26:0 ≤ -r+f+2*t+2:=by clear * - hG hj hv hh h fst;omega
-  have p28:0 ≤ i+r-w:=by clear * - hG hj hv hh h fst;omega
-  have cs:(0 ≤ i ∧ 0 ≤ -i ∧ 0 ≤ v ∧ 0 ≤ -v ∧ 0 ≤ e ∧ 0 ≤ -e) ∨ (0 ≤ i ∧ 0 ≤ -i ∧ 0 ≤ v ∧ 0 ≤ -v ∧ 0 ≤ e-1 ∧ 0 ≤ -e+1) ∨ (0 ≤ i-1 ∧ 0 ≤ -i+1 ∧ 0 ≤ v ∧ 0 ≤ -v ∧ 0 ≤ e-1 ∧ 0 ≤ -e+1 ∧ 0 ≤ b ∧ 0 ≤ -b) ∨ (0 ≤ i-1 ∧ 0 ≤ -i+1 ∧ 0 ≤ v ∧ 0 ≤ -v ∧ 0 ≤ e-1 ∧ 0 ≤ -e+1 ∧ 0 ≤ b-1 ∧ 0 ≤ -b+1) ∨ (0 ≤ i ∧ 0 ≤ -i ∧ 0 ≤ v-1 ∧ 0 ≤ -v+1 ∧ 0 ≤ e-1 ∧ 0 ≤ -e+1):=by
+  .have q0:0 <= i:=by clear * - cas three base hg;omega
+   have q0a:0 <= -i:=by clear * - cas three base hg;omega
+   have q1:0 <= v:=by clear * - cas three base hg;omega
+   have q1a:0 <= -v:=by clear * - cas three base hg;omega
+   have q2:0 <= e:=by clear * - cas three base hg;omega
+   have q2a:0 <= -e:=by clear * - cas three base hg;omega
+   have q3:0 <= k+w:=by clear * - cas three base hg;omega
+   exact Or.elim ezS0 (fun d0x0 => Or.elim ezS1 (fun d1x0 => _e 205 p2 p5 p6 p13 p16 p19 p23a p24 q0a q1a q2a d0x0 d1x0 bad) (fun d1x0 => _e 206 p2 p11 p13 p14 p17 p18 p20 p21 p24 q0a q1a q2a d0x0 d1x0 bad)) (fun d0x0 => _e 207 p2 p13 p16 p18 p19 p20 p21 p23a p24 p26 q0a q1a q2a d0x0 bad)
+  .have q0:0 <= i:=by clear * - cas three base hg;omega
+   have q0a:0 <= -i:=by clear * - cas three base hg;omega
+   have q1:0 <= v:=by clear * - cas three base hg;omega
+   have q1a:0 <= -v:=by clear * - cas three base hg;omega
+   have q2:0 <= e-1:=by clear * - cas three base hg;omega
+   have q2a:0 <= -e+1:=by clear * - cas three base hg;omega
+   have q3:0 <= r-w-1:=by clear * - cas three base hg;omega
+   have q4:0 <= k+w:=by clear * - cas three base hg;omega
+   exact Or.elim ezS2 (fun d0x0 => _e 4 p8 p16 q0a d0x0) (fun d0x0 => Or.elim ezS3 (fun d1x0 => _e 208 p2 p5 p8 p11 p13 p19 p20 p21 p23a p24 q0a q1a d0x0 d1x0 bad) (fun d1x0 => Or.elim ezS4 (fun d2x0 => Or.elim ezS5 (fun d3x0 => Or.elim ezS6 (fun d4x0 => _e 209 p1 p2 p8 p13 p19 p20 p21 p23a p24 q1a q3 d0x0 d1x0 d4x0 bad) (fun d4x0 => _e 210 p2 p8 p13 p18 p19 p21 p23a p24 p25 q0a q1a d0x0 d1x0 d4x0 bad)) (fun d3x0 => _e 211 p1 p2 p8 p11 p13 p17 p19 p20 p21 p23a p24 q1a q3 d3x0 bad)) (fun d2x0 => _e 212 p1 p2 p8 p13 p17 p18 p21 p23a p24 q1a q3 d0x0 d1x0 d2x0 bad)))
+  .have q0:0 <= i-1:=by clear * - cas three base hg;omega
+   have q0a:0 <= -i+1:=by clear * - cas three base hg;omega
+   have q1:0 <= v:=by clear * - cas three base hg;omega
+   have q1a:0 <= -v:=by clear * - cas three base hg;omega
+   have q2:0 <= e:=by clear * - cas three base hg;omega
+   have q2a:0 <= -e:=by clear * - cas three base hg;omega
+   have q3:0 <= b:=by clear * - cas three base hg;omega
+   have q3a:0 <= -b:=by clear * - cas three base hg;omega
+   have q4:0 <= k+w+1:=by clear * - cas three base hg;omega
+   exact _e 213 p6 p10 p13 p17 p18 p19 p21 p23a p24 p26 q0 q1a q2a q3a bad
+  .have q0:0 <= i-1:=by clear * - cas three base hg;omega
+   have q0a:0 <= -i+1:=by clear * - cas three base hg;omega
+   have q1:0 <= v:=by clear * - cas three base hg;omega
+   have q1a:0 <= -v:=by clear * - cas three base hg;omega
+   have q2:0 <= e:=by clear * - cas three base hg;omega
+   have q2a:0 <= -e:=by clear * - cas three base hg;omega
+   have q3:0 <= b-1:=by clear * - cas three base hg;omega
+   have q3a:0 <= -b+1:=by clear * - cas three base hg;omega
+   have q4:0 <= k+w+1:=by clear * - cas three base hg;omega
+   exact Or.elim ezS2 (fun d0x0 => _e 214 p9 p18 q0a q2a d0x0) (fun d0x0 => Or.elim ezS0 (fun d1x0 => Or.elim ezS1 (fun d2x0 => _e 215 p6 p11 p13 p19 p23a p24 q0 q1a q2a q3a d0x0 d1x0 d2x0 bad) (fun d2x0 => Or.elim ezS4 (fun d3x0 => Or.elim ezS5 (fun d4x0 => Or.elim ezS6 (fun d5x0 => _e 216 p3 p11 p12 p20 p21 q0a q2a q3 d1x0 d2x0 d3x0 d4x0 d5x0) (fun d5x0 => _e 217 p11 p13 p18 p19 p21 p23a p24 p25 q0 q1a q2a q3a d0x0 d5x0 bad)) (fun d4x0 => _e 218 p11 p13 p17 p19 p20 p21 p23a p24 q0 q1a q2a q3a d1x0 d4x0 bad)) (fun d3x0 => _e 219 p6 p11 p13 p17 p18 p21 p23a p24 q0 q1a q2a q3a d1x0 d3x0 bad))) (fun d1x0 => _e 220 p13 p18 p19 p20 p21 p23a p24 p26 q0 q1a q2a q3a d0x0 d1x0 bad))
+  .have q0:0 <= i:=by clear * - cas three base hg;omega
+   have q0a:0 <= -i:=by clear * - cas three base hg;omega
+   have q1:0 <= v-1:=by clear * - cas three base hg;omega
+   have q1a:0 <= -v+1:=by clear * - cas three base hg;omega
+   have q2:0 <= e:=by clear * - cas three base hg;omega
+   have q2a:0 <= -e:=by clear * - cas three base hg;omega
+   have q3:0 <= a-1:=by clear * - cas three base hg;omega
+   have q3a:0 <= -a+1:=by clear * - cas three base hg;omega
+   have q4:0 <= 2*k-w-4:=by clear * - cas three base hg;omega
+   have q5:0 <= r-1:=by clear * - cas three base hg;omega
+   have q6:0 <= r-2:=by clear * - cas three base hg;omega
+   have q7:0 <= -w:=by clear * - cas three base hg;omega
+   have q8:0 <= k+w:=by clear * - cas three base hg;omega
+   exact Or.elim ezS1 (fun d0x0 => _e 221 p2 p11 p13 p16 p19 p23a p24 q0a q1a q2a q6 q7 d0x0 bad) (fun d0x0 => _e 13 p21 q3a d0x0)
+ .have p23:0 <= G-32:=by clear * - hG hj hv hh h fst;omega
+  have p24:0 <= -e+j:=by clear * - hG hj hv hh h fst;omega
+  have p24a:0 <= e-j:=by clear * - hG hj hv hh h fst;omega
+  have p25:0 <= -i-v+e:=by clear * - hG hj hv hh h fst;omega
+  have p26:0 <= -r+f+2*t+2:=by clear * - hG hj hv hh h fst;omega
+  have p28:0 <= i+r-w:=by clear * - hG hj hv hh h fst;omega
+  have cs:(0 <= i /\ 0 <= -i /\ 0 <= v /\ 0 <= -v /\ 0 <= e /\ 0 <= -e) \/ (0 <= i /\ 0 <= -i /\ 0 <= v /\ 0 <= -v /\ 0 <= e-1 /\ 0 <= -e+1) \/ (0 <= i-1 /\ 0 <= -i+1 /\ 0 <= v /\ 0 <= -v /\ 0 <= e-1 /\ 0 <= -e+1 /\ 0 <= b /\ 0 <= -b) \/ (0 <= i-1 /\ 0 <= -i+1 /\ 0 <= v /\ 0 <= -v /\ 0 <= e-1 /\ 0 <= -e+1 /\ 0 <= b-1 /\ 0 <= -b+1) \/ (0 <= i /\ 0 <= -i /\ 0 <= v-1 /\ 0 <= -v+1 /\ 0 <= e-1 /\ 0 <= -e+1):=by
    clear * - base hG hj hv hh
    by_cases hi:i=1
-   ·by_cases hb:b=1
-    ·right; right; right; left; omega
-    ·right; right; left; omega
+   .by_cases hb:b=1
+    .right; right; right; left; omega
+    .right; right; left; omega
    by_cases hvv:v=1
-   ·right; right; right; right; omega
+   .right; right; right; right; omega
    by_cases he:e=1
-   ·right; left; omega
-   ·left; omega
+   .right; left; omega
+   .left; omega
   rcases cs with cas|cas|cas|cas|cas
-  ·have q0:0 ≤ i:=by clear * - cas three base hG hj hv hh;omega
-   have q0a:0 ≤ -i:=by clear * - cas three base hG hj hv hh;omega
-   have q1:0 ≤ v:=by clear * - cas three base hG hj hv hh;omega
-   have q1a:0 ≤ -v:=by clear * - cas three base hG hj hv hh;omega
-   have q2:0 ≤ e:=by clear * - cas three base hG hj hv hh;omega
-   have q2a:0 ≤ -e:=by clear * - cas three base hG hj hv hh;omega
-   exact Or.elim ezS7 (fun d0x0 => Or.elim ezS8 (fun d1x0 => Or.elim ezS5 (fun d2x0 => Or.elim ezS6 (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk2 74 p9 p20 p23 p28 q0a q2a d0x0 d2x0 d3x0) (fun d3x0 => Or.elim ezS0 (fun d4x0 => Or.elim ezS9 (fun d5x0 => Or.elim ezS10 (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk2 75 p1 p3 p9 p11 p20 p23 q0a q2a d2x0 d4x0 d5x0 d6x0) (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk2 76 p2 p9 p11 p15 p16 p20 p21 p23 p24 q0a q1a d2x0 d4x0 d6x0 bad)) (fun d5x0 => Or.elim ezS1 (fun d6x0 => Or.elim ezS11 (fun d7x0 => Or.elim ezS12 (fun d8x0 => Or.elim ezS3 (fun d9x0 => ezUse i b v k r e w a c j G f t u ezOk2 77 p2 p3 p9 p11 p13 p16 p20 p23 p24 q0a d0x0 d2x0 d6x0 d9x0 bad) (fun d9x0 => ezUse i b v k r e w a c j G f t u ezOk2 78 p2 p13 p16 p24 q0a q1a d2x0 d3x0 d5x0 d6x0 d7x0 d8x0 d9x0 bad)) (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk2 79 p2 p3 p11 p13 p16 p24 q0a d2x0 d4x0 d5x0 d6x0 d7x0 d8x0 bad)) (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk3 0 p2 p3 p9 p11 p15 p16 p20 p24 q0a d0x0 d2x0 d4x0 d6x0 d7x0 bad)) (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk3 1 p18 p21 q0a q2a d2x0 d6x0))) (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk3 2 p2 p15 p16 p18 p20 p21 p23 p24 p26 p28 q0a q1a d2x0 d4x0 bad))) (fun d2x0 => Or.elim ezS0 (fun d3x0 => Or.elim ezS13 (fun d4x0 => Or.elim ezS14 (fun d5x0 => Or.elim ezS15 (fun d6x0 => Or.elim ezS16 (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk3 3 p1 p3 p9 p11 p20 p23 q0a q2a d3x0 d5x0 d6x0 d7x0) (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk3 4 p2 p7 p9 p11 p15 p20 p21 p23 p24 q0a q1a d2x0 d3x0 d7x0 bad)) (fun d6x0 => Or.elim ezS17 (fun d7x0 => Or.elim ezS18 (fun d8x0 => Or.elim ezS6 (fun d9x0 => ezUse i b v k r e w a c j G f t u ezOk3 5 p1 p3 p9 p11 p20 p23 q0a q2a d3x0 d7x0 d8x0 d9x0) (fun d9x0 => ezUse i b v k r e w a c j G f t u ezOk3 6 p2 p7 p9 p11 p15 p20 p21 p23 p24 q0a q1a d3x0 d6x0 d9x0 bad)) (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk3 7 p2 p7 p9 p11 p15 p17 p20 p21 p23 p24 q0a q1a d3x0 d8x0 bad)) (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk3 8 p1 p2 p7 p11 p15 p17 p20 p21 p23 p24 q1a d3x0 d6x0 d7x0 bad))) (fun d5x0 => Or.elim ezS1 (fun d6x0 => Or.elim ezS19 (fun d7x0 => Or.elim ezS12 (fun d8x0 => Or.elim ezS3 (fun d9x0 => ezUse i b v k r e w a c j G f t u ezOk3 9 p2 p5 p7 p9 p11 p15 p20 p23 p24 q0a q1a d5x0 d6x0 d9x0 bad) (fun d9x0 => ezUse i b v k r e w a c j G f t u ezOk3 10 p1 p2 p7 p9 p15 p17 p20 p24 q1a d2x0 d5x0 d6x0 d8x0 d9x0 bad)) (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk3 11 p2 p3 p7 p9 p11 p15 p20 p24 q0a d2x0 d3x0 d5x0 d6x0 d8x0 bad)) (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk3 12 p2 p7 p11 p15 p17 p20 p23 p24 q0a q1a d2x0 d3x0 d6x0 d7x0 bad)) (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk3 13 p2 p7 p11 p15 p17 p20 p21 p23 p24 q0a q1a d2x0 d3x0 d6x0 bad))) (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk3 14 p2 p7 p9 p11 p15 p17 p20 p21 p23 p24 q0a q1a d3x0 d4x0 bad)) (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk3 15 p2 p7 p15 p18 p20 p21 p23 p24 p26 p28 q0a q1a d2x0 d3x0 bad))) (fun d1x0 => Or.elim ezS0 (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk3 16 p2 p7 p9 p11 p15 p17 p20 p21 p23 p24 q0a q1a d1x0 d2x0 bad) (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk3 17 p2 p7 p11 p15 p20 p21 p23 p24 p26 p28 q0a q1a d1x0 d2x0 bad))) (fun d0x0 => Or.elim ezS1 (fun d1x0 => Or.elim ezS11 (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk3 18 p2 p6 p7 p10 p13 p16 p24 p28 q0a q1a d0x0 d1x0 d2x0 bad) (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk3 19 p2 p7 p9 p11 p15 p16 p20 p24 p28 q0a q1a d0x0 d1x0 d2x0 bad)) (fun d1x0 => Or.elim ezS5 (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk3 20 p18 p21 q0a q2a d1x0 d2x0) (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk3 21 p2 p7 p11 p15 p17 p20 p21 p23 p24 p28 q0a q1a d0x0 d2x0 bad)))
-  ·have q0:0 ≤ i:=by clear * - cas three base hG hj hv hh;omega
-   have q0a:0 ≤ -i:=by clear * - cas three base hG hj hv hh;omega
-   have q1:0 ≤ v:=by clear * - cas three base hG hj hv hh;omega
-   have q1a:0 ≤ -v:=by clear * - cas three base hG hj hv hh;omega
-   have q2:0 ≤ e-1:=by clear * - cas three base hG hj hv hh;omega
-   have q2a:0 ≤ -e+1:=by clear * - cas three base hG hj hv hh;omega
-   exact Or.elim ezS2 (fun d0x0 => ezUse i b v k r e w a c j G f t u ezOk3 22 p8 p16 q0a d0x0) (fun d0x0 => Or.elim ezS8 (fun d1x0 => Or.elim ezS0 (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk3 23 p2 p9 p11 p15 p17 p20 p21 p23 p24 q0a q1a q2 d0x0 d2x0 bad) (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk3 24 p2 p15 p18 p20 p21 p23 p24 p26 p28 q0a q1a q2 d0x0 d2x0 bad)) (fun d1x0 => Or.elim ezS0 (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk3 25 p2 p9 p11 p15 p17 p20 p21 p23 p24 q0a q1a q2 d1x0 d2x0 bad) (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk3 26 p2 p11 p15 p20 p21 p23 p24 p26 p28 q0a q1a q2 d1x0 d2x0 bad)))
-  ·have q0:0 ≤ i-1:=by clear * - cas three base hG hj hv hh;omega
-   have q0a:0 ≤ -i+1:=by clear * - cas three base hG hj hv hh;omega
-   have q1:0 ≤ v:=by clear * - cas three base hG hj hv hh;omega
-   have q1a:0 ≤ -v:=by clear * - cas three base hG hj hv hh;omega
-   have q2:0 ≤ e-1:=by clear * - cas three base hG hj hv hh;omega
-   have q2a:0 ≤ -e+1:=by clear * - cas three base hG hj hv hh;omega
-   have q3:0 ≤ b:=by clear * - cas three base hG hj hv hh;omega
-   have q3a:0 ≤ -b:=by clear * - cas three base hG hj hv hh;omega
-   exact ezUse i b v k r e w a c j G f t u ezOk3 27 p9 p11 p15 p18 p20 p21 p23 p24 p26 p28 q0 q1a q2 q3a bad
-  ·have q0:0 ≤ i-1:=by clear * - cas three base hG hj hv hh;omega
-   have q0a:0 ≤ -i+1:=by clear * - cas three base hG hj hv hh;omega
-   have q1:0 ≤ v:=by clear * - cas three base hG hj hv hh;omega
-   have q1a:0 ≤ -v:=by clear * - cas three base hG hj hv hh;omega
-   have q2:0 ≤ e-1:=by clear * - cas three base hG hj hv hh;omega
-   have q2a:0 ≤ -e+1:=by clear * - cas three base hG hj hv hh;omega
-   have q3:0 ≤ b-1:=by clear * - cas three base hG hj hv hh;omega
-   have q3a:0 ≤ -b+1:=by clear * - cas three base hG hj hv hh;omega
-   exact Or.elim ezS0 (fun d0x0 => ezUse i b v k r e w a c j G f t u ezOk3 28 p6 p9 p11 p15 p17 p20 p21 p23 p24 q0 q1a q2 q3a d0x0 bad) (fun d0x0 => ezUse i b v k r e w a c j G f t u ezOk3 29 p9 p15 p18 p20 p21 p23 p24 p26 p28 q0 q1a q2 q3a d0x0 bad)
-  ·have q0:0 ≤ i:=by clear * - cas three base hG hj hv hh;omega
-   have q0a:0 ≤ -i:=by clear * - cas three base hG hj hv hh;omega
-   have q1:0 ≤ v-1:=by clear * - cas three base hG hj hv hh;omega
-   have q1a:0 ≤ -v+1:=by clear * - cas three base hG hj hv hh;omega
-   have q2:0 ≤ e-1:=by clear * - cas three base hG hj hv hh;omega
-   have q2a:0 ≤ -e+1:=by clear * - cas three base hG hj hv hh;omega
-   have q3:0 ≤ a-1:=by clear * - cas three base hG hj hv hh;omega
-   have q3a:0 ≤ -a+1:=by clear * - cas three base hG hj hv hh;omega
-   have q4:0 ≤ 2*k-w-4:=by clear * - cas three base hG hj hv hh;omega
-   have q5:0 ≤ r-1:=by clear * - cas three base hG hj hv hh;omega
-   exact Or.elim ezS8 (fun d0x0 => Or.elim ezS0 (fun d1x0 => ezUse i b v k r e w a c j G f t u ezOk3 30 p2 p11 p15 p17 p20 p21 p23 p24 q0a q1a q2 q3 q5 d1x0 bad) (fun d1x0 => Or.elim ezS1 (fun d2x0 => Or.elim ezS20 (fun d3x0 => Or.elim ezS2 (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk3 31 p8 p18 q0a q3 d4x0) (fun d4x0 => Or.elim ezS21 (fun d5x0 => Or.elim ezS5 (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk3 32 p2 p15 p20 p23 p24 p28 q0a q1a q2 q3 d1x0 d2x0 d5x0 d6x0 bad) (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk3 33 p2 p15 p20 p23 p24 p26 p28 q0a q1a q2 q3 d1x0 d2x0 d6x0 bad)) (fun d5x0 => Or.elim ezS11 (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk3 34 p2 p13 p24 p26 p28 q0a q1a q2 d1x0 d2x0 d4x0 d5x0 d6x0 bad) (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk3 35 p2 p11 p15 p20 p24 p26 p28 q0a q1a q2 q3 d2x0 d4x0 d6x0 bad)))) (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk3 36 p2 p15 p20 p23 p24 p26 p28 q0a q1a q2 q3 d1x0 d2x0 d3x0 bad)) (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk3 37 p21 q3a d2x0))) (fun d0x0 => Or.elim ezS0 (fun d1x0 => ezUse i b v k r e w a c j G f t u ezOk3 38 p2 p11 p15 p17 p20 p21 p23 p24 q0a q1a q2 q3 d0x0 d1x0 bad) (fun d1x0 => ezUse i b v k r e w a c j G f t u ezOk3 39 p2 p15 p19 p20 p21 p24 p26 p28 q0a q1a q2 q3a d0x0 d1x0 bad))
- ·have p23:0 ≤ G-32:=by clear * - hG hj hv hh h fst;omega
-  have p24:0 ≤ -e+j:=by clear * - hG hj hv hh h fst;omega
-  have p24a:0 ≤ e-j:=by clear * - hG hj hv hh h fst;omega
-  have p25:0 ≤ -i-v+e:=by clear * - hG hj hv hh h fst;omega
-  have p26:0 ≤ -r+f+2*t+2:=by clear * - hG hj hv hh h fst;omega
-  have p28:0 ≤ -i-r+w-1:=by clear * - hG hj hv hh h fst;omega
-  have p29:0 ≤ r+w-a-2*G:=by clear * - hG hj hv hh h fst;omega
-  have p29a:0 ≤ -r-w+a+2*G:=by clear * - hG hj hv hh h fst;omega
-  have p30:0 ≤ i-4*v+2*r-w:=by clear * - hG hj hv hh h fst;omega
-  have p31:0 ≤ 5*i+4*r-2*e-5*w+4*G+2:=by clear * - hG hj hv hh h fst;omega
-  have cs:(0 ≤ i ∧ 0 ≤ -i ∧ 0 ≤ v ∧ 0 ≤ -v ∧ 0 ≤ e ∧ 0 ≤ -e) ∨ (0 ≤ i ∧ 0 ≤ -i ∧ 0 ≤ v ∧ 0 ≤ -v ∧ 0 ≤ e-1 ∧ 0 ≤ -e+1) ∨ (0 ≤ i-1 ∧ 0 ≤ -i+1 ∧ 0 ≤ v ∧ 0 ≤ -v ∧ 0 ≤ e-1 ∧ 0 ≤ -e+1 ∧ 0 ≤ b ∧ 0 ≤ -b) ∨ (0 ≤ i-1 ∧ 0 ≤ -i+1 ∧ 0 ≤ v ∧ 0 ≤ -v ∧ 0 ≤ e-1 ∧ 0 ≤ -e+1 ∧ 0 ≤ b-1 ∧ 0 ≤ -b+1) ∨ (0 ≤ i ∧ 0 ≤ -i ∧ 0 ≤ v-1 ∧ 0 ≤ -v+1 ∧ 0 ≤ e-1 ∧ 0 ≤ -e+1):=by
+  .have q0:0 <= i:=by clear * - cas three base hG hj hv hh;omega
+   have q0a:0 <= -i:=by clear * - cas three base hG hj hv hh;omega
+   have q1:0 <= v:=by clear * - cas three base hG hj hv hh;omega
+   have q1a:0 <= -v:=by clear * - cas three base hG hj hv hh;omega
+   have q2:0 <= e:=by clear * - cas three base hG hj hv hh;omega
+   have q2a:0 <= -e:=by clear * - cas three base hG hj hv hh;omega
+   exact Or.elim ezS7 (fun d0x0 => Or.elim ezS8 (fun d1x0 => Or.elim ezS5 (fun d2x0 => Or.elim ezS6 (fun d3x0 => _e 14 p9 p20 p23 p28 q0a q2a d0x0 d2x0 d3x0) (fun d3x0 => Or.elim ezS0 (fun d4x0 => Or.elim ezS9 (fun d5x0 => Or.elim ezS10 (fun d6x0 => _e 222 p1 p3 p9 p11 p20 p23 q0a q2a d2x0 d4x0 d5x0 d6x0) (fun d6x0 => _e 223 p2 p9 p11 p15 p16 p20 p21 p23 p24 q0a q1a d2x0 d4x0 d6x0 bad)) (fun d5x0 => Or.elim ezS1 (fun d6x0 => Or.elim ezS11 (fun d7x0 => Or.elim ezS12 (fun d8x0 => Or.elim ezS3 (fun d9x0 => _e 224 p2 p3 p9 p11 p13 p16 p20 p23 p24 q0a d0x0 d2x0 d6x0 d9x0 bad) (fun d9x0 => _e 225 p2 p13 p16 p24 q0a q1a d2x0 d3x0 d5x0 d6x0 d7x0 d8x0 d9x0 bad)) (fun d8x0 => _e 226 p2 p3 p11 p13 p16 p24 q0a d2x0 d4x0 d5x0 d6x0 d7x0 d8x0 bad)) (fun d7x0 => _e 227 p2 p3 p9 p11 p15 p16 p20 p24 q0a d0x0 d2x0 d4x0 d6x0 d7x0 bad)) (fun d6x0 => _e 228 p18 p21 q0a q2a d2x0 d6x0))) (fun d4x0 => _e 229 p2 p15 p16 p18 p20 p21 p23 p24 p26 p28 q0a q1a d2x0 d4x0 bad))) (fun d2x0 => Or.elim ezS0 (fun d3x0 => Or.elim ezS13 (fun d4x0 => Or.elim ezS14 (fun d5x0 => Or.elim ezS15 (fun d6x0 => Or.elim ezS16 (fun d7x0 => _e 230 p1 p3 p9 p11 p20 p23 q0a q2a d3x0 d5x0 d6x0 d7x0) (fun d7x0 => _e 231 p2 p7 p9 p11 p15 p20 p21 p23 p24 q0a q1a d2x0 d3x0 d7x0 bad)) (fun d6x0 => Or.elim ezS17 (fun d7x0 => Or.elim ezS18 (fun d8x0 => Or.elim ezS6 (fun d9x0 => _e 232 p1 p3 p9 p11 p20 p23 q0a q2a d3x0 d7x0 d8x0 d9x0) (fun d9x0 => _e 233 p2 p7 p9 p11 p15 p20 p21 p23 p24 q0a q1a d3x0 d6x0 d9x0 bad)) (fun d8x0 => _e 234 p2 p7 p9 p11 p15 p17 p20 p21 p23 p24 q0a q1a d3x0 d8x0 bad)) (fun d7x0 => _e 235 p1 p2 p7 p11 p15 p17 p20 p21 p23 p24 q1a d3x0 d6x0 d7x0 bad))) (fun d5x0 => Or.elim ezS1 (fun d6x0 => Or.elim ezS19 (fun d7x0 => Or.elim ezS12 (fun d8x0 => Or.elim ezS3 (fun d9x0 => _e 236 p2 p5 p7 p9 p11 p15 p20 p23 p24 q0a q1a d5x0 d6x0 d9x0 bad) (fun d9x0 => _e 237 p1 p2 p7 p9 p15 p17 p20 p24 q1a d2x0 d5x0 d6x0 d8x0 d9x0 bad)) (fun d8x0 => _e 238 p2 p3 p7 p9 p11 p15 p20 p24 q0a d2x0 d3x0 d5x0 d6x0 d8x0 bad)) (fun d7x0 => _e 239 p2 p7 p11 p15 p17 p20 p23 p24 q0a q1a d2x0 d3x0 d6x0 d7x0 bad)) (fun d6x0 => _e 240 p2 p7 p11 p15 p17 p20 p21 p23 p24 q0a q1a d2x0 d3x0 d6x0 bad))) (fun d4x0 => _e 241 p2 p7 p9 p11 p15 p17 p20 p21 p23 p24 q0a q1a d3x0 d4x0 bad)) (fun d3x0 => _e 242 p2 p7 p15 p18 p20 p21 p23 p24 p26 p28 q0a q1a d2x0 d3x0 bad))) (fun d1x0 => Or.elim ezS0 (fun d2x0 => _e 243 p2 p7 p9 p11 p15 p17 p20 p21 p23 p24 q0a q1a d1x0 d2x0 bad) (fun d2x0 => _e 244 p2 p7 p11 p15 p20 p21 p23 p24 p26 p28 q0a q1a d1x0 d2x0 bad))) (fun d0x0 => Or.elim ezS1 (fun d1x0 => Or.elim ezS11 (fun d2x0 => _e 245 p2 p6 p7 p10 p13 p16 p24 p28 q0a q1a d0x0 d1x0 d2x0 bad) (fun d2x0 => _e 246 p2 p7 p9 p11 p15 p16 p20 p24 p28 q0a q1a d0x0 d1x0 d2x0 bad)) (fun d1x0 => Or.elim ezS5 (fun d2x0 => _e 1 p18 p21 q0a q2a d1x0 d2x0) (fun d2x0 => _e 247 p2 p7 p11 p15 p17 p20 p21 p23 p24 p28 q0a q1a d0x0 d2x0 bad)))
+  .have q0:0 <= i:=by clear * - cas three base hG hj hv hh;omega
+   have q0a:0 <= -i:=by clear * - cas three base hG hj hv hh;omega
+   have q1:0 <= v:=by clear * - cas three base hG hj hv hh;omega
+   have q1a:0 <= -v:=by clear * - cas three base hG hj hv hh;omega
+   have q2:0 <= e-1:=by clear * - cas three base hG hj hv hh;omega
+   have q2a:0 <= -e+1:=by clear * - cas three base hG hj hv hh;omega
+   exact Or.elim ezS2 (fun d0x0 => _e 4 p8 p16 q0a d0x0) (fun d0x0 => Or.elim ezS8 (fun d1x0 => Or.elim ezS0 (fun d2x0 => _e 248 p2 p9 p11 p15 p17 p20 p21 p23 p24 q0a q1a q2 d0x0 d2x0 bad) (fun d2x0 => _e 249 p2 p15 p18 p20 p21 p23 p24 p26 p28 q0a q1a q2 d0x0 d2x0 bad)) (fun d1x0 => Or.elim ezS0 (fun d2x0 => _e 250 p2 p9 p11 p15 p17 p20 p21 p23 p24 q0a q1a q2 d1x0 d2x0 bad) (fun d2x0 => _e 251 p2 p11 p15 p20 p21 p23 p24 p26 p28 q0a q1a q2 d1x0 d2x0 bad)))
+  .have q0:0 <= i-1:=by clear * - cas three base hG hj hv hh;omega
+   have q0a:0 <= -i+1:=by clear * - cas three base hG hj hv hh;omega
+   have q1:0 <= v:=by clear * - cas three base hG hj hv hh;omega
+   have q1a:0 <= -v:=by clear * - cas three base hG hj hv hh;omega
+   have q2:0 <= e-1:=by clear * - cas three base hG hj hv hh;omega
+   have q2a:0 <= -e+1:=by clear * - cas three base hG hj hv hh;omega
+   have q3:0 <= b:=by clear * - cas three base hG hj hv hh;omega
+   have q3a:0 <= -b:=by clear * - cas three base hG hj hv hh;omega
+   exact _e 252 p9 p11 p15 p18 p20 p21 p23 p24 p26 p28 q0 q1a q2 q3a bad
+  .have q0:0 <= i-1:=by clear * - cas three base hG hj hv hh;omega
+   have q0a:0 <= -i+1:=by clear * - cas three base hG hj hv hh;omega
+   have q1:0 <= v:=by clear * - cas three base hG hj hv hh;omega
+   have q1a:0 <= -v:=by clear * - cas three base hG hj hv hh;omega
+   have q2:0 <= e-1:=by clear * - cas three base hG hj hv hh;omega
+   have q2a:0 <= -e+1:=by clear * - cas three base hG hj hv hh;omega
+   have q3:0 <= b-1:=by clear * - cas three base hG hj hv hh;omega
+   have q3a:0 <= -b+1:=by clear * - cas three base hG hj hv hh;omega
+   exact Or.elim ezS0 (fun d0x0 => _e 253 p6 p9 p11 p15 p17 p20 p21 p23 p24 q0 q1a q2 q3a d0x0 bad) (fun d0x0 => _e 254 p9 p15 p18 p20 p21 p23 p24 p26 p28 q0 q1a q2 q3a d0x0 bad)
+  .have q0:0 <= i:=by clear * - cas three base hG hj hv hh;omega
+   have q0a:0 <= -i:=by clear * - cas three base hG hj hv hh;omega
+   have q1:0 <= v-1:=by clear * - cas three base hG hj hv hh;omega
+   have q1a:0 <= -v+1:=by clear * - cas three base hG hj hv hh;omega
+   have q2:0 <= e-1:=by clear * - cas three base hG hj hv hh;omega
+   have q2a:0 <= -e+1:=by clear * - cas three base hG hj hv hh;omega
+   have q3:0 <= a-1:=by clear * - cas three base hG hj hv hh;omega
+   have q3a:0 <= -a+1:=by clear * - cas three base hG hj hv hh;omega
+   have q4:0 <= 2*k-w-4:=by clear * - cas three base hG hj hv hh;omega
+   have q5:0 <= r-1:=by clear * - cas three base hG hj hv hh;omega
+   exact Or.elim ezS8 (fun d0x0 => Or.elim ezS0 (fun d1x0 => _e 255 p2 p11 p15 p17 p20 p21 p23 p24 q0a q1a q2 q3 q5 d1x0 bad) (fun d1x0 => Or.elim ezS1 (fun d2x0 => Or.elim ezS20 (fun d3x0 => Or.elim ezS2 (fun d4x0 => _e 65 p8 p18 q0a q3 d4x0) (fun d4x0 => Or.elim ezS21 (fun d5x0 => Or.elim ezS5 (fun d6x0 => _e 256 p2 p15 p20 p23 p24 p28 q0a q1a q2 q3 d1x0 d2x0 d5x0 d6x0 bad) (fun d6x0 => _e 257 p2 p15 p20 p23 p24 p26 p28 q0a q1a q2 q3 d1x0 d2x0 d6x0 bad)) (fun d5x0 => Or.elim ezS11 (fun d6x0 => _e 258 p2 p13 p24 p26 p28 q0a q1a q2 d1x0 d2x0 d4x0 d5x0 d6x0 bad) (fun d6x0 => _e 259 p2 p11 p15 p20 p24 p26 p28 q0a q1a q2 q3 d2x0 d4x0 d6x0 bad)))) (fun d3x0 => _e 260 p2 p15 p20 p23 p24 p26 p28 q0a q1a q2 q3 d1x0 d2x0 d3x0 bad)) (fun d2x0 => _e 13 p21 q3a d2x0))) (fun d0x0 => Or.elim ezS0 (fun d1x0 => _e 261 p2 p11 p15 p17 p20 p21 p23 p24 q0a q1a q2 q3 d0x0 d1x0 bad) (fun d1x0 => _e 262 p2 p15 p19 p20 p21 p24 p26 p28 q0a q1a q2 q3a d0x0 d1x0 bad))
+ .have p23:0 <= G-32:=by clear * - hG hj hv hh h fst;omega
+  have p24:0 <= -e+j:=by clear * - hG hj hv hh h fst;omega
+  have p24a:0 <= e-j:=by clear * - hG hj hv hh h fst;omega
+  have p25:0 <= -i-v+e:=by clear * - hG hj hv hh h fst;omega
+  have p26:0 <= -r+f+2*t+2:=by clear * - hG hj hv hh h fst;omega
+  have p28:0 <= -i-r+w-1:=by clear * - hG hj hv hh h fst;omega
+  have p29:0 <= r+w-a-2*G:=by clear * - hG hj hv hh h fst;omega
+  have p29a:0 <= -r-w+a+2*G:=by clear * - hG hj hv hh h fst;omega
+  have p30:0 <= i-4*v+2*r-w:=by clear * - hG hj hv hh h fst;omega
+  have p31:0 <= 5*i+4*r-2*e-5*w+4*G+2:=by clear * - hG hj hv hh h fst;omega
+  have cs:(0 <= i /\ 0 <= -i /\ 0 <= v /\ 0 <= -v /\ 0 <= e /\ 0 <= -e) \/ (0 <= i /\ 0 <= -i /\ 0 <= v /\ 0 <= -v /\ 0 <= e-1 /\ 0 <= -e+1) \/ (0 <= i-1 /\ 0 <= -i+1 /\ 0 <= v /\ 0 <= -v /\ 0 <= e-1 /\ 0 <= -e+1 /\ 0 <= b /\ 0 <= -b) \/ (0 <= i-1 /\ 0 <= -i+1 /\ 0 <= v /\ 0 <= -v /\ 0 <= e-1 /\ 0 <= -e+1 /\ 0 <= b-1 /\ 0 <= -b+1) \/ (0 <= i /\ 0 <= -i /\ 0 <= v-1 /\ 0 <= -v+1 /\ 0 <= e-1 /\ 0 <= -e+1):=by
    clear * - base hG hj hv hh
    by_cases hi:i=1
-   ·by_cases hb:b=1
-    ·right; right; right; left; omega
-    ·right; right; left; omega
+   .by_cases hb:b=1
+    .right; right; right; left; omega
+    .right; right; left; omega
    by_cases hvv:v=1
-   ·right; right; right; right; omega
+   .right; right; right; right; omega
    by_cases he:e=1
-   ·right; left; omega
-   ·left; omega
+   .right; left; omega
+   .left; omega
   rcases cs with cas|cas|cas|cas|cas
-  ·have q0:0 ≤ i:=by clear * - cas three base hG hj hv hh;omega
-   have q0a:0 ≤ -i:=by clear * - cas three base hG hj hv hh;omega
-   have q1:0 ≤ v:=by clear * - cas three base hG hj hv hh;omega
-   have q1a:0 ≤ -v:=by clear * - cas three base hG hj hv hh;omega
-   have q2:0 ≤ e:=by clear * - cas three base hG hj hv hh;omega
-   have q2a:0 ≤ -e:=by clear * - cas three base hG hj hv hh;omega
-   exact Or.elim ezS21 (fun d0x0 => Or.elim ezS5 (fun d1x0 => ezUse i b v k r e w a c j G f t u ezOk3 40 p9 p23 p29 p31 q0a q2a d0x0 d1x0) (fun d1x0 => Or.elim ezS22 (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk3 41 p2 p7 p9 p11 p15 p21 p23 p24 p26 p29 q0a q1a d0x0 d2x0 bad) (fun d2x0 => Or.elim ezS11 (fun d3x0 => Or.elim ezS23 (fun d4x0 => Or.elim ezS15 (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk3 42 p9 p23 p29 p31 q0a q2a d4x0 d5x0) (fun d5x0 => Or.elim ezS24 (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk3 43 p2 p7 p13 p21 p24 p26 p29 p30 p31 q0a q1a d2x0 d3x0 d6x0 bad) (fun d6x0 => Or.elim ezS1 (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk3 44 p1 p2 p7 p13 p22 p24 p26 p29a q1a d2x0 d3x0 d5x0 d6x0 d7x0 bad) (fun d7x0 => Or.elim ezS18 (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk3 45 p21 p23 p29 p31 q0a q2a d4x0 d7x0 d8x0) (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk3 46 p2 p7 p13 p21 p24 p26 p29 p31 q0a q1a d2x0 d3x0 d6x0 d8x0 bad))))) (fun d4x0 => Or.elim ezS25 (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk3 47 p26 d4x0 d5x0) (fun d5x0 => Or.elim ezS1 (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk3 48 p1 p2 p7 p13 p22 p24 p29a q1a d1x0 d2x0 d3x0 d4x0 d5x0 d6x0 bad) (fun d6x0 => Or.elim ezS15 (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk3 49 p21 p23 p29 p31 q0a q2a d0x0 d6x0 d7x0) (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk3 50 p2 p7 p13 p21 p24 p29 p31 q0a q1a d0x0 d2x0 d3x0 d5x0 d7x0 bad))))) (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk3 51 p2 p3 p7 p9 p11 p15 p21 p24 p26 p29 p30 q0a d0x0 d3x0 bad)))) (fun d0x0 => Or.elim ezS26 (fun d1x0 => Or.elim ezS22 (fun d2x0 => Or.elim ezS15 (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk3 52 p1 p3 p9 p11 p23 p29 q0a q2a d1x0 d2x0 d3x0) (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk3 53 p1 p2 p7 p11 p15 p21 p23 p24 p26 p29 q1a d0x0 d2x0 d3x0 bad)) (fun d2x0 => Or.elim ezS15 (fun d3x0 => Or.elim ezS11 (fun d4x0 => Or.elim ezS1 (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk3 54 p2 p7 p13 p16 p22 p24 p26 p29a q0a q1a d0x0 d2x0 d4x0 d5x0 bad) (fun d5x0 => Or.elim ezS5 (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk3 55 p18 p21 q0a q2a d5x0 d6x0) (fun d6x0 => Or.elim ezS27 (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk3 56 p1 p2 p7 p13 p22 p24 p26 p29a q1a d0x0 d2x0 d4x0 d6x0 d7x0 bad) (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk3 57 p18 p21 q0a q2a d3x0 d7x0)))) (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk3 58 p9 p29 p31 q0a q2a d1x0 d3x0 d4x0)) (fun d3x0 => Or.elim ezS11 (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk3 59 p2 p7 p13 p21 p24 p26 p29 p31 q0a q1a d0x0 d2x0 d3x0 d4x0 bad) (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk3 60 p2 p3 p7 p9 p11 p15 p21 p24 p26 p29 p30 q0a d1x0 d4x0 bad)))) (fun d1x0 => Or.elim ezS11 (fun d2x0 => Or.elim ezS22 (fun d3x0 => Or.elim ezS28 (fun d4x0 => Or.elim ezS5 (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk3 61 p1 p3 p9 p11 p23 p29 q0a q2a d3x0 d4x0 d5x0) (fun d5x0 => Or.elim ezS29 (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk3 62 p26 d1x0 d6x0) (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk3 63 p1 p2 p7 p11 p13 p21 p23 p24 p29 q1a d3x0 d4x0 d5x0 d6x0 bad))) (fun d4x0 => Or.elim ezS1 (fun d5x0 => Or.elim ezS19 (fun d6x0 => Or.elim ezS30 (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk3 64 p1 p3 p9 p11 p23 p28 p29 q0a d7x0) (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk3 65 p2 p7 p13 p16 p24 p26 p29a q0a q1a d2x0 d4x0 d5x0 d6x0 d7x0 bad)) (fun d6x0 => Or.elim ezS31 (fun d7x0 => Or.elim ezS5 (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk3 66 p1 p3 p11 p23 p29 q0a q2a d3x0 d6x0 d7x0 d8x0) (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk3 67 p1 p2 p7 p11 p13 p22 p24 p26 p29a q1a d2x0 d4x0 d5x0 d8x0 bad)) (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk3 68 p2 p7 p11 p13 p16 p22 p24 p26 p29a q0a q1a d2x0 d5x0 d7x0 bad))) (fun d5x0 => Or.elim ezS5 (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk3 69 p18 p21 q0a q2a d5x0 d6x0) (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk3 70 p1 p2 p7 p11 p13 p21 p23 p24 p26 p29 q1a d3x0 d4x0 d6x0 bad)))) (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk3 71 p2 p7 p13 p16 p18 p21 p24 p26 p29a q0a q1a d1x0 d2x0 d3x0 bad)) (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk3 72 p2 p3 p7 p11 p15 p16 p18 p21 p24 p26 p29 p30 q0a d2x0 bad)))
-  ·have q0:0 ≤ i:=by clear * - cas three base hG hj hv hh;omega
-   have q0a:0 ≤ -i:=by clear * - cas three base hG hj hv hh;omega
-   have q1:0 ≤ v:=by clear * - cas three base hG hj hv hh;omega
-   have q1a:0 ≤ -v:=by clear * - cas three base hG hj hv hh;omega
-   have q2:0 ≤ e-1:=by clear * - cas three base hG hj hv hh;omega
-   have q2a:0 ≤ -e+1:=by clear * - cas three base hG hj hv hh;omega
-   exact Or.elim ezS2 (fun d0x0 => ezUse i b v k r e w a c j G f t u ezOk3 73 p8 p16 q0a d0x0) (fun d0x0 => Or.elim ezS21 (fun d1x0 => Or.elim ezS5 (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk3 74 p8 p9 p23 p29 p31 q0a d1x0 d2x0) (fun d2x0 => Or.elim ezS23 (fun d3x0 => Or.elim ezS15 (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk3 75 p8 p9 p23 p29 p31 q0a d3x0 d4x0) (fun d4x0 => Or.elim ezS24 (fun d5x0 => Or.elim ezS18 (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk3 76 p8 p9 p23 p29 p31 q0a d5x0 d6x0) (fun d6x0 => Or.elim ezS32 (fun d7x0 => Or.elim ezS13 (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk3 77 p8 p9 p23 p29 p31 q0a d7x0 d8x0) (fun d8x0 => Or.elim ezS33 (fun d9x0 => Or.elim ezS34 (fun d10x0 => ezUse i b v k r e w a c j G f t u ezOk3 78 p8 p9 p23 p29 p31 q0a d9x0 d10x0) (fun d10x0 => Or.elim ezS35 (fun d11x0 => Or.elim ezS20 (fun d12x0 => ezUse i b v k r e w a c j G f t u ezOk3 79 p8 p9 p23 p29 p31 q0a d11x0 d12x0) (fun d12x0 => Or.elim ezS36 (fun d13x0 => Or.elim ezS37 (fun d14x0 => ezUse i b v k r e w a c j G f t u ezOk4 0 p8 p9 p23 p29 p31 q0a d13x0 d14x0) (fun d14x0 => Or.elim ezS38 (fun d15x0 => ezUse i b v k r e w a c j G f t u ezOk4 1 p2 p9 p11 p15 p21 p23 p24 p26 p29 p31 q0a q1a q2 d15x0 bad) (fun d15x0 => ezUse i b v k r e w a c j G f t u ezOk4 2 p2 p11 p15 p21 p23 p24 p26 p29 p31 q0a q1a q2 d14x0 d15x0 bad))) (fun d13x0 => Or.elim ezS22 (fun d14x0 => ezUse i b v k r e w a c j G f t u ezOk4 3 p2 p9 p11 p15 p21 p23 p24 p26 p29 q0a q1a q2 d11x0 d14x0 bad) (fun d14x0 => ezUse i b v k r e w a c j G f t u ezOk4 4 p2 p9 p11 p15 p21 p24 p26 p29 p31 q0a q1a q2 d11x0 d14x0 bad)))) (fun d11x0 => Or.elim ezS22 (fun d12x0 => ezUse i b v k r e w a c j G f t u ezOk4 5 p2 p9 p11 p15 p21 p23 p24 p26 p29 q0a q1a q2 d9x0 d12x0 bad) (fun d12x0 => ezUse i b v k r e w a c j G f t u ezOk4 6 p2 p9 p11 p15 p21 p24 p26 p29 p31 q0a q1a q2 d9x0 d12x0 bad)))) (fun d9x0 => Or.elim ezS22 (fun d10x0 => ezUse i b v k r e w a c j G f t u ezOk4 7 p2 p9 p11 p15 p21 p23 p24 p26 p29 q0a q1a q2 d7x0 d10x0 bad) (fun d10x0 => ezUse i b v k r e w a c j G f t u ezOk4 8 p2 p9 p11 p15 p21 p24 p26 p29 p31 q0a q1a q2 d7x0 d10x0 bad)))) (fun d7x0 => Or.elim ezS22 (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk4 9 p2 p9 p11 p15 p21 p23 p24 p26 p29 q0a q1a q2 d5x0 d8x0 bad) (fun d8x0 => Or.elim ezS13 (fun d9x0 => ezUse i b v k r e w a c j G f t u ezOk4 10 p2 p3 p15 p21 p24 p26 p29 p30 p31 q0a q2 d5x0 d8x0 d9x0 bad) (fun d9x0 => ezUse i b v k r e w a c j G f t u ezOk4 11 p2 p11 p15 p21 p24 p26 p29 p31 q0a q1a q2 d7x0 d8x0 d9x0 bad))))) (fun d5x0 => Or.elim ezS22 (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk4 12 p2 p9 p11 p15 p21 p23 p24 p26 p29 q0a q1a q2 d3x0 d6x0 bad) (fun d6x0 => Or.elim ezS18 (fun d7x0 => Or.elim ezS11 (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk4 13 p2 p13 p21 p24 p26 p29 p31 q0a q1a q2 d4x0 d5x0 d6x0 d8x0 bad) (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk4 14 p8 p9 p29 p31 q0a d3x0 d7x0 d8x0)) (fun d7x0 => Or.elim ezS11 (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk4 15 p2 p13 p21 p24 p26 p29 p31 q0a q1a q2 d5x0 d6x0 d7x0 d8x0 bad) (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk4 16 p2 p9 p11 p15 p21 p24 p26 p29 p31 q0a q1a q2 d3x0 d8x0 bad)))))) (fun d3x0 => Or.elim ezS22 (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk4 17 p2 p9 p11 p15 p21 p23 p24 p26 p29 q0a q1a q2 d1x0 d4x0 bad) (fun d4x0 => Or.elim ezS15 (fun d5x0 => Or.elim ezS11 (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk4 18 p2 p13 p21 p24 p26 p29 p31 q0a q1a q2 d2x0 d3x0 d4x0 d6x0 bad) (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk4 19 p8 p9 p29 p31 q0a d1x0 d5x0 d6x0)) (fun d5x0 => Or.elim ezS11 (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk4 20 p2 p13 p21 p24 p26 p29 p31 q0a q1a q2 d3x0 d4x0 d5x0 d6x0 bad) (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk4 21 p2 p9 p11 p15 p21 p24 p26 p29 p31 q0a q1a q2 d1x0 d6x0 bad)))))) (fun d1x0 => Or.elim ezS22 (fun d2x0 => Or.elim ezS28 (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk4 22 p2 p9 p11 p15 p21 p23 p24 p26 p29 q0a q1a q2 d2x0 d3x0 bad) (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk4 23 p1 p2 p11 p15 p21 p23 p24 p26 p29 q1a q2 d0x0 d2x0 d3x0 bad)) (fun d2x0 => Or.elim ezS28 (fun d3x0 => Or.elim ezS11 (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk4 24 p2 p13 p21 p24 p26 p29 p31 q0a q1a q2 d0x0 d1x0 d2x0 d4x0 bad) (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk4 25 p2 p9 p11 p15 p21 p24 p26 p29 p31 q0a q1a q2 d3x0 d4x0 bad)) (fun d3x0 => Or.elim ezS39 (fun d4x0 => Or.elim ezS11 (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk4 26 p2 p13 p18 p21 p24 p26 p29a q0a q1a q2 d0x0 d2x0 d3x0 d5x0 bad) (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk4 27 p2 p9 p11 p15 p21 p24 p26 p29 q0a q1a q2 d0x0 d4x0 d5x0 bad)) (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk4 28 p2 p9 p11 p15 p21 p24 p26 p29 p31 q0a q1a q2 d0x0 d4x0 bad)))))
-  ·have q0:0 ≤ i-1:=by clear * - cas three base hG hj hv hh;omega
-   have q0a:0 ≤ -i+1:=by clear * - cas three base hG hj hv hh;omega
-   have q1:0 ≤ v:=by clear * - cas three base hG hj hv hh;omega
-   have q1a:0 ≤ -v:=by clear * - cas three base hG hj hv hh;omega
-   have q2:0 ≤ e-1:=by clear * - cas three base hG hj hv hh;omega
-   have q2a:0 ≤ -e+1:=by clear * - cas three base hG hj hv hh;omega
-   have q3:0 ≤ b:=by clear * - cas three base hG hj hv hh;omega
-   have q3a:0 ≤ -b:=by clear * - cas three base hG hj hv hh;omega
-   exact ezUse i b v k r e w a c j G f t u ezOk4 29 p3 p11 p15 p16 p18 p21 p23 p24 p26 p29 p30 q0 q2 q3a bad
-  ·have q0:0 ≤ i-1:=by clear * - cas three base hG hj hv hh;omega
-   have q0a:0 ≤ -i+1:=by clear * - cas three base hG hj hv hh;omega
-   have q1:0 ≤ v:=by clear * - cas three base hG hj hv hh;omega
-   have q1a:0 ≤ -v:=by clear * - cas three base hG hj hv hh;omega
-   have q2:0 ≤ e-1:=by clear * - cas three base hG hj hv hh;omega
-   have q2a:0 ≤ -e+1:=by clear * - cas three base hG hj hv hh;omega
-   have q3:0 ≤ b-1:=by clear * - cas three base hG hj hv hh;omega
-   have q3a:0 ≤ -b+1:=by clear * - cas three base hG hj hv hh;omega
-   exact Or.elim ezS22 (fun d0x0 => Or.elim ezS31 (fun d1x0 => Or.elim ezS2 (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk4 30 p3 p8 p9 p11 p23 p29 q0a q3 d0x0 d1x0 d2x0) (fun d2x0 => Or.elim ezS28 (fun d3x0 => Or.elim ezS5 (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk4 31 p3 p8 p9 p11 p23 p29 q0a q3 d0x0 d3x0 d4x0) (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk4 32 p9 p11 p15 p21 p23 p24 p26 p29 q0 q1a q2 q3a d0x0 d4x0 bad)) (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk4 33 p11 p15 p21 p23 p24 p26 p29 q0 q1a q2 q3a d0x0 d2x0 d3x0 bad))) (fun d1x0 => ezUse i b v k r e w a c j G f t u ezOk4 34 p11 p15 p16 p18 p21 p24 p26 p29 q0 q1a q2 q3a d0x0 d1x0 bad)) (fun d0x0 => Or.elim ezS2 (fun d1x0 => Or.elim ezS26 (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk4 35 p3 p8 p15 p18 p21 p24 p26 p29 p30 q0 q3a d0x0 d1x0 d2x0 bad) (fun d2x0 => Or.elim ezS28 (fun d3x0 => Or.elim ezS11 (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk4 36 p13 p16 p18 p21 p24 p26 p29a q0 q1a q2 q3a d0x0 d2x0 d4x0 bad) (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk4 37 p8 p9 p29 p31 q0a d1x0 d3x0 d4x0)) (fun d3x0 => Or.elim ezS11 (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk4 38 p13 p16 p18 p21 p24 p26 p29a q0 q1a q2 q3a d0x0 d3x0 d4x0 bad) (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk4 39 p3 p11 p15 p16 p18 p21 p24 p26 p29 p30 q0 q2 q3a d4x0 bad)))) (fun d1x0 => Or.elim ezS21 (fun d2x0 => Or.elim ezS15 (fun d3x0 => Or.elim ezS5 (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk4 40 p3 p8 p15 p21 p23 p24 p26 p29 p30 q0 q3a d0x0 d2x0 d4x0 bad) (fun d4x0 => Or.elim ezS11 (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk4 41 p13 p21 p24 p26 p29 p30 p31 q0 q1a q2 q3a d0x0 d4x0 d5x0 bad) (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk4 42 p8 p9 p29 p31 q0a d2x0 d3x0 d5x0))) (fun d3x0 => Or.elim ezS11 (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk4 43 p13 p21 p24 p26 p29 p30 p31 q0 q1a q2 q3a d0x0 d3x0 d4x0 bad) (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk4 44 p3 p9 p11 p15 p21 p24 p26 p29 p30 q0 q2 q3a d2x0 d4x0 bad))) (fun d2x0 => Or.elim ezS26 (fun d3x0 => Or.elim ezS11 (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk4 45 p13 p18 p21 p24 p26 p31 q0 q1a q2 q3a d0x0 d1x0 d2x0 d4x0 bad) (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk4 46 p3 p9 p11 p15 p21 p24 p26 p29 p30 q0 q2 q3a d3x0 d4x0 bad)) (fun d3x0 => Or.elim ezS28 (fun d4x0 => Or.elim ezS11 (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk4 47 p13 p18 p21 p24 p26 p29a q0 q1a q2 q3a d0x0 d1x0 d3x0 d5x0 bad) (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk4 48 p3 p9 p11 p15 p21 p24 p26 p29 p30 q0 q2 q3a d4x0 d5x0 bad)) (fun d4x0 => Or.elim ezS11 (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk4 49 p13 p18 p21 p24 p26 p29a q0 q1a q2 q3a d0x0 d1x0 d4x0 d5x0 bad) (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk4 50 p11 p15 p21 p24 p26 p29 p30 p31 q0 q1a q2 q3a d1x0 d5x0 bad))))))
-  ·have q0:0 ≤ i:=by clear * - cas three base hG hj hv hh;omega
-   have q0a:0 ≤ -i:=by clear * - cas three base hG hj hv hh;omega
-   have q1:0 ≤ v-1:=by clear * - cas three base hG hj hv hh;omega
-   have q1a:0 ≤ -v+1:=by clear * - cas three base hG hj hv hh;omega
-   have q2:0 ≤ e-1:=by clear * - cas three base hG hj hv hh;omega
-   have q2a:0 ≤ -e+1:=by clear * - cas three base hG hj hv hh;omega
-   have q3:0 ≤ a-1:=by clear * - cas three base hG hj hv hh;omega
-   have q3a:0 ≤ -a+1:=by clear * - cas three base hG hj hv hh;omega
-   have q4:0 ≤ 2*k-w-4:=by clear * - cas three base hG hj hv hh;omega
-   have q5:0 ≤ r-1:=by clear * - cas three base hG hj hv hh;omega
-   exact Or.elim ezS2 (fun d0x0 => ezUse i b v k r e w a c j G f t u ezOk4 51 p8 p18 q0a q3 d0x0) (fun d0x0 => Or.elim ezS22 (fun d1x0 => Or.elim ezS1 (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk4 52 p2 p11 p15 p23 p24 p26 p29 q0a q1a q2 q3 d0x0 d1x0 d2x0 bad) (fun d2x0 => ezUse i b v k r e w a c j G f t u ezOk4 53 p21 q3a d2x0)) (fun d1x0 => Or.elim ezS28 (fun d2x0 => Or.elim ezS1 (fun d3x0 => Or.elim ezS5 (fun d4x0 => Or.elim ezS11 (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk4 54 p1 p2 p13 p22 p24 p26 p29a p30 q1 q2 d0x0 d1x0 d3x0 d5x0 bad) (fun d5x0 => ezUse i b v k r e w a c j G f t u ezOk4 55 p8 p29 p31 q0a q3 d2x0 d4x0 d5x0)) (fun d4x0 => Or.elim ezS26 (fun d5x0 => Or.elim ezS15 (fun d6x0 => Or.elim ezS11 (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk4 56 p1 p2 p13 p22 p24 p26 p29a p30 q1 q2 d1x0 d3x0 d4x0 d7x0 bad) (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk4 57 p8 p29 p31 q0a q3 d5x0 d6x0 d7x0)) (fun d6x0 => Or.elim ezS21 (fun d7x0 => Or.elim ezS18 (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk4 58 p2 p8 p15 p24 p26 p29 p30 q0a q1 q3 d1x0 d3x0 d7x0 d8x0 bad) (fun d8x0 => Or.elim ezS23 (fun d9x0 => ezUse i b v k r e w a c j G f t u ezOk4 59 p1 p2 p11 p15 p24 p26 p29 p30 q1 q2 q3 d1x0 d3x0 d9x0 bad) (fun d9x0 => ezUse i b v k r e w a c j G f t u ezOk4 60 p1 p2 p11 p15 p24 p26 p29 p30 q1a q2 q3 d3x0 d8x0 d9x0 bad))) (fun d7x0 => Or.elim ezS39 (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk4 61 p1 p2 p11 p15 p24 p26 p29 q1a q2 q3 d3x0 d6x0 d7x0 d8x0 bad) (fun d8x0 => ezUse i b v k r e w a c j G f t u ezOk4 62 p1 p2 p11 p15 p24 p26 p29 p30 q1 q2 q3 d3x0 d5x0 d8x0 bad)))) (fun d5x0 => Or.elim ezS39 (fun d6x0 => Or.elim ezS11 (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk4 63 p1 p2 p13 p22 p24 p26 p29a q1a q2 d1x0 d3x0 d4x0 d5x0 d7x0 bad) (fun d7x0 => ezUse i b v k r e w a c j G f t u ezOk4 64 p2 p11 p15 p24 p26 p29 q0a q1a q2 q3 d2x0 d3x0 d6x0 d7x0 bad)) (fun d6x0 => ezUse i b v k r e w a c j G f t u ezOk4 65 p1 p2 p11 p15 p24 p26 p29 p30 q1 q2 q3 d2x0 d3x0 d6x0 bad)))) (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk4 66 p21 q3a d3x0)) (fun d2x0 => Or.elim ezS39 (fun d3x0 => Or.elim ezS11 (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk4 67 p1 p2 p13 p21 p24 p26 p29a q1a q2 q3a d0x0 d1x0 d2x0 d4x0 bad) (fun d4x0 => ezUse i b v k r e w a c j G f t u ezOk4 68 p2 p11 p15 p21 p24 p26 p29 q0a q1a q2 q3 d0x0 d3x0 d4x0 bad)) (fun d3x0 => ezUse i b v k r e w a c j G f t u ezOk4 69 p1 p2 p11 p15 p21 p24 p26 p29 p30 q1 q2 q3a d0x0 d3x0 bad))))
+  .have q0:0 <= i:=by clear * - cas three base hG hj hv hh;omega
+   have q0a:0 <= -i:=by clear * - cas three base hG hj hv hh;omega
+   have q1:0 <= v:=by clear * - cas three base hG hj hv hh;omega
+   have q1a:0 <= -v:=by clear * - cas three base hG hj hv hh;omega
+   have q2:0 <= e:=by clear * - cas three base hG hj hv hh;omega
+   have q2a:0 <= -e:=by clear * - cas three base hG hj hv hh;omega
+   exact Or.elim ezS21 (fun d0x0 => Or.elim ezS5 (fun d1x0 => _e 71 p9 p23 p29 p31 q0a q2a d0x0 d1x0) (fun d1x0 => Or.elim ezS22 (fun d2x0 => _e 263 p2 p7 p9 p11 p15 p21 p23 p24 p26 p29 q0a q1a d0x0 d2x0 bad) (fun d2x0 => Or.elim ezS11 (fun d3x0 => Or.elim ezS23 (fun d4x0 => Or.elim ezS15 (fun d5x0 => _e 72 p9 p23 p29 p31 q0a q2a d4x0 d5x0) (fun d5x0 => Or.elim ezS24 (fun d6x0 => _e 264 p2 p7 p13 p21 p24 p26 p29 p30 p31 q0a q1a d2x0 d3x0 d6x0 bad) (fun d6x0 => Or.elim ezS1 (fun d7x0 => _e 265 p1 p2 p7 p13 p22 p24 p26 p29a q1a d2x0 d3x0 d5x0 d6x0 d7x0 bad) (fun d7x0 => Or.elim ezS18 (fun d8x0 => _e 88 p21 p23 p29 p31 q0a q2a d4x0 d7x0 d8x0) (fun d8x0 => _e 266 p2 p7 p13 p21 p24 p26 p29 p31 q0a q1a d2x0 d3x0 d6x0 d8x0 bad))))) (fun d4x0 => Or.elim ezS25 (fun d5x0 => _e 92 p26 d4x0 d5x0) (fun d5x0 => Or.elim ezS1 (fun d6x0 => _e 267 p1 p2 p7 p13 p22 p24 p29a q1a d1x0 d2x0 d3x0 d4x0 d5x0 d6x0 bad) (fun d6x0 => Or.elim ezS15 (fun d7x0 => _e 94 p21 p23 p29 p31 q0a q2a d0x0 d6x0 d7x0) (fun d7x0 => _e 268 p2 p7 p13 p21 p24 p29 p31 q0a q1a d0x0 d2x0 d3x0 d5x0 d7x0 bad))))) (fun d3x0 => _e 269 p2 p3 p7 p9 p11 p15 p21 p24 p26 p29 p30 q0a d0x0 d3x0 bad)))) (fun d0x0 => Or.elim ezS26 (fun d1x0 => Or.elim ezS22 (fun d2x0 => Or.elim ezS15 (fun d3x0 => _e 270 p1 p3 p9 p11 p23 p29 q0a q2a d1x0 d2x0 d3x0) (fun d3x0 => _e 271 p1 p2 p7 p11 p15 p21 p23 p24 p26 p29 q1a d0x0 d2x0 d3x0 bad)) (fun d2x0 => Or.elim ezS15 (fun d3x0 => Or.elim ezS11 (fun d4x0 => Or.elim ezS1 (fun d5x0 => _e 272 p2 p7 p13 p16 p22 p24 p26 p29a q0a q1a d0x0 d2x0 d4x0 d5x0 bad) (fun d5x0 => Or.elim ezS5 (fun d6x0 => _e 1 p18 p21 q0a q2a d5x0 d6x0) (fun d6x0 => Or.elim ezS27 (fun d7x0 => _e 273 p1 p2 p7 p13 p22 p24 p26 p29a q1a d0x0 d2x0 d4x0 d6x0 d7x0 bad) (fun d7x0 => _e 274 p18 p21 q0a q2a d3x0 d7x0)))) (fun d4x0 => _e 275 p9 p29 p31 q0a q2a d1x0 d3x0 d4x0)) (fun d3x0 => Or.elim ezS11 (fun d4x0 => _e 276 p2 p7 p13 p21 p24 p26 p29 p31 q0a q1a d0x0 d2x0 d3x0 d4x0 bad) (fun d4x0 => _e 277 p2 p3 p7 p9 p11 p15 p21 p24 p26 p29 p30 q0a d1x0 d4x0 bad)))) (fun d1x0 => Or.elim ezS11 (fun d2x0 => Or.elim ezS22 (fun d3x0 => Or.elim ezS28 (fun d4x0 => Or.elim ezS5 (fun d5x0 => _e 278 p1 p3 p9 p11 p23 p29 q0a q2a d3x0 d4x0 d5x0) (fun d5x0 => Or.elim ezS29 (fun d6x0 => _e 279 p26 d1x0 d6x0) (fun d6x0 => _e 280 p1 p2 p7 p11 p13 p21 p23 p24 p29 q1a d3x0 d4x0 d5x0 d6x0 bad))) (fun d4x0 => Or.elim ezS1 (fun d5x0 => Or.elim ezS19 (fun d6x0 => Or.elim ezS30 (fun d7x0 => _e 281 p1 p3 p9 p11 p23 p28 p29 q0a d7x0) (fun d7x0 => _e 282 p2 p7 p13 p16 p24 p26 p29a q0a q1a d2x0 d4x0 d5x0 d6x0 d7x0 bad)) (fun d6x0 => Or.elim ezS31 (fun d7x0 => Or.elim ezS5 (fun d8x0 => _e 283 p1 p3 p11 p23 p29 q0a q2a d3x0 d6x0 d7x0 d8x0) (fun d8x0 => _e 284 p1 p2 p7 p11 p13 p22 p24 p26 p29a q1a d2x0 d4x0 d5x0 d8x0 bad)) (fun d7x0 => _e 285 p2 p7 p11 p13 p16 p22 p24 p26 p29a q0a q1a d2x0 d5x0 d7x0 bad))) (fun d5x0 => Or.elim ezS5 (fun d6x0 => _e 1 p18 p21 q0a q2a d5x0 d6x0) (fun d6x0 => _e 286 p1 p2 p7 p11 p13 p21 p23 p24 p26 p29 q1a d3x0 d4x0 d6x0 bad)))) (fun d3x0 => _e 287 p2 p7 p13 p16 p18 p21 p24 p26 p29a q0a q1a d1x0 d2x0 d3x0 bad)) (fun d2x0 => _e 288 p2 p3 p7 p11 p15 p16 p18 p21 p24 p26 p29 p30 q0a d2x0 bad)))
+  .have q0:0 <= i:=by clear * - cas three base hG hj hv hh;omega
+   have q0a:0 <= -i:=by clear * - cas three base hG hj hv hh;omega
+   have q1:0 <= v:=by clear * - cas three base hG hj hv hh;omega
+   have q1a:0 <= -v:=by clear * - cas three base hG hj hv hh;omega
+   have q2:0 <= e-1:=by clear * - cas three base hG hj hv hh;omega
+   have q2a:0 <= -e+1:=by clear * - cas three base hG hj hv hh;omega
+   exact Or.elim ezS2 (fun d0x0 => _e 4 p8 p16 q0a d0x0) (fun d0x0 => Or.elim ezS21 (fun d1x0 => Or.elim ezS5 (fun d2x0 => _e 120 p8 p9 p23 p29 p31 q0a d1x0 d2x0) (fun d2x0 => Or.elim ezS23 (fun d3x0 => Or.elim ezS15 (fun d4x0 => _e 121 p8 p9 p23 p29 p31 q0a d3x0 d4x0) (fun d4x0 => Or.elim ezS24 (fun d5x0 => Or.elim ezS18 (fun d6x0 => _e 122 p8 p9 p23 p29 p31 q0a d5x0 d6x0) (fun d6x0 => Or.elim ezS32 (fun d7x0 => Or.elim ezS13 (fun d8x0 => _e 123 p8 p9 p23 p29 p31 q0a d7x0 d8x0) (fun d8x0 => Or.elim ezS33 (fun d9x0 => Or.elim ezS34 (fun d10x0 => _e 124 p8 p9 p23 p29 p31 q0a d9x0 d10x0) (fun d10x0 => Or.elim ezS35 (fun d11x0 => Or.elim ezS20 (fun d12x0 => _e 125 p8 p9 p23 p29 p31 q0a d11x0 d12x0) (fun d12x0 => Or.elim ezS36 (fun d13x0 => Or.elim ezS37 (fun d14x0 => _e 126 p8 p9 p23 p29 p31 q0a d13x0 d14x0) (fun d14x0 => Or.elim ezS38 (fun d15x0 => _e 289 p2 p9 p11 p15 p21 p23 p24 p26 p29 p31 q0a q1a q2 d15x0 bad) (fun d15x0 => _e 290 p2 p11 p15 p21 p23 p24 p26 p29 p31 q0a q1a q2 d14x0 d15x0 bad))) (fun d13x0 => Or.elim ezS22 (fun d14x0 => _e 291 p2 p9 p11 p15 p21 p23 p24 p26 p29 q0a q1a q2 d11x0 d14x0 bad) (fun d14x0 => _e 292 p2 p9 p11 p15 p21 p24 p26 p29 p31 q0a q1a q2 d11x0 d14x0 bad)))) (fun d11x0 => Or.elim ezS22 (fun d12x0 => _e 293 p2 p9 p11 p15 p21 p23 p24 p26 p29 q0a q1a q2 d9x0 d12x0 bad) (fun d12x0 => _e 294 p2 p9 p11 p15 p21 p24 p26 p29 p31 q0a q1a q2 d9x0 d12x0 bad)))) (fun d9x0 => Or.elim ezS22 (fun d10x0 => _e 295 p2 p9 p11 p15 p21 p23 p24 p26 p29 q0a q1a q2 d7x0 d10x0 bad) (fun d10x0 => _e 296 p2 p9 p11 p15 p21 p24 p26 p29 p31 q0a q1a q2 d7x0 d10x0 bad)))) (fun d7x0 => Or.elim ezS22 (fun d8x0 => _e 297 p2 p9 p11 p15 p21 p23 p24 p26 p29 q0a q1a q2 d5x0 d8x0 bad) (fun d8x0 => Or.elim ezS13 (fun d9x0 => _e 298 p2 p3 p15 p21 p24 p26 p29 p30 p31 q0a q2 d5x0 d8x0 d9x0 bad) (fun d9x0 => _e 299 p2 p11 p15 p21 p24 p26 p29 p31 q0a q1a q2 d7x0 d8x0 d9x0 bad))))) (fun d5x0 => Or.elim ezS22 (fun d6x0 => _e 300 p2 p9 p11 p15 p21 p23 p24 p26 p29 q0a q1a q2 d3x0 d6x0 bad) (fun d6x0 => Or.elim ezS18 (fun d7x0 => Or.elim ezS11 (fun d8x0 => _e 301 p2 p13 p21 p24 p26 p29 p31 q0a q1a q2 d4x0 d5x0 d6x0 d8x0 bad) (fun d8x0 => _e 147 p8 p9 p29 p31 q0a d3x0 d7x0 d8x0)) (fun d7x0 => Or.elim ezS11 (fun d8x0 => _e 302 p2 p13 p21 p24 p26 p29 p31 q0a q1a q2 d5x0 d6x0 d7x0 d8x0 bad) (fun d8x0 => _e 303 p2 p9 p11 p15 p21 p24 p26 p29 p31 q0a q1a q2 d3x0 d8x0 bad)))))) (fun d3x0 => Or.elim ezS22 (fun d4x0 => _e 304 p2 p9 p11 p15 p21 p23 p24 p26 p29 q0a q1a q2 d1x0 d4x0 bad) (fun d4x0 => Or.elim ezS15 (fun d5x0 => Or.elim ezS11 (fun d6x0 => _e 305 p2 p13 p21 p24 p26 p29 p31 q0a q1a q2 d2x0 d3x0 d4x0 d6x0 bad) (fun d6x0 => _e 152 p8 p9 p29 p31 q0a d1x0 d5x0 d6x0)) (fun d5x0 => Or.elim ezS11 (fun d6x0 => _e 306 p2 p13 p21 p24 p26 p29 p31 q0a q1a q2 d3x0 d4x0 d5x0 d6x0 bad) (fun d6x0 => _e 307 p2 p9 p11 p15 p21 p24 p26 p29 p31 q0a q1a q2 d1x0 d6x0 bad)))))) (fun d1x0 => Or.elim ezS22 (fun d2x0 => Or.elim ezS28 (fun d3x0 => _e 308 p2 p9 p11 p15 p21 p23 p24 p26 p29 q0a q1a q2 d2x0 d3x0 bad) (fun d3x0 => _e 309 p1 p2 p11 p15 p21 p23 p24 p26 p29 q1a q2 d0x0 d2x0 d3x0 bad)) (fun d2x0 => Or.elim ezS28 (fun d3x0 => Or.elim ezS11 (fun d4x0 => _e 310 p2 p13 p21 p24 p26 p29 p31 q0a q1a q2 d0x0 d1x0 d2x0 d4x0 bad) (fun d4x0 => _e 311 p2 p9 p11 p15 p21 p24 p26 p29 p31 q0a q1a q2 d3x0 d4x0 bad)) (fun d3x0 => Or.elim ezS39 (fun d4x0 => Or.elim ezS11 (fun d5x0 => _e 312 p2 p13 p18 p21 p24 p26 p29a q0a q1a q2 d0x0 d2x0 d3x0 d5x0 bad) (fun d5x0 => _e 313 p2 p9 p11 p15 p21 p24 p26 p29 q0a q1a q2 d0x0 d4x0 d5x0 bad)) (fun d4x0 => _e 314 p2 p9 p11 p15 p21 p24 p26 p29 p31 q0a q1a q2 d0x0 d4x0 bad)))))
+  .have q0:0 <= i-1:=by clear * - cas three base hG hj hv hh;omega
+   have q0a:0 <= -i+1:=by clear * - cas three base hG hj hv hh;omega
+   have q1:0 <= v:=by clear * - cas three base hG hj hv hh;omega
+   have q1a:0 <= -v:=by clear * - cas three base hG hj hv hh;omega
+   have q2:0 <= e-1:=by clear * - cas three base hG hj hv hh;omega
+   have q2a:0 <= -e+1:=by clear * - cas three base hG hj hv hh;omega
+   have q3:0 <= b:=by clear * - cas three base hG hj hv hh;omega
+   have q3a:0 <= -b:=by clear * - cas three base hG hj hv hh;omega
+   exact _e 315 p3 p11 p15 p16 p18 p21 p23 p24 p26 p29 p30 q0 q2 q3a bad
+  .have q0:0 <= i-1:=by clear * - cas three base hG hj hv hh;omega
+   have q0a:0 <= -i+1:=by clear * - cas three base hG hj hv hh;omega
+   have q1:0 <= v:=by clear * - cas three base hG hj hv hh;omega
+   have q1a:0 <= -v:=by clear * - cas three base hG hj hv hh;omega
+   have q2:0 <= e-1:=by clear * - cas three base hG hj hv hh;omega
+   have q2a:0 <= -e+1:=by clear * - cas three base hG hj hv hh;omega
+   have q3:0 <= b-1:=by clear * - cas three base hG hj hv hh;omega
+   have q3a:0 <= -b+1:=by clear * - cas three base hG hj hv hh;omega
+   exact Or.elim ezS22 (fun d0x0 => Or.elim ezS31 (fun d1x0 => Or.elim ezS2 (fun d2x0 => _e 316 p3 p8 p9 p11 p23 p29 q0a q3 d0x0 d1x0 d2x0) (fun d2x0 => Or.elim ezS28 (fun d3x0 => Or.elim ezS5 (fun d4x0 => _e 317 p3 p8 p9 p11 p23 p29 q0a q3 d0x0 d3x0 d4x0) (fun d4x0 => _e 318 p9 p11 p15 p21 p23 p24 p26 p29 q0 q1a q2 q3a d0x0 d4x0 bad)) (fun d3x0 => _e 319 p11 p15 p21 p23 p24 p26 p29 q0 q1a q2 q3a d0x0 d2x0 d3x0 bad))) (fun d1x0 => _e 320 p11 p15 p16 p18 p21 p24 p26 p29 q0 q1a q2 q3a d0x0 d1x0 bad)) (fun d0x0 => Or.elim ezS2 (fun d1x0 => Or.elim ezS26 (fun d2x0 => _e 321 p3 p8 p15 p18 p21 p24 p26 p29 p30 q0 q3a d0x0 d1x0 d2x0 bad) (fun d2x0 => Or.elim ezS28 (fun d3x0 => Or.elim ezS11 (fun d4x0 => _e 322 p13 p16 p18 p21 p24 p26 p29a q0 q1a q2 q3a d0x0 d2x0 d4x0 bad) (fun d4x0 => _e 323 p8 p9 p29 p31 q0a d1x0 d3x0 d4x0)) (fun d3x0 => Or.elim ezS11 (fun d4x0 => _e 324 p13 p16 p18 p21 p24 p26 p29a q0 q1a q2 q3a d0x0 d3x0 d4x0 bad) (fun d4x0 => _e 325 p3 p11 p15 p16 p18 p21 p24 p26 p29 p30 q0 q2 q3a d4x0 bad)))) (fun d1x0 => Or.elim ezS21 (fun d2x0 => Or.elim ezS15 (fun d3x0 => Or.elim ezS5 (fun d4x0 => _e 326 p3 p8 p15 p21 p23 p24 p26 p29 p30 q0 q3a d0x0 d2x0 d4x0 bad) (fun d4x0 => Or.elim ezS11 (fun d5x0 => _e 327 p13 p21 p24 p26 p29 p30 p31 q0 q1a q2 q3a d0x0 d4x0 d5x0 bad) (fun d5x0 => _e 328 p8 p9 p29 p31 q0a d2x0 d3x0 d5x0))) (fun d3x0 => Or.elim ezS11 (fun d4x0 => _e 329 p13 p21 p24 p26 p29 p30 p31 q0 q1a q2 q3a d0x0 d3x0 d4x0 bad) (fun d4x0 => _e 330 p3 p9 p11 p15 p21 p24 p26 p29 p30 q0 q2 q3a d2x0 d4x0 bad))) (fun d2x0 => Or.elim ezS26 (fun d3x0 => Or.elim ezS11 (fun d4x0 => _e 331 p13 p18 p21 p24 p26 p31 q0 q1a q2 q3a d0x0 d1x0 d2x0 d4x0 bad) (fun d4x0 => _e 332 p3 p9 p11 p15 p21 p24 p26 p29 p30 q0 q2 q3a d3x0 d4x0 bad)) (fun d3x0 => Or.elim ezS28 (fun d4x0 => Or.elim ezS11 (fun d5x0 => _e 333 p13 p18 p21 p24 p26 p29a q0 q1a q2 q3a d0x0 d1x0 d3x0 d5x0 bad) (fun d5x0 => _e 334 p3 p9 p11 p15 p21 p24 p26 p29 p30 q0 q2 q3a d4x0 d5x0 bad)) (fun d4x0 => Or.elim ezS11 (fun d5x0 => _e 335 p13 p18 p21 p24 p26 p29a q0 q1a q2 q3a d0x0 d1x0 d4x0 d5x0 bad) (fun d5x0 => _e 336 p11 p15 p21 p24 p26 p29 p30 p31 q0 q1a q2 q3a d1x0 d5x0 bad))))))
+  .have q0:0 <= i:=by clear * - cas three base hG hj hv hh;omega
+   have q0a:0 <= -i:=by clear * - cas three base hG hj hv hh;omega
+   have q1:0 <= v-1:=by clear * - cas three base hG hj hv hh;omega
+   have q1a:0 <= -v+1:=by clear * - cas three base hG hj hv hh;omega
+   have q2:0 <= e-1:=by clear * - cas three base hG hj hv hh;omega
+   have q2a:0 <= -e+1:=by clear * - cas three base hG hj hv hh;omega
+   have q3:0 <= a-1:=by clear * - cas three base hG hj hv hh;omega
+   have q3a:0 <= -a+1:=by clear * - cas three base hG hj hv hh;omega
+   have q4:0 <= 2*k-w-4:=by clear * - cas three base hG hj hv hh;omega
+   have q5:0 <= r-1:=by clear * - cas three base hG hj hv hh;omega
+   exact Or.elim ezS2 (fun d0x0 => _e 65 p8 p18 q0a q3 d0x0) (fun d0x0 => Or.elim ezS22 (fun d1x0 => Or.elim ezS1 (fun d2x0 => _e 337 p2 p11 p15 p23 p24 p26 p29 q0a q1a q2 q3 d0x0 d1x0 d2x0 bad) (fun d2x0 => _e 13 p21 q3a d2x0)) (fun d1x0 => Or.elim ezS28 (fun d2x0 => Or.elim ezS1 (fun d3x0 => Or.elim ezS5 (fun d4x0 => Or.elim ezS11 (fun d5x0 => _e 338 p1 p2 p13 p22 p24 p26 p29a p30 q1 q2 d0x0 d1x0 d3x0 d5x0 bad) (fun d5x0 => _e 339 p8 p29 p31 q0a q3 d2x0 d4x0 d5x0)) (fun d4x0 => Or.elim ezS26 (fun d5x0 => Or.elim ezS15 (fun d6x0 => Or.elim ezS11 (fun d7x0 => _e 340 p1 p2 p13 p22 p24 p26 p29a p30 q1 q2 d1x0 d3x0 d4x0 d7x0 bad) (fun d7x0 => _e 341 p8 p29 p31 q0a q3 d5x0 d6x0 d7x0)) (fun d6x0 => Or.elim ezS21 (fun d7x0 => Or.elim ezS18 (fun d8x0 => _e 342 p2 p8 p15 p24 p26 p29 p30 q0a q1 q3 d1x0 d3x0 d7x0 d8x0 bad) (fun d8x0 => Or.elim ezS23 (fun d9x0 => _e 343 p1 p2 p11 p15 p24 p26 p29 p30 q1 q2 q3 d1x0 d3x0 d9x0 bad) (fun d9x0 => _e 344 p1 p2 p11 p15 p24 p26 p29 p30 q1a q2 q3 d3x0 d8x0 d9x0 bad))) (fun d7x0 => Or.elim ezS39 (fun d8x0 => _e 345 p1 p2 p11 p15 p24 p26 p29 q1a q2 q3 d3x0 d6x0 d7x0 d8x0 bad) (fun d8x0 => _e 346 p1 p2 p11 p15 p24 p26 p29 p30 q1 q2 q3 d3x0 d5x0 d8x0 bad)))) (fun d5x0 => Or.elim ezS39 (fun d6x0 => Or.elim ezS11 (fun d7x0 => _e 347 p1 p2 p13 p22 p24 p26 p29a q1a q2 d1x0 d3x0 d4x0 d5x0 d7x0 bad) (fun d7x0 => _e 348 p2 p11 p15 p24 p26 p29 q0a q1a q2 q3 d2x0 d3x0 d6x0 d7x0 bad)) (fun d6x0 => _e 349 p1 p2 p11 p15 p24 p26 p29 p30 q1 q2 q3 d2x0 d3x0 d6x0 bad)))) (fun d3x0 => _e 13 p21 q3a d3x0)) (fun d2x0 => Or.elim ezS39 (fun d3x0 => Or.elim ezS11 (fun d4x0 => _e 350 p1 p2 p13 p21 p24 p26 p29a q1a q2 q3a d0x0 d1x0 d2x0 d4x0 bad) (fun d4x0 => _e 351 p2 p11 p15 p21 p24 p26 p29 q0a q1a q2 q3 d0x0 d3x0 d4x0 bad)) (fun d3x0 => _e 352 p1 p2 p11 p15 p21 p24 p26 p29 p30 q1 q2 q3a d0x0 d3x0 bad))))
 end ProximityPrize.SubmissionBinaryLower.T60
 end

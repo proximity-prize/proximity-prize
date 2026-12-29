@@ -17,7 +17,6 @@ theorem split4:Ndom=linear emb low4+(linear emb high4)^(2^6):=by
  simpa only [linear,eval₂_C_X] using t.symm
 end
 end ProximityPrize.SubmissionBinaryLower.ucw
-
 namespace ProximityPrize.SubmissionBinaryLower.ucG
 open Polynomial ucw
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary

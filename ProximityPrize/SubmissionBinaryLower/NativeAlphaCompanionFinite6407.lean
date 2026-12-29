@@ -35,22 +35,22 @@ theorem uCZg {D:ubN} {s:ubh D}
   (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<527182)
-  (cap: ∀ i,D.k i≤3)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<529290)
+  (cap: ∀ i,D.k i<=3)
+  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 \/
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0):
   let k:=spatialDegree (udG p q r)
   let u:=spatialDegree (ud5 s q r)
   let pole:ℤ:=A.secondPhiPoleDegree B
   let l:ℤ:=(D.n0+D.n1:ℕ)
   let n₃:ℤ:=D.n3
-  (A.P≠0 → -2*u+2*pole≤4*k+spatialDegree A.P+spatialDegree B.next+14*l-16*n₃) ∧
+  (A.P≠0 -> -2*u+2*pole<=4*k+spatialDegree A.P+spatialDegree B.next+14*l-16*n₃) /\
   (let z:ℤ:=(uby.denominator (D.gj 2)).natDegree;
-   -u+2*pole+spatialDegree A.layer.next-2*spatialDegree B.next ≤
-    3*k+10*l-12*n₃+((D.gj 2).natDegree:ℤ)-z) ∧
-  (A.P=0 →
+   -u+2*pole+spatialDegree A.layer.next-2*spatialDegree B.next <=
+    3*k+10*l-12*n₃+((D.gj 2).natDegree:ℤ)-z) /\
+  (A.P=0 ->
    let z:ℤ:=(uby.denominator (D.gj 2)).natDegree;
-   -3*u+18*pole+max (4*(D.n1:ℤ)) ((D.n1:ℤ)+3*z) ≤
+   -3*u+18*pole+max (4*(D.n1:ℤ)) ((D.n1:ℤ)+3*z) <=
     18*k+4*((D.gj 2).natDegree:ℤ)+6*spatialDegree B.next+60*l-72*n₃):=by
  let k:=udG p q r
  let u:=ud5 s q r
@@ -101,49 +101,49 @@ theorem uCZg {D:ubN} {s:ubh D}
   dsimp only[odd,a]
   rw[ucj];omega
  refine ⟨?_,?_,?_⟩
- ·intro Pn
+ .intro Pn
   have row (x:L) (_:x∈set):
-    -2*ord x (ext u)+2*((-ord x Φ).toNat:ℤ)≤
+    -2*ord x (ext u)+2*((-ord x Φ).toNat:ℤ)<=
      4*ord x (ext k)+ord x (ext A.P)+ord x (ext B.next)+14*ucY D x-16*udQ D x:=by
    have z:((-ord x Φ).toNat:ℤ)=max 0 (-ord x Φ):=by omega
    rw[z]
    exact (point x).1 Pn
   have sum:=Finset.sum_le_sum row
-  rw[Finset.sum_add_distrib,←Finset.mul_sum,us,←Finset.mul_sum,←Nat.cast_sum,ts,
+  rw[Finset.sum_add_distrib,<-Finset.mul_sum,us,<-Finset.mul_sum,<-Nat.cast_sum,ts,
    Finset.sum_sub_distrib,Finset.sum_add_distrib,Finset.sum_add_distrib,Finset.sum_add_distrib,
-   ←Finset.mul_sum,ks,ujZ A.P Pn _ cp,fs,←Finset.mul_sum,←Finset.mul_sum,three] at sum
-  change -2*spatialDegree u+2*((ratModel Φ).denom.natDegree:ℤ)≤_
+   <-Finset.mul_sum,ks,ujZ A.P Pn _ cp,fs,<-Finset.mul_sum,<-Finset.mul_sum,three] at sum
+  change -2*spatialDegree u+2*((ratModel Φ).denom.natDegree:ℤ)<=_
   linarith only[sum,slots]
- ·have row (x:L) (_:x∈set):
-    -ord x (ext u)+2*((-ord x Φ).toNat:ℤ)+ord x (ext A.layer.next)-2*ord x (ext B.next) ≤
+ .have row (x:L) (_:x∈set):
+    -ord x (ext u)+2*((-ord x Φ).toNat:ℤ)+ord x (ext A.layer.next)-2*ord x (ext B.next) <=
      3*ord x (ext k)+10*ucY D x-12*udQ D x+ord x (ext a)-odd x:=by
    rw[show ((-ord x Φ).toNat:ℤ)=max 0 (-ord x Φ) by omega]
    exact (point x).2.1
   have sum:=Finset.sum_le_sum row
   rw[Finset.sum_sub_distrib,Finset.sum_add_distrib,Finset.sum_add_distrib,Finset.sum_neg_distrib,
-   us,←Finset.mul_sum,←Nat.cast_sum,ts,ujZ A.layer.next A.layer.next_ne _ cl,
-   ←Finset.mul_sum,fs,Finset.sum_sub_distrib,Finset.sum_add_distrib,Finset.sum_sub_distrib,
-   Finset.sum_add_distrib,←Finset.mul_sum,ks,←Finset.mul_sum,←Finset.mul_sum,three,asum',osum] at sum
-  change -spatialDegree u+2*((ratModel Φ).denom.natDegree:ℤ)+spatialDegree A.layer.next-2*spatialDegree B.next ≤
+   us,<-Finset.mul_sum,<-Nat.cast_sum,ts,ujZ A.layer.next A.layer.next_ne _ cl,
+   <-Finset.mul_sum,fs,Finset.sum_sub_distrib,Finset.sum_add_distrib,Finset.sum_sub_distrib,
+   Finset.sum_add_distrib,<-Finset.mul_sum,ks,<-Finset.mul_sum,<-Finset.mul_sum,three,asum',osum] at sum
+  change -spatialDegree u+2*((ratModel Φ).denom.natDegree:ℤ)+spatialDegree A.layer.next-2*spatialDegree B.next <=
    3*spatialDegree k+10*((D.n0+D.n1:ℕ):ℤ)-12*(D.n3:ℤ)+((D.gj 2).natDegree:ℤ)-z
   linarith only[sum,slots]
- ·intro Pzero
+ .intro Pzero
   let b:=uem D
   let save (x:L):=max (4*b x) (b x+3*odd x)
   have bs:(∑ x∈set,b x)=(D.n1:ℤ):=urE D set (Finset.subset_union_left.trans co)
-  have lower:max (4*(D.n1:ℤ)) ((D.n1:ℤ)+3*z) ≤ ∑ x∈set,save x:=by
-   rw[←bs,←osum,Finset.mul_sum,Finset.mul_sum,←Finset.sum_add_distrib]
+  have lower:max (4*(D.n1:ℤ)) ((D.n1:ℤ)+3*z) <= ∑ x∈set,save x:=by
+   rw[<-bs,<-osum,Finset.mul_sum,Finset.mul_sum,<-Finset.sum_add_distrib]
    exact max_le (Finset.sum_le_sum fun x _=> le_max_left _ _) (Finset.sum_le_sum fun x _=> le_max_right _ _)
   have row (x:L) (_:x∈set):
-    -3*ord x (ext u)+18*((-ord x Φ).toNat:ℤ)+save x≤
+    -3*ord x (ext u)+18*((-ord x Φ).toNat:ℤ)+save x<=
      18*ord x (ext k)+4*ord x (ext a)+6*ord x (ext B.next)+60*ucY D x-
       72*udQ D x:=by
    have z:((-ord x Φ).toNat:ℤ)=max 0 (-ord x Φ):=by omega
    rw[z]
    exact (point x).2.2 Pzero
   have sum:=Finset.sum_le_sum row
-  rw[Finset.sum_add_distrib,Finset.sum_add_distrib,←Finset.mul_sum,us,←Finset.mul_sum,←Nat.cast_sum,ts,
+  rw[Finset.sum_add_distrib,Finset.sum_add_distrib,<-Finset.mul_sum,us,<-Finset.mul_sum,<-Nat.cast_sum,ts,
    Finset.sum_sub_distrib,Finset.sum_add_distrib,Finset.sum_add_distrib,Finset.sum_add_distrib,
-   ←Finset.mul_sum,ks,←Finset.mul_sum,asum',←Finset.mul_sum,fs,←Finset.mul_sum,←Finset.mul_sum,three] at sum
-  change -3*spatialDegree u+18*((ratModel Φ).denom.natDegree:ℤ)+max (4*(D.n1:ℤ)) ((D.n1:ℤ)+3*z)≤_
+   <-Finset.mul_sum,ks,<-Finset.mul_sum,asum',<-Finset.mul_sum,fs,<-Finset.mul_sum,<-Finset.mul_sum,three] at sum
+  change -3*spatialDegree u+18*((ratModel Φ).denom.natDegree:ℤ)+max (4*(D.n1:ℤ)) ((D.n1:ℤ)+3*z)<=_
   linarith only[sum,slots,lower]

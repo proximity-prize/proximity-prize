@@ -4,6 +4,7 @@ import ProximityPrize.SubmissionBinaryLower.CpCell60i
 import ProximityPrize.SubmissionBinaryLower.CpCell60k
 import ProximityPrize.SubmissionBinaryLower.CpCell60q
 import ProximityPrize.SubmissionBinaryLower.CpCell60r
+import ProximityPrize.SubmissionBinaryLower.BetaReceiptDefs76
 set_option Elab.async false
 set_option linter.all false
 section UnitCpCharge60
@@ -14,7 +15,7 @@ set_option maxHeartbeats 5880000
 open ucs
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w:ℤ}
 theorem row_j (r:Cell .hb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .hb k l s a d o i b yy P R H T v):
- 0≤grade .hb k l s a d o (a%2) i b yy P R H T v w:=by
+ 0<=grade .hb k l s a d o (a%2) i b yy P R H T v w:=by
  have r0:=r.data.site
  have r3:=r.bs
  have r5:=r.data.leading
@@ -72,153 +73,153 @@ theorem row_j (r:Cell .hb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  subst zd
  clear * - eu ex ey ez hh je la na nb nc nd ne nf ng nh ni op pa pb pc pd pe previous r0 r10 r11 r12 r13 r15 r17 r18 r19 r20 r21 r23 r24 r25 r26 r27 r29 r3 r32 r33 r34 r35 r38 r39 r40 r41 r42 r43 r44 r45 r47 r5 r6 r7 r8 r9 red tr tu tw ty tz we yr0
  refine tree_j (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (v:=v) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (rA:=((-yy+g)%4)) (rB:=((xr)%4)) (rC:=((yr)%4)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
- ·clear * - r3;omega
- ·clear * - r0;omega
- ·clear * - r0;omega
- ·clear * - r34;omega
- ·clear * - r35;omega
- ·clear * - hh;omega
- ·clear * - r5;omega
- ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - r9;omega
- ·clear * - r10 r8;omega
- ·clear * - r11;omega
- ·clear * - r11 r9;omega
- ·clear * - r15 r18;omega
- ·clear * - r15 r18;omega
- ·clear * - r18 r44 r6 r7;omega
- ·clear * - r27;omega
- ·clear * - r17;omega
- ·clear * - yr0;omega
- ·clear * - red;omega
- ·clear * - r45;omega
- ·clear * - r47;omega
- ·clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
- ·clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
- ·clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
- ·clear * - r38;omega
- ·clear * - r39;omega
- ·clear * - r24;omega
- ·clear * - r18 r23 r44 r7;omega
- ·clear * - r18 r23 r44 r6 r7 r9;omega
- ·clear * - r12 r8;omega
- ·clear * - r10 r12 r8 r9;omega
- ·clear * - r21 r8;omega
- ·clear * - r10 r21 r8 r9;omega
- ·clear * - r20 r8;omega
- ·clear * - r0 r18 r27 r29 r43 r44 r7;omega
- ·clear * - r0 r3 r33 r5;omega
- ·clear * - r0 r3 r33;omega
- ·clear * - r0 r11 r3 r40 r9;omega
- ·clear * - r0 r26 r5;omega
- ·clear * - r18 r25 r43;omega
- ·clear * - r18 r25 r43;omega
- ·clear * - r18 r19 r41 r43 r8;omega
- ·clear * - r18 r19 r42 r43;omega
- ·clear * - r8 tr;omega
- ·clear * - ex;omega
- ·clear * - ex;omega
- ·clear * - ey;omega
- ·clear * - ey;omega
- ·clear * - eu;omega
- ·clear * - eu;omega
- ·clear * - ez;omega
- ·clear * - ez;omega
- ·clear * - ty;omega
- ·clear * - tz;omega
- ·clear * - tu;omega
- ·clear * - tw;omega
- ·clear * - la;omega
- ·clear * - la;omega
- ·clear * - ex ey je op we;omega
- ·clear * - na nb nc nd ne nf nh;omega
- ·clear * - na nb nc nd ne nf ni;omega
- ·clear * - previous;omega
- ·clear * - pa;omega
- ·clear * - pb;omega
- ·clear * - pc;omega
- ·clear * - pd;omega
- ·clear * - pe;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - ex ey je op we;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - na nb nc nd ne nf nh;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - na nb nc nd ne nf ni;omega
- ·clear * - ex ey je op we;omega
- ·clear * - ne nf;omega
- ·clear * - ex nc;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ex ey je op we;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - ex nc;omega
- ·clear * - ne;omega
- ·clear * - nd;omega
- ·clear * - r32;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - nd ne;omega
- ·clear * - ex nc;omega
- ·clear * - na nb nc nd ne nf ng;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - na nb nc nd ne nf ng;omega
- ·clear * - ex ey je na nb nc nd ne nf ng op we;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - nf;omega
- ·clear * - ex ey je na nb nc nd ne nf ng op we;omega
- ·clear * - ex nc nf;omega
- ·clear * - ex ey je op we;omega
- ·clear * - nf;omega
- ·clear * - nd;omega
- ·clear * - ex ey je op r32 we;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - ex ey je nf op we;omega
- ·clear * - ;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - ex ey je op r32 we;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - ;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - na nb nc nd ne nf ng;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - nf r32;omega
- ·clear * - nb;omega
- ·clear * - ex ey je op we;omega
- ·clear * - ex ey je op r32 we;omega
- ·clear * - ex ey je nd op we;omega
- ·clear * - na nb nc nd ne nf ng;omega
- ·clear * - r32;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - ;omega
- ·clear * - ex ey je op we;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - ex ey je nf op we;omega
- ·clear * - ex ey je nf op we;omega
- ·clear * - na nb nc nd ne nf ng;omega
- ·clear * - ex ey je na nb nc nd ne nf ng op we;omega
- ·clear * - ex na nb nc nd ne nf ng;omega
+ .clear * - r3;omega
+ .clear * - r0;omega
+ .clear * - r0;omega
+ .clear * - r34;omega
+ .clear * - r35;omega
+ .clear * - hh;omega
+ .clear * - r5;omega
+ .clear * - r5;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - r9;omega
+ .clear * - r10 r8;omega
+ .clear * - r11;omega
+ .clear * - r11 r9;omega
+ .clear * - r15 r18;omega
+ .clear * - r15 r18;omega
+ .clear * - r18 r44 r6 r7;omega
+ .clear * - r27;omega
+ .clear * - r17;omega
+ .clear * - yr0;omega
+ .clear * - red;omega
+ .clear * - r45;omega
+ .clear * - r47;omega
+ .clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
+ .clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
+ .clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
+ .clear * - r38;omega
+ .clear * - r39;omega
+ .clear * - r24;omega
+ .clear * - r18 r23 r44 r7;omega
+ .clear * - r18 r23 r44 r6 r7 r9;omega
+ .clear * - r12 r8;omega
+ .clear * - r10 r12 r8 r9;omega
+ .clear * - r21 r8;omega
+ .clear * - r10 r21 r8 r9;omega
+ .clear * - r20 r8;omega
+ .clear * - r0 r18 r27 r29 r43 r44 r7;omega
+ .clear * - r0 r3 r33 r5;omega
+ .clear * - r0 r3 r33;omega
+ .clear * - r0 r11 r3 r40 r9;omega
+ .clear * - r0 r26 r5;omega
+ .clear * - r18 r25 r43;omega
+ .clear * - r18 r25 r43;omega
+ .clear * - r18 r19 r41 r43 r8;omega
+ .clear * - r18 r19 r42 r43;omega
+ .clear * - r8 tr;omega
+ .clear * - ex;omega
+ .clear * - ex;omega
+ .clear * - ey;omega
+ .clear * - ey;omega
+ .clear * - eu;omega
+ .clear * - eu;omega
+ .clear * - ez;omega
+ .clear * - ez;omega
+ .clear * - ty;omega
+ .clear * - tz;omega
+ .clear * - tu;omega
+ .clear * - tw;omega
+ .clear * - la;omega
+ .clear * - la;omega
+ .clear * - ex ey je op we;omega
+ .clear * - na nb nc nd ne nf nh;omega
+ .clear * - na nb nc nd ne nf ni;omega
+ .clear * - previous;omega
+ .clear * - pa;omega
+ .clear * - pb;omega
+ .clear * - pc;omega
+ .clear * - pd;omega
+ .clear * - pe;omega
+ .clear * - na nb nc nd ne nf;omega
+ .clear * - na nb nc nd ne nf;omega
+ .clear * - ex ey je op we;omega
+ .clear * - na nb nc nd ne nf;omega
+ .clear * - na nb nc nd ne nf;omega
+ .clear * - na nb nc nd ne nf nh;omega
+ .clear * - na nb nc nd ne nf;omega
+ .clear * - na nb nc nd ne nf;omega
+ .clear * - na nb nc nd ne nf ni;omega
+ .clear * - ex ey je op we;omega
+ .clear * - ne nf;omega
+ .clear * - ex nc;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ex ey je op we;omega
+ .clear * - na nb nc nd ne nf;omega
+ .clear * - ex nc;omega
+ .clear * - ne;omega
+ .clear * - nd;omega
+ .clear * - r32;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - nd ne;omega
+ .clear * - ex nc;omega
+ .clear * - na nb nc nd ne nf ng;omega
+ .clear * - na nb nc nd ne nf;omega
+ .clear * - na nb nc nd ne nf;omega
+ .clear * - na nb nc nd ne nf ng;omega
+ .clear * - ex ey je na nb nc nd ne nf ng op we;omega
+ .clear * - na nb nc nd ne nf;omega
+ .clear * - nf;omega
+ .clear * - ex ey je na nb nc nd ne nf ng op we;omega
+ .clear * - ex nc nf;omega
+ .clear * - ex ey je op we;omega
+ .clear * - nf;omega
+ .clear * - nd;omega
+ .clear * - ex ey je op r32 we;omega
+ .clear * - na nb nc nd ne nf;omega
+ .clear * - ex ey je nf op we;omega
+ .clear * - ;omega
+ .clear * - na nb nc nd ne nf;omega
+ .clear * - ex ey je op r32 we;omega
+ .clear * - na nb nc nd ne nf;omega
+ .clear * - na nb nc nd ne nf;omega
+ .clear * - ;omega
+ .clear * - na nb nc nd ne nf;omega
+ .clear * - na nb nc nd ne nf;omega
+ .clear * - na nb nc nd ne nf ng;omega
+ .clear * - na nb nc nd ne nf;omega
+ .clear * - nf r32;omega
+ .clear * - nb;omega
+ .clear * - ex ey je op we;omega
+ .clear * - ex ey je op r32 we;omega
+ .clear * - ex ey je nd op we;omega
+ .clear * - na nb nc nd ne nf ng;omega
+ .clear * - r32;omega
+ .clear * - na nb nc nd ne nf;omega
+ .clear * - ;omega
+ .clear * - ex ey je op we;omega
+ .clear * - na nb nc nd ne nf;omega
+ .clear * - ex ey je nf op we;omega
+ .clear * - ex ey je nf op we;omega
+ .clear * - na nb nc nd ne nf ng;omega
+ .clear * - ex ey je na nb nc nd ne nf ng op we;omega
+ .clear * - ex na nb nc nd ne nf ng;omega
 end
 section
 set_option maxHeartbeats 4830000
 open ucs
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w:ℤ}
 theorem row_b (r:Cell .pb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .pb k l s a d o i b yy P R H T v):
- 0≤grade .pb k l s a d o (a%2) i b yy P R H T v w:=by
+ 0<=grade .pb k l s a d o (a%2) i b yy P R H T v w:=by
  have r0:=r.data.site
  have r3:=r.bs
  have r5:=r.data.leading
@@ -276,128 +277,128 @@ theorem row_b (r:Cell .pb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  subst zd
  clear * - eu ex ey ez hh je la na op pa pb pc pd pe previous r0 r10 r11 r12 r13 r15 r17 r18 r20 r21 r23 r24 r25 r26 r27 r29 r3 r30 r31 r32 r34 r35 r38 r39 r43 r44 r45 r47 r5 r6 r7 r8 r9 red tr tv tw tx ty tz we yr0
  refine tree_b (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (v:=v) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (rA:=((R+T)%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
- ·clear * - r0;omega
- ·clear * - r3;omega
- ·clear * - r0;omega
- ·clear * - r0;omega
- ·clear * - r34;omega
- ·clear * - r35;omega
- ·clear * - hh;omega
- ·clear * - r5;omega
- ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - r9;omega
- ·clear * - r10 r8;omega
- ·clear * - r11;omega
- ·clear * - r11 r9;omega
- ·clear * - r15 r18;omega
- ·clear * - r15 r18;omega
- ·clear * - r18 r44 r6 r7;omega
- ·clear * - r27;omega
- ·clear * - r31;omega
- ·clear * - r17;omega
- ·clear * - yr0;omega
- ·clear * - red;omega
- ·clear * - r45;omega
- ·clear * - r47;omega
- ·clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
- ·clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
- ·clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
- ·clear * - r38;omega
- ·clear * - r39;omega
- ·clear * - r24;omega
- ·clear * - r18 r23 r44 r7;omega
- ·clear * - r18 r23 r44 r6 r7 r9;omega
- ·clear * - r10 r12 r8 r9;omega
- ·clear * - r10 r21 r8 r9;omega
- ·clear * - r20 r8;omega
- ·clear * - r0 r18 r27 r29 r43 r44 r7;omega
- ·clear * - r0 r26 r5;omega
- ·clear * - r18 r25 r43;omega
- ·clear * - r8 tr;omega
- ·clear * - ex;omega
- ·clear * - ex;omega
- ·clear * - ey;omega
- ·clear * - ey;omega
- ·clear * - eu;omega
- ·clear * - eu;omega
- ·clear * - ez;omega
- ·clear * - ez;omega
- ·clear * - tx;omega
- ·clear * - ty;omega
- ·clear * - tz;omega
- ·clear * - tv;omega
- ·clear * - tw;omega
- ·clear * - la;omega
- ·clear * - ex ey je op we;omega
- ·clear * - previous;omega
- ·clear * - pa;omega
- ·clear * - pb;omega
- ·clear * - pc;omega
- ·clear * - pd;omega
- ·clear * - pe;omega
- ·clear * - ;omega
- ·clear * - ex ey je op we;omega
- ·clear * - na;omega
- ·clear * - r32;omega
- ·clear * - r18 r30 r32;omega
- ·clear * - ;omega
- ·clear * - na r18 r30;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - r32;omega
- ·clear * - na r32;omega
- ·clear * - na r32;omega
- ·clear * - eu na r18 r30;omega
- ·clear * - eu na;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - r18 r30;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - r32;omega
- ·clear * - na;omega
- ·clear * - r18 r30 r32;omega
- ·clear * - eu na;omega
- ·clear * - eu na;omega
- ·clear * - ;omega
- ·clear * - r18 r30;omega
- ·clear * - eu na;omega
- ·clear * - eu na;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - na r32;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - r32;omega
- ·clear * - eu na;omega
- ·clear * - eu na;omega
- ·clear * - ;omega
- ·clear * - eu na;omega
- ·clear * - ;omega
- ·clear * - eu na;omega
- ·clear * - eu na;omega
- ·clear * - na;omega
- ·clear * - na;omega
- ·clear * - eu na r18 r30;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - eu na;omega
+ .clear * - r0;omega
+ .clear * - r3;omega
+ .clear * - r0;omega
+ .clear * - r0;omega
+ .clear * - r34;omega
+ .clear * - r35;omega
+ .clear * - hh;omega
+ .clear * - r5;omega
+ .clear * - r5;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - r9;omega
+ .clear * - r10 r8;omega
+ .clear * - r11;omega
+ .clear * - r11 r9;omega
+ .clear * - r15 r18;omega
+ .clear * - r15 r18;omega
+ .clear * - r18 r44 r6 r7;omega
+ .clear * - r27;omega
+ .clear * - r31;omega
+ .clear * - r17;omega
+ .clear * - yr0;omega
+ .clear * - red;omega
+ .clear * - r45;omega
+ .clear * - r47;omega
+ .clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
+ .clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
+ .clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
+ .clear * - r38;omega
+ .clear * - r39;omega
+ .clear * - r24;omega
+ .clear * - r18 r23 r44 r7;omega
+ .clear * - r18 r23 r44 r6 r7 r9;omega
+ .clear * - r10 r12 r8 r9;omega
+ .clear * - r10 r21 r8 r9;omega
+ .clear * - r20 r8;omega
+ .clear * - r0 r18 r27 r29 r43 r44 r7;omega
+ .clear * - r0 r26 r5;omega
+ .clear * - r18 r25 r43;omega
+ .clear * - r8 tr;omega
+ .clear * - ex;omega
+ .clear * - ex;omega
+ .clear * - ey;omega
+ .clear * - ey;omega
+ .clear * - eu;omega
+ .clear * - eu;omega
+ .clear * - ez;omega
+ .clear * - ez;omega
+ .clear * - tx;omega
+ .clear * - ty;omega
+ .clear * - tz;omega
+ .clear * - tv;omega
+ .clear * - tw;omega
+ .clear * - la;omega
+ .clear * - ex ey je op we;omega
+ .clear * - previous;omega
+ .clear * - pa;omega
+ .clear * - pb;omega
+ .clear * - pc;omega
+ .clear * - pd;omega
+ .clear * - pe;omega
+ .clear * - ;omega
+ .clear * - ex ey je op we;omega
+ .clear * - na;omega
+ .clear * - r32;omega
+ .clear * - r18 r30 r32;omega
+ .clear * - ;omega
+ .clear * - na r18 r30;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - r32;omega
+ .clear * - na r32;omega
+ .clear * - na r32;omega
+ .clear * - eu na r18 r30;omega
+ .clear * - eu na;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - r18 r30;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - r32;omega
+ .clear * - na;omega
+ .clear * - r18 r30 r32;omega
+ .clear * - eu na;omega
+ .clear * - eu na;omega
+ .clear * - ;omega
+ .clear * - r18 r30;omega
+ .clear * - eu na;omega
+ .clear * - eu na;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - na r32;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - r32;omega
+ .clear * - eu na;omega
+ .clear * - eu na;omega
+ .clear * - ;omega
+ .clear * - eu na;omega
+ .clear * - ;omega
+ .clear * - eu na;omega
+ .clear * - eu na;omega
+ .clear * - na;omega
+ .clear * - na;omega
+ .clear * - eu na r18 r30;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - eu na;omega
 end
 section
 set_option maxHeartbeats 4032000
 open ucs
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w:ℤ}
 theorem row_h (r:Cell .tilt o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .tilt k l s a d o i b yy P R H T v):
- 0≤grade .tilt k l s a d o (a%2) i b yy P R H T v w:=by
+ 0<=grade .tilt k l s a d o (a%2) i b yy P R H T v w:=by
  have r0:=r.data.site
  have r3:=r.bs
  have r5:=r.data.leading
@@ -450,109 +451,109 @@ theorem row_h (r:Cell .tilt o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H
  subst zd
  clear * - eu ex ey ez hh na nb nc nd ne nf ng nh ni nj nk previous r0 r10 r11 r12 r13 r15 r17 r18 r19 r20 r21 r23 r25 r26 r27 r29 r3 r31 r32 r33 r34 r35 r38 r40 r41 r42 r43 r44 r45 r5 r6 r7 r8 r9 red tr tw ty tz yr0
  refine tree_h (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (w:=w) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (rA:=((yr)%4)) (rB:=((xr)%4)) (rC:=((uu)%4)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
- ·clear * - r0;omega
- ·clear * - r3;omega
- ·clear * - r3;omega
- ·clear * - r0;omega
- ·clear * - r0;omega
- ·clear * - r34;omega
- ·clear * - r35;omega
- ·clear * - hh;omega
- ·clear * - r5;omega
- ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - r9;omega
- ·clear * - r10 r8;omega
- ·clear * - r11;omega
- ·clear * - r11 r9;omega
- ·clear * - r15 r18;omega
- ·clear * - r15 r18;omega
- ·clear * - r18 r44 r6 r7;omega
- ·clear * - r27;omega
- ·clear * - r31;omega
- ·clear * - r17;omega
- ·clear * - yr0;omega
- ·clear * - red;omega
- ·clear * - r45;omega
- ·clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
- ·clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
- ·clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
- ·clear * - r38;omega
- ·clear * - r18 r23 r44 r7;omega
- ·clear * - r12 r8;omega
- ·clear * - r10 r12 r8 r9;omega
- ·clear * - r10 r21 r8 r9;omega
- ·clear * - r20 r8;omega
- ·clear * - r0 r18 r27 r29 r43 r44 r7;omega
- ·clear * - r0 r3 r33 r5;omega
- ·clear * - r0 r3 r33;omega
- ·clear * - r0 r11 r3 r40 r9;omega
- ·clear * - r0 r26 r5;omega
- ·clear * - r18 r25 r43;omega
- ·clear * - r18 r25 r43;omega
- ·clear * - r18 r19 r41 r43 r8;omega
- ·clear * - r18 r19 r42 r43;omega
- ·clear * - r8 tr;omega
- ·clear * - ex;omega
- ·clear * - ex;omega
- ·clear * - ey;omega
- ·clear * - ey;omega
- ·clear * - eu;omega
- ·clear * - eu;omega
- ·clear * - ez;omega
- ·clear * - ez;omega
- ·clear * - ty;omega
- ·clear * - tz;omega
- ·clear * - tw;omega
- ·clear * - na nb nc nd ne nf ni;omega
- ·clear * - na nb nc nd ne nf nj;omega
- ·clear * - na nb nc nd ne nf nk;omega
- ·clear * - previous;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - na nb nc nd ne nf ni;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - na nb nc nd ne nf nj;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - na nb nc nd ne nf nk;omega
- ·clear * - ne;omega
- ·clear * - nd;omega
- ·clear * - na nb nc nd ne nf nh;omega
- ·clear * - na nb nc nd ne nf ng;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - nf;omega
- ·clear * - ne;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - r32;omega
- ·clear * - ;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - ex nc;omega
- ·clear * - ;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - ;omega
- ·clear * - nc;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - nc r32;omega
- ·clear * - ex ey nc nd;omega
- ·clear * - ex nc nf;omega
- ·clear * - na nb nc nd ne nf ng;omega
+ .clear * - r0;omega
+ .clear * - r3;omega
+ .clear * - r3;omega
+ .clear * - r0;omega
+ .clear * - r0;omega
+ .clear * - r34;omega
+ .clear * - r35;omega
+ .clear * - hh;omega
+ .clear * - r5;omega
+ .clear * - r5;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - r9;omega
+ .clear * - r10 r8;omega
+ .clear * - r11;omega
+ .clear * - r11 r9;omega
+ .clear * - r15 r18;omega
+ .clear * - r15 r18;omega
+ .clear * - r18 r44 r6 r7;omega
+ .clear * - r27;omega
+ .clear * - r31;omega
+ .clear * - r17;omega
+ .clear * - yr0;omega
+ .clear * - red;omega
+ .clear * - r45;omega
+ .clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
+ .clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
+ .clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
+ .clear * - r38;omega
+ .clear * - r18 r23 r44 r7;omega
+ .clear * - r12 r8;omega
+ .clear * - r10 r12 r8 r9;omega
+ .clear * - r10 r21 r8 r9;omega
+ .clear * - r20 r8;omega
+ .clear * - r0 r18 r27 r29 r43 r44 r7;omega
+ .clear * - r0 r3 r33 r5;omega
+ .clear * - r0 r3 r33;omega
+ .clear * - r0 r11 r3 r40 r9;omega
+ .clear * - r0 r26 r5;omega
+ .clear * - r18 r25 r43;omega
+ .clear * - r18 r25 r43;omega
+ .clear * - r18 r19 r41 r43 r8;omega
+ .clear * - r18 r19 r42 r43;omega
+ .clear * - r8 tr;omega
+ .clear * - ex;omega
+ .clear * - ex;omega
+ .clear * - ey;omega
+ .clear * - ey;omega
+ .clear * - eu;omega
+ .clear * - eu;omega
+ .clear * - ez;omega
+ .clear * - ez;omega
+ .clear * - ty;omega
+ .clear * - tz;omega
+ .clear * - tw;omega
+ .clear * - na nb nc nd ne nf ni;omega
+ .clear * - na nb nc nd ne nf nj;omega
+ .clear * - na nb nc nd ne nf nk;omega
+ .clear * - previous;omega
+ .clear * - na nb nc nd ne nf;omega
+ .clear * - na nb nc nd ne nf ni;omega
+ .clear * - na nb nc nd ne nf;omega
+ .clear * - na nb nc nd ne nf nj;omega
+ .clear * - na nb nc nd ne nf;omega
+ .clear * - na nb nc nd ne nf nk;omega
+ .clear * - ne;omega
+ .clear * - nd;omega
+ .clear * - na nb nc nd ne nf nh;omega
+ .clear * - na nb nc nd ne nf ng;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - nf;omega
+ .clear * - ne;omega
+ .clear * - na nb nc nd ne nf;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - r32;omega
+ .clear * - ;omega
+ .clear * - na nb nc nd ne nf;omega
+ .clear * - ex nc;omega
+ .clear * - ;omega
+ .clear * - na nb nc nd ne nf;omega
+ .clear * - na nb nc nd ne nf;omega
+ .clear * - na nb nc nd ne nf;omega
+ .clear * - ;omega
+ .clear * - nc;omega
+ .clear * - na nb nc nd ne nf;omega
+ .clear * - nc r32;omega
+ .clear * - ex ey nc nd;omega
+ .clear * - ex nc nf;omega
+ .clear * - na nb nc nd ne nf ng;omega
 end
 section
 set_option maxHeartbeats 4494000
 open ucs
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w:ℤ}
 theorem row_c (r:Cell .qa o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .qa k l s a d o i b yy P R H T v):
- 0≤grade .qa k l s a d o (a%2) i b yy P R H T v w:=by
+ 0<=grade .qa k l s a d o (a%2) i b yy P R H T v w:=by
  have r0:=r.data.site
  have r3:=r.bs
  have r5:=r.data.leading
@@ -605,113 +606,113 @@ theorem row_c (r:Cell .qa o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  subst zd
  clear * - eu ex ey ez hh je la nb nd ne op previous r0 r10 r11 r12 r13 r15 r17 r18 r20 r21 r23 r25 r27 r29 r3 r31 r32 r34 r35 r38 r39 r43 r44 r45 r47 r5 r6 r7 r8 r9 tr tv tw tx ty tz we yr0
  refine tree_c (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (w:=w) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (rA:=((-yy+g)%2)) (rB:=((xr+uu)%2)) (rC:=((xr)%2)) (rD:=((yr)%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
- ·clear * - r0;omega
- ·clear * - r3;omega
- ·clear * - r0;omega
- ·clear * - r0;omega
- ·clear * - r34;omega
- ·clear * - r35;omega
- ·clear * - hh;omega
- ·clear * - r5;omega
- ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - r9;omega
- ·clear * - r10 r8;omega
- ·clear * - r11;omega
- ·clear * - r11 r9;omega
- ·clear * - r15 r18;omega
- ·clear * - r15 r18;omega
- ·clear * - r18 r44 r6 r7;omega
- ·clear * - r27;omega
- ·clear * - r31;omega
- ·clear * - r17;omega
- ·clear * - yr0;omega
- ·clear * - r45;omega
- ·clear * - r47;omega
- ·clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
- ·clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
- ·clear * - r38;omega
- ·clear * - r39;omega
- ·clear * - r18 r23 r44 r7;omega
- ·clear * - r18 r23 r44 r6 r7 r9;omega
- ·clear * - r12 r8;omega
- ·clear * - r10 r12 r8 r9;omega
- ·clear * - r21 r8;omega
- ·clear * - r10 r21 r8 r9;omega
- ·clear * - r20 r8;omega
- ·clear * - r0 r18 r27 r29 r43 r44 r7;omega
- ·clear * - r18 r25 r43;omega
- ·clear * - r18 r25 r43;omega
- ·clear * - r8 tr;omega
- ·clear * - ex;omega
- ·clear * - ex;omega
- ·clear * - ey;omega
- ·clear * - ey;omega
- ·clear * - eu;omega
- ·clear * - eu;omega
- ·clear * - ez;omega
- ·clear * - ez;omega
- ·clear * - tx;omega
- ·clear * - ty;omega
- ·clear * - tz;omega
- ·clear * - tv;omega
- ·clear * - tw;omega
- ·clear * - la;omega
- ·clear * - la;omega
- ·clear * - la;omega
- ·clear * - nb;omega
- ·clear * - nd;omega
- ·clear * - previous;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - nb;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - nd;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ne;omega
- ·clear * - r32;omega
- ·clear * - ex ey je op we;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ex;omega
- ·clear * - ;omega
- ·clear * - r32;omega
- ·clear * - r32;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ex ey je op we;omega
- ·clear * - r32;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - eu ex;omega
- ·clear * - eu ex ey je op we;omega
- ·clear * - eu ex ey je op we;omega
- ·clear * - ;omega
- ·clear * - eu ex ey je op we;omega
- ·clear * - ;omega
- ·clear * - r32;omega
- ·clear * - r32;omega
- ·clear * - ;omega
+ .clear * - r0;omega
+ .clear * - r3;omega
+ .clear * - r0;omega
+ .clear * - r0;omega
+ .clear * - r34;omega
+ .clear * - r35;omega
+ .clear * - hh;omega
+ .clear * - r5;omega
+ .clear * - r5;omega
+ .clear * - ;omega
+ .clear * - r9;omega
+ .clear * - r10 r8;omega
+ .clear * - r11;omega
+ .clear * - r11 r9;omega
+ .clear * - r15 r18;omega
+ .clear * - r15 r18;omega
+ .clear * - r18 r44 r6 r7;omega
+ .clear * - r27;omega
+ .clear * - r31;omega
+ .clear * - r17;omega
+ .clear * - yr0;omega
+ .clear * - r45;omega
+ .clear * - r47;omega
+ .clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
+ .clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
+ .clear * - r38;omega
+ .clear * - r39;omega
+ .clear * - r18 r23 r44 r7;omega
+ .clear * - r18 r23 r44 r6 r7 r9;omega
+ .clear * - r12 r8;omega
+ .clear * - r10 r12 r8 r9;omega
+ .clear * - r21 r8;omega
+ .clear * - r10 r21 r8 r9;omega
+ .clear * - r20 r8;omega
+ .clear * - r0 r18 r27 r29 r43 r44 r7;omega
+ .clear * - r18 r25 r43;omega
+ .clear * - r18 r25 r43;omega
+ .clear * - r8 tr;omega
+ .clear * - ex;omega
+ .clear * - ex;omega
+ .clear * - ey;omega
+ .clear * - ey;omega
+ .clear * - eu;omega
+ .clear * - eu;omega
+ .clear * - ez;omega
+ .clear * - ez;omega
+ .clear * - tx;omega
+ .clear * - ty;omega
+ .clear * - tz;omega
+ .clear * - tv;omega
+ .clear * - tw;omega
+ .clear * - la;omega
+ .clear * - la;omega
+ .clear * - la;omega
+ .clear * - nb;omega
+ .clear * - nd;omega
+ .clear * - previous;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - nb;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - nd;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ne;omega
+ .clear * - r32;omega
+ .clear * - ex ey je op we;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ex;omega
+ .clear * - ;omega
+ .clear * - r32;omega
+ .clear * - r32;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ex ey je op we;omega
+ .clear * - r32;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - eu ex;omega
+ .clear * - eu ex ey je op we;omega
+ .clear * - eu ex ey je op we;omega
+ .clear * - ;omega
+ .clear * - eu ex ey je op we;omega
+ .clear * - ;omega
+ .clear * - r32;omega
+ .clear * - r32;omega
+ .clear * - ;omega
 end
 section
 set_option maxHeartbeats 3600000
@@ -719,7 +720,7 @@ open ucs
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w:ℤ}
 section
 theorem row_g (r:Cell .eb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .eb k l s a d o i b yy P R H T v):
- 0≤grade .eb k l s a d o (a%2) i b yy P R H T v w:=by
+ 0<=grade .eb k l s a d o (a%2) i b yy P R H T v w:=by
  have r0:=r.data.site
  have r3:=r.bs
  have r5:=r.data.leading
@@ -777,85 +778,85 @@ theorem row_g (r:Cell .eb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  subst zd
  clear * - eu ex ey ez hh je na nb nc nd ne nf ng nh op pc pd pe previous r0 r10 r11 r12 r13 r15 r17 r18 r19 r20 r21 r23 r24 r25 r27 r29 r3 r31 r34 r35 r38 r39 r41 r42 r43 r44 r45 r47 r5 r6 r7 r8 r9 red tu tv tz we yr0
  refine tree_g (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (v:=v) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (rA:=((R-T)%4)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
- ·clear * - r0;omega
- ·clear * - r3;omega
- ·clear * - r0;omega
- ·clear * - r0;omega
- ·clear * - r34;omega
- ·clear * - r35;omega
- ·clear * - hh;omega
- ·clear * - r5;omega
- ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - r9;omega
- ·clear * - r10 r8;omega
- ·clear * - r11;omega
- ·clear * - r11 r9;omega
- ·clear * - r15 r18;omega
- ·clear * - r15 r18;omega
- ·clear * - r18 r44 r6 r7;omega
- ·clear * - r27;omega
- ·clear * - r31;omega
- ·clear * - r17;omega
- ·clear * - yr0;omega
- ·clear * - red;omega
- ·clear * - r45;omega
- ·clear * - r47;omega
- ·clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
- ·clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
- ·clear * - r38;omega
- ·clear * - r39;omega
- ·clear * - r24;omega
- ·clear * - r18 r23 r44 r7;omega
- ·clear * - r12 r8;omega
- ·clear * - r10 r12 r8 r9;omega
- ·clear * - r21 r8;omega
- ·clear * - r10 r21 r8 r9;omega
- ·clear * - r20 r8;omega
- ·clear * - r0 r18 r27 r29 r43 r44 r7;omega
- ·clear * - r18 r25 r43;omega
- ·clear * - r18 r19 r41 r43 r8;omega
- ·clear * - r18 r19 r42 r43;omega
- ·clear * - ex;omega
- ·clear * - ex;omega
- ·clear * - ey;omega
- ·clear * - eu;omega
- ·clear * - eu;omega
- ·clear * - ez;omega
- ·clear * - ez;omega
- ·clear * - tz;omega
- ·clear * - tu;omega
- ·clear * - tv;omega
- ·clear * - ex ey je op we;omega
- ·clear * - previous;omega
- ·clear * - pc;omega
- ·clear * - pd;omega
- ·clear * - pe;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - ex ey je op we;omega
- ·clear * - ;omega
- ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
- ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
- ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
- ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
- ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
- ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
- ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
- ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
- ·clear * - ;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
- ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
- ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
- ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
- ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
- ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
- ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
- ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
+ .clear * - r0;omega
+ .clear * - r3;omega
+ .clear * - r0;omega
+ .clear * - r0;omega
+ .clear * - r34;omega
+ .clear * - r35;omega
+ .clear * - hh;omega
+ .clear * - r5;omega
+ .clear * - r5;omega
+ .clear * - ;omega
+ .clear * - r9;omega
+ .clear * - r10 r8;omega
+ .clear * - r11;omega
+ .clear * - r11 r9;omega
+ .clear * - r15 r18;omega
+ .clear * - r15 r18;omega
+ .clear * - r18 r44 r6 r7;omega
+ .clear * - r27;omega
+ .clear * - r31;omega
+ .clear * - r17;omega
+ .clear * - yr0;omega
+ .clear * - red;omega
+ .clear * - r45;omega
+ .clear * - r47;omega
+ .clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
+ .clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
+ .clear * - r38;omega
+ .clear * - r39;omega
+ .clear * - r24;omega
+ .clear * - r18 r23 r44 r7;omega
+ .clear * - r12 r8;omega
+ .clear * - r10 r12 r8 r9;omega
+ .clear * - r21 r8;omega
+ .clear * - r10 r21 r8 r9;omega
+ .clear * - r20 r8;omega
+ .clear * - r0 r18 r27 r29 r43 r44 r7;omega
+ .clear * - r18 r25 r43;omega
+ .clear * - r18 r19 r41 r43 r8;omega
+ .clear * - r18 r19 r42 r43;omega
+ .clear * - ex;omega
+ .clear * - ex;omega
+ .clear * - ey;omega
+ .clear * - eu;omega
+ .clear * - eu;omega
+ .clear * - ez;omega
+ .clear * - ez;omega
+ .clear * - tz;omega
+ .clear * - tu;omega
+ .clear * - tv;omega
+ .clear * - ex ey je op we;omega
+ .clear * - previous;omega
+ .clear * - pc;omega
+ .clear * - pd;omega
+ .clear * - pe;omega
+ .clear * - na nb nc nd ne nf;omega
+ .clear * - ex ey je op we;omega
+ .clear * - ;omega
+ .clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
+ .clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
+ .clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
+ .clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
+ .clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
+ .clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
+ .clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
+ .clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
+ .clear * - ;omega
+ .clear * - na nb nc nd ne nf;omega
+ .clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
+ .clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
+ .clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
+ .clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
+ .clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
+ .clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
+ .clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
+ .clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
 end
 section
 theorem row_l (r:Cell .eight o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .eight k l s a d o i b yy P R H T v):
- 0≤grade .eight k l s a d o (a%2) i b yy P R H T v w:=by
+ 0<=grade .eight k l s a d o (a%2) i b yy P R H T v w:=by
  have r0:=r.data.site
  have r3:=r.bs
  have r5:=r.data.leading
@@ -912,83 +913,83 @@ theorem row_l (r:Cell .eight o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b 
  have na:=he
  subst zd
  clear * - eu ex ey ez hh je la op pa pb pc pd pe previous r0 r10 r11 r12 r13 r15 r17 r18 r19 r20 r21 r23 r24 r25 r27 r29 r3 r32 r33 r34 r35 r38 r39 r40 r41 r43 r44 r45 r47 r5 r6 r7 r8 r9 red tr tv we yr0
- suffices hsol:0≤7*k-l-7*s+2*a+3*d-o-(a%2)+23*i-8*b+R+H by simp only[grade];clear * - hsol;omega
+ suffices hsol:0<=7*k-l-7*s+2*a+3*d-o-(a%2)+23*i-8*b+R+H by simp only[grade];clear * - hsol;omega
  refine tree_l (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
- ·clear * - r3;omega
- ·clear * - r3;omega
- ·clear * - r0;omega
- ·clear * - r0;omega
- ·clear * - r34;omega
- ·clear * - r35;omega
- ·clear * - hh;omega
- ·clear * - r5;omega
- ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - r9;omega
- ·clear * - r10 r8;omega
- ·clear * - r11;omega
- ·clear * - r11 r9;omega
- ·clear * - r15 r18;omega
- ·clear * - r15 r18;omega
- ·clear * - r18 r44 r6 r7;omega
- ·clear * - r27;omega
- ·clear * - r17;omega
- ·clear * - yr0;omega
- ·clear * - red;omega
- ·clear * - r45;omega
- ·clear * - r47;omega
- ·clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
- ·clear * - r38;omega
- ·clear * - r39;omega
- ·clear * - r24;omega
- ·clear * - r18 r23 r44 r7;omega
- ·clear * - r18 r23 r44 r6 r7 r9;omega
- ·clear * - r12 r8;omega
- ·clear * - r10 r12 r8 r9;omega
- ·clear * - r21 r8;omega
- ·clear * - r10 r21 r8 r9;omega
- ·clear * - r20 r8;omega
- ·clear * - r0 r18 r27 r29 r43 r44 r7;omega
- ·clear * - r0 r3 r33;omega
- ·clear * - r0 r11 r3 r40 r9;omega
- ·clear * - r18 r25 r43;omega
- ·clear * - r18 r25 r43;omega
- ·clear * - r18 r19 r41 r43 r8;omega
- ·clear * - r8 tr;omega
- ·clear * - ex;omega
- ·clear * - ex;omega
- ·clear * - ey;omega
- ·clear * - ey;omega
- ·clear * - eu;omega
- ·clear * - ez;omega
- ·clear * - tv;omega
- ·clear * - la;omega
- ·clear * - previous;omega
- ·clear * - pa;omega
- ·clear * - pd;omega
- ·clear * - pb;omega
- ·clear * - pc;omega
- ·clear * - pe;omega
- ·clear * - r32;omega
- ·clear * - ex ey je op we;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ex ey je op we;omega
- ·clear * - ;omega
- ·clear * - ex ey je op we;omega
- ·clear * - ex ey je op we;omega
- ·clear * - ex ey je op r32 we;omega
- ·clear * - ex ey je op r32 we;omega
- ·clear * - ex ey je op r32 we;omega
- ·clear * - ex ey je op we;omega
- ·clear * - ex ey je op we;omega
+ .clear * - r3;omega
+ .clear * - r3;omega
+ .clear * - r0;omega
+ .clear * - r0;omega
+ .clear * - r34;omega
+ .clear * - r35;omega
+ .clear * - hh;omega
+ .clear * - r5;omega
+ .clear * - r5;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - r9;omega
+ .clear * - r10 r8;omega
+ .clear * - r11;omega
+ .clear * - r11 r9;omega
+ .clear * - r15 r18;omega
+ .clear * - r15 r18;omega
+ .clear * - r18 r44 r6 r7;omega
+ .clear * - r27;omega
+ .clear * - r17;omega
+ .clear * - yr0;omega
+ .clear * - red;omega
+ .clear * - r45;omega
+ .clear * - r47;omega
+ .clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
+ .clear * - r38;omega
+ .clear * - r39;omega
+ .clear * - r24;omega
+ .clear * - r18 r23 r44 r7;omega
+ .clear * - r18 r23 r44 r6 r7 r9;omega
+ .clear * - r12 r8;omega
+ .clear * - r10 r12 r8 r9;omega
+ .clear * - r21 r8;omega
+ .clear * - r10 r21 r8 r9;omega
+ .clear * - r20 r8;omega
+ .clear * - r0 r18 r27 r29 r43 r44 r7;omega
+ .clear * - r0 r3 r33;omega
+ .clear * - r0 r11 r3 r40 r9;omega
+ .clear * - r18 r25 r43;omega
+ .clear * - r18 r25 r43;omega
+ .clear * - r18 r19 r41 r43 r8;omega
+ .clear * - r8 tr;omega
+ .clear * - ex;omega
+ .clear * - ex;omega
+ .clear * - ey;omega
+ .clear * - ey;omega
+ .clear * - eu;omega
+ .clear * - ez;omega
+ .clear * - tv;omega
+ .clear * - la;omega
+ .clear * - previous;omega
+ .clear * - pa;omega
+ .clear * - pd;omega
+ .clear * - pb;omega
+ .clear * - pc;omega
+ .clear * - pe;omega
+ .clear * - r32;omega
+ .clear * - ex ey je op we;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ex ey je op we;omega
+ .clear * - ;omega
+ .clear * - ex ey je op we;omega
+ .clear * - ex ey je op we;omega
+ .clear * - ex ey je op r32 we;omega
+ .clear * - ex ey je op r32 we;omega
+ .clear * - ex ey je op r32 we;omega
+ .clear * - ex ey je op we;omega
+ .clear * - ex ey je op we;omega
 end
 section
 theorem row_d (r:Cell .qb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .qb k l s a d o i b yy P R H T v):
- 0≤grade .qb k l s a d o (a%2) i b yy P R H T v w:=by
+ 0<=grade .qb k l s a d o (a%2) i b yy P R H T v w:=by
  have r0:=r.data.site
  have r3:=r.bs
  have r5:=r.data.leading
@@ -1044,85 +1045,85 @@ theorem row_d (r:Cell .qb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  subst zd
  clear * - eu ex ey ez je la nc nd op pa pb previous r0 r10 r11 r12 r13 r15 r17 r18 r19 r20 r21 r23 r24 r25 r27 r29 r3 r31 r32 r33 r34 r35 r38 r42 r43 r44 r45 r5 r6 r7 r8 r9 red tr tu tw ty we yr0
  refine tree_d (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (v:=v) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (rB:=((xr)%2)) (rC:=((yr)%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
- ·clear * - r0;omega
- ·clear * - r3;omega
- ·clear * - r0;omega
- ·clear * - r0;omega
- ·clear * - r34;omega
- ·clear * - r35;omega
- ·clear * - r5;omega
- ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - r9;omega
- ·clear * - r10 r8;omega
- ·clear * - r11;omega
- ·clear * - r11 r9;omega
- ·clear * - r15 r18;omega
- ·clear * - r15 r18;omega
- ·clear * - r18 r44 r6 r7;omega
- ·clear * - r27;omega
- ·clear * - r31;omega
- ·clear * - r17;omega
- ·clear * - yr0;omega
- ·clear * - red;omega
- ·clear * - r45;omega
- ·clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
- ·clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
- ·clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
- ·clear * - r38;omega
- ·clear * - r24;omega
- ·clear * - r18 r23 r44 r7;omega
- ·clear * - r10 r12 r8 r9;omega
- ·clear * - r10 r21 r8 r9;omega
- ·clear * - r20 r8;omega
- ·clear * - r0 r18 r27 r29 r43 r44 r7;omega
- ·clear * - r0 r3 r33 r5;omega
- ·clear * - r0 r3 r33;omega
- ·clear * - r18 r25 r43;omega
- ·clear * - r18 r19 r42 r43;omega
- ·clear * - r8 tr;omega
- ·clear * - ex;omega
- ·clear * - ex;omega
- ·clear * - ey;omega
- ·clear * - ey;omega
- ·clear * - eu;omega
- ·clear * - eu;omega
- ·clear * - ez;omega
- ·clear * - ez;omega
- ·clear * - ty;omega
- ·clear * - tu;omega
- ·clear * - tw;omega
- ·clear * - la;omega
- ·clear * - ex ey je op we;omega
- ·clear * - nc;omega
- ·clear * - nd;omega
- ·clear * - previous;omega
- ·clear * - pa;omega
- ·clear * - pb;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - nc;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - r32;omega
- ·clear * - ;omega
- ·clear * - ex ey je op we;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ex;omega
- ·clear * - ex;omega
- ·clear * - ex;omega
- ·clear * - ex;omega
- ·clear * - ;omega
- ·clear * - ex;omega
+ .clear * - r0;omega
+ .clear * - r3;omega
+ .clear * - r0;omega
+ .clear * - r0;omega
+ .clear * - r34;omega
+ .clear * - r35;omega
+ .clear * - r5;omega
+ .clear * - r5;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - r9;omega
+ .clear * - r10 r8;omega
+ .clear * - r11;omega
+ .clear * - r11 r9;omega
+ .clear * - r15 r18;omega
+ .clear * - r15 r18;omega
+ .clear * - r18 r44 r6 r7;omega
+ .clear * - r27;omega
+ .clear * - r31;omega
+ .clear * - r17;omega
+ .clear * - yr0;omega
+ .clear * - red;omega
+ .clear * - r45;omega
+ .clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
+ .clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
+ .clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
+ .clear * - r38;omega
+ .clear * - r24;omega
+ .clear * - r18 r23 r44 r7;omega
+ .clear * - r10 r12 r8 r9;omega
+ .clear * - r10 r21 r8 r9;omega
+ .clear * - r20 r8;omega
+ .clear * - r0 r18 r27 r29 r43 r44 r7;omega
+ .clear * - r0 r3 r33 r5;omega
+ .clear * - r0 r3 r33;omega
+ .clear * - r18 r25 r43;omega
+ .clear * - r18 r19 r42 r43;omega
+ .clear * - r8 tr;omega
+ .clear * - ex;omega
+ .clear * - ex;omega
+ .clear * - ey;omega
+ .clear * - ey;omega
+ .clear * - eu;omega
+ .clear * - eu;omega
+ .clear * - ez;omega
+ .clear * - ez;omega
+ .clear * - ty;omega
+ .clear * - tu;omega
+ .clear * - tw;omega
+ .clear * - la;omega
+ .clear * - ex ey je op we;omega
+ .clear * - nc;omega
+ .clear * - nd;omega
+ .clear * - previous;omega
+ .clear * - pa;omega
+ .clear * - pb;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - nc;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - r32;omega
+ .clear * - ;omega
+ .clear * - ex ey je op we;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ;omega
+ .clear * - ex;omega
+ .clear * - ex;omega
+ .clear * - ex;omega
+ .clear * - ex;omega
+ .clear * - ;omega
+ .clear * - ex;omega
 end
 end
 end ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
@@ -1134,7 +1135,7 @@ variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w:ℤ}
 section
 set_option maxHeartbeats 3900000 in
 theorem row_e (r:Cell .lg o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w):
- 0≤grade .lg k l s a d o (a%2) i b yy P R H T v w:=by
+ 0<=grade .lg k l s a d o (a%2) i b yy P R H T v w:=by
  simp only[grade]
  have r0:=r.data.site
  have r3:=r.bs
@@ -1163,11 +1164,11 @@ theorem row_e (r:Cell .lg o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  have r54:=r.hh
  subst zd
  clear * - r0 r11 r12 r17 r23 r25 r27 r29 r3 r30 r32 r34 r38 r39 r44 r45 r48 r49 r5 r51 r52 r53 r54 r6 r7 r8 r9
- grind (liaSteps:=94168) (splits:=44) -ring
+ grind (liaSteps:=95315) (splits:=44) -ring
 end
 section
 theorem row_p (r:Cell .np o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w):
- 0≤grade .np k l s a d o (a%2) i b yy P R H T v w:=by
+ 0<=grade .np k l s a d o (a%2) i b yy P R H T v w:=by
  simp only[grade]
  have r0:=r.data.site
  have r6:=r.data.middle
@@ -1193,7 +1194,7 @@ theorem row_p (r:Cell .np o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
 end
 section
 theorem row_s (r:Cell .ns o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w):
- 0≤grade .ns k l s a d o (a%2) i b yy P R H T v w:=by
+ 0<=grade .ns k l s a d o (a%2) i b yy P R H T v w:=by
  simp only[grade]
  have r3:=r.bs
  have r5:=r.data.leading
@@ -1217,7 +1218,7 @@ end
 end ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
 namespace ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
 theorem charge {c:Tag} {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w:ℤ} (r:Cell c o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w)
- (p:Prior c k l s a d o i b yy P R H T v):0≤grade c k l s a d o (a%2) i b yy P R H T v w:=by
+ (p:Prior c k l s a d o i b yy P R H T v):0<=grade c k l s a d o (a%2) i b yy P R H T v w:=by
  cases c with
  | pa=>exact row_a r p
  | pb=>exact row_b r p
@@ -1237,7 +1238,6 @@ theorem charge {c:Tag} {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy 
  | ns=>exact row_s r
 end ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
 end UnitCpCharge60
-
 section UnitCpTotal60
 namespace ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
 section
@@ -1262,7 +1262,7 @@ private theorem nz38 (p:K[X]) (pn:p≠0):planeMap p≠0:=
 variable {D:ubN} {s:ubh D} {p q:K[X]} {R T:E} {r:K[X]}
  {A:NativeAlphaData s p q R T} {c:Tag} {v w:G}
 theorem uCNg (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0):
- 4*(height A+(A.layer.den.natDegree:ℤ))≤ ((D.gj 2).natDegree:ℤ)+(((D.gj 1).natDegree:ℤ)-2097152)-
+ 4*(height A+(A.layer.den.natDegree:ℤ))<= ((D.gj 2).natDegree:ℤ)+(((D.gj 1).natDegree:ℤ)-2097152)-
   2*deg A.layer.next:=by
  have Mn:Ndom≠0:=by
   intro z
@@ -1278,14 +1278,14 @@ theorem uCNg (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0):
    uc8 (pow_ne_zero 2 A.layer.next_ne) Yne,udA A.layer.next_ne,
    spatialDegree_algebraMap,spatialDegree_algebraMap,spatialDegree_algebraMap,
    natDegree_mul D.ucc bn,udu] at degree
- have ybound38:4*max A.layer.num.natDegree A.layer.den.natDegree≤ A.Y.natDegree :=
+ have ybound38:4*max A.layer.num.natDegree A.layer.den.natDegree<= A.Y.natDegree :=
   uAZZ (C A.eta) A.layer.num A.layer.den (natDegree_C _) A.layer.den_ne
  unfold height
  omega
-private theorem uAFs (A:NativeAlphaData s p q R T):524288≤A.nu.natDegree:=by
+private theorem uAFs (A:NativeAlphaData s p q R T):524288<=A.nu.natDegree:=by
  let U:=((Polynomial.X:K[X])+(C A.eta)^2*Polynomial.X^2)
- have right:((C A.gamma)^4*U).natDegree≤2:=by
-  have t:U.natDegree≤2:=by
+ have right:((C A.gamma)^4*U).natDegree<=2:=by
+  have t:U.natDegree<=2:=by
    have a:=natDegree_add_le (Polynomial.X:K[X]) ((C A.eta)^2*Polynomial.X^2)
    have b:=natDegree_mul_le (p:=(C A.eta)^2) (q:=(Polynomial.X:K[X])^2)
    simp only[natDegree_pow,natDegree_C,natDegree_X,mul_zero,zero_add,mul_one] at a b
@@ -1295,20 +1295,20 @@ private theorem uAFs (A:NativeAlphaData s p q R T):524288≤A.nu.natDegree:=by
   exact d.trans t
  have form:Ndom=A.nu^4+(C A.gamma)^4*U:=A.loc
  have d:=natDegree_add_le (A.nu^4) ((C A.gamma)^4*U)
- rw[←form,udu,natDegree_pow] at d
+ rw[<-form,udu,natDegree_pow] at d
  omega
 theorem exactT (A:NativeAlphaData s p q R T) (Rn:R≠0) (Tn:T≠0)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (large:NativeAlphaData.bound4 D s-2097152<4*spatialDegree R)
-  (ts:spatialDegree T+524288 ≤ spatialDegree R):
+  (ts:spatialDegree T+524288 <= spatialDegree R):
   deg R=deg T+524288:=by
  have pair:=A.u2l Tn norm
  have exactHigh:A.nu.natDegree=524288:=by
   have hb:=uAFs A
   let U:=((Polynomial.X:K[X])+(C A.eta)^2*Polynomial.X^2)
-  have right:((C A.gamma)^4*U).natDegree≤2:=by
-   have t:U.natDegree≤2:=by
+  have right:((C A.gamma)^4*U).natDegree<=2:=by
+   have t:U.natDegree<=2:=by
     have a:=natDegree_add_le (Polynomial.X:K[X]) ((C A.eta)^2*Polynomial.X^2)
     have b:=natDegree_mul_le (p:=(C A.eta)^2) (q:=(Polynomial.X:K[X])^2)
     simp only[natDegree_pow,natDegree_C,natDegree_X,mul_zero,zero_add,mul_one] at a b
@@ -1319,14 +1319,14 @@ theorem exactT (A:NativeAlphaData s p q R T) (Rn:R≠0) (Tn:T≠0)
   have form:Ndom=A.nu^4+(C A.gamma)^4*U:=A.loc
   have hi:((C A.gamma)^4*U).natDegree<(A.nu^4).natDegree:=by rw[natDegree_pow]; omega
   have d:=natDegree_add_eq_left_of_natDegree_lt hi
-  rw[←form,udu,natDegree_pow] at d
+  rw[<-form,udu,natDegree_pow] at d
   omega
  have nn:planeMap A.nu≠0:=by
   intro z
   have nu:A.nu=0:=(IsFractionRing.injective K[X] E) (by simpa [planeMap] using z)
   rw[nu,natDegree_zero] at exactHigh
   omega
- have lo:spatialDegree R ≤ spatialDegree T+524288:=by
+ have lo:spatialDegree R <= spatialDegree T+524288:=by
   by_contra! h
   have hi:spatialDegree (planeMap A.nu*T)<spatialDegree R:=by
    rw[uc8 nn Tn,spatialDegree_algebraMap,exactHigh]
@@ -1342,15 +1342,15 @@ theorem uAzp
  obtain ⟨u,un,hd,hn,_⟩:=A.u1t B hp
  have mult (p:K[X]):(C u*p).natDegree=p.natDegree:=by
   by_cases h:p=0
-  ·rw[h,mul_zero]
+  .rw[h,mul_zero]
   rw[natDegree_mul (C_ne_zero.mpr un) h,natDegree_C,zero_add]
  rw[hd,hn,mult,mult]
  rfl
 theorem Pass.old (j:Pass A r c v w)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q):
- A.P=0→v≠0 ∧
-   spatialDegree v≤c.route.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)
-    ((max B.num.natDegree B.den.natDegree:ℤ)-A.layer.den.natDegree) (spatialDegree R) ∧
+ A.P=0->v≠0 /\
+   spatialDegree v<=c.route.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)
+    ((max B.num.natDegree B.den.natDegree:ℤ)-A.layer.den.natDegree) (spatialDegree R) /\
    ∀ x:L,
     let o:=ord x (ext A.layer.next)
     let l:= -ord x (ext (ud5 s q r))
@@ -1358,10 +1358,10 @@ theorem Pass.old (j:Pass A r c v w)
     let g:=ord x (ext (planeMap A.G))
     let z:=ord x (ext (planeMap B.den))
     let H:=ord x (ext (udG p q r))
-    ∃ J W:ℤ,2*J=o-l+2*z-2*a∧2*W=H-2*a ∧
+    ∃ J W:ℤ,2*J=o-l+2*z-2*a/\2*W=H-2*a /\
      c.route.point (g-z) J W (ord x (ext R)) (ord x (ext T)) (ord x v):=by
  intro hp
- refine ⟨j.vn,by rw[←uAzp B hp];exact j.vc,?_⟩
+ refine ⟨j.vn,by rw[<-uAzp B hp];exact j.vc,?_⟩
  intro x
  obtain ⟨u,un,hd,_⟩:=A.u1t B hp
  have eq:ord x (ext (planeMap B.den))=ord x (ext (planeMap A.layer.den)):=by
@@ -1418,9 +1418,9 @@ theorem collect {D:ubN} {s:ubh D}
   (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<527182)
-  (cap: ∀ i,D.k i≤3)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<529290)
+  (cap: ∀ i,D.k i<=3)
+  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 \/
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
   {c:Tag} {v w:G} (j:Pass A r c v w):
   let k:=spatialDegree (udG p q r)-4*(D.n3:ℤ)
@@ -1433,7 +1433,7 @@ theorem collect {D:ubN} {s:ubh D}
   let b:ℤ:=D.n1
   let z:ℤ:=(uby.denominator (D.gj 2)).natDegree
   let y:ℤ:=A.layer.den.natDegree
-  0≤grade c k l pole a d o z i b y (spatialDegree A.P) (spatialDegree R) D.n3 (spatialDegree T)
+  0<=grade c k l pole a d o z i b y (spatialDegree A.P) (spatialDegree R) D.n3 (spatialDegree T)
    (c.route.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T) (height A) (spatialDegree R))
    (slit72 c (c.limit (NativeAlphaData.bound4 D s) (distance A) (height A))
     (a+2*spatialDegree R-(k+4*(D.n3:ℤ))/2) (height A+spatialDegree R-distance A)):=by
@@ -1502,13 +1502,13 @@ theorem collect {D:ubN} {s:ubh D}
  let pole (x:L):=((-ord x Φ).toNat:ℤ)
  have zs:(∑ x∈set,pole x)=((A.secondPhiPoleDegree B):ℤ):=by
   dsimp only[pole]
-  rw[← Nat.cast_sum,ts]
+  rw[<- Nat.cast_sum,ts]
   rfl
  have pn (x:L):pole x=max 0 (-ord x Φ):=by dsimp only[pole];omega
  let val (x:L):=ord x (ext k)-4*udQ D x
  have vs:(∑ x∈set,val x)=spatialDegree k-4*(D.n3:ℤ):=by
   dsimp only[val]
-  rw[Finset.sum_sub_distrib,← Finset.mul_sum,ks,three]
+  rw[Finset.sum_sub_distrib,<- Finset.mul_sum,ks,three]
  have ds:(∑ x∈set,ord x (ext den))=(A.layer.den.natDegree:ℤ):=by
   have h:=ujZ den (nz _ A.layer.den_ne) set cd
   dsimp only[den] at h
@@ -1519,12 +1519,12 @@ theorem collect {D:ubN} {s:ubh D}
   ujp w set (Finset.subset_union_left.trans cw) (Finset.subset_union_right.trans cw)
  have ps:(∑ x∈set,ord x (ext A.P))=spatialDegree A.P:=by
   by_cases h:A.P=0
-  ·rw[ujp _ _ (Finset.subset_union_left.trans cp) (Finset.subset_union_right.trans cp),
+  .rw[ujp _ _ (Finset.subset_union_left.trans cp) (Finset.subset_union_right.trans cp),
      h,map_zero]
    simp[spatialDegree]
   exact ujZ A.P h set cp
  have row (x:L) (_:x∈set):
-   0≤grade c (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
+   0<=grade c (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
     (ord x (ext A.layer.next)) (odd x) (ucY D x) (b x) (ord x (ext den))
     (ord x (ext A.P)) (ord x (ext R)) (udQ D x) (ord x (ext T)) (ord x v) (ord x w):=by
   obtain ⟨e,m,π₀,rw₀⟩:=site A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j

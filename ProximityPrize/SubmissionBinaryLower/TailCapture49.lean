@@ -13,14 +13,14 @@ noncomputable local instance:CommRing (Polynomial K):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial K)):=AddMonoidAlgebra.commRing
 variable {U:Type*} [AddCommGroup U] [Module K U]
 theorem uAsc (F:(Fibre K)[X]) (a L:Fibre K)
-  (g:U →ₗ[K] (Fibre K)[X]) (Q:ℕ→U →ₗ[K] Fibre K) (u:U)
-  (mR J T H d b:ℕ) (hT:H≤ T) (hd:d≤ J)
+  (g:U →ₗ[K] (Fibre K)[X]) (Q:ℕ->U →ₗ[K] Fibre K) (u:U)
+  (mR J T H d b:ℕ) (hT:H<= T) (hd:d<= J)
   (hF: ∀ j,Bounds (F.coeff (j+1)) (2*(j+1)) 5 H)
   (ha:Bounds a 0 5 0) (hL:Bounds L 0 d H)
   (hG: ∀ j,Bounds ((g u).coeff j) (mR+2*j) J T)
   (hQ: ∀ i< b,Bounds (Q i u) (mR+2*i) (J+5*i-d) (T+i*H-H)):
   ∀ i< b,errorTerm F a L g Q i u∈supp (ugH mR J T H i):=by
- have step (i:ℕ) (hi:i≤ b) (j:ℕ):
+ have step (i:ℕ) (hi:i<= b) (j:ℕ):
    Bounds ((layer F a g Q i u).coeff j) (mR+2*(i+j)) (J+5*i) (T+i*H):=by
   induction i generalizing j with
   | zero=> simpa [layer] using hG j
@@ -66,7 +66,7 @@ theorem uAkp (u:U × ut0 K s J T H d b) (i:ℕ) (hi:i< b):
  change comb3 (ugN s J T H d i) (u.2 ⟨i,hi⟩)∈supp (ugN s J T H d i)
  exact u6f _ _
 theorem uAS7 (F:(Fibre K)[X]) (a L:Fibre K) (g:U →ₗ[K] (Fibre K)[X])
-  (v:U × ut0 K s J T H d b) (hH:H≤ T) (hd:d≤ J)
+  (v:U × ut0 K s J T H d b) (hH:H<= T) (hd:d<= J)
   (hF: ∀ j,Bounds (F.coeff (j+1)) (2*(j+1)) 5 H)
   (ha:Bounds a 0 5 0) (hL:Bounds L 0 d H)
   (hG: ∀ j,Bounds ((g v.1).coeff j) (s+2*j) J T)
@@ -77,7 +77,7 @@ theorem uAS7 (F:(Fibre K)[X]) (a L:Fibre K) (g:U →ₗ[K] (Fibre K)[X])
   have cov:=uAsc F a L gg qq v s J T H d b hH hd hF ha hL hG (uAkp v)
   exact uAhl F a L gg qq b (ugH s J T H) v cov zero
 theorem uAP6 (F:(Fibre K)[X]) (a L:Fibre K) (g:U →ₗ[K] (Fibre K)[X])
-  (v:U × ut0 K s J T H d b) (hH:H≤ T) (hd:d≤ J) (hLne:L≠0)
+  (v:U × ut0 K s J T H d b) (hH:H<= T) (hd:d<= J) (hLne:L≠0)
   (hF: ∀ j,Bounds (F.coeff (j+1)) (2*(j+1)) 5 H)
   (ha:Bounds a 0 5 0) (hL:Bounds L 0 d H)
   (hG: ∀ j,Bounds ((g v.1).coeff j) (s+2*j) J T)
@@ -98,17 +98,17 @@ open Polynomial ubi ubw ucK uck uf8
 open ucz udC ueF ug8 ukd
 set_option maxHeartbeats 1500000
 variable {K:Type*} [Field K] [CharP K 2]
-theorem uAW9 {w W s q T:ℕ} (hw:1< w) (x:K) (y:K[X]) (hy:y.natDegree≤ q)
+theorem uAW9 {w W s q T:ℕ} (hw:1< w) (x:K) (y:K[X]) (hy:y.natDegree<= q)
   (u:Global K w W s q T) (j:ℕ):
   Bounds ((localSource x y u).coeff j) (s+2*j) (W/(w-1)) T:=by
  have h:=ukd.sum (J:=W/(w-1)) (T:=T) x y q hy (by omega:0< w) (decode (width q T) u)
  have wt (e:KerDIdx w W s) (hn:decode (width q T) u e≠0):
-   (decode (width q T) u e).natDegree+q*(2*e.1.2.2.1+e.1.2.1)≤ T:=by
+   (decode (width q T) u e).natDegree+q*(2*e.1.2.2.1+e.1.2.1)<= T:=by
   have hg:=u0F (fun e:KerDIdx w W s=> q*grade e.1) T u e hn
-  change (decode (width q T) u e).natDegree+q*grade e.1≤ T at hg
-  have he:2*e.1.2.2.1+e.1.2.1≤ grade e.1:=by unfold grade;omega
+  change (decode (width q T) u e).natDegree+q*grade e.1<= T at hg
+  have he:2*e.1.2.2.1+e.1.2.1<= grade e.1:=by unfold grade;omega
   have:=Nat.mul_le_mul_left q he;omega
- have wy (e:KerDIdx w W s) (_:decode (width q T) u e≠0):2*e.1.2.2.1+e.1.2.1≤ W/(w-1):=by
+ have wy (e:KerDIdx w W s) (_:decode (width q T) u e≠0):2*e.1.2.2.1+e.1.2.1<= W/(w-1):=by
   have hh:=unw.u7P w W s hw e
   unfold grade at hh;omega
  exact (h wt wy j).mono (by omega) le_rfl le_rfl
@@ -120,28 +120,28 @@ open udC
 open scoped BigOperators
 variable {K:Type} [Field K] [CharP K 2]
 theorem uAlw {a:K[X][X]} (an:a≠0) (ab:(line a a.derivative).IsPrimitive)
-  {w W s q T J:ℕ} (hw:1< w) (x:K) (y:K[X]) (hy:y.natDegree≤ q)
-  (u:GradedSlots w W s q T J a.natDegree (seedDegree a)→ K) (j:ℕ):
+  {w W s q T J:ℕ} (hw:1< w) (x:K) (y:K[X]) (hy:y.natDegree<= q)
+  (u:GradedSlots w W s q T J a.natDegree (seedDegree a)-> K) (j:ℕ):
   Bounds ((localSource x y (gradedNative a w W s q T J u)).coeff j) (s+2*j) (J+s) T:=by
  let v:=gradedNative a w W s q T J u
  have hw0:0< w:=by omega
  have h:=ukd.sum (J:=J+s) (T:=T) x y q hy hw0 (decode (width q T) v)
  have wt (e:KerDIdx w W s) (hn:decode (width q T) v e≠0):
-   (decode (width q T) v e).natDegree+q*(2*e.1.2.2.1+e.1.2.1)≤ T:=by
+   (decode (width q T) v e).natDegree+q*(2*e.1.2.2.1+e.1.2.1)<= T:=by
   have hg:=u0F (fun e:KerDIdx w W s=> q*uck.grade e.1) T v e hn
-  change (decode (width q T) v e).natDegree+q*uck.grade e.1≤ T at hg
+  change (decode (width q T) v e).natDegree+q*uck.grade e.1<= T at hg
   have le:=Nat.mul_le_mul_left q (Nat.le_add_right (2*e.1.2.2.1+e.1.2.1) e.1.1)
   unfold uck.grade at hg
   omega
  have wy (e:KerDIdx w W s) (hn:decode (width q T) v e≠0):
-   2*e.1.2.2.1+e.1.2.1≤ J+s:=by
+   2*e.1.2.2.1+e.1.2.1<= J+s:=by
   have identity:coord (gradedSource a w W s q T J u) e=decode (width q T) v e:=by
-   rw[←u8S an ab w W s q T J hw u]
+   rw[<-u8S an ab w W s q T J hw u]
    change coord (∑ e',cC (decode (width q T) v e')*ucS e'.1) e=_
    exact coord_sum hw0 _ _
   by_contra! he
   apply hn
-  rw[←identity]
+  rw[<-identity]
   unfold coord
   rw[uAzc a w W s q T J hw0 u _ _ he,coeff_zero]
  exact (h wt wy j).mono (by omega) le_rfl le_rfl
@@ -165,7 +165,7 @@ lemma Paid.add {p q:U} (a:Paid p) (b:Paid q):Paid (p+q):=by
  intro j u v l h
  rw[coeff_add,c3_add] at h
  by_cases z:c3 (p.coeff j) u v l=0
- ·rw[z,zero_add] at h;exact b j u v l h
+ .rw[z,zero_add] at h;exact b j u v l h
  exact a j u v l z
 lemma Paid.mul {p q:U} (a:Paid p) (b:Paid q):Paid (p*q):=by
  intro j u v l h
@@ -180,21 +180,21 @@ lemma Paid.mul {p q:U} (a:Paid p) (b:Paid q):Paid (p*q):=by
 lemma paidC (a:A):Paid (locC a):=by
  intro j u v l h
  by_cases hz:u=0
- ·simp[hz]
+ .simp[hz]
  exfalso
  apply h
  by_cases hj:j=0<;>by_cases hv:v=0<;>simp[locC,c3,coeff_C,hj,hv,hz]
 lemma paidW:Paid (locW:U):=by
  intro j u v l h
  by_cases hz:u=0
- ·simp[hz]
+ .simp[hz]
  exfalso
  apply h
  by_cases hj:j=0<;>by_cases hv:1=v<;>simp[locW,c3,coeff_C,coeff_X,coeff_one,hj,hv,hz]
 lemma paidX:Paid (X:U):=by
  intro j u v l h
  by_cases hz:u=0
- ·simp[hz]
+ .simp[hz]
  exfalso
  apply h
  by_cases hj:1=j<;>by_cases hv:v=0<;>simp[c3,coeff_one,coeff_X,hj,hv,hz]
@@ -204,9 +204,9 @@ lemma paidXR:Paid (X*locR:U):=by
   rw[mul_comm];exact coeff_C_mul_X _ _
  rw[eq] at h
  split_ifs at h with hj
- ·by_cases hv:v=0
-  ·by_cases hu:1=u
-   ·simp[hj,←hu]
+ .by_cases hv:v=0
+  .by_cases hu:1=u
+   .simp[hj,<-hu]
    simp[c3,coeff_C,coeff_X,hv,hu] at h
   simp[c3,coeff_C,hv] at h
  simp[c3] at h
@@ -230,9 +230,9 @@ def contact (x:K) (y:A):ContactPoly A →+* U:=
 lemma paid_bi (x:K) (y:A) (p:BiPoly A):Paid (bi x y p):=by
  unfold bi
  apply paid_poly
- ·intro u
+ .intro u
   apply paid_poly
-  ·intro v
+  .intro v
    exact paidC v
   exact (paidC (C x)).add paidX
  exact ((paidC y).add paidW).add paidXR
@@ -277,7 +277,7 @@ lemma uCBw (x:K) (y:A) (e:ℕ×ℕ×ℕ×ℕ):
  unfold ucS udF
  conv_rhs=> rw[map_mul,map_mul,map_mul,map_pow,rc,map_pow,h1,map_pow,h2,map_pow,h3]
  simp only[localU,locT,locR,locW,locC,map_add,map_mul,map_pow,expand_C,expand_X]
-lemma expanded {w WF:ℕ} (x:K) (y:A) (fc:KerDIdx w WF 1→ A):
+lemma expanded {w WF:ℕ} (x:K) (y:A) (fc:KerDIdx w WF 1-> A):
   expand (Fibre K) 2 (localized x y fc)=contact x y (∑ e,cC (fc e)*ucS e.1):=by
  unfold localized
  rw[map_sum,map_sum]
@@ -285,16 +285,16 @@ lemma expanded {w WF:ℕ} (x:K) (y:A) (fc:KerDIdx w WF 1→ A):
  intro e _
  rw[map_mul,map_mul,uCBw]
  simp[locC,cC,contact,bi]
-theorem uAHz {w WF q H:ℕ} (hw:0< w) (x:K) (y:A) (hy:y.natDegree≤ q)
+theorem uAHz {w WF q H:ℕ} (hw:0< w) (x:K) (y:A) (hy:y.natDegree<= q)
   (fc:KerDIdx w WF 1→A) (F:ContactPoly A)
-  (heq:F=∑ e,cC (fc e)*ucS e.1) (height:mixed q F≤ H)
-  (ordeg:∀i,(F.coeff i).natDegree≤5) (slope:F.natDegree=1)
+  (heq:F=∑ e,cC (fc e)*ucS e.1) (height:mixed q F<= H)
+  (ordeg:∀i,(F.coeff i).natDegree<=5) (slope:F.natDegree=1)
   (bad:evalXAt (F.coeff 1) x=0) (j:ℕ):
   Bounds ((localized x y fc).coeff (j+1)) (2*(j+1)) 5 H:=by
  have h:=uAHy hw x y hy fc F heq height ordeg j
  refine ⟨?_,h.ordinate,h.seed⟩
  have hh:=uCee x y F slope bad (2*(j+1))
- rw[heq,←expanded,coeff_expand_mul' (by decide:0<2)] at hh
+ rw[heq,<-expanded,coeff_expand_mul' (by decide:0<2)] at hh
  exact hh
 end
 end ProximityPrize.SubmissionBinaryLower.umH.Sharp
@@ -312,25 +312,25 @@ open scoped Classical BigOperators
 set_option maxHeartbeats 3500000
 set_option maxRecDepth 5500
 variable {K:Type} [Field K] [CharP K 2] {I R B:Type*} [Fintype I] [Fintype R] [Fintype B]
-abbrev ud7 (B:Type*) (s JB T H:ℕ) (depth degree:B→ℕ) :=
+abbrev ud7 (B:Type*) (s JB T H:ℕ) (depth degree:B->ℕ) :=
  Σ i:B,Σ j:Fin (depth i),↥(ugN s JB T H (degree i) j.val)
-abbrev ud2 (B:Type*) (s JB T H:ℕ) (depth:B→ℕ) :=
+abbrev ud2 (B:Type*) (s JB T H:ℕ) (depth:B->ℕ) :=
  Σ i:B,Σ j:Fin (depth i),↥(ugH s JB T H j.val)
 theorem uCPN {w W WF s q T H J JB:ℕ}
-  (hw:1< w) (hs:1≤ s) (hH:H≤ T) (hJB:W/(w-1)≤ JB∨J+s≤ JB)
-  (x:I→ K) (y:I→ K[X]) (hy:∀ i,(y i).natDegree≤ q)
-  (orders primaryOrder:I→ℕ) (reg:R→ I) (bad:B→ I) (regularDepth regularPrimary:R→ℕ) (exceptionalDepth:B→ℕ)
-  (fc:KerDIdx w WF 1→ K[X]) (F:ContactPoly (Polynomial K))
-  (heq:F=∑ e,cC (fc e)*ucS e.1) (height:mixed q F≤ H)
+  (hw:1< w) (hs:1<= s) (hH:H<= T) (hJB:W/(w-1)<= JB\/J+s<= JB)
+  (x:I-> K) (y:I-> K[X]) (hy:∀ i,(y i).natDegree<= q)
+  (orders primaryOrder:I->ℕ) (reg:R-> I) (bad:B-> I) (regularDepth regularPrimary:R->ℕ) (exceptionalDepth:B->ℕ)
+  (fc:KerDIdx w WF 1-> K[X]) (F:ContactPoly (Polynomial K))
+  (heq:F=∑ e,cC (fc e)*ucS e.1) (height:mixed q F<= H)
   (hirr:Irreducible F) (slope:F.natDegree=1) (inv:contactDeriv F=0)
   (hirrK:Irreducible (liftCRat F))
   (d:K[X][X]) (dn:d≠0) (dp:(line d d.derivative).IsPrimitive)
   (cap:(changedOrdinate (shearRatio d) F).natDegree=4)
-  (fdeg:∀ j,(F.coeff j).natDegree≤5)
+  (fdeg:∀ j,(F.coeff j).natDegree<=5)
   (ord:∀ i,twOrdGE (localized (x i) (y i) fc) (orders i))
-  (exactOrd:∀ i,∃ a b,a+b=orders i∧twCoeff (localized (x i) (y i) fc) a b≠0)
-  (a L:B→ Fibre K) (db:B→ℕ)
-  (hd:∀ i,db i≤ JB) (hLne:∀ i,L i≠0)
+  (exactOrd:∀ i,∃ a b,a+b=orders i/\twCoeff (localized (x i) (y i) fc) a b≠0)
+  (a L:B-> Fibre K) (db:B->ℕ)
+  (hd:∀ i,db i<= JB) (hLne:∀ i,L i≠0)
   (ha:∀ i,Bounds (a i) 0 5 0) (hL:∀ i,Bounds (L i) 0 (db i) H)
   (bad0:∀j,evalXAt (F.coeff 1) (x (bad j))=0)
   (surplus:(∑ i,Fintype.card (Seeds (primaryOrder i) s q T))+
@@ -341,17 +341,17 @@ theorem uCPN {w W WF s q T H J JB:ℕ}
     (∑ i,Fintype.card (Seeds (primaryOrder i-orders i) (s-1) q (T-H)))+
     Fintype.card (ud7 B s JB T H exceptionalDepth db)) :
   ∃ (u:Global K w W s q T) (v:Aux K primaryOrder orders s 1 q T H),
-   resultant F (source q T u) 1 s≠0∧(changedOrdinate (shearRatio d) (source q T u)).natDegree≤ J ∧
+   resultant F (source q T u) 1 s≠0/\(changedOrdinate (shearRatio d) (source q T u)).natDegree<= J /\
    (∀ i,twOrdGE (localized (x i) (y i) (decode (width q T) u)-
-    localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (primaryOrder i)) ∧
-   (∀ r:R,∀ l< regularDepth r,∀ j,2*regularPrimary r+3*s≤2*l+j → j≤ J+4*s →
-    ((ubo.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0) ∧
+    localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (primaryOrder i)) /\
+   (∀ r:R,∀ l< regularDepth r,∀ j,2*regularPrimary r+3*s<=2*l+j -> j<= J+4*s ->
+    ((ubo.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0) /\
    (∀ r:B,remainderConditions (localized (x (bad r)) (y (bad r)) fc) (a r) (L r) (exceptionalDepth r)
     (localSource (x (bad r)) (y (bad r)) u)):=by
  classical
- let U:=GradedSlots w W s q T J d.natDegree (seedDegree d)→ K
+ let U:=GradedSlots w W s q T J d.natDegree (seedDegree d)-> K
  let V:=Aux K primaryOrder orders s 1 q T H
- let C:=ud7 B s JB T H exceptionalDepth db→ K
+ let C:=ud7 B s JB T H exceptionalDepth db-> K
  let bx:=x ∘ bad
  let byv:=y ∘ bad
  let bf (r:B):=localized (bx r) (byv r) fc
@@ -361,7 +361,7 @@ theorem uCPN {w W WF s q T H J JB:ℕ}
   ((LinearMap.fst K U V).comp (LinearMap.fst K (U×V) C))
  let primaryRows:=(primary primaryOrder orders x y fc).comp
   (L₁.comp (LinearMap.fst K (U×V) C))
- let regularRows : ((U×V)×C)→ₗ[K]((r : R)→ ubo.Tests (regularPrimary r) s (regularDepth r) J (T+s*H)→ K) :=
+ let regularRows : ((U×V)×C)→ₗ[K]((r : R)-> ubo.Tests (regularPrimary r) s (regularDepth r) J (T+s*H)-> K) :=
   LinearMap.pi (fun i =>
    (ubo.equations F (x (reg i)) (y (reg i)) (regularPrimary i) (regularDepth i) J (T+s*H)).comp sourceRead)
  let zread (i : B) : C→ₗ[K] ut0 K s JB T H (db i) (exceptionalDepth i) :=
@@ -369,7 +369,7 @@ theorem uCPN {w W WF s q T H J JB:ℕ}
  let btests (i : B) : ((U×V)×C)→ₗ[K] Eqs49 K s JB T H (exceptionalDepth i) :=
   (ug8.urh (bf i) (a i) (L i) (localSource (bx i) (byv i))).comp
    (sourceRead.prod ((zread i).comp (LinearMap.snd K (U×V) C)))
- let BRows : ((U×V)×C)→ₗ[K](ud2 B s JB T H exceptionalDepth→ K) :=
+ let BRows : ((U×V)×C)→ₗ[K](ud2 B s JB T H exceptionalDepth-> K) :=
   LinearMap.pi fun r => (LinearMap.proj r.2.2).comp ((LinearMap.proj r.2.1).comp (btests r.1))
  let rows:=primaryRows.prod (regularRows.prod BRows)
  have bz (uvz:(U×V)×C) (h:BRows uvz=0) (i:B):btests i uvz=0:=by
@@ -380,7 +380,7 @@ theorem uCPN {w W WF s q T H J JB:ℕ}
  have hfc:=heq ▸ height
  have hf r j:Bounds ((bf r).coeff (j+1)) (2*(j+1)) 5 H :=
   umH.Sharp.uAHz (by omega) _ _ (hy (bad r)) fc F heq height fdeg slope (bad0 r) j
- have unique:∀ u,rows u=0 → out u=0 → u=0:=by
+ have unique:∀ u,rows u=0 -> out u=0 -> u=0:=by
   rintro ⟨⟨u,v⟩,z⟩ eq eu
   have p:primary primaryOrder orders x y fc (gradedNative d w W s q T J u,v)=0 :=
    congrArg Prod.fst eq
@@ -406,9 +406,9 @@ theorem uCPN {w W WF s q T H J JB:ℕ}
   simp[eu,vz,zz]
  have sz :
    Module.finrank K (Rows K primaryOrder s q T ×
-    (((r:R)→ ubo.Tests (regularPrimary r) s (regularDepth r) J (T+s*H)→ K)×(ud2 B s JB T H exceptionalDepth→ K)))+
+    (((r:R)-> ubo.Tests (regularPrimary r) s (regularDepth r) J (T+s*H)-> K)×(ud2 B s JB T H exceptionalDepth-> K)))+
     Module.finrank K (GradedSlots w (W-wdeg w F) (s-1) q (T-mixed q F)
-     (J-4) d.natDegree (seedDegree d)→ K)<Module.finrank K ((U×V)×C):=by
+     (J-4) d.natDegree (seedDegree d)-> K)<Module.finrank K ((U×V)×C):=by
   simp only[Rows,U,V,C,Aux,Module.finrank_prod,Module.finrank_pi,Module.finrank_pi_fintype,
    Finset.card_univ,nsmul_eq_mul]
   simpa only [Nat.add_assoc,Nat.cast_id] using surplus
@@ -420,39 +420,39 @@ theorem uCPN {w W WF s q T H J JB:ℕ}
  have cap':=(u4c dn dp w W s q T J hw u).2.2.2.2
  have r:=u8S dn dp w W s q T J hw u
  refine ⟨U',v,r.symm ▸ proper,r.symm ▸ cap',?_,?_,?_⟩
- ·exact uyy primaryOrder orders x y fc hw0 hs hH hy hfc (U',v) hp
- ·have er:regularRows ((u,v),z)=0:=congrArg (fun p => p.2.1) zero
+ .exact uyy primaryOrder orders x y fc hw0 hs hH hy hfc (U',v) hp
+ .have er:regularRows ((u,v),z)=0:=congrArg (fun p => p.2.1) zero
   intro i l hl j lo hi
   have eo:ubo.equations F (x (reg i)) (y (reg i)) (regularPrimary i) (regularDepth i) J (T+s*H) U'=0 :=
    congrFun er i
   exact ubo.tests_zero F (x (reg i)) (y (reg i)) (regularPrimary i) (regularDepth i) J H hw0
    (hy (reg i)) height U' eo l j hl lo hi
- ·have eb:BRows ((u,v),z)=0:=congrArg (fun p => p.2.2) zero
+ .have eb:BRows ((u,v),z)=0:=congrArg (fun p => p.2.2) zero
   intro i
   have e:=bz ((u,v),z) eb i
   let g:=localSource (w:=w) (W:=W) (s:=s) (q:=q) (T:=T) (bx i) (byv i)
   change ug8.urh (bf i) (a i) (L i) g (U',zread i z)=0 at e
   have gr j:Bounds ((g U').coeff j) (s+2*j) JB T:=by
    rcases hJB with h | h
-   ·exact (uAW9 hw (bx i) (byv i) (hy (bad i)) U' j).mono le_rfl h le_rfl
-   ·exact (uAlw dn dp hw (bx i) (byv i) (hy (bad i)) u j).mono le_rfl h le_rfl
+   .exact (uAW9 hw (bx i) (byv i) (hy (bad i)) U' j).mono le_rfl h le_rfl
+   .exact (uAlw dn dp hw (bx i) (byv i) (hy (bad i)) u j).mono le_rfl h le_rfl
   exact ug8.uAS7 (bf i) (a i) (L i) g (U',zread i z)
    hH (hd i) (hf i) (ha i) (hL i) gr e
 theorem uCPR {w W WF s q T H J JB:ℕ}
-  (hw:1< w) (hs:1≤ s) (hH:H≤ T) (hJB:W/(w-1)≤ JB∨J+s≤ JB)
-  (x:I→ K) (y:I→ K[X]) (hy:∀ i,(y i).natDegree≤ q)
-  (orders primaryOrder:I→ℕ) (reg:R→ I) (bad:B→ I) (regularDepth:R→ℕ) (exceptionalDepth:B→ℕ)
-  (fc:KerDIdx w WF 1→ K[X]) (F:ContactPoly (Polynomial K))
-  (heq:F=∑ e,cC (fc e)*ucS e.1) (height:mixed q F≤ H)
+  (hw:1< w) (hs:1<= s) (hH:H<= T) (hJB:W/(w-1)<= JB\/J+s<= JB)
+  (x:I-> K) (y:I-> K[X]) (hy:∀ i,(y i).natDegree<= q)
+  (orders primaryOrder:I->ℕ) (reg:R-> I) (bad:B-> I) (regularDepth:R->ℕ) (exceptionalDepth:B->ℕ)
+  (fc:KerDIdx w WF 1-> K[X]) (F:ContactPoly (Polynomial K))
+  (heq:F=∑ e,cC (fc e)*ucS e.1) (height:mixed q F<= H)
   (hirr:Irreducible F) (slope:F.natDegree=1) (inv:contactDeriv F=0)
   (hirrK:Irreducible (liftCRat F))
   (d:K[X][X]) (dn:d≠0) (dp:(line d d.derivative).IsPrimitive)
   (cap:(changedOrdinate (shearRatio d) F).natDegree=4)
-  (fdeg:∀ j,(F.coeff j).natDegree≤5)
+  (fdeg:∀ j,(F.coeff j).natDegree<=5)
   (ord:∀ i,twOrdGE (localized (x i) (y i) fc) (orders i))
-  (exactOrd:∀ i,∃ a b,a+b=orders i∧twCoeff (localized (x i) (y i) fc) a b≠0)
-  (a L:B→ Fibre K) (db:B→ℕ)
-  (hd:∀ i,db i≤ JB) (hLne:∀ i,L i≠0)
+  (exactOrd:∀ i,∃ a b,a+b=orders i/\twCoeff (localized (x i) (y i) fc) a b≠0)
+  (a L:B-> Fibre K) (db:B->ℕ)
+  (hd:∀ i,db i<= JB) (hLne:∀ i,L i≠0)
   (ha:∀ i,Bounds (a i) 0 5 0) (hL:∀ i,Bounds (L i) 0 (db i) H)
   (bad0:∀j,evalXAt (F.coeff 1) (x (bad j))=0)
   (surplus:(∑ i,Fintype.card (Seeds (primaryOrder i) s q T))+
@@ -463,11 +463,11 @@ theorem uCPR {w W WF s q T H J JB:ℕ}
     (∑ i,Fintype.card (Seeds (primaryOrder i-orders i) (s-1) q (T-H)))+
     Fintype.card (ud7 B s JB T H exceptionalDepth db)) :
   ∃ (u:Global K w W s q T) (v:Aux K primaryOrder orders s 1 q T H),
-   resultant F (source q T u) 1 s≠0∧(changedOrdinate (shearRatio d) (source q T u)).natDegree≤ J ∧
+   resultant F (source q T u) 1 s≠0/\(changedOrdinate (shearRatio d) (source q T u)).natDegree<= J /\
    (∀ i,twOrdGE (localized (x i) (y i) (decode (width q T) u)-
-    localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (primaryOrder i)) ∧
-   (∀ r:R,∀ l< regularDepth r,∀ j,2*primaryOrder (reg r)+3*s≤2*l+j → j≤ J+4*s →
-    ((ubo.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0) ∧
+    localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (primaryOrder i)) /\
+   (∀ r:R,∀ l< regularDepth r,∀ j,2*primaryOrder (reg r)+3*s<=2*l+j -> j<= J+4*s ->
+    ((ubo.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0) /\
    (∀ r:B,remainderConditions (localized (x (bad r)) (y (bad r)) fc) (a r) (L r) (exceptionalDepth r)
     (localSource (x (bad r)) (y (bad r)) u)) :=
  uCPN hw hs hH hJB x y hy orders primaryOrder reg bad regularDepth
@@ -484,39 +484,39 @@ local notation (priority := high) "X" => Polynomial.X
 open udR ucF uby
 open ucT.Weighted umc up3
 variable {K:Type} [Field K] [CharP K 2] {I R E:Type*} [Fintype I] [DecidableEq I] [Fintype R] [Fintype E]
-private theorem uATn (n:ℕ) (h:n≤5):
+private theorem uATn (n:ℕ) (h:n<=5):
   Bounds ((X:Fibre K)^n) 0 5 0:=by
  have o:ukd.Series (locW:LocalPoly (Polynomial K)) 0 1 0:=
   ukd.ordinate
  have b:=(o.pow n) 0
  change Bounds (((Polynomial.C (X:Fibre K))^n).coeff 0) _ _ _ at b
- rw[←map_pow,coeff_C_zero] at b
+ rw[<-map_pow,coeff_C_zero] at b
  exact b.mono (by simp) (by simpa using h) (by simp)
 theorem uti {w W WF s q T H J JB:ℕ}
-  (hw:1< w) (hs:1≤ s) (hH:H≤ T) (hJB:W/(w-1)≤ JB∨J+s≤ JB)
-  (x:I↪K) (y:I→ K[X]) (reg:R→ I) (ex:E→ I)
+  (hw:1< w) (hs:1<= s) (hH:H<= T) (hJB:W/(w-1)<= JB\/J+s<= JB)
+  (x:I↪K) (y:I-> K[X]) (reg:R-> I) (ex:E-> I)
   (regularSites:Finset I) (depth:ℕ)
-  (k m b:I→ℕ) (br:R→ℕ) (be er:E→ℕ)
-  (cover: ∀ i∈regularSites,∃ r,reg r=i∧br r=depth)
-  (mark: ∀ i,b i≠0 →
-   (∃ r:R,reg r=i∧br r=b i)∨(∃ r:E,ex r=i∧be r=b i))
-  (fc:KerDIdx w WF 1→ K[X]) (F:ContactPoly (Polynomial K))
-  (heq:F=∑ e,cC (fc e)*ucS e.1) (height:mixed q F≤ H)
+  (k m b:I->ℕ) (br:R->ℕ) (be er:E->ℕ)
+  (cover: ∀ i∈regularSites,∃ r,reg r=i/\br r=depth)
+  (mark: ∀ i,b i≠0 ->
+   (∃ r:R,reg r=i/\br r=b i)\/(∃ r:E,ex r=i/\be r=b i))
+  (fc:KerDIdx w WF 1-> K[X]) (F:ContactPoly (Polynomial K))
+  (heq:F=∑ e,cC (fc e)*ucS e.1) (height:mixed q F<= H)
   (irr:Irreducible F) (slope:F.natDegree=1) (inv:contactDeriv F=0)
-  (fweight:wdeg w F≤ WF) (hwf:w-1≤ WF)
+  (fweight:wdeg w F<= WF) (hwf:w-1<= WF)
   (quartic:(F.coeff 1).natDegree=4)
   (ord: ∀ i,twOrdGE (localized (x i) (y i) fc) (k i))
-  (fdeg: ∀ j,(F.coeff j).natDegree≤5)
+  (fdeg: ∀ j,(F.coeff j).natDegree<=5)
   (hirrK:Irreducible (liftCRat F))
-  (exactOrd: ∀ i,∃ a b,a+b=k i∧twCoeff (localized (x i) (y i) fc) a b≠0)
-  (hy: ∀ i,(y i).natDegree≤ q)
+  (exactOrd: ∀ i,∃ a b,a+b=k i/\twCoeff (localized (x i) (y i) fc) a b≠0)
+  (hy: ∀ i,(y i).natDegree<= q)
   (d:K[X][X]) (dn:d≠0) (dp:(line d d.derivative).IsPrimitive)
   (cap:(changedOrdinate (shearRatio d) F).natDegree=4)
   (kreg: ∀ r,k (reg r)=2)
   (regF: ∀ r,evalXAt (F.coeff 1) (x (reg r))≠0)
-  (L:E→ Fibre K) (db:E→ℕ)
-  (hd: ∀ i,db i≤ JB) (hLne: ∀ i,L i≠0)
-  (er5: ∀ i,er i≤5) (hL: ∀ i,Bounds (L i) 0 (db i) H)
+  (L:E-> Fibre K) (db:E->ℕ)
+  (hd: ∀ i,db i<= JB) (hLne: ∀ i,L i≠0)
+  (er5: ∀ i,er i<=5) (hL: ∀ i,Bounds (L i) 0 (db i) H)
   (exForm: ∀ r,(localized (x (ex r)) (y (ex r)) fc).coeff 0=
    (X:Fibre K)^(er r)*L r)
   (bad0: ∀j,evalXAt (F.coeff 1) (x (ex j))=0)
@@ -527,28 +527,27 @@ theorem uti {w W WF s q T H J JB:ℕ}
    Fintype.card (GradedSlots w W s q T J d.natDegree (seedDegree d))+
     (∑ i,Fintype.card (Seeds (m i-k i) (s-1) q (T-H)))+
     Fintype.card (ud7 E s JB T H be db)):
-  ∃ (Q':BiPoly (Polynomial K)) (excluded:Finset K),Q'≠0∧Q'.natDegree≤ J+4*s ∧
-   excluded.card≤ Fintype.card R*H ∧
-   (∀ j a,((Q'.coeff j).coeff a).natDegree≤ T+s*H) ∧
-   ubm Q' w+2*depth*regularSites.card≤ W+s*(WF-(w-1)) ∧
-   (∀ i,resultantOrder (m i) (k i) s≤
-    lineOrd Q' (x i) (y i)+(if i∈regularSites then 2*depth else 0)) ∧
-   ∀ z∉excluded,∀ (P:K[X]) (fits:Finset I),P.natDegree≤ w→evalContact (ubu F z) P=0 →
-    (∀ i,i∈fits↔P.eval (x i)=(y i).eval z) →
-    W<(∑ i,if i∈fits then 2*m i else 2*b i) →
+  ∃ (Q':BiPoly (Polynomial K)) (excluded:Finset K),Q'≠0/\Q'.natDegree<= J+4*s /\
+   excluded.card<= Fintype.card R*H /\
+   (∀ j a,((Q'.coeff j).coeff a).natDegree<= T+s*H) /\
+   ubm Q' w+2*depth*regularSites.card<= W+s*(WF-(w-1)) /\
+   (∀ i,resultantOrder (m i) (k i) s<=
+    lineOrd Q' (x i) (y i)+(if i∈regularSites then 2*depth else 0)) /\
+   ∀ z∉excluded,∀ (P:K[X]) (fits:Finset I),P.natDegree<= w->evalContact (ubu F z) P=0 ->
+    (∀ i,i∈fits↔P.eval (x i)=(y i).eval z) ->
+    W<(∑ i,if i∈fits then 2*m i else 2*b i) ->
     BCHKSSubstitutionVanish.triEval Q' z P=0:=by
  obtain ⟨u,v,proper,capG,primary,rtests,etests⟩:=uCPR hw hs hH hJB x y hy k m reg ex br be
   fc F heq height irr slope inv hirrK d dn dp cap fdeg ord exactOrd (fun i=> (X:Fibre K)^er i) L db hd hLne
   (fun i=> uATn (er i) (er5 i)) hL bad0 surplus
  have gs:=(unI ((by decide:0<1).trans hw) u).2.1
- have bound:(resultant F (source q T u) 1 s).natDegree≤ J+4*s:=
+ have bound:(resultant F (source q T u) 1 s).natDegree<= J+4*s:=
   udR.uAGo (R:=K[X][X]) (F:=FractionRing K[X][X])
    (shearRatio d) F (source q T u) s J slope gs cap.le capG
  exact urR hw hs x y reg ex regularSites depth k m b br be er cover mark
   fc F heq height irr slope inv fweight hwf quartic ord kreg regF u v proper bound primary rtests L exForm etests
 end
 end ProximityPrize.SubmissionBinaryLower.uda
-
 namespace ProximityPrize.SubmissionBinaryLower.UgZUtiCore
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open ubl (wY)
@@ -565,30 +564,29 @@ set_option maxHeartbeats 3000000
 set_option maxRecDepth 6500
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
-theorem tail_debt_uti (c : Cfg) (hstep : c.excStep = 2) (hJs : 2 ≤ c.J + c.s) (n T H : ℕ) (ht : H ≤ T) :
+theorem tail_debt_uti (c : Cfg) (hstep : c.excStep = 2) (hJs : 2 <= c.J + c.s) (n T H : ℕ) (ht : H <= T) :
     (Fintype.card (ud2 (Fin n) c.s (c.J + c.s) T H (fun _ => c.e)) : ℤ) -
-     Fintype.card (ud7 (Fin n) c.s (c.J + c.s) T H (fun _ => c.e) (fun _ => 2)) ≤
+     Fintype.card (ud7 (Fin n) c.s (c.J + c.s) T H (fun _ => c.e) (fun _ => 2)) <=
      n * (2 * c.ufrV * ((T : ℤ) + 1) + c.uf7V * H) := by
   have single :
-      (∑ i : Fin c.e, (((ugH c.s (c.J + c.s) T H i.val).card : ℤ) - (ugN c.s (c.J + c.s) T H 2 i.val).card)) ≤
+      (∑ i : Fin c.e, (((ugH c.s (c.J + c.s) T H i.val).card : ℤ) - (ugN c.s (c.J + c.s) T H 2 i.val).card)) <=
       2 * c.ufrV * ((T : ℤ) + 1) + c.uf7V * H := by
     have hsum : (∑ i ∈ Finset.range c.e, ((c.s : ℤ) + 2 * i + 1) * (2 * ((T : ℤ) + i * H + 1) + ((c.J : ℤ) + c.s + 5 * (i : ℤ) + 1) * H)) =
         2 * c.ufrV * ((T : ℤ) + 1) + c.uf7V * H := by
       have hsplit : (∑ i ∈ Finset.range c.e, ((c.s : ℤ) + 2 * i + 1) * (2 * ((T : ℤ) + i * H + 1) + ((c.J : ℤ) + c.s + 5 * (i : ℤ) + 1) * H)) =
           (2 * ((T : ℤ) + 1)) * (∑ i ∈ Finset.range c.e, ((c.s : ℤ) + 2 * i + 1)) +
           (H : ℤ) * (∑ i ∈ Finset.range c.e, ((c.s : ℤ) + 2 * i + 1) * (2 * (i : ℤ) + ((c.J : ℤ) + c.s) + 5 * i + 1)) := by
-        rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+        rw [Finset.mul_sum, Finset.mul_sum, <- Finset.sum_add_distrib]
         apply Finset.sum_congr rfl; intro i _; ring
       have hu1 := sum_ufr c; have hu2 := sum_uf7 c; rw [hstep] at hu1 hu2
       push_cast at hu1 hu2; rw [hsplit, hu1, hu2]; ring
-    rw [← hsum, ← Fin.sum_univ_eq_sum_range]
+    rw [<- hsum, <- Fin.sum_univ_eq_sum_range]
     apply Finset.sum_le_sum; intro i _
     unfold ugH ugN; rw [card_box, card_box]
-    have h1 : H ≤ T + i.val * H := ht.trans (Nat.le_add_right ..)
-    have h2 : 2 ≤ c.J + c.s + 5 * i.val := hJs.trans (Nat.le_add_right ..)
+    have h1 : H <= T + i.val * H := ht.trans (Nat.le_add_right ..)
+    have h2 : 2 <= c.J + c.s + 5 * i.val := hJs.trans (Nat.le_add_right ..)
     push_cast [Nat.cast_sub h1, Nat.cast_sub h2]
-    have nn : 0 ≤ ((c.s : ℤ) + 3 * (i : ℕ) + 1) * (2 * (H : ℤ)) := by positivity
+    have nn : 0 <= ((c.s : ℤ) + 3 * (i : ℕ) + 1) * (2 * (H : ℤ)) := by positivity
     nlinarith only [nn]
   have hr : (Fintype.card (ud2 (Fin n) c.s (c.J + c.s) T H (fun _ => c.e)) : ℤ) =
       (n : ℤ) * (∑ i : Fin c.e, ((ugH c.s (c.J + c.s) T H i.val).card : ℤ)) := by
@@ -598,23 +596,22 @@ theorem tail_debt_uti (c : Cfg) (hstep : c.excStep = 2) (hJs : 2 ≤ c.J + c.s) 
       (n : ℤ) * (∑ i : Fin c.e, ((ugN c.s (c.J + c.s) T H 2 i.val).card : ℤ)) := by
     simp only [ud7, Fintype.card_sigma, Fintype.card_coe, Finset.sum_const,
       Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_mul, Nat.cast_sum, Nat.cast_id]
-  rw [hr, hc, ← mul_sub, ← Finset.sum_sub_distrib]
+  rw [hr, hc, <- mul_sub, <- Finset.sum_sub_distrib]
   exact mul_le_mul_of_nonneg_left single (Nat.cast_nonneg n)
-
 theorem ugZ {c : Cfg} (cert : Cert c) (htight : c.isTight = false) (hstep : c.excStep = 2)
-    {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2)
+    {u₀ u₁ : I -> K} {q : ℕ} (hq : q = 1 \/ q = 2)
     (f : Model u₀ u₁ q) (window : ResidualWindow f)
-    (kcap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5667430) (_n3 : (three f).card ≤ 94168)
+    (kcap : ∀ i, f.k i <= 3) (hi : f.WF <= 5669469) (_n3 : (three f).card <= 95315)
     (d : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) d)
-    (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
+    (S : Finset K) (P : K -> K[X]) (Az : K -> Finset I)
     (native : ∀ z ∈ S, Nonempty (NativeAt f z (P z) (Az z)))
-    (gap : ∀ z ∈ S, G_val f.WF f.k (Az z) < 81301)
+    (gap : ∀ z ∈ S, G_val f.WF f.k (Az z) < 82131)
     (pass : c.udx q ((f.WF : ℤ) - 5242874) (count f.k 0) (count f.k 1) (count f.k 3) (exceptionalCount f) d.natDegree) :
     FamilyPayment u₀ u₁ q S P Az (c.pBud1 * q + 2097152 * (42 * q)) := by
   classical
   have ok := of_decide_eq_true cert.hok
-  have hs1 : 1 ≤ c.s := by omega
-  have hJs2 : 2 ≤ c.J + c.s := by omega
+  have hs1 : 1 <= c.s := by omega
+  have hJs2 : 2 <= c.J + c.s := by omega
   let H := mixed q f.F; let h := seedDegree d; let T := c.aux1 * q
   obtain ⟨hT, hbud⟩ := setup_budget cert hq f window kcap hi d red pass
   simp only [htight, Bool.false_eq_true, ↓reduceIte, sub_zero] at hbud
@@ -644,15 +641,15 @@ theorem ugZ {c : Cfg} (cert : Cert c) (htight : c.isTight = false) (hstep : c.ex
     have tc := ugx (fun j => c.primaryDepth f (r j)) c.s c.r c.J (T + c.s * H) (fun j => (facts j).2.2.1)
     have gc := ugk (congrArg (c.weight f - ·) f.fw) wY (c.s - 1) q (T - H) (c.J - 4) d.natDegree h
     rw [tc, gc]; exact num_surp
-  have cover (i : I) (hi' : i ∈ regular f) : ∃ j, r j = i ∧ c.r = c.r := by
+  have cover (i : I) (hi' : i ∈ regular f) : ∃ j, r j = i /\ c.r = c.r := by
     obtain ⟨j, hj⟩ := ronto i hi'; exact ⟨j, hj, rfl⟩
   have mark (i : I) (non : c.missDepth f i ≠ 0) :
-      (∃ j, r j = i ∧ c.r = c.missDepth f i) ∨ (∃ j, e j = i ∧ c.e = c.missDepth f i) := by
+      (∃ j, r j = i /\ c.r = c.missDepth f i) \/ (∃ j, e j = i /\ c.e = c.missDepth f i) := by
     by_cases hr : i ∈ regular f
-    · obtain ⟨j, hj⟩ := ronto i hr; exact Or.inl ⟨j, hj, (ueH c f i hr).2.2.2.symm⟩
+    . obtain ⟨j, hj⟩ := ronto i hr; exact Or.inl ⟨j, hj, (ueH c f i hr).2.2.2.symm⟩
     by_cases he : i ∈ excTwo f
-    · obtain ⟨j, hj⟩ := eonto i he; exact Or.inr ⟨j, hj, (exc_site c f i he).2.2.symm⟩
-    · simp [Cfg.missDepth, hr, he] at non
+    . obtain ⟨j, hj⟩ := eonto i he; exact Or.inr ⟨j, hj, (exc_site c f i he).2.2.symm⟩
+    . simp [Cfg.missDepth, hr, he] at non
   have cd := (ue6 f.F q wY f.slope f.invariant (f.degree 0) f.quartic d red).1
   obtain ⟨Q, E, proper, qcap, ec, sc, wt, ordQ, capQ⟩ := uti
     (J := c.J) (JB := c.J + c.s) (by decide : 1 < wY) hs1 hT (Or.inr le_rfl)
@@ -662,6 +659,4 @@ theorem ugZ {c : Cfg} (cert : Cert c) (htight : c.isTight = false) (hstep : c.ex
     d red.1 red.2.1 cd (fun j => (facts j).1) (fun j => (facts j).2.1)
     L (fun _ => 2) (fun _ => hJs2) Ln (fun _ => by decide) Lb Lf (fun j => (exc_site c f (e j) (emem j)).2.1) num_full
   exact finish_ugZ cert hq f window kcap hi S P Az native gap Q E proper qcap ec sc wt ordQ capQ
-
 end ProximityPrize.SubmissionBinaryLower.UgZUtiCore
-

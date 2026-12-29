@@ -573,6 +573,73 @@ theorem uAFp (x:F) {J E P Q:F[X]}
  rw[hord,habs]
  dsimp only[μ,p,q] at hle
  omega
+theorem hRise9 (x:F) {J E P Q:F[X]}
+  (Jn:J≠0) (Pn:P≠0) (Qn:Q≠0) (cop:IsCoprime P Q)
+  (Rn:hasseR J E P Q≠0) :
+  let b:ℤ:=(P.rootMultiplicity x:ℤ)-(Q.rootMultiplicity x:ℤ)
+  ((J.rootMultiplicity x:ℤ)-3≤ord x (hasseR J E P Q) - |b|):=by
+ intro b
+ have hnum_ne:hasseRNum J E P Q≠0:=(uw1 J E P Q Jn Pn).mp Rn
+ have hord:ord x (hasseR J E P Q) =
+   ((hasseRNum J E P Q).rootMultiplicity x:ℤ) -
+    ((J.rootMultiplicity x:ℤ)+(P.rootMultiplicity x:ℤ)):=by
+  unfold hasseR
+  rw[← map_mul,uo4 x hnum_ne (mul_ne_zero Jn Pn),
+   rootMultiplicity_mul (mul_ne_zero Jn Pn)]
+  push_cast; ring
+ have habs:=u1c x Pn Qn cop
+ let μ:=J.rootMultiplicity x
+ let p:=P.rootMultiplicity x
+ let q:=Q.rootMultiplicity x
+ have hJ:(X-C x) ^ μ∣J:=pow_rootMultiplicity_dvd J x
+ have hP:(X-C x) ^ p∣P:=pow_rootMultiplicity_dvd P x
+ have hQ:(X-C x) ^ q∣Q:=pow_rootMultiplicity_dvd Q x
+ have hPQ:(X-C x) ^ (p+q)∣P*Q:=by rw[pow_add]; exact mul_dvd_mul hP hQ
+ have hW:(X-C x) ^ (p+q-1)∣hasseW P Q:=u6o x _ _ hPQ
+ have hT:(X-C x) ^ (p+q-2)∣hasseT P Q:=by
+  unfold hasseT
+  refine dvd_add ?_ ?_
+  ·have h1:=mul_dvd_mul (uAdv x p P hP) hQ
+   rw[← pow_add] at h1
+   exact (pow_dvd_pow _ (by omega)).trans h1
+  ·have h2:=mul_dvd_mul hP (uAdv x q Q hQ)
+   rw[← pow_add] at h2
+   exact (pow_dvd_pow _ (by omega)).trans h2
+ have hJP:(X-C x) ^ (μ+p)∣J*P:=by rw[pow_add]; exact mul_dvd_mul hJ hP
+ have hJP':(X-C x) ^ (μ+p-1)∣J.derivative*P+J*P.derivative:=by
+  rw[← derivative_mul]
+  exact u6o x _ _ hJP
+ have hd1:(X-C x) ^ (μ-1)∣hasseD 1 J E:=by
+  unfold hasseD
+  rw[hasseDeriv_one]
+  exact dvd_add (dvd_mul_of_dvd_right (u6o x _ _ hJ) _)
+    (dvd_mul_of_dvd_left ((pow_dvd_pow _ (by omega)).trans hJ) _)
+ have hd2:(X-C x) ^ (μ-2)∣hasseD 2 J E:=by
+  unfold hasseD
+  exact dvd_add (dvd_mul_of_dvd_right (uAdv x _ _ hJ) _)
+    (dvd_mul_of_dvd_left ((pow_dvd_pow _ (by omega)).trans hJ) _)
+ have hdvd_num:(X-C x) ^ (2*μ+2*p+q-3)∣hasseRNum J E P Q:=by
+  unfold hasseRNum
+  refine dvd_add ?_ ?_
+  ·have h1:=mul_dvd_mul hT hJP
+   rw[← pow_add,← mul_assoc] at h1
+   have h2:=mul_dvd_mul hW hJP'
+   rw[← pow_add] at h2
+   have step:(X-C x) ^ (μ+2*p+q-2)∣
+      hasseT P Q*J*P+hasseW P Q*(J.derivative*P+J*P.derivative):=
+    dvd_add ((pow_dvd_pow _ (by omega)).trans h1) ((pow_dvd_pow _ (by omega)).trans h2)
+   have hd:=mul_dvd_mul hd1 step
+   rw[←pow_add] at hd
+   exact (pow_dvd_pow _ (by omega)).trans hd
+  ·have hd:=mul_dvd_mul hd2 (mul_dvd_mul hW hJP)
+   rw[←pow_add,←pow_add] at hd
+   rw[mul_assoc (hasseD 2 J E*hasseW P Q),mul_assoc]
+   exact (pow_dvd_pow _ (by omega)).trans hd
+ have hle:=(le_rootMultiplicity_iff hnum_ne).mpr hdvd_num
+ dsimp only[b]
+ rw[hord,habs]
+ dsimp only[μ,p,q] at hle
+ omega
 theorem u0Q (x:F) {J E P Q:F[X]}
   (Jn:J≠0) (Pn:P≠0) (Qn:Q≠0) (cop:IsCoprime P Q)
   (Rn:hasseR J E P Q≠0)
@@ -1994,7 +2061,7 @@ lemma uAX3
 lemma utx (data:A.TerminalData B r)
   (bn:D.gj 1≠0) (qn:q≠0)
   (q2:q^2=(D.gj 2*D.gj 1).derivative)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<527182):
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<529290):
   spatialDegree (ext (planeMap (A.secondG B)))=524288+(B.den.natDegree:ℤ) ∧
   2*spatialDegree (ext A.terminalK)=spatialDegree (udG p q r) ∧
   spatialDegree (ext (A.terminalY B))=((alphaY (C A.eta) B.num B.den).natDegree:ℤ) ∧

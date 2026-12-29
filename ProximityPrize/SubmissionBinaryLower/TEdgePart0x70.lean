@@ -376,4289 +376,4459 @@ namespace ProximityPrize.SubmissionBinaryLower.T60
 variable {i v k r e w g a c x D h fund:ℤ}
 def Q75E1150 : EdgeRate70 :=⟨1,5002,-4999,-3073,4754,-9999,2049,4753,1538,415⟩
 private theorem Q75E1150x0 (o:EdgeCore70 i v k r e w g a c x D h) (p:EdgeCase070 i v k r e w g a c x D h)
- (L:h=8) (d:0≤fund) (P:8*k-4*w-34-31*i≤fund):0≤Q75E1150.value i v k r e g c x D+105*fund:=by
+ (L:h=8) (d:0<=fund) (P:8*k-4*w-34-31*i<=fund):0<=Q75E1150.value i v k r e g c x D+105*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2]
  obtain ⟨N,q,V,s,M,j,n,m,t,F,S,T,B⟩:=o
  obtain ⟨E,U,f,A,u,y,C,G,W,H⟩:=p
  have hg:¬0<g:=by clear * - E L;omega
- suffices ans:0≤(1)*k+(5002)*r+(-4999)*e+(-3073)*g+(4754)*i+(-9999)*v+(2049)*D+(4753)*0+(1538)*c+(415)*x+(105)*fund by
+ suffices ans:0<=(1)*k+(5002)*r+(-4999)*e+(-3073)*g+(4754)*i+(-9999)*v+(2049)*D+(4753)*0+(1538)*c+(415)*x+(105)*fund by
   simp only[EdgeRate70.value,Q75E1150,if_neg hg]
   exact _qLB fun _J=>_c0 _E 0 _J ans
  by_contra! hn
  have K:1+(1)*k+(5002)*r+(-4999)*e+(-3073)*g+(4754)*i+(-9999)*v+(2049)*D+(4753)*0+(1538)*c+(415)*x+(105)*fund≤0:=by clear * - hn;omega
  obtain f|f:=f
- ·obtain H|H|H:=H
-  ·obtain l|l:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 l B.2 M j
-   ·obtain W|W|W:=W
-    ·exact _c0 _E 2 K L d S E.2 f V W H M n m F
-    ·obtain A|A:=A
-     ·exact _c0 _E 3 K P L l N S B.1 E.2 U A W H M F
-     ·obtain O|O:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 O B.2 A.1 M
-      ·exact _c0 _E 5 K P L O N S B.1 E.2 A.1 A.2 V W H F
-    ·obtain A|A:=A
-     ·exact _c0 _E 6 K l d N S B.1 E.2 U f A H m F
-     ·obtain O|O:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 O B.2 A.1 M
-      ·exact _c0 _E 7 K O d N S B.1 E.2 f V W.2 H m F
-  ·exact _c0 _E 8 K L d S T E.2 f V H M n m F
-  ·obtain G|G|G|G:=G
-   ·obtain Q|Q:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 Q B.2 M j
-    ·obtain A|A:=A
-     ·exact _c0 _E 9 K P L Q N S B.1 E.2 U A G H M F
-     ·obtain O|O:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 O B.2 A.1 M
-      ·exact _c0 _E 10 K P L O N S B.1 E.2 A.1 A.2 V G H F
-   ·exact _c0 _E 11 L G H
-   ·obtain Q|Q:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 Q B.2 M j
-    ·obtain A|A:=A
-     ·obtain C|C|C|C:=C
-      ·exact _c0 _E 12 K P L N S T E.2 U A C G M F
-      ·exact _c0 _E 13 K P L Q N S T B.1 E.2 U A C G F
-      ·exact _c0 _E 14 K P L S T E.2 U A C V G M F
-      ·exact _c0 _E 15 K P L Q N S T B.1 E.2 U A C G F
-     ·obtain O|O:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 O B.2 A.1 M
-      ·exact _c0 _E 16 K P L O N S T B.1 E.2 A.1 A.2 V G F
-   ·obtain Q|Q:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 Q B.2 M j
-    ·obtain C|C|C|C:=C
-     ·obtain A|A:=A
-      ·exact _c0 _E 17 K P L N T E.2 U A C G H M F
-      ·obtain b|b:=lt_or_ge ((r-e)/2) 1
-       ·exact _c0 _E 4 b B.2 C M
-       ·exact _c0 _E 18 K P L b N T B.1 E.2 A.1 A.2 V G H F
-     ·obtain A|A:=A
-      ·exact _c0 _E 19 K P L Q N T B.1 E.2 U A C G H F
-      ·exact _c0 _E 20 A.1 C
-     ·obtain A|A:=A
-      ·exact _c0 _E 21 K L d T E.2 U A C V G H M F
-      ·exact _c0 _E 22 A.2 C
-     ·obtain A|A:=A
-      ·exact _c0 _E 23 K P L Q N T B.1 E.2 U A C G H F
-      ·obtain b|b:=lt_or_ge ((r-e)/2) 1
-       ·exact _c0 _E 4 b B.2 A.1 M
-       ·exact _c0 _E 18 K P L b N T B.1 E.2 A.1 A.2 V G H F
- ·obtain H|H|H:=H
-  ·obtain l|l:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 l B.2 M j
-   ·obtain W|W|W:=W
-    ·exact _c0 _E 24 K L d N S E.2 f V W H M m F
-    ·obtain A|A:=A
-     ·exact _c0 _E 3 K P L l N S B.1 E.2 U A W H M F
-     ·obtain O|O:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 O B.2 A.1 M
-      ·exact _c0 _E 5 K P L O N S B.1 E.2 A.1 A.2 V W H F
-    ·obtain A|A:=A
-     ·exact _c0 _E 25 K l d N S B.1 E.2 f A H j m F
-     ·obtain O|O:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 O B.2 A.1 M
-      ·exact _c0 _E 26 K O d N S B.1 E.2 A.1 A.2 V W.1 H F
-  ·exact _c0 _E 27 K L d N S T E.2 f V H M m F
-  ·obtain G|G|G|G:=G
-   ·obtain Q|Q:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 Q B.2 M j
-    ·obtain A|A:=A
-     ·exact _c0 _E 9 K P L Q N S B.1 E.2 U A G H M F
-     ·obtain O|O:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 O B.2 A.1 M
-      ·exact _c0 _E 10 K P L O N S B.1 E.2 A.1 A.2 V G H F
-   ·exact _c0 _E 11 L G H
-   ·obtain Q|Q:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 Q B.2 M j
-    ·obtain A|A:=A
-     ·obtain C|C|C|C:=C
-      ·exact _c0 _E 12 K P L N S T E.2 U A C G M F
-      ·exact _c0 _E 13 K P L Q N S T B.1 E.2 U A C G F
-      ·exact _c0 _E 14 K P L S T E.2 U A C V G M F
-      ·exact _c0 _E 15 K P L Q N S T B.1 E.2 U A C G F
-     ·obtain O|O:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 O B.2 A.1 M
-      ·exact _c0 _E 16 K P L O N S T B.1 E.2 A.1 A.2 V G F
-   ·obtain Q|Q:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 Q B.2 M j
-    ·obtain C|C|C|C:=C
-     ·obtain A|A:=A
-      ·exact _c0 _E 17 K P L N T E.2 U A C G H M F
-      ·obtain b|b:=lt_or_ge ((r-e)/2) 1
-       ·exact _c0 _E 4 b B.2 C M
-       ·exact _c0 _E 18 K P L b N T B.1 E.2 A.1 A.2 V G H F
-     ·obtain A|A:=A
-      ·exact _c0 _E 19 K P L Q N T B.1 E.2 U A C G H F
-      ·exact _c0 _E 20 A.1 C
-     ·obtain A|A:=A
-      ·exact _c0 _E 21 K L d T E.2 U A C V G H M F
-      ·exact _c0 _E 22 A.2 C
-     ·obtain A|A:=A
-      ·exact _c0 _E 23 K P L Q N T B.1 E.2 U A C G H F
-      ·obtain b|b:=lt_or_ge ((r-e)/2) 1
-       ·exact _c0 _E 4 b B.2 A.1 M
-       ·exact _c0 _E 18 K P L b N T B.1 E.2 A.1 A.2 V G H F
+ .obtain H|H|H:=H
+  .obtain l|l:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 l B.2 M j
+   .obtain W|W|W:=W
+    .exact _c0 _E 2 K L d S E.2 f V W H M n m F
+    .obtain A|A:=A
+     .exact _c0 _E 3 K P L l N S B.1 E.2 U A W H M F
+     .obtain O|O:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 O B.2 A.1 M
+      .exact _c0 _E 5 K P L O N S B.1 E.2 A.1 A.2 V W H F
+    .obtain A|A:=A
+     .exact _c0 _E 6 K l d N S B.1 E.2 U f A H m F
+     .obtain O|O:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 O B.2 A.1 M
+      .exact _c0 _E 7 K O d N S B.1 E.2 f V W.2 H m F
+  .exact _c0 _E 8 K L d S T E.2 f V H M n m F
+  .obtain G|G|G|G:=G
+   .obtain Q|Q:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 Q B.2 M j
+    .obtain A|A:=A
+     .exact _c0 _E 9 K P L Q N S B.1 E.2 U A G H M F
+     .obtain O|O:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 O B.2 A.1 M
+      .exact _c0 _E 10 K P L O N S B.1 E.2 A.1 A.2 V G H F
+   .exact _c0 _E 11 L G H
+   .obtain Q|Q:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 Q B.2 M j
+    .obtain A|A:=A
+     .obtain C|C|C|C:=C
+      .exact _c0 _E 12 K P L N S T E.2 U A C G M F
+      .exact _c0 _E 13 K P L Q N S T B.1 E.2 U A C G F
+      .exact _c0 _E 14 K P L S T E.2 U A C V G M F
+      .exact _c0 _E 15 K P L Q N S T B.1 E.2 U A C G F
+     .obtain O|O:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 O B.2 A.1 M
+      .exact _c0 _E 16 K P L O N S T B.1 E.2 A.1 A.2 V G F
+   .obtain Q|Q:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 Q B.2 M j
+    .obtain C|C|C|C:=C
+     .obtain A|A:=A
+      .exact _c0 _E 17 K P L N T E.2 U A C G H M F
+      .obtain b|b:=lt_or_ge ((r-e)/2) 1
+       .exact _c0 _E 4 b B.2 C M
+       .exact _c0 _E 18 K P L b N T B.1 E.2 A.1 A.2 V G H F
+     .obtain A|A:=A
+      .exact _c0 _E 19 K P L Q N T B.1 E.2 U A C G H F
+      .exact _c0 _E 20 A.1 C
+     .obtain A|A:=A
+      .exact _c0 _E 21 K L d T E.2 U A C V G H M F
+      .exact _c0 _E 22 A.2 C
+     .obtain A|A:=A
+      .exact _c0 _E 23 K P L Q N T B.1 E.2 U A C G H F
+      .obtain b|b:=lt_or_ge ((r-e)/2) 1
+       .exact _c0 _E 4 b B.2 A.1 M
+       .exact _c0 _E 18 K P L b N T B.1 E.2 A.1 A.2 V G H F
+ .obtain H|H|H:=H
+  .obtain l|l:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 l B.2 M j
+   .obtain W|W|W:=W
+    .exact _c0 _E 24 K L d N S E.2 f V W H M m F
+    .obtain A|A:=A
+     .exact _c0 _E 3 K P L l N S B.1 E.2 U A W H M F
+     .obtain O|O:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 O B.2 A.1 M
+      .exact _c0 _E 5 K P L O N S B.1 E.2 A.1 A.2 V W H F
+    .obtain A|A:=A
+     .exact _c0 _E 25 K l d N S B.1 E.2 f A H j m F
+     .obtain O|O:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 O B.2 A.1 M
+      .exact _c0 _E 26 K O d N S B.1 E.2 A.1 A.2 V W.1 H F
+  .exact _c0 _E 27 K L d N S T E.2 f V H M m F
+  .obtain G|G|G|G:=G
+   .obtain Q|Q:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 Q B.2 M j
+    .obtain A|A:=A
+     .exact _c0 _E 9 K P L Q N S B.1 E.2 U A G H M F
+     .obtain O|O:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 O B.2 A.1 M
+      .exact _c0 _E 10 K P L O N S B.1 E.2 A.1 A.2 V G H F
+   .exact _c0 _E 11 L G H
+   .obtain Q|Q:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 Q B.2 M j
+    .obtain A|A:=A
+     .obtain C|C|C|C:=C
+      .exact _c0 _E 12 K P L N S T E.2 U A C G M F
+      .exact _c0 _E 13 K P L Q N S T B.1 E.2 U A C G F
+      .exact _c0 _E 14 K P L S T E.2 U A C V G M F
+      .exact _c0 _E 15 K P L Q N S T B.1 E.2 U A C G F
+     .obtain O|O:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 O B.2 A.1 M
+      .exact _c0 _E 16 K P L O N S T B.1 E.2 A.1 A.2 V G F
+   .obtain Q|Q:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 Q B.2 M j
+    .obtain C|C|C|C:=C
+     .obtain A|A:=A
+      .exact _c0 _E 17 K P L N T E.2 U A C G H M F
+      .obtain b|b:=lt_or_ge ((r-e)/2) 1
+       .exact _c0 _E 4 b B.2 C M
+       .exact _c0 _E 18 K P L b N T B.1 E.2 A.1 A.2 V G H F
+     .obtain A|A:=A
+      .exact _c0 _E 19 K P L Q N T B.1 E.2 U A C G H F
+      .exact _c0 _E 20 A.1 C
+     .obtain A|A:=A
+      .exact _c0 _E 21 K L d T E.2 U A C V G H M F
+      .exact _c0 _E 22 A.2 C
+     .obtain A|A:=A
+      .exact _c0 _E 23 K P L Q N T B.1 E.2 U A C G H F
+      .obtain b|b:=lt_or_ge ((r-e)/2) 1
+       .exact _c0 _E 4 b B.2 A.1 M
+       .exact _c0 _E 18 K P L b N T B.1 E.2 A.1 A.2 V G H F
 private theorem Q75E1150x1 (C:EdgeCore70 i v k r e w g a c x D h) (E:EdgeCase170 i v k r e w g a c x D h)
- (A:h=8) (F:0≤fund) (S:8*k-4*w-34-31*i≤fund):0≤Q75E1150.value i v k r e g c x D+105*fund:=by
+ (A:h=8) (F:0<=fund) (S:8*k-4*w-34-31*i<=fund):0<=Q75E1150.value i v k r e g c x D+105*fund:=by
  obtain ⟨G,T,H,U,K,V,L,W,b,M,N,O,d⟩:=C
  obtain ⟨B,f,j,l,m,n,o,p,q,s,t,P,u,y,z,Ua⟩:=E
  have hg:0<g:=by clear * - B A;omega
- suffices ans:0≤(1)*k+(5002)*r+(-4999)*e+(-3073)*g+(4754)*i+(-9999)*v+(2049)*D+(4753)*e+(1538)*c+(415)*x+(105)*fund by
+ suffices ans:0<=(1)*k+(5002)*r+(-4999)*e+(-3073)*g+(4754)*i+(-9999)*v+(2049)*D+(4753)*e+(1538)*c+(415)*x+(105)*fund by
   simp only[EdgeRate70.value,Q75E1150,if_pos hg]
   exact _qLB fun _J=>_c0 [r,e,g,k,v,i,x,c,D,0,0,fund] 28 _J ans
  by_contra! hn
  have Q:1+(1)*k+(5002)*r+(-4999)*e+(-3073)*g+(4754)*i+(-9999)*v+(2049)*D+(4753)*e+(1538)*c+(415)*x+(105)*fund≤0:=by clear * - hn;omega
  exact _c0 [r,e,g,k,v,i,x,c,D,0,h,fund] 29 Q A F G N O B H P K L M
 private theorem Q75E1150x2 (m:EdgeCore70 i v k r e w g a c x D h) (n:EdgeCase270 i v k r e w g a c x D h)
- (B:h=8) (C:0≤fund) (p:8*k-4*w-34-31*i≤fund):0≤Q75E1150.value i v k r e g c x D+105*fund:=by
+ (B:h=8) (C:0<=fund) (p:8*k-4*w-34-31*i<=fund):0<=Q75E1150.value i v k r e g c x D+105*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
  obtain ⟨L,q,V,s,N,W,t,E,o,l,F,u,P⟩:=m
  obtain ⟨f,b,M,T,A,y,z,Ua,Ub,Uc,Ud,G,S,Q,H,Ue,Uf,O⟩:=n
  have hg:0<g:=by clear * - f B;omega
- suffices ans:0≤(1)*k+(5002)*r+(-4999)*e+(-3073)*g+(4754)*i+(-9999)*v+(2049)*D+(4753)*e+(1538)*c+(415)*x+(105)*fund by
+ suffices ans:0<=(1)*k+(5002)*r+(-4999)*e+(-3073)*g+(4754)*i+(-9999)*v+(2049)*D+(4753)*e+(1538)*c+(415)*x+(105)*fund by
   simp only[EdgeRate70.value,Q75E1150,if_pos hg]
   exact _qLB fun _J=>_c0 _E 28 _J ans
  by_contra! hn
  have K:1+(1)*k+(5002)*r+(-4999)*e+(-3073)*g+(4754)*i+(-9999)*v+(2049)*D+(4753)*e+(1538)*c+(415)*x+(105)*fund≤0:=by clear * - hn;omega
  obtain O|O|O|O:=O
- ·obtain A|A|A:=A
-  ·obtain Q|Q:=Q
-   ·obtain U|U:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 U P.2 N W
-    ·obtain H|H:=H
-     ·exact _c0 _E 30 K B U C L F P.1 T A G.1 S H W E
-     ·obtain j|j:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 j P.2 H N
-      ·exact _c0 _E 31 K B j C L F P.1 b T A V G.1 Q E
-   ·exact _c1 _E 0 K B C L F T A V G.1 S Q N E
-  ·exact _c1 _E 1 B A O
-  ·exact _c1 _E 2 K B C L F b A G.1 S O N W E
- ·obtain d|d:=lt_or_ge ((r-e)/2) 0
-  ·exact _c0 _E 1 d P.2 N W
-  ·obtain H|H:=H
-   ·obtain M|M:=M
-    ·obtain A|A|A:=A
-     ·exact _c0 _E 30 K B d C L F P.1 T A G.1 S H W E
-     ·exact _c1 _E 3 B M A
-     ·exact _c1 _E 4 K B C L F M A G.1 S H N W E
-    ·exact _c1 _E 5 K B d C L F P.1 M T G.1 H O W E
-   ·obtain U|U:=lt_or_ge ((r-e)/2) 1
-    ·exact _c0 _E 4 U P.2 H N
-    ·obtain M|M:=M
-     ·obtain A|A|A:=A
-      ·obtain Q|Q:=Q
-       ·exact _c0 _E 31 K B U C L F P.1 b T A V G.1 Q E
-       ·exact _c1 _E 0 K B C L F T A V G.1 S Q N E
-      ·exact _c1 _E 3 B M A
-      ·exact _c1 _E 6 K B C L F M A V G.1 S H N E
-     ·exact _c1 _E 7 K B U C L F P.1 b M T V G.1 O E
- ·exact _c1 _E 8 K B C L F f b G.2 S O N E o l
- ·exact _c1 _E 9 K B C F f b V G.1 S O N E l
+ .obtain A|A|A:=A
+  .obtain Q|Q:=Q
+   .obtain U|U:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 U P.2 N W
+    .obtain H|H:=H
+     .exact _c0 _E 30 K B U C L F P.1 T A G.1 S H W E
+     .obtain j|j:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 j P.2 H N
+      .exact _c0 _E 31 K B j C L F P.1 b T A V G.1 Q E
+   .exact _c1 _E 0 K B C L F T A V G.1 S Q N E
+  .exact _c1 _E 1 B A O
+  .exact _c1 _E 2 K B C L F b A G.1 S O N W E
+ .obtain d|d:=lt_or_ge ((r-e)/2) 0
+  .exact _c0 _E 1 d P.2 N W
+  .obtain H|H:=H
+   .obtain M|M:=M
+    .obtain A|A|A:=A
+     .exact _c0 _E 30 K B d C L F P.1 T A G.1 S H W E
+     .exact _c1 _E 3 B M A
+     .exact _c1 _E 4 K B C L F M A G.1 S H N W E
+    .exact _c1 _E 5 K B d C L F P.1 M T G.1 H O W E
+   .obtain U|U:=lt_or_ge ((r-e)/2) 1
+    .exact _c0 _E 4 U P.2 H N
+    .obtain M|M:=M
+     .obtain A|A|A:=A
+      .obtain Q|Q:=Q
+       .exact _c0 _E 31 K B U C L F P.1 b T A V G.1 Q E
+       .exact _c1 _E 0 K B C L F T A V G.1 S Q N E
+      .exact _c1 _E 3 B M A
+      .exact _c1 _E 6 K B C L F M A V G.1 S H N E
+     .exact _c1 _E 7 K B U C L F P.1 b M T V G.1 O E
+ .exact _c1 _E 8 K B C L F f b G.2 S O N E o l
+ .exact _c1 _E 9 K B C F f b V G.1 S O N E l
 private theorem Q75E1150x3 (q:EdgeCore70 i v k r e w g a c x D h) (s:EdgeCase370 i v k r e w g a c x D h)
- (B:h=8) (P:0≤fund) (j:8*k-4*w-34-31*i≤fund):0≤Q75E1150.value i v k r e g c x D+105*fund:=by
+ (B:h=8) (P:0<=fund) (j:8*k-4*w-34-31*i<=fund):0<=Q75E1150.value i v k r e g c x D+105*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
  obtain ⟨T,n,K,u,U,y,z,C,L,f,F,M,N⟩:=q
  obtain ⟨W,l,O,Q,Ua,G,Ub,Uc,Ud,Ue,A,E,m,t,S⟩:=s
  have hg:0<g:=by clear * - W B;omega
- suffices ans:0≤(1)*k+(5002)*r+(-4999)*e+(-3073)*g+(4754)*i+(-9999)*v+(2049)*D+(4753)*e+(1538)*c+(415)*x+(105)*fund by
+ suffices ans:0<=(1)*k+(5002)*r+(-4999)*e+(-3073)*g+(4754)*i+(-9999)*v+(2049)*D+(4753)*e+(1538)*c+(415)*x+(105)*fund by
   simp only[EdgeRate70.value,Q75E1150,if_pos hg]
   exact _qLB fun _J=>_c0 _E 28 _J ans
  by_contra! hn
  have H:1+(1)*k+(5002)*r+(-4999)*e+(-3073)*g+(4754)*i+(-9999)*v+(2049)*D+(4753)*e+(1538)*c+(415)*x+(105)*fund≤0:=by clear * - hn;omega
  obtain G|G|G|G:=G
- ·exact _c1 _E 10 H j B T F M Q G K E.1 m U C L
- ·exact _c1 _E 11 H B P T F W G K E.1 m U C L f
- ·obtain b|b:=lt_or_ge ((r-e)/2) 12
-  ·obtain d|d:=lt_or_ge e 1
-   ·obtain V|V:=lt_or_ge i 1
-    ·exact _c1 _E 12 B b d V n N.2 W G E.1 C L
-    ·obtain A|A|A|A:=A
-     ·exact _c1 _E 13 H B b d P F M N.2 Q G K A E.1 C L
-     ·exact _c1 _E 14 H B d V P F W l A E.1 m C L f
-     ·exact _c1 _E 15 H B d V P F M W K A E.1 C L f
-     ·obtain o|o:=lt_or_ge ((r-e)/2) 11
-      ·exact _c1 _E 16 B d o n N.2 W G K E.1 C L
-      ·obtain O|O:=O
-       ·exact _c1 _E 17 H B b d P F M N.2 O Q G K E.1 C L
-       ·exact _c1 _E 18 H B d V o P F M N.1 l O Q A C
-   ·obtain V|V:=lt_or_ge ((r-e)/2) 11
-    ·exact _c1 _E 19 B V n N.2 W G K E.1 U C L
-    ·obtain A|A|A|A:=A
-     ·exact _c1 _E 20 H B b P F M N.2 Q G K A E.1 U C L
-     ·exact _c1 _E 21 H V P T F N.1 l K A E.1 m C L f
-     ·exact _c1 _E 22 H j B T F M W K A E.1 U C L f
-     ·obtain S|S:=S
-      ·obtain O|O:=O
-       ·exact _c1 _E 23 H B b P F M N.2 O Q G K E.1 U C L
-       ·exact _c1 _E 24 H B d V P T F M N.1 O Q A S C
-      ·obtain p|p:=lt_or_ge i 1
-       ·exact _c1 _E 25 H B b p P F M N.2 W G E.1 S.1 U C f
-       ·exact _c1 _E 26 H B d V p P F M N.1 Q G K E.1 S.1 C
-  ·obtain A|A|A|A:=A
-   ·exact _c1 _E 27 H j B T F M Q G K A E.1 U C L
-   ·exact _c1 _E 28 H B b P T F N.1 l Q G K A E.1 C L
-   ·exact _c1 _E 22 H j B T F M W K A E.1 U C L f
-   ·obtain S|S:=S
-    ·exact _c1 _E 29 H B b P T F M N.1 l Q G E.1 S C L
-    ·obtain O|O:=O
-     ·exact _c1 _E 30 H j B T F M O Q G K E.1 S.1 U C
-     ·exact _c1 _E 31 H j B b T F M N.1 l O Q K A E.2 S.2
- ·exact _c2 _E 0 H j B F M Q G K E.1 m t U L f
+ .exact _c1 _E 10 H j B T F M Q G K E.1 m U C L
+ .exact _c1 _E 11 H B P T F W G K E.1 m U C L f
+ .obtain b|b:=lt_or_ge ((r-e)/2) 12
+  .obtain d|d:=lt_or_ge e 1
+   .obtain V|V:=lt_or_ge i 1
+    .exact _c1 _E 12 B b d V n N.2 W G E.1 C L
+    .obtain A|A|A|A:=A
+     .exact _c1 _E 13 H B b d P F M N.2 Q G K A E.1 C L
+     .exact _c1 _E 14 H B d V P F W l A E.1 m C L f
+     .exact _c1 _E 15 H B d V P F M W K A E.1 C L f
+     .obtain o|o:=lt_or_ge ((r-e)/2) 11
+      .exact _c1 _E 16 B d o n N.2 W G K E.1 C L
+      .obtain O|O:=O
+       .exact _c1 _E 17 H B b d P F M N.2 O Q G K E.1 C L
+       .exact _c1 _E 18 H B d V o P F M N.1 l O Q A C
+   .obtain V|V:=lt_or_ge ((r-e)/2) 11
+    .exact _c1 _E 19 B V n N.2 W G K E.1 U C L
+    .obtain A|A|A|A:=A
+     .exact _c1 _E 20 H B b P F M N.2 Q G K A E.1 U C L
+     .exact _c1 _E 21 H V P T F N.1 l K A E.1 m C L f
+     .exact _c1 _E 22 H j B T F M W K A E.1 U C L f
+     .obtain S|S:=S
+      .obtain O|O:=O
+       .exact _c1 _E 23 H B b P F M N.2 O Q G K E.1 U C L
+       .exact _c1 _E 24 H B d V P T F M N.1 O Q A S C
+      .obtain p|p:=lt_or_ge i 1
+       .exact _c1 _E 25 H B b p P F M N.2 W G E.1 S.1 U C f
+       .exact _c1 _E 26 H B d V p P F M N.1 Q G K E.1 S.1 C
+  .obtain A|A|A|A:=A
+   .exact _c1 _E 27 H j B T F M Q G K A E.1 U C L
+   .exact _c1 _E 28 H B b P T F N.1 l Q G K A E.1 C L
+   .exact _c1 _E 22 H j B T F M W K A E.1 U C L f
+   .obtain S|S:=S
+    .exact _c1 _E 29 H B b P T F M N.1 l Q G E.1 S C L
+    .obtain O|O:=O
+     .exact _c1 _E 30 H j B T F M O Q G K E.1 S.1 U C
+     .exact _c1 _E 31 H j B b T F M N.1 l O Q K A E.2 S.2
+ .exact _c2 _E 0 H j B F M Q G K E.1 m t U L f
 theorem Q75E1150good (height:h=8):Q75E1150.Good72 105 h:=by
  refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts fund pos floor
  rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact Q75E1150x0 base cur height pos floor
- ·exact Q75E1150x1 base cur height pos floor
- ·exact Q75E1150x2 base cur height pos floor
- ·exact Q75E1150x3 base cur height pos floor
-
+ .exact Q75E1150x0 base cur height pos floor
+ .exact Q75E1150x1 base cur height pos floor
+ .exact Q75E1150x2 base cur height pos floor
+ .exact Q75E1150x3 base cur height pos floor
 def Q75E1188 : EdgeRate70 :=⟨1,891846,-891843,-525550,833787,-999999,350367,1,262776,70961⟩
 private theorem Q75E1188x0 (n:EdgeCore70 i v k r e w g a c x D h) (o:EdgeCase070 i v k r e w g a c x D h)
- (K:h=8) (W:0≤fund) (N:8*k-4*w-34-31*i≤fund):0≤Q75E1188.value i v k r e g c x D+17740*fund:=by
+ (K:h=8) (W:0<=fund) (N:8*k-4*w-34-31*i<=fund):0<=Q75E1188.value i v k r e g c x D+17740*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2]
  obtain ⟨M,p,T,q,L,b,m,j,s,E,P,S,Q⟩:=n
  obtain ⟨C,U,d,A,t,u,B,F,V,G⟩:=o
  have hg:¬0<g:=by clear * - C K;omega
- suffices ans:0≤(1)*k+(891846)*r+(-891843)*e+(-525550)*g+(833787)*i+(-999999)*v+(350367)*D+(1)*0+(262776)*c+(70961)*x+(17740)*fund by
+ suffices ans:0<=(1)*k+(891846)*r+(-891843)*e+(-525550)*g+(833787)*i+(-999999)*v+(350367)*D+(1)*0+(262776)*c+(70961)*x+(17740)*fund by
   simp only[EdgeRate70.value,Q75E1188,if_neg hg]
   exact _qLB fun _J=>_c2 _E 1 _J ans
  by_contra! hn
  have H:1+(1)*k+(891846)*r+(-891843)*e+(-525550)*g+(833787)*i+(-999999)*v+(350367)*D+(1)*0+(262776)*c+(70961)*x+(17740)*fund≤0:=by clear * - hn;omega
  obtain d|d:=d
- ·obtain G|G|G:=G
-  ·obtain f|f:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 f Q.2 L b
-   ·obtain V|V|V:=V
-    ·exact _c2 _E 2 H K W P C.2 d T V G L m j E
-    ·obtain A|A:=A
-     ·exact _c2 _E 3 H N K f M P Q.1 C.2 U A V G L E
-     ·exact _c2 _E 4 H N K M P C.2 A.1 A.2 T V G L E
-    ·obtain A|A:=A
-     ·exact _c2 _E 5 H f W M P Q.1 C.2 d A G b j E
-     ·obtain l|l:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 l Q.2 A.1 L
-      ·exact _c2 _E 6 H l W M P Q.1 C.2 d T V.2 G j E
-  ·exact _c2 _E 7 H K W P S C.2 d T G L m j E
-  ·obtain F|F|F|F:=F
-   ·obtain O|O:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 O Q.2 L b
-    ·obtain A|A:=A
-     ·exact _c2 _E 8 H N K O M P Q.1 C.2 U A F G L E
-     ·exact _c2 _E 9 H N K M P C.2 A.1 A.2 T F G L E
-   ·exact _c0 _E 11 K F G
-   ·obtain O|O:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 O Q.2 L b
-    ·obtain A|A:=A
-     ·obtain B|B|B|B:=B
-      ·exact _c2 _E 10 H N K M P S C.2 U A B F L E
-      ·exact _c2 _E 11 H N K O M P S Q.1 C.2 U A B F E
-      ·exact _c2 _E 12 H N K P S C.2 U A B T F L E
-      ·exact _c2 _E 13 H N K O M P S Q.1 C.2 U A B F E
-     ·exact _c2 _E 14 H N K M P S C.2 A.1 A.2 T F L E
-   ·obtain O|O:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 O Q.2 L b
-    ·obtain B|B|B|B:=B
-     ·obtain A|A:=A
-      ·exact _c2 _E 15 H N K M S C.2 U A B F G L E
-      ·exact _c2 _E 16 H N K M S C.2 A.1 A.2 T F G L E
-     ·obtain A|A:=A
-      ·exact _c2 _E 17 H N K O M S Q.1 C.2 U A B F G E
-      ·exact _c0 _E 20 A.1 B
-     ·obtain A|A:=A
-      ·exact _c2 _E 18 H K W S C.2 U A B T F G L E
-      ·exact _c0 _E 22 A.2 B
-     ·obtain A|A:=A
-      ·exact _c2 _E 19 H N K O M S Q.1 C.2 U A B F G E
-      ·exact _c2 _E 16 H N K M S C.2 A.1 A.2 T F G L E
- ·obtain G|G|G:=G
-  ·obtain f|f:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 f Q.2 L b
-   ·obtain V|V|V:=V
-    ·exact _c2 _E 20 H K W M P C.2 d T V G L j E
-    ·obtain A|A:=A
-     ·exact _c2 _E 3 H N K f M P Q.1 C.2 U A V G L E
-     ·exact _c2 _E 4 H N K M P C.2 A.1 A.2 T V G L E
-    ·obtain A|A:=A
-     ·exact _c2 _E 21 H f W M P Q.1 C.2 d A G b j E
-     ·obtain l|l:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 l Q.2 A.1 L
-      ·exact _c2 _E 22 H l W M P Q.1 C.2 A.1 A.2 T V.1 G E
-  ·exact _c2 _E 23 H K W M P S C.2 d T G L j E
-  ·obtain F|F|F|F:=F
-   ·obtain O|O:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 O Q.2 L b
-    ·obtain A|A:=A
-     ·exact _c2 _E 8 H N K O M P Q.1 C.2 U A F G L E
-     ·exact _c2 _E 9 H N K M P C.2 A.1 A.2 T F G L E
-   ·exact _c0 _E 11 K F G
-   ·obtain O|O:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 O Q.2 L b
-    ·obtain A|A:=A
-     ·obtain B|B|B|B:=B
-      ·exact _c2 _E 10 H N K M P S C.2 U A B F L E
-      ·exact _c2 _E 11 H N K O M P S Q.1 C.2 U A B F E
-      ·exact _c2 _E 12 H N K P S C.2 U A B T F L E
-      ·exact _c2 _E 13 H N K O M P S Q.1 C.2 U A B F E
-     ·exact _c2 _E 14 H N K M P S C.2 A.1 A.2 T F L E
-   ·obtain O|O:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 O Q.2 L b
-    ·obtain B|B|B|B:=B
-     ·obtain A|A:=A
-      ·exact _c2 _E 15 H N K M S C.2 U A B F G L E
-      ·exact _c2 _E 16 H N K M S C.2 A.1 A.2 T F G L E
-     ·obtain A|A:=A
-      ·exact _c2 _E 17 H N K O M S Q.1 C.2 U A B F G E
-      ·exact _c0 _E 20 A.1 B
-     ·obtain A|A:=A
-      ·exact _c2 _E 18 H K W S C.2 U A B T F G L E
-      ·exact _c0 _E 22 A.2 B
-     ·obtain A|A:=A
-      ·exact _c2 _E 19 H N K O M S Q.1 C.2 U A B F G E
-      ·exact _c2 _E 16 H N K M S C.2 A.1 A.2 T F G L E
+ .obtain G|G|G:=G
+  .obtain f|f:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 f Q.2 L b
+   .obtain V|V|V:=V
+    .exact _c2 _E 2 H K W P C.2 d T V G L m j E
+    .obtain A|A:=A
+     .exact _c2 _E 3 H N K f M P Q.1 C.2 U A V G L E
+     .exact _c2 _E 4 H N K M P C.2 A.1 A.2 T V G L E
+    .obtain A|A:=A
+     .exact _c2 _E 5 H f W M P Q.1 C.2 d A G b j E
+     .obtain l|l:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 l Q.2 A.1 L
+      .exact _c2 _E 6 H l W M P Q.1 C.2 d T V.2 G j E
+  .exact _c2 _E 7 H K W P S C.2 d T G L m j E
+  .obtain F|F|F|F:=F
+   .obtain O|O:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 O Q.2 L b
+    .obtain A|A:=A
+     .exact _c2 _E 8 H N K O M P Q.1 C.2 U A F G L E
+     .exact _c2 _E 9 H N K M P C.2 A.1 A.2 T F G L E
+   .exact _c0 _E 11 K F G
+   .obtain O|O:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 O Q.2 L b
+    .obtain A|A:=A
+     .obtain B|B|B|B:=B
+      .exact _c2 _E 10 H N K M P S C.2 U A B F L E
+      .exact _c2 _E 11 H N K O M P S Q.1 C.2 U A B F E
+      .exact _c2 _E 12 H N K P S C.2 U A B T F L E
+      .exact _c2 _E 13 H N K O M P S Q.1 C.2 U A B F E
+     .exact _c2 _E 14 H N K M P S C.2 A.1 A.2 T F L E
+   .obtain O|O:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 O Q.2 L b
+    .obtain B|B|B|B:=B
+     .obtain A|A:=A
+      .exact _c2 _E 15 H N K M S C.2 U A B F G L E
+      .exact _c2 _E 16 H N K M S C.2 A.1 A.2 T F G L E
+     .obtain A|A:=A
+      .exact _c2 _E 17 H N K O M S Q.1 C.2 U A B F G E
+      .exact _c0 _E 20 A.1 B
+     .obtain A|A:=A
+      .exact _c2 _E 18 H K W S C.2 U A B T F G L E
+      .exact _c0 _E 22 A.2 B
+     .obtain A|A:=A
+      .exact _c2 _E 19 H N K O M S Q.1 C.2 U A B F G E
+      .exact _c2 _E 16 H N K M S C.2 A.1 A.2 T F G L E
+ .obtain G|G|G:=G
+  .obtain f|f:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 f Q.2 L b
+   .obtain V|V|V:=V
+    .exact _c2 _E 20 H K W M P C.2 d T V G L j E
+    .obtain A|A:=A
+     .exact _c2 _E 3 H N K f M P Q.1 C.2 U A V G L E
+     .exact _c2 _E 4 H N K M P C.2 A.1 A.2 T V G L E
+    .obtain A|A:=A
+     .exact _c2 _E 21 H f W M P Q.1 C.2 d A G b j E
+     .obtain l|l:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 l Q.2 A.1 L
+      .exact _c2 _E 22 H l W M P Q.1 C.2 A.1 A.2 T V.1 G E
+  .exact _c2 _E 23 H K W M P S C.2 d T G L j E
+  .obtain F|F|F|F:=F
+   .obtain O|O:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 O Q.2 L b
+    .obtain A|A:=A
+     .exact _c2 _E 8 H N K O M P Q.1 C.2 U A F G L E
+     .exact _c2 _E 9 H N K M P C.2 A.1 A.2 T F G L E
+   .exact _c0 _E 11 K F G
+   .obtain O|O:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 O Q.2 L b
+    .obtain A|A:=A
+     .obtain B|B|B|B:=B
+      .exact _c2 _E 10 H N K M P S C.2 U A B F L E
+      .exact _c2 _E 11 H N K O M P S Q.1 C.2 U A B F E
+      .exact _c2 _E 12 H N K P S C.2 U A B T F L E
+      .exact _c2 _E 13 H N K O M P S Q.1 C.2 U A B F E
+     .exact _c2 _E 14 H N K M P S C.2 A.1 A.2 T F L E
+   .obtain O|O:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 O Q.2 L b
+    .obtain B|B|B|B:=B
+     .obtain A|A:=A
+      .exact _c2 _E 15 H N K M S C.2 U A B F G L E
+      .exact _c2 _E 16 H N K M S C.2 A.1 A.2 T F G L E
+     .obtain A|A:=A
+      .exact _c2 _E 17 H N K O M S Q.1 C.2 U A B F G E
+      .exact _c0 _E 20 A.1 B
+     .obtain A|A:=A
+      .exact _c2 _E 18 H K W S C.2 U A B T F G L E
+      .exact _c0 _E 22 A.2 B
+     .obtain A|A:=A
+      .exact _c2 _E 19 H N K O M S Q.1 C.2 U A B F G E
+      .exact _c2 _E 16 H N K M S C.2 A.1 A.2 T F G L E
 private theorem Q75E1188x1 (C:EdgeCore70 i v k r e w g a c x D h) (E:EdgeCase170 i v k r e w g a c x D h)
- (A:h=8) (T:0≤fund) (F:8*k-4*w-34-31*i≤fund):0≤Q75E1188.value i v k r e g c x D+17740*fund:=by
+ (A:h=8) (T:0<=fund) (F:8*k-4*w-34-31*i<=fund):0<=Q75E1188.value i v k r e g c x D+17740*fund:=by
  obtain ⟨G,U,H,V,K,W,L,M,b,N,O,P,d⟩:=C
  obtain ⟨B,f,j,l,m,n,o,p,q,s,t,Q,u,y,z,Ua⟩:=E
  have hg:0<g:=by clear * - B A;omega
- suffices ans:0≤(1)*k+(891846)*r+(-891843)*e+(-525550)*g+(833787)*i+(-999999)*v+(350367)*D+(1)*e+(262776)*c+(70961)*x+(17740)*fund by
+ suffices ans:0<=(1)*k+(891846)*r+(-891843)*e+(-525550)*g+(833787)*i+(-999999)*v+(350367)*D+(1)*e+(262776)*c+(70961)*x+(17740)*fund by
   simp only[EdgeRate70.value,Q75E1188,if_pos hg]
   exact _qLB fun _J=>_c2 [r,e,g,k,v,i,x,c,D,0,0,fund] 24 _J ans
  by_contra! hn
  have S:1+(1)*k+(891846)*r+(-891843)*e+(-525550)*g+(833787)*i+(-999999)*v+(350367)*D+(1)*e+(262776)*c+(70961)*x+(17740)*fund≤0:=by clear * - hn;omega
  exact _c2 [r,e,g,k,v,i,x,c,D,w,h,fund] 25 S F A G O P B H Q K L M N
 private theorem Q75E1188x2 (n:EdgeCore70 i v k r e w g a c x D h) (o:EdgeCase270 i v k r e w g a c x D h)
- (B:h=8) (M:0≤fund) (l:8*k-4*w-34-31*i≤fund):0≤Q75E1188.value i v k r e g c x D+17740*fund:=by
+ (B:h=8) (M:0<=fund) (l:8*k-4*w-34-31*i<=fund):0<=Q75E1188.value i v k r e g c x D+17740*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
  obtain ⟨O,q,U,s,E,W,t,F,p,m,G,u,Q⟩:=n
  obtain ⟨f,b,N,T,A,y,z,Ua,Ub,Uc,Ud,H,S,C,K,Ue,Uf,P⟩:=o
  have hg:0<g:=by clear * - f B;omega
- suffices ans:0≤(1)*k+(891846)*r+(-891843)*e+(-525550)*g+(833787)*i+(-999999)*v+(350367)*D+(1)*e+(262776)*c+(70961)*x+(17740)*fund by
+ suffices ans:0<=(1)*k+(891846)*r+(-891843)*e+(-525550)*g+(833787)*i+(-999999)*v+(350367)*D+(1)*e+(262776)*c+(70961)*x+(17740)*fund by
   simp only[EdgeRate70.value,Q75E1188,if_pos hg]
   exact _qLB fun _J=>_c2 _E 24 _J ans
  by_contra! hn
  have L:1+(1)*k+(891846)*r+(-891843)*e+(-525550)*g+(833787)*i+(-999999)*v+(350367)*D+(1)*e+(262776)*c+(70961)*x+(17740)*fund≤0:=by clear * - hn;omega
  obtain P|P|P|P:=P
- ·obtain A|A|A:=A
-  ·obtain C|C:=C
-   ·obtain V|V:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 V Q.2 E W
-    ·obtain K|K:=K
-     ·exact _c2 _E 26 L B V M O G Q.1 T A H.1 S C K F
-     ·obtain j|j:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 j Q.2 K E
-      ·exact _c2 _E 27 L B j M O G Q.1 b T A U H.1 C F
-   ·exact _c2 _E 28 L B M O G T A U H.1 S C E F
-  ·exact _c1 _E 1 B A P
-  ·exact _c2 _E 29 L B M O G A U H.1 S P E W F
- ·obtain d|d:=lt_or_ge ((r-e)/2) 0
-  ·exact _c0 _E 1 d Q.2 E W
-  ·obtain K|K:=K
-   ·obtain N|N:=N
-    ·obtain A|A|A:=A
-     ·obtain C|C:=C
-      ·exact _c2 _E 26 L B d M O G Q.1 T A H.1 S C K F
-      ·exact _c2 _E 30 L B M G T A U H.1 S C K E F
-     ·exact _c1 _E 3 B N A
-     ·exact _c2 _E 31 L B M O G N A H.1 S K E W F
-    ·exact _c3 _E 0 L B d M O G Q.1 N T H.1 K P W F
-   ·obtain V|V:=lt_or_ge ((r-e)/2) 1
-    ·exact _c0 _E 4 V Q.2 K E
-    ·obtain N|N:=N
-     ·obtain A|A|A:=A
-      ·obtain C|C:=C
-       ·exact _c3 _E 1 L B V M O G Q.1 b T A H.1 C E F
-       ·exact _c2 _E 28 L B M O G T A U H.1 S C E F
-      ·exact _c1 _E 3 B N A
-      ·exact _c3 _E 2 L l B O G N A U H.1 S K E F
-     ·exact _c3 _E 3 L B V M O G Q.1 b N T H.1 P E F
- ·exact _c3 _E 4 L l B M G f U H.2 S P E F p m
- ·exact _c3 _E 5 L B M G f b U H.1 S P E F m
+ .obtain A|A|A:=A
+  .obtain C|C:=C
+   .obtain V|V:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 V Q.2 E W
+    .obtain K|K:=K
+     .exact _c2 _E 26 L B V M O G Q.1 T A H.1 S C K F
+     .obtain j|j:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 j Q.2 K E
+      .exact _c2 _E 27 L B j M O G Q.1 b T A U H.1 C F
+   .exact _c2 _E 28 L B M O G T A U H.1 S C E F
+  .exact _c1 _E 1 B A P
+  .exact _c2 _E 29 L B M O G A U H.1 S P E W F
+ .obtain d|d:=lt_or_ge ((r-e)/2) 0
+  .exact _c0 _E 1 d Q.2 E W
+  .obtain K|K:=K
+   .obtain N|N:=N
+    .obtain A|A|A:=A
+     .obtain C|C:=C
+      .exact _c2 _E 26 L B d M O G Q.1 T A H.1 S C K F
+      .exact _c2 _E 30 L B M G T A U H.1 S C K E F
+     .exact _c1 _E 3 B N A
+     .exact _c2 _E 31 L B M O G N A H.1 S K E W F
+    .exact _c3 _E 0 L B d M O G Q.1 N T H.1 K P W F
+   .obtain V|V:=lt_or_ge ((r-e)/2) 1
+    .exact _c0 _E 4 V Q.2 K E
+    .obtain N|N:=N
+     .obtain A|A|A:=A
+      .obtain C|C:=C
+       .exact _c3 _E 1 L B V M O G Q.1 b T A H.1 C E F
+       .exact _c2 _E 28 L B M O G T A U H.1 S C E F
+      .exact _c1 _E 3 B N A
+      .exact _c3 _E 2 L l B O G N A U H.1 S K E F
+     .exact _c3 _E 3 L B V M O G Q.1 b N T H.1 P E F
+ .exact _c3 _E 4 L l B M G f U H.2 S P E F p m
+ .exact _c3 _E 5 L B M G f b U H.1 S P E F m
 private theorem Q75E1188x3 (j:EdgeCore70 i v k r e w g a c x D h) (l:EdgeCase370 i v k r e w g a c x D h)
- (B:h=8) (L:0≤fund) (m:8*k-4*w-34-31*i≤fund):0≤Q75E1188.value i v k r e g c x D+17740*fund:=by
+ (B:h=8) (L:0<=fund) (m:8*k-4*w-34-31*i<=fund):0<=Q75E1188.value i v k r e g c x D+17740*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
  obtain ⟨M,n,U,o,E,p,q,F,N,V,G,O,S⟩:=j
  obtain ⟨T,s,P,Q,t,A,u,y,z,Ua,Ub,C,W,b,H⟩:=l
  have hg:0<g:=by clear * - T B;omega
- suffices ans:0≤(1)*k+(891846)*r+(-891843)*e+(-525550)*g+(833787)*i+(-999999)*v+(350367)*D+(1)*e+(262776)*c+(70961)*x+(17740)*fund by
+ suffices ans:0<=(1)*k+(891846)*r+(-891843)*e+(-525550)*g+(833787)*i+(-999999)*v+(350367)*D+(1)*e+(262776)*c+(70961)*x+(17740)*fund by
   simp only[EdgeRate70.value,Q75E1188,if_pos hg]
   exact _qLB fun _J=>_c2 _E 24 _J ans
  by_contra! hn
  have K:1+(1)*k+(891846)*r+(-891843)*e+(-525550)*g+(833787)*i+(-999999)*v+(350367)*D+(1)*e+(262776)*c+(70961)*x+(17740)*fund≤0:=by clear * - hn;omega
  obtain A|A|A|A:=A
- ·exact _c3 _E 6 K B L M G O Q A C.1 W b E F N
- ·exact _c3 _E 7 K B L M G T A C.1 W b E F N V
- ·obtain d|d:=lt_or_ge ((r-e)/2) 11
-  ·exact _c1 _E 19 B d n S.2 T A U C.1 E F N
-  ·obtain H|H:=H
-   ·obtain P|P:=P
-    ·exact _c3 _E 8 K B L M G O P Q A C.1 H E F N
-    ·exact _c3 _E 9 K B d L M G O S.1 P Q A C.1 H F N
-   ·obtain f|f:=lt_or_ge ((r-e)/2) 12
-    ·exact _c3 _E 10 K B f L M G O S.2 T A C.1 H.1 E F V
-    ·exact _c3 _E 11 K B f L M G O S.1 Q A U C.1 H.1 E F
- ·exact _c3 _E 12 K m B G O Q A U C.1 W b E N V
+ .exact _c3 _E 6 K B L M G O Q A C.1 W b E F N
+ .exact _c3 _E 7 K B L M G T A C.1 W b E F N V
+ .obtain d|d:=lt_or_ge ((r-e)/2) 11
+  .exact _c1 _E 19 B d n S.2 T A U C.1 E F N
+  .obtain H|H:=H
+   .obtain P|P:=P
+    .exact _c3 _E 8 K B L M G O P Q A C.1 H E F N
+    .exact _c3 _E 9 K B d L M G O S.1 P Q A C.1 H F N
+   .obtain f|f:=lt_or_ge ((r-e)/2) 12
+    .exact _c3 _E 10 K B f L M G O S.2 T A C.1 H.1 E F V
+    .exact _c3 _E 11 K B f L M G O S.1 Q A U C.1 H.1 E F
+ .exact _c3 _E 12 K m B G O Q A U C.1 W b E N V
 theorem Q75E1188good (height:h=8):Q75E1188.Good72 17740 h:=by
  refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts fund pos floor
  rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact Q75E1188x0 base cur height pos floor
- ·exact Q75E1188x1 base cur height pos floor
- ·exact Q75E1188x2 base cur height pos floor
- ·exact Q75E1188x3 base cur height pos floor
-
+ .exact Q75E1188x0 base cur height pos floor
+ .exact Q75E1188x1 base cur height pos floor
+ .exact Q75E1188x2 base cur height pos floor
+ .exact Q75E1188x3 base cur height pos floor
 def Q75E1089 : EdgeRate70 :=⟨727,4642,-5362,-3264,6856,-6488,2177,10001,1633,364⟩
 private theorem Q75E1089x0 (l:EdgeCore70 i v k r e w g a c x D h) (m:EdgeCase070 i v k r e w g a c x D h)
- (N:h=16) (n:0≤fund) (o:8*k-4*w-34-31*i≤fund):0≤Q75E1089.value i v k r e g c x D+0*fund:=by
+ (N:h=16) (n:0<=fund) (o:8*k-4*w-34-31*i<=fund):0<=Q75E1089.value i v k r e g c x D+0*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2]
  obtain ⟨K,p,S,q,L,f,j,V,s,E,P,Q,M⟩:=l
  obtain ⟨C,U,W,A,t,u,B,O,T,G⟩:=m
  have hg:¬0<g:=by clear * - C N;omega
- suffices ans:0≤(727)*k+(4642)*r+(-5362)*e+(-3264)*g+(6856)*i+(-6488)*v+(2177)*D+(10001)*0+(1633)*c+(364)*x by
+ suffices ans:0<=(727)*k+(4642)*r+(-5362)*e+(-3264)*g+(6856)*i+(-6488)*v+(2177)*D+(10001)*0+(1633)*c+(364)*x by
   simp only[EdgeRate70.value,Q75E1089,if_neg hg]
   exact _qLB fun _J=>_c3 _E 13 _J ans
  by_contra! hn
- have F:1+(727)*k+(4642)*r+(-5362)*e+(-3264)*g+(6856)*i+(-6488)*v+(2177)*D+(10001)*0+(1633)*c+(364)*x≤0:=by clear * - hn;omega
+ have F:1+(727)*k+(4642)*r+(-5362)*e+(-3264)*g+(6856)*i+(-6488)*v+(2177)*D+(10001)*0+(1633)*c+(364)*x<=0:=by clear * - hn;omega
  obtain G|G|G:=G
- ·obtain d|d:=lt_or_ge ((r-e)/2) 0
-  ·exact _c0 _E 1 d M.2 L f
-  ·obtain T|T|T:=T
-   ·obtain W|W:=W
-    ·exact _c3 _E 14 F N P C.2 W S T G L j V E
-    ·exact _c3 _E 15 F N K P C.2 W S T G L V E
-   ·exact _c3 _E 16 F N d K P M.1 C.2 U S T G L E
-   ·obtain B|B|B|B:=B
-    ·obtain A|A:=A
-     ·exact _c3 _E 17 F K P C.2 A B T.1 G L V E
-     ·obtain H|H:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 H M.2 B L
-      ·exact _c3 _E 18 F H K P M.1 C.2 A.1 A.2 S T.1 G E
-    ·obtain A|A:=A
-     ·exact _c3 _E 19 F d K P M.1 C.2 A B T.1 G V E
-     ·exact _c0 _E 20 A.1 B
-    ·exact _c3 _E 20 F P C.2 U B S T.2 G L V E
-    ·obtain A|A:=A
-     ·exact _c3 _E 21 F d K P M.1 C.2 A B T.1 G V E
-     ·obtain H|H:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 H M.2 A.1 L
-      ·exact _c3 _E 22 F H K P M.1 C.2 B S T.1 G V E
- ·obtain W|W:=W
-  ·exact _c3 _E 23 F N P Q C.2 W S G L j V E
-  ·exact _c3 _E 24 F N K P Q C.2 W S G L V E
- ·obtain O|O|O|O:=O
-  ·obtain A|A:=A
-   ·exact _c3 _E 25 F N K P C.2 U A O G L f E
-   ·exact _c3 _E 26 F N K P C.2 A.1 A.2 S O G L E
-  ·exact _c3 _E 27 N O G
-  ·obtain b|b:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 b M.2 L f
-   ·obtain B|B|B|B:=B
-    ·obtain A|A:=A
-     ·exact _c3 _E 28 F N K P Q C.2 U A B O L E
-     ·obtain H|H:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 H M.2 B L
-      ·exact _c3 _E 29 F N H K P Q M.1 C.2 A.1 A.2 S O E
-    ·obtain A|A:=A
-     ·exact _c3 _E 30 F N b K P Q M.1 C.2 U A B O E
-     ·exact _c0 _E 20 A.1 B
-    ·obtain A|A:=A
-     ·exact _c3 _E 31 F N K P Q C.2 U A B O L E
-     ·exact _c0 _E 22 A.2 B
-    ·obtain A|A:=A
-     ·exact _c4 _E 0 F N b K P Q M.1 C.2 U A B O E
-     ·obtain H|H:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 H M.2 A.1 L
-      ·exact _c3 _E 29 F N H K P Q M.1 C.2 A.1 A.2 S O E
-  ·obtain b|b:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 b M.2 L f
-   ·obtain B|B|B|B:=B
-    ·obtain A|A:=A
-     ·exact _c4 _E 1 F N K Q C.2 U A B O G L E
-     ·obtain H|H:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 H M.2 B L
-      ·exact _c4 _E 2 F N H K Q M.1 C.2 A.1 A.2 S O G E
-    ·obtain A|A:=A
-     ·exact _c4 _E 3 F N b K Q M.1 C.2 U A B O G E
-     ·exact _c0 _E 20 A.1 B
-    ·obtain A|A:=A
-     ·exact _c4 _E 4 F N K Q C.2 U A B O G L E
-     ·exact _c0 _E 22 A.2 B
-    ·obtain A|A:=A
-     ·exact _c4 _E 5 F N b K Q M.1 C.2 U A B O G E
-     ·obtain H|H:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 H M.2 A.1 L
-      ·exact _c4 _E 2 F N H K Q M.1 C.2 A.1 A.2 S O G E
+ .obtain d|d:=lt_or_ge ((r-e)/2) 0
+  .exact _c0 _E 1 d M.2 L f
+  .obtain T|T|T:=T
+   .obtain W|W:=W
+    .exact _c3 _E 14 F N P C.2 W S T G L j V E
+    .exact _c3 _E 15 F N K P C.2 W S T G L V E
+   .exact _c3 _E 16 F N d K P M.1 C.2 U S T G L E
+   .obtain B|B|B|B:=B
+    .obtain A|A:=A
+     .exact _c3 _E 17 F K P C.2 A B T.1 G L V E
+     .obtain H|H:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 H M.2 B L
+      .exact _c3 _E 18 F H K P M.1 C.2 A.1 A.2 S T.1 G E
+    .obtain A|A:=A
+     .exact _c3 _E 19 F d K P M.1 C.2 A B T.1 G V E
+     .exact _c0 _E 20 A.1 B
+    .exact _c3 _E 20 F P C.2 U B S T.2 G L V E
+    .obtain A|A:=A
+     .exact _c3 _E 21 F d K P M.1 C.2 A B T.1 G V E
+     .obtain H|H:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 H M.2 A.1 L
+      .exact _c3 _E 22 F H K P M.1 C.2 B S T.1 G V E
+ .obtain W|W:=W
+  .exact _c3 _E 23 F N P Q C.2 W S G L j V E
+  .exact _c3 _E 24 F N K P Q C.2 W S G L V E
+ .obtain O|O|O|O:=O
+  .obtain A|A:=A
+   .exact _c3 _E 25 F N K P C.2 U A O G L f E
+   .exact _c3 _E 26 F N K P C.2 A.1 A.2 S O G L E
+  .exact _c3 _E 27 N O G
+  .obtain b|b:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 b M.2 L f
+   .obtain B|B|B|B:=B
+    .obtain A|A:=A
+     .exact _c3 _E 28 F N K P Q C.2 U A B O L E
+     .obtain H|H:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 H M.2 B L
+      .exact _c3 _E 29 F N H K P Q M.1 C.2 A.1 A.2 S O E
+    .obtain A|A:=A
+     .exact _c3 _E 30 F N b K P Q M.1 C.2 U A B O E
+     .exact _c0 _E 20 A.1 B
+    .obtain A|A:=A
+     .exact _c3 _E 31 F N K P Q C.2 U A B O L E
+     .exact _c0 _E 22 A.2 B
+    .obtain A|A:=A
+     .exact _c4 _E 0 F N b K P Q M.1 C.2 U A B O E
+     .obtain H|H:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 H M.2 A.1 L
+      .exact _c3 _E 29 F N H K P Q M.1 C.2 A.1 A.2 S O E
+  .obtain b|b:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 b M.2 L f
+   .obtain B|B|B|B:=B
+    .obtain A|A:=A
+     .exact _c4 _E 1 F N K Q C.2 U A B O G L E
+     .obtain H|H:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 H M.2 B L
+      .exact _c4 _E 2 F N H K Q M.1 C.2 A.1 A.2 S O G E
+    .obtain A|A:=A
+     .exact _c4 _E 3 F N b K Q M.1 C.2 U A B O G E
+     .exact _c0 _E 20 A.1 B
+    .obtain A|A:=A
+     .exact _c4 _E 4 F N K Q C.2 U A B O G L E
+     .exact _c0 _E 22 A.2 B
+    .obtain A|A:=A
+     .exact _c4 _E 5 F N b K Q M.1 C.2 U A B O G E
+     .obtain H|H:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 H M.2 A.1 L
+      .exact _c4 _E 2 F N H K Q M.1 C.2 A.1 A.2 S O G E
 private theorem Q75E1089x1 (C:EdgeCore70 i v k r e w g a c x D h) (E:EdgeCase170 i v k r e w g a c x D h)
- (A:h=16) (Q:0≤fund) (S:8*k-4*w-34-31*i≤fund):0≤Q75E1089.value i v k r e g c x D+0*fund:=by
+ (A:h=16) (Q:0<=fund) (S:8*k-4*w-34-31*i<=fund):0<=Q75E1089.value i v k r e g c x D+0*fund:=by
  obtain ⟨F,T,G,U,V,W,H,b,d,K,L,M,f⟩:=C
  obtain ⟨B,N,j,l,m,n,o,p,q,s,t,O,u,y,z,Ua⟩:=E
  have hg:0<g:=by clear * - B A;omega
- suffices ans:0≤(727)*k+(4642)*r+(-5362)*e+(-3264)*g+(6856)*i+(-6488)*v+(2177)*D+(10001)*e+(1633)*c+(364)*x by
+ suffices ans:0<=(727)*k+(4642)*r+(-5362)*e+(-3264)*g+(6856)*i+(-6488)*v+(2177)*D+(10001)*e+(1633)*c+(364)*x by
   simp only[EdgeRate70.value,Q75E1089,if_pos hg]
   exact _qLB fun _J=>_c4 [r,e,g,k,v,i,x,c,D,0,0,fund] 6 _J ans
  by_contra! hn
- have P:1+(727)*k+(4642)*r+(-5362)*e+(-3264)*g+(6856)*i+(-6488)*v+(2177)*D+(10001)*e+(1633)*c+(364)*x≤0:=by clear * - hn;omega
+ have P:1+(727)*k+(4642)*r+(-5362)*e+(-3264)*g+(6856)*i+(-6488)*v+(2177)*D+(10001)*e+(1633)*c+(364)*x<=0:=by clear * - hn;omega
  exact _c4 [r,e,g,k,v,i,x,c,D,0,h] 7 P A F L M B N G O H K
 private theorem Q75E1089x2 (V:EdgeCore70 i v k r e w g a c x D h) (W:EdgeCase270 i v k r e w g a c x D h)
- (C:h=16) (j:0≤fund) (l:8*k-4*w-34-31*i≤fund):0≤Q75E1089.value i v k r e g c x D+0*fund:=by
+ (C:h=16) (j:0<=fund) (l:8*k-4*w-34-31*i<=fund):0<=Q75E1089.value i v k r e g c x D+0*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,0,a]
  obtain ⟨F,m,Q,b,d,S,n,G,f,U,H,o,p⟩:=V
  obtain ⟨T,K,O,P,A,q,s,t,u,y,z,L,N,Ua,B,Ub,Uc,E⟩:=W
  have hg:0<g:=by clear * - T C;omega
- suffices ans:0≤(727)*k+(4642)*r+(-5362)*e+(-3264)*g+(6856)*i+(-6488)*v+(2177)*D+(10001)*e+(1633)*c+(364)*x by
+ suffices ans:0<=(727)*k+(4642)*r+(-5362)*e+(-3264)*g+(6856)*i+(-6488)*v+(2177)*D+(10001)*e+(1633)*c+(364)*x by
   simp only[EdgeRate70.value,Q75E1089,if_pos hg]
   exact _qLB fun _J=>_c4 _E 6 _J ans
  by_contra! hn
- have M:1+(727)*k+(4642)*r+(-5362)*e+(-3264)*g+(6856)*i+(-6488)*v+(2177)*D+(10001)*e+(1633)*c+(364)*x≤0:=by clear * - hn;omega
+ have M:1+(727)*k+(4642)*r+(-5362)*e+(-3264)*g+(6856)*i+(-6488)*v+(2177)*D+(10001)*e+(1633)*c+(364)*x<=0:=by clear * - hn;omega
  obtain E|E|E|E:=E
- ·obtain A|A|A:=A
-  ·obtain B|B:=B
-   ·exact _c4 _E 8 M C F H K P A L.1 N B S G
-   ·exact _c4 _E 9 M C F H K P A Q L.1 N B G
-  ·exact _c4 _E 10 C A E
-  ·exact _c4 _E 11 M C F H K A Q L.1 N E S G
- ·obtain O|O:=O
-  ·obtain A|A|A:=A
-   ·obtain B|B:=B
-    ·exact _c4 _E 8 M C F H K P A L.1 N B S G
-    ·exact _c4 _E 9 M C F H K P A Q L.1 N B G
-   ·exact _c4 _E 12 C O A
-   ·exact _c4 _E 13 M C F H K O A Q L.1 N S G
-  ·obtain B|B:=B
-   ·exact _c4 _E 14 M C F H K O P L.1 B E S G
-   ·exact _c4 _E 15 M C F H K O P Q L.1 B E G
- ·exact _c4 _E 16 M C F H T K L.2 N b E G f U
- ·exact _c4 _E 17 M C F H T K L.1 N E d G U
+ .obtain A|A|A:=A
+  .obtain B|B:=B
+   .exact _c4 _E 8 M C F H K P A L.1 N B S G
+   .exact _c4 _E 9 M C F H K P A Q L.1 N B G
+  .exact _c4 _E 10 C A E
+  .exact _c4 _E 11 M C F H K A Q L.1 N E S G
+ .obtain O|O:=O
+  .obtain A|A|A:=A
+   .obtain B|B:=B
+    .exact _c4 _E 8 M C F H K P A L.1 N B S G
+    .exact _c4 _E 9 M C F H K P A Q L.1 N B G
+   .exact _c4 _E 12 C O A
+   .exact _c4 _E 13 M C F H K O A Q L.1 N S G
+  .obtain B|B:=B
+   .exact _c4 _E 14 M C F H K O P L.1 B E S G
+   .exact _c4 _E 15 M C F H K O P Q L.1 B E G
+ .exact _c4 _E 16 M C F H T K L.2 N b E G f U
+ .exact _c4 _E 17 M C F H T K L.1 N E d G U
 private theorem Q75E1089x3 (m:EdgeCore70 i v k r e w g a c x D h) (n:EdgeCase370 i v k r e w g a c x D h)
- (B:h=16) (q:0≤fund) (s:8*k-4*w-34-31*i≤fund):0≤Q75E1089.value i v k r e g c x D+0*fund:=by
+ (B:h=16) (q:0<=fund) (s:8*k-4*w-34-31*i<=fund):0<=Q75E1089.value i v k r e g c x D+0*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
  obtain ⟨H,d,o,P,p,t,u,E,L,Q,F,M,O⟩:=m
  obtain ⟨T,V,N,S,y,C,z,Ua,Ub,Uc,A,K,f,j,b⟩:=n
  have hg:0<g:=by clear * - T B;omega
- suffices ans:0≤(727)*k+(4642)*r+(-5362)*e+(-3264)*g+(6856)*i+(-6488)*v+(2177)*D+(10001)*e+(1633)*c+(364)*x by
+ suffices ans:0<=(727)*k+(4642)*r+(-5362)*e+(-3264)*g+(6856)*i+(-6488)*v+(2177)*D+(10001)*e+(1633)*c+(364)*x by
   simp only[EdgeRate70.value,Q75E1089,if_pos hg]
   exact _qLB fun _J=>_c4 _E 6 _J ans
  by_contra! hn
- have G:1+(727)*k+(4642)*r+(-5362)*e+(-3264)*g+(6856)*i+(-6488)*v+(2177)*D+(10001)*e+(1633)*c+(364)*x≤0:=by clear * - hn;omega
+ have G:1+(727)*k+(4642)*r+(-5362)*e+(-3264)*g+(6856)*i+(-6488)*v+(2177)*D+(10001)*e+(1633)*c+(364)*x<=0:=by clear * - hn;omega
  obtain C|C|C|C:=C
- ·exact _c4 _E 18 G B H F M S C K.1 f j P E L
- ·exact _c4 _E 19 G B H F T C K.1 f j P E L Q
- ·obtain l|l:=lt_or_ge ((r-e)/2) 22
-  ·exact _c4 _E 20 G B l d F M O.2 T C K.1 p E L Q
-  ·obtain U|U:=lt_or_ge ((r-e)/2) 23
-   ·obtain W|W:=lt_or_ge e 1
-    ·exact _c4 _E 21 B U W d O.2 T C o K.1 E L
-    ·obtain A|A|A|A:=A
-     ·exact _c4 _E 22 G B U H d F M O.2 S C A K.1 E L
-     ·exact _c4 _E 23 G l W H F O.1 A K.1 f j E L Q
-     ·exact _c4 _E 24 G B W H F M T V A K.1 E L Q
-     ·obtain b|b:=b
-      ·obtain N|N:=N
-       ·exact _c4 _E 25 G B U H d F M O.2 N S C K.1 E L
-       ·exact _c4 _E 26 G B l W H F M O.1 N S A b E
-      ·exact _c4 _E 27 G B U W H F M O.2 T C K.1 b.1 E Q
-   ·obtain A|A|A|A:=A
-    ·exact _c4 _E 28 G B H F M V S C A K.1 P E L
-    ·exact _c4 _E 29 G B U H F O.1 V C A K.1 P E L Q
-    ·exact _c4 _E 30 G B H F M T V A K.1 P E L Q
-    ·obtain N|N:=N
-     ·exact _c4 _E 31 G B H F M V N S C K.1 P E L
-     ·exact _c5 _E 0 G B U H F M O.1 V N S A P E
- ·exact _c5 _E 1 G B H F M S C K.1 f j P L Q
+ .exact _c4 _E 18 G B H F M S C K.1 f j P E L
+ .exact _c4 _E 19 G B H F T C K.1 f j P E L Q
+ .obtain l|l:=lt_or_ge ((r-e)/2) 22
+  .exact _c4 _E 20 G B l d F M O.2 T C K.1 p E L Q
+  .obtain U|U:=lt_or_ge ((r-e)/2) 23
+   .obtain W|W:=lt_or_ge e 1
+    .exact _c4 _E 21 B U W d O.2 T C o K.1 E L
+    .obtain A|A|A|A:=A
+     .exact _c4 _E 22 G B U H d F M O.2 S C A K.1 E L
+     .exact _c4 _E 23 G l W H F O.1 A K.1 f j E L Q
+     .exact _c4 _E 24 G B W H F M T V A K.1 E L Q
+     .obtain b|b:=b
+      .obtain N|N:=N
+       .exact _c4 _E 25 G B U H d F M O.2 N S C K.1 E L
+       .exact _c4 _E 26 G B l W H F M O.1 N S A b E
+      .exact _c4 _E 27 G B U W H F M O.2 T C K.1 b.1 E Q
+   .obtain A|A|A|A:=A
+    .exact _c4 _E 28 G B H F M V S C A K.1 P E L
+    .exact _c4 _E 29 G B U H F O.1 V C A K.1 P E L Q
+    .exact _c4 _E 30 G B H F M T V A K.1 P E L Q
+    .obtain N|N:=N
+     .exact _c4 _E 31 G B H F M V N S C K.1 P E L
+     .exact _c5 _E 0 G B U H F M O.1 V N S A P E
+ .exact _c5 _E 1 G B H F M S C K.1 f j P L Q
 theorem Q75E1089good (height:h=16):Q75E1089.Good72 0 h:=by
  refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts fund pos floor
  rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact Q75E1089x0 base cur height pos floor
- ·exact Q75E1089x1 base cur height pos floor
- ·exact Q75E1089x2 base cur height pos floor
- ·exact Q75E1089x3 base cur height pos floor
-
+ .exact Q75E1089x0 base cur height pos floor
+ .exact Q75E1089x1 base cur height pos floor
+ .exact Q75E1089x2 base cur height pos floor
+ .exact Q75E1089x3 base cur height pos floor
 def Q75E532 : EdgeRate70 :=⟨1,5002,-4999,-3079,4517,-6088,2054,10001,1541,377⟩
 private theorem Q75E532x0 (n:EdgeCore70 i v k r e w g a c x D h) (o:EdgeCase070 i v k r e w g a c x D h)
- (K:h=16) (l:0≤fund) (M:8*k-4*w-34-31*i≤fund):0≤Q75E532.value i v k r e g c x D+94*fund:=by
+ (K:h=16) (l:0<=fund) (M:8*k-4*w-34-31*i<=fund):0<=Q75E532.value i v k r e g c x D+94*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2]
  obtain ⟨N,p,U,q,L,b,m,f,s,F,O,P,Q⟩:=n
  obtain ⟨E,S,W,A,t,u,B,C,V,G⟩:=o
  have hg:¬0<g:=by clear * - E K;omega
- suffices ans:0≤(1)*k+(5002)*r+(-4999)*e+(-3079)*g+(4517)*i+(-6088)*v+(2054)*D+(10001)*0+(1541)*c+(377)*x+(94)*fund by
+ suffices ans:0<=(1)*k+(5002)*r+(-4999)*e+(-3079)*g+(4517)*i+(-6088)*v+(2054)*D+(10001)*0+(1541)*c+(377)*x+(94)*fund by
   simp only[EdgeRate70.value,Q75E532,if_neg hg]
   exact _qLB fun _J=>_c5 _E 2 _J ans
  by_contra! hn
  have H:1+(1)*k+(5002)*r+(-4999)*e+(-3079)*g+(4517)*i+(-6088)*v+(2054)*D+(10001)*0+(1541)*c+(377)*x+(94)*fund≤0:=by clear * - hn;omega
  obtain W|W:=W
- ·obtain G|G|G:=G
-  ·obtain d|d:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 d Q.2 L b
-   ·obtain V|V|V:=V
-    ·exact _c5 _E 3 H K l O E.2 W U V G L m f F
-    ·exact _c5 _E 4 H M K d N O Q.1 E.2 S U V G L F
-    ·obtain A|A:=A
-     ·exact _c5 _E 5 H d l N O Q.1 E.2 S W A G f F
-     ·obtain j|j:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 j Q.2 A.1 L
-      ·exact _c5 _E 6 H j l N O Q.1 E.2 W U V.2 G f F
-  ·exact _c5 _E 7 H K l O P E.2 W U G L m f F
-  ·obtain C|C|C|C:=C
-   ·obtain A|A:=A
-    ·exact _c5 _E 8 H M K N O E.2 S A C G L b F
-    ·exact _c5 _E 9 H M K N O E.2 A.1 A.2 U C G L F
-   ·exact _c3 _E 27 K C G
-   ·obtain T|T:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 T Q.2 L b
-    ·obtain A|A:=A
-     ·obtain B|B|B|B:=B
-      ·exact _c5 _E 10 H M K N O P E.2 S A B C L F
-      ·exact _c5 _E 11 H M K T N O P Q.1 E.2 S A B C F
-      ·exact _c5 _E 12 H M K O P E.2 S A B U C L F
-      ·exact _c5 _E 13 H M K T N O P Q.1 E.2 S A B C F
-     ·exact _c5 _E 14 H M K N O P E.2 A.1 A.2 U C L F
-   ·obtain T|T:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 T Q.2 L b
-    ·obtain A|A:=A
-     ·obtain B|B|B|B:=B
-      ·exact _c5 _E 15 H M K N P E.2 S A B C G L F
-      ·exact _c5 _E 16 H M K T N P Q.1 E.2 S A B C G F
-      ·exact _c5 _E 17 H M K P E.2 S A B U C G L F
-      ·exact _c5 _E 18 H M K T N P Q.1 E.2 S A B C G F
-     ·exact _c5 _E 19 H M K N P E.2 A.1 A.2 U C G L F
- ·obtain G|G|G:=G
-  ·obtain d|d:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 d Q.2 L b
-   ·obtain V|V|V:=V
-    ·exact _c5 _E 20 H M K N O E.2 W U V G L f F
-    ·exact _c5 _E 4 H M K d N O Q.1 E.2 S U V G L F
-    ·obtain A|A:=A
-     ·exact _c5 _E 21 H d l N O Q.1 E.2 W A G b f F
-     ·obtain j|j:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 j Q.2 A.1 L
-      ·exact _c5 _E 22 H j l N O Q.1 E.2 A.1 A.2 U V.1 G F
-  ·exact _c5 _E 23 H M K N O P E.2 W U G L f F
-  ·obtain C|C|C|C:=C
-   ·obtain A|A:=A
-    ·exact _c5 _E 8 H M K N O E.2 S A C G L b F
-    ·exact _c5 _E 9 H M K N O E.2 A.1 A.2 U C G L F
-   ·exact _c3 _E 27 K C G
-   ·obtain T|T:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 T Q.2 L b
-    ·obtain A|A:=A
-     ·obtain B|B|B|B:=B
-      ·exact _c5 _E 10 H M K N O P E.2 S A B C L F
-      ·exact _c5 _E 11 H M K T N O P Q.1 E.2 S A B C F
-      ·exact _c5 _E 12 H M K O P E.2 S A B U C L F
-      ·exact _c5 _E 13 H M K T N O P Q.1 E.2 S A B C F
-     ·exact _c5 _E 14 H M K N O P E.2 A.1 A.2 U C L F
-   ·obtain T|T:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 T Q.2 L b
-    ·obtain A|A:=A
-     ·obtain B|B|B|B:=B
-      ·exact _c5 _E 15 H M K N P E.2 S A B C G L F
-      ·exact _c5 _E 16 H M K T N P Q.1 E.2 S A B C G F
-      ·exact _c5 _E 17 H M K P E.2 S A B U C G L F
-      ·exact _c5 _E 18 H M K T N P Q.1 E.2 S A B C G F
-     ·exact _c5 _E 19 H M K N P E.2 A.1 A.2 U C G L F
+ .obtain G|G|G:=G
+  .obtain d|d:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 d Q.2 L b
+   .obtain V|V|V:=V
+    .exact _c5 _E 3 H K l O E.2 W U V G L m f F
+    .exact _c5 _E 4 H M K d N O Q.1 E.2 S U V G L F
+    .obtain A|A:=A
+     .exact _c5 _E 5 H d l N O Q.1 E.2 S W A G f F
+     .obtain j|j:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 j Q.2 A.1 L
+      .exact _c5 _E 6 H j l N O Q.1 E.2 W U V.2 G f F
+  .exact _c5 _E 7 H K l O P E.2 W U G L m f F
+  .obtain C|C|C|C:=C
+   .obtain A|A:=A
+    .exact _c5 _E 8 H M K N O E.2 S A C G L b F
+    .exact _c5 _E 9 H M K N O E.2 A.1 A.2 U C G L F
+   .exact _c3 _E 27 K C G
+   .obtain T|T:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 T Q.2 L b
+    .obtain A|A:=A
+     .obtain B|B|B|B:=B
+      .exact _c5 _E 10 H M K N O P E.2 S A B C L F
+      .exact _c5 _E 11 H M K T N O P Q.1 E.2 S A B C F
+      .exact _c5 _E 12 H M K O P E.2 S A B U C L F
+      .exact _c5 _E 13 H M K T N O P Q.1 E.2 S A B C F
+     .exact _c5 _E 14 H M K N O P E.2 A.1 A.2 U C L F
+   .obtain T|T:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 T Q.2 L b
+    .obtain A|A:=A
+     .obtain B|B|B|B:=B
+      .exact _c5 _E 15 H M K N P E.2 S A B C G L F
+      .exact _c5 _E 16 H M K T N P Q.1 E.2 S A B C G F
+      .exact _c5 _E 17 H M K P E.2 S A B U C G L F
+      .exact _c5 _E 18 H M K T N P Q.1 E.2 S A B C G F
+     .exact _c5 _E 19 H M K N P E.2 A.1 A.2 U C G L F
+ .obtain G|G|G:=G
+  .obtain d|d:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 d Q.2 L b
+   .obtain V|V|V:=V
+    .exact _c5 _E 20 H M K N O E.2 W U V G L f F
+    .exact _c5 _E 4 H M K d N O Q.1 E.2 S U V G L F
+    .obtain A|A:=A
+     .exact _c5 _E 21 H d l N O Q.1 E.2 W A G b f F
+     .obtain j|j:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 j Q.2 A.1 L
+      .exact _c5 _E 22 H j l N O Q.1 E.2 A.1 A.2 U V.1 G F
+  .exact _c5 _E 23 H M K N O P E.2 W U G L f F
+  .obtain C|C|C|C:=C
+   .obtain A|A:=A
+    .exact _c5 _E 8 H M K N O E.2 S A C G L b F
+    .exact _c5 _E 9 H M K N O E.2 A.1 A.2 U C G L F
+   .exact _c3 _E 27 K C G
+   .obtain T|T:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 T Q.2 L b
+    .obtain A|A:=A
+     .obtain B|B|B|B:=B
+      .exact _c5 _E 10 H M K N O P E.2 S A B C L F
+      .exact _c5 _E 11 H M K T N O P Q.1 E.2 S A B C F
+      .exact _c5 _E 12 H M K O P E.2 S A B U C L F
+      .exact _c5 _E 13 H M K T N O P Q.1 E.2 S A B C F
+     .exact _c5 _E 14 H M K N O P E.2 A.1 A.2 U C L F
+   .obtain T|T:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 T Q.2 L b
+    .obtain A|A:=A
+     .obtain B|B|B|B:=B
+      .exact _c5 _E 15 H M K N P E.2 S A B C G L F
+      .exact _c5 _E 16 H M K T N P Q.1 E.2 S A B C G F
+      .exact _c5 _E 17 H M K P E.2 S A B U C G L F
+      .exact _c5 _E 18 H M K T N P Q.1 E.2 S A B C G F
+     .exact _c5 _E 19 H M K N P E.2 A.1 A.2 U C G L F
 private theorem Q75E532x1 (C:EdgeCore70 i v k r e w g a c x D h) (E:EdgeCase170 i v k r e w g a c x D h)
- (A:h=16) (F:0≤fund) (G:8*k-4*w-34-31*i≤fund):0≤Q75E532.value i v k r e g c x D+94*fund:=by
+ (A:h=16) (F:0<=fund) (G:8*k-4*w-34-31*i<=fund):0<=Q75E532.value i v k r e g c x D+94*fund:=by
  obtain ⟨H,T,U,V,W,b,K,L,d,M,N,O,f⟩:=C
  obtain ⟨B,P,j,l,m,n,o,p,q,s,t,Q,u,y,z,Ua⟩:=E
  have hg:0<g:=by clear * - B A;omega
- suffices ans:0≤(1)*k+(5002)*r+(-4999)*e+(-3079)*g+(4517)*i+(-6088)*v+(2054)*D+(10001)*e+(1541)*c+(377)*x+(94)*fund by
+ suffices ans:0<=(1)*k+(5002)*r+(-4999)*e+(-3079)*g+(4517)*i+(-6088)*v+(2054)*D+(10001)*e+(1541)*c+(377)*x+(94)*fund by
   simp only[EdgeRate70.value,Q75E532,if_pos hg]
   exact _qLB fun _J=>_c5 [r,e,g,k,v,i,x,c,D,0,0,fund] 24 _J ans
  by_contra! hn
  have S:1+(1)*k+(5002)*r+(-4999)*e+(-3079)*g+(4517)*i+(-6088)*v+(2054)*D+(10001)*e+(1541)*c+(377)*x+(94)*fund≤0:=by clear * - hn;omega
  exact _c5 [r,e,g,k,v,i,x,c,D,w,h,fund] 25 S G A F H N O B P Q K L M
 private theorem Q75E532x2 (d:EdgeCore70 i v k r e w g a c x D h) (f:EdgeCase270 i v k r e w g a c x D h)
- (C:h=16) (F:0≤fund) (V:8*k-4*w-34-31*i≤fund):0≤Q75E532.value i v k r e g c x D+94*fund:=by
+ (C:h=16) (F:0<=fund) (V:8*k-4*w-34-31*i<=fund):0<=Q75E532.value i v k r e g c x D+94*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,0,a]
  obtain ⟨N,m,T,j,W,S,n,G,l,b,H,o,p⟩:=d
  obtain ⟨U,K,P,Q,A,q,s,t,u,y,z,L,O,Ua,B,Ub,Uc,E⟩:=f
  have hg:0<g:=by clear * - U C;omega
- suffices ans:0≤(1)*k+(5002)*r+(-4999)*e+(-3079)*g+(4517)*i+(-6088)*v+(2054)*D+(10001)*e+(1541)*c+(377)*x+(94)*fund by
+ suffices ans:0<=(1)*k+(5002)*r+(-4999)*e+(-3079)*g+(4517)*i+(-6088)*v+(2054)*D+(10001)*e+(1541)*c+(377)*x+(94)*fund by
   simp only[EdgeRate70.value,Q75E532,if_pos hg]
   exact _qLB fun _J=>_c5 _E 24 _J ans
  by_contra! hn
  have M:1+(1)*k+(5002)*r+(-4999)*e+(-3079)*g+(4517)*i+(-6088)*v+(2054)*D+(10001)*e+(1541)*c+(377)*x+(94)*fund≤0:=by clear * - hn;omega
  obtain E|E|E|E:=E
- ·obtain A|A|A:=A
-  ·obtain B|B:=B
-   ·exact _c5 _E 26 M C F N H K Q A L.1 O B S G
-   ·exact _c5 _E 27 M C F N H K Q A L.1 O B W G
-  ·exact _c4 _E 10 C A E
-  ·exact _c5 _E 28 M V C F H K A T L.1 O E S G
- ·obtain P|P:=P
-  ·obtain A|A|A:=A
-   ·obtain B|B:=B
-    ·exact _c5 _E 26 M C F N H K Q A L.1 O B S G
-    ·exact _c5 _E 29 M C F N H K Q A T L.1 O B G
-   ·exact _c4 _E 12 C P A
-   ·exact _c5 _E 30 M V C F H K P A T L.1 O S G
-  ·obtain B|B:=B
-   ·exact _c5 _E 31 M C F N H K P Q L.1 B E S G
-   ·exact _c6 _E 0 M C F N H K P Q L.1 B E W G
- ·exact _c6 _E 1 M C F N H U K L.2 O j E G l b
- ·exact _c6 _E 2 M C F N H U K T L.1 O E G b
+ .obtain A|A|A:=A
+  .obtain B|B:=B
+   .exact _c5 _E 26 M C F N H K Q A L.1 O B S G
+   .exact _c5 _E 27 M C F N H K Q A L.1 O B W G
+  .exact _c4 _E 10 C A E
+  .exact _c5 _E 28 M V C F H K A T L.1 O E S G
+ .obtain P|P:=P
+  .obtain A|A|A:=A
+   .obtain B|B:=B
+    .exact _c5 _E 26 M C F N H K Q A L.1 O B S G
+    .exact _c5 _E 29 M C F N H K Q A T L.1 O B G
+   .exact _c4 _E 12 C P A
+   .exact _c5 _E 30 M V C F H K P A T L.1 O S G
+  .obtain B|B:=B
+   .exact _c5 _E 31 M C F N H K P Q L.1 B E S G
+   .exact _c6 _E 0 M C F N H K P Q L.1 B E W G
+ .exact _c6 _E 1 M C F N H U K L.2 O j E G l b
+ .exact _c6 _E 2 M C F N H U K T L.1 O E G b
 private theorem Q75E532x3 (o:EdgeCore70 i v k r e w g a c x D h) (p:EdgeCase370 i v k r e w g a c x D h)
- (B:h=16) (K:0≤fund) (q:8*k-4*w-34-31*i≤fund):0≤Q75E532.value i v k r e g c x D+94*fund:=by
+ (B:h=16) (K:0<=fund) (q:8*k-4*w-34-31*i<=fund):0<=Q75E532.value i v k r e g c x D+94*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
  obtain ⟨N,m,b,Q,s,t,u,E,L,U,F,M,P⟩:=o
  obtain ⟨V,d,O,S,y,C,z,Ua,Ub,Uc,A,G,j,n,f⟩:=p
  have hg:0<g:=by clear * - V B;omega
- suffices ans:0≤(1)*k+(5002)*r+(-4999)*e+(-3079)*g+(4517)*i+(-6088)*v+(2054)*D+(10001)*e+(1541)*c+(377)*x+(94)*fund by
+ suffices ans:0<=(1)*k+(5002)*r+(-4999)*e+(-3079)*g+(4517)*i+(-6088)*v+(2054)*D+(10001)*e+(1541)*c+(377)*x+(94)*fund by
   simp only[EdgeRate70.value,Q75E532,if_pos hg]
   exact _qLB fun _J=>_c5 _E 24 _J ans
  by_contra! hn
  have H:1+(1)*k+(5002)*r+(-4999)*e+(-3079)*g+(4517)*i+(-6088)*v+(2054)*D+(10001)*e+(1541)*c+(377)*x+(94)*fund≤0:=by clear * - hn;omega
  obtain C|C|C|C:=C
- ·exact _c6 _E 3 H B K N F M S C G.1 j n Q E L
- ·exact _c6 _E 4 H B K N F V C G.1 j n Q E L U
- ·obtain W|W:=lt_or_ge ((r-e)/2) 23
-  ·obtain T|T:=lt_or_ge e 1
-   ·exact _c4 _E 21 B W T m P.2 V C b G.1 E L
-   ·obtain l|l:=lt_or_ge ((r-e)/2) 22
-    ·exact _c6 _E 5 B l m P.2 V C b G.1 s E L
-    ·obtain A|A|A|A:=A
-     ·exact _c6 _E 6 H B W T K F M P.2 S C b A G.1 E L
-     ·exact _c6 _E 7 H T l K N F P.1 A G.1 j n E L U
-     ·exact _c6 _E 8 H B T K N F M V d A G.1 E L U
-     ·obtain f|f:=f
-      ·obtain O|O:=O
-       ·exact _c6 _E 9 H B W T K F M P.2 O S C b G.1 E L
-       ·exact _c6 _E 10 H B T l K N F M P.1 O S A f E
-      ·exact _c6 _E 11 H B W T K F M P.2 V C b G.1 f.1 E U
-  ·obtain A|A|A|A:=A
-   ·exact _c6 _E 12 H B K N F M d S C A G.1 Q E L
-   ·exact _c6 _E 13 H B W K N F P.1 d C A G.1 Q E L U
-   ·exact _c6 _E 14 H B K N F M V d A G.1 Q E L U
-   ·obtain O|O:=O
-    ·exact _c6 _E 15 H B K N F M d O S C G.1 Q E L
-    ·exact _c6 _E 16 H B W K N F M P.1 d O S A Q E
- ·exact _c6 _E 17 H q B m F M S C b G.1 j Q L U
+ .exact _c6 _E 3 H B K N F M S C G.1 j n Q E L
+ .exact _c6 _E 4 H B K N F V C G.1 j n Q E L U
+ .obtain W|W:=lt_or_ge ((r-e)/2) 23
+  .obtain T|T:=lt_or_ge e 1
+   .exact _c4 _E 21 B W T m P.2 V C b G.1 E L
+   .obtain l|l:=lt_or_ge ((r-e)/2) 22
+    .exact _c6 _E 5 B l m P.2 V C b G.1 s E L
+    .obtain A|A|A|A:=A
+     .exact _c6 _E 6 H B W T K F M P.2 S C b A G.1 E L
+     .exact _c6 _E 7 H T l K N F P.1 A G.1 j n E L U
+     .exact _c6 _E 8 H B T K N F M V d A G.1 E L U
+     .obtain f|f:=f
+      .obtain O|O:=O
+       .exact _c6 _E 9 H B W T K F M P.2 O S C b G.1 E L
+       .exact _c6 _E 10 H B T l K N F M P.1 O S A f E
+      .exact _c6 _E 11 H B W T K F M P.2 V C b G.1 f.1 E U
+  .obtain A|A|A|A:=A
+   .exact _c6 _E 12 H B K N F M d S C A G.1 Q E L
+   .exact _c6 _E 13 H B W K N F P.1 d C A G.1 Q E L U
+   .exact _c6 _E 14 H B K N F M V d A G.1 Q E L U
+   .obtain O|O:=O
+    .exact _c6 _E 15 H B K N F M d O S C G.1 Q E L
+    .exact _c6 _E 16 H B W K N F M P.1 d O S A Q E
+ .exact _c6 _E 17 H q B m F M S C b G.1 j Q L U
 theorem Q75E532good (height:h=16):Q75E532.Good72 94 h:=by
  refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts fund pos floor
  rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact Q75E532x0 base cur height pos floor
- ·exact Q75E532x1 base cur height pos floor
- ·exact Q75E532x2 base cur height pos floor
- ·exact Q75E532x3 base cur height pos floor
-
+ .exact Q75E532x0 base cur height pos floor
+ .exact Q75E532x1 base cur height pos floor
+ .exact Q75E532x2 base cur height pos floor
+ .exact Q75E532x3 base cur height pos floor
 def Q75E572 : EdgeRate70 :=⟨1,5002,-4999,-3079,4509,-6095,2054,10001,1541,377⟩
 private theorem Q75E572x0 (n:EdgeCore70 i v k r e w g a c x D h) (o:EdgeCase070 i v k r e w g a c x D h)
- (K:h=16) (l:0≤fund) (M:8*k-4*w-34-31*i≤fund):0≤Q75E572.value i v k r e g c x D+94*fund:=by
+ (K:h=16) (l:0<=fund) (M:8*k-4*w-34-31*i<=fund):0<=Q75E572.value i v k r e g c x D+94*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2]
  obtain ⟨N,p,U,q,L,b,m,f,s,F,O,P,Q⟩:=n
  obtain ⟨E,S,W,A,t,u,B,C,V,G⟩:=o
  have hg:¬0<g:=by clear * - E K;omega
- suffices ans:0≤(1)*k+(5002)*r+(-4999)*e+(-3079)*g+(4509)*i+(-6095)*v+(2054)*D+(10001)*0+(1541)*c+(377)*x+(94)*fund by
+ suffices ans:0<=(1)*k+(5002)*r+(-4999)*e+(-3079)*g+(4509)*i+(-6095)*v+(2054)*D+(10001)*0+(1541)*c+(377)*x+(94)*fund by
   simp only[EdgeRate70.value,Q75E572,if_neg hg]
   exact _qLB fun _J=>_c6 _E 18 _J ans
  by_contra! hn
  have H:1+(1)*k+(5002)*r+(-4999)*e+(-3079)*g+(4509)*i+(-6095)*v+(2054)*D+(10001)*0+(1541)*c+(377)*x+(94)*fund≤0:=by clear * - hn;omega
  obtain W|W:=W
- ·obtain G|G|G:=G
-  ·obtain d|d:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 d Q.2 L b
-   ·obtain V|V|V:=V
-    ·exact _c6 _E 19 H K l O E.2 W U V G L m f F
-    ·exact _c6 _E 20 H M K d N O Q.1 E.2 S U V G L F
-    ·obtain A|A:=A
-     ·exact _c6 _E 21 H d l N O Q.1 E.2 S W A G f F
-     ·obtain j|j:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 j Q.2 A.1 L
-      ·exact _c6 _E 22 H j l N O Q.1 E.2 W U V.2 G f F
-  ·exact _c6 _E 23 H K l O P E.2 W U G L m f F
-  ·obtain C|C|C|C:=C
-   ·obtain A|A:=A
-    ·exact _c6 _E 24 H M K N O E.2 S A C G L b F
-    ·exact _c6 _E 25 H M K N O E.2 A.1 A.2 U C G L F
-   ·exact _c3 _E 27 K C G
-   ·obtain T|T:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 T Q.2 L b
-    ·obtain A|A:=A
-     ·obtain B|B|B|B:=B
-      ·exact _c6 _E 26 H M K N O P E.2 S A B C L F
-      ·exact _c6 _E 27 H M K T N O P Q.1 E.2 S A B C F
-      ·exact _c6 _E 28 H M K O P E.2 S A B U C L F
-      ·exact _c6 _E 29 H M K T N O P Q.1 E.2 S A B C F
-     ·exact _c6 _E 30 H M K N O P E.2 A.1 A.2 U C L F
-   ·obtain T|T:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 T Q.2 L b
-    ·obtain A|A:=A
-     ·obtain B|B|B|B:=B
-      ·exact _c6 _E 31 H M K N P E.2 S A B C G L F
-      ·exact _c7 _E 0 H M K T N P Q.1 E.2 S A B C G F
-      ·exact _c7 _E 1 H M K P E.2 S A B U C G L F
-      ·exact _c7 _E 2 H M K T N P Q.1 E.2 S A B C G F
-     ·exact _c7 _E 3 H M K N P E.2 A.1 A.2 U C G L F
- ·obtain G|G|G:=G
-  ·obtain d|d:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 d Q.2 L b
-   ·obtain V|V|V:=V
-    ·exact _c7 _E 4 H M K N O E.2 W U V G L f F
-    ·exact _c6 _E 20 H M K d N O Q.1 E.2 S U V G L F
-    ·obtain A|A:=A
-     ·exact _c7 _E 5 H d l N O Q.1 E.2 W A G b f F
-     ·obtain j|j:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 j Q.2 A.1 L
-      ·exact _c7 _E 6 H j l N O Q.1 E.2 A.1 A.2 U V.1 G F
-  ·exact _c7 _E 7 H M K N O P E.2 W U G L f F
-  ·obtain C|C|C|C:=C
-   ·obtain A|A:=A
-    ·exact _c6 _E 24 H M K N O E.2 S A C G L b F
-    ·exact _c6 _E 25 H M K N O E.2 A.1 A.2 U C G L F
-   ·exact _c3 _E 27 K C G
-   ·obtain T|T:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 T Q.2 L b
-    ·obtain A|A:=A
-     ·obtain B|B|B|B:=B
-      ·exact _c6 _E 26 H M K N O P E.2 S A B C L F
-      ·exact _c6 _E 27 H M K T N O P Q.1 E.2 S A B C F
-      ·exact _c6 _E 28 H M K O P E.2 S A B U C L F
-      ·exact _c6 _E 29 H M K T N O P Q.1 E.2 S A B C F
-     ·exact _c6 _E 30 H M K N O P E.2 A.1 A.2 U C L F
-   ·obtain T|T:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 T Q.2 L b
-    ·obtain A|A:=A
-     ·obtain B|B|B|B:=B
-      ·exact _c6 _E 31 H M K N P E.2 S A B C G L F
-      ·exact _c7 _E 0 H M K T N P Q.1 E.2 S A B C G F
-      ·exact _c7 _E 1 H M K P E.2 S A B U C G L F
-      ·exact _c7 _E 2 H M K T N P Q.1 E.2 S A B C G F
-     ·exact _c7 _E 3 H M K N P E.2 A.1 A.2 U C G L F
+ .obtain G|G|G:=G
+  .obtain d|d:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 d Q.2 L b
+   .obtain V|V|V:=V
+    .exact _c6 _E 19 H K l O E.2 W U V G L m f F
+    .exact _c6 _E 20 H M K d N O Q.1 E.2 S U V G L F
+    .obtain A|A:=A
+     .exact _c6 _E 21 H d l N O Q.1 E.2 S W A G f F
+     .obtain j|j:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 j Q.2 A.1 L
+      .exact _c6 _E 22 H j l N O Q.1 E.2 W U V.2 G f F
+  .exact _c6 _E 23 H K l O P E.2 W U G L m f F
+  .obtain C|C|C|C:=C
+   .obtain A|A:=A
+    .exact _c6 _E 24 H M K N O E.2 S A C G L b F
+    .exact _c6 _E 25 H M K N O E.2 A.1 A.2 U C G L F
+   .exact _c3 _E 27 K C G
+   .obtain T|T:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 T Q.2 L b
+    .obtain A|A:=A
+     .obtain B|B|B|B:=B
+      .exact _c6 _E 26 H M K N O P E.2 S A B C L F
+      .exact _c6 _E 27 H M K T N O P Q.1 E.2 S A B C F
+      .exact _c6 _E 28 H M K O P E.2 S A B U C L F
+      .exact _c6 _E 29 H M K T N O P Q.1 E.2 S A B C F
+     .exact _c6 _E 30 H M K N O P E.2 A.1 A.2 U C L F
+   .obtain T|T:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 T Q.2 L b
+    .obtain A|A:=A
+     .obtain B|B|B|B:=B
+      .exact _c6 _E 31 H M K N P E.2 S A B C G L F
+      .exact _c7 _E 0 H M K T N P Q.1 E.2 S A B C G F
+      .exact _c7 _E 1 H M K P E.2 S A B U C G L F
+      .exact _c7 _E 2 H M K T N P Q.1 E.2 S A B C G F
+     .exact _c7 _E 3 H M K N P E.2 A.1 A.2 U C G L F
+ .obtain G|G|G:=G
+  .obtain d|d:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 d Q.2 L b
+   .obtain V|V|V:=V
+    .exact _c7 _E 4 H M K N O E.2 W U V G L f F
+    .exact _c6 _E 20 H M K d N O Q.1 E.2 S U V G L F
+    .obtain A|A:=A
+     .exact _c7 _E 5 H d l N O Q.1 E.2 W A G b f F
+     .obtain j|j:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 j Q.2 A.1 L
+      .exact _c7 _E 6 H j l N O Q.1 E.2 A.1 A.2 U V.1 G F
+  .exact _c7 _E 7 H M K N O P E.2 W U G L f F
+  .obtain C|C|C|C:=C
+   .obtain A|A:=A
+    .exact _c6 _E 24 H M K N O E.2 S A C G L b F
+    .exact _c6 _E 25 H M K N O E.2 A.1 A.2 U C G L F
+   .exact _c3 _E 27 K C G
+   .obtain T|T:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 T Q.2 L b
+    .obtain A|A:=A
+     .obtain B|B|B|B:=B
+      .exact _c6 _E 26 H M K N O P E.2 S A B C L F
+      .exact _c6 _E 27 H M K T N O P Q.1 E.2 S A B C F
+      .exact _c6 _E 28 H M K O P E.2 S A B U C L F
+      .exact _c6 _E 29 H M K T N O P Q.1 E.2 S A B C F
+     .exact _c6 _E 30 H M K N O P E.2 A.1 A.2 U C L F
+   .obtain T|T:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 T Q.2 L b
+    .obtain A|A:=A
+     .obtain B|B|B|B:=B
+      .exact _c6 _E 31 H M K N P E.2 S A B C G L F
+      .exact _c7 _E 0 H M K T N P Q.1 E.2 S A B C G F
+      .exact _c7 _E 1 H M K P E.2 S A B U C G L F
+      .exact _c7 _E 2 H M K T N P Q.1 E.2 S A B C G F
+     .exact _c7 _E 3 H M K N P E.2 A.1 A.2 U C G L F
 private theorem Q75E572x1 (C:EdgeCore70 i v k r e w g a c x D h) (E:EdgeCase170 i v k r e w g a c x D h)
- (A:h=16) (F:0≤fund) (G:8*k-4*w-34-31*i≤fund):0≤Q75E572.value i v k r e g c x D+94*fund:=by
+ (A:h=16) (F:0<=fund) (G:8*k-4*w-34-31*i<=fund):0<=Q75E572.value i v k r e g c x D+94*fund:=by
  obtain ⟨H,T,U,V,W,b,K,L,d,M,N,O,f⟩:=C
  obtain ⟨B,P,j,l,m,n,o,p,q,s,t,Q,u,y,z,Ua⟩:=E
  have hg:0<g:=by clear * - B A;omega
- suffices ans:0≤(1)*k+(5002)*r+(-4999)*e+(-3079)*g+(4509)*i+(-6095)*v+(2054)*D+(10001)*e+(1541)*c+(377)*x+(94)*fund by
+ suffices ans:0<=(1)*k+(5002)*r+(-4999)*e+(-3079)*g+(4509)*i+(-6095)*v+(2054)*D+(10001)*e+(1541)*c+(377)*x+(94)*fund by
   simp only[EdgeRate70.value,Q75E572,if_pos hg]
   exact _qLB fun _J=>_c7 [r,e,g,k,v,i,x,c,D,0,0,fund] 8 _J ans
  by_contra! hn
  have S:1+(1)*k+(5002)*r+(-4999)*e+(-3079)*g+(4509)*i+(-6095)*v+(2054)*D+(10001)*e+(1541)*c+(377)*x+(94)*fund≤0:=by clear * - hn;omega
  exact _c7 [r,e,g,k,v,i,x,c,D,w,h,fund] 9 S G A F H N O B P Q K L M
 private theorem Q75E572x2 (d:EdgeCore70 i v k r e w g a c x D h) (f:EdgeCase270 i v k r e w g a c x D h)
- (C:h=16) (F:0≤fund) (V:8*k-4*w-34-31*i≤fund):0≤Q75E572.value i v k r e g c x D+94*fund:=by
+ (C:h=16) (F:0<=fund) (V:8*k-4*w-34-31*i<=fund):0<=Q75E572.value i v k r e g c x D+94*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,0,a]
  obtain ⟨N,m,T,j,W,S,n,G,l,b,H,o,p⟩:=d
  obtain ⟨U,K,P,Q,A,q,s,t,u,y,z,L,O,Ua,B,Ub,Uc,E⟩:=f
  have hg:0<g:=by clear * - U C;omega
- suffices ans:0≤(1)*k+(5002)*r+(-4999)*e+(-3079)*g+(4509)*i+(-6095)*v+(2054)*D+(10001)*e+(1541)*c+(377)*x+(94)*fund by
+ suffices ans:0<=(1)*k+(5002)*r+(-4999)*e+(-3079)*g+(4509)*i+(-6095)*v+(2054)*D+(10001)*e+(1541)*c+(377)*x+(94)*fund by
   simp only[EdgeRate70.value,Q75E572,if_pos hg]
   exact _qLB fun _J=>_c7 _E 8 _J ans
  by_contra! hn
  have M:1+(1)*k+(5002)*r+(-4999)*e+(-3079)*g+(4509)*i+(-6095)*v+(2054)*D+(10001)*e+(1541)*c+(377)*x+(94)*fund≤0:=by clear * - hn;omega
  obtain E|E|E|E:=E
- ·obtain A|A|A:=A
-  ·obtain B|B:=B
-   ·exact _c7 _E 10 M C F N H K Q A L.1 O B S G
-   ·exact _c7 _E 11 M C F N H K Q A L.1 O B W G
-  ·exact _c4 _E 10 C A E
-  ·exact _c7 _E 12 M V C F H K A T L.1 O E S G
- ·obtain P|P:=P
-  ·obtain A|A|A:=A
-   ·obtain B|B:=B
-    ·exact _c7 _E 10 M C F N H K Q A L.1 O B S G
-    ·exact _c7 _E 13 M C F N H K Q A T L.1 O B G
-   ·exact _c4 _E 12 C P A
-   ·exact _c7 _E 14 M V C F H K P A T L.1 O S G
-  ·obtain B|B:=B
-   ·exact _c7 _E 15 M C F N H K P Q L.1 B E S G
-   ·exact _c7 _E 16 M C F N H K P Q L.1 B E W G
- ·exact _c7 _E 17 M C F N H U K L.2 O j E G l b
- ·exact _c7 _E 18 M C F N H U K T L.1 O E G b
+ .obtain A|A|A:=A
+  .obtain B|B:=B
+   .exact _c7 _E 10 M C F N H K Q A L.1 O B S G
+   .exact _c7 _E 11 M C F N H K Q A L.1 O B W G
+  .exact _c4 _E 10 C A E
+  .exact _c7 _E 12 M V C F H K A T L.1 O E S G
+ .obtain P|P:=P
+  .obtain A|A|A:=A
+   .obtain B|B:=B
+    .exact _c7 _E 10 M C F N H K Q A L.1 O B S G
+    .exact _c7 _E 13 M C F N H K Q A T L.1 O B G
+   .exact _c4 _E 12 C P A
+   .exact _c7 _E 14 M V C F H K P A T L.1 O S G
+  .obtain B|B:=B
+   .exact _c7 _E 15 M C F N H K P Q L.1 B E S G
+   .exact _c7 _E 16 M C F N H K P Q L.1 B E W G
+ .exact _c7 _E 17 M C F N H U K L.2 O j E G l b
+ .exact _c7 _E 18 M C F N H U K T L.1 O E G b
 private theorem Q75E572x3 (o:EdgeCore70 i v k r e w g a c x D h) (p:EdgeCase370 i v k r e w g a c x D h)
- (B:h=16) (K:0≤fund) (q:8*k-4*w-34-31*i≤fund):0≤Q75E572.value i v k r e g c x D+94*fund:=by
+ (B:h=16) (K:0<=fund) (q:8*k-4*w-34-31*i<=fund):0<=Q75E572.value i v k r e g c x D+94*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
  obtain ⟨N,m,b,Q,s,t,u,E,L,U,F,M,P⟩:=o
  obtain ⟨V,d,O,S,y,C,z,Ua,Ub,Uc,A,G,j,n,f⟩:=p
  have hg:0<g:=by clear * - V B;omega
- suffices ans:0≤(1)*k+(5002)*r+(-4999)*e+(-3079)*g+(4509)*i+(-6095)*v+(2054)*D+(10001)*e+(1541)*c+(377)*x+(94)*fund by
+ suffices ans:0<=(1)*k+(5002)*r+(-4999)*e+(-3079)*g+(4509)*i+(-6095)*v+(2054)*D+(10001)*e+(1541)*c+(377)*x+(94)*fund by
   simp only[EdgeRate70.value,Q75E572,if_pos hg]
   exact _qLB fun _J=>_c7 _E 8 _J ans
  by_contra! hn
  have H:1+(1)*k+(5002)*r+(-4999)*e+(-3079)*g+(4509)*i+(-6095)*v+(2054)*D+(10001)*e+(1541)*c+(377)*x+(94)*fund≤0:=by clear * - hn;omega
  obtain C|C|C|C:=C
- ·exact _c7 _E 19 H B K N F M S C G.1 j n Q E L
- ·exact _c7 _E 20 H B K N F V C G.1 j n Q E L U
- ·obtain W|W:=lt_or_ge ((r-e)/2) 23
-  ·obtain T|T:=lt_or_ge e 1
-   ·exact _c4 _E 21 B W T m P.2 V C b G.1 E L
-   ·obtain l|l:=lt_or_ge ((r-e)/2) 22
-    ·exact _c6 _E 5 B l m P.2 V C b G.1 s E L
-    ·obtain A|A|A|A:=A
-     ·exact _c7 _E 21 H B W T K F M P.2 S C b A G.1 E L
-     ·exact _c7 _E 22 H T l K N F P.1 A G.1 j n E L U
-     ·exact _c7 _E 23 H B T K N F M V d A G.1 E L U
-     ·obtain f|f:=f
-      ·obtain O|O:=O
-       ·exact _c7 _E 24 H B W T K F M P.2 O S C b G.1 E L
-       ·exact _c7 _E 25 H B T l K N F M P.1 O S A f E
-      ·exact _c7 _E 26 H B W T K F M P.2 V C b G.1 f.1 E U
-  ·obtain A|A|A|A:=A
-   ·exact _c7 _E 27 H B K N F M d S C A G.1 Q E L
-   ·exact _c7 _E 28 H B W K N F P.1 d C A G.1 Q E L U
-   ·exact _c7 _E 29 H B K N F M V d A G.1 Q E L U
-   ·obtain O|O:=O
-    ·exact _c7 _E 30 H B K N F M d O S C G.1 Q E L
-    ·exact _c7 _E 31 H B W K N F M P.1 d O S A Q E
- ·exact _c8 _E 0 H q B m F M S C b G.1 j Q L U
+ .exact _c7 _E 19 H B K N F M S C G.1 j n Q E L
+ .exact _c7 _E 20 H B K N F V C G.1 j n Q E L U
+ .obtain W|W:=lt_or_ge ((r-e)/2) 23
+  .obtain T|T:=lt_or_ge e 1
+   .exact _c4 _E 21 B W T m P.2 V C b G.1 E L
+   .obtain l|l:=lt_or_ge ((r-e)/2) 22
+    .exact _c6 _E 5 B l m P.2 V C b G.1 s E L
+    .obtain A|A|A|A:=A
+     .exact _c7 _E 21 H B W T K F M P.2 S C b A G.1 E L
+     .exact _c7 _E 22 H T l K N F P.1 A G.1 j n E L U
+     .exact _c7 _E 23 H B T K N F M V d A G.1 E L U
+     .obtain f|f:=f
+      .obtain O|O:=O
+       .exact _c7 _E 24 H B W T K F M P.2 O S C b G.1 E L
+       .exact _c7 _E 25 H B T l K N F M P.1 O S A f E
+      .exact _c7 _E 26 H B W T K F M P.2 V C b G.1 f.1 E U
+  .obtain A|A|A|A:=A
+   .exact _c7 _E 27 H B K N F M d S C A G.1 Q E L
+   .exact _c7 _E 28 H B W K N F P.1 d C A G.1 Q E L U
+   .exact _c7 _E 29 H B K N F M V d A G.1 Q E L U
+   .obtain O|O:=O
+    .exact _c7 _E 30 H B K N F M d O S C G.1 Q E L
+    .exact _c7 _E 31 H B W K N F M P.1 d O S A Q E
+ .exact _c8 _E 0 H q B m F M S C b G.1 j Q L U
 theorem Q75E572good (height:h=16):Q75E572.Good72 94 h:=by
  refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts fund pos floor
  rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact Q75E572x0 base cur height pos floor
- ·exact Q75E572x1 base cur height pos floor
- ·exact Q75E572x2 base cur height pos floor
- ·exact Q75E572x3 base cur height pos floor
-
+ .exact Q75E572x0 base cur height pos floor
+ .exact Q75E572x1 base cur height pos floor
+ .exact Q75E572x2 base cur height pos floor
+ .exact Q75E572x3 base cur height pos floor
 def Q75E614 : EdgeRate70 :=⟨2088,498961,-501043,-308566,455142,-610751,205711,1000001,154284,37515⟩
 private theorem Q75E614x0 (n:EdgeCore70 i v k r e w g a c x D h) (o:EdgeCase070 i v k r e w g a c x D h)
- (L:h=16) (d:0≤fund) (O:8*k-4*w-34-31*i≤fund):0≤Q75E614.value i v k r e g c x D+9118*fund:=by
+ (L:h=16) (d:0<=fund) (O:8*k-4*w-34-31*i<=fund):0<=Q75E614.value i v k r e g c x D+9118*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2]
  obtain ⟨M,p,T,q,K,f,m,W,s,E,N,Q,P⟩:=n
  obtain ⟨C,U,j,A,t,u,B,H,S,F⟩:=o
  have hg:¬0<g:=by clear * - C L;omega
- suffices ans:0≤(2088)*k+(498961)*r+(-501043)*e+(-308566)*g+(455142)*i+(-610751)*v+(205711)*D+(1000001)*0+(154284)*c+(37515)*x+(9118)*fund by
+ suffices ans:0<=(2088)*k+(498961)*r+(-501043)*e+(-308566)*g+(455142)*i+(-610751)*v+(205711)*D+(1000001)*0+(154284)*c+(37515)*x+(9118)*fund by
   simp only[EdgeRate70.value,Q75E614,if_neg hg]
   exact _qLB fun _J=>_c8 _E 1 _J ans
  by_contra! hn
  have G:1+(2088)*k+(498961)*r+(-501043)*e+(-308566)*g+(455142)*i+(-610751)*v+(205711)*D+(1000001)*0+(154284)*c+(37515)*x+(9118)*fund≤0:=by clear * - hn;omega
  obtain j|j:=j
- ·obtain F|F|F:=F
-  ·obtain b|b:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 b P.2 K f
-   ·obtain S|S|S:=S
-    ·exact _c8 _E 2 G L d N C.2 j T S F K m W E
-    ·exact _c8 _E 3 G O L b M N P.1 C.2 U T S F K E
-    ·obtain A|A:=A
-     ·obtain B|B|B|B:=B
-      ·exact _c8 _E 4 G d M N C.2 A B S.1 F K W E
-      ·exact _c8 _E 5 G b d M N P.1 C.2 A B S.1 F W E
-      ·exact _c8 _E 6 G b d N P.1 C.2 B T S.2 F K W E
-      ·exact _c8 _E 7 G b d M N P.1 C.2 A B S.1 F W E
-     ·obtain l|l:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 l P.2 A.1 K
-      ·exact _c8 _E 8 G l d M N P.1 C.2 A.1 A.2 T S.1 F E
-  ·exact _c8 _E 9 G L d N Q C.2 j T F K m W E
-  ·obtain H|H|H|H:=H
-   ·obtain A|A:=A
-    ·exact _c8 _E 10 G O L M N C.2 U A H F K f E
-    ·exact _c8 _E 11 G O L M N C.2 A.1 A.2 T H F K E
-   ·exact _c3 _E 27 L H F
-   ·obtain V|V:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 V P.2 K f
-    ·obtain A|A:=A
-     ·obtain B|B|B|B:=B
-      ·exact _c8 _E 12 G O L M N Q C.2 U A B H K E
-      ·exact _c8 _E 13 G O L V M N Q P.1 C.2 U A B H E
-      ·exact _c8 _E 14 G O L N Q C.2 U A B T H K E
-      ·exact _c8 _E 15 G O L V M N Q P.1 C.2 U A B H E
-     ·exact _c8 _E 16 G O L M N Q C.2 A.1 A.2 T H K E
-   ·obtain V|V:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 V P.2 K f
-    ·obtain A|A:=A
-     ·obtain B|B|B|B:=B
-      ·exact _c8 _E 17 G O L M Q C.2 U A B H F K E
-      ·exact _c8 _E 18 G O L V M Q P.1 C.2 U A B H F E
-      ·exact _c8 _E 19 G O L Q C.2 U A B T H F K E
-      ·exact _c8 _E 20 G O L V M Q P.1 C.2 U A B H F E
-     ·exact _c8 _E 21 G O L M Q C.2 A.1 A.2 T H F K E
- ·obtain F|F|F:=F
-  ·obtain b|b:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 b P.2 K f
-   ·obtain S|S|S:=S
-    ·exact _c8 _E 22 G O L M N C.2 j T S F K W E
-    ·exact _c8 _E 3 G O L b M N P.1 C.2 U T S F K E
-    ·obtain A|A:=A
-     ·obtain B|B|B|B:=B
-      ·exact _c8 _E 4 G d M N C.2 A B S.1 F K W E
-      ·exact _c8 _E 5 G b d M N P.1 C.2 A B S.1 F W E
-      ·exact _c8 _E 6 G b d N P.1 C.2 B T S.2 F K W E
-      ·exact _c8 _E 7 G b d M N P.1 C.2 A B S.1 F W E
-     ·obtain l|l:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 l P.2 A.1 K
-      ·exact _c8 _E 8 G l d M N P.1 C.2 A.1 A.2 T S.1 F E
-  ·exact _c8 _E 23 G O L M N Q C.2 j T F K W E
-  ·obtain H|H|H|H:=H
-   ·obtain A|A:=A
-    ·exact _c8 _E 10 G O L M N C.2 U A H F K f E
-    ·exact _c8 _E 11 G O L M N C.2 A.1 A.2 T H F K E
-   ·exact _c3 _E 27 L H F
-   ·obtain V|V:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 V P.2 K f
-    ·obtain A|A:=A
-     ·obtain B|B|B|B:=B
-      ·exact _c8 _E 12 G O L M N Q C.2 U A B H K E
-      ·exact _c8 _E 13 G O L V M N Q P.1 C.2 U A B H E
-      ·exact _c8 _E 14 G O L N Q C.2 U A B T H K E
-      ·exact _c8 _E 15 G O L V M N Q P.1 C.2 U A B H E
-     ·exact _c8 _E 16 G O L M N Q C.2 A.1 A.2 T H K E
-   ·obtain V|V:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 V P.2 K f
-    ·obtain A|A:=A
-     ·obtain B|B|B|B:=B
-      ·exact _c8 _E 17 G O L M Q C.2 U A B H F K E
-      ·exact _c8 _E 18 G O L V M Q P.1 C.2 U A B H F E
-      ·exact _c8 _E 19 G O L Q C.2 U A B T H F K E
-      ·exact _c8 _E 20 G O L V M Q P.1 C.2 U A B H F E
-     ·exact _c8 _E 21 G O L M Q C.2 A.1 A.2 T H F K E
+ .obtain F|F|F:=F
+  .obtain b|b:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 b P.2 K f
+   .obtain S|S|S:=S
+    .exact _c8 _E 2 G L d N C.2 j T S F K m W E
+    .exact _c8 _E 3 G O L b M N P.1 C.2 U T S F K E
+    .obtain A|A:=A
+     .obtain B|B|B|B:=B
+      .exact _c8 _E 4 G d M N C.2 A B S.1 F K W E
+      .exact _c8 _E 5 G b d M N P.1 C.2 A B S.1 F W E
+      .exact _c8 _E 6 G b d N P.1 C.2 B T S.2 F K W E
+      .exact _c8 _E 7 G b d M N P.1 C.2 A B S.1 F W E
+     .obtain l|l:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 l P.2 A.1 K
+      .exact _c8 _E 8 G l d M N P.1 C.2 A.1 A.2 T S.1 F E
+  .exact _c8 _E 9 G L d N Q C.2 j T F K m W E
+  .obtain H|H|H|H:=H
+   .obtain A|A:=A
+    .exact _c8 _E 10 G O L M N C.2 U A H F K f E
+    .exact _c8 _E 11 G O L M N C.2 A.1 A.2 T H F K E
+   .exact _c3 _E 27 L H F
+   .obtain V|V:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 V P.2 K f
+    .obtain A|A:=A
+     .obtain B|B|B|B:=B
+      .exact _c8 _E 12 G O L M N Q C.2 U A B H K E
+      .exact _c8 _E 13 G O L V M N Q P.1 C.2 U A B H E
+      .exact _c8 _E 14 G O L N Q C.2 U A B T H K E
+      .exact _c8 _E 15 G O L V M N Q P.1 C.2 U A B H E
+     .exact _c8 _E 16 G O L M N Q C.2 A.1 A.2 T H K E
+   .obtain V|V:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 V P.2 K f
+    .obtain A|A:=A
+     .obtain B|B|B|B:=B
+      .exact _c8 _E 17 G O L M Q C.2 U A B H F K E
+      .exact _c8 _E 18 G O L V M Q P.1 C.2 U A B H F E
+      .exact _c8 _E 19 G O L Q C.2 U A B T H F K E
+      .exact _c8 _E 20 G O L V M Q P.1 C.2 U A B H F E
+     .exact _c8 _E 21 G O L M Q C.2 A.1 A.2 T H F K E
+ .obtain F|F|F:=F
+  .obtain b|b:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 b P.2 K f
+   .obtain S|S|S:=S
+    .exact _c8 _E 22 G O L M N C.2 j T S F K W E
+    .exact _c8 _E 3 G O L b M N P.1 C.2 U T S F K E
+    .obtain A|A:=A
+     .obtain B|B|B|B:=B
+      .exact _c8 _E 4 G d M N C.2 A B S.1 F K W E
+      .exact _c8 _E 5 G b d M N P.1 C.2 A B S.1 F W E
+      .exact _c8 _E 6 G b d N P.1 C.2 B T S.2 F K W E
+      .exact _c8 _E 7 G b d M N P.1 C.2 A B S.1 F W E
+     .obtain l|l:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 l P.2 A.1 K
+      .exact _c8 _E 8 G l d M N P.1 C.2 A.1 A.2 T S.1 F E
+  .exact _c8 _E 23 G O L M N Q C.2 j T F K W E
+  .obtain H|H|H|H:=H
+   .obtain A|A:=A
+    .exact _c8 _E 10 G O L M N C.2 U A H F K f E
+    .exact _c8 _E 11 G O L M N C.2 A.1 A.2 T H F K E
+   .exact _c3 _E 27 L H F
+   .obtain V|V:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 V P.2 K f
+    .obtain A|A:=A
+     .obtain B|B|B|B:=B
+      .exact _c8 _E 12 G O L M N Q C.2 U A B H K E
+      .exact _c8 _E 13 G O L V M N Q P.1 C.2 U A B H E
+      .exact _c8 _E 14 G O L N Q C.2 U A B T H K E
+      .exact _c8 _E 15 G O L V M N Q P.1 C.2 U A B H E
+     .exact _c8 _E 16 G O L M N Q C.2 A.1 A.2 T H K E
+   .obtain V|V:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 V P.2 K f
+    .obtain A|A:=A
+     .obtain B|B|B|B:=B
+      .exact _c8 _E 17 G O L M Q C.2 U A B H F K E
+      .exact _c8 _E 18 G O L V M Q P.1 C.2 U A B H F E
+      .exact _c8 _E 19 G O L Q C.2 U A B T H F K E
+      .exact _c8 _E 20 G O L V M Q P.1 C.2 U A B H F E
+     .exact _c8 _E 21 G O L M Q C.2 A.1 A.2 T H F K E
 private theorem Q75E614x1 (C:EdgeCore70 i v k r e w g a c x D h) (E:EdgeCase170 i v k r e w g a c x D h)
- (A:h=16) (F:0≤fund) (G:8*k-4*w-34-31*i≤fund):0≤Q75E614.value i v k r e g c x D+9118*fund:=by
+ (A:h=16) (F:0<=fund) (G:8*k-4*w-34-31*i<=fund):0<=Q75E614.value i v k r e g c x D+9118*fund:=by
  obtain ⟨H,T,U,V,W,b,K,L,d,M,N,O,f⟩:=C
  obtain ⟨B,P,j,l,m,n,o,p,q,s,t,Q,u,y,z,Ua⟩:=E
  have hg:0<g:=by clear * - B A;omega
- suffices ans:0≤(2088)*k+(498961)*r+(-501043)*e+(-308566)*g+(455142)*i+(-610751)*v+(205711)*D+(1000001)*e+(154284)*c+(37515)*x+(9118)*fund by
+ suffices ans:0<=(2088)*k+(498961)*r+(-501043)*e+(-308566)*g+(455142)*i+(-610751)*v+(205711)*D+(1000001)*e+(154284)*c+(37515)*x+(9118)*fund by
   simp only[EdgeRate70.value,Q75E614,if_pos hg]
   exact _qLB fun _J=>_c8 [r,e,g,k,v,i,x,c,D,0,0,fund] 24 _J ans
  by_contra! hn
  have S:1+(2088)*k+(498961)*r+(-501043)*e+(-308566)*g+(455142)*i+(-610751)*v+(205711)*D+(1000001)*e+(154284)*c+(37515)*x+(9118)*fund≤0:=by clear * - hn;omega
  exact _c8 [r,e,g,k,v,i,x,c,D,w,h,fund] 25 S G A F H N O B P Q K L M
 private theorem Q75E614x2 (d:EdgeCore70 i v k r e w g a c x D h) (f:EdgeCase270 i v k r e w g a c x D h)
- (C:h=16) (F:0≤fund) (V:8*k-4*w-34-31*i≤fund):0≤Q75E614.value i v k r e g c x D+9118*fund:=by
+ (C:h=16) (F:0<=fund) (V:8*k-4*w-34-31*i<=fund):0<=Q75E614.value i v k r e g c x D+9118*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,0,a]
  obtain ⟨N,m,T,j,W,S,n,G,l,b,H,o,p⟩:=d
  obtain ⟨U,K,P,Q,A,q,s,t,u,y,z,L,O,Ua,B,Ub,Uc,E⟩:=f
  have hg:0<g:=by clear * - U C;omega
- suffices ans:0≤(2088)*k+(498961)*r+(-501043)*e+(-308566)*g+(455142)*i+(-610751)*v+(205711)*D+(1000001)*e+(154284)*c+(37515)*x+(9118)*fund by
+ suffices ans:0<=(2088)*k+(498961)*r+(-501043)*e+(-308566)*g+(455142)*i+(-610751)*v+(205711)*D+(1000001)*e+(154284)*c+(37515)*x+(9118)*fund by
   simp only[EdgeRate70.value,Q75E614,if_pos hg]
   exact _qLB fun _J=>_c8 _E 24 _J ans
  by_contra! hn
  have M:1+(2088)*k+(498961)*r+(-501043)*e+(-308566)*g+(455142)*i+(-610751)*v+(205711)*D+(1000001)*e+(154284)*c+(37515)*x+(9118)*fund≤0:=by clear * - hn;omega
  obtain E|E|E|E:=E
- ·obtain A|A|A:=A
-  ·obtain B|B:=B
-   ·exact _c8 _E 26 M C F N H K Q A L.1 O B S G
-   ·exact _c8 _E 27 M C F N H K Q A L.1 O B W G
-  ·exact _c4 _E 10 C A E
-  ·exact _c8 _E 28 M V C F H K A T L.1 O E S G
- ·obtain P|P:=P
-  ·obtain A|A|A:=A
-   ·obtain B|B:=B
-    ·exact _c8 _E 26 M C F N H K Q A L.1 O B S G
-    ·exact _c8 _E 29 M C F N H K Q A T L.1 O B G
-   ·exact _c4 _E 12 C P A
-   ·exact _c8 _E 30 M V C F H K P A T L.1 O S G
-  ·obtain B|B:=B
-   ·exact _c8 _E 31 M C F N H K P Q L.1 B E S G
-   ·exact _c9 _E 0 M C F N H K P Q L.1 B E W G
- ·exact _c9 _E 1 M C F N H U K L.2 O j E G l b
- ·exact _c9 _E 2 M C F N H U K T L.1 O E G b
+ .obtain A|A|A:=A
+  .obtain B|B:=B
+   .exact _c8 _E 26 M C F N H K Q A L.1 O B S G
+   .exact _c8 _E 27 M C F N H K Q A L.1 O B W G
+  .exact _c4 _E 10 C A E
+  .exact _c8 _E 28 M V C F H K A T L.1 O E S G
+ .obtain P|P:=P
+  .obtain A|A|A:=A
+   .obtain B|B:=B
+    .exact _c8 _E 26 M C F N H K Q A L.1 O B S G
+    .exact _c8 _E 29 M C F N H K Q A T L.1 O B G
+   .exact _c4 _E 12 C P A
+   .exact _c8 _E 30 M V C F H K P A T L.1 O S G
+  .obtain B|B:=B
+   .exact _c8 _E 31 M C F N H K P Q L.1 B E S G
+   .exact _c9 _E 0 M C F N H K P Q L.1 B E W G
+ .exact _c9 _E 1 M C F N H U K L.2 O j E G l b
+ .exact _c9 _E 2 M C F N H U K T L.1 O E G b
 private theorem Q75E614x3 (p:EdgeCore70 i v k r e w g a c x D h) (q:EdgeCase370 i v k r e w g a c x D h)
- (B:h=16) (L:0≤fund) (s:8*k-4*w-34-31*i≤fund):0≤Q75E614.value i v k r e g c x D+9118*fund:=by
+ (B:h=16) (L:0<=fund) (s:8*k-4*w-34-31*i<=fund):0<=Q75E614.value i v k r e g c x D+9118*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
  obtain ⟨N,n,V,P,t,u,y,F,G,Q,H,M,O⟩:=p
  obtain ⟨S,W,d,T,z,C,Ua,Ub,Uc,Ud,A,E,l,o,f⟩:=q
  have hg:0<g:=by clear * - S B;omega
- suffices ans:0≤(2088)*k+(498961)*r+(-501043)*e+(-308566)*g+(455142)*i+(-610751)*v+(205711)*D+(1000001)*e+(154284)*c+(37515)*x+(9118)*fund by
+ suffices ans:0<=(2088)*k+(498961)*r+(-501043)*e+(-308566)*g+(455142)*i+(-610751)*v+(205711)*D+(1000001)*e+(154284)*c+(37515)*x+(9118)*fund by
   simp only[EdgeRate70.value,Q75E614,if_pos hg]
   exact _qLB fun _J=>_c8 _E 24 _J ans
  by_contra! hn
  have K:1+(2088)*k+(498961)*r+(-501043)*e+(-308566)*g+(455142)*i+(-610751)*v+(205711)*D+(1000001)*e+(154284)*c+(37515)*x+(9118)*fund≤0:=by clear * - hn;omega
  obtain C|C|C|C:=C
- ·exact _c9 _E 3 K B L N H M T C E.1 l o P F G
- ·exact _c9 _E 4 K B L N H S C E.1 l o P F G Q
- ·obtain b|b:=lt_or_ge ((r-e)/2) 23
-  ·obtain U|U:=lt_or_ge e 1
-   ·exact _c4 _E 21 B b U n O.2 S C V E.1 F G
-   ·obtain j|j:=lt_or_ge ((r-e)/2) 22
-    ·exact _c6 _E 5 B j n O.2 S C V E.1 t F G
-    ·obtain A|A|A|A:=A
-     ·exact _c9 _E 5 K B b U L H M O.2 T C V A E.1 F G
-     ·exact _c9 _E 6 K U j L N H O.1 A E.1 l o F G Q
-     ·exact _c9 _E 7 K B U L N H M S W A E.1 F G Q
-     ·obtain m|m:=lt_or_ge k 42
-      ·exact _c9 _E 8 K B U j m L H M O.1 T V A E.1 F G
-      ·obtain f|f:=f
-       ·exact _c9 _E 9 K B U j m L N H M O.1 C E.1 f G Q
-       ·exact _c9 _E 10 K B b m L H M O.2 S C V E.1 f.1 F Q
-  ·obtain A|A|A|A:=A
-   ·exact _c9 _E 11 K B L N H M W T C A E.1 P F G
-   ·exact _c9 _E 12 K B b L N H O.1 W C A E.1 P F G Q
-   ·exact _c9 _E 13 K B L N H M S W A E.1 P F G Q
-   ·obtain d|d:=d
-    ·exact _c9 _E 14 K B L N H M W d T C E.1 P F G
-    ·exact _c9 _E 15 K B b L N H M O.1 W d T A P F
- ·exact _c9 _E 16 K s B n H M T C V E.1 l P G Q
+ .exact _c9 _E 3 K B L N H M T C E.1 l o P F G
+ .exact _c9 _E 4 K B L N H S C E.1 l o P F G Q
+ .obtain b|b:=lt_or_ge ((r-e)/2) 23
+  .obtain U|U:=lt_or_ge e 1
+   .exact _c4 _E 21 B b U n O.2 S C V E.1 F G
+   .obtain j|j:=lt_or_ge ((r-e)/2) 22
+    .exact _c6 _E 5 B j n O.2 S C V E.1 t F G
+    .obtain A|A|A|A:=A
+     .exact _c9 _E 5 K B b U L H M O.2 T C V A E.1 F G
+     .exact _c9 _E 6 K U j L N H O.1 A E.1 l o F G Q
+     .exact _c9 _E 7 K B U L N H M S W A E.1 F G Q
+     .obtain m|m:=lt_or_ge k 42
+      .exact _c9 _E 8 K B U j m L H M O.1 T V A E.1 F G
+      .obtain f|f:=f
+       .exact _c9 _E 9 K B U j m L N H M O.1 C E.1 f G Q
+       .exact _c9 _E 10 K B b m L H M O.2 S C V E.1 f.1 F Q
+  .obtain A|A|A|A:=A
+   .exact _c9 _E 11 K B L N H M W T C A E.1 P F G
+   .exact _c9 _E 12 K B b L N H O.1 W C A E.1 P F G Q
+   .exact _c9 _E 13 K B L N H M S W A E.1 P F G Q
+   .obtain d|d:=d
+    .exact _c9 _E 14 K B L N H M W d T C E.1 P F G
+    .exact _c9 _E 15 K B b L N H M O.1 W d T A P F
+ .exact _c9 _E 16 K s B n H M T C V E.1 l P G Q
 theorem Q75E614good (height:h=16):Q75E614.Good72 9118 h:=by
  refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts fund pos floor
  rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact Q75E614x0 base cur height pos floor
- ·exact Q75E614x1 base cur height pos floor
- ·exact Q75E614x2 base cur height pos floor
- ·exact Q75E614x3 base cur height pos floor
-
+ .exact Q75E614x0 base cur height pos floor
+ .exact Q75E614x1 base cur height pos floor
+ .exact Q75E614x2 base cur height pos floor
+ .exact Q75E614x3 base cur height pos floor
 def Q75E651 : EdgeRate70 :=⟨18,8000,-8010,-4853,7283,-9765,3236,10001,2428,592⟩
 private theorem Q75E651x0 (n:EdgeCore70 i v k r e w g a c x D h) (o:EdgeCase070 i v k r e w g a c x D h)
- (L:h=16) (d:0≤fund) (O:8*k-4*w-34-31*i≤fund):0≤Q75E651.value i v k r e g c x D+146*fund:=by
+ (L:h=16) (d:0<=fund) (O:8*k-4*w-34-31*i<=fund):0<=Q75E651.value i v k r e g c x D+146*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2]
  obtain ⟨M,p,T,q,K,f,m,W,s,E,N,Q,P⟩:=n
  obtain ⟨C,U,j,A,t,u,B,H,S,F⟩:=o
  have hg:¬0<g:=by clear * - C L;omega
- suffices ans:0≤(18)*k+(8000)*r+(-8010)*e+(-4853)*g+(7283)*i+(-9765)*v+(3236)*D+(10001)*0+(2428)*c+(592)*x+(146)*fund by
+ suffices ans:0<=(18)*k+(8000)*r+(-8010)*e+(-4853)*g+(7283)*i+(-9765)*v+(3236)*D+(10001)*0+(2428)*c+(592)*x+(146)*fund by
   simp only[EdgeRate70.value,Q75E651,if_neg hg]
   exact _qLB fun _J=>_c9 _E 17 _J ans
  by_contra! hn
  have G:1+(18)*k+(8000)*r+(-8010)*e+(-4853)*g+(7283)*i+(-9765)*v+(3236)*D+(10001)*0+(2428)*c+(592)*x+(146)*fund≤0:=by clear * - hn;omega
  obtain j|j:=j
- ·obtain F|F|F:=F
-  ·obtain b|b:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 b P.2 K f
-   ·obtain S|S|S:=S
-    ·exact _c9 _E 18 G L d N C.2 j T S F K m W E
-    ·exact _c9 _E 19 G O L b M N P.1 C.2 U T S F K E
-    ·obtain A|A:=A
-     ·obtain B|B|B|B:=B
-      ·exact _c9 _E 20 G d M N C.2 A B S.1 F K W E
-      ·exact _c9 _E 21 G b d M N P.1 C.2 A B S.1 F W E
-      ·exact _c9 _E 22 G b d N P.1 C.2 B T S.2 F K W E
-      ·exact _c9 _E 23 G b d M N P.1 C.2 A B S.1 F W E
-     ·obtain l|l:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 l P.2 A.1 K
-      ·exact _c9 _E 24 G l d M N P.1 C.2 A.1 A.2 T S.1 F E
-  ·exact _c9 _E 25 G L d N Q C.2 j T F K m W E
-  ·obtain H|H|H|H:=H
-   ·obtain A|A:=A
-    ·exact _c9 _E 26 G O L M N C.2 U A H F K f E
-    ·exact _c9 _E 27 G O L M N C.2 A.1 A.2 T H F K E
-   ·exact _c3 _E 27 L H F
-   ·obtain V|V:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 V P.2 K f
-    ·obtain A|A:=A
-     ·obtain B|B|B|B:=B
-      ·exact _c9 _E 28 G O L M N Q C.2 U A B H K E
-      ·exact _c9 _E 29 G O L V M N Q P.1 C.2 U A B H E
-      ·exact _c9 _E 30 G O L N Q C.2 U A B T H K E
-      ·exact _c9 _E 31 G O L V M N Q P.1 C.2 U A B H E
-     ·exact _c10 _E 0 G O L M N Q C.2 A.1 A.2 T H K E
-   ·obtain V|V:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 V P.2 K f
-    ·obtain A|A:=A
-     ·obtain B|B|B|B:=B
-      ·exact _c10 _E 1 G O L M Q C.2 U A B H F K E
-      ·exact _c10 _E 2 G O L V M Q P.1 C.2 U A B H F E
-      ·exact _c10 _E 3 G O L Q C.2 U A B T H F K E
-      ·exact _c10 _E 4 G O L V M Q P.1 C.2 U A B H F E
-     ·exact _c10 _E 5 G O L M Q C.2 A.1 A.2 T H F K E
- ·obtain F|F|F:=F
-  ·obtain b|b:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 b P.2 K f
-   ·obtain S|S|S:=S
-    ·exact _c10 _E 6 G O L M N C.2 j T S F K W E
-    ·exact _c9 _E 19 G O L b M N P.1 C.2 U T S F K E
-    ·obtain A|A:=A
-     ·obtain B|B|B|B:=B
-      ·exact _c9 _E 20 G d M N C.2 A B S.1 F K W E
-      ·exact _c9 _E 21 G b d M N P.1 C.2 A B S.1 F W E
-      ·exact _c9 _E 22 G b d N P.1 C.2 B T S.2 F K W E
-      ·exact _c9 _E 23 G b d M N P.1 C.2 A B S.1 F W E
-     ·obtain l|l:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 l P.2 A.1 K
-      ·exact _c9 _E 24 G l d M N P.1 C.2 A.1 A.2 T S.1 F E
-  ·exact _c10 _E 7 G O L M N Q C.2 j T F K W E
-  ·obtain H|H|H|H:=H
-   ·obtain A|A:=A
-    ·exact _c9 _E 26 G O L M N C.2 U A H F K f E
-    ·exact _c9 _E 27 G O L M N C.2 A.1 A.2 T H F K E
-   ·exact _c3 _E 27 L H F
-   ·obtain V|V:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 V P.2 K f
-    ·obtain A|A:=A
-     ·obtain B|B|B|B:=B
-      ·exact _c9 _E 28 G O L M N Q C.2 U A B H K E
-      ·exact _c9 _E 29 G O L V M N Q P.1 C.2 U A B H E
-      ·exact _c9 _E 30 G O L N Q C.2 U A B T H K E
-      ·exact _c9 _E 31 G O L V M N Q P.1 C.2 U A B H E
-     ·exact _c10 _E 0 G O L M N Q C.2 A.1 A.2 T H K E
-   ·obtain V|V:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 V P.2 K f
-    ·obtain A|A:=A
-     ·obtain B|B|B|B:=B
-      ·exact _c10 _E 1 G O L M Q C.2 U A B H F K E
-      ·exact _c10 _E 2 G O L V M Q P.1 C.2 U A B H F E
-      ·exact _c10 _E 3 G O L Q C.2 U A B T H F K E
-      ·exact _c10 _E 4 G O L V M Q P.1 C.2 U A B H F E
-     ·exact _c10 _E 5 G O L M Q C.2 A.1 A.2 T H F K E
+ .obtain F|F|F:=F
+  .obtain b|b:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 b P.2 K f
+   .obtain S|S|S:=S
+    .exact _c9 _E 18 G L d N C.2 j T S F K m W E
+    .exact _c9 _E 19 G O L b M N P.1 C.2 U T S F K E
+    .obtain A|A:=A
+     .obtain B|B|B|B:=B
+      .exact _c9 _E 20 G d M N C.2 A B S.1 F K W E
+      .exact _c9 _E 21 G b d M N P.1 C.2 A B S.1 F W E
+      .exact _c9 _E 22 G b d N P.1 C.2 B T S.2 F K W E
+      .exact _c9 _E 23 G b d M N P.1 C.2 A B S.1 F W E
+     .obtain l|l:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 l P.2 A.1 K
+      .exact _c9 _E 24 G l d M N P.1 C.2 A.1 A.2 T S.1 F E
+  .exact _c9 _E 25 G L d N Q C.2 j T F K m W E
+  .obtain H|H|H|H:=H
+   .obtain A|A:=A
+    .exact _c9 _E 26 G O L M N C.2 U A H F K f E
+    .exact _c9 _E 27 G O L M N C.2 A.1 A.2 T H F K E
+   .exact _c3 _E 27 L H F
+   .obtain V|V:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 V P.2 K f
+    .obtain A|A:=A
+     .obtain B|B|B|B:=B
+      .exact _c9 _E 28 G O L M N Q C.2 U A B H K E
+      .exact _c9 _E 29 G O L V M N Q P.1 C.2 U A B H E
+      .exact _c9 _E 30 G O L N Q C.2 U A B T H K E
+      .exact _c9 _E 31 G O L V M N Q P.1 C.2 U A B H E
+     .exact _c10 _E 0 G O L M N Q C.2 A.1 A.2 T H K E
+   .obtain V|V:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 V P.2 K f
+    .obtain A|A:=A
+     .obtain B|B|B|B:=B
+      .exact _c10 _E 1 G O L M Q C.2 U A B H F K E
+      .exact _c10 _E 2 G O L V M Q P.1 C.2 U A B H F E
+      .exact _c10 _E 3 G O L Q C.2 U A B T H F K E
+      .exact _c10 _E 4 G O L V M Q P.1 C.2 U A B H F E
+     .exact _c10 _E 5 G O L M Q C.2 A.1 A.2 T H F K E
+ .obtain F|F|F:=F
+  .obtain b|b:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 b P.2 K f
+   .obtain S|S|S:=S
+    .exact _c10 _E 6 G O L M N C.2 j T S F K W E
+    .exact _c9 _E 19 G O L b M N P.1 C.2 U T S F K E
+    .obtain A|A:=A
+     .obtain B|B|B|B:=B
+      .exact _c9 _E 20 G d M N C.2 A B S.1 F K W E
+      .exact _c9 _E 21 G b d M N P.1 C.2 A B S.1 F W E
+      .exact _c9 _E 22 G b d N P.1 C.2 B T S.2 F K W E
+      .exact _c9 _E 23 G b d M N P.1 C.2 A B S.1 F W E
+     .obtain l|l:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 l P.2 A.1 K
+      .exact _c9 _E 24 G l d M N P.1 C.2 A.1 A.2 T S.1 F E
+  .exact _c10 _E 7 G O L M N Q C.2 j T F K W E
+  .obtain H|H|H|H:=H
+   .obtain A|A:=A
+    .exact _c9 _E 26 G O L M N C.2 U A H F K f E
+    .exact _c9 _E 27 G O L M N C.2 A.1 A.2 T H F K E
+   .exact _c3 _E 27 L H F
+   .obtain V|V:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 V P.2 K f
+    .obtain A|A:=A
+     .obtain B|B|B|B:=B
+      .exact _c9 _E 28 G O L M N Q C.2 U A B H K E
+      .exact _c9 _E 29 G O L V M N Q P.1 C.2 U A B H E
+      .exact _c9 _E 30 G O L N Q C.2 U A B T H K E
+      .exact _c9 _E 31 G O L V M N Q P.1 C.2 U A B H E
+     .exact _c10 _E 0 G O L M N Q C.2 A.1 A.2 T H K E
+   .obtain V|V:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 V P.2 K f
+    .obtain A|A:=A
+     .obtain B|B|B|B:=B
+      .exact _c10 _E 1 G O L M Q C.2 U A B H F K E
+      .exact _c10 _E 2 G O L V M Q P.1 C.2 U A B H F E
+      .exact _c10 _E 3 G O L Q C.2 U A B T H F K E
+      .exact _c10 _E 4 G O L V M Q P.1 C.2 U A B H F E
+     .exact _c10 _E 5 G O L M Q C.2 A.1 A.2 T H F K E
 private theorem Q75E651x1 (C:EdgeCore70 i v k r e w g a c x D h) (E:EdgeCase170 i v k r e w g a c x D h)
- (A:h=16) (T:0≤fund) (F:8*k-4*w-34-31*i≤fund):0≤Q75E651.value i v k r e g c x D+146*fund:=by
+ (A:h=16) (T:0<=fund) (F:8*k-4*w-34-31*i<=fund):0<=Q75E651.value i v k r e g c x D+146*fund:=by
  obtain ⟨G,U,H,V,W,b,K,L,d,M,N,O,f⟩:=C
  obtain ⟨B,P,j,l,m,n,o,p,q,s,t,Q,u,y,z,Ua⟩:=E
  have hg:0<g:=by clear * - B A;omega
- suffices ans:0≤(18)*k+(8000)*r+(-8010)*e+(-4853)*g+(7283)*i+(-9765)*v+(3236)*D+(10001)*e+(2428)*c+(592)*x+(146)*fund by
+ suffices ans:0<=(18)*k+(8000)*r+(-8010)*e+(-4853)*g+(7283)*i+(-9765)*v+(3236)*D+(10001)*e+(2428)*c+(592)*x+(146)*fund by
   simp only[EdgeRate70.value,Q75E651,if_pos hg]
   exact _qLB fun _J=>_c10 [r,e,g,k,v,i,x,c,D,0,0,fund] 8 _J ans
  by_contra! hn
  have S:1+(18)*k+(8000)*r+(-8010)*e+(-4853)*g+(7283)*i+(-9765)*v+(3236)*D+(10001)*e+(2428)*c+(592)*x+(146)*fund≤0:=by clear * - hn;omega
  exact _c10 [r,e,g,k,v,i,x,c,D,w,h,fund] 9 S F A G N O B P H Q K L M
 private theorem Q75E651x2 (d:EdgeCore70 i v k r e w g a c x D h) (f:EdgeCase270 i v k r e w g a c x D h)
- (B:h=16) (N:0≤fund) (V:8*k-4*w-34-31*i≤fund):0≤Q75E651.value i v k r e g c x D+146*fund:=by
+ (B:h=16) (N:0<=fund) (V:8*k-4*w-34-31*i<=fund):0<=Q75E651.value i v k r e g c x D+146*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,0,a]
  obtain ⟨O,m,Q,n,j,T,o,E,l,b,F,p,q⟩:=d
  obtain ⟨W,G,H,S,A,s,t,u,y,z,Ua,K,P,U,C,Ub,Uc,M⟩:=f
  have hg:0<g:=by clear * - W B;omega
- suffices ans:0≤(18)*k+(8000)*r+(-8010)*e+(-4853)*g+(7283)*i+(-9765)*v+(3236)*D+(10001)*e+(2428)*c+(592)*x+(146)*fund by
+ suffices ans:0<=(18)*k+(8000)*r+(-8010)*e+(-4853)*g+(7283)*i+(-9765)*v+(3236)*D+(10001)*e+(2428)*c+(592)*x+(146)*fund by
   simp only[EdgeRate70.value,Q75E651,if_pos hg]
   exact _qLB fun _J=>_c10 _E 8 _J ans
  by_contra! hn
  have L:1+(18)*k+(8000)*r+(-8010)*e+(-4853)*g+(7283)*i+(-9765)*v+(3236)*D+(10001)*e+(2428)*c+(592)*x+(146)*fund≤0:=by clear * - hn;omega
  obtain M|M|M|M:=M
- ·obtain A|A|A:=A
-  ·obtain U|U:=U
-   ·obtain C|C:=C
-    ·exact _c10 _E 10 L B N O F G S A K.1 P C T E
-    ·exact _c10 _E 11 L B N O F G S A Q K.1 U C E
-   ·exact _c10 _E 12 L V B N F G S A Q K.1 P U E
-  ·exact _c4 _E 10 B A M
-  ·exact _c10 _E 13 L V B O F G A Q K.1 P M T E
- ·obtain C|C:=C
-  ·obtain H|H:=H
-   ·obtain A|A|A:=A
-    ·exact _c10 _E 10 L B N O F G S A K.1 P C T E
-    ·exact _c4 _E 12 B H A
-    ·exact _c10 _E 14 L B N O F G H A K.1 P C T E
-   ·exact _c10 _E 15 L B N O F G H S K.1 C M T E
-  ·obtain H|H:=H
-   ·obtain A|A|A:=A
-    ·exact _c10 _E 16 L B N O F G S A Q K.1 P C E
-    ·exact _c4 _E 12 B H A
-    ·exact _c10 _E 17 L V B O F G H A Q K.1 P C E
-   ·exact _c10 _E 18 L B N O F G H S K.1 C M j E
- ·exact _c10 _E 19 L V B N F W G Q K.2 P M E l b
- ·exact _c10 _E 20 L B N O F W G Q K.1 P M E b
+ .obtain A|A|A:=A
+  .obtain U|U:=U
+   .obtain C|C:=C
+    .exact _c10 _E 10 L B N O F G S A K.1 P C T E
+    .exact _c10 _E 11 L B N O F G S A Q K.1 U C E
+   .exact _c10 _E 12 L V B N F G S A Q K.1 P U E
+  .exact _c4 _E 10 B A M
+  .exact _c10 _E 13 L V B O F G A Q K.1 P M T E
+ .obtain C|C:=C
+  .obtain H|H:=H
+   .obtain A|A|A:=A
+    .exact _c10 _E 10 L B N O F G S A K.1 P C T E
+    .exact _c4 _E 12 B H A
+    .exact _c10 _E 14 L B N O F G H A K.1 P C T E
+   .exact _c10 _E 15 L B N O F G H S K.1 C M T E
+  .obtain H|H:=H
+   .obtain A|A|A:=A
+    .exact _c10 _E 16 L B N O F G S A Q K.1 P C E
+    .exact _c4 _E 12 B H A
+    .exact _c10 _E 17 L V B O F G H A Q K.1 P C E
+   .exact _c10 _E 18 L B N O F G H S K.1 C M j E
+ .exact _c10 _E 19 L V B N F W G Q K.2 P M E l b
+ .exact _c10 _E 20 L B N O F W G Q K.1 P M E b
 private theorem Q75E651x3 (q:EdgeCore70 i v k r e w g a c x D h) (s:EdgeCase370 i v k r e w g a c x D h)
- (B:h=16) (K:0≤fund) (l:8*k-4*w-34-31*i≤fund):0≤Q75E651.value i v k r e g c x D+146*fund:=by
+ (B:h=16) (K:0<=fund) (l:8*k-4*w-34-31*i<=fund):0<=Q75E651.value i v k r e g c x D+146*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
  obtain ⟨U,o,O,p,m,t,u,C,F,V,G,M,N⟩:=q
  obtain ⟨P,b,W,Q,y,A,z,Ua,Ub,Uc,L,E,d,n,S⟩:=s
  have hg:0<g:=by clear * - P B;omega
- suffices ans:0≤(18)*k+(8000)*r+(-8010)*e+(-4853)*g+(7283)*i+(-9765)*v+(3236)*D+(10001)*e+(2428)*c+(592)*x+(146)*fund by
+ suffices ans:0<=(18)*k+(8000)*r+(-8010)*e+(-4853)*g+(7283)*i+(-9765)*v+(3236)*D+(10001)*e+(2428)*c+(592)*x+(146)*fund by
   simp only[EdgeRate70.value,Q75E651,if_pos hg]
   exact _qLB fun _J=>_c10 _E 8 _J ans
  by_contra! hn
  have H:1+(18)*k+(8000)*r+(-8010)*e+(-4853)*g+(7283)*i+(-9765)*v+(3236)*D+(10001)*e+(2428)*c+(592)*x+(146)*fund≤0:=by clear * - hn;omega
  obtain A|A|A|A:=A
- ·exact _c10 _E 21 H B K U G M b Q A E.1 d n C F
- ·exact _c10 _E 22 H B K U G P A E.1 d n p C F V
- ·obtain T|T:=lt_or_ge ((r-e)/2) 23
-  ·obtain f|f:=lt_or_ge e 1
-   ·exact _c4 _E 21 B T f o N.2 P A O E.1 C F
-   ·obtain j|j:=lt_or_ge ((r-e)/2) 22
-    ·exact _c6 _E 5 B j o N.2 P A O E.1 m C F
-    ·obtain L|L|L|L:=L
-     ·exact _c10 _E 23 H B T K G M N.2 Q A O L E.1 m C F
-     ·exact _c10 _E 24 H f j K U G N.1 b L E.1 d C F V
-     ·exact _c10 _E 25 H l B K G M P b O L E.1 C F V
-     ·obtain S|S:=S
-      ·obtain W|W:=W
-       ·exact _c10 _E 26 H l B T K G M N.2 W Q A E.1 S C F
-       ·exact _c10 _E 27 H B f j K U G M N.1 W Q L S C
-      ·exact _c10 _E 28 H B T K G M N.2 P A O E.1 S.1 m C V
-  ·exact _c10 _E 29 H B T K U G M N.1 b Q A O E.1 C F
- ·exact _c10 _E 30 H l B G M Q A O E.1 d n p F V
+ .exact _c10 _E 21 H B K U G M b Q A E.1 d n C F
+ .exact _c10 _E 22 H B K U G P A E.1 d n p C F V
+ .obtain T|T:=lt_or_ge ((r-e)/2) 23
+  .obtain f|f:=lt_or_ge e 1
+   .exact _c4 _E 21 B T f o N.2 P A O E.1 C F
+   .obtain j|j:=lt_or_ge ((r-e)/2) 22
+    .exact _c6 _E 5 B j o N.2 P A O E.1 m C F
+    .obtain L|L|L|L:=L
+     .exact _c10 _E 23 H B T K G M N.2 Q A O L E.1 m C F
+     .exact _c10 _E 24 H f j K U G N.1 b L E.1 d C F V
+     .exact _c10 _E 25 H l B K G M P b O L E.1 C F V
+     .obtain S|S:=S
+      .obtain W|W:=W
+       .exact _c10 _E 26 H l B T K G M N.2 W Q A E.1 S C F
+       .exact _c10 _E 27 H B f j K U G M N.1 W Q L S C
+      .exact _c10 _E 28 H B T K G M N.2 P A O E.1 S.1 m C V
+  .exact _c10 _E 29 H B T K U G M N.1 b Q A O E.1 C F
+ .exact _c10 _E 30 H l B G M Q A O E.1 d n p F V
 theorem Q75E651good (height:h=16):Q75E651.Good72 146 h:=by
  refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts fund pos floor
  rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact Q75E651x0 base cur height pos floor
- ·exact Q75E651x1 base cur height pos floor
- ·exact Q75E651x2 base cur height pos floor
- ·exact Q75E651x3 base cur height pos floor
-
+ .exact Q75E651x0 base cur height pos floor
+ .exact Q75E651x1 base cur height pos floor
+ .exact Q75E651x2 base cur height pos floor
+ .exact Q75E651x3 base cur height pos floor
 def Q75E210 : EdgeRate70 :=⟨1,8229,-8226,-4957,8959,-9999,3305,10001,2480,577⟩
 private theorem Q75E210x0 (m:EdgeCore70 i v k r e w g a c x D h) (n:EdgeCase070 i v k r e w g a c x D h)
- (G:h=32) (f:0≤fund) (Q:8*k-4*w-34-31*i≤fund):0≤Q75E210.value i v k r e g c x D+144*fund:=by
+ (G:h=32) (f:0<=fund) (Q:8*k-4*w-34-31*i<=fund):0<=Q75E210.value i v k r e g c x D+144*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2]
  obtain ⟨M,o,T,p,H,j,l,b,q,C,O,V,P⟩:=m
  obtain ⟨B,W,U,A,s,t,L,N,S,E⟩:=n
  have hg:¬0<g:=by clear * - B G;omega
- suffices ans:0≤(1)*k+(8229)*r+(-8226)*e+(-4957)*g+(8959)*i+(-9999)*v+(3305)*D+(10001)*0+(2480)*c+(577)*x+(144)*fund by
+ suffices ans:0<=(1)*k+(8229)*r+(-8226)*e+(-4957)*g+(8959)*i+(-9999)*v+(3305)*D+(10001)*0+(2480)*c+(577)*x+(144)*fund by
   simp only[EdgeRate70.value,Q75E210,if_neg hg]
   exact _qLB fun _J=>_c10 _E 31 _J ans
  by_contra! hn
  have F:1+(1)*k+(8229)*r+(-8226)*e+(-4957)*g+(8959)*i+(-9999)*v+(3305)*D+(10001)*0+(2480)*c+(577)*x+(144)*fund≤0:=by clear * - hn;omega
  obtain E|E|E:=E
- ·obtain U|U:=U
-  ·obtain K|K:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 K P.2 H j
-   ·obtain S|S|S:=S
-    ·exact _c11 _E 0 F G f O B.2 U T S E H l b C
-    ·exact _c11 _E 1 F Q G K M O P.1 B.2 W T S E H C
-    ·obtain A|A:=A
-     ·exact _c11 _E 2 F K f M O P.1 B.2 W U A E b C
-     ·obtain d|d:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 d P.2 A.1 H
-      ·exact _c11 _E 3 F d f M O P.1 B.2 U T S.2 E b C
-  ·obtain K|K:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 K P.2 H j
-   ·obtain S|S|S:=S
-    ·exact _c11 _E 4 F Q G M O B.2 U T S E H b C
-    ·exact _c11 _E 1 F Q G K M O P.1 B.2 W T S E H C
-    ·obtain A|A:=A
-     ·exact _c11 _E 5 F K f M O P.1 B.2 U A E j b C
-     ·obtain d|d:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 d P.2 A.1 H
-      ·exact _c11 _E 6 F d f M O P.1 B.2 A.1 A.2 T S.1 E C
- ·obtain U|U:=U
-  ·exact _c11 _E 7 F G f O V B.2 U T E H l b C
-  ·exact _c11 _E 8 F Q G M O V B.2 U T E H b C
- ·obtain N|N|N|N:=N
-  ·exact _c11 _E 9 F Q G M O B.2 W T N E H j C
-  ·exact _c11 _E 10 G N E
-  ·obtain K|K:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 K P.2 H j
-   ·obtain A|A:=A
-    ·obtain L|L|L|L:=L
-     ·exact _c11 _E 11 F Q G M O V B.2 W A L N H C
-     ·exact _c11 _E 12 F Q G K M O V P.1 B.2 W A L N C
-     ·exact _c11 _E 13 F Q G O V B.2 W A L T N H C
-     ·exact _c11 _E 14 F Q G K M O V P.1 B.2 W A L N C
-    ·exact _c11 _E 15 F Q G M O V B.2 A.1 A.2 T N H C
-  ·obtain K|K:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 K P.2 H j
-   ·obtain A|A:=A
-    ·obtain L|L|L|L:=L
-     ·exact _c11 _E 16 F Q G M V B.2 W A L N E H C
-     ·exact _c11 _E 17 F Q G K M V P.1 B.2 W A L N E C
-     ·exact _c11 _E 18 F Q G V B.2 W A L T N E H C
-     ·exact _c11 _E 19 F Q G K M V P.1 B.2 W A L N E C
-    ·exact _c11 _E 20 F Q G M V B.2 A.1 A.2 T N E H C
+ .obtain U|U:=U
+  .obtain K|K:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 K P.2 H j
+   .obtain S|S|S:=S
+    .exact _c11 _E 0 F G f O B.2 U T S E H l b C
+    .exact _c11 _E 1 F Q G K M O P.1 B.2 W T S E H C
+    .obtain A|A:=A
+     .exact _c11 _E 2 F K f M O P.1 B.2 W U A E b C
+     .obtain d|d:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 d P.2 A.1 H
+      .exact _c11 _E 3 F d f M O P.1 B.2 U T S.2 E b C
+  .obtain K|K:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 K P.2 H j
+   .obtain S|S|S:=S
+    .exact _c11 _E 4 F Q G M O B.2 U T S E H b C
+    .exact _c11 _E 1 F Q G K M O P.1 B.2 W T S E H C
+    .obtain A|A:=A
+     .exact _c11 _E 5 F K f M O P.1 B.2 U A E j b C
+     .obtain d|d:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 d P.2 A.1 H
+      .exact _c11 _E 6 F d f M O P.1 B.2 A.1 A.2 T S.1 E C
+ .obtain U|U:=U
+  .exact _c11 _E 7 F G f O V B.2 U T E H l b C
+  .exact _c11 _E 8 F Q G M O V B.2 U T E H b C
+ .obtain N|N|N|N:=N
+  .exact _c11 _E 9 F Q G M O B.2 W T N E H j C
+  .exact _c11 _E 10 G N E
+  .obtain K|K:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 K P.2 H j
+   .obtain A|A:=A
+    .obtain L|L|L|L:=L
+     .exact _c11 _E 11 F Q G M O V B.2 W A L N H C
+     .exact _c11 _E 12 F Q G K M O V P.1 B.2 W A L N C
+     .exact _c11 _E 13 F Q G O V B.2 W A L T N H C
+     .exact _c11 _E 14 F Q G K M O V P.1 B.2 W A L N C
+    .exact _c11 _E 15 F Q G M O V B.2 A.1 A.2 T N H C
+  .obtain K|K:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 K P.2 H j
+   .obtain A|A:=A
+    .obtain L|L|L|L:=L
+     .exact _c11 _E 16 F Q G M V B.2 W A L N E H C
+     .exact _c11 _E 17 F Q G K M V P.1 B.2 W A L N E C
+     .exact _c11 _E 18 F Q G V B.2 W A L T N E H C
+     .exact _c11 _E 19 F Q G K M V P.1 B.2 W A L N E C
+    .exact _c11 _E 20 F Q G M V B.2 A.1 A.2 T N E H C
 private theorem Q75E210x1 (C:EdgeCore70 i v k r e w g a c x D h) (E:EdgeCase170 i v k r e w g a c x D h)
- (A:h=32) (T:0≤fund) (F:8*k-4*w-34-31*i≤fund):0≤Q75E210.value i v k r e g c x D+144*fund:=by
+ (A:h=32) (T:0<=fund) (F:8*k-4*w-34-31*i<=fund):0<=Q75E210.value i v k r e g c x D+144*fund:=by
  obtain ⟨G,U,H,V,W,b,K,L,d,M,N,O,f⟩:=C
  obtain ⟨B,P,j,l,m,n,o,p,q,s,t,Q,u,y,z,Ua⟩:=E
  have hg:0<g:=by clear * - B A;omega
- suffices ans:0≤(1)*k+(8229)*r+(-8226)*e+(-4957)*g+(8959)*i+(-9999)*v+(3305)*D+(10001)*e+(2480)*c+(577)*x+(144)*fund by
+ suffices ans:0<=(1)*k+(8229)*r+(-8226)*e+(-4957)*g+(8959)*i+(-9999)*v+(3305)*D+(10001)*e+(2480)*c+(577)*x+(144)*fund by
   simp only[EdgeRate70.value,Q75E210,if_pos hg]
   exact _qLB fun _J=>_c11 [r,e,g,k,v,i,x,c,D,0,0,fund] 21 _J ans
  by_contra! hn
  have S:1+(1)*k+(8229)*r+(-8226)*e+(-4957)*g+(8959)*i+(-9999)*v+(3305)*D+(10001)*e+(2480)*c+(577)*x+(144)*fund≤0:=by clear * - hn;omega
  exact _c11 [r,e,g,k,v,i,x,c,D,w,h,fund] 22 S F A G N O B P H Q K L M
 private theorem Q75E210x2 (d:EdgeCore70 i v k r e w g a c x D h) (f:EdgeCase270 i v k r e w g a c x D h)
- (B:h=32) (P:0≤fund) (S:8*k-4*w-34-31*i≤fund):0≤Q75E210.value i v k r e g c x D+144*fund:=by
+ (B:h=32) (P:0<=fund) (S:8*k-4*w-34-31*i<=fund):0<=Q75E210.value i v k r e g c x D+144*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,0,a]
  obtain ⟨N,l,T,m,W,U,n,F,j,b,G,o,p⟩:=d
  obtain ⟨V,H,E,Q,A,q,s,t,u,y,z,K,O,Ua,C,Ub,Uc,L⟩:=f
  have hg:0<g:=by clear * - V B;omega
- suffices ans:0≤(1)*k+(8229)*r+(-8226)*e+(-4957)*g+(8959)*i+(-9999)*v+(3305)*D+(10001)*e+(2480)*c+(577)*x+(144)*fund by
+ suffices ans:0<=(1)*k+(8229)*r+(-8226)*e+(-4957)*g+(8959)*i+(-9999)*v+(3305)*D+(10001)*e+(2480)*c+(577)*x+(144)*fund by
   simp only[EdgeRate70.value,Q75E210,if_pos hg]
   exact _qLB fun _J=>_c11 _E 21 _J ans
  by_contra! hn
  have M:1+(1)*k+(8229)*r+(-8226)*e+(-4957)*g+(8959)*i+(-9999)*v+(3305)*D+(10001)*e+(2480)*c+(577)*x+(144)*fund≤0:=by clear * - hn;omega
  obtain L|L|L|L:=L
- ·obtain A|A|A:=A
-  ·obtain C|C:=C
-   ·exact _c11 _E 23 M B P N G H Q A K.1 O C U F
-   ·exact _c11 _E 24 M B P N G H Q A K.1 O C W F
-  ·exact _c11 _E 25 B A L
-  ·exact _c11 _E 26 M S B N G H A T K.1 O L U F
- ·obtain C|C:=C
-  ·obtain E|E:=E
-   ·obtain A|A|A:=A
-    ·exact _c11 _E 23 M B P N G H Q A K.1 O C U F
-    ·exact _c11 _E 27 B E A
-    ·exact _c11 _E 28 M S B P G H E A K.1 O C U F
-   ·exact _c11 _E 29 M B P N G H E Q K.1 C L U F
-  ·obtain E|E:=E
-   ·obtain A|A|A:=A
-    ·exact _c11 _E 30 M B P N G H Q A T K.1 O C F
-    ·exact _c11 _E 27 B E A
-    ·exact _c11 _E 31 M S B N G H E A T K.1 O C F
-   ·exact _c12 _E 0 M B P N G H E Q K.1 C L W F
- ·exact _c12 _E 1 M S B P G V H T K.2 O L F j b
- ·exact _c12 _E 2 M S B N G V H T K.1 O L F b
+ .obtain A|A|A:=A
+  .obtain C|C:=C
+   .exact _c11 _E 23 M B P N G H Q A K.1 O C U F
+   .exact _c11 _E 24 M B P N G H Q A K.1 O C W F
+  .exact _c11 _E 25 B A L
+  .exact _c11 _E 26 M S B N G H A T K.1 O L U F
+ .obtain C|C:=C
+  .obtain E|E:=E
+   .obtain A|A|A:=A
+    .exact _c11 _E 23 M B P N G H Q A K.1 O C U F
+    .exact _c11 _E 27 B E A
+    .exact _c11 _E 28 M S B P G H E A K.1 O C U F
+   .exact _c11 _E 29 M B P N G H E Q K.1 C L U F
+  .obtain E|E:=E
+   .obtain A|A|A:=A
+    .exact _c11 _E 30 M B P N G H Q A T K.1 O C F
+    .exact _c11 _E 27 B E A
+    .exact _c11 _E 31 M S B N G H E A T K.1 O C F
+   .exact _c12 _E 0 M B P N G H E Q K.1 C L W F
+ .exact _c12 _E 1 M S B P G V H T K.2 O L F j b
+ .exact _c12 _E 2 M S B N G V H T K.1 O L F b
 private theorem Q75E210x3 (l:EdgeCore70 i v k r e w g a c x D h) (m:EdgeCase370 i v k r e w g a c x D h)
- (B:h=32) (G:0≤fund) (S:8*k-4*w-34-31*i≤fund):0≤Q75E210.value i v k r e g c x D+144*fund:=by
+ (B:h=32) (G:0<=fund) (S:8*k-4*w-34-31*i<=fund):0<=Q75E210.value i v k r e g c x D+144*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
  obtain ⟨T,n,U,V,o,p,q,H,K,O,C,M,f⟩:=l
  obtain ⟨W,N,P,Q,s,A,t,u,y,z,E,L,b,j,Ua⟩:=m
  have hg:0<g:=by clear * - W B;omega
- suffices ans:0≤(1)*k+(8229)*r+(-8226)*e+(-4957)*g+(8959)*i+(-9999)*v+(3305)*D+(10001)*e+(2480)*c+(577)*x+(144)*fund by
+ suffices ans:0<=(1)*k+(8229)*r+(-8226)*e+(-4957)*g+(8959)*i+(-9999)*v+(3305)*D+(10001)*e+(2480)*c+(577)*x+(144)*fund by
   simp only[EdgeRate70.value,Q75E210,if_pos hg]
   exact _qLB fun _J=>_c11 _E 21 _J ans
  by_contra! hn
  have F:1+(1)*k+(8229)*r+(-8226)*e+(-4957)*g+(8959)*i+(-9999)*v+(3305)*D+(10001)*e+(2480)*c+(577)*x+(144)*fund≤0:=by clear * - hn;omega
  obtain A|A|A|A:=A
- ·exact _c12 _E 3 F B G T C M N Q A L.1 b j H K
- ·exact _c12 _E 4 F B G T C W A L.1 b j V H K O
- ·obtain d|d:=lt_or_ge ((r-e)/2) 45
-  ·exact _c12 _E 5 F B d G n C M f.2 W A L.1 o H K O
-  ·obtain E|E|E|E:=E
-   ·exact _c12 _E 6 F S B G C M N Q A U E L.1 H K
-   ·exact _c12 _E 7 F d G T C f.1 N E L.1 b V H K O
-   ·exact _c12 _E 8 F S B G C M W N U E L.1 H K O
-   ·obtain P|P:=P
-    ·exact _c12 _E 9 F S B G C M N P Q A U L.1 H K
-    ·exact _c12 _E 10 F B d G T C M f.1 N P Q E V H
- ·exact _c12 _E 11 F S B C M Q A U L.1 b j V K O
+ .exact _c12 _E 3 F B G T C M N Q A L.1 b j H K
+ .exact _c12 _E 4 F B G T C W A L.1 b j V H K O
+ .obtain d|d:=lt_or_ge ((r-e)/2) 45
+  .exact _c12 _E 5 F B d G n C M f.2 W A L.1 o H K O
+  .obtain E|E|E|E:=E
+   .exact _c12 _E 6 F S B G C M N Q A U E L.1 H K
+   .exact _c12 _E 7 F d G T C f.1 N E L.1 b V H K O
+   .exact _c12 _E 8 F S B G C M W N U E L.1 H K O
+   .obtain P|P:=P
+    .exact _c12 _E 9 F S B G C M N P Q A U L.1 H K
+    .exact _c12 _E 10 F B d G T C M f.1 N P Q E V H
+ .exact _c12 _E 11 F S B C M Q A U L.1 b j V K O
 theorem Q75E210good (height:h=32):Q75E210.Good72 144 h:=by
  refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts fund pos floor
  rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact Q75E210x0 base cur height pos floor
- ·exact Q75E210x1 base cur height pos floor
- ·exact Q75E210x2 base cur height pos floor
- ·exact Q75E210x3 base cur height pos floor
-
+ .exact Q75E210x0 base cur height pos floor
+ .exact Q75E210x1 base cur height pos floor
+ .exact Q75E210x2 base cur height pos floor
+ .exact Q75E210x3 base cur height pos floor
 def Q75E249 : EdgeRate70 :=⟨0,82344,-82344,-48957,97943,-100000,32638,0,24479,5692⟩
 private theorem Q75E249x0 (n:EdgeCore70 i v k r e w g a c x D h) (o:EdgeCase070 i v k r e w g a c x D h)
- (H:h=32) (f:0≤fund) (N:8*k-4*w-34-31*i≤fund):0≤Q75E249.value i v k r e g c x D+1423*fund:=by
+ (H:h=32) (f:0<=fund) (N:8*k-4*w-34-31*i<=fund):0<=Q75E249.value i v k r e g c x D+1423*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2]
  obtain ⟨L,p,P,q,K,j,m,l,s,E,O,Q,S⟩:=n
  obtain ⟨C,U,V,A,t,u,B,M,T,G⟩:=o
  have hg:¬0<g:=by clear * - C H;omega
- suffices ans:0≤(82344)*r+(-82344)*e+(-48957)*g+(97943)*i+(-100000)*v+(32638)*D+(24479)*c+(5692)*x+(1423)*fund by
+ suffices ans:0<=(82344)*r+(-82344)*e+(-48957)*g+(97943)*i+(-100000)*v+(32638)*D+(24479)*c+(5692)*x+(1423)*fund by
   simp only[EdgeRate70.value,Q75E249,if_neg hg]
   exact _qLB fun _J=>_c12 _E 12 _J ans
  by_contra! hn
  have F:1+(82344)*r+(-82344)*e+(-48957)*g+(97943)*i+(-100000)*v+(32638)*D+(24479)*c+(5692)*x+(1423)*fund≤0:=by clear * - hn;omega
  obtain G|G|G:=G
- ·obtain V|V:=V
-  ·obtain T|T|T:=T
-   ·exact _c12 _E 13 F H f O C.2 V P T G K m l E
-   ·exact _c12 _E 14 F N H L O C.2 U V P T G K E
-   ·obtain b|b:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 b S.2 K j
-    ·obtain A|A:=A
-     ·exact _c12 _E 15 F b f L O S.1 C.2 A G E
-     ·obtain d|d:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 d S.2 A.1 K
-      ·exact _c12 _E 16 F d f L O S.1 C.2 P G E
-  ·obtain T|T|T:=T
-   ·exact _c12 _E 17 F N H L O C.2 V P T G K l E
-   ·exact _c12 _E 18 F N H L O C.2 U P T G K j E
-   ·obtain b|b:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 b S.2 K j
-    ·obtain A|A:=A
-     ·exact _c12 _E 15 F b f L O S.1 C.2 A G E
-     ·obtain d|d:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 d S.2 A.1 K
-      ·exact _c12 _E 16 F d f L O S.1 C.2 P G E
- ·obtain V|V:=V
-  ·exact _c12 _E 19 F H f O Q C.2 V P G K m l E
-  ·exact _c12 _E 20 F N H L O Q C.2 V P G K l E
- ·obtain M|M|M|M:=M
-  ·exact _c12 _E 21 F N H L O C.2 U P M G K j E
-  ·exact _c11 _E 10 H M G
-  ·obtain W|W:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 W S.2 K j
-   ·obtain B|B|B|B:=B
-    ·obtain A|A:=A
-     ·exact _c12 _E 22 F N H L O Q C.2 U A B M K E
-     ·exact _c12 _E 23 F N H L O Q C.2 A.1 A.2 P M K E
-    ·obtain A|A:=A
-     ·exact _c12 _E 24 F N H W L O Q S.1 C.2 U A B M E
-     ·exact _c0 _E 20 A.1 B
-    ·obtain A|A:=A
-     ·exact _c12 _E 25 F N H O Q C.2 U A B P M K E
-     ·exact _c0 _E 22 A.2 B
-    ·obtain A|A:=A
-     ·exact _c12 _E 26 F N H W L O Q S.1 C.2 U A B M E
-     ·exact _c12 _E 23 F N H L O Q C.2 A.1 A.2 P M K E
-  ·obtain W|W:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 W S.2 K j
-   ·obtain B|B|B|B:=B
-    ·obtain A|A:=A
-     ·exact _c12 _E 27 F N H L Q C.2 U A B M G K E
-     ·exact _c12 _E 28 F N H L Q C.2 A.1 A.2 P M G K E
-    ·obtain A|A:=A
-     ·exact _c12 _E 29 F N H W L Q S.1 C.2 U A B M G E
-     ·exact _c0 _E 20 A.1 B
-    ·obtain A|A:=A
-     ·exact _c12 _E 30 F N H Q C.2 U A B P M G K E
-     ·exact _c0 _E 22 A.2 B
-    ·obtain A|A:=A
-     ·exact _c12 _E 31 F N H W L Q S.1 C.2 U A B M G E
-     ·exact _c12 _E 28 F N H L Q C.2 A.1 A.2 P M G K E
+ .obtain V|V:=V
+  .obtain T|T|T:=T
+   .exact _c12 _E 13 F H f O C.2 V P T G K m l E
+   .exact _c12 _E 14 F N H L O C.2 U V P T G K E
+   .obtain b|b:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 b S.2 K j
+    .obtain A|A:=A
+     .exact _c12 _E 15 F b f L O S.1 C.2 A G E
+     .obtain d|d:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 d S.2 A.1 K
+      .exact _c12 _E 16 F d f L O S.1 C.2 P G E
+  .obtain T|T|T:=T
+   .exact _c12 _E 17 F N H L O C.2 V P T G K l E
+   .exact _c12 _E 18 F N H L O C.2 U P T G K j E
+   .obtain b|b:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 b S.2 K j
+    .obtain A|A:=A
+     .exact _c12 _E 15 F b f L O S.1 C.2 A G E
+     .obtain d|d:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 d S.2 A.1 K
+      .exact _c12 _E 16 F d f L O S.1 C.2 P G E
+ .obtain V|V:=V
+  .exact _c12 _E 19 F H f O Q C.2 V P G K m l E
+  .exact _c12 _E 20 F N H L O Q C.2 V P G K l E
+ .obtain M|M|M|M:=M
+  .exact _c12 _E 21 F N H L O C.2 U P M G K j E
+  .exact _c11 _E 10 H M G
+  .obtain W|W:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 W S.2 K j
+   .obtain B|B|B|B:=B
+    .obtain A|A:=A
+     .exact _c12 _E 22 F N H L O Q C.2 U A B M K E
+     .exact _c12 _E 23 F N H L O Q C.2 A.1 A.2 P M K E
+    .obtain A|A:=A
+     .exact _c12 _E 24 F N H W L O Q S.1 C.2 U A B M E
+     .exact _c0 _E 20 A.1 B
+    .obtain A|A:=A
+     .exact _c12 _E 25 F N H O Q C.2 U A B P M K E
+     .exact _c0 _E 22 A.2 B
+    .obtain A|A:=A
+     .exact _c12 _E 26 F N H W L O Q S.1 C.2 U A B M E
+     .exact _c12 _E 23 F N H L O Q C.2 A.1 A.2 P M K E
+  .obtain W|W:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 W S.2 K j
+   .obtain B|B|B|B:=B
+    .obtain A|A:=A
+     .exact _c12 _E 27 F N H L Q C.2 U A B M G K E
+     .exact _c12 _E 28 F N H L Q C.2 A.1 A.2 P M G K E
+    .obtain A|A:=A
+     .exact _c12 _E 29 F N H W L Q S.1 C.2 U A B M G E
+     .exact _c0 _E 20 A.1 B
+    .obtain A|A:=A
+     .exact _c12 _E 30 F N H Q C.2 U A B P M G K E
+     .exact _c0 _E 22 A.2 B
+    .obtain A|A:=A
+     .exact _c12 _E 31 F N H W L Q S.1 C.2 U A B M G E
+     .exact _c12 _E 28 F N H L Q C.2 A.1 A.2 P M G K E
 private theorem Q75E249x1 (C:EdgeCore70 i v k r e w g a c x D h) (E:EdgeCase170 i v k r e w g a c x D h)
- (A:h=32) (S:0≤fund) (F:8*k-4*w-34-31*i≤fund):0≤Q75E249.value i v k r e g c x D+1423*fund:=by
+ (A:h=32) (S:0<=fund) (F:8*k-4*w-34-31*i<=fund):0<=Q75E249.value i v k r e g c x D+1423*fund:=by
  obtain ⟨G,T,H,U,K,V,W,L,b,M,N,O,d⟩:=C
  obtain ⟨B,f,j,l,m,n,o,p,q,s,t,P,u,y,z,Ua⟩:=E
  have hg:0<g:=by clear * - B A;omega
- suffices ans:0≤(82344)*r+(-82344)*e+(-48957)*g+(97943)*i+(-100000)*v+(32638)*D+(24479)*c+(5692)*x+(1423)*fund by
+ suffices ans:0<=(82344)*r+(-82344)*e+(-48957)*g+(97943)*i+(-100000)*v+(32638)*D+(24479)*c+(5692)*x+(1423)*fund by
   simp only[EdgeRate70.value,Q75E249,if_pos hg]
   exact _qLB fun _J=>_c13 [r,e,g,k,v,i,x,c,D,0,0,fund] 0 _J ans
  by_contra! hn
  have Q:1+(82344)*r+(-82344)*e+(-48957)*g+(97943)*i+(-100000)*v+(32638)*D+(24479)*c+(5692)*x+(1423)*fund≤0:=by clear * - hn;omega
  exact _c13 [r,e,g,k,v,i,x,c,D,w,h,fund] 1 Q F A G N O B H P K L M
 private theorem Q75E249x2 (n:EdgeCore70 i v k r e w g a c x D h) (o:EdgeCase270 i v k r e w g a c x D h)
- (C:h=32) (Q:0≤fund) (S:8*k-4*w-34-31*i≤fund):0≤Q75E249.value i v k r e g c x D+1423*fund:=by
+ (C:h=32) (Q:0<=fund) (S:8*k-4*w-34-31*i<=fund):0<=Q75E249.value i v k r e g c x D+1423*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
  obtain ⟨K,s,U,t,E,W,u,T,p,m,F,y,N⟩:=n
  obtain ⟨f,V,L,O,A,z,Ua,Ub,Uc,Ud,Ue,q,P,B,G,Uf,Ug,M⟩:=o
  have hg:0<g:=by clear * - f C;omega
- suffices ans:0≤(82344)*r+(-82344)*e+(-48957)*g+(97943)*i+(-100000)*v+(32638)*D+(24479)*c+(5692)*x+(1423)*fund by
+ suffices ans:0<=(82344)*r+(-82344)*e+(-48957)*g+(97943)*i+(-100000)*v+(32638)*D+(24479)*c+(5692)*x+(1423)*fund by
   simp only[EdgeRate70.value,Q75E249,if_pos hg]
   exact _qLB fun _J=>_c13 _E 0 _J ans
  by_contra! hn
  have H:1+(82344)*r+(-82344)*e+(-48957)*g+(97943)*i+(-100000)*v+(32638)*D+(24479)*c+(5692)*x+(1423)*fund≤0:=by clear * - hn;omega
  obtain M|M|M|M:=M
- ·obtain A|A|A:=A
-  ·obtain j|j:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 j N.2 E W
-   ·obtain G|G:=G
-    ·obtain B|B:=B
-     ·exact _c13 _E 2 H C j Q K F N.1 O A B G
-     ·exact _c13 _E 3 H C Q K F O A P B G E
-    ·obtain B|B:=B
-     ·obtain l|l:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 l N.2 G E
-      ·exact _c13 _E 4 H C l Q K F N.1 O A U B
-     ·exact _c13 _E 5 H S C K F O A U P B E T
-  ·exact _c11 _E 25 C A M
-  ·exact _c13 _E 6 H S C K F V A P M E W T
- ·obtain b|b:=lt_or_ge ((r-e)/2) 0
-  ·exact _c0 _E 1 b N.2 E W
-  ·obtain G|G:=G
-   ·obtain L|L:=L
-    ·obtain A|A|A:=A
-     ·obtain B|B:=B
-      ·exact _c13 _E 2 H C b Q K F N.1 O A B G
-      ·exact _c13 _E 3 H C Q K F O A P B G E
-     ·exact _c11 _E 27 C L A
-     ·exact _c13 _E 7 H S C K F L A P G E W T
-    ·exact _c13 _E 8 H b Q K F N.1 L O G M
-   ·obtain d|d:=lt_or_ge ((r-e)/2) 1
-    ·exact _c0 _E 4 d N.2 G E
-    ·obtain L|L:=L
-     ·obtain A|A|A:=A
-      ·obtain B|B:=B
-       ·exact _c13 _E 9 H C d Q K F N.1 V O A B E
-       ·exact _c13 _E 5 H S C K F O A U P B E T
-      ·exact _c11 _E 27 C L A
-      ·exact _c13 _E 10 H S C K F L A U P G E T
-     ·exact _c13 _E 11 H d Q K F N.1 V L O M E
- ·exact _c13 _E 12 H S C F f V U q.2 P M E T p m
- ·exact _c13 _E 13 H S C F f V U P M E T m
+ .obtain A|A|A:=A
+  .obtain j|j:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 j N.2 E W
+   .obtain G|G:=G
+    .obtain B|B:=B
+     .exact _c13 _E 2 H C j Q K F N.1 O A B G
+     .exact _c13 _E 3 H C Q K F O A P B G E
+    .obtain B|B:=B
+     .obtain l|l:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 l N.2 G E
+      .exact _c13 _E 4 H C l Q K F N.1 O A U B
+     .exact _c13 _E 5 H S C K F O A U P B E T
+  .exact _c11 _E 25 C A M
+  .exact _c13 _E 6 H S C K F V A P M E W T
+ .obtain b|b:=lt_or_ge ((r-e)/2) 0
+  .exact _c0 _E 1 b N.2 E W
+  .obtain G|G:=G
+   .obtain L|L:=L
+    .obtain A|A|A:=A
+     .obtain B|B:=B
+      .exact _c13 _E 2 H C b Q K F N.1 O A B G
+      .exact _c13 _E 3 H C Q K F O A P B G E
+     .exact _c11 _E 27 C L A
+     .exact _c13 _E 7 H S C K F L A P G E W T
+    .exact _c13 _E 8 H b Q K F N.1 L O G M
+   .obtain d|d:=lt_or_ge ((r-e)/2) 1
+    .exact _c0 _E 4 d N.2 G E
+    .obtain L|L:=L
+     .obtain A|A|A:=A
+      .obtain B|B:=B
+       .exact _c13 _E 9 H C d Q K F N.1 V O A B E
+       .exact _c13 _E 5 H S C K F O A U P B E T
+      .exact _c11 _E 27 C L A
+      .exact _c13 _E 10 H S C K F L A U P G E T
+     .exact _c13 _E 11 H d Q K F N.1 V L O M E
+ .exact _c13 _E 12 H S C F f V U q.2 P M E T p m
+ .exact _c13 _E 13 H S C F f V U P M E T m
 private theorem Q75E249x3 (f:EdgeCore70 i v k r e w g a c x D h) (j:EdgeCase370 i v k r e w g a c x D h)
- (B:h=32) (H:0≤fund) (W:8*k-4*w-34-31*i≤fund):0≤Q75E249.value i v k r e g c x D+1423*fund:=by
+ (B:h=32) (H:0<=fund) (W:8*k-4*w-34-31*i<=fund):0<=Q75E249.value i v k r e g c x D+1423*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
  obtain ⟨O,l,m,n,C,o,p,S,K,P,E,M,d⟩:=f
  obtain ⟨Q,q,s,T,t,A,u,y,z,Ua,L,F,U,V,N⟩:=j
  have hg:0<g:=by clear * - Q B;omega
- suffices ans:0≤(82344)*r+(-82344)*e+(-48957)*g+(97943)*i+(-100000)*v+(32638)*D+(24479)*c+(5692)*x+(1423)*fund by
+ suffices ans:0<=(82344)*r+(-82344)*e+(-48957)*g+(97943)*i+(-100000)*v+(32638)*D+(24479)*c+(5692)*x+(1423)*fund by
   simp only[EdgeRate70.value,Q75E249,if_pos hg]
   exact _qLB fun _J=>_c13 _E 0 _J ans
  by_contra! hn
  have G:1+(82344)*r+(-82344)*e+(-48957)*g+(97943)*i+(-100000)*v+(32638)*D+(24479)*c+(5692)*x+(1423)*fund≤0:=by clear * - hn;omega
  obtain A|A|A|A:=A
- ·exact _c13 _E 14 G B H O E M T A F.1 U V C K
- ·exact _c13 _E 15 G B H O E Q A F.1 U V C K P
- ·obtain N|N:=N
-  ·obtain L|L|L|L:=L
-   ·exact _c13 _E 16 G W B H E M T A L F.1 N C S K
-   ·exact _c13 _E 15 G B H O E Q L F.1 U V C K P
-   ·exact _c13 _E 17 G W B H E M Q L F.1 N C S K P
-   ·obtain b|b:=lt_or_ge ((r-e)/2) 45
-    ·exact _c13 _E 18 G B b H l E M d.2 Q A F.1 C S K P
-    ·exact _c13 _E 19 G B b H O E M d.1 T A F.1 N C S K
-  ·exact _c13 _E 20 G B H O E M Q A m F.1 N.1 C S P
- ·exact _c13 _E 21 G W B O E M T A F.1 U V C K P
+ .exact _c13 _E 14 G B H O E M T A F.1 U V C K
+ .exact _c13 _E 15 G B H O E Q A F.1 U V C K P
+ .obtain N|N:=N
+  .obtain L|L|L|L:=L
+   .exact _c13 _E 16 G W B H E M T A L F.1 N C S K
+   .exact _c13 _E 15 G B H O E Q L F.1 U V C K P
+   .exact _c13 _E 17 G W B H E M Q L F.1 N C S K P
+   .obtain b|b:=lt_or_ge ((r-e)/2) 45
+    .exact _c13 _E 18 G B b H l E M d.2 Q A F.1 C S K P
+    .exact _c13 _E 19 G B b H O E M d.1 T A F.1 N C S K
+  .exact _c13 _E 20 G B H O E M Q A m F.1 N.1 C S P
+ .exact _c13 _E 21 G W B O E M T A F.1 U V C K P
 theorem Q75E249good (height:h=32):Q75E249.Good72 1423 h:=by
  refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts fund pos floor
  rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact Q75E249x0 base cur height pos floor
- ·exact Q75E249x1 base cur height pos floor
- ·exact Q75E249x2 base cur height pos floor
- ·exact Q75E249x3 base cur height pos floor
-
+ .exact Q75E249x0 base cur height pos floor
+ .exact Q75E249x1 base cur height pos floor
+ .exact Q75E249x2 base cur height pos floor
+ .exact Q75E249x3 base cur height pos floor
 def Q75E290 : EdgeRate70 :=⟨1,8215,-8212,-4949,7502,-9999,3300,10001,2476,563⟩
 private theorem Q75E290x0 (m:EdgeCore70 i v k r e w g a c x D h) (n:EdgeCase070 i v k r e w g a c x D h)
- (H:h=64) (j:0≤fund) (S:8*k-4*w-34-31*i≤fund):0≤Q75E290.value i v k r e g c x D+141*fund:=by
+ (H:h=64) (j:0<=fund) (S:8*k-4*w-34-31*i<=fund):0<=Q75E290.value i v k r e g c x D+141*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2]
  obtain ⟨L,o,T,p,E,b,l,d,q,F,O,U,P⟩:=m
  obtain ⟨C,V,Q,A,s,t,W,M,N,B⟩:=n
  have hg:¬0<g:=by clear * - C H;omega
- suffices ans:0≤(1)*k+(8215)*r+(-8212)*e+(-4949)*g+(7502)*i+(-9999)*v+(3300)*D+(10001)*0+(2476)*c+(563)*x+(141)*fund by
+ suffices ans:0<=(1)*k+(8215)*r+(-8212)*e+(-4949)*g+(7502)*i+(-9999)*v+(3300)*D+(10001)*0+(2476)*c+(563)*x+(141)*fund by
   simp only[EdgeRate70.value,Q75E290,if_neg hg]
   exact _qLB fun _J=>_c13 _E 22 _J ans
  by_contra! hn
  have G:1+(1)*k+(8215)*r+(-8212)*e+(-4949)*g+(7502)*i+(-9999)*v+(3300)*D+(10001)*0+(2476)*c+(563)*x+(141)*fund≤0:=by clear * - hn;omega
  obtain B|B|B:=B
- ·obtain Q|Q:=Q
-  ·obtain K|K:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 K P.2 E b
-   ·obtain N|N|N:=N
-    ·exact _c13 _E 23 G H j O C.2 Q T N B E l d F
-    ·exact _c13 _E 24 G S H L O C.2 V T N B E b F
-    ·obtain A|A:=A
-     ·exact _c13 _E 25 G K j L O P.1 C.2 V Q A B d F
-     ·obtain f|f:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 f P.2 A.1 E
-      ·exact _c13 _E 26 G f j L O P.1 C.2 Q T N.2 B d F
-  ·obtain K|K:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 K P.2 E b
-   ·obtain N|N|N:=N
-    ·exact _c13 _E 27 G S H L O C.2 Q T N B E d F
-    ·exact _c13 _E 24 G S H L O C.2 V T N B E b F
-    ·obtain A|A:=A
-     ·exact _c13 _E 28 G K j L O P.1 C.2 Q A B b d F
-     ·obtain f|f:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 f P.2 A.1 E
-      ·exact _c13 _E 29 G f j L O P.1 C.2 A.1 A.2 T N.1 B F
- ·obtain Q|Q:=Q
-  ·exact _c13 _E 30 G H j O U C.2 Q T B E l d F
-  ·exact _c13 _E 31 G S H L O U C.2 Q T B E d F
- ·obtain M|M|M|M:=M
-  ·exact _c14 _E 0 G S H L O C.2 V T M B E b F
-  ·exact _c14 _E 1 H M B
-  ·obtain K|K:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 K P.2 E b
-   ·obtain A|A:=A
-    ·exact _c14 _E 2 G S H K L O U P.1 C.2 V A M E F
-    ·exact _c14 _E 3 G S H L O U C.2 A.1 A.2 T M E F
-  ·obtain K|K:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 K P.2 E b
-   ·obtain A|A:=A
-    ·obtain W|W|W|W:=W
-     ·exact _c14 _E 4 G S H L U C.2 V A W M B E F
-     ·exact _c14 _E 5 G S H K L U P.1 C.2 V A W M B F
-     ·exact _c14 _E 6 G S H U C.2 V A W T M B E F
-     ·exact _c14 _E 7 G S H K L U P.1 C.2 V A W M B F
-    ·exact _c14 _E 8 G S H L U C.2 A.1 A.2 T M B E F
+ .obtain Q|Q:=Q
+  .obtain K|K:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 K P.2 E b
+   .obtain N|N|N:=N
+    .exact _c13 _E 23 G H j O C.2 Q T N B E l d F
+    .exact _c13 _E 24 G S H L O C.2 V T N B E b F
+    .obtain A|A:=A
+     .exact _c13 _E 25 G K j L O P.1 C.2 V Q A B d F
+     .obtain f|f:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 f P.2 A.1 E
+      .exact _c13 _E 26 G f j L O P.1 C.2 Q T N.2 B d F
+  .obtain K|K:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 K P.2 E b
+   .obtain N|N|N:=N
+    .exact _c13 _E 27 G S H L O C.2 Q T N B E d F
+    .exact _c13 _E 24 G S H L O C.2 V T N B E b F
+    .obtain A|A:=A
+     .exact _c13 _E 28 G K j L O P.1 C.2 Q A B b d F
+     .obtain f|f:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 f P.2 A.1 E
+      .exact _c13 _E 29 G f j L O P.1 C.2 A.1 A.2 T N.1 B F
+ .obtain Q|Q:=Q
+  .exact _c13 _E 30 G H j O U C.2 Q T B E l d F
+  .exact _c13 _E 31 G S H L O U C.2 Q T B E d F
+ .obtain M|M|M|M:=M
+  .exact _c14 _E 0 G S H L O C.2 V T M B E b F
+  .exact _c14 _E 1 H M B
+  .obtain K|K:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 K P.2 E b
+   .obtain A|A:=A
+    .exact _c14 _E 2 G S H K L O U P.1 C.2 V A M E F
+    .exact _c14 _E 3 G S H L O U C.2 A.1 A.2 T M E F
+  .obtain K|K:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 K P.2 E b
+   .obtain A|A:=A
+    .obtain W|W|W|W:=W
+     .exact _c14 _E 4 G S H L U C.2 V A W M B E F
+     .exact _c14 _E 5 G S H K L U P.1 C.2 V A W M B F
+     .exact _c14 _E 6 G S H U C.2 V A W T M B E F
+     .exact _c14 _E 7 G S H K L U P.1 C.2 V A W M B F
+    .exact _c14 _E 8 G S H L U C.2 A.1 A.2 T M B E F
 private theorem Q75E290x1 (C:EdgeCore70 i v k r e w g a c x D h) (E:EdgeCase170 i v k r e w g a c x D h)
- (A:h=64) (T:0≤fund) (F:8*k-4*w-34-31*i≤fund):0≤Q75E290.value i v k r e g c x D+141*fund:=by
+ (A:h=64) (T:0<=fund) (F:8*k-4*w-34-31*i<=fund):0<=Q75E290.value i v k r e g c x D+141*fund:=by
  obtain ⟨G,U,H,V,W,b,K,L,d,M,N,O,f⟩:=C
  obtain ⟨B,P,j,l,m,n,o,p,q,s,t,Q,u,y,z,Ua⟩:=E
  have hg:0<g:=by clear * - B A;omega
- suffices ans:0≤(1)*k+(8215)*r+(-8212)*e+(-4949)*g+(7502)*i+(-9999)*v+(3300)*D+(10001)*e+(2476)*c+(563)*x+(141)*fund by
+ suffices ans:0<=(1)*k+(8215)*r+(-8212)*e+(-4949)*g+(7502)*i+(-9999)*v+(3300)*D+(10001)*e+(2476)*c+(563)*x+(141)*fund by
   simp only[EdgeRate70.value,Q75E290,if_pos hg]
   exact _qLB fun _J=>_c14 [r,e,g,k,v,i,x,c,D,0,0,fund] 9 _J ans
  by_contra! hn
  have S:1+(1)*k+(8215)*r+(-8212)*e+(-4949)*g+(7502)*i+(-9999)*v+(3300)*D+(10001)*e+(2476)*c+(563)*x+(141)*fund≤0:=by clear * - hn;omega
  exact _c14 [r,e,g,k,v,i,x,c,D,w,h,fund] 10 S F A G N O B P H Q K L M
 private theorem Q75E290x2 (d:EdgeCore70 i v k r e w g a c x D h) (f:EdgeCase270 i v k r e w g a c x D h)
- (B:h=64) (N:0≤fund) (T:8*k-4*w-34-31*i≤fund):0≤Q75E290.value i v k r e g c x D+141*fund:=by
+ (B:h=64) (N:0<=fund) (T:8*k-4*w-34-31*i<=fund):0<=Q75E290.value i v k r e g c x D+141*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,0,a]
  obtain ⟨P,m,Q,n,j,U,o,E,l,b,F,p,q⟩:=d
  obtain ⟨W,G,H,S,A,s,t,u,y,z,Ua,K,O,V,C,Ub,Uc,M⟩:=f
  have hg:0<g:=by clear * - W B;omega
- suffices ans:0≤(1)*k+(8215)*r+(-8212)*e+(-4949)*g+(7502)*i+(-9999)*v+(3300)*D+(10001)*e+(2476)*c+(563)*x+(141)*fund by
+ suffices ans:0<=(1)*k+(8215)*r+(-8212)*e+(-4949)*g+(7502)*i+(-9999)*v+(3300)*D+(10001)*e+(2476)*c+(563)*x+(141)*fund by
   simp only[EdgeRate70.value,Q75E290,if_pos hg]
   exact _qLB fun _J=>_c14 _E 9 _J ans
  by_contra! hn
  have L:1+(1)*k+(8215)*r+(-8212)*e+(-4949)*g+(7502)*i+(-9999)*v+(3300)*D+(10001)*e+(2476)*c+(563)*x+(141)*fund≤0:=by clear * - hn;omega
  obtain M|M|M|M:=M
- ·obtain A|A|A:=A
-  ·obtain V|V:=V
-   ·obtain C|C:=C
-    ·exact _c14 _E 11 L B N P F G S A K.1 O C U E
-    ·exact _c14 _E 12 L B N P F G S A Q K.1 V C E
-   ·exact _c14 _E 13 L T B N F G S A Q K.1 O V E
-  ·exact _c14 _E 14 B A M
-  ·exact _c14 _E 15 L T B P F G A Q K.1 O M U E
- ·obtain C|C:=C
-  ·obtain H|H:=H
-   ·obtain A|A|A:=A
-    ·exact _c14 _E 11 L B N P F G S A K.1 O C U E
-    ·exact _c14 _E 16 B H A
-    ·exact _c14 _E 17 L T B N F G H A K.1 O C U E
-   ·exact _c14 _E 18 L B N P F G H S K.1 C M U E
-  ·obtain H|H:=H
-   ·obtain A|A|A:=A
-    ·exact _c14 _E 19 L B N P F G S A Q K.1 O C E
-    ·exact _c14 _E 16 B H A
-    ·exact _c14 _E 20 L T B P F G H A Q K.1 O C E
-   ·exact _c14 _E 21 L B N P F G H S K.1 C M j E
- ·exact _c14 _E 22 L T B N F W G Q K.2 O M E l b
- ·exact _c14 _E 23 L T B N F W G Q K.1 O M E b
+ .obtain A|A|A:=A
+  .obtain V|V:=V
+   .obtain C|C:=C
+    .exact _c14 _E 11 L B N P F G S A K.1 O C U E
+    .exact _c14 _E 12 L B N P F G S A Q K.1 V C E
+   .exact _c14 _E 13 L T B N F G S A Q K.1 O V E
+  .exact _c14 _E 14 B A M
+  .exact _c14 _E 15 L T B P F G A Q K.1 O M U E
+ .obtain C|C:=C
+  .obtain H|H:=H
+   .obtain A|A|A:=A
+    .exact _c14 _E 11 L B N P F G S A K.1 O C U E
+    .exact _c14 _E 16 B H A
+    .exact _c14 _E 17 L T B N F G H A K.1 O C U E
+   .exact _c14 _E 18 L B N P F G H S K.1 C M U E
+  .obtain H|H:=H
+   .obtain A|A|A:=A
+    .exact _c14 _E 19 L B N P F G S A Q K.1 O C E
+    .exact _c14 _E 16 B H A
+    .exact _c14 _E 20 L T B P F G H A Q K.1 O C E
+   .exact _c14 _E 21 L B N P F G H S K.1 C M j E
+ .exact _c14 _E 22 L T B N F W G Q K.2 O M E l b
+ .exact _c14 _E 23 L T B N F W G Q K.1 O M E b
 private theorem Q75E290x3 (q:EdgeCore70 i v k r e w g a c x D h) (s:EdgeCase370 i v k r e w g a c x D h)
- (B:h=64) (L:0≤fund) (T:8*k-4*w-34-31*i≤fund):0≤Q75E290.value i v k r e g c x D+141*fund:=by
+ (B:h=64) (L:0<=fund) (T:8*k-4*w-34-31*i<=fund):0<=Q75E290.value i v k r e g c x D+141*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
  obtain ⟨f,m,N,p,n,t,u,E,F,U,H,M,Q⟩:=q
  obtain ⟨O,P,W,S,y,C,z,Ua,Ub,Uc,A,G,b,d,Ud⟩:=s
  have hg:0<g:=by clear * - O B;omega
- suffices ans:0≤(1)*k+(8215)*r+(-8212)*e+(-4949)*g+(7502)*i+(-9999)*v+(3300)*D+(10001)*e+(2476)*c+(563)*x+(141)*fund by
+ suffices ans:0<=(1)*k+(8215)*r+(-8212)*e+(-4949)*g+(7502)*i+(-9999)*v+(3300)*D+(10001)*e+(2476)*c+(563)*x+(141)*fund by
   simp only[EdgeRate70.value,Q75E290,if_pos hg]
   exact _qLB fun _J=>_c14 _E 9 _J ans
  by_contra! hn
  have K:1+(1)*k+(8215)*r+(-8212)*e+(-4949)*g+(7502)*i+(-9999)*v+(3300)*D+(10001)*e+(2476)*c+(563)*x+(141)*fund≤0:=by clear * - hn;omega
  obtain C|C|C|C:=C
- ·exact _c14 _E 24 K B L f H M P S C G.1 b d E F
- ·exact _c14 _E 25 K B L f H O P C G.1 b d E F U
- ·obtain V|V:=lt_or_ge ((r-e)/2) 90
-  ·obtain j|j:=lt_or_ge i 1
-   ·exact _c14 _E 26 B V j m Q.2 O C G.1 n E F
-   ·obtain l|l:=lt_or_ge e 1
-    ·exact _c14 _E 27 B V l m Q.2 O C N G.1 E F
-    ·obtain A|A|A|A:=A
-     ·exact _c14 _E 28 K T B V L H M Q.2 S C A G.1 n E F
-     ·exact _c14 _E 29 K B j l L H O A G.1 b d E F U
-     ·exact _c14 _E 30 K T B L H M O P N A G.1 E F U
-     ·obtain o|o:=lt_or_ge ((r-e)/2) 89
-      ·exact _c14 _E 31 B o m Q.2 O C N G.1 n E F
-      ·exact _c15 _E 0 K B j l o L H M Q.1 S C N G.1 E F
-  ·obtain A|A|A|A:=A
-   ·exact _c15 _E 1 K T B L H M P S C N A G.1 E F
-   ·exact _c15 _E 2 K V L f H Q.1 P A G.1 b d E F U
-   ·exact _c14 _E 30 K T B L H M O P N A G.1 E F U
-   ·obtain W|W:=W
-    ·exact _c15 _E 3 K T B L H M P W S C N G.1 E F
-    ·exact _c15 _E 4 K B V L f H M Q.1 P W S A p E
- ·exact _c15 _E 5 K T B H M S C N G.1 b d p F U
+ .exact _c14 _E 24 K B L f H M P S C G.1 b d E F
+ .exact _c14 _E 25 K B L f H O P C G.1 b d E F U
+ .obtain V|V:=lt_or_ge ((r-e)/2) 90
+  .obtain j|j:=lt_or_ge i 1
+   .exact _c14 _E 26 B V j m Q.2 O C G.1 n E F
+   .obtain l|l:=lt_or_ge e 1
+    .exact _c14 _E 27 B V l m Q.2 O C N G.1 E F
+    .obtain A|A|A|A:=A
+     .exact _c14 _E 28 K T B V L H M Q.2 S C A G.1 n E F
+     .exact _c14 _E 29 K B j l L H O A G.1 b d E F U
+     .exact _c14 _E 30 K T B L H M O P N A G.1 E F U
+     .obtain o|o:=lt_or_ge ((r-e)/2) 89
+      .exact _c14 _E 31 B o m Q.2 O C N G.1 n E F
+      .exact _c15 _E 0 K B j l o L H M Q.1 S C N G.1 E F
+  .obtain A|A|A|A:=A
+   .exact _c15 _E 1 K T B L H M P S C N A G.1 E F
+   .exact _c15 _E 2 K V L f H Q.1 P A G.1 b d E F U
+   .exact _c14 _E 30 K T B L H M O P N A G.1 E F U
+   .obtain W|W:=W
+    .exact _c15 _E 3 K T B L H M P W S C N G.1 E F
+    .exact _c15 _E 4 K B V L f H M Q.1 P W S A p E
+ .exact _c15 _E 5 K T B H M S C N G.1 b d p F U
 theorem Q75E290good (height:h=64):Q75E290.Good72 141 h:=by
  refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts fund pos floor
  rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact Q75E290x0 base cur height pos floor
- ·exact Q75E290x1 base cur height pos floor
- ·exact Q75E290x2 base cur height pos floor
- ·exact Q75E290x3 base cur height pos floor
-
+ .exact Q75E290x0 base cur height pos floor
+ .exact Q75E290x1 base cur height pos floor
+ .exact Q75E290x2 base cur height pos floor
+ .exact Q75E290x3 base cur height pos floor
 def Q75E850 : EdgeRate70 :=⟨1,8158,-8155,-4904,10002,-9900,3270,10001,2453,552⟩
 private theorem Q75E850x0 (l:EdgeCore70 i v k r e w g a c x D h) (m:EdgeCase070 i v k r e w g a c x D h)
- (L:h=128) (b:0≤fund) (T:8*k-4*w-34-31*i≤fund):0≤Q75E850.value i v k r e g c x D+138*fund:=by
+ (L:h=128) (b:0<=fund) (T:8*k-4*w-34-31*i<=fund):0<=Q75E850.value i v k r e g c x D+138*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2]
  obtain ⟨M,n,Q,o,C,U,j,V,p,F,N,d,P⟩:=l
  obtain ⟨E,f,O,A,q,s,t,S,K,B⟩:=m
  have hg:¬0<g:=by clear * - E L;omega
- suffices ans:0≤(1)*k+(8158)*r+(-8155)*e+(-4904)*g+(10002)*i+(-9900)*v+(3270)*D+(10001)*0+(2453)*c+(552)*x+(138)*fund by
+ suffices ans:0<=(1)*k+(8158)*r+(-8155)*e+(-4904)*g+(10002)*i+(-9900)*v+(3270)*D+(10001)*0+(2453)*c+(552)*x+(138)*fund by
   simp only[EdgeRate70.value,Q75E850,if_neg hg]
   exact _qLB fun _J=>_c15 _E 6 _J ans
  by_contra! hn
  have G:1+(1)*k+(8158)*r+(-8155)*e+(-4904)*g+(10002)*i+(-9900)*v+(3270)*D+(10001)*0+(2453)*c+(552)*x+(138)*fund≤0:=by clear * - hn;omega
  obtain B|B|B:=B
- ·obtain O|O:=O
-  ·obtain H|H:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 H P.2 C U
-   ·obtain K|K|K:=K
-    ·exact _c15 _E 7 G L b N E.2 O Q K B C j V F
-    ·exact _c15 _E 8 G T L M N E.2 f Q K B C U F
-    ·obtain A|A:=A
-     ·exact _c15 _E 9 G H b M N P.1 E.2 f O A B V F
-     ·obtain W|W:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 W P.2 A.1 C
-      ·exact _c15 _E 10 G W b M N P.1 E.2 O Q K.2 B V F
-  ·obtain H|H:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 H P.2 C U
-   ·obtain K|K|K:=K
-    ·exact _c15 _E 11 G T L M N E.2 O Q K B C V F
-    ·exact _c15 _E 8 G T L M N E.2 f Q K B C U F
-    ·obtain A|A:=A
-     ·exact _c15 _E 12 G H b M N P.1 E.2 O A B U V F
-     ·obtain W|W:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 W P.2 A.1 C
-      ·exact _c15 _E 13 G W b M N P.1 E.2 A.1 A.2 Q K.1 B F
- ·obtain O|O:=O
-  ·exact _c15 _E 14 G L b N d E.2 O Q B C j V F
-  ·exact _c15 _E 15 G T L M N d E.2 O Q B C V F
- ·obtain S|S|S|S:=S
-  ·exact _c15 _E 16 G T L M N E.2 f Q S B C U F
-  ·exact _c15 _E 17 L S B
-  ·obtain H|H:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 H P.2 C U
-   ·obtain A|A:=A
-    ·exact _c15 _E 18 G T L H M N d P.1 E.2 f A S C F
-    ·exact _c15 _E 19 G T L M N d E.2 A.1 A.2 Q S C F
-  ·obtain H|H:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 H P.2 C U
-   ·obtain A|A:=A
-    ·exact _c15 _E 20 G T L H M d P.1 E.2 f A S B C F
-    ·exact _c15 _E 21 G T L M d E.2 A.1 A.2 Q S B C F
+ .obtain O|O:=O
+  .obtain H|H:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 H P.2 C U
+   .obtain K|K|K:=K
+    .exact _c15 _E 7 G L b N E.2 O Q K B C j V F
+    .exact _c15 _E 8 G T L M N E.2 f Q K B C U F
+    .obtain A|A:=A
+     .exact _c15 _E 9 G H b M N P.1 E.2 f O A B V F
+     .obtain W|W:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 W P.2 A.1 C
+      .exact _c15 _E 10 G W b M N P.1 E.2 O Q K.2 B V F
+  .obtain H|H:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 H P.2 C U
+   .obtain K|K|K:=K
+    .exact _c15 _E 11 G T L M N E.2 O Q K B C V F
+    .exact _c15 _E 8 G T L M N E.2 f Q K B C U F
+    .obtain A|A:=A
+     .exact _c15 _E 12 G H b M N P.1 E.2 O A B U V F
+     .obtain W|W:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 W P.2 A.1 C
+      .exact _c15 _E 13 G W b M N P.1 E.2 A.1 A.2 Q K.1 B F
+ .obtain O|O:=O
+  .exact _c15 _E 14 G L b N d E.2 O Q B C j V F
+  .exact _c15 _E 15 G T L M N d E.2 O Q B C V F
+ .obtain S|S|S|S:=S
+  .exact _c15 _E 16 G T L M N E.2 f Q S B C U F
+  .exact _c15 _E 17 L S B
+  .obtain H|H:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 H P.2 C U
+   .obtain A|A:=A
+    .exact _c15 _E 18 G T L H M N d P.1 E.2 f A S C F
+    .exact _c15 _E 19 G T L M N d E.2 A.1 A.2 Q S C F
+  .obtain H|H:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 H P.2 C U
+   .obtain A|A:=A
+    .exact _c15 _E 20 G T L H M d P.1 E.2 f A S B C F
+    .exact _c15 _E 21 G T L M d E.2 A.1 A.2 Q S B C F
 private theorem Q75E850x1 (C:EdgeCore70 i v k r e w g a c x D h) (E:EdgeCase170 i v k r e w g a c x D h)
- (A:h=128) (T:0≤fund) (F:8*k-4*w-34-31*i≤fund):0≤Q75E850.value i v k r e g c x D+138*fund:=by
+ (A:h=128) (T:0<=fund) (F:8*k-4*w-34-31*i<=fund):0<=Q75E850.value i v k r e g c x D+138*fund:=by
  obtain ⟨G,U,H,V,W,b,K,L,d,M,N,O,f⟩:=C
  obtain ⟨B,P,j,l,m,n,o,p,q,s,t,Q,u,y,z,Ua⟩:=E
  have hg:0<g:=by clear * - B A;omega
- suffices ans:0≤(1)*k+(8158)*r+(-8155)*e+(-4904)*g+(10002)*i+(-9900)*v+(3270)*D+(10001)*e+(2453)*c+(552)*x+(138)*fund by
+ suffices ans:0<=(1)*k+(8158)*r+(-8155)*e+(-4904)*g+(10002)*i+(-9900)*v+(3270)*D+(10001)*e+(2453)*c+(552)*x+(138)*fund by
   simp only[EdgeRate70.value,Q75E850,if_pos hg]
   exact _qLB fun _J=>_c15 [r,e,g,k,v,i,x,c,D,0,0,fund] 22 _J ans
  by_contra! hn
  have S:1+(1)*k+(8158)*r+(-8155)*e+(-4904)*g+(10002)*i+(-9900)*v+(3270)*D+(10001)*e+(2453)*c+(552)*x+(138)*fund≤0:=by clear * - hn;omega
  exact _c15 [r,e,g,k,v,i,x,c,D,w,h,fund] 23 S F A G N O B P H Q K L M
 private theorem Q75E850x2 (d:EdgeCore70 i v k r e w g a c x D h) (f:EdgeCase270 i v k r e w g a c x D h)
- (B:h=128) (P:0≤fund) (S:8*k-4*w-34-31*i≤fund):0≤Q75E850.value i v k r e g c x D+138*fund:=by
+ (B:h=128) (P:0<=fund) (S:8*k-4*w-34-31*i<=fund):0<=Q75E850.value i v k r e g c x D+138*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,0,a]
  obtain ⟨N,l,T,m,W,U,n,F,j,b,G,o,p⟩:=d
  obtain ⟨V,H,E,Q,A,q,s,t,u,y,z,K,O,Ua,C,Ub,Uc,L⟩:=f
  have hg:0<g:=by clear * - V B;omega
- suffices ans:0≤(1)*k+(8158)*r+(-8155)*e+(-4904)*g+(10002)*i+(-9900)*v+(3270)*D+(10001)*e+(2453)*c+(552)*x+(138)*fund by
+ suffices ans:0<=(1)*k+(8158)*r+(-8155)*e+(-4904)*g+(10002)*i+(-9900)*v+(3270)*D+(10001)*e+(2453)*c+(552)*x+(138)*fund by
   simp only[EdgeRate70.value,Q75E850,if_pos hg]
   exact _qLB fun _J=>_c15 _E 22 _J ans
  by_contra! hn
  have M:1+(1)*k+(8158)*r+(-8155)*e+(-4904)*g+(10002)*i+(-9900)*v+(3270)*D+(10001)*e+(2453)*c+(552)*x+(138)*fund≤0:=by clear * - hn;omega
  obtain L|L|L|L:=L
- ·obtain A|A|A:=A
-  ·obtain C|C:=C
-   ·exact _c15 _E 24 M B P N G H Q A K.1 O C U F
-   ·exact _c15 _E 25 M B P N G H Q A K.1 O C W F
-  ·exact _c15 _E 26 B A L
-  ·exact _c15 _E 27 M S B N G H A T K.1 O L U F
- ·obtain C|C:=C
-  ·obtain E|E:=E
-   ·obtain A|A|A:=A
-    ·exact _c15 _E 24 M B P N G H Q A K.1 O C U F
-    ·exact _c15 _E 28 B E A
-    ·exact _c15 _E 29 M S B N G H E A K.1 O C U F
-   ·exact _c15 _E 30 M B P N G H E Q K.1 C L U F
-  ·obtain E|E:=E
-   ·obtain A|A|A:=A
-    ·exact _c15 _E 31 M B P N G H Q A T K.1 O C F
-    ·exact _c15 _E 28 B E A
-    ·exact _c16 _E 0 M S B N G H E A T K.1 O C F
-   ·exact _c16 _E 1 M B P N G H E Q K.1 C L W F
- ·exact _c16 _E 2 M S B P G V H T K.2 O L F j b
- ·exact _c16 _E 3 M S B N G V H T K.1 O L F b
+ .obtain A|A|A:=A
+  .obtain C|C:=C
+   .exact _c15 _E 24 M B P N G H Q A K.1 O C U F
+   .exact _c15 _E 25 M B P N G H Q A K.1 O C W F
+  .exact _c15 _E 26 B A L
+  .exact _c15 _E 27 M S B N G H A T K.1 O L U F
+ .obtain C|C:=C
+  .obtain E|E:=E
+   .obtain A|A|A:=A
+    .exact _c15 _E 24 M B P N G H Q A K.1 O C U F
+    .exact _c15 _E 28 B E A
+    .exact _c15 _E 29 M S B N G H E A K.1 O C U F
+   .exact _c15 _E 30 M B P N G H E Q K.1 C L U F
+  .obtain E|E:=E
+   .obtain A|A|A:=A
+    .exact _c15 _E 31 M B P N G H Q A T K.1 O C F
+    .exact _c15 _E 28 B E A
+    .exact _c16 _E 0 M S B N G H E A T K.1 O C F
+   .exact _c16 _E 1 M B P N G H E Q K.1 C L W F
+ .exact _c16 _E 2 M S B P G V H T K.2 O L F j b
+ .exact _c16 _E 3 M S B N G V H T K.1 O L F b
 private theorem Q75E850x3 (p:EdgeCore70 i v k r e w g a c x D h) (q:EdgeCase370 i v k r e w g a c x D h)
- (B:h=128) (L:0≤fund) (b:8*k-4*w-34-31*i≤fund):0≤Q75E850.value i v k r e g c x D+138*fund:=by
+ (B:h=128) (L:0<=fund) (b:8*k-4*w-34-31*i<=fund):0<=Q75E850.value i v k r e g c x D+138*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
  obtain ⟨S,l,m,s,n,t,u,F,G,T,H,M,N⟩:=p
  obtain ⟨P,Q,y,U,z,A,Ua,Ub,Uc,Ud,C,E,d,j,f⟩:=q
  have hg:0<g:=by clear * - P B;omega
- suffices ans:0≤(1)*k+(8158)*r+(-8155)*e+(-4904)*g+(10002)*i+(-9900)*v+(3270)*D+(10001)*e+(2453)*c+(552)*x+(138)*fund by
+ suffices ans:0<=(1)*k+(8158)*r+(-8155)*e+(-4904)*g+(10002)*i+(-9900)*v+(3270)*D+(10001)*e+(2453)*c+(552)*x+(138)*fund by
   simp only[EdgeRate70.value,Q75E850,if_pos hg]
   exact _qLB fun _J=>_c15 _E 22 _J ans
  by_contra! hn
  have K:1+(1)*k+(8158)*r+(-8155)*e+(-4904)*g+(10002)*i+(-9900)*v+(3270)*D+(10001)*e+(2453)*c+(552)*x+(138)*fund≤0:=by clear * - hn;omega
  obtain A|A|A|A:=A
- ·exact _c16 _E 4 K B L S H M Q U A E.1 d j F G
- ·exact _c16 _E 5 K B L S H P Q A E.1 d j F G T
- ·obtain W|W:=lt_or_ge ((r-e)/2) 180
-  ·obtain V|V:=lt_or_ge e 1
-   ·obtain O|O:=lt_or_ge i 1
-    ·exact _c16 _E 6 B W V O l N.2 P A E.1 F G
-    ·obtain C|C|C|C:=C
-     ·exact _c16 _E 7 K b B W V L H M N.2 U A C E.1 F G
-     ·exact _c16 _E 8 K B O L H P Q C E.1 d j F G T
-     ·exact _c16 _E 9 K b B O L H M P Q C E.1 F G T
-     ·obtain o|o:=lt_or_ge ((r-e)/2) 179
-      ·exact _c16 _E 10 B V o l N.2 P A m E.1 F G
-      ·exact _c16 _E 11 K B V O o L H M N.1 Q U A E.1 F G
-   ·obtain O|O:=lt_or_ge ((r-e)/2) 179
-    ·exact _c16 _E 12 B O l N.2 P A m E.1 n F G
-    ·obtain C|C|C|C:=C
-     ·exact _c16 _E 13 K b B W L H M N.2 U A C E.1 n F G
-     ·exact _c16 _E 14 K V O L S H N.1 Q C E.1 d F G T
-     ·exact _c16 _E 15 K b B L S H M P Q C E.1 F G T
-     ·obtain f|f:=f
-      ·exact _c16 _E 16 K B V O L S H M N.1 U A E.1 f F G
-      ·exact _c16 _E 17 K B W L S H M N.2 P A E.1 f.1 n F T
-  ·exact _c16 _E 18 K B W L S H M N.1 Q U A m E.1 F G
- ·exact _c16 _E 19 K b B S H M Q U A E.1 d j G T
+ .exact _c16 _E 4 K B L S H M Q U A E.1 d j F G
+ .exact _c16 _E 5 K B L S H P Q A E.1 d j F G T
+ .obtain W|W:=lt_or_ge ((r-e)/2) 180
+  .obtain V|V:=lt_or_ge e 1
+   .obtain O|O:=lt_or_ge i 1
+    .exact _c16 _E 6 B W V O l N.2 P A E.1 F G
+    .obtain C|C|C|C:=C
+     .exact _c16 _E 7 K b B W V L H M N.2 U A C E.1 F G
+     .exact _c16 _E 8 K B O L H P Q C E.1 d j F G T
+     .exact _c16 _E 9 K b B O L H M P Q C E.1 F G T
+     .obtain o|o:=lt_or_ge ((r-e)/2) 179
+      .exact _c16 _E 10 B V o l N.2 P A m E.1 F G
+      .exact _c16 _E 11 K B V O o L H M N.1 Q U A E.1 F G
+   .obtain O|O:=lt_or_ge ((r-e)/2) 179
+    .exact _c16 _E 12 B O l N.2 P A m E.1 n F G
+    .obtain C|C|C|C:=C
+     .exact _c16 _E 13 K b B W L H M N.2 U A C E.1 n F G
+     .exact _c16 _E 14 K V O L S H N.1 Q C E.1 d F G T
+     .exact _c16 _E 15 K b B L S H M P Q C E.1 F G T
+     .obtain f|f:=f
+      .exact _c16 _E 16 K B V O L S H M N.1 U A E.1 f F G
+      .exact _c16 _E 17 K B W L S H M N.2 P A E.1 f.1 n F T
+  .exact _c16 _E 18 K B W L S H M N.1 Q U A m E.1 F G
+ .exact _c16 _E 19 K b B S H M Q U A E.1 d j G T
 theorem Q75E850good (height:h=128):Q75E850.Good72 138 h:=by
  refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts fund pos floor
  rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact Q75E850x0 base cur height pos floor
- ·exact Q75E850x1 base cur height pos floor
- ·exact Q75E850x2 base cur height pos floor
- ·exact Q75E850x3 base cur height pos floor
-
+ .exact Q75E850x0 base cur height pos floor
+ .exact Q75E850x1 base cur height pos floor
+ .exact Q75E850x2 base cur height pos floor
+ .exact Q75E850x3 base cur height pos floor
 def Q75E887 : EdgeRate70 :=⟨1,821298,-821295,-492226,749856,-999999,328152,1,246115,55305⟩
 private theorem Q75E887x0 (m:EdgeCore70 i v k r e w g a c x D h) (n:EdgeCase070 i v k r e w g a c x D h)
- (G:h=128) (j:0≤fund) (P:8*k-4*w-34-31*i≤fund):0≤Q75E887.value i v k r e g c x D+13826*fund:=by
+ (G:h=128) (j:0<=fund) (P:8*k-4*w-34-31*i<=fund):0<=Q75E887.value i v k r e g c x D+13826*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2]
  obtain ⟨L,o,T,p,H,b,l,d,q,C,O,V,Q⟩:=m
  obtain ⟨B,W,U,A,s,t,K,M,S,E⟩:=n
  have hg:¬0<g:=by clear * - B G;omega
- suffices ans:0≤(1)*k+(821298)*r+(-821295)*e+(-492226)*g+(749856)*i+(-999999)*v+(328152)*D+(1)*0+(246115)*c+(55305)*x+(13826)*fund by
+ suffices ans:0<=(1)*k+(821298)*r+(-821295)*e+(-492226)*g+(749856)*i+(-999999)*v+(328152)*D+(1)*0+(246115)*c+(55305)*x+(13826)*fund by
   simp only[EdgeRate70.value,Q75E887,if_neg hg]
   exact _qLB fun _J=>_c16 _E 20 _J ans
  by_contra! hn
  have F:1+(1)*k+(821298)*r+(-821295)*e+(-492226)*g+(749856)*i+(-999999)*v+(328152)*D+(1)*0+(246115)*c+(55305)*x+(13826)*fund≤0:=by clear * - hn;omega
  obtain E|E|E:=E
- ·obtain U|U:=U
-  ·obtain N|N:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 N Q.2 H b
-   ·obtain S|S|S:=S
-    ·exact _c16 _E 21 F G j O B.2 U T S E H l d C
-    ·exact _c16 _E 22 F P G L O B.2 W T S E H b C
-    ·obtain A|A:=A
-     ·exact _c16 _E 23 F N j L O Q.1 B.2 U A E b d C
-     ·obtain f|f:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 f Q.2 A.1 H
-      ·exact _c16 _E 24 F f j L O Q.1 B.2 U T S.2 E d C
-  ·obtain N|N:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 N Q.2 H b
-   ·obtain S|S|S:=S
-    ·exact _c16 _E 25 F P G L O B.2 U T S E H d C
-    ·exact _c16 _E 22 F P G L O B.2 W T S E H b C
-    ·obtain A|A:=A
-     ·exact _c16 _E 26 F N j L O Q.1 B.2 U A E b d C
-     ·obtain f|f:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 f Q.2 A.1 H
-      ·exact _c16 _E 27 F f j L O Q.1 B.2 A.1 A.2 T S.1 E C
- ·obtain U|U:=U
-  ·exact _c16 _E 28 F G j O V B.2 U T E H l d C
-  ·exact _c16 _E 29 F P G L O V B.2 U T E H d C
- ·obtain M|M|M|M:=M
-  ·exact _c16 _E 30 F P G L O B.2 W T M E H b C
-  ·exact _c15 _E 17 G M E
-  ·obtain N|N:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 N Q.2 H b
-   ·obtain A|A:=A
-    ·obtain K|K|K|K:=K
-     ·exact _c16 _E 31 F P G L O V B.2 W A K M H C
-     ·exact _c17 _E 0 F P G N L O V Q.1 B.2 W A K M C
-     ·exact _c17 _E 1 F P G O V B.2 W A K T M H C
-     ·exact _c17 _E 2 F P G N L O V Q.1 B.2 W A K M C
-    ·exact _c17 _E 3 F P G L O V B.2 A.1 A.2 T M H C
-  ·obtain N|N:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 N Q.2 H b
-   ·obtain A|A:=A
-    ·obtain K|K|K|K:=K
-     ·exact _c17 _E 4 F P G L V B.2 W A K M E H C
-     ·exact _c17 _E 5 F P G N L V Q.1 B.2 W A K M E C
-     ·exact _c17 _E 6 F P G V B.2 W A K T M E H C
-     ·exact _c17 _E 7 F P G N L V Q.1 B.2 W A K M E C
-    ·exact _c17 _E 8 F P G L V B.2 A.1 A.2 T M E H C
+ .obtain U|U:=U
+  .obtain N|N:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 N Q.2 H b
+   .obtain S|S|S:=S
+    .exact _c16 _E 21 F G j O B.2 U T S E H l d C
+    .exact _c16 _E 22 F P G L O B.2 W T S E H b C
+    .obtain A|A:=A
+     .exact _c16 _E 23 F N j L O Q.1 B.2 U A E b d C
+     .obtain f|f:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 f Q.2 A.1 H
+      .exact _c16 _E 24 F f j L O Q.1 B.2 U T S.2 E d C
+  .obtain N|N:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 N Q.2 H b
+   .obtain S|S|S:=S
+    .exact _c16 _E 25 F P G L O B.2 U T S E H d C
+    .exact _c16 _E 22 F P G L O B.2 W T S E H b C
+    .obtain A|A:=A
+     .exact _c16 _E 26 F N j L O Q.1 B.2 U A E b d C
+     .obtain f|f:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 f Q.2 A.1 H
+      .exact _c16 _E 27 F f j L O Q.1 B.2 A.1 A.2 T S.1 E C
+ .obtain U|U:=U
+  .exact _c16 _E 28 F G j O V B.2 U T E H l d C
+  .exact _c16 _E 29 F P G L O V B.2 U T E H d C
+ .obtain M|M|M|M:=M
+  .exact _c16 _E 30 F P G L O B.2 W T M E H b C
+  .exact _c15 _E 17 G M E
+  .obtain N|N:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 N Q.2 H b
+   .obtain A|A:=A
+    .obtain K|K|K|K:=K
+     .exact _c16 _E 31 F P G L O V B.2 W A K M H C
+     .exact _c17 _E 0 F P G N L O V Q.1 B.2 W A K M C
+     .exact _c17 _E 1 F P G O V B.2 W A K T M H C
+     .exact _c17 _E 2 F P G N L O V Q.1 B.2 W A K M C
+    .exact _c17 _E 3 F P G L O V B.2 A.1 A.2 T M H C
+  .obtain N|N:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 N Q.2 H b
+   .obtain A|A:=A
+    .obtain K|K|K|K:=K
+     .exact _c17 _E 4 F P G L V B.2 W A K M E H C
+     .exact _c17 _E 5 F P G N L V Q.1 B.2 W A K M E C
+     .exact _c17 _E 6 F P G V B.2 W A K T M E H C
+     .exact _c17 _E 7 F P G N L V Q.1 B.2 W A K M E C
+    .exact _c17 _E 8 F P G L V B.2 A.1 A.2 T M E H C
 private theorem Q75E887x1 (C:EdgeCore70 i v k r e w g a c x D h) (E:EdgeCase170 i v k r e w g a c x D h)
- (A:h=128) (T:0≤fund) (F:8*k-4*w-34-31*i≤fund):0≤Q75E887.value i v k r e g c x D+13826*fund:=by
+ (A:h=128) (T:0<=fund) (F:8*k-4*w-34-31*i<=fund):0<=Q75E887.value i v k r e g c x D+13826*fund:=by
  obtain ⟨G,U,H,V,K,W,L,M,b,N,O,P,d⟩:=C
  obtain ⟨B,f,j,l,m,n,o,p,q,s,t,Q,u,y,z,Ua⟩:=E
  have hg:0<g:=by clear * - B A;omega
- suffices ans:0≤(1)*k+(821298)*r+(-821295)*e+(-492226)*g+(749856)*i+(-999999)*v+(328152)*D+(1)*e+(246115)*c+(55305)*x+(13826)*fund by
+ suffices ans:0<=(1)*k+(821298)*r+(-821295)*e+(-492226)*g+(749856)*i+(-999999)*v+(328152)*D+(1)*e+(246115)*c+(55305)*x+(13826)*fund by
   simp only[EdgeRate70.value,Q75E887,if_pos hg]
   exact _qLB fun _J=>_c17 [r,e,g,k,v,i,x,c,D,0,0,fund] 9 _J ans
  by_contra! hn
  have S:1+(1)*k+(821298)*r+(-821295)*e+(-492226)*g+(749856)*i+(-999999)*v+(328152)*D+(1)*e+(246115)*c+(55305)*x+(13826)*fund≤0:=by clear * - hn;omega
  exact _c17 [r,e,g,k,v,i,x,c,D,w,h,fund] 10 S F A G O P B H Q K L M N
 private theorem Q75E887x2 (n:EdgeCore70 i v k r e w g a c x D h) (o:EdgeCase270 i v k r e w g a c x D h)
- (B:h=128) (S:0≤fund) (W:8*k-4*w-34-31*i≤fund):0≤Q75E887.value i v k r e g c x D+13826*fund:=by
+ (B:h=128) (S:0<=fund) (W:8*k-4*w-34-31*i<=fund):0<=Q75E887.value i v k r e g c x D+13826*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
  obtain ⟨O,q,U,s,E,b,t,F,p,m,G,u,P⟩:=n
  obtain ⟨j,d,M,T,A,y,z,Ua,Ub,Uc,Ud,H,Q,C,K,Ue,Uf,N⟩:=o
  have hg:0<g:=by clear * - j B;omega
- suffices ans:0≤(1)*k+(821298)*r+(-821295)*e+(-492226)*g+(749856)*i+(-999999)*v+(328152)*D+(1)*e+(246115)*c+(55305)*x+(13826)*fund by
+ suffices ans:0<=(1)*k+(821298)*r+(-821295)*e+(-492226)*g+(749856)*i+(-999999)*v+(328152)*D+(1)*e+(246115)*c+(55305)*x+(13826)*fund by
   simp only[EdgeRate70.value,Q75E887,if_pos hg]
   exact _qLB fun _J=>_c17 _E 9 _J ans
  by_contra! hn
  have L:1+(1)*k+(821298)*r+(-821295)*e+(-492226)*g+(749856)*i+(-999999)*v+(328152)*D+(1)*e+(246115)*c+(55305)*x+(13826)*fund≤0:=by clear * - hn;omega
  obtain N|N|N|N:=N
- ·obtain A|A|A:=A
-  ·obtain C|C:=C
-   ·obtain V|V:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 V P.2 E b
-    ·obtain K|K:=K
-     ·exact _c17 _E 11 L B V S O G P.1 T A H.1 Q C K F
-     ·obtain l|l:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 l P.2 K E
-      ·exact _c17 _E 12 L B l S O G P.1 d T A U H.1 C F
-   ·exact _c17 _E 13 L W B O G T A U H.1 Q C E F
-  ·exact _c15 _E 26 B A N
-  ·exact _c17 _E 14 L W B O G A U H.1 Q N E b F
- ·obtain f|f:=lt_or_ge ((r-e)/2) 0
-  ·exact _c0 _E 1 f P.2 E b
-  ·obtain K|K:=K
-   ·obtain M|M:=M
-    ·obtain A|A|A:=A
-     ·obtain C|C:=C
-      ·exact _c17 _E 11 L B f S O G P.1 T A H.1 Q C K F
-      ·exact _c17 _E 15 L B S G T A U H.1 Q C K E F
-     ·exact _c15 _E 28 B M A
-     ·exact _c17 _E 16 L W B S G M A H.1 Q K E b F
-    ·exact _c17 _E 17 L B f S O G P.1 M T H.1 K N b F
-   ·obtain V|V:=lt_or_ge ((r-e)/2) 1
-    ·exact _c0 _E 4 V P.2 K E
-    ·obtain M|M:=M
-     ·obtain A|A|A:=A
-      ·obtain C|C:=C
-       ·exact _c17 _E 18 L B V S O G P.1 d T A H.1 C E F
-       ·exact _c17 _E 13 L W B O G T A U H.1 Q C E F
-      ·exact _c15 _E 28 B M A
-      ·exact _c17 _E 19 L W B O G M A U H.1 Q K E F
-     ·exact _c17 _E 20 L B V S O G P.1 d M T H.1 N E F
- ·exact _c17 _E 21 L W B S G j U H.2 Q N E F p m
- ·exact _c17 _E 22 L W B G j d U H.1 Q N E F m
+ .obtain A|A|A:=A
+  .obtain C|C:=C
+   .obtain V|V:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 V P.2 E b
+    .obtain K|K:=K
+     .exact _c17 _E 11 L B V S O G P.1 T A H.1 Q C K F
+     .obtain l|l:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 l P.2 K E
+      .exact _c17 _E 12 L B l S O G P.1 d T A U H.1 C F
+   .exact _c17 _E 13 L W B O G T A U H.1 Q C E F
+  .exact _c15 _E 26 B A N
+  .exact _c17 _E 14 L W B O G A U H.1 Q N E b F
+ .obtain f|f:=lt_or_ge ((r-e)/2) 0
+  .exact _c0 _E 1 f P.2 E b
+  .obtain K|K:=K
+   .obtain M|M:=M
+    .obtain A|A|A:=A
+     .obtain C|C:=C
+      .exact _c17 _E 11 L B f S O G P.1 T A H.1 Q C K F
+      .exact _c17 _E 15 L B S G T A U H.1 Q C K E F
+     .exact _c15 _E 28 B M A
+     .exact _c17 _E 16 L W B S G M A H.1 Q K E b F
+    .exact _c17 _E 17 L B f S O G P.1 M T H.1 K N b F
+   .obtain V|V:=lt_or_ge ((r-e)/2) 1
+    .exact _c0 _E 4 V P.2 K E
+    .obtain M|M:=M
+     .obtain A|A|A:=A
+      .obtain C|C:=C
+       .exact _c17 _E 18 L B V S O G P.1 d T A H.1 C E F
+       .exact _c17 _E 13 L W B O G T A U H.1 Q C E F
+      .exact _c15 _E 28 B M A
+      .exact _c17 _E 19 L W B O G M A U H.1 Q K E F
+     .exact _c17 _E 20 L B V S O G P.1 d M T H.1 N E F
+ .exact _c17 _E 21 L W B S G j U H.2 Q N E F p m
+ .exact _c17 _E 22 L W B G j d U H.1 Q N E F m
 private theorem Q75E887x3 (l:EdgeCore70 i v k r e w g a c x D h) (m:EdgeCase370 i v k r e w g a c x D h)
- (B:h=128) (L:0≤fund) (U:8*k-4*w-34-31*i≤fund):0≤Q75E887.value i v k r e g c x D+13826*fund:=by
+ (B:h=128) (L:0<=fund) (U:8*k-4*w-34-31*i<=fund):0<=Q75E887.value i v k r e g c x D+13826*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
  obtain ⟨V,n,Q,o,E,p,q,F,M,W,G,N,S⟩:=l
  obtain ⟨T,s,O,P,t,A,u,y,z,Ua,Ub,C,b,d,H⟩:=m
  have hg:0<g:=by clear * - T B;omega
- suffices ans:0≤(1)*k+(821298)*r+(-821295)*e+(-492226)*g+(749856)*i+(-999999)*v+(328152)*D+(1)*e+(246115)*c+(55305)*x+(13826)*fund by
+ suffices ans:0<=(1)*k+(821298)*r+(-821295)*e+(-492226)*g+(749856)*i+(-999999)*v+(328152)*D+(1)*e+(246115)*c+(55305)*x+(13826)*fund by
   simp only[EdgeRate70.value,Q75E887,if_pos hg]
   exact _qLB fun _J=>_c17 _E 9 _J ans
  by_contra! hn
  have K:1+(1)*k+(821298)*r+(-821295)*e+(-492226)*g+(749856)*i+(-999999)*v+(328152)*D+(1)*e+(246115)*c+(55305)*x+(13826)*fund≤0:=by clear * - hn;omega
  obtain A|A|A|A:=A
- ·exact _c17 _E 23 K U B L G N P A C.1 b d E F M
- ·exact _c17 _E 24 K B L V G T A C.1 b d E F M W
- ·obtain f|f:=lt_or_ge ((r-e)/2) 179
-  ·exact _c16 _E 12 B f n S.2 T A Q C.1 E F M
-  ·obtain H|H:=H
-   ·obtain O|O:=O
-    ·exact _c17 _E 25 K U B L G N O P A C.1 H E F M
-    ·exact _c17 _E 26 K B f L V G N S.1 O P A C.1 H F M
-   ·obtain j|j:=lt_or_ge ((r-e)/2) 180
-    ·exact _c17 _E 27 K B j L G N S.2 T A Q C.1 H.1 E F W
-    ·exact _c17 _E 28 K B j L V G N S.1 P A Q C.1 H.1 E F
- ·exact _c17 _E 29 K U B G N P A Q C.1 b d E M W
+ .exact _c17 _E 23 K U B L G N P A C.1 b d E F M
+ .exact _c17 _E 24 K B L V G T A C.1 b d E F M W
+ .obtain f|f:=lt_or_ge ((r-e)/2) 179
+  .exact _c16 _E 12 B f n S.2 T A Q C.1 E F M
+  .obtain H|H:=H
+   .obtain O|O:=O
+    .exact _c17 _E 25 K U B L G N O P A C.1 H E F M
+    .exact _c17 _E 26 K B f L V G N S.1 O P A C.1 H F M
+   .obtain j|j:=lt_or_ge ((r-e)/2) 180
+    .exact _c17 _E 27 K B j L G N S.2 T A Q C.1 H.1 E F W
+    .exact _c17 _E 28 K B j L V G N S.1 P A Q C.1 H.1 E F
+ .exact _c17 _E 29 K U B G N P A Q C.1 b d E M W
 theorem Q75E887good (height:h=128):Q75E887.Good72 13826 h:=by
  refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts fund pos floor
  rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact Q75E887x0 base cur height pos floor
- ·exact Q75E887x1 base cur height pos floor
- ·exact Q75E887x2 base cur height pos floor
- ·exact Q75E887x3 base cur height pos floor
-
+ .exact Q75E887x0 base cur height pos floor
+ .exact Q75E887x1 base cur height pos floor
+ .exact Q75E887x2 base cur height pos floor
+ .exact Q75E887x3 base cur height pos floor
 def Q75E773 : EdgeRate70 :=⟨661,4342,-4999,-2971,6551,-9999,1981,10001,1487,331⟩
 private theorem Q75E773x0 (l:EdgeCore70 i v k r e w g a c x D h) (m:EdgeCase070 i v k r e w g a c x D h)
- (N:h=256) (n:0≤fund) (o:8*k-4*w-34-31*i≤fund):0≤Q75E773.value i v k r e g c x D+0*fund:=by
+ (N:h=256) (n:0<=fund) (o:8*k-4*w-34-31*i<=fund):0<=Q75E773.value i v k r e g c x D+0*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2]
  obtain ⟨K,p,S,q,L,d,j,V,s,E,P,Q,M⟩:=l
  obtain ⟨C,U,W,A,t,u,B,O,T,G⟩:=m
  have hg:¬0<g:=by clear * - C N;omega
- suffices ans:0≤(661)*k+(4342)*r+(-4999)*e+(-2971)*g+(6551)*i+(-9999)*v+(1981)*D+(10001)*0+(1487)*c+(331)*x by
+ suffices ans:0<=(661)*k+(4342)*r+(-4999)*e+(-2971)*g+(6551)*i+(-9999)*v+(1981)*D+(10001)*0+(1487)*c+(331)*x by
   simp only[EdgeRate70.value,Q75E773,if_neg hg]
   exact _qLB fun _J=>_c17 _E 30 _J ans
  by_contra! hn
- have F:1+(661)*k+(4342)*r+(-4999)*e+(-2971)*g+(6551)*i+(-9999)*v+(1981)*D+(10001)*0+(1487)*c+(331)*x≤0:=by clear * - hn;omega
+ have F:1+(661)*k+(4342)*r+(-4999)*e+(-2971)*g+(6551)*i+(-9999)*v+(1981)*D+(10001)*0+(1487)*c+(331)*x<=0:=by clear * - hn;omega
  obtain G|G|G:=G
- ·obtain f|f:=lt_or_ge ((r-e)/2) 0
-  ·exact _c0 _E 1 f M.2 L d
-  ·obtain T|T|T:=T
-   ·obtain W|W:=W
-    ·exact _c17 _E 31 F N P C.2 W S T G L j V E
-    ·exact _c18 _E 0 F N K P C.2 W S T G L V E
-   ·exact _c18 _E 1 F N K P C.2 U S T G L d E
-   ·obtain B|B|B|B:=B
-    ·obtain A|A:=A
-     ·exact _c18 _E 2 F K P C.2 A B T.1 G L V E
-     ·obtain H|H:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 H M.2 B L
-      ·exact _c18 _E 3 F H K P M.1 C.2 A.1 A.2 S T.1 G E
-    ·obtain A|A:=A
-     ·exact _c18 _E 4 F f K P M.1 C.2 A B T.1 G V E
-     ·exact _c0 _E 20 A.1 B
-    ·exact _c18 _E 5 F P C.2 U B S T.2 G L V E
-    ·obtain A|A:=A
-     ·exact _c18 _E 6 F f K P M.1 C.2 A B T.1 G V E
-     ·obtain H|H:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 H M.2 A.1 L
-      ·exact _c18 _E 7 F H K P M.1 C.2 B S T.1 G V E
- ·obtain W|W:=W
-  ·exact _c18 _E 8 F N P Q C.2 W S G L j V E
-  ·exact _c18 _E 9 F N K P Q C.2 W S G L V E
- ·obtain O|O|O|O:=O
-  ·exact _c18 _E 10 F N K P C.2 U S O G L d E
-  ·exact _c18 _E 11 N O G
-  ·obtain b|b:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 b M.2 L d
-   ·obtain B|B|B|B:=B
-    ·obtain A|A:=A
-     ·exact _c18 _E 12 F N K P Q C.2 U A B O L E
-     ·obtain H|H:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 H M.2 B L
-      ·exact _c18 _E 13 F N H K P Q M.1 C.2 A.1 A.2 S O E
-    ·obtain A|A:=A
-     ·exact _c18 _E 14 F N b K P Q M.1 C.2 U A B O E
-     ·exact _c0 _E 20 A.1 B
-    ·obtain A|A:=A
-     ·exact _c18 _E 15 F N K P Q C.2 U A B O L E
-     ·exact _c0 _E 22 A.2 B
-    ·obtain A|A:=A
-     ·exact _c18 _E 16 F N b K P Q M.1 C.2 U A B O E
-     ·obtain H|H:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 H M.2 A.1 L
-      ·exact _c18 _E 13 F N H K P Q M.1 C.2 A.1 A.2 S O E
-  ·obtain b|b:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 b M.2 L d
-   ·obtain B|B|B|B:=B
-    ·obtain A|A:=A
-     ·exact _c18 _E 17 F N K Q C.2 U A B O G L E
-     ·obtain H|H:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 H M.2 B L
-      ·exact _c18 _E 18 F N H K Q M.1 C.2 A.1 A.2 S O G E
-    ·obtain A|A:=A
-     ·exact _c18 _E 19 F N b K Q M.1 C.2 U A B O G E
-     ·exact _c0 _E 20 A.1 B
-    ·obtain A|A:=A
-     ·exact _c18 _E 20 F N K Q C.2 U A B O G L E
-     ·exact _c0 _E 22 A.2 B
-    ·obtain A|A:=A
-     ·exact _c18 _E 21 F N b K Q M.1 C.2 U A B O G E
-     ·obtain H|H:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 H M.2 A.1 L
-      ·exact _c18 _E 18 F N H K Q M.1 C.2 A.1 A.2 S O G E
+ .obtain f|f:=lt_or_ge ((r-e)/2) 0
+  .exact _c0 _E 1 f M.2 L d
+  .obtain T|T|T:=T
+   .obtain W|W:=W
+    .exact _c17 _E 31 F N P C.2 W S T G L j V E
+    .exact _c18 _E 0 F N K P C.2 W S T G L V E
+   .exact _c18 _E 1 F N K P C.2 U S T G L d E
+   .obtain B|B|B|B:=B
+    .obtain A|A:=A
+     .exact _c18 _E 2 F K P C.2 A B T.1 G L V E
+     .obtain H|H:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 H M.2 B L
+      .exact _c18 _E 3 F H K P M.1 C.2 A.1 A.2 S T.1 G E
+    .obtain A|A:=A
+     .exact _c18 _E 4 F f K P M.1 C.2 A B T.1 G V E
+     .exact _c0 _E 20 A.1 B
+    .exact _c18 _E 5 F P C.2 U B S T.2 G L V E
+    .obtain A|A:=A
+     .exact _c18 _E 6 F f K P M.1 C.2 A B T.1 G V E
+     .obtain H|H:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 H M.2 A.1 L
+      .exact _c18 _E 7 F H K P M.1 C.2 B S T.1 G V E
+ .obtain W|W:=W
+  .exact _c18 _E 8 F N P Q C.2 W S G L j V E
+  .exact _c18 _E 9 F N K P Q C.2 W S G L V E
+ .obtain O|O|O|O:=O
+  .exact _c18 _E 10 F N K P C.2 U S O G L d E
+  .exact _c18 _E 11 N O G
+  .obtain b|b:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 b M.2 L d
+   .obtain B|B|B|B:=B
+    .obtain A|A:=A
+     .exact _c18 _E 12 F N K P Q C.2 U A B O L E
+     .obtain H|H:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 H M.2 B L
+      .exact _c18 _E 13 F N H K P Q M.1 C.2 A.1 A.2 S O E
+    .obtain A|A:=A
+     .exact _c18 _E 14 F N b K P Q M.1 C.2 U A B O E
+     .exact _c0 _E 20 A.1 B
+    .obtain A|A:=A
+     .exact _c18 _E 15 F N K P Q C.2 U A B O L E
+     .exact _c0 _E 22 A.2 B
+    .obtain A|A:=A
+     .exact _c18 _E 16 F N b K P Q M.1 C.2 U A B O E
+     .obtain H|H:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 H M.2 A.1 L
+      .exact _c18 _E 13 F N H K P Q M.1 C.2 A.1 A.2 S O E
+  .obtain b|b:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 b M.2 L d
+   .obtain B|B|B|B:=B
+    .obtain A|A:=A
+     .exact _c18 _E 17 F N K Q C.2 U A B O G L E
+     .obtain H|H:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 H M.2 B L
+      .exact _c18 _E 18 F N H K Q M.1 C.2 A.1 A.2 S O G E
+    .obtain A|A:=A
+     .exact _c18 _E 19 F N b K Q M.1 C.2 U A B O G E
+     .exact _c0 _E 20 A.1 B
+    .obtain A|A:=A
+     .exact _c18 _E 20 F N K Q C.2 U A B O G L E
+     .exact _c0 _E 22 A.2 B
+    .obtain A|A:=A
+     .exact _c18 _E 21 F N b K Q M.1 C.2 U A B O G E
+     .obtain H|H:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 H M.2 A.1 L
+      .exact _c18 _E 18 F N H K Q M.1 C.2 A.1 A.2 S O G E
 private theorem Q75E773x1 (C:EdgeCore70 i v k r e w g a c x D h) (E:EdgeCase170 i v k r e w g a c x D h)
- (A:h=256) (Q:0≤fund) (S:8*k-4*w-34-31*i≤fund):0≤Q75E773.value i v k r e g c x D+0*fund:=by
+ (A:h=256) (Q:0<=fund) (S:8*k-4*w-34-31*i<=fund):0<=Q75E773.value i v k r e g c x D+0*fund:=by
  obtain ⟨F,T,G,U,V,W,H,b,d,K,L,M,f⟩:=C
  obtain ⟨B,N,j,l,m,n,o,p,q,s,t,O,u,y,z,Ua⟩:=E
  have hg:0<g:=by clear * - B A;omega
- suffices ans:0≤(661)*k+(4342)*r+(-4999)*e+(-2971)*g+(6551)*i+(-9999)*v+(1981)*D+(10001)*e+(1487)*c+(331)*x by
+ suffices ans:0<=(661)*k+(4342)*r+(-4999)*e+(-2971)*g+(6551)*i+(-9999)*v+(1981)*D+(10001)*e+(1487)*c+(331)*x by
   simp only[EdgeRate70.value,Q75E773,if_pos hg]
   exact _qLB fun _J=>_c18 [r,e,g,k,v,i,x,c,D,0,0,fund] 22 _J ans
  by_contra! hn
- have P:1+(661)*k+(4342)*r+(-4999)*e+(-2971)*g+(6551)*i+(-9999)*v+(1981)*D+(10001)*e+(1487)*c+(331)*x≤0:=by clear * - hn;omega
+ have P:1+(661)*k+(4342)*r+(-4999)*e+(-2971)*g+(6551)*i+(-9999)*v+(1981)*D+(10001)*e+(1487)*c+(331)*x<=0:=by clear * - hn;omega
  exact _c18 [r,e,g,k,v,i,x,c,D,0,h] 23 P A F L M B N G O H K
 private theorem Q75E773x2 (V:EdgeCore70 i v k r e w g a c x D h) (W:EdgeCase270 i v k r e w g a c x D h)
- (C:h=256) (f:0≤fund) (j:8*k-4*w-34-31*i≤fund):0≤Q75E773.value i v k r e g c x D+0*fund:=by
+ (C:h=256) (f:0<=fund) (j:8*k-4*w-34-31*i<=fund):0<=Q75E773.value i v k r e g c x D+0*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,0,a]
  obtain ⟨F,l,P,m,b,S,n,G,d,U,H,o,p⟩:=V
  obtain ⟨T,K,O,Q,A,q,s,t,u,y,z,L,N,Ua,B,Ub,Uc,E⟩:=W
  have hg:0<g:=by clear * - T C;omega
- suffices ans:0≤(661)*k+(4342)*r+(-4999)*e+(-2971)*g+(6551)*i+(-9999)*v+(1981)*D+(10001)*e+(1487)*c+(331)*x by
+ suffices ans:0<=(661)*k+(4342)*r+(-4999)*e+(-2971)*g+(6551)*i+(-9999)*v+(1981)*D+(10001)*e+(1487)*c+(331)*x by
   simp only[EdgeRate70.value,Q75E773,if_pos hg]
   exact _qLB fun _J=>_c18 _E 22 _J ans
  by_contra! hn
- have M:1+(661)*k+(4342)*r+(-4999)*e+(-2971)*g+(6551)*i+(-9999)*v+(1981)*D+(10001)*e+(1487)*c+(331)*x≤0:=by clear * - hn;omega
+ have M:1+(661)*k+(4342)*r+(-4999)*e+(-2971)*g+(6551)*i+(-9999)*v+(1981)*D+(10001)*e+(1487)*c+(331)*x<=0:=by clear * - hn;omega
  obtain E|E|E|E:=E
- ·obtain A|A|A:=A
-  ·obtain B|B:=B
-   ·exact _c18 _E 24 M C F H K Q A L.1 N B S G
-   ·exact _c18 _E 25 M C F H K Q A P L.1 N B G
-  ·exact _c18 _E 26 C A E
-  ·exact _c18 _E 27 M C F H K A P L.1 N E S G
- ·obtain O|O:=O
-  ·obtain A|A|A:=A
-   ·obtain B|B:=B
-    ·exact _c18 _E 24 M C F H K Q A L.1 N B S G
-    ·exact _c18 _E 25 M C F H K Q A P L.1 N B G
-   ·exact _c18 _E 28 C O A
-   ·exact _c18 _E 29 M C F H K O A P L.1 N S G
-  ·obtain B|B:=B
-   ·exact _c18 _E 30 M C F H K O Q L.1 B E S G
-   ·exact _c18 _E 31 M C F H K O Q P L.1 B E G
- ·exact _c19 _E 0 M C F H T K P L.2 N E G d U
- ·exact _c19 _E 1 M C F H T K L.1 N E b G U
+ .obtain A|A|A:=A
+  .obtain B|B:=B
+   .exact _c18 _E 24 M C F H K Q A L.1 N B S G
+   .exact _c18 _E 25 M C F H K Q A P L.1 N B G
+  .exact _c18 _E 26 C A E
+  .exact _c18 _E 27 M C F H K A P L.1 N E S G
+ .obtain O|O:=O
+  .obtain A|A|A:=A
+   .obtain B|B:=B
+    .exact _c18 _E 24 M C F H K Q A L.1 N B S G
+    .exact _c18 _E 25 M C F H K Q A P L.1 N B G
+   .exact _c18 _E 28 C O A
+   .exact _c18 _E 29 M C F H K O A P L.1 N S G
+  .obtain B|B:=B
+   .exact _c18 _E 30 M C F H K O Q L.1 B E S G
+   .exact _c18 _E 31 M C F H K O Q P L.1 B E G
+ .exact _c19 _E 0 M C F H T K P L.2 N E G d U
+ .exact _c19 _E 1 M C F H T K L.1 N E b G U
 private theorem Q75E773x3 (T:EdgeCore70 i v k r e w g a c x D h) (U:EdgeCase370 i v k r e w g a c x D h)
- (B:h=256) (W:0≤fund) (b:8*k-4*w-34-31*i≤fund):0≤Q75E773.value i v k r e g c x D+0*fund:=by
+ (B:h=256) (W:0<=fund) (b:8*k-4*w-34-31*i<=fund):0<=Q75E773.value i v k r e g c x D+0*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,0,a]
  obtain ⟨C,d,V,f,j,l,m,L,E,M,F,N,n⟩:=T
  obtain ⟨O,G,o,S,p,A,q,s,t,u,y,H,P,Q,z⟩:=U
  have hg:0<g:=by clear * - O B;omega
- suffices ans:0≤(661)*k+(4342)*r+(-4999)*e+(-2971)*g+(6551)*i+(-9999)*v+(1981)*D+(10001)*e+(1487)*c+(331)*x by
+ suffices ans:0<=(661)*k+(4342)*r+(-4999)*e+(-2971)*g+(6551)*i+(-9999)*v+(1981)*D+(10001)*e+(1487)*c+(331)*x by
   simp only[EdgeRate70.value,Q75E773,if_pos hg]
   exact _qLB fun _J=>_c18 _E 22 _J ans
  by_contra! hn
- have K:1+(661)*k+(4342)*r+(-4999)*e+(-2971)*g+(6551)*i+(-9999)*v+(1981)*D+(10001)*e+(1487)*c+(331)*x≤0:=by clear * - hn;omega
+ have K:1+(661)*k+(4342)*r+(-4999)*e+(-2971)*g+(6551)*i+(-9999)*v+(1981)*D+(10001)*e+(1487)*c+(331)*x<=0:=by clear * - hn;omega
  obtain A|A|A|A:=A
- ·exact _c19 _E 2 K B C F N G S A H.1 P Q L E
- ·exact _c19 _E 3 K B C F O G A H.1 P Q L E M
- ·exact _c19 _E 4 K B C F N O G A V H.1 L E M
- ·exact _c19 _E 5 K B C F N G S A H.1 P Q E M
+ .exact _c19 _E 2 K B C F N G S A H.1 P Q L E
+ .exact _c19 _E 3 K B C F O G A H.1 P Q L E M
+ .exact _c19 _E 4 K B C F N O G A V H.1 L E M
+ .exact _c19 _E 5 K B C F N G S A H.1 P Q E M
 theorem Q75E773good (height:h=256):Q75E773.Good72 0 h:=by
  refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts fund pos floor
  rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact Q75E773x0 base cur height pos floor
- ·exact Q75E773x1 base cur height pos floor
- ·exact Q75E773x2 base cur height pos floor
- ·exact Q75E773x3 base cur height pos floor
-
+ .exact Q75E773x0 base cur height pos floor
+ .exact Q75E773x1 base cur height pos floor
+ .exact Q75E773x2 base cur height pos floor
+ .exact Q75E773x3 base cur height pos floor
 def Q75E924 : EdgeRate70 :=⟨1,8223,-8220,-4932,8339,-9999,3288,10001,2468,552⟩
 private theorem Q75E924x0 (l:EdgeCore70 i v k r e w g a c x D h) (m:EdgeCase070 i v k r e w g a c x D h)
- (L:h=256) (b:0≤fund) (T:8*k-4*w-34-31*i≤fund):0≤Q75E924.value i v k r e g c x D+138*fund:=by
+ (L:h=256) (b:0<=fund) (T:8*k-4*w-34-31*i<=fund):0<=Q75E924.value i v k r e g c x D+138*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2]
  obtain ⟨M,n,Q,o,C,U,j,V,p,F,N,d,P⟩:=l
  obtain ⟨E,f,O,A,q,s,t,S,K,B⟩:=m
  have hg:¬0<g:=by clear * - E L;omega
- suffices ans:0≤(1)*k+(8223)*r+(-8220)*e+(-4932)*g+(8339)*i+(-9999)*v+(3288)*D+(10001)*0+(2468)*c+(552)*x+(138)*fund by
+ suffices ans:0<=(1)*k+(8223)*r+(-8220)*e+(-4932)*g+(8339)*i+(-9999)*v+(3288)*D+(10001)*0+(2468)*c+(552)*x+(138)*fund by
   simp only[EdgeRate70.value,Q75E924,if_neg hg]
   exact _qLB fun _J=>_c19 _E 6 _J ans
  by_contra! hn
  have G:1+(1)*k+(8223)*r+(-8220)*e+(-4932)*g+(8339)*i+(-9999)*v+(3288)*D+(10001)*0+(2468)*c+(552)*x+(138)*fund≤0:=by clear * - hn;omega
  obtain B|B|B:=B
- ·obtain O|O:=O
-  ·obtain H|H:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 H P.2 C U
-   ·obtain K|K|K:=K
-    ·exact _c19 _E 7 G L b N E.2 O Q K B C j V F
-    ·exact _c19 _E 8 G T L M N E.2 f Q K B C U F
-    ·obtain A|A:=A
-     ·exact _c19 _E 9 G H b M N P.1 E.2 f O A B V F
-     ·obtain W|W:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 W P.2 A.1 C
-      ·exact _c19 _E 10 G W b M N P.1 E.2 O Q K.2 B V F
-  ·obtain H|H:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 H P.2 C U
-   ·obtain K|K|K:=K
-    ·exact _c19 _E 11 G T L M N E.2 O Q K B C V F
-    ·exact _c19 _E 8 G T L M N E.2 f Q K B C U F
-    ·obtain A|A:=A
-     ·exact _c19 _E 12 G H b M N P.1 E.2 O A B U V F
-     ·obtain W|W:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 W P.2 A.1 C
-      ·exact _c19 _E 13 G W b M N P.1 E.2 A.1 A.2 Q K.1 B F
- ·obtain O|O:=O
-  ·exact _c19 _E 14 G L b N d E.2 O Q B C j V F
-  ·exact _c19 _E 15 G T L M N d E.2 O Q B C V F
- ·obtain S|S|S|S:=S
-  ·exact _c19 _E 16 G T L M N E.2 f Q S B C U F
-  ·exact _c18 _E 11 L S B
-  ·obtain H|H:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 H P.2 C U
-   ·obtain A|A:=A
-    ·exact _c19 _E 17 G T L H M N d P.1 E.2 f A S C F
-    ·exact _c19 _E 18 G T L M N d E.2 A.1 A.2 Q S C F
-  ·obtain H|H:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 H P.2 C U
-   ·obtain A|A:=A
-    ·exact _c19 _E 19 G T L H M d P.1 E.2 f A S B C F
-    ·exact _c19 _E 20 G T L M d E.2 A.1 A.2 Q S B C F
+ .obtain O|O:=O
+  .obtain H|H:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 H P.2 C U
+   .obtain K|K|K:=K
+    .exact _c19 _E 7 G L b N E.2 O Q K B C j V F
+    .exact _c19 _E 8 G T L M N E.2 f Q K B C U F
+    .obtain A|A:=A
+     .exact _c19 _E 9 G H b M N P.1 E.2 f O A B V F
+     .obtain W|W:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 W P.2 A.1 C
+      .exact _c19 _E 10 G W b M N P.1 E.2 O Q K.2 B V F
+  .obtain H|H:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 H P.2 C U
+   .obtain K|K|K:=K
+    .exact _c19 _E 11 G T L M N E.2 O Q K B C V F
+    .exact _c19 _E 8 G T L M N E.2 f Q K B C U F
+    .obtain A|A:=A
+     .exact _c19 _E 12 G H b M N P.1 E.2 O A B U V F
+     .obtain W|W:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 W P.2 A.1 C
+      .exact _c19 _E 13 G W b M N P.1 E.2 A.1 A.2 Q K.1 B F
+ .obtain O|O:=O
+  .exact _c19 _E 14 G L b N d E.2 O Q B C j V F
+  .exact _c19 _E 15 G T L M N d E.2 O Q B C V F
+ .obtain S|S|S|S:=S
+  .exact _c19 _E 16 G T L M N E.2 f Q S B C U F
+  .exact _c18 _E 11 L S B
+  .obtain H|H:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 H P.2 C U
+   .obtain A|A:=A
+    .exact _c19 _E 17 G T L H M N d P.1 E.2 f A S C F
+    .exact _c19 _E 18 G T L M N d E.2 A.1 A.2 Q S C F
+  .obtain H|H:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 H P.2 C U
+   .obtain A|A:=A
+    .exact _c19 _E 19 G T L H M d P.1 E.2 f A S B C F
+    .exact _c19 _E 20 G T L M d E.2 A.1 A.2 Q S B C F
 private theorem Q75E924x1 (C:EdgeCore70 i v k r e w g a c x D h) (E:EdgeCase170 i v k r e w g a c x D h)
- (A:h=256) (T:0≤fund) (F:8*k-4*w-34-31*i≤fund):0≤Q75E924.value i v k r e g c x D+138*fund:=by
+ (A:h=256) (T:0<=fund) (F:8*k-4*w-34-31*i<=fund):0<=Q75E924.value i v k r e g c x D+138*fund:=by
  obtain ⟨G,U,H,V,W,b,K,L,d,M,N,O,f⟩:=C
  obtain ⟨B,P,j,l,m,n,o,p,q,s,t,Q,u,y,z,Ua⟩:=E
  have hg:0<g:=by clear * - B A;omega
- suffices ans:0≤(1)*k+(8223)*r+(-8220)*e+(-4932)*g+(8339)*i+(-9999)*v+(3288)*D+(10001)*e+(2468)*c+(552)*x+(138)*fund by
+ suffices ans:0<=(1)*k+(8223)*r+(-8220)*e+(-4932)*g+(8339)*i+(-9999)*v+(3288)*D+(10001)*e+(2468)*c+(552)*x+(138)*fund by
   simp only[EdgeRate70.value,Q75E924,if_pos hg]
   exact _qLB fun _J=>_c19 [r,e,g,k,v,i,x,c,D,0,0,fund] 21 _J ans
  by_contra! hn
  have S:1+(1)*k+(8223)*r+(-8220)*e+(-4932)*g+(8339)*i+(-9999)*v+(3288)*D+(10001)*e+(2468)*c+(552)*x+(138)*fund≤0:=by clear * - hn;omega
  exact _c19 [r,e,g,k,v,i,x,c,D,w,h,fund] 22 S F A G N O B P H Q K L M
 private theorem Q75E924x2 (d:EdgeCore70 i v k r e w g a c x D h) (f:EdgeCase270 i v k r e w g a c x D h)
- (C:h=256) (P:0≤fund) (S:8*k-4*w-34-31*i≤fund):0≤Q75E924.value i v k r e g c x D+138*fund:=by
+ (C:h=256) (P:0<=fund) (S:8*k-4*w-34-31*i<=fund):0<=Q75E924.value i v k r e g c x D+138*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,0,a]
  obtain ⟨N,l,T,m,W,U,n,F,j,b,G,o,p⟩:=d
  obtain ⟨V,H,E,Q,A,q,s,t,u,y,z,K,O,Ua,B,Ub,Uc,L⟩:=f
  have hg:0<g:=by clear * - V C;omega
- suffices ans:0≤(1)*k+(8223)*r+(-8220)*e+(-4932)*g+(8339)*i+(-9999)*v+(3288)*D+(10001)*e+(2468)*c+(552)*x+(138)*fund by
+ suffices ans:0<=(1)*k+(8223)*r+(-8220)*e+(-4932)*g+(8339)*i+(-9999)*v+(3288)*D+(10001)*e+(2468)*c+(552)*x+(138)*fund by
   simp only[EdgeRate70.value,Q75E924,if_pos hg]
   exact _qLB fun _J=>_c19 _E 21 _J ans
  by_contra! hn
  have M:1+(1)*k+(8223)*r+(-8220)*e+(-4932)*g+(8339)*i+(-9999)*v+(3288)*D+(10001)*e+(2468)*c+(552)*x+(138)*fund≤0:=by clear * - hn;omega
  obtain L|L|L|L:=L
- ·obtain A|A|A:=A
-  ·obtain B|B:=B
-   ·exact _c19 _E 23 M C P N G H Q A K.1 O B U F
-   ·exact _c19 _E 24 M C P N G H Q A K.1 O B W F
-  ·exact _c18 _E 26 C A L
-  ·exact _c19 _E 25 M S C N G H A T K.1 O L U F
- ·obtain B|B:=B
-  ·obtain E|E:=E
-   ·obtain A|A|A:=A
-    ·exact _c19 _E 23 M C P N G H Q A K.1 O B U F
-    ·exact _c18 _E 28 C E A
-    ·exact _c19 _E 26 M S C P G H E A K.1 O B U F
-   ·exact _c19 _E 27 M P N G H E Q K.1 B L U F
-  ·obtain E|E:=E
-   ·obtain A|A|A:=A
-    ·exact _c19 _E 28 M C P N G H Q A T K.1 O B F
-    ·exact _c18 _E 28 C E A
-    ·exact _c19 _E 29 M S C N G H E A T K.1 O B F
-   ·exact _c19 _E 30 M P N G H E Q K.1 B L W F
- ·exact _c19 _E 31 M S C P G V H T K.2 O L F j b
- ·exact _c20 _E 0 M S C N G V H T K.1 O L F b
+ .obtain A|A|A:=A
+  .obtain B|B:=B
+   .exact _c19 _E 23 M C P N G H Q A K.1 O B U F
+   .exact _c19 _E 24 M C P N G H Q A K.1 O B W F
+  .exact _c18 _E 26 C A L
+  .exact _c19 _E 25 M S C N G H A T K.1 O L U F
+ .obtain B|B:=B
+  .obtain E|E:=E
+   .obtain A|A|A:=A
+    .exact _c19 _E 23 M C P N G H Q A K.1 O B U F
+    .exact _c18 _E 28 C E A
+    .exact _c19 _E 26 M S C P G H E A K.1 O B U F
+   .exact _c19 _E 27 M P N G H E Q K.1 B L U F
+  .obtain E|E:=E
+   .obtain A|A|A:=A
+    .exact _c19 _E 28 M C P N G H Q A T K.1 O B F
+    .exact _c18 _E 28 C E A
+    .exact _c19 _E 29 M S C N G H E A T K.1 O B F
+   .exact _c19 _E 30 M P N G H E Q K.1 B L W F
+ .exact _c19 _E 31 M S C P G V H T K.2 O L F j b
+ .exact _c20 _E 0 M S C N G V H T K.1 O L F b
 private theorem Q75E924x3 (V:EdgeCore70 i v k r e w g a c x D h) (W:EdgeCase370 i v k r e w g a c x D h)
- (B:h=256) (H:0≤fund) (b:8*k-4*w-34-31*i≤fund):0≤Q75E924.value i v k r e g c x D+138*fund:=by
+ (B:h=256) (H:0<=fund) (b:8*k-4*w-34-31*i<=fund):0<=Q75E924.value i v k r e g c x D+138*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,0,a]
  obtain ⟨K,f,T,d,j,l,m,L,C,M,E,N,n⟩:=V
  obtain ⟨O,P,o,U,p,A,q,s,t,u,y,F,Q,S,z⟩:=W
  have hg:0<g:=by clear * - O B;omega
- suffices ans:0≤(1)*k+(8223)*r+(-8220)*e+(-4932)*g+(8339)*i+(-9999)*v+(3288)*D+(10001)*e+(2468)*c+(552)*x+(138)*fund by
+ suffices ans:0<=(1)*k+(8223)*r+(-8220)*e+(-4932)*g+(8339)*i+(-9999)*v+(3288)*D+(10001)*e+(2468)*c+(552)*x+(138)*fund by
   simp only[EdgeRate70.value,Q75E924,if_pos hg]
   exact _qLB fun _J=>_c19 _E 21 _J ans
  by_contra! hn
  have G:1+(1)*k+(8223)*r+(-8220)*e+(-4932)*g+(8339)*i+(-9999)*v+(3288)*D+(10001)*e+(2468)*c+(552)*x+(138)*fund≤0:=by clear * - hn;omega
  obtain A|A|A|A:=A
- ·exact _c20 _E 1 G B H K E N P U A F.1 Q S L C
- ·exact _c20 _E 2 G B H K E O P A F.1 Q S L C M
- ·exact _c20 _E 3 G B H K E N O P A T F.1 L C M
- ·exact _c20 _E 4 G b B E N U A T F.1 Q S d C M
+ .exact _c20 _E 1 G B H K E N P U A F.1 Q S L C
+ .exact _c20 _E 2 G B H K E O P A F.1 Q S L C M
+ .exact _c20 _E 3 G B H K E N O P A T F.1 L C M
+ .exact _c20 _E 4 G b B E N U A T F.1 Q S d C M
 theorem Q75E924good (height:h=256):Q75E924.Good72 138 h:=by
  refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts fund pos floor
  rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact Q75E924x0 base cur height pos floor
- ·exact Q75E924x1 base cur height pos floor
- ·exact Q75E924x2 base cur height pos floor
- ·exact Q75E924x3 base cur height pos floor
-
+ .exact Q75E924x0 base cur height pos floor
+ .exact Q75E924x1 base cur height pos floor
+ .exact Q75E924x2 base cur height pos floor
+ .exact Q75E924x3 base cur height pos floor
 def Q75E961 : EdgeRate70 :=⟨1,821296,-821293,-492088,749795,-999999,328144,1,246109,54996⟩
 private theorem Q75E961x0 (m:EdgeCore70 i v k r e w g a c x D h) (n:EdgeCase070 i v k r e w g a c x D h)
- (G:256≤h) (j:0≤fund) (P:8*k-4*w-34-31*i≤fund):0≤Q75E961.value i v k r e g c x D+13749*fund:=by
+ (G:256<=h) (j:0<=fund) (P:8*k-4*w-34-31*i<=fund):0<=Q75E961.value i v k r e g c x D+13749*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2]
  obtain ⟨L,o,T,p,H,b,l,d,q,C,O,V,Q⟩:=m
  obtain ⟨B,W,U,A,s,t,K,M,S,E⟩:=n
  have hg:¬0<g:=by clear * - B G;omega
- suffices ans:0≤(1)*k+(821296)*r+(-821293)*e+(-492088)*g+(749795)*i+(-999999)*v+(328144)*D+(1)*0+(246109)*c+(54996)*x+(13749)*fund by
+ suffices ans:0<=(1)*k+(821296)*r+(-821293)*e+(-492088)*g+(749795)*i+(-999999)*v+(328144)*D+(1)*0+(246109)*c+(54996)*x+(13749)*fund by
   simp only[EdgeRate70.value,Q75E961,if_neg hg]
   exact _qLB fun _J=>_c20 _E 5 _J ans
  by_contra! hn
  have F:1+(1)*k+(821296)*r+(-821293)*e+(-492088)*g+(749795)*i+(-999999)*v+(328144)*D+(1)*0+(246109)*c+(54996)*x+(13749)*fund≤0:=by clear * - hn;omega
  obtain E|E|E:=E
- ·obtain U|U:=U
-  ·obtain N|N:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 N Q.2 H b
-   ·obtain S|S|S:=S
-    ·exact _c20 _E 6 F G j O B.2 U T S E H l d C
-    ·exact _c20 _E 7 F P G L O B.2 W T S E H b C
-    ·obtain A|A:=A
-     ·exact _c20 _E 8 F N j L O Q.1 B.2 U A E b d C
-     ·obtain f|f:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 f Q.2 A.1 H
-      ·exact _c20 _E 9 F f j L O Q.1 B.2 U T S.2 E d C
-  ·obtain N|N:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 N Q.2 H b
-   ·obtain S|S|S:=S
-    ·exact _c20 _E 10 F P G L O B.2 U T S E H d C
-    ·exact _c20 _E 7 F P G L O B.2 W T S E H b C
-    ·obtain A|A:=A
-     ·exact _c20 _E 11 F N j L O Q.1 B.2 U A E b d C
-     ·obtain f|f:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 f Q.2 A.1 H
-      ·exact _c20 _E 12 F f j L O Q.1 B.2 A.1 A.2 T S.1 E C
- ·obtain U|U:=U
-  ·exact _c20 _E 13 F G j O V B.2 U T E H l d C
-  ·exact _c20 _E 14 F P G L O V B.2 U T E H d C
- ·obtain M|M|M|M:=M
-  ·exact _c20 _E 15 F P G L O B.2 W T M E H b C
-  ·exact _c20 _E 16 G M E
-  ·obtain N|N:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 N Q.2 H b
-   ·obtain A|A:=A
-    ·obtain K|K|K|K:=K
-     ·exact _c20 _E 17 F P G L O V B.2 W A K M H C
-     ·exact _c20 _E 18 F P G N L O V Q.1 B.2 W A K M C
-     ·exact _c20 _E 19 F P G O V B.2 W A K T M H C
-     ·exact _c20 _E 20 F P G N L O V Q.1 B.2 W A K M C
-    ·exact _c20 _E 21 F P G L O V B.2 A.1 A.2 T M H C
-  ·obtain N|N:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 N Q.2 H b
-   ·obtain A|A:=A
-    ·obtain K|K|K|K:=K
-     ·exact _c20 _E 22 F P G L V B.2 W A K M E H C
-     ·exact _c20 _E 23 F P G N L V Q.1 B.2 W A K M E C
-     ·exact _c20 _E 24 F P G V B.2 W A K T M E H C
-     ·exact _c20 _E 25 F P G N L V Q.1 B.2 W A K M E C
-    ·exact _c20 _E 26 F P G L V B.2 A.1 A.2 T M E H C
+ .obtain U|U:=U
+  .obtain N|N:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 N Q.2 H b
+   .obtain S|S|S:=S
+    .exact _c20 _E 6 F G j O B.2 U T S E H l d C
+    .exact _c20 _E 7 F P G L O B.2 W T S E H b C
+    .obtain A|A:=A
+     .exact _c20 _E 8 F N j L O Q.1 B.2 U A E b d C
+     .obtain f|f:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 f Q.2 A.1 H
+      .exact _c20 _E 9 F f j L O Q.1 B.2 U T S.2 E d C
+  .obtain N|N:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 N Q.2 H b
+   .obtain S|S|S:=S
+    .exact _c20 _E 10 F P G L O B.2 U T S E H d C
+    .exact _c20 _E 7 F P G L O B.2 W T S E H b C
+    .obtain A|A:=A
+     .exact _c20 _E 11 F N j L O Q.1 B.2 U A E b d C
+     .obtain f|f:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 f Q.2 A.1 H
+      .exact _c20 _E 12 F f j L O Q.1 B.2 A.1 A.2 T S.1 E C
+ .obtain U|U:=U
+  .exact _c20 _E 13 F G j O V B.2 U T E H l d C
+  .exact _c20 _E 14 F P G L O V B.2 U T E H d C
+ .obtain M|M|M|M:=M
+  .exact _c20 _E 15 F P G L O B.2 W T M E H b C
+  .exact _c20 _E 16 G M E
+  .obtain N|N:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 N Q.2 H b
+   .obtain A|A:=A
+    .obtain K|K|K|K:=K
+     .exact _c20 _E 17 F P G L O V B.2 W A K M H C
+     .exact _c20 _E 18 F P G N L O V Q.1 B.2 W A K M C
+     .exact _c20 _E 19 F P G O V B.2 W A K T M H C
+     .exact _c20 _E 20 F P G N L O V Q.1 B.2 W A K M C
+    .exact _c20 _E 21 F P G L O V B.2 A.1 A.2 T M H C
+  .obtain N|N:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 N Q.2 H b
+   .obtain A|A:=A
+    .obtain K|K|K|K:=K
+     .exact _c20 _E 22 F P G L V B.2 W A K M E H C
+     .exact _c20 _E 23 F P G N L V Q.1 B.2 W A K M E C
+     .exact _c20 _E 24 F P G V B.2 W A K T M E H C
+     .exact _c20 _E 25 F P G N L V Q.1 B.2 W A K M E C
+    .exact _c20 _E 26 F P G L V B.2 A.1 A.2 T M E H C
 private theorem Q75E961x1 (C:EdgeCore70 i v k r e w g a c x D h) (E:EdgeCase170 i v k r e w g a c x D h)
- (A:256≤h) (T:0≤fund) (F:8*k-4*w-34-31*i≤fund):0≤Q75E961.value i v k r e g c x D+13749*fund:=by
+ (A:256<=h) (T:0<=fund) (F:8*k-4*w-34-31*i<=fund):0<=Q75E961.value i v k r e g c x D+13749*fund:=by
  obtain ⟨G,U,H,V,K,W,L,M,b,N,O,P,d⟩:=C
  obtain ⟨B,f,j,l,m,n,o,p,q,s,t,Q,u,y,z,Ua⟩:=E
  have hg:0<g:=by clear * - B A;omega
- suffices ans:0≤(1)*k+(821296)*r+(-821293)*e+(-492088)*g+(749795)*i+(-999999)*v+(328144)*D+(1)*e+(246109)*c+(54996)*x+(13749)*fund by
+ suffices ans:0<=(1)*k+(821296)*r+(-821293)*e+(-492088)*g+(749795)*i+(-999999)*v+(328144)*D+(1)*e+(246109)*c+(54996)*x+(13749)*fund by
   simp only[EdgeRate70.value,Q75E961,if_pos hg]
   exact _qLB fun _J=>_c20 [r,e,g,k,v,i,x,c,D,0,0,fund] 27 _J ans
  by_contra! hn
  have S:1+(1)*k+(821296)*r+(-821293)*e+(-492088)*g+(749795)*i+(-999999)*v+(328144)*D+(1)*e+(246109)*c+(54996)*x+(13749)*fund≤0:=by clear * - hn;omega
  exact _c20 [r,e,g,k,v,i,x,c,D,w,h,fund] 28 S F A G O P B H Q K L M N
 private theorem Q75E961x2 (m:EdgeCore70 i v k r e w g a c x D h) (n:EdgeCase270 i v k r e w g a c x D h)
- (B:256≤h) (O:0≤fund) (V:8*k-4*w-34-31*i≤fund):0≤Q75E961.value i v k r e g c x D+13749*fund:=by
+ (B:256<=h) (O:0<=fund) (V:8*k-4*w-34-31*i<=fund):0<=Q75E961.value i v k r e g c x D+13749*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
  obtain ⟨P,p,Q,q,E,b,s,F,o,l,G,t,S⟩:=m
  obtain ⟨f,j,H,U,A,u,y,z,Ua,Ub,Uc,K,N,W,C,Ud,Ue,M⟩:=n
  have hg:0<g:=by clear * - f B;omega
- suffices ans:0≤(1)*k+(821296)*r+(-821293)*e+(-492088)*g+(749795)*i+(-999999)*v+(328144)*D+(1)*e+(246109)*c+(54996)*x+(13749)*fund by
+ suffices ans:0<=(1)*k+(821296)*r+(-821293)*e+(-492088)*g+(749795)*i+(-999999)*v+(328144)*D+(1)*e+(246109)*c+(54996)*x+(13749)*fund by
   simp only[EdgeRate70.value,Q75E961,if_pos hg]
   exact _qLB fun _J=>_c20 _E 27 _J ans
  by_contra! hn
  have L:1+(1)*k+(821296)*r+(-821293)*e+(-492088)*g+(749795)*i+(-999999)*v+(328144)*D+(1)*e+(246109)*c+(54996)*x+(13749)*fund≤0:=by clear * - hn;omega
  obtain M|M|M|M:=M
- ·obtain A|A|A:=A
-  ·obtain W|W:=W
-   ·obtain T|T:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 T S.2 E b
-    ·obtain C|C:=C
-     ·exact _c20 _E 29 L B T O P G S.1 U A K.1 N W C F
-     ·exact _c20 _E 30 L B O P G U A Q K.1 W C E F
-   ·exact _c20 _E 31 L V B P G U A Q K.1 N W E F
-  ·exact _c21 _E 0 B A M
-  ·exact _c21 _E 1 L V B P G A Q K.1 N M E b F
- ·obtain d|d:=lt_or_ge ((r-e)/2) 0
-  ·exact _c0 _E 1 d S.2 E b
-  ·obtain C|C:=C
-   ·obtain H|H:=H
-    ·obtain A|A|A:=A
-     ·exact _c21 _E 2 L B d O P G S.1 U A K.1 N C E F
-     ·exact _c21 _E 3 B H A
-     ·exact _c21 _E 4 L V B O G H A K.1 N C E b F
-    ·exact _c21 _E 5 L B d O P G S.1 H U K.1 C M b F
-   ·obtain T|T:=lt_or_ge ((r-e)/2) 1
-    ·exact _c0 _E 4 T S.2 C E
-    ·obtain H|H:=H
-     ·obtain A|A|A:=A
-      ·exact _c21 _E 6 L B T O P G S.1 U A Q K.1 N E F
-      ·exact _c21 _E 3 B H A
-      ·exact _c21 _E 7 L V B G j H A Q K.1 N C E F
-     ·exact _c21 _E 8 L B T O P G S.1 j H U Q K.1 M F
- ·exact _c21 _E 9 L V B O G f Q K.2 N M E F o l
- ·exact _c21 _E 10 L V B G f j Q K.1 N M E F l
+ .obtain A|A|A:=A
+  .obtain W|W:=W
+   .obtain T|T:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 T S.2 E b
+    .obtain C|C:=C
+     .exact _c20 _E 29 L B T O P G S.1 U A K.1 N W C F
+     .exact _c20 _E 30 L B O P G U A Q K.1 W C E F
+   .exact _c20 _E 31 L V B P G U A Q K.1 N W E F
+  .exact _c21 _E 0 B A M
+  .exact _c21 _E 1 L V B P G A Q K.1 N M E b F
+ .obtain d|d:=lt_or_ge ((r-e)/2) 0
+  .exact _c0 _E 1 d S.2 E b
+  .obtain C|C:=C
+   .obtain H|H:=H
+    .obtain A|A|A:=A
+     .exact _c21 _E 2 L B d O P G S.1 U A K.1 N C E F
+     .exact _c21 _E 3 B H A
+     .exact _c21 _E 4 L V B O G H A K.1 N C E b F
+    .exact _c21 _E 5 L B d O P G S.1 H U K.1 C M b F
+   .obtain T|T:=lt_or_ge ((r-e)/2) 1
+    .exact _c0 _E 4 T S.2 C E
+    .obtain H|H:=H
+     .obtain A|A|A:=A
+      .exact _c21 _E 6 L B T O P G S.1 U A Q K.1 N E F
+      .exact _c21 _E 3 B H A
+      .exact _c21 _E 7 L V B G j H A Q K.1 N C E F
+     .exact _c21 _E 8 L B T O P G S.1 j H U Q K.1 M F
+ .exact _c21 _E 9 L V B O G f Q K.2 N M E F o l
+ .exact _c21 _E 10 L V B G f j Q K.1 N M E F l
 private theorem Q75E961x3 (Ui:EdgeCore70 i v k r e w g a c x D h) (Uj:EdgeCase370 i v k r e w g a c x D h)
- (T:256≤h) (H:0≤fund) (V:8*k-4*w-34-31*i≤fund):0≤Q75E961.value i v k r e g c x D+13749*fund:=by
+ (T:256<=h) (H:0<=fund) (V:8*k-4*w-34-31*i<=fund):0<=Q75E961.value i v k r e g c x D+13749*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
  obtain ⟨Q,W,S,Ul,C,Um,Un,O,E,K,F,L,N⟩:=Ui
  obtain ⟨M,Uk,Uo,j,Up,A,Uq,Ur,Us,Ut,U,B,b,d,P⟩:=Uj
  have hg:0<g:=by clear * - M T;omega
- suffices ans:0≤(1)*k+(821296)*r+(-821293)*e+(-492088)*g+(749795)*i+(-999999)*v+(328144)*D+(1)*e+(246109)*c+(54996)*x+(13749)*fund by
+ suffices ans:0<=(1)*k+(821296)*r+(-821293)*e+(-492088)*g+(749795)*i+(-999999)*v+(328144)*D+(1)*e+(246109)*c+(54996)*x+(13749)*fund by
   simp only[EdgeRate70.value,Q75E961,if_pos hg]
   exact _qLB fun _J=>_c20 _E 27 _J ans
  by_contra! hn
  have G:1+(1)*k+(821296)*r+(-821293)*e+(-492088)*g+(749795)*i+(-999999)*v+(328144)*D+(1)*e+(246109)*c+(54996)*x+(13749)*fund≤0:=by clear * - hn;omega
  obtain A|A|A|A:=A
- ·exact _c21 _E 11 G V T H F L j A B.1 b d C O E
- ·exact _c21 _E 12 G V T H F M A B.1 b d C O E K
- ·obtain f|f:=lt_or_ge ((r-e)/2) 358
-  ·exact _c21 _E 13 T f W N.2 M A S B.1 C O E
-  ·obtain Uh|Uh:=lt_or_ge e 1
-   ·exact _c21 _E 14 G T Uh H Q F L M Uk A B.1 O E K
-   ·obtain U|U|U|U:=U
-    ·exact _c21 _E 15 G V T H F L j A S U B.1 C O E
-    ·exact _c21 _E 16 G V f H F N.1 U B.1 b d C O E K
-    ·exact _c21 _E 17 G V T H F L M S U B.1 C O E K
-    ·obtain P|P:=P
-     ·obtain l|l:=lt_or_ge k 666
-      ·exact _c21 _E 18 G f l H W F L N.1 M S B.1 C O E K
-      ·obtain m|m:=lt_or_ge ((r-e)/2) 359
-       ·exact _c21 _E 19 G l m H Q F L N.2 M A B.1 P C E K
-       ·obtain n|n:=lt_or_ge k 668
-        ·exact _c21 _E 20 G m n H F L N.1 M A S B.1 C O E K
-        ·obtain o|o:=lt_or_ge ((r-e)/2) 360
-         ·exact _c21 _E 21 G n o H Q F L N.2 M A B.1 P C E K
-         ·obtain p|p:=lt_or_ge k 670
-          ·exact _c21 _E 22 G p o H F L N.1 M A B.1 P C O E K
-          ·obtain q|q:=lt_or_ge ((r-e)/2) 361
-           ·exact _c21 _E 23 G p q H Q F L N.2 M A B.1 P C E K
-           ·obtain s|s:=lt_or_ge k 672
-            ·exact _c21 _E 24 G q s H F L N.1 M A B.1 P C O E K
-            ·obtain t|t:=lt_or_ge ((r-e)/2) 362
-             ·exact _c21 _E 25 G s t H Q F L N.2 M A B.1 P C E K
-             ·obtain u|u:=lt_or_ge k 674
-              ·exact _c21 _E 26 G t u H F L N.1 M A B.1 P C O E K
-              ·obtain y|y:=lt_or_ge ((r-e)/2) 363
-               ·exact _c21 _E 27 G u y H Q F L N.2 M A B.1 P C E K
-               ·obtain z|z:=lt_or_ge k 676
-                ·exact _c21 _E 28 G y z H F L N.1 M A B.1 P C O E K
-                ·obtain Ua|Ua:=lt_or_ge ((r-e)/2) 364
-                 ·exact _c21 _E 29 G z Ua H Q F L N.2 M A B.1 P C E K
-                 ·obtain Ub|Ub:=lt_or_ge k 677
-                  ·exact _c21 _E 30 G Ua Ub H W F L N.1 M S B.1 C O E K
-                  ·obtain Uc|Uc:=lt_or_ge ((r-e)/2) 365
-                   ·exact _c21 _E 31 G Ub Uc H Q F L N.2 M A B.1 P C E K
-                   ·obtain Ud|Ud:=lt_or_ge k 679
-                    ·exact _c22 _E 0 G Uc Ud H W F L N.1 M S B.1 C O E K
-                    ·obtain Ue|Ue:=lt_or_ge ((r-e)/2) 366
-                     ·exact _c22 _E 1 G Ud Ue H Q F L N.2 M A B.1 P C E K
-                     ·obtain Uf|Uf:=lt_or_ge k 681
-                      ·exact _c22 _E 2 G Ue Uf H F L N.1 M A S B.1 C O E K
-                      ·obtain Ug|Ug:=lt_or_ge ((r-e)/2) 367
-                       ·exact _c22 _E 3 G Uf Ug H Q F L N.2 M A B.1 P C E K
-                       ·exact _c22 _E 4 G Ug H Q F L N.1 M A B.1 P C O E K
-     ·exact _c22 _E 5 G T H Q F L M A S B.1 P.1 C O K
- ·exact _c22 _E 6 G V T F L j A S B.1 b d C E K
-theorem Q75E961good (height:256≤h):Q75E961.Good72 13749 h:=by
+ .exact _c21 _E 11 G V T H F L j A B.1 b d C O E
+ .exact _c21 _E 12 G V T H F M A B.1 b d C O E K
+ .obtain f|f:=lt_or_ge ((r-e)/2) 358
+  .exact _c21 _E 13 T f W N.2 M A S B.1 C O E
+  .obtain Uh|Uh:=lt_or_ge e 1
+   .exact _c21 _E 14 G T Uh H Q F L M Uk A B.1 O E K
+   .obtain U|U|U|U:=U
+    .exact _c21 _E 15 G V T H F L j A S U B.1 C O E
+    .exact _c21 _E 16 G V f H F N.1 U B.1 b d C O E K
+    .exact _c21 _E 17 G V T H F L M S U B.1 C O E K
+    .obtain P|P:=P
+     .obtain l|l:=lt_or_ge k 666
+      .exact _c21 _E 18 G f l H W F L N.1 M S B.1 C O E K
+      .obtain m|m:=lt_or_ge ((r-e)/2) 359
+       .exact _c21 _E 19 G l m H Q F L N.2 M A B.1 P C E K
+       .obtain n|n:=lt_or_ge k 668
+        .exact _c21 _E 20 G m n H F L N.1 M A S B.1 C O E K
+        .obtain o|o:=lt_or_ge ((r-e)/2) 360
+         .exact _c21 _E 21 G n o H Q F L N.2 M A B.1 P C E K
+         .obtain p|p:=lt_or_ge k 670
+          .exact _c21 _E 22 G p o H F L N.1 M A B.1 P C O E K
+          .obtain q|q:=lt_or_ge ((r-e)/2) 361
+           .exact _c21 _E 23 G p q H Q F L N.2 M A B.1 P C E K
+           .obtain s|s:=lt_or_ge k 672
+            .exact _c21 _E 24 G q s H F L N.1 M A B.1 P C O E K
+            .obtain t|t:=lt_or_ge ((r-e)/2) 362
+             .exact _c21 _E 25 G s t H Q F L N.2 M A B.1 P C E K
+             .obtain u|u:=lt_or_ge k 674
+              .exact _c21 _E 26 G t u H F L N.1 M A B.1 P C O E K
+              .obtain y|y:=lt_or_ge ((r-e)/2) 363
+               .exact _c21 _E 27 G u y H Q F L N.2 M A B.1 P C E K
+               .obtain z|z:=lt_or_ge k 676
+                .exact _c21 _E 28 G y z H F L N.1 M A B.1 P C O E K
+                .obtain Ua|Ua:=lt_or_ge ((r-e)/2) 364
+                 .exact _c21 _E 29 G z Ua H Q F L N.2 M A B.1 P C E K
+                 .obtain Ub|Ub:=lt_or_ge k 677
+                  .exact _c21 _E 30 G Ua Ub H W F L N.1 M S B.1 C O E K
+                  .obtain Uc|Uc:=lt_or_ge ((r-e)/2) 365
+                   .exact _c21 _E 31 G Ub Uc H Q F L N.2 M A B.1 P C E K
+                   .obtain Ud|Ud:=lt_or_ge k 679
+                    .exact _c22 _E 0 G Uc Ud H W F L N.1 M S B.1 C O E K
+                    .obtain Ue|Ue:=lt_or_ge ((r-e)/2) 366
+                     .exact _c22 _E 1 G Ud Ue H Q F L N.2 M A B.1 P C E K
+                     .obtain Uf|Uf:=lt_or_ge k 681
+                      .exact _c22 _E 2 G Ue Uf H F L N.1 M A S B.1 C O E K
+                      .obtain Ug|Ug:=lt_or_ge ((r-e)/2) 367
+                       .exact _c22 _E 3 G Uf Ug H Q F L N.2 M A B.1 P C E K
+                       .exact _c22 _E 4 G Ug H Q F L N.1 M A B.1 P C O E K
+     .exact _c22 _E 5 G T H Q F L M A S B.1 P.1 C O K
+ .exact _c22 _E 6 G V T F L j A S B.1 b d C E K
+theorem Q75E961good (height:256<=h):Q75E961.Good72 13749 h:=by
  refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts fund pos floor
  rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact Q75E961x0 base cur height pos floor
- ·exact Q75E961x1 base cur height pos floor
- ·exact Q75E961x2 base cur height pos floor
- ·exact Q75E961x3 base cur height pos floor
+ .exact Q75E961x0 base cur height pos floor
+ .exact Q75E961x1 base cur height pos floor
+ .exact Q75E961x2 base cur height pos floor
+ .exact Q75E961x3 base cur height pos floor
 def Q75F105 : EdgeRate70 :=⟨657,4349,-4999,-2919,658,-9999,1947,1,1461,329⟩
 private theorem Q75F105x0 (l:EdgeCore70 i v k r e w g a c x D h) (m:EdgeCase070 i v k r e w g a c x D h)
- (M:h=32) (o:0≤fund) (p:8*k-4*w-34-31*i≤fund):0≤Q75F105.value i v k r e g c x D+0*fund:=by
+ (M:h=32) (o:0<=fund) (p:8*k-4*w-34-31*i<=fund):0<=Q75F105.value i v k r e g c x D+0*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2]
  obtain ⟨N,n,Q,q,L,f,j,U,s,E,P,S,K⟩:=l
  obtain ⟨C,V,W,A,t,u,B,O,T,G⟩:=m
  have hg:¬0<g:=by clear * - C M;omega
- suffices ans:0≤(657)*k+(4349)*r+(-4999)*e+(-2919)*g+(658)*i+(-9999)*v+(1947)*D+(1)*0+(1461)*c+(329)*x by
+ suffices ans:0<=(657)*k+(4349)*r+(-4999)*e+(-2919)*g+(658)*i+(-9999)*v+(1947)*D+(1)*0+(1461)*c+(329)*x by
   simp only[EdgeRate70.value,Q75F105,if_neg hg]
   exact _qLB fun _J=>_c22 _E 7 _J ans
  by_contra! hn
- have F:1+(657)*k+(4349)*r+(-4999)*e+(-2919)*g+(658)*i+(-9999)*v+(1947)*D+(1)*0+(1461)*c+(329)*x≤0:=by clear * - hn;omega
+ have F:1+(657)*k+(4349)*r+(-4999)*e+(-2919)*g+(658)*i+(-9999)*v+(1947)*D+(1)*0+(1461)*c+(329)*x<=0:=by clear * - hn;omega
  obtain G|G|G:=G
- ·obtain d|d:=lt_or_ge ((r-e)/2) 0
-  ·exact _c0 _E 1 d K.2 L f
-  ·obtain T|T|T:=T
-   ·obtain W|W:=W
-    ·exact _c22 _E 8 F M P C.2 W Q T G L j U E
-    ·exact _c22 _E 9 F M N P C.2 W Q T G L U E
-   ·exact _c22 _E 10 F M d N P K.1 C.2 V Q T G L E
-   ·obtain B|B|B|B:=B
-    ·obtain A|A:=A
-     ·exact _c22 _E 11 F N P C.2 A B T.1 G L U E
-     ·obtain H|H:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 H K.2 B L
-      ·exact _c22 _E 12 F H N P K.1 C.2 A.1 A.2 Q T.1 G E
-    ·obtain A|A:=A
-     ·exact _c22 _E 13 F d N P K.1 C.2 A B T.1 G U E
-     ·exact _c0 _E 20 A.1 B
-    ·exact _c22 _E 14 F n P C.2 B Q T.2 G L U E
-    ·obtain A|A:=A
-     ·exact _c22 _E 15 F d N P K.1 C.2 A B T.1 G U E
-     ·obtain H|H:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 H K.2 A.1 L
-      ·exact _c22 _E 16 F H N P K.1 C.2 B Q T.1 G U E
- ·obtain W|W:=W
-  ·exact _c22 _E 17 F M P S C.2 W Q G L j U E
-  ·exact _c22 _E 18 F M N P S C.2 W Q G L U E
- ·obtain O|O|O|O:=O
-  ·exact _c22 _E 19 F M N P C.2 V Q O G L f E
-  ·exact _c11 _E 10 M O G
-  ·obtain b|b:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 b K.2 L f
-   ·obtain B|B|B|B:=B
-    ·obtain A|A:=A
-     ·exact _c22 _E 20 F M N P S C.2 V A B O L E
-     ·obtain H|H:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 H K.2 B L
-      ·exact _c22 _E 21 F M H N P S K.1 C.2 A.1 A.2 Q O E
-    ·obtain A|A:=A
-     ·exact _c22 _E 22 F M b N P S K.1 C.2 V A B O E
-     ·exact _c0 _E 20 A.1 B
-    ·obtain A|A:=A
-     ·exact _c22 _E 23 F M P S C.2 V A B Q O L E
-     ·exact _c0 _E 22 A.2 B
-    ·obtain A|A:=A
-     ·exact _c22 _E 24 F M b N P S K.1 C.2 V A B O E
-     ·obtain H|H:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 H K.2 A.1 L
-      ·exact _c22 _E 21 F M H N P S K.1 C.2 A.1 A.2 Q O E
-  ·obtain b|b:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 b K.2 L f
-   ·obtain B|B|B|B:=B
-    ·obtain A|A:=A
-     ·exact _c22 _E 25 F M N S C.2 V A B O G L E
-     ·obtain H|H:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 H K.2 B L
-      ·exact _c22 _E 26 F M H N S K.1 C.2 A.1 A.2 Q O G E
-    ·obtain A|A:=A
-     ·exact _c22 _E 27 F M b N S K.1 C.2 V A B O G E
-     ·exact _c0 _E 20 A.1 B
-    ·obtain A|A:=A
-     ·exact _c22 _E 28 F M S C.2 V A B Q O G L E
-     ·exact _c0 _E 22 A.2 B
-    ·obtain A|A:=A
-     ·exact _c22 _E 29 F M b N S K.1 C.2 V A B O G E
-     ·obtain H|H:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 H K.2 A.1 L
-      ·exact _c22 _E 26 F M H N S K.1 C.2 A.1 A.2 Q O G E
+ .obtain d|d:=lt_or_ge ((r-e)/2) 0
+  .exact _c0 _E 1 d K.2 L f
+  .obtain T|T|T:=T
+   .obtain W|W:=W
+    .exact _c22 _E 8 F M P C.2 W Q T G L j U E
+    .exact _c22 _E 9 F M N P C.2 W Q T G L U E
+   .exact _c22 _E 10 F M d N P K.1 C.2 V Q T G L E
+   .obtain B|B|B|B:=B
+    .obtain A|A:=A
+     .exact _c22 _E 11 F N P C.2 A B T.1 G L U E
+     .obtain H|H:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 H K.2 B L
+      .exact _c22 _E 12 F H N P K.1 C.2 A.1 A.2 Q T.1 G E
+    .obtain A|A:=A
+     .exact _c22 _E 13 F d N P K.1 C.2 A B T.1 G U E
+     .exact _c0 _E 20 A.1 B
+    .exact _c22 _E 14 F n P C.2 B Q T.2 G L U E
+    .obtain A|A:=A
+     .exact _c22 _E 15 F d N P K.1 C.2 A B T.1 G U E
+     .obtain H|H:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 H K.2 A.1 L
+      .exact _c22 _E 16 F H N P K.1 C.2 B Q T.1 G U E
+ .obtain W|W:=W
+  .exact _c22 _E 17 F M P S C.2 W Q G L j U E
+  .exact _c22 _E 18 F M N P S C.2 W Q G L U E
+ .obtain O|O|O|O:=O
+  .exact _c22 _E 19 F M N P C.2 V Q O G L f E
+  .exact _c11 _E 10 M O G
+  .obtain b|b:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 b K.2 L f
+   .obtain B|B|B|B:=B
+    .obtain A|A:=A
+     .exact _c22 _E 20 F M N P S C.2 V A B O L E
+     .obtain H|H:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 H K.2 B L
+      .exact _c22 _E 21 F M H N P S K.1 C.2 A.1 A.2 Q O E
+    .obtain A|A:=A
+     .exact _c22 _E 22 F M b N P S K.1 C.2 V A B O E
+     .exact _c0 _E 20 A.1 B
+    .obtain A|A:=A
+     .exact _c22 _E 23 F M P S C.2 V A B Q O L E
+     .exact _c0 _E 22 A.2 B
+    .obtain A|A:=A
+     .exact _c22 _E 24 F M b N P S K.1 C.2 V A B O E
+     .obtain H|H:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 H K.2 A.1 L
+      .exact _c22 _E 21 F M H N P S K.1 C.2 A.1 A.2 Q O E
+  .obtain b|b:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 b K.2 L f
+   .obtain B|B|B|B:=B
+    .obtain A|A:=A
+     .exact _c22 _E 25 F M N S C.2 V A B O G L E
+     .obtain H|H:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 H K.2 B L
+      .exact _c22 _E 26 F M H N S K.1 C.2 A.1 A.2 Q O G E
+    .obtain A|A:=A
+     .exact _c22 _E 27 F M b N S K.1 C.2 V A B O G E
+     .exact _c0 _E 20 A.1 B
+    .obtain A|A:=A
+     .exact _c22 _E 28 F M S C.2 V A B Q O G L E
+     .exact _c0 _E 22 A.2 B
+    .obtain A|A:=A
+     .exact _c22 _E 29 F M b N S K.1 C.2 V A B O G E
+     .obtain H|H:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 H K.2 A.1 L
+      .exact _c22 _E 26 F M H N S K.1 C.2 A.1 A.2 Q O G E
 private theorem Q75F105x1 (C:EdgeCore70 i v k r e w g a c x D h) (E:EdgeCase170 i v k r e w g a c x D h)
- (A:h=32) (Q:0≤fund) (S:8*k-4*w-34-31*i≤fund):0≤Q75F105.value i v k r e g c x D+0*fund:=by
+ (A:h=32) (Q:0<=fund) (S:8*k-4*w-34-31*i<=fund):0<=Q75F105.value i v k r e g c x D+0*fund:=by
  obtain ⟨F,T,G,U,H,V,K,W,b,L,M,N,d⟩:=C
  obtain ⟨B,f,j,l,m,n,o,p,q,s,t,O,u,y,z,Ua⟩:=E
  have hg:0<g:=by clear * - B A;omega
- suffices ans:0≤(657)*k+(4349)*r+(-4999)*e+(-2919)*g+(658)*i+(-9999)*v+(1947)*D+(1)*e+(1461)*c+(329)*x by
+ suffices ans:0<=(657)*k+(4349)*r+(-4999)*e+(-2919)*g+(658)*i+(-9999)*v+(1947)*D+(1)*e+(1461)*c+(329)*x by
   simp only[EdgeRate70.value,Q75F105,if_pos hg]
   exact _qLB fun _J=>_c22 [r,e,g,k,v,i,x,c,D,0,0,fund] 30 _J ans
  by_contra! hn
- have P:1+(657)*k+(4349)*r+(-4999)*e+(-2919)*g+(658)*i+(-9999)*v+(1947)*D+(1)*e+(1461)*c+(329)*x≤0:=by clear * - hn;omega
+ have P:1+(657)*k+(4349)*r+(-4999)*e+(-2919)*g+(658)*i+(-9999)*v+(1947)*D+(1)*e+(1461)*c+(329)*x<=0:=by clear * - hn;omega
  exact _c22 [r,e,g,k,v,i,x,c,D,0,h] 31 P A F M N B G O H K L
 private theorem Q75F105x2 (p:EdgeCore70 i v k r e w g a c x D h) (q:EdgeCase270 i v k r e w g a c x D h)
- (B:h=32) (u:0≤fund) (y:8*k-4*w-34-31*i≤fund):0≤Q75F105.value i v k r e g c x D+0*fund:=by
+ (B:h=32) (u:0<=fund) (y:8*k-4*w-34-31*i<=fund):0<=Q75F105.value i v k r e g c x D+0*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
  obtain ⟨V,s,N,z,C,j,Ua,L,t,o,G,Ub,P⟩:=p
  obtain ⟨l,d,E,O,A,Uc,Ud,Ue,Uf,Ug,Uh,M,T,K,F,Ui,Uj,Q⟩:=q
  have hg:0<g:=by clear * - l B;omega
- suffices ans:0≤(657)*k+(4349)*r+(-4999)*e+(-2919)*g+(658)*i+(-9999)*v+(1947)*D+(1)*e+(1461)*c+(329)*x by
+ suffices ans:0<=(657)*k+(4349)*r+(-4999)*e+(-2919)*g+(658)*i+(-9999)*v+(1947)*D+(1)*e+(1461)*c+(329)*x by
   simp only[EdgeRate70.value,Q75F105,if_pos hg]
   exact _qLB fun _J=>_c22 _E 30 _J ans
  by_contra! hn
- have H:1+(657)*k+(4349)*r+(-4999)*e+(-2919)*g+(658)*i+(-9999)*v+(1947)*D+(1)*e+(1461)*c+(329)*x≤0:=by clear * - hn;omega
+ have H:1+(657)*k+(4349)*r+(-4999)*e+(-2919)*g+(658)*i+(-9999)*v+(1947)*D+(1)*e+(1461)*c+(329)*x<=0:=by clear * - hn;omega
  obtain Q|Q|Q|Q:=Q
- ·obtain A|A|A:=A
-  ·obtain K|K:=K
-   ·obtain m|m:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 m P.2 C j
-    ·obtain F|F:=F
-     ·exact _c23 _E 0 H B m V G P.1 O A M.1 K F C L
-     ·obtain S|S:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 S P.2 F C
-      ·exact _c23 _E 1 H B S V G P.1 O A N M.1 K C L
-   ·exact _c23 _E 2 H B G d O A N M.1 T K C L
-  ·exact _c11 _E 25 B A Q
-  ·exact _c23 _E 3 H B V G A N M.1 T Q C j L
- ·obtain W|W:=lt_or_ge ((r-e)/2) 0
-  ·exact _c0 _E 1 W P.2 C j
-  ·obtain U|U:=lt_or_ge k 1
-   ·obtain E|E:=E
-    ·obtain A|A|A:=A
-     ·obtain K|K:=K
-      ·obtain F|F:=F
-       ·exact _c23 _E 4 H B W U G P.1 O A M.1 K F C L
-       ·exact _c23 _E 5 H B U G O A N M.1 K F C L
-      ·exact _c23 _E 6 H B U G O A N M.1 T K C L
-     ·exact _c11 _E 27 B E A
-     ·exact _c23 _E 7 H B U G E A N M.1 T C j L
-    ·obtain F|F:=F
-     ·obtain S|S:=lt_or_ge i 1
-      ·exact _c23 _E 8 H B W U S G P.1 E O M.1 F Q L
-      ·obtain b|b:=lt_or_ge e 1
-       ·exact _c23 _E 9 H B S b G E O M.1 F Q j L
-       ·obtain n|n:=lt_or_ge k 0
-        ·exact _c23 _E 10 W b n s P.1 N M.1 L
-        ·exact _c23 _E 11 H B W S n G P.1 E O F Q C
-     ·exact _c23 _E 12 H B U G E O N M.1 F Q C L
-   ·obtain F|F:=F
-    ·obtain E|E:=E
-     ·obtain A|A|A:=A
-      ·obtain K|K:=K
-       ·exact _c23 _E 13 H B W U V G P.1 O A K F C
-       ·exact _c23 _E 14 H B G O A N M.1 T K F C L
-      ·exact _c11 _E 27 B E A
-      ·exact _c23 _E 15 H B U G E A N T F C j
-     ·exact _c23 _E 16 H B W U V G P.1 E O F Q C
-    ·obtain f|f:=lt_or_ge ((r-e)/2) 1
-     ·exact _c0 _E 4 f P.2 F C
-     ·obtain S|S:=lt_or_ge v 1
-      ·obtain E|E:=E
-       ·obtain A|A|A:=A
-        ·exact _c23 _E 17 H B U f S G P.1 O A N T C
-        ·exact _c11 _E 27 B E A
-        ·exact _c23 _E 18 H B U S G E A N T F C
-       ·exact _c23 _E 19 H B f S V G P.1 E O M.1 Q C L
-      ·obtain b|b:=lt_or_ge k 3
-       ·exact _c23 _E 20 f S b P.1 d N M.1 L
-       ·obtain E|E:=E
-        ·obtain A|A|A:=A
-         ·obtain K|K:=K
-          ·exact _c23 _E 21 H B f b V G P.1 d O A K C
-          ·exact _c23 _E 2 H B G d O A N M.1 T K C L
-         ·exact _c11 _E 27 B E A
-         ·exact _c23 _E 22 H B G d E A N M.1 T F C L
-        ·exact _c23 _E 23 H B f b V G P.1 E O N Q C
- ·exact _c23 _E 24 H B G l d N M.2 T Q C L t o
- ·exact _c23 _E 25 H B G l d N M.1 T Q C L o
+ .obtain A|A|A:=A
+  .obtain K|K:=K
+   .obtain m|m:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 m P.2 C j
+    .obtain F|F:=F
+     .exact _c23 _E 0 H B m V G P.1 O A M.1 K F C L
+     .obtain S|S:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 S P.2 F C
+      .exact _c23 _E 1 H B S V G P.1 O A N M.1 K C L
+   .exact _c23 _E 2 H B G d O A N M.1 T K C L
+  .exact _c11 _E 25 B A Q
+  .exact _c23 _E 3 H B V G A N M.1 T Q C j L
+ .obtain W|W:=lt_or_ge ((r-e)/2) 0
+  .exact _c0 _E 1 W P.2 C j
+  .obtain U|U:=lt_or_ge k 1
+   .obtain E|E:=E
+    .obtain A|A|A:=A
+     .obtain K|K:=K
+      .obtain F|F:=F
+       .exact _c23 _E 4 H B W U G P.1 O A M.1 K F C L
+       .exact _c23 _E 5 H B U G O A N M.1 K F C L
+      .exact _c23 _E 6 H B U G O A N M.1 T K C L
+     .exact _c11 _E 27 B E A
+     .exact _c23 _E 7 H B U G E A N M.1 T C j L
+    .obtain F|F:=F
+     .obtain S|S:=lt_or_ge i 1
+      .exact _c23 _E 8 H B W U S G P.1 E O M.1 F Q L
+      .obtain b|b:=lt_or_ge e 1
+       .exact _c23 _E 9 H B S b G E O M.1 F Q j L
+       .obtain n|n:=lt_or_ge k 0
+        .exact _c23 _E 10 W b n s P.1 N M.1 L
+        .exact _c23 _E 11 H B W S n G P.1 E O F Q C
+     .exact _c23 _E 12 H B U G E O N M.1 F Q C L
+   .obtain F|F:=F
+    .obtain E|E:=E
+     .obtain A|A|A:=A
+      .obtain K|K:=K
+       .exact _c23 _E 13 H B W U V G P.1 O A K F C
+       .exact _c23 _E 14 H B G O A N M.1 T K F C L
+      .exact _c11 _E 27 B E A
+      .exact _c23 _E 15 H B U G E A N T F C j
+     .exact _c23 _E 16 H B W U V G P.1 E O F Q C
+    .obtain f|f:=lt_or_ge ((r-e)/2) 1
+     .exact _c0 _E 4 f P.2 F C
+     .obtain S|S:=lt_or_ge v 1
+      .obtain E|E:=E
+       .obtain A|A|A:=A
+        .exact _c23 _E 17 H B U f S G P.1 O A N T C
+        .exact _c11 _E 27 B E A
+        .exact _c23 _E 18 H B U S G E A N T F C
+       .exact _c23 _E 19 H B f S V G P.1 E O M.1 Q C L
+      .obtain b|b:=lt_or_ge k 3
+       .exact _c23 _E 20 f S b P.1 d N M.1 L
+       .obtain E|E:=E
+        .obtain A|A|A:=A
+         .obtain K|K:=K
+          .exact _c23 _E 21 H B f b V G P.1 d O A K C
+          .exact _c23 _E 2 H B G d O A N M.1 T K C L
+         .exact _c11 _E 27 B E A
+         .exact _c23 _E 22 H B G d E A N M.1 T F C L
+        .exact _c23 _E 23 H B f b V G P.1 E O N Q C
+ .exact _c23 _E 24 H B G l d N M.2 T Q C L t o
+ .exact _c23 _E 25 H B G l d N M.1 T Q C L o
 private theorem Q75F105x3 (V:EdgeCore70 i v k r e w g a c x D h) (W:EdgeCase370 i v k r e w g a c x D h)
- (B:h=32) (b:0≤fund) (d:8*k-4*w-34-31*i≤fund):0≤Q75F105.value i v k r e g c x D+0*fund:=by
+ (B:h=32) (b:0<=fund) (d:8*k-4*w-34-31*i<=fund):0<=Q75F105.value i v k r e g c x D+0*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,0,a]
  obtain ⟨S,f,C,j,E,l,m,L,M,N,F,O,n⟩:=V
  obtain ⟨P,T,o,U,p,A,q,s,t,u,y,G,Q,z,H⟩:=W
  have hg:0<g:=by clear * - P B;omega
- suffices ans:0≤(657)*k+(4349)*r+(-4999)*e+(-2919)*g+(658)*i+(-9999)*v+(1947)*D+(1)*e+(1461)*c+(329)*x by
+ suffices ans:0<=(657)*k+(4349)*r+(-4999)*e+(-2919)*g+(658)*i+(-9999)*v+(1947)*D+(1)*e+(1461)*c+(329)*x by
   simp only[EdgeRate70.value,Q75F105,if_pos hg]
   exact _qLB fun _J=>_c22 _E 30 _J ans
  by_contra! hn
- have K:1+(657)*k+(4349)*r+(-4999)*e+(-2919)*g+(658)*i+(-9999)*v+(1947)*D+(1)*e+(1461)*c+(329)*x≤0:=by clear * - hn;omega
+ have K:1+(657)*k+(4349)*r+(-4999)*e+(-2919)*g+(658)*i+(-9999)*v+(1947)*D+(1)*e+(1461)*c+(329)*x<=0:=by clear * - hn;omega
  obtain A|A|A|A:=A
- ·exact _c23 _E 26 K B F O T U A C G.1 Q E L M
- ·exact _c23 _E 27 K B F P T A C G.1 Q E L M N
- ·obtain H|H:=H
-  ·exact _c23 _E 28 K B F O P A C G.1 H E L M N
-  ·exact _c23 _E 29 K B S F O P A C G.1 H.1 E L N
- ·exact _c23 _E 30 K B S F O U A C G.1 Q E M N
+ .exact _c23 _E 26 K B F O T U A C G.1 Q E L M
+ .exact _c23 _E 27 K B F P T A C G.1 Q E L M N
+ .obtain H|H:=H
+  .exact _c23 _E 28 K B F O P A C G.1 H E L M N
+  .exact _c23 _E 29 K B S F O P A C G.1 H.1 E L N
+ .exact _c23 _E 30 K B S F O U A C G.1 Q E M N
 theorem Q75F105good (height:h=32):Q75F105.Good72 0 h:=by
  refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts fund pos floor
  rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact Q75F105x0 base cur height pos floor
- ·exact Q75F105x1 base cur height pos floor
- ·exact Q75F105x2 base cur height pos floor
- ·exact Q75F105x3 base cur height pos floor
-
+ .exact Q75F105x0 base cur height pos floor
+ .exact Q75F105x1 base cur height pos floor
+ .exact Q75F105x2 base cur height pos floor
+ .exact Q75F105x3 base cur height pos floor
 def Q75F183 : EdgeRate70 :=⟨1320,8686,-9999,-5906,1321,-9999,3938,1,2954,661⟩
 private theorem Q75F183x0 (j:EdgeCore70 i v k r e w g a c x D h) (l:EdgeCase070 i v k r e w g a c x D h)
- (H:h=64) (n:0≤fund) (o:8*k-4*w-34-31*i≤fund):0≤Q75F183.value i v k r e g c x D+0*fund:=by
+ (H:h=64) (n:0<=fund) (o:8*k-4*w-34-31*i<=fund):0<=Q75F183.value i v k r e g c x D+0*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2]
  obtain ⟨M,m,O,p,K,b,f,U,q,E,N,P,V⟩:=j
  obtain ⟨C,S,T,A,s,t,B,L,Q,G⟩:=l
  have hg:¬0<g:=by clear * - C H;omega
- suffices ans:0≤(1320)*k+(8686)*r+(-9999)*e+(-5906)*g+(1321)*i+(-9999)*v+(3938)*D+(1)*0+(2954)*c+(661)*x by
+ suffices ans:0<=(1320)*k+(8686)*r+(-9999)*e+(-5906)*g+(1321)*i+(-9999)*v+(3938)*D+(1)*0+(2954)*c+(661)*x by
   simp only[EdgeRate70.value,Q75F183,if_neg hg]
   exact _qLB fun _J=>_c23 _E 31 _J ans
  by_contra! hn
- have F:1+(1320)*k+(8686)*r+(-9999)*e+(-5906)*g+(1321)*i+(-9999)*v+(3938)*D+(1)*0+(2954)*c+(661)*x≤0:=by clear * - hn;omega
+ have F:1+(1320)*k+(8686)*r+(-9999)*e+(-5906)*g+(1321)*i+(-9999)*v+(3938)*D+(1)*0+(2954)*c+(661)*x<=0:=by clear * - hn;omega
  obtain G|G|G:=G
- ·obtain d|d:=lt_or_ge ((r-e)/2) 0
-  ·exact _c0 _E 1 d V.2 K b
-  ·obtain Q|Q|Q:=Q
-   ·obtain T|T:=T
-    ·exact _c24 _E 0 F H N C.2 T O Q G K f U E
-    ·exact _c24 _E 1 F H M N C.2 T O Q G K U E
-   ·exact _c24 _E 2 F H M N C.2 S O Q G K b E
-   ·obtain B|B|B|B:=B
-    ·exact _c24 _E 3 F M N C.2 B O Q.1 G K U E
-    ·obtain A|A:=A
-     ·exact _c24 _E 4 F d M N V.1 C.2 A B Q.1 G U E
-     ·exact _c0 _E 20 A.1 B
-    ·exact _c24 _E 5 F m N C.2 B O Q.2 G K U E
-    ·obtain A|A:=A
-     ·exact _c24 _E 6 F d M N V.1 C.2 A B Q.1 G U E
-     ·exact _c24 _E 7 F M N C.2 A.1 A.2 O Q.1 G K E
- ·obtain T|T:=T
-  ·exact _c24 _E 8 F H N P C.2 T O G K f U E
-  ·exact _c24 _E 9 F H M N P C.2 T O G K U E
- ·obtain L|L|L|L:=L
-  ·exact _c24 _E 10 F H M N C.2 S O L G K b E
-  ·exact _c14 _E 1 H L G
-  ·obtain W|W:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 W V.2 K b
-   ·obtain B|B|B|B:=B
-    ·obtain A|A:=A
-     ·exact _c24 _E 11 F H M N P C.2 S A B L K E
-     ·exact _c24 _E 12 F H M N P C.2 A.1 A.2 O L K E
-    ·obtain A|A:=A
-     ·exact _c24 _E 13 F H W M N P V.1 C.2 S A B L E
-     ·exact _c0 _E 20 A.1 B
-    ·obtain A|A:=A
-     ·exact _c24 _E 14 F H N P C.2 S A B O L K E
-     ·exact _c0 _E 22 A.2 B
-    ·obtain A|A:=A
-     ·exact _c24 _E 15 F H W M N P V.1 C.2 S A B L E
-     ·exact _c24 _E 12 F H M N P C.2 A.1 A.2 O L K E
-  ·obtain W|W:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 W V.2 K b
-   ·obtain B|B|B|B:=B
-    ·obtain A|A:=A
-     ·exact _c24 _E 16 F H M P C.2 S A B L G K E
-     ·exact _c24 _E 17 F H M P C.2 A.1 A.2 O L G K E
-    ·obtain A|A:=A
-     ·exact _c24 _E 18 F H W M P V.1 C.2 S A B L G E
-     ·exact _c0 _E 20 A.1 B
-    ·obtain A|A:=A
-     ·exact _c24 _E 19 F H P C.2 S A B O L G K E
-     ·exact _c0 _E 22 A.2 B
-    ·obtain A|A:=A
-     ·exact _c24 _E 20 F H W M P V.1 C.2 S A B L G E
-     ·exact _c24 _E 17 F H M P C.2 A.1 A.2 O L G K E
+ .obtain d|d:=lt_or_ge ((r-e)/2) 0
+  .exact _c0 _E 1 d V.2 K b
+  .obtain Q|Q|Q:=Q
+   .obtain T|T:=T
+    .exact _c24 _E 0 F H N C.2 T O Q G K f U E
+    .exact _c24 _E 1 F H M N C.2 T O Q G K U E
+   .exact _c24 _E 2 F H M N C.2 S O Q G K b E
+   .obtain B|B|B|B:=B
+    .exact _c24 _E 3 F M N C.2 B O Q.1 G K U E
+    .obtain A|A:=A
+     .exact _c24 _E 4 F d M N V.1 C.2 A B Q.1 G U E
+     .exact _c0 _E 20 A.1 B
+    .exact _c24 _E 5 F m N C.2 B O Q.2 G K U E
+    .obtain A|A:=A
+     .exact _c24 _E 6 F d M N V.1 C.2 A B Q.1 G U E
+     .exact _c24 _E 7 F M N C.2 A.1 A.2 O Q.1 G K E
+ .obtain T|T:=T
+  .exact _c24 _E 8 F H N P C.2 T O G K f U E
+  .exact _c24 _E 9 F H M N P C.2 T O G K U E
+ .obtain L|L|L|L:=L
+  .exact _c24 _E 10 F H M N C.2 S O L G K b E
+  .exact _c14 _E 1 H L G
+  .obtain W|W:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 W V.2 K b
+   .obtain B|B|B|B:=B
+    .obtain A|A:=A
+     .exact _c24 _E 11 F H M N P C.2 S A B L K E
+     .exact _c24 _E 12 F H M N P C.2 A.1 A.2 O L K E
+    .obtain A|A:=A
+     .exact _c24 _E 13 F H W M N P V.1 C.2 S A B L E
+     .exact _c0 _E 20 A.1 B
+    .obtain A|A:=A
+     .exact _c24 _E 14 F H N P C.2 S A B O L K E
+     .exact _c0 _E 22 A.2 B
+    .obtain A|A:=A
+     .exact _c24 _E 15 F H W M N P V.1 C.2 S A B L E
+     .exact _c24 _E 12 F H M N P C.2 A.1 A.2 O L K E
+  .obtain W|W:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 W V.2 K b
+   .obtain B|B|B|B:=B
+    .obtain A|A:=A
+     .exact _c24 _E 16 F H M P C.2 S A B L G K E
+     .exact _c24 _E 17 F H M P C.2 A.1 A.2 O L G K E
+    .obtain A|A:=A
+     .exact _c24 _E 18 F H W M P V.1 C.2 S A B L G E
+     .exact _c0 _E 20 A.1 B
+    .obtain A|A:=A
+     .exact _c24 _E 19 F H P C.2 S A B O L G K E
+     .exact _c0 _E 22 A.2 B
+    .obtain A|A:=A
+     .exact _c24 _E 20 F H W M P V.1 C.2 S A B L G E
+     .exact _c24 _E 17 F H M P C.2 A.1 A.2 O L G K E
 private theorem Q75F183x1 (C:EdgeCore70 i v k r e w g a c x D h) (E:EdgeCase170 i v k r e w g a c x D h)
- (A:h=64) (Q:0≤fund) (S:8*k-4*w-34-31*i≤fund):0≤Q75F183.value i v k r e g c x D+0*fund:=by
+ (A:h=64) (Q:0<=fund) (S:8*k-4*w-34-31*i<=fund):0<=Q75F183.value i v k r e g c x D+0*fund:=by
  obtain ⟨F,T,G,U,H,V,K,W,b,L,M,N,d⟩:=C
  obtain ⟨B,f,j,l,m,n,o,p,q,s,t,O,u,y,z,Ua⟩:=E
  have hg:0<g:=by clear * - B A;omega
- suffices ans:0≤(1320)*k+(8686)*r+(-9999)*e+(-5906)*g+(1321)*i+(-9999)*v+(3938)*D+(1)*e+(2954)*c+(661)*x by
+ suffices ans:0<=(1320)*k+(8686)*r+(-9999)*e+(-5906)*g+(1321)*i+(-9999)*v+(3938)*D+(1)*e+(2954)*c+(661)*x by
   simp only[EdgeRate70.value,Q75F183,if_pos hg]
   exact _qLB fun _J=>_c24 [r,e,g,k,v,i,x,c,D,0,0,fund] 21 _J ans
  by_contra! hn
- have P:1+(1320)*k+(8686)*r+(-9999)*e+(-5906)*g+(1321)*i+(-9999)*v+(3938)*D+(1)*e+(2954)*c+(661)*x≤0:=by clear * - hn;omega
+ have P:1+(1320)*k+(8686)*r+(-9999)*e+(-5906)*g+(1321)*i+(-9999)*v+(3938)*D+(1)*e+(2954)*c+(661)*x<=0:=by clear * - hn;omega
  exact _c24 [r,e,g,k,v,i,x,c,D,0,h] 22 P A F M N B G O H K L
 private theorem Q75F183x2 (o:EdgeCore70 i v k r e w g a c x D h) (p:EdgeCase270 i v k r e w g a c x D h)
- (C:h=64) (t:0≤fund) (u:8*k-4*w-34-31*i≤fund):0≤Q75F183.value i v k r e g c x D+0*fund:=by
+ (C:h=64) (t:0<=fund) (u:8*k-4*w-34-31*i<=fund):0<=Q75F183.value i v k r e g c x D+0*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
  obtain ⟨T,b,P,y,E,W,z,H,q,n,F,Ua,Q⟩:=o
  obtain ⟨f,s,M,N,A,Ub,Uc,Ud,Ue,Uf,Ug,K,U,L,B,Uh,Ui,O⟩:=p
  have hg:0<g:=by clear * - f C;omega
- suffices ans:0≤(1320)*k+(8686)*r+(-9999)*e+(-5906)*g+(1321)*i+(-9999)*v+(3938)*D+(1)*e+(2954)*c+(661)*x by
+ suffices ans:0<=(1320)*k+(8686)*r+(-9999)*e+(-5906)*g+(1321)*i+(-9999)*v+(3938)*D+(1)*e+(2954)*c+(661)*x by
   simp only[EdgeRate70.value,Q75F183,if_pos hg]
   exact _qLB fun _J=>_c24 _E 21 _J ans
  by_contra! hn
- have G:1+(1320)*k+(8686)*r+(-9999)*e+(-5906)*g+(1321)*i+(-9999)*v+(3938)*D+(1)*e+(2954)*c+(661)*x≤0:=by clear * - hn;omega
+ have G:1+(1320)*k+(8686)*r+(-9999)*e+(-5906)*g+(1321)*i+(-9999)*v+(3938)*D+(1)*e+(2954)*c+(661)*x<=0:=by clear * - hn;omega
  obtain O|O|O|O:=O
- ·obtain A|A|A:=A
-  ·obtain L|L:=L
-   ·obtain j|j:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 j Q.2 E W
-    ·obtain B|B:=B
-     ·exact _c24 _E 23 G C j T F Q.1 N A K.1 L B E H
-     ·exact _c24 _E 24 G C T F N A P K.1 L B E H
-   ·exact _c24 _E 25 G C b F N A P K.1 U L E H
-  ·exact _c14 _E 14 C A O
-  ·exact _c24 _E 26 G C T F A P K.1 U O E W H
- ·obtain V|V:=lt_or_ge ((r-e)/2) 0
-  ·exact _c0 _E 1 V Q.2 E W
-  ·obtain S|S:=lt_or_ge k 1
-   ·obtain M|M:=M
-    ·obtain A|A|A:=A
-     ·obtain L|L:=L
-      ·obtain B|B:=B
-       ·exact _c24 _E 27 G C V S F Q.1 N A K.1 L B E H
-       ·exact _c24 _E 28 G C S F N A P K.1 L B E H
-      ·exact _c24 _E 25 G C b F N A P K.1 U L E H
-     ·exact _c14 _E 16 C M A
-     ·exact _c24 _E 29 G C S F M A P K.1 U E W H
-    ·obtain B|B:=B
-     ·obtain d|d:=lt_or_ge i 1
-      ·exact _c24 _E 30 G C V S d F Q.1 M N K.1 B O H
-      ·obtain l|l:=lt_or_ge e 1
-       ·exact _c24 _E 31 G C d l F M N K.1 B O W H
-       ·obtain m|m:=lt_or_ge k 0
-        ·exact _c23 _E 10 V l m b Q.1 P K.1 H
-        ·exact _c25 _E 0 G C V d m F Q.1 M N B O E
-     ·exact _c25 _E 1 G C S F M N P K.1 B O E H
-   ·obtain M|M:=M
-    ·obtain A|A|A:=A
-     ·obtain L|L:=L
-      ·obtain B|B:=B
-       ·exact _c25 _E 2 G C V S T F Q.1 N A L B E
-       ·exact _c25 _E 3 G C T F s N A K.1 L B E H
-      ·exact _c25 _E 4 G C S F N A P K.1 U L E H
-     ·exact _c14 _E 16 C M A
-     ·exact _c25 _E 5 G C T F M A P K.1 U E W H
-    ·obtain B|B:=B
-     ·exact _c25 _E 6 G C V S T F Q.1 M N B O E
-     ·exact _c25 _E 7 G C T F M N P K.1 B O E H
- ·exact _c25 _E 8 G C b F f P K.2 U O E H q n
- ·exact _c25 _E 9 G C b F f P K.1 U O E H n
+ .obtain A|A|A:=A
+  .obtain L|L:=L
+   .obtain j|j:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 j Q.2 E W
+    .obtain B|B:=B
+     .exact _c24 _E 23 G C j T F Q.1 N A K.1 L B E H
+     .exact _c24 _E 24 G C T F N A P K.1 L B E H
+   .exact _c24 _E 25 G C b F N A P K.1 U L E H
+  .exact _c14 _E 14 C A O
+  .exact _c24 _E 26 G C T F A P K.1 U O E W H
+ .obtain V|V:=lt_or_ge ((r-e)/2) 0
+  .exact _c0 _E 1 V Q.2 E W
+  .obtain S|S:=lt_or_ge k 1
+   .obtain M|M:=M
+    .obtain A|A|A:=A
+     .obtain L|L:=L
+      .obtain B|B:=B
+       .exact _c24 _E 27 G C V S F Q.1 N A K.1 L B E H
+       .exact _c24 _E 28 G C S F N A P K.1 L B E H
+      .exact _c24 _E 25 G C b F N A P K.1 U L E H
+     .exact _c14 _E 16 C M A
+     .exact _c24 _E 29 G C S F M A P K.1 U E W H
+    .obtain B|B:=B
+     .obtain d|d:=lt_or_ge i 1
+      .exact _c24 _E 30 G C V S d F Q.1 M N K.1 B O H
+      .obtain l|l:=lt_or_ge e 1
+       .exact _c24 _E 31 G C d l F M N K.1 B O W H
+       .obtain m|m:=lt_or_ge k 0
+        .exact _c23 _E 10 V l m b Q.1 P K.1 H
+        .exact _c25 _E 0 G C V d m F Q.1 M N B O E
+     .exact _c25 _E 1 G C S F M N P K.1 B O E H
+   .obtain M|M:=M
+    .obtain A|A|A:=A
+     .obtain L|L:=L
+      .obtain B|B:=B
+       .exact _c25 _E 2 G C V S T F Q.1 N A L B E
+       .exact _c25 _E 3 G C T F s N A K.1 L B E H
+      .exact _c25 _E 4 G C S F N A P K.1 U L E H
+     .exact _c14 _E 16 C M A
+     .exact _c25 _E 5 G C T F M A P K.1 U E W H
+    .obtain B|B:=B
+     .exact _c25 _E 6 G C V S T F Q.1 M N B O E
+     .exact _c25 _E 7 G C T F M N P K.1 B O E H
+ .exact _c25 _E 8 G C b F f P K.2 U O E H q n
+ .exact _c25 _E 9 G C b F f P K.1 U O E H n
 private theorem Q75F183x3 (f:EdgeCore70 i v k r e w g a c x D h) (j:EdgeCase370 i v k r e w g a c x D h)
- (E:h=64) (l:0≤fund) (m:8*k-4*w-34-31*i≤fund):0≤Q75F183.value i v k r e g c x D+0*fund:=by
+ (E:h=64) (l:0<=fund) (m:8*k-4*w-34-31*i<=fund):0<=Q75F183.value i v k r e g c x D+0*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
  obtain ⟨n,O,F,o,B,p,q,G,H,P,K,N,W⟩:=f
  obtain ⟨Q,s,S,T,t,A,u,y,z,Ua,L,C,b,d,U⟩:=j
  have hg:0<g:=by clear * - Q E;omega
- suffices ans:0≤(1320)*k+(8686)*r+(-9999)*e+(-5906)*g+(1321)*i+(-9999)*v+(3938)*D+(1)*e+(2954)*c+(661)*x by
+ suffices ans:0<=(1320)*k+(8686)*r+(-9999)*e+(-5906)*g+(1321)*i+(-9999)*v+(3938)*D+(1)*e+(2954)*c+(661)*x by
   simp only[EdgeRate70.value,Q75F183,if_pos hg]
   exact _qLB fun _J=>_c24 _E 21 _J ans
  by_contra! hn
- have M:1+(1320)*k+(8686)*r+(-9999)*e+(-5906)*g+(1321)*i+(-9999)*v+(3938)*D+(1)*e+(2954)*c+(661)*x≤0:=by clear * - hn;omega
+ have M:1+(1320)*k+(8686)*r+(-9999)*e+(-5906)*g+(1321)*i+(-9999)*v+(3938)*D+(1)*e+(2954)*c+(661)*x<=0:=by clear * - hn;omega
  obtain A|A|A|A:=A
- ·exact _c25 _E 10 M E K N T A F C.1 b d B G H
- ·exact _c25 _E 11 M E K Q A F C.1 b d B G H P
- ·obtain V|V:=lt_or_ge ((r-e)/2) 89
-  ·exact _c14 _E 31 E V O W.2 Q A F C.1 B G H
-  ·obtain L|L|L|L:=L
-   ·exact _c25 _E 12 M E O K N T A F L C.1 B G H
-   ·exact _c25 _E 13 M V K W.1 F L C.1 b d B G H P
-   ·exact _c25 _E 14 M E O K N Q F L C.1 B G H P
-   ·obtain U|U:=U
-    ·obtain S|S:=S
-     ·exact _c25 _E 15 M E O K N S T A F C.1 B G H
-     ·exact _c25 _E 16 M E V K N W.1 S T L C.1 U B G H
-    ·exact _c25 _E 17 M V O K N W.1 Q A F C.1 U.1 B G P
- ·exact _c25 _E 18 M E K N T A F C.1 b d B H P
+ .exact _c25 _E 10 M E K N T A F C.1 b d B G H
+ .exact _c25 _E 11 M E K Q A F C.1 b d B G H P
+ .obtain V|V:=lt_or_ge ((r-e)/2) 89
+  .exact _c14 _E 31 E V O W.2 Q A F C.1 B G H
+  .obtain L|L|L|L:=L
+   .exact _c25 _E 12 M E O K N T A F L C.1 B G H
+   .exact _c25 _E 13 M V K W.1 F L C.1 b d B G H P
+   .exact _c25 _E 14 M E O K N Q F L C.1 B G H P
+   .obtain U|U:=U
+    .obtain S|S:=S
+     .exact _c25 _E 15 M E O K N S T A F C.1 B G H
+     .exact _c25 _E 16 M E V K N W.1 S T L C.1 U B G H
+    .exact _c25 _E 17 M V O K N W.1 Q A F C.1 U.1 B G P
+ .exact _c25 _E 18 M E K N T A F C.1 b d B H P
 theorem Q75F183good (height:h=64):Q75F183.Good72 0 h:=by
  refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts fund pos floor
  rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact Q75F183x0 base cur height pos floor
- ·exact Q75F183x1 base cur height pos floor
- ·exact Q75F183x2 base cur height pos floor
- ·exact Q75F183x3 base cur height pos floor
-
+ .exact Q75F183x0 base cur height pos floor
+ .exact Q75F183x1 base cur height pos floor
+ .exact Q75F183x2 base cur height pos floor
+ .exact Q75F183x3 base cur height pos floor
 def Q75F1057 : EdgeRate70 :=⟨712,4531,-5237,-3066,713,-9999,2045,712,1535,357⟩
 private theorem Q75F1057x0 (l:EdgeCore70 i v k r e w g a c x D h) (m:EdgeCase070 i v k r e w g a c x D h)
- (H:h=8) (o:0≤fund) (p:8*k-4*w-34-31*i≤fund):0≤Q75F1057.value i v k r e g c x D+0*fund:=by
+ (H:h=8) (o:0<=fund) (p:8*k-4*w-34-31*i<=fund):0<=Q75F1057.value i v k r e g c x D+0*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2]
  obtain ⟨L,n,S,q,K,f,j,V,s,E,M,T,N⟩:=l
  obtain ⟨C,U,W,A,t,u,B,P,Q,G⟩:=m
  have hg:¬0<g:=by clear * - C H;omega
- suffices ans:0≤(712)*k+(4531)*r+(-5237)*e+(-3066)*g+(713)*i+(-9999)*v+(2045)*D+(712)*0+(1535)*c+(357)*x by
+ suffices ans:0<=(712)*k+(4531)*r+(-5237)*e+(-3066)*g+(713)*i+(-9999)*v+(2045)*D+(712)*0+(1535)*c+(357)*x by
   simp only[EdgeRate70.value,Q75F1057,if_neg hg]
   exact _qLB fun _J=>_c25 _E 19 _J ans
  by_contra! hn
- have F:1+(712)*k+(4531)*r+(-5237)*e+(-3066)*g+(713)*i+(-9999)*v+(2045)*D+(712)*0+(1535)*c+(357)*x≤0:=by clear * - hn;omega
+ have F:1+(712)*k+(4531)*r+(-5237)*e+(-3066)*g+(713)*i+(-9999)*v+(2045)*D+(712)*0+(1535)*c+(357)*x<=0:=by clear * - hn;omega
  obtain G|G|G:=G
- ·obtain d|d:=lt_or_ge ((r-e)/2) 0
-  ·exact _c0 _E 1 d N.2 K f
-  ·obtain Q|Q|Q:=Q
-   ·obtain W|W:=W
-    ·exact _c25 _E 20 F H M C.2 W S Q G K j V E
-    ·exact _c25 _E 21 F H L M C.2 W S Q G K V E
-   ·obtain B|B|B|B:=B
-    ·obtain A|A:=A
-     ·exact _c25 _E 22 F H L M C.2 U A B Q G K E
-     ·exact _c25 _E 23 F H L M C.2 A.1 A.2 S Q G K E
-    ·obtain A|A:=A
-     ·exact _c25 _E 24 F H d L M N.1 C.2 U A B Q G E
-     ·exact _c0 _E 20 A.1 B
-    ·obtain A|A:=A
-     ·exact _c25 _E 25 F H M C.2 U A B S Q G K E
-     ·exact _c0 _E 22 A.2 B
-    ·obtain A|A:=A
-     ·exact _c25 _E 26 F H d L M N.1 C.2 U A B Q G E
-     ·exact _c25 _E 23 F H L M C.2 A.1 A.2 S Q G K E
-   ·obtain B|B|B|B:=B
-    ·obtain A|A:=A
-     ·exact _c25 _E 27 F L M C.2 A B Q.1 G K V E
-     ·obtain O|O:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 O N.2 B K
-      ·exact _c25 _E 28 F O L M N.1 C.2 A.1 A.2 S Q.1 G E
-    ·obtain A|A:=A
-     ·exact _c25 _E 29 F d L M N.1 C.2 A B Q.1 G V E
-     ·exact _c0 _E 20 A.1 B
-    ·exact _c25 _E 30 F n M C.2 B S Q.2 G K V E
-    ·obtain A|A:=A
-     ·exact _c25 _E 31 F d L M N.1 C.2 A B Q.1 G V E
-     ·obtain O|O:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 O N.2 A.1 K
-      ·exact _c26 _E 0 F O L M N.1 C.2 B S Q.1 G V E
- ·obtain W|W:=W
-  ·exact _c26 _E 1 F H M T C.2 W S G K j V E
-  ·exact _c26 _E 2 F H L M T C.2 W S G K V E
- ·obtain P|P|P|P:=P
-  ·obtain A|A:=A
-   ·exact _c26 _E 3 F H L M C.2 U A P G K f E
-   ·exact _c26 _E 4 F H L M C.2 A.1 A.2 S P G K E
-  ·exact _c0 _E 11 H P G
-  ·obtain b|b:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 b N.2 K f
-   ·obtain B|B|B|B:=B
-    ·obtain A|A:=A
-     ·exact _c26 _E 5 F H L M T C.2 U A B P K E
-     ·obtain O|O:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 O N.2 B K
-      ·exact _c26 _E 6 F H O L M T N.1 C.2 A.1 A.2 S P E
-    ·obtain A|A:=A
-     ·exact _c26 _E 7 F H b L M T N.1 C.2 U A B P E
-     ·exact _c0 _E 20 A.1 B
-    ·obtain A|A:=A
-     ·exact _c26 _E 8 F H M T C.2 U A B S P K E
-     ·exact _c0 _E 22 A.2 B
-    ·obtain A|A:=A
-     ·exact _c26 _E 9 F H b L M T N.1 C.2 U A B P E
-     ·obtain O|O:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 O N.2 A.1 K
-      ·exact _c26 _E 6 F H O L M T N.1 C.2 A.1 A.2 S P E
-  ·obtain b|b:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 b N.2 K f
-   ·obtain B|B|B|B:=B
-    ·obtain A|A:=A
-     ·exact _c26 _E 10 F H L T C.2 U A B P G K E
-     ·obtain O|O:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 O N.2 B K
-      ·exact _c26 _E 11 F H O L T N.1 C.2 A.1 A.2 S P G E
-    ·obtain A|A:=A
-     ·exact _c26 _E 12 F H b L T N.1 C.2 U A B P G E
-     ·exact _c0 _E 20 A.1 B
-    ·obtain A|A:=A
-     ·exact _c26 _E 13 F H T C.2 U A B S P G K E
-     ·exact _c0 _E 22 A.2 B
-    ·obtain A|A:=A
-     ·exact _c26 _E 14 F H b L T N.1 C.2 U A B P G E
-     ·obtain O|O:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 O N.2 A.1 K
-      ·exact _c26 _E 11 F H O L T N.1 C.2 A.1 A.2 S P G E
+ .obtain d|d:=lt_or_ge ((r-e)/2) 0
+  .exact _c0 _E 1 d N.2 K f
+  .obtain Q|Q|Q:=Q
+   .obtain W|W:=W
+    .exact _c25 _E 20 F H M C.2 W S Q G K j V E
+    .exact _c25 _E 21 F H L M C.2 W S Q G K V E
+   .obtain B|B|B|B:=B
+    .obtain A|A:=A
+     .exact _c25 _E 22 F H L M C.2 U A B Q G K E
+     .exact _c25 _E 23 F H L M C.2 A.1 A.2 S Q G K E
+    .obtain A|A:=A
+     .exact _c25 _E 24 F H d L M N.1 C.2 U A B Q G E
+     .exact _c0 _E 20 A.1 B
+    .obtain A|A:=A
+     .exact _c25 _E 25 F H M C.2 U A B S Q G K E
+     .exact _c0 _E 22 A.2 B
+    .obtain A|A:=A
+     .exact _c25 _E 26 F H d L M N.1 C.2 U A B Q G E
+     .exact _c25 _E 23 F H L M C.2 A.1 A.2 S Q G K E
+   .obtain B|B|B|B:=B
+    .obtain A|A:=A
+     .exact _c25 _E 27 F L M C.2 A B Q.1 G K V E
+     .obtain O|O:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 O N.2 B K
+      .exact _c25 _E 28 F O L M N.1 C.2 A.1 A.2 S Q.1 G E
+    .obtain A|A:=A
+     .exact _c25 _E 29 F d L M N.1 C.2 A B Q.1 G V E
+     .exact _c0 _E 20 A.1 B
+    .exact _c25 _E 30 F n M C.2 B S Q.2 G K V E
+    .obtain A|A:=A
+     .exact _c25 _E 31 F d L M N.1 C.2 A B Q.1 G V E
+     .obtain O|O:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 O N.2 A.1 K
+      .exact _c26 _E 0 F O L M N.1 C.2 B S Q.1 G V E
+ .obtain W|W:=W
+  .exact _c26 _E 1 F H M T C.2 W S G K j V E
+  .exact _c26 _E 2 F H L M T C.2 W S G K V E
+ .obtain P|P|P|P:=P
+  .obtain A|A:=A
+   .exact _c26 _E 3 F H L M C.2 U A P G K f E
+   .exact _c26 _E 4 F H L M C.2 A.1 A.2 S P G K E
+  .exact _c0 _E 11 H P G
+  .obtain b|b:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 b N.2 K f
+   .obtain B|B|B|B:=B
+    .obtain A|A:=A
+     .exact _c26 _E 5 F H L M T C.2 U A B P K E
+     .obtain O|O:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 O N.2 B K
+      .exact _c26 _E 6 F H O L M T N.1 C.2 A.1 A.2 S P E
+    .obtain A|A:=A
+     .exact _c26 _E 7 F H b L M T N.1 C.2 U A B P E
+     .exact _c0 _E 20 A.1 B
+    .obtain A|A:=A
+     .exact _c26 _E 8 F H M T C.2 U A B S P K E
+     .exact _c0 _E 22 A.2 B
+    .obtain A|A:=A
+     .exact _c26 _E 9 F H b L M T N.1 C.2 U A B P E
+     .obtain O|O:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 O N.2 A.1 K
+      .exact _c26 _E 6 F H O L M T N.1 C.2 A.1 A.2 S P E
+  .obtain b|b:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 b N.2 K f
+   .obtain B|B|B|B:=B
+    .obtain A|A:=A
+     .exact _c26 _E 10 F H L T C.2 U A B P G K E
+     .obtain O|O:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 O N.2 B K
+      .exact _c26 _E 11 F H O L T N.1 C.2 A.1 A.2 S P G E
+    .obtain A|A:=A
+     .exact _c26 _E 12 F H b L T N.1 C.2 U A B P G E
+     .exact _c0 _E 20 A.1 B
+    .obtain A|A:=A
+     .exact _c26 _E 13 F H T C.2 U A B S P G K E
+     .exact _c0 _E 22 A.2 B
+    .obtain A|A:=A
+     .exact _c26 _E 14 F H b L T N.1 C.2 U A B P G E
+     .obtain O|O:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 O N.2 A.1 K
+      .exact _c26 _E 11 F H O L T N.1 C.2 A.1 A.2 S P G E
 private theorem Q75F1057x1 (C:EdgeCore70 i v k r e w g a c x D h) (E:EdgeCase170 i v k r e w g a c x D h)
- (A:h=8) (Q:0≤fund) (S:8*k-4*w-34-31*i≤fund):0≤Q75F1057.value i v k r e g c x D+0*fund:=by
+ (A:h=8) (Q:0<=fund) (S:8*k-4*w-34-31*i<=fund):0<=Q75F1057.value i v k r e g c x D+0*fund:=by
  obtain ⟨F,T,G,U,H,V,K,W,b,L,M,N,d⟩:=C
  obtain ⟨B,f,j,l,m,n,o,p,q,s,t,O,u,y,z,Ua⟩:=E
  have hg:0<g:=by clear * - B A;omega
- suffices ans:0≤(712)*k+(4531)*r+(-5237)*e+(-3066)*g+(713)*i+(-9999)*v+(2045)*D+(712)*e+(1535)*c+(357)*x by
+ suffices ans:0<=(712)*k+(4531)*r+(-5237)*e+(-3066)*g+(713)*i+(-9999)*v+(2045)*D+(712)*e+(1535)*c+(357)*x by
   simp only[EdgeRate70.value,Q75F1057,if_pos hg]
   exact _qLB fun _J=>_c26 [r,e,g,k,v,i,x,c,D,0,0,fund] 15 _J ans
  by_contra! hn
- have P:1+(712)*k+(4531)*r+(-5237)*e+(-3066)*g+(713)*i+(-9999)*v+(2045)*D+(712)*e+(1535)*c+(357)*x≤0:=by clear * - hn;omega
+ have P:1+(712)*k+(4531)*r+(-5237)*e+(-3066)*g+(713)*i+(-9999)*v+(2045)*D+(712)*e+(1535)*c+(357)*x<=0:=by clear * - hn;omega
  exact _c26 [r,e,g,k,v,i,x,c,D,0,h] 16 P A F M N B G O H K L
 private theorem Q75F1057x2 (l:EdgeCore70 i v k r e w g a c x D h) (m:EdgeCase270 i v k r e w g a c x D h)
- (B:h=8) (o:0≤fund) (p:8*k-4*w-34-31*i≤fund):0≤Q75F1057.value i v k r e g c x D+0*fund:=by
+ (B:h=8) (o:0<=fund) (p:8*k-4*w-34-31*i<=fund):0<=Q75F1057.value i v k r e g c x D+0*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
  obtain ⟨b,q,M,s,L,V,t,E,n,d,F,u,N⟩:=l
  obtain ⟨f,W,O,S,A,y,z,Ua,Ub,Uc,Ud,G,P,C,K,Ue,Uf,Q⟩:=m
  have hg:0<g:=by clear * - f B;omega
- suffices ans:0≤(712)*k+(4531)*r+(-5237)*e+(-3066)*g+(713)*i+(-9999)*v+(2045)*D+(712)*e+(1535)*c+(357)*x by
+ suffices ans:0<=(712)*k+(4531)*r+(-5237)*e+(-3066)*g+(713)*i+(-9999)*v+(2045)*D+(712)*e+(1535)*c+(357)*x by
   simp only[EdgeRate70.value,Q75F1057,if_pos hg]
   exact _qLB fun _J=>_c26 _E 15 _J ans
  by_contra! hn
- have H:1+(712)*k+(4531)*r+(-5237)*e+(-3066)*g+(713)*i+(-9999)*v+(2045)*D+(712)*e+(1535)*c+(357)*x≤0:=by clear * - hn;omega
+ have H:1+(712)*k+(4531)*r+(-5237)*e+(-3066)*g+(713)*i+(-9999)*v+(2045)*D+(712)*e+(1535)*c+(357)*x<=0:=by clear * - hn;omega
  obtain Q|Q|Q|Q:=Q
- ·obtain A|A|A:=A
-  ·obtain C|C:=C
-   ·obtain T|T:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 T N.2 L V
-    ·obtain K|K:=K
-     ·exact _c26 _E 17 H B T F N.1 S A G.1 P C K V E
-     ·obtain j|j:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 j N.2 K L
-      ·exact _c26 _E 18 H B j b F N.1 W S A M G.1 C E
-   ·exact _c26 _E 19 H B F W S A M G.1 P C L E
-  ·exact _c1 _E 1 B A Q
-  ·exact _c26 _E 20 H B b F A M G.1 P Q L V E
- ·obtain U|U:=lt_or_ge ((r-e)/2) 0
-  ·exact _c0 _E 1 U N.2 L V
-  ·obtain K|K:=K
-   ·obtain O|O:=O
-    ·obtain A|A|A:=A
-     ·obtain C|C:=C
-      ·exact _c26 _E 17 H B U F N.1 S A G.1 P C K V E
-      ·exact _c26 _E 21 H B F S A M G.1 P C K L E
-     ·exact _c1 _E 3 B O A
-     ·exact _c26 _E 22 H B F O A M G.1 P K L V E
-    ·exact _c26 _E 23 H B U b F N.1 O S G.1 K Q V E
-   ·obtain T|T:=lt_or_ge ((r-e)/2) 1
-    ·exact _c0 _E 4 T N.2 K L
-    ·obtain O|O:=O
-     ·obtain A|A|A:=A
-      ·obtain C|C:=C
-       ·exact _c26 _E 18 H B T b F N.1 W S A M G.1 C E
-       ·exact _c26 _E 19 H B F W S A M G.1 P C L E
-      ·exact _c1 _E 3 B O A
-      ·exact _c26 _E 24 H B F W O A M G.1 P K L E
-     ·exact _c26 _E 25 H B T b F N.1 W O S M G.1 Q E
- ·exact _c26 _E 26 H B F f W M G.2 P Q L E n d
- ·obtain U|U:=lt_or_ge ((r-e)/2) 8
-  ·exact _c26 _E 27 H B U F N.2 f M G.1 P Q L E d
-  ·exact _c26 _E 28 H B U b F N.1 S M G.1 P L E d
+ .obtain A|A|A:=A
+  .obtain C|C:=C
+   .obtain T|T:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 T N.2 L V
+    .obtain K|K:=K
+     .exact _c26 _E 17 H B T F N.1 S A G.1 P C K V E
+     .obtain j|j:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 j N.2 K L
+      .exact _c26 _E 18 H B j b F N.1 W S A M G.1 C E
+   .exact _c26 _E 19 H B F W S A M G.1 P C L E
+  .exact _c1 _E 1 B A Q
+  .exact _c26 _E 20 H B b F A M G.1 P Q L V E
+ .obtain U|U:=lt_or_ge ((r-e)/2) 0
+  .exact _c0 _E 1 U N.2 L V
+  .obtain K|K:=K
+   .obtain O|O:=O
+    .obtain A|A|A:=A
+     .obtain C|C:=C
+      .exact _c26 _E 17 H B U F N.1 S A G.1 P C K V E
+      .exact _c26 _E 21 H B F S A M G.1 P C K L E
+     .exact _c1 _E 3 B O A
+     .exact _c26 _E 22 H B F O A M G.1 P K L V E
+    .exact _c26 _E 23 H B U b F N.1 O S G.1 K Q V E
+   .obtain T|T:=lt_or_ge ((r-e)/2) 1
+    .exact _c0 _E 4 T N.2 K L
+    .obtain O|O:=O
+     .obtain A|A|A:=A
+      .obtain C|C:=C
+       .exact _c26 _E 18 H B T b F N.1 W S A M G.1 C E
+       .exact _c26 _E 19 H B F W S A M G.1 P C L E
+      .exact _c1 _E 3 B O A
+      .exact _c26 _E 24 H B F W O A M G.1 P K L E
+     .exact _c26 _E 25 H B T b F N.1 W O S M G.1 Q E
+ .exact _c26 _E 26 H B F f W M G.2 P Q L E n d
+ .obtain U|U:=lt_or_ge ((r-e)/2) 8
+  .exact _c26 _E 27 H B U F N.2 f M G.1 P Q L E d
+  .exact _c26 _E 28 H B U b F N.1 S M G.1 P L E d
 private theorem Q75F1057x3 (n:EdgeCore70 i v k r e w g a c x D h) (o:EdgeCase370 i v k r e w g a c x D h)
- (B:h=8) (q:0≤fund) (s:8*k-4*w-34-31*i≤fund):0≤Q75F1057.value i v k r e g c x D+0*fund:=by
+ (B:h=8) (q:0<=fund) (s:8*k-4*w-34-31*i<=fund):0<=Q75F1057.value i v k r e g c x D+0*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
  obtain ⟨b,m,F,p,M,t,u,K,N,U,G,O,Q⟩:=n
  obtain ⟨W,d,L,P,y,C,z,Ua,Ub,Uc,A,E,f,Ud,S⟩:=o
  have hg:0<g:=by clear * - W B;omega
- suffices ans:0≤(712)*k+(4531)*r+(-5237)*e+(-3066)*g+(713)*i+(-9999)*v+(2045)*D+(712)*e+(1535)*c+(357)*x by
+ suffices ans:0<=(712)*k+(4531)*r+(-5237)*e+(-3066)*g+(713)*i+(-9999)*v+(2045)*D+(712)*e+(1535)*c+(357)*x by
   simp only[EdgeRate70.value,Q75F1057,if_pos hg]
   exact _qLB fun _J=>_c26 _E 15 _J ans
  by_contra! hn
- have H:1+(712)*k+(4531)*r+(-5237)*e+(-3066)*g+(713)*i+(-9999)*v+(2045)*D+(712)*e+(1535)*c+(357)*x≤0:=by clear * - hn;omega
+ have H:1+(712)*k+(4531)*r+(-5237)*e+(-3066)*g+(713)*i+(-9999)*v+(2045)*D+(712)*e+(1535)*c+(357)*x<=0:=by clear * - hn;omega
  obtain C|C|C|C:=C
- ·exact _c26 _E 29 H B G O d P C F E.1 f M K N
- ·exact _c26 _E 30 H B G W d C F E.1 f M K N U
- ·obtain V|V:=lt_or_ge ((r-e)/2) 11
-  ·exact _c1 _E 19 B V m Q.2 W C F E.1 M K N
-  ·obtain T|T:=lt_or_ge i 1
-   ·obtain A|A|A|A:=A
-    ·exact _c26 _E 31 H B b G O P C F A E.1 M K N
-    ·exact _c27 _E 0 H V G Q.1 d F A E.1 f M K N U
-    ·exact _c27 _E 1 H B b G O W F A E.1 M K N U
-    ·obtain S|S:=S
-     ·obtain L|L:=L
-      ·exact _c27 _E 2 H B G O L P C F E.1 S M K N
-      ·exact _c27 _E 3 H B V T G O Q.1 L P A E.1 S K N
-     ·obtain j|j:=lt_or_ge ((r-e)/2) 12
-      ·exact _c27 _E 4 H B T j G O Q.2 W C E.1 S.1 M K U
-      ·obtain L|L:=L
-       ·exact _c27 _E 5 H B b G O L P C F E.1 S.1 M K
-       ·exact _c27 _E 6 H B j b G O Q.1 d L P F A E.2 S.2
-   ·obtain A|A|A|A:=A
-    ·exact _c27 _E 7 H B T G O P C F A E.1 M K N
-    ·exact _c27 _E 8 H B V T G Q.1 C F A E.1 M K N U
-    ·exact _c27 _E 9 H B T G O W F A E.1 M K N U
-    ·obtain l|l:=lt_or_ge k 20
-     ·exact _c27 _E 10 B V l m Q.1 F A p K
-     ·obtain L|L:=L
-      ·exact _c27 _E 11 H B T G O L P C F E.1 M K N
-      ·exact _c27 _E 12 H B V T l G O Q.1 L P C F E.1 N
- ·exact _c27 _E 13 H B b G O P C F E.1 f M N U
+ .exact _c26 _E 29 H B G O d P C F E.1 f M K N
+ .exact _c26 _E 30 H B G W d C F E.1 f M K N U
+ .obtain V|V:=lt_or_ge ((r-e)/2) 11
+  .exact _c1 _E 19 B V m Q.2 W C F E.1 M K N
+  .obtain T|T:=lt_or_ge i 1
+   .obtain A|A|A|A:=A
+    .exact _c26 _E 31 H B b G O P C F A E.1 M K N
+    .exact _c27 _E 0 H V G Q.1 d F A E.1 f M K N U
+    .exact _c27 _E 1 H B b G O W F A E.1 M K N U
+    .obtain S|S:=S
+     .obtain L|L:=L
+      .exact _c27 _E 2 H B G O L P C F E.1 S M K N
+      .exact _c27 _E 3 H B V T G O Q.1 L P A E.1 S K N
+     .obtain j|j:=lt_or_ge ((r-e)/2) 12
+      .exact _c27 _E 4 H B T j G O Q.2 W C E.1 S.1 M K U
+      .obtain L|L:=L
+       .exact _c27 _E 5 H B b G O L P C F E.1 S.1 M K
+       .exact _c27 _E 6 H B j b G O Q.1 d L P F A E.2 S.2
+   .obtain A|A|A|A:=A
+    .exact _c27 _E 7 H B T G O P C F A E.1 M K N
+    .exact _c27 _E 8 H B V T G Q.1 C F A E.1 M K N U
+    .exact _c27 _E 9 H B T G O W F A E.1 M K N U
+    .obtain l|l:=lt_or_ge k 20
+     .exact _c27 _E 10 B V l m Q.1 F A p K
+     .obtain L|L:=L
+      .exact _c27 _E 11 H B T G O L P C F E.1 M K N
+      .exact _c27 _E 12 H B V T l G O Q.1 L P C F E.1 N
+ .exact _c27 _E 13 H B b G O P C F E.1 f M N U
 theorem Q75F1057good (height:h=8):Q75F1057.Good72 0 h:=by
  refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts fund pos floor
  rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact Q75F1057x0 base cur height pos floor
- ·exact Q75F1057x1 base cur height pos floor
- ·exact Q75F1057x2 base cur height pos floor
- ·exact Q75F1057x3 base cur height pos floor
-
+ .exact Q75F1057x0 base cur height pos floor
+ .exact Q75F1057x1 base cur height pos floor
+ .exact Q75F1057x2 base cur height pos floor
+ .exact Q75F1057x3 base cur height pos floor
 def Q75F1095 : EdgeRate70 :=⟨700,4482,-5174,-3011,701,-9999,2008,1,1507,350⟩
 private theorem Q75F1095x0 (l:EdgeCore70 i v k r e w g a c x D h) (m:EdgeCase070 i v k r e w g a c x D h)
- (H:h=8) (o:0≤fund) (p:8*k-4*w-34-31*i≤fund):0≤Q75F1095.value i v k r e g c x D+0*fund:=by
+ (H:h=8) (o:0<=fund) (p:8*k-4*w-34-31*i<=fund):0<=Q75F1095.value i v k r e g c x D+0*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2]
  obtain ⟨L,n,S,q,K,f,j,V,s,E,M,T,N⟩:=l
  obtain ⟨C,U,W,A,t,u,B,P,Q,G⟩:=m
  have hg:¬0<g:=by clear * - C H;omega
- suffices ans:0≤(700)*k+(4482)*r+(-5174)*e+(-3011)*g+(701)*i+(-9999)*v+(2008)*D+(1)*0+(1507)*c+(350)*x by
+ suffices ans:0<=(700)*k+(4482)*r+(-5174)*e+(-3011)*g+(701)*i+(-9999)*v+(2008)*D+(1)*0+(1507)*c+(350)*x by
   simp only[EdgeRate70.value,Q75F1095,if_neg hg]
   exact _qLB fun _J=>_c27 _E 14 _J ans
  by_contra! hn
- have F:1+(700)*k+(4482)*r+(-5174)*e+(-3011)*g+(701)*i+(-9999)*v+(2008)*D+(1)*0+(1507)*c+(350)*x≤0:=by clear * - hn;omega
+ have F:1+(700)*k+(4482)*r+(-5174)*e+(-3011)*g+(701)*i+(-9999)*v+(2008)*D+(1)*0+(1507)*c+(350)*x<=0:=by clear * - hn;omega
  obtain G|G|G:=G
- ·obtain d|d:=lt_or_ge ((r-e)/2) 0
-  ·exact _c0 _E 1 d N.2 K f
-  ·obtain Q|Q|Q:=Q
-   ·obtain W|W:=W
-    ·exact _c27 _E 15 F H M C.2 W S Q G K j V E
-    ·exact _c27 _E 16 F H L M C.2 W S Q G K V E
-   ·obtain B|B|B|B:=B
-    ·obtain A|A:=A
-     ·exact _c27 _E 17 F H L M C.2 U A B Q G K E
-     ·exact _c27 _E 18 F H L M C.2 A.1 A.2 S Q G K E
-    ·obtain A|A:=A
-     ·exact _c27 _E 19 F H d L M N.1 C.2 U A B Q G E
-     ·exact _c0 _E 20 A.1 B
-    ·obtain A|A:=A
-     ·exact _c27 _E 20 F H M C.2 U A B S Q G K E
-     ·exact _c0 _E 22 A.2 B
-    ·obtain A|A:=A
-     ·exact _c27 _E 21 F H d L M N.1 C.2 U A B Q G E
-     ·exact _c27 _E 18 F H L M C.2 A.1 A.2 S Q G K E
-   ·obtain B|B|B|B:=B
-    ·obtain A|A:=A
-     ·exact _c27 _E 22 F L M C.2 A B Q.1 G K V E
-     ·obtain O|O:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 O N.2 B K
-      ·exact _c27 _E 23 F O L M N.1 C.2 A.1 A.2 S Q.1 G E
-    ·obtain A|A:=A
-     ·exact _c27 _E 24 F d L M N.1 C.2 A B Q.1 G V E
-     ·exact _c0 _E 20 A.1 B
-    ·exact _c27 _E 25 F n M C.2 B S Q.2 G K V E
-    ·obtain A|A:=A
-     ·exact _c27 _E 26 F d L M N.1 C.2 A B Q.1 G V E
-     ·obtain O|O:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 O N.2 A.1 K
-      ·exact _c27 _E 27 F O L M N.1 C.2 B S Q.1 G V E
- ·obtain W|W:=W
-  ·exact _c27 _E 28 F H M T C.2 W S G K j V E
-  ·exact _c27 _E 29 F H L M T C.2 W S G K V E
- ·obtain P|P|P|P:=P
-  ·obtain A|A:=A
-   ·exact _c27 _E 30 F H L M C.2 U A P G K f E
-   ·exact _c27 _E 31 F H L M C.2 A.1 A.2 S P G K E
-  ·exact _c0 _E 11 H P G
-  ·obtain b|b:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 b N.2 K f
-   ·obtain B|B|B|B:=B
-    ·obtain A|A:=A
-     ·exact _c28 _E 0 F H L M T C.2 U A B P K E
-     ·obtain O|O:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 O N.2 B K
-      ·exact _c28 _E 1 F H O L M T N.1 C.2 A.1 A.2 S P E
-    ·obtain A|A:=A
-     ·exact _c28 _E 2 F H b L M T N.1 C.2 U A B P E
-     ·exact _c0 _E 20 A.1 B
-    ·obtain A|A:=A
-     ·exact _c28 _E 3 F H M T C.2 U A B S P K E
-     ·exact _c0 _E 22 A.2 B
-    ·obtain A|A:=A
-     ·exact _c28 _E 4 F H b L M T N.1 C.2 U A B P E
-     ·obtain O|O:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 O N.2 A.1 K
-      ·exact _c28 _E 1 F H O L M T N.1 C.2 A.1 A.2 S P E
-  ·obtain b|b:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 b N.2 K f
-   ·obtain B|B|B|B:=B
-    ·obtain A|A:=A
-     ·exact _c28 _E 5 F H L T C.2 U A B P G K E
-     ·obtain O|O:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 O N.2 B K
-      ·exact _c28 _E 6 F H O L T N.1 C.2 A.1 A.2 S P G E
-    ·obtain A|A:=A
-     ·exact _c28 _E 7 F H b L T N.1 C.2 U A B P G E
-     ·exact _c0 _E 20 A.1 B
-    ·obtain A|A:=A
-     ·exact _c28 _E 8 F H T C.2 U A B S P G K E
-     ·exact _c0 _E 22 A.2 B
-    ·obtain A|A:=A
-     ·exact _c28 _E 9 F H b L T N.1 C.2 U A B P G E
-     ·obtain O|O:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 O N.2 A.1 K
-      ·exact _c28 _E 6 F H O L T N.1 C.2 A.1 A.2 S P G E
+ .obtain d|d:=lt_or_ge ((r-e)/2) 0
+  .exact _c0 _E 1 d N.2 K f
+  .obtain Q|Q|Q:=Q
+   .obtain W|W:=W
+    .exact _c27 _E 15 F H M C.2 W S Q G K j V E
+    .exact _c27 _E 16 F H L M C.2 W S Q G K V E
+   .obtain B|B|B|B:=B
+    .obtain A|A:=A
+     .exact _c27 _E 17 F H L M C.2 U A B Q G K E
+     .exact _c27 _E 18 F H L M C.2 A.1 A.2 S Q G K E
+    .obtain A|A:=A
+     .exact _c27 _E 19 F H d L M N.1 C.2 U A B Q G E
+     .exact _c0 _E 20 A.1 B
+    .obtain A|A:=A
+     .exact _c27 _E 20 F H M C.2 U A B S Q G K E
+     .exact _c0 _E 22 A.2 B
+    .obtain A|A:=A
+     .exact _c27 _E 21 F H d L M N.1 C.2 U A B Q G E
+     .exact _c27 _E 18 F H L M C.2 A.1 A.2 S Q G K E
+   .obtain B|B|B|B:=B
+    .obtain A|A:=A
+     .exact _c27 _E 22 F L M C.2 A B Q.1 G K V E
+     .obtain O|O:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 O N.2 B K
+      .exact _c27 _E 23 F O L M N.1 C.2 A.1 A.2 S Q.1 G E
+    .obtain A|A:=A
+     .exact _c27 _E 24 F d L M N.1 C.2 A B Q.1 G V E
+     .exact _c0 _E 20 A.1 B
+    .exact _c27 _E 25 F n M C.2 B S Q.2 G K V E
+    .obtain A|A:=A
+     .exact _c27 _E 26 F d L M N.1 C.2 A B Q.1 G V E
+     .obtain O|O:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 O N.2 A.1 K
+      .exact _c27 _E 27 F O L M N.1 C.2 B S Q.1 G V E
+ .obtain W|W:=W
+  .exact _c27 _E 28 F H M T C.2 W S G K j V E
+  .exact _c27 _E 29 F H L M T C.2 W S G K V E
+ .obtain P|P|P|P:=P
+  .obtain A|A:=A
+   .exact _c27 _E 30 F H L M C.2 U A P G K f E
+   .exact _c27 _E 31 F H L M C.2 A.1 A.2 S P G K E
+  .exact _c0 _E 11 H P G
+  .obtain b|b:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 b N.2 K f
+   .obtain B|B|B|B:=B
+    .obtain A|A:=A
+     .exact _c28 _E 0 F H L M T C.2 U A B P K E
+     .obtain O|O:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 O N.2 B K
+      .exact _c28 _E 1 F H O L M T N.1 C.2 A.1 A.2 S P E
+    .obtain A|A:=A
+     .exact _c28 _E 2 F H b L M T N.1 C.2 U A B P E
+     .exact _c0 _E 20 A.1 B
+    .obtain A|A:=A
+     .exact _c28 _E 3 F H M T C.2 U A B S P K E
+     .exact _c0 _E 22 A.2 B
+    .obtain A|A:=A
+     .exact _c28 _E 4 F H b L M T N.1 C.2 U A B P E
+     .obtain O|O:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 O N.2 A.1 K
+      .exact _c28 _E 1 F H O L M T N.1 C.2 A.1 A.2 S P E
+  .obtain b|b:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 b N.2 K f
+   .obtain B|B|B|B:=B
+    .obtain A|A:=A
+     .exact _c28 _E 5 F H L T C.2 U A B P G K E
+     .obtain O|O:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 O N.2 B K
+      .exact _c28 _E 6 F H O L T N.1 C.2 A.1 A.2 S P G E
+    .obtain A|A:=A
+     .exact _c28 _E 7 F H b L T N.1 C.2 U A B P G E
+     .exact _c0 _E 20 A.1 B
+    .obtain A|A:=A
+     .exact _c28 _E 8 F H T C.2 U A B S P G K E
+     .exact _c0 _E 22 A.2 B
+    .obtain A|A:=A
+     .exact _c28 _E 9 F H b L T N.1 C.2 U A B P G E
+     .obtain O|O:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 O N.2 A.1 K
+      .exact _c28 _E 6 F H O L T N.1 C.2 A.1 A.2 S P G E
 private theorem Q75F1095x1 (C:EdgeCore70 i v k r e w g a c x D h) (E:EdgeCase170 i v k r e w g a c x D h)
- (A:h=8) (Q:0≤fund) (S:8*k-4*w-34-31*i≤fund):0≤Q75F1095.value i v k r e g c x D+0*fund:=by
+ (A:h=8) (Q:0<=fund) (S:8*k-4*w-34-31*i<=fund):0<=Q75F1095.value i v k r e g c x D+0*fund:=by
  obtain ⟨F,T,G,U,H,V,K,W,b,L,M,N,d⟩:=C
  obtain ⟨B,f,j,l,m,n,o,p,q,s,t,O,u,y,z,Ua⟩:=E
  have hg:0<g:=by clear * - B A;omega
- suffices ans:0≤(700)*k+(4482)*r+(-5174)*e+(-3011)*g+(701)*i+(-9999)*v+(2008)*D+(1)*e+(1507)*c+(350)*x by
+ suffices ans:0<=(700)*k+(4482)*r+(-5174)*e+(-3011)*g+(701)*i+(-9999)*v+(2008)*D+(1)*e+(1507)*c+(350)*x by
   simp only[EdgeRate70.value,Q75F1095,if_pos hg]
   exact _qLB fun _J=>_c28 [r,e,g,k,v,i,x,c,D,0,0,fund] 10 _J ans
  by_contra! hn
- have P:1+(700)*k+(4482)*r+(-5174)*e+(-3011)*g+(701)*i+(-9999)*v+(2008)*D+(1)*e+(1507)*c+(350)*x≤0:=by clear * - hn;omega
+ have P:1+(700)*k+(4482)*r+(-5174)*e+(-3011)*g+(701)*i+(-9999)*v+(2008)*D+(1)*e+(1507)*c+(350)*x<=0:=by clear * - hn;omega
  exact _c28 [r,e,g,k,v,i,x,c,D,0,h] 11 P A F M N B G O H K L
 private theorem Q75F1095x2 (u:EdgeCore70 i v k r e w g a c x D h) (y:EdgeCase270 i v k r e w g a c x D h)
- (B:h=8) (Ua:0≤fund) (Ub:8*k-4*w-34-31*i≤fund):0≤Q75F1095.value i v k r e g c x D+0*fund:=by
+ (B:h=8) (Ua:0<=fund) (Ub:8*k-4*w-34-31*i<=fund):0<=Q75F1095.value i v k r e g c x D+0*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
  obtain ⟨d,p,O,Uc,G,j,Ud,K,z,t,E,Ue,L⟩:=u
  obtain ⟨q,m,P,M,A,Uf,Ug,Uh,Ui,Uj,Uk,N,U,H,C,Ul,o,Q⟩:=y
  have hg:0<g:=by clear * - q B;omega
- suffices ans:0≤(700)*k+(4482)*r+(-5174)*e+(-3011)*g+(701)*i+(-9999)*v+(2008)*D+(1)*e+(1507)*c+(350)*x by
+ suffices ans:0<=(700)*k+(4482)*r+(-5174)*e+(-3011)*g+(701)*i+(-9999)*v+(2008)*D+(1)*e+(1507)*c+(350)*x by
   simp only[EdgeRate70.value,Q75F1095,if_pos hg]
   exact _qLB fun _J=>_c28 _E 10 _J ans
  by_contra! hn
- have F:1+(700)*k+(4482)*r+(-5174)*e+(-3011)*g+(701)*i+(-9999)*v+(2008)*D+(1)*e+(1507)*c+(350)*x≤0:=by clear * - hn;omega
+ have F:1+(700)*k+(4482)*r+(-5174)*e+(-3011)*g+(701)*i+(-9999)*v+(2008)*D+(1)*e+(1507)*c+(350)*x<=0:=by clear * - hn;omega
  obtain Q|Q|Q|Q:=Q
- ·obtain A|A|A:=A
-  ·obtain H|H:=H
-   ·obtain n|n:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 n L.2 G j
-    ·obtain V|V:=lt_or_ge k 1
-     ·obtain C|C:=C
-      ·obtain S|S:=lt_or_ge i 1
-       ·exact _c28 _E 12 F B n V S E L.1 M A N.1 H C K
-       ·obtain W|W:=lt_or_ge e 1
-        ·exact _c28 _E 13 F B S W E M A N.1 H C j K
-        ·obtain l|l:=lt_or_ge k 0
-         ·exact _c23 _E 10 n W l p L.1 O N.1 K
-         ·exact _c28 _E 14 F B n S l E L.1 M A H C G
-      ·exact _c28 _E 15 F B V E M A O N.1 H C G K
-     ·obtain C|C:=C
-      ·exact _c28 _E 16 F B n V d E L.1 M A H C G
-      ·obtain S|S:=lt_or_ge ((r-e)/2) 1
-       ·exact _c0 _E 4 S L.2 C G
-       ·exact _c28 _E 17 F B S d E L.1 M A O N.1 H G K
-   ·exact _c28 _E 18 F B E m M A O N.1 U H G K
-  ·exact _c1 _E 1 B A Q
-  ·exact _c28 _E 19 F B d E A O N.1 U Q G j K
- ·obtain T|T:=lt_or_ge ((r-e)/2) 0
-  ·exact _c0 _E 1 T L.2 G j
-  ·obtain b|b:=lt_or_ge k 1
-   ·obtain P|P:=P
-    ·obtain A|A|A:=A
-     ·obtain H|H:=H
-      ·obtain C|C:=C
-       ·obtain W|W:=lt_or_ge i 1
-        ·exact _c28 _E 12 F B T b W E L.1 M A N.1 H C K
-        ·obtain l|l:=lt_or_ge e 1
-         ·exact _c28 _E 13 F B W l E M A N.1 H C j K
-         ·obtain s|s:=lt_or_ge k 0
-          ·exact _c28 _E 20 s T l p L.1 O N.1 K
-          ·exact _c28 _E 21 F B s T W E L.1 M A H C G
-       ·exact _c28 _E 15 F B b E M A O N.1 H C G K
-      ·exact _c28 _E 22 F B b E M A O N.1 U H G K
-     ·exact _c1 _E 3 B P A
-     ·exact _c28 _E 23 F B T b E L.1 P A O N.1 U G K
-    ·obtain C|C:=C
-     ·obtain f|f:=lt_or_ge i 1
-      ·exact _c28 _E 24 F B T b f E L.1 P M N.1 C Q K
-      ·obtain S|S:=lt_or_ge e 1
-       ·exact _c28 _E 25 F B f S E P M N.1 C Q j K
-       ·obtain W|W:=lt_or_ge k 0
-        ·exact _c23 _E 10 T S W p L.1 O N.1 K
-        ·exact _c28 _E 26 F B T f W E L.1 P M C Q G
-     ·exact _c28 _E 27 F B b E P M O N.1 C Q G K
-   ·obtain C|C:=C
-    ·obtain P|P:=P
-     ·obtain A|A|A:=A
-      ·obtain H|H:=H
-       ·exact _c28 _E 16 F B T b d E L.1 M A H C G
-       ·exact _c28 _E 28 F B E M A O N.1 U H C G K
-      ·exact _c1 _E 3 B P A
-      ·exact _c28 _E 29 F B b E P A O U C G j
-     ·exact _c28 _E 30 F B T b d E L.1 P M C Q G
-    ·obtain V|V:=lt_or_ge ((r-e)/2) 1
-     ·exact _c0 _E 4 V L.2 C G
-     ·obtain f|f:=lt_or_ge v 1
-      ·obtain A|A|A:=A
-       ·exact _c28 _E 31 F B b V f E L.1 M A O U G
-       ·exact _c29 _E 0 F B V f d E L.1 M A N.1 Q G K
-       ·exact _c29 _E 1 F B b f E A O U C Q G
-      ·obtain S|S:=lt_or_ge k 3
-       ·exact _c23 _E 20 V f S L.1 m O N.1 K
-       ·obtain P|P:=P
-        ·obtain A|A|A:=A
-         ·obtain H|H:=H
-          ·exact _c29 _E 2 F B V S d E L.1 m M A H G
-          ·exact _c28 _E 18 F B E m M A O N.1 U H G K
-         ·exact _c1 _E 3 B P A
-         ·exact _c29 _E 3 F B V E L.1 m P A O N.1 U G K
-        ·exact _c29 _E 4 F B V S d E L.1 P M O Q G
- ·exact _c29 _E 5 F B E q m O N.2 U Q G K z t
- ·obtain T|T:=lt_or_ge ((r-e)/2) 8
-  ·exact _c29 _E 6 F B T E L.2 q O N.1 U Q G K t
-  ·obtain o|o:=o
-   ·exact _c29 _E 7 F B d E M O N.1 U o Q G K
-   ·exact _c29 _E 8 F B T d E L.1 M O N.1 o Q G K
+ .obtain A|A|A:=A
+  .obtain H|H:=H
+   .obtain n|n:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 n L.2 G j
+    .obtain V|V:=lt_or_ge k 1
+     .obtain C|C:=C
+      .obtain S|S:=lt_or_ge i 1
+       .exact _c28 _E 12 F B n V S E L.1 M A N.1 H C K
+       .obtain W|W:=lt_or_ge e 1
+        .exact _c28 _E 13 F B S W E M A N.1 H C j K
+        .obtain l|l:=lt_or_ge k 0
+         .exact _c23 _E 10 n W l p L.1 O N.1 K
+         .exact _c28 _E 14 F B n S l E L.1 M A H C G
+      .exact _c28 _E 15 F B V E M A O N.1 H C G K
+     .obtain C|C:=C
+      .exact _c28 _E 16 F B n V d E L.1 M A H C G
+      .obtain S|S:=lt_or_ge ((r-e)/2) 1
+       .exact _c0 _E 4 S L.2 C G
+       .exact _c28 _E 17 F B S d E L.1 M A O N.1 H G K
+   .exact _c28 _E 18 F B E m M A O N.1 U H G K
+  .exact _c1 _E 1 B A Q
+  .exact _c28 _E 19 F B d E A O N.1 U Q G j K
+ .obtain T|T:=lt_or_ge ((r-e)/2) 0
+  .exact _c0 _E 1 T L.2 G j
+  .obtain b|b:=lt_or_ge k 1
+   .obtain P|P:=P
+    .obtain A|A|A:=A
+     .obtain H|H:=H
+      .obtain C|C:=C
+       .obtain W|W:=lt_or_ge i 1
+        .exact _c28 _E 12 F B T b W E L.1 M A N.1 H C K
+        .obtain l|l:=lt_or_ge e 1
+         .exact _c28 _E 13 F B W l E M A N.1 H C j K
+         .obtain s|s:=lt_or_ge k 0
+          .exact _c28 _E 20 s T l p L.1 O N.1 K
+          .exact _c28 _E 21 F B s T W E L.1 M A H C G
+       .exact _c28 _E 15 F B b E M A O N.1 H C G K
+      .exact _c28 _E 22 F B b E M A O N.1 U H G K
+     .exact _c1 _E 3 B P A
+     .exact _c28 _E 23 F B T b E L.1 P A O N.1 U G K
+    .obtain C|C:=C
+     .obtain f|f:=lt_or_ge i 1
+      .exact _c28 _E 24 F B T b f E L.1 P M N.1 C Q K
+      .obtain S|S:=lt_or_ge e 1
+       .exact _c28 _E 25 F B f S E P M N.1 C Q j K
+       .obtain W|W:=lt_or_ge k 0
+        .exact _c23 _E 10 T S W p L.1 O N.1 K
+        .exact _c28 _E 26 F B T f W E L.1 P M C Q G
+     .exact _c28 _E 27 F B b E P M O N.1 C Q G K
+   .obtain C|C:=C
+    .obtain P|P:=P
+     .obtain A|A|A:=A
+      .obtain H|H:=H
+       .exact _c28 _E 16 F B T b d E L.1 M A H C G
+       .exact _c28 _E 28 F B E M A O N.1 U H C G K
+      .exact _c1 _E 3 B P A
+      .exact _c28 _E 29 F B b E P A O U C G j
+     .exact _c28 _E 30 F B T b d E L.1 P M C Q G
+    .obtain V|V:=lt_or_ge ((r-e)/2) 1
+     .exact _c0 _E 4 V L.2 C G
+     .obtain f|f:=lt_or_ge v 1
+      .obtain A|A|A:=A
+       .exact _c28 _E 31 F B b V f E L.1 M A O U G
+       .exact _c29 _E 0 F B V f d E L.1 M A N.1 Q G K
+       .exact _c29 _E 1 F B b f E A O U C Q G
+      .obtain S|S:=lt_or_ge k 3
+       .exact _c23 _E 20 V f S L.1 m O N.1 K
+       .obtain P|P:=P
+        .obtain A|A|A:=A
+         .obtain H|H:=H
+          .exact _c29 _E 2 F B V S d E L.1 m M A H G
+          .exact _c28 _E 18 F B E m M A O N.1 U H G K
+         .exact _c1 _E 3 B P A
+         .exact _c29 _E 3 F B V E L.1 m P A O N.1 U G K
+        .exact _c29 _E 4 F B V S d E L.1 P M O Q G
+ .exact _c29 _E 5 F B E q m O N.2 U Q G K z t
+ .obtain T|T:=lt_or_ge ((r-e)/2) 8
+  .exact _c29 _E 6 F B T E L.2 q O N.1 U Q G K t
+  .obtain o|o:=o
+   .exact _c29 _E 7 F B d E M O N.1 U o Q G K
+   .exact _c29 _E 8 F B T d E L.1 M O N.1 o Q G K
 private theorem Q75F1095x3 (l:EdgeCore70 i v k r e w g a c x D h) (m:EdgeCase370 i v k r e w g a c x D h)
- (B:h=8) (o:0≤fund) (p:8*k-4*w-34-31*i≤fund):0≤Q75F1095.value i v k r e g c x D+0*fund:=by
+ (B:h=8) (o:0<=fund) (p:8*k-4*w-34-31*i<=fund):0<=Q75F1095.value i v k r e g c x D+0*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
  obtain ⟨S,n,H,q,K,s,t,L,Q,U,E,M,T⟩:=l
  obtain ⟨V,f,A,P,u,C,y,z,Ua,Ub,N,F,b,Uc,O⟩:=m
  have hg:0<g:=by clear * - V B;omega
- suffices ans:0≤(700)*k+(4482)*r+(-5174)*e+(-3011)*g+(701)*i+(-9999)*v+(2008)*D+(1)*e+(1507)*c+(350)*x by
+ suffices ans:0<=(700)*k+(4482)*r+(-5174)*e+(-3011)*g+(701)*i+(-9999)*v+(2008)*D+(1)*e+(1507)*c+(350)*x by
   simp only[EdgeRate70.value,Q75F1095,if_pos hg]
   exact _qLB fun _J=>_c28 _E 10 _J ans
  by_contra! hn
- have G:1+(700)*k+(4482)*r+(-5174)*e+(-3011)*g+(701)*i+(-9999)*v+(2008)*D+(1)*e+(1507)*c+(350)*x≤0:=by clear * - hn;omega
+ have G:1+(700)*k+(4482)*r+(-5174)*e+(-3011)*g+(701)*i+(-9999)*v+(2008)*D+(1)*e+(1507)*c+(350)*x<=0:=by clear * - hn;omega
  obtain C|C|C|C:=C
- ·exact _c29 _E 9 G B E M f P C H F.1 b K L Q
- ·exact _c29 _E 10 G B E V f C H F.1 b K L Q U
- ·obtain W|W:=lt_or_ge ((r-e)/2) 11
-  ·exact _c1 _E 19 B W n T.2 V C H F.1 K L Q
-  ·obtain N|N|N|N:=N
-   ·exact _c29 _E 11 G B S E M P C H N F.1 K L Q
-   ·exact _c29 _E 12 G W S E T.1 H N F.1 b K L Q U
-   ·exact _c29 _E 13 G B S E M V H N F.1 K L Q U
-   ·obtain O|O:=O
-    ·obtain A|A:=A
-     ·exact _c29 _E 14 G B E M A P C H F.1 O K L Q
-     ·exact _c29 _E 15 G B W S E M T.1 A P N O K L
-    ·obtain d|d:=lt_or_ge i 1
-     ·obtain j|j:=lt_or_ge ((r-e)/2) 12
-      ·exact _c29 _E 16 G B d j E M T.2 V C F.1 O.1 K L U
-      ·obtain A|A:=A
-       ·exact _c29 _E 17 G B S E M A P C H F.1 O.1 K L
-       ·exact _c29 _E 18 G B j S E M T.1 f A P H N F.2 O.2
-     ·obtain A|A:=A
-      ·exact _c29 _E 19 G B d E M A P C H F.1 O.1 K L
-      ·exact _c29 _E 20 G B W d E M T.1 A P H N F.2 O.2 L
- ·exact _c29 _E 21 G B S E M P C H F.1 b K Q U
+ .exact _c29 _E 9 G B E M f P C H F.1 b K L Q
+ .exact _c29 _E 10 G B E V f C H F.1 b K L Q U
+ .obtain W|W:=lt_or_ge ((r-e)/2) 11
+  .exact _c1 _E 19 B W n T.2 V C H F.1 K L Q
+  .obtain N|N|N|N:=N
+   .exact _c29 _E 11 G B S E M P C H N F.1 K L Q
+   .exact _c29 _E 12 G W S E T.1 H N F.1 b K L Q U
+   .exact _c29 _E 13 G B S E M V H N F.1 K L Q U
+   .obtain O|O:=O
+    .obtain A|A:=A
+     .exact _c29 _E 14 G B E M A P C H F.1 O K L Q
+     .exact _c29 _E 15 G B W S E M T.1 A P N O K L
+    .obtain d|d:=lt_or_ge i 1
+     .obtain j|j:=lt_or_ge ((r-e)/2) 12
+      .exact _c29 _E 16 G B d j E M T.2 V C F.1 O.1 K L U
+      .obtain A|A:=A
+       .exact _c29 _E 17 G B S E M A P C H F.1 O.1 K L
+       .exact _c29 _E 18 G B j S E M T.1 f A P H N F.2 O.2
+     .obtain A|A:=A
+      .exact _c29 _E 19 G B d E M A P C H F.1 O.1 K L
+      .exact _c29 _E 20 G B W d E M T.1 A P H N F.2 O.2 L
+ .exact _c29 _E 21 G B S E M P C H F.1 b K Q U
 theorem Q75F1095good (height:h=8):Q75F1095.Good72 0 h:=by
  refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts fund pos floor
  rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact Q75F1095x0 base cur height pos floor
- ·exact Q75F1095x1 base cur height pos floor
- ·exact Q75F1095x2 base cur height pos floor
- ·exact Q75F1095x3 base cur height pos floor
-
+ .exact Q75F1095x0 base cur height pos floor
+ .exact Q75F1095x1 base cur height pos floor
+ .exact Q75F1095x2 base cur height pos floor
+ .exact Q75F1095x3 base cur height pos floor
 def Q75F878 : EdgeRate70 :=⟨1,81565,-81559,-49048,100002,-99013,32699,100001,24526,5512⟩
 private theorem Q75F878x0 (m:EdgeCore70 i v k r e w g a c x D h) (n:EdgeCase070 i v k r e w g a c x D h)
- (G:h=128) (j:0≤fund) (P:8*k-4*w-34-31*i≤fund):0≤Q75F878.value i v k r e g c x D+1378*fund:=by
+ (G:h=128) (j:0<=fund) (P:8*k-4*w-34-31*i<=fund):0<=Q75F878.value i v k r e g c x D+1378*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2]
  obtain ⟨L,o,T,p,H,b,l,d,q,C,O,V,Q⟩:=m
  obtain ⟨B,W,U,A,s,t,K,M,S,E⟩:=n
  have hg:¬0<g:=by clear * - B G;omega
- suffices ans:0≤(1)*k+(81565)*r+(-81559)*e+(-49048)*g+(100002)*i+(-99013)*v+(32699)*D+(100001)*0+(24526)*c+(5512)*x+(1378)*fund by
+ suffices ans:0<=(1)*k+(81565)*r+(-81559)*e+(-49048)*g+(100002)*i+(-99013)*v+(32699)*D+(100001)*0+(24526)*c+(5512)*x+(1378)*fund by
   simp only[EdgeRate70.value,Q75F878,if_neg hg]
   exact _qLB fun _J=>_c29 _E 22 _J ans
  by_contra! hn
  have F:1+(1)*k+(81565)*r+(-81559)*e+(-49048)*g+(100002)*i+(-99013)*v+(32699)*D+(100001)*0+(24526)*c+(5512)*x+(1378)*fund≤0:=by clear * - hn;omega
  obtain E|E|E:=E
- ·obtain U|U:=U
-  ·obtain N|N:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 N Q.2 H b
-   ·obtain S|S|S:=S
-    ·exact _c29 _E 23 F G j O B.2 U T S E H l d C
-    ·exact _c29 _E 24 F P G L O B.2 W T S E H b C
-    ·obtain A|A:=A
-     ·exact _c29 _E 25 F N j L O Q.1 B.2 U A E b d C
-     ·obtain f|f:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 f Q.2 A.1 H
-      ·exact _c29 _E 26 F f j L O Q.1 B.2 U T S.2 E d C
-  ·obtain N|N:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 N Q.2 H b
-   ·obtain S|S|S:=S
-    ·exact _c29 _E 27 F P G L O B.2 U T S E H d C
-    ·exact _c29 _E 24 F P G L O B.2 W T S E H b C
-    ·obtain A|A:=A
-     ·exact _c29 _E 28 F N j L O Q.1 B.2 U A E b d C
-     ·obtain f|f:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 f Q.2 A.1 H
-      ·exact _c29 _E 29 F f j L O Q.1 B.2 A.1 A.2 T S.1 E C
- ·obtain U|U:=U
-  ·exact _c29 _E 30 F G j O V B.2 U T E H l d C
-  ·exact _c29 _E 31 F P G L O V B.2 U T E H d C
- ·obtain M|M|M|M:=M
-  ·exact _c30 _E 0 F P G L O B.2 W T M E H b C
-  ·exact _c15 _E 17 G M E
-  ·obtain N|N:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 N Q.2 H b
-   ·obtain A|A:=A
-    ·obtain K|K|K|K:=K
-     ·exact _c30 _E 1 F P G L O V B.2 W A K M H C
-     ·exact _c30 _E 2 F P G N L O V Q.1 B.2 W A K M C
-     ·exact _c30 _E 3 F P G O V B.2 W A K T M H C
-     ·exact _c30 _E 4 F P G N L O V Q.1 B.2 W A K M C
-    ·exact _c30 _E 5 F P G L O V B.2 A.1 A.2 T M H C
-  ·obtain N|N:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 N Q.2 H b
-   ·obtain A|A:=A
-    ·obtain K|K|K|K:=K
-     ·exact _c30 _E 6 F P G L V B.2 W A K M E H C
-     ·exact _c30 _E 7 F P G N L V Q.1 B.2 W A K M E C
-     ·exact _c30 _E 8 F P G V B.2 W A K T M E H C
-     ·exact _c30 _E 9 F P G N L V Q.1 B.2 W A K M E C
-    ·exact _c30 _E 10 F P G L V B.2 A.1 A.2 T M E H C
+ .obtain U|U:=U
+  .obtain N|N:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 N Q.2 H b
+   .obtain S|S|S:=S
+    .exact _c29 _E 23 F G j O B.2 U T S E H l d C
+    .exact _c29 _E 24 F P G L O B.2 W T S E H b C
+    .obtain A|A:=A
+     .exact _c29 _E 25 F N j L O Q.1 B.2 U A E b d C
+     .obtain f|f:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 f Q.2 A.1 H
+      .exact _c29 _E 26 F f j L O Q.1 B.2 U T S.2 E d C
+  .obtain N|N:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 N Q.2 H b
+   .obtain S|S|S:=S
+    .exact _c29 _E 27 F P G L O B.2 U T S E H d C
+    .exact _c29 _E 24 F P G L O B.2 W T S E H b C
+    .obtain A|A:=A
+     .exact _c29 _E 28 F N j L O Q.1 B.2 U A E b d C
+     .obtain f|f:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 f Q.2 A.1 H
+      .exact _c29 _E 29 F f j L O Q.1 B.2 A.1 A.2 T S.1 E C
+ .obtain U|U:=U
+  .exact _c29 _E 30 F G j O V B.2 U T E H l d C
+  .exact _c29 _E 31 F P G L O V B.2 U T E H d C
+ .obtain M|M|M|M:=M
+  .exact _c30 _E 0 F P G L O B.2 W T M E H b C
+  .exact _c15 _E 17 G M E
+  .obtain N|N:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 N Q.2 H b
+   .obtain A|A:=A
+    .obtain K|K|K|K:=K
+     .exact _c30 _E 1 F P G L O V B.2 W A K M H C
+     .exact _c30 _E 2 F P G N L O V Q.1 B.2 W A K M C
+     .exact _c30 _E 3 F P G O V B.2 W A K T M H C
+     .exact _c30 _E 4 F P G N L O V Q.1 B.2 W A K M C
+    .exact _c30 _E 5 F P G L O V B.2 A.1 A.2 T M H C
+  .obtain N|N:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 N Q.2 H b
+   .obtain A|A:=A
+    .obtain K|K|K|K:=K
+     .exact _c30 _E 6 F P G L V B.2 W A K M E H C
+     .exact _c30 _E 7 F P G N L V Q.1 B.2 W A K M E C
+     .exact _c30 _E 8 F P G V B.2 W A K T M E H C
+     .exact _c30 _E 9 F P G N L V Q.1 B.2 W A K M E C
+    .exact _c30 _E 10 F P G L V B.2 A.1 A.2 T M E H C
 private theorem Q75F878x1 (C:EdgeCore70 i v k r e w g a c x D h) (E:EdgeCase170 i v k r e w g a c x D h)
- (A:h=128) (T:0≤fund) (F:8*k-4*w-34-31*i≤fund):0≤Q75F878.value i v k r e g c x D+1378*fund:=by
+ (A:h=128) (T:0<=fund) (F:8*k-4*w-34-31*i<=fund):0<=Q75F878.value i v k r e g c x D+1378*fund:=by
  obtain ⟨G,U,H,V,W,b,K,L,d,M,N,O,f⟩:=C
  obtain ⟨B,P,j,l,m,n,o,p,q,s,t,Q,u,y,z,Ua⟩:=E
  have hg:0<g:=by clear * - B A;omega
- suffices ans:0≤(1)*k+(81565)*r+(-81559)*e+(-49048)*g+(100002)*i+(-99013)*v+(32699)*D+(100001)*e+(24526)*c+(5512)*x+(1378)*fund by
+ suffices ans:0<=(1)*k+(81565)*r+(-81559)*e+(-49048)*g+(100002)*i+(-99013)*v+(32699)*D+(100001)*e+(24526)*c+(5512)*x+(1378)*fund by
   simp only[EdgeRate70.value,Q75F878,if_pos hg]
   exact _qLB fun _J=>_c30 [r,e,g,k,v,i,x,c,D,0,0,fund] 11 _J ans
  by_contra! hn
  have S:1+(1)*k+(81565)*r+(-81559)*e+(-49048)*g+(100002)*i+(-99013)*v+(32699)*D+(100001)*e+(24526)*c+(5512)*x+(1378)*fund≤0:=by clear * - hn;omega
  exact _c30 [r,e,g,k,v,i,x,c,D,w,h,fund] 12 S F A G N O B P H Q K L M
 private theorem Q75F878x2 (f:EdgeCore70 i v k r e w g a c x D h) (j:EdgeCase270 i v k r e w g a c x D h)
- (B:h=128) (P:0≤fund) (T:8*k-4*w-34-31*i≤fund):0≤Q75F878.value i v k r e g c x D+1378*fund:=by
+ (B:h=128) (P:0<=fund) (T:8*k-4*w-34-31*i<=fund):0<=Q75F878.value i v k r e g c x D+1378*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,0,a]
  obtain ⟨N,m,Q,n,b,U,o,E,l,d,F,p,q⟩:=f
  obtain ⟨W,G,H,S,A,s,t,u,y,z,Ua,K,O,V,C,Ub,Uc,M⟩:=j
  have hg:0<g:=by clear * - W B;omega
- suffices ans:0≤(1)*k+(81565)*r+(-81559)*e+(-49048)*g+(100002)*i+(-99013)*v+(32699)*D+(100001)*e+(24526)*c+(5512)*x+(1378)*fund by
+ suffices ans:0<=(1)*k+(81565)*r+(-81559)*e+(-49048)*g+(100002)*i+(-99013)*v+(32699)*D+(100001)*e+(24526)*c+(5512)*x+(1378)*fund by
   simp only[EdgeRate70.value,Q75F878,if_pos hg]
   exact _qLB fun _J=>_c30 _E 11 _J ans
  by_contra! hn
  have L:1+(1)*k+(81565)*r+(-81559)*e+(-49048)*g+(100002)*i+(-99013)*v+(32699)*D+(100001)*e+(24526)*c+(5512)*x+(1378)*fund≤0:=by clear * - hn;omega
  obtain M|M|M|M:=M
- ·obtain A|A|A:=A
-  ·obtain V|V:=V
-   ·obtain C|C:=C
-    ·exact _c30 _E 13 L B P N F G S A K.1 O C U E
-    ·exact _c30 _E 14 L B P N F G S A Q K.1 V C E
-   ·exact _c30 _E 15 L T B F G S A Q K.1 O V b E
-  ·exact _c15 _E 26 B A M
-  ·exact _c30 _E 16 L T B N F G A Q K.1 O M U E
- ·obtain C|C:=C
-  ·obtain H|H:=H
-   ·obtain A|A|A:=A
-    ·exact _c30 _E 13 L B P N F G S A K.1 O C U E
-    ·exact _c15 _E 28 B H A
-    ·exact _c30 _E 17 L T B N F G H A K.1 O C U E
-   ·exact _c30 _E 18 L B P N F G H S K.1 C M U E
-  ·obtain H|H:=H
-   ·obtain A|A|A:=A
-    ·exact _c30 _E 19 L B P N F G S A Q K.1 O C E
-    ·exact _c15 _E 28 B H A
-    ·exact _c30 _E 20 L T B N F G H A Q K.1 O C E
-   ·exact _c30 _E 21 L B P N F G H S K.1 C M b E
- ·exact _c30 _E 22 L T B P F W G Q K.2 O M E l d
- ·exact _c30 _E 23 L T B N F W G Q K.1 O M E d
+ .obtain A|A|A:=A
+  .obtain V|V:=V
+   .obtain C|C:=C
+    .exact _c30 _E 13 L B P N F G S A K.1 O C U E
+    .exact _c30 _E 14 L B P N F G S A Q K.1 V C E
+   .exact _c30 _E 15 L T B F G S A Q K.1 O V b E
+  .exact _c15 _E 26 B A M
+  .exact _c30 _E 16 L T B N F G A Q K.1 O M U E
+ .obtain C|C:=C
+  .obtain H|H:=H
+   .obtain A|A|A:=A
+    .exact _c30 _E 13 L B P N F G S A K.1 O C U E
+    .exact _c15 _E 28 B H A
+    .exact _c30 _E 17 L T B N F G H A K.1 O C U E
+   .exact _c30 _E 18 L B P N F G H S K.1 C M U E
+  .obtain H|H:=H
+   .obtain A|A|A:=A
+    .exact _c30 _E 19 L B P N F G S A Q K.1 O C E
+    .exact _c15 _E 28 B H A
+    .exact _c30 _E 20 L T B N F G H A Q K.1 O C E
+   .exact _c30 _E 21 L B P N F G H S K.1 C M b E
+ .exact _c30 _E 22 L T B P F W G Q K.2 O M E l d
+ .exact _c30 _E 23 L T B N F W G Q K.1 O M E d
 private theorem Q75F878x3 (q:EdgeCore70 i v k r e w g a c x D h) (s:EdgeCase370 i v k r e w g a c x D h)
- (A:h=128) (L:0≤fund) (W:8*k-4*w-34-31*i≤fund):0≤Q75F878.value i v k r e g c x D+1378*fund:=by
+ (A:h=128) (L:0<=fund) (W:8*k-4*w-34-31*i<=fund):0<=Q75F878.value i v k r e g c x D+1378*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
  obtain ⟨U,m,n,t,o,u,y,C,G,b,H,M,N⟩:=q
  obtain ⟨Q,S,O,T,z,E,Ua,Ub,Uc,Ud,B,F,j,l,f⟩:=s
  have hg:0<g:=by clear * - Q A;omega
- suffices ans:0≤(1)*k+(81565)*r+(-81559)*e+(-49048)*g+(100002)*i+(-99013)*v+(32699)*D+(100001)*e+(24526)*c+(5512)*x+(1378)*fund by
+ suffices ans:0<=(1)*k+(81565)*r+(-81559)*e+(-49048)*g+(100002)*i+(-99013)*v+(32699)*D+(100001)*e+(24526)*c+(5512)*x+(1378)*fund by
   simp only[EdgeRate70.value,Q75F878,if_pos hg]
   exact _qLB fun _J=>_c30 _E 11 _J ans
  by_contra! hn
  have K:1+(1)*k+(81565)*r+(-81559)*e+(-49048)*g+(100002)*i+(-99013)*v+(32699)*D+(100001)*e+(24526)*c+(5512)*x+(1378)*fund≤0:=by clear * - hn;omega
  obtain E|E|E|E:=E
- ·exact _c30 _E 24 K A L U H M S T E F.1 j l C G
- ·exact _c30 _E 25 K A L U H Q S E F.1 j l C G b
- ·obtain V|V:=lt_or_ge ((r-e)/2) 180
-  ·obtain d|d:=lt_or_ge e 1
-   ·obtain P|P:=lt_or_ge i 1
-    ·exact _c16 _E 6 A V d P m N.2 Q E F.1 C G
-    ·obtain B|B|B|B:=B
-     ·exact _c30 _E 26 K W A V d L H M N.2 T E B F.1 C G
-     ·exact _c30 _E 27 K A P L H Q S B F.1 j l C G b
-     ·exact _c30 _E 28 K W A P L H M Q S B F.1 C G b
-     ·obtain p|p:=lt_or_ge ((r-e)/2) 179
-      ·exact _c16 _E 10 A d p m N.2 Q E n F.1 C G
-      ·obtain O|O:=O
-       ·exact _c30 _E 29 K W A V d L H M N.2 O T E F.1 C G
-       ·exact _c30 _E 30 K A P p L H M N.1 S O T B t C
-   ·obtain P|P:=lt_or_ge ((r-e)/2) 179
-    ·exact _c16 _E 12 A P m N.2 Q E n F.1 o C G
-    ·obtain B|B|B|B:=B
-     ·exact _c30 _E 31 K W A V L H M N.2 T E B F.1 o C G
-     ·exact _c31 _E 0 K d P L U H N.1 S B F.1 j C G b
-     ·exact _c31 _E 1 K W A L U H M Q S B F.1 C G b
-     ·obtain f|f:=f
-      ·obtain O|O:=O
-       ·exact _c31 _E 2 K W A V L H M N.2 O T E F.1 f C G
-       ·exact _c31 _E 3 K A d P L U H M N.1 O T B f C
-      ·exact _c31 _E 4 K A V L U H M N.2 Q E F.1 f.1 o C b
-  ·exact _c31 _E 5 K A V L U H M N.1 S T E n F.1 C G
- ·exact _c31 _E 6 K W A U H M S T E F.1 j l G b
+ .exact _c30 _E 24 K A L U H M S T E F.1 j l C G
+ .exact _c30 _E 25 K A L U H Q S E F.1 j l C G b
+ .obtain V|V:=lt_or_ge ((r-e)/2) 180
+  .obtain d|d:=lt_or_ge e 1
+   .obtain P|P:=lt_or_ge i 1
+    .exact _c16 _E 6 A V d P m N.2 Q E F.1 C G
+    .obtain B|B|B|B:=B
+     .exact _c30 _E 26 K W A V d L H M N.2 T E B F.1 C G
+     .exact _c30 _E 27 K A P L H Q S B F.1 j l C G b
+     .exact _c30 _E 28 K W A P L H M Q S B F.1 C G b
+     .obtain p|p:=lt_or_ge ((r-e)/2) 179
+      .exact _c16 _E 10 A d p m N.2 Q E n F.1 C G
+      .obtain O|O:=O
+       .exact _c30 _E 29 K W A V d L H M N.2 O T E F.1 C G
+       .exact _c30 _E 30 K A P p L H M N.1 S O T B t C
+   .obtain P|P:=lt_or_ge ((r-e)/2) 179
+    .exact _c16 _E 12 A P m N.2 Q E n F.1 o C G
+    .obtain B|B|B|B:=B
+     .exact _c30 _E 31 K W A V L H M N.2 T E B F.1 o C G
+     .exact _c31 _E 0 K d P L U H N.1 S B F.1 j C G b
+     .exact _c31 _E 1 K W A L U H M Q S B F.1 C G b
+     .obtain f|f:=f
+      .obtain O|O:=O
+       .exact _c31 _E 2 K W A V L H M N.2 O T E F.1 f C G
+       .exact _c31 _E 3 K A d P L U H M N.1 O T B f C
+      .exact _c31 _E 4 K A V L U H M N.2 Q E F.1 f.1 o C b
+  .exact _c31 _E 5 K A V L U H M N.1 S T E n F.1 C G
+ .exact _c31 _E 6 K W A U H M S T E F.1 j l G b
 theorem Q75F878good (height:h=128):Q75F878.Good72 1378 h:=by
  refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts fund pos floor
  rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact Q75F878x0 base cur height pos floor
- ·exact Q75F878x1 base cur height pos floor
- ·exact Q75F878x2 base cur height pos floor
- ·exact Q75F878x3 base cur height pos floor
-
+ .exact Q75F878x0 base cur height pos floor
+ .exact Q75F878x1 base cur height pos floor
+ .exact Q75F878x2 base cur height pos floor
+ .exact Q75F878x3 base cur height pos floor
 def Q75F954 : EdgeRate70 :=⟨1,500005,-499999,-300501,456491,-608794,200335,1000001,150252,33576⟩
 private theorem Q75F954x0 (m:EdgeCore70 i v k r e w g a c x D h) (n:EdgeCase070 i v k r e w g a c x D h)
- (G:h=256) (j:0≤fund) (P:8*k-4*w-34-31*i≤fund):0≤Q75F954.value i v k r e g c x D+8394*fund:=by
+ (G:h=256) (j:0<=fund) (P:8*k-4*w-34-31*i<=fund):0<=Q75F954.value i v k r e g c x D+8394*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2]
  obtain ⟨L,o,T,p,H,b,l,d,q,C,O,V,Q⟩:=m
  obtain ⟨B,W,U,A,s,t,K,M,S,E⟩:=n
  have hg:¬0<g:=by clear * - B G;omega
- suffices ans:0≤(1)*k+(500005)*r+(-499999)*e+(-300501)*g+(456491)*i+(-608794)*v+(200335)*D+(1000001)*0+(150252)*c+(33576)*x+(8394)*fund by
+ suffices ans:0<=(1)*k+(500005)*r+(-499999)*e+(-300501)*g+(456491)*i+(-608794)*v+(200335)*D+(1000001)*0+(150252)*c+(33576)*x+(8394)*fund by
   simp only[EdgeRate70.value,Q75F954,if_neg hg]
   exact _qLB fun _J=>_c31 _E 7 _J ans
  by_contra! hn
  have F:1+(1)*k+(500005)*r+(-499999)*e+(-300501)*g+(456491)*i+(-608794)*v+(200335)*D+(1000001)*0+(150252)*c+(33576)*x+(8394)*fund≤0:=by clear * - hn;omega
  obtain E|E|E:=E
- ·obtain U|U:=U
-  ·obtain N|N:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 N Q.2 H b
-   ·obtain S|S|S:=S
-    ·exact _c31 _E 8 F G j O B.2 U T S E H l d C
-    ·exact _c31 _E 9 F P G L O B.2 W T S E H b C
-    ·obtain A|A:=A
-     ·exact _c31 _E 10 F N j L O Q.1 B.2 U A E b d C
-     ·obtain f|f:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 f Q.2 A.1 H
-      ·exact _c31 _E 11 F f j L O Q.1 B.2 U T S.2 E d C
-  ·obtain N|N:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 N Q.2 H b
-   ·obtain S|S|S:=S
-    ·exact _c31 _E 12 F P G L O B.2 U T S E H d C
-    ·exact _c31 _E 9 F P G L O B.2 W T S E H b C
-    ·obtain A|A:=A
-     ·exact _c31 _E 13 F N j L O Q.1 B.2 U A E b d C
-     ·obtain f|f:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 f Q.2 A.1 H
-      ·exact _c31 _E 14 F f j L O Q.1 B.2 A.1 A.2 T S.1 E C
- ·obtain U|U:=U
-  ·exact _c31 _E 15 F G j O V B.2 U T E H l d C
-  ·exact _c31 _E 16 F P G L O V B.2 U T E H d C
- ·obtain M|M|M|M:=M
-  ·exact _c31 _E 17 F P G L O B.2 W T M E H b C
-  ·exact _c18 _E 11 G M E
-  ·obtain N|N:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 N Q.2 H b
-   ·obtain A|A:=A
-    ·obtain K|K|K|K:=K
-     ·exact _c31 _E 18 F P G L O V B.2 W A K M H C
-     ·exact _c31 _E 19 F P G N L O V Q.1 B.2 W A K M C
-     ·exact _c31 _E 20 F P G O V B.2 W A K T M H C
-     ·exact _c31 _E 21 F P G N L O V Q.1 B.2 W A K M C
-    ·exact _c31 _E 22 F P G L O V B.2 A.1 A.2 T M H C
-  ·obtain N|N:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 N Q.2 H b
-   ·obtain A|A:=A
-    ·obtain K|K|K|K:=K
-     ·exact _c31 _E 23 F P G L V B.2 W A K M E H C
-     ·exact _c31 _E 24 F P G N L V Q.1 B.2 W A K M E C
-     ·exact _c31 _E 25 F P G V B.2 W A K T M E H C
-     ·exact _c31 _E 26 F P G N L V Q.1 B.2 W A K M E C
-    ·exact _c31 _E 27 F P G L V B.2 A.1 A.2 T M E H C
+ .obtain U|U:=U
+  .obtain N|N:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 N Q.2 H b
+   .obtain S|S|S:=S
+    .exact _c31 _E 8 F G j O B.2 U T S E H l d C
+    .exact _c31 _E 9 F P G L O B.2 W T S E H b C
+    .obtain A|A:=A
+     .exact _c31 _E 10 F N j L O Q.1 B.2 U A E b d C
+     .obtain f|f:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 f Q.2 A.1 H
+      .exact _c31 _E 11 F f j L O Q.1 B.2 U T S.2 E d C
+  .obtain N|N:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 N Q.2 H b
+   .obtain S|S|S:=S
+    .exact _c31 _E 12 F P G L O B.2 U T S E H d C
+    .exact _c31 _E 9 F P G L O B.2 W T S E H b C
+    .obtain A|A:=A
+     .exact _c31 _E 13 F N j L O Q.1 B.2 U A E b d C
+     .obtain f|f:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 f Q.2 A.1 H
+      .exact _c31 _E 14 F f j L O Q.1 B.2 A.1 A.2 T S.1 E C
+ .obtain U|U:=U
+  .exact _c31 _E 15 F G j O V B.2 U T E H l d C
+  .exact _c31 _E 16 F P G L O V B.2 U T E H d C
+ .obtain M|M|M|M:=M
+  .exact _c31 _E 17 F P G L O B.2 W T M E H b C
+  .exact _c18 _E 11 G M E
+  .obtain N|N:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 N Q.2 H b
+   .obtain A|A:=A
+    .obtain K|K|K|K:=K
+     .exact _c31 _E 18 F P G L O V B.2 W A K M H C
+     .exact _c31 _E 19 F P G N L O V Q.1 B.2 W A K M C
+     .exact _c31 _E 20 F P G O V B.2 W A K T M H C
+     .exact _c31 _E 21 F P G N L O V Q.1 B.2 W A K M C
+    .exact _c31 _E 22 F P G L O V B.2 A.1 A.2 T M H C
+  .obtain N|N:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 N Q.2 H b
+   .obtain A|A:=A
+    .obtain K|K|K|K:=K
+     .exact _c31 _E 23 F P G L V B.2 W A K M E H C
+     .exact _c31 _E 24 F P G N L V Q.1 B.2 W A K M E C
+     .exact _c31 _E 25 F P G V B.2 W A K T M E H C
+     .exact _c31 _E 26 F P G N L V Q.1 B.2 W A K M E C
+    .exact _c31 _E 27 F P G L V B.2 A.1 A.2 T M E H C
 private theorem Q75F954x1 (C:EdgeCore70 i v k r e w g a c x D h) (E:EdgeCase170 i v k r e w g a c x D h)
- (A:h=256) (F:0≤fund) (G:8*k-4*w-34-31*i≤fund):0≤Q75F954.value i v k r e g c x D+8394*fund:=by
+ (A:h=256) (F:0<=fund) (G:8*k-4*w-34-31*i<=fund):0<=Q75F954.value i v k r e g c x D+8394*fund:=by
  obtain ⟨H,T,U,V,W,b,K,L,d,M,N,O,f⟩:=C
  obtain ⟨B,P,j,l,m,n,o,p,q,s,t,Q,u,y,z,Ua⟩:=E
  have hg:0<g:=by clear * - B A;omega
- suffices ans:0≤(1)*k+(500005)*r+(-499999)*e+(-300501)*g+(456491)*i+(-608794)*v+(200335)*D+(1000001)*e+(150252)*c+(33576)*x+(8394)*fund by
+ suffices ans:0<=(1)*k+(500005)*r+(-499999)*e+(-300501)*g+(456491)*i+(-608794)*v+(200335)*D+(1000001)*e+(150252)*c+(33576)*x+(8394)*fund by
   simp only[EdgeRate70.value,Q75F954,if_pos hg]
   exact _qLB fun _J=>_c31 [r,e,g,k,v,i,x,c,D,0,0,fund] 28 _J ans
  by_contra! hn
  have S:1+(1)*k+(500005)*r+(-499999)*e+(-300501)*g+(456491)*i+(-608794)*v+(200335)*D+(1000001)*e+(150252)*c+(33576)*x+(8394)*fund≤0:=by clear * - hn;omega
  exact _c31 [r,e,g,k,v,i,x,c,D,w,h,fund] 29 S G A F H N O B P Q K L M
 private theorem Q75F954x2 (d:EdgeCore70 i v k r e w g a c x D h) (f:EdgeCase270 i v k r e w g a c x D h)
- (C:h=256) (F:0≤fund) (U:8*k-4*w-34-31*i≤fund):0≤Q75F954.value i v k r e g c x D+8394*fund:=by
+ (C:h=256) (F:0<=fund) (U:8*k-4*w-34-31*i<=fund):0<=Q75F954.value i v k r e g c x D+8394*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,0,a]
  obtain ⟨O,m,T,j,W,S,n,G,l,b,H,o,p⟩:=d
  obtain ⟨V,K,P,Q,A,q,s,t,u,y,z,L,N,Ua,B,Ub,Uc,E⟩:=f
  have hg:0<g:=by clear * - V C;omega
- suffices ans:0≤(1)*k+(500005)*r+(-499999)*e+(-300501)*g+(456491)*i+(-608794)*v+(200335)*D+(1000001)*e+(150252)*c+(33576)*x+(8394)*fund by
+ suffices ans:0<=(1)*k+(500005)*r+(-499999)*e+(-300501)*g+(456491)*i+(-608794)*v+(200335)*D+(1000001)*e+(150252)*c+(33576)*x+(8394)*fund by
   simp only[EdgeRate70.value,Q75F954,if_pos hg]
   exact _qLB fun _J=>_c31 _E 28 _J ans
  by_contra! hn
  have M:1+(1)*k+(500005)*r+(-499999)*e+(-300501)*g+(456491)*i+(-608794)*v+(200335)*D+(1000001)*e+(150252)*c+(33576)*x+(8394)*fund≤0:=by clear * - hn;omega
  obtain E|E|E|E:=E
- ·obtain A|A|A:=A
-  ·obtain B|B:=B
-   ·exact _c31 _E 30 M C F O H K Q A L.1 N B S G
-   ·exact _c31 _E 31 M C F O H K Q A L.1 N B W G
-  ·exact _c18 _E 26 C A E
-  ·exact _c32 _E 0 M U C F H K A T L.1 N E S G
- ·obtain P|P:=P
-  ·obtain A|A|A:=A
-   ·obtain B|B:=B
-    ·exact _c31 _E 30 M C F O H K Q A L.1 N B S G
-    ·exact _c32 _E 1 M C F O H K Q A T L.1 N B G
-   ·exact _c18 _E 28 C P A
-   ·exact _c32 _E 2 M U C F H K P A T L.1 N S G
-  ·obtain B|B:=B
-   ·exact _c32 _E 3 M C F O H K P Q L.1 B E S G
-   ·exact _c32 _E 4 M C F O H K P Q L.1 B E W G
- ·exact _c32 _E 5 M C F O H V K L.2 N j E G l b
- ·exact _c32 _E 6 M U C F H V K T L.1 N E G b
+ .obtain A|A|A:=A
+  .obtain B|B:=B
+   .exact _c31 _E 30 M C F O H K Q A L.1 N B S G
+   .exact _c31 _E 31 M C F O H K Q A L.1 N B W G
+  .exact _c18 _E 26 C A E
+  .exact _c32 _E 0 M U C F H K A T L.1 N E S G
+ .obtain P|P:=P
+  .obtain A|A|A:=A
+   .obtain B|B:=B
+    .exact _c31 _E 30 M C F O H K Q A L.1 N B S G
+    .exact _c32 _E 1 M C F O H K Q A T L.1 N B G
+   .exact _c18 _E 28 C P A
+   .exact _c32 _E 2 M U C F H K P A T L.1 N S G
+  .obtain B|B:=B
+   .exact _c32 _E 3 M C F O H K P Q L.1 B E S G
+   .exact _c32 _E 4 M C F O H K P Q L.1 B E W G
+ .exact _c32 _E 5 M C F O H V K L.2 N j E G l b
+ .exact _c32 _E 6 M U C F H V K T L.1 N E G b
 private theorem Q75F954x3 (o:EdgeCore70 i v k r e w g a c x D h) (p:EdgeCase370 i v k r e w g a c x D h)
- (B:h=256) (K:0≤fund) (q:8*k-4*w-34-31*i≤fund):0≤Q75F954.value i v k r e g c x D+8394*fund:=by
+ (B:h=256) (K:0<=fund) (q:8*k-4*w-34-31*i<=fund):0<=Q75F954.value i v k r e g c x D+8394*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
  obtain ⟨O,m,f,S,s,t,u,C,L,V,F,M,Q⟩:=o
  obtain ⟨W,N,P,T,y,E,z,Ua,Ub,Uc,A,G,n,j,d⟩:=p
  have hg:0<g:=by clear * - W B;omega
- suffices ans:0≤(1)*k+(500005)*r+(-499999)*e+(-300501)*g+(456491)*i+(-608794)*v+(200335)*D+(1000001)*e+(150252)*c+(33576)*x+(8394)*fund by
+ suffices ans:0<=(1)*k+(500005)*r+(-499999)*e+(-300501)*g+(456491)*i+(-608794)*v+(200335)*D+(1000001)*e+(150252)*c+(33576)*x+(8394)*fund by
   simp only[EdgeRate70.value,Q75F954,if_pos hg]
   exact _qLB fun _J=>_c31 _E 28 _J ans
  by_contra! hn
  have H:1+(1)*k+(500005)*r+(-499999)*e+(-300501)*g+(456491)*i+(-608794)*v+(200335)*D+(1000001)*e+(150252)*c+(33576)*x+(8394)*fund≤0:=by clear * - hn;omega
  obtain E|E|E|E:=E
- ·exact _c32 _E 7 H B K O F M N T E G.1 j S C L
- ·exact _c32 _E 8 H B K O F W N E G.1 j S C L V
- ·obtain b|b:=lt_or_ge ((r-e)/2) 359
-  ·obtain U|U:=lt_or_ge e 1
-   ·exact _c32 _E 9 B b U m Q.2 W E f G.1 C L
-   ·obtain l|l:=lt_or_ge ((r-e)/2) 358
-    ·exact _c32 _E 10 B l m Q.2 W E f G.1 s C L
-    ·obtain A|A|A|A:=A
-     ·exact _c32 _E 11 H B b U K F M Q.2 N T E A G.1 C L
-     ·exact _c32 _E 12 H U l K O F Q.1 N A G.1 n C L V
-     ·exact _c32 _E 13 H B U K O F M W N A G.1 C L V
-     ·obtain d|d:=d
-      ·obtain P|P:=P
-       ·exact _c32 _E 14 H B b U K F M Q.2 N P T E G.1 C L
-       ·exact _c32 _E 15 H B U l K O F M Q.1 P T A d C
-      ·exact _c32 _E 16 H B b U K F M Q.2 W E f G.1 d.1 C V
-  ·obtain A|A|A|A:=A
-   ·exact _c32 _E 17 H B K O F M N T E A G.1 S C L
-   ·exact _c32 _E 18 H b K O F Q.1 N A G.1 j S C L V
-   ·exact _c32 _E 19 H B K O F M W N A G.1 S C L V
-   ·obtain P|P:=P
-    ·exact _c32 _E 20 H B K O F M N P T E G.1 S C L
-    ·exact _c32 _E 21 H B b K O F M Q.1 N P T A S C
- ·exact _c32 _E 22 H q B F M T E f G.1 n j S L V
+ .exact _c32 _E 7 H B K O F M N T E G.1 j S C L
+ .exact _c32 _E 8 H B K O F W N E G.1 j S C L V
+ .obtain b|b:=lt_or_ge ((r-e)/2) 359
+  .obtain U|U:=lt_or_ge e 1
+   .exact _c32 _E 9 B b U m Q.2 W E f G.1 C L
+   .obtain l|l:=lt_or_ge ((r-e)/2) 358
+    .exact _c32 _E 10 B l m Q.2 W E f G.1 s C L
+    .obtain A|A|A|A:=A
+     .exact _c32 _E 11 H B b U K F M Q.2 N T E A G.1 C L
+     .exact _c32 _E 12 H U l K O F Q.1 N A G.1 n C L V
+     .exact _c32 _E 13 H B U K O F M W N A G.1 C L V
+     .obtain d|d:=d
+      .obtain P|P:=P
+       .exact _c32 _E 14 H B b U K F M Q.2 N P T E G.1 C L
+       .exact _c32 _E 15 H B U l K O F M Q.1 P T A d C
+      .exact _c32 _E 16 H B b U K F M Q.2 W E f G.1 d.1 C V
+  .obtain A|A|A|A:=A
+   .exact _c32 _E 17 H B K O F M N T E A G.1 S C L
+   .exact _c32 _E 18 H b K O F Q.1 N A G.1 j S C L V
+   .exact _c32 _E 19 H B K O F M W N A G.1 S C L V
+   .obtain P|P:=P
+    .exact _c32 _E 20 H B K O F M N P T E G.1 S C L
+    .exact _c32 _E 21 H B b K O F M Q.1 N P T A S C
+ .exact _c32 _E 22 H q B F M T E f G.1 n j S L V
 theorem Q75F954good (height:h=256):Q75F954.Good72 8394 h:=by
  refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts fund pos floor
  rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact Q75F954x0 base cur height pos floor
- ·exact Q75F954x1 base cur height pos floor
- ·exact Q75F954x2 base cur height pos floor
- ·exact Q75F954x3 base cur height pos floor
-
-def Q75F2291 : EdgeRate70 :=⟨1,8203,-8197,-4940,6397,-9999,3294,10001,2471,578⟩
-private theorem Q75F2291x0 (m:EdgeCore70 i v k r e w g a c x D h) (n:EdgeCase070 i v k r e w g a c x D h)
- (K:h=32) (f:0≤fund) (S:8*k-4*w-34-31*i≤fund):0≤Q75F2291.value i v k r e g c x D+144*fund:=by
- let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2]
- obtain ⟨M,o,T,p,C,j,l,b,q,E,L,U,N⟩:=m
- obtain ⟨B,V,Q,A,s,t,W,O,P,F⟩:=n
- have hg:¬0<g:=by clear * - B K;omega
- suffices ans:0≤(1)*k+(8203)*r+(-8197)*e+(-4940)*g+(6397)*i+(-9999)*v+(3294)*D+(10001)*0+(2471)*c+(578)*x+(144)*fund by
-  simp only[EdgeRate70.value,Q75F2291,if_neg hg]
-  exact _qLB fun _J=>_c32 _E 23 _J ans
- by_contra! hn
- have G:1+(1)*k+(8203)*r+(-8197)*e+(-4940)*g+(6397)*i+(-9999)*v+(3294)*D+(10001)*0+(2471)*c+(578)*x+(144)*fund≤0:=by clear * - hn;omega
- obtain F|F|F:=F
- ·obtain Q|Q:=Q
-  ·obtain H|H:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 H N.2 C j
-   ·obtain P|P|P:=P
-    ·exact _c32 _E 24 G K f L B.2 Q T P F C l b E
-    ·exact _c32 _E 25 G S K H M L N.1 B.2 V T P F C E
-    ·obtain A|A:=A
-     ·exact _c32 _E 26 G H f M L N.1 B.2 V Q A F b E
-     ·obtain d|d:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 d N.2 A.1 C
-      ·exact _c32 _E 27 G d f M L N.1 B.2 Q T P.2 F b E
-  ·obtain H|H:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 H N.2 C j
-   ·obtain P|P|P:=P
-    ·exact _c32 _E 28 G S K M L B.2 Q T P F C b E
-    ·exact _c32 _E 25 G S K H M L N.1 B.2 V T P F C E
-    ·obtain A|A:=A
-     ·exact _c32 _E 29 G H f M L N.1 B.2 Q A F j b E
-     ·obtain d|d:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 d N.2 A.1 C
-      ·exact _c32 _E 30 G d f M L N.1 B.2 A.1 A.2 T P.1 F E
- ·obtain Q|Q:=Q
-  ·exact _c32 _E 31 G K f L U B.2 Q T F C l b E
-  ·exact _c33 _E 0 G S K M L U B.2 Q T F C b E
- ·obtain O|O|O|O:=O
-  ·exact _c33 _E 1 G S K M L B.2 V T O F C j E
-  ·exact _c11 _E 10 K O F
-  ·obtain H|H:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 H N.2 C j
-   ·obtain A|A:=A
-    ·obtain W|W|W|W:=W
-     ·exact _c33 _E 2 G S K M L U B.2 V A W O C E
-     ·exact _c33 _E 3 G S K H M L U N.1 B.2 V A W O E
-     ·exact _c33 _E 4 G S K L U B.2 V A W T O C E
-     ·exact _c33 _E 5 G S K H M L U N.1 B.2 V A W O E
-    ·exact _c33 _E 6 G S K M L U B.2 A.1 A.2 T O C E
-  ·obtain H|H:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 H N.2 C j
-   ·obtain A|A:=A
-    ·exact _c33 _E 7 G S K H M U N.1 B.2 V A O F C E
-    ·exact _c33 _E 8 G S K M U B.2 A.1 A.2 T O F C E
-private theorem Q75F2291x1 (C:EdgeCore70 i v k r e w g a c x D h) (E:EdgeCase170 i v k r e w g a c x D h)
- (A:h=32) (T:0≤fund) (F:8*k-4*w-34-31*i≤fund):0≤Q75F2291.value i v k r e g c x D+144*fund:=by
- obtain ⟨G,U,H,V,W,b,K,L,d,M,N,O,f⟩:=C
- obtain ⟨B,P,j,l,m,n,o,p,q,s,t,Q,u,y,z,Ua⟩:=E
- have hg:0<g:=by clear * - B A;omega
- suffices ans:0≤(1)*k+(8203)*r+(-8197)*e+(-4940)*g+(6397)*i+(-9999)*v+(3294)*D+(10001)*e+(2471)*c+(578)*x+(144)*fund by
-  simp only[EdgeRate70.value,Q75F2291,if_pos hg]
-  exact _qLB fun _J=>_c33 [r,e,g,k,v,i,x,c,D,0,0,fund] 9 _J ans
- by_contra! hn
- have S:1+(1)*k+(8203)*r+(-8197)*e+(-4940)*g+(6397)*i+(-9999)*v+(3294)*D+(10001)*e+(2471)*c+(578)*x+(144)*fund≤0:=by clear * - hn;omega
- exact _c33 [r,e,g,k,v,i,x,c,D,w,h,fund] 10 S F A G N O B P H Q K L M
-private theorem Q75F2291x2 (d:EdgeCore70 i v k r e w g a c x D h) (f:EdgeCase270 i v k r e w g a c x D h)
- (B:h=32) (N:0≤fund) (T:8*k-4*w-34-31*i≤fund):0≤Q75F2291.value i v k r e g c x D+144*fund:=by
- let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,0,a]
- obtain ⟨P,m,Q,n,j,U,o,E,l,b,F,p,q⟩:=d
- obtain ⟨W,G,H,S,A,s,t,u,y,z,Ua,K,O,V,C,Ub,Uc,M⟩:=f
- have hg:0<g:=by clear * - W B;omega
- suffices ans:0≤(1)*k+(8203)*r+(-8197)*e+(-4940)*g+(6397)*i+(-9999)*v+(3294)*D+(10001)*e+(2471)*c+(578)*x+(144)*fund by
-  simp only[EdgeRate70.value,Q75F2291,if_pos hg]
-  exact _qLB fun _J=>_c33 _E 9 _J ans
- by_contra! hn
- have L:1+(1)*k+(8203)*r+(-8197)*e+(-4940)*g+(6397)*i+(-9999)*v+(3294)*D+(10001)*e+(2471)*c+(578)*x+(144)*fund≤0:=by clear * - hn;omega
- obtain M|M|M|M:=M
- ·obtain A|A|A:=A
-  ·obtain V|V:=V
-   ·obtain C|C:=C
-    ·exact _c33 _E 11 L B N P F G S A K.1 O C U E
-    ·exact _c33 _E 12 L B N P F G S A Q K.1 V C E
-   ·exact _c33 _E 13 L T B N F G S A Q K.1 O V E
-  ·exact _c11 _E 25 B A M
-  ·exact _c33 _E 14 L T B P F G A Q K.1 O M U E
- ·obtain C|C:=C
-  ·obtain H|H:=H
-   ·obtain A|A|A:=A
-    ·exact _c33 _E 11 L B N P F G S A K.1 O C U E
-    ·exact _c11 _E 27 B H A
-    ·exact _c33 _E 15 L T B N F G H A K.1 O C U E
-   ·exact _c33 _E 16 L B N P F G H S K.1 C M U E
-  ·obtain H|H:=H
-   ·obtain A|A|A:=A
-    ·exact _c33 _E 17 L B N P F G S A Q K.1 O C E
-    ·exact _c11 _E 27 B H A
-    ·exact _c33 _E 18 L T B P F G H A Q K.1 O C E
-   ·exact _c33 _E 19 L B N P F G H S K.1 C M j E
- ·exact _c33 _E 20 L T B N F W G Q K.2 O M E l b
- ·exact _c33 _E 21 L T B N F W G Q K.1 O M E b
-private theorem Q75F2291x3 (j:EdgeCore70 i v k r e w g a c x D h) (l:EdgeCase370 i v k r e w g a c x D h)
- (B:h=32) (H:0≤fund) (d:8*k-4*w-34-31*i≤fund):0≤Q75F2291.value i v k r e g c x D+144*fund:=by
- let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
- obtain ⟨O,n,P,Q,m,o,p,K,C,S,E,L,f⟩:=j
- obtain ⟨T,U,M,N,q,A,s,t,u,y,z,F,V,W,Ua⟩:=l
- have hg:0<g:=by clear * - T B;omega
- suffices ans:0≤(1)*k+(8203)*r+(-8197)*e+(-4940)*g+(6397)*i+(-9999)*v+(3294)*D+(10001)*e+(2471)*c+(578)*x+(144)*fund by
-  simp only[EdgeRate70.value,Q75F2291,if_pos hg]
-  exact _qLB fun _J=>_c33 _E 9 _J ans
- by_contra! hn
- have G:1+(1)*k+(8203)*r+(-8197)*e+(-4940)*g+(6397)*i+(-9999)*v+(3294)*D+(10001)*e+(2471)*c+(578)*x+(144)*fund≤0:=by clear * - hn;omega
- obtain A|A|A|A:=A
- ·exact _c33 _E 22 G B H O E L U N A F.1 V W K C
- ·exact _c33 _E 23 G B H O E T A F.1 V W Q K C S
- ·obtain b|b:=lt_or_ge ((r-e)/2) 45
-  ·exact _c33 _E 24 G B b H E L f.2 T A P F.1 m K C S
-  ·obtain M|M:=M
-   ·exact _c33 _E 25 G d B H E L U M N A P F.1 K C
-   ·exact _c33 _E 26 G B b H O E L f.1 U M N F.1 Q K C
- ·exact _c33 _E 27 G d B E L N A P F.1 V W Q C S
-theorem Q75F2291good (height:h=32):Q75F2291.Good72 144 h:=by
- refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
- intro i v k r e w g a c x D facts fund pos floor
- rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact Q75F2291x0 base cur height pos floor
- ·exact Q75F2291x1 base cur height pos floor
- ·exact Q75F2291x2 base cur height pos floor
- ·exact Q75F2291x3 base cur height pos floor
-
-def Q75F2292 : EdgeRate70 :=⟨1,8218,-8212,-4949,7505,-9999,3300,10001,2476,576⟩
-private theorem Q75F2292x0 (m:EdgeCore70 i v k r e w g a c x D h) (n:EdgeCase070 i v k r e w g a c x D h)
- (G:h=32) (f:0≤fund) (Q:8*k-4*w-34-31*i≤fund):0≤Q75F2292.value i v k r e g c x D+144*fund:=by
- let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2]
- obtain ⟨M,o,T,p,H,j,l,b,q,C,O,V,P⟩:=m
- obtain ⟨B,W,U,A,s,t,L,N,S,E⟩:=n
- have hg:¬0<g:=by clear * - B G;omega
- suffices ans:0≤(1)*k+(8218)*r+(-8212)*e+(-4949)*g+(7505)*i+(-9999)*v+(3300)*D+(10001)*0+(2476)*c+(576)*x+(144)*fund by
-  simp only[EdgeRate70.value,Q75F2292,if_neg hg]
-  exact _qLB fun _J=>_c33 _E 28 _J ans
- by_contra! hn
- have F:1+(1)*k+(8218)*r+(-8212)*e+(-4949)*g+(7505)*i+(-9999)*v+(3300)*D+(10001)*0+(2476)*c+(576)*x+(144)*fund≤0:=by clear * - hn;omega
- obtain E|E|E:=E
- ·obtain U|U:=U
-  ·obtain K|K:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 K P.2 H j
-   ·obtain S|S|S:=S
-    ·exact _c33 _E 29 F G f O B.2 U T S E H l b C
-    ·exact _c33 _E 30 F Q G K M O P.1 B.2 W T S E H C
-    ·obtain A|A:=A
-     ·exact _c33 _E 31 F K f M O P.1 B.2 W U A E b C
-     ·obtain d|d:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 d P.2 A.1 H
-      ·exact _c34 _E 0 F d f M O P.1 B.2 U T S.2 E b C
-  ·obtain K|K:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 K P.2 H j
-   ·obtain S|S|S:=S
-    ·exact _c34 _E 1 F Q G M O B.2 U T S E H b C
-    ·exact _c33 _E 30 F Q G K M O P.1 B.2 W T S E H C
-    ·obtain A|A:=A
-     ·exact _c34 _E 2 F K f M O P.1 B.2 U A E j b C
-     ·obtain d|d:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 d P.2 A.1 H
-      ·exact _c34 _E 3 F d f M O P.1 B.2 A.1 A.2 T S.1 E C
- ·obtain U|U:=U
-  ·exact _c34 _E 4 F G f O V B.2 U T E H l b C
-  ·exact _c34 _E 5 F Q G M O V B.2 U T E H b C
- ·obtain N|N|N|N:=N
-  ·exact _c34 _E 6 F Q G M O B.2 W T N E H j C
-  ·exact _c11 _E 10 G N E
-  ·obtain K|K:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 K P.2 H j
-   ·obtain A|A:=A
-    ·obtain L|L|L|L:=L
-     ·exact _c34 _E 7 F Q G M O V B.2 W A L N H C
-     ·exact _c34 _E 8 F Q G K M O V P.1 B.2 W A L N C
-     ·exact _c34 _E 9 F Q G O V B.2 W A L T N H C
-     ·exact _c34 _E 10 F Q G K M O V P.1 B.2 W A L N C
-    ·exact _c34 _E 11 F Q G M O V B.2 A.1 A.2 T N H C
-  ·obtain K|K:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 K P.2 H j
-   ·obtain A|A:=A
-    ·obtain L|L|L|L:=L
-     ·exact _c34 _E 12 F Q G M V B.2 W A L N E H C
-     ·exact _c34 _E 13 F Q G K M V P.1 B.2 W A L N E C
-     ·exact _c34 _E 14 F Q G V B.2 W A L T N E H C
-     ·exact _c34 _E 15 F Q G K M V P.1 B.2 W A L N E C
-    ·exact _c34 _E 16 F Q G M V B.2 A.1 A.2 T N E H C
-private theorem Q75F2292x1 (C:EdgeCore70 i v k r e w g a c x D h) (E:EdgeCase170 i v k r e w g a c x D h)
- (A:h=32) (T:0≤fund) (F:8*k-4*w-34-31*i≤fund):0≤Q75F2292.value i v k r e g c x D+144*fund:=by
- obtain ⟨G,U,H,V,W,b,K,L,d,M,N,O,f⟩:=C
- obtain ⟨B,P,j,l,m,n,o,p,q,s,t,Q,u,y,z,Ua⟩:=E
- have hg:0<g:=by clear * - B A;omega
- suffices ans:0≤(1)*k+(8218)*r+(-8212)*e+(-4949)*g+(7505)*i+(-9999)*v+(3300)*D+(10001)*e+(2476)*c+(576)*x+(144)*fund by
-  simp only[EdgeRate70.value,Q75F2292,if_pos hg]
-  exact _qLB fun _J=>_c34 [r,e,g,k,v,i,x,c,D,0,0,fund] 17 _J ans
- by_contra! hn
- have S:1+(1)*k+(8218)*r+(-8212)*e+(-4949)*g+(7505)*i+(-9999)*v+(3300)*D+(10001)*e+(2476)*c+(576)*x+(144)*fund≤0:=by clear * - hn;omega
- exact _c34 [r,e,g,k,v,i,x,c,D,w,h,fund] 18 S F A G N O B P H Q K L M
-private theorem Q75F2292x2 (d:EdgeCore70 i v k r e w g a c x D h) (f:EdgeCase270 i v k r e w g a c x D h)
- (B:h=32) (N:0≤fund) (T:8*k-4*w-34-31*i≤fund):0≤Q75F2292.value i v k r e g c x D+144*fund:=by
- let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,0,a]
- obtain ⟨P,m,Q,n,j,U,o,E,l,b,F,p,q⟩:=d
- obtain ⟨W,G,H,S,A,s,t,u,y,z,Ua,K,O,V,C,Ub,Uc,M⟩:=f
- have hg:0<g:=by clear * - W B;omega
- suffices ans:0≤(1)*k+(8218)*r+(-8212)*e+(-4949)*g+(7505)*i+(-9999)*v+(3300)*D+(10001)*e+(2476)*c+(576)*x+(144)*fund by
-  simp only[EdgeRate70.value,Q75F2292,if_pos hg]
-  exact _qLB fun _J=>_c34 _E 17 _J ans
- by_contra! hn
- have L:1+(1)*k+(8218)*r+(-8212)*e+(-4949)*g+(7505)*i+(-9999)*v+(3300)*D+(10001)*e+(2476)*c+(576)*x+(144)*fund≤0:=by clear * - hn;omega
- obtain M|M|M|M:=M
- ·obtain A|A|A:=A
-  ·obtain V|V:=V
-   ·obtain C|C:=C
-    ·exact _c34 _E 19 L B N P F G S A K.1 O C U E
-    ·exact _c34 _E 20 L B N P F G S A Q K.1 V C E
-   ·exact _c34 _E 21 L T B N F G S A Q K.1 O V E
-  ·exact _c11 _E 25 B A M
-  ·exact _c34 _E 22 L T B P F G A Q K.1 O M U E
- ·obtain C|C:=C
-  ·obtain H|H:=H
-   ·obtain A|A|A:=A
-    ·exact _c34 _E 19 L B N P F G S A K.1 O C U E
-    ·exact _c11 _E 27 B H A
-    ·exact _c34 _E 23 L T B N F G H A K.1 O C U E
-   ·exact _c34 _E 24 L B N P F G H S K.1 C M U E
-  ·obtain H|H:=H
-   ·obtain A|A|A:=A
-    ·exact _c34 _E 25 L B N P F G S A Q K.1 O C E
-    ·exact _c11 _E 27 B H A
-    ·exact _c34 _E 26 L T B P F G H A Q K.1 O C E
-   ·exact _c34 _E 27 L B N P F G H S K.1 C M j E
- ·exact _c34 _E 28 L T B N F W G Q K.2 O M E l b
- ·exact _c34 _E 29 L T B N F W G Q K.1 O M E b
-private theorem Q75F2292x3 (j:EdgeCore70 i v k r e w g a c x D h) (l:EdgeCase370 i v k r e w g a c x D h)
- (B:h=32) (H:0≤fund) (b:8*k-4*w-34-31*i≤fund):0≤Q75F2292.value i v k r e g c x D+144*fund:=by
- let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
- obtain ⟨O,m,d,P,n,o,p,K,C,Q,E,L,f⟩:=j
- obtain ⟨S,T,M,N,q,A,s,t,u,y,z,F,U,V,Ua⟩:=l
- have hg:0<g:=by clear * - S B;omega
- suffices ans:0≤(1)*k+(8218)*r+(-8212)*e+(-4949)*g+(7505)*i+(-9999)*v+(3300)*D+(10001)*e+(2476)*c+(576)*x+(144)*fund by
-  simp only[EdgeRate70.value,Q75F2292,if_pos hg]
-  exact _qLB fun _J=>_c34 _E 17 _J ans
- by_contra! hn
- have G:1+(1)*k+(8218)*r+(-8212)*e+(-4949)*g+(7505)*i+(-9999)*v+(3300)*D+(10001)*e+(2476)*c+(576)*x+(144)*fund≤0:=by clear * - hn;omega
- obtain A|A|A|A:=A
- ·exact _c34 _E 30 G B H O E L T N A F.1 U V K C
- ·exact _c34 _E 31 G B H O E S A F.1 U V P K C Q
- ·obtain W|W:=lt_or_ge ((r-e)/2) 45
-  ·exact _c35 _E 0 G B W H m E L f.2 S A F.1 n K C Q
-  ·obtain M|M:=M
-   ·exact _c35 _E 1 G b B H E L T M N A d F.1 K C
-   ·exact _c35 _E 2 G B W H O E L f.1 T M N F.1 P K C
- ·exact _c35 _E 3 G b B E L N A d F.1 U V P C Q
-theorem Q75F2292good (height:h=32):Q75F2292.Good72 144 h:=by
- refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
- intro i v k r e w g a c x D facts fund pos floor
- rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact Q75F2292x0 base cur height pos floor
- ·exact Q75F2292x1 base cur height pos floor
- ·exact Q75F2292x2 base cur height pos floor
- ·exact Q75F2292x3 base cur height pos floor
-
-def Q75F2293 : EdgeRate70 :=⟨1,82135,-82129,-49497,75032,-99999,32999,100001,24750,5756⟩
-private theorem Q75F2293x0 (m:EdgeCore70 i v k r e w g a c x D h) (n:EdgeCase070 i v k r e w g a c x D h)
- (G:h=32) (j:0≤fund) (Q:8*k-4*w-34-31*i≤fund):0≤Q75F2293.value i v k r e g c x D+1439*fund:=by
- let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2]
- obtain ⟨M,o,T,p,H,d,l,b,q,C,O,V,P⟩:=m
- obtain ⟨B,W,U,A,s,t,L,N,S,E⟩:=n
- have hg:¬0<g:=by clear * - B G;omega
- suffices ans:0≤(1)*k+(82135)*r+(-82129)*e+(-49497)*g+(75032)*i+(-99999)*v+(32999)*D+(100001)*0+(24750)*c+(5756)*x+(1439)*fund by
-  simp only[EdgeRate70.value,Q75F2293,if_neg hg]
-  exact _qLB fun _J=>_c35 _E 4 _J ans
- by_contra! hn
- have F:1+(1)*k+(82135)*r+(-82129)*e+(-49497)*g+(75032)*i+(-99999)*v+(32999)*D+(100001)*0+(24750)*c+(5756)*x+(1439)*fund≤0:=by clear * - hn;omega
- obtain E|E|E:=E
- ·obtain U|U:=U
-  ·obtain K|K:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 K P.2 H d
-   ·obtain S|S|S:=S
-    ·exact _c35 _E 5 F G j O B.2 U T S E H l b C
-    ·exact _c35 _E 6 F Q G K M O P.1 B.2 W T S E H C
-    ·obtain A|A:=A
-     ·exact _c35 _E 7 F K j M O P.1 B.2 U A E d b C
-     ·obtain f|f:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 f P.2 A.1 H
-      ·exact _c35 _E 8 F f j M O P.1 B.2 U T S.2 E b C
-  ·obtain K|K:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 K P.2 H d
-   ·obtain S|S|S:=S
-    ·exact _c35 _E 9 F Q G M O B.2 U T S E H b C
-    ·exact _c35 _E 6 F Q G K M O P.1 B.2 W T S E H C
-    ·obtain A|A:=A
-     ·exact _c35 _E 10 F K j M O P.1 B.2 U A E d b C
-     ·obtain f|f:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 f P.2 A.1 H
-      ·exact _c35 _E 11 F f j M O P.1 B.2 A.1 A.2 T S.1 E C
- ·obtain U|U:=U
-  ·exact _c35 _E 12 F G j O V B.2 U T E H l b C
-  ·exact _c35 _E 13 F Q G M O V B.2 U T E H b C
- ·obtain N|N|N|N:=N
-  ·exact _c35 _E 14 F Q G M O B.2 W T N E H d C
-  ·exact _c11 _E 10 G N E
-  ·obtain K|K:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 K P.2 H d
-   ·obtain A|A:=A
-    ·obtain L|L|L|L:=L
-     ·exact _c35 _E 15 F Q G M O V B.2 W A L N H C
-     ·exact _c35 _E 16 F Q G K M O V P.1 B.2 W A L N C
-     ·exact _c35 _E 17 F Q G O V B.2 W A L T N H C
-     ·exact _c35 _E 18 F Q G K M O V P.1 B.2 W A L N C
-    ·exact _c35 _E 19 F Q G M O V B.2 A.1 A.2 T N H C
-  ·obtain K|K:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 K P.2 H d
-   ·obtain A|A:=A
-    ·obtain L|L|L|L:=L
-     ·exact _c35 _E 20 F Q G M V B.2 W A L N E H C
-     ·exact _c35 _E 21 F Q G K M V P.1 B.2 W A L N E C
-     ·exact _c35 _E 22 F Q G V B.2 W A L T N E H C
-     ·exact _c35 _E 23 F Q G K M V P.1 B.2 W A L N E C
-    ·exact _c35 _E 24 F Q G M V B.2 A.1 A.2 T N E H C
-private theorem Q75F2293x1 (C:EdgeCore70 i v k r e w g a c x D h) (E:EdgeCase170 i v k r e w g a c x D h)
- (A:h=32) (T:0≤fund) (F:8*k-4*w-34-31*i≤fund):0≤Q75F2293.value i v k r e g c x D+1439*fund:=by
- obtain ⟨G,U,H,V,W,b,K,L,d,M,N,O,f⟩:=C
- obtain ⟨B,P,j,l,m,n,o,p,q,s,t,Q,u,y,z,Ua⟩:=E
- have hg:0<g:=by clear * - B A;omega
- suffices ans:0≤(1)*k+(82135)*r+(-82129)*e+(-49497)*g+(75032)*i+(-99999)*v+(32999)*D+(100001)*e+(24750)*c+(5756)*x+(1439)*fund by
-  simp only[EdgeRate70.value,Q75F2293,if_pos hg]
-  exact _qLB fun _J=>_c35 [r,e,g,k,v,i,x,c,D,0,0,fund] 25 _J ans
- by_contra! hn
- have S:1+(1)*k+(82135)*r+(-82129)*e+(-49497)*g+(75032)*i+(-99999)*v+(32999)*D+(100001)*e+(24750)*c+(5756)*x+(1439)*fund≤0:=by clear * - hn;omega
- exact _c35 [r,e,g,k,v,i,x,c,D,w,h,fund] 26 S F A G N O B P H Q K L M
-private theorem Q75F2293x2 (d:EdgeCore70 i v k r e w g a c x D h) (f:EdgeCase270 i v k r e w g a c x D h)
- (B:h=32) (N:0≤fund) (T:8*k-4*w-34-31*i≤fund):0≤Q75F2293.value i v k r e g c x D+1439*fund:=by
- let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,0,a]
- obtain ⟨P,m,Q,n,j,U,o,E,l,b,F,p,q⟩:=d
- obtain ⟨W,G,H,S,A,s,t,u,y,z,Ua,K,O,V,C,Ub,Uc,M⟩:=f
- have hg:0<g:=by clear * - W B;omega
- suffices ans:0≤(1)*k+(82135)*r+(-82129)*e+(-49497)*g+(75032)*i+(-99999)*v+(32999)*D+(100001)*e+(24750)*c+(5756)*x+(1439)*fund by
-  simp only[EdgeRate70.value,Q75F2293,if_pos hg]
-  exact _qLB fun _J=>_c35 _E 25 _J ans
- by_contra! hn
- have L:1+(1)*k+(82135)*r+(-82129)*e+(-49497)*g+(75032)*i+(-99999)*v+(32999)*D+(100001)*e+(24750)*c+(5756)*x+(1439)*fund≤0:=by clear * - hn;omega
- obtain M|M|M|M:=M
- ·obtain A|A|A:=A
-  ·obtain V|V:=V
-   ·obtain C|C:=C
-    ·exact _c35 _E 27 L B N P F G S A K.1 O C U E
-    ·exact _c35 _E 28 L B N P F G S A Q K.1 V C E
-   ·exact _c35 _E 29 L T B N F G S A Q K.1 O V E
-  ·exact _c11 _E 25 B A M
-  ·exact _c35 _E 30 L T B P F G A Q K.1 O M U E
- ·obtain C|C:=C
-  ·obtain H|H:=H
-   ·obtain A|A|A:=A
-    ·exact _c35 _E 27 L B N P F G S A K.1 O C U E
-    ·exact _c11 _E 27 B H A
-    ·exact _c35 _E 31 L T B N F G H A K.1 O C U E
-   ·exact _c36 _E 0 L B N P F G H S K.1 C M U E
-  ·obtain H|H:=H
-   ·obtain A|A|A:=A
-    ·exact _c36 _E 1 L B N P F G S A Q K.1 O C E
-    ·exact _c11 _E 27 B H A
-    ·exact _c36 _E 2 L T B P F G H A Q K.1 O C E
-   ·exact _c36 _E 3 L B N P F G H S K.1 C M j E
- ·exact _c36 _E 4 L T B N F W G Q K.2 O M E l b
- ·exact _c36 _E 5 L T B N F W G Q K.1 O M E b
-private theorem Q75F2293x3 (l:EdgeCore70 i v k r e w g a c x D h) (m:EdgeCase370 i v k r e w g a c x D h)
- (B:h=32) (G:0≤fund) (S:8*k-4*w-34-31*i≤fund):0≤Q75F2293.value i v k r e g c x D+1439*fund:=by
- let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
- obtain ⟨T,n,U,V,o,p,q,H,K,O,C,M,f⟩:=l
- obtain ⟨W,N,P,Q,s,A,t,u,y,z,E,L,b,j,Ua⟩:=m
- have hg:0<g:=by clear * - W B;omega
- suffices ans:0≤(1)*k+(82135)*r+(-82129)*e+(-49497)*g+(75032)*i+(-99999)*v+(32999)*D+(100001)*e+(24750)*c+(5756)*x+(1439)*fund by
-  simp only[EdgeRate70.value,Q75F2293,if_pos hg]
-  exact _qLB fun _J=>_c35 _E 25 _J ans
- by_contra! hn
- have F:1+(1)*k+(82135)*r+(-82129)*e+(-49497)*g+(75032)*i+(-99999)*v+(32999)*D+(100001)*e+(24750)*c+(5756)*x+(1439)*fund≤0:=by clear * - hn;omega
- obtain A|A|A|A:=A
- ·exact _c36 _E 6 F B G T C M N Q A L.1 b j H K
- ·exact _c36 _E 7 F B G T C W A L.1 b j V H K O
- ·obtain d|d:=lt_or_ge ((r-e)/2) 45
-  ·exact _c36 _E 8 F B d G n C M f.2 W A L.1 o H K O
-  ·obtain E|E|E|E:=E
-   ·exact _c36 _E 9 F S B G C M N Q A U E L.1 H K
-   ·exact _c36 _E 10 F d G T C f.1 N E L.1 b V H K O
-   ·exact _c36 _E 11 F S B G C M W N U E L.1 H K O
-   ·obtain P|P:=P
-    ·exact _c36 _E 12 F S B G C M N P Q A U L.1 H K
-    ·exact _c36 _E 13 F B d G T C M f.1 N P Q E V H
- ·exact _c36 _E 14 F S B C M Q A U L.1 b j V K O
-theorem Q75F2293good (height:h=32):Q75F2293.Good72 1439 h:=by
- refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
- intro i v k r e w g a c x D facts fund pos floor
- rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact Q75F2293x0 base cur height pos floor
- ·exact Q75F2293x1 base cur height pos floor
- ·exact Q75F2293x2 base cur height pos floor
- ·exact Q75F2293x3 base cur height pos floor
-
+ .exact Q75F954x0 base cur height pos floor
+ .exact Q75F954x1 base cur height pos floor
+ .exact Q75F954x2 base cur height pos floor
+ .exact Q75F954x3 base cur height pos floor
 def Q75F3481 : EdgeRate70 :=⟨1,8218,-8212,-4949,7502,-9999,3300,10001,2476,563⟩
 private theorem Q75F3481x0 (m:EdgeCore70 i v k r e w g a c x D h) (n:EdgeCase070 i v k r e w g a c x D h)
- (H:h=64) (j:0≤fund) (S:8*k-4*w-34-31*i≤fund):0≤Q75F3481.value i v k r e g c x D+141*fund:=by
+ (H:h=64) (j:0<=fund) (S:8*k-4*w-34-31*i<=fund):0<=Q75F3481.value i v k r e g c x D+141*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2]
  obtain ⟨L,o,T,p,E,b,l,d,q,F,O,U,P⟩:=m
  obtain ⟨C,V,Q,A,s,t,W,M,N,B⟩:=n
  have hg:¬0<g:=by clear * - C H;omega
- suffices ans:0≤(1)*k+(8218)*r+(-8212)*e+(-4949)*g+(7502)*i+(-9999)*v+(3300)*D+(10001)*0+(2476)*c+(563)*x+(141)*fund by
+ suffices ans:0<=(1)*k+(8218)*r+(-8212)*e+(-4949)*g+(7502)*i+(-9999)*v+(3300)*D+(10001)*0+(2476)*c+(563)*x+(141)*fund by
   simp only[EdgeRate70.value,Q75F3481,if_neg hg]
   exact _qLB fun _J=>_c36 _E 15 _J ans
  by_contra! hn
  have G:1+(1)*k+(8218)*r+(-8212)*e+(-4949)*g+(7502)*i+(-9999)*v+(3300)*D+(10001)*0+(2476)*c+(563)*x+(141)*fund≤0:=by clear * - hn;omega
  obtain B|B|B:=B
- ·obtain Q|Q:=Q
-  ·obtain K|K:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 K P.2 E b
-   ·obtain N|N|N:=N
-    ·exact _c36 _E 16 G H j O C.2 Q T N B E l d F
-    ·exact _c36 _E 17 G S H L O C.2 V T N B E b F
-    ·obtain A|A:=A
-     ·exact _c36 _E 18 G K j L O P.1 C.2 V Q A B d F
-     ·obtain f|f:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 f P.2 A.1 E
-      ·exact _c36 _E 19 G f j L O P.1 C.2 Q T N.2 B d F
-  ·obtain K|K:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 K P.2 E b
-   ·obtain N|N|N:=N
-    ·exact _c36 _E 20 G S H L O C.2 Q T N B E d F
-    ·exact _c36 _E 17 G S H L O C.2 V T N B E b F
-    ·obtain A|A:=A
-     ·exact _c36 _E 21 G K j L O P.1 C.2 Q A B b d F
-     ·obtain f|f:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 f P.2 A.1 E
-      ·exact _c36 _E 22 G f j L O P.1 C.2 A.1 A.2 T N.1 B F
- ·obtain Q|Q:=Q
-  ·exact _c36 _E 23 G H j O U C.2 Q T B E l d F
-  ·exact _c36 _E 24 G S H L O U C.2 Q T B E d F
- ·obtain M|M|M|M:=M
-  ·exact _c36 _E 25 G S H L O C.2 V T M B E b F
-  ·exact _c14 _E 1 H M B
-  ·obtain K|K:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 K P.2 E b
-   ·obtain A|A:=A
-    ·exact _c36 _E 26 G S H K L O U P.1 C.2 V A M E F
-    ·exact _c36 _E 27 G S H L O U C.2 A.1 A.2 T M E F
-  ·obtain K|K:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 K P.2 E b
-   ·obtain A|A:=A
-    ·obtain W|W|W|W:=W
-     ·exact _c36 _E 28 G S H L U C.2 V A W M B E F
-     ·exact _c36 _E 29 G S H K L U P.1 C.2 V A W M B F
-     ·exact _c36 _E 30 G S H U C.2 V A W T M B E F
-     ·exact _c36 _E 31 G S H K L U P.1 C.2 V A W M B F
-    ·exact _c37 _E 0 G S H L U C.2 A.1 A.2 T M B E F
+ .obtain Q|Q:=Q
+  .obtain K|K:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 K P.2 E b
+   .obtain N|N|N:=N
+    .exact _c36 _E 16 G H j O C.2 Q T N B E l d F
+    .exact _c36 _E 17 G S H L O C.2 V T N B E b F
+    .obtain A|A:=A
+     .exact _c36 _E 18 G K j L O P.1 C.2 V Q A B d F
+     .obtain f|f:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 f P.2 A.1 E
+      .exact _c36 _E 19 G f j L O P.1 C.2 Q T N.2 B d F
+  .obtain K|K:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 K P.2 E b
+   .obtain N|N|N:=N
+    .exact _c36 _E 20 G S H L O C.2 Q T N B E d F
+    .exact _c36 _E 17 G S H L O C.2 V T N B E b F
+    .obtain A|A:=A
+     .exact _c36 _E 21 G K j L O P.1 C.2 Q A B b d F
+     .obtain f|f:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 f P.2 A.1 E
+      .exact _c36 _E 22 G f j L O P.1 C.2 A.1 A.2 T N.1 B F
+ .obtain Q|Q:=Q
+  .exact _c36 _E 23 G H j O U C.2 Q T B E l d F
+  .exact _c36 _E 24 G S H L O U C.2 Q T B E d F
+ .obtain M|M|M|M:=M
+  .exact _c36 _E 25 G S H L O C.2 V T M B E b F
+  .exact _c14 _E 1 H M B
+  .obtain K|K:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 K P.2 E b
+   .obtain A|A:=A
+    .exact _c36 _E 26 G S H K L O U P.1 C.2 V A M E F
+    .exact _c36 _E 27 G S H L O U C.2 A.1 A.2 T M E F
+  .obtain K|K:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 K P.2 E b
+   .obtain A|A:=A
+    .obtain W|W|W|W:=W
+     .exact _c36 _E 28 G S H L U C.2 V A W M B E F
+     .exact _c36 _E 29 G S H K L U P.1 C.2 V A W M B F
+     .exact _c36 _E 30 G S H U C.2 V A W T M B E F
+     .exact _c36 _E 31 G S H K L U P.1 C.2 V A W M B F
+    .exact _c37 _E 0 G S H L U C.2 A.1 A.2 T M B E F
 private theorem Q75F3481x1 (C:EdgeCore70 i v k r e w g a c x D h) (E:EdgeCase170 i v k r e w g a c x D h)
- (A:h=64) (T:0≤fund) (F:8*k-4*w-34-31*i≤fund):0≤Q75F3481.value i v k r e g c x D+141*fund:=by
+ (A:h=64) (T:0<=fund) (F:8*k-4*w-34-31*i<=fund):0<=Q75F3481.value i v k r e g c x D+141*fund:=by
  obtain ⟨G,U,H,V,W,b,K,L,d,M,N,O,f⟩:=C
  obtain ⟨B,P,j,l,m,n,o,p,q,s,t,Q,u,y,z,Ua⟩:=E
  have hg:0<g:=by clear * - B A;omega
- suffices ans:0≤(1)*k+(8218)*r+(-8212)*e+(-4949)*g+(7502)*i+(-9999)*v+(3300)*D+(10001)*e+(2476)*c+(563)*x+(141)*fund by
+ suffices ans:0<=(1)*k+(8218)*r+(-8212)*e+(-4949)*g+(7502)*i+(-9999)*v+(3300)*D+(10001)*e+(2476)*c+(563)*x+(141)*fund by
   simp only[EdgeRate70.value,Q75F3481,if_pos hg]
   exact _qLB fun _J=>_c37 [r,e,g,k,v,i,x,c,D,0,0,fund] 1 _J ans
  by_contra! hn
  have S:1+(1)*k+(8218)*r+(-8212)*e+(-4949)*g+(7502)*i+(-9999)*v+(3300)*D+(10001)*e+(2476)*c+(563)*x+(141)*fund≤0:=by clear * - hn;omega
  exact _c37 [r,e,g,k,v,i,x,c,D,w,h,fund] 2 S F A G N O B P H Q K L M
 private theorem Q75F3481x2 (d:EdgeCore70 i v k r e w g a c x D h) (f:EdgeCase270 i v k r e w g a c x D h)
- (B:h=64) (N:0≤fund) (T:8*k-4*w-34-31*i≤fund):0≤Q75F3481.value i v k r e g c x D+141*fund:=by
+ (B:h=64) (N:0<=fund) (T:8*k-4*w-34-31*i<=fund):0<=Q75F3481.value i v k r e g c x D+141*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,0,a]
  obtain ⟨P,m,Q,n,j,U,o,E,l,b,F,p,q⟩:=d
  obtain ⟨W,G,H,S,A,s,t,u,y,z,Ua,K,O,V,C,Ub,Uc,M⟩:=f
  have hg:0<g:=by clear * - W B;omega
- suffices ans:0≤(1)*k+(8218)*r+(-8212)*e+(-4949)*g+(7502)*i+(-9999)*v+(3300)*D+(10001)*e+(2476)*c+(563)*x+(141)*fund by
+ suffices ans:0<=(1)*k+(8218)*r+(-8212)*e+(-4949)*g+(7502)*i+(-9999)*v+(3300)*D+(10001)*e+(2476)*c+(563)*x+(141)*fund by
   simp only[EdgeRate70.value,Q75F3481,if_pos hg]
   exact _qLB fun _J=>_c37 _E 1 _J ans
  by_contra! hn
  have L:1+(1)*k+(8218)*r+(-8212)*e+(-4949)*g+(7502)*i+(-9999)*v+(3300)*D+(10001)*e+(2476)*c+(563)*x+(141)*fund≤0:=by clear * - hn;omega
  obtain M|M|M|M:=M
- ·obtain A|A|A:=A
-  ·obtain V|V:=V
-   ·obtain C|C:=C
-    ·exact _c37 _E 3 L B N P F G S A K.1 O C U E
-    ·exact _c37 _E 4 L B N P F G S A Q K.1 V C E
-   ·exact _c37 _E 5 L T B N F G S A Q K.1 O V E
-  ·exact _c14 _E 14 B A M
-  ·exact _c37 _E 6 L T B P F G A Q K.1 O M U E
- ·obtain C|C:=C
-  ·obtain H|H:=H
-   ·obtain A|A|A:=A
-    ·exact _c37 _E 3 L B N P F G S A K.1 O C U E
-    ·exact _c14 _E 16 B H A
-    ·exact _c37 _E 7 L T B N F G H A K.1 O C U E
-   ·exact _c37 _E 8 L B N P F G H S K.1 C M U E
-  ·obtain H|H:=H
-   ·obtain A|A|A:=A
-    ·exact _c37 _E 9 L B N P F G S A Q K.1 O C E
-    ·exact _c14 _E 16 B H A
-    ·exact _c37 _E 10 L T B P F G H A Q K.1 O C E
-   ·exact _c37 _E 11 L B N P F G H S K.1 C M j E
- ·exact _c37 _E 12 L T B N F W G Q K.2 O M E l b
- ·exact _c37 _E 13 L T B N F W G Q K.1 O M E b
+ .obtain A|A|A:=A
+  .obtain V|V:=V
+   .obtain C|C:=C
+    .exact _c37 _E 3 L B N P F G S A K.1 O C U E
+    .exact _c37 _E 4 L B N P F G S A Q K.1 V C E
+   .exact _c37 _E 5 L T B N F G S A Q K.1 O V E
+  .exact _c14 _E 14 B A M
+  .exact _c37 _E 6 L T B P F G A Q K.1 O M U E
+ .obtain C|C:=C
+  .obtain H|H:=H
+   .obtain A|A|A:=A
+    .exact _c37 _E 3 L B N P F G S A K.1 O C U E
+    .exact _c14 _E 16 B H A
+    .exact _c37 _E 7 L T B N F G H A K.1 O C U E
+   .exact _c37 _E 8 L B N P F G H S K.1 C M U E
+  .obtain H|H:=H
+   .obtain A|A|A:=A
+    .exact _c37 _E 9 L B N P F G S A Q K.1 O C E
+    .exact _c14 _E 16 B H A
+    .exact _c37 _E 10 L T B P F G H A Q K.1 O C E
+   .exact _c37 _E 11 L B N P F G H S K.1 C M j E
+ .exact _c37 _E 12 L T B N F W G Q K.2 O M E l b
+ .exact _c37 _E 13 L T B N F W G Q K.1 O M E b
 private theorem Q75F3481x3 (q:EdgeCore70 i v k r e w g a c x D h) (s:EdgeCase370 i v k r e w g a c x D h)
- (B:h=64) (K:0≤fund) (V:8*k-4*w-34-31*i≤fund):0≤Q75F3481.value i v k r e g c x D+141*fund:=by
+ (B:h=64) (K:0<=fund) (V:8*k-4*w-34-31*i<=fund):0<=Q75F3481.value i v k r e g c x D+141*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
  obtain ⟨l,m,O,p,n,t,u,F,C,W,G,M,P⟩:=q
  obtain ⟨N,S,T,Q,y,A,z,Ua,Ub,Uc,L,E,b,d,Ud⟩:=s
  have hg:0<g:=by clear * - N B;omega
- suffices ans:0≤(1)*k+(8218)*r+(-8212)*e+(-4949)*g+(7502)*i+(-9999)*v+(3300)*D+(10001)*e+(2476)*c+(563)*x+(141)*fund by
+ suffices ans:0<=(1)*k+(8218)*r+(-8212)*e+(-4949)*g+(7502)*i+(-9999)*v+(3300)*D+(10001)*e+(2476)*c+(563)*x+(141)*fund by
   simp only[EdgeRate70.value,Q75F3481,if_pos hg]
   exact _qLB fun _J=>_c37 _E 1 _J ans
  by_contra! hn
  have H:1+(1)*k+(8218)*r+(-8212)*e+(-4949)*g+(7502)*i+(-9999)*v+(3300)*D+(10001)*e+(2476)*c+(563)*x+(141)*fund≤0:=by clear * - hn;omega
  obtain A|A|A|A:=A
- ·exact _c37 _E 14 H B K l G M S Q A E.1 b d F C
- ·exact _c37 _E 15 H B K l G N S A E.1 b d F C W
- ·obtain U|U:=lt_or_ge ((r-e)/2) 90
-  ·obtain f|f:=lt_or_ge i 1
-   ·exact _c14 _E 26 B U f m P.2 N A E.1 n F C
-   ·obtain j|j:=lt_or_ge e 1
-    ·exact _c14 _E 27 B U j m P.2 N A O E.1 F C
-    ·obtain L|L|L|L:=L
-     ·exact _c37 _E 16 H V B U K G M P.2 Q A L E.1 n F C
-     ·exact _c37 _E 17 H B f j K G N L E.1 b d F C W
-     ·exact _c37 _E 18 H V B K G M N S O L E.1 F C W
-     ·obtain o|o:=lt_or_ge ((r-e)/2) 89
-      ·exact _c14 _E 31 B o m P.2 N A O E.1 n F C
-      ·exact _c37 _E 19 H B f j o K G M P.1 Q A O E.1 F C
-  ·obtain T|T:=T
-   ·exact _c37 _E 20 H V B K G M S T Q A O E.1 F C
-   ·exact _c37 _E 21 H B U K l G M P.1 S T Q E.1 p F C
- ·exact _c37 _E 22 H V B G M Q A O E.1 b d p C W
+ .exact _c37 _E 14 H B K l G M S Q A E.1 b d F C
+ .exact _c37 _E 15 H B K l G N S A E.1 b d F C W
+ .obtain U|U:=lt_or_ge ((r-e)/2) 90
+  .obtain f|f:=lt_or_ge i 1
+   .exact _c14 _E 26 B U f m P.2 N A E.1 n F C
+   .obtain j|j:=lt_or_ge e 1
+    .exact _c14 _E 27 B U j m P.2 N A O E.1 F C
+    .obtain L|L|L|L:=L
+     .exact _c37 _E 16 H V B U K G M P.2 Q A L E.1 n F C
+     .exact _c37 _E 17 H B f j K G N L E.1 b d F C W
+     .exact _c37 _E 18 H V B K G M N S O L E.1 F C W
+     .obtain o|o:=lt_or_ge ((r-e)/2) 89
+      .exact _c14 _E 31 B o m P.2 N A O E.1 n F C
+      .exact _c37 _E 19 H B f j o K G M P.1 Q A O E.1 F C
+  .obtain T|T:=T
+   .exact _c37 _E 20 H V B K G M S T Q A O E.1 F C
+   .exact _c37 _E 21 H B U K l G M P.1 S T Q E.1 p F C
+ .exact _c37 _E 22 H V B G M Q A O E.1 b d p C W
 theorem Q75F3481good (height:h=64):Q75F3481.Good72 141 h:=by
  refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts fund pos floor
  rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact Q75F3481x0 base cur height pos floor
- ·exact Q75F3481x1 base cur height pos floor
- ·exact Q75F3481x2 base cur height pos floor
- ·exact Q75F3481x3 base cur height pos floor
-
+ .exact Q75F3481x0 base cur height pos floor
+ .exact Q75F3481x1 base cur height pos floor
+ .exact Q75F3481x2 base cur height pos floor
+ .exact Q75F3481x3 base cur height pos floor
 def Q75F5951 : EdgeRate70 :=⟨292,49860,-50144,-30877,45770,-61055,20585,100001,15440,3751⟩
 private theorem Q75F5951x0 (n:EdgeCore70 i v k r e w g a c x D h) (o:EdgeCase070 i v k r e w g a c x D h)
- (L:h=16) (d:0≤fund) (O:8*k-4*w-34-31*i≤fund):0≤Q75F5951.value i v k r e g c x D+901*fund:=by
+ (L:h=16) (d:0<=fund) (O:8*k-4*w-34-31*i<=fund):0<=Q75F5951.value i v k r e g c x D+901*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2]
  obtain ⟨M,p,T,q,K,f,m,W,s,E,N,Q,P⟩:=n
  obtain ⟨C,U,j,A,t,u,B,H,S,F⟩:=o
  have hg:¬0<g:=by clear * - C L;omega
- suffices ans:0≤(292)*k+(49860)*r+(-50144)*e+(-30877)*g+(45770)*i+(-61055)*v+(20585)*D+(100001)*0+(15440)*c+(3751)*x+(901)*fund by
+ suffices ans:0<=(292)*k+(49860)*r+(-50144)*e+(-30877)*g+(45770)*i+(-61055)*v+(20585)*D+(100001)*0+(15440)*c+(3751)*x+(901)*fund by
   simp only[EdgeRate70.value,Q75F5951,if_neg hg]
   exact _qLB fun _J=>_c37 _E 23 _J ans
  by_contra! hn
  have G:1+(292)*k+(49860)*r+(-50144)*e+(-30877)*g+(45770)*i+(-61055)*v+(20585)*D+(100001)*0+(15440)*c+(3751)*x+(901)*fund≤0:=by clear * - hn;omega
  obtain j|j:=j
- ·obtain F|F|F:=F
-  ·obtain b|b:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 b P.2 K f
-   ·obtain S|S|S:=S
-    ·exact _c37 _E 24 G L d N C.2 j T S F K m W E
-    ·exact _c37 _E 25 G O L b M N P.1 C.2 U T S F K E
-    ·obtain A|A:=A
-     ·obtain B|B|B|B:=B
-      ·exact _c37 _E 26 G d M N C.2 A B S.1 F K W E
-      ·exact _c37 _E 27 G b d M N P.1 C.2 A B S.1 F W E
-      ·exact _c37 _E 28 G b d N P.1 C.2 B T S.2 F K W E
-      ·exact _c37 _E 29 G b d M N P.1 C.2 A B S.1 F W E
-     ·obtain l|l:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 l P.2 A.1 K
-      ·exact _c37 _E 30 G l d M N P.1 C.2 A.1 A.2 T S.1 F E
-  ·exact _c37 _E 31 G L d N Q C.2 j T F K m W E
-  ·obtain H|H|H|H:=H
-   ·obtain A|A:=A
-    ·exact _c38 _E 0 G O L M N C.2 U A H F K f E
-    ·exact _c38 _E 1 G O L M N C.2 A.1 A.2 T H F K E
-   ·exact _c3 _E 27 L H F
-   ·obtain V|V:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 V P.2 K f
-    ·obtain A|A:=A
-     ·obtain B|B|B|B:=B
-      ·exact _c38 _E 2 G O L M N Q C.2 U A B H K E
-      ·exact _c38 _E 3 G O L V M N Q P.1 C.2 U A B H E
-      ·exact _c38 _E 4 G O L N Q C.2 U A B T H K E
-      ·exact _c38 _E 5 G O L V M N Q P.1 C.2 U A B H E
-     ·exact _c38 _E 6 G O L M N Q C.2 A.1 A.2 T H K E
-   ·obtain V|V:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 V P.2 K f
-    ·obtain A|A:=A
-     ·obtain B|B|B|B:=B
-      ·exact _c38 _E 7 G O L M Q C.2 U A B H F K E
-      ·exact _c38 _E 8 G O L V M Q P.1 C.2 U A B H F E
-      ·exact _c38 _E 9 G O L Q C.2 U A B T H F K E
-      ·exact _c38 _E 10 G O L V M Q P.1 C.2 U A B H F E
-     ·exact _c38 _E 11 G O L M Q C.2 A.1 A.2 T H F K E
- ·obtain F|F|F:=F
-  ·obtain b|b:=lt_or_ge ((r-e)/2) 0
-   ·exact _c0 _E 1 b P.2 K f
-   ·obtain S|S|S:=S
-    ·exact _c38 _E 12 G O L M N C.2 j T S F K W E
-    ·exact _c37 _E 25 G O L b M N P.1 C.2 U T S F K E
-    ·obtain A|A:=A
-     ·obtain B|B|B|B:=B
-      ·exact _c37 _E 26 G d M N C.2 A B S.1 F K W E
-      ·exact _c37 _E 27 G b d M N P.1 C.2 A B S.1 F W E
-      ·exact _c37 _E 28 G b d N P.1 C.2 B T S.2 F K W E
-      ·exact _c37 _E 29 G b d M N P.1 C.2 A B S.1 F W E
-     ·obtain l|l:=lt_or_ge ((r-e)/2) 1
-      ·exact _c0 _E 4 l P.2 A.1 K
-      ·exact _c37 _E 30 G l d M N P.1 C.2 A.1 A.2 T S.1 F E
-  ·exact _c38 _E 13 G O L M N Q C.2 j T F K W E
-  ·obtain H|H|H|H:=H
-   ·obtain A|A:=A
-    ·exact _c38 _E 0 G O L M N C.2 U A H F K f E
-    ·exact _c38 _E 1 G O L M N C.2 A.1 A.2 T H F K E
-   ·exact _c3 _E 27 L H F
-   ·obtain V|V:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 V P.2 K f
-    ·obtain A|A:=A
-     ·obtain B|B|B|B:=B
-      ·exact _c38 _E 2 G O L M N Q C.2 U A B H K E
-      ·exact _c38 _E 3 G O L V M N Q P.1 C.2 U A B H E
-      ·exact _c38 _E 4 G O L N Q C.2 U A B T H K E
-      ·exact _c38 _E 5 G O L V M N Q P.1 C.2 U A B H E
-     ·exact _c38 _E 6 G O L M N Q C.2 A.1 A.2 T H K E
-   ·obtain V|V:=lt_or_ge ((r-e)/2) 0
-    ·exact _c0 _E 1 V P.2 K f
-    ·obtain A|A:=A
-     ·obtain B|B|B|B:=B
-      ·exact _c38 _E 7 G O L M Q C.2 U A B H F K E
-      ·exact _c38 _E 8 G O L V M Q P.1 C.2 U A B H F E
-      ·exact _c38 _E 9 G O L Q C.2 U A B T H F K E
-      ·exact _c38 _E 10 G O L V M Q P.1 C.2 U A B H F E
-     ·exact _c38 _E 11 G O L M Q C.2 A.1 A.2 T H F K E
+ .obtain F|F|F:=F
+  .obtain b|b:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 b P.2 K f
+   .obtain S|S|S:=S
+    .exact _c37 _E 24 G L d N C.2 j T S F K m W E
+    .exact _c37 _E 25 G O L b M N P.1 C.2 U T S F K E
+    .obtain A|A:=A
+     .obtain B|B|B|B:=B
+      .exact _c37 _E 26 G d M N C.2 A B S.1 F K W E
+      .exact _c37 _E 27 G b d M N P.1 C.2 A B S.1 F W E
+      .exact _c37 _E 28 G b d N P.1 C.2 B T S.2 F K W E
+      .exact _c37 _E 29 G b d M N P.1 C.2 A B S.1 F W E
+     .obtain l|l:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 l P.2 A.1 K
+      .exact _c37 _E 30 G l d M N P.1 C.2 A.1 A.2 T S.1 F E
+  .exact _c37 _E 31 G L d N Q C.2 j T F K m W E
+  .obtain H|H|H|H:=H
+   .obtain A|A:=A
+    .exact _c38 _E 0 G O L M N C.2 U A H F K f E
+    .exact _c38 _E 1 G O L M N C.2 A.1 A.2 T H F K E
+   .exact _c3 _E 27 L H F
+   .obtain V|V:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 V P.2 K f
+    .obtain A|A:=A
+     .obtain B|B|B|B:=B
+      .exact _c38 _E 2 G O L M N Q C.2 U A B H K E
+      .exact _c38 _E 3 G O L V M N Q P.1 C.2 U A B H E
+      .exact _c38 _E 4 G O L N Q C.2 U A B T H K E
+      .exact _c38 _E 5 G O L V M N Q P.1 C.2 U A B H E
+     .exact _c38 _E 6 G O L M N Q C.2 A.1 A.2 T H K E
+   .obtain V|V:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 V P.2 K f
+    .obtain A|A:=A
+     .obtain B|B|B|B:=B
+      .exact _c38 _E 7 G O L M Q C.2 U A B H F K E
+      .exact _c38 _E 8 G O L V M Q P.1 C.2 U A B H F E
+      .exact _c38 _E 9 G O L Q C.2 U A B T H F K E
+      .exact _c38 _E 10 G O L V M Q P.1 C.2 U A B H F E
+     .exact _c38 _E 11 G O L M Q C.2 A.1 A.2 T H F K E
+ .obtain F|F|F:=F
+  .obtain b|b:=lt_or_ge ((r-e)/2) 0
+   .exact _c0 _E 1 b P.2 K f
+   .obtain S|S|S:=S
+    .exact _c38 _E 12 G O L M N C.2 j T S F K W E
+    .exact _c37 _E 25 G O L b M N P.1 C.2 U T S F K E
+    .obtain A|A:=A
+     .obtain B|B|B|B:=B
+      .exact _c37 _E 26 G d M N C.2 A B S.1 F K W E
+      .exact _c37 _E 27 G b d M N P.1 C.2 A B S.1 F W E
+      .exact _c37 _E 28 G b d N P.1 C.2 B T S.2 F K W E
+      .exact _c37 _E 29 G b d M N P.1 C.2 A B S.1 F W E
+     .obtain l|l:=lt_or_ge ((r-e)/2) 1
+      .exact _c0 _E 4 l P.2 A.1 K
+      .exact _c37 _E 30 G l d M N P.1 C.2 A.1 A.2 T S.1 F E
+  .exact _c38 _E 13 G O L M N Q C.2 j T F K W E
+  .obtain H|H|H|H:=H
+   .obtain A|A:=A
+    .exact _c38 _E 0 G O L M N C.2 U A H F K f E
+    .exact _c38 _E 1 G O L M N C.2 A.1 A.2 T H F K E
+   .exact _c3 _E 27 L H F
+   .obtain V|V:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 V P.2 K f
+    .obtain A|A:=A
+     .obtain B|B|B|B:=B
+      .exact _c38 _E 2 G O L M N Q C.2 U A B H K E
+      .exact _c38 _E 3 G O L V M N Q P.1 C.2 U A B H E
+      .exact _c38 _E 4 G O L N Q C.2 U A B T H K E
+      .exact _c38 _E 5 G O L V M N Q P.1 C.2 U A B H E
+     .exact _c38 _E 6 G O L M N Q C.2 A.1 A.2 T H K E
+   .obtain V|V:=lt_or_ge ((r-e)/2) 0
+    .exact _c0 _E 1 V P.2 K f
+    .obtain A|A:=A
+     .obtain B|B|B|B:=B
+      .exact _c38 _E 7 G O L M Q C.2 U A B H F K E
+      .exact _c38 _E 8 G O L V M Q P.1 C.2 U A B H F E
+      .exact _c38 _E 9 G O L Q C.2 U A B T H F K E
+      .exact _c38 _E 10 G O L V M Q P.1 C.2 U A B H F E
+     .exact _c38 _E 11 G O L M Q C.2 A.1 A.2 T H F K E
 private theorem Q75F5951x1 (C:EdgeCore70 i v k r e w g a c x D h) (E:EdgeCase170 i v k r e w g a c x D h)
- (A:h=16) (F:0≤fund) (G:8*k-4*w-34-31*i≤fund):0≤Q75F5951.value i v k r e g c x D+901*fund:=by
+ (A:h=16) (F:0<=fund) (G:8*k-4*w-34-31*i<=fund):0<=Q75F5951.value i v k r e g c x D+901*fund:=by
  obtain ⟨H,T,U,V,W,b,K,L,d,M,N,O,f⟩:=C
  obtain ⟨B,P,j,l,m,n,o,p,q,s,t,Q,u,y,z,Ua⟩:=E
  have hg:0<g:=by clear * - B A;omega
- suffices ans:0≤(292)*k+(49860)*r+(-50144)*e+(-30877)*g+(45770)*i+(-61055)*v+(20585)*D+(100001)*e+(15440)*c+(3751)*x+(901)*fund by
+ suffices ans:0<=(292)*k+(49860)*r+(-50144)*e+(-30877)*g+(45770)*i+(-61055)*v+(20585)*D+(100001)*e+(15440)*c+(3751)*x+(901)*fund by
   simp only[EdgeRate70.value,Q75F5951,if_pos hg]
   exact _qLB fun _J=>_c38 [r,e,g,k,v,i,x,c,D,0,0,fund] 14 _J ans
  by_contra! hn
  have S:1+(292)*k+(49860)*r+(-50144)*e+(-30877)*g+(45770)*i+(-61055)*v+(20585)*D+(100001)*e+(15440)*c+(3751)*x+(901)*fund≤0:=by clear * - hn;omega
  exact _c38 [r,e,g,k,v,i,x,c,D,w,h,fund] 15 S G A F H N O B P Q K L M
 private theorem Q75F5951x2 (d:EdgeCore70 i v k r e w g a c x D h) (f:EdgeCase270 i v k r e w g a c x D h)
- (C:h=16) (F:0≤fund) (V:8*k-4*w-34-31*i≤fund):0≤Q75F5951.value i v k r e g c x D+901*fund:=by
+ (C:h=16) (F:0<=fund) (V:8*k-4*w-34-31*i<=fund):0<=Q75F5951.value i v k r e g c x D+901*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,0,a]
  obtain ⟨N,m,T,j,W,S,n,G,l,b,H,o,p⟩:=d
  obtain ⟨U,K,P,Q,A,q,s,t,u,y,z,L,O,Ua,B,Ub,Uc,E⟩:=f
  have hg:0<g:=by clear * - U C;omega
- suffices ans:0≤(292)*k+(49860)*r+(-50144)*e+(-30877)*g+(45770)*i+(-61055)*v+(20585)*D+(100001)*e+(15440)*c+(3751)*x+(901)*fund by
+ suffices ans:0<=(292)*k+(49860)*r+(-50144)*e+(-30877)*g+(45770)*i+(-61055)*v+(20585)*D+(100001)*e+(15440)*c+(3751)*x+(901)*fund by
   simp only[EdgeRate70.value,Q75F5951,if_pos hg]
   exact _qLB fun _J=>_c38 _E 14 _J ans
  by_contra! hn
  have M:1+(292)*k+(49860)*r+(-50144)*e+(-30877)*g+(45770)*i+(-61055)*v+(20585)*D+(100001)*e+(15440)*c+(3751)*x+(901)*fund≤0:=by clear * - hn;omega
  obtain E|E|E|E:=E
- ·obtain A|A|A:=A
-  ·obtain B|B:=B
-   ·exact _c38 _E 16 M C F N H K Q A L.1 O B S G
-   ·exact _c38 _E 17 M C F N H K Q A L.1 O B W G
-  ·exact _c4 _E 10 C A E
-  ·exact _c38 _E 18 M V C F H K A T L.1 O E S G
- ·obtain P|P:=P
-  ·obtain A|A|A:=A
-   ·obtain B|B:=B
-    ·exact _c38 _E 16 M C F N H K Q A L.1 O B S G
-    ·exact _c38 _E 19 M C F N H K Q A T L.1 O B G
-   ·exact _c4 _E 12 C P A
-   ·exact _c38 _E 20 M V C F H K P A T L.1 O S G
-  ·obtain B|B:=B
-   ·exact _c38 _E 21 M C F N H K P Q L.1 B E S G
-   ·exact _c38 _E 22 M C F N H K P Q L.1 B E W G
- ·exact _c38 _E 23 M C F N H U K L.2 O j E G l b
- ·exact _c38 _E 24 M C F N H U K T L.1 O E G b
+ .obtain A|A|A:=A
+  .obtain B|B:=B
+   .exact _c38 _E 16 M C F N H K Q A L.1 O B S G
+   .exact _c38 _E 17 M C F N H K Q A L.1 O B W G
+  .exact _c4 _E 10 C A E
+  .exact _c38 _E 18 M V C F H K A T L.1 O E S G
+ .obtain P|P:=P
+  .obtain A|A|A:=A
+   .obtain B|B:=B
+    .exact _c38 _E 16 M C F N H K Q A L.1 O B S G
+    .exact _c38 _E 19 M C F N H K Q A T L.1 O B G
+   .exact _c4 _E 12 C P A
+   .exact _c38 _E 20 M V C F H K P A T L.1 O S G
+  .obtain B|B:=B
+   .exact _c38 _E 21 M C F N H K P Q L.1 B E S G
+   .exact _c38 _E 22 M C F N H K P Q L.1 B E W G
+ .exact _c38 _E 23 M C F N H U K L.2 O j E G l b
+ .exact _c38 _E 24 M C F N H U K T L.1 O E G b
 private theorem Q75F5951x3 (o:EdgeCore70 i v k r e w g a c x D h) (p:EdgeCase370 i v k r e w g a c x D h)
- (B:h=16) (K:0≤fund) (q:8*k-4*w-34-31*i≤fund):0≤Q75F5951.value i v k r e g c x D+901*fund:=by
+ (B:h=16) (K:0<=fund) (q:8*k-4*w-34-31*i<=fund):0<=Q75F5951.value i v k r e g c x D+901*fund:=by
  let _E:List Int:=[r,e,g,k,v,i,x,c,D,w,h,fund,(r - e) / 2,a]
  obtain ⟨N,m,b,Q,s,t,u,E,L,U,F,M,P⟩:=o
  obtain ⟨V,d,O,S,y,C,z,Ua,Ub,Uc,A,G,j,n,f⟩:=p
  have hg:0<g:=by clear * - V B;omega
- suffices ans:0≤(292)*k+(49860)*r+(-50144)*e+(-30877)*g+(45770)*i+(-61055)*v+(20585)*D+(100001)*e+(15440)*c+(3751)*x+(901)*fund by
+ suffices ans:0<=(292)*k+(49860)*r+(-50144)*e+(-30877)*g+(45770)*i+(-61055)*v+(20585)*D+(100001)*e+(15440)*c+(3751)*x+(901)*fund by
   simp only[EdgeRate70.value,Q75F5951,if_pos hg]
   exact _qLB fun _J=>_c38 _E 14 _J ans
  by_contra! hn
  have H:1+(292)*k+(49860)*r+(-50144)*e+(-30877)*g+(45770)*i+(-61055)*v+(20585)*D+(100001)*e+(15440)*c+(3751)*x+(901)*fund≤0:=by clear * - hn;omega
  obtain C|C|C|C:=C
- ·exact _c38 _E 25 H B K N F M S C G.1 j n Q E L
- ·exact _c38 _E 26 H B K N F V C G.1 j n Q E L U
- ·obtain W|W:=lt_or_ge ((r-e)/2) 23
-  ·obtain T|T:=lt_or_ge e 1
-   ·exact _c4 _E 21 B W T m P.2 V C b G.1 E L
-   ·obtain l|l:=lt_or_ge ((r-e)/2) 22
-    ·exact _c6 _E 5 B l m P.2 V C b G.1 s E L
-    ·obtain A|A|A|A:=A
-     ·exact _c38 _E 27 H B W T K F M P.2 S C b A G.1 E L
-     ·exact _c38 _E 28 H T l K N F P.1 A G.1 j n E L U
-     ·exact _c38 _E 29 H B T K N F M V d A G.1 E L U
-     ·obtain f|f:=f
-      ·obtain O|O:=O
-       ·exact _c38 _E 30 H B W T K F M P.2 O S C b G.1 E L
-       ·exact _c38 _E 31 H B T l K N F M P.1 O S A f E
-      ·exact _c39 _E 0 H B W T K F M P.2 V C b G.1 f.1 E U
-  ·obtain A|A|A|A:=A
-   ·exact _c39 _E 1 H B K N F M d S C A G.1 Q E L
-   ·exact _c39 _E 2 H B W K N F P.1 d C A G.1 Q E L U
-   ·exact _c39 _E 3 H B K N F M V d A G.1 Q E L U
-   ·obtain O|O:=O
-    ·exact _c39 _E 4 H B K N F M d O S C G.1 Q E L
-    ·exact _c39 _E 5 H B W K N F M P.1 d O S A Q E
- ·exact _c39 _E 6 H q B m F M S C b G.1 j Q L U
+ .exact _c38 _E 25 H B K N F M S C G.1 j n Q E L
+ .exact _c38 _E 26 H B K N F V C G.1 j n Q E L U
+ .obtain W|W:=lt_or_ge ((r-e)/2) 23
+  .obtain T|T:=lt_or_ge e 1
+   .exact _c4 _E 21 B W T m P.2 V C b G.1 E L
+   .obtain l|l:=lt_or_ge ((r-e)/2) 22
+    .exact _c6 _E 5 B l m P.2 V C b G.1 s E L
+    .obtain A|A|A|A:=A
+     .exact _c38 _E 27 H B W T K F M P.2 S C b A G.1 E L
+     .exact _c38 _E 28 H T l K N F P.1 A G.1 j n E L U
+     .exact _c38 _E 29 H B T K N F M V d A G.1 E L U
+     .obtain f|f:=f
+      .obtain O|O:=O
+       .exact _c38 _E 30 H B W T K F M P.2 O S C b G.1 E L
+       .exact _c38 _E 31 H B T l K N F M P.1 O S A f E
+      .exact _c39 _E 0 H B W T K F M P.2 V C b G.1 f.1 E U
+  .obtain A|A|A|A:=A
+   .exact _c39 _E 1 H B K N F M d S C A G.1 Q E L
+   .exact _c39 _E 2 H B W K N F P.1 d C A G.1 Q E L U
+   .exact _c39 _E 3 H B K N F M V d A G.1 Q E L U
+   .obtain O|O:=O
+    .exact _c39 _E 4 H B K N F M d O S C G.1 Q E L
+    .exact _c39 _E 5 H B W K N F M P.1 d O S A Q E
+ .exact _c39 _E 6 H q B m F M S C b G.1 j Q L U
 theorem Q75F5951good (height:h=16):Q75F5951.Good72 901 h:=by
  refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts fund pos floor
  rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact Q75F5951x0 base cur height pos floor
- ·exact Q75F5951x1 base cur height pos floor
- ·exact Q75F5951x2 base cur height pos floor
- ·exact Q75F5951x3 base cur height pos floor
+ .exact Q75F5951x0 base cur height pos floor
+ .exact Q75F5951x1 base cur height pos floor
+ .exact Q75F5951x2 base cur height pos floor
+ .exact Q75F5951x3 base cur height pos floor
 end ProximityPrize.SubmissionBinaryLower.T60
 section ProofsTEdgePart0x70
 set_option maxHeartbeats 3700000
 set_option maxRecDepth 7600
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open ucl
-
-theorem uB8j {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=16)):up6 x db dp fund:=by
+set_option maxHeartbeats 5200000
+section
+def edgeRate9x1228 : EdgeRate70 :=⟨17,62,-79,-48,100,-94,32,42,24,4⟩
+variable {i v k r e w g a c x D h fund:ℤ}
+private theorem edgeRate9x1228c0 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
+ (height:h=4) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x1228.value i v k r e g c x D+0*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
+ have hg:¬0<g:=by clear * - t13 height; omega
+ suffices answer:0<=17*k+62*r-79*e-48*g+100*i-94*v+32*D+24*c+4*x by
+  simp only[EdgeRate70.value,edgeRate9x1228,if_neg hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(17*k+62*r-79*e-48*g+100*i-94*v+32*D+24*c+4*x):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (0:ℤ)
+ .linarith only[t12,t4,t5,zz0]
+ .obtain zz1|zz1:=lt_or_ge ((r-e)/2) (1:ℤ)
+  .obtain t16|t16:=t16
+   .obtain t15|t15:=t15
+    .obtain t21|t21|t21:=t21
+     .linarith only[height,t1,t12,t15,t2,t21,t4,t6,zz1]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,height,t0,t10,t12,t13,t16,t20,t21,t4,t7,t9,zz0]
+      .linarith only[height,t20,t21]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t16,t20,t4,t9,zz0]
+      .obtain t19|t19|t19|t19:=t19
+       .linarith only[t12,t19,t4,zz1]
+       .linarith only[bad,height,t0,t11,t12,t13,t14,t16,t19,t20,t21,t9,zz0,zz1]
+       .linarith only[bad,height,t11,t12,t13,t14,t16,t19,t20,t4,t6,t9,zz1]
+       .linarith only[bad,height,t0,t11,t12,t13,t16,t19,t20,t21,t9,zz0]
+     .obtain t22|t22|t22:=t22
+      .obtain t19|t19|t19|t19:=t19
+       .linarith only[t12,t19,t4,zz1]
+       .linarith only[bad,t0,t10,t12,t13,t16,t19,t22,t6,t9,zz0]
+       .linarith only[t1,t12,t19,t2,t21,t4,t7,zz1]
+       .linarith only[bad,t0,t10,t12,t13,t16,t19,t21,t22,t9,zz0]
+      .linarith only[height,t21,t22]
+      .linarith only[height,t21,t22]
+    .obtain t21|t21|t21:=t21
+     .linarith only[height,t12,t15,t21,t4,zz1]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,height,t0,t10,t12,t13,t16,t20,t21,t4,t7,t9,zz0]
+      .linarith only[height,t12,t15,t20,t4,zz1]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t16,t20,t4,t9,zz0]
+      .obtain t19|t19|t19|t19:=t19
+       .linarith only[t12,t19,t4,zz1]
+       .linarith only[bad,height,t0,t11,t12,t13,t14,t16,t19,t20,t21,t9,zz0,zz1]
+       .linarith only[bad,height,t10,t11,t12,t13,t14,t16,t19,t21,t4,t9,zz1]
+       .linarith only[bad,height,t0,t11,t12,t13,t16,t19,t20,t21,t9,zz0]
+     .obtain t22|t22|t22:=t22
+      .obtain t19|t19|t19|t19:=t19
+       .linarith only[t12,t19,t4,zz1]
+       .linarith only[bad,t0,t10,t12,t13,t16,t19,t21,t22,t7,t9,zz0]
+       .linarith only[t1,t12,t19,t2,t21,t4,t7,zz1]
+       .linarith only[bad,t0,t10,t12,t13,t16,t19,t21,t22,t9,zz0]
+      .linarith only[height,t12,t15,t22,t4,zz1]
+      .linarith only[height,t21,t22]
+   .linarith only[t12,t16,t4,zz1]
+  .obtain t15|t15:=t15
+   .obtain t22|t22|t22:=t22
+    .linarith only[bad,t0,t10,t12,t13,t2,t22,t4,t6,t9,zz1]
+    .linarith only[bad,height,t1,t10,t11,t13,t15,t2,t22,t4,t7,t9]
+    .obtain t16|t16:=t16
+     .linarith only[bad,height,t0,t10,t11,t12,t13,t16,t22,t4,t7,t9,zz1]
+     .linarith only[bad,height,t0,t10,t11,t12,t13,t16,t2,t22,t9,zz1]
+   .obtain t16|t16:=t16
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,t0,t10,t12,t13,t2,t22,t4,t6,t9,zz1]
+     .linarith only[bad,height,t0,t10,t11,t13,t15,t16,t22,t4,t6,t9]
+     .linarith only[bad,height,t0,t10,t11,t12,t13,t16,t22,t4,t7,t9,zz1]
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,t0,t10,t12,t13,t2,t22,t4,t6,t9,zz1]
+     .obtain t17|t17|t17:=t17
+      .linarith only[bad,height,t0,t10,t11,t13,t15,t17,t22,t4,t6,t9]
+      .linarith only[bad,height,t10,t11,t13,t17,t2,t22,t4,t6,t7,t9]
+      .linarith only[bad,height,t0,t10,t11,t13,t17,t2,t22,t4,t7,t9]
+     .linarith only[bad,height,t0,t10,t11,t12,t13,t16,t2,t22,t9,zz1]
+private theorem edgeRate9x1228c1 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase170 i v k r e w g a c x D h)
+ (height:h=4) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x1228.value i v k r e g c x D+0*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ suffices answer:0<=17*k+62*r-79*e-48*g+100*i-94*v+32*D+42*e+24*c+4*x by
+  simp only[EdgeRate70.value,edgeRate9x1228,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(17*k+62*r-79*e-48*g+100*i-94*v+32*D+42*e+24*c+4*x):=by clear * - hn;omega
+ obtain t25|t25:=t25
+ .linarith only[bad,height,t0,t10,t11,t13,t2,t24,t25,t4,t7,t9]
+ .linarith only[bad,height,t0,t10,t11,t13,t2,t25,t4,t6,t9]
+private theorem edgeRate9x1228c2 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase270 i v k r e w g a c x D h)
+ (height:h=4) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x1228.value i v k r e g c x D+0*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ suffices answer:0<=17*k+62*r-79*e-48*g+100*i-94*v+32*D+42*e+24*c+4*x by
+  simp only[EdgeRate70.value,edgeRate9x1228,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(17*k+62*r-79*e-48*g+100*i-94*v+32*D+42*e+24*c+4*x):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (4:ℤ)
+ .obtain zz1|zz1:=lt_or_ge ((r-e)/2) (0:ℤ)
+  .linarith only[t12,t4,t5,zz1]
+  .obtain t26|t26:=t26
+   .obtain t27|t27:=t27
+    .obtain t17|t17|t17:=t17
+     .linarith only[bad,t0,t10,t12,t16,t17,t24,t26,t27,t3,t7,zz1]
+     .obtain t30|t30|t30|t30:=t30
+      .linarith only[height,t17,t30]
+      .linarith only[bad,t0,t10,t12,t17,t24,t27,t3,t30,t7,t9,zz1]
+      .linarith only[bad,height,t0,t10,t13,t24,t26,t27,t30,t4,t7,t8,t9]
+      .linarith only[bad,height,t10,t12,t13,t24,t25,t27,t30,t4,t7,t9,zz0]
+     .linarith only[bad,height,t0,t10,t13,t17,t24,t25,t27,t4,t5,t7]
+    .obtain t17|t17|t17:=t17
+     .linarith only[bad,t0,t10,t16,t17,t2,t24,t26,t27,t4,t7]
+     .obtain t30|t30|t30|t30:=t30
+      .linarith only[height,t17,t30]
+      .linarith only[bad,t0,t10,t17,t2,t24,t27,t30,t4,t7,t9]
+      .linarith only[bad,height,t0,t10,t12,t13,t2,t24,t26,t30,t4,t7,t8,t9,zz0]
+      .linarith only[bad,height,t0,t10,t13,t2,t24,t26,t30,t4,t7,t9]
+     .linarith only[bad,height,t0,t10,t13,t17,t2,t24,t25,t27,t4,t7]
+   .obtain t17|t17|t17:=t17
+    .linarith only[bad,height,t0,t10,t16,t17,t2,t24,t25,t26,t4,t7]
+    .obtain t30|t30|t30|t30:=t30
+     .linarith only[height,t17,t30]
+     .linarith only[bad,height,t0,t1,t10,t17,t2,t24,t26,t30,t4,t7,t9]
+     .linarith only[bad,height,t0,t10,t12,t13,t2,t24,t25,t30,t4,t7,t8,t9,zz0]
+     .linarith only[bad,height,t10,t12,t13,t2,t24,t25,t30,t4,t7,t9,zz0]
+    .linarith only[bad,height,t0,t10,t13,t17,t2,t24,t25,t4,t5,t7]
+ .obtain zz1|zz1:=lt_or_ge v (1:ℤ)
+  .linarith only[bad,height,t0,t10,t12,t16,t24,t25,t4,t7,t9,zz0,zz1]
+  .obtain zz2|zz2:=lt_or_ge w (5:ℤ)
+   .obtain t15|t15:=t15
+    .linarith only[bad,height,t0,t10,t12,t14,t15,t16,t2,t24,t25,zz0,zz2]
+    .obtain t29|t29:=t29
+     .linarith only[height,t15,t29]
+     .linarith only[bad,height,t0,t10,t12,t14,t15,t16,t2,t24,t29,zz0,zz2]
+   .obtain t15|t15:=t15
+    .linarith only[bad,height,t10,t15,t16,t2,t24,t25,t4,t7,zz1,zz2]
+    .obtain t29|t29:=t29
+     .linarith only[height,t15,t29]
+     .linarith only[bad,height,t10,t15,t16,t2,t24,t29,t4,t7,zz1,zz2]
+private theorem edgeRate9x1228c3 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase370 i v k r e w g a c x D h)
+ (height:h=4) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x1228.value i v k r e g c x D+0*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ suffices answer:0<=17*k+62*r-79*e-48*g+100*i-94*v+32*D+42*e+24*c+4*x by
+  simp only[EdgeRate70.value,edgeRate9x1228,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(17*k+62*r-79*e-48*g+100*i-94*v+32*D+42*e+24*c+4*x):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (6:ℤ)
+ .obtain zz1|zz1:=lt_or_ge i (1:ℤ)
+  .obtain t18|t18|t18|t18:=t18
+   .linarith only[height,t1,t12,t18,t24,t25,t4,t8,zz0,zz1]
+   .linarith only[bad,height,t0,t1,t10,t13,t18,t24,t25,t4,t7,t8,t9]
+   .linarith only[height,t1,t12,t13,t18,t24,t4,t7,t8,zz0,zz1]
+   .linarith only[bad,height,t0,t1,t10,t11,t16,t18,t24,t25,t4,t5,t8]
+  .obtain zz2|zz2:=lt_or_ge ((r-e)/2) (5:ℤ)
+   .linarith only[height,t1,t12,t13,t2,t24,t25,t4,t8,zz2]
+   .obtain zz3|zz3:=lt_or_ge e (1:ℤ)
+    .linarith only[height,t1,t12,t13,t2,t24,t25,t8,zz0,zz3]
+    .obtain t15|t15:=t15
+     .linarith only[bad,height,t0,t1,t10,t11,t12,t15,t16,t2,t24,t25,t4,t5,t7,t8,zz0]
+     .linarith only[bad,height,t10,t11,t12,t15,t16,t2,t24,t7,t8,zz1,zz2,zz3]
+ .obtain t27|t27:=t27
+  .linarith only[bad,height,t0,t10,t11,t12,t16,t24,t25,t27,t3,t7,t8,zz0]
+  .obtain t15|t15:=t15
+   .linarith only[bad,height,t0,t1,t10,t11,t15,t16,t2,t24,t25,t27,t4,t5,t7,t8]
+   .obtain t23|t23|t23|t23:=t23
+    .linarith only[height,t15,t23]
+    .linarith only[bad,height,t0,t1,t10,t13,t23,t24,t25,t4,t7,t8,t9]
+    .linarith only[bad,height,t0,t10,t11,t13,t16,t2,t23,t24,t27,t4,t7]
+    .linarith only[bad,height,t0,t10,t11,t12,t14,t15,t16,t2,t23,t24,t27,zz0]
+theorem edgeRate9x1228good (height:h=4) : edgeRate9x1228.Good72 0 h:=by
+ refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
+ intro i v k r e w g a c x D facts fund pos floor
+ rcases facts with ⟨base,cur|cur|cur|cur⟩
+ .exact edgeRate9x1228c0 base cur height pos floor
+ .exact edgeRate9x1228c1 base cur height pos floor
+ .exact edgeRate9x1228c2 base cur height pos floor
+ .exact edgeRate9x1228c3 base cur height pos floor
+end
+theorem extra9x1228 {x:ℕ->ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=16)):EdgeHyp9x1228 x db dp fund:=by
+ have heq:=row
+ have hh:=ac.hh
+ have yd:=ac.yd
+ have fee:=Int.cast_le (R:=ℚ).mpr (ac.mass)
+ obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
+    ac.due72 edgeRate9x1228 0 (edgeRate9x1228good (by omega))
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
+ simp only[EdgeRate70.due,edgeRate9x1228] at pay
+ have cap75:=Int.cast_le (R:=ℚ).mpr pay
+ have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -4 by omega)
+ push_cast at cap75 dh75 fee
+ unfold EdgeHyp9x1228
+ unfold yDegree at ie ic bcap yd ⊢
+ linarith only[ii,iv,ik,ir,ie,ig,ic,cap75,dh75,bcap,fee,yd,refund]
+section
+def edgeRate9x1352 : EdgeRate70 :=⟨18,51,-69,-43,100,-55,29,37,22,3⟩
+variable {i v k r e w g a c x D h fund:ℤ}
+private theorem edgeRate9x1352c0 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
+ (height:h=4) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x1352.value i v k r e g c x D+0*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
+ have hg:¬0<g:=by clear * - t13 height; omega
+ suffices answer:0<=18*k+51*r-69*e-43*g+100*i-55*v+29*D+22*c+3*x by
+  simp only[EdgeRate70.value,edgeRate9x1352,if_neg hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(18*k+51*r-69*e-43*g+100*i-55*v+29*D+22*c+3*x):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (0:ℤ)
+ .linarith only[t12,t4,t5,zz0]
+ .obtain t16|t16:=t16
+  .obtain t15|t15:=t15
+   .obtain t21|t21|t21:=t21
+    .linarith only[bad,height,t0,t10,t11,t13,t15,t16,t21,t4,t6,t9]
+    .obtain t20|t20|t20|t20:=t20
+     .linarith only[bad,height,t0,t10,t12,t13,t14,t16,t20,t21,t4,t9,zz0]
+     .linarith only[height,t20,t21]
+     .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t16,t20,t4,t9,zz0]
+     .obtain t19|t19|t19|t19:=t19
+      .linarith only[bad,height,t0,t11,t13,t14,t16,t19,t20,t21,t4,t9]
+      .linarith only[bad,height,t0,t11,t12,t13,t14,t16,t19,t20,t21,t9,zz0]
+      .linarith only[bad,height,t0,t11,t13,t14,t16,t19,t20,t21,t4,t9]
+      .linarith only[bad,height,t0,t11,t12,t13,t16,t19,t20,t21,t9,zz0]
+    .obtain t22|t22|t22:=t22
+     .obtain t19|t19|t19|t19:=t19
+      .linarith only[bad,t0,t10,t13,t16,t19,t21,t22,t4,t7,t9]
+      .linarith only[bad,t0,t10,t12,t13,t16,t19,t22,t6,t9,zz0]
+      .linarith only[bad,t1,t10,t13,t19,t2,t21,t22,t4,t7,t9]
+      .linarith only[bad,t0,t10,t12,t13,t16,t19,t21,t22,t9,zz0]
+     .linarith only[height,t21,t22]
+     .linarith only[height,t21,t22]
+   .obtain t21|t21|t21:=t21
+    .linarith only[bad,height,t0,t10,t11,t13,t15,t16,t21,t4,t6,t9]
+    .obtain t20|t20|t20|t20:=t20
+     .linarith only[bad,height,t0,t10,t12,t13,t16,t20,t21,t4,t7,t9,zz0]
+     .linarith only[height,t20,t21]
+     .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t16,t20,t4,t9,zz0]
+     .obtain t19|t19|t19|t19:=t19
+      .linarith only[bad,height,t0,t11,t13,t14,t16,t19,t20,t21,t4,t9]
+      .linarith only[bad,height,t0,t11,t12,t13,t14,t16,t19,t20,t21,t9,zz0]
+      .linarith only[bad,height,t0,t11,t13,t14,t16,t19,t20,t21,t4,t9]
+      .linarith only[bad,height,t0,t11,t12,t13,t16,t19,t20,t21,t9,zz0]
+    .obtain t22|t22|t22:=t22
+     .obtain t19|t19|t19|t19:=t19
+      .linarith only[bad,t0,t10,t13,t16,t19,t21,t22,t4,t7,t9]
+      .linarith only[bad,t0,t10,t12,t13,t16,t19,t22,t6,t9,zz0]
+      .linarith only[bad,t1,t10,t13,t19,t2,t21,t22,t4,t7,t9]
+      .linarith only[bad,t0,t10,t12,t13,t16,t19,t21,t22,t9,zz0]
+     .linarith only[height,t21,t22]
+     .linarith only[height,t21,t22]
+  .obtain t15|t15:=t15
+   .obtain t22|t22|t22:=t22
+    .linarith only[bad,t0,t10,t13,t15,t16,t2,t22,t4,t7,t9]
+    .linarith only[bad,height,t0,t10,t11,t13,t15,t22,t4,t6,t7,t9]
+    .obtain t20|t20|t20|t20:=t20
+     .linarith only[bad,height,t0,t10,t13,t16,t2,t20,t22,t4,t9]
+     .linarith only[bad,height,t0,t10,t11,t13,t15,t20,t4,t6,t7,t9]
+     .linarith only[bad,height,t0,t10,t11,t13,t16,t2,t20,t4,t9]
+     .linarith only[bad,height,t0,t11,t13,t16,t2,t20,t22,t4,t9]
+   .obtain t22|t22|t22:=t22
+    .linarith only[bad,t0,t10,t13,t15,t16,t2,t22,t4,t7,t9]
+    .obtain t17|t17|t17:=t17
+     .linarith only[bad,height,t0,t10,t11,t13,t15,t17,t22,t4,t6,t9]
+     .linarith only[bad,height,t0,t10,t11,t13,t17,t22,t4,t6,t7,t9]
+     .linarith only[bad,height,t0,t10,t11,t13,t17,t2,t22,t4,t6,t9]
+    .obtain t20|t20|t20|t20:=t20
+     .linarith only[bad,height,t0,t10,t13,t16,t2,t20,t22,t4,t9]
+     .linarith only[height,t20,t22]
+     .linarith only[bad,height,t0,t10,t11,t13,t16,t2,t20,t4,t9]
+     .linarith only[bad,height,t0,t11,t13,t16,t2,t20,t22,t4,t9]
+private theorem edgeRate9x1352c1 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase170 i v k r e w g a c x D h)
+ (height:h=4) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x1352.value i v k r e g c x D+0*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ suffices answer:0<=18*k+51*r-69*e-43*g+100*i-55*v+29*D+37*e+22*c+3*x by
+  simp only[EdgeRate70.value,edgeRate9x1352,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(18*k+51*r-69*e-43*g+100*i-55*v+29*D+37*e+22*c+3*x):=by clear * - hn;omega
+ obtain t25|t25:=t25
+ .linarith only[bad,height,t0,t1,t10,t11,t13,t2,t24,t25,t4,t7,t9]
+ .linarith only[bad,height,t0,t10,t11,t13,t2,t25,t4,t6,t9]
+private theorem edgeRate9x1352c2 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase270 i v k r e w g a c x D h)
+ (height:h=4) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x1352.value i v k r e g c x D+0*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ suffices answer:0<=18*k+51*r-69*e-43*g+100*i-55*v+29*D+37*e+22*c+3*x by
+  simp only[EdgeRate70.value,edgeRate9x1352,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(18*k+51*r-69*e-43*g+100*i-55*v+29*D+37*e+22*c+3*x):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (4:ℤ)
+ .obtain zz1|zz1:=lt_or_ge w (6:ℤ)
+  .obtain zz2|zz2:=lt_or_ge ((r-e)/2) (0:ℤ)
+   .linarith only[t12,t4,t5,zz2]
+   .obtain t27|t27:=t27
+    .obtain t17|t17|t17:=t17
+     .linarith only[bad,height,t0,t10,t16,t17,t24,t25,t27,t4,t5,t7]
+     .obtain t30|t30|t30|t30:=t30
+      .linarith only[height,t17,t30]
+      .linarith only[bad,height,t0,t10,t12,t16,t17,t27,t3,t30,t6,zz2]
+      .linarith only[bad,height,t0,t10,t13,t16,t24,t25,t27,t30,t4,t7,t8]
+      .linarith only[bad,height,t10,t12,t13,t16,t24,t25,t27,t30,t4,zz0,zz1]
+     .linarith only[bad,height,t0,t10,t13,t17,t24,t25,t27,t4,t5,zz1]
+    .obtain t17|t17|t17:=t17
+     .linarith only[bad,height,t0,t10,t16,t17,t2,t24,t25,t27,t4,t7]
+     .obtain t30|t30|t30|t30:=t30
+      .linarith only[height,t17,t30]
+      .linarith only[bad,height,t0,t10,t17,t2,t27,t30,t4,t6,t9]
+      .linarith only[bad,height,t0,t10,t13,t2,t24,t28,t30,t4,t8,t9,zz1]
+      .linarith only[bad,height,t10,t12,t13,t2,t24,t25,t30,t4,t9,zz0,zz1]
+     .linarith only[bad,height,t0,t10,t13,t17,t2,t24,t25,t27,t4,zz1]
+  .linarith only[t1,t12,t2,t24,t4,t7,zz0,zz1]
+ .obtain zz1|zz1:=lt_or_ge v (1:ℤ)
+  .obtain t29|t29:=t29
+   .linarith only[bad,height,t0,t10,t12,t16,t24,t25,t29,t4,t7,zz0,zz1]
+   .linarith only[bad,height,t0,t10,t12,t16,t24,t25,t29,t3,t7,zz0,zz1]
+  .obtain zz2|zz2:=lt_or_ge w (5:ℤ)
+   .obtain t27|t27:=t27
+    .linarith only[t27,zz1]
+    .obtain t29|t29:=t29
+     .linarith only[bad,height,t0,t10,t12,t14,t16,t2,t24,t25,t29,zz0,zz2]
+     .obtain t17|t17|t17:=t17
+      .linarith only[bad,height,t0,t10,t16,t17,t2,t24,t25,t27,t4,t7]
+      .linarith only[bad,height,t0,t10,t12,t14,t17,t2,t24,t29,t9,zz0,zz2]
+      .linarith only[bad,height,t0,t10,t12,t14,t17,t2,t24,t25,t29,zz0,zz2]
+   .obtain t27|t27:=t27
+    .linarith only[t27,zz1]
+    .obtain t29|t29:=t29
+     .linarith only[bad,height,t0,t10,t16,t24,t25,t29,t4,t7,zz1,zz2]
+     .obtain t17|t17|t17:=t17
+      .linarith only[bad,height,t0,t10,t16,t17,t2,t24,t25,t27,t4,t7]
+      .linarith only[bad,height,t10,t17,t2,t24,t29,t4,t7,t9,zz1,zz2]
+      .linarith only[bad,height,t0,t10,t17,t24,t25,t29,t4,t7,zz1,zz2]
+private theorem edgeRate9x1352c3 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase370 i v k r e w g a c x D h)
+ (height:h=4) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x1352.value i v k r e g c x D+0*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ suffices answer:0<=18*k+51*r-69*e-43*g+100*i-55*v+29*D+37*e+22*c+3*x by
+  simp only[EdgeRate70.value,edgeRate9x1352,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(18*k+51*r-69*e-43*g+100*i-55*v+29*D+37*e+22*c+3*x):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (6:ℤ)
+ .obtain zz1|zz1:=lt_or_ge i (1:ℤ)
+  .obtain t18|t18|t18|t18:=t18
+   .linarith only[height,t1,t12,t18,t24,t25,t4,t8,zz0,zz1]
+   .linarith only[bad,height,t0,t1,t10,t13,t18,t24,t25,t4,t7,t8,t9]
+   .linarith only[height,t1,t12,t13,t18,t24,t4,t7,t8,zz0,zz1]
+   .linarith only[bad,height,t0,t1,t10,t11,t13,t16,t18,t24,t25,t4,t8]
+  .obtain zz2|zz2:=lt_or_ge ((r-e)/2) (5:ℤ)
+   .linarith only[height,t1,t12,t13,t2,t24,t25,t4,t8,zz2]
+   .obtain zz3|zz3:=lt_or_ge w (22:ℤ)
+    .obtain t23|t23|t23|t23:=t23
+     .linarith only[height,t12,t23,t24,t4,t8,zz0,zz3]
+     .linarith only[bad,height,t0,t1,t10,t13,t23,t24,t25,t4,t7,t8,t9]
+     .linarith only[height,t1,t12,t13,t2,t23,t24,t4,t7,t8,zz0]
+     .linarith only[bad,height,t10,t11,t12,t13,t2,t23,t24,t8,t9,zz1,zz2,zz3]
+    .obtain t18|t18|t18|t18:=t18
+     .linarith only[bad,height,t1,t10,t11,t12,t16,t18,t2,t24,t25,t4,t7,t8,zz0,zz1,zz2]
+     .linarith only[bad,height,t0,t1,t10,t13,t18,t24,t25,t4,t7,t8,t9]
+     .linarith only[height,t1,t12,t18,t2,t4,t7,zz0,zz3]
+     .linarith only[bad,height,t1,t10,t11,t12,t16,t18,t24,t25,t4,t8,zz1,zz2]
+ .obtain t15|t15:=t15
+  .linarith only[bad,height,t0,t1,t10,t11,t15,t16,t24,t25,t4,t7,t8]
+  .obtain t23|t23|t23|t23:=t23
+   .linarith only[bad,height,t0,t1,t10,t11,t16,t23,t24,t25,t4,t7,t8]
+   .linarith only[bad,height,t0,t1,t10,t13,t23,t24,t25,t4,t7,t8,t9]
+   .linarith only[bad,height,t0,t1,t10,t11,t13,t16,t23,t24,t4,t7,t8]
+   .obtain t27|t27:=t27
+    .linarith only[bad,height,t0,t10,t11,t12,t14,t15,t16,t23,t27,t7,zz0]
+    .linarith only[bad,height,t0,t10,t11,t12,t14,t15,t16,t23,t24,t27,zz0]
+theorem edgeRate9x1352good (height:h=4) : edgeRate9x1352.Good72 0 h:=by
+ refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
+ intro i v k r e w g a c x D facts fund pos floor
+ rcases facts with ⟨base,cur|cur|cur|cur⟩
+ .exact edgeRate9x1352c0 base cur height pos floor
+ .exact edgeRate9x1352c1 base cur height pos floor
+ .exact edgeRate9x1352c2 base cur height pos floor
+ .exact edgeRate9x1352c3 base cur height pos floor
+end
+theorem extra9x1352 {x:ℕ->ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=16)):EdgeHyp9x1352 x db dp fund:=by
+ have heq:=row
+ have hh:=ac.hh
+ have yd:=ac.yd
+ have fee:=Int.cast_le (R:=ℚ).mpr (ac.mass)
+ obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
+    ac.due72 edgeRate9x1352 0 (edgeRate9x1352good (by omega))
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
+ simp only[EdgeRate70.due,edgeRate9x1352] at pay
+ have cap75:=Int.cast_le (R:=ℚ).mpr pay
+ have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -4 by omega)
+ push_cast at cap75 dh75 fee
+ unfold EdgeHyp9x1352
+ unfold yDegree at ie ic bcap yd ⊢
+ linarith only[ii,iv,ik,ir,ie,ig,ic,cap75,dh75,bcap,fee,yd,refund]
+section
+def edgeRate9x873 : EdgeRate70 :=⟨0,1716,-1716,-1011,1495,-2100,674,0,506,123⟩
+variable {i v k r e w g a c x D h fund:ℤ}
+private theorem edgeRate9x873c0 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
+ (height:h=16) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x873.value i v k r e g c x D+31*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
+ have hg:¬0<g:=by clear * - t13 height; omega
+ suffices answer:0<=1716*r-1716*e-1011*g+1495*i-2100*v+674*D+506*c+123*x+31*fund by
+  simp only[EdgeRate70.value,edgeRate9x873,if_neg hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(1716*r-1716*e-1011*g+1495*i-2100*v+674*D+506*c+123*x+31*fund):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (0:ℤ)
+ .linarith only[t12,t4,t5,zz0]
+ .obtain zz1|zz1:=lt_or_ge ((r-e)/2) (1:ℤ)
+  .obtain t16|t16:=t16
+   .obtain t15|t15:=t15
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t9,zz0]
+     .linarith only[height,t1,t12,t15,t2,t22,t4,t6,zz1]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t9,zz0]
+      .linarith only[height,t1,t12,t15,t2,t20,t4,t6,zz1]
+      .obtain t19|t19|t19|t19:=t19
+       .linarith only[t12,t19,t4,zz1]
+       .linarith only[bad,floor,height,t0,t10,t11,t12,t13,t14,t16,t19,t20,t9,zz0]
+       .linarith only[bad,floor,height,t10,t11,t12,t13,t14,t16,t19,t20,t4,t9,zz0]
+       .linarith only[bad,floor,height,t0,t10,t11,t12,t13,t14,t16,t19,t20,t9,zz0]
+      .obtain t19|t19|t19|t19:=t19
+       .linarith only[t12,t19,t4,zz1]
+       .linarith only[bad,floor,height,t0,t11,t12,t13,t14,t16,t19,t20,t22,t9,zz0]
+       .linarith only[bad,floor,height,t11,t12,t13,t14,t16,t19,t20,t22,t4,t9,zz0]
+       .linarith only[bad,floor,height,t0,t11,t12,t13,t16,t19,t20,t22,t3,t9,zz0]
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t9,zz0]
+     .linarith only[height,t12,t15,t22,t4,zz1]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t9,zz0]
+      .linarith only[height,t12,t15,t20,t4,zz1]
+      .obtain t19|t19|t19|t19:=t19
+       .linarith only[t12,t19,t4,zz1]
+       .linarith only[bad,floor,height,t0,t10,t11,t12,t13,t14,t16,t19,t20,t9,zz0]
+       .linarith only[bad,floor,height,t10,t11,t12,t13,t14,t16,t19,t20,t4,t9,zz0]
+       .linarith only[bad,floor,height,t0,t10,t11,t12,t13,t14,t16,t19,t20,t9,zz0]
+      .obtain t19|t19|t19|t19:=t19
+       .linarith only[t12,t19,t4,zz1]
+       .linarith only[bad,floor,height,t0,t11,t12,t13,t14,t16,t19,t20,t22,t9,zz0]
+       .linarith only[bad,floor,height,t11,t12,t13,t14,t16,t19,t20,t22,t4,t9,zz0]
+       .linarith only[bad,floor,height,t0,t11,t12,t13,t16,t19,t20,t22,t3,t9,zz0]
+   .linarith only[t12,t16,t4,zz1]
+  .obtain t15|t15:=t15
+   .obtain t22|t22|t22:=t22
+    .linarith only[bad,floor,t0,t10,t12,t13,t2,t22,t7,t9,zz1]
+    .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t22,t4,t6,t9]
+    .obtain t20|t20|t20|t20:=t20
+     .linarith only[bad,floor,t0,t10,t12,t13,t2,t20,t7,t9,zz1]
+     .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t20,t4,t6,t9]
+     .linarith only[bad,floor,height,t0,t10,t11,t12,t13,t14,t2,t20,t4,t9,zz1]
+     .linarith only[bad,floor,height,t0,t11,t12,t13,t14,t2,t20,t22,t4,t9,zz1]
+   .obtain t22|t22|t22:=t22
+    .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t9,zz1]
+    .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t22,t4,t9]
+    .obtain t20|t20|t20|t20:=t20
+     .linarith only[bad,floor,t0,t10,t12,t13,t2,t20,t7,t9,zz1]
+     .linarith only[height,t20,t22]
+     .linarith only[bad,floor,height,t0,t10,t11,t12,t13,t14,t2,t20,t4,t9,zz1]
+     .linarith only[bad,floor,height,t0,t11,t12,t13,t14,t2,t20,t22,t4,t9,zz1]
+private theorem edgeRate9x873c1 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase170 i v k r e w g a c x D h)
+ (height:h=16) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x873.value i v k r e g c x D+31*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ suffices answer:0<=1716*r-1716*e-1011*g+1495*i-2100*v+674*D+506*c+123*x+31*fund by
+  simp only[EdgeRate70.value,edgeRate9x873,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(1716*r-1716*e-1011*g+1495*i-2100*v+674*D+506*c+123*x+31*fund):=by clear * - hn;omega
+ linarith only[bad,height,pos,t0,t10,t11,t13,t2,t24,t4,t9]
+private theorem edgeRate9x873c2 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase270 i v k r e w g a c x D h)
+ (height:h=16) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x873.value i v k r e g c x D+31*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ suffices answer:0<=1716*r-1716*e-1011*g+1495*i-2100*v+674*D+506*c+123*x+31*fund by
+  simp only[EdgeRate70.value,edgeRate9x873,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(1716*r-1716*e-1011*g+1495*i-2100*v+674*D+506*c+123*x+31*fund):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (0:ℤ)
+ .linarith only[t12,t4,t5,zz0]
+ .obtain zz1|zz1:=lt_or_ge ((r-e)/2) (1:ℤ)
+  .obtain t26|t26:=t26
+   .obtain t27|t27:=t27
+    .obtain t17|t17|t17:=t17
+     .linarith only[bad,height,pos,t0,t10,t12,t16,t17,t26,t27,zz0]
+     .obtain t30|t30|t30|t30:=t30
+      .linarith only[height,t17,t30]
+      .linarith only[bad,pos,t0,t10,t12,t16,t17,t27,t30,zz0]
+      .linarith only[height,t1,t12,t13,t2,t24,t30,t4,t7,t8,zz1]
+      .linarith only[height,t1,t12,t13,t2,t30,t4,zz1]
+     .linarith only[bad,pos,t0,t10,t12,t17,t26,t27,t9,zz0]
+    .linarith only[t12,t27,t4,zz1]
+   .linarith only[height,t1,t12,t2,t26,t4,zz1]
+  .obtain t26|t26:=t26
+   .obtain t17|t17|t17:=t17
+    .linarith only[bad,height,pos,t0,t10,t12,t16,t17,t2,t26,zz1]
+    .obtain t30|t30|t30|t30:=t30
+     .linarith only[height,t17,t30]
+     .linarith only[bad,pos,t0,t10,t12,t16,t17,t2,t30,zz1]
+     .linarith only[bad,height,pos,t0,t10,t13,t16,t2,t24,t28,t30,t4,t7,t8]
+     .linarith only[bad,height,pos,t0,t10,t13,t16,t2,t25,t30,t4]
+    .linarith only[bad,height,pos,t0,t10,t13,t17,t2,t25,t4,t5]
+   .obtain t15|t15:=t15
+    .linarith only[bad,height,pos,t0,t10,t15,t16,t2,t25,t26,t4]
+    .obtain t30|t30|t30|t30:=t30
+     .linarith only[bad,height,pos,t0,t10,t16,t2,t25,t26,t30,t4]
+     .linarith only[bad,pos,t0,t10,t12,t15,t2,t30,t9,zz1]
+     .linarith only[bad,height,pos,t0,t10,t13,t16,t2,t24,t28,t30,t4,t7,t8]
+     .linarith only[bad,height,pos,t0,t10,t13,t2,t25,t30,t4,t9]
+private theorem edgeRate9x873c3 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase370 i v k r e w g a c x D h)
+ (height:h=16) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x873.value i v k r e g c x D+31*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ suffices answer:0<=1716*r-1716*e-1011*g+1495*i-2100*v+674*D+506*c+123*x+31*fund by
+  simp only[EdgeRate70.value,edgeRate9x873,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(1716*r-1716*e-1011*g+1495*i-2100*v+674*D+506*c+123*x+31*fund):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (22:ℤ)
+ .obtain t18|t18|t18|t18:=t18
+  .linarith only[height,t1,t12,t18,t2,t24,t25,t4,t8,zz0]
+  .linarith only[bad,floor,height,t1,t10,t13,t18,t2,t24,t25,t4,t7,t8,t9]
+  .linarith only[height,t1,t12,t13,t18,t2,t24,t4,t7,t8,zz0]
+  .linarith only[bad,floor,height,t1,t10,t11,t16,t18,t2,t24,t25,t4,t8,t9]
+ .obtain zz1|zz1:=lt_or_ge ((r-e)/2) (23:ℤ)
+  .obtain t15|t15:=t15
+   .linarith only[height,t1,t12,t15,t2,t24,t25,t4,t8,zz1]
+   .obtain t27|t27:=t27
+    .linarith only[bad,height,pos,t0,t10,t11,t12,t15,t16,t27,zz0]
+    .obtain t18|t18|t18|t18:=t18
+     .linarith only[height,t15,t18]
+     .linarith only[bad,floor,height,t1,t10,t13,t18,t2,t24,t25,t4,t7,t8,t9]
+     .linarith only[bad,height,pos,t10,t11,t12,t13,t16,t18,t2,t24,t27,t4,t7,zz1]
+     .linarith only[bad,floor,height,t1,t10,t11,t15,t18,t2,t24,t25,t4,t8,t9]
+  .obtain t15|t15:=t15
+   .linarith only[bad,height,pos,t0,t1,t10,t11,t15,t16,t24,t25,t4,t8]
+   .linarith only[bad,height,pos,t0,t10,t11,t12,t15,t16,t2,zz1]
+theorem edgeRate9x873good (height:h=16) : edgeRate9x873.Good72 31 h:=by
+ refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
+ intro i v k r e w g a c x D facts fund pos floor
+ rcases facts with ⟨base,cur|cur|cur|cur⟩
+ .exact edgeRate9x873c0 base cur height pos floor
+ .exact edgeRate9x873c1 base cur height pos floor
+ .exact edgeRate9x873c2 base cur height pos floor
+ .exact edgeRate9x873c3 base cur height pos floor
+end
+theorem extra9x873 {x:ℕ->ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64 /\ 14336<=y)):EdgeHyp9x873 x db dp fund:=by
+ have heq:=row.1
+ have hh:=ac.hh
+ have yd:=ac.yd
+ have fee:=Int.cast_le (R:=ℚ).mpr ((ac.extra75 heq).2)
+ obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
+    ac.due72 edgeRate9x873 31 (edgeRate9x873good (by omega))
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
+ simp only[EdgeRate70.due,edgeRate9x873] at pay
+ have cap75:=Int.cast_le (R:=ℚ).mpr pay
+ have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
+ push_cast at cap75 dh75 fee
+ unfold EdgeHyp9x873
+ unfold yDegree at ie ic bcap yd ⊢
+ linarith only[ii,iv,ik,ir,ie,ig,ic,cap75,dh75,bcap,fee,yd,refund]
+theorem uB8j {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=16)):up6 x db dp fund τ:=by
  have hh₀:=ac.hh
  have ht:=ac.ht
  have mass:=ac.mass
@@ -4667,25 +4837,24 @@ theorem uB8j {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
  simp only[EdgeRate70.due,uyC] at pay
  have cash:=Int.cast_le (R:=ℚ).mpr pay
- have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -4 by omega)
- have low:=Int.cast_le (R:=ℚ).mpr (show 32≤y by omega)
+ have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -4 by omega)
+ have low:=Int.cast_le (R:=ℚ).mpr (show 32<=y by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr mass
  push_cast at cash ds low fee
- left;refine ⟨?_, ?_⟩
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
+ left;refine ⟨extra9x1228 ac row,extra9x1352 ac row,?_, ?_⟩
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 ux7 0 (uB74 (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,ux7] at pay
   have cap73:=Int.cast_le (R:=ℚ).mpr pay
-  have dh73:=Int.cast_le (R:=ℚ).mpr (show d≤ -4 by omega)
+  have dh73:=Int.cast_le (R:=ℚ).mpr (show d<= -4 by omega)
   push_cast at cap73 dh73
   unfold yDegree at ie ic bcap yd ⊢
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap73,dh73,bcap,fee,yd,refund]
  refine ⟨by linarith only[low,yd],?_⟩
  linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
-
-theorem uB8q {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=32 ∧ y≤18560 ∧ 3*m≤17408+1*y)):up6 x db dp fund:=by
+theorem uB8q {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=32 /\ y<=18560 /\ 3*m<=17408+1*y)):up6 x db dp fund τ:=by
  have ext74:=uCCV ac row
  have hh₀:=ac.hh
  have ht:=ac.ht
@@ -4696,72 +4865,71 @@ theorem uB8q {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
  simp only[EdgeRate70.due,uyD] at pay
  have cash:=Int.cast_le (R:=ℚ).mpr pay
- have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -8 by omega)
- have low:=Int.cast_le (R:=ℚ).mpr (show 64≤y by omega)
- have high:=Int.cast_le (R:=ℚ).mpr (show y≤18560 by omega)
+ have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -8 by omega)
+ have low:=Int.cast_le (R:=ℚ).mpr (show 64<=y by omega)
+ have high:=Int.cast_le (R:=ℚ).mpr (show y<=18560 by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr uhy
  push_cast at cash ds low fee high
  right;left;refine ⟨?_,?_⟩
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75F1057 0 (Q75F1057good (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75F1057 0 (Q75F1057good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75F1057] at pay
   have cv76:=Int.cast_le (R:=ℚ).mpr pay
-  have dh76:=Int.cast_le (R:=ℚ).mpr (show d≤ -8 by omega)
+  have dh76:=Int.cast_le (R:=ℚ).mpr (show d<= -8 by omega)
   push_cast at cv76 dh76
   linarith only[ii,iv,ik,ir,ie,ig,ic,cv76,dh76,bcap,yd,refund,fee]
  refine ⟨?_,?_⟩
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E1150 105 (Q75E1150good (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E1150 105 (Q75E1150good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75E1150] at pay
   have cv75:=Int.cast_le (R:=ℚ).mpr pay
-  have dh75:=Int.cast_le (R:=ℚ).mpr (show d≤ -8 by omega)
+  have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -8 by omega)
   push_cast at cv75 dh75
   linarith only[ii,iv,ik,ir,ie,ig,ic,cv75,dh75,bcap,fee,yd,refund]
  refine ⟨ext74,?_⟩;refine ⟨by linarith only[low,yd],by linarith only[high,yd],?_,?_,?_,?_,?_⟩
  linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uxp (uBUT (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uxp (uBUT (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uxp] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -8 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 64≤y by omega)
-  have high:=Int.cast_le (R:=ℚ).mpr (show y≤18560 by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -8 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 64<=y by omega)
+  have high:=Int.cast_le (R:=ℚ).mpr (show y<=18560 by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr uhy
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvF (uApZ (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvF (uApZ (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uvF] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -8 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 64≤y by omega)
-  have high:=Int.cast_le (R:=ℚ).mpr (show y≤18560 by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -8 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 64<=y by omega)
+  have high:=Int.cast_le (R:=ℚ).mpr (show y<=18560 by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr uhy
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uxo (uBUS (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uxo (uBUS (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uxo] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -8 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 64≤y by omega)
-  have high:=Int.cast_le (R:=ℚ).mpr (show y≤18560 by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -8 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 64<=y by omega)
+  have high:=Int.cast_le (R:=ℚ).mpr (show y<=18560 by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr uhy
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvG (uApa (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvG (uApa (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uvG] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -8 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 64≤y by omega)
-  have high:=Int.cast_le (R:=ℚ).mpr (show y≤18560 by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -8 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 64<=y by omega)
+  have high:=Int.cast_le (R:=ℚ).mpr (show y<=18560 by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr uhy
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
-
-theorem uB8r {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=32 ∧ 18624≤y)):up6 x db dp fund:=by
+theorem uB8r {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=32 /\ 18624<=y)):up6 x db dp fund τ:=by
  have ext74:=uCCb ac row
  have hh₀:=ac.hh
  have ht:=ac.ht
@@ -4772,49 +4940,48 @@ theorem uB8r {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
  simp only[EdgeRate70.due,uyK] at pay
  have cash:=Int.cast_le (R:=ℚ).mpr pay
- have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -8 by omega)
- have low:=Int.cast_le (R:=ℚ).mpr (show 18624≤y by omega)
+ have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -8 by omega)
+ have low:=Int.cast_le (R:=ℚ).mpr (show 18624<=y by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr mass
  push_cast at cash ds low fee
  right;right;left;refine ⟨?_,?_⟩
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75F1095 0 (Q75F1095good (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75F1095 0 (Q75F1095good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75F1095] at pay
   have cv76:=Int.cast_le (R:=ℚ).mpr pay
-  have dh76:=Int.cast_le (R:=ℚ).mpr (show d≤ -8 by omega)
+  have dh76:=Int.cast_le (R:=ℚ).mpr (show d<= -8 by omega)
   push_cast at cv76 dh76
   linarith only[ii,iv,ik,ir,ie,ig,ic,cv76,dh76,bcap,yd,refund,fee]
  refine ⟨?_,?_⟩
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E1188 17740 (Q75E1188good (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E1188 17740 (Q75E1188good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75E1188] at pay
   have cv75:=Int.cast_le (R:=ℚ).mpr pay
-  have dh75:=Int.cast_le (R:=ℚ).mpr (show d≤ -8 by omega)
+  have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -8 by omega)
   push_cast at cv75 dh75
   linarith only[ii,iv,ik,ir,ie,ig,ic,cv75,dh75,bcap,fee,yd,refund]
  refine ⟨ext74,?_⟩;refine ⟨by linarith only[low,yd],?_,?_,?_⟩
  linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvF (uApZ (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvF (uApZ (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uvF] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -8 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 18624≤y by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -8 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 18624<=y by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr mass
   push_cast at cash ds low fee
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvG (uApa (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvG (uApa (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uvG] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -8 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 18624≤y by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -8 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 18624<=y by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr mass
   push_cast at cash ds low fee
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
-
-theorem uB8s {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64 ∧ y≤2560)):up6 x db dp fund:=by
+theorem uB8s {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64 /\ y<=2560)):up6 x db dp fund τ:=by
  have hh₀:=ac.hh
  have ht:=ac.ht
  have mass:=ac.mass
@@ -4824,56 +4991,211 @@ theorem uB8s {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
  simp only[EdgeRate70.due,uyL] at pay
  have cash:=Int.cast_le (R:=ℚ).mpr pay
- have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
- have low:=Int.cast_le (R:=ℚ).mpr (show 128≤y by omega)
- have high:=Int.cast_le (R:=ℚ).mpr (show y≤2560 by omega)
+ have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
+ have low:=Int.cast_le (R:=ℚ).mpr (show 128<=y by omega)
+ have high:=Int.cast_le (R:=ℚ).mpr (show y<=2560 by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr mass
  push_cast at cash ds low fee high
  right;right;right;left;refine ⟨?_,?_⟩
- ·have sharper:=ac.extra75 (by omega)
-  have tip:=Int.cast_le (R:=ℚ).mpr (show 20*m≤40+11*y by omega)
+ .have sharper:=ac.extra75 (by omega)
+  have tip:=Int.cast_le (R:=ℚ).mpr (show 20*m<=40+11*y by omega)
   push_cast at tip
   obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E1089 0 (Q75E1089good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75E1089] at pay
   have cv75:=Int.cast_le (R:=ℚ).mpr pay
-  have dh75:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
+  have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
   push_cast at cv75 dh75
   linarith only[ii,iv,ik,ir,ie,ig,ic,cv75,dh75,bcap,fee,yd,refund,tip]
  refine ⟨by linarith only[low,yd],by linarith only[high,yd],?_,?_,?_⟩
  linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due ur1 (uAR5 (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due ur1 (uAR5 (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,ur1] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 128≤y by omega)
-  have high:=Int.cast_le (R:=ℚ).mpr (show y≤2560 by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 128<=y by omega)
+  have high:=Int.cast_le (R:=ℚ).mpr (show y<=2560 by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr mass
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due ur2 (uAR6 (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due ur2 (uAR6 (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,ur2] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 128≤y by omega)
-  have high:=Int.cast_le (R:=ℚ).mpr (show y≤2560 by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 128<=y by omega)
+  have high:=Int.cast_le (R:=ℚ).mpr (show y<=2560 by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr mass
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
-
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsTEdgePart0x70
-
 section ProofsTEdgePart3x70
 set_option maxHeartbeats 3700000
 set_option maxRecDepth 7600
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open ucl
-
-theorem uB8m {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=512 ∧ 1024≤y ∧ y≤3072 ∧ 8*m≤y-1016)):up6 x db dp fund:=by
+set_option maxHeartbeats 5300000
+section
+def edgeRate9x1079 : EdgeRate70 :=⟨8,932,-927,-566,542,-1813,378,1959,289,90⟩
+variable {i v k r e w g a c x D h fund:ℤ}
+private theorem edgeRate9x1079c0 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (height:h=128) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x1079.value i v k r e g c x D+17*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
+ have hg:¬0<g:=by clear * - t13 height; omega
+ suffices answer:0<=8*k+932*r-927*e-566*g+542*i-1813*v+378*D+289*c+90*x+17*fund by
+  simp only[EdgeRate70.value,edgeRate9x1079,if_neg hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(8*k+932*r-927*e-566*g+542*i-1813*v+378*D+289*c+90*x+17*fund):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (0:ℤ)
+ .linarith only[t12,t4,t5,zz0]
+ .obtain zz1|zz1:=lt_or_ge ((r-e)/2) (1:ℤ)
+  .obtain t16|t16:=t16
+   .obtain t15|t15:=t15
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t15,t16,t22,t5,t7,t9,zz0]
+     .linarith only[height,t1,t12,t15,t2,t22,t4,t6,zz1]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t15,t16,t20,t5,t7,t9,zz0]
+      .linarith only[height,t1,t12,t15,t2,t20,t4,t6,zz1]
+      .linarith only[bad,floor,height,t10,t11,t12,t13,t14,t16,t2,t20,t4,t9,zz0]
+      .linarith only[bad,floor,height,t11,t12,t13,t14,t16,t2,t20,t22,t4,t9,zz0]
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t3,t6,t9,zz0]
+     .linarith only[height,t12,t15,t22,t4,zz1]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,floor,height,pos,t0,t10,t12,t13,t16,t20,t22,t3,t5,t7,t9,zz0]
+      .linarith only[height,t12,t15,t20,t4,zz1]
+      .linarith only[bad,floor,height,t10,t11,t12,t13,t14,t16,t2,t20,t4,t9,zz0]
+      .linarith only[bad,floor,height,t11,t12,t13,t14,t16,t2,t20,t22,t4,t9,zz0]
+   .linarith only[t12,t16,t4,zz1]
+  .obtain t15|t15:=t15
+   .obtain t22|t22|t22:=t22
+    .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t3,t6,t9,zz1]
+    .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t22,t4,t6,t9]
+    .obtain t20|t20|t20|t20:=t20
+     .linarith only[bad,height,pos,t0,t10,t12,t13,t14,t2,t20,t22,t3,t9,zz1]
+     .linarith only[height,t20,t22]
+     .linarith only[bad,floor,height,t0,t10,t11,t12,t13,t14,t2,t20,t4,t9,zz1]
+     .linarith only[bad,floor,height,t0,t11,t12,t13,t14,t2,t20,t22,t4,t9,zz1]
+   .obtain t22|t22|t22:=t22
+    .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t3,t6,t9,zz1]
+    .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t22,t4,t7,t9]
+    .obtain t20|t20|t20|t20:=t20
+     .linarith only[bad,floor,height,t0,t10,t12,t13,t2,t20,t22,t3,t7,t9,zz1]
+     .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t20,t4,t7,t9]
+     .linarith only[bad,floor,height,t0,t10,t11,t12,t13,t14,t2,t20,t4,t9,zz1]
+     .linarith only[bad,floor,height,t0,t11,t12,t13,t14,t2,t20,t22,t4,t9,zz1]
+private theorem edgeRate9x1079c1 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase170 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (height:h=128) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x1079.value i v k r e g c x D+17*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:0<=8*k+932*r-927*e-566*g+542*i-1813*v+378*D+1959*e+289*c+90*x+17*fund by
+  simp only[EdgeRate70.value,edgeRate9x1079,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(8*k+932*r-927*e-566*g+542*i-1813*v+378*D+1959*e+289*c+90*x+17*fund):=by clear * - hn;omega
+ linarith only[bad,height,pos,t0,t10,t11,t13,t2,t24,t3,t6,t9]
+private theorem edgeRate9x1079c2 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase270 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (height:h=128) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x1079.value i v k r e g c x D+17*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:0<=8*k+932*r-927*e-566*g+542*i-1813*v+378*D+1959*e+289*c+90*x+17*fund by
+  simp only[EdgeRate70.value,edgeRate9x1079,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(8*k+932*r-927*e-566*g+542*i-1813*v+378*D+1959*e+289*c+90*x+17*fund):=by clear * - hn;omega
+ obtain t17|t17|t17:=t17
+ .linarith only[bad,height,pos,t0,t10,t14,t16,t17,t2,t24,t25,t5,t7]
+ .obtain t15|t15:=t15
+  .linarith only[height,t15,t17]
+  .obtain t30|t30|t30|t30:=t30
+   .linarith only[height,t17,t30]
+   .obtain t27|t27:=t27
+    .linarith only[bad,height,pos,t0,t10,t14,t17,t24,t27,t30,t5,t7,t9]
+    .linarith only[bad,height,pos,t0,t10,t14,t17,t2,t24,t27,t30,t7,t9]
+   .linarith only[bad,height,pos,t0,t10,t13,t14,t2,t24,t25,t30,t7,t8,t9]
+   .linarith only[bad,height,pos,t0,t10,t13,t14,t2,t24,t25,t30,t7,t9]
+ .linarith only[bad,height,pos,t0,t10,t13,t14,t17,t2,t24,t25,t5,t7]
+private theorem edgeRate9x1079c3 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase370 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (height:h=128) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x1079.value i v k r e g c x D+17*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:0<=8*k+932*r-927*e-566*g+542*i-1813*v+378*D+1959*e+289*c+90*x+17*fund by
+  simp only[EdgeRate70.value,edgeRate9x1079,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(8*k+932*r-927*e-566*g+542*i-1813*v+378*D+1959*e+289*c+90*x+17*fund):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (180:ℤ)
+ .obtain zz1|zz1:=lt_or_ge e (1:ℤ)
+  .obtain t18|t18|t18|t18:=t18
+   .linarith only[gi,height,t1,t12,t18,t24,t25,t8,zz0,zz1]
+   .linarith only[bad,floor,height,t1,t10,t13,t18,t2,t24,t25,t3,t7,t8,t9]
+   .linarith only[gi,height,t1,t12,t13,t18,t24,t7,t8,zz0,zz1]
+   .linarith only[bad,floor,height,t1,t10,t11,t18,t2,t24,t25,t3,t7,t8,t9]
+  .obtain zz2|zz2:=lt_or_ge ((r-e)/2) (179:ℤ)
+   .obtain t18|t18|t18|t18:=t18
+    .linarith only[height,t1,t12,t18,t2,t24,t25,t4,t8,zz2]
+    .linarith only[bad,floor,height,pos,t0,t10,t13,t18,t2,t24,t25,t7,t8,t9,zz1]
+    .linarith only[height,t1,t12,t13,t18,t2,t24,t4,t7,t8,zz2]
+    .linarith only[bad,floor,height,t1,t10,t11,t18,t2,t24,t25,t7,t8,t9,zz1]
+   .obtain zz3|zz3:=lt_or_ge i (1:ℤ)
+    .obtain t15|t15:=t15
+     .linarith only[height,t1,t12,t15,t24,t25,t4,t8,zz0,zz3]
+     .obtain t27|t27:=t27
+      .linarith only[bad,height,pos,t0,t10,t11,t12,t15,t16,t24,t27,t7,t8,zz1,zz2]
+      .obtain t18|t18|t18|t18:=t18
+       .linarith only[bad,floor,height,t0,t10,t11,t16,t18,t2,t24,t25,t27,t6,zz1]
+       .linarith only[bad,height,pos,t0,t10,t12,t15,t16,t18,t2,t24,t27,t7,zz1,zz2]
+       .linarith only[bad,height,pos,t10,t11,t12,t13,t16,t18,t24,t27,t4,t7,zz0,zz3]
+       .linarith only[bad,floor,height,pos,t0,t10,t11,t12,t13,t15,t16,t18,t2,t24,t25,t27,t7,zz1,zz2]
+    .obtain t15|t15:=t15
+     .linarith only[height,t1,t12,t15,t2,t24,t25,t4,t8,zz0]
+     .linarith only[bad,height,pos,t10,t11,t12,t15,t16,t2,t24,t7,t8,zz1,zz2,zz3]
+ .obtain t15|t15:=t15
+  .linarith only[bad,height,pos,t0,t1,t10,t11,t14,t15,t16,t24,t25,t7,t8]
+  .linarith only[bad,height,pos,t0,t1,t10,t11,t12,t14,t15,t16,t24,t7,t8,zz0]
+theorem edgeRate9x1079good (height:h=128) : edgeRate9x1079.GoodG9 17 h:=by
+ refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
+ intro i v k r e w g a c x D facts act fund pos floor _cash9
+ rcases facts with ⟨base,cur|cur|cur|cur⟩
+ .exact edgeRate9x1079c0 base cur act height pos floor
+ .exact edgeRate9x1079c1 base cur act height pos floor
+ .exact edgeRate9x1079c2 base cur act height pos floor
+ .exact edgeRate9x1079c3 base cur act height pos floor
+end
+theorem extra9x1079 {x:ℕ->ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=512 /\ 1024<=y /\ y<=3072 /\ 8*m<=y-1016)):EdgeHyp9x1079 x db dp fund:=by
+ have heq:=row.1
+ have hh:=ac.hh
+ have yd:=ac.yd
+ have fee:=Int.cast_le (R:=ℚ).mpr (row.2.2.2)
+ obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,_,dn,bcap,refund,pay⟩:=
+    ac.dueG9 edgeRate9x1079 17 (edgeRate9x1079good (by omega))
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
+ simp only[EdgeRate70.due,edgeRate9x1079] at pay
+ have cap75:=Int.cast_le (R:=ℚ).mpr pay
+ have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -128 by omega)
+ push_cast at cap75 dh75 fee
+ unfold EdgeHyp9x1079
+ unfold yDegree at ie ic bcap yd ⊢
+ linarith only[ii,iv,ik,ir,ie,ig,ic,cap75,dh75,bcap,fee,yd,refund]
+theorem uB8m {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=512 /\ 1024<=y /\ y<=3072 /\ 8*m<=y-1016)):up6 x db dp fund τ:=by
+ have x9e1079:=extra9x1079 ac row
  have ext74:=uCCY ac row
  have hh₀:=ac.hh
  have ht:=ac.ht
@@ -4884,81 +5206,274 @@ theorem uB8m {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
  simp only[EdgeRate70.due,uyG] at pay
  have cash:=Int.cast_le (R:=ℚ).mpr pay
- have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -128 by omega)
- have low:=Int.cast_le (R:=ℚ).mpr (show 1024≤y by omega)
- have high:=Int.cast_le (R:=ℚ).mpr (show y≤3072 by omega)
+ have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -128 by omega)
+ have low:=Int.cast_le (R:=ℚ).mpr (show 1024<=y by omega)
+ have high:=Int.cast_le (R:=ℚ).mpr (show y<=3072 by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr uhy
  push_cast at cash ds low fee high
- right;right;right;right;right;right;right;right;right;right;right;right;left;refine ⟨?_,?_⟩
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75F878 1378 (Q75F878good (by omega))
+ right;right;right;right;right;right;right;right;right;right;right;right;left;refine ⟨x9e1079,?_,?_⟩
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75F878 1378 (Q75F878good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75F878] at pay
   have cv76:=Int.cast_le (R:=ℚ).mpr pay
-  have dh76:=Int.cast_le (R:=ℚ).mpr (show d≤ -128 by omega)
+  have dh76:=Int.cast_le (R:=ℚ).mpr (show d<= -128 by omega)
   push_cast at cv76 dh76
   linarith only[ii,iv,ik,ir,ie,ig,ic,cv76,dh76,bcap,yd,refund,fee]
  refine ⟨?_,?_⟩
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E850 138 (Q75E850good (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E850 138 (Q75E850good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75E850] at pay
   have cv75:=Int.cast_le (R:=ℚ).mpr pay
-  have dh75:=Int.cast_le (R:=ℚ).mpr (show d≤ -128 by omega)
+  have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -128 by omega)
   push_cast at cv75 dh75
   linarith only[ii,iv,ik,ir,ie,ig,ic,cv75,dh75,bcap,fee,yd,refund]
  refine ⟨ext74,?_⟩;refine ⟨?_, ?_⟩
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 ux9 1 (uB8I (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,ux9] at pay
   have cap73:=Int.cast_le (R:=ℚ).mpr pay
-  have dh73:=Int.cast_le (R:=ℚ).mpr (show d≤ -128 by omega)
+  have dh73:=Int.cast_le (R:=ℚ).mpr (show d<= -128 by omega)
   push_cast at cap73 dh73
   unfold yDegree at ie ic bcap yd ⊢
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap73,dh73,bcap,fee,yd,refund]
  refine ⟨⟨by linarith only[low,yd],by linarith only[high,yd],?_,?_,?_,?_⟩,?_⟩
  linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvD (uApX (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvD (uApX (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uvD] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -128 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 1024≤y by omega)
-  have high:=Int.cast_le (R:=ℚ).mpr (show y≤3072 by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -128 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 1024<=y by omega)
+  have high:=Int.cast_le (R:=ℚ).mpr (show y<=3072 by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr uhy
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uxj (uBUN (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uxj (uBUN (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uxj] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -128 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 1024≤y by omega)
-  have high:=Int.cast_le (R:=ℚ).mpr (show y≤3072 by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -128 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 1024<=y by omega)
+  have high:=Int.cast_le (R:=ℚ).mpr (show y<=3072 by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr uhy
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvE (uApY (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvE (uApY (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uvE] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -128 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 1024≤y by omega)
-  have high:=Int.cast_le (R:=ℚ).mpr (show y≤3072 by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -128 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 1024<=y by omega)
+  have high:=Int.cast_le (R:=ℚ).mpr (show y<=3072 by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr uhy
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 uyT 1 (uB9j (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uyT] at pay
   have cap72:=Int.cast_le (R:=ℚ).mpr pay
-  have dh72:=Int.cast_le (R:=ℚ).mpr (show d≤ -128 by omega)
+  have dh72:=Int.cast_le (R:=ℚ).mpr (show d<= -128 by omega)
   push_cast at cap72 dh72
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap72,dh72,bcap,fee,yd,refund]
-
-
-theorem uB8n {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=512 ∧ 4096≤y)):up6 x db dp fund:=by
+set_option maxHeartbeats 7300000
+section
+def edgeRate9x1119 : EdgeRate70 :=⟨0,911,-905,-546,793,-1772,364,0,273,33⟩
+variable {i v k r e w g a c x D h fund:ℤ}
+private theorem edgeRate9x1119c0 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=128) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x1119.value i v k r e g c x D+12*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
+ have hg:¬0<g:=by clear * - t13 height; omega
+ have zero9:=cash9 (by clear * - t13;omega)
+ suffices answer:0<=911*r-905*e-546*g+793*i-1772*v+364*D+273*c+33*x+12*fund by
+  simp only[EdgeRate70.value,edgeRate9x1119,if_neg hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(911*r-905*e-546*g+793*i-1772*v+364*D+273*c+33*x+12*fund):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (0:ℤ)
+ .linarith only[t12,t4,t5,zz0]
+ .obtain zz1|zz1:=lt_or_ge ((r-e)/2) (1:ℤ)
+  .obtain t16|t16:=t16
+   .obtain t15|t15:=t15
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t5,t9,zz0]
+     .linarith only[height,t1,t12,t15,t2,t22,t4,t6,zz1]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t5,t9,zz0]
+      .linarith only[height,t20,t22]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t16,t20,t4,t9,zero9,zz0]
+      .linarith only[bad,height,t0,t11,t12,t13,t14,t16,t20,t22,t4,t9,zero9,zz0]
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t5,t9,zz0]
+     .linarith only[height,t12,t15,t22,t4,zz1]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t5,t9,zz0]
+      .linarith only[height,t20,t22]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t16,t20,t4,t9,zero9,zz0]
+      .linarith only[bad,height,t0,t11,t12,t13,t14,t16,t20,t22,t4,t9,zero9,zz0]
+   .linarith only[t12,t16,t4,zz1]
+  .obtain t16|t16:=t16
+   .obtain t15|t15:=t15
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t3,t9,zz1]
+     .linarith only[bad,floor,height,t10,t11,t13,t15,t16,t2,t22,t4,t6,t9]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t3,t9,zz1]
+      .linarith only[bad,floor,height,t10,t11,t13,t15,t16,t2,t20,t4,t6,t9]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t16,t20,t4,t9,zero9,zz1]
+      .linarith only[bad,height,t0,t11,t12,t13,t14,t16,t20,t22,t4,t9,zero9,zz1]
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t3,t9,zz1]
+     .linarith only[bad,height,t0,t10,t11,t13,t15,t16,t22,t4,t6,t9,zero9]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t3,t9,zz1]
+      .linarith only[bad,floor,height,t0,t10,t11,t12,t13,t2,t20,t22,t3,t4,t7,t9,zz1]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t16,t20,t4,t9,zero9,zz1]
+      .linarith only[bad,height,t0,t11,t12,t13,t14,t16,t20,t22,t4,t9,zero9,zz1]
+   .obtain t15|t15:=t15
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t16,t2,t22,t9,zz1]
+     .linarith only[bad,floor,height,pos,t10,t11,t13,t15,t2,t22,t4,t6,t7,t9]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t2,t20,t9,zz1]
+      .linarith only[bad,floor,height,t0,t10,t11,t12,t13,t2,t20,t22,t3,t4,t7,t9,zz1]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t16,t2,t20,t4,t9,zero9,zz1]
+      .linarith only[bad,height,t0,t11,t12,t13,t16,t2,t20,t22,t4,t9,zero9,zz1]
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t16,t2,t22,t9,zz1]
+     .linarith only[bad,height,t0,t10,t11,t13,t15,t2,t22,t4,t6,t9,zero9]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t2,t20,t9,zz1]
+      .linarith only[bad,floor,height,t0,t10,t11,t12,t13,t2,t20,t22,t3,t4,t7,t9,zz1]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t16,t2,t20,t4,t9,zero9,zz1]
+      .linarith only[bad,height,t0,t11,t12,t13,t16,t2,t20,t22,t4,t9,zero9,zz1]
+private theorem edgeRate9x1119c1 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase170 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=128) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x1119.value i v k r e g c x D+12*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:0<=911*r-905*e-546*g+793*i-1772*v+364*D+273*c+33*x+12*fund by
+  simp only[EdgeRate70.value,edgeRate9x1119,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(911*r-905*e-546*g+793*i-1772*v+364*D+273*c+33*x+12*fund):=by clear * - hn;omega
+ linarith only[bad,height,pos,t0,t10,t11,t13,t2,t24,t4,t9]
+private theorem edgeRate9x1119c2 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase270 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=128) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x1119.value i v k r e g c x D+12*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:0<=911*r-905*e-546*g+793*i-1772*v+364*D+273*c+33*x+12*fund by
+  simp only[EdgeRate70.value,edgeRate9x1119,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(911*r-905*e-546*g+793*i-1772*v+364*D+273*c+33*x+12*fund):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (0:ℤ)
+ .linarith only[t12,t4,t5,zz0]
+ .obtain zz1|zz1:=lt_or_ge ((r-e)/2) (1:ℤ)
+  .obtain t26|t26:=t26
+   .obtain t27|t27:=t27
+    .obtain t17|t17|t17:=t17
+     .linarith only[bad,pos,t0,t10,t12,t16,t17,t26,t27,t3,zz0]
+     .obtain t30|t30|t30|t30:=t30
+      .linarith only[height,t17,t30]
+      .linarith only[bad,pos,t0,t10,t12,t16,t17,t27,t3,t30,zz0]
+      .linarith only[height,t1,t12,t13,t2,t24,t30,t4,t7,t8,zz1]
+      .linarith only[height,t1,t12,t13,t2,t30,t4,zz1]
+     .linarith only[bad,height,pos,t0,t10,t12,t13,t17,t26,t27,t3,zz0]
+    .linarith only[t12,t27,t4,zz1]
+   .linarith only[height,t1,t12,t2,t26,t4,zz1]
+  .obtain t26|t26:=t26
+   .obtain t17|t17|t17:=t17
+    .linarith only[bad,pos,t0,t10,t12,t14,t16,t17,t2,t26,zz1]
+    .obtain t30|t30|t30|t30:=t30
+     .linarith only[height,t17,t30]
+     .linarith only[bad,pos,t0,t1,t10,t12,t14,t17,t2,t30,t9,zz1]
+     .linarith only[bad,height,pos,t0,t10,t13,t2,t24,t28,t30,t4,t7,t8,t9]
+     .linarith only[bad,height,pos,t0,t10,t13,t2,t26,t30,t4,t9]
+    .linarith only[bad,height,pos,t0,t10,t12,t13,t14,t17,t2,t26,zz1]
+   .obtain t30|t30|t30|t30:=t30
+    .linarith only[bad,height,pos,t0,t10,t16,t2,t25,t26,t30,t4]
+    .linarith only[bad,height,pos,t0,t10,t16,t2,t25,t26,t30,t4]
+    .linarith only[bad,height,pos,t0,t10,t13,t2,t24,t28,t30,t4,t7,t8,t9]
+    .linarith only[bad,height,pos,t0,t10,t13,t2,t25,t30,t4,t9]
+private theorem edgeRate9x1119c3 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase370 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=128) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x1119.value i v k r e g c x D+12*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:0<=911*r-905*e-546*g+793*i-1772*v+364*D+273*c+33*x+12*fund by
+  simp only[EdgeRate70.value,edgeRate9x1119,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(911*r-905*e-546*g+793*i-1772*v+364*D+273*c+33*x+12*fund):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (179:ℤ)
+ .obtain t18|t18|t18|t18:=t18
+  .linarith only[height,t1,t12,t18,t2,t24,t25,t4,t8,zz0]
+  .linarith only[bad,floor,height,t0,t10,t13,t18,t2,t24,t25,t4,t7,t8,t9]
+  .linarith only[height,t1,t12,t13,t18,t2,t24,t4,t7,t8,zz0]
+  .linarith only[bad,floor,height,t0,t10,t11,t18,t2,t24,t25,t4,t7,t8,t9]
+ .obtain zz1|zz1:=lt_or_ge e (1:ℤ)
+  .obtain t18|t18|t18|t18:=t18
+   .linarith only[bad,floor,height,t0,t10,t11,t14,t16,t18,t24,t25,t6,t8,zz1]
+   .linarith only[bad,height,pos,t0,t10,t13,t14,t18,t24,t25,t4,t8,t9,zz1]
+   .linarith only[bad,height,pos,t0,t10,t11,t13,t14,t18,t24,t7,t8,t9,zz1]
+   .linarith only[bad,floor,height,t0,t10,t11,t12,t14,t16,t18,t24,t25,t8,zz0,zz1]
+  .obtain zz2|zz2:=lt_or_ge i (1:ℤ)
+   .obtain zz3|zz3:=lt_or_ge ((r-e)/2) (180:ℤ)
+    .obtain t15|t15:=t15
+     .linarith only[height,t1,t12,t15,t24,t25,t4,t8,zz2,zz3]
+     .obtain t27|t27:=t27
+      .linarith only[bad,height,pos,t0,t10,t11,t12,t15,t16,t27,zz0,zz1]
+      .obtain t18|t18|t18|t18:=t18
+       .linarith only[height,t15,t18]
+       .linarith only[bad,height,pos,t0,t10,t12,t15,t16,t18,t2,zz0,zz1]
+       .linarith only[bad,height,pos,t10,t11,t12,t13,t16,t18,t24,t27,t4,t7,zz2,zz3]
+       .linarith only[bad,floor,height,t0,t10,t11,t13,t16,t18,t2,t24,t25,t27,t4]
+    .obtain t15|t15:=t15
+     .linarith only[bad,height,pos,t0,t10,t11,t15,t16,t2,t24,t25,t4,t8]
+     .linarith only[bad,height,pos,t0,t10,t11,t12,t15,t16,t2,zz1,zz3]
+   .obtain t15|t15:=t15
+    .linarith only[bad,floor,height,t10,t11,t15,t16,t2,t24,t25,t4,t6,t8,zz2]
+    .linarith only[bad,height,pos,t10,t11,t12,t15,t2,t9,zz0,zz1,zz2]
+theorem edgeRate9x1119good (height:h=128) : edgeRate9x1119.GoodG9 12 h:=by
+ refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
+ intro i v k r e w g a c x D facts act fund pos floor cash9
+ rcases facts with ⟨base,cur|cur|cur|cur⟩
+ .exact edgeRate9x1119c0 base cur act cash9 height pos floor
+ .exact edgeRate9x1119c1 base cur act cash9 height pos floor
+ .exact edgeRate9x1119c2 base cur act cash9 height pos floor
+ .exact edgeRate9x1119c3 base cur act cash9 height pos floor
+end
+theorem extra9x1119 {x:ℕ->ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=512 /\ 4096<=y)):EdgeHyp9x1119 x db dp fund:=by
+ have heq:=row.1
+ have hh:=ac.hh
+ have yd:=ac.yd
+ have fee:=Int.cast_le (R:=ℚ).mpr (ac.mass)
+ obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,charge9,dn,bcap,refund,pay⟩:=
+    ac.dueG9 edgeRate9x1119 12 (edgeRate9x1119good (by omega))
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
+ simp only[EdgeRate70.due,edgeRate9x1119] at pay
+ have cap75:=Int.cast_le (R:=ℚ).mpr pay
+ have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -128 by omega)
+ push_cast at cap75 dh75 fee
+ unfold EdgeHyp9x1119
+ have hq: (h:ℚ)=128:=by exact_mod_cast (show h=128 by omega)
+ unfold yDegree at ie ic charge9 bcap yd ⊢
+ linarith only[ii,iv,ik,ir,ie,ig,ic,cap75,dh75,bcap,fee,yd,refund,charge9,hq]
+theorem uB8n {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=512 /\ 4096<=y)):up6 x db dp fund τ:=by
+ have x9e1119:=extra9x1119 ac row
  have ext74:=uCCZ ac row
  have hh₀:=ac.hh
  have ht:=ac.ht
@@ -4969,50 +5484,208 @@ theorem uB8n {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
  simp only[EdgeRate70.due,uyH] at pay
  have cash:=Int.cast_le (R:=ℚ).mpr pay
- have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -128 by omega)
- have low:=Int.cast_le (R:=ℚ).mpr (show 4096≤y by omega)
+ have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -128 by omega)
+ have low:=Int.cast_le (R:=ℚ).mpr (show 4096<=y by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr mass
  push_cast at cash ds low fee
- right;right;right;right;right;right;right;right;right;right;right;right;right;left;refine ⟨?_,?_⟩
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E887 13826 (Q75E887good (by omega))
+ right;right;right;right;right;right;right;right;right;right;right;right;right;left;refine ⟨x9e1119,?_,?_⟩
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E887 13826 (Q75E887good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75E887] at pay
   have cv75:=Int.cast_le (R:=ℚ).mpr pay
-  have dh75:=Int.cast_le (R:=ℚ).mpr (show d≤ -128 by omega)
+  have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -128 by omega)
   push_cast at cv75 dh75
   linarith only[ii,iv,ik,ir,ie,ig,ic,cv75,dh75,bcap,fee,yd,refund]
  refine ⟨ext74,?_⟩;refine ⟨⟨by linarith only[low,yd],?_,?_,?_⟩,?_⟩
  linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvD (uApX (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvD (uApX (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uvD] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -128 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 4096≤y by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -128 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 4096<=y by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr mass
   push_cast at cash ds low fee
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvE (uApY (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvE (uApY (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uvE] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -128 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 4096≤y by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -128 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 4096<=y by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr mass
   push_cast at cash ds low fee
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 uyU 2 (uB9o (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uyU] at pay
   have cap72:=Int.cast_le (R:=ℚ).mpr pay
-  have dh72:=Int.cast_le (R:=ℚ).mpr (show d≤ -128 by omega)
+  have dh72:=Int.cast_le (R:=ℚ).mpr (show d<= -128 by omega)
   push_cast at cap72 dh72
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap72,dh72,bcap,fee,yd,refund]
-
-
-theorem uB8o {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=1024 ∧ 2048≤y ∧ y≤2048 ∧ 1*m≤1+0*y)):up6 x db dp fund:=by
+set_option maxHeartbeats 7200000
+section
+def edgeRate9x1160 : EdgeRate70 :=⟨0,599,-599,-360,532,-1198,240,1196,180,21⟩
+variable {i v k r e w g a c x D h fund:ℤ}
+private theorem edgeRate9x1160c0 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=256) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x1160.value i v k r e g c x D+8*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
+ have hg:¬0<g:=by clear * - t13 height; omega
+ have zero9:=cash9 (by clear * - t13;omega)
+ suffices answer:0<=599*r-599*e-360*g+532*i-1198*v+240*D+180*c+21*x+8*fund by
+  simp only[EdgeRate70.value,edgeRate9x1160,if_neg hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(599*r-599*e-360*g+532*i-1198*v+240*D+180*c+21*x+8*fund):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (0:ℤ)
+ .linarith only[t12,t4,t5,zz0]
+ .obtain zz1|zz1:=lt_or_ge ((r-e)/2) (1:ℤ)
+  .obtain t16|t16:=t16
+   .obtain t15|t15:=t15
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t9,zz0]
+     .linarith only[height,t1,t12,t15,t2,t22,t4,t6,zz1]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t9,zz0]
+      .linarith only[height,t20,t22]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t16,t20,t4,t9,zero9,zz0]
+      .linarith only[bad,height,t0,t11,t12,t13,t14,t16,t20,t22,t4,t9,zero9,zz0]
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t9,zz0]
+     .linarith only[height,t12,t15,t22,t4,zz1]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t9,zz0]
+      .linarith only[height,t20,t22]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t16,t20,t4,t9,zero9,zz0]
+      .linarith only[bad,height,t0,t11,t12,t13,t14,t16,t20,t22,t4,t9,zero9,zz0]
+   .linarith only[t12,t16,t4,zz1]
+  .obtain t15|t15:=t15
+   .obtain t22|t22|t22:=t22
+    .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t9,zz1]
+    .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t22,t4,t6,t9]
+    .obtain t20|t20|t20|t20:=t20
+     .linarith only[bad,pos,t0,t10,t12,t13,t2,t20,t9,zz1]
+     .linarith only[bad,height,pos,t0,t10,t11,t12,t13,t2,t20,t22,t3,t4,t9,zz1]
+     .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t2,t20,t4,t9,zero9,zz1]
+     .linarith only[bad,height,t0,t11,t12,t13,t14,t2,t20,t22,t4,t9,zero9,zz1]
+   .obtain t22|t22|t22:=t22
+    .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t9,zz1]
+    .linarith only[bad,height,t0,t10,t11,t13,t15,t2,t22,t4,t6,t9,zero9]
+    .obtain t20|t20|t20|t20:=t20
+     .linarith only[bad,pos,t0,t10,t12,t13,t2,t20,t9,zz1]
+     .linarith only[bad,height,pos,t0,t10,t11,t12,t13,t2,t20,t22,t3,t4,t9,zz1]
+     .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t2,t20,t4,t9,zero9,zz1]
+     .linarith only[bad,height,t0,t11,t12,t13,t14,t2,t20,t22,t4,t9,zero9,zz1]
+private theorem edgeRate9x1160c1 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase170 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=256) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x1160.value i v k r e g c x D+8*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:0<=599*r-599*e-360*g+532*i-1198*v+240*D+1196*e+180*c+21*x+8*fund by
+  simp only[EdgeRate70.value,edgeRate9x1160,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(599*r-599*e-360*g+532*i-1198*v+240*D+1196*e+180*c+21*x+8*fund):=by clear * - hn;omega
+ linarith only[bad,height,pos,t0,t10,t11,t13,t2,t24,t3,t9]
+private theorem edgeRate9x1160c2 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase270 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=256) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x1160.value i v k r e g c x D+8*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:0<=599*r-599*e-360*g+532*i-1198*v+240*D+1196*e+180*c+21*x+8*fund by
+  simp only[EdgeRate70.value,edgeRate9x1160,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(599*r-599*e-360*g+532*i-1198*v+240*D+1196*e+180*c+21*x+8*fund):=by clear * - hn;omega
+ obtain t27|t27:=t27
+ .obtain t17|t17|t17:=t17
+  .linarith only[bad,gi,pos,t0,t10,t16,t17,t25,t27,t5]
+  .obtain t30|t30|t30|t30:=t30
+   .linarith only[height,t17,t30]
+   .linarith only[bad,pos,t0,t10,t14,t17,t27,t30,t5,t9]
+   .linarith only[bad,height,pos,t0,t10,t13,t14,t16,t2,t24,t28,t30,t7,t8]
+   .linarith only[bad,gi,height,pos,t0,t10,t13,t25,t27,t30,t9]
+  .linarith only[bad,height,pos,t0,t10,t13,t14,t17,t25,t27,t5]
+ .obtain t17|t17|t17:=t17
+  .linarith only[bad,pos,t0,t10,t14,t16,t17,t2,t25,t27]
+  .obtain t30|t30|t30|t30:=t30
+   .linarith only[height,t17,t30]
+   .linarith only[bad,pos,t0,t10,t14,t16,t17,t2,t27,t30]
+   .linarith only[bad,height,pos,t0,t10,t13,t14,t16,t2,t24,t28,t30,t7,t8]
+   .linarith only[bad,height,pos,t0,t10,t13,t14,t2,t25,t30,t9]
+  .linarith only[bad,height,pos,t0,t10,t13,t14,t17,t2,t25,t27]
+private theorem edgeRate9x1160c3 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase370 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=256) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x1160.value i v k r e g c x D+8*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:0<=599*r-599*e-360*g+532*i-1198*v+240*D+1196*e+180*c+21*x+8*fund by
+  simp only[EdgeRate70.value,edgeRate9x1160,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(599*r-599*e-360*g+532*i-1198*v+240*D+1196*e+180*c+21*x+8*fund):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (359:ℤ)
+ .obtain zz1|zz1:=lt_or_ge e (1:ℤ)
+  .obtain t18|t18|t18|t18:=t18
+   .linarith only[bad,height,pos,t0,t1,t10,t11,t14,t16,t18,t24,t25,t8]
+   .linarith only[bad,height,pos,t0,t10,t13,t16,t18,t2,t24,t25,t3,t8]
+   .linarith only[height,t1,t12,t13,t18,t2,t24,t7,t8,zz0,zz1]
+   .linarith only[bad,floor,height,t0,t1,t10,t11,t13,t14,t16,t18,t24,t25,t8]
+  .obtain zz2|zz2:=lt_or_ge ((r-e)/2) (358:ℤ)
+   .obtain t18|t18|t18|t18:=t18
+    .linarith only[bad,height,pos,t0,t1,t10,t11,t14,t16,t18,t24,t25,t8]
+    .linarith only[bad,height,pos,t0,t10,t13,t16,t18,t2,t24,t25,t8,zz1]
+    .linarith only[height,t1,t12,t13,t18,t2,t24,t4,t7,t8,zz2]
+    .linarith only[bad,floor,height,t0,t1,t10,t11,t13,t14,t16,t18,t24,t25,t8]
+   .obtain t15|t15:=t15
+    .linarith only[bad,height,pos,t0,t1,t10,t11,t14,t15,t16,t24,t25,t8]
+    .obtain t27|t27:=t27
+     .linarith only[bad,height,pos,t0,t10,t11,t12,t15,t16,t27,zz1,zz2]
+     .obtain t18|t18|t18|t18:=t18
+      .linarith only[bad,height,pos,t0,t1,t10,t11,t14,t16,t18,t24,t25,t8]
+      .linarith only[bad,height,pos,t0,t10,t12,t15,t16,t18,t2,zz1,zz2]
+      .linarith only[bad,height,pos,t10,t11,t12,t13,t16,t18,t2,t24,t27,t4,t7,zz0]
+      .linarith only[bad,floor,height,t0,t1,t10,t11,t13,t14,t16,t18,t24,t25,t8]
+ .obtain t15|t15:=t15
+  .linarith only[bad,height,pos,t0,t1,t10,t11,t14,t15,t16,t24,t25,t8]
+  .linarith only[bad,height,pos,t0,t10,t11,t12,t14,t15,t16,t2,zz0]
+theorem edgeRate9x1160good (height:h=256) : edgeRate9x1160.GoodG9 8 h:=by
+ refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
+ intro i v k r e w g a c x D facts act fund pos floor cash9
+ rcases facts with ⟨base,cur|cur|cur|cur⟩
+ .exact edgeRate9x1160c0 base cur act cash9 height pos floor
+ .exact edgeRate9x1160c1 base cur act cash9 height pos floor
+ .exact edgeRate9x1160c2 base cur act cash9 height pos floor
+ .exact edgeRate9x1160c3 base cur act cash9 height pos floor
+end
+theorem extra9x1160 {x:ℕ->ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=1024 /\ 2048<=y /\ y<=2048 /\ 1*m<=1+0*y)):EdgeHyp9x1160 x db dp fund:=by
+ have heq:=row.1
+ have hh:=ac.hh
+ have yd:=ac.yd
+ have fee:=Int.cast_le (R:=ℚ).mpr (row.2.2.2)
+ obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,_,dn,bcap,refund,pay⟩:=
+    ac.dueG9 edgeRate9x1160 8 (edgeRate9x1160good (by omega))
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
+ simp only[EdgeRate70.due,edgeRate9x1160] at pay
+ have cap75:=Int.cast_le (R:=ℚ).mpr pay
+ have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -256 by omega)
+ push_cast at cap75 dh75 fee
+ unfold EdgeHyp9x1160
+ unfold yDegree at ie ic bcap yd ⊢
+ linarith only[ii,iv,ik,ir,ie,ig,ic,cap75,dh75,bcap,fee,yd,refund]
+theorem uB8o {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=1024 /\ 2048<=y /\ y<=2048 /\ 1*m<=1+0*y)):up6 x db dp fund τ:=by
+ have x9e1160:=extra9x1160 ac row
  have ext74:=uCCa ac row
  have hh₀:=ac.hh
  have ht:=ac.ht
@@ -5023,59 +5696,318 @@ theorem uB8o {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
  simp only[EdgeRate70.due,uyI] at pay
  have cash:=Int.cast_le (R:=ℚ).mpr pay
- have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -256 by omega)
- have low:=Int.cast_le (R:=ℚ).mpr (show 2048≤y by omega)
- have high:=Int.cast_le (R:=ℚ).mpr (show y≤2048 by omega)
+ have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -256 by omega)
+ have low:=Int.cast_le (R:=ℚ).mpr (show 2048<=y by omega)
+ have high:=Int.cast_le (R:=ℚ).mpr (show y<=2048 by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr uhy
  push_cast at cash ds low fee high
- right;right;right;right;right;right;right;right;right;right;right;right;right;right;left;refine ⟨?_,?_⟩
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75F954 8394 (Q75F954good (by omega))
+ right;right;right;right;right;right;right;right;right;right;right;right;right;right;left;refine ⟨x9e1160,?_,?_⟩
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75F954 8394 (Q75F954good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75F954] at pay
   have cv76:=Int.cast_le (R:=ℚ).mpr pay
-  have dh76:=Int.cast_le (R:=ℚ).mpr (show d≤ -256 by omega)
+  have dh76:=Int.cast_le (R:=ℚ).mpr (show d<= -256 by omega)
   push_cast at cv76 dh76
   linarith only[ii,iv,ik,ir,ie,ig,ic,cv76,dh76,bcap,yd,refund,fee]
  refine ⟨?_,?_⟩
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E773 0 (Q75E773good (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E773 0 (Q75E773good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75E773] at pay
   have cv75:=Int.cast_le (R:=ℚ).mpr pay
-  have dh75:=Int.cast_le (R:=ℚ).mpr (show d≤ -256 by omega)
+  have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -256 by omega)
   push_cast at cv75 dh75
   linarith only[ii,iv,ik,ir,ie,ig,ic,cv75,dh75,bcap,fee,yd,refund]
  refine ⟨?_,?_⟩
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E924 138 (Q75E924good (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E924 138 (Q75E924good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75E924] at pay
   have cv75:=Int.cast_le (R:=ℚ).mpr pay
-  have dh75:=Int.cast_le (R:=ℚ).mpr (show d≤ -256 by omega)
+  have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -256 by omega)
   push_cast at cv75 dh75
   linarith only[ii,iv,ik,ir,ie,ig,ic,cv75,dh75,bcap,fee,yd,refund]
  refine ⟨ext74,?_⟩;refine ⟨⟨by linarith only[low,yd],by linarith only[high,yd],?_,?_⟩,?_⟩
  linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uxk (uBUO (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uxk (uBUO (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uxk] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -256 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 2048≤y by omega)
-  have high:=Int.cast_le (R:=ℚ).mpr (show y≤2048 by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -256 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 2048<=y by omega)
+  have high:=Int.cast_le (R:=ℚ).mpr (show y<=2048 by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr uhy
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 uyV 1 (uB9t (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uyV] at pay
   have cap72:=Int.cast_le (R:=ℚ).mpr pay
-  have dh72:=Int.cast_le (R:=ℚ).mpr (show d≤ -256 by omega)
+  have dh72:=Int.cast_le (R:=ℚ).mpr (show d<= -256 by omega)
   push_cast at cap72 dh72
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap72,dh72,bcap,fee,yd,refund]
-
-
-theorem uB8p {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(1024≤H ∧ 4096≤y)):up6 x db dp fund:=by
+set_option maxHeartbeats 7200000
+section
+def edgeRate9x1200 : EdgeRate70 :=⟨0,4425,-4425,-2652,3861,-8000,1768,0,1326,255⟩
+variable {i v k r e w g a c x D h fund:ℤ}
+private theorem edgeRate9x1200c0 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=256 \/ 512<=h) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x1200.value i v k r e g c x D+38*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
+ have hg:¬0<g:=by clear * - t13 height; omega
+ have zero9:=cash9 (by clear * - t13;omega)
+ suffices answer:0<=4425*r-4425*e-2652*g+3861*i-8000*v+1768*D+1326*c+255*x+38*fund by
+  simp only[EdgeRate70.value,edgeRate9x1200,if_neg hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(4425*r-4425*e-2652*g+3861*i-8000*v+1768*D+1326*c+255*x+38*fund):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (0:ℤ)
+ .linarith only[t12,t4,t5,zz0]
+ .obtain zz1|zz1:=lt_or_ge ((r-e)/2) (1:ℤ)
+  .obtain t16|t16:=t16
+   .obtain t15|t15:=t15
+    .obtain height|height:=height
+     .obtain t22|t22|t22:=t22
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t9,zz0]
+      .linarith only[height,t1,t12,t15,t2,t22,t4,t6,zz1]
+      .obtain t20|t20|t20|t20:=t20
+       .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t9,zz0]
+       .linarith only[height,t1,t12,t15,t2,t20,t4,t6,zz1]
+       .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t16,t20,t4,t9,zero9,zz0]
+       .linarith only[bad,height,t0,t11,t12,t13,t14,t16,t20,t22,t4,t9,zero9,zz0]
+     .obtain t22|t22|t22:=t22
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t9,zz0]
+      .linarith only[height,t1,t12,t15,t2,t22,t4,t6,zz1]
+      .obtain t20|t20|t20|t20:=t20
+       .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t9,zz0]
+       .linarith only[height,t1,t12,t15,t2,t20,t4,t6,zz1]
+       .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t16,t20,t4,t9,zero9,zz0]
+       .linarith only[bad,height,t0,t11,t12,t13,t14,t16,t20,t22,t4,t9,zero9,zz0]
+    .obtain height|height:=height
+     .obtain t22|t22|t22:=t22
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t9,zz0]
+      .linarith only[height,t12,t15,t22,t4,zz1]
+      .obtain t20|t20|t20|t20:=t20
+       .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t9,zz0]
+       .linarith only[height,t20,t22]
+       .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t16,t20,t4,t9,zero9,zz0]
+       .linarith only[bad,height,t0,t11,t12,t13,t14,t16,t20,t22,t4,t9,zero9,zz0]
+     .obtain t22|t22|t22:=t22
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t9,zz0]
+      .linarith only[height,t12,t15,t22,t4,zz1]
+      .obtain t20|t20|t20|t20:=t20
+       .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t9,zz0]
+       .linarith only[height,t20,t22]
+       .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t16,t20,t4,t9,zero9,zz0]
+       .linarith only[bad,height,t0,t11,t12,t13,t14,t16,t20,t22,t4,t9,zero9,zz0]
+   .linarith only[t12,t16,t4,zz1]
+  .obtain t15|t15:=t15
+   .obtain t16|t16:=t16
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,t0,t10,t12,t13,t15,t16,t22,t4,t6,t9,zero9,zz1]
+     .linarith only[bad,pos,t0,t10,t11,t12,t13,t15,t16,t22,t4,t6,t9,zz1]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,t0,t10,t11,t12,t13,t14,t16,t20,t22,t4,t9,zero9,zz1]
+      .linarith only[bad,t0,t10,t11,t12,t13,t14,t16,t20,t22,t4,t9,zero9,zz1]
+      .linarith only[bad,t0,t10,t11,t12,t13,t14,t16,t20,t22,t4,t9,zero9,zz1]
+      .linarith only[bad,t0,t10,t11,t12,t13,t14,t16,t20,t22,t4,t9,zero9,zz1]
+    .obtain height|height:=height
+     .obtain t22|t22|t22:=t22
+      .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t9,zz1]
+      .linarith only[bad,height,t0,t10,t11,t13,t15,t2,t22,t4,t6,t9,zero9]
+      .obtain t20|t20|t20|t20:=t20
+       .linarith only[bad,pos,t0,t10,t12,t13,t2,t20,t9,zz1]
+       .linarith only[bad,height,t0,t10,t11,t13,t15,t2,t20,t4,t6,t9,zero9]
+       .linarith only[bad,height,t0,t10,t11,t12,t13,t16,t2,t20,t4,t9,zero9,zz1]
+       .linarith only[bad,height,t0,t11,t12,t13,t16,t2,t20,t22,t4,t9,zero9,zz1]
+     .obtain t22|t22|t22:=t22
+      .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t9,zz1]
+      .linarith only[bad,height,t0,t10,t11,t13,t15,t2,t22,t4,t6,t9,zero9]
+      .obtain t20|t20|t20|t20:=t20
+       .linarith only[bad,pos,t0,t10,t12,t13,t2,t20,t9,zz1]
+       .linarith only[bad,height,t0,t10,t11,t13,t15,t2,t20,t4,t6,t9,zero9]
+       .linarith only[bad,height,t0,t10,t11,t12,t13,t16,t2,t20,t4,t9,zero9,zz1]
+       .linarith only[bad,height,t0,t11,t12,t13,t16,t2,t20,t22,t4,t9,zero9,zz1]
+   .obtain t16|t16:=t16
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t9,zz1]
+     .linarith only[bad,pos,t0,t10,t11,t12,t13,t15,t16,t22,t4,t9,zz1]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t2,t20,t9,zz1]
+      .linarith only[bad,t0,t10,t11,t12,t13,t16,t20,t22,t4,t7,t9,zero9,zz1]
+      .linarith only[bad,t0,t10,t11,t12,t13,t14,t16,t20,t22,t4,t9,zero9,zz1]
+      .linarith only[bad,t0,t10,t11,t12,t13,t14,t16,t20,t22,t4,t9,zero9,zz1]
+    .obtain height|height:=height
+     .obtain t22|t22|t22:=t22
+      .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t9,zz1]
+      .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t22,t4,t9]
+      .obtain t20|t20|t20|t20:=t20
+       .linarith only[bad,pos,t0,t10,t12,t13,t2,t20,t9,zz1]
+       .linarith only[height,t20,t22]
+       .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t2,t20,t4,t9,zero9,zz1]
+       .linarith only[bad,height,t0,t11,t12,t13,t16,t2,t20,t22,t4,t9,zero9,zz1]
+     .obtain t22|t22|t22:=t22
+      .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t9,zz1]
+      .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t22,t4,t9]
+      .obtain t20|t20|t20|t20:=t20
+       .linarith only[bad,pos,t0,t10,t12,t13,t2,t20,t9,zz1]
+       .linarith only[height,t20,t22]
+       .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t2,t20,t4,t9,zero9,zz1]
+       .linarith only[bad,height,t0,t11,t12,t13,t16,t2,t20,t22,t4,t9,zero9,zz1]
+private theorem edgeRate9x1200c1 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase170 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=256 \/ 512<=h) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x1200.value i v k r e g c x D+38*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:0<=4425*r-4425*e-2652*g+3861*i-8000*v+1768*D+1326*c+255*x+38*fund by
+  simp only[EdgeRate70.value,edgeRate9x1200,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(4425*r-4425*e-2652*g+3861*i-8000*v+1768*D+1326*c+255*x+38*fund):=by clear * - hn;omega
+ obtain height|height:=height
+ .linarith only[bad,height,pos,t0,t10,t11,t13,t2,t24,t4,t9]
+ .linarith only[bad,height,pos,t0,t10,t11,t13,t2,t24,t4,t9]
+private theorem edgeRate9x1200c2 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase270 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=256 \/ 512<=h) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x1200.value i v k r e g c x D+38*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:0<=4425*r-4425*e-2652*g+3861*i-8000*v+1768*D+1326*c+255*x+38*fund by
+  simp only[EdgeRate70.value,edgeRate9x1200,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(4425*r-4425*e-2652*g+3861*i-8000*v+1768*D+1326*c+255*x+38*fund):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (0:ℤ)
+ .linarith only[t12,t4,t5,zz0]
+ .obtain zz1|zz1:=lt_or_ge ((r-e)/2) (1:ℤ)
+  .obtain t27|t27:=t27
+   .obtain height|height:=height
+    .obtain t26|t26:=t26
+     .obtain t17|t17|t17:=t17
+      .linarith only[bad,pos,t0,t10,t12,t16,t17,t26,t27,zz0]
+      .obtain t30|t30|t30|t30:=t30
+       .linarith only[height,t17,t30]
+       .linarith only[bad,pos,t0,t10,t12,t17,t27,t30,t9,zz0]
+       .linarith only[height,t1,t12,t13,t2,t24,t30,t4,t6,t8,zz1]
+       .linarith only[height,t1,t12,t13,t2,t30,t4,zz1]
+      .linarith only[bad,height,pos,t0,t10,t12,t13,t17,t25,t27,t4,zz0]
+     .linarith only[height,t1,t12,t2,t26,t4,zz1]
+    .obtain t26|t26:=t26
+     .obtain t17|t17|t17:=t17
+      .linarith only[bad,pos,t0,t10,t12,t16,t17,t26,t27,zz0]
+      .obtain t30|t30|t30|t30:=t30
+       .linarith only[height,t17,t30]
+       .linarith only[bad,pos,t0,t10,t12,t17,t27,t30,t9,zz0]
+       .linarith only[height,t1,t12,t13,t2,t24,t30,t4,t6,t8,zz1]
+       .linarith only[height,t1,t12,t13,t2,t30,t4,zz1]
+      .linarith only[bad,height,pos,t0,t10,t12,t13,t17,t25,t27,t4,zz0]
+     .linarith only[height,t1,t12,t2,t26,t4,zz1]
+   .linarith only[t12,t27,t4,zz1]
+  .obtain height|height:=height
+   .obtain t26|t26:=t26
+    .obtain t17|t17|t17:=t17
+     .linarith only[bad,pos,t0,t10,t12,t16,t17,t2,t26,zz1]
+     .obtain t30|t30|t30|t30:=t30
+      .linarith only[height,t17,t30]
+      .linarith only[bad,pos,t0,t10,t12,t17,t2,t30,t9,zz1]
+      .linarith only[bad,height,pos,t0,t10,t13,t2,t24,t25,t30,t4,t7,t8,t9]
+      .linarith only[bad,height,pos,t0,t10,t13,t2,t25,t30,t4,t9]
+     .linarith only[bad,height,pos,t0,t10,t12,t13,t17,t2,t25,t4,zz1]
+    .obtain t30|t30|t30|t30:=t30
+     .linarith only[bad,height,pos,t0,t10,t16,t2,t25,t26,t30,t4]
+     .linarith only[bad,height,pos,t0,t10,t16,t2,t25,t26,t30,t4]
+     .linarith only[bad,height,pos,t0,t10,t13,t2,t24,t25,t30,t4,t7,t8,t9]
+     .linarith only[bad,height,pos,t0,t10,t13,t2,t25,t30,t4,t9]
+   .obtain t26|t26:=t26
+    .obtain t17|t17|t17:=t17
+     .linarith only[bad,pos,t0,t10,t12,t16,t17,t2,t26,zz1]
+     .obtain t30|t30|t30|t30:=t30
+      .linarith only[height,t17,t30]
+      .linarith only[bad,pos,t0,t10,t12,t17,t2,t30,t9,zz1]
+      .linarith only[bad,height,pos,t0,t10,t13,t2,t24,t25,t30,t4,t7,t8,t9]
+      .linarith only[bad,height,pos,t0,t10,t13,t2,t25,t30,t4,t9]
+     .linarith only[bad,height,pos,t0,t10,t12,t13,t17,t2,t25,t4,zz1]
+    .obtain t30|t30|t30|t30:=t30
+     .linarith only[bad,height,pos,t0,t10,t16,t2,t25,t26,t30,t4]
+     .linarith only[bad,height,pos,t0,t10,t16,t2,t25,t26,t30,t4]
+     .linarith only[bad,height,pos,t0,t10,t13,t2,t24,t25,t30,t4,t7,t8,t9]
+     .linarith only[bad,height,pos,t0,t10,t13,t2,t25,t30,t4,t9]
+private theorem edgeRate9x1200c3 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase370 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=256 \/ 512<=h) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x1200.value i v k r e g c x D+38*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:0<=4425*r-4425*e-2652*g+3861*i-8000*v+1768*D+1326*c+255*x+38*fund by
+  simp only[EdgeRate70.value,edgeRate9x1200,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(4425*r-4425*e-2652*g+3861*i-8000*v+1768*D+1326*c+255*x+38*fund):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (359:ℤ)
+ .obtain zz1|zz1:=lt_or_ge ((r-e)/2) (358:ℤ)
+  .obtain height|height:=height
+   .obtain t18|t18|t18|t18:=t18
+    .linarith only[height,t1,t12,t18,t2,t24,t25,t4,t8,zz1]
+    .linarith only[bad,height,pos,t0,t10,t13,t18,t2,t24,t25,t4,t8,t9]
+    .linarith only[height,t1,t12,t13,t18,t2,t24,t4,t7,t8,zz1]
+    .linarith only[bad,floor,height,t0,t10,t11,t18,t2,t24,t25,t4,t7,t8,t9]
+   .linarith only[height,t1,t12,t13,t2,t24,t25,t4,t8,zz1]
+  .obtain t15|t15:=t15
+   .linarith only[bad,pos,t0,t10,t11,t12,t15,t2,t24,t26,t4,t8,t9,zz1]
+   .obtain height|height:=height
+    .obtain t27|t27:=t27
+     .linarith only[bad,height,pos,t0,t10,t11,t12,t15,t27,t9,zz1]
+     .obtain t18|t18|t18|t18:=t18
+      .linarith only[height,t15,t18]
+      .linarith only[bad,floor,height,t0,t10,t12,t15,t18,t2,t24,t27,t3,t6,t9,zz1]
+      .linarith only[bad,height,pos,t10,t11,t12,t13,t18,t2,t24,t27,t4,t7,t9,zz0]
+      .linarith only[bad,floor,height,t0,t10,t11,t12,t15,t18,t2,t24,t27,t3,t9,zz1]
+    .linarith only[height,t1,t12,t13,t2,t24,t25,t4,t8,zz0]
+ .obtain t15|t15:=t15
+  .linarith only[bad,pos,t0,t10,t11,t12,t15,t16,t2,t24,t25,t4,t8,zz0]
+  .obtain height|height:=height
+   .linarith only[bad,height,pos,t0,t10,t11,t12,t15,t16,t2,zz0]
+   .obtain t18|t18|t18|t18:=t18
+    .linarith only[height,t15,t18]
+    .linarith only[bad,floor,height,t0,t10,t13,t16,t18,t2,t24,t25,t4,t7,t8]
+    .obtain t27|t27:=t27
+     .linarith only[bad,height,pos,t0,t10,t11,t13,t16,t18,t24,t27,t4,t7,t8]
+     .linarith only[bad,height,pos,t0,t10,t11,t13,t16,t18,t2,t24,t27,t4,t7]
+    .linarith only[bad,floor,height,t0,t10,t11,t13,t16,t18,t2,t24,t25,t4,t8]
+theorem edgeRate9x1200good (height:h=256 \/ 512<=h) : edgeRate9x1200.GoodG9 38 h:=by
+ refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
+ intro i v k r e w g a c x D facts act fund pos floor cash9
+ rcases facts with ⟨base,cur|cur|cur|cur⟩
+ .exact edgeRate9x1200c0 base cur act cash9 height pos floor
+ .exact edgeRate9x1200c1 base cur act cash9 height pos floor
+ .exact edgeRate9x1200c2 base cur act cash9 height pos floor
+ .exact edgeRate9x1200c3 base cur act cash9 height pos floor
+end
+theorem extra9x1200 {x:ℕ->ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(1024<=H /\ 4096<=y)):EdgeHyp9x1200 x db dp fund:=by
+ have heq:=row.1
+ have gap:=ac.gap9
+ have hh:=ac.hh
+ have yd:=ac.yd
+ have fee:=Int.cast_le (R:=ℚ).mpr (ac.mass)
+ obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,_,dn,bcap,refund,pay⟩:=
+    ac.dueG9 edgeRate9x1200 38 (edgeRate9x1200good (by omega))
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
+ simp only[EdgeRate70.due,edgeRate9x1200] at pay
+ have cap75:=Int.cast_le (R:=ℚ).mpr pay
+ have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -256 by omega)
+ push_cast at cap75 dh75 fee
+ unfold EdgeHyp9x1200
+ unfold yDegree at ie ic bcap yd ⊢
+ linarith only[ii,iv,ik,ir,ie,ig,ic,cap75,dh75,bcap,fee,yd,refund]
+theorem uB8p {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(1024<=H /\ 4096<=y)):up6 x db dp fund τ:=by
+ have x9e1200:=extra9x1200 ac row
  have hh₀:=ac.hh
  have ht:=ac.ht
  have mass:=ac.mass
@@ -5085,69 +6017,66 @@ theorem uB8p {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
  simp only[EdgeRate70.due,uyJ] at pay
  have cash:=Int.cast_le (R:=ℚ).mpr pay
- have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -256 by omega)
- have low:=Int.cast_le (R:=ℚ).mpr (show 4096≤y by omega)
+ have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -256 by omega)
+ have low:=Int.cast_le (R:=ℚ).mpr (show 4096<=y by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr mass
  push_cast at cash ds low fee
- right;right;right;right;right;right;right;right;right;right;right;right;right;right;right;refine ⟨?_,?_⟩
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E961 13749 (Q75E961good (by omega))
+ right;right;right;right;right;right;right;right;right;right;right;right;right;right;right;refine ⟨x9e1200,?_,?_⟩
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E961 13749 (Q75E961good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75E961] at pay
   have cv75:=Int.cast_le (R:=ℚ).mpr pay
-  have dh75:=Int.cast_le (R:=ℚ).mpr (show d≤ -256 by omega)
+  have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -256 by omega)
   push_cast at cv75 dh75
   linarith only[ii,iv,ik,ir,ie,ig,ic,cv75,dh75,bcap,fee,yd,refund]
  refine ⟨?_, ?_⟩
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 uyA 3 (uB8N (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uyA] at pay
   have cap73:=Int.cast_le (R:=ℚ).mpr pay
-  have dh73:=Int.cast_le (R:=ℚ).mpr (show d≤ -256 by omega)
+  have dh73:=Int.cast_le (R:=ℚ).mpr (show d<= -256 by omega)
   push_cast at cap73 dh73
   unfold yDegree at ie ic bcap yd ⊢
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap73,dh73,bcap,fee,yd,refund]
  refine ⟨by linarith only[low,yd],?_,?_,?_,?_⟩
  linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uxl (uBUP (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uxl (uBUP (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uxl] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -256 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 4096≤y by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -256 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 4096<=y by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr mass
   push_cast at cash ds low fee
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uxm (uBUQ (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uxm (uBUQ (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uxm] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -256 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 4096≤y by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -256 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 4096<=y by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr mass
   push_cast at cash ds low fee
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uxn (uBUR (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uxn (uBUR (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uxn] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -256 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 4096≤y by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -256 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 4096<=y by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr mass
   push_cast at cash ds low fee
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
-
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsTEdgePart3x70
-
 section ProofsTEdgePart1x70
 set_option maxHeartbeats 3700000
 set_option maxRecDepth 7600
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open ucl
-
-theorem uB8t {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64 ∧ 2560≤y ∧ y≤9344 ∧ 20*m≤0+11*y)):up6 x db dp fund:=by
+theorem uB8t {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64 /\ 2560<=y /\ y<=9344 /\ 20*m<=0+11*y)):up6 x db dp fund τ:=by
  have ext74:=uCCc ac row
  have hh₀:=ac.hh
  have ht:=ac.ht
@@ -5158,54 +6087,53 @@ theorem uB8t {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
  simp only[EdgeRate70.due,uyM] at pay
  have cash:=Int.cast_le (R:=ℚ).mpr pay
- have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
- have low:=Int.cast_le (R:=ℚ).mpr (show 2560≤y by omega)
- have high:=Int.cast_le (R:=ℚ).mpr (show y≤9344 by omega)
+ have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
+ have low:=Int.cast_le (R:=ℚ).mpr (show 2560<=y by omega)
+ have high:=Int.cast_le (R:=ℚ).mpr (show y<=9344 by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr uhy
  push_cast at cash ds low fee high
  right;right;right;right;left;refine ⟨?_,?_⟩
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E532 94 (Q75E532good (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E532 94 (Q75E532good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75E532] at pay
   have cv75:=Int.cast_le (R:=ℚ).mpr pay
-  have dh75:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
+  have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
   push_cast at cv75 dh75
   linarith only[ii,iv,ik,ir,ie,ig,ic,cv75,dh75,bcap,fee,yd,refund]
  refine ⟨ext74,?_⟩;refine ⟨by linarith only[low,yd],by linarith only[high,yd],?_,?_,?_,?_⟩
  linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due ur7 (uATE (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due ur7 (uATE (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,ur7] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 2560≤y by omega)
-  have high:=Int.cast_le (R:=ℚ).mpr (show y≤9344 by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 2560<=y by omega)
+  have high:=Int.cast_le (R:=ℚ).mpr (show y<=9344 by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr uhy
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due ur1 (uAR5 (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due ur1 (uAR5 (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,ur1] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 2560≤y by omega)
-  have high:=Int.cast_le (R:=ℚ).mpr (show y≤9344 by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 2560<=y by omega)
+  have high:=Int.cast_le (R:=ℚ).mpr (show y<=9344 by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr uhy
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due ur2 (uAR6 (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due ur2 (uAR6 (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,ur2] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 2560≤y by omega)
-  have high:=Int.cast_le (R:=ℚ).mpr (show y≤9344 by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 2560<=y by omega)
+  have high:=Int.cast_le (R:=ℚ).mpr (show y<=9344 by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr uhy
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
-
-theorem uB8u {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64 ∧ 9472≤y ∧ y≤11904 ∧ 25*m≤0+13*y)):up6 x db dp fund:=by
+theorem uB8u {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64 /\ 9472<=y /\ y<=11904 /\ 25*m<=0+13*y)):up6 x db dp fund τ:=by
  have ext74:=uCCd ac row
  have hh₀:=ac.hh
  have ht:=ac.ht
@@ -5216,84 +6144,83 @@ theorem uB8u {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
  simp only[EdgeRate70.due,uyN] at pay
  have cash:=Int.cast_le (R:=ℚ).mpr pay
- have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
- have low:=Int.cast_le (R:=ℚ).mpr (show 9472≤y by omega)
- have high:=Int.cast_le (R:=ℚ).mpr (show y≤11904 by omega)
+ have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
+ have low:=Int.cast_le (R:=ℚ).mpr (show 9472<=y by omega)
+ have high:=Int.cast_le (R:=ℚ).mpr (show y<=11904 by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr uhy
  push_cast at cash ds low fee high
  right;right;right;right;right;left;refine ⟨?_,?_⟩
- ·have limit:=(ac.extra75 hh).2
+ .have limit:=(ac.extra75 hh).2
   have cap:=(Int.cast_le (R:=ℚ).mpr limit)
   push_cast at cap
   obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75F5951 901 (Q75F5951good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75F5951] at pay
   have cv76:=Int.cast_le (R:=ℚ).mpr pay
-  have dh76:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
+  have dh76:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
   push_cast at cv76 dh76
   linarith only[ii,iv,ik,ir,ie,ig,ic,cv76,dh76,bcap,yd,refund,cap]
  refine ⟨?_,?_⟩
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E572 94 (Q75E572good (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E572 94 (Q75E572good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75E572] at pay
   have cv75:=Int.cast_le (R:=ℚ).mpr pay
-  have dh75:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
+  have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
   push_cast at cv75 dh75
   linarith only[ii,iv,ik,ir,ie,ig,ic,cv75,dh75,bcap,fee,yd,refund]
  refine ⟨ext74,?_⟩;refine ⟨?_, ?_, ?_⟩
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 utb 0 (uAdw (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,utb] at pay
   have cap73:=Int.cast_le (R:=ℚ).mpr pay
-  have dh73:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
+  have dh73:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
   push_cast at cap73 dh73
   unfold yDegree at ie ic bcap yd ⊢
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap73,dh73,bcap,fee,yd,refund]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 uvn 1 (uAuE (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uvn] at pay
   have cap73:=Int.cast_le (R:=ℚ).mpr pay
-  have dh73:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
+  have dh73:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
   push_cast at cap73 dh73
   unfold yDegree at ie ic bcap yd ⊢
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap73,dh73,bcap,fee,yd,refund]
  refine ⟨by linarith only[low,yd],by linarith only[high,yd],?_,?_,?_,?_⟩
  linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due ur7 (uATE (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due ur7 (uATE (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,ur7] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 9472≤y by omega)
-  have high:=Int.cast_le (R:=ℚ).mpr (show y≤11904 by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 9472<=y by omega)
+  have high:=Int.cast_le (R:=ℚ).mpr (show y<=11904 by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr uhy
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due ur1 (uAR5 (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due ur1 (uAR5 (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,ur1] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 9472≤y by omega)
-  have high:=Int.cast_le (R:=ℚ).mpr (show y≤11904 by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 9472<=y by omega)
+  have high:=Int.cast_le (R:=ℚ).mpr (show y<=11904 by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr uhy
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due ur2 (uAR6 (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due ur2 (uAR6 (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,ur2] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 9472≤y by omega)
-  have high:=Int.cast_le (R:=ℚ).mpr (show y≤11904 by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 9472<=y by omega)
+  have high:=Int.cast_le (R:=ℚ).mpr (show y<=11904 by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr uhy
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
-
-theorem uB8v {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64 ∧ 12032≤y ∧ y≤14208 ∧ 255*m≤13056+128*y)):up6 x db dp fund:=by
+theorem uB8v {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64 /\ 12032<=y /\ y<=14208 /\ 255*m<=13056+128*y)):up6 x db dp fund τ:=by
  have ext74:=uCCe ac row
  have hh₀:=ac.hh
  have ht:=ac.ht
@@ -5304,95 +6231,94 @@ theorem uB8v {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
  simp only[EdgeRate70.due,uyO] at pay
  have cash:=Int.cast_le (R:=ℚ).mpr pay
- have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
- have low:=Int.cast_le (R:=ℚ).mpr (show 12032≤y by omega)
- have high:=Int.cast_le (R:=ℚ).mpr (show y≤14208 by omega)
+ have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
+ have low:=Int.cast_le (R:=ℚ).mpr (show 12032<=y by omega)
+ have high:=Int.cast_le (R:=ℚ).mpr (show y<=14208 by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr uhy
  push_cast at cash ds low fee high
  right;right;right;right;right;right;left;refine ⟨?_,?_⟩
- ·have sharper:=ac.extra75 (by omega)
-  have tip:=Int.cast_le (R:=ℚ).mpr (show 3*m≤4550+y by omega)
+ .have sharper:=ac.extra75 (by omega)
+  have tip:=Int.cast_le (R:=ℚ).mpr (show 3*m<=4550+y by omega)
   push_cast at tip
   obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E614 9118 (Q75E614good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75E614] at pay
   have cv75:=Int.cast_le (R:=ℚ).mpr pay
-  have dh75:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
+  have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
   push_cast at cv75 dh75
   linarith only[ii,iv,ik,ir,ie,ig,ic,cv75,dh75,bcap,fee,yd,refund,tip]
  refine ⟨ext74,?_⟩;refine ⟨?_, ?_, ?_⟩
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 utb 0 (uAdw (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,utb] at pay
   have cap73:=Int.cast_le (R:=ℚ).mpr pay
-  have dh73:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
+  have dh73:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
   push_cast at cap73 dh73
   unfold yDegree at ie ic bcap yd ⊢
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap73,dh73,bcap,fee,yd,refund]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 uvn 1 (uAuE (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uvn] at pay
   have cap73:=Int.cast_le (R:=ℚ).mpr pay
-  have dh73:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
+  have dh73:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
   push_cast at cap73 dh73
   unfold yDegree at ie ic bcap yd ⊢
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap73,dh73,bcap,fee,yd,refund]
  refine ⟨⟨by linarith only[low,yd],by linarith only[high,yd],?_,?_,?_,?_,?_⟩,?_⟩
  linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due ur7 (uATE (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due ur7 (uATE (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,ur7] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 12032≤y by omega)
-  have high:=Int.cast_le (R:=ℚ).mpr (show y≤14208 by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 12032<=y by omega)
+  have high:=Int.cast_le (R:=ℚ).mpr (show y<=14208 by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr uhy
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due ur1 (uAR5 (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due ur1 (uAR5 (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,ur1] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 12032≤y by omega)
-  have high:=Int.cast_le (R:=ℚ).mpr (show y≤14208 by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 12032<=y by omega)
+  have high:=Int.cast_le (R:=ℚ).mpr (show y<=14208 by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr uhy
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvH (uApb (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvH (uApb (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uvH] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 12032≤y by omega)
-  have high:=Int.cast_le (R:=ℚ).mpr (show y≤14208 by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 12032<=y by omega)
+  have high:=Int.cast_le (R:=ℚ).mpr (show y<=14208 by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr uhy
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due ur2 (uAR6 (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due ur2 (uAR6 (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,ur2] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 12032≤y by omega)
-  have high:=Int.cast_le (R:=ℚ).mpr (show y≤14208 by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 12032<=y by omega)
+  have high:=Int.cast_le (R:=ℚ).mpr (show y<=14208 by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr uhy
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 uyW 1 (uB9y (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uyW] at pay
   have cap72:=Int.cast_le (R:=ℚ).mpr pay
-  have dh72:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
+  have dh72:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
   push_cast at cap72 dh72
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap72,dh72,bcap,fee,yd,refund]
-
-
-theorem uB8w {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64 ∧ 14336≤y)):up6 x db dp fund:=by
+theorem uB8w {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64 /\ 14336<=y)):up6 x db dp fund τ:=by
+ have x9e873:=extra9x873 ac row
  have ext74:=uCCf ac row
  have hh₀:=ac.hh
  have ht:=ac.ht
@@ -5403,18 +6329,18 @@ theorem uB8w {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
  simp only[EdgeRate70.due,ur7] at pay
  have cash:=Int.cast_le (R:=ℚ).mpr pay
- have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
- have low:=Int.cast_le (R:=ℚ).mpr (show 14336≤y by omega)
+ have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
+ have low:=Int.cast_le (R:=ℚ).mpr (show 14336<=y by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr mass
  push_cast at cash ds low fee
- right;right;right;right;right;right;right;left;refine ⟨?_,?_⟩
- ·unfold EdgeWide64Price76
-  by_cases wide:17280≤y
-  ·left
+ right;right;right;right;right;right;right;left;refine ⟨x9e873,?_,?_⟩
+ .unfold EdgeWide64Price76
+  by_cases wide:17280<=y
+  .left
    have wide:=Int.cast_le (R:=ℚ).mpr wide
    push_cast at wide
    linarith only[yd,wide]
-  ·right
+  .right
    have limit:=ac.extra76wide hh yl (by omega)
    have cap:=(Int.cast_le (R:=ℚ).mpr limit)
    push_cast at cap
@@ -5422,61 +6348,1418 @@ theorem uB8w {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
    obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
    simp only[EdgeRate70.due,Q75F5951] at pay
    have cv76:=Int.cast_le (R:=ℚ).mpr pay
-   have dh76:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
+   have dh76:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
    push_cast at cv76 dh76
    linarith only[ii,iv,ik,ir,ie,ig,ic,cv76,dh76,bcap,yd,refund,cap]
  refine ⟨?_,?_⟩
- ·have sharper:=ac.extra75 (by omega)
-  have tip:=Int.cast_le (R:=ℚ).mpr (show 3*m≤4550+y by omega)
+ .have sharper:=ac.extra75 (by omega)
+  have tip:=Int.cast_le (R:=ℚ).mpr (show 3*m<=4550+y by omega)
   push_cast at tip
   obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E651 146 (Q75E651good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75E651] at pay
   have cv75:=Int.cast_le (R:=ℚ).mpr pay
-  have dh75:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
+  have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
   push_cast at cv75 dh75
   linarith only[ii,iv,ik,ir,ie,ig,ic,cv75,dh75,bcap,fee,yd,refund,tip]
  refine ⟨ext74,?_⟩;refine ⟨?_, ?_⟩
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 utb 0 (uAdw (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,utb] at pay
   have cap73:=Int.cast_le (R:=ℚ).mpr pay
-  have dh73:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
+  have dh73:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
   push_cast at cap73 dh73
   unfold yDegree at ie ic bcap yd ⊢
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap73,dh73,bcap,fee,yd,refund]
  refine ⟨⟨by linarith only[low,yd],?_,?_⟩,?_⟩
  linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvH (uApb (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvH (uApb (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uvH] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 14336≤y by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 14336<=y by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr mass
   push_cast at cash ds low fee
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 uyX 2 (uB93 (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uyX] at pay
   have cap72:=Int.cast_le (R:=ℚ).mpr pay
-  have dh72:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
+  have dh72:=Int.cast_le (R:=ℚ).mpr (show d<= -16 by omega)
   push_cast at cap72 dh72
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap72,dh72,bcap,fee,yd,refund]
-
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsTEdgePart1x70
-
 section ProofsTEdgePart2x70
 set_option maxHeartbeats 3700000
 set_option maxRecDepth 7600
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open ucl
-
-theorem uB8x {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=128 ∧ 256≤y ∧ y≤8192 ∧ 5*m≤400+2*y)):up6 x db dp fund:=by
+section
+def edgeRate9x389 : EdgeRate70 :=⟨0,1344,-1344,-810,1063,-2000,540,2000,764,83⟩
+variable {i v k r e w g a c x D h fund:ℤ}
+private theorem edgeRate9x389c0 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x389.value i v k r e g c x D+12*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
+ have hg:¬0<g:=by clear * - t13 height; omega
+ have zero9:=cash9 (by clear * - t13;omega)
+ suffices answer:0<=1344*r-1344*e-810*g+1063*i-2000*v+540*D+764*c+83*x+12*fund by
+  simp only[EdgeRate70.value,edgeRate9x389,if_neg hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(1344*r-1344*e-810*g+1063*i-2000*v+540*D+764*c+83*x+12*fund):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (0:ℤ)
+ .linarith only[t12,t4,t5,zz0]
+ .obtain zz1|zz1:=lt_or_ge ((r-e)/2) (1:ℤ)
+  .obtain t16|t16:=t16
+   .obtain t15|t15:=t15
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t9,zz0]
+     .linarith only[height,t1,t12,t15,t2,t22,t4,t6,zz1]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t9,zz0]
+      .linarith only[height,t20,t22]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t16,t20,t4,t9,zero9,zz0]
+      .linarith only[bad,height,t0,t11,t12,t13,t14,t16,t20,t22,t4,t9,zero9,zz0]
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t9,zz0]
+     .linarith only[height,t12,t15,t22,t4,zz1]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t9,zz0]
+      .linarith only[height,t20,t22]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t16,t20,t4,t9,zero9,zz0]
+      .linarith only[bad,height,t0,t11,t12,t13,t14,t16,t20,t22,t4,t9,zero9,zz0]
+   .linarith only[t12,t16,t4,zz1]
+  .obtain t15|t15:=t15
+   .obtain t22|t22|t22:=t22
+    .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t9,zz1]
+    .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t22,t4,t6,t9]
+    .obtain t20|t20|t20|t20:=t20
+     .linarith only[bad,pos,t0,t10,t12,t13,t2,t20,t9,zz1]
+     .linarith only[height,t20,t22]
+     .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t2,t20,t4,t9,zero9,zz1]
+     .linarith only[bad,height,t0,t11,t12,t13,t14,t2,t20,t22,t4,t9,zero9,zz1]
+   .obtain t22|t22|t22:=t22
+    .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t9,zz1]
+    .linarith only[bad,height,t0,t10,t11,t13,t15,t2,t22,t4,t6,t9,zero9]
+    .obtain t20|t20|t20|t20:=t20
+     .linarith only[bad,pos,t0,t10,t12,t13,t2,t20,t9,zz1]
+     .linarith only[height,t20,t22]
+     .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t2,t20,t4,t9,zero9,zz1]
+     .linarith only[bad,height,t0,t11,t12,t13,t14,t2,t20,t22,t4,t9,zero9,zz1]
+private theorem edgeRate9x389c1 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase170 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x389.value i v k r e g c x D+12*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:0<=1344*r-1344*e-810*g+1063*i-2000*v+540*D+2000*e+764*c+83*x+12*fund by
+  simp only[EdgeRate70.value,edgeRate9x389,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(1344*r-1344*e-810*g+1063*i-2000*v+540*D+2000*e+764*c+83*x+12*fund):=by clear * - hn;omega
+ linarith only[bad,height,pos,t0,t10,t11,t13,t2,t24,t3,t9]
+private theorem edgeRate9x389c2 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase270 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x389.value i v k r e g c x D+12*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:0<=1344*r-1344*e-810*g+1063*i-2000*v+540*D+2000*e+764*c+83*x+12*fund by
+  simp only[EdgeRate70.value,edgeRate9x389,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(1344*r-1344*e-810*g+1063*i-2000*v+540*D+2000*e+764*c+83*x+12*fund):=by clear * - hn;omega
+ obtain t15|t15:=t15
+ .linarith only[bad,height,pos,t0,t10,t14,t15,t16,t2,t25,t5]
+ .obtain t30|t30|t30|t30:=t30
+  .linarith only[height,t15,t30]
+  .obtain t27|t27:=t27
+   .linarith only[bad,pos,t0,t10,t14,t15,t16,t27,t30,t5]
+   .linarith only[bad,pos,t0,t10,t14,t15,t16,t2,t27,t30]
+  .linarith only[bad,height,pos,t0,t10,t13,t14,t16,t2,t24,t28,t30,t7,t8]
+  .linarith only[bad,height,pos,t0,t10,t13,t14,t16,t2,t25,t30]
+private theorem edgeRate9x389c3 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase370 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x389.value i v k r e g c x D+12*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:0<=1344*r-1344*e-810*g+1063*i-2000*v+540*D+2000*e+764*c+83*x+12*fund by
+  simp only[EdgeRate70.value,edgeRate9x389,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(1344*r-1344*e-810*g+1063*i-2000*v+540*D+2000*e+764*c+83*x+12*fund):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (45:ℤ)
+ .obtain t18|t18|t18|t18:=t18
+  .linarith only[bad,height,pos,t0,t1,t10,t11,t14,t18,t24,t25,t8,t9]
+  .linarith only[bad,height,pos,t0,t1,t10,t13,t14,t18,t24,t25,t8,t9]
+  .linarith only[bad,height,pos,t10,t11,t12,t13,t16,t18,t2,t24,t4,t7,t8,zz0]
+  .linarith only[bad,floor,height,t0,t1,t10,t11,t14,t16,t18,t24,t25,t3,t8,t9]
+ .obtain t15|t15:=t15
+  .linarith only[bad,height,pos,t0,t1,t10,t11,t14,t15,t24,t25,t8,t9]
+  .linarith only[bad,height,pos,t0,t10,t11,t12,t14,t15,t16,zz0]
+theorem edgeRate9x389good (height:h=32) : edgeRate9x389.GoodG9 12 h:=by
+ refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
+ intro i v k r e w g a c x D facts act fund pos floor cash9
+ rcases facts with ⟨base,cur|cur|cur|cur⟩
+ .exact edgeRate9x389c0 base cur act cash9 height pos floor
+ .exact edgeRate9x389c1 base cur act cash9 height pos floor
+ .exact edgeRate9x389c2 base cur act cash9 height pos floor
+ .exact edgeRate9x389c3 base cur act cash9 height pos floor
+end
+theorem extra9x389 {x:ℕ->ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=128 /\ 256<=y /\ y<=8192 /\ 5*m<=400+2*y)) (jcap:768*m<=161*y):EdgeHyp9x389 x db dp fund:=by
+ have heq:=row.1
+ have hh:=ac.hh
+ have yd:=ac.yd
+ have fee:=Int.cast_le (R:=ℚ).mpr jcap
+ obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,charge9,dn,bcap,refund,pay⟩:=
+    ac.dueG9 edgeRate9x389 12 (edgeRate9x389good (by omega))
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
+ simp only[EdgeRate70.due,edgeRate9x389] at pay
+ have cap75:=Int.cast_le (R:=ℚ).mpr pay
+ have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -32 by omega)
+ push_cast at cap75 dh75 fee
+ unfold EdgeHyp9x389
+ have hq: (h:ℚ)=32:=by exact_mod_cast (show h=32 by omega)
+ unfold yDegree at ie ic charge9 bcap yd ⊢
+ linarith only[ii,iv,ik,ir,ie,ig,ic,cap75,dh75,bcap,fee,yd,refund,charge9,hq]
+section
+def edgeRate9x390 : EdgeRate70 :=⟨0,1374,-1374,-828,1194,-1808,552,1796,414,94⟩
+variable {i v k r e w g a c x D h fund:ℤ}
+private theorem edgeRate9x390c0 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x390.value i v k r e g c x D+10*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
+ have hg:¬0<g:=by clear * - t13 height; omega
+ have zero9:=cash9 (by clear * - t13;omega)
+ suffices answer:0<=1374*r-1374*e-828*g+1194*i-1808*v+552*D+414*c+94*x+10*fund by
+  simp only[EdgeRate70.value,edgeRate9x390,if_neg hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(1374*r-1374*e-828*g+1194*i-1808*v+552*D+414*c+94*x+10*fund):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (0:ℤ)
+ .linarith only[t12,t4,t5,zz0]
+ .obtain zz1|zz1:=lt_or_ge ((r-e)/2) (1:ℤ)
+  .obtain t16|t16:=t16
+   .obtain t15|t15:=t15
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t9,zz0]
+     .linarith only[height,t1,t12,t15,t2,t22,t4,t6,zz1]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t9,zz0]
+      .linarith only[height,t1,t12,t15,t2,t20,t4,t6,zz1]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t16,t20,t4,t9,zero9,zz0]
+      .obtain t19|t19|t19|t19:=t19
+       .linarith only[t12,t19,t4,zz1]
+       .linarith only[bad,height,t0,t11,t12,t13,t14,t16,t19,t20,t22,t4,t9,zero9,zz0]
+       .linarith only[bad,height,t11,t12,t13,t14,t16,t19,t20,t22,t4,t9,zero9,zz0]
+       .linarith only[bad,height,t0,t11,t12,t13,t16,t19,t20,t22,t4,t9,zero9,zz0]
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t9,zz0]
+     .linarith only[height,t12,t15,t22,t4,zz1]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t9,zz0]
+      .linarith only[height,t20,t22]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t16,t20,t4,t9,zero9,zz0]
+      .obtain t19|t19|t19|t19:=t19
+       .linarith only[t12,t19,t4,zz1]
+       .linarith only[bad,height,t0,t11,t12,t13,t14,t16,t19,t20,t22,t9,zero9,zz0]
+       .linarith only[bad,height,t11,t12,t13,t14,t16,t19,t20,t22,t4,t9,zero9,zz0]
+       .linarith only[bad,height,t0,t11,t12,t13,t16,t19,t20,t22,t4,t9,zero9,zz0]
+   .linarith only[t12,t16,t4,zz1]
+  .obtain t16|t16:=t16
+   .obtain t15|t15:=t15
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t9,zz1]
+     .linarith only[bad,height,pos,t10,t11,t13,t15,t16,t2,t22,t4,t6,t9]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t9,zz1]
+      .linarith only[bad,floor,height,t0,t10,t11,t12,t13,t2,t20,t22,t3,t4,t7,t9,zz1]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t16,t20,t3,t4,t9,zero9,zz1]
+      .linarith only[bad,height,t0,t11,t12,t13,t14,t16,t20,t22,t4,t9,zero9,zz1]
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t9,zz1]
+     .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t16,t22,t4,t9]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t9,zz1]
+      .linarith only[bad,floor,height,t0,t10,t11,t12,t13,t2,t20,t22,t3,t4,t7,t9,zz1]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t16,t20,t3,t4,t9,zero9,zz1]
+      .linarith only[bad,height,t0,t11,t12,t13,t14,t16,t20,t22,t4,t9,zero9,zz1]
+   .obtain t15|t15:=t15
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t9,zz1]
+     .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t22,t4,t6,t9]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t2,t20,t9,zz1]
+      .linarith only[bad,floor,height,t0,t10,t11,t12,t13,t2,t20,t22,t3,t4,t7,t9,zz1]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t16,t2,t20,t4,t9,zero9,zz1]
+      .linarith only[bad,height,t0,t11,t12,t13,t16,t2,t20,t22,t4,t9,zero9,zz1]
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t9,zz1]
+     .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t22,t4,t9]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t2,t20,t9,zz1]
+      .linarith only[bad,floor,height,t0,t10,t11,t12,t13,t2,t20,t22,t3,t4,t7,t9,zz1]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t16,t2,t20,t4,t9,zero9,zz1]
+      .linarith only[bad,height,t0,t11,t12,t13,t16,t2,t20,t22,t4,t9,zero9,zz1]
+private theorem edgeRate9x390c1 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase170 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x390.value i v k r e g c x D+10*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:0<=1374*r-1374*e-828*g+1194*i-1808*v+552*D+1796*e+414*c+94*x+10*fund by
+  simp only[EdgeRate70.value,edgeRate9x390,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(1374*r-1374*e-828*g+1194*i-1808*v+552*D+1796*e+414*c+94*x+10*fund):=by clear * - hn;omega
+ linarith only[bad,height,pos,t0,t10,t11,t13,t2,t24,t3,t9]
+private theorem edgeRate9x390c2 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase270 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x390.value i v k r e g c x D+10*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:0<=1374*r-1374*e-828*g+1194*i-1808*v+552*D+1796*e+414*c+94*x+10*fund by
+  simp only[EdgeRate70.value,edgeRate9x390,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(1374*r-1374*e-828*g+1194*i-1808*v+552*D+1796*e+414*c+94*x+10*fund):=by clear * - hn;omega
+ obtain t15|t15:=t15
+ .obtain t17|t17|t17:=t17
+  .obtain t27|t27:=t27
+   .linarith only[bad,pos,t0,t10,t14,t16,t17,t25,t27,t5]
+   .linarith only[bad,pos,t0,t10,t14,t16,t17,t2,t25,t27]
+  .linarith only[height,t15,t17]
+  .linarith only[bad,height,pos,t0,t10,t14,t15,t17,t2,t25,t5]
+ .obtain t30|t30|t30|t30:=t30
+  .linarith only[height,t15,t30]
+  .obtain t27|t27:=t27
+   .linarith only[bad,pos,t0,t10,t14,t15,t27,t30,t5,t9]
+   .linarith only[bad,pos,t0,t10,t14,t15,t2,t27,t30,t9]
+  .linarith only[bad,height,pos,t0,t10,t13,t14,t16,t2,t24,t28,t30,t7,t8]
+  .linarith only[bad,height,pos,t0,t10,t13,t14,t2,t25,t30,t9]
+private theorem edgeRate9x390c3 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase370 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x390.value i v k r e g c x D+10*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:0<=1374*r-1374*e-828*g+1194*i-1808*v+552*D+1796*e+414*c+94*x+10*fund by
+  simp only[EdgeRate70.value,edgeRate9x390,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(1374*r-1374*e-828*g+1194*i-1808*v+552*D+1796*e+414*c+94*x+10*fund):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (45:ℤ)
+ .obtain t18|t18|t18|t18:=t18
+  .linarith only[bad,floor,height,t0,t1,t10,t11,t14,t16,t18,t24,t25,t6,t8]
+  .linarith only[bad,height,pos,t0,t1,t10,t13,t14,t18,t24,t25,t8,t9]
+  .linarith only[bad,height,pos,t10,t11,t12,t13,t18,t2,t24,t4,t7,t8,t9,zz0]
+  .linarith only[bad,floor,height,t0,t1,t10,t11,t13,t14,t16,t18,t24,t25,t8]
+ .obtain t15|t15:=t15
+  .linarith only[bad,floor,height,t0,t1,t10,t11,t14,t15,t16,t24,t25,t6,t8]
+  .linarith only[bad,height,pos,t0,t10,t11,t12,t14,t15,t16,t2,zz0]
+theorem edgeRate9x390good (height:h=32) : edgeRate9x390.GoodG9 10 h:=by
+ refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
+ intro i v k r e w g a c x D facts act fund pos floor cash9
+ rcases facts with ⟨base,cur|cur|cur|cur⟩
+ .exact edgeRate9x390c0 base cur act cash9 height pos floor
+ .exact edgeRate9x390c1 base cur act cash9 height pos floor
+ .exact edgeRate9x390c2 base cur act cash9 height pos floor
+ .exact edgeRate9x390c3 base cur act cash9 height pos floor
+end
+theorem extra9x390 {x:ℕ->ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=128 /\ 256<=y /\ y<=8192 /\ 5*m<=400+2*y)) (jcap:100*m<=27*y):EdgeHyp9x390 x db dp fund:=by
+ have heq:=row.1
+ have hh:=ac.hh
+ have yd:=ac.yd
+ have fee:=Int.cast_le (R:=ℚ).mpr jcap
+ obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,charge9,dn,bcap,refund,pay⟩:=
+    ac.dueG9 edgeRate9x390 10 (edgeRate9x390good (by omega))
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
+ simp only[EdgeRate70.due,edgeRate9x390] at pay
+ have cap75:=Int.cast_le (R:=ℚ).mpr pay
+ have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -32 by omega)
+ push_cast at cap75 dh75 fee
+ unfold EdgeHyp9x390
+ have hq: (h:ℚ)=32:=by exact_mod_cast (show h=32 by omega)
+ unfold yDegree at ie ic charge9 bcap yd ⊢
+ linarith only[ii,iv,ik,ir,ie,ig,ic,cap75,dh75,bcap,fee,yd,refund,charge9,hq]
+section
+def edgeRate9x391 : EdgeRate70 :=⟨0,1565,-1565,-943,1364,-1940,629,1922,471,100⟩
+variable {i v k r e w g a c x D h fund:ℤ}
+private theorem edgeRate9x391c0 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x391.value i v k r e g c x D+13*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
+ have hg:¬0<g:=by clear * - t13 height; omega
+ have zero9:=cash9 (by clear * - t13;omega)
+ suffices answer:0<=1565*r-1565*e-943*g+1364*i-1940*v+629*D+471*c+100*x+13*fund by
+  simp only[EdgeRate70.value,edgeRate9x391,if_neg hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(1565*r-1565*e-943*g+1364*i-1940*v+629*D+471*c+100*x+13*fund):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (0:ℤ)
+ .linarith only[t12,t4,t5,zz0]
+ .obtain zz1|zz1:=lt_or_ge ((r-e)/2) (1:ℤ)
+  .obtain t16|t16:=t16
+   .obtain t15|t15:=t15
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t9,zz0]
+     .linarith only[height,t1,t12,t15,t2,t22,t4,t6,zz1]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t9,zz0]
+      .linarith only[height,t20,t22]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t16,t20,t4,t9,zero9,zz0]
+      .obtain t19|t19|t19|t19:=t19
+       .linarith only[t12,t19,t4,zz1]
+       .linarith only[bad,height,t0,t11,t12,t13,t14,t16,t19,t20,t22,t9,zero9,zz0]
+       .linarith only[bad,height,t11,t12,t13,t14,t16,t19,t20,t22,t4,t9,zero9,zz0]
+       .linarith only[bad,height,t0,t11,t12,t13,t16,t19,t20,t22,t4,t9,zero9,zz0]
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t9,zz0]
+     .linarith only[height,t12,t15,t22,t4,zz1]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t9,zz0]
+      .linarith only[height,t20,t22]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t16,t20,t4,t9,zero9,zz0]
+      .obtain t19|t19|t19|t19:=t19
+       .linarith only[t12,t19,t4,zz1]
+       .linarith only[bad,height,t0,t11,t12,t13,t14,t16,t19,t20,t22,t4,t9,zero9,zz0]
+       .linarith only[bad,height,t11,t12,t13,t14,t16,t19,t20,t22,t4,t9,zero9,zz0]
+       .linarith only[bad,height,t0,t11,t12,t13,t16,t19,t20,t22,t4,t9,zero9,zz0]
+   .linarith only[t12,t16,t4,zz1]
+  .obtain t15|t15:=t15
+   .obtain t22|t22|t22:=t22
+    .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t9,zz1]
+    .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t22,t4,t6,t9]
+    .obtain t20|t20|t20|t20:=t20
+     .linarith only[bad,height,t0,t10,t12,t13,t2,t20,t22,t4,t6,t9,zero9,zz1]
+     .linarith only[height,t20,t22]
+     .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t2,t20,t4,t9,zero9,zz1]
+     .linarith only[bad,height,t0,t11,t12,t13,t14,t2,t20,t22,t4,t9,zero9,zz1]
+   .obtain t22|t22|t22:=t22
+    .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t9,zz1]
+    .linarith only[bad,height,t0,t10,t11,t13,t15,t2,t22,t4,t7,t9,zero9]
+    .obtain t20|t20|t20|t20:=t20
+     .linarith only[bad,height,t0,t10,t12,t13,t2,t20,t22,t4,t7,t9,zero9,zz1]
+     .linarith only[bad,height,t0,t10,t11,t13,t15,t2,t20,t4,t7,t9,zero9]
+     .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t2,t20,t4,t9,zero9,zz1]
+     .linarith only[bad,height,t0,t11,t12,t13,t14,t2,t20,t22,t4,t9,zero9,zz1]
+private theorem edgeRate9x391c1 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase170 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x391.value i v k r e g c x D+13*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:0<=1565*r-1565*e-943*g+1364*i-1940*v+629*D+1922*e+471*c+100*x+13*fund by
+  simp only[EdgeRate70.value,edgeRate9x391,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(1565*r-1565*e-943*g+1364*i-1940*v+629*D+1922*e+471*c+100*x+13*fund):=by clear * - hn;omega
+ linarith only[bad,height,pos,t0,t10,t11,t13,t2,t24,t3,t9]
+private theorem edgeRate9x391c2 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase270 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x391.value i v k r e g c x D+13*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:0<=1565*r-1565*e-943*g+1364*i-1940*v+629*D+1922*e+471*c+100*x+13*fund by
+  simp only[EdgeRate70.value,edgeRate9x391,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(1565*r-1565*e-943*g+1364*i-1940*v+629*D+1922*e+471*c+100*x+13*fund):=by clear * - hn;omega
+ obtain t15|t15:=t15
+ .obtain t26|t26:=t26
+  .obtain t17|t17|t17:=t17
+   .obtain t27|t27:=t27
+    .linarith only[bad,pos,t0,t10,t14,t16,t17,t26,t27,t5]
+    .linarith only[bad,pos,t0,t10,t14,t16,t17,t2,t26,t27]
+   .linarith only[height,t15,t17]
+   .linarith only[bad,height,pos,t0,t10,t14,t15,t17,t2,t26,t5]
+  .linarith only[bad,height,pos,t0,t10,t14,t15,t16,t2,t25,t26]
+ .obtain t30|t30|t30|t30:=t30
+  .linarith only[height,t15,t30]
+  .obtain t27|t27:=t27
+   .linarith only[bad,gi,height,pos,t0,t10,t15,t27,t30,t5,t9]
+   .linarith only[bad,gi,height,pos,t0,t10,t15,t2,t27,t30,t9]
+  .linarith only[bad,height,pos,t0,t10,t13,t14,t2,t24,t28,t30,t7,t8,t9]
+  .linarith only[bad,height,pos,t0,t10,t13,t14,t2,t25,t30,t9]
+private theorem edgeRate9x391c3 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase370 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x391.value i v k r e g c x D+13*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:0<=1565*r-1565*e-943*g+1364*i-1940*v+629*D+1922*e+471*c+100*x+13*fund by
+  simp only[EdgeRate70.value,edgeRate9x391,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(1565*r-1565*e-943*g+1364*i-1940*v+629*D+1922*e+471*c+100*x+13*fund):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (45:ℤ)
+ .obtain t18|t18|t18|t18:=t18
+  .linarith only[bad,floor,height,t0,t1,t10,t11,t12,t13,t16,t18,t2,t24,t25,t3,t4,t7,t8,zz0]
+  .linarith only[bad,height,pos,t0,t1,t10,t13,t16,t18,t24,t25,t3,t8]
+  .linarith only[bad,height,pos,t10,t11,t12,t13,t18,t2,t24,t4,t7,t8,t9,zz0]
+  .linarith only[bad,floor,height,t0,t1,t10,t11,t13,t16,t18,t24,t25,t3,t8]
+ .obtain t15|t15:=t15
+  .linarith only[bad,floor,height,pos,t0,t1,t10,t11,t13,t14,t15,t16,t2,t24,t25,t3,t7,t8]
+  .linarith only[bad,height,pos,t0,t10,t11,t12,t14,t15,t16,t2,zz0]
+theorem edgeRate9x391good (height:h=32) : edgeRate9x391.GoodG9 13 h:=by
+ refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
+ intro i v k r e w g a c x D facts act fund pos floor cash9
+ rcases facts with ⟨base,cur|cur|cur|cur⟩
+ .exact edgeRate9x391c0 base cur act cash9 height pos floor
+ .exact edgeRate9x391c1 base cur act cash9 height pos floor
+ .exact edgeRate9x391c2 base cur act cash9 height pos floor
+ .exact edgeRate9x391c3 base cur act cash9 height pos floor
+end
+theorem extra9x391 {x:ℕ->ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=128 /\ 256<=y /\ y<=8192 /\ 5*m<=400+2*y)) (jcap:2*m<=y-1370):EdgeHyp9x391 x db dp fund:=by
+ have heq:=row.1
+ have hh:=ac.hh
+ have yd:=ac.yd
+ have fee:=Int.cast_le (R:=ℚ).mpr jcap
+ obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,charge9,dn,bcap,refund,pay⟩:=
+    ac.dueG9 edgeRate9x391 13 (edgeRate9x391good (by omega))
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
+ simp only[EdgeRate70.due,edgeRate9x391] at pay
+ have cap75:=Int.cast_le (R:=ℚ).mpr pay
+ have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -32 by omega)
+ push_cast at cap75 dh75 fee
+ unfold EdgeHyp9x391
+ have hq: (h:ℚ)=32:=by exact_mod_cast (show h=32 by omega)
+ unfold yDegree at ie ic charge9 bcap yd ⊢
+ linarith only[ii,iv,ik,ir,ie,ig,ic,cap75,dh75,bcap,fee,yd,refund,charge9,hq]
+section
+def edgeRate9x392 : EdgeRate70 :=⟨1,6510,-6511,-3924,5652,-7962,2616,7962,1962,383⟩
+variable {i v k r e w g a c x D h fund:ℤ}
+private theorem edgeRate9x392c0 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x392.value i v k r e g c x D+61*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
+ have hg:¬0<g:=by clear * - t13 height; omega
+ have zero9:=cash9 (by clear * - t13;omega)
+ suffices answer:0<=1*k+6510*r-6511*e-3924*g+5652*i-7962*v+2616*D+1962*c+383*x+61*fund by
+  simp only[EdgeRate70.value,edgeRate9x392,if_neg hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(1*k+6510*r-6511*e-3924*g+5652*i-7962*v+2616*D+1962*c+383*x+61*fund):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (0:ℤ)
+ .linarith only[t12,t4,t5,zz0]
+ .obtain zz1|zz1:=lt_or_ge ((r-e)/2) (1:ℤ)
+  .obtain t16|t16:=t16
+   .obtain t15|t15:=t15
+    .obtain t21|t21|t21:=t21
+     .linarith only[height,t1,t12,t15,t2,t21,t4,t6,zz1]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,height,t0,t10,t12,t13,t14,t16,t20,t21,t4,t9,zero9,zz0]
+      .linarith only[height,t1,t12,t15,t2,t20,t4,t6,zz1]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t16,t20,t4,t9,zero9,zz0]
+      .obtain t19|t19|t19|t19:=t19
+       .linarith only[t12,t19,t4,zz1]
+       .linarith only[bad,height,t0,t11,t12,t13,t14,t16,t19,t20,t21,t9,zero9,zz0]
+       .linarith only[bad,height,t11,t12,t13,t14,t16,t19,t20,t21,t4,t9,zero9,zz0]
+       .linarith only[bad,height,t0,t11,t12,t13,t16,t19,t20,t21,t4,t9,zero9,zz0]
+     .obtain t22|t22|t22:=t22
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t21,t22,t4,t7,t9,zz0]
+      .linarith only[height,t1,t12,t15,t2,t22,t4,t6,zz1]
+      .linarith only[height,t21,t22]
+    .obtain t21|t21|t21:=t21
+     .linarith only[height,t12,t15,t21,t4,zz1]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,height,pos,t0,t1,t10,t12,t13,t16,t2,t20,t21,t4,t7,t9,zero9,zz0,zz1]
+      .linarith only[height,t20,t21]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t16,t20,t4,t9,zero9,zz0]
+      .obtain t19|t19|t19|t19:=t19
+       .linarith only[t12,t19,t4,zz1]
+       .linarith only[bad,height,t0,t11,t12,t13,t14,t16,t19,t20,t21,t9,zero9,zz0]
+       .linarith only[bad,height,t11,t12,t13,t14,t16,t19,t20,t21,t4,t9,zero9,zz0]
+       .linarith only[bad,height,t0,t11,t12,t13,t16,t19,t20,t21,t4,t9,zero9,zz0]
+     .obtain t22|t22|t22:=t22
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t21,t22,t4,t7,t9,zz0]
+      .linarith only[height,t21,t22]
+      .linarith only[height,t21,t22]
+   .linarith only[t12,t16,t4,zz1]
+  .obtain t15|t15:=t15
+   .obtain t22|t22|t22:=t22
+    .linarith only[bad,pos,t0,t10,t12,t13,t15,t2,t22,t4,t7,t9,zz1]
+    .linarith only[bad,height,pos,t1,t10,t11,t13,t15,t2,t22,t4,t7,t9]
+    .obtain t20|t20|t20|t20:=t20
+     .linarith only[bad,height,t0,t10,t12,t13,t2,t20,t22,t4,t6,t9,zero9,zz1]
+     .linarith only[height,t20,t22]
+     .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t2,t20,t4,t9,zero9,zz1]
+     .linarith only[bad,height,t0,t11,t12,t13,t14,t2,t20,t22,t4,t9,zero9,zz1]
+   .obtain t22|t22|t22:=t22
+    .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t4,t6,t9,zz1]
+    .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t22,t4,t7,t9]
+    .obtain t20|t20|t20|t20:=t20
+     .linarith only[bad,height,t0,t10,t12,t13,t2,t20,t22,t4,t7,t9,zero9,zz1]
+     .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t20,t4,t7,t9]
+     .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t2,t20,t4,t9,zero9,zz1]
+     .linarith only[bad,height,t0,t11,t12,t13,t14,t2,t20,t22,t4,t9,zero9,zz1]
+private theorem edgeRate9x392c1 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase170 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x392.value i v k r e g c x D+61*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:0<=1*k+6510*r-6511*e-3924*g+5652*i-7962*v+2616*D+7962*e+1962*c+383*x+61*fund by
+  simp only[EdgeRate70.value,edgeRate9x392,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(1*k+6510*r-6511*e-3924*g+5652*i-7962*v+2616*D+7962*e+1962*c+383*x+61*fund):=by clear * - hn;omega
+ linarith only[bad,height,pos,t0,t10,t11,t13,t2,t24,t3,t6,t9]
+private theorem edgeRate9x392c2 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase270 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x392.value i v k r e g c x D+61*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:0<=1*k+6510*r-6511*e-3924*g+5652*i-7962*v+2616*D+7962*e+1962*c+383*x+61*fund by
+  simp only[EdgeRate70.value,edgeRate9x392,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(1*k+6510*r-6511*e-3924*g+5652*i-7962*v+2616*D+7962*e+1962*c+383*x+61*fund):=by clear * - hn;omega
+ obtain t26|t26:=t26
+ .obtain t27|t27:=t27
+  .obtain t17|t17|t17:=t17
+   .linarith only[bad,gi,pos,t0,t10,t16,t17,t24,t25,t27,t5,t7]
+   .obtain t30|t30|t30|t30:=t30
+    .linarith only[height,t17,t30]
+    .linarith only[bad,pos,t0,t10,t14,t17,t27,t30,t5,t6,t9]
+    .linarith only[bad,gi,height,pos,t0,t10,t13,t16,t24,t27,t28,t30,t7,t8]
+    .linarith only[bad,height,pos,t0,t10,t13,t14,t2,t24,t25,t30,t7,t9]
+   .linarith only[bad,height,pos,t0,t10,t13,t14,t17,t25,t27,t5,t6]
+  .obtain t17|t17|t17:=t17
+   .linarith only[bad,pos,t0,t10,t14,t16,t17,t2,t24,t26,t27,t7]
+   .obtain t30|t30|t30|t30:=t30
+    .linarith only[height,t17,t30]
+    .linarith only[bad,pos,t0,t10,t14,t17,t2,t24,t27,t30,t7,t9]
+    .linarith only[bad,height,pos,t0,t10,t13,t14,t2,t24,t26,t30,t7,t8,t9]
+    .linarith only[bad,height,pos,t0,t10,t13,t14,t2,t24,t25,t30,t7,t9]
+   .linarith only[bad,height,pos,t0,t10,t13,t14,t17,t2,t24,t26,t27,t7]
+ .obtain t30|t30|t30|t30:=t30
+  .linarith only[bad,height,pos,t0,t10,t14,t16,t2,t24,t25,t26,t30,t7]
+  .linarith only[bad,height,pos,t0,t10,t14,t16,t2,t24,t25,t26,t30,t7]
+  .linarith only[bad,height,pos,t0,t10,t14,t2,t24,t25,t26,t30,t7,t8,t9]
+  .linarith only[bad,height,pos,t0,t10,t13,t14,t2,t24,t25,t30,t7,t9]
+private theorem edgeRate9x392c3 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase370 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x392.value i v k r e g c x D+61*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:0<=1*k+6510*r-6511*e-3924*g+5652*i-7962*v+2616*D+7962*e+1962*c+383*x+61*fund by
+  simp only[EdgeRate70.value,edgeRate9x392,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(1*k+6510*r-6511*e-3924*g+5652*i-7962*v+2616*D+7962*e+1962*c+383*x+61*fund):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (45:ℤ)
+ .obtain t18|t18|t18|t18:=t18
+  .linarith only[bad,height,pos,t0,t1,t10,t11,t18,t24,t25,t3,t7,t8,t9]
+  .linarith only[bad,height,pos,t0,t1,t10,t13,t18,t24,t25,t3,t7,t8,t9]
+  .linarith only[bad,height,pos,t10,t11,t12,t13,t18,t2,t24,t4,t7,t8,t9,zz0]
+  .linarith only[bad,floor,height,t0,t1,t10,t11,t16,t18,t24,t25,t3,t8,t9]
+ .obtain t15|t15:=t15
+  .linarith only[bad,height,pos,t0,t1,t10,t11,t15,t24,t25,t3,t7,t8,t9]
+  .obtain t23|t23|t23|t23:=t23
+   .linarith only[bad,height,pos,t0,t1,t10,t11,t23,t24,t25,t3,t7,t8,t9]
+   .linarith only[bad,height,pos,t0,t1,t10,t13,t23,t24,t25,t3,t7,t8,t9]
+   .linarith only[bad,height,pos,t0,t10,t11,t13,t14,t16,t2,t23,t24,t7,t8]
+   .linarith only[bad,height,pos,t0,t1,t10,t11,t12,t14,t15,t16,t23,t7,zz0]
+theorem edgeRate9x392good (height:h=32) : edgeRate9x392.GoodG9 61 h:=by
+ refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
+ intro i v k r e w g a c x D facts act fund pos floor cash9
+ rcases facts with ⟨base,cur|cur|cur|cur⟩
+ .exact edgeRate9x392c0 base cur act cash9 height pos floor
+ .exact edgeRate9x392c1 base cur act cash9 height pos floor
+ .exact edgeRate9x392c2 base cur act cash9 height pos floor
+ .exact edgeRate9x392c3 base cur act cash9 height pos floor
+end
+theorem extra9x392 {x:ℕ->ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=128 /\ 256<=y /\ y<=8192 /\ 5*m<=400+2*y)) (jcap:32*m<=11*y-1024):EdgeHyp9x392 x db dp fund:=by
+ have heq:=row.1
+ have hh:=ac.hh
+ have yd:=ac.yd
+ have fee:=Int.cast_le (R:=ℚ).mpr jcap
+ obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,charge9,dn,bcap,refund,pay⟩:=
+    ac.dueG9 edgeRate9x392 61 (edgeRate9x392good (by omega))
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
+ simp only[EdgeRate70.due,edgeRate9x392] at pay
+ have cap75:=Int.cast_le (R:=ℚ).mpr pay
+ have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -32 by omega)
+ push_cast at cap75 dh75 fee
+ unfold EdgeHyp9x392
+ have hq: (h:ℚ)=32:=by exact_mod_cast (show h=32 by omega)
+ unfold yDegree at ie ic charge9 bcap yd ⊢
+ linarith only[ii,iv,ik,ir,ie,ig,ic,cap75,dh75,bcap,fee,yd,refund,charge9,hq]
+section
+def edgeRate9x393 : EdgeRate70 :=⟨0,1568,-1568,-945,1383,-1911,630,1911,473,30⟩
+variable {i v k r e w g a c x D h fund:ℤ}
+private theorem edgeRate9x393c0 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
+ {δ:ℤ} (pole9:δ=0 \/ (δ=1 /\ v=0 /\ 3<=a /\ 2-i<=r /\ 2+e-2*i<=r)) (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  658*δ<=edgeRate9x393.value i v k r e g c x D+31*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
+ have hg:¬0<g:=by clear * - t13 height; omega
+ have zero9:=cash9 (by clear * - t13;omega)
+ suffices answer:658*δ<=1568*r-1568*e-945*g+1383*i-1911*v+630*D+473*c+30*x+31*fund by
+  simp only[EdgeRate70.value,edgeRate9x393,if_neg hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=658*δ-1-(1568*r-1568*e-945*g+1383*i-1911*v+630*D+473*c+30*x+31*fund):=by clear * - hn;omega
+ rcases pole9 with rfl|⟨rfl,pv,pa,pr9,ps9⟩
+ .obtain zz0|zz0:=lt_or_ge ((r-e)/2) (0:ℤ)
+  .linarith only[t12,t4,t5,zz0]
+  .obtain zz1|zz1:=lt_or_ge ((r-e)/2) (1:ℤ)
+   .obtain t16|t16:=t16
+    .obtain t15|t15:=t15
+     .obtain t22|t22|t22:=t22
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t9,zz0]
+      .linarith only[height,t1,t12,t15,t2,t22,t4,t6,zz1]
+      .obtain t20|t20|t20|t20:=t20
+       .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t9,zz0]
+       .linarith only[height,t20,t22]
+       .linarith only[bad,height,t10,t11,t12,t13,t14,t16,t2,t20,t4,t9,zero9,zz0]
+       .linarith only[bad,height,t11,t12,t13,t14,t16,t2,t20,t22,t4,t9,zero9,zz0]
+     .obtain t22|t22|t22:=t22
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t9,zz0]
+      .linarith only[height,t12,t15,t22,t4,zz1]
+      .obtain t20|t20|t20|t20:=t20
+       .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t9,zz0]
+       .linarith only[height,t20,t22]
+       .linarith only[bad,height,t10,t11,t12,t13,t14,t16,t2,t20,t4,t9,zero9,zz0]
+       .linarith only[bad,height,t11,t12,t13,t14,t16,t2,t20,t22,t4,t9,zero9,zz0]
+    .linarith only[t12,t16,t4,zz1]
+   .obtain t15|t15:=t15
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t9,zz1]
+     .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t22,t4,t6,t9]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t2,t20,t9,zz1]
+      .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t20,t4,t6,t9]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t2,t20,t4,t9,zero9,zz1]
+      .linarith only[bad,height,t0,t11,t12,t13,t14,t2,t20,t22,t4,t9,zero9,zz1]
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t9,zz1]
+     .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t22,t4,t9]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t2,t20,t9,zz1]
+      .linarith only[height,t20,t22]
+      .linarith only[bad,floor,height,t0,t10,t11,t12,t13,t14,t2,t20,t4,t9,zz1]
+      .linarith only[bad,height,t0,t11,t12,t13,t14,t2,t20,t22,t4,t9,zero9,zz1]
+ .obtain t15|t15:=t15
+  .obtain t22|t22|t22:=t22
+   .linarith only[bad,pos,pr9,pv,t10,t13,t2,t22,t4,t9]
+   .linarith only[bad,height,pos,pv,t10,t11,t13,t15,t2,t22,t4,t6,t9]
+   .obtain t20|t20|t20|t20:=t20
+    .linarith only[bad,pos,pr9,pv,t10,t13,t2,t20,t4,t9]
+    .linarith only[bad,height,pos,pv,t0,t1,t10,t11,t13,t15,t2,t20,t22,t4,t6,t9]
+    .linarith only[bad,floor,height,pr9,pv,t10,t11,t13,t14,t2,t20,t4,t9]
+    .linarith only[bad,height,pr9,pv,t11,t13,t14,t2,t20,t22,t4,t9,zero9]
+  .obtain t22|t22|t22:=t22
+   .linarith only[bad,pos,pr9,pv,t10,t13,t2,t22,t4,t9]
+   .linarith only[bad,height,pos,pv,t0,t10,t11,t13,t15,t22,t4,t9]
+   .obtain t20|t20|t20|t20:=t20
+    .linarith only[bad,pos,pr9,pv,t10,t13,t2,t20,t4,t9]
+    .linarith only[bad,height,pos,pv,t0,t10,t11,t13,t15,t20,t4,t9]
+    .linarith only[bad,floor,height,pr9,pv,t10,t11,t13,t14,t2,t20,t4,t9]
+    .linarith only[bad,height,pr9,pv,t11,t13,t14,t2,t20,t22,t4,t9,zero9]
+private theorem edgeRate9x393c1 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase170 i v k r e w g a c x D h)
+ {δ:ℤ} (pole9:δ=0 \/ (δ=1 /\ v=0 /\ 3<=a /\ 2-i<=r /\ 2+e-2*i<=r)) (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  658*δ<=edgeRate9x393.value i v k r e g c x D+31*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:658*δ<=1568*r-1568*e-945*g+1383*i-1911*v+630*D+1911*e+473*c+30*x+31*fund by
+  simp only[EdgeRate70.value,edgeRate9x393,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=658*δ-1-(1568*r-1568*e-945*g+1383*i-1911*v+630*D+1911*e+473*c+30*x+31*fund):=by clear * - hn;omega
+ rcases pole9 with rfl|⟨rfl,pv,pa,pr9,ps9⟩
+ .linarith only[bad,height,pos,t0,t10,t11,t13,t2,t24,t3,t9]
+ .linarith only[bad,height,pos,pv,t0,t10,t11,t13,t24,t3,t9]
+private theorem edgeRate9x393c2 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase270 i v k r e w g a c x D h)
+ {δ:ℤ} (pole9:δ=0 \/ (δ=1 /\ v=0 /\ 3<=a /\ 2-i<=r /\ 2+e-2*i<=r)) (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  658*δ<=edgeRate9x393.value i v k r e g c x D+31*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:658*δ<=1568*r-1568*e-945*g+1383*i-1911*v+630*D+1911*e+473*c+30*x+31*fund by
+  simp only[EdgeRate70.value,edgeRate9x393,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=658*δ-1-(1568*r-1568*e-945*g+1383*i-1911*v+630*D+1911*e+473*c+30*x+31*fund):=by clear * - hn;omega
+ rcases pole9 with rfl|⟨rfl,pv,pa,pr9,ps9⟩
+ .obtain t26|t26:=t26
+  .obtain t15|t15:=t15
+   .obtain t17|t17|t17:=t17
+    .obtain t27|t27:=t27
+     .linarith only[bad,height,pos,t0,t10,t14,t16,t17,t26,t27,t5]
+     .linarith only[bad,height,pos,t0,t10,t14,t16,t17,t2,t26,t27]
+    .linarith only[height,t15,t17]
+    .linarith only[bad,height,pos,t0,t10,t14,t15,t17,t2,t26,t5]
+   .obtain t30|t30|t30|t30:=t30
+    .linarith only[height,t15,t30]
+    .obtain t27|t27:=t27
+     .linarith only[bad,pos,t0,t10,t14,t15,t27,t30,t5,t9]
+     .linarith only[bad,pos,t0,t10,t14,t15,t2,t27,t30,t9]
+    .linarith only[bad,height,pos,t0,t10,t13,t14,t2,t24,t26,t30,t7,t8,t9]
+    .linarith only[bad,height,pos,t0,t10,t13,t14,t2,t25,t30,t9]
+  .obtain t30|t30|t30|t30:=t30
+   .linarith only[bad,height,pos,t0,t10,t14,t16,t2,t25,t26,t30]
+   .linarith only[bad,height,pos,t0,t10,t14,t16,t2,t25,t26,t30]
+   .linarith only[bad,height,pos,t0,t10,t14,t2,t24,t25,t26,t30,t7,t8,t9]
+   .linarith only[bad,height,pos,t0,t10,t13,t14,t2,t25,t30,t9]
+ .obtain t17|t17|t17:=t17
+  .linarith only[bad,gi,height,pos,pr9,pv,t0,t10,t16,t17,t25]
+  .obtain t30|t30|t30|t30:=t30
+   .linarith only[height,t17,t30]
+   .linarith only[bad,gi,pos,pr9,pv,t0,t10,t17,t30,t9]
+   .linarith only[bad,gi,height,pa,pos,pv,t0,t10,t13,t24,t25,t30,t7,t9]
+   .linarith only[bad,height,pos,pv,t10,t13,t2,t25,t3,t30,t9]
+  .linarith only[bad,gi,height,pos,pr9,pv,t0,t10,t13,t17,t25]
+private theorem edgeRate9x393c3 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase370 i v k r e w g a c x D h)
+ {δ:ℤ} (pole9:δ=0 \/ (δ=1 /\ v=0 /\ 3<=a /\ 2-i<=r /\ 2+e-2*i<=r)) (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  658*δ<=edgeRate9x393.value i v k r e g c x D+31*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:658*δ<=1568*r-1568*e-945*g+1383*i-1911*v+630*D+1911*e+473*c+30*x+31*fund by
+  simp only[EdgeRate70.value,edgeRate9x393,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=658*δ-1-(1568*r-1568*e-945*g+1383*i-1911*v+630*D+1911*e+473*c+30*x+31*fund):=by clear * - hn;omega
+ rcases pole9 with rfl|⟨rfl,pv,pa,pr9,ps9⟩
+ .obtain zz0|zz0:=lt_or_ge ((r-e)/2) (45:ℤ)
+  .obtain t18|t18|t18|t18:=t18
+   .linarith only[bad,floor,height,t1,t10,t11,t12,t16,t18,t2,t24,t25,t3,t4,t7,t8,t9,zz0]
+   .linarith only[bad,height,pos,t0,t10,t13,t18,t24,t25,t3,t5,t8,t9]
+   .linarith only[bad,height,pos,t10,t11,t12,t13,t18,t2,t24,t4,t7,t8,t9,zz0]
+   .linarith only[bad,floor,height,t1,t10,t11,t16,t18,t2,t24,t25,t3,t8,t9]
+  .obtain t15|t15:=t15
+   .linarith only[bad,floor,height,pos,t0,t1,t10,t11,t14,t15,t16,t2,t24,t25,t3,t7,t8,t9]
+   .linarith only[bad,height,pos,t0,t10,t11,t12,t14,t15,t16,zz0]
+ .obtain t18|t18|t18|t18:=t18
+  .linarith only[bad,floor,height,pa,pos,pv,t0,t10,t11,t16,t18,t2,t24,t26,t3,t7,t9]
+  .linarith only[bad,pa,pos,pv,t0,t10,t18,t24,t25,t3,t5,t9]
+  .linarith only[bad,height,pa,pos,pv,t0,t10,t11,t13,t18,t24,t3,t7,t9]
+  .linarith only[bad,floor,height,pa,pv,t10,t11,t16,t18,t2,t24,t26,t3,t9]
+theorem edgeRate9x393good (height:h=32) : edgeRate9x393.GoodP9 31 658 h:=by
+ refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
+ intro i v k r e w g a c x D facts act δ pole9 fund pos floor cash9
+ rcases facts with ⟨base,cur|cur|cur|cur⟩
+ .exact edgeRate9x393c0 base cur pole9 act cash9 height pos floor
+ .exact edgeRate9x393c1 base cur pole9 act cash9 height pos floor
+ .exact edgeRate9x393c2 base cur pole9 act cash9 height pos floor
+ .exact edgeRate9x393c3 base cur pole9 act cash9 height pos floor
+end
+theorem polePay9x393 {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (po:PoleLedger9 x h H y m db dp fund τ) (heq:H=128) (jcap:512*m<=28735+176*y):PoleHyp9x393 x db dp fund τ:=by
+ have hh:=ac.hh
+ have yd:=ac.yd
+ have fee:=Int.cast_le (R:=ℚ).mpr jcap
+ push_cast at fee
+ obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,charge9,dn,bcap,refund,pay⟩:=
+    po.duePole9 edgeRate9x393 31 658 (edgeRate9x393good (by omega))
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
+ simp only[EdgeRate70.due,edgeRate9x393] at pay
+ have cap75:=Int.cast_le (R:=ℚ).mpr pay
+ have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -32 by omega)
+ push_cast at cap75 dh75
+ unfold PoleHyp9x393
+ have hq: (h:ℚ)=32:=by exact_mod_cast (show h=32 by omega)
+ unfold yDegree at ie ic charge9 bcap yd ⊢
+ linarith only[ii,iv,ik,ir,ie,ig,ic,cap75,dh75,bcap,fee,yd,refund,charge9,hq]
+section
+def edgeRate9x440 : EdgeRate70 :=⟨0,1638,-1638,-987,1435,-2000,658,1972,494,33⟩
+variable {i v k r e w g a c x D h fund:ℤ}
+private theorem edgeRate9x440c0 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
+ {δ:ℤ} (pole9:δ=0 \/ (δ=1 /\ v=0 /\ 3<=a /\ 2-i<=r /\ 2+e-2*i<=r)) (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  639*δ<=edgeRate9x440.value i v k r e g c x D+32*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
+ have hg:¬0<g:=by clear * - t13 height; omega
+ have zero9:=cash9 (by clear * - t13;omega)
+ suffices answer:639*δ<=1638*r-1638*e-987*g+1435*i-2000*v+658*D+494*c+33*x+32*fund by
+  simp only[EdgeRate70.value,edgeRate9x440,if_neg hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=639*δ-1-(1638*r-1638*e-987*g+1435*i-2000*v+658*D+494*c+33*x+32*fund):=by clear * - hn;omega
+ rcases pole9 with rfl|⟨rfl,pv,pa,pr9,ps9⟩
+ .obtain zz0|zz0:=lt_or_ge ((r-e)/2) (0:ℤ)
+  .linarith only[t12,t4,t5,zz0]
+  .obtain zz1|zz1:=lt_or_ge ((r-e)/2) (1:ℤ)
+   .obtain t16|t16:=t16
+    .obtain t15|t15:=t15
+     .obtain t22|t22|t22:=t22
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t9,zz0]
+      .linarith only[height,t1,t12,t15,t2,t22,t4,t6,zz1]
+      .obtain t20|t20|t20|t20:=t20
+       .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t9,zz0]
+       .linarith only[bad,height,pos,t0,t10,t11,t12,t13,t2,t20,t22,t3,t4,t9,zz0]
+       .linarith only[bad,floor,height,t0,t10,t11,t12,t13,t14,t16,t20,t4,t9,zz0]
+       .linarith only[bad,height,t11,t12,t13,t14,t16,t2,t20,t22,t4,t9,zero9,zz0]
+     .obtain t22|t22|t22:=t22
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t9,zz0]
+      .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t22,t4,t9]
+      .obtain t20|t20|t20|t20:=t20
+       .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t9,zz0]
+       .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t20,t4,t9]
+       .linarith only[bad,floor,height,t0,t10,t11,t12,t13,t14,t16,t20,t4,t9,zz0]
+       .linarith only[bad,height,t11,t12,t13,t14,t16,t2,t20,t22,t4,t9,zero9,zz0]
+    .linarith only[t12,t16,t4,zz1]
+   .obtain t16|t16:=t16
+    .obtain t15|t15:=t15
+     .obtain t22|t22|t22:=t22
+      .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t9,zz1]
+      .linarith only[bad,height,pos,t10,t11,t13,t15,t16,t2,t22,t4,t6,t9]
+      .obtain t20|t20|t20|t20:=t20
+       .linarith only[bad,pos,t0,t10,t12,t13,t2,t20,t9,zz1]
+       .linarith only[bad,height,pos,t0,t10,t11,t12,t13,t2,t20,t22,t3,t4,t9,zz1]
+       .linarith only[bad,floor,height,t0,t10,t11,t12,t13,t14,t16,t20,t4,t9,zz0]
+       .linarith only[bad,height,t11,t12,t13,t14,t16,t2,t20,t22,t4,t9,zero9,zz1]
+     .obtain t22|t22|t22:=t22
+      .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t9,zz1]
+      .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t22,t4,t9]
+      .obtain t20|t20|t20|t20:=t20
+       .linarith only[bad,pos,t0,t10,t12,t13,t2,t20,t9,zz1]
+       .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t20,t4,t9]
+       .linarith only[bad,floor,height,t0,t10,t11,t12,t13,t14,t16,t20,t4,t9,zz0]
+       .linarith only[bad,height,t11,t12,t13,t14,t16,t2,t20,t22,t4,t9,zero9,zz1]
+    .obtain t15|t15:=t15
+     .obtain t22|t22|t22:=t22
+      .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t9,zz1]
+      .linarith only[bad,height,pos,t1,t10,t11,t13,t15,t2,t22,t4,t7,t9]
+      .obtain t20|t20|t20|t20:=t20
+       .linarith only[bad,pos,t0,t10,t12,t13,t2,t20,t9,zz1]
+       .linarith only[bad,height,pos,t0,t10,t11,t13,t16,t2,t20,t22,t4,t9]
+       .linarith only[bad,height,t0,t10,t11,t12,t13,t16,t2,t20,t4,t9,zero9,zz1]
+       .linarith only[bad,height,t0,t11,t12,t13,t16,t2,t20,t22,t4,t9,zero9,zz1]
+     .obtain t22|t22|t22:=t22
+      .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t9,zz1]
+      .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t22,t4,t9]
+      .obtain t20|t20|t20|t20:=t20
+       .linarith only[bad,pos,t0,t10,t12,t13,t2,t20,t9,zz1]
+       .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t20,t4,t9]
+       .linarith only[bad,height,t0,t10,t11,t12,t13,t16,t2,t20,t4,t9,zero9,zz1]
+       .linarith only[bad,height,t0,t11,t12,t13,t16,t2,t20,t22,t4,t9,zero9,zz1]
+ .obtain t15|t15:=t15
+  .obtain t22|t22|t22:=t22
+   .linarith only[bad,pos,pr9,pv,t10,t13,t2,t22,t4,t9]
+   .linarith only[bad,height,pos,pv,t10,t11,t13,t15,t2,t22,t4,t6,t9]
+   .obtain t20|t20|t20|t20:=t20
+    .linarith only[bad,pos,pr9,pv,t10,t13,t2,t20,t4,t9]
+    .linarith only[bad,height,pos,pv,t10,t11,t13,t15,t2,t20,t4,t6,t9]
+    .linarith only[bad,height,pr9,pv,t10,t11,t13,t14,t2,t20,t4,t9,zero9]
+    .linarith only[bad,height,pr9,pv,t11,t13,t14,t2,t20,t22,t4,t9,zero9]
+  .obtain t22|t22|t22:=t22
+   .linarith only[bad,pos,pr9,pv,t10,t13,t2,t22,t4,t9]
+   .linarith only[bad,height,pos,pv,t0,t10,t11,t13,t15,t22,t4,t9]
+   .obtain t20|t20|t20|t20:=t20
+    .linarith only[bad,pos,pr9,pv,t10,t13,t2,t20,t4,t9]
+    .linarith only[height,t20,t22]
+    .linarith only[bad,height,pr9,pv,t10,t11,t13,t14,t2,t20,t4,t9,zero9]
+    .linarith only[bad,height,pr9,pv,t11,t13,t14,t2,t20,t22,t4,t9,zero9]
+private theorem edgeRate9x440c1 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase170 i v k r e w g a c x D h)
+ {δ:ℤ} (pole9:δ=0 \/ (δ=1 /\ v=0 /\ 3<=a /\ 2-i<=r /\ 2+e-2*i<=r)) (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  639*δ<=edgeRate9x440.value i v k r e g c x D+32*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:639*δ<=1638*r-1638*e-987*g+1435*i-2000*v+658*D+1972*e+494*c+33*x+32*fund by
+  simp only[EdgeRate70.value,edgeRate9x440,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=639*δ-1-(1638*r-1638*e-987*g+1435*i-2000*v+658*D+1972*e+494*c+33*x+32*fund):=by clear * - hn;omega
+ rcases pole9 with rfl|⟨rfl,pv,pa,pr9,ps9⟩
+ .linarith only[bad,height,pos,t0,t10,t11,t13,t2,t24,t3,t9]
+ .linarith only[bad,height,pos,pv,t0,t10,t11,t13,t24,t3,t9]
+private theorem edgeRate9x440c2 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase270 i v k r e w g a c x D h)
+ {δ:ℤ} (pole9:δ=0 \/ (δ=1 /\ v=0 /\ 3<=a /\ 2-i<=r /\ 2+e-2*i<=r)) (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  639*δ<=edgeRate9x440.value i v k r e g c x D+32*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:639*δ<=1638*r-1638*e-987*g+1435*i-2000*v+658*D+1972*e+494*c+33*x+32*fund by
+  simp only[EdgeRate70.value,edgeRate9x440,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=639*δ-1-(1638*r-1638*e-987*g+1435*i-2000*v+658*D+1972*e+494*c+33*x+32*fund):=by clear * - hn;omega
+ rcases pole9 with rfl|⟨rfl,pv,pa,pr9,ps9⟩
+ .obtain t27|t27:=t27
+  .obtain t17|t17|t17:=t17
+   .linarith only[bad,gi,height,pos,t0,t10,t16,t17,t25,t27,t5]
+   .obtain t30|t30|t30|t30:=t30
+    .linarith only[height,t17,t30]
+    .linarith only[bad,gi,pos,t0,t10,t16,t17,t27,t30,t5]
+    .linarith only[bad,gi,height,pos,t0,t10,t13,t24,t25,t27,t30,t7,t8,t9]
+    .linarith only[bad,height,pos,t0,t10,t13,t14,t2,t25,t30,t9]
+   .linarith only[bad,gi,pos,t0,t10,t17,t25,t27,t5,t9]
+  .obtain t17|t17|t17:=t17
+   .linarith only[bad,height,pos,t0,t10,t14,t16,t17,t2,t25,t27]
+   .obtain t30|t30|t30|t30:=t30
+    .linarith only[height,t17,t30]
+    .linarith only[bad,pos,t0,t10,t14,t16,t17,t2,t27,t30]
+    .linarith only[bad,height,pos,t0,t10,t13,t14,t2,t24,t25,t30,t7,t8,t9]
+    .linarith only[bad,height,pos,t0,t10,t13,t14,t2,t25,t30,t9]
+   .linarith only[bad,height,pos,t0,t10,t13,t14,t17,t2,t25,t27]
+ .obtain t17|t17|t17:=t17
+  .linarith only[bad,gi,height,pos,pr9,pv,t0,t10,t16,t17,t25]
+  .obtain t30|t30|t30|t30:=t30
+   .linarith only[height,t17,t30]
+   .linarith only[bad,gi,pos,pr9,pv,t0,t10,t17,t30,t9]
+   .linarith only[bad,gi,height,pa,pos,pv,t0,t10,t13,t24,t25,t30,t7,t9]
+   .linarith only[bad,height,pos,pv,t10,t13,t2,t25,t3,t30,t9]
+  .linarith only[bad,gi,height,pos,pr9,pv,t0,t10,t13,t17,t25]
+private theorem edgeRate9x440c3 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase370 i v k r e w g a c x D h)
+ {δ:ℤ} (pole9:δ=0 \/ (δ=1 /\ v=0 /\ 3<=a /\ 2-i<=r /\ 2+e-2*i<=r)) (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  639*δ<=edgeRate9x440.value i v k r e g c x D+32*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:639*δ<=1638*r-1638*e-987*g+1435*i-2000*v+658*D+1972*e+494*c+33*x+32*fund by
+  simp only[EdgeRate70.value,edgeRate9x440,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=639*δ-1-(1638*r-1638*e-987*g+1435*i-2000*v+658*D+1972*e+494*c+33*x+32*fund):=by clear * - hn;omega
+ rcases pole9 with rfl|⟨rfl,pv,pa,pr9,ps9⟩
+ .obtain zz0|zz0:=lt_or_ge ((r-e)/2) (45:ℤ)
+  .obtain t18|t18|t18|t18:=t18
+   .linarith only[bad,floor,height,t1,t10,t11,t12,t16,t18,t2,t24,t25,t3,t4,t7,t8,t9,zz0]
+   .linarith only[bad,height,pos,t0,t10,t13,t18,t24,t25,t3,t5,t8,t9]
+   .linarith only[bad,height,pos,t10,t11,t12,t13,t18,t2,t24,t4,t7,t8,t9,zz0]
+   .linarith only[bad,floor,height,t1,t10,t11,t16,t18,t2,t24,t25,t3,t8,t9]
+  .obtain t15|t15:=t15
+   .linarith only[bad,floor,height,pos,t0,t1,t10,t11,t14,t15,t16,t2,t24,t25,t3,t7,t8,t9]
+   .linarith only[bad,height,pos,t0,t10,t11,t12,t14,t15,t16,t2,zz0]
+ .obtain t18|t18|t18|t18:=t18
+  .linarith only[bad,floor,height,pa,pos,pv,t0,t10,t11,t16,t18,t2,t24,t26,t3,t7,t9]
+  .linarith only[bad,pa,pos,pv,t0,t10,t18,t24,t25,t3,t5,t9]
+  .linarith only[bad,height,pa,pos,pv,t0,t10,t11,t13,t18,t24,t3,t7,t9]
+  .linarith only[bad,floor,height,pa,pv,t10,t11,t16,t18,t2,t24,t26,t3,t9]
+theorem edgeRate9x440good (height:h=32) : edgeRate9x440.GoodP9 32 639 h:=by
+ refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
+ intro i v k r e w g a c x D facts act δ pole9 fund pos floor cash9
+ rcases facts with ⟨base,cur|cur|cur|cur⟩
+ .exact edgeRate9x440c0 base cur pole9 act cash9 height pos floor
+ .exact edgeRate9x440c1 base cur pole9 act cash9 height pos floor
+ .exact edgeRate9x440c2 base cur pole9 act cash9 height pos floor
+ .exact edgeRate9x440c3 base cur pole9 act cash9 height pos floor
+end
+theorem polePay9x440 {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (po:PoleLedger9 x h H y m db dp fund τ) (heq:H=128) (jcap:1000*(m:ℚ)<=899376+246*(y:ℚ)-276*((x 18-x 19)/2)):PoleHyp9x440 x db dp fund τ:=by
+ have hh:=ac.hh
+ have yd:=ac.yd
+ have fee:=jcap
+ obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,charge9,dn,bcap,refund,pay⟩:=
+    po.duePole9 edgeRate9x440 32 639 (edgeRate9x440good (by omega))
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
+ simp only[EdgeRate70.due,edgeRate9x440] at pay
+ have cap75:=Int.cast_le (R:=ℚ).mpr pay
+ have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -32 by omega)
+ push_cast at cap75 dh75
+ unfold PoleHyp9x440
+ have hq: (h:ℚ)=32:=by exact_mod_cast (show h=32 by omega)
+ unfold yDegree at ie ic charge9 bcap yd ⊢
+ linarith only[ii,iv,ik,ir,ie,ig,ic,cap75,dh75,bcap,fee,yd,refund,charge9,hq]
+section
+def edgeRate9x439 : EdgeRate70 :=⟨0,1578,-1578,-951,1361,-1962,634,1961,476,32⟩
+variable {i v k r e w g a c x D h fund:ℤ}
+private theorem edgeRate9x439c0 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
+ {δ:ℤ} (pole9:δ=0 \/ (δ=1 /\ v=0 /\ 3<=a /\ 2-i<=r /\ 2+e-2*i<=r)) (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  776*δ<=edgeRate9x439.value i v k r e g c x D+31*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
+ have hg:¬0<g:=by clear * - t13 height; omega
+ have zero9:=cash9 (by clear * - t13;omega)
+ suffices answer:776*δ<=1578*r-1578*e-951*g+1361*i-1962*v+634*D+476*c+32*x+31*fund by
+  simp only[EdgeRate70.value,edgeRate9x439,if_neg hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=776*δ-1-(1578*r-1578*e-951*g+1361*i-1962*v+634*D+476*c+32*x+31*fund):=by clear * - hn;omega
+ rcases pole9 with rfl|⟨rfl,pv,pa,pr9,ps9⟩
+ .obtain zz0|zz0:=lt_or_ge ((r-e)/2) (0:ℤ)
+  .linarith only[t12,t4,t5,zz0]
+  .obtain zz1|zz1:=lt_or_ge ((r-e)/2) (1:ℤ)
+   .obtain t16|t16:=t16
+    .obtain t15|t15:=t15
+     .obtain t22|t22|t22:=t22
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t9,zz0]
+      .linarith only[height,t1,t12,t15,t2,t22,t4,t6,zz1]
+      .obtain t20|t20|t20|t20:=t20
+       .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t9,zz0]
+       .linarith only[height,t1,t12,t15,t2,t20,t4,t6,zz1]
+       .linarith only[bad,height,t10,t11,t12,t13,t14,t16,t2,t20,t4,t9,zero9,zz0]
+       .linarith only[bad,height,t11,t12,t13,t14,t16,t2,t20,t22,t4,t9,zero9,zz0]
+     .obtain t22|t22|t22:=t22
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t9,zz0]
+      .linarith only[height,t12,t15,t22,t4,zz1]
+      .obtain t20|t20|t20|t20:=t20
+       .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t9,zz0]
+       .linarith only[height,t20,t22]
+       .linarith only[bad,height,t10,t11,t12,t13,t14,t16,t2,t20,t4,t9,zero9,zz0]
+       .linarith only[bad,height,t11,t12,t13,t14,t16,t2,t20,t22,t4,t9,zero9,zz0]
+    .linarith only[t12,t16,t4,zz1]
+   .obtain t15|t15:=t15
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t9,zz1]
+     .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t22,t4,t6,t9]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t2,t20,t9,zz1]
+      .linarith only[bad,floor,height,t0,t10,t11,t12,t13,t2,t20,t22,t3,t4,t7,t9,zz1]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t2,t20,t4,t9,zero9,zz1]
+      .linarith only[bad,height,t0,t11,t12,t13,t14,t2,t20,t22,t4,t9,zero9,zz1]
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t9,zz1]
+     .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t22,t4,t9]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t2,t20,t9,zz1]
+      .linarith only[bad,floor,height,t0,t10,t11,t12,t13,t2,t20,t22,t3,t4,t7,t9,zz1]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t2,t20,t4,t9,zero9,zz1]
+      .linarith only[bad,height,t0,t11,t12,t13,t14,t2,t20,t22,t4,t9,zero9,zz1]
+ .obtain t15|t15:=t15
+  .obtain t22|t22|t22:=t22
+   .linarith only[bad,pos,pr9,pv,t10,t13,t2,t22,t4,t9]
+   .linarith only[bad,height,pos,pv,t10,t11,t13,t15,t2,t22,t4,t6,t9]
+   .obtain t20|t20|t20|t20:=t20
+    .linarith only[bad,pos,pr9,pv,t10,t13,t2,t20,t4,t9]
+    .linarith only[bad,height,pos,pv,t10,t11,t13,t15,t2,t20,t4,t6,t9]
+    .linarith only[bad,height,pr9,pv,t10,t11,t13,t14,t2,t20,t4,t9,zero9]
+    .linarith only[bad,height,pr9,pv,t11,t13,t14,t2,t20,t22,t4,t9,zero9]
+  .obtain t22|t22|t22:=t22
+   .linarith only[bad,pos,pr9,pv,t10,t13,t2,t22,t4,t9]
+   .linarith only[bad,height,pos,pv,t0,t10,t11,t13,t15,t22,t4,t9]
+   .obtain t20|t20|t20|t20:=t20
+    .linarith only[bad,pos,pr9,pv,t10,t13,t2,t20,t4,t9]
+    .linarith only[height,t20,t22]
+    .linarith only[bad,height,pr9,pv,t10,t11,t13,t14,t2,t20,t4,t9,zero9]
+    .linarith only[bad,height,pr9,pv,t11,t13,t14,t2,t20,t22,t4,t9,zero9]
+private theorem edgeRate9x439c1 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase170 i v k r e w g a c x D h)
+ {δ:ℤ} (pole9:δ=0 \/ (δ=1 /\ v=0 /\ 3<=a /\ 2-i<=r /\ 2+e-2*i<=r)) (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  776*δ<=edgeRate9x439.value i v k r e g c x D+31*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:776*δ<=1578*r-1578*e-951*g+1361*i-1962*v+634*D+1961*e+476*c+32*x+31*fund by
+  simp only[EdgeRate70.value,edgeRate9x439,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=776*δ-1-(1578*r-1578*e-951*g+1361*i-1962*v+634*D+1961*e+476*c+32*x+31*fund):=by clear * - hn;omega
+ rcases pole9 with rfl|⟨rfl,pv,pa,pr9,ps9⟩
+ .linarith only[bad,height,pos,t0,t10,t11,t13,t2,t24,t3,t9]
+ .linarith only[bad,height,pos,pv,t0,t10,t11,t13,t24,t3,t9]
+private theorem edgeRate9x439c2 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase270 i v k r e w g a c x D h)
+ {δ:ℤ} (pole9:δ=0 \/ (δ=1 /\ v=0 /\ 3<=a /\ 2-i<=r /\ 2+e-2*i<=r)) (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  776*δ<=edgeRate9x439.value i v k r e g c x D+31*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:776*δ<=1578*r-1578*e-951*g+1361*i-1962*v+634*D+1961*e+476*c+32*x+31*fund by
+  simp only[EdgeRate70.value,edgeRate9x439,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=776*δ-1-(1578*r-1578*e-951*g+1361*i-1962*v+634*D+1961*e+476*c+32*x+31*fund):=by clear * - hn;omega
+ rcases pole9 with rfl|⟨rfl,pv,pa,pr9,ps9⟩
+ .obtain t15|t15:=t15
+  .obtain t17|t17|t17:=t17
+   .obtain t27|t27:=t27
+    .linarith only[bad,gi,height,pos,t0,t10,t16,t17,t25,t27,t5]
+    .linarith only[bad,height,pos,t0,t10,t14,t16,t17,t2,t25,t27]
+   .linarith only[height,t15,t17]
+   .linarith only[bad,height,pos,t0,t10,t14,t15,t17,t2,t25,t5]
+  .obtain t30|t30|t30|t30:=t30
+   .linarith only[height,t15,t30]
+   .obtain t27|t27:=t27
+    .linarith only[bad,pos,t0,t10,t14,t15,t27,t30,t5,t9]
+    .linarith only[bad,pos,t0,t10,t14,t15,t2,t27,t30,t9]
+   .linarith only[bad,height,pos,t0,t10,t13,t14,t16,t2,t24,t28,t30,t7,t8]
+   .linarith only[bad,height,pos,t0,t10,t13,t14,t2,t25,t30,t9]
+ .obtain t17|t17|t17:=t17
+  .linarith only[bad,gi,height,pos,pr9,pv,t0,t10,t16,t17,t25]
+  .obtain t30|t30|t30|t30:=t30
+   .linarith only[height,t17,t30]
+   .linarith only[bad,pos,pr9,pv,t10,t17,t2,t3,t30,t9]
+   .linarith only[bad,gi,height,pa,pos,pv,t0,t10,t13,t24,t28,t30,t7,t9]
+   .linarith only[bad,gi,height,pos,pv,t0,t10,t13,t16,t25,t30]
+  .linarith only[bad,gi,height,pos,pv,t0,t10,t13,t17,t25,t5]
+private theorem edgeRate9x439c3 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase370 i v k r e w g a c x D h)
+ {δ:ℤ} (pole9:δ=0 \/ (δ=1 /\ v=0 /\ 3<=a /\ 2-i<=r /\ 2+e-2*i<=r)) (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  776*δ<=edgeRate9x439.value i v k r e g c x D+31*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:776*δ<=1578*r-1578*e-951*g+1361*i-1962*v+634*D+1961*e+476*c+32*x+31*fund by
+  simp only[EdgeRate70.value,edgeRate9x439,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=776*δ-1-(1578*r-1578*e-951*g+1361*i-1962*v+634*D+1961*e+476*c+32*x+31*fund):=by clear * - hn;omega
+ rcases pole9 with rfl|⟨rfl,pv,pa,pr9,ps9⟩
+ .obtain zz0|zz0:=lt_or_ge ((r-e)/2) (45:ℤ)
+  .obtain t18|t18|t18|t18:=t18
+   .linarith only[bad,floor,height,t1,t10,t11,t14,t18,t2,t24,t25,t7,t8,t9]
+   .linarith only[bad,floor,gi,height,t1,t10,t13,t18,t2,t24,t25,t7,t8,t9]
+   .linarith only[bad,height,pos,t10,t11,t12,t13,t18,t2,t24,t4,t7,t8,t9,zz0]
+   .linarith only[bad,floor,height,t1,t10,t11,t16,t18,t2,t24,t25,t3,t8,t9]
+  .obtain t15|t15:=t15
+   .linarith only[bad,floor,height,t1,t10,t11,t14,t15,t2,t24,t25,t7,t8,t9]
+   .linarith only[bad,height,pos,t0,t10,t11,t12,t14,t15,t16,t2,zz0]
+ .obtain t18|t18|t18|t18:=t18
+  .linarith only[bad,floor,height,pa,pos,pv,t0,t10,t11,t16,t18,t2,t24,t26,t3,t7,t9]
+  .linarith only[bad,pa,pos,pv,t0,t10,t18,t24,t25,t3,t5,t9]
+  .linarith only[bad,height,pa,pos,pv,t0,t10,t11,t13,t18,t24,t3,t7,t9]
+  .linarith only[bad,floor,height,pa,pv,t10,t11,t16,t18,t2,t24,t26,t3,t9]
+theorem edgeRate9x439good (height:h=32) : edgeRate9x439.GoodP9 31 776 h:=by
+ refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
+ intro i v k r e w g a c x D facts act δ pole9 fund pos floor cash9
+ rcases facts with ⟨base,cur|cur|cur|cur⟩
+ .exact edgeRate9x439c0 base cur pole9 act cash9 height pos floor
+ .exact edgeRate9x439c1 base cur pole9 act cash9 height pos floor
+ .exact edgeRate9x439c2 base cur pole9 act cash9 height pos floor
+ .exact edgeRate9x439c3 base cur pole9 act cash9 height pos floor
+end
+theorem polePay9x439 {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (po:PoleLedger9 x h H y m db dp fund τ) (heq:H=128) (jcap:1000*(m:ℚ)<=899376+246*(y:ℚ)-276*((x 18-x 19)/2)):PoleHyp9x439 x db dp fund τ:=by
+ have hh:=ac.hh
+ have yd:=ac.yd
+ have fee:=jcap
+ obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,charge9,dn,bcap,refund,pay⟩:=
+    po.duePole9 edgeRate9x439 31 776 (edgeRate9x439good (by omega))
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
+ simp only[EdgeRate70.due,edgeRate9x439] at pay
+ have cap75:=Int.cast_le (R:=ℚ).mpr pay
+ have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -32 by omega)
+ push_cast at cap75 dh75
+ unfold PoleHyp9x439
+ have hq: (h:ℚ)=32:=by exact_mod_cast (show h=32 by omega)
+ unfold yDegree at ie ic charge9 bcap yd ⊢
+ linarith only[ii,iv,ik,ir,ie,ig,ic,cap75,dh75,bcap,fee,yd,refund,charge9,hq]
+section
+def edgeRate9x9439 : EdgeRate70 :=⟨0,1605,-1605,-954,1403,-1986,636,0,477,27⟩
+variable {i v k r e w g a c x D h fund:ℤ}
+private theorem edgeRate9x9439c0 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
+ {δ:ℤ} (pole9:δ=0 \/ (δ=1 /\ v=0 /\ 3<=a /\ 2-i<=r /\ 2+e-2*i<=r)) (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  635*δ<=edgeRate9x9439.value i v k r e g c x D+32*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
+ have hg:¬0<g:=by clear * - t13 height; omega
+ have zero9:=cash9 (by clear * - t13;omega)
+ suffices answer:635*δ<=1605*r-1605*e-954*g+1403*i-1986*v+636*D+477*c+27*x+32*fund by
+  simp only[EdgeRate70.value,edgeRate9x9439,if_neg hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=635*δ-1-(1605*r-1605*e-954*g+1403*i-1986*v+636*D+477*c+27*x+32*fund):=by clear * - hn;omega
+ rcases pole9 with rfl|⟨rfl,pv,pa,pr9,ps9⟩
+ .obtain zz0|zz0:=lt_or_ge ((r-e)/2) (0:ℤ)
+  .linarith only[t12,t4,t5,zz0]
+  .obtain zz1|zz1:=lt_or_ge ((r-e)/2) (1:ℤ)
+   .obtain t16|t16:=t16
+    .obtain t15|t15:=t15
+     .obtain t22|t22|t22:=t22
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t9,zz0]
+      .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t22,t4,t6,t9]
+      .obtain t20|t20|t20|t20:=t20
+       .linarith only[bad,height,t10,t12,t13,t14,t16,t2,t20,t22,t4,t9,zero9,zz0]
+       .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t20,t4,t6,t9]
+       .linarith only[bad,height,t10,t11,t12,t13,t14,t16,t2,t20,t4,t9,zero9,zz0]
+       .linarith only[bad,height,t11,t12,t13,t14,t16,t2,t20,t22,t4,t9,zero9,zz0]
+     .obtain t22|t22|t22:=t22
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t9,zz0]
+      .linarith only[height,t12,t15,t22,t4,zz1]
+      .obtain t20|t20|t20|t20:=t20
+       .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t9,zz0]
+       .linarith only[height,t20,t22]
+       .linarith only[bad,height,t10,t11,t12,t13,t14,t16,t2,t20,t4,t9,zero9,zz0]
+       .linarith only[bad,height,t11,t12,t13,t14,t16,t2,t20,t22,t4,t9,zero9,zz0]
+    .linarith only[t12,t16,t4,zz1]
+   .obtain t15|t15:=t15
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t9,zz1]
+     .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t22,t4,t6,t9]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t2,t20,t9,zz1]
+      .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t20,t4,t6,t9]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t2,t20,t4,t6,t9,zero9,zz1]
+      .linarith only[bad,height,t0,t11,t12,t13,t14,t2,t20,t22,t4,t9,zero9,zz1]
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t9,zz1]
+     .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t22,t4,t9]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t2,t20,t9,zz1]
+      .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t20,t4,t9]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t2,t20,t4,t6,t9,zero9,zz1]
+      .linarith only[bad,height,t0,t11,t12,t13,t14,t2,t20,t22,t4,t9,zero9,zz1]
+ .obtain t15|t15:=t15
+  .obtain t22|t22|t22:=t22
+   .linarith only[bad,pos,pr9,pv,t10,t13,t2,t22,t4,t9]
+   .linarith only[bad,height,pos,pv,t10,t11,t13,t15,t2,t22,t4,t6,t9]
+   .obtain t20|t20|t20|t20:=t20
+    .linarith only[bad,pos,pr9,pv,t10,t13,t2,t20,t4,t9]
+    .linarith only[bad,height,pos,pv,t10,t11,t13,t15,t2,t20,t4,t6,t9]
+    .linarith only[bad,height,pr9,pv,t10,t11,t13,t14,t2,t20,t4,t9,zero9]
+    .linarith only[bad,height,pr9,pv,t11,t13,t14,t2,t20,t22,t4,t9,zero9]
+  .obtain t22|t22|t22:=t22
+   .linarith only[bad,pos,pr9,pv,t10,t13,t2,t22,t4,t9]
+   .linarith only[bad,height,pos,pv,t0,t10,t11,t13,t15,t22,t4,t9]
+   .obtain t20|t20|t20|t20:=t20
+    .linarith only[bad,pos,pr9,pv,t10,t13,t2,t20,t4,t9]
+    .linarith only[height,t20,t22]
+    .linarith only[bad,height,pr9,pv,t10,t11,t13,t14,t2,t20,t4,t9,zero9]
+    .linarith only[bad,height,pr9,pv,t11,t13,t14,t2,t20,t22,t4,t9,zero9]
+private theorem edgeRate9x9439c1 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase170 i v k r e w g a c x D h)
+ {δ:ℤ} (pole9:δ=0 \/ (δ=1 /\ v=0 /\ 3<=a /\ 2-i<=r /\ 2+e-2*i<=r)) (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  635*δ<=edgeRate9x9439.value i v k r e g c x D+32*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:635*δ<=1605*r-1605*e-954*g+1403*i-1986*v+636*D+477*c+27*x+32*fund by
+  simp only[EdgeRate70.value,edgeRate9x9439,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=635*δ-1-(1605*r-1605*e-954*g+1403*i-1986*v+636*D+477*c+27*x+32*fund):=by clear * - hn;omega
+ rcases pole9 with rfl|⟨rfl,pv,pa,pr9,ps9⟩
+ .linarith only[bad,height,pos,t0,t10,t11,t13,t2,t24,t4,t9]
+ .linarith only[bad,height,pos,pv,t0,t10,t11,t13,t24,t4,t9]
+private theorem edgeRate9x9439c2 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase270 i v k r e w g a c x D h)
+ {δ:ℤ} (pole9:δ=0 \/ (δ=1 /\ v=0 /\ 3<=a /\ 2-i<=r /\ 2+e-2*i<=r)) (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  635*δ<=edgeRate9x9439.value i v k r e g c x D+32*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:635*δ<=1605*r-1605*e-954*g+1403*i-1986*v+636*D+477*c+27*x+32*fund by
+  simp only[EdgeRate70.value,edgeRate9x9439,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=635*δ-1-(1605*r-1605*e-954*g+1403*i-1986*v+636*D+477*c+27*x+32*fund):=by clear * - hn;omega
+ rcases pole9 with rfl|⟨rfl,pv,pa,pr9,ps9⟩
+ .obtain zz0|zz0:=lt_or_ge ((r-e)/2) (1:ℤ)
+  .obtain zz1|zz1:=lt_or_ge ((r-e)/2) (0:ℤ)
+   .linarith only[t12,t4,t5,zz1]
+   .obtain t27|t27:=t27
+    .obtain t26|t26:=t26
+     .obtain t17|t17|t17:=t17
+      .linarith only[bad,pos,t0,t10,t12,t16,t17,t26,t27,zz1]
+      .obtain t30|t30|t30|t30:=t30
+       .linarith only[bad,height,pos,t0,t10,t12,t16,t17,t2,t25,t27,t30,t4,zz1]
+       .linarith only[bad,pos,t0,t10,t12,t16,t17,t27,t30,zz1]
+       .linarith only[height,t1,t12,t13,t2,t24,t30,t4,t7,t8,zz0]
+       .linarith only[bad,height,pos,t0,t10,t13,t16,t2,t25,t30,t4]
+      .linarith only[bad,height,pos,t0,t10,t12,t13,t17,t26,t27,zz1]
+     .linarith only[height,t1,t12,t2,t26,t4,zz0]
+    .linarith only[t12,t27,t4,zz0]
+  .obtain t15|t15:=t15
+   .obtain t26|t26:=t26
+    .obtain t17|t17|t17:=t17
+     .linarith only[bad,pos,t0,t10,t12,t16,t17,t2,t26,zz0]
+     .linarith only[height,t15,t17]
+     .linarith only[bad,height,pos,t0,t10,t12,t15,t17,t2,t25,t4,zz0]
+    .linarith only[bad,height,pos,t0,t10,t15,t16,t2,t25,t26,t4]
+   .obtain t30|t30|t30|t30:=t30
+    .linarith only[bad,height,pos,t0,t10,t12,t15,t16,t2,t25,t30,t4,zz0]
+    .linarith only[bad,pos,t0,t10,t12,t15,t16,t2,t30,zz0]
+    .linarith only[bad,height,pos,t0,t10,t13,t2,t24,t28,t30,t4,t7,t8,t9]
+    .linarith only[bad,height,pos,t0,t10,t13,t16,t2,t25,t30,t4]
+ .obtain t26|t26:=t26
+  .obtain t17|t17|t17:=t17
+   .linarith only[bad,pos,pr9,pv,t10,t16,t17,t2,t26,t4]
+   .obtain t30|t30|t30|t30:=t30
+    .linarith only[bad,height,pos,ps9,pv,t10,t16,t17,t2,t25,t30,t4]
+    .linarith only[bad,pos,ps9,pv,t10,t16,t17,t2,t30]
+    .linarith only[bad,height,pa,pos,pv,t0,t10,t13,t16,t24,t25,t30,t4,t7]
+    .linarith only[bad,height,pos,pv,t10,t13,t16,t2,t25,t30,t4]
+   .linarith only[bad,height,pos,ps9,pv,t10,t13,t17,t2,t26]
+  .obtain t30|t30|t30|t30:=t30
+   .linarith only[bad,height,pos,pv,t10,t16,t2,t25,t26,t30,t4]
+   .linarith only[bad,height,pos,pv,t10,t16,t2,t25,t26,t30,t4]
+   .linarith only[bad,height,pa,pos,pv,t0,t10,t13,t16,t24,t25,t30,t4,t7]
+   .linarith only[bad,height,pos,pv,t10,t13,t16,t2,t25,t30,t4]
+private theorem edgeRate9x9439c3 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase370 i v k r e w g a c x D h)
+ {δ:ℤ} (pole9:δ=0 \/ (δ=1 /\ v=0 /\ 3<=a /\ 2-i<=r /\ 2+e-2*i<=r)) (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=32) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  635*δ<=edgeRate9x9439.value i v k r e g c x D+32*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:635*δ<=1605*r-1605*e-954*g+1403*i-1986*v+636*D+477*c+27*x+32*fund by
+  simp only[EdgeRate70.value,edgeRate9x9439,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=635*δ-1-(1605*r-1605*e-954*g+1403*i-1986*v+636*D+477*c+27*x+32*fund):=by clear * - hn;omega
+ rcases pole9 with rfl|⟨rfl,pv,pa,pr9,ps9⟩
+ .obtain zz0|zz0:=lt_or_ge ((r-e)/2) (45:ℤ)
+  .obtain t18|t18|t18|t18:=t18
+   .linarith only[bad,floor,height,t1,t10,t11,t12,t13,t16,t18,t2,t24,t25,t4,t7,t8,zz0]
+   .linarith only[bad,floor,height,t1,t10,t13,t16,t18,t2,t24,t25,t4,t7,t8]
+   .linarith only[bad,height,pos,t10,t11,t12,t13,t18,t2,t24,t4,t7,t8,t9,zz0]
+   .linarith only[bad,floor,height,t1,t10,t11,t13,t16,t18,t2,t24,t25,t4,t8]
+  .obtain t15|t15:=t15
+   .linarith only[bad,floor,height,pos,t0,t1,t10,t11,t13,t15,t16,t2,t24,t25,t4,t7,t8]
+   .linarith only[bad,height,pos,t0,t10,t11,t12,t15,t16,t2,zz0]
+ .obtain t18|t18|t18|t18:=t18
+  .linarith only[bad,floor,height,pa,pos,pv,t0,t10,t11,t16,t18,t2,t24,t26,t4,t7,t9]
+  .linarith only[bad,height,pa,pos,t0,t1,t10,t13,t18,t24,t25,t4,t9]
+  .linarith only[bad,height,pa,pos,pv,t0,t10,t11,t13,t18,t24,t4,t7,t9]
+  .linarith only[bad,floor,height,pa,pv,t10,t11,t16,t18,t2,t24,t26,t4,t9]
+theorem edgeRate9x9439good (height:h=32) : edgeRate9x9439.GoodP9 32 635 h:=by
+ refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
+ intro i v k r e w g a c x D facts act δ pole9 fund pos floor cash9
+ rcases facts with ⟨base,cur|cur|cur|cur⟩
+ .exact edgeRate9x9439c0 base cur pole9 act cash9 height pos floor
+ .exact edgeRate9x9439c1 base cur pole9 act cash9 height pos floor
+ .exact edgeRate9x9439c2 base cur pole9 act cash9 height pos floor
+ .exact edgeRate9x9439c3 base cur pole9 act cash9 height pos floor
+end
+theorem polePay9x9439 {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (po:PoleLedger9 x h H y m db dp fund τ) (heq:H=128) :PoleHyp9x9439 x db dp fund τ:=by
+ have hh:=ac.hh
+ have yd:=ac.yd
+ obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,charge9,dn,bcap,refund,pay⟩:=
+    po.duePole9 edgeRate9x9439 32 635 (edgeRate9x9439good (by omega))
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
+ simp only[EdgeRate70.due,edgeRate9x9439] at pay
+ have cap75:=Int.cast_le (R:=ℚ).mpr pay
+ have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -32 by omega)
+ push_cast at cap75 dh75
+ unfold PoleHyp9x9439
+ have hq: (h:ℚ)=32:=by exact_mod_cast (show h=32 by omega)
+ unfold yDegree at ie ic charge9 bcap yd ⊢
+ linarith only[ii,iv,ik,ir,ie,ig,ic,cap75,dh75,bcap,yd,refund,charge9,hq]
+theorem uB8x {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (po:PoleLedger9 x h H y m db dp fund τ) (row:(H=128 /\ 256<=y /\ y<=8192 /\ 5*m<=400+2*y)):up6 x db dp fund τ:=by
  have ext74:=uCCg ac row
  have hh₀:=ac.hh
  have ht:=ac.ht
@@ -5487,160 +7770,127 @@ theorem uB8x {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
  simp only[EdgeRate70.due,uyP] at pay
  have cash:=Int.cast_le (R:=ℚ).mpr pay
- have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -32 by omega)
- have low:=Int.cast_le (R:=ℚ).mpr (show 256≤y by omega)
- have high:=Int.cast_le (R:=ℚ).mpr (show y≤8192 by omega)
+ have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -32 by omega)
+ have low:=Int.cast_le (R:=ℚ).mpr (show 256<=y by omega)
+ have high:=Int.cast_le (R:=ℚ).mpr (show y<=8192 by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr uhy
  push_cast at cash ds low fee high
  right;right;right;right;right;right;right;right;left;refine ⟨?_,?_⟩
- ·unfold EdgeLow128Price76
-  rcases ac.extra76low hh yh with lo|⟨nl,nu,cap⟩|⟨nl,nu,cap⟩|⟨nl,nu,cap⟩|⟨nl,cap⟩
-  ·left
+ .unfold EdgeLow128Price76
+  rcases ac.extra76low hh yh with ⟨lo,cap⟩|⟨nl,nu,cap⟩|⟨nl,nu,cap⟩|⟨nl,nu,cap⟩|⟨nl,cap⟩
+  .left
+   refine ⟨?_,extra9x389 ac ⟨hh,yl,yh,uhy⟩ cap⟩
    have lo := Int.cast_le (R:=ℚ).mpr lo
    push_cast at lo
    linarith only[yd,lo]
-  ·right;left;refine ⟨?_,?_,?_⟩
-   ·have nl := Int.cast_le (R:=ℚ).mpr nl
+  .right;left;refine ⟨?_,?_,?_⟩
+   .have nl := Int.cast_le (R:=ℚ).mpr nl
     push_cast at nl
     linarith only[yd,nl]
-   ·have nu := Int.cast_le (R:=ℚ).mpr nu
+   .have nu := Int.cast_le (R:=ℚ).mpr nu
     push_cast at nu
     linarith only[yd,nu]
-   ·have cap:=(Int.cast_le (R:=ℚ).mpr cap)
-    push_cast at cap
-    obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75F2291 144 (Q75F2291good (by omega))
-    obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
-    simp only[EdgeRate70.due,Q75F2291] at pay
-    have cv76:=Int.cast_le (R:=ℚ).mpr pay
-    have dh76:=Int.cast_le (R:=ℚ).mpr (show d≤ -32 by omega)
-    push_cast at cv76 dh76
-    linarith only[ii,iv,ik,ir,ie,ig,ic,cv76,dh76,bcap,yd,refund,cap]
-  ·right;right;left;refine ⟨?_,?_,?_⟩
-   ·have nl := Int.cast_le (R:=ℚ).mpr nl
+   .exact extra9x390 ac ⟨hh,yl,yh,uhy⟩ cap
+  .right;right;left;refine ⟨?_,?_,?_⟩
+   .have nl := Int.cast_le (R:=ℚ).mpr nl
     push_cast at nl
     linarith only[yd,nl]
-   ·have nu := Int.cast_le (R:=ℚ).mpr nu
+   .have nu := Int.cast_le (R:=ℚ).mpr nu
     push_cast at nu
     linarith only[yd,nu]
-   ·have cap:=(Int.cast_le (R:=ℚ).mpr cap)
-    push_cast at cap
-    obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75F2292 144 (Q75F2292good (by omega))
-    obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
-    simp only[EdgeRate70.due,Q75F2292] at pay
-    have cv76:=Int.cast_le (R:=ℚ).mpr pay
-    have dh76:=Int.cast_le (R:=ℚ).mpr (show d≤ -32 by omega)
-    push_cast at cv76 dh76
-    linarith only[ii,iv,ik,ir,ie,ig,ic,cv76,dh76,bcap,yd,refund,cap]
-  ·right;right;right;left;refine ⟨?_,?_,?_⟩
-   ·have nl := Int.cast_le (R:=ℚ).mpr nl
+   .exact extra9x391 ac ⟨hh,yl,yh,uhy⟩ cap
+  .right;right;right;left;refine ⟨?_,?_,?_⟩
+   .have nl := Int.cast_le (R:=ℚ).mpr nl
     push_cast at nl
     linarith only[yd,nl]
-   ·have nu := Int.cast_le (R:=ℚ).mpr nu
+   .have nu := Int.cast_le (R:=ℚ).mpr nu
     push_cast at nu
     linarith only[yd,nu]
-   ·have cap:=(Int.cast_le (R:=ℚ).mpr cap)
-    push_cast at cap
-    obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75F2293 1439 (Q75F2293good (by omega))
-    obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
-    simp only[EdgeRate70.due,Q75F2293] at pay
-    have cv76:=Int.cast_le (R:=ℚ).mpr pay
-    have dh76:=Int.cast_le (R:=ℚ).mpr (show d≤ -32 by omega)
-    push_cast at cv76 dh76
-    linarith only[ii,iv,ik,ir,ie,ig,ic,cv76,dh76,bcap,yd,refund,cap]
-  ·right;right;right;right;refine ⟨?_,?_⟩
-   ·have nl := Int.cast_le (R:=ℚ).mpr nl
+   .exact extra9x392 ac ⟨hh,yl,yh,uhy⟩ cap
+  .right;right;right;right;refine ⟨?_,?_⟩
+   .have nl := Int.cast_le (R:=ℚ).mpr nl
     push_cast at nl
     linarith only[yd,nl]
-   ·have cap:=(Int.cast_le (R:=ℚ).mpr cap)
-    push_cast at cap
-    obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75F2293 1439 (Q75F2293good (by omega))
-    obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
-    simp only[EdgeRate70.due,Q75F2293] at pay
-    have cv76:=Int.cast_le (R:=ℚ).mpr pay
-    have dh76:=Int.cast_le (R:=ℚ).mpr (show d≤ -32 by omega)
-    push_cast at cv76 dh76
-    linarith only[ii,iv,ik,ir,ie,ig,ic,cv76,dh76,bcap,yd,refund,cap]
+   .exact polePay9x393 ac po hh cap
  refine ⟨?_,?_⟩
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E210 144 (Q75E210good (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E210 144 (Q75E210good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75E210] at pay
   have cv75:=Int.cast_le (R:=ℚ).mpr pay
-  have dh75:=Int.cast_le (R:=ℚ).mpr (show d≤ -32 by omega)
+  have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -32 by omega)
   push_cast at cv75 dh75
   linarith only[ii,iv,ik,ir,ie,ig,ic,cv75,dh75,bcap,fee,yd,refund]
  refine ⟨ext74,?_⟩;refine ⟨?_, ?_, ?_⟩
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 uyB 1 (uB8a (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uyB] at pay
   have cap73:=Int.cast_le (R:=ℚ).mpr pay
-  have dh73:=Int.cast_le (R:=ℚ).mpr (show d≤ -32 by omega)
+  have dh73:=Int.cast_le (R:=ℚ).mpr (show d<= -32 by omega)
   push_cast at cap73 dh73
   unfold yDegree at ie ic bcap yd ⊢
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap73,dh73,bcap,fee,yd,refund]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 uvo 9 (uAuF (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uvo] at pay
   have cap73:=Int.cast_le (R:=ℚ).mpr pay
-  have dh73:=Int.cast_le (R:=ℚ).mpr (show d≤ -32 by omega)
+  have dh73:=Int.cast_le (R:=ℚ).mpr (show d<= -32 by omega)
   push_cast at cap73 dh73
   unfold yDegree at ie ic bcap yd ⊢
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap73,dh73,bcap,fee,yd,refund]
  refine ⟨⟨by linarith only[low,yd],by linarith only[high,yd],?_,?_,?_,?_,?_⟩,?_⟩
  linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uxq (uBUU (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uxq (uBUU (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uxq] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -32 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 256≤y by omega)
-  have high:=Int.cast_le (R:=ℚ).mpr (show y≤8192 by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -32 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 256<=y by omega)
+  have high:=Int.cast_le (R:=ℚ).mpr (show y<=8192 by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr uhy
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvI (uApc (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvI (uApc (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uvI] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -32 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 256≤y by omega)
-  have high:=Int.cast_le (R:=ℚ).mpr (show y≤8192 by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -32 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 256<=y by omega)
+  have high:=Int.cast_le (R:=ℚ).mpr (show y<=8192 by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr uhy
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvJ (uApd (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvJ (uApd (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uvJ] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -32 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 256≤y by omega)
-  have high:=Int.cast_le (R:=ℚ).mpr (show y≤8192 by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -32 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 256<=y by omega)
+  have high:=Int.cast_le (R:=ℚ).mpr (show y<=8192 by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr uhy
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvK (uApe (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvK (uApe (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uvK] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -32 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 256≤y by omega)
-  have high:=Int.cast_le (R:=ℚ).mpr (show y≤8192 by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -32 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 256<=y by omega)
+  have high:=Int.cast_le (R:=ℚ).mpr (show y<=8192 by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr uhy
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 uyY 1 (uB98 (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uyY] at pay
   have cap72:=Int.cast_le (R:=ℚ).mpr pay
-  have dh72:=Int.cast_le (R:=ℚ).mpr (show d≤ -32 by omega)
+  have dh72:=Int.cast_le (R:=ℚ).mpr (show d<= -32 by omega)
   push_cast at cap72 dh72
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap72,dh72,bcap,fee,yd,refund]
-
-
-theorem uB8y {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=128 ∧ 8448≤y)):up6 x db dp fund:=by
+theorem uB8y {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (po:PoleLedger9 x h H y m db dp fund τ) (row:(H=128 /\ 8448<=y)):up6 x db dp fund τ:=by
  have hh₀:=ac.hh
  have ht:=ac.ht
  have mass:=ac.mass
@@ -5650,102 +7900,266 @@ theorem uB8y {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
  simp only[EdgeRate70.due,uyQ] at pay
  have cash:=Int.cast_le (R:=ℚ).mpr pay
- have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -32 by omega)
- have low:=Int.cast_le (R:=ℚ).mpr (show 8448≤y by omega)
+ have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -32 by omega)
+ have low:=Int.cast_le (R:=ℚ).mpr (show 8448<=y by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr mass
  push_cast at cash ds low fee
  right;right;right;right;right;right;right;right;right;left;refine ⟨?_,?_⟩
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75F105 0 (Q75F105good (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75F105 0 (Q75F105good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75F105] at pay
   have cv76:=Int.cast_le (R:=ℚ).mpr pay
-  have dh76:=Int.cast_le (R:=ℚ).mpr (show d≤ -32 by omega)
+  have dh76:=Int.cast_le (R:=ℚ).mpr (show d<= -32 by omega)
   push_cast at cv76 dh76
   linarith only[ii,iv,ik,ir,ie,ig,ic,cv76,dh76,bcap,yd,refund,fee]
  refine ⟨?_,?_⟩
- ·unfold EdgeMid128Price76
-  by_cases wide:9472≤y
-  ·left
+ .unfold EdgeMid128Price76
+  by_cases wide:10240<=y
+  .left
+   refine ⟨?_,polePay9x9439 ac po hh⟩
    have wide:=Int.cast_le (R:=ℚ).mpr wide
    push_cast at wide
    linarith only[yd,wide]
-  ·right
-   have cap:=ac.extra76mid hh yl (by omega)
-   obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75F2293 1439 (Q75F2293good (by omega))
-   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
-   simp only[EdgeRate70.due,Q75F2293] at pay
-   have cv76:=Int.cast_le (R:=ℚ).mpr pay
-   have dh76:=Int.cast_le (R:=ℚ).mpr (show d≤ -32 by omega)
-   push_cast at cv76 dh76
-   linarith only[ii,iv,ik,ir,ie,ig,ic,cv76,dh76,bcap,yd,refund,cap]
+  right
+  have cap:=po.shape hh yl (by omega)
+  by_cases mid:9472<=y
+  .left
+   refine ⟨?_,polePay9x439 ac po hh cap⟩
+   have mid:=Int.cast_le (R:=ℚ).mpr mid
+   push_cast at mid
+   linarith only[yd,mid]
+  .right
+   refine ⟨?_,polePay9x440 ac po hh cap⟩
+   linarith only[yd,po.step hh yl]
  refine ⟨?_,?_⟩
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E249 1423 (Q75E249good (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E249 1423 (Q75E249good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75E249] at pay
   have cv75:=Int.cast_le (R:=ℚ).mpr pay
-  have dh75:=Int.cast_le (R:=ℚ).mpr (show d≤ -32 by omega)
+  have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -32 by omega)
   push_cast at cv75 dh75
   linarith only[ii,iv,ik,ir,ie,ig,ic,cv75,dh75,bcap,fee,yd,refund]
  refine ⟨?_, ?_⟩
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 uvo 9 (uAuF (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uvo] at pay
   have cap73:=Int.cast_le (R:=ℚ).mpr pay
-  have dh73:=Int.cast_le (R:=ℚ).mpr (show d≤ -32 by omega)
+  have dh73:=Int.cast_le (R:=ℚ).mpr (show d<= -32 by omega)
   push_cast at cap73 dh73
   unfold yDegree at ie ic bcap yd ⊢
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap73,dh73,bcap,fee,yd,refund]
  refine ⟨⟨by linarith only[low,yd],?_,?_,?_,?_,?_⟩,?_⟩
  linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvI (uApc (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvI (uApc (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uvI] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -32 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 8448≤y by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -32 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 8448<=y by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr mass
   push_cast at cash ds low fee
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uxr (uBUV (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uxr (uBUV (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uxr] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -32 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 8448≤y by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -32 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 8448<=y by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr mass
   push_cast at cash ds low fee
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvJ (uApd (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvJ (uApd (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uvJ] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -32 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 8448≤y by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -32 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 8448<=y by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr mass
   push_cast at cash ds low fee
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvK (uApe (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uvK (uApe (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uvK] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -32 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 8448≤y by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -32 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 8448<=y by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr mass
   push_cast at cash ds low fee
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 uyZ 3 (uCAD (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uyZ] at pay
   have cap72:=Int.cast_le (R:=ℚ).mpr pay
-  have dh72:=Int.cast_le (R:=ℚ).mpr (show d≤ -32 by omega)
+  have dh72:=Int.cast_le (R:=ℚ).mpr (show d<= -32 by omega)
   push_cast at cap72 dh72
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap72,dh72,bcap,fee,yd,refund]
-
-
-theorem uB8k {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=256 ∧ 512≤y ∧ y≤3584 ∧ 3*m≤0+1*y)):up6 x db dp fund:=by
+set_option maxHeartbeats 7300000
+section
+def edgeRate9x484 : EdgeRate70 :=⟨0,1583,-1583,-954,1366,-1992,636,1980,477,98⟩
+variable {i v k r e w g a c x D h fund:ℤ}
+private theorem edgeRate9x484c0 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=64) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x484.value i v k r e g c x D+13*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
+ have hg:¬0<g:=by clear * - t13 height; omega
+ have zero9:=cash9 (by clear * - t13;omega)
+ suffices answer:0<=1583*r-1583*e-954*g+1366*i-1992*v+636*D+477*c+98*x+13*fund by
+  simp only[EdgeRate70.value,edgeRate9x484,if_neg hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(1583*r-1583*e-954*g+1366*i-1992*v+636*D+477*c+98*x+13*fund):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (0:ℤ)
+ .linarith only[t12,t4,t5,zz0]
+ .obtain zz1|zz1:=lt_or_ge ((r-e)/2) (1:ℤ)
+  .obtain t16|t16:=t16
+   .obtain t15|t15:=t15
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t9,zz0]
+     .linarith only[height,t1,t12,t15,t2,t22,t4,t6,zz1]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t9,zz0]
+      .linarith only[height,t20,t22]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t16,t20,t4,t9,zero9,zz0]
+      .obtain t19|t19|t19|t19:=t19
+       .linarith only[t12,t19,t4,zz1]
+       .linarith only[bad,height,t0,t11,t12,t13,t14,t16,t19,t20,t22,t9,zero9,zz0]
+       .linarith only[bad,height,t11,t12,t13,t14,t16,t19,t20,t22,t4,t9,zero9,zz0]
+       .linarith only[bad,height,t0,t11,t12,t13,t16,t19,t20,t22,t4,t9,zero9,zz0]
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t9,zz0]
+     .linarith only[height,t12,t15,t22,t4,zz1]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t9,zz0]
+      .linarith only[height,t20,t22]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t16,t20,t4,t9,zero9,zz0]
+      .obtain t19|t19|t19|t19:=t19
+       .linarith only[t12,t19,t4,zz1]
+       .linarith only[bad,height,t0,t11,t12,t13,t14,t16,t19,t20,t22,t9,zero9,zz0]
+       .linarith only[bad,height,t11,t12,t13,t14,t16,t19,t20,t22,t4,t9,zero9,zz0]
+       .linarith only[bad,height,t0,t11,t12,t13,t16,t19,t20,t22,t4,t9,zero9,zz0]
+   .linarith only[t12,t16,t4,zz1]
+  .obtain t15|t15:=t15
+   .obtain t22|t22|t22:=t22
+    .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t9,zz1]
+    .linarith only[bad,height,pos,t1,t10,t11,t13,t15,t2,t22,t4,t7,t9]
+    .obtain t20|t20|t20|t20:=t20
+     .linarith only[bad,height,t0,t10,t12,t13,t2,t20,t22,t4,t6,t9,zero9,zz1]
+     .linarith only[height,t20,t22]
+     .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t2,t20,t4,t9,zero9,zz1]
+     .linarith only[bad,height,t0,t11,t12,t13,t14,t2,t20,t22,t4,t9,zero9,zz1]
+   .obtain t22|t22|t22:=t22
+    .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t9,zz1]
+    .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t22,t4,t9]
+    .obtain t20|t20|t20|t20:=t20
+     .linarith only[bad,pos,t0,t10,t12,t13,t2,t20,t9,zz1]
+     .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t20,t4,t9]
+     .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t2,t20,t4,t9,zero9,zz1]
+     .linarith only[bad,height,t0,t11,t12,t13,t14,t2,t20,t22,t4,t9,zero9,zz1]
+private theorem edgeRate9x484c1 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase170 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=64) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x484.value i v k r e g c x D+13*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:0<=1583*r-1583*e-954*g+1366*i-1992*v+636*D+1980*e+477*c+98*x+13*fund by
+  simp only[EdgeRate70.value,edgeRate9x484,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(1583*r-1583*e-954*g+1366*i-1992*v+636*D+1980*e+477*c+98*x+13*fund):=by clear * - hn;omega
+ linarith only[bad,height,pos,t0,t10,t11,t13,t2,t24,t3,t9]
+private theorem edgeRate9x484c2 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase270 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=64) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x484.value i v k r e g c x D+13*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:0<=1583*r-1583*e-954*g+1366*i-1992*v+636*D+1980*e+477*c+98*x+13*fund by
+  simp only[EdgeRate70.value,edgeRate9x484,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(1583*r-1583*e-954*g+1366*i-1992*v+636*D+1980*e+477*c+98*x+13*fund):=by clear * - hn;omega
+ obtain t27|t27:=t27
+ .obtain t17|t17|t17:=t17
+  .linarith only[bad,gi,pos,t0,t10,t16,t17,t25,t27,t5]
+  .obtain t30|t30|t30|t30:=t30
+   .linarith only[height,t17,t30]
+   .linarith only[bad,pos,t0,t10,t14,t17,t27,t30,t5,t9]
+   .linarith only[bad,height,pos,t0,t10,t13,t14,t16,t2,t24,t28,t30,t7,t8]
+   .linarith only[bad,gi,height,pos,t0,t10,t13,t25,t27,t30,t9]
+  .linarith only[bad,height,pos,t0,t10,t13,t14,t17,t25,t27,t5]
+ .obtain t17|t17|t17:=t17
+  .linarith only[bad,pos,t0,t10,t14,t16,t17,t2,t25,t27]
+  .obtain t30|t30|t30|t30:=t30
+   .linarith only[height,t17,t30]
+   .linarith only[bad,pos,t0,t10,t14,t16,t17,t2,t27,t30]
+   .linarith only[bad,height,pos,t0,t10,t13,t14,t16,t2,t24,t28,t30,t7,t8]
+   .linarith only[bad,height,pos,t0,t10,t13,t14,t2,t25,t30,t9]
+  .linarith only[bad,height,pos,t0,t10,t13,t14,t17,t2,t25,t27]
+private theorem edgeRate9x484c3 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase370 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=64) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x484.value i v k r e g c x D+13*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:0<=1583*r-1583*e-954*g+1366*i-1992*v+636*D+1980*e+477*c+98*x+13*fund by
+  simp only[EdgeRate70.value,edgeRate9x484,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(1583*r-1583*e-954*g+1366*i-1992*v+636*D+1980*e+477*c+98*x+13*fund):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (90:ℤ)
+ .obtain zz1|zz1:=lt_or_ge ((r-e)/2) (89:ℤ)
+  .obtain t18|t18|t18|t18:=t18
+   .linarith only[bad,floor,height,t0,t1,t10,t11,t12,t13,t16,t18,t2,t24,t25,t3,t4,t7,t8,zz0]
+   .linarith only[bad,height,pos,t0,t1,t10,t13,t16,t18,t24,t25,t3,t8]
+   .linarith only[height,t1,t12,t13,t18,t2,t24,t4,t7,t8,zz1]
+   .linarith only[bad,floor,height,t0,t1,t10,t11,t13,t16,t18,t24,t25,t3,t8]
+  .obtain zz2|zz2:=lt_or_ge i (1:ℤ)
+   .obtain t18|t18|t18|t18:=t18
+    .linarith only[height,t1,t12,t18,t24,t25,t4,t8,zz0,zz2]
+    .linarith only[bad,height,pos,t0,t1,t10,t13,t16,t18,t24,t25,t3,t8]
+    .linarith only[height,t1,t12,t13,t18,t24,t4,t7,t8,zz0,zz2]
+    .linarith only[bad,floor,height,t0,t10,t11,t12,t16,t18,t2,t24,t25,t3,t8,zz1]
+   .obtain t15|t15:=t15
+    .linarith only[height,t1,t12,t15,t2,t24,t26,t4,t8,zz0]
+    .linarith only[bad,gi,height,pos,t10,t11,t12,t15,t16,t2,zz1,zz2]
+ .obtain t15|t15:=t15
+  .linarith only[bad,height,pos,t0,t1,t10,t11,t14,t15,t16,t24,t25,t8]
+  .linarith only[bad,height,pos,t0,t10,t11,t12,t14,t15,t16,t2,zz0]
+theorem edgeRate9x484good (height:h=64) : edgeRate9x484.GoodG9 13 h:=by
+ refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
+ intro i v k r e w g a c x D facts act fund pos floor cash9
+ rcases facts with ⟨base,cur|cur|cur|cur⟩
+ .exact edgeRate9x484c0 base cur act cash9 height pos floor
+ .exact edgeRate9x484c1 base cur act cash9 height pos floor
+ .exact edgeRate9x484c2 base cur act cash9 height pos floor
+ .exact edgeRate9x484c3 base cur act cash9 height pos floor
+end
+theorem extra9x484 {x:ℕ->ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=256 /\ 512<=y /\ y<=3584 /\ 3*m<=0+1*y)):EdgeHyp9x484 x db dp fund:=by
+ have heq:=row.1
+ have hh:=ac.hh
+ have yd:=ac.yd
+ have fee:=Int.cast_le (R:=ℚ).mpr (row.2.2.2)
+ obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,charge9,dn,bcap,refund,pay⟩:=
+    ac.dueG9 edgeRate9x484 13 (edgeRate9x484good (by omega))
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
+ simp only[EdgeRate70.due,edgeRate9x484] at pay
+ have cap75:=Int.cast_le (R:=ℚ).mpr pay
+ have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -64 by omega)
+ push_cast at cap75 dh75 fee
+ unfold EdgeHyp9x484
+ have hq: (h:ℚ)=64:=by exact_mod_cast (show h=64 by omega)
+ unfold yDegree at ie ic charge9 bcap yd ⊢
+ linarith only[ii,iv,ik,ir,ie,ig,ic,cap75,dh75,bcap,fee,yd,refund,charge9,hq]
+theorem uB8k {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=256 /\ 512<=y /\ y<=3584 /\ 3*m<=0+1*y)):up6 x db dp fund τ:=by
+ have x9e484:=extra9x484 ac row
  have ext74:=uCCW ac row
  have hh₀:=ac.hh
  have ht:=ac.ht
@@ -5756,72 +8170,235 @@ theorem uB8k {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
  simp only[EdgeRate70.due,uyE] at pay
  have cash:=Int.cast_le (R:=ℚ).mpr pay
- have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -64 by omega)
- have low:=Int.cast_le (R:=ℚ).mpr (show 512≤y by omega)
- have high:=Int.cast_le (R:=ℚ).mpr (show y≤3584 by omega)
+ have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -64 by omega)
+ have low:=Int.cast_le (R:=ℚ).mpr (show 512<=y by omega)
+ have high:=Int.cast_le (R:=ℚ).mpr (show y<=3584 by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr uhy
  push_cast at cash ds low fee high
- right;right;right;right;right;right;right;right;right;right;left;refine ⟨?_,?_⟩
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E290 141 (Q75E290good (by omega))
+ right;right;right;right;right;right;right;right;right;right;left;refine ⟨x9e484,?_,?_⟩
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E290 141 (Q75E290good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75E290] at pay
   have cv75:=Int.cast_le (R:=ℚ).mpr pay
-  have dh75:=Int.cast_le (R:=ℚ).mpr (show d≤ -64 by omega)
+  have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -64 by omega)
   push_cast at cv75 dh75
   linarith only[ii,iv,ik,ir,ie,ig,ic,cv75,dh75,bcap,fee,yd,refund]
  refine ⟨ext74,?_⟩;refine ⟨?_, ?_, ?_⟩
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 ux8 0 (uB79 (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,ux8] at pay
   have cap73:=Int.cast_le (R:=ℚ).mpr pay
-  have dh73:=Int.cast_le (R:=ℚ).mpr (show d≤ -64 by omega)
+  have dh73:=Int.cast_le (R:=ℚ).mpr (show d<= -64 by omega)
   push_cast at cap73 dh73
   unfold yDegree at ie ic bcap yd ⊢
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap73,dh73,bcap,fee,yd,refund]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 uvm 34 (uAuD (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uvm] at pay
   have cap73:=Int.cast_le (R:=ℚ).mpr pay
-  have dh73:=Int.cast_le (R:=ℚ).mpr (show d≤ -64 by omega)
+  have dh73:=Int.cast_le (R:=ℚ).mpr (show d<= -64 by omega)
   push_cast at cap73 dh73
   unfold yDegree at ie ic bcap yd ⊢
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap73,dh73,bcap,fee,yd,refund]
  refine ⟨⟨by linarith only[low,yd],by linarith only[high,yd],?_,?_,?_⟩,?_⟩
  linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uxg (uBUK (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uxg (uBUK (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uxg] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -64 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 512≤y by omega)
-  have high:=Int.cast_le (R:=ℚ).mpr (show y≤3584 by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -64 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 512<=y by omega)
+  have high:=Int.cast_le (R:=ℚ).mpr (show y<=3584 by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr uhy
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uxh (uBUL (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uxh (uBUL (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uxh] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -64 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 512≤y by omega)
-  have high:=Int.cast_le (R:=ℚ).mpr (show y≤3584 by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -64 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 512<=y by omega)
+  have high:=Int.cast_le (R:=ℚ).mpr (show y<=3584 by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr uhy
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 uyR 1 (uB9Z (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uyR] at pay
   have cap72:=Int.cast_le (R:=ℚ).mpr pay
-  have dh72:=Int.cast_le (R:=ℚ).mpr (show d≤ -64 by omega)
+  have dh72:=Int.cast_le (R:=ℚ).mpr (show d<= -64 by omega)
   push_cast at cap72 dh72
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap72,dh72,bcap,fee,yd,refund]
-
-
-theorem uB8l {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=256 ∧ 4096≤y)):up6 x db dp fund:=by
+section
+def edgeRate9x527 : EdgeRate70 :=⟨0,1273,-1273,-762,1136,-1556,508,0,381,85⟩
+variable {i v k r e w g a c x D h fund:ℤ}
+private theorem edgeRate9x527c0 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=64) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x527.value i v k r e g c x D+9*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
+ have hg:¬0<g:=by clear * - t13 height; omega
+ have zero9:=cash9 (by clear * - t13;omega)
+ suffices answer:0<=1273*r-1273*e-762*g+1136*i-1556*v+508*D+381*c+85*x+9*fund by
+  simp only[EdgeRate70.value,edgeRate9x527,if_neg hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(1273*r-1273*e-762*g+1136*i-1556*v+508*D+381*c+85*x+9*fund):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (0:ℤ)
+ .linarith only[t12,t4,t5,zz0]
+ .obtain zz1|zz1:=lt_or_ge ((r-e)/2) (1:ℤ)
+  .obtain t16|t16:=t16
+   .obtain t15|t15:=t15
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t9,zz0]
+     .linarith only[height,t1,t12,t15,t2,t22,t4,t6,zz1]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t9,zz0]
+      .linarith only[height,t20,t22]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t16,t20,t4,t9,zero9,zz0]
+      .linarith only[bad,height,t0,t11,t12,t13,t14,t16,t20,t22,t4,t9,zero9,zz0]
+    .obtain t22|t22|t22:=t22
+     .linarith only[bad,pos,t0,t10,t12,t13,t16,t22,t9,zz0]
+     .linarith only[height,t12,t15,t22,t4,zz1]
+     .obtain t20|t20|t20|t20:=t20
+      .linarith only[bad,pos,t0,t10,t12,t13,t16,t20,t9,zz0]
+      .linarith only[height,t20,t22]
+      .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t16,t20,t4,t9,zero9,zz0]
+      .linarith only[bad,height,t0,t11,t12,t13,t14,t16,t20,t22,t4,t9,zero9,zz0]
+   .linarith only[t12,t16,t4,zz1]
+  .obtain t15|t15:=t15
+   .obtain t22|t22|t22:=t22
+    .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t9,zz1]
+    .linarith only[bad,height,pos,t0,t10,t11,t13,t15,t2,t22,t4,t6,t9]
+    .obtain t20|t20|t20|t20:=t20
+     .linarith only[bad,pos,t0,t10,t12,t13,t2,t20,t9,zz1]
+     .linarith only[height,t20,t22]
+     .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t2,t20,t4,t9,zero9,zz1]
+     .linarith only[bad,height,t0,t11,t12,t13,t14,t2,t20,t22,t4,t9,zero9,zz1]
+   .obtain t22|t22|t22:=t22
+    .linarith only[bad,pos,t0,t10,t12,t13,t2,t22,t9,zz1]
+    .linarith only[bad,height,t0,t10,t11,t13,t15,t2,t22,t4,t6,t9,zero9]
+    .obtain t20|t20|t20|t20:=t20
+     .linarith only[bad,pos,t0,t10,t12,t13,t2,t20,t9,zz1]
+     .linarith only[height,t20,t22]
+     .linarith only[bad,height,t0,t10,t11,t12,t13,t14,t2,t20,t4,t9,zero9,zz1]
+     .linarith only[bad,height,t0,t11,t12,t13,t14,t2,t20,t22,t4,t9,zero9,zz1]
+private theorem edgeRate9x527c1 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase170 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=64) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x527.value i v k r e g c x D+9*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:0<=1273*r-1273*e-762*g+1136*i-1556*v+508*D+381*c+85*x+9*fund by
+  simp only[EdgeRate70.value,edgeRate9x527,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(1273*r-1273*e-762*g+1136*i-1556*v+508*D+381*c+85*x+9*fund):=by clear * - hn;omega
+ linarith only[bad,height,pos,t0,t10,t11,t13,t2,t24,t4,t9]
+private theorem edgeRate9x527c2 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase270 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=64) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x527.value i v k r e g c x D+9*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:0<=1273*r-1273*e-762*g+1136*i-1556*v+508*D+381*c+85*x+9*fund by
+  simp only[EdgeRate70.value,edgeRate9x527,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(1273*r-1273*e-762*g+1136*i-1556*v+508*D+381*c+85*x+9*fund):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (0:ℤ)
+ .linarith only[t12,t4,t5,zz0]
+ .obtain zz1|zz1:=lt_or_ge ((r-e)/2) (1:ℤ)
+  .obtain t26|t26:=t26
+   .obtain t27|t27:=t27
+    .obtain t17|t17|t17:=t17
+     .linarith only[bad,pos,t0,t10,t12,t16,t17,t26,t27,zz0]
+     .obtain t30|t30|t30|t30:=t30
+      .linarith only[height,t17,t30]
+      .linarith only[bad,pos,t0,t10,t12,t17,t27,t30,t9,zz0]
+      .linarith only[height,t1,t12,t13,t2,t24,t30,t4,t6,t8,zz1]
+      .linarith only[height,t1,t12,t13,t2,t30,t4,zz1]
+     .linarith only[bad,height,pos,t0,t10,t12,t13,t17,t25,t27,t4,zz0]
+    .linarith only[t12,t27,t4,zz1]
+   .linarith only[height,t1,t12,t2,t26,t4,zz1]
+  .obtain t26|t26:=t26
+   .obtain t17|t17|t17:=t17
+    .linarith only[bad,pos,t0,t10,t12,t16,t17,t2,t26,zz1]
+    .obtain t30|t30|t30|t30:=t30
+     .linarith only[height,t17,t30]
+     .linarith only[bad,pos,t0,t10,t12,t17,t2,t30,t9,zz1]
+     .linarith only[bad,height,pos,t0,t10,t13,t2,t24,t26,t30,t4,t7,t8,t9]
+     .linarith only[bad,height,pos,t0,t10,t13,t2,t25,t30,t4,t9]
+    .linarith only[bad,height,pos,t0,t10,t12,t13,t17,t2,t26,zz1]
+   .obtain t30|t30|t30|t30:=t30
+    .linarith only[bad,height,pos,t0,t10,t16,t2,t25,t26,t30,t4]
+    .linarith only[bad,height,pos,t0,t10,t16,t2,t25,t26,t30,t4]
+    .linarith only[bad,height,pos,t0,t10,t2,t24,t25,t26,t30,t4,t7,t8,t9]
+    .linarith only[bad,height,pos,t0,t10,t13,t2,t25,t30,t4,t9]
+private theorem edgeRate9x527c3 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase370 i v k r e w g a c x D h)
+ (act:0<g -> i<=e) (cash9:g=0 -> 20*k+10*w-30*r-60-46*i<=fund) (height:h=64) (pos:0<=fund) (floor:8*k-4*w-34-31*i<=fund) :
+  0<=edgeRate9x527.value i v k r e g c x D+9*fund:=by
+ obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
+ obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
+ have hg:0<g:=by clear * - t13 height; omega
+ have gi:=act hg
+ suffices answer:0<=1273*r-1273*e-762*g+1136*i-1556*v+508*D+381*c+85*x+9*fund by
+  simp only[EdgeRate70.value,edgeRate9x527,if_pos hg]
+  linarith only[answer]
+ by_contra! hn
+ have bad:0<=-1-(1273*r-1273*e-762*g+1136*i-1556*v+508*D+381*c+85*x+9*fund):=by clear * - hn;omega
+ obtain zz0|zz0:=lt_or_ge ((r-e)/2) (90:ℤ)
+ .obtain zz1|zz1:=lt_or_ge i (1:ℤ)
+  .obtain t18|t18|t18|t18:=t18
+   .linarith only[height,t1,t12,t18,t24,t25,t4,t8,zz0,zz1]
+   .linarith only[bad,height,pos,t0,t1,t10,t13,t16,t18,t24,t25,t4,t8]
+   .linarith only[height,t1,t12,t13,t18,t24,t4,t7,t8,zz0,zz1]
+   .linarith only[bad,floor,height,t0,t10,t11,t13,t16,t18,t24,t25,t26,t4,t7,t8,t9]
+  .obtain zz2|zz2:=lt_or_ge ((r-e)/2) (89:ℤ)
+   .obtain t18|t18|t18|t18:=t18
+    .linarith only[height,t1,t12,t18,t2,t24,t25,t4,t8,zz2]
+    .linarith only[bad,height,pos,t0,t1,t10,t13,t16,t18,t24,t25,t4,t8]
+    .linarith only[height,t1,t12,t13,t18,t2,t24,t4,t7,t8,zz2]
+    .linarith only[bad,floor,height,t0,t10,t11,t13,t16,t18,t2,t24,t26,t4,t8,zz1]
+   .obtain t15|t15:=t15
+    .linarith only[height,t1,t12,t15,t2,t24,t25,t4,t8,zz0]
+    .linarith only[bad,height,pos,t10,t11,t12,t15,t16,t2,zz1,zz2]
+ .obtain t15|t15:=t15
+  .linarith only[bad,height,pos,t0,t1,t10,t11,t15,t16,t24,t25,t4,t8]
+  .linarith only[bad,height,pos,t0,t10,t11,t12,t15,t16,t2,zz0]
+theorem edgeRate9x527good (height:h=64) : edgeRate9x527.GoodG9 9 h:=by
+ refine ⟨by decide,by decide,by decide,by decide,by decide,?_⟩
+ intro i v k r e w g a c x D facts act fund pos floor cash9
+ rcases facts with ⟨base,cur|cur|cur|cur⟩
+ .exact edgeRate9x527c0 base cur act cash9 height pos floor
+ .exact edgeRate9x527c1 base cur act cash9 height pos floor
+ .exact edgeRate9x527c2 base cur act cash9 height pos floor
+ .exact edgeRate9x527c3 base cur act cash9 height pos floor
+end
+theorem extra9x527 {x:ℕ->ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=256 /\ 4096<=y)) (jcap:m<=y):EdgeHyp9x527 x db dp fund:=by
+ have heq:=row.1
+ have hh:=ac.hh
+ have yd:=ac.yd
+ have fee:=Int.cast_le (R:=ℚ).mpr jcap
+ obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,charge9,dn,bcap,refund,pay⟩:=
+    ac.dueG9 edgeRate9x527 9 (edgeRate9x527good (by omega))
+ obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
+ simp only[EdgeRate70.due,edgeRate9x527] at pay
+ have cap75:=Int.cast_le (R:=ℚ).mpr pay
+ have dh75:=Int.cast_le (R:=ℚ).mpr (show d<= -64 by omega)
+ push_cast at cap75 dh75 fee
+ unfold EdgeHyp9x527
+ have hq: (h:ℚ)=64:=by exact_mod_cast (show h=64 by omega)
+ unfold yDegree at ie ic charge9 bcap yd ⊢
+ linarith only[ii,iv,ik,ir,ie,ig,ic,cap75,dh75,bcap,fee,yd,refund,charge9,hq]
+theorem uB8l {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=256 /\ 4096<=y)):up6 x db dp fund τ:=by
  have ext74:=uCCX ac row
  have hh₀:=ac.hh
  have ht:=ac.ht
@@ -5832,65 +8409,64 @@ theorem uB8l {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
  simp only[EdgeRate70.due,uyF] at pay
  have cash:=Int.cast_le (R:=ℚ).mpr pay
- have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -64 by omega)
- have low:=Int.cast_le (R:=ℚ).mpr (show 4096≤y by omega)
+ have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -64 by omega)
+ have low:=Int.cast_le (R:=ℚ).mpr (show 4096<=y by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr mass
  push_cast at cash ds low fee
  right;right;right;right;right;right;right;right;right;right;right;left;refine ⟨?_,?_⟩
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75F183 0 (Q75F183good (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75F183 0 (Q75F183good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75F183] at pay
   have cv76:=Int.cast_le (R:=ℚ).mpr pay
-  have dh76:=Int.cast_le (R:=ℚ).mpr (show d≤ -64 by omega)
+  have dh76:=Int.cast_le (R:=ℚ).mpr (show d<= -64 by omega)
   push_cast at cv76 dh76
   linarith only[ii,iv,ik,ir,ie,ig,ic,cv76,dh76,bcap,yd,refund,fee]
  refine ⟨?_,?_⟩
- ·unfold EdgeHigh256Price76
-  by_cases wide:4609≤y
-  ·left
+ .unfold EdgeHigh256Price76
+  rcases ac.extra76high hh yl with wide|limit
+  .left
+   refine ⟨?_,extra9x527 ac ⟨hh,yl⟩ ac.mass⟩
    have wide:=Int.cast_le (R:=ℚ).mpr wide
    push_cast at wide
    linarith only[yd,wide]
-  ·right
-   have limit:=ac.extra76high hh yl (by omega)
+  .right
    have cap:=(Int.cast_le (R:=ℚ).mpr limit)
    push_cast at cap
    obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75F3481 141 (Q75F3481good (by omega))
    obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
    simp only[EdgeRate70.due,Q75F3481] at pay
    have cv76:=Int.cast_le (R:=ℚ).mpr pay
-   have dh76:=Int.cast_le (R:=ℚ).mpr (show d≤ -64 by omega)
+   have dh76:=Int.cast_le (R:=ℚ).mpr (show d<= -64 by omega)
    push_cast at cv76 dh76
    linarith only[ii,iv,ik,ir,ie,ig,ic,cv76,dh76,bcap,yd,refund,cap]
  refine ⟨ext74,?_⟩;refine ⟨?_, ?_⟩
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 uvm 34 (uAuD (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uvm] at pay
   have cap73:=Int.cast_le (R:=ℚ).mpr pay
-  have dh73:=Int.cast_le (R:=ℚ).mpr (show d≤ -64 by omega)
+  have dh73:=Int.cast_le (R:=ℚ).mpr (show d<= -64 by omega)
   push_cast at cap73 dh73
   unfold yDegree at ie ic bcap yd ⊢
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap73,dh73,bcap,fee,yd,refund]
  refine ⟨⟨by linarith only[low,yd],?_,?_⟩,?_⟩
  linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uxi (uBUM (by omega))
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due uxi (uBUM (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uxi] at pay
   have cash:=Int.cast_le (R:=ℚ).mpr pay
-  have ds:=Int.cast_le (R:=ℚ).mpr (show d≤ -64 by omega)
-  have low:=Int.cast_le (R:=ℚ).mpr (show 4096≤y by omega)
+  have ds:=Int.cast_le (R:=ℚ).mpr (show d<= -64 by omega)
+  have low:=Int.cast_le (R:=ℚ).mpr (show 4096<=y by omega)
   have fee:=Int.cast_le (R:=ℚ).mpr mass
   push_cast at cash ds low fee
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
- ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
+ .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 uyS 2 (uB9e (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,uyS] at pay
   have cap72:=Int.cast_le (R:=ℚ).mpr pay
-  have dh72:=Int.cast_le (R:=ℚ).mpr (show d≤ -64 by omega)
+  have dh72:=Int.cast_le (R:=ℚ).mpr (show d<= -64 by omega)
   push_cast at cap72 dh72
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap72,dh72,bcap,fee,yd,refund]
-
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsTEdgePart2x70

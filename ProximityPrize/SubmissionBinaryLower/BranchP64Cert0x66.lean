@@ -1,494 +1,70 @@
 import Mathlib.Tactic.Linarith
-import ProximityPrize.SubmissionBinaryLower.Rates85TMoveShape69
 import ProximityPrize.SubmissionBinaryLower.AffineZero68
 import ProximityPrize.SubmissionBinaryLower.Extra53
 import ProximityPrize.SubmissionBinaryLower.FarkasCore
+import ProximityPrize.SubmissionBinaryLower.SpRateF73
+import ProximityPrize.SubmissionBinaryLower.Rates85LocalPay72PriceProofG25663x262tr2
 set_option Elab.async false
 set_option linter.all false
-open ProximityPrize.SubmissionBinaryLower.uiD
-private theorem jLb {a b:ℤ} (u:a<b→False):b≤a:=Int.not_lt.mp u
-section ProofsBranchP64Cert0x66
-namespace ProximityPrize.SubmissionBinaryLower
-private def Yz:FQ.R:=.le (.add (.k 76) Q1) QJ
-private def YA:FQ.R:=.le (.sub (.sub (.add Xi5 (.mul 35 QW)) QnZ) Q0f) Q8
-private def YB:FQ.R:=.le Q8 (.k 1031)
-private def YC:FQ.R:=.le Q3 Wk7
-private def YD:FQ.R:=.le WD Zx5
-private def YE:FQ.R:=.eq QtR (.mul 16 Qa1)
-private def YF:FQ.R:=.le ZwH QF
-private abbrev Js:List FQ.C:=[⟨[Zh,Vi],[1,1]⟩]
-private theorem JI:FQ.allOk 1 Js=true:=by decide +kernel
-private abbrev Jt:List FQ.C:=[⟨[QbV,Vi,Qgx],[1,1,1]⟩,⟨[QJI,QLo,Qmn],[1,1,1]⟩,⟨[QbV,VaP,XF6],[1,1,1]⟩,⟨[Qjd,Vi,Qgx],[1,1,1]⟩]
-private theorem Y2:FQ.allOk 2 Jt=true:=by decide +kernel
-private abbrev JA:List FQ.C:=[⟨[Xo,Qb,QZw,Qr,Qa3],[3,2,1,1,2]⟩,⟨[Xo,Qb,Qr,QZw,Qa3],[3,2,1,1,2]⟩]
-private theorem Y8:FQ.allOk 4 JA=true:=by decide +kernel
-private abbrev JB:List FQ.C:=[⟨[WER,Q2g,VlR,Yz,ZH,QmO],[4,8,1,10,4,2]⟩,⟨[Qw,Qli,WER,QDS,Xfr,WFY],[4,8,(-4),1,4,8]⟩,⟨[Qli,Qj3,Vm7,ZH,QmO,XGm],[12,1,6,(-6),2,10]⟩,⟨[Qj,Qk,WaQ,Qdx,Qb2,Zh],[4,1,1,1,2,3]⟩]
-private theorem Y3:FQ.allOk 5 JB=true:=by decide +kernel
-private abbrev JC:List FQ.C:=[⟨[Xo,Qa,Qdm,Qll,Qax,Vd],[2,1,1,1,(-3),1]⟩,⟨[Qk,Wkz,Qli,WjS,VtC,Zve,XGw],[1,1,4,(-2),1,1,3]⟩,⟨[Qew,Qdm,Qk9,Qax,Vd],[1,1,1,(-5),1]⟩,⟨[Qk,QvV,QLb,Vtu,Xfi],[4,4,4,1,4]⟩,⟨[Xo,Qk,Xe,Qi,QmE,Zuq,Wbk],[5,3,3,3,4,1,6]⟩,⟨[Xo,Qk,Xe,Qi,Zuq,Zdj,ZvO],[5,3,3,3,1,(-4),6]⟩]
-private theorem YZ:FQ.allOk 6 JC=true:=by decide +kernel
-private abbrev JD:List FQ.C:=[⟨[Xo,Xe,Qtx,Qoq,Qdm,Qax,QA6,Qqn],[3,1,2,(-1),1,(-5),(-1),3]⟩,⟨[Xo,Xe,Qoq,Qdm,WwI,Qax,QA6,XGh],[3,1,(-1),1,(-2),(-5),(-1),3]⟩,⟨[Qj,Qp,Qk,QcZ,Qnk,Wj5,Vaa,VbI],[14,4,2,2,2,6,1,2]⟩,⟨[Xo,Qo,WeV,Qoq,Qdm,WwI,Qgt,ZvO],[80,24,7,(-3),3,(-34),12,51]⟩]
-private theorem Y4:FQ.allOk 7 JD=true:=by decide +kernel
-private abbrev JE:List FQ.C:=[⟨[Qj,Qp,QM,Qk,Qb8,QdO,Qf9,Qo7,Zc3],[14,6,1,2,2,2,5,(-1),1]⟩,⟨[Qj,Qp,QM,Qk,Qb8,QdO,Qf9,Qo7,Zc4],[14,6,1,2,2,2,5,(-1),1]⟩,⟨[Qd4,XEw,QMW,QlW,Wxn,QhH,WP,XGv],[14,4,12,8,3,6,6,12]⟩,⟨[Qk,Wbv,Qew,WeV,Qoq,Zvz,VoI],[3,1,3,1,2,2,1]⟩,⟨[Qk,Xe,Qgw,XEw,QMW,QlW,Wxn,VcC],[12,8,4,4,12,8,3,12]⟩]
-private theorem YX:FQ.allOk 8 JE=true:=by decide +kernel
-private abbrev JF:List FQ.C:=[⟨[We,Qj,Qp,Qc,Qk,QcZ,Qsn,WaD,Vaa,YD],[10,14,6,6,2,2,12,(-6),1,10]⟩,⟨[Qj,Qk,QcZ,WaD,Zuo,YE,QH0,Vta,Qcu,YF],[5,2,2,13,26,1,3,9,13,19]⟩]
-private theorem Y9:FQ.allOk 9 JF=true:=by decide +kernel
-private abbrev JG:List FQ.C:=[⟨[Qw,Qk,ZvV,QdO,Qgw,QMW,Wxn,YA,Zvf,YB,YC],[19,21,45,80,21,(-40),10,1,45,1,100]⟩]
-private theorem Ja:FQ.allOk 10 JG=true:=by decide +kernel
-end ProximityPrize.SubmissionBinaryLower
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
 set_option autoImplicit false
-set_option maxHeartbeats 49000000
-set_option maxRecDepth 7200
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
-theorem uD0W:Rules53 .p 64 ⟨31351801,15676026,-24569925,5890677,6394885,-12284962,-4225125,0,749309,9190608,0,5000000000,-2774238,20,59686,290323,277429⟩:=by
- constructor
- ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
-  have Aa:=h.q.hv.1
-  have Ab:=h.bi
-  have Ac:=h.cz
-  have Ad:=h.q.hL
-  have Ae:=h.q.hX
-  have Af:=h.q.he.1
-  have Ag:=h.q.hr
-  have Ah:=h.q.he.2
-  have Ai:=h.so
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  have e2:=h.q.hc
-  have e3:=h.q.hi
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  simp only[Mode53.zero,Zero,Mode53.spec] at cost
-  rcases cost with ⟨o,j,a5,c0⟩|⟨o,j,a5,c0,c7⟩|⟨o,j⟩|⟨o,j,a5⟩|⟨o,j⟩|⟨o,j,a5⟩|⟨o,j,a5⟩|⟨o,j⟩;clear*-e2 e3 Aa Ab Ac un ut ezr erz kz o j a5 c0;lia;clear*-e2 e3 Aa Ab un ut ezr erz kz o j a5 c0 c7;lia;clear*-e2 Ad Ae Af e3 Ag Ab Ac un ut ezr erz o j;lia;clear*-e2 Ad Ae Af e3 Ag Ab un ut ezr erz o j a5;lia;clear*-e2 Ad Ae Af e3 Ag Ab Ac un ut ezr erz o j;lia;clear*-e2 Ad Ah e3 Ab Ai Ac un ut ez kwz o j a5;lia;clear*-e2 Ad Ae Ah e3 Ab Ai un ut ez kwz o j a5;lia;clear*-e2 Ad Ae Ah e3 Ab Ai Ac un ut ez kwz o j;lia
- ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 hg ie hw hf hp cost
-  have Aj:=h.q.hL
-  have Ak:=h.q.hX
-  have Al:=h.q.hi
-  have Am:=h.q.hK
-  have An:=h.bi
-  have Ao:=h.so
-  have Ap:=h.cz
-  have Aq:=h.q.he.2
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
-  simp only[Mode53.far,Mode53.spec] at cost
-  rcases ucN cost hp with ⟨o,j⟩|⟨o,j,a5⟩|⟨o,j,a5⟩|⟨o,j⟩;clear*-Aj Ak Al Am An Ao Ap un ut uv cm ie gr her j;lia;clear*-Aj Ak Al An Ao Ap un ut uv cm ie gr her j a5;lia;rcases hf with D|D;clear*-Ak Aq Al An Ao Ap un ut uv cm hg o j a5 D;lia;rcases step53 r (65) with F|F;clear*-Ak Aq Al An Ao Ap un ut av cm hg o j a5 D F;lia;clear*-Ak Aq Al An Ao Ap un ut uv av cm o j a5 D F;lia;clear*-Aj Ak Aq Al An Ap un ut uv cm gr her hw o j;lia
- ·intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
-  have Ar:=h.bi
-  have As:=h.so
-  have At:=h.cz
-  have Au:=h.q.hr
-  have Av:=h.q.hs
-  have Aw:=h.pay.pole.1
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  have e2:=h.q.hi
-  have e5:=h.q.he.2
-  have e7:=h.q.hc
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v≤r:=h.twoV73 hv
-  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
-  rcases h.step hg with V|V
-  ·specialize eqn V
-   simp only[Mode53.spec,ubL,ubM] at eqn
-   rcases eqn with ⟨W,l⟩|⟨W,l,a7,c1⟩|⟨W,l,a7,c1⟩|⟨W,l,a7⟩
-   ·rcases nu with D|D;clear*-e7 e5 e2 Ar As At un ut uv av hg hs hL hX W l D;lia;clear*-e7 e5 e2 Ar As At un ut uv hg hs hL hX W l D;lia
-   ·rcases nu with D|D;clear*-e7 e5 e2 Ar As At un ut uv av hg hs W l a7 c1 D;lia;clear*-e7 e5 e2 Ar As At un ut uv hg hs W l a7 c1 D;lia
-   ·rcases nu with D|D;clear*-e7 e5 e2 Ar As At un ut uv av hg hs W l a7 c1 D;lia;clear*-e7 e5 e2 Ar As At un ut uv hg hs W l a7 c1 D;lia
-   ·rcases h.vCases with D|⟨D,s,a6,b8,d1,c8⟩
-    ·clear*-e7 e2 Au Av Ar At un ut ue hs V W l a7 D;lia
-    ·have vr:=hv D
-     rcases ubS h.q.hp (by decide) (0) with F|F;exact jLb fun A=>FQ.f2 Y2 0 e5 vr F;clear*-e7 e2 Ar As At Aw ie hk V W l a7 D c8 F;lia
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   rcases nu with D|D;clear*-e5 e2 Ar As At un ut uv av cm hs hL hX xmu V y D;lia;clear*-e5 e2 Ar As At un ut uv cm hk rv lmu xmu V y D;lia
- ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
-  have Ax:=h.so
-  have Ay:=high.eq
-  have Az:=h.b0
-  have AA:=h.q.ha
-  have AB:=high.w2
-  have AC:=high.w5
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  have e2:=h.cz
-  have e3:=h.bi
-  have e4:=h.q.hi
-  have e5:=h.q.hc
-  have e6:=h.q.hX
-  have e7:=h.q.hL
-  have e8:=h.pay.pole.1
-  have e9:=h.q.he.2
-  have g0:=h.q.he.1
-  have g1:=h.q.hv.1
-  have g2:=h.q.hv.2
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high
-  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
-  rcases h.bucket hg with V|⟨V,b2⟩|⟨V,b2⟩|⟨V,b2⟩
-  ·specialize one V
-   simp only[Main,Mode53.spec,ubL,ubM] at one
-   rcases one with ⟨W,l,a7,c1⟩|⟨W,l,a7⟩|⟨W,l,a7⟩|⟨W,l⟩|⟨W,l,a7,c1⟩|⟨W,l,a7⟩|⟨W,l,a7,_⟩|⟨W,l⟩
-   ·exact jLb fun A=>FQ.f8 YX 0 g1 g2 h.q.ha h.b0 h.so hg hw high.eq W
-   ·exact jLb fun A=>FQ.f8 YX 1 g1 g2 h.q.ha h.b0 h.so hg hw high.eq W
-   ·clear*-e5 e6 g1 g2 Ax e2 un ut hg ie la hw Ay W l a7;lia
-   ·clear*-e5 e7 e6 e4 e3 Ax e2 un ut uv hg ie la Ay W l;lia
-   ·rcases step53 w (76) with D|D;clear*-e5 e9 e4 e3 e2 un ut uv av hg Ay W l a7 c1 D;lia;rcases h.vCases with F|⟨F,U,b7,b6,c9,c4⟩;rcases ubS h.q.hp (by decide) (25) with I|I;clear*-e5 e9 g1 Az e2 un ut yn ya hg la Ay W l a7 c1 I;lia;clear*-e5 g0 e4 e3 Ax e2 un ut V W l a7 c1 F I;lia;exact jLb fun A=>FQ.f5 Y3 0 high.eq V W D U b6
-   ·rcases ubS h.q.hp (by decide) (22) with D|D;clear*-e5 e7 e9 e4 e3 e2 un ut yn ya hg la Ay W l a7 D;lia;rcases h.vCases with F|⟨F,U,b7,b6,c9,c4⟩;clear*-e5 e7 g0 e4 e3 Ax e2 un ut V W l a7 D F;lia;clear*-e5 e7 e4 e3 e2 e8 ie Ay V W l a7 D F U c4;lia
-   ·rcases h.vCases with D|⟨D,s,a6,b8,d1,c8⟩;clear*-e5 e6 e4 AA e3 e2 un ut lm Ay AB V W l a7 D;lia;clear*-e5 e6 e9 e4 e3 e2 e8 Ay AB V W l a7 D s c8;lia
-   ·rcases se V W with ⟨eq7,y7⟩|ge8
-    ·simp only at y7
-     rcases h.ubv high with ⟨D,s⟩|⟨D,s,a6,b8⟩|⟨D,s,a6,b8⟩|⟨D,s,a6,b8,d1⟩|⟨D,s,a6,b8,d1⟩;clear*-e5 e7 e6 e9 e4 g2 e3 e2 uv AB AC V W l D;lia;rcases h.vCases with F|⟨F,U,b7,b6,c9,c4⟩;rcases ubS h.q.hp (by decide) (21) with I|I;rcases step53 k (69) with N|N;rcases step53 w (85) with O|O;exact jLb fun A=>FQ.f5 Y3 1 h.q.ha hg high.eq W N O;clear*-e5 e7 e6 e3 e2 e8 ut Ay V W l s a6 F I O;lia;clear*-e5 e7 e6 e4 AA e3 e2 e8 ut Ay V l eq7 a6 F N;lia;clear*-e5 e7 e6 e4 e3 e2 e8 ut Ay V W l s a6 F I;lia;rcases ubS h.q.hp (by decide) (21) with I|I;exact jLb fun A=>FQ.f7 Y4 0 e9 g2 hg high.eq high.w2 F U I;clear*-e5 e7 e6 e4 e3 e2 e8 ie Ay V W l F U c4 I;lia;rcases h.vCases with F|⟨F,U,b7,b6,c9,c4⟩;rcases step53 k (69) with I|I;exact jLb fun A=>FQ.f8 YX 2 e9 lm high.eq V W s F I;clear*-e5 e7 e6 e9 e4 e3 e2 e8 ut yn ya Ay V l eq7 F I;lia;exact jLb fun A=>FQ.f6 YZ 0 e9 e4 high.w2 a6 F U;rcases h.vCases with F|⟨F,U,b7,b6,c9,c4⟩;rcases ubS (ubj a) (by decide) (0) with I|I;exact jLb fun A=>FQ.f8 YX 3 g1 ay ie lm high.eq s I;rcases step53 p (1031) with N|N;rcases step53 w (86) with O|O;exact jLb fun A=>FQ.f10 Ja 0 g0 g1 ya hg ie high.eq W b8 I N O;rcases step53 r (44) with J|J;clear*-e5 e7 e6 e3 e2 e8 ut ie lm Ay V W l F O J;lia;clear*-e5 e7 e6 g0 e4 e3 e2 e8 ut AC V W l F J;lia;rcases step53 w (86) with O|O;exact jLb fun A=>FQ.f6 YZ 1 g0 ya hg high.eq s I O;rcases step53 r (44) with J|J;clear*-e5 e7 e6 e3 e2 e8 ut ie lm Ay V W l F O J;lia;clear*-e5 e7 e6 g0 e4 e3 e2 e8 ut AC V W l F J;lia;exact jLb fun A=>FQ.f6 YZ 2 ie high.w2 s F U;rcases h.vCases with F|⟨F,U,b7,b6,c9,c4⟩;rcases ubS (ubj a) (by decide) (0) with I|I;exact jLb fun A=>FQ.f8 YX 3 g1 ay ie lm high.eq s I;rcases step53 p (1031) with N|N;rcases step53 w (86) with O|O;exact jLb fun A=>FQ.f10 Ja 0 g0 g1 ya hg ie high.eq W b8 I N O;rcases step53 r (44) with J|J;clear*-e5 e7 e6 e3 e2 e8 ut ie lm Ay V W l F O J;lia;clear*-e5 e7 e6 g0 e4 e3 e2 e8 ut AC V W l F J;lia;rcases step53 w (86) with O|O;exact jLb fun A=>FQ.f6 YZ 1 g0 ya hg high.eq s I O;rcases step53 r (44) with J|J;clear*-e5 e7 e6 e3 e2 e8 ut ie lm Ay V W l F O J;lia;clear*-e5 e7 e6 g0 e4 e3 e2 e8 ut AC V W l F J;lia;exact jLb fun A=>FQ.f6 YZ 2 ie high.w2 s F U
-    ·clear*-e5 e7 e6 e9 e4 e3 e2 un ut uv AB AC V l ge8;lia
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   rcases hb2 V with D|⟨D,s⟩|D;clear*-e7 e6 e4 e3 Ax e2 un ut uv ie la Ay V b2 y D;lia;clear*-e6 e4 e3 Ax e2 un ut uv ie la Ay V b2 y D s;lia;clear*-e7 e6 e9 e4 e3 e2 un ut uv AB AC V b2 y D;lia
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   rcases hb3 V with D|⟨D,s,a6⟩|D;clear*-e7 e6 e4 e3 Ax e2 un ut uv ie la Ay V b2 y D;lia;rcases h.vCases with F|⟨F,U,b7,b6,c9,c4⟩;clear*-e4 e3 Ax e2 un ut lm la Ay AB V b2 y s a6 F;lia;rcases ubS h.q.hp (by decide) (64) with I|I;exact jLb fun A=>FQ.f7 Y4 1 e9 g2 high.eq high.w2 V F U I;clear*-e4 e3 e2 e8 ie Ay V b2 y D s a6 F U c4 I;lia;clear*-e7 e6 e9 e4 e3 e2 un ut uv AB AC V b2 y D;lia
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   clear*-e7 e6 e9 e4 e3 Ax e2 un ut uv av cm Ay AB b2 y;lia
-theorem uBXB:Rules53 .p 64 ⟨80652459,30323473,-47251074,19304718,19813251,-39117368,-12163137,2335810,1257436,50,0,5000000000,-9775631,20,420693,664315,1019641⟩:=by
- constructor
- ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
-  have Aa:=h.q.hr
-  have Ab:=h.q.hK
-  have Ac:=h.q.hv.2
-  have Ad:=h.b0
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  have e2:=h.q.hc
-  have e3:=h.bi
-  have e4:=h.pay.pole.1
-  have e5:=h.cz
-  have e6:=h.q.hv.1
-  have e7:=h.q.he.2
-  have e8:=h.q.hL
-  have e9:=h.q.hX
-  have f0:=h.q.hi
-  have g0:=h.so
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  simp only[Mode53.zero,Zero,Mode53.spec] at cost
-  rcases cost with ⟨o,j,a5,c0⟩|⟨o,j,a5,c0,c7⟩|⟨o,j⟩|⟨o,j,a5⟩|⟨o,j⟩|⟨o,j,a5⟩|⟨o,j,a5⟩|⟨o,j⟩
-  ·rcases h.ucJ with ⟨D,s⟩|⟨D,s⟩|⟨D,s,a6,b8⟩|⟨D,s,a6,b8⟩|⟨D,s,a6,b8⟩|⟨D,s,a6,b8⟩|⟨D,s,a6,b8⟩;clear*-e2 e6 e3 g0 e5 un yn ez ezr erz o j a5 c0 D;lia;rcases step53 r (0) with F|F;clear*-e2 f0 e3 g0 e5 e4 re ut yn ezr o j a5 c0 F;lia;clear*-e2 e7 e6 e3 e5 e4 ut yn ez erz o j a5 c0 F;lia;clear*-e2 e7 f0 e6 e3 e5 e4 ut ay erz o j a5 c0 s a6;lia;clear*-e2 e7 f0 e6 e3 e5 e4 ut ay erz o j a5 c0 s a6;lia;clear*-e2 e7 f0 e6 e3 e5 e4 ut ay erz o j a5 c0 s a6;lia;clear*-e2 e7 f0 e6 e3 e5 e4 ut ay erz o j a5 c0 s a6;lia;clear*-e2 e7 f0 e6 e3 e5 e4 ut ay erz o j a5 c0 s a6;lia
-  ·rcases h.ucJ with ⟨D,s⟩|⟨D,s⟩|⟨D,s,a6,b8⟩|⟨D,s,a6,b8⟩|⟨D,s,a6,b8⟩|⟨D,s,a6,b8⟩|⟨D,s,a6,b8⟩;clear*-e2 e6 e3 g0 un yn ez ezr erz o j a5 c0 c7 D;lia;rcases step53 r (0) with F|F;clear*-e2 f0 e3 g0 e4 re ut yn ezr o j a5 c0 c7 F;lia;clear*-e2 e7 e6 e3 e4 ut yn ez erz o j a5 c0 c7 F;lia;clear*-e2 e7 f0 e6 e3 e4 ut ay erz o j a5 c0 c7 s a6;lia;clear*-e2 e7 f0 e6 e3 e4 ut ay erz o j a5 c0 c7 s a6;lia;clear*-e2 e7 f0 e6 e3 e4 ut ay erz o j a5 c0 c7 s a6;lia;clear*-e2 e7 f0 e6 e3 e4 ut ay erz o j a5 c0 c7 s a6;lia;clear*-e2 e7 f0 e6 e3 e4 ut ay erz o j a5 c0 c7 s a6;lia
-  ·clear*-e2 e8 e9 e6 Aa e3 e5 re un ut yn ez erz o j;lia
-  ·clear*-e2 e8 e9 e6 Aa e3 re un ut yn ez erz o j a5;lia
-  ·clear*-e2 e8 e9 e6 Aa e3 e5 re un ut yn ez erz o j;lia
-  ·clear*-e2 e8 e7 e6 e3 e5 un ut yn ez kz kwz o j a5;lia
-  ·clear*-e2 e8 e9 e7 e6 e3 un ut yn ez kz kwz o j a5;lia
-  ·rcases ubS h.q.hp (by decide) (15) with D|D
-   ·exact jLb fun A=>FQ.f6 YZ 3 e6 ez kwz o D
-   ·rcases ubV hb0 (by decide) (-3) with F|F
-    ·clear*-e2 e8 e9 e7 e6 e3 g0 e5 un ut yn ez kwz j F;lia
-    ·rcases h.ucJ with ⟨I,a4⟩|⟨I,a4⟩|⟨I,a4,b5,c2⟩|⟨I,a4,b5,c2⟩|⟨I,a4,b5,c2⟩|⟨I,a4,b5,c2⟩|⟨I,a4,b5,c2⟩
-     ·clear*-e2 e8 e9 f0 e3 g0 e5 av uk ay ez az j D F I;lia
-     ·rcases ubS (ubj a) (by decide) (0) with N|N
-      ·rcases h.vCases with O|⟨O,a2,c5,c6,d2,e0⟩
-       ·rcases step53 w (0) with J|J;clear*-e2 e8 e9 f0 Ab e3 e5 e4 ut yn j D F O J;lia;clear*-e2 e8 e9 e6 Ac g0 e5 e4 ut ay ez o j a4 N J;lia
-       ·obtain ⟨ve,vr,vw,_⟩:=hz.hv O
-        clear*-e2 e8 e9 Ac e3 e5 e4 yn kz o j D O e0 ve;lia
-      ·rcases step53 w (0) with O|O
-       ·rcases h.vCases with J|⟨J,B,a9,b1,c3,e1⟩
-        ·clear*-e2 e8 e9 f0 e3 e5 e4 ut kwz j D F N O J;lia
-        ·obtain ⟨ve,vr,vw,_⟩:=hz.hv J
-         exact jLb fun A=>FQ.f2 Y2 1 ya N B
-       ·rcases step53 k (0) with J|J;clear*-e2 e8 e9 e6 e3 g0 e5 e4 ut ez o j N O J;lia;clear*-e2 e8 e9 f0 e3 g0 e5 e4 ut ez o j N O J;lia
-     ·clear*-e2 e8 e9 e7 Ad e3 g0 e5 e4 ut ay ez o j a4 b5;lia
-     ·clear*-e2 e8 e9 e7 Ad e3 g0 e5 e4 ut ay ez o j a4 b5;lia
-     ·clear*-e2 e8 e9 e7 Ad e3 g0 e5 e4 ut ay ez o j a4 b5;lia
-     ·clear*-e2 e8 e9 e7 Ad e3 g0 e5 e4 ut ay ez o j a4 b5;lia
-     ·clear*-e2 e8 e9 e7 Ad e3 g0 e5 e4 ut ay ez o j a4 b5;lia
- ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 hg ie hw hf hp cost
-  have Ae:=h.q.hL
-  have Af:=h.q.hv.2
-  have Ag:=h.q.hK
-  have Ah:=h.q.ha
-  have Ai:=h.b0
-  have Aj:=h.q.hc
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  have e2:=h.q.hX
-  have e3:=h.q.he.2
-  have e4:=h.cz
-  have e5:=h.bi
-  have e6:=h.so
-  have e7:=h.q.hi
-  have e8:=h.q.hv.1
-  have g1:=h.pay.pole.1
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
-  simp only[Mode53.far,Mode53.spec] at cost
-  rcases ucN cost hp with ⟨o,j⟩|⟨o,j,a5⟩|⟨o,j,a5⟩|⟨o,j⟩;rcases hf with D|D;clear*-Ae e2 e3 Af Ag e5 e6 e4 un ut uv yn cm hg j D;lia;clear*-Ae e2 e3 e8 Ah Ai e5 e6 e4 un ut yn cm hg o j D;lia;rcases hf with D|D;clear*-Ae e2 e3 e8 Af e5 e6 e4 un ut yn cm hg j a5 D;lia;clear*-Ae e2 e3 e8 Ah Ai e5 e6 e4 un ut yn cm hg j a5 D;lia;rcases hf with D|D;clear*-e2 e3 e8 Af e5 e6 e4 un ut yn cm hg o j a5 D;lia;rcases h.vCases with F|⟨F,U,b7,b6,c9,c4⟩;rcases h.bucket hg with I|⟨I,a4⟩|⟨I,a4⟩|⟨I,a4⟩;rcases step53 k (32) with N|N;rcases step53 b (0) with O|O;clear*-Aj e2 e7 e8 e4 un ut yn ef her o j a5 I N O;lia;clear*-Aj e2 e3 e5 e4 un ut yn her hw o j a5 F I O;lia;clear*-Aj e2 e3 e7 e5 e4 un ut yn her o j a5 F I N;lia;clear*-e2 e3 e7 e8 Ah e5 e6 e4 un ut yn o j a5 D I a4;lia;clear*-e2 e3 e7 e8 Ah e5 e6 e4 un ut yn o j a5 D I a4;lia;clear*-e2 e3 e7 e8 Ah e5 e6 e4 un ut yn o j a5 D I a4;lia;rcases step53 r (65) with I|I;exact jLb fun A=>FQ.f5 Y3 2 hg o D U b6 I;rcases h.bucket hg with N|⟨N,a3⟩|⟨N,a3⟩|⟨N,a3⟩;rcases ubS h.q.hp (by decide) (32) with O|O;exact jLb fun A=>FQ.f2 Y2 2 e3 I O;clear*-Aj e2 e3 e7 e5 e6 e4 g1 yn o j a5 F c4 N O;lia;clear*-e2 e3 e7 e5 e6 e4 g1 yn o j a5 D F U c4 N a3;lia;clear*-e2 e3 e7 e5 e6 e4 g1 yn o j a5 D F U c4 N a3;lia;clear*-e2 e3 e7 e5 e6 e4 g1 yn o j a5 D F U c4 N a3;lia;clear*-Ae e2 e3 e7 e5 e4 un ut uv yn cm ef gr hw o j;lia
- ·intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
-  have Ak:=h.q.ha
-  have Al:=h.q.hv.2
-  have Am:=h.q.hi
-  have An:=h.q.hr
-  have Ao:=h.pay.pole.1
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  have e2:=h.cz
-  have e3:=h.q.he.2
-  have e4:=h.q.hc
-  have e5:=h.bi
-  have e6:=h.so
-  have e7:=h.q.hv.1
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v≤r:=h.twoV73 hv
-  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
-  rcases h.step hg with V|V
-  ·specialize eqn V
-   simp only[Mode53.spec,ubL,ubM] at eqn
-   rcases eqn with ⟨W,l⟩|⟨W,l,a7,c1⟩|⟨W,l,a7,c1⟩|⟨W,l,a7⟩
-   ·rcases nu with D|D;clear*-e4 e3 e7 Ak e5 e6 e2 un ut yn hg hk hs hL hX W l D;lia;clear*-e4 e3 e7 Al e5 e6 e2 un ut yn hg hk hL hX W l D;lia
-   ·rcases nu with D|D;clear*-e4 e3 e7 Ak e5 e6 e2 un ut yn hg hk hs W l a7 c1 D;lia;clear*-e4 e3 e7 Al e5 e6 e2 un ut yn hg hk W l a7 c1 D;lia
-   ·rcases nu with D|D;clear*-e4 e3 e7 Ak e5 e6 e2 un ut yn hg hk hs W l a7 c1 D;lia;clear*-e4 e3 e7 Al e5 e6 e2 un ut yn hg hk W l a7 c1 D;lia
-   ·rcases h.vCases with D|⟨D,s,a6,b8,d1,c8⟩
-    ·rcases step53 w (0) with F|F;clear*-e4 Am An e5 e2 re un ut yn hk V W l a7 D F;lia;rcases step53 b (0) with I|I;rcases step53 k (0) with N|N;rcases step53 i (0) with O|O;exact jLb fun A=>FQ.f5 Y3 3 e7 h.b0 e6 F N O;clear*-e4 e3 e6 e2 re un ut yn hk V W l a7 D I O;lia;clear*-e4 e3 Am e2 un ut yn hk V W l a7 D F I N;lia;rcases step53 w (1) with N|N;clear*-e4 e5 e2 re un ut yn ie hk V W l a7 D I N;lia;clear*-e4 e3 e7 Al e5 e6 e2 un ut yn hk V W l a7 N;lia
-    ·have vr:=hv D
-     rcases ubS h.q.hp (by decide) (0) with F|F;exact jLb fun A=>FQ.f2 Y2 0 e3 vr F;clear*-e4 e3 Am e5 e6 e2 Ao yn hs V W l a7 D c8 F;lia
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   rcases nu with D|D;clear*-e3 Am e7 Ak e5 e6 e2 un ut yn cm hk hX lmu xmu V y D;lia;clear*-e3 e5 e6 e2 re un ut ue yn cm hk rv lmu xmu V y D;lia
- ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
-  have Ap:=h.b0
-  have Aq:=high.eq
-  have Ar:=high.w2
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  have e2:=h.q.he.2
-  have e3:=h.cz
-  have e4:=h.bi
-  have e5:=h.q.hv.1
-  have e6:=h.q.hX
-  have e7:=h.q.hL
-  have e8:=h.pay.pole.1
-  have e9:=h.so
-  have f0:=h.q.hi
-  have g0:=h.q.hc
-  have g1:=h.q.hv.2
-  have g3:=h.q.ha
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high
-  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
-  rcases h.bucket hg with V|⟨V,b2⟩|⟨V,b2⟩|⟨V,b2⟩
-  ·specialize one V
-   simp only[Main,Mode53.spec,ubL,ubM] at one
-   rcases one with ⟨W,l,a7,c1⟩|⟨W,l,a7⟩|⟨W,l,a7⟩|⟨W,l⟩|⟨W,l,a7,c1⟩|⟨W,l,a7⟩|⟨W,l,a7,_⟩|⟨W,l⟩
-   ·exact jLb fun A=>FQ.f8 YX 0 e5 g1 g3 h.b0 e9 hg hw high.eq W
-   ·exact jLb fun A=>FQ.f8 YX 1 e5 g1 g3 h.b0 e9 hg hw high.eq W
-   ·rcases ubS h.q.hp (by decide) (31) with D|D;exact jLb fun A=>FQ.f9 Y9 0 e2 e5 g1 g3 h.b0 e9 hg high.eq W D;exact jLb fun A=>FQ.f7 Y4 2 e5 g1 h.b0 e9 ie hw W D
-   ·clear*-g0 e7 e6 e2 e5 Ap e4 e9 e3 un ut yn hg la Aq W l;lia
-   ·rcases ubS h.q.hp (by decide) (25) with D|D;clear*-g0 e2 e5 g1 e4 e3 un ut yn hg la Aq W l a7 c1 D;lia;clear*-g0 e2 Ap e4 e9 e3 un ut uv ay Aq V W l a7 c1 D;lia
-   ·rcases step53 w (83) with D|D;clear*-g0 e7 e2 e5 Ap e4 e3 un ut yn hg la Aq W l a7 D;lia;clear*-g0 e7 e2 e5 e4 e9 e3 un ut yn ie V W l a7 D;lia
-   ·clear*-g0 e6 e2 f0 e4 e3 un ut yn ay lm Aq Ar V W l a7;lia
-   ·rcases se V W with ⟨eq7,y7⟩|ge8
-    ·simp only at y7
-     rcases h.ubv high with ⟨D,s⟩|⟨D,s,a6,b8⟩|⟨D,s,a6,b8⟩|⟨D,s,a6,b8,d1⟩|⟨D,s,a6,b8,d1⟩;clear*-g0 e7 e6 e2 g1 e4 e3 uv av ay lm Aq Ar V W l D;lia;rcases ubS h.q.hp (by decide) (20) with F|F;exact jLb fun A=>FQ.f6 YZ 4 e2 e5 g1 g3 hg lm F;rcases h.vCases with I|⟨I,a4,b5,c2,d3,d5⟩;rcases step53 a (0) with N|N;rcases step53 k (69) with O|O;clear*-g0 e7 e6 e4 e3 e8 ut yn lm Aq V W l F I N O;lia;clear*-g0 e7 e6 e2 f0 g3 e4 e3 e8 ut yn Aq V l eq7 I O;lia;clear*-g0 e7 e6 e2 e4 e3 e8 ut yn Aq V W l s a6 I N;lia;clear*-g0 e7 e6 e2 f0 e4 e3 e8 yn Aq Ar V W l I a4 d5;lia;rcases h.vCases with F|⟨F,U,b7,b6,c9,c4⟩;rcases step53 b (0) with I|I;rcases step53 k (69) with N|N;exact jLb fun A=>FQ.f8 YX 2 e2 lm high.eq V W s F N;clear*-g0 e7 e6 e2 f0 g3 e3 e8 ut yn Aq V l eq7 F I N;lia;exact jLb fun A=>FQ.f4 Y8 0 e2 e4 s F I;exact jLb fun A=>FQ.f6 YZ 0 e2 f0 high.w2 a6 F U;rcases ubS (ubj a) (by decide) (0) with F|F;exact jLb fun A=>FQ.f8 YX 3 e5 ay ie lm high.eq s F;rcases step53 k (68) with I|I;exact jLb fun A=>FQ.f8 YX 4 e5 g1 ie lm high.eq V W I;clear*-g0 e7 e6 e4 e3 e8 ut ie lm Aq V l eq7 s a6 F I;lia;rcases ubS (ubj a) (by decide) (0) with F|F;exact jLb fun A=>FQ.f8 YX 3 e5 ay ie lm high.eq s F;rcases step53 k (68) with I|I;exact jLb fun A=>FQ.f8 YX 4 e5 g1 ie lm high.eq V W I;clear*-g0 e7 e6 e4 e3 e8 ut ie lm Aq V l eq7 s a6 F I;lia
-    ·clear*-g0 e7 e6 e2 f0 e4 e3 un ut yn ay lm Aq Ar V l ge8;lia
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   rcases h.vCases with D|⟨D,s,a6,b8,d1,c8⟩;rcases hb2 V with F|⟨F,U⟩|F;clear*-e7 e6 e2 f0 e5 e4 e9 e3 un ut yn la Aq V b2 y F;lia;clear*-e6 e2 f0 e5 e4 e9 e3 un ut yn la Aq V b2 y F U;lia;clear*-e7 e6 e2 g1 e4 e3 un ut yn lm Aq Ar V b2 y D F;lia;rcases hb2 V with F|⟨F,U⟩|F;clear*-e7 e6 e2 f0 e4 e9 e3 e8 yn Aq V b2 y D s c8 F;lia;clear*-e6 e2 f0 e4 e9 e3 e8 yn Aq V b2 y D s c8 F U;lia;clear*-e7 e6 e2 f0 e4 e3 e8 yn Aq Ar V b2 y D s c8 F;lia
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   rcases hb3 V with D|⟨D,s,a6⟩|D;clear*-e7 e6 e2 e5 Ap e4 e9 e3 un ut yn la Aq V b2 y D;lia;rcases h.vCases with F|⟨F,U,b7,b6,c9,c4⟩;rcases h.ubv high with ⟨I,a4⟩|⟨I,a4,b5,c2⟩|⟨I,a4,b5,c2⟩|⟨I,a4,b5,c2,d3⟩|⟨I,a4,b5,c2,d3⟩;clear*-e2 e4 e9 e3 av yn lm la Aq V b2 y D s a6 F I;lia;rcases ubS h.q.hp (by decide) (63) with N|N;exact jLb fun A=>FQ.f6 YZ 5 e2 e5 g1 g3 lm V N;rcases step53 r (128) with O|O;clear*-e5 e4 e3 e8 ut yn ie Ar V b2 y D s a6 N O;lia;clear*-e2 e4 e3 e8 ut yn ay Aq V b2 y D s a6 F b5 O;lia;rcases step53 b (0) with N|N;rcases ubS h.q.hp (by decide) (63) with O|O;exact jLb fun A=>FQ.f7 Y4 3 e2 g3 lm high.eq high.w2 V a4 O;rcases h.ueM high with ⟨J,B⟩|J|⟨J,B,a9,b1⟩|⟨J,B,a9,b1⟩;exact jLb fun A=>FQ.f1 JI 0 I J;rcases step53 w (256) with K|K;clear*-f0 e3 e8 ut yn Aq V b2 y D s a6 F b5 N O K;lia;exact jLb fun A=>FQ.f9 Y9 1 e5 h.b0 e9 high.eq V D a4 O J K;clear*-f0 e3 e8 ut ay Aq V b2 y D s a6 F a4 N B a9;lia;rcases ubS (ubj a) (by decide) (0) with K|K;exact jLb fun A=>FQ.f2 Y2 3 ay B K;rcases step53 k (128) with S|S;clear*-e2 e5 e9 e3 e8 ut lm V b2 y D s a6 N B K S;lia;clear*-e2 f0 e3 e8 ut Aq V b2 y D s a6 F N B K S;lia;exact jLb fun A=>FQ.f4 Y8 1 e2 e4 F a4 N;clear*-e5 g1 e9 e3 e8 ut ay ie lm Aq V b2 y D s a6 a4;lia;clear*-e5 g1 e9 e3 e8 ut ay ie lm Aq V b2 y D s a6 a4;lia;clear*-e2 f0 e4 e3 e8 yn Aq Ar V b2 y D s a6 F U c4;lia;clear*-e7 e6 e2 f0 e4 e3 un ut yn ay lm Aq Ar V b2 y D;lia
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   clear*-e7 e6 e2 f0 e4 e9 e3 un ut yn lm la Aq Ar V b2 y;lia
+set_option maxRecDepth 16000
+set_option maxHeartbeats 16000000
+open ZCert76 ZCert76.ZTree
+private def z0:=P 0xe002
+private def z5:=P 0x2005
+private def z6:=P 0x5002
+private def z1:=P 0xe005
+private def z7:=P 0x3019
+private def z8:=P 0x3b4818c016f1024253
+private def z9:=P 0x3be82cc01741024218
+private def z10:=P 0xc161c761021822d62014
+private def z11:=P 0xc76287790514210045d9
+private def z12:=P 0x3033ba824c39701982019
+private def z13:=P 0x3093c683ca10d2100471e
+private def z14:=P 0x3183aa8046b88621c1707
+private def z15:=P 0x1d941e5146d88020211ca
+private def z16:=P 0x603063a0814a188121215c2
+private def z17:=P 0x61b103b4818c096d10044d5
+private def z18:=L 0x803600840810054061000801
+private def z19:=L 0x803600880810054071000801
+private def z20:=P 0x1829df416604b90ce100461a
+private def z21:=P 0x18a1d140c510698802141603
+private def z22:=P 0x759009491244396829c484174a
+private def z23:=Q 0x202440e 0x745031421a622981840
+private def z24:=P 0x18ab49511db40e9c4c08822001390
+private def z25:=Q 0x612658d620504b 0x3ae804492d153a54c2f243
+private def z26:=Q 0x918087b620504b 0x3ae804492d153a54c2f243
+private def z27:=Q 0x612658d6205049 0x3aa9051509059ea6ca885c
+private def z28:=Q 0x918087b6205049 0x3aa9051509059ea6ca885c
+private def z29:=Q 0x300552af19d85 0x1445c47490008b19ea6534042
+private def z2:=Q 0xa00dc554840a 0x1b0b354e086204104eacc892914df1a0b
+private def z3:=Q 0x45d8f9521018a0be7542 0x208851aec394dcc890f119e6a0a
+private def z4:=Q 0x45d8f952101ca0be7542 0x822146c30f53932643c463ad021e720b
+private def z30:=Q 0x203cc3856cd81 0x1912a53bc838330892ac3226848c896fb1279b3
+private def z31:=B2 30 11 (P 0xc161c761020802a84190) (P 0x3ae80cc116c1004190)
+private def z32:=B2 33 0 (P 0x308580aa0f0a0d4ee6086c0832021516) (P 0x31250bc)
+private def z33:=B2 30 11 (Q 0x203cc09 0xa2080216854eeb03) (P 0x3b8820c39711004155)
+private def z34:=B2 31 7 (P 0x3005074) (Q 0x7c41fe510c14 0xefa0b2823244dad654c9d4c0052)
+private def z35:=B2 30 10 (Q 0x670557361a008 0x1d44025144630e180a6934843) (P 0x74d009451004316729a4d210c8)
+private def z36:=B2 30 21 (P 0x31e3b6820678802aa4091) (Q 0x37621e25862c1248323b111c3 0x679da40e20089ccb933161f42a14e0544d784a)
+private def z37:=B2 31 7 (P 0x3005079) (B2 33 0 (Q 0x7c41fe510c1a 0x1601e54225086e0a15589ecc0858) (P 0x5089))
+private def z38:=B2 33 0 (B2 30 10 (P 0x3193ac80ca48d810043c6) (Q 0xc0364e5f950c4406e6f9c2 0x58220082a0e3aaa7135848)) (Q 0x28776f060c410 0x1609db4105084b2a24e26c06584e)
+private def z39:=B2 40 1 (Q 0x3184b1d61c6047 0x14c8810b470104150) (B4 0 (P 0xb2d4d9d44009a8a308321a1089) (Q 0x1bffd7661e40b 0x14e9d7402178aa086) (L 0x80360088061005407200c801) (L 0x80360090061005407200c800))
+private def z40:=B3 1 1 (B2 4 4 (P 0x769031401064253) (B2 30 12 (P 0x1c48c5624771041411004542) (P 0x3b681cc19701004294))) (P 0x765029401044212) (P 0x302502e)
+private def z41:=B2 2 0 (P 0xa446009620c1481) (B3 0 0 (B2 31 1 (Q 0x2c739f540404 0xa50c016221830c44842) (Q 0x1004534e21582 0x2941a02242a980)) (Q 0x2004534e21580 0x29239833843853) (Q 0x6004c61312580 0x2923983384f053))
+private def z42:=B4 0 (B2 40 1 (Q 0x3184b1d61c6046 0x14c0830b27010114f) (B2 31 1 (Q 0x30044657fb985 0x5327484205a30059d05a68) (Q 0x6004c61312585 0x14c9d210816901980))) (Q 0x1bffd7661e407 0x14c9d3402168a8085) (L 0x803600880610054042008801) (L 0x803600900610054042008800)
+private def z43:=B3 1 1 (B2 4 4 (P 0x77d059401064218) (B2 30 12 (B2 12 195 (Q 0x903a3043 0x38661078906942136d0060854) (B2 2 0 (P 0x1c3b093c683ca18c01044704) (P 0x6123012))) (P 0x3c0830c19751004259))) (P 0x7790514010441d7) (P 0x3025033)
+private def z44:=B4 1 z1 (B2 30 10 (P 0x2c41b2c18eba032942013) (P 0x2c43ac808a08c610043c7)) (Q 0x28776f060c40d 0x1631d84085046408253e9b8d684b) (B7 2 z0 (P 0x180b1c9) (P 0x301c) (P 0x3001b8b1c9) z6 (Q 0x28776f060c40e 0xeca0528420163aa04de6b86484c) (B2 31 0 (P 0x3005134) (B2 30 11 (Q 0xbf2e2c360c415 0x1822ce54e7851b18110057483053) (B2 31 2 (P 0x1679e141a600bb0d110241da) (B3 1 1 (Q 0x12b5af2a7186457 0xb41549e241c9e0c09761a427c80055) (P 0x3025036) (P 0x2d0552789072782806dc6909f23c1557))))))
+private def z45:=B7 2 z0 (B2 31 1 (B2 30 22 (B2 31 0 (P 0x600b98d310a8559) (B2 4 2 (B2 30 21 (P 0xc562a785071822e8201b) (P 0x7810694110041d7)) (P 0x188c50f020d280209a))) (P 0x3ba828c09721004114)) (B2 30 22 (P 0xc2624779059812e22018) (P 0x7766749c8b6fad64aa44149cc6908022e1350))) (P 0x301e) (Q 0x793f3a51cc0e 0x1802c73b68204a1521873324d4597d2a893884b) (P 0xa00d01048496) (P 0x2002) (B2 31 1 (B2 30 22 (B2 31 0 (P 0x30051b8) (B2 4 2 (B2 30 21 (Q 0xd00141f 0x1839e64265204010c) (P 0x79509141100425c)) (B2 0 69 (Q 0x200d41c 0x79909141080255838c3) (P 0x3ca84c20094186531d)))) (P 0x3c483cc09771004199)) (B2 30 22 (P 0x3043c6840c0976194201d) (P 0x78a69ca18c0fc1672a941e9e06b8802381495)))
+private def z46:=B4 0 (B2 31 1 (B7 2 z1 z31 z7 (Q 0x80121b78c3d86 0xc0066a9d3ac809361812d624c87849) (P 0xa00cd10a83d3) z5 z33) (B7 2 z1 (B2 30 11 z10 (B2 31 2 z40 (B2 30 12 z17 (B2 31 3 z8 (B3 1 2 z24 (Q 0x5e05efa619c10 0xeda07280250612d25449c4c084e) (B2 31 5 (P 0x3005071) (B2 30 13 z11 (B3 1 3 (Q 0x1fa39c3d86461119017d059ce 0xd53bc8284090054a9d0c1051) (Q 0x5e05efa619c13 0xef20a28025c60ad554a9d0c1051) z34)))))))) z7 (Q 0xa012394a4f586 0xc0066a9d3ac809361812d424c89049) (P 0x302502a) z5 (B2 30 11 z12 (B2 31 2 z43 (B2 30 12 z20 (B2 31 3 z9 (B3 1 2 z32 (Q 0x5e05efa619c15 0xf020c280264612d754e9d8c0853) (B2 31 5 (P 0x3005076) (B2 30 13 z13 (B3 1 3 (Q 0x1fa39c3d86461119017d059d3 0xda3c683c409005549e4c1056) (Q 0x5e05efa619c18 0xf1a0f28027060ada5549e4c1056) z37)))))))))) z26 z22 z28
+private def z47:=B4 0 (B2 31 1 (B7 2 z1 z31 z7 (Q 0x80129c6940d86 0xc0066a9d3ac809361812d624c87849) (P 0xa00cd10a83d3) z5 z33) (B7 2 z1 (B2 30 11 z10 (B2 31 2 z40 (B2 30 12 z17 (B2 31 3 z8 (B3 1 2 z24 (Q 0xb21200518410 0xeda07280250612d25449c4c084e) (B2 31 5 (P 0x3005071) (B2 30 13 z11 (B3 1 3 (Q 0xf010655c7301ce 0x642d554a7790527430420480051) (Q 0xb21200518413 0xef20a28025c60ad554a9d0c1051) z34)))))))) z7 (Q 0x50116d3b75d86 0xc0066a9d3ac809361812d424c89049) (P 0x302502a) z5 (B2 30 11 z12 (B2 31 2 z43 (B2 30 12 z20 (B2 31 3 z9 (B3 1 2 z32 (Q 0xb21200518415 0xf020c280264612d754e9d8c0853) (B2 31 5 (P 0x3005076) (B2 30 13 z13 (B3 1 3 (B2 33 0 (Q 0xb5892476185059 0xb01559e44209e8c19441b628480857) (P 0x508b)) (Q 0xb21200518418 0xf1a0f28027060ada5549e4c1056) z37)))))))))) z25 z22 z27
+theorem uD0W:Rules53 .p 64 ⟨31351801,15676026,-24569925,5890677,6394885,-12284962,-4225125,0,749309,9190608,0,5000000000,-2774238,20,59686,290323,277429⟩:=
+ rC [Q 0x12c248405 0x9c592a5c8504198920e21206,Q 0x12c248406 0x2916529821610662c8388474a02207,P 0x1b4b1d4a9080ac7066148d8988103,Q 0x12c248404 0x512c852c7408484198723a26a05,Q 0x12c248402 0x502c65287388384098323225a03,Q 0x200066e99350c68263940 0x1d119022661c8289ca5d03058,Q 0x200066e99350c68263940 0x1d119022661c8f89ca5d03058,Q 0x33739e548403 0x3456329509473c404c191b131ee204] [P 0x16829339a8882891410f30645c4a7b63202,Q 0x40074131d01 0xe74c291912d6e29444622064855,B2 33 0 (Q 0x400f4131d01 0x7426248e886b01ef29644a22865857) (B2 44 0 (Q 0x400f4131d09 0xec4cc92d12d60be653c8006985f) (B2 30 32 z15 (Q 0x1030599fd141 0xb094f9d841e5a03008a99b25e260c0))),Q 0x1004cb50900 0x73660c8b894b41eda9318822103846] [B2 45 0 (Q 0xa011fb5b7540 0x3a780d70a022c422a6248f89ca646a85a) (P 0xe9e0398923e272e15328084010a1aa1685),B2 45 0 (Q 0xa019fb5b7540 0x3ab80d71a022c823263491888a6c6b85c) (P 0xeae0398d246222e35368084010c1ae1707),B2 45 0 (P 0x7562961098d24571a9b2c8234862001ae1707) (P 0xeae0398d246282e35368084010c1ae1707),B2 45 0 (P 0x75228e0f98b2416ba9a2c623085a001ac16c6) (B2 33 0 (P 0xeacc690b1116029b4049a84690c1ce1707) (B2 30 0 (P 0xdf100b095) (P 0x7766748d898b05f5aa34149c84a914180190f))),B2 45 0 (P 0xb50e8a012c02248460098522e252971a61603) (P 0xb50e8a011138026148d898f7d4b9081a61603)] [z19,z18,Q 0x1ce8e61612006 0x2256629a0b67090094f98b24a223e2,Q 0xfdadba511405 0x5aca64e9a0118e168a7082989246283e1,B2 30 25 (Q 0xb06bb5520808 0xa70eb2022ca3604010d08731e43445) (B2 33 0 (Q 0x40106c844544 0xb014e9d610217a6448788c549f320e) (P 0x3bb33e4744d580fb1522094e6508690882281310)),B2 30 22 (Q 0xb06bb5520807 0xa6ceaa022c835c4010c08731a42c52) (B2 33 0 (Q 0x277612510408 0x580a70eaa030ba2106095198f21a29be5) (P 0x99d234ee45a580fad51a094e450868888226130f)),B2 33 0 (Q 0x3c9f9d518c07 0x580755008d711b31a49c457c6a6d35044) (Q 0xf28c81518904e 0x1dc4105086f09299b26a263e95a8a893884b),B2 33 0 (B4 2 (Q 0x3c9f9d518c09 0x2c23ac80c6c88f98f2562a3e5700a7536046) (B5 0 (Q 0x3c9f9d518c0a 0x2c33ae8106d09099125a2abe6700a7936847) (B2 30 21 (Q 0x102550ed1943 0x3e828aba8498c03b732e4cc5854281d3804a) (Q 0x405b940bb50d2cf9903 0x58c200812113b532e4cc587d0a853804a)) (B4 1 z0 (B2 30 21 (P 0x2c71bcc0cee20928c2016) (P 0x2c73b6820a08c31004484)) (Q 0x793f3a50cc10 0x2c93ba828a08c510533a4e45b7d6a913984d) (B7 2 z0 (P 0x180b286) (P 0x3021) (P 0x3001c2b286) z6 (Q 0x793f3a50cc11 0x1de416508404cf93b171f62ca54a9d07084e) (B2 30 21 (P 0x3033ca8486108023c515f) (P 0x7926aca38c4fc9682ab4229e86608023c1517)))) z45 z45) (B2 30 20 (P 0xc74ed2071b82014) (B2 2 0 (B2 30 21 (P 0x305881dc4122016) (P 0x76e6649a8b2fa5041441004496a2a24e212ce)) (Q 0x3020557455184 0x58c769038c012332e4cc587d4a853804a))) (B5 0 z0 (B2 30 20 (P 0xc84ef20b1c02018) (B2 0 69 (Q 0x19133008 0x3be82ca384011c3058cad7) (Q 0x97ff7410811 0x3bc82c2008d99f2762e2ca7dca953a0c4))) (B2 30 20 (P 0x3bc82c70080630b842) (B2 0 69 (Q 0x30049455 0x3be82ca384011c3058cac3) (P 0x3bd33e4ec5c59482c70881080434ab3ee54a9d11))) (P 0x1461a42581) (P 0x1461a42581))) (B5 0 (P 0xe008) (B2 30 21 (P 0x1633243c2838a40e31004619) (Q 0x6b283750c413 0x1e041a51c6a8802333464fc5e7dea9d3b050)) (P 0x1629461c42602) (P 0x1631471aa2059) (P 0x1631471aa2059)),Q 0x3c9f9d518c04 0x5aa749000d411530e4844f7c0a6133842,B3 4 0 (Q 0x4014a6408d40 0x5c4a68ea08c0b731649451404910a58cf) (Q 0x401ca6408d40 0x2d95387584705d98f252213e4408918a68d1) (Q 0x1819bfb6504046 0x3a88046b08d598a68204c5925145f1244),B3 5 0 (Q 0x4010a6408d40 0x2d653274c4585a989246283e140490ca50ce) (B2 33 0 (Q 0x179ba9147801f1352d01 0x580a74eb88f0bc818694c890910df2247) (B2 30 64 (P 0x1613223be838a20e11004597) (Q 0x990219552011 0x1de41a50c4aad754a12a6848c896fb5278c0))) (Q 0x3c9e7154b95e222005 0x53274d008d511a42c204c4923141f0243),Q 0x3a85b0510c03 0x2d452e74520a261a6160a608998523e273df] (by decide +kernel)
+theorem uBXB:Rules53 .p 64 ⟨80652459,30323473,-47251074,19304718,19813251,-39117368,-12163137,2335810,1257436,50,0,5000000000,-9775631,20,420693,664315,1019641⟩:=
+ rC [B7 0 (P 0x2634858883558509e7cae014ca082181687) (B2 2 0 (P 0x4c790d1146009f798c994d20921a16c8) (P 0x4c790d1146009f798c2d4d20921a1108)) z3 z3 z3 z3 z3,B7 0 (P 0x98f216221d480c3598589f7cce014d20921a16c8) (B2 2 0 (P 0x4c890d114600a079ac9d4da0a21c1709) (P 0x1322434453ab01c600a079ac314da0a21c1109)) z4 z4 z4 z4 z4,P 0x1cf985236260da78ec194aa042101043,Q 0x200930000d41 0x34983a963a02242bcc391d135f1205,Q 0x11763e548402 0xa50e70d013241c204c191912de3203,Q 0x40039d61750d98a7d00 0x1ef2973a23204485898720a27206,Q 0x101198a7d00 0x1a6c214b9d110816261c8f89cf2503266,B2 30 15 (P 0xe80c710012c1) (B2 43 (-3) (Q 0x32044d919214110c16aded80 0x34c409c4098b214bcc391f139ef206) (B2 33 0 (B7 0 (Q 0x10124b16903 0x1acb2d4d1d310816e634928a2e01f0a09) (B2 2 0 (Q 0x10124b16904 0xb0d4d9d41802142e4c7927149f120a) (B2 31 0 (Q 0x4010d13d90585 0x1d53005a8608860873224a4537c6b114e20b) (B2 3 0 (P 0xb154e9d6200178434c992b151f220c30231cb) (B2 30 16 (P 0x186c3cec10110017c9) (Q 0x10124b16907 0x36967a9e3ae2002fcca92d155f2a0d))))) z2 z2 z2 z2 z2) (Q 0x1c10a402de54a 0x760299051a022665c978acf994fa0e)))] [B2 44 0 (P 0x168a9439c1488a8d011330a4644b7b88003) (Q 0x2715d750c803 0x14a1ce1a02242acc291912deea00),B2 44 0 (Q 0x750f515993ee850d004 0x5ba58ce78d1114c854a85698723626200) (Q 0xc00787260d42 0x14a9cf1a22282b4c391b131ef200),B2 33 0 (B2 2 0 (Q 0x100d98a7d02 0x3a331647c447bcb054b8c011882d33058) (B2 3 64 (B2 44 0 (Q 0x264fba50c408 0x7c074c6a88e64ab854c85a98f24628200) (P 0x74e63c9188cb0df1299202354472004d01148)) (B2 30 32 (B2 9 0 (P 0x74e6449288ef85401021ac20422b0d41c9a49) (B4 0 (P 0x3ad32a4a4497c6a098e2c64009ac6c09121c120b) (P 0xec0da10a8052) (P 0xeb8d91088051) (P 0xeb0d81068010))) (B4 0 (Q 0x264fba50c40a 0x58aa6c6b8820b875264c93890f890026a) (Q 0x506d4250c40c 0x1b2210e94cb92b1294e8495bcf9508a43) (Q 0x506d4250c40b 0x1b020ce8cca9291254e0485baf9108242) (Q 0x264fba50c40a 0x1ae209f3ae3536170e84c992712120a0f))))) (B2 44 0 (Q 0x750f515993ee850d00d 0x5cc5b0ec0da126ca94f05f99925a25a00) (B2 30 32 z15 (Q 0xc00f3a669d4a 0x1d81b620023ccd92f1314fae028afa100a6e))),Q 0xd3ef140c402 0x5a0a4ce68cf10a10260c8b894f6d03a62] [B2 45 0 (Q 0x395aa4b651405 0x3a780e6248f89cf8901080614a646a848) (P 0x3a780e6248f89cf81010d513cc016b2992141685),B2 45 0 (P 0x75701cc6923111f22021ae2808030c5361707) (P 0x3ab80e63491888f89010d7140c0166a9b2181707),B2 45 0 (P 0x75701cc6923141f20d7140c9d4d90c4001707) (P 0x3ab80e634918a0f89010d7140c0166a9b2181707),B2 45 0 (P 0xf8c6b09f64c7511490bc013164844f53416c6) (B2 2 0 (Q 0x10151830c1 0xe26107c43005032740531a42acd5369a88605c) (B2 3 0 (B2 33 0 (P 0x75e6448788cb014e9010bc234713e94089b09) (B2 30 0 (P 0xe1100b097) (P 0x77e6848f89cfb176aa54189d07088022c1991))) (B2 11 0 (B2 30 0 (P 0x1809021b4200f) (P 0x76264c8888ef957329e40a9b46d08021e17ca)) (B2 3 1 (P 0x3b1326444477cac056da9e40a9b48005f11c38ca) (P 0x76264c8888ef958da9e40a9b4800da0be234a))))),B2 45 0 (P 0xf806989c64674500908c0130a45c4a52e1603) (P 0x7bc34c4e3233a2807004c291b13164a972101603)] [z19,z18,B2 30 31 (P 0x3183aa8086b8802181703) (P 0x630750648802141703),Q 0x33e5b15611405 0x53274d008d50b4538414c4923141f01a7,B2 30 25 (Q 0x1e0294f620808 0x632a70eb2021b02008684398f21a22be3) (Q 0xc01387260d43 0x5387546c0800bb31e434457c6545069aa),B4 2 (Q 0xbc03c6520408 0x29c3ac80c6c09021a11263c868a6e01f19aa) (B2 30 22 (Q 0x1ceb311620808 0x5387590196a1b02008684498f21a29be3) (Q 0xdff7541c808 0x29c3aa360400445ba54506cc790d14df19aa)) (Q 0x4350de062140a 0xa78ec205282368478469932222abe5) (Q 0x202c413 0x761029411b423d81046),Q 0x2214cd01764d9e518806 0x2d73a88006b08c53453821cc5925111f0a69,B4 2 (Q 0x355aeeb61b808 0x75a634948a6e01f1ad9538809359651b024087045) (B5 0 (Q 0x355aeeb61b809 0x75e63c958a8e01f22da53a80d361661b224487846) (B2 33 0 (Q 0x7924af50c40c 0x16031d3b4818a28ce10732a4c4577cea8137849) (Q 0x7924af50c413 0x160b243c2834718992953464fc5e7e0a9d3b050)) (B2 33 0 (B4 1 (P 0xe003) (B2 30 21 (P 0x2c21bcc10ee20928e2016) (P 0x2c23b6820a08c41004485)) (Q 0x3a0e1d001c795da616010 0x2e13bc828a089418533a4e45b7d6a913984d) (B7 2 z0 (P 0x180b147) (P 0x3021) (P 0x3001c2b147) z6 (Q 0x7924af518811 0xefa0b284384404cf93b171f62c554a9d0d984e) (Q 0x4045630f0b584 0xc08f22101822788ecd4945185f8aca5549e4dc053))) (P 0x1609421c6264a)) z36 z36) (B2 30 20 (P 0xc70eca061b62013) (B2 2 0 (Q 0x2d7111157924af51880c 0x2dd3b4818600927ce512654988aea8137849) (P 0x3b332a4c457286ba5030c0102441822a04de124c))) (B2 30 20 (P 0xc70eca061b62013) (B2 0 69 (Q 0x1912f004 0x3b4818a18401123058a2d2) (Q 0x3a5da151040c 0x3b2818a184011132a4c4575d2a81378dc))),Q 0x2214cd01764d9e518804 0x2d53a48006a08a530530214c392113defa67,B3 4 0 (Q 0x4e5f93e621c06 0x1f0a9a3a8808b18d611c42c204c5925145221a8) (Q 0x33e5b15611408 0x29c3ac8106c05d2a220263c94884f8d231aa) (B2 33 0 (Q 0x7924af51c407 0x1603183aa8084694b1af31a49c527c4a6d22841) (Q 0x55806d51880e 0x1609dc4123784a4cd935165f4aa2498548d8048)),B3 5 0 (Q 0x33e5b15611405 0x2993a68086a85a29c202624918a0f81219a7) (B2 30 63 (P 0xc68eba061b22011) (B2 33 0 (B4 2 (P 0x16e1b820d0a1c999721e233807ce44d692a0494154c) (B2 30 64 (B5 0 (P 0x1701bc2150b1cb99b226243807d24556a2a249815ce) (B2 2 0 (P 0x3be838a30c010a4096) (Q 0x11763e550411 0x1639de41a30044115606a94254d091912df624f)) (B2 2 0 (P 0x180b1c2) (B4 1 (P 0xe003) (P 0x1df9a3236263ed590a99072502806d06088922c12d2) (P 0xe558c78d091411124682) (B7 2 z0 (P 0x3005) (P 0x3026) (P 0x3001ccb307) z6 (P 0x3c884ca10e6114401b) (P 0x1811e9430304479632081c13)))) z30 z30) (Q 0x16ce8351d80c 0x1501d91b8200222e12aa84665c8788cf9d251ae)) (Q 0xf015ed52080e 0x2c454476d0514112431423ccd913121f5a4c) (P 0x1db414504490c55841197)) (Q 0x7924af50c411 0x1609df41a5084bcd091912df62a549e6cc7084a))) (Q 0x4e7921520405 0xe9a012ce3544690c596a64204c4923141f0243),P 0x3a330a47c4e7bc594698a341642964a974821303] (by decide +kernel)
+theorem uCns:EvenRules53 32 ⟨224498208,107239096,-115101627,56126839,36880999,-64544320,-54025440,1456666,15043643,75076288,0,5000000000,50,0,0,0,0⟩:=
+ evC z41 (P 0x81ac2516100c) (B4 2 (Q 0x918087b6205042 0x39a88c44ac85285282ab80) (B2 40 2 (B2 30 13 (B2 2 0 z16 (B2 30 12 z21 (B4 0 (B4 1 (Q 0x37ffaec611409 0xa6cea2030b854843b80) (P 0x29a3a6804a00c4106430232db4d26a08) (B2 40 1 (P 0x18d9d840c5086d08922217c0) (B2 33 0 (B2 31 0 (P 0x300512e) (B2 4 2 (P 0x2c2542769042703025006588a22610cf) (Q 0x1139e7c61040f 0x54276d049400c4234c08cc))) (P 0x508a))) (P 0x1d71b222024b1e40a5402)) z14 (P 0x3173a88046b08521a16c6) (P 0x3163a68006a8842181685)))) z42) (B5 0 (Q 0x918087b6205044 0x39e89445aca52c5302bb80) (B4 0 z38 (Q 0x57b06a562280a 0x3ac8044911158ca712185d) (Q 0x3004e7943c76085480c1 0xa6c2e15211e834eaa42) (Q 0x57b06a5622808 0x3a89051489021eb114d05b)) (B2 33 0 (B4 0 z44 z26 (Q 0x1260558b5c13617383171b184a 0x3ac804628905385482ea42) z28) (P 0x1609421b8250a)) z46 z46)) (B2 40 2 (B2 30 12 (Q 0x2b10c36610406 0xa60e92070b22046014f) z39) (B4 0 z35 (Q 0x57b06a5622809 0x3aa8044891058ea6d2185c) (Q 0x26efc3d622008 0x3a88044810c59ca692105b) (Q 0x57b06a5622807 0x3a69051408f21cb154c85a))) (B2 40 2 z23 (B4 0 z29 (Q 0x918087b6205049 0x3aa804482cf5365442e243) (Q 0x5d1054b84b465c6 0x1d44025144810f59ca692105b) (Q 0x918087b6205047 0x3a69051408e59aa64a785a)))) (by decide +kernel)
+theorem uCnt:EvenRules53 32 ⟨164165031,107239096,-132001973,56126839,36880999,-64544320,-54025440,1456666,15043643,75076288,0,5000000000,50,0,0,0,0⟩:=
+ evC z41 (P 0xd0584a2ce2a012061300) (B4 2 (Q 0x612658d6205042 0x39a88c44ac85285282ab80) (B2 40 2 (B2 30 13 (B2 2 0 z16 (B2 30 12 z21 (B2 33 0 (B4 0 (B4 1 (Q 0x37ffaec61140a 0xa70eaa030ba54c44380) (P 0x29b3a8804a00c510843423adc4d46a49) (B2 40 1 (P 0x18e1d940c5086d88a2241800) (B2 31 0 (P 0x30050ee) (B2 4 2 (P 0x2c954276903a703025006588a226108f) (Q 0x1139e7c61040f 0x54276d041400c4234c08cc)))) (P 0x1d81b42242531f40a5442)) (P 0x3193ac8046c08721e1748) z14 (P 0x3173a88006b08521a16c6)) (Q 0x37ffaec61140d 0x53e115701d841c324ab08b)))) z42) (B5 0 (Q 0x612658d6205044 0x39e89445aca52c5302bb80) (B4 0 z38 (Q 0x612658d62240a 0x3ac80448ad053890c2e946) (Q 0x1f75e54588c01c5480c1 0xa6c479440b8834eaa42) (Q 0x612658d622408 0x3a89051488f59ca68a205b)) (B2 33 0 (B4 0 z44 z25 (Q 0xb93a6f3dc12d064f6771b184a 0x3ac804628905385482ea42) z27) (P 0x1609421b8250a)) z47 z47)) (B2 40 2 (B2 30 12 (Q 0x2adb009620806 0xe92071161058c8c0) z39) (B4 0 z35 (Q 0x612658d622409 0x3aa804482cf53690c2e147) (Q 0x16d1b43622008 0x3a88044810c59ca692105b) (Q 0x612658d622407 0x3a69051408e59aa64a285a))) (B2 40 2 z23 (B4 0 z29 (Q 0x612658d6205049 0x3aa804482cf5365442e243) (Q 0x5d1052741113dc6 0x1d44025144810f59ca692105b) (Q 0x612658d6205047 0x3a69051408e59aa64a785a)))) (by decide +kernel)
 end ProximityPrize.SubmissionBinaryLower.ube.ubf
-end ProofsBranchP64Cert0x66
-
-section ProofsBranchE32Cert1x66
-namespace ProximityPrize.SubmissionBinaryLower
-private def Yw:FQ.R:=.le WGe QJ
-private def Yx:FQ.R:=.le Xij WN
-private def Ys:FQ.R:=.le XLQ (.sub Xgi Q3)
-private def Yt:FQ.R:=.le Q5 QJX
-private def Yu:FQ.R:=.le QJ QFb
-private def Yv:FQ.R:=.le Qrh (.add (.add (.add Qcz QfA) (.mul 7 Q5)) V5)
-private abbrev Jb:List FQ.C:=[⟨[Vi,Qmn],[1,1]⟩,⟨[W9,WE5],[1,1]⟩,⟨[Zh,Vi],[1,1]⟩,⟨[Vi,Yt],[1,1]⟩]
-private theorem YS:FQ.allOk 1 Jb=true:=by decide +kernel
-private abbrev Jc:List FQ.C:=[⟨[Qjd,Vi,Qgx],[1,1,1]⟩,⟨[Qjd,XdR,Wbh],[1,1,1]⟩,⟨[QbV,Vr6,XF4],[1,1,1]⟩,⟨[Qjd,WE5,Wbh],[1,1,1]⟩,⟨[Qjd,Wbh,WE5],[1,1,1]⟩,⟨[Qjd,Vsx,XF5],[1,1,1]⟩,⟨[Qjd,Vsz,Xfa],[1,1,1]⟩]
-private theorem YO:FQ.allOk 2 Jc=true:=by decide +kernel
-private abbrev Ji:List FQ.C:=[⟨[Qa,WP,QBe,Qr],[2,1,1,3]⟩]
-private theorem Y6:FQ.allOk 3 Ji=true:=by decide +kernel
-private abbrev Jj:List FQ.C:=[⟨[WjT,Yw,Xo,Qxg,Qa3,Yx],[1,1,1,2,1,1]⟩,⟨[Qk,WjT,Qxg,Wkq,VbD,VcJ],[4,1,2,1,3,2]⟩]
-private theorem YY:FQ.allOk 5 Jj=true:=by decide +kernel
-private abbrev Jk:List FQ.C:=[⟨[Xo,Qw,QwE,QlY,WP,Qgt,Xfe],[19,6,8,2,3,3,12]⟩,⟨[Xo,QwE,QlY,WP,Qgt,ZQV,Yu],[7,8,2,3,3,6,12]⟩,⟨[Xo,QwE,QlY,WP,Qgt,Vna,Vcb],[19,8,2,3,3,6,12]⟩,⟨[Qk,WkI,QK4,QY9,Wkq,Wxv,VbD],[4,2,1,2,1,2,3]⟩]
-private theorem YV:FQ.allOk 6 Jk=true:=by decide +kernel
-private abbrev Jl:List FQ.C:=[⟨[Qa,Qhj,QZa,WP,We,Qgt,Qll,XFz],[8,3,6,4,6,1,3,9]⟩,⟨[Qk,Qew,QkY,Qhj,We,Qk9],[3,3,1,2,1,2]⟩,⟨[Qk,Qew,QkY,Qhj,XGL,Qk9],[3,3,1,2,1,2]⟩,⟨[Qk,QjP,Qew,Qhj,ZdT,Ys,Qk9,Vcb],[12,2,8,(-1),2,4,3,3]⟩,⟨[Qa,Qhj,QZa,WP,Qll,Qgt,Vs2,VuK],[8,3,6,4,3,1,9,6]⟩,⟨[Qk,Xe,QjP,Qew,Qhj,Q2O,Vsy,Vul],[5,3,6,2,(-5),1,5,9]⟩]
-private theorem YR:FQ.allOk 7 Jl=true:=by decide +kernel
-private abbrev Jm:List FQ.C:=[⟨[Qj,Qp,Qo,Qk,Qb8,Qf9,QiQ,Xew,ZQF],[14,6,1,2,2,5,(-1),2,(-2)]⟩,⟨[Qj,Qp,Qo,Qk,Qb8,Qf9,QiQ,Xew,XeN],[14,6,1,2,2,5,(-1),2,2]⟩,⟨[Qd4,QEL,Qtp,Zea,QHO,WP,QhH,VcB],[7,2,6,3,4,3,3,6]⟩,⟨[Qk,Qgw,Zea,QHO,Zv,VbE,Yv,Qg3,Vuo],[14,14,5,8,4,2,2,12,10]⟩]
-private theorem YW:FQ.allOk 8 Jm=true:=by decide +kernel
-private abbrev Jo:List FQ.C:=[⟨[Qj,Qk,QcZ,Qnk,Qmo,Zvk,Vsf,QnY,WET,QD],[7,1,1,3,2,1,5,2,4,3]⟩]
-private theorem Y7:FQ.allOk 9 Jo=true:=by decide +kernel
-end ProximityPrize.SubmissionBinaryLower
-namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
-set_option autoImplicit false
-set_option maxHeartbeats 49000000
-set_option maxRecDepth 7200
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
-theorem uCns:EvenRules53 32 ⟨224498208,107239096,-115101627,56126839,36880999,-64544320,-54025440,1456666,15043643,75076288,0,5000000000,50,0,0,0,0⟩:=by
- constructor
- ·intro k r e w a H c b v i p T u h lev hb0 hz cost
-  have Aa:=h.b0
-  have Ab:=h.q.hi
-  have Ac:=h.q.he.1
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  have e2:=h.q.hc
-  have e3:=h.q.hv.1
-  have e4:=h.bi
-  have e5:=h.so
-  have e6:=h.pay.pole.1
-  have e8:=h.q.he.2
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  rcases cost with D|D|D;rcases h.ucJ with ⟨F,U⟩|⟨F,U⟩|⟨F,U,b7,b6⟩|⟨F,U,b7,b6⟩|⟨F,U,b7,b6⟩|⟨F,U,b7,b6⟩|⟨F,U,b7,b6⟩;clear*-e2 e3 Aa e4 e5 un yn ay erz az D F;lia;rcases step53 w (0) with I|I;clear*-e2 Ab e3 e4 e6 un yn ezr kwz D I;lia;rcases ubS h.q.hp (by decide) (0) with N|N;clear*-e2 e3 e5 e6 un ay ez erz D U I N;lia;clear*-e2 e8 e3 Aa e4 e5 e6 un ay erz U N;lia;rcases ubS (ubj a) (by decide) (1) with I|I;clear*-e2 e3 e4 e5 e6 un ay erz az D U I;lia;clear*-e2 e8 e3 Aa e4 e5 e6 un ya D U I;lia;rcases ubS (ubj a) (by decide) (1) with I|I;clear*-e2 e3 e4 e5 e6 un ay erz az D U I;lia;clear*-e2 e8 e3 Aa e4 e5 e6 un ya D U I;lia;rcases ubS (ubj a) (by decide) (1) with I|I;clear*-e2 e3 e4 e5 e6 un ay erz az D U I;lia;clear*-e2 e8 e3 Aa e4 e5 e6 un ya D U I;lia;rcases ubS (ubj a) (by decide) (1) with I|I;clear*-e2 e3 e4 e5 e6 un ay erz az D U I;lia;clear*-e2 e8 e3 Aa e4 e5 e6 un ya D U I;lia;rcases ubS (ubj a) (by decide) (1) with I|I;clear*-e2 e3 e4 e5 e6 un ay erz az D U I;lia;clear*-e2 e8 e3 Aa e4 e5 e6 un ya D U I;lia;clear*-e2 Ac e3 Aa e4 e5 un ut ay erz az D;lia;clear*-e2 e8 e3 Aa e4 e5 un ut yn kwz D;lia
- ·intro k r e w a H G c b v i p T u h lev hb0 hg ie hw
-  have Ad:=h.q.hc
-  have Ae:=h.q.he.1
-  have Af:=h.q.hi
-  have Ag:=h.q.hr
-  have Ah:=h.bi
-  have Ai:=h.so
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  clear*-Ad Ae Af Ag Ah Ai un ut yn hg ie hw;lia
- ·intro k r e w a H G c b v i p T u h lev hb0 high
-  have Aj:=high.eq
-  have Ak:=h.b0
-  have Al:=high.w5
-  have Am:=high.w2
-  have An:=h.q.ha
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  have e2:=h.bi
-  have e3:=h.pay.pole.1
-  have e4:=h.q.hc
-  have e5:=h.q.hv.1
-  have e6:=h.q.he.1
-  have e7:=h.q.hi
-  have e8:=h.so
-  have e9:=h.q.he.2
-  have f0:=h.q.hv.2
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
-  rcases ubV hb0 (by decide) (2) with D|D
-  ·rcases step53 w (38) with F|F;rcases ubV hb0 (by decide) (1) with I|I;clear*-e9 e5 e8 un ut yn cm hg ie la hw Aj I;lia;clear*-e7 e2 e8 un ut av yn cm hg ie Aj F I;lia;rcases h.ueM high.toHigh53 with ⟨I,a4⟩|I|⟨I,a4,b5,c2⟩|⟨I,a4,b5,c2⟩;clear*-e6 e5 Ak e2 e8 un ay cm hg Aj D F I;lia;rcases h.bucket hg with N|⟨N,a3⟩|⟨N,a3⟩|⟨N,a3⟩;rcases step53 e (0) with O|O;exact jLb fun A=>FQ.f9 Y7 0 e5 h.b0 e8 ie high.eq D F I N O;rcases ubS h.q.hp (by decide) (12) with J|J;clear*-e4 e9 e5 f0 un ut yn hg la Aj D F J;lia;exact jLb fun A=>FQ.f5 YY 0 high.eq F I N O J;clear*-e9 e5 e8 un ut yn ie la hw Aj D N a3;lia;exact jLb fun A=>FQ.f8 YW 0 e5 f0 h.q.ha h.b0 e8 hw high.eq D N;exact jLb fun A=>FQ.f8 YW 1 e5 f0 h.q.ha h.b0 e8 hw high.eq D N;rcases ubS (ubj a) (by decide) (0) with N|N;exact jLb fun A=>FQ.f2 YO 0 ay a4 N;rcases ubS h.q.hp (by decide) (13) with O|O;rcases step53 k (19) with J|J;clear*-e5 e2 e8 e3 un cm hg ie Aj D a4 N J;lia;rcases h.vCases with K|⟨K,d4,d6,d7,d8,d9⟩;clear*-e9 e7 e2 e3 un cm hg D N O J K;lia;exact jLb fun A=>FQ.f1 YS 0 a4 d4;rcases ubS (ubj a) (by decide) (1) with J|J;clear*-e6 e5 Ak e2 e8 e3 un ay cm Aj D O J;lia;clear*-e6 e5 Ak e2 e8 e3 un cm hg D O J;lia;clear*-e9 e5 Ak e2 e8 e3 un ay cm hg Aj D b5;lia
-  ·rcases h.bucket hg with F|⟨F,U⟩|⟨F,U⟩|⟨F,U⟩
-   ·rcases h.vCases with I|⟨I,a4,b5,c2,d3,d5⟩
-    ·rcases h.ueM high.toHigh53 with ⟨N,a3⟩|N|⟨N,a3,b3,d0⟩|⟨N,a3,b3,d0⟩
-     ·clear*-e4 e6 e2 un ay ie lm Aj Al D F I N;lia
-     ·rcases high.step66 (0) h.q.hi h.q.he.1 h.pay.pole.1 with O|O|O;rcases h.ubv high.toHigh53 with ⟨J,B⟩|⟨J,B,a9,b1⟩|⟨J,B,a9,b1⟩|⟨J,B,a9,b1,c3⟩|⟨J,B,a9,b1,c3⟩;clear*-e4 e6 e7 e2 un yn lm Aj D F I N J;lia;rcases ubS h.q.hp (by decide) (10) with K|K;clear*-e4 e5 e2 e3 un yn Aj Am D F B a9 K;lia;clear*-e4 e7 e5 e2 e3 un yn ie Aj D F N K;lia;rcases ubS h.q.hp (by decide) (10) with K|K;exact jLb fun A=>FQ.f6 YV 0 e9 h.q.ha hg lm I B K;exact jLb fun A=>FQ.f7 YR 0 e7 high.eq F I N B a9 K;exact jLb fun A=>FQ.f7 YR 1 e5 ie lm high.eq N B;exact jLb fun A=>FQ.f7 YR 1 e5 ie lm high.eq N B;rcases h.ubv high.toHigh53 with ⟨J,B⟩|⟨J,B,a9,b1⟩|⟨J,B,a9,b1⟩|⟨J,B,a9,b1,c3⟩|⟨J,B,a9,b1,c3⟩;clear*-e4 e6 e7 e2 un yn lm Aj D F I O J;lia;rcases ubS h.q.hp (by decide) (10) with K|K;clear*-e4 f0 An e2 e3 un yn lm Aj D F I K;lia;clear*-e4 e6 e7 e2 e3 un yn Aj D F I O K;lia;clear*-e4 e7 e2 e3 un yn lm Aj D F I O B;lia;exact jLb fun A=>FQ.f7 YR 2 e5 ie lm high.eq O B;exact jLb fun A=>FQ.f7 YR 2 e5 ie lm high.eq O B;exact jLb fun A=>FQ.f1 YS 1 N O
-     ·rcases high.step66 (0) h.q.hi h.q.he.1 h.pay.pole.1 with O|O|O;rcases h.ubv high.toHigh53 with ⟨J,B⟩|⟨J,B,a9,b1⟩|⟨J,B,a9,b1⟩|⟨J,B,a9,b1,c3⟩|⟨J,B,a9,b1,c3⟩;exact jLb fun A=>FQ.f1 YS 2 N J;clear*-e4 e7 e2 e3 un ay Aj D F I a3 b3 B;lia;clear*-e4 e7 e2 e3 un ay Aj D F I a3 b3 B;lia;rcases ubS h.q.hp (by decide) (11) with K|K;exact jLb fun A=>FQ.f7 YR 3 e5 hg ie high.eq a3 b3 B K;clear*-e4 e6 e2 e3 un ay ie Aj D F I b3 K;lia;rcases ubS h.q.hp (by decide) (11) with K|K;exact jLb fun A=>FQ.f7 YR 3 e5 hg ie high.eq a3 b3 B K;clear*-e4 e6 e2 e3 un ay ie Aj D F I b3 K;lia;exact jLb fun A=>FQ.f1 YS 3 a3 O;clear*-e4 e6 e2 e3 un ay ie Aj D F I b3 O;lia
-     ·rcases h.ubv high.toHigh53 with ⟨O,a2⟩|⟨O,a2,c5,c6⟩|⟨O,a2,c5,c6⟩|⟨O,a2,c5,c6,d2⟩|⟨O,a2,c5,c6,d2⟩
-      ·exact jLb fun A=>FQ.f1 YS 2 N O
-      ·clear*-e4 e7 e2 e3 un ay Aj D F I a3 a2 c5;lia
-      ·rcases high.step66 (0) h.q.hi h.q.he.1 h.pay.pole.1 with J|J|J;rcases step53 a (3) with K|K;rcases step53 p (53) with S|S;rcases step53 k (26) with Q|Q;exact jLb fun A=>FQ.f8 YW 2 e9 lm high.eq D F I a2 Q;clear*-e4 e9 e2 e3 un ay lm Aj F I d0 K S Q;lia;rcases step53 e (0) with Q|Q;exact jLb fun A=>FQ.f3 Y6 0 e7 I a2 Q;clear*-e4 e2 e3 un ay lm Aj Al D F I K Q;lia;rcases ubS (ubj a) (by decide) (1) with S|S;exact jLb fun A=>FQ.f2 YO 1 ay K S;rcases step53 r (23) with Q|Q;exact jLb fun A=>FQ.f6 YV 1 e9 hg lm I a2 K Q;rcases step53 p (35) with a0|a0;rcases ubS h.q.hp (by decide) (11) with a1|a1;exact jLb fun A=>FQ.f2 YO 2 e9 Q a1;clear*-e4 e2 e3 un ay Aj Al D F I a2 J a1;lia;rcases ubS h.q.hp (by decide) (11) with a1|a1;exact jLb fun A=>FQ.f2 YO 2 e9 Q a1;clear*-e4 e2 e3 un ay Aj Al D F I a2 J a1;lia;exact jLb fun A=>FQ.f1 YS 3 a3 J;rcases ubS (ubj a) (by decide) (1) with K|K;exact jLb fun A=>FQ.f2 YO 3 ay J K;rcases ubS h.q.hp (by decide) (11) with S|S;exact jLb fun A=>FQ.f6 YV 2 e9 hg lm I a2 J S;rcases high.step66 (1) h.q.hi h.q.he.1 h.pay.pole.1 with Q|Q|Q;clear*-e4 e2 e3 un ay Aj Al D F I a2 S Q;lia;exact jLb fun A=>FQ.f7 YR 4 e7 high.eq F I b3 a2 S Q;clear*-e4 e7 e2 e3 un ay Aj Al D F I a2 Q;lia
-      ·rcases ubS (ubj a) (by decide) (1) with J|J;rcases high.step66 (0) h.q.hi h.q.he.1 h.pay.pole.1 with K|K|K;rcases step53 k (26) with S|S;clear*-e4 e2 e3 un ay ie lm Aj D F I J S;lia;rcases ubS h.q.hp (by decide) (11) with Q|Q;clear*-e4 e2 e3 un ay Aj F I a3 a2 K S Q;lia;exact jLb fun A=>FQ.f6 YV 3 e6 ay high.eq F a2 J Q;exact jLb fun A=>FQ.f1 YS 3 a3 K;exact jLb fun A=>FQ.f2 YO 4 ay J K;rcases ubS h.q.hp (by decide) (11) with K|K;clear*-e4 e2 e3 un ya ie Aj Al D F I J K;lia;rcases high.step66 (1) h.q.hi h.q.he.1 h.pay.pole.1 with S|S|S;rcases step53 e (0) with Q|Q;rcases step53 k (27) with a0|a0;exact jLb fun A=>FQ.f8 YW 3 e5 ie D F N K S Q a0;clear*-e4 e6 e7 e2 e3 un ay Aj D F I S a0;lia;clear*-e4 f0 e2 e3 un ay Aj Al D F I K Q;lia;exact jLb fun A=>FQ.f5 YY 1 e6 high.eq F a2 K S;rcases ubS (ubj a) (by decide) (3) with Q|Q;exact jLb fun A=>FQ.f2 YO 5 ay S Q;rcases step53 r (25) with a0|a0;exact jLb fun A=>FQ.f7 YR 5 e5 f0 hg ie high.eq high.w5 S a0;rcases high.step66 (2) h.q.hi h.q.he.1 h.pay.pole.1 with a1|a1|a1;rcases step53 e (0) with a8|a8;clear*-e4 e2 e3 un ie D F I Q a0 a1 a8;lia;clear*-e4 f0 e2 e3 un ay Aj Al D F I a0 a8;lia;clear*-e4 e6 e7 e2 e3 un Aj D F I Q a0 a1;lia;rcases ubS (ubj a) (by decide) (5) with a8|a8;exact jLb fun A=>FQ.f2 YO 6 ay a1 a8;rcases step53 k (27) with b4|b4;clear*-e4 e2 e3 un ie Aj Al D F I a1 a8 b4;lia;rcases ubS (ubj a) (by decide) (7) with b9|b9;clear*-e4 e6 e7 e2 e3 un ay Aj Al F I b4 b9;lia;clear*-e4 e6 e7 e2 e3 un Al D F I b4 b9;lia
-      ·rcases ubS (ubj a) (by decide) (1) with J|J;rcases high.step66 (0) h.q.hi h.q.he.1 h.pay.pole.1 with K|K|K;rcases step53 k (26) with S|S;clear*-e4 e2 e3 un ay ie lm Aj D F I J S;lia;rcases ubS h.q.hp (by decide) (11) with Q|Q;clear*-e4 e2 e3 un ay Aj F I a3 a2 K S Q;lia;exact jLb fun A=>FQ.f6 YV 3 e6 ay high.eq F a2 J Q;exact jLb fun A=>FQ.f1 YS 3 a3 K;exact jLb fun A=>FQ.f2 YO 4 ay J K;rcases ubS h.q.hp (by decide) (11) with K|K;clear*-e4 e2 e3 un ya ie Aj Al D F I J K;lia;rcases high.step66 (1) h.q.hi h.q.he.1 h.pay.pole.1 with S|S|S;rcases step53 e (0) with Q|Q;rcases step53 k (27) with a0|a0;exact jLb fun A=>FQ.f8 YW 3 e5 ie D F N K S Q a0;clear*-e4 e6 e7 e2 e3 un ay Aj D F I S a0;lia;clear*-e4 f0 e2 e3 un ay Aj Al D F I K Q;lia;exact jLb fun A=>FQ.f5 YY 1 e6 high.eq F a2 K S;rcases ubS (ubj a) (by decide) (3) with Q|Q;exact jLb fun A=>FQ.f2 YO 5 ay S Q;rcases step53 r (25) with a0|a0;exact jLb fun A=>FQ.f7 YR 5 e5 f0 hg ie high.eq high.w5 S a0;rcases high.step66 (2) h.q.hi h.q.he.1 h.pay.pole.1 with a1|a1|a1;rcases step53 e (0) with a8|a8;clear*-e4 e2 e3 un ie D F I Q a0 a1 a8;lia;clear*-e4 f0 e2 e3 un ay Aj Al D F I a0 a8;lia;clear*-e4 e6 e7 e2 e3 un Aj D F I Q a0 a1;lia;rcases ubS (ubj a) (by decide) (5) with a8|a8;exact jLb fun A=>FQ.f2 YO 6 ay a1 a8;rcases step53 k (27) with b4|b4;clear*-e4 e2 e3 un ie Aj Al D F I a1 a8 b4;lia;rcases ubS (ubj a) (by decide) (7) with b9|b9;clear*-e4 e6 e7 e2 e3 un ay Aj Al F I b4 b9;lia;clear*-e4 e6 e7 e2 e3 un Al D F I b4 b9;lia
-    ·clear*-e4 e7 e2 e3 un yn ie Aj Am D F I a4;lia
-   ·clear*-e6 e5 Ak e2 e8 un ut yn lm Aj Am F U;lia
-   ·clear*-e6 e5 Ak e2 e8 un ut yn lm Aj Am F U;lia
-   ·clear*-e6 e7 e5 e2 e8 un ut yn cm lm Aj Am U;lia
-theorem uCnt:EvenRules53 32 ⟨164165031,107239096,-132001973,56126839,36880999,-64544320,-54025440,1456666,15043643,75076288,0,5000000000,50,0,0,0,0⟩:=by
- constructor
- ·intro k r e w a H c b v i p T u h lev hb0 hz cost
-  have Aa:=h.b0
-  have Ab:=h.q.he.1
-  have Ac:=h.q.hi
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  have e2:=h.q.hc
-  have e3:=h.q.hv.1
-  have e4:=h.bi
-  have e5:=h.so
-  have e6:=h.pay.pole.1
-  have e7:=h.q.he.2
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  rcases cost with D|D|D;rcases h.ucJ with ⟨F,U⟩|⟨F,U⟩|⟨F,U,b7,b6⟩|⟨F,U,b7,b6⟩|⟨F,U,b7,b6⟩|⟨F,U,b7,b6⟩|⟨F,U,b7,b6⟩;clear*-e2 e3 Aa e4 e5 un yn ay erz az D F;lia;rcases step53 w (0) with I|I;clear*-e2 Ab Ac e4 e6 un yn ezr kwz D I;lia;rcases ubS h.q.hp (by decide) (0) with N|N;clear*-e2 e3 e5 e6 un ay ez erz D U I N;lia;clear*-e2 e7 e3 Aa e4 e5 e6 un ay erz U N;lia;rcases ubS (ubj a) (by decide) (1) with I|I;clear*-e2 e3 e4 e5 e6 un ay erz az D U I;lia;clear*-e2 e7 Ac e3 e4 e5 e6 un ya D U I;lia;rcases ubS (ubj a) (by decide) (1) with I|I;clear*-e2 e3 e4 e5 e6 un ay erz az D U I;lia;clear*-e2 e7 Ac e3 e4 e5 e6 un ya D U I;lia;rcases ubS (ubj a) (by decide) (1) with I|I;clear*-e2 e3 e4 e5 e6 un ay erz az D U I;lia;clear*-e2 e7 Ac e3 e4 e5 e6 un ya D U I;lia;rcases ubS (ubj a) (by decide) (1) with I|I;clear*-e2 e3 e4 e5 e6 un ay erz az D U I;lia;clear*-e2 e7 Ac e3 e4 e5 e6 un ya D U I;lia;rcases ubS (ubj a) (by decide) (1) with I|I;clear*-e2 e3 e4 e5 e6 un ay erz az D U I;lia;clear*-e2 e7 Ac e3 e4 e5 e6 un ya D U I;lia;clear*-e2 Ab e3 Aa e4 e5 un ut ay erz az D;lia;clear*-e2 e7 e3 Aa e4 e5 un ut yn kwz D;lia
- ·intro k r e w a H G c b v i p T u h lev hb0 hg ie hw
-  have Ad:=h.q.hc
-  have Ae:=h.q.hr
-  have Af:=h.b0
-  have Ag:=h.bi
-  have Ah:=h.so
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  clear*-Ad Ae Af Ag Ah un ut ue yn hg ie hw;lia
- ·intro k r e w a H G c b v i p T u h lev hb0 high
-  have Ai:=h.q.ha
-  have Aj:=high.eq
-  have Ak:=high.w5
-  have Al:=high.w2
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  have e2:=h.bi
-  have e3:=h.pay.pole.1
-  have e4:=h.q.hc
-  have e5:=h.q.hv.1
-  have e6:=h.q.hi
-  have e7:=h.q.he.1
-  have e8:=h.so
-  have e9:=h.b0
-  have f0:=h.q.he.2
-  have g0:=h.q.hv.2
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
-  rcases ubV hb0 (by decide) (2) with D|D
-  ·rcases step53 w (38) with F|F;rcases ubV hb0 (by decide) (1) with I|I;clear*-e5 Ai e9 e8 un ut yn cm hg ie hw Aj I;lia;clear*-e6 e2 e8 un ut av yn cm hg ie Aj F I;lia;rcases h.ueM high.toHigh53 with ⟨I,a4⟩|I|⟨I,a4,b5,c2⟩|⟨I,a4,b5,c2⟩;clear*-e7 e5 e9 e2 e8 un ay cm hg Aj D F I;lia;rcases h.bucket hg with N|⟨N,a3⟩|⟨N,a3⟩|⟨N,a3⟩;rcases step53 e (0) with O|O;exact jLb fun A=>FQ.f9 Y7 0 e5 e9 e8 ie high.eq D F I N O;rcases ubS h.q.hp (by decide) (12) with J|J;clear*-e4 f0 e5 e8 un ut yn hg la Aj D F J;lia;exact jLb fun A=>FQ.f5 YY 0 high.eq F I N O J;clear*-e5 Ai e9 e8 un ut yn ie hw Aj D N a3;lia;exact jLb fun A=>FQ.f8 YW 0 e5 g0 h.q.ha e9 e8 hw high.eq D N;exact jLb fun A=>FQ.f8 YW 1 e5 g0 h.q.ha e9 e8 hw high.eq D N;rcases ubS (ubj a) (by decide) (0) with N|N;exact jLb fun A=>FQ.f2 YO 0 ay a4 N;rcases ubS h.q.hp (by decide) (13) with O|O;rcases step53 k (19) with J|J;clear*-e5 e9 e8 e3 un cm hg ie Aj D a4 N J;lia;rcases h.vCases with K|⟨K,d4,d6,d7,d8,d9⟩;clear*-f0 e6 e2 e3 un cm hg D N O J K;lia;exact jLb fun A=>FQ.f1 YS 0 a4 d4;rcases ubS (ubj a) (by decide) (1) with J|J;clear*-e7 e5 e9 e2 e8 e3 un ay cm Aj D O J;lia;clear*-e7 e5 e9 e2 e8 e3 un ya cm hg Aj D J;lia;clear*-f0 e5 e9 e2 e8 e3 un ay cm hg Aj D b5;lia
-  ·rcases h.bucket hg with F|⟨F,U⟩|⟨F,U⟩|⟨F,U⟩
-   ·rcases h.vCases with I|⟨I,a4,b5,c2,d3,d5⟩
-    ·rcases h.ueM high.toHigh53 with ⟨N,a3⟩|N|⟨N,a3,b3,d0⟩|⟨N,a3,b3,d0⟩
-     ·clear*-e4 e7 e2 un ay ie lm Aj Ak D F I N;lia
-     ·rcases high.step66 (0) h.q.hi h.q.he.1 h.pay.pole.1 with O|O|O;rcases h.ubv high.toHigh53 with ⟨J,B⟩|⟨J,B,a9,b1⟩|⟨J,B,a9,b1⟩|⟨J,B,a9,b1,c3⟩|⟨J,B,a9,b1,c3⟩;clear*-e4 e7 e6 e2 un yn lm Aj D F I N J;lia;rcases ubS h.q.hp (by decide) (10) with K|K;clear*-e4 e5 e2 e3 un yn Aj Al D F B a9 K;lia;clear*-e4 e6 e5 e2 e3 un yn ie Aj D F N K;lia;rcases ubS h.q.hp (by decide) (10) with K|K;exact jLb fun A=>FQ.f6 YV 0 f0 h.q.ha hg lm I B K;exact jLb fun A=>FQ.f7 YR 0 e6 high.eq F I N B a9 K;exact jLb fun A=>FQ.f7 YR 1 e5 ie lm high.eq N B;exact jLb fun A=>FQ.f7 YR 1 e5 ie lm high.eq N B;rcases h.ubv high.toHigh53 with ⟨J,B⟩|⟨J,B,a9,b1⟩|⟨J,B,a9,b1⟩|⟨J,B,a9,b1,c3⟩|⟨J,B,a9,b1,c3⟩;clear*-e4 e7 e6 e5 e2 un yn Aj Al D F O J;lia;rcases ubS h.q.hp (by decide) (10) with K|K;clear*-e4 e5 e2 e3 un yn Aj Al D F O a9 K;lia;clear*-e4 e7 e6 e2 e3 un yn Aj D F I O K;lia;clear*-e4 e6 e2 e3 un yn lm Aj D F I O B;lia;exact jLb fun A=>FQ.f7 YR 2 e5 ie lm high.eq O B;exact jLb fun A=>FQ.f7 YR 2 e5 ie lm high.eq O B;exact jLb fun A=>FQ.f1 YS 1 N O
-     ·rcases high.step66 (0) h.q.hi h.q.he.1 h.pay.pole.1 with O|O|O;rcases h.ubv high.toHigh53 with ⟨J,B⟩|⟨J,B,a9,b1⟩|⟨J,B,a9,b1⟩|⟨J,B,a9,b1,c3⟩|⟨J,B,a9,b1,c3⟩;exact jLb fun A=>FQ.f1 YS 2 N J;clear*-e4 e6 e2 e3 un ay Aj D F I a3 b3 B;lia;clear*-e4 e6 e2 e3 un ay Aj D F I a3 b3 B;lia;rcases ubS h.q.hp (by decide) (11) with K|K;exact jLb fun A=>FQ.f7 YR 3 e5 hg ie high.eq a3 b3 B K;clear*-e4 e6 e5 e2 e3 un ay ie Aj D F b3 K;lia;rcases ubS h.q.hp (by decide) (11) with K|K;exact jLb fun A=>FQ.f7 YR 3 e5 hg ie high.eq a3 b3 B K;clear*-e4 e6 e5 e2 e3 un ay ie Aj D F b3 K;lia;exact jLb fun A=>FQ.f1 YS 3 a3 O;clear*-e4 e7 e2 e3 un ay ie Aj D F I b3 O;lia
-     ·rcases h.ubv high.toHigh53 with ⟨O,a2⟩|⟨O,a2,c5,c6⟩|⟨O,a2,c5,c6⟩|⟨O,a2,c5,c6,d2⟩|⟨O,a2,c5,c6,d2⟩
-      ·exact jLb fun A=>FQ.f1 YS 2 N O
-      ·clear*-e4 e6 e2 e3 un ay Aj D F I a3 a2 c5;lia
-      ·rcases high.step66 (0) h.q.hi h.q.he.1 h.pay.pole.1 with J|J|J;rcases step53 a (3) with K|K;rcases step53 p (53) with S|S;rcases step53 k (26) with Q|Q;exact jLb fun A=>FQ.f8 YW 2 f0 lm high.eq D F I a2 Q;clear*-e4 f0 e2 e3 un ay lm Aj F I d0 K S Q;lia;rcases step53 e (0) with Q|Q;exact jLb fun A=>FQ.f3 Y6 0 e6 I a2 Q;clear*-e4 e2 e3 un ay lm Aj Ak D F I K Q;lia;rcases ubS (ubj a) (by decide) (1) with S|S;exact jLb fun A=>FQ.f2 YO 1 ay K S;rcases step53 r (23) with Q|Q;exact jLb fun A=>FQ.f6 YV 1 f0 hg lm I a2 K Q;rcases step53 p (35) with a0|a0;rcases ubS h.q.hp (by decide) (11) with a1|a1;exact jLb fun A=>FQ.f2 YO 2 f0 Q a1;clear*-e4 e2 e3 un ay Aj Ak D F I a2 J a1;lia;rcases ubS h.q.hp (by decide) (11) with a1|a1;exact jLb fun A=>FQ.f2 YO 2 f0 Q a1;clear*-e4 e2 e3 un ay Aj Ak D F I a2 J a1;lia;exact jLb fun A=>FQ.f1 YS 3 a3 J;rcases ubS (ubj a) (by decide) (1) with K|K;exact jLb fun A=>FQ.f2 YO 3 ay J K;rcases ubS h.q.hp (by decide) (11) with S|S;exact jLb fun A=>FQ.f6 YV 2 f0 hg lm I a2 J S;rcases high.step66 (1) h.q.hi h.q.he.1 h.pay.pole.1 with Q|Q|Q;clear*-e4 e2 e3 un ay Aj Ak D F I a2 S Q;lia;exact jLb fun A=>FQ.f7 YR 4 e6 high.eq F I b3 a2 S Q;clear*-e4 e6 e2 e3 un ay Aj Ak D F I a2 Q;lia
-      ·rcases ubS (ubj a) (by decide) (1) with J|J;rcases high.step66 (0) h.q.hi h.q.he.1 h.pay.pole.1 with K|K|K;rcases step53 k (26) with S|S;clear*-e4 e2 e3 un ay ie lm Aj D F I J S;lia;rcases ubS h.q.hp (by decide) (11) with Q|Q;clear*-e4 e2 e3 un ay Aj F I a3 a2 K S Q;lia;exact jLb fun A=>FQ.f6 YV 3 e7 ay high.eq F a2 J Q;exact jLb fun A=>FQ.f1 YS 3 a3 K;exact jLb fun A=>FQ.f2 YO 4 ay J K;rcases ubS h.q.hp (by decide) (11) with K|K;clear*-e4 e2 e3 un ya ie Aj Ak D F I J K;lia;rcases high.step66 (1) h.q.hi h.q.he.1 h.pay.pole.1 with S|S|S;rcases step53 e (0) with Q|Q;rcases step53 k (27) with a0|a0;exact jLb fun A=>FQ.f8 YW 3 e5 ie D F N K S Q a0;clear*-e4 e7 e6 e2 e3 un ay Aj D F I S a0;lia;clear*-e4 g0 e2 e3 un ay Aj Ak D F I K Q;lia;exact jLb fun A=>FQ.f5 YY 1 e7 high.eq F a2 K S;rcases ubS (ubj a) (by decide) (3) with Q|Q;exact jLb fun A=>FQ.f2 YO 5 ay S Q;rcases step53 r (25) with a0|a0;exact jLb fun A=>FQ.f7 YR 5 e5 g0 hg ie high.eq high.w5 S a0;rcases high.step66 (2) h.q.hi h.q.he.1 h.pay.pole.1 with a1|a1|a1;rcases step53 e (0) with a8|a8;clear*-e4 e2 e3 un ie D F I Q a0 a1 a8;lia;clear*-e4 g0 e2 e3 un ay Aj Ak D F I a0 a8;lia;clear*-e4 e7 e6 e2 e3 un Aj D F I Q a0 a1;lia;rcases ubS (ubj a) (by decide) (5) with a8|a8;exact jLb fun A=>FQ.f2 YO 6 ay a1 a8;rcases step53 k (27) with b4|b4;clear*-e4 e2 e3 un ie Aj Ak D F I a1 a8 b4;lia;rcases ubS (ubj a) (by decide) (7) with b9|b9;clear*-e4 e7 e6 e2 e3 un ay Aj Ak F I b4 b9;lia;clear*-e4 e7 e6 e2 e3 un Ak D F I b4 b9;lia
-      ·rcases ubS (ubj a) (by decide) (1) with J|J;rcases high.step66 (0) h.q.hi h.q.he.1 h.pay.pole.1 with K|K|K;rcases step53 k (26) with S|S;clear*-e4 e2 e3 un ay ie lm Aj D F I J S;lia;rcases ubS h.q.hp (by decide) (11) with Q|Q;clear*-e4 e2 e3 un ay Aj F I a3 a2 K S Q;lia;exact jLb fun A=>FQ.f6 YV 3 e7 ay high.eq F a2 J Q;exact jLb fun A=>FQ.f1 YS 3 a3 K;exact jLb fun A=>FQ.f2 YO 4 ay J K;rcases ubS h.q.hp (by decide) (11) with K|K;clear*-e4 e2 e3 un ya ie Aj Ak D F I J K;lia;rcases high.step66 (1) h.q.hi h.q.he.1 h.pay.pole.1 with S|S|S;rcases step53 e (0) with Q|Q;rcases step53 k (27) with a0|a0;exact jLb fun A=>FQ.f8 YW 3 e5 ie D F N K S Q a0;clear*-e4 e7 e6 e2 e3 un ay Aj D F I S a0;lia;clear*-e4 g0 e2 e3 un ay Aj Ak D F I K Q;lia;exact jLb fun A=>FQ.f5 YY 1 e7 high.eq F a2 K S;rcases ubS (ubj a) (by decide) (3) with Q|Q;exact jLb fun A=>FQ.f2 YO 5 ay S Q;rcases step53 r (25) with a0|a0;exact jLb fun A=>FQ.f7 YR 5 e5 g0 hg ie high.eq high.w5 S a0;rcases high.step66 (2) h.q.hi h.q.he.1 h.pay.pole.1 with a1|a1|a1;rcases step53 e (0) with a8|a8;clear*-e4 e2 e3 un ie D F I Q a0 a1 a8;lia;clear*-e4 g0 e2 e3 un ay Aj Ak D F I a0 a8;lia;clear*-e4 e7 e6 e2 e3 un Aj D F I Q a0 a1;lia;rcases ubS (ubj a) (by decide) (5) with a8|a8;exact jLb fun A=>FQ.f2 YO 6 ay a1 a8;rcases step53 k (27) with b4|b4;clear*-e4 e2 e3 un ie Aj Ak D F I a1 a8 b4;lia;rcases ubS (ubj a) (by decide) (7) with b9|b9;clear*-e4 e7 e6 e2 e3 un ay Aj Ak F I b4 b9;lia;clear*-e4 e7 e6 e2 e3 un Ak D F I b4 b9;lia
-    ·clear*-e4 e6 e2 e3 un yn ie Aj Al D F I a4;lia
-   ·clear*-e7 e5 e9 e2 e8 un ut yn lm Aj Al F U;lia
-   ·clear*-e7 e5 e9 e2 e8 un ut yn lm Aj Al F U;lia
-   ·clear*-e7 e6 e5 e2 e8 un ut yn cm lm Aj Al U;lia
-end ProximityPrize.SubmissionBinaryLower.ube.ubf
-end ProofsBranchE32Cert1x66

@@ -209,6 +209,7 @@ inductive EncF where
   | both : EncF → EncF → EncF
 inductive UProof where
   | vsum  : Nat → Nat → UProof
+  | wsum  : Nat → UProof
   | sum2  : Nat → Nat → UProof
   | stepU : Nat → UProof → UProof → UProof
   | unpU  : Nat → UProof → UProof
@@ -336,10 +337,44 @@ noncomputable def payLoopV (baseN : Nat) (cur : RArray EncF) (n : Nat) :
              (ih rem' (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)))
              (ih rem' p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr)))))
     n
+-- AG_BIN5_CUTSUM_V2_77
+noncomputable def payLoopW (baseN : Nat) (cur : RArray EncF) (fuel : Nat) :
+    Nat → Nat → Nat → Nat → Nat → Bool :=
+  @Nat.rec (fun _ => Nat → Nat → Nat → Nat → Nat → Bool)
+    (fun _ _ p neg r => overNat baseN p neg r)
+    (fun _ ih pos rem p neg r =>
+      @Bool.casesOn (fun _ => Bool) (Nat.ble rem 1)
+        (let g0 := Nat.land rem 7
+         let isEsc := Nat.beq g0 7
+         let gap := @Bool.casesOn (fun _ => Nat) isEsc g0 (Nat.land (Nat.shiftRight rem 3) 127)
+         let r1 := @Bool.casesOn (fun _ => Nat) isEsc (Nat.shiftRight rem 3) (Nat.shiftRight rem 10)
+         let idx := Nat.add pos gap
+         let pos' := Nat.add idx 1
+         let tag := Nat.land r1 3
+         let r2 := Nat.shiftRight r1 2
+         let aw : Nat × Nat :=
+           @Bool.casesOn (fun _ => Nat × Nat) (Nat.beq tag 0)
+             (@Bool.casesOn (fun _ => Nat × Nat) (Nat.beq tag 1)
+               (@Bool.casesOn (fun _ => Nat × Nat) (Nat.beq tag 2)
+                 (let nb := Nat.land r2 15
+                  let sh := @Bool.casesOn (fun _ => Nat) (Nat.beq nb 15) (Nat.mul (Nat.add nb 1) 4) 128
+                  let r3 := Nat.shiftRight r2 4
+                  (Nat.add (Nat.land r3 (Nat.sub (Nat.shiftLeft 1 sh) 1)) 1, Nat.shiftRight r3 sh))
+                 (Nat.add (Nat.land r2 63) 10, Nat.shiftRight r2 6))
+               (Nat.add (Nat.land r2 7) 2, Nat.shiftRight r2 3))
+             (1, r2)
+         @Prod.casesOn Nat Nat (fun _ => Bool) aw fun a rem' =>
+           @NCode.casesOn (fun _ => Bool) (projAtom (rgetC cur idx)) fun vn vm vr =>
+             @Bool.casesOn (fun _ => Bool) vn
+               (ih pos' rem' (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)))
+               (ih pos' rem' p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr))))
+        (overNat baseN p neg r))
+    fuel
 noncomputable def validU (shift baseN : Nat) (p : UProof) :
     RArray EncF → Nat → Bool :=
   @UProof.rec (fun _ => RArray EncF → Nat → Bool)
     (fun n k cur _ => payLoopV baseN cur n k 0 0 0)
+    (fun k cur _ => payLoopW baseN cur 64 0 k 0 0 0)
     (fun i j cur _ => check2 baseN cur i j)
     (fun i _ _ ihl ihr cur nf =>
       let old := rgetC cur i
@@ -662,6 +697,40 @@ theorem payLoopV_sound {baseN : Nat} {c : Context} {cur : RArray EncF}
       rw [hflg] at h
       exact payStepV_sound n _ p neg r _ (rgetC cur (Nat.land rem 127))
         (rgetC_present h1 _) hc (payLoopV_sound hb h1 n) h
+theorem payStepW_sound {baseN : Nat} {c : Context} {cur : RArray EncF}
+    (fuel pos' rem' p neg r a : Nat) (ef : EncF)
+    (hef : seenEnc (baseN : ℤ) c ef) (hc : Can (baseN : ℤ) c ⟨(p : Int) - neg, r⟩)
+    (ih : ∀ (pos0 rem0 p0 neg0 r0 : Nat), Can (baseN : ℤ) c ⟨(p0 : Int) - neg0, r0⟩ →
+      payLoopW baseN cur fuel pos0 rem0 p0 neg0 r0 = true → False)
+    (h : (@NCode.casesOn (fun _ => Bool) (projAtom ef) fun vn vm vr =>
+      @Bool.casesOn (fun _ => Bool) vn
+        (payLoopW baseN cur fuel pos' rem' (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)))
+        (payLoopW baseN cur fuel pos' rem' p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr)))) = true) :
+    False := by
+  have hp := projAtom_sound hef
+  have hcomb := @combine_ncode (baseN : ℤ) c p neg r a (projAtom ef) hc hp
+  cases hv : projAtom ef with
+  | mk vn vm vr =>
+    rw [hv] at h hcomb
+    cases vn with
+    | false => exact ih _ _ _ _ _ (hcomb.1 rfl) h
+    | true => exact ih _ _ _ _ _ (hcomb.2 rfl) h
+theorem payLoopW_sound {baseN : Nat} {c : Context} {cur : RArray EncF}
+    (hb : 0 < (baseN : ℤ)) (h1 : presentEnc (baseN : ℤ) c cur) :
+    ∀ (fuel pos rem p neg r : Nat), Can (baseN : ℤ) c ⟨(p : Int) - neg, r⟩ →
+      payLoopW baseN cur fuel pos rem p neg r = true → False
+  | 0, _, _, p, neg, r, hc, h => overNat_sound hb hc h
+  | fuel + 1, pos, rem, p, neg, r, hc, h => by
+    unfold payLoopW at h
+    dsimp only at h
+    cases hdone : Nat.ble rem 1 with
+    | true =>
+      rw [hdone] at h; dsimp only at h
+      exact overNat_sound hb hc h
+    | false =>
+      rw [hdone] at h; dsimp only at h
+      exact payStepW_sound fuel _ _ p neg r _ (rgetC cur _)
+        (rgetC_present h1 _) hc (payLoopW_sound hb h1 fuel) h
 theorem validU_sound (shift baseN : Nat) (heq : (baseN : ℤ) = (2 : Int) ^ shift)
     {c : Context} :
     ∀ (p : UProof) (cur : RArray EncF) (nf : Nat),
@@ -669,6 +738,9 @@ theorem validU_sound (shift baseN : Nat) (heq : (baseN : ℤ) = (2 : Int) ^ shif
   | .vsum n k, cur, _, h1, h => by
     have hb : 0 < (baseN : ℤ) := by rw [heq]; positivity
     exact payLoopV_sound hb h1 n k 0 0 0 (zero_ok _ c) h
+  | .wsum k, cur, _, h1, h => by
+    have hb : 0 < (baseN : ℤ) := by rw [heq]; positivity
+    exact payLoopW_sound hb h1 64 0 k 0 0 0 (zero_ok _ c) h
   | .sum2 i j, cur, _, h1, h => by
     have hb : 0 < (baseN : ℤ) := by rw [heq]; positivity
     exact check2_sound hb h1 i j h
@@ -724,6 +796,43 @@ theorem _go (shift : Nat) (c : Context) (t : RArray Formula)
   have heq : ((Nat.shiftLeft 1 shift : Nat) : ℤ) = (2 : Int) ^ shift := shiftLeft_one_eq_pow shift
   exact validU_sound shift (Nat.shiftLeft 1 shift) heq p (encTree shift t) nf
     (by rw [heq]; exact encTree_present shift h) cert
+noncomputable def emptyBal (d lo : Nat) : RArray EncF :=
+  @Nat.rec (fun _ => Nat → RArray EncF)
+    (fun _ => .leaf (.atom ⟨false, 0, 0⟩))
+    (fun k ih lo =>
+      let mid := Nat.add lo (Nat.shiftLeft 1 k)
+      .branch mid (ih lo) (ih mid))
+    d lo
+theorem emptyBal_present (base : ℤ) (c : Context) : ∀ (d lo : Nat), presentEnc base c (emptyBal d lo)
+  | 0, _ => by simpa [emptyBal, presentEnc, seenEnc, ncodeToCode] using zero_ok base c
+  | d + 1, lo => ⟨emptyBal_present base c d lo, emptyBal_present base c d _⟩
+noncomputable def fillList (shift : Nat) (fs : List Formula) (i : Nat) (cur : RArray EncF) : RArray EncF :=
+  @List.rec Formula (fun _ => Nat → RArray EncF → RArray EncF)
+    (fun _ cur => cur)
+    (fun f _ ih i cur => ih (Nat.add i 1) (rset cur i (encFormula shift f)))
+    fs i cur
+def allSeen (c : Context) : List Formula → Prop
+  | [] => True
+  | [f] => seen c f
+  | f :: fs => seen c f ∧ allSeen c fs
+theorem fillList_present (shift : Nat) {c : Context} :
+    ∀ (fs : List Formula) (i : Nat) (cur : RArray EncF),
+      allSeen c fs → presentEnc ((2 : Int) ^ shift) c cur →
+      presentEnc ((2 : Int) ^ shift) c (fillList shift fs i cur)
+  | [], _, _, _, hcur => hcur
+  | [f], i, cur, hf, hcur => rset_present hcur i (encFormula_sound shift hf)
+  | f :: g :: fs, i, cur, ⟨hf, hrest⟩, hcur =>
+      fillList_present shift (g :: fs) (Nat.add i 1) _ hrest (rset_present hcur i (encFormula_sound shift hf))
+def ctxOf : Nat → List Int → Context
+  | _, [] => .leaf 0
+  | _, [x] => .leaf x
+  | i, x :: xs => .branch (Nat.add i 1) (.leaf x) (ctxOf (Nat.add i 1) xs)
+theorem _goL (shift d : Nat) (cs : List Int) (fs : List Formula)
+    (p : UProof) (nf : Nat) (h : allSeen (ctxOf 0 cs) fs)
+    (cert : validU shift (Nat.shiftLeft 1 shift) p (fillList shift fs 0 (emptyBal d 0)) nf = true) : False := by
+  have heq : ((Nat.shiftLeft 1 shift : Nat) : ℤ) = (2 : Int) ^ shift := shiftLeft_one_eq_pow shift
+  exact validU_sound shift (Nat.shiftLeft 1 shift) heq p _ nf
+    (by rw [heq]; exact fillList_present shift fs 0 _ h (emptyBal_present _ _ d 0)) cert
 noncomputable section
 abbrev _L {α : Type} := @RArray.leaf α
 abbrev _B {α : Type} := @RArray.branch α
@@ -740,6 +849,7 @@ abbrev _p (e : Expr) : Formula := .le (.num 0) e
 abbrev _al := Formula.alt
 abbrev _bo := Formula.both
 abbrev _V := UProof.vsum
+abbrev _W := UProof.wsum
 abbrev _Z := UProof.sum2
 abbrev _J := UProof.stepU
 abbrev _U := UProof.unpU

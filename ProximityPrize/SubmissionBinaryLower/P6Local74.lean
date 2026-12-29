@@ -10,30 +10,27 @@ structure Channels where
  rad : Nat
 def Channels.read (u : Channels) : Code :=
  ⟨(u.pos:ℤ) - u.neg, Int.ofNat u.rad⟩
-
 def enough (u : Channels) : Bool :=
  Nat.ble (Nat.succ u.neg) u.pos &&
  Nat.ble (Nat.succ (Nat.add u.rad u.pos)) (Nat.add u.neg 1208925819614629174706176)
 theorem excessive {c : Context} {u : Channels} (p : Can c u.read) (b : enough u) : False := by
  apply excess p
  simp only [enough, Bool.and_eq_true, Nat.ble_eq] at b
- change u.neg.succ ≤ u.pos ∧ (u.rad+u.pos).succ ≤ u.neg+1208925819614629174706176 at b
+ change u.neg.succ <= u.pos /\ (u.rad+u.pos).succ <= u.neg+1208925819614629174706176 at b
  simp only [uzV, Channels.read, Bool.and_eq_true, decide_eq_true_eq, base67]
  constructor
- ·apply decide_eq_true;omega
- ·apply decide_eq_true
+ .apply decide_eq_true;omega
+ .apply decide_eq_true
   change (u.rad:ℤ) + (↑u.pos - ↑u.neg) < 1208925819614629174706176
   omega
-
 def Channels.zero : Channels := ⟨0,0,0⟩
-
 def Channels.plus (u v : Channels) : Channels :=
  ⟨Nat.add u.pos v.pos, Nat.add u.neg v.neg, Nat.add u.rad v.rad⟩
 def Channels.minus (u v : Channels) : Channels :=
  ⟨Nat.add u.pos v.neg, Nat.add u.neg v.pos, Nat.add u.rad v.rad⟩
 def Channels.times (c : Nat) (u : Channels) : Channels :=
  ⟨Nat.mul c u.pos, Nat.mul c u.neg, Nat.mul c u.rad⟩
-def Channels.scale : Int → Channels → Channels
+def Channels.scale : Int -> Channels -> Channels
  | .ofNat n, u => u.times n
  | .negSucc n, u => (Channels.mk u.neg u.pos u.rad).times (Nat.succ n)
 def Channels.constant (x : Int) : Channels :=
@@ -74,7 +71,7 @@ theorem Channels.var_ok (i : Nat) : (variableAt i).read = coeff (i+1) := by
  change Code.mk ((1 <<< (80 * (i+1)) : ℕ) : ℤ) 1 = _
  rw [Nat.shiftLeft_eq,one_mul,pow_mul,Nat.cast_pow]
  rfl
-noncomputable def encN : Expr → Channels :=
+noncomputable def encN : Expr -> Channels :=
  Expr.rec (motive := fun _ => Channels) Channels.constant Channels.variableAt
   (fun _ _ x y => x.plus y) (fun _ _ x y => x.minus y) (fun _ x => Channels.scale (-1) x)
   (fun k _ x => Channels.scale k x) (fun _ k x => Channels.scale k x)
@@ -86,7 +83,7 @@ theorem encN_ok (a : Expr) : (encN a).read = encode a := by
  | sub a b h k => exact (Channels.minus_ok (encN a) (encN b)).trans (congrArg₂ diff h k)
  | neg a h => exact (Channels.scale_ok (encN a) (-1)).trans (congrArg (mul (-1)) h)
  | mulL n a h | mulR a n h => exact (Channels.scale_ok (encN a) n).trans (congrArg (mul n) h)
-noncomputable def rowN : Formula → Channels
+noncomputable def rowN : Formula -> Channels
  | .le a b => (encN a).minus (encN b)
  | .lt a b => ((encN a).plus (Channels.constant 1)).minus (encN b)
  | _ => Channels.zero
@@ -99,21 +96,18 @@ theorem accu_ok {c : Context} {x y : Channels} (m : Nat) (p : Can c x.read)
     (q : Can c y.read) : Can c (accu m x y).read := by
  rw [accu,Channels.plus_ok,Channels.times_ok]
  exact combine m p q
-
 noncomputable def atIndex (g : Store) (i : Nat) : Channels :=
  Nat.casesOn (motive := fun _ => Channels) i (rowN (project false (g 0)))
   (fun j => rowN (project false (g (Nat.succ j))))
 theorem atIndex_ok {c : Context} {g : Store} (h : known c g) (i : Nat) :
     Can c (atIndex g i).read := by
  cases i <;> exact extractN (h _) false
-
-noncomputable def pay (g : Store) (d b : Nat) : Nat → Nat → Nat → Channels :=
- Nat.rec (motive := fun _ => Nat → Nat → Channels) (fun _ _ => Channels.zero)
+noncomputable def pay (g : Store) (d b : Nat) : Nat -> Nat -> Nat -> Channels :=
+ Nat.rec (motive := fun _ => Nat -> Nat -> Channels) (fun _ _ => Channels.zero)
   (fun _ rest pos k =>
    let atRow := Nat.add pos (Nat.mod k (Nat.shiftLeft 1 d))
    let w := Nat.shiftRight (Nat.mod k (Nat.shiftLeft 1 b)) d
    accu w (atIndex g atRow) (rest (Nat.succ atRow) (Nat.shiftRight k b)))
-
 theorem pay_ok {c : Context} {g : Store} (h : known c g) (d b n pos k : Nat) :
     Can c (pay g d b n pos k).read := by
  induction n generalizing pos k with
@@ -122,14 +116,12 @@ theorem pay_ok {c : Context} {g : Store} (h : known c g) (d b n pos k : Nat) :
    let idx := Nat.add pos (Nat.mod k (Nat.shiftLeft 1 d))
    let w := Nat.shiftRight (Nat.mod k (Nat.shiftLeft 1 b)) d
    exact accu_ok w (atIndex_ok h idx) (ih (idx+1) (Nat.shiftRight k b))
-
 inductive Tree where
  | s (d b n k : Nat)
  | d (i : Nat) (p q : Tree)
-noncomputable def accepts (g : Store) : Tree → Bool
+noncomputable def accepts (g : Store) : Tree -> Bool
  | .s d b n k => enough (pay g d b n 0 k)
  | .d i p q => accepts (follow g i false) p && accepts (follow g i true) q
-
 theorem udp {c : Context} {g : Store} (p : Tree) (a : known c g) (h : accepts g p) : False := by
  induction p generalizing g with
  | s d b n k => exact excessive (pay_ok a d b n 0 k) h
@@ -138,14 +130,14 @@ theorem udp {c : Context} {g : Store} (p : Tree) (a : known c g) (h : accepts g 
    exact (choose a i).elim (fun u => l u h.1) (fun v => r v h.2)
 theorem uci (c : Context) (t : RArray Formula) (p : Tree) (h : present c t) (cert : accepts t.get p) : False :=
  udp p (load h) cert
-noncomputable def fc {α:Type} (x:Nat) (f:Nat→α):α:=Nat.rec (f 0) (fun n _ => f (Nat.succ n)) x
-theorem fce {α:Type} (x:Nat) (f:Nat→α):fc x f = f x:=by cases x<;>rfl
-noncomputable def rk (f:Formula) (c:Channels→Bool):Bool :=
+noncomputable def fc {α:Type} (x:Nat) (f:Nat->α):α:=Nat.rec (f 0) (fun n _ => f (Nat.succ n)) x
+theorem fce {α:Type} (x:Nat) (f:Nat->α):fc x f = f x:=by cases x<;>rfl
+noncomputable def rk (f:Formula) (c:Channels->Bool):Bool :=
  Formula.casesOn (motive:=fun _ => Bool) f (fun a b => c ((encN a).minus (encN b)))
   (fun a b => c (((encN a).plus (Channels.constant 1)).minus (encN b))) (fun _ _ => c Channels.zero) (fun p _ => c (rowN p))
-theorem rke (f:Formula) (c:Channels→Bool):rk f c = c (rowN (project false f)):=by cases f<;>rfl
-noncomputable def pZ (g:Store) (d b:Nat):Nat→Nat→Nat→(Nat→Nat→Nat→Bool)→Bool :=
- Nat.rec (motive:=fun _ => Nat→Nat→(Nat→Nat→Nat→Bool)→Bool) (fun _ _ c => c 0 0 0)
+theorem rke (f:Formula) (c:Channels->Bool):rk f c = c (rowN (project false f)):=by cases f<;>rfl
+noncomputable def pZ (g:Store) (d b:Nat):Nat->Nat->Nat->(Nat->Nat->Nat->Bool)->Bool :=
+ Nat.rec (motive:=fun _ => Nat->Nat->(Nat->Nat->Nat->Bool)->Bool) (fun _ _ c => c 0 0 0)
   (fun _ rest pos k c => fc (Nat.add pos (Nat.mod k (Nat.shiftLeft 1 d))) fun r => rk (g r) fun u =>
    Channels.rec (motive:=fun _ => Bool) (fun p n q => rest (Nat.succ r) (Nat.shiftRight k b) fun P N R =>
     c (Nat.add (Nat.mul (Nat.shiftRight (Nat.mod k (Nat.shiftLeft 1 b)) d) p) P) (Nat.add (Nat.mul (Nat.shiftRight (Nat.mod k (Nat.shiftLeft 1 b)) d) n) N) (Nat.add (Nat.mul (Nat.shiftRight (Nat.mod k (Nat.shiftLeft 1 b)) d) q) R)) u)
@@ -165,18 +157,18 @@ theorem nbt (m r:Nat):nb m r = true↔m.testBit r = false:=by
  unfold nb Nat.testBit
  change (Nat.beq (1 &&& m >>> r) 0 = true)↔_
  simp
-theorem nbl {m i r:Nat} (c:nb (Nat.lor m (Nat.shiftLeft 1 i)) r = true):r ≠ i ∧ nb m r = true:=by
+theorem nbl {m i r:Nat} (c:nb (Nat.lor m (Nat.shiftLeft 1 i)) r = true):r ≠ i /\ nb m r = true:=by
  rw [nbt] at c ⊢
  change (m ||| 1 <<< i).testBit r = false at c
  rw [Nat.testBit_or,Bool.or_eq_false_iff] at c
  refine ⟨?_,c.1⟩
  rintro rfl
  simp [Nat.one_shiftLeft] at c
-noncomputable def aM (g:Store):Tree→Store→Nat→Bool :=
+noncomputable def aM (g:Store):Tree->Store->Nat->Bool :=
  Tree.rec (fun d b n k G m => fc d fun d => fc b fun b => fc k fun k =>
    pZ (fun r => @Bool.rec (fun _ => Formula) (G r) (g r) (nb m r)) d b n 0 k fun P N R => enough ⟨P,N,R⟩)
   (fun i _ _ x y G m => fc i fun i => fc (Nat.lor m (Nat.shiftLeft 1 i)) fun m => x (follow G i false) m && y (follow G i true) m)
-theorem aMe (g:Store) (p:Tree):∀ G m,(∀ r,nb m r = true→G r = g r)→aM g p G m = accepts G p:=by
+theorem aMe (g:Store) (p:Tree):∀ G m,(∀ r,nb m r = true->G r = g r)->aM g p G m = accepts G p:=by
  induction p with
  | s d b n k =>
    intro G m H
@@ -185,27 +177,26 @@ theorem aMe (g:Store) (p:Tree):∀ G m,(∀ r,nb m r = true→G r = g r)→aM g 
    have e:(fun r => @Bool.rec (fun _ => Formula) (G r) (g r) (nb m r)) = G:=by
     funext r
     cases c:nb m r
-    · rfl
-    · exact (H r c).symm
+    . rfl
+    . exact (H r c).symm
    rw [fce,fce,fce,pZe,e]; rfl
  | d i p q x y =>
    intro G m H
-   have K (s:Bool):∀ r,nb (Nat.lor m (Nat.shiftLeft 1 i)) r = true→follow G i s r = g r:=by
+   have K (s:Bool):∀ r,nb (Nat.lor m (Nat.shiftLeft 1 i)) r = true->follow G i s r = g r:=by
     intro r c
     obtain ⟨u,v⟩:=nbl c
     unfold follow
     cases e:Nat.beq r i
-    · exact H r v
-    · exact (u (Nat.eq_of_beq_eq_true e)).elim
+    . exact H r v
+    . exact (u (Nat.eq_of_beq_eq_true e)).elim
    change (fc i fun i => fc (Nat.lor m (Nat.shiftLeft 1 i)) fun m => aM g p (follow G i false) m && aM g q (follow G i true) m) = _
    rw [fce,fce,x _ _ (K false),y _ _ (K true)]; rfl
 noncomputable instance {g:Store} {p:Tree}:Decidable (accepts g p = true) :=
  if h:aM g p g 0 = true then isTrue (aMe g p g 0 (fun _ _ => rfl)▸h) else instDecidableEqBool _ _
 end ProximityPrize.SubmissionBinaryLower.ubP.Gap74
 namespace ProximityPrize.SubmissionBinaryLower.uhf
-def uev (e i b H:ℤ):Prop:=(e=0∧i=0∧b=0∧H=0)∨(e=1∧i=0∧b=0∧H=0)∨(e=1∧i=0∧b=0∧H=1)∨(e=1∧i=1∧b=0∧H=0)∨(e=1∧i=1∧b=1∧H=0)
+def uev (e i b H:ℤ):Prop:=(e=0/\i=0/\b=0/\H=0)\/(e=1/\i=0/\b=0/\H=0)\/(e=1/\i=0/\b=0/\H=1)\/(e=1/\i=1/\b=0/\H=0)\/(e=1/\i=1/\b=1/\H=0)
 end ProximityPrize.SubmissionBinaryLower.uhf
-
 namespace ProximityPrize.SubmissionBinaryLower.uhf
 open Lean (RArray)
 open Int.Internal.Linear
@@ -3869,15 +3860,14 @@ abbrev jV5w:=(q (a (a jVo jVBS) jVb))
 abbrev jV5x:=(o jVCW (q (a jVd2 jVO)))
 abbrev jV5y:=(a (a (a jVHq jVf) (v 5)) jVB9)
 end ProximityPrize.SubmissionBinaryLower.uhf
-
 namespace ProximityPrize.SubmissionBinaryLower.ubP
 section
 local infixl:75 " >>>ₙ " => Nat.shiftRight
 local infixl:75 " <<<ₙ " => Nat.shiftLeft
 local infixl:70 " %ₙ " => Nat.mod
 local infixl:65 " +ₙ " => Nat.add
-def uCON (d w q t : Nat) : Nat → Nat → Nat :=
- Nat.rec (motive := fun _ => Nat → Nat) (fun _ => 0)
+def uCON (d w q t : Nat) : Nat -> Nat -> Nat :=
+ Nat.rec (motive := fun _ => Nat -> Nat) (fun _ => 0)
   (fun _ rest k =>
     let g := k %ₙ (1 <<<ₙ t)
     let large := Nat.beq (g+ₙ1) (1 <<<ₙ t)
@@ -3892,7 +3882,6 @@ abbrev jU (h k : Nat) : Gap74.Tree :=
  Gap74.Tree.s d (d+ₙw) (h%ₙ128) (uCON d w ((h >>>ₙ 15)%ₙ32) ((h >>>ₙ 11)%ₙ16) (h%ₙ128) k)
 end
 end ProximityPrize.SubmissionBinaryLower.ubP
-
 namespace ProximityPrize.SubmissionBinaryLower.uhf
 abbrev uA:=ubP.Gap74.Tree.s 6 8 3
 abbrev uB:=ubP.Gap74.Tree.s 7 9 3

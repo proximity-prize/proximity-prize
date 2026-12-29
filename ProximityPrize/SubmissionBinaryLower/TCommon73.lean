@@ -591,6 +591,157 @@ theorem uBkn {S:Source F} {h l p:F[X]} (f:Frame S 32 65536 h l p)
  change S.J.eval₂ σ x*_+S.U.eval₂ σ x*_=0
  rw[hj,hu,zero_mul,zero_mul,add_zero]
 
+private theorem gapJet9 {K:Type} [Field K] (ι:F →+* K) (x:K)
+ {A U l:F[X]} (an:A≠0) (cop:IsCoprime A U)
+ (l0:l.coeff 0=0) (l1:l.coeff 1≠0)
+ (tc:∀i:ℕ,i<32→ (beam A U 1).coeff i*(line l A).coeff 1=
+    (beam A U 1).coeff 1*(line l A).coeff i) :
+ (A.map ι).rootMultiplicity x=0 ∨ 31≤(A.map ι).rootMultiplicity x:=by
+ let d:=(A.map ι).rootMultiplicity x
+ by_cases dz:d=0
+ ·exact Or.inl dz
+ right
+ change 31≤d
+ by_contra! sm
+ have ax:(A.map ι).eval x=0:=(rootMultiplicity_pos (Polynomial.map_ne_zero an)).mp (Nat.pos_of_ne_zero dz)
+ have ux:(U.map ι).eval x≠0:=by
+  intro z
+  obtain ⟨r,s,h⟩:=cop.map (Polynomial.mapRingHom ι)
+  have eq:=congrArg (eval x) h
+  change (r*A.map ι+s*U.map ι).eval x=(1:K[X]).eval x at eq
+  simp only[eval_add,eval_mul,ax,z,mul_zero,add_zero,eval_one] at eq
+  exact zero_ne_one eq
+ have c1:(l.map ι).coeff 1≠0:=by rw[coeff_map];exact (map_ne_zero_iff ι ι.injective).mpr l1
+ have ln:l.map ι≠0:=by intro z;rw[z,coeff_zero] at c1;contradiction
+ have ld:(l.map ι).natTrailingDegree=1:=by
+  have p:=natTrailingDegree_le_of_ne_zero c1
+  have q:=natTrailingDegree_ne_zero.mpr ⟨ln,by rw[coeff_map,l0,map_zero]⟩
+  omega
+ have tn:taylor x (A.map ι)≠0:=fun e=>Polynomial.map_ne_zero (f:=ι) an ((taylor_eq_zero _ _).mp e)
+ have td:(taylor x (A.map ι)).natTrailingDegree=d:=by
+  rw[taylor_apply];exact (rootMultiplicity_eq_natTrailingDegree).symm
+ have vanish:(((line l A).coeff d).map ι).eval x=0:=by
+  rw[line_eval]
+  apply coeff_eq_zero_of_lt_natTrailingDegree
+  rw[natTrailingDegree_mul ln tn,ld,td];omega
+ have jetd:(((jet A).coeff d).map ι).eval x≠0:=by
+  rw[jet_coeff,←hasseDeriv_map,←taylor_coeff,←td]
+  exact coeff_natTrailingDegree_ne_zero.mpr tn
+ have beamd:(((beam A U 1).coeff d).map ι).eval x≠0:=by
+  have one:jet (1:F[X])=1:=by simp[jet]
+  rw[beam,one,mul_one,coeff_sub,coeff_C_mul,coeff_C_mul,Polynomial.map_sub,
+    Polynomial.map_mul,Polynomial.map_mul,eval_sub,eval_mul,eval_mul,ax,zero_mul,sub_zero]
+  exact mul_ne_zero ux jetd
+ have det:(beam A U 1).coeff d*(line l A).coeff (1+d)=
+       (beam A U 1).coeff (1+d)*(line l A).coeff d:=by
+  apply mul_right_cancel₀ (show (line l A).coeff 1≠0 by rw[line_one _ _ l0];exact mul_ne_zero (C_ne_zero.mpr l1) an)
+  rw[mul_right_comm,tc _ (by omega),mul_right_comm ((beam A U 1).coeff (1+d)) ((line l A).coeff d),tc (1+d) (by omega)]
+  ring
+ have ev:=congrArg (fun p:F[X]=>(p.map ι).eval x) det
+ simp only[Polynomial.map_mul,eval_mul,vanish,mul_zero] at ev
+ exact mul_ne_zero beamd (line_ne ι x l A an l0 l1) ev
+private theorem jetExtra9 {K:Type} [Field K] [CharP K 2] (ι:F →+* K) (x:K)
+ {A B J E l:F[X]} (bn:B≠0) (ax:(A.map ι).eval x≠0)
+ (l0:l.coeff 0=0) (l1:l.coeff 1≠0)
+ (tc:(beam J E B).coeff 2*(line l A).coeff 1=(beam J E B).coeff 1*(line l A).coeff 2)
+ (bx:(B.map ι).rootMultiplicity x=1)
+ (wn:((J*E).derivative.map ι)≠0):
+ 2≤((J*E).derivative.map ι).rootMultiplicity x:=by
+ have b0:(B.map ι).eval x=0:=(rootMultiplicity_pos (Polynomial.map_ne_zero bn)).mp (by omega)
+ have b1:(B.map ι).derivative.eval x≠0:=by
+  intro z
+  have m:=(one_lt_rootMultiplicity_iff_isRoot (Polynomial.map_ne_zero bn)).mpr ⟨b0,z⟩
+  omega
+ let v:=C E*jet J-C J*jet E
+ have v0:v.coeff 0=0:=by rw[show v=C E*jet J-C J*jet E from rfl,coeff_sub,coeff_C_mul,coeff_C_mul,jet_zero,jet_zero,mul_comm,sub_self]
+ have v1:v.coeff 1=(J*E).derivative:=by
+  have one:jet (1:F[X])=1:=by simp[jet]
+  have q:=beam_one J E 1
+  rw[beam,one,mul_one,mul_one] at q
+  exact q
+ have cq:(beam J E B).coeff 2=v.coeff 2*B+(J*E).derivative*B.derivative:=by
+  have h:Finset.antidiagonal 2={(0,2),(1,1),(2,0)}:=by decide
+  change (v*jet B).coeff 2=_
+  rw[coeff_mul,h]
+  simp only[Finset.sum_insert,Finset.mem_insert,Finset.mem_singleton,Prod.mk.injEq,
+   Nat.reduceEqDiff,and_false,or_self,not_false_eq_true,Finset.sum_singleton,v0,zero_mul,zero_add,
+   jet_zero,jet_coeff _ 1,hasseDeriv_one,v1]
+  ring
+ rw[cq,beam_one,line_one _ _ l0] at tc
+ have ev:=congrArg (fun p:F[X]=>(p.map ι).eval x) tc
+ simp only[Polynomial.map_add,Polynomial.map_mul,Polynomial.map_C,eval_mul,eval_add,eval_C,
+  b0,mul_zero,zero_add,zero_mul,←derivative_map] at ev
+ have cn:ι (l.coeff 1)≠0:=(map_ne_zero_iff ι ι.injective).mpr l1
+ have wx:= (mul_eq_zero.mp ((mul_eq_zero.mp ev).resolve_right (mul_ne_zero cn ax))).resolve_right b1
+ apply (one_lt_rootMultiplicity_iff_isRoot wn).mpr
+ rw[←Polynomial.map_mul,derivative_map] at wx
+ refine ⟨wx,?_⟩
+ rw[←derivative_map]
+ have dv:((J*E).map ι).derivative.derivative=0:=by
+  ext n
+  rw[coeff_derivative,coeff_derivative,coeff_zero]
+  rcases Nat.mod_two_eq_zero_or_one n with even | odd
+  ·have h:((n+1+1:ℕ):K)=0:=(CharP.cast_eq_zero_iff K 2 _).mpr (by omega)
+   simp only[Nat.cast_add,Nat.cast_one] at h
+   simp[h]
+  ·have h:((n+1:ℕ):K)=0:=(CharP.cast_eq_zero_iff K 2 _).mpr (by omega)
+   simp only[Nat.cast_add,Nat.cast_one] at h
+   simp[h]
+ rw[dv];exact eval_zero
+
+private theorem gapSite9 {K:Type} [Field K] [CharP K 2] (ι:F →+* K)
+ {S:Source F} {h l p:F[X]} (f:Frame S 32 65536 h l p)
+ (wn:(S.J*S.e).derivative≠0) (l1:l.coeff 1≠0) :
+ (∀x:K,(S.U.map ι).rootMultiplicity x≤1 →
+   ((S.J.map ι).rootMultiplicity x≤1 ∨ 31≤(S.J.map ι).rootMultiplicity x) ∧
+   ((S.J.map ι).rootMultiplicity x=0 → (S.U.map ι).rootMultiplicity x=1 →
+     2≤((S.J*S.e).derivative.map ι).rootMultiplicity x)) ∨
+ Cut S ((2097152+33*S.U.natDegree+96*S.e.natDegree)/96):=by
+ obtain ⟨G,A,B,m,n,gn,jj,gg,ab,bez⟩:=uDdY S.J S.U f.jn
+ have an:A≠0:=by intro z;exact f.jn (by rw[jj,z,mul_zero])
+ have bn:B≠0:=by intro z;exact f.un (by rw[gg,z,mul_zero])
+ have ud:S.U.natDegree=G.natDegree+B.natDegree:=by rw[gg,natDegree_mul gn bn]
+ have jd:=f.jd
+ rw[jj,natDegree_mul gn an] at jd
+ have top:S.U.natDegree=max (32*S.e.natDegree+16) (32*p.natDegree):=f.top
+ by_cases sm:G.natDegree≤(2097152+33*S.U.natDegree+96*S.e.natDegree)/96
+ ·right
+  refine ⟨1,by decide,G,gn,by omega,?_⟩
+  intro R _ _ σ x y nil hj hu _
+  rw[pow_one] at nil
+  rw[nil,add_zero,bez,map_add,map_mul,map_mul]
+  change S.J.eval₂ σ x*_+S.U.eval₂ σ x*_=0
+  rw[hj,hu,zero_mul,zero_mul,add_zero]
+ left
+ have cost:S.e.natDegree+max S.e.natDegree p.natDegree+B.natDegree+A.natDegree<G.natDegree:=by omega
+ have uu:S.U=l*S.e^32+p^32:=by rw[f.eu,f.len]
+ have cr:=cross76 _ _ _ _ _ _ _ _ _ jj gg uu f.low f.ej f.high gn an ab wn l1 cost
+ have rs:=res76 jj gg uu f.low gn
+ have l0:=lin_zero f.low
+ have tc (i:ℕ) (hi:i<32) :
+   (beam A (S.e*B) 1).coeff i*(line l A).coeff 1 =
+   (beam A (S.e*B) 1).coeff 1*(line l A).coeff i:=by
+  apply mul_left_cancel₀ gn
+  rw[←mul_assoc,←mul_assoc,←rs i hi,←rs 1 (by decide),sub_mul,sub_mul,cr i hi]
+  ring
+ have ac:IsCoprime A (S.e*B):=
+   (f.red.of_isCoprime_of_dvd_left (show A∣S.J by rw[jj];exact dvd_mul_left _ _)).mul_right ab
+ intro x hi
+ have ga:=gapJet9 ι x an ac l0 l1 tc
+ have nu:=congrArg (fun p:F[X] => (p.map ι).rootMultiplicity x) gg
+ have nj:=congrArg (fun p:F[X] => (p.map ι).rootMultiplicity x) jj
+ simp only[Polynomial.map_mul,rootMultiplicity_mul (mul_ne_zero (Polynomial.map_ne_zero (f:=ι) gn)
+   (Polynomial.map_ne_zero bn))] at nu
+ simp only[Polynomial.map_mul,rootMultiplicity_mul (mul_ne_zero (Polynomial.map_ne_zero (f:=ι) gn)
+   (Polynomial.map_ne_zero an))] at nj
+ refine ⟨by omega,?_⟩
+ intro j0 u1
+ have ax:(A.map ι).eval x≠0:=by
+  intro z
+  have := (rootMultiplicity_pos (Polynomial.map_ne_zero an)).mpr (show (A.map ι).IsRoot x from z)
+  omega
+ exact jetExtra9 ι x bn ax l0 l1 (cr 2 (by decide)) (by omega) (Polynomial.map_ne_zero wn)
+
 end uAny
 end
 end ProximityPrize.SubmissionBinaryLower.ucG
@@ -618,7 +769,7 @@ private theorem uC8q (A:NativeAlphaData s p q R T)
   let U:=alphaY (C A.eta) B.num B.den
   ∃ (S:Source K) (a:K[X]),
    Frame S (2^(j+2)) D0 (linear emb hi) (linear emb lo) a ∧
-   S.J=J ∧ S.e=e ∧
+   S.J=J ∧ S.e=e ∧ S.U=C (A.gamma^4)*U ∧
    S.U.natDegree=U.natDegree∧B.den.natDegree=2^j*S.e.natDegree ∧
    ∀ M:ℕ,Witness S M → Mass (A.secondG B) U sites≤(M:ℤ):=by
  intro U
@@ -666,7 +817,7 @@ private theorem uC8q (A:NativeAlphaData s p q R T)
    Nat.add_comm]
  have frame:Frame S (2^(j+2)) D0 (linear emb hi) (linear emb lo) a :=
   ⟨rfl,⟨j+2,rfl⟩,jn,en,un,red,redU,add_linear _ _,add_linear _ _,ej,eu,jd,du⟩
- refine ⟨S,a,frame,rfl,rfl,vd,de,?_⟩
+ refine ⟨S,a,frame,rfl,rfl,rfl,vd,de,?_⟩
  intro M hm
  rw[gd]
  exact frame.bound j U ys g rfl hm sites
@@ -677,21 +828,36 @@ theorem uCRR (A:NativeAlphaData s p q R T)
   (num:2^3*J.natDegree=524288+B.den.natDegree)
   (wn:(J*e).derivative≠0) (sites:Finset L):
   let U:=alphaY (C A.eta) B.num B.den
-  (8*65351≤8*U.natDegree+B.den.natDegree) ∨
+  (8*65351≤8*U.natDegree+B.den.natDegree ∧
+   ∀x:L, ((J.map (algebraMap K L)).rootMultiplicity x≤1 ∨ 31≤(J.map (algebraMap K L)).rootMultiplicity x) ∧
+    ((J.map (algebraMap K L)).rootMultiplicity x=0 → (U.map (algebraMap K L)).rootMultiplicity x=1 →
+     2≤((J*e).derivative.map (algebraMap K L)).rootMultiplicity x)) ∨
   96*Mass (A.secondG B) U sites ≤ 2097152+33*(U.natDegree:ℤ)+12*(B.den.natDegree:ℤ):=by
  intro U
- obtain ⟨S,a,f,sj,se,dy,dz,bound⟩:=uC8q A B 3 J e jn en gd ed num sites low3 high3 65536
+ obtain ⟨S,a,f,sj,se,su,dy,dz,bound⟩:=uC8q A B 3 J e jn en gd ed num sites low3 high3 65536
   (by decide) (udv emb low3 4 (by decide) (by decide +kernel)) split3
  change S.U.natDegree=U.natDegree at dy
  change B.den.natDegree=8*S.e.natDegree at dz
- by_cases d:8*65351≤8*U.natDegree+B.den.natDegree
- ·exact .inl d
- right
  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
  have l1:(linear emb low3).coeff 1≠0:=by
   rw[show 1=(2:ℕ)^0 by decide,uek]
   exact (map_ne_zero_iff emb (emb).injective).mpr (by decide +kernel)
  have dn:(S.J*S.e).derivative≠0:=by rwa[sj,se]
+ by_cases d:8*65351≤8*U.natDegree+B.den.natDegree
+ ·rcases uAny.gapSite9 (algebraMap K L) f dn l1 with gap|cut
+  ·left
+   refine ⟨d,fun x=>?_⟩
+   specialize gap x
+   have gn:C ((algebraMap K L) (A.gamma^4))≠0:=C_ne_zero.mpr
+    ((map_ne_zero_iff _ (algebraMap K L).injective).mpr (pow_ne_zero _ A.gamma_ne))
+   have ys:U.Separable:=uic (c:=C A.eta) B.coprime
+   rw[sj,se,su,Polynomial.map_mul,Polynomial.map_C,rootMultiplicity_mul (mul_ne_zero gn
+     (Polynomial.map_ne_zero ys.ne_zero)),rootMultiplicity_C,zero_add] at gap
+   exact gap (rootMultiplicity_le_one_of_separable (ys.map (f:=algebraMap K L)) x)
+  right
+  have le:=bound _ (f.witness cut)
+  omega
+ right
  have cut:=uAny.uBkn f dn l1 (A73.unt emb).dl ⟨_,_,A73.high67 emb,(A73.unt emb).dy,by rw[A73.u0G,natDegree_C]⟩ (by omega)
  have le:=bound _ (f.witness cut)
  omega

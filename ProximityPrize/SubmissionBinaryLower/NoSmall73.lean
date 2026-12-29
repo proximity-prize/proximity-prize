@@ -7,9 +7,8 @@ namespace ProximityPrize.SubmissionBinaryLower.ucG.A73
 open Polynomial ucw J65
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2] (η:BF64 →+* F)
-
 open BinaryField
-def bitProd (a b:ℕ) : ℕ → ℕ
+def bitProd (a b:ℕ) : ℕ -> ℕ
  | 0 => 0
  | n+1 => if a.testBit n then (bitProd a b n) ^^^ (b <<< n) else bitProd a b n
 def uAmu (t:ℕ):ℕ:= (((t <<< 0) ^^^ (t <<< 1)) ^^^ (t <<< 3)) ^^^ (t <<< 4)
@@ -17,25 +16,21 @@ theorem t27 (t:ℕ):uAmu t=bitProd 27 t 64:=by
  unfold uAmu
  change _=bitProd 27 t 5
  simp [bitProd,Nat.testBit]
-
 def fm (a b:BF64):BF64:=FastBF64.fastMul a b
 theorem fm_eq (a b:BF64):fm a b=a*b:=FastBF64.fastMul_eq a b
-
-
-def fpow (x:BF64) : ℕ → BF64
+def fpow (x:BF64) : ℕ -> BF64
  | 0 => x
  | n+1 => FastBF64.fastSq (fpow x n)
 abbrev V := List BF64
-def plus : V → V → V
+def plus : V -> V -> V
  | [], b => b
  | a::p, [] => a::p
  | a::p, b::q => (a+b)::plus p q
 def sc (k:BF64) (a:V) : V := a.map (fun x => fm k x)
-def val : List F → V → F
+def val : List F -> V -> F
  | _, [] => 0
  | [], _::_ => 0
  | x::xs, a::p => η a * x + val xs p
-
 theorem vplus (xs:List F) (p q:V) : val η xs (plus p q)=val η xs p + val η xs q := by
  induction p generalizing xs q with
  | nil => simp [val,plus]
@@ -62,7 +57,7 @@ theorem sqBF (x:BF64) (n:ℕ):fpow x n=x^(2^n):=by
  induction n generalizing x with
  | zero=>simp [fpow]
  | succ n ih=>
-  rw[fpow,FastBF64.fastSq_eq,ih,←pow_mul,pow_succ]
+  rw[fpow,FastBF64.fastSq_eq,ih,<-pow_mul,pow_succ]
 theorem vpow (xs:List F) (k:ℕ) (p:V) :
  val η (xs.map (·^(2^k))) (p.map (fun x=>fpow x k))=(val η xs p)^(2^k) := by
  induction p generalizing xs with
@@ -70,7 +65,7 @@ theorem vpow (xs:List F) (k:ℕ) (p:V) :
  | cons a p ih =>
   cases xs <;> simp only [val,List.map_cons,List.map_nil,ih] <;> try simp only [sqBF,map_pow,mul_pow,add_pow_char_pow _ _ 2 k] <;> try rfl
   simp
-def ev (t:F) : V → F
+def ev (t:F) : V -> F
  | [] => 0
  | a::p => η a + t * ev t p
 theorem eplus (t:F) (p q:V) : ev η t (plus p q)=ev η t p + ev η t q := by
@@ -86,7 +81,7 @@ theorem esc (t:F) (k:BF64) (p:V) : ev η t (sc k p)=η k * ev η t p := by
  | cons a p ih =>
   simp [ev,ih,map_mul]
   ring
-def prod (q:V) : V → V
+def prod (q:V) : V -> V
  | [] => []
  | a::p => if a=0 then 0::prod q p else plus (sc a q) (0::prod q p)
 theorem eprod (t:F) (q p:V) : ev η t (prod q p)=ev η t q * ev η t p := by
@@ -97,9 +92,6 @@ theorem eprod (t:F) (q p:V) : ev η t (prod q p)=ev η t q * ev η t p := by
 theorem add2 (x y:F) : (x+y)^2=x^2+y^2:=add_pow_char_pow x y 2 1
 theorem add32 (x y:F) : (x+y)^32=x^32+y^32:=add_pow_char_pow x y 2 5
 theorem add64 (x y:F) : (x+y)^64=x^64+y^64:=add_pow_char_pow x y 2 6
-
-
-/-- The two minors of the transformed rows have gcd t³. -/
 def f0 : V := [0,(elt 3360749106400730539),(elt 16164421352228300384),0,(elt 4545817489396649139),0,0,0,(elt 7012460419840498681),0,0,0,0,0,0,0,(elt 10067452248213567991),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1]
 def g0 : V := [0,0,(elt 7211945691089567988),0,(elt 5803830977918633282),0,0,0,(elt 8203629871828112941),0,0,0,0,0,0,0,(elt 12849031779363311598),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,(elt 9759523957303047410),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,(elt 4946784321815594231)]
 def f1 : V := [0,(elt 4609777419996729512),(elt 83446254490209500),0,(elt 11853156731940051159),0,0,0,(elt 2766527355730952558),0,0,0,0,0,0,0,(elt 804365537043972246),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,(elt 15265452510253579932)]
@@ -176,14 +168,12 @@ theorem zeroFin (t m:F) (h0:ev η t f0=m*ev η t g0)
  simp only [eplus] at h1e
  have z:ev η t fin=0:=by
   rw[lastEq]
-  simp only [eplus,eprod,id0c0,id0c1,id0c2,id0c3,id0c4,id0c5,id0c6,id1c0,id1c1,id1c2,id1c3,id1c4,id1c5,id1c6,←mul_add,h0e,h1e,mul_zero,add_zero]
+  simp only [eplus,eprod,id0c0,id0c1,id0c2,id0c3,id0c4,id0c5,id0c6,id1c0,id1c1,id1c2,id1c3,id1c4,id1c5,id1c6,<-mul_add,h0e,h1e,mul_zero,add_zero]
  have v:ev η t fin=t^3:=by
   simp only [fin,ev,map_zero,map_one,mul_zero,add_zero,zero_add,mul_one]
   ring
  rw[v] at z
  exact eq_zero_of_pow_eq_zero z
-
-
 private def nt (j:ℕ):BF64:=atIndex row21 j
 private theorem low (U:F[X]) (i j:ℕ) (h:i<j):
  (U^(2^j)).coeff (2^i)=0:=by
@@ -192,20 +182,20 @@ private theorem low (U:F[X]) (i j:ℕ) (h:i<j):
  have pos:k≠0:=by intro z;rw[z,zero_mul] at e;exact (pow_ne_zero i (by decide:(2:ℕ)≠0)) e
  have gt:2^i<2^j:=Nat.pow_lt_pow_right (by decide) h
  exact (not_le.mpr gt) (e.symm ▸ (Nat.le_mul_of_pos_left _ (Nat.pos_of_ne_zero pos)))
-private theorem uAao (U:F[X]) (i j:ℕ) (h:j≤ i):
+private theorem uAao (U:F[X]) (i j:ℕ) (h:j<= i):
  (U^(2^j)).coeff (2^i)=(U.coeff (2^(i-j)))^(2^j):=by
- have eq:2^i=2^(i-j)*2^j:=by rw[←pow_add,Nat.sub_add_cancel h]
+ have eq:2^i=2^(i-j)*2^j:=by rw[<-pow_add,Nat.sub_add_cancel h]
  rw[eq,power]
 private def atU (U:F[X]) (j:ℕ):F:=U.coeff (2^j)
 private theorem rec73 (U:F[X]) (x y:F)
  (eq:linear η row21=U+C x*U^32+C y*U^64) (j:ℕ):
- atU U j=η (nt j)+x*(if 5≤j then atU U (j-5) else 0)^32+
- y*(if 6≤j then atU U (j-6) else 0)^64:=by
+ atU U j=η (nt j)+x*(if 5<=j then atU U (j-5) else 0)^32+
+ y*(if 6<=j then atU U (j-6) else 0)^64:=by
  have obs:=congrArg (fun p:F[X]=>p.coeff (2^j)) eq
  simp only[coeff_add,coeff_C_mul,uek] at obs
- have sh (i:ℕ):(U^(2^i)).coeff (2^j)=(if i≤j then atU U (j-i) else 0)^(2^i):=by
+ have sh (i:ℕ):(U^(2^i)).coeff (2^j)=(if i<=j then atU U (j-i) else 0)^(2^i):=by
   split
-  ·exact uAao U j i (by assumption)
+  .exact uAao U j i (by assumption)
   rw[low U j i (by omega),zero_pow (by positivity)]
  have a:=sh 5
  have b:=sh 6
@@ -233,17 +223,16 @@ def row2a : V := [(elt 8665242945492413732),(elt 10255088650892801352),(elt 2847
 def row3a : V := [(elt 931014807260493374),(elt 12914621557660254907),(elt 15428745590181619373),(elt 10074928532907901657),(elt 13619226900056036577),(elt 15357510327699025802),(elt 6582674281342674254),(elt 16566661807100119147),(elt 9407075790574320192),(elt 714679813758522772),0,0]
 def row4a : V := [(elt 12405523380544489564),(elt 15323673125923024247),(elt 16606782682683431172),(elt 17975639550462702287),(elt 14384918643737120028),(elt 13076782451719332592),(elt 15240833772318299796),(elt 17992986314725117012),(elt 6410908719444883571),(elt 14207403493201398429),(elt 10660676262072265530),0]
 def row5a : V := [1,(elt 7991754756723318218),(elt 7703121099681223935),(elt 1256620833263289750),(elt 4652102528038816520),(elt 3784709628359063485),(elt 12902859962150048241),(elt 7738468632774679114),(elt 6169073205970313361),(elt 17119964307455595881),(elt 130261940109903490),(elt 10336912801354997353)]
-
 theorem rawn (U:F[X]) (x y:F) (eq:linear η row21=U+C x*U^32+C y*U^64)
  (bound:U.natDegree<65536) :
- y≠0 ∧
- val η (raw x y) row0a=0 ∧
- val η (raw x y) row1a=0 ∧
- val η (raw x y) row2a=0 ∧
- val η (raw x y) row3a=0 ∧
- val η (raw x y) row4a=0 ∧
+ y≠0 /\
+ val η (raw x y) row0a=0 /\
+ val η (raw x y) row1a=0 /\
+ val η (raw x y) row2a=0 /\
+ val η (raw x y) row3a=0 /\
+ val η (raw x y) row4a=0 /\
  val η (raw x y) row5a=0:=by
- have high (j:ℕ) (lo:16≤j):atU U j=0:=by
+ have high (j:ℕ) (lo:16<=j):atU U j=0:=by
   exact coeff_eq_zero_of_natDegree_lt (bound.trans_le (Nat.pow_le_pow_right (by decide:0<(2:ℕ)) lo))
  have yn:y≠0:=by
   intro z
@@ -254,161 +243,155 @@ theorem rawn (U:F[X]) (x y:F) (eq:linear η row21=U+C x*U^32+C y*U^64)
  have h0:atU U 0=η (nt 0)^1 * 1:=by
   rw[rec73 η U x y eq 0]
   norm_num only [Nat.reduceSub,if_true,if_false,ite_true,ite_false]
-  try simp only [add32,add64,mul_pow,←pow_mul]
-  
+  try simp only [add32,add64,mul_pow,<-pow_mul]
   ring
  have h1:atU U 1=η (nt 1)^1 * 1:=by
   rw[rec73 η U x y eq 1]
   norm_num only [Nat.reduceSub,if_true,if_false,ite_true,ite_false]
-  try simp only [add32,add64,mul_pow,←pow_mul]
-  
+  try simp only [add32,add64,mul_pow,<-pow_mul]
   ring
  have h2:atU U 2=η (nt 2)^1 * 1:=by
   rw[rec73 η U x y eq 2]
   norm_num only [Nat.reduceSub,if_true,if_false,ite_true,ite_false]
-  try simp only [add32,add64,mul_pow,←pow_mul]
-  
+  try simp only [add32,add64,mul_pow,<-pow_mul]
   ring
  have h3:atU U 3=η (nt 3)^1 * 1:=by
   rw[rec73 η U x y eq 3]
   norm_num only [Nat.reduceSub,if_true,if_false,ite_true,ite_false]
-  try simp only [add32,add64,mul_pow,←pow_mul]
-  
+  try simp only [add32,add64,mul_pow,<-pow_mul]
   ring
  have h4:atU U 4=η (nt 4)^1 * 1:=by
   rw[rec73 η U x y eq 4]
   norm_num only [Nat.reduceSub,if_true,if_false,ite_true,ite_false]
-  try simp only [add32,add64,mul_pow,←pow_mul]
-  
+  try simp only [add32,add64,mul_pow,<-pow_mul]
   ring
  have h5:atU U 5=η (nt 5)^1 * 1 + η (nt 0)^32 * (a5 x y):=by
   rw[rec73 η U x y eq 5]
   norm_num only [Nat.reduceSub,if_true,if_false,ite_true,ite_false,h0]
-  try simp only [add32,add64,mul_pow,←pow_mul]
+  try simp only [add32,add64,mul_pow,<-pow_mul]
   conv_rhs => rw [a5]
   ring
  have h6:atU U 6=η (nt 6)^1 * 1 + η (nt 1)^32 * (a5 x y) + η (nt 0)^64 * (a6 x y):=by
   rw[rec73 η U x y eq 6]
   norm_num only [Nat.reduceSub,if_true,if_false,ite_true,ite_false,h1,h0]
-  try simp only [add32,add64,mul_pow,←pow_mul]
+  try simp only [add32,add64,mul_pow,<-pow_mul]
   conv_rhs => rw [a5,a6]
   ring
  have h7:atU U 7=η (nt 7)^1 * 1 + η (nt 2)^32 * (a5 x y) + η (nt 1)^64 * (a6 x y):=by
   rw[rec73 η U x y eq 7]
   norm_num only [Nat.reduceSub,if_true,if_false,ite_true,ite_false,h2,h1]
-  try simp only [add32,add64,mul_pow,←pow_mul]
+  try simp only [add32,add64,mul_pow,<-pow_mul]
   conv_rhs => rw [a5,a6]
   ring
  have h8:atU U 8=η (nt 8)^1 * 1 + η (nt 3)^32 * (a5 x y) + η (nt 2)^64 * (a6 x y):=by
   rw[rec73 η U x y eq 8]
   norm_num only [Nat.reduceSub,if_true,if_false,ite_true,ite_false,h3,h2]
-  try simp only [add32,add64,mul_pow,←pow_mul]
+  try simp only [add32,add64,mul_pow,<-pow_mul]
   conv_rhs => rw [a5,a6]
   ring
  have h9:atU U 9=η (nt 9)^1 * 1 + η (nt 4)^32 * (a5 x y) + η (nt 3)^64 * (a6 x y):=by
   rw[rec73 η U x y eq 9]
   norm_num only [Nat.reduceSub,if_true,if_false,ite_true,ite_false,h4,h3]
-  try simp only [add32,add64,mul_pow,←pow_mul]
+  try simp only [add32,add64,mul_pow,<-pow_mul]
   conv_rhs => rw [a5,a6]
   ring
  have h10:atU U 10=η (nt 10)^1 * 1 + η (nt 5)^32 * (a5 x y) + η (nt 4)^64 * (a6 x y) + η (nt 0)^1024 * (a10 x y):=by
   rw[rec73 η U x y eq 10]
   norm_num only [Nat.reduceSub,if_true,if_false,ite_true,ite_false,h5,h4]
-  try simp only [add32,add64,mul_pow,←pow_mul]
+  try simp only [add32,add64,mul_pow,<-pow_mul]
   conv_rhs => rw [a5,a6,a10]
   ring
  have h11:atU U 11=η (nt 11)^1 * 1 + η (nt 6)^32 * (a5 x y) + η (nt 5)^64 * (a6 x y) + η (nt 1)^1024 * (a10 x y) + η (nt 0)^2048 * (a11 x y):=by
   rw[rec73 η U x y eq 11]
   norm_num only [Nat.reduceSub,if_true,if_false,ite_true,ite_false,h6,h5]
-  try simp only [add32,add64,mul_pow,←pow_mul]
+  try simp only [add32,add64,mul_pow,<-pow_mul]
   conv_rhs => rw [a5,a6,a10,a11]
   ring
  have h12:atU U 12=η (nt 12)^1 * 1 + η (nt 7)^32 * (a5 x y) + η (nt 6)^64 * (a6 x y) + η (nt 2)^1024 * (a10 x y) + η (nt 1)^2048 * (a11 x y) + η (nt 0)^4096 * (a12 x y):=by
   rw[rec73 η U x y eq 12]
   norm_num only [Nat.reduceSub,if_true,if_false,ite_true,ite_false,h7,h6]
-  try simp only [add32,add64,mul_pow,←pow_mul]
+  try simp only [add32,add64,mul_pow,<-pow_mul]
   conv_rhs => rw [a5,a6,a10,a11,a12]
   ring
  have h13:atU U 13=η (nt 13)^1 * 1 + η (nt 8)^32 * (a5 x y) + η (nt 7)^64 * (a6 x y) + η (nt 3)^1024 * (a10 x y) + η (nt 2)^2048 * (a11 x y) + η (nt 1)^4096 * (a12 x y):=by
   rw[rec73 η U x y eq 13]
   norm_num only [Nat.reduceSub,if_true,if_false,ite_true,ite_false,h8,h7]
-  try simp only [add32,add64,mul_pow,←pow_mul]
+  try simp only [add32,add64,mul_pow,<-pow_mul]
   conv_rhs => rw [a5,a6,a10,a11,a12]
   ring
  have h14:atU U 14=η (nt 14)^1 * 1 + η (nt 9)^32 * (a5 x y) + η (nt 8)^64 * (a6 x y) + η (nt 4)^1024 * (a10 x y) + η (nt 3)^2048 * (a11 x y) + η (nt 2)^4096 * (a12 x y):=by
   rw[rec73 η U x y eq 14]
   norm_num only [Nat.reduceSub,if_true,if_false,ite_true,ite_false,h9,h8]
-  try simp only [add32,add64,mul_pow,←pow_mul]
+  try simp only [add32,add64,mul_pow,<-pow_mul]
   conv_rhs => rw [a5,a6,a10,a11,a12]
   ring
  have h15:atU U 15=η (nt 15)^1 * 1 + η (nt 10)^32 * (a5 x y) + η (nt 9)^64 * (a6 x y) + η (nt 5)^1024 * (a10 x y) + η (nt 4)^2048 * (a11 x y) + η (nt 3)^4096 * (a12 x y) + η (nt 0)^32768 * (a15 x y):=by
   rw[rec73 η U x y eq 15]
   norm_num only [Nat.reduceSub,if_true,if_false,ite_true,ite_false,h10,h9]
-  try simp only [add32,add64,mul_pow,←pow_mul]
+  try simp only [add32,add64,mul_pow,<-pow_mul]
   conv_rhs => rw [a5,a6,a10,a11,a12,a15]
   ring
  have h16:atU U 16=η (nt 16)^1 * 1 + η (nt 11)^32 * (a5 x y) + η (nt 10)^64 * (a6 x y) + η (nt 6)^1024 * (a10 x y) + η (nt 5)^2048 * (a11 x y) + η (nt 4)^4096 * (a12 x y) + η (nt 1)^32768 * (a15 x y) + η (nt 0)^65536 * (a16 x y):=by
   rw[rec73 η U x y eq 16]
   norm_num only [Nat.reduceSub,if_true,if_false,ite_true,ite_false,h11,h10]
-  try simp only [add32,add64,mul_pow,←pow_mul]
+  try simp only [add32,add64,mul_pow,<-pow_mul]
   conv_rhs => rw [a5,a6,a10,a11,a12,a15,a16]
   ring
  have h17:atU U 17=η (nt 17)^1 * 1 + η (nt 12)^32 * (a5 x y) + η (nt 11)^64 * (a6 x y) + η (nt 7)^1024 * (a10 x y) + η (nt 6)^2048 * (a11 x y) + η (nt 5)^4096 * (a12 x y) + η (nt 2)^32768 * (a15 x y) + η (nt 1)^65536 * (a16 x y) + η (nt 0)^131072 * (a17 x y):=by
   rw[rec73 η U x y eq 17]
   norm_num only [Nat.reduceSub,if_true,if_false,ite_true,ite_false,h12,h11]
-  try simp only [add32,add64,mul_pow,←pow_mul]
+  try simp only [add32,add64,mul_pow,<-pow_mul]
   conv_rhs => rw [a5,a6,a10,a11,a12,a15,a16,a17]
   ring
  have h18:atU U 18=η (nt 18)^1 * 1 + η (nt 13)^32 * (a5 x y) + η (nt 12)^64 * (a6 x y) + η (nt 8)^1024 * (a10 x y) + η (nt 7)^2048 * (a11 x y) + η (nt 6)^4096 * (a12 x y) + η (nt 3)^32768 * (a15 x y) + η (nt 2)^65536 * (a16 x y) + η (nt 1)^131072 * (a17 x y) + η (nt 0)^262144 * (a18 x y):=by
   rw[rec73 η U x y eq 18]
   norm_num only [Nat.reduceSub,if_true,if_false,ite_true,ite_false,h13,h12]
-  try simp only [add32,add64,mul_pow,←pow_mul]
+  try simp only [add32,add64,mul_pow,<-pow_mul]
   conv_rhs => rw [a5,a6,a10,a11,a12,a15,a16,a17,a18]
   ring
  have h19:atU U 19=η (nt 19)^1 * 1 + η (nt 14)^32 * (a5 x y) + η (nt 13)^64 * (a6 x y) + η (nt 9)^1024 * (a10 x y) + η (nt 8)^2048 * (a11 x y) + η (nt 7)^4096 * (a12 x y) + η (nt 4)^32768 * (a15 x y) + η (nt 3)^65536 * (a16 x y) + η (nt 2)^131072 * (a17 x y) + η (nt 1)^262144 * (a18 x y):=by
   rw[rec73 η U x y eq 19]
   norm_num only [Nat.reduceSub,if_true,if_false,ite_true,ite_false,h14,h13]
-  try simp only [add32,add64,mul_pow,←pow_mul]
+  try simp only [add32,add64,mul_pow,<-pow_mul]
   conv_rhs => rw [a5,a6,a10,a11,a12,a15,a16,a17,a18]
   ring
  have h20:atU U 20=η (nt 20)^1 * 1 + η (nt 15)^32 * (a5 x y) + η (nt 14)^64 * (a6 x y) + η (nt 10)^1024 * (a10 x y) + η (nt 9)^2048 * (a11 x y) + η (nt 8)^4096 * (a12 x y) + η (nt 5)^32768 * (a15 x y) + η (nt 4)^65536 * (a16 x y) + η (nt 3)^131072 * (a17 x y) + η (nt 2)^262144 * (a18 x y) + η (nt 0)^1048576 * (a20 x y):=by
   rw[rec73 η U x y eq 20]
   norm_num only [Nat.reduceSub,if_true,if_false,ite_true,ite_false,h15,h14]
-  try simp only [add32,add64,mul_pow,←pow_mul]
+  try simp only [add32,add64,mul_pow,<-pow_mul]
   conv_rhs => rw [a5,a6,a10,a11,a12,a15,a16,a17,a18,a20]
   ring
  have h21:atU U 21=η (nt 21)^1 * 1 + η (nt 16)^32 * (a5 x y) + η (nt 15)^64 * (a6 x y) + η (nt 11)^1024 * (a10 x y) + η (nt 10)^2048 * (a11 x y) + η (nt 9)^4096 * (a12 x y) + η (nt 6)^32768 * (a15 x y) + η (nt 5)^65536 * (a16 x y) + η (nt 4)^131072 * (a17 x y) + η (nt 3)^262144 * (a18 x y) + η (nt 1)^1048576 * (a20 x y) + η (nt 0)^2097152 * (a21 x y):=by
   rw[rec73 η U x y eq 21]
   norm_num only [Nat.reduceSub,if_true,if_false,ite_true,ite_false,h16,h15]
-  try simp only [add32,add64,mul_pow,←pow_mul]
+  try simp only [add32,add64,mul_pow,<-pow_mul]
   conv_rhs => rw [a5,a6,a10,a11,a12,a15,a16,a17,a18,a20,a21]
   ring
  refine ⟨yn,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ⟩
- ·rw[show row0a=[fpow (nt 16) 0,fpow (nt 11) 5,fpow (nt 10) 6,fpow (nt 6) 10,fpow (nt 5) 11,fpow (nt 4) 12,fpow (nt 1) 15,fpow (nt 0) 16,0,0,0,0] by decide +kernel]
-  simp only [raw,val,sqBF,map_pow,map_zero,zero_mul,add_zero,←add_assoc]
+ .rw[show row0a=[fpow (nt 16) 0,fpow (nt 11) 5,fpow (nt 10) 6,fpow (nt 6) 10,fpow (nt 5) 11,fpow (nt 4) 12,fpow (nt 1) 15,fpow (nt 0) 16,0,0,0,0] by decide +kernel]
+  simp only [raw,val,sqBF,map_pow,map_zero,zero_mul,add_zero,<-add_assoc]
   norm_num only [Nat.reducePow]
-  rw[←h16,high _ (by decide)]
- ·rw[show row1a=[fpow (nt 17) 0,fpow (nt 12) 5,fpow (nt 11) 6,fpow (nt 7) 10,fpow (nt 6) 11,fpow (nt 5) 12,fpow (nt 2) 15,fpow (nt 1) 16,fpow (nt 0) 17,0,0,0] by decide +kernel]
-  simp only [raw,val,sqBF,map_pow,map_zero,zero_mul,add_zero,←add_assoc]
+  rw[<-h16,high _ (by decide)]
+ .rw[show row1a=[fpow (nt 17) 0,fpow (nt 12) 5,fpow (nt 11) 6,fpow (nt 7) 10,fpow (nt 6) 11,fpow (nt 5) 12,fpow (nt 2) 15,fpow (nt 1) 16,fpow (nt 0) 17,0,0,0] by decide +kernel]
+  simp only [raw,val,sqBF,map_pow,map_zero,zero_mul,add_zero,<-add_assoc]
   norm_num only [Nat.reducePow]
-  rw[←h17,high _ (by decide)]
- ·rw[show row2a=[fpow (nt 18) 0,fpow (nt 13) 5,fpow (nt 12) 6,fpow (nt 8) 10,fpow (nt 7) 11,fpow (nt 6) 12,fpow (nt 3) 15,fpow (nt 2) 16,fpow (nt 1) 17,fpow (nt 0) 18,0,0] by decide +kernel]
-  simp only [raw,val,sqBF,map_pow,map_zero,zero_mul,add_zero,←add_assoc]
+  rw[<-h17,high _ (by decide)]
+ .rw[show row2a=[fpow (nt 18) 0,fpow (nt 13) 5,fpow (nt 12) 6,fpow (nt 8) 10,fpow (nt 7) 11,fpow (nt 6) 12,fpow (nt 3) 15,fpow (nt 2) 16,fpow (nt 1) 17,fpow (nt 0) 18,0,0] by decide +kernel]
+  simp only [raw,val,sqBF,map_pow,map_zero,zero_mul,add_zero,<-add_assoc]
   norm_num only [Nat.reducePow]
-  rw[←h18,high _ (by decide)]
- ·rw[show row3a=[fpow (nt 19) 0,fpow (nt 14) 5,fpow (nt 13) 6,fpow (nt 9) 10,fpow (nt 8) 11,fpow (nt 7) 12,fpow (nt 4) 15,fpow (nt 3) 16,fpow (nt 2) 17,fpow (nt 1) 18,0,0] by decide +kernel]
-  simp only [raw,val,sqBF,map_pow,map_zero,zero_mul,add_zero,←add_assoc]
+  rw[<-h18,high _ (by decide)]
+ .rw[show row3a=[fpow (nt 19) 0,fpow (nt 14) 5,fpow (nt 13) 6,fpow (nt 9) 10,fpow (nt 8) 11,fpow (nt 7) 12,fpow (nt 4) 15,fpow (nt 3) 16,fpow (nt 2) 17,fpow (nt 1) 18,0,0] by decide +kernel]
+  simp only [raw,val,sqBF,map_pow,map_zero,zero_mul,add_zero,<-add_assoc]
   norm_num only [Nat.reducePow]
-  rw[←h19,high _ (by decide)]
- ·rw[show row4a=[fpow (nt 20) 0,fpow (nt 15) 5,fpow (nt 14) 6,fpow (nt 10) 10,fpow (nt 9) 11,fpow (nt 8) 12,fpow (nt 5) 15,fpow (nt 4) 16,fpow (nt 3) 17,fpow (nt 2) 18,fpow (nt 0) 20,0] by decide +kernel]
-  simp only [raw,val,sqBF,map_pow,map_zero,zero_mul,add_zero,←add_assoc]
+  rw[<-h19,high _ (by decide)]
+ .rw[show row4a=[fpow (nt 20) 0,fpow (nt 15) 5,fpow (nt 14) 6,fpow (nt 10) 10,fpow (nt 9) 11,fpow (nt 8) 12,fpow (nt 5) 15,fpow (nt 4) 16,fpow (nt 3) 17,fpow (nt 2) 18,fpow (nt 0) 20,0] by decide +kernel]
+  simp only [raw,val,sqBF,map_pow,map_zero,zero_mul,add_zero,<-add_assoc]
   norm_num only [Nat.reducePow]
-  rw[←h20,high _ (by decide)]
- ·rw[show row5a=[fpow (nt 21) 0,fpow (nt 16) 5,fpow (nt 15) 6,fpow (nt 11) 10,fpow (nt 10) 11,fpow (nt 9) 12,fpow (nt 6) 15,fpow (nt 5) 16,fpow (nt 4) 17,fpow (nt 3) 18,fpow (nt 1) 20,fpow (nt 0) 21] by decide +kernel]
-  simp only [raw,val,sqBF,map_pow,map_zero,zero_mul,add_zero,←add_assoc]
+  rw[<-h20,high _ (by decide)]
+ .rw[show row5a=[fpow (nt 21) 0,fpow (nt 16) 5,fpow (nt 15) 6,fpow (nt 11) 10,fpow (nt 10) 11,fpow (nt 9) 12,fpow (nt 6) 15,fpow (nt 5) 16,fpow (nt 4) 17,fpow (nt 3) 18,fpow (nt 1) 20,fpow (nt 0) 21] by decide +kernel]
+  simp only [raw,val,sqBF,map_pow,map_zero,zero_mul,add_zero,<-add_assoc]
   norm_num only [Nat.reducePow]
-  rw[←h21,high _ (by decide)]
-
+  rw[<-h21,high _ (by decide)]
 def packet (u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5:F) : List F := [u0,u1,u2,u3,u4,u5,v0,v1,v2,v3,v4,v5,v0^2,v1^2,v2^2,v3^2,v4^2,v5^2]
 def uuF:V:=[0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0]
 def uvM:V:=[0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0]
@@ -422,16 +405,16 @@ def uvT:V:=[(elt 12648326270681390345),(elt 9592331247966898976),(elt 1466481792
 def uvU:V:=[(elt 2208513800293240736),(elt 7136668576046431445),(elt 11106170972806014474),(elt 10944283260436251082),(elt 9048050125887153156),(elt 5334407221792289604),(elt 18304903278947820727),(elt 17581668354414739388),(elt 4164951203581041125),(elt 7242234693845198522),(elt 17503755896132862048),(elt 16807048332638588209),0,0,0,0,0,0]
 def uvL:V:=[(elt 4742499860939154656),(elt 16648756277059258550),(elt 11565334350423943796),(elt 3332648430213232430),(elt 8480981353588521086),(elt 6774262587842904471),(elt 2653902105754145688),(elt 217966657904491655),(elt 2587656943918132611),(elt 13503098584557513971),(elt 6840296943377859638),(elt 13283452781168328217),(elt 1516947543993778724),(elt 1325537459890107350),(elt 3588356490594505594),(elt 14822054497262002164),(elt 4839996070671639622),(elt 2290701973559435163)]
 def Good (u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5:F):Prop:=
- val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) uuF=0 ∧
- val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) uvM=0 ∧
- val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) uvN=0 ∧
- val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) uvO=0 ∧
- val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) uvP=0 ∧
- val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) uvQ=0 ∧
- val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) uvR=0 ∧
- val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) uvS=0 ∧
- val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) uvT=0 ∧
- val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) uvU=0 ∧
+ val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) uuF=0 /\
+ val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) uvM=0 /\
+ val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) uvN=0 /\
+ val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) uvO=0 /\
+ val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) uvP=0 /\
+ val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) uvQ=0 /\
+ val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) uvR=0 /\
+ val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) uvS=0 /\
+ val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) uvT=0 /\
+ val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) uvU=0 /\
  val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) uvL=0
 def hq0:V:=[(elt 1330522686667449448),(elt 16832102573935225656),(elt 4351156879559643202),(elt 2370610712098154620),(elt 12428095774217395605),(elt 13585631886123552619)]
 def hq1:V:=[(elt 7733404836320377334),(elt 1000781351504522645),(elt 10496507698690276746),(elt 1290347454828519195),(elt 6287441114354204858),(elt 11836876029897879347)]
@@ -439,7 +422,6 @@ def hq2:V:=[(elt 9686580944381528730),(elt 10881851742976162613),(elt 1279430091
 def hq3:V:=[(elt 12648326270681390345),(elt 9592331247966898976),(elt 14664817923929374886),(elt 1642824168142376593),(elt 10847281700256044161),(elt 9572799429787037330)]
 def hq4:V:=[(elt 2208513800293240736),(elt 7136668576046431445),(elt 11106170972806014474),(elt 10944283260436251082),(elt 9048050125887153156),(elt 5334407221792289604)]
 def hq5:V:=[(elt 4742499860939154656),(elt 16648756277059258550),(elt 11565334350423943796),(elt 3332648430213232430),(elt 8480981353588521086),(elt 6774262587842904471)]
-
 theorem nonzero (x y:F)
  (q0:val η (raw x y) row0a=0)
  (q1:val η (raw x y) row1a=0)
@@ -453,7 +435,6 @@ theorem nonzero (x y:F)
   rw[show [1,(elt 539309719134899929),0,(elt 3100662794765259369),(elt 17345854989589502472),0,(elt 12819701255890179156),(elt 1383011820435639038),(elt 18390879558621628807),0,0,0]=(plus (plus (plus (sc (elt 14692003096581709407) row0a) (sc (elt 16917265044519105587) row1a)) (sc (elt 3167763274371765344) row2a)) (sc (elt 393372755481706876) row3a)) by decide +kernel]
   simp only [vplus,vsc,q0,q1,q2,q3,mul_zero,add_zero]
  simp [raw,val,a5,a6,a10,a11,a12,a15,a16,a17,a18,a20,a21] at h
-
 theorem rawsolve (x y:F)
  (q0:val η (raw x y) row0a=0)
  (q1:val η (raw x y) row1a=0)
@@ -461,50 +442,49 @@ theorem rawsolve (x y:F)
  (q3:val η (raw x y) row3a=0)
  (q4:val η (raw x y) row4a=0)
  (q5:val η (raw x y) row5a=0) :
- val η [1,a5 x y,a6 x y,a10 x y,a11 x y,a12 x y] hq0=a15 x y ∧
- val η [1,a5 x y,a6 x y,a10 x y,a11 x y,a12 x y] hq1=a16 x y ∧
- val η [1,a5 x y,a6 x y,a10 x y,a11 x y,a12 x y] hq2=a17 x y ∧
- val η [1,a5 x y,a6 x y,a10 x y,a11 x y,a12 x y] hq3=a18 x y ∧
- val η [1,a5 x y,a6 x y,a10 x y,a11 x y,a12 x y] hq4=a20 x y ∧
+ val η [1,a5 x y,a6 x y,a10 x y,a11 x y,a12 x y] hq0=a15 x y /\
+ val η [1,a5 x y,a6 x y,a10 x y,a11 x y,a12 x y] hq1=a16 x y /\
+ val η [1,a5 x y,a6 x y,a10 x y,a11 x y,a12 x y] hq2=a17 x y /\
+ val η [1,a5 x y,a6 x y,a10 x y,a11 x y,a12 x y] hq3=a18 x y /\
+ val η [1,a5 x y,a6 x y,a10 x y,a11 x y,a12 x y] hq4=a20 x y /\
  val η [1,a5 x y,a6 x y,a10 x y,a11 x y,a12 x y] hq5=a21 x y:=by
  refine ⟨?_,?_,?_,?_,?_,?_⟩
- ·have h:val η (raw x y) [(elt 1330522686667449448),(elt 16832102573935225656),(elt 4351156879559643202),(elt 2370610712098154620),(elt 12428095774217395605),(elt 13585631886123552619),1,0,0,0,0,0]=0:=by
+ .have h:val η (raw x y) [(elt 1330522686667449448),(elt 16832102573935225656),(elt 4351156879559643202),(elt 2370610712098154620),(elt 12428095774217395605),(elt 13585631886123552619),1,0,0,0,0,0]=0:=by
    rw[show [(elt 1330522686667449448),(elt 16832102573935225656),(elt 4351156879559643202),(elt 2370610712098154620),(elt 12428095774217395605),(elt 13585631886123552619),1,0,0,0,0,0]=(plus (plus (plus (sc (elt 15893078997058034995) row0a) (sc (elt 2609590395738878681) row1a)) (sc (elt 3160526902164840463) row2a)) (sc (elt 11573228459220357503) row3a)) by decide +kernel]
    simp only [vplus,vsc,q0,q1,q2,q3,q4,q5,mul_zero,add_zero]
-  simp only [raw,val,map_zero,map_one,one_mul,zero_mul,zero_add,add_zero,←add_assoc] at h
-  simp only [hq0,val,add_zero,←add_assoc]
+  simp only [raw,val,map_zero,map_one,one_mul,zero_mul,zero_add,add_zero,<-add_assoc] at h
+  simp only [hq0,val,add_zero,<-add_assoc]
   exact CharTwo.add_eq_zero.mp h
- ·have h:val η (raw x y) [(elt 7733404836320377334),(elt 1000781351504522645),(elt 10496507698690276746),(elt 1290347454828519195),(elt 6287441114354204858),(elt 11836876029897879347),0,1,0,0,0,0]=0:=by
+ .have h:val η (raw x y) [(elt 7733404836320377334),(elt 1000781351504522645),(elt 10496507698690276746),(elt 1290347454828519195),(elt 6287441114354204858),(elt 11836876029897879347),0,1,0,0,0,0]=0:=by
    rw[show [(elt 7733404836320377334),(elt 1000781351504522645),(elt 10496507698690276746),(elt 1290347454828519195),(elt 6287441114354204858),(elt 11836876029897879347),0,1,0,0,0,0]=(plus (plus (plus (sc (elt 7848586290143109018) row0a) (sc (elt 18156998136156786187) row1a)) (sc (elt 13223202233440896766) row2a)) (sc (elt 15986944481806043618) row3a)) by decide +kernel]
    simp only [vplus,vsc,q0,q1,q2,q3,q4,q5,mul_zero,add_zero]
-  simp only [raw,val,map_zero,map_one,one_mul,zero_mul,zero_add,add_zero,←add_assoc] at h
-  simp only [hq1,val,add_zero,←add_assoc]
+  simp only [raw,val,map_zero,map_one,one_mul,zero_mul,zero_add,add_zero,<-add_assoc] at h
+  simp only [hq1,val,add_zero,<-add_assoc]
   exact CharTwo.add_eq_zero.mp h
- ·have h:val η (raw x y) [(elt 9686580944381528730),(elt 10881851742976162613),(elt 12794300911812928053),(elt 2614264270085454694),(elt 11492589200158155442),(elt 4790072593218482170),0,0,1,0,0,0]=0:=by
+ .have h:val η (raw x y) [(elt 9686580944381528730),(elt 10881851742976162613),(elt 12794300911812928053),(elt 2614264270085454694),(elt 11492589200158155442),(elt 4790072593218482170),0,0,1,0,0,0]=0:=by
    rw[show [(elt 9686580944381528730),(elt 10881851742976162613),(elt 12794300911812928053),(elt 2614264270085454694),(elt 11492589200158155442),(elt 4790072593218482170),0,0,1,0,0,0]=(plus (plus (plus (sc (elt 11677266124970098886) row0a) (sc (elt 12060285763294660717) row1a)) (sc (elt 1247958499097159173) row2a)) (sc (elt 8437682871165790834) row3a)) by decide +kernel]
    simp only [vplus,vsc,q0,q1,q2,q3,q4,q5,mul_zero,add_zero]
-  simp only [raw,val,map_zero,map_one,one_mul,zero_mul,zero_add,add_zero,←add_assoc] at h
-  simp only [hq2,val,add_zero,←add_assoc]
+  simp only [raw,val,map_zero,map_one,one_mul,zero_mul,zero_add,add_zero,<-add_assoc] at h
+  simp only [hq2,val,add_zero,<-add_assoc]
   exact CharTwo.add_eq_zero.mp h
- ·have h:val η (raw x y) [(elt 12648326270681390345),(elt 9592331247966898976),(elt 14664817923929374886),(elt 1642824168142376593),(elt 10847281700256044161),(elt 9572799429787037330),0,0,0,1,0,0]=0:=by
+ .have h:val η (raw x y) [(elt 12648326270681390345),(elt 9592331247966898976),(elt 14664817923929374886),(elt 1642824168142376593),(elt 10847281700256044161),(elt 9572799429787037330),0,0,0,1,0,0]=0:=by
    rw[show [(elt 12648326270681390345),(elt 9592331247966898976),(elt 14664817923929374886),(elt 1642824168142376593),(elt 10847281700256044161),(elt 9572799429787037330),0,0,0,1,0,0]=(plus (plus (plus (sc (elt 11772855149813377517) row0a) (sc (elt 8499384730613490252) row1a)) (sc (elt 13326685657681088667) row2a)) (sc (elt 11305286556557483088) row3a)) by decide +kernel]
    simp only [vplus,vsc,q0,q1,q2,q3,q4,q5,mul_zero,add_zero]
-  simp only [raw,val,map_zero,map_one,one_mul,zero_mul,zero_add,add_zero,←add_assoc] at h
-  simp only [hq3,val,add_zero,←add_assoc]
+  simp only [raw,val,map_zero,map_one,one_mul,zero_mul,zero_add,add_zero,<-add_assoc] at h
+  simp only [hq3,val,add_zero,<-add_assoc]
   exact CharTwo.add_eq_zero.mp h
- ·have h:val η (raw x y) [(elt 2208513800293240736),(elt 7136668576046431445),(elt 11106170972806014474),(elt 10944283260436251082),(elt 9048050125887153156),(elt 5334407221792289604),0,0,0,0,1,0]=0:=by
+ .have h:val η (raw x y) [(elt 2208513800293240736),(elt 7136668576046431445),(elt 11106170972806014474),(elt 10944283260436251082),(elt 9048050125887153156),(elt 5334407221792289604),0,0,0,0,1,0]=0:=by
    rw[show [(elt 2208513800293240736),(elt 7136668576046431445),(elt 11106170972806014474),(elt 10944283260436251082),(elt 9048050125887153156),(elt 5334407221792289604),0,0,0,0,1,0]=(plus (plus (plus (plus (sc (elt 16175542660908842266) row0a) (sc (elt 8356168921561675490) row1a)) (sc (elt 8472158111575360152) row2a)) (sc (elt 13295910759721142511) row3a)) (sc (elt 16610716526614793905) row4a)) by decide +kernel]
    simp only [vplus,vsc,q0,q1,q2,q3,q4,q5,mul_zero,add_zero]
-  simp only [raw,val,map_zero,map_one,one_mul,zero_mul,zero_add,add_zero,←add_assoc] at h
-  simp only [hq4,val,add_zero,←add_assoc]
+  simp only [raw,val,map_zero,map_one,one_mul,zero_mul,zero_add,add_zero,<-add_assoc] at h
+  simp only [hq4,val,add_zero,<-add_assoc]
   exact CharTwo.add_eq_zero.mp h
- ·have h:val η (raw x y) [(elt 4742499860939154656),(elt 16648756277059258550),(elt 11565334350423943796),(elt 3332648430213232430),(elt 8480981353588521086),(elt 6774262587842904471),0,0,0,0,0,1]=0:=by
+ .have h:val η (raw x y) [(elt 4742499860939154656),(elt 16648756277059258550),(elt 11565334350423943796),(elt 3332648430213232430),(elt 8480981353588521086),(elt 6774262587842904471),0,0,0,0,0,1]=0:=by
    rw[show [(elt 4742499860939154656),(elt 16648756277059258550),(elt 11565334350423943796),(elt 3332648430213232430),(elt 8480981353588521086),(elt 6774262587842904471),0,0,0,0,0,1]=(plus (plus (plus (plus (plus (sc (elt 8854998010176857670) row0a) (sc (elt 8434778686486289059) row1a)) (sc (elt 18188153586656830396) row2a)) (sc (elt 2587744060624076833) row3a)) (sc (elt 1705723724793002602) row4a)) (sc (elt 638245309835570736) row5a)) by decide +kernel]
    simp only [vplus,vsc,q0,q1,q2,q3,q4,q5,mul_zero,add_zero]
-  simp only [raw,val,map_zero,map_one,one_mul,zero_mul,zero_add,add_zero,←add_assoc] at h
-  simp only [hq5,val,add_zero,←add_assoc]
+  simp only [raw,val,map_zero,map_one,one_mul,zero_mul,zero_add,add_zero,<-add_assoc] at h
+  simp only [hq5,val,add_zero,<-add_assoc]
   exact CharTwo.add_eq_zero.mp h
-
 def tr0:V:=[(elt 18304903278947820727),(elt 17581668354414739388),(elt 4164951203581041125),(elt 7242234693845198522),(elt 17503755896132862048),(elt 16807048332638588209)]
 theorem trEq0: tr0=hq0.map (fun x=>fpow x 5):=by decide +kernel
 def tr1:V:=[(elt 2653902105754145688),(elt 217966657904491655),(elt 2587656943918132611),(elt 13503098584557513971),(elt 6840296943377859638),(elt 13283452781168328217)]
@@ -527,46 +507,45 @@ theorem make_good (u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5:F) (d:F) (ht:[v0,v1,v2,v3
  have ts:(val η [v0^2,v1^2,v2^2,v3^2,v4^2,v5^2] trsq0)=(val η [v0,v1,v2,v3,v4,v5] tr0)^2:=by
   rw[trSqEq]
   exact vpow η [v0,v1,v2,v3,v4,v5] 1 tr0
- rw[←t0] at q4
- rw[←t1,←t0,←ts] at q5
+ rw[<-t0] at q4
+ rw[<-t1,<-t0,<-ts] at q5
  refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
- ·rw[←CharTwo.add_eq_zero] at l1
-  simp only [uuF,packet,val,map_zero,map_one,zero_mul,one_mul,zero_add,add_zero,←add_assoc,hq0,hq1,hq2,hq3,hq4,hq5,tr0,tr1,trsq0] at l1 ⊢
+ .rw[<-CharTwo.add_eq_zero] at l1
+  simp only [uuF,packet,val,map_zero,map_one,zero_mul,one_mul,zero_add,add_zero,<-add_assoc,hq0,hq1,hq2,hq3,hq4,hq5,tr0,tr1,trsq0] at l1 ⊢
   exact l1
- ·rw[←CharTwo.add_eq_zero] at l2
-  simp only [uvM,packet,val,map_zero,map_one,zero_mul,one_mul,zero_add,add_zero,←add_assoc,hq0,hq1,hq2,hq3,hq4,hq5,tr0,tr1,trsq0] at l2 ⊢
+ .rw[<-CharTwo.add_eq_zero] at l2
+  simp only [uvM,packet,val,map_zero,map_one,zero_mul,one_mul,zero_add,add_zero,<-add_assoc,hq0,hq1,hq2,hq3,hq4,hq5,tr0,tr1,trsq0] at l2 ⊢
   exact l2
- ·rw[←CharTwo.add_eq_zero] at l3
-  simp only [uvN,packet,val,map_zero,map_one,zero_mul,one_mul,zero_add,add_zero,←add_assoc,hq0,hq1,hq2,hq3,hq4,hq5,tr0,tr1,trsq0] at l3 ⊢
+ .rw[<-CharTwo.add_eq_zero] at l3
+  simp only [uvN,packet,val,map_zero,map_one,zero_mul,one_mul,zero_add,add_zero,<-add_assoc,hq0,hq1,hq2,hq3,hq4,hq5,tr0,tr1,trsq0] at l3 ⊢
   exact l3
- ·rw[←CharTwo.add_eq_zero] at l4
-  simp only [uvO,packet,val,map_zero,map_one,zero_mul,one_mul,zero_add,add_zero,←add_assoc,hq0,hq1,hq2,hq3,hq4,hq5,tr0,tr1,trsq0] at l4 ⊢
+ .rw[<-CharTwo.add_eq_zero] at l4
+  simp only [uvO,packet,val,map_zero,map_one,zero_mul,one_mul,zero_add,add_zero,<-add_assoc,hq0,hq1,hq2,hq3,hq4,hq5,tr0,tr1,trsq0] at l4 ⊢
   exact l4
- ·rw[←CharTwo.add_eq_zero] at l5
-  simp only [uvP,packet,val,map_zero,map_one,zero_mul,one_mul,zero_add,add_zero,←add_assoc,hq0,hq1,hq2,hq3,hq4,hq5,tr0,tr1,trsq0] at l5 ⊢
+ .rw[<-CharTwo.add_eq_zero] at l5
+  simp only [uvP,packet,val,map_zero,map_one,zero_mul,one_mul,zero_add,add_zero,<-add_assoc,hq0,hq1,hq2,hq3,hq4,hq5,tr0,tr1,trsq0] at l5 ⊢
   exact l5
- ·rw[←CharTwo.add_eq_zero] at q0
-  simp only [uvQ,packet,val,map_zero,map_one,zero_mul,one_mul,zero_add,add_zero,←add_assoc,hq0,hq1,hq2,hq3,hq4,hq5,tr0,tr1,trsq0] at q0 ⊢
+ .rw[<-CharTwo.add_eq_zero] at q0
+  simp only [uvQ,packet,val,map_zero,map_one,zero_mul,one_mul,zero_add,add_zero,<-add_assoc,hq0,hq1,hq2,hq3,hq4,hq5,tr0,tr1,trsq0] at q0 ⊢
   exact q0
- ·rw[←CharTwo.add_eq_zero] at q1
-  simp only [uvR,packet,val,map_zero,map_one,zero_mul,one_mul,zero_add,add_zero,←add_assoc,hq0,hq1,hq2,hq3,hq4,hq5,tr0,tr1,trsq0] at q1 ⊢
+ .rw[<-CharTwo.add_eq_zero] at q1
+  simp only [uvR,packet,val,map_zero,map_one,zero_mul,one_mul,zero_add,add_zero,<-add_assoc,hq0,hq1,hq2,hq3,hq4,hq5,tr0,tr1,trsq0] at q1 ⊢
   exact q1
- ·rw[←CharTwo.add_eq_zero] at q2
-  simp only [uvS,packet,val,map_zero,map_one,zero_mul,one_mul,zero_add,add_zero,←add_assoc,hq0,hq1,hq2,hq3,hq4,hq5,tr0,tr1,trsq0] at q2 ⊢
+ .rw[<-CharTwo.add_eq_zero] at q2
+  simp only [uvS,packet,val,map_zero,map_one,zero_mul,one_mul,zero_add,add_zero,<-add_assoc,hq0,hq1,hq2,hq3,hq4,hq5,tr0,tr1,trsq0] at q2 ⊢
   exact q2
- ·rw[←CharTwo.add_eq_zero] at q3
-  simp only [uvT,packet,val,map_zero,map_one,zero_mul,one_mul,zero_add,add_zero,←add_assoc,hq0,hq1,hq2,hq3,hq4,hq5,tr0,tr1,trsq0] at q3 ⊢
+ .rw[<-CharTwo.add_eq_zero] at q3
+  simp only [uvT,packet,val,map_zero,map_one,zero_mul,one_mul,zero_add,add_zero,<-add_assoc,hq0,hq1,hq2,hq3,hq4,hq5,tr0,tr1,trsq0] at q3 ⊢
   exact q3
- ·rw[←CharTwo.add_eq_zero] at q4
-  simp only [uvU,packet,val,map_zero,map_one,zero_mul,one_mul,zero_add,add_zero,←add_assoc,hq0,hq1,hq2,hq3,hq4,hq5,tr0,tr1,trsq0] at q4 ⊢
+ .rw[<-CharTwo.add_eq_zero] at q4
+  simp only [uvU,packet,val,map_zero,map_one,zero_mul,one_mul,zero_add,add_zero,<-add_assoc,hq0,hq1,hq2,hq3,hq4,hq5,tr0,tr1,trsq0] at q4 ⊢
   exact q4
- ·rw[←CharTwo.add_eq_zero] at q5
-  simp only [uvL,packet,val,map_zero,map_one,zero_mul,one_mul,zero_add,add_zero,←add_assoc,hq0,hq1,hq2,hq3,hq4,hq5,tr0,tr1,trsq0] at q5 ⊢
+ .rw[<-CharTwo.add_eq_zero] at q5
+  simp only [uvL,packet,val,map_zero,map_one,zero_mul,one_mul,zero_add,add_zero,<-add_assoc,hq0,hq1,hq2,hq3,hq4,hq5,tr0,tr1,trsq0] at q5 ⊢
   exact q5
-
 theorem norm73 (U:F[X]) (x y:F) (eq:linear η row21=U+C x*U^32+C y*U^64)
  (bound:U.natDegree<65536) :
- ∃ u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5 d:F, u0≠0 ∧ d≠0 ∧ Good η u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5 ∧ [v0,v1,v2,v3,v4,v5]=([u0,u1,u2,u3,u4,u5].map (·^(2^5))).map (d*·):=by
+ ∃ u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5 d:F, u0≠0 /\ d≠0 /\ Good η u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5 /\ [v0,v1,v2,v3,v4,v5]=([u0,u1,u2,u3,u4,u5].map (·^(2^5))).map (d*·):=by
  obtain ⟨yn,q0,q1,q2,q3,q4,q5⟩:=rawn η U x y eq bound
  have xn:=nonzero η x y q0 q1 q2 q3 q4 q5
  obtain ⟨h0,h1,h2,h3,h4,h5⟩:=rawsolve η x y q0 q1 q2 q3 q4 q5
@@ -579,7 +558,7 @@ theorem norm73 (U:F[X]) (x y:F) (eq:linear η row21=U+C x*U^32+C y*U^64)
   rw[mul_pow]
   field_simp
  have dub (t:F):z*(y*t^64)=(d*(z*t)^32)^2:=by
-  rw[←step]
+  rw[<-step]
   unfold z
   field_simp
  let u0:F:=z*1
@@ -595,43 +574,42 @@ theorem norm73 (U:F[X]) (x y:F) (eq:linear η row21=U+C x*U^32+C y*U^64)
  let u5:F:=z*a12 x y
  let v5:F:=d*u5^32
  have f0:(val η [u0,u1,u2,u3,u4,u5] hq0)=z*a15 x y:=by
-  rw[←h0,←scale_vars]
+  rw[<-h0,<-scale_vars]
   rfl
  have f1:(val η [u0,u1,u2,u3,u4,u5] hq1)=z*a16 x y:=by
-  rw[←h1,←scale_vars]
+  rw[<-h1,<-scale_vars]
   rfl
  have f2:(val η [u0,u1,u2,u3,u4,u5] hq2)=z*a17 x y:=by
-  rw[←h2,←scale_vars]
+  rw[<-h2,<-scale_vars]
   rfl
  have f3:(val η [u0,u1,u2,u3,u4,u5] hq3)=z*a18 x y:=by
-  rw[←h3,←scale_vars]
+  rw[<-h3,<-scale_vars]
   rfl
  have f4:(val η [u0,u1,u2,u3,u4,u5] hq4)=z*a20 x y:=by
-  rw[←h4,←scale_vars]
+  rw[<-h4,<-scale_vars]
   rfl
  have f5:(val η [u0,u1,u2,u3,u4,u5] hq5)=z*a21 x y:=by
-  rw[←h5,←scale_vars]
+  rw[<-h5,<-scale_vars]
   rfl
  refine ⟨u0,u1,u2,u3,u4,u5,v0,v1,v2,v3,v4,v5,d,mul_ne_zero zn one_ne_zero,dn,?_,rfl⟩
  apply make_good η u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5 d rfl
- ·exact step 1
- ·exact dub 1
- ·exact step (a5 x y)
- ·exact dub (a6 x y)
- ·show z*a11 x y=_
+ .exact step 1
+ .exact dub 1
+ .exact step (a5 x y)
+ .exact dub (a6 x y)
+ .show z*a11 x y=_
   rw[a11,mul_add,step,dub]
   try rfl
- ·rw[f0,a15,step]
+ .rw[f0,a15,step]
   try rfl
- ·rw[f1,a16,mul_add,step,dub]
+ .rw[f1,a16,mul_add,step,dub]
   try rfl
- ·rw[f2,a17,mul_add,step,dub]
+ .rw[f2,a17,mul_add,step,dub]
   try rfl
- ·rw[f3,a18,dub]
+ .rw[f3,a18,dub]
   try rfl
- ·rw[f4,f0,a20,step]
- ·rw[f5,f1,f0,a21,mul_add,step,dub]
-
+ .rw[f4,f0,a20,step]
+ .rw[f5,f1,f0,a21,mul_add,step,dub]
 def rho0:V:=[0,0,0,0,0,0,(elt 6370403526912116763),(elt 1714988891322983314),(elt 7040737672347748728),(elt 12873109072368298177),(elt 8324848621391598806),(elt 16413228782427364545),0,0,0,0,0,0]
 def rho1:V:=[0,0,0,0,0,0,(elt 8730835840698176813),(elt 15341865284816448194),(elt 17382699947778878859),(elt 16686973289553384003),(elt 5270492283440056699),(elt 14425244399061300331),0,0,0,0,0,0]
 def rho2:V:=[0,0,0,0,0,0,(elt 15301161282269218972),(elt 16505387480116503496),(elt 4494255668997715620),(elt 5196230129260936847),(elt 12841224950452241464),(elt 2599973017330126540),0,0,0,0,0,0]
@@ -640,65 +618,64 @@ def rho4:V:=[0,0,0,0,0,0,(elt 18281585208844140340),(elt 11565548736813107589),(
 def rho5:V:=[0,0,0,0,0,0,(elt 14288430957680604991),(elt 12720030656902420917),(elt 9973174233451178282),(elt 13576997047200652417),(elt 3623209403915426458),(elt 16876786045783931453),0,0,0,0,0,0]
 def rho6:V:=[(elt 15348880183240811268),0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
 theorem parameter (u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5:F) (hyp:Good η u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) :
- ∃ t:F, val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho0=t^1 ∧
- val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho1=t^2 ∧
- val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho2=t^4 ∧
- val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho3=t^8 ∧
- val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho4=t^16 ∧
- val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho5=t^32 ∧
+ ∃ t:F, val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho0=t^1 /\
+ val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho1=t^2 /\
+ val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho2=t^4 /\
+ val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho3=t^8 /\
+ val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho4=t^16 /\
+ val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho5=t^32 /\
  val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho6=t^64:=by
  obtain ⟨h0a,h1a,h2a,h3a,h4a,h5a,h6a,h7a,h8a,h9a,h10a⟩:=hyp
  have he0:val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) [0,0,0,0,0,0,(elt 8730835840698176813),(elt 15341865284816448194),(elt 17382699947778878859),(elt 16686973289553384003),(elt 5270492283440056699),(elt 14425244399061300331),(elt 17131921218983801157),(elt 1049751199293634051),(elt 15874594919895845163),(elt 12933138054029348956),(elt 10837231649590994899),(elt 5562263923871616043)] = 0 := by
   rw[show [0,0,0,0,0,0,(elt 8730835840698176813),(elt 15341865284816448194),(elt 17382699947778878859),(elt 16686973289553384003),(elt 5270492283440056699),(elt 14425244399061300331),(elt 17131921218983801157),(elt 1049751199293634051),(elt 15874594919895845163),(elt 12933138054029348956),(elt 10837231649590994899),(elt 5562263923871616043)] = (plus (plus (plus (plus (plus (plus (plus (plus (plus (plus (sc (elt 4323340645549686406) uuF) (sc (elt 16536878197259646948) uvM)) (sc (elt 14499970550939053549) uvN)) (sc (elt 9779259780615424985) uvO)) (sc (elt 3747361851262266924) uvP)) (sc (elt 8668845116182886501) uvQ)) (sc (elt 4309966398337669382) uvR)) (sc (elt 9232240147102721808) uvS)) (sc (elt 2754689070674095879) uvT)) (sc (elt 17603408091508405744) uvU)) (sc (elt 16724996296334323520) uvL)) by decide +kernel]
   simp only [vplus,vsc,h0a,h1a,h2a,h3a,h4a,h5a,h6a,h7a,h8a,h9a,h10a,mul_zero,add_zero]
  have st0:val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho1=(val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho0)^2:=by
-  rw[←CharTwo.add_eq_zero,←show val η ((packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5).map (·^(2^1))) (rho0.map (fun x=>fpow x 1))=(val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho0)^2 from vpow η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) 1 rho0]
+  rw[<-CharTwo.add_eq_zero,<-show val η ((packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5).map (·^(2^1))) (rho0.map (fun x=>fpow x 1))=(val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho0)^2 from vpow η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) 1 rho0]
   rw[show rho0.map (fun x=>fpow x 1) = [0,0,0,0,0,0,(elt 17131921218983801157),(elt 1049751199293634051),(elt 15874594919895845163),(elt 12933138054029348956),(elt 10837231649590994899),(elt 5562263923871616043),0,0,0,0,0,0] by decide +kernel]
-  simp only [packet,rho1,val,List.map_cons,List.map_nil,map_zero,zero_mul,add_zero,zero_add,←add_assoc] at he0 ⊢
+  simp only [packet,rho1,val,List.map_cons,List.map_nil,map_zero,zero_mul,add_zero,zero_add,<-add_assoc] at he0 ⊢
   exact he0
  have he1:val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) [0,0,0,0,0,0,(elt 15301161282269218972),(elt 16505387480116503496),(elt 4494255668997715620),(elt 5196230129260936847),(elt 12841224950452241464),(elt 2599973017330126540),(elt 15387229465420890954),(elt 7774918144562243422),(elt 1682993746247712799),(elt 6472177015424837363),(elt 17553405958308651586),(elt 7390532702835227048)] = 0 := by
   rw[show [0,0,0,0,0,0,(elt 15301161282269218972),(elt 16505387480116503496),(elt 4494255668997715620),(elt 5196230129260936847),(elt 12841224950452241464),(elt 2599973017330126540),(elt 15387229465420890954),(elt 7774918144562243422),(elt 1682993746247712799),(elt 6472177015424837363),(elt 17553405958308651586),(elt 7390532702835227048)] = (plus (plus (plus (plus (plus (plus (plus (plus (plus (plus (sc (elt 15080176711875869782) uuF) (sc (elt 1790229655448493041) uvM)) (sc (elt 18119922572113113320) uvN)) (sc (elt 647783340003330277) uvO)) (sc (elt 15964839248703259455) uvP)) (sc (elt 16634896724962286350) uvQ)) (sc (elt 16471687169294677695) uvR)) (sc (elt 17594213051218534270) uvS)) (sc (elt 3483405871484599464) uvT)) (sc (elt 17960620136534228620) uvU)) (sc (elt 2625256244251501585) uvL)) by decide +kernel]
   simp only [vplus,vsc,h0a,h1a,h2a,h3a,h4a,h5a,h6a,h7a,h8a,h9a,h10a,mul_zero,add_zero]
  have st1:val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho2=(val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho1)^2:=by
-  rw[←CharTwo.add_eq_zero,←show val η ((packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5).map (·^(2^1))) (rho1.map (fun x=>fpow x 1))=(val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho1)^2 from vpow η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) 1 rho1]
+  rw[<-CharTwo.add_eq_zero,<-show val η ((packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5).map (·^(2^1))) (rho1.map (fun x=>fpow x 1))=(val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho1)^2 from vpow η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) 1 rho1]
   rw[show rho1.map (fun x=>fpow x 1) = [0,0,0,0,0,0,(elt 15387229465420890954),(elt 7774918144562243422),(elt 1682993746247712799),(elt 6472177015424837363),(elt 17553405958308651586),(elt 7390532702835227048),0,0,0,0,0,0] by decide +kernel]
-  simp only [packet,rho2,val,List.map_cons,List.map_nil,map_zero,zero_mul,add_zero,zero_add,←add_assoc] at he1 ⊢
+  simp only [packet,rho2,val,List.map_cons,List.map_nil,map_zero,zero_mul,add_zero,zero_add,<-add_assoc] at he1 ⊢
   exact he1
  have he2:val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) [0,0,0,0,0,0,(elt 13590878224374627126),(elt 8465567582811069820),(elt 17562322648835330976),(elt 2910160131949900803),(elt 15589758017031718837),(elt 6441586802657190898),(elt 7688186153625410829),(elt 5596645092202419933),(elt 8385060439196300752),(elt 17852634390045405669),(elt 17833189918621041158),(elt 7851282367044516695)] = 0 := by
   rw[show [0,0,0,0,0,0,(elt 13590878224374627126),(elt 8465567582811069820),(elt 17562322648835330976),(elt 2910160131949900803),(elt 15589758017031718837),(elt 6441586802657190898),(elt 7688186153625410829),(elt 5596645092202419933),(elt 8385060439196300752),(elt 17852634390045405669),(elt 17833189918621041158),(elt 7851282367044516695)] = (plus (plus (plus (plus (plus (plus (plus (plus (plus (plus (sc (elt 718521391315963092) uuF) (sc (elt 14886923095609272520) uvM)) (sc (elt 5264484930907675894) uvN)) (sc (elt 1249570905331597497) uvO)) (sc (elt 11943944320086359200) uvP)) (sc (elt 13481055618210999317) uvQ)) (sc (elt 17208660354585344820) uvR)) (sc (elt 8783357232547894670) uvS)) (sc (elt 2163324967277787268) uvT)) (sc (elt 1334253668565973621) uvU)) (sc (elt 14179802714245385789) uvL)) by decide +kernel]
   simp only [vplus,vsc,h0a,h1a,h2a,h3a,h4a,h5a,h6a,h7a,h8a,h9a,h10a,mul_zero,add_zero]
  have st2:val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho3=(val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho2)^2:=by
-  rw[←CharTwo.add_eq_zero,←show val η ((packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5).map (·^(2^1))) (rho2.map (fun x=>fpow x 1))=(val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho2)^2 from vpow η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) 1 rho2]
+  rw[<-CharTwo.add_eq_zero,<-show val η ((packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5).map (·^(2^1))) (rho2.map (fun x=>fpow x 1))=(val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho2)^2 from vpow η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) 1 rho2]
   rw[show rho2.map (fun x=>fpow x 1) = [0,0,0,0,0,0,(elt 7688186153625410829),(elt 5596645092202419933),(elt 8385060439196300752),(elt 17852634390045405669),(elt 17833189918621041158),(elt 7851282367044516695),0,0,0,0,0,0] by decide +kernel]
-  simp only [packet,rho3,val,List.map_cons,List.map_nil,map_zero,zero_mul,add_zero,zero_add,←add_assoc] at he2 ⊢
+  simp only [packet,rho3,val,List.map_cons,List.map_nil,map_zero,zero_mul,add_zero,zero_add,<-add_assoc] at he2 ⊢
   exact he2
  have he3:val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) [0,0,0,0,0,0,(elt 18281585208844140340),(elt 11565548736813107589),(elt 15292797489210302447),(elt 3851702934172632456),(elt 15160118744504822057),(elt 13780302681744692675),(elt 16152100078260368702),(elt 14100631489782118688),(elt 1402297185793710493),(elt 3351179960765608389),(elt 3297963811985223243),(elt 13375366444086087172)] = 0 := by
   rw[show [0,0,0,0,0,0,(elt 18281585208844140340),(elt 11565548736813107589),(elt 15292797489210302447),(elt 3851702934172632456),(elt 15160118744504822057),(elt 13780302681744692675),(elt 16152100078260368702),(elt 14100631489782118688),(elt 1402297185793710493),(elt 3351179960765608389),(elt 3297963811985223243),(elt 13375366444086087172)] = (plus (plus (plus (plus (plus (plus (plus (plus (plus (plus (sc (elt 762327638870551829) uuF) (sc (elt 7849739105200229139) uvM)) (sc (elt 6960280874394836202) uvN)) (sc (elt 8687894021612583336) uvO)) (sc (elt 7731320603007107320) uvP)) (sc (elt 16317397820862825254) uvQ)) (sc (elt 1223868763010658751) uvR)) (sc (elt 6809501480489440668) uvS)) (sc (elt 15763507201877723292) uvT)) (sc (elt 13918872761590589632) uvU)) (sc (elt 12582687858113555038) uvL)) by decide +kernel]
   simp only [vplus,vsc,h0a,h1a,h2a,h3a,h4a,h5a,h6a,h7a,h8a,h9a,h10a,mul_zero,add_zero]
  have st3:val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho4=(val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho3)^2:=by
-  rw[←CharTwo.add_eq_zero,←show val η ((packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5).map (·^(2^1))) (rho3.map (fun x=>fpow x 1))=(val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho3)^2 from vpow η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) 1 rho3]
+  rw[<-CharTwo.add_eq_zero,<-show val η ((packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5).map (·^(2^1))) (rho3.map (fun x=>fpow x 1))=(val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho3)^2 from vpow η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) 1 rho3]
   rw[show rho3.map (fun x=>fpow x 1) = [0,0,0,0,0,0,(elt 16152100078260368702),(elt 14100631489782118688),(elt 1402297185793710493),(elt 3351179960765608389),(elt 3297963811985223243),(elt 13375366444086087172),0,0,0,0,0,0] by decide +kernel]
-  simp only [packet,rho4,val,List.map_cons,List.map_nil,map_zero,zero_mul,add_zero,zero_add,←add_assoc] at he3 ⊢
+  simp only [packet,rho4,val,List.map_cons,List.map_nil,map_zero,zero_mul,add_zero,zero_add,<-add_assoc] at he3 ⊢
   exact he3
  have he4:val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) [0,0,0,0,0,0,(elt 14288430957680604991),(elt 12720030656902420917),(elt 9973174233451178282),(elt 13576997047200652417),(elt 3623209403915426458),(elt 16876786045783931453),(elt 391166290563307814),(elt 17096443805192419131),(elt 3378932248807531192),(elt 7471333725454178971),(elt 8032602545245433707),(elt 12971246999194100120)] = 0 := by
   rw[show [0,0,0,0,0,0,(elt 14288430957680604991),(elt 12720030656902420917),(elt 9973174233451178282),(elt 13576997047200652417),(elt 3623209403915426458),(elt 16876786045783931453),(elt 391166290563307814),(elt 17096443805192419131),(elt 3378932248807531192),(elt 7471333725454178971),(elt 8032602545245433707),(elt 12971246999194100120)] = (plus (plus (plus (plus (plus (plus (plus (plus (plus (plus (sc (elt 11879744825899134164) uuF) (sc (elt 16462572754101271758) uvM)) (sc (elt 6246079823437250483) uvN)) (sc (elt 5825689963978614370) uvO)) (sc (elt 1317306857615866208) uvP)) (sc (elt 16341483189454474142) uvQ)) (sc (elt 1392369462899513206) uvR)) (sc (elt 5984927287703375007) uvS)) (sc (elt 13885121349031171648) uvT)) (sc (elt 5301869999854619848) uvU)) (sc (elt 4677218465355936778) uvL)) by decide +kernel]
   simp only [vplus,vsc,h0a,h1a,h2a,h3a,h4a,h5a,h6a,h7a,h8a,h9a,h10a,mul_zero,add_zero]
  have st4:val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho5=(val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho4)^2:=by
-  rw[←CharTwo.add_eq_zero,←show val η ((packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5).map (·^(2^1))) (rho4.map (fun x=>fpow x 1))=(val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho4)^2 from vpow η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) 1 rho4]
+  rw[<-CharTwo.add_eq_zero,<-show val η ((packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5).map (·^(2^1))) (rho4.map (fun x=>fpow x 1))=(val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho4)^2 from vpow η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) 1 rho4]
   rw[show rho4.map (fun x=>fpow x 1) = [0,0,0,0,0,0,(elt 391166290563307814),(elt 17096443805192419131),(elt 3378932248807531192),(elt 7471333725454178971),(elt 8032602545245433707),(elt 12971246999194100120),0,0,0,0,0,0] by decide +kernel]
-  simp only [packet,rho5,val,List.map_cons,List.map_nil,map_zero,zero_mul,add_zero,zero_add,←add_assoc] at he4 ⊢
+  simp only [packet,rho5,val,List.map_cons,List.map_nil,map_zero,zero_mul,add_zero,zero_add,<-add_assoc] at he4 ⊢
   exact he4
  have he5:val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) [(elt 15348880183240811268),0,0,0,0,0,0,0,0,0,0,0,(elt 3857812466631488788),(elt 12904647535167046944),(elt 14332857087936849950),(elt 11850535119067241536),(elt 3902566461475402079),(elt 5471156243847628155)] = 0 := by
   rw[show [(elt 15348880183240811268),0,0,0,0,0,0,0,0,0,0,0,(elt 3857812466631488788),(elt 12904647535167046944),(elt 14332857087936849950),(elt 11850535119067241536),(elt 3902566461475402079),(elt 5471156243847628155)] = (plus (plus (plus (plus (plus (plus (plus (plus (plus (plus (sc (elt 4238578442648367959) uuF) (sc (elt 8425903351023208469) uvM)) (sc (elt 8965898461102181472) uvN)) (sc (elt 12356628740424501185) uvO)) (sc (elt 12334521832111975396) uvP)) (sc (elt 11299751745162162070) uvQ)) (sc (elt 5988103212305428996) uvR)) (sc (elt 18017146072729390529) uvS)) (sc (elt 7852286740400975947) uvT)) (sc (elt 13049527665461135609) uvU)) (sc (elt 1105802213486984708) uvL)) by decide +kernel]
   simp only [vplus,vsc,h0a,h1a,h2a,h3a,h4a,h5a,h6a,h7a,h8a,h9a,h10a,mul_zero,add_zero]
  have st5:val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho6=(val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho5)^2:=by
-  rw[←CharTwo.add_eq_zero,←show val η ((packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5).map (·^(2^1))) (rho5.map (fun x=>fpow x 1))=(val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho5)^2 from vpow η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) 1 rho5]
+  rw[<-CharTwo.add_eq_zero,<-show val η ((packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5).map (·^(2^1))) (rho5.map (fun x=>fpow x 1))=(val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho5)^2 from vpow η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) 1 rho5]
   rw[show rho5.map (fun x=>fpow x 1) = [0,0,0,0,0,0,(elt 3857812466631488788),(elt 12904647535167046944),(elt 14332857087936849950),(elt 11850535119067241536),(elt 3902566461475402079),(elt 5471156243847628155),0,0,0,0,0,0] by decide +kernel]
-  simp only [packet,rho6,val,List.map_cons,List.map_nil,map_zero,zero_mul,add_zero,zero_add,←add_assoc] at he5 ⊢
+  simp only [packet,rho6,val,List.map_cons,List.map_nil,map_zero,zero_mul,add_zero,zero_add,<-add_assoc] at he5 ⊢
   exact he5
  refine ⟨val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho0,by rw[pow_one],?_,?_,?_,?_,?_,?_⟩
- all_goals simp only [st5,st4,st3,st2,st1,st0,←pow_mul] <;> rfl
-
+ all_goals simp only [st5,st4,st3,st2,st1,st0,<-pow_mul] <;> rfl
 def co0a:V:=[0,0,1,0,0,0]
 def co0b:V:=[0,1,0,0,0,0]
 def co0c:V:=[0,0,1,0,0,0]
@@ -713,15 +690,15 @@ theorem row0x0 (u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5:F) (hyp:Good η u0 u1 u2 u3 
  (pt4:val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho4=t^16)
  (pt5:val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho5=t^32)
  (pt6:val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho6=t^64) :
- val η [u0,u1,u2,u3,u4,u5] co0a=η (elt 17862841872653564134) * t^2 + η (elt 4288909125364108777) * t^4 + η (elt 12365721870582263159) * t^8 + η (elt 1967759720234414497) * t^16 + η (elt 7733123559250317409) * t^32 + η (elt 4063491027065151698) * t^64 ∧
+ val η [u0,u1,u2,u3,u4,u5] co0a=η (elt 17862841872653564134) * t^2 + η (elt 4288909125364108777) * t^4 + η (elt 12365721870582263159) * t^8 + η (elt 1967759720234414497) * t^16 + η (elt 7733123559250317409) * t^32 + η (elt 4063491027065151698) * t^64 /\
  val η [u0,u1,u2,u3,u4,u5] co0b=η (elt 5440715426202138109) * t^1 + η (elt 15563366204686781378) * t^2 + η (elt 12207270269473631769) * t^4 + η (elt 17199585918816984972) * t^8 + η (elt 15020771927468612684) * t^16 + η (elt 2582528822077213527) * t^32 :=by
  obtain ⟨h0a,h1a,h2a,h3a,h4a,h5a,h6a,h7a,h8a,h9a,h10a⟩:=hyp
  constructor
- ·have eq:val η [u0,u1,u2,u3,u4,u5] co0a=val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) [0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]:=by
+ .have eq:val η [u0,u1,u2,u3,u4,u5] co0a=val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) [0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]:=by
    simp only [co0a,val,packet,map_zero,zero_mul,zero_add,add_zero]
   rw[eq,show [0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]=(plus (plus (plus (plus (plus (plus (sc (elt 17862841872653564134) rho1) (sc (elt 4288909125364108777) rho2)) (sc (elt 12365721870582263159) rho3)) (sc (elt 1967759720234414497) rho4)) (sc (elt 7733123559250317409) rho5)) (sc (elt 4063491027065151698) rho6)) (plus (plus (plus (plus (plus (plus (plus (plus (plus (plus (sc (elt 10497099396711876356) uuF) (sc (elt 2039141985869118425) uvM)) (sc (elt 12792765894316152740) uvN)) (sc (elt 8695779805750997330) uvO)) (sc (elt 9148332697958999353) uvP)) (sc (elt 4733420144659561793) uvQ)) (sc (elt 12387748620887611756) uvR)) (sc (elt 1610819029585341227) uvS)) (sc (elt 1223315620252196312) uvT)) (sc (elt 2867548394966303209) uvU)) (sc (elt 17972788132458266964) uvL))) by decide +kernel]
   simp only [vplus,vsc,map_one,one_mul,pt0,pt1,pt2,pt3,pt4,pt5,pt6,mul_zero,add_zero,h0a,h1a,h2a,h3a,h4a,h5a,h6a,h7a,h8a,h9a,h10a]
- ·have eq:val η [u0,u1,u2,u3,u4,u5] co0b=val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) [0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]:=by
+ .have eq:val η [u0,u1,u2,u3,u4,u5] co0b=val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) [0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]:=by
    simp only [co0b,val,packet,map_zero,zero_mul,zero_add,add_zero]
   rw[eq,show [0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]=(plus (plus (plus (plus (plus (plus (sc (elt 5440715426202138109) rho0) (sc (elt 15563366204686781378) rho1)) (sc (elt 12207270269473631769) rho2)) (sc (elt 17199585918816984972) rho3)) (sc (elt 15020771927468612684) rho4)) (sc (elt 2582528822077213527) rho5)) uuF) by decide +kernel]
   simp only [vplus,vsc,map_one,one_mul,pt0,pt1,pt2,pt3,pt4,pt5,pt6,mul_zero,add_zero,h0a,h1a,h2a,h3a,h4a,h5a,h6a,h7a,h8a,h9a,h10a]
@@ -733,15 +710,15 @@ theorem row0x2 (u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5:F) (hyp:Good η u0 u1 u2 u3 
  (pt4:val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho4=t^16)
  (pt5:val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho5=t^32)
  (pt6:val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho6=t^64) :
- val η [v0,v1,v2,v3,v4,v5] co0c=η (elt 3360749106400730539) * t^1 + η (elt 16164421352228300384) * t^2 + η (elt 4545817489396649139) * t^4 + η (elt 7012460419840498681) * t^8 + η (elt 10067452248213567991) * t^16 + η 1 * t^32 ∧
+ val η [v0,v1,v2,v3,v4,v5] co0c=η (elt 3360749106400730539) * t^1 + η (elt 16164421352228300384) * t^2 + η (elt 4545817489396649139) * t^4 + η (elt 7012460419840498681) * t^8 + η (elt 10067452248213567991) * t^16 + η 1 * t^32 /\
  val η [v0,v1,v2,v3,v4,v5] co0d=η (elt 13858694825405551763) * t^1 + η (elt 497416311033950139) * t^2 + η (elt 14284030374281249616) * t^4 + η (elt 12704800321038169458) * t^8 + η (elt 10119495155490707762) * t^16 + η (elt 18119018121933888945) * t^32 :=by
  obtain ⟨h0a,h1a,h2a,h3a,h4a,h5a,h6a,h7a,h8a,h9a,h10a⟩:=hyp
  constructor
- ·have eq:val η [v0,v1,v2,v3,v4,v5] co0c=val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) [0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0]:=by
+ .have eq:val η [v0,v1,v2,v3,v4,v5] co0c=val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) [0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0]:=by
    simp only [co0c,val,packet,map_zero,zero_mul,zero_add,add_zero]
   rw[eq,show [0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0]=(plus (plus (plus (plus (plus (sc (elt 3360749106400730539) rho0) (sc (elt 16164421352228300384) rho1)) (sc (elt 4545817489396649139) rho2)) (sc (elt 7012460419840498681) rho3)) (sc (elt 10067452248213567991) rho4)) rho5) by decide +kernel]
   simp only [vplus,vsc,map_one,one_mul,pt0,pt1,pt2,pt3,pt4,pt5,pt6,mul_zero,add_zero,h0a,h1a,h2a,h3a,h4a,h5a,h6a,h7a,h8a,h9a,h10a]
- ·have eq:val η [v0,v1,v2,v3,v4,v5] co0d=val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) [0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0]:=by
+ .have eq:val η [v0,v1,v2,v3,v4,v5] co0d=val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) [0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0]:=by
    simp only [co0d,val,packet,map_zero,zero_mul,zero_add,add_zero]
   rw[eq,show [0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0]=(plus (plus (plus (plus (plus (sc (elt 13858694825405551763) rho0) (sc (elt 497416311033950139) rho1)) (sc (elt 14284030374281249616) rho2)) (sc (elt 12704800321038169458) rho3)) (sc (elt 10119495155490707762) rho4)) (sc (elt 18119018121933888945) rho5)) by decide +kernel]
   simp only [vplus,vsc,map_one,one_mul,pt0,pt1,pt2,pt3,pt4,pt5,pt6,mul_zero,add_zero,h0a,h1a,h2a,h3a,h4a,h5a,h6a,h7a,h8a,h9a,h10a]
@@ -759,15 +736,15 @@ theorem row1x0 (u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5:F) (hyp:Good η u0 u1 u2 u3 
  (pt4:val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho4=t^16)
  (pt5:val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho5=t^32)
  (pt6:val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho6=t^64) :
- val η [u0,u1,u2,u3,u4,u5] co1a=η (elt 7211945691089567988) * t^2 + η (elt 6550571702381997858) * t^4 + η (elt 15256433437536036917) * t^8 + η (elt 1977938244168992162) * t^16 + η (elt 221563736966880721) * t^32 + η (elt 3694649525256302129) * t^64 ∧
+ val η [u0,u1,u2,u3,u4,u5] co1a=η (elt 7211945691089567988) * t^2 + η (elt 6550571702381997858) * t^4 + η (elt 15256433437536036917) * t^8 + η (elt 1977938244168992162) * t^16 + η (elt 221563736966880721) * t^32 + η (elt 3694649525256302129) * t^64 /\
  val η [u0,u1,u2,u3,u4,u5] co1b=η (elt 13858694825405551763) * t^1 + η (elt 1580626938823191087) * t^2 + η (elt 8476877160535373227) * t^4 + η (elt 17068975718320925102) * t^8 + η (elt 17352052258883523340) * t^16 + η (elt 3522638084877865273) * t^32 :=by
  obtain ⟨h0a,h1a,h2a,h3a,h4a,h5a,h6a,h7a,h8a,h9a,h10a⟩:=hyp
  constructor
- ·have eq:val η [u0,u1,u2,u3,u4,u5] co1a=val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) [(elt 10817947773135383797),(elt 10221898788797240871),(elt 17177792137584607805),(elt 8533546620387188430),(elt 13385610665878268423),(elt 8042293752310088682),0,0,0,0,0,0,0,0,0,0,0,0]:=by
+ .have eq:val η [u0,u1,u2,u3,u4,u5] co1a=val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) [(elt 10817947773135383797),(elt 10221898788797240871),(elt 17177792137584607805),(elt 8533546620387188430),(elt 13385610665878268423),(elt 8042293752310088682),0,0,0,0,0,0,0,0,0,0,0,0]:=by
    simp only [co1a,val,packet,map_zero,zero_mul,zero_add,add_zero]
   rw[eq,show [(elt 10817947773135383797),(elt 10221898788797240871),(elt 17177792137584607805),(elt 8533546620387188430),(elt 13385610665878268423),(elt 8042293752310088682),0,0,0,0,0,0,0,0,0,0,0,0]=(plus (plus (plus (plus (plus (plus (sc (elt 7211945691089567988) rho1) (sc (elt 6550571702381997858) rho2)) (sc (elt 15256433437536036917) rho3)) (sc (elt 1977938244168992162) rho4)) (sc (elt 221563736966880721) rho5)) (sc (elt 3694649525256302129) rho6)) (plus (plus (plus (plus (plus (plus (plus (plus (plus (plus (sc (elt 15417012427644193037) uuF) (sc (elt 4880569657725173796) uvM)) (sc (elt 12418198156673225953) uvN)) (sc (elt 15657771896881658979) uvO)) (sc (elt 7742543627737294396) uvP)) (sc (elt 4781345908340146304) uvQ)) (sc (elt 897913346359485673) uvR)) (sc (elt 13415957815557614262) uvS)) (sc (elt 975988746609578185) uvT)) (sc (elt 10210261988940269571) uvU)) (sc (elt 6297569219611430396) uvL))) by decide +kernel]
   simp only [vplus,vsc,map_one,one_mul,pt0,pt1,pt2,pt3,pt4,pt5,pt6,mul_zero,add_zero,h0a,h1a,h2a,h3a,h4a,h5a,h6a,h7a,h8a,h9a,h10a]
- ·have eq:val η [u0,u1,u2,u3,u4,u5] co1b=val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) [(elt 12472141462386697389),0,(elt 3230399592123428716),1,0,0,0,0,0,0,0,0,0,0,0,0,0,0]:=by
+ .have eq:val η [u0,u1,u2,u3,u4,u5] co1b=val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) [(elt 12472141462386697389),0,(elt 3230399592123428716),1,0,0,0,0,0,0,0,0,0,0,0,0,0,0]:=by
    simp only [co1b,val,packet,map_zero,zero_mul,zero_add,add_zero]
   rw[eq,show [(elt 12472141462386697389),0,(elt 3230399592123428716),1,0,0,0,0,0,0,0,0,0,0,0,0,0,0]=(plus (plus (plus (plus (plus (plus (sc (elt 13858694825405551763) rho0) (sc (elt 1580626938823191087) rho1)) (sc (elt 8476877160535373227) rho2)) (sc (elt 17068975718320925102) rho3)) (sc (elt 17352052258883523340) rho4)) (sc (elt 3522638084877865273) rho5)) (plus (plus (plus (plus (plus (plus (plus (plus (plus (plus (sc (elt 12523482040211383191) uuF) (sc (elt 13569209469320360059) uvM)) (sc (elt 12013950952261908144) uvN)) (sc (elt 781380215963255315) uvO)) (sc (elt 5645700656693058471) uvP)) (sc (elt 6437071390630295237) uvQ)) (sc (elt 8658847427820705184) uvR)) (sc (elt 14720756193722574758) uvS)) (sc (elt 8767168430865968702) uvT)) (sc (elt 4142862476077535355) uvU)) (sc (elt 9113050048337306649) uvL))) by decide +kernel]
   simp only [vplus,vsc,map_one,one_mul,pt0,pt1,pt2,pt3,pt4,pt5,pt6,mul_zero,add_zero,h0a,h1a,h2a,h3a,h4a,h5a,h6a,h7a,h8a,h9a,h10a]
@@ -779,15 +756,15 @@ theorem row1x2 (u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5:F) (hyp:Good η u0 u1 u2 u3 
  (pt4:val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho4=t^16)
  (pt5:val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho5=t^32)
  (pt6:val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho6=t^64) :
- val η [v0,v1,v2,v3,v4,v5] co1c=η (elt 4609777419996729512) * t^1 + η (elt 83446254490209500) * t^2 + η (elt 11853156731940051159) * t^4 + η (elt 2766527355730952558) * t^8 + η (elt 804365537043972246) * t^16 + η (elt 15265452510253579932) * t^32 ∧
+ val η [v0,v1,v2,v3,v4,v5] co1c=η (elt 4609777419996729512) * t^1 + η (elt 83446254490209500) * t^2 + η (elt 11853156731940051159) * t^4 + η (elt 2766527355730952558) * t^8 + η (elt 804365537043972246) * t^16 + η (elt 15265452510253579932) * t^32 /\
  val η [v0,v1,v2,v3,v4,v5] co1d=η (elt 13186427727833191261) * t^1 + η (elt 11284867582233899) * t^2 + η (elt 10725364696194782895) * t^4 + η (elt 4557059600692072115) * t^8 + η (elt 11563352707917389729) * t^16 + η (elt 12614037516161172314) * t^32 :=by
  obtain ⟨h0a,h1a,h2a,h3a,h4a,h5a,h6a,h7a,h8a,h9a,h10a⟩:=hyp
  constructor
- ·have eq:val η [v0,v1,v2,v3,v4,v5] co1c=val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) [0,0,0,0,0,0,(elt 3421342475032541675),(elt 10002848171421972312),(elt 5661537550057133729),(elt 2388219957520518025),(elt 562277238739148048),(elt 9495378433612382097),0,0,0,0,0,0]:=by
+ .have eq:val η [v0,v1,v2,v3,v4,v5] co1c=val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) [0,0,0,0,0,0,(elt 3421342475032541675),(elt 10002848171421972312),(elt 5661537550057133729),(elt 2388219957520518025),(elt 562277238739148048),(elt 9495378433612382097),0,0,0,0,0,0]:=by
    simp only [co1c,val,packet,map_zero,zero_mul,zero_add,add_zero]
   rw[eq,show [0,0,0,0,0,0,(elt 3421342475032541675),(elt 10002848171421972312),(elt 5661537550057133729),(elt 2388219957520518025),(elt 562277238739148048),(elt 9495378433612382097),0,0,0,0,0,0]=(plus (plus (plus (plus (plus (sc (elt 4609777419996729512) rho0) (sc (elt 83446254490209500) rho1)) (sc (elt 11853156731940051159) rho2)) (sc (elt 2766527355730952558) rho3)) (sc (elt 804365537043972246) rho4)) (sc (elt 15265452510253579932) rho5)) by decide +kernel]
   simp only [vplus,vsc,map_one,one_mul,pt0,pt1,pt2,pt3,pt4,pt5,pt6,mul_zero,add_zero,h0a,h1a,h2a,h3a,h4a,h5a,h6a,h7a,h8a,h9a,h10a]
- ·have eq:val η [v0,v1,v2,v3,v4,v5] co1d=val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) [0,0,0,0,0,0,(elt 12346855752327365928),0,(elt 10740788066734073147),1,0,0,0,0,0,0,0,0]:=by
+ .have eq:val η [v0,v1,v2,v3,v4,v5] co1d=val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) [0,0,0,0,0,0,(elt 12346855752327365928),0,(elt 10740788066734073147),1,0,0,0,0,0,0,0,0]:=by
    simp only [co1d,val,packet,map_zero,zero_mul,zero_add,add_zero]
   rw[eq,show [0,0,0,0,0,0,(elt 12346855752327365928),0,(elt 10740788066734073147),1,0,0,0,0,0,0,0,0]=(plus (plus (plus (plus (plus (sc (elt 13186427727833191261) rho0) (sc (elt 11284867582233899) rho1)) (sc (elt 10725364696194782895) rho2)) (sc (elt 4557059600692072115) rho3)) (sc (elt 11563352707917389729) rho4)) (sc (elt 12614037516161172314) rho5)) by decide +kernel]
   simp only [vplus,vsc,map_one,one_mul,pt0,pt1,pt2,pt3,pt4,pt5,pt6,mul_zero,add_zero,h0a,h1a,h2a,h3a,h4a,h5a,h6a,h7a,h8a,h9a,h10a]
@@ -805,15 +782,15 @@ theorem row2x0 (u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5:F) (hyp:Good η u0 u1 u2 u3 
  (pt4:val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho4=t^16)
  (pt5:val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho5=t^32)
  (pt6:val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho6=t^64) :
- val η [u0,u1,u2,u3,u4,u5] co2a=η (elt 3053063640095687774) * t^2 + η (elt 1314248418356767815) * t^4 + η (elt 2372000604058918788) * t^8 + η (elt 14763879158504027532) * t^16 + η (elt 4236443414047586653) * t^32 + η (elt 16804978881890929716) * t^64 ∧
+ val η [u0,u1,u2,u3,u4,u5] co2a=η (elt 3053063640095687774) * t^2 + η (elt 1314248418356767815) * t^4 + η (elt 2372000604058918788) * t^8 + η (elt 14763879158504027532) * t^16 + η (elt 4236443414047586653) * t^32 + η (elt 16804978881890929716) * t^64 /\
  val η [u0,u1,u2,u3,u4,u5] co2b=η (elt 3360749106400730539) * t^1 + η (elt 17454308246183444865) * t^2 + η (elt 4243855848778791098) * t^4 + η (elt 7243725846842888620) * t^8 + η (elt 15462900270629190512) * t^16 + η (elt 11749787651610785091) * t^32 :=by
  obtain ⟨h0a,h1a,h2a,h3a,h4a,h5a,h6a,h7a,h8a,h9a,h10a⟩:=hyp
  constructor
- ·have eq:val η [u0,u1,u2,u3,u4,u5] co2a=val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) [(elt 3109599955593489703),(elt 7011406664341125028),(elt 15219738535592854688),(elt 14950340128272207627),(elt 914855284751135605),(elt 599659921737175689),0,0,0,0,0,0,0,0,0,0,0,0]:=by
+ .have eq:val η [u0,u1,u2,u3,u4,u5] co2a=val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) [(elt 3109599955593489703),(elt 7011406664341125028),(elt 15219738535592854688),(elt 14950340128272207627),(elt 914855284751135605),(elt 599659921737175689),0,0,0,0,0,0,0,0,0,0,0,0]:=by
    simp only [co2a,val,packet,map_zero,zero_mul,zero_add,add_zero]
   rw[eq,show [(elt 3109599955593489703),(elt 7011406664341125028),(elt 15219738535592854688),(elt 14950340128272207627),(elt 914855284751135605),(elt 599659921737175689),0,0,0,0,0,0,0,0,0,0,0,0]=(plus (plus (plus (plus (plus (plus (sc (elt 3053063640095687774) rho1) (sc (elt 1314248418356767815) rho2)) (sc (elt 2372000604058918788) rho3)) (sc (elt 14763879158504027532) rho4)) (sc (elt 4236443414047586653) rho5)) (sc (elt 16804978881890929716) rho6)) (plus (plus (plus (plus (plus (plus (plus (plus (plus (plus (sc (elt 9202716879965213333) uuF) (sc (elt 17104203855852416410) uvM)) (sc (elt 13311749726274517662) uvN)) (sc (elt 10236444612557379575) uvO)) (sc (elt 14506703165591723620) uvP)) (sc (elt 12228096947533371836) uvQ)) (sc (elt 5477793817296184044) uvR)) (sc (elt 12275481270974674538) uvS)) (sc (elt 11512186280301778329) uvT)) (sc (elt 8599276414682427604) uvU)) (sc (elt 3479561308078689958) uvL))) by decide +kernel]
   simp only [vplus,vsc,map_one,one_mul,pt0,pt1,pt2,pt3,pt4,pt5,pt6,mul_zero,add_zero,h0a,h1a,h2a,h3a,h4a,h5a,h6a,h7a,h8a,h9a,h10a]
- ·have eq:val η [u0,u1,u2,u3,u4,u5] co2b=val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) [(elt 13982659535537428309),0,(elt 11069887474970751877),0,1,0,0,0,0,0,0,0,0,0,0,0,0,0]:=by
+ .have eq:val η [u0,u1,u2,u3,u4,u5] co2b=val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) [(elt 13982659535537428309),0,(elt 11069887474970751877),0,1,0,0,0,0,0,0,0,0,0,0,0,0,0]:=by
    simp only [co2b,val,packet,map_zero,zero_mul,zero_add,add_zero]
   rw[eq,show [(elt 13982659535537428309),0,(elt 11069887474970751877),0,1,0,0,0,0,0,0,0,0,0,0,0,0,0]=(plus (plus (plus (plus (plus (plus (sc (elt 3360749106400730539) rho0) (sc (elt 17454308246183444865) rho1)) (sc (elt 4243855848778791098) rho2)) (sc (elt 7243725846842888620) rho3)) (sc (elt 15462900270629190512) rho4)) (sc (elt 11749787651610785091) rho5)) (plus (plus (plus (plus (plus (plus (plus (plus (plus (plus (sc (elt 99715508338565464) uuF) (sc (elt 1243054574235099879) uvM)) (sc (elt 2100054309163015511) uvN)) (sc (elt 11610107549532224317) uvO)) (sc (elt 970014201087999887) uvP)) (sc (elt 1383144547198131233) uvQ)) (sc (elt 4292563323449412212) uvR)) (sc (elt 15905051302482752911) uvS)) (sc (elt 10781493082751867834) uvT)) (sc (elt 9525528967055314011) uvU)) (sc (elt 6747729279127650953) uvL))) by decide +kernel]
   simp only [vplus,vsc,map_one,one_mul,pt0,pt1,pt2,pt3,pt4,pt5,pt6,mul_zero,add_zero,h0a,h1a,h2a,h3a,h4a,h5a,h6a,h7a,h8a,h9a,h10a]
@@ -825,20 +802,18 @@ theorem row2x2 (u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5:F) (hyp:Good η u0 u1 u2 u3 
  (pt4:val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho4=t^16)
  (pt5:val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho5=t^32)
  (pt6:val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) rho6=t^64) :
- val η [v0,v1,v2,v3,v4,v5] co2c=η (elt 17720990660485982696) * t^1 + η (elt 11570343303490332048) * t^2 + η (elt 17377301875554643781) * t^4 + η (elt 7538167738805613589) * t^8 + η (elt 12423798886755200443) * t^16 + η (elt 14178586496234221735) * t^32 ∧
+ val η [v0,v1,v2,v3,v4,v5] co2c=η (elt 17720990660485982696) * t^1 + η (elt 11570343303490332048) * t^2 + η (elt 17377301875554643781) * t^4 + η (elt 7538167738805613589) * t^8 + η (elt 12423798886755200443) * t^16 + η (elt 14178586496234221735) * t^32 /\
  val η [v0,v1,v2,v3,v4,v5] co2d=η (elt 3366945055136538059) * t^1 + η (elt 6030981772086262513) * t^2 + η (elt 11230341396706881039) * t^4 + η (elt 1653334771135207974) * t^8 + η (elt 8135010523775199522) * t^16 + η (elt 12700747341175601586) * t^32 :=by
  obtain ⟨h0a,h1a,h2a,h3a,h4a,h5a,h6a,h7a,h8a,h9a,h10a⟩:=hyp
  constructor
- ·have eq:val η [v0,v1,v2,v3,v4,v5] co2c=val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) [0,0,0,0,0,0,(elt 4155461386813778849),(elt 3068493628104331335),(elt 15798902793181987177),(elt 9954365696327918017),(elt 6272417608129727008),(elt 1512492364410166925),0,0,0,0,0,0]:=by
+ .have eq:val η [v0,v1,v2,v3,v4,v5] co2c=val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) [0,0,0,0,0,0,(elt 4155461386813778849),(elt 3068493628104331335),(elt 15798902793181987177),(elt 9954365696327918017),(elt 6272417608129727008),(elt 1512492364410166925),0,0,0,0,0,0]:=by
    simp only [co2c,val,packet,map_zero,zero_mul,zero_add,add_zero]
   rw[eq,show [0,0,0,0,0,0,(elt 4155461386813778849),(elt 3068493628104331335),(elt 15798902793181987177),(elt 9954365696327918017),(elt 6272417608129727008),(elt 1512492364410166925),0,0,0,0,0,0]=(plus (plus (plus (plus (plus (sc (elt 17720990660485982696) rho0) (sc (elt 11570343303490332048) rho1)) (sc (elt 17377301875554643781) rho2)) (sc (elt 7538167738805613589) rho3)) (sc (elt 12423798886755200443) rho4)) (sc (elt 14178586496234221735) rho5)) by decide +kernel]
   simp only [vplus,vsc,map_one,one_mul,pt0,pt1,pt2,pt3,pt4,pt5,pt6,mul_zero,add_zero,h0a,h1a,h2a,h3a,h4a,h5a,h6a,h7a,h8a,h9a,h10a]
- ·have eq:val η [v0,v1,v2,v3,v4,v5] co2d=val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) [0,0,0,0,0,0,(elt 14733858202487096261),0,(elt 3091927996031911391),0,1,0,0,0,0,0,0,0]:=by
+ .have eq:val η [v0,v1,v2,v3,v4,v5] co2d=val η (packet u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5) [0,0,0,0,0,0,(elt 14733858202487096261),0,(elt 3091927996031911391),0,1,0,0,0,0,0,0,0]:=by
    simp only [co2d,val,packet,map_zero,zero_mul,zero_add,add_zero]
   rw[eq,show [0,0,0,0,0,0,(elt 14733858202487096261),0,(elt 3091927996031911391),0,1,0,0,0,0,0,0,0]=(plus (plus (plus (plus (plus (sc (elt 3366945055136538059) rho0) (sc (elt 6030981772086262513) rho1)) (sc (elt 11230341396706881039) rho2)) (sc (elt 1653334771135207974) rho3)) (sc (elt 8135010523775199522) rho4)) (sc (elt 12700747341175601586) rho5)) by decide +kernel]
   simp only [vplus,vsc,map_one,one_mul,pt0,pt1,pt2,pt3,pt4,pt5,pt6,mul_zero,add_zero,h0a,h1a,h2a,h3a,h4a,h5a,h6a,h7a,h8a,h9a,h10a]
-
-
 private theorem move (u v:List F) (d:F) (dn:d≠0)
  (ht:v=(u.map (·^(2^5))).map (d*·)) (a b c e:V)
  (ca:c=a.map (fun x=>fpow x 5))
@@ -859,32 +834,32 @@ private theorem uDjT (u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5:F) (hyp:Good η u0 u1 
  obtain ⟨ra,rb⟩:=row0x0 η u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5 hyp t pt0 pt1 pt2 pt3 pt4 pt5 pt6
  obtain ⟨rc,rd⟩:=row0x2 η u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5 hyp t pt0 pt1 pt2 pt3 pt4 pt5 pt6
  have c1x0:η (elt 5440715426202138109) ^ 2=η (elt 17862841872653564134):=by
-  rw[←map_pow,show (elt 5440715426202138109)^2=(elt 17862841872653564134) by decide +kernel]
+  rw[<-map_pow,show (elt 5440715426202138109)^2=(elt 17862841872653564134) by decide +kernel]
  have c1x1:η (elt 15563366204686781378) ^ 2=η (elt 4288909125364108777):=by
-  rw[←map_pow,show (elt 15563366204686781378)^2=(elt 4288909125364108777) by decide +kernel]
+  rw[<-map_pow,show (elt 15563366204686781378)^2=(elt 4288909125364108777) by decide +kernel]
  have c1x2:η (elt 12207270269473631769) ^ 2=η (elt 12365721870582263159):=by
-  rw[←map_pow,show (elt 12207270269473631769)^2=(elt 12365721870582263159) by decide +kernel]
+  rw[<-map_pow,show (elt 12207270269473631769)^2=(elt 12365721870582263159) by decide +kernel]
  have c1x3:η (elt 17199585918816984972) ^ 2=η (elt 1967759720234414497):=by
-  rw[←map_pow,show (elt 17199585918816984972)^2=(elt 1967759720234414497) by decide +kernel]
+  rw[<-map_pow,show (elt 17199585918816984972)^2=(elt 1967759720234414497) by decide +kernel]
  have c1x4:η (elt 15020771927468612684) ^ 2=η (elt 7733123559250317409):=by
-  rw[←map_pow,show (elt 15020771927468612684)^2=(elt 7733123559250317409) by decide +kernel]
+  rw[<-map_pow,show (elt 15020771927468612684)^2=(elt 7733123559250317409) by decide +kernel]
  have c1x5:η (elt 2582528822077213527) ^ 2=η (elt 4063491027065151698):=by
-  rw[←map_pow,show (elt 2582528822077213527)^2=(elt 4063491027065151698) by decide +kernel]
+  rw[<-map_pow,show (elt 2582528822077213527)^2=(elt 4063491027065151698) by decide +kernel]
  have c3x0:η (elt 13858694825405551763) ^ 2=η (elt 7211945691089567988):=by
-  rw[←map_pow,show (elt 13858694825405551763)^2=(elt 7211945691089567988) by decide +kernel]
+  rw[<-map_pow,show (elt 13858694825405551763)^2=(elt 7211945691089567988) by decide +kernel]
  have c3x1:η (elt 497416311033950139) ^ 2=η (elt 5803830977918633282):=by
-  rw[←map_pow,show (elt 497416311033950139)^2=(elt 5803830977918633282) by decide +kernel]
+  rw[<-map_pow,show (elt 497416311033950139)^2=(elt 5803830977918633282) by decide +kernel]
  have c3x2:η (elt 14284030374281249616) ^ 2=η (elt 8203629871828112941):=by
-  rw[←map_pow,show (elt 14284030374281249616)^2=(elt 8203629871828112941) by decide +kernel]
+  rw[<-map_pow,show (elt 14284030374281249616)^2=(elt 8203629871828112941) by decide +kernel]
  have c3x3:η (elt 12704800321038169458) ^ 2=η (elt 12849031779363311598):=by
-  rw[←map_pow,show (elt 12704800321038169458)^2=(elt 12849031779363311598) by decide +kernel]
+  rw[<-map_pow,show (elt 12704800321038169458)^2=(elt 12849031779363311598) by decide +kernel]
  have c3x4:η (elt 10119495155490707762) ^ 2=η (elt 9759523957303047410):=by
-  rw[←map_pow,show (elt 10119495155490707762)^2=(elt 9759523957303047410) by decide +kernel]
+  rw[<-map_pow,show (elt 10119495155490707762)^2=(elt 9759523957303047410) by decide +kernel]
  have c3x5:η (elt 18119018121933888945) ^ 2=η (elt 4946784321815594231):=by
-  rw[←map_pow,show (elt 18119018121933888945)^2=(elt 4946784321815594231) by decide +kernel]
+  rw[<-map_pow,show (elt 18119018121933888945)^2=(elt 4946784321815594231) by decide +kernel]
  have r:val η [u0,u1,u2,u3,u4,u5] co0a=(val η [u0,u1,u2,u3,u4,u5] co0b)^2:=by
   rw[ra,rb]
-  simp only [add2,mul_pow,c1x0,c1x1,c1x2,c1x3,c1x4,c1x5,c3x0,c3x1,c3x2,c3x3,c3x4,c3x5,←pow_mul]
+  simp only [add2,mul_pow,c1x0,c1x1,c1x2,c1x3,c1x4,c1x5,c3x0,c3x1,c3x2,c3x3,c3x4,c3x5,<-pow_mul]
  have z:=move η [u0,u1,u2,u3,u4,u5] [v0,v1,v2,v3,v4,v5] d dn ht co0a co0b co0c co0d tr0x2 tr0x3 r
  have e:ev η t f0=val η [v0,v1,v2,v3,v4,v5] co0c:=by
   rw[rc]
@@ -906,32 +881,32 @@ private theorem uDjU (u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5:F) (hyp:Good η u0 u1 
  obtain ⟨ra,rb⟩:=row1x0 η u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5 hyp t pt0 pt1 pt2 pt3 pt4 pt5 pt6
  obtain ⟨rc,rd⟩:=row1x2 η u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5 hyp t pt0 pt1 pt2 pt3 pt4 pt5 pt6
  have c1x0:η (elt 13858694825405551763) ^ 2=η (elt 7211945691089567988):=by
-  rw[←map_pow,show (elt 13858694825405551763)^2=(elt 7211945691089567988) by decide +kernel]
+  rw[<-map_pow,show (elt 13858694825405551763)^2=(elt 7211945691089567988) by decide +kernel]
  have c1x1:η (elt 1580626938823191087) ^ 2=η (elt 6550571702381997858):=by
-  rw[←map_pow,show (elt 1580626938823191087)^2=(elt 6550571702381997858) by decide +kernel]
+  rw[<-map_pow,show (elt 1580626938823191087)^2=(elt 6550571702381997858) by decide +kernel]
  have c1x2:η (elt 8476877160535373227) ^ 2=η (elt 15256433437536036917):=by
-  rw[←map_pow,show (elt 8476877160535373227)^2=(elt 15256433437536036917) by decide +kernel]
+  rw[<-map_pow,show (elt 8476877160535373227)^2=(elt 15256433437536036917) by decide +kernel]
  have c1x3:η (elt 17068975718320925102) ^ 2=η (elt 1977938244168992162):=by
-  rw[←map_pow,show (elt 17068975718320925102)^2=(elt 1977938244168992162) by decide +kernel]
+  rw[<-map_pow,show (elt 17068975718320925102)^2=(elt 1977938244168992162) by decide +kernel]
  have c1x4:η (elt 17352052258883523340) ^ 2=η (elt 221563736966880721):=by
-  rw[←map_pow,show (elt 17352052258883523340)^2=(elt 221563736966880721) by decide +kernel]
+  rw[<-map_pow,show (elt 17352052258883523340)^2=(elt 221563736966880721) by decide +kernel]
  have c1x5:η (elt 3522638084877865273) ^ 2=η (elt 3694649525256302129):=by
-  rw[←map_pow,show (elt 3522638084877865273)^2=(elt 3694649525256302129) by decide +kernel]
+  rw[<-map_pow,show (elt 3522638084877865273)^2=(elt 3694649525256302129) by decide +kernel]
  have c3x0:η (elt 13186427727833191261) ^ 2=η (elt 12072551105979579596):=by
-  rw[←map_pow,show (elt 13186427727833191261)^2=(elt 12072551105979579596) by decide +kernel]
+  rw[<-map_pow,show (elt 13186427727833191261)^2=(elt 12072551105979579596) by decide +kernel]
  have c3x1:η (elt 11284867582233899) ^ 2=η (elt 6144365393244898713):=by
-  rw[←map_pow,show (elt 11284867582233899)^2=(elt 6144365393244898713) by decide +kernel]
+  rw[<-map_pow,show (elt 11284867582233899)^2=(elt 6144365393244898713) by decide +kernel]
  have c3x2:η (elt 10725364696194782895) ^ 2=η (elt 11435317647161026660):=by
-  rw[←map_pow,show (elt 10725364696194782895)^2=(elt 11435317647161026660) by decide +kernel]
+  rw[<-map_pow,show (elt 10725364696194782895)^2=(elt 11435317647161026660) by decide +kernel]
  have c3x3:η (elt 4557059600692072115) ^ 2=η (elt 2689264894292361730):=by
-  rw[←map_pow,show (elt 4557059600692072115)^2=(elt 2689264894292361730) by decide +kernel]
+  rw[<-map_pow,show (elt 4557059600692072115)^2=(elt 2689264894292361730) by decide +kernel]
  have c3x4:η (elt 11563352707917389729) ^ 2=η (elt 18164306818024949232):=by
-  rw[←map_pow,show (elt 11563352707917389729)^2=(elt 18164306818024949232) by decide +kernel]
+  rw[<-map_pow,show (elt 11563352707917389729)^2=(elt 18164306818024949232) by decide +kernel]
  have c3x5:η (elt 12614037516161172314) ^ 2=η (elt 18307979436890564549):=by
-  rw[←map_pow,show (elt 12614037516161172314)^2=(elt 18307979436890564549) by decide +kernel]
+  rw[<-map_pow,show (elt 12614037516161172314)^2=(elt 18307979436890564549) by decide +kernel]
  have r:val η [u0,u1,u2,u3,u4,u5] co1a=(val η [u0,u1,u2,u3,u4,u5] co1b)^2:=by
   rw[ra,rb]
-  simp only [add2,mul_pow,c1x0,c1x1,c1x2,c1x3,c1x4,c1x5,c3x0,c3x1,c3x2,c3x3,c3x4,c3x5,←pow_mul]
+  simp only [add2,mul_pow,c1x0,c1x1,c1x2,c1x3,c1x4,c1x5,c3x0,c3x1,c3x2,c3x3,c3x4,c3x5,<-pow_mul]
  have z:=move η [u0,u1,u2,u3,u4,u5] [v0,v1,v2,v3,v4,v5] d dn ht co1a co1b co1c co1d tr1x2 tr1x3 r
  have e:ev η t f1=val η [v0,v1,v2,v3,v4,v5] co1c:=by
   rw[rc]
@@ -953,32 +928,32 @@ private theorem uDjV (u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5:F) (hyp:Good η u0 u1 
  obtain ⟨ra,rb⟩:=row2x0 η u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5 hyp t pt0 pt1 pt2 pt3 pt4 pt5 pt6
  obtain ⟨rc,rd⟩:=row2x2 η u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5 hyp t pt0 pt1 pt2 pt3 pt4 pt5 pt6
  have c1x0:η (elt 3360749106400730539) ^ 2=η (elt 3053063640095687774):=by
-  rw[←map_pow,show (elt 3360749106400730539)^2=(elt 3053063640095687774) by decide +kernel]
+  rw[<-map_pow,show (elt 3360749106400730539)^2=(elt 3053063640095687774) by decide +kernel]
  have c1x1:η (elt 17454308246183444865) ^ 2=η (elt 1314248418356767815):=by
-  rw[←map_pow,show (elt 17454308246183444865)^2=(elt 1314248418356767815) by decide +kernel]
+  rw[<-map_pow,show (elt 17454308246183444865)^2=(elt 1314248418356767815) by decide +kernel]
  have c1x2:η (elt 4243855848778791098) ^ 2=η (elt 2372000604058918788):=by
-  rw[←map_pow,show (elt 4243855848778791098)^2=(elt 2372000604058918788) by decide +kernel]
+  rw[<-map_pow,show (elt 4243855848778791098)^2=(elt 2372000604058918788) by decide +kernel]
  have c1x3:η (elt 7243725846842888620) ^ 2=η (elt 14763879158504027532):=by
-  rw[←map_pow,show (elt 7243725846842888620)^2=(elt 14763879158504027532) by decide +kernel]
+  rw[<-map_pow,show (elt 7243725846842888620)^2=(elt 14763879158504027532) by decide +kernel]
  have c1x4:η (elt 15462900270629190512) ^ 2=η (elt 4236443414047586653):=by
-  rw[←map_pow,show (elt 15462900270629190512)^2=(elt 4236443414047586653) by decide +kernel]
+  rw[<-map_pow,show (elt 15462900270629190512)^2=(elt 4236443414047586653) by decide +kernel]
  have c1x5:η (elt 11749787651610785091) ^ 2=η (elt 16804978881890929716):=by
-  rw[←map_pow,show (elt 11749787651610785091)^2=(elt 16804978881890929716) by decide +kernel]
+  rw[<-map_pow,show (elt 11749787651610785091)^2=(elt 16804978881890929716) by decide +kernel]
  have c3x0:η (elt 3366945055136538059) ^ 2=η (elt 8794392735520646981):=by
-  rw[←map_pow,show (elt 3366945055136538059)^2=(elt 8794392735520646981) by decide +kernel]
+  rw[<-map_pow,show (elt 3366945055136538059)^2=(elt 8794392735520646981) by decide +kernel]
  have c3x1:η (elt 6030981772086262513) ^ 2=η (elt 18023888643056751581):=by
-  rw[←map_pow,show (elt 6030981772086262513)^2=(elt 18023888643056751581) by decide +kernel]
+  rw[<-map_pow,show (elt 6030981772086262513)^2=(elt 18023888643056751581) by decide +kernel]
  have c3x2:η (elt 11230341396706881039) ^ 2=η (elt 10156018108864921608):=by
-  rw[←map_pow,show (elt 11230341396706881039)^2=(elt 10156018108864921608) by decide +kernel]
+  rw[<-map_pow,show (elt 11230341396706881039)^2=(elt 10156018108864921608) by decide +kernel]
  have c3x3:η (elt 1653334771135207974) ^ 2=η (elt 5754217259387286216):=by
-  rw[←map_pow,show (elt 1653334771135207974)^2=(elt 5754217259387286216) by decide +kernel]
+  rw[<-map_pow,show (elt 1653334771135207974)^2=(elt 5754217259387286216) by decide +kernel]
  have c3x4:η (elt 8135010523775199522) ^ 2=η (elt 15205940146705139167):=by
-  rw[←map_pow,show (elt 8135010523775199522)^2=(elt 15205940146705139167) by decide +kernel]
+  rw[<-map_pow,show (elt 8135010523775199522)^2=(elt 15205940146705139167) by decide +kernel]
  have c3x5:η (elt 12700747341175601586) ^ 2=η (elt 11966592422606839794):=by
-  rw[←map_pow,show (elt 12700747341175601586)^2=(elt 11966592422606839794) by decide +kernel]
+  rw[<-map_pow,show (elt 12700747341175601586)^2=(elt 11966592422606839794) by decide +kernel]
  have r:val η [u0,u1,u2,u3,u4,u5] co2a=(val η [u0,u1,u2,u3,u4,u5] co2b)^2:=by
   rw[ra,rb]
-  simp only [add2,mul_pow,c1x0,c1x1,c1x2,c1x3,c1x4,c1x5,c3x0,c3x1,c3x2,c3x3,c3x4,c3x5,←pow_mul]
+  simp only [add2,mul_pow,c1x0,c1x1,c1x2,c1x3,c1x4,c1x5,c3x0,c3x1,c3x2,c3x3,c3x4,c3x5,<-pow_mul]
  have z:=move η [u0,u1,u2,u3,u4,u5] [v0,v1,v2,v3,v4,v5] d dn ht co2a co2b co2c co2d tr2x2 tr2x3 r
  have e:ev η t f2=val η [v0,v1,v2,v3,v4,v5] co2c:=by
   rw[rc]
@@ -989,9 +964,6 @@ private theorem uDjV (u0 u1 u2 u3 u4 u5 v0 v1 v2 v3 v4 v5:F) (hyp:Good η u0 u1 
   simp only [g2,ev,map_zero,zero_add,mul_zero,add_zero,add2,mul_pow,c1x0,c1x1,c1x2,c1x3,c1x4,c1x5,c3x0,c3x1,c3x2,c3x3,c3x4,c3x5]
   ring
  rw[e,g,z]
-
-/-- A right factor of degree below 65536 would force the two polynomial
-    minors to vanish at a nonzero normalised parameter. -/
 theorem uCbS (U:F[X]) (x y:F)
  (eq:linear η row21=U+C x*U^32+C y*U^64) (bound:U.natDegree<65536):False:=by
  obtain ⟨u0,u1,u2,u3,u4,u5,v0,v1,v2,v3,v4,v5,d,un,dn,hyp,ht⟩:=norm73 η U x y eq bound
