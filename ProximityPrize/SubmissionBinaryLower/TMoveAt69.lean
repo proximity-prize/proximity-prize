@@ -303,7 +303,8 @@ private theorem meter75 {kind : TerminalSiteKind} {s : TerminalPointNumbers} {ca
     (rare : Rare75 kind s cash)
     (ki : 2 ≤ s.determinantRoot) (zr : 2*s.terminalDenominator+s.finalSource = 0)
     (zw : s.secondNumerator-s.firstDirection = 0) (zg : s.secondNumerator = 0)
-    (zi : kind.lowAllowance = 0) (zv : kind.threeCredit = 0) : 4 ≤ cash := by
+    (zi : kind.lowAllowance = 0) (zv : kind.threeCredit = 0) :
+    max 4 (20*s.determinantRoot-43) ≤ cash := by
  have st : 0 ≤ kind.isNode ∧ kind.isNode ≤ 1 := by cases kind <;> decide
  have zz : 0 ≤ s.leading ∧ 0 ≤ s.middle ∧ s.leading + s.middle ≤ 1 ∧ s.firstCoefficient = 0 ∧
      s.crossPolynomial = 0 ∧ s.finalSource = 0 ∧ s.terminalDenominator = 0 := by
@@ -335,6 +336,10 @@ private theorem meter75 {kind : TerminalSiteKind} {s : TerminalPointNumbers} {ca
   clear * - wq st zz zg zw
   omega
  have b := (hit _ lm (by clear * - st zi zv; omega)).1
+ have strong:20*s.determinantRoot-43≤cash:=by
+  clear * - b st zi zv zz zw
+  split_ifs at b <;> omega
+ apply max_le _ strong
  by_cases ok : kind.isNode=1 ∧ s.leading=1 ∧ s.determinantRoot=2
  ·obtain ⟨hn,ha,hk⟩:=ok
   apply rare hn zi zv (by omega) ha hk zw (by omega)
@@ -349,7 +354,7 @@ def Good75 (a:ueU) (p:ℤ) (j l:ℕ) : Prop :=
   (g=0 → (i=1 ∨ v=1) → e=0) →
   (g=0 → r=1 → w=1 → k≤1) →
   ∀ cash:ℤ, 0≤cash → 8*k-4*w-34-31*i≤cash →
-  (2≤k → r=0 → w=0 → g=0 → i=0 → v=0 → 4≤cash) →
+  (2≤k → r=0 → w=0 → g=0 → i=0 → v=0 → max 4 (20*k-43)≤cash) →
   0≤a.value k r e w g i v ((2:ℤ)^l*D)+p*cash
 end ueU
 
@@ -358,6 +363,9 @@ theorem uDLp75 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j l:ℕ} (q:ueU
   {cash:ℤ} (pos:0≤cash)
   (floor:8*(s.determinantRoot-2*db-dp)-4*(s.secondNumerator-s.firstDirection+db)-34-31*kind.lowAllowance≤cash)
   (credit:db=0 → dp=0 → uct.Meter kind s cash ∧ Rare75 kind s cash)
+  (poleCredit:db=0 → 0<dp →
+    40*(s.determinantRoot-dp)-20*(s.secondNumerator-s.firstDirection)+
+      5*s.leading+5*s.finalSource-4*dp-28-7*kind.lowAllowance≤cash)
   (fj:l+3≤j) (ft:Frame j l kind.lowAllowance b kind.threeCredit s.determinantRoot
     (2*s.terminalDenominator+s.finalSource) s.finalSource (s.secondNumerator-s.firstDirection)
     s.secondNumerator s.leading s.secondDenominator u n D)
@@ -411,12 +419,67 @@ theorem uDLp75 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j l:ℕ} (q:ueU
    omega)
  have adj:0≤dt-dt%2:=by have :=raw.pos;omega
  have dtp:=raw.pos
- have h:=cost fr ns sh (cash+2*(2*dt)+4*(dt-dt%2)) (by omega) (by clear * - floor dtp; omega) (by intros; clear * - pos adj dtp; omega)
+ have bonus (hk:2≤s.determinantRoot-2*dt)
+    (_hr:2*s.terminalDenominator+s.finalSource-3*dt+dt%2=0)
+    (hw:s.secondNumerator-s.firstDirection-dt+dt%2=0)
+    (_hg:s.secondNumerator=0) (hi:kind.lowAllowance=0) (_hv:(0:ℤ)=0) :
+    max 4 (20*(s.determinantRoot-2*dt)-43)≤cash+2*(2*dt)+4*(dt-dt%2):=by
+  have pc:=poleCredit rfl (by clear * - dtp; omega)
+  have lead:=raw.a
+  have source:=pr.second_source_simple
+  apply max_le <;> clear * - pc lead source hk hw hi dtp <;> omega
+ have h:=cost fr ns sh (cash+2*(2*dt)+4*(dt-dt%2))
+   (by omega) (by clear * - floor dtp; omega) bonus
  have extra:=mul_nonneg (sub_nonneg.mpr hp) adj
  rw[raw.three]
  unfold ueU.value at h ⊢
  unfold ueU.due
  linear_combination h+extra
+set_option maxHeartbeats 500000 in
+private theorem poleCredit76 (data:A.TerminalData B r) (input:NativeInputs A r)
+    (cut pole:K[X]) (x:L) {kind:TerminalSiteKind} {m:ℤ}
+    (site:TerminalSiteAt D x kind)
+    (pr:TerminalPointRows kind (data.pointNumbers x m))
+    (hc:ord x (ext (planeMap cut))=0) (hp:0<ord x (ext (planeMap pole))) :
+    let n:=data.pointNumbers x m
+    let dp:=ord x (ext (planeMap pole))
+    40*(n.determinantRoot-dp)-20*(n.secondNumerator-n.firstDirection)+
+      5*n.leading+5*n.finalSource-4*dp-28-7*kind.lowAllowance≤(uhB D cut pole x:ℤ):=by
+ let n:=data.pointNumbers x m
+ let Rn:=(D.ResY.map (algebraMap K L)).rootMultiplicity x
+ let dp:=(pole.map (algebraMap K L)).rootMultiplicity x
+ rw[ucj] at hc hp
+ have cutZero:(cut.map (algebraMap K L)).rootMultiplicity x=0:=by exact_mod_cast hc
+ have polePos:0<dp:=by exact_mod_cast hp
+ have mult:(Rn:ℤ)=11*kind.isNode+8*n.determinantRoot-
+      4*(n.secondNumerator-n.firstDirection)+n.leading+n.finalSource:=by
+  have ro:=data.resultant_order input.p2 input.q2 input.r2 x
+  have node:=site.site_values.1
+  have shift:n.resultantDirection=n.determinant+n.firstDirection-n.secondNumerator:=pr.S_eq
+  have det:n.determinant=2*n.determinantRoot:=pr.det_eq
+  rw[node,ucj] at ro
+  change (Rn:ℤ)=11*kind.isNode+n.leading+n.finalSource+4*n.resultantDirection at ro
+  rw[shift,det] at ro
+  linarith only[ro]
+ have inon:0≤kind.lowAllowance:=by cases kind <;> decide
+ have nodeNon:0≤kind.isNode:=by cases kind <;> decide
+ have pay:(u02 Rn 0 dp kind.lowAllowance.toNat:ℤ)≤(uhB D cut pole x:ℤ):=by
+  apply Int.ofNat_le.mpr
+  unfold uhB
+  rw[cutZero,site.site_values.2.1]
+  have nonzero:(pole.map (algebraMap K L)).rootMultiplicity x≠0:=polePos.ne'
+  rw[if_neg (fun h => nonzero h.2.1)]
+  exact le_trans (le_max_left _ _) (le_max_right _ _)
+ have cashFloor:5*(Rn:ℤ)-44*(dp:ℤ)-28-7*kind.lowAllowance≤
+     (u02 Rn 0 dp kind.lowAllowance.toNat:ℤ):=by
+  unfold u02
+  rw[if_neg polePos.ne']
+  have cap:=min_le_right (14*dp) 28
+  omega
+ dsimp only
+ rw[ucj]
+ linarith only[mult,pay,cashFloor,nodeNon]
+
 set_option maxHeartbeats 600000 in
 theorem urc75 (data:A.TerminalData B r) (input:NativeInputs A r)
     (cut pole T₀:K[X]) (hs:um0 data cut pole T₀)
@@ -448,7 +511,8 @@ theorem urc75 (data:A.TerminalData B r) (input:NativeInputs A r)
    constructor
    ·exact uct.income data input.bn input.qn input.p2 input.q2 input.r2 cut pole site pr
      (by exact_mod_cast hc) (by exact_mod_cast ht)
-   ·exact rare75 data input cut pole site pr (by exact_mod_cast hc) (by exact_mod_cast ht)) hj
+   ·exact rare75 data input cut pole site pr (by exact_mod_cast hc) (by exact_mod_cast ht))
+  (poleCredit76 data input cut pole x site pr) hj
   ft node sh (uAVk data x df hf pr)
  dsimp only[NativeAlphaData.TerminalData.pointNumbers] at val
  exact val

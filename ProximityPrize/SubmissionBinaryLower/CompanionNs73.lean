@@ -2,6 +2,7 @@ import ProximityPrize.SubmissionBinaryLower.TreePack85
 import ProximityPrize.SubmissionBinaryLower.Arrays85
 import ProximityPrize.SubmissionBinaryLower.Props85
 import ProximityPrize.SubmissionBinaryLower.CompanionNs72
+import ProximityPrize.SubmissionBinaryLower.ExtraLong74
 set_option Elab.async false
 set_option linter.all false
 open ProximityPrize.SubmissionBinaryLower.Ar85

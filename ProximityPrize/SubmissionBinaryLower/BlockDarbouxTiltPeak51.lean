@@ -1738,23 +1738,6 @@ def paid {M:Type} (k:ℕ) (Q:M→ FractionRing K[X]) :=
  ∃P T:K[X],P≠0∧T≠0∧∀u,∃G:K[X],G.natDegree<2*(k+T.natDegree) ∧
   T^2∣G∧φ G=φ P^2*Q u
 include N in
-theorem packetPair {k:ℕ} (kp:0< k) (y z:E)
-  (dy:V(y) f=V(y) h*d.d1 y) (ny:V(y) h≠0) (dz:d.d1 z=0)
-  (A B:M→ₗ[K] BiPoly K) (da:∀u,D51 h f (A u)=0) (db:∀u,D51 h f (B u)=0)
-  (pay:paid k (fun u=>V(y) (A u)+V(y) (B u)*z)) :
-  ∃ q:Packet K M k,∀u,q.pull u=0→ V(y) (A u)+V(y) (B u)*z=0:=by
- obtain ⟨P,T,pn,tn,cap⟩:=pay
- refine packetValue N kp (fun u=>V(y) (A u)+V(y) (B u)*z) ?_ ?_ ?_ P T pn tn cap
- ·intro a b
-  simp only[map_add,add_mul];ring
- ·intro a u
-  simp only[map_smul,mulScalar,map_mul,evC];ring
- ·intro u
-  have e (U:BiPoly K) (en:D51 h f U=0):d.d1 (V(y) U)=0:=by
-   apply mul_left_cancel₀ ny
-   rw[←evD N y dy,en,map_zero,mul_zero]
-  rw[map_add,d.m1,e _ (da u),e _ (db u),dz,zero_mul,mul_zero,add_zero,add_zero]
-include N in
 theorem packetSingle {k:ℕ} (kp:0< k) (y:E)
   (dy:V(y) f=V(y) h*d.d1 y) (ny:V(y) h≠0)
   (A:M→ₗ[K] BiPoly K) (da:∀u,D51 h f (A u)=0)
@@ -2360,6 +2343,16 @@ def turn (r μ:K[X]) (n w:ℕ):BiPoly K→ₗ[K] BiPoly K where
   intro a A
   rw[RingHom.id_apply,mulScalar,mulScalar,Finset.mul_sum]
   simp only[coeff_C_mul,map_mul,mul_assoc]
+omit [CharP K 2] in
+private theorem eval₂_turn {E':Type*} [CommRing E'] (f:K[X]→+*E') (y:E')
+    (r μ:K[X]) (n w:ℕ) (A:BiPoly K):
+    eval₂RingHom f y (turn r μ n w A) =
+    ∑ l∈Finset.range (n+1), f (A.coeff (2*l)) * (f r)^(2*(w-l)) * (y + f μ)^(2*l) := by
+  change eval₂RingHom f y (∑ l∈Finset.range (n+1), C (A.coeff (2*l)) * C (r^(2*(w-l))) * (X + C μ)^(2*l)) = _
+  rw [map_sum]
+  refine Finset.sum_congr rfl fun l _ => ?_
+  rw [map_mul, map_mul, map_pow, map_pow, map_pow, map_add]
+  simp only [Polynomial.coe_eval₂RingHom, eval₂_C, eval₂_X]
 variable (r μ:K[X]) (n w:ℕ) (A:BiPoly K)
 omit [CharP K 2] in
 theorem turn_deg:(turn r μ n w A).natDegree≤2*n:=by
@@ -2387,9 +2380,14 @@ theorem turn_inj (rn:r≠0) (ad:A.natDegree≤2*n) (yd:A.derivative=0)
   (zero:turn r μ n w A=0):A=0:=by
  have zz:(∑ l∈ Finset.range (n+1),C (A.coeff (2*l)*r^(2*(w-l)))*X^(2*l))=0:=by
   have e:=congrArg (taylor μ) zero
-  simp only[turn,LinearMap.coe_mk,AddHom.coe_mk,map_sum,map_zero,taylor_mul,taylor_pow,
-   map_add,taylor_X,taylor_C,add_assoc,CharTwo.add_self_eq_zero,add_zero,←map_mul] at e
-  exact e
+  change taylor μ (∑ l∈Finset.range (n+1), C (A.coeff (2*l))*C (r^(2*(w-l)))*(X+C μ)^(2*l)) = taylor μ 0 at e
+  rw [map_sum, map_zero] at e
+  have e' : (∑ l∈Finset.range (n+1), C (A.coeff (2*l)*r^(2*(w-l)))*X^(2*l)) =
+      ∑ l∈Finset.range (n+1), taylor μ (C (A.coeff (2*l))*C (r^(2*(w-l)))*(X+C μ)^(2*l)) := by
+    refine Finset.sum_congr rfl fun l _ => ?_
+    rw [taylor_mul, taylor_mul, taylor_pow, map_add, taylor_X, taylor_C, taylor_C, taylor_C,
+      add_assoc, CharTwo.add_self_eq_zero, add_zero, ← map_mul]
+  exact e'.trans e
  apply Polynomial.ext
  intro i
  rw[coeff_zero]
@@ -2445,9 +2443,9 @@ def price (D ws R W n M j k L:ℕ) (A:BiPoly K):Prop:=
 include u in
 theorem Travel51.clear (n M j k L i:ℕ) (A:BiPoly K) (hi:i≤ j)
   {t:K[X]} (tb:t∣b)
-  (pd:∀l≤n,t^(2*(50-(n-l)))∣A.coeff (2*l))
+  (pd:∀l≤n,t^(2*(68-(n-l)))∣A.coeff (2*l))
   (pay:price D ws R W n M j k L A):
-  ∃ G:K[X],t^(2*50)∣G ∧
+  ∃ G:K[X],t^(2*68)∣G ∧
    φ G*(φ r)^(2*(M-6*i))=(φ b)^(2*(M-8*i))*V(y) (turn r μ n (M-6*j-2*k) A) *
     V(y) (R51 h f)^k*(uiC h f d y)^(j-i):=by
  let T:=fun l:ℕ=> A.coeff (2*l)*u.a^(2*l)*b^(2*(M-l-3*k-8*j))*u.e^k*u.g^(j-i)
@@ -2456,15 +2454,16 @@ theorem Travel51.clear (n M j k L i:ℕ) (A:BiPoly K) (hi:i≤ j)
   intro l hl
   have le:=Nat.le_of_lt_succ (Finset.mem_range.mp hl)
   have m:=pay.1
-  have o:2*50≤2*(50-(n-l))+2*(M-l-3*k-8*j):=by omega
+  have o:2*68≤2*(68-(n-l))+2*(M-l-3*k-8*j):=by omega
   apply (pow_dvd_pow t o).trans
   rw[pow_add]
   exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (mul_dvd_mul
    (dvd_mul_of_dvd_left (pd l le) _) (pow_dvd_pow_of_dvd tb _)) _) _
- ·simp only[map_sum,Finset.sum_mul,T,map_mul,map_pow,turn,LinearMap.coe_mk,AddHom.coe_mk,
-   Finset.mul_sum,map_add,evX,evC]
+ ·rw [map_sum, Finset.sum_mul, eval₂_turn, Finset.mul_sum, Finset.sum_mul, Finset.sum_mul]
   apply Finset.sum_congr rfl
   intro l hl
+  dsimp only [T]
+  rw [map_mul, map_mul, map_mul, map_mul, map_pow, map_pow, map_pow, map_pow]
   have m:=pay.1
   have le:=Nat.le_of_lt_succ (Finset.mem_range.mp hl)
   have rdot:2*(M-6*i)=2*l+4*k+12*(j-i)+2*(M-6*j-2*k-l):=by omega
@@ -2903,9 +2902,9 @@ local notation "V("y")" => eval₂RingHom φ y
 namespace Layout
 def Padded (q:Layout) (t:K[X]) (a:q.space K):Prop:=
  ∀(j:Fin 3) (k:Fin 2) (l:ℕ),l≤q.n j k→
-  t^(2*(50-(q.n j k-l)))∣(q.base j k a).coeff (2*l)
+  t^(2*(68-(q.n j k-l)))∣(q.base j k a).coeff (2*l)
 def Bounded (q:Layout) (r b t:K[X]) (i:ℕ) (v:E):Prop:=
- ∃G:K[X],t^(2*50)∣G ∧
+ ∃G:K[X],t^(2*68)∣G ∧
   φ G*φ r^(2*(q.M-24*i))=φ b^(2*(q.M-32*i))*v
 variable {q:Layout} {r b t:K[X]} {i:ℕ}
 omit [CharP K 2] in
@@ -2983,8 +2982,7 @@ variable (q:Layout) (p:L→ₗ[K]K) (r m:K[X]) (a:q.space L)
 variable (y z:FractionRing K[X]) (h f:BiPoly K)
 theorem across_pol (j:Fin 3) (k:Fin 2):
   Across p (ψ(σ y) (q.pol (μ r) (μ m) j k a)) (φ(y) (q.pol r m j k (q.projSpace p a))):=by
-  simp only[pol,LinearMap.comp_apply,turn,LinearMap.coe_mk,AddHom.coe_mk,
-   map_sum,map_mul,map_add,map_pow,evC,evX]
+  rw [pol, pol, LinearMap.comp_apply, LinearMap.comp_apply, eval₂_turn, eval₂_turn]
   apply Across.sum
   intro i hi
   have lt:i< q.n j k+1:=Finset.mem_range.mp hi

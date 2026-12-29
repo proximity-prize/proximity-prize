@@ -111,7 +111,7 @@ theorem uCcG (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0) (x:L):
  omega
 theorem G_degree (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0)
   (qn:q≠0) (q2:q^2=(D.gj 2*D.gj 1).derivative)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<525072):
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<527182):
   A.G.natDegree=524288+A.layer.den.natDegree:=by
  have on:rationalOdd (udN D)≠0:=by
   rw[A.layer.odd_eq]

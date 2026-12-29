@@ -628,15 +628,15 @@ theorem uAEt (w W s : ℕ) : exactCount w W s = udw w W s := by
   rfl
 
 def u2i (q B H : ℕ) : ℕ :=
- ((2*B-1)*H+q*1048576*B)*428325+
+ ((2*B-1)*H+q*1048576*B)*428245+
   1048577*(q*B+H*(1+2097149*(2*B-1)+2*(B-2097151)))
-theorem uAkb (q B H L : ℕ) (hB : 0 < B) (h : u2i q B H ≤ L*428325) :
+theorem uAkb (q B H L : ℕ) (hB : 0 < B) (h : u2i q B H ≤ L*428245) :
  urM.uhQ q B H ≤ (L : ℚ) := by
- have hh : (u2i q B H:ℚ) ≤ ((L*428325 : ℕ) : ℚ) := by exact_mod_cast h
+ have hh : (u2i q B H:ℚ) ≤ ((L*428245 : ℕ) : ℚ) := by exact_mod_cast h
  have hpos : 1 ≤ 2*B := by omega
  unfold u2i at hh
  push_cast [Nat.cast_sub hpos] at hh
- change (2*(B:ℚ)-1)*(H:ℚ) + (((1048577:ℕ):ℚ)/((428325:ℕ):ℚ)) *
+ change (2*(B:ℚ)-1)*(H:ℚ) + (((1048577:ℕ):ℚ)/((428245:ℕ):ℚ)) *
      ((q:ℚ)*(B:ℚ)+(H:ℚ)*(1+(2*((1048575:ℕ):ℚ)-1)*(2*(B:ℚ)-1)+
        2*((B-2097151:ℕ):ℚ))) + (q:ℚ)*((1048576:ℕ):ℚ)*(B:ℚ) ≤ (L:ℚ)
  simp only [Nat.cast_ofNat]
@@ -683,7 +683,7 @@ def uBPD (p : Plan) : Bool :=
      objective p p.hi (p.dg:ℚ) < quot68 p p.hi ∧
      objective p p.hi (top p.d2 p.dg p.d1 p.hi) < quot68 p p.hi) ∧
     0 < degree p ∧ height p ≤ 5000000000000000000 ∧
-    u6C.u2i 1 (degree p) (height p) ≤ 5000000000000000000*428325 ∧
+    u6C.u2i 1 (degree p) (height p) ≤ 5000000000000000000*428245 ∧
     degree p ≤ 99950 ∧ height p < 2^192)
 
 theorem ub9 (p : Plan) (h : uBPD p = true)

@@ -3,102 +3,102 @@ import ProximityPrize.SubmissionBinaryLower.TerminalCompanion6407
 set_option Elab.async false
 set_option linter.all false
 open ProximityPrize.SubmissionBinaryLower.CutSumF
-private abbrev _cq8f9_0:_F:=(_p (_s (_s (_n 1) _v0) _v1))
-private abbrev _cq8f9_1:_F:=(_p (_a (_s (_s (_m 2 _v6) _v8) (_m 4 _v1)) (_m 3 _v0)))
-private abbrev _cq8f9_2:_F:=(_p (_s (_s _v7 _v10) (_m 2 _v11)))
-private abbrev _cq8f9_3:_F:=(_p (_s (_a (_m 2 _v11) _v10) _v7))
-private abbrev _cq8f9_4:_F:=(_p (_s (_n 1) _v10))
-private abbrev _cq8f9_5:_F:=(_p (_s _v5 (_n 8)))
-private abbrev _cq8f9_6:_F:=(_p (_s (_n 8) _v5))
-private abbrev _cq8f9_7:_F:=(_p (_a _v9 _v5))
-private abbrev _cq8f9_8:_F:=(_p (_s _v3 (_m 4 _v5)))
-private abbrev _cq8f9_9:_F:=(_p (_a (_s _v2 _v3) (_m 4 _v5)))
-private abbrev _cq8f9_10:_F:=(_p (_s _v10 _v1))
-private abbrev _cq8f9_11:_F:=(_al (_p (_s _v3 (_m 8 _v5))) (_p (_s (_m 4 _v5) _v3)))
-private abbrev _cq8f9_12:_F:=(_p (_s (_a _v7 _v0) _v8))
-private abbrev _cq8f9_13:_F:=(_al (_p _v8) (_p (_a _v6 _v8)))
-private abbrev _cq8f9_14:_F:=(_al (_p (_g _v1)) (_bo (_p (_s _v7 (_n 2))) (_p (_g _v8))))
-private abbrev _cq8f9_15:_F:=(_al (_p _v9) (_al (_p (_s (_s (_s _v7 _v8) _v6) _v5)) (_al (_p (_s (_a (_s _v6 _v7) _v8) (_m 3 _v5))) (_p (_s _v4 (_m 4 _v5))))))
-private abbrev _cq8f9_16:_F:=(_al (_p _v9) (_al (_p (_s (_s (_s _v7 _v8) _v6) _v5)) (_p (_s (_a (_s _v6 _v7) _v8) _v5))))
-private abbrev _cq8f9_17:_F:=(_p (_a _v6 _v0))
-private abbrev _cq8f9_18:_F:=(_al (_p (_s _v3 (_m 12 _v5))) (_al (_p (_s (_m 4 _v5) _v3)) (_p (_s _v2 _v3))))
-private abbrev _cq8f9_19:_F:=(_p (_a (_s _v6 _v7) _v8))
-private abbrev _cq8f9_20:_F:=(_p (_s (_s _v7 _v8) _v6))
-private abbrev _cq8f9_21:_F:=(_p (_a (_a (_s _v9 _v3) _v7) _v0))
-private abbrev _cq8f9_22:_F:=(_al (_p (_s _v3 (_m 8 _v5))) (_al (_p (_s _v9 (_m 6 _v5))) (_al (_p (_a (_a (_s (_s (_m 3 _v5) _v12) (_m 2 _v3)) _v8) _v7)) (_p (_a (_a (_s (_m 6 _v5) (_m 2 _v3)) _v7) _v0)))))
-private abbrev _cq8f9_23:_F:=(_al (_p (_s _v3 (_m 8 _v5))) (_al (_p _v9) (_al (_p (_s (_a (_s (_m 5 _v5) _v6) _v7) _v8)) (_p (_s (_a (_s _v6 _v7) _v8) (_m 9 _v5))))))
-private abbrev _cq8f9_24:_F:=(_p (_a (_s (_s _v8 (_m 2 _v3)) _v12) _v7))
-private abbrev _cq8f9_25:_F:=(_p (_s (_s (_a (_m 2 _v3) _v12) _v7) _v8))
-private abbrev _cq8f9_26:_F:=(_p (_s (_s (_a (_m 2 _v7) _v0) (_m 4 _v1)) _v8))
-private abbrev _cq8f9_27:_F:=(_al (_p (_s _v9 _v3)) (_p (_s (_a _v7 _v0) _v5)))
-private abbrev _cq8f9_28:_F:=(_al (_p (_s _v3 (_m 8 _v5))) (_al (_p _v9) (_al (_p (_s (_a (_s _v5 _v6) _v7) _v8)) (_p (_s (_a (_s _v6 _v7) _v8) (_m 5 _v5))))))
-private abbrev _cq8f9_29:_F:=(_p (_s (_a (_a (_s (_a (_m 4 _v3) (_m 4 _v7)) (_m 2 _v10)) (_m 5 _v0)) (_n 2)) (_m 5 _v8)))
-private abbrev _cq8f9_30:_F:=(_al (_p (_g _v1)) (_bo (_p (_s _v12 (_n 1))) (_p (_s (_n 1) _v12))))
-private abbrev _cq8f9_31:_F:=(_al (_p (_g _v1)) (_p (_s _v7 (_n 2))))
-private abbrev _cq8f9_32:_F:=(_al (_p (_s (_s (_s _v7 _v8) _v6) _v5)) (_al (_p (_s (_a (_s _v6 _v7) _v8) _v5)) (_bo (_p (_a (_s _v6 _v7) _v8)) (_p (_s (_s _v7 _v8) _v6)))))
-private abbrev _cq8f9_33:_F:=(_al (_p (_s _v7 (_n 2))) (_al (_p (_g _v7)) (_al (_p (_s _v8 (_n 2))) (_p (_g _v8)))))
-private abbrev _cq8f9_34:_F:=(_p (_s (_n (-1)) (_a (_a (_a (_s (_a (_s (_a (_a (_m 2 _v6) (_m 13 _v7)) (_m 3 _v10)) (_m 9 _v3)) (_m 18 _v0)) (_m 19 _v1)) (_m 6 _v9)) (_m 5 _v2)) (_m 1 _v4))))
-private abbrev _cq8f9_35:_F:=(_p (_s (_n (-1)) (_a (_a (_a (_s (_a (_s (_s (_a (_m 1 _v6) (_m 4 _v7)) (_m 3 _v10)) (_m 3 _v3)) (_m 6 _v0)) (_m 6 _v1)) (_m 2 _v9)) (_m 2 _v2)) (_m 1 _v4))))
-private abbrev _cq8f9_36:_F:=(_p (_s (_n (-1)) (_a (_a (_a (_s (_a (_s (_s (_a (_m 18 _v6) (_m 118 _v7)) (_m 135 _v10)) (_m 79 _v3)) (_m 270 _v0)) (_m 270 _v1)) (_m 53 _v9)) (_m 39 _v2)) (_m 9 _v4))))
-private abbrev _cq8f9_37:_F:=(_p (_s (_n (-1)) (_a (_a (_a (_s (_a (_s (_s (_a (_m 4 _v6) (_m 27 _v7)) (_m 31 _v10)) (_m 18 _v3)) (_m 37 _v0)) (_m 41 _v1)) (_m 12 _v9)) (_m 9 _v2)) (_m 4 _v4))))
-private abbrev _cq8f9_38:_F:=(_p (_s (_n (-1)) (_a (_a (_a (_s (_a (_s (_s (_a (_m 518 _v6) (_m 3482 _v7)) (_m 4000 _v10)) (_m 2329 _v3)) (_m 4000 _v0)) (_m 4000 _v1)) (_m 1553 _v9)) (_m 1165 _v2)) (_m 259 _v4))))
-private abbrev _cq8f9_39:_F:=(_al (_p (_s _v3 (_m 8 _v5))) (_p (_s _v9 (_m 2 _v5))))
-private abbrev _cq8f9_40:_F:=(_p (_s (_n (-1)) (_a (_a (_a (_a (_s (_a (_s (_s (_a (_m 30 _v6) (_m 185 _v7)) (_m 194 _v10)) (_m 132 _v3)) (_m 270 _v0)) (_m 259 _v1)) (_m 88 _v9)) (_m 250 _v10)) (_m 66 _v2)) (_m 15 _v4))))
-private abbrev _cq8f9_41:_F:=(_p (_s (_n (-1)) (_a (_a (_a (_a (_s (_a (_s (_s (_a (_m 2 _v6) (_m 13 _v7)) (_m 9 _v10)) (_m 9 _v3)) (_m 18 _v0)) (_m 20 _v1)) (_m 6 _v9)) (_m 4 _v10)) (_m 5 _v2)) (_m 1 _v4))))
-private abbrev _cq8f9_42:_F:=(_p (_s (_n (-1)) (_a (_a (_a (_a (_s (_a (_s (_s (_a (_m 8 _v6) (_m 51 _v7)) (_m 54 _v10)) (_m 36 _v3)) (_m 75 _v0)) (_m 71 _v1)) (_m 24 _v9)) (_m 70 _v10)) (_m 18 _v2)) (_m 4 _v4))))
+private abbrev _cq465_0:_F:=(_p (_s (_s (_n 1) _v5) _v4))
+private abbrev _cq465_1:_F:=(_p (_a (_s (_s (_m 2 _v9) _v2) (_m 4 _v4)) (_m 3 _v5)))
+private abbrev _cq465_2:_F:=(_p (_s (_s _v3 _v7) (_m 2 _v11)))
+private abbrev _cq465_3:_F:=(_p (_s (_a (_m 2 _v11) _v7) _v3))
+private abbrev _cq465_4:_F:=(_p (_s (_n 1) _v7))
+private abbrev _cq465_5:_F:=(_p (_s _v1 (_n 8)))
+private abbrev _cq465_6:_F:=(_p (_s (_n 8) _v1))
+private abbrev _cq465_7:_F:=(_p (_a _v0 _v1))
+private abbrev _cq465_8:_F:=(_p (_a (_s _v10 _v6) (_m 4 _v1)))
+private abbrev _cq465_9:_F:=(_p (_s _v6 (_m 4 _v1)))
+private abbrev _cq465_10:_F:=(_p (_s _v7 _v4))
+private abbrev _cq465_11:_F:=(_al (_p (_s _v6 (_m 8 _v1))) (_p (_s (_m 4 _v1) _v6)))
+private abbrev _cq465_12:_F:=(_al (_p (_g _v4)) (_bo (_p (_s _v3 (_n 2))) (_p (_g _v2))))
+private abbrev _cq465_13:_F:=(_al (_p _v0) (_al (_p (_s (_s (_s _v3 _v2) _v9) _v1)) (_p (_s (_a (_s _v9 _v3) _v2) _v1))))
+private abbrev _cq465_14:_F:=(_al (_p _v0) (_al (_p (_s (_s (_s _v3 _v2) _v9) _v1)) (_al (_p (_s (_a (_s _v9 _v3) _v2) (_m 3 _v1))) (_p (_s _v8 (_m 4 _v1))))))
+private abbrev _cq465_15:_F:=(_al (_p _v2) (_p (_a _v9 _v2)))
+private abbrev _cq465_16:_F:=(_p (_a _v9 _v5))
+private abbrev _cq465_17:_F:=(_p (_s (_a _v3 _v5) _v2))
+private abbrev _cq465_18:_F:=(_al (_p (_s _v6 (_m 8 _v1))) (_al (_p (_s _v0 (_m 6 _v1))) (_al (_p (_a (_a (_s (_s (_m 3 _v1) _v12) (_m 2 _v6)) _v2) _v3)) (_p (_a (_a (_s (_m 6 _v1) (_m 2 _v6)) _v3) _v5)))))
+private abbrev _cq465_19:_F:=(_al (_p (_s _v6 (_m 12 _v1))) (_al (_p (_s (_m 4 _v1) _v6)) (_p (_s _v10 _v6))))
+private abbrev _cq465_20:_F:=(_p (_a (_s _v9 _v3) _v2))
+private abbrev _cq465_21:_F:=(_p (_s (_s _v3 _v2) _v9))
+private abbrev _cq465_22:_F:=(_p (_a (_a (_s _v0 _v6) _v3) _v5))
+private abbrev _cq465_23:_F:=(_al (_p (_s _v6 (_m 8 _v1))) (_al (_p _v0) (_al (_p (_s (_a (_s (_m 5 _v1) _v9) _v3) _v2)) (_p (_s (_a (_s _v9 _v3) _v2) (_m 9 _v1))))))
+private abbrev _cq465_24:_F:=(_p (_a (_s (_s _v2 (_m 2 _v6)) _v12) _v3))
+private abbrev _cq465_25:_F:=(_p (_s (_s (_a (_m 2 _v6) _v12) _v3) _v2))
+private abbrev _cq465_26:_F:=(_p (_s (_s (_a (_m 2 _v3) _v5) (_m 4 _v4)) _v2))
+private abbrev _cq465_27:_F:=(_al (_p (_s _v0 _v6)) (_p (_s (_a _v3 _v5) _v1)))
+private abbrev _cq465_28:_F:=(_al (_p (_s _v6 (_m 8 _v1))) (_al (_p _v0) (_al (_p (_s (_a (_s _v1 _v9) _v3) _v2)) (_p (_s (_a (_s _v9 _v3) _v2) (_m 5 _v1))))))
+private abbrev _cq465_29:_F:=(_al (_p (_g _v4)) (_bo (_p (_s _v12 (_n 1))) (_p (_s (_n 1) _v12))))
+private abbrev _cq465_30:_F:=(_p (_s (_a (_a (_s (_a (_m 4 _v6) (_m 4 _v3)) (_m 2 _v7)) (_m 5 _v5)) (_n 2)) (_m 5 _v2)))
+private abbrev _cq465_31:_F:=(_al (_p (_g _v4)) (_p (_s _v3 (_n 2))))
+private abbrev _cq465_32:_F:=(_al (_p (_s (_s (_s _v3 _v2) _v9) _v1)) (_al (_p (_s (_a (_s _v9 _v3) _v2) _v1)) (_bo (_p (_a (_s _v9 _v3) _v2)) (_p (_s (_s _v3 _v2) _v9)))))
+private abbrev _cq465_33:_F:=(_al (_p (_s _v3 (_n 2))) (_al (_p (_g _v3)) (_al (_p (_s _v2 (_n 2))) (_p (_g _v2)))))
+private abbrev _cq465_34:_F:=(_p (_s (_n (-1)) (_a (_a (_a (_s (_a (_s (_a (_a (_m 2 _v9) (_m 13 _v3)) (_m 3 _v7)) (_m 9 _v6)) (_m 18 _v5)) (_m 19 _v4)) (_m 6 _v0)) (_m 5 _v10)) (_m 1 _v8))))
+private abbrev _cq465_35:_F:=(_p (_s (_n (-1)) (_a (_a (_a (_s (_a (_s (_s (_a (_m 1 _v9) (_m 4 _v3)) (_m 3 _v7)) (_m 3 _v6)) (_m 6 _v5)) (_m 6 _v4)) (_m 2 _v0)) (_m 2 _v10)) (_m 1 _v8))))
+private abbrev _cq465_36:_F:=(_p (_s (_n (-1)) (_a (_a (_a (_s (_a (_s (_s (_a (_m 18 _v9) (_m 118 _v3)) (_m 135 _v7)) (_m 79 _v6)) (_m 270 _v5)) (_m 270 _v4)) (_m 53 _v0)) (_m 39 _v10)) (_m 9 _v8))))
+private abbrev _cq465_37:_F:=(_p (_s (_n (-1)) (_a (_a (_a (_s (_a (_s (_s (_a (_m 4 _v9) (_m 27 _v3)) (_m 31 _v7)) (_m 18 _v6)) (_m 37 _v5)) (_m 41 _v4)) (_m 12 _v0)) (_m 9 _v10)) (_m 4 _v8))))
+private abbrev _cq465_38:_F:=(_p (_s (_n (-1)) (_a (_a (_a (_s (_a (_s (_s (_a (_m 518 _v9) (_m 3482 _v3)) (_m 4000 _v7)) (_m 2329 _v6)) (_m 4000 _v5)) (_m 4000 _v4)) (_m 1553 _v0)) (_m 1165 _v10)) (_m 259 _v8))))
+private abbrev _cq465_39:_F:=(_al (_p (_s _v6 (_m 8 _v1))) (_p (_s _v0 (_m 2 _v1))))
+private abbrev _cq465_40:_F:=(_p (_s (_n (-1)) (_a (_a (_a (_a (_s (_a (_s (_s (_a (_m 30 _v9) (_m 185 _v3)) (_m 194 _v7)) (_m 132 _v6)) (_m 270 _v5)) (_m 259 _v4)) (_m 88 _v0)) (_m 250 _v7)) (_m 66 _v10)) (_m 15 _v8))))
+private abbrev _cq465_41:_F:=(_p (_s (_n (-1)) (_a (_a (_a (_a (_s (_a (_s (_s (_a (_m 2 _v9) (_m 13 _v3)) (_m 9 _v7)) (_m 9 _v6)) (_m 18 _v5)) (_m 20 _v4)) (_m 6 _v0)) (_m 4 _v7)) (_m 5 _v10)) (_m 1 _v8))))
+private abbrev _cq465_42:_F:=(_p (_s (_n (-1)) (_a (_a (_a (_a (_s (_a (_s (_s (_a (_m 8 _v9) (_m 51 _v3)) (_m 54 _v7)) (_m 36 _v6)) (_m 75 _v5)) (_m 71 _v4)) (_m 24 _v0)) (_m 70 _v7)) (_m 18 _v10)) (_m 4 _v8))))
 section ProofsTEdgeCost3x70
 set_option maxRecDepth 8200
 set_option maxHeartbeats 1800000
 namespace ProximityPrize.SubmissionBinaryLower.T60
 variable {i v k r e w g a c x D h:ℤ}
-private theorem uDM0 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
- (height:h=16) : 0≤uyL.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
- have t23:0≤h-16 ∧ 0≤16-h:=by omega
+private theorem uDM0 (V:EdgeCore70 i v k r e w g a c x D h) (W:EdgeCase070 i v k r e w g a c x D h)
+ (b:h=16) : 0≤uyL.value i v k r e g c x D:=by
+ obtain ⟨K,d,M,E,f,P,S,U,j,F,L,N,l⟩:=V
+ obtain ⟨G,T,O,A,m,n,o,C,p,B⟩:=W
+ have Q:0≤h-16 ∧ 0≤16-h:=by omega
  have hg:¬0<g:=by omega
  suffices answer:0≤2*k+13*r+3*e-9*g+18*i-19*v+6*D+5*c+1*x by
   simp only[EdgeRate70.value,uyL,if_neg hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(2*k+13*r+3*e-9*g+18*i-19*v+6*D+5*c+1*x):=by clear * - hn;omega
- exact _go 13 (_B 5 (_B 2 (_B 1 (_L i) (_L v)) (_B 3 (_L c) (_B 4 (_L g) (_L x)))) (_B 8 (_B 6 (_L h) (_B 7 (_L k) (_L r))) (_B 9 (_L w) (_B 10 (_L D) (_L e))))) (_B 10 (_B 5 (_B 2 (_B 1 (_L _cq8f9_34) (_L (_p _v0))) (_B 3 (_L (_p _v4)) (_B 4 (_L _cq8f9_7) (_L (_p _v3))))) (_B 7 (_B 6 (_L (_p (_g _v3))) (_L _cq8f9_12)) (_B 8 (_L _cq8f9_13) (_B 9 (_L _cq8f9_14) (_L _cq8f9_0))))) (_B 15 (_B 12 (_B 11 (_L _cq8f9_15) (_L _cq8f9_16)) (_B 13 (_L (_p (_s _v5 (_n 16)))) (_B 14 (_L (_p (_s (_n 16) _v5))) (_L (_p _v10))))) (_B 17 (_B 16 (_L (_p _v7)) (_L _cq8f9_17)) (_B 18 (_L _cq8f9_1) (_B 19 (_L (_p _v2)) (_L _0)))))) (_J 11 (_J 8 (_V 10 0x51202100d0f030e060b13080905010210010100) (_V 10 0x5120210030e060b13090d080905010223010100)) (_J 11 (_J 7 (_V 12 0x191216111f100f0e230c410b070957072d051e0305020500) (_V 12 0xf120211090e150c270b310929071b051203030261010300)) (_J 10 (_V 12 0x5120d0f030e020c020b060a130902060905010223010100) (_J 10 (_V 3 0x20c010b010a) (_J 10 (_J 8 (_V 11 0x5120d0f030e020a1308020609050603010210010100) (_V 11 0x512030e020a130902130f0809050603010225010100)) (_J 8 (_V 11 0x5120d0f030e020b010a130802060905060310010100) (_V 11 0x512030e020b010a130902130f080905060325010100))))))) 19 ⟨⟨⟨⟨bad,t0⟩,⟨t10,⟨t11,t13.1⟩⟩⟩,⟨⟨t13.2,t14⟩,⟨t15,⟨t16,t2⟩⟩⟩⟩,⟨⟨⟨t20,t22⟩,⟨t23.1,⟨t23.2,t3⟩⟩⟩,⟨⟨t5,t6⟩,⟨t7,⟨t9,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
-private theorem uDM1 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase170 i v k r e w g a c x D h)
- (height:h=16) : 0≤uyL.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
- have t29:0≤h-16 ∧ 0≤16-h:=by omega
+ have H:0≤-1-(2*k+13*r+3*e-9*g+18*i-19*v+6*D+5*c+1*x):=by clear * - hn;omega
+ exact _go 13 (_B 5 (_B 2 (_B 1 (_L D) (_L h)) (_B 3 (_L w) (_B 4 (_L r) (_L v)))) (_B 8 (_B 6 (_L i) (_B 7 (_L g) (_L e))) (_B 9 (_L x) (_B 10 (_L k) (_L c))))) (_B 10 (_B 5 (_B 2 (_B 1 (_L _cq465_12) (_L _cq465_13)) (_B 3 (_L _cq465_14) (_B 4 (_L (_p _v7)) (_L (_p _v10))))) (_B 7 (_B 6 (_L (_p _v6)) (_L (_p (_g _v6)))) (_B 8 (_L _cq465_34) (_B 9 (_L (_p _v5)) (_L (_p _v8)))))) (_B 15 (_B 12 (_B 11 (_L _cq465_0) (_L _cq465_7)) (_B 13 (_L _cq465_15) (_B 14 (_L (_p _v3)) (_L (_p (_s _v1 (_n 16))))))) (_B 17 (_B 16 (_L (_p (_s (_n 16) _v1))) (_L _cq465_16)) (_B 18 (_L _cq465_17) (_B 19 (_L _cq465_1) (_L _0)))))) (_J 1 (_J 0 (_V 10 0x50402100d0d0303060113000906010910080107) (_V 10 0x504021003030601130a0d000906010923080107)) (_J 1 (_J 12 (_V 12 0x190416121f100f03230e4101070a570c2d061e0b05090507) (_V 12 0xf0402120903150e2701310a290c1b06120b030961080307)) (_J 2 (_V 12 0x5040d0d0303020e02010602130a02110906010923080107) (_J 2 (_V 3 0x20e01010102) (_J 2 (_J 0 (_V 11 0x5040d0d03030202130002110906060b010910080107) (_V 11 0x50403030202130a02130f000906060b010925080107)) (_J 0 (_V 11 0x5040d0d030302010102130002110906060b10080107) (_V 11 0x504030302010102130a02130f000906060b25080107))))))) 19 ⟨⟨⟨⟨A,B⟩,⟨C,⟨E,F⟩⟩⟩,⟨⟨G.1,G.2⟩,⟨H,⟨K,L⟩⟩⟩⟩,⟨⟨⟨M,N⟩,⟨O,⟨P,Q.1⟩⟩⟩,⟨⟨Q.2,S⟩,⟨T,⟨U,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
+private theorem uDM1 (A:EdgeCore70 i v k r e w g a c x D h) (B:EdgeCase170 i v k r e w g a c x D h)
+ (Q:h=16) : 0≤uyL.value i v k r e g c x D:=by
+ obtain ⟨C,S,E,T,U,V,F,W,b,G,H,K,d⟩:=A
+ obtain ⟨L,M,f,j,l,m,n,o,p,q,s,N,t,u,y,z⟩:=B
+ have O:0≤h-16 ∧ 0≤16-h:=by omega
  have hg:0<g:=by omega
  suffices answer:0≤2*k+13*r+3*e-9*g+18*i-19*v+6*D+5*c+1*x by
   simp only[EdgeRate70.value,uyL,if_pos hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(2*k+13*r+3*e-9*g+18*i-19*v+6*D+5*c+1*x):=by clear * - hn;omega
- linarith only[bad,t0,t10,t11,t13,t14,t2,t24,t29,t6,t9]
-private theorem uDM2 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase270 i v k r e w g a c x D h)
- (height:h=16) : 0≤uyL.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
- have t31:0≤h-16 ∧ 0≤16-h:=by omega
+ have P:0≤-1-(2*k+13*r+3*e-9*g+18*i-19*v+6*D+5*c+1*x):=by clear * - hn;omega
+ linarith only[P,C,H,K,L,M,E,N,O,F,G]
+private theorem uDM2 (b:EdgeCore70 i v k r e w g a c x D h) (d:EdgeCase270 i v k r e w g a c x D h)
+ (j:h=16) : 0≤uyL.value i v k r e g c x D:=by
+ obtain ⟨C,l,M,m,f,P,n,E,W,S,F,o,V⟩:=b
+ obtain ⟨T,G,p,Q,B,q,s,t,u,y,z,H,N,O,Ua,Ub,Uc,A⟩:=d
+ have K:0≤h-16 ∧ 0≤16-h:=by omega
  have hg:0<g:=by omega
  suffices answer:0≤2*k+13*r+3*e-9*g+18*i-19*v+6*D+5*c+1*x by
   simp only[EdgeRate70.value,uyL,if_pos hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(2*k+13*r+3*e-9*g+18*i-19*v+6*D+5*c+1*x):=by clear * - hn;omega
- exact _go 14 (_B 6 (_B 3 (_B 1 (_L i) (_B 2 (_L v) (_L c))) (_B 4 (_L g) (_B 5 (_L x) (_L h)))) (_B 9 (_B 7 (_L k) (_B 8 (_L r) (_L w))) (_B 11 (_B 10 (_L D) (_L e)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 11 (_B 5 (_B 2 (_B 1 (_L _cq8f9_34) (_L (_p _v0))) (_B 3 (_L (_p _v4)) (_B 4 (_L _cq8f9_2) (_L _cq8f9_3)))) (_B 8 (_B 6 (_L _cq8f9_8) (_B 7 (_L _cq8f9_10) (_L _cq8f9_9))) (_B 9 (_L _cq8f9_18) (_B 10 (_L _cq8f9_0) (_L _cq8f9_19))))) (_B 17 (_B 14 (_B 12 (_L _cq8f9_20) (_B 13 (_L _cq8f9_21) (_L _cq8f9_27))) (_B 15 (_L _cq8f9_22) (_B 16 (_L (_p (_s _v5 (_n 16)))) (_L (_p (_s (_n 16) _v5)))))) (_B 20 (_B 18 (_L _cq8f9_4) (_B 19 (_L (_p _v7)) (_L _cq8f9_1))) (_B 21 (_L (_p _v12)) (_B 22 (_L (_p _v2)) (_L _0)))))) (_J 13 (_J 14 (_J 8 (_V 12 0x21317120c0f120c020a280906080f070906030246010300) (_J 8 (_V 3 0x40f010e0108) (_V 12 0x2131712300f060e120c020a28090f080906030246010300))) (_J 14 (_C 11 (-1) (_V 4 0x112011101040216) (_J 8 (_V 13 0x2130c0f120c020a110906080f072006170303022f012e160300) (_J 8 (_V 12 0x2130112120e020a0c080f07310628030302300150160300) (_V 12 0x2131d12240f060e0c0c020a28090f08090603024c010300)))) (_J 14 (_V 13 0x191529141113910f290e1e0d180b0c090f064305050233010500) (_V 12 0xf1502132e0f290e120d020a28090906490503022f010300)))) (_J 14 (_V 12 0x2130b0f060e170d120c020a28090f07090603022f010300) (_J 14 (_V 12 0x213050f060e1d0d0c0c020a28090f07090603022f010300) (_J 14 (_V 13 0x191517140b13370f170e1e0c0c0b24090f061f0505023f010500) (_V 12 0xf1502130a0f170e120c020a28090906250503022f010300))))) 22 ⟨⟨⟨⟨bad,t0⟩,⟨t10,⟨t12.1,t12.2⟩⟩⟩,⟨⟨t13,⟨t14,t16⟩⟩,⟨t17,⟨t2,t24.1⟩⟩⟩⟩,⟨⟨⟨t24.2,⟨t25,t26⟩⟩,⟨t30,⟨t31.1,t31.2⟩⟩⟩,⟨⟨t4,⟨t5,t7⟩⟩,⟨t8,⟨t9,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
-private theorem uDM3 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase370 i v k r e w g a c x D h)
- (height:h=16) : 0≤uyL.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
- have t28:0≤h-16 ∧ 0≤16-h:=by omega
+ have L:0≤-1-(2*k+13*r+3*e-9*g+18*i-19*v+6*D+5*c+1*x):=by clear * - hn;omega
+ exact _go 14 (_B 6 (_B 3 (_B 1 (_L D) (_B 2 (_L h) (_L w))) (_B 4 (_L r) (_B 5 (_L v) (_L i)))) (_B 9 (_B 7 (_L g) (_B 8 (_L e) (_L x))) (_B 11 (_B 10 (_L k) (_L c)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 11 (_B 5 (_B 2 (_B 1 (_L _cq465_18) (_L _cq465_19)) (_B 3 (_L (_p _v5)) (_B 4 (_L _cq465_1) (_L (_p _v8))))) (_B 8 (_B 6 (_L _cq465_10) (_B 7 (_L _cq465_20) (_L _cq465_21))) (_B 9 (_L (_p (_s _v1 (_n 16)))) (_B 10 (_L (_p (_s (_n 16) _v1))) (_L _cq465_34))))) (_B 17 (_B 14 (_B 12 (_L _cq465_0) (_B 13 (_L _cq465_22) (_L _cq465_27))) (_B 15 (_L (_p _v3)) (_B 16 (_L _cq465_8) (_L (_p _v10))))) (_B 20 (_B 18 (_L _cq465_9) (_B 19 (_L _cq465_2) (_L _cq465_3))) (_B 21 (_L (_p _v12)) (_B 22 (_L _cq465_4) (_L _0)))))) (_J 13 (_J 0 (_J 1 (_V 12 0x203170e0c08120c0206280b06010f0f090503044602030a) (_J 1 (_V 3 0x40801000101) (_V 12 0x203170e30080600120c0206280b0f01090503044602030a))) (_J 0 (_C 11 (-1) (_V 4 0x10e011501130216) (_J 1 (_V 13 0x2030c08120c0206110b06010f0f2005171203042f022e16030a) (_J 1 (_V 12 0x203010e120002060c010f0f31052812030430025016030a) (_V 12 0x2031d0e240806000c0c0206280b0f01090503044c02030a)))) (_J 0 (_V 13 0x191029141103910829001e0d18070c0b0f05431105043302050a) (_V 12 0xf1002032e082900120d0206280b0905491103042f02030a)))) (_J 0 (_V 12 0x2030b080600170d120c0206280b0f0f090503042f02030a) (_J 0 (_V 12 0x203050806001d0d0c0c0206280b0f0f090503042f02030a) (_J 0 (_V 13 0x191017140b03370817001e0c0c07240b0f051f1105043f02050a) (_V 12 0xf1002030a081700120c0206280b0905251103042f02030a))))) 22 ⟨⟨⟨⟨A,B⟩,⟨C,⟨E,F⟩⟩⟩,⟨⟨G,⟨H.1,H.2⟩⟩,⟨K.1,⟨K.2,L⟩⟩⟩⟩,⟨⟨⟨M,⟨N,O⟩⟩,⟨P,⟨Q,S⟩⟩⟩,⟨⟨T,⟨V.1,V.2⟩⟩,⟨W,⟨f,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
+private theorem uDM3 (j:EdgeCore70 i v k r e w g a c x D h) (l:EdgeCase370 i v k r e w g a c x D h)
+ (o:h=16) : 0≤uyL.value i v k r e g c x D:=by
+ obtain ⟨E,m,n,T,p,q,s,F,M,O,B,K,f⟩:=j
+ obtain ⟨U,P,Q,S,t,A,u,y,z,Ua,G,L,V,b,N⟩:=l
+ have H:0≤h-16 ∧ 0≤16-h:=by omega
  have hg:0<g:=by omega
  suffices answer:0≤2*k+13*r+3*e-9*g+18*i-19*v+6*D+5*c+1*x by
   simp only[EdgeRate70.value,uyL,if_pos hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(2*k+13*r+3*e-9*g+18*i-19*v+6*D+5*c+1*x):=by clear * - hn;omega
- exact _go 15 (_B 6 (_B 3 (_B 1 (_L i) (_B 2 (_L v) (_L c))) (_B 4 (_L g) (_B 5 (_L x) (_L h)))) (_B 9 (_B 7 (_L k) (_B 8 (_L r) (_L w))) (_B 11 (_B 10 (_L D) (_L e)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 13 (_B 6 (_B 3 (_B 1 (_L _cq8f9_34) (_B 2 (_L (_p _v0)) (_L (_p _v1)))) (_B 4 (_L (_p _v4)) (_B 5 (_L _cq8f9_7) (_L _cq8f9_2)))) (_B 9 (_B 7 (_L _cq8f9_3) (_B 8 (_L _cq8f9_8) (_L _cq8f9_10))) (_B 11 (_B 10 (_L _cq8f9_11) (_L _cq8f9_9)) (_B 12 (_L _cq8f9_23) (_L _cq8f9_0))))) (_B 20 (_B 16 (_B 14 (_L _cq8f9_28) (_B 15 (_L _cq8f9_24) (_L _cq8f9_25))) (_B 18 (_B 17 (_L _cq8f9_26) (_L _cq8f9_29)) (_B 19 (_L _cq8f9_30) (_L (_p (_s _v5 (_n 16))))))) (_B 23 (_B 21 (_L (_p (_s (_n 16) _v5))) (_B 22 (_L (_p _v10)) (_L _cq8f9_1))) (_B 25 (_B 24 (_L (_p _v12)) (_L (_p _v2))) (_B 26 (_L _0) (_L _0)))))) (_J 11 (_V 13 0xf85c30589854042029301112d103e0e480b3c0a48040c0382010c00) (_J 11 (_V 13 0x3c183e170c162615301301112d103e0e480b0c070c0382010c00) (_J 11 (_J 18 (_C 7 44 (_V 13 0x5181017061603152413100e0a0b17070604010305020d190100) (_J 13 (_V 13 0x29171116f6130c12290e3e0d180b190a0f081e04050327010500) (_J 13 (_V 13 0xf18101705160710100e120d040b090805070303200105190300) (_J 13 (_V 13 0x1918291711165e130c12290e180d0f0825071e04050327010500) (_J 9 (_V 13 0x29171116f6130c12290e180b190a3e090f081e04050327010500) (_C 11 22 (_V 13 0x21674143112020d0f0a0c090906120403033001121a32190300) (_V 13 0x21601157414020d0f0a0c0931082905120403033001521a0300))))))) (_V 13 0x1918111602142912290e0c0c180b0f0825071e04050333010500)) (_V 13 0x1e062685e0857004c2c46ac426839202cf02b6010900c06982812400)))) 25 ⟨⟨⟨⟨bad,⟨t0,t1⟩⟩,⟨t10,⟨t11,t12.1⟩⟩⟩,⟨⟨t12.2,⟨t13,t14⟩⟩,⟨⟨t15,t16⟩,⟨t18,t2⟩⟩⟩⟩,⟨⟨⟨t23,⟨t24.1,t24.2⟩⟩,⟨⟨t25,t26⟩,⟨t27,t28.1⟩⟩⟩,⟨⟨t28.2,⟨t3,t7⟩⟩,⟨⟨t8,t9⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
+ have C:0≤-1-(2*k+13*r+3*e-9*g+18*i-19*v+6*D+5*c+1*x):=by clear * - hn;omega
+ exact _go 15 (_B 6 (_B 3 (_B 1 (_L D) (_B 2 (_L h) (_L w))) (_B 4 (_L r) (_B 5 (_L v) (_L i)))) (_B 9 (_B 7 (_L g) (_B 8 (_L e) (_L x))) (_B 11 (_B 10 (_L k) (_L c)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 13 (_B 6 (_B 3 (_B 1 (_L _cq465_23) (_B 2 (_L (_p _v8)) (_L _cq465_34))) (_B 4 (_L (_p _v5)) (_B 5 (_L _cq465_1) (_L _cq465_28)))) (_B 9 (_B 7 (_L (_p (_s _v1 (_n 16)))) (_B 8 (_L (_p (_s (_n 16) _v1))) (_L _cq465_7))) (_B 11 (_B 10 (_L _cq465_24) (_L _cq465_25)) (_B 12 (_L (_p _v12)) (_L _cq465_29))))) (_B 20 (_B 16 (_B 14 (_L (_p _v10)) (_B 15 (_L _cq465_10) (_L _cq465_11))) (_B 18 (_B 17 (_L _cq465_8) (_L (_p _v7))) (_B 19 (_L _cq465_9) (_L _cq465_26)))) (_B 23 (_B 21 (_L _cq465_30) (_B 22 (_L _cq465_2) (_L _cq465_3))) (_B 25 (_B 24 (_L (_p _v4)) (_L _cq465_0)) (_B 26 (_L _0) (_L _0)))))) (_J 0 (_V 13 0xf82c30109844042028601142d133e0948003c1048080c0182030c02) (_J 0 (_V 13 0x3c0d3e0b0c042611300601142d133e0948000c120c0182030c02) (_J 0 (_J 12 (_C 3 44 (_V 13 0x50d100b06040311240610090a0017120608010105170d190102) (_J 5 (_V 13 0x290b1104f6060c0c29093e05180019100f0e1e08050127030502) (_J 5 (_V 13 0xf0d100b05040713100912050400090e05120301200305190302) (_J 5 (_V 13 0x190d290b11045e060c0c290918050f0e25121e08050127030502) (_J 15 (_V 13 0x290b1104f6060c0c2909180019103e0f0f0e1e08050127030502) (_C 11 22 (_V 13 0x2047407310c02050f100c0f0916120803013003121a32190302) (_V 13 0x2040111740702050f100c0f310e2915120803013003521a0302))))))) (_V 13 0x190d11040207290c29090c1818000f0e25121e08050133030502)) (_V 13 0x1e036682e084700182c52ac4e68252000f0436020900406982832402)))) 25 ⟨⟨⟨⟨A,⟨B,C⟩⟩,⟨E,⟨F,G⟩⟩⟩,⟨⟨H.1,⟨H.2,K⟩⟩,⟨⟨L.1,L.2⟩,⟨M,N⟩⟩⟩⟩,⟨⟨⟨O,⟨P,Q⟩⟩,⟨⟨S,T⟩,⟨U,V⟩⟩⟩,⟨⟨b,⟨f.1,f.2⟩⟩,⟨⟨m,n⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
 theorem uB9T (height:h=16) : uyL.Good h:=by
  refine ⟨by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts
@@ -115,56 +115,56 @@ set_option maxRecDepth 8200
 set_option maxHeartbeats 1800000
 namespace ProximityPrize.SubmissionBinaryLower.T60
 variable {i v k r e w g a c x D h:ℤ}
-private theorem uDMQ (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
- (height:h=4) : 0≤uyC.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
- have t23:0≤h-4 ∧ 0≤4-h:=by omega
+private theorem uDMQ (b:EdgeCore70 i v k r e w g a c x D h) (d:EdgeCase070 i v k r e w g a c x D h)
+ (f:h=4) : 0≤uyC.value i v k r e g c x D:=by
+ obtain ⟨K,j,N,l,O,Q,W,U,m,E,L,S,T⟩:=b
+ obtain ⟨F,V,G,A,n,o,p,C,q,B⟩:=d
+ have M:0≤h-4 ∧ 0≤4-h:=by omega
  have hg:¬0<g:=by omega
  suffices answer:0≤1*k+4*r-3*e-3*g+6*i-6*v+2*D+2*c+1*x by
   simp only[EdgeRate70.value,uyC,if_neg hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(1*k+4*r-3*e-3*g+6*i-6*v+2*D+2*c+1*x):=by clear * - hn;omega
- exact _go 12 (_B 6 (_B 3 (_B 1 (_L i) (_B 2 (_L v) (_L c))) (_B 4 (_L g) (_B 5 (_L x) (_L h)))) (_B 9 (_B 7 (_L k) (_B 8 (_L r) (_L w))) (_B 10 (_L D) (_B 11 (_L e) (_L ((r-e)/2)))))) (_B 11 (_B 5 (_B 2 (_B 1 (_L _cq8f9_35) (_L (_p _v0))) (_B 3 (_L (_p _v4)) (_B 4 (_L _cq8f9_7) (_L _cq8f9_2)))) (_B 8 (_B 6 (_L _cq8f9_3) (_B 7 (_L (_p _v3)) (_L (_p (_g _v3))))) (_B 9 (_L _cq8f9_12) (_B 10 (_L _cq8f9_13) (_L _cq8f9_14))))) (_B 17 (_B 14 (_B 12 (_L _cq8f9_0) (_B 13 (_L _cq8f9_15) (_L _cq8f9_16))) (_B 15 (_L (_p (_s _v5 (_n 4)))) (_B 16 (_L (_p (_s (_n 4) _v5))) (_L _cq8f9_4)))) (_B 20 (_B 18 (_L (_p _v7)) (_B 19 (_L _cq8f9_17) (_L _cq8f9_1))) (_B 21 (_L (_p _v2)) (_B 22 (_L _0) (_L _0)))))) (_C 11 (-1) (_V 4 0x111011001050215) (_J 13 (_J 10 (_V 11 0x21401120111020d060a030703040102050106150100) (_J 9 (_V 11 0x41401130610040d080b080a01090607020211010200) (_V 11 0x61401130910060d0e0b0c0a0109090703021d010300))) (_J 13 (_J 9 (_V 12 0xa1407130b120f100a0e140d020b1b090f070a0305020500) (_V 12 0x61401130910060e0c0d0e0b0d090907060303021d010300)) (_J 12 (_J 10 (_V 13 0x2140111010e010d020c060a0108030703040102050106150100) (_V 12 0x2140310010e010d020c060b0116050a030701020c010100)) (_J 12 (_V 3 0x20e010d010c) (_J 12 (_J 10 (_V 13 0x2140111010e010c060a01080307030402030102050106150100) (_V 12 0x2140310010e010c060b0116050a0307020301020c010100)) (_V 13 0x2140111030e010d010c060b01080307030402030b0106150100))))))) 21 ⟨⟨⟨⟨bad,t0⟩,⟨t10,⟨t11,t12.1⟩⟩⟩,⟨⟨t12.2,⟨t13.1,t13.2⟩⟩,⟨t14,⟨t15,t16⟩⟩⟩⟩,⟨⟨⟨t2,⟨t20,t22⟩⟩,⟨t23.1,⟨t23.2,t4⟩⟩⟩,⟨⟨t5,⟨t6,t7⟩⟩,⟨t9,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
-private theorem uDMR (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase170 i v k r e w g a c x D h)
- (height:h=4) : 0≤uyC.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
- have t29:0≤h-4 ∧ 0≤4-h:=by omega
+ have H:0≤-1-(1*k+4*r-3*e-3*g+6*i-6*v+2*D+2*c+1*x):=by clear * - hn;omega
+ exact _go 12 (_B 6 (_B 3 (_B 1 (_L D) (_B 2 (_L h) (_L w))) (_B 4 (_L r) (_B 5 (_L v) (_L i)))) (_B 9 (_B 7 (_L g) (_B 8 (_L e) (_L x))) (_B 10 (_L k) (_B 11 (_L c) (_L ((r-e)/2)))))) (_B 11 (_B 5 (_B 2 (_B 1 (_L _cq465_12) (_L _cq465_13)) (_B 3 (_L _cq465_14) (_B 4 (_L (_p _v10)) (_L (_p _v6))))) (_B 8 (_B 6 (_L (_p (_g _v6))) (_B 7 (_L _cq465_15) (_L _cq465_35))) (_B 9 (_L (_p _v5)) (_B 10 (_L (_p _v8)) (_L (_p (_s _v1 (_n 4)))))))) (_B 17 (_B 14 (_B 12 (_L (_p (_s (_n 4) _v1))) (_B 13 (_L _cq465_0) (_L _cq465_4))) (_B 15 (_L (_p _v3)) (_B 16 (_L _cq465_7) (_L _cq465_2)))) (_B 20 (_B 18 (_L _cq465_3) (_B 19 (_L _cq465_1) (_L _cq465_17))) (_B 21 (_L _cq465_16) (_B 22 (_L _0) (_L _0)))))) (_C 11 (-1) (_V 4 0x10e010d01110215) (_J 1 (_J 0 (_V 11 0x2030114010e02010600030503100109050806150107) (_J 6 (_V 11 0x4030112060d0401080c080001060605020911080207) (_V 11 0x6030112090d06010e0c0c000106090503091d080307))) (_J 1 (_J 6 (_V 12 0xa0307120b140f0d0a0a1401020c1b060f050a0f05090507) (_V 12 0x6030112090d060a0c010e0c0d060905060f03091d080307)) (_J 2 (_J 0 (_V 13 0x203010e010a0101020206000113030503100109050806150107) (_V 12 0x203030d010a01010202060c01160500030501090c080107)) (_J 2 (_V 3 0x20a01010102) (_J 2 (_J 0 (_V 13 0x203010e010a01020600011303050310020f0109050806150107) (_V 12 0x203030d010a0102060c011605000305020f01090c080107)) (_V 13 0x203010e030a01010102060c011303050310020f0b0806150107))))))) 21 ⟨⟨⟨⟨A,B⟩,⟨C,⟨E,F.1⟩⟩⟩,⟨⟨F.2,⟨G,H⟩⟩,⟨K,⟨L,M.1⟩⟩⟩⟩,⟨⟨⟨M.2,⟨N,O⟩⟩,⟨Q,⟨S,T.1⟩⟩⟩,⟨⟨T.2,⟨U,V⟩⟩,⟨W,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
+private theorem uDMR (M:EdgeCore70 i v k r e w g a c x D h) (N:EdgeCase170 i v k r e w g a c x D h)
+ (U:h=4) : 0≤uyC.value i v k r e g c x D:=by
+ obtain ⟨B,V,O,W,C,b,P,Q,d,E,F,G,f⟩:=M
+ obtain ⟨H,S,j,l,m,n,o,p,q,s,t,T,A,u,y,z⟩:=N
+ have K:0≤h-4 ∧ 0≤4-h:=by omega
  have hg:0<g:=by omega
  suffices answer:0≤1*k+4*r-3*e-3*g+6*i-6*v+2*D+2*c+1*x by
   simp only[EdgeRate70.value,uyC,if_pos hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(1*k+4*r-3*e-3*g+6*i-6*v+2*D+2*c+1*x):=by clear * - hn;omega
- obtain t25|t25:=t25
- ·linarith only[bad,t0,t10,t11,t13,t14,t24,t25,t29,t4,t7,t9]
- ·linarith only[bad,t0,t10,t11,t13,t2,t25,t29,t4,t6,t9]
-private theorem uDMS (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase270 i v k r e w g a c x D h)
- (height:h=4) : 0≤uyC.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
- have t31:0≤h-4 ∧ 0≤4-h:=by omega
+ have L:0≤-1-(1*k+4*r-3*e-3*g+6*i-6*v+2*D+2*c+1*x):=by clear * - hn;omega
+ obtain A|A:=A
+ ·linarith only[L,B,F,G,H,S,T,A,K,C,Q,E]
+ ·linarith only[L,B,F,G,H,O,A,K,C,P,E]
+private theorem uDMS (n:EdgeCore70 i v k r e w g a c x D h) (o:EdgeCase270 i v k r e w g a c x D h)
+ (q:h=4) : 0≤uyC.value i v k r e g c x D:=by
+ obtain ⟨H,s,O,t,K,l,u,C,m,d,E,y,P⟩:=n
+ obtain ⟨b,U,B,M,Q,z,Ua,Ub,Uc,Ud,Ue,F,S,N,T,p,V,A⟩:=o
+ have L:0≤h-4 ∧ 0≤4-h:=by omega
  have hg:0<g:=by omega
  suffices answer:0≤1*k+4*r-3*e-3*g+6*i-6*v+2*D+2*c+1*x by
   simp only[EdgeRate70.value,uyC,if_pos hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(1*k+4*r-3*e-3*g+6*i-6*v+2*D+2*c+1*x):=by clear * - hn;omega
- exact _go 12 (_B 6 (_B 3 (_B 1 (_L i) (_B 2 (_L v) (_L c))) (_B 4 (_L g) (_B 5 (_L x) (_L h)))) (_B 9 (_B 7 (_L k) (_B 8 (_L r) (_L w))) (_B 11 (_B 10 (_L D) (_L e)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 14 (_B 7 (_B 3 (_B 1 (_L _cq8f9_35) (_B 2 (_L (_p _v0)) (_L (_p _v4)))) (_B 5 (_B 4 (_L _cq8f9_2) (_L _cq8f9_3)) (_B 6 (_L _cq8f9_8) (_L _cq8f9_10)))) (_B 10 (_B 8 (_L _cq8f9_11) (_B 9 (_L _cq8f9_9) (_L _cq8f9_18))) (_B 12 (_B 11 (_L _cq8f9_0) (_L _cq8f9_19)) (_B 13 (_L _cq8f9_20) (_L _cq8f9_21))))) (_B 21 (_B 17 (_B 15 (_L _cq8f9_27) (_B 16 (_L _cq8f9_31) (_L (_p _v9)))) (_B 19 (_B 18 (_L _cq8f9_39) (_L _cq8f9_22)) (_B 20 (_L (_p (_s _v5 (_n 4)))) (_L (_p (_s (_n 4) _v5)))))) (_B 25 (_B 23 (_B 22 (_L _cq8f9_4) (_L (_p _v7))) (_B 24 (_L _cq8f9_1) (_L (_p _v12)))) (_B 27 (_B 26 (_L (_p _v2)) (_L _0)) (_B 28 (_L _0) (_L _0)))))) (_C 11 (-1) (_V 4 0x11601150104021a) (_J 14 (_J 18 (_J 9 (_V 13 0x11710150c13060d010b030906080e060703030209010e1a0300) (_J 9 (_V 3 0x41301120109) (_V 13 0x117101518130312060d010b06090e060703030209010e1a0300))) (_J 18 (_J 15 (_J 7 (_V 12 0x1170e0f020e040d010b06080307090303020b01121a0300) (_V 12 0x117041606120e0f010b06080307090303020f01121a0300)) (_J 7 (_V 11 0x11709150d0f060e010b0e0a0608030703021d010300) (_V 11 0x117091506120d0f010b0e0a0608030703021d010300))) (_J 18 (_V 13 0xa190d1806170f152d130d120a0e070c060a1505050212010500) (_V 12 0x619011709150e130d12060e010b0e0a1705030210010300)))) (_J 18 (_V 12 0x117171507130312070e060d010b06080e06030202010300) (_J 18 (_J 7 (_V 12 0x11717150713070e060d010b060803070e06030202010300) (_V 12 0x11717150d1306120d0e010b060803070e06030202010300)) (_J 18 (_V 13 0xa19071804170f150f1307120a0d030c0e0a0905050216010500) (_C 0 0 (_J 17 (_V 12 0x117091552130d1217110610010b0e0a0608030210010300) (_C 11 3 (_V 7 0x1150213011202050104021c011b) (_J 7 (_V 12 0x11709155e130d120611010b0e0a06081707030210010300) (_V 13 0x11718140611010b0a0a0608030704060d03030219011a1c0300)))) (_V 12 0x6190117091502130712060d010b0e0a0b050302101b0300))))))) 26 ⟨⟨⟨⟨bad,⟨t0,t10⟩⟩,⟨⟨t12.1,t12.2⟩,⟨t13,t14⟩⟩⟩,⟨⟨t15,⟨t16,t17⟩⟩,⟨⟨t2,t24.1⟩,⟨t24.2,t25⟩⟩⟩⟩,⟨⟨⟨t26,⟨t27,t28⟩⟩,⟨⟨t29,t30⟩,⟨t31.1,t31.2⟩⟩⟩,⟨⟨⟨t4,t5⟩,⟨t7,t8⟩⟩,⟨⟨t9,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
-private theorem uDMT (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase370 i v k r e w g a c x D h)
- (height:h=4) : 0≤uyC.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
- have t28:0≤h-4 ∧ 0≤4-h:=by omega
+ have G:0≤-1-(1*k+4*r-3*e-3*g+6*i-6*v+2*D+2*c+1*x):=by clear * - hn;omega
+ exact _go 12 (_B 6 (_B 3 (_B 1 (_L D) (_B 2 (_L h) (_L w))) (_B 4 (_L r) (_B 5 (_L v) (_L i)))) (_B 9 (_B 7 (_L g) (_B 8 (_L e) (_L x))) (_B 11 (_B 10 (_L k) (_L c)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 14 (_B 7 (_B 3 (_B 1 (_L _cq465_18) (_B 2 (_L _cq465_11) (_L _cq465_1))) (_B 5 (_B 4 (_L (_p _v8)) (_L _cq465_20)) (_B 6 (_L _cq465_21) (_L _cq465_35)))) (_B 10 (_B 8 (_L (_p _v5)) (_B 9 (_L _cq465_4) (_L (_p (_s _v1 (_n 4)))))) (_B 12 (_B 11 (_L (_p (_s (_n 4) _v1))) (_L _cq465_8)) (_B 13 (_L _cq465_27) (_L _cq465_0))))) (_B 21 (_B 17 (_B 15 (_L _cq465_2) (_B 16 (_L _cq465_3) (_L _cq465_19))) (_B 19 (_B 18 (_L _cq465_22) (_L _cq465_31)) (_B 20 (_L _cq465_10) (_L _cq465_39)))) (_B 25 (_B 23 (_B 22 (_L _cq465_9) (_L (_p _v10))) (_B 24 (_L (_p _v3)) (_L (_p _v12)))) (_B 27 (_B 26 (_L (_p _v0)) (_L _0)) (_B 28 (_L _0) (_L _0)))))) (_C 11 (-1) (_V 4 0x1170108010f021a) (_J 12 (_J 0 (_J 16 (_V 13 0x10210080c09061101040310060b0e13070e030309070e1a0306) (_J 16 (_V 3 0x40901000110) (_V 13 0x1021008180903000611010406100e13070e030309070e1a0306))) (_J 0 (_J 18 (_J 1 (_V 12 0x1020e12020c04110104060b0301090e03030b07121a0306) (_V 12 0x102041706000e120104060b0301090e03030f07121a0306)) (_J 1 (_V 11 0x10209080d12060c01040e0d060b030103031d070306) (_V 11 0x102090806000d1201040e0d060b030103031d070306))) (_J 0 (_V 13 0xa160d1806020f082d090d000a0c0705060d1515050312070506) (_V 12 0x616010209080e090d00060c01040e0d1715030310070306)))) (_J 0 (_V 12 0x102170807090300070c06110104060b0e13030302070306) (_J 0 (_J 1 (_V 12 0x10217080709070c06110104060b03010e13030302070306) (_V 12 0x10217080d0906000d0c0104060b03010e13030302070306)) (_J 0 (_V 13 0xa16071804020f080f0907000a1103050e0d0915050316070506) (_C 5 0 (_J 20 (_V 12 0x102090852090d001714061901040e0d060b030310070306) (_C 11 3 (_V 7 0x108020901000215010f021c011b) (_J 1 (_V 12 0x10209085e090d00061401040e0d060b1701030310070306) (_V 13 0x102180a061401040a0d060b030104130d0e030319071a1c0306)))) (_V 12 0x6160102090802090700061101040e0d0b150303101b0306))))))) 26 ⟨⟨⟨⟨A,⟨B,C⟩⟩,⟨⟨E,F.1⟩,⟨F.2,G⟩⟩⟩,⟨⟨H,⟨K,L.1⟩⟩,⟨⟨L.2,M⟩,⟨N,O⟩⟩⟩⟩,⟨⟨⟨P.1,⟨P.2,Q⟩⟩,⟨⟨S,T⟩,⟨U,V⟩⟩⟩,⟨⟨⟨b,d⟩,⟨l,m⟩⟩,⟨⟨p,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
+private theorem uDMT (n:EdgeCore70 i v k r e w g a c x D h) (o:EdgeCase370 i v k r e w g a c x D h)
+ (p:h=4) : 0≤uyC.value i v k r e g c x D:=by
+ obtain ⟨M,l,Q,q,G,s,t,B,C,S,H,N,m⟩:=n
+ obtain ⟨T,W,P,O,u,A,y,z,Ua,Ub,K,E,U,b,Uc⟩:=o
+ have F:0≤h-4 ∧ 0≤4-h:=by omega
  have hg:0<g:=by omega
  suffices answer:0≤1*k+4*r-3*e-3*g+6*i-6*v+2*D+2*c+1*x by
   simp only[EdgeRate70.value,uyC,if_pos hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(1*k+4*r-3*e-3*g+6*i-6*v+2*D+2*c+1*x):=by clear * - hn;omega
- exact _go 13 (_B 6 (_B 3 (_B 1 (_L i) (_B 2 (_L v) (_L c))) (_B 4 (_L g) (_B 5 (_L x) (_L h)))) (_B 9 (_B 7 (_L k) (_B 8 (_L r) (_L w))) (_B 11 (_B 10 (_L D) (_L e)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 14 (_B 7 (_B 3 (_B 1 (_L _cq8f9_35) (_B 2 (_L (_p _v0)) (_L (_p _v1)))) (_B 5 (_B 4 (_L (_p _v4)) (_L _cq8f9_7)) (_B 6 (_L _cq8f9_2) (_L _cq8f9_3)))) (_B 10 (_B 8 (_L _cq8f9_8) (_B 9 (_L _cq8f9_10) (_L _cq8f9_11))) (_B 12 (_B 11 (_L _cq8f9_9) (_L _cq8f9_23)) (_B 13 (_L _cq8f9_0) (_L _cq8f9_28))))) (_B 21 (_B 17 (_B 15 (_L _cq8f9_24) (_B 16 (_L _cq8f9_25) (_L _cq8f9_26))) (_B 19 (_B 18 (_L _cq8f9_29) (_L (_p (_s _v5 (_n 4))))) (_B 20 (_L (_p (_s (_n 4) _v5))) (_L _cq8f9_4)))) (_B 24 (_B 22 (_L _cq8f9_1) (_B 23 (_L (_p _v12)) (_L (_p _v2)))) (_B 26 (_B 25 (_L _0) (_L _0)) (_B 27 (_L _0) (_L _0)))))) (_J 11 (_V 13 0x2016091534149c1201111210200e2a0b240a240412033a011200) (_J 11 (_V 13 0x2417201609153414181201111210200e240b060712033a011200) (_J 11 (_C 7 10 (_V 9 0x31601150e12030e030c020b060707020518) (_C 0 0 (_C 7 11 (_V 9 0x31601150e12030e020b06070402051a0319) (_J 13 (_V 13 0xd160615151453120d0e150d070b0a0a06080a0405030c010500) (_J 13 (_V 11 0x4170316011506140210030e040d02030701011a0200) (_J 13 (_V 13 0xa170d16061515141b120d0e070d06080b070a0405030c010500) (_J 9 (_V 13 0xd1606150f1453120d0e060c070b0a0a15090a04050312010500) (_C 11 5 (_V 4 0x1140106021b011a) (_V 13 0x1152513010d0a0c060a030904080d050604030319011a1b0300))))))) (_V 12 0x116011506141413010e080c040a04040203111907180200))) (_V 13 0x61708161014121201110910080e060b060a0c04060316010600)))) 24 ⟨⟨⟨⟨bad,⟨t0,t1⟩⟩,⟨⟨t10,t11⟩,⟨t12.1,t12.2⟩⟩⟩,⟨⟨t13,⟨t14,t15⟩⟩,⟨⟨t16,t18⟩,⟨t2,t23⟩⟩⟩⟩,⟨⟨⟨t24.1,⟨t24.2,t25⟩⟩,⟨⟨t26,t28.1⟩,⟨t28.2,t4⟩⟩⟩,⟨⟨t7,⟨t8,t9⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
+ have L:0≤-1-(1*k+4*r-3*e-3*g+6*i-6*v+2*D+2*c+1*x):=by clear * - hn;omega
+ exact _go 13 (_B 6 (_B 3 (_B 1 (_L D) (_B 2 (_L h) (_L w))) (_B 4 (_L r) (_B 5 (_L v) (_L i)))) (_B 9 (_B 7 (_L g) (_B 8 (_L e) (_L x))) (_B 11 (_B 10 (_L k) (_L c)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 14 (_B 7 (_B 3 (_B 1 (_L _cq465_23) (_B 2 (_L _cq465_1) (_L (_p _v12)))) (_B 5 (_B 4 (_L _cq465_24) (_L _cq465_25)) (_B 6 (_L (_p (_s _v1 (_n 4)))) (_L (_p (_s (_n 4) _v1)))))) (_B 10 (_B 8 (_L _cq465_4) (_B 9 (_L (_p _v8)) (_L _cq465_28))) (_B 12 (_B 11 (_L _cq465_35) (_L (_p _v5))) (_B 13 (_L _cq465_7) (_L _cq465_8))))) (_B 21 (_B 17 (_B 15 (_L _cq465_11) (_B 16 (_L _cq465_0) (_L (_p _v10)))) (_B 19 (_B 18 (_L _cq465_9) (_L _cq465_26)) (_B 20 (_L _cq465_10) (_L _cq465_30)))) (_B 24 (_B 22 (_L (_p _v4)) (_B 23 (_L _cq465_2) (_L _cq465_3))) (_B 26 (_B 25 (_L _0) (_L _0)) (_B 27 (_L _0) (_L _0)))))) (_J 0 (_V 13 0x2002090134079c050114121220032a00240d240c12083a0b120a) (_J 0 (_V 13 0x241020020901340718050114121220032400061112083a0b120a) (_J 0 (_C 3 10 (_V 9 0x30201010e050303030f0200061107150518) (_C 5 0 (_C 3 11 (_V 9 0x30201010e050303020006110415051a0319) (_J 9 (_V 13 0xd020601150753050d03150907000a0d06130a0c05080c0b050a) (_J 9 (_V 11 0x4100302010106070212030304090208070b011a020a) (_J 9 (_V 13 0xa100d02060115071b050d03070906130b110a0c05080c0b050a) (_J 14 (_V 13 0xd0206010f0753050d03060f07000a0d150e0a0c0508120b050a) (_C 11 5 (_V 4 0x1070117021b011a) (_V 13 0x101250601090a0f060d030e04130d16060c0308190b1a1b030a))))))) (_V 12 0x1020101060714060103080f040d040c020811190718020a))) (_V 13 0x6100802100712050114091208030600060d0c0c0608160b060a)))) 24 ⟨⟨⟨⟨A,⟨B,C⟩⟩,⟨⟨E.1,E.2⟩,⟨F.1,F.2⟩⟩⟩,⟨⟨G,⟨H,K⟩⟩,⟨⟨L,M⟩,⟨N,O⟩⟩⟩⟩,⟨⟨⟨P,⟨Q,S⟩⟩,⟨⟨T,U⟩,⟨W,b⟩⟩⟩,⟨⟨l,⟨m.1,m.2⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
 theorem uB9K (height:h=4) : uyC.Good h:=by
  refine ⟨by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts
@@ -182,54 +182,54 @@ set_option maxHeartbeats 1800000
 namespace ProximityPrize.SubmissionBinaryLower.T60
 variable {i v k r e w g a c x D h:ℤ}
 def uxo : EdgeRate70 :=⟨30,185,-194,-132,270,-259,88,250,66,15⟩
-private theorem uDOz (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
- (height:h=8) : 0≤uxo.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
- have t23:0≤h-8 ∧ 0≤8-h:=by omega
+private theorem uDOz (j:EdgeCore70 i v k r e w g a c x D h) (l:EdgeCase070 i v k r e w g a c x D h)
+ (n:h=8) : 0≤uxo.value i v k r e g c x D:=by
+ obtain ⟨M,o,P,p,C,f,m,V,q,G,N,Q,E⟩:=j
+ obtain ⟨H,b,U,A,s,t,u,K,B,O⟩:=l
+ have F:0≤h-8 ∧ 0≤8-h:=by omega
  have hg:¬0<g:=by omega
  suffices answer:0≤30*k+185*r-194*e-132*g+270*i-259*v+88*D+250*0+66*c+15*x by
   simp only[EdgeRate70.value,uxo,if_neg hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(30*k+185*r-194*e-132*g+270*i-259*v+88*D+250*0+66*c+15*x):=by clear * - hn;omega
- exact _go 17 (_B 6 (_B 3 (_B 1 (_L i) (_B 2 (_L v) (_L c))) (_B 4 (_L g) (_B 5 (_L x) (_L h)))) (_B 9 (_B 7 (_L k) (_B 8 (_L r) (_L w))) (_B 10 (_L D) (_B 11 (_L e) (_L ((r-e)/2)))))) (_B 13 (_B 6 (_B 3 (_B 1 (_L (_p (_s (_n (-1)) (_a (_a (_a (_a (_s (_a (_s (_s (_a (_m 30 _v6) (_m 185 _v7)) (_m 194 _v10)) (_m 132 _v3)) (_m 270 _v0)) (_m 259 _v1)) (_m 88 _v9)) (_m 250 (_n 0))) (_m 66 _v2)) (_m 15 _v4))))) (_B 2 (_L (_p _v0)) (_L (_p _v4)))) (_B 4 (_L _cq8f9_7) (_B 5 (_L _cq8f9_2) (_L _cq8f9_3)))) (_B 9 (_B 7 (_L (_p _v3)) (_B 8 (_L (_p (_g _v3))) (_L _cq8f9_12))) (_B 11 (_B 10 (_L _cq8f9_13) (_L _cq8f9_14)) (_B 12 (_L _cq8f9_0) (_L _cq8f9_15))))) (_B 19 (_B 16 (_B 14 (_L _cq8f9_32) (_B 15 (_L _cq8f9_16) (_L _cq8f9_5))) (_B 17 (_L _cq8f9_6) (_B 18 (_L _cq8f9_4) (_L (_p _v7))))) (_B 22 (_B 20 (_L _cq8f9_17) (_B 21 (_L _cq8f9_1) (_L (_p _v2)))) (_B 24 (_B 23 (_L _0) (_L _0)) (_B 25 (_L _0) (_L _0)))))) (_C 11 (-1) (_V 4 0x112011101050216) (_J 13 (_J 9 (_V 12 0x528295013a0a5006fc29303ca0a44079428f039d0a349c2c135c28902940a1c06e02834b020500) (_V 12 0x1085428530845843ee4376c2f0c26101d600c3c08072c2810100)) (_J 13 (_C 6 23 (_J 12 (_J 10 (_V 13 0x421509111e0f1e0d580c01030a287822101ee4103c0bc00405c82960100) (_V 12 0x4215c2111e0f1e0d580c01030a2c78635c2a101c3c0808442810100)) (_J 12 (_V 3 0x20f010d010c) (_J 12 (_V 13 0x4215091105db0a3c084428c01030a2c08442888407b90458030f0201f30a5c05c82960100) (_J 10 (_V 13 0x42150911020f1e0d0f0c01030a287822101ee411600fc00405c82960100) (_C 11 0 (_V 4 0x111010a01050219) (_V 13 0x10854083c78343c30040c28b1e18150a8407c204580302110a0406102990100)))))) (_J 10 (_V 12 0x1085424456040040c28a8407b90458030f02010e0a04785c05c82960100) (_C 11 0 (_V 4 0x111010a01050219) (_V 12 0x1085424456040040c28b8407b90458030f0202110a0405c82991e170100)))) (_J 14 (_J 10 (_V 12 0x1085428500449603828376c2a101f08103c0bc00406102960100) (_C 11 0 (_V 4 0x111010a01050219) (_V 12 0x42150a14580e0a0ddb0b010a8407c2040f0201cb0a0406102990100))) (_J 14 (_V 3 0x10f010e010d) (_V 3 0x10f010e0117)))))) 22 ⟨⟨⟨⟨bad,⟨t0,t10⟩⟩,⟨t11,⟨t12.1,t12.2⟩⟩⟩,⟨⟨t13.1,⟨t13.2,t14⟩⟩,⟨⟨t15,t16⟩,⟨t2,t20⟩⟩⟩⟩,⟨⟨⟨t21,⟨t22,t23.1⟩⟩,⟨t23.2,⟨t4,t5⟩⟩⟩,⟨⟨t6,⟨t7,t9⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
-private theorem uDO0 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase170 i v k r e w g a c x D h)
- (height:h=8) : 0≤uxo.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
- have t29:0≤h-8 ∧ 0≤8-h:=by omega
+ have L:0≤-1-(30*k+185*r-194*e-132*g+270*i-259*v+88*D+250*0+66*c+15*x):=by clear * - hn;omega
+ exact _go 17 (_B 6 (_B 3 (_B 1 (_L D) (_B 2 (_L h) (_L w))) (_B 4 (_L r) (_B 5 (_L v) (_L i)))) (_B 9 (_B 7 (_L g) (_B 8 (_L e) (_L x))) (_B 10 (_L k) (_B 11 (_L c) (_L ((r-e)/2)))))) (_B 13 (_B 6 (_B 3 (_B 1 (_L _cq465_12) (_B 2 (_L _cq465_32) (_L _cq465_4))) (_B 4 (_L _cq465_2) (_B 5 (_L _cq465_3) (_L _cq465_5)))) (_B 9 (_B 7 (_L _cq465_6) (_B 8 (_L (_p _v10)) (_L (_p _v6)))) (_B 11 (_B 10 (_L (_p (_g _v6))) (_L _cq465_14)) (_B 12 (_L (_p (_s (_n (-1)) (_a (_a (_a (_a (_s (_a (_s (_s (_a (_m 30 _v9) (_m 185 _v3)) (_m 194 _v7)) (_m 132 _v6)) (_m 270 _v5)) (_m 259 _v4)) (_m 88 _v0)) (_m 250 (_n 0))) (_m 66 _v10)) (_m 15 _v8))))) (_L (_p _v5)))))) (_B 19 (_B 16 (_B 14 (_L (_p _v8)) (_B 15 (_L _cq465_13) (_L _cq465_0))) (_B 17 (_L _cq465_7) (_B 18 (_L _cq465_15) (_L _cq465_1)))) (_B 22 (_B 20 (_L _cq465_17) (_B 21 (_L (_p _v3)) (_L _cq465_16))) (_B 24 (_B 23 (_L _0) (_L _0)) (_B 25 (_L _0) (_L _0)))))) (_C 11 (-1) (_V 4 0x114010201040216) (_J 1 (_J 17 (_V 12 0x528287013a0a4806fc29503ca0a080794285039d0a049c3c135c29102940a2406e02904b0d050b) (_V 12 0x1081c284b08098416e4076c3f0c46102560403c34072c28c010b)) (_J 1 (_C 9 23 (_J 10 (_J 0 (_V 13 0x420709021e051e01580a01030a00784e1026e40c3c37c03005c8296010b) (_V 12 0x4207c2021e051e01580a01030a3c78635c0210243c34084428c010b)) (_J 10 (_V 3 0x2050101010a) (_J 10 (_V 13 0x4207090205db0a14084428a01030a3c08442938409b90358100f0d01f30a5c05c8296010b) (_J 0 (_V 13 0x4207090202051e010f0a01030a00784e1026e40d6043c03005c8296010b) (_C 11 0 (_V 4 0x102010001040219) (_V 13 0x1081c081478043c28040c28f1e1815008409c203581002110a300610299010b)))))) (_J 0 (_V 12 0x1081c24096018040c2808409b90358100f0d010e0a30785c05c8296010b) (_C 11 0 (_V 4 0x102010001040219) (_V 12 0x1081c24096018040c28f8409b90358100f0d02110a3005c82991e17010b)))) (_J 14 (_J 0 (_V 12 0x1081c28480451603828076c021027080c3c37c0300610296010b) (_C 11 0 (_V 4 0x102010001040219) (_V 12 0x42070a12580e0a01db0f01008409c2030f0d01cb0a300610299010b))) (_J 14 (_V 3 0x105010e0101) (_V 3 0x105010e0117)))))) 22 ⟨⟨⟨⟨A,⟨B,C⟩⟩,⟨E.1,⟨E.2,F.1⟩⟩⟩,⟨⟨F.2,⟨G,H.1⟩⟩,⟨⟨H.2,K⟩,⟨L,M⟩⟩⟩⟩,⟨⟨⟨N,⟨O,P⟩⟩,⟨Q,⟨U,V⟩⟩⟩,⟨⟨b,⟨f,m⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
+private theorem uDO0 (A:EdgeCore70 i v k r e w g a c x D h) (B:EdgeCase170 i v k r e w g a c x D h)
+ (Q:h=8) : 0≤uxo.value i v k r e g c x D:=by
+ obtain ⟨C,S,E,T,U,V,F,W,b,G,H,K,d⟩:=A
+ obtain ⟨L,M,f,j,l,m,n,o,p,q,s,N,t,u,y,z⟩:=B
+ have O:0≤h-8 ∧ 0≤8-h:=by omega
  have hg:0<g:=by omega
  suffices answer:0≤30*k+185*r-194*e-132*g+270*i-259*v+88*D+250*e+66*c+15*x by
   simp only[EdgeRate70.value,uxo,if_pos hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(30*k+185*r-194*e-132*g+270*i-259*v+88*D+250*e+66*c+15*x):=by clear * - hn;omega
- linarith only[bad,t0,t10,t11,t13,t14,t2,t24,t29,t6,t9]
-private theorem uDO1 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase270 i v k r e w g a c x D h)
- (height:h=8) : 0≤uxo.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
- have t31:0≤h-8 ∧ 0≤8-h:=by omega
+ have P:0≤-1-(30*k+185*r-194*e-132*g+270*i-259*v+88*D+250*e+66*c+15*x):=by clear * - hn;omega
+ linarith only[P,C,H,K,L,M,E,N,O,F,G]
+private theorem uDO1 (l:EdgeCore70 i v k r e w g a c x D h) (m:EdgeCase270 i v k r e w g a c x D h)
+ (q:h=8) : 0≤uxo.value i v k r e g c x D:=by
+ obtain ⟨K,n,M,o,p,d,s,L,j,S,C,t,T⟩:=l
+ obtain ⟨U,G,u,P,A,y,z,Ua,Ub,Uc,Ud,E,N,O,V,Ue,Uf,B⟩:=m
+ have H:0≤h-8 ∧ 0≤8-h:=by omega
  have hg:0<g:=by omega
  suffices answer:0≤30*k+185*r-194*e-132*g+270*i-259*v+88*D+250*e+66*c+15*x by
   simp only[EdgeRate70.value,uxo,if_pos hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(30*k+185*r-194*e-132*g+270*i-259*v+88*D+250*e+66*c+15*x):=by clear * - hn;omega
- exact _go 16 (_B 6 (_B 3 (_B 1 (_L i) (_B 2 (_L v) (_L c))) (_B 4 (_L g) (_B 5 (_L x) (_L h)))) (_B 9 (_B 7 (_L k) (_B 8 (_L r) (_L w))) (_B 11 (_B 10 (_L D) (_L e)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 14 (_B 7 (_B 3 (_B 1 (_L _cq8f9_40) (_B 2 (_L (_p _v0)) (_L (_p _v1)))) (_B 5 (_B 4 (_L (_p _v4)) (_L _cq8f9_2)) (_B 6 (_L _cq8f9_3) (_L _cq8f9_8)))) (_B 10 (_B 8 (_L _cq8f9_10) (_B 9 (_L _cq8f9_9) (_L _cq8f9_18))) (_B 12 (_B 11 (_L _cq8f9_0) (_L _cq8f9_19)) (_B 13 (_L _cq8f9_20) (_L _cq8f9_21))))) (_B 21 (_B 17 (_B 15 (_L _cq8f9_27) (_B 16 (_L _cq8f9_31) (_L (_p _v10)))) (_B 19 (_B 18 (_L _cq8f9_22) (_L _cq8f9_5)) (_B 20 (_L _cq8f9_6) (_L _cq8f9_4)))) (_B 25 (_B 23 (_B 22 (_L (_p _v7)) (_L _cq8f9_1)) (_B 24 (_L (_p _v12)) (_L (_p _v2)))) (_B 27 (_B 26 (_L _0) (_L _0)) (_B 28 (_L _0) (_L _0)))))) (_C 8 8 (_J 14 (_J 17 (_J 9 (_J 15 (_V 11 0xa166b15a30f580d0a0b1609420838070f0398010100) (_V 11 0x285b0c3d6038282e8c2858250820e01c3c0c064c2810100)) (_J 9 (_V 3 0x41201110109) (_V 12 0x2859ac56c04858456034282e8c290824e01c3c0c04ec2810100))) (_J 17 (_C 11 (-1) (_V 4 0x11501140105021a) (_J 9 (_V 12 0x2858e0388034282c582508236c1e8c103c0f4004051829a0100) (_J 9 (_V 12 0x285880556044282d082508236c1e8c103c0fc004051829a0100) (_V 13 0x285a104858450834282c88290826e41e04103c0f4004040829a0100)))) (_J 17 (_V 13 0x10861d45cc45806642927511580e440c070a3807be060f0382010100) (_V 12 0x10860285b584b0c456038282e8c28e01c05682860f03d0010100)))) (_C 7 14 (_C 9 17 (_V 12 0x10860155029201d90a34782f2c28e01c05542860f0301810a6c040829a1e190100) (_C 11 6 (_J 17 (_J 9 (_V 12 0xa166b126b0e580d0a0ba30a1609420838070f03d0010100) (_J 9 (_V 3 0x41201110109) (_V 12 0x2858046c29216116b0e580d0a0ba30a420938070f03d0010100))) (_J 17 (_J 9 (_V 12 0xa166b126b0e580d0a0ba30a1609420838070f03d0010100) (_J 9 (_V 12 0xa16c3125811c30e0a0ba30a4209420838070f03d0010100) (_V 12 0x285804142921611810e420d0a0ba30a420938070f03d0010100))) (_J 17 (_V 13 0x42187517311639127511440c070a380766060f038201581b0100) (_V 13 0x108602858061829201cb0a44282f6c280c4828638050f03701c581bd01a0100)))) (_V 13 0x1618b013580d1e0b2c0801030a1f2c103c0ed804065829c4c1a1e190100))) (_V 12 0x5862c04d6034782f2c28b020e01c3c0c06042817f1a1e190100))) (_V 12 0x2c187f1601600a4dc042c037083044296020780c1c0805042990200)) 25 ⟨⟨⟨⟨bad,⟨t0,t1⟩⟩,⟨⟨t10,t12.1⟩,⟨t12.2,t13⟩⟩⟩,⟨⟨t14,⟨t16,t17⟩⟩,⟨⟨t2,t24.1⟩,⟨t24.2,t25⟩⟩⟩⟩,⟨⟨⟨t26,⟨t27,t3⟩⟩,⟨⟨t30,t31.1⟩,⟨t31.2,t4⟩⟩⟩,⟨⟨⟨t5,t7⟩,⟨t8,t9⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
-private theorem uDO2 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase370 i v k r e w g a c x D h)
- (height:h=8) : 0≤uxo.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
- have t28:0≤h-8 ∧ 0≤8-h:=by omega
+ have F:0≤-1-(30*k+185*r-194*e-132*g+270*i-259*v+88*D+250*e+66*c+15*x):=by clear * - hn;omega
+ exact _go 16 (_B 6 (_B 3 (_B 1 (_L D) (_B 2 (_L h) (_L w))) (_B 4 (_L r) (_B 5 (_L v) (_L i)))) (_B 9 (_B 7 (_L g) (_B 8 (_L e) (_L x))) (_B 11 (_B 10 (_L k) (_L c)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 14 (_B 7 (_B 3 (_B 1 (_L _cq465_19) (_B 2 (_L _cq465_18) (_L (_p _v8)))) (_B 5 (_B 4 (_L _cq465_20) (_L _cq465_21)) (_B 6 (_L _cq465_40) (_L _cq465_10)))) (_B 10 (_B 8 (_L _cq465_5) (_B 9 (_L _cq465_6) (_L (_p _v5)))) (_B 12 (_B 11 (_L _cq465_1) (_L _cq465_0)) (_B 13 (_L _cq465_22) (_L _cq465_27))))) (_B 21 (_B 17 (_B 15 (_L _cq465_8) (_B 16 (_L (_p _v10)) (_L _cq465_2))) (_B 19 (_B 18 (_L _cq465_3) (_L _cq465_9)) (_B 20 (_L _cq465_31) (_L (_p _v3))))) (_B 25 (_B 23 (_B 22 (_L (_p _v12)) (_L (_p _v4))) (_B 24 (_L (_p _v7)) (_L _cq465_4))) (_B 27 (_B 26 (_L _0) (_L _0)) (_B 28 (_L _0) (_L _0)))))) (_C 2 8 (_J 13 (_J 1 (_J 0 (_J 19 (_V 11 0xa0a6b14a313580c0a031600420e38060f0298090105) (_V 11 0x282b0c4d6034280e8c2c58010838e0183c08064c2890105)) (_J 0 (_V 3 0x40701010100) (_V 12 0x2829ac52c01c58056030280e8c2d0800e0183c0804ec2890105))) (_J 1 (_C 11 (-1) (_V 4 0x11401180111021a) (_J 0 (_V 12 0x2828e0348030280c5801083b6c1a8c403c0b4024051829a0105) (_J 0 (_V 12 0x282880516004280d0801083b6c1a8c403c0bc024051829a0105) (_V 13 0x282a101c58050830280c882d0802e41a04403c0b4024040829a0105)))) (_J 1 (_V 13 0x1083dd454c42806642877501580d4404070b3806be120f0282090105) (_V 12 0x1083c282b581f0c056034280e8c2ce01805682920f02d0090105)))) (_C 3 14 (_C 0 17 (_V 12 0x1083c155028701d90a30780f2c2ce01805542920f0201810a6c040829a1e190105) (_C 11 6 (_J 1 (_J 0 (_V 12 0xa0a6b076b0d580c0a03a30b1600420e38060f02d0090105) (_J 0 (_V 3 0x40701010100) (_V 12 0x2828046c28716016b0d580c0a03a30b420038060f02d0090105))) (_J 1 (_J 0 (_V 12 0xa0a6b076b0d580c0a03a30b1600420e38060f02d0090105) (_J 0 (_V 12 0xa0ac3075801c30d0a03a30b4200420e38060f02d0090105) (_V 12 0x282804142871601810d420c0a03a30b420038060f02d0090105))) (_J 1 (_V 13 0x420f7515310a390775014404070b380666120f028209581b0105) (_V 13 0x1083c2828061828701cb0a04280f6c2c0c4829238110f02701c581bd01a0105)))) (_V 13 0x160fb008580c1e032c0e01030a1b2c403c0ad824065829c4c1a1e190105))) (_V 12 0x583ec0216030780f2c2cb038e0183c0806042897f1a1e190105))) (_V 12 0x2c0f7f0a01600a21c05ec0330810442d603878081c5805042990205)) 25 ⟨⟨⟨⟨A,⟨B,C⟩⟩,⟨⟨E.1,E.2⟩,⟨F,G⟩⟩⟩,⟨⟨H.1,⟨H.2,K⟩⟩,⟨⟨L,M⟩,⟨N,O⟩⟩⟩⟩,⟨⟨⟨P,⟨S,T.1⟩⟩,⟨⟨T.2,U⟩,⟨V,d⟩⟩⟩,⟨⟨⟨j,n⟩,⟨o,p⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
+private theorem uDO2 (p:EdgeCore70 i v k r e w g a c x D h) (q:EdgeCase370 i v k r e w g a c x D h)
+ (s:h=8) : 0≤uxo.value i v k r e g c x D:=by
+ obtain ⟨K,j,l,T,m,t,u,C,E,O,F,L,n⟩:=p
+ obtain ⟨P,Q,U,S,y,A,z,Ua,Ub,Uc,M,B,W,o,V⟩:=q
+ have G:0≤h-8 ∧ 0≤8-h:=by omega
  have hg:0<g:=by omega
  suffices answer:0≤30*k+185*r-194*e-132*g+270*i-259*v+88*D+250*e+66*c+15*x by
   simp only[EdgeRate70.value,uxo,if_pos hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(30*k+185*r-194*e-132*g+270*i-259*v+88*D+250*e+66*c+15*x):=by clear * - hn;omega
- exact _go 20 (_B 6 (_B 3 (_B 1 (_L i) (_B 2 (_L v) (_L c))) (_B 4 (_L g) (_B 5 (_L x) (_L h)))) (_B 9 (_B 7 (_L k) (_B 8 (_L r) (_L w))) (_B 11 (_B 10 (_L D) (_L e)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 15 (_B 7 (_B 3 (_B 1 (_L _cq8f9_40) (_B 2 (_L (_p _v0)) (_L (_p _v1)))) (_B 5 (_B 4 (_L (_p _v4)) (_L _cq8f9_7)) (_B 6 (_L _cq8f9_2) (_L _cq8f9_3)))) (_B 11 (_B 9 (_B 8 (_L _cq8f9_8) (_L _cq8f9_10)) (_B 10 (_L _cq8f9_11) (_L _cq8f9_9))) (_B 13 (_B 12 (_L _cq8f9_23) (_L _cq8f9_0)) (_B 14 (_L _cq8f9_28) (_L _cq8f9_24))))) (_B 23 (_B 19 (_B 17 (_B 16 (_L _cq8f9_25) (_L _cq8f9_26)) (_B 18 (_L _cq8f9_29) (_L _cq8f9_30))) (_B 21 (_B 20 (_L _cq8f9_5) (_L _cq8f9_6)) (_B 22 (_L (_p _v10)) (_L _cq8f9_4)))) (_B 27 (_B 25 (_B 24 (_L _cq8f9_1) (_L (_p _v12))) (_B 26 (_L (_p _v2)) (_L _0))) (_B 29 (_B 28 (_L _0) (_L _0)) (_B 30 (_L _0) (_L _0)))))) (_J 11 (_V 13 0x2ae8298021c0a5c221829525800a4d4c441bfc2900aba0a382b8028b09480a283180284021c0a0c5c182812400) (_J 11 (_V 13 0x25202990aba0a60087029708860a541980293531106ff0a402ae828e0c600a2c0660287021c0a0c5c182812400) (_J 11 (_C 7 21 (_V 9 0x31801170e13030e030c020b06070702051a) (_C 0 0 (_C 7 22 (_V 9 0x31801170e13030e020b06070402051c031b) (_J 13 (_V 13 0x1d460c45c1c580a30293750ea80d440b420a3f0858040f037b010100) (_J 13 (_V 13 0x3180a64112429801a80a5ee440112428e04200a3407a028b02a00a200988287b40306f70a04042429c0c00) (_J 13 (_V 13 0x4219751831170716fc13750e440d3f08660758040f037b010100) (_C 11 11 (_J 9 (_V 13 0x1d460c45c0a30293750e070c440b420aa809380858040f0382010100) (_J 18 (_V 13 0x285c08d8294db120a0d420a4209380658040f03f001701dfb1c0100) (_V 14 0x42029901030a5d6c580c8829302910a480a4428e018e0a2c0c48287013b0a1805802843c03012f0a0409d829d0400))) (_V 14 0x211815171515019c0a508438302d082abc22301560103c0f3c04046029d0100)))))) (_C 6 19 (_V 13 0x42194d184d1738154d0e160758040f0331027c1c271b6c1a0100) (_V 13 0x4219421801a20a51083b2c31082ce02160103c0d8070076429b351a0100)))) (_V 13 0x150029908da0a6025d829509780a4f2c44246c29008da0a3810e028b04080a283180284021c0a0c63982812400)))) 26 ⟨⟨⟨⟨bad,⟨t0,t1⟩⟩,⟨⟨t10,t11⟩,⟨t12.1,t12.2⟩⟩⟩,⟨⟨⟨t13,t14⟩,⟨t15,t16⟩⟩,⟨⟨t18,t2⟩,⟨t23,t24.1⟩⟩⟩⟩,⟨⟨⟨⟨t24.2,t25⟩,⟨t26,t27⟩⟩,⟨⟨t28.1,t28.2⟩,⟨t3,t4⟩⟩⟩,⟨⟨⟨t7,t8⟩,⟨t9,_r0⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
+ have H:0≤-1-(30*k+185*r-194*e-132*g+270*i-259*v+88*D+250*e+66*c+15*x):=by clear * - hn;omega
+ exact _go 20 (_B 6 (_B 3 (_B 1 (_L D) (_B 2 (_L h) (_L w))) (_B 4 (_L r) (_B 5 (_L v) (_L i)))) (_B 9 (_B 7 (_L g) (_B 8 (_L e) (_L x))) (_B 11 (_B 10 (_L k) (_L c)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 15 (_B 7 (_B 3 (_B 1 (_L _cq465_23) (_B 2 (_L _cq465_24) (_L _cq465_25))) (_B 5 (_B 4 (_L _cq465_1) (_L (_p _v12))) (_B 6 (_L (_p _v8)) (_L _cq465_5)))) (_B 11 (_B 9 (_B 8 (_L _cq465_6) (_L _cq465_40)) (_B 10 (_L (_p _v5)) (_L _cq465_7))) (_B 13 (_B 12 (_L _cq465_28) (_L (_p _v10))) (_B 14 (_L _cq465_9) (_L _cq465_10))))) (_B 23 (_B 19 (_B 17 (_B 16 (_L _cq465_8) (_L (_p _v7))) (_B 18 (_L _cq465_11) (_L _cq465_29))) (_B 21 (_B 20 (_L _cq465_26) (_L (_p _v4))) (_B 22 (_L _cq465_0) (_L _cq465_4)))) (_B 27 (_B 25 (_B 24 (_L _cq465_2) (_L _cq465_3)) (_B 26 (_L _cq465_30) (_L _0))) (_B 29 (_B 28 (_L _0) (_L _0)) (_B 30 (_L _0) (_L _0)))))) (_J 0 (_V 13 0x2ae8284021c0a0c221829025800a194c641bfc2930aba0a042b8028009480a3c318028a021c0a145c182892408) (_J 0 (_V 13 0x252028c0aba0a10087028308860a401980286531906ff0a4c2ae82810c600a00066028d021c0a145c182892408) (_J 0 (_C 3 21 (_V 9 0x30401030e06030103150200060d0714051a) (_C 5 0 (_C 3 22 (_V 9 0x30401030e0603010200060d0414051c031b) (_J 11 (_V 13 0x1d410c40c1c580a302867501a80b4400420f3f0e580a0f057b090108) (_J 11 (_V 13 0x3180a30112428401a80a0ee44c112428104200a2c07a028002a00a38098828db40506f70a24042429c0c08) (_J 11 (_V 13 0x420c750431030716fc067501440b3f0e660d580a0f057b090108) (_C 11 11 (_J 17 (_V 13 0x1d410c40c0a30286750107154400420fa811380e580a0f0582090108) (_J 18 (_V 13 0x280c08d8287db120a0b420f42113818580a0f05f009701dfb1c0108) (_V 14 0x42028c01030a0d6c580c8828602910a480a44281018e0a000c4828d013b0a60058028a3c05012f0a2409d829d0408))) (_V 14 0x210415031510019c0a1c84043001083ebc3a305d60283c173c24046029d0108)))))) (_C 9 19 (_V 13 0x420c4d044d0338104d01160d580a0f0531147c1c271b6c1a0108) (_V 13 0x420c420401a20a1d08072c550800e03960283c158070076429b351a0108)))) (_V 13 0x150028c08da0a1025d829009780a1b2c64246c29308da0a0410e028004080a3c318028a021c0a1463982892408)))) 26 ⟨⟨⟨⟨A,⟨B.1,B.2⟩⟩,⟨⟨C,E⟩,⟨F,G.1⟩⟩⟩,⟨⟨⟨G.2,H⟩,⟨K,L⟩⟩,⟨⟨M,O⟩,⟨P,Q⟩⟩⟩⟩,⟨⟨⟨⟨S,T⟩,⟨U,V⟩⟩,⟨⟨W,j⟩,⟨l,m⟩⟩⟩,⟨⟨⟨n.1,n.2⟩,⟨o,_r0⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
 theorem uBUS (height:h=8) : uxo.Good h:=by
  refine ⟨by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts
@@ -247,54 +247,54 @@ set_option maxHeartbeats 1800000
 namespace ProximityPrize.SubmissionBinaryLower.T60
 variable {i v k r e w g a c x D h:ℤ}
 def uvG : EdgeRate70 :=⟨18,118,-135,-79,270,-270,53,0,39,9⟩
-private theorem uDPB (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
- (height:h=8) : 0≤uvG.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
- have t23:0≤h-8 ∧ 0≤8-h:=by omega
+private theorem uDPB (l:EdgeCore70 i v k r e w g a c x D h) (m:EdgeCase070 i v k r e w g a c x D h)
+ (q:h=8) : 0≤uvG.value i v k r e g c x D:=by
+ obtain ⟨H,n,U,s,M,o,p,b,t,E,O,P,L⟩:=l
+ obtain ⟨F,T,d,A,u,y,C,B,K,V⟩:=m
+ have N:0≤h-8 ∧ 0≤8-h:=by omega
  have hg:¬0<g:=by omega
  suffices answer:0≤18*k+118*r-135*e-79*g+270*i-270*v+53*D+39*c+9*x by
   simp only[EdgeRate70.value,uvG,if_neg hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(18*k+118*r-135*e-79*g+270*i-270*v+53*D+39*c+9*x):=by clear * - hn;omega
- exact _go 17 (_B 6 (_B 3 (_B 1 (_L i) (_B 2 (_L v) (_L c))) (_B 4 (_L g) (_B 5 (_L x) (_L h)))) (_B 9 (_B 7 (_L k) (_B 8 (_L r) (_L w))) (_B 10 (_L D) (_B 11 (_L e) (_L ((r-e)/2)))))) (_B 14 (_B 7 (_B 3 (_B 1 (_L _cq8f9_36) (_B 2 (_L (_p _v0)) (_L (_p _v1)))) (_B 5 (_B 4 (_L (_p _v4)) (_L _cq8f9_7)) (_B 6 (_L _cq8f9_2) (_L _cq8f9_3)))) (_B 10 (_B 8 (_L (_p _v3)) (_B 9 (_L (_p (_g _v3))) (_L _cq8f9_12))) (_B 12 (_B 11 (_L _cq8f9_13) (_L _cq8f9_14)) (_B 13 (_L _cq8f9_33) (_L _cq8f9_0))))) (_B 21 (_B 17 (_B 15 (_L _cq8f9_15) (_B 16 (_L _cq8f9_32) (_L _cq8f9_16))) (_B 19 (_B 18 (_L _cq8f9_5) (_L _cq8f9_6)) (_B 20 (_L _cq8f9_4) (_L (_p _v7))))) (_B 25 (_B 23 (_B 22 (_L _cq8f9_17) (_L _cq8f9_1)) (_B 24 (_L (_p _v2)) (_L _0))) (_B 27 (_B 26 (_L _0) (_L _0)) (_B 28 (_L _0) (_L _0)))))) (_C 11 (-1) (_V 4 0x114011301060218) (_J 15 (_J 10 (_V 12 0x4e1787160215010e0a4e0847b03c05cc28a9e086a04120385010200) (_V 12 0x9c5c185a1c4d0445d83fd835f0293c20d410240c07c82810100)) (_J 15 (_C 6 23 (_J 14 (_J 11 (_V 13 0x9c5c444c4844483cd438043828b12094f0876050903fc01ec180100) (_V 12 0x271787131211120f350e010e0a34486a202d3c20240c08702810100)) (_J 14 (_V 3 0x211010f010e) (_J 14 (_V 13 0x9c5c444c187c291021c0a38043828d021c0a253c21d814d410240c0828299ec180100) (_J 11 (_J 12 (_V 12 0x9c5e1c4c0444483c2439d830043828b12094f083504fc010100) (_J 12 (_V 13 0x27170111120f090e110c010e0a2c48253c221c14d413f00404382980100) (_J 12 (_V 12 0x9c5e1c4c0444483c2439d830043828b88094f08350486010100) (_V 13 0x9c5c0444483c24384430043828b01094f0887053504010d0a0404382980100)))) (_C 11 0 (_V 4 0x113010b0106021b) (_V 13 0x9c5c0444483c2438043828d121a010b4f0887053504021c0a04043829b0100)))))) (_J 14 (_V 11 0x27171113350e010e0a353c21d814240c08702811219ec180100) (_J 14 (_V 3 0x211010f010e) (_J 14 (_J 12 (_J 11 (_V 12 0x751701950a4cd438058828c032a0a2cd427b4227c106c0c0bd428101190300) (_C 11 0 (_V 4 0x113010c0106021b) (_V 13 0x9c5c04444838043828d010c121a4f08870535040903021c0a04043829b0100))) (_J 12 (_J 11 (_V 13 0x7517350e330c032a0a2cd427b42006542859f041b0302f50a0404640ca82980300) (_Z 11 12)) (_J 12 (_J 11 (_V 12 0x1d45c0654293350e01620a300ca828b01970a27b4227c106c0c064c28101190300) (_Z 26 12)) (_J 11 (_V 13 0x7517350e330c032a0a2c0827b42006542859f041b0303280a0404640ca82980300) (_C 11 0 (_V 4 0x113010b0106021b) (_V 13 0x9c5c04444838043828d121a010b4f08870535040903021c0a04043829b0100)))))) (_V 12 0x271711131112090e010e0a353c21d814d41008702811219ec180100))))) (_J 16 (_C 8 0 (_J 11 (_V 12 0x4e1701166a10220f02180a2e78200438285120302190a04846808702980200) (_C 11 0 (_V 4 0x113010b0106021c) (_V 12 0x4e1701166a10220f02180a3678200438285120304310a04087029c211a0200))) (_V 11 0x271744168713351076194f08090302024201ba1a0100)) (_J 16 (_V 3 0x1110110010f) (_V 3 0x11101100119)))))) 24 ⟨⟨⟨⟨bad,⟨t0,t1⟩⟩,⟨⟨t10,t11⟩,⟨t12.1,t12.2⟩⟩⟩,⟨⟨t13.1,⟨t13.2,t14⟩⟩,⟨⟨t15,t16⟩,⟨t19,t2⟩⟩⟩⟩,⟨⟨⟨t20,⟨t21,t22⟩⟩,⟨⟨t23.1,t23.2⟩,⟨t4,t5⟩⟩⟩,⟨⟨⟨t6,t7⟩,⟨t9,_r0⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
-private theorem uDPC (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase170 i v k r e w g a c x D h)
- (height:h=8) : 0≤uvG.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
- have t29:0≤h-8 ∧ 0≤8-h:=by omega
+ have G:0≤-1-(18*k+118*r-135*e-79*g+270*i-270*v+53*D+39*c+9*x):=by clear * - hn;omega
+ exact _go 17 (_B 6 (_B 3 (_B 1 (_L D) (_B 2 (_L h) (_L w))) (_B 4 (_L r) (_B 5 (_L v) (_L i)))) (_B 9 (_B 7 (_L g) (_B 8 (_L e) (_L x))) (_B 10 (_L k) (_B 11 (_L c) (_L ((r-e)/2)))))) (_B 14 (_B 7 (_B 3 (_B 1 (_L _cq465_12) (_B 2 (_L _cq465_14) (_L _cq465_33))) (_B 5 (_B 4 (_L (_p _v10)) (_L (_p _v6))) (_B 6 (_L (_p (_g _v6))) (_L _cq465_36)))) (_B 10 (_B 8 (_L (_p _v5)) (_B 9 (_L _cq465_32) (_L _cq465_2))) (_B 12 (_B 11 (_L _cq465_3) (_L _cq465_4)) (_B 13 (_L _cq465_5) (_L _cq465_6))))) (_B 21 (_B 17 (_B 15 (_L (_p _v8)) (_B 16 (_L _cq465_7) (_L _cq465_17))) (_B 19 (_B 18 (_L _cq465_0) (_L _cq465_13)) (_B 20 (_L _cq465_1) (_L _cq465_15)))) (_B 25 (_B 23 (_B 22 (_L (_p _v4)) (_L (_p _v3))) (_B 24 (_L _cq465_16) (_L _0))) (_B 27 (_B 26 (_L _0) (_L _0)) (_B 28 (_L _0) (_L _0)))))) (_C 11 (-1) (_V 4 0x116010b010a0218) (_J 8 (_J 20 (_V 12 0x4e0387130217010e0a2e0833b02005cc2949e056a0f120e85070206) (_V 12 0x9c0c184e1c2d0431d823d845f0513c14d43c243807c82870106)) (_J 8 (_C 9 23 (_J 1 (_J 0 (_V 13 0x9c0c442c48304820d404043828012104f057609090efc07ec180106) (_V 12 0x2703870b120c12083501010e0a44486a20013c14243808702870106)) (_J 1 (_V 3 0x20c01080101) (_J 1 (_V 13 0x9c0c442c187c28c021c0a040438291021c0a413c15d824d43c24380828299ec180106) (_J 0 (_J 2 (_V 12 0x9c0e1c2c043048202405d808043828012104f05350ffc070106) (_J 2 (_V 13 0x2703010c120809011102010e0a0048413c161c24d43ff01c04382980106) (_J 2 (_V 12 0x9c0e1c2c043048202405d808043828088104f05350f86070106) (_V 13 0x9c0c0430482024044408043828001104f058709350f010d0a1c04382980106)))) (_C 11 0 (_V 4 0x10b0100010a021b) (_V 13 0x9c0c0430482024040438291121a01004f058709350f021c0a1c043829b0106)))))) (_J 1 (_V 11 0x2703110b3501010e0a453c15d824243808702871219ec180106) (_J 1 (_V 3 0x20c01080101) (_J 1 (_J 2 (_J 0 (_V 12 0x750301950a2cd4040588282032a0a00d443b4167c3c6c380bd428701190306) (_C 11 0 (_V 4 0x10b0102010a021b) (_V 13 0x9c0c0430480404382910102121a4f058709350f090e021c0a1c043829b0106))) (_J 2 (_J 0 (_V 13 0x750335013302032a0a00d443b41406542899f0f1b0e02f50a1c04640ca82980306) (_Z 0 2)) (_J 2 (_J 0 (_V 12 0x1d40c065428b350101620a080ca828001970a43b4167c3c6c38064c28701190306) (_Z 26 2)) (_J 0 (_V 13 0x750335013302032a0a000843b41406542899f0f1b0e03280a1c04640ca82980306) (_C 11 0 (_V 4 0x10b0100010a021b) (_V 13 0x9c0c043048040438291121a01004f058709350f090e021c0a1c043829b0106)))))) (_V 12 0x2703110b110d0901010e0a453c15d824d43c08702871219ec180106))))) (_J 18 (_C 2 0 (_J 0 (_V 12 0x4e0301136a12220802180a0278140438289120e02190a1c846808702980206) (_C 11 0 (_V 4 0x10b0100010a021c) (_V 12 0x4e0301136a12220802180a4678140438289120e04310a1c087029c211a0206))) (_V 11 0x27034413870b351276194f05090e02154207ba1a0106)) (_J 18 (_V 3 0x10c01120108) (_V 3 0x10c01120119)))))) 24 ⟨⟨⟨⟨A,⟨B,C⟩⟩,⟨⟨E,F.1⟩,⟨F.2,G⟩⟩⟩,⟨⟨H,⟨K,L.1⟩⟩,⟨⟨L.2,M⟩,⟨N.1,N.2⟩⟩⟩⟩,⟨⟨⟨O,⟨P,T⟩⟩,⟨⟨U,V⟩,⟨b,d⟩⟩⟩,⟨⟨⟨n,o⟩,⟨p,_r0⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
+private theorem uDPC (A:EdgeCore70 i v k r e w g a c x D h) (B:EdgeCase170 i v k r e w g a c x D h)
+ (Q:h=8) : 0≤uvG.value i v k r e g c x D:=by
+ obtain ⟨C,S,E,T,F,U,G,V,W,H,K,L,b⟩:=A
+ obtain ⟨M,d,f,j,l,m,n,o,p,q,s,N,t,u,y,z⟩:=B
+ have O:0≤h-8 ∧ 0≤8-h:=by omega
  have hg:0<g:=by omega
  suffices answer:0≤18*k+118*r-135*e-79*g+270*i-270*v+53*D+39*c+9*x by
   simp only[EdgeRate70.value,uvG,if_pos hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(18*k+118*r-135*e-79*g+270*i-270*v+53*D+39*c+9*x):=by clear * - hn;omega
- linarith only[bad,t0,t10,t11,t13,t2,t24,t29,t4,t6,t9]
-private theorem uDPD (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase270 i v k r e w g a c x D h)
- (height:h=8) : 0≤uvG.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
- have t31:0≤h-8 ∧ 0≤8-h:=by omega
+ have P:0≤-1-(18*k+118*r-135*e-79*g+270*i-270*v+53*D+39*c+9*x):=by clear * - hn;omega
+ linarith only[P,C,K,L,M,E,N,O,F,G,H]
+private theorem uDPD (s:EdgeCore70 i v k r e w g a c x D h) (t:EdgeCase270 i v k r e w g a c x D h)
+ (Ua:h=8) : 0≤uvG.value i v k r e g c x D:=by
+ obtain ⟨K,u,T,Ub,B,y,Uc,L,z,j,F,Ud,M⟩:=s
+ obtain ⟨b,q,C,N,A,Ue,Uf,Ug,Uh,Ui,Uj,H,U,Q,S,Uk,d,O⟩:=t
+ have E:0≤h-8 ∧ 0≤8-h:=by omega
  have hg:0<g:=by omega
  suffices answer:0≤18*k+118*r-135*e-79*g+270*i-270*v+53*D+39*c+9*x by
   simp only[EdgeRate70.value,uvG,if_pos hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(18*k+118*r-135*e-79*g+270*i-270*v+53*D+39*c+9*x):=by clear * - hn;omega
- exact _go 18 (_B 6 (_B 3 (_B 1 (_L i) (_B 2 (_L v) (_L c))) (_B 4 (_L g) (_B 5 (_L x) (_L h)))) (_B 9 (_B 7 (_L k) (_B 8 (_L r) (_L w))) (_B 11 (_B 10 (_L D) (_L e)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 16 (_B 8 (_B 4 (_B 2 (_B 1 (_L _cq8f9_36) (_L (_p _v0))) (_B 3 (_L (_p _v1)) (_L (_p _v4)))) (_B 6 (_B 5 (_L _cq8f9_2) (_L _cq8f9_3)) (_B 7 (_L _cq8f9_8) (_L _cq8f9_10)))) (_B 12 (_B 10 (_B 9 (_L _cq8f9_11) (_L _cq8f9_9)) (_B 11 (_L _cq8f9_18) (_L _cq8f9_0))) (_B 14 (_B 13 (_L _cq8f9_19) (_L _cq8f9_20)) (_B 15 (_L _cq8f9_21) (_L _cq8f9_27))))) (_B 24 (_B 20 (_B 18 (_B 17 (_L _cq8f9_31) (_L _cq8f9_39)) (_B 19 (_L _cq8f9_22) (_L _cq8f9_5))) (_B 22 (_B 21 (_L _cq8f9_6) (_L _cq8f9_4)) (_B 23 (_L (_p _v7)) (_L _cq8f9_1)))) (_B 28 (_B 26 (_B 25 (_L (_p _v12)) (_L (_p _v2))) (_B 27 (_L _0) (_L _0))) (_B 30 (_B 29 (_L _0) (_L _0)) (_B 31 (_L _0) (_B 32 (_L _0) (_L _0))))))) (_C 11 (-1) (_V 4 0x11601150105021a) (_C 7 17 (_C 8 10 (_C 2 21 (_J 18 (_V 4 0x41301120109011d) (_J 18 (_J 16 (_J 8 (_V 4 0x41301090108011d) (_V 13 0x6170b1502133512f610060c270928087c040903fc01f81a0100)) (_C 11 0 (_V 4 0x11501100105021e) (_J 8 (_V 4 0x41301090108011d) (_V 13 0x185c2c54084cd4481833d82c9c24a021f010240c07c8281f81e0100)))) (_J 18 (_V 6 0x118051301120206011c011b) (_C 6 6 (_V 12 0x270674c5c0870295020e0a4c075c292d40ed30cec0b03460a18900c08c429e0400) (_C 1 0 (_V 11 0x9c661c54684d0448d439a018240e6004043829f121e0100) (_C 11 7 (_V 8 0x11502130112010b020601050220011f) (_J 17 (_V 12 0x6178715112e0a4c06f429203870a44d4381833d82c9c24240c05d829b0100) (_V 13 0x185c7c56a8505048d4441833d82c9c25a010240c0778281d0200100)))))))) (_J 15 (_J 16 (_J 8 (_J 10 (_C 8 0 (_V 12 0x11702180a41a83c8830682938240438284120302190a048478087029a0200) (_V 11 0x44178715350f760d0d0a2709090302024201ba1e0100)) (_J 10 (_V 3 0x413010a0108) (_V 13 0x61740156813f610350e060c270a0d0847040903c7018e1a0100))) (_V 13 0x6170b156814f610350f060c1a087c040903fc01271df81a0100)) (_C 11 0 (_V 4 0x11501100105021e) (_J 8 (_J 10 (_C 8 0 (_V 12 0x10d0a54d43c483034289c24043828788040903010e0a04487c044029e0100) (_V 12 0x8717010c0a55a83fa834682938240810480e1c0405c429f041e0200)) (_J 10 (_V 3 0x413010a0108) (_V 13 0x185c2c55a04cd43c1833d82c9c283421f010240c07c8281f81e0100))) (_V 13 0x185c2c55a050d43c1833d82c6821f010240c07c8281f81e271d0100)))) (_J 10 (_V 12 0x185e1c551c4d1c3cd4381833d82c34289c24240c05d82810100) (_J 10 (_V 12 0x185e1c5484511c3cd4381833d82c6828240c05d8281271d0100) (_V 12 0x185e1c55ec4d1c3cd4381833d82c9c283418240c05d82810100))))) (_V 12 0x1a198717010e0a574051a83ba834d024480c740405c429c681b0200)) (_V 12 0x3464185c05f42956814350e060c1a09f6070903c701471b0100))) 26 ⟨⟨⟨⟨⟨bad,t0⟩,⟨t1,t10⟩⟩,⟨⟨t12.1,t12.2⟩,⟨t13,t14⟩⟩⟩,⟨⟨⟨t15,t16⟩,⟨t17,t2⟩⟩,⟨⟨t24.1,t24.2⟩,⟨t25,t26⟩⟩⟩⟩,⟨⟨⟨⟨t27,t29⟩,⟨t30,t31.1⟩⟩,⟨⟨t31.2,t4⟩,⟨t5,t7⟩⟩⟩,⟨⟨⟨t8,t9⟩,⟨_r0,_r0⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,⟨_r0,_r0⟩⟩⟩⟩⟩⟩ (by decide +kernel)
-private theorem uDPE (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase370 i v k r e w g a c x D h)
- (height:h=8) : 0≤uvG.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
- have t28:0≤h-8 ∧ 0≤8-h:=by omega
+ have G:0≤-1-(18*k+118*r-135*e-79*g+270*i-270*v+53*D+39*c+9*x):=by clear * - hn;omega
+ exact _go 18 (_B 6 (_B 3 (_B 1 (_L D) (_B 2 (_L h) (_L w))) (_B 4 (_L r) (_B 5 (_L v) (_L i)))) (_B 9 (_B 7 (_L g) (_B 8 (_L e) (_L x))) (_B 11 (_B 10 (_L k) (_L c)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 16 (_B 8 (_B 4 (_B 2 (_B 1 (_L _cq465_19) (_L _cq465_4)) (_B 3 (_L _cq465_11) (_L _cq465_5))) (_B 6 (_B 5 (_L _cq465_6) (_L (_p _v8))) (_B 7 (_L _cq465_36) (_L _cq465_20)))) (_B 12 (_B 10 (_B 9 (_L _cq465_21) (_L (_p _v5))) (_B 11 (_L _cq465_1) (_L _cq465_2))) (_B 14 (_B 13 (_L _cq465_3) (_L _cq465_8)) (_B 15 (_L _cq465_18) (_L _cq465_27))))) (_B 24 (_B 20 (_B 18 (_B 17 (_L _cq465_31) (_L _cq465_0)) (_B 19 (_L _cq465_22) (_L _cq465_9))) (_B 22 (_B 21 (_L _cq465_39) (_L (_p _v10))) (_B 23 (_L _cq465_10) (_L (_p _v4))))) (_B 28 (_B 26 (_B 25 (_L (_p _v3)) (_L (_p _v12))) (_B 27 (_L _0) (_L _0))) (_B 30 (_B 29 (_L _0) (_L _0)) (_B 31 (_L _0) (_B 32 (_L _0) (_L _0))))))) (_C 11 (-1) (_V 4 0x1180101010c021a) (_C 3 17 (_C 2 10 (_C 10 21 (_J 14 (_V 4 0x403010e010d011d) (_J 14 (_J 16 (_J 2 (_V 4 0x403010d0102011d) (_V 13 0x60a0b010203350ef6100607270d28027c0b0905fc09f81a0106)) (_C 11 0 (_V 4 0x1010110010c021e) (_J 2 (_V 4 0x403010d0102011d) (_V 13 0x18282c04080cd438181fd8449c34a009f02c241407c8289f81e0106)))) (_J 14 (_V 6 0x1190503010e0213011c011b) (_C 9 6 (_V 12 0x270574c280870281020e0a0c075c28ed412d307ec1103460a4c901408c429e0406) (_C 4 0 (_V 11 0x9c561c04680d0438d449a04c24166024043829f121e0106) (_C 11 7 (_V 8 0x1010203010e01110213010c0220011f) (_J 20 (_V 12 0x60a8701112e0a0c06f428e03870a50d448181fd8449c34241405d829b0106) (_V 13 0x18287c06a8105038d450181fd8449c35a02c24140778289d0200106)))))))) (_J 15 (_J 16 (_J 2 (_J 0 (_C 2 0 (_V 12 0x10a02180a41a83c881c68013834043828b120502190a248478087029a0206) (_V 11 0x440a8701350f76080d00270d090502174209ba1e0106)) (_J 0 (_V 3 0x40301000102) (_V 13 0x60a40016803f6103512060727000d02470b0905c7098e1a0106))) (_V 13 0x60a0b016804f610350f06071a027c0b0905fc09271df81a0106)) (_C 11 0 (_V 4 0x1010110010c021e) (_J 2 (_J 0 (_C 2 0 (_V 12 0x10d0a04d43c481c34009c340438296880b0905010e0a24487c044029e0106) (_V 12 0x870a010c0a05a83fa82068013834082c48161c2405c429f041e0206)) (_J 0 (_V 3 0x40301000102) (_V 13 0x18282c05a00cd43c181fd8449c003409f02c241407c8289f81e0106))) (_V 13 0x18282c05a010d43c181fd8446809f02c241407c8289f81e271d0106)))) (_J 0 (_V 12 0x182a1c051c0d1c3cd448181fd84434009c34241405d82890106) (_J 0 (_V 12 0x182a1c0484111c3cd448181fd8446800241405d8289271d0106) (_V 12 0x182a1c05ec0d1c3cd448181fd8449c00344c241405d82890106))))) (_V 12 0x1a15870a010e0a074011a84ba820d0344814742405c429c681b0206)) (_V 12 0x3454182805f42816804351206071a0df6160905c709471b0106))) 26 ⟨⟨⟨⟨⟨A,B⟩,⟨C,E.1⟩⟩,⟨⟨E.2,F⟩,⟨G,H.1⟩⟩⟩,⟨⟨⟨H.2,K⟩,⟨L,M.1⟩⟩,⟨⟨M.2,N⟩,⟨O,Q⟩⟩⟩⟩,⟨⟨⟨⟨S,T⟩,⟨U,b⟩⟩,⟨⟨d,j⟩,⟨q,u⟩⟩⟩,⟨⟨⟨y,z⟩,⟨_r0,_r0⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,⟨_r0,_r0⟩⟩⟩⟩⟩⟩ (by decide +kernel)
+private theorem uDPE (l:EdgeCore70 i v k r e w g a c x D h) (m:EdgeCase370 i v k r e w g a c x D h)
+ (o:h=8) : 0≤uvG.value i v k r e g c x D:=by
+ obtain ⟨G,n,O,p,H,q,s,K,M,P,B,N,j⟩:=l
+ obtain ⟨Q,V,S,T,t,A,u,y,z,Ua,L,C,b,Ub,U⟩:=m
+ have E:0≤h-8 ∧ 0≤8-h:=by omega
  have hg:0<g:=by omega
  suffices answer:0≤18*k+118*r-135*e-79*g+270*i-270*v+53*D+39*c+9*x by
   simp only[EdgeRate70.value,uvG,if_pos hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(18*k+118*r-135*e-79*g+270*i-270*v+53*D+39*c+9*x):=by clear * - hn;omega
- exact _go 17 (_B 6 (_B 3 (_B 1 (_L i) (_B 2 (_L v) (_L c))) (_B 4 (_L g) (_B 5 (_L x) (_L h)))) (_B 9 (_B 7 (_L k) (_B 8 (_L r) (_L w))) (_B 11 (_B 10 (_L D) (_L e)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 14 (_B 7 (_B 3 (_B 1 (_L _cq8f9_36) (_B 2 (_L (_p _v0)) (_L (_p _v1)))) (_B 5 (_B 4 (_L (_p _v4)) (_L _cq8f9_7)) (_B 6 (_L _cq8f9_2) (_L _cq8f9_3)))) (_B 10 (_B 8 (_L _cq8f9_8) (_B 9 (_L _cq8f9_10) (_L _cq8f9_11))) (_B 12 (_B 11 (_L _cq8f9_9) (_L _cq8f9_23)) (_B 13 (_L _cq8f9_0) (_L _cq8f9_28))))) (_B 21 (_B 17 (_B 15 (_L _cq8f9_24) (_B 16 (_L _cq8f9_25) (_L _cq8f9_26))) (_B 19 (_B 18 (_L _cq8f9_30) (_L _cq8f9_5)) (_B 20 (_L _cq8f9_6) (_L _cq8f9_4)))) (_B 24 (_B 22 (_L _cq8f9_1) (_B 23 (_L (_p _v12)) (_L (_p _v2)))) (_B 26 (_B 25 (_L _0) (_L _0)) (_B 27 (_L _0) (_L _0)))))) (_J 11 (_V 13 0x88161b1501950a5009342926d10880e010a0a32602dd42a7c106c0c0dd82810300) (_J 11 (_V 13 0x1d45e20586c540a7c2948c126d10880e9f0b010a0a208c1c6c0c09b02810300) (_J 11 (_C 0 0 (_C 7 22 (_V 9 0x31601150e12030e020b0607040205190318) (_J 13 (_V 13 0x1740a5a68540a8c29408a90a4805d028e02200a340b7828cda0bc30a01090a10b40c19582810500) (_J 13 (_V 13 0x1110a5c06b4296b915082f0a5006b428e01730a37d02c11f828801310a1cfc0c14dc28199190700) (_J 13 (_V 13 0xc31701740a5a68540a8c29403910a4805d028eda0d02de0a30057428701090a10b40c19582810500) (_J 9 (_V 13 0x1740a5a6854160429408a90a4805d028eda0bc30a02200a240b7828801090a10b40c0de02810500) (_J 17 (_V 12 0x18561c50054c293f611060d270a280935040903fc017c190100) (_C 11 11 (_V 14 0x1385e1c5409f429404140a4805c429101710a3ba82c0910287016f0a19a810480e1c040b7829b0200) (_V 14 0x69c293121a120f120dfb0c270a4c0913089a053504090302090a0404d029b0100)))))))) (_V 13 0x30c5c05d02969a1502a30a50a44805d028e02de0a33682c057428701090a10b40c19582980500)) (_V 13 0x5017641601950a52cc4a6841903b0830d82c942a7c106c0c0d482810300)))) 24 ⟨⟨⟨⟨bad,⟨t0,t1⟩⟩,⟨⟨t10,t11⟩,⟨t12.1,t12.2⟩⟩⟩,⟨⟨t13,⟨t14,t15⟩⟩,⟨⟨t16,t18⟩,⟨t2,t23⟩⟩⟩⟩,⟨⟨⟨t24.1,⟨t24.2,t25⟩⟩,⟨⟨t27,t28.1⟩,⟨t28.2,t4⟩⟩⟩,⟨⟨t7,⟨t8,t9⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
+ have F:0≤-1-(18*k+118*r-135*e-79*g+270*i-270*v+53*D+39*c+9*x):=by clear * - hn;omega
+ exact _go 17 (_B 6 (_B 3 (_B 1 (_L D) (_B 2 (_L h) (_L w))) (_B 4 (_L r) (_B 5 (_L v) (_L i)))) (_B 9 (_B 7 (_L g) (_B 8 (_L e) (_L x))) (_B 11 (_B 10 (_L k) (_L c)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 14 (_B 7 (_B 3 (_B 1 (_L _cq465_23) (_B 2 (_L (_p _v8)) (_L _cq465_24))) (_B 5 (_B 4 (_L _cq465_25) (_L _cq465_5)) (_B 6 (_L _cq465_6) (_L _cq465_36)))) (_B 10 (_B 8 (_L (_p _v5)) (_B 9 (_L _cq465_4) (_L _cq465_1))) (_B 12 (_B 11 (_L _cq465_28) (_L (_p _v12))) (_B 13 (_L _cq465_7) (_L _cq465_0))))) (_B 21 (_B 17 (_B 15 (_L (_p _v10)) (_B 16 (_L _cq465_9) (_L _cq465_11))) (_B 19 (_B 18 (_L _cq465_8) (_L _cq465_29)) (_B 20 (_L _cq465_10) (_L _cq465_26)))) (_B 24 (_B 22 (_L _cq465_2) (_B 23 (_L _cq465_3) (_L (_p _v4)))) (_B 26 (_B 25 (_L _0) (_L _0)) (_B 27 (_L _0) (_L _0)))))) (_J 0 (_V 13 0x880b1b0901950a2009342846d148802010a0a366001d4467c306c040dd82870306) (_J 0 (_V 13 0x1d43a202c6c240a7c2888c046d1488029f00010a0a4c8c3c6c0409b02870306) (_J 0 (_C 5 0 (_C 3 22 (_V 9 0x30b01090e0403020200060f041705190318) (_J 10 (_V 13 0x1740a2e68240a8c28808a90a1005d028202200a280b7828dda00c31101090a30b40419582870506) (_J 10 (_V 13 0x1110a3806b428bb909082f0a2006b428201730a2bd00011f829301310a3cfc0414dc28799190706) (_J 10 (_V 13 0xc30e01740a2e68240a8c28803910a1005d0282da0a02de0a34057428f01090a30b40419582870506) (_J 16 (_V 13 0x1740a2e6824160428808a90a1005d0282da00c31102200a400b7829301090a30b4040de02870506) (_J 18 (_V 12 0x18261c20054c285f612060a27112810350c0901fc077c190106) (_C 11 11 (_V 14 0x1383a1c2409f428804140a1005c429201710a0ba800091028f016f0a59a83048061c1c0b7829b0206) (_V 14 0x69c285121a1203120afb0d27114c1013139a15350c090102090a1c04d029b0106)))))))) (_V 13 0x30c3805d028b9a0902a30a20a41005d028202de0a376800057428f01090a30b40419582980506)) (_V 13 0x500e640b01950a22cc126851900b0834d80094467c306c040d482870306)))) 24 ⟨⟨⟨⟨A,⟨B,C.1⟩⟩,⟨⟨C.2,E.1⟩,⟨E.2,F⟩⟩⟩,⟨⟨G,⟨H,K⟩⟩,⟨⟨L,M⟩,⟨N,O⟩⟩⟩⟩,⟨⟨⟨P,⟨Q,S⟩⟩,⟨⟨T,U⟩,⟨V,b⟩⟩⟩,⟨⟨j.1,⟨j.2,n⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
 theorem uApa (height:h=8) : uvG.Good h:=by
  refine ⟨by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts
@@ -311,54 +311,54 @@ set_option maxRecDepth 8200
 set_option maxHeartbeats 1800000
 namespace ProximityPrize.SubmissionBinaryLower.T60
 variable {i v k r e w g a c x D h:ℤ}
-private theorem uDMs (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
- (height:h=8) : 0≤uyD.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
- have t23:0≤h-8 ∧ 0≤8-h:=by omega
+private theorem uDMs (d:EdgeCore70 i v k r e w g a c x D h) (f:EdgeCase070 i v k r e w g a c x D h)
+ (j:h=8) : 0≤uyD.value i v k r e g c x D:=by
+ obtain ⟨H,l,L,m,M,S,b,V,n,E,K,P,T⟩:=d
+ obtain ⟨F,W,N,A,o,p,q,B,s,C⟩:=f
+ have O:0≤h-8 ∧ 0≤8-h:=by omega
  have hg:¬0<g:=by omega
  suffices answer:0≤2*k+13*r-9*e-9*g+18*i-20*v+6*D+4*0+5*c+1*x by
   simp only[EdgeRate70.value,uyD,if_neg hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(2*k+13*r-9*e-9*g+18*i-20*v+6*D+4*0+5*c+1*x):=by clear * - hn;omega
- exact _go 13 (_B 6 (_B 3 (_B 1 (_L i) (_B 2 (_L v) (_L c))) (_B 4 (_L g) (_B 5 (_L x) (_L h)))) (_B 9 (_B 7 (_L k) (_B 8 (_L r) (_L w))) (_B 10 (_L D) (_B 11 (_L e) (_L ((r-e)/2)))))) (_B 12 (_B 6 (_B 3 (_B 1 (_L (_p (_s (_n (-1)) (_a (_a (_a (_a (_s (_a (_s (_s (_a (_m 2 _v6) (_m 13 _v7)) (_m 9 _v10)) (_m 9 _v3)) (_m 18 _v0)) (_m 20 _v1)) (_m 6 _v9)) (_m 4 (_n 0))) (_m 5 _v2)) (_m 1 _v4))))) (_B 2 (_L (_p _v0)) (_L (_p _v4)))) (_B 4 (_L _cq8f9_7) (_B 5 (_L _cq8f9_2) (_L _cq8f9_3)))) (_B 9 (_B 7 (_L (_p _v3)) (_B 8 (_L (_p (_g _v3))) (_L _cq8f9_12))) (_B 10 (_L _cq8f9_13) (_B 11 (_L _cq8f9_14) (_L _cq8f9_0))))) (_B 18 (_B 15 (_B 13 (_L _cq8f9_15) (_B 14 (_L _cq8f9_16) (_L _cq8f9_5))) (_B 16 (_L _cq8f9_6) (_B 17 (_L _cq8f9_4) (_L (_p _v7))))) (_B 21 (_B 19 (_L _cq8f9_17) (_B 20 (_L _cq8f9_1) (_L (_p _v2)))) (_B 22 (_L _0) (_B 23 (_L _0) (_L _0)))))) (_C 11 (-1) (_V 4 0x111011001050215) (_J 13 (_J 10 (_V 11 0x51402120411060d140a090709040102100112150100) (_J 9 (_V 11 0x51401130910060d100b0d0a0109090701021f010100) (_V 11 0xf1402131b10120d340b270a02091b07030264010300))) (_J 13 (_J 9 (_V 12 0x191417131d122d10230e410d080b58092d071e0305020500) (_V 12 0xf1402131b10150e270d340b29091b071203030264010300)) (_C 6 23 (_J 12 (_J 10 (_V 13 0x5140411020e020d060c140a0208090709040102100112150100) (_V 12 0x5140910020e020d060c140b02170f0a0907010226010100)) (_J 12 (_V 3 0x20e010d010c) (_J 12 (_V 13 0x51404116c0e260c140b26080907090406030102241612150100) (_J 10 (_V 12 0x5140411020d010c140a0208090709040603100112150100) (_V 11 0x5140910020d010c140b02170f0a0907060326010100))))) (_J 10 (_V 12 0x5140411060f140a09070904060301021201021612150100) (_J 12 (_V 10 0x5140910060c140b0d0a09070102260102160100) (_J 12 (_V 3 0x20e010d010c) (_J 12 (_V 11 0x5140910020c140b02170f0a09070603010226010100) (_V 11 0x5140910020f010c140b0d0a09070603260102160100))))))))) 21 ⟨⟨⟨⟨bad,⟨t0,t10⟩⟩,⟨t11,⟨t12.1,t12.2⟩⟩⟩,⟨⟨t13.1,⟨t13.2,t14⟩⟩,⟨t15,⟨t16,t2⟩⟩⟩⟩,⟨⟨⟨t20,⟨t22,t23.1⟩⟩,⟨t23.2,⟨t4,t5⟩⟩⟩,⟨⟨t6,⟨t7,t9⟩⟩,⟨_r0,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
-private theorem uDMt (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase170 i v k r e w g a c x D h)
- (height:h=8) : 0≤uyD.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
- have t29:0≤h-8 ∧ 0≤8-h:=by omega
+ have G:0≤-1-(2*k+13*r-9*e-9*g+18*i-20*v+6*D+4*0+5*c+1*x):=by clear * - hn;omega
+ exact _go 13 (_B 6 (_B 3 (_B 1 (_L D) (_B 2 (_L h) (_L w))) (_B 4 (_L r) (_B 5 (_L v) (_L i)))) (_B 9 (_B 7 (_L g) (_B 8 (_L e) (_L x))) (_B 10 (_L k) (_B 11 (_L c) (_L ((r-e)/2)))))) (_B 12 (_B 6 (_B 3 (_B 1 (_L _cq465_12) (_B 2 (_L _cq465_14) (_L _cq465_13))) (_B 4 (_L (_p _v10)) (_B 5 (_L (_p _v6)) (_L (_p (_g _v6)))))) (_B 9 (_B 7 (_L (_p (_s (_n (-1)) (_a (_a (_a (_a (_s (_a (_s (_s (_a (_m 2 _v9) (_m 13 _v3)) (_m 9 _v7)) (_m 9 _v6)) (_m 18 _v5)) (_m 20 _v4)) (_m 6 _v0)) (_m 4 (_n 0))) (_m 5 _v10)) (_m 1 _v8))))) (_B 8 (_L (_p _v5)) (_L (_p _v8)))) (_B 10 (_L _cq465_0) (_B 11 (_L _cq465_4) (_L _cq465_15))))) (_B 18 (_B 15 (_B 13 (_L _cq465_5) (_B 14 (_L _cq465_6) (_L _cq465_7))) (_B 16 (_L (_p _v3)) (_B 17 (_L _cq465_2) (_L _cq465_3)))) (_B 21 (_B 19 (_L _cq465_1) (_B 20 (_L _cq465_17) (_L _cq465_16))) (_B 22 (_L _0) (_B 23 (_L _0) (_L _0)))))) (_C 11 (-1) (_V 4 0x10f010a01110215) (_J 2 (_J 0 (_V 11 0x5030214040f06021400090509100108100712150106) (_J 11 (_V 11 0x5030112090a060210090d00010b090501081f070106) (_V 11 0xf0302121b0a120234092700020b1b05030864070306))) (_J 2 (_J 11 (_V 12 0x190317121d142d0a230c41020809580b2d051e0e05080506) (_V 12 0xf0302121b0a150c27023409290b1b05120e030864070306)) (_C 9 23 (_J 1 (_J 0 (_V 13 0x503040f020c0202060114000213090509100108100712150106) (_V 12 0x503090a020c02020601140902170f000905010826070106)) (_J 1 (_V 3 0x20c01020101) (_J 1 (_V 13 0x503040f6c0c26011409261309050910060e0108241612150106) (_J 0 (_V 12 0x503040f020201011400021309050910060e100712150106) (_V 11 0x503090a02020101140902170f000905060e26070106))))) (_J 0 (_V 12 0x503040f060d140009050910060e01081207021612150106) (_J 1 (_V 10 0x503090a060114090d0009050108260702160106) (_J 1 (_V 3 0x20c01020101) (_J 1 (_V 11 0x503090a0201140902170f000905060e010826070106) (_V 11 0x503090a020d010114090d000905060e260702160106))))))))) 21 ⟨⟨⟨⟨A,⟨B,C⟩⟩,⟨E,⟨F.1,F.2⟩⟩⟩,⟨⟨G,⟨H,K⟩⟩,⟨L,⟨M,N⟩⟩⟩⟩,⟨⟨⟨O.1,⟨O.2,P⟩⟩,⟨S,⟨T.1,T.2⟩⟩⟩,⟨⟨V,⟨W,b⟩⟩,⟨_r0,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
+private theorem uDMt (A:EdgeCore70 i v k r e w g a c x D h) (B:EdgeCase170 i v k r e w g a c x D h)
+ (Q:h=8) : 0≤uyD.value i v k r e g c x D:=by
+ obtain ⟨C,S,E,T,F,U,G,V,W,H,K,L,b⟩:=A
+ obtain ⟨M,d,f,j,l,m,n,o,p,q,s,N,t,u,y,z⟩:=B
+ have O:0≤h-8 ∧ 0≤8-h:=by omega
  have hg:0<g:=by omega
  suffices answer:0≤2*k+13*r-9*e-9*g+18*i-20*v+6*D+4*e+5*c+1*x by
   simp only[EdgeRate70.value,uyD,if_pos hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(2*k+13*r-9*e-9*g+18*i-20*v+6*D+4*e+5*c+1*x):=by clear * - hn;omega
- linarith only[bad,t0,t10,t11,t13,t2,t24,t29,t4,t6,t9]
-private theorem uDMu (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase270 i v k r e w g a c x D h)
- (height:h=8) : 0≤uyD.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
- have t31:0≤h-8 ∧ 0≤8-h:=by omega
+ have P:0≤-1-(2*k+13*r-9*e-9*g+18*i-20*v+6*D+4*e+5*c+1*x):=by clear * - hn;omega
+ linarith only[P,C,K,L,M,E,N,O,F,G,H]
+private theorem uDMu (d:EdgeCore70 i v k r e w g a c x D h) (f:EdgeCase270 i v k r e w g a c x D h)
+ (l:h=8) : 0≤uyD.value i v k r e g c x D:=by
+ obtain ⟨K,m,O,n,L,Q,o,C,j,V,E,p,T⟩:=d
+ obtain ⟨W,b,q,P,A,s,t,u,y,z,Ua,F,M,Ub,N,Uc,Ud,B⟩:=f
+ have H:0≤h-8 ∧ 0≤8-h:=by omega
  have hg:0<g:=by omega
  suffices answer:0≤2*k+13*r-9*e-9*g+18*i-20*v+6*D+4*e+5*c+1*x by
   simp only[EdgeRate70.value,uyD,if_pos hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(2*k+13*r-9*e-9*g+18*i-20*v+6*D+4*e+5*c+1*x):=by clear * - hn;omega
- exact _go 15 (_B 6 (_B 3 (_B 1 (_L i) (_B 2 (_L v) (_L c))) (_B 4 (_L g) (_B 5 (_L x) (_L h)))) (_B 9 (_B 7 (_L k) (_B 8 (_L r) (_L w))) (_B 11 (_B 10 (_L D) (_L e)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 12 (_B 6 (_B 3 (_B 1 (_L _cq8f9_41) (_B 2 (_L (_p _v0)) (_L (_p _v4)))) (_B 4 (_L _cq8f9_2) (_B 5 (_L _cq8f9_3) (_L _cq8f9_8)))) (_B 9 (_B 7 (_L _cq8f9_10) (_B 8 (_L _cq8f9_9) (_L _cq8f9_18))) (_B 10 (_L _cq8f9_0) (_B 11 (_L _cq8f9_19) (_L _cq8f9_20))))) (_B 18 (_B 15 (_B 13 (_L _cq8f9_21) (_B 14 (_L _cq8f9_31) (_L _cq8f9_22))) (_B 16 (_L _cq8f9_5) (_B 17 (_L _cq8f9_6) (_L _cq8f9_4)))) (_B 21 (_B 19 (_L (_p _v7)) (_B 20 (_L _cq8f9_1) (_L (_p _v12)))) (_B 22 (_L (_p _v2)) (_B 23 (_L _0) (_L _0)))))) (_C 11 (-1) (_V 4 0x112011101040216) (_C 7 15 (_J 14 (_J 8 (_V 13 0x2130c0f120c020a2c0906080f070806170303024a012e160300) (_J 8 (_V 3 0x40f010e0108) (_V 12 0x21317120f11300f060e120c020a34090f08030252010300))) (_J 14 (_J 13 (_J 8 (_V 13 0x21308120c0f340d120c020a06080f070f0303021e011e160300) (_J 8 (_V 12 0x2131a12120e340d020a0c080f070f03030230011e160300) (_V 12 0x2131d120f11240f060e340d0c0c020a0f08030224010300))) (_J 8 (_V 12 0x2130f110c0f170d120c020a340906080f07030252010300) (_J 8 (_V 11 0x2130f11120e290d020a34090c080f07030264010300) (_V 12 0x2130f11240f060e1d0d0c0c020a34090f08030258010300)))) (_J 14 (_V 13 0x8c554850804c8c44051828f520e2a0c320b0c098f05070253170700) (_V 12 0xf1502130f11800f520e120c020a34099b0503023b170300)))) (_V 12 0x615021343112410120c020a0907340603021e0117170300))) 22 ⟨⟨⟨⟨bad,⟨t0,t10⟩⟩,⟨t12.1,⟨t12.2,t13⟩⟩⟩,⟨⟨t14,⟨t16,t17⟩⟩,⟨t2,⟨t24.1,t24.2⟩⟩⟩⟩,⟨⟨⟨t25,⟨t27,t30⟩⟩,⟨t31.1,⟨t31.2,t4⟩⟩⟩,⟨⟨t5,⟨t7,t8⟩⟩,⟨t9,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
-private theorem uDMv (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase370 i v k r e w g a c x D h)
- (height:h=8) : 0≤uyD.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
- have t28:0≤h-8 ∧ 0≤8-h:=by omega
+ have G:0≤-1-(2*k+13*r-9*e-9*g+18*i-20*v+6*D+4*e+5*c+1*x):=by clear * - hn;omega
+ exact _go 15 (_B 6 (_B 3 (_B 1 (_L D) (_B 2 (_L h) (_L w))) (_B 4 (_L r) (_B 5 (_L v) (_L i)))) (_B 9 (_B 7 (_L g) (_B 8 (_L e) (_L x))) (_B 11 (_B 10 (_L k) (_L c)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 12 (_B 6 (_B 3 (_B 1 (_L _cq465_19) (_B 2 (_L _cq465_18) (_L _cq465_1))) (_B 4 (_L (_p _v8)) (_B 5 (_L _cq465_20) (_L _cq465_21)))) (_B 9 (_B 7 (_L _cq465_41) (_B 8 (_L _cq465_5) (_L _cq465_6))) (_B 10 (_L (_p _v5)) (_B 11 (_L _cq465_4) (_L _cq465_22))))) (_B 18 (_B 15 (_B 13 (_L _cq465_31) (_B 14 (_L _cq465_0) (_L _cq465_8))) (_B 16 (_L (_p _v3)) (_B 17 (_L _cq465_2) (_L _cq465_3)))) (_B 21 (_B 19 (_L (_p _v10)) (_B 20 (_L _cq465_9) (_L _cq465_10))) (_B 22 (_L (_p _v12)) (_B 23 (_L _0) (_L _0)))))) (_C 11 (-1) (_V 4 0x10f010a01110216) (_C 3 15 (_J 1 (_J 0 (_V 13 0x2020c07120b02042c0d06000f0e0814171003034a092e160306) (_J 0 (_V 3 0x40701010100) (_V 12 0x202170f0f0a30070601120b0204340d0f00030352090306))) (_J 1 (_J 12 (_J 0 (_V 13 0x202080f0c07340c120b020406000f0e0f1003031e091e160306) (_J 0 (_V 12 0x2021a0f1201340c02040c000f0e0f10030330091e160306) (_V 12 0x2021d0f0f0a24070601340c0c0b02040f00030324090306))) (_J 0 (_V 12 0x2020f0a0c07170c120b0204340d06000f0e030352090306) (_J 0 (_V 11 0x2020f0a1201290c0204340d0c000f0e030364090306) (_V 12 0x2020f0a240706011d0c0c0b0204340d0f00030358090306)))) (_J 1 (_V 13 0x8c49485480088c28051828752012a0b32050c0d8f13070353170706) (_V 12 0xf1202020f0a80075201120b0204340d9b1303033b170306)))) (_V 12 0x6120202430a2408120b0204090e341403031e0917170306))) 22 ⟨⟨⟨⟨A,⟨B,C⟩⟩,⟨E,⟨F.1,F.2⟩⟩⟩,⟨⟨G,⟨H.1,H.2⟩⟩,⟨K,⟨L,M⟩⟩⟩⟩,⟨⟨⟨N,⟨O,P⟩⟩,⟨Q,⟨T.1,T.2⟩⟩⟩,⟨⟨V,⟨W,b⟩⟩,⟨j,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
+private theorem uDMv (n:EdgeCore70 i v k r e w g a c x D h) (o:EdgeCase370 i v k r e w g a c x D h)
+ (s:h=8) : 0≤uyD.value i v k r e g c x D:=by
+ obtain ⟨H,m,P,t,K,u,y,B,L,Q,F,M,V⟩:=n
+ obtain ⟨S,p,U,T,z,A,Ua,Ub,Uc,Ud,N,C,W,q,O⟩:=o
+ have E:0≤h-8 ∧ 0≤8-h:=by omega
  have hg:0<g:=by omega
  suffices answer:0≤2*k+13*r-9*e-9*g+18*i-20*v+6*D+4*e+5*c+1*x by
   simp only[EdgeRate70.value,uyD,if_pos hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(2*k+13*r-9*e-9*g+18*i-20*v+6*D+4*e+5*c+1*x):=by clear * - hn;omega
- exact _go 14 (_B 6 (_B 3 (_B 1 (_L i) (_B 2 (_L v) (_L c))) (_B 4 (_L g) (_B 5 (_L x) (_L h)))) (_B 9 (_B 7 (_L k) (_B 8 (_L r) (_L w))) (_B 11 (_B 10 (_L D) (_L e)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 15 (_B 7 (_B 3 (_B 1 (_L _cq8f9_41) (_B 2 (_L (_p _v0)) (_L (_p _v1)))) (_B 5 (_B 4 (_L (_p _v4)) (_L _cq8f9_7)) (_B 6 (_L _cq8f9_2) (_L _cq8f9_3)))) (_B 11 (_B 9 (_B 8 (_L _cq8f9_8) (_L _cq8f9_10)) (_B 10 (_L _cq8f9_11) (_L _cq8f9_9))) (_B 13 (_B 12 (_L _cq8f9_23) (_L _cq8f9_0)) (_B 14 (_L _cq8f9_28) (_L _cq8f9_24))))) (_B 23 (_B 19 (_B 17 (_B 16 (_L _cq8f9_25) (_L _cq8f9_26)) (_B 18 (_L _cq8f9_29) (_L _cq8f9_30))) (_B 21 (_B 20 (_L _cq8f9_5) (_L _cq8f9_6)) (_B 22 (_L _cq8f9_4) (_L _cq8f9_1)))) (_B 27 (_B 25 (_B 24 (_L (_p _v12)) (_L (_p _v2))) (_B 26 (_L _0) (_L _0))) (_B 29 (_B 28 (_L _0) (_L _0)) (_B 30 (_L _0) (_L _0)))))) (_J 11 (_V 12 0x5170116051516130410050e060b050a060401030b010100) (_J 11 (_V 12 0x51805170116051504130410050e060b010701030b010100) (_J 11 (_C 7 21 (_V 9 0x31701160e13030e030c020b060707020519) (_C 11 10 (_V 4 0x1150106021a0119) (_C 0 0 (_C 7 22 (_V 9 0x31701160e13030e020b06070402051c031b) (_J 13 (_V 13 0x291711161915f613290e3e0d200c180b190a1e04050347010500) (_J 13 (_V 12 0xa18091702160a150710090e0c0d040c02031b01031c0200) (_J 13 (_V 13 0x19182917111619155e13290e180d200c25071e04050347010500) (_J 18 (_J 9 (_V 13 0x291711161915f6132012290e180b190a3e091e04050327010500) (_V 12 0x2160f1574143412020d0f0a0c09120403033001291c0300)) (_C 11 11 (_V 14 0x51805160d1516130d120d0e080b11070806060401030301101e0100) (_V 14 0x41658140612060e1c0c020b0f0a10081f051204030346013e1e0300))))))) (_V 14 0x19181a170c1648141a0e340c0e0b070719051e0405036a1b321a0500)))) (_V 13 0x1e1825172915301302112d10250e120b0f0a360409036b010900)))) 25 ⟨⟨⟨⟨bad,⟨t0,t1⟩⟩,⟨⟨t10,t11⟩,⟨t12.1,t12.2⟩⟩⟩,⟨⟨⟨t13,t14⟩,⟨t15,t16⟩⟩,⟨⟨t18,t2⟩,⟨t23,t24.1⟩⟩⟩⟩,⟨⟨⟨⟨t24.2,t25⟩,⟨t26,t27⟩⟩,⟨⟨t28.1,t28.2⟩,⟨t4,t7⟩⟩⟩,⟨⟨⟨t8,t9⟩,⟨_r0,_r0⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
+ have G:0≤-1-(2*k+13*r-9*e-9*g+18*i-20*v+6*D+4*e+5*c+1*x):=by clear * - hn;omega
+ exact _go 14 (_B 6 (_B 3 (_B 1 (_L D) (_B 2 (_L h) (_L w))) (_B 4 (_L r) (_B 5 (_L v) (_L i)))) (_B 9 (_B 7 (_L g) (_B 8 (_L e) (_L x))) (_B 11 (_B 10 (_L k) (_L c)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 15 (_B 7 (_B 3 (_B 1 (_L _cq465_23) (_B 2 (_L _cq465_1) (_L _cq465_24))) (_B 5 (_B 4 (_L _cq465_25) (_L _cq465_5)) (_B 6 (_L _cq465_6) (_L (_p _v8))))) (_B 11 (_B 9 (_B 8 (_L _cq465_41) (_L (_p _v5))) (_B 10 (_L _cq465_4) (_L (_p _v12)))) (_B 13 (_B 12 (_L _cq465_7) (_L _cq465_28)) (_B 14 (_L _cq465_29) (_L _cq465_0))))) (_B 23 (_B 19 (_B 17 (_B 16 (_L (_p _v10)) (_L _cq465_9)) (_B 18 (_L _cq465_8) (_L _cq465_11))) (_B 21 (_B 20 (_L _cq465_2) (_L _cq465_3)) (_B 22 (_L _cq465_26) (_L (_p _v4))))) (_B 27 (_B 25 (_B 24 (_L _cq465_10) (_L _cq465_30)) (_B 26 (_L _0) (_L _0))) (_B 29 (_B 28 (_L _0) (_L _0)) (_B 30 (_L _0) (_L _0)))))) (_J 0 (_V 12 0x50a0101050916040415050206000511060b01060b080107) (_J 0 (_V 12 0x50f050a010105090404041505020600011001060b080107) (_J 0 (_C 3 21 (_V 9 0x30a01010e040302030e0200061007160519) (_C 11 10 (_V 4 0x1090114021a0119) (_C 5 0 (_C 3 22 (_V 9 0x30a01010e040302020006100416051c031b) (_J 12 (_V 13 0x290a11011909f60429023e0c200e180019111e0b050647080507) (_J 12 (_V 12 0xa0f090a02010a09071509020c0c040e02061b08031c0207) (_J 12 (_V 13 0x190f290a110119095e042902180c200e25101e0b050647080507) (_J 13 (_J 18 (_V 13 0x290a11011909f604200d2902180019113e121e0b050627080507) (_V 12 0x2010f097405340d020c0f110c12120b03063008291c0307)) (_C 11 11 (_V 14 0x50f05010d0916040d0d0d02080011100814060b01060308101e0107) (_V 14 0x4015805060d06021c0e02000f1110171f13120b030646083e1e0307))))))) (_V 14 0x190f1a0a0c0148051a02340e0e00071019131e0b05066a1b321a0507)))) (_V 13 0x1e0f250a2909300402182d15250212000f11360b09066b080907)))) 25 ⟨⟨⟨⟨A,⟨B,C.1⟩⟩,⟨⟨C.2,E.1⟩,⟨E.2,F⟩⟩⟩,⟨⟨⟨G,H⟩,⟨K,L⟩⟩,⟨⟨M,N⟩,⟨O,P⟩⟩⟩⟩,⟨⟨⟨⟨Q,S⟩,⟨T,U⟩⟩,⟨⟨V.1,V.2⟩,⟨W,m⟩⟩⟩,⟨⟨⟨p,q⟩,⟨_r0,_r0⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
 theorem uB9R (height:h=8) : uyD.Good h:=by
  refine ⟨by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts
@@ -374,54 +374,54 @@ set_option maxHeartbeats 1800000
 namespace ProximityPrize.SubmissionBinaryLower.T60
 variable {i v k r e w g a c x D h:ℤ}
 def uxp : EdgeRate70 :=⟨8,51,-54,-36,75,-71,24,70,18,4⟩
-private theorem uDO3 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
- (height:h=8) : 0≤uxp.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
- have t23:0≤h-8 ∧ 0≤8-h:=by omega
+private theorem uDO3 (m:EdgeCore70 i v k r e w g a c x D h) (n:EdgeCase070 i v k r e w g a c x D h)
+ (q:h=8) : 0≤uxp.value i v k r e g c x D:=by
+ obtain ⟨M,s,Q,t,K,o,p,W,u,E,O,N,L⟩:=m
+ obtain ⟨F,S,V,A,y,z,C,B,G,U⟩:=n
+ have T:0≤h-8 ∧ 0≤8-h:=by omega
  have hg:¬0<g:=by omega
  suffices answer:0≤8*k+51*r-54*e-36*g+75*i-71*v+24*D+70*0+18*c+4*x by
   simp only[EdgeRate70.value,uxp,if_neg hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(8*k+51*r-54*e-36*g+75*i-71*v+24*D+70*0+18*c+4*x):=by clear * - hn;omega
- exact _go 15 (_B 6 (_B 3 (_B 1 (_L i) (_B 2 (_L v) (_L c))) (_B 4 (_L g) (_B 5 (_L x) (_L h)))) (_B 9 (_B 7 (_L k) (_B 8 (_L r) (_L w))) (_B 10 (_L D) (_B 11 (_L e) (_L ((r-e)/2)))))) (_B 13 (_B 6 (_B 3 (_B 1 (_L (_p (_s (_n (-1)) (_a (_a (_a (_a (_s (_a (_s (_s (_a (_m 8 _v6) (_m 51 _v7)) (_m 54 _v10)) (_m 36 _v3)) (_m 75 _v0)) (_m 71 _v1)) (_m 24 _v9)) (_m 70 (_n 0))) (_m 18 _v2)) (_m 4 _v4))))) (_B 2 (_L (_p _v0)) (_L (_p _v4)))) (_B 4 (_L _cq8f9_7) (_B 5 (_L _cq8f9_2) (_L _cq8f9_3)))) (_B 9 (_B 7 (_L (_p _v3)) (_B 8 (_L (_p (_g _v3))) (_L _cq8f9_12))) (_B 11 (_B 10 (_L _cq8f9_13) (_L _cq8f9_14)) (_B 12 (_L _cq8f9_33) (_L _cq8f9_0))))) (_B 20 (_B 16 (_B 14 (_L _cq8f9_15) (_B 15 (_L _cq8f9_32) (_L _cq8f9_16))) (_B 18 (_B 17 (_L _cq8f9_5) (_L _cq8f9_6)) (_B 19 (_L _cq8f9_4) (_L (_p _v7))))) (_B 23 (_B 21 (_L _cq8f9_17) (_B 22 (_L _cq8f9_1) (_L (_p _v2)))) (_B 25 (_B 24 (_L _0) (_L _0)) (_B 26 (_L _0) (_L _0)))))) (_C 11 (-1) (_V 4 0x113011201050217) (_J 14 (_J 9 (_V 12 0x5a1657157914010e0a4a1c43fc381c300558289b407780314020500) (_V 12 0xd858205688494442643ad4328425b01d200c300805f82810300)) (_J 14 (_C 6 23 (_J 13 (_J 10 (_V 13 0x121603120810080e180d470a0808240733040402430166170100) (_V 12 0x121636120810080e180d470c08193b0a2407040292010100)) (_J 13 (_V 3 0x210010e010d) (_J 13 (_V 13 0x48580c480678290920d470c920824073304180304028a1866170100) (_J 10 (_J 11 (_V 11 0x12163612080e040d330b470a08082407180343010100) (_J 11 (_V 12 0x1216080e040d030b470a080824073604180343016c170100) (_J 11 (_V 11 0x12163612080e040d330b470a3b082407180310010100) (_V 12 0x1216080e040d030b470a050824073604180346016c170100)))) (_C 11 0 (_V 4 0x112010a0105021a) (_V 12 0x1216080e040d470c0819050a24073604180392016c1a0100)))))) (_J 13 (_V 11 0x12160312180d470c2407330404029201081866170100) (_J 13 (_V 3 0x210010e010d) (_J 13 (_J 11 (_C 11 0 (_V 4 0x112010b01050219) (_V 12 0x12160312080d470c080824073304180304028a0166190100)) (_J 11 (_J 10 (_V 12 0x1216080d030b470a0808240736041803040243016c170100) (_Z 10 11)) (_J 11 (_J 10 (_V 11 0x12163612080d330b470a3b0824071803040210010100) (_Z 25 11)) (_J 10 (_V 12 0x1216080d030b470a0508240736041803040246016c170100) (_C 11 0 (_V 4 0x112010a0105021a) (_V 12 0x1216080d470c0819050a240736041803040292016c1a0100)))))) (_V 12 0x121603120811040d470c2407330418039201081866170100))))) (_J 15 (_J 10 (_V 12 0xd85820540449203c203ad429b01e8410300b240405082970300) (_C 11 0 (_V 4 0x112010a0105021a) (_V 12 0x361608150112480f080eb50c6c07a1040c02017e0a04050829a0300))) (_J 15 (_V 3 0x110010f010e) (_V 3 0x110010f0118)))))) 23 ⟨⟨⟨⟨bad,⟨t0,t10⟩⟩,⟨t11,⟨t12.1,t12.2⟩⟩⟩,⟨⟨t13.1,⟨t13.2,t14⟩⟩,⟨⟨t15,t16⟩,⟨t19,t2⟩⟩⟩⟩,⟨⟨⟨t20,⟨t21,t22⟩⟩,⟨⟨t23.1,t23.2⟩,⟨t4,t5⟩⟩⟩,⟨⟨t6,⟨t7,t9⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
-private theorem uDO4 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase170 i v k r e w g a c x D h)
- (height:h=8) : 0≤uxp.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
- have t29:0≤h-8 ∧ 0≤8-h:=by omega
+ have H:0≤-1-(8*k+51*r-54*e-36*g+75*i-71*v+24*D+70*0+18*c+4*x):=by clear * - hn;omega
+ exact _go 15 (_B 6 (_B 3 (_B 1 (_L D) (_B 2 (_L h) (_L w))) (_B 4 (_L r) (_B 5 (_L v) (_L i)))) (_B 9 (_B 7 (_L g) (_B 8 (_L e) (_L x))) (_B 10 (_L k) (_B 11 (_L c) (_L ((r-e)/2)))))) (_B 13 (_B 6 (_B 3 (_B 1 (_L _cq465_12) (_B 2 (_L _cq465_14) (_L _cq465_33))) (_B 4 (_L (_p _v10)) (_B 5 (_L (_p _v6)) (_L (_p (_g _v6)))))) (_B 9 (_B 7 (_L _cq465_32) (_B 8 (_L (_p (_s (_n (-1)) (_a (_a (_a (_a (_s (_a (_s (_s (_a (_m 8 _v9) (_m 51 _v3)) (_m 54 _v7)) (_m 36 _v6)) (_m 75 _v5)) (_m 71 _v4)) (_m 24 _v0)) (_m 70 (_n 0))) (_m 18 _v10)) (_m 4 _v8))))) (_L _cq465_4))) (_B 11 (_B 10 (_L _cq465_2) (_L _cq465_3)) (_B 12 (_L (_p _v5)) (_L _cq465_7))))) (_B 20 (_B 16 (_B 14 (_L (_p _v8)) (_B 15 (_L _cq465_0) (_L _cq465_17))) (_B 18 (_B 17 (_L _cq465_5) (_L _cq465_6)) (_B 19 (_L _cq465_13) (_L _cq465_15)))) (_B 23 (_B 21 (_L _cq465_1) (_B 22 (_L (_p _v3)) (_L _cq465_16))) (_B 25 (_B 24 (_L _0) (_L _0)) (_B 26 (_L _0) (_L _0)))))) (_C 11 (-1) (_V 4 0x1150108010a0217) (_J 6 (_J 19 (_V 12 0x5a0357147916010e0a221c43fc181c380558293b405780c140d0507) (_V 12 0xd80c205288214442641ad43a844db0152030303405f828b0307)) (_J 6 (_C 9 23 (_J 1 (_J 0 (_V 13 0x120303080810080618014700080f24053309040d430b66170107) (_V 12 0x12033608081008061801470e08193b002405040d920b0107)) (_J 1 (_V 3 0x21001060101) (_J 1 (_V 13 0x480c0c2006782909201470e920f24053309180c040d8a1866170107) (_J 0 (_J 2 (_V 11 0x120336080806040133024700080f2405180c430b0107) (_J 2 (_V 12 0x12030806040103024700080f24053609180c430b6c170107) (_J 2 (_V 11 0x1203360808060401330247003b0f2405180c100b0107) (_V 12 0x12030806040103024700050f24053609180c460b6c170107)))) (_C 11 0 (_V 4 0x1080100010a021a) (_V 12 0x120308060401470e0819050024053609180c920b6c1a0107)))))) (_J 1 (_V 11 0x120303081801470e24053309040d920b081866170107) (_J 1 (_V 3 0x21001060101) (_J 1 (_J 2 (_C 11 0 (_V 4 0x1080102010a0219) (_V 12 0x120303080801470e080f24053309180c040d8a0b66190107)) (_J 2 (_J 0 (_V 12 0x1203080103024700080f24053609180c040d430b6c170107) (_Z 0 2)) (_J 2 (_J 0 (_V 11 0x120336080801330247003b0f2405180c040d100b0107) (_Z 25 2)) (_J 0 (_V 12 0x1203080103024700050f24053609180c040d460b6c170107) (_C 11 0 (_V 4 0x1080100010a021a) (_V 12 0x12030801470e0819050024053609180c040d920b6c1a0107)))))) (_V 12 0x1203030808110401470e24053309180c920b081866170107))))) (_J 18 (_J 0 (_V 12 0xd80c205004212048201ad401b01684243037242c05082970307) (_C 11 0 (_V 4 0x1080100010a021a) (_V 12 0x36030814010848120806b50e6c05a1090c0d017e0a2c050829a0307))) (_J 18 (_V 3 0x11001120106) (_V 3 0x11001120118)))))) 23 ⟨⟨⟨⟨A,⟨B,C⟩⟩,⟨E,⟨F.1,F.2⟩⟩⟩,⟨⟨G,⟨H,K⟩⟩,⟨⟨L.1,L.2⟩,⟨M,N⟩⟩⟩⟩,⟨⟨⟨O,⟨Q,S⟩⟩,⟨⟨T.1,T.2⟩,⟨U,V⟩⟩⟩,⟨⟨W,⟨o,p⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
+private theorem uDO4 (A:EdgeCore70 i v k r e w g a c x D h) (B:EdgeCase170 i v k r e w g a c x D h)
+ (Q:h=8) : 0≤uxp.value i v k r e g c x D:=by
+ obtain ⟨C,S,E,T,U,V,F,W,b,G,H,K,d⟩:=A
+ obtain ⟨L,M,f,j,l,m,n,o,p,q,s,N,t,u,y,z⟩:=B
+ have O:0≤h-8 ∧ 0≤8-h:=by omega
  have hg:0<g:=by omega
  suffices answer:0≤8*k+51*r-54*e-36*g+75*i-71*v+24*D+70*e+18*c+4*x by
   simp only[EdgeRate70.value,uxp,if_pos hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(8*k+51*r-54*e-36*g+75*i-71*v+24*D+70*e+18*c+4*x):=by clear * - hn;omega
- linarith only[bad,t0,t10,t11,t13,t14,t2,t24,t29,t6,t9]
-private theorem uDO5 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase270 i v k r e w g a c x D h)
- (height:h=8) : 0≤uxp.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
- have t31:0≤h-8 ∧ 0≤8-h:=by omega
+ have P:0≤-1-(8*k+51*r-54*e-36*g+75*i-71*v+24*D+70*e+18*c+4*x):=by clear * - hn;omega
+ linarith only[P,C,H,K,L,M,E,N,O,F,G]
+private theorem uDO5 (l:EdgeCore70 i v k r e w g a c x D h) (m:EdgeCase270 i v k r e w g a c x D h)
+ (q:h=8) : 0≤uxp.value i v k r e g c x D:=by
+ obtain ⟨K,n,M,o,p,V,s,C,j,Q,E,t,W⟩:=l
+ obtain ⟨b,H,S,O,B,u,y,z,Ua,Ub,Uc,F,P,N,T,Ud,Ue,A⟩:=m
+ have L:0≤h-8 ∧ 0≤8-h:=by omega
  have hg:0<g:=by omega
  suffices answer:0≤8*k+51*r-54*e-36*g+75*i-71*v+24*D+70*e+18*c+4*x by
   simp only[EdgeRate70.value,uxp,if_pos hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(8*k+51*r-54*e-36*g+75*i-71*v+24*D+70*e+18*c+4*x):=by clear * - hn;omega
- exact _go 15 (_B 6 (_B 3 (_B 1 (_L i) (_B 2 (_L v) (_L c))) (_B 4 (_L g) (_B 5 (_L x) (_L h)))) (_B 9 (_B 7 (_L k) (_B 8 (_L r) (_L w))) (_B 11 (_B 10 (_L D) (_L e)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 14 (_B 7 (_B 3 (_B 1 (_L _cq8f9_42) (_B 2 (_L (_p _v0)) (_L (_p _v1)))) (_B 5 (_B 4 (_L (_p _v4)) (_L _cq8f9_2)) (_B 6 (_L _cq8f9_3) (_L _cq8f9_8)))) (_B 10 (_B 8 (_L _cq8f9_10) (_B 9 (_L _cq8f9_11) (_L _cq8f9_9))) (_B 12 (_B 11 (_L _cq8f9_18) (_L _cq8f9_0)) (_B 13 (_L _cq8f9_19) (_L _cq8f9_20))))) (_B 21 (_B 17 (_B 15 (_L _cq8f9_21) (_B 16 (_L _cq8f9_27) (_L _cq8f9_31))) (_B 19 (_B 18 (_L (_p _v10)) (_L _cq8f9_22)) (_B 20 (_L _cq8f9_5) (_L _cq8f9_6)))) (_B 25 (_B 23 (_B 22 (_L _cq8f9_4) (_L (_p _v7))) (_B 24 (_L _cq8f9_1) (_L (_p _v12)))) (_B 27 (_B 26 (_L (_p _v2)) (_L _0)) (_B 28 (_L _0) (_L _0)))))) (_C 7 14 (_C 8 8 (_J 15 (_J 18 (_J 10 (_J 16 (_V 11 0x81759168510480e080c120a360930070c0381010300) (_V 11 0x205e8441203c2032142c4828d824c01c300c05382810300)) (_J 10 (_V 3 0x4130112010a) (_V 12 0x205d645a404c484920382032142cd828c01c300c04182810300))) (_J 18 (_C 11 (-1) (_V 4 0x11601150105021c) (_J 10 (_V 12 0x205cb03c703820304828d826d41e1410300eb404042829c0300) (_J 10 (_V 12 0x205c705920482030d828d826d41e1410300f2404042829c0300) (_V 13 0x8176c131212360e080c1a0b360a9b076b040c03ad01d61c0300)))) (_J 18 (_V 13 0x5a19a118431702350a4e8449e03d78341c2d401c04182861403b5010500) (_V 12 0xd864205ec84e8449203c2032142cc01c04782860c03ad010300)))) (_J 18 (_V 12 0x81711131212590f480e080c850b360930070c03ad010300) (_J 18 (_J 8 (_V 12 0x8171113590f480e080c850b3609120830070c03ad010300) (_V 12 0x817a1134812a10f080c850b3609360830070c03ad010300)) (_J 18 (_V 6 0x118051301120206011b011a) (_V 12 0xd864205c05f029301060a4920382032142cc01c07a02860c03ad1a0300))))) (_V 12 0xc19231760142011300e360d030b180908030102591b0200)) (_V 12 0x4864205e405120382032142c9024c01c300c0418281591a0300)) 26 ⟨⟨⟨⟨bad,⟨t0,t1⟩⟩,⟨⟨t10,t12.1⟩,⟨t12.2,t13⟩⟩⟩,⟨⟨t14,⟨t15,t16⟩⟩,⟨⟨t17,t2⟩,⟨t24.1,t24.2⟩⟩⟩⟩,⟨⟨⟨t25,⟨t26,t27⟩⟩,⟨⟨t3,t30⟩,⟨t31.1,t31.2⟩⟩⟩,⟨⟨⟨t4,t5⟩,⟨t7,t8⟩⟩,⟨⟨t9,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
-private theorem uDO6 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase370 i v k r e w g a c x D h)
- (height:h=8) : 0≤uxp.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
- have t28:0≤h-8 ∧ 0≤8-h:=by omega
+ have G:0≤-1-(8*k+51*r-54*e-36*g+75*i-71*v+24*D+70*e+18*c+4*x):=by clear * - hn;omega
+ exact _go 15 (_B 6 (_B 3 (_B 1 (_L D) (_B 2 (_L h) (_L w))) (_B 4 (_L r) (_B 5 (_L v) (_L i)))) (_B 9 (_B 7 (_L g) (_B 8 (_L e) (_L x))) (_B 11 (_B 10 (_L k) (_L c)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 14 (_B 7 (_B 3 (_B 1 (_L _cq465_18) (_B 2 (_L _cq465_19) (_L _cq465_1))) (_B 5 (_B 4 (_L (_p _v8)) (_L _cq465_20)) (_B 6 (_L _cq465_21) (_L _cq465_42)))) (_B 10 (_B 8 (_L _cq465_10) (_B 9 (_L (_p _v5)) (_L _cq465_5))) (_B 12 (_B 11 (_L _cq465_6) (_L _cq465_0)) (_B 13 (_L _cq465_27) (_L _cq465_8))))) (_B 21 (_B 17 (_B 15 (_L _cq465_22) (_B 16 (_L (_p _v10)) (_L _cq465_11))) (_B 19 (_B 18 (_L _cq465_31) (_L (_p _v3))) (_B 20 (_L _cq465_2) (_L _cq465_3)))) (_B 25 (_B 23 (_B 22 (_L _cq465_9) (_L (_p _v12))) (_B 24 (_L (_p _v4)) (_L (_p _v7)))) (_B 27 (_B 26 (_L _cq465_4) (_L _0)) (_B 28 (_L _0) (_L _0)))))) (_C 3 14 (_C 2 8 (_J 12 (_J 0 (_J 1 (_J 17 (_V 11 0x80259128511480e08041201360d30070c0381080306) (_V 11 0x200a844520302012142c4804d834c01c300c05382880306)) (_J 1 (_V 3 0x40901000101) (_V 12 0x2009644a4024480120382012142cd804c01c300c04182880306))) (_J 0 (_C 11 (-1) (_V 4 0x11201190114021c) (_J 1 (_V 12 0x2008b030703820104804d836d41e144c300eb420042829c0306) (_J 1 (_V 12 0x2008704920002010d804d836d41e144c300f2420042829c0306) (_V 13 0x8026c091200360e08041a0b36019b076b130c03ad08d61c0306)))) (_J 0 (_V 13 0x5a0fa116430202350a268401e03178141c2d401c04182951403b5080506) (_V 12 0xd83c200ac826840120302012142cc01c04782950c03ad080306)))) (_J 0 (_V 12 0x80211091200590c480e0804850b360d30070c03ad080306) (_J 0 (_J 16 (_V 12 0x8021109590c480e0804850b360d121030070c03ad080306) (_V 12 0x802a1094800a10c0804850b360d361030070c03ad080306)) (_J 0 (_V 6 0x116050901000215011b011a) (_V 12 0xd83c200805f028901060a0120382012142cc01c07a02950c03ad1a0306))))) (_V 12 0xc0f2302600a2018300e3605030b180d08030117591b0206)) (_V 12 0x483c200a402920382012142c9034c01c300c0418288591a0306)) 26 ⟨⟨⟨⟨A,⟨B,C⟩⟩,⟨⟨E,F.1⟩,⟨F.2,G⟩⟩⟩,⟨⟨H,⟨K,L.1⟩⟩,⟨⟨L.2,M⟩,⟨N,O⟩⟩⟩⟩,⟨⟨⟨P,⟨Q,S⟩⟩,⟨⟨T,V⟩,⟨W.1,W.2⟩⟩⟩,⟨⟨⟨b,j⟩,⟨n,o⟩⟩,⟨⟨p,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
+private theorem uDO6 (m:EdgeCore70 i v k r e w g a c x D h) (n:EdgeCase370 i v k r e w g a c x D h)
+ (p:h=8) : 0≤uxp.value i v k r e g c x D:=by
+ obtain ⟨K,f,j,O,o,q,s,E,F,S,G,L,T⟩:=m
+ obtain ⟨P,l,t,M,u,A,y,z,Ua,Ub,Uc,B,U,V,N⟩:=n
+ have C:0≤h-8 ∧ 0≤8-h:=by omega
  have hg:0<g:=by omega
  suffices answer:0≤8*k+51*r-54*e-36*g+75*i-71*v+24*D+70*e+18*c+4*x by
   simp only[EdgeRate70.value,uxp,if_pos hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(8*k+51*r-54*e-36*g+75*i-71*v+24*D+70*e+18*c+4*x):=by clear * - hn;omega
- exact _go 18 (_B 6 (_B 3 (_B 1 (_L i) (_B 2 (_L v) (_L c))) (_B 4 (_L g) (_B 5 (_L x) (_L h)))) (_B 9 (_B 7 (_L k) (_B 8 (_L r) (_L w))) (_B 11 (_B 10 (_L D) (_L e)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 14 (_B 7 (_B 3 (_B 1 (_L _cq8f9_42) (_B 2 (_L (_p _v0)) (_L (_p _v1)))) (_B 5 (_B 4 (_L (_p _v4)) (_L _cq8f9_7)) (_B 6 (_L _cq8f9_2) (_L _cq8f9_3)))) (_B 10 (_B 8 (_L _cq8f9_8) (_B 9 (_L _cq8f9_10) (_L _cq8f9_9))) (_B 12 (_B 11 (_L _cq8f9_23) (_L _cq8f9_0)) (_B 13 (_L _cq8f9_24) (_L _cq8f9_25))))) (_B 21 (_B 17 (_B 15 (_L _cq8f9_26) (_B 16 (_L _cq8f9_29) (_L _cq8f9_30))) (_B 19 (_B 18 (_L _cq8f9_5) (_L _cq8f9_6)) (_B 20 (_L (_p _v10)) (_L _cq8f9_4)))) (_B 25 (_B 23 (_B 22 (_L _cq8f9_1) (_L (_p _v12))) (_B 24 (_L (_p _v2)) (_L _0))) (_B 27 (_B 26 (_L _0) (_L _0)) (_B 28 (_L _0) (_L _0)))))) (_J 10 (_V 13 0xbc82969015026e0a4c2a00291170f01ef0a380bc828c03000a280a2028903600a12400c19e82812400) (_J 10 (_V 13 0x2880a5c0bc82969015026e0a4c0780291170f01ef0a380bc828c03600a29e01e400c19e82812400) (_J 10 (_C 7 21 (_V 9 0x31601150e11030c030b020a060707020518) (_C 0 0 (_C 7 22 (_V 9 0x31601150e11030c020a06070402051a0319) (_C 11 11 (_J 16 (_V 14 0x6c584454054829291101b0c0a0a3609300648040c03ae01601ba41a0300) (_V 14 0x481747151714e211b510b50c6e0ada075706600410035701ae1b0400)) (_V 14 0x6c5844544c4c05482921b0c0a0a36099108740548040c03ae01e81b0300))) (_V 13 0x1b16111501520a486c31842c2828d824c0212010300c043c29974180300))) (_V 13 0x1800a5c09c829602ae0a4c0a80291370f027f0a3809c828c01200a28042028903600a12400c1be82812400)))) 24 ⟨⟨⟨⟨bad,⟨t0,t1⟩⟩,⟨⟨t10,t11⟩,⟨t12.1,t12.2⟩⟩⟩,⟨⟨t13,⟨t14,t16⟩⟩,⟨⟨t18,t2⟩,⟨t24.1,t24.2⟩⟩⟩⟩,⟨⟨⟨t25,⟨t26,t27⟩⟩,⟨⟨t28.1,t28.2⟩,⟨t3,t4⟩⟩⟩,⟨⟨⟨t7,t8⟩,⟨t9,_r0⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
+ have H:0≤-1-(8*k+51*r-54*e-36*g+75*i-71*v+24*D+70*e+18*c+4*x):=by clear * - hn;omega
+ exact _go 18 (_B 6 (_B 3 (_B 1 (_L D) (_B 2 (_L h) (_L w))) (_B 4 (_L r) (_B 5 (_L v) (_L i)))) (_B 9 (_B 7 (_L g) (_B 8 (_L e) (_L x))) (_B 11 (_B 10 (_L k) (_L c)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 14 (_B 7 (_B 3 (_B 1 (_L _cq465_23) (_B 2 (_L _cq465_24) (_L _cq465_25))) (_B 5 (_B 4 (_L _cq465_5) (_L _cq465_6)) (_B 6 (_L _cq465_1) (_L (_p _v12))))) (_B 10 (_B 8 (_L (_p _v8)) (_B 9 (_L _cq465_42) (_L (_p _v5)))) (_B 12 (_B 11 (_L _cq465_7) (_L _cq465_8)) (_B 13 (_L _cq465_29) (_L (_p _v7)))))) (_B 21 (_B 17 (_B 15 (_L _cq465_9) (_B 16 (_L (_p _v10)) (_L _cq465_2))) (_B 19 (_B 18 (_L _cq465_3) (_L _cq465_26)) (_B 20 (_L _cq465_30) (_L (_p _v4))))) (_B 25 (_B 23 (_B 22 (_L _cq465_0) (_L _cq465_10)) (_B 24 (_L _cq465_4) (_L _0))) (_B 27 (_B 26 (_L _0) (_L _0)) (_B 28 (_L _0) (_L _0)))))) (_J 0 (_V 13 0xbc82869005026e0a342a00283171301ef0a480bc828103000a000a2028b03600a2a401c19e82892408) (_J 0 (_V 13 0x2880a3c0bc82869005026e0a340780283171301ef0a480bc828103600a01e03a401c19e82892408) (_J 0 (_C 3 21 (_V 9 0x30601050e03030103150200060e07140518) (_C 5 0 (_C 3 22 (_V 9 0x30601050e0303010200060e0414051a0319) (_C 11 11 (_J 12 (_V 14 0x6c1844140548284910c1b010a00360b3011480a0c07ae09601ba41a0308) (_V 14 0x480f47051717e203b50cb5016e00da0e5711600a10075709ae1b0408)) (_V 14 0x6c1844144c3405482841b010a00360b91167410480a0c07ae09e81b0308))) (_V 13 0x1b06110501520a106c0584542800d82cc0592028301c043c29974180308))) (_V 13 0x1800a3c09c828602ae0a340a802833713027f0a4809c828101200a00042028b03600a2a401c1be82892408)))) 24 ⟨⟨⟨⟨A,⟨B.1,B.2⟩⟩,⟨⟨C.1,C.2⟩,⟨E,F⟩⟩⟩,⟨⟨G,⟨H,K⟩⟩,⟨⟨L,M⟩,⟨N,O⟩⟩⟩⟩,⟨⟨⟨P,⟨S,T.1⟩⟩,⟨⟨T.2,U⟩,⟨V,f⟩⟩⟩,⟨⟨⟨j,l⟩,⟨o,_r0⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
 theorem uBUT (height:h=8) : uxp.Good h:=by
  refine ⟨by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts
@@ -438,54 +438,54 @@ set_option maxRecDepth 8200
 set_option maxHeartbeats 1800000
 namespace ProximityPrize.SubmissionBinaryLower.T60
 variable {i v k r e w g a c x D h:ℤ}
-private theorem uDMw (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
- (height:h=8) : 0≤uyK.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
- have t23:0≤h-8 ∧ 0≤8-h:=by omega
+private theorem uDMw (j:EdgeCore70 i v k r e w g a c x D h) (l:EdgeCase070 i v k r e w g a c x D h)
+ (n:h=8) : 0≤uyK.value i v k r e g c x D:=by
+ obtain ⟨H,o,V,p,L,f,m,d,q,C,K,O,M⟩:=j
+ obtain ⟨E,W,b,A,s,t,P,B,F,Q⟩:=l
+ have N:0≤h-8 ∧ 0≤8-h:=by omega
  have hg:¬0<g:=by omega
  suffices answer:0≤4*k+27*r-31*e-18*g+37*i-41*v+12*D+9*c+4*x by
   simp only[EdgeRate70.value,uyK,if_neg hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(4*k+27*r-31*e-18*g+37*i-41*v+12*D+9*c+4*x):=by clear * - hn;omega
- exact _go 13 (_B 6 (_B 3 (_B 1 (_L i) (_B 2 (_L v) (_L c))) (_B 4 (_L g) (_B 5 (_L x) (_L h)))) (_B 9 (_B 7 (_L k) (_B 8 (_L r) (_L w))) (_B 10 (_L D) (_B 11 (_L e) (_L ((r-e)/2)))))) (_B 14 (_B 7 (_B 3 (_B 1 (_L _cq8f9_37) (_B 2 (_L (_p _v0)) (_L (_p _v4)))) (_B 5 (_B 4 (_L _cq8f9_7) (_L _cq8f9_2)) (_B 6 (_L _cq8f9_3) (_L (_p _v3))))) (_B 10 (_B 8 (_L (_p (_g _v3))) (_B 9 (_L _cq8f9_12) (_L _cq8f9_13))) (_B 12 (_B 11 (_L _cq8f9_14) (_L _cq8f9_33)) (_B 13 (_L _cq8f9_0) (_L _cq8f9_15))))) (_B 21 (_B 17 (_B 15 (_L _cq8f9_32) (_B 16 (_L _cq8f9_16) (_L _cq8f9_5))) (_B 19 (_B 18 (_L _cq8f9_6) (_L _cq8f9_4)) (_B 20 (_L (_p _v7)) (_L _cq8f9_17)))) (_B 24 (_B 22 (_L _cq8f9_1) (_B 23 (_L (_p _v2)) (_L _0))) (_B 26 (_B 25 (_L _0) (_L _0)) (_B 27 (_L _0) (_L _0)))))) (_C 11 (-1) (_V 4 0x113011201050217) (_J 14 (_J 9 (_V 12 0x2d162f153d149b124b10870e110cb6095a073c0314020500) (_V 12 0x1b1604155d122d10510e6b0c5509360724030c02ce010300)) (_J 14 (_J 13 (_J 10 (_V 13 0x91604120410040e0c0d290a040812071b040402210136170100) (_V 12 0x9161f120410040e0c0d290c04181f0a120704024e010100)) (_J 13 (_V 3 0x210010e010d) (_J 13 (_C 6 24 (_J 10 (_J 11 (_V 11 0x9161f12040d1b0b290a040812070c03040221010100) (_J 11 (_V 12 0x916040d040b290a040812071f040c03040221013e170100) (_J 11 (_V 11 0x9161f12040d1b0b290a1f0812070c03040206010100) (_V 11 0x916040d040b290a12071f040c03040225013e170100)))) (_V 5 0x310010d0119010a0118)) (_J 10 (_V 12 0x91604120c11290a12071b040c0304022501041836170100) (_C 11 0 (_V 4 0x112010a0105021a) (_V 11 0x916040d290c041912071f040c0304024e013e1a0100)))) (_V 13 0x91604120810040e040d290c040812071b040c034a0136170100)))) (_J 15 (_C 6 0 (_V 12 0x241629151913300f290e48077c04100219016b19f8170400) (_J 10 (_V 11 0x91604120c0f290a12071b0404022501041936170100) (_C 11 0 (_V 4 0x112010a0105021b) (_V 11 0x9160c0f040e290c041a12071f0404024e013e1b0100)))) (_J 15 (_V 3 0x110010f010e) (_V 3 0x110010f0118)))))) 23 ⟨⟨⟨⟨bad,⟨t0,t10⟩⟩,⟨⟨t11,t12.1⟩,⟨t12.2,t13.1⟩⟩⟩,⟨⟨t13.2,⟨t14,t15⟩⟩,⟨⟨t16,t19⟩,⟨t2,t20⟩⟩⟩⟩,⟨⟨⟨t21,⟨t22,t23.1⟩⟩,⟨⟨t23.2,t4⟩,⟨t5,t6⟩⟩⟩,⟨⟨t7,⟨t9,_r0⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
-private theorem uDMx (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase170 i v k r e w g a c x D h)
- (height:h=8) : 0≤uyK.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
- have t29:0≤h-8 ∧ 0≤8-h:=by omega
+ have G:0≤-1-(4*k+27*r-31*e-18*g+37*i-41*v+12*D+9*c+4*x):=by clear * - hn;omega
+ exact _go 13 (_B 6 (_B 3 (_B 1 (_L D) (_B 2 (_L h) (_L w))) (_B 4 (_L r) (_B 5 (_L v) (_L i)))) (_B 9 (_B 7 (_L g) (_B 8 (_L e) (_L x))) (_B 10 (_L k) (_B 11 (_L c) (_L ((r-e)/2)))))) (_B 14 (_B 7 (_B 3 (_B 1 (_L _cq465_12) (_B 2 (_L _cq465_14) (_L (_p _v10)))) (_B 5 (_B 4 (_L (_p _v6)) (_L (_p (_g _v6)))) (_B 6 (_L _cq465_32) (_L _cq465_37)))) (_B 10 (_B 8 (_L (_p _v5)) (_B 9 (_L (_p _v8)) (_L _cq465_4))) (_B 12 (_B 11 (_L _cq465_2) (_L _cq465_3)) (_B 13 (_L _cq465_5) (_L _cq465_6))))) (_B 21 (_B 17 (_B 15 (_L _cq465_7) (_B 16 (_L _cq465_33) (_L _cq465_13))) (_B 19 (_B 18 (_L _cq465_0) (_L _cq465_17)) (_B 20 (_L _cq465_15) (_L _cq465_1)))) (_B 24 (_B 22 (_L (_p _v3)) (_B 23 (_L _cq465_16) (_L _0))) (_B 26 (_B 25 (_L _0) (_L _0)) (_B 27 (_L _0) (_L _0)))))) (_C 11 (-1) (_V 4 0x1150109010b0217) (_J 5 (_J 19 (_V 12 0x2d022f143d169b094b0c87051111b6135a043c0e14080506) (_V 12 0x1b0204145d092d0c51056b1155133604240e0c08ce070306)) (_J 5 (_J 1 (_J 0 (_V 13 0x9020409040c04050c012900041212041b0a0408210736170106) (_V 12 0x9021f09040c04050c01291104181f00120404084e070106)) (_J 1 (_V 3 0x20c01050101) (_J 1 (_C 9 24 (_J 0 (_J 15 (_V 11 0x9021f0904011b0f2900041212040c0e040821070106) (_J 15 (_V 12 0x9020401040f2900041212041f0a0c0e040821073e170106) (_J 15 (_V 11 0x9021f0904011b0f29001f1212040c0e040806070106) (_V 11 0x9020401040f290012041f0a0c0e040825073e170106)))) (_V 5 0x30c0101011901000118)) (_J 0 (_V 12 0x90204090c0d290012041b0a0c0e04082507041836170106) (_C 11 0 (_V 4 0x1090100010b021a) (_V 11 0x90204012911041912041f0a0c0e04084e073e1a0106)))) (_V 13 0x9020409080c040504012911041212041b0a0c0e4a0736170106)))) (_J 16 (_C 9 0 (_V 12 0x2402291419153010290548047c0a100819076b19f8170406) (_J 0 (_V 11 0x90204090c10290012041b0a04082507041936170106) (_C 11 0 (_V 4 0x1090100010b021b) (_V 11 0x9020c1004052911041a12041f0a04084e073e1b0106)))) (_J 16 (_V 3 0x10c01100105) (_V 3 0x10c01100118)))))) 23 ⟨⟨⟨⟨A,⟨B,C⟩⟩,⟨⟨E.1,E.2⟩,⟨F,G⟩⟩⟩,⟨⟨H,⟨K,L⟩⟩,⟨⟨M.1,M.2⟩,⟨N.1,N.2⟩⟩⟩⟩,⟨⟨⟨O,⟨P,Q⟩⟩,⟨⟨V,W⟩,⟨b,d⟩⟩⟩,⟨⟨f,⟨m,_r0⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
+private theorem uDMx (A:EdgeCore70 i v k r e w g a c x D h) (B:EdgeCase170 i v k r e w g a c x D h)
+ (Q:h=8) : 0≤uyK.value i v k r e g c x D:=by
+ obtain ⟨C,S,E,T,F,U,G,V,W,H,K,L,b⟩:=A
+ obtain ⟨M,d,f,j,l,m,n,o,p,q,s,N,t,u,y,z⟩:=B
+ have O:0≤h-8 ∧ 0≤8-h:=by omega
  have hg:0<g:=by omega
  suffices answer:0≤4*k+27*r-31*e-18*g+37*i-41*v+12*D+9*c+4*x by
   simp only[EdgeRate70.value,uyK,if_pos hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(4*k+27*r-31*e-18*g+37*i-41*v+12*D+9*c+4*x):=by clear * - hn;omega
- linarith only[bad,t0,t10,t11,t13,t2,t24,t29,t4,t6,t9]
-private theorem uDMy (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase270 i v k r e w g a c x D h)
- (height:h=8) : 0≤uyK.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
- have t31:0≤h-8 ∧ 0≤8-h:=by omega
+ have P:0≤-1-(4*k+27*r-31*e-18*g+37*i-41*v+12*D+9*c+4*x):=by clear * - hn;omega
+ linarith only[P,C,K,L,M,E,N,O,F,G,H]
+private theorem uDMy (n:EdgeCore70 i v k r e w g a c x D h) (o:EdgeCase270 i v k r e w g a c x D h)
+ (s:h=8) : 0≤uyK.value i v k r e g c x D:=by
+ obtain ⟨K,p,U,t,B,f,u,H,q,j,C,y,L⟩:=n
+ obtain ⟨l,m,M,N,A,z,Ua,Ub,Uc,Ud,Ue,G,S,E,O,Uf,Ug,P⟩:=o
+ have Q:0≤h-8 ∧ 0≤8-h:=by omega
  have hg:0<g:=by omega
  suffices answer:0≤4*k+27*r-31*e-18*g+37*i-41*v+12*D+9*c+4*x by
   simp only[EdgeRate70.value,uyK,if_pos hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(4*k+27*r-31*e-18*g+37*i-41*v+12*D+9*c+4*x):=by clear * - hn;omega
- exact _go 16 (_B 6 (_B 3 (_B 1 (_L i) (_B 2 (_L v) (_L c))) (_B 4 (_L g) (_B 5 (_L x) (_L h)))) (_B 9 (_B 7 (_L k) (_B 8 (_L r) (_L w))) (_B 11 (_B 10 (_L D) (_L e)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 14 (_B 7 (_B 3 (_B 1 (_L _cq8f9_37) (_B 2 (_L (_p _v0)) (_L (_p _v1)))) (_B 5 (_B 4 (_L (_p _v4)) (_L _cq8f9_2)) (_B 6 (_L _cq8f9_3) (_L _cq8f9_8)))) (_B 10 (_B 8 (_L _cq8f9_10) (_B 9 (_L _cq8f9_11) (_L _cq8f9_9))) (_B 12 (_B 11 (_L _cq8f9_18) (_L _cq8f9_0)) (_B 13 (_L _cq8f9_19) (_L _cq8f9_20))))) (_B 21 (_B 17 (_B 15 (_L _cq8f9_21) (_B 16 (_L _cq8f9_27) (_L _cq8f9_31))) (_B 19 (_B 18 (_L _cq8f9_22) (_L _cq8f9_5)) (_B 20 (_L _cq8f9_6) (_L _cq8f9_4)))) (_B 25 (_B 23 (_B 22 (_L (_p _v7)) (_L _cq8f9_1)) (_B 24 (_L (_p _v12)) (_L (_p _v2)))) (_B 27 (_B 26 (_L _0) (_L _0)) (_B 28 (_L _0) (_L _0)))))) (_C 11 (-1) (_V 4 0x115011401050219) (_C 7 15 (_J 17 (_J 10 (_J 15 (_C 6 0 (_V 11 0x2916170f190e290c0c0a24097c0410036b1bf8190400) (_J 16 (_V 11 0x41429100c0f030a09091b0404032501041b36190100) (_C 11 0 (_V 4 0x11401100105021c) (_V 12 0x4160814240f040c6b0b090a1b0955040c03ce01aa1c0300)))) (_V 12 0x4165d143112310f240e040c6b0b090a1b090c0379010300)) (_J 10 (_V 3 0x4120111010a) (_V 13 0x416971448120911240e040c1b0a6b0731040c033f0162190300))) (_J 17 (_J 16 (_J 8 (_J 15 (_J 10 (_C 8 0 (_V 11 0x29100c0f040c030a09091f0404032501041b3e190100) (_V 12 0x25164a14240f3e0d090a1b0913040c031902631b26190300)) (_J 10 (_V 3 0x412010a0108) (_V 12 0x41631155d1448126b10240e040c1b0a09080c033f010300))) (_V 12 0x4165d140d126b10310f240e040c1b0909080c030e010300)) (_C 6 0 (_V 12 0x291619153011290c240924087c04100319016b1bf8190400) (_V 11 0x4140c112910090909081b0404032501041b36190100))) (_C 11 0 (_V 4 0x11401100105021b) (_J 8 (_J 10 (_J 15 (_V 12 0x4160814240f040c6b0b090a1b0955040c03ce01aa1b0300) (_V 12 0x4165d143112310f240e040c6b0b090a1b090c0379010300)) (_J 10 (_V 3 0x412010a0108) (_V 13 0x4162c144812240e040c6b0b1b0a090831040c03aa01621b0300))) (_V 12 0x41608142411040c6b0b1b091b0855040c03ce01aa1b0300)))) (_J 17 (_V 13 0x3f18aa174216d91402aa0a4aa8455039a0345c2c04a82861c03a91a0700) (_V 12 0x1b1804165d14010c0a4aa84490381031ac2c05082860c03791a0300)))) (_V 12 0x9180416c8144813240e040c12096b070c033f01311a0300))) 25 ⟨⟨⟨⟨bad,⟨t0,t1⟩⟩,⟨⟨t10,t12.1⟩,⟨t12.2,t13⟩⟩⟩,⟨⟨t14,⟨t15,t16⟩⟩,⟨⟨t17,t2⟩,⟨t24.1,t24.2⟩⟩⟩⟩,⟨⟨⟨t25,⟨t26,t27⟩⟩,⟨⟨t30,t31.1⟩,⟨t31.2,t4⟩⟩⟩,⟨⟨⟨t5,t7⟩,⟨t8,t9⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
-private theorem uDMz (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase370 i v k r e w g a c x D h)
- (height:h=8) : 0≤uyK.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
- have t28:0≤h-8 ∧ 0≤8-h:=by omega
+ have F:0≤-1-(4*k+27*r-31*e-18*g+37*i-41*v+12*D+9*c+4*x):=by clear * - hn;omega
+ exact _go 16 (_B 6 (_B 3 (_B 1 (_L D) (_B 2 (_L h) (_L w))) (_B 4 (_L r) (_B 5 (_L v) (_L i)))) (_B 9 (_B 7 (_L g) (_B 8 (_L e) (_L x))) (_B 11 (_B 10 (_L k) (_L c)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 14 (_B 7 (_B 3 (_B 1 (_L _cq465_19) (_B 2 (_L _cq465_4) (_L (_p _v8)))) (_B 5 (_B 4 (_L _cq465_27) (_L _cq465_37)) (_B 6 (_L _cq465_20) (_L _cq465_21)))) (_B 10 (_B 8 (_L _cq465_1) (_B 9 (_L (_p _v5)) (_L _cq465_2))) (_B 12 (_B 11 (_L _cq465_3) (_L _cq465_11)) (_B 13 (_L _cq465_8) (_L _cq465_31))))) (_B 21 (_B 17 (_B 15 (_L _cq465_18) (_B 16 (_L _cq465_5) (_L _cq465_6))) (_B 19 (_B 18 (_L _cq465_22) (_L _cq465_0)) (_B 20 (_L (_p _v3)) (_L (_p _v10))))) (_B 25 (_B 23 (_B 22 (_L _cq465_9) (_L _cq465_10)) (_B 24 (_L (_p _v4)) (_L (_p _v12)))) (_B 27 (_B 26 (_L _0) (_L _0)) (_B 28 (_L _0) (_L _0)))))) (_C 11 (-1) (_V 4 0x1130101010a0219) (_C 3 15 (_J 14 (_J 0 (_J 3 (_C 9 0 (_V 11 0x29071703191129050c00240c7c0910026b1bf8190404) (_J 13 (_V 11 0x401290d0c030300090c1b0904022508041b36190104) (_C 11 0 (_V 4 0x101010d010a021c) (_V 12 0x4070801240304056b1209001b0c55090c02ce08aa1c0304)))) (_V 12 0x4075d01310f3103241104056b1209001b0c0c0279080304)) (_J 0 (_V 3 0x40f010e0100) (_V 13 0x4079701480f090e241104051b006b1631090c023f0862190304))) (_J 14 (_J 13 (_J 11 (_J 3 (_J 0 (_C 2 0 (_V 11 0x290d0c0304050300090c1f0904022508041b3e190104) (_V 12 0x25074a0124033e0609001b0c13090c021917631b26190304)) (_J 0 (_V 3 0x40f0100010b) (_V 12 0x40731135d01480f6b0d241104051b00090b0c023f080304))) (_V 12 0x4075d010d0f6b0d3103241104051b0c090b0c020e080304)) (_C 9 0 (_V 12 0x29071913300e2905240c240b7c09100219086b1bf8190404) (_V 11 0x4010c0e290d090c090b1b0904022508041b36190104))) (_C 11 0 (_V 4 0x101010d010a021b) (_J 11 (_J 0 (_J 3 (_V 12 0x4070801240304056b1209001b0c55090c02ce08aa1b0304) (_V 12 0x4075d01310f3103241104056b1209001b0c0c0279080304)) (_J 0 (_V 3 0x40f0100010b) (_V 13 0x4072c01480f241104056b121b00090b31090c02aa08621b0304))) (_V 12 0x4070801240e04056b121b0c1b0b55090c02ce08aa1b0304)))) (_J 14 (_V 13 0x3f14aa184207d90102aa0a3ea8395045a0185c4804a82951c02a91a0704) (_V 12 0x1b1404075d01010c0a3ea83890441015ac4805082950c02791a0304)))) (_V 12 0x9140407c801481024110405120c6b160c023f08311a0304))) 25 ⟨⟨⟨⟨A,⟨B,C⟩⟩,⟨⟨E,F⟩,⟨G.1,G.2⟩⟩⟩,⟨⟨H,⟨K,L.1⟩⟩,⟨⟨L.2,M⟩,⟨N,O⟩⟩⟩⟩,⟨⟨⟨P,⟨Q.1,Q.2⟩⟩,⟨⟨S,U⟩,⟨f,j⟩⟩⟩,⟨⟨⟨l,m⟩,⟨p,q⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
+private theorem uDMz (l:EdgeCore70 i v k r e w g a c x D h) (m:EdgeCase370 i v k r e w g a c x D h)
+ (p:h=8) : 0≤uyK.value i v k r e g c x D:=by
+ obtain ⟨C,n,U,q,B,s,t,E,M,Q,F,N,S⟩:=l
+ obtain ⟨V,o,T,P,u,A,y,z,Ua,Ub,L,G,W,d,O⟩:=m
+ have H:0≤h-8 ∧ 0≤8-h:=by omega
  have hg:0<g:=by omega
  suffices answer:0≤4*k+27*r-31*e-18*g+37*i-41*v+12*D+9*c+4*x by
   simp only[EdgeRate70.value,uyK,if_pos hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(4*k+27*r-31*e-18*g+37*i-41*v+12*D+9*c+4*x):=by clear * - hn;omega
- exact _go 17 (_B 6 (_B 3 (_B 1 (_L i) (_B 2 (_L v) (_L c))) (_B 4 (_L g) (_B 5 (_L x) (_L h)))) (_B 9 (_B 7 (_L k) (_B 8 (_L r) (_L w))) (_B 11 (_B 10 (_L D) (_L e)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 14 (_B 7 (_B 3 (_B 1 (_L _cq8f9_37) (_B 2 (_L (_p _v0)) (_L (_p _v1)))) (_B 5 (_B 4 (_L (_p _v4)) (_L _cq8f9_7)) (_B 6 (_L _cq8f9_2) (_L _cq8f9_3)))) (_B 10 (_B 8 (_L _cq8f9_8) (_B 9 (_L _cq8f9_10) (_L _cq8f9_11))) (_B 12 (_B 11 (_L _cq8f9_9) (_L _cq8f9_23)) (_B 13 (_L _cq8f9_0) (_L _cq8f9_28))))) (_B 21 (_B 17 (_B 15 (_L _cq8f9_24) (_B 16 (_L _cq8f9_25) (_L _cq8f9_26))) (_B 19 (_B 18 (_L _cq8f9_29) (_L _cq8f9_30)) (_B 20 (_L _cq8f9_5) (_L _cq8f9_6)))) (_B 25 (_B 23 (_B 22 (_L _cq8f9_4) (_L _cq8f9_1)) (_B 24 (_L (_p _v12)) (_L (_p _v2)))) (_B 27 (_B 26 (_L _0) (_L _0)) (_B 28 (_L _0) (_L _0)))))) (_J 11 (_V 13 0x5d82974816045a0a541980293011101290a4005d828e01a40a2c051028a01b00a12400c0cb82812400) (_J 11 (_V 13 0x1440a6005d82974816045a0a540600293011101290a4005d828e01b00a2d801e400c0cb82812400) (_J 11 (_C 7 21 (_V 9 0x31701160e13030e030c020b060707020519) (_C 11 10 (_V 4 0x1150106021a0119) (_J 13 (_V 13 0x111707161f156613110e190d0d0c0a0b090a0c0404031d010100) (_J 13 (_V 13 0x9180917021620150710090e0c0d0508040504031801081a0100) (_J 13 (_V 13 0x918111707161f152a13110e0a0d0d0c10070c0404031d010100) (_J 18 (_J 9 (_V 13 0x111707161f1566130d12110e0a0b090a19090c04040310010100) (_V 13 0x4160815e8146b12040d1b0a1b09550524040c036301aa1a0300)) (_C 11 11 (_V 14 0x24182916bd15be136b126b0e420b8e074106300410031901821c0400) (_V 14 0x11163d1501520a506c486c3ac830282cd829f4152010600c0574281fa1c0600)))))))) (_V 13 0x3906004d8297043a0a540780293111101710a4004d828e900b600a01b00a12400c0db82812400)))) 25 ⟨⟨⟨⟨bad,⟨t0,t1⟩⟩,⟨⟨t10,t11⟩,⟨t12.1,t12.2⟩⟩⟩,⟨⟨t13,⟨t14,t15⟩⟩,⟨⟨t16,t18⟩,⟨t2,t23⟩⟩⟩⟩,⟨⟨⟨t24.1,⟨t24.2,t25⟩⟩,⟨⟨t26,t27⟩,⟨t28.1,t28.2⟩⟩⟩,⟨⟨⟨t4,t7⟩,⟨t8,t9⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
+ have K:0≤-1-(4*k+27*r-31*e-18*g+37*i-41*v+12*D+9*c+4*x):=by clear * - hn;omega
+ exact _go 17 (_B 6 (_B 3 (_B 1 (_L D) (_B 2 (_L h) (_L w))) (_B 4 (_L r) (_B 5 (_L v) (_L i)))) (_B 9 (_B 7 (_L g) (_B 8 (_L e) (_L x))) (_B 11 (_B 10 (_L k) (_L c)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 14 (_B 7 (_B 3 (_B 1 (_L _cq465_23) (_B 2 (_L _cq465_4) (_L (_p _v5)))) (_B 5 (_B 4 (_L _cq465_1) (_L (_p _v8))) (_B 6 (_L _cq465_24) (_L _cq465_25)))) (_B 10 (_B 8 (_L _cq465_5) (_B 9 (_L _cq465_6) (_L _cq465_37))) (_B 12 (_B 11 (_L _cq465_28) (_L (_p _v12))) (_B 13 (_L _cq465_7) (_L _cq465_29))))) (_B 21 (_B 17 (_B 15 (_L _cq465_8) (_B 16 (_L (_p _v10)) (_L _cq465_2))) (_B 19 (_B 18 (_L _cq465_3) (_L _cq465_11)) (_B 20 (_L _cq465_0) (_L _cq465_9)))) (_B 25 (_B 23 (_B 22 (_L _cq465_26) (_L _cq465_30)) (_B 24 (_L (_p _v4)) (_L _cq465_10))) (_B 27 (_B 26 (_L _0) (_L _0)) (_B 28 (_L _0) (_L _0)))))) (_J 0 (_V 13 0x5d828b4803045a0a041980287011601290a5405d828501a40a00051028e01b00a3240100cb82822409) (_J 0 (_V 13 0x1440a3c05d828b4803045a0a040600287011601290a5405d828501b00a01805240100cb82822409) (_J 0 (_C 3 21 (_V 9 0x30b01030e07030503130200061407170519) (_C 11 10 (_V 4 0x1010111021a0119) (_J 10 (_V 13 0x110b07031f0166071105190a0d130a00090e0c0c04041d020109) (_J 10 (_V 13 0x90f090b02032001071509050c0a0518041004041802081a0109) (_J 10 (_V 13 0x90f110b07031f012a0711050a0a0d1310140c0c04041d020109) (_J 13 (_J 18 (_V 13 0x110b07031f0166070d0d11050a00090e19120c0c040410020109) (_V 13 0x4030801e8086b0d040a1b0e1b125510240c0c046302aa1a0309)) (_C 11 11 (_V 14 0x240f2903bd01be076b0d6b0542008e144111300c10041902821c0409) (_V 14 0x11033d0101520a206c346c16c84c2800d839f441203060100574282fa1c0609)))))))) (_V 13 0x3903c04d828b043a0a040780287111601710a5404d82859000600e01b00a3240100db82822409)))) 25 ⟨⟨⟨⟨A,⟨B,C⟩⟩,⟨⟨E,F⟩,⟨G.1,G.2⟩⟩⟩,⟨⟨H.1,⟨H.2,K⟩⟩,⟨⟨L,M⟩,⟨N,O⟩⟩⟩⟩,⟨⟨⟨P,⟨Q,S.1⟩⟩,⟨⟨S.2,T⟩,⟨U,V⟩⟩⟩,⟨⟨⟨W,d⟩,⟨n,o⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
 theorem uB9S (height:h=8) : uyK.Good h:=by
  refine ⟨by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts
@@ -501,54 +501,54 @@ set_option maxHeartbeats 1800000
 namespace ProximityPrize.SubmissionBinaryLower.T60
 variable {i v k r e w g a c x D h:ℤ}
 def uvF : EdgeRate70 :=⟨518,3482,-4000,-2329,4000,-4000,1553,0,1165,259⟩
-private theorem uDO7 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
- (height:h=8) : 0≤uvF.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
- have t23:0≤h-8 ∧ 0≤8-h:=by omega
+private theorem uDO7 (j:EdgeCore70 i v k r e w g a c x D h) (l:EdgeCase070 i v k r e w g a c x D h)
+ (n:h=8) : 0≤uvF.value i v k r e g c x D:=by
+ obtain ⟨K,o,S,p,M,f,m,b,q,E,N,O,Q⟩:=j
+ obtain ⟨F,U,W,A,s,t,C,B,H,T⟩:=l
+ have L:0≤h-8 ∧ 0≤8-h:=by omega
  have hg:¬0<g:=by omega
  suffices answer:0≤518*k+3482*r-4000*e-2329*g+4000*i-4000*v+1553*D+1165*c+259*x by
   simp only[EdgeRate70.value,uvF,if_neg hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(518*k+3482*r-4000*e-2329*g+4000*i-4000*v+1553*D+1165*c+259*x):=by clear * - hn;omega
- exact _go 20 (_B 6 (_B 3 (_B 1 (_L i) (_B 2 (_L v) (_L c))) (_B 4 (_L g) (_B 5 (_L x) (_L h)))) (_B 9 (_B 7 (_L k) (_B 8 (_L r) (_L w))) (_B 10 (_L D) (_B 11 (_L e) (_L ((r-e)/2)))))) (_B 13 (_B 6 (_B 3 (_B 1 (_L _cq8f9_38) (_B 2 (_L (_p _v0)) (_L (_p _v4)))) (_B 4 (_L _cq8f9_7) (_B 5 (_L _cq8f9_2) (_L _cq8f9_3)))) (_B 9 (_B 7 (_L (_p _v3)) (_B 8 (_L (_p (_g _v3))) (_L _cq8f9_12))) (_B 11 (_B 10 (_L _cq8f9_13) (_L _cq8f9_14)) (_B 12 (_L _cq8f9_33) (_L _cq8f9_0))))) (_B 20 (_B 16 (_B 14 (_L _cq8f9_15) (_B 15 (_L _cq8f9_32) (_L _cq8f9_16))) (_B 18 (_B 17 (_L _cq8f9_5) (_L _cq8f9_6)) (_B 19 (_L _cq8f9_4) (_L (_p _v7))))) (_B 23 (_B 21 (_L _cq8f9_17) (_B 22 (_L _cq8f9_1) (_L (_p _v2)))) (_B 25 (_B 24 (_L _0) (_L _0)) (_B 26 (_L _0) (_L _0)))))) (_C 11 (-1) (_V 4 0x113011201050217) (_J 14 (_J 9 (_V 12 0x123429603200a5425802940fa00a481e242900d9a0a380c8028c10ba0a24246428706110a0c040c2820100) (_V 12 0x369c29602060a54bb80292169b0a40a33828e26c80a30ab502891b4b0a1c48cc28303090a093e582810300)) (_J 14 (_C 6 23 (_J 13 (_J 10 (_V 13 0x48d0a58081829202060a40081828e06110a343e8028a02060a2024642870d9a0a10040c2820d9a0a046cd02970100) (_V 12 0x12342960fa00a48081829002060a38184428d0fa00a3008182990fa00a28246428701030a087d002810100)) (_J 13 (_V 3 0x210010e010d) (_J 13 (_V 13 0x48d0a58081829257af0a407d0028d0fa00a307d0028809190a1c366828406110a0c040c2821d3a0a606cd02970100) (_J 10 (_J 11 (_V 12 0x48d0a583e80292011002060a38040c28d0d9a0a2c3e8028a02060a20246428706110a0c36682810100) (_J 11 (_V 13 0x1234296011002060a38040c28d02060a2c3e8028a02060a2024642870fa00a1018442830d9a0a047d002970100) (_J 11 (_V 11 0x12342960fa00a480440081828e01030a34366828b0fa00a283e8028809190a1c18442830100) (_V 12 0x48d0a580440081828e01030a34081828b0fa00a2824642870fa00a1018442830fa00a047d002970100)))) (_V 12 0x48d0a583e80292011002060a38040c28d0fa00a3008182990fa00a28246428706110a0c7d002810100))))) (_J 13 (_V 11 0x48d0a58081829206110a343e8028c09190a1c366828401030a087d0028102060a606cd02970100) (_J 13 (_V 3 0x210010e010d) (_J 13 (_J 11 (_J 10 (_V 12 0xda70a58bb8029206110a34a33828b2ee00a2818442881b4b0a1c48cc28303090a08a33c28101180300) (_V 12 0x48d0a583e80292011002060a343e8028c0fa00a2c081829909190a1c184428301030a087d002810100)) (_J 11 (_J 10 (_V 13 0x369c29606110a34184828b2ee00a2818442881b4b0a1cbb8028412330a0c0c2428228cf0a04046177002970300) (_Z 10 11)) (_J 11 (_J 10 (_V 12 0x369c2962ee00a48184428d28ce0a2cbb8028a2edf0a206d2c28712330a0c0c24282010101180300) (_Z 25 11)) (_J 10 (_V 12 0x48d0a580440081828d02060a2c3e8028a09190a1c3e8028406110a0c040c2820fa00a047d002970100) (_V 12 0x48d0a583e80292011002060a343e8028c02060a643e8028a09190a1c184428301030a087d002810100))))) (_V 12 0x123429602060a48081429101030a343e8028c09190a1c366828406110a0c7d0028102060a606cd02970100))))) (_J 15 (_C 6 0 (_V 12 0x123429603e80a54078829306110a3c0fa028e09190a1c3e8028401030a080fa028109b20a647d002970100) (_J 10 (_V 11 0x48d0a58081829206110a3c3e8028a09190a1c366828401030a083e8028102060a646cd02970100) (_V 11 0xda70a5808182952ee00a4848cc28f02060a389b2028c2ad40a286d2c28703090a093e582810300))) (_J 15 (_V 3 0x110010f010e) (_V 3 0x110010f0118)))))) 23 ⟨⟨⟨⟨bad,⟨t0,t10⟩⟩,⟨t11,⟨t12.1,t12.2⟩⟩⟩,⟨⟨t13.1,⟨t13.2,t14⟩⟩,⟨⟨t15,t16⟩,⟨t19,t2⟩⟩⟩⟩,⟨⟨⟨t20,⟨t21,t22⟩⟩,⟨⟨t23.1,t23.2⟩,⟨t4,t5⟩⟩⟩,⟨⟨t6,⟨t7,t9⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
-private theorem uDO8 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase170 i v k r e w g a c x D h)
- (height:h=8) : 0≤uvF.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
- have t29:0≤h-8 ∧ 0≤8-h:=by omega
+ have G:0≤-1-(518*k+3482*r-4000*e-2329*g+4000*i-4000*v+1553*D+1165*c+259*x):=by clear * - hn;omega
+ exact _go 20 (_B 6 (_B 3 (_B 1 (_L D) (_B 2 (_L h) (_L w))) (_B 4 (_L r) (_B 5 (_L v) (_L i)))) (_B 9 (_B 7 (_L g) (_B 8 (_L e) (_L x))) (_B 10 (_L k) (_B 11 (_L c) (_L ((r-e)/2)))))) (_B 13 (_B 6 (_B 3 (_B 1 (_L _cq465_12) (_B 2 (_L _cq465_14) (_L _cq465_33))) (_B 4 (_L (_p _v10)) (_B 5 (_L (_p _v6)) (_L (_p (_g _v6)))))) (_B 9 (_B 7 (_L _cq465_38) (_B 8 (_L _cq465_32) (_L (_p _v5)))) (_B 11 (_B 10 (_L _cq465_5) (_L _cq465_6)) (_B 12 (_L _cq465_4) (_L (_p _v8)))))) (_B 20 (_B 16 (_B 14 (_L _cq465_7) (_B 15 (_L _cq465_2) (_L _cq465_3))) (_B 18 (_B 17 (_L _cq465_0) (_L _cq465_13)) (_B 19 (_L _cq465_17) (_L _cq465_15)))) (_B 23 (_B 21 (_L _cq465_1) (_B 22 (_L (_p _v3)) (_L _cq465_16))) (_B 25 (_B 24 (_L _0) (_L _0)) (_B 26 (_L _0) (_L _0)))))) (_C 11 (-1) (_V 4 0x115010b010f0217) (_J 7 (_J 19 (_V 12 0x123428303200a5025802960fa00a2c1e242890d9a0a1c0c8029010ba0a4c246428506110a34040c28c0106) (_V 12 0x369c28302060a50bb8028b169b0a24a33828726c80a40ab502931b4b0a1448cc28d03090a313e582880306)) (_J 7 (_C 9 23 (_J 1 (_J 0 (_V 13 0x48d0a0c081828b02060a24081828706110a043e8028002060a4824642850d9a0a38040c28c0d9a0a206cd02970106) (_V 12 0x12342830fa00a2c081828902060a1c18442810fa00a4008182990fa00a00246428501030a307d002880106)) (_J 1 (_V 3 0x20901070101) (_J 1 (_V 13 0x48d0a0c081828b57af0a247d002810fa00a407d0029209190a14366828e06110a34040c28c1d3a0a606cd02970106) (_J 0 (_J 2 (_V 12 0x48d0a0c3e8028b010902060a1c040c2810d9a0a083e8028002060a48246428506110a3436682880106) (_J 2 (_V 13 0x1234283010902060a1c040c28102060a083e8028002060a4824642850fa00a38184428d0d9a0a207d002970106) (_J 2 (_V 11 0x12342830fa00a2c0424081828701030a0436682820fa00a003e8029209190a14184428d0106) (_V 12 0x48d0a0c0424081828701030a0408182820fa00a0024642850fa00a38184428d0fa00a207d002970106)))) (_V 12 0x48d0a0c3e8028b010902060a1c040c2810fa00a4008182990fa00a00246428506110a347d002880106))))) (_J 1 (_V 11 0x48d0a0c081828b06110a043e8029009190a14366828e01030a307d0028802060a606cd02970106) (_J 1 (_V 3 0x20901070101) (_J 1 (_J 2 (_J 0 (_V 12 0xda70a0cbb8028b06110a04a3382822ee00a0018442921b4b0a1448cc28d03090a30a33c28801180306) (_V 12 0x48d0a0c3e8028b010902060a043e802900fa00a08081829909190a14184428d01030a307d002880106)) (_J 2 (_J 0 (_V 13 0x369c28306110a0418482822ee00a0018442921b4b0a14bb8028e12330a340c2428c28cf0a20046177002970306) (_Z 0 2)) (_J 2 (_J 0 (_V 12 0x369c2832ee00a2c184428128ce0a08bb802802edf0a486d2c28512330a340c2428c010801180306) (_Z 25 2)) (_J 0 (_V 12 0x48d0a0c0424081828102060a083e8028009190a143e8028e06110a34040c28c0fa00a207d002970106) (_V 12 0x48d0a0c3e8028b010902060a043e8029002060a643e8028009190a14184428d01030a307d002880106))))) (_V 12 0x123428302060a2c081428a01030a043e8029009190a14366828e06110a347d0028802060a606cd02970106))))) (_J 17 (_C 9 0 (_V 12 0x123428303e80a50078829506110a440fa028709190a143e8028e01030a300fa028809b20a647d002970106) (_J 0 (_V 11 0x48d0a0c081828b06110a443e8028009190a14366828e01030a303e8028802060a646cd02970106) (_V 11 0xda70a0c08182942ee00a2c48cc29102060a1c9b202902ad40a006d2c28503090a313e582880306))) (_J 17 (_V 3 0x10901110107) (_V 3 0x10901110118)))))) 23 ⟨⟨⟨⟨A,⟨B,C⟩⟩,⟨E,⟨F.1,F.2⟩⟩⟩,⟨⟨G,⟨H,K⟩⟩,⟨⟨L.1,L.2⟩,⟨M,N⟩⟩⟩⟩,⟨⟨⟨O,⟨Q.1,Q.2⟩⟩,⟨⟨S,T⟩,⟨U,W⟩⟩⟩,⟨⟨b,⟨f,m⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
+private theorem uDO8 (A:EdgeCore70 i v k r e w g a c x D h) (B:EdgeCase170 i v k r e w g a c x D h)
+ (Q:h=8) : 0≤uvF.value i v k r e g c x D:=by
+ obtain ⟨C,S,E,T,F,U,G,V,W,H,K,L,b⟩:=A
+ obtain ⟨M,d,f,j,l,m,n,o,p,q,s,N,t,u,y,z⟩:=B
+ have O:0≤h-8 ∧ 0≤8-h:=by omega
  have hg:0<g:=by omega
  suffices answer:0≤518*k+3482*r-4000*e-2329*g+4000*i-4000*v+1553*D+1165*c+259*x by
   simp only[EdgeRate70.value,uvF,if_pos hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(518*k+3482*r-4000*e-2329*g+4000*i-4000*v+1553*D+1165*c+259*x):=by clear * - hn;omega
- linarith only[bad,t0,t10,t11,t13,t2,t24,t29,t4,t6,t9]
-private theorem uDO9 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase270 i v k r e w g a c x D h)
- (height:h=8) : 0≤uvF.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
- have t31:0≤h-8 ∧ 0≤8-h:=by omega
+ have P:0≤-1-(518*k+3482*r-4000*e-2329*g+4000*i-4000*v+1553*D+1165*c+259*x):=by clear * - hn;omega
+ linarith only[P,C,K,L,M,E,N,O,F,G,H]
+private theorem uDO9 (l:EdgeCore70 i v k r e w g a c x D h) (m:EdgeCase270 i v k r e w g a c x D h)
+ (o:h=8) : 0≤uvF.value i v k r e g c x D:=by
+ obtain ⟨L,W,Q,p,H,d,q,M,n,f,E,s,U⟩:=l
+ obtain ⟨j,t,P,O,A,u,y,z,Ua,Ub,Uc,F,S,B,K,Ud,Ue,N⟩:=m
+ have C:0≤h-8 ∧ 0≤8-h:=by omega
  have hg:0<g:=by omega
  suffices answer:0≤518*k+3482*r-4000*e-2329*g+4000*i-4000*v+1553*D+1165*c+259*x by
   simp only[EdgeRate70.value,uvF,if_pos hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(518*k+3482*r-4000*e-2329*g+4000*i-4000*v+1553*D+1165*c+259*x):=by clear * - hn;omega
- exact _go 20 (_B 6 (_B 3 (_B 1 (_L i) (_B 2 (_L v) (_L c))) (_B 4 (_L g) (_B 5 (_L x) (_L h)))) (_B 9 (_B 7 (_L k) (_B 8 (_L r) (_L w))) (_B 11 (_B 10 (_L D) (_L e)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 13 (_B 6 (_B 3 (_B 1 (_L _cq8f9_38) (_B 2 (_L (_p _v0)) (_L (_p _v1)))) (_B 4 (_L (_p _v4)) (_B 5 (_L _cq8f9_2) (_L _cq8f9_3)))) (_B 9 (_B 7 (_L _cq8f9_8) (_B 8 (_L _cq8f9_11) (_L _cq8f9_9))) (_B 11 (_B 10 (_L _cq8f9_18) (_L _cq8f9_0)) (_B 12 (_L _cq8f9_19) (_L _cq8f9_20))))) (_B 19 (_B 16 (_B 14 (_L _cq8f9_21) (_B 15 (_L _cq8f9_27) (_L _cq8f9_31))) (_B 17 (_L _cq8f9_22) (_B 18 (_L _cq8f9_5) (_L _cq8f9_6)))) (_B 22 (_B 20 (_L _cq8f9_4) (_B 21 (_L (_p _v7)) (_L _cq8f9_1))) (_B 24 (_B 23 (_L (_p _v12)) (_L (_p _v2))) (_B 25 (_L _0) (_L _0)))))) (_C 11 (-1) (_V 4 0x114011301050218) (_J 16 (_J 9 (_J 14 (_C 8 0 (_J 15 (_V 12 0x8110fa00a3c184428e02060a2c0614289048d0a203e8028401030a0c3e8028102060a647d002980100) (_V 12 0x2060a54bb8029318112ad40a3c48cc28e02060a2c9b2028a048f0a24369c28803090a0d3e582810300)) (_V 13 0x3e802951f400a4c604448cc28e192e0a30123c2890da70a203e8028403090a0c3e8028228ce0a647d002980300)) (_V 12 0x8182952ee00a4c62e429118a10a3848cc28d02060a2c9b2028a048f0a24369c28803090a0c93082810300)) (_J 9 (_V 3 0x41101100109) (_V 13 0x2060a5458fc29324780a44123c29012330a34081828b26c80a28369c28918a10a100c242833d630a04c5082980300))) (_J 16 (_C 8 0 (_J 15 (_J 14 (_J 9 (_V 12 0x8110fa00a3c184428e02060a2c0614289048d0a203e8028401030a0c3e8028102060a647d002980100) (_J 9 (_V 12 0x21106110a403e8028f02060a2c1230289048d0a203e8028401030a0c3e8028102060a647d002980100) (_V 13 0x2060a5446c02931b5a0a44123c29026c80a3c369028d02060a2c369c2891d300a100c242831b2a0a04e9802980300))) (_V 11 0xfa00a4c07f829101850a403e8028f0b140a38123028d02060a2c123428801030a0c08182990100)) (_J 7 (_J 9 (_J 14 (_V 12 0x2060a54bb8029318112ad40a3c48cc28e02060a2c9b2028a048f0a24369c28803090a0d3e582810300) (_V 12 0x3e8029309970a44263c28e06110a34081828b0fa00a280614289048d0a20040c2830fa00a0408182990100)) (_J 9 (_V 3 0x41101090107) (_V 12 0x8182952ee00a4c91e029118a10a3c48cc28d02060a2c9b2028a0da70a24123c28703090a0cf58c2810300))) (_V 12 0x2060a54bb80293061112330a40ab5028f02060a2c9b2028a0da70a20369028703090a0d3e582810300))) (_J 7 (_J 9 (_J 14 (_V 13 0x3e802951f400a4c604448cc28e192e0a30123c2890da70a203e8028403090a0c3e8028228ce0a647d002980300) (_V 12 0x8182952ee00a4c62e429118a10a3848cc28d02060a2c9b2028a048f0a24369c28803090a0c93082810300)) (_J 9 (_V 3 0x41101090107) (_V 12 0xe64295025d0a503e802930c280a44184428d052c0a3004f028a048d0a24061428701030a0c23142990100))) (_V 13 0x3e802951f400a4c184448cc290192e0a30369c2880da40a1c3e8028403090a0c3e8028228ce0a647d002980300))) (_J 16 (_V 13 0x48d0a5c13b429602510a543e802930c810a4413b429006110a340a7028c065c0a281b4828601030a0c23e02810100) (_V 12 0x369c29702060a54bb802930ce20a44628429012330a34081828b26c80a28a0a828603090a0c93082810300))))) 24 ⟨⟨⟨⟨bad,⟨t0,t1⟩⟩,⟨t10,⟨t12.1,t12.2⟩⟩⟩,⟨⟨t13,⟨t15,t16⟩⟩,⟨⟨t17,t2⟩,⟨t24.1,t24.2⟩⟩⟩⟩,⟨⟨⟨t25,⟨t26,t27⟩⟩,⟨t30,⟨t31.1,t31.2⟩⟩⟩,⟨⟨t4,⟨t5,t7⟩⟩,⟨⟨t8,t9⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
-private theorem uDPA (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase370 i v k r e w g a c x D h)
- (height:h=8) : 0≤uvF.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
- have t28:0≤h-8 ∧ 0≤8-h:=by omega
+ have G:0≤-1-(518*k+3482*r-4000*e-2329*g+4000*i-4000*v+1553*D+1165*c+259*x):=by clear * - hn;omega
+ exact _go 20 (_B 6 (_B 3 (_B 1 (_L D) (_B 2 (_L h) (_L w))) (_B 4 (_L r) (_B 5 (_L v) (_L i)))) (_B 9 (_B 7 (_L g) (_B 8 (_L e) (_L x))) (_B 11 (_B 10 (_L k) (_L c)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 13 (_B 6 (_B 3 (_B 1 (_L _cq465_19) (_B 2 (_L _cq465_27) (_L _cq465_5))) (_B 4 (_L _cq465_6) (_B 5 (_L (_p _v8)) (_L _cq465_20)))) (_B 9 (_B 7 (_L _cq465_21) (_B 8 (_L _cq465_38) (_L _cq465_4))) (_B 11 (_B 10 (_L _cq465_31) (_L (_p _v5))) (_B 12 (_L _cq465_1) (_L _cq465_18))))) (_B 19 (_B 16 (_B 14 (_L _cq465_8) (_B 15 (_L _cq465_11) (_L _cq465_0))) (_B 17 (_L _cq465_22) (_B 18 (_L _cq465_2) (_L _cq465_3)))) (_B 22 (_B 20 (_L (_p _v4)) (_B 21 (_L (_p _v3)) (_L (_p _v10)))) (_B 24 (_B 23 (_L _cq465_9) (_L (_p _v12))) (_B 25 (_L _0) (_L _0)))))) (_C 11 (-1) (_V 4 0x114010801120218) (_J 12 (_J 0 (_J 1 (_C 2 0 (_J 9 (_V 12 0x8020fa00a24184428102060a140614280048d0a343e8029101030a103e8028a02060a647d002980107) (_V 12 0x2060a2cbb8028818022ad40a2448cc28102060a149b2028f048f0a00369c28d03090a113e5828a0307)) (_V 13 0x3e8028b1f400a20600848cc281192e0a18123c2800da70a343e8029103090a103e8029328ce0a647d002980307)) (_V 12 0x81828b2ee00a2062e428218a10a0448cc29002060a149b2028f048f0a00369c28d03090a10930828a0307)) (_J 0 (_V 3 0x402010c0100) (_V 13 0x2060a2c58fc28824780a08123c28c12330a40081828526c80a3c369c28018a10a440c242843d630a28c5082980307))) (_J 12 (_C 2 0 (_J 9 (_J 1 (_J 0 (_V 12 0x8020fa00a24184428102060a140614280048d0a343e8029101030a103e8028a02060a647d002980107) (_J 0 (_V 12 0x20206110a303e8028902060a141230280048d0a343e8029101030a103e8028a02060a647d002980107) (_V 13 0x2060a2c46c02881b5a0a08123c28c26c80a24369029002060a14369c2801d300a440c242841b2a0a28e9802980307))) (_V 11 0xfa00a2007f828201850a303e802890b140a04123029002060a14123428d01030a1008182990107)) (_J 14 (_J 0 (_J 1 (_V 12 0x2060a2cbb8028818022ad40a2448cc28102060a149b2028f048f0a00369c28d03090a113e5828a0307) (_V 12 0x3e8028809970a08263c28106110a4008182850fa00a3c0614280048d0a34040c2840fa00a2808182990107)) (_J 0 (_V 3 0x4020100010e) (_V 12 0x81828b2ee00a2091e028218a10a2448cc29002060a149b2028f0da70a00123c28e03090a10f58c28a0307))) (_V 12 0x2060a2cbb80288060212330a30ab5028902060a149b2028f0da70a34369028e03090a113e5828a0307))) (_J 14 (_J 0 (_J 1 (_V 13 0x3e8028b1f400a20600848cc281192e0a18123c2800da70a343e8029103090a103e8029328ce0a647d002980307) (_V 12 0x81828b2ee00a2062e428218a10a0448cc29002060a149b2028f048f0a00369c28d03090a10930828a0307)) (_J 0 (_V 3 0x4020100010e) (_V 12 0xe6428b025d0a503e802880c280a081844290052c0a1804f028f048d0a00061428e01030a1023142990107))) (_V 13 0x3e8028b1f400a20180848cc28c192e0a18369c28d0da40a383e8029103090a103e8029328ce0a647d002980307))) (_J 12 (_V 13 0x48d0a5413b429702510a2c3e802880c810a0813b428c06110a400a70286065c0a3c1b4829601030a1023e028a0107) (_V 12 0x369c29502060a2cbb802880ce20a08628428c12330a40081828526c80a3ca0a829603090a10930828a0307))))) 24 ⟨⟨⟨⟨A,⟨B,C.1⟩⟩,⟨C.2,⟨E,F.1⟩⟩⟩,⟨⟨F.2,⟨G,H⟩⟩,⟨⟨K,L⟩,⟨M,N⟩⟩⟩⟩,⟨⟨⟨O,⟨P,Q⟩⟩,⟨S,⟨U.1,U.2⟩⟩⟩,⟨⟨W,⟨d,f⟩⟩,⟨⟨j,n⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
+private theorem uDPA (l:EdgeCore70 i v k r e w g a c x D h) (m:EdgeCase370 i v k r e w g a c x D h)
+ (o:h=8) : 0≤uvF.value i v k r e g c x D:=by
+ obtain ⟨C,n,U,p,B,q,s,E,M,Q,F,N,b⟩:=l
+ obtain ⟨S,t,T,P,u,A,y,z,Ua,Ub,L,G,V,d,O⟩:=m
+ have H:0≤h-8 ∧ 0≤8-h:=by omega
  have hg:0<g:=by omega
  suffices answer:0≤518*k+3482*r-4000*e-2329*g+4000*i-4000*v+1553*D+1165*c+259*x by
   simp only[EdgeRate70.value,uvF,if_pos hg]
   linarith only[answer]
  by_contra! hn
- have bad:0≤-1-(518*k+3482*r-4000*e-2329*g+4000*i-4000*v+1553*D+1165*c+259*x):=by clear * - hn;omega
- exact _go 22 (_B 6 (_B 3 (_B 1 (_L i) (_B 2 (_L v) (_L c))) (_B 4 (_L g) (_B 5 (_L x) (_L h)))) (_B 9 (_B 7 (_L k) (_B 8 (_L r) (_L w))) (_B 11 (_B 10 (_L D) (_L e)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 14 (_B 7 (_B 3 (_B 1 (_L _cq8f9_38) (_B 2 (_L (_p _v0)) (_L (_p _v1)))) (_B 5 (_B 4 (_L (_p _v4)) (_L _cq8f9_7)) (_B 6 (_L _cq8f9_2) (_L _cq8f9_3)))) (_B 10 (_B 8 (_L _cq8f9_8) (_B 9 (_L _cq8f9_11) (_L _cq8f9_9))) (_B 12 (_B 11 (_L _cq8f9_23) (_L _cq8f9_0)) (_B 13 (_L _cq8f9_28) (_L _cq8f9_24))))) (_B 21 (_B 17 (_B 15 (_L _cq8f9_25) (_B 16 (_L _cq8f9_26) (_L _cq8f9_29))) (_B 19 (_B 18 (_L _cq8f9_30) (_L _cq8f9_5)) (_B 20 (_L _cq8f9_6) (_L _cq8f9_4)))) (_B 24 (_B 22 (_L _cq8f9_1) (_B 23 (_L (_p _v12)) (_L (_p _v2)))) (_B 26 (_B 25 (_L _0) (_L _0)) (_B 27 (_L _0) (_L _0)))))) (_J 10 (_V 13 0x36b00a58246c29584d00a5330cc29203e80a40683428f36b00a34d35028a28f50a24da64284091b0a0d0ee82810900) (_J 10 (_V 13 0x28f50a5cdac0296091b0a5613402942f7c0a480fa02901a0d0a3cdac028d36990a282f7c287091b0a0d0ee82810900) (_J 10 (_C 7 21 (_V 9 0x31601150e12030d030b020a060707020518) (_C 11 10 (_V 4 0x114010602190118) (_J 12 (_V 13 0x2ad40a5846982954e200a500400843922ad40a34fbb028c07880a2c64b828a16c10a247954284050f0a0c82d82810500) (_J 12 (_V 14 0x369c29710dc0a58166c295284c0a50187428f10dc0a3448cc28c05240a2819b428706940a140c2428317f20a0434a02990300) (_J 12 (_V 13 0x16c10a5cab5029611a60a55388029469290a48ab5028d192e0a301e2028b282b0a1c7954284050f0a0c82d82810500) (_J 17 (_J 8 (_V 13 0x2ad40a5846982954e200a5004008439207880a44ab5028d192e0a285b042893eec0a207954284050f0a0c64b82810500) (_V 13 0x2060a54103029475410a4c9b2029102060a30369c2890da40a20ab5028512330a100c2428328ce0a0556a02990300)) (_C 7 23 (_V 13 0x48d0a5c0fa02950fa00a5018a429209b20a4426c828d05ca0a28292c28706110a10040c28303e80a04078829b0100) (_V 13 0x44c0a54bb80294556d0a4c1b4829106d20a3476c028b02860a28369c28912330a100c242833fac0a047dd829b0300)))))))) (_V 13 0x9840a5c3e202962aec0a504f8c29201fa0a402ee028f0f880a34184828a04230a2448cc28403090a0c65182810300)))) 24 ⟨⟨⟨⟨bad,⟨t0,t1⟩⟩,⟨⟨t10,t11⟩,⟨t12.1,t12.2⟩⟩⟩,⟨⟨t13,⟨t15,t16⟩⟩,⟨⟨t18,t2⟩,⟨t23,t24.1⟩⟩⟩⟩,⟨⟨⟨t24.2,⟨t25,t26⟩⟩,⟨⟨t27,t28.1⟩,⟨t28.2,t4⟩⟩⟩,⟨⟨t7,⟨t8,t9⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
+ have K:0≤-1-(518*k+3482*r-4000*e-2329*g+4000*i-4000*v+1553*D+1165*c+259*x):=by clear * - hn;omega
+ exact _go 22 (_B 6 (_B 3 (_B 1 (_L D) (_B 2 (_L h) (_L w))) (_B 4 (_L r) (_B 5 (_L v) (_L i)))) (_B 9 (_B 7 (_L g) (_B 8 (_L e) (_L x))) (_B 11 (_B 10 (_L k) (_L c)) (_B 12 (_L ((r-e)/2)) (_L a))))) (_B 14 (_B 7 (_B 3 (_B 1 (_L _cq465_23) (_B 2 (_L _cq465_4) (_L (_p _v5)))) (_B 5 (_B 4 (_L _cq465_1) (_L (_p _v8))) (_B 6 (_L _cq465_24) (_L _cq465_25)))) (_B 10 (_B 8 (_L _cq465_5) (_B 9 (_L _cq465_6) (_L _cq465_38))) (_B 12 (_B 11 (_L _cq465_28) (_L (_p _v12))) (_B 13 (_L _cq465_7) (_L _cq465_29))))) (_B 21 (_B 17 (_B 15 (_L _cq465_8) (_B 16 (_L (_p _v10)) (_L _cq465_9))) (_B 19 (_B 18 (_L _cq465_11) (_L _cq465_0)) (_B 20 (_L _cq465_26) (_L _cq465_2)))) (_B 24 (_B 22 (_L _cq465_3) (_B 23 (_L _cq465_30) (_L (_p _v4)))) (_B 26 (_B 25 (_L _0) (_L _0)) (_B 27 (_L _0) (_L _0)))))) (_J 0 (_V 13 0x36b00a2c246c28384d00a0730cc28703e80a58683429336b00a14d35028028f50a38da6428c091b0a110ee82820909) (_J 0 (_V 13 0x28f50a3cdac028b091b0a0e13402812f7c0a1c0fa02961a0d0a4cdac028536990a002f7c290091b0a110ee82820909) (_J 0 (_C 3 21 (_V 9 0x30b01030e07030503120200061007170518) (_C 11 10 (_V 4 0x101011502190118) (_J 10 (_V 13 0x2ad40a2c46982834e200a040400843872ad40a14fbb028a07880a4864b828016c10a38795428c050f0a1082d82820509) (_J 10 (_V 14 0x369c28f10dc0a2c166c283284c0a04187429310dc0a1448cc28a05240a0019b429006940a500c2428417f20a0834a02990309) (_J 10 (_V 13 0x16c10a3cab5028b11a60a0d388028169290a1cab50285192e0a281e20292282b0a40795428c050f0a1082d82820509) (_J 13 (_J 17 (_V 13 0x2ad40a2c46982834e200a0404008438707880a34ab50285192e0a005b0428e3eec0a44795428c050f0a1064b82820509) (_V 13 0x2060a0c103028175410a209b2028d02060a28369c28e0da40a44ab5029412330a300c2428428ce0a0956a02990309)) (_C 3 23 (_V 13 0x48d0a3c0fa02830fa00a0418a428709b20a3426c828505ca0a00292c29006110a30040c28403e80a08078829b0109) (_V 13 0x44c0a0cbb80281556d0a201b4828d06d20a1476c029202860a00369c28e12330a300c242843fac0a087dd829b0309)))))))) (_V 13 0x9840a3c3e2028b2aec0a044f8c28701fa0a582ee02930f880a14184828004230a3848cc28c03090a1065182820309)))) 24 ⟨⟨⟨⟨A,⟨B,C⟩⟩,⟨⟨E,F⟩,⟨G.1,G.2⟩⟩⟩,⟨⟨H.1,⟨H.2,K⟩⟩,⟨⟨L,M⟩,⟨N,O⟩⟩⟩⟩,⟨⟨⟨P,⟨Q,S⟩⟩,⟨⟨T,U⟩,⟨V,b.1⟩⟩⟩,⟨⟨b.2,⟨d,n⟩⟩,⟨⟨_r0,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
 theorem uApZ (height:h=8) : uvF.Good h:=by
  refine ⟨by decide,by decide,by decide,by decide,?_⟩
  intro i v k r e w g a c x D facts

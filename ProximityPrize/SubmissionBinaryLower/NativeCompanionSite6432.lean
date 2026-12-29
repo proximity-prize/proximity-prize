@@ -43,7 +43,7 @@ theorem uAvv {o g a y m k l R d pole₀ π₀ zd i e b H:ℤ}
   (s47:i=0∧b=0∨i=1∧(b=0∨b=1))
   (s61:(a%2)=0∨k = -2∨k=2∨k≥6) :
   0≤17*k-22*pole₀+5*a+6*d-5*(a%2)+58*i-8*b+zd+2*R+5*H:=by
- omega
+ lia
 theorem uCGe {o g a y m k l R d pole₀ zd i e b v H:ℤ}
   (s0:o=2*d+y)
   (s4:i≤e)
@@ -77,93 +77,93 @@ theorem uCGe {o g a y m k l R d pole₀ zd i e b v H:ℤ}
   0≤11*k-16*pole₀+4*a+8*d-2*(a%2)+40*i-4*b+8*zd+4*v:=by
  rcases s42 with s42 | s42
  ·rcases s46 with s46 | s46
-  ·clear * - s18 s20 s31 s42 s44 s46; omega
-  ·clear * - s18 s20 s31 s42 s44 s46; omega
+  ·clear * - s18 s20 s31 s42 s44 s46; lia
+  ·clear * - s18 s20 s31 s42 s44 s46; lia
  ·rcases s83 with s83 | s83
   ·rcases s94 with s94 | s94
    ·rcases s79 with s79 | s79
-    ·clear * - s11 s74 s79 s94; omega
+    ·clear * - s11 s74 s79 s94; lia
     ·rcases s39 with s39 | s39
      ·rcases s46 with s46 | s46
       ·rcases s53 with s53 | s53 | s53
-       ·clear * - s0 s7 s10 s31 s32 s34 s39 s42 s44 s46 s53 s79; omega
-       ·clear * - s0 s7 s10 s31 s32 s34 s39 s42 s44 s46 s53 s79; omega
-       ·clear * - s0 s7 s10 s16 s32 s34 s39 s42 s46 s53 s55 s79; omega
+       ·clear * - s0 s7 s10 s31 s32 s34 s39 s42 s44 s46 s53 s79; lia
+       ·clear * - s0 s7 s10 s31 s32 s34 s39 s42 s44 s46 s53 s79; lia
+       ·clear * - s0 s7 s10 s16 s32 s34 s39 s42 s46 s53 s55 s79; lia
       ·rcases s53 with s53 | s53 | s53
-       ·clear * - s0 s7 s10 s16 s32 s34 s39 s42 s46 s53 s55 s79; omega
-       ·clear * - s0 s7 s10 s16 s32 s34 s39 s42 s46 s53 s55 s79; omega
-       ·clear * - s0 s7 s10 s16 s32 s34 s39 s42 s46 s53 s55 s79; omega
+       ·clear * - s0 s7 s10 s16 s32 s34 s39 s42 s46 s53 s55 s79; lia
+       ·clear * - s0 s7 s10 s16 s32 s34 s39 s42 s46 s53 s55 s79; lia
+       ·clear * - s0 s7 s10 s16 s32 s34 s39 s42 s46 s53 s55 s79; lia
      ·rcases s44 with s44 | s44
       ·rcases s63 with s63 | s63
        ·rcases s46 with s46 | s46
         ·rcases s53 with s53 | s53 | s53
-         ·clear * - s0 s7 s10 s20 s31 s32 s34 s39 s42 s44 s46 s53 s63 s79; omega
-         ·clear * - s0 s7 s10 s20 s31 s32 s34 s39 s42 s44 s46 s53 s63 s79; omega
-         ·clear * - s0 s7 s10 s16 s20 s32 s39 s42 s44 s46 s53 s55 s63 s79; omega
-        ·clear * - s0 s7 s10 s16 s20 s32 s34 s39 s42 s44 s46 s55 s63 s79; omega
+         ·clear * - s0 s7 s10 s20 s31 s32 s34 s39 s42 s44 s46 s53 s63 s79; lia
+         ·clear * - s0 s7 s10 s20 s31 s32 s34 s39 s42 s44 s46 s53 s63 s79; lia
+         ·clear * - s0 s7 s10 s16 s20 s32 s39 s42 s44 s46 s53 s55 s63 s79; lia
+        ·clear * - s0 s7 s10 s16 s20 s32 s34 s39 s42 s44 s46 s55 s63 s79; lia
        ·rcases s46 with s46 | s46
         ·rcases s74 with s74 | s74
          ·rcases s53 with s53 | s53 | s53
-          ·clear * - s0 s10 s19 s20 s31 s39 s42 s44 s46 s53; omega
-          ·clear * - s0 s19 s20 s31 s34 s39 s42 s43 s44 s46 s53 s63 s74; omega
-          ·clear * - s0 s7 s16 s19 s32 s39 s42 s43 s44 s46 s53 s55 s63 s74; omega
+          ·clear * - s0 s10 s19 s20 s31 s39 s42 s44 s46 s53; lia
+          ·clear * - s0 s19 s20 s31 s34 s39 s42 s43 s44 s46 s53 s63 s74; lia
+          ·clear * - s0 s7 s16 s19 s32 s39 s42 s43 s44 s46 s53 s55 s63 s74; lia
          ·rcases s77 with s77 | s77
-          ·clear * - s20 s34 s39 s42 s44 s46 s74 s77; omega
+          ·clear * - s20 s34 s39 s42 s44 s46 s74 s77; lia
           ·rcases s55 with s55 | s55
-           ·clear * - s0 s16 s19 s20 s39 s42 s43 s44 s46 s55 s63 s74 s77 s83 s87; omega
-           ·clear * - s0 s16 s19 s20 s39 s42 s43 s44 s46 s55 s63 s74 s77 s81 s83 s94; omega
+           ·clear * - s0 s16 s19 s20 s39 s42 s43 s44 s46 s55 s63 s74 s77 s83 s87; lia
+           ·clear * - s0 s16 s19 s20 s39 s42 s43 s44 s46 s55 s63 s74 s77 s81 s83 s94; lia
         ·rcases s74 with s74 | s74
-         ·clear * - s0 s7 s16 s19 s32 s34 s39 s42 s43 s44 s46 s63 s74; omega
+         ·clear * - s0 s7 s16 s19 s32 s34 s39 s42 s43 s44 s46 s63 s74; lia
          ·rcases s58 with s58 | s58 | s58
-          ·clear * - s4 s46 s58; omega
-          ·clear * - s55 s58 s74 s79; omega
+          ·clear * - s4 s46 s58; lia
+          ·clear * - s55 s58 s74 s79; lia
           ·rcases s41 with s41 | s41
            ·rcases s53 with s53 | s53 | s53
-            ·clear * - s0 s7 s10 s19 s32 s34 s39 s42 s44 s46 s53 s74 s94; omega
+            ·clear * - s0 s7 s10 s19 s32 s34 s39 s42 s44 s46 s53 s74 s94; lia
             ·rcases s55 with s55 | s55
-             ·clear * - s0 s7 s10 s19 s32 s34 s39 s42 s44 s46 s53 s55 s74; omega
-             ·clear * - s0 s7 s32 s39 s41 s42 s43 s44 s46 s53 s55 s58 s63 s74; omega
+             ·clear * - s0 s7 s10 s19 s32 s34 s39 s42 s44 s46 s53 s55 s74; lia
+             ·clear * - s0 s7 s32 s39 s41 s42 s43 s44 s46 s53 s55 s58 s63 s74; lia
             ·rcases s43 with s43 | s43
-             ·clear * - s0 s7 s32 s34 s39 s42 s43 s44 s46 s53 s55 s58 s63 s74; omega
+             ·clear * - s0 s7 s32 s34 s39 s42 s43 s44 s46 s53 s55 s58 s63 s74; lia
              ·rcases s55 with s55 | s55
-              ·clear * - s0 s7 s32 s34 s39 s41 s42 s43 s44 s46 s55 s63 s74 s81; omega
-              ·clear * - s0 s7 s32 s39 s41 s42 s43 s44 s46 s53 s55 s63 s74; omega
-           ·clear * - s0 s7 s16 s19 s32 s34 s39 s41 s42 s43 s44 s46 s63 s74; omega
+              ·clear * - s0 s7 s32 s34 s39 s41 s42 s43 s44 s46 s55 s63 s74 s81; lia
+              ·clear * - s0 s7 s32 s39 s41 s42 s43 s44 s46 s53 s55 s63 s74; lia
+           ·clear * - s0 s7 s16 s19 s32 s34 s39 s41 s42 s43 s44 s46 s63 s74; lia
       ·rcases s63 with s63 | s63
        ·rcases s46 with s46 | s46
-        ·clear * - s0 s7 s10 s16 s20 s32 s34 s39 s42 s44 s46 s55 s63 s79; omega
+        ·clear * - s0 s7 s10 s16 s20 s32 s34 s39 s42 s44 s46 s55 s63 s79; lia
         ·rcases s55 with s55 | s55
-         ·clear * - s0 s7 s10 s16 s32 s34 s39 s42 s44 s46 s55 s63 s74 s79; omega
-         ·clear * - s0 s7 s10 s16 s32 s34 s39 s42 s44 s46 s55 s63 s74 s79; omega
+         ·clear * - s0 s7 s10 s16 s32 s34 s39 s42 s44 s46 s55 s63 s74 s79; lia
+         ·clear * - s0 s7 s10 s16 s32 s34 s39 s42 s44 s46 s55 s63 s74 s79; lia
        ·rcases s46 with s46 | s46
-        ·clear * - s0 s16 s19 s20 s34 s39 s42 s43 s44 s46 s63 s74 s83; omega
+        ·clear * - s0 s16 s19 s20 s34 s39 s42 s43 s44 s46 s63 s74 s83; lia
         ·rcases s77 with s77 | s77
-         ·clear * - s7 s32 s34 s42 s44 s46 s77; omega
+         ·clear * - s7 s32 s34 s42 s44 s46 s77; lia
          ·rcases s43 with s43 | s43
-          ·clear * - s0 s7 s19 s32 s39 s42 s43 s44 s46 s63 s74 s77; omega
-          ·clear * - s0 s7 s16 s32 s34 s39 s42 s43 s44 s46 s63 s74 s77; omega
+          ·clear * - s0 s7 s19 s32 s39 s42 s43 s44 s46 s63 s74 s77; lia
+          ·clear * - s0 s7 s16 s32 s34 s39 s42 s43 s44 s46 s63 s74 s77; lia
    ·rcases s46 with s46 | s46
-    ·clear * - s7 s31 s32 s42 s44 s46 s83 s94; omega
-    ·clear * - s7 s31 s32 s42 s44 s46 s83 s94; omega
+    ·clear * - s7 s31 s32 s42 s44 s46 s83 s94; lia
+    ·clear * - s7 s31 s32 s42 s44 s46 s83 s94; lia
   ·rcases s39 with s39 | s39
    ·rcases s46 with s46 | s46
-    ·clear * - s0 s7 s10 s11 s16 s31 s32 s39 s42 s44 s46 s74 s83; omega
+    ·clear * - s0 s7 s10 s11 s16 s31 s32 s39 s42 s44 s46 s74 s83; lia
     ·rcases s44 with s44 | s44
-     ·clear * - s0 s7 s10 s11 s16 s31 s32 s39 s42 s44 s46 s74 s83; omega
-     ·clear * - s0 s7 s10 s11 s16 s31 s32 s39 s42 s44 s46 s74 s83; omega
+     ·clear * - s0 s7 s10 s11 s16 s31 s32 s39 s42 s44 s46 s74 s83; lia
+     ·clear * - s0 s7 s10 s11 s16 s31 s32 s39 s42 s44 s46 s74 s83; lia
    ·rcases s63 with s63 | s63
     ·rcases s46 with s46 | s46
-     ·clear * - s0 s10 s11 s16 s20 s39 s42 s46 s63 s74 s83; omega
-     ·clear * - s0 s10 s11 s16 s20 s39 s42 s46 s63 s74 s83; omega
+     ·clear * - s0 s10 s11 s16 s20 s39 s42 s46 s63 s74 s83; lia
+     ·clear * - s0 s10 s11 s16 s20 s39 s42 s46 s63 s74 s83; lia
     ·rcases s43 with s43 | s43
      ·rcases s46 with s46 | s46
-      ·clear * - s0 s7 s19 s20 s32 s39 s42 s43 s44 s46 s63 s74 s83; omega
+      ·clear * - s0 s7 s19 s20 s32 s39 s42 s43 s44 s46 s63 s74 s83; lia
       ·rcases s44 with s44 | s44
-       ·clear * - s0 s7 s19 s32 s39 s42 s43 s44 s46 s63 s74 s83; omega
-       ·clear * - s0 s7 s19 s32 s39 s42 s43 s44 s46 s63 s74 s83; omega
+       ·clear * - s0 s7 s19 s32 s39 s42 s43 s44 s46 s63 s74 s83; lia
+       ·clear * - s0 s7 s19 s32 s39 s42 s43 s44 s46 s63 s74 s83; lia
      ·rcases s46 with s46 | s46
-      ·clear * - s0 s16 s20 s39 s42 s43 s46 s63 s74 s83; omega
-      ·clear * - s0 s16 s20 s39 s42 s43 s46 s63 s74 s83; omega
+      ·clear * - s0 s16 s20 s39 s42 s43 s46 s63 s74 s83; lia
+      ·clear * - s0 s16 s20 s39 s42 s43 s46 s63 s74 s83; lia
 theorem uCGf {o g a y m k l R T d pole₀ zd i b v H:ℤ}
   (s0:o=2*d+y)
   (s1:i≥0)
@@ -185,7 +185,7 @@ theorem uCGf {o g a y m k l R T d pole₀ zd i b v H:ℤ}
   (s37:4*v≥4*T+k+4*H-(o+2*g)+l-4)
   (s39:pole₀≤0∨pole₀ ≤ -zd-R∨pole₀ ≤ -g-T) :
   0≤4*k-2*l+a-(a%2)+14*i+zd+2*v:=by
- omega
+ lia
 theorem uCGg {o g a y m k R T d pole₀ π₀ i e b v:ℤ}
   (s0:o=2*d+y)
   (s1:i≥0)
@@ -216,82 +216,82 @@ theorem uCGg {o g a y m k R T d pole₀ π₀ i e b v:ℤ}
   0≤6*k-3*pole₀+2*a+d+22*i-4*b+5*v:=by
  rcases s52 with s52 | s52
  ·rcases s62 with s62 | s62 | s62
-  ·clear * - s52 s62; omega
+  ·clear * - s52 s62; lia
   ·rcases s53 with s53 | s53 | s53
-   ·clear * - s52 s53; omega
+   ·clear * - s52 s53; lia
    ·rcases s42 with s42 | s42
-    ·clear * - s42 s53; omega
+    ·clear * - s42 s53; lia
     ·rcases s54 with s54 | s54 | s54
      ·rcases s46 with s46 | s46
-      ·clear * - s0 s4 s5 s21 s46 s53 s54; omega
-      ·clear * - s0 s2 s4 s20 s21 s28 s29 s32 s36 s37 s42 s46 s53 s54 s62 s81; omega
-     ·clear * - s1 s2 s4 s5 s20 s26 s28 s29 s32 s36 s37 s42 s53 s54 s62 s81; omega
-     ·clear * - s1 s2 s4 s20 s26 s28 s29 s32 s36 s37 s42 s53 s54 s62 s81; omega
+      ·clear * - s0 s4 s5 s21 s46 s53 s54; lia
+      ·clear * - s0 s2 s4 s20 s21 s28 s29 s32 s36 s37 s42 s46 s53 s54 s62 s81; lia
+     ·clear * - s1 s2 s4 s5 s20 s26 s28 s29 s32 s36 s37 s42 s53 s54 s62 s81; lia
+     ·clear * - s1 s2 s4 s20 s26 s28 s29 s32 s36 s37 s42 s53 s54 s62 s81; lia
    ·rcases s54 with s54 | s54 | s54
-    ·clear * - s0 s4 s5 s21 s46 s53 s54; omega
-    ·clear * - s1 s2 s4 s5 s20 s26 s29 s32 s36 s37 s53 s54 s62 s81; omega
-    ·clear * - s1 s2 s4 s5 s20 s26 s29 s32 s36 s37 s53 s54 s62 s81; omega
+    ·clear * - s0 s4 s5 s21 s46 s53 s54; lia
+    ·clear * - s1 s2 s4 s5 s20 s26 s29 s32 s36 s37 s53 s54 s62 s81; lia
+    ·clear * - s1 s2 s4 s5 s20 s26 s29 s32 s36 s37 s53 s54 s62 s81; lia
   ·rcases s53 with s53 | s53 | s53
-   ·clear * - s52 s53; omega
+   ·clear * - s52 s53; lia
    ·rcases s44 with s44 | s44
     ·rcases s39 with s39 | s39
-     ·clear * - s0 s1 s2 s18 s21 s26 s32 s36 s39 s46 s53 s62; omega
-     ·clear * - s0 s1 s2 s4 s5 s20 s21 s26 s32 s36 s39 s44 s46 s53 s62 s88; omega
+     ·clear * - s0 s1 s2 s18 s21 s26 s32 s36 s39 s46 s53 s62; lia
+     ·clear * - s0 s1 s2 s4 s5 s20 s21 s26 s32 s36 s39 s44 s46 s53 s62 s88; lia
     ·rcases s42 with s42 | s42
-     ·clear * - s42 s53; omega
+     ·clear * - s42 s53; lia
      ·rcases s39 with s39 | s39
-      ·clear * - s0 s1 s2 s18 s21 s26 s32 s36 s39 s46 s53 s62; omega
-      ·clear * - s0 s1 s2 s21 s26 s32 s36 s39 s42 s44 s46 s53 s62 s88; omega
+      ·clear * - s0 s1 s2 s18 s21 s26 s32 s36 s39 s46 s53 s62; lia
+      ·clear * - s0 s1 s2 s21 s26 s32 s36 s39 s42 s44 s46 s53 s62 s88; lia
    ·rcases s39 with s39 | s39
-    ·clear * - s0 s1 s2 s18 s21 s26 s32 s36 s39 s46 s53 s62; omega
+    ·clear * - s0 s1 s2 s18 s21 s26 s32 s36 s39 s46 s53 s62; lia
     ·rcases s46 with s46 | s46
-     ·clear * - s0 s1 s2 s20 s21 s26 s32 s36 s39 s44 s46 s53 s55 s62; omega
+     ·clear * - s0 s1 s2 s20 s21 s26 s32 s36 s39 s44 s46 s53 s55 s62; lia
      ·rcases s55 with s55 | s55
-      ·clear * - s0 s1 s2 s20 s21 s26 s32 s36 s39 s44 s46 s53 s55 s62; omega
-      ·clear * - s0 s1 s2 s4 s5 s20 s21 s26 s32 s36 s39 s44 s46 s53 s55 s62 s88; omega
+      ·clear * - s0 s1 s2 s20 s21 s26 s32 s36 s39 s44 s46 s53 s55 s62; lia
+      ·clear * - s0 s1 s2 s4 s5 s20 s21 s26 s32 s36 s39 s44 s46 s53 s55 s62 s88; lia
  ·rcases s37 with s37 | s37
   ·rcases s54 with s54 | s54 | s54
-   ·clear * - s0 s4 s5 s21 s46 s52 s54; omega
-   ·clear * - s1 s2 s4 s5 s18 s20 s28 s29 s32 s36 s37 s52 s54 s81; omega
-   ·clear * - s1 s2 s4 s5 s18 s20 s26 s28 s29 s32 s36 s37 s52 s54 s81; omega
+   ·clear * - s0 s4 s5 s21 s46 s52 s54; lia
+   ·clear * - s1 s2 s4 s5 s18 s20 s28 s29 s32 s36 s37 s52 s54 s81; lia
+   ·clear * - s1 s2 s4 s5 s18 s20 s26 s28 s29 s32 s36 s37 s52 s54 s81; lia
   ·rcases s88 with s88 | s88
    ·rcases s61 with s61 | s61 | s61 | s61
     ·rcases s53 with s53 | s53 | s53
-     ·clear * - s53 s61; omega
-     ·clear * - s52 s53; omega
+     ·clear * - s53 s61; lia
+     ·clear * - s52 s53; lia
      ·rcases s62 with s62 | s62 | s62
-      ·clear * - s61 s62; omega
+      ·clear * - s61 s62; lia
       ·rcases s54 with s54 | s54 | s54
-       ·clear * - s0 s4 s5 s21 s46 s53 s54; omega
-       ·clear * - s2 s4 s5 s20 s26 s29 s32 s36 s37 s53 s54 s62 s81; omega
-       ·clear * - s2 s4 s5 s20 s26 s29 s32 s36 s37 s53 s54 s62 s81; omega
+       ·clear * - s0 s4 s5 s21 s46 s53 s54; lia
+       ·clear * - s2 s4 s5 s20 s26 s29 s32 s36 s37 s53 s54 s62 s81; lia
+       ·clear * - s2 s4 s5 s20 s26 s29 s32 s36 s37 s53 s54 s62 s81; lia
       ·rcases s39 with s39 | s39
-       ·clear * - s1 s2 s4 s20 s28 s32 s36 s37 s39 s53 s54 s62; omega
+       ·clear * - s1 s2 s4 s20 s28 s32 s36 s37 s39 s53 s54 s62; lia
        ·rcases s44 with s44 | s44
-        ·clear * - s0 s1 s2 s20 s21 s26 s32 s36 s39 s44 s46 s53 s55 s62 s88; omega
-        ·clear * - s0 s1 s2 s20 s21 s26 s32 s36 s39 s44 s46 s53 s55 s62 s88; omega
+        ·clear * - s0 s1 s2 s20 s21 s26 s32 s36 s39 s44 s46 s53 s55 s62 s88; lia
+        ·clear * - s0 s1 s2 s20 s21 s26 s32 s36 s39 s44 s46 s53 s55 s62 s88; lia
     ·rcases s54 with s54 | s54 | s54
-     ·clear * - s2 s4 s5 s20 s26 s29 s32 s36 s37 s52 s54 s61 s81; omega
-     ·clear * - s2 s4 s5 s20 s26 s29 s32 s36 s37 s52 s54 s61 s81; omega
-     ·clear * - s2 s4 s5 s20 s26 s29 s32 s36 s37 s52 s54 s61 s81; omega
+     ·clear * - s2 s4 s5 s20 s26 s29 s32 s36 s37 s52 s54 s61 s81; lia
+     ·clear * - s2 s4 s5 s20 s26 s29 s32 s36 s37 s52 s54 s61 s81; lia
+     ·clear * - s2 s4 s5 s20 s26 s29 s32 s36 s37 s52 s54 s61 s81; lia
     ·rcases s55 with s55 | s55
      ·rcases s81 with s81 | s81
-      ·clear * - s0 s1 s2 s4 s20 s21 s29 s32 s36 s37 s44 s52 s55 s61 s81; omega
+      ·clear * - s0 s1 s2 s4 s20 s21 s29 s32 s36 s37 s44 s52 s55 s61 s81; lia
       ·rcases s54 with s54 | s54 | s54
-       ·clear * - s0 s4 s5 s21 s46 s52 s54; omega
-       ·clear * - s0 s2 s4 s21 s26 s28 s32 s36 s37 s44 s46 s52 s54 s55 s61 s81 s88; omega
-       ·clear * - s2 s4 s26 s28 s32 s36 s37 s44 s46 s52 s54 s55 s61 s81; omega
+       ·clear * - s0 s4 s5 s21 s46 s52 s54; lia
+       ·clear * - s0 s2 s4 s21 s26 s28 s32 s36 s37 s44 s46 s52 s54 s55 s61 s81 s88; lia
+       ·clear * - s2 s4 s26 s28 s32 s36 s37 s44 s46 s52 s54 s55 s61 s81; lia
      ·rcases s54 with s54 | s54 | s54
-      ·clear * - s0 s4 s5 s21 s46 s52 s54; omega
-      ·clear * - s0 s1 s2 s4 s5 s20 s21 s26 s28 s32 s36 s37 s39 s46 s52 s54 s55 s61 s88; omega
-      ·clear * - s0 s1 s2 s4 s5 s20 s21 s26 s28 s32 s36 s37 s39 s52 s54 s55 s61; omega
+      ·clear * - s0 s4 s5 s21 s46 s52 s54; lia
+      ·clear * - s0 s1 s2 s4 s5 s20 s21 s26 s28 s32 s36 s37 s39 s46 s52 s54 s55 s61 s88; lia
+      ·clear * - s0 s1 s2 s4 s5 s20 s21 s26 s28 s32 s36 s37 s39 s52 s54 s55 s61; lia
     ·rcases s39 with s39 | s39
-     ·clear * - s0 s1 s2 s4 s20 s21 s28 s32 s36 s37 s39 s46 s61 s88; omega
-     ·clear * - s0 s1 s2 s20 s21 s26 s32 s36 s39 s44 s46 s61 s88; omega
+     ·clear * - s0 s1 s2 s4 s20 s21 s28 s32 s36 s37 s39 s46 s61 s88; lia
+     ·clear * - s0 s1 s2 s20 s21 s26 s32 s36 s39 s44 s46 s61 s88; lia
    ·rcases s54 with s54 | s54 | s54
-    ·clear * - s0 s2 s4 s5 s20 s21 s26 s28 s32 s36 s37 s39 s44 s52 s54 s88; omega
-    ·clear * - s0 s2 s4 s5 s20 s21 s26 s28 s32 s36 s37 s39 s44 s52 s54 s88; omega
-    ·clear * - s0 s2 s4 s5 s20 s21 s26 s28 s32 s36 s37 s39 s44 s52 s54 s88; omega
+    ·clear * - s0 s2 s4 s5 s20 s21 s26 s28 s32 s36 s37 s39 s44 s52 s54 s88; lia
+    ·clear * - s0 s2 s4 s5 s20 s21 s26 s28 s32 s36 s37 s39 s44 s52 s54 s88; lia
+    ·clear * - s0 s2 s4 s5 s20 s21 s26 s28 s32 s36 s37 s39 s44 s52 s54 s88; lia
 theorem uCGh {o a m k l R T d pole₀ π₀ i e b v:ℤ}
   (s1:i≥0)
   (s2:b ≤ i)
@@ -309,7 +309,7 @@ theorem uCGh {o a m k l R T d pole₀ π₀ i e b v:ℤ}
   (s36:π₀≤2*m+a+3*i∨π₀≤4*m+4*i-e)
   (s42:pole₀≤0∨l=2*pole₀-o) :
   0≤9*k-4*pole₀+3*a+d-(a%2)+30*i-2*b+4*v:=by
- omega
+ lia
 def score (flag:Bool) (t:Route) (k l pole₀ a d o z i b zd v Ex rho H:ℤ):ℤ :=
  match t with
  | .even => if flag then 9*k-l-2*pole₀+3*a+3*d-2*o-z+33*i-5*b+zd+8*v else 6*k-pole₀+2*a+23*i-5*b+7*v+Ex
@@ -368,14 +368,14 @@ private theorem combine (p:Rows) (bs:0≤b∧b ≤ i)
   have hs:=p.source
   have hi:=p.site
   clear * - hh ha hf ho hs hi yy
-  by_cases hz:0<a<;>omega
+  by_cases hz:0<a<;>lia
  refine ⟨rowBase p bs g0 gg yy at_node rel par z0 boost tiny,cheap, ?_⟩
  intro flag t v J W je we pt
  constructor
  ·cases t with
   | even =>
    obtain ⟨we0,rt,go,ju,U,eq,u⟩:=pt
-   have even:(k+2*a)%4=0:=by clear * - we we0; omega
+   have even:(k+2*a)%4=0:=by clear * - we we0; lia
    have prior:=rowEven p bs g0 gg yy at_node rel par z0 boost tiny even
    have debt:=uCbP p g0 gg yy (fun e => (at_node e).1) prior even sharp
    cases flag
@@ -402,56 +402,56 @@ private theorem combine (p:Rows) (bs:0≤b∧b ≤ i)
     have vb:vn≤v:=u
     suffices cur:0≤6*k-pole₀+2*a+23*i-5*b+7*vn+Ex by
      change 0≤6*k-pole₀+2*a+23*i-5*b+7*v+Ex
-     clear * - cur vb; omega
+     clear * - cur vb; lia
     apply uCGj (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (T:=T) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (zd:=zd) (i:=i) (e:=e) (b:=b) (v:=vn) (H:=H) (Ex:=Ex)
-    ·clear * - ho yy; omega
-    ·clear * - hi; omega
-    ·clear * - bs; omega
-    ·clear * - hi; omega
-    ·clear * - hn; omega
-    ·clear * - hex; omega
-    ·clear * - ha; omega
-    ·clear * - ha; omega
-    ·clear * - hm; omega
-    ·clear * - hu hw; omega
-    ·clear * - kd; omega
-    ·clear * - hf hh; omega
-    ·clear * - hz; omega
-    ·clear * - tp; omega
-    ·clear * - ft; omega
-    ·clear * - ro; omega
+    ·clear * - ho yy; lia
+    ·clear * - hi; lia
+    ·clear * - bs; lia
+    ·clear * - hi; lia
+    ·clear * - hn; lia
+    ·clear * - hex; lia
+    ·clear * - ha; lia
+    ·clear * - ha; lia
+    ·clear * - hm; lia
+    ·clear * - hu hw; lia
+    ·clear * - kd; lia
+    ·clear * - hf hh; lia
+    ·clear * - hz; lia
+    ·clear * - tp; lia
+    ·clear * - ft; lia
+    ·clear * - ro; lia
     ·exact uBFH (U:=U) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even eq (show T+U-U%2≤vn from le_rfl)
-    ·clear * - de eq; omega
-    ·clear * - hp hm hh; omega
-    ·clear * - pl hw; omega
-    ·clear * - pole; omega
-    ·clear * - bo hw hq gg ho yy; omega
-    ·clear * - hy; omega
-    ·clear * - ha hh hf ho hy hi yy; omega
-    ·have nod:=fun (h:e=1) => (at_node h).1; clear * - nod hi g0; by_cases hg:0<g<;>simp only[hg,ite_true,ite_false] at nod<;>omega
-    ·clear * - even kd hi hm; omega
-    ·clear * - even kd hi hm; omega
-    ·clear * - pc yy; omega
-    ·clear * - site hi ha; omega
-    ·clear * - hm parity; omega
-    ·clear * - bs hi hm boost48; omega
-    ·clear * - hn; omega
-    ·clear * - hn; omega
-    ·clear * - hn; omega
-    ·clear * - de; omega
-    ·clear * - ho yy je ju go; omega
-    ·clear * - de; omega
-    ·clear * - hn; omega
-   ·exact row50E (U:=U) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even eq u (by clear * - je ju; omega) go
+    ·clear * - de eq; lia
+    ·clear * - hp hm hh; lia
+    ·clear * - pl hw; lia
+    ·clear * - pole; lia
+    ·clear * - bo hw hq gg ho yy; lia
+    ·clear * - hy; lia
+    ·clear * - ha hh hf ho hy hi yy; lia
+    ·have nod:=fun (h:e=1) => (at_node h).1; clear * - nod hi g0; by_cases hg:0<g<;>simp only[hg,ite_true,ite_false] at nod<;>lia
+    ·clear * - even kd hi hm; lia
+    ·clear * - even kd hi hm; lia
+    ·clear * - pc yy; lia
+    ·clear * - site hi ha; lia
+    ·clear * - hm parity; lia
+    ·clear * - bs hi hm boost48; lia
+    ·clear * - hn; lia
+    ·clear * - hn; lia
+    ·clear * - hn; lia
+    ·clear * - de; lia
+    ·clear * - ho yy je ju go; lia
+    ·clear * - de; lia
+    ·clear * - hn; lia
+   ·exact row50E (U:=U) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even eq u (by clear * - je ju; lia) go
   | eighth52 =>
    obtain ⟨we0,_,flat,_,go,angle,til⟩:=pt
-   have even:(k+2*a)%4=0:=by clear * - we we0; omega
+   have even:(k+2*a)%4=0:=by clear * - we we0; lia
    cases flag
-   ·exact row50F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
-   ·exact row49F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
+   ·exact row50F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; lia) (by clear * - til je; lia) pole
+   ·exact row49F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; lia) (by clear * - til je; lia) pole
   | fourth =>
    obtain ⟨we0,_,flat,deep,go,angle,til⟩:=pt
-   have even:(k+2*a)%4=0:=by clear * - we we0; omega
+   have even:(k+2*a)%4=0:=by clear * - we we0; lia
    cases flag
    ·have ha:=p.leading
     have hh:=p.middle
@@ -474,50 +474,50 @@ private theorem combine (p:Rows) (bs:0≤b∧b ≤ i)
     have vb:vn≤v:=deep
     suffices cur:0≤10*k-2*l-7*pole₀+3*a+5*d-3*o-2*(a%2)+33*i-4*b+2*zd+vn+R+2*H by
      change 0≤10*k-2*l-7*pole₀+3*a+5*d-3*o-2*(a%2)+33*i-4*b+2*zd+v+R+2*H
-     clear * - cur vb; omega
+     clear * - cur vb; lia
     apply uCGk (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (T:=T) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (zd:=zd) (i:=i) (e:=e) (b:=b) (v:=vn) (H:=H)
-    ·clear * - ho yy; omega
-    ·clear * - hi; omega
-    ·clear * - hn; omega
-    ·clear * - hy; omega
-    ·clear * - hy; omega
-    ·clear * - ha; omega
-    ·clear * - hn; omega
-    ·clear * - ha; omega
-    ·clear * - cheap ho yy; omega
-    ·clear * - hu hw; omega
-    ·clear * - kd; omega
-    ·clear * - rel; omega
-    ·clear * - hz; omega
-    ·clear * - pl hw hu hm; omega
-    ·clear * - tp; omega
+    ·clear * - ho yy; lia
+    ·clear * - hi; lia
+    ·clear * - hn; lia
+    ·clear * - hy; lia
+    ·clear * - hy; lia
+    ·clear * - ha; lia
+    ·clear * - hn; lia
+    ·clear * - ha; lia
+    ·clear * - cheap ho yy; lia
+    ·clear * - hu hw; lia
+    ·clear * - kd; lia
+    ·clear * - rel; lia
+    ·clear * - hz; lia
+    ·clear * - pl hw hu hm; lia
+    ·clear * - tp; lia
     ·by_cases pos:0<pole₀
-     ·have cap:=(pc pos).2; clear * - cap ft hz yy hy; omega
-     ·clear * - pos hp hi ha hy; omega
-    ·clear * - ft; omega
-    ·clear * - ro; omega
-    ·exact row49F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
-    ·exact row50F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
-    ·have c:=uBFF p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
+     ·have cap:=(pc pos).2; clear * - cap ft hz yy hy; lia
+     ·clear * - pos hp hi ha hy; lia
+    ·clear * - ft; lia
+    ·clear * - ro; lia
+    ·exact row49F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; lia) (by clear * - til je; lia) pole
+    ·exact row50F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; lia) (by clear * - til je; lia) pole
+    ·have c:=uBFF p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; lia) (by clear * - til je; lia) pole
      linarith only[c]
-    ·exact row48F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
-    ·clear * - de flat; omega
-    ·clear * - hp hm hh; omega
-    ·clear * - pc gg; omega
-    ·clear * - bo hw hq gg ho yy; omega
-    ·clear * - hi bs; omega
-    ·clear * - even kd hm; omega
-    ·clear * - hn; omega
-    ·clear * - hn; omega
-    ·clear * - hn; omega
-    ·clear * - til je; omega
-    ·clear * - til je go; omega
-    ·clear * - de; omega
-    ·clear * - de; omega
-   ·exact row49F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
+    ·exact row48F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; lia) (by clear * - til je; lia) pole
+    ·clear * - de flat; lia
+    ·clear * - hp hm hh; lia
+    ·clear * - pc gg; lia
+    ·clear * - bo hw hq gg ho yy; lia
+    ·clear * - hi bs; lia
+    ·clear * - even kd hm; lia
+    ·clear * - hn; lia
+    ·clear * - hn; lia
+    ·clear * - hn; lia
+    ·clear * - til je; lia
+    ·clear * - til je go; lia
+    ·clear * - de; lia
+    ·clear * - de; lia
+   ·exact row49F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; lia) (by clear * - til je; lia) pole
   | root41 =>
    obtain ⟨we0,flat,go,pay⟩:=pt
-   have even:(k+2*a)%4=0:=by clear * - we we0; omega
+   have even:(k+2*a)%4=0:=by clear * - we we0; lia
    cases flag
    ·have ha:=p.leading
     have hh:=p.middle
@@ -542,57 +542,57 @@ private theorem combine (p:Rows) (bs:0≤b∧b ≤ i)
     have vb:vn≤v:=pay
     suffices cur:0≤10*k-7*l-pole₀+4*a+9*d-7*o-2*(a%2)+39*i-6*b+10*zd+5*vn by
      change 0≤10*k-7*l-pole₀+4*a+9*d-7*o-2*(a%2)+39*i-6*b+10*zd+5*v
-     clear * - cur vb; omega
+     clear * - cur vb; lia
     apply uCGi (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (T:=T) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (zd:=zd) (i:=i) (e:=e) (b:=b) (v:=vn) (H:=H)
-    ·clear * - ho yy; omega
-    ·clear * - hi; omega
-    ·clear * - bs; omega
-    ·clear * - hi; omega
-    ·clear * - hn; omega
-    ·clear * - hc; omega
-    ·clear * - g0; omega
-    ·clear * - hf hh; omega
-    ·clear * - rel; omega
-    ·clear * - pl hw hu hm; omega
-    ·clear * - tp; omega
-    ·clear * - ft; omega
+    ·clear * - ho yy; lia
+    ·clear * - hi; lia
+    ·clear * - bs; lia
+    ·clear * - hi; lia
+    ·clear * - hn; lia
+    ·clear * - hc; lia
+    ·clear * - g0; lia
+    ·clear * - hf hh; lia
+    ·clear * - rel; lia
+    ·clear * - pl hw hu hm; lia
+    ·clear * - tp; lia
+    ·clear * - ft; lia
     ·exact row48R (H:=H) (Ex:=Ex) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (show g-zd-(g-zd)%4≤vn from le_rfl)
     ·exact row47R (H:=H) (Ex:=Ex) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (show g-zd-(g-zd)%4≤vn from le_rfl)
     ·exact uBFG (H:=H) (Ex:=Ex) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (show g-zd-(g-zd)%4≤vn from le_rfl)
     ·exact row49R (H:=H) (Ex:=Ex) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (show g-zd-(g-zd)%4≤vn from le_rfl)
-    ·clear * - hp hm hh; omega
-    ·clear * - pc gg; omega
-    ·clear * - bo hw hq gg ho yy; omega
-    ·clear * - hn; omega
-    ·clear * - hy; omega
-    ·clear * - ha; omega
-    ·clear * - ha hh hf ho hy hi yy; omega
-    ·clear * - hz; omega
-    ·clear * - even kd hi hm; omega
-    ·clear * - po hw; omega
-    ·clear * - kd; omega
-    ·clear * - bs hi hm boost48; omega
-    ·clear * - de go; omega
-    ·clear * - flat de; omega
-    ·clear * - de; omega
-    ·clear * - even; omega
-    ·clear * - hn; omega
+    ·clear * - hp hm hh; lia
+    ·clear * - pc gg; lia
+    ·clear * - bo hw hq gg ho yy; lia
+    ·clear * - hn; lia
+    ·clear * - hy; lia
+    ·clear * - ha; lia
+    ·clear * - ha hh hf ho hy hi yy; lia
+    ·clear * - hz; lia
+    ·clear * - even kd hi hm; lia
+    ·clear * - po hw; lia
+    ·clear * - kd; lia
+    ·clear * - bs hi hm boost48; lia
+    ·clear * - de go; lia
+    ·clear * - flat de; lia
+    ·clear * - de; lia
+    ·clear * - even; lia
+    ·clear * - hn; lia
    ·exact row47R p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go pay
   | tilt41 =>
    obtain ⟨we0,flat,go,ξ,ψ,xe,ye,lc,lv⟩:=pt
-   have even:(k+2*a)%4=0:=by clear * - we we0; omega
+   have even:(k+2*a)%4=0:=by clear * - we we0; lia
    cases flag
    ·exact row50T p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even go
-     (row47T (ξ:=ξ) (ψ:=ψ) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - xe we; omega) (by clear * - ye je; omega) lc lv)
-   ·exact row47T (ξ:=ξ) (ψ:=ψ) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - xe we; omega) (by clear * - ye je; omega) lc lv
+     (row47T (ξ:=ξ) (ψ:=ψ) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - xe we; lia) (by clear * - ye je; lia) lc lv)
+   ·exact row47T (ξ:=ξ) (ψ:=ψ) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - xe we; lia) (by clear * - ye je; lia) lc lv
   | product =>
-   have ke:k%2=0:=by clear * - we; omega
+   have ke:k%2=0:=by clear * - we; lia
    have prior:=uBkH p bs g0 gg yy at_node rel par z0 boost tiny ke v pt
    cases flag
    ·exact row50P p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp ke pt
    ·exact row47P p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp ke pt
   | quotient =>
-   have even:k%2=0:=by clear * - we; omega
+   have even:k%2=0:=by clear * - we; lia
    have b1:=rowQuotient p bs g0 gg yy at_node rel par z0 boost tiny even v pt.1 pt.2
    have b2:=uBkI p bs g0 gg yy at_node rel par z0 boost tiny even v pt.1 pt.2
    cases flag
@@ -602,13 +602,13 @@ private theorem combine (p:Rows) (bs:0≤b∧b ≤ i)
    have dw:W-W%2-J-g+zd≤v:=by
     have h:W-W%2-J-(g-zd)≤v:=pt.2.1
     clear * - h
-    omega
+    lia
    exact rowLog p bs g0 gg yy at_node rel par z0 boost tiny v J W H hn je
-    (by clear * - we; omega) pt.1 dw pt.2.2
+    (by clear * - we; lia) pt.1 dw pt.2.2
  cases t with
  | fourth =>
   obtain ⟨we0,_,flat,_,go,angle,til⟩:=pt
-  have even:(k+2*a)%4=0:=by clear * - we we0; omega
+  have even:(k+2*a)%4=0:=by clear * - we we0; lia
   cases flag
   ·have ha:=p.leading
    have hh:=p.middle
@@ -628,34 +628,34 @@ private theorem combine (p:Rows) (bs:0≤b∧b ≤ i)
    have pc:=p.second_companion
    have hi:=p.site
    apply uAvv (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (zd:=zd) (i:=i) (e:=e) (b:=b) (H:=H)
-   ·clear * - ho yy; omega
-   ·clear * - hi; omega
-   ·clear * - hn; omega
-   ·clear * - hy; omega
-   ·clear * - hn; omega
-   ·clear * - ha; omega
-   ·clear * - hm; omega
-   ·clear * - hu hw; omega
-   ·clear * - kd; omega
-   ·clear * - hi hy ha hf ho hh yy; omega
-   ·clear * - hz; omega
+   ·clear * - ho yy; lia
+   ·clear * - hi; lia
+   ·clear * - hn; lia
+   ·clear * - hy; lia
+   ·clear * - hn; lia
+   ·clear * - ha; lia
+   ·clear * - hm; lia
+   ·clear * - hu hw; lia
+   ·clear * - kd; lia
+   ·clear * - hi hy ha hf ho hh yy; lia
+   ·clear * - hz; lia
    ·by_cases pos:0<pole₀
-    ·have cap:=(pc pos).2; clear * - cap ft hz yy hy; omega
-    ·clear * - pos hp hi ha hy; omega
-   ·exact row49F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
-   ·exact row50F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
-   ·clear * - hp hm hh; omega
-   ·clear * - pl hw; omega
-   ·clear * - pole; omega
-   ·clear * - bo hw hq gg ho yy; omega
-   ·clear * - hi bs; omega
-   ·clear * - even kd hi hm; omega
-  ·have c:=uBFF p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
+    ·have cap:=(pc pos).2; clear * - cap ft hz yy hy; lia
+    ·clear * - pos hp hi ha hy; lia
+   ·exact row49F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; lia) (by clear * - til je; lia) pole
+   ·exact row50F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; lia) (by clear * - til je; lia) pole
+   ·clear * - hp hm hh; lia
+   ·clear * - pl hw; lia
+   ·clear * - pole; lia
+   ·clear * - bo hw hq gg ho yy; lia
+   ·clear * - hi bs; lia
+   ·clear * - even kd hi hm; lia
+  ·have c:=uBFF p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; lia) (by clear * - til je; lia) pole
    change 0≤9*k-12*pole₀+2*a+4*d-2*(a%2)+30*i+2*H
    linarith only[c]
  | eighth52 =>
   obtain ⟨we0,_,flat,deep,go,angle,til⟩:=pt
-  have even:(k+2*a)%4=0:=by clear * - we we0; omega
+  have even:(k+2*a)%4=0:=by clear * - we we0; lia
   cases flag
   ·have ha:=p.leading
    have hh:=p.middle
@@ -675,28 +675,28 @@ private theorem combine (p:Rows) (bs:0≤b∧b ≤ i)
    have pc:=p.second_companion
    have hi:=p.site
    apply uAvv (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (zd:=zd) (i:=i) (e:=e) (b:=b) (H:=H)
-   ·clear * - ho yy; omega
-   ·clear * - hi; omega
-   ·clear * - hn; omega
-   ·clear * - hy; omega
-   ·clear * - hn; omega
-   ·clear * - ha; omega
-   ·clear * - hm; omega
-   ·clear * - hu hw; omega
-   ·clear * - kd; omega
-   ·clear * - hi hy ha hf ho hh yy; omega
-   ·clear * - hz; omega
+   ·clear * - ho yy; lia
+   ·clear * - hi; lia
+   ·clear * - hn; lia
+   ·clear * - hy; lia
+   ·clear * - hn; lia
+   ·clear * - ha; lia
+   ·clear * - hm; lia
+   ·clear * - hu hw; lia
+   ·clear * - kd; lia
+   ·clear * - hi hy ha hf ho hh yy; lia
+   ·clear * - hz; lia
    ·by_cases pos:0<pole₀
-    ·have cap:=(pc pos).2; clear * - cap ft hz yy hy; omega
-    ·clear * - pos hp hi ha hy; omega
-   ·exact row49F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
-   ·exact row50F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
-   ·clear * - hp hm hh; omega
-   ·clear * - pl hw; omega
-   ·clear * - pole; omega
-   ·clear * - bo hw hq gg ho yy; omega
-   ·clear * - hi bs; omega
-   ·clear * - even kd hi hm; omega
+    ·have cap:=(pc pos).2; clear * - cap ft hz yy hy; lia
+    ·clear * - pos hp hi ha hy; lia
+   ·exact row49F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; lia) (by clear * - til je; lia) pole
+   ·exact row50F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; lia) (by clear * - til je; lia) pole
+   ·clear * - hp hm hh; lia
+   ·clear * - pl hw; lia
+   ·clear * - pole; lia
+   ·clear * - bo hw hq gg ho yy; lia
+   ·clear * - hi bs; lia
+   ·clear * - even kd hi hm; lia
   ·have ha:=p.leading
    have hh:=p.middle
    have hm:=p.plane
@@ -717,40 +717,40 @@ private theorem combine (p:Rows) (bs:0≤b∧b ≤ i)
    have hi:=p.site
    change 0≤7*k-2*l-5*pole₀+2*a-2*(a%2)+24*i-8*b+R
    apply uCGl (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (T:=T) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (zd:=zd) (i:=i) (e:=e) (b:=b) (H:=H)
-   ·clear * - ho yy; omega
-   ·clear * - hi; omega
-   ·clear * - hc; omega
-   ·clear * - hy; omega
-   ·clear * - hn; omega
-   ·clear * - ha; omega
-   ·clear * - cheap ho yy; omega
-   ·clear * - hf hh; omega
-   ·clear * - rel; omega
-   ·clear * - hz; omega
-   ·clear * - pl hw hu hm; omega
-   ·clear * - tp; omega
-   ·clear * - ft; omega
-   ·clear * - ro; omega
-   ·exact row50F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
-   ·exact cutC45 p g0 gg yy even (fun e => (at_node e).1) sharp bs boost one flat tp ro H hn hc (by clear * - angle we; omega)
-   ·exact row48F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
-   ·clear * - hp hm hh; omega
-   ·clear * - pc gg; omega
-   ·clear * - bs hi boost48 kd hm; omega
-   ·clear * - pole; omega
-   ·clear * - bo hw hq gg ho yy; omega
-   ·clear * - hi bs; omega
-   ·clear * - even kd hm; omega
-   ·have nod:=fun (h:e=1) => (at_node h).1; clear * - nod hi g0; by_cases hg:0<g<;>simp only[hg,ite_true,ite_false] at nod<;>omega
-   ·clear * - even kd hi hm; omega
-   ·clear * - po hw; omega
-   ·clear * - par; omega
-   ·clear * - hn; omega
-   ·clear * - til je; omega
-   ·clear * - deep; omega
+   ·clear * - ho yy; lia
+   ·clear * - hi; lia
+   ·clear * - hc; lia
+   ·clear * - hy; lia
+   ·clear * - hn; lia
+   ·clear * - ha; lia
+   ·clear * - cheap ho yy; lia
+   ·clear * - hf hh; lia
+   ·clear * - rel; lia
+   ·clear * - hz; lia
+   ·clear * - pl hw hu hm; lia
+   ·clear * - tp; lia
+   ·clear * - ft; lia
+   ·clear * - ro; lia
+   ·exact row50F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; lia) (by clear * - til je; lia) pole
+   ·exact cutC45 p g0 gg yy even (fun e => (at_node e).1) sharp bs boost one flat tp ro H hn hc (by clear * - angle we; lia)
+   ·exact row48F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; lia) (by clear * - til je; lia) pole
+   ·clear * - hp hm hh; lia
+   ·clear * - pc gg; lia
+   ·clear * - bs hi boost48 kd hm; lia
+   ·clear * - pole; lia
+   ·clear * - bo hw hq gg ho yy; lia
+   ·clear * - hi bs; lia
+   ·clear * - even kd hm; lia
+   ·have nod:=fun (h:e=1) => (at_node h).1; clear * - nod hi g0; by_cases hg:0<g<;>simp only[hg,ite_true,ite_false] at nod<;>lia
+   ·clear * - even kd hi hm; lia
+   ·clear * - po hw; lia
+   ·clear * - par; lia
+   ·clear * - hn; lia
+   ·clear * - til je; lia
+   ·clear * - deep; lia
  | root41 =>
   obtain ⟨we0,flat,go,pay⟩:=pt
-  have even:(k+2*a)%4=0:=by clear * - we we0; omega
+  have even:(k+2*a)%4=0:=by clear * - we we0; lia
   cases flag
   ·have ha:=p.leading
    have hh:=p.middle
@@ -772,40 +772,40 @@ private theorem combine (p:Rows) (bs:0≤b∧b ≤ i)
    have vb:vn≤v:=pay
    suffices cur:0≤11*k-16*pole₀+4*a+8*d-2*(a%2)+40*i-4*b+8*zd+4*vn by
     change 0≤11*k-16*pole₀+4*a+8*d-2*(a%2)+40*i-4*b+8*zd+4*v
-    clear * - cur vb; omega
+    clear * - cur vb; lia
    apply uCGe (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (d:=d) (pole₀:=pole₀) (zd:=zd) (i:=i) (e:=e) (b:=b) (v:=vn) (H:=H)
-   ·clear * - ho yy; omega
-   ·clear * - hi; omega
-   ·clear * - hc; omega
-   ·clear * - hy; omega
-   ·clear * - g0; omega
-   ·clear * - ha; omega
-   ·clear * - hm; omega
-   ·clear * - hu hw; omega
-   ·clear * - kd; omega
+   ·clear * - ho yy; lia
+   ·clear * - hi; lia
+   ·clear * - hc; lia
+   ·clear * - hy; lia
+   ·clear * - g0; lia
+   ·clear * - ha; lia
+   ·clear * - hm; lia
+   ·clear * - hu hw; lia
+   ·clear * - kd; lia
    ·exact row48R (H:=H) (Ex:=Ex) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (show g-zd-(g-zd)%4≤vn from le_rfl)
    ·exact row47R p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (show g-zd-(g-zd)%4≤vn from le_rfl)
    ·exact row49R p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (show g-zd-(g-zd)%4≤vn from le_rfl)
-   ·clear * - hl hw; omega
-   ·clear * - ha bs hi boost48 kd; omega
-   ·clear * - pole; omega
-   ·clear * - bo hw hq gg ho yy; omega
-   ·clear * - hn; omega
-   ·clear * - hi bs; omega
-   ·clear * - ha hh hf ho hy hi yy; omega
-   ·clear * - hz; omega
-   ·have nod:=fun (h:e=1) => (at_node h).1; clear * - nod hi g0; by_cases hg:0<g<;>simp only[hg,ite_true,ite_false] at nod<;>omega
-   ·clear * - po hw; omega
-   ·clear * - de go; omega
-   ·clear * - de even; omega
-   ·clear * - de; omega
-   ·clear * - hn; omega
-   ·clear * - de even; omega
-   ·clear * - hn; omega
-   ·clear * - hn; omega
+   ·clear * - hl hw; lia
+   ·clear * - ha bs hi boost48 kd; lia
+   ·clear * - pole; lia
+   ·clear * - bo hw hq gg ho yy; lia
+   ·clear * - hn; lia
+   ·clear * - hi bs; lia
+   ·clear * - ha hh hf ho hy hi yy; lia
+   ·clear * - hz; lia
+   ·have nod:=fun (h:e=1) => (at_node h).1; clear * - nod hi g0; by_cases hg:0<g<;>simp only[hg,ite_true,ite_false] at nod<;>lia
+   ·clear * - po hw; lia
+   ·clear * - de go; lia
+   ·clear * - de even; lia
+   ·clear * - de; lia
+   ·clear * - hn; lia
+   ·clear * - de even; lia
+   ·clear * - hn; lia
+   ·clear * - hn; lia
   ·exact uBFG p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go pay
  | product =>
-  have ke:k%2=0:=by clear * - we; omega
+  have ke:k%2=0:=by clear * - we; lia
   cases flag
   ·have hh:=p.middle
    have hm:=p.plane
@@ -816,25 +816,25 @@ private theorem combine (p:Rows) (bs:0≤b∧b ≤ i)
    have hi:=p.site
    change R+T-(R+T)%2≤v at pt
    apply uCGh (o:=o) (a:=a) (m:=m) (k:=k) (l:=l) (R:=R) (T:=T) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (i:=i) (e:=e) (b:=b) (v:=v)
-   ·clear * - hi; omega
-   ·clear * - bs; omega
-   ·clear * - hi; omega
-   ·clear * - hn; omega
-   ·clear * - hm; omega
-   ·clear * - kd; omega
-   ·clear * - pl hu hm; omega
-   ·clear * - tp; omega
-   ·clear * - ro; omega
+   ·clear * - hi; lia
+   ·clear * - bs; lia
+   ·clear * - hi; lia
+   ·clear * - hn; lia
+   ·clear * - hm; lia
+   ·clear * - kd; lia
+   ·clear * - pl hu hm; lia
+   ·clear * - tp; lia
+   ·clear * - ro; lia
    ·exact row46P p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp ke pt
    ·exact row47P p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp ke pt
    ·exact row50P p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp ke pt
-   ·clear * - pt; omega
-   ·clear * - hp hm hh; omega
-   ·clear * - pole; omega
+   ·clear * - pt; lia
+   ·clear * - hp hm hh; lia
+   ·clear * - pole; lia
   ·exact uDAF p yy bs ke (uDAE p yy bs ke tp boost (fun e => (at_node e).1) ro pt)
  | even =>
   obtain ⟨we0,rt,go,ju,U,eq,u⟩:=pt
-  have even:(k+2*a)%4=0:=by clear * - we we0; omega
+  have even:(k+2*a)%4=0:=by clear * - we we0; lia
   cases flag
   ·have ha:=p.leading
    have hh:=p.middle
@@ -855,41 +855,41 @@ private theorem combine (p:Rows) (bs:0≤b∧b ≤ i)
    have vb:vn≤v:=u
    suffices cur:0≤6*k-3*pole₀+2*a+d+22*i-4*b+5*vn by
     change 0≤6*k-3*pole₀+2*a+d+22*i-4*b+5*v
-    clear * - cur vb; omega
+    clear * - cur vb; lia
    apply uCGg (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (R:=R) (T:=T) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (i:=i) (e:=e) (b:=b) (v:=vn)
-   ·clear * - ho yy; omega
-   ·clear * - hi; omega
-   ·clear * - bs; omega
-   ·clear * - hi; omega
-   ·clear * - hi; omega
-   ·clear * - hm; omega
-   ·clear * - kd; omega
-   ·clear * - hf hh; omega
-   ·clear * - tp; omega
-   ·clear * - ft; omega
-   ·clear * - ro; omega
+   ·clear * - ho yy; lia
+   ·clear * - hi; lia
+   ·clear * - bs; lia
+   ·clear * - hi; lia
+   ·clear * - hi; lia
+   ·clear * - hm; lia
+   ·clear * - kd; lia
+   ·clear * - hf hh; lia
+   ·clear * - tp; lia
+   ·clear * - ft; lia
+   ·clear * - ro; lia
    ·exact uBFH (U:=U) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even eq (show T+U-U%2≤vn from le_rfl)
-   ·clear * - de eq; omega
-   ·clear * - hp hm hh; omega
-   ·clear * - pl hw; omega
-   ·clear * - ha bs hi boost48 kd; omega
-   ·clear * - bo hw hq gg ho yy; omega
-   ·clear * - hy; omega
-   ·clear * - ha; omega
-   ·clear * - ha; omega
-   ·clear * - ha hh hf ho hy hi yy; omega
-   ·clear * - g0; omega
-   ·clear * - even kd hi hm; omega
-   ·clear * - even kd hi hm; omega
-   ·clear * - de; omega
-   ·clear * - de; omega
+   ·clear * - de eq; lia
+   ·clear * - hp hm hh; lia
+   ·clear * - pl hw; lia
+   ·clear * - ha bs hi boost48 kd; lia
+   ·clear * - bo hw hq gg ho yy; lia
+   ·clear * - hy; lia
+   ·clear * - ha; lia
+   ·clear * - ha; lia
+   ·clear * - ha hh hf ho hy hi yy; lia
+   ·clear * - g0; lia
+   ·clear * - even kd hi hm; lia
+   ·clear * - even kd hi hm; lia
+   ·clear * - de; lia
+   ·clear * - de; lia
   ·exact uDIY (U:=U) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even eq u
  | tilt41 =>
   obtain ⟨we0,flat,go,ξ,ψ,xe,ye,lc,lv⟩:=pt
-  have even:(k+2*a)%4=0:=by clear * - we we0; omega
+  have even:(k+2*a)%4=0:=by clear * - we we0; lia
   have hθ:=p.wronskian
   cases flag
-  ·exact uDIX (ξ:=ξ) (ψ:=ψ) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - xe we; omega) (by clear * - ye je; omega) lc lv
+  ·exact uDIX (ξ:=ξ) (ψ:=ψ) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - xe we; lia) (by clear * - ye je; lia) lc lv
   ·have ha:=p.leading
    have hh:=p.middle
    have hm:=p.plane
@@ -903,25 +903,25 @@ private theorem combine (p:Rows) (bs:0≤b∧b ≤ i)
    have pc:=p.second_companion
    have hi:=p.site
    apply uCGf (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (T:=T) (d:=d) (pole₀:=pole₀) (zd:=zd) (i:=i) (b:=b) (v:=v) (H:=H)
-   ·clear * - ho yy; omega
-   ·clear * - hi; omega
-   ·clear * - bs; omega
-   ·clear * - hn; omega
-   ·clear * - hy; omega
-   ·clear * - hn; omega
-   ·clear * - ha; omega
-   ·clear * - cheap ho yy; omega
-   ·clear * - kd; omega
-   ·clear * - hf hh; omega
-   ·clear * - rel; omega
-   ·clear * - hz; omega
-   ·clear * - pl hu hm; omega
+   ·clear * - ho yy; lia
+   ·clear * - hi; lia
+   ·clear * - bs; lia
+   ·clear * - hn; lia
+   ·clear * - hy; lia
+   ·clear * - hn; lia
+   ·clear * - ha; lia
+   ·clear * - cheap ho yy; lia
+   ·clear * - kd; lia
+   ·clear * - hf hh; lia
+   ·clear * - rel; lia
+   ·clear * - hz; lia
+   ·clear * - pl hu hm; lia
    ·exact rowBase p bs g0 gg yy at_node rel par z0 boost tiny
-   ·exact uDi8 p yy gg.symm g0 rel par even tp sharp (fun e => (at_node e).1) flat go H ξ ψ hn hc (by clear * - xe we; omega) (by clear * - ye je hθ; omega) lc lv
-   ·exact tilt41 p yy gg.symm g0 rel par even tp sharp (fun e => (at_node e).1) flat go H ξ ψ hn hc (by clear * - xe we; omega) (by clear * - ye je hθ; omega) lc lv
-   ·clear * - lc; omega
-   ·clear * - lv xe we ye je hθ; omega
-   ·clear * - pc gg; omega
+   ·exact uDi8 p yy gg.symm g0 rel par even tp sharp (fun e => (at_node e).1) flat go H ξ ψ hn hc (by clear * - xe we; lia) (by clear * - ye je hθ; lia) lc lv
+   ·exact tilt41 p yy gg.symm g0 rel par even tp sharp (fun e => (at_node e).1) flat go H ξ ψ hn hc (by clear * - xe we; lia) (by clear * - ye je hθ; lia) lc lv
+   ·clear * - lc; lia
+   ·clear * - lv xe we ye je hθ; lia
+   ·clear * - pc gg; lia
  | _ => exact le_rfl
 set_option maxHeartbeats 22500000 in
 private theorem uBgS (p:Rows) (bs:0≤b∧b ≤ i)
@@ -1995,7 +1995,7 @@ theorem site {D:ubN} {s:ubh D}
   (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<525072)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<527182)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L) :

@@ -110,37 +110,37 @@ theorem uBCf (r:Cell .eight o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H
  have na:=he
  subst zd
  obtain ⟨x₀,y₀,u₀,z₀,hx,hy,hu,hz,det⟩:=det0
- rw[show x₀=xr by omega,show y₀=yr by omega,show u₀=uu by omega,show z₀=zz by omega] at det
+ rw[show x₀=xr by lia,show y₀=yr by lia,show u₀=uu by lia,show z₀=zz by lia] at det
  simp only[unC,Bool.false_eq_true,if_false,if_true] at det
  obtain ⟨a₀,a₁,a₂⟩:=det
  refine uDj7 (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (fee:=fee) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
- ·clear * - r34;omega
- ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - r9;omega
- ·clear * - r10 r8;omega
- ·clear * - r11;omega
- ·clear * - r15 r18;omega
- ·clear * - r18 r44 r6 r7;omega
- ·clear * - red;omega
- ·clear * - r47;omega
- ·clear * - r38;omega
- ·clear * - r10 r21 r8 r9;omega
- ·clear * - ex;omega
- ·clear * - ex;omega
- ·clear * - ey;omega
- ·clear * - eu;omega
- ·clear * - ez;omega
- ·clear * - tv;omega
- ·clear * - previous;omega
- ·clear * - pa;omega
- ·clear * - ex ey je op we;omega
- ·clear * - old62;omega
- ·clear * - r3 r0;omega
- ·clear * - r3 r0;omega
- ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂;omega
- ·clear * - r0;omega
+ ·clear * - r34;lia
+ ·clear * - r5;lia
+ ·clear * - ;lia
+ ·clear * - ;lia
+ ·clear * - r9;lia
+ ·clear * - r10 r8;lia
+ ·clear * - r11;lia
+ ·clear * - r15 r18;lia
+ ·clear * - r18 r44 r6 r7;lia
+ ·clear * - red;lia
+ ·clear * - r47;lia
+ ·clear * - r38;lia
+ ·clear * - r10 r21 r8 r9;lia
+ ·clear * - ex;lia
+ ·clear * - ex;lia
+ ·clear * - ey;lia
+ ·clear * - eu;lia
+ ·clear * - ez;lia
+ ·clear * - tv;lia
+ ·clear * - previous;lia
+ ·clear * - pa;lia
+ ·clear * - ex ey je op we;lia
+ ·clear * - old62;lia
+ ·clear * - r3 r0;lia
+ ·clear * - r3 r0;lia
+ ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂;lia
+ ·clear * - r0;lia
 end ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
 end ProofsCompanionEightF64
 
@@ -275,62 +275,62 @@ theorem uBCe (r:Cell .eight o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H
  have na:=he
  subst zd
  obtain ⟨x₀,y₀,u₀,z₀,hx,hy,hu,hz,det⟩:=det0
- rw[show x₀=xr by omega,show y₀=yr by omega,show u₀=uu by omega,show z₀=zz by omega] at det
+ rw[show x₀=xr by lia,show y₀=yr by lia,show u₀=uu by lia,show z₀=zz by lia] at det
  simp only[unC,Bool.false_eq_true,ite_false,ite_true] at det
  obtain ⟨a₀,a₁,a₂,a₃,a₄,a₅⟩:=det
  refine uDj6 (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (fee:=fee) (creditW:=w) (restG:=((g-yy)%8)) (restX:=((xr)%8)) (restY:=((yr)%8)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
- ·clear * - r3;omega
- ·clear * - r0;omega
- ·clear * - r0;omega
- ·clear * - r34;omega
- ·clear * - r35;omega
- ·clear * - hh;omega
- ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - r9;omega
- ·clear * - r10 r8;omega
- ·clear * - r11;omega
- ·clear * - r15 r18;omega
- ·clear * - r15 r18;omega
- ·clear * - r18 r44 r6 r7;omega
- ·clear * - r27;omega
- ·clear * - r17;omega
- ·clear * - red;omega
- ·clear * - r45;omega
- ·clear * - r38;omega
- ·clear * - r12 r8;omega
- ·clear * - r10 r21 r8 r9;omega
- ·clear * - ex;omega
- ·clear * - ex;omega
- ·clear * - ey;omega
- ·clear * - ey;omega
- ·clear * - eu;omega
- ·clear * - ez;omega
- ·clear * - pa;omega
- ·clear * - ex ey je op we;omega
- ·clear * - score62;omega
- ·clear * - r29 r44 r18 r0;omega
- ·clear * - eu;omega
- ·clear * - ez;omega
- ·clear * - r0;omega
- ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;omega
- ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;omega
- ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;omega
- ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;omega
- ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;omega
- ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;omega
- ·clear * - ;omega
- ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;omega
- ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;omega
- ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;omega
- ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;omega
- ·clear * - r0;omega
- ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;omega
- ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;omega
+ ·clear * - r3;lia
+ ·clear * - r0;lia
+ ·clear * - r0;lia
+ ·clear * - r34;lia
+ ·clear * - r35;lia
+ ·clear * - hh;lia
+ ·clear * - r5;lia
+ ·clear * - ;lia
+ ·clear * - ;lia
+ ·clear * - r9;lia
+ ·clear * - r10 r8;lia
+ ·clear * - r11;lia
+ ·clear * - r15 r18;lia
+ ·clear * - r15 r18;lia
+ ·clear * - r18 r44 r6 r7;lia
+ ·clear * - r27;lia
+ ·clear * - r17;lia
+ ·clear * - red;lia
+ ·clear * - r45;lia
+ ·clear * - r38;lia
+ ·clear * - r12 r8;lia
+ ·clear * - r10 r21 r8 r9;lia
+ ·clear * - ex;lia
+ ·clear * - ex;lia
+ ·clear * - ey;lia
+ ·clear * - ey;lia
+ ·clear * - eu;lia
+ ·clear * - ez;lia
+ ·clear * - pa;lia
+ ·clear * - ex ey je op we;lia
+ ·clear * - score62;lia
+ ·clear * - r29 r44 r18 r0;lia
+ ·clear * - eu;lia
+ ·clear * - ez;lia
+ ·clear * - r0;lia
+ ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;lia
+ ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;lia
+ ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;lia
+ ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;lia
+ ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;lia
+ ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;lia
+ ·clear * - ;lia
+ ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;lia
+ ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;lia
+ ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;lia
+ ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;lia
+ ·clear * - r0;lia
+ ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;lia
+ ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;lia
  ·clear * - tx ty tz;omega
- ·clear * - tu tv tw;omega
- ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;omega
+ ·clear * - tu tv tw;lia
+ ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;lia
 end ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
 end ProofsCompanionEightB64
 

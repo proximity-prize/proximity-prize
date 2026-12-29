@@ -21,7 +21,7 @@ structure RangeH70 (F n j r k reg n3 n1:ℕ):Prop where
  extra:k≤10933
  many:reg+n3≤2097152
  joint1:j≤n1
- defic:uuc F n j r reg n3+2950*n+10050*(n1-j)≤12100*1476900+321200000
+ defic:uuc F n j r reg n3+2950*n+10050*(n1-j)≤12100*1476820+322168000
 theorem uBYJ {F n j r k reg n3 n1:ℕ} (h:RangeH70 F n j r k reg n3 n1):uuc F n j r reg n3≤21500000000:=by
  have:=h.defic
  omega
@@ -100,7 +100,7 @@ theorem uBlo {w n m v db dt du ix back j l g reg a h q F E:ℕ}
  (money:F+20000000*(back-(du+9*dt))+10000^2*(20*db+9*du+19*dt+6*q+9*h)+
     3050000000*n+1420000000*m+2580250000*j+820250000*n ≤
     10000^2*(4*w+5*(w-1048574)-20*1048575+20*ix)+3870250000*2097152+3229750000*v)
- (earned:10000*(w-1048574+4*(a+dt+ix))+30500*1476900+9500*v ≤
+ (earned:10000*(w-1048574+4*(a+dt+ix))+30500*1476820+9500*v ≤
     E+10000*(4*db+du+4*dt+q+h)+30500*(l+j)) (degree:db≤g+a):
  RangeH70 F n j db (db+dt+ix) reg v m ∧
  5*uuc F n j db reg v<E+5*(9150*l+20000*j+2790*g):=by
@@ -123,10 +123,10 @@ theorem uBlo {w n m v db dt du ix back j l g reg a h q F E:ℕ}
  ·have hmZ:((m-j:ℕ):ℤ)=(m:ℤ)-j:=by clear * - jm;omega
   have hq0:(0:ℤ)≤q:=by positivity
   have hh0:(0:ℤ)≤h:=by positivity
-  have:(uuc F n j db reg v:ℤ)+2950*n+10050*((m-j:ℕ):ℤ)≤12100*1476900+321200000:=by
+  have:(uuc F n j db reg v:ℤ)+2950*n+10050*((m-j:ℕ):ℤ)≤12100*1476820+322168000:=by
    linarith only[p2,hmon,hbk,hloZ,hshZ,hmZ,hq0,hh0,Int.natCast_nonneg (m-j)]
   exact_mod_cast this
- ·have hearn:10000*((w:ℤ)-1048574+4*(a+dt+ix))+30500*1476900+9500*v ≤
+ ·have hearn:10000*((w:ℤ)-1048574+4*(a+dt+ix))+30500*1476820+9500*v ≤
      E+10000*(4*db+du+4*dt+q+h)+30500*(l+j):=by
    have h0:((w-1048574:ℕ):ℤ)=(w:ℤ)-1048574:=by clear * - wf;omega
    have h1:=Int.ofNat_le.mpr earned
@@ -614,8 +614,8 @@ include w in
 theorem uDGb (a:udI D U P S r t u g ix loss) (ct:ChartNative47 D)
  (pay:AccountH70 D r t u ix) (lowG:∀j∈Z₀,D.k j=0) (eq:Z₀.card=D.n0) {i:K} (hi:i∈U) (l k:ℕ)
  (lk:l≤D.n0) (kg:k≤r.natDegree) (deg:r.natDegree≤k+(S i).natDegree)
- (ok:1476900≤good D P S t i Z₀+l+ucL D t)
- (no:¬uij D r t u ix (2161+l+ucL D t) k 510):
+ (ok:1476820≤good D P S t i Z₀+l+ucL D t)
+ (no:¬uij D r t u ix (2241+l+ucL D t) k 515):
  b.uARH M∧5*(b.boxH70 M).W<b.u8c M i+5*(9150*l+20000*ucL D t+2790*k):=by
  have ps:=pay.work a.tn _ _ lk kg no
  have money:=b.left49 w ct
@@ -639,12 +639,12 @@ open udo (CapWitness)
 open ucb ucV ucT.Weighted BCHKSSubstitutionVanish
 open ubx (linePow)
 def capH70 (q:ℕ):CapWitness:=
- ⟨true,1227,10268657817,134,106,428219,12603273189,(if q=1 then 22869833854 else 39439120697),0,0⟩
+ ⟨true,1231,10117648144,136,106,428139,12643557046,(if q=1 then 22759108038 else 39197527137),0,0⟩
 theorem uBkY {W:ℕ} {T z0 z1:Finset I} (v:I→ℕ)
  (disj:Disjoint z0 z1)
- (h:W+2950*z0.card+10050*z1.card≤12100*1476900+321200000)
+ (h:W+2950*z0.card+10050*z1.card≤12100*1476820+322168000)
  (k0:∀i∈z0,9150≤v i) (k1:∀i∈z1,2050≤v i) (k2:∀i:I,i∉z0→i∉z1→12100≤v i):
- (W:ℤ)-(∑i∈T,(v i:ℤ))+2*(6050:ℤ)*((T.card:ℤ)-1476900)≤321200000:=by
+ (W:ℤ)-(∑i∈T,(v i:ℤ))+2*(6050:ℤ)*((T.card:ℤ)-1476820)≤322168000:=by
  have lb (i:I):12100≤v i+(if i∈z0 then 2950 else 0)+(if i∈z1 then 10050 else 0):=by
   by_cases h0:i∈z0
   ·have h1:i∉z1:=Finset.disjoint_left.mp disj h0
@@ -672,21 +672,21 @@ theorem payH70 {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
  (k0:∀i∈z0,9150≤lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i))
  (k1:∀i∈ugf D t,2050≤lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i))
  (k2:∀i:I,i∉z0→i∉ugf D t→12100≤lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)):
- FamilyPayment u₀ u₁ q E P Az (4284000000000000000*q):=by
+ FamilyPayment u₀ u₁ q E P Az (4580000000000000000*q):=by
  have sz:ubm Q wY≤21500000000:=wt.trans (uBYJ ok)
  have debt:=ok.defic
  have h1c:=uv0 D t
- have hd:ubm Q wY+2950*z0.card+10050*(ugf D t).card≤12100*1476900+321200000:=by
+ have hd:ubm Q wY+2950*z0.card+10050*(ugf D t).card≤12100*1476820+322168000:=by
   rw[z0c]
   change ubm Q wY≤uuc _ _ _ _ _ _ at wt
   clear * - wt debt h1c
   omega
- have ticket:SliceTicket u₀ u₁ q E P Az (4283999999900000000*q):=
-  SliceTicket.lineOrder Q 6050 17180 (q*339828630) 21500000000 321200000
+ have ticket:SliceTicket u₀ u₁ q E P Az (4579999999900000000*q):=
+  SliceTicket.lineOrder Q 6050 17180 (q*339828630) 21500000000 322168000
    (capH70 q) (by rcases hq with rfl|rfl<;>decide +kernel) qn qd ht sz van
    (fun z _=>uBkY (fun i=>lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i))
     disj hd k0 k1 k2)
- refine ⟨∅,1,fun _=>E,fun _=>4283999999900000000*q,fun _=>Finset.Subset.refl _,?_,fun _=>ticket,?_⟩
+ refine ⟨∅,1,fun _=>E,fun _=>4579999999900000000*q,fun _=>Finset.Subset.refl _,?_,fun _=>ticket,?_⟩
  ·intro z hz
   exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,hz⟩)
  rw[Fin.sum_univ_one,Finset.card_empty]

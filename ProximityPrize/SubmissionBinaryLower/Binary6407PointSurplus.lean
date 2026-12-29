@@ -445,7 +445,7 @@ theorem uAHk {R:Type*} [CommRing R] [IsDomain R]
    ← hroots_card,hres_prod (g.map φ).roots]
  rw[hres_eval (f.map φ+q.map φ*g.map φ) (by rw[← hmap_add]; exact Polynomial.natDegree_map_le.trans hfq),
   hres_eval (f.map φ) (Polynomial.natDegree_map_le.trans hf)]
- congr 1; congr 1; congr 1
+ refine congrArg (fun m : Multiset L => (g.map φ).leadingCoeff ^ df * (((-1) ^ df) ^ dg * m.prod)) ?_
  apply Multiset.map_congr rfl; intro r hr
  have hroot:(g.map φ).eval r=0:=(Polynomial.mem_roots hgL_ne).mp hr
  simp[Polynomial.eval_add,Polynomial.eval_mul,hroot]
@@ -1045,7 +1045,7 @@ lemma u23 {F:Type*} [Field F] [CharP F 2] (x0 y0:F) (p:BiPoly F)
      C (C ((y0 ^ 2) ^ m*(b.choose m:F)))*X ^ (2*(b-m)):=by
     simp only[map_mul,map_pow,map_natCast,← pow_mul]; ring
    rw[hm_eq,← mul_assoc,← map_mul,← map_mul,Finset.mul_sum,Finset.sum_mul]
-   congr 1; congr 1
+   apply congrArg (fun p => C p * X ^ (2 * (b - m)))
    apply Finset.sum_congr rfl; intro l _
    simp only[map_mul,map_pow,map_natCast,← pow_mul]; ring
   rw[hrew,udi,udi] at hnz'
@@ -1108,7 +1108,7 @@ theorem uCRp {F:Type*} [Field F] [CharP F 2] {wY W_F k:ℕ} (hwY:0<wY)
  intro g dg dA
  by_cases hk0:k=0
  ·subst hk0; simp[uja]
- set Fpoly:ContactPoly F := ∑ e:KerDIdx wY W_F 2,cC (f_coord e)*ucS e.1
+ set Fpoly:ContactPoly F := ∑ e:KerDIdx wY W_F 2,cC (f_coord e)*ucS e.1 with hFpoly_def
  set rr:ℕ:=biMult x0 y0 g
  set rq:ℕ:=biMult x0 y0 (C qX)
  set rre:ℕ:=biMult x0 y0 gPrim
@@ -1186,55 +1186,77 @@ theorem uCRp {F:Type*} [Field F] [CharP F 2] {wY W_F k:ℕ} (hwY:0<wY)
     if e.1.1=2∧e.1.2.1=0 then C (C (f_coord e))*C (X ^ 2) ^ e.1.2.2.2*(X ^ 2) ^ e.1.2.2.1
     else if e.1.1=1∧e.1.2.1=1 then C (C (f_coord e))*C X*C (X ^ 2) ^ e.1.2.2.2*(X ^ 2) ^ e.1.2.2.1
     else 0):=by
-  refine ⟨?_, ?_, ?_⟩ <;>
+  have huc:∀ (c:F) (b1 a1:ℕ),
+    let B:BiPoly F:=C (C c)*C (X ^ 2) ^ a1*(X ^ 2) ^ b1
+    (cC c*ucS (0,0,b1,a1)=C B)∧(cC c*ucS (1,0,b1,a1)=X*C B)∧(cC c*ucS (2,0,b1,a1)=X*(X*C B))∧
+    (cC c*ucS (0,1,b1,a1)=C (C (C c)*X*C (X ^ 2) ^ a1*(X ^ 2) ^ b1)+X*C (C (C c)*C X*C (X ^ 2) ^ a1*(X ^ 2) ^ b1))∧
+    (cC c*ucS (1,1,b1,a1)=X*C (C (C c)*X*C (X ^ 2) ^ a1*(X ^ 2) ^ b1)+X*(X*C (C (C c)*C X*C (X ^ 2) ^ a1*(X ^ 2) ^ b1))):=by
+   intro c b1 a1; unfold ucS cC cR cY cX
+   refine ⟨?_,?_,?_,?_,?_⟩
+   ·simp only[pow_zero,one_mul,map_mul,map_pow]; ring
+   ·simp only[pow_one,pow_zero,mul_one,map_mul,map_pow]; ring
+   ·simp only[pow_zero,mul_one,sq,map_mul,map_pow]; ring
+   ·simp only[pow_zero,pow_one,one_mul,map_mul,map_pow,map_add]; ring
+   ·simp only[pow_one,map_mul,map_pow,map_add]; ring
+  refine ⟨?_, ?_, ?_⟩
   ·dsimp[Fpoly]; rw[udi]; apply Finset.sum_congr rfl; intro ⟨⟨k1,r1,b1,a1⟩,he⟩ _
-   have hm:=(uew wY W_F 2 hwY k1 r1 b1 a1).mp he
+   have hm:=(uew wY W_F 2 hwY k1 r1 b1 a1).mp he; have h:=huc (f_coord ⟨(k1,r1,b1,a1),he⟩) b1 a1
    rcases (show (k1=0∧r1=0)∨(k1=1∧r1=0)∨(k1=2∧r1=0)∨(k1=0∧r1=1)∨(k1=1∧r1=1) by omega) with
-    ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;>
-   ·simp only[true_and,false_and,and_false,zero_ne_one,one_ne_zero,
-     show (2:ℕ)≠0 by omega,show (2:ℕ)≠1 by omega,show (0:ℕ)≠2 by omega,show (1:ℕ)≠2 by omega, ↓reduceIte]
-    unfold ucS cC cR cY cX; dsimp only
-    first
-    | (rw[pow_zero,pow_zero,one_mul,one_mul,
-        show C (C (C (f_coord ⟨(0,0,b1,a1),he⟩)))*((C (C X) ^ 2) ^ a1*(C X ^ 2) ^ b1) =
-          C (C (C (f_coord ⟨(0,0,b1,a1),he⟩))*C (X ^ 2) ^ a1*(X ^ 2) ^ b1) by simp only[map_mul,map_pow]; ring,
-        Polynomial.coeff_C]; simp)
-    | (rw[pow_one,pow_zero,mul_one,
-        show C (C (C (f_coord ⟨(1,0,b1,a1),he⟩)))*(X*(C (C X) ^ 2) ^ a1*(C X ^ 2) ^ b1) =
-          X*C (C (C (f_coord ⟨(1,0,b1,a1),he⟩))*C (X ^ 2) ^ a1*(X ^ 2) ^ b1) by simp only[map_mul,map_pow]; ring];
-        first | exact Polynomial.coeff_X_mul_zero _ | (rw[Polynomial.coeff_X_mul,Polynomial.coeff_C]; simp))
-    | (rw[pow_zero,mul_one,sq,
-        show C (C (C (f_coord ⟨(2,0,b1,a1),he⟩)))*(X*X*(C (C X) ^ 2) ^ a1*(C X ^ 2) ^ b1) =
-          X*(X*C (C (C (f_coord ⟨(2,0,b1,a1),he⟩))*C (X ^ 2) ^ a1*(X ^ 2) ^ b1)) by simp only[map_mul,map_pow]; ring];
-        first | exact Polynomial.coeff_X_mul_zero _
-              | (rw[Polynomial.coeff_X_mul,Polynomial.coeff_X_mul_zero])
-              | (rw[Polynomial.coeff_X_mul,Polynomial.coeff_X_mul,Polynomial.coeff_C]; simp))
-    | (rw[pow_zero,pow_one,one_mul,
-        show C (C (C (f_coord ⟨(0,1,b1,a1),he⟩)))*((C X+C (C X)*X)*(C (C X) ^ 2) ^ a1*(C X ^ 2) ^ b1) =
-          C (C (C (f_coord ⟨(0,1,b1,a1),he⟩))*X*C (X ^ 2) ^ a1*(X ^ 2) ^ b1) +
-          X*C (C (C (f_coord ⟨(0,1,b1,a1),he⟩))*C X*C (X ^ 2) ^ a1*(X ^ 2) ^ b1) by simp only[map_mul,map_pow,map_add]; ring,
-        Polynomial.coeff_add,Polynomial.coeff_C];
-        simp only[Polynomial.coeff_X_mul_zero,Polynomial.coeff_X_mul,Polynomial.coeff_C,
-          one_ne_zero,zero_ne_one,show (2:ℕ)≠0 by omega,show (2:ℕ)≠1 by omega, ↓reduceIte,
-          add_zero,zero_add])
-    | (rw[pow_one,pow_one,
-        show C (C (C (f_coord ⟨(1,1,b1,a1),he⟩)))*(X*(C X+C (C X)*X)*(C (C X) ^ 2) ^ a1*(C X ^ 2) ^ b1) =
-          X*C (C (C (f_coord ⟨(1,1,b1,a1),he⟩))*X*C (X ^ 2) ^ a1*(X ^ 2) ^ b1) +
-          X*(X*C (C (C (f_coord ⟨(1,1,b1,a1),he⟩))*C X*C (X ^ 2) ^ a1*(X ^ 2) ^ b1)) by simp only[map_mul,map_pow,map_add]; ring,
-        Polynomial.coeff_add];
-        simp only[Polynomial.coeff_X_mul_zero,Polynomial.coeff_X_mul,Polynomial.coeff_C,
-          one_ne_zero,zero_ne_one,show (2:ℕ)≠0 by omega,show (2:ℕ)≠1 by omega, ↓reduceIte,
-          add_zero,zero_add])
+    ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩
+   ·rw[h.1,Polynomial.coeff_C_zero]; simp
+   ·rw[h.2.1,Polynomial.coeff_X_mul_zero]; simp
+   ·rw[h.2.2.1,Polynomial.coeff_X_mul_zero]; simp
+   ·rw[h.2.2.2.1,Polynomial.coeff_add,Polynomial.coeff_C_zero,Polynomial.coeff_X_mul_zero,add_zero]; simp
+   ·rw[h.2.2.2.2,Polynomial.coeff_add,Polynomial.coeff_X_mul_zero,Polynomial.coeff_X_mul_zero,add_zero]; simp
+  ·dsimp[Fpoly]; rw[udi]; apply Finset.sum_congr rfl; intro ⟨⟨k1,r1,b1,a1⟩,he⟩ _
+   have hm:=(uew wY W_F 2 hwY k1 r1 b1 a1).mp he; have h:=huc (f_coord ⟨(k1,r1,b1,a1),he⟩) b1 a1
+   rcases (show (k1=0∧r1=0)∨(k1=1∧r1=0)∨(k1=2∧r1=0)∨(k1=0∧r1=1)∨(k1=1∧r1=1) by omega) with
+    ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩
+   ·rw[h.1,Polynomial.coeff_C]; simp
+   ·rw[h.2.1,Polynomial.coeff_X_mul,Polynomial.coeff_C_zero]; simp
+   ·rw[h.2.2.1,Polynomial.coeff_X_mul,Polynomial.coeff_X_mul_zero]; simp
+   ·rw[h.2.2.2.1,Polynomial.coeff_add,Polynomial.coeff_C,Polynomial.coeff_X_mul,Polynomial.coeff_C_zero]; simp
+   ·rw[h.2.2.2.2,Polynomial.coeff_add,Polynomial.coeff_X_mul,Polynomial.coeff_C_zero,Polynomial.coeff_X_mul,Polynomial.coeff_X_mul_zero,add_zero]; simp
+  ·dsimp[Fpoly]; rw[udi]; apply Finset.sum_congr rfl; intro ⟨⟨k1,r1,b1,a1⟩,he⟩ _
+   have hm:=(uew wY W_F 2 hwY k1 r1 b1 a1).mp he; have h:=huc (f_coord ⟨(k1,r1,b1,a1),he⟩) b1 a1
+   rcases (show (k1=0∧r1=0)∨(k1=1∧r1=0)∨(k1=2∧r1=0)∨(k1=0∧r1=1)∨(k1=1∧r1=1) by omega) with
+    ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩
+   ·rw[h.1,Polynomial.coeff_C]; simp
+   ·rw[h.2.1,Polynomial.coeff_X_mul,Polynomial.coeff_C]; simp
+   ·rw[h.2.2.1,Polynomial.coeff_X_mul,Polynomial.coeff_X_mul,Polynomial.coeff_C_zero]; simp
+   ·rw[h.2.2.2.1,Polynomial.coeff_add,Polynomial.coeff_C,Polynomial.coeff_X_mul,Polynomial.coeff_C]; simp
+   ·rw[h.2.2.2.2,Polynomial.coeff_add,Polynomial.coeff_X_mul,Polynomial.coeff_C,Polynomial.coeff_X_mul,Polynomial.coeff_X_mul,Polynomial.coeff_C_zero]; simp
+ clear_value Fpoly
+ have hmon_xev:∀ (c:F) (a1 b1:ℕ),dXBi (C (C c)*C (X ^ 2) ^ a1*(X ^ 2) ^ b1)=0:=by
+  intro c a1 b1; apply uASw; intro j i hi
+  rw[show C (C c)*C (X ^ 2) ^ a1*(X ^ 2) ^ b1=C (C c*X ^ (2*a1))*X ^ (2*b1) by
+   simp only[map_mul,map_pow,← pow_mul],Polynomial.coeff_C_mul_X_pow]
+  split_ifs
+  ·rw[Polynomial.coeff_C_mul_X_pow,if_neg (by omega)]
+  ·simp
+ have hmon_X_dX:∀ (c:F) (a1 b1:ℕ),dXBi (C (C c)*C X*C (X ^ 2) ^ a1*(X ^ 2) ^ b1)=C (C c)*C (X ^ 2) ^ a1*(X ^ 2) ^ b1:=by
+  intro c a1 b1
+  rw[show C (C c)*C X*C (X ^ 2) ^ a1*(X ^ 2) ^ b1=C X*(C (C c)*C (X ^ 2) ^ a1*(X ^ 2) ^ b1) by ring,
+   dXBi_mul,hmon_xev,mul_zero,add_zero]
+  have hdCX:dXBi (C X:BiPoly F)=1:=by
+   rw[Polynomial.ext_iff]; intro j; rw[coeff_dXBi,Polynomial.coeff_C,Polynomial.coeff_one]; split_ifs<;>simp
+  rw[hdCX,one_mul]
+ have hsum_x2y2:∀ (P:KerDIdx wY W_F 2 → Prop) [DecidablePred P] (Q:BiPoly F),
+   Q=(∑ e:KerDIdx wY W_F 2,if P e then C (C (f_coord e))*C (X ^ 2) ^ e.1.2.2.2*(X ^ 2) ^ e.1.2.2.1 else 0) →
+   ∀ j i,(Q.coeff j).coeff i≠0 → i % 2=0∧j % 2=0:=by
+  intro P _ Q hQ j i hnz; rw[hQ,udi,udi] at hnz
+  obtain ⟨e,_,henz⟩:=Finset.exists_ne_zero_of_sum_ne_zero hnz
+  split_ifs at henz
+  ·rw[show C (C (f_coord e))*C (X ^ 2) ^ e.1.2.2.2*(X ^ 2) ^ e.1.2.2.1 =
+     C (C (f_coord e)*X ^ (2*e.1.2.2.2))*X ^ (2*e.1.2.2.1) by
+     simp only[map_mul,map_pow,← pow_mul],Polynomial.coeff_C_mul_X_pow] at henz
+   split_ifs at henz
+   ·rw[Polynomial.coeff_C_mul_X_pow] at henz; split_ifs at henz<;>[omega; exact absurd rfl henz]
+   ·simp at henz
+  ·simp at henz
  set C0_exp:BiPoly F:=dXBi (Fpoly.coeff 1)
  have hC0_sum:C0_exp = ∑ e:KerDIdx wY W_F 2,
    if e.1.1=0∧e.1.2.1=1 then C (C (f_coord e))*C (X ^ 2) ^ e.1.2.2.2*(X ^ 2) ^ e.1.2.2.1 else 0:=by
-  have hmon_xev:∀ (c:F) (a1 b1:ℕ),dXBi (C (C c)*C (X ^ 2) ^ a1*(X ^ 2) ^ b1)=0:=by
-   intro c a1 b1; apply uASw; intro j i hi
-   rw[show C (C c)*C (X ^ 2) ^ a1*(X ^ 2) ^ b1=C (C c*X ^ (2*a1))*X ^ (2*b1) by
-    simp only[map_mul,map_pow,← pow_mul],Polynomial.coeff_C_mul_X_pow]
-   split_ifs
-   ·rw[Polynomial.coeff_C_mul_X_pow,if_neg (by omega)]
-   ·simp
   have hmon_Y_xev:∀ (c:F) (a1 b1:ℕ),dXBi (C (C c)*X*C (X ^ 2) ^ a1*(X ^ 2) ^ b1)=0:=by
    intro c a1 b1; apply uASw; intro j i hi
    rw[show C (C c)*X*C (X ^ 2) ^ a1*(X ^ 2) ^ b1=C (C c*X ^ (2*a1))*X ^ (2*b1+1) by
@@ -1242,15 +1264,6 @@ theorem uCRp {F:Type*} [Field F] [CharP F 2] {wY W_F k:ℕ} (hwY:0<wY)
    split_ifs
    ·rw[Polynomial.coeff_C_mul_X_pow,if_neg (by omega)]
    ·simp
-  have hmon_X_dX:∀ (c:F) (a1 b1:ℕ),
-    dXBi (C (C c)*C X*C (X ^ 2) ^ a1*(X ^ 2) ^ b1) =
-     C (C c)*C (X ^ 2) ^ a1*(X ^ 2) ^ b1:=by
-   intro c a1 b1
-   rw[show C (C c)*C X*C (X ^ 2) ^ a1*(X ^ 2) ^ b1=C X*(C (C c)*C (X ^ 2) ^ a1*(X ^ 2) ^ b1) by ring,
-    dXBi_mul,hmon_xev,mul_zero,add_zero]
-   have hdCX:dXBi (C X:BiPoly F)=1:=by
-    rw[Polynomial.ext_iff]; intro j; rw[coeff_dXBi,Polynomial.coeff_C,Polynomial.coeff_one]; split_ifs<;>simp
-   rw[hdCX,one_mul]
   rw[Polynomial.ext_iff]; intro j; rw[coeff_dXBi,hf_terms.2.1,udi,map_sum,udi]
   apply Finset.sum_congr rfl; intro e _
   by_cases h1:e.1.1=1∧e.1.2.1=0
@@ -1300,6 +1313,7 @@ theorem uCRp {F:Type*} [Field F] [CharP F 2] {wY W_F k:ℕ} (hwY:0<wY)
   dsimp[C0_exp]; rw[hq1,dXBi_mul,uASw gPrim (fun j i hi => by
    by_contra hnz; have:=hgP_X2Y2 j i hnz; omega),zero_mul,zero_add]
  have hC0_deg:C0_exp.natDegree≤dStarEff:=(uCZG (Fpoly.coeff 1)).trans hf1_d
+ clear_value C0_exp
  have hA0_X2Y2:∀ j i,((Polynomial.expand (Polynomial F) 2 A0).coeff j).coeff i≠0 → i % 2=0∧j % 2=0:=by
   intro j i hnz
   rw[Polynomial.coeff_expand (by norm_num:0<2)] at hnz
@@ -1320,19 +1334,7 @@ theorem uCRp {F:Type*} [Field F] [CharP F 2] {wY W_F k:ℕ} (hwY:0<wY)
      Polynomial.coeff_C_mul_X_pow,if_neg (by omega)] at henz; simp at henz
    ·simp at henz
   ·simp at hnz
- have hC0_X2Y2:∀ j i,(C0_exp.coeff j).coeff i≠0 → i % 2=0∧j % 2=0:=by
-  intro j i hnz
-  rw[hC0_sum,udi,udi] at hnz
-  obtain ⟨e,_,henz⟩:=Finset.exists_ne_zero_of_sum_ne_zero hnz
-  split_ifs at henz
-  ·rw[show C (C (f_coord e))*C (X ^ 2) ^ e.1.2.2.2*(X ^ 2) ^ e.1.2.2.1 =
-     C (C (f_coord e)*X ^ (2*e.1.2.2.2))*X ^ (2*e.1.2.2.1) by
-     simp only[map_mul,map_pow,← pow_mul],
-    Polynomial.coeff_C_mul_X_pow] at henz
-   split_ifs at henz
-   ·rw[Polynomial.coeff_C_mul_X_pow] at henz; split_ifs at henz<;>[omega; exact absurd rfl henz]
-   ·simp at henz
-  ·simp at henz
+ have hC0_X2Y2:∀ j i,(C0_exp.coeff j).coeff i≠0 → i % 2=0∧j % 2=0:=hsum_x2y2 _ C0_exp hC0_sum
  set A0_sh_eff:BiPoly F :=
   shiftBi x0 y0 (Polynomial.expand (Polynomial F) 2 A0)+C (C y0)*shiftBi x0 y0 C0_exp
  have hsh0_split:shiftBi x0 y0 (Fpoly.coeff 0)=A0_sh_eff+X*shiftBi x0 y0 C0_exp:=by
@@ -1405,7 +1407,9 @@ theorem uCRp {F:Type*} [Field F] [CharP F 2] {wY W_F k:ℕ} (hwY:0<wY)
   intro a b R ha hb; rcases le_total a b with h | h
   ·rwa [Nat.max_eq_right h]
   ·rwa [Nat.max_eq_left h]
+ clear_value A0_sh_eff
  obtain ⟨hbm0,_,_,Pe,Po,hdecomp,_,_,hPe_ord,_,_⟩:=uAUX hwY x0 y0 f_coord hvan
+ rw[← hFpoly_def] at hbm0 hdecomp
  apply hdvd_max
  ·
   rw[add_comm,pow_add]; apply mul_dvd_mul hqX_dvd
@@ -1454,6 +1458,7 @@ theorem uCRp {F:Type*} [Field F] [CharP F 2] {wY W_F k:ℕ} (hwY:0<wY)
    ·rw[Finset.sum_eq_zero,Polynomial.notMem_support_iff.mp hj]
     ·ext n; rw[u0A]; split_ifs<;>simp
     ·intro k hk; simp[Polynomial.coeff_monomial,show k≠j by intro heq; subst heq; exact hj hk]
+  clear_value A2_loc
   have hg1_dvd_A2:g1∣A2_loc:=by
    rcases hdvd2 with ⟨h2,hh2⟩
    have hsh2_eq:shiftBi x0 y0 (Fpoly.coeff 2)=shiftBi x0 y0 gPrim*shiftBi x0 y0 h2:=by
@@ -1515,7 +1520,7 @@ theorem uCRp {F:Type*} [Field F] [CharP F 2] {wY W_F k:ℕ} (hwY:0<wY)
    have hg1_xev:∀ i,i % 2=1 → (g1.coeff a).coeff i=0:=fun i hi => by
     rw[hg1_c a]; by_contra hnz; have:=hgP_sh_X2Y2 (2*a) i hnz; omega
    rw[uCA7 _ _ hg1_xev]
-   congr 1; rw[udi]
+   apply congrArg (g1.coeff a * ·); rw[udi]
    by_cases hb:b∈h2_loc.support
    ·rw[Finset.sum_eq_single b]
     ·simp
@@ -1528,21 +1533,6 @@ theorem uCRp {F:Type*} [Field F] [CharP F 2] {wY W_F k:ℕ} (hwY:0<wY)
    set C1_exp:BiPoly F:=dXBi (Fpoly.coeff 2)
    have hC1_sum:C1_exp = ∑ e:KerDIdx wY W_F 2,
      if e.1.1=1∧e.1.2.1=1 then C (C (f_coord e))*C (X ^ 2) ^ e.1.2.2.2*(X ^ 2) ^ e.1.2.2.1 else 0:=by
-    have hmon_xev:∀ (c:F) (a1 b1:ℕ),dXBi (C (C c)*C (X ^ 2) ^ a1*(X ^ 2) ^ b1)=0:=by
-     intro c a1 b1; apply uASw; intro j i hi
-     rw[show C (C c)*C (X ^ 2) ^ a1*(X ^ 2) ^ b1=C (C c*X ^ (2*a1))*X ^ (2*b1) by
-      simp only[map_mul,map_pow,← pow_mul],Polynomial.coeff_C_mul_X_pow]
-     split_ifs; · rw[Polynomial.coeff_C_mul_X_pow,if_neg (by omega)]
-     ·simp
-    have hmon_X_dX:∀ (c:F) (a1 b1:ℕ),
-      dXBi (C (C c)*C X*C (X ^ 2) ^ a1*(X ^ 2) ^ b1) =
-       C (C c)*C (X ^ 2) ^ a1*(X ^ 2) ^ b1:=by
-     intro c a1 b1
-     rw[show C (C c)*C X*C (X ^ 2) ^ a1*(X ^ 2) ^ b1=C X*(C (C c)*C (X ^ 2) ^ a1*(X ^ 2) ^ b1) by ring,
-      dXBi_mul,hmon_xev,mul_zero,add_zero]
-     have hdCX:dXBi (C X:BiPoly F)=1:=by
-      rw[Polynomial.ext_iff]; intro j; rw[coeff_dXBi,Polynomial.coeff_C,Polynomial.coeff_one]; split_ifs<;>simp
-     rw[hdCX,one_mul]
     rw[Polynomial.ext_iff]; intro j; rw[coeff_dXBi,hf_terms.2.2,udi,map_sum,udi]
     apply Finset.sum_congr rfl; intro e _
     by_cases h1:e.1.1=2∧e.1.2.1=0
@@ -1551,18 +1541,8 @@ theorem uCRp {F:Type*} [Field F] [CharP F 2] {wY W_F k:ℕ} (hwY:0<wY)
      by_cases h2:e.1.1=1∧e.1.2.1=1
      ·rw[if_pos h2,if_pos h2,← coeff_dXBi,hmon_X_dX]
      ·rw[if_neg h2,if_neg h2,Polynomial.coeff_zero,Polynomial.derivative_zero]
-   have hC1_X2Y2:∀ j i,(C1_exp.coeff j).coeff i≠0 → i % 2=0∧j % 2=0:=by
-    intro j i hnz
-    rw[hC1_sum,udi,udi] at hnz
-    obtain ⟨e,_,henz⟩:=Finset.exists_ne_zero_of_sum_ne_zero hnz
-    split_ifs at henz
-    ·rw[show C (C (f_coord e))*C (X ^ 2) ^ e.1.2.2.2*(X ^ 2) ^ e.1.2.2.1 =
-       C (C (f_coord e)*X ^ (2*e.1.2.2.2))*X ^ (2*e.1.2.2.1) by
-       simp only[map_mul,map_pow,← pow_mul],Polynomial.coeff_C_mul_X_pow] at henz
-     split_ifs at henz
-     ·rw[Polynomial.coeff_C_mul_X_pow] at henz; split_ifs at henz<;>[omega; exact absurd rfl henz]
-     ·simp at henz
-    ·simp at henz
+   clear_value C1_exp
+   have hC1_X2Y2:∀ j i,(C1_exp.coeff j).coeff i≠0 → i % 2=0∧j % 2=0:=hsum_x2y2 _ C1_exp hC1_sum
    have hshC1_X2Y2:=u23 x0 y0 C1_exp hC1_X2Y2
    have hf1_odd_t:∀ j i,((shiftBi x0 y0 (Fpoly.coeff 1)).coeff (2*j+1)).coeff i =
      ((shiftBi x0 y0 C1_exp).coeff (2*j)).coeff i:=by
@@ -1581,18 +1561,8 @@ theorem uCRp {F:Type*} [Field F] [CharP F 2] {wY W_F k:ℕ} (hwY:0<wY)
        by_cases h3:e.1.1=1∧e.1.2.1=1
        ·rw[if_pos h3,if_pos h3]; ring
        ·rw[if_neg h3,if_neg h3,mul_zero]
-    have hA1_X2Y2:∀ j' i',(A1_sum.coeff j').coeff i'≠0 → i' % 2=0∧j' % 2=0:=by
-     intro j' i' hnz
-     rw[udi,udi] at hnz
-     obtain ⟨e,_,henz⟩:=Finset.exists_ne_zero_of_sum_ne_zero hnz
-     split_ifs at henz
-     ·rw[show C (C (f_coord e))*C (X ^ 2) ^ e.1.2.2.2*(X ^ 2) ^ e.1.2.2.1 =
-        C (C (f_coord e)*X ^ (2*e.1.2.2.2))*X ^ (2*e.1.2.2.1) by
-        simp only[map_mul,map_pow,← pow_mul],Polynomial.coeff_C_mul_X_pow] at henz
-      split_ifs at henz
-      ·rw[Polynomial.coeff_C_mul_X_pow] at henz; split_ifs at henz<;>[omega; exact absurd rfl henz]
-      ·simp at henz
-     ·simp at henz
+    have hA1_X2Y2:∀ j' i',(A1_sum.coeff j').coeff i'≠0 → i' % 2=0∧j' % 2=0:=hsum_x2y2 _ A1_sum rfl
+    clear_value A1_sum
     rw[hf1_sp,uwC,uwC,ukZ,ukZ,shiftBi_C,Polynomial.X_comp,shiftBi_X,
      add_mul (C (C y0))]
     have hz1:(shiftBi x0 y0 A1_sum).coeff (2*j+1)=0:=by
@@ -1617,18 +1587,8 @@ theorem uCRp {F:Type*} [Field F] [CharP F 2] {wY W_F k:ℕ} (hwY:0<wY)
       by_cases h2:e.1.1=1∧e.1.2.1=1
       ·rw[if_pos h2,if_pos h2]; ring
       ·rw[if_neg h2,if_neg h2,mul_zero]
-    have hA2_X2Y2:∀ j' i',(A2_sum.coeff j').coeff i'≠0 → i' % 2=0∧j' % 2=0:=by
-     intro j' i' hnz
-     rw[udi,udi] at hnz
-     obtain ⟨e,_,henz⟩:=Finset.exists_ne_zero_of_sum_ne_zero hnz
-     split_ifs at henz
-     ·rw[show C (C (f_coord e))*C (X ^ 2) ^ e.1.2.2.2*(X ^ 2) ^ e.1.2.2.1 =
-        C (C (f_coord e)*X ^ (2*e.1.2.2.2))*X ^ (2*e.1.2.2.1) by
-        simp only[map_mul,map_pow,← pow_mul],Polynomial.coeff_C_mul_X_pow] at henz
-      split_ifs at henz
-      ·rw[Polynomial.coeff_C_mul_X_pow] at henz; split_ifs at henz<;>[omega; exact absurd rfl henz]
-      ·simp at henz
-     ·simp at henz
+    have hA2_X2Y2:∀ j' i',(A2_sum.coeff j').coeff i'≠0 → i' % 2=0∧j' % 2=0:=hsum_x2y2 _ A2_sum rfl
+    clear_value A2_sum
     rw[hf2_sp,uwC,ukZ,shiftBi_C,Polynomial.X_comp,Polynomial.coeff_add,
      Polynomial.coeff_C_mul,add_mul,Polynomial.coeff_add,Polynomial.coeff_add,
      Polynomial.coeff_C_mul,Polynomial.coeff_X_mul]
@@ -1955,7 +1915,7 @@ lemma uAue {K:Type*} [Field K] [CharP K 2] :
    have hfin:∃ m:ℕ,¬ p ^ (m+1)∣g:=by
     refine ⟨g.natDegree,fun hd => ?_⟩
     have hle:=Polynomial.natDegree_le_of_dvd hd hg0
-    rw[Polynomial.natDegree_pow] at hle; nlinarith
+    rw[Polynomial.natDegree_pow] at hle; nlinarith only[hle,hp_pos]
    let m0:=Nat.find hfin
    have hm0_not:¬ p ^ (m0+1)∣g:=Nat.find_spec hfin
    have hm0_pos:1 ≤ m0:=by
@@ -1973,7 +1933,7 @@ lemma uAue {K:Type*} [Field K] [CharP K 2] :
   have hr0:r≠0:=by intro h0; subst h0; rw[mul_zero] at hr_eq; exact hg0 hr_eq
   have hr_lt:r.natDegree<g.natDegree:=by
    rw[hr_eq,Polynomial.natDegree_mul (pow_ne_zero m hp_irr.ne_zero) hr0,Polynomial.natDegree_pow]
-   nlinarith
+   nlinarith only[hm1,hp_pos]
   by_cases hpd_odd:p.derivative≠0∧m % 2=1
   ·exact ⟨p,r,m/2,hp_irr,hpd_odd.1,by rwa [show 2*(m/2)+1=m by omega],hndvd_r⟩
   ·have hpm_d:(p ^ m).derivative=0:=by
@@ -2192,7 +2152,7 @@ theorem uCRo {Fpoly:ContactPoly F}
    have hfin:∃ m:ℕ,¬ p ^ (m+1)∣q:=by
     refine ⟨q.natDegree,fun hd => ?_⟩
     have hle:=Polynomial.natDegree_le_of_dvd hd hq0
-    rw[Polynomial.natDegree_pow] at hle; nlinarith
+    rw[Polynomial.natDegree_pow] at hle; nlinarith only[hle,hp_pos]
    let m:=Nat.find hfin
    have hnot:¬ p ^ (m+1)∣q:=Nat.find_spec hfin
    have hdvd:p ^ m∣q:=by
@@ -2413,7 +2373,7 @@ theorem uA2l {gPrim h1 h2:BiPoly F}
     intro f hf0
     have hp_pos:0<p.natDegree:=by rw[hp_deg]; exact uAie hpK_irr
     have hfin:∃ m:ℕ,¬ p ^ (m+1)∣f:=⟨f.natDegree,fun hd => by
-     have hle:=Polynomial.natDegree_le_of_dvd hd hf0; rw[Polynomial.natDegree_pow] at hle; nlinarith⟩
+     have hle:=Polynomial.natDegree_le_of_dvd hd hf0; rw[Polynomial.natDegree_pow] at hle; nlinarith only[hle,hp_pos]⟩
     let m:=Nat.find hfin
     have hnot:¬ p ^ (m+1)∣f:=Nat.find_spec hfin
     have hdvd:p ^ m∣f:=by
@@ -2581,7 +2541,7 @@ theorem uCcc (wY:ℕ) (W_q:ℚ) (s:ℕ) (hwY:0<wY) :
      have hsq:(0:ℚ) ≤ max 0 (W_q-((0*(wY-1)+0*wY:ℕ):ℚ)+(wY:ℚ)) *
        max 0 (W_q-((0*(wY-1)+0*wY:ℕ):ℚ)+(wY:ℚ))/(8*(wY:ℚ)):=by positivity
      have hlin:(0:ℚ) ≤ max 0 (W_q-((0*(wY-1)+0*wY:ℕ):ℚ))/(2*(wY:ℚ)):=by positivity
-     linarith
+     linarith only[hsq,hlin]
    _≤_:=Finset.single_le_sum (fun r _ => hterm_nn 0 r) hr0_mem
  exact h0_ge.trans (Finset.single_le_sum (fun k _ => Finset.sum_nonneg fun r _ => hterm_nn k r) h0_mem)
 theorem uACd (wY s:ℕ) (hwY:0<wY) {W1 W2:ℕ} (h:W1≤W2) :
@@ -2774,7 +2734,7 @@ theorem uAeC {F ι:Type*} [Field F] [CharP F 2] [Fintype ι] [DecidableEq ι]
     apply Finset.sum_congr rfl; intro e _
     have hms:∀ a b c:LocalPoly (Polynomial F),a*(b-c)=a*b-a*c:=fun a b c =>
      eq_sub_of_add_eq (G:=LocalPoly (Polynomial F)) (by rw[← mul_add,sub_add_cancel (G:=LocalPoly (Polynomial F))])
-    rw[hms]; congr 1
+    rw[hms]; apply congrArg (locC (gPoly u e) * udF (C (x i)) (y i) e.1 - ·)
     refine (Finset.sum_congr rfl fun idx _ => ?_).trans (Finset.mul_sum _ _ _).symm
     simp only[map_mul,mul_assoc]
    rw[hrew]; apply upx; intro e _
@@ -3092,7 +3052,7 @@ lemma uBQJ {W_F cHiNum cHiDen:ℕ} (hcHiD:0<cHiDen)
  have hcHiDQ:(0:ℚ)<(cHiDen:ℚ):=by exact_mod_cast hcHiD
  have hmulQ:(W_F:ℚ)*(cHiDen:ℚ)≤(cHiNum:ℚ)*(wY:ℚ):=by
   have:=(div_le_div_iff₀ hwYpos hcHiDQ).mp hWF_hi
-  linarith
+  linarith only[this]
  have hmulN:W_F*cHiDen ≤ cHiNum*wY:=by exact_mod_cast hmulQ
  unfold ceilDivNat
  have h1:W_F*cHiDen≤(cHiNum*wY+cHiDen-1):=by omega
@@ -3233,7 +3193,7 @@ lemma uDHU (df mf dg mg:ℕ) :
  by_cases hdg:dg=0
  ·subst hdg; simp only[zero_mul,Nat.zero_eq,beq_self_eq_true,Bool.or_true, ↓reduceIte,
    Nat.min_zero,Nat.not_lt_zero,Bool.and_false,Nat.sub_zero,add_zero,zero_add]
-  split_ifs<;>nlinarith
+  split_ifs<;>nlinarith only[]
  have hdf_b:(df == 0)=false:=beq_false_of_ne hdf
  have hdg_b:(dg == 0)=false:=beq_false_of_ne hdg
  simp only[hdf_b,hdg_b,Bool.false_eq_true, ↓reduceIte]
@@ -3317,7 +3277,7 @@ theorem uAWo (df mf dg:ℕ) {mg1 mg2:ℕ} (h:mg1 ≤ mg2) :
       rw[Nat.succ_eq_add_one,hsub,mul_add,mul_one,mul_add,mul_one]; omega
      ·have h0:dg-m=0:=by omega
       have h0':dg-(m+1)=0:=by omega
-      rw[Nat.succ_eq_add_one,h0,h0',mul_zero,add_zero,add_zero]; nlinarith
+      rw[Nat.succ_eq_add_one,h0,h0',mul_zero,add_zero,add_zero]; nlinarith only[hle]
   have:=hstep mg1 mg2 h; omega
 lemma uAvN {α:Type*} (f g:α → ℕ) (l:List α)
   (hfg:∀ x∈l,f x≤g x) (a b:ℕ) (hab:a≤b) :

@@ -396,8 +396,6 @@ private abbrev JFB:=(WD 136 (mCq 0xdc0f6f915473459ef80686afa680470a7030ce0a3f980
 private abbrev JFC:=(WD 34 JBY (WD 34 JBZ (jI 3905049 0xba15e0716dd7eb0da04fdf838a168815d60c8c8406e54e05d55abe1403c4b6093fade8dac0ade8dac497d44bc4ade8dac38da04fdedc91c600ea8ea2a4ee2ed027ec1fe1b87c189ba4f3e2952fab7e1bac1918d67f9458e93ef03a26d9f36813f7d79458e93c915808c5fa)))
 set_option maxRecDepth 19000
 private def bKH:=tree85 WD (fun i=>[JA,JB,JC,JV,JW,JX,JY,JZ,JF,JH,JJ,JL,JM,JN,JP,JQ,JR,Ja,Jb,Jc,Jd,Je,Jf,Jh,Ji,Jj,Jk,Jl,Jm,Jn,Jo,Jp,Jq,Jr,Js,Jt,J0,J1,J2,J3,J4,JE,J5,J6,J7,J8,J9,JAA,JAE,JAI,JAJ,JAK,JAL,JAM,JAN,JAO,JAP,JAR,JAQ,JAS,JAT,JAU,JAV,JAW,JAX,JAY,JAa,JAZ,JAb,JAc,JAd,JAe,JAf,JAg,JAi,JAj,JAl,JAm,JAn,JAo,JAq,JAr,JAs,JAt,JAv,JAw,JAx,JAy,JAz,JA0,JA1,JA2,JA3,JA4,JA5,JA6,JA7,JAp,JAu,JA8,JA9,JBA,JBB,JBC,JBD,JBE,JBF,JBG,JBH,JAG,JBI,JBJ,JBL,JBM,JAH,JBN,JBP,JD,JBQ,JBR,JBS,JBT,JBU,JBX,JBY,JBZ,JBa,JBb,JBc,JBd,JBe,JBf,JAh,JBg,JBh,JBi,JBj,JBk,JBl,JBm,JBn,JBo,JBp,JBq,JBs,JBt,JBr,JBu,JI,JBv,JBw,JBx,JBy,JBz,JB0,JB1,JB2,JB3,JB4,JB5,JAB,JAC,JB6,JB7,JB8,JB9,JAF,JCA,JCB,JBV,JCC,JCD,JCE,JCF,JCG,JCH,JBO,JCI,JCJ,JBW,JCK,JCL,JCM,JCN,JCO,JCP,JCR,JCS,JCT,JCU,JCV,JCX,JCW,JCZ,JCa,JCb,JCc,JCd,JCe,Jv,JCf,JCh,JCi,JCj,JCk,JCl,JCm,JCn,JCo,JCp,JCq,JCr,JCs,JCt,JCu,JCv,JCw,JCY,JCx,JCy,JC0,JC1,JC2,JC3,JC4,JC5,JC6,JC7,JDB,JDC,JDD,JDE,JDF,JDG,JDH,JDI,JDJ,JDK,JDL,JCg,JDM,JDN,JDO,JDP,JDQ,JDS,JDT,JDU,JDY,JDZ,JDa,JDb,JDc,Jy,JDd,JDe,JDf,JDg,JBK,JDR,JDh,JDi,JDj,JDk,JDl,JDr,JDV,JDs,JDt,JDu,JDv,JDw,JDq,JDn,JDo,JDm,JDx,JDy,JDz,Ju,JD0,JD1,JD2,JD4,JD5,JD6,JD7,JD8,JD9,JEA,JEB,JED,JEE,JEF,JDp,JEC,JEG,JEH,JEI,JEJ,JEK,JEL,JEP,JEQ,JER,JES,JEY,JEZ,JET,JEa,JEh,JEi,JEj,JEk,JEl,JEm,JEn,JEo,JEr,JEs,JEt,JEu,Jg,JEv,JEM,JEN,JEO,JEw,JEx,JEy,JEz,JE0,JE1,JE2,JE3,JE4,JE5,JE6,JE7,JE8,JE9,JFA,JFB,JFC].getD i JA) (fun i=>[((fun t=>jI (t%268435456) (t >>> 28))),(mBd),(mDN),(mDC),(mCu),(mCv),(mBJ),(mCs),(mCw),(mBM),(mDI),(mC1),(mBI),(mAO),(mC8),(mCt),(mCj),(mBN),(mM),(WS 13 6),(mAk),(mAy),(mBG),(mCU),(mBE),(mCq),(mAP),(mDD),(mA),(mL),(mAm),(mCG),(mAX),(mCA),(mBa),(mBF),(mAW),(mAe),(mAn),(mAB),(mDK),(WS 13 4),(mA0),(mBS),(mA1),(mBZ),(mDA),(mC4),(mC3),(mDG),(mAf),(mCo),(mCd),(mDL),(mDE),(mCp),(mCe),(mBc),(mDM),(mBU),(mAE),(mAK),(mC9),(mAd),(mBQ),(mBX),(mCg),(mBC),(mCi),(mCf),(mAb),(mAl),(mC7),(mBW),(mAg),(mAp),(mBe),(mK),(mB7),(mAJ),(mDH),(mCr),(mCy),(mCW),(mBT),(mCS),(mQ),(mDB),(mAi),(mDJ),(mBK),(mCh),(mCk),(mAh),(WS 14 6),(mCc)].getD i ((fun t=>jI (t%268435456) (t >>> 28)))) ((fun t=>jI (t%268435456) (t >>> 28))) 8 9 7
-private theorem _c1_db38 (c1 c2 x : ℤ) (h : c1 + 1 = c2) : 0 ≤ c1 - x ∨ 0 ≤ x - c2 := by omega
-
 set_option maxHeartbeats 280000000 in
 private theorem uDxi {k l s a d o z i b yy R H T v g e m π₀ xr yr uu zz y g₁ zd P rA rB rC mc Pay deepRem Sec:ℤ}
  (M:0 ≤  i)
@@ -608,6 +606,8 @@ private theorem uDxi {k l s a d o z i b yy R H T v g e m π₀ xr yr uu zz y g�
 
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w fee:ℤ}
 set_option maxHeartbeats 21000000 in
+private theorem _c1_db38 (c1 c2 x : ℤ) (h : c1 + 1 = c2) : 0 ≤ c1 - x ∨ 0 ≤ x - c2 := by omega
+
 theorem uDB3 (r:Cell .nr o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .nr k l s a d o i b yy P R H T v)
  (red72:g₁=0∨zd=0) (sec72:(g₁-zd)%2=0 ∧ g₁%2=0)
  (rootLoc:(R-T)%32=0)

@@ -1,16 +1,6 @@
-import ProximityPrize.SubmissionBinaryLower.ExtraTilted73Part3
-import ProximityPrize.SubmissionBinaryLower.ExtraTilted73Part2
-import ProximityPrize.SubmissionBinaryLower.ExtraTilted73Part1
-import ProximityPrize.SubmissionBinaryLower.ExtraTilted73Part0
-import ProximityPrize.SubmissionBinaryLower.ExtraTilted72Part2
-import ProximityPrize.SubmissionBinaryLower.ExtraTilted72Part1
-import ProximityPrize.SubmissionBinaryLower.ExtraTilted72Part0
-import ProximityPrize.SubmissionBinaryLower.ExtraTilted71Part2
-import ProximityPrize.SubmissionBinaryLower.ExtraTilted71Part1
+import ProximityPrize.SubmissionBinaryLower.TotalDegreeColumns6407
 import ProximityPrize.SubmissionBinaryLower.ExtraTilted71Part0
 import ProximityPrize.SubmissionBinaryLower.TiltedRows69Part0
-import ProximityPrize.SubmissionBinaryLower.TiltedRows69Part1
-import ProximityPrize.SubmissionBinaryLower.TiltedRows69Part2
 set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.uje
@@ -36,11 +26,103 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 24000
+
+namespace win76
+def cost76 (k:ℕ):ℕ:=
+ uun (mult 16 7 12 k) 19-uun (mult 16 7 12 k-k) 17
+theorem cost76_eq (k:ℕ):
+  cost76 k=rankKerD (mult 16 7 12 k) 19-rankKerD (mult 16 7 12 k-k) 17:=by
+ simp only[cost76,u8M]
+theorem bound76 (k:ℕ):cost76 k≤15230:=by
+ by_cases h:k<16
+ ·have b:(List.range 16).all (fun i=> decide (cost76 i≤15230))=true:=by decide +kernel
+  exact of_decide_eq_true (List.all_eq_true.mp b k (List.mem_range.mpr h))
+ ·have e:mult 16 7 12 k=9:=by unfold mult;rw[if_neg (by decide),Nat.min_eq_right (by omega)]
+  unfold cost76
+  rw[e,show 9-k=0 by omega]
+  decide +kernel
+private theorem fee76 (k T H:ℕ) (ht:H≤T) (hh:H≤197):
+  localSize (mult 16 7 12 k) 19 1 T-localSize (mult 16 7 12 k-k) 17 1 (T-H) ≤
+   (cost76 k:ℤ)*(T+1)+(rankKerD 93 17:ℤ)*((197+19+2*93:ℕ):ℤ):=by
+ let μ:=mult 16 7 12 k
+ let a:=rankKerD (μ-k) 17
+ have μmax:μ≤93:=mult_le 16 7 12 k (by decide)
+ have hA:a≤rankKerD 93 17:=
+  u04 17 ((Nat.sub_le μ k).trans μmax)
+ have L:=local_cost (μ-k) 17
+ have LL:localMoment (μ-k) 17+a*H≤rankKerD 93 17*(197+19+2*93):=by
+  have h₁:17+2*(μ-k)+H≤197+19+2*93:=by omega
+  have h₂:=Nat.mul_le_mul hA h₁
+  rw[Nat.mul_add] at h₂
+  exact (Nat.add_le_add_right L _).trans h₂
+ have rf:(cost76 k:ℤ)=(rankKerD μ 19:ℤ)-a:=by
+  rw[cost76_eq]
+  exact Nat.cast_sub ((u04 17 (Nat.sub_le μ k)).trans (uAHZ μ (by decide)))
+ have LC:(localMoment (μ-k) 17:ℤ)+a*H≤(rankKerD 93 17:ℤ)*((197+19+2*93:ℕ):ℤ):=by
+  exact_mod_cast LL
+ have nn:(0:ℤ)≤localMoment μ 19:=Int.natCast_nonneg _
+ change localSize μ 19 1 T-localSize (μ-k) 17 1 (T-H)≤_
+ unfold localSize
+ rw[rf,Nat.cast_sub ht]
+ dsimp only[a] at LC ⊢
+ simp only[Nat.cast_one,one_mul]
+ nlinarith only[LC,nn]
+
+theorem cover76 {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
+  (lo:(518:ℚ)/100≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤526/100)
+  (S:Finset K) (P:K→K[X]) (Az:K→Finset I)
+  (deg: ∀ z∈S,(P z).natDegree≤wY) (many: ∀ z∈S,A≤(Az z).card)
+  (matchP: ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z*u₁ i)
+  (onF: ∀ z∈S,evalContact (ubu f.F z) (P z)=0)
+  (nonzero: ∀ z∈S,triEval (f.F.coeff 1) z (P z)≠0) (bad: ∀ z∈S,ufs u₀ u₁ (Az z)):
+  (S.card:ℚ)≤5000000000000000000:=by
+
+ have wf:f.WF≤5515505:=by norm_num[wY] at hi;exact_mod_cast (show (f.WF:ℚ)≤5515505 by linarith)
+ have wl:5431618≤f.WF:=by norm_num[wY] at lo;exact_mod_cast (show (5431618:ℚ)≤f.WF by linarith)
+ let H:=mixed 1 f.F
+ have ht:H≤350000000:=seed.trans (by decide)
+ have n:Fintype.card I=N:=by rw[BinaryIRSProfile.card_index];rfl
+ have budget:
+   (∑ i,(localSize (mult 16 7 12 (f.k i)) 19 1 350000000 -
+    localSize (mult 16 7 12 (f.k i)-f.k i) 17 1 (350000000-H))) <
+   sourceSize wY 233082262 19 1 350000000-sourceSize wY (233082262-f.WF) 17 1 (350000000-H):=by
+  have each:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=>
+   (fee76 (f.k i) 350000000 H ht seed).trans
+    (add_le_add_left (mul_le_mul_of_nonneg_right (Int.ofNat_le.mpr (bound76 (f.k i))) (by positivity)) _))
+  simp only[Finset.sum_const,Finset.card_univ,n,nsmul_eq_mul] at each
+  apply lt_of_le_of_lt each
+  have v:udw wY (233082262-f.WF) 17≤udw wY (233082262-5431618) 17:=
+   u9M.uACd wY 17 (by decide) (Nat.sub_le_sub_left wl _)
+  have cm:(0:ℤ)≤gMoment wY (233082262-f.WF) 17:=by positivity
+  have cf:((udw wY (233082262-f.WF) 17:ℤ)*((350000000-H:ℕ)+1)≤
+    (udw wY (233082262-5431618) 17:ℤ)*(350000000+1)):=by
+   exact_mod_cast Nat.mul_le_mul v (Nat.add_le_add_right (Nat.sub_le 350000000 H) 1)
+  have gm:(gMoment wY 233082262 19:ℤ)≤(udw wY 233082262 19:ℤ)*↑(233082262/(wY-1)):=by
+   exact_mod_cast uAUF _ _
+  have cert:(N:ℤ)*(15230*((350000000:ℤ)+1)+(rankKerD 93 17:ℤ)*((197+19+2*93:ℕ):ℤ))<
+    (udw wY 233082262 19:ℤ)*(350000000+1)-(udw wY 233082262 19:ℤ)*↑(233082262/(wY-1))-
+    (udw wY (233082262-5431618) 17:ℤ)*(350000000+1):=by
+   rw[ubt.fmE_eq,ubt.fmE_eq,ubt.fmR_eq]
+   decide +kernel
+  unfold sourceSize
+  simp only[Nat.cast_one,one_mul,Nat.cast_ofNat]
+  linarith only[cert,cm,cf,gm]
+ obtain ⟨R,ne,rb,cap,zero⟩:=ukM.uBEr f 16 19 7 12 233082262 350000000 5515505
+   (by decide) (by decide) wf (by decide) seed ht
+   (by apply le_trans _ (Nat.succ_le_succ (Nat.sub_le_sub_left seed _));decide)
+   (by omega) budget (by decide)
+ refine le_trans (urM.un4 u₀ u₁ 1 le_rfl R _ _ ne rb cap S P Az deg
+  (fun z hz=> zero z _ _ (deg z hz) (many z hz) (matchP z hz) (onF z hz) (nonzero z hz))
+  many (fun z hz i hi=> by simpa only [pow_one] using matchP z hz i hi) bad) ?_
+ decide +kernel
+end win76
+
 def Recovery {E:Type*} [Fintype E] (WF:ℕ) (k:E→ℕ) (fits:Finset E):Prop:=
  (∃ (d2 dg d1 ds mode:ℕ) (l u:ℚ),Covers d2 dg d1 ds mode l u ∧
   ∃ r:E→ℕ,∃ g:ℚ,l≤(WF:ℚ)/wY∧(WF:ℚ)/wY≤u ∧
   (dg:ℚ)≤g∧g≤top d2 dg d1 ((WF:ℚ)/wY)∧Profile d2 dg d1 ds mode k r fits ((WF:ℚ)/wY) g) ∨
- ((1138:ℚ)/500≤(WF:ℚ)/wY∧(WF:ℚ)/wY≤29/10∧T2Profile k fits ((WF:ℚ)/wY))
+ ((518:ℚ)/100≤(WF:ℚ)/wY∧(WF:ℚ)/wY≤526/100) ∨
+ ((1136:ℚ)/500≤(WF:ℚ)/wY∧(WF:ℚ)/wY≤29/10∧T2Profile k fits ((WF:ℚ)/wY))
 theorem uDhZ {E:Type*} [Fintype E] (c:T2Cert) (W_F d1 d2:ℕ)
   (k:E→ℕ) (Az:Finset E)
   (recover:uAXe c=true)
@@ -52,13 +134,17 @@ theorem uDhZ {E:Type*} [Fintype E] (c:T2Cert) (W_F d1 d2:ℕ)
   (hlc1_sum:(∑ i:E,((2*k i-1-c.d1:ℕ):ℚ)) ≤
     ((W_F:ℚ)/(wY:ℚ)-1-(c.d1:ℚ))*(wY:ℚ)+1):
   Recovery W_F k Az:=by
- simp only[uAXe,Bool.and_eq_true,beq_iff_eq] at recover
+ simp only[uAXe,Bool.or_eq_true_iff,window76,Bool.and_eq_true,beq_iff_eq] at recover
+ rcases recover with ⟨⟨⟨a,b⟩,d⟩,e⟩|recover
+ ·refine Or.inr (Or.inl ⟨?_,?_⟩)
+  ·simpa only [a,b,Nat.cast_ofNat] using hc_lo
+  ·simpa only [d,e,Nat.cast_ofNat] using hc_hi
  have e1:c.d1=1:=by clear * - recover;tauto
- have loN:c.cLoNum=1138:=by clear * - recover;tauto
+ have loN:c.cLoNum=1136:=by clear * - recover;tauto
  have loD:c.cLoDen=500:=by clear * - recover;tauto
  have hiN:c.cHiNum=29:=by clear * - recover;tauto
  have hiD:c.cHiDen=10:=by clear * - recover;tauto
- refine Or.inr ⟨?_, ?_,⟨hAz,hf1_sum, ?_⟩⟩
+ refine Or.inr (Or.inr ⟨?_, ?_,⟨hAz,hf1_sum, ?_⟩⟩)
  ·simpa only [loN,loD,Nat.cast_ofNat] using hc_lo
  ·simpa only [hiN,hiD,Nat.cast_ofNat] using hc_hi
  ·rw[e1] at hlc1_sum
@@ -88,6 +174,12 @@ theorem uDGk {E:Type*} [Fintype E] (c:T3Cert) (W_F d2 dg d1:ℕ)
     ((c.dg:ℚ)*((W_F:ℚ)/(wY:ℚ)-(dStarEff:ℚ))+(dStarEff:ℚ)*cgVal)*(wY:ℚ)):
   Recovery W_F k Az:=by
  simp only[recoveryRow,Bool.or_eq_true_iff] at recover
+ rcases recover with wi|recover
+ ·simp only[win3,Bool.and_eq_true,beq_iff_eq] at wi
+  rcases wi with ⟨⟨⟨a,b⟩,d⟩,e⟩
+  refine Or.inr (Or.inl ⟨?_,?_⟩)
+  ·simpa only [a,b,Nat.cast_ofNat] using hc_lo
+  ·simpa only [d,e,Nat.cast_ofNat] using hc_hi
  rcases recover with tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag
  ·simp only[uBDk,Bool.and_eq_true,beq_iff_eq] at tag
   have e2:c.d2=6:=by clear * - tag;tauto
@@ -926,8 +1018,8 @@ theorem uDGk {E:Type*} [Fintype E] (c:T3Cert) (W_F d2 dg d1:ℕ)
   have mode:c.mode=0:=by clear * - tag;tauto
   have loN:c.cLoNum=403:=by clear * - tag;tauto
   have loD:c.cLoDen=50:=by clear * - tag;tauto
-  have hiN:c.cHiNum=81:=by clear * - tag;tauto
-  have hiD:c.cHiDen=10:=by clear * - tag;tauto
+  have hiN:c.cHiNum=811:=by clear * - tag;tauto
+  have hiD:c.cHiDen=100:=by clear * - tag;tauto
   refine Or.inl ⟨_,_,_,_,_,_,_,uBim,rr,cgVal,?_,?_,?_,?_,?_⟩
   ·simpa only [loN,loD,Nat.cast_ofNat] using hc_lo
   ·simpa only [hiN,hiD,Nat.cast_ofNat] using hc_hi
@@ -1559,22 +1651,22 @@ theorem u4h (v : Window) (ok : Checks v) {u₀ u₁:I→K} (f:Model u₀ u₁) (
  exact urM.un4 u₀ u₁ 1 le_rfl R _ _ ne rb cap S P Az deg
   (fun z hz=> zero z _ _ (deg z hz) (many z hz) (matchP z hz) (onF z hz) (nonzero z hz))
   many (fun z hz i hi=> by simpa only [pow_one] using matchP z hz i hi) bad
-def uAhS : Window := ⟨1138/500,2377/1000,124158632,1020857250,2492463,16071794759/1348762478837760⟩
+def uAhS : Window := ⟨1136/500,237/100,124173692,1020666581,2485123,401825967875/33712764146417664⟩
 private theorem ok0 : Checks uAhS := by
   constructor <;> decide +kernel
-def uAhT : Window := ⟨2377/1000,62/25,123834623,1016594795,2600466,5560159469/465441400553472⟩
+def uAhT : Window := ⟨237/100,2471/1000,123855974,1016404921,2591029,401169880205/33572000902938624⟩
 private theorem ok1 : Checks uAhT := by
   constructor <;> decide +kernel
-def uAhU : Window := ⟨62/25,1293/500,123501176,1016594795,2711615,5591558300003/470095814559006720⟩
+def uAhU : Window := ⟨2471/1000,103/40,123528818,1016404921,2700081,11184686762353/940016025282281472⟩
 private theorem ok2 : Checks uAhU := by
   constructor <;> decide +kernel
-def uAhV : Window := ⟨1293/500,337/125,123155144,1016594795,2826959,5581730385647/470095814559006720⟩
+def uAhV : Window := ⟨103/40,1341/500,123192224,1016404921,2812279,5582783522537/470008012641140736⟩
 private theorem ok3 : Checks uAhV := by
   constructor <;> decide +kernel
-def uAhW : Window := ⟨337/125,2807/1000,122805968,1016594795,2943351,5571813176189/470095814559006720⟩
+def uAhW : Window := ⟨1341/500,2791/1000,122849342,1016404921,2926573,11146090147387/940016025282281472⟩
 private theorem ok4 : Checks uAhW := by
   constructor <;> decide +kernel
-def uAhX : Window := ⟨2807/1000,29/10,122513417,1016594795,3040868,154143315093/13058217071083520⟩
+def uAhX : Window := ⟨2791/1000,29/10,122506457,1016404921,3040868,154137915873/13055778128920576⟩
 private theorem ok5 : Checks uAhX := by
   constructor <;> decide +kernel
 end uhs
@@ -1586,7 +1678,7 @@ theorem usY:
   ul5≤99950∧ukn<2^192 :=
  ⟨uhs.ok0.price,uhs.ok0.degree,uhs.ok0.height⟩
 theorem uqv {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
-  (S:Finset I) (lo:(1138:ℚ)/500≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤2377/1000)
+  (S:Finset I) (lo:(1136:ℚ)/500≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤237/100)
   (geom:T2Profile f.k S ((f.WF:ℚ)/wY)):
   ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤ul5 ∧
    (∀ j a,((R.coeff j).coeff a).natDegree≤ukn) ∧
@@ -1604,7 +1696,7 @@ theorem usY:
   ul5≤99950∧ukn<2^192 :=
  ⟨uhs.ok1.price,uhs.ok1.degree,uhs.ok1.height⟩
 theorem uqv {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
-  (S:Finset I) (lo:(2377:ℚ)/1000≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤62/25)
+  (S:Finset I) (lo:(237:ℚ)/100≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤2471/1000)
   (geom:T2Profile f.k S ((f.WF:ℚ)/wY)):
   ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤ul5 ∧
    (∀ j a,((R.coeff j).coeff a).natDegree≤ukn) ∧
@@ -1622,7 +1714,7 @@ theorem usY:
   ul5≤99950∧ukn<2^192 :=
  ⟨uhs.ok2.price,uhs.ok2.degree,uhs.ok2.height⟩
 theorem uqv {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
-  (S:Finset I) (lo:(62:ℚ)/25≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤1293/500)
+  (S:Finset I) (lo:(2471:ℚ)/1000≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤103/40)
   (geom:T2Profile f.k S ((f.WF:ℚ)/wY)):
   ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤ul5 ∧
    (∀ j a,((R.coeff j).coeff a).natDegree≤ukn) ∧
@@ -1640,7 +1732,7 @@ theorem usY:
   ul5≤99950∧ukn<2^192 :=
  ⟨uhs.ok3.price,uhs.ok3.degree,uhs.ok3.height⟩
 theorem uqv {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
-  (S:Finset I) (lo:(1293:ℚ)/500≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤337/125)
+  (S:Finset I) (lo:(103:ℚ)/40≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤1341/500)
   (geom:T2Profile f.k S ((f.WF:ℚ)/wY)):
   ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤ul5 ∧
    (∀ j a,((R.coeff j).coeff a).natDegree≤ukn) ∧
@@ -1658,7 +1750,7 @@ theorem usY:
   ul5≤99950∧ukn<2^192 :=
  ⟨uhs.ok4.price,uhs.ok4.degree,uhs.ok4.height⟩
 theorem uqv {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
-  (S:Finset I) (lo:(337:ℚ)/125≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤2807/1000)
+  (S:Finset I) (lo:(1341:ℚ)/500≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤2791/1000)
   (geom:T2Profile f.k S ((f.WF:ℚ)/wY)):
   ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤ul5 ∧
    (∀ j a,((R.coeff j).coeff a).natDegree≤ukn) ∧
@@ -1676,7 +1768,7 @@ theorem usY:
   ul5≤99950∧ukn<2^192 :=
  ⟨uhs.ok5.price,uhs.ok5.degree,uhs.ok5.height⟩
 theorem uqv {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
-  (S:Finset I) (lo:(2807:ℚ)/1000≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤29/10)
+  (S:Finset I) (lo:(2791:ℚ)/1000≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤29/10)
   (geom:T2Profile f.k S ((f.WF:ℚ)/wY)):
   ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤ul5 ∧
    (∀ j a,((R.coeff j).coeff a).natDegree≤ukn) ∧
@@ -1687,7 +1779,7 @@ theorem uqv {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
  exact uhs.uqv _ uhs.ok5 f seed S lo hi geom
 end uART
 theorem u4h {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
-  (fits:Finset I) (lo:(1138:ℚ)/500≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤29/10)
+  (fits:Finset I) (lo:(1136:ℚ)/500≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤29/10)
   (geom:T2Profile f.k fits ((f.WF:ℚ)/wY))
   (S:Finset K) (P:K→K[X]) (Az:K→Finset I)
   (deg: ∀ z∈S,(P z).natDegree≤wY) (many: ∀ z∈S,A≤(Az z).card)
@@ -1695,14 +1787,14 @@ theorem u4h {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
   (onF: ∀ z∈S,evalContact (ubu f.F z) (P z)=0)
   (nonzero: ∀ z∈S,triEval (f.F.coeff 1) z (P z)≠0) (bad: ∀ z∈S,ufs u₀ u₁ (Az z)):
   (S.card:ℚ)≤5000000000000000000:=by
- rcases le_total ((f.WF:ℚ)/wY) (2377/1000) with cut0 | cut0
+ rcases le_total ((f.WF:ℚ)/wY) (237/100) with cut0 | cut0
  ·exact uhs.u4h _ uhs.ok0 f seed fits lo cut0 geom S P Az deg many matchP onF nonzero bad
- rcases le_total ((f.WF:ℚ)/wY) (62/25) with cut1 | cut1
+ rcases le_total ((f.WF:ℚ)/wY) (2471/1000) with cut1 | cut1
  ·exact uhs.u4h _ uhs.ok1 f seed fits cut0 cut1 geom S P Az deg many matchP onF nonzero bad
- rcases le_total ((f.WF:ℚ)/wY) (1293/500) with cut2 | cut2
+ rcases le_total ((f.WF:ℚ)/wY) (103/40) with cut2 | cut2
  ·exact uhs.u4h _ uhs.ok2 f seed fits cut1 cut2 geom S P Az deg many matchP onF nonzero bad
- rcases le_total ((f.WF:ℚ)/wY) (337/125) with cut3 | cut3
+ rcases le_total ((f.WF:ℚ)/wY) (1341/500) with cut3 | cut3
  ·exact uhs.u4h _ uhs.ok3 f seed fits cut2 cut3 geom S P Az deg many matchP onF nonzero bad
- rcases le_total ((f.WF:ℚ)/wY) (2807/1000) with cut4 | cut4
+ rcases le_total ((f.WF:ℚ)/wY) (2791/1000) with cut4 | cut4
  ·exact uhs.u4h _ uhs.ok4 f seed fits cut3 cut4 geom S P Az deg many matchP onF nonzero bad
  exact uhs.u4h _ uhs.ok5 f seed fits cut4 hi geom S P Az deg many matchP onF nonzero bad

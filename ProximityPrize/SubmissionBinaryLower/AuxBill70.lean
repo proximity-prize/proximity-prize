@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.SpGlobalF73
 import ProximityPrize.SubmissionBinaryLower.AuxPrices70
 import ProximityPrize.SubmissionBinaryLower.AuxCaps70
 import ProximityPrize.SubmissionBinaryLower.EDApplyFast47
@@ -11,7 +12,49 @@ set_option maxHeartbeats 1400000
 set_option maxRecDepth 6600
 open FifthJet
 def uAZX:Line53:=⟨7115904,3557952,-3368640,1495120,1288880,-2784000,-463920,0,145859,0,0,412480,-1092444,571187,111186,103096,28201⟩
-def uAZY:Line53:=⟨9970174080,5070816000,-4801029120,1717171776,2250619456,-2949108480,-133361920,0,957281409,1931812672,0,1058628768,-2264189724,547017948,155783970,0,136754487⟩
+def uAZY:Line53:=⟨1484949120,774731456,-733509312,261316896,344888736,-606205632,-20892960,0,147444129,469936704,0,161997888,-345570684,84253788,23202330,0,21063447⟩
+def tiny76:Line53:=⟨11042778240,9240748160,-8749038912,3007137696,4223508000,-4374519456,-304092576,0,1884740445,6486560800,0,1959707712,-4084132236,1076994540,213287154,0,269248635⟩
+def back76:Line53:=⟨325755738880,235527952000,-242941477504,79245342480,120315074000,-121470738752,-10267432880,0,56323390725,158153285792,6356124160,55023820560,-111430137180,32184794700,3718938270,0,8046198675⟩
+def fit76:Line53:=⟨144064,50304,-212352,53088,53088,-68928,-15840,0,21777,124800,0,18624,-46908,12444,2394,0,3111⟩
+def AuxNear76 (db dt back δ degR zDen degK degU degY nLow nOne nThree:ℚ):Prop:=
+ 4*zDen+32≤degY ∧ degY≤4500 ∧
+ 0≤11042778240*(nLow-nOne)+9240748160*nOne-8749038912*nThree+3007137696*(degK/2-2*db-dt)+4223508000*(degU-db-dt-δ)-4374519456*degY
+   -304092576*(524288+zDen-degR+db-δ)+1884740445*(zDen+degY/4)-4084132236*(524288+zDen)+1076994540*zDen
+   +213287154*(-16)+269248635*(6*zDen+3*degY/2)+6486560800*degY+1959707712*(2*δ)+0*back ∧
+ 0≤144064*(nLow-nOne)+50304*nOne-212352*nThree+53088*(degK/2-2*db-dt)+53088*(degU-db-dt-δ)-68928*degY
+   -15840*(524288+zDen-degR+db-δ)+21777*(zDen+degY/4)-46908*(524288+zDen)+12444*zDen
+   +2394*(-16)+3111*(6*zDen+3*degY/2)+124800*degY+18624*(2*δ)+0*back ∧
+ 0≤325755738880*(nLow-nOne)+235527952000*nOne-242941477504*nThree+79245342480*(degK/2-2*db-dt)+120315074000*(degU-db-dt-δ)-121470738752*degY
+   -10267432880*(524288+zDen-degR+db-δ)+56323390725*(zDen+degY/4)-111430137180*(524288+zDen)+32184794700*zDen
+   +3718938270*(-16)+8046198675*(6*zDen+3*degY/2)+158153285792*degY+55023820560*(2*δ)+6356124160*back
+theorem nearBill76 {db dt δ R z K U y low b v a j c x S k i p L back:ℤ}
+ (cc:4*c≤4*z+y) (hk:2*k=K) (hi:i≤low) (hl:L≤ -16)
+ (fee:2*S≤3*(4*z+y)) (hj:j≤y) (b0:4*z+32≤y) (sm:y≤4500) (bp:p≤back)
+ (sumT:0≤tiny76.val (k-2*db-dt) (U-db-dt-δ) y (524288+z-R+db-δ) (a-tiny76.offset*dt) (524288+z)
+    c b v i p (2*δ) z L x S j) (sumF:0≤fit76.val (k-2*db-dt) (U-db-dt-δ) y (524288+z-R+db-δ) (a-fit76.offset*dt) (524288+z)
+    c b v i p (2*δ) z L x S j) (sumN:0≤back76.val (k-2*db-dt) (U-db-dt-δ) y (524288+z-R+db-δ) (a-back76.offset*dt) (524288+z)
+    c b v i p (2*δ) z L x S j):
+ AuxNear76 db dt back δ R z K U y low b v:=by
+ norm_num[tiny76,fit76,back76,Line53.val,Line53.offset] at sumT sumF sumN
+ have rat (x y:ℤ) (h:x≤y): (x:ℚ)≤y:=by exact_mod_cast h
+ replace cc:=rat _ _ cc
+ replace hi:=rat _ _ hi
+ replace hl:=rat _ _ hl
+ replace fee:=rat _ _ fee
+ replace hj:=rat _ _ hj
+ replace bp:=rat _ _ bp
+ replace sumT:=rat _ _ sumT
+ replace sumF:=rat _ _ sumF
+ replace sumN:=rat _ _ sumN
+ replace hk:=congrArg (Int.cast (R:=ℚ)) hk
+ push_cast at *
+ refine ⟨by exact_mod_cast b0,by exact_mod_cast sm,?_,?_,?_⟩
+ ·linarith only[cc,hk,hi,hl,fee,hj,sumT]
+ ·linarith only[cc,hk,hi,hl,fee,hj,sumF]
+ ·linarith only[cc,hk,hi,hl,fee,hj,bp,sumN]
+def shift76 (x:ℕ→ℚ) (z db dt back δ:ℚ) (boost:ℚ:=0):Prop:=
+ ucl.uAZH x z db dt back δ boost ∨ AuxNear76 db dt back δ (x 14) ((x 18-x 19)/2) (x 10)
+  (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6)
 theorem uApW {m b ν y z:ℤ} (hr:Trial.Local .aux m b ν y)
  (mr:2≤m→0<ν→2*ν-2≤y) (nr:m=1→b=0→3≤ν→4≤y):
  Info solo70 m b ν y z:=by
@@ -22,13 +65,15 @@ theorem uDbP {db dt δ R z K U y low b v a j c x S k i p L:ℤ}
  (cc:4*c≤4*z+y) (xx:4*x≤8*z+y)
  (hk:2*k=K) (hi:i≤low) (hl:L≤ -16) (db0:0≤db) (dt0:0≤dt) (del:0≤δ)
  (fee:2*S≤3*(4*z+y))
- (hj:j≤y) (band:32255≤y ∨ 320*j≤2097152+133*y) (pair:17248≤y ∨ y≤4500 ∨ 512*j≤262144+281*y)
+ (hj:j≤y) (band:32255≤y ∨ 320*j≤2097152+133*y) (pair:17248≤y ∨ y≤2000 ∨ 100*j≤51200+53*y)
  (sumHigh:0≤uAZX.val (k-2*db-dt) (U-db-dt-δ) y (524288+z-R+db-δ) (a-uAZX.offset*dt) (524288+z)
     c b v i p (2*δ) z L x S j)
  (sumJ:0≤uAZY.val (k-2*db-dt) (U-db-dt-δ) y (524288+z-R+db-δ) (a-uAZY.offset*dt) (524288+z)
+    c b v i p (2*δ) z L x S j)
+ (sumT:0≤tiny76.val (k-2*db-dt) (U-db-dt-δ) y (524288+z-R+db-δ) (a-tiny76.offset*dt) (524288+z)
     c b v i p (2*δ) z L x S j):
  u7d R z K U y low b v:=by
- norm_num[uAZX,uAZY,Line53.val,Line53.offset] at sumHigh sumJ
+ norm_num[uAZX,uAZY,tiny76,Line53.val,Line53.offset] at sumHigh sumJ sumT
  unfold u7d
  have rat (x y:ℤ) (h:x≤y): (x:ℚ)≤y:=by exact_mod_cast h
  replace cc:=rat _ _ cc
@@ -41,16 +86,18 @@ theorem uDbP {db dt δ R z K U y low b v a j c x S k i p L:ℤ}
  replace fee:=rat _ _ fee
  replace sumHigh:=rat _ _ sumHigh
  replace sumJ:=rat _ _ sumJ
+ replace sumT:=rat _ _ sumT
  replace hj:=rat _ _ hj
  replace hk:=congrArg (Int.cast (R:=ℚ)) hk
  push_cast at *
  rcases band with high|cap
  ·refine Or.inl ⟨by exact_mod_cast high,?_⟩
   linarith only[cc,xx,hk,hi,hl,db0,dt0,del,fee,sumHigh]
- ·have band74:(17248:ℚ)≤y ∨ (y:ℚ)≤4500 ∨ 512*(j:ℚ)≤262144+281*(y:ℚ):=by
+ ·have band74:(17248:ℚ)≤y ∨ (y:ℚ)≤2000 ∨ 100*(j:ℚ)≤51200+53*(y:ℚ):=by
    exact_mod_cast pair
-  refine Or.inr ⟨(j:ℚ),hj,by exact_mod_cast cap,band74,?_⟩
-  linarith only[cc,xx,hk,hi,hl,db0,dt0,del,fee,sumJ]
+  refine Or.inr ⟨(j:ℚ),hj,by exact_mod_cast cap,band74,?_,?_⟩
+  ·linarith only[cc,xx,hk,hi,hl,db0,dt0,del,fee,sumJ]
+  ·linarith only[cc,xx,hk,hi,hl,db0,dt0,del,fee,sumT]
 end ProximityPrize.SubmissionBinaryLower.ube.ubf
 end ProofsAuxBill70
 

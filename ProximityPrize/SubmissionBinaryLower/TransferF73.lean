@@ -76,11 +76,11 @@ theorem Frame.uBPV {S:Source K} {p:K[X]}
  let Q:=∏ a∈R,(Polynomial.X-C a)
  have qn:Q≠0:=Finset.prod_ne_zero_iff.mpr fun i _=>X_sub_C_ne_zero _
  have qd:Q.natDegree=R.card:=natDegree_finsetProd_X_sub_C_eq_card R (fun a=>a)
- refine ⟨1,by decide,Q,qn,by clear * - qd;omega,?_⟩
+ refine ⟨1,by decide,Q,qn,by omega,?_⟩
  intro x hx hu
  have mem:x∈R:=Finset.mem_filter.mpr ⟨Multiset.mem_toFinset.mpr ((mem_roots un).mpr hu),hx⟩
  apply (rootMultiplicity_pos qn).mpr
- exact dvd_iff_isRoot.mp (Finset.dvd_prod_of_mem (fun a=>Polynomial.X-C a) mem)
+ exact dvd_iff_isRoot.mp (Finset.dvd_prod_of_mem _ mem)
 
 theorem Frame.uBPV75 {S:Source K} {p:K[X]}
  (f:Frame S 256 8192 (linear emb high6) (linear emb low6) p):
@@ -150,11 +150,11 @@ theorem Frame.uBPV75 {S:Source K} {p:K[X]}
  ·let Q:=∏ a∈R,(Polynomial.X-C a)
   have qn:Q≠0:=Finset.prod_ne_zero_iff.mpr fun i _=>X_sub_C_ne_zero _
   have qd:Q.natDegree=R.card:=natDegree_finsetProd_X_sub_C_eq_card R (fun a=>a)
-  refine ⟨1,by decide,Q,qn,by clear * - qd;omega,?_⟩
+  refine ⟨1,by decide,Q,qn,by omega,?_⟩
   intro x hx hu
   have mem:x∈R:=Finset.mem_filter.mpr ⟨Multiset.mem_toFinset.mpr ((mem_roots un).mpr hu),hx⟩
   apply (rootMultiplicity_pos qn).mpr
-  exact dvd_iff_isRoot.mp (Finset.dvd_prod_of_mem (fun a=>Polynomial.X-C a) mem)
+  exact dvd_iff_isRoot.mp (Finset.dvd_prod_of_mem _ mem)
  ·by_cases h:S.U.natDegree≤8192 ∨ 9856<S.U.natDegree
   ·omega
   have r:=uvA.uBCD75_lo raw rt hd (by omega) (by omega) (ind_low (by omega) (by omega))
@@ -249,11 +249,11 @@ theorem Frame.uBPV75_hi {S:Source K} {p:K[X]}
  ·let Q:=∏ a∈R,(Polynomial.X-C a)
   have qn:Q≠0:=Finset.prod_ne_zero_iff.mpr fun i _=>X_sub_C_ne_zero _
   have qd:Q.natDegree=R.card:=natDegree_finsetProd_X_sub_C_eq_card R (fun a=>a)
-  refine ⟨1,by decide,Q,qn,by clear * - qd;omega,?_⟩
+  refine ⟨1,by decide,Q,qn,by omega,?_⟩
   intro x hx hu
   have mem:x∈R:=Finset.mem_filter.mpr ⟨Multiset.mem_toFinset.mpr ((mem_roots un).mpr hu),hx⟩
   apply (rootMultiplicity_pos qn).mpr
-  exact dvd_iff_isRoot.mp (Finset.dvd_prod_of_mem (fun a=>Polynomial.X-C a) mem)
+  exact dvd_iff_isRoot.mp (Finset.dvd_prod_of_mem _ mem)
  ·by_cases h:S.U.natDegree≤8192 ∨ 12288≤S.U.natDegree
   ·omega
   have lo':8192 < max (256 * A.e.natDegree + 128) (256 * (p.map jK).natDegree):=by omega
@@ -362,11 +362,11 @@ theorem Frame.uBPV75_v3 {S:Source K} {p:K[X]}
  ·let Q:=∏ a∈R,(Polynomial.X-C a)
   have qn:Q≠0:=Finset.prod_ne_zero_iff.mpr fun i _=>X_sub_C_ne_zero _
   have qd:Q.natDegree=R.card:=natDegree_finsetProd_X_sub_C_eq_card R (fun a=>a)
-  refine ⟨1,by decide,Q,qn,by clear * - qd;omega,?_⟩
+  refine ⟨1,by decide,Q,qn,by omega,?_⟩
   intro x hx hu
   have mem:x∈R:=Finset.mem_filter.mpr ⟨Multiset.mem_toFinset.mpr ((mem_roots un).mpr hu),hx⟩
   apply (rootMultiplicity_pos qn).mpr
-  exact dvd_iff_isRoot.mp (Finset.dvd_prod_of_mem (fun a=>Polynomial.X-C a) mem)
+  exact dvd_iff_isRoot.mp (Finset.dvd_prod_of_mem _ mem)
  ·by_cases h:S.U.natDegree≤8192 ∨ 256*S.e.natDegree+16384≤S.U.natDegree
   ·omega
   have lo':8192 < max (256 * A.e.natDegree + 128) (256 * (p.map jK).natDegree):=by omega
@@ -541,7 +541,7 @@ theorem Frame.uBPV75_32 {S : Source K} {p : K[X]}
   have ne : A.e.natDegree = S.e.natDegree := natDegree_map jK
   have np : pL.natDegree = p.natDegree := natDegree_map jK
   have top := raw.top
-  have hd : (linear η high5).natDegree = 16384 := udv η high5 14 uhw.1 uhw.2
+  have hd : (linear η high5).natDegree = 16384 := udv η high5 14 (by decide) (by decide +kernel)
   have hdl : (linear η low5).natDegree = 64 := udv η low5 6 unQ.1 unQ.2
   have copP : IsCoprime pL A.e := by
     obtain ⟨u, v, eq⟩ := cop
@@ -551,11 +551,11 @@ theorem Frame.uBPV75_32 {S : Source K} {p : K[X]}
   · let Q := ∏ a ∈ R, (Polynomial.X - C a)
     have qn : Q ≠ 0 := Finset.prod_ne_zero_iff.mpr fun i _ => X_sub_C_ne_zero _
     have qd : Q.natDegree = R.card := natDegree_finsetProd_X_sub_C_eq_card R (fun a => a)
-    refine ⟨1, by decide, Q, qn, by clear * - qd; omega, ?_⟩
+    refine ⟨1, by decide, Q, qn, by omega, ?_⟩
     intro x hx hu
     have mem : x ∈ R := Finset.mem_filter.mpr ⟨Multiset.mem_toFinset.mpr ((mem_roots un).mpr hu), hx⟩
     apply (rootMultiplicity_pos qn).mpr
-    exact dvd_iff_isRoot.mp (Finset.dvd_prod_of_mem (fun a => Polynomial.X - C a) mem)
+    exact dvd_iff_isRoot.mp (Finset.dvd_prod_of_mem _ mem)
   · by_cases out : S.U.natDegree ≤ 16384 ∨ 32768 ≤ S.U.natDegree ∨ 128 * S.e.natDegree + 32768 ≤ S.U.natDegree
     · rcases out with h | h | h
       · exact Or.inl h
@@ -575,11 +575,11 @@ theorem Frame.uBPV75_32 {S : Source K} {p : K[X]}
         (S.U.natDegree = 128 * S.e.natDegree + 16384 ∧ R.card ≤ S.U.natDegree - 15360) ∨
         (S.U.natDegree = 128 * S.e.natDegree + 1024 ∧ 896 * R.card ≤ 6291456 + 149 * S.U.natDegree) := by
       by_cases h21 : A.U.natDegree ≤ 21119
-      · right; right; right; left; exact ⟨by omega, by have := h1 h21; omega⟩
-      · right; right; right; right; left; exact ⟨by omega, by have := h2 (by omega); omega⟩
+      · right; right; right; left; constructor; omega; have := h1 h21; omega
+      · right; right; right; right; left; constructor; omega; have := h2 (by omega); omega
     have finish_3x3 (ind : uvA.Independent128 A.e (A.e * linear η high5 + pL) (linear η low5)) := by
       have r := uvA.uBCD75_128 raw rt hd ind
-      exact finish_env (by omega) (by omega)
+      refine finish_env ?_ ?_ <;> omega
     by_cases ple : pL.natDegree ≤ A.e.natDegree
     · exact finish_3x3 (umz.uAz7_128 η raw.en (by omega) (by omega) (by omega) (by omega))
     let s := pL.natDegree - A.e.natDegree
@@ -592,14 +592,15 @@ theorem Frame.uBPV75_32 {S : Source K} {p : K[X]}
       · rcases umz.uDPm_128 η raw.en copP (by omega) (by omega) with a | a
         · exact finish_3x3 a
         · have r := uvA.uBCA75_128 raw rt hd (by omega) a
-          right; right; right; right; right; right; exact ⟨by omega, by omega⟩
+          right; right; right; right; right; right; constructor <;> omega
       by_cases h16 : s = 16
       · obtain ⟨u, v⟩ := axes_128 raw hd s c hs.2.2.1 (by omega) (by unfold c; omega)
         have hcnt : (2 * c + 7 * 0 + 2047 + 1) * 19 < (2 + 1) * (7 + 1) * (2047 + 1) := by clear * - hc; omega
-        have cut := rect128 u v 2 7 2047 19 ((34815 + 7 * A.U.natDegree) / 19) 3 1
-          rfl (by omega) ⟨0, by decide⟩ (by decide) (by decide) (by rw [raw.len]; decide) (by clear * - hlo hhi hs; omega) hcnt
+        refine (have cut := rect128 u v 2 7 2047 19 ((34815 + 7 * A.U.natDegree) / 19) 3 1 rfl ?_ ⟨0, ?_⟩ ?_ ?_ ?_ ?_ hcnt; ?_)
+        rotate_left 6
         have rc := ujy.cut_card cut rt
-        exact finish_env (by omega) (by omega)
+        refine finish_env ?_ ?_ <;> omega
+        all_goals first | omega | (rw [raw.len]; omega)
       · exact finish_3x3 (umz.uAz7_128 η raw.en (by omega) (by omega) (by omega) (by omega))
     -- s >= 32
     by_cases h16 : ¬ 16 ∣ s
@@ -609,17 +610,19 @@ theorem Frame.uBPV75_32 {S : Source K} {p : K[X]}
     by_cases hodd : Odd k0
     · obtain ⟨u, v⟩ := axes_128 raw hd s c hs.2.2.1 (by omega) (by unfold c; omega)
       have hcnt : (2 * c + 7 * 0 + 2047 + 1) * 19 < (2 + 1) * (7 + 1) * (2047 + 1) := by clear * - hc; omega
-      have cut := rect128 u v 2 7 2047 19 ((34815 + 7 * A.U.natDegree) / 19) 3 k0
-        rfl (by omega) hodd (by decide) (by decide) (by rw [raw.len]; decide) (by clear * - hlo hhi hs; omega) hcnt
+      refine (have cut := rect128 u v 2 7 2047 19 ((34815 + 7 * A.U.natDegree) / 19) 3 k0 rfl ?_ hodd ?_ ?_ ?_ ?_ hcnt; ?_)
+      rotate_left 5
       have rc := ujy.cut_card cut rt
-      exact finish_env (by omega) (by omega)
+      refine finish_env ?_ ?_ <;> omega
+      all_goals first | omega | (rw [raw.len]; omega)
     by_cases hm4 : k0 % 4 = 2
     · obtain ⟨u, v⟩ := axes_128 raw hd s c hs.2.2.1 (by omega) (by unfold c; omega)
       have hcnt : (2 * c + 2 * 0 + 4095 + 1) * 8 < (2 + 1) * (2 + 1) * (4095 + 1) := by clear * - hc; omega
-      have cut := rect128 u v 2 2 4095 8 ((36863 + 2 * A.U.natDegree) / 8) 2 (k0 / 2)
-        rfl (by omega) ⟨k0 / 4, by omega⟩ (by decide) (by decide) (by rw [raw.len]; decide) (by clear * - hlo hhi hs; omega) hcnt
+      refine (have cut := rect128 u v 2 2 4095 8 ((36863 + 2 * A.U.natDegree) / 8) 2 (k0 / 2) rfl ?_ ⟨k0 / 4, ?_⟩ ?_ ?_ ?_ ?_ hcnt; ?_)
+      rotate_left 6
       have rc := ujy.cut_card cut rt
-      exact finish_env (by omega) (by omega)
+      refine finish_env ?_ ?_ <;> omega
+      all_goals first | omega | (rw [raw.len]; omega)
     -- Remaining: 4 ∣ k0, i.e., s ∈ {64, 128, 192}!
     have hcase3 : s = 64 ∨ s = 128 ∨ s = 192 := by
       have : k0 % 2 = 0 := by
@@ -675,20 +678,20 @@ theorem Frame.uBPV75_32 {S : Source K} {p : K[X]}
               (by simpa [hs64] using inj 5 (55 * c') (by unfold c' c; omega))
               (by omega) (by unfold c' c; omega)
           have rc := ujy.cut_card cut rt
-          exact finish_env (by unfold c' c at rc; omega) (by omega)
+          refine finish_env ?_ ?_ <;> unfold c' c at rc <;> omega
         by_cases h31 : A.U.natDegree ≤ 31231
         · have cut : Cut A ((4 * 16384 + A.U.natDegree + 36 * c') / 9) :=
             grid u' v (flat A) 4 1 0 (36 * c') 9 _ (by decide) (by rw [raw.len]; decide)
               (by simpa [hs64] using inj 4 (36 * c') (by unfold c' c; omega))
               (by omega) (by unfold c' c; omega)
           have rc := ujy.cut_card cut rt
-          exact finish_env (by omega) (by unfold c' c at rc; omega)
+          refine finish_env ?_ ?_ <;> unfold c' c at rc <;> omega
         · have cut : Cut A ((3 * 16384 + A.U.natDegree + 21 * c') / 7) :=
             grid u' v (flat A) 3 1 0 (21 * c') 7 _ (by decide) (by rw [raw.len]; decide)
               (by simpa [hs64] using inj 3 (21 * c') (by unfold c' c; omega))
               (by omega) (by unfold c' c; omega)
           have rc := ujy.cut_card cut rt
-          exact finish_env (by omega) (by unfold c' c at rc; omega)
+          refine finish_env ?_ ?_ <;> unfold c' c at rc <;> omega
       · -- 49 <= p1 - e <= 63: use uAz7_64_128!
         let s1 := p1.natDegree - A.e.natDegree
         have hs1 : p1.natDegree = A.e.natDegree + s1 ∧ 48 < s1 ∧ s1 < 64 ∧ ¬ 16 ∣ s1 := by
@@ -761,14 +764,14 @@ theorem Frame.uBPV75_32 {S : Source K} {p : K[X]}
               (natDegree_add_le _ _).trans (max_le ((natDegree_add_le _ _).trans
                 (max_le (by omega) ((natDegree_C_mul_le _ _).trans (by omega))))
                 ((natDegree_C_mul_le _ _).trans (by omega)))
-            exact natDegree_mul_le.trans (by rw [natDegree_pow]; omega)
+            refine natDegree_mul_le.trans ?_; rw [natDegree_pow]; omega
           have t2 : (Q ^ 128).natDegree ≤ 128 * A.e.natDegree + 1024 := by rw [natDegree_pow]; omega
           have t3 : (C (α ^ 128) * A.e ^ 127 * Q).natDegree ≤ 128 * A.e.natDegree + 1024 :=
             natDegree_mul_le.trans ((Nat.add_le_add ((natDegree_C_mul_le _ _).trans (by rw [natDegree_pow])) le_rfl).trans (by omega))
           exact ((natDegree_add_le _ _).trans (max_le ((natDegree_add_le _ _).trans (max_le t1 t2)) t3)).trans (by omega)
         have hRle : R.card ≤ G.natDegree := by
           by_contra! hlt; exact hGn (ujy.vanish_on G R hlt hGev)
-        right; right; right; right; right; left; exact ⟨by omega, by omega⟩
+        right; right; right; right; right; left; constructor <;> omega
       -- Q.natDegree = A.e.natDegree + s' with 9 <= s' <= 127
       let s' := Q.natDegree - A.e.natDegree
       have hs' : 9 ≤ s' ∧ s' ≤ 127 ∧ Q.natDegree = A.e.natDegree + s' := by unfold s'; omega
@@ -815,7 +818,7 @@ theorem Frame.uBPV75_32 {S : Source K} {p : K[X]}
             128 * A.e.natDegree + 64 := by
           have ha0 : (C (α ^ 128) * (linear η high5 - T5 ^ 128) + linear η low5).natDegree ≤ 64 :=
             (natDegree_add_le _ _).trans (max_le ((natDegree_C_mul_le _ _).trans hBdeg) hdl.le)
-          exact natDegree_mul_le.trans (by rw [natDegree_pow]; omega)
+          refine natDegree_mul_le.trans ?_; rw [natDegree_pow]; omega
         have l2 : (Q ^ 128).natDegree = 128 * A.e.natDegree + 128 * s' := by rw [natDegree_pow, hs'.2.2]; omega
         rw [natDegree_add_eq_right_of_natDegree_lt (by omega), l2]
       have hgn : g ≠ 0 := by intro hz; rw [hz, natDegree_zero] at hg_deg; omega
@@ -837,11 +840,11 @@ theorem Frame.uBPV75_32 {S : Source K} {p : K[X]}
       by_cases hs64' : s' = 64
       · obtain ⟨uh, _⟩ := axes_128 raw hd s c hs.2.2.1 (by omega) (by unfold c; omega)
         have hcnt : (3 * c + 1 * c + 8191 + 1) * 7 < (3 + 1) * (1 + 1) * (8191 + 1) := by clear * - hc; omega
-        have cut := rect128 uh vg 3 1 8191 7 ((49151 + A.U.natDegree) / 7) 1 1
-          rfl (by clear * - hs64'; omega) ⟨0, by decide⟩ (by decide) (by decide) (by rw [raw.len]; decide)
-          (by clear * - hlo hhi hs hs128 hs64'; omega) hcnt
+        refine (have cut := rect128 uh vg 3 1 8191 7 ((49151 + A.U.natDegree) / 7) 1 1 rfl ?_ ⟨0, ?_⟩ ?_ ?_ ?_ ?_ hcnt; ?_)
+        rotate_left 6
         have rc := ujy.cut_card cut rt
-        exact finish_env (by omega) (by omega)
+        refine finish_env ?_ ?_ <;> omega
+        all_goals first | (clear * - hlo hhi hs hs128 hs64'; omega) | omega | (rw [raw.len]; omega)
       -- Subcase 9c helper: finish with max(env, y - 15360)
       have h128eq : S.U.natDegree = 128 * S.e.natDegree + 16384 := by rw [← nd, ← ne, hs.2.2.2, hs128]
       have finish_s128 (hM : R.card ≤ (10373120 + 183 * A.U.natDegree) / 1408 ∨
@@ -853,76 +856,76 @@ theorem Frame.uBPV75_32 {S : Source K} {p : K[X]}
           (S.U.natDegree = 128 * S.e.natDegree + 16384 ∧ R.card ≤ S.U.natDegree - 15360) ∨
           (S.U.natDegree = 128 * S.e.natDegree + 1024 ∧ 896 * R.card ≤ 6291456 + 149 * S.U.natDegree) := by
         rcases hM with h1 | ⟨h2a, h2b⟩ | h3
-        · exact finish_env (by clear * - h1; omega) (by clear * - h1 hlo hhi; omega)
-        · right; right; right; right; left; exact ⟨by rw [← nd]; exact h2a, by rw [← nd]; clear * - h2b; omega⟩
-        · right; right; right; right; right; left; exact ⟨h128eq, by rw [← nd]; exact h3⟩
+        · refine finish_env ?_ ?_ <;> clear * - h1 hlo hhi <;> omega
+        · right; right; right; right; left; rw [← nd]; refine ⟨h2a, ?_⟩; clear * - h2b; omega
+        · right; right; right; right; right; left; refine ⟨h128eq, ?_⟩; rw [← nd]; exact h3
       -- Subcase 9c: 32 ∣ s' (32, 96)
       by_cases h32' : 32 ∣ s'
       · obtain ⟨q32, hq32⟩ := h32'
         have hqodd : Odd q32 := ⟨q32 / 2, by clear * - hq32 hs' hs64'; omega⟩
         have hs'le : s' ≤ 96 := by clear * - hq32 hs'; omega
         have hcnt : (4 * 0 + 2 * c + 4095 + 1) * 13 < (4 + 1) * (2 + 1) * (4095 + 1) := by clear * - hc; omega
-        have cut := rect128 uU vg 4 2 4095 13 ((4 * A.U.natDegree + 2 * (A.U.natDegree - 16384 + 128 * s') + 4095) / 13) 2 q32
-          rfl (by clear * - hq32; omega) hqodd (by decide) (by decide) (by rw [raw.len]; decide)
-          (by clear * - hlo hhi hs hs128 hs'; omega) hcnt
+        refine (have cut := rect128 uU vg 4 2 4095 13 ((4 * A.U.natDegree + 2 * (A.U.natDegree - 16384 + 128 * s') + 4095) / 13) 2 q32 rfl ?_ hqodd ?_ ?_ ?_ ?_ hcnt; ?_)
+        rotate_left 5
         have rc := ujy.cut_card cut rt
         apply finish_s128
         by_cases h21 : A.U.natDegree ≤ 21119
         · left; clear * - rc hlo h21 hs'le; omega
         · by_cases h28 : A.U.natDegree ≤ 28269
-          · right; left; exact ⟨by clear * - h21; omega, by clear * - rc h21 h28 hs'le; omega⟩
+          · right; left; refine ⟨?_, ?_⟩; omega; clear * - rc h21 h28 hs'le; omega
           · right; right; clear * - rc h28 hhi hs'le; omega
+        all_goals first | omega | (rw [raw.len]; omega)
       -- Subcase 9c: 16 ∣ s' (16, 48, 80, 112)
       by_cases h16' : 16 ∣ s'
       · obtain ⟨q16, hq16⟩ := h16'
         have hqodd : Odd q16 := by
           by_contra ho
-          have h2 : q16 % 2 = 0 := by by_contra h; exact ho ⟨q16 / 2, by omega⟩
-          exact h32' ⟨q16 / 2, by clear * - hq16 h2; omega⟩
+          have h2 : q16 % 2 = 0 := by by_contra h; refine ho ⟨q16 / 2, ?_⟩; omega
+          refine h32' ⟨q16 / 2, ?_⟩; clear * - hq16 h2; omega
         have hs'le : s' ≤ 112 := by clear * - hq16 hs'; omega
         have hcnt : (9 * 0 + 2 * c + 2047 + 1) * 24 < (9 + 1) * (2 + 1) * (2047 + 1) := by clear * - hc; omega
-        have cut := rect128 uU vg 9 2 2047 24 ((9 * A.U.natDegree + 2 * (A.U.natDegree - 16384 + 128 * s') + 2047) / 24) 3 q16
-          rfl (by clear * - hq16; omega) hqodd (by decide) (by decide) (by rw [raw.len]; decide)
-          (by clear * - hlo hhi hs hs128 hs'; omega) hcnt
+        refine (have cut := rect128 uU vg 9 2 2047 24 ((9 * A.U.natDegree + 2 * (A.U.natDegree - 16384 + 128 * s') + 2047) / 24) 3 q16 rfl ?_ hqodd ?_ ?_ ?_ ?_ hcnt; ?_)
+        rotate_left 5
         have rc := ujy.cut_card cut rt
         apply finish_s128
         by_cases h21 : A.U.natDegree ≤ 21119
         · left; clear * - rc hlo h21 hs'le; omega
         · by_cases h28 : A.U.natDegree ≤ 28269
-          · right; left; exact ⟨by clear * - h21; omega, by clear * - rc h21 h28 hs'le; omega⟩
+          · right; left; refine ⟨?_, ?_⟩; omega; clear * - rc h21 h28 hs'le; omega
           · right; right; clear * - rc h28 hhi hs'le; omega
+        all_goals first | omega | (rw [raw.len]; omega)
       -- Subcase 9c: 8 ∣ s' (24, 40, 56; note s' < 64 because >64 & ¬16∣s' was handled by h9b!)
       by_cases h8' : 8 ∣ s'
       · obtain ⟨q8, hq8⟩ := h8'
-        have hs'64 : s' < 64 := by by_contra hge; exact h9b ⟨by omega, h16'⟩
+        have hs'64 : s' < 64 := by by_contra hge; refine h9b ⟨?_, h16'⟩; omega
         have hqodd : Odd q8 := by
           by_contra ho
-          have h2 : q8 % 2 = 0 := by by_contra h; exact ho ⟨q8 / 2, by clear * - h; omega⟩
-          exact h16' ⟨q8 / 2, by clear * - hq8 h2; omega⟩
+          have h2 : q8 % 2 = 0 := by by_contra h; refine ho ⟨q8 / 2, ?_⟩; omega
+          refine h16' ⟨q8 / 2, ?_⟩; clear * - hq8 h2; omega
         have hs'le : s' ≤ 56 := by clear * - hq8 hs'64; omega
         have hcnt : (27 * 0 + 3 * c + 1023 + 1) * 64 < (27 + 1) * (3 + 1) * (1023 + 1) := by clear * - hc; omega
-        have cut := rect128 uU vg 27 3 1023 64 ((27 * A.U.natDegree + 3 * (A.U.natDegree - 16384 + 128 * s') + 1023) / 64) 4 q8
-          rfl (by clear * - hq8; omega) hqodd (by decide) (by decide) (by rw [raw.len]; decide)
-          (by clear * - hlo hhi hs hs128 hs'; omega) hcnt
+        refine (have cut := rect128 uU vg 27 3 1023 64 ((27 * A.U.natDegree + 3 * (A.U.natDegree - 16384 + 128 * s') + 1023) / 64) 4 q8 rfl ?_ hqodd ?_ ?_ ?_ ?_ hcnt; ?_)
+        rotate_left 5
         have rc := ujy.cut_card cut rt
         apply finish_s128
         by_cases h21 : A.U.natDegree ≤ 21119
         · left; clear * - rc hlo h21 hs'le; omega
         · by_cases h28 : A.U.natDegree ≤ 28269
-          · right; left; exact ⟨by clear * - h21; omega, by clear * - rc h21 h28 hs'le; omega⟩
+          · right; left; refine ⟨?_, ?_⟩; omega; clear * - rc h21 h28 hs'le; omega
           · right; right; clear * - rc h28 hhi hs'le; omega
+        all_goals first | omega | (rw [raw.len]; omega)
       -- Remaining: s' ∈ {12, 20, 28} (4 ∣ s', ¬ 8 ∣ s', s' < 32)! Use h' = h + C α * T5, c' = c - 96!
       have hs'32 : s' < 32 ∧ 4 ∣ s' := by
-        have hlt64 : s' < 64 := by by_contra hge; exact h9b ⟨by omega, h16'⟩
-        have hlt32 : s' < 32 := by by_contra hge; exact h9ef (.inl ⟨by omega, hlt64, h16'⟩)
-        have h4 : 4 ∣ s' := by by_contra hn4; exact h9ef (.inr ⟨by omega, hlt32, hn4⟩)
+        have hlt64 : s' < 64 := by by_contra hge; refine h9b ⟨?_, h16'⟩; omega
+        have hlt32 : s' < 32 := by by_contra hge; refine h9ef (.inl ⟨?_, hlt64, h16'⟩); omega
+        have h4 : 4 ∣ s' := by by_contra hn4; refine h9ef (.inr ⟨?_, hlt32, hn4⟩); omega
         exact ⟨hlt32, h4⟩
       obtain ⟨q4, hq4⟩ := hs'32.2
       have hs'le : s' ≤ 28 := by clear * - hq4 hs'32; omega
       have hqodd : Odd q4 := by
         by_contra ho
-        have h2 : q4 % 2 = 0 := by by_contra h; exact ho ⟨q4 / 2, by clear * - h; omega⟩
-        exact h8' ⟨q4 / 2, by clear * - hq4 h2; omega⟩
+        have h2 : q4 % 2 = 0 := by by_contra h; refine ho ⟨q4 / 2, ?_⟩; omega
+        refine h8' ⟨q4 / 2, ?_⟩; clear * - hq4 h2; omega
       let h' := linear η high5 + C α * T5
       have hh' : AddPoly h' := add_poly_add raw.high (add_poly_scale α (add_linear _ _))
       have ej' : A.J = A.e * h' + Q := by rw [raw.ej, hpQ]; unfold h'; ring
@@ -946,32 +949,216 @@ theorem Frame.uBPV75_32 {S : Source K} {p : K[X]}
       let vg' : Axis A 1 128 c' (128 * A.e.natDegree) (128 * s') :=
         ⟨⟨A.e ^ 128, pow_ne_zero _ raw.en, by rw [natDegree_pow], pg0'⟩, ⟨g', hg'n, hg'_deg, pg1'⟩⟩
       have hcnt : (25 * 0 + 5 * c' + 511 + 1) * 61 < (25 + 1) * (5 + 1) * (511 + 1) := by clear * - hc'; omega
-      have cut := rect128 uU vg' 25 5 511 61 ((25 * A.U.natDegree + 5 * (A.U.natDegree - 16384 + 128 * s') + 511) / 61) 5 q4
-        rfl (by clear * - hq4; omega) hqodd (by decide) (by decide) (by rw [raw.len]; decide)
-        (by clear * - hlo hhi hs hs128 hs'32 hs'; omega) hcnt
+      refine (have cut := rect128 uU vg' 25 5 511 61 ((25 * A.U.natDegree + 5 * (A.U.natDegree - 16384 + 128 * s') + 511) / 61) 5 q4 rfl ?_ hqodd ?_ ?_ ?_ ?_ hcnt; ?_)
+      rotate_left 5
       have rc := ujy.cut_card cut rt
       apply finish_s128
       by_cases h21 : A.U.natDegree ≤ 21119
       · left; clear * - rc hlo h21 hs'le; omega
       · by_cases h28 : A.U.natDegree ≤ 28269
-        · right; left; exact ⟨by clear * - h21; omega, by clear * - rc h21 h28 hs'le; omega⟩
+        · right; left; refine ⟨?_, ?_⟩; omega; clear * - rc h21 h28 hs'le; omega
         · right; right; clear * - rc h28 hhi hs'le; omega
+      all_goals first | omega | (rw [raw.len]; omega)
     · -- Case s = 192 (y = 4*z + 24576 >= 24576)
       obtain ⟨u, v⟩ := axes_128 raw hd s c hs.2.2.1 (by omega) (by unfold c; omega)
       by_cases h29 : A.U.natDegree ≤ 29183
       · have hc227 : c ≤ 227 := by unfold c; omega
         have hcnt : (4 * c + 1 * 0 + 8191 + 1) * 9 < (4 + 1) * (1 + 1) * (8191 + 1) := by clear * - hc227; omega
-        have cut := rect128 u v 4 1 8191 9 ((73727 + A.U.natDegree) / 9) 1 3
-          rfl (by clear * - hs192; omega) ⟨1, by decide⟩ (by decide) (by decide) (by rw [raw.len]; decide)
-          (by clear * - hlo hhi hs hs192; omega) hcnt
+        refine (have cut := rect128 u v 4 1 8191 9 ((73727 + A.U.natDegree) / 9) 1 3 rfl ?_ ⟨1, ?_⟩ ?_ ?_ ?_ ?_ hcnt; ?_)
+        rotate_left 6
         have rc := ujy.cut_card cut rt
-        exact finish_env (by clear * - rc hlo hhi h29 hs hs192; omega) (by clear * - rc hlo hhi h29 hs hs192; omega)
+        refine finish_env ?_ ?_ <;> clear * - rc hlo hhi h29 hs hs192 <;> omega
+        all_goals first | (clear * - hlo hhi hs hs192; omega) | omega | (rw [raw.len]; omega)
       · have hcnt : (3 * c + 1 * 0 + 8191 + 1) * 7 < (3 + 1) * (1 + 1) * (8191 + 1) := by clear * - hc; omega
-        have cut := rect128 u v 3 1 8191 7 ((57343 + A.U.natDegree) / 7) 1 3
-          rfl (by clear * - hs192; omega) ⟨1, by decide⟩ (by decide) (by decide) (by rw [raw.len]; decide)
-          (by clear * - hlo hhi hs hs192; omega) hcnt
+        refine (have cut := rect128 u v 3 1 8191 7 ((57343 + A.U.natDegree) / 7) 1 3 rfl ?_ ⟨1, ?_⟩ ?_ ?_ ?_ ?_ hcnt; ?_)
+        rotate_left 6
         have rc := ujy.cut_card cut rt
-        exact finish_env (by clear * - rc hlo hhi h29 hs hs192; omega) (by clear * - rc hlo hhi h29 hs hs192; omega)
+        refine finish_env ?_ ?_ <;> clear * - rc hlo hhi h29 hs hs192 <;> omega
+
+
+
+        all_goals first | (clear * - hlo hhi hs hs192; omega) | omega | (rw [raw.len]; omega)
+
+-- === 64.76 Director Overlay: 3x4 H=64 and H=32 transfer theorems ===
+theorem Frame.uBPV76_64 {S : Source K} {p : K[X]}
+    (f : Frame S 256 8192 (linear emb high6) (linear emb low6) p) :
+    ∃ M : ℕ, Witness S M ∧
+    (256 * S.e.natDegree + 16384 ≤ S.U.natDegree ∨
+      1408 * M ≤ 2097152 + 395 * S.U.natDegree ∨
+      ((S.U.natDegree = 256 * S.e.natDegree + 4096 ∨ S.U.natDegree = 256 * S.e.natDegree + 8192) ∧
+        12288 ≤ S.U.natDegree ∧ 1792 * M ≤ 6291456 + 277 * S.U.natDegree) ∨
+      (16128 < S.U.natDegree ∧ S.U.natDegree = 256 * S.e.natDegree + 8192)) := by
+  let A : Source L := ⟨S.e.map jK, S.J.map jK, S.U.map jK, S.ℓ⟩
+  have un : A.U ≠ 0 := (Polynomial.map_ne_zero_iff (jK).injective).mpr f.un
+  have cop : IsCoprime A.J A.e := f.red.map (mapRingHom jK)
+  have cr : IsCoprime A.U (A.e ^ A.ℓ) := by
+    change IsCoprime (S.U.map jK) ((S.e.map jK) ^ S.ℓ)
+    rw [← Polynomial.map_pow]
+    exact f.redU.map (mapRingHom jK)
+  have raw : Frame A 256 8192 (linear ((jK).comp emb) high6) (linear ((jK).comp emb) low6) (p.map jK) := by
+    refine ⟨f.len, f.pow, (Polynomial.map_ne_zero_iff (jK).injective).mpr f.jn,
+      (Polynomial.map_ne_zero_iff (jK).injective).mpr f.en, un, cop, cr, add_linear _ _, add_linear _ _,
+      ?_, ?_, ?_, ?_⟩
+    · change S.J.map jK = _; rw [f.ej, Polynomial.map_add, Polynomial.map_mul, uA3D]
+    · change S.U.map jK = _; rw [f.eu, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_pow, uA3D]
+    · change (S.J.map jK).natDegree = (S.e.map jK).natDegree + 8192; rw [natDegree_map, natDegree_map, f.jd]
+    · change (S.U.map jK).natDegree = max (256 * (S.e.map jK).natDegree + 256 / 2) (256 * (p.map jK).natDegree)
+      rw [natDegree_map, natDegree_map, natDegree_map, f.top]
+  let R := A.U.roots.toFinset.filter (fun x => A.J.eval x = 0)
+  have rt : ujy.Joint A R := by
+    intro x hx
+    obtain ⟨u, v⟩ := Finset.mem_filter.mp hx
+    have hu : A.U.eval x = 0 := (mem_roots un).mp (Multiset.mem_toFinset.mp u)
+    refine ⟨v, hu, ?_⟩
+    intro ne
+    obtain ⟨b, c, eq⟩ := cop
+    have hh := congrArg (Polynomial.eval x) eq
+    simp [eval_add, eval_mul, v, ne] at hh
+  have nd : A.U.natDegree = S.U.natDegree := natDegree_map jK
+  have ne : A.e.natDegree = S.e.natDegree := natDegree_map jK
+  have np : (p.map jK).natDegree = p.natDegree := natDegree_map jK
+  have top := f.top
+  have hd : (linear ((jK).comp emb) high6).natDegree = 8192 := udv _ high6 13 unA.1 unA.2
+  have copP : IsCoprime (p.map jK) A.e := by
+    obtain ⟨u, v, eq⟩ := cop
+    refine ⟨u, v + u * linear ((jK).comp emb) high6, ?_⟩
+    rw [raw.ej] at eq; linear_combination eq
+  refine ⟨R.card, ?_, ?_⟩
+  · let Q := ∏ a ∈ R, (Polynomial.X - C a)
+    have qn : Q ≠ 0 := Finset.prod_ne_zero_iff.mpr fun i _ => X_sub_C_ne_zero _
+    have qd : Q.natDegree = R.card := natDegree_finsetProd_X_sub_C_eq_card R (fun a => a)
+    refine ⟨1, by decide, Q, qn, by omega, ?_⟩
+    intro x hx hu
+    have mem : x ∈ R := Finset.mem_filter.mpr ⟨Multiset.mem_toFinset.mpr ((mem_roots un).mpr hu), hx⟩
+    apply (rootMultiplicity_pos qn).mpr
+    exact dvd_iff_isRoot.mp (Finset.dvd_prod_of_mem _ mem)
+  · by_cases h : 256 * S.e.natDegree + 16384 ≤ S.U.natDegree
+    · left; exact h
+    have hlt : (p.map jK).natDegree < A.e.natDegree + 64 := by omega
+    have small64 : ∀ Q : L[X], Q ≠ 0 → Q.natDegree ≤ 64 →
+        (∀ x : L, (A.e * linear ((jK).comp emb) high6 + p.map jK).eval x = 0 →
+          (A.e ^ 256 * linear ((jK).comp emb) low6 + (p.map jK) ^ 256).eval x = 0 → Q.eval x = 0) →
+        R.card ≤ 64 := by
+      intro Q qn qd hQ
+      have hsub : R ⊆ Q.roots.toFinset := by
+        intro x hx
+        have ⟨hJ, hU, _⟩ := rt x hx
+        have hJ' : (A.e * linear ((jK).comp emb) high6 + p.map jK).eval x = 0 := by
+          rw [mul_comm, ← raw.ej]; exact hJ
+        have hU' : (A.e ^ 256 * linear ((jK).comp emb) low6 + (p.map jK) ^ 256).eval x = 0 := by
+          have hl : A.ℓ = 256 := raw.len
+          rw [mul_comm, ← hl, ← raw.eu]; exact hU
+        exact Multiset.mem_toFinset.mpr ((mem_roots qn).mpr (hQ x hJ' hU'))
+      exact ((Finset.card_le_card hsub).trans (Multiset.toFinset_card_le _)).trans ((Polynomial.card_roots' Q).trans qd)
+    by_cases d8 : (p.map jK).natDegree = A.e.natDegree + 8
+    · by_cases he : 0 < A.e.natDegree
+      · have r := uvA.uBCD76_34 raw rt hd (umz.uAuI76_34 ((jK).comp emb) raw.en he d8)
+        right; left; omega
+      · have r := uvA.uBCD76_34 raw rt hd (umz.uAuI76_34_z0 (p := p.map jK) ((jK).comp emb) raw.en (by omega) (by omega))
+        right; left; omega
+    by_cases d16 : (p.map jK).natDegree = A.e.natDegree + 16
+    · by_cases he : 0 < A.e.natDegree
+      · rcases umz.uDPm76_34 ((jK).comp emb) raw.en copP he d16 with a | ⟨h12, a⟩
+        · have r := uvA.uBCD76_34 raw rt hd a
+          right; left; omega
+        · have r := uvA.uBCA75_dyn raw rt hd a
+          right; right; left; exact ⟨.inl (by omega), by omega, by omega⟩
+      · rcases umz.uDPm76_34_z0 (p := p.map jK) ((jK).comp emb) raw.en (by omega) (by omega) with a | ⟨Q, qn, qd, hQ⟩
+        · have r := uvA.uBCD76_34 raw rt hd a
+          right; left; omega
+        · have rc := small64 Q qn qd hQ
+          right; left; omega
+    by_cases d32 : (p.map jK).natDegree = A.e.natDegree + 32
+    · by_cases he : 0 < A.e.natDegree
+      · by_cases cap16 : S.U.natDegree ≤ 16128
+        · rcases umz.uDih76_34 ((jK).comp emb) raw.en copP he (by omega) d32 with a | ⟨h12, a⟩
+          · have r := uvA.uBCD76_34 raw rt hd a
+            right; left; omega
+          · have r := uvA.uBCA75_dyn raw rt hd a
+            right; right; left; exact ⟨.inr (by omega), by omega, by omega⟩
+        · right; right; right; exact ⟨by omega, by omega⟩
+      · rcases umz.uDih76_34_z0 (p := p.map jK) ((jK).comp emb) raw.en (by omega) (by omega) with a | ⟨Q, qn, qd, hQ⟩
+        · have r := uvA.uBCD76_34 raw rt hd a
+          right; left; omega
+        · have rc := small64 Q qn qd hQ
+          right; left; omega
+    have r := uvA.uBCD76_34 raw rt hd (umz.uAz7_76_34 ((jK).comp emb) raw.en hlt d8 d16 d32)
+    right; left; omega
+
+theorem Frame.uBPV76_32 {S : Source K} {p : K[X]}
+    (f : Frame S 128 16384 (linear emb high5) (linear emb low5) p) :
+    ∃ M : ℕ, Witness S M ∧
+    (128 * S.e.natDegree + 4096 ≤ S.U.natDegree ∨
+      704 * M ≤ 2097152 + 203 * S.U.natDegree ∨
+      (S.U.natDegree = 128 * S.e.natDegree + 1024 ∧ (32768 < S.U.natDegree ∨ 896 * M ≤ 6291456 + 149 * S.U.natDegree)) ∨
+      S.U.natDegree = 128 * S.e.natDegree + 2048 ∨
+      (S.e.natDegree = 0 ∧ (S.U.natDegree = 512 ∨ S.U.natDegree = 1024))) := by
+  let A : Source L := ⟨S.e.map jK, S.J.map jK, S.U.map jK, S.ℓ⟩
+  have un : A.U ≠ 0 := (Polynomial.map_ne_zero_iff (jK).injective).mpr f.un
+  have cop : IsCoprime A.J A.e := f.red.map (mapRingHom jK)
+  have cr : IsCoprime A.U (A.e ^ A.ℓ) := by
+    change IsCoprime (S.U.map jK) ((S.e.map jK) ^ S.ℓ)
+    rw [← Polynomial.map_pow]
+    exact f.redU.map (mapRingHom jK)
+  have raw : Frame A 128 16384 (linear ((jK).comp emb) high5) (linear ((jK).comp emb) low5) (p.map jK) := by
+    refine ⟨f.len, f.pow, (Polynomial.map_ne_zero_iff (jK).injective).mpr f.jn,
+      (Polynomial.map_ne_zero_iff (jK).injective).mpr f.en, un, cop, cr, add_linear _ _, add_linear _ _,
+      ?_, ?_, ?_, ?_⟩
+    · change S.J.map jK = _; rw [f.ej, Polynomial.map_add, Polynomial.map_mul, uA3D]
+    · change S.U.map jK = _; rw [f.eu, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_pow, uA3D]
+    · change (S.J.map jK).natDegree = (S.e.map jK).natDegree + 16384; rw [natDegree_map, natDegree_map, f.jd]
+    · change (S.U.map jK).natDegree = max (128 * (S.e.map jK).natDegree + 128 / 2) (128 * (p.map jK).natDegree)
+      rw [natDegree_map, natDegree_map, natDegree_map, f.top]
+  let R := A.U.roots.toFinset.filter (fun x => A.J.eval x = 0)
+  have rt : ujy.Joint A R := by
+    intro x hx
+    obtain ⟨u, v⟩ := Finset.mem_filter.mp hx
+    have hu : A.U.eval x = 0 := (mem_roots un).mp (Multiset.mem_toFinset.mp u)
+    refine ⟨v, hu, ?_⟩
+    intro ne
+    obtain ⟨b, c, eq⟩ := cop
+    have hh := congrArg (Polynomial.eval x) eq
+    simp [eval_add, eval_mul, v, ne] at hh
+  have nd : A.U.natDegree = S.U.natDegree := natDegree_map jK
+  have ne : A.e.natDegree = S.e.natDegree := natDegree_map jK
+  have np : (p.map jK).natDegree = p.natDegree := natDegree_map jK
+  have top := f.top
+  have hd : (linear ((jK).comp emb) high5).natDegree = 16384 := udv _ high5 14 uhw.1 uhw.2
+  have copP : IsCoprime (p.map jK) A.e := by
+    obtain ⟨u, v, eq⟩ := cop
+    refine ⟨u, v + u * linear ((jK).comp emb) high5, ?_⟩
+    rw [raw.ej] at eq; linear_combination eq
+  refine ⟨R.card, ?_, ?_⟩
+  · let Q := ∏ a ∈ R, (Polynomial.X - C a)
+    have qn : Q ≠ 0 := Finset.prod_ne_zero_iff.mpr fun i _ => X_sub_C_ne_zero _
+    have qd : Q.natDegree = R.card := natDegree_finsetProd_X_sub_C_eq_card R (fun a => a)
+    refine ⟨1, by decide, Q, qn, by omega, ?_⟩
+    intro x hx hu
+    have mem : x ∈ R := Finset.mem_filter.mpr ⟨Multiset.mem_toFinset.mpr ((mem_roots un).mpr hu), hx⟩
+    apply (rootMultiplicity_pos qn).mpr
+    exact dvd_iff_isRoot.mp (Finset.dvd_prod_of_mem _ mem)
+  · by_cases h : 128 * S.e.natDegree + 4096 ≤ S.U.natDegree
+    · left; exact h
+    have hlt : (p.map jK).natDegree < A.e.natDegree + 32 := by omega
+    by_cases d4 : (p.map jK).natDegree = A.e.natDegree + 4
+    · by_cases he : 0 < A.e.natDegree
+      · have r := uvA.uBCD76_34_128 raw rt hd (umz.uAuI76_34_128 ((jK).comp emb) raw.en he d4)
+        right; left; omega
+      · right; right; right; right; exact ⟨by omega, .inl (by omega)⟩
+    by_cases d8 : (p.map jK).natDegree = A.e.natDegree + 8
+    · by_cases he : 0 < A.e.natDegree
+      · rcases umz.uDPm76_34_128 ((jK).comp emb) raw.en copP he d8 with a | a
+        · have r := uvA.uBCD76_34_128 raw rt hd a
+          right; left; omega
+        · by_cases hi32 : S.U.natDegree ≤ 32768
+          · have r := uvA.uBCA75_128 raw rt hd (by omega) a
+            right; right; left; exact ⟨by omega, .inr (by omega)⟩
+          · right; right; left; exact ⟨by omega, .inl (by omega)⟩
+      · right; right; right; right; exact ⟨by omega, .inr (by omega)⟩
+    by_cases d16 : (p.map jK).natDegree = A.e.natDegree + 16
+    · right; right; right; left; omega
+    have r := uvA.uBCD76_34_128 raw rt hd (umz.uAz7_76_34_128 ((jK).comp emb) raw.en hlt d4 d8 d16)
+    right; left; omega
 
 end
 end ProximityPrize.SubmissionBinaryLower.ucG

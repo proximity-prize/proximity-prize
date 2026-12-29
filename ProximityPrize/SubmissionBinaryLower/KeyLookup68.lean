@@ -76,7 +76,7 @@ def uBEC (c:T3Cert):Bool:=
 def uBED (c:T3Cert):Bool:=
  c.d2 == 10 && c.dg == 10 && c.d1 == 11 && c.hasDStar && c.dStar == 12 && c.mode == 1 && c.cLoNum == 1261 && c.cLoDen == 100 && c.cHiNum == 631 && c.cHiDen == 50
 def uBEE (c:T3Cert):Bool:=
- c.d2 == 6 && c.dg == 2 && c.d1 == 6 && c.hasDStar && c.dStar == 8 && c.mode == 0 && c.cLoNum == 403 && c.cLoDen == 50 && c.cHiNum == 81 && c.cHiDen == 10
+ c.d2 == 6 && c.dg == 2 && c.d1 == 6 && c.hasDStar && c.dStar == 8 && c.mode == 0 && c.cLoNum == 403 && c.cLoDen == 50 && c.cHiNum == 811 && c.cHiDen == 100
 def uBEF (c:T3Cert):Bool:=
  c.d2 == 6 && c.dg == 2 && c.d1 == 7 && c.hasDStar && c.dStar == 8 && c.mode == 0 && c.cLoNum == 81 && c.cLoDen == 10 && c.cHiNum == 1979 && c.cHiDen == 100
 def uBEG (c:T3Cert):Bool:=
@@ -109,9 +109,15 @@ def uBEV (c:T3Cert):Bool:=
  c.d2 == 12 && c.dg == 10 && c.d1 == 12 && c.hasDStar && c.dStar == 14 && c.mode == 1 && c.cLoNum == 14680048 && c.cLoDen == 1048575 && c.cHiNum == 29569811 && c.cHiDen == 2097150
 def uBEW (c:T3Cert):Bool:=
  c.d2 == 8 && c.dg == 8 && c.d1 == 10 && c.hasDStar && c.dStar == 11 && c.mode == 1 && c.cLoNum == 11534323 && c.cLoDen == 1048575 && c.cHiNum == 23278361 && c.cHiDen == 2097150
+def win3 (c:T3Cert):Bool:=
+ c.cLoNum == 518 && c.cLoDen == 100 && c.cHiNum == 526 && c.cHiDen == 100
 def recoveryRow (c:T3Cert):Bool:=
- uBDk c || (uBDl c || (uBDw c || (uBD7 c || (uBEI c || (uBET c || (uBEX c || (uBEY c || (uBEZ c || (uBEa c || (uBDm c || (uBDn c || (uBDo c || (uBDp c || (uBDq c || (uBDr c || (uBDs c || (uBDt c || (uBDu c || (uBDv c || (uBDx c || (uBDy c || (uBDz c || (uBD0 c || (uBD1 c || (uBD2 c || (uBD3 c || (uBD4 c || (uBD5 c || (uBD6 c || (uBD8 c || (uBD9 c || (uBEA c || (uBEB c || (uBEC c || (uBED c || (uBEE c || (uBEF c || (uBEG c || (uBEH c || (uBEJ c || (uBEK c || (uBEL c || (uBEM c || (uBEN c || (uBEO c || (uBEP c || (uBEQ c || (uBER c || (uBES c || (uBEU c || (uBEV c || (uBEW c))))))))))))))))))))))))))))))))))))))))))))))))))))
+ win3 c || (
+ uBDk c || (uBDl c || (uBDw c || (uBD7 c || (uBEI c || (uBET c || (uBEX c || (uBEY c || (uBEZ c || (uBEa c || (uBDm c || (uBDn c || (uBDo c || (uBDp c || (uBDq c || (uBDr c || (uBDs c || (uBDt c || (uBDu c || (uBDv c || (uBDx c || (uBDy c || (uBDz c || (uBD0 c || (uBD1 c || (uBD2 c || (uBD3 c || (uBD4 c || (uBD5 c || (uBD6 c || (uBD8 c || (uBD9 c || (uBEA c || (uBEB c || (uBEC c || (uBED c || (uBEE c || (uBEF c || (uBEG c || (uBEH c || (uBEJ c || (uBEK c || (uBEL c || (uBEM c || (uBEN c || (uBEO c || (uBEP c || (uBEQ c || (uBER c || (uBES c || (uBEU c || (uBEV c || (uBEW c)))))))))))))))))))))))))))))))))))))))))))))))))))))
+def window76 (c:T2Cert):Bool:=
+ c.cLoNum == 518 && c.cLoDen == 100 && c.cHiNum == 526 && c.cHiDen == 100
 def uAXe (c:T2Cert):Bool:=
+ window76 c || (
  c.d1 == 1 && c.d2 == 0 &&
-  c.cLoNum == 1138 && c.cLoDen == 500 && c.cHiNum == 29 && c.cHiDen == 10
+  c.cLoNum == 1136 && c.cLoDen == 500 && c.cHiNum == 29 && c.cHiDen == 10)
 end ProximityPrize.SubmissionBinaryLower.uje

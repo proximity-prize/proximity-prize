@@ -155,7 +155,7 @@ theorem uCEP (data:A.TerminalData B r) (input:NativeInputs A r)
     0≤201*k+86*r-85*e-68*w-101*g+d+389*i-13*b-573*v+78*ord x χ+ord x δ+88*upo A B x ∧
     0≤341*k+661*r-520*e-325*w-241*g+141*d+948*i-1211*v+141*ord x χ+ord x δ-129*ord x den ∧
     0≤54*k+19*r-19*e-16*w-27*g+108*i-38*b-108*v+19*ord x χ+174*ord x δ₁+19*upo A B x-12*ord x den+27*ord x δ₂ ∧
-    0≤12*k+11*r+(-7)*e+(-13)*w+(-7)*g+16*i+16*b+(-16)*v+4*d+3*ord x χ+120*ord x δ₁+16*ord x den+4*ord x δ₂+3*ord x (ext (planeMap cut))+(-24)*ord x (ext (planeMap pole))+(-14)*ord x (ext (planeMap root))+9*(2*r-(ord x middle-ord x nd)):=by
+    0≤7*k+14*r-7*e-16*w-6*g+32*i+22*b-32*v+7*d+5*(ord x χ)+196*(ord x δ₁)+13*(ord x den)+6*(ord x (ext (planeMap cut)))-4*(ord x (ext (planeMap pole)))-10*(ord x (ext (planeMap root)))+13*(2*r-(ord x middle-ord x nd)):=by
    obtain ⟨kind,site⟩:=ujT D input.cap x
    obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
      input.Tn input.norm input.width input.cap input.primitive x site
@@ -210,7 +210,8 @@ theorem uCEP (data:A.TerminalData B r) (input:NativeInputs A r)
    refine ⟨cost,?_⟩
    unfold upo
    rw [ai,av]
-   exact ⟨extra.1,extra.2,extra75,co75⟩
+   refine ⟨extra.1,extra.2,extra75,?_⟩
+   simpa only [NativeAlphaData.TerminalData.pointNumbers, NativeAlphaData.terminalY, den, middle, nd, sub_eq_add_neg, neg_mul] using co75
  have pay:=Finset.sum_le_sum (s:=S₀) (fun x _ => (pt x).1)
  have pa:=Finset.sum_le_sum (s:=S₀) (fun x _ => (pt x).2.1)
  have pb:=Finset.sum_le_sum (s:=S₀) (fun x _ => (pt x).2.2.1)
@@ -222,6 +223,5 @@ theorem uCEP (data:A.TerminalData B r) (input:NativeInputs A r)
    simp only [S,basicSites,Finset.mem_union,hx,true_or]
  simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,←Finset.mul_sum,ts,cs,ps] at pay pa pb pc pd
  rw[uACI A B S₀ sg] at pa pc
- simp only [neg_mul,← sub_eq_add_neg] at pd
  exact ⟨uCEA ac dn pay hi hχ pd hi1 hi2 rr feeq,uCD3 ac dn pa pb pc hi1 hi2 hi hχ rfl rr⟩
 end ProximityPrize.SubmissionBinaryLower.T60

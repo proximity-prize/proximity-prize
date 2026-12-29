@@ -695,17 +695,6 @@ theorem pow3_fast (a : BF64) : a ^ 3 = fastMul a (fastSq a) := by
   rw [fastMul_eq, fastSq_eq]; ring
 theorem pow4_fast (a : BF64) : a ^ 4 = fastSq (fastSq a) := by
   rw [fastSq_eq, fastSq_eq]; ring
-theorem pow5_fast (a : BF64) : a ^ 5 = fastMul a (fastSq (fastSq a)) := by
-  rw [fastMul_eq, fastSq_eq, fastSq_eq]; ring
-theorem pow6_fast (a : BF64) : a ^ 6 = fastSq (fastMul a (fastSq a)) := by
-  rw [fastSq_eq, fastMul_eq, fastSq_eq]; ring
-theorem pow7_fast (a : BF64) : a ^ 7 = fastMul a (fastSq (fastMul a (fastSq a))) := by
-  rw [fastMul_eq, fastSq_eq, fastMul_eq, fastSq_eq]; ring
-theorem pow8_fast (a : BF64) : a ^ 8 = fastPow2 a 3 := by
-  rw [fastPow2_eq]; norm_num
-theorem pow16_fast (a : BF64) : a ^ 16 = fastPow2 a 4 := by
-  rw [fastPow2_eq]; norm_num
-
 end FastBF64
 end ProximityPrize.SubmissionBinaryLower
 

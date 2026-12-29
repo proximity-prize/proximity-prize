@@ -937,6 +937,12 @@ theorem uCkq {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 
  : False := by
  have r:present (jYX x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25 x26 x27 x28 x29 x30 x31 x32 x33 x34 x35 x36 x37 x38 x39 x40 x41 x42 x43 x44 x45 x46) uAWF:=⟨⟨⟨⟨⟨⟨r0,⟨r1,r2⟩⟩,⟨⟨r3,r4⟩,⟨r5,r6⟩⟩⟩,⟨⟨⟨r7,r8⟩,⟨r9,r10⟩⟩,⟨⟨r11,r12⟩,⟨r13,r14⟩⟩⟩⟩,⟨⟨⟨r15,⟨r16,r17⟩⟩,⟨⟨r18,r19⟩,⟨r20,r21⟩⟩⟩,⟨⟨⟨r22,r23⟩,⟨r24,r25⟩⟩,⟨⟨r26,r27⟩,⟨r28,r29⟩⟩⟩⟩⟩,⟨⟨⟨⟨r30,⟨r31,r32⟩⟩,⟨⟨r33,r34⟩,⟨r35,r36⟩⟩⟩,⟨⟨⟨r37,r38⟩,⟨r39,r40⟩⟩,⟨⟨r41,r42⟩,⟨r43,r44⟩⟩⟩⟩,⟨⟨⟨⟨r45,r46⟩,⟨r47,r48⟩⟩,⟨⟨r49,r50⟩,⟨r51,r52⟩⟩⟩,⟨⟨⟨r53,r54⟩,⟨r55,r56⟩⟩,⟨⟨r57,r58⟩,⟨r59,r60⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨r61,⟨r62,r63⟩⟩,⟨⟨r64,r65⟩,⟨r66,r67⟩⟩⟩,⟨⟨⟨r68,r69⟩,⟨r70,r71⟩⟩,⟨⟨r72,r73⟩,⟨r74,r75⟩⟩⟩⟩,⟨⟨⟨r76,⟨r77,r78⟩⟩,⟨⟨r79,r80⟩,⟨r81,r82⟩⟩⟩,⟨⟨⟨r83,r84⟩,⟨r85,r86⟩⟩,⟨⟨r87,r88⟩,⟨r89,r90⟩⟩⟩⟩⟩,⟨⟨⟨⟨r91,⟨r92,r93⟩⟩,⟨⟨r94,r95⟩,⟨r96,r97⟩⟩⟩,⟨⟨⟨r98,r99⟩,⟨r100,r101⟩⟩,⟨⟨r102,r103⟩,⟨r104,r105⟩⟩⟩⟩,⟨⟨⟨⟨r106,r107⟩,⟨r108,r109⟩⟩,⟨⟨r110,r111⟩,⟨r112,r113⟩⟩⟩,⟨⟨⟨r114,r115⟩,⟨r116,r117⟩⟩,⟨⟨r118,r119⟩,⟨r120,r121⟩⟩⟩⟩⟩⟩⟩
  exact (bk 6 (bk 56 uCo2 uCo3) uCo4) (load r)
+private theorem om465 {a0 a1:ℤ} :0≤63+(-1)*a0+a1+64*(((a0-a1)/64)):=by omega
+private theorem om466 {a0 a1 a2:ℤ} (h:(((a0-a1)-((a0-a1)%64))≤a2)):0≤(-64)*(((a0-a1)/64))+a2:=by omega
+private theorem om468 {a0 a1:ℤ} :bZEW (((a0-a1)/32)) (((a0-a1)/64)):=by omega
+private theorem om572 {a0:ℤ} :bZG8 (((a0)/2)):=by omega
+private theorem om660 {a0:ℤ} :bZG7 (((1+a0)/2)):=by omega
+private theorem om696 {a0 a1 a2 a3 a4:ℤ} (h:bZCU a0 a1 a2 a3 a4):bZNb a0 a1 a2 a3 a4:=by omega
 theorem uBcM {zF zH zP zPay zQ zR zT zU zX zY zZz za zb zd ze zg zg1 zh zi zk zl zm zo zoPhi2 zpi zs zth zw zy zyy zzd:ℤ} (st:uev ze zi zb zH)
  (r4:(((zm>0)∧(((za+ze)-zi)<zm))→(((((za+ze)-zi)-zm)%2)=0)))
  (r5:(za≥0))

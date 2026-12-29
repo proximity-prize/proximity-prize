@@ -7,28 +7,5 @@ namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
 set_option autoImplicit false
 set_option maxHeartbeats 70000000
 set_option maxRecDepth 7200
-theorem uCRG:EvenRules53 256 ⟨9170945234,4130241303,-6155168893,2475753207,1788544950,-584855471,-2430304100,-181801621,596326042,5000,0,1800000006000,6000,0,0,0,0⟩:=by
- constructor
- ·intro k r e w a H c b v i p T u h lev hb0 hz cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.bi,h.so,h.oddLimit,un,ut,ezr,erz]
- ·intro k r e w a H G c b v i p T u h lev hb0 hg ie hw
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  rcases h.vCases with d0x0|⟨d0x0,d0x1,d0x2,d0x3,d0x4,d0x5⟩;obtain d1x0|d1x0:=step53 k 0;obtain d2x0|d2x0:=ubV hb0 (by decide) 0;linarith only[h.q.hc,h.q.hv.1,h.q.hr,h.bi,h.so,h.oddLimit,re,un,ut,hg,d1x0,d2x0];linarith only[h.q.hv.1,h.q.hv.2,hw,d1x0,d2x0];obtain d2x0|d2x0:=h.byR74 0;linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.oddLimit,un,ut,hg,hw,d0x0,d1x0,d2x0];linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.so,h.oddLimit,un,ut,hg,hw,d0x0,d2x0];obtain d1x0|d1x0:=ubS (ubj a) (by decide) 0;obtain d2x0|d2x0:=step53 k 2;linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.pay.pole.1,un,hg,d0x0,d0x2,d0x3,d1x0,d2x0];obtain d3x0|d3x0:=h.byR74 0;linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.pay.pole.1,un,hg,hw,d0x0,d1x0,d2x0,d3x0];linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.pay.pole.1,un,hg,ie,hw,d0x0,d1x0,d3x0];linarith only[ya,d0x1,d1x0]
- ·intro k r e w a H G c b v i p T u h lev hb0 high
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
-  rcases h.vCases with d0x0|⟨d0x0,d0x1,d0x2,d0x3,d0x4,d0x5⟩;obtain d1x0|d1x0:=ubV hb0 (by decide) 2;obtain d2x0|d2x0:=ubS (ubj a) (by decide) 0;obtain d3x0|d3x0:=h.byR74 102;linarith only[h.q.hv.1,h.bi,h.so,un,ut,ay,cm,hg,la,high.eq,d1x0,d2x0,d3x0];linarith only[h.q.he.1,h.q.hi,h.bi,h.so,un,ut,ay,cm,high.eq,d0x0,d1x0,d2x0,d3x0];linarith only[h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,un,ut,ya,cm,hg,high.eq,d1x0,d2x0];rcases h.bucket hg with d2x0|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩;linarith only[h.q.hc,h.q.he.1,h.bi,un,ut,ya,ie,lm,high.eq,high.w5,d0x0,d1x0,d2x0];linarith only[h.q.hi,h.bi,h.so,un,ut,ya,lm,la,high.eq,high.w2,d0x0,d2x0,d2x1];linarith only[h.q.hi,h.bi,h.so,un,ut,ya,lm,la,high.eq,high.w2,d0x0,d2x0,d2x1];linarith only[h.q.hi,h.bi,h.so,un,ut,ya,cm,lm,la,high.eq,high.w2,d0x0,d2x1];obtain d1x0|d1x0:=ubS (ubj a) (by decide) 0;obtain d2x0|d2x0:=ubV hb0 (by decide) 2;linarith only[h.q.he.2,h.q.hi,h.bi,h.so,h.pay.pole.1,un,cm,hg,high.eq,d0x0,d0x1,d1x0,d2x0];rcases h.bucket hg with d3x0|⟨d3x0,d3x1⟩|⟨d3x0,d3x1⟩|⟨d3x0,d3x1⟩;linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.pay.pole.1,un,high.eq,high.w2,d0x0,d0x1,d1x0,d2x0,d3x0];linarith only[h.q.he.2,h.q.hi,h.bi,h.so,h.pay.pole.1,un,high.eq,high.w2,d0x0,d0x1,d1x0,d3x0,d3x1];linarith only[h.q.he.2,h.q.hi,h.bi,h.so,h.pay.pole.1,un,high.eq,high.w2,d0x0,d0x1,d1x0,d3x0,d3x1];linarith only[h.q.he.2,h.q.hi,h.bi,h.so,h.pay.pole.1,un,cm,high.eq,high.w2,d0x0,d0x1,d1x0,d3x1];linarith only[ya,d0x1,d1x0]
+theorem uCRG:EvenRules53 256 ⟨9170945234,4130241303,-6155168893,2475753207,1788544950,-584855471,-2430304100,-181801621,596326042,5000,0,1800000006000,6000,0,0,0,0⟩:=
+ ProximityPrize.SubmissionBinaryLower.ZW2.evenRules53_ofZW 256 256 true _ 0 [0xa5c1b309c160442c0832578390a0084039a5480cdc80b8017b402ea00229c00989] 0xc0406001e0000c0009800301 [0x31b04688042185832822e8800aac017a8080a5481a5580cdc00b8016b40179c00ea001e8c88383,0x5232d48c3c21c08100,0xe241a6080166455c99b34a140894430f1c6107441c08301,0x5a4281128834c100107029536671234a0c3c7184031d,0x98138c9a6cb565032548c58726424040081c20c1a00a,0x98238d1a7035c1002d094109543171ca109442c08b01,0x5ac28206542002160442608e3469c2550c5c72840b25,0x5089a100] 0x220213001e00440cc06003c10981 [0x14694e464a2010860240b0a4860d10d8800a84680ac080a5b01a5900cc4009c0138cd00b801eb4035a03279c88ecc0a4a4,0x16d4a683210cb84244020822590284480a5980cc300954009c014b801cb4033a0225a5,0x2628b6a5341908e58402103045048808094b2984001a5701a5800b801cb4033a00258d68383,0x2df94587022880848594006880038c01d91080983a48c01a90f1b880808ce978c01690d009800684007cd380b801db4034a5580a0227a7,0x38d2de144c402102142a08802094180a5b00840388cf83a5980840358cd80cd480b801fb4036a03849809999,0x38d2dd94484021021429f8801f94180a5a80840378cf03a5900840348cd00a0006cd380b801db43349809898,0x81a38c2dd14444021021429e8801e94180a5a00840368ce83a5880840338cc80cd380b801db4334981269809797,0x1950e7c402103045928808094f8d8400fcc400b8026b4027ac036a8300a5900a002c8da0a8a,0x5c0288080424c38b1818b880249c0089802784009cc480b8027b4028a5a80a00318db8d9439999,0x1c5944c4021032c1c18800194924ac02484012cc580b8029b402aa5b80a00058dc8f980a1a1,0x1c594484021032c1c088001948a3ac023a000984010cc480b8027b4028a5a808dc0e980a0a0,0xb7e510195080424a38a201b7880239c007a00088400fcc400b8026b4027a5a008db8d9439999,0x5089a800] ⟨rfl, by decide⟩ (by decide +kernel)

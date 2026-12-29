@@ -42,7 +42,9 @@ def uAYe (heightU denZ m:ℤ) : Prop :=
  4*denZ+8≤heightU ∧
  (116480≤heightU ∨
   (14*heightU≤68*denZ ∧ 2097152≤18*heightU+4*denZ) ∨
-  (59*heightU≤4194400+52*denZ ∧ 48*m≤2097152+8*denZ+17*heightU) ∨
+  (59*heightU≤4194400+52*denZ ∧ 239*heightU≤16777216+196*denZ ∧ 48*m≤2097152+8*denZ+17*heightU ∧
+   (63*heightU≤4194304+268*denZ ∨ 128*m≤4194304+65*heightU+12*denZ) ∧
+   (301*heightU≤20971520+236*denZ ∨ 2560*m≤20971520+1923*heightU+52*denZ)) ∨
   (heightU≤116480 ∧ 240*m≤2097152+130*heightU+12*denZ))
 
 theorem uCRO (A:NativeAlphaData s p q R T)
@@ -92,26 +94,67 @@ theorem uCRO (A:NativeAlphaData s p q R T)
    (by unfold M;omega) (by unfold k u;omega)
  let y:=S.U.natDegree/16
  let k₁:=(4*y+12*d)/8
- by_cases stop:S.U.natDegree≤M+k₁
- ·have pay:=bound _ (f.witness cut)
-  unfold M k c at pay stop
-  unfold k₁ y at stop
-  unfold d at pay stop
-  left; omega
+ let k₀:=(3*y+11*d)/8
+ by_cases stop:S.U.natDegree≤M+k₁ ∧ S.U.natDegree≤M+k₀
+ ·let j:=Mass (A.secondG B) U sites
+  have axis : 63*(S.U.natDegree:ℤ)≤4194304+268*(B.den.natDegree:ℤ) ∨
+      128*j≤4194304+65*(S.U.natDegree:ℤ)+12*(B.den.natDegree:ℤ):=by
+   let kₐ:=(y+3*d)/2
+   let uₐ:=y+kₐ-d
+   let Wₐ:=(131072+2*S.U.natDegree+kₐ)/4
+   by_cases wide:131072+kₐ<2*v
+   ·right
+    have qa:Cut S Wₐ:=by
+     apply f.uDy9 (d:=d) rfl hv hd hn (by simpa only[y,c] using cc) 2 uₐ kₐ 4 Wₐ
+     ·decide
+     ·decide
+     ·unfold uₐ d at *;omega
+     ·unfold uₐ kₐ y d v at *;omega
+     ·unfold kₐ y d v at *;omega
+     ·unfold uₐ kₐ y d v at *;omega
+     ·exact Or.inr wide
+     ·unfold Wₐ;omega
+     ·unfold uₐ kₐ d;omega
+    have pay:=bound _ (f.witness qa)
+    unfold Wₐ kₐ y d at pay
+    unfold j
+    omega
+   left
+   unfold kₐ y d v at wide
+   omega
+  have step : 301*(S.U.natDegree:ℤ)≤20971520+236*(B.den.natDegree:ℤ) ∨
+      2560*j≤20971520+1923*(S.U.natDegree:ℤ)+52*(B.den.natDegree:ℤ):=by
+   let kₐ:=(3*y+13*d)/10
+   let Wₐ:=(131072+12*S.U.natDegree+kₐ)/16
+   by_cases room:M+kₐ<S.U.natDegree
+   ·right
+    have wa:Witness S Wₐ:=by
+     apply f.u7a hd y (y+kₐ-d) kₐ 12 16 Wₐ
+     ·unfold d;omega
+     ·unfold y;omega
+     ·intro b db div
+      exact uABo f sep (f.witness cut) room db div
+     ·simpa only[y,c] using cc
+     ·unfold Wₐ kₐ y d;omega
+     ·decide
+     ·decide
+     ·unfold Wₐ;omega
+     ·unfold kₐ;omega
+    have pay:=bound _ wa
+    unfold Wₐ kₐ y d at pay
+    unfold j
+    omega
+   left
+   unfold M k c kₐ y d at room
+   omega
+  have pay:=bound _ (f.witness cut)
+  obtain ⟨stop₁,stop₀⟩:=stop
+  unfold M k c d at pay stop₁ stop₀
+  unfold k₁ y d at stop₁
+  unfold k₀ y d at stop₀
+  left
+  exact ⟨by omega,by omega,by omega,dy ▸ axis,dy ▸ step⟩
  have few:max S.e.natDegree a.natDegree≤y:=by unfold y;omega
- let M₁:=(131072+k₁+11*S.U.natDegree)/16
- have w₁:Witness S M₁:=by
-  apply f.u7a hd y (y+k₁-d) k₁ 11 16 M₁
-  ·unfold d;omega
-  ·unfold y;omega
-  ·intro b db div
-   exact uABo f sep (f.witness cut) (by omega : M+k₁<S.U.natDegree) db div
-  ·exact few
-  ·unfold M₁ k₁ y;omega
-  ·decide
-  ·decide
-  ·unfold M₁;omega
-  ·unfold k₁;omega
  let k₃:=(5*y+11*d)/6
  let M₃:=(131072+k₃+10*S.U.natDegree)/16
  have w₃:Witness S M₃:=by
@@ -119,7 +162,36 @@ theorem uCRO (A:NativeAlphaData s p q R T)
   ·unfold d;omega
   ·unfold y;omega
   ·intro b db div
-   exact uABo f sep w₁ (by unfold M₁ k₁ k₃ y;omega : M₁+k₃<S.U.natDegree) db div
+   by_cases short:S.U.natDegree≤M+k₁
+   ·have room:M+k₀<S.U.natDegree:=by omega
+    let M₀:=(131072+k₀+10*S.U.natDegree)/14
+    have w₀:Witness S M₀:=by
+     apply f.u7a hd y (y+k₀-d) k₀ 10 14 M₀
+     ·unfold d;omega
+     ·unfold y;omega
+     ·intro a da ha
+      exact uABo f sep (f.witness cut) room da ha
+     ·exact few
+     ·unfold M₀ k₀ y d;omega
+     ·decide
+     ·decide
+     ·unfold M₀;omega
+     ·unfold k₀;omega
+    exact uABo f sep w₀ (by unfold M₀ k₀ k₃ M k c y at *;omega) db div
+   let M₁:=(131072+k₁+11*S.U.natDegree)/16
+   have w₁:Witness S M₁:=by
+    apply f.u7a hd y (y+k₁-d) k₁ 11 16 M₁
+    ·unfold d;omega
+    ·unfold y;omega
+    ·intro a da ha
+     exact uABo f sep (f.witness cut) (by omega : M+k₁<S.U.natDegree) da ha
+    ·exact few
+    ·unfold M₁ k₁ y;omega
+    ·decide
+    ·decide
+    ·unfold M₁;omega
+    ·unfold k₁;omega
+   exact uABo f sep w₁ (by unfold M₁ k₁ k₃ y;omega) db div
   ·exact few
   ·unfold M₃ k₃ y;omega
   ·decide

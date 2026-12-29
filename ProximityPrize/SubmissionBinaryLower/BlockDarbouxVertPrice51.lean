@@ -576,7 +576,7 @@ structure Tier (w t:ℕ) (g B:L[X][X]) where
   bg:(e=2*d+15→ 2*(d*w)+2*w≤2*G+3*t)
   ge:2*G+3*(4*w+t)+w≤ J+2
   le:J+1≤2*G+3*(4*w+t)+w
-  lead:d*w≤ G+25300 ∧ (d*w≤G ∨ 2*(d*w)+w≤2*G+3*t)
+  lead:d*w≤ G+29215 ∧ (d*w≤G ∨ 2*(d*w)+w≤2*G+3*t)
   gc:WeightedCap w G g
   bc:WeightedCap w J B
   reach:(∃j:ℕ,g.coeff j≠0∧(g.coeff j).natDegree+j*w=G)∨(∃j:ℕ,B.coeff j≠0∧(B.coeff j).natDegree+j*w=J)
@@ -596,8 +596,8 @@ theorem weight_min (g:L[X][X]) (w:ℕ):g.natDegree*w≤ wdegBi w g:=by
   ·rw[n,natDegree_zero,zero_mul];omega
   exact (Nat.le_add_left _ _).trans (full_cap g w g.natDegree (leadingCoeff_ne_zero.mpr n))
 omit [CharP L 2] in
-theorem tier_of (gn:g≠0) (gd:g.natDegree≤8) (bd:B.natDegree≤31)
-  (wl:1048575≤ w) (tu:t≤366302):Nonempty (Tier w t g B):=by
+theorem tier_of76 (gn:g≠0) (gd:g.natDegree≤8) (bd:B.natDegree≤31)
+  (wl:1048575≤ w) (tu:t≤369002):∃c:Tier w t g B,B.natDegree≤14→c.d=0→c.e≤14:=by
   let d:=max g.natDegree ((B.natDegree-14)/2)
   let e:=max B.natDegree (2*d+14)
   let z:=3*(4*w+t)+w
@@ -621,7 +621,7 @@ theorem tier_of (gn:g≠0) (gd:g.natDegree≤8) (bd:B.natDegree≤31)
   have bg (ep:B.natDegree=e) (k:ℕ) (kb:2*d+14+k≤ e):
     (2*d+14+k)*w≤ J:=(Nat.mul_le_mul_right w (kb.trans_eq ep.symm)).trans ((weight_min B w).trans db)
   refine ⟨⟨G,J,d,e,gd',bd',top,lo,by unfold e d;omega,by unfold d;omega,?_,ge,le,?_,
-    fun j n=>(full_cap g w j n).trans dg,fun j n=>(full_cap B w j n).trans db,?_⟩⟩
+    fun j n=>(full_cap g w j n).trans dg,fun j n=>(full_cap B w j n).trans db,?_⟩,?_⟩
   ·intro eq
    have ep:B.natDegree=e:=by unfold e at *;omega
    have h:=bg ep 1 (by omega)
@@ -632,17 +632,27 @@ theorem tier_of (gn:g≠0) (gd:g.natDegree≤8) (bd:B.natDegree≤31)
    have h:=bg ep 0 (by omega)
    rw[show (2*d+14+0)*w=2*(d*w)+14*w by ring] at h
    omega
-  by_cases n:G=wdegBi w g
-  ·left;rw[n];exact reach_top g gn w
-  right
-  have je:J=wdegBi w B:=by unfold J G;unfold G at n;omega
-  have bn:B≠0:=by
-   intro z'
-   rw[z'] at je
-   simp[wdegBi] at je
+  ·by_cases n:G=wdegBi w g
+   ·left;rw[n];exact reach_top g gn w
+   right
+   have je:J=wdegBi w B:=by unfold J G;unfold G at n;omega
+   have bn:B≠0:=by
+    intro z'
+    rw[z'] at je
+    simp[wdegBi] at je
+    omega
+   rw[je]
+   exact reach_top B bn w
+  ·intro hb hd
+   change d=0 at hd
+   change e≤14
+   unfold e
    omega
-  rw[je]
-  exact reach_top B bn w
+omit [CharP L 2] in
+theorem tier_of (gn:g≠0) (gd:g.natDegree≤8) (bd:B.natDegree≤31)
+  (wl:1048575≤ w) (tu:t≤369002):Nonempty (Tier w t g B):=
+  ⟨(tier_of76 gn gd bd wl tu).choose⟩
+
 end
 section
 local notation "F" => FractionRing L[X]
@@ -3860,7 +3870,7 @@ open ukp
 omit [CharP L 2] in
 theorem vert_of {g B:L[X][X]} {w t:ℕ}
   (gn:g≠0) (gd:g.natDegree=0) (bd:B.natDegree≤15)
-  (wl:1048575≤ w) (tu:t≤366302):Nonempty (Vert w t g B):=by
+  (wl:1048575≤ w) (tu:t≤369002):Nonempty (Vert w t g B):=by
   obtain ⟨c⟩:=tier_of gn (by omega) (by omega:B.natDegree≤31) wl tu
   let e:=max 13 B.natDegree
   refine ⟨⟨c.G,c.J,e,le_max_left _ _,max_le (by decide) bd,gd,le_max_right _ _,c.ge,c.le,c.gc,c.bc,c.reach,?_,by unfold e;omega⟩⟩

@@ -592,34 +592,6 @@ section
 variable {S:Source F} {η:BF64 →+* F} {p:F[X]}
 variable {a b c Zp W:F[X]}
 open ubQ (uj9 ujo)
-omit [CharP F 2] in
-theorem uD2e (S:Source F) (c k M:ℕ)
-  (pj:Packed S 1 0 c S.J) (pe:Packed S 1 0 c S.e)
-  (pu:Packed S 0 S.ℓ 0 S.U) (pv:Packed S 0 S.ℓ 0 (S.e^S.ℓ))
-  (de:S.e.natDegree≤S.J.natDegree) (dv:(S.e^S.ℓ).natDegree≤S.U.natDegree)
-  (ind: ∀ (w:Bool × Bool × Fin (k+1)→F),w≠0 →
-    (∑ i,C (w i)*square S.J S.e S.U (S.e^S.ℓ) k i)≠0)
-  (low:3≤ S.ℓ) (high:S.J.natDegree+S.U.natDegree+k<(M+1)*3)
-  (count:(c+k+1)*3<4*(k+1)):Cut S M:=by
- let P:=square S.J S.e S.U (S.e^S.ℓ) k
- have pk (z):Packed S 1 S.ℓ (c+k) (P z):=by
-  have a:Packed S 1 0 c (pick S.J S.e z.1):=by unfold pick;split;exact pj;exact pe
-  have b:Packed S 0 S.ℓ 0 (pick S.U (S.e^S.ℓ) z.2.1):=by unfold pick;split;exact pu;exact pv
-  simpa [P,square] using ((a.mul b).shift z.2.2.val).raise
-   (show c+0+z.2.2.val≤c+k by omega)
- have top (z):(P z).natDegree≤S.J.natDegree+S.U.natDegree+k:=by
-  apply natDegree_mul_le.trans
-  apply Nat.add_le_add
-  ·apply natDegree_mul_le.trans
-   exact Nat.add_le_add (by unfold pick;split;exact le_rfl;exact de)
-    (by unfold pick;split;exact le_rfl;exact dv)
-  ·rw[natDegree_X_pow];omega
- have count':(c+k+1)*3<Fintype.card (Bool × Bool × Fin (k+1)):=by
-  simp only[Fintype.card_prod,Fintype.card_fin,Fintype.card_bool]
-  omega
- obtain ⟨p,hp,dp,cut⟩:=interpolateWith S P 1 S.ℓ (c+k) 3 _ pk top
-  ind low count'
- exact ⟨3,by decide,p,hp,dp.trans_lt high,cut⟩
 end
 section
 variable {S:Source F} {η:BF64 →+* F} {p:F[X]}

@@ -49,7 +49,7 @@ theorem uDi8 (p:Rows) (yy:y=j) (gg:G=g) (g0:0≤ g)
  rcases fake with heavy|shallow
  ·rw[max_eq_right heavy.le] at hl
   have sim:7*(k+2*i-m)+4*(2*m-θ+2*i-l)+(2*θ-m)+4*(a-a%2)+4*zd+8*H+12*(T+k+3*i)<8 :=
-   by clear * - lv bad xe ye; omega
+   by clear * - lv bad xe ye; lia
   have hn0:H=0∧T= -k-3*i∧a≤1∧zd≤1:=by
    clear * - sim x0 ha base hl tight hz hn tp; omega
   have lim:k+2*i=m∧l=2*m-θ+2*i:=by
@@ -58,7 +58,7 @@ theorem uDi8 (p:Rows) (yy:y=j) (gg:G=g) (g0:0≤ g)
   have hq:=p.second_wronskian
   have pol:=p.polar_lower
   have du:0≤2*θ-m∧2*θ-m+4*zd<8:=by
-   clear * - sim lim x0 hz hn0 ha; omega
+   clear * - sim lim x0 hz hn0 ha; lia
   by_cases heavyM:θ-m<(m+1)/2
   ·have hpol:=pr heavyM
    have c:2*o-(2*θ-m)≤a-i-y∨3*(2*o-(2*θ-m))≤2*o-2*y+2-2*i:=by
@@ -73,23 +73,26 @@ theorem uDi8 (p:Rows) (yy:y=j) (gg:G=g) (g0:0≤ g)
      rw[b] at sharp
      omega
    have ff:(3*o+6*zd-(2*θ-m)+i-a)%8=0:=by
-    clear * - flat hpol hn0 lim hθ go; omega
+    clear * - flat hpol hn0 lim hθ go; lia
    have ek:(2*o-(2*θ-m)-2*i+2*a)%4=0:=by
     clear * - even lim hθ; omega
    have f4:(4*o-3*(2*θ-m))%8=4:=by
-    have xi:ξ%2=1:=by clear * - lv bad xe ye sim x0 lim hz hn0 ha; omega
-    clear * - xi lim hθ xe hpol hn0; omega
+    have xi:ξ%2=1:=by clear * - lv bad xe ye sim x0 lim hz hn0 ha; lia
+    clear * - xi lim hθ xe hpol hn0; lia
    have a1:=hn0.2.2.1
    clear * - hy hi ho fee ha hz du c ff ek f4 a1
    generalize 2*θ-m=d0 at du c ff ek f4
-   have oo : -1≤ o∧o≤6:=by clear * - du c hy hi ha hz fee a1;omega
+   have oo : -1≤ o∧o≤6:=by clear * - du c hy hi ha hz fee a1;lia
    obtain ⟨ol,ou⟩:=oo
-   interval_cases o<;>by_cases it:i=0<;>omega
+   rcases (show i=0∨i=1 by clear * - hi; omega) with rfl|rfl <;>
+    rcases (show y=0∨y=1 by clear * - hy; omega) with rfl|rfl <;>
+    rcases (show a=0∨a=1 by clear * - ha a1; omega) with rfl|rfl <;>
+    (interval_cases o <;> omega)
   ·have mb:m≤3:=by clear * - heavyM hz du;omega
    have fixed:m=2∧θ=3∧zd=0:=by
-    clear * - heavyM mb hm even heavy lim du hz; omega
+    clear * - heavyM mb hm even heavy lim du hz; lia
    have fixg:g=0∧o=3∧y=1:=by
-    clear * - fixed go hθ hy ho fee hi ha g0; omega
+    clear * - fixed go hθ hy ho fee hi ha g0; lia
    have ix:i=0∧k=2∧l=1∧a=1:=by
     clear * - fixed fixg node' hi even lim hn0 ha
     obtain ⟨eq,_,_⟩:=fixg
@@ -99,7 +102,7 @@ theorem uDi8 (p:Rows) (yy:y=j) (gg:G=g) (g0:0≤ g)
    have P:=pz (by clear * - ix rel fixg; omega)
    have pr:=p.polar_lower
    clear * - fixed fixg ix P hn0 sharp gg hq ho hi flat bad xe ye lc lv pr rel
-   omega
+   lia
  ·have m0:m=0:=by clear * - kk hm shallow; omega
   have shape:l≤2*i∧a-a%2+zd≤2:=by
    clear * - hl m0 hu shallow lc tp bad hi hz ha even; omega
@@ -129,7 +132,7 @@ theorem uDAF (p:Rows) (yy:y=j) (bs:0≤ b∧b≤ i) (even:k%2=0)
  have hi:=p.site
  have ho:=p.second_factor
  have fee : -i≤ d:=by clear * - hh hf ha hy hi ho yy; omega
- by_cases odd:a%2=1<;>by_cases it:i=0<;>omega
+ by_cases odd:a%2=1<;>by_cases it:i=0<;>lia
 end ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 end
 section
@@ -156,12 +159,12 @@ private theorem uCNd {N:ℤ}
   (hard:i=1 → y=0 → (N+2*d+y+i-a)%8=0)
   (exclude:¬ (i=1∧N=0∧a=1∧b=1∧y=0)):False:=by
  have cheap : -i≤ d:=by clear * - ha fee hy hi;omega
- have de:d+1≥0:=by omega
+ have de:d+1≥0:=by lia
  have asmall:a%2≤a:=by omega
- have it:i=0∨i=1:=by omega
- have yt:y=0∨y=1:=by omega
- have b1:b=0∨b=1:=by omega
- have hx:H=0∨H=1:=by omega
+ have it:i=0∨i=1:=by lia
+ have yt:y=0∨y=1:=by lia
+ have b1:b=0∨b=1:=by lia
+ have hx:H=0∨H=1:=by lia
  have exc:e=0 → a=1 → N=2 → False:=by
   intro ee aa nn
   have:=par (by omega)
@@ -170,13 +173,13 @@ private theorem uCNd {N:ℤ}
  rcases cut with j|j
  ·have dc:d≤5:=by
    clear * - j pay ha fee hy bs hi hn
-   by_cases it:i=0<;>by_cases yt:y=0<;>omega
+   by_cases it:i=0<;>by_cases yt:y=0<;>lia
   have dl : -1≤ d:=by omega
-  interval_cases d<;>rcases it with rfl|rfl<;>rcases yt with rfl|rfl <;>
-   omega
+  rcases it with rfl|rfl <;> rcases yt with rfl|rfl <;> rcases b1 with rfl|rfl <;> rcases hx with rfl|rfl <;>
+   (interval_cases d <;> omega)
  ·have ac:a≤4:=by
    clear * - j pay ha fee hy bs hi hn cheap
-   by_cases it:i=0<;>by_cases yt:y=0<;>omega
+   by_cases it:i=0<;>by_cases yt:y=0<;>lia
   interval_cases a<;>rcases it with rfl|rfl<;>rcases yt with rfl|rfl <;>
    first | omega | grind (liaSteps:=3000) -ring
 theorem cutC45 (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
@@ -230,7 +233,7 @@ theorem cutC45 (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
  by_contra! bad
  have pos:0<Z:=by
   clear * - bad low hm hi ha hy fee dd even bs base0 rl hn
-  by_cases aa:a=0<;>omega
+  by_cases aa:a=0<;>lia
  have hp:=p.quartic
  have ft:=p.fourth
  obtain ⟨h1,h2⟩:=p.second_companion pos
@@ -244,7 +247,7 @@ theorem cutC45 (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   have dn:0≤ d:=by clear * - av fee hy hi; omega
   clear * - iv kv av bo rn flat tz dn bad hn
   omega
- have pe (small:a+e-i< m):(a+e-i-m)%2=0:=parity (by omega) small
+ have pe (small:a+e-i< m):(a+e-i-m)%2=0:=parity (by lia) small
  have ee:e=0∨e=1:=by omega
  have ha0:0≤ a-a%2:=by omega
  have pz:0≤ k+2*i:=by omega
@@ -255,18 +258,21 @@ theorem cutC45 (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
    omega
   have km:k+2*i=m∧m=0:=by
    clear * - bd low even hm hi ha hy bs hn
-   by_cases it:i=0<;>by_cases ao:a%2=0<;>omega
+   by_cases it:i=0<;>by_cases ao:a%2=0<;>lia
   have za:a%2=i:=by clear * - km even hi; omega
   have extra : -i≤ T:=by clear * - tp km;omega
   have bnd:Z≤ -R∨Z≤ i:=by clear * - extra h1 hz g0;omega
   clear * - pp ro h4 bad pos hi ha fee hy bs corner even hn hc km za bnd angle
   by_cases it:i=0
-  ·clear angle; omega
-  have ar:a≤17:=by clear * - pp ro h4 bad km hi ha fee hy bs hn; omega
+  ·clear angle; lia
+  have ar:a≤17:=by clear * - pp ro h4 bad km hi ha fee hy bs hn; lia
   have eq:k= -2∧H=0:=by clear * - it hi hn hc km; omega
   obtain ⟨eqk,eqH⟩:=eq
   rw[eqk,eqH] at angle
-  by_cases bb:b=0<;>omega
+  rcases (show i=1 by clear * - it hi; omega) with rfl
+  rcases (show b=0∨b=1 by clear * - bs; omega) with rfl|rfl <;>
+   rcases (show y=0∨y=1 by clear * - hy; omega) with rfl|rfl <;>
+   (have har : 0 ≤ a ∧ a ≤ 17 := ⟨ha, ar⟩; interval_cases a <;> omega)
  rcases cc with aa|mm|bb
  ·exact slim (by clear * - aa hm;omega)
  ·have tl : -m-i≤T:=by clear * - mm ft hi; omega
@@ -277,9 +283,12 @@ theorem cutC45 (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
     clear * - less rl zm bad fee; omega
    have lim:k+2*i=m∧m≤2:=by
     clear * - dd0 low hm hi even bs hn hy; omega
-   have ac:a≤7:=by clear * - bad lim hi ha fee hy bs hn less zm ro mm; omega
+   have ac:a≤7:=by clear * - bad lim hi ha fee hy bs hn less zm ro mm; lia
    clear * - mm less ro pos zm h4 hm hi ha hy fee even corner bs rl angle hc hn bad base0 pe dd lim ac
-   interval_cases a<;>by_cases it:i=0<;>omega
+   rcases (show (i=0∧b=0)∨(i=1∧b=0)∨(i=1∧b=1) by clear * - hi bs; omega) with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;>
+    rcases (show y=0∨y=1 by clear * - hy; omega) with rfl|rfl <;>
+    rcases (show H=0∨H=1 by clear * - hn hc; omega) with rfl|rfl <;>
+    (interval_cases a <;> omega)
   have upper:Z+g ≤ m+i:=by clear * - right tl; omega
   have bill:10*(k+2*i-m)+3*a+4*d-2*(a%2)-4*b+R+H+13*(m+i-Z-g)<3*m-13*g:=by
    clear * - bad; omega
@@ -287,7 +296,7 @@ theorem cutC45 (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   by_cases heavy:θ-m<(m+1)/2
   ·obtain ⟨pol,aux⟩:=hard heavy
    have gap:20*(k+2*i-m)+5*a+10*d-4*(a%2)-8*b+y-i+2*H+26*(m+i-Z-g)<7*(m-4*g):=by
-    clear * - bill pol ho hθ; omega
+    clear * - bill pol ho hθ; lia
    have cd:m-4*g+i+y≤ a∨3*(m-4*g)≤4*d+2-2*e:=by clear * - aux;omega
    have cap:k+2*i=m∧Z+g=m+i:=by
     clear * - gap cd hm low ha fee hy base0 bs hi dd upper hn
@@ -297,7 +306,7 @@ theorem cutC45 (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
    have tx:T= -m-i:=by clear * - tl rt;omega
    rw[tx] at flat
    have m4:(3*(m-4*g)+4*H-4*d-2*y)%8=0:=by
-    clear * - angle pol ho hθ ku; omega
+    clear * - angle pol ho hθ ku; lia
    have m2:(m-4*g-2*i+2*a)%4=0:=by clear * - ku even; omega
    have ih:i=1 → y=0 → g=0:=by
     intro ii yy
@@ -328,5 +337,8 @@ theorem cutC45 (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
     clear * - heavy hθ ho gz bill ku zz; omega
    have bt:a=0 → b≤0:=by clear * - base0 ku; omega
    clear * - hi hy bs hm ha hn hc pay ku zz pos flat hyi angle even lr corner bt ac
-   interval_cases a<;>by_cases it:i=0<;>omega
+   rcases (show (i=0∧b=0)∨(i=1∧b=0)∨(i=1∧b=1) by clear * - hi bs; omega) with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;>
+    rcases (show y=0∨y=1 by clear * - hy; omega) with rfl|rfl <;>
+    rcases (show H=0∨H=1 by clear * - hn hc; omega) with rfl|rfl <;>
+    (interval_cases a <;> lia)
  ·exact slim (by clear * - bb hh;omega)

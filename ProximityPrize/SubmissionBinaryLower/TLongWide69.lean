@@ -52,23 +52,23 @@ private theorem uCUS (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
  have low: i=0 → r=1 → w≤0:=by
   intro i0 r0
   clear * - i0 r0 wi sharp te so bn vn
-  omega
+  lia
  clear * - ii bi bn vn iv en eu er rn k0 so te g0 wi zero z3 zl node low
- have ne:i=0 ∧ v=0 ∨ e=0:=by omega
+ have ne:i=0 ∧ v=0 ∨ e=0:=by lia
  clear node
  subst g
  rcases zl with y|y
  ·rcases ne with ⟨ii0,vv0⟩|e0
-  ·by_cases h:r=1 <;> omega
+  ·by_cases h:r=1 <;> lia
   ·omega
  ·by_cases h:w<0
-  ·rcases ne with ⟨ii0,vv0⟩|e0 <;> omega
+  ·rcases ne with ⟨ii0,vv0⟩|e0 <;> lia
   ·rcases ne with ⟨ii0,vv0⟩|e0
-   ·have he:e≤k:=by by_cases z:k=0 <;> omega
+   ·have he:e≤k:=by by_cases z:k=0 <;> lia
     omega
    ·by_cases n:k<0
     ·have pw:1≤w:=by omega
-     omega
+     lia
     ·omega
 private theorem uCUT (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (te:(k-r+w)%2=0)  (par:4∣d) (dp:32∣g∧(k-r+w)%4=0∧(0<g → -g≤8*d))
@@ -84,7 +84,7 @@ private theorem uCUT (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
  have h16 : 0 ≤ g+8*d := by clear * - dp ge;omega
  have h18 : 0 ≤ g-1024 := by omega
  have h20 : 0 ≤ r-g := by omega
- have h21 : 0 ≤ w+r-2*g ∨ 0 ≤ r+i-2*g := by omega
+ have h21 : 0 ≤ w+r-2*g ∨ 0 ≤ r+i-2*g := by lia
  by_contra! bad65
  have bad : 0 ≤ -1-((16)*k+(16)*r+(-17)*e+(-3)*w+(-16)*g+(40)*i+(-64)*v+(16)*d) := by clear * - bad65;omega
  obtain h21|h21:=h21
@@ -132,13 +132,13 @@ private theorem uCUV (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
  have h20 : 0 ≤ w-2*g-a+r ∧ 0 ≤ -(w-2*g-a+r) := by omega
  have h21 : 0 ≤ 2*r+i-4*v-w := by omega
  have h22 : 0 ≤ 4*g+4*r-2*e+5*i+2-5*w := by omega
- have h23 : 0 ≤ -v ∨ 0 ≤ a-1 ∧ 0 ≤ 1-a := by omega
- have h25 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g ∧ 0 ≤ -8*d-g ∧ 0 ≤ g-3*(g/3)-1 ∨ 0 ≤ 16*d+g ∧ 0 ≤ -16*d-g ∧ 0 ≤ g-3*(g/3)-1 := by clear * - bl pd;omega
+ have h23 : 0 ≤ -v ∨ 0 ≤ a-1 ∧ 0 ≤ 1-a := by lia
+ have h25 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g ∧ 0 ≤ -8*d-g ∧ 0 ≤ g-3*(g/3)-1 ∨ 0 ≤ 16*d+g ∧ 0 ≤ -16*d-g ∧ 0 ≤ g-3*(g/3)-1 := by clear * - bl pd;lia
  have h26 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g-1 ∨ 0 ≤ -8*d-g-1 ∨ 0 ≤ 9*g-8*(k-r+w) ∨ 0 ≤ 8*(k-r+w)-11*g := by clear * - bl pd;omega
  have h31 : 0 ≤ 3*r-2*g-a+2*i-3*v-1 ∨ 0 ≤ 3*(g/3)-g := by
   by_cases cap : 0 ≤ 3*r-2*g-a+2*i-3*v-1
   ·exact Or.inl cap
-  have ie:i=0∧v=0∧w=2*r:=by clear * - cap wm wv ii vn;omega
+  have ie:i=0∧v=0∧w=2*r:=by clear * - cap wm wv ii vn;lia
   have small:a+e≤1:=by clear * - wp wm ie;omega
   have par:3*(r-e)=2*g+a-3*e:=by clear * - wm ie;omega
   have eq:a=e:=by clear * - er par small an en;omega
@@ -219,16 +219,16 @@ private theorem uCUu (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
  subst g
  rcases zl with y|y
  ·rcases ne with ⟨ii0,vv0⟩|e0
-  ·by_cases h:r=1 <;> omega
+  ·by_cases h:r=1 <;> lia
   ·omega
  ·by_cases h:w<0
-  ·rcases ne with ⟨ii0,vv0⟩|e0 <;> omega
+  ·rcases ne with ⟨ii0,vv0⟩|e0 <;> lia
   ·rcases ne with ⟨ii0,vv0⟩|e0
    ·have he:e≤k:=by by_cases z:k=0 <;> omega
     omega
    ·by_cases n:k<0
     ·have pw:1≤w:=by omega
-     omega
+     lia
     ·omega
 private theorem uCUv (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (te:(k-r+w)%2=0)  (par:4∣d) (dp:32∣g∧(k-r+w)%4=0∧(0<g → -g≤8*d))
@@ -362,16 +362,16 @@ private theorem uCVI (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
  subst g
  rcases zl with y|y
  ·rcases ne with ⟨ii0,vv0⟩|e0
-  ·by_cases h:r=1 <;> omega
+  ·by_cases h:r=1 <;> lia
   ·omega
  ·by_cases h:w<0
-  ·rcases ne with ⟨ii0,vv0⟩|e0 <;> omega
+  ·rcases ne with ⟨ii0,vv0⟩|e0 <;> lia
   ·rcases ne with ⟨ii0,vv0⟩|e0
    ·have he:e≤k:=by by_cases z:k=0 <;> omega
     omega
    ·by_cases n:k<0
     ·have pw:1≤w:=by omega
-     omega
+     lia
     ·omega
 private theorem uCVJ (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (te:(k-r+w)%2=0)  (par:4∣d) (dp:32∣g∧(k-r+w)%4=0∧(0<g → -g≤8*d))
@@ -434,12 +434,12 @@ private theorem uCVL (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
  have h16 : 0 ≤ g+8*d := by clear * - dp ge;omega
  have h17 : 0 ≤ d+128 := by omega
  have h18 : 0 ≤ g-1024 := by omega
- have h19 : 0 ≤ -v ∨ 0 ≤ e-1 := by omega
+ have h19 : 0 ≤ -v ∨ 0 ≤ e-1 := by lia
  have h20 : 0 ≤ w-2*g-a+r ∧ 0 ≤ -(w-2*g-a+r) := by omega
  have h21 : 0 ≤ 2*r+i-4*v-w := by omega
  have h22 : 0 ≤ 4*g+4*r-2*e+5*i+2-5*w := by omega
- have h23 : 0 ≤ -v ∨ 0 ≤ a-1 ∧ 0 ≤ 1-a := by omega
- have h25 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g ∧ 0 ≤ -8*d-g ∧ 0 ≤ g-3*(g/3)-1 ∨ 0 ≤ 16*d+g ∧ 0 ≤ -16*d-g ∧ 0 ≤ g-3*(g/3)-1 := by clear * - bl pd;omega
+ have h23 : 0 ≤ -v ∨ 0 ≤ a-1 ∧ 0 ≤ 1-a := by lia
+ have h25 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g ∧ 0 ≤ -8*d-g ∧ 0 ≤ g-3*(g/3)-1 ∨ 0 ≤ 16*d+g ∧ 0 ≤ -16*d-g ∧ 0 ≤ g-3*(g/3)-1 := by clear * - bl pd;lia
  have h26 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g-1 ∨ 0 ≤ -8*d-g-1 ∨ 0 ≤ 9*g-8*(k-r+w) ∨ 0 ≤ 8*(k-r+w)-11*g := by clear * - bl pd;omega
  have h31 : 0 ≤ 3*r-2*g-a+2*i-3*v-1 ∨ 0 ≤ 3*(g/3)-g := by
   by_cases cap : 0 ≤ 3*r-2*g-a+2*i-3*v-1
@@ -509,27 +509,27 @@ private theorem uD0N (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   0≤13*k+20*r-33*e-20*g+50*i-36*v+20*d+2*cash:=by
  obtain ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩:=st
  have h1:2*v+e≤k+i:=by omega
- have h2:e+v≤k+w:=by by_cases hv:v=1 <;> by_cases hz:i=1 <;> omega
+ have h2:e+v≤k+w:=by by_cases hv:v=1 <;> by_cases hz:i=1 <;> lia
  by_cases lg:k-r+w≤0
- ·have bd:k-r+w≤d:=by omega
+ ·have bd:k-r+w≤d:=by lia
   linarith only[bd,h1,h2,g0,ii,vn,pos]
  have big:16≤k-r+w:=by omega
- have bd:-(k-r+w)≤d:=by omega
+ have bd:-(k-r+w)≤d:=by lia
  have rh:e≤r:=by omega
- have t:i+e+v≤1:=by omega
+ have t:i+e+v≤1:=by lia
  linarith only[bd,big,wi,t,ii,vn,eu,en,rn,rh,floor,g0]
 private theorem uD0O (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (te:(k-r+w)%2=0)  (par:4∣d) (dp:32∣g∧(k-r+w)%4=0∧(0<g → -g≤8*d))
   (ge:4≤g) (ve:v=1→e=1) (gr:g≤r) (far:2*g≤w+r∨2*g-i≤r) (fd:5*g≤4*r∨2*g≤w+r) (wf:w≤r+i∨w=2*g+a-r) (wc:w≤2*r+i) (gp:128∣g) (pd:16∣d) (pt:16∣k-r+w) {cash:ℤ} (pos:0≤cash) (floor:8*k-4*w-34-31*i≤cash) :
   0≤13*k+20*r-33*e-20*g+50*i-36*v+20*d+2*cash:=by
  obtain ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩:=st
- rcases far with ff|ff <;> omega
+ rcases far with ff|ff <;> lia
 private theorem uD0P (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (te:(k-r+w)%2=0)  (par:4∣d) (dp:32∣g∧(k-r+w)%4=0∧(0<g → -g≤8*d))
   (ge:4≤g) (ve:v=1 → e=1) (kn:k=r-w) (vr:v=1 → 2≤r) (lg:g-d≤r+i) (gp:128∣g) (pd:16∣d) (pt:16∣k-r+w) {cash:ℤ} (pos:0≤cash) (floor:8*k-4*w-34-31*i≤cash) :
   0≤13*k+20*r-33*e-20*g+50*i-36*v+20*d+2*cash:=by
  obtain ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩:=st
- by_cases hv:g≤d <;> by_cases ht:r≤1 <;> by_cases he:e=0 <;> omega
+ by_cases hv:g≤d <;> by_cases ht:r≤1 <;> by_cases he:e=0 <;> lia
 private theorem uD0Q (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (te:(k-r+w)%2=0)  (par:4∣d) (dp:32∣g∧(k-r+w)%4=0∧(0<g → -g≤8*d))
   (ge:4≤g) (ve:v=1→e=1) (wm:w=2*g+a-r) (wv:w≤2*r+i-4*v) (va:v=1→a=1) (wp:5*w≤4*g+4*r-2*e+5*i+2)
@@ -544,11 +544,11 @@ private theorem uD0Q (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   ·obtain ⟨d0,_,dl|dl⟩:=hh
    ·linarith only[h,d0,dl,wm,so,an,bn,iv,ii,vn,eu,pos]
    ·by_cases u:g=128
-    ·by_cases ti:i=1 <;> by_cases te:e=1 <;> omega
-    linarith only[h,d0,dl,wm,an,so,bn,iv,ii,vn,eu,en,pos,floor,wv,wp,show 256≤g by omega]
+    ·by_cases ti:i=1 <;> by_cases te:e=1 <;> lia
+    linarith only[h,d0,dl,wm,an,so,bn,iv,ii,vn,eu,en,pos,floor,wv,wp,show 256≤g by lia]
+  ·lia
   ·omega
-  ·omega
- omega
+ lia
 theorem uCG7 (node:g=0 → (i=1 ∨ v=1) → e=0) (sharp:g=0 → r=1 → w=1 → k≤1) (ft:Frame j l i b v k r e w g a z u n D) (hj:4≤j) (hl:1≤l) (lj:l+3≤j) (h:2≤l) (mid:4≤l) {cash:ℤ} (pos:0≤cash) (floor:8*k-4*w-34-31*i≤cash) :
   0≤13*k+20*r-33*e-20*g+50*i-36*v+20*((2:ℤ)^l*D)+2*cash:=by
  obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft
@@ -613,15 +613,15 @@ private theorem uCUO (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
  have h18 : 0 ≤ -v ∨ 0 ≤ -e := by omega
  have h19 : 0 ≤ g ∧ 0 ≤ -(g) := by omega
  have h20 : 0 ≤ r+i-w := by omega
- have h22 : 0 ≤ -v ∨ 0 ≤ r-2 ∧ 0 ≤ -w := by omega
- have h24 : 0 ≤ d+k-r+w ∨ 0 ≤ d-k+r-w := by omega
- have h25 : 0 ≤ w+2*k+3*i-e := by omega
- have h26 : 0 ≤ w+2*k+3*i-3*v := by omega
+ have h22 : 0 ≤ -v ∨ 0 ≤ r-2 ∧ 0 ≤ -w := by lia
+ have h24 : 0 ≤ d+k-r+w ∨ 0 ≤ d-k+r-w := by lia
+ have h25 : 0 ≤ w+2*k+3*i-e := by lia
+ have h26 : 0 ≤ w+2*k+3*i-3*v := by lia
  have h27 : 0 ≤ r-e := by omega
  have h28 : 0 ≤ r-2*v := by omega
- have h31 : 0 ≤ k+w+i-v := by omega
+ have h31 : 0 ≤ k+w+i-v := by lia
  by_contra! bad65
- have bad : 0 ≤ -1-((24)*k+(23)*r+(-14)*e+(-5)*w+(-23)*g+(50)*i+(-64)*v+(23)*d) := by clear * - bad65;omega
+ have bad : 0 ≤ -1-((24)*k+(23)*r+(-14)*e+(-5)*w+(-23)*g+(50)*i+(-64)*v+(23)*d) := by clear * - bad65;lia
  exact _go 14 (_B 4 (_B 2 (_B 1 (_L r) (_L d)) (_B 3 (_L g) (_L k))) (_B 6 (_B 5 (_L i) (_L v)) (_B 7 (_L e) (_B 8 (_L w) (_L b))))) (_B 10 (_B 5 (_B 2 (_B 1 (_L (_p (_s (_n (-1)) (_a (_a (_a (_a (_a (_a (_a (_m 24 _v3) (_m 23 _v0)) (_m (-14) _v6)) (_m (-5) _v7)) (_m (-23) _v2)) (_m 50 _v4)) (_m (-64) _v5)) (_m 23 _v1))))) (_L (_p _v4))) (_B 3 (_L _cq8ea_16) (_B 4 (_L _cq8ea_17) (_L (_p _v2))))) (_B 7 (_B 6 (_L (_p (_g _v2))) (_L (_p _v8))) (_B 8 (_L _cq8ea_18) (_B 9 (_L _cq8ea_19) (_L _cq8ea_20))))) (_B 15 (_B 12 (_B 11 (_L _cq8ea_21) (_L _cq8ea_22)) (_B 13 (_L (_p (_s _v0 _v6))) (_B 14 (_L _cq8ea_23) (_L _cq8ea_26)))) (_B 17 (_B 16 (_L _cq8ea_0) (_L _cq8ea_2)) (_B 18 (_L _cq8ea_5) (_B 19 (_L _cq8ea_1) (_L _0)))))) (_J 9 (_J 8 (_V 10 0x112090d1c0c2e096a08370701062e052a010200) (_V 10 0x1121c103e0d2e0937131e0801062e0561010200)) (_J 2 (_J 3 (_V 9 0xb121b0b380a5c090b065c05830352020400) (_V 9 0x2112d40b250a01140a24841804502858303f6020c00)) (_C 4 0 (_V 9 0xf6132112d40b250a01140a248418045028583020c00) (_V 8 0x31131d112e0f120e170917050e020100)))) 19 ⟨⟨⟨⟨bad,h0⟩,⟨h17,⟨h18,h19.1⟩⟩⟩,⟨⟨h19.2,h2⟩,⟨h20,⟨h22,h24⟩⟩⟩⟩,⟨⟨⟨h25,h26⟩,⟨h27,⟨h28,h31⟩⟩⟩,⟨⟨h4,h6⟩,⟨h8,⟨h9,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
 private theorem uCUP (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (te:(k-r+w)%2=0)  (par:4∣d) (dp:32∣g∧(k-r+w)%4=0∧(0<g → -g≤8*d))
@@ -634,7 +634,7 @@ private theorem uCUP (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
  have h6 : 0 ≤ 1-e := by clear * - eu;omega
  have h8 : 0 ≤ k+i := by clear * - k0;omega
  have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
- have h16 : 0 ≤ g+8*d := by omega
+ have h16 : 0 ≤ g+8*d := by lia
  have h18 : 0 ≤ g-32 := by omega
  have h20 : 0 ≤ r-g := by omega
  have h21 : 0 ≤ w+r-2*g ∨ 0 ≤ r+i-2*g := by omega
@@ -684,13 +684,13 @@ private theorem uCUR (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
  have h16 : 0 ≤ g+8*d := by omega
  have h17 : 0 ≤ d+8 := by omega
  have h18 : 0 ≤ g-32 := by omega
- have h19 : 0 ≤ -v ∨ 0 ≤ e-1 := by omega
+ have h19 : 0 ≤ -v ∨ 0 ≤ e-1 := by lia
  have h20 : 0 ≤ w-2*g-a+r ∧ 0 ≤ -(w-2*g-a+r) := by omega
  have h21 : 0 ≤ 2*r+i-4*v-w := by omega
  have h22 : 0 ≤ 4*g+4*r-2*e+5*i+2-5*w := by omega
- have h23 : 0 ≤ -v ∨ 0 ≤ a-1 ∧ 0 ≤ 1-a := by omega
- have h25 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g ∧ 0 ≤ -8*d-g ∧ 0 ≤ g-3*(g/3)-1 ∨ 0 ≤ 16*d+g ∧ 0 ≤ -16*d-g ∧ 0 ≤ g-3*(g/3)-1 := by omega
- have h26 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g-1 ∨ 0 ≤ -8*d-g-1 ∨ 0 ≤ 9*g-8*(k-r+w) ∨ 0 ≤ 8*(k-r+w)-11*g := by omega
+ have h23 : 0 ≤ -v ∨ 0 ≤ a-1 ∧ 0 ≤ 1-a := by lia
+ have h25 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g ∧ 0 ≤ -8*d-g ∧ 0 ≤ g-3*(g/3)-1 ∨ 0 ≤ 16*d+g ∧ 0 ≤ -16*d-g ∧ 0 ≤ g-3*(g/3)-1 := by lia
+ have h26 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g-1 ∨ 0 ≤ -8*d-g-1 ∨ 0 ≤ 9*g-8*(k-r+w) ∨ 0 ≤ 8*(k-r+w)-11*g := by lia
  have h28 : 0 ≤ 3*r-2*g-a+2*i-3*v-1 ∨ 0 ≤ -e := by
   by_cases cap : 0 ≤ 3*r-2*g-a+2*i-3*v-1
   ·exact Or.inl cap
@@ -784,14 +784,14 @@ private theorem uCUq (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
  have h19 : 0 ≤ g ∧ 0 ≤ -(g) := by omega
  have h20 : 0 ≤ r+i-w := by omega
  have h22 : 0 ≤ -v ∨ 0 ≤ r-2 ∧ 0 ≤ -w := by omega
- have h24 : 0 ≤ d+k-r+w ∨ 0 ≤ d-k+r-w := by omega
- have h25 : 0 ≤ w+2*k+3*i-e := by omega
- have h26 : 0 ≤ w+2*k+3*i-3*v := by omega
+ have h24 : 0 ≤ d+k-r+w ∨ 0 ≤ d-k+r-w := by lia
+ have h25 : 0 ≤ w+2*k+3*i-e := by lia
+ have h26 : 0 ≤ w+2*k+3*i-3*v := by lia
  have h27 : 0 ≤ r-e := by omega
  have h28 : 0 ≤ r-2*v := by omega
- have h31 : 0 ≤ k+w+i-v := by omega
+ have h31 : 0 ≤ k+w+i-v := by lia
  by_contra! bad65
- have bad : 0 ≤ -1-((31)*k+(31)*r+(-14)*e+(-6)*w+(-31)*g+(63)*i+(-75)*v+(31)*d) := by clear * - bad65;omega
+ have bad : 0 ≤ -1-((31)*k+(31)*r+(-14)*e+(-6)*w+(-31)*g+(63)*i+(-75)*v+(31)*d) := by clear * - bad65;lia
  exact _go 12 (_B 4 (_B 2 (_B 1 (_L r) (_L d)) (_B 3 (_L g) (_L k))) (_B 6 (_B 5 (_L i) (_L v)) (_B 7 (_L e) (_B 8 (_L w) (_L b))))) (_B 10 (_B 5 (_B 2 (_B 1 (_L _cq8ea_28) (_L (_p _v4))) (_B 3 (_L _cq8ea_16) (_B 4 (_L _cq8ea_17) (_L (_p _v2))))) (_B 7 (_B 6 (_L (_p (_g _v2))) (_L (_p _v8))) (_B 8 (_L _cq8ea_18) (_B 9 (_L _cq8ea_19) (_L _cq8ea_20))))) (_B 15 (_B 12 (_B 11 (_L _cq8ea_21) (_L _cq8ea_22)) (_B 13 (_L (_p (_s _v0 _v6))) (_B 14 (_L _cq8ea_23) (_L _cq8ea_26)))) (_B 17 (_B 16 (_L _cq8ea_0) (_L _cq8ea_2)) (_B 18 (_L _cq8ea_5) (_B 19 (_L _cq8ea_1) (_L _0)))))) (_J 9 (_J 8 (_V 8 0xb0d0e0c1f09350825071f051a010100) (_V 8 0x1c104b0d3e094a1331083e057e010200)) (_J 2 (_J 3 (_V 9 0x3120e0b0e0a1f0903061f0515031e020100) (_V 9 0x312150b070a1f0903061f0507031e020100)) (_C 4 0 (_V 9 0x1e130312150b070a1f0903061f0507020100) (_V 8 0x33132511320f190e1f091f050e020100)))) 19 ⟨⟨⟨⟨bad,h0⟩,⟨h17,⟨h18,h19.1⟩⟩⟩,⟨⟨h19.2,h2⟩,⟨h20,⟨h22,h24⟩⟩⟩⟩,⟨⟨⟨h25,h26⟩,⟨h27,⟨h28,h31⟩⟩⟩,⟨⟨h4,h6⟩,⟨h8,⟨h9,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
 private theorem uCUr (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (te:(k-r+w)%2=0)  (par:4∣d) (dp:32∣g∧(k-r+w)%4=0∧(0<g → -g≤8*d))
@@ -804,7 +804,7 @@ private theorem uCUr (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
  have h6 : 0 ≤ 1-e := by clear * - eu;omega
  have h8 : 0 ≤ k+i := by clear * - k0;omega
  have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
- have h16 : 0 ≤ g+8*d := by omega
+ have h16 : 0 ≤ g+8*d := by lia
  have h18 : 0 ≤ g-32 := by omega
  have h20 : 0 ≤ r-g := by omega
  have h21 : 0 ≤ w+r-2*g ∨ 0 ≤ r+i-2*g := by omega
@@ -853,9 +853,9 @@ private theorem uCUt (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
  have h20 : 0 ≤ w-2*g-a+r ∧ 0 ≤ -(w-2*g-a+r) := by omega
  have h21 : 0 ≤ 2*r+i-4*v-w := by omega
  have h22 : 0 ≤ 4*g+4*r-2*e+5*i+2-5*w := by omega
- have h25 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g ∧ 0 ≤ -8*d-g ∧ 0 ≤ g-3*(g/3)-1 ∨ 0 ≤ 16*d+g ∧ 0 ≤ -16*d-g ∧ 0 ≤ g-3*(g/3)-1 := by omega
+ have h25 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g ∧ 0 ≤ -8*d-g ∧ 0 ≤ g-3*(g/3)-1 ∨ 0 ≤ 16*d+g ∧ 0 ≤ -16*d-g ∧ 0 ≤ g-3*(g/3)-1 := by lia
  have h26 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g-1 ∨ 0 ≤ -8*d-g-1 ∨ 0 ≤ 9*g-8*(k-r+w) ∨ 0 ≤ 8*(k-r+w)-11*g := by omega
- have h27 : 0 ≤ g+24*d ∨ 0 ≤ 16*d+g-1 ∨ 0 ≤ -16*d-g-1 ∨ 0 ≤ 21*g-16*(k-r+w) ∨ 0 ≤ 16*(k-r+w)-23*g := by omega
+ have h27 : 0 ≤ g+24*d ∨ 0 ≤ 16*d+g-1 ∨ 0 ≤ -16*d-g-1 ∨ 0 ≤ 21*g-16*(k-r+w) ∨ 0 ≤ 16*(k-r+w)-23*g := by lia
  have h31 : 0 ≤ 3*r-2*g-a+2*i-3*v-1 ∨ 0 ≤ 3*(g/3)-g := by
   by_cases cap : 0 ≤ 3*r-2*g-a+2*i-3*v-1
   ·exact Or.inl cap
@@ -1004,8 +1004,8 @@ private theorem uCVH (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
  have h20 : 0 ≤ w-2*g-a+r ∧ 0 ≤ -(w-2*g-a+r) := by omega
  have h21 : 0 ≤ 2*r+i-4*v-w := by omega
  have h22 : 0 ≤ 4*g+4*r-2*e+5*i+2-5*w := by omega
- have h23 : 0 ≤ -v ∨ 0 ≤ a-1 ∧ 0 ≤ 1-a := by omega
- have h25 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g ∧ 0 ≤ -8*d-g ∧ 0 ≤ g-3*(g/3)-1 ∨ 0 ≤ 16*d+g ∧ 0 ≤ -16*d-g ∧ 0 ≤ g-3*(g/3)-1 := by clear * - bl pd;omega
+ have h23 : 0 ≤ -v ∨ 0 ≤ a-1 ∧ 0 ≤ 1-a := by lia
+ have h25 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g ∧ 0 ≤ -8*d-g ∧ 0 ≤ g-3*(g/3)-1 ∨ 0 ≤ 16*d+g ∧ 0 ≤ -16*d-g ∧ 0 ≤ g-3*(g/3)-1 := by clear * - bl pd;lia
  have h26 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g-1 ∨ 0 ≤ -8*d-g-1 ∨ 0 ≤ 9*g-8*(k-r+w) ∨ 0 ≤ 8*(k-r+w)-11*g := by clear * - bl pd;omega
  have h31 : 0 ≤ 3*r-2*g-a+2*i-3*v-1 ∨ 0 ≤ 3*(g/3)-g := by
   by_cases cap : 0 ≤ 3*r-2*g-a+2*i-3*v-1
@@ -1100,7 +1100,7 @@ private theorem uCVM (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
  have h34 : 0 ≤ cash := by clear * - pos floor;omega
  have h35 : 0 ≤ cash-8*k+4*w+34+31*i := by clear * - pos floor;omega
  by_contra! bad65
- have bad : 0 ≤ -1-((135)*k+(150)*r+(-75)*e+(-21)*w+(-150)*g+(276)*i+(-350)*v+(150)*d+(4)*cash) := by clear * - bad65;omega
+ have bad : 0 ≤ -1-((135)*k+(150)*r+(-75)*e+(-21)*w+(-150)*g+(276)*i+(-350)*v+(150)*d+(4)*cash) := by clear * - bad65;lia
  exact _go 17 (_B 8 (_B 4 (_B 2 (_B 1 (_L r) (_L d)) (_B 3 (_L g) (_L k))) (_B 6 (_B 5 (_L i) (_L v)) (_B 7 (_L e) (_L w)))) (_B 12 (_B 10 (_B 9 (_L b) (_L ((r-e)/2))) (_B 11 (_L (0:ℤ)) (_L (0:ℤ)))) (_B 14 (_B 13 (_L cash) (_L (0:ℤ))) (_B 15 (_L (0:ℤ)) (_L ((k-r+w)/8)))))) (_B 15 (_B 7 (_B 3 (_B 1 (_L (_p (_s (_n (-1)) (_a (_a (_a (_a (_a (_a (_a (_a (_m 135 _v3) (_m 150 _v0)) (_m (-75) _v6)) (_m (-21) _v7)) (_m (-150) _v2)) (_m 276 _v4)) (_m (-350) _v5)) (_m 150 _v1)) (_m 4 _v12))))) (_B 2 (_L (_p _v4)) (_L _cq8ea_3))) (_B 5 (_B 4 (_L _cq8ea_4) (_L (_p (_s (_a (_s _v3 _v0) _v7) (_m 8 _v15))))) (_B 6 (_L (_p (_g (_s (_a (_s _v3 _v0) _v7) (_m 8 _v15))))) (_L (_p (_a _v1 (_n 8))))))) (_B 11 (_B 9 (_B 8 (_L _cq8ea_16) (_L _cq8ea_17)) (_B 10 (_L (_p _v8)) (_L (_p _v2)))) (_B 13 (_B 12 (_L (_p (_g _v2))) (_L _cq8ea_18)) (_B 14 (_L _cq8ea_19) (_L _cq8ea_20))))) (_B 23 (_B 19 (_B 17 (_B 16 (_L _cq8ea_21) (_L _cq8ea_22)) (_B 18 (_L (_p (_s _v0 _v6))) (_L _cq8ea_23))) (_B 21 (_B 20 (_L (_p _v5)) (_L (_p (_a (_a _v3 _v7) _v4)))) (_B 22 (_L (_p _v12)) (_L (_p (_a (_a (_a (_s _v12 (_m 8 _v3)) (_m 4 _v7)) (_n 34)) (_m 31 _v4))))))) (_B 27 (_B 25 (_B 24 (_L _cq8ea_0) (_L (_p _v6))) (_B 26 (_L _cq8ea_2) (_L _cq8ea_5))) (_B 29 (_B 28 (_L _cq8ea_1) (_L _0)) (_B 30 (_L _0) (_L _0)))))) (_J 14 (_J 13 (_C 3 7 (_C 4 0 (_C 15 0 (_V 11 0x781e041536124b11960ef20d9c0c960b0f0578010100) (_V 5 0x81e011d011c010c0104)) (_V 10 0x781d041536124b11870ef20d9c0c960b0f060100)) (_V 10 0xd070105898492c45cc38044828d980c960b23060100)) (_V 10 0x9602990f16111505780a4812c028e05940a700fa028d04b00a2c1b3c2810800)) (_J 7 (_J 8 (_V 10 0x6c6c4057cc4004b028f02580a38096028b1b0902330a2009782870400) (_V 10 0x511b3015050c0a40054428f07080a381c2028b510902330a201c682870c00)) (_C 4 0 (_V 10 0x71a0a71446cc054143029001510a3c1c2028e07080a2d442408cc2870c00) (_C 15 (-1) (_C 9 3 (_V 8 0x21e081d011701140113010701050103) (_V 12 0x4b029e01820a70546d74692c6004282970415960b1509960696020100)) (_V 12 0x362029d01680a70b86c052829a0c1501b10a48070828e01c20a2cb827841c06c42840300))))) 28 ⟨⟨⟨⟨bad,⟨h0,h11.1⟩⟩,⟨⟨h11.2,h15.1⟩,⟨h15.2,h16⟩⟩⟩,⟨⟨⟨h17,h19⟩,⟨h2,h20.1⟩⟩,⟨⟨h20.2,h21⟩,⟨h23,h25⟩⟩⟩⟩,⟨⟨⟨⟨h26,h27⟩,⟨h28,h29⟩⟩,⟨⟨h3,h31⟩,⟨h34,h35⟩⟩⟩,⟨⟨⟨h4,h5⟩,⟨h6,h8⟩⟩,⟨⟨h9,_r0⟩,⟨_r0,_r0⟩⟩⟩⟩⟩ (by decide +kernel)
 private theorem uCVN (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (te:(k-r+w)%2=0)  (par:4∣d) (dp:32∣g∧(k-r+w)%4=0∧(0<g → -g≤8*d))
@@ -1115,7 +1115,7 @@ private theorem uCVN (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
  have h16 : 0 ≤ g+8*d := by clear * - dp ge;omega
  have h18 : 0 ≤ g-64 := by omega
  have h20 : 0 ≤ r-g := by omega
- have h21 : 0 ≤ w+r-2*g ∨ 0 ≤ r+i-2*g := by omega
+ have h21 : 0 ≤ w+r-2*g ∨ 0 ≤ r+i-2*g := by lia
  have h25 : 0 ≤ cash := by clear * - pos floor;omega
  have h26 : 0 ≤ cash-8*k+4*w+34+31*i := by clear * - pos floor;omega
  by_contra! bad65
@@ -1170,7 +1170,7 @@ private theorem uCVP (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
  have h20 : 0 ≤ w-2*g-a+r ∧ 0 ≤ -(w-2*g-a+r) := by omega
  have h21 : 0 ≤ 2*r+i-4*v-w := by omega
  have h22 : 0 ≤ 4*g+4*r-2*e+5*i+2-5*w := by omega
- have h25 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g ∧ 0 ≤ -8*d-g ∧ 0 ≤ g-3*(g/3)-1 ∨ 0 ≤ 16*d+g ∧ 0 ≤ -16*d-g ∧ 0 ≤ g-3*(g/3)-1 := by clear * - bl pd;omega
+ have h25 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g ∧ 0 ≤ -8*d-g ∧ 0 ≤ g-3*(g/3)-1 ∨ 0 ≤ 16*d+g ∧ 0 ≤ -16*d-g ∧ 0 ≤ g-3*(g/3)-1 := by clear * - bl pd;lia
  have h26 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g-1 ∨ 0 ≤ -8*d-g-1 ∨ 0 ≤ 9*g-8*(k-r+w) ∨ 0 ≤ 8*(k-r+w)-11*g := by clear * - bl pd;omega
  have h31 : 0 ≤ 3*r-2*g-a+2*i-3*v-1 ∨ 0 ≤ 3*(g/3)-g := by
   by_cases cap : 0 ≤ 3*r-2*g-a+2*i-3*v-1

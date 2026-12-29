@@ -129,47 +129,6 @@ theorem pole74 (p:Site d h e n l u a r A B y s) :
    right;right;omega
   ·right;left;omega
  ·left;omega
-theorem uCRw  (p:Site d h e n l u a r A B y s)
- (tr:u3k B u e n a v)
- (pc:uADE n a e A B) (pair:(A+B)%2=0)
- (ne:A≠B+2*(a+e)+2)
- (ne4:B+2*(a+e)≠A+4) (ne6:B+2*(a+e)≠A+6):
- 12*(d+2*u)+18*v≤10*A+4*e+4*s+4*l:=by
- obtain ⟨pc,pp⟩:=pc
- have ⟨hp,hq⟩:=p.clip73 tr
- have dc:=p.dom73
- have hc:=p.rem73 tr
- have ha:=p.adv73 tr ⟨pc,pp⟩ pair
- have hpl:=p.pole74.1
- obtain ⟨d0,d2,hk,e0,nd,l0,u0,dis,ap,rp,An,Bn,df,eq,co,off,pole,out,odd,ev,op,sn,mk⟩:=p
- have ou:2*a≤e+2+3*n:=by omega
- have ab:(A+2≤B∧a+e=4*A) ∨ (A=B∧4*A≤a+e) ∨ (B+2≤A∧a+e=n+4*B):=by
-  clear * - nd pc pp pair
-  omega
- clear pc pp co off out odd ev pole df eq hk rp op
- have n0:0≤d+2*u:=by omega
- have evd:(d+2*u)%2=0:=by omega
- clear d0 d2
- have hmark:n=0 ∨ 1≤l ∨ a=0 ∨ 1≤s:=by
-  rcases (show n=0 ∨ n=1 by omega) with hn0|hn1
-  ·exact .inl hn0
-  ·rcases (show l=0 ∨ 1≤l by omega) with hl0|hl1
-   ·rcases (show a=0 ∨ 1≤a by omega) with ha0|ha1
-    ·exact .inr (.inr (.inl ha0))
-    ·exact .inr (.inr (.inr (mk hn1 hl0 ha1)))
-   ·exact .inr (.inl hl1)
- clear mk
- by_cases hA:18≤A
- ·rcases ab with ⟨ab,q⟩|⟨ab,q⟩|⟨ab,q⟩ <;>
-   rcases tr with hv|⟨hv,he,hn,hn',hv'⟩ <;>
-   rcases hmark with hmk|hmk|hmk|hmk <;>
-   linarith
- ·have hAl:A≤17:=by omega
-  clear hA
-  rcases ab with ⟨ab,q⟩|⟨ab,q⟩|⟨ab,q⟩ <;>
-   rcases tr with hv|⟨hv,he,hn,hn',hv'⟩ <;>
-   rcases hmark with hmk|hmk|hmk|hmk <;>
-   (interval_cases A <;> omega)
 theorem first75 {w:ℤ} (p:Site d h e n l u a r A B y s)
  (tr:u3k B u e n a v) (pc:uADE n a e A B) (wn:0≤w) (lo:A+B-1≤w):
  2*(d+2*u)+5*v≤e+s+l+3*w:=by
@@ -193,57 +152,18 @@ theorem first75 {w:ℤ} (p:Site d h e n l u a r A B y s)
  ·obtain ⟨pc,pp⟩:=pc
   have ap:1≤A:=by by_contra! ab; specialize pc (by omega);omega
   omega
-theorem knot75  (p:Site d h e n l u a r A B y s)
+set_option maxHeartbeats 24000000 in
+theorem off76 (p:Site d h e n l u a r A B y s)
  (tr:u3k B u e n a v)
  (pc:uADE n a e A B) (pair:(A+B)%2=0)
- (ne:A≠B+2*(a+e)+2)
- (ne4:B+2*(a+e)≠A+4) (ne6:B+2*(a+e)≠A+6):
- 12*(d+2*u)+20*v≤10*A+4*e+4*s+6*l:=by
- have old:=p.uCRw tr pc pair ne ne4 ne6
- have pos:=p.low
- rcases (show v=0 ∨ v=1 by rcases tr with h|h<;>omega) with h0 | h1
- ·omega
- clear old pos
- obtain ⟨pc,pp⟩:=pc
- have ⟨hp,hq⟩:=p.clip73 tr
- have dc:=p.dom73
- have hc:=p.rem73 tr
- have ha:=p.adv73 tr ⟨pc,pp⟩ pair
- obtain ⟨hpl,hpl2⟩:=p.pole74
- obtain ⟨d0,d2,hk,e0,nd,l0,u0,dis,ap,rp,An,Bn,df,eq,co,off,pole,out,odd,ev,op,sn,mk⟩:=p
- have ou:2*a≤e+2+3*n:=by omega
- have ab:(A+2≤B∧a+e=4*A) ∨ (A=B∧4*A≤a+e) ∨ (B+2≤A∧a+e=n+4*B):=by
-  clear * - nd pc pp pair
-  omega
- clear pc pp co off out odd ev pole df eq hk rp op
- have n0:0≤d+2*u:=by omega
- have evd:(d+2*u)%2=0:=by omega
- clear d0 d2
- have hmark:n=0 ∨ 1≤l ∨ a=0 ∨ 1≤s:=by
-  rcases (show n=0 ∨ n=1 by omega) with hn0|hn1
-  ·exact .inl hn0
-  ·rcases (show l=0 ∨ 1≤l by omega) with hl0|hl1
-   ·rcases (show a=0 ∨ 1≤a by omega) with ha0|ha1
-    ·exact .inr (.inr (.inl ha0))
-    ·exact .inr (.inr (.inr (mk hn1 hl0 ha1)))
-   ·exact .inr (.inl hl1)
- clear mk
- obtain ⟨hv,he,hn,hn',hv'⟩:= tr.resolve_left (by omega)
- by_cases hA:22≤A
- ·rcases ab with ⟨ab,q⟩|⟨ab,q⟩|⟨ab,q⟩ <;>
-   rcases hmark with hmk|hmk|hmk|hmk <;>
-   linarith
- ·have hAl:A≤21:=by omega
-  clear hA
-  rcases ab with ⟨ab,q⟩|⟨ab,q⟩|⟨ab,q⟩ <;>
-   rcases hmark with hmk|hmk|hmk|hmk <;>
-   (interval_cases A <;> first | omega | rcases hpl2 with h|h|h <;> omega)
-theorem wk74 {w z:ℤ} (p:Site d h e n l u a r A B y s)
- (tr:u3k B u e n a v)
- (pc:uADE n a e A B) (pair:(A+B)%2=0)
- (wn:0≤w) (wlow:A+B-2≤w) (w4:(A-B)%4=0 → A+B≤w)
- (zn:0≤z) (zle:A≤B+2*(a+e) → 3*A≤z) (zsym:2*A+B+2*(a+e)-4≤z):
- 24*(d+2*u)+74*v≤5*e+11*s+25*l+12*w+5*z+7*(h+l):=by
+ (extra:v=1 → 2*a+2*u≤e)
+ (ne:A≠B+2*(a+e)+2) (ne4:B+2*(a+e)≠A+4) (ne6:B+2*(a+e)≠A+6)
+ (n4:A≠B+2*(a+e)+4) (n12:A≠B+2*(a+e)+12):
+ 20*(d+2*u)+33*v≤16*A+6*e+7*s+(h+l):=by
+ have aid:u=0 ∨ a≠1 ∨ d+2*u≤2:=by
+  by_cases hh:0<u ∧ 0<d
+  ·exact .inr (.inl (p.even hh.2 (p.offR hh.1 hh.2)))
+  have:=p.node;have:=p.disj;have:=p.off;have:=p.low;omega
  obtain ⟨pc,pp⟩:=pc
  have ⟨hp,hq⟩:=p.clip73 tr
  have dc:=p.dom73
@@ -263,7 +183,60 @@ theorem wk74 {w z:ℤ} (p:Site d h e n l u a r A B y s)
    omega
   have:=out (by omega) (by omega) a0
   omega
- clear pc pp co off out odd ev pole df eq rp op
+ clear pc pp co off out odd ev pole df eq rp
+ have n0:0≤d+2*u:=by omega
+ have evd:(d+2*u)%2=0:=by omega
+ clear d0 d2
+ have hmark:n=0 ∨ 1≤l ∨ a=0 ∨ 1≤s:=by
+  rcases (show n=0 ∨ n=1 by omega) with hn0|hn1
+  ·exact .inl hn0
+  ·rcases (show l=0 ∨ 1≤l by omega) with hl0|hl1
+   ·rcases (show a=0 ∨ 1≤a by omega) with ha0|ha1
+    ·exact .inr (.inr (.inl ha0))
+    ·exact .inr (.inr (.inr (mk hn1 hl0 ha1)))
+   ·exact .inr (.inl hl1)
+ clear mk
+ by_contra! bad
+ rcases tr with hv|⟨hv,he,hn,hn',hv'⟩
+ ·have heq:1≤e ∨ 5*(d+2*u)≤4*A+2*n:=by
+   rcases (show e=0 ∨ 1≤e by omega) with he0|he1
+   ·exact .inr (hq he0)
+   ·exact .inl he1
+  clear * - hv bad evd hk e0 nd l0 u0 ap Bn op sn hmark ab pair ne n12 hp heq rare An n0
+  have ee:e≤2:=by clear * - hv hp sn hk n0 bad;omega
+  grind -ring
+ ·specialize extra hv
+  have hm:1≤l ∨ 1≤s:=by clear * - hmark hn' hv' hn;omega
+  clear * - hv he hn hn' hv' extra bad evd hk hm pair n4 ne6 aid hpl2 sn l0 dc u0 ab dis hp n0
+  have ee:e≤6:=by clear * - hv hp sn hk n0 bad;omega
+  grind -ring
+set_option maxHeartbeats 22000000 in
+theorem wk74 {w z:ℤ} (p:Site d h e n l u a r A B y s)
+ (tr:u3k B u e n a v)
+ (pc:uADE n a e A B) (pair:(A+B)%2=0)
+ (wn:0≤w) (wlow:A+B-2≤w) (w4:(A-B)%4=0 → A+B≤w)
+ (zn:0≤z) (zle:A≤B+2*(a+e) → 3*A≤z) (zsym:2*A+B+2*(a+e)-4≤z):
+ 34*(d+2*u)+104*v≤8*e+17*s+14*l+17*w+7*z+9*(h+l):=by
+ obtain ⟨pc,pp⟩:=pc
+ have ⟨hp,hq⟩:=p.clip73 tr
+ have dc:=p.dom73
+ have hc:=p.rem73 tr
+ have ha:=p.adv73 tr ⟨pc,pp⟩ pair
+ obtain ⟨hpl1,hpl2⟩:=p.pole74
+ obtain ⟨d0,d2,hk,e0,nd,l0,u0,dis,ap,rp,An,Bn,df,eq,co,off,pole,out,odd,ev,op,sn,mk⟩:=p
+ have ou:2*a≤e+2+3*n:=by omega
+ have ab:(A+2≤B∧a+e=4*A) ∨ (A=B∧4*A≤a+e) ∨ (B+2≤A∧a+e=n+4*B):=by
+  clear * - nd pc pp pair
+  omega
+ have rare:d+2*u=2 → n=1 → a=0 → A=2 → e≤1 → 2≤h:=by
+  intro j n1 a0 A2 e1
+  by_cases dd:0<d
+  ·have r0:r=0:=by have:=co dd;have:=odd dd;omega
+   have:=pole dd (by omega)
+   omega
+  have:=out (by omega) (by omega) a0
+  omega
+ clear pc pp co off out odd ev pole df eq rp
  have n0:0≤d+2*u:=by omega
  have evd:(d+2*u)%2=0:=by omega
  clear d0 d2
@@ -297,15 +270,15 @@ theorem wk74 {w z:ℤ} (p:Site d h e n l u a r A B y s)
     ·have hw:=w4 h4; clear w4
      by_cases hg:A≤B+2*(a+e)
      ·have hz:=zle hg; clear zle
-      interval_cases A <;> first | omega | (rcases hmark with hmk|hmk|hmk|hmk <;> rcases heq with he1|he0 <;> rcases hpl2 with hpl|hpl|hpl <;> omega)
+      lia
      ·clear zle
-      interval_cases A <;> first | omega | (rcases hmark with hmk|hmk|hmk|hmk <;> rcases heq with he1|he0 <;> rcases hpl2 with hpl|hpl|hpl <;> omega)
+      lia
     ·clear w4
      by_cases hg:A≤B+2*(a+e)
      ·have hz:=zle hg; clear zle
-      interval_cases A <;> first | omega | (rcases hmark with hmk|hmk|hmk|hmk <;> rcases heq with he1|he0 <;> rcases hpl2 with hpl|hpl|hpl <;> omega)
+      interval_cases A <;> lia
      ·clear zle
-      interval_cases A <;> first | omega | (rcases hmark with hmk|hmk|hmk|hmk <;> rcases heq with he1|he0 <;> rcases hpl2 with hpl|hpl|hpl <;> omega))
+      lia)
 end Site
 end
 end ProximityPrize.SubmissionBinaryLower.ubQ.ub2
@@ -320,10 +293,10 @@ namespace Jet73
 variable {F:Type*} [Field F] [CharP F 2]
 local notation (priority := high) "X" => Polynomial.X
 def Band (t l s v:ℤ):Prop:=
- s+2*v≤279038 ∧
- 952193*t+1268492*l+86174*s≤311933000000+1095331*v ∧
- 925483*t+1209020*l+33050*s≤293958000000+1142406*v ∧
- 945591*t+1241726*l+71386*s≤306642794421+1098262*v
+ s+2*v≤282503 ∧
+ 952193*t+1268492*l+86174*s≤312724000000+1095331*v ∧
+ 925483*t+1209020*l+33050*s≤294634000000+1142406*v ∧
+ 945591*t+1241726*l+71386*s≤307394101404+1098262*v
 
 theorem gate {t l v D u T e A s:ℤ}
  (cap:Caps t l v D u T e)
@@ -334,18 +307,17 @@ theorem gate {t l v D u T e A s:ℤ}
  (rem:5*(D+2*u)+12*v≤4*A+4*e+2*s+2*l):
  2*e+2*s+2*l+3*(t+e)<4*(D+2*u)+10*v ∧
  10*A+8*e+2*s+2*l<12*(D+2*u)+24*v ∧
- (10*A+4*e+4*s+4*l<12*(D+2*u)+18*v ∨ 10*A+4*e+4*s+6*l<12*(D+2*u)+20*v) ∧
+ (∀b:ℤ,2*b+T≤2*t+2*l → 16*A+6*e+7*s+b<20*(D+2*u)+33*v) ∧
  (t+e<2097152 ∧
   ∀w z b:ℤ,4*w+2097152≤4*A+t+e → 4*z+2097152≤8*A+9*(t+e) →
   2*b+T≤2*t+2*l →
-  5*e+11*s+25*l+12*w+5*z+7*b<24*(D+2*u)+74*v):=by
+  8*e+17*s+14*l+17*w+7*z+9*b<34*(D+2*u)+104*v):=by
  obtain ⟨h0,h1,h2,h3⟩:=mark
  obtain ⟨_,_,_,_,_,_,_,_,_,_⟩:=cap
  refine ⟨?_,?_,?_,?_⟩
  ·linarith
  ·linarith
- ·by_contra! h
-  linarith
+ ·intro b hb; linarith
  ·refine ⟨by linarith,?_⟩
   intro w z b hw hz hb
   linarith
@@ -570,6 +542,70 @@ theorem shrink (x:F) {A G:F[X]} (h:(A*G).derivative=0) (k:F[X]) {r:ℕ}
  apply scale_pow
  rw[show A*G=((X-C x)^r)^2*(a*g) by rw[h1,h2];ring,derivative_mul,sq,zero_mul,zero_add] at h
  exact (mul_eq_zero.mp h).resolve_left (pow_ne_zero 2 (pow_ne_zero r (X_sub_C_ne_zero x)))
+private theorem push8 (x:F) (a g k:F[X]):
+ knot k ((X-C x)^8*a) g=(X-C x)^16*knot k a g:=by
+ have u1:hasseDeriv 1 ((X-C x)^8)=0:=unl 3 1 (by decide) _
+ have u2:hasseDeriv 2 ((X-C x)^8)=0:=unl 3 2 (by decide) _
+ have u3:hasseDeriv 3 ((X-C x)^8)=0:=unl 3 3 (by decide) _
+ have u4:hasseDeriv 4 ((X-C x)^8)=0:=unl 3 4 (by decide) _
+ unfold knot hasseD
+ rw[mul4,mul2,u1,u2,u3,u4,hasseDeriv_zero,LinearMap.id_apply,LinearMap.id_apply]
+ ring
+
+private theorem push4 (x:F) (a g k:F[X]):
+ knot k ((X-C x)^4*a) g=(X-C x)^4*((X-C x)^4*knot k a g+a^2*g):=by
+ have u1:hasseDeriv 1 ((X-C x)^4)=0:=unl 2 1 (by decide) _
+ have u2:hasseDeriv 2 ((X-C x)^4)=0:=unl 2 2 (by decide) _
+ have u3:hasseDeriv 3 ((X-C x)^4)=0:=unl 2 3 (by decide) _
+ have u4:hasseDeriv 4 ((X-C x)^4)=1:=by
+  have ht:=uyv 2 1 (X-C x)
+  change hasseDeriv 4 ((X-C x)^4)=(hasseDeriv 1 (X-C x))^4 at ht
+  rw[ht,hasseDeriv_one,derivative_X_sub_C,one_pow]
+ unfold knot hasseD
+ rw[mul4,mul2,u1,u2,u3,u4,hasseDeriv_zero,LinearMap.id_apply,LinearMap.id_apply]
+ ring
+
+theorem knot76 (x:F) {A G:F[X]} (an:A≠0) (gn:G≠0) (h:(A*G).derivative=0)
+ (k:F[X]) (off:mult x A=mult x G+4 ∨ mult x A=mult x G+12) : knot k A G≠0:=by
+ obtain ⟨a,g,ha,hg,he⟩:=shrink x h k (r:=G.rootMultiplicity x)
+  (by change mult x G≤_;omega) le_rfl
+ have na:a≠0:=by intro z;simp[ha,z] at an
+ have ng:g≠0:=by intro z;apply gn;rw[hg,z,mul_zero]
+ have nc:=pow_ne_zero (G.rootMultiplicity x) (X_sub_C_ne_zero x)
+ have va:=congrArg (mult x) ha
+ have vg:=congrArg (mult x) hg
+ rw[mult_mul _ nc na] at va
+ rw[mult_mul _ nc ng] at vg
+ have u:g.eval x≠0:=by
+  intro z
+  obtain ⟨l,hl⟩:=dvd_iff_isRoot.mpr (show IsRoot g x from z)
+  have w:=orddiv x ng 1 (by rw[pow_one];exact ⟨l,hl⟩)
+  simp only[mult,rootMultiplicity_X_sub_C_pow] at vg w;omega
+ have deg:a.rootMultiplicity x=4 ∨ a.rootMultiplicity x=12:=by
+  simp only[mult,rootMultiplicity_X_sub_C_pow] at va off;omega
+ obtain ⟨b,hb⟩:=pow_rootMultiplicity_dvd a x
+ have nb:b≠0:=by intro z;apply na;rw[hb,z,mul_zero]
+ have un:b.eval x≠0:=by
+  intro z
+  have w:=orddiv x nb 1 (by rw[pow_one];exact dvd_iff_isRoot.mpr z)
+  have aa:=congrArg (mult x) hb
+  rw[mult_mul _ (pow_ne_zero _ (X_sub_C_ne_zero _)) nb] at aa
+  simp only[mult,rootMultiplicity_X_sub_C_pow] at aa w;omega
+ have four:knot k ((X-C x)^4*b) g≠0:=by
+  rw[push4]
+  apply mul_ne_zero (pow_ne_zero _ (X_sub_C_ne_zero _))
+  intro zero
+  have:=congrArg (eval x) zero
+  simp[un,u] at this
+ rw[he]
+ apply mul_ne_zero (pow_ne_zero _ (X_sub_C_ne_zero _))
+ rcases deg with dd|dd
+ ·rw[dd] at hb
+  rwa[hb]
+ ·rw[dd,show (12:ℕ)=8+4 by decide,pow_add,mul_assoc] at hb
+  rw[hb,push8]
+  exact mul_ne_zero (pow_ne_zero _ (X_sub_C_ne_zero _)) four
+
 theorem knot_ne (x:F) {A G:F[X]} (an:A≠0) (gn:G≠0) (h:(A*G).derivative=0)
  (k:F[X]) (off:mult x A=mult x G+2) : knot k A G≠0:=by
  obtain ⟨a,g,ha,hg,he⟩:=shrink x h k (r:=G.rootMultiplicity x)

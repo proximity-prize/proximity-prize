@@ -32,41 +32,41 @@ theorem uCcW {j l:ℕ} (lj:l+3≤j) (h:l=1):
   specialize sharp g0
   subst g
   clear an zn dv16
-  by_cases hk:k=0 <;> rcases zl with zl|zl <;> omega
- have pos:16≤g:=by omega
+  by_cases hk:k=0 <;> rcases zl with zl|zl <;> lia
+ have pos:16≤g:=by lia
  clear node sharp
  subst z
  rcases ht with ⟨a,b,c,d,e⟩|⟨k0,d,hv,hu,nn,fc⟩|⟨aw,uw,vw,xw⟩
- ·rcases c with c|c <;> omega
- ·have mm:2*D≥g-r-i:=by omega
-  have st:3*w≤2*r-4*v+3*i:=by omega
+ ·rcases c with c|c <;> lia
+ ·have mm:2*D≥g-r-i:=by lia
+  have st:3*w≤2*r-4*v+3*i:=by lia
   have lower:20*k+20*r+ -9*e+ -4*w+ -20*g+41*i+ -63*v+20*(2*D)≥4*r-9*e-3*i-31*v:=by
-   clear * - mm st k0;omega
+   clear * - mm st k0;lia
   by_cases hi:10≤r
-  ·clear * - lower hi eu iv vn ii;omega
+  ·clear * - lower hi eu iv vn ii;lia
   clear * - k0 mm st er hi rn ii vn iv ve hv eu en dv16
-  have cs:i=0∧v=0∨i=1∧v=0∨i=0∧v=1:=by omega
-  rcases cs with ⟨hi,hv0⟩|⟨hi,hv0⟩|⟨hi,hv0⟩ <;> subst i <;> subst v <;> interval_cases r <;> omega
- ·have bd:2*g+a≤3*r+i-4*v:=by omega
+  have cs:i=0∧v=0∨i=1∧v=0∨i=0∧v=1:=by lia
+  rcases cs with ⟨hi,hv0⟩|⟨hi,hv0⟩|⟨hi,hv0⟩ <;> subst i <;> subst v <;> interval_cases r <;> lia
+ ·have bd:2*g+a≤3*r+i-4*v:=by lia
   have lower:20*k+20*r+ -9*e+ -4*w+ -20*g+41*i+ -63*v+20*(2*D)≥14*r-8*g+6*a-9*e+11*i-23*v-40:=by
-   clear * - lo aw so bn;omega
+   clear * - lo aw so bn;lia
   by_cases h:14*r-8*g≥72
-  ·clear * - lower h an eu iv ii;omega
-  have gt:g=16∨g=32∨g=48:=by omega
+  ·clear * - lower h an eu iv ii;lia
+  have gt:g=16∨g=32∨g=48:=by lia
   clear * - gt h en eu er iv ii vn ve lo aw uw vw xw so bn ord an
   rcases gt with t|t|t <;> subst g
-  ·obtain ⟨h1,h2⟩:10≤r∧r≤14:=by omega
+  ·obtain ⟨h1,h2⟩:10≤r∧r≤14:=by lia
    by_cases rr:r=11
    ·subst r
-    have ul:10≤u:=by omega
-    have dl:10≤D+u:=by clear * - ul lo;omega
-    have uw:21≤w∧w≤22:=by omega
-    by_cases hi:i=0 <;> omega
-   interval_cases r <;> by_cases hi:i=0 <;> omega
-  ·obtain ⟨h1,h2⟩:21≤r∧r≤23:=by omega
-   interval_cases r <;> by_cases hi:i=0 <;> omega
-  ·obtain ⟨h1,h2⟩:31≤r∧r≤32:=by omega
-   interval_cases r <;> by_cases hi:i=0 <;> omega
+    have ul:10≤u:=by lia
+    have dl:10≤D+u:=by clear * - ul lo;lia
+    have uw:21≤w∧w≤22:=by lia
+    by_cases hi:i=0 <;> lia
+   interval_cases r <;> by_cases hi:i=0 <;> lia
+  ·obtain ⟨h1,h2⟩:21≤r∧r≤23:=by lia
+   interval_cases r <;> by_cases hi:i=0 <;> lia
+  ·obtain ⟨h1,h2⟩:31≤r∧r≤32:=by lia
+   interval_cases r <;> by_cases hi:i=0 <;> lia
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsTOneMove73
 
@@ -85,78 +85,78 @@ theorem uDF5 {i b v k r e w g a z u n D y:ℤ}
  norm_num at parts gd zd ord
  rcases parts with ⟨zero,wi,neg,three,d⟩|⟨positive,eq,ve,pp⟩
  ·rw[uhd,if_pos zero]
-  have re:0≤r-e:=by omega
+  have re:0≤r-e:=by lia
   by_cases h:v=1
   ·specialize three h
-   have hp:(e+u)%2=(k+w)%2:=by clear * - ord zd er;omega
+   have hp:(e+u)%2=(k+w)%2:=by clear * - ord zd er;lia
    by_cases h0:w=0
-   ·by_cases h2:k=2<;>omega
-   omega
-  have v0:v=0:=by omega
-  have hp:(e+u)%2=(k+w)%2:=by clear * - ord zd er;omega
+   ·by_cases h2:k=2<;>lia
+   lia
+  have v0:v=0:=by lia
+  have hp:(e+u)%2=(k+w)%2:=by clear * - ord zd er;lia
   clear * - v0 zero wi neg hp ii bi bn ki so re rn eu yl er
   by_cases high:0 < i
-  ·omega
-  have hi:i=0:=by omega
+  ·lia
+  have hi:i=0:=by lia
   subst i
   by_cases t:k≤1
   ·by_cases h:k≤0
    ·by_cases h1:w<0
-    ·specialize neg h1;omega
-    have kw:k=0∧w=0:=by omega
-    omega
-   have k1:k=1:=by omega
+    ·specialize neg h1;lia
+    have kw:k=0∧w=0:=by lia
+    lia
+   have k1:k=1:=by lia
    subst k
-   by_cases h1:w=1<;>omega
-  omega
- have pos:0<g:=by omega
+   by_cases h1:w=1<;>lia
+  lia
+ have pos:0<g:=by lia
  have save:2*r-w+2*i-4*v≤uhd i v r w g:=by
   rw[uhd,if_neg (ne_of_gt pos)];exact le_max_right _ _
  have small:=no pos
  rcases pp with ⟨gr,c,d,w1,w2⟩|⟨kr,gd1,vr,hu,hn,alt⟩|⟨wr,wl,ww,va⟩
- ·omega
+ ·lia
  ·obtain ⟨nd,dy,ny'⟩:=ny hu hn pos
-  have he0:e≤r:=by omega
-  have kk:0≤k:=by omega
+  have he0:e≤r:=by lia
+  have kk:0≤k:=by lia
   by_cases hv:v=1
   ·specialize ve hv
    specialize vr hv
    by_cases hi:5≤k
-   ·omega
-   have kb:k≤4:=by omega
-   interval_cases k <;> omega
-  have h0:v=0:=by omega
-  have rb:r≤3*k+3*i-b:=by omega
+   ·lia
+   have kb:k≤4:=by lia
+   interval_cases k <;> lia
+  have h0:v=0:=by lia
+  have rb:r≤3*k+3*i-b:=by lia
   rcases ny' with cut|cut
   ·by_cases hi:k=0
-   ·by_cases hi2:i=0 <;> omega
-   omega
-  omega
- have re:0≤r-e:=by omega
- have lo':e+u=4*((e+u)/4)+(e+u)%2:=by clear * - tw;omega
+   ·by_cases hi2:i=0 <;> lia
+   lia
+  lia
+ have re:0≤r-e:=by lia
+ have lo':e+u=4*((e+u)/4)+(e+u)%2:=by clear * - tw;lia
  by_cases h:0 < i
- ·omega
- have hi:i=0:=by omega
+ ·lia
+ have hi:i=0:=by lia
  by_cases h:v=1
  ·specialize va h
-  omega
- have hv:v=0:=by omega
- have hb:b=0:=by omega
+  lia
+ have hv:v=0:=by lia
+ have hb:b=0:=by lia
  subst i v z b
  let δ:=2*k-w
  let h':=2*r-w
  have key:0≤δ∧0≤h'∧2*(e+u)=6*e+8*((r-e)/2)+δ-3*h':=by
   unfold δ h'
   clear * - er ord so bn wl
-  omega
+  lia
  have pe: e+4*((e+u)%2)≤a+2*δ+2*h':=by
   clear * - key en eu an lo'
   by_cases stop:3≤δ+h'
-  ·omega
-  interval_cases e <;> omega
+  ·lia
+  interval_cases e <;> lia
  unfold δ h' at pe
  clear * - pe save wr yl
- omega
+ lia
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsRatioSlack71
 
@@ -769,9 +769,9 @@ private lemma uxa (x:F) {P Q:F[X]} (Pn:P≠0) (Qn:Q≠0)
  by_contra h
  push Not at h
  have hP:X-C x∣P:=by
-  rw[← pow_one (X-C x),← le_rootMultiplicity_iff Pn]; omega
+  rw[← pow_one (X-C x),← le_rootMultiplicity_iff Pn]; lia
  have hQ:X-C x∣Q:=by
-  rw[← pow_one (X-C x),← le_rootMultiplicity_iff Qn]; omega
+  rw[← pow_one (X-C x),← le_rootMultiplicity_iff Qn]; lia
  exact (irreducible_X_sub_C x).not_isUnit (cop.isUnit_of_dvd' hP hQ)
 omit [CharP F 2] in
 private lemma u1c (x:F) {P Q:F[X]} (Pn:P≠0) (Qn:Q≠0)

@@ -546,3 +546,122 @@ theorem uti {w W WF s q T H J JB:ℕ}
    (shearRatio d) F (source q T u) s J slope gs cap.le capG
  exact urR hw hs x y reg ex regularSites depth k m b br be er cover mark
   fc F heq height irr slope inv fweight hwf quartic ord kreg regF u v proper bound primary rtests L exForm etests
+end
+end ProximityPrize.SubmissionBinaryLower.uda
+
+namespace ProximityPrize.SubmissionBinaryLower.UgZUtiCore
+open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open ubl (wY)
+open ubi ubw ucq ucZ ucK uck ucz udC ueF ueS ucb udR ucF uby uda ubY udo
+open udH (udb feeRows)
+open udj (regular three)
+open ucg (count)
+open ubx (A linePow)
+open udD (G_val)
+open ucu (exceptionalCount)
+open UgZCore
+open scoped Classical BigOperators
+set_option maxHeartbeats 3000000
+set_option maxRecDepth 6500
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+
+theorem tail_debt_uti (c : Cfg) (hstep : c.excStep = 2) (hJs : 2 ≤ c.J + c.s) (n T H : ℕ) (ht : H ≤ T) :
+    (Fintype.card (ud2 (Fin n) c.s (c.J + c.s) T H (fun _ => c.e)) : ℤ) -
+     Fintype.card (ud7 (Fin n) c.s (c.J + c.s) T H (fun _ => c.e) (fun _ => 2)) ≤
+     n * (2 * c.ufrV * ((T : ℤ) + 1) + c.uf7V * H) := by
+  have single :
+      (∑ i : Fin c.e, (((ugH c.s (c.J + c.s) T H i.val).card : ℤ) - (ugN c.s (c.J + c.s) T H 2 i.val).card)) ≤
+      2 * c.ufrV * ((T : ℤ) + 1) + c.uf7V * H := by
+    have hsum : (∑ i ∈ Finset.range c.e, ((c.s : ℤ) + 2 * i + 1) * (2 * ((T : ℤ) + i * H + 1) + ((c.J : ℤ) + c.s + 5 * (i : ℤ) + 1) * H)) =
+        2 * c.ufrV * ((T : ℤ) + 1) + c.uf7V * H := by
+      have hsplit : (∑ i ∈ Finset.range c.e, ((c.s : ℤ) + 2 * i + 1) * (2 * ((T : ℤ) + i * H + 1) + ((c.J : ℤ) + c.s + 5 * (i : ℤ) + 1) * H)) =
+          (2 * ((T : ℤ) + 1)) * (∑ i ∈ Finset.range c.e, ((c.s : ℤ) + 2 * i + 1)) +
+          (H : ℤ) * (∑ i ∈ Finset.range c.e, ((c.s : ℤ) + 2 * i + 1) * (2 * (i : ℤ) + ((c.J : ℤ) + c.s) + 5 * i + 1)) := by
+        rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+        apply Finset.sum_congr rfl; intro i _; ring
+      have hu1 := sum_ufr c; have hu2 := sum_uf7 c; rw [hstep] at hu1 hu2
+      push_cast at hu1 hu2; rw [hsplit, hu1, hu2]; ring
+    rw [← hsum, ← Fin.sum_univ_eq_sum_range]
+    apply Finset.sum_le_sum; intro i _
+    unfold ugH ugN; rw [card_box, card_box]
+    have h1 : H ≤ T + i.val * H := ht.trans (Nat.le_add_right ..)
+    have h2 : 2 ≤ c.J + c.s + 5 * i.val := hJs.trans (Nat.le_add_right ..)
+    push_cast [Nat.cast_sub h1, Nat.cast_sub h2]
+    have nn : 0 ≤ ((c.s : ℤ) + 3 * (i : ℕ) + 1) * (2 * (H : ℤ)) := by positivity
+    nlinarith only [nn]
+  have hr : (Fintype.card (ud2 (Fin n) c.s (c.J + c.s) T H (fun _ => c.e)) : ℤ) =
+      (n : ℤ) * (∑ i : Fin c.e, ((ugH c.s (c.J + c.s) T H i.val).card : ℤ)) := by
+    simp only [ud2, Fintype.card_sigma, Fintype.card_coe, Finset.sum_const,
+      Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_mul, Nat.cast_sum, Nat.cast_id]
+  have hc : (Fintype.card (ud7 (Fin n) c.s (c.J + c.s) T H (fun _ => c.e) (fun _ => 2)) : ℤ) =
+      (n : ℤ) * (∑ i : Fin c.e, ((ugN c.s (c.J + c.s) T H 2 i.val).card : ℤ)) := by
+    simp only [ud7, Fintype.card_sigma, Fintype.card_coe, Finset.sum_const,
+      Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_mul, Nat.cast_sum, Nat.cast_id]
+  rw [hr, hc, ← mul_sub, ← Finset.sum_sub_distrib]
+  exact mul_le_mul_of_nonneg_left single (Nat.cast_nonneg n)
+
+theorem ugZ {c : Cfg} (cert : Cert c) (htight : c.isTight = false) (hstep : c.excStep = 2)
+    {u₀ u₁ : I → K} {q : ℕ} (hq : q = 1 ∨ q = 2)
+    (f : Model u₀ u₁ q) (window : ResidualWindow f)
+    (kcap : ∀ i, f.k i ≤ 3) (hi : f.WF ≤ 5667430) (_n3 : (three f).card ≤ 94168)
+    (d : K[X][X]) (red : IsReduced ((f.F.coeff 1).coeff 4) d)
+    (S : Finset K) (P : K → K[X]) (Az : K → Finset I)
+    (native : ∀ z ∈ S, Nonempty (NativeAt f z (P z) (Az z)))
+    (gap : ∀ z ∈ S, G_val f.WF f.k (Az z) < 81301)
+    (pass : c.udx q ((f.WF : ℤ) - 5242874) (count f.k 0) (count f.k 1) (count f.k 3) (exceptionalCount f) d.natDegree) :
+    FamilyPayment u₀ u₁ q S P Az (c.pBud1 * q + 2097152 * (42 * q)) := by
+  classical
+  have ok := of_decide_eq_true cert.hok
+  have hs1 : 1 ≤ c.s := by omega
+  have hJs2 : 2 ≤ c.J + c.s := by omega
+  let H := mixed q f.F; let h := seedDegree d; let T := c.aux1 * q
+  obtain ⟨hT, hbud⟩ := setup_budget cert hq f window kcap hi d red pass
+  simp only [htight, Bool.false_eq_true, ↓reduceIte, sub_zero] at hbud
+  have rr := rr_tests cert T H
+  have td := (tail_debt_uti c hstep hJs2 (excTwo f).card T H hT).trans_eq (by rw [ud4])
+  have num_surp :
+      (∑ i, Fintype.card (Seeds (c.primaryDepth f i) c.s q T)) +
+       (regular f).card * Fintype.card (ubo.Tests (c.b + c.r) c.s c.r c.J (T + c.s * H)) +
+       Fintype.card (ud2 (Fin (excTwo f).card) c.s (c.J + c.s) T H (fun _ => c.e)) +
+       Fintype.card (GradedSlots wY (c.weight f - f.WF) (c.s - 1) q (T - H) (c.J - 4) d.natDegree h) <
+      Fintype.card (GradedSlots wY (c.weight f) c.s q T c.J d.natDegree h) +
+       (∑ i, Fintype.card (Seeds (c.primaryDepth f i - f.k i) (c.s - 1) q (T - H))) +
+       Fintype.card (ud7 (Fin (excTwo f).card) c.s (c.J + c.s) T H (fun _ => c.e) (fun _ => 2)) := by
+    apply Int.ofNat_lt.mp; push_cast; rw [rr]; dsimp only [T, H, h] at hbud td ⊢; push_cast at hbud td ⊢; linarith only [hbud, td]
+  obtain ⟨r, rmem, ronto⟩ := uex (regular f)
+  obtain ⟨e, emem, eonto⟩ := uex (excTwo f)
+  choose L Ln Lb Lf using fun i => exc_tail c f le_rfl (e i) (emem i)
+  have facts (j : Fin (regular f).card) := ueH c f (r j) (rmem j)
+  have num_full :
+      (∑ i, Fintype.card (Seeds (c.primaryDepth f i) c.s q T)) +
+       (∑ j, Fintype.card (ubo.Tests (c.primaryDepth f (r j)) c.s c.r c.J (T + c.s * H))) +
+       Fintype.card (ud2 (Fin (excTwo f).card) c.s (c.J + c.s) T H (fun _ => c.e)) +
+       Fintype.card (GradedSlots wY (c.weight f - wdeg wY f.F) (c.s - 1) q (T - mixed q f.F) (c.J - 4) d.natDegree h) <
+      Fintype.card (GradedSlots wY (c.weight f) c.s q T c.J d.natDegree h) +
+       (∑ i, Fintype.card (Seeds (c.primaryDepth f i - f.k i) (c.s - 1) q (T - H))) +
+       Fintype.card (ud7 (Fin (excTwo f).card) c.s (c.J + c.s) T H (fun _ => c.e) (fun _ => 2)) := by
+    have tc := ugx (fun j => c.primaryDepth f (r j)) c.s c.r c.J (T + c.s * H) (fun j => (facts j).2.2.1)
+    have gc := ugk (congrArg (c.weight f - ·) f.fw) wY (c.s - 1) q (T - H) (c.J - 4) d.natDegree h
+    rw [tc, gc]; exact num_surp
+  have cover (i : I) (hi' : i ∈ regular f) : ∃ j, r j = i ∧ c.r = c.r := by
+    obtain ⟨j, hj⟩ := ronto i hi'; exact ⟨j, hj, rfl⟩
+  have mark (i : I) (non : c.missDepth f i ≠ 0) :
+      (∃ j, r j = i ∧ c.r = c.missDepth f i) ∨ (∃ j, e j = i ∧ c.e = c.missDepth f i) := by
+    by_cases hr : i ∈ regular f
+    · obtain ⟨j, hj⟩ := ronto i hr; exact Or.inl ⟨j, hj, (ueH c f i hr).2.2.2.symm⟩
+    by_cases he : i ∈ excTwo f
+    · obtain ⟨j, hj⟩ := eonto i he; exact Or.inr ⟨j, hj, (exc_site c f i he).2.2.symm⟩
+    · simp [Cfg.missDepth, hr, he] at non
+  have cd := (ue6 f.F q wY f.slope f.invariant (f.degree 0) f.quartic d red).1
+  obtain ⟨Q, E, proper, qcap, ec, sc, wt, ordQ, capQ⟩ := uti
+    (J := c.J) (JB := c.J + c.s) (by decide : 1 < wY) hs1 hT (Or.inr le_rfl)
+    BinaryIRSProfile.domain (linePow u₀ u₁ q) r e (regular f) c.r f.k (c.primaryDepth f) (c.missDepth f)
+    (fun _ => c.r) (fun _ => c.e) (fun _ => 3) cover mark f.fc f.F f.eq le_rfl f.irreducible f.slope f.invariant
+    f.fw.le f.lower f.quartic f.ord f.degree f.lifted f.exactOrd (ubx.ugF u₀ u₁ q)
+    d red.1 red.2.1 cd (fun j => (facts j).1) (fun j => (facts j).2.1)
+    L (fun _ => 2) (fun _ => hJs2) Ln (fun _ => by decide) Lb Lf (fun j => (exc_site c f (e j) (emem j)).2.1) num_full
+  exact finish_ugZ cert hq f window kcap hi S P Az native gap Q E proper qcap ec sc wt ordQ capQ
+
+end ProximityPrize.SubmissionBinaryLower.UgZUtiCore
+

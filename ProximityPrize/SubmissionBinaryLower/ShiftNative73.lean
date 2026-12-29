@@ -171,7 +171,7 @@ theorem ubf.uD0k:ValidED47 16 0 (um9 0) ⟨10883,13850,4992,9705,7258,635,1572,0
   ·have bg:=negE (by clear * - h mod16;omega)
    linarith
   ·by_cases eq:4*(K-r+w)= -2*H
-   ·have bg:=negE (by clear * - eq mod16;omega)
+   ·have bg:=negE (by clear * - eq mod16;lia)
     linarith
    have more:4*(K-r+w)≤ -2*H-4:=by clear * - h eq mod16;omega
    linarith
@@ -208,7 +208,7 @@ theorem ubf.uD0k:ValidED47 16 0 (um9 0) ⟨10883,13850,4992,9705,7258,635,1572,0
    by_cases sm:r≤1
    ·by_cases rr:r=1
     ·have:=hw1 rr
-     omega
+     lia
     omega
    by_cases odd:e=1
    ·have ge:3≤ r:=by omega
@@ -237,7 +237,7 @@ theorem ubf.uD0k:ValidED47 16 0 (um9 0) ⟨10883,13850,4992,9705,7258,635,1572,0
     have ev:H+2*e≤2*r+4*i:=by
      obtain ⟨l,hl⟩:=hv3.1
      clear * - hl hp rh he hi
-     omega
+     lia
     linarith
    ·linarith
   ·have hY:=hY0 (by clear * - h hH;omega)
@@ -275,30 +275,30 @@ theorem ubf.uD0k:ValidED47 16 0 (um9 0) ⟨10883,13850,4992,9705,7258,635,1572,0
    clear_value s
    by_cases vv:v=1
    ·have:=va vv
-    omega
+    lia
    by_cases ii:i=1
-   ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
-   by_cases ee:e=1<;>omega
+   ·by_cases bb:b=1<;>first | lia | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+   by_cases ee:e=1<;>lia
   unfold s at cutU
   have cutW:0≤-571500*a+487296*y+59535*H-261288*e-1062576*v+2330856*i-1164852*b:=by
    clear * - he hi hv b0 bi ie ha va hy hy3 hy' py rlo rhi
    clear_value y
    by_cases vv:v=1
    ·have:=va vv
-    omega
+    lia
    by_cases ii:i=1
-   ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
-   rcases numA7 ha with av|av|av|av|av|av|av|av<;>by_cases ee:e=1<;>omega
+   ·by_cases bb:b=1<;>first | lia | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+   rcases numA7 ha with av|av|av|av|av|av|av|av<;>by_cases ee:e=1<;>lia
   unfold y at cutW
   have cutY:0≤2697*a+26801*y+1984*H-43548*e-46500*v+290529*i-161493*b:=by
    clear * - he hi hv b0 bi ie ha va hy hy3 hy' py rlo rhi
    clear_value y
    by_cases vv:v=1
    ·have:=va vv
-    omega
+    lia
    by_cases ii:i=1
-   ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
-   by_cases ee:e=1<;>omega
+   ·by_cases bb:b=1<;>first | lia | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+   by_cases ee:e=1<;>lia
   unfold y at cutY
   rcases hmc with h|h|h|h
   ·obtain u|u|u|u|u|u|u|u:=ht h
@@ -308,15 +308,15 @@ theorem ubf.uD0k:ValidED47 16 0 (um9 0) ⟨10883,13850,4992,9705,7258,635,1572,0
    ·have modL:(s+3*a-3*i+4*v+b+2-5*e)%10=0:=by
      unfold s
      clear * - hp hwr h range u
-     omega
+     lia
     have cutUM3:0≤487296*s+509388*a-2373*H-435480*e+178224*v+2422872*i-1454124*b:=by
      clear * - he hi hv b0 bi ie ha va hs0 modL rlo rhi
      clear_value s
      by_cases vv:v=1
      ·have:=va vv
-      omega
+      lia
      by_cases ii:i=1
-     ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+     ·by_cases bb:b=1<;>first | lia | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
      rcases numA7 ha with av|av|av|av|av|av|av|av<;>by_cases ee:e=1<;>omega
     unfold s at cutUM3
     linarith
@@ -324,7 +324,7 @@ theorem ubf.uD0k:ValidED47 16 0 (um9 0) ⟨10883,13850,4992,9705,7258,635,1572,0
    ·have modL:(s+3*a-3*i+4*v+b+6-5*e)%10=0:=by
      unfold s
      clear * - hp hwr h range u
-     omega
+     lia
     have cutUM5:0≤487296*s+509388*a-59859*H-435480*e+178224*v+2422872*i-1454124*b:=by
      clear * - he hi hv b0 bi ie ha va hs0 modL rlo rhi
      clear_value s
@@ -342,10 +342,10 @@ theorem ubf.uD0k:ValidED47 16 0 (um9 0) ⟨10883,13850,4992,9705,7258,635,1572,0
       clear_value y
       by_cases vv:v=1
       ·have:=va vv
-       omega
+       lia
       by_cases ii:i=1
-      ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
-      rcases numA7 ha with av|av|av|av|av|av|av|av<;>by_cases ee:e=1<;>omega
+      ·by_cases bb:b=1<;>first | lia | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+      rcases numA7 ha with av|av|av|av|av|av|av|av<;>by_cases ee:e=1<;>lia
      unfold y at cutWM1
      linarith
     ·linarith
@@ -359,10 +359,10 @@ theorem ubf.uD0k:ValidED47 16 0 (um9 0) ⟨10883,13850,4992,9705,7258,635,1572,0
      clear_value y
      by_cases vv:v=1
      ·have:=va vv
-      omega
+      lia
      by_cases ii:i=1
-     ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
-     rcases numA7 ha with av|av|av|av|av|av|av|av<;>by_cases ee:e=1<;>omega
+     ·by_cases bb:b=1<;>first | lia | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+     rcases numA7 ha with av|av|av|av|av|av|av|av<;>by_cases ee:e=1<;>lia
     unfold y at cutWM2
     linarith
   ·have vm:=hmt (by linarith)
@@ -469,7 +469,7 @@ theorem ubf.uD0j:Valid43 16 u1i ⟨12380,12380,2893,11800,8852,6489,1012,0,0,312
    by_cases sm:r≤1
    ·by_cases rr:r=1
     ·have:=hw1 rr
-     omega
+     lia
     omega
    by_cases odd:e=1
    ·have ge:3≤ r:=by omega
@@ -536,30 +536,30 @@ theorem ubf.uD0j:Valid43 16 u1i ⟨12380,12380,2893,11800,8852,6489,1012,0,0,312
    clear_value s
    by_cases vv:v=1
    ·have:=va vv
-    omega
+    lia
    by_cases ii:i=1
-   ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
-   by_cases ee:e=1<;>omega
+   ·by_cases bb:b=1<;>first | lia | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+   by_cases ee:e=1<;>lia
   unfold s at cutU
   have cutW:0≤-549828*a+480396*y+67524*H-318672*e-1062576*v+2331864*i-1164852*b:=by
    clear * - he hi hv b0 bi ie ha va hy hy3 hy' py rlo rhi
    clear_value y
    by_cases vv:v=1
    ·have:=va vv
-    omega
+    lia
    by_cases ii:i=1
-   ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
-   by_cases ee:e=1<;>omega
+   ·by_cases bb:b=1<;>first | lia | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+   by_cases ee:e=1<;>lia
   unfold y at cutW
   have cutY:0≤19782*a+18166*y+157568*H-53112*e-28536*v+277224*i-157002*b:=by
    clear * - he hi hv b0 bi ie ha va hy hy3 hy' py rlo rhi
    clear_value y
    by_cases vv:v=1
    ·have:=va vv
-    omega
+    lia
    by_cases ii:i=1
-   ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
-   by_cases ee:e=1<;>omega
+   ·by_cases bb:b=1<;>first | lia | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+   by_cases ee:e=1<;>lia
   unfold y at cutY
   rcases hmc with h|h|h|h
   ·obtain u|u|u|u|u|u|u|u:=ht h
@@ -571,7 +571,7 @@ theorem ubf.uD0j:Valid43 16 u1i ⟨12380,12380,2893,11800,8852,6489,1012,0,0,312
    ·have modL:(s+3*a-3*i+4*v+b+6-5*e)%10=0:=by
      unfold s
      clear * - hp hwr h range u
-     omega
+     lia
     have cutUM5:0≤480396*s+524808*a-53994*H-531120*e+150624*v+2445252*i-1461024*b:=by
      clear * - he hi hv b0 bi ie ha va hs0 modL rlo rhi
      clear_value s
@@ -587,10 +587,10 @@ theorem ubf.uD0j:Valid43 16 u1i ⟨12380,12380,2893,11800,8852,6489,1012,0,0,312
      clear_value y
      by_cases vv:v=1
      ·have:=va vv
-      omega
+      lia
      by_cases ii:i=1
-     ·by_cases bb:b=1<;>first | omega | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
-     rcases numA7 ha with av|av|av|av|av|av|av|av<;>by_cases ee:e=1<;>omega
+     ·by_cases bb:b=1<;>first | lia | (rcases numA7 ha with av|av|av|av|av|av|av|av<;>omega)
+     rcases numA7 ha with av|av|av|av|av|av|av|av<;>by_cases ee:e=1<;>lia
     unfold y at cutWM1
     linarith
    ·linarith
@@ -943,7 +943,7 @@ theorem uwW.uBTt {db dt:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   have nw:=nearCost hH hGdiv hg (step ν one two) hb0 hν hwit hΛ hx hx4
   exact add_nonneg (val.near q range bc0 bci so' he' hz haG hkw h3w ⟨h16,fun h=> (v1 h).elim⟩ hhL hhX nw) (mul_nonneg qp qn')
  by_cases hw:w≤r
- ·exact add_nonneg (far hw (Or.inr (by clear * - hLf;omega))) (mul_nonneg qp qn')
+ ·exact add_nonneg (far hw (Or.inr (by clear * - hLf;lia))) (mul_nonneg qp qn')
  obtain ⟨hwr,h2r₀,h5⟩:=sh.atMain (hH.trans hgh) (lt_of_not_ge hcG) (le_of_not_gt hLf) (lt_of_not_ge hw)
  have h2r:w≤2*r+δ-4*v:=by rw[v0,mul_zero,sub_zero];exact h2r₀
  ·have ht:H*b=4*(K-r+w):=by linarith only[zz,hb]
@@ -1001,7 +1001,7 @@ theorem uCau
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<525072)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<527182)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -1023,7 +1023,8 @@ theorem uCau
   let nLow:ℚ:=((D.n0+D.n1:ℕ):ℤ)
   let nOne:ℚ:=(D.n1:ℤ)
   let nThree:ℚ:=(D.n3:ℤ)
-  (DirectCaps70 degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((uby.denominator (D.gj 2)).natDegree:ℚ)) ∨
+  ((DirectCaps70 degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((uby.denominator (D.gj 2)).natDegree:ℚ)) ∨
+    ubf.AuxNear76 (cut.natDegree:ℚ) (pole.natDegree:ℚ) (ujD D cut pole:ℚ) (T₀.natDegree:ℚ) degR zDen degK degU degY nLow nOne nThree) ∨
    ubf.uiR .p 16 (cut.natDegree:ℚ) (pole.natDegree:ℚ) (ujD D cut pole:ℚ) (T₀.natDegree:ℚ) degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((uby.denominator (D.gj 2)).natDegree:ℚ)) (ukG T₀) (ucl.uqW A B)) ∨
   ubf.uADF (cut.natDegree:ℚ) (pole.natDegree:ℚ) (ujD D cut pole:ℚ) (T₀.natDegree:ℚ) degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((uby.denominator (D.gj 2)).natDegree:ℚ)) (ukG T₀) (ucl.uqW A B):=by
  let H:ℤ:=((2 ^ j:ℕ):ℤ)
@@ -1653,6 +1654,14 @@ theorem uCau
     osum,asum] at total
    rw[hdG,hdY,hdR,hdD] at total
    exact total)
+ by_cases use76:ubf.AuxNear76 (cut.natDegree:ℤ) (pole.natDegree:ℤ) (ujD D cut pole:ℤ) (T₀.natDegree:ℤ) (spatialDegree R) (B.den.natDegree:ℤ)
+   (spatialDegree (udG p q r)) U ((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
+   ((D.n0+D.n1:ℕ):ℤ) (D.n1:ℤ) (D.n3:ℤ)
+ ·dsimp only
+  left;left;right
+  unfold U at use76
+  push_cast at use76 ⊢
+  exact use76
  have paid70 (sel70:sel=.aux) (H70:H=16):u7d (spatialDegree R) (B.den.natDegree:ℤ)
    (spatialDegree (udG p q r)) U ((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
    ((D.n0+D.n1:ℕ):ℤ) (D.n1:ℤ) (D.n3:ℤ):=by
@@ -1678,12 +1687,51 @@ theorem uCau
    hdC,ucW dp sites hsub_dp,hdP,ucW ds sites hsub_ds,hdS,hone_sum,hth_sum,hdZ,
    osum,asum] at totalJ
   rw[hdG,hdY,hdR,hdD] at totalJ
+  have totalT:=Finset.sum_nonneg (s:=sites) (fun x hx=>(hpoint x hx).1 sel70 H70 _ ubf.uTiny76)
+  simp only[ubf.Line53.val,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+   ucW zV sites hsub_z,ucW gV sites hsub_g,ucW rV sites hsub_r,
+   ucW kV sites hsub_k,ucW dV sites hsub_d,ucW yV sites hsub_y,
+   ucW log sites hsub_log,ucW V70 sites hsub_V70,ucW dc sites hsub_dc,
+   hdC,ucW dp sites hsub_dp,hdP,ucW ds sites hsub_ds,hdS,hone_sum,hth_sum,hdZ,
+   osum,asum] at totalT
+  rw[hdG,hdY,hdR,hdD] at totalT
+  by_cases sm:((alphaY (C A.eta) B.num B.den).natDegree:ℤ)≤4500
+  ·exfalso
+   apply use76
+   have totalF:=Finset.sum_nonneg (s:=sites) (fun x hx=>(hpoint x hx).1 sel70 H70 _ ubf.uFit76)
+   simp only[ubf.Line53.val,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+    ucW zV sites hsub_z,ucW gV sites hsub_g,ucW rV sites hsub_r,
+    ucW kV sites hsub_k,ucW dV sites hsub_d,ucW yV sites hsub_y,
+    ucW log sites hsub_log,ucW V70 sites hsub_V70,ucW dc sites hsub_dc,
+    hdC,ucW dp sites hsub_dp,hdP,ucW ds sites hsub_ds,hdS,hone_sum,hth_sum,hdZ,
+    osum,asum] at totalF
+   rw[hdG,hdY,hdR,hdD] at totalF
+   have totalN:=Finset.sum_nonneg (s:=sites) (fun x hx=>(hpoint x hx).1 sel70 H70 _ ubf.uBack76)
+   simp only[ubf.Line53.val,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+    ucW zV sites hsub_z,ucW gV sites hsub_g,ucW rV sites hsub_r,
+    ucW kV sites hsub_k,ucW dV sites hsub_d,ucW yV sites hsub_y,
+    ucW log sites hsub_log,ucW V70 sites hsub_V70,ucW dc sites hsub_dc,
+    hdC,ucW dp sites hsub_dp,hdP,ucW ds sites hsub_ds,hdS,hone_sum,hth_sum,hdZ,
+    osum,asum] at totalN
+   rw[hdG,hdY,hdR,hdD] at totalN
+   exact ubf.nearBill76 (db:=(cut.natDegree:ℤ)) (dt:=(pole.natDegree:ℤ)) (δ:=(T₀.natDegree:ℤ))
+    (a:=(((D.gj 2).natDegree:ℤ)-((uby.denominator (D.gj 2)).natDegree:ℤ)))
+    hc_cap hdK hlow_sum (by exact hlog_le0.trans (by rw[H70]))
+    fee70 caps.direct (by rw[H70] at min43;exact min43) sm rec49 totalT totalF totalN
+  have auxPair:=ucG.pair76 A B j J e Jn en gPow dPow num43 sites H70
+  dsimp only at auxPair
+  have band76:17248≤((alphaY (C A.eta) B.num B.den).natDegree:ℤ) ∨
+   ((alphaY (C A.eta) B.num B.den).natDegree:ℤ)≤2000 ∨
+   100*ucG.Mass (A.secondG B) (alphaY (C A.eta) B.num B.den) sites≤
+    51200+53*((alphaY (C A.eta) B.num B.den).natDegree:ℤ):=by
+   clear * - auxPair sm
+   omega
   have band73:= (caps.pair1671 H70).1.imp_left (fun h=>le_trans (by decide : (32255:ℤ)≤32767) h)
   have uAl1:= band73.imp_right (fun h=>h.1)
   exact ubf.uDbP (db:=(cut.natDegree:ℤ)) (dt:=(pole.natDegree:ℤ)) (δ:=(T₀.natDegree:ℤ))
    (a:=(((D.gj 2).natDegree:ℤ)-((uby.denominator (D.gj 2)).natDegree:ℤ)))
    hc_cap hsum_R_mul hdK hlow_sum (by exact hlog_le0.trans (by rw[H70]))
-   (by positivity) (by positivity) (by positivity) fee70 caps.direct uAl1 (ucG.pair75 A B j J e Jn en gPow dPow num43 sites H70) totalHigh totalJ
+   (by positivity) (by positivity) (by positivity) fee70 caps.direct uAl1 band76 totalHigh totalJ totalT
  have paid:=ubf.uBU5 t sel H (spatialDegree R) (B.den.natDegree:ℤ)
    (spatialDegree (udG p q r)) U ((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
    ((D.n0+D.n1:ℕ):ℤ) (D.n1:ℤ) (D.n3:ℤ) _ _ _ _ _ _ _ _ (cut.natDegree:ℤ) (pole.natDegree:ℤ) (ujD D cut pole:ℤ) (by positivity) (by positivity) hdK hc_cap hlog_le0 hsum_R_mul hlow_sum
@@ -1744,7 +1792,7 @@ theorem uCau
  rcases paid with src|⟨lo,ks⟩
  ·left
   rcases src with easy|⟨hh,psi⟩
-  ·left;unfold U at easy;push_cast at easy ⊢;exact easy
+  ·left;left;unfold U at easy;push_cast at easy ⊢;exact easy
   right
   have w:=claim65 (by rw[psi];intro h;cases h)
   rw[psi] at w

@@ -398,31 +398,6 @@ def uAcr (D:ubN) (i:I) (d:ℕ):Prop:=
   (X-C (BinaryIRSProfile.domain i))^(d+1)∣D.gj 1 ∧
   (X-C (BinaryIRSProfile.domain i))^(d+3)∣D.gj 2*C (D.y i)^4+D.gj 1*C (D.y i)^2+D.gj 0
 namespace Twin
-theorem uD2b (a b c δ R M κ:K[X]) (x y:K) (hκ:hasseDeriv 2 M=κ*M.derivative)
-  (flat:δ.derivative=0) (dom:M.eval x=0)
-  (mid:(X-C x)^2∣b) (root:(X-C x)^4∣a*(C y)^4+b*(C y)^2+c):
-  X-C x∣op a κ (M*(b*R^2+c*δ^2)):=by
- let l:=X-C x
- have lod:l∣M:=dvd_iff_isRoot.mpr dom
- let d:=a*(C y)^4+b*(C y)^2+c
- let J:=M*(b*(R+δ*C y)^2+d*δ^2)
- have h3:l^3∣J:=by
-  rw[show (3:ℕ)=1+2 by decide,pow_add,pow_one]
-  exact mul_dvd_mul lod (dvd_add (dvd_mul_of_dvd_left mid _)
-   (dvd_mul_of_dvd_left ((pow_dvd_pow _ (by decide:(2:ℕ)≤4)).trans root) _))
- have eq:J=M*(b*R^2+c*δ^2)+(δ*C y^2)^2*(a*M):=by
-  unfold J d
-  rw[add_pow_char _ _ 2]
-  linear_combination CharTwo.two_eq_zero (R:=K[X])*M*b*δ^2*C y^2
- have e:op a κ J=op a κ (M*(b*R^2+c*δ^2)):=by
-  have d0:(δ*C y^2).derivative=0:=by rw[derivative_mul,flat,uc9];ring
-  rw[eq,op_add,ukk a κ _ _ (uc9 _) (by rw[ulk,d0];simp),
-   op_aM _ _ _ hκ,mul_zero,add_zero]
- obtain ⟨W,hz⟩:=h3
- rw[←e,hz,show l^3*W=l^2*(l*W) by ring,op,unR,ulk,
-  uc9,derivative_mul (f:=l^2),uc9]
- apply dvd_iff_isRoot.mpr
- simp[IsRoot,l]
 theorem uCWa (a b c δ R M κ:K[X]) (x y:K) (hκ:hasseDeriv 2 M=κ*M.derivative)
   (flat:δ.derivative=0) (dom:M.eval x=0)
   (mid:(X-C x)^3∣b*(R+δ*C y)^2) (root:(X-C x)^3∣a*(C y)^4+b*(C y)^2+c):
@@ -467,28 +442,6 @@ theorem uAiN (i:I) (hi:2≤ D.k i) (m:utl D i)
   have od:l∣loc (off s):=loc_factor _ _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hi,good⟩)
   rw[pow_add]
   exact mul_dvd_mul (pow_dvd_pow_of_dvd (dvd_mul_of_dvd_right od _) _) b.1
-theorem m4Tall (i:I) (d:ℕ)
-  (div:∀j,(X-C (BinaryIRSProfile.domain i))^d∣D.gj j):
-  3*d≤(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain i)+4:=by
-  by_cases dd:3*d≤4
-  ·omega
-  let x:=BinaryIRSProfile.domain i
-  let l:=X-C x
-  have b:l^(d*3)∣OpSite s f.κ:=by
-   obtain ⟨A,u⟩:=div 2
-   obtain ⟨B,v⟩:=div 1
-   obtain ⟨C,w⟩:=div 0
-   unfold OpSite
-   rw[u,v,w]
-   change _∣op (l^d*A) f.κ (Ndom*(l^d*B*s.R^2+l^d*C*(delta s)^2))
-   rw[show Ndom*(l^d*B*s.R^2+l^d*C*(delta s)^2)=l^d*(Ndom*(B*s.R^2+C*(delta s)^2)) by ring,
-     ujV.u0w,pow_mul]
-   exact dvd_mul_right _ _
-  have u:3*d-4≤(f.E*f.C0^2).rootMultiplicity x:=by
-   refine f.paid51 i _ (dvd_mul_of_dvd_left (f.u8i (u:=4) x f.md ?_ (ujw i)) _)
-   rw[loc_split s,mul_pow,mul_assoc,←f.oe,show 4+(3*d-4)=d*3 by omega]
-   exact dvd_mul_of_dvd_right b _
-  exact Nat.sub_le_iff_le_add.mp u
 theorem uBkN (i:I) (hi:2≤D.k i) (d:ℕ) (deep:uAcr D i d)
   (div:∀j,(X-C (BinaryIRSProfile.domain i))^d∣D.gj j):
   3*d≤(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain i):=by

@@ -57,9 +57,9 @@ theorem ufa:affineMoments 1048575 3287 20235 23523 = ![66525850,782393887858,592
  rw[show (23523:ℕ)=23522+1 by decide,momentsNext,uAaz]
  decide +kernel
 def priceWitness (q:ℕ):CapWitness:=
- ⟨true,1012,10792296984,214,135,428190,10389788797,(if q=1 then 21179988629 else 37166200266),0,0⟩
+ ⟨true,1022,11158307529,207,133,428112,10494760584,(if q=1 then 21650970961 else 38055679042),0,0⟩
 theorem priced (q:ℕ) (hq:q=1∨q=2):
-  uhe.allowance 6991 33391 36086907640 264684000 q (571238573*q)
+  uhe.allowance 6991 33391 36090326040 267314400 q (565875683*q)
    (5939900000000000000*q) (priceWitness q)=true:=by
  rcases hq with rfl | rfl<;>decide +kernel
 theorem uA7H:rankKerD 6991 3288=128868654080∧localMoment 6991 3288=753978281657102:=

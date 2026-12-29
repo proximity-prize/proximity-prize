@@ -60,7 +60,7 @@ private theorem pair {p q:F[X]} (hp:BitForm p) (hq:BitForm q)
  by_contra ne
  have:=bits hp (left_ne_zero_of_mul ne:p.coeff u≠0)
  have:=bits hq (right_ne_zero_of_mul ne:q.coeff v≠0)
- omega
+ lia
 private theorem triple {p q r:F[X]} (hp:BitForm p) (hq:BitForm q) (hr:BitForm r):
   (p*q*r).coeff 112=
    (p.coeff 16*q.coeff 32+p.coeff 32*q.coeff 16)*r.coeff 64+
@@ -641,13 +641,13 @@ private theorem uC8u (f:Frame S 1024 2048 (linear η high8) (linear η low8) p)
   (dy:S.U.natDegree=2560):Cut S 810:=by
  have t:=f.top
  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤4:=by omega
- have dt:S.U.natDegree=1024*S.e.natDegree+512:=by omega
+ have dt:S.U.natDegree=1024*S.e.natDegree+512:=by lia
  obtain ⟨u,v⟩:=f.axes rfl dt cc
  apply grid u v (flat S) 5 3 0 511 23 _ (by decide)
   (by rw[f.len];decide)
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  ext<;>dsimp only<;>omega
+  ext<;>dsimp only<;>lia
  ·omega
  ·decide
 private theorem uC8v (f:Frame S 1024 2048 (linear η high8) (linear η low8) p)
@@ -661,7 +661,7 @@ private theorem uC8v (f:Frame S 1024 2048 (linear η high8) (linear η low8) p)
    (by rw[f.len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   ext<;>dsimp only<;>omega
+   ext<;>dsimp only<;>lia
   ·omega
   ·decide
  by_cases one:S.e.natDegree=1

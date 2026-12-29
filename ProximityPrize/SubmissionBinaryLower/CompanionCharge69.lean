@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.CpBoost62
 import ProximityPrize.SubmissionBinaryLower.IntSum67
-import ProximityPrize.SubmissionBinaryLower.CompanionSecond69
 import ProximityPrize.SubmissionBinaryLower.CompanionCharge67
 import ProximityPrize.SubmissionBinaryLower.CompanionRoot67
 import ProximityPrize.SubmissionBinaryLower.CompanionEa69
@@ -8,8 +7,67 @@ import ProximityPrize.SubmissionBinaryLower.CompanionPaFlat69
 import ProximityPrize.SubmissionBinaryLower.CompanionQaRoot69
 import ProximityPrize.SubmissionBinaryLower.CompanionNrFourthRoot69
 import ProximityPrize.SubmissionBinaryLower.CompanionNqEighthRootEven69
+import ProximityPrize.SubmissionBinaryLower.Props85
+import ProximityPrize.SubmissionBinaryLower.CpNative60
+import ProximityPrize.SubmissionBinaryLower.NativeCompanionSite6432
+import ProximityPrize.SubmissionBinaryLower.CompanionNrRoot67
+import ProximityPrize.SubmissionBinaryLower.IntSum69
+import ProximityPrize.SubmissionBinaryLower.CompanionHaX67
 set_option Elab.async false
 set_option linter.all false
+section
+open ProximityPrize.SubmissionBinaryLower.ue5
+section ProofsCompanionSecond69
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
+open Polynomial ubl ubY ucB ucP
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped Classical BigOperators
+open ucs
+set_option maxHeartbeats 1800000
+set_option maxRecDepth 6400
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation "L" => AlgebraicClosure K
+local notation "E" => FractionRing K[X]
+local notation "G" => FractionRing L[X]
+local notation "jK" => (algebraMap K L)
+local notation "ext" => (extend jK)
+local notation "∂" => rationalDerivative
+local notation "deg" => spatialDegree
+attribute [local irreducible] Ndom
+private theorem nz69 (p:K[X]) (pn:p≠0):planeMap p≠0:=
+ fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
+private theorem cop69 {D:ubN} {s:ubh D}
+ {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
+ (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q):
+ IsCoprime (A.secondG B) B.den:=by
+ obtain ⟨u,v,h⟩:=B.coprime
+ let inv:=C A.gamma⁻¹
+ have unit:inv*C A.gamma=1:=by
+  unfold inv
+  rw[←C_mul,inv_mul_cancel₀ A.gamma_ne,map_one]
+ refine ⟨u*inv,v-u*inv*A.nu,?_⟩
+ unfold NativeAlphaData.secondG alphaG
+ calc
+  _=u*(inv*C A.gamma)*B.num+v*B.den:=by ring
+  _=_:=by rw[unit,mul_one,h]
+private theorem uAk8 (x:L) (p q:K[X]) (pn:p≠0) (qn:q≠0)
+  (h:IsCoprime p q):ord x (ext (planeMap p))=0∨ord x (ext (planeMap q))=0:=by
+ rw[ucj,ucj]
+ by_contra! bad
+ have pm:=(Polynomial.map_ne_zero_iff (jK).injective).mpr pn
+ have qm:=(Polynomial.map_ne_zero_iff (jK).injective).mpr qn
+ have pr:(p.map jK).eval x=0:=(rootMultiplicity_pos pm).mp (by omega)
+ have qr:(q.map jK).eval x=0:=(rootMultiplicity_pos qm).mp (by omega)
+ obtain ⟨u,v,e⟩:=h
+ have eq:=congrArg (fun z:K[X] => (z.map jK).eval x) e
+ simp only[Polynomial.map_mul,Polynomial.map_add,Polynomial.map_one,eval_add,
+  eval_mul,eval_one,pr,qr,mul_zero,add_zero] at eq
+ exact zero_ne_one eq
+
+end ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
+end ProofsCompanionSecond69
+end
 namespace ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
 open scoped Classical BigOperators
 open ucs

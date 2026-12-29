@@ -97,36 +97,26 @@ theorem uCz5 {k r e w a H G c b v i p T u z L xT yT yW:ℤ}
  (bin:4*(k-r+w)≤H∨(4*(k-r+w)=2*H∧0≤L)∨3*H≤4*(k-r+w))
  (cost:Mode53.g.far H (k-r+w) G a k r w i xT yT) (mix:psiSpec.low*H+psiSpec.penalty*min 0 (4*(k-r+w))≤yW):
  0≤Line53.price ⟨62978071,105541,-100000000,21792847,28312694,-16166069,-14669782,0,882466,0,382066,472129,-13065934,103892,1687570,0,807280⟩ k r e w a G c b v i p T u z L xT yT e+(0)*yW:=by
- norm_num[ubJ] at lev
+ have lev:=_prUbJ32 lev
  subst H
- by_contra! bad
+ refine _prLe0 fun bad=>?_
  simp only[Line53.price,Line53.val] at bad
- obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
- have hp:=h.q.hp
- have ht:=h.pay.pole
  have hc:=h.hc
  have heq:=h.hg
- let a2:=a/2
- let r_half:=(r-e)/2
- let q_div:=4*(k-r+w)/32
- let qT:=T/4
- let mG:=G/32
- let mG2:=mG/2
  exact ubX.IP.C1448.test (tYrL G L T a b c e i k p r u v w yT z)
   ⟨⟨⟨⟨⟨hrL h,hrI h⟩,⟨hrC h,⟨hrF h,hrB h⟩⟩⟩,⟨⟨hrS h,⟨hrG h,hrA h⟩⟩,⟨hrO h,⟨hrP h,hrM h⟩⟩⟩⟩,⟨⟨⟨apD h,
-  (show 32+(-1)*G≤0 from (by clear * - hg;omega))⟩,⟨apl r w hw,⟨hrN h,hrD h⟩⟩⟩,⟨⟨hrJ h,⟨hrE h,
-  (show (-32)+G+(-1)*c≤0 from (by clear * - hg hc heq;omega))⟩⟩,⟨(show (-32)+(-2)*c+G≤0 from (by clear * - hg hc heq;omega)),⟨apC h hw edge,
-  (show 1+62978071*i+(-62872530)*b+(-100000000)*v+21792847*k+28312694*r+(-13642912)*u+(-16166069)*e+(-14669782)*w+882466*c+382066*p+472129*T+(-13065934)*G+103892*z+1687570*L+807280*yT≤0 from (by clear * - bad hp;omega))⟩⟩⟩⟩⟩,⟨apO r w a G i edge,
+  (_p5Hg hg)⟩,⟨apl r w hw,⟨hrN h,hrD h⟩⟩⟩,⟨⟨hrJ h,⟨hrE h,
+  (_p5HGc1 (H:=32) rfl h.q.hH hc)⟩⟩,⟨(_p5H2cG (H:=32) rfl h.q.hH hg hc heq),⟨apC h hw edge,
+  (show 1+62978071*i+(-62872530)*b+(-100000000)*v+21792847*k+28312694*r+(-13642912)*u+(-16166069)*e+(-14669782)*w+882466*c+382066*p+472129*T+(-13065934)*G+103892*z+1687570*L+807280*yT≤0 from (by linarith only[_prB bad]))⟩⟩⟩⟩⟩,⟨apO r w a G i edge,
   (show (((k+(-1)*r+w≤0∧(-384)+12*k+(-12)*r+12*w+(-1)*yT≤0)∨((-8)+k+(-1)*r+w≤0∧(-384)+(-1)*yT≤0))∨((16+(-1)*k+r+(-1)*w≤0∧(-480)+12*k+(-12)*r+12*w+(-1)*yT≤0)∨((40+(-1)*k+r+(-1)*w≤0∧(-128)+(-1)*yT≤0)∨(56+(-1)*k+r+(-1)*w≤0∧(-384)+(-1)*yT≤0)))) from (by clear * - cost;simp only[Mode53.far,Far45,FarP45] at cost;rcases cost with ⟨cost,_⟩;rcases cost with et|et|et|et|et;(left;left;omega);(left;right;omega);(right;left;omega);(right;right;left;omega);(right;right;right;omega)))⟩⟩
 
 theorem uCz8 {k r e w a H G c b v i p T u z L xT yT yW:ℤ}
  (h:uba k r e w a H G c b v i p T u z L xT) (lev:ubJ 32 H) (hb:H∣4*(k-r+w)) (hi:High53 k r e w a H G b v i) (cost:Mode53.g.main H (k-r+w) G L xT yT) (ruleW:2*H≤G→psiSpec.rest*H≤yW) (mainW:G=H → Main psiSpec H (k-r+w) L xT yW):
  0≤Line53.price ⟨62978071,105541,-100000000,21792847,28312694,-16166069,-14669782,0,882466,0,382066,472129,-13065934,103892,1687570,0,807280⟩ k r e w a G c b v i p T u z L xT yT e+(0)*yW:=by
- norm_num[ubJ] at lev
+ have lev:=_prUbJ32 lev
  subst H
- by_contra! bad
+ refine _prLe0 fun bad=>?_
  simp only[Line53.price,Line53.val] at bad
- obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
  have hp:=h.q.hp
  have ht:=h.pay.pole
  have hc:=h.hc
@@ -138,28 +128,25 @@ theorem uCz8 {k r e w a H G c b v i p T u z L xT yT yW:ℤ}
  let mG:=G/32
  let mG2:=mG/2
  have hg:=hi.hi
- have src:=hi.src
  have hw:=hi.hw
  have hw1:=hi.eq
- have hw2:=hi.w2
- have hw5:=hi.w5
  obtain ⟨ruleT,bin2,bin3,mainT,bin7⟩:=cost
  let aux0:=max (2*r-w+1+e-a) (3*e+v-2*i)
  let aux1:=(if a≠1 then (10:ℤ) else 0)
  exact ubX.IP.C1451.test (tYrK G L T a a2 aux0 aux1 b c e i k mG mG2 p qT q_div r r_half u v w yT z)
-  ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hrL h,hrI h⟩,⟨hrC h,⟨hrF h,hrB h⟩⟩⟩,⟨⟨(show r+(-1)*e+(-2)*r_half≤0 from (by clear * - hp;omega)),
-  (show (-1)*r+e+2*r_half≤0 from (by clear * - hp;omega))⟩,⟨api a,⟨apH a,hrK h⟩⟩⟩⟩,⟨⟨⟨hrG h,hrA h⟩,⟨hrO h,⟨(show G+(-32)*mG≤0 from (by clear * - hg heq hc;omega)),
-  (show (-1)*G+32*mG≤0 from (by clear * - hg heq hc;omega))⟩⟩⟩,⟨⟨(show (-1)*mG+2*mG2≤0 from (by clear * - hg heq hc;omega)),⟨(show (-1)+mG+(-2)*mG2≤0 from (by clear * - hg heq hc;omega)),
-  (show c+(-1)*G+32*mG+(-64)*mG2≤0 from (by clear * - hg heq hc;omega))⟩⟩,⟨(show (-1)*c+G+(-32)*mG+64*mG2≤0 from (by clear * - hg heq hc;omega)),⟨hrP h,hrH h⟩⟩⟩⟩⟩,⟨⟨⟨⟨hrM h,hrZ h⟩,⟨apD h,⟨(show k+(-1)*r+w+(-8)*q_div≤0 from (by clear * - hb;omega)),
-  apBI k r w _ hb⟩⟩⟩,⟨⟨(show 32+(-1)*G≤0 from (by clear * - hg;omega)),
+  ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hrL h,hrI h⟩,⟨hrC h,⟨hrF h,hrB h⟩⟩⟩,⟨⟨(_p5Re1 hp),
+  (_p5Re2 hp)⟩,⟨api a,⟨apH a,hrK h⟩⟩⟩⟩,⟨⟨⟨hrG h,hrA h⟩,⟨hrO h,⟨(_p5Gm1 (H:=32) rfl heq),
+  (_p5Gm2 heq)⟩⟩⟩,⟨⟨(show (-1)*mG+2*mG2≤0 from (by clear * - hg heq hc;omega)),⟨(_p5Mg2 mG),
+  (_p5Cm1 (H:=32) rfl hc)⟩⟩,⟨(_p5Cm2 (H:=32) rfl rfl hc),⟨hrP h,hrH h⟩⟩⟩⟩⟩,⟨⟨⟨⟨hrM h,hrZ h⟩,⟨apD h,⟨(_p5Qd4 (H:=32) (nK:=-8) rfl h.q.hH hb),
+  apBI k r w _ hb⟩⟩⟩,⟨⟨(_p5Hg hg),
   aps k r e w a _ G b v i hi⟩,⟨aph k r e w a _ G b v i hi,⟨ape k r e w a _ G b v i hi,
   apW k r e w a _ G b v i hi⟩⟩⟩⟩,⟨⟨⟨apX k r e w a _ G b v i hi,
   apL k r e w a _ G b v i hi⟩,⟨hrN h,⟨hrD h,
-  (show T+(-4)*qT+(-2)*u≤0 from (by clear * - ht;omega))⟩⟩⟩,⟨⟨(show (-1)*T+4*qT+2*u≤0 from (by clear * - ht;omega)),⟨hrJ h,hrE h⟩⟩,⟨(show (-32)+G+(-1)*c≤0 from (by clear * - hg hc heq;omega)),⟨(show (-32)+(-2)*c+G≤0 from (by clear * - hg hc heq;omega)),
-  (show 1+62978071*i+(-62872530)*b+(-100000000)*v+21792847*k+28312694*r+(-13642912)*u+(-16166069)*e+(-14669782)*w+882466*c+382066*p+472129*T+(-13065934)*G+103892*z+1687570*L+807280*yT≤0 from (by clear * - bad hp;omega))⟩⟩⟩⟩⟩⟩,⟨apN h,
-  (show ((1+(-1)*T≤0∨1+T≤0)∨(((-31)+40*k+(-20)*w+(-10)*a+20*e+(-42)*i+(-20)*aux0+aux1+(-2)*p≤0∧(-2)*r+w+(-1)*e+a≤0)∨(((-31)+40*k+(-20)*w+(-10)*a+20*e+(-42)*i+(-20)*aux0+aux1+(-2)*p≤0∧2+(-3)*e+(-1)*v+2*i≤0)∨((-31)+40*k+(-20)*w+(-10)*a+20*e+(-42)*i+(-20)*aux0+aux1+(-2)*p≤0∧(-25)+40*k+(-20)*w+5*a+40*e+(-21)*i+(-1)*p≤0)))) from (by have h_0:=h.pay.litH;clear * - h_0 hg hw hw1;simp only[uct.SH,uct.HighLimit] at h_0;omega))⟩⟩,⟨(show ((-63)+G≤0∨(-96)+(-1)*yT≤0) from (by clear * - ruleT;simp only[Mode53.spec,ubL,ubM] at ruleT;omega)),⟨(show ((97+(-1)*G≤0∨(-95)+G≤0)∨((-120)+k+(-1)*r+w≤0∨((128+(-1)*k+r+(-1)*w≤0∧(-1)*L≤0)∨136+(-1)*k+r+(-1)*w≤0))) from (by clear * - bin2 bin3;omega)),
-  (show ((((-31)+G≤0∨33+(-1)*G≤0)∨((k+(-1)*r+w≤0∧((-1)*L≤0∧(-384)+(-1)*yT≤0))∨(((-8)+k+(-1)*r+w≤0∧(-384)+(-1)*yT≤0)∨((-16)+k+(-1)*r+w≤0∧((-1)*L≤0∧(-288)+(-1)*yT≤0)))))∨((((-24)+k+(-1)*r+w≤0∧(-192)+(-1)*yT≤0)∨((-32)+k+(-1)*r+w≤0∧((-1)*L≤0∧(-96)+(-1)*yT≤0)))∨(((-40)+k+(-1)*r+w≤0∧(40+(-1)*k+r+(-1)*w≤0∧(-1)*yT≤0))∨((56+(-1)*k+r+(-1)*w≤0∧(-384)+(-1)*yT≤0)∨(((-48)+k+(-1)*r+w≤0∧48+(-1)*k+r+(-1)*w≤0)∧((-1)*L≤0∧(-128)+(-1)*yT≤0)))))) from (by clear * - mainT;by_cases hx0:G=32;(specialize mainT hx0;simp only[Main,Mode53.spec,ubL,ubM] at mainT;rcases mainT with et|et|et|et|et|et|et|et;(left;right;left;omega);(left;right;right;left;omega);(left;right;right;right;omega);(right;left;left;omega);(right;left;right;omega);(right;right;left;omega);(right;right;right;right;omega);(right;right;right;left;omega));left;left;omega))⟩⟩⟩,⟨⟨(show (((-31)+G≤0∨33+(-1)*G≤0)∨((-55)+k+(-1)*r+w≤0∨((56+(-1)*k+r+(-1)*w≤0∧(-256)+(-1)*yT≤0)∨64+(-1)*k+r+(-1)*w≤0))) from (by clear * - bin7;simp only at bin7;omega)),⟨(show ((-32)+G≤0∨(64+(-1)*G≤0∧64+(-1)*c≤0)) from (by clear * - hg hc heq;omega)),
-  apR r e w a v i⟩⟩,⟨(show ((a≤0∧10+(-1)*aux1≤0)∨((2+(-1)*a≤0∧10+(-1)*aux1≤0)∨(1+(-1)*a≤0∧((-1)+a≤0∧(-1)*aux1≤0)))) from (by clear * - ;by_cases aa:a=1 <;> simp [aux1,aa] <;> omega)),⟨sep85 mG 2,sep85 q_div 10⟩⟩⟩⟩,⟨⟨⟨ubK b,⟨(show (v+(-1)*r+r_half+b+G+(-16)*mG+(-1)*q_div≤0∨1+(-1)*v+r+(-1)*r_half+(-1)*b+(-1)*G+16*mG+q_div≤0) from (by clear * - ;omega)),
+  (_p5Tq1 ht)⟩⟩⟩,⟨⟨(_p5Tq2 ht),⟨hrJ h,hrE h⟩⟩,⟨(_p5HGc1 (H:=32) rfl h.q.hH hc),⟨(_p5H2cG (H:=32) rfl h.q.hH hg hc heq),
+  (show 1+62978071*i+(-62872530)*b+(-100000000)*v+21792847*k+28312694*r+(-13642912)*u+(-16166069)*e+(-14669782)*w+882466*c+382066*p+472129*T+(-13065934)*G+103892*z+1687570*L+807280*yT≤0 from (by linarith only[_prB bad]))⟩⟩⟩⟩⟩⟩,⟨apN h,
+  (_apLitH1 h.pay.litH (show 0<G by clear * - hg;omega) (show r<w by clear * - hw;omega) hw1)⟩⟩,⟨(_prRuleT (n2H:=-63) (cH:=-96) rfl rfl ruleT),⟨(show ((97+(-1)*G≤0∨(-95)+G≤0)∨((-120)+k+(-1)*r+w≤0∨((128+(-1)*k+r+(-1)*w≤0∧(-1)*L≤0)∨136+(-1)*k+r+(-1)*w≤0))) from (by clear * - bin2 bin3;omega)),
+  (_prMainBase (nH:=-31) (pH:=33) rfl rfl mainT (fun _t _l _x _y => ⟨_prT0 _t,⟨_prG0 _l,_prG (c:=-384) rfl _y⟩⟩) (fun _t _x _y => ⟨_prTL (c:=-8) rfl _t,_prG (c:=-384) rfl _y⟩) (fun _t _l _y => ⟨_prTL (c:=-16) rfl _t,⟨_prG0 _l,_prG (c:=-288) rfl _y⟩⟩) (fun _t _y => ⟨_prTL (c:=-24) rfl _t,_prG (c:=-192) rfl _y⟩) (fun _t _l _x _y => ⟨_prTL (c:=-32) rfl _t,⟨_prG0 _l,_prG (c:=-96) rfl _y⟩⟩) (fun _t _x _y => ⟨_prTL (c:=-40) rfl _t,⟨_prTG (c:=40) rfl _t,_prG0 _y⟩⟩) (fun _t _l _y => ⟨⟨_prTL (c:=-48) rfl _t,_prTG (c:=48) rfl _t⟩,⟨_prG0 _l,_prG (c:=-128) rfl _y⟩⟩) (fun _t _y => ⟨_prTG7 (c:=56) rfl _t,_prG (c:=-384) rfl _y⟩))⟩⟩⟩,⟨⟨(show (((-31)+G≤0∨33+(-1)*G≤0)∨((-55)+k+(-1)*r+w≤0∨((56+(-1)*k+r+(-1)*w≤0∧(-256)+(-1)*yT≤0)∨64+(-1)*k+r+(-1)*w≤0))) from (by clear * - bin7;simp only at bin7;omega)),⟨(show ((-32)+G≤0∨(64+(-1)*G≤0∧64+(-1)*c≤0)) from (by clear * - hg hc heq;omega)),
+  apR r e w a v i⟩⟩,⟨(_apAuxA1 a),⟨sep85 mG 2,sep85 q_div 10⟩⟩⟩⟩,⟨⟨⟨ubK b,⟨(show (v+(-1)*r+r_half+b+G+(-16)*mG+(-1)*q_div≤0∨1+(-1)*v+r+(-1)*r_half+(-1)*b+(-1)*G+16*mG+q_div≤0) from (by clear * - ;omega)),
   (show (1+4*v+(-1)*i+2*b+(-1)*G+(-6)*mG+(-1)*r+2*w+(-7)*q_div+(-2)*a+r_half≤0∨(-4)*v+i+(-2)*b+G+6*mG+r+(-2)*w+7*q_div+2*a+(-1)*r_half≤0) from (by clear * - ;omega))⟩⟩,⟨(show (7+2*v+(-2)*i+(-1)*r+e+2*r_half+2*b+(-2)*G+2*mG+2*w+(-5)*q_div+(-2)*a≤0∨(-6)+(-2)*v+2*i+r+(-1)*e+(-2)*r_half+(-2)*b+2*G+(-2)*mG+(-2)*w+5*q_div+2*a≤0) from (by clear * - ;omega)),⟨(show (11+(-1)*i+3*v+2*w+(-5)*q_div+(-2)*G+(-2)*a+b≤0∨(-10)+i+(-3)*v+(-2)*w+5*q_div+2*G+2*a+(-1)*b≤0) from (by clear * - ;omega)),
   (show (v+(-1)*i+b+(-1)*r+(-2)*q_div+G≤0∨1+(-1)*v+i+(-1)*b+r+2*q_div+(-1)*G≤0) from (by clear * - ;omega))⟩⟩⟩,⟨⟨(show (4*v+(-1)*i+(-1)*e+(-1)*r_half+b+(-1)*k+6*q_div+(-1)*a≤0∨1+(-4)*v+i+e+r_half+(-1)*b+k+(-6)*q_div+a≤0) from (by clear * - ;omega)),⟨ubK i,
   (show (4+(-4)*i+(-2)*r+2*r_half+2*b+G+(-1)*mG+(-2)*q_div≤0∨(-3)+4*i+2*r+(-2)*r_half+(-2)*b+(-1)*G+mG+2*q_div≤0) from (by clear * - ;omega))⟩⟩,⟨(show (5+(-2)*i+(-1)*r+r_half+b+14*mG+(-1)*q_div≤0∨(-4)+2*i+r+(-1)*r_half+(-1)*b+(-14)*mG+q_div≤0) from (by clear * - ;omega)),⟨(show (1+(-3)*i+v+(-2)*r+e+r_half+b+G+5*mG+(-1)*q_div≤0∨3*i+(-1)*v+2*r+(-1)*e+(-1)*r_half+(-1)*b+(-1)*G+(-5)*mG+q_div≤0) from (by clear * - ;omega)),
@@ -284,56 +271,40 @@ theorem uC0B {k r e w a H G c b v i p T u z L xT yT yW:ℤ}
  (h:uba k r e w a H G c b v i p T u z L xT) (lev:ubJ 32 H) (hg:H≤G) (src:i+v≤e) (eq:k=r-w) (gap:3*w≤2*r+3*i-4*v)
  (vv:v=1 → 2≤r) (hl:0≤L) (hx:-H≤xT) (cost:Near Mode53.g.spec G H a r w i L xT yT) (mix:Near psiSpec G H a r w i L xT yW):
  0≤Line53.price ⟨62978071,105541,-100000000,21792847,28312694,-16166069,-14669782,0,882466,0,382066,472129,-13065934,103892,1687570,0,807280⟩ k r e w a G c b v i p T u z L xT yT e+(0)*yW:=by
- norm_num[ubJ] at lev
+ have lev:=_prUbJ32 lev
  subst H
- by_contra! bad
+ refine _prLe0 fun bad=>?_
  simp only[Line53.price,Line53.val] at bad
- obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
- have hp:=h.q.hp
- have ht:=h.pay.pole
  have hc:=h.hc
  have heq:=h.hg
- let a2:=a/2
- let r_half:=(r-e)/2
- let q_div:=4*(k-r+w)/32
- let qT:=T/4
  let mG:=G/32
- let mG2:=mG/2
  obtain ⟨u0,fl0,ma0,mb0,mc0,mv0,mx0⟩:=cost
  obtain ⟨u1,fl1,ma1,mb1,mc1,mv1,mx1⟩:=mix
  let M_m:=min u0 u1
  exact ubX.IP.C1454.test (tYrR G L M_m T a b c e i k mG p r u v w yT z)
-  ⟨⟨⟨⟨⟨⟨hrI h,⟨hrF h,hrB h⟩⟩,⟨hrT h,⟨hrG h,hrA h⟩⟩⟩,⟨⟨hrO h,⟨(show G+(-32)*mG≤0 from (by clear * - hg heq hc;omega)),
-  (show (-1)*G+32*mG≤0 from (by clear * - hg heq hc;omega))⟩⟩,⟨hrP h,⟨(show 32+(-1)*G≤0 from (by clear * - hg;omega)),
+  ⟨⟨⟨⟨⟨⟨hrI h,⟨hrF h,hrB h⟩⟩,⟨hrT h,⟨hrG h,hrA h⟩⟩⟩,⟨⟨hrO h,⟨(_p5Gm1 (H:=32) rfl heq),
+  (_p5Gm2 heq)⟩⟩,⟨hrP h,⟨(_p5Hg hg),
   apY e v i src⟩⟩⟩⟩,⟨⟨⟨apo k r w eq,⟨apB h eq gap vv,
-  ap1 L hl⟩⟩,⟨(show (-32)+M_m+(-1)*L≤0 from (by clear * - ma0 ma1;omega)),⟨hrN h,hrW h⟩⟩⟩,⟨⟨hrD h,⟨hrJ h,hrE h⟩⟩,⟨(show (-32)+G+(-1)*c≤0 from (by clear * - hg hc heq;omega)),⟨apG h vv,
-  (show 1+62978071*i+(-62872530)*b+(-100000000)*v+21792847*k+28312694*r+(-13642912)*u+(-16166069)*e+(-14669782)*w+882466*c+382066*p+472129*T+(-13065934)*G+103892*z+1687570*L+807280*yT≤0 from (by clear * - bad hp;omega))⟩⟩⟩⟩⟩,⟨(show (4*a+8*G+(-4)*w+(-4)*r+(-1)*M_m≤0∨4*G+(-2)*r+(-2)*i+(-1)*M_m≤0) from (by clear * - fl0 fl1;omega)),
-  (show ((-32)+G≤0∨(-96)+3*M_m+(-1)*yT≤0) from (by clear * - mv0;simp only[Mode53.spec,ubL,ubM] at mv0;omega))⟩⟩,⟨(show (((-31)+G≤0∨(33+(-1)*G≤0∨((-32)+M_m≤0∧(-160)+(-1)*yT≤0)))∨(((-64)+M_m≤0∧64+(-1)*yT≤0)∨(((-96)+M_m≤0∧288+(-1)*yT≤0)∨(128+(-1)*L≤0∧288+(-1)*yT≤0)))) from (by clear * - mx0;simp only[Mode53.spec,ubL,ubM] at mx0;by_cases hx0:G=32;(specialize mx0 hx0;rcases mx0 with et|et|et|et;(left;right;right;omega);(right;left;omega);(right;right;left;omega);(right;right;right;omega));omega)),⟨sep85 mG 1,ubK b⟩⟩⟩
+  ap1 L hl⟩⟩,⟨(_prMa2 (nH:=-32) rfl ma0 ma1),⟨hrN h,hrW h⟩⟩⟩,⟨⟨hrD h,⟨hrJ h,hrE h⟩⟩,⟨(_p5HGc1 (H:=32) rfl h.q.hH hc),⟨apG h vv,
+  (show 1+62978071*i+(-62872530)*b+(-100000000)*v+21792847*k+28312694*r+(-13642912)*u+(-16166069)*e+(-14669782)*w+882466*c+382066*p+472129*T+(-13065934)*G+103892*z+1687570*L+807280*yT≤0 from (by linarith only[_prB bad]))⟩⟩⟩⟩⟩,⟨(_prFl2 fl0 fl1),
+  (_prMvP (nH:=-32) (cH:=-96) (cM:=3) rfl rfl rfl (by decide) (min_le_left u0 u1) mv0)⟩⟩,⟨(_prMxBase (nH:=-31) (pH:=33) rfl rfl (min_le_left u0 u1) mx0 (fun _m _y => ⟨_prL (c:=-32) rfl _m,_prG (c:=-160) rfl _y⟩) (fun _m _l _x _y => ⟨_prL (c:=-64) rfl _m,_prG (c:=64) rfl _y⟩) (fun _m _l _x _y => ⟨_prL (c:=-96) rfl _m,_prG (c:=288) rfl _y⟩) (fun _l _x _y => ⟨_prG (c:=128) rfl _l,_prG (c:=288) rfl _y⟩)),⟨sep85 mG 1,ubK b⟩⟩⟩
 
 theorem uC0E {k r e w a H c b v i p T u z L xT yT yW:ℤ}
  (h:uba k r e w a H 0 c b v i p T u z L xT) (lev:ubJ 32 H) (hb:H∣4*(k-r+w))
  (hz:Zero53 k r e w v i) (cost:Mode53.g.zero H (k-r+w) z L xT yT) (mix:Zero psiSpec H (k-r+w) z L xT yW):
  0≤Line53.price ⟨62978071,105541,-100000000,21792847,28312694,-16166069,-14669782,0,882466,0,382066,472129,-13065934,103892,1687570,0,807280⟩ k r e w a 0 c b v i p T u z L xT yT 0+(0)*yW:=by
- norm_num[ubJ] at lev
+ have lev:=_prUbJ32 lev
  subst H
- by_contra! bad
+ refine _prLe0 fun bad=>?_
  simp only[Line53.price,Line53.val] at bad
  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
  have hp:=h.q.hp
  have ht:=h.pay.pole
  have c0:c=0:=by have hc:=h.hc;norm_num at hc;exact hc
- let a2:=a/2
- let r_half:=(r-e)/2
- let q_div:=4*(k-r+w)/32
  let qT:=T/4
- let q_sz:=(7*a-12*w-4*r+3)/2
  let q6:=(-a-12*w+8*r+10*(1-e)-3*e+i+8)/6
  let q12:=(-4*a-20*w+16*r+19*(1-e)-7*e+16)/12
- let aux0:=max (3+v-2*i) (a+3-4*w)
- let aux1:=max q_sz (3*a-5*w-2*r+1)
- let aux2:=max (3*r-2*a+3) aux1
- let aux3:=max aux0 aux2
  let aux4:=min (a+3*(1-e)+e-4*w) (2*(1-e)+r+1-2*w)
  let aux5:=max q6 q12
  let aux6:=max (3*r-2*a+2*(1-e)-e+1) aux5
@@ -341,17 +312,17 @@ theorem uC0E {k r e w a H c b v i p T u z L xT yT yW:ℤ}
  let aux8:=max (3*(1-e)+v-2*i) aux7
  let aux9:=(if a≠1 then (10:ℤ) else 0)
  exact ubX.IP.C1457.test (tYrD (0:ℤ) L T a aux4 aux5 aux6 aux7 aux8 aux9 b c e i k p q12 q6 qT r u v w yT z)
-  ⟨⟨⟨⟨⟨⟨⟨⟨⟨(show (-1)*c≤0 from (by clear * - c0;omega)),hrL h⟩,⟨hrR h,hrC h⟩⟩,⟨⟨hrF h,hrB h⟩,⟨hrc h,⟨hrY h,hra h⟩⟩⟩⟩,⟨⟨⟨hrG h,hrA h⟩,⟨hrO h,⟨hrb h,hrP h⟩⟩⟩,⟨⟨hrH h,hrM h⟩,⟨apd h,⟨apa,
-  (show (-1)*r+(-1)*i+w≤0 from (by have h_0:=h.q.hv.1;have h_2:=hz.hw;clear * - h_0 erz h_2;omega))⟩⟩⟩⟩⟩,⟨⟨⟨⟨apj r e w a i,
+  ⟨⟨⟨⟨⟨⟨⟨⟨⟨(_prC0 c0),hrL h⟩,⟨hrR h,hrC h⟩⟩,⟨⟨hrF h,hrB h⟩,⟨hrc h,⟨hrY h,hra h⟩⟩⟩⟩,⟨⟨⟨hrG h,hrA h⟩,⟨hrO h,⟨hrb h,hrP h⟩⟩⟩,⟨⟨hrH h,hrM h⟩,⟨apd h,⟨apa,
+  (_p5Riw hz.hw)⟩⟩⟩⟩⟩,⟨⟨⟨⟨apj r e w a i,
   apg r e w a i⟩,⟨apm r e w a,
   apq r e w a⟩⟩,⟨⟨apu,
-  (show (-1)*w+(-1)*k≤0 from (by have h_0:=h.q.hK;have h_1:=h.q.hv;have h_2:=hz.src;have h_3:=hz.neg;clear * - h_0 h_1 h_2 h_3 hp hb;omega))⟩,⟨hrN h,⟨hrW h,hrV h⟩⟩⟩⟩,⟨⟨⟨hrD h,
-  (show T+(-4)*qT+(-2)*u≤0 from (by clear * - ht;omega))⟩,⟨(show (-1)*T+4*qT+2*u≤0 from (by clear * - ht;omega)),⟨hrJ h,hrE h⟩⟩⟩,⟨⟨hrX h,
-  (show (-1)+e+i+v≤0 from (by clear * - ez;omega))⟩,⟨(show w+(-1)*r+(-1)*i+e≤0 from (by have h_0:=h.q.hv.1;have h_2:=hz.hw;clear * - h_0 erz h_2;omega)),⟨(show (-1)*r+e+2*v≤0 from (by clear * - un ezr;omega)),
-  (show 1+62978071*i+(-62872530)*b+(-100000000)*v+21792847*k+28312694*r+(-13642912)*u+(-16166069)*e+(-14669782)*w+882466*c+382066*p+472129*T+(-13065934)*(0:ℤ)+103892*z+1687570*L+807280*yT≤0 from (by clear * - bad hp;omega))⟩⟩⟩⟩⟩⟩,hrd h⟩,⟨apU h,⟨apV h,
+  (_p5Wk4 h.q.hK h.q.hv hz.src hz.neg hp h.hd hb)⟩,⟨hrN h,⟨hrW h,hrV h⟩⟩⟩⟩,⟨⟨⟨hrD h,
+  (_p5Tq1 ht)⟩,⟨(_p5Tq2 ht),⟨hrJ h,hrE h⟩⟩⟩,⟨⟨hrX h,
+  (_p5Eiv ez)⟩,⟨(_p5Wrie h.q.hv.1 erz),⟨(_p5Rev un ezr),
+  (show 1+62978071*i+(-62872530)*b+(-100000000)*v+21792847*k+28312694*r+(-13642912)*u+(-16166069)*e+(-14669782)*w+882466*c+382066*p+472129*T+(-13065934)*(0:ℤ)+103892*z+1687570*L+807280*yT≤0 from (by linarith only[_prB bad]))⟩⟩⟩⟩⟩⟩,hrd h⟩,⟨apU h,⟨apV h,
   (show ((1+(-1)*T≤0∨1+T≤0)∨(k+(-1)*a+2*w≤0∨(-16)+40*k+(-20)*w+(-10)*a+(-10)*e+(-42)*i+(-20)*aux8+aux9+(-2)*p≤0)) from (by have h_0:=h.pay.litZ67;clear * - h_0;by_cases t0:T=0;(rcases h_0 rfl t0 with hh|hh;(right;left;omega);(right;right;change 5*(8*k-4*w+a+e)+15*(1-e)-42*i-31-15*a-20*aux8+aux9≤2*p at hh;omega));(left;omega)))⟩⟩⟩,⟨⟨(show ((((k+(-1)*r+w≤0∧(-1)*k+r+(-1)*w≤0)∧((-1)*L≤0∧(-1)*yT≤0))∨(8+(-1)*k+r+(-1)*w≤0∧(-128)+(-1)*yT≤0))∨((16+(-1)*k+r+(-1)*w≤0∧(-256)+(-1)*yT≤0)∨((24+(-1)*k+r+(-1)*w≤0∧(-384)+(-1)*yT≤0)∨(8+k+(-1)*r+w≤0∧12*k+(-12)*r+12*w+(-1)*yT≤0)))) from (by clear * - cost;simp only[Mode53.zero,Zero45,udL,Zero,Mode53.spec] at cost;rcases cost with et|et|et|et|et;(left;left;omega);(left;right;omega);(right;left;omega);(right;right;left;omega);(right;right;right;omega))),⟨apI r e w a,
   ap0 r e w a i⟩⟩,⟨apK r e w a i,⟨apT r e w a i,
-  apQ r e w a v i⟩⟩⟩⟩,⟨⟨⟨(show ((a≤0∧10+(-1)*aux9≤0)∨((2+(-1)*a≤0∧10+(-1)*aux9≤0)∨(1+(-1)*a≤0∧((-1)+a≤0∧(-1)*aux9≤0)))) from (by clear * - ;by_cases aa:a=1 <;> simp [aux9,aa] <;> omega)),
+  apQ r e w a v i⟩⟩⟩⟩,⟨⟨⟨(_apAuxA1 a),
   ap3 k⟩,⟨ubK b,⟨ubK q6,ubK w⟩⟩⟩,⟨⟨ubK u,⟨ubK e,ubK q12⟩⟩,⟨ubK r,⟨sep85 q6 1,sep85 qT 1⟩⟩⟩⟩⟩
 
 theorem uDFO : MixRules62 .psi 32 ⟨62978071,105541,-100000000,21792847,28312694,-16166069,-14669782,0,882466,0,382066,472129,-13065934,103892,1687570,0,807280⟩ (0):=by
@@ -685,50 +656,39 @@ theorem uC2U {k r e w a H G c b v i p T u z L xT yT yW yJ:ℤ}
  (bin:4*(k-r+w)≤H∨(4*(k-r+w)=2*H∧0≤L)∨3*H≤4*(k-r+w))
  (cost:Mode53.g.far H (k-r+w) G a k r w i xT yT) (mix:psiSpec.low*H+psiSpec.penalty*min 0 (4*(k-r+w))≤yW) (mjet:eSpec.low*H≤yJ):
  0≤Line53.price ⟨72478262,66892258,-78029519,14539117,48858384,-63396948,-12254780,0,3375823,100000000,1475878,-14809225,-26161117,0,2412018,0,1478027⟩ k r e w a G c b v i (p+25*max (T-2) 0) T u z L xT yT e+(0)*yW+(803943)*yJ:=by
- norm_num[ubJ] at lev
+ have lev:=_prUbJ64 lev
  subst H
- by_contra! bad
+ refine _prLe0 fun bad=>?_
  simp only[Line53.price,Line53.val] at bad
- obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
- have hp:=h.q.hp
  have ht:=h.pay.pole
  have hc:=h.hc
  have heq:=h.hg
- let a2:=a/2
- let r_half:=(r-e)/2
- let q_div:=4*(k-r+w)/64
  let qT:=T/4
  let mG:=G/64
- let mG2:=mG/2
  let aux1:=max (T-2) 0
  exact ubX.IP.C189.test (tYrA G L T a aux1 b c e i k mG p qT r u v w yJ yT)
   ⟨⟨⟨⟨⟨⟨⟨⟨hrL h,hrR h⟩,⟨hrC h,hrF h⟩⟩,⟨⟨hrB h,hrS h⟩,⟨hrK h,hrG h⟩⟩⟩,⟨⟨⟨hrA h,
-  (show G+(-64)*mG≤0 from (by clear * - hg heq hc;omega))⟩,⟨(show (-1)*G+64*mG≤0 from (by clear * - hg heq hc;omega)),hrP h⟩⟩,⟨⟨hrH h,hrM h⟩,⟨hrZ h,
-  apD h⟩⟩⟩⟩,⟨⟨⟨⟨(show 64+(-1)*G≤0 from (by clear * - hg;omega)),
+  (_p5Gm1 (H:=64) rfl heq)⟩,⟨(_p5Gm2 heq),hrP h⟩⟩,⟨⟨hrH h,hrM h⟩,⟨hrZ h,
+  apD h⟩⟩⟩⟩,⟨⟨⟨⟨(_p5Hg hg),
   apY e v i src⟩,⟨apl r w hw,
   (show (-256)+(-1)*yJ≤0 from (by clear * - mjet;simp only[eSpec] at mjet;omega))⟩⟩,⟨⟨hrN h,hrW h⟩,⟨hrD h,
-  (show T+(-4)*qT+(-2)*u≤0 from (by clear * - ht;omega))⟩⟩⟩,⟨⟨⟨(show (-1)*T+4*qT+2*u≤0 from (by clear * - ht;omega)),
-  (show (-1)*qT≤0 from (by clear * - ht;omega))⟩,⟨hrJ h,hrE h⟩⟩,⟨⟨(show (-64)+G+(-1)*c≤0 from (by clear * - hg hc heq;omega)),
-  (show (-64)+(-2)*c+G≤0 from (by clear * - hg hc heq;omega))⟩,⟨apC h hw edge,
-  (show 1+72478262*i+(-5586004)*b+(-78029519)*v+14539117*k+48858384*r+(-36603604)*u+36603052*e+(-12254780)*w+3375823*c+1475878*p+36896950*aux1+(-14809225)*T+(-26161117)*G+2412018*L+1478027*yT+803943*yJ≤0 from (by clear * - bad hp;omega))⟩⟩⟩⟩⟩,⟨apO r w a G i edge,
+  (_p5Tq1 ht)⟩⟩⟩,⟨⟨⟨(_p5Tq2 ht),
+  (_p5Qt0 ht)⟩,⟨hrJ h,hrE h⟩⟩,⟨⟨(_p5HGc1 (H:=64) rfl h.q.hH hc),
+  (_p5H2cG (H:=64) rfl h.q.hH hg hc heq)⟩,⟨apC h hw edge,
+  (show 1+72478262*i+(-5586004)*b+(-78029519)*v+14539117*k+48858384*r+(-36603604)*u+36603052*e+(-12254780)*w+3375823*c+1475878*p+36896950*aux1+(-14809225)*T+(-26161117)*G+2412018*L+1478027*yT+803943*yJ≤0 from (by linarith only[_prB bad]))⟩⟩⟩⟩⟩,⟨apO r w a G i edge,
   (show ((-16)+k+(-1)*r+w≤0∨((32+(-1)*k+r+(-1)*w≤0∧(-1)*L≤0)∨48+(-1)*k+r+(-1)*w≤0)) from (by clear * - bin;omega))⟩⟩,⟨(show (((k+(-1)*r+w≤0∧(-768)+12*k+(-12)*r+12*w+(-1)*yT≤0)∨(16+(-1)*k+r+(-1)*w≤0∧((-16)+k+(-1)*r+w≤0∧(-768)+(-1)*yT≤0)))∨((32+(-1)*k+r+(-1)*w≤0∧(-960)+12*k+(-12)*r+12*w+(-1)*yT≤0)∨((80+(-1)*k+r+(-1)*w≤0∧(-256)+(-1)*yT≤0)∨(112+(-1)*k+r+(-1)*w≤0∧(-768)+(-1)*yT≤0)))) from (by clear * - cost;simp only[Mode53.far,Far45,FarP45] at cost;rcases cost with ⟨cost,_⟩;rcases cost with et|et|et|et|et;(left;left;omega);(left;right;omega);(right;left;omega);(right;right;left;omega);(right;right;right;omega))),⟨apAb T,sep85 k 29⟩⟩⟩,⟨⟨ubK qT,⟨sep85 w 57,ubK i⟩⟩,⟨⟨sep85 mG 1,ubK u⟩,⟨sep85 r 70,ubK e⟩⟩⟩⟩
 
 theorem uC22 {k r e w a H G c b v i p T u z L xT yT yW yJ:ℤ}
  (h:uba k r e w a H G c b v i p T u z L xT) (lev:ubJ 64 H) (hg:H≤G) (src:i+v≤e) (eq:k=r-w) (gap:3*w≤2*r+3*i-4*v)
  (vv:v=1 → 2≤r) (hl:0≤L) (hx:-H≤xT) (cost:Near Mode53.g.spec G H a r w i L xT yT) (mix:Near psiSpec G H a r w i L xT yW) (mjet:Near eSpec G H a r w i L xT yJ):
  0≤Line53.price ⟨72478262,66892258,-78029519,14539117,48858384,-63396948,-12254780,0,3375823,100000000,1475878,-14809225,-26161117,0,2412018,0,1478027⟩ k r e w a G c b v i (p+25*max (T-2) 0) T u z L xT yT e+(0)*yW+(803943)*yJ:=by
- norm_num[ubJ] at lev
+ have lev:=_prUbJ64 lev
  subst H
- by_contra! bad
+ refine _prLe0 fun bad=>?_
  simp only[Line53.price,Line53.val] at bad
- obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
- have hp:=h.q.hp
  have ht:=h.pay.pole
  have hc:=h.hc
  have heq:=h.hg
- let a2:=a/2
- let r_half:=(r-e)/2
- let q_div:=4*(k-r+w)/64
  let qT:=T/4
  let mG:=G/64
  let mG2:=mG/2
@@ -738,25 +698,25 @@ theorem uC22 {k r e w a H G c b v i p T u z L xT yT yW yJ:ℤ}
  let M_m:=min (min u0 u1) u2
  let aux0:=max (T-2) 0
  exact ubX.IP.C216.test (tYrE G L M_m T a aux0 b c e i k mG mG2 p qT r u v w yJ yT)
-  ⟨⟨⟨⟨⟨⟨⟨⟨hrU h,hrC h⟩,⟨hrF h,⟨hrB h,hrc h⟩⟩⟩,⟨⟨hra h,hrT h⟩,⟨hrK h,⟨hrG h,hrA h⟩⟩⟩⟩,⟨⟨⟨(show G+(-64)*mG≤0 from (by clear * - hg heq hc;omega)),
-  (show (-1)*G+64*mG≤0 from (by clear * - hg heq hc;omega))⟩,⟨(show c+(-1)*G+64*mG+(-128)*mG2≤0 from (by clear * - hg heq hc;omega)),⟨(show (-1)*c+G+(-64)*mG+128*mG2≤0 from (by clear * - hg heq hc;omega)),hrP h⟩⟩⟩,⟨⟨hrH h,hrM h⟩,⟨hrZ h,⟨app h eq gap vv,
-  (show 64+(-1)*G≤0 from (by clear * - hg;omega))⟩⟩⟩⟩⟩,⟨⟨⟨⟨apY e v i src,
+  ⟨⟨⟨⟨⟨⟨⟨⟨hrU h,hrC h⟩,⟨hrF h,⟨hrB h,hrc h⟩⟩⟩,⟨⟨hra h,hrT h⟩,⟨hrK h,⟨hrG h,hrA h⟩⟩⟩⟩,⟨⟨⟨(_p5Gm1 (H:=64) rfl heq),
+  (_p5Gm2 heq)⟩,⟨(_p5Cm1 (H:=64) rfl hc),⟨(_p5Cm2 (H:=64) rfl rfl hc),hrP h⟩⟩⟩,⟨⟨hrH h,hrM h⟩,⟨hrZ h,⟨app h eq gap vv,
+  (_p5Hg hg)⟩⟩⟩⟩⟩,⟨⟨⟨⟨apY e v i src,
   apo k r w eq⟩,⟨apn k r w eq,⟨apB h eq gap vv,
-  ap1 L hl⟩⟩⟩,⟨⟨(show (-64)+M_m+(-1)*L≤0 from (by clear * - ma0 ma1 ma2;omega)),hrN h⟩,⟨hrW h,⟨hrV h,hrD h⟩⟩⟩⟩,⟨⟨⟨(show T+(-4)*qT+(-2)*u≤0 from (by clear * - ht;omega)),
-  (show (-1)*T+4*qT+2*u≤0 from (by clear * - ht;omega))⟩,⟨hrJ h,⟨hrE h,hrX h⟩⟩⟩,⟨⟨(show (-1)*mG2≤0 from (by clear * - hg hc heq;omega)),⟨(show (-64)+G+(-1)*c≤0 from (by clear * - hg hc heq;omega)),
-  (show (-64)+(-2)*c+G≤0 from (by clear * - hg hc heq;omega))⟩⟩,⟨apG h vv,⟨apE h eq gap vv,
-  (show 1+72478262*i+(-5586004)*b+(-78029519)*v+14539117*k+48858384*r+(-36603604)*u+36603052*e+(-12254780)*w+3375823*c+1475878*p+36896950*aux0+(-14809225)*T+(-26161117)*G+2412018*L+1478027*yT+803943*yJ≤0 from (by clear * - bad hp;omega))⟩⟩⟩⟩⟩⟩,
-  (show (4*a+8*G+(-4)*w+(-4)*r+(-1)*M_m≤0∨4*G+(-2)*r+(-2)*i+(-1)*M_m≤0) from (by clear * - fl0 fl1 fl2;omega))⟩,⟨(show ((-64)+G≤0∨(-192)+3*M_m+(-1)*yT≤0) from (by clear * - mv0;simp only[Mode53.spec,ubL,ubM] at mv0;omega)),⟨(show (((-63)+G≤0∨(65+(-1)*G≤0∨((-64)+M_m≤0∧(-320)+(-1)*yT≤0)))∨(((-128)+M_m≤0∧(128+(-1)*L≤0∧128+(-1)*yT≤0))∨(((-192)+M_m≤0∧(128+(-1)*L≤0∧576+(-1)*yT≤0))∨(256+(-1)*L≤0∧576+(-1)*yT≤0)))) from (by clear * - mx0;simp only[Mode53.spec,ubL,ubM] at mx0;by_cases hx0:G=64;(specialize mx0 hx0;rcases mx0 with et|et|et|et;(left;right;right;omega);(right;left;omega);(right;right;left;omega);(right;right;right;omega));omega)),
-  (show ((-64)+G≤0∨(-128)+(-1)*yJ≤0) from (by clear * - mv2;simp only[eSpec] at mv2;omega))⟩⟩⟩,⟨⟨(show (((-63)+G≤0∨(65+(-1)*G≤0∨((-64)+M_m≤0∧(-256)+(-1)*yJ≤0)))∨(((-128)+M_m≤0∧(128+(-1)*L≤0∧(-128)+(-1)*yJ≤0))∨(((-192)+M_m≤0∧(128+(-1)*L≤0∧(-128)+(-1)*yJ≤0))∨(256+(-1)*L≤0∧256+(-1)*yJ≤0)))) from (by clear * - mx2;simp only[eSpec] at mx2;by_cases hx0:G=64;(specialize mx2 hx0;rcases mx2 with et|et|et|et;(left;right;right;omega);(right;left;omega);(right;right;left;omega);(right;right;right;omega));omega)),
+  ap1 L hl⟩⟩⟩,⟨⟨(_prMa3 (nH:=-64) rfl ma0 ma1 ma2),hrN h⟩,⟨hrW h,⟨hrV h,hrD h⟩⟩⟩⟩,⟨⟨⟨(_p5Tq1 ht),
+  (_p5Tq2 ht)⟩,⟨hrJ h,⟨hrE h,hrX h⟩⟩⟩,⟨⟨(show (-1)*mG2≤0 from (by clear * - hg hc heq;omega)),⟨(_p5HGc1 (H:=64) rfl h.q.hH hc),
+  (_p5H2cG (H:=64) rfl h.q.hH hg hc heq)⟩⟩,⟨apG h vv,⟨apE h eq gap vv,
+  (show 1+72478262*i+(-5586004)*b+(-78029519)*v+14539117*k+48858384*r+(-36603604)*u+36603052*e+(-12254780)*w+3375823*c+1475878*p+36896950*aux0+(-14809225)*T+(-26161117)*G+2412018*L+1478027*yT+803943*yJ≤0 from (by linarith only[_prB bad]))⟩⟩⟩⟩⟩⟩,
+  (_prFl3 fl0 fl1 fl2)⟩,⟨(_prMvP (nH:=-64) (cH:=-192) (cM:=3) rfl rfl rfl (by decide) ((min_le_left _ _).trans (min_le_left u0 u1)) mv0),⟨(_prMxBase (nH:=-63) (pH:=65) rfl rfl ((min_le_left _ _).trans (min_le_left u0 u1)) mx0 (fun _m _y => ⟨_prL (c:=-64) rfl _m,_prG (c:=-320) rfl _y⟩) (fun _m _l _x _y => ⟨_prL (c:=-128) rfl _m,⟨_prG (c:=128) rfl _l,_prG (c:=128) rfl _y⟩⟩) (fun _m _l _x _y => ⟨_prL (c:=-192) rfl _m,⟨_prG (c:=128) rfl _l,_prG (c:=576) rfl _y⟩⟩) (fun _l _x _y => ⟨_prG (c:=256) rfl _l,_prG (c:=576) rfl _y⟩)),
+  (_prMvZ (nH:=-64) (cH:=-128) rfl rfl rfl mv2)⟩⟩⟩,⟨⟨(_prMxBase (nH:=-63) (pH:=65) rfl rfl (min_le_right (min u0 u1) u2) mx2 (fun _m _y => ⟨_prL (c:=-64) rfl _m,_prG (c:=-256) rfl _y⟩) (fun _m _l _x _y => ⟨_prL (c:=-128) rfl _m,⟨_prG (c:=128) rfl _l,_prG (c:=-128) rfl _y⟩⟩) (fun _m _l _x _y => ⟨_prL (c:=-192) rfl _m,⟨_prG (c:=128) rfl _l,_prG (c:=-128) rfl _y⟩⟩) (fun _l _x _y => ⟨_prG (c:=256) rfl _l,_prG (c:=256) rfl _y⟩)),
   apAS T⟩,⟨ubK mG2,⟨sep85 mG 1,ubK qT⟩⟩⟩⟩
 
 theorem uC6a {k r e w a H c b v i p T u z L xT yT yW yJ:ℤ}
  (h:uba k r e w a H 0 c b v i p T u z L xT) (lev:ubJ 64 H) (hb:H∣4*(k-r+w))
  (hz:Zero53 k r e w v i) (cost:Mode53.g.zero H (k-r+w) z L xT yT) (mix:Zero psiSpec H (k-r+w) z L xT yW) (mjet:Zero eSpec H (k-r+w) z L xT yJ) (dz:H∣z) (ps:z=0 → 4*(k-r+w)= -2*H → -4*H≤yW):
  0≤Line53.price ⟨72478262,66892258,-78029519,14539117,48858384,-63396948,-12254780,0,3375823,100000000,1475878,-14809225,-26161117,0,2412018,0,1478027⟩ k r e w a 0 c b v i (p+25*max (T-2) 0) T u z L xT yT 0+(0)*yW+(803943)*yJ:=by
- norm_num[ubJ] at lev
+ have lev:=_prUbJ64 lev
  subst H
- by_contra! bad
+ refine _prLe0 fun bad=>?_
  simp only[Line53.price,Line53.val] at bad
  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
@@ -770,10 +730,6 @@ theorem uC6a {k r e w a H c b v i p T u z L xT yT yW yJ:ℤ}
  let q_sz:=(7*a-12*w-4*r+3)/2
  let q6:=(-a-12*w+8*r+10*(1-e)-3*e+i+8)/6
  let q12:=(-4*a-20*w+16*r+19*(1-e)-7*e+16)/12
- let aux0:=max (3+v-2*i) (a+3-4*w)
- let aux1:=max q_sz (3*a-5*w-2*r+1)
- let aux2:=max (3*r-2*a+3) aux1
- let aux3:=max aux0 aux2
  let aux4:=min (a+3*(1-e)+e-4*w) (2*(1-e)+r+1-2*w)
  let aux5:=max q6 q12
  let aux6:=max (3*r-2*a+2*(1-e)-e+1) aux5
@@ -792,7 +748,7 @@ theorem uC6a {k r e w a H c b v i p T u z L xT yT yW yJ:ℤ}
   (show (-18)+6*q6+a+12*w+(-16)*r_half+5*e+(-1)*i≤0 from (by clear * - hp ht hb c0;omega))⟩,⟨(show 13+(-1)*a+(-12)*w+16*r_half+(-5)*e+i+(-6)*q6≤0 from (by clear * - hp ht hb c0;omega)),⟨(show (-17)+6*q12+2*a+10*w+(-16)*r_half+5*e≤0 from (by clear * - hp ht hb c0;omega)),
   (show (-16)*q_div+(-1)*r≤0 from (by have h_0:=h.q.hK;have h_1:=h.q.hv;have h_2:=hz.src;have h_3:=hz.neg;clear * - h_0 h_1 h_2 h_3 hp hb ht c0;omega))⟩⟩⟩⟩,⟨⟨⟨hrN h,
   (show u+(-16)*q_div+(-1)*r+w+(-1)*i≤0 from (by clear * - um uk hp ht hb c0;omega))⟩,⟨(show 2*u+(-2)*r_half+(-1)*e+(-1)*i≤0 from (by clear * - ur hp ht hb c0;omega)),⟨(show (-1)*qT≤0 from (by clear * - ht hp hb c0;omega)),hrJ h⟩⟩⟩,⟨⟨hrE h,⟨(show v+(-2)*r_half+(-1)*e≤0 from (by have h_0:=h.q.hv.1;have h_1:=h.q.hv.2;have h_2:=h.q.hi;have h_3:=h.q.hv1;have h_4:=h.q.ha;have h_5:=h.q.hr;clear * - h_0 h_1 h_2 h_3 h_4 h_5 hp ht hb c0;omega)),
-  (show (-1)+e+i+v≤0 from (by clear * - ez;omega))⟩⟩,⟨(show w+(-2)*r_half+(-1)*i≤0 from (by have h_0:=h.q.hv.1;have h_2:=hz.hw;clear * - h_0 erz h_2 hp ht hb c0;omega)),⟨(show (-1)*r_half+v≤0 from (by clear * - un ezr hp ht hb c0;omega)),
+  (_p5Eiv ez)⟩⟩,⟨(show w+(-2)*r_half+(-1)*i≤0 from (by have h_0:=h.q.hv.1;have h_2:=hz.hw;clear * - h_0 erz h_2 hp ht hb c0;omega)),⟨(show (-1)*r_half+v≤0 from (by clear * - un ezr hp ht hb c0;omega)),
   (show 1+72478262*i+(-5586004)*b+(-78029519)*v+232625872*q_div+14539117*r+(-26793897)*w+97716768*r_half+(-14538564)*e+(-66222054)*u+1475878*p+36896950*aux10+(-59236900)*qT+2412018*L+1478027*yT+803943*yJ≤0 from (by clear * - bad hp ht hb c0;omega))⟩⟩⟩⟩⟩⟩,⟨(show (2+(-1)*v≤0∨(v≤0∨((-1)+a≤0∧(1+(-1)*a≤0∧1+(-2)*r_half+(-1)*e≤0)))) from (by have h_0:=h.q.hv1;clear * - h_0 hp ht hb c0;omega)),
   (show (2*qT+u≤0∨v≤0) from (by clear * - ht hp hb c0;omega))⟩⟩,⟨(show (2*qT+u≤0∨640*q_div+40*r+(-60)*w+5*a+5*e+(-72)*qT+(-26)*u+(-1)*p≤0) from (by have h_0:=h.pay.fixed;clear * - h_0 hp ht hb c0;omega)),⟨(show (2*qT+u≤0∨(-28)+640*q_div+40*r+(-60)*w+5*a+5*e+(-16)*qT+2*u+48*i+(-1)*p≤0) from (by have h_0:=h.pay.fixed67;clear * - h_0 hp ht hb c0;omega)),
   (show ((1+(-2)*qT+(-1)*u≤0∨1+2*qT+u≤0)∨((-33)+128*q_div+8*r+(-12)*w+(-31)*i+a+e≤0∨(-104)+640*q_div+40*r+(-60)*w+15*a+(-35)*e+(-80)*r_half+(-3)*p+(-93)*i≤0)) from (by have h_0:=h.pay.zero;clear * - h_0 hp ht hb c0;omega))⟩⟩⟩,⟨⟨(show ((1+(-2)*qT+(-1)*u≤0∨(1+2*qT+u≤0∨16*q_div+r+w+(-1)*a≤0))∨(((-2)*a+2*w+2*r_half+e≤0∧2+(-1)*e≤0)∨(((-2)*a+2*w+2*r_half+e≤0∧e≤0)∨((-2)*a+2*w+2*r_half+e≤0∧a+(-4)*r_half+(-2)*e≤0)))) from (by have h_0:=h.pay.litZ;clear * - h_0 hp ht hb c0;unfold uct.SZ uct.Cost uct.ZeroLimit at h_0;omega)),⟨(show ((1+(-2)*qT+(-1)*u≤0∨1+2*qT+u≤0)∨(16*q_div+r+w+(-1)*a≤0∨(-16)+640*q_div+40*r+(-60)*w+(-10)*a+(-10)*e+(-42)*i+(-20)*aux8+aux9+(-2)*p≤0)) from (by have h_0:=h.pay.litZ67;clear * - h_0 hp ht hb c0;by_cases t0:T=0;(rcases h_0 rfl t0 with hh|hh;(right;left;omega);(right;right;change 5*(8*k-4*w+a+e)+15*(1-e)-42*i-31-15*a-20*aux8+aux9≤2*p at hh;omega));(left;omega))),
@@ -816,49 +772,44 @@ theorem uC6a {k r e w a H c b v i p T u z L xT yT yW yJ:ℤ}
 theorem uC6g {k r e w a H G c b v i p T u z L xT yT yW yJ:ℤ}
  (h:uba k r e w a H G c b v i p T u z L xT) (lev:ubJ 64 H) (hb:H∣4*(k-r+w)) (hi:High53 k r e w a H G b v i) (cost:Mode53.g.main H (k-r+w) G L xT yT) (ruleW:2*H≤G→psiSpec.rest*H≤yW) (mainW:G=H → Main psiSpec H (k-r+w) L xT yW) (ruleJ:2*H≤G→eSpec.rest*H≤yJ) (mainJ:G=H → Main eSpec H (k-r+w) L xT yJ):
  0≤Line53.price ⟨72478262,66892258,-78029519,14539117,48858384,-63396948,-12254780,0,3375823,100000000,1475878,-14809225,-26161117,0,2412018,0,1478027⟩ k r e w a G c b v i (p+25*max (T-2) 0) T u z L xT yT e+(0)*yW+(803943)*yJ:=by
- norm_num[ubJ] at lev
+ have lev:=_prUbJ64 lev
  subst H
- by_contra! bad
+ refine _prLe0 fun bad=>?_
  simp only[Line53.price,Line53.val] at bad
- obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
  have hp:=h.q.hp
  have ht:=h.pay.pole
  have hc:=h.hc
  have heq:=h.hg
- let a2:=a/2
  let r_half:=(r-e)/2
  let q_div:=4*(k-r+w)/64
  let qT:=T/4
  let mG:=G/64
  let mG2:=mG/2
  have hg:=hi.hi
- have src:=hi.src
  have hw:=hi.hw
  have hw1:=hi.eq
- have hw2:=hi.w2
- have hw5:=hi.w5
  obtain ⟨ruleT,bin2,bin3,mainT,bin7⟩:=cost
  let aux0:=max (2*r-w+1+e-a) (3*e+v-2*i)
  let aux1:=(if a≠1 then (10:ℤ) else 0)
  let aux2:=max (T-2) 0
  exact ubX.IP.C490.test (tYrK G L T a aux0 aux1 aux2 b c e i k mG mG2 p qT q_div r r_half u v w yJ yT)
-  ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hrL h,hrR h⟩,⟨hrI h,⟨hrC h,hrF h⟩⟩⟩,⟨⟨hrB h,hrY h⟩,⟨(show r+(-1)*e+(-2)*r_half≤0 from (by clear * - hp;omega)),⟨(show (-1)*r+e+2*r_half≤0 from (by clear * - hp;omega)),hrK h⟩⟩⟩⟩,⟨⟨⟨hrG h,hrA h⟩,⟨(show G+(-64)*mG≤0 from (by clear * - hg heq hc;omega)),⟨(show (-1)*G+64*mG≤0 from (by clear * - hg heq hc;omega)),
-  (show c+(-1)*G+64*mG+(-128)*mG2≤0 from (by clear * - hg heq hc;omega))⟩⟩⟩,⟨⟨(show (-1)*c+G+(-64)*mG+128*mG2≤0 from (by clear * - hg heq hc;omega)),hrP h⟩,⟨hrH h,⟨hrM h,hrZ h⟩⟩⟩⟩⟩,⟨⟨⟨⟨apD h,
-  (show k+(-1)*r+w+(-16)*q_div≤0 from (by clear * - hb;omega))⟩,⟨apB3 k r w _ hb,⟨(show 64+(-1)*G≤0 from (by clear * - hg;omega)),
+  ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨hrL h,hrR h⟩,⟨hrI h,⟨hrC h,hrF h⟩⟩⟩,⟨⟨hrB h,hrY h⟩,⟨(_p5Re1 hp),⟨(_p5Re2 hp),hrK h⟩⟩⟩⟩,⟨⟨⟨hrG h,hrA h⟩,⟨(_p5Gm1 (H:=64) rfl heq),⟨(_p5Gm2 heq),
+  (_p5Cm1 (H:=64) rfl hc)⟩⟩⟩,⟨⟨(_p5Cm2 (H:=64) rfl rfl hc),hrP h⟩,⟨hrH h,⟨hrM h,hrZ h⟩⟩⟩⟩⟩,⟨⟨⟨⟨apD h,
+  (_p5Qd4 (H:=64) (nK:=-16) rfl h.q.hH hb)⟩,⟨apB3 k r w _ hb,⟨(_p5Hg hg),
   aps k r e w a _ G b v i hi⟩⟩⟩,⟨⟨aph k r e w a _ G b v i hi,
   ape k r e w a _ G b v i hi⟩,⟨apW k r e w a _ G b v i hi,⟨apX k r e w a _ G b v i hi,
-  apL k r e w a _ G b v i hi⟩⟩⟩⟩,⟨⟨⟨hrN h,hrD h⟩,⟨(show T+(-4)*qT+(-2)*u≤0 from (by clear * - ht;omega)),⟨(show (-1)*T+4*qT+2*u≤0 from (by clear * - ht;omega)),
-  (show (-1)*qT≤0 from (by clear * - ht;omega))⟩⟩⟩,⟨⟨hrJ h,hrE h⟩,⟨(show (-64)+G+(-1)*c≤0 from (by clear * - hg hc heq;omega)),⟨(show (-64)+(-2)*c+G≤0 from (by clear * - hg hc heq;omega)),
-  (show 1+72478262*i+(-5586004)*b+(-78029519)*v+14539117*k+48858384*r+(-36603604)*u+36603052*e+(-12254780)*w+3375823*c+1475878*p+36896950*aux2+(-14809225)*T+(-26161117)*G+2412018*L+1478027*yT+803943*yJ≤0 from (by clear * - bad hp;omega))⟩⟩⟩⟩⟩⟩,hrd h⟩,⟨hrf h,⟨(show ((u≤0∧(T+(-4)*qT≤0∧(-1)*T+4*qT≤0))∨(1+(-1)*u≤0∧(3+(-1)*a≤0∧2+(-1)*T+4*qT≤0))) from (by clear * - ht;omega)),
+  apL k r e w a _ G b v i hi⟩⟩⟩⟩,⟨⟨⟨hrN h,hrD h⟩,⟨(_p5Tq1 ht),⟨(_p5Tq2 ht),
+  (_p5Qt0 ht)⟩⟩⟩,⟨⟨hrJ h,hrE h⟩,⟨(_p5HGc1 (H:=64) rfl h.q.hH hc),⟨(_p5H2cG (H:=64) rfl h.q.hH hg hc heq),
+  (show 1+72478262*i+(-5586004)*b+(-78029519)*v+14539117*k+48858384*r+(-36603604)*u+36603052*e+(-12254780)*w+3375823*c+1475878*p+36896950*aux2+(-14809225)*T+(-26161117)*G+2412018*L+1478027*yT+803943*yJ≤0 from (by linarith only[_prB bad]))⟩⟩⟩⟩⟩⟩,hrd h⟩,⟨hrf h,⟨(show ((u≤0∧(T+(-4)*qT≤0∧(-1)*T+4*qT≤0))∨(1+(-1)*u≤0∧(3+(-1)*a≤0∧2+(-1)*T+4*qT≤0))) from (by clear * - ht;omega)),
   apAE h⟩⟩⟩,⟨⟨apN h,
-  (show ((1+(-1)*T≤0∨1+T≤0)∨(((-31)+40*k+(-20)*w+(-10)*a+20*e+(-42)*i+(-20)*aux0+aux1+(-2)*p≤0∧(-2)*r+w+(-1)*e+a≤0)∨(((-31)+40*k+(-20)*w+(-10)*a+20*e+(-42)*i+(-20)*aux0+aux1+(-2)*p≤0∧2+(-3)*e+(-1)*v+2*i≤0)∨((-31)+40*k+(-20)*w+(-10)*a+20*e+(-42)*i+(-20)*aux0+aux1+(-2)*p≤0∧(-25)+40*k+(-20)*w+5*a+40*e+(-21)*i+(-1)*p≤0)))) from (by have h_0:=h.pay.litH;clear * - h_0 hg hw hw1;simp only[uct.SH,uct.HighLimit] at h_0;omega))⟩,⟨(show (((1+(-1)*T≤0∨1+T≤0)∨(2+(-1)*e≤0∨e≤0))∨((1+(-1)*i≤0∨1+i≤0)∨((-1)+a≤0∨((-2)*r+w+a≤0∨(-152)+80*k+5*w+40*a+(-4)*p+(-90)*r≤0)))) from (by have h_0:=h.pay.litH;clear * - h_0 hg hw hw1;simp only[uct.SH,uct.HighLimit] at h_0;omega)),⟨(show ((193+(-1)*G≤0∨(-191)+G≤0)∨((-240)+k+(-1)*r+w≤0∨(((-256)+k+(-1)*r+w≤0∧(-1)*L≤0)∨272+(-1)*k+r+(-1)*w≤0))) from (by clear * - bin2 bin3;omega)),
+  (_apLitH1 h.pay.litH (show 0<G by clear * - hg;omega) (show r<w by clear * - hw;omega) hw1)⟩,⟨(_apLitH2 h.pay.litH (show 0<G by clear * - hg;omega) (show r<w by clear * - hw;omega) hw1),⟨(show ((193+(-1)*G≤0∨(-191)+G≤0)∨((-240)+k+(-1)*r+w≤0∨(((-256)+k+(-1)*r+w≤0∧(-1)*L≤0)∨272+(-1)*k+r+(-1)*w≤0))) from (by clear * - bin2 bin3;omega)),
   (show ((-64)+G≤0∨(128+(-1)*G≤0∧128+(-1)*c≤0)) from (by clear * - hg hc heq;omega))⟩⟩⟩⟩,⟨⟨⟨(show ((((((-64)+G≤0∧q_div≤0)∧((-1)*L≤0∧((-256)+(-1)*yJ≤0∧(-768)+(-1)*yT≤0)))∨(((-64)+G≤0∧(-1)+q_div≤0)∧((-1)*yJ≤0∧(-768)+(-1)*yT≤0)))∨((((-64)+G≤0∧(-2)+q_div≤0)∧((-1)*L≤0∧((-128)+(-1)*yJ≤0∧(-576)+(-1)*yT≤0)))∨((((-64)+G≤0∧(-3)+q_div≤0)∧(3+(-1)*q_div≤0∧((-128)+(-1)*yJ≤0∧(-384)+(-1)*yT≤0)))∨(((-64)+G≤0∧((-4)+q_div≤0∧4+(-1)*q_div≤0))∧((-1)*L≤0∧((-256)+(-1)*yJ≤0∧(-192)+(-1)*yT≤0))))))∨(((((-64)+G≤0∧(-5)+q_div≤0)∧(5+(-1)*q_div≤0∧((-1)*yJ≤0∧(-1)*yT≤0)))∨(((-64)+G≤0∧((-6)+q_div≤0∧6+(-1)*q_div≤0))∧((-1)*L≤0∧((-128)+(-1)*yJ≤0∧(-256)+(-1)*yT≤0))))∨((((-64)+G≤0∧7+(-1)*q_div≤0)∧((-256)+(-1)*yJ≤0∧(-512)+(-1)*yT≤0))∨((((-64)+G≤0∧8+(-1)*q_div≤0)∧((-256)+(-1)*yJ≤0∧(-768)+(-1)*yT≤0))∨(128+(-1)*G≤0∧((-128)+(-1)*yJ≤0∧(-192)+(-1)*yT≤0)))))) from (by
          have hL:=h.q.hL;have hX:=h.q.hX;have hdiv:4*(k-r+w)=64*q_div:=by clear * - hb;omega
          rcases h.step hg with g1|big
          ·have top:=mainT g1;have mid:=mainW g1;have low:=mainJ g1;simp only[Main,Mode53.spec,ubL,psiSpec,eSpec] at top mid low;simp only at bin7;have splitq:q_div=0∨q_div=1∨q_div=2∨q_div=3∨q_div=4∨q_div=5∨q_div=6∨q_div=7∨8≤q_div:=by clear * -  top hdiv;omega
           rcases splitq with caseq|caseq|caseq|caseq|caseq|caseq|caseq|caseq|caseq;(left;left;left;exact ⟨⟨(by clear * - caseq hdiv g1;omega),(by clear * - caseq hdiv g1;omega)⟩,⟨(by clear * - caseq hdiv g1 top hL hX bin7;omega),⟨(by clear * - caseq hdiv g1 low;omega),(by clear * - caseq hdiv g1 top hL hX bin7;omega)⟩⟩⟩);(left;left;right;exact ⟨⟨(by clear * - caseq hdiv g1;omega),(by clear * - caseq hdiv g1;omega)⟩,⟨(by clear * - caseq hdiv g1 low;omega),(by clear * - caseq hdiv g1 top hL hX bin7;omega)⟩⟩);(left;right;left;exact ⟨⟨(by clear * - caseq hdiv g1;omega),(by clear * - caseq hdiv g1;omega)⟩,⟨(by clear * - caseq hdiv g1 top hL hX bin7;omega),⟨(by clear * - caseq hdiv g1 low;omega),(by clear * - caseq hdiv g1 top hL hX bin7;omega)⟩⟩⟩);(left;right;right;left;exact ⟨⟨(by clear * - caseq hdiv g1;omega),(by clear * - caseq hdiv g1;omega)⟩,⟨(by clear * - caseq hdiv g1;omega),⟨(by clear * - caseq hdiv g1 low;omega),(by clear * - caseq hdiv g1 top hL hX bin7;omega)⟩⟩⟩);(left;right;right;right;exact ⟨⟨(by clear * - caseq hdiv g1;omega),⟨(by clear * - caseq hdiv g1;omega),(by clear * - caseq hdiv g1;omega)⟩⟩,⟨(by clear * - caseq hdiv g1 top hL hX bin7;omega),⟨(by clear * - caseq hdiv g1 low;omega),(by clear * - caseq hdiv g1 top hL hX bin7;omega)⟩⟩⟩);(right;left;left;exact ⟨⟨(by clear * - caseq hdiv g1;omega),(by clear * - caseq hdiv g1;omega)⟩,⟨(by clear * - caseq hdiv g1;omega),⟨(by clear * - caseq hdiv g1 low;omega),(by clear * - caseq hdiv g1 top hL hX bin7;omega)⟩⟩⟩);(right;left;right;exact ⟨⟨(by clear * - caseq hdiv g1;omega),⟨(by clear * - caseq hdiv g1;omega),(by clear * - caseq hdiv g1;omega)⟩⟩,⟨(by clear * - caseq hdiv g1 top hL hX bin7;omega),⟨(by clear * - caseq hdiv g1 low;omega),(by clear * - caseq hdiv g1 top hL hX bin7;omega)⟩⟩⟩);(right;right;left;exact ⟨⟨(by clear * - caseq hdiv g1;omega),(by clear * - caseq hdiv g1;omega)⟩,⟨(by clear * - caseq hdiv g1 low;omega),(by clear * - caseq hdiv g1 top hL hX bin7;omega)⟩⟩);(right;right;right;left;exact ⟨⟨(by clear * - caseq hdiv g1;omega),(by clear * - caseq hdiv g1;omega)⟩,⟨(by clear * - caseq hdiv g1 low;omega),(by clear * - caseq hdiv g1 top hL hX bin7;omega)⟩⟩)
          ·have tlo:=ruleT big;have wlo:=ruleW big;have jlo:=ruleJ big;simp only[Mode53.spec,ubL,psiSpec,eSpec] at tlo wlo jlo;right;right;right;right;exact ⟨(by clear * - big hL hX tlo wlo jlo;omega),⟨(by clear * - big hL hX tlo wlo jlo;omega),(by clear * - big hL hX tlo wlo jlo;omega)⟩⟩)),
-  apR r e w a v i⟩,⟨(show ((a≤0∧10+(-1)*aux1≤0)∨((2+(-1)*a≤0∧10+(-1)*aux1≤0)∨(1+(-1)*a≤0∧((-1)+a≤0∧(-1)*aux1≤0)))) from (by clear * - ;by_cases aa:a=1 <;> simp [aux1,aa] <;> omega)),⟨apAT T,sep85 r 57⟩⟩⟩,⟨⟨ubK e,⟨ubK qT,ubK i⟩⟩,⟨sep85 r 59,⟨sep85 aux0 45,sep85 r 51⟩⟩⟩⟩⟩,⟨⟨⟨⟨sep85 aux0 26,sep85 k 37⟩,⟨sep85 r_half 26,⟨sep85 k 38,sep85 r_half 22⟩⟩⟩,⟨⟨sep85 k 41,sep85 r 44⟩,⟨sep85 k 40,⟨sep85 r_half 23,sep85 r 46⟩⟩⟩⟩,⟨⟨⟨sep85 r 45,sep85 r_half 21⟩,⟨ubK b,⟨sep85 w 85,sep85 p 158⟩⟩⟩,⟨⟨sep85 k 53,⟨ubK v,sep85 r 42⟩⟩,⟨sep85 mG2 1,⟨sep85 mG 2,sep85 q_div 10⟩⟩⟩⟩⟩⟩
+  apR r e w a v i⟩,⟨(_apAuxA1 a),⟨apAT T,sep85 r 57⟩⟩⟩,⟨⟨ubK e,⟨ubK qT,ubK i⟩⟩,⟨sep85 r 59,⟨sep85 aux0 45,sep85 r 51⟩⟩⟩⟩⟩,⟨⟨⟨⟨sep85 aux0 26,sep85 k 37⟩,⟨sep85 r_half 26,⟨sep85 k 38,sep85 r_half 22⟩⟩⟩,⟨⟨sep85 k 41,sep85 r 44⟩,⟨sep85 k 40,⟨sep85 r_half 23,sep85 r 46⟩⟩⟩⟩,⟨⟨⟨sep85 r 45,sep85 r_half 21⟩,⟨ubK b,⟨sep85 w 85,sep85 p 158⟩⟩⟩,⟨⟨sep85 k 53,⟨ubK v,sep85 r 42⟩⟩,⟨sep85 mG2 1,⟨sep85 mG 2,sep85 q_div 10⟩⟩⟩⟩⟩⟩
 
 theorem uDCf : JRulesB72 .e .psi 64 ⟨72478262,66892258,-78029519,14539117,48858384,-63396948,-12254780,0,3375823,100000000,1475878,-14809225,-26161117,0,2412018,0,1478027⟩ (0) (803943):=by
  constructor
@@ -987,119 +938,84 @@ theorem uCsJ {k r e w a H G c b v i p T u z L xT yT:ℤ}
  (bin:4*(k-r+w)≤H∨(4*(k-r+w)=2*H∧0≤L)∨3*H≤4*(k-r+w))
  (cost:Mode53.a.far H (k-r+w) G a k r w i xT yT):
  0≤Line53.price ⟨100000000,44647,-100000000,25312481,25022375,-50290209,-5914414,0,14259779,-7377442,0,100000000,-22445314,7344250,1333037,0,1186003⟩ k r e w a G c b v i p T u z L xT yT e:=by
- norm_num[ubJ] at lev
+ have lev:=_prUbJ1024 lev
  subst H
- by_contra! bad
+ refine _prLe0 fun bad=>?_
  simp only[Line53.price,Line53.val] at bad
- obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
- have hp:=h.q.hp
  have ht:=h.pay.pole
  have hc:=h.hc
  have heq:=h.hg
- let a2:=a/2
- let r_half:=(r-e)/2
- let q_div:=4*(k-r+w)/1024
  let qT:=T/4
- let mG:=G/1024
- let mG2:=mG/2
  exact ubX.IP.C1002.test (tYrL G L T a b c e i k qT r u v w yT z)
-  ⟨⟨⟨⟨⟨hrL h,hrI h⟩,⟨hrC h,hrB h⟩⟩,⟨⟨hrS h,hrG h⟩,⟨hrA h,⟨hrO h,hrH h⟩⟩⟩⟩,⟨⟨⟨(show 1024+(-1)*G≤0 from (by clear * - hg;omega)),
-  (show (-6144)+(-1)*yT≤0 from (by clear * - cost;simp only[Mode53.far,Mode53.spec] at cost;omega))⟩,⟨(show (-1)*T+4*qT+2*u≤0 from (by clear * - ht;omega)),
-  (show (-1)*qT≤0 from (by clear * - ht;omega))⟩⟩,⟨⟨hrJ h,hrE h⟩,⟨(show (-1024)+(-2)*c+G≤0 from (by clear * - hg hc heq;omega)),⟨apC h hw edge,
-  (show 1+100000000*i+(-99955353)*b+(-100000000)*v+25312481*k+25022375*r+(-19107961)*u+(-57667651)*e+(-5914414)*w+14259779*c+100000000*T+(-22445314)*G+7344250*z+1333037*L+1186003*yT≤0 from (by clear * - bad hp;omega))⟩⟩⟩⟩⟩,
+  ⟨⟨⟨⟨⟨hrL h,hrI h⟩,⟨hrC h,hrB h⟩⟩,⟨⟨hrS h,hrG h⟩,⟨hrA h,⟨hrO h,hrH h⟩⟩⟩⟩,⟨⟨⟨(_p5Hg hg),
+  (show (-6144)+(-1)*yT≤0 from (by clear * - cost;simp only[Mode53.far,Mode53.spec] at cost;omega))⟩,⟨(_p5Tq2 ht),
+  (_p5Qt0 ht)⟩⟩,⟨⟨hrJ h,hrE h⟩,⟨(_p5H2cG (H:=1024) rfl h.q.hH hg hc heq),⟨apC h hw edge,
+  (show 1+100000000*i+(-99955353)*b+(-100000000)*v+25312481*k+25022375*r+(-19107961)*u+(-57667651)*e+(-5914414)*w+14259779*c+100000000*T+(-22445314)*G+7344250*z+1333037*L+1186003*yT≤0 from (by linarith only[_prB bad]))⟩⟩⟩⟩⟩,
   apO r w a G i edge⟩
 
 theorem uCsP {k r e w a H G c b v i p T u z L xT yT:ℤ}
  (h:uba k r e w a H G c b v i p T u z L xT) (lev:ubJ 1024 H) (hb:H∣4*(k-r+w)) (hi:High53 k r e w a H G b v i) (cost:Mode53.a.main H (k-r+w) G L xT yT):
  0≤Line53.price ⟨100000000,44647,-100000000,25312481,25022375,-50290209,-5914414,0,14259779,-7377442,0,100000000,-22445314,7344250,1333037,0,1186003⟩ k r e w a G c b v i p T u z L xT yT e:=by
- norm_num[ubJ] at lev
+ have lev:=_prUbJ1024 lev
  subst H
- by_contra! bad
+ refine _prLe0 fun bad=>?_
  simp only[Line53.price,Line53.val] at bad
- obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
- have hp:=h.q.hp
- have ht:=h.pay.pole
  have hc:=h.hc
  have heq:=h.hg
- let a2:=a/2
- let r_half:=(r-e)/2
- let q_div:=4*(k-r+w)/1024
- let qT:=T/4
  let mG:=G/1024
- let mG2:=mG/2
  have hg:=hi.hi
- have src:=hi.src
- have hw:=hi.hw
- have hw1:=hi.eq
- have hw2:=hi.w2
- have hw5:=hi.w5
  obtain ⟨ruleT,bin2,bin3,mainT,bin7⟩:=cost
  exact ubX.IP.C1008.test (tYrL G L T a b c e i k mG r u v w yT z)
-  ⟨⟨⟨⟨⟨⟨hrL h,hrI h⟩,⟨hrF h,⟨hrB h,hrK h⟩⟩⟩,⟨⟨hrG h,hrA h⟩,⟨hrO h,⟨(show G+(-1024)*mG≤0 from (by clear * - hg heq hc;omega)),
-  (show (-1)*G+1024*mG≤0 from (by clear * - hg heq hc;omega))⟩⟩⟩⟩,⟨⟨⟨hrH h,
-  (show 1024+(-1)*G≤0 from (by clear * - hg;omega))⟩,⟨aph k r e w a _ G b v i hi,⟨apW k r e w a _ G b v i hi,
-  apX k r e w a _ G b v i hi⟩⟩⟩,⟨⟨apL k r e w a _ G b v i hi,hrD h⟩,⟨hrE h,⟨(show (-1024)+G+(-1)*c≤0 from (by clear * - hg hc heq;omega)),
-  (show 1+100000000*i+(-99955353)*b+(-100000000)*v+25312481*k+25022375*r+(-19107961)*u+(-57667651)*e+(-5914414)*w+14259779*c+100000000*T+(-22445314)*G+7344250*z+1333037*L+1186003*yT≤0 from (by clear * - bad hp;omega))⟩⟩⟩⟩⟩,
-  (show ((-2047)+G≤0∨(-4096)+(-1)*yT≤0) from (by clear * - ruleT;simp only[Mode53.spec,ubL,ubM] at ruleT;omega))⟩,⟨(show ((((-1023)+G≤0∨1025+(-1)*G≤0)∨((k+(-1)*r+w≤0∧((-1)*L≤0∧(-6144)+(-1)*yT≤0))∨(((-256)+k+(-1)*r+w≤0∧(-6144)+(-1)*yT≤0)∨((-512)+k+(-1)*r+w≤0∧((-1)*L≤0∧(-6144)+(-1)*yT≤0)))))∨((((-768)+k+(-1)*r+w≤0∧(-1)*yT≤0)∨((-1024)+k+(-1)*r+w≤0∧((-1)*L≤0∧3072+(-1)*yT≤0)))∨(((-1280)+k+(-1)*r+w≤0∧(-2048)+(-1)*yT≤0)∨((1792+(-1)*k+r+(-1)*w≤0∧(-6144)+(-1)*yT≤0)∨(((-1536)+k+(-1)*r+w≤0∧1536+(-1)*k+r+(-1)*w≤0)∧((-1)*L≤0∧(-6144)+(-1)*yT≤0)))))) from (by clear * - mainT;by_cases hx0:G=1024;(specialize mainT hx0;simp only[Main,Mode53.spec,ubL,ubM] at mainT;rcases mainT with et|et|et|et|et|et|et|et;(left;right;left;omega);(left;right;right;left;omega);(left;right;right;right;omega);(right;left;left;omega);(right;left;right;omega);(right;right;left;omega);(right;right;right;right;omega);(right;right;right;left;omega));left;left;omega)),sep85 mG 1⟩⟩
+  ⟨⟨⟨⟨⟨⟨hrL h,hrI h⟩,⟨hrF h,⟨hrB h,hrK h⟩⟩⟩,⟨⟨hrG h,hrA h⟩,⟨hrO h,⟨(_p5Gm1 (H:=1024) rfl heq),
+  (_p5Gm2 heq)⟩⟩⟩⟩,⟨⟨⟨hrH h,
+  (_p5Hg hg)⟩,⟨aph k r e w a _ G b v i hi,⟨apW k r e w a _ G b v i hi,
+  apX k r e w a _ G b v i hi⟩⟩⟩,⟨⟨apL k r e w a _ G b v i hi,hrD h⟩,⟨hrE h,⟨(_p5HGc1 (H:=1024) rfl h.q.hH hc),
+  (show 1+100000000*i+(-99955353)*b+(-100000000)*v+25312481*k+25022375*r+(-19107961)*u+(-57667651)*e+(-5914414)*w+14259779*c+100000000*T+(-22445314)*G+7344250*z+1333037*L+1186003*yT≤0 from (by linarith only[_prB bad]))⟩⟩⟩⟩⟩,
+  (_prRuleT (n2H:=-2047) (cH:=-4096) rfl rfl ruleT)⟩,⟨(_prMainBase (nH:=-1023) (pH:=1025) rfl rfl mainT (fun _t _l _x _y => ⟨_prT0 _t,⟨_prG0 _l,_prG (c:=-6144) rfl _y⟩⟩) (fun _t _x _y => ⟨_prTL (c:=-256) rfl _t,_prG (c:=-6144) rfl _y⟩) (fun _t _l _y => ⟨_prTL (c:=-512) rfl _t,⟨_prG0 _l,_prG (c:=-6144) rfl _y⟩⟩) (fun _t _y => ⟨_prTL (c:=-768) rfl _t,_prG0 _y⟩) (fun _t _l _x _y => ⟨_prTL (c:=-1024) rfl _t,⟨_prG0 _l,_prG (c:=3072) rfl _y⟩⟩) (fun _t _x _y => ⟨_prTL (c:=-1280) rfl _t,_prG (c:=-2048) rfl _y⟩) (fun _t _l _y => ⟨⟨_prTL (c:=-1536) rfl _t,_prTG (c:=1536) rfl _t⟩,⟨_prG0 _l,_prG (c:=-6144) rfl _y⟩⟩) (fun _t _y => ⟨_prTG7 (c:=1792) rfl _t,_prG (c:=-6144) rfl _y⟩)),sep85 mG 1⟩⟩
 
 theorem uCsW {k r e w a H G c b v i p T u z L xT yT:ℤ}
  (h:uba k r e w a H G c b v i p T u z L xT) (lev:ubJ 1024 H) (hg:H≤G) (src:i+v≤e) (eq:k=r-w) (gap:3*w≤2*r+3*i-4*v)
  (vv:v=1 → 2≤r) (hl:0≤L) (hx:-H≤xT) (cost:Near Mode53.a.spec G H a r w i L xT yT):
  0≤Line53.price ⟨100000000,44647,-100000000,25312481,25022375,-50290209,-5914414,0,14259779,-7377442,0,100000000,-22445314,7344250,1333037,0,1186003⟩ k r e w a G c b v i p T u z L xT yT e:=by
- norm_num[ubJ] at lev
+ have lev:=_prUbJ1024 lev
  subst H
- by_contra! bad
+ refine _prLe0 fun bad=>?_
  simp only[Line53.price,Line53.val] at bad
- obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
- have hp:=h.q.hp
- have ht:=h.pay.pole
  have hc:=h.hc
  have heq:=h.hg
- let a2:=a/2
- let r_half:=(r-e)/2
- let q_div:=4*(k-r+w)/1024
- let qT:=T/4
  let mG:=G/1024
  let mG2:=mG/2
  obtain ⟨u0,fl0,ma0,mb0,mc0,mv0,mx0⟩:=cost
  let M_m:=u0
  exact ubX.IP.C1014.test (tYrR G L M_m T a b c e i k mG mG2 r u v w yT z)
   ⟨⟨⟨⟨⟨⟨hrU h,⟨hrI h,hrF h⟩⟩,⟨⟨hrB h,hrc h⟩,⟨hrS h,hrT h⟩⟩⟩,⟨⟨hrK h,⟨hrG h,hrA h⟩⟩,⟨⟨hrO h,
-  (show G+(-1024)*mG≤0 from (by clear * - hg heq hc;omega))⟩,⟨(show (-1)*G+1024*mG≤0 from (by clear * - hg heq hc;omega)),
-  (show c+(-1)*G+1024*mG+(-2048)*mG2≤0 from (by clear * - hg heq hc;omega))⟩⟩⟩⟩,⟨⟨⟨(show (-1)*c+G+(-1024)*mG+2048*mG2≤0 from (by clear * - hg heq hc;omega)),⟨hrH h,
-  (show 1024+(-1)*G≤0 from (by clear * - hg;omega))⟩⟩,⟨⟨apY e v i src,
+  (_p5Gm1 (H:=1024) rfl heq)⟩,⟨(_p5Gm2 heq),
+  (_p5Cm1 (H:=1024) rfl hc)⟩⟩⟩⟩,⟨⟨⟨(_p5Cm2 (H:=1024) rfl rfl hc),⟨hrH h,
+  (_p5Hg hg)⟩⟩,⟨⟨apY e v i src,
   apo k r w eq⟩,⟨apn k r w eq,
-  apB h eq gap vv⟩⟩⟩,⟨⟨⟨(show (-1024)+M_m+(-1)*L≤0 from (by clear * - ma0;omega)),hrD h⟩,⟨hrJ h,hrE h⟩⟩,⟨⟨(show (-1024)+G+(-1)*c≤0 from (by clear * - hg hc heq;omega)),
+  apB h eq gap vv⟩⟩⟩,⟨⟨⟨(_prMa1 (nH:=-1024) rfl ma0),hrD h⟩,⟨hrJ h,hrE h⟩⟩,⟨⟨(_p5HGc1 (H:=1024) rfl h.q.hH hc),
   apG h vv⟩,⟨apE h eq gap vv,
-  (show 1+100000000*i+(-99955353)*b+(-100000000)*v+25312481*k+25022375*r+(-19107961)*u+(-57667651)*e+(-5914414)*w+14259779*c+100000000*T+(-22445314)*G+7344250*z+1333037*L+1186003*yT≤0 from (by clear * - bad hp;omega))⟩⟩⟩⟩⟩,⟨(show (4*a+8*G+(-4)*w+(-4)*r+(-1)*M_m≤0∨4*G+(-2)*r+(-2)*i+(-1)*M_m≤0) from (by clear * - fl0;omega)),
-  (show (1024+(-4)*G+M_m≤0∨(4*G+(-1)*L≤0∧4*G+(-1)*M_m≤0)) from (by clear * - mc0;omega))⟩⟩,⟨⟨(show ((-1024)+G≤0∨(-4096)+2*M_m+(-1)*yT≤0) from (by clear * - mv0;simp only[Mode53.spec,ubL,ubM] at mv0;omega)),
-  (show (((-1023)+G≤0∨(1025+(-1)*G≤0∨((-1024)+M_m≤0∧(-2048)+(-1)*yT≤0)))∨(((-2048)+M_m≤0∧(2048+(-1)*L≤0∧(-1)*yT≤0))∨(((-3072)+M_m≤0∧(2048+(-1)*L≤0∧7168+(-1)*yT≤0))∨15360+(-1)*yT≤0))) from (by clear * - mx0;simp only[Mode53.spec,ubL,ubM] at mx0;by_cases hx0:G=1024;(specialize mx0 hx0;rcases mx0 with et|et|et|et;(left;right;right;omega);(right;left;omega);(right;right;left;omega);(right;right;right;omega));omega))⟩,⟨ubK mG2,sep85 mG 1⟩⟩⟩
+  (show 1+100000000*i+(-99955353)*b+(-100000000)*v+25312481*k+25022375*r+(-19107961)*u+(-57667651)*e+(-5914414)*w+14259779*c+100000000*T+(-22445314)*G+7344250*z+1333037*L+1186003*yT≤0 from (by linarith only[_prB bad]))⟩⟩⟩⟩⟩,⟨(_prFl1 fl0),
+  (_prMc1 mc0)⟩⟩,⟨⟨(_prMvP (nH:=-1024) (cH:=-4096) (cM:=2) rfl rfl rfl (by decide) (le_refl u0) mv0),
+  (_prMxBase (nH:=-1023) (pH:=1025) rfl rfl (le_refl u0) mx0 (fun _m _y => ⟨_prL (c:=-1024) rfl _m,_prG (c:=-2048) rfl _y⟩) (fun _m _l _x _y => ⟨_prL (c:=-2048) rfl _m,⟨_prG (c:=2048) rfl _l,_prG0 _y⟩⟩) (fun _m _l _x _y => ⟨_prL (c:=-3072) rfl _m,⟨_prG (c:=2048) rfl _l,_prG (c:=7168) rfl _y⟩⟩) (fun _l _x _y => _prG (c:=15360) rfl _y))⟩,⟨ubK mG2,sep85 mG 1⟩⟩⟩
 
 theorem uCsd {k r e w a H c b v i p T u z L xT yT:ℤ}
  (h:uba k r e w a H 0 c b v i p T u z L xT) (lev:ubJ 1024 H) (hb:H∣4*(k-r+w))
  (hz:Zero53 k r e w v i) (cost:Mode53.a.zero H (k-r+w) z L xT yT):
  0≤Line53.price ⟨100000000,44647,-100000000,25312481,25022375,-50290209,-5914414,0,14259779,-7377442,0,100000000,-22445314,7344250,1333037,0,1186003⟩ k r e w a 0 c b v i p T u z L xT yT 0:=by
- norm_num[ubJ] at lev
+ have lev:=_prUbJ1024 lev
  subst H
- by_contra! bad
+ refine _prLe0 fun bad=>?_
  simp only[Line53.price,Line53.val] at bad
  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
  have hp:=h.q.hp
- have ht:=h.pay.pole
  have c0:c=0:=by have hc:=h.hc;norm_num at hc;exact hc
- let a2:=a/2
- let r_half:=(r-e)/2
- let q_div:=4*(k-r+w)/1024
- let qT:=T/4
- let q_sz:=(7*a-12*w-4*r+3)/2
- let q6:=(-a-12*w+8*r+10*(1-e)-3*e+i+8)/6
- let q12:=(-4*a-20*w+16*r+19*(1-e)-7*e+16)/12
  exact ubX.IP.C1020.test (tYrQ (0:ℤ) L T b c e i k r u v w yT z)
-  ⟨⟨⟨⟨⟨⟨(show (-1)*c≤0 from (by clear * - c0;omega)),hrL h⟩,⟨hrR h,⟨hrI h,hrC h⟩⟩⟩,⟨⟨hrF h,⟨hrB h,hrT h⟩⟩,⟨hrG h,⟨hrA h,hrO h⟩⟩⟩⟩,⟨⟨⟨hrH h,⟨hrM h,
-  apa⟩⟩,⟨(show (-1)*r+(-1)*i+w≤0 from (by have h_0:=h.q.hv.1;have h_2:=hz.hw;clear * - h_0 erz h_2;omega)),⟨(show (-1)*w+(-1)*k≤0 from (by have h_0:=h.q.hK;have h_1:=h.q.hv;have h_2:=hz.src;have h_3:=hz.neg;clear * - h_0 h_1 h_2 h_3 hp hb;omega)),hrD h⟩⟩⟩,⟨⟨hrJ h,⟨hrX h,
-  (show (-1)+e+i+v≤0 from (by clear * - ez;omega))⟩⟩,⟨(show w+(-1)*r+(-1)*i+e≤0 from (by have h_0:=h.q.hv.1;have h_2:=hz.hw;clear * - h_0 erz h_2;omega)),⟨(show (-1)*r+e+2*v≤0 from (by clear * - un ezr;omega)),
-  (show 1+100000000*i+(-99955353)*b+(-100000000)*v+25312481*k+25022375*r+(-19107961)*u+(-50290209)*e+(-5914414)*w+14259779*c+100000000*T+(-22445314)*(0:ℤ)+7344250*z+1333037*L+1186003*yT≤0 from (by clear * - bad hp;omega))⟩⟩⟩⟩⟩,
+  ⟨⟨⟨⟨⟨⟨(_prC0 c0),hrL h⟩,⟨hrR h,⟨hrI h,hrC h⟩⟩⟩,⟨⟨hrF h,⟨hrB h,hrT h⟩⟩,⟨hrG h,⟨hrA h,hrO h⟩⟩⟩⟩,⟨⟨⟨hrH h,⟨hrM h,
+  apa⟩⟩,⟨(_p5Riw hz.hw),⟨(_p5Wk4 h.q.hK h.q.hv hz.src hz.neg hp h.hd hb),hrD h⟩⟩⟩,⟨⟨hrJ h,⟨hrX h,
+  (_p5Eiv ez)⟩⟩,⟨(_p5Wrie h.q.hv.1 erz),⟨(_p5Rev un ezr),
+  (show 1+100000000*i+(-99955353)*b+(-100000000)*v+25312481*k+25022375*r+(-19107961)*u+(-50290209)*e+(-5914414)*w+14259779*c+100000000*T+(-22445314)*(0:ℤ)+7344250*z+1333037*L+1186003*yT≤0 from (by linarith only[_prB bad]))⟩⟩⟩⟩⟩,
   (show (((((k+(-1)*r+w≤0∧(-1)*k+r+(-1)*w≤0)∧((-1)*L≤0∧(-1)*yT≤0))∨((k+(-1)*r+w≤0∧(-1)*k+r+(-1)*w≤0)∧((-1)*L≤0∧(1024+(-1)*z≤0∧(-6144)+(-1)*yT≤0))))∨((256+(-1)*k+r+(-1)*w≤0∧(-4096)+(-1)*yT≤0)∨(256+(-1)*k+r+(-1)*w≤0∧(1024+(-1)*z≤0∧(-6144)+(-1)*yT≤0))))∨(((512+(-1)*k+r+(-1)*w≤0∧(-6144)+(-1)*yT≤0)∨(256+k+(-1)*r+w≤0∧(-4096)+(-1)*yT≤0))∨((256+k+(-1)*r+w≤0∧(1024+(-1)*z≤0∧(-6144)+(-1)*yT≤0))∨(512+k+(-1)*r+w≤0∧(-6144)+(-1)*yT≤0)))) from (by clear * - cost;simp only[Mode53.zero,Zero45,udL,Zero,Mode53.spec] at cost;rcases cost with et|et|et|et|et|et|et|et;(left;left;left;omega);(left;left;right;omega);(left;right;left;omega);(left;right;right;omega);(right;left;left;omega);(right;left;right;omega);(right;right;left;omega);(right;right;right;omega)))⟩,⟨ubK e,⟨ubK b,
   ap3 k⟩⟩⟩
 
@@ -1118,120 +1034,83 @@ theorem uC5h {k r e w a H G c b v i p T u z L xT yT:ℤ}
  (bin:4*(k-r+w)≤H∨(4*(k-r+w)=2*H∧0≤L)∨3*H≤4*(k-r+w))
  (cost:Mode53.f.far H (k-r+w) G a k r w i xT yT):
  0≤Line53.price ⟨100000000,25948,-100000000,23430194,27659621,-49818364,-9586565,0,8106462,-25462333,0,100000000,-19177178,0,1423412,0,474037⟩ k r e w a G c b v i p T u z L xT yT e:=by
- norm_num[ubJ] at lev
+ have lev:=_prUbJ1024 lev
  subst H
- by_contra! bad
+ refine _prLe0 fun bad=>?_
  simp only[Line53.price,Line53.val] at bad
- obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
- have hp:=h.q.hp
- have ht:=h.pay.pole
  have hc:=h.hc
  have heq:=h.hg
- let a2:=a/2
- let r_half:=(r-e)/2
- let q_div:=4*(k-r+w)/1024
- let qT:=T/4
- let mG:=G/1024
- let mG2:=mG/2
  exact ubX.IP.C425.test (tYrQ G L T a b c e i k r u v w yT)
   ⟨⟨⟨⟨hrL h,⟨hrI h,hrF h⟩⟩,⟨⟨hrB h,hrG h⟩,⟨hrA h,hrH h⟩⟩⟩,⟨⟨⟨hrM h,
-  (show 1024+(-1)*G≤0 from (by clear * - hg;omega))⟩,⟨hrD h,hrJ h⟩⟩,⟨⟨hrE h,
-  (show (-1024)+(-2)*c+G≤0 from (by clear * - hg hc heq;omega))⟩,⟨apC h hw edge,
-  (show 1+100000000*i+(-99974052)*b+(-100000000)*v+23430194*k+27659621*r+(-18073056)*u+(-75280697)*e+(-9586565)*w+8106462*c+100000000*T+(-19177178)*G+1423412*L+474037*yT≤0 from (by clear * - bad hp;omega))⟩⟩⟩⟩,⟨(show ((256+k+(-1)*r+w≤0∧(-15360)+44*k+(-44)*r+44*w+(-1)*yT≤0)∨((-1)*k+r+(-1)*w≤0∧(-15360)+(-1)*yT≤0)) from (by clear * - cost;simp only[Mode53.far,Far45,FarP45] at cost;rcases cost with ⟨cost,_⟩;rcases cost with et|et;(left;omega);(right;omega))),
+  (_p5Hg hg)⟩,⟨hrD h,hrJ h⟩⟩,⟨⟨hrE h,
+  (_p5H2cG (H:=1024) rfl h.q.hH hg hc heq)⟩,⟨apC h hw edge,
+  (show 1+100000000*i+(-99974052)*b+(-100000000)*v+23430194*k+27659621*r+(-18073056)*u+(-75280697)*e+(-9586565)*w+8106462*c+100000000*T+(-19177178)*G+1423412*L+474037*yT≤0 from (by linarith only[_prB bad]))⟩⟩⟩⟩,⟨(show ((256+k+(-1)*r+w≤0∧(-15360)+44*k+(-44)*r+44*w+(-1)*yT≤0)∨((-1)*k+r+(-1)*w≤0∧(-15360)+(-1)*yT≤0)) from (by clear * - cost;simp only[Mode53.far,Far45,FarP45] at cost;rcases cost with ⟨cost,_⟩;rcases cost with et|et;(left;omega);(right;omega))),
   (show ((-1)*k+r+(-1)*w≤0∨(a+2*G+(-1)*k+(-2)*w≤0∨2*G+r+(-1)*i+(-2)*k+(-2)*w≤0)) from (by clear * - cost;simp only[Mode53.far,Mode53.spec] at cost;omega))⟩⟩
 
 theorem uC5j {k r e w a H G c b v i p T u z L xT yT:ℤ}
  (h:uba k r e w a H G c b v i p T u z L xT) (lev:ubJ 1024 H) (hg:H≤G) (src:i+v≤e) (eq:k=r-w) (gap:3*w≤2*r+3*i-4*v)
  (vv:v=1 → 2≤r) (hl:0≤L) (hx:-H≤xT) (cost:Near Mode53.f.spec G H a r w i L xT yT):
  0≤Line53.price ⟨100000000,25948,-100000000,23430194,27659621,-49818364,-9586565,0,8106462,-25462333,0,100000000,-19177178,0,1423412,0,474037⟩ k r e w a G c b v i p T u z L xT yT e:=by
- norm_num[ubJ] at lev
+ have lev:=_prUbJ1024 lev
  subst H
- by_contra! bad
+ refine _prLe0 fun bad=>?_
  simp only[Line53.price,Line53.val] at bad
- obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
- have hp:=h.q.hp
- have ht:=h.pay.pole
  have hc:=h.hc
  have heq:=h.hg
- let a2:=a/2
- let r_half:=(r-e)/2
- let q_div:=4*(k-r+w)/1024
- let qT:=T/4
  let mG:=G/1024
  let mG2:=mG/2
  obtain ⟨u0,fl0,ma0,mb0,mc0,mv0,mx0⟩:=cost
  let M_m:=u0
  exact ubX.IP.C427.test (tYrP G L M_m T a b c e i k mG mG2 r u v w yT)
   ⟨⟨⟨⟨⟨⟨hrI h,⟨hrC h,hrF h⟩⟩,⟨hrB h,⟨hrY h,hrT h⟩⟩⟩,⟨⟨hrG h,⟨hrA h,
-  (show G+(-1024)*mG≤0 from (by clear * - hg heq hc;omega))⟩⟩,⟨(show (-1)*G+1024*mG≤0 from (by clear * - hg heq hc;omega)),⟨(show c+(-1)*G+1024*mG+(-2048)*mG2≤0 from (by clear * - hg heq hc;omega)),
-  (show (-1)*c+G+(-1024)*mG+2048*mG2≤0 from (by clear * - hg heq hc;omega))⟩⟩⟩⟩,⟨⟨⟨hrH h,⟨(show 1024+(-1)*G≤0 from (by clear * - hg;omega)),
+  (_p5Gm1 (H:=1024) rfl heq)⟩⟩,⟨(_p5Gm2 heq),⟨(_p5Cm1 (H:=1024) rfl hc),
+  (_p5Cm2 (H:=1024) rfl rfl hc)⟩⟩⟩⟩,⟨⟨⟨hrH h,⟨(_p5Hg hg),
   apY e v i src⟩⟩,⟨apo k r w eq,⟨apn k r w eq,
-  apB h eq gap vv⟩⟩⟩,⟨⟨(show (-1024)+M_m+(-1)*L≤0 from (by clear * - ma0;omega)),⟨hrD h,hrE h⟩⟩,⟨(show (-1024)+G+(-1)*c≤0 from (by clear * - hg hc heq;omega)),⟨apG h vv,
-  (show 1+100000000*i+(-99974052)*b+(-100000000)*v+23430194*k+27659621*r+(-18073056)*u+(-75280697)*e+(-9586565)*w+8106462*c+100000000*T+(-19177178)*G+1423412*L+474037*yT≤0 from (by clear * - bad hp;omega))⟩⟩⟩⟩⟩,⟨(show (4*a+8*G+(-4)*w+(-4)*r+(-1)*M_m≤0∨4*G+(-2)*r+(-2)*i+(-1)*M_m≤0) from (by clear * - fl0;omega)),
-  (show (1024+(-4)*G+M_m≤0∨(4*G+(-1)*L≤0∧4*G+(-1)*M_m≤0)) from (by clear * - mc0;omega))⟩⟩,⟨⟨(show ((-1024)+G≤0∨(-6144)+5*M_m+(-1)*yT≤0) from (by clear * - mv0;simp only[Mode53.spec,ubL,ubM] at mv0;omega)),
-  (show (((-1023)+G≤0∨(1025+(-1)*G≤0∨((-1024)+M_m≤0∧(-10240)+(-1)*yT≤0)))∨(((-2048)+M_m≤0∧(2048+(-1)*L≤0∧(-2048)+(-1)*yT≤0))∨(((-3072)+M_m≤0∧(2048+(-1)*L≤0∧6144+(-1)*yT≤0))∨(4096+(-1)*L≤0∧30720+(-1)*yT≤0)))) from (by clear * - mx0;simp only[Mode53.spec,ubL,ubM] at mx0;by_cases hx0:G=1024;(specialize mx0 hx0;rcases mx0 with et|et|et|et;(left;right;right;omega);(right;left;omega);(right;right;left;omega);(right;right;right;omega));omega))⟩,⟨ubK mG2,sep85 mG 1⟩⟩⟩
+  apB h eq gap vv⟩⟩⟩,⟨⟨(_prMa1 (nH:=-1024) rfl ma0),⟨hrD h,hrE h⟩⟩,⟨(_p5HGc1 (H:=1024) rfl h.q.hH hc),⟨apG h vv,
+  (show 1+100000000*i+(-99974052)*b+(-100000000)*v+23430194*k+27659621*r+(-18073056)*u+(-75280697)*e+(-9586565)*w+8106462*c+100000000*T+(-19177178)*G+1423412*L+474037*yT≤0 from (by linarith only[_prB bad]))⟩⟩⟩⟩⟩,⟨(_prFl1 fl0),
+  (_prMc1 mc0)⟩⟩,⟨⟨(_prMvP (nH:=-1024) (cH:=-6144) (cM:=5) rfl rfl rfl (by decide) (le_refl u0) mv0),
+  (_prMxBase (nH:=-1023) (pH:=1025) rfl rfl (le_refl u0) mx0 (fun _m _y => ⟨_prL (c:=-1024) rfl _m,_prG (c:=-10240) rfl _y⟩) (fun _m _l _x _y => ⟨_prL (c:=-2048) rfl _m,⟨_prG (c:=2048) rfl _l,_prG (c:=-2048) rfl _y⟩⟩) (fun _m _l _x _y => ⟨_prL (c:=-3072) rfl _m,⟨_prG (c:=2048) rfl _l,_prG (c:=6144) rfl _y⟩⟩) (fun _l _x _y => ⟨_prG (c:=4096) rfl _l,_prG (c:=30720) rfl _y⟩))⟩,⟨ubK mG2,sep85 mG 1⟩⟩⟩
 
 theorem uC5t {k r e w a H c b v i p T u z L xT yT:ℤ}
  (h:uba k r e w a H 0 c b v i p T u z L xT) (lev:ubJ 1024 H) (hb:H∣4*(k-r+w))
  (hz:Zero53 k r e w v i) (cost:Mode53.f.zero H (k-r+w) z L xT yT):
  0≤Line53.price ⟨100000000,25948,-100000000,23430194,27659621,-49818364,-9586565,0,8106462,-25462333,0,100000000,-19177178,0,1423412,0,474037⟩ k r e w a 0 c b v i p T u z L xT yT 0:=by
- norm_num[ubJ] at lev
+ have lev:=_prUbJ1024 lev
  subst H
- by_contra! bad
+ refine _prLe0 fun bad=>?_
  simp only[Line53.price,Line53.val] at bad
  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
  have hp:=h.q.hp
- have ht:=h.pay.pole
  have c0:c=0:=by have hc:=h.hc;norm_num at hc;exact hc
- let a2:=a/2
- let r_half:=(r-e)/2
- let q_div:=4*(k-r+w)/1024
- let qT:=T/4
- let q_sz:=(7*a-12*w-4*r+3)/2
- let q6:=(-a-12*w+8*r+10*(1-e)-3*e+i+8)/6
- let q12:=(-4*a-20*w+16*r+19*(1-e)-7*e+16)/12
  exact ubX.IP.C437.test (tYrM (0:ℤ) L T b c e i k r u v w yT)
-  ⟨⟨⟨⟨⟨⟨(show (-1)*c≤0 from (by clear * - c0;omega)),hrL h⟩,⟨hrR h,hrC h⟩⟩,⟨⟨hrF h,hrB h⟩,⟨hrG h,hrA h⟩⟩⟩,⟨⟨⟨hrH h,
-  apa⟩,⟨(show (-1)*r+(-1)*i+w≤0 from (by have h_0:=h.q.hv.1;have h_2:=hz.hw;clear * - h_0 erz h_2;omega)),
-  (show (-1)*w+(-1)*k≤0 from (by have h_0:=h.q.hK;have h_1:=h.q.hv;have h_2:=hz.src;have h_3:=hz.neg;clear * - h_0 h_1 h_2 h_3 hp hb;omega))⟩⟩,⟨⟨hrD h,
-  (show (-1)+e+i+v≤0 from (by clear * - ez;omega))⟩,⟨(show w+(-1)*r+(-1)*i+e≤0 from (by have h_0:=h.q.hv.1;have h_2:=hz.hw;clear * - h_0 erz h_2;omega)),⟨(show (-1)*r+e+2*v≤0 from (by clear * - un ezr;omega)),
-  (show 1+100000000*i+(-99974052)*b+(-100000000)*v+23430194*k+27659621*r+(-18073056)*u+(-49818364)*e+(-9586565)*w+8106462*c+100000000*T+(-19177178)*(0:ℤ)+1423412*L+474037*yT≤0 from (by clear * - bad hp;omega))⟩⟩⟩⟩⟩,
+  ⟨⟨⟨⟨⟨⟨(_prC0 c0),hrL h⟩,⟨hrR h,hrC h⟩⟩,⟨⟨hrF h,hrB h⟩,⟨hrG h,hrA h⟩⟩⟩,⟨⟨⟨hrH h,
+  apa⟩,⟨(_p5Riw hz.hw),
+  (_p5Wk4 h.q.hK h.q.hv hz.src hz.neg hp h.hd hb)⟩⟩,⟨⟨hrD h,
+  (_p5Eiv ez)⟩,⟨(_p5Wrie h.q.hv.1 erz),⟨(_p5Rev un ezr),
+  (show 1+100000000*i+(-99974052)*b+(-100000000)*v+23430194*k+27659621*r+(-18073056)*u+(-49818364)*e+(-9586565)*w+8106462*c+100000000*T+(-19177178)*(0:ℤ)+1423412*L+474037*yT≤0 from (by linarith only[_prB bad]))⟩⟩⟩⟩⟩,
   (show ((((k+(-1)*r+w≤0∧(-1)*k+r+(-1)*w≤0)∧((-1)*L≤0∧(-1)*yT≤0))∨(256+(-1)*k+r+(-1)*w≤0∧(-36)*k+36*r+(-36)*w+(-1)*yT≤0))∨((256+k+(-1)*r+w≤0∧44*k+(-44)*r+44*w+(-1)*yT≤0)∨(512+k+(-1)*r+w≤0∧44*k+(-44)*r+44*w+(-1)*yT≤0))) from (by clear * - cost;simp only[Mode53.zero,udL] at cost;rcases cost with et|et|⟨et|et,ab⟩;(left;left;omega);(left;right;omega);(right;left;omega);(right;right;omega)))⟩,⟨ubK e,⟨ubK b,
   ap3 k⟩⟩⟩
 
 theorem uC5x {k r e w a H G c b v i p T u z L xT yT:ℤ}
  (h:uba k r e w a H G c b v i p T u z L xT) (lev:ubJ 1024 H) (hb:H∣4*(k-r+w)) (hi:High53 k r e w a H G b v i) (cost:Mode53.f.main H (k-r+w) G L xT yT):
  0≤Line53.price ⟨100000000,25948,-100000000,23430194,27659621,-49818364,-9586565,0,8106462,-25462333,0,100000000,-19177178,0,1423412,0,474037⟩ k r e w a G c b v i p T u z L xT yT e:=by
- norm_num[ubJ] at lev
+ have lev:=_prUbJ1024 lev
  subst H
- by_contra! bad
+ refine _prLe0 fun bad=>?_
  simp only[Line53.price,Line53.val] at bad
- obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
- have hp:=h.q.hp
- have ht:=h.pay.pole
  have hc:=h.hc
  have heq:=h.hg
- let a2:=a/2
- let r_half:=(r-e)/2
- let q_div:=4*(k-r+w)/1024
- let qT:=T/4
  let mG:=G/1024
- let mG2:=mG/2
  have hg:=hi.hi
- have src:=hi.src
- have hw:=hi.hw
- have hw1:=hi.eq
- have hw2:=hi.w2
- have hw5:=hi.w5
  obtain ⟨ruleT,bin2,bin3,mainT,bin7⟩:=cost
  exact ubX.IP.C441.test (tYrN G L T a b c e i k mG r u v w yT)
-  ⟨⟨⟨⟨⟨⟨hrL h,hrI h⟩,⟨hrF h,hrB h⟩⟩,⟨⟨hrK h,hrG h⟩,⟨hrA h,⟨(show G+(-1024)*mG≤0 from (by clear * - hg heq hc;omega)),
-  (show (-1)*G+1024*mG≤0 from (by clear * - hg heq hc;omega))⟩⟩⟩⟩,⟨⟨⟨hrH h,
-  (show 1024+(-1)*G≤0 from (by clear * - hg;omega))⟩,⟨aph k r e w a _ G b v i hi,⟨apW k r e w a _ G b v i hi,
-  apX k r e w a _ G b v i hi⟩⟩⟩,⟨⟨apL k r e w a _ G b v i hi,hrD h⟩,⟨hrE h,⟨(show (-1024)+G+(-1)*c≤0 from (by clear * - hg hc heq;omega)),
-  (show 1+100000000*i+(-99974052)*b+(-100000000)*v+23430194*k+27659621*r+(-18073056)*u+(-75280697)*e+(-9586565)*w+8106462*c+100000000*T+(-19177178)*G+1423412*L+474037*yT≤0 from (by clear * - bad hp;omega))⟩⟩⟩⟩⟩,⟨(show ((-2047)+G≤0∨(-6144)+(-1)*yT≤0) from (by clear * - ruleT;simp only[Mode53.spec,ubL,ubM] at ruleT;omega)),
-  (show ((((-1023)+G≤0∨1025+(-1)*G≤0)∨((k+(-1)*r+w≤0∧(-1)*L≤0)∨(((-256)+k+(-1)*r+w≤0∧(-3072)+(-1)*yT≤0)∨((-512)+k+(-1)*r+w≤0∧((-1)*L≤0∧(-1)*yT≤0)))))∨((((-768)+k+(-1)*r+w≤0∧(-13312)+(-1)*yT≤0)∨((-1024)+k+(-1)*r+w≤0∧((-1)*L≤0∧(-2048)+(-1)*yT≤0)))∨(((-1280)+k+(-1)*r+w≤0∧(1280+(-1)*k+r+(-1)*w≤0∧(-3072)+(-1)*yT≤0))∨((1792+(-1)*k+r+(-1)*w≤0∧(-15360)+(-1)*yT≤0)∨(((-1536)+k+(-1)*r+w≤0∧1536+(-1)*k+r+(-1)*w≤0)∧((-1)*L≤0∧(-12288)+(-1)*yT≤0)))))) from (by clear * - mainT;by_cases hx0:G=1024;(specialize mainT hx0;simp only[Main,Mode53.spec,ubL,ubM] at mainT;rcases mainT with et|et|et|et|et|et|et|et;(left;right;left;omega);(left;right;right;left;omega);(left;right;right;right;omega);(right;left;left;omega);(right;left;right;omega);(right;right;left;omega);(right;right;right;right;omega);(right;right;right;left;omega));left;left;omega))⟩⟩,⟨sep85 mG 1,⟨sep85 w 1331,ubK b⟩⟩⟩
+  ⟨⟨⟨⟨⟨⟨hrL h,hrI h⟩,⟨hrF h,hrB h⟩⟩,⟨⟨hrK h,hrG h⟩,⟨hrA h,⟨(_p5Gm1 (H:=1024) rfl heq),
+  (_p5Gm2 heq)⟩⟩⟩⟩,⟨⟨⟨hrH h,
+  (_p5Hg hg)⟩,⟨aph k r e w a _ G b v i hi,⟨apW k r e w a _ G b v i hi,
+  apX k r e w a _ G b v i hi⟩⟩⟩,⟨⟨apL k r e w a _ G b v i hi,hrD h⟩,⟨hrE h,⟨(_p5HGc1 (H:=1024) rfl h.q.hH hc),
+  (show 1+100000000*i+(-99974052)*b+(-100000000)*v+23430194*k+27659621*r+(-18073056)*u+(-75280697)*e+(-9586565)*w+8106462*c+100000000*T+(-19177178)*G+1423412*L+474037*yT≤0 from (by linarith only[_prB bad]))⟩⟩⟩⟩⟩,⟨(_prRuleT (n2H:=-2047) (cH:=-6144) rfl rfl ruleT),
+  (_prMainBase (nH:=-1023) (pH:=1025) rfl rfl mainT (fun _t _l _x _y => ⟨_prT0 _t,_prG0 _l⟩) (fun _t _x _y => ⟨_prTL (c:=-256) rfl _t,_prG (c:=-3072) rfl _y⟩) (fun _t _l _y => ⟨_prTL (c:=-512) rfl _t,⟨_prG0 _l,_prG0 _y⟩⟩) (fun _t _y => ⟨_prTL (c:=-768) rfl _t,_prG (c:=-13312) rfl _y⟩) (fun _t _l _x _y => ⟨_prTL (c:=-1024) rfl _t,⟨_prG0 _l,_prG (c:=-2048) rfl _y⟩⟩) (fun _t _x _y => ⟨_prTL (c:=-1280) rfl _t,⟨_prTG (c:=1280) rfl _t,_prG (c:=-3072) rfl _y⟩⟩) (fun _t _l _y => ⟨⟨_prTL (c:=-1536) rfl _t,_prTG (c:=1536) rfl _t⟩,⟨_prG0 _l,_prG (c:=-12288) rfl _y⟩⟩) (fun _t _y => ⟨_prTG7 (c:=1792) rfl _t,_prG (c:=-15360) rfl _y⟩))⟩⟩,⟨sep85 mG 1,⟨sep85 w 1331,ubK b⟩⟩⟩
 
 theorem uDEo : Rules53 .f 1024 ⟨100000000,25948,-100000000,23430194,27659621,-49818364,-9586565,0,8106462,-25462333,0,100000000,-19177178,0,1423412,0,474037⟩:=by
  constructor
@@ -1246,90 +1125,66 @@ theorem uDEo : Rules53 .f 1024 ⟨100000000,25948,-100000000,23430194,27659621,-
 theorem uCub {k r e w a H G c b v i p T u:ℤ}
  (h:uba k r e w a H G c b v i p T u 0 0 0) (lev:ubJ 256 H) (hb:H∣2*(k-r+w)) (hi:EvenHigh66 k r e w a H G b v i T):
  0≤Line53.price ⟨100000000,63541274,-100000000,28635045,21410577,-7177912,-28630165,3592280,7237519,0,0,100000000,45622,0,0,0,0⟩ k r e w a G c b v i p T u 0 0 0 0 e:=by
- norm_num[ubJ] at lev
+ have lev:=_prUbJ256 lev
  subst H
- by_contra! bad
+ refine _prLe0 fun bad=>?_
  simp only[Line53.price,Line53.val] at bad
- obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
  have hp:=h.q.hp
- have ht:=h.pay.pole
  have hc:=h.hc
  have heq:=h.hg
  let a2:=a/2
  let r_half:=(r-e)/2
  let q_div:=2*(k-r+w)/256
- let qT:=T/4
  let mG:=G/256
  let mG2:=mG/2
  have hg:=hi.hi
- have src:=hi.src
- have hw:=hi.hw
- have hw1:=hi.eq
- have hw2:=hi.w2
- have hw5:=hi.w5
  exact ubX.IP.C1132.test (tYrP G T a a2 b c e i k mG mG2 q_div r r_half u v w)
-  ⟨⟨⟨⟨⟨⟨⟨hrU h,⟨hrI h,hrC h⟩⟩,⟨⟨hrF h,hrB h⟩,⟨(show r+(-1)*e+(-2)*r_half≤0 from (by clear * - hp;omega)),
-  (show (-1)*r+e+2*r_half≤0 from (by clear * - hp;omega))⟩⟩⟩,⟨⟨apH a,⟨hrK h,hrG h⟩⟩,⟨⟨hrA h,
-  (show G+(-256)*mG≤0 from (by clear * - hg heq hc;omega))⟩,⟨(show (-1)*G+256*mG≤0 from (by clear * - hg heq hc;omega)),
-  (show c+(-1)*G+256*mG+(-512)*mG2≤0 from (by clear * - hg heq hc;omega))⟩⟩⟩⟩,⟨⟨⟨(show (-1)*c+G+(-256)*mG+512*mG2≤0 from (by clear * - hg heq hc;omega)),⟨hrH h,hrM h⟩⟩,⟨⟨(show k+(-1)*r+w+(-128)*q_div≤0 from (by clear * - hb;omega)),
+  ⟨⟨⟨⟨⟨⟨⟨hrU h,⟨hrI h,hrC h⟩⟩,⟨⟨hrF h,hrB h⟩,⟨(_p5Re1 hp),
+  (_p5Re2 hp)⟩⟩⟩,⟨⟨apH a,⟨hrK h,hrG h⟩⟩,⟨⟨hrA h,
+  (_p5Gm1 (H:=256) rfl heq)⟩,⟨(_p5Gm2 heq),
+  (_p5Cm1 (H:=256) rfl hc)⟩⟩⟩⟩,⟨⟨⟨(_p5Cm2 (H:=256) rfl rfl hc),⟨hrH h,hrM h⟩⟩,⟨⟨(_p5Qd2 (H:=256) (nK:=-128) rfl h.q.hH hb),
   apFi k r w _ hb⟩,⟨apGM k r e w a _ G b v i T hi,
   apCA k r e w a _ G b v i T hi⟩⟩⟩,⟨⟨apBv k r e w a _ G b v i T hi,⟨apBw k r e w a _ G b v i T hi,
   apBE k r e w a _ G b v i T hi⟩⟩,⟨⟨hrE h,
-  (show 1+(-1)*mG≤0 from (by clear * - hg hc heq;omega))⟩,⟨(show (-256)+G+(-1)*c≤0 from (by clear * - hg hc heq;omega)),
-  (show 1+100000000*i+(-36458726)*b+(-100000000)*v+28635045*k+21410577*r+35028*u+(-7177912)*e+(-28630165)*w+7184560*a2+107184560*T+7237519*c+45622*G≤0 from (by clear * - bad hp;omega))⟩⟩⟩⟩⟩,⟨hrd h,sep85 mG 1⟩⟩,⟨⟨sep85 r_half 102,sep85 k 153⟩,⟨ubK i,ubK a⟩⟩⟩,⟨⟨⟨sep85 k 213,sep85 a 2⟩,⟨sep85 r_half 85,ubK b⟩⟩,⟨⟨ubK mG2,sep85 q_div 2⟩,⟨sep85 r 170,
+  (_p5Mg1 h.q.hH hg)⟩,⟨(_p5HGc1 (H:=256) rfl h.q.hH hc),
+  (show 1+100000000*i+(-36458726)*b+(-100000000)*v+28635045*k+21410577*r+35028*u+(-7177912)*e+(-28630165)*w+7184560*a2+107184560*T+7237519*c+45622*G≤0 from (by linarith only[_prB bad,_prEa2 a]))⟩⟩⟩⟩⟩,⟨hrd h,sep85 mG 1⟩⟩,⟨⟨sep85 r_half 102,sep85 k 153⟩,⟨ubK i,ubK a⟩⟩⟩,⟨⟨⟨sep85 k 213,sep85 a 2⟩,⟨sep85 r_half 85,ubK b⟩⟩,⟨⟨ubK mG2,sep85 q_div 2⟩,⟨sep85 r 170,
   apM a⟩⟩⟩⟩
 
 theorem uCug {k r e w a H G c b v i p T u:ℤ}
  (h:uba k r e w a H G c b v i p T u 0 0 0) (lev:ubJ 256 H) (hb:H∣2*(k-r+w)) (hg:H≤G) (src:i+v≤e) (hw:w≤r+i):
  0≤Line53.price ⟨100000000,63541274,-100000000,28635045,21410577,-7177912,-28630165,3592280,7237519,0,0,100000000,45622,0,0,0,0⟩ k r e w a G c b v i p T u 0 0 0 0 e:=by
- norm_num[ubJ] at lev
+ have lev:=_prUbJ256 lev
  subst H
- by_contra! bad
+ refine _prLe0 fun bad=>?_
  simp only[Line53.price,Line53.val] at bad
- obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
- have hp:=h.q.hp
- have ht:=h.pay.pole
- have hc:=h.hc
- have heq:=h.hg
  let a2:=a/2
- let r_half:=(r-e)/2
  let q_div:=2*(k-r+w)/256
- let qT:=T/4
- let mG:=G/256
- let mG2:=mG/2
  exact ubX.IP.C1137.test (tYrQ G T a a2 b c e i k q_div r u v w)
   ⟨⟨⟨⟨⟨⟨hrU h,hrI h⟩,⟨hrC h,hrB h⟩⟩,⟨⟨hrS h,hrT h⟩,⟨apH a,⟨hrK h,hrG h⟩⟩⟩⟩,⟨⟨⟨hrA h,hrH h⟩,⟨hrM h,⟨apEH k r e w _ G v i hb hg src hw,
   (show k+(-1)*r+w+(-128)*q_div≤0 from (by clear * - hb hw hg src;omega))⟩⟩⟩,⟨⟨(show (-1)*k+r+(-1)*w+128*q_div≤0 from (by clear * - hb hw hg src;omega)),
-  (show 256+(-1)*G≤0 from (by clear * - hg;omega))⟩,⟨hrE h,⟨hrX h,
-  (show 1+100000000*i+(-36458726)*b+(-100000000)*v+28635045*k+21410577*r+35028*u+(-7177912)*e+(-28630165)*w+7184560*a2+107184560*T+7237519*c+45622*G≤0 from (by clear * - bad hp;omega))⟩⟩⟩⟩⟩,⟨ubK q_div,sep85 k 1⟩⟩,⟨apKQ k r w,⟨ubK v,
+  (_p5Hg hg)⟩,⟨hrE h,⟨hrX h,
+  (show 1+100000000*i+(-36458726)*b+(-100000000)*v+28635045*k+21410577*r+35028*u+(-7177912)*e+(-28630165)*w+7184560*a2+107184560*T+7237519*c+45622*G≤0 from (by linarith only[_prB bad,_prEa2 a]))⟩⟩⟩⟩⟩,⟨ubK q_div,sep85 k 1⟩⟩,⟨apKQ k r w,⟨ubK v,
   apM a⟩⟩⟩
 
 theorem uCul {k r e w a H c b v i p T u:ℤ}
  (h:uba k r e w a H 0 c b v i p T u 0 0 0) (lev:ubJ 256 H) (hb:H∣2*(k-r+w))
  (hz:Zero53 k r e w v i) (cost:Mode53.even.zero H (k-r+w) 0 0 0 0):
  0≤Line53.price ⟨100000000,63541274,-100000000,28635045,21410577,-7177912,-28630165,3592280,7237519,0,0,100000000,45622,0,0,0,0⟩ k r e w a 0 c b v i p T u 0 0 0 0 0:=by
- norm_num[ubJ] at lev
+ have lev:=_prUbJ256 lev
  subst H
- by_contra! bad
+ refine _prLe0 fun bad=>?_
  simp only[Line53.price,Line53.val] at bad
  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
- have hp:=h.q.hp
- have ht:=h.pay.pole
  have c0:c=0:=by have hc:=h.hc;norm_num at hc;exact hc
  let a2:=a/2
- let r_half:=(r-e)/2
  let q_div:=2*(k-r+w)/256
- let qT:=T/4
- let q_sz:=(7*a-12*w-4*r+3)/2
- let q6:=(-a-12*w+8*r+10*(1-e)-3*e+i+8)/6
- let q12:=(-4*a-20*w+16*r+19*(1-e)-7*e+16)/12
  exact ubX.IP.C1142.test (tYrL (0:ℤ) T a a2 b c e i k (0:ℤ) (0:ℤ) q_div r u v w)
-  ⟨⟨⟨⟨⟨⟨(show (-1)*c≤0 from (by clear * - c0;omega)),hrR h⟩,⟨hrC h,hrF h⟩⟩,⟨⟨hrB h,
+  ⟨⟨⟨⟨⟨⟨(_prC0 c0),hrR h⟩,⟨hrC h,hrF h⟩⟩,⟨⟨hrB h,
   apH a⟩,⟨hrG h,⟨hrA h,
-  (show (-1)*(0:ℤ)+2*(0:ℤ)≤0 from (by clear * - c0;omega))⟩⟩⟩⟩,⟨⟨⟨(show c+(-1)*(0:ℤ)+256*(0:ℤ)+(-512)*(0:ℤ)≤0 from (by clear * - c0;omega)),hrH h⟩,⟨hrM h,⟨(show (-1)*r+(-1)*i+w≤0 from (by have h_0:=h.q.hv.1;have h_2:=hz.hw;clear * - h_0 erz h_2;omega)),
-  (show k+(-1)*r+w+(-128)*q_div≤0 from (by clear * - hb;omega))⟩⟩⟩,⟨⟨apFi k r w _ hb,hrE h⟩,⟨(show w+(-1)*r+(-1)*i+e≤0 from (by have h_0:=h.q.hv.1;have h_2:=hz.hw;clear * - h_0 erz h_2;omega)),⟨(show (-1)*r+e+2*v≤0 from (by clear * - un ezr;omega)),
-  (show 1+100000000*i+(-36458726)*b+(-100000000)*v+28635045*k+21410577*r+35028*u+(-7177912)*e+(-28630165)*w+7184560*a2+107184560*T+7237519*c+45622*(0:ℤ)≤0 from (by clear * - bad hp;omega))⟩⟩⟩⟩⟩,ubK q_div⟩,⟨ubK v,
+  _prC0Z⟩⟩⟩⟩,⟨⟨⟨(_prC0k c0 256 (-512)),hrH h⟩,⟨hrM h,⟨(_p5Riw hz.hw),
+  (_p5Qd2 (H:=256) (nK:=-128) rfl h.q.hH hb)⟩⟩⟩,⟨⟨apFi k r w _ hb,hrE h⟩,⟨(_p5Wrie h.q.hv.1 erz),⟨(_p5Rev un ezr),
+  (show 1+100000000*i+(-36458726)*b+(-100000000)*v+28635045*k+21410577*r+35028*u+(-7177912)*e+(-28630165)*w+7184560*a2+107184560*T+7237519*c+45622*(0:ℤ)≤0 from (by linarith only[_prB bad,_prEa2 a]))⟩⟩⟩⟩⟩,ubK q_div⟩,⟨ubK v,
   apM a⟩⟩
 
 theorem uDDt : EvenRules53 256 ⟨100000000,63541274,-100000000,28635045,21410577,-7177912,-28630165,3592280,7237519,0,0,100000000,45622,0,0,0,0⟩:=by

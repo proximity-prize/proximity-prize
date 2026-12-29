@@ -98,8 +98,9 @@ private theorem unU {m:ℕ} {a:F[X]} {x:F} (u:a.eval x=0) (d:a.natDegree≤m):
 
 theorem uAkh [IsAlgClosed F] [PerfectRing F 2] (η:BF64 →+* F) (small:uz1 η)
  {e p a b c d f g:F[X]} {m:ℕ}
- (cp:IsCoprime e p) (en:e≠0) (top:969≤max p.natDegree e.natDegree)
- (dp:p.natDegree≤1200) (de:e.natDegree≤500) (dm:m≤200)
+ (cp:IsCoprime e p) (en:e≠0) (top:896≤max p.natDegree e.natDegree)
+ (dp:p.natDegree≤1202) (de:e.natDegree≤1202)
+ (safe:e.natDegree≤600∨e.natDegree+54≤p.natDegree) (dm:m≤200)
  (da:a.natDegree≤m) (db:b.natDegree≤m) (dc:c.natDegree≤m)
  (dd:d.natDegree≤m) (df:f.natDegree≤m) (dg:g.natDegree≤m)
  (nz:a≠0∨b≠0∨(c≠0∧e.natDegree≤500))
@@ -113,13 +114,18 @@ theorem uAkh [IsAlgClosed F] [PerfectRing F 2] (η:BF64 →+* F) (small:uz1 η)
   ·have dl:∀x:F,(derivative (linear η low3)).eval x≠0:=by
     obtain ⟨r,nr,eq⟩:=u1v η
     intro x;rw[eq,eval_C];exact nr
-   obtain ⟨za,zb,cz,ez,hp,dd',df',dg'⟩:=uAmV (unt η) (degH67 η) dl
-     cp en (by omega) dp de (db.trans dm) (dc.trans dm) (dd.trans dm) (df.trans dm)
-     (dg.trans dm) (nz.imp_right (fun h=> h.imp_right And.left)) prim low high
-   obtain ⟨cn,es⟩:c≠0∧e.natDegree≤500:=by simpa only[za,zb,ne_eq,not_true_eq_false,false_or] using nz
-   apply unit73 η small cn en cz ez hp dd' df' dg'
-   ·simpa only[za,zb,zero_mul,zero_add] using low
-   simpa only[za,zb,zero_pow (by decide:(32:ℕ)≠0),zero_mul,zero_add] using high
+   by_cases sb:e.natDegree≤600
+   ·obtain ⟨za,zb,cz,ez,hp,dd',df',dg'⟩:=uAmV (unt η) (degH67 η) dl
+      cp en (by omega) dp sb (db.trans dm) (dc.trans dm) (dd.trans dm) (df.trans dm)
+      (dg.trans dm) (nz.imp_right (fun h=> h.imp_right And.left)) prim low high
+    obtain ⟨cn,es⟩:c≠0∧e.natDegree≤500:=by simpa only[za,zb,ne_eq,not_true_eq_false,false_or] using nz
+    apply unit73 η small cn en cz ez hp dd' df' dg'
+    ·simpa only[za,zb,zero_mul,zero_add] using low
+    simpa only[za,zb,zero_pow (by decide:(32:ℕ)≠0),zero_mul,zero_add] using high
+   ·have gg:=safe.resolve_left sb
+    exact largeDenConic (unt η) (degH67 η) dl cp en (by omega) dp (by omega) de gg
+      (da.trans dm) (db.trans dm) (dc.trans dm) (dd.trans dm) (df.trans dm) (dg.trans dm)
+      (nz.imp_right (fun h=>h.imp_right And.left)) prim low high
   unfold Prim67 at prim
   push Not at prim
   obtain ⟨x,za,zb,zc,zd,zf,zg,_⟩:=prim
@@ -153,8 +159,9 @@ variable {F:Type} [Field F] [CharP F 2]
 
 theorem uAlB (η:BF64 →+* F) (small:uz1 ((algebraMap F (AlgebraicClosure F)).comp η))
  {e p a b c d f g:F[X]}
- (cp:IsCoprime e p) (en:e≠0) (top:969≤max p.natDegree e.natDegree)
- (dp:p.natDegree≤1200) (de:e.natDegree≤500)
+ (cp:IsCoprime e p) (en:e≠0) (top:896≤max p.natDegree e.natDegree)
+ (dp:p.natDegree≤1202) (de:e.natDegree≤1202)
+ (safe:e.natDegree≤600∨e.natDegree+54≤p.natDegree)
  (da:a.natDegree≤200) (db:b.natDegree≤200) (dc:c.natDegree≤200)
  (dd:d.natDegree≤200) (df:f.natDegree≤200) (dg:g.natDegree≤200)
  (nz:a≠0∨b≠0∨(c≠0∧e.natDegree≤500))
@@ -173,7 +180,7 @@ theorem uAlB (η:BF64 →+* F) (small:uz1 ((algebraMap F (AlgebraicClosure F)).c
   have cm:φ.comp (C.comp η)=C.comp (σ.comp η):=by ext t;simp[φ]
   rw[cm];simp[φ]
  apply uAkh (m:=200) (a:=φ a) (b:=φ b) (c:=φ c) (d:=φ d) (f:=φ f) (g:=φ g)
-   (σ.comp η) small (cp.map φ) (nn en) (by rwa[hd,hd]) (by rwa[hd]) (by rwa[hd])
+   (σ.comp η) small (cp.map φ) (nn en) (by rwa[hd,hd]) (by rwa[hd]) (by rwa[hd]) (by rwa[hd,hd])
    le_rfl (by rwa[hd]) (by rwa[hd]) (by rwa[hd]) (by rwa[hd]) (by rwa[hd]) (by rwa[hd])
  ·rw[hd]
   exact nz.imp nn (fun h=>h.imp nn (fun t=>⟨nn t.1,t.2⟩))

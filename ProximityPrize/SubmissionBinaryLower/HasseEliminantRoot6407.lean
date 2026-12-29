@@ -4,8 +4,8 @@ import Mathlib.FieldTheory.Minpoly.Field
 import ProximityPrize.SubmissionBinaryLower.ProfileSecant
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Data.Rat.Defs
-set_option Elab.async false
 set_option linter.all false
+set_option Elab.async false
 section UnitGroupOfTerminalNativeResultant6407
 namespace ProximityPrize.SubmissionBinaryLower.uACs
 structure Plan where
@@ -160,7 +160,7 @@ private lemma uBcu
   dsimp only[N_eff];push_cast [show ((ubx.A-wY:ℕ):ℤ)=(ubx.A:ℤ)-wY by norm_num[ubx.A,wY]];rfl
  have hCd_arkQ:(2*(w.h0:ℚ)-1)+(((N-wY:ℕ):ℚ)/((ubx.A-wY:ℕ):ℚ)) *
    (1+(2*(wY:ℚ)-1)*(2*(w.h0:ℚ)-1)+2*((w.h0-(2*wY+1):ℕ):ℚ))≤(w.Cd:ℚ):=by
-  have h2h:1≤2*w.h0:=by linarith
+  have h2h:1≤2*w.h0:=by clear * - hh0; omega
   have h2w:1≤2*wY:=by norm_num[wY]
   have hQ:(((2*w.h0-1)*tDen+tNum*(1+(2*wY-1)*(2*w.h0-1)+2*(w.h0-(2*wY+1))):ℕ):ℚ) ≤
     (w.Cd:ℚ)*(tDen:ℚ):=by exact_mod_cast hCd_ark
@@ -172,24 +172,24 @@ private lemma uBcu
     ((2*(w.h0:ℚ)-1)*(tDen:ℚ)+(tNum:ℚ) *
      (1+(2*(wY:ℚ)-1)*(2*(w.h0:ℚ)-1)+2*((w.h0-(2*wY+1):ℕ):ℚ)))/(tDen:ℚ) by
    rw[add_div,mul_div_cancel_right₀ _ hne,mul_div_right_comm]]
-  rw[div_le_iff₀ htDenQ];linarith
+  rw[div_le_iff₀ htDenQ];linarith only[hQ]
  have hCd_c7Q:((2*N_eff*N*4:ℕ):ℚ)/(w.M0:ℚ)+(N:ℚ)≤(w.Cd:ℚ):=by
   have hQ:((2*N_eff*N*4+N*w.M0:ℕ):ℚ)≤(w.Cd:ℚ)*(w.M0:ℚ):=by exact_mod_cast hCd_c7
   rw[show ((2*N_eff*N*4:ℕ):ℚ)/(w.M0:ℚ)+(N:ℚ) =
     (((2*N_eff*N*4:ℕ):ℚ)+(N:ℚ)*(w.M0:ℚ))/(w.M0:ℚ) by
    rw[add_div,mul_div_cancel_right₀ _ hM0Q.ne']]
-  rw[div_le_iff₀ hM0Q];push_cast at hQ ⊢;linarith
+  rw[div_le_iff₀ hM0Q];push_cast at hQ ⊢;linarith only[hQ]
  have hCd_c6Q:((16*N_eff*N:ℕ):ℚ)/(10000^2:ℚ)+(N:ℚ)≤(w.Cd:ℚ):=by
   have hQ:((16*N_eff*N+N*10000^2:ℕ):ℚ)≤(w.Cd:ℚ)*(10000^2:ℚ):=by exact_mod_cast hCd_c6
   rw[show ((16*N_eff*N:ℕ):ℚ)/(10000^2:ℚ)+(N:ℚ) =
     (((16*N_eff*N:ℕ):ℚ)+(N:ℚ)*(10000^2:ℚ))/(10000^2:ℚ) by ring]
-  rw[div_le_iff₀ (by norm_num)];push_cast at hQ ⊢;linarith
+  rw[div_le_iff₀ (by norm_num)];push_cast at hQ ⊢;linarith only[hQ]
  have hCh_arkQ:(q₀:ℚ)*((((N-wY:ℕ):ℚ)/((ubx.A-wY:ℕ):ℚ))+((N-wY-1:ℕ):ℚ))≤(w.Ch:ℚ):=by
   have hQ:((q₀*(tNum+(N-wY-1)*tDen):ℕ):ℚ)≤(w.Ch:ℚ)*(tDen:ℚ):=by exact_mod_cast hCh_ark
   change (q₀:ℚ)*(((tNum:ℚ)/(tDen:ℚ))+((N-wY-1:ℕ):ℚ))≤(w.Ch:ℚ)
   rw[show (q₀:ℚ)*(((tNum:ℚ)/(tDen:ℚ))+((N-wY-1:ℕ):ℚ)) =
     ((q₀:ℚ)*((tNum:ℚ)+((N-wY-1:ℕ):ℚ)*(tDen:ℚ)))/(tDen:ℚ) by field_simp[htDenQ.ne']]
-  rw[div_le_iff₀ htDenQ];push_cast at hQ;linarith
+  rw[div_le_iff₀ htDenQ];push_cast at hQ;linarith only[hQ]
  have hCh_c7Q:((2*N_eff*N*(2*q₀+2):ℕ):ℚ)/(w.M0:ℚ)≤(w.Ch:ℚ):=by
   rw[div_le_iff₀ hM0Q];exact_mod_cast hCh_c7
  have hCh_c6Q:((2*N_eff*(4*q₀+1):ℕ):ℚ)/(10000:ℚ)≤(w.Ch:ℚ):=by
@@ -210,7 +210,7 @@ private lemma uBcu
   · exact Or.inl h1
   · right
     refine ⟨hA, ?_, ?_, ?_, ?_, ?_⟩
-    · have h2h : 1 ≤ 2 * w.h0 := by linarith
+    · have h2h : 1 ≤ 2 * w.h0 := by clear * - hh0; omega
       have h2w : 1 ≤ 2 * wY := by norm_num [wY]
       have hQ : (((2 * w.h0 - 1) * tDen + tNum * (1 + (2 * wY - 1) * (2 * w.h0 - 1) + 2 * (w.h0 - (2 * wY + 1))) +
         M_B * tDen : ℕ) : ℚ) ≤ (w.Cd : ℚ) * (tDen : ℚ) := by exact_mod_cast hCa
@@ -218,28 +218,28 @@ private lemma uBcu
       change (2 * (w.h0 : ℚ) - 1) + ((tNum : ℚ) / (tDen : ℚ)) * _ + (M_B : ℚ) ≤ (w.Cd : ℚ)
       apply le_of_mul_le_mul_right _ htDenQ
       rw [add_mul, add_mul, mul_right_comm ((tNum : ℚ) / (tDen : ℚ)), div_mul_cancel₀ _ htDenQ.ne']
-      linarith
+      linarith only[hQ]
     · exact_mod_cast hC1
     · have hQ : ((2 * N_eff * N * 4 + (N + M_B) * w.M0 : ℕ) : ℚ) ≤ (w.Cd : ℚ) * (w.M0 : ℚ) := by
        exact_mod_cast hC7
       change ((2 * N_eff * N * 4 : ℕ) : ℚ) / (w.M0 : ℚ) + (N : ℚ) + (M_B : ℚ) ≤ (w.Cd : ℚ)
       apply le_of_mul_le_mul_right _ hM0Q
       rw [add_mul, add_mul, div_mul_cancel₀ _ hM0Q.ne']
-      push_cast at hQ ⊢; linarith
+      push_cast at hQ ⊢; linarith only[hQ]
     · have hQ : ((q₀ * (tNum + (N - wY - 1) * tDen) + q₀ * (w.q_aux + M_W) * tDen : ℕ) : ℚ) ≤
         (w.Ch : ℚ) * (tDen : ℚ) := by exact_mod_cast hHa
       change (q₀ : ℚ) * (((tNum : ℚ) / (tDen : ℚ)) + ((N - wY - 1 : ℕ) : ℚ)) +
         (q₀ : ℚ) * ((w.q_aux : ℚ) + (M_W : ℚ)) ≤ (w.Ch : ℚ)
       apply le_of_mul_le_mul_right _ htDenQ
       rw [add_mul, mul_assoc, add_mul, div_mul_cancel₀ _ htDenQ.ne']
-      push_cast at hQ; linarith
+      push_cast at hQ; linarith only[hQ]
     · have hQ : ((2 * N_eff * N * (2 * q₀ + 2) + q₀ * (w.q_aux + M_W) * w.M0 : ℕ) : ℚ) ≤
         (w.Ch : ℚ) * (w.M0 : ℚ) := by exact_mod_cast hH7
       change ((2 * N_eff * N * (2 * q₀ + 2) : ℕ) : ℚ) / (w.M0 : ℚ) +
         (q₀ : ℚ) * ((w.q_aux : ℚ) + (M_W : ℚ)) ≤ (w.Ch : ℚ)
       apply le_of_mul_le_mul_right _ hM0Q
       rw [add_mul, div_mul_cancel₀ _ hM0Q.ne']
-      push_cast at hQ ⊢; linarith
+      push_cast at hQ ⊢; linarith only[hQ]
  have hp64:=uAz3 u₀ u₁ q₀ hq₀ Φ B H W_Phi m DeltaMax hΦ hB hH hWΦ hFΦ' hFaux'
   S P Az hP hcurve hcard hmatch hbad hΦgap
   w.h0 w.q_aux w.slack w.P0 w.M0 N_eff hh0 hqaux hM0pos hBmul hC0h h4Bq hslack hP0Z hM0Z hNeffZ
@@ -534,15 +534,41 @@ private def order8:Fin 4 ⊕ Fin 4 ≃ Fin 8 where
   else Sum.inr ⟨i.val/2,by omega⟩
  left_inv:=by rintro (i|i)<;>fin_cases i<;>decide
  right_inv:=by intro i;fin_cases i<;>decide
+private lemma quartic_coeff (a b c:R) (k:ℕ):
+  (quartic a b c).coeff k = if k=4 then a else if k=2 then b else if k=0 then c else 0 := by
+ unfold quartic; simp only[coeff_add,coeff_C_mul_X_pow,coeff_C]
+ rcases k with _|_|_|_|_|k <;> simp
+private lemma quartic_coeff_odd (a b c:R) (k:ℕ) (hk:k % 2 = 1): (quartic a b c).coeff k = 0 := by
+ rw[quartic_coeff]; split_ifs <;> first | rfl | omega
+private lemma sylv4_apply (p q:R[X]) (i j:Fin 8):
+  Polynomial.sylvester p q 4 4 i j =
+   if j.val < 4 then
+    if j.val ≤ i.val ∧ i.val ≤ j.val + 4 then q.coeff (i.val - j.val) else 0
+   else
+    if j.val - 4 ≤ i.val ∧ i.val ≤ j.val then p.coeff (i.val - (j.val - 4)) else 0 := by
+ simp only[Polynomial.sylvester,Matrix.of_apply,Fin.addCases]
+ by_cases h : j.val < 4
+ ·simp only[h,↓reduceDIte,↓reduceIte,Fin.castLT,Set.mem_Icc]
+ ·have hj4 : j.val - 4 + 4 = j.val := by omega
+  simp only[h,↓reduceDIte,↓reduceIte,Fin.subNat,Fin.val_cast,Set.mem_Icc,hj4,eqRec_eq_cast,cast_eq]
 private theorem uBVv (a b c A B D:R):
   Matrix.reindex order8.symm order8.symm
    (Polynomial.sylvester (quartic a b c) (quartic A B D) 4 4)=
    Matrix.fromBlocks (block a b c A B D) 0 0 (block a b c A B D):=by
  ext i j
- rcases i with i|i<;>rcases j with j|j<;>fin_cases i<;>fin_cases j <;>
-  norm_num[Matrix.reindex_apply,Matrix.submatrix_apply,Matrix.fromBlocks,order8,
-   Polynomial.sylvester,Fin.addCases,block,quartic,Matrix.of_apply,coeff_C_mul_X_pow,
-   coeff_add,coeff_C,Set.mem_Icc]
+ rcases i with i|i <;> rcases j with j|j
+ ·simp only[Matrix.reindex_apply,Matrix.submatrix_apply,Matrix.fromBlocks_apply₁₁,
+   Equiv.symm_symm,order8,Equiv.coe_fn_mk,Sum.elim_inl,sylv4_apply]
+  fin_cases i <;> fin_cases j <;> (dsimp only; simp only[block,Matrix.of_apply,Fin.isValue,Fin.val_zero,Fin.val_one,Fin.val_two,Fin.val_mk,show (3:Fin 4).val=3 from rfl,quartic_coeff]; split_ifs <;> first | rfl | contradiction | omega)
+ ·simp only[Matrix.reindex_apply,Matrix.submatrix_apply,Matrix.fromBlocks_apply₁₂,
+   Matrix.zero_apply,Equiv.symm_symm,order8,Equiv.coe_fn_mk,Sum.elim_inl,Sum.elim_inr,sylv4_apply]
+  split_ifs <;> first | rfl | exact quartic_coeff_odd _ _ _ _ (by omega)
+ ·simp only[Matrix.reindex_apply,Matrix.submatrix_apply,Matrix.fromBlocks_apply₂₁,
+   Matrix.zero_apply,Equiv.symm_symm,order8,Equiv.coe_fn_mk,Sum.elim_inl,Sum.elim_inr,sylv4_apply]
+  split_ifs <;> first | rfl | exact quartic_coeff_odd _ _ _ _ (by omega)
+ ·simp only[Matrix.reindex_apply,Matrix.submatrix_apply,Matrix.fromBlocks_apply₂₂,
+   Equiv.symm_symm,order8,Equiv.coe_fn_mk,Sum.elim_inr,sylv4_apply]
+  fin_cases i <;> fin_cases j <;> (dsimp only; simp only[block,Matrix.of_apply,Fin.isValue,Fin.val_zero,Fin.val_one,Fin.val_two,Fin.val_mk,show (3:Fin 4).val=3 from rfl,quartic_coeff]; split_ifs <;> first | rfl | contradiction | omega)
 variable [CharP R 2]
 private theorem block_det (a b c A B D:R):
   (block a b c A B D).det=(a*D+c*A)^2+(a*B+b*A)*(b*D+c*B):=by

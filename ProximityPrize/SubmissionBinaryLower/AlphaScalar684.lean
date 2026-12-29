@@ -42,30 +42,30 @@ theorem uBTZ (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z Pi zd:ℤ)
      by_cases branch4:(ep≤(th-m))
      ·rw[min_eq_left branch4] at h15
       clear * - branch4 branch0
-      omega
+      lia
      ·rw[min_eq_right (le_of_not_ge branch4)] at h15
       by_cases branch5:(((4*m)-1)≤(((2*m)+a)-h))
       ·rw[max_eq_right branch5] at h18
        clear * - branch5 branch3 branch0 h1 h0
-       omega
+       lia
       ·rw[max_eq_left (le_of_not_ge branch5)] at h18
        by_cases branch6:(a≤((4*m)-1))
        ·rw[max_eq_right branch6] at h18
         by_cases branch7:((-(zd+R))≤(-(g1+T)))
         ·rw[max_eq_right branch7] at premise1_0
          clear * - branch3 premise1_0 premise0 h19 h18 h17 h16 h13 h12 h7 h6 h5 h3 h0
-         omega
+         lia
         ·rw[max_eq_left (le_of_not_ge branch7)] at premise1_0
          clear * - branch3 premise1_0 branch1 h17 h16 h15 h13 h12 h10 h8 h7 h6 h5 h3 h2 h1 h0
-         omega
+         lia
        ·rw[max_eq_left (le_of_not_ge branch6)] at h18
         clear * - branch6 branch3 branch0 h0
-        omega
+        lia
     ·rw[max_eq_left (le_of_not_ge branch3)] at h13
      by_cases branch8:(ep≤(th-m))
      ·rw[min_eq_left branch8] at h15
       clear * - branch8 branch0
-      omega
+      lia
      ·rw[min_eq_right (le_of_not_ge branch8)] at h15
       by_cases branch9:(((4*m)-1)≤(((2*m)+a)-h))
       ·rw[max_eq_right branch9] at h18
@@ -76,50 +76,50 @@ theorem uBTZ (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z Pi zd:ℤ)
          by_cases branch12:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch12] at premise1_1
           clear * - premise1_1 branch1 premise0 branch0 h19 h18 h17 h16 h13 h12 h11 h9 h8 h7 h6 h5 h3 h2 h1
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch12)] at premise1_1
           clear * - branch11 premise1_1 branch1 premise0 branch0 h19 h18 h17 h16 h13 h12 h10 h7 h6 h5 h3 h1 h0
-          omega
+          lia
         ·rw[max_eq_left (le_of_not_ge branch11)] at premise1_0
          by_cases branch13:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch13] at premise1_1
           clear * - premise1_1 branch1 premise0 branch0 h19 h18 h17 h16 h13 h12 h11 h9 h8 h7 h6 h5 h3 h2 h1
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch13)] at premise1_1
           clear * - premise1_1 branch1 premise0 branch0 h18 h17 h16 h13 h12 h11 h10 h9 h8 h7 h6 h5 h3 h2 h1
-          omega
+          lia
        ·rw[max_eq_left (le_of_not_ge branch10)] at h18
         clear * - branch10 premise0 branch0 h17 h16 h13 h12 h11 h9 h8 h5 h3 h2
-        omega
+        lia
       ·rw[max_eq_left (le_of_not_ge branch9)] at h18
        by_cases branch14:(a≤((4*m)-1))
        ·rw[max_eq_right branch14] at h18
         by_cases branch15:((-(zd+R))≤(-(g1+T)))
         ·rw[max_eq_right branch15] at premise1_0
          clear * - branch3 premise1_0 premise0 h19 h18 h17 h16 h13 h12 h11 h9 h8 h7 h6 h5 h3 h2 h1
-         omega
+         lia
         ·rw[max_eq_left (le_of_not_ge branch15)] at premise1_0
          clear * - branch9 premise1_0 branch1 h17 h16 h15 h13 h12 h11 h10 h9 h8 h7 h6 h5 h3 h2 h1
-         omega
+         lia
        ·rw[max_eq_left (le_of_not_ge branch14)] at h18
         clear * - branch14 branch9 premise0 branch0 h17 h16 h13 h12 h11 h9 h8 h5 h3 h2
-        omega
+        lia
    ·rw[max_eq_left (le_of_not_ge branch2)] at h7
     clear * - branch2 branch0 h5 h4
-    omega
+    lia
   ·clear h20
    by_cases branch16:(0≤((2*m)-th))
    ·rw[max_eq_right branch16] at h7
     by_cases branch17:(0≤(th-ep-a))
     ·rw[max_eq_right branch17] at h13
      clear * - branch17 branch1 premise0 branch0 h17 h16 h13 h12 h8 h7 h6 h5 h3 h2 h1 h0
-     omega
+     lia
     ·rw[max_eq_left (le_of_not_ge branch17)] at h13
      clear * - branch1 premise0 h17 h16 h13 h12 h11 h9 h8 h7 h6 h5 h4 h3 h2 h1 h0
-     omega
+     lia
    ·rw[max_eq_left (le_of_not_ge branch16)] at h7
     clear * - branch16 branch0 h5 h4
-    omega
+    lia
  ·clear h14
   by_cases branch18:(Z>0)
   ·obtain ⟨premise18_0,premise18_1⟩:=h20 branch18
@@ -137,18 +137,18 @@ theorem uBTZ (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z Pi zd:ℤ)
         by_cases branch24:((-(zd+R))≤(-(g1+T)))
         ·rw[max_eq_right branch24] at premise18_0
          clear * - branch22 branch20 branch19 premise18_0 branch18 h19 h18 h17 h8 h5 h3 h2 h1
-         omega
+         lia
         ·rw[max_eq_left (le_of_not_ge branch24)] at premise18_0
          clear * - branch20 branch19 premise18_0 branch18 h17 h16 h15 h13 h12 h10 h8 h7 h6 h5 h3 h2 h1
-         omega
+         lia
        ·rw[max_eq_left (le_of_not_ge branch23)] at h18
         by_cases branch25:((-(zd+R))≤(-(g1+T)))
         ·rw[max_eq_right branch25] at premise18_0
          clear * - branch22 branch20 branch19 premise18_0 branch18 h19 h18 h17 h8 h5 h4 h3 h2
-         omega
+         lia
         ·rw[max_eq_left (le_of_not_ge branch25)] at premise18_0
          clear * - branch23 branch22 branch20 branch19 premise18_0 branch18 h15 h10 h5
-         omega
+         lia
       ·rw[max_eq_left (le_of_not_ge branch22)] at h18
        by_cases branch26:(a≤((4*m)-1))
        ·rw[max_eq_right branch26] at h18
@@ -157,29 +157,29 @@ theorem uBTZ (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z Pi zd:ℤ)
          by_cases branch28:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch28] at premise18_1
           clear * - premise18_1 premise18_0 branch0 h19 h18 h17 h11 h7 h6 h5 h4 h3 h0
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch28)] at premise18_1
           clear * - premise18_1 premise18_0 branch18 branch0 h19 h18 h17 h11 h10 h9 h7 h6 h5 h3 h0
-          omega
+          lia
         ·rw[max_eq_left (le_of_not_ge branch27)] at premise18_0
          clear * - branch22 branch20 branch19 premise18_0 branch18 h17 h16 h15 h13 h12 h10 h8 h7 h6 h5 h3 h2
-         omega
+         lia
        ·rw[max_eq_left (le_of_not_ge branch26)] at h18
         by_cases branch29:((-(zd+R))≤(-(g1+T)))
         ·rw[max_eq_right branch29] at premise18_0
          by_cases branch30:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch30] at premise18_1
           clear * - branch26 branch20 branch19 premise18_1 branch18 h19 h18 h9 h5
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch30)] at premise18_1
           clear * - branch26 branch20 branch19 premise18_1 branch18 h18 h10 h5
-          omega
+          lia
         ·rw[max_eq_left (le_of_not_ge branch29)] at premise18_0
          clear * - branch26 branch20 branch19 premise18_0 branch18 h15 h10 h5
-         omega
+         lia
      ·rw[min_eq_right (le_of_not_ge branch21)] at h15
       clear * - branch21 branch0
-      omega
+      lia
     ·rw[max_eq_left (le_of_not_ge branch20)] at h13
      by_cases branch31:(ep≤(th-m))
      ·rw[min_eq_left branch31] at h15
@@ -192,36 +192,36 @@ theorem uBTZ (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z Pi zd:ℤ)
          by_cases branch35:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch35] at premise18_1
           clear * - premise18_1 branch18 branch0 h19 h18 h11 h9 h8 h7 h6 h5 h4 h2 h1
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch35)] at premise18_1
           clear * - premise18_1 branch18 branch0 h18 h11 h10 h9 h8 h7 h6 h5 h4 h2 h1
-          omega
+          lia
         ·rw[max_eq_left (le_of_not_ge branch34)] at premise18_0
          by_cases branch36:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch36] at premise18_1
           clear * - branch36 branch34 branch19 premise18_1 premise18_0 h18 h17 h15 h11 h10 h9 h8 h7 h6 h5 h3 h2 h1
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch36)] at premise18_1
           clear * - premise18_1 branch18 branch0 h18 h11 h10 h9 h8 h7 h6 h5 h4 h2 h1
-          omega
+          lia
        ·rw[max_eq_left (le_of_not_ge branch33)] at h18
         by_cases branch37:((-(zd+R))≤(-(g1+T)))
         ·rw[max_eq_right branch37] at premise18_0
          by_cases branch38:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch38] at premise18_1
           clear * - branch33 premise18_1 branch18 branch0 h19 h18 h11 h9 h8 h7 h6 h5 h4 h2
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch38)] at premise18_1
           clear * - branch33 premise18_1 branch18 branch0 h18 h11 h10 h9 h8 h7 h6 h5 h4 h2
-          omega
+          lia
         ·rw[max_eq_left (le_of_not_ge branch37)] at premise18_0
          by_cases branch39:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch39] at premise18_1
           clear * - branch39 branch37 branch33 branch32 branch19 premise18_1 h18 h17 h15 h11 h10 h9 h8 h7 h6 h5 h3 h2
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch39)] at premise18_1
           clear * - branch33 premise18_1 branch18 branch0 h18 h11 h10 h9 h8 h7 h6 h5 h4 h2
-          omega
+          lia
       ·rw[max_eq_left (le_of_not_ge branch32)] at h18
        by_cases branch40:(a≤((4*m)-1))
        ·rw[max_eq_right branch40] at h18
@@ -230,29 +230,29 @@ theorem uBTZ (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z Pi zd:ℤ)
          by_cases branch42:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch42] at premise18_1
           clear * - premise18_1 premise18_0 branch0 h19 h18 h17 h11 h7 h6 h5 h4 h3 h0
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch42)] at premise18_1
           clear * - branch20 premise18_1 premise18_0 branch18 branch0 h19 h18 h17 h11 h10 h9 h7 h6 h5 h3
-          omega
+          lia
         ·rw[max_eq_left (le_of_not_ge branch41)] at premise18_0
          clear * - branch40 branch32 premise18_0 branch18 h17 h16 h15 h13 h12 h10 h8 h7 h6 h5 h3 h2
-         omega
+         lia
        ·rw[max_eq_left (le_of_not_ge branch40)] at h18
         by_cases branch43:((-(zd+R))≤(-(g1+T)))
         ·rw[max_eq_right branch43] at premise18_0
          by_cases branch44:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch44] at premise18_1
           clear * - branch32 premise18_1 branch18 branch0 h19 h18 h11 h9 h8 h7 h6 h5 h4 h2
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch44)] at premise18_1
           clear * - branch32 premise18_1 branch18 branch0 h18 h11 h10 h9 h8 h7 h6 h5 h4 h2
-          omega
+          lia
         ·rw[max_eq_left (le_of_not_ge branch43)] at premise18_0
          clear * - branch32 premise18_0 branch18 h17 h16 h15 h13 h12 h10 h8 h7 h6 h5 h4 h3 h2
-         omega
+         lia
      ·rw[min_eq_right (le_of_not_ge branch31)] at h15
       clear * - branch31 branch0
-      omega
+      lia
    ·rw[max_eq_left (le_of_not_ge branch19)] at h7
     by_cases branch45:(0≤(th-ep-a))
     ·rw[max_eq_right branch45] at h13
@@ -265,28 +265,28 @@ theorem uBTZ (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z Pi zd:ℤ)
         by_cases branch49:((-(zd+R))≤(-(g1+T)))
         ·rw[max_eq_right branch49] at premise18_0
          clear * - branch45 branch19 premise18_0 branch18 h19 h18 h17 h11 h9 h8 h7 h6 h5 h3 h2 h1
-         omega
+         lia
         ·rw[max_eq_left (le_of_not_ge branch49)] at premise18_0
          by_cases branch50:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch50] at premise18_1
           clear * - premise18_1 branch18 h19 h18 h11 h9 h8 h7 h6 h5 h4 h2 h1
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch50)] at premise18_1
           clear * - premise18_1 branch18 h18 h11 h10 h9 h8 h7 h6 h5 h4 h2 h1
-          omega
+          lia
        ·rw[max_eq_left (le_of_not_ge branch48)] at h18
         by_cases branch51:((-(zd+R))≤(-(g1+T)))
         ·rw[max_eq_right branch51] at premise18_0
          clear * - branch47 branch45 premise18_0 branch18 h19 h18 h17 h11 h9 h8 h7 h6 h5 h4 h3 h2
-         omega
+         lia
         ·rw[max_eq_left (le_of_not_ge branch51)] at premise18_0
          by_cases branch52:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch52] at premise18_1
           clear * - branch48 premise18_1 branch18 h19 h18 h11 h9 h8 h7 h6 h5 h4 h2
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch52)] at premise18_1
           clear * - branch48 premise18_1 branch18 h18 h11 h10 h9 h8 h7 h6 h5 h4 h2
-          omega
+          lia
       ·rw[max_eq_left (le_of_not_ge branch47)] at h18
        by_cases branch53:(a≤((4*m)-1))
        ·rw[max_eq_right branch53] at h18
@@ -295,34 +295,34 @@ theorem uBTZ (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z Pi zd:ℤ)
          by_cases branch55:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch55] at premise18_1
           clear * - premise18_1 premise18_0 branch0 h19 h18 h17 h11 h7 h6 h5 h4 h3 h0
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch55)] at premise18_1
           clear * - branch19 premise18_1 premise18_0 branch18 h19 h18 h17 h11 h10 h9 h7 h6 h5 h3 h0
-          omega
+          lia
         ·rw[max_eq_left (le_of_not_ge branch54)] at premise18_0
          clear * - branch53 branch47 premise18_0 branch18 h15 h11 h10 h9 h8 h7 h6 h5 h2
-         omega
+         lia
        ·rw[max_eq_left (le_of_not_ge branch53)] at h18
         by_cases branch56:((-(zd+R))≤(-(g1+T)))
         ·rw[max_eq_right branch56] at premise18_0
          by_cases branch57:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch57] at premise18_1
           clear * - branch45 premise18_1 premise18_0 branch18 h19 h18 h17 h11 h9 h7 h6 h5 h4 h3
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch57)] at premise18_1
           clear * - branch45 premise18_1 premise18_0 branch18 h19 h18 h17 h11 h10 h9 h7 h6 h5 h4 h3
-          omega
+          lia
         ·rw[max_eq_left (le_of_not_ge branch56)] at premise18_0
          by_cases branch58:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch58] at premise18_1
           clear * - branch47 premise18_1 branch18 h19 h18 h11 h9 h8 h7 h6 h5 h4 h2
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch58)] at premise18_1
           clear * - branch47 premise18_1 branch18 h18 h11 h10 h9 h8 h7 h6 h5 h4 h2
-          omega
+          lia
      ·rw[min_eq_right (le_of_not_ge branch46)] at h15
       clear * - branch46 branch0
-      omega
+      lia
     ·rw[max_eq_left (le_of_not_ge branch45)] at h13
      by_cases branch59:(ep≤(th-m))
      ·rw[min_eq_left branch59] at h15
@@ -335,36 +335,36 @@ theorem uBTZ (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z Pi zd:ℤ)
          by_cases branch63:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch63] at premise18_1
           clear * - premise18_1 branch18 h19 h18 h11 h9 h8 h7 h6 h5 h4 h2 h1
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch63)] at premise18_1
           clear * - premise18_1 branch18 h18 h11 h10 h9 h8 h7 h6 h5 h4 h2 h1
-          omega
+          lia
         ·rw[max_eq_left (le_of_not_ge branch62)] at premise18_0
          by_cases branch64:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch64] at premise18_1
           clear * - premise18_1 branch18 h19 h18 h11 h9 h8 h7 h6 h5 h4 h2 h1
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch64)] at premise18_1
           clear * - premise18_1 branch18 h18 h11 h10 h9 h8 h7 h6 h5 h4 h2 h1
-          omega
+          lia
        ·rw[max_eq_left (le_of_not_ge branch61)] at h18
         by_cases branch65:((-(zd+R))≤(-(g1+T)))
         ·rw[max_eq_right branch65] at premise18_0
          by_cases branch66:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch66] at premise18_1
           clear * - branch61 premise18_1 branch18 h19 h18 h11 h9 h8 h7 h6 h5 h4 h2
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch66)] at premise18_1
           clear * - branch61 premise18_1 branch18 h18 h11 h10 h9 h8 h7 h6 h5 h4 h2
-          omega
+          lia
         ·rw[max_eq_left (le_of_not_ge branch65)] at premise18_0
          by_cases branch67:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch67] at premise18_1
           clear * - branch61 premise18_1 branch18 h19 h18 h11 h9 h8 h7 h6 h5 h4 h2
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch67)] at premise18_1
           clear * - branch61 premise18_1 branch18 h18 h11 h10 h9 h8 h7 h6 h5 h4 h2
-          omega
+          lia
       ·rw[max_eq_left (le_of_not_ge branch60)] at h18
        by_cases branch68:(a≤((4*m)-1))
        ·rw[max_eq_right branch68] at h18
@@ -373,42 +373,42 @@ theorem uBTZ (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z Pi zd:ℤ)
          by_cases branch70:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch70] at premise18_1
           clear * - premise18_1 premise18_0 branch0 h19 h18 h17 h11 h7 h6 h5 h4 h3 h0
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch70)] at premise18_1
           clear * - branch45 branch19 premise18_1 premise18_0 branch18 h19 h18 h17 h11 h10 h9 h7 h6 h5 h3
-          omega
+          lia
         ·rw[max_eq_left (le_of_not_ge branch69)] at premise18_0
          clear * - branch68 branch60 branch45 branch19 premise18_0 h15 h11 h10 h9 h8 h7 h6 h5 h2
-         omega
+         lia
        ·rw[max_eq_left (le_of_not_ge branch68)] at h18
         by_cases branch71:((-(zd+R))≤(-(g1+T)))
         ·rw[max_eq_right branch71] at premise18_0
          by_cases branch72:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch72] at premise18_1
           clear * - branch60 premise18_1 branch18 h19 h18 h11 h9 h8 h7 h6 h5 h4 h2
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch72)] at premise18_1
           clear * - branch60 premise18_1 branch18 h18 h11 h10 h9 h8 h7 h6 h5 h4 h2
-          omega
+          lia
         ·rw[max_eq_left (le_of_not_ge branch71)] at premise18_0
          by_cases branch73:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch73] at premise18_1
           clear * - branch71 branch60 branch45 premise18_1 h19 h18 h17 h16 h13 h12 h11 h10 h9 h8 h7 h6 h5 h3 h2 h0
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch73)] at premise18_1
           clear * - branch60 premise18_1 branch18 h18 h11 h10 h9 h8 h7 h6 h5 h4 h2
-          omega
+          lia
      ·rw[min_eq_right (le_of_not_ge branch59)] at h15
       clear * - branch59 branch0
-      omega
+      lia
   ·clear h20
    by_cases branch74:(0≤((2*m)-th))
    ·rw[max_eq_right branch74] at h7
     clear * - branch18 branch0 h11 h9 h8 h7 h6 h5 h4 h2 h1 h0
-    omega
+    lia
    ·rw[max_eq_left (le_of_not_ge branch74)] at h7
     clear * - branch18 h11 h9 h8 h7 h6 h5 h4 h2 h1 h0
-    omega
+    lia
 end ubQ
 end SubmissionBinaryLower
 end ProximityPrize
@@ -454,12 +454,12 @@ theorem uBTX (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z Pi zd:ℤ)
      by_cases branch4:(ep≤(th-m))
      ·rw[min_eq_left branch4] at h14
       clear * - branch4 branch0
-      omega
+      lia
      ·rw[min_eq_right (le_of_not_ge branch4)] at h14
       by_cases branch5:((4*m)≤(((2*m)+a)-h))
       ·rw[max_eq_right branch5] at h18
        clear * - branch5 branch3 branch0 h1 h0
-       omega
+       lia
       ·rw[max_eq_left (le_of_not_ge branch5)] at h18
        by_cases branch6:(a≤(4*m))
        ·rw[max_eq_right branch6] at h18
@@ -468,40 +468,40 @@ theorem uBTX (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z Pi zd:ℤ)
          clear * - premise1_0 premise0 h19 h18 h17 h16 h15 h12 h11 h10 h8 h7 h6 h5 h3 h2 h1 h0
          have tB: -m≤ T:=by
           clear * - h18 h19
-          omega
+          lia
          have qB:m+ep-1≤2*e2+6*g:=by
           clear * - premise0 h15 h12 h11 h16 h3
-          omega
+          lia
          by_cases e0:e2=0
          ·by_cases z0:zz=0
           ·have am:a=0:=by
             clear * - h10 h2 h1 h0 h17 e0 z0
-            omega
+            lia
            have mE:m=2*(g-R):=by
             clear * - premise0 h3 h10 e0 z0 am
-            omega
+            lia
            have cB:m+ep≤6*g:=by
             clear * - mE h5 qB e0
-            omega
-           omega
+            lia
+           lia
           ·by_cases am:a=0
            ·have odd:m%2=1:=by
              clear * - premise0 h3 h10 h8 e0 z0 am h17 h2 h0 h1
-             omega
-            omega
-           ·omega
-         ·omega
+             lia
+            lia
+           ·lia
+         ·lia
         ·rw[max_eq_left (le_of_not_ge branch7)] at premise1_0
          clear * - branch3 premise1_0 branch1 h17 h14 h10 h9 h8 h7 h6 h5 h2 h1 h0
-         omega
+         lia
        ·rw[max_eq_left (le_of_not_ge branch6)] at h18
         clear * - branch6 branch3 branch0 h0
-        omega
+        lia
     ·rw[max_eq_left (le_of_not_ge branch3)] at h12
      by_cases branch8:(ep≤(th-m))
      ·rw[min_eq_left branch8] at h14
       clear * - branch8 branch0
-      omega
+      lia
      ·rw[min_eq_right (le_of_not_ge branch8)] at h14
       by_cases branch9:((4*m)≤(((2*m)+a)-h))
       ·rw[max_eq_right branch9] at h18
@@ -512,50 +512,50 @@ theorem uBTX (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z Pi zd:ℤ)
          by_cases branch12:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch12] at premise1_1
           clear * - premise1_1 premise1_0 premise0 branch0 h19 h18 h17 h16 h15 h12 h11 h10 h7 h6 h5 h3 h2 h1
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch12)] at premise1_1
           clear * - branch11 premise1_1 premise1_0 premise0 branch0 h19 h18 h17 h16 h15 h12 h11 h10 h7 h6 h5 h3 h2 h1
-          omega
+          lia
         ·rw[max_eq_left (le_of_not_ge branch11)] at premise1_0
          by_cases branch13:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch13] at premise1_1
           clear * - premise1_1 premise1_0 branch1 premise0 branch0 h19 h18 h17 h16 h15 h12 h11 h10 h9 h7 h6 h5 h3 h2 h1
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch13)] at premise1_1
           clear * - premise1_1 branch1 premise0 branch0 h18 h17 h16 h15 h12 h11 h10 h9 h8 h7 h6 h5 h3 h2 h1
-          omega
+          lia
        ·rw[max_eq_left (le_of_not_ge branch10)] at h18
         clear * - branch10 premise0 branch0 h17 h16 h15 h12 h11 h10 h5 h3 h2
-        omega
+        lia
       ·rw[max_eq_left (le_of_not_ge branch9)] at h18
        by_cases branch14:(a≤(4*m))
        ·rw[max_eq_right branch14] at h18
         by_cases branch15:((-(zd+R))≤(-(g1+T)))
         ·rw[max_eq_right branch15] at premise1_0
          clear * - branch3 premise1_0 premise0 h19 h18 h17 h16 h15 h12 h11 h10 h7 h6 h5 h3 h2 h1
-         omega
+         lia
         ·rw[max_eq_left (le_of_not_ge branch15)] at premise1_0
          clear * - branch9 premise1_0 branch1 h17 h16 h15 h14 h12 h11 h10 h9 h8 h7 h6 h5 h3 h2 h1
-         omega
+         lia
        ·rw[max_eq_left (le_of_not_ge branch14)] at h18
         clear * - branch14 branch9 premise0 branch0 h17 h16 h15 h12 h11 h10 h5 h3 h2
-        omega
+        lia
    ·rw[max_eq_left (le_of_not_ge branch2)] at h7
     clear * - branch2 branch0 h5 h4
-    omega
+    lia
   ·clear h20
    by_cases branch16:(0≤((2*m)-th))
    ·rw[max_eq_right branch16] at h7
     by_cases branch17:(0≤(th-ep-a))
     ·rw[max_eq_right branch17] at h12
      clear * - branch17 branch1 branch0 h17 h10 h8 h7 h6 h5 h2 h1 h0
-     omega
+     lia
     ·rw[max_eq_left (le_of_not_ge branch17)] at h12
      clear * - branch17 branch1 premise0 branch0 h17 h16 h15 h12 h11 h10 h8 h7 h6 h5 h3 h2 h1
-     omega
+     lia
    ·rw[max_eq_left (le_of_not_ge branch16)] at h7
     clear * - branch16 branch0 h5 h4
-    omega
+    lia
  ·clear h13
   by_cases branch18:(Z>0)
   ·obtain ⟨premise18_0,premise18_1⟩:=h20 branch18
@@ -573,13 +573,13 @@ theorem uBTX (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z Pi zd:ℤ)
         by_cases branch24:((-(zd+R))≤(-(g1+T)))
         ·rw[max_eq_right branch24] at premise18_0
          clear * - branch20 premise18_0 branch18 h19 h18 h17 h16 h10 h8 h7 h6 h5 h3 h2 h1 h0
-         omega
+         lia
         ·rw[max_eq_left (le_of_not_ge branch24)] at premise18_0
          clear * - branch22 branch20 branch19 premise18_0 branch18 h14 h9 h5 h1
-         omega
+         lia
        ·rw[max_eq_left (le_of_not_ge branch23)] at h18
         clear * - branch23 branch22 branch20 branch19 h5 h4
-        omega
+        lia
       ·rw[max_eq_left (le_of_not_ge branch22)] at h18
        by_cases branch25:(a≤(4*m))
        ·rw[max_eq_right branch25] at h18
@@ -588,19 +588,19 @@ theorem uBTX (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z Pi zd:ℤ)
          by_cases branch27:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch27] at premise18_1
           clear * - premise18_1 premise18_0 branch18 branch0 h19 h18 h16 h10 h8 h7 h6 h5 h3 h0
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch27)] at premise18_1
           clear * - premise18_1 premise18_0 branch18 branch0 h19 h18 h16 h10 h9 h8 h7 h6 h5 h3 h0
-          omega
+          lia
         ·rw[max_eq_left (le_of_not_ge branch26)] at premise18_0
          clear * - branch20 branch19 premise18_0 branch18 h17 h14 h10 h9 h8 h7 h6 h5 h2 h1
-         omega
+         lia
        ·rw[max_eq_left (le_of_not_ge branch25)] at h18
         clear * - branch25 branch20 branch19 h5 h4
-        omega
+        lia
      ·rw[min_eq_right (le_of_not_ge branch21)] at h14
       clear * - branch21 branch0
-      omega
+      lia
     ·rw[max_eq_left (le_of_not_ge branch20)] at h12
      by_cases branch28:(ep≤(th-m))
      ·rw[min_eq_left branch28] at h14
@@ -613,36 +613,36 @@ theorem uBTX (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z Pi zd:ℤ)
          by_cases branch32:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch32] at premise18_1
           clear * - premise18_1 branch18 branch0 h19 h18 h17 h10 h8 h7 h6 h5 h4 h2 h1
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch32)] at premise18_1
           clear * - premise18_1 branch18 branch0 h18 h17 h10 h9 h8 h7 h6 h5 h4 h2 h1
-          omega
+          lia
         ·rw[max_eq_left (le_of_not_ge branch31)] at premise18_0
          by_cases branch33:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch33] at premise18_1
           clear * - branch31 premise18_1 branch18 h19 h18 h17 h16 h15 h14 h12 h11 h10 h9 h7 h6 h5 h4 h3 h2 h1
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch33)] at premise18_1
           clear * - premise18_1 branch18 branch0 h18 h17 h10 h9 h8 h7 h6 h5 h4 h2 h1
-          omega
+          lia
        ·rw[max_eq_left (le_of_not_ge branch30)] at h18
         by_cases branch34:((-(zd+R))≤(-(g1+T)))
         ·rw[max_eq_right branch34] at premise18_0
          by_cases branch35:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch35] at premise18_1
           clear * - branch30 premise18_1 branch18 branch0 h19 h18 h17 h10 h8 h7 h6 h5 h4 h2
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch35)] at premise18_1
           clear * - premise18_1 branch18 branch0 h18 h17 h10 h9 h8 h7 h6 h5 h4 h2 h1
-          omega
+          lia
         ·rw[max_eq_left (le_of_not_ge branch34)] at premise18_0
          by_cases branch36:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch36] at premise18_1
           clear * - branch30 premise18_1 premise18_0 branch18 branch0 h19 h18 h17 h16 h15 h12 h11 h10 h9 h7 h6 h5 h4 h3 h2
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch36)] at premise18_1
           clear * - branch30 premise18_1 branch18 branch0 h18 h17 h10 h9 h8 h7 h6 h5 h4 h2
-          omega
+          lia
       ·rw[max_eq_left (le_of_not_ge branch29)] at h18
        by_cases branch37:(a≤(4*m))
        ·rw[max_eq_right branch37] at h18
@@ -651,29 +651,29 @@ theorem uBTX (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z Pi zd:ℤ)
          by_cases branch39:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch39] at premise18_1
           clear * - branch20 premise18_1 branch0 h19 h18 h17 h10 h7 h6 h5 h4 h2 h1
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch39)] at premise18_1
           clear * - branch20 premise18_1 branch18 branch0 h18 h17 h10 h9 h8 h7 h6 h5 h2 h1
-          omega
+          lia
         ·rw[max_eq_left (le_of_not_ge branch38)] at premise18_0
          clear * - branch29 branch19 premise18_0 branch18 h17 h16 h15 h14 h12 h11 h10 h9 h8 h7 h6 h5 h3 h2
-         omega
+         lia
        ·rw[max_eq_left (le_of_not_ge branch37)] at h18
         by_cases branch40:((-(zd+R))≤(-(g1+T)))
         ·rw[max_eq_right branch40] at premise18_0
          by_cases branch41:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch41] at premise18_1
           clear * - branch29 branch20 premise18_1 branch0 h19 h18 h17 h10 h7 h6 h5 h4 h2
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch41)] at premise18_1
           clear * - branch29 premise18_1 branch18 branch0 h18 h17 h10 h9 h8 h7 h6 h5 h4 h2
-          omega
+          lia
         ·rw[max_eq_left (le_of_not_ge branch40)] at premise18_0
          clear * - branch37 branch29 branch19 premise18_0 branch18 h17 h16 h15 h12 h11 h10 h9 h8 h7 h6 h5 h3 h2
-         omega
+         lia
      ·rw[min_eq_right (le_of_not_ge branch28)] at h14
       clear * - branch28 branch0
-      omega
+      lia
    ·rw[max_eq_left (le_of_not_ge branch19)] at h7
     by_cases branch42:(0≤(th-ep-a))
     ·rw[max_eq_right branch42] at h12
@@ -686,28 +686,28 @@ theorem uBTX (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z Pi zd:ℤ)
         by_cases branch46:((-(zd+R))≤(-(g1+T)))
         ·rw[max_eq_right branch46] at premise18_0
          clear * - branch42 branch19 premise18_0 h19 h18 h17 h16 h10 h7 h6 h5 h4 h3 h2 h1
-         omega
+         lia
         ·rw[max_eq_left (le_of_not_ge branch46)] at premise18_0
          by_cases branch47:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch47] at premise18_1
           clear * - premise18_1 branch18 h19 h18 h17 h10 h8 h7 h6 h5 h4 h2 h1
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch47)] at premise18_1
           clear * - premise18_1 branch18 h18 h17 h10 h9 h8 h7 h6 h5 h4 h2 h1
-          omega
+          lia
        ·rw[max_eq_left (le_of_not_ge branch45)] at h18
         by_cases branch48:((-(zd+R))≤(-(g1+T)))
         ·rw[max_eq_right branch48] at premise18_0
          clear * - branch44 branch42 premise18_0 branch18 h19 h18 h17 h16 h10 h8 h7 h6 h5 h4 h3 h2
-         omega
+         lia
         ·rw[max_eq_left (le_of_not_ge branch48)] at premise18_0
          by_cases branch49:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch49] at premise18_1
           clear * - branch45 premise18_1 branch18 h19 h18 h17 h10 h8 h7 h6 h5 h4 h2
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch49)] at premise18_1
           clear * - branch45 premise18_1 branch18 h18 h17 h10 h9 h8 h7 h6 h5 h4 h2
-          omega
+          lia
       ·rw[max_eq_left (le_of_not_ge branch44)] at h18
        by_cases branch50:(a≤(4*m))
        ·rw[max_eq_right branch50] at h18
@@ -716,34 +716,34 @@ theorem uBTX (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z Pi zd:ℤ)
          by_cases branch52:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch52] at premise18_1
           clear * - branch19 premise18_1 premise18_0 branch18 h19 h18 h16 h10 h8 h7 h6 h5 h3 h0
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch52)] at premise18_1
           clear * - premise18_1 h18 h17 h10 h9 h8 h7 h6 h5 h2 h1 h0
-          omega
+          lia
         ·rw[max_eq_left (le_of_not_ge branch51)] at premise18_0
          clear * - branch50 branch44 premise18_0 branch18 h17 h14 h10 h9 h8 h7 h6 h5 h2
-         omega
+         lia
        ·rw[max_eq_left (le_of_not_ge branch50)] at h18
         by_cases branch53:((-(zd+R))≤(-(g1+T)))
         ·rw[max_eq_right branch53] at premise18_0
          by_cases branch54:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch54] at premise18_1
           clear * - branch50 branch44 premise18_1 h19 h18 h17 h10 h7 h6 h5 h4 h2
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch54)] at premise18_1
           clear * - premise18_1 branch18 h18 h17 h10 h9 h8 h7 h6 h5 h4 h2 h1
-          omega
+          lia
         ·rw[max_eq_left (le_of_not_ge branch53)] at premise18_0
          by_cases branch55:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch55] at premise18_1
           clear * - branch44 premise18_1 premise18_0 branch18 h19 h18 h17 h14 h10 h9 h7 h6 h5 h4 h2
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch55)] at premise18_1
           clear * - branch44 premise18_1 branch18 h18 h17 h10 h9 h8 h7 h6 h5 h4 h2
-          omega
+          lia
      ·rw[min_eq_right (le_of_not_ge branch43)] at h14
       clear * - branch43 branch0
-      omega
+      lia
     ·rw[max_eq_left (le_of_not_ge branch42)] at h12
      by_cases branch56:(ep≤(th-m))
      ·rw[min_eq_left branch56] at h14
@@ -756,36 +756,36 @@ theorem uBTX (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z Pi zd:ℤ)
          by_cases branch60:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch60] at premise18_1
           clear * - premise18_1 branch18 h19 h18 h17 h10 h8 h7 h6 h5 h4 h2 h1
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch60)] at premise18_1
           clear * - premise18_1 branch18 h18 h17 h10 h9 h8 h7 h6 h5 h4 h2 h1
-          omega
+          lia
         ·rw[max_eq_left (le_of_not_ge branch59)] at premise18_0
          by_cases branch61:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch61] at premise18_1
           clear * - premise18_1 h19 h18 h17 h10 h7 h6 h5 h4 h2 h1 h0
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch61)] at premise18_1
           clear * - premise18_1 branch18 h18 h17 h10 h9 h8 h7 h6 h5 h4 h2 h1
-          omega
+          lia
        ·rw[max_eq_left (le_of_not_ge branch58)] at h18
         by_cases branch62:((-(zd+R))≤(-(g1+T)))
         ·rw[max_eq_right branch62] at premise18_0
          by_cases branch63:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch63] at premise18_1
           clear * - branch58 premise18_1 branch18 h19 h18 h17 h10 h8 h7 h6 h5 h4 h2
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch63)] at premise18_1
           clear * - branch58 premise18_1 branch18 h18 h17 h10 h9 h8 h7 h6 h5 h4 h2
-          omega
+          lia
         ·rw[max_eq_left (le_of_not_ge branch62)] at premise18_0
          by_cases branch64:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch64] at premise18_1
           clear * - branch62 branch58 branch42 premise18_1 branch18 h19 h18 h17 h16 h14 h10 h9 h7 h6 h5 h4 h3 h2
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch64)] at premise18_1
           clear * - branch58 premise18_1 branch18 h18 h17 h10 h9 h8 h7 h6 h5 h4 h2
-          omega
+          lia
       ·rw[max_eq_left (le_of_not_ge branch57)] at h18
        by_cases branch65:(a≤(4*m))
        ·rw[max_eq_right branch65] at h18
@@ -794,42 +794,42 @@ theorem uBTX (o g a h yy m k Q loss R T th ep pa g1 zz e2 Z Pi zd:ℤ)
          by_cases branch67:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch67] at premise18_1
           clear * - branch42 premise18_1 branch0 h19 h18 h17 h10 h7 h6 h5 h4 h2 h1
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch67)] at premise18_1
           clear * - branch42 branch19 premise18_1 premise18_0 branch18 h19 h18 h16 h10 h9 h8 h7 h6 h5 h3
-          omega
+          lia
         ·rw[max_eq_left (le_of_not_ge branch66)] at premise18_0
          clear * - branch65 branch57 premise18_0 branch18 h17 h14 h10 h9 h8 h7 h6 h5 h2
-         omega
+         lia
        ·rw[max_eq_left (le_of_not_ge branch65)] at h18
         by_cases branch68:((-(zd+R))≤(-(g1+T)))
         ·rw[max_eq_right branch68] at premise18_0
          by_cases branch69:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch69] at premise18_1
           clear * - branch57 branch42 branch19 premise18_1 h19 h18 h17 h10 h7 h6 h5 h4 h2
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch69)] at premise18_1
           clear * - branch57 premise18_1 branch18 h18 h17 h10 h9 h8 h7 h6 h5 h4 h2
-          omega
+          lia
         ·rw[max_eq_left (le_of_not_ge branch68)] at premise18_0
          by_cases branch70:((Pi-(4*zd))≤(-(zz+(4*T))))
          ·rw[max_eq_right branch70] at premise18_1
           clear * - branch57 premise18_1 premise18_0 branch18 h19 h18 h17 h14 h10 h9 h7 h6 h5 h4 h2
-          omega
+          lia
          ·rw[max_eq_left (le_of_not_ge branch70)] at premise18_1
           clear * - branch57 premise18_1 branch18 h18 h17 h10 h9 h8 h7 h6 h5 h4 h2
-          omega
+          lia
      ·rw[min_eq_right (le_of_not_ge branch56)] at h14
       clear * - branch56 branch0
-      omega
+      lia
   ·clear h20
    by_cases branch71:(0≤((2*m)-th))
    ·rw[max_eq_right branch71] at h7
     clear * - branch18 branch0 h17 h10 h8 h7 h6 h5 h4 h2 h1 h0
-    omega
+    lia
    ·rw[max_eq_left (le_of_not_ge branch71)] at h7
     clear * - branch18 h17 h10 h8 h7 h6 h5 h4 h2 h1 h0
-    omega
+    lia
 end ubQ
 end SubmissionBinaryLower
 end ProximityPrize
@@ -861,7 +861,7 @@ private theorem uCDk (oq c sq aq ar p2 pr q2 qr C i dp dq : ℤ)
            (dp=0∧dq=0∧(2*aq+ar≤i-c∨2*(2*oq+c)+i+c≤2*aq+ar))) : False := by
  rcases hpar with ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩ <;>
  rcases hpr with rfl|rfl <;> rcases hqr with rfl|rfl <;>
- rcases extra with ⟨rfl,rfl,_⟩|⟨rfl,rfl,_,_⟩|⟨rfl,rfl,_⟩|⟨rfl,rfl,_,_⟩|⟨rfl,rfl,h|h⟩ <;> omega
+ rcases extra with ⟨rfl,rfl,_⟩|⟨rfl,rfl,_,_⟩|⟨rfl,rfl,_⟩|⟨rfl,rfl,_,_⟩|⟨rfl,rfl,h|h⟩ <;> lia
 
 theorem uCDj (i o g a h y m k P Q C loss R:ℤ)
   (site:i=0∨i=1)
@@ -891,8 +891,8 @@ theorem uCDj (i o g a h y m k P Q C loss R:ℤ)
   let x:=o+2*g-(m+1)/2
   let e:=2*((m+1)/2)-m
   obtain ⟨hr,hb,hw⟩:=pole deep
-  have hx:0≤x:=by dsimp[x]; clear * - hm hm'; omega
-  have he:e=0∨e=1:=by dsimp[e]; clear * - m; omega
+  have hx:0≤x:=by dsimp[x]; clear * - hm hm'; lia
+  have he:e=0∨e=1:=by dsimp[e]; clear * - m; lia
   have hB:=u7z x (h+i) hx (by linarith only[hh])
   rw[show x-(h+i)=x-h-i by ring] at hB
   have hA:=u7z x a hx ha
@@ -906,24 +906,24 @@ theorem uCDj (i o g a h y m k P Q C loss R:ℤ)
   rw[max_eq_right hpos] at hl
   have extra:0<a → 0<x → 2*sig+o+e+i-a+2≤2*Q:=by
    intro ap xp
-   have hpa:(max 0 (x-a)+1)/2≤x-1:=by clear * - ap xp; omega
+   have hpa:(max 0 (x-a)+1)/2≤x-1:=by clear * - ap xp; lia
    linarith only[hr',ht,hpa,hw]
   have moreP:0<h+i → 0<x → 2*sig+a+e-o-i+2≤2*P:=by
    intro ap xp
-   have hpb:(max 0 (x-h-i)+1)/2≤x-1:=by clear * - ap xp; omega
+   have hpb:(max 0 (x-h-i)+1)/2≤x-1:=by clear * - ap xp; lia
    linarith only[hr',ht,hpb,hb]
-  have hs:0<sig:=by clear * - deep sig; unfold sig; omega
+  have hs:0<sig:=by clear * - deep sig; unfold sig; lia
   have core:4*sig+2*o+a%2≤P+6*C+i+a+4*e:=by
    have hcq':2*Q+o-3≤4*C:=by
-    have h1:o-1≤2*(o/2):=by clear * -; omega
-    have h2:Q-o/2-1≤2*((Q-o/2)/2):=by clear * -; omega
+    have h1:o-1≤2*(o/2):=by clear * -; lia
+    have h2:Q-o/2-1≤2*((Q-o/2)/2):=by clear * -; lia
     linarith only[hcq,h1,h2]
    have hcapQ:4*C≥2*sig+2*o+e+i-a-3:=by linarith only[hcq',hQ]
    by_contra bad
    have e0:e=0:=by
     rcases he with e0|e1
     · exact e0
-    · have ha2 : a % 2 ≤ 1 := by clear * -; omega
+    · have ha2 : a % 2 ≤ 1 := by clear * -; lia
       have hi0 : 0 ≤ i := by rcases site with rfl|rfl <;> norm_num
       linarith only [hcapQ, hP, bad, ho, hi0, ha2, e1]
    have os:o%2=sig%2:=Int.emod_eq_emod_iff_emod_sub_eq_zero.mpr (by
@@ -931,8 +931,8 @@ theorem uCDj (i o g a h y m k P Q C loss R:ℤ)
    have ap:a%2=(sig+i)%2:=Int.emod_eq_emod_iff_emod_sub_eq_zero.mpr (by
     rw[show a-(sig+i)=2*(-R-sig-i) by linarith only[hr']]; exact Int.mul_emod_right 2 _)
    have hpar : (i=0∧o%2=0∧a%2=0)∨(i=0∧o%2=1∧a%2=1)∨(i=1∧o%2=0∧a%2=1)∨(i=1∧o%2=1∧a%2=0) := by
-    have ho2:o%2=0∨o%2=1:=by clear * -; omega
-    have ha2:a%2=0∨a%2=1:=by clear * -; omega
+    have ho2:o%2=0∨o%2=1:=by clear * -; lia
+    have ha2:a%2=0∨a%2=1:=by clear * -; lia
     have hs2:sig%2=o%2:=os.symm
     rcases site with rfl|rfl
     · rw[add_zero,hs2] at ap; rcases ho2 with h1|h1 <;> [left; (right; left)] <;> exact ⟨rfl,h1,ap.trans h1⟩
@@ -943,13 +943,13 @@ theorem uCDj (i o g a h y m k P Q C loss R:ℤ)
       obtain h1|h1:=ho2
       · right; right; left; exact ⟨rfl,h1,by rw[ap,h1]; decide⟩
       · right; right; right; exact ⟨rfl,h1,by rw[ap,h1]; decide⟩
-   have hoq:o=2*(o/2)+o%2:=by clear * -; omega
+   have hoq:o=2*(o/2)+o%2:=by clear * -; lia
    have hsig:sig=2*(sig/2)+o%2:=by have h2:sig=2*(sig/2)+sig%2:=(by clear * -; omega); linarith only[h2,os]
-   have haq:a=2*(a/2)+a%2:=by clear * -; omega
+   have haq:a=2*(a/2)+a%2:=by clear * -; lia
    have hPe:P=o/2+2*((P-o/2)/2)+(P-o/2)%2:=by have h2:P-o/2=2*((P-o/2)/2)+(P-o/2)%2:=(by clear * -; omega); linarith only[h2]
    have hQe:Q=o/2+2*((Q-o/2)/2)+(Q-o/2)%2:=by have h2:Q-o/2=2*((Q-o/2)/2)+(Q-o/2)%2:=(by clear * -; omega); linarith only[h2]
-   have hpr:(P-o/2)%2=0∨(P-o/2)%2=1:=by clear * -; omega
-   have hqr:(Q-o/2)%2=0∨(Q-o/2)%2=1:=by clear * -; omega
+   have hpr:(P-o/2)%2=0∨(P-o/2)%2=1:=by clear * -; lia
+   have hqr:(Q-o/2)%2=0∨(Q-o/2)%2=1:=by clear * -; lia
    have hbad':4*sig+2*o+a%2>P+6*C+i+a:=by linarith only[bad,e0]
    have hab:a≤2*o+1+i:=by linarith only[hah,hy',hh]
    have apply_core (dp dq:ℤ) (hpB:2*P≥2*sig+a-o-i+2*dp) (hqB:2*Q≥2*sig+o+i-a+2*dq)
@@ -985,22 +985,22 @@ theorem uCDj (i o g a h y m k P Q C loss R:ℤ)
     exact apply_core 0 0 (by linarith only[hP,e0]) (by linarith only[hQ,e0]) (Or.inr (Or.inr (Or.inr (Or.inr ⟨rfl,rfl,lim⟩))))
   dsimp only[sig,e] at core
   linarith only[core,hl,hk,allow.2]
- ·have hc:o/2≤C:=by clear * - hcp hp'; omega
-  have ab:a≤2*o+1+i:=by omega
+ ·have hc:o/2≤C:=by clear * - hcp hp'; lia
+  have ab:a≤2*o+1+i:=by lia
   clear * - hp hp' hc site ho ha neg pos hm hk hl deep ab allow one
-  have bound:loss≤k+4*i:=by clear * - hk hl hm deep; omega
+  have bound:loss≤k+4*i:=by clear * - hk hl hm deep; lia
   by_contra bad
   have exc:(i=0∧o=1∧a≤1)∨(b=1∧o=1∧a≤1)∨(i=1∧o= -1∧a=0):=by
    clear * - hp hp' hc bound ho ha bad site ab allow
-   rcases site with h|h<;>omega
+   rcases site with h|h<;>lia
   rcases exc with ⟨i0,oo,aa⟩|⟨b1,oo,aa⟩|⟨i1,oo,aa⟩
   ·apply pos i0 oo aa
-   all_goals clear * - i0 oo aa bad ha hm hk hl hp hc deep allow; omega
-  ·have kk:k= -2∧loss=2:=by clear * - oo aa bad ha hm hk hl hp hc deep b1 allow site;omega
+   all_goals clear * - i0 oo aa bad ha hm hk hl hp hc deep allow; lia
+  ·have kk:k= -2∧loss=2:=by clear * - oo aa bad ha hm hk hl hp hc deep b1 allow site;lia
    have:=one b1 oo kk.1 kk.2
-   omega
+   lia
   ·apply neg oo aa
-   all_goals clear * - i1 oo aa bad ha hm hk hl hp hc deep allow; omega
+   all_goals clear * - i1 oo aa bad ha hm hk hl hp hc deep allow; lia
 end
 section
 set_option maxHeartbeats 900000

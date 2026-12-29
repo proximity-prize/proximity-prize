@@ -96,30 +96,30 @@ set_option maxRecDepth 6000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 open uia (Pick pad all_pick uAmo)
-private theorem cap320 {r n e d : ℕ} (hr:r≤2097152) (hn:n≤93013) (hc:7296*e+320*d≤450000000) :
-  2*(8514*1476900+378*r+1996*n+3648*e)-1+320*d+(25371-4)*422515<2*19500000000 := by
- have hs:=Nat.sub_le (2*(8514*1476900+378*r+1996*n+3648*e)) 1
+private theorem cap320 {r n e d : ℕ} (hr:r≤2097152) (hn:n≤94168) (hc:7296*e+320*d≤450000000) :
+  2*(8514*1476820+378*r+1996*n+3648*e)-1+320*d+(25371-4)*424556<2*19500000000 := by
+ have hs:=Nat.sub_le (2*(8514*1476820+378*r+1996*n+3648*e)) 1
  linarith only[hr,hn,hc,hs]
-private theorem cap600 {r n e d : ℕ} (hr:r≤2097152) (hn:n≤93013) (hc:7296*e+600*d≤450000000) :
-  2*(8514*1476900+378*r+1996*n+3648*e)-1+600*d+(25371-4)*422515<2*19150000000 := by
- have hs:=Nat.sub_le (2*(8514*1476900+378*r+1996*n+3648*e)) 1
+private theorem cap600 {r n e d : ℕ} (hr:r+n≤2097152) (hn:n≤94168) (hc:7296*e+600*d≤450000000) :
+  2*(8514*1476820+378*r+1996*n+3648*e)-1+600*d+(25371-4)*424556<2*19150000000 := by
+ have hs:=Nat.sub_le (2*(8514*1476820+378*r+1996*n+3648*e)) 1
  linarith only[hr,hn,hc,hs]
 theorem ugZ {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   (f:Model u₀ u₁ q) (window:ResidualWindow f)
-  (kcap: ∀ i,f.k i≤3) (hi:f.WF≤5665389) (n3:(three f).card≤93013)
+  (kcap: ∀ i,f.k i≤3) (hi:f.WF≤5667430) (n3:(three f).card≤94168)
   (d:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) d)
   (S:Finset K) (P:K→K[X]) (Az:K→Finset I)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<80501)
+  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<81301)
   (hexc:(extra f).card≤51000)
   (hE:K[X][X]) (gate:uiU.Gate f.F hE (mixed q f.F))
-  (deg:hE.natDegree≤422515) (mix73:7296*(extra f).card+320*hE.natDegree≤450000000) (safe:∀z∈S,uiU.Clear BinaryIRSProfile.domain f.F hE z)
+  (deg:hE.natDegree≤424556) (mix73:7296*(extra f).card+320*hE.natDegree≤450000000) (safe:∀z∈S,uiU.Clear BinaryIRSProfile.domain f.F hE z)
   (pass:udx q ((f.WF:ℤ)-5242874) (count f.k 0) (count f.k 1) (count f.k 3) (exceptionalCount f) d.natDegree (udc f).card (ones f).card (uo7 f).card hE.natDegree):
   FamilyPayment u₀ u₁ q S P Az (5936200000000000000*q+2097152*(42*q)):=by
  classical
  let H:=mixed q f.F
  let h:=seedDegree d
- let T:=188930269*q
+ let T:=188076172*q
  have height:H≤42*q:=window.height
  have hT:H≤T:=hT_aux hq height
  have hseed:h+5*q≤H:=
@@ -127,7 +127,7 @@ theorem ugZ {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
  have hlo:5*q≤H:=Nat.le_trans (Nat.le_add_left _ _) hseed
  obtain ⟨part,h3⟩:=ugn f kcap
  have oldW:(weight f:ℤ)=affineWeight (count f.k 0) (count f.k 1) (count f.k 3) (exceptionalCount f) ((udc f).card+(ones f).card):=by
-  unfold weight;have hA:A=1476900:=rfl
+  unfold weight;have hA:A=1476820:=rfl
   rw[hA,h3,extra_card,←Nat.cast_add];exact uf1 (regular f).card _ _ _ _ _ part
  let W:=weight f+320*hE.natDegree
  have hW_eq:(W:ℤ)=affineWeight (count f.k 0) (count f.k 1) (count f.k 3) (exceptionalCount f)
@@ -273,14 +273,13 @@ theorem ugZ {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
  have cd:=(ue6 f.F q wY f.slope f.invariant (f.degree 0) f.quartic d red).1
  have rcap:(regular f).card+(ones f).card≤2097152:=by
   have hs:=ones_count f;clear * - hs part;omega
- have lm:W+(25371-4)*422515<2*19500000000:=by
+ have lm:W+(25371-4)*424556<2*19500000000:=by
   unfold W weight
-  have hA:A=1476900:=rfl
-  rw[hA]
-  exact cap320 ((Nat.le_add_right _ _).trans rcap) n3 mix73
+  have hA:A=1476820:=rfl
+  rw[hA];exact cap320 ((Nat.le_add_right _ _).trans rcap) n3 mix73
  have ln:T+(25371-4)*H<190030996*q+1:=by
   unfold T;clear * - height;omega
- have hwcap:wdeg wY f.F≤422515+5*wY:=by
+ have hwcap:wdeg wY f.F≤424556+5*wY:=by
   rw[f.fw];exact hi.trans (by decide)
  obtain ⟨Q,E,proper,qcap,ec,sc,wt₀,ordQ,capQ⟩:=udj.uBdm
   (J:=25371) (JB:=25371) (by decide:1<wY) (by decide) hT le_rfl (by decide)
@@ -302,10 +301,10 @@ theorem ugZ {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   have hs:=ones_count f;clear * - hs part;omega
  rw[Fintype.card_sum,Fintype.card_fin,Fintype.card_fin] at ec
  have exc:E.card≤2097152*(42*q):=ec.trans (Nat.mul_le_mul rcard height)
- have upper: ∀ j a,((Q.coeff j).coeff a).natDegree≤189113053*q:=fun j a=>
+ have upper: ∀ j a,((Q.coeff j).coeff a).natDegree≤188258956*q:=fun j a=>
   ugt hq height (sc j a)
- have hcharge: 7296*(extra f).card+320*hE.natDegree≤450000000 ∧ (three f).card≤93013:=⟨mix73,n3⟩
- have qw:ubm Q wY≤46069351048:=ufw hi hcharge wt
+ have hcharge: 7296*(extra f).card+320*hE.natDegree≤450000000 ∧ (three f).card≤94168:=⟨mix73,n3⟩
+ have qw:ubm Q wY≤46074470928:=ufw hi hcharge wt
  have forced (z:K) (hz:z∈S):three f ⊆ Az z:=by
   obtain ⟨dz⟩:=native z hz;intro i hi';rw[← dz.fitSet];apply dz.forcedFits i;rw[dz.orders];exact three_mem f hi'
  have roots: ∀ z∈S \ E,BCHKSSubstitutionVanish.triEval Q z (P z)=0:=by
@@ -321,12 +320,12 @@ theorem ugZ {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
  have deficit (z:K) (hz:z∈S \ E):
    (ubm Q wY:ℤ) -
     (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
-    2*(8514:ℤ)*((Az z).card-(A:ℤ))≤800336000:=by
+    2*(8514:ℤ)*((Az z).card-(A:ℤ))≤803817600:=by
   have hzS:=(Finset.mem_sdiff.mp hz).1
   exact ufv kcap (forced z hzS) mix73 wt ordQ (gap z hzS)
  let cost:=5936200000000000000*q
  have ticket:SliceTicket u₀ u₁ q (S \ E) P Az cost:=
-  SliceTicket.lineOrder Q 8514 42779 (189113053*q) 46069351048 800336000
+  SliceTicket.lineOrder Q 8514 42779 (188258956*q) 46074470928 803817600
    (priceWitness q) (priced q hq) proper qcap upper qw roots deficit
  refine ⟨E,1,fun _=> S \ E,fun _=> cost,fun _=> Finset.sdiff_subset, ?_,fun _=> ticket, ?_⟩
  ·intro z hz
@@ -338,20 +337,20 @@ theorem ugZ {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
 
 theorem ugZ75 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   (f:Model u₀ u₁ q) (window:ResidualWindow f)
-  (kcap: ∀ i,f.k i≤3) (hi:f.WF≤5665389) (n3:(three f).card≤93013)
+  (kcap: ∀ i,f.k i≤3) (hi:f.WF≤5667430) (n3:(three f).card≤94168)
   (d:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) d)
   (S:Finset K) (P:K→K[X]) (Az:K→Finset I)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<80501)
+  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<81301)
   (hexc:(extra f).card≤51000)
   (hE:K[X][X]) (gate:uiU.Gate f.F hE (mixed q f.F))
-  (deg:hE.natDegree≤422515) (mix73:7296*(extra f).card+600*hE.natDegree≤450000000) (safe:∀z∈S,uiU.Clear BinaryIRSProfile.domain f.F hE z)
+  (deg:hE.natDegree≤424556) (mix73:7296*(extra f).card+600*hE.natDegree≤450000000) (safe:∀z∈S,uiU.Clear BinaryIRSProfile.domain f.F hE z)
   (pass:udx75 q ((f.WF:ℤ)-5242874) (count f.k 0) (count f.k 1) (count f.k 3) (exceptionalCount f) d.natDegree (udc f).card (ones f).card (uo7 f).card hE.natDegree):
   FamilyPayment u₀ u₁ q S P Az (5936200000000000000*q+2097152*(42*q)):=by
  classical
  let H:=mixed q f.F
  let h:=seedDegree d
- let T:=188930269*q
+ let T:=188076172*q
  have height:H≤42*q:=window.height
  have hT:H≤T:=hT_aux hq height
  have hseed:h+5*q≤H:=
@@ -359,7 +358,7 @@ theorem ugZ75 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
  have hlo:5*q≤H:=Nat.le_trans (Nat.le_add_left _ _) hseed
  obtain ⟨part,h3⟩:=ugn f kcap
  have oldW:(weight f:ℤ)=affineWeight (count f.k 0) (count f.k 1) (count f.k 3) (exceptionalCount f) ((udc f).card+(ones f).card):=by
-  unfold weight;have hA:A=1476900:=rfl
+  unfold weight;have hA:A=1476820:=rfl
   rw[hA,h3,extra_card,←Nat.cast_add];exact uf1 (regular f).card _ _ _ _ _ part
  let W:=weight f+600*hE.natDegree
  have hW_eq:(W:ℤ)=affineWeight (count f.k 0) (count f.k 1) (count f.k 3) (exceptionalCount f)
@@ -505,14 +504,13 @@ theorem ugZ75 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
  have cd:=(ue6 f.F q wY f.slope f.invariant (f.degree 0) f.quartic d red).1
  have rcap:(regular f).card+(ones f).card≤2097152:=by
   have hs:=ones_count f;clear * - hs part;omega
- have lm:W+(25371-4)*422515<2*19150000000:=by
+ have lm:W+(25371-4)*424556<2*19150000000:=by
   unfold W weight
-  have hA:A=1476900:=rfl
-  rw[hA]
-  exact cap600 ((Nat.le_add_right _ _).trans rcap) n3 mix73
+  have hA:A=1476820:=rfl
+  rw[hA];exact cap600 (by rw[h3];clear * - part;omega) n3 mix73
  have ln:T+(25371-4)*H<189995683*q+1:=by
   unfold T;clear * - height;omega
- have hwcap:wdeg wY f.F≤422515+5*wY:=by
+ have hwcap:wdeg wY f.F≤424556+5*wY:=by
   rw[f.fw];exact hi.trans (by decide)
  obtain ⟨Q,E,proper,qcap,ec,sc,wt₀,ordQ,capQ⟩:=udj.uBdm
   (J:=25371) (JB:=25371) (by decide:1<wY) (by decide) hT le_rfl (by decide)
@@ -534,10 +532,10 @@ theorem ugZ75 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   have hs:=ones_count f;clear * - hs part;omega
  rw[Fintype.card_sum,Fintype.card_fin,Fintype.card_fin] at ec
  have exc:E.card≤2097152*(42*q):=ec.trans (Nat.mul_le_mul rcard height)
- have upper: ∀ j a,((Q.coeff j).coeff a).natDegree≤189113053*q:=fun j a=>
+ have upper: ∀ j a,((Q.coeff j).coeff a).natDegree≤188258956*q:=fun j a=>
   ugt hq height (sc j a)
- have hcharge: 7296*(extra f).card+600*hE.natDegree≤450000000 ∧ (three f).card≤93013:=⟨mix73,n3⟩
- have qw:ubm Q wY≤46069351048:=ufw hi hcharge wt
+ have hcharge: 7296*(extra f).card+600*hE.natDegree≤450000000 ∧ (three f).card≤94168:=⟨mix73,n3⟩
+ have qw:ubm Q wY≤46074470928:=ufw hi hcharge wt
  have forced (z:K) (hz:z∈S):three f ⊆ Az z:=by
   obtain ⟨dz⟩:=native z hz;intro i hi';rw[← dz.fitSet];apply dz.forcedFits i;rw[dz.orders];exact three_mem f hi'
  have roots: ∀ z∈S \ E,BCHKSSubstitutionVanish.triEval Q z (P z)=0:=by
@@ -553,12 +551,12 @@ theorem ugZ75 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
  have deficit (z:K) (hz:z∈S \ E):
    (ubm Q wY:ℤ) -
     (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
-    2*(8514:ℤ)*((Az z).card-(A:ℤ))≤800336000:=by
+    2*(8514:ℤ)*((Az z).card-(A:ℤ))≤803817600:=by
   have hzS:=(Finset.mem_sdiff.mp hz).1
   exact ufv kcap (forced z hzS) mix73 wt ordQ (gap z hzS)
  let cost:=5936200000000000000*q
  have ticket:SliceTicket u₀ u₁ q (S \ E) P Az cost:=
-  SliceTicket.lineOrder Q 8514 42779 (189113053*q) 46069351048 800336000
+  SliceTicket.lineOrder Q 8514 42779 (188258956*q) 46074470928 803817600
    (priceWitness q) (priced q hq) proper qcap upper qw roots deficit
  refine ⟨E,1,fun _=> S \ E,fun _=> cost,fun _=> Finset.sdiff_subset, ?_,fun _=> ticket, ?_⟩
  ·intro z hz
