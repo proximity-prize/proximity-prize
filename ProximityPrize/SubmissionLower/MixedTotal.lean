@@ -401,7 +401,8 @@ theorem gridSumNat6_div_eq {f : ℕ → ℤ} {fN : ℕ → ℕ} {i j A0 Aneg B d
            Nat.mul (fN t) (Nat.sub (Nat.add A0 (Nat.mul B t)) Aneg)) n
        Nat.add (Nat.add (Nat.add (Nat.add (Nat.add (g 0) (g 1)) (g 2)) (g 3)) (g 4)) (g 5))
       (Nat.mul 240 d) := by
-  dsimp only [gridSum, iSum]
+  rw [gridSum, quadratureFast_eq]
+  dsimp only [iSum]
   rw [quad6_step_eq (by decide : 0 < 6) hser hf hlin,
       quad6_step_eq (by decide : 1 < 6) hser hf hlin,
       quad6_step_eq (by decide : 2 < 6) hser hf hlin,
@@ -881,7 +882,8 @@ private theorem gridSum2D2_div_eq {b a w z p : ℕ} (ha : WindowFit a w z p)
   unfold RowPlan.leaf
   have hst : (planD b a w z p 2 cuts).stride = 2 := by simp [planD]
   rw [hst]
-  dsimp only [gridSum, iSum]
+  rw [gridSum, quadratureFast_eq]
+  dsimp only [iSum]
   rw [hstep 0 (by decide), hstep 1 (by decide), zero_add]
   unfold gridSum2D2
   dsimp only [many, rp_add, rp_mul, rp_sub, rp_div, rp_mod]

@@ -1,9 +1,9 @@
--- Scalar list estimates adapted from the Koala 71.00, 71.01 and 71.08 proofs.
 import Mathlib.RingTheory.MvPolynomial.Localization
 import Mathlib.RingTheory.Localization.Ideal
 import ProximityPrize.SubmissionLower.Scalar022
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
+-- Scalar list estimates adapted from the Koala 71.00, 71.01 and 71.08 proofs.
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
@@ -201,8 +201,8 @@ def long_lift (L : Type) [Field L] [Algebra E L] {σ : ℚ} (h : Scalar7109.Laye
   lower := h.lower.trans (Nat.cast_le.mpr (sum_le_sum fun j hj =>
     lift_rank L (h.proper j (mem_range.mp hj))))
 
-theorem setup_lift (L : Type) [Field L] [Algebra E L] [IsGalois E L] (g : Setup f y) :
-    Nonempty (Setup f (extended L y)) := by
+theorem setup_lift (L : Type) [Field L] [Algebra E L] [IsGalois E L] (g : Scalar7109.Layers.Setup f y) :
+    Nonempty (Scalar7109.Layers.Setup f (extended L y)) := by
   obtain ⟨D,hD⟩ := extend_jets L g.jets
   exact ⟨g.basis,g.rate,g.rates,_,_,D,hD,long_lift L g.supply⟩
 
@@ -361,17 +361,17 @@ theorem accessible (hp : Prime P) (hd : pderiv 3 P ≠ 0) :
   rw [he]
   exact hx
 
-theorem full (h : Full f y H b u T) (hp : TypeCap P n m) (hd : P ∣ ρ H)
+theorem full (h : Scalar7109.Layers.Full f y H b u T) (hp : TypeCap P n m) (hd : P ∣ ρ H)
     (hl : 2*n ≤ b) :
-    Full f (extended L y) P n m T := by
+    Scalar7109.Layers.Full f (extended L y) P n m T := by
   have h₀ := h.small
   exact ⟨⟨hp,h.inside,h.nonempty,fun x hx => through h.prime hp.prime hd (h.vanishes x hx)⟩,
     active h.prime hp.prime hd h.derivative,by omega⟩
 
-theorem two_cost (h : Full f y H b u T) (g : Setup f y)
+theorem two_cost (h : Scalar7109.Layers.Full f y H b u T) (g : Scalar7109.Layers.Setup f y)
     (hp : TypeCap P n m) (hd : P ∣ ρ H)
     (hl : 2*n ≤ b) (hq : TypeCap Q n m) (hq' : Q ∣ ρ H) (he : ¬P ∣ Q) :
-    (T.card:ℚ) ≤ discard n m := by
+    (T.card:ℚ) ≤ Scalar7109.Layers.discard n m := by
   obtain ⟨g'⟩ := setup_lift L g
   exact (full h hp hd hl).intersection g' (flat_mem.mpr ⟨hq.degree.le,hq.index.le⟩) he
     (fun z hz => through h.prime hq.prime hq' (h.vanishes z hz))
@@ -415,19 +415,21 @@ variable {W : Trial}
 
 def price (W : Trial) (u : ℕ) := W.c*u*100000000000
 def limit (W : Trial) (u : ℕ) := W.limits[u-3]?.getD 0
-def width (W : Trial) := 92-W.r
+def width (W : Trial) (_u : ℕ) (_hit : Bool) := 97-W.r
+def spanV (_W : Trial) (u : ℕ) (hit : Bool) :=
+  if hit then 2*(u-2)+1 else 2*u-1
 
 def Conditions (W : Trial) (b u : ℕ) :=
-  3 ≤ u ∧ u ≤ 3*b ∧ b+W.r ≤ 92 ∧ u+W.t ≤ 39
+  3 ≤ u ∧ u ≤ 3*b ∧ b+W.r ≤ 97 ∧ u+W.t ≤ 39
 
 structure Checked (W : Trial) : Prop where
   rate : 0 < W.c
   project : ∀ u : ℕ,0 < u → u+W.t ≤ 39 →
-    2*u-1 < 2*(W.width-1) ∧
-    projectedCost W.width u (↑(2*(W.width-1):ℕ)) (↑(2*u-1:ℕ)) < W.price u
+    ∀ hit : Bool, W.spanV u hit < 2*(W.width u hit-1) ∧
+    Scalar7109.Census.projectedCost (W.width u hit) u (↑(2*(W.width u hit-1):ℕ)) (W.spanV u hit) hit < W.price u
   localPrice : ∀ b u, W.Conditions b u → W.limit u < b →
     Afford b u W.r W.t W.z (W.price u)
-  foreign : ∀ b u,3 ≤ u → u ≤ 3*b → 2*b+W.r ≤ 92 → 2*u+W.t ≤ 39 →
+  foreign : ∀ b u,3 ≤ u → u ≤ 3*b → 2*b+W.r ≤ 97 → 2*u+W.t ≤ 39 →
     discard b u < W.price (2*u) ∨ Plain b u W.r W.t W.z (W.price (2*u))
 
 theorem price_mono (W : Trial) (hu : u ≤ v) : W.price u ≤ W.price v :=
@@ -445,13 +447,25 @@ theorem Checked.positive (h : Checked W) (hu : 0 < u) : 0 < W.price u := by
 theorem Checked.full (h : Checked W) (g : Concrete k f y)
     (hF : PolyBox k m H) (hm : m ≤ 1100000000)
     (hh : Incidence f y H b u T) (hu : 0 < u)
-    (hb : b+W.r ≤ 92) (hw : u+W.t ≤ 39) (hx : W.price u ≤ T.card) :
+    (hb : b+W.r ≤ 97) (hw : u+W.t ≤ 39) (hx : W.price u ≤ T.card)
+    :
     Full f y H b u T := by
   refine ⟨hh,?_,by omega⟩
   by_contra hn
-  obtain ⟨h₁,h₂⟩ := h.project u hu hw
-  exact h₂.not_ge ((Nat.cast_le.mpr hx).trans (hh.projected g hF hm hu hn
-    (show b ≤ W.width by unfold width;omega) (by unfold width;omega) h₁))
+  let hit := decide ((2 : Coord) ∈ H.vars)
+  have hb' : b ≤ W.width u hit := by unfold width; omega
+  have hmiss : hit=false → 2 ∉ H.vars := fun e => of_decide_eq_false e
+  obtain ⟨h₁,h₂⟩ := h.project u hu hw hit
+  refine h₂.not_ge ((Nat.cast_le.mpr hx).trans (hh.projected (hit:=hit) g hF hm hu hn hmiss
+    hb' (by unfold width;omega) h₁ ?_))
+  intro i _ ha hi
+  unfold spanV
+  split
+  · rename_i e
+    have hl := ha 2 (of_decide_eq_true e)
+    have h2 : 2 ≤ i.val := hl
+    omega
+  omega
 
 end Trial
 end Scalar7109.Layers
@@ -489,29 +503,30 @@ local notation "ρ" => MvPolynomial.map (σ:=Coord) (algebraMap E L)
 theorem descent (h : W.Checked) (g : Setup f y) (hh : Full f y H b u T)
     (hp : Prior D f.labels y 148213 63000 W.r W.t W.z)
     (hd : ∀ x ∈ T,eval (y x) D ≠ 0)
-    (hb : b+W.r ≤ 92) (hw : u+W.t ≤ 39) (hx : W.price u ≤ T.card) :
+    (hb : b+W.r ≤ 97) (hw : u+W.t ≤ 39) (hx : W.price u ≤ T.card) :
     Prime (ρ H) := by
   by_contra hn
-  obtain ⟨P,hP,hp'⟩ := first_factor (L:=L) hh.toTypeCap
+  obtain ⟨P,hP,hp'⟩ := Scalar7109.Factors.first_factor (L:=L) hh.toTypeCap
   have ht : TypeCap P P.totalDegree (idx P) := ⟨hP,rfl,rfl⟩
-  obtain ⟨hb',hu',Q,hQ,hq,hq'⟩ := paired hh.toTypeCap ht hp' hn
+  obtain ⟨hb',hu',Q,hQ,hq,hq'⟩ := Scalar7109.Factors.paired hh.toTypeCap ht hp' hn
   have hg := Factors.full hh ht hp' hb'
   have hx' := (W.price_mono hu').trans hx
   rcases h.foreign _ _ hg.low ht.index_le (by omega) (by omega) with he|he
-  · exact he.not_ge ((Nat.cast_le.mpr hx').trans (two_cost hh g ht hp' hb' hQ hq hq'))
-  obtain ⟨g'⟩ := setup_lift L g
-  have hd' (x) (h₀ : x ∈ T) : eval (extended L y x) (ρ D) ≠ 0 := by
-    rw [extended,eval_base]
+  · exact he.not_ge ((Nat.cast_le.mpr hx').trans (Scalar7109.Factors.two_cost hh g ht hp' hb' hQ hq hq'))
+  obtain ⟨g'⟩ := Scalar7109.Factors.setup_lift L g
+  have hd' (x) (h₀ : x ∈ T) : eval (Scalar7109.Factors.extended L y x) (ρ D) ≠ 0 := by
+    rw [Scalar7109.Factors.extended,eval_base]
     exact (map_ne_zero_iff _ (algebraMap E L).injective).mpr (hd x h₀)
-  exact hx'.not_gt (hg.plain g' (lift_prior hp) hd'
-    (accessible hP hg.derivative) (h.positive (by have := hg.low;omega)) he)
+  exact hx'.not_gt (hg.plain g' (Scalar7109.Factors.lift_prior hp) hd'
+    (Scalar7109.Factors.accessible hP hg.derivative) (h.positive (by have := hg.low;omega)) he)
 
 theorem focus (h : W.Checked) (g : Concrete k f y) (hh : Incidence f y H b u T)
     (hp : Prior D f.labels y 148213 63000 W.r W.t W.z)
     (hd : ∀ x ∈ T,eval (y x) D ≠ 0)
-    (hu : 0 < u) (hb : b+W.r ≤ 92) (hw : u+W.t ≤ 39)
+    (hu : 0 < u) (hb : b+W.r ≤ 97) (hw : u+W.t ≤ 39)
     (hF : PolyBox k m H) (hm : m ≤ 1100000000)
-    (hx : W.price u ≤ T.card) :
+    (hx : W.price u ≤ T.card)
+    :
     Full f y H b u T ∧ Accessible (Ideal.span {H}) ∧ b ≤ W.limit u := by
   have hf := h.full g hF hm hh hu hb hw hx
   let L := SeparableClosure E

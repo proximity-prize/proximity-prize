@@ -426,7 +426,7 @@ theorem Heavy.impose (h : Heavy B P T u s v l c r) (hs : Speeds B l s v)
 theorem Heavy.scalar_tangent [CharP E p] [Infinite E]
     (h : Heavy B P T u s v l c r) (hs : Speeds B l s v) (hc : Controlled B D T u s v)
     (hp : 18700 < p) (hr : 49584 ≤ r)
-    (hH : H ∈ P) (hH' : pderiv 3 H ∉ P) (hb : H.totalDegree ≤ 247)
+    (hH : H ∈ P) (hH' : pderiv 3 H ∉ P) (hb : H.totalDegree ≤ 251)
     (hD : D H ∈ Ideal.span {H})
     (haux : ∀ Q ∈ P, Prime Q → Q ∣ H → pderiv 3 Q ∉ P →
       ∃ F, F ∉ Ideal.span {Q} ∧ F.totalDegree ≤ 7652 ∧ ∀ z ∈ T, eval (u z) F = 0) :
@@ -436,15 +436,15 @@ theorem Heavy.scalar_tangent [CharP E p] [Infinite E]
   obtain ⟨Q,hq,hq',hd,hq₁,hq₂⟩ := regular_factor h.prime hH hH' ht
   have h₀ : H ≠ 0 := by rintro rfl; exact hH' (by simp)
   have hb' := (totalDegree_le_of_dvd_of_isDomain hd h₀).trans hb
-  by_cases he : affineDegree P ≤ 106
+  by_cases he : affineDegree P ≤ 107
   · apply Tangent.low h.prime h.dim_eq hq' hq hq₁ hq₂ hp (by omega)
     intro F hf hf'
-    have hl : F.totalDegree ≤ 106 := by exact_mod_cast hf'.trans he
+    have hl : F.totalDegree ≤ 107 := by exact_mod_cast hf'.trans he
     exact h.impose hs hc (fun z hz => by rw [←aeval_eq_eval]; exact h.sites z hz F hf) (by omega)
   obtain ⟨F,hf,hf',hfv⟩ := haux Q hq hq' hd hq₁
   have t := h.impose hs hc hfv (n:=18700) (by omega)
   apply Tangent.test h.prime h.dim_eq hq' hf hq₂ t hp
-  have h₁ : (Q.totalDegree:ℚ) ≤ 247 := by exact_mod_cast hb'
+  have h₁ : (Q.totalDegree:ℚ) ≤ 251 := by exact_mod_cast hb'
   have h₂ : (F.totalDegree:ℚ) ≤ 7652 := by exact_mod_cast hf'
   have h₃ := mul_le_mul h₁ h₂ (by positivity) (by positivity)
   norm_num
@@ -693,8 +693,8 @@ theorem Heavy.implies_tangent [CharP E p] [Infinite E]
     (hQ : Law Q 3 b w) (hb : 2*(b-1) ≤ s) (hw : 2*(w-3)+1 ≤ v)
     (hx : ∀ z ∈ T, Aligned d (j z) 3)
     (ha : ∀ z ∈ T, eval (j z) (pderiv 3 Q) ≠ 0)
-    (hH : Q ∈ P) (hH' : pderiv 3 Q ∉ P) (bmax : b ≤ 247)
-    (hR : R ∈ P) (hR' : Prime R) (hR'' : R.totalDegree ≤ 247)
+    (hH : Q ∈ P) (hH' : pderiv 3 Q ∉ P) (bmax : b ≤ 251)
+    (hR : R ∈ P) (hR' : Prime R) (hR'' : R.totalDegree ≤ 251)
     (haux : ∃ F, F ∉ Ideal.span {R} ∧ F.totalDegree ≤ 7652 ∧
       ∀ z ∈ T, eval (j z) F = 0) :
     Tangent ((scalarMotion d Q).differential d) P := by
@@ -755,7 +755,7 @@ theorem Motion.Small.check {W : Coord → ℕ} (h : M.Small W s) (d : Derivation
 
 theorem JetData.check (h : JetData f ι u d j T i n)
     (hm : ∀ z ∈ T, M.Regular d (j z)) (h₀ : M.value = 0)
-    (basis : f.Basis) {y δ : ℕ} (hδ : 18768=δ) (hy : δ ≤ y) (hn : 2*y ≤ n) :
+    (basis : f.Basis) {y δ : ℕ} (hδ : 18788=δ) (hy : δ ≤ y) (hn : 2*y ≤ n) :
     ∀ z ∈ T, M.check d basis ι u n y ∈ thick (j z) (y-δ) := by
   intro z hz
   have hc : ∀ a ∈ T, j a M.value = (translate ι u (f.g a)).coeff 0 :=
@@ -774,8 +774,8 @@ theorem Heavy.singular (h : Heavy B P T j s v l c r.surface)
   have hfee : Tariff B s v (M.check d basis ι u n r.x) (r.wt basis.d) :=
     ⟨hs.check _ _ _ _ h' hn,hv.check _ _ _ _ h' hn⟩
   have ht := hr.charges.1
-  have hw : 18768 < r.x := by omega
-  generalize hδ : (18768:ℕ) = δ at hw ht
+  have hw : 18788 < r.x := by omega
+  generalize hδ : (18788:ℕ) = δ at hw ht
   exact h.contains hfee (t:=r.x-δ) (by omega)
     (ht.le.trans_eq (mul_comm _ _)) (hJ.check hm h₀ basis hδ hw.le hn)
 
@@ -790,8 +790,8 @@ theorem Heavy.singular_graph (h : Heavy B P T j s v l c r.graph)
   have hfee : Tariff B s v (M.check d basis ι u n r.x) (r.wt basis.d) :=
     ⟨hs.check _ _ _ _ h' hn,hv.check _ _ _ _ h' hn⟩
   have ht := hr.charges.2.1
-  have hw : 18768 < r.x := by omega
-  generalize hδ : (18768:ℕ) = δ at hw ht
+  have hw : 18788 < r.x := by omega
+  generalize hδ : (18788:ℕ) = δ at hw ht
   exact h.still hfee (t:=r.x-δ) (by omega)
     (by rw [mul_comm _ r.graph];omega)
     (hJ.check hm h₀ basis hδ hw.le hn)
@@ -841,8 +841,8 @@ theorem JetData.toInvariant [CharP E p] [Infinite E]
     (hr : r.Valid basis.d) (hn : 2*r.x ≤ n) (hp : 18700 < p)
     (hQ : Law Q 3 b w) (hb : 2*(b-1) ≤ s) (hw : 2*(w-3)+1 ≤ v)
     (ha : ∀ z ∈ T, eval (j z) (pderiv 3 Q) ≠ 0)
-    (hH : Q ∈ P) (hH' : pderiv 3 Q ∉ P) (bmax : b ≤ 247)
-    (hR : R ∈ P) (hR' : Prime R) (hR'' : R.totalDegree ≤ 247)
+    (hH : Q ∈ P) (hH' : pderiv 3 Q ∉ P) (bmax : b ≤ 251)
+    (hR : R ∈ P) (hR' : Prime R) (hR'' : R.totalDegree ≤ 251)
     (haux : ∃ F, F ∉ Ideal.span {R} ∧ F.totalDegree ≤ 7652 ∧
       ∀ z ∈ T, eval (j z) F = 0)
     (ht : Heavy B P T j s v l ((r.c+1:ℚ)/l) r.surface) :
@@ -879,16 +879,16 @@ variable {E : Type} [Field E] {d : Derivation ℤ E E}
 
 theorem Rate.Valid.scalar_end {m : ℕ} (h : r.Valid m) :
     ((r.c+1:ℚ)/l)*(r.surface/l) + ((r.c+1:ℚ)/l)*(1/l) ≤
-      7685000000/(l:ℚ)^2 := by
+      7695000000/(l:ℚ)^2 := by
   rw [div_mul_div_comm,div_mul_div_comm,←add_div,pow_two]
   apply div_le_div_of_nonneg_right _ (by positivity)
   have hh := h.charges.2.2.1
   have hk := h.tight
-  have ht : (r.c+1)*r.surface + (r.c+1)*1 ≤ 7685000000 := by omega
+  have ht : (r.c+1)*r.surface + (r.c+1)*1 ≤ 7695000000 := by omega
   exact_mod_cast ht
 
 theorem Rate.Valid.scalar_direct {m : ℕ} (h : r.Valid m) :
-    ((r.c+1:ℚ)/l)*(r.surface/l) ≤ 7685000000/(l:ℚ)^2 :=
+    ((r.c+1:ℚ)/l)*(r.surface/l) ≤ 7695000000/(l:ℚ)^2 :=
   by
     have hk : 0 ≤ ((r.c+1:ℚ)/l)*(1/l) := by positivity
     exact (le_add_of_nonneg_right hk).trans h.scalar_end
@@ -922,11 +922,11 @@ theorem JetData.strong [CharP E p] [Infinite E]
     (hr : r.Valid basis.d) (hn : 2*r.x ≤ n) (hn' : 2*r.beta ≤ n)
     (hl : l ≤ r.c) (hp : 18700 < p)
     (hQ : Law Q 3 b w) (hb : 2*(b-1) ≤ s) (hw : 2*(w-3)+1 ≤ v)
-    (hi : 3 ∈ Q.vars) (bmax : b ≤ 247) (hq : Prime Q)
+    (hi : 3 ∈ Q.vars) (bmax : b ≤ 251) (hq : Prime Q)
     (haux : ∃ F, F ∉ Ideal.span {Q} ∧ F.totalDegree ≤ 7652 ∧ ∀ z ∈ T, eval (j z) F = 0)
     (hex : ∀ P, Q ∈ P → ∀ S ⊆ T, ∀ F, Derived d Q F →
       Invariant P S basis ι u d j n r B l s v F → False) :
-    RateCap (B.chart E) (Ideal.span {Q}) T j (fun _ => 1) 2 (7685000000/(l:ℚ)^2) := by
+    RateCap (B.chart E) (Ideal.span {Q}) T j (fun _ => 1) 2 (7695000000/(l:ℚ)^2) := by
   intro P hP hprime hdim
   let U := incident P T j
   let C := (r.c+1:ℚ)/l

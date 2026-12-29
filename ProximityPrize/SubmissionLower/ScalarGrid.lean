@@ -507,7 +507,7 @@ variable [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
 structure Source (ρ : K →+* k) (fam : Family) (R : Form k) (E : Type)
     [Field E] [Algebra (Polynomial k) E] : Prop where
   seed : Seed fam (fieldJet E ρ fam) R
-  fits : accepts (grid ρ) (word ρ fam) 68 R
+  fits : accepts (grid ρ) (word ρ fam) 72 R
   table : Nonempty (Concrete k fam (fieldJet E ρ fam))
 
 end Scalar7109.Contact
@@ -596,13 +596,13 @@ variable {ι : Type} {pin msg : ι → k}
 
 variable [CharP k 2130706433]
 
-theorem remove_tall (hH : Atom R H) (hh : (H.totalDegree+Raw.index H)*178344 ≤ altitude d H)
-    (hf : F ≠ 0) (ha : altitude d F < m*178344) (hp : accepts pin msg m F)
+theorem remove_tall (hH : Atom R H) (hh : (H.totalDegree+Raw.index H)*178324 ≤ altitude d H)
+    (hf : F ≠ 0) (ha : altitude d F < m*178324) (hp : accepts pin msg m F)
     (hb : F ∈ box k a w w) :
-    ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178344 ∧ accepts pin msg n G := by
+    ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178324 ∧ accepts pin msg n G := by
   suffices ∀ q,∀ F ∈ box k a w w,F.totalDegree < q → F ≠ 0 →
-      ∀ m,altitude d F < m*178344 → accepts pin msg m F →
-      ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178344 ∧ accepts pin msg n G from
+      ∀ m,altitude d F < m*178324 → accepts pin msg m F →
+      ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178324 ∧ accepts pin msg n G from
     this (F.totalDegree+1) F hb (Nat.lt_succ_self _) hf m ha hp
   intro q
   induction q with
@@ -665,7 +665,7 @@ def Fits (fam : Family) (d : ℕ) :=
   ∀ z ∈ fam.labels,(fam.g z).natDegree ≤ d
 
 theorem chosen (ρ : K →+* k) (fam : Family) (hz : z ∈ fam.labels) :
-    ∃ s : Finset I,s.card=178344 ∧
+    ∃ s : Finset I,s.card=178324 ∧
       ∀ i ∈ s,((fam.g z).map ρ).eval (grid ρ i) = word ρ fam i := by
   obtain ⟨s,hs,hc⟩ := fam.choose_hits hz
   refine ⟨s,hc,fun i hi => ?_⟩
@@ -673,10 +673,10 @@ theorem chosen (ρ : K →+* k) (fam : Family) (hz : z ∈ fam.labels) :
   rfl
 
 theorem tall_cost (h : Rich fam jets R H n) (g : Source ρ fam R E)
-    (hh : (H.totalDegree+Raw.index H)*178344 ≤ altitude d H)
+    (hh : (H.totalDegree+Raw.index H)*178324 ≤ altitude d H)
     (hd : d ≤ 131071) (ht : Fits fam d) :
     (n:ℚ) < Layers.slice H.totalDegree (Raw.index H)
-      (92+H.totalDegree) (39+Raw.index H) := by
+      (97+H.totalDegree) (39+Raw.index H) := by
   obtain ⟨G,hb,hn,t,hg,ha⟩ := remove_tall h.toAtom hh g.seed.ne
     ((altitude_mono hd R).trans_lt g.seed.height) g.fits
     (full_box.mpr ⟨g.seed.degree,g.seed.order⟩)
@@ -745,14 +745,14 @@ local notation "jets" => fieldJet E ρ fam
 open Tests
 
 structure GridCertificate (d b u n : ℕ) : Prop where
-  tall : Below b u (92+b) (39+u) n
-  supply : ∀ L : ℕ,d*b ≤ L → L ≤ (b+u)*178344 →
+  tall : Below b u (97+b) (39+u) n
+  supply : ∀ L : ℕ,d*b ≤ L → L ≤ (b+u)*178324 →
     ∃ a w m e δ,Meter b u a w m e δ ∧ Gain d L b u a w m e δ ∧ Below b u (a+b) (w+u) n
 
 theorem grid_reject (g : Source ρ fam R E) (h : Rich fam jets R H n)
     (hh : GridCertificate d H.totalDegree (Raw.index H) n)
     (hd : d ≤ 131071) (hf : Fits fam d) : False := by
-  by_cases he : (H.totalDegree+Raw.index H)*178344 ≤ altitude d H
+  by_cases he : (H.totalDegree+Raw.index H)*178324 ≤ altitude d H
   · exact hh.tall.sound.not_ge (tall_cost h g he hd hf).le
   obtain ⟨a,w,m,e,δ,hm,hg,hc⟩ :=
     hh.supply (altitude d H) (altitude_degree d h.prime.ne_zero) (le_of_not_ge he)

@@ -217,11 +217,11 @@ theorem reserveSimple (hr : r.Valid b.d) (hb : b₀≤28) (hs : s≤54) :
   obtain ⟨extra,steps,h⟩ := reserve_fresh hr hb hs
   by_cases hh : 63000 ≤ r.surface+extra
   · exact ⟨extra,steps,h,hh⟩
-  have hc : r.c+1 ≤ 117445 := hr.bounds.2.2.2.2.1
+  have hc : r.c+1 ≤ 117532 := hr.bounds.2.2.2.2.1
   have he : r.surface + (63000-r.surface) = 63000 := by omega
   refine ⟨63000-r.surface,steps,⟨?_,?_,h.size,h.positive,h.tangent⟩,he.ge⟩
   · rw [he]
-    exact (Nat.mul_le_mul_right _ hc).trans ((by decide : 117445*63000 ≤ 87841^2).trans (Nat.pow_le_pow_left (freshRate_floor _ _) 2))
+    exact (Nat.mul_le_mul_right _ hc).trans ((by decide : 117532*63000 ≤ 87840^2).trans (Nat.pow_le_pow_left (freshRate_floor _ _) 2))
   · exact h.room.trans (Nat.mul_le_mul_left _ (by omega))
 
 theorem Heavy.simpleFresh [CharP E 2130706433]
@@ -244,9 +244,9 @@ theorem Heavy.simpleFresh [CharP E 2130706433]
   have h' : b.d ≤ r.x := by omega
   have hfee : Tariff B₀ s v₀ Q (r.wt b.d) :=
     ⟨h₁.check _ _ _ _ h' hn,h₂.check _ _ _ _ h' hn⟩
-  have hw : 18768 < r.x := by omega
+  have hw : 18788 < r.x := by omega
   have he := spec.room
-  generalize hδ : (18768:ℕ) = δ₁ at hw he
+  generalize hδ : (18788:ℕ) = δ₁ at hw he
   have hc := Motion.controlled h₁ h₂ hm
   have hQ : Still (M₀.differential d) D steps Q := h.still hfee
     (t:=r.x-δ₁) (by omega) he (hJ.check hm rfl b hδ hw.le hn)

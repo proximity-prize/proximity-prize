@@ -1,3 +1,5 @@
+import ProximityPrize.SubmissionLower.TowerReserve
+import ProximityPrize.SubmissionLower.BevelPoint
 -- ArcCounting
 import ProximityPrize.SubmissionLower.Bentcrop6_15
 set_option linter.all false
@@ -36,69 +38,40 @@ variable {fam : Family} {ρ : K →+* k} {z : K}
 structure TwoSurpluses : Prop where
   one : ∀ {K₀ I : Type} [Field K₀] [Fintype I] (pin msg : I → K₀),
     Fintype.card I = 262144 →
-      15403838474448089580 ≤ finrank K₀ (vault pin msg 5684 7619 3284 3284 132078 (5684*178344))
-  two : 3*columns 144500 22367 22367 132078 (107530*178344) +
-      3*columns 140415 17885 17885 132078 (107530*178344) +
-      3*columns 135677 12414 12414 132078 (107530*178344) +
-        262144*cost 144500 63000 63000 107530 + 41004638838293609302647400 ≤
-    columns 144500 63000 63000 132078 (107530*178344) +
-        3*columns 140415 22367 22367 132078 (107530*178344) +
-      3*columns 135677 17885 17885 132078 (107530*178344) +
-      3*columns 129667 12414 12414 132078 (107530*178344) +
-        262144*28345171074405416078
-
-theorem step_scalar {r a b n : ℕ} {s : ℚ} (he : 46266*s≤(r:ℚ))
-    (hh : a+r ≤ b) (ht : b ≤ a+46266*n) : s ≤ (n:ℚ) := by
-  apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<46266)
-  apply he.trans
-  have hx : r ≤ 46266*n := Nat.le_of_add_le_add_left (hh.trans ht)
-  exact_mod_cast hx
+      15149809123518020590 ≤ finrank K₀ (vault pin msg 5656 7619 3284 3284 132078 (5656*178324))
+  two : ∀ {K₀ I : Type} [Field K₀] [Fintype I] (pin msg : I → K₀),
+    Fintype.card I = 262144 →
+      40066869804529232197931174 ≤ finrank K₀ (vault pin msg 107381 144500 63000 63000 132078 (107381*178324))
 
 variable [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
-
-theorem long_bill (ρ : K →+* k) (fam : Family)
-    (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132078) :
-    columns 144500 63000 63000 132078 (107530*178344) +
-        3*columns 140415 22367 22367 132078 (107530*178344) +
-      3*columns 135677 17885 17885 132078 (107530*178344) +
-      3*columns 129667 12414 12414 132078 (107530*178344) +
-        262144*28345171074405416078 ≤
-      3*columns 144500 22367 22367 132078 (107530*178344) +
-      3*columns 140415 17885 17885 132078 (107530*178344) +
-      3*columns 135677 12414 12414 132078 (107530*178344) +
-        262144*cost 144500 63000 63000 107530 +
-        46266*∑ j ∈ range 144500,finrank E (tier E ρ fam 107530 144500 63000 j) := by
-  have h := UpperCut.corner_bound (grid ρ) (word ρ fam) 132078 (107530*178344)
-  rw [IRSProfile.card_index] at h
-  refine h.trans (Nat.add_le_add_left ?_ _)
-  apply tally (fun n => finrank k (vault (grid ρ) (word ρ fam) 107530 144500 63000 63000 132078 n))
-    (fun j => finrank E (tier E ρ fam 107530 144500 63000 j)) (107530*178344) 46266 144500
-  · rw [vault_zero,finrank_bot]
-  · exact fun j i hi => strata_step hi
-  obtain ⟨z,hz,_⟩ := fam.pair
-  rw [(tier_stage ρ fam hdeg 107530 144500 63000 144500).small (Nat.lt_succ_self _) ⟨z,hz⟩,finrank_bot]
 
 def long_supply (h : TwoSurpluses) (ρ : K →+* k) (fam : Family)
     (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132078) :
     Supply fam.labels (fieldJet E ρ fam) 144500 63000 144500 (fun _ _ => True) longSum where
-  spaces := tier E ρ fam 107530 144500 63000
-  proper := fun j _ => tier_stage ρ fam hdeg 107530 144500 63000 j
+  spaces := tier E ρ fam 107381 144500 63000
+  proper := fun j _ => tier_stage ρ fam hdeg 107381 144500 63000 j
   rows := fun _ _ _ _ => Submodule.subset_span trivial
-  lower := step_scalar (by unfold longSum;norm_num) h.two (long_bill ρ fam hdeg)
+  lower := by
+    have hr := (h.two (grid ρ) (word ρ fam) IRSProfile.card_index).trans
+      (tier_bill (E:=E) ρ fam hdeg 107381 144500 63000)
+    apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<46246)
+    unfold longSum
+    rw [mul_div_cancel₀ _ (by decide : (46246:ℚ) ≠ 0)]
+    exact_mod_cast hr
 
 def short_supply (h : TwoSurpluses) (ρ : K →+* k) (fam : Family)
     (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132078) :
     Supply fam.labels (fieldJet E ρ fam) 7619 3284 7619
       (brief k fam.labels (fieldJet E ρ fam) 7619) shortSum where
-  spaces := tier E ρ fam 5684 7619 3284
-  proper := fun j _ => tier_stage ρ fam hdeg 5684 7619 3284 j
+  spaces := tier E ρ fam 5656 7619 3284
+  proper := fun j _ => tier_stage ρ fam hdeg 5656 7619 3284 j
   rows := fun j _ => tier_short ρ fam hdeg j
   lower := by
     have hr := (h.one (grid ρ) (word ρ fam) IRSProfile.card_index).trans
-      (tier_bill (E:=E) ρ fam hdeg 5684 7619 3284)
-    apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<46266)
+      (tier_bill (E:=E) ρ fam hdeg 5656 7619 3284)
+    apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<46246)
     unfold shortSum
-    rw [mul_div_cancel₀ _ (by decide : (46266:ℚ) ≠ 0)]
+    rw [mul_div_cancel₀ _ (by decide : (46246:ℚ) ≠ 0)]
     exact_mod_cast hr
 
 theorem realized (h : TwoSurpluses) (ρ : K →+* k) (fam : Family)

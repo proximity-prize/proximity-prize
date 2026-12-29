@@ -371,11 +371,13 @@ def Book.certified (b : Book) (C : Catalog) (n d : ℕ) (idx : ℕ → ℕ) : Bo
     decide (idx i < C.size) && rowValid (C.item (idx i)) (b.row i) n d)
 /-- At degree six on both axes, the usual width argument still gives a
 payment. On the wider phase this payment extends through weighted degree 22. -/
-def edgeRow : Ticket := ⟨6,6,1,1,1,1,25100000000⟩
-def guardRow (wide : Bool) : Ticket := ⟨if wide then 21 else 17,1,1,1,1,1,25100000000⟩
+def smallEdgeRow : Ticket := ⟨6,6,1,1,1,1,25100000000⟩
+def smallGuardRow (wide : Bool) : Ticket := ⟨if wide then 21 else 17,1,1,1,1,1,25100000000⟩
+def edgeRow : Ticket := ⟨6,6,1,1,1,1,26500000000⟩
+def guardRow (wide : Bool) : Ticket := ⟨if wide then 21 else 17,1,1,1,1,1,26500000000⟩
 def Outside (C : Catalog) (n d j e : ℕ) : Bool :=
-  decide (j < C.size) && rowValid (C.item j) (guardRow (C.item e).wide) n d && decide ((C.item j).z = 0) &&
-  decide (e < C.size) && rowValid (C.item e) edgeRow n d
+  decide (j < C.size) && rowValid (C.item j) (smallGuardRow (C.item e).wide) n d && decide ((C.item j).z = 0) &&
+  decide (e < C.size) && rowValid (C.item e) smallEdgeRow n d
 theorem Book.gather {idx : ℕ → ℕ} (hc : b.certified C n d idx = true) (hd : 0 < d)
     (p : Site x y a k) :
     ∃ i < b.size, ∃ j < C.size, (b.row i).covers x y a k ∧
@@ -449,7 +451,7 @@ theorem exterior_vote {e : ℕ} (h : Outside C n d j e = true) (hd : 0 < d)
       rw [fee_num,fee_num]
       apply div_le_div_of_nonneg_right _ (by norm_num)
       exact_mod_cast (show numeratorF 6 6 ≤ numeratorF x y by unfold numeratorF; omega)
-    · exact hn.trans (by norm_num [edgeRow,val,rat,unit])
+    · exact hn.trans (by norm_num [smallEdgeRow,val,rat,unit])
     rw [fee_num]
     have ha : 5*numeratorF x y ≤ (if (C.item e).wide then 37 else 30)*88024 := by
       unfold numeratorF
@@ -465,9 +467,9 @@ theorem exterior_vote {e : ℕ} (h : Outside C n d j e = true) (hd : 0 < d)
   · rw [fee_num,fee_num]
     apply div_le_div_of_nonneg_right _ (by norm_num)
     apply Nat.cast_le.mpr
-    unfold numeratorF guardRow
+    unfold numeratorF smallGuardRow
     cases hb : (C.item e).wide <;> simp [hb] at he₁ ⊢ <;> omega
-  exact hn.trans (by norm_num [guardRow,val,rat,unit])
+  exact hn.trans (by norm_num [smallGuardRow,val,rat,unit])
 end Iris71.Geo.Radial
 end
 end

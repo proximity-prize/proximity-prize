@@ -32,7 +32,7 @@ include h
 theorem price_plain (new : Supply f.labels y 144500 63000 144500 (fun _ _ => True) freshSum) (g : Setup f y) (hp : Prior D f.labels y 144500 63000 0 0 0)
     (hd : ∀ x ∈ T,eval (y x) D ≠ 0)
     (ha : Accessible (Ideal.span {H})) (h₀ : 0 < n)
-    (he : Licensed 144500 63000 b u 0 0 0 n (117445^2) freshSum) : T.card < n := by
+    (he : Licensed 144500 63000 b u 0 0 0 n (117532^2) freshSum) : T.card < n := by
   by_contra! hn
   obtain ⟨S,hS,hs⟩ := exists_subset_card_eq hn
   refine Licensed.deny he new hp h.toTypeCap h.active h.derivative ha
@@ -112,9 +112,9 @@ variable {p q : ℕ}
 structure Launch (ρ : K →+* k) (fam : Family) (F : Form k) (E : Type) [Field E]
     [Algebra (Polynomial k) E] : Prop where
   ne : F ≠ 0
-  low : F.totalDegree ≤ 247
-  thin : Raw.index F ≤ 106
-  head : altitude 132078 F < 183*178344
+  low : F.totalDegree ≤ 251
+  thin : Raw.index F ≤ 109
+  head : altitude 132078 F < 186*178324
   vanishes : ∀ z ∈ fam.labels,eval (fieldJet E ρ fam z) (MvPolynomial.map (algebraMap (Polynomial k) E) F) = 0
 
 theorem launch (ρ : K →+* k) (fam : Family) (fit : Fits fam 132078) :
@@ -122,14 +122,14 @@ theorem launch (ρ : K →+* k) (fam : Family) (fit : Fits fam 132078) :
   obtain ⟨F,hF,hn⟩ := JointSeed.small_pick (grid ρ) (word ρ fam) IRSProfile.card_index
   obtain ⟨hp,ha⟩ := mem_vault.mp hF
   obtain ⟨hb,hh⟩ := (physical_iff (by decide)).mp hp
-  obtain ⟨hd,hi⟩ := full_box.mp (box_mono le_rfl le_rfl (by decide : 29 ≤ 106) hb)
+  obtain ⟨hd,hi⟩ := full_box.mp (box_mono le_rfl le_rfl (by decide : 30 ≤ 109) hb)
   refine ⟨F,⟨hn,hd,hi,hh,fun z hz => ?_⟩⟩
   rw [←aeval_eq_eval,←thick_one]
-  exact sample_order (j:=0) (g:=46266) hz (fit z hz) (by decide)
+  exact sample_order (j:=0) (g:=46246) hz (fit z hz) (by decide)
     (by rw [mul_zero,add_zero];exact hh) ha
 
-theorem Launch.higher (h : Launch ρ fam F E) : altitude 132078 F < 183*178344 := by
-  suffices altitude 132078 F ≤ 183*178344-1 by omega
+theorem Launch.higher (h : Launch ρ fam F E) : altitude 132078 F < 186*178324 := by
+  suffices altitude 132078 F ≤ 186*178324-1 by omega
   apply altitude_iff.mpr
   intro i hi
   have he := ceiling 132078 F i hi
@@ -139,12 +139,12 @@ theorem Launch.higher (h : Launch ρ fam F E) : altitude 132078 F < 183*178344 :
 def Edge (b u : ℕ) :=
   3≤u ∧ u≤15 ∧ u≤3*b ∧ broad.limit u < b ∧ b < bottom7110 u
 
-theorem low_window {u : ℕ} (h : 3≤u) (hi : u≤64) :
-    (if u ≤ 42 then 247 else 197) ≤ top7110 u ∧ (u≤15 ∨ bottom7110 u ≤ (u+2)/3) := by
-  have hc : check (fun i => decide ((if i+3 ≤ 42 then 247 else 197) ≤ top7110 (i+3) ∧
-      (i+3≤15 ∨ bottom7110 (i+3) ≤ (i+3+2)/3))) 62 = true := by decide +kernel
+theorem low_window {u : ℕ} (h : 3≤u) (hi : u≤109) :
+    (if u ≤ 41 then 251 else if u ≤ 64 then 197 else 0) ≤ top7110 u ∧ (u≤15 ∨ bottom7110 u ≤ (u+2)/3) := by
+  have hc : check (fun i => decide ((if i+3 ≤ 41 then 251 else if i+3 ≤ 64 then 197 else 0) ≤ top7110 (i+3) ∧
+      (i+3≤15 ∨ bottom7110 (i+3) ≤ (i+3+2)/3))) 107 = true := by decide +kernel
   obtain ⟨i,rfl⟩ : ∃ i, u = i+3 := ⟨u-3,by omega⟩
-  exact of_decide_eq_true (checked hc (show i < 62 by omega))
+  exact of_decide_eq_true (checked hc (show i < 107 by omega))
 
 end Aster71.Contact
 end

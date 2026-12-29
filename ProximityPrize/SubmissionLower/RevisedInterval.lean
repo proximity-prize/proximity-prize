@@ -26,16 +26,17 @@ def screen (d : Settlement.Frame) :=
   house*d.slope^2*(1673/10000) ≤
     40000000 * (d.mass-d.gate+1673/10000*(d.gate-d.stop)) * (d.gate-d.stop) ∧ d.surfaces < 11*Settlement.p
 instance (d : Settlement.Frame) : Decidable (screen d) := by unfold screen;infer_instance
-def check (k M e : ℕ) :=
-  (lane k).all fun i => (lane k).all fun j =>
+def checkList (ls : List Bin) (M e : ℕ) :=
+  ls.all fun i => ls.all fun j =>
     if i.lo = j.lo ∨ i.hi = j.lo then decide (screen (mkFrame M e i j)) else true
 set_option maxRecDepth 36000
 set_option maxHeartbeats 4000000
+def check (k M e : ℕ) := checkList (lane k) M e
 theorem certified0 : check 0 11912438 15959 = true := by decide +kernel
 theorem certified1 : check 1 12176043 16374 = true := by decide +kernel
-theorem certified2 : check 2 12559854 17484 = true := by decide +kernel
-theorem certified3 : check 3 12087628 16095 = true := by decide +kernel
-theorem certified4 : check 4 13747660 11070 = true := by decide +kernel
+theorem certified2 : check 2 12559854 17555 = true := by decide +kernel
+theorem certified3 : check 3 12096628 16095 = true := by decide +kernel
+theorem certified4 : check 4 13706000 10751 = true := by decide +kernel
 open Atlas71.Physical.Mixed.Numeric (band panel)
 theorem certified (h m : ℕ) : check (band h m) (panel h m).mass (panel h m).slope = true := by
   unfold Atlas71.Physical.Mixed.Numeric.band Atlas71.Physical.Mixed.Numeric.panel
@@ -46,16 +47,17 @@ theorem certified (h m : ℕ) : check (band h m) (panel h m).mass (panel h m).sl
   · exact certified3
   · exact certified4
 variable {k e f : ℕ} {i j : Bin} {L : Layers (value M)}
-theorem envelope (s : Selection N G C ((e:ℚ)/1000) L f (lane k) i j)
-    (hs : (mkFrame M e i j).safe (price k i)) (ok : check k M e = true) :
+variable {ls : List Bin} {limit : ℕ}
+theorem envelope (s : Selection N G C ((e:ℚ)/1000) L f ls i j)
+    (hs : (mkFrame M e i j).safe limit) (ok : checkList ls M e = true) :
     (mkFrame M e i j).surfaces < 11*Settlement.p := by
   have h := List.all_eq_true.mp (List.all_eq_true.mp ok i s.located.row) j s.located.chosen
   have he : i.lo = j.lo ∨ i.hi = j.lo := s.located.adjacent.imp (fun h => congrArg Bin.lo h) id
   have hw : screen (mkFrame M e i j) := by simpa only [ite_eq_left he,decide_eq_true_eq] using h
   exact hw.2
 
-theorem pay_interval (s : Selection N G C ((e:ℚ)/1000) L f (lane k) i j)
-    (hs : (mkFrame M e i j).safe (price k i)) (ok : check k M e = true) :
+theorem pay_interval (s : Selection N G C ((e:ℚ)/1000) L f ls i j)
+    (hs : (mkFrame M e i j).safe limit) (ok : checkList ls M e = true) :
     Interval (gateTime j) (value i.stop) (value M) ((e:ℚ)/1000) := by
   have h := List.all_eq_true.mp (List.all_eq_true.mp ok i s.located.row) j s.located.chosen
   have he : i.lo = j.lo ∨ i.hi = j.lo := s.located.adjacent.imp (fun h => congrArg Bin.lo h) id
@@ -68,17 +70,17 @@ def jobs (N : Net Ω (Fin 5)) (C : ℕ) (i : Bin) (Γ : Finset K) (cut : K → I
 
 def paid (d : Settlement.Frame) := d.j*d.blend 0+d.reserve*d.blend d.stop
 
-theorem cost_bound (s : Selection N G C ((e:ℚ)/1000) L f (lane k) i j)
-    (hs : (mkFrame M e i j).safe (price k i)) (ok : check k M e = true)
+theorem cost_bound (s : Selection N G C ((e:ℚ)/1000) L f ls i j)
+    (hs : (mkFrame M e i j).safe limit) (ok : checkList ls M e = true)
     (sel : Assignment N C (gateTime j) g w Γ cut) {h : ℕ}
     (u : Ruling.Tuned.Agreement g w Γ h) (hh : Span72 h)
-    (hn : 250220000000000000 = Γ.card) (loss : ℚ)
+    (hn : 264940000000000000 = Γ.card) (loss : ℚ)
     (hl : (mkFrame M e i j).trim ≤ loss)
     (hw : TagShadow N C (gateTime j) (304/100) → ceilingFee (mkFrame M e i j) ≤ loss) :
     ((pointsOnly Γ cut).card+(drops N C i Γ cut).card+((divisors Γ cut).card:ℚ)+jobs N C i Γ cut)/scale ≤
       paid (mkFrame M e i j)+loss := by
   let d := mkFrame M e i j
-  have hd : d.safe (price k i) := hs
+  have hd : d.safe limit := hs
   have hwin := pay_interval s hs ok
   have hs₀ : median < value i.stop := by
     have h₀ := hd.2.2.1

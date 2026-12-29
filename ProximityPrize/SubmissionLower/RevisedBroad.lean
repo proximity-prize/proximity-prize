@@ -224,14 +224,14 @@ theorem broad_bound (hp : P.IsPrime) (hd : dim P = 2) (hb : dim (base (n:=4) P) 
   apply le_of_mul_le_mul_left _ (show (0:ℚ) < u by exact_mod_cast hn)
   linarith only [hh,h₁,hy,mul_le_mul_of_nonneg_left h₃ (Nat.cast_nonneg (α:=ℚ) r)]
 
-theorem broad_local (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hh : h ≤ 5473) (hs : Γ ⊆ Δ) (hp : P.IsPrime)
+theorem broad_local (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hh : h ≤ 5485) (hs : Γ ⊆ Δ) (hp : P.IsPrime)
     (hd : dim P = 2) (hb : dim (base (n:=4) P) = 1) (hz : On g w₀ P Γ)
     (u m d a₁ r : ℕ) (q : ℚ) (hd' : 2*m+2 ≤ d) (hc : d < p7000)
     (h₀ : u*d ≤ 88024) (h₁ : u*(2*m+2) ≤ 28896) (h₂ : u*a₁ ≤ 3120000+r)
     (ha : 0 < a₁) (hn : 0 < u) (hi : a₁ < Γ.card)
     (hy : 88024 * edgeCost T P 1 + (r:ℚ)*(88024/276800)*edgeCost S P 1 ≤ (u:ℚ)*q)
     (hx : 0 ≤ q) (hm : q+1 < grantSize d m a₁) :
-    (Γ.card:ℚ) ≤ 262881*q := by
+    (Γ.card:ℚ) ≤ 263133*q := by
   have bound := broad_bound hp hd hb (box_good ..) (larger_room hd' h₀ h₁ h₂) hn hy
   suffices Nonempty (Trace g w₀ Γ 1 d (2*m+2) a₁ q) by
     exact Trace.payment this.some pk hh hs hd' hc hx hm hi
@@ -245,10 +245,10 @@ theorem broad_local (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hh : h ≤ 5473) 
   intro n F hF
   obtain ⟨f,hf,rfl⟩ := lift_cast hF
   exact ⟨f,hf,fun z => (MvPolynomial.eval_rename ..).symm⟩
-set_option maxHeartbeats 4500000 in
-theorem broad_fee (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hh : h ≤ 5473) (hs : Γ ⊆ Δ) (hp : P.IsPrime)
+set_option maxHeartbeats 10000000 in
+theorem broad_fee (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hh : h ≤ 5485) (hs : Γ ⊆ Δ) (hp : P.IsPrime)
     (hd : dim P = 2) (ht : dim (jetIdeal P) = 1) (hi : dim (removeOne 3 P) ≠ 2)
-    (hz : On g w₀ P Γ) (hc : edgeCost T P 1 ≤ 31717083) :
+    (hz : On g w₀ P Γ) (hc : edgeCost T P 1 ≤ 35650000) :
     (Γ.card:ℚ) ≤ 14860000000 * edgeCost S P 1 + 29300000 * edgeCost T P 1 := by
   have h₂ := edge_nn (d:=1) S_good hd
   obtain ⟨hb,h₀⟩ := trace_reverse hp hd ht hi
@@ -257,31 +257,59 @@ theorem broad_fee (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hh : h ≤ 5473) (h
     have h₃ : (Γ.card:ℚ) ≤ 200000 := by exact_mod_cast (not_lt.mp hΓ)
     linarith only [h₃,h₀,h₂]
   have step (u m d a₁ r : ℕ) (q : ℚ) := broad_local pk hh hs hp hd hb hz u m d a₁ r q
-  by_cases hR : 4063895*edgeCost T P 1 ≤ 1000000000*edgeCost S P 1
-  · have hv := step 258 55 341 12023 0 (341179/1000*edgeCost T P 1+0*edgeCost S P 1)
+  by_cases hR : 4338719*edgeCost T P 1 ≤ 1000000000*edgeCost S P 1
+  · have hv := step 247 57 356 12631 0 (356372470/1000000*edgeCost T P 1+0/1000000*edgeCost S P 1)
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by omega)
         (by push_cast; linarith only [h₀,h₂]) (by linarith only [h₀,h₂])
         (by norm_num [grantSize]; linarith only [hc,h₀])
     linarith only [hv,h₀,h₂,hR]
-  have hL : 1000000000*edgeCost S P 1 ≤ 4063895*edgeCost T P 1 := (lt_of_not_ge hR).le
-  by_cases hR : 1651300*edgeCost T P 1 ≤ 1000000000*edgeCost S P 1
-  · have hv := step 535 26 164 82519 41027665 (16453085/100000*edgeCost T P 1+2438699/100*edgeCost S P 1)
+  have hL : 1000000000*edgeCost S P 1 ≤ 4338719*edgeCost T P 1 := (lt_of_not_ge hR).le
+  by_cases hR : 1953024*edgeCost T P 1 ≤ 1000000000*edgeCost S P 1
+  · have hv := step 481 29 183 68705 29927105 (183002080/1000000*edgeCost T P 1+19785846942/1000000*edgeCost S P 1)
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by omega)
         (by push_cast; linarith only [h₀,h₂]) (by linarith only [h₀,h₂])
         (by norm_num [grantSize]; linarith only [hc,h₀,hL])
     linarith only [hv,h₀,h₂,hR]
-  have hL : 1000000000*edgeCost S P 1 ≤ 1651300*edgeCost T P 1 := (lt_of_not_ge hR).le
-  by_cases hR : 947280*edgeCost T P 1 ≤ 1000000000*edgeCost S P 1
-  · have hv := step 687 20 128 126957 84099459 (12812810/100000*edgeCost T P 1+3892885/100*edgeCost S P 1)
+  have hL : 1000000000*edgeCost S P 1 ≤ 1953024*edgeCost T P 1 := (lt_of_not_ge hR).le
+  by_cases hR : 1382237*edgeCost T P 1 ≤ 1000000000*edgeCost S P 1
+  · have hv := step 602 23 146 103442 59152084 (146219270/1000000*edgeCost T P 1+31247017661/1000000*edgeCost S P 1)
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by omega)
         (by push_cast; linarith only [h₀,h₂]) (by linarith only [h₀,h₂])
         (by norm_num [grantSize]; linarith only [hc,h₀,hL])
     linarith only [hv,h₀,h₂,hR]
-  have hL : 1000000000*edgeCost S P 1 ≤ 947280*edgeCost T P 1 := (lt_of_not_ge hR).le
-  have hv := step 802 17 109 167367 131108334 (10975562/100000*edgeCost T P 1+5198655/100*edgeCost S P 1)
+  have hL : 1000000000*edgeCost S P 1 ≤ 1382237*edgeCost T P 1 := (lt_of_not_ge hR).le
+  by_cases hR : 1137081*edgeCost T P 1 ≤ 1000000000*edgeCost S P 1
+  · have hv := step 656 21 134 119199 75074544 (134182927/1000000*edgeCost T P 1+36393504496/1000000*edgeCost S P 1)
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by omega)
         (by push_cast; linarith only [h₀,h₂]) (by linarith only [h₀,h₂])
         (by norm_num [grantSize]; linarith only [hc,h₀,hL])
+    linarith only [hv,h₀,h₂,hR]
+  have hL : 1000000000*edgeCost S P 1 ≤ 1137081*edgeCost T P 1 := (lt_of_not_ge hR).le
+  by_cases hR : 978002*edgeCost T P 1 ≤ 1000000000*edgeCost S P 1
+  · have hv := step 687 20 128 128182 84941034 (128128094/1000000*edgeCost T P 1+39318398546/1000000*edgeCost S P 1)
+        (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by omega)
+        (by push_cast; linarith only [h₀,h₂]) (by linarith only [h₀,h₂])
+        (by norm_num [grantSize]; linarith only [hc,h₀,hL])
+    linarith only [hv,h₀,h₂,hR]
+  have hL : 1000000000*edgeCost S P 1 ≤ 978002*edgeCost T P 1 := (lt_of_not_ge hR).le
+  by_cases hR : 826523*edgeCost T P 1 ≤ 1000000000*edgeCost S P 1
+  · have hv := step 721 19 122 141069 98590749 (122085992/1000000*edgeCost T P 1+43484643649/1000000*edgeCost S P 1)
+        (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by omega)
+        (by push_cast; linarith only [h₀,h₂]) (by linarith only [h₀,h₂])
+        (by norm_num [grantSize]; linarith only [hc,h₀,hL])
+    linarith only [hv,h₀,h₂,hR]
+  have hL : 1000000000*edgeCost S P 1 ≤ 826523*edgeCost T P 1 := (lt_of_not_ge hR).le
+  by_cases hR : 574010*edgeCost T P 1 ≤ 1000000000*edgeCost S P 1
+  · have hv := step 758 18 116 155537 114777046 (116126650/1000000*edgeCost T P 1+48152723060/1000000*edgeCost S P 1)
+        (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by omega)
+        (by push_cast; linarith only [h₀,h₂]) (by linarith only [h₀,h₂])
+        (by norm_num [grantSize]; linarith only [hc,h₀,hL])
+    linarith only [hv,h₀,h₂,hR]
+  have hL : 1000000000*edgeCost S P 1 ≤ 574010*edgeCost T P 1 := (lt_of_not_ge hR).le
+  have hv := step 791 17 111 162386 125327326 (111281922/1000000*edgeCost T P 1+50385352849/1000000*edgeCost S P 1)
+      (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by omega)
+      (by push_cast; linarith only [h₀,h₂]) (by linarith only [h₀,h₂])
+      (by norm_num [grantSize]; linarith only [hc,h₀,hL])
   linarith only [hv,h₀,h₂]
 theorem trace_forward (hp : P.IsPrime) (hd : dim P = 2) (ht : dim (jetIdeal P) = 1)
     (hi : dim (removeOne 3 P) = 2) : jetMass P ≤ edgeCost S P 1 := by

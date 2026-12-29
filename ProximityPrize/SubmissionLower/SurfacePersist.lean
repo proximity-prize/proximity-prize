@@ -37,11 +37,11 @@ variable {T : Finset K} {j₀ : K → Coord → E} {B₀ : Box Coord} {v₀ : �
 
 variable {U V : MvPolynomial Coord E}
 
-theorem Trace.long [CharP E 2130706433] (h : Trace B₀ D T j₀ l s v₀ 79200)
+theorem Trace.long [CharP E 2130706433] (h : Trace B₀ D T j₀ l s v₀ 79203)
     {i : Coord} (hjet : JetData f ι u d j₀ T i n) (h₀ : M.value = 0)
     (hreg : ∀ z ∈ T, M.Regular d (j₀ z))
     (h₁ : M.Small B₀.S s) (h₂ : M.Small B₀.T v₀)
-    (hr : r.Valid b.d) (hn : 2*r.x ≤ n) (hmax : r.surface ≤ 75084)
+    (hr : r.Valid b.d) (hn : 2*r.x ≤ n) (hmax : r.surface ≤ 75163)
     (hs : 96 ≤ s) (hv : 96 ≤ v₀) (hs' : s ≤ 438) (hl : l ≤ 49584)
     (hp : G.IsPrime) (hd : dim G = 2) (hgd : affineDegree G ≤ 1610000) (hle : G ≤ D)
     (ht : Tangent (M.differential d) G)
@@ -57,11 +57,11 @@ theorem Trace.long [CharP E 2130706433] (h : Trace B₀ D T j₀ l s v₀ 79200)
     ⟨h₁.check _ _ _ _ h' hn,h₂.check _ _ _ _ h' hn⟩
   have hc := Motion.controlled h₁ h₂ hreg
   have hc' := hr.charges.1
-  generalize hδ : (18768:ℕ) = δ at hc' hb
+  generalize hδ : (18788:ℕ) = δ at hc' hb
   let t := r.x-δ
   have ht' : 0 < t := by unfold t;omega
   have hlen : 4040*t < 2130706433 := by unfold t;omega
-  have hw : r.wt b.d ≤ 75084*t :=
+  have hw : r.wt b.d ≤ 75163*t :=
     hc'.le.trans (Nat.mul_le_mul_right t hmax)
   have hstill : Still (M.differential d) D (4040*t) H :=
     h.still hfee ht' (by omega) (hjet.check hreg h₀ b hδ (by omega) hn)

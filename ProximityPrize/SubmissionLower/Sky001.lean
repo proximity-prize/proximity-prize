@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.IrisArithmetic7114
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Gate7101
 set_option linter.all false
@@ -938,6 +939,7 @@ structure Motion where
   degree : 0 < «Y»
   constant : 0 < C
   rate : 0 < f
+  gain : ℚ
 structure MotionRate (P : Motion) (W a T : ℚ) : Prop where
   weight : 0 < W
   coefficient : 0 < a
@@ -1257,9 +1259,6 @@ def sumN (n : ℕ) (f : ℕ → ℕ) : ℕ :=
   Nat.rec 0 (fun i a => a + f i) n
 def allN (n : ℕ) (f : ℕ → Bool) : Bool :=
   Nat.rec true (fun i a => a && f i) n
--- [ag1 esp_quinticrows_nat: entry]
-def entry (bits packet i : ℕ) : ℕ :=
-  Nat.land (Nat.shiftRight packet (Nat.mul i bits)) (Nat.sub (Nat.shiftLeft 1 bits) 1)
 theorem sumN_eq (n : ℕ) (f : ℕ → ℕ) : sumN n f = ∑ j ∈ range n, f j := by
   induction n with
   | zero => simp [sumN]

@@ -1,5 +1,6 @@
 -- TwinMeter
 import ProximityPrize.SubmissionLower.Arc037
+import ProximityPrize.SubmissionLower.TwinSlope
 set_option linter.all false
 set_option Elab.async false
 set_option autoImplicit false
@@ -99,7 +100,7 @@ structure TwinMeter (b u a w m e A U M r p q δ : ℕ) : Prop where
 def TwinGain (d L b u a w m e A U M r p q δ : ℕ) :=
   let n := limitAt d L m e
   262144*δ + p*columns (a-b) (w-u) (w-u) d (n-L)
-    < p*columns a w w d n + q*columns A U U d (M*178344-r*L)
+    < p*columns a w w d n + q*columns A U U d (M*178324-r*L)
 
 theorem TwinMeter.cover {μ : ι → ℕ}
     (h : TwinMeter H.totalDegree (Raw.index H) a w m e A U M r p q δ)
@@ -108,7 +109,7 @@ theorem TwinMeter.cover {μ : ι → ℕ}
     (hg : TwinGain d (altitude d H) H.totalDegree (Raw.index H) a w m e A U M r p q δ) :
     (∃ F ∈ physical k a w w d (limitAt d (altitude d H) m e),
       ¬ H ∣ F ∧ congruent pin msg (fun i => m-e*μ i) H F) ∨
-    (∃ F ∈ physical k A U U d (M*178344-r*altitude d H),F ≠ 0 ∧
+    (∃ F ∈ physical k A U U d (M*178324-r*altitude d H),F ≠ 0 ∧
       ∀ i,lineX (pin i)^(M-r*μ i) ∣ tube (pin i) (msg i) F) := by
   let n := limitAt d (altitude d H) m e
   let rankCost (i : ι) := leftRank H a w d n (m-e*μ i) (pin i) (msg i)
@@ -125,7 +126,7 @@ theorem TwinMeter.cover {μ : ι → ℕ}
     have hx := (Nat.add_le_add_right (Nat.mul_le_mul_left p hr) (q*rightCost i)).trans hl
     rw [mul_add,add_right_comm] at hx
     exact Nat.le_of_add_le_add_right hx
-  by_cases he : (∑ i,rightCost i) < columns A U U d (M*178344-r*altitude d H)
+  by_cases he : (∑ i,rightCost i) < columns A U U d (M*178324-r*altitude d H)
   · exact Or.inr (split_right (r₀:=fun i => M-r*μ i) he)
   left
   apply split_pick (r₀:=fun i => m-e*μ i)
@@ -133,6 +134,63 @@ theorem TwinMeter.cover {μ : ι → ℕ}
   have ht := Nat.add_le_add (Nat.mul_le_mul_left p hn) (Nat.mul_le_mul_left q (le_of_not_gt he))
   rw [mul_add,add_right_comm] at ht
   exact hg.not_ge (ht.trans (Nat.add_le_add_right hb _))
+
+variable {Y₀ : ℕ}
+
+private theorem slope_budget {l v a b c i z p q : ℕ}
+    (hl : a ≤ l+v) (hr : b ≤ i+c)
+    (hs : p*l+q*i ≤ z) :
+    p*a+q*b ≤ z+p*v+q*c := by
+  have he := Nat.add_le_add (Nat.mul_le_mul_left p hl) (Nat.mul_le_mul_left q hr)
+  rw [Nat.mul_add,Nat.mul_add q] at he
+  omega
+
+structure SlopeMeter (b u a w m e A U Y₀ M r p q δ : ℕ) : Prop where
+  degree : b≤a
+  width : u≤w
+  enough : ∃ n,m≤n ∧ Balanced (a-b) (w-u) n
+  two : 2*U≤A
+  narrow : 2*Y₀≤U
+  tariff : ∀ j≤b+u, p*shortCost a w (m-e*j)+q*cropCost A U Y₀ (M-r*j)
+    ≤ δ+p*shortCost (a-b) (w-u) (m-(e+1)*j)
+
+def SlopeGain (d L b u a w m e A U Y₀ M r p q δ : ℕ) :=
+  let n := limitAt d L m e
+  262144*δ + p*columns (a-b) (w-u) (w-u) d (n-L)
+      + q*(d*cropDegree A U Y₀)
+    < p*columns a w w d n + q*((M*178324-r*L)*cropCount A U Y₀)
+
+theorem SlopeMeter.cover {μ : ι → ℕ}
+    (h : SlopeMeter H.totalDegree (Raw.index H) a w m e A U Y₀ M r p q δ)
+    (hh : Atom R H) (hp : ∀ i,Precision (pin i) (msg i) H (μ i))
+    (hc : Fintype.card ι=262144)
+    (hg : SlopeGain d (altitude d H) H.totalDegree (Raw.index H) a w m e A U Y₀ M r p q δ) :
+    (∃ F ∈ physical k a w w d (limitAt d (altitude d H) m e),
+      ¬ H ∣ F ∧ congruent pin msg (fun i => m-e*μ i) H F) ∨
+    (∃ F ∈ physical k A U U d (M*178324-r*altitude d H),F ≠ 0 ∧
+      ∀ i,lineX (pin i)^(M-r*μ i) ∣ tube (pin i) (msg i) F) := by
+  let n := limitAt d (altitude d H) m e
+  let rankCost (i : ι) := leftRank H a w d n (m-e*μ i) (pin i) (msg i)
+  let rightCost (i : ι) := cropCost A U Y₀ (M-r*μ i)
+  have hb : p*(∑ i,rankCost i)+q*(∑ i,rightCost i) ≤ 262144*δ := by
+    rw [mul_sum,mul_sum,←sum_add_distrib,←hc,←card_univ,←smul_eq_mul,←sum_const]
+    refine sum_le_sum fun i _ => ?_
+    obtain ⟨t,ht,hbal⟩ := h.enough
+    have hr := modTest_bound (H:=H) (full_box.mpr ⟨le_rfl,le_rfl⟩)
+      h.degree h.width (hp i) hbal (show m-e*μ i-μ i ≤ t by omega)
+      (physical k a w w d n) phys_le
+    have hl := h.tariff _ (contact_bound hh (hp i).divides)
+    rw [Nat.succ_mul,←Nat.sub_sub] at hl
+    have hx := (Nat.add_le_add_right (Nat.mul_le_mul_left p hr) (q*rightCost i)).trans hl
+    rw [mul_add,add_right_comm] at hx
+    exact Nat.le_of_add_le_add_right hx
+  by_cases he : (∑ i,rightCost i) + d*cropDegree A U Y₀ <
+      (M*178324-r*altitude d H)*cropCount A U Y₀
+  · exact Or.inr (split_crop (r₀:=fun i => M-r*μ i) h.two h.narrow he)
+  left
+  apply split_pick (r₀:=fun i => m-e*μ i)
+  by_contra! hn
+  exact hg.not_ge (slope_budget hn (le_of_not_gt he) hb)
 
 end Aster71.Contact
 end
@@ -180,22 +238,38 @@ def TwinUsable (L b u n A U : ℕ) :=
   ∃ a w m e M r p q δ, 0<r ∧
     TwinMeter b u a w m e A U M r p q δ ∧
     TwinGain 132078 L b u a w m e A U M r p q δ ∧
-    Below b u (a+b) (w+u) n ∧ M≤183
+    Below b u (a+b) (w+u) n ∧ M≤186
+
+def SlopeUsable (L b u n A U : ℕ) :=
+  ∃ a w m e Y₀ M r p q δ, 0<r ∧
+    SlopeMeter b u a w m e A U Y₀ M r p q δ ∧
+    SlopeGain 132078 L b u a w m e A U Y₀ M r p q δ ∧
+    Below b u (a+b) (w+u) n ∧ M≤186
 
 structure TwinPlan (b u n A U : ℕ) : Prop where
-  reduced : A+b≤247 ∧ U+u≤106
-  tall : Below b u (247+b) (106+u) n
-  care : ∀ L,132078*b≤L → L≤(b+u)*178344 → TwinUsable L b u n A U
+  reduced : A+b≤251 ∧ U+u≤109
+  tall : Below b u (251+b) (109+u) n
+  care : ∀ L,132078*b≤L → L≤(b+u)*178324 → TwinUsable L b u n A U ∨ SlopeUsable L b u n A U
 
 theorem TwinPlan.seed (src : Source ρ fam R E) (h : Rich fam jets R H n)
     (fit : Fits fam 132078) (s : TwinPlan H.totalDegree (Raw.index H) n A U) :
     ∃ F : Form k, Seed fam jets (H*F) ∧ F.totalDegree ≤ A ∧ Raw.index F ≤ U := by
-  by_cases ht : (H.totalDegree+Raw.index H)*178344 ≤ altitude 132078 H
+  by_cases ht : (H.totalDegree+Raw.index H)*178324 ≤ altitude 132078 H
   · exact False.elim (s.tall.sound.not_ge (tall_cost h src ht le_rfl fit).le)
-  obtain ⟨a,w,m,e,M,r,p,q,δ,hr,hm,hg,hb,hM⟩ :=
-    s.care _ (altitude_degree _ h.prime.ne_zero) (le_of_not_ge ht)
   choose μ hμ using fun i => precision_exists h.toAtom (grid ρ i) (word ρ fam i)
-  rcases hm.cover h.toAtom hμ IRSProfile.card_index hg with
+  have useBoth : ∃ a w m e M r : ℕ, 0<r ∧
+      Below H.totalDegree (Raw.index H) (a+H.totalDegree) (w+Raw.index H) n ∧ M≤186 ∧
+      ((∃ F ∈ physical k a w w 132078 (limitAt 132078 (altitude 132078 H) m e),
+          ¬ H ∣ F ∧ congruent (grid ρ) (word ρ fam) (fun i => m-e*μ i) H F) ∨
+        (∃ F ∈ physical k A U U 132078 (M*178324-r*altitude 132078 H),F ≠ 0 ∧
+          ∀ i,lineX (grid ρ i)^(M-r*μ i) ∣ tube (grid ρ i) (word ρ fam i) F)) := by
+    rcases s.care _ (altitude_degree _ h.prime.ne_zero) (le_of_not_ge ht) with he|he
+    · obtain ⟨a,w,m,e,M,r,p,q,δ,hr,hm,hg,hb,hM⟩ := he
+      exact ⟨a,w,m,e,M,r,hr,hb,hM,hm.cover h.toAtom hμ IRSProfile.card_index hg⟩
+    obtain ⟨a,w,m,e,Y₀,M,r,p,q,δ,hr,hm,hg,hb,hM⟩ := he
+    exact ⟨a,w,m,e,M,r,hr,hb,hM,hm.cover h.toAtom hμ IRSProfile.card_index hg⟩
+  obtain ⟨a,w,m,e,M,r,hr,hb,hM,hcov⟩ := useBoth
+  rcases hcov with
     ⟨F,hF,hn,he⟩|⟨F,hF,h0,hg⟩
   · exfalso
     obtain ⟨table⟩ := src.table
@@ -220,10 +294,10 @@ theorem TwinPlan.seed (src : Source ρ fam R E) (h : Rich fam jets R H n)
       rw [pow_succ',mul_assoc,altitude_mul hH (mul_ne_zero (pow_ne_zero _ hH) h0),
         ih, Nat.succ_mul]
       omega
-  have hf : altitude 132078 (H^r*F) < M*178344 := by
+  have hf : altitude 132078 (H^r*F) < M*178324 := by
     rw [hx]
     omega
-  have hk : altitude 132078 (H*F) < M*178344 := by
+  have hk : altitude 132078 (H*F) < M*178324 := by
     rw [altitude_mul hH h0]
     have := Nat.mul_le_mul_right (altitude 132078 H) (show 1≤r from hr)
     omega
@@ -243,7 +317,7 @@ theorem TwinPlan.seed (src : Source ρ fam R E) (h : Rich fam jets R H n)
   intro z hz
   have hv : eval (jets z) (toE (H^r*F)) = 0 := by
     rw [←aeval_eq_eval,←thick_one]
-    exact sample_order (j:=0) (g:=46266) hz (fit z hz) (by decide)
+    exact sample_order (j:=0) (g:=46246) hz (fit z hz) (by decide)
       (by rw [mul_zero,add_zero];exact hf) had
   rw [map_mul,map_pow,eval_mul,eval_pow] at hv
   rw [map_mul,eval_mul]
@@ -253,7 +327,7 @@ theorem TwinPlan.seed (src : Source ρ fam R E) (h : Rich fam jets R H n)
 
 theorem return_factor {S : Form k} (hr : Seed fam jets R) (g : Setup fam jets)
     (h : Rich fam jets S H n) (hb : Below H.totalDegree (Raw.index H)
-      (247+H.totalDegree) (106+Raw.index H) n) : H ∣ R := by
+      (251+H.totalDegree) (109+Raw.index H) n) : H ∣ R := by
   by_contra hn
   refine hb.sound.not_ge (regular_section h g (full_box.mpr ⟨hr.degree,hr.order⟩) hn ?_).le
   intro z hz _ _

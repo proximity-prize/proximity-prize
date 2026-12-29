@@ -149,7 +149,7 @@ theorem Host.active_affine (q : Host c E P false z g s t Γ h I D sh cv)
   have hc {f : Family} {n k : ℕ} (h₀ : Classified f P) (hk : LowCase f n k) :
       z.N ≤ val n → val k*Dual.A*z.I ≤ Dual.B*z.R → Outcome c A₀ P z :=
     q.direct_low hd hv p hb (hx.trans (by decide)) hy hn h₀ hk
-  have hl : z.N ≤ val (251*unit) := by rw [val_whole];exact q.charged.limit
+  have hl : z.N ≤ val (265*unit) := by rw [val_whole];exact q.charged.limit
   have hr : val 0*Dual.A*z.I ≤ Dual.B*z.R := by
     rw [val_zero,zero_mul,zero_mul]
     exact mul_nonneg Dual.B_pos.le q.charged.R_nn

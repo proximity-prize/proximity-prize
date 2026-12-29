@@ -23,6 +23,7 @@ local notation "unitC" => Atlas71.Physical.factor
 local notation "whole" => AlgHom.id Ω R
 
 variable {τ : ℚ} {z₀ : K} {J : Ideal R}
+variable {ls : List Bin} {limit : ℕ}
 variable {i j : Bin} {k f h e : ℕ} {L : Layers (value M)} {I₀ : Finset (Ideal R)} {box : Ideal R → Finset K}
 def supplement (I₀ : Finset (Ideal R)) := I₀.filter includeSide
 structure Irregular (N : Net Ω (Fin 5)) (C : ℕ) (j : Bin) (I₀ : Finset (Ideal R)) : Prop where
@@ -41,16 +42,16 @@ theorem right (h : J ∈ supplement I₀) : Side N C j secondProjection J := by
 theorem late (sd : median < gateTime j) (h : J ∈ I₀) : Late N C (gateTime j) J 2 median := by
   have he := (q₀.pick J h).late sd (q₀.dimP J h).le
   rwa [q₀.dimP J h] at he
-theorem toll (s : Selection N G C ((e:ℚ)/1000) L f (Settlement.lane k) i j)
-    (hd : (Settlement.mkFrame M e i j).safe (Settlement.price k i)) (ok : check k M e = true)
-    (pk : Ruling.Tuned.Agreement g w₀ Γ h) (ht : Span72 h) (hn : 250220000000000000 = Γ.card)
+theorem toll (s : Selection N G C ((e:ℚ)/1000) L f ls i j)
+    (hd : (Settlement.mkFrame M e i j).safe limit) (ok : checkList ls M e = true)
+    (pk : Ruling.Tuned.Agreement g w₀ Γ h) (ht : Span72 h) (hn : 264940000000000000 = Γ.card)
     (hs : ∀ J ∈ I₀, box J ⊆ Γ) (hz : ∀ J ∈ I₀, On g w₀ J (box J)) :
     (∑ J ∈ I₀, ((box J).card:ℚ)) ≤
       ((∑ i' ∈ supplement I₀, sideRent firstProjection ((e:ℚ)/1000) i') +
        (Settlement.mkFrame M e i j).irregular)*Settlement.scale := by
   let D := Settlement.mkFrame M e i j
   have hc := envelope s hd ok
-  have hdt : D.safe (Settlement.price k i) := hd
+  have hdt : D.safe limit := hd
   have h₀ : median = Settlement.mid := by norm_num [median,value,rat,Settlement.mid]
   have h₁ : beginAt = Settlement.start := by norm_num [beginAt,value,rat,Settlement.start]
   have h₂ : firstProjection.β = Settlement.B := by norm_num [firstProjection,Projection.β,Settlement.B]
@@ -113,9 +114,9 @@ theorem Assignment.irregular (sel : Assignment N C (gateTime j) g w₀ Γ cut) :
   exact ⟨fun i h => (hh i h).1,fun i h => (hh i h).2.1,fun i h => (hh i h).2.2⟩
 
 theorem Assignment.surfaces (sel : Assignment N C (gateTime j) g w₀ Γ cut)
-    (s : Selection N G C ((e:ℚ)/1000) L f (Settlement.lane k) i j)
-    (hd : (Settlement.mkFrame M e i j).safe (Settlement.price k i)) (ok : check k M e = true)
-    (pk : Ruling.Tuned.Agreement g w₀ Γ h) (ht : Span72 h) (hn : 250220000000000000 = Γ.card) :
+    (s : Selection N G C ((e:ℚ)/1000) L f ls i j)
+    (hd : (Settlement.mkFrame M e i j).safe limit) (ok : checkList ls M e = true)
+    (pk : Ruling.Tuned.Agreement g w₀ Γ h) (ht : Span72 h) (hn : 264940000000000000 = Γ.card) :
     ((failsSurface Γ cut).card:ℚ) ≤
       (spill Γ cut (e/1000) + (Settlement.mkFrame M e i j).irregular)*Settlement.scale := by
   let B₀ := failsSurface Γ cut
@@ -125,7 +126,7 @@ theorem Assignment.surfaces (sel : Assignment N C (gateTime j) g w₀ Γ cut)
     (fun _ _ => sel.fiber_on hs)
 
 theorem Regular.net_credit (reg : Regular N C i j g w₀ Γ Δ cut)
-    (s : Selection N G C E L f (Settlement.lane k) i j) :
+    (s : Selection N G C E L f ls i j) :
     0 ≤ spill Γ cut E ∧ reg.children.due firstProjection E + spill Γ cut E < rat 200 i.hi := by
   have h := reg.toAssignment.irregular
   exact ⟨sum_nonneg (fun _ hx => (h.left hx).rent_nn s.survey.scale.large),

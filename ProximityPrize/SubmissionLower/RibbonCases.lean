@@ -45,7 +45,8 @@ theorem expanded {p : WindowRows} {N : Net Ω (Fin 5)} {cost : ℕ → ℕ → P
     exact (Dual.val_le.mpr ha).trans (by norm_num [Dual.val,Dual.unit,rat])
   simp only [hlo,if_false] at hc ⊢
   apply Ribbon.Store.stretch_table
-  · exact clockTable.mono hc
+  · simp only [clockTable,Bool.and_eq_true] at hc
+    exact hc.1
   intro a ha
   have e := clockTable.sound fourthRoots twoThirdsValid hs hδ hδs
     (by decide) (by decide) hc ha
@@ -136,69 +137,7 @@ theorem Bundle72.cons (h : Stamped k M i (venue k i).sheet D D' (book72 k i))
 
 set_option maxHeartbeats 40000000
 theorem bills0 : Bundle72.Lane 0 11912438 Interval.bill0 Interval.highBill0 (Settlement.lane 0) :=
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_0) paid0_0 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_1) paid0_1 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_2) paid0_2 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_3) paid0_3 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_4) paid0_4 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_5) paid0_5 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_6) paid0_6 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_7) paid0_7 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_8) paid0_8 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_9) paid0_9 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_10) paid0_10 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_11) paid0_11 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_12) paid0_12 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_13) paid0_13 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_14) paid0_14 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_15) paid0_15 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_16) paid0_16 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_17) paid0_17 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_18) paid0_18 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_19) paid0_19 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_20) paid0_20 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_21) paid0_21 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_22) paid0_22 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_23) paid0_23 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_24) paid0_24 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_25) paid0_25 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_26) paid0_26 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_27) paid0_27 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_28) paid0_28 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_29) paid0_29 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_30) paid0_30 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_31) paid0_31 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_32) paid0_32 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_33) paid0_33 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_34) paid0_34 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_35) paid0_35 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_36) paid0_36 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_37) paid0_37 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_38) paid0_38 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_39) paid0_39 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_40) paid0_40 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_41) paid0_41 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_42) paid0_42 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_43) paid0_43 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_44) paid0_44 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_45) paid0_45 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_46) paid0_46 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_47) paid0_47 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_48) paid0_48 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_49) paid0_49 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_50) paid0_50 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_51) paid0_51 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_52) paid0_52 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_53) paid0_53 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_54) paid0_54 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_55) paid0_55 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_56) paid0_56 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_57) paid0_57 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_58) paid0_58 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_59) paid0_59 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_60) paid0_60 <|
-  Bundle72.cons (k:=0) (M:=11912438) (D:=Interval.bill0) (D':=Interval.highBill0) (i:=b0_61) paid0_61 <|
-  fun u hu => by simp at hu
+  fun _ h => by simp [Settlement.lane] at h
 theorem bills1 : Bundle72.Lane 1 12176043 Interval.bill1 Interval.highBill1 (Settlement.lane 1) :=
   Bundle72.cons (k:=1) (M:=12176043) (D:=Interval.bill1) (D':=Interval.highBill1) (i:=b1_0) paid1_0 <|
   Bundle72.cons (k:=1) (M:=12176043) (D:=Interval.bill1) (D':=Interval.highBill1) (i:=b1_1) paid1_1 <|
@@ -227,22 +166,22 @@ theorem bills2 : Bundle72.Lane 2 12559854 Interval.bill2 Interval.highBill2 (Set
   Bundle72.cons (k:=2) (M:=12559854) (D:=Interval.bill2) (D':=Interval.highBill2) (i:=b2_9) paid2_9 <|
   Bundle72.cons (k:=2) (M:=12559854) (D:=Interval.bill2) (D':=Interval.highBill2) (i:=b2_10) paid2_10 <|
   fun u hu => by simp at hu
-theorem bills3 : Bundle72.Lane 3 12087628 Interval.bill3 Interval.highBill3 (Settlement.lane 3) :=
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_0) paid3_0 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_1) paid3_1 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_2) paid3_2 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_3) paid3_3 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_4) paid3_4 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_5) paid3_5 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_6) paid3_6 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_7) paid3_7 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_8) paid3_8 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_9) paid3_9 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_10) paid3_10 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_11) paid3_11 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_12) paid3_12 <|
+theorem bills3 : Bundle72.Lane 3 12096628 Interval.bill3 Interval.highBill3 (Settlement.lane 3) :=
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_0) paid3_0 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_1) paid3_1 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_2) paid3_2 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_3) paid3_3 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_4) paid3_4 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_5) paid3_5 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_6) paid3_6 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_7) paid3_7 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_8) paid3_8 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_9) paid3_9 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_10) paid3_10 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_11) paid3_11 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_12) paid3_12 <|
   fun u hu => by simp at hu
-theorem bills4 : Bundle72.Lane 4 13747660 Interval.bill4 Interval.highBill4 (Settlement.lane 4) :=
-  Bundle72.cons (k:=4) (M:=13747660) (D:=Interval.bill4) (D':=Interval.highBill4) (i:=b4_0) paid4_0 <|
+theorem bills4 : Bundle72.Lane 4 13706000 Interval.bill4 Interval.highBill4 (Settlement.lane 4) :=
+  Bundle72.cons (k:=4) (M:=13706000) (D:=Interval.bill4) (D':=Interval.highBill4) (i:=b4_0) paid4_0 <|
   fun u hu => by simp [lane4] at hu
 end Iris71.Certificate.Corridor.Auction

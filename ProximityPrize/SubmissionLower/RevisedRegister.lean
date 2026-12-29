@@ -71,7 +71,7 @@ open Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 open scoped Classical
 variable {g : Decoders} {w : K} {t : Finset K} {h m : ℕ}
 variable {N : Net Ω (Fin 5)} {rows : Layers (Dual.val (panel h m).mass)} {i j : Bin}
-theorem audit_panel (h m : ℕ) (hl : 1008 ≤ h) :
+theorem audit_panel (h m : ℕ) (hl : 1004 ≤ h) :
     Settlement.audit (panel h m).mass (panel h m).slope
       (Settlement.price (band h m)) (Settlement.lane (band h m)) = true := by
   unfold band panel
@@ -83,7 +83,7 @@ theorem audit_panel (h m : ℕ) (hl : 1008 ≤ h) :
   · exact Settlement.audited4
 theorem Scene.safe (s : Scene g w t h m N rows i j) :
     (Settlement.mkFrame (panel h m).mass (panel h m).slope i j).safe (Settlement.price (band h m) i) :=
-  Settlement.audit.safe (audit_panel h m s.low) s.sel.located.row s.sel.located.chosen s.sel.located.adjacent
+  Settlement.audit.safe (audit_panel h m (by have := s.low; omega)) s.sel.located.row s.sel.located.chosen s.sel.located.adjacent
 theorem Scene.assignment (s : Scene g w t h m N rows i j) :
     ∃ cut, Section.Assignment N ((panel h m).cost h*1000) (Section.gateTime j) g w t cut :=
   Section.chooseCut _ _ s.hits

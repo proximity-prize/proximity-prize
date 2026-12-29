@@ -1,9 +1,8 @@
 import ProximityPrize.SubmissionLower.LegacyPart219
-import ProximityPrize.SubmissionLower.LegacyPart242
 import ProximityPrize.SubmissionLower.LegacyPart243
-set_option linter.all false
 set_option Elab.async false
-/- Adapted from eylonyogev’s 71.00 proof for the 178344 agreement threshold. -/
+set_option linter.all false
+/- Adapted from eylonyogev’s 71.00 proof for the 178324 agreement threshold. -/
 set_option linter.unusedSectionVars false
 /- RangeBanks71 -/
 section
@@ -13,10 +12,10 @@ open KShort
 open Lower6960
 def widths (rect : Fin 4) (i : Fin 17) : ℕ :=
   (([
-    [18162, 21972, 22143, 22117, 26529, 38355, 45499, 87490, 83120, 138912, 184171, 392886, 490551, 123165, 155843, 189825, 70871],
-    [14957, 18086, 18208, 18168, 21757, 31357, 37290, 71644, 68572, 113667, 150817, 322172, 403820, 101342, 128235, 156303, 58376],
-    [10089, 12035, 12299, 12645, 14129, 18164, 22259, 30604, 32455, 44860, 45939, 62862, 104433, 64624, 81975, 167481, 49815],
-    [9762, 11448, 11591, 10825, 12737, 15688, 19641, 26048, 24269, 30130, 37645, 55523, 63714, 61824, 76232, 89255, 45811]] : List (List ℕ)).getD rect.val []).getD i.val 0
+    [19922, 24295, 24453, 24752, 29862, 45053, 52883, 116724, 112709, 225266, 204050, 392886, 490551, 138655, 176694, 204761, 75538],
+    [16402, 19993, 20102, 20327, 24485, 36823, 43330, 95557, 92958, 184277, 167085, 322172, 403820, 114056, 145352, 168575, 62203],
+    [11407, 13763, 13963, 14255, 16239, 21228, 26280, 36730, 49498, 88448, 55074, 70649, 148661, 77595, 102549, 347195, 53443],
+    [10245, 12044, 12189, 11416, 13453, 16697, 20892, 28132, 26270, 32843, 38405, 55523, 63714, 65472, 80870, 92404, 47704]] : List (List ℕ)).getD rect.val []).getD i.val 0
 /- Each list has 17 entries, one for every permissible stage. The default
 entry is itself a certified row, so the rank lemma is total even without
 a proof about the length of either list. -/
@@ -99,7 +98,7 @@ def choose (r : Choice) (rect : Fin 4) (i : Fin 17) (w : ℕ) : P1_7.Bank :=
   | .r33 => Row33.bank w
 def bank (rect : Fin 4) (i : Fin 17) : P1_7.Bank :=
   choose (pick rect i) rect i (widths rect i)
-def reserve (i : Fin 17) := ([0, 1, 1, 1, 2, 4, 6, 10, 9, 12, 16, 25, 29, 26, 34, 42, 1] : List ℕ).getD i.val 0
+def reserve (i : Fin 17) := ([0, 1, 1, 1, 2, 4, 6, 10, 9, 12, 15, 23, 27, 26, 34, 40, 1] : List ℕ).getD i.val 0
 def freeReserve (i : Fin 17) := ([0, 1, 2, 7, 4, 6, 10, 16, 13, 13, 26, 21, 32, 64, 109, 10, 109] : List ℕ).getD i.val 0
 open P1_7_1_3 (blockEstimate block_append momentEstimate)
 namespace Row100
@@ -158,7 +157,7 @@ theorem rank (w : ℕ) : P3_7_1.BankOK (bank w) :=
     rfl rfl rfl rfl rfl
     (by decide) (by decide) (by decide +kernel) (by decide) receipt
 end Row107
-def freeWidth (i : Fin 17) : ℕ := ([770, 857, 905, 1622, 1117, 1340, 1843, 3523, 1879, 2264, 5700, 2511, 4386, 50934, 271272, 2956, 13183] : List ℕ).getD i.val 0
+def freeWidth (i : Fin 17) : ℕ := ([770, 857, 905, 1622, 1117, 1340, 1843, 3523, 1879, 2264, 5700, 2511, 4386, 50934, 271272, 2956, 13379] : List ℕ).getD i.val 0
 /- Only the shape parameters used by freeBank enter the rank calculation.
 The last coordinate is supplied by freeWidth at the point of use. -/
 namespace LocalFree3
@@ -341,8 +340,8 @@ set_option autoImplicit true
 namespace Research6969.FarSummitProfileArithmetic
 open Research6966.FarSourceArithmetic (Request fastPhase fastPhase_eq)
 open Lower6960.HelperSource (WidthGuard gain surplus gain_eq_compressed)
-abbrev agreement : ℕ := 178344
-abbrev firstHeight : ℕ := 5474
+abbrev agreement : ℕ := 178324
+abbrev firstHeight : ℕ := 5486
 abbrev heightCap : ℕ := 11304
 def value (q:Request) (h:ℕ) : ℤ :=
   (fastPhase q.bank.shape agreement h q.reserve q.slope q.excess q.seed 0-
@@ -946,11 +945,11 @@ theorem shape_guards (i : Fin 17) :
     0<(bank i).shape.J ∧ (bank i).shape.J≤(bank i).shape.B ∧
       (bank i).shape.B<K1.p ∧ (bank i).shape.U<K1.p ∧ (bank i).shape.m*agreement<K1.p := by
   fin_cases i <;> decide +kernel
-theorem cutoff_fit {h : ℕ} (lo : 5474≤h) (hi : h≤11304) (i : Fin 17) :
+theorem cutoff_fit {h : ℕ} (lo : 5486≤h) (hi : h≤11304) (i : Fin 17) :
     cutoff h i+2*h*(reserve i)<(bank i).shape.m*agreement :=
   FreeSource.buffered_fit _ _ _ _ ((free_checked i).window lo hi)
 theorem free_rows {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 5474≤h) (hi : h≤11304) (i : Fin 17) :
+    (lo : 5486≤h) (hi : h≤11304) (i : Fin 17) :
     ∃ P ∈ evaluated Crt word (bank i).shape (cutoff h i), P≠0 := by
   have cert := free_checked i
   have positive := cert.gain lo hi
@@ -973,10 +972,10 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1200000
 abbrev helperBank := HelperSource.helperBank
 def helperCutoff (h : ℕ) : ℕ := cutoffCount helperBank.shape agreement h 10-1
-theorem helper_width {h : ℕ} (lo : 5474≤h) (hi : h≤11304) : WidthGuard helperBank agreement h 10 :=
+theorem helper_width {h : ℕ} (lo : 5486≤h) (hi : h≤11304) : WidthGuard helperBank agreement h 10 :=
   (helper_checked .twoSlopes).window lo hi
 theorem helper_avoids {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 5474≤h) (hi : h≤11304) (test : HelperTest) {G : Jet} (irr : Irreducible G)
+    (lo : 5486≤h) (hi : h≤11304) (test : HelperTest) {G : Jet} (irr : Irreducible G)
     (seeded : UsesSeed G) (slope : test.slope≤G.natDegree) (seed : test.seed≤seedDegree G)
     (excess : G.natDegree+test.excess≤jetDegree G) :
     ∃ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), ¬G∣Q := by
@@ -985,7 +984,7 @@ theorem helper_avoids {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I 
     (by omega) (by omega) cert.positive_slope cert.rank.nodes cert.rank.moment.1 cert.rank.moment.2
     (by decide) (cert.window lo hi) (cert.gain lo hi) irr seeded slope seed excess
 theorem helper_nonzero {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 5474≤h) (hi : h≤11304) :
+    (lo : 5486≤h) (hi : h≤11304) :
     ∃ P ∈ evaluated Crt word helperBank.shape (helperCutoff h), P≠0 := by
   have cert := helper_checked .twoSlopes
   have sup := HelperSource.crt_supply Crt word helperBank agreement 10 2 0 1 (by omega) (by omega)
@@ -998,7 +997,7 @@ private theorem shape_lower_bound {G : Jet} (nz : G≠0) : G.natDegree≤jetDegr
   have cap := (jetDegree_le G _).1 le_rfl _ _ coeff
   omega
 theorem helper_common_caps {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 5474≤h) (hi : h≤11304) {G : Jet} (irr : Irreducible G)
+    (lo : 5486≤h) (hi : h≤11304) {G : Jet} (irr : Irreducible G)
     (seeded : UsesSeed G) (slope : 0<G.natDegree)
     (common : ∀ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), G∣Q) :
     G.natDegree=1 ∧ 1≤jetDegree G ∧ jetDegree G≤7 ∧
@@ -1027,7 +1026,7 @@ theorem helper_common_caps {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : 
     exact not_test .mixedBoundary (by change 1≤G.natDegree; omega) (by change 79≤seedDegree G; omega)
       (by change G.natDegree+1≤jetDegree G; omega)
 theorem helper_not_two {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 5474≤h) (hi : h≤11304) {G H : Jet} (g : Irreducible G) (i : Irreducible H)
+    (lo : 5486≤h) (hi : h≤11304) {G H : Jet} (g : Irreducible G) (i : Irreducible H)
     (cop : IsRelPrime G H) (gs : 0<G.natDegree) (hs : 0<H.natDegree)
     (gu : UsesSeed G) (hu : UsesSeed H)
     (allG : ∀ Q ∈ evaluated Crt word helperBank.shape (helperCutoff h), G∣Q)
@@ -1067,11 +1066,11 @@ theorem shape_guards (rect : Fin 4) (i : Fin 17) :
     0<(bank rect i).shape.J ∧ (bank rect i).shape.J≤(bank rect i).shape.B ∧
       (bank rect i).shape.B<K1.p ∧ (bank rect i).shape.U<K1.p ∧ (bank rect i).shape.m*agreement<K1.p := by
   fin_cases rect <;> fin_cases i <;> decide +kernel
-theorem cutoff_fit {h : ℕ} (lo : 5474≤h) (hi : h≤11304) (rect : Fin 4) (i : Fin 17) :
+theorem cutoff_fit {h : ℕ} (lo : 5486≤h) (hi : h≤11304) (rect : Fin 4) (i : Fin 17) :
     cutoff h rect i+2*h*(reserve i)<(bank rect i).shape.m*agreement :=
   FreeSource.buffered_fit _ _ _ _ ((rescue_checked rect i).window lo hi)
 theorem rescue_row {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 5474≤h) (hi : h≤11304) (rect : Fin 4) (i : Fin 17) {G : Jet}
+    (lo : 5486≤h) (hi : h≤11304) (rect : Fin 4) (i : Fin 17) {G : Jet}
     (irr : Irreducible G) (seeded : UsesSeed G) (slope : 1≤G.natDegree)
     (hs : seed rect≤seedDegree G) (hj : G.natDegree+excess rect≤jetDegree G) :
     ∃ Q ∈ evaluated Crt word (bank rect i).shape (cutoff h rect i), ¬G∣Q := by
@@ -1099,7 +1098,7 @@ private theorem fits_rectangle {j u : ℕ} (loJ : 1≤j) (hiJ : j≤7)
     change 1≤j ∧ j≤1 ∧ 20≤u ∧ u≤85
     omega
 theorem exceptional_rows {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (word : K1.I → L)
-    (lo : 5474≤h) (hi : h≤11304) {G : Jet} (irr : Irreducible G) (seeded : UsesSeed G)
+    (lo : 5486≤h) (hi : h≤11304) {G : Jet} (irr : Irreducible G) (seeded : UsesSeed G)
     (slope : 0<G.natDegree)
     (common : ∀ P ∈ evaluated Crt word FarSummitHelperSource.helperBank.shape (FarSummitHelperSource.helperCutoff h), G∣P)
     (notSmall : ¬ (K1_14_2_2_2_1.jetDegree G ≤ 1 ∧ K1_14_2_2_2_1.seedDegree G ≤ 19)) :
@@ -1135,7 +1134,7 @@ open K1_14_2_2_3 (shiftedWord)
 open P0_10R_1 (seed_projection section_bound component_height)
 open P1_7_4_1 (irreducible_cut)
 abbrev Model (u : P1.Words) (deleted : Finset I) := P1.ModelAt 11304 u deleted
-abbrev Family {u deleted} (M : Model u deleted) (Γ : Finset K) := P1.FamilyAt 178344 M Γ
+abbrev Family {u deleted} (M : Model u deleted) (Γ : Finset K) := P1.FamilyAt 178324 M Γ
 def word {u deleted} (M : Model u deleted) : I→L := fun i => algebraMap K L (M.word i)
 def OnMark {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     (A : Ideal Ambient) (γ : K) : Prop := OnJet A (M.label γ) (F.scalar γ)
@@ -1156,7 +1155,7 @@ theorem contact_at_mark {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ))
     {s : Shape} {W r : ℕ} {P : Jet} (inside : P∈evaluated Crt (word M) s W)
-    (width : W+2*M.E.natDegree*r<s.m*178344)
+    (width : W+2*M.E.natDegree*r<s.m*178324)
     (γ : K) (hγ : γ∈Γ) :
     Native (RingHom.ker (jetMarkHom (M.label γ) (F.scalar γ))) (r+1) P := by
   let B := F.mark γ hγ
@@ -1407,7 +1406,7 @@ structure Run {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
       ∀ γ∈Γ,jetAt C (M.label γ) (F.scalar γ)=0
 theorem prepare {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.E.natDegree} (Crt : CRTLift D)
-    (lo : 5474≤M.E.natDegree) (hi : M.E.natDegree≤11304)
+    (lo : 5486≤M.E.natDegree) (hi : M.E.natDegree≤11304)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (common : PrefixRows.Common
@@ -1457,15 +1456,15 @@ open FarSummitRescueSource (bank reserve)
 open scoped Classical
 open HighCore82258_3 (envelope_caps)
 open K1_14_2_2_7 (seed_value_eq)
-def terminalShape : Shape := ⟨2407,3400,663,420000⟩
-def terminalCutoff : ℕ := terminalShape.m*178344-1
+def terminalShape : Shape := ⟨2407,3400,663,550000⟩
+def terminalCutoff : ℕ := terminalShape.m*178324-1
 def TerminalFits (s : Shape) : Prop :=
   0<s.m ∧ s.B≤terminalShape.B ∧ s.J≤terminalShape.J ∧ s.U≤terminalShape.U
 def TerminalPass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L) (J : Ideal Ambient) : Prop :=
-  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*178344-1),toJet P∈J
+  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*178324-1),toJet P∈J
 theorem terminal_failure {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L)
     {J : Ideal Ambient} (failed : ¬ TerminalPass Crt w J) :
-    ∃ (s : Shape) (P : Jet), 0<s.m ∧ P∈evaluated Crt w s (s.m*178344-1) ∧
+    ∃ (s : Shape) (P : Jet), 0<s.m ∧ P∈evaluated Crt w s (s.m*178324-1) ∧
       RowCaps P terminalShape ∧ toJet P∉J := by
   classical
   unfold TerminalPass at failed
@@ -1544,7 +1543,7 @@ theorem Run.marked_cutter {u deleted} {M : Model u deleted} {Γ} {F : Family M �
     intro γ hγ
     apply zero_of_contact (r:=0)
     exact contact_at_mark F Crt noPole residues inside
-      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<178344)) (by decide : 0<1)) γ hγ
+      (by simpa only [Nat.mul_zero,Nat.add_zero] using Nat.sub_lt (Nat.mul_pos sm (by decide : 0<178324)) (by decide : 0<1)) γ hγ
 private theorem mark_on_cut {J : Ideal Ambient} {P : Jet} {z : K} {S : (Polynomial K)}
     (on : OnJet J z S) (zero : jetAt P z S=0) :
     ∃ Q∈cutComponents J P,OnJet Q z S := by
@@ -1635,7 +1634,7 @@ def OnSurface {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     (q : Surface) (γ : K) : Prop :=
   ∀ P∈q.asIdeal,jetAt P (M.label γ) (F.scalar γ)=0
 def SurfacePass {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (w : I→L) (q : Surface) : Prop :=
-  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*178344-1),P∈q.asIdeal
+  ∀ s, TerminalFits s → ∀ P∈evaluated Crt w s (s.m*178324-1),P∈q.asIdeal
 theorem SurfacePass.original {h : ℕ} {D : PoleData h} {Crt : CRTLift D} {w : I→L}
     {q : Surface} (pass : SurfacePass Crt w q) :
     ∀ P∈evaluated Crt w terminalShape terminalCutoff,P∈q.asIdeal :=
@@ -1849,7 +1848,7 @@ theorem Run.joint_bill {u deleted} {M : Model u deleted} {Γ} {F : Family M Γ}
     (R.joint_bill_with_final rank cut)
 theorem inventory {u deleted} {M : Model u deleted} {Γ} (F : Family M Γ)
     {D : PoleData M.E.natDegree} (Crt : CRTLift D)
-    (lo : 5474≤M.E.natDegree) (hi : M.E.natDegree≤11304)
+    (lo : 5486≤M.E.natDegree) (hi : M.E.natDegree≤11304)
     (noPole : ∀ j i,(D.block j).eval (nodeL i)≠0)
     (residues : ∀ γ∈Γ,MarkResidues D (M.label γ) (F.scalar γ))
     {G : Jet} (common : PrefixRows.Common

@@ -47,16 +47,8 @@ theorem columns_fast (hd : 0<d) (ha : w≤a) (hw : d*w≤n) :
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 30000 in
-theorem sources : Contact.TwoSurpluses := by
-  constructor
-  · exact @Contact.BriefTrim.rank178382
-  rewrite [reserve_cost,linear_fast (by decide) (by decide),
-    linear_fast (by decide) (by decide),
-    linear_fast (by decide) (by decide),
-    linear_fast (by decide) (by decide),
-    linear_fast (by decide) (by decide),
-    linear_fast (by decide) (by decide),linear_fast (by decide) (by decide)]
-  decide +kernel
+theorem sources : Contact.TwoSurpluses :=
+  ⟨@Aster71.Bevel.Tilt.Mix.towerSmall,@Aster71.Bevel.Tilt.Stair.towerLarge⟩
 
 end Aster71.Biv
 end
@@ -70,62 +62,63 @@ set_option maxRecDepth 24000
 noncomputable section
 namespace Aster71.Tests
 open Layers Raw Census Finset
-def focusOnly : Trial := ⟨2360,0,0,0,List.replicate 104 247⟩
+def focusOnly : Trial := ⟨2000,0,0,0,List.replicate 107 251⟩
 namespace PassfocusOnly
 theorem projection_ok : checkProjection focusOnly = true := by decide +kernel
-def home : List (List Window) := List.replicate 104 []
+def home : List (List Window) := List.replicate 107 []
 def far : List (List Window) := [
-  [⟨1,123,0,0,0,0,0⟩],
-  [⟨2,123,0,0,0,0,0⟩],
-  [⟨2,123,0,0,0,0,0⟩],
-  [⟨2,123,0,0,0,0,0⟩],
-  [⟨3,123,0,0,0,0,0⟩],
-  [⟨3,123,0,0,0,0,0⟩],
-  [⟨3,123,0,0,0,0,0⟩],
-  [⟨4,123,0,0,0,0,0⟩],
-  [⟨4,123,0,0,0,0,0⟩],
-  [⟨4,123,0,0,0,0,0⟩],
-  [⟨5,123,0,0,0,0,0⟩],
-  [⟨5,123,0,0,0,0,0⟩],
-  [⟨5,123,0,0,0,0,0⟩],
-  [⟨6,123,0,0,0,0,0⟩],
-  [⟨6,123,0,0,0,0,0⟩],
-  [⟨6,123,0,0,0,0,0⟩],
-  [⟨7,123,0,0,0,0,0⟩],
-  [⟨7,123,0,0,0,0,0⟩],
-  [⟨7,123,0,0,0,0,0⟩],
-  [⟨8,123,0,0,0,0,0⟩],
-  [⟨8,123,0,0,0,0,0⟩],
-  [⟨8,123,0,0,0,0,0⟩],
-  [⟨9,123,0,0,0,0,0⟩],
-  [⟨9,123,0,0,0,0,0⟩],
-  [⟨9,123,0,0,0,0,0⟩],
-  [⟨10,123,0,0,0,0,0⟩],
-  [⟨10,123,0,0,0,0,0⟩],
-  [⟨10,123,0,0,0,0,0⟩],
-  [⟨11,123,0,0,0,0,0⟩],
-  [⟨11,123,0,0,0,0,0⟩],
-  [⟨11,123,0,0,0,0,0⟩],
-  [⟨12,123,0,0,0,0,0⟩],
-  [⟨12,123,0,0,0,0,0⟩],
-  [⟨12,123,0,0,0,0,0⟩],
-  [⟨13,123,4880,4880,39337235564,1,1⟩],
-  [⟨13,123,4880,4880,40798656502,1,1⟩],
-  [⟨13,123,4880,4880,42285419173,1,1⟩],
-  [⟨14,123,4880,4880,43797639118,1,1⟩],
-  [⟨14,123,4880,4880,45335413426,1,1⟩],
-  [⟨14,123,4880,4880,46898821586,1,1⟩],
-  [⟨15,123,4880,4880,48487926303,1,1⟩],
-  [⟨15,123,4880,4880,50102774276,1,1⟩],
-  [⟨15,123,4880,4880,51743396945,1,1⟩],
-  [⟨16,123,4880,4880,53409811198,1,1⟩],
-  [⟨16,123,4880,4880,55102020045,1,1⟩],
-  [⟨16,123,4880,4880,56820013265,1,1⟩],
-  [⟨17,123,4880,4880,58563768005,1,1⟩],
-  [⟨17,123,4880,4880,60333249365,1,1⟩],
-  [⟨17,123,4880,4880,62128410936,1,1⟩],
-  [⟨18,123,4880,4880,63949195321,1,1⟩],
-  [⟨18,123,4880,4880,65795534616,1,1⟩]]
+  [⟨1,125,0,0,0,0,0⟩],
+  [⟨2,125,0,0,0,0,0⟩],
+  [⟨2,125,0,0,0,0,0⟩],
+  [⟨2,125,0,0,0,0,0⟩],
+  [⟨3,125,0,0,0,0,0⟩],
+  [⟨3,125,0,0,0,0,0⟩],
+  [⟨3,125,0,0,0,0,0⟩],
+  [⟨4,125,0,0,0,0,0⟩],
+  [⟨4,125,0,0,0,0,0⟩],
+  [⟨4,125,0,0,0,0,0⟩],
+  [⟨5,125,0,0,0,0,0⟩],
+  [⟨5,125,0,0,0,0,0⟩],
+  [⟨5,125,0,0,0,0,0⟩],
+  [⟨6,125,0,0,0,0,0⟩],
+  [⟨6,125,0,0,0,0,0⟩],
+  [⟨6,125,0,0,0,0,0⟩],
+  [⟨7,125,0,0,0,0,0⟩],
+  [⟨7,125,0,0,0,0,0⟩],
+  [⟨7,125,0,0,0,0,0⟩],
+  [⟨8,125,0,0,0,0,0⟩],
+  [⟨8,125,0,0,0,0,0⟩],
+  [⟨8,125,0,0,0,0,0⟩],
+  [⟨9,125,0,0,0,0,0⟩],
+  [⟨9,125,0,0,0,0,0⟩],
+  [⟨9,125,0,0,0,0,0⟩],
+  [⟨10,125,0,0,0,0,0⟩],
+  [⟨10,125,0,0,0,0,0⟩],
+  [⟨10,125,4960,4960,40463990419,1,1⟩],
+  [⟨11,125,4960,4960,41595709188,1,1⟩],
+  [⟨11,125,4960,4960,42729598715,1,1⟩],
+  [⟨11,125,4960,4960,43865786359,1,1⟩],
+  [⟨12,125,4960,4960,45004386283,1,1⟩],
+  [⟨12,125,4960,4960,46145501011,1,1⟩],
+  [⟨12,125,4960,4960,47289222785,1,1⟩],
+  [⟨13,125,4960,4960,48435634719,1,1⟩],
+  [⟨13,125,4960,4960,49584811815,1,1⟩],
+  [⟨13,125,4960,4960,50736821835,1,1⟩],
+  [⟨14,125,4960,4960,51891726066,1,1⟩],
+  [⟨14,125,4960,4960,53049579991,1,1⟩],
+  [⟨14,125,4960,4960,54210733879,1,1⟩],
+  [⟨15,125,4960,4960,55374333300,1,1⟩],
+  [⟨15,125,4960,4960,56541319585,1,1⟩],
+  [⟨15,125,4960,4960,57711430231,1,1⟩],
+  [⟨16,125,4960,4960,58884699261,1,1⟩],
+  [⟨16,125,4960,4960,60061157545,1,1⟩],
+  [⟨16,125,4960,4960,61240833086,1,1⟩],
+  [⟨17,125,4960,4960,62423751275,1,1⟩],
+  [⟨17,125,4960,4960,63609935123,1,1⟩],
+  [⟨17,125,4960,4960,64799405461,1,1⟩],
+  [⟨18,125,4960,4960,65992181132,1,1⟩],
+  [⟨18,125,4960,4960,67188279155,1,1⟩],
+  [⟨18,125,4960,4960,68387714874,1,1⟩]]
 theorem coverage : scans focusOnly home far = true := by decide +kernel
 theorem valid : focusOnly.Checked := by
   have h := coverage
@@ -178,12 +171,12 @@ local notation "ρ" => MvPolynomial.map (σ:=Coord) (algebraMap E L)
 
 structure Scoped (W : Trial) (v : ℕ) : Prop where
   rate : 0 < W.c
-  project : ∀ u : ℕ,0 < u → u+W.t ≤ 106 → u≤v →
+  project : ∀ u : ℕ,0 < u → u+W.t ≤ 109 → u≤v →
     2*u-1 < 2*(W.width-1) ∧
     projectedCost W.width u (↑(2*(W.width-1):ℕ)) (↑(2*u-1:ℕ)) < W.price u
   localPrice : ∀ b u, W.Conditions b u → W.limit u < b →
     Afford b u W.r W.t W.z (W.price u)
-  foreign : ∀ b u,3 ≤ u → u ≤ 3*b → 2*b+W.r ≤ 247 → 2*u+W.t ≤ 106 → 2*u≤v →
+  foreign : ∀ b u,3 ≤ u → u ≤ 3*b → 2*b+W.r ≤ 251 → 2*u+W.t ≤ 109 → 2*u≤v →
     discard b u < W.price (2*u) ∨ Plain b u W.r W.t W.z (W.price (2*u))
 
 namespace Scoped
@@ -196,7 +189,7 @@ theorem positive (h : Scoped W V) (hu : 0 < u) : 0 < W.price u := by
 theorem full (h : Scoped W V) (g : Concrete k f y)
     (hF : PolyBox k m H) (hm : m ≤ 1100000000)
     (hh : Incidence f y H b u T) (hu : 0 < u)
-    (hb : b+W.r ≤ 247) (hw : u+W.t ≤ 106) (hx : W.price u ≤ T.card) (hv : u≤V) :
+    (hb : b+W.r ≤ 251) (hw : u+W.t ≤ 109) (hx : W.price u ≤ T.card) (hv : u≤V) :
     Full f y H b u T := by
   refine ⟨hh,?_,by omega⟩
   by_contra hn
@@ -207,7 +200,7 @@ theorem full (h : Scoped W V) (g : Concrete k f y)
 theorem descent (h : W.Scoped V) (g : Setup f y) (hh : Full f y H b u T)
     (hp : Prior D f.labels y 144500 63000 W.r W.t W.z)
     (hd : ∀ x ∈ T,eval (y x) D ≠ 0)
-    (hb : b+W.r ≤ 247) (hw : u+W.t ≤ 106) (hx : W.price u ≤ T.card) (hv : u≤V) :
+    (hb : b+W.r ≤ 251) (hw : u+W.t ≤ 109) (hx : W.price u ≤ T.card) (hv : u≤V) :
     Prime (ρ H) := by
   by_contra hn
   obtain ⟨P,hP,hp'⟩ := first_factor (L:=L) hh.toTypeCap
@@ -227,7 +220,7 @@ theorem descent (h : W.Scoped V) (g : Setup f y) (hh : Full f y H b u T)
 theorem focus (h : W.Scoped V) (g : Concrete k f y) (hh : Incidence f y H b u T)
     (hp : Prior D f.labels y 144500 63000 W.r W.t W.z)
     (hd : ∀ x ∈ T,eval (y x) D ≠ 0)
-    (hu : 0 < u) (hb : b+W.r ≤ 247) (hw : u+W.t ≤ 106)
+    (hu : 0 < u) (hb : b+W.r ≤ 251) (hw : u+W.t ≤ 109)
     (hF : PolyBox k m H) (hm : m ≤ 1100000000)
     (hx : W.price u ≤ T.card) (hv : u≤V) :
     Full f y H b u T ∧ Accessible (Ideal.span {H}) ∧ b ≤ W.limit u := by
@@ -258,9 +251,9 @@ namespace Aster71.Tests
 open Layers Raw Census Finset
 variable {b u v i j a r t : ℕ} {W : Trial}
 
-def limitA (W : Trial) (a : ℕ) := if a=0 then 247-W.r else a
-def limitU (W : Trial) (v : ℕ) := if v=0 then 106-W.t else v
-def flood (W : Trial) : Trial := ⟨W.c,W.r,W.t,W.z,List.replicate 104 247⟩
+def limitA (W : Trial) (a : ℕ) := if a=0 then 251-W.r else a
+def limitU (W : Trial) (v : ℕ) := if v=0 then 109-W.t else v
+def flood (W : Trial) : Trial := ⟨W.c,W.r,W.t,W.z,List.replicate 107 251⟩
 
 def smallProjection (W : Trial) (v : ℕ) :=
   check (fun i =>
@@ -335,14 +328,14 @@ theorem trimTest.sound {M N : List (List Window)} (h : trimTest W a v M N = true
   obtain ⟨⟨⟨hc,hp⟩,hs⟩,hf⟩ := h
   refine ⟨⟨hc,fun _ hu _ hv => small_sound hp hu hv,?_,?_⟩,?_⟩
   · rintro b u ⟨hu,he,hb,ht⟩ hl
-    change b+W.r≤247 at hb
-    change u+W.t≤106 at ht
-    have hh : u-3 < 104 := by omega
+    change b+W.r≤251 at hb
+    change u+W.t≤109 at ht
+    have hh : u-3 < 107 := by omega
     simp only [Trial.limit,flood,List.getElem?_replicate,ite_eq_left hh,Option.getD_some] at hl
     omega
   · intro b u hu he hb ht hv
     exact scanCap_ok hf hu hu hv (b:=b)
-      (by simp [lowerI];omega) (by simp [upperI];change 2*b+W.r≤247 at hb;omega)
+      (by simp [lowerI];omega) (by simp [upperI];change 2*b+W.r≤251 at hb;omega)
   exact fun _ _ hu => scanHere.sound hs hu hu
 
 end Aster71.Tests

@@ -50,8 +50,8 @@ def adjustedChild (N : Net Ω (Fin 5)) (C : ℕ) (i : Bin)
     (Δ : Finset K) (cut : K → Ideal R) (A : Ideal R) :=
   max 0 ((((fiber Δ cut A).card : ℚ) - adjustment N C i A)/scale)
 
-theorem Regular.family_size (q : Regular N C i j g w Γ Δ cut)
-    (s : Selection N G C E L f (lane k) i j)
+theorem Regular.family_size {lanes : List Bin} (q : Regular N C i j g w Γ Δ cut)
+    (s : Selection N G C E L f lanes i j)
     (P : Ideal R) (hp : P ∈ sponsors N C i Δ cut)
     (ht : value 900000 < closeTime i N C P) :
     (postedRow N C i D Δ cut P).N ≤

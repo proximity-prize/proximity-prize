@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionLower.MidGraphCount
 import ProximityPrize.SubmissionLower.MidGraphCut
 set_option linter.all false
+
 set_option Elab.async false
 
 /-! Transfer the determinant cuts through the regular graph and discharge
@@ -96,27 +97,27 @@ theorem lift_section (he : eqn (sep R) (num d R) ∈ Q)
   exact h
 
 theorem cost_surface (hl : 0 < l) {x y : ℚ} (hx : 0 ≤ x) (hy : y ≤ 166500*x) :
-    (84100/(500*l:ℚ)) * (75084/(500*l:ℚ)) * y ≤ 4270000000/(l:ℚ)^2*x := by
+    (84154/(500*l:ℚ)) * (75163/(500*l:ℚ)) * y ≤ 4212627890/(l:ℚ)^2*x := by
   field_simp
   linarith only [hx,hy]
 
 theorem cost_curve (hl : 0 < l) {x y : ℚ} (hx : 0 ≤ x) (hy : 251*x ≤ y) :
-    42000/(l:ℚ)*x ≤ 84100/(500*l:ℚ)*y := by
+    42000/(l:ℚ)*x ≤ 84154/(500*l:ℚ)*y := by
   field_simp
   linarith only [hx,hy]
 
-theorem pay_surface (hl : 0 < l) (ht : n+1 ≤ 75084*t) :
-    (84100/(500*l:ℚ))*(↑(n+1):ℚ) ≤ (↑(t*(500*l)):ℚ)*
-      ((84100/(500*l:ℚ))*(75084/(500*l:ℚ))) := by
-  have hh : (↑(n+1):ℚ) ≤ 75084*(t:ℚ) := by exact_mod_cast ht
+theorem pay_surface (hl : 0 < l) (ht : n+1 ≤ 75163*t) :
+    (84154/(500*l:ℚ))*(↑(n+1):ℚ) ≤ (↑(t*(500*l)):ℚ)*
+      ((84154/(500*l:ℚ))*(75163/(500*l:ℚ))) := by
+  have hh : (↑(n+1):ℚ) ≤ 75163*(t:ℚ) := by exact_mod_cast ht
   push_cast
   push_cast at hh
   field_simp
   linarith only [hh]
 
-theorem pay_curve (hl : 0 < l) (ht : n+1 ≤ 84100*t) :
-    (↑(n+1):ℚ) ≤ (↑(t*(500*l)):ℚ)*(84100/(500*l:ℚ)) := by
-  have hh : (↑(n+1):ℚ) ≤ 84100*(t:ℚ) := by exact_mod_cast ht
+theorem pay_curve (hl : 0 < l) (ht : n+1 ≤ 84154*t) :
+    (↑(n+1):ℚ) ≤ (↑(t*(500*l)):ℚ)*(84154/(500*l:ℚ)) := by
+  have hh : (↑(n+1):ℚ) ≤ 84154*(t:ℚ) := by exact_mod_cast ht
   push_cast
   push_cast at hh
   field_simp
@@ -129,16 +130,16 @@ theorem expensive (hs : Speeds B l s v) (hs' : 109 ≤ s) (hv : 109 ≤ v)
     (hd : dim (base Q) = 2) (hq' : dim Q = 2)
     (hD : ∀ z ∈ T, eval (j z) (sep R) ≠ 0)
     (hh : Section d R (s/2) ((v+1)/2) e n F) (hne : F ∉ base Q)
-    (ht : 0 < t) (ht' : n+1 ≤ 75084*t) (hf : ∀ z ∈ T,F ∈ thick (j z) t)
+    (ht : 0 < t) (ht' : n+1 ≤ 75163*t) (hf : ∀ z ∈ T,F ∈ thick (j z) t)
     (hex : ¬ Cap (load (base Q) T j (fun _ => 1)) 2
-      ((4270000000/(l:ℚ)^2)*coeff (B.chart E) (base Q) 2)) :
+      ((4212627890/(l:ℚ)^2)*coeff (B.chart E) (base Q) 2)) :
     ∃ P : Ideal (Ext E), Q ≤ P ∧ P.IsPrime ∧ dim P = 1 ∧
       ¬ Cap (load P T (liftPoint (sep R) (num d R) ∘ j) (fun _ => 1)) 1
-        ((84100/(500*l:ℚ))*coeff (chart B hs.pos R) P 1) := by
+        ((84154/(500*l:ℚ))*coeff (chart B hs.pos R) P 1) := by
   have hl := hs.pos
   by_contra! H
   have hu : RateCap (chart B hl R) Q T (liftPoint (sep R) (num d R) ∘ j)
-      (fun _ => 1) 1 (84100/(500*l:ℚ)) := H
+      (fun _ => 1) 1 (84154/(500*l:ℚ)) := H
   obtain ⟨g,hg,hg',hg₀⟩ := lift_section he hs hs' hv hD hh ht hf
   have hc := hu.uniform (P:=Q) (d:=2) (by positivity) (by decide) le_rfl hq hq'
     (hg₀ Q le_rfl hq hne) (lift_allowed hg) hg' (by positivity) (pay_surface hl ht')
@@ -152,9 +153,9 @@ theorem force (hs : Speeds B l s v) (hs' : 109 ≤ s) (hv : 109 ≤ v)
     (hD : ∀ z ∈ T, eval (j z) (sep R) ≠ 0)
     (hp : Q.IsPrime) (hd : dim Q = 1)
     (hex : ¬ Cap (load Q T (liftPoint (sep R) (num d R) ∘ j) (fun _ => 1)) 1
-        ((84100/(500*l:ℚ))*coeff (chart B hs.pos R) Q 1))
+        ((84154/(500*l:ℚ))*coeff (chart B hs.pos R) Q 1))
     (hh : Section d R (s/2) ((v+1)/2) e n F) (ht : 0 < t)
-    (ht' : n+1 ≤ 84100*t) (hf : ∀ z ∈ T,F ∈ thick (j z) t) :
+    (ht' : n+1 ≤ 84154*t) (hf : ∀ z ∈ T,F ∈ thick (j z) t) :
     F ∈ base Q := by
   by_contra hne
   have hl := hs.pos
@@ -172,7 +173,7 @@ theorem project_trace (hs : Speeds B l s v)
     (hD : ∀ z ∈ T, eval (j z) (sep R) ≠ 0)
     (hp : Q.IsPrime) (hd : dim Q = 1)
     (hex : ¬ Cap (load Q T (liftPoint (sep R) (num d R) ∘ j) (fun _ => 1)) 1
-        ((84100/(500*l:ℚ))*coeff (chart B hs.pos R) Q 1)) :
+        ((84154/(500*l:ℚ))*coeff (chart B hs.pos R) Q 1)) :
     Trace B (base Q) (incident (base Q) T j) j l s v 42000 := by
   have hl := hs.pos
   have hsep : sep R ∉ base Q := by
@@ -201,7 +202,7 @@ theorem project_trace (hs : Speeds B l s v)
 /-- Both chart comparisons and the derivative filtration are now
 instantiated on the law supplied by the preliminary surface test. -/
 theorem midgraph_cut (hs : Speeds B l s v) (hs' : 109 ≤ s) (hv : 109 ≤ v)
-    (hr : r.Valid b.d) (hmax : r.surface ≤ 75084) (hn : 2*r.x ≤ n) :
+    (hr : r.Valid b.d) (hmax : r.surface ≤ 75163) (hn : 2*r.x ≤ n) :
     MidCut B j l s v d b ι u n r := by
   intro R a w G T hR ha hw hp hd hsep _hsite hD hreg hj hcheck hex
   have hdata := from_law hR ha hw hs' hv
@@ -209,12 +210,12 @@ theorem midgraph_cut (hs : Speeds B l s v) (hs' : 109 ≤ s) (hv : 109 ≤ v)
   rw [←hbase] at hsep hd hcheck hex
   have hd' := (midgraph_dimension hq he hsep).symm.trans hd
   have hh := room hs hs' hv hdata hsep he
-  have ht : 0 < r.x-18768 := by
+  have ht : 0 < r.x-18788 := by
     obtain ⟨_,hx,_⟩ := hr.bounds
     omega
-  have hcost : r.wt b.d + 1 ≤ 75084*(r.x-18768) :=
-    ((show r.wt b.d < r.surface * (r.x - 18768) from hr.charges.1)).trans_le (Nat.mul_le_mul_right _ hmax)
-  generalize hδ : (18768:ℕ) = δ at ht hcost ⊢
+  have hcost : r.wt b.d + 1 ≤ 75163*(r.x-18788) :=
+    ((show r.wt b.d < r.surface * (r.x - 18788) from hr.charges.1)).trans_le (Nat.mul_le_mul_right _ hmax)
+  generalize hδ : (18788:ℕ) = δ at ht hcost ⊢
   have hvan := hj.check hreg rfl b (y:=r.x) hδ (by omega) hn
   obtain ⟨P,hle,hprime,h₁,hheavy⟩ :=
     expensive hs hs' hv hh hq he hd hd' hD (hdata.check d b ι u hr hn)

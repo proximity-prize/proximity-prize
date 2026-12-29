@@ -29,7 +29,7 @@ def entryFee (d L b u a w y r m e δ : ℕ) :=
   volumeTest b u a w y r d (Contact.limitAt d L m e) L δ
 
 def interval (b u d r n i l a w y m e δ : ℕ) :=
-  decide ((d≤178344 ∧ e*(l+178344-d)+l≤m*178344) ∧ d*a≤Contact.limitAt d l m e ∧ Tests.Below b u (a+b) (w+u) n) &&
+  decide ((d≤178324 ∧ e*(l+178324-d)+l≤m*178324) ∧ d*a≤Contact.limitAt d l m e ∧ Tests.Below b u (a+b) (w+u) n) &&
   meter b u a w y r m e δ &&
   entryFee d i b u a w y r m e δ && entryFee d l b u a w y r m e δ
 
@@ -53,7 +53,7 @@ theorem interval_sound (h : interval b u d r n i l a w y m e δ=true)
     (volume_sound h₁) (volume_sound h₂)
 
 
-structure SlopeStep where
+structure SlopeInterval where
   a : ℕ
   w : ℕ
   m : ℕ
@@ -62,12 +62,12 @@ structure SlopeStep where
   edge : ℕ
   fee : ℕ
 
-def slopeList (d b u n r : ℕ) : ℕ → ℕ → List SlopeStep → Bool
+def slopeList (d b u n r : ℕ) : ℕ → ℕ → List SlopeInterval → Bool
   | i,hi,[] => decide (hi < i)
   | i,hi,t::ts => interval b u d r n i t.edge t.a t.w t.y t.m t.e t.fee &&
       slopeList d b u n r (t.edge+1) hi ts
 
-theorem slopeList_sound {ts : List SlopeStep} (h : slopeList d b u n r i l ts = true)
+theorem slopeList_sound {ts : List SlopeInterval} (h : slopeList d b u n r i l ts = true)
     (hi : i ≤ j) (hl : j ≤ l) : Contact.SlopeSupply d b u n r j := by
   induction ts generalizing i with
   | nil =>
@@ -79,7 +79,7 @@ theorem slopeList_sound {ts : List SlopeStep} (h : slopeList d b u n r i l ts = 
     · exact interval_sound h.1 hi hj
     exact ih h.2 (by omega)
 
-theorem split_grid {ts : List Step} (tall : Tests.Below b u (247+b) (106+u) n)
+theorem split_grid {ts : List Step} (tall : Tests.Below b u (251+b) (109+u) n)
     (low : ∀ r j, b ≤ r → r ≤ b+u → d*b ≤ j → j ≤ l → Contact.SlopeSupply d b u n r j)
     (hi : schedule d b u n (l+1) ts = true) : Contact.GridCertificate d b u n := by
   refine ⟨tall,?_⟩

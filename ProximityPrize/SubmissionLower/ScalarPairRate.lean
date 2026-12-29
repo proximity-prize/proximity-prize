@@ -1,8 +1,8 @@
 import ProximityPrize.SubmissionLower.BevelBill
 import ProximityPrize.SubmissionLower.BevelCouple
 import ProximityPrize.SubmissionLower.ScalarGrid
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 4000000
@@ -139,46 +139,76 @@ theorem rebate_sound (hc : Y₁≤Y₀) (h : Fits a w z p Y₀ m)
   omega
 
 
-def trim (a w z p y r t j : ℕ) :=
-  min y (min (a-10-t) (min ((a+4*p-t-w)/3)
-    (min ((a-10+4*(p-r)-(t-j)-(w-4))/3)
-      (min (a+2*(z+p)-t-w) (a-10+2*(z-1+(p-r))-(t-j)-(w-4))))))
+variable {B : ℕ}
 
-def clipped (a w z p y l r t j δ : ℕ) :=
-  let h := trim a w z p y r t j
-  let v := h+l-14
-  decide (14≤h+l ∧ v≤h) &&
-    checksFit a w z p h t && checksFit (a-10) (w-4) (z-1) (p-r) v (t-j) &&
-    rebateTest 10 4 a w z p 1 r h v t j δ
+def trim (B : ℕ) (a w z p y r t j : ℕ) :=
+  min y (min (a-B-t) (min ((a+4*p-t-w)/3)
+    (min ((a-B+4*(p-r)-(t-j)-(w-4))/3)
+      (min (a+2*(z+p)-t-w) (a-B+2*(z-1+(p-r))-(t-j)-(w-4))))))
+
+def clipped (B : ℕ) (a w z p y l r t j δ : ℕ) :=
+  let h := trim B a w z p y r t j
+  let v := h+l-(B+4)
+  decide ((B+4)≤h+l ∧ v≤h) &&
+    checksFit a w z p h t && checksFit (a-B) (w-4) (z-1) (p-r) v (t-j) &&
+    rebateTest B 4 a w z p 1 r h v t j δ
 
 def bare (w t j : ℕ) := 2*t < 3*w ∨ 2*(t-j) < 3*(w-4)
 instance (w t j : ℕ) : Decidable (bare w t j) := by unfold bare; infer_instance
 
-def testOne (a w z p y l r t j δ : ℕ) :=
-  if bare w t j then Flat.testOrder 10 4 a w y l t j δ else clipped a w z p y l r t j δ
+def testOne (B : ℕ) (a w z p y l r t j δ : ℕ) :=
+  if bare w t j then Flat.testOrder B 4 a w y l t j δ else clipped B a w z p y l r t j δ
 
-def meter (a w z p y l r m e U f : ℕ) :=
-  decide (10≤a ∧ 4≤w ∧ 1≤z ∧ r≤p ∧ l≤a+w-y ∧ 8*f≤U) &&
-  Flat.hotTest (a-10) (w-4) m && hotTest (a-10) (w-4) (z-1) (p-r) m &&
-  Flat.check (fun j => testOne a w z p y l r (m-e*j) j (U-(8-j)*f)) 15
+def extra (_a _w _z _p _y _l _r _t _j : ℕ) := (0:ℕ)
 
-def height (a w z p y r t j : ℕ) :=
-  if bare w t j then Flat.localCap 10 4 a w y t else a+w-trim a w z p y r t j
+def need (B : ℕ) :=
+  max (262144*158+2794449*(B-2)+241*(131071*(B-2)))
+    (max (262144*318+2794449*min (B-3) 5+241*(131071*(B-3)))
+      (262144*397+2794449*min (B-4) 4+241*(131071*(B-4))))
+
+def coupon (B : ℕ) (rare : Bool) (j : ℕ) : ℕ :=
+  if rare then 160*(B+4-j) else B-2-j
+
+def base (B : ℕ) (rare : Bool) : ℕ :=
+  if rare then 160*(B+4)*262144-need B else if B=10 then 262142 else 262144
+
+def rate (B : ℕ) (rare : Bool) : ℕ :=
+  if rare then 241 else if B=10 then 2 else 1
+
+def credit (B : ℕ) (rare : Bool) (_l _r i : ℕ) : ℕ :=
+  base B rare-rate B rare*(i-131071*B)
+
+def tariff (B : ℕ) (rare : Bool) (f i δ : ℕ) : ℕ :=
+  δ+rate B rare*f*(i-131071*B)
+
+variable {rare : Bool}
+
+def checkAt (B : ℕ) (rare : Bool) (a w z p y l r m e U f j : ℕ) :=
+  decide (B≤a ∧ 4≤w ∧ 1≤z ∧ r≤p ∧ l≤a+w-y ∧ coupon B rare 0*f≤U) &&
+  Flat.hotTest (a-B) (w-4) m && hotTest (a-B) (w-4) (z-1) (p-r) m &&
+  testOne B a w z p y l r (m-e*j) j (U-coupon B rare j*f)
+
+def meter (B : ℕ) (rare : Bool) (a w z p y l r m e U f : ℕ) :=
+  Flat.check (fun j =>
+    let x := extra a w z p y l r (m-e*j) j
+    checkAt B rare (a+x) w z p (y+x) l r m e U f j) (B+5)
+
+def height (B : ℕ) (a w z p y r t j : ℕ) :=
+  if bare w t j then Flat.localCap B 4 a w y t else a+w-trim B a w z p y r t j
 
 def column (w z t j : ℕ) := if bare w t j then w-4 else z
 
-def localRank [CharP k 2130706433] (H : Form k) (α β : k) (a w z p y d N t g h l : ℕ) :=
-  finrank k ((stock k a w z p (a+w-y) d N).map (modTestC H α β (a-10) (w-4) g h l t))
+def localRank [CharP k 2130706433] (B : ℕ) (H : Form k) (α β : k) (a w z p y d N t g h l : ℕ) :=
+  finrank k ((stock k a w z p (a+w-y) d N).map (modTestC H α β (a-B) (w-4) g h l t))
 
-theorem local_fee [CharP k 2130706433] (hH : H ∈ frame k 10 4 1 r l)
-    (hu : Raw.index H=4) (h : meter a w z p Y₀ l r m e n f=true)
-    (hp : Precision α β H j) (hj : j≤14) (d N : ℕ) :
-    localRank H α β a w z p Y₀ d N (m-e*j) (column w (z-1) (m-e*j) j) (column w (p-r) (m-e*j) j) (height a w z p Y₀ r (m-e*j) j-l) + (8-j)*f ≤ n := by
-  simp only [meter,Bool.and_eq_true,decide_eq_true_eq] at h
-  obtain ⟨⟨⟨⟨hb,hw,hz,hr,hl,hn⟩,ht⟩,hc⟩,hs⟩ := h
-  have he := Flat.checked hs (by omega : j < 15)
-  have hpay := Nat.mul_le_mul_right f (show 8-j≤8 by omega)
-  suffices hh : localRank H α β a w z p Y₀ d N (m-e*j) (column w (z-1) (m-e*j) j) (column w (p-r) (m-e*j) j) (height a w z p Y₀ r (m-e*j) j-l) ≤ n-(8-j)*f by omega
+theorem local_fee_at [CharP k 2130706433] (hH : H ∈ frame k B 4 1 r l)
+    (hu : Raw.index H=4) (h : checkAt B rare a w z p Y₀ l r m e n f j=true)
+    (hp : Precision α β H j) (hj : j≤(B+4)) (d N : ℕ) :
+    localRank B H α β a w z p Y₀ d N (m-e*j) (column w (z-1) (m-e*j) j) (column w (p-r) (m-e*j) j) (height B a w z p Y₀ r (m-e*j) j-l) + coupon B rare j*f ≤ n := by
+  simp only [checkAt,Bool.and_eq_true,decide_eq_true_eq] at h
+  obtain ⟨⟨⟨⟨hb,hw,hz,hr,hl,hn⟩,ht⟩,hc⟩,he⟩ := h
+  have hpay := Nat.mul_le_mul_right f (show coupon B rare j≤coupon B rare 0 by unfold coupon; split_ifs <;> omega)
+  suffices hh : localRank B H α β a w z p Y₀ d N (m-e*j) (column w (z-1) (m-e*j) j) (column w (p-r) (m-e*j) j) (height B a w z p Y₀ r (m-e*j) j-l) ≤ n-coupon B rare j*f by omega
   unfold testOne at he
   unfold column height
   by_cases h0 : bare w (m-e*j) j
@@ -187,13 +217,13 @@ theorem local_fee [CharP k 2130706433] (hH : H ∈ frame k 10 4 1 r l)
     obtain ⟨t,ht,hB⟩ := Flat.hotTest_sound ht
     simp only [Flat.testOrder,Bool.and_eq_true,decide_eq_true_eq] at he
     obtain ⟨⟨hy,hi,hv⟩,hs⟩ := he
-    have hc' : a+w-Y₀ ≤ Flat.localCap 10 4 a w Y₀ (m-e*j) :=
+    have hc' : a+w-Y₀ ≤ Flat.localCap B 4 a w Y₀ (m-e*j) :=
       Nat.sub_le_sub_left (min_le_left ..) _
-    have hb' : H ∈ frame k 10 4 4 4 l :=
+    have hb' : H ∈ frame k B 4 4 4 l :=
       joint_box.mpr ⟨(joint_box.mp hH).1, hu.le, (index_caps H).1.trans hu.le,
         (index_caps H).2.trans hu.le,(joint_box.mp hH).2.2.2.2⟩
     have hl' : stock k a w z p (a+w-Y₀) d N ≤
-        frame k a w w w (Flat.localCap 10 4 a w Y₀ (m-e*j)) := by
+        frame k a w w w (Flat.localCap B 4 a w Y₀ (m-e*j)) := by
       intro P hP
       obtain ⟨h₁,h₂,_,_,h₅⟩ := joint_box.mp (stock_le hP)
       exact joint_box.mpr ⟨h₁,h₂,(index_caps P).1.trans h₂,(index_caps P).2.trans h₂,h₅.trans hc'⟩
@@ -202,18 +232,18 @@ theorem local_fee [CharP k 2130706433] (hH : H ∈ frame k 10 4 1 r l)
     apply Nat.le_of_add_le_add_right
     refine hx.trans ?_
     unfold Flat.localCap
-    rw [show a+w-Flat.localTrim 10 4 a w Y₀ (m-e*j)-l =
-        a-10+(w-4)-(Flat.localTrim 10 4 a w Y₀ (m-e*j)+l-14) by omega]
+    rw [show a+w-Flat.localTrim B 4 a w Y₀ (m-e*j)-l =
+        a-B+(w-4)-(Flat.localTrim B 4 a w Y₀ (m-e*j)+l-(B+4)) by omega]
     exact Flat.step_sound (Flat.plain_of hi) (Flat.plain_of hv) hs
   simp only [if_neg h0] at he ⊢
   unfold localRank
   obtain ⟨t,hm,hB⟩ := hotTest_sound hc
   simp only [clipped,Bool.and_eq_true,decide_eq_true_eq] at he
   obtain ⟨⟨⟨⟨hy,hs⟩,hi⟩,hv⟩,he⟩ := he
-  have hc' : a+w-Y₀ ≤ a+w-trim a w z p Y₀ r (m-e*j) j :=
+  have hc' : a+w-Y₀ ≤ a+w-trim B a w z p Y₀ r (m-e*j) j :=
     Nat.sub_le_sub_left (min_le_left ..) _
   have hl' : stock k a w z p (a+w-Y₀) d N ≤
-      frame k a w z p (a+w-trim a w z p Y₀ r (m-e*j) j) := by
+      frame k a w z p (a+w-trim B a w z p Y₀ r (m-e*j) j) := by
     intro P hP
     obtain ⟨h₁,h₂,h₃,h₄,h₅⟩ := joint_box.mp (stock_le hP)
     exact joint_box.mpr ⟨h₁,h₂,h₃,h₄,h₅.trans hc'⟩
@@ -221,16 +251,57 @@ theorem local_fee [CharP k 2130706433] (hH : H ∈ frame k 10 4 1 r l)
     (show m-e*j-j ≤ t by omega) _ hl'
   apply Nat.le_of_add_le_add_right
   refine hx.trans ?_
-  rw [show a+w-trim a w z p Y₀ r (m-e*j) j-l =
-    a-10+(w-4)-(trim a w z p Y₀ r (m-e*j) j+l-14) by omega]
+  rw [show a+w-trim B a w z p Y₀ r (m-e*j) j-l =
+    a-B+(w-4)-(trim B a w z p Y₀ r (m-e*j) j+l-(B+4)) by omega]
   exact rebate_sound hs (fit_sound hi) (fit_sound hv) he
+
+theorem local_fee [CharP k 2130706433] (hH : H ∈ frame k B 4 1 r l)
+    (hu : Raw.index H=4) (h : meter B rare a w z p Y₀ l r m e n f=true)
+    (hp : Precision α β H j) (hj : j≤(B+4)) (d N : ℕ) :
+    let x := extra a w z p Y₀ l r (m-e*j) j
+    finrank k ((stock k a w z p (a+w-Y₀) d N).map
+      (modTestC H α β (a+x-B) (w-4) (column w (z-1) (m-e*j) j)
+        (column w (p-r) (m-e*j) j) (height B (a+x) w z p (Y₀+x) r (m-e*j) j-l) (m-e*j))) +
+        coupon B rare j*f ≤ n := by
+  let x := extra a w z p Y₀ l r (m-e*j) j
+  have hc : checkAt B rare (a+x) w z p (Y₀+x) l r m e n f j=true :=
+    by unfold meter at h; have h₀ := Flat.checked h (by omega : j<(B+5)); exact h₀
+  have he := local_fee_at hH hu hc hp hj d N
+  have hi : stock k a w z p (a+w-Y₀) d N ≤ stock k (a+x) w z p (a+x+w-(Y₀+x)) d N := by
+    intro F hF
+    refine stock_mem.mpr fun u hu => ?_
+    obtain ⟨ht,hh⟩ := stock_mem.mp hF u hu
+    obtain ⟨h₀,h₁,h₂,h₃,h₄⟩ := tile.mp ht
+    exact ⟨tile.mpr ⟨h₀.trans (Nat.le_add_right ..),h₁,h₂,h₃,by omega⟩,hh⟩
+  unfold localRank at he
+  exact le_trans (Nat.add_le_add_right (Submodule.finrank_mono (Submodule.map_mono hi)) _) he
 
 variable {ι : Type} [Fintype ι] {pin msg : ι → k} {μ : ι → ℕ} [CharP k 2130706433]
 
-theorem slope_credit (hi : Function.Injective pin) (hc : Fintype.card ι=262144)
+theorem level_credit (hc : Fintype.card ι=262144)
+    (hs : 160*(∑ i,μ i) ≤ need B + 241*(j-131071*B)) (l r : ℕ) :
+    credit B true l r j ≤ ∑ i,coupon B true (μ i) := by
+  have h (i : ι) : 160*(B+4) ≤ 160*μ i+coupon B true (μ i) := by
+    change 160*(B+4) ≤ 160*μ i+160*(B+4-μ i)
+    omega
+  have hh := sum_le_sum (s:=univ) fun i _ => h i
+  simp only [sum_const,card_univ,hc,smul_eq_mul,sum_add_distrib,←mul_sum] at hh
+  change 160*(B+4)*262144-need B-241*(j-131071*B) ≤ _
+  omega
+
+theorem nine_credit (hi : Function.Injective pin) (hc : Fintype.card ι=262144)
     (hp : ∀ i,Precision (pin i) (msg i) H (μ i))
-    (hb : H.totalDegree=10) (hu : Raw.index H=4) (hs : 13 ≤ topSlope H) (d : ℕ) :
-    262144 + d*9 ≤ (∑ i,(8-μ i)) + altitude d H := by
+    (hx : x∈H.support) (ht : Finsupp.weight slope x=topSlope H)
+    (hd : x.degree=9) (hw : x 0<7) (l r : ℕ) :
+    credit 9 false l r (altitude 131071 H) ≤ ∑ i,coupon 9 false (μ i) := by
+  change 262144-1*(altitude 131071 H-1179639) ≤ ∑ i,(7-μ i)
+  have := crest_bound hi hc hp hx ht hw 131071
+  omega
+
+theorem nine_peak (hi : Function.Injective pin) (hc : Fintype.card ι=262144)
+    (hp : ∀ i,Precision (pin i) (msg i) H (μ i))
+    (hb : H.totalDegree=9) (hu : Raw.index H=4) (hs : 13 ≤ topSlope H) (l r : ℕ) :
+    credit 9 false l r (altitude 131071 H) ≤ ∑ i,coupon 9 false (μ i) := by
   have hn : H ≠ 0 := by intro h;rw [h,totalDegree_zero] at hb;omega
   obtain ⟨x,hx,he⟩ := H.support.exists_mem_eq_sup (support_nonempty.mpr hn)
     (fun y => Finsupp.weight slope y)
@@ -238,12 +309,49 @@ theorem slope_credit (hi : Function.Injective pin) (hc : Fintype.card ι=262144)
   have ha : x.degree ≤ H.totalDegree := le_totalDegree hx
   have hw : ord x ≤ Raw.index H := Finset.le_sup (f:=fun x : Shape => ord x) hx
   have hz := hs.trans_eq ht.symm
-  rw [slope_eq,deg_eq] at hz
-  rw [deg_eq] at ha
+  have hd := deg_eq x
+  rw [slope_eq] at hz
   rw [ord_eq] at hw
-  have hl : 9≤x.degree := by rw [deg_eq];omega
-  exact (Nat.add_le_add_left (Nat.mul_le_mul_left d hl) _).trans
-    (crest_bound hi hc hp hx ht (by omega : x 0 < 8) _)
+  exact nine_credit hi hc hp hx ht (by omega) (by omega) l r
+
+theorem crest_credit (hi : Function.Injective pin) (hc : Fintype.card ι=262144)
+    (hp : ∀ i,Precision (pin i) (msg i) H (μ i))
+    (hx : x∈H.support) (ht : Finsupp.weight slope x=topSlope H)
+    (hd : x.degree=9 ∧ x 0≤6 ∨ x.degree=10 ∧ x 0≤7)
+    (l r : ℕ) :
+    credit 10 false l r (altitude 131071 H) ≤ ∑ i,coupon 10 false (μ i) := by
+  change 262142-2*(altitude 131071 H-1310710) ≤ ∑ i,(8-μ i)
+  rcases hd with ⟨hd,hw⟩|⟨hd,hw⟩
+  · let v := fun i => if x 0 < μ i then 1 else (0:ℕ)
+    have hv (i : ι) : 2 ≤ (8-μ i)+2*v i := by unfold v;split <;> omega
+    have hh := sum_le_sum (s:=univ) fun i _ => hv i
+    simp only [sum_const,card_univ,hc,smul_eq_mul,sum_add_distrib,←mul_sum] at hh
+    have hr := roots_bound (J:=univ) (μ:=v) hi (mem_support_iff.mp hx) (fun i _ => by
+      unfold v
+      split
+      · rw [pow_one];exact peak_zero (hp i).divides hx ht ‹_›
+      rw [pow_zero];exact one_dvd _)
+    have hz := Raw.ceiling 131071 H x hx
+    omega
+  have := crest_bound hi hc hp hx ht (by omega : x 0 < 8) 131071
+  omega
+
+theorem slope_credit (hi : Function.Injective pin) (hc : Fintype.card ι=262144)
+    (hp : ∀ i,Precision (pin i) (msg i) H (μ i))
+    (hb : H.totalDegree=10) (hu : Raw.index H=4) (hs : 13 ≤ topSlope H) (l r : ℕ) :
+    credit 10 false l r (altitude 131071 H) ≤ ∑ i,coupon 10 false (μ i) := by
+  have hn : H ≠ 0 := by intro h;rw [h,totalDegree_zero] at hb;omega
+  obtain ⟨x,hx,he⟩ := H.support.exists_mem_eq_sup (support_nonempty.mpr hn)
+    (fun y => Finsupp.weight slope y)
+  have ht : Finsupp.weight slope x = topSlope H := he.symm
+  refine crest_credit hi hc hp hx ht ?_ l r
+  have ha : x.degree ≤ H.totalDegree := le_totalDegree hx
+  have hw : ord x ≤ Raw.index H := Finset.le_sup (f:=fun x : Shape => ord x) hx
+  have hz := hs.trans_eq ht.symm
+  rw [slope_eq,deg_eq] at hz
+  rw [deg_eq] at ha ⊢
+  rw [ord_eq] at hw
+  omega
 
 theorem cap_four (hu : Raw.index H = 4) : Clipped.endWeight H ≤ 1 := by
   refine Finset.sup_le fun x hx => ?_
@@ -273,38 +381,34 @@ theorem topPair_cases (hu : Raw.index H = 4) (htop : Clipped.endWeight H = 1) :
 
 
 
-def advantage (a w z p y l r N i δ : ℕ) :=
-  262144*δ + volume (a-10) (w-4) (z-1) (p-r) (a+w-y-l) 131071 (N-i) <
+def advantage (B : ℕ) (a w z p y l r N i δ : ℕ) :=
+  δ + volume (a-B) (w-4) (z-1) (p-r) (a+w-y-l) 131071 (N-i) <
     volume a w z p (a+w-y) 131071 N
 
-def ticket (a w z p y l r m e U f i δ : ℕ) :=
-  meter a w z p y l r m e U f && decide (
-    262144*U ≤ 262144*δ + (if 13≤l then 1441783-i else 0)*f)
+def ticket (B : ℕ) (rare : Bool) (a w z p y l r m e U f i δ : ℕ) :=
+  meter B rare a w z p y l r m e U f && decide (
+    262144*U ≤ δ + base B rare*f)
 
 theorem separate (hh : Raw.Atom R H) (hi : Function.Injective pin)
     (hp : ∀ i,Precision (pin i) (msg i) H (μ i)) (hc : Fintype.card ι=262144)
-    (hb : H.totalDegree=10) (hu : Raw.index H=4) (ht : Clipped.endWeight H=1)
+    (hb : H.totalDegree=B) (hu : Raw.index H=4) (ht : Clipped.endWeight H=1)
     (hr : DoubleCut.topPair H=r) (hs : topSlope H=l)
-    (hm : ticket a w z p Y₀ l r m e n f (altitude 131071 H) δ=true)
-    (hg : advantage a w z p Y₀ l r q (altitude 131071 H) δ) :
+    (hP : credit B rare l r (altitude 131071 H) ≤ ∑ i,coupon B rare (μ i))
+    (hm : ticket B rare a w z p Y₀ l r m e n f (altitude 131071 H) δ=true)
+    (hg : advantage B a w z p Y₀ l r q (altitude 131071 H) (tariff B rare f (altitude 131071 H) δ)) :
     ∃ F ∈ physical k a w w 131071 q,¬H ∣ F ∧ congruent pin msg (fun i => m-e*μ i) H F := by
-  have hf : H ∈ frame k 10 4 1 r l :=
+  have hf : H ∈ frame k B 4 1 r l :=
     joint_box.mpr ⟨hb.le,hu.le,ht.le,hr.le,hs.le⟩
   rw [ticket,Bool.and_eq_true,decide_eq_true_eq] at hm
-  have hP : (if 13≤l then 1441783-altitude 131071 H else 0) ≤ ∑ i,(8-μ i) := by
-    split
-    next h =>
-      have := slope_credit hi hc hp hb hu (h.trans_eq hs.symm) 131071
-      omega
-    exact Nat.zero_le _
-  have h₀ : volume a w z p (a+w-Y₀) 131071 q ≤ 262144*δ +
+  have h₀ : volume a w z p (a+w-Y₀) 131071 q ≤ tariff B rare f (altitude 131071 H) δ +
       finrank k (reserveC pin msg (fun i => m-e*μ i) H a w z p (a+w-Y₀) 131071 q) := by
     let col₁ i := column w (z-1) (m-e*μ i) (μ i)
     let col₂ i := column w (p-r) (m-e*μ i) (μ i)
-    let col₃ i := height a w z p Y₀ r (m-e*μ i) (μ i)-l
-    let g (i : ι) := modTestC H (pin i) (msg i) (a-10) (w-4) (col₁ i) (col₂ i) (col₃ i) (m-e*μ i)
+    let dx i := extra a w z p Y₀ l r (m-e*μ i) (μ i)
+    let col₃ i := height B (a+dx i) w z p (Y₀+dx i) r (m-e*μ i) (μ i)-l
+    let g (i : ι) := modTestC H (pin i) (msg i) (a+dx i-B) (w-4) (col₁ i) (col₂ i) (col₃ i) (m-e*μ i)
     let T (i : ι) := Image (pin i) (m-e*μ i) ⧸ shadowC H (pin i) (msg i)
-      (a-10) (w-4) (col₁ i) (col₂ i) (col₃ i) (m-e*μ i)
+      (a+dx i-B) (w-4) (col₁ i) (col₂ i) (col₃ i) (m-e*μ i)
     let _ : ∀ i,AddCommGroup (T i) := fun i => by unfold T;infer_instance
     let _ : ∀ i,Module k (T i) := fun i => by unfold T;infer_instance
     let S := stock k a w z p (a+w-Y₀) 131071 q
@@ -316,14 +420,20 @@ theorem separate (hh : Raw.Atom R H) (hi : Function.Injective pin)
         exact ⟨G,hg⟩)
     rw [stock_dim] at ha
     refine ha.trans (Nat.add_le_add_right ?_ _)
-    have hlocal : (∑ i,finrank k (S.map (g i))) + (∑ i,(8-μ i))*f ≤ 262144*n := by
+    have hlocal : (∑ i,finrank k (S.map (g i))) + (∑ i,coupon B rare (μ i))*f ≤ 262144*n := by
       rw [sum_mul,←sum_add_distrib,←hc,←card_univ,←smul_eq_mul,←sum_const]
       refine sum_le_sum fun i _ => local_fee hf hu hm.1 (hp i) ?_ 131071 q
       have := contact_bound hh (hp i).divides
       omega
     have hsum := Nat.mul_le_mul_right f hP
     have hnum := hm.2
-    change (∑ i,finrank k (S.map (g i))) ≤ 262144*δ
+    change (∑ i,finrank k (S.map (g i))) ≤ tariff B rare f (altitude 131071 H) δ
+    have hbase : base B rare ≤ credit B rare l r (altitude 131071 H) +
+        rate B rare*(altitude 131071 H-131071*B) := by unfold credit;omega
+    have hfee := Nat.mul_le_mul_right f hbase
+    rw [Nat.add_mul,show rate B rare*(altitude 131071 H-131071*B)*f =
+      rate B rare*f*(altitude 131071 H-131071*B) by ring] at hfee
+    unfold tariff
     omega
   by_contra! h
   have he : reserveC pin msg (fun i => m-e*μ i) H a w z p (a+w-Y₀) 131071 q ≤
@@ -354,15 +464,15 @@ theorem columns (ha : 131071*a≤n) (hb : shapeTest a w z p l=true) :
     (fun x hx => Nat.sub_add_cancel ((Nat.mul_le_mul_left 131071 (tile.mp hx).1).trans ha))
   rw [he,sum_const,smul_eq_mul,mul_comm]
 
-def volumeTest (a w z p y l r N i δ : ℕ) :=
+def volumeTest (B : ℕ) (a w z p y l r N i δ : ℕ) :=
   let L := a+w-y
-  shapeTest a w z p L && shapeTest (a-10) (w-4) (z-1) (p-r) (L-l) &&
-  decide (131071*a≤N ∧ 131071*(a-10)≤N-i ∧
-    262144*δ+(N-i)*valueCount (a-10) (w-4) (z-1) (p-r) (L-l)+131071*valueDegree a w z p L <
-    N*valueCount a w z p L + 131071*valueDegree (a-10) (w-4) (z-1) (p-r) (L-l))
+  shapeTest a w z p L && shapeTest (a-B) (w-4) (z-1) (p-r) (L-l) &&
+  decide (131071*a≤N ∧ 131071*(a-B)≤N-i ∧
+    δ+(N-i)*valueCount (a-B) (w-4) (z-1) (p-r) (L-l)+131071*valueDegree a w z p L <
+    N*valueCount a w z p L + 131071*valueDegree (a-B) (w-4) (z-1) (p-r) (L-l))
 
-theorem volume_sound (h : volumeTest a w z p Y₀ l r n i δ=true) :
-    advantage a w z p Y₀ l r n i δ := by
+theorem volume_sound (h : volumeTest B a w z p Y₀ l r n i δ=true) :
+    advantage B a w z p Y₀ l r n i δ := by
   simp only [volumeTest,Bool.and_eq_true,decide_eq_true_eq] at h
   obtain ⟨⟨hf,hg⟩,ha,hb,h⟩ := h
   have h₁ := columns ha hf

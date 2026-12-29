@@ -1,0 +1,514 @@
+import ProximityPrize.SubmissionLower.Plain107
+
+set_option Elab.async false
+-- Source module FourthPay107
+section
+set_option Elab.async false
+set_option linter.all false
+set_option autoImplicit false
+set_option maxHeartbeats 3100000
+set_option maxRecDepth 22000
+set_option backward.isDefEq.respectTransparency false
+
+noncomputable section
+namespace Aster71.Swell
+
+open Finset
+open scoped Classical
+variable {a b c d e h i j l m n p q r s t u v w : ℕ}
+
+open MvPolynomial Module Koala73.Geometry Koala73.Loom
+open Layers Raw Census Contact Banner Tests
+open ProximityPrize.Benchmark Koala73.Protocol
+open scoped Pointwise
+local notation "Coord" => Fin 4
+variable {k : Type} [Field k] {fam : Family} {ρ : K →+* k} {z : K}
+  {R H : Form k} {D : Polynomial k} {S : Axis k} {δ γ : ℕ}
+  {μ : I → ℕ} {J : Finset I} {P : Polynomial k}
+
+variable {E Φ : Type} [Field E] [Field Φ] [Algebra E Φ]
+  [Algebra (Polynomial k) E] [IsFractionRing (Polynomial k) E]
+  [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
+  {φ : MvPolynomial Coord E →ₐ[E] Φ}
+  {y : Polynomial Φ}
+
+local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
+local notation "jets" => fieldJet E ρ fam
+
+
+open Clipped Bevel
+
+open Aster71.Contact.Triple
+open Aster71.Step14
+open Aster71.Contact.Triple.LineEight
+variable {f : Info} {x : Bevel.Window} {sheet : Aster71.Step14.Sheet}
+
+open Bevel.Tilt Bevel.Tilt.Four
+theorem fourth14 (he : Clipped.endWeight H=2) (hi : Raw.index H≤7) : topTag H=4 := by
+  have hu : topTag H ≤ 4 := by
+    refine Finset.sup_le fun x hx => ?_
+    have ht : Contact.ord x ≤ Raw.index H := le_sup (f:=Finsupp.weight Fin.val) hx
+    rw [tag4_eq]
+    rw [Contact.ord_eq] at ht
+    omega
+  have hl : Clipped.endWeight H ≤ topTag H / 2 := by
+    refine Finset.sup_le fun x hx => ?_
+    have ht : Finsupp.weight tag4 x ≤ topTag H := le_sup (f:=Finsupp.weight tag4) hx
+    rw [Clipped.tag_eq]
+    rw [tag4_eq] at ht
+    omega
+  omega
+
+theorem quadWidth14 (he : Clipped.endWeight H=2) (hi : Raw.index H≤7)
+    (hp : Bevel.topPair H≤3) :
+    Banner.width (toE H)=6 ∨ Banner.width (toE H)=7 ∧ Raw.index H=7 ∧ Bevel.topPair H=3 := by
+  have hu := (Banner.width_bound (toE H)).trans (base_index H).le
+  have hl : Clipped.endWeight (toE H) ≤ Banner.width (toE H)/3 := by
+    refine Finset.sup_le fun x hx => ?_
+    have ht : Banner.tail x ≤ Banner.width (toE H) := highest Banner.scale _ _ hx
+    rw [Clipped.tag_eq]
+    rw [Banner.tail_eq] at ht
+    omega
+  have hx : Banner.width (toE H) ≤ 3*Bevel.topPair (toE H) := by
+    refine Finset.sup_le fun x hx => ?_
+    have ht : Finsupp.weight DoubleCut.tag x ≤ Bevel.topPair (toE H) := highest DoubleCut.tag _ _ hx
+    change Banner.tail x ≤ _
+    rw [Banner.tail_eq]
+    rw [DoubleCut.tag_eq] at ht
+    omega
+  rw [SlopeTrim.base_pair] at hx
+  rw [Clipped.base_top] at hl
+  omega
+
+theorem sample14 {σ : Affine.Scheme} (g : Inlet ρ fam R E) (hh : PrimeCase fam jets R H)
+    (hu : Raw.index H=6) (htop : Clipped.endWeight H=2)
+    (hl : 8≤H.totalDegree) (hr : H.totalDegree≤17) {gap offset : ℕ}
+    (hσ : σ.1.1=(if gap=2 then (if offset=3 then 24 else 20) else 10))
+    (hbudget : Affine.budget (Affine.lane (if gap=2 then 30 else 31))
+      H.totalDegree (Raw.index H)<(hits fam jets H).card) :
+    ∃ A : Finset K,A⊆hits fam jets H ∧ Affine.budget σ H.totalDegree (Raw.index H)<A.card ∧
+      ∀ z∈A,eval (jets z) (pderiv 3 (pderiv 3 (toE H)))≠0 := by
+  let A := hits fam jets H
+  obtain ⟨table⟩ := g.table
+  let F := pderiv 3 (pderiv 3 H)
+  have hn : F≠0 := second_ne htop
+  have hw : Raw.index F ≤ 0 := index_lo 3 (index_lo 3 hu.le)
+  let bad := fun z : K => eval (jets z) (toE F)=0
+  let B := A.filter bad
+  have hbad : B.card ≤ 170000000000000 := by
+    by_cases hnB : B.Nonempty
+    case neg =>
+      rw [not_nonempty_iff_eq_empty.mp hnB,card_empty]
+      exact Nat.zero_le _
+    have hv : toE F ∈ flat.frame E 15 0 := by
+      rw [flat_mem,base_degree,base_index]
+      exact ⟨(degree_step 3 (degree_step 3 hr)).trans (by decide),hw⟩
+    have hd : ¬toE H ∣ toE F := by
+      intro hd
+      have h := (local_dvd hh.prime hh.degree_pos).mp hd
+      have hx := Raw.index_factor hn h
+      omega
+    have hh' := hh.full.restrict (show B ⊆ A from filter_subset ..) hnB
+    have hroot := hh'.intersection table.toSetup hv hd (fun z hz => (mem_filter.mp hz).2)
+    rw [hu] at hroot
+    have Hpay : Below H.totalDegree 6 15 0 170000000000000 := by
+      generalize H.totalDegree = b at hl hr ⊢
+      interval_cases b <;> decide
+    exact Nat.cast_le.mp (hroot.trans (Below.sound Hpay).le)
+  refine ⟨A.filter (fun z => ¬bad z),filter_subset ..,?_,fun z hz => ?_⟩
+  · have hsum : B.card+(A.filter (fun z => ¬bad z)).card=A.card :=
+      card_filter_add_card_filter_not bad
+    have hn' : 170000000000000≤ income H.totalDegree (Raw.index H) := by
+      rw [hu]
+      generalize H.totalDegree = b at hl hr ⊢
+      interval_cases b <;> decide
+    change Affine.budget (Affine.lane (if gap=2 then 30 else 31))
+      H.totalDegree (Raw.index H)<A.card at hbudget
+    rw [Affine.budget,Affine.amount,hσ]
+    clear * - hsum hn' hbudget hbad
+    by_cases he : gap=2
+    · by_cases hj : offset=3 <;> simp [hj,he,Affine.lane,Affine.budget] at hbudget ⊢ <;> omega
+    simp [he,Affine.lane,Affine.budget] at hbudget ⊢
+    omega
+  rw [pderiv_map,pderiv_map]
+  exact (mem_filter.mp hz).2
+
+theorem sampleSeven {σ : Affine.Scheme} (g : Inlet ρ fam R E) (hh : PrimeCase fam jets R H)
+    (hu : Raw.index H=7) (htop : Clipped.endWeight H=2)
+    (hl : 9≤H.totalDegree) (hr : H.totalDegree≤17) {gap : ℕ}
+    (hσ : σ.1.1=(if gap=2 then 20 else 10))
+    (hbudget : Affine.budget (Affine.lane (if gap=2 then 30 else 31))
+      H.totalDegree (Raw.index H)<(hits fam jets H).card) :
+    ∃ A : Finset K,A⊆hits fam jets H ∧ Affine.budget σ H.totalDegree (Raw.index H)<A.card ∧
+      ∀ z∈A,eval (jets z) (pderiv 3 (pderiv 3 (toE H)))≠0 := by
+  let A := hits fam jets H
+  obtain ⟨table⟩ := g.table
+  let F := pderiv 3 (pderiv 3 H)
+  have hn : F≠0 := second_ne htop
+  have hw : Raw.index F ≤ 1 := index_lo 3 (index_lo 3 hu.le)
+  let bad := fun z : K => eval (jets z) (toE F)=0
+  let B := A.filter bad
+  have hbad : B.card ≤ 170000000000000 := by
+    by_cases hnB : B.Nonempty
+    case neg =>
+      rw [not_nonempty_iff_eq_empty.mp hnB,card_empty]
+      exact Nat.zero_le _
+    have hv : toE F ∈ flat.frame E 15 1 := by
+      rw [flat_mem,base_degree,base_index]
+      exact ⟨(degree_step 3 (degree_step 3 hr)).trans (by decide),hw⟩
+    have hd : ¬toE H ∣ toE F := by
+      intro hd
+      have h := (local_dvd hh.prime hh.degree_pos).mp hd
+      have hx := Raw.index_factor hn h
+      omega
+    have hh' := hh.full.restrict (show B ⊆ A from filter_subset ..) hnB
+    have hroot := hh'.intersection table.toSetup hv hd (fun z hz => (mem_filter.mp hz).2)
+    rw [hu] at hroot
+    have Hpay : Below H.totalDegree 7 15 1 170000000000000 := by
+      generalize H.totalDegree = b at hl hr ⊢
+      interval_cases b <;> decide
+    exact Nat.cast_le.mp (hroot.trans (Below.sound Hpay).le)
+  refine ⟨A.filter (fun z => ¬bad z),filter_subset ..,?_,fun z hz => ?_⟩
+  · have hsum : B.card+(A.filter (fun z => ¬bad z)).card=A.card :=
+      card_filter_add_card_filter_not bad
+    have hn' : 170000000000000≤ income H.totalDegree (Raw.index H) := by
+      rw [hu]
+      generalize H.totalDegree = b at hl hr ⊢
+      interval_cases b <;> decide
+    change Affine.budget (Affine.lane (if gap=2 then 30 else 31))
+      H.totalDegree (Raw.index H)<A.card at hbudget
+    rw [Affine.budget,Affine.amount,hσ]
+    clear * - hsum hn' hbudget hbad
+    by_cases he : gap=2
+    · simp [he,Affine.lane,Affine.budget] at hbudget ⊢
+      omega
+    simp [he,Affine.lane,Affine.budget] at hbudget ⊢
+    omega
+  rw [pderiv_map,pderiv_map]
+  exact (mem_filter.mp hz).2
+
+theorem pick14 {offset : ℕ} {s : Aster71.Step14.Sheet} (h : s.quadBase f offset=true)
+    (hw : q=6 ∨ q=7 ∧ f.u=7 ∧ f.r=3)
+    (fast cut : Bool) :
+    ∃ (N : Nodes) (v : ℕ),
+      let σ := if f.quick then f.prefix offset fast cut else Affine.lane f.lane
+      Affine.stride σ=radius v ∧ s.quadPrice f N v q=true ∧ s.quadPage f σ N=true := by
+  simp only [Aster71.Step14.Sheet.quadBase,Bool.and_eq_true] at h
+  obtain ⟨⟨⟨_,h6⟩,h7⟩,hp⟩ := h
+  have hh : s.quadPrice f s.fast 6 q=true := by
+    rcases hw with rfl|⟨rfl,hu,hr⟩
+    · exact h6
+    rw [if_pos ⟨hu,hr⟩] at h7
+    exact h7
+  by_cases hf : f.quick=true
+  · rw [if_pos hf] at hp
+    simp only [Bool.and_eq_true] at hp
+    have hi := hf
+    rw [Info.quick,decide_eq_true_eq] at hi
+    cases fast
+    · have hq : q=6 := hw.resolve_right (by have := hi.1;omega)
+      subst q
+      refine ⟨s.slow,5,?_⟩
+      rw [if_pos hf]
+      have hstride : Affine.stride (f.prefix offset false cut)=radius 5 := by
+        by_cases he : f.gap=2 <;> by_cases hj : offset=3 <;>
+          simp [Info.prefix,Affine.stride,he,hj,radius]
+      exact ⟨hstride,hp.2,by simpa [Info.prefix] using hp.1.2⟩
+    refine ⟨s.fast,6,?_⟩
+    rw [if_pos hf]
+    exact ⟨rfl,hh,by cases cut; exact hp.1.1.1;exact hp.1.1.2⟩
+  rw [if_neg hf] at hp
+  refine ⟨s.fast,6,?_⟩
+  rw [if_neg hf]
+  exact ⟨Affine.laneStride _,hh,hp⟩
+
+end Aster71.Swell
+end
+end
+
+-- Source module Quad107
+section
+set_option Elab.async false
+set_option linter.all false
+set_option autoImplicit false
+set_option maxHeartbeats 3100000
+set_option maxRecDepth 22000
+set_option backward.isDefEq.respectTransparency false
+
+noncomputable section
+namespace Aster71.Swell
+
+open Finset
+open scoped Classical
+variable {a b c d e h i j l m n p q r s t u v w : ℕ}
+
+open MvPolynomial Module Koala73.Geometry Koala73.Loom
+open Layers Raw Census Contact Banner Tests
+open ProximityPrize.Benchmark Koala73.Protocol
+open scoped Pointwise
+local notation "Coord" => Fin 4
+variable {k : Type} [Field k] {fam : Family} {ρ : K →+* k} {z : K}
+  {R H : Form k} {D : Polynomial k} {S : Axis k} {δ γ : ℕ}
+  {μ : I → ℕ} {J : Finset I} {P : Polynomial k}
+
+variable {E Φ : Type} [Field E] [Field Φ] [Algebra E Φ]
+  [Algebra (Polynomial k) E] [IsFractionRing (Polynomial k) E]
+  [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
+  {φ : MvPolynomial Coord E →ₐ[E] Φ}
+  {y : Polynomial Φ}
+
+local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
+local notation "jets" => fieldJet E ρ fam
+
+
+open Clipped Bevel
+
+open Aster71.Contact.Triple
+open Aster71.Step14
+open Aster71.Contact.Triple.LineEight
+variable {f : Info} {x : Bevel.Window} {sheet : Aster71.Step14.Sheet}
+
+open Bevel.Tilt Bevel.Tilt.Four
+
+theorem Trace.quadSeven {gap : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
+    (hh : PrimeCase fam jets R H) (hd : 620<D.natDegree)
+    (hgate : floorCash (Raw.index H) ≤ cash H.totalDegree (Raw.index H))
+    (hu : Raw.index H≤7) (ht : Clipped.endWeight H=2)
+    (hpair : Bevel.topPair H=r) (hr₃ : r≤3) (hs : topSlope H=H.totalDegree+j)
+    (hm : Means ρ fam E H (data14 H r 2 gap 0))
+    (hc : sheet.check (data14 H r 2 gap 0) j x=true)
+    (hnew : sheet.quadSeven (data14 H r 2 gap 0)=true)
+    (hl : x.lower ≤ altitude (131071+D.natDegree) H)
+    (hr : altitude (131071+D.natDegree) H ≤ x.upper) : False := by
+  let f := data14 H r 2 gap 0
+  obtain ⟨htest,_,_,hwin⟩ := Aster71.Step14.Sheet.terms hc
+  have hwin' : x.quad (f.fund j) H.totalDegree (Raw.index H) j sheet.a sheet.w sheet.z sheet.p sheet.R
+      r sheet.l sheet.d sheet.c=true := hwin
+  obtain ⟨hguard,hstep,hallow,plan⟩ := Bevel.Window.quad_sound hwin' (by omega) τ.tight hl hr
+    (altitude_degree _ hh.prime.ne_zero)
+  obtain ⟨L,hL',hAL,φ,hφ,hff⟩ := field hh.full.prime
+  choose μ hμ using fun i => precision_exists hh.toAtom (grid ρ i) (word ρ fam i)
+  have hdue := τ.grant g hh hm hd rfl rfl hs (fun _ => ht) (fun _ => hpair) (by intro h; cases h)
+    (by intro h; cases h) (by intro h; cases h) (by intro h; cases h) hμ
+  have hpay := Bevel.Window.licensed hguard hr hdue
+  obtain ⟨table⟩ := g.table
+  have hw : Banner.width (toE H)=6 ∨ Banner.width (toE H)=7 ∧ f.u=7 ∧ f.r=3 := by
+    have hw := quadWidth14 (E:=E) ht hu (hpair.le.trans hr₃)
+    rw [hpair] at hw
+    exact hw
+  have ht₄ := fourth14 ht hu
+
+  change sheet.quadSeven f=true at hnew
+  simp only [Aster71.Step14.Sheet.quadSeven,Bool.and_eq_true,decide_eq_true_eq] at hnew
+  obtain ⟨⟨⟨⟨⟨⟨⟨hinfo,hzones⟩,hlane⟩,hfast⟩,hslow⟩,h6⟩,h7s⟩,h7f⟩ := hnew
+  obtain ⟨hu₇,hr₃',hb₉,hb₁⟩ := hinfo
+  change Raw.index H=7 at hu₇
+  change 9≤H.totalDegree at hb₉
+  change H.totalDegree≤17 at hb₁
+  have pick : ∃ (fast : Bool) (δ' : Derivation ℤ L L),
+      Banner.width (toE H)=7 → Affine.Path (f.seven fast) φ δ' table.d (toE H) H.totalDegree := by
+    by_cases h7 : Banner.width (toE H)=7
+    case neg => exact ⟨false,0,fun h => (h7 h).elim⟩
+    have hfull := hh.full
+    rw [hu₇] at hfull
+    have he : (toE H).degreeOf 3=2 := (Clipped.endWeight_eq _).symm.trans
+      ((Clipped.base_top H).trans ht)
+    have hn : pderiv 3 (pderiv 3 (toE H)) ≠ 0 := by
+      rw [pderiv_map,pderiv_map]
+      exact base_ne (second_ne ht)
+
+    obtain ⟨fast,δ',hpath⟩ := Affine.choice7 (if gap=2 then 20 else 10) (by split <;> decide)
+      h7 hfull table hφ hff he hn (by omega) hb₁
+    exact ⟨fast,δ',fun _ => hpath⟩
+  obtain ⟨fast,δ',hpath⟩ := pick
+  let σ := if Banner.width (toE H)=7 then f.seven fast else Affine.lane f.lane
+  have get : ∃ (N : Nodes) (v : ℕ), Affine.stride σ=radius v ∧
+      sheet.quadPrice f N v (Banner.width (toE H))=true ∧ sheet.quadPage f σ N=true := by
+    by_cases h : Banner.width (toE H)=7
+    · have hσ : σ=f.seven fast := if_pos h
+      rw [hσ,h]
+      cases fast
+      · refine ⟨sheet.fast,5,?_,h7s,hslow⟩
+        by_cases he : f.gap=2 <;> simp [Info.seven,Affine.stride,he,radius]
+      exact ⟨sheet.slow,6,rfl,h7f,hfast⟩
+    have hσ : σ=Affine.lane f.lane := if_neg h
+    have he : Banner.width (toE H)=6 := by clear * - hw h;omega
+    rw [hσ,he]
+    exact ⟨sheet.fast,6,Affine.laneStride _,h6,hlane⟩
+  obtain ⟨N,v,hstride,hcost,hpage⟩ := get
+  obtain ⟨page,hchain⟩ := Affine.page_basic hpage
+  have hq : Banner.width (toE H)≤Raw.index H := (Banner.width_bound _).trans hh.full.index.le
+  have hpos : 0<Banner.width (toE H) := by clear * - hw;omega
+  let A : FourthMotion.FrameBounds := ⟨sheet.a,sheet.w,sheet.z,sheet.p,sheet.R⟩
+  have hA : A.allows (toE H) := by
+    unfold FourthMotion.FrameBounds.allows
+    dsimp only [A]
+    rw [base_degree,base_index,Clipped.base_top,SlopeTrim.base_pair,FourthMotion.base_tag,ht,hpair,ht₄]
+    exact ⟨plan.meter.size,plan.meter.width,plan.meter.cap,plan.meter.joint,plan.meter.fourth⟩
+  have charge : ∑ t ∈ range (sheet.w+1),FourthMotion.increment A (A.residual (toE H)) Banner.scale
+      (Banner.width (toE H)) t*N.cost v (Banner.width (toE H)) t ≤ sheet.c := by
+    have ho := FourthMotion.row_order (ω:=Banner.scale) hφ (base_ne hh.prime.ne_zero) hA
+    change ∀ t,(FourthMotion.row _ _ (Banner.width (toE H)) t).card ≤ _ at ho
+    simp only [FourthMotion.FrameBounds.residual,A,base_degree,base_index,Clipped.base_top,
+      SlopeTrim.base_pair,FourthMotion.base_tag,ht,hpair,ht₄] at ho ⊢
+    exact Nodes.bound (FourthMotion.sound hzones.1 hzones.2 ho) hpos hcost
+  obtain ⟨n,hn,y,hy,hroof,h₀⟩ := Bevel.Tilt.Four.interpolateSliding hh.toAtom τ.positive ht hpair ht₄ hs.le (Or.inl hs)
+    (bdr:=N.cost v (Banner.width (toE H))) (π:=S.swap sheet.l)
+    (fun P hv => Bevel.Tilt.Four.stable_axis S P hv) hμ IRSProfile.card_index hpay hφ plan charge
+  have hoff : (fun i => payAt x.level x.stride 0 (μ i)) = fun i => x.level-x.stride*μ i := by
+    funext i
+    simp [payAt,Sprig.supplement]
+  rw [hoff] at hy
+  have ho : Affine.Mixed σ H.totalDegree (Raw.index H) sheet.a sheet.w sheet.l sheet.d
+      (Banner.width (toE H)) n (N.cost v (Banner.width (toE H)) n) := by
+    have he := Affine.bdr_mix page.positive hq hn hchain
+    rw [hstride] at he
+    exact he
+  have hp : Affine.Basics σ H.totalDegree (Raw.index H) sheet.a sheet.w sheet.l sheet.d := page
+  have hi : Raw.index H ≤ 12 := hu.trans (by decide)
+
+  by_cases hf : Banner.width (toE H)=7
+  · specialize hpath hf
+    have hσ : σ=f.seven fast := if_pos hf
+    rw [hσ] at ho hp
+    have hw' : Banner.width (toE H)=Raw.index H := hf.trans hu₇.symm
+    have ho' : Affine.Mixed (f.seven fast) H.totalDegree (Raw.index H) sheet.a sheet.w
+        sheet.l sheet.d (Raw.index H) n (N.cost v (Banner.width (toE H)) n) := by
+      conv => arg 8;rw [←hw']
+      exact ho
+    obtain ⟨I₀,hI,hcard,hsecond⟩ := sampleSeven (σ:=f.seven fast) g hh hu₇ ht hb₉ hb₁ (gap:=gap) rfl hm.money
+    have hh' := hh.full.restrict hI (card_pos.mp (lt_of_le_of_lt (Nat.zero_le _) hcard))
+    apply Affine.rejectSeven hh' table hcard hh.band (hh.toAtom.short g.seed) hpath hsecond hφ hff
+      ρ h₀ (FourthMotion.ordinary hroof) hw' hu₇ hp ho' τ.tight hstep
+    intro z hz i j h₁ h₂
+    obtain ⟨hz',hr⟩ := mem_filter.mp hz
+    exact τ.further hh hi hμ hφ hallow hy (mem_filter.mpr ⟨hI hz',hr⟩) h₁ h₂
+  have hσ : σ=Affine.lane f.lane := if_neg hf
+  rw [hσ] at ho hp
+  exact rejectBExtra (χ:=f.lane) hh.full table hh.large hgate hm.money hh.band (hh.toAtom.short g.seed)
+    hh.mixed hφ hff ρ h₀ (FourthMotion.ordinary hroof) hp ho τ.tight hstep
+    (fun z hz i j h₁ h₂ => τ.further hh hi hμ hφ hallow hy hz h₁ h₂)
+
+theorem Trace.quad14 {gap : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
+    (hh : PrimeCase fam jets R H) (hd : 620<D.natDegree)
+    (hgate : floorCash (Raw.index H) ≤ cash H.totalDegree (Raw.index H))
+    (hu : Raw.index H≤7) (ht : Clipped.endWeight H=2)
+    (hpair : Bevel.topPair H=r) (hr₃ : r≤3) (hs : topSlope H=H.totalDegree+j)
+    (hm : Means ρ fam E H (data14 H r 2 gap 0))
+    (hc : sheet.check (data14 H r 2 gap 0) j x=true)
+    (hl : x.lower ≤ altitude (131071+D.natDegree) H)
+    (hr : altitude (131071+D.natDegree) H ≤ x.upper) : False := by
+  let f := data14 H r 2 gap 0
+  obtain ⟨htest,_,_,hwin⟩ := Aster71.Step14.Sheet.terms hc
+  change sheet.quad f j=true at htest
+  rw [Aster71.Step14.Sheet.quad] at htest
+  split at htest
+  · exact τ.quadSeven g hh hd hgate hu ht hpair hr₃ hs hm hc htest hl hr
+  have hwin' : x.quad (f.fund j) H.totalDegree (Raw.index H) j sheet.a sheet.w sheet.z sheet.p sheet.R
+      r sheet.l sheet.d sheet.c=true := hwin
+  obtain ⟨hguard,hstep,hallow,plan⟩ := Bevel.Window.quad_sound hwin' (by omega) τ.tight hl hr
+    (altitude_degree _ hh.prime.ne_zero)
+  obtain ⟨L,hL',hAL,φ,hφ,hff⟩ := field hh.full.prime
+  choose μ hμ using fun i => precision_exists hh.toAtom (grid ρ i) (word ρ fam i)
+  have hdue := τ.grant g hh hm hd rfl rfl hs (fun _ => ht) (fun _ => hpair) (by intro h; cases h)
+    (by intro h; cases h) (by intro h; cases h) (by intro h; cases h) hμ
+  have hpay := Bevel.Window.licensed hguard hr hdue
+  obtain ⟨table⟩ := g.table
+  have hw : Banner.width (toE H)=6 ∨ Banner.width (toE H)=7 ∧ f.u=7 ∧ f.r=3 := by
+    have hw := quadWidth14 (E:=E) ht hu (hpair.le.trans hr₃)
+    rw [hpair] at hw
+    exact hw
+  have ht₄ := fourth14 ht hu
+  have pick : ∃ (fast cut : Bool) (δ' : Derivation ℤ L L),
+      f.quick=true → Affine.Path (f.prefix j fast cut) φ δ' table.d (toE H) H.totalDegree := by
+    by_cases hf : f.quick=true
+    case neg => exact ⟨false,false,0,fun h => (hf h).elim⟩
+    rw [Info.quick,decide_eq_true_eq] at hf
+    obtain ⟨hu₆,hb₈,hb₁⟩ := hf
+    change Raw.index H=6 at hu₆
+    have hfull := hh.full
+    rw [hu₆] at hfull
+    have he : (toE H).degreeOf 3=2 := (Clipped.endWeight_eq _).symm.trans
+      ((Clipped.base_top H).trans ht)
+    have hn : pderiv 3 (pderiv 3 (toE H)) ≠ 0 := by
+      rw [pderiv_map,pderiv_map]
+      exact base_ne (second_ne ht)
+    obtain ⟨fast,cut,δ',hpath⟩ := Affine.choice (if gap=2 then (if j=3 then 24 else 20) else 10) (by split_ifs <;> decide) ((DoubleCut.base_pair H).trans hpair)
+      hfull table hφ hff he hn hb₈ hb₁
+      (by
+        intro _ he hb
+        apply Koala73.Loom.cap_equiv.mp
+        change Bevel.topSlope (toE H) ≤ 15
+        rw [SlopeTrim.base_slope,hs]
+        split_ifs at he <;> omega)
+      (by
+        intro _ he hb
+        apply Koala73.Loom.cap_equiv.mp
+        change Bevel.topSlope (toE H) ≤ 16
+        rw [SlopeTrim.base_slope,hs]
+        split_ifs at he <;> omega)
+    exact ⟨fast,cut,δ',fun _ => hpath⟩
+  obtain ⟨fast,cut,δ',hpath⟩ := pick
+  obtain ⟨N,v,hstride,hcost,hpage⟩ := pick14 htest hw fast cut
+  let σ := if f.quick then f.prefix j fast cut else Affine.lane f.lane
+  obtain ⟨page,hchain⟩ := Affine.page_basic hpage
+  have hq : Banner.width (toE H)≤Raw.index H := (Banner.width_bound _).trans hh.full.index.le
+  have hpos : 0<Banner.width (toE H) := by clear * - hw;omega
+  let A : FourthMotion.FrameBounds := ⟨sheet.a,sheet.w,sheet.z,sheet.p,sheet.R⟩
+  have hA : A.allows (toE H) := by
+    unfold FourthMotion.FrameBounds.allows
+    dsimp only [A]
+    rw [base_degree,base_index,Clipped.base_top,SlopeTrim.base_pair,FourthMotion.base_tag,ht,hpair,ht₄]
+    exact ⟨plan.meter.size,plan.meter.width,plan.meter.cap,plan.meter.joint,plan.meter.fourth⟩
+  have charge : ∑ t ∈ range (sheet.w+1),FourthMotion.increment A (A.residual (toE H)) Banner.scale
+      (Banner.width (toE H)) t*N.cost v (Banner.width (toE H)) t ≤ sheet.c := by
+    have ho := FourthMotion.row_order (ω:=Banner.scale) hφ (base_ne hh.prime.ne_zero) hA
+    change ∀ t,(FourthMotion.row _ _ (Banner.width (toE H)) t).card ≤ _ at ho
+    simp only [FourthMotion.FrameBounds.residual,A,base_degree,base_index,Clipped.base_top,
+      SlopeTrim.base_pair,FourthMotion.base_tag,ht,hpair,ht₄] at ho ⊢
+    simp only [Aster71.Step14.Sheet.quadBase,Bool.and_eq_true,decide_eq_true_eq] at htest
+    exact Nodes.bound (FourthMotion.sound htest.1.1.1.1 htest.1.1.1.2 ho) hpos hcost
+  obtain ⟨n,hn,y,hy,hroof,h₀⟩ := Bevel.Tilt.Four.interpolateSliding hh.toAtom τ.positive ht hpair ht₄ hs.le (Or.inl hs)
+    (bdr:=N.cost v (Banner.width (toE H))) (π:=S.swap sheet.l)
+    (fun P hv => Bevel.Tilt.Four.stable_axis S P hv) hμ IRSProfile.card_index hpay hφ plan charge
+  have hoff : (fun i => payAt x.level x.stride 0 (μ i)) = fun i => x.level-x.stride*μ i := by
+    funext i
+    simp [payAt,Sprig.supplement]
+  rw [hoff] at hy
+  have ho : Affine.Mixed σ H.totalDegree (Raw.index H) sheet.a sheet.w sheet.l sheet.d
+      (Banner.width (toE H)) n (N.cost v (Banner.width (toE H)) n) := by
+    have he := Affine.bdr_mix page.positive hq hn hchain
+    rw [hstride] at he
+    exact he
+  have hp : Affine.Basics σ H.totalDegree (Raw.index H) sheet.a sheet.w sheet.l sheet.d := page
+  have hi : Raw.index H ≤ 12 := hu.trans (by decide)
+  by_cases hf : f.quick=true
+  · specialize hpath hf
+    have hσ : σ=f.prefix j fast cut := if_pos hf
+    rw [hσ] at ho hp
+    rw [Info.quick,decide_eq_true_eq] at hf
+    obtain ⟨hu₆,hb₈,hb₁⟩ := hf
+    change Raw.index H=6 at hu₆
+    have hw' : Banner.width (toE H)=Raw.index H := by clear * - hu₆ hw hq;omega
+    have hW : DoubleCut.spanIndex 3 (toE H) = 2*3 := by
+      change Banner.width (toE H)=6
+      exact hw'.trans hu₆
+    have ho' : Affine.Mixed (f.prefix j fast cut) H.totalDegree (Raw.index H) sheet.a sheet.w
+        sheet.l sheet.d (Raw.index H) n (N.cost v (Banner.width (toE H)) n) := by
+      conv => arg 8;rw [←hw']
+      exact ho
+    obtain ⟨I₀,hI,hcard,hsecond⟩ := sample14 (σ:=f.prefix j fast cut) g hh hu₆ ht hb₈ hb₁ (gap:=gap) (offset:=j) rfl hm.money
+    have hh' := hh.full.restrict hI (card_pos.mp (lt_of_le_of_lt (Nat.zero_le _) hcard))
+    apply Affine.rejectWide hh' table hcard hh.band (hh.toAtom.short g.seed) hpath hsecond hφ hff
+      ρ h₀ (FourthMotion.widen hroof) hW hu₆ hp (Or.inr rfl) ho' τ.tight hstep
+    intro z hz i j h₁ h₂
+    obtain ⟨hz',hr⟩ := mem_filter.mp hz
+    exact τ.further hh hi hμ hφ hallow hy (mem_filter.mpr ⟨hI hz',hr⟩) h₁ h₂
+  have hσ : σ=Affine.lane f.lane := if_neg hf
+  rw [hσ] at ho hp
+  exact rejectBExtra (χ:=f.lane) hh.full table hh.large hgate hm.money hh.band (hh.toAtom.short g.seed)
+    hh.mixed hφ hff ρ h₀ (FourthMotion.ordinary hroof) hp ho τ.tight hstep
+    (fun z hz i j h₁ h₂ => τ.further hh hi hμ hφ hallow hy hz h₁ h₂)
+end Aster71.Swell
+end
+end

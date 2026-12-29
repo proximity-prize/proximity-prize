@@ -51,7 +51,7 @@ def Third.charge (C : Third) (u : ℕ) :=
 
 def thirdOK (W : Trial) (C : Third) (A U : ℕ) (b u n floor e v : ℕ) :=
   let V := C.plan
-  let burden := n+247+C.charge (U-v)
+  let burden := n+251+C.charge (U-v)
   let m := target-burden-1
   decide (graphI e v (W.price v) true ∨
     (priority b u < priority e v ∧ primary.price v ≤ W.price v) ∨
@@ -67,9 +67,9 @@ def thirdOK (W : Trial) (C : Third) (A U : ℕ) (b u n floor e v : ℕ) :=
 def paidOK (W : Trial) (A U : ℕ) (next : ℕ → ℕ → Third)
     (b u n floor : ℕ) (xs : List (Voucher b u floor)) :=
   decide (W.r ≤ b ∧ W.t ≤ u ∧ Ahead b u floor W.z ∧
-      n+247+W.price U < target) &&
+      n+251+W.price U < target) &&
     limits W (fun e v =>
-      decide (v≤12 ∧ e≤broad.limit v ∧ (Below e v (247+e) (106+v) (W.price v))) &&
+      decide (v≤12 ∧ e≤broad.limit v ∧ (Below e v (251+e) (109+v) (W.price v))) &&
         (listed xs e v (W.price v) || thirdOK W (next e v) A U b u n floor e v))
 
 def Compact (b u floor A U : ℕ) :=
@@ -83,6 +83,24 @@ structure CompactBill (b u n floor : ℕ) : Prop where
 inductive Climb (b u : ℕ) : ℕ → Prop where
   | base : Climb b u (primary.price u)
   | step {n floor : ℕ} : Climb b u floor → CompactBill b u n floor → Climb b u n
+
+def Voucher.mono {b u f₁ f₂ : ℕ} (hf : f₁ ≤ f₂) (v : Voucher b u f₁) : Voucher b u f₂ :=
+  ⟨v.degree, v.weight, v.amount, by
+    rcases v.proof with h|h
+    · left
+      refine ⟨by have h1 := h.1; unfold Below at h1 ⊢; omega, h.2.1, fun L hh h1 h2 h3 => ?_⟩
+      obtain ⟨a,w,l,m,e,δ,i,j,x,y,o,o',hx,hy,hA,hB,hC,hD⟩ := (h.2.2 L hh h1 h2 h3).exists_data
+      exact ⟨a,w,l,m,e,δ,i,j,x,y,o,o',by unfold Swell.Allows at hx ⊢; omega,hy,hA,hB,hC,hD⟩
+    · right
+      refine ⟨by have h1 := h.left; unfold Below at h1 ⊢; omega, h.right, fun L h1 h2 => ?_⟩
+      obtain ⟨a,w,m,e,δ,hm,hg,s1,s2⟩ := h.supply L h1 h2
+      refine ⟨a,w,m,e,δ,hm,hg,?_,s2⟩
+      unfold Contact.PairBudget at s1 ⊢
+      rcases s1 with hx|⟨h₁,h₂,h₃,h₄⟩
+      · left
+        unfold Below at hx ⊢
+        exact lt_of_lt_of_le hx (Nat.mul_le_mul_left 720 hf)
+      · exact Or.inr ⟨h₁,h₂,h₃,lt_of_lt_of_le h₄ (Nat.mul_le_mul_left 720 hf)⟩⟩
 
 end Aster71.Tests
 end
@@ -126,8 +144,8 @@ theorem compactSecondAux (src : Source ρ fam R E) (fit : Fits fam 132078)
     (hs : ∃ F : Form k, Seed fam jets (H*F) ∧ F.totalDegree ≤ A ∧ Raw.index F ≤ U) (hw : Trimmed W A U)
     (h₁ : W.r≤H.totalDegree) (h₂ : W.t≤Raw.index H)
     (h₃ : Ahead H.totalDegree (Raw.index H) floor W.z)
-    (h₄ : n+247+W.price U<target)
-    (hb : ∀ e v, possible W e v → Below e v (247+e) (106+v) (W.price v)) :
+    (h₄ : n+251+W.price U<target)
+    (hb : ∀ e v, possible W e v → Below e v (251+e) (109+v) (W.price v)) :
     ∃ G, Excess fam jets R H G W ∧ Rich fam jets R G (W.price (Raw.index G)) ∧
       G.totalDegree ≤ W.limit (Raw.index G) ∧
       ∃ S, Seed fam jets S ∧ Excess fam jets S H G W ∧
@@ -144,7 +162,7 @@ theorem compactSecondAux (src : Source ρ fam R E) (fit : Fits fam 132078)
   have h' : Rich fam jets (H*F) H floor :=
     ⟨⟨h.prime,dvd_mul_right ..,h.positive⟩,h.full,h.large⟩
   obtain ⟨G,hG⟩ := hF.retry_cap q.toSetup h'.divides hy
-    (lt_of_le_of_lt (Nat.add_le_add_right (Nat.add_le_add_right hn 247) _) h₄)
+    (lt_of_le_of_lt (Nat.add_le_add_right (Nat.add_le_add_right hn 251) _) h₄)
   obtain ⟨hg,hk⟩ := hG.focus_trim q hF hw
     (by rw [limitA,ite_eq_right (Nat.ne_of_gt hA)];exact hx)
     (by rw [limitU,ite_eq_right (Nat.ne_of_gt hU)];exact hy)
@@ -158,8 +176,8 @@ theorem compactSecond (src : Source ρ fam R E) (fit : Fits fam 132078)
     (hs : Compact H.totalDegree (Raw.index H) floor A U) (hw : Trimmed W A U)
     (h₁ : W.r≤H.totalDegree) (h₂ : W.t≤Raw.index H)
     (h₃ : Ahead H.totalDegree (Raw.index H) floor W.z)
-    (h₄ : n+247+W.price U<target)
-    (hb : ∀ e v, possible W e v → Below e v (247+e) (106+v) (W.price v)) :
+    (h₄ : n+251+W.price U<target)
+    (hb : ∀ e v, possible W e v → Below e v (251+e) (109+v) (W.price v)) :
     ∃ G, Excess fam jets R H G W ∧ Rich fam jets R G (W.price (Raw.index G)) ∧
       G.totalDegree ≤ W.limit (Raw.index G) ∧
       ∃ S, Seed fam jets S ∧ Excess fam jets S H G W ∧
@@ -206,7 +224,7 @@ theorem advanceCompact {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 1
   · exact h'.large.not_ge ((early h' hl hdeg).trans hh)
   let C := next G.totalDegree (Raw.index G)
   let V := C.plan
-  have hm : (hits fam jets G).card ≤ target-(n+247+C.charge (U-Raw.index G))-1 := by
+  have hm : (hits fam jets G).card ≤ target-(n+251+C.charge (U-Raw.index G))-1 := by
     rcases choice with he|⟨hl,hu',he⟩|⟨ha,hb'⟩|⟨ha,hb',hc⟩|⟨hcase,hc⟩
     · exact h'.graph q src.seed (graph_sound he) (fun _ => rfl)
     · exact (early h' hl (by omega)).trans he
@@ -221,11 +239,11 @@ theorem advanceCompact {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 1
     hg.reserve q.toSetup hrH hrG hd₁ hd₂ hf₁.sound hf₂.sound
   have hu' : Raw.index R₀ ≤ U-Raw.index G + Raw.index (H*G) := by
     rw [index_mul h.prime.ne_zero h'.prime.ne_zero];omega
-  have hc : (hits fam jets (H*G)).card+247+C.charge (U-Raw.index G)<target := by
+  have hc : (hits fam jets (H*G)).card+251+C.charge (U-Raw.index G)<target := by
     rw [hits,locus_mul]
     have hb := (card_union_le (hits fam jets H) (hits fam jets G)).trans (Nat.add_le_add hn hm)
     unfold hits at hb
-    change n+247+C.charge (U-Raw.index G)<target at fee
+    change n+251+C.charge (U-Raw.index G)<target at fee
     omega
   obtain ⟨Q,hQ⟩ := hr.retry_cap (W:=V) q.toSetup hg.joint hu' (lt_of_le_of_lt (Nat.add_le_add_left (le_max_left ..) _) hc)
   change 0<C.degree at pa
@@ -259,7 +277,7 @@ theorem advanceCompact {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 1
   have hu'' : Raw.index R₀ ≤ U-Raw.index G-Raw.index Q + Raw.index (H*G*Q) := by
     rw [index_mul hne hq.prime.ne_zero,index_mul h.prime.ne_zero h'.prime.ne_zero]
     omega
-  have hch : (hits fam jets (H*G*Q)).card+247+T.price (U-Raw.index G-Raw.index Q)<target := by
+  have hch : (hits fam jets (H*G*Q)).card+251+T.price (U-Raw.index G-Raw.index Q)<target := by
     have hle : (hits fam jets (H*G*Q)).card ≤ (hits fam jets (H*G)).card + (hits fam jets Q).card := by
       rw [hits,locus_mul]; exact card_union_le ..
     have hcost : T.price (U-Raw.index G-Raw.index Q)+T.price (Raw.index Q) ≤ C.charge (U-Raw.index G) := by

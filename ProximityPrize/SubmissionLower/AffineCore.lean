@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionLower.AffineRadical
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 section
 set_option maxHeartbeats 1500000
@@ -99,7 +99,7 @@ theorem derivative_axis [CharP E 2130706433] (hc : H.degreeOf 3 < 2130706433)
   subst i
   exact partial_drop hc (mem_vars_iff_degreeOf_ne_zero.mp hi) hd
 
-theorem quad_active [CharP E 2130706433] (hw : WeightCap Fin.val 6 H) (hb : H.totalDegree ≤ 16) :
+theorem quad_active [CharP E 2130706433] (hw : WeightCap Fin.val 6 H) (hb : H.totalDegree ≤ 17) :
     active (pd 3 (pd 3 H)) 0 ∧ active (middle H) 2 ∧ active (rootPart H) 2 := by
   obtain ⟨h₁,h₂,h₃⟩ := quad_ranges hw (by decide)
   obtain ⟨h₄,h₅,h₆⟩ := quad_ranges (WeightCap.of_total hb) (by decide)

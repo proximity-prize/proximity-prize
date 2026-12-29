@@ -142,11 +142,11 @@ theorem doubled {F : R} (hF : F ∈ tile slots (2*d) (2*w₁) (fun i => 2*seedCa
   simp only [tile,←mul_assoc] at hF ⊢
   exact tr.lift (n:=n*2) hF
 theorem regular (hw : 1 ≤ w₁) (hd : w₁ ≤ d) (hm : w₁ = 2*m)
-    (hs : Γ' ⊆ Γ) (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hh : h ≤ 5473) (hΓ : Γ ⊆ Δ)
+    (hs : Γ' ⊆ Γ) (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hh : h ≤ 5485) (hΓ : Γ ⊆ Δ)
     (hF : Bound Q₁ d w₁ (seedCap a₁))
     (hz : ∀ z ∈ Γ', eval (physicalPoint g w₀ z) Q₁ = 0)
     (hv : ∀ z ∈ Γ', eval (physicalPoint g w₀ z) (pderiv 2 Q₁) ≠ 0) :
-    (Γ'.card:ℚ) ≤ 262880*q := by
+    (Γ'.card:ℚ) ≤ 263132*q := by
   have hx : ∀ z ∈ Γ', aeval (point g w₀ z) (includeRaw Q₁) = 0 :=
     fun z h => by rw [raw_eval,hz z h,map_zero]
   have hr : ∀ z ∈ Γ', eval (point g w₀ z) (includeRaw (implicitMotor Q₁).B) ≠ 0 := by
@@ -163,7 +163,7 @@ theorem regular (hw : 1 ≤ w₁) (hd : w₁ ≤ d) (hm : w₁ = 2*m)
   have hu : Ruling.Tuned.Coverage tr.J tr.e (2*d) (2*w₁) (fun i => 2*tr.b i) :=
     Ruling.Tuned.Coverage.of_coordinates hd'.positive (hd'.positive.trans hd'.range)
       (fun i => .inl (Nat.mul_pos (by decide) (tr.pos i)))
-  have h₁ : (Γ'.card:ℚ) ≤ 65720^1 * mixed tr.J (List.replicate 1
+  have h₁ : (Γ'.card:ℚ) ≤ 65783^1 * mixed tr.J (List.replicate 1
       (tile tr.e (2*d) (2*w₁) (fun i => 2*tr.b i) 2)) := by
     refine hu.price hd'.range hA (fun i _ => hg i) pk hh (hs.trans hΓ) ?_ ?_
       (tr.inj.mono (Finset.coe_subset.mpr hs)) tr.prime le_rfl tr.size
@@ -531,10 +531,10 @@ theorem grant_motion (hg : ∃ Q : Raw, Grant g w₀ Γ d w₁ a₁ Q)
     exact doubled_nonzero hz'
   exact ⟨H,hH.2.1.mono_idx (by omega),hH.2.2,hH.usable hm hd (.inr (.inr rfl)) hw⟩
 theorem Trace.payment (tr : Trace g w₀ Γ k d (2*m+2) a₁ q)
-    (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hh : h ≤ 5473) (hΓ : Γ ⊆ Δ)
+    (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hh : h ≤ 5485) (hΓ : Γ ⊆ Δ)
     (hd : 2*m+2 ≤ d) (hl : d < p7000) (hq : 0 ≤ q)
     (hn : q+1 < grantSize d m a₁) (hc : a₁ < Γ.card) :
-    (Γ.card:ℚ) ≤ 262881*q := by
+    (Γ.card:ℚ) ≤ 263133*q := by
   by_cases ht : (Γ.card:ℚ) ≤ q
   · linarith
   obtain ⟨H,hH,hz,hv⟩ := grant_motion (tr.grant (m:=m) (by omega) (by omega) hq hn (lt_of_not_ge ht)) hc hl
@@ -616,9 +616,9 @@ theorem jet_trace (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hs : Γ ⊆ Δ) (hp
   intro n F hF
   obtain ⟨f,hf,rfl⟩ := pull_jet (d:=11003) (w:=3612) (n:=n) hF
   exact ⟨f,hf,fun z => jets_eval ..⟩
-theorem jet_count (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hh : h ≤ 5473) (hs : Γ ⊆ Δ) (hp : P.IsPrime)
+theorem jet_count (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hh : h ≤ 5485) (hs : Γ ⊆ Δ) (hp : P.IsPrime)
     (hd : dim (jetIdeal P) = 1) (hz : On g w₀ P Γ) (hc : jetMass P ≤ 2600000) :
-    (Γ.card:ℚ) ≤ 2892479643 * jetMass P := by
+    (Γ.card:ℚ) ≤ 2895252399 * jetMass P := by
   have hx := jetMass_nn P
   rcases Γ.eq_empty_or_nonempty with rfl | h₀
   · simp only [card_empty,Nat.cast_zero]
@@ -653,9 +653,9 @@ theorem jet_trace_four (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hs : Γ ⊆ Δ
   intro n F hF
   obtain ⟨f,hf,rfl⟩ := pull_jet (d:=22006) (w:=7224) (n:=n) hF
   exact ⟨f,hf,fun z => jets_eval ..⟩
-theorem jet_count_four (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hh : h ≤ 5473) (hs : Γ ⊆ Δ) (hp : P.IsPrime)
+theorem jet_count_four (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hh : h ≤ 5485) (hs : Γ ⊆ Δ) (hp : P.IsPrime)
     (hd : dim (jetIdeal P) = 1) (hz : On g w₀ P Γ) (hc : jetMass P ≤ 3160590) :
-    (Γ.card:ℚ) ≤ 5784959286 * jetMass P := by
+    (Γ.card:ℚ) ≤ 5790504798 * jetMass P := by
   have hx := jetMass_nn P
   rcases Γ.eq_empty_or_nonempty with rfl | h₀
   · simp only [card_empty,Nat.cast_zero]

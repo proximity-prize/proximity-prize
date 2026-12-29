@@ -30,11 +30,11 @@ variable {ι : Type} {pin msg : ι → k}
 variable {μ : ι → ℕ}
 
 def Balance [Fintype ι] (L : ℕ) (μ : ι → ℕ) :=
-  ∀ M, M*178344 ≤ (∑ i, (M-μ i)) + L
+  ∀ M, M*178324 ≤ (∑ i, (M-μ i)) + L
 
 theorem unmarked [CharP k 2130706433] [Fintype ι] (hi : Function.Injective pin)
     {P : Polynomial k} (hp : P.natDegree ≤ d) {J : Finset ι}
-    (hs : ∀ i ∈ J, P.eval (pin i) = msg i) (hc : J.card=178344)
+    (hs : ∀ i ∈ J, P.eval (pin i) = msg i) (hc : J.card=178324)
     (hμ : ∀ i, Precision (pin i) (msg i) H (μ i))
     (hn : eval (state P) H ≠ 0) : Balance (altitude d H) μ := by
   have hr := (roots_bound (J:=J) (μ:=μ) hi hn
@@ -55,41 +55,41 @@ theorem payAt_le (ht : 5*ξ≤e) (m j : ℕ) : payAt m e ξ j ≤ m := by
 
 def quota (χ b M : ℕ) :=
   if 2 ≤ M ∧ M ≤ 7 then
-    if χ = 5 ∧ M = 7 then 1441783 else (M-1)*178344+2*131071
+    if χ = 5 ∧ M = 7 then 1441783 else (M-1)*178324+2*131071
   else if M = 8 then
     if χ = 2 then 1572854
-    else if χ = 3 then 1463277
+    else if χ = 3 then 1463217
     else if b ≤ 10 then 1441783 else 0
   else if M = 9 then
-    if χ = 3 ∨ χ = 5 then 1678150
-    else if χ = 0 then 1594348 else 0
+    if χ = 3 ∨ χ = 5 then 1678100
+    else if χ = 0 then 1594288 else 0
   else 0
 
 def enhanced (χ b M L₁ g h : ℕ) :=
   let d := 131071+h
-  max (if b=11 ∧ χ%10=0 ∧ L₁=12 ∧ M=9 then 618832+8*d else 0) (max (if b=11 ∧ χ%10=0 ∧ L₁=11 ∧ M=9 then 6*178344+83800+4*d else 0) (max (if χ=18 ∧ M=9 then 1416006+2*d else 0)
-    (max (if χ=17 ∧ M=9 then min (262144+178344+9*d) (178344+11*d) else 0)
+  max (if b=11 ∧ χ%10=0 ∧ L₁=12 ∧ M=9 then 618812+8*d else 0) (max (if b=11 ∧ χ%10=0 ∧ L₁=11 ∧ M=9 then 6*178324+83820+4*d else 0) (max (if χ=18 ∧ M=9 then 1416006+2*d else 0)
+    (max (if χ=17 ∧ M=9 then min (262144+178324+9*d) (178324+11*d) else 0)
     (max (if χ=17 ∧ M=10 then 524286+10*d else 0)
-    (max (if b=8 ∧ M=8 then 6*178344+3*d else 0) (max (if b=9 ∧ χ=26 ∧ M=8 then 6*178344+3*d else 0)
+    (max (if b=8 ∧ M=8 then 6*178324+3*d else 0) (max (if b=9 ∧ χ=26 ∧ M=8 then 6*178324+3*d else 0)
     (max (if b=9 ∧ χ=27 ∧ M=7 then 262144+9*d else 0)
     (max (if b=10 ∧ χ=26 ∧ M=10 then 524288+10*d else 0)
     (max (if b=10 ∧ χ=26 ∧ M=8 then 524286+8*d else 0)
     (max (if b=10 ∧ χ=27 ∧ M=9 then 524288+9*d else 0)
     (max (if b=10 ∧ χ=28 ∧ M=8 then 262144+10*d else 0)
-    (max (if b=10 ∧ χ=28 ∧ M=9 then 3*178344+83800+8*d else 0)
+    (max (if b=10 ∧ χ=28 ∧ M=9 then 3*178324+83820+8*d else 0)
     (max (if b=10 ∧ χ=29 ∧ M=10 then 524288+10*d else 0)
-    (max (if b=10 ∧ χ=29 ∧ M=9 then 3*178344+83800+8*d else 0)
-    (max (if b=10 ∧ χ=29 ∧ M=8 then 6*178344+3*d else 0)
+    (max (if b=10 ∧ χ=29 ∧ M=9 then 3*178324+83820+8*d else 0)
+    (max (if b=10 ∧ χ=29 ∧ M=8 then 6*178324+3*d else 0)
     (max (if b=12 ∧ g=3 ∧ χ=14 ∧ M=10 then 524286+10*d else 0)
     (max (if b=12 ∧ g=3 ∧ χ=16 ∧ M=9 then 524286+9*d else 0)
-    (max (if χ<20 then M*178344 else 0)
-    (max (if 2≤M ∧ M≤7 then (M-1)*178344+2*d else 0)
+    (max (if χ<20 then M*178324 else 0)
+    (max (if 2≤M ∧ M≤7 then (M-1)*178324+2*d else 0)
     (max (if M=8 ∧ b≤10 then 262144+9*d else 0)
     (max (if 4≤g ∧ b-3≤M ∧ b≤13 then 262144+(b-1)*d else 0)
-    (max (if M=9 ∧ b=12 ∧ (3≤g ∨ χ=25) then min (262144+178344+9*d) (178344+11*d) else 0)
+    (max (if M=9 ∧ b=12 ∧ (3≤g ∨ χ=25) then min (262144+178324+9*d) (178324+11*d) else 0)
     (max (if M=8 ∧ χ%10=1 then 262144+10*d else 0)
-    (max (if M=9 ∧ χ%10=3 then 2*262144+5*178344+2*d else 0)
-    (max (if M=9 ∧ χ%10=0 then 6*178344+4*d else 0)
+    (max (if M=9 ∧ χ%10=3 then 2*262144+5*178324+2*d else 0)
+    (max (if M=9 ∧ χ%10=0 then 6*178324+4*d else 0)
     (max (if 5≤g ∧ b-4≤M then 262144+(b-1)*d else 0)
     (max (if 6≤g ∧ b-5≤M then 262144+b*d else 0)
     (max (if 5≤g ∧ b-2≤M ∧ b≤12 then 262144+b*d else 0)
@@ -97,7 +97,7 @@ def enhanced (χ b M L₁ g h : ℕ) :=
 
 def spill (χ b M g : ℕ) :=
   let u := if χ≤31 then 6 else 7
-  max (if u=6 ∧ b≤11 then (if M=7 then 1310710 else if M=8 then 1441781 else if M=9 then 1572852 else 0) else 0) (max (if χ%2=1 then M*178344 else 0)
+  max (if u=6 ∧ b≤11 then (if M=7 then 1310710 else if M=8 then 1441781 else if M=9 then 1572852 else 0) else 0) (max (if χ%2=1 then M*178324 else 0)
     (max (if u≤g+1 ∧ b<M+g then 262144+(b+g-u)*131071 else 0)
       (if u=6 ∧ 4≤g ∧ b≤13 ∧ b≤M+3 then 262144+(b-1)*131071 else 0)))
 

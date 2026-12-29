@@ -248,10 +248,11 @@ theorem tight (reg : Register N C E i pool b r) (ss : WindowSurvey N G C E rows)
     (thin : l₀.Thin) (minY : l₀.coeff * 3 ≤ F.Y) (hc : l₀.Compatible F E)
     (hz : Lens.Invoices F pool id (fun P => (r P).N))
     (w : Entry → ℚ)
+    (reb : l₀.Rebates F pool id (fun P => w (r P)))
     (ha : ∀ P ∈ pool, w (r P) ≠ 0 → P ≠ ⊥ ∧ w (r P) = l₀.bill E (b P) P ∧
       l₀.Screen F P ∧ F.f * w (r P) ≤ (r P).N) :
     l₀.TightSource N C F rows pool (fun P => w (r P)) (fun P => (r P).t) (fun P => (r P).N) := by
-  apply l₀.source_tight (M:=id) (ax:=b) thin minY ss.weights ss.scale hc ss.inside _ _ _ _ _ hz
+  apply l₀.source_tight (M:=id) (ax:=b) thin minY ss.weights ss.scale hc ss.inside _ _ _ _ _ hz reb
   · intro P hp
     by_cases hw : w (r P) = 0
     · exact hw.ge
@@ -311,6 +312,10 @@ structure Timed (F : Motion) (cut : ℚ) (mode : ℕ) {m : ℚ}
       Alignment P mode U ∧
       F.SharpLayer ℕ cut U.r₁ U.r₂ J w t n (L.R i) (L.level i)
 
+  sectionAt : ∀ {W a T : ℚ} {J : Finset ι}, SharpRate F cut W a T →
+    J ⊆ I → W ≤ (∑ i ∈ J, w i) → ∀ i < L.n, 0 < L.R i →
+      SectionAt ((if mode = 3 then 2 else 3)+1) (L.R i) (L.level i) (mean J w t) a T
+
 end Motion
 end Iris71
 noncomputable section
@@ -326,11 +331,23 @@ local instance tightBothInf : Infinite (Generic 1) := Infinite.of_injective _ (a
 
 variable {z s c b Q : ℚ} {κ : Type} {I : Finset κ} {w t n : κ → ℚ} {F : Motion}
 
+theorem WindowSurvey.massWitness (ss : WindowSurvey N G C E tab) :
+    ∀ i < tab.n, 0 < tab.R i → ∃ j : ℕ, j ≤ N.T ∧ (j:ℚ)/unitC C = tab.level i ∧
+      tab.R i ≤ Lens.localMass (N.V j) := by
+  intro i hi hR
+  obtain ⟨j,he,hr⟩ := ss.raw i hi
+  obtain ⟨k,d,hk,hk',_⟩ := ss.base.layer i hi hR
+  have heq := he.trans hk'.symm
+  rw [div_eq_div_iff ss.scale.fac.ne' ss.scale.fac.ne'] at heq
+  have hjk : j = k := Nat.cast_injective (R:=ℚ) (mul_right_cancel₀ ss.scale.fac.ne' heq)
+  exact ⟨j,hjk.symm ▸ hk,he,hr⟩
+
 theorem WindowSurvey.tightBase (ss : WindowSurvey N G C E tab)
     (hp : EitherPane N C tab z s c b Q)
     (h : baseProjection.TightSource N C F tab I w t n) :
     F.Timed (baseProjection.cutoff F) 3 tab I w t n z s c b Q := by
-  refine ⟨h.nonneg,h.time,h.price,?_⟩
+  refine ⟨h.nonneg,h.time,h.price,?_,h.sectioned
+    ⟨orderBoth,alignBoth,rfl⟩ ss.box ss.massWitness⟩
   intro J hJ hpos i hi hR
   rcases hp with hp | hp
   · obtain ⟨j,d,f,hj,he,q,u,hc⟩ := ss.synchronized hi hR
@@ -344,7 +361,8 @@ theorem WindowSurvey.tightLeft (ss : WindowSurvey N G C E tab)
     (hp : EitherPane N C tab z s c b Q)
     (h : firstProjection.lens.TightSource N C F tab I w t n) :
     F.Timed (firstProjection.lens.cutoff F) 5 tab I w t n z s c b Q := by
-  refine ⟨h.nonneg,h.time,h.price,?_⟩
+  refine ⟨h.nonneg,h.time,h.price,?_,h.sectioned
+    ⟨orderS,alignS,rfl⟩ ss.box ss.massWitness⟩
   intro J hJ hpos i hi hR
   rcases hp with hp | hp
   · obtain ⟨j,d,hj,he,u⟩ := ss.left.layer i hi hR
@@ -494,7 +512,7 @@ def bill1 : Terms (16374/1000) where
     convert okh1 using 1
     norm_num [Lens.cutoff,Projection.lens,topRate,mh1]
 
-def bill2 : Terms (17484/1000) where
+def bill2 : Terms (17555/1000) where
   g := mg2
   h := mh2
   gl := dg2
@@ -530,7 +548,7 @@ def bill3 : Terms (16095/1000) where
     convert okh3 using 1
     norm_num [Lens.cutoff,Projection.lens,topRate,mh3]
 
-def bill4 : Terms (11070/1000) where
+def bill4 : Terms (10751/1000) where
   g := mg4
   h := mh4
   gl := dg4
@@ -592,9 +610,11 @@ structure FourSources {E : ℚ} (a : Certificate.Interval.Terms E) (N : Net Ω (
     (value 215000) (value i.gap) (value (i.stop-215000)) (value 170000) (rat 200 i.lo)
 
 theorem Register.sources (reg : Register N C E i pool b r) (ss : WindowSurvey N G C E rows)
-    (loc : Located N C rows fees l i j) (bill : Screening a pool r) :
+    (loc : Located N C rows fees l i j) (bill : Screening a pool r)
+    (sg : baseProjection.Rebates a.g pool id (fun P => (r P).g))
+    (sh : firstProjection.lens.Rebates a.h pool id (fun P => (r P).h)) :
     FourSources a N C rows i pool r := by
-  have hg := reg.tight ss Lens.flight_thin a.gm a.gc bill.invoices Entry.g (by
+  have hg := reg.tight ss Lens.flight_thin a.gm a.gc bill.invoices Entry.g sg (by
     intro P hp hw
     have hn : P ≠ ⊥ := by
       intro he
@@ -611,7 +631,7 @@ theorem Register.sources (reg : Register N C E i pool b r) (ss : WindowSurvey N 
     rw [a.amount]
     rw [a.limits] at hcost
     exact bill.invoices F hf hu hs hcost I hI hi
-  have hh := reg.tight ss (Lens.project_thin firstProjection) a.hm a.hc inv Entry.h (by
+  have hh := reg.tight ss (Lens.project_thin firstProjection) a.hm a.hc inv Entry.h sh (by
     intro P hp hw
     have hn : P ≠ ⊥ := by
       intro he

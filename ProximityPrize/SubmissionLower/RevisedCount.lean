@@ -1,7 +1,7 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Sky032
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
@@ -24,16 +24,16 @@ open K1_13_6 (GeoField)
 open scoped Polynomial BigOperators TensorProduct Pointwise
 noncomputable section
 open Koala7000.StaticDiff
-abbrev T7000 : ℕ := 178344
+abbrev T7000 : ℕ := 178324
 def Cstat (k : ℕ) : ℕ :=
   max (4 * k) (2 + (2 * k * (n7000 - T7000) + (T7000 - k) - 1) / (T7000 - k))
-theorem Cstat_upper {k : ℕ} (hk : k ≤ 136544) : Cstat k ≤ 547485 := by
+theorem Cstat_upper {k : ℕ} (hk : k ≤ 136556) : Cstat k ≤ 548084 := by
   unfold Cstat
   apply max_le
   · omega
   have hd : 0 < T7000 - k := by unfold T7000;omega
   have hh := (Nat.div_lt_iff_lt_mul hd).mpr (show 2*k*(n7000-T7000)+(T7000-k)-1 <
-      547484*(T7000-k) by unfold T7000 n7000;omega)
+      548083*(T7000-k) by unfold T7000 n7000;omega)
   omega
 structure Data71 where
   overhead : ℕ
@@ -122,7 +122,7 @@ theorem static_curve_count_constY (M : Data71) {Γ : Finset K}
   exact F.distinct (hsub ha) (hsub hb)
     (Polynomial.map_injective (algebraMap K L) (algebraMap K L).injective hL)
 theorem static_curve_count_gen (M : Data71) {Γ : Finset K}
-    (F : Decode M Γ) (hlo : 1008 ≤ M.overhead) (hhi : M.overhead ≤ 5473)
+    (F : Decode M Γ) (hlo : 983 ≤ M.overhead) (hhi : M.overhead ≤ 5485)
     {C : Ideal Poly4} (hP : C.IsPrime) (hdim : DimLE4 C 1)
     {P : Cap4} (hCh : Chamber4 P) (h : ℕ) (hh : h = 1 ∨ h = 2)
     (hact : (h = 1 → 1 ≤ P.2.1) ∧ (h = 2 → 1 ≤ P.2.2.1))
@@ -340,7 +340,7 @@ theorem static_curve_count_gen (M : Data71) {Γ : Finset K}
           ring
       _ ≤ (Cstat k : ℚ) * curveDeg4 C (P, 0) := mul_le_mul_of_nonneg_right hCstat_ge hnn
 theorem static_curve_count (M : Data71) {Γ : Finset K}
-    (F : Decode M Γ) (hlo : 1008 ≤ M.overhead) (hhi : M.overhead ≤ 5473)
+    (F : Decode M Γ) (hlo : 983 ≤ M.overhead) (hhi : M.overhead ≤ 5485)
     {C : Ideal Poly4} (hP : C.IsPrime) (hdim : DimLE4 C 1)
     {P : Cap4} (hCh : Chamber4 P) (h : ℕ) (hh : h = 1 ∨ h = 2)
     (hact : (h = 1 → 1 ≤ P.2.1) ∧ (h = 2 → 1 ≤ P.2.2.1))
@@ -390,7 +390,7 @@ open scoped Polynomial BigOperators TensorProduct Pointwise
 noncomputable section
 open Koala7000.StaticDiff
 theorem static_lower_irred_count (M : Data71) {Γ : Finset K}
-    (F : Decode M Γ) (hlo : 1008 ≤ M.overhead) (hhi : M.overhead ≤ 5473)
+    (F : Decode M Γ) (hlo : 983 ≤ M.overhead) (hhi : M.overhead ≤ 5485)
     {d : ℕ} (hd1 : 1 ≤ d) (hdp : d < p7000)
     {R : Poly4} (hirr : Irreducible R)
     (hRcap : HasCap4 R ((d, d, 0, d), 0))
@@ -738,15 +738,15 @@ theorem static_lower_irred_count (M : Data71) {Γ : Finset K}
           hdeg1 hsub honC
         exact hcnt.trans (mul_le_mul_of_nonneg_left hdegC_le (Nat.cast_nonneg _))
 theorem static_lower_count (M : Data71) {Γ : Finset K}
-    (F : Decode M Γ) (hlo : 1008 ≤ M.overhead) (hhi : M.overhead ≤ 5473)
+    (F : Decode M Γ) (hlo : 983 ≤ M.overhead) (hhi : M.overhead ≤ 5485)
     {d0 : ℕ} (hdp : d0 < p7000)
     {R : Poly4} (hRne : R ≠ 0) (hRcap : HasCap4 R ((d0, d0, 0, d0), 0))
     {Γ_R : Finset K} (hsub : Γ_R ⊆ Γ)
     (honR : ∀ γ ∈ Γ_R, MvPolynomial.eval (staticJetPoint M F γ) R = 0) :
-    (Γ_R.card : ℚ) ≤ 547485 * (d0 : ℚ) ^ 2 := by
+    (Γ_R.card : ℚ) ≤ 548084 * (d0 : ℚ) ^ 2 := by
   classical
   set k := b7000 + M.overhead
-  have hC_le_cp : (Cstat k : ℚ) ≤ 547485 := by exact_mod_cast Cstat_upper (by unfold k b7000;omega)
+  have hC_le_cp : (Cstat k : ℚ) ≤ 548084 := by exact_mod_cast Cstat_upper (by unfold k b7000;omega)
   suffices hgen : ∀ (D : ℕ) (P : Poly4) (Γ_P : Finset K),
       P ≠ 0 → P.totalDegree ≤ D → D < p7000 →
       IsZFree P → (∀ m ∈ P.support, m 2 = 0) →
@@ -761,7 +761,7 @@ theorem static_lower_count (M : Data71) {Γ : Finset K}
       (fun m hm => Nat.eq_zero_of_le_zero (hRcap m hm).2.1) hsub honR
     have htdQ : (R.totalDegree : ℚ) ≤ (d0 : ℚ) := by exact_mod_cast htd_le
     calc (Γ_R.card : ℚ) ≤ (Cstat k : ℚ) * (R.totalDegree : ℚ) ^ 2 := hres
-      _ ≤ (547485 : ℚ) * (d0 : ℚ) ^ 2 :=
+      _ ≤ (548084 : ℚ) * (d0 : ℚ) ^ 2 :=
           mul_le_mul hC_le_cp (sq_le_sq' (by linarith) htdQ) (sq_nonneg _) (by norm_num)
   intro D
   induction D using Nat.strong_induction_on with

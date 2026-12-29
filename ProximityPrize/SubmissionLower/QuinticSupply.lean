@@ -172,14 +172,23 @@ theorem lift_charts (c : Chord r g t B V F a w) (hc : h ≤ B.natDegree) :
 
 set_option maxHeartbeats 2200000 in
 theorem simultaneous (c : Chord r g t B V F a w)
-    (lo : 951 ≤ h) (hi : h ≤ B.natDegree) (cap : h ≤ 5473) :
+    (lo : 951 ≤ h) (hi : h ≤ B.natDegree+a ∧ B.natDegree ≤ a+h ∧ a ≤ B.natDegree) (cap : h ≤ 5485) :
     ∃ m ≤ h, ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m →
       HasMixedLift g w t h τ C := by
-  obtain ⟨D,hc,hn,hr,m,hm,b⟩ := lift_charts c hi
-  refine ⟨m,hm,fun C τ hl hu ht => ⟨by omega,hu,D,hc,hn,hr,h-m,by omega,?_⟩⟩
+  let nh := min h B.natDegree
+  have hd : nh ≤ h := min_le_left _ _
+  have hh : h ≤ 2*nh := by unfold nh; omega
+  obtain ⟨D,hc,hn,hr,m,hm,b⟩ := lift_charts c (show nh ≤ B.natDegree from min_le_right _ _)
+  have hdeg : ∀ z ∈ t, (g z).natDegree ≤ 131071+(2*nh-h) := by
+    intro z hz
+    have hg := c.degree z hz
+    unfold nh
+    omega
+  refine ⟨m,hm.trans hd,fun C τ hl hu ht =>
+    ⟨by omega,hu,nh,hd,hh,by omega,hdeg,D,hc,hn,hr,nh-m,by omega,?_⟩⟩
   intro i
   obtain ⟨R,M,S,h₀,h₁,h₂,h₃,h₄,h₅⟩ := b i
-  exact ⟨R,M,S,h₀,h₁,h₂.trans hl,h₃,h₄,h₅⟩
+  exact ⟨R,M,S,h₀,h₁,h₂.trans (by omega),h₃,h₄,h₅⟩
 
 end Atlas71.Lift.Mixed7112
 end
@@ -1203,6 +1212,138 @@ private theorem score88021_64486_3 : tally (columnRank 64486 88021 28892) 28893 
 
 theorem score88021_64486 : nodeFee 88021 28892 64486 = 3397047304200218700 := score88021_64486_3
 
+private theorem score88021_64492_0 : tally (columnRank 64492 88021 28892) 1788 = 70270004837630448 := by
+  refine extendCols (columnRank 64492 88021 28892) 0 1788
+    (fun i => let x := (i:ℤ); 240*x^4-54261720*x^3+1414283737800*x^2+1414337999760*x)
+    0 70270004837630448 (by rfl) ?_ (by decide)
+  intro k hk
+  have hc0 : min (radius 28892 (0+k)+1)
+      (((((64492:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((0+k):ℕ)+radius 28892 (0+k)-1)+1).toNat/2) = (0+k)+1 := by
+    unfold radius; omega
+  have hr0 : radius 28892 (0+k) = (0+k) := by unfold radius; omega
+  simp only [columnRank]
+  rw [hc0, hr0]
+  simp only [quadratic]
+  push_cast
+  ring
+
+private theorem score88021_64492_1 : tally (columnRank 64492 88021 28892) 5362 = 542817622382149548 := by
+  refine extendPairs (columnRank 64492 88021 28892) 1788 1787
+    (fun i => let x := (i:ℤ); 10320*x^4-420357600*x^3+4511309883960*x^2+9087930868516920*x)
+    70270004837630448 542817622382149548 score88021_64492_0 ?_ (by decide)
+  intro k hk
+  have hc0 : min (radius 28892 (1788+2*k)+1)
+      (((((64492:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((1788+2*k):ℕ)+radius 28892 (1788+2*k)-1)+1).toNat/2) = 1787-k := by
+    unfold radius; omega
+  have hr0 : radius 28892 (1788+2*k) = (1788+2*k) := by unfold radius; omega
+  have hc1 : min (radius 28892 (1788+2*k+1)+1)
+      (((((64492:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((1788+2*k+1):ℕ)+radius 28892 (1788+2*k+1)-1)+1).toNat/2) = 1787-k := by
+    unfold radius; omega
+  have hr1 : radius 28892 (1788+2*k+1) = (1788+2*k+1) := by unfold radius; omega
+  simp only [columnRank]
+  rw [hc0, hc1, hr0, hr1]
+  simp only [quadratic]
+  push_cast [Nat.cast_sub (show k ≤ 1787 by omega)]
+  ring
+
+private theorem score88021_64492_2 : tally (columnRank 64492 88021 28892) 14447 = 2539031923436845788 := by
+  refine extendCols (columnRank 64492 88021 28892) 5362 9085
+    (fun i => let x := (i:ℤ); 630*x^4-43323660*x^3+613876549410*x^2+10709924004081540*x)
+    542817622382149548 2539031923436845788 score88021_64492_1 ?_ (by decide)
+  intro k hk
+  have hc0 : min (radius 28892 (5362+k)+1)
+      (((((64492:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((5362+k):ℕ)+radius 28892 (5362+k)-1)+1).toNat/2) = 0 := by
+    unfold radius; omega
+  have hr0 : radius 28892 (5362+k) = (5362+k) := by unfold radius; omega
+  simp only [columnRank]
+  rw [hc0, hr0]
+  simp only [quadratic]
+  push_cast
+  ring
+
+private theorem score88021_64492_3 : tally (columnRank 64492 88021 28892) 28893 = 3397798718330507640 := by
+  refine extendCols (columnRank 64492 88021 28892) 14447 14446
+    (fun i => let x := (i:ℤ); -810*x^4+51634620*x^3-1231623463950*x^2+13025263847289660*x)
+    2539031923436845788 3397798718330507640 score88021_64492_2 ?_ (by decide)
+  intro k hk
+  have hc0 : min (radius 28892 (14447+k)+1)
+      (((((64492:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((14447+k):ℕ)+radius 28892 (14447+k)-1)+1).toNat/2) = 0 := by
+    unfold radius; omega
+  have hr0 : radius 28892 (14447+k) = (28892-(14447+k)) := by unfold radius; omega
+  simp only [columnRank]
+  rw [hc0, hr0]
+  simp only [quadratic]
+  push_cast [Nat.cast_sub (show (14447+k) ≤ 28892 by omega)]
+  ring
+
+theorem score88021_64492 : nodeFee 88021 28892 64492 = 3397798718330507640 := score88021_64492_3
+
+private theorem score88021_64474_0 : tally (columnRank 64474 88021 28892) 1782 = 69786487946655216 := by
+  refine extendCols (columnRank 64474 88021 28892) 0 1782
+    (fun i => let x := (i:ℤ); 240*x^4-54257400*x^3+1413713355240*x^2+1413767612880*x)
+    0 69786487946655216 (by rfl) ?_ (by decide)
+  intro k hk
+  have hc0 : min (radius 28892 (0+k)+1)
+      (((((64474:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((0+k):ℕ)+radius 28892 (0+k)-1)+1).toNat/2) = (0+k)+1 := by
+    unfold radius; omega
+  have hr0 : radius 28892 (0+k) = (0+k) := by unfold radius; omega
+  simp only [columnRank]
+  rw [hc0, hr0]
+  simp only [quadratic]
+  push_cast
+  ring
+
+private theorem score88021_64474_1 : tally (columnRank 64474 88021 28892) 5344 = 539354720595958848 := by
+  refine extendPairs (columnRank 64474 88021 28892) 1782 1781
+    (fun i => let x := (i:ℤ); 10320*x^4-420369120*x^3+4512904197240*x^2+9056867140945080*x)
+    69786487946655216 539354720595958848 score88021_64474_0 ?_ (by decide)
+  intro k hk
+  have hc0 : min (radius 28892 (1782+2*k)+1)
+      (((((64474:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((1782+2*k):ℕ)+radius 28892 (1782+2*k)-1)+1).toNat/2) = 1781-k := by
+    unfold radius; omega
+  have hr0 : radius 28892 (1782+2*k) = (1782+2*k) := by unfold radius; omega
+  have hc1 : min (radius 28892 (1782+2*k+1)+1)
+      (((((64474:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((1782+2*k+1):ℕ)+radius 28892 (1782+2*k+1)-1)+1).toNat/2) = 1781-k := by
+    unfold radius; omega
+  have hr1 : radius 28892 (1782+2*k+1) = (1782+2*k+1) := by unfold radius; omega
+  simp only [columnRank]
+  rw [hc0, hc1, hr0, hr1]
+  simp only [quadratic]
+  push_cast [Nat.cast_sub (show k ≤ 1781 by omega)]
+  ring
+
+private theorem score88021_64474_2 : tally (columnRank 64474 88021 28892) 14447 = 2537580123673445808 := by
+  refine extendCols (columnRank 64474 88021 28892) 5344 9103
+    (fun i => let x := (i:ℤ); 630*x^4-43356060*x^3+615819953250*x^2+10682425043236980*x)
+    539354720595958848 2537580123673445808 score88021_64474_1 ?_ (by decide)
+  intro k hk
+  have hc0 : min (radius 28892 (5344+k)+1)
+      (((((64474:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((5344+k):ℕ)+radius 28892 (5344+k)-1)+1).toNat/2) = 0 := by
+    unfold radius; omega
+  have hr0 : radius 28892 (5344+k) = (5344+k) := by unfold radius; omega
+  simp only [columnRank]
+  rw [hc0, hr0]
+  simp only [quadratic]
+  push_cast
+  ring
+
+private theorem score88021_64474_3 : tally (columnRank 64474 88021 28892) 28893 = 3395544740237834568 := by
+  refine extendCols (columnRank 64474 88021 28892) 14447 14446
+    (fun i => let x := (i:ℤ); -810*x^4+51621660*x^3-1231018390710*x^2+13015895775133860*x)
+    2537580123673445808 3395544740237834568 score88021_64474_2 ?_ (by decide)
+  intro k hk
+  have hc0 : min (radius 28892 (14447+k)+1)
+      (((((64474:ℕ):ℤ)+(28892:ℕ)-(88021:ℕ)-2*((14447+k):ℕ)+radius 28892 (14447+k)-1)+1).toNat/2) = 0 := by
+    unfold radius; omega
+  have hr0 : radius 28892 (14447+k) = (28892-(14447+k)) := by unfold radius; omega
+  simp only [columnRank]
+  rw [hc0, hr0]
+  simp only [quadratic]
+  push_cast [Nat.cast_sub (show (14447+k) ≤ 28892 by omega)]
+  ring
+
+theorem score88021_64474 : nodeFee 88021 28892 64474 = 3395544740237834568 := score88021_64474_3
+
 private theorem score88021_64487_0 : tally (columnRank 64487 88021 28892) 1786 = 70110300575212608 := by
   refine extendCols (columnRank 64487 88021 28892) 0 1786
     (fun i => let x := (i:ℤ); 240*x^4-54260520*x^3+1414125298200*x^2+1414179558960*x)
@@ -1390,10 +1531,10 @@ theorem Stock.verify (x : Stock) (G : ℤ) (j : ℕ)
 
 /-- The gain is affine in h. Keep the intercept and derivative explicit. -/
 def Stock.bank (x : Stock) (J A B : ℕ) (h : ℤ) : ℤ :=
-  36*((A:ℤ)*B*(x.S*178344*(x.C:ℤ)-(131071-h)*x.deg+x.idx-262144*x.nodes) -
+  36*((A:ℤ)*B*(x.S*178324*(x.C:ℤ)-(131071-h)*x.deg+x.idx-262144*x.nodes) -
        ((A:ℤ)+B)*h*x.g - B*h*((A:ℤ)+x.D)*x.z) +
     (A:ℤ)*B*J*(J+1)*(J+2)*
-      (4*262144*((x.S:ℤ)+x.W-x.D)+2*262144-12*(x.S*178344+(x.W:ℤ))+
+      (4*262144*((x.S:ℤ)+x.W-x.D)+2*262144-12*(x.S*178324+(x.W:ℤ))+
         12*(131071-h)*x.D-6*(131071-h)*J)
 
 theorem Stock.bank_le {x : Stock} (hx : x.Verified) (J A B h : ℕ) (ha : 0 < A) (hb : 0 < B)
@@ -1464,6 +1605,18 @@ theorem valid88021_64486 : x88021_64486.Verified := by
   · exact (stats88021).trans (by decide)
   · exact (score88021_64486).trans (by decide)
   · decide
+def x88021_64492 : Stock := ⟨88021,28892,64492,15356474362984,783135738549456708,288523230842019288,15246162770275635472368,283149893194208970,73943983647320536⟩
+theorem valid88021_64492 : x88021_64492.Verified := by
+  apply Stock.verify x88021_64492 369979375806035561475168 4427
+  · exact (stats88021).trans (by decide)
+  · exact (score88021_64492).trans (by decide)
+  · decide
+def x88021_64474 : Stock := ⟨88021,28892,64474,15356474362984,783135738549456708,288523230842019288,15246162770275635472368,282962061686486214,73943983647320536⟩
+theorem valid88021_64474 : x88021_64474.Verified := by
+  apply Stock.verify x88021_64474 369979375806035561475168 4427
+  · exact (stats88021).trans (by decide)
+  · exact (score88021_64474).trans (by decide)
+  · decide
 def x88021_64487 : Stock := ⟨88021,28892,64487,15356474362984,783135738549456708,288523230842019288,15246162770275635472368,283097711147568216,73943983647320536⟩
 theorem valid88021_64487 : x88021_64487.Verified := by
   apply Stock.verify x88021_64487 369979375806035561475168 4427
@@ -1504,6 +1657,59 @@ def drift (D W A B x a b n : ℕ) :=
   blocks (fun i => jets6 (D+1-x*(i+1)) (W+1-(i+1))*(A-a*(i+1))*(B-b*(i+1))) n
 def depthTail (D W : ℕ) :=
   blocks (fun j => jets6 (D+1-(j+1)) (W+1-2*(j+1))) (min D (W/2))
+
+/-- All tables with the same jet parameters share two partial sums.
+The last factor in the fee is affine until it vanishes. -/
+def driftCore (D W A x a i : ℕ) :=
+  jets6 (D+1-x*(i+1)) (W+1-(i+1))*(A-a*(i+1))
+
+def DriftSums (D W A x a n u v : ℕ) : Prop :=
+  blocks (driftCore D W A x a) n = u ∧
+  blocks (fun i => driftCore D W A x a i*(i+1)) n = v
+
+namespace DriftSums
+variable {D W A x a n u v : ℕ}
+
+theorem zero (D W A x a : ℕ) : DriftSums D W A x a 0 0 0 := by
+  simp only [DriftSums,blocks_eq,Finset.range_zero,Finset.sum_empty,and_self]
+
+theorem extend (h : DriftSums D W A x a n u v) (m s t : ℕ)
+    (hs : blocks (fun i => driftCore D W A x a (n+i)) m = s)
+    (ht : blocks (fun i => driftCore D W A x a (n+i)*(n+i+1)) m = t) :
+    DriftSums D W A x a (n+m) (u+s) (v+t) := by
+  simp only [DriftSums,blocks_eq] at h hs ht ⊢
+  rw [Finset.sum_range_add,Finset.sum_range_add,h.1,h.2,hs,ht]
+  trivial
+
+theorem close (h : DriftSums D W A x a n u v) {B b m F : ℕ}
+    (hc : n ≤ m ∧ b*n ≤ B ∧ (m=n ∨ B ≤ b*(n+1)) ∧ F + b*v = B*u) :
+    drift D W A B x a b m = F := by
+  obtain ⟨hn,hb,he,hval⟩ := hc
+  simp only [DriftSums,blocks_eq] at h
+  rw [drift,blocks_eq]
+  let g := driftCore D W A x a
+  change (∑ i ∈ range m, g i*(B-b*(i+1))) = F
+  have aux : (∑ i ∈ range n, g i*(B-b*(i+1))) = ∑ i ∈ range m, g i*(B-b*(i+1)) := by
+    apply Finset.sum_subset (Finset.range_mono hn)
+    intro i hi hnot
+    simp only [Finset.mem_range] at hi hnot
+    have hle : B ≤ b*(i+1) := by
+      rcases he with he | he
+      · omega
+      exact he.trans (Nat.mul_le_mul_left _ (by omega))
+    rw [Nat.sub_eq_zero_of_le hle,Nat.mul_zero]
+  rw [← aux]
+  apply Nat.add_right_cancel (m:=b*v)
+  rw [hval,← h.1,← h.2,Finset.mul_sum,Finset.mul_sum,← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i hi
+  have hle : b*(i+1) ≤ B := (Nat.mul_le_mul_left _ (Finset.mem_range.mp hi)).trans hb
+  change g i * (B-b*(i+1)) + b*(g i*(i+1)) = B*g i
+  rw [show b*(g i*(i+1)) = g i*(b*(i+1)) by ac_rfl,← Nat.mul_add,
+    Nat.sub_add_cancel hle,Nat.mul_comm]
+
+end DriftSums
+
 end Iris71.Geo.Radial.Quintic
 end
 
@@ -1552,11 +1758,11 @@ def Ready (r : Book) : Prop :=
   r.p.c = 3*(r.lo-r.save) ∧ r.p.τ = 47284+r.lo-2*r.simple ∧
   0 < r.p.c ∧ r.p.c ≤ 3*r.p.τ ∧ 2*r.lo ≤ r.p.c ∧
   p7000*r.p.M+2900*p7000*r.p.hi ≤ r.fee*100000000000000 ∧
-  970 ≤ r.lo ∧ r.lo < r.p.top ∧ r.p.top ≤ 5473 ∧ r.simple ≤ r.lo ∧
+  970 ≤ r.lo ∧ r.lo < r.p.top ∧ r.p.top ≤ 5485 ∧ r.simple ≤ r.lo ∧
   Mixed.altitude r.x.S r.p.D r.p.W r.p.top ≤ 6*K1.p ∧
   2*r.J ≤ r.p.W ∧ r.p.W+2*r.J ≤ r.p.D ∧ 2*r.x.S+8*r.J ≤ r.p.W+2*r.p.D ∧
-  r.p.D*(131071+r.lo-2*r.lo) ≤ r.x.S*178344+r.p.W ∧
-  r.V < Page.reject ∧ 0 < r.margin (max r.lo (if r.lo = 1000 then 1039 else 970) : ℕ) ∧ 0 < r.margin r.p.top ∧ (if r.lo = 1000 then 1039 else 970) < r.p.top
+  r.p.D*(131071+r.lo-2*r.lo) ≤ r.x.S*178324+r.p.W ∧
+  r.V < Page.reject ∧ 0 < r.margin (max r.lo (if r.lo = 1000 then 1127 else if r.lo = 1468 then 1573 else 1049) : ℕ) ∧ 0 < r.margin r.p.top ∧ (if r.lo = 1000 then 1127 else if r.lo = 1468 then 1573 else 1049) < r.p.top
 instance (r : Book) : Decidable r.Ready := by unfold Ready;infer_instance
 
 structure Checked (r : Book) : Prop where
@@ -1573,13 +1779,13 @@ theorem interpolate (r : Book) (l t h : ℤ) :
   unfold margin Stock.bank
   ring
 
-theorem profit (ok : r.Checked) (low : r.lo ≤ h) (cut : (if r.lo = 1000 then 1039 else 970) ≤ h) (high : h ≤ r.p.top) : 0 < r.margin h := by
+theorem profit (ok : r.Checked) (low : r.lo ≤ h) (cut : (if r.lo = 1000 then 1127 else if r.lo = 1468 then 1573 else 1049) ≤ h) (high : h ≤ r.p.top) : 0 < r.margin h := by
   obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,hlt,_,_,_,_,_,_,_,_,h₀,h₁,htop⟩ := ok.ready
-  have hl : ((max r.lo (if r.lo = 1000 then 1039 else 970) : ℕ):ℤ) ≤ h := by exact_mod_cast (max_le low cut)
+  have hl : ((max r.lo (if r.lo = 1000 then 1127 else if r.lo = 1468 then 1573 else 1049) : ℕ):ℤ) ≤ h := by exact_mod_cast (max_le low cut)
   have ht : (h:ℤ) ≤ r.p.top := by exact_mod_cast high
-  have hl' : ((max r.lo (if r.lo = 1000 then 1039 else 970) : ℕ):ℤ) < r.p.top := by omega
-  have hm := interpolate r (max r.lo (if r.lo = 1000 then 1039 else 970) : ℕ) r.p.top h
-  have hh : 0 < ((r.p.top:ℤ)-((max r.lo (if r.lo = 1000 then 1039 else 970) : ℕ):ℤ))*r.margin h := by
+  have hl' : ((max r.lo (if r.lo = 1000 then 1127 else if r.lo = 1468 then 1573 else 1049) : ℕ):ℤ) < r.p.top := by omega
+  have hm := interpolate r (max r.lo (if r.lo = 1000 then 1127 else if r.lo = 1468 then 1573 else 1049) : ℕ) r.p.top h
+  have hh : 0 < ((r.p.top:ℤ)-((max r.lo (if r.lo = 1000 then 1127 else if r.lo = 1468 then 1573 else 1049) : ℕ):ℤ))*r.margin h := by
     rw [hm]
     rcases lt_or_eq_of_le hl with h'|h'
     · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr ht) h₀.le) (mul_pos (sub_pos.mpr h') h₁)
@@ -1620,7 +1826,7 @@ variable {r : Book} {a b h m : ℕ}
 
 structure Window (r : Book) (a b h m : ℕ) : Prop where
   low : r.lo ≤ h
-  cutoff : (if r.lo = 1000 then 1039 else 970) ≤ h
+  cutoff : (if r.lo = 1000 then 1127 else if r.lo = 1468 then 1573 else 1049) ≤ h
   high : h ≤ r.p.top
   simple : r.simple ≤ m
   cap : m ≤ h
@@ -1745,26 +1951,26 @@ theorem Row.extend (m : ℕ) (u : Row l t s k f A B x m) (v : Row l t s k f A B 
   · exact u a b ha ha' hb h
   · exact v a b ha ha' h hb'
 
-def Column (l t s k f A B : ℕ) : Prop :=
-  Row l t s k f A B 1 80 ∧ Row l t s k 1050 A B 81 100
+def Column (l t s k f g A B : ℕ) : Prop :=
+  Row l t s k f A B 1 80 ∧ Row l t s k g A B 81 100
 
 def charge (peak : Bool) (a b : ℕ) : ℕ :=
-  if 80 < b then 1050 else
-  if a ≤ 900 then (if peak then 805 else 785) else
-  if a ≤ 3000 then (if peak then 840 else 830) else
-  if a ≤ 6000 then (if peak then 889 else 870) else
-  (if peak then 970 else 960)
+  if 80 < b then (if peak then 980 else 1050) else
+  if a ≤ 900 then (if peak then 730 else 785) else
+  if a ≤ 3000 then (if peak then 770 else 830) else
+  if a ≤ 6000 then (if peak then 830 else 870) else
+  (if peak then 919 else 960)
 
 def Lane (l t s k : ℕ) (peak : Bool) : Prop :=
-  Column l t s k (if peak then 805 else 785) 1 900 ∧
-  Column l t s k (if peak then 840 else 830) 901 3000 ∧
-  Column l t s k (if peak then 889 else 870) 3001 6000 ∧
-  Column l t s k (if peak then 970 else 960) 6001 11000
+  Column l t s k (if peak then 730 else 785) (if peak then 980 else 1050) 1 900 ∧
+  Column l t s k (if peak then 770 else 830) (if peak then 980 else 1050) 901 3000 ∧
+  Column l t s k (if peak then 830 else 870) (if peak then 980 else 1050) 3001 6000 ∧
+  Column l t s k (if peak then 919 else 960) (if peak then 980 else 1050) 6001 11000
 
-theorem Column.find (c : Column l t s k f A B) {a b : ℕ} (ha : A ≤ a) (ha' : a ≤ B)
+theorem Column.find {g : ℕ} (c : Column l t s k f g A B) {a b : ℕ} (ha : A ≤ a) (ha' : a ≤ B)
     (hb : 0 < b) (hb' : b ≤ 100) :
     ∃ r : Book, r.Checked ∧ r.lo=l ∧ r.p.top=t ∧ r.simple=s ∧ r.save=k ∧
-      r.fee=(if 80 < b then 1050 else f) ∧ r.al ≤ a ∧ a ≤ r.ah ∧ r.p.lo ≤ b ∧ b ≤ r.p.hi := by
+      r.fee=(if 80 < b then g else f) ∧ r.al ≤ a ∧ a ≤ r.ah ∧ r.p.lo ≤ b ∧ b ≤ r.p.hi := by
   split
   · exact c.2 a b ha ha' (by omega) hb'
   · exact c.1 a b ha ha' hb (by omega)
@@ -1810,8 +2016,8 @@ theorem count_subset (l : PlaneLaw P F d) (graph : InGraph P F H) (light : TwoLi
     (hx : planeX F = 5) (hy : planeY F = 1) (ha : 0 < planeA F)
     (ha' : planeA F ≤ 11000) (hb : 0 < planeB F) (on₀ : On g s P Γ)
     (hprice : PointPrice (pair g s) Γ μ) (hμ : 0 ≤ μ) (hr : μ*35 ≤ 1/100)
-    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178344 ≤ (marks r (g z)).card)
-    (he : a+h = B₀.natDegree) (hlift : HasMixedLift g s U₀ h τ c)
+    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178324 ≤ (marks r (g z)).card)
+    (he : (a+1004 ≤ B₀.natDegree ∧ 1004 ≤ B₀.natDegree+a) ∧ h ≤ B₀.natDegree+a ∧ B₀.natDegree ≤ a+h) (hlift : HasMixedLift g s U₀ h τ c)
     (fit : Mixed.Fits S d₀ w₀ J h) (ht : 2*h ≤ c) (hA : 0 < A) (hB : 0 < B)
     (hi : d₀ < 5*I₀ ∨ w₀ < I₀ ∨ A ≤ planeA F*I₀ ∨ B ≤ planeB F*I₀)
     (b : ℕ → ℕ → ℕ → ℚ)
@@ -1819,11 +2025,11 @@ theorem count_subset (l : PlaneLaw P F d) (graph : InGraph P F H) (light : TwoLi
     (hsurplus : 36 * bill (tray F A B d₀ w₀) τ (2*h) c cut I₀ R₀ b <
       (income S d₀ w₀ J (A-1) (B-1) h:ℚ)) :
     Γ.card < M + 2900*p7000*planeB F := by
-  obtain ⟨U,u⟩ := obtain_mixed (A-1) (B-1) ch agree he hlift fit ht
+  obtain ⟨nh,U,u⟩ := obtain_mixed (A-1) (B-1) ch agree he hlift fit ht
   have hh := fit.low
   refine bound l graph light hx hy ha ha' hb on₀ hprice hμ hr (by omega) ht u.cap
     (bundle g s U₀ A B d₀ w₀ τ (2*h) c) (fun _ => bundle_box F hA hB)
-    (fun _ _ hv _ hz => bundle_contact _ hv _ (hs hz)) ?_ b hpay (altitude S d₀ w₀ h) ?_
+    (fun _ _ hv _ hz => bundle_contact _ hv _ (hs hz)) ?_ b hpay (altitude S d₀ w₀ nh) ?_
   · apply bin_empty
     simpa only [tray,hx,hy,one_mul,mul_zero,add_zero] using hi
   · exact lt_of_mul_lt_mul_left (hsurplus.trans_le u.sum_rank) (by norm_num)
@@ -1849,8 +2055,8 @@ theorem subset_of_receipt (l : PlaneLaw P F d) (graph : InGraph P F H) (light : 
     (hx : planeX F = 5) (hy : planeY F = 1) (ha : 0 < planeA F)
     (ha' : planeA F ≤ 11000) (hb : 0 < planeB F) (on₀ : On g s P Γ)
     (hprice : PointPrice (pair g s) Γ μ) (hμ : 0 ≤ μ) (hr : μ*35 ≤ 1/100)
-    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178344 ≤ (marks r (g z)).card)
-    (he : a+h = B₀.natDegree) (hlift : HasMixedLift g s U₀ h τ c)
+    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178324 ≤ (marks r (g z)).card)
+    (he : (a+1004 ≤ B₀.natDegree ∧ 1004 ≤ B₀.natDegree+a) ∧ h ≤ B₀.natDegree+a ∧ B₀.natDegree ≤ a+h) (hlift : HasMixedLift g s U₀ h τ c)
     (fit : Mixed.Fits S d₀ w₀ J h) (ht : 2*h ≤ c)
     (b : ℕ → ℕ → ℕ → ℕ) (hprice' : μ ≤ rate p7000 top)
     (rc : Receipt (tray F A B d₀ w₀) τ (2*h) c S J h cut I₀ R₀ M τ₀ c₀ lo hi top fee b) :
@@ -1887,8 +2093,8 @@ theorem Book.label_bound (ok : book.Checked) (win : book.Window (planeA F) (plan
     (hx : planeX F = 5) (hy : planeY F = 1) (ha : 0 < planeA F)
     (ha' : planeA F ≤ 11000) (hb : 0 < planeB F) (on₀ : On g s P Γ)
     (hprice : PointPrice (pair g s) Γ μ) (hμ : 0 ≤ μ) (hr : μ*35 ≤ 1/100)
-    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178344 ≤ (marks r (g z)).card)
-    (he : a+h = B₀.natDegree) (hlift : HasMixedLift g s U₀ h (Book.tangent h m) (book.breadth h))
+    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178324 ≤ (marks r (g z)).card)
+    (he : (a+1004 ≤ B₀.natDegree ∧ 1004 ≤ B₀.natDegree+a) ∧ h ≤ B₀.natDegree+a ∧ B₀.natDegree ≤ a+h) (hlift : HasMixedLift g s U₀ h (Book.tangent h m) (book.breadth h))
     (l : PlaneLaw P F d) (graph : InGraph P F H) (light : TwoLight P)
     (hprice' : μ ≤ rate p7000 book.p.top) :
     Γ.card < book.fee*100000000000000 := by
@@ -1915,13 +2121,13 @@ variable {P : Ideal R} {F : R} {H : Raw} {g : Decoders} {s : K} {Γ U₀ : Finse
 variable {d h m l t j k : ℕ} {μ : ℚ} {peak : Bool}
 variable {r : I → K} {B₀ V : Polynomial K} {f : Decoders} {a : ℕ}
 
-theorem Lane.price (u : Lane l t j k peak) (cutoff : (if l = 1000 then 1039 else 970) ≤ h)
+theorem Lane.price (u : Lane l t j k peak) (cutoff : (if l = 1000 then 1127 else if l = 1468 then 1573 else 1049) ≤ h)
     (hl : l ≤ h) (hu : h ≤ t) (hm : j ≤ m) (hm' : m ≤ h) (hk : 3*k+m ≤ h)
     (hx : planeX F = 5) (hy : planeY F = 1) (ha : 0 < planeA F)
     (ha' : planeA F ≤ 11000) (hb : 0 < planeB F) (hb' : planeB F ≤ 100) (on₀ : On g s P Γ)
     (hp : PointPrice (pair g s) Γ μ) (hμ : 0 ≤ μ) (hr : μ*35 ≤ 1/100)
-    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178344 ≤ (marks r (g z)).card)
-    (he : a+h = B₀.natDegree)
+    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178324 ≤ (marks r (g z)).card)
+    (he : (a+1004 ≤ B₀.natDegree ∧ 1004 ≤ B₀.natDegree+a) ∧ h ≤ B₀.natDegree+a ∧ B₀.natDegree ≤ a+h)
     (lif : ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m → HasMixedLift g s U₀ h τ C)
     (law : PlaneLaw P F d) (graph : InGraph P F H) (light : TwoLight P)
     (hw : μ ≤ rate p7000 h) :
@@ -1936,43 +2142,35 @@ theorem Lane.price (u : Lane l t j k peak) (cutoff : (if l = 1000 then 1039 else
   rw [← h₄]
   apply Book.label_bound hc win hx hy ha ha' hb on₀ hp hμ hr hs ch agree he hh law graph light
   apply hw.trans
+  have hprice := quoteMono71 hi
   unfold rate
   gcongr
 
 /-- Both bands use the same lift for all exceptional components. -/
 structure Schedule : Prop where
-  high : Lane 970 1038 908 0 true
-  mid : Lane 970 1038 820 21 false
-  low : Lane 970 1038 0 50 false
-  up : Lane 1000 1467 0 0 false
-  top : Lane 1468 5473 0 0 false
+  up : Lane 1000 1572 0 0 false
+  top : Lane 1468 5485 0 0 false
 
-def mainBand (h m : ℕ) : Bool := decide (h ≤ 1038 ∧ 908 ≤ m)
+def priorBand (h m : ℕ) : Bool := decide (h ≤ 1126 ∧ 883 ≤ m)
 
 theorem Schedule.price (u : Schedule)
-    (hl : 970 ≤ h) (hu : h ≤ 5473) (hm : m ≤ h)
+    (hl : 1127 ≤ h) (hu : h ≤ 5485) (hm : m ≤ h)
     (hx : planeX F = 5) (hy : planeY F = 1) (ha : 0 < planeA F)
     (ha' : planeA F ≤ 11000) (hb : 0 < planeB F) (hb' : planeB F ≤ 100) (on₀ : On g s P Γ)
     (hp : PointPrice (pair g s) Γ μ) (hμ : 0 ≤ μ) (hr : μ*35 ≤ 1/100)
-    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178344 ≤ (marks r (g z)).card)
-    (he : a+h = B₀.natDegree)
+    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178324 ≤ (marks r (g z)).card)
+    (he : (a+1004 ≤ B₀.natDegree ∧ 1004 ≤ B₀.natDegree+a) ∧ h ≤ B₀.natDegree+a ∧ B₀.natDegree ≤ a+h)
     (lif : ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m → HasMixedLift g s U₀ h τ C)
     (law : PlaneLaw P F d) (graph : InGraph P F H) (light : TwoLight P)
     (hw : μ ≤ rate p7000 h) :
-    Γ.card < charge (mainBand h m) (planeA F) (planeB F)*100000000000000 := by
-  have aux {l t j k : ℕ} {p : Bool} (v : Lane l t j k p) (e : mainBand h m = p)
-      (hlcut : (if l = 1000 then 1039 else 970) ≤ h) (hl' : l ≤ h) (hu' : h ≤ t) (hm' : j ≤ m) (hk : 3*k+m ≤ h) :
-      Γ.card < charge (mainBand h m) (planeA F) (planeB F)*100000000000000 := by
+    Γ.card < charge (priorBand h m) (planeA F) (planeB F)*100000000000000 := by
+  have aux {l t j k : ℕ} {p : Bool} (v : Lane l t j k p) (e : priorBand h m = p)
+      (hlcut : (if l = 1000 then 1127 else if l = 1468 then 1573 else 1049) ≤ h) (hl' : l ≤ h) (hu' : h ≤ t) (hm' : j ≤ m) (hk : 3*k+m ≤ h) :
+      Γ.card < charge (priorBand h m) (planeA F) (planeB F)*100000000000000 := by
     rw [e]
     exact v.price hlcut hl' hu' hm' hm hk hx hy ha ha' hb hb' on₀ hp hμ hr hs ch agree he lif law graph light hw
-  unfold mainBand at aux ⊢
-  by_cases h₀ : h ≤ 1038
-  · by_cases h₁ : 908 ≤ m
-    · apply aux u.high <;> (try simp only [decide_eq_true_eq]) <;> (try norm_num) <;> omega
-    by_cases h₂ : 820 ≤ m
-    · apply aux u.mid <;> (try simp only [decide_eq_false_iff_not]) <;> (try norm_num) <;> omega
-    apply aux u.low <;> (try simp only [decide_eq_false_iff_not]) <;> (try norm_num) <;> omega
-  by_cases h₃ : h ≤ 1467
+  unfold priorBand at aux ⊢
+  by_cases h₃ : h ≤ 1572
   · apply aux u.up <;> (try simp only [decide_eq_false_iff_not]) <;> (try norm_num) <;> omega
   apply aux u.top <;> (try simp only [decide_eq_false_iff_not]) <;> (try norm_num) <;> omega
 end Iris71.Geo.Radial.Quintic.Catalog
@@ -1997,11 +2195,40 @@ theorem weight_rate (h : ℕ) : weight72 h = rate p7000 h := by
   norm_num [p7000]
   <;> ring
 
-theorem weight_ceiling (hu : h ≤ 5473) : weight72 h * 35 ≤ 1/100 := by
-  have hx : (h:ℚ) ≤ 5473 := by exact_mod_cast hu
+theorem weight_ceiling (hu : h ≤ 5485) : weight72 h * 35 ≤ 1/100 := by
+  have hx : (quoteHeight71 h:ℚ) ≤ 5485 := by exact_mod_cast (quoteLe71 h).trans hu
   unfold weight72
   norm_num [p7000]
   linarith
+
+def Prior5 (g : Decoders) (s : K) (U₀ : Finset K) (h m : ℕ) : Prop :=
+  ∀ {P : Ideal R} {F : R} {H : Raw} {Γ : Finset K} {d : ℕ},
+    Γ ⊆ U₀ → planeX F = 5 → planeY F = 1 → 0 < planeA F → planeA F ≤ 11000 →
+    0 < planeB F → planeB F ≤ 100 → On g s P Γ →
+    PlaneLaw P F d → InGraph P F H → TwoLight P →
+    Γ.card < charge (priorBand h m) (planeA F) (planeB F)*100000000000000
+
+theorem Schedule.components (u : Schedule)
+    (hl : 1127 ≤ h) (hu : h ≤ 5485) (hm : m ≤ h)
+    (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178324 ≤ (marks r (g z)).card)
+    (he : (a+1004 ≤ B₀.natDegree ∧ 1004 ≤ B₀.natDegree+a) ∧ h ≤ B₀.natDegree+a ∧ B₀.natDegree ≤ a+h)
+    (lif : ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m → HasMixedLift g s U₀ h τ C) :
+    Prior5 g s U₀ h m := by
+  intro P F H Γ d hs hx hy ha ha' hb hb' on₀ law graph light
+  exact u.price hl hu hm hx hy ha ha' hb hb' on₀ (samples72 ch agree he (by omega) hu hs)
+    (weight_nn72 h) (weight_ceiling hu) hs ch agree he lif law graph light (weight_rate h).le
+
+/-- A common motion index governs the prices of all components of the chord. -/
+theorem Schedule.refined (u : Schedule)
+    (hl : 1127 ≤ h) (hu : h ≤ 5485)
+    (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178324 ≤ (marks r (g z)).card)
+    (he : (a+1004 ≤ B₀.natDegree ∧ 1004 ≤ B₀.natDegree+a) ∧ h ≤ B₀.natDegree+a ∧ B₀.natDegree ≤ a+h) :
+    ∃ m ≤ h, Prior5 g s U₀ h m ∧
+      ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m → HasMixedLift g s U₀ h τ C := by
+  obtain ⟨m,hm,lif⟩ := Mixed7112.simultaneous ch (show 951 ≤ h by omega) (by omega) hu
+  exact ⟨m,hm,u.components hl hu hm ch agree he lif,lif⟩
+
+def mainBand (h m : ℕ) : Bool := decide (h ≤ 1126 ∧ 908 ≤ m)
 
 def Price5 (g : Decoders) (s : K) (U₀ : Finset K) (h m : ℕ) : Prop :=
   ∀ {P : Ideal R} {F : R} {H : Raw} {Γ : Finset K} {d : ℕ},
@@ -2010,249 +2237,602 @@ def Price5 (g : Decoders) (s : K) (U₀ : Finset K) (h m : ℕ) : Prop :=
     PlaneLaw P F d → InGraph P F H → TwoLight P →
     Γ.card < charge (mainBand h m) (planeA F) (planeB F)*100000000000000
 
-theorem Schedule.components (u : Schedule)
-    (hl : 970 ≤ h) (hu : h ≤ 5473) (hm : m ≤ h)
-    (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178344 ≤ (marks r (g z)).card)
-    (he : a+h = B₀.natDegree)
-    (lif : ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m → HasMixedLift g s U₀ h τ C) :
-    Price5 g s U₀ h m := by
+theorem Prior5.relax (u : Prior5 g s U₀ h m) : Price5 g s U₀ h m := by
   intro P F H Γ d hs hx hy ha ha' hb hb' on₀ law graph light
-  exact u.price hl hu hm hx hy ha ha' hb hb' on₀ (samples72 ch agree he (by omega) hu hs)
-    (weight_nn72 h) (weight_ceiling hu) hs ch agree he lif law graph light (weight_rate h).le
+  refine lt_of_lt_of_le (u hs hx hy ha ha' hb hb' on₀ law graph light) (Nat.mul_le_mul_right _ ?_)
+  unfold mainBand priorBand charge
+  by_cases peak : h ≤ 1126 ∧ 883 ≤ m
+  · rw [decide_eq_true peak]
+    cases decide (h ≤ 1126 ∧ 908 ≤ m) <;> simp only [Bool.false_eq_true, if_false, if_true] <;> split_ifs <;> omega
+  have off : ¬(h ≤ 1126 ∧ 908 ≤ m) := by omega
+  rw [decide_eq_false peak, decide_eq_false off]
 
-/-- A common motion index governs the prices of all components of the chord. -/
 theorem Schedule.chord (u : Schedule)
-    (hl : 970 ≤ h) (hu : h ≤ 5473)
-    (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178344 ≤ (marks r (g z)).card)
-    (he : a+h = B₀.natDegree) :
+    (hl : 1127 ≤ h) (hu : h ≤ 5485)
+    (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178324 ≤ (marks r (g z)).card)
+    (he : (a+1004 ≤ B₀.natDegree ∧ 1004 ≤ B₀.natDegree+a) ∧ h ≤ B₀.natDegree+a ∧ B₀.natDegree ≤ a+h) :
     ∃ m ≤ h, Price5 g s U₀ h m ∧
       ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m → HasMixedLift g s U₀ h τ C := by
-  obtain ⟨m,hm,lif⟩ := Mixed7112.simultaneous ch (show 951 ≤ h by omega) (by omega) hu
-  exact ⟨m,hm,u.components hl hu hm ch agree he lif,lif⟩
+  obtain ⟨m,hm,prices,lift⟩ := u.refined hl hu ch agree he
+  exact ⟨m,hm,prices.relax,lift⟩
+def tightBand (h m : ℕ) : Bool := decide (h ≤ 1126 ∧ 0 ≤ m)
+
+def Tight5 (g : Decoders) (s : K) (U₀ : Finset K) (h m : ℕ) : Prop :=
+  ∀ {P : Ideal R} {F : R} {H : Raw} {Γ : Finset K} {d : ℕ},
+    Γ ⊆ U₀ → planeX F = 5 → planeY F = 1 → 0 < planeA F → planeA F ≤ 11000 →
+    0 < planeB F → planeB F ≤ 100 → On g s P Γ →
+    PlaneLaw P F d → InGraph P F H → TwoLight P →
+    Γ.card < charge (tightBand h m) (planeA F) (planeB F)*100000000000000
+
+theorem Tight5.relax (u : Tight5 g s U₀ h m) : Price5 g s U₀ h m := by
+  intro P F H Γ d hs hx hy ha ha' hb hb' on₀ law graph light
+  refine lt_of_lt_of_le (u hs hx hy ha ha' hb hb' on₀ law graph light) (Nat.mul_le_mul_right _ ?_)
+  unfold mainBand tightBand charge
+  by_cases peak : h ≤ 1126 ∧ 0 ≤ m
+  · rw [decide_eq_true peak]
+    cases decide (h ≤ 1126 ∧ 908 ≤ m) <;> simp only [Bool.false_eq_true, if_false, if_true] <;> split_ifs <;> omega
+  have off : ¬(h ≤ 1126 ∧ 908 ≤ m) := by omega
+  rw [decide_eq_false peak, decide_eq_false off]
+
 end Iris71.Geo.Radial.Quintic.Catalog
 end
 end
 
+-- Uniform estimates for the first price band
 section
-set_option maxHeartbeats 3400000
-set_option maxRecDepth 32000
-namespace Iris71.Geo.Radial.Quintic
-open Finset
-def axisJet850 (D W i : ℕ) :=
-  jets6 (D+1-5*(i+1)) (W+1-(i+1))
-structure AxisSums850 (D W n U V Z₂ : ℕ) : Prop where
-  zero : blocks (axisJet850 D W) n = U
-  one : blocks (fun i => axisJet850 D W i * (i+1)) n = V
-  two : blocks (fun i => axisJet850 D W i * (i+1) * (i+1)) n = Z₂
+set_option maxRecDepth 18000
+set_option maxHeartbeats 2200000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Atlas71.Physical.Mixed
+open Atlas71.Physical
+open Atlas71.Lift
+open Koala6971.Order2 (Source2)
+open K1_14 (L liftPoly)
+open K1_14_1 (PoleData CRTLift nodeL)
+open K1_13 (OrderAt)
+open Koala7054.Contact (specialize mixed)
+open Module Finset
+open Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+variable {r : I → K} {g F : Decoders} {t : Finset K} {B V : Polynomial K}
+variable {a h τ C : ℕ} {w : K} {U : Submodule L Source2}
+variable {A₀ B₀ : ℕ}
+open Atlas71.Crop Atlas71.Crop.Diag Koala7000.Plucker
+def principal (S D w P A B h : ℕ) : ℤ :=
+  36 * balance h S 178324 (131071+h) D w w (w/2) 0 0 A B +
+    ((A:ℤ)+1)*(B+1)*rebate S D w P (131071+h-2*h) (S*178324) 0
+theorem obtain_uniform (A₀ B₀ : ℕ) (c : Chord r g t B V F a w)
+    (agree : ∀ z ∈ t, 178324 ≤ (marks r (g z)).card)
+    (he : (a+1004 ≤ B.natDegree ∧ 1004 ≤ B.natDegree+a) ∧ h ≤ B.natDegree+a ∧ B.natDegree ≤ a+h) (hlift : HasMixedLift g w t h τ C)
+    {S D W P : ℕ} (fit : Fits S D W P h) (hsplitC : 2*h ≤ C) :
+    ∃ nh U, Donor D W (altitude S D W nh) A₀ B₀ g w t (2*nh-h) τ C C (principal S D W P A₀ B₀ h) U := by
+  obtain ⟨_,hcap,nh,hd,hh,hlower,hdegAll,Dpole,⟨Crt⟩,hnode,hres,q,hsize,hsplit⟩ := hlift
+  have hshift : 131071+(2*nh-h)-2*nh = 131071+h-2*h := by omega
+  obtain ⟨m₀⟩ := (hsplit 0).motion
+  obtain ⟨m₁⟩ := (hsplit 1).motion
+  let word : I → L := fun i => algebraMap K L (r i)
+  have low := fit.low
+  have hi := (altitude_le S D W hd).trans fit.high
+  refine ⟨nh,impose Crt word S D W 0 0,low.trans hsplitC,le_rfl,hcap,hi,?_,?_⟩
+  · have hk := fit.stop
+    have hp : nh < K1.p := by change nh < 2130706433; omega
+    have hr := Diag.physical_rank_up (by omega : 0 < nh) hp Dpole Crt word S 178324 (131071+(2*nh-h))
+      D W 0 0 A₀ B₀ P fit.width fit.diameter fit.size
+        (by rw [hshift]; exact fit.start) (by omega)
+    rw [hshift] at hr
+    refine le_trans ?_ hr
+    unfold principal
+    exact add_le_add (mul_le_mul_of_nonneg_left (balance_trim hd hh S 178324 D W A₀ B₀)
+      (by decide : (0:ℤ) ≤ 36)) le_rfl
+  intro i ih P hP z hz u v m hm
+  have hdeg : (liftPoly (g z)).natDegree ≤ 131071+(2*nh-h) := by
+    rw [liftPoly,Polynomial.natDegree_map]
+    exact hdegAll z hz
+  have hit : ∀ j ∈ marks r (g z), (liftPoly (g z)).eval (nodeL j) = word j := by
+    intro j hj
+    have hj' := (Finset.mem_filter.mp hj).2
+    dsimp only [liftPoly,nodeL,word]
+    rw [Polynomial.eval_map_apply,hj']
+  obtain ⟨ha,⟨hp,h₀⟩,h₁⟩ := hP
+  exact order_motion m₀ m₁ ha (by omega) (by omega) hp hdeg (marks r (g z)) (agree z hz)
+    hit (hres z hz) hnode h₀ h₁ hsize (low.trans hsplitC) hcap (ih.trans_le hi)
+    (Nat.sub_add_cancel ih.le).le (by rw [mul_add,← add_assoc]; exact hm)
 
-theorem AxisSums850.calcDrift {D W n U V Z₂ : ℕ} (r : AxisSums850 D W n U V Z₂)
-    {A B a b F : ℕ} (ha : a*n ≤ A) (hb : b*n ≤ B)
-    (hf : F + V*(a*B+A*b) = U*(A*B) + Z₂*(a*b)) :
-    drift D W A B 5 a b n = F := by
-  suffices h : drift D W A B 5 a b n + V*(a*B+A*b) = F + V*(a*B+A*b) from Nat.add_right_cancel h
-  rw [hf,←r.zero,←r.one,←r.two]
-  unfold drift
-  simp only [blocks_eq,Finset.sum_mul,← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun i hi => ?_
-  have hi' : i+1 ≤ n := Finset.mem_range.mp hi
-  obtain ⟨x,hx⟩ := Nat.exists_eq_add_of_le ((Nat.mul_le_mul_left a hi').trans ha)
-  obtain ⟨y,hy⟩ := Nat.exists_eq_add_of_le ((Nat.mul_le_mul_left b hi').trans hb)
-  rw [hx,hy,Nat.add_sub_cancel_left,Nat.add_sub_cancel_left]
-  unfold axisJet850
+
+end Atlas71.Physical.Mixed
+end
+end
+section
+set_option autoImplicit false
+set_option maxHeartbeats 1900000
+set_option maxRecDepth 17000
+set_option backward.isDefEq.respectTransparency false
+namespace Atlas71.Physical.Mixed.Numeric
+open Koala7054.Columns Koala7000.TriNodeRank Koala7000.Plucker
+open Atlas71.Crop
+open K1 (I)
+
+def gross (x : Stock) (J A B : ℕ) (h : ℤ) :=
+  x.bank J A B h + 36*B*h*((A:ℤ)+x.D)*x.z
+
+theorem gross_le {x : Stock} (hx : x.Verified) (J A B h : ℕ) (ha : 0 < A) (hb : 0 < B)
+    (hh : 2*h ≤ 131071+h) :
+    gross x J A B h ≤ Mixed.principal x.S x.D x.W J (A-1) (B-1) h := by
+  have hc : Fintype.card I = 262144 := Fintype.card_fin _
+  unfold gross Stock.bank Mixed.principal balance rebate locBase ambBase
+  rw [units,hx.count,hx.degree,hx.index,hx.rank,hc]
+  push_cast [Nat.cast_sub hh,Nat.cast_sub ha,Nat.cast_sub hb]
+  have hl := mul_le_mul_of_nonneg_left hx.loss (show 0 ≤ 36*((A:ℤ)+B)*h by positivity)
+  linarith only [hl]
+
+end Atlas71.Physical.Mixed.Numeric
+end
+section
+set_option autoImplicit false
+set_option maxHeartbeats 1600000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+namespace Iris71.Geo.Radial.Quintic.Uniform
+open ProximityPrize.Benchmark Atlas71.Physical Atlas71.Physical.Mixed
+
+structure Receipt (q : Tray) (τ t c S J h cut I₀ R₀ M τ₀ c₀ lo hi top fee : ℕ)
+    (b : ℕ → ℕ → ℕ → ℕ) : Prop where
+  tag : 0 < q.A
+  span : 0 < q.B
+  char : q.capW < p7000
+  budget : q.A+q.a*(q.capW+q.capW/2) ≤ p7000
+  low : lo ≤ q.b
+  high : q.b ≤ hi
+  active : ∀ i < I₀, q.b*i < q.B
+  endBox : q.capD < 5*I₀ ∨ q.capW < I₀ ∨ q.A ≤ q.a*I₀ ∨ q.B ≤ q.b*I₀
+  steps : 0 < c₀
+  motion : 0 < c
+  ceiling : τ*c₀ ≤ τ₀*c
+  cost : p7000*M + 2900*p7000*q.b ≤ fee*100000000000000
+  cover : ∀ i < I₀, ∀ j ≤ limit q i, ∀ m, Covers q lo hi τ₀ c₀ cut p7000 M top i j m
+    (if m < R₀ then b i j m else 0)
+  surplus : 36 * (spending q τ t c cut p7000 I₀ R₀ b:ℤ) <
+    6*1024^2 * principal S q.capD q.capW J (q.A-1) (q.B-1) h
+
+variable {a : Page} {q : Tray} {h J S τ c fee I₀ v : ℕ}
+theorem fromAudit (ok : a.Audit 0 a.stop v) (hv : v < Page.reject) (fit : a.Within q τ c I₀ fee)
+    (hs : 36*(a.totalSix q τ c c I₀ v:ℤ) <
+      6*1024^2*Atlas71.Physical.Mixed.principal S q.capD q.capW J (q.A-1) (q.B-1) h) :
+    ∃ b, Receipt q τ c c S J h a.cut I₀ a.length a.M a.τ a.c a.lo a.hi a.top fee b := by
+  obtain ⟨b,hb,hc⟩ := ok.afford hv fit.matchesTray fit.bound
+  refine ⟨b,fit.positive,fit.span,fit.char,fit.budget,fit.low,fit.high,fit.active,fit.endBox,
+    fit.steps,fit.motion,fit.ceiling,fit.cost,hc,?_⟩
+  have hh : spending q τ c c a.cut p7000 I₀ a.length b ≤ a.totalSix q τ c c I₀ v :=
+    Nat.add_le_add_left (Nat.mul_le_mul_left _ hb) _
+  exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left (Int.ofNat_le.mpr hh) (by decide)) hs
+end Iris71.Geo.Radial.Quintic.Uniform
+end
+section
+set_option autoImplicit false
+set_option maxHeartbeats 2600000
+set_option maxRecDepth 20000
+set_option backward.isDefEq.respectTransparency false
+namespace Iris71.Geo.Radial.Quintic.Uniform
+open Finset ProximityPrize.Benchmark Atlas71.Physical.Mixed.Numeric
+open Atlas71.Physical
+open scoped Classical
+
+structure Book where
+  p : Page
+  x : Stock
+  J : ℕ
+  A : ℕ
+  al : ℕ
+  ah : ℕ
+  lo : ℕ
+  simple : ℕ
+  save : ℕ
+  fee : ℕ
+  F : ℕ
+  tailCount : ℕ
+  V : ℕ
+
+namespace Book
+def rail (r : Book) (b : ℕ) := min r.p.stop ((r.p.B-1)/b+1)
+def panel (r : Book) (a b : ℕ) : Tray := ⟨5,1,a,b,r.A,r.p.B,r.p.D,r.p.W⟩
+def tangent (h m : ℕ) := 47284+h-2*m
+def breadth (r : Book) (h : ℕ) := 3*(h-r.save)
+def full (r : Book) := jets6 (r.p.D+1) (r.p.W+1)*r.A*r.p.B
+def tail (r : Book) := r.tailCount*r.A*r.p.B
+def margin (r : Book) (h : ℤ) : ℤ :=
+  let y : ℤ := r.p.τ+h-r.lo
+  let z : ℤ := r.p.c+3*(h-r.lo)
+  6*1024^2*gross r.x r.J r.A r.p.B h -
+    36*(1024^2*(z*r.F+y*r.p.cut*r.full+z*r.tail)+6*y*p7000*r.V)
+
+def Ready (r : Book) : Prop :=
+  r.x.D=r.p.D ∧ r.x.W=r.p.W ∧ 0<r.A ∧ 0<r.p.B ∧ 0<r.p.lo ∧
+  r.p.W < p7000 ∧ r.A+r.ah*(r.p.W+r.p.W/2) ≤ p7000 ∧
+  (r.p.D < 5*r.p.stop ∨ r.p.W < r.p.stop ∨ r.p.B ≤ r.p.lo*r.p.stop) ∧
+  r.p.c = 3*(r.lo-r.save) ∧ r.p.τ = 47284+r.lo-2*r.simple ∧
+  0 < r.p.c ∧ r.p.c ≤ 3*r.p.τ ∧ 2*r.lo ≤ r.p.c ∧
+  p7000*r.p.M+2900*p7000*r.p.hi ≤ r.fee*100000000000000 ∧
+  970 ≤ r.lo ∧ r.lo < r.p.top ∧ r.p.top ≤ 5485 ∧ r.simple ≤ r.lo ∧
+  Mixed.altitude r.x.S r.p.D r.p.W r.p.top ≤ 6*K1.p ∧
+  2*r.J ≤ r.p.W ∧ r.p.W+2*r.J ≤ r.p.D ∧ 2*r.x.S+8*r.J ≤ r.p.W+2*r.p.D ∧
+  r.p.D*(131071+r.lo-2*r.lo) ≤ r.x.S*178324+r.p.W ∧
+  r.V < Page.reject ∧ 0 < r.margin (max r.lo 1004 : ℕ) ∧ 0 < r.margin r.p.top ∧ 1004 < r.p.top
+instance (r : Book) : Decidable r.Ready := by unfold Ready;infer_instance
+
+structure Checked (r : Book) : Prop where
+  stock : r.x.Verified
+  audit : r.p.Audit 0 r.p.stop r.V
+  drift : Quintic.drift r.p.D r.p.W r.A r.p.B 5 r.al r.p.lo r.p.stop = r.F
+  tails : depthTail r.p.D r.p.W = r.tailCount
+  ready : r.Ready
+
+variable {r : Book} {a b h m : ℕ}
+
+theorem interpolate (r : Book) (l t h : ℤ) :
+    (t-l)*r.margin h=(t-h)*r.margin l+(h-l)*r.margin t := by
+  unfold margin gross Stock.bank
   ring
-end Iris71.Geo.Radial.Quintic
+
+theorem profit (ok : r.Checked) (low : r.lo ≤ h) (cut : 1004 ≤ h) (high : h ≤ r.p.top) : 0 < r.margin h := by
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,hlt,_,_,_,_,_,_,_,_,h₀,h₁,htop⟩ := ok.ready
+  have hl : ((max r.lo 1004 : ℕ):ℤ) ≤ h := by exact_mod_cast (max_le low cut)
+  have ht : (h:ℤ) ≤ r.p.top := by exact_mod_cast high
+  have hl' : ((max r.lo 1004 : ℕ):ℤ) < r.p.top := by omega
+  have hm := interpolate r (max r.lo 1004 : ℕ) r.p.top h
+  have hh : 0 < ((r.p.top:ℤ)-((max r.lo 1004 : ℕ):ℤ))*r.margin h := by
+    rw [hm]
+    rcases lt_or_eq_of_le hl with h'|h'
+    · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr ht) h₀.le) (mul_pos (sub_pos.mpr h') h₁)
+    · exact add_pos_of_pos_of_nonneg (mul_pos (sub_pos.mpr (h' ▸ hl')) h₀)
+        (mul_nonneg (sub_nonneg.mpr hl) h₁.le)
+  exact pos_of_mul_pos_right hh (sub_nonneg.mpr hl'.le)
+
+theorem drift_le (ok : r.Checked) (ha : r.al ≤ a) (hb : r.p.lo ≤ b) :
+    driftSix (r.panel a b) (r.rail b) ≤ r.F := by
+  rw [← ok.drift,drift,blocks_eq]
+  refine le_trans ?_ (sum_le_sum_of_subset (range_mono (min_le_left r.p.stop ((r.p.B-1)/b+1))))
+  unfold driftSix
+  apply sum_le_sum
+  intro i _
+  simp only [boxSix,panel,one_mul,Nat.sub_zero,mul_zero]
+  exact Nat.mul_le_mul (Nat.mul_le_mul_left _ (Nat.sub_le_sub_left (Nat.mul_le_mul_right _ ha) _))
+    (Nat.sub_le_sub_left (Nat.mul_le_mul_right _ hb) _)
+
+theorem tail_eq (ok : r.Checked) (a b : ℕ) :
+    tailSix (r.panel a b) = r.tail := by
+  rw [tail,← ok.tails,depthTail,blocks_eq]
+  simp only [tailSix,limit,Tray.depth,Tray.room,panel,boxSix,mul_zero,Nat.sub_zero,sum_mul]
+
+end Book
+end Iris71.Geo.Radial.Quintic.Uniform
 end
 
 section
-set_option maxHeartbeats 2500000
-set_option maxRecDepth 32000
-namespace Iris71.Geo.Radial.Quintic
-open Finset
+set_option autoImplicit false
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 18000
+set_option backward.isDefEq.respectTransparency false
+namespace Iris71.Geo.Radial.Quintic.Uniform.Book
+open Finset ProximityPrize.Benchmark Atlas71.Physical.Mixed.Numeric
+open Atlas71.Physical
+open scoped Classical
+variable {r : Book} {a b h m : ℕ}
 
-private theorem axisJoin850 (f : ℕ → ℕ) (l n : ℕ) :
-    blocks f (l+n) = blocks f l + blocks (fun i => f (l+i)) n := by
-  simp only [blocks_eq, Finset.sum_range_add]
+structure Window (r : Book) (a b h m : ℕ) : Prop where
+  low : r.lo ≤ h
+  cutoff : 1004 ≤ h
+  high : h ≤ r.p.top
+  simple : r.simple ≤ m
+  cap : m ≤ h
+  tags : r.al ≤ a ∧ a ≤ r.ah ∧ r.p.lo ≤ b ∧ b ≤ r.p.hi
 
-theorem AxisSums850.append {D W l U V Z₂ : ℕ} (p : AxisSums850 D W l U V Z₂)
-    (n : ℕ) {t u v z : ℕ} (ht : l+n=t)
-    (hu : U+blocks (fun i => axisJet850 D W (l+i)) n = u)
-    (hv : V+blocks (fun i => axisJet850 D W (l+i)*(l+i+1)) n = v)
-    (hz : Z₂+blocks (fun i => axisJet850 D W (l+i)*(l+i+1)*(l+i+1)) n = z) :
-    AxisSums850 D W t u v z := by
-  subst t
-  constructor
-  · rw [axisJoin850, p.zero]
-    exact hu
-  · rw [axisJoin850, p.one]
-    exact hv
-  · rw [axisJoin850, p.two]
-    exact hz
+theorem fits (ok : r.Checked) (w : r.Window a b h m) : Mixed.Fits r.x.S r.p.D r.p.W r.J h := by
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,hlo,_,htop,_,hh,hw,hd,hsize,hbase,_⟩ := ok.ready
+  have low := w.low
+  have high := w.high
+  refine ⟨by omega,?_,hw,hd,hsize,?_,by omega⟩
+  · apply le_trans _ hh
+    unfold Mixed.altitude
+    gcongr
+  · exact le_trans (Nat.mul_le_mul_left _ (by omega)) hbase
 
-theorem AxisSums850.calcLast {D W n U V Z₂ : ℕ} (r : AxisSums850 D W n U V Z₂)
-    {A B a b F t : ℕ} (ht : t=n+1) (hz : B ≤ b*t)
-    (ha : a*n ≤ A) (hb : b*n ≤ B)
-    (hf : F + V*(a*B+A*b) = U*(A*B) + Z₂*(a*b)) :
-    drift D W A B 5 a b t = F := by
-  have prior := r.calcDrift ha hb hf
-  subst t
-  unfold drift at prior ⊢
-  rw [blocks_eq] at prior ⊢
-  rw [Finset.sum_range_succ, prior,Nat.sub_eq_zero_of_le hz,mul_zero,add_zero]
+theorem height (ok : r.Checked) (w : r.Window a b h m) :
+    2*h ≤ r.breadth h ∧ tangent h m ≤ r.p.τ+(h-r.lo) ∧ r.breadth h = r.p.c+3*(h-r.lo) ∧
+    tangent h m*r.p.c ≤ r.p.τ*r.breadth h := by
+  obtain ⟨_,_,_,_,_,_,_,_,hc,hτ,hc₀,hs,hc',_,_,_,_,hm,_⟩ := ok.ready
+  have low := w.low
+  have hn := w.simple
+  have hy : tangent h m ≤ r.p.τ+(h-r.lo) := by unfold tangent;omega
+  have hz : r.breadth h = r.p.c+3*(h-r.lo) := by unfold breadth;omega
+  refine ⟨by omega,hy,hz,?_⟩
+  rw [hz]
+  linarith only [Nat.mul_le_mul_right r.p.c hy,Nat.mul_le_mul_right (h-r.lo) hs]
 
-end Iris71.Geo.Radial.Quintic
+theorem within (ok : r.Checked) (w : r.Window a b h m) :
+    r.p.Within (r.panel a b) (tangent h m) (r.breadth h) (r.rail b) r.fee := by
+  obtain ⟨_,_,ha,hB,hlo,hw,hmax,hcap,_,_,hc,_,_,hfee,_⟩ := ok.ready
+  obtain ⟨_,ha',hb,hb'⟩ := w.tags
+  have hp : 0 < b := hlo.trans_le hb
+  have hz := height ok w
+  refine ⟨⟨rfl,rfl,rfl,rfl,rfl⟩,ha,hB,hw,?_,hb,hb',min_le_left _ _,?_,?_,hc,
+    (by omega),hz.2.2.2,?_⟩
+  · exact le_trans (Nat.add_le_add_left (Nat.mul_le_mul_right _ ha') r.A) hmax
+  · intro i hi
+    change b*i < r.p.B
+    have hu : i ≤ (r.p.B-1)/b := by unfold rail at hi;omega
+    rw [mul_comm]
+    have := (Nat.le_div_iff_mul_le hp).mp hu
+    omega
+  · simp only [panel]
+    have hh := Nat.mul_le_mul_right r.p.stop hb
+    have he : r.p.B-1 < ((r.p.B-1)/b+1)*b :=
+      (Nat.div_lt_iff_lt_mul hp).mp (Nat.lt_succ_self _)
+    rw [mul_comm _ b] at he
+    unfold rail
+    rcases le_total r.p.stop ((r.p.B-1)/b+1) with h|h
+    · rw [min_eq_left h];omega
+    · rw [min_eq_right h];omega
+  · exact le_trans (Nat.add_le_add_left (Nat.mul_le_mul_left (2900*p7000) hb') (p7000*r.p.M)) hfee
+
+end Iris71.Geo.Radial.Quintic.Uniform.Book
 end
 
 section
-set_option maxHeartbeats 4000000
-set_option maxRecDepth 32000
-namespace Iris71.Geo.Radial.Quintic.Catalog
-theorem part850_37000_2277 : AxisSums850 37000 12145 2277 10863542666541780 10725405240036254436 15096376122941507236596 :=
-  ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
-theorem part850_37000_2409 : AxisSums850 37000 12145 2409 11251447536529008 11634221078197428456 17226188658503533091268 :=
-  part850_37000_2277.append 132 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_37000_2549 : AxisSums850 37000 12145 2549 11639519068944708 12596169078232196580 19611289823763632065740 :=
-  part850_37000_2409.append 140 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_37000_2675 : AxisSums850 37000 12145 2675 11968950730816440 13456615599050588136 21859136167478915066976 :=
-  part850_37000_2549.append 126 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_37000_2890 : AxisSums850 37000 12145 2890 12489539475874500 14904495666000733104 25888036158152054610372 :=
-  part850_37000_2675.append 215 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_37000_3243 : AxisSums850 37000 12145 3243 13237768466018388 17195563463525405424 32911012387530968102676 :=
-  part850_37000_2890.append 353 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_37000_3374 : AxisSums850 37000 12145 3374 13483957178260674 18010023481812317256 35605822242020455622736 :=
-  part850_37000_3243.append 131 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_37000_4107 : AxisSums850 37000 12145 4107 14583360633912900 22095555688922708304 50836916748113236112580 :=
-  part850_37000_3374.append 733 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_37000_5380 : AxisSums850 37000 12145 5380 15605601913819800 26844613175592778968 73030056842375964541224 :=
-  part850_37000_4107.append 1273 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_37000_6405 : AxisSums850 37000 12145 6405 15878991427380660 28424494759127631972 82180931849071687026660 :=
-  part850_37000_5380.append 1025 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_37000_7401 : AxisSums850 37000 12145 7401 15907432398954720 28612562157336258288 83425306666653793861236 :=
-  part850_37000_6405.append 996 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_52000_3200 : AxisSums850 52000 17068 3200 42374895594724800 58786140124388373120 116277504830665547158080 :=
-  ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
-theorem part850_52000_3385 : AxisSums850 52000 17068 3385 43883964111854358 63754202012627075994 132637353435214204072518 :=
-  part850_52000_3200.append 185 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_52000_3431 : AxisSums850 52000 17068 3431 44246205857877570 64988883443453142888 136845762265607314897692 :=
-  part850_52000_3385.append 46 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_52000_3479 : AxisSums850 52000 17068 3479 44618778487255770 66276286134838251768 141294377646204719692212 :=
-  part850_52000_3431.append 48 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_52000_3582 : AxisSums850 52000 17068 3582 45399808819898838 69033889590541592904 151031407968413921580984 :=
-  part850_52000_3479.append 103 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_52000_3670 : AxisSums850 52000 17068 3670 46047459662932230 71382463933710860172 159548454063269644066848 :=
-  part850_52000_3582.append 88 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_52000_3760 : AxisSums850 52000 17068 3760 46691446807400040 73775059954910026416 168438065690537310061944 :=
-  part850_52000_3670.append 90 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_52000_4062 : AxisSums850 52000 17068 4062 48720689471071638 81707416273534568472 199461242594419632272376 :=
-  part850_52000_3760.append 302 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_52000_4558 : AxisSums850 52000 17068 4558 51638299996055670 94263230381930678016 253554364930329267676344 :=
-  part850_52000_4062.append 496 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_52000_4742 : AxisSums850 52000 17068 4742 52597951907588838 98725115161811947860 274302526843563840589248 :=
-  part850_52000_4558.append 184 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_52000_5773 : AxisSums850 52000 17068 5773 56888825215951350 121136322791542922784 391732192559023200247608 :=
-  part850_52000_4742.append 1031 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_52000_6518 : AxisSums850 52000 17068 6518 59003074364073030 134084869452033814332 471131533449988491168288 :=
-  part850_52000_5773.append 745 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_52000_7561 : AxisSums850 52000 17068 7561 60872706117301590 147149231778708287346 562586353244141156293014 :=
-  part850_52000_6518.append 1043 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_52000_9002 : AxisSums850 52000 17068 9002 61939325572963578 155811775885457781690 633100686797643842316366 :=
-  part850_52000_7561.append 1441 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_52000_10401 : AxisSums850 52000 17068 10401 62050176234365496 156841957552450150536 642680517127108746035664 :=
-  part850_52000_9002.append 1399 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_75000_4616 : AxisSums850 75000 24618 4616 183391750051706328 366947652403782316092 1046925679374904628723040 :=
-  ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
-theorem part850_75000_4883 : AxisSums850 75000 24618 4883 189925490093138100 397974783794066130630 1194304735158655066895322 :=
-  part850_75000_4616.append 267 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_75000_4915 : AxisSums850 75000 24618 4915 190684201661096148 401692077400423255542 1212517612637902767939930 :=
-  part850_75000_4883.append 32 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_75000_4948 : AxisSums850 75000 24618 4948 191461240133383860 405524416160637263910 1231418703948279560995290 :=
-  part850_75000_4915.append 33 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_75000_5017 : AxisSums850 75000 24618 5017 193068397818583914 413532746736356455494 1271324174182515772530354 :=
-  part850_75000_4948.append 69 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_75000_5090 : AxisSums850 75000 24618 5090 194743058614331160 421996322638563239994 1314099022920878997224046 :=
-  part850_75000_5017.append 73 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_75000_5167 : AxisSums850 75000 24618 5167 196481157898641264 430910848222264425384 1359821531089675591312464 :=
-  part850_75000_5090.append 77 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_75000_5294 : AxisSums850 75000 24618 5294 199285130538335466 445577607246368831310 1436542817023813127996682 :=
-  part850_75000_5167.append 127 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_75000_5423 : AxisSums850 75000 24618 5423 202054432868146800 460417451750024816424 1516068846513423706002768 :=
-  part850_75000_5294.append 129 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_75000_5569 : AxisSums850 75000 24618 5569 205094554848859830 477126277304437629462 1607907683504049085327158 :=
-  part850_75000_5423.append 146 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_75000_5859 : AxisSums850 75000 24618 5859 210844213035355140 509973533229877046526 1795601248214908353167034 :=
-  part850_75000_5569.append 290 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_75000_6575 : AxisSums850 75000 24618 6575 223479039372204528 588402007402656713448 2282971063159653518203344 :=
-  part850_75000_5859.append 716 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_75000_6840 : AxisSums850 75000 24618 6840 227625103623053160 616207738998846619044 2469475475475229015820496 :=
-  part850_75000_6575.append 265 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_75000_8327 : AxisSums850 75000 24618 8327 246190694353346904 756071793435378882300 3526527321346326087015648 :=
-  part850_75000_6840.append 1487 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_75000_9402 : AxisSums850 75000 24618 9402 255341862808718388 836911766581716465066 4241529204602420190551562 :=
-  part850_75000_8327.append 1075 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_75000_10906 : AxisSums850 75000 24618 10906 263428103286945828 918413296766816895786 5064473935048852034013786 :=
-  part850_75000_9402.append 1504 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_75000_12983 : AxisSums850 75000 24618 12983 268040664344912136 972443907692193630768 5698829083126698690475380 :=
-  part850_75000_10906.append 2077 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_75000_15001 : AxisSums850 75000 24618 15001 268520971670642460 978881592689426932530 5785168464670799690204874 :=
-  part850_75000_12983.append 2018 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_88021_5417 : AxisSums850 88021 28892 5417 347898256239628758 816881067429354731790 2735017564070925508663890 :=
-  ⟨by decide +kernel,by decide +kernel,by decide +kernel⟩
-theorem part850_88021_5731 : AxisSums850 88021 28892 5731 360319161160859148 886103179845327947016 3120896710650709024358340 :=
-  part850_88021_5417.append 314 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_88021_5769 : AxisSums850 88021 28892 5769 361775426298251046 894477400864080609342 3169052661709808693406738 :=
-  part850_88021_5731.append 38 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_88021_5808 : AxisSums850 88021 28892 5808 363259635295500768 903069452674726330224 3218792040384742375419096 :=
-  part850_88021_5769.append 39 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_88021_5848 : AxisSums850 88021 28892 5848 364771026631569648 911878560473672396808 3270135913241494854833892 :=
-  part850_88021_5808.append 40 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_88021_5889 : AxisSums850 88021 28892 5889 366308825207547546 920903861074718301594 3323105387453487758947866 :=
-  part850_88021_5848.append 41 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_88021_5931 : AxisSums850 88021 28892 5931 367872242779586148 930144398644994706336 3377721566277472457446920 :=
-  part850_88021_5889.append 42 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_88021_5974 : AxisSums850 88021 28892 5974 369460478400161700 939599120446706663244 3434005502774048902178304 :=
-  part850_88021_5931.append 43 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_88021_6018 : AxisSums850 88021 28892 6018 371072718867775938 949266872594000811690 3491978151766250876369850 :=
-  part850_88021_5974.append 44 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_88021_6064 : AxisSums850 88021 28892 6064 372744327761257440 959365843359686260848 3552991049826822582463320 :=
-  part850_88021_6018.append 46 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_88021_6111 : AxisSums850 88021 28892 6111 374437659784785648 969674791034063373024 3615751883656558594143792 :=
-  part850_88021_6064.append 47 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_88021_6144 : AxisSums850 88021 28892 6144 375617808961105920 976906725319160272896 3660069162208517078694912 :=
-  part850_88021_6111.append 33 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_88021_6213 : AxisSums850 88021 28892 6213 378062102239614540 992009832794668493988 3753391116374288911856880 :=
-  part850_88021_6144.append 69 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_88021_6287 : AxisSums850 88021 28892 6287 380648731307527008 1008177336697469685072 3854445897773661009362568 :=
-  part850_88021_6213.append 74 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_88021_6365 : AxisSums850 88021 28892 6365 383336529632905200 1025181436129649192928 3962022071483284954277040 :=
-  part850_88021_6287.append 78 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_88021_6536 : AxisSums850 88021 28892 6536 389091914923711824 1062306760287403700664 4201514361236038003607772 :=
-  part850_88021_6365.append 171 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_88021_6877 : AxisSums850 88021 28892 6877 400019529726740208 1135577748920472067296 4692911126457216027954864 :=
-  part850_88021_6536.append 341 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_88021_7320 : AxisSums850 88021 28892 7320 413162870014988400 1228839369919920727752 5354885439760018087315908 :=
-  part850_88021_6877.append 443 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_88021_7716 : AxisSums850 88021 28892 7716 423951081817964304 1309921390807212798552 5964422451173229733325604 :=
-  part850_88021_7320.append 396 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_88021_7791 : AxisSums850 88021 28892 7791 425895928324794048 1325001538355807825712 6081353335928665282571064 :=
-  part850_88021_7716.append 75 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_88021_8028 : AxisSums850 88021 28892 8028 431841725982721008 1372026848277467274336 6453304308158586827136624 :=
-  part850_88021_7791.append 237 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_88021_8806 : AxisSums850 88021 28892 8806 449321624798028444 1518966755321834294196 7689393752363673300432720 :=
-  part850_88021_8028.append 778 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_88021_9772 : AxisSums850 88021 28892 9772 467039719252671600 1683223669276429647024 9213522627998413828369224 :=
-  part850_88021_8806.append 966 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_88021_11034 : AxisSums850 88021 28892 11034 484407861624302310 1863277693743115995030 11082414079886365423968498 :=
-  part850_88021_9772.append 1262 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_88021_12799 : AxisSums850 88021 28892 12799 499749223531614096 2044742295815473082880 13232746902569482300120320 :=
-  part850_88021_11034.append 1765 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_88021_13913 : AxisSums850 88021 28892 13913 505210256149764990 2117422356832372304358 14200589445152963737718610 :=
-  part850_88021_12799.append 1114 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_88021_15238 : AxisSums850 88021 28892 15238 508503803191283052 2165094423245547629220 14891065896968729435064816 :=
-  part850_88021_13913.append 1325 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_88021_17013 : AxisSums850 88021 28892 17013 509409841086071652 2179341880028998577508 15115238987262673718224164 :=
-  part850_88021_15238.append 1775 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_88021_17205 : AxisSums850 88021 28892 17205 509412863252360580 2179393533159434170884 15116121821466859910037828 :=
-  part850_88021_17013.append 192 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-theorem part850_88021_17605 : AxisSums850 88021 28892 17605 509413656073737186 2179407237331140196314 15116358705836362353478578 :=
-  part850_88021_17205.append 400 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-end Iris71.Geo.Radial.Quintic.Catalog
+set_option autoImplicit false
+set_option maxHeartbeats 2600000
+set_option maxRecDepth 20000
+set_option backward.isDefEq.respectTransparency false
+namespace Iris71.Geo.Radial.Quintic.Uniform.Book
+open Finset ProximityPrize.Benchmark Atlas71.Physical.Mixed.Numeric
+open Atlas71.Physical
+open scoped Classical
+variable {r : Book} {a b h m : ℕ}
+
+theorem cash (ok : r.Checked) (w : r.Window a b h m) :
+    36*(r.p.totalSix (r.panel a b) (tangent h m) (r.breadth h) (r.breadth h) (r.rail b) r.V : ℤ) <
+      6*1024^2*Mixed.principal r.x.S r.p.D r.p.W r.J (r.A-1) (r.p.B-1) h := by
+  obtain ⟨hd,hw,ha,hB,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_⟩ := ok.ready
+  have hx := profit ok w.low w.cutoff w.high
+  have hs := gross_le ok.stock r.J r.A r.p.B h ha hB (fits ok w).stop
+  rw [hd,hw] at hs
+  have hy := height ok w
+  have low := w.low
+  have hh : (r.p.totalSix (r.panel a b) (tangent h m) (r.breadth h) (r.breadth h) (r.rail b) r.V : ℤ) ≤
+      1024^2*((r.p.c+3*((h:ℤ)-r.lo))*r.F+(r.p.τ+h-(r.lo:ℤ))*r.p.cut*r.full+
+        (r.p.c+3*((h:ℤ)-r.lo))*r.tail)+6*(r.p.τ+h-(r.lo:ℤ))*p7000*r.V := by
+    have h₁ : (tangent h m:ℤ) ≤ r.p.τ+h-(r.lo:ℤ) := by omega
+    have h₂ : (r.breadth h:ℤ) = r.p.c+3*((h:ℤ)-r.lo) := by omega
+    have h₃ := drift_le ok w.tags.1 w.tags.2.2.1
+    have h₄ : boxSix (r.panel a b) 0 0 = r.full := by simp [panel,boxSix,full]
+    rw [Page.totalSix,h₄,tail_eq ok]
+    push_cast
+    have h₅ : 0 ≤ (r.p.c:ℤ)+3*((h:ℤ)-r.lo) := by omega
+    rw [h₂]
+    gcongr
+  unfold margin at hx
+  dsimp only at hx
+  linarith only [hh,hx,hs]
+
+theorem produce (ok : r.Checked) (w : r.Window a b h m) :
+    ∃ f, Receipt (r.panel a b) (tangent h m) (r.breadth h) (r.breadth h) r.x.S r.J h r.p.cut (r.rail b)
+      r.p.length r.p.M r.p.τ r.p.c r.p.lo r.p.hi r.p.top r.fee f := by
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,hv,_⟩ := ok.ready
+  exact fromAudit ok.audit hv (within ok w) (cash ok w)
+
+end Iris71.Geo.Radial.Quintic.Uniform.Book
+end
+
+section
+set_option maxHeartbeats 1800000
+set_option maxRecDepth 16000
+namespace Iris71.Geo.Radial.Quintic.Uniform.Catalog
+
+/-- A row of the price table, on an inclusive range of tags. -/
+def Row (l t s k f A B x y : ℕ) : Prop :=
+  ∀ a b, A ≤ a → a ≤ B → x ≤ b → b ≤ y →
+    ∃ r : Book, r.Checked ∧ r.lo=l ∧ r.p.top=t ∧ r.simple=s ∧ r.save=k ∧
+      r.fee=f ∧ r.al ≤ a ∧ a ≤ r.ah ∧ r.p.lo ≤ b ∧ b ≤ r.p.hi
+
+theorem Row.single {r : Book} (ok : r.Checked) :
+    Row r.lo r.p.top r.simple r.save r.fee r.al r.ah r.p.lo r.p.hi :=
+  fun _ _ ha ha' hb hb' => ⟨r,ok,rfl,rfl,rfl,rfl,rfl,ha,ha',hb,hb'⟩
+
+variable {l t s k f A B x y : ℕ}
+
+theorem Row.extend (m : ℕ) (u : Row l t s k f A B x m) (v : Row l t s k f A B (m+1) y) :
+    Row l t s k f A B x y := by
+  intro a b ha ha' hb hb'
+  rcases le_or_gt b m with h|h
+  · exact u a b ha ha' hb h
+  · exact v a b ha ha' h hb'
+
+def Column (l t s k f g A B : ℕ) : Prop :=
+  Row l t s k f A B 17 80 ∧ Row l t s k g A B 81 100
+
+def Lane (l t s k : ℕ) : Prop :=
+  Column l t s k 730 980 1 900 ∧
+  Column l t s k 770 980 901 3000 ∧
+  Column l t s k 830 980 3001 6000 ∧
+  Column l t s k 919 980 6001 11000
+
+theorem Column.find {g : ℕ} (c : Column l t s k f g A B) {a b : ℕ} (ha : A ≤ a) (ha' : a ≤ B)
+    (hb : 17 ≤ b) (hb' : b ≤ 100) :
+    ∃ r : Book, r.Checked ∧ r.lo=l ∧ r.p.top=t ∧ r.simple=s ∧ r.save=k ∧
+      r.fee=(if 80 < b then g else f) ∧ r.al ≤ a ∧ a ≤ r.ah ∧ r.p.lo ≤ b ∧ b ≤ r.p.hi := by
+  split
+  · exact c.2 a b ha ha' (by omega) hb'
+  · exact c.1 a b ha ha' hb (by omega)
+
+theorem Lane.find (u : Lane l t s k) {a b : ℕ}
+    (ha : 0 < a) (ha' : a ≤ 11000) (hb : 17 ≤ b) (hb' : b ≤ 100) :
+    ∃ r : Book, r.Checked ∧ r.lo=l ∧ r.p.top=t ∧ r.simple=s ∧ r.save=k ∧
+      r.fee=Quintic.Catalog.charge true a b ∧ r.al ≤ a ∧ a ≤ r.ah ∧ r.p.lo ≤ b ∧ b ≤ r.p.hi := by
+  unfold Quintic.Catalog.charge
+  by_cases h : a ≤ 900
+  · simp only [if_pos h]
+    exact Column.find u.1 ha h hb hb'
+  simp only [if_neg h]
+  by_cases j : a ≤ 3000
+  · simp only [if_pos j]
+    exact Column.find u.2.1 (by omega) j hb hb'
+  simp only [if_neg j]
+  by_cases k' : a ≤ 6000
+  · simp only [if_pos k']
+    exact Column.find u.2.2.1 (by omega) k' hb hb'
+  simp only [if_neg k']
+  exact Column.find u.2.2.2 (by omega) ha' hb hb'
+
+end Iris71.Geo.Radial.Quintic.Uniform.Catalog
+end
+section
+set_option maxHeartbeats 2200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo.Radial.Quintic.Uniform
+open Gauss MvPolynomial Koala73.Geometry Atlas71.Multi Atlas71.Physical Module Finset Flow Ruling
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open Atlas71.Lift Atlas71.Physical.Mixed
+open scoped Classical
+variable {P : Ideal R} {F : R} {H : Raw} {g : Decoders} {s : K} {Γ U₀ : Finset K}
+variable {d A B τ h c d₀ w₀ cut R₀ I₀ M S J : ℕ} {μ : ℚ}
+variable {r : I → K} {B₀ V : Polynomial K} {f : Decoders} {a : ℕ}
+
+/-- A single uniform lift and the diagonal rank inequality supply all weighted
+sections needed by the two-variable estimate. -/
+theorem count_subset (l : PlaneLaw P F d) (graph : InGraph P F H) (light : TwoLight P)
+    (hx : planeX F = 5) (hy : planeY F = 1) (ha : 0 < planeA F)
+    (ha' : planeA F ≤ 11000) (hb : 0 < planeB F) (on₀ : On g s P Γ)
+    (hprice : PointPrice (pair g s) Γ μ) (hμ : 0 ≤ μ) (hr : μ*35 ≤ 1/100)
+    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178324 ≤ (marks r (g z)).card)
+    (he : (a+1004 ≤ B₀.natDegree ∧ 1004 ≤ B₀.natDegree+a) ∧ h ≤ B₀.natDegree+a ∧ B₀.natDegree ≤ a+h) (hlift : HasMixedLift g s U₀ h τ c)
+    (fit : Mixed.Fits S d₀ w₀ J h) (ht : 2*h ≤ c) (hA : 0 < A) (hB : 0 < B)
+    (hi : d₀ < 5*I₀ ∨ w₀ < I₀ ∨ A ≤ planeA F*I₀ ∨ B ≤ planeB F*I₀)
+    (b : ℕ → ℕ → ℕ → ℚ)
+    (hpay : ∀ i < I₀, Pricing (tray F A B d₀ w₀) i τ c c cut p7000 M R₀ μ (b i))
+    (hsurplus : 36 * bill (tray F A B d₀ w₀) τ c c cut I₀ R₀ b <
+      (principal S d₀ w₀ J (A-1) (B-1) h:ℚ)) :
+    Γ.card < M + 2900*p7000*planeB F := by
+  obtain ⟨nh,U,u⟩ := obtain_uniform (A-1) (B-1) ch agree he hlift fit ht
+  have hh := fit.low
+  refine bound l graph light hx hy ha ha' hb on₀ hprice hμ hr (by omega) le_rfl u.cap
+    (bundle g s U₀ A B d₀ w₀ τ c c) (fun _ => bundle_box F hA hB)
+    (fun _ _ hv _ hz => bundle_contact _ hv _ (hs hz)) ?_ b hpay (altitude S d₀ w₀ nh) ?_
+  · apply bin_empty
+    simpa only [tray,hx,hy,one_mul,mul_zero,add_zero] using hi
+  · exact lt_of_mul_lt_mul_left (hsurplus.trans_le u.sum_rank) (by norm_num)
+end Iris71.Geo.Radial.Quintic.Uniform
+end
+end
+section
+set_option maxHeartbeats 2200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo.Radial.Quintic.Uniform
+open Gauss MvPolynomial Koala73.Geometry Atlas71.Multi Atlas71.Physical Module Finset Flow Ruling
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open Atlas71.Lift Atlas71.Physical.Mixed
+open scoped Classical
+variable {P : Ideal R} {F : R} {H : Raw} {g : Decoders} {s : K} {Γ U₀ : Finset K}
+variable {d A B τ h c d₀ w₀ cut R₀ I₀ M S J : ℕ} {μ : ℚ}
+variable {r : I → K} {B₀ V : Polynomial K} {f : Decoders} {a : ℕ}
+
+variable {τ₀ c₀ lo hi top fee : ℕ}
+theorem subset_of_receipt (l : PlaneLaw P F d) (graph : InGraph P F H) (light : TwoLight P)
+    (hx : planeX F = 5) (hy : planeY F = 1) (ha : 0 < planeA F)
+    (ha' : planeA F ≤ 11000) (hb : 0 < planeB F) (on₀ : On g s P Γ)
+    (hprice : PointPrice (pair g s) Γ μ) (hμ : 0 ≤ μ) (hr : μ*35 ≤ 1/100)
+    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178324 ≤ (marks r (g z)).card)
+    (he : (a+1004 ≤ B₀.natDegree ∧ 1004 ≤ B₀.natDegree+a) ∧ h ≤ B₀.natDegree+a ∧ B₀.natDegree ≤ a+h) (hlift : HasMixedLift g s U₀ h τ c)
+    (fit : Mixed.Fits S d₀ w₀ J h) (ht : 2*h ≤ c)
+    (b : ℕ → ℕ → ℕ → ℕ) (hprice' : μ ≤ rate p7000 top)
+    (rc : Receipt (tray F A B d₀ w₀) τ c c S J h cut I₀ R₀ M τ₀ c₀ lo hi top fee b) :
+    Γ.card < fee*100000000000000 := by
+  have hc := rc.motion
+  have hτ := hc.trans_le hlift.2.1
+  refine lt_of_lt_of_le ?_ rc.cost
+  refine count_subset l graph light hx hy ha ha' hb on₀ hprice hμ hr hs ch agree he hlift fit ht
+    rc.tag rc.span rc.endBox (fun i j m => quoteUnits p7000 (b i j m)) ?_ (surplus rc.surplus)
+  intro i hi'
+  exact (of_cells rc.low rc.high rc.tag rc.budget (rc.active i hi') rc.steps rc.motion rc.ceiling
+    hμ hprice' (b i) (rc.cover i hi')).pricing hc hτ rc.char c
+end Iris71.Geo.Radial.Quintic.Uniform
+end
+end
+section
+set_option maxHeartbeats 2200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo.Radial.Quintic.Uniform
+open Gauss MvPolynomial Koala73.Geometry Atlas71.Multi Atlas71.Physical Module Finset Flow Ruling
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open Atlas71.Lift Atlas71.Physical.Mixed
+open scoped Classical
+variable {P : Ideal R} {F : R} {H : Raw} {g : Decoders} {s : K} {Γ U₀ : Finset K}
+variable {d A B τ h c d₀ w₀ cut R₀ I₀ M S J : ℕ} {μ : ℚ}
+variable {r : I → K} {B₀ V : Polynomial K} {f : Decoders} {a : ℕ}
+
+variable {book : Book} {m : ℕ}
+
+/-- A verified chart applies to any polynomial in its whole tag and height interval. -/
+theorem Book.label_bound (ok : book.Checked) (win : book.Window (planeA F) (planeB F) h m)
+    (hx : planeX F = 5) (hy : planeY F = 1) (ha : 0 < planeA F)
+    (ha' : planeA F ≤ 11000) (hb : 0 < planeB F) (on₀ : On g s P Γ)
+    (hprice : PointPrice (pair g s) Γ μ) (hμ : 0 ≤ μ) (hr : μ*35 ≤ 1/100)
+    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178324 ≤ (marks r (g z)).card)
+    (he : (a+1004 ≤ B₀.natDegree ∧ 1004 ≤ B₀.natDegree+a) ∧ h ≤ B₀.natDegree+a ∧ B₀.natDegree ≤ a+h) (hlift : HasMixedLift g s U₀ h (Book.tangent h m) (book.breadth h))
+    (l : PlaneLaw P F d) (graph : InGraph P F H) (light : TwoLight P)
+    (hprice' : μ ≤ rate p7000 book.p.top) :
+    Γ.card < book.fee*100000000000000 := by
+  obtain ⟨b,hb'⟩ := Book.produce ok win
+  have hf : tray F book.A book.p.B book.p.D book.p.W = book.panel (planeA F) (planeB F) := by
+    simp only [tray,hx,hy,Book.panel]
+  rw [← hf] at hb'
+  exact subset_of_receipt l graph light hx hy ha ha' hb on₀ hprice hμ hr hs ch agree he hlift
+    (Book.fits ok win) (Book.height ok win).1 b hprice' hb'
+end Iris71.Geo.Radial.Quintic.Uniform
+end
+end
+section
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo.Radial.Quintic.Uniform.Catalog
+open Gauss MvPolynomial Koala73.Geometry Atlas71.Multi Atlas71.Physical Module Finset Flow Ruling
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open Atlas71.Lift Atlas71.Physical.Mixed
+open scoped Classical
+variable {P : Ideal R} {F : R} {H : Raw} {g : Decoders} {s : K} {Γ U₀ : Finset K}
+variable {d h m l t j k : ℕ} {μ : ℚ}
+variable {r : I → K} {B₀ V : Polynomial K} {f : Decoders} {a : ℕ}
+
+theorem Lane.price (u : Lane 1004 1126 0 0)
+    (hl : 1004 ≤ h) (hu : h ≤ 1126) (hm' : m ≤ h)
+    (hx : planeX F = 5) (hy : planeY F = 1) (ha : 0 < planeA F)
+    (ha' : planeA F ≤ 11000) (hb : 17 ≤ planeB F) (hb' : planeB F ≤ 100) (on₀ : On g s P Γ)
+    (hp : PointPrice (pair g s) Γ μ) (hμ : 0 ≤ μ) (hr : μ*35 ≤ 1/100)
+    (hs : Γ ⊆ U₀) (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178324 ≤ (marks r (g z)).card)
+    (he : (a+1004 ≤ B₀.natDegree ∧ 1004 ≤ B₀.natDegree+a) ∧ h ≤ B₀.natDegree+a ∧ B₀.natDegree ≤ a+h)
+    (lif : ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m → HasMixedLift g s U₀ h τ C)
+    (law : PlaneLaw P F d) (graph : InGraph P F H) (light : TwoLight P)
+    (hw : μ ≤ rate p7000 h) :
+    Γ.card < Quintic.Catalog.charge true (planeA F) (planeB F)*100000000000000 := by
+  obtain ⟨b,hc,h₀,h₁,h₂,h₃,h₄,ht⟩ := u.find ha ha' hb hb'
+  have win : b.Window (planeA F) (planeB F) h m := ⟨by omega,hl,by omega,by omega,hm',ht⟩
+  have hi : h ≤ b.p.top := win.high
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,cap,_⟩ := hc.ready
+  have hh : HasMixedLift g s U₀ h (Book.tangent h m) (b.breadth h) := by
+    unfold Book.tangent Book.breadth
+    apply lif <;> omega
+  rw [← h₄]
+  apply Book.label_bound hc win hx hy ha ha' (by omega) on₀ hp hμ hr hs ch agree he hh law graph light
+  apply hw.trans
+  have hprice := quoteMono71 hi
+  unfold rate
+  gcongr
+end Iris71.Geo.Radial.Quintic.Uniform.Catalog
+end
 end

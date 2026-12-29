@@ -1,9 +1,108 @@
 import ProximityPrize.SubmissionLower.SurfacePersist
+import ProximityPrize.SubmissionLower.Slateord7_7
 import ProximityPrize.SubmissionLower.SurfaceCurve
 import ProximityPrize.SubmissionLower.PlaneIdeal
 set_option linter.all false
 set_option Elab.async false
 set_option autoImplicit false
+
+set_option maxHeartbeats 900000
+noncomputable section
+namespace Aster71.Trace
+open MvPolynomial Finset Koala73.Geometry Koala73.Protocol
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+variable {E : Type} [Field E] {P I : Ideal (MvPolynomial Coord E)}
+  {R H : MvPolynomial Coord E} {s v l r : ℕ}
+  {D : Derivation ℤ (MvPolynomial Coord E) (MvPolynomial Coord E)}
+  {B : Box Coord} {j : K → Coord → E} {T : Finset K}
+
+/-- With a linear vertical equation the projection degree controls the
+whole surface degree. One interval suffices for all the relevant curves. -/
+theorem debit_window {a b : ℚ} {m : ℕ}
+    (ha : 0 < a) (ha' : a ≤ 251) (hm : a ≤ 1*m) (hb : 40000 ≤ b)
+    (hv : 25 ≤ v) (hr : 75000 ≤ r) (hx : b ≤ 120000*a) :
+    ∃ n c k j : ℕ, 2*n ≤ k*v ∧ k+j ≤ r ∧ j ≤ 37000 ∧ c ≤ m ∧ c ≤ n/4 ∧
+      (n:ℚ)*a < j*b ∧ ((n:ℚ)*b+1 < c*(n:ℚ)^2/3 ∨
+        c ≤ n/100 ∧ (n:ℚ)*b+1 < 99*c*(n:ℚ)^2/200) := by
+  refine ⟨400000,min m 4000,32000,2600,by omega,by omega,by decide,
+    min_le_left _ _,by omega,?_,?_⟩
+  · push_cast; linarith
+  right
+  refine ⟨by omega,?_⟩
+  rcases le_total m 4000 with h|h
+  · rw [min_eq_left h]; push_cast; linarith
+  rw [min_eq_right h]; push_cast; linarith
+
+theorem debit_wide [CharP E 2130706433] [Infinite E] (h : Trace B P T j l s v r)
+    (hc : Controlled B D T j s v) (hi : I.IsPrime) (hd : dim I = 2)
+    (hip : I ≤ P) (ht : Tangent D I) (hr : Prime R) (hm : R ∈ I)
+    (hr' : pderiv 3 R ≠ 0) (h₀ : R.totalDegree ≤ 1)
+    (hh : H ∈ I) (hh' : pderiv 3 H ∉ I)
+    (ha : affineDegree I ≤ 251)
+    (hz : 40000 ≤ affineDegree P) (hv : 25 ≤ v) (hfee : 75000 ≤ r)
+    (hx : affineDegree P ≤ 120000*affineDegree I)
+    (hs : v ≤ s) : Tangent D P := by
+  have he := Projection.base_dim hi hd hh hh'
+  have hb : (Projection.base I).IsPrime := Ideal.comap_isPrime _ _
+  obtain ⟨p,hp,hp'⟩ := Projection.prime_surface hb he
+  have hp₀ : Projection.lower E p ∈ I := by
+    change p ∈ Projection.base I
+    rw [hp'];exact Ideal.mem_span_singleton_self _
+  have hp₁ : Projection.lower E p ≠ 0 :=
+    (map_ne_zero_iff _ (rename_injective Fin.castSucc (Fin.castSucc_injective 3))).mpr hp.ne_zero
+  have hbound : affineDegree I ≤ 1*p.totalDegree := by
+    apply (sweep_joint_degree hd hr hm (Projection.independent hp₁ (Projection.lower_degree3 _) hr') hp₀).trans
+    exact mul_le_mul (by exact_mod_cast h₀) (Nat.cast_le.mpr (totalDegree_rename_le _ _))
+      (by positivity) (by norm_num)
+  obtain ⟨n,c,k,j₁,hn,hkj,hj,hm',hn',ht',hspace⟩ :=
+    debit_window (affineDegree_pos hi.ne_top) ha hbound hz hv hfee hx
+  have hne : T.Nonempty := by
+    by_contra hh
+    rw [not_nonempty_iff_eq_empty] at hh
+    apply h.excess
+    exact load_unit h.dim_eq (by rw [hh,card_empty,Nat.cast_zero]; positivity)
+  obtain ⟨z,hz⟩ := hne
+  have hsmall := curve_section_bound h.prime h.dim_eq (h.sites z hz) n
+  have hlarge : (n:ℚ)*affineDegree P+1 <
+      (affineHilbertFunction (Ideal.span {p}) n:ℚ) := by
+    rcases hspace with h₀|⟨hd₀,h₀⟩
+    · exact h₀.trans_le (section_min hp.ne_zero (Nat.cast_le.mpr hm') hn')
+    exact h₀.trans_le (section_tight hp.ne_zero (Nat.cast_le.mpr hm') hd₀)
+  rw [affineDegree,show (affineHilbertPolynomial P).natDegree = 1 from h.dim_eq] at hlarge
+  norm_num [Nat.factorial] at hlarge
+  rw [←hp'] at hlarge
+  have hrank := ((Nat.cast_le.mpr (Projection.base_bound P n) :
+      (affineHilbertFunction (Projection.base P) n:ℚ) ≤ affineHilbertFunction P n).trans
+      hsmall).trans_lt hlarge
+  have hsub : Projection.base I ≤ Projection.base P := fun _ hg => hip hg
+  obtain ⟨g,hg,hg',hdg⟩ := shrink_section hsub (Nat.cast_lt.mp hrank)
+  let L := Projection.lower E g
+  have hdg' : L.totalDegree ≤ n := (totalDegree_rename_le _ _).trans hdg
+  have hcost : Tariff B s v L k := by
+    have hk : 2*n ≤ k*s := hn.trans (Nat.mul_le_mul_left k hs)
+    have hk' : 2*n ≤ k*v := hn
+    constructor
+    · rw [h.speeds.first]
+      exact WeightCap.of_total (by omega)
+    rw [h.speeds.second]
+    have hcap : WeightCap (fun i : Fin 3 => i.val) (g.totalDegree*2) g :=
+      weight_ordinary (k:=2) (fun i : Fin 3 => show i.val ≤ 2 by omega) g
+    apply (hcap.mono (show g.totalDegree*2 ≤ k*v by omega)).substitute (Projection.lower E).toRingHom
+    · intro x
+      change WeightCap Fin.val 0 (rename Fin.castSucc (C (σ:=Fin 3) x))
+      rw [rename_C];exact WeightCap.const _
+    intro i
+    change WeightCap Fin.val i.val (rename Fin.castSucc (MvPolynomial.X (R:=E) i))
+    rw [rename_X];exact WeightCap.var _
+  have hc' : Still D P j₁ L := h.still hcost (t:=1) (by decide) (by omega)
+    (fun z hz => thick_one.mpr (h.sites z hz L hg)) hc.samples hc.deriv
+  apply trace_tangent hi hd hip h.prime h.dim_eq ht (show L ∉ I from hg') hc' (by omega)
+  exact lt_of_le_of_lt (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hdg')
+    (affineDegree_pos hi.ne_top).le) ht'
+
+end Aster71.Trace
+end
 
 section PlaneCurve
 set_option maxHeartbeats 900000
@@ -175,33 +274,79 @@ variable {U V : MvPolynomial Coord E}
 variable {L : MvPolynomial Coord E}
 
 
+theorem Trace.debit_long [CharP E 2130706433] (h : Trace B₀ D T j₀ l s v₀ 78000)
+    {i : Coord} (hjet : JetData f ι u d j₀ T i n) (h₀ : M.value = 0)
+    (hreg : ∀ z ∈ T, M.Regular d (j₀ z))
+    (h₁ : M.Small B₀.S s) (h₂ : M.Small B₀.T v₀)
+    (hr : r.Valid b.d) (hn : 2*r.x ≤ n) (hmax : r.surface ≤ 75163)
+    (hs : v₀ ≤ s) (hv : 25 ≤ v₀) (hs' : s ≤ 438) (hl : l ≤ 49584)
+    (hp : G.IsPrime) (hd : dim G = 2) (hgd : affineDegree G ≤ 251) (hle : G ≤ D)
+    (ht : Tangent (M.differential d) G)
+    (hU : Prime U) (hU' : U ∈ G) (hU'' : pderiv 3 U ≠ 0) (hdeg : U.totalDegree ≤ 1)
+    (hR : R ∈ G) (hR' : pderiv 3 R ∉ G)
+    (hcheck : M.check d b ι u n r.x ∉ G) :
+    M.check d b ι u n r.x ∈ D ∧
+      Tangent (M.differential d) D := by
+  let H := M.check d b ι u n r.x
+  obtain ⟨hb,hx,hx',_⟩ := hr.bounds
+  have h' : b.d ≤ r.x := by omega
+  have hfee : Tariff B₀ s v₀ H (r.wt b.d) :=
+    ⟨h₁.check _ _ _ _ h' hn,h₂.check _ _ _ _ h' hn⟩
+  have hc := Motion.controlled h₁ h₂ hreg
+  have hc' := hr.charges.1
+  generalize hδ : (18788:ℕ) = δ at hc' hb
+  let t := r.x-δ
+  have ht' : 0 < t := by unfold t;omega
+  have hlen : 2837*t < 2130706433 := by unfold t;omega
+  have hw : r.wt b.d ≤ 75163*t :=
+    hc'.le.trans (Nat.mul_le_mul_right t hmax)
+  have hstill : Still (M.differential d) D (2837*t) H :=
+    h.still hfee ht' (by omega) (hjet.check hreg h₀ b hδ (by omega) hn)
+      (fun z hz => Tangent.thickened (hreg z hz).velocity _) hc.deriv
+  refine ⟨by simpa using hstill 0 (by omega),?_⟩
+  by_cases hz : affineDegree D ≤ 40000
+  · exact h.tangent_lower hc hz (hv.trans hs) hv (by decide) (by omega) hjet.values
+  by_cases hmid : affineDegree D ≤ 120000*affineDegree G
+  · exact h.debit_wide hc hp hd hle ht hU hU' hU'' hdeg hR hR' hgd
+      (le_of_not_ge hz) hv (by decide) hmid hs
+  refine trace_tangent hp hd hle h.prime h.dim_eq ht hcheck hstill hlen ?_
+  have hcost : H.totalDegree ≤ 2837*t*120000 := by
+    have hh := hfee.first
+    rw [h.speeds.first] at hh
+    exact (total_of_cap hh).trans ((Nat.mul_le_mul hw hs').trans (by omega))
+  calc
+    _ ≤ ((2837*t*120000:ℕ):ℚ)*affineDegree G :=
+      mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hcost) (affineDegree_nonneg _)
+    _ = ((2837*t:ℕ):ℚ)*(120000*affineDegree G) := by push_cast;ring
+    _ < _ := mul_lt_mul_of_pos_left (lt_of_not_ge hmid) (by positivity)
+
 theorem Trace.flat_rate [CharP E 2130706433]
     (hjet : JetData f ι (ν Polynomial.X) d j₀ T 2 n)
     (he : Speeds B₀ l s v₀) (hι : ι = (lifted E).comp κ₀) (hd' : NaturalDeriv k d)
     (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
     (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
     (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
-    (hs : 96 ≤ s) (hv : 96 ≤ v₀) (hs' : s ≤ 438)
+    (hs : v₀ ≤ s) (hv : 25 ≤ v₀) (hs' : s ≤ 438)
     (hp : G.IsPrime) (hd : dim G = 2) (htop : MvPolynomial.X 3 ∈ G)
     (ht : Tangent ((planeMotion d R).differential d) G)
     (h₁ : (planeMotion d R).Small B₀.S s) (h₂ : (planeMotion d R).Small B₀.T v₀)
     (hreg : ∀ z ∈ T, (planeMotion d R).Regular d (j₀ z))
-    (hR : R ∈ G) (hpR : Prime R) (hdeg : R.totalDegree ≤ 247)
+    (hR : R ∈ G) (hpR : Prime R) (hdeg : R.totalDegree ≤ 251)
     (hRk : ShortEq k R) (hact : active R 2) (hneq : ∀ z ∈ T, eval (j₀ z) (pderiv 2 R) ≠ 0)
     (hcheck : (planeMotion d R).check d b ι (ν Polynomial.X) n r.x ∉ G) :
-    RateCap (B₀.chart E) G T j₀ (fun _ => 1) 1 (79200/(l:ℚ)) := by
+    RateCap (B₀.chart E) G T j₀ (fun _ => 1) 1 (78000/(l:ℚ)) := by
   have ho : MvPolynomial.X 3 ∉ Ideal.span {R} := Census.outside hpR (hact.silent (by decide))
-  have hg : affineDegree G ≤ 1610000 := by
+  have hg : affineDegree G ≤ 251 := by
     refine (Trace.joint_degree hd hpR hR ho htop).trans ?_
     rw [totalDegree_X,Nat.cast_one,mul_one]
-    exact_mod_cast (show R.totalDegree ≤ 1610000 by omega)
+    exact_mod_cast (show R.totalDegree ≤ 251 by omega)
   intro D hle hprime hdim
   let U₁ := incident D T j₀
   have hY : U₁ ⊆ T := incident_sub
   have hj := hjet.sub hY (le_refl 2)
   rw [←load_incident]
   by_contra hex
-  have h : Trace B₀ D U₁ j₀ l s v₀ 79200 :=
+  have h : Trace B₀ D U₁ j₀ l s v₀ 78000 :=
     ⟨hprime,hdim,he,hj.inj,fun z hz => (mem_incident.mp hz).2,by simpa using hex⟩
   have hy : U₁.Nonempty := by
     by_contra! hh
@@ -213,7 +358,7 @@ theorem Trace.flat_rate [CharP E 2130706433]
   have hpd : pderiv 3 (MvPolynomial.X (R:=E) 3 : MvPolynomial Coord E) ∉ G := by
     rw [pderiv_X_self]
     exact hp.one_notMem
-  obtain ⟨hc,hc'⟩ := h.long hj rfl hreg' h₁ h₂ hr (by omega) hr.ceiling hs hv hs' hl hp hd hg hle
+  obtain ⟨hc,hc'⟩ := h.debit_long hj rfl hreg' h₁ h₂ hr (by omega) hr.ceiling hs hv hs' hl hp hd hg hle
     ht MvPolynomial.prime_X htop (by simp) (by simp) htop hpd hcheck
   refine h.plane_closed (by decide) hj (hle htop) (hle hR) hrd hreg' h₂ hc' hc
     ⟨R,hle hR,hact,fun z hz => hneq _ (hY hz)⟩ hι hd' hchar hr hn hn'
@@ -283,7 +428,7 @@ variable {b₀ u₀ : ℕ} {w₀ : K → ℕ} {a₀ : ℚ}
 
 
 def planeFee (s v : ℕ) : ℕ :=
-  if 96 ≤ s ∧ 96 ≤ v ∧ s ≤ 438 then 5951400000 else 7685000000
+  if v ≤ s ∧ 25 ≤ v ∧ s ≤ 438 then 5862914000 else 7695000000
 
 theorem planeFee_pos (s v : ℕ) : 0 < planeFee s v := by
   unfold planeFee
@@ -295,7 +440,7 @@ theorem thin_surface (hm : Model B₀ R b₀ u₀)
     (hvar : i₀ ∈ R.vars) (ha : active R i₀) (hi : i₀ < 3)
     (hz : ∀ z ∈ T, ∀ i : Coord, i₀ < i → j₀ z i = 0)
     (hs : Speeds B₀ 6 s v₀) (hb : 2*(b₀-1) ≤ s) (hw : 2*(u₀-i₀.val)+1 ≤ v₀)
-    (hdeg : b₀ ≤ 247) (hR : ShortEq k R) :
+    (hdeg : b₀ ≤ 251) (hR : ShortEq k R) :
     RateCap (B₀.chart E) (Ideal.span {R}) T j₀ (fun _ => 1) 2 ((planeFee s v₀:ℚ)/(6:ℚ)^2) := by
   have hl : Law R i₀ b₀ u₀ := ⟨hm.law.ordinary,hm.law.index,ha⟩
   have hβ := hr.bounds.2.2.2.2.2.2.2.2.2.1
@@ -306,8 +451,8 @@ theorem thin_surface (hm : Model B₀ R b₀ u₀)
   intro P hP hprime hdim
   let U := incident P T j₀
   let C₀ := (r.c+1:ℚ)/6
-  let A := if 96 ≤ s ∧ 96 ≤ v₀ ∧ s ≤ 438 then (5951250000:ℚ)/6^2 else C₀*((r.surface:ℚ)/6)
-  have hc' : (r.c:ℚ)+1 ≤ 117445 := by exact_mod_cast (show r.c+1 ≤ 117445 by have := hr.tight;omega)
+  let A := if v₀ ≤ s ∧ 25 ≤ v₀ ∧ s ≤ 438 then (5862714000:ℚ)/6^2 else C₀*((r.surface:ℚ)/6)
+  have hc' : (r.c:ℚ)+1 ≤ 117532 := by exact_mod_cast (show r.c+1 ≤ 117532 by have := hr.tight;omega)
   have ha' : C₀*(49584/6) ≤ A := by
     unfold A
     split
@@ -393,14 +538,14 @@ theorem thin_surface (hm : Model B₀ R b₀ u₀)
       rw [hs.first,mul_one]
       exact hwidth
     apply hneq
-    by_cases hsp : 96 ≤ s ∧ 96 ≤ v₀ ∧ s ≤ 438
+    by_cases hsp : v₀ ≤ s ∧ 25 ≤ v₀ ∧ s ≤ 438
     · have hc₂ := Trace.flat_rate hj' hs hι hd.deriv hd.char hr (by omega) hd.upper (by decide)
         (by decide) hwidth hsp.1 hsp.2.1 hsp.2.2 hprime hdim h₃ htan h₁ h₂ hreg hbase hm.prime
         (hm.law.ordinary.trans hdeg) hR ha (fun z hz => (mem_filter.mp hz).2) hneq
-      have hm' : (79200/(6:ℚ))*(r.surface/6) ≤ A := by
-        rw [show A = (5951250000:ℚ)/6^2 from if_pos hsp]
-        linarith only [show (r.surface:ℚ) ≤ 75084 by exact_mod_cast hr.ceiling]
-      have heavy : Heavy B₀ P S j₀ s v₀ 6 (79200/(6:ℚ)) r.surface :=
+      have hm' : (78000/(6:ℚ))*(r.surface/6) ≤ A := by
+        rw [show A = (5862714000:ℚ)/6^2 from if_pos hsp]
+        linarith only [show (r.surface:ℚ) ≤ 75163 by exact_mod_cast hr.ceiling]
+      have heavy : Heavy B₀ P S j₀ s v₀ 6 (78000/(6:ℚ)) r.surface :=
         ⟨hprime,hdim,fun z hu => hv z (hS hu),hs.pos,hs.horizontal,hs.vertical,
           by norm_num,hc₂,fun h₀ => h' (cap_mono h₀ (fun _ => le_rfl)
             (mul_le_mul_of_nonneg_right hm' hm₀))⟩
@@ -420,7 +565,7 @@ theorem Model.thin
     (hvar : i₀ ∈ R.vars) (ha : active R i₀) (hi : i₀ < 3)
     (ht : T.Nonempty) (he : ∀ z ∈ T,eval (j₀ z) R = 0)
     (hs : Speeds B₀ 6 s v₀) (hb : 2*(b₀-1) ≤ s) (hw : 2*(u₀-i₀.val)+1 ≤ v₀)
-    (hdeg : b₀ ≤ 247) :
+    (hdeg : b₀ ≤ 251) :
     (T.card:ℚ) ≤ ((planeFee s v₀:ℚ)/(6:ℚ)^2) * mixed B₀.a B₀.b b₀ u₀ 1 3 := by
   have hn := hd.length
   have h₀ := frozen hj i₀

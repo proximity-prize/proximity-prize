@@ -7,12 +7,7 @@ set_option linter.unusedSectionVars false
 /- IrisDualScale -/
 section
 namespace Iris71.Dual
-def unit : ℕ := 100000000
 def val (x : ℕ) : ℚ := Certificate.rat unit x
-def times (x y : ℕ) := x*y/unit
-def «over» (x y : ℕ) := x*unit/y
-def timesUp (x y : ℕ) := times x y+1
-def overUp (x y : ℕ) := «over» x y+1
 theorem unit_pos : 0 < unit := by decide
 theorem unit_q : 0 < (unit : ℚ) := by exact_mod_cast unit_pos
 theorem val_nn (x : ℕ) : 0 ≤ val x := Certificate.rat_nonneg _ _
@@ -1419,9 +1414,6 @@ namespace Iris71.Dual
 def reciprocal (z : ℚ) : ℚ :=
   let e := max 0 (1-z/274860000)
   min (10/89) (e^2/(4001/1000*(1+e)))
-def reciprocalN (z : ℕ) : ℕ :=
-  let e := unit - (z/274860000+1)
-  min 11235955 (1000*e*e / (4001*(unit+e)))
 theorem reciprocal_nn (z : ℚ) : 0 ≤ reciprocal z := by
   unfold reciprocal
   dsimp only

@@ -1,4 +1,3 @@
--- Scalar list estimates adapted from the Koala 71.00, 71.01 and 71.08 proofs.
 import Mathlib.RingTheory.MvPolynomial.Localization
 import Mathlib.RingTheory.Localization.Ideal
 import ProximityPrize.SubmissionLower.Arc024
@@ -6,8 +5,9 @@ import Mathlib.Algebra.Polynomial.Homogenize
 import Mathlib.FieldTheory.RatFunc.IntermediateField
 import Mathlib.Algebra.Polynomial.Degree.SmallDegree
 import ProximityPrize.SubmissionLower.Scalar023
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
+-- Scalar list estimates adapted from the Koala 71.00, 71.01 and 71.08 proofs.
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
@@ -205,11 +205,11 @@ theorem index_factor (hr : R ≠ 0) (h : H ∣ R) : index H ≤ index R := by
 structure Seed (f : Family) (y : K → Coord → E)
     (R : MvPolynomial Coord (Polynomial k)) : Prop where
   ne : R ≠ 0
-  degree : R.totalDegree ≤ 92
+  degree : R.totalDegree ≤ 97
   order : index R ≤ 39
-  height : altitude 131071 R < 68*178344
+  height : altitude 131071 R < 72*178324
   vanishes : ∀ z ∈ f.labels,eval (y z) (toE R) = 0
-  count : 24720000000000000 = f.labels.card
+  count : 10000000000000000 = f.labels.card
 
 structure Atom (R H : MvPolynomial Coord (Polynomial k)) : Prop where
   prime : Prime H
@@ -228,13 +228,13 @@ theorem degree_pos : 0 < H.totalDegree := by
 theorem typeCap : TypeCap (toE H) H.totalDegree (index H) :=
   ⟨local_prime h.prime h.degree_pos,base_degree _,base_index _⟩
 
-theorem short_height (hr : Seed f y R) : altitude 131071 H < 68*178344 :=
+theorem short_height (hr : Seed f y R) : altitude 131071 H < 72*178324 :=
   (altitude_factors _ hr.ne h.divides).trans_lt hr.height
 
-theorem box (hr : Seed f y R) : PolyBox k (68*178344) (toE H) :=
+theorem box (hr : Seed f y R) : PolyBox k (72*178324) (toE H) :=
   polyBox_map (altitude_iff.mp (h.short_height hr).le)
 
-theorem degree (hr : Seed f y R) : H.totalDegree ≤ 92 :=
+theorem degree (hr : Seed f y R) : H.totalDegree ≤ 97 :=
   (degree_factor hr.ne h.divides).trans hr.degree
 
 theorem bound (hr : Seed f y R) : index H ≤ 39 :=
@@ -441,7 +441,7 @@ structure Excess (f : Family) (y : K → Coord → E)
   large : W.price (index H) < (sites f y D H).card
 
 theorem Seed.search (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
-    (hl : 92 + W.price (39-index D) < (rest f y D).card) :
+    (hl : 97 + W.price (39-index D) < (rest f y D).card) :
     ∃ H, Excess f y R D H W := by
   obtain ⟨F,rfl⟩ := hd
   have hn := h.ne
@@ -576,10 +576,10 @@ variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
   {W : Trial} {D : MvPolynomial Coord (Polynomial k)}
   [CharP E 2130706433] [Infinite E]
 
-def target : ℕ := 24720000000000000
+def target : ℕ := 10000000000000000
 
 theorem Seed.retry (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
-    (hl : (hits f y D).card + 92 + W.price (39-index D) < target) :
+    (hl : (hits f y D).card + 97 + W.price (39-index D) < target) :
     ∃ H, Excess f y R D H W := by
   apply h.search g hd
   have he := sum_rest f y D
@@ -609,7 +609,7 @@ theorem Seed.retry_two {V : Trial}
     (hr : Seed f y R) (g : Setup f y)
     (h : Excess f y R D H W) (hD : Rich f y R D n)
     (hl : (hits f y D).card ≤ i) (hh : (hits f y H).card ≤ j)
-    (he : i+j+92+V.price (39-index D-index H) < target) :
+    (he : i+j+97+V.price (39-index D-index H) < target) :
     ∃ G,Excess f y R (D*H) G V := by
   apply hr.retry g h.joint
   rw [hits,locus_mul,index_mul hD.prime.ne_zero h.prime.ne_zero,←Nat.sub_sub]

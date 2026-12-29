@@ -1,0 +1,225 @@
+import ProximityPrize.SubmissionLower.PricePages7114
+set_option linter.all false
+set_option Elab.async false
+set_option maxHeartbeats 8000000
+set_option maxRecDepth 44000
+namespace Iris71.Geo.Radial.Quintic.Grid
+def plan430 : Page := ⟨75000,24618,494200,1,1,38951316,1572,48284,3000,21,16,1000,820,15001⟩
+private theorem pq430_0 : plan430.Stamped 0 15001 252167678350941907434240000 :=
+  Page.Stamped.gather [
+    [0x1c303986e8b7ab7eca3b80ef07beb,0x1c207957e82fa9fec63b78eef7bea,0x1c0e3921e79fa8aec33b71eeebbe9,0x70f6e727a75ebffb69eedbbe8,0x70c7e6a3a5febc3b61eecbbe6,0x7092e60fa45eb83b57eeb7be5,0x856e567a29eb3bb4deea3be3,0x811e4a7a09eaebb41ee8fbe1,0x23cb9e4ea8bb34ee73bdf,0x22cf9baea23b24ee57bdd,0x21ab98ae9a7b13ee33bda,0x204b950e917afeee0fbd7,0x90ce86fae6eddfbd3,0x8b9e7a3ac9eda7bce,0x852e6a7aa6ed63bc9,0x256ba7aed13bc2],
+    [0x1c22f95fe843aa3ec6fb78eef7bea,0x1c11392ae7aba89ec2bb6feee7be9,0x70ede70ba70ebf3b67eed7be7,0x70bce683a59ebb7b5feec7be6,0x7085e5eba3feb73b55eeb3be5,0x847e53fa22eb2bb4aee9fbe3,0x801e47ba01ead7b3eee87be1,0x23979dcea77b30ee6fbdf,0x22939b0ea0bb21ee4fbdc,0x216397ee98bb0fee2bbd9,0x942e8f7af9ee03bd6,0x8fbe847ae0edd3bd2,0x8a4e76fac2ed9bbcd,0x837e667a9ded53bc8,0x251ba6fecfbbc0],
+    [0x1c143933e7c7a8dec37b70eee7be9,0x200b8f7e71ba70ebe7b65eed3be7,0x70b1e663a54eba7b5deec3be6,0x7078e5c7a39eb63b53eeafbe4,0x839e513a1beb17b48ee9bbe2,0x1c44b9f9eac3b3bee83be0,0x23639d3ea5fb2dee67bde,0x22579a6e9efb1dee47bdc,0x2117972e96bb0aee23bd9,0x934e8d3af4edfbbd5,0x8e9e81badaedc7bd1,0x88ee73babbed8bbcc,0x81ce627a94ed43bc6,0x24c7a63ece7bbf],
+    [0x1c033901e737a75ebf3b66eed3be7,0x70bde673a53eb9bb5aeebfbe5,0x706ce5a3a33eb53b50eeabbe4,0x82ae4eba14eb07b45ee97be2,0x1c41b9f1eaafb38ee7fbe0,0x232b9c9ea47b2aee63bde,0x221399be9d3b19ee3fbdb,0x20cb965e94bb06ee1bbd8,0x925e8abaefedefbd4,0x8d7e7ebad4edbbbd0,0x877e703ab3ed7fbcb,0x25dfa8aed2fbc5,0x246ba57eccfbbd,0x227ba13ec4fbb2],
+    [0x70c9e693a59ebabb5ceebfbe5,0x707ae5b3a32eb47b4eeea7be3,0x81be4bfa0deaf3b42ee8fbe2,0x1c3eb9e9ea97b35ee77bdf,0x1c2f39c0ea2fb26ee5bbdd,0x21cf990e9b7b15ee3bbda,0x207b958e92bb01ee13bd7,0x915e887ae9ede7bd3,0x8c4e7bfacdedafbcf,0x85fe6c7aabed6fbca,0x2597a80ed1bbc3,0x240ba49ecb7bbb,0x21f7a01ec2fbb0],
+    [0x7087e5dba38eb57b4feea7be3,0x702be4d3a0ceae3b40ee8bbe1,0x1c3b79e0ea83b32ee73bdf,0x1c2b79b6ea17b23ee53bdc,0x218b984e99bb11ee33bda,0x202794ae90bafcee0bbd6,0x904e85bae4eddbbd3,0x8b0e78bac6eda3bce,0x846e68baa2ed5fbc8,0x2547a75ed07bc1,0x23a3a3bec9bbb9,0x21679eeec0bbad],
+    [0x703be4ffa13eaf7b41ee8bbe1,0x1c3cf9dfea73b2fee6bbde,0x1c2779ace9ffb1fee4bbdc,0x2143978e97fb0dee27bd9,0x713ce8e7af7edffbd6,0x8f3e833adeedcfbd2,0x89ae757abfed93bcd,0x82be64ba99ed4bbc7,0x24f7a6aecf3bc0,0x2333a2cec7fbb6,0x20cf9daebe7baa,0x964eb0fb99],
+    [0x1c4039e8ea87b31ee6bbde,0x1c2979aae9e7b1bee47bdb,0x20f796ce95fb08ee1fbd8,0x712de8c3af2edf7bd5,0x8e1e807ad7edc3bd1,0x884e723ab7ed87bcc,0x80fe607a90ed3bbc5,0x249fa5eecdbbbe,0x22bfa1cec63bb4,0x20279c4ebbbba7,0x943ead3b94],
+    [0x1c2d79b5ea03b1eee43bdb,0x1c11b96ae943b04ee17bd8,0x711ee89baededebbd4,0x70cfe7d7ad1edb7bd0,0x86de6ebaafed77bca,0x25bfa86ed27bc4,0x243fa51ecc3bbc,0x223fa0bec43bb1,0x9aceb8fba3,0x91fea93b8f,0x83ee903b6f],
+    [0x1c167977e967b06ee17bd7,0x711be87bae7eddfbd3,0x70bbe7a7acaedabbcf,0x854e6afaa7ed67bc9,0x1c573a7bed13bc2,0x23dba43ecabbba,0x21b79f9ec1fbaf,0x991eb5fb9f,0x8f7ea4bb89,0x288bb66],
+    [0x712be8a3aeaeddfbd2,0x70b8e77fac3ed9bbcd,0x83ae66fa9eed57bc8,0x1c523a70ecffbc1,0x2373a35ec8fbb8,0x21239e5ebfbbac,0x975eb2fb9b,0x8cbe9fbb83,0x2803b5c],
+    [0x70cce7b3ac7ed9bbcd,0x836e63ba95ed43bc6,0x1c4cfa65ece7bbf,0x2303a25ec73bb5,0x20879d0ebd3ba8,0x956eaf3b97,0x899e9a3b7c,0x2767b4f,0x22c7af7],
+    [0x851e67fa9bed43bc5,0x1c487a58ecd3bbd,0x2287a15ec53bb3,0x71b9ebabba5,0x934eab7b92,0x860e93fb74,0x26afb41,0x2103ad7],
+    [0x1c443a40ec7fbb3,0x1c21fa03ec2fbac,0x71a0eb7bba1,0x90eea73b8c,0x820e8cfb6b,0x25d7b31,0xaad,0x865],
+    [0x7096e91fb66,0x7015e7d7b48,0x1c603b1c,0x231bad5,0x724e,0x8ed,0x1],
+    [0x1]] (by decide +kernel)
+theorem audit430 : plan430.Stamped 0 plan430.stop 252167678350941907434240000 :=
+  pq430_0
+def plan388 : Page := ⟨88021,28892,520000,5,5,36827741,1572,48284,3000,35,16,1408,1156,17605⟩
+private theorem pq388_0 : plan388.Stamped 0 17605 468301599440631064523824000 :=
+  Page.Stamped.gather [
+    [0xec1538fee653a17ea27aebecf7b80eedbbdd,0x3b0a5e5379e0e97facceca7b75eebfbda,0x703ce4079aae8ebab4ec63b6aeea7bd7,0xec2f7977e853a98ec17b5eee8bbd3,0x1c1bb93be7a3a78ebbfb50ee6bbd0,0x204b8f5e6d3a53eb5bb3fee47bcb,0x8a3e5e3a29eae7b2dee1bbc6,0x841e4c79f6ea5fb17ede7bc0,0x236b9b9e9b7afdedabbb9,0x21c396fe8f3added67bb1,0x913e7fbab6ed0fba7,0x89de6c3a86ec9fb9a,0x801e52fa47ec13b89],
+    [0x3b0b4e56b9eae99fad1ecafb75eebfbd9,0x704be41f9aae8dbaaeec53b67eea3bd6,0xec2b796ae82fa91ec07b5bee83bd3,0x1c16f92de777a71ebabb4cee63bcf,0x70e5e6a3a4beb43b3cee3bbca,0x88fe5aba1eeacbb28ee0fbc5,0x829e47f9eaea3bb11eddbbbf,0x23179aae98faf6ed9fbb8,0x215b95de8bfad5ed53baf,0x8fce7bfaadecf7ba4,0x87fe673a7aec83b96,0x24c7a37ebefb85],
+    [0x3b05ee45b9b5e8ffab4ec5fb68ee9fbd6,0xec2d396ae81ba8bebf3b58ee7fbd2,0x1c12391ee74ba69eb97b49ee5bbce,0x70d3e66fa42eb2bb38ee33bc9,0x707be56fa14eaafb24ee07bc4,0x810e4379ddea1bb0cedcfbbd,0x22bf99be967af0ed8fbb6,0x20eb949e88bacded43bad,0x8e3e77baa3ecdfba1,0x85fe623a6dec67b93,0x2457a26ebc7b81,0x21db9c6eaf3b68],
+    [0xec317977e843a92ebffb58ee7bbd1,0x1c14391de733a61eb7fb45ee53bcd,0x3b0c1e63ba38eb13b34ee2bbc8,0x7065e52fa08ea8fb1fedfbbc2,0x1c3eb9cfe9f3b06edc3bbc,0x226398ae93bae9ed7fbb4,0x2077935e857ac5ed2fbaa,0x8c9e737a98ecc7b9e,0x83de5c7a5fec47b8f,0x23dfa14eb9fb7c,0x212f9aceabbb62],
+    [0x1c19792de767a6aeb8fb46ee4fbcc,0x3b0c0e61fa2eeaf7b2fee1fbc7,0x704fe4ef9fdea6fb1aedefbc1,0x1c39b9c2e9cfb00edb3bba,0x21ff979e90fae2ed6fbb2,0x7120e81fabced1bba8,0x8aee6efa8decafb9c,0x818e56ba50ec27b8c,0x235ba00eb73b77,0x2073990ea7fb5b,0x8eae917b31],
+    [0x3b0d4e65ba39eb07b30ee1fbc6,0x704de4cb9f1ea4fb15ede3bc0,0x1c34b9b3e9a7afaeda7bb9,0x1c197968e8dfadaed5fbb0,0x7109e7e3ab3ed03ba5,0x891e6a3a81ec93b98,0x2503a41ec03b88,0x22cf9ebeb47b71,0x971ea3bb53,0x8bae8afb26],
+    [0x7066e5139feea63b15eddfbbf,0x1c31b9a4e97faf4ed97bb7,0x1c12b955e8abad2ed4bbae,0x70f2e7a3aa9ecefba3,0x872e653a74ec77b95,0x2497a30ebdfb83,0x22379d4eb13b6c,0x950e9f3b4b,0x885e83fb19],
+    [0xec3779b4e99baf5ed93bb5,0x1c0ef941e877acaed3bbac,0x70d9e763a9eecd7ba0,0x851e5ffa67ec5bb92,0x2423a1febb7b7f,0x21939bbeadbb65,0x92ce9a3b42,0x849e7c3b0b,0x247faaf],
+    [0x1c167956e897acbed33baa,0x70bee71ba93ecbfb9d,0x82ee5a3a59ec3bb8e,0x23a7a0ceb8fb7a,0x20e39a1eaa3b5f,0x903e94bb38,0x805e733afb,0x236fa92],
+    [0x70dbe747a95ecb7b9b,0x700ae53fa4aec1bb8a,0x1c3239f7eb63b75,0x201f984ea63b57,0x8d7e8ebb2d,0x2693aea,0x222ba6f,0x94e],
+    [0x7031e57fa4cec0fb87,0x1c2939e2eb2fb6f,0x7164ea1fb50,0x8a5e883b21,0x25dbad5,0x20a3a46,0x8d2],
+    [0x1c0b397fea17b47,0x7128e94bb2e,0x86de80bb0d,0x250babe,0xa15,0x81f],
+    [0x3b19b,0x7065,0x800,0x1]] (by decide +kernel)
+theorem audit388 : plan388.Stamped 0 plan388.stop 468301599440631064523824000 :=
+  pq388_0
+def plan438 : Page := ⟨75000,24618,430295,9,9,38928116,1572,48284,3000,34,16,1364,1120,15001⟩
+private theorem pq438_0 : plan438.Stamped 0 15001 215692708502871643012435968 :=
+  Page.Stamped.gather [
+    [0x3b03be3ef9a0e8bfaa9ec43b64ee9bbd5,0xec20b944e7aba77ebbfb50ee6fbd1,0x3b0e3e6a3a4ceb4fb3eee47bcc,0x7084e58fa1beac7b29ee17bc7,0x810e43f9e0ea27b10eddfbc0,0x22a7999e967af1ed9bbb8,0x20af941e87facded47baf,0x8d3e75ba9fecdfba3,0x845e5e7a66ec63b94,0x2407a1debbfb82,0x21779baeae7b69],
+    [0xec263955e7dfa80ebcfb51ee6fbd0,0x1c01b8e4e68ba43eb33b3aee3bbcb,0x706de54ba0feaa7b24ee0bbc5,0x1c3ef9d2e9ffb0aedcfbbe,0x1c243987e937aeaed87bb6,0x202f92be843ac4ed33bac,0x8b7e713a94ecc7ba0,0x821e58ba58ec43b91,0x2387a0aeb93b7d,0x20c79a0eaafb63,0x90ce96fb3f],
+    [0x1c0838f9e6cba4eeb47b3bee3bbca,0x706ee52ba03ea83b1eedffbc4,0xec3979c3e9d7b03edc3bbd,0x1c1db975e907ae2ed77bb4,0x7114e807abaed1bbaa,0x89ae6c3a88ecafb9d,0x2527a49ec1fb8d,0x23039f5eb67b78,0x2007984ea73b5c,0x8e3e91bb36],
+    [0x3b088e57ba11ea9bb20edfbbc3,0xec3739b4e9afafdedb3bbb,0x1c16b961e8d3adaed63bb2,0x70fce7c7ab0ed07ba7,0x87be673a7cec93b9a,0x24bba38ebfbb89,0x22739e0eb37b73,0x966ea2fb55,0x8b7e8bbb2b,0x2687aed],
+    [0xec3d39c5e9cbafeedafbba,0x1c13794fe89fad2ed53bb0,0x70e3e783aa6ecefba5,0x85ae61fa6fec73b96,0x244ba27ebd7b84,0x21d79c9eb07b6d,0x946e9ebb4d,0x886e853b20,0x25e3adb],
+    [0x1c1b7965e8c3ad4ed4bbae,0x70cae73fa9becd7ba2,0x7036e5c3a61ec53b93,0x1c3d3a15ebafb80,0x212f9b0eacfb67,0x922e99fb44,0x850e7e3b13,0x252bac8],
+    [0x3b0e7e76fa9deccfba0,0x7014e563a52ec33b8f,0x1c353a01eb83b7b,0x207b995ea97b60,0x8fce94bb3b,0x814e767b06,0x245fab2,0xa1d],
+    [0x703de5a7a55ec2bb8c,0x1c2c79edeb57b76,0x7178ea57b59,0x8d2e8f3b31,0x26dfaf7,0x2373a99,0x9ed],
+    [0x1c3279f1eb47b72,0x7159ea13b52,0x8a3e893b27,0x2647ae6,0x2263a7c,0x9b2,0x1],
+    [0x7160ea03b4c,0x7070e827b1b,0x1c59bad4,0x2127a5c,0x96c,0x1],
+    [0xec34ba79,0x1c087a1d,0x718f,0x89f,0x1]] (by decide +kernel)
+theorem audit438 : plan438.Stamped 0 plan438.stop 215692708502871643012435968 :=
+  pq438_0
+def plan494 : Page := ⟨37000,12145,243805,1,2,45049679,1572,48284,3000,11,4,740,608,7401⟩
+private theorem pq494_0 : plan494.Stamped 0 7401 6450395492024318369370240 :=
+  Page.Stamped.gather [
+    [0x3b025e283910e5df9d5e8aba77eaf7afbeccfb63ee37bb0ef37be4,0xec0cb8b2e49f991e7c7a49ea67adfec7bb54ee0bba9ef27be1,0x3b055e36f954e707a22e9e7ac6ec2bb45ede3ba2ef13bdf,0xec22f911e6279f5e953aa9ebd3b34edafb99eeffbdc,0x20ab8c1e51f9bfe8a7a87eb67b20ed77b8feee3bd8,0x85fe3df97ee7d7a5deae7b08ed2fb83eec7bd4,0x225392de6d3a2bea4baeaecdbb75eea3bcf,0x20578c8e58f9ebe987ac6ec73b63ee73bc8,0x843e3ef99ae88ba97ebebb4cee3bbc0,0x21bb92de743a5aeb3bb2eedefbb6],
+    [0xec1178c3e4d799de7efa50ea77ae2ec7fb54ee0bba9ef23be1,0x3b051e35394be6dfa19e9cbac0ec1bb42edd7ba0ef0fbde,0xec1df901e5f39eae933aa2ebbbb30eda3b97eefbbdb,0x1c04b8ade4df9b2e87ba7eeb4bb1bed67b8deedfbd7,0x847e38f96ee7a3a53eac7b02ed1fb80eebfbd3,0x21ef919e693a1eea23ae3ecc7b71ee97bcd,0x8aee53f9dbe957abdec57b5eee67bc7,0x821e383985e84ba8cebcbb46ee2bbbe,0x2127910e6eba4aeb0fb26eddbbb3,0x86be4fb9efea0bafaed6fba4],
+    [0x3b065e39795ae70fa22e9dfac4ec1fb42edd7ba0ef0bbde,0xec1bf8f6e5c39dfe90fa9beba3b2ced97b95eef3bda,0x3b099e49b9a4e84fa76eb33b16ed57b8aeed7bd6,0x702ee33f95de76ba49eaa7afced0bb7deeb7bd2,0x2187904e653a11e9fbadcecafb6eee8fbcc,0x893e4eb9cae923ab3ec3bb5aee5bbc5,0x230f96ee807a7feba7b40ee1bbbc,0x20878f1e68fa39eadbb1eedc7bb0,0x83fe4779d7e9c7aefed4fba0],
+    [0xec213908e5ff9eae927a9febabb2ced97b95eeefbda,0x3b08be45f996e823a6deb17b11ed4bb88eed3bd5,0x7013e2e794be733a3dea83af5ecfbb7aeeafbd1,0x1c1178eee60ba03e9cfad4ec9bb6aee87bcb,0x876e48f9b9e8ebaa9ec1fb55ee4fbc3,0x2293957e7bfa71eb7fb3aee0bbba,0x8d0e627a26eaa7b15edafbad,0x80ee3e79bce97bae2ed33b9c,0x205b919e7afa96ec73b81],
+    [0x1c0278a1e4ab9a4e847a71eb1fb11ed47b87eecfbd5,0xec297939e6fba32ea5faefece7b77eea7bcf,0x1c0a38d7e5bf9f4e9a3acbec7fb65ee7bbc9,0x857e42b9a6e8b3a9eebffb4fee43bc2,0x220f93de773a63eb57b33edfbbb7,0x8abe5bba12ea6fb0bed97baa,0x234399fe927ad4ed0fb97,0x8e8e72ba7fec3bb7a],
+    [0x701ee2f794be727a38ea6baefece3b76eea3bcf,0x1c0378bee5739e5e973ac2ec67b61ee6fbc8,0x7036e3c7992e873a93ebdfb4aee33bc0,0x2183922e71fa54eb2bb2bede7bb5,0x884e5479fdea33b01ed7fba6,0x229397fe8cfac5ece7b92,0x8b1e693a66ebfbb71],
+    [0x1c0b78d6e5ab9ede983ac3ec63b60ee6bbc7,0x7013e35797ce833a87ebbbb44ee27bbe,0x1c0e7904e6c7a43eafbb23edd3bb2,0x85ae4c79e6e9efaf6ed63ba2,0x21cb95be86bab5ecbfb8c,0x872e5e7a49ebb7b68,0x20eb97be9bfb23],
+    [0x7035e3ab988e847a88ebb7b42ee1bbbc,0x1c0438e4e667a32eac7b1bedbfbaf,0x82ce43f9cce9abaeaed43b9e,0x20ef933e7fbaa2ec8fb86,0x829e51fa29eb67b5d,0x932e90fb0c],
+    [0x1c0bf8f5e683a33eac3b17edb3bad,0xec3a79b1e95badded23b9a,0x7106e77fa8dec5fb7e,0x2433a03eb07b50,0x8d6e837aef,0x9a6],
+    [0xec0238fae71fa73ebffb6e,0x7065e56ba26eb37b51,0x22e79b6ea13b26,0x860e71faca,0x8d2],
+    [0x1]] (by decide +kernel)
+theorem audit494 : plan494.Stamped 0 plan494.stop 6450395492024318369370240 :=
+  pq494_0
+def plan441 : Page := ⟨75000,24618,400473,12,12,38919416,1572,48284,3000,37,8,1502,1232,15001⟩
+private theorem pq441_0 : plan441.Stamped 0 15001 190928116947656308481889728 :=
+  Page.Stamped.gather [
+    [0x76db062e2ff915e59bd3efea75f6d675edaeefbd1,0x76d80ff111c74f287ccbfa8b7a71eac3ae8ec6fb49edc7b94eecbbcb,0xed831f1a7c9d7333cf7f47bd42758bd7f7665daffaea3bc5,0x3b05be34f940e6939fee943a99eb6fb16ed27b76ee77bbd,0x1c1478d2e51b9b0e83fa64eac3af4ecbfb62ee3bbb3,0x845e34394de6f7a21e9ebac9ec3bb4aedf7ba7,0x20db8cde5539cce8d7a93eb93b2bed9bb98,0x823e32795be773a4ceabbb02ed2bb84,0x202b8c2e58b9eee99bacdec8fb6b,0x22e396ae80ba83ebbfb48],
+    [0xedb03de28b900e5639a9e7d7a3be9efab6ebb3d693eb93eec7bca,0x3b6c18b8cee4c798de787a30e9ebabcebdfb2ced6fb83ee9bbc3,0x1db03ce2e792ae6479eee90fa8eeb4bb0fed13b72ee6bbbb,0xec0c38b6e4bf99ce7fba57ea97aebeca3b5eee2fbb1,0x821e2cb934e6a3a10e9b7abeec1bb44ede3ba4,0x203b8ace4e79b6e893a85eb6bb23ed87b94,0x229393ee713a3aea83af8ed0bb7f,0x899e50b9d5e94fabeec67b64,0x2227945e79ba6feb87b3e,0x86fe51b9faea3fb08],
+    [0x1db011e2038e8e5239a0e7cba3dea0bac1ebebb2ded6bb82ee97bc2,0x1db035e2b791ae5ff9dee8d7a83eb27b08ecffb6eee5fbb9,0xec037899e45b987e7b7a48ea6bae2ec87b58ee1fbae,0xec24b919e64b9fee97bab3ebf7b3dedd3ba1,0x7089e47399ee847a76eb3bb1aed6fb90,0x21f791ee6afa26ea47aedecebb7a,0x86de47f9b9e8fbaafec3bb5d,0x215791ee727a59eb47b34,0x831e4679d9e9e3af8],
+    [0xedb057e32b934e6579eee903a8aeb33b09ecfbb6dee57bb7,0xedb084e3ff972e76fa3aea3bad9ec6bb53ee0fbab,0xec1c38fde5ef9ebe93faa7ebd3b36edbfb9d,0x7063e3f7985e7f7a67eb0bb11ed53b8c,0x214f8fce643a11ea07ae1eccbb74,0x83ce3e799ce8a3a9fec0fb55,0x20738f3e6a3a41eb07b29,0x239b9b4e97bae7,0x8cde6ffa7f],
+    [0x76c0938a6e473987e7a7a42ea4badaec67b51ee07ba9,0x76c13f8dfe58b9d7e8ffa9aebabb2feda7b9a,0x3b03be37396be7a3a56eadbb08ed3bb87,0x1c0978d8e5d39fbe9c3ad4eca7b6e,0x808e34397de843a8debdbb4d,0x8c3e617a28eabfb1d,0x22b798ce90bad5,0x885e63ba5f],
+    [0x76c1df8fde5db9e2e913a9ceba7b2ced9bb97,0x3b010e2e794fe74ba44eaa3afeed1bb82,0x3b0b1e5579e3e97bac7ec7fb68,0x1c29395ae7dba7aeba7b44,0x88fe57ba0bea6fb10,0x21b795ee88bac0,0x832e55ba3b],
+    [0x1db03be35795ee767a46ea9bafaed0bb7e,0x3b086e4cf9c9e92bab8ec57b61,0x1c1cf935e76ba65eb6bb3a,0x855e4cf9ecea17b01,0x209792be7ffaa9,0x2457a11,0x8db],
+    [0x1db09ee4fb9cce91fab3ec3bb5b,0xec0f790ce6efa4feb2bb2f,0x7014e40f9c9e9b7af1,0x8f1e75fa8f,0x23279e1,0x866],
+    [0xec13f910e6dfa47eb07b26,0xec33b9a3e94bae0,0x70afe6aba72,0x21bb9a8,0x1,0x1],
+    [0xedb042e51ba1f,0xec22799e,0x70d3,0x1,0x1]] (by decide +kernel)
+theorem audit441 : plan441.Stamped 0 plan441.stop 190928116947656308481889728 :=
+  pq441_0
+def plan461 : Page := ⟨75000,24618,393262,80,80,38722216,1572,48284,3000,118,16,738,1232,4916⟩
+private theorem pq461_0 : plan461.Stamped 0 4916 277861595047518375902367744 :=
+  Page.Stamped.gather [
+    [0x1db6c11f8a0f0a1f950c7b6dad47b77,0xedb023e2278e9e513998f5277eaf3af9ecbfb5f,0xedb07ee3ef96be747a2ce9fbac7ec23b41,0x76c1378d9e55f9c8e8b7a86eb57b19,0x700ee2bf93fe6fba2dea3fae4,0x879e47f9b0e8bba9a,0x20bb8f3e677a2d,0x22db982,0x858,0x1],
+    [0xedb6a2a3900f0d07a8bbdab83b13ed07b6a,0x3b6c09f892e3df955f5a4dea67addec67b4e,0x1db00be267919e6379f4e943aa3ebafb2b,0x1db068e3eb97ce7bfa54eabbafc,0x1c0a78d1e59b9e8e967abb,0x2273949e77ba5e,0x851e4879d1,0x8e6,0x1,0x1],
+    [0xedb60a3c59721bcb1fa7ffd50fd627acb7b5b,0xedb02ae273905f221be9c3abcebffb3a,0x76c08f8b7e4ef9b1e86ba77eb27b10,0x76c21b91de68fa18e9ffad8,0x7047e3df990e857a88,0x8c3e5e3a11,0x21e3954,0x802,0x1,0x1],
+    [0x76db057e2f391ce5d79c9e85fa5fea8badfec5fb49,0x1db605dc53722bd9dfe8ffa95eb83b22,0x1db03de35b95fe75fa42ea7faf1,0x1db0a7e5139cde913aac,0x1c1a3921e6ffa47,0x80ee3bf9ac,0x8a4,0x1,0x1,0x1],
+    [0x1db6c1778c8e4b3989e783a31e9efabfebf7b34,0x76d819f165d997e817a66eaf3b06,0x76c16b8f9e61ba01e9b7aca,0x7010e33396fe7efa74,0x708de53f9f3,0x20cb921,0x1,0x1,0x1],
+    [0x76db064e35793ee67f9f9e933a98eb7bb1c,0x1db606fe940e6fba2eea43ae5,0x1db07ae4839b0e8bba9b,0x1c0bf8f5e67ba2e,0x1c2e3983,0x85a,0x1,0x1,0x1],
+    [0x1db6c1af8e2e5479b7e857a6beae7aff,0x76d90d2e59f9e8e96babc,0x76c27794ae77fa5f,0x7052e48b9d2,0x70e7,0x1,0x1,0x1,0x1]] (by decide +kernel)
+theorem audit461 : plan461.Stamped 0 plan461.stop 277861595047518375902367744 :=
+  pq461_0
+def plan417 : Page := ⟨88021,28892,428750,69,70,36639241,1572,48284,3000,125,16,778,1806,6214⟩
+private theorem pq417_0 : plan417.Stamped 0 6214 645192123148982163202640640 :=
+  Page.Stamped.gather [
+    [0x3b6dad96592592badabb89,0x3b6d8247a3eb94ce6a29e9b7aaceb97b18ed1bb6e,0x3b6c1cf8e6e5439b0e823a57ea7fadfec63b4b,0xec203901e5d39dce8eba8deb5fb18,0x2243920e687a12e9dbacd,0x228f948e763a53,0x22eb97c,0x1],
+    [0x3b6d806fb6cb659658d77b7f,0x76db04ce2b3906ea1fae91ba8beb2bb02ecd3b60,0x76c01b88ae40796de73fa28e9e3ac0ebffb37,0x1c01b89ae47f996e803a5feacbafc,0x20138aee5139c8e8efaa0,0x8c7e5cfa07,0x8e5,0x1],
+    [0xedb601fed219e19ff2db6326ed3fb73,0x1db6c1478b5e69c4e863a65eaabae8ec7fb50,0x1db01ae28b91de6379f1e92ba9beb8bb20,0x701ce2df940e6eba26ea1bad9,0x81de33f96be7cfa68,0x81ae3bb9a3,0x80b,0x1],
+    [0xedb6021c36fa463c361edaab7dacfbb66,0x76db055ea184e78fa38ea17acaec23b3e,0x76c0c38bde4f39aee853a6feaffb05,0x1c0d78d6e5939e1e93faaf,0x20e38f4e65ba22,0x20e391b,0x1,0x1],
+    [0x76db012e1cfd24be9c3e82fd519d637acafb57,0xedb6232b939e68fa03e96baa7ebb3b28,0x1db048e36f95ee74ba3aea57ae5,0x7050e3e398be833a7c,0x857e4779c6,0x85b,0x1,0x1],
+    [0x1db6c04f879e367934e6239d7e887a66ea9bae0ec57b45,0x3b6da8dee5639c5e89ba7eeb2fb0f,0x76c18b8fbe60b9f9e98babe,0x1c1bb91ee6dfa3a,0x21eb94b,0x1,0x1],
+    [0x76db015e2038e5e50f99be7b7a3aea03ac1ebf3b31,0x76db070e3f3979e7a7a4cea8faf0,0x1db07ee47b9a9e88fa8d,0x708fe5239e6,0x8a1,0x1,0x1],
+    [0x1db6c05f888e3cb954e6c3a05e953a9ceb7bb19,0x1db6c23391de67ba0fe9d3acb,0x76c27b944e753a51,0x1c2d3977,0x1,0x1,0x1]] (by decide +kernel)
+theorem audit417 : plan417.Stamped 0 plan417.stop 645192123148982163202640640 :=
+  pq417_0
+def plan405 : Page := ⟨88021,28892,320000,25,28,36761041,1572,48284,3000,72,8,1600,1806,12800⟩
+private theorem pq405_0 : plan405.Stamped 0 12800 341871302889338273042841600 :=
+  Page.Stamped.gather [
+    [0x3b6db68e46e36db89c4dc4e57ba9,0x3b6db4b2931f6cb24add6dffb98,0x3b6d811f0fdc697243cb5fb6db64ad8fb81,0xed82d7175c8a7a6cfd479d3cf8b8fb12ecf3b61,0x82ce273902e5879b8e81fa50ea4baceec13b35,0x21cf8ece5679bde85fa68eac7af2,0x20e38cbe53f9c4e8b3a88,0x89be4ff9cd],
+    [0xedb6db48ec6e471551c6e0fb9a,0x76db6d00e7f6d3fbecb2d6d9bb84,0x3b6c047875e34b929f4e1fa923d573eb18ed07b65,0x3b04ce2df91be5db9cae85fa5dea77ad7ec33b3b,0x814e253908e5cb9d1e8a3a76eaf7afb,0x218b8eee5b39dbe8ffa97,0x20638c8e58b9e9,0x88a],
+    [0x76db6d6caec9247248db3b87,0x76db605bc4771d3c9ef317ce9f42dea8df6b1eed1bb69,0xedb06ae34b932e62b9dbe897a69eaa3ae0ec4fb41,0x7039e2d3923e6239e5e8e3a84eb23b04,0x222b90fe61b9f1e947aa5,0x212f8f1e60fa02,0x8c2,0x1],
+    [0x76db6011e8aff0a279659658d37b6e,0x3b6d80d710fc75f28fccef3d7d19f4ebeae8ec6bb46,0x1db05ce34793ce67b9f7e923a90eb4bb0c,0x7020e2bb92de683a06e98bab3,0x21ef918e687a1a,0x20a38f5,0x1],
+    [0x76db6083c4e71e5ca1fa75bd4afedac93b4d,0x1db6c00787de3b7955e6cfa08e95ba9ceb73b14,0x1db049e34394ae6dfa1ae9c7abf,0x1c29b93be6fba31,0x2193923,0x1,0x1],
+    [0xedb6c06f884e39f942e65f9e6f539fababb1e,0x76db06fe3c7965e73ba2cea03acb,0x3b02fe33f95ce763a45,0x226b94c,0x1,0x1],
+    [0xedb6c1978d7e5039a1e7eba4cea5bad9,0xedb05de3d397ae7c3a59,0x7009e32f973,0x1,0x1,0x1],
+    [0x1db6c0e78c1e4f79aee853a70,0x1db042e3e3996,0x800,0x1,0x1]] (by decide +kernel)
+theorem audit405 : plan405.Stamped 0 plan405.stop 341871302889338273042841600 :=
+  pq405_0
+def plan506 : Page := ⟨37000,12145,158946,49,56,44893079,1572,48284,3000,45,8,406,760,3244⟩
+private theorem pq506_0 : plan506.Stamped 0 3244 5628755820419956286553600 :=
+  Page.Stamped.gather [
+    [0xedb035e2b791ce60f9e2e8e7a88eb3fb0fed23b7a,0x3b6035c53fa67ba10e9d7aceec6bb5a,0x1db056e3ff992e84fa82eb8bb32,0x1c05b8dbe617a16ea4bafa,0x22af973e86baa5,0x866e567a1f,0x931,0x1],
+    [0x3b6c1438cde4ff9a8e823a60eabfaf6ecd7b6b,0xed81cf85439d2e917aa8ebfbb47,0x76c23b93ae73ba4eeaefb17,0x7054e4779c8e967ad1,0x20078f5e703a66,0x22ef9b2,0x85a,0x1],
+    [0xedb06ee3bf964e743a31ea27ad8ec7bb5b,0x3b6a3cf988e82fa7ceb77b2f,0xec0078cce5e7a0dea2faf5,0x1c263965e843a9e,0x84de51fa13,0x91a,0x1,0x1],
+    [0x3b6c23f914e6379fae977ab5ec0fb47,0x76c20392de713a46ead7b13,0x3b040e43b9bde943acb,0x70e3e6cba5c,0x228b9a2,0x837,0x1,0x1],
+    [0x76c06f8b3e4f39b8e8a3a8beb8fb30,0xedb0bce5b7a04ea13af0,0xec213956e817a97,0x833e4d7a06,0x902,0x1,0x1],
+    [0x1db03ce36b968e7a3a59eaf7b13,0x1db02be3fb9b1e923ac5,0x3b0cfe693a53,0x2223990,0x812,0x1,0x1],
+    [0x76c187906e667a1bea3baf1,0x76c1c3947e7eba8f,0x7019e48b9f9,0x8e9,0x1,0x1,0x1],
+    [0xedb08ae4db9cee94fac6,0x1db0bbe65ba49,0x1c1bb97e,0x800,0x1,0x1,0x1]] (by decide +kernel)
+theorem audit506 : plan506.Stamped 0 plan506.stop 5628755820419956286553600 :=
+  pq506_0
+def plan463 : Page := ⟨75000,24618,420070,91,100,48989430,1572,48284,3000,126,8,770,2052,4617⟩
+private theorem pq463_0 : plan463.Stamped 0 4617 295669609410688429622727168 :=
+  Page.Stamped.gather [
+    [0xedb6db6cd32d265969249329a2d27b5e,0xedb6db6815fbae39146e26c33b29,0x1db6043ed850bbb256ac3ad8,0x840e2738f2f4c67a84ba4e,0x868e35f93d,0x1],
+    [0x76db6db16cb65a65a49a30a6cdfb4d,0xedb6db496475c71b8bbfb0f,0x1db606dc44f847fc349e4aa03aae,0x216b8bce45b96ae6df9ff,0x2017889,0x1],
+    [0x1db6db6c9a4da4d269349a4c87b3a,0xedb6db02eec5ff92c72aab33af0,0x76d827714bc7b7285eda90fa79,0x807e1e38dfe4ff996,0x1,0x1],
+    [0x76db6db36d36942da69a4c1fb23,0x76db6dad1b7e59648a87acb,0xed80370d1c627233cb47a7dba36,0x820e267907,0x1,0x1],
+    [0x1db6db6cdb6d36a24db4ba7b08,0x76db6c00bd159ed30de5a9b7a9d,0x76c077885e39b940e64f9df,0x83c,0x1,0x1],
+    [0x76db6db38d46db6a26b17ae8,0xedb6d80c70e9e91be59fda8afa64,0xec0db8a6e43796b,0x1,0x1,0x1]] (by decide +kernel)
+theorem audit463 : plan463.Stamped 0 plan463.stop 295669609410688429622727168 :=
+  pq463_0
+def plan522 : Page := ⟨88021,28892,500000,11,11,36810341,5485,48752,4404,40,24,10563,8670,17605⟩
+private theorem pq522_0 : plan522.Stamped 0 17605 1794642587161580320925988528 :=
+  Page.Stamped.gather [
+    [0x3b0dfe6afa55eb7fb4eee87bdb,0x811e5c3a75eccbbb0],
+    [0x1c3b7a23ec17b9d,0x9d2]] (by decide +kernel)
+theorem audit522 : plan522.Stamped 0 plan522.stop 1794642587161580320925988528 :=
+  pq522_0
+def plan571 : Page := ⟨75000,24618,349348,14,14,38913616,5485,48752,4404,43,24,9003,7386,15001⟩
+private theorem pq571_0 : plan571.Stamped 0 15001 651804922340518326163421184 :=
+  Page.Stamped.gather [
+    [0x1c17b968e8ffae8eda3bc0,0x946ea47b6b],
+    [0x709be8cfb42,0x1]] (by decide +kernel)
+theorem audit571 : plan571.Stamped 0 plan571.stop 651804922340518326163421184 :=
+  pq571_0
+def plan582 : Page := ⟨75000,24618,339763,61,64,38768616,5485,48752,4404,99,16,3342,7386,5570⟩
+private theorem pq582_0 : plan582.Stamped 0 5570 816450660866793572343521280 :=
+  Page.Stamped.gather [
+    [0xedb00ce1f38e4e51799ee7c7a3dea0fac3ebf7b31ed83b89,0x217b92fe77fa72],
+    [0xedb033e2ef937e69fa0de9a7abcec17b44,0x1]] (by decide +kernel)
+theorem audit582 : plan582.Stamped 0 plan582.stop 816450660866793572343521280 :=
+  pq582_0
+def plan585 : Page := ⟨75000,24618,377204,73,74,38739616,5485,48752,4404,110,24,3102,7386,5168⟩
+private theorem pq585_0 : plan585.Stamped 0 5168 948297724620283179070981632 :=
+  Page.Stamped.gather [
+    [0x1db055e39f96ae787a4beaa7afced13b80,0x852e5c3a50],
+    [0x1db00ae303965e7dfa75eb8bb3d,0x1]] (by decide +kernel)
+theorem audit585 : plan585.Stamped 0 plan585.stop 948297724620283179070981632 :=
+  pq585_0
+def plan529 : Page := ⟨88021,28892,350000,18,18,36790041,5485,48752,4404,59,16,10563,8670,17605⟩
+private theorem pq529_0 : plan529.Stamped 0 17605 1330511031182938464015637824 :=
+  Page.Stamped.gather [
+    [0x76c1af8fde6079f6e97bab9ec27b4dee1bbb4,0x86ce577a22eb03b3b],
+    [0xec267993e977afc,0x1]] (by decide +kernel)
+theorem audit529 : plan529.Stamped 0 plan529.stop 1330511031182938464015637824 :=
+  pq529_0
+def plan619 : Page := ⟨52000,17068,271072,79,80,40599528,5485,48752,4404,81,16,2061,5121,3432⟩
+private theorem pq619_0 : plan619.Stamped 0 3432 146767306313697409957038336 :=
+  Page.Stamped.gather [
+    [0xedb06de3d7971e787a46ea87af1ecdbb72,0x81be4e3a1b],
+    [0x1db022e34396ae7cfa6beb4fb2c,0x1]] (by decide +kernel)
+theorem audit619 : plan619.Stamped 0 plan619.stop 146767306313697409957038336 :=
+  pq619_0
+def plan597 : Page := ⟨52000,17068,304246,6,6,40814128,5485,48752,4404,22,24,6243,5121,10401⟩
+private theorem pq597_0 : plan597.Stamped 0 10401 109228798522449696533370912 :=
+  Page.Stamped.gather [
+    [0x1c38ba4aed13bd3,0x871ea2bbaa],
+    [0x1c91bb98,0xa23]] (by decide +kernel)
+theorem audit597 : plan597.Stamped 0 plan597.stop 109228798522449696533370912 :=
+  pq597_0
+def plan591 : Page := ⟨75000,24618,420070,91,100,48989430,5485,48752,4404,126,24,2772,7386,4617⟩
+private theorem pq591_0 : plan591.Stamped 0 4617 953447696257347764788058496 :=
+  Page.Stamped.gather [
+    [0x1db00ee28f92be697a14e9dfacfec6fb5d,0x22f79c4],
+    [0x3b6c22792fe707a42eacfb13,0x1]] (by decide +kernel)
+theorem audit591 : plan591.Stamped 0 plan591.stop 953447696257347764788058496 :=
+  pq591_0
+def plan608 : Page := ⟨52000,17068,189046,21,24,40761928,5485,48752,4404,38,16,5403,3414,9003⟩
+private theorem pq608_0 : plan608.Stamped 0 9003 80057689626038858367988608 :=
+  Page.Stamped.gather [
+    [0xec2e3993e927added4bba8,0x21ff9c1eac7b5b,0x225fa60],
+    [0x7076e7b7af7,0x82e]] (by decide +kernel)
+theorem audit608 : plan608.Stamped 0 plan608.stop 80057689626038858367988608 :=
+  pq608_0
+def plan627 : Page := ⟨37000,12145,210177,11,12,45020679,5485,48752,4404,17,16,4443,2430,7401⟩
+private theorem pq627_0 : plan627.Stamped 0 7401 19568866292457251506587264 :=
+  Page.Stamped.gather [
+    [0x1c577a85ed4bbd0,0x974eb7fbb1,0x272fb69],
+    [0x1c897b7d,0xaae]] (by decide +kernel)
+theorem audit627 : plan627.Stamped 0 plan627.stop 19568866292457251506587264 :=
+  pq627_0
+end Iris71.Geo.Radial.Quintic.Grid

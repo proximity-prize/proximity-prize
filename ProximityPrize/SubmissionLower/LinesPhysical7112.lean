@@ -195,22 +195,22 @@ variable [Algebra (FieldOf Ω) E] [IsScalarTower Ω (FieldOf Ω) E]
 variable [Algebra RatZ (FieldOf Ω)] [IsScalarTower RatZ (FieldOf Ω) E] [Module.Finite (FieldOf Ω) E]
 variable {r : I → K} {G F : Decoders} {t Γ : Finset K} {B V : Polynomial K} {a : ℕ} {w : K}
 theorem Data.jet72 {keep : Keep} {s : Cap4} (c : Data J g y (point4 keep G) Γ)
-    (h : Quartz72.Input r G t B V F a w) (hΓ : Γ ⊆ t)
+    (h : Quartz72.Input r G t B V F a w) (hΓ : Γ ⊆ t) {k : ℕ} (hFloor : B.natDegree-a ≤ k) (hTop : k ≤ 5485)
     {v : Ω} (hv : seed E = src E v) (hn : finrank (FieldOf Ω) E < p7000)
     (h0 : Transcendental BaseField (y 0))
     (hk : Admissible keep s) (hch : Chamber4 s) (hp : 1 ≤ s.1)
-    (heps : 1000 * lamMode1 178344 (131071 + (B.natDegree-a)) s < 129*p7000)
+    (heps : 1000 * lamMode1 178324 (131071 + k) s < 129*p7000)
     (hy : ∀ i, y i = 0 ∨ Finsupp.single i 1 ∈ Quartz71.Census.Slice s)
     (hW : Good W) (hw : ∀ m ∈ Quartz71.Census.Slice s, value y m ∈ W.map g.toLinearMap)
     (hspan : ∀ p, aeval (R:=FieldOf Ω) y p ∈ space (FieldOf Ω) y (Quartz71.Census.Slice s)) :
-    (10000 : ℚ) * Γ.card ≤ (Kcost1 178344 (131071 + (B.natDegree-a)) s : ℚ) * mixed J [W] := by
+    (10000 : ℚ) * Γ.card ≤ (Kcost1 178324 (131071 + k) s : ℚ) * mixed J [W] := by
   rcases c.alternative hv hn h0 (zero_mem_Support4Cap3 ..) (Support4Cap3_finite ..) hy hW hw hspan
     with hl|hr
-  · have hmin : (89000:ℚ) ≤ Kcost1 178344 (131071 + (B.natDegree-a)) s := by
-      exact_mod_cast (le_max_left _ _ : 89000 ≤ Kcost1 178344 (131071 + (B.natDegree-a)) s)
+  · have hmin : (89000:ℚ) ≤ Kcost1 178324 (131071 + k) s := by
+      exact_mod_cast (le_max_left _ _ : 89000 ≤ Kcost1 178324 (131071 + k) s)
     have hh := mixed_nonneg (l:=[W]) (I:=J) (by simpa [ProperList] using hW) c.small
     linarith only [hl,hh,mul_le_mul_of_nonneg_right hmin hh]
-  · have he := h.spanning hΓ ⟨keep.first,keep.second⟩ hk hch hp heps (reviseCore hr.core) hr.spans c.evaluation
+  · have he := h.spanning hΓ (k:=k) hFloor hTop ⟨keep.first,keep.second⟩ hk hch hp heps (reviseCore hr.core) hr.spans c.evaluation
     push_cast at he
     refine he.trans (mul_le_mul_of_nonneg_left (hr.cap c.toChart hch hW ?_) (Nat.cast_nonneg _))
     apply realize_support
@@ -223,15 +223,15 @@ theorem Data.rectangle72 {U T : Submodule Ω (MvPolynomial σ Ω)} {b : ℕ}
     {v : Ω} (hv : seed E = src E v) (hn : finrank (FieldOf Ω) E < p7000) (hb : 1 ≤ b)
     (h0 : Transcendental BaseField (y 0)) (h1 : Transcendental BaseField (y 1)) (h2 : y 2 = 0)
     (hU : Good U) (hu : y 0 ∈ U.map g.toLinearMap) (hT : Good T) (ht : y 1 ∈ T.map g.toLinearMap)
-    (hspan : ∀ p, aeval (R:=FieldOf Ω) y p ∈ space (FieldOf Ω) y (Rectangle 1000 b)) :
-    (10000 : ℚ)*Γ.card ≤ 89000 * (1000*mixed J [U] + b*mixed J [T]) := by
-  obtain ⟨M,hm,he,hw⟩ := rectangle_system 1000 b c.small hU hu hT ht
-  have hy (i : Fin 3) : y i = 0 ∨ Finsupp.single i 1 ∈ Rectangle 1000 b := by
+    (hspan : ∀ p, aeval (R:=FieldOf Ω) y p ∈ space (FieldOf Ω) y (Rectangle 1158 b)) :
+    (10000 : ℚ)*Γ.card ≤ 89000 * (1158*mixed J [U] + b*mixed J [T]) := by
+  obtain ⟨M,hm,he,hw⟩ := rectangle_system 1158 b c.small hU hu hT ht
+  have hy (i : Fin 3) : y i = 0 ∨ Finsupp.single i 1 ∈ Rectangle 1158 b := by
     fin_cases i
     · exact .inr (by simp [Rectangle])
     · exact .inr (by simp [Rectangle,hb])
     · exact .inl h2
-  rcases c.alternative hv hn h0 (by simp [Rectangle]) (rectangle_finite 1000 b) hy hm hw hspan
+  rcases c.alternative hv hn h0 (by simp [Rectangle]) (rectangle_finite 1158 b) hy hm hw hspan
     with hl|hr
   · rw [he] at hl
     norm_num at hl
@@ -251,10 +251,10 @@ namespace Iris71.Geo
 open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 def Packet72 (g : Decoders) (w : K) (t : Finset K) (h : ℕ) : Prop :=
   ∃ (r : I → K) (B V : Polynomial K) (F : Decoders) (a : ℕ),
-    Chord r g t B V F a w ∧ (∀ z ∈ t, 178344 ≤ (marks r (g z)).card) ∧ a+h=B.natDegree
+    Chord r g t B V F a w ∧ (∀ z ∈ t, 178324 ≤ (marks r (g z)).card) ∧ (a+1004 ≤ B.natDegree ∧ 1004 ≤ B.natDegree+a) ∧ h ≤ B.natDegree+a ∧ B.natDegree ≤ a+h
 variable {g : Decoders} {w : K} {t : Finset K} {h : ℕ}
-theorem Packet72.input (p : Packet72 g w t h) (hl : 1008 ≤ h) (hu : h ≤ 5473) :
-    ∃ r B V F a, Quartz72.Input r g t B V F a w ∧ B.natDegree - a = h := by
+theorem Packet72.input (p : Packet72 g w t h) (hl : 1004 ≤ h) (hu : h ≤ 5485) :
+    ∃ r B V F a, Quartz72.Input r g t B V F a w ∧ B.natDegree - a ≤ h := by
   obtain ⟨r,B,V,F,a,hc,hh,he⟩ := p
   exact ⟨r,B,V,F,a,⟨hc,hh,by omega,by omega⟩,by omega⟩
 end Iris71.Geo
@@ -276,30 +276,29 @@ variable {J : Ideal R} {E : Type} [Field E] [Algebra Ω E]
 variable {f : R →ₐ[Ω] E} {w : K} {G : Decoders} {Γ t : Finset K} {h : ℕ}
 variable [Algebra (Generic 1) E] [IsScalarTower Ω (Generic 1) E] [Module.Finite (Generic 1) E]
 theorem Fibre.jet_price72 (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
-    (hz : On G w J Γ) (p : Packet72 G w t h) (hl : 1008 ≤ h) (hh : h ≤ 5473) (hΓ : Γ ⊆ t)
+    (hz : On G w J Γ) (p : Packet72 G w t h) (hl : 1004 ≤ h) (hh : h ≤ 5485) (hΓ : Γ ⊆ t)
     (hn : lineN J < p7000) {s : Cap4} (hch : Chamber4 s) (hp : 1 ≤ s.1)
-    (heps : 1000 * lamMode1 178344 (131071 + h) s < 129*p7000)
+    (heps : 1000 * lamMode1 178324 (131071 + h) s < 129*p7000)
     {W : System} (hW : Good W)
     (hw : ∀ m ∈ Quartz71.Census.Slice s, Physical.value (jet f (pick s)) m ∈ W.map f.toLinearMap)
     (hspan : ∀ q, aeval (R:=Generic 1) (jet f (pick s)) q ∈
       space (Generic 1) (jet f (pick s)) (Quartz71.Census.Slice s)) :
-    (10000 : ℚ)*Γ.card ≤ (Kcost1 178344 (131071 + h) s : ℚ)*mixed J [W] := by
+    (10000 : ℚ)*Γ.card ≤ (Kcost1 178324 (131071 + h) s : ℚ)*mixed J [W] := by
   obtain ⟨r,B,V,F,a,hI,he⟩ := p.input hl hh
-  rw [← he] at heps ⊢
   rw [hf.degree] at hn
   apply with_seed E (trans (label w))
   intro _ _ _ _ _ _ hs
   have h0 : Transcendental BaseField (f (MvPolynomial.X 0)) :=
     Transcendental.restrictScalars (algebraMap BaseField Ω).injective (coordinate_trans hf.vanish hu)
-  exact (hf.jet_data hd hz hs (pick s)).jet72 hI hΓ hs (by exact_mod_cast hn) h0
+  exact (hf.jet_data hd hz hs (pick s)).jet72 hI hΓ he hh hs (by exact_mod_cast hn) h0
     (pick_ok s) hch hp heps (pick_coords f hch hp) hW hw hspan
 theorem Fibre.rectangle_price72 (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
     (ht : Nonconstant J 4) (hz : On G w J Γ) (p : Packet72 G w t h)
-    (hl : 1008 ≤ h) (hh : h ≤ 5473) (hΓ : Γ ⊆ t)
+    (hl : 1004 ≤ h) (hh : h ≤ 5485) (hΓ : Γ ⊆ t)
     (hn : lineN J < p7000) {b : ℕ} (hb : 1 ≤ b)
     (hspan : ∀ q, aeval (R:=Generic 1) (pair f w) q ∈
-      space (Generic 1) (pair f w) (Rectangle 1000 b)) :
-    (10000 : ℚ)*Γ.card ≤ 89000 * (1000*mixed J [U] + b*lineR J) := by
+      space (Generic 1) (pair f w) (Rectangle 1158 b)) :
+    (10000 : ℚ)*Γ.card ≤ 89000 * (1158*mixed J [U] + b*lineR J) := by
   obtain ⟨r,B,V,F,a,hI,_⟩ := p.input hl hh
   rw [hf.degree] at hn
   apply with_seed E (trans (label w))
@@ -311,13 +310,13 @@ theorem Fibre.rectangle_price72 (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Noncon
   exact (hf.rect_data hd hz hs).rectangle72 hI hΓ hs (by exact_mod_cast hn) hb h0 h1 rfl
     (varied_good _) (value_mem f) (box_good ..) (conjugate_mem f w) hspan
 theorem Fibre.direct72 (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
-    (hz : On G w J Γ) (p : Packet72 G w t h) (hl : 1008 ≤ h) (hh : h ≤ 5473) (hΓ : Γ ⊆ t)
+    (hz : On G w J Γ) (p : Packet72 G w t h) (hl : 1004 ≤ h) (hh : h ≤ 5485) (hΓ : Γ ⊆ t)
     (hn : lineN J < p7000) {s : Cap4} (hch : Chamber4 s) (hp : 1 ≤ s.1)
-    (heps : 1000 * lamMode1 178344 (131071 + h) s < 129*p7000) {q : ℕ}
+    (heps : 1000 * lamMode1 178324 (131071 + h) s < 129*p7000) {q : ℕ}
     (hD : s.1 ≤ q) (hW : 88024*s.2.2.2 ≤ 28896*q)
     (hspan : ∀ p, aeval (R:=Generic 1) (jet f (pick s)) p ∈
       space (Generic 1) (jet f (pick s)) (Quartz71.Census.Slice s)) :
-    (10000 : ℚ)*Γ.card ≤ (Kcost1 178344 (131071 + h) s : ℚ)*(q*lineH J) :=
+    (10000 : ℚ)*Γ.card ≤ (Kcost1 178324 (131071 + h) s : ℚ)*(q*lineH J) :=
   (hf.jet_price72 hd hu hz p hl hh hΓ hn hch hp heps (frame_good ..) (frame_value f s) hspan).trans
     (mul_le_mul_of_nonneg_left (frame_degree hd hD hW) (Nat.cast_nonneg _))
 end Iris71.Geo
@@ -337,24 +336,24 @@ variable {J : Ideal R} [Algebra Ω E] [Algebra (Generic 1) E] [IsScalarTower Ω 
 variable [Module.Finite (Generic 1) E]
 variable {f : R →ₐ[Ω] E} {w : K} {G : Decoders} {Γ t : Finset K} {h : ℕ}
 theorem Fibre.scalar_price72 (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
-    (hz : On G w J Γ) (p : Packet72 G w t h) (hl : 1008 ≤ h) (hh : h ≤ 5473) (hΓ : Γ ⊆ t)
+    (hz : On G w J Γ) (p : Packet72 G w t h) (hl : 1004 ≤ h) (hh : h ≤ 5485) (hΓ : Γ ⊆ t)
     (hn : lineN J < p7000)
-    (hs : (minpoly (Generic 1) (f (MvPolynomial.X 0))).natDegree ≤ 1001) :
-    (Γ.card : ℚ) ≤ 8900*lineH J := by
+    (hs : (minpoly (Generic 1) (f (MvPolynomial.X 0))).natDegree ≤ 1159) :
+    (Γ.card : ℚ) ≤ (51531/5)*lineH J := by
   obtain ⟨he,hK⟩ := Quartz72.Curve.cost_rectangle
-    ((Quartz72.Curve.lam_mono (T:=178344) (L0:=(1000,0,0,0))
-      (show 131071 + h ≤ 136544 by omega)).trans (by decide))
-  have hspan : ∀ q, MvPolynomial.aeval (R:=Generic 1) (jet f (pick (1000,0,0,0))) q ∈
-      space (Generic 1) (jet f (pick (1000,0,0,0))) (Quartz71.Census.Slice (1000,0,0,0)) := by
-    have hy : jet f (pick (1000,0,0,0)) = ![f (MvPolynomial.X 0),0,0] := by simp [jet,pick]
+    ((Quartz72.Curve.lam_mono (T:=178324) (L0:=(1158,0,0,0))
+      (show 131071 + h ≤ 136556 by omega)).trans (by decide))
+  have hspan : ∀ q, MvPolynomial.aeval (R:=Generic 1) (jet f (pick (1158,0,0,0))) q ∈
+      space (Generic 1) (jet f (pick (1158,0,0,0))) (Quartz71.Census.Slice (1158,0,0,0)) := by
+    have hy : jet f (pick (1158,0,0,0)) = ![f (MvPolynomial.X 0),0,0] := by simp [jet,pick]
     rw [hy]
-    exact scalar_caps (d:=1000) hs
+    exact scalar_caps (d:=1158) hs
   have h₀ : 0 ≤ lineH J := div_nonneg
     (mixed_nonneg (l:=[«Y»]) (by simpa [ProperList] using (show Good «Y» from box_good ..)) hd)
     (by norm_num)
   have h₁ := hf.direct72 hd hu hz p hl hh hΓ hn (by unfold Chamber4;decide) (by decide)
-    he (q:=1000) le_rfl (by decide) hspan
-  have hk : (Kcost1 178344 (131071 + h) (1000,0,0,0) : ℚ) ≤ 89000 := by exact_mod_cast hK
+    he (q:=1158) le_rfl (by decide) hspan
+  have hk : (Kcost1 178324 (131071 + h) (1158,0,0,0) : ℚ) ≤ 89000 := by exact_mod_cast hK
   norm_num at h₁
   linarith only [h₁,h₀,mul_le_mul_of_nonneg_right hk h₀]
 end Iris71.Geo
@@ -371,7 +370,7 @@ open Quartz71.Curve (toBase_point scalarPoint point4 value)
 open Bezoutian3Cap7000 (baseFieldEquivRatFunc)
 open scoped Polynomial.Bivariate
 variable {w : K} {G : Decoders} {Γ t : Finset K} {h d u : ℕ}
-theorem Packet72.value_price (p : Packet72 G w t h) (hl : 1008 ≤ h) (hh : h ≤ 5473)
+theorem Packet72.value_price (p : Packet72 G w t h) (hl : 1004 ≤ h) (hh : h ≤ 5485)
     (hΓ : Γ ⊆ t) {P : Polynomial (Polynomial Ω)} (hP : P ≠ 0) (hg : Iris71.Rect.Grid P d u)
     (hd : 1 ≤ d) (hu : 1 ≤ u) (ht : u ≤ 448)
     (hv : ∀ z ∈ Γ, Polynomial.aevalAeval (label z) (point G w z 0) P = 0) :

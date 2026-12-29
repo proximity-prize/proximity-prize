@@ -50,7 +50,7 @@ def midGateI (b u r t z n m L₀ s f κ ε p q j : ℕ) :=
   0 < b ∧ 0 < u ∧ z*b ≤ 144500 ∧ z*u ≤ 63000 ∧
     33*MidvRate u ≤ s ∧ 40*b ≤ s+40 ∧ k ≤ κ ∧
     0 < q ∧ 144503*20*q ≤ p*s ∧ 63003*q ≤ p*MidvRate u ∧
-    117445*y*p*min (6*(720*n)+3*κ*f) (12*(720*n)+κ*f) ≤ ε^2*f*(q*6*f) ∧
+    117532*y*p*min (6*(720*n)+3*κ*f) (12*(720*n)+κ*f) ≤ ε^2*f*(q*6*f) ∧
     startValidI (occI 144500 63000 b u r t z) (Midhv b u s) k c (y+ε+z*c) (720*n) f κ (depthBound 144500 r z L₀) m j
 
 instance : Decidable (midGateI b u r t z n m L₀ s f κ ε p q j) := by
@@ -81,7 +81,7 @@ def midWindowI (D : Window) (u r t z n f : ℕ) :=
   let v := MidvRate u
   let p := max (144503*20*v) (63003*s)
   let q := s*v
-  D.hi ≤ 247 ∧ 0 < D.eps ∧
+  D.hi ≤ 251 ∧ 0 < D.eps ∧
     midGateI D.lo u r t z n D.hi D.lo D.left f κ D.eps p q D.first ∧
     midGateI D.hi u r t z n D.hi D.lo D.right f κ D.eps p q D.last
 
@@ -94,26 +94,25 @@ theorem midWindowI.sound (h : midWindowI D u r t z n f) (hu : 3 ≤ u) (hl : D.l
   exact MidLicensed.between h₁.1 h₁.sound h₂.sound (by positivity) (by positivity) hu ha hl Midhv
 
 
-def midSize (b u : ℕ) := max u (3*b-635)
-
 def midFee (b u : ℕ) :=
-  ∃ n : ℕ, 0 < n ∧ n ≤ price7110 (midSize b u) ∧
+  ∃ n : ℕ, 0 < n ∧ n ≤ price7110 b u ∧
     (occupancy 7619 3284 b u 0 0 0 7619:ℚ) < tinySum ∧
-    MidLicensed 144500 63000 b u 0 0 0 n 4550000000 freshSum
+    MidLicensed 144500 63000 b u 0 0 0 n 4436056222 freshSum
 
 def midI (u : ℕ) (D : Window) :=
-  openingLight D.lo u 0 0 0 ∧ midWindowI D u 0 0 0 (price7110 (midSize D.lo u)) 4550000000
+  openingLight D.lo u 0 0 0 ∧ midWindowI D u 0 0 0 (price7110 D.lo u) 4436056222
 
 instance : Decidable (midI u D) := by unfold midI;infer_instance
 
 theorem midI.sound (h : midI u D) (hu : 3≤u) (hl : D.lo ≤ b) (hh : b ≤ D.hi) :
     midFee b u := by
   refine ⟨_,?_,?_,h.1.sound hl,h.2.sound hu hl hh⟩
-  · have : 0 < midSize D.lo u := by unfold midSize;omega
-    unfold price7110
+  · unfold price7110
+    have : 0 < max u (3*D.lo-644) := by omega
     positivity
   unfold price7110
-  exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (by unfold midSize;omega))
+  apply Nat.mul_le_mul_right
+  omega
 
 def midCover (u v : ℕ) : ℕ → List Window → Bool
   | l,[] => decide (v<l)
@@ -131,13 +130,12 @@ theorem midCover.sound {L : List Window} (hc : midCover u v l L=true)
     · exact hc.1.2.sound hu (hc.1.1.trans hl) he
     exact ih hc.2 he
 
-
 def midScan : ℕ → List (List Window) → Bool
-  | i,[] => decide (64 < i)
-  | i,L::M => midCover i 247 198 L && midScan (i+1) M
+  | i,[] => decide (65 < i)
+  | i,L::M => midCover i 251 198 L && midScan (i+1) M
 
 theorem midScan.sound {M : List (List Window)} (hc : midScan i M=true)
-    (hi : i≤u) (hu : 43≤u) (hu' : u≤64) (hl : 198 ≤ b) (hb : b≤247) : midFee b u := by
+    (hi : i≤u) (hu : 42≤u) (hu' : u≤65) (hl : 198 ≤ b) (hb : b≤251) : midFee b u := by
   induction M generalizing i with
   | nil =>
     rw [midScan,decide_eq_true_eq] at hc
@@ -149,29 +147,32 @@ theorem midScan.sound {M : List (List Window)} (hc : midScan i M=true)
     exact ih hc.2 he
 
 def midRows : List (List Window) := [
-[⟨198,229,7880,9120,177680516624,1,1⟩,⟨230,247,9160,9840,199108214740,1,1⟩],
-[⟨198,232,7880,9240,183429103047,1,1⟩,⟨233,247,9280,9840,209576232747,1,1⟩],
-[⟨198,234,7880,9320,188621450905,1,1⟩,⟨235,247,9360,9840,217493577023,1,1⟩],
-[⟨198,236,7880,9400,193886181087,1,1⟩,⟨237,247,9440,9840,225325659477,1,1⟩],
-[⟨198,238,7880,9480,198580645904,1,1⟩,⟨239,247,9520,9840,233081914571,1,1⟩],
-[⟨198,241,7880,9600,203751036082,1,1⟩,⟨242,247,9640,9840,242950728332,1,1⟩],
-[⟨198,243,7880,9680,208463768602,1,1⟩,⟨244,247,9720,9840,250540735552,1,1⟩],
-[⟨198,245,7880,9760,213217458629,1,1⟩,⟨246,247,9800,9840,258078993733,1,1⟩],
-[⟨198,247,7880,9840,218012376775,1,1⟩],
-[⟨198,247,7880,9840,221762574806,1,1⟩],
-[⟨198,247,7880,9840,225516684557,1,1⟩],
-[⟨198,247,7880,9840,229274798290,1,1⟩],
-[⟨198,247,7880,9840,233037002112,1,1⟩],
-[⟨198,247,7880,9840,236803376450,1,1⟩],
-[⟨198,247,7880,9840,240573996479,1,1⟩],
-[⟨198,247,7880,9840,245840579521,1,1⟩],
-[⟨198,247,7880,9840,251153213208,1,1⟩],
-[⟨198,247,7880,9840,256512225793,1,1⟩],
-[⟨198,247,7880,9840,261917932511,1,1⟩],
-[⟨198,247,7880,9840,267370635807,1,1⟩],
-[⟨198,247,7880,9840,272870625565,1,1⟩],
-[⟨198,247,7880,9840,278418179334,1,1⟩]]
+  [⟨198,243,7880,9680,190013689144,1,1⟩,⟨244,251,9720,10000,228650145705,1,1⟩],
+  [⟨198,245,7880,9760,195201938584,1,1⟩,⟨246,251,9800,10000,235773244882,1,1⟩],
+  [⟨198,247,7880,9840,200465449987,1,1⟩,⟨248,251,9880,10000,242858885410,1,1⟩],
+  [⟨198,248,7880,9880,205137175877,1,1⟩,⟨249,251,9920,10000,248045862539,1,1⟩],
+  [⟨198,250,7880,9960,210538114385,1,1⟩,⟨251,251,10000,10000,255093912339,1,1⟩],
+  [⟨198,251,7880,10000,215318555854,1,1⟩],
+  [⟨198,251,7880,10000,219433916208,1,1⟩],
+  [⟨198,251,7880,10000,223566541461,1,1⟩],
+  [⟨198,251,7880,10000,227319260146,1,1⟩],
+  [⟨198,251,7880,10000,230893005239,1,1⟩],
+  [⟨198,251,7880,10000,234473006778,1,1⟩],
+  [⟨198,251,7880,10000,238059273840,1,1⟩],
+  [⟨198,251,7880,10000,241651814477,1,1⟩],
+  [⟨198,251,7880,10000,245250635789,1,1⟩],
+  [⟨198,251,7880,10000,248855743988,1,1⟩],
+  [⟨198,251,7880,10000,252467144464,1,1⟩],
+  [⟨198,251,7880,10000,257622377942,1,1⟩],
+  [⟨198,251,7880,10000,262826281041,1,1⟩],
+  [⟨198,251,7880,10000,268079251276,1,1⟩],
+  [⟨198,251,7880,10000,273381668799,1,1⟩],
+  [⟨198,251,7880,10000,278733896841,1,1⟩],
+  [⟨198,251,7880,10000,284136282138,1,1⟩],
+  [⟨198,251,7880,10000,289589155343,1,1⟩],
+  [⟨198,251,7880,10000,295092831435,1,1⟩]
+]
 
-theorem midReady : midScan 43 midRows = true := by decide +kernel
+theorem midReady : midScan 42 midRows = true := by decide +kernel
 end Aster71.Tests
 end

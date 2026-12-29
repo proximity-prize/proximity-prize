@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionLower.RevisedInvoice
 import ProximityPrize.SubmissionLower.RevisedStore
 import ProximityPrize.SubmissionLower.RevisedClosing
-import ProximityPrize.SubmissionLower.RevisedSale
+import ProximityPrize.SubmissionLower.FarePoint7112
 set_option Elab.async false
 set_option linter.all false
 set_option autoImplicit false
@@ -39,7 +39,7 @@ theorem Allocation.report {plan : Pricing h M e k}
     (s : Selection N G C ((e:ℚ)/1000) L f (Settlement.lane k) i j)
     (hs : (Settlement.mkFrame M e i j).safe (Settlement.price k i))
     (hk : k ≤ 4) (u : Ruling.Tuned.Agreement g w Γ h) (hh : Span72 h)
-    (hn : 250220000000000000 = Γ.card) :
+    (hn : 264940000000000000 = Γ.card) :
     Nonempty (Report N C e k i j Γ cut) := by
   have ht : median < value i.stop := lt_of_eq_of_lt
     (show median=Settlement.mid by norm_num [median,Settlement.mid,value,rat]) hs.2.2.1
@@ -52,9 +52,11 @@ theorem Allocation.report {plan : Pricing h M e k}
   have reg := q.register (e/1000) alloc.pick s.located.gap
   have src := reg.sources s.survey s.located
     (show Screening plan.terms _ _ from ⟨inv,alloc.active.base,alloc.active.projected⟩)
+    (baseProjection.rebate_free (by rw [plan.weakGOne];norm_num))
+    (firstProjection.lens.rebate_free (by rw [plan.weakHOne];norm_num))
   have paid := quoted_at hk s.located.row
   have paidCount := q.net_total s plan.limits hs.2.1 alloc.pick
-  have debit : remain N C i Γ cut
+  have debit : remain (940/1000) N C i Γ cut
       (∑ P ∈ sponsors N C i alloc.remaining cut, (registerRow N C i (e/1000) alloc.remaining cut alloc.pick P).N) := by
     unfold remain jobs
     rw [alloc.full] at paidCount ⊢

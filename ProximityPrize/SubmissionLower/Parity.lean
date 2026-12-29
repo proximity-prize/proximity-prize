@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.LTieU
 import ProximityPrize.SubmissionLower.Linear789
+set_option Elab.async false
 set_option linter.all false
 section SlopeRows
 set_option autoImplicit false

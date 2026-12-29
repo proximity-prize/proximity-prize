@@ -127,13 +127,51 @@ theorem iSum_eq (f : ℕ → ℤ) (n : ℕ) : iSum f n = ∑ k ∈ range n,f k :
   | zero => simp [iSum]
   | succ n ih => rw [iSum,ih,sum_range_succ]
 
+/-- Evaluate the two signs separately when all Newton samples are nonnegative. -/
+def fast5 (n : ℕ) : ℤ → ℤ → ℤ → ℤ → ℤ → ℤ
+  | .ofNat a, .ofNat b, .ofNat c, .ofNat d, .ofNat e =>
+    let p := Nat.mul n (Nat.sub n 1)
+    let q := Nat.mul p (Nat.sub n 2)
+    let r := Nat.mul q (Nat.sub n 3)
+    let s := Nat.mul r (Nat.sub n 4)
+    Int.subNatNat (Nat.add (Nat.add (Nat.add (Nat.add (Nat.mul (Nat.mul 120 n) a) (Nat.mul (Nat.mul 60 p) b)) (Nat.mul (Nat.mul 20 q) (Nat.add c a))) (Nat.mul (Nat.mul 5 r) (Nat.add d (Nat.mul 3 b)))) (Nat.mul s (Nat.add (Nat.add e (Nat.mul 6 c)) a)))
+      (Nat.add (Nat.add (Nat.add (Nat.mul (Nat.mul 60 p) a) (Nat.mul (Nat.mul 40 q) b)) (Nat.mul (Nat.mul 5 r) (Nat.add (Nat.mul 3 c) a))) (Nat.mul (Nat.mul 4 s) (Nat.add d b)))
+  | a, b, c, d, e => newtonSum n a b c d e
+
+
+private theorem nat5_add (a b : ℕ) : Nat.add a b = a+b := rfl
+private theorem nat5_mul (a b : ℕ) : Nat.mul a b = a*b := rfl
+private theorem nat5_sub (a b : ℕ) : Nat.sub a b = a-b := rfl
+
+private theorem fast5_eq (n : ℕ) (a b c d e : ℤ) :
+    fast5 n a b c d e = newtonSum n a b c d e := by
+  unfold fast5
+  split
+  · rw [Int.subNatNat_eq_coe]
+    simp only [nat5_add, nat5_sub, nat5_mul, Int.ofNat_eq_natCast]
+    unfold newtonSum
+    by_cases hn : n < 4
+    · interval_cases n <;> norm_num <;> ring
+    · simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_ofNat]
+      rw [Nat.cast_sub (by omega : 1 ≤ n),Nat.cast_sub (by omega : 2 ≤ n),Nat.cast_sub (by omega : 3 ≤ n),Nat.cast_sub (by omega : 4 ≤ n)]
+      push_cast
+      ring
+  · rfl
+
+def quadratureFast (f : ℕ → ℤ) (n : ℕ) :=
+  fast5 n (f 0) (f 1) (f 2) (f 3) (f 4)
+
+theorem quadratureFast_eq : quadratureFast = quadrature := by
+  funext f n
+  exact fast5_eq n _ _ _ _ _
+
 def gridSum (f : ℕ → ℤ) (h i j : ℕ) (A B : ℤ) :=
   iSum (fun r =>
-    quadrature (fun k => let t := i+r+h*k; f t*(A+B*t)) (many (j-i) h r)) h
+    quadratureFast (fun k => let t := i+r+h*k; f t*(A+B*t)) (many (j-i) h r)) h
 
 theorem grid_eq {f : ℕ → ℤ} (hh : 0<h) (hf : Series f h i j) (A B : ℤ) :
     120*(∑ t ∈ Ico i j,f t*(A+B*t)) = gridSum f h i j A B := by
-  rw [sum_Ico_eq_sum_range,residue_sum _ hh,mul_sum,gridSum,iSum_eq]
+  rw [sum_Ico_eq_sum_range,residue_sum _ hh,mul_sum,gridSum,quadratureFast_eq,iSum_eq]
   refine sum_congr rfl fun r hr => ?_
   have he (k : ℕ) : A+B*(↑(i+(r+h*k)):ℤ) = A+B*(↑(i+r):ℤ)+B*h*k := by push_cast;ring
   have hv := quadrature_eq (hf r (mem_range.mp hr)) (A+B*(↑(i+r):ℤ)) (B*h)

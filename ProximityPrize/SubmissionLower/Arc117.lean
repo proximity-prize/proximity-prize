@@ -48,14 +48,14 @@ variable {b₀ w₀ : ℕ}
 /-- A surface rate is valid if the tangent test fits in the reserve assigned to it. -/
 structure ReserveFresh (r : Rate) (d b s price extra steps : ℕ) : Prop where
   upper : (r.c+1)*(r.surface+extra) ≤ price^2
-  room : r.wt d + steps ≤ (r.x-18768)*(r.surface+extra)
+  room : r.wt d + steps ≤ (r.x-18788)*(r.surface+extra)
   size : steps < 2130706433
   positive : 0 < steps
   tangent : b*((37236*37236+2*37236)*s) ≤ steps*83000
 
-def freshRate (b s : ℕ) := if b ≤ 10 ∧ s ≤ 18 then 87841 else if b ≤ 11 ∧ s ≤ 20 then 87867 else if b ≤ 12 ∧ s ≤ 22 then 87894 else if b ≤ 13 ∧ s ≤ 24 then 87925 else if b ≤ 14 ∧ s ≤ 26 then 87957 else if b ≤ 25 ∧ s ≤ 48 then 88520 else if b ≤ 28 ∧ s ≤ 54 then 88759 else if b ≤ 29 ∧ s ≤ 56 then 88789 else if b ≤ 30 ∧ s ≤ 58 then 88895 else if b ≤ 31 ∧ s ≤ 60 then 89002 else if b ≤ 32 ∧ s ≤ 62 then 89114 else if b ≤ 33 ∧ s ≤ 64 then 89229 else if b ≤ 34 ∧ s ≤ 66 then 89348 else if b ≤ 35 ∧ s ≤ 68 then 89469 else if b ≤ 36 ∧ s ≤ 70 then 89595 else if b ≤ 37 ∧ s ≤ 72 then 89724 else if b ≤ 38 ∧ s ≤ 74 then 89856 else 89991
+def freshRate (b s : ℕ) := if b ≤ 10 ∧ s ≤ 18 then 87840 else if b ≤ 11 ∧ s ≤ 20 then 87867 else if b ≤ 12 ∧ s ≤ 22 then 87896 else if b ≤ 13 ∧ s ≤ 24 then 87927 else if b ≤ 14 ∧ s ≤ 26 then 87962 else if b ≤ 15 ∧ s ≤ 28 then 87999 else if b ≤ 18 ∧ s ≤ 34 then 88125 else if b ≤ 25 ∧ s ≤ 48 then 88548 else if b ≤ 28 ∧ s ≤ 54 then 88787 else if b ≤ 29 ∧ s ≤ 56 then 88880 else if b ≤ 30 ∧ s ≤ 58 then 88985 else if b ≤ 31 ∧ s ≤ 60 then 89094 else if b ≤ 32 ∧ s ≤ 62 then 89205 else if b ≤ 33 ∧ s ≤ 64 then 89320 else if b ≤ 34 ∧ s ≤ 66 then 89439 else if b ≤ 35 ∧ s ≤ 68 then 89561 else if b ≤ 36 ∧ s ≤ 70 then 89687 else if b ≤ 37 ∧ s ≤ 72 then 89816 else if b ≤ 38 ∧ s ≤ 74 then 89948 else 90083
 
-theorem freshRate_floor (b s : ℕ) : 87841 ≤ freshRate b s := by
+theorem freshRate_floor (b s : ℕ) : 87840 ≤ freshRate b s := by
   unfold freshRate
   by_cases h : b ≤ 10 ∧ s ≤ 18
   · rw [if_pos h] <;> decide
@@ -70,6 +70,12 @@ theorem freshRate_floor (b s : ℕ) : 87841 ≤ freshRate b s := by
   · rw [if_pos h] <;> decide
   rw [if_neg h]
   by_cases h : b ≤ 14 ∧ s ≤ 26
+  · rw [if_pos h] <;> decide
+  rw [if_neg h]
+  by_cases h : b ≤ 15 ∧ s ≤ 28
+  · rw [if_pos h] <;> decide
+  rw [if_neg h]
+  by_cases h : b ≤ 18 ∧ s ≤ 34
   · rw [if_pos h] <;> decide
   rw [if_neg h]
   by_cases h : b ≤ 25 ∧ s ≤ 48
@@ -114,11 +120,12 @@ theorem reserve_fresh_wide (hr : r.Valid b.d) (hb : b₀ ≤ 39) (hs : s ≤ 76)
     ∃ extra steps, ReserveFresh r b.d b₀ s (freshRate b₀ s) extra steps := by
   have hc := hr.bounds.2.2.2.2.1
   have hp := hr.charges.2.2.1
+  have hc_tight := hr.tight
   -- Interpolate the zero surcharge and the reserved 21 million steps.
   unfold freshRate
   by_cases h : b₀ ≤ 10 ∧ s ≤ 18
   · rw [if_pos h]
-    refine ⟨171,3007072,?_,?_,by decide,by decide,?_⟩
+    refine ⟨178,3007072,?_,?_,by decide,by decide,?_⟩
     · rw [Nat.mul_add]
       omega
     · have h₁ := hr.charges.1
@@ -130,7 +137,7 @@ theorem reserve_fresh_wide (hr : r.Valid b.d) (hb : b₀ ≤ 39) (hs : s ≤ 76)
   rw [if_neg h]
   by_cases h : b₀ ≤ 11 ∧ s ≤ 20
   · rw [if_pos h]
-    refine ⟨209,3675310,?_,?_,by decide,by decide,?_⟩
+    refine ⟨218,3675310,?_,?_,by decide,by decide,?_⟩
     · rw [Nat.mul_add]
       omega
     · have h₁ := hr.charges.1
@@ -142,7 +149,7 @@ theorem reserve_fresh_wide (hr : r.Valid b.d) (hb : b₀ ≤ 39) (hs : s ≤ 76)
   rw [if_neg h]
   by_cases h : b₀ ≤ 12 ∧ s ≤ 22
   · rw [if_pos h]
-    refine ⟨250,4410372,?_,?_,by decide,by decide,?_⟩
+    refine ⟨261,4410372,?_,?_,by decide,by decide,?_⟩
     · rw [Nat.mul_add]
       omega
     · have h₁ := hr.charges.1
@@ -154,7 +161,7 @@ theorem reserve_fresh_wide (hr : r.Valid b.d) (hb : b₀ ≤ 39) (hs : s ≤ 76)
   rw [if_neg h]
   by_cases h : b₀ ≤ 13 ∧ s ≤ 24
   · rw [if_pos h]
-    refine ⟨296,5212258,?_,?_,by decide,by decide,?_⟩
+    refine ⟨308,5212258,?_,?_,by decide,by decide,?_⟩
     · rw [Nat.mul_add]
       omega
     · have h₁ := hr.charges.1
@@ -166,7 +173,31 @@ theorem reserve_fresh_wide (hr : r.Valid b.d) (hb : b₀ ≤ 39) (hs : s ≤ 76)
   rw [if_neg h]
   by_cases h : b₀ ≤ 14 ∧ s ≤ 26
   · rw [if_pos h]
-    refine ⟨345,6080968,?_,?_,by decide,by decide,?_⟩
+    refine ⟨360,6080968,?_,?_,by decide,by decide,?_⟩
+    · rw [Nat.mul_add]
+      omega
+    · have h₁ := hr.charges.1
+      rw [Nat.mul_comm r.surface] at h₁
+      have h₂ := hr.fresh_cost
+      rw [Nat.mul_add] at h₂ ⊢
+      omega
+    · exact (Nat.mul_le_mul h.1 (Nat.mul_le_mul_left _ h.2)).trans (by decide)
+  rw [if_neg h]
+  by_cases h : b₀ ≤ 15 ∧ s ≤ 28
+  · rw [if_pos h]
+    refine ⟨415,7016501,?_,?_,by decide,by decide,?_⟩
+    · rw [Nat.mul_add]
+      omega
+    · have h₁ := hr.charges.1
+      rw [Nat.mul_comm r.surface] at h₁
+      have h₂ := hr.fresh_cost
+      rw [Nat.mul_add] at h₂ ⊢
+      omega
+    · exact (Nat.mul_le_mul h.1 (Nat.mul_le_mul_left _ h.2)).trans (by decide)
+  rw [if_neg h]
+  by_cases h : b₀ ≤ 18 ∧ s ≤ 34
+  · rw [if_pos h]
+    refine ⟨604,10224044,?_,?_,by decide,by decide,?_⟩
     · rw [Nat.mul_add]
       omega
     · have h₁ := hr.charges.1
@@ -178,14 +209,14 @@ theorem reserve_fresh_wide (hr : r.Valid b.d) (hb : b₀ ≤ 39) (hs : s ≤ 76)
   rw [if_neg h]
   by_cases h : b₀ ≤ 25 ∧ s ≤ 48
   · rw [if_pos h]
-    refine ⟨1190,21000000,?_,hr.fresh_cost,by decide,by decide,?_⟩
+    refine ⟨1240,21000000,?_,hr.fresh_cost,by decide,by decide,?_⟩
     · rw [Nat.mul_add]
       omega
     · exact (Nat.mul_le_mul h.1 (Nat.mul_le_mul_left _ h.2)).trans (by decide)
   rw [if_neg h]
   by_cases h : b₀ ≤ 28 ∧ s ≤ 54
   · rw [if_pos h]
-    refine ⟨1550,25400000,?_,?_,by decide,by decide,?_⟩
+    refine ⟨1601,25400000,?_,?_,by decide,by decide,?_⟩
     · rw [Nat.mul_add]
       omega
     · have h₁ := hr.fresh_cost
@@ -196,7 +227,7 @@ theorem reserve_fresh_wide (hr : r.Valid b.d) (hb : b₀ ≤ 39) (hs : s ≤ 76)
   rw [if_neg h]
   by_cases h : b₀ ≤ 29 ∧ s ≤ 56
   · rw [if_pos h]
-    refine ⟨1691,27130470,?_,?_,by decide,by decide,?_⟩
+    refine ⟨1742,27130470,?_,?_,by decide,by decide,?_⟩
     · rw [Nat.mul_add]
       omega
     · have h₁ := hr.fresh_cost
@@ -207,7 +238,7 @@ theorem reserve_fresh_wide (hr : r.Valid b.d) (hb : b₀ ≤ 39) (hs : s ≤ 76)
   rw [if_neg h]
   by_cases h : b₀ ≤ 30 ∧ s ≤ 58
   · rw [if_pos h]
-    refine ⟨1850,29068360,?_,?_,by decide,by decide,?_⟩
+    refine ⟨1901,29068360,?_,?_,by decide,by decide,?_⟩
     · rw [Nat.mul_add]
       omega
     · have h₁ := hr.fresh_cost
@@ -218,7 +249,7 @@ theorem reserve_fresh_wide (hr : r.Valid b.d) (hb : b₀ ≤ 39) (hs : s ≤ 76)
   rw [if_neg h]
   by_cases h : b₀ ≤ 31 ∧ s ≤ 60
   · rw [if_pos h]
-    refine ⟨2013,31073075,?_,?_,by decide,by decide,?_⟩
+    refine ⟨2065,31073075,?_,?_,by decide,by decide,?_⟩
     · rw [Nat.mul_add]
       omega
     · have h₁ := hr.fresh_cost
@@ -229,7 +260,7 @@ theorem reserve_fresh_wide (hr : r.Valid b.d) (hb : b₀ ≤ 39) (hs : s ≤ 76)
   rw [if_neg h]
   by_cases h : b₀ ≤ 32 ∧ s ≤ 62
   · rw [if_pos h]
-    refine ⟨2183,33144613,?_,?_,by decide,by decide,?_⟩
+    refine ⟨2234,33144613,?_,?_,by decide,by decide,?_⟩
     · rw [Nat.mul_add]
       omega
     · have h₁ := hr.fresh_cost
@@ -240,7 +271,7 @@ theorem reserve_fresh_wide (hr : r.Valid b.d) (hb : b₀ ≤ 39) (hs : s ≤ 76)
   rw [if_neg h]
   by_cases h : b₀ ≤ 33 ∧ s ≤ 64
   · rw [if_pos h]
-    refine ⟨2357,35282975,?_,?_,by decide,by decide,?_⟩
+    refine ⟨2409,35282975,?_,?_,by decide,by decide,?_⟩
     · rw [Nat.mul_add]
       omega
     · have h₁ := hr.fresh_cost
@@ -251,7 +282,7 @@ theorem reserve_fresh_wide (hr : r.Valid b.d) (hb : b₀ ≤ 39) (hs : s ≤ 76)
   rw [if_neg h]
   by_cases h : b₀ ≤ 34 ∧ s ≤ 66
   · rw [if_pos h]
-    refine ⟨2538,37488161,?_,?_,by decide,by decide,?_⟩
+    refine ⟨2590,37488161,?_,?_,by decide,by decide,?_⟩
     · rw [Nat.mul_add]
       omega
     · have h₁ := hr.fresh_cost
@@ -262,7 +293,7 @@ theorem reserve_fresh_wide (hr : r.Valid b.d) (hb : b₀ ≤ 39) (hs : s ≤ 76)
   rw [if_neg h]
   by_cases h : b₀ ≤ 35 ∧ s ≤ 68
   · rw [if_pos h]
-    refine ⟨2723,39760171,?_,?_,by decide,by decide,?_⟩
+    refine ⟨2776,39760171,?_,?_,by decide,by decide,?_⟩
     · rw [Nat.mul_add]
       omega
     · have h₁ := hr.fresh_cost
@@ -273,7 +304,7 @@ theorem reserve_fresh_wide (hr : r.Valid b.d) (hb : b₀ ≤ 39) (hs : s ≤ 76)
   rw [if_neg h]
   by_cases h : b₀ ≤ 36 ∧ s ≤ 70
   · rw [if_pos h]
-    refine ⟨2914,42099004,?_,?_,by decide,by decide,?_⟩
+    refine ⟨2967,42099004,?_,?_,by decide,by decide,?_⟩
     · rw [Nat.mul_add]
       omega
     · have h₁ := hr.fresh_cost
@@ -284,7 +315,7 @@ theorem reserve_fresh_wide (hr : r.Valid b.d) (hb : b₀ ≤ 39) (hs : s ≤ 76)
   rw [if_neg h]
   by_cases h : b₀ ≤ 37 ∧ s ≤ 72
   · rw [if_pos h]
-    refine ⟨3111,44504662,?_,?_,by decide,by decide,?_⟩
+    refine ⟨3164,44504662,?_,?_,by decide,by decide,?_⟩
     · rw [Nat.mul_add]
       omega
     · have h₁ := hr.fresh_cost
@@ -295,7 +326,7 @@ theorem reserve_fresh_wide (hr : r.Valid b.d) (hb : b₀ ≤ 39) (hs : s ≤ 76)
   rw [if_neg h]
   by_cases h : b₀ ≤ 38 ∧ s ≤ 74
   · rw [if_pos h]
-    refine ⟨3313,46977143,?_,?_,by decide,by decide,?_⟩
+    refine ⟨3366,46977143,?_,?_,by decide,by decide,?_⟩
     · rw [Nat.mul_add]
       omega
     · have h₁ := hr.fresh_cost
@@ -304,7 +335,7 @@ theorem reserve_fresh_wide (hr : r.Valid b.d) (hb : b₀ ≤ 39) (hs : s ≤ 76)
       omega
     · exact (Nat.mul_le_mul h.1 (Nat.mul_le_mul_left _ h.2)).trans (by decide)
   rw [if_neg h]
-  refine ⟨3520,49516448,?_,?_,by decide,by decide,?_⟩
+  refine ⟨3574,49516448,?_,?_,by decide,by decide,?_⟩
   · rw [Nat.mul_add]
     omega
   · have h₁ := hr.fresh_cost
@@ -353,9 +384,9 @@ theorem Heavy.poleFresh [CharP E 2130706433]
   have h' : b.d ≤ r.x := by omega
   have hfee : Tariff B₀ s v₀ Q (r.wt b.d) :=
     ⟨h₁.check _ _ _ _ h' hn,h₂.check _ _ _ _ h' hn⟩
-  have hw : 18768 < r.x := by omega
+  have hw : 18788 < r.x := by omega
   have he := spec.room
-  generalize hδ : (18768:ℕ) = δ₁ at hw he
+  generalize hδ : (18788:ℕ) = δ₁ at hw he
   have hc := Motion.controlled h₁ h₂ hm
   have hQ : Still (M₀.differential d) D steps Q := h.still hfee
     (t:=r.x-δ₁) (by omega) he (hJ.check hm rfl b hδ hw.le hn)

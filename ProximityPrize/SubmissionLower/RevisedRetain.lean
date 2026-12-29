@@ -111,7 +111,7 @@ theorem child_adjustments (s : Selection N G C E L f (Settlement.lane k) i j)
 theorem sum_charged (s : Selection N G C E L f (Settlement.lane k) i j)
     (h : Limits M k a) (hm : E ≤ 20) :
     (∑ P ∈ sponsors N C i Δ cut, chargedAt N C i E Δ cut P) ≤
-      lineBill (kids Δ cut) (fun A => closeTime i N C (seating N C i A)) + 945/1000*Settlement.scale := by
+      lineBill (kids Δ cut) (fun A => closeTime i N C (seating N C i A)) + 940/1000*Settlement.scale := by
   have seats : ∀ A ∈ kids Δ cut, seating N C i A ∈ sponsors N C i Δ cut := by
     intro A ha
     obtain ⟨z,hz,rfl⟩ := mem_image.mp (mem_filter.mp ha).1
@@ -126,7 +126,7 @@ theorem net_total (s : Selection N G C E L f (Settlement.lane k) i j)
     (h : Limits M k a) (hm : E ≤ 20) (pick : Ideal R → Family) :
     (Δ.card : ℚ) ≤
       (∑ P ∈ sponsors N C i Δ cut, (registerRow N C i E Δ cut pick P).N)*Settlement.scale +
-      (lineBill (kids Δ cut) (fun A => closeTime i N C (seating N C i A)) + 945/1000*Settlement.scale) := by
+      (lineBill (kids Δ cut) (fun A => closeTime i N C (seating N C i A)) + 940/1000*Settlement.scale) := by
   apply le_trans _ (add_le_add le_rfl (q.sum_charged s h hm))
   rw [← q.count_bags,Finset.sum_mul,←sum_add_distrib]
   exact sum_le_sum fun P hp => netSamples_paid _ (q.charge_nn s.survey.scale.large P hp)
