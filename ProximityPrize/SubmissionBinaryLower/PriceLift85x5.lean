@@ -23,333 +23,3880 @@ import ProximityPrize.SubmissionBinaryLower.PriceRows85
 import ProximityPrize.SubmissionBinaryLower.Rates85Join70E64
 import ProximityPrize.SubmissionBinaryLower.Rates85StableP3263
 import ProximityPrize.SubmissionBinaryLower.Rates85StationaryG64Bound64
-import ProximityPrize.SubmissionBinaryLower.PriceLift85y5
 set_option Elab.async false
 set_option linter.all false
-open ProximityPrize.SubmissionBinaryLower.ZCert76 ProximityPrize.SubmissionBinaryLower.ZCert76.ZTree
-private def zc0:=L 0x12643e46187045312052c60349ac31432a0478461871b516180610d54009a6684982400e4c79d9419321f2508c604af580
-private def zc1:=L 0x536f0bc9a49053c5972312242e60c4031080af1adaa05c2c0f3caa5880d0c11083bd2405b3e8a2f3490384e161f32017c536d25e89070750c03e911569c803663a2c31c16265a8b0c800bf0f823d964610ebf929b8009b6e0021600
-private def zc2:=L 0x43cc0d49142514504634fb5d8010ea0cf62a708b194010f4ad50399510d423005df8e454410f303505aac28140
-private def zc3:=L 0x40d200c4002004400
-private def zc4:=L 0x21ca8ff18201639d640dc81b1d8073d1c54e24e478713e8d43bd1a0083d1b92768006dbf792da063858300aba433a02002280cb9788007f19465e20231537e24080527a32bd811aaf36e470449b2778c201
-private def zc5:=L 0x2998ad66069df8114521ab82e6185886b071c61c44fa50394e85943af125b8606b34471411ca353e47069115c61816002448871401779f0500e6a42b5821157aa06700980e6479c33889f40602b840
-private def zc6:=L 0x335b53c28024c61d091d87c90b818cb705c222398f9c00904bedfab642242703fd1580801fa4a6fa21241e4ad477000904400823092bab0080468d48ee8fe401947d4000806fb7eaea0a00
-private def zc7:=L 0x12cc6402707a272031854bd80ff61846cb0559c69760641073617c31c14fbfe404fa253c61c162cbcca87058017119ae50112b7394027413e86015739429829b11ef460e5d8180181
-private def zc8:=L 0x803600880810054071000801
-private def zc9:=L 0x803600840810054061000801
-private def zc10:=L 0xa523d63572ce89c80c020146cb0558081932c1d6d829d04fa0070d1400c012f603fc080132c1d6c020140df4674b800600811c466b8070665850441c0112b7380706ae723701c0
-private def zc11:=L 0x7077d9861d05631a5865505bb261a0a26104a29e127604a03490116550b7570469f64659c13005a710e14022c4e85027d4941402d17709609b8f211980122c826670e0a2600181
-private def zc12:=L 0x3a27203008051b2c1560201b8021132c1e25829d04fa007104bd80ff02004cb0789008052cc60f602001802047119ae01c1678a67960265851b41c0112b7380706ae726501c0
-private def zc13:=L 0x1004400
-private def zc14:=L 0x1ca89f261c8e8c9a986121c23c6188e7901404a6c4650d979e419819cd4307a9e8c498111d0590e705800c4ea24022a33894018e2977609a1613d183473c800602e840
-private def zc15:=L 0x8f2dc050c432c4ac1c46346c1860483fce881c54cf06f9608cb1abc183325a8f1970086705758111c1973f700750837c9c03a100b0afd81801043b0097189ed79d40
-private def zc16:=L 0x194e5eb9872ffd8d361874a1ce186bb22310f3f4cf98131329a660620bc6e98157249e0605800545aa2501918de9401b5ce506087d76621832ec8800600bff634d80
-private def zc17:=L 0x9db2f8c1c37e432dd77106346c181c11190b126081490923cfdc21b078ed070c73b40bb2a029d4e4c66703e4ca6859c01ee2005e0e2881c085b6bc6f71a7b5e7140
-private def zc18:=L 0x15baea508a4883abb6df51100a1194112348a0614b89ae5421c03b050c661c9d58221f9bab6004091c69802000617b8140934709504704217786f506257d100
-private def zc19:=L 0x70769c41c3c21cf6c61911141601c56346c18609a437501837418520d7088361dd9dc03c88aa18701e0405b63c80600779ffb61c17721b5510457e54580
-private def zc20:=L 0x56d60146943e7051100a5414112348a0614b89ae5421c03b050c71f619580177b0150663272d40102471a600800185ee05024d1c2546895f44007040
-private def zc21:=L 0x56d60146943e7051100a5414112348a0614b89ae5421c03b050c71f619580177b0150663272d40102471a600800185ee05024d1c2545895f44007040
-private def zc22:=L 0x1eacaa8605ee96894c8b23ed460886f8b94249f07c50ca4dcd9403772cab6022664c37c705e6606800144765ee701202578181b4d067c6046572e940
-private def zc23:=L 0x289052f4715aaa246c1ceb9839aa606664b4c1831ebc89e67016b7d6f11c6738c302dd73ac1808cae8446010d3b7f65c214c7e5818805e4909e183
-private def zc24:=L 0x5fd7fc0615d3feb01841840b4060474fe95421c8368060c9d0ce0181d1bc740606f9ed501804010065ea2018242089550134afa4183
-private def zc25:=L 0x2fbb7fc6160858501847879ac86048214fd421c83680610c071f11808bb04b8606f9ed501804010065ea20182446a63f609a2cd0140
-private def zc26:=L 0x20fddaea1c3aefbc22871cc446c24aeac6022398f9c1c3335b53b028020fdd9269c2392b51dc0805003651f500602e9ddbf21c1
-private def zc27:=L 0x165a0bbd38159ada9e15c92dd50b6f70859682ef8a022ae07d650804c034bd77c060246e0c058066acaed47019ada99a1c1
-private def zc28:=L 0x231d7fd412518175046ee906180e03b8e508b400c216820b22d41540168200c0061dd88506f8308143
-private def zc29:=L 0x1008400
-private def zc30:=L 0x1000400
-private def zc31:=L 0x803600880810054091000801
-private def zc32:=L 0x803600840810054091000801
-private def zc33:=L 0x803600840810054081000801
-private def zc34:=L 0x8032b10880310150061004400
-private def zc35:=L 0x8032b10840310150071004400
-private def zc36:=L 0x8036008808100540a1000801
-private def zc37:=B2 30 0 zc3 zc0
-private def zc38:=B2 30 0 zc3 zc2
-private def zc39:=B7 1 zc13 zc29 zc18 zc20 zc19 zc15 zc17
-namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
+set_option maxHeartbeats 95000000
+set_option maxRecDepth 7600
+namespace ProximityPrize.SubmissionBinaryLower
+open W75
 open Lean (RArray)
+noncomputable section
+namespace uga.Frame
 open FQ RationalRows
-set_option maxRecDepth 25000
-set_option maxHeartbeats 240000000
 open ube.ubf
-
-private abbrev T0 (g:ℤ) (z:Site74) (d:Line53):=d.total g z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr
-end ProximityPrize.SubmissionBinaryLower.uga.Frame
-namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
-open Lean (RArray)
+private theorem _l0 {z:wb9} {r:R} {P:ℤ} (mR:ℕ) (d:Line53) (hc:Lift85.chk r mR d.n d.b d.v d.k d.r d.e d.w d.a d.c d.j d.p d.t d.g d.z d.l d.x d.s P 0 0 0 0 0 false false=true) (h:0<=d.total P z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):holds (coords z) r:=Lift85.lf0 hc h
+private theorem _lB {z:wb9} {r:R} {P:ℤ} (mR:ℕ) (d:Line53) (C E:ℤ) (hc:Lift85.chk r mR d.n d.b d.v d.k d.r d.e d.w d.a d.c d.j d.p d.t d.g d.z d.l d.x d.s P C E 0 0 0 true false=true) (h:0<=d.total P z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):holds (coords z) r:=Lift85.lfB hc h
+private theorem xx3 {z:wb9} {r:R} {P:ℤ} (mR:ℕ) (d:Line53) (C:ℤ) (hc:Lift85.chk r mR d.n d.b d.v d.k d.r d.e d.w d.a d.c d.j d.p d.t d.g d.z d.l d.x d.s P C 0 0 0 0 false true=true) (ha:z.x20=z.x8-z.x27) (h:0<=d.total P z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):holds (coords z) r:=Lift85.VLI hc ha h
+private theorem _lC {z:wb9} {r:R} {P:ℤ} (mR:ℕ) (d:Line53) (C:ℤ) (hc:Lift85.chk r mR d.n d.b d.v d.k d.r d.e d.w d.a d.c d.j d.p d.t d.g d.z d.l d.x d.s P C 0 0 0 0 false false=true) (h:0<=d.total P z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):holds (coords z) r:=Lift85.lfC hc h
+private theorem jHT {z:wb9} {r:R} {P:ℤ} (mR:ℕ) (d:Line53) (cz:ℤ) (hc:Lift85.chk r mR d.n d.b d.v d.k d.r d.e d.w d.a d.c d.j d.p d.t d.g d.z d.l d.x d.s P 0 0 0 0 cz false true=true) (ha:z.x20=z.x8-z.x27) (hz:2*z.dt+z.du=0) (h:0<=d.total P z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):holds (coords z) r:=Lift85.FP3 hc ha hz h
+private theorem qMO {z:wb9} {r:R} {P:ℤ} (mR:ℕ) (d:Line53) (hc:Lift85.chk r mR d.n d.b d.v d.k d.r d.e d.w d.a d.c d.j d.p d.t d.g d.z d.l d.x d.s P 0 0 0 0 0 false true=true) (ha:z.x20=z.x8-z.x27) (h:0<=d.total P z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):holds (coords z) r:=Lift85.FMm hc ha h
+private abbrev T0 (g:ℤ) (z:wb9) (d:Line53):=d.total g z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr
+private abbrev _A6 (m:Mode53) (P:ℤ) (z:wb9):=∀ (d:Line53),ub6 m P d->0<=T0 P z d
+private abbrev _AV (m:FifthJet.Trial) (P:ℤ) (z:wb9):=∀ (d:Line53) (C:ℤ),udV m P d C->0<=T0 P z d+C*z.mix
+private theorem _d3 {A B C D:Prop} (h:D) (a:A:=by decide) (b:B:=by decide) (c:C:=by decide):A/\B/\C/\D:=⟨a,b,c,h⟩
+private theorem _d5 {A B C D E F:Prop} (h:F) (a:A:=by decide) (b:B:=by decide) (c:C:=by decide) (d:D:=by decide) (e:E:=by decide):A/\B/\C/\D/\E/\F:=⟨a,b,c,d,e,h⟩
+theorem uCKY (z:wb9) (pay:_A6 .a 128 z):F620 z:=le_refl (0:ℚ)
+theorem uCKZ (z:wb9) (pay:∀ (d:Line53) (C E:ℤ),ule .e .psi 32 d C E->0<=d.total 32 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):F621 z:=
+ let d:Line53:=⟨79093719,70559115,-82484051,20125319,46883760,-67005235,-13888995,0,3981901,100000000,1563155,-16493538,-26893871,0,2810331,0,557214⟩
+ _lB 1 d 1262421 770099 (by decide +kernel) (pay d 1262421 770099 (_d3 uDFR))
+theorem uAfs (z:wb9) (pay:_A6 .even 2048 z):F622 z:=
+ let d:Line53:=⟨100000000,743197,-100000000,25758401,43523760,-68538964,-41722583,1533115,14425452,-100000000,2094201,-342983,743197,0,0,0,0⟩
+ _l0 1 d (by decide +kernel) (pay d (_d5 uDE6))
+theorem FHn (z:wb9) (pay:∀ (d:Line53) (C:ℤ),udV .aux 16 d C->0<=d.total 16 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix) (ha:z.x20=z.x8-z.x27):FxV z:=
+ let d:Line53:=⟨100000000,89540093,-100000000,37788357,31890703,-24793410,-12393616,181974,8597890,0,0,100000000,-28913616,6437242,2798128,1235230,239183⟩
+ xx3 1 d 798146 (by decide +kernel) ha (pay d 798146 (_d3 uBDN))
+theorem uAw4 (z:wb9) (pay:_AV .aux 16 z):F624 z:=le_refl (0:ℚ)
+theorem uAw5 (z:wb9) (pay:_A6 .a 64 z):F625 z:=
+ let d:Line53:=⟨43193467,94397333,-142556882,35639446,35639596,-71278441,-7553772,14147025,20905573,127658064,0,5000000000,-33966754,10034671,2220044,0,1672442⟩
+ _l0 1 d (by decide +kernel) (pay d (_d3 uBYa))
+theorem uAw6 (z:wb9) (pay:_AV .aux 16 z):F626 z:=le_refl (0:ℚ)
+theorem uCKb (z:wb9) (pay:∀ (d:Line53) (C E:ℤ),ule .d .skip 32 d C E->0<=d.total 32 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):F627 z:=le_refl (0:ℚ)
+theorem uCKc (z:wb9) (pay:_A6 .a 2048 z):F628 z:=le_refl (0:ℚ)
+theorem uAft (z:wb9) (pay:_A6 .p 32 z):F629 z:=
+ let d:Line53:=⟨100000360,350,-93793538,40168130,37411939,-18425859,-25410020,0,2699190,50,0,150000500,-18088661,0,1234611,165093,2142625⟩
+ _l0 1 d (by decide +kernel) (pay d (_d3 uDd6))
+theorem uAw7 (z:wb9) (pay:_AV .skip 16 z):F630 z:=
+ let d:Line53:=⟨100000000,100000000,-87284435,20540448,51583919,-34908307,-22473345,0,6852195,0,1312203,13937816,-21078494,0,1766442,0,1578877⟩
+ _lC 1 d 0 (by decide +kernel) (pay d 0 (_d3 uDDv))
+theorem uAfu (z:wb9) (pay:_A6 .a 32 z):jUT z:=
+ let d:Line53:=⟨100000360,350,-93793538,42022439,35557630,-77579469,-9697440,0,20177992,50917874,0,150000500,-33915932,9697440,2424360,0,1616240⟩
+ _l0 1 d (by decide +kernel) (pay d (_d3 uDdz))
+theorem uAw8 (z:wb9) (pay:_A6 .a 32 z):F632 z:=le_refl (0:ℚ)
+theorem uAfv (z:wb9) (pay:_A6 .p 64 z):F633 z:=le_refl (0:ℚ)
+theorem uAw9 (z:wb9) (pay:_AV .aux 256 z):F634 z:=le_refl (0:ℚ)
+theorem uCKd (z:wb9) (pay:∀ (d:Line53) (C E:ℤ),uiA .psi 16 d C E->0<=d.total 16 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.x23) (ha:z.x20=z.x8-z.x27) (hz:2*z.dt+z.du=0):F635 z:=le_refl (0:ℚ)
+theorem uAxA (z:wb9) (pay:_A6 .p 16 z):F636 z:=le_refl (0:ℚ)
+theorem uAxB (z:wb9) (pay:_A6 .p 128 z):F637 z:=
+ let d:Line53:=⟨100000000,91261270,-93218092,13954377,59987183,-73888950,-15004896,0,4964278,100000000,2278173,8988877,-29991160,9807940,1870579,1171851,3218159⟩
+ _l0 1 d (by decide +kernel) (pay d (_d3 uDC0))
+theorem uAxC (z:wb9) (pay:_A6 .even 256 z):F638 z:=
+ let d:Line53:=⟨100000000,100000000,-100000000,31855513,43604762,-72128992,-45081341,0,14731237,70589392,1372005,100000000,63021,0,0,0,0⟩
+ _l0 1 d (by decide +kernel) (pay d (_d5 uDDq))
+theorem uAxD (z:wb9) (pay:_AV .psi 16 z):F639 z:=le_refl (0:ℚ)
+theorem VIq (z:wb9) (pay:_AV .psi 32 z):FJd z:=
+ let d:Line53:=⟨100000000,36321,-100000000,39222822,43421807,-24249544,-24515989,0,1206950,0,0,100000000,-21407886,0,2558809,0,1277727⟩
+ _lC 1 d 0 (by decide +kernel) (pay d 0 (_d3 uDE8))
+theorem uAfw (z:wb9) (pay:_AV .skip 64 z):F641 z:=
+ let d:Line53:=⟨93987912,78175786,-94690744,16082723,60680476,-76712616,-23465828,0,8435891,100000000,1849385,2661879,-22980224,0,138843,2180100,1790242⟩
+ _lC 1 d 0 (by decide +kernel) (pay d 0 (_d3 uDFe))
+theorem uCKe (z:wb9) (pay:∀ (d:Line53) (C E:ℤ),ule .e .psi 32 d C E->0<=d.total 32 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):F642 z:=
+ let d:Line53:=⟨90550324,86052022,-100000000,22684834,58584155,-81265156,-14479619,0,1244466,0,1885231,-22048435,-32114002,0,3333730,0,948110⟩
+ _lB 1 d 1195931 771938 (by decide +kernel) (pay d 1195931 771938 (_d3 uDFS))
+theorem uAxE (z:wb9) (pay:_AV .skip 16 z):F643 z:=le_refl (0:ℚ)
+theorem uCKf (z:wb9) (pay:∀ (d:Line53) (C E:ℤ),ule .e .psi 64 d C E->0<=d.total 64 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):F644 z:=
+ let d:Line53:=⟨89402542,82503627,-96244615,18321558,59875131,-78192737,-14691559,0,3599065,100000000,1820479,-18226627,-32433274,0,2972448,0,1853250⟩
+ _lB 1 d 0 974948 (by decide +kernel) (pay d 0 974948 (_d3 uDCl))
+theorem uCKg (z:wb9) (pay:∀ (d:Line53) (C E:ℤ),ule .d .skip 32 d C E->0<=d.total 32 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):F645 z:=le_refl (0:ℚ)
+theorem uCKh (z:wb9) (pay:_A6 .p 64 z):F646 z:=le_refl (0:ℚ)
+theorem uCKi (z:wb9) (pay:_A6 .a 64 z):F647 z:=
+ let d:Line53:=⟨100000000,100000000,-100000000,44093359,38759206,-58519236,-14451793,8586676,16119957,100000000,0,-16964145,-32788107,9300712,2206456,1282871,1445515⟩
+ _l0 1 d (by decide +kernel) (pay d (_d3 uDFk))
+theorem uCKj (z:wb9) (pay:∀ (d:Line53) (C E:ℤ),ule .e .psi 64 d C E->0<=d.total 64 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):F648 z:=le_refl (0:ℚ)
+theorem uAxF (z:wb9) (pay:_A6 .p 16 z):F649 z:=le_refl (0:ℚ)
+theorem uAfx (z:wb9) (pay:_AV .skip 512 z):F650 z:=
+ let d:Line53:=⟨98390600,9398961,-100000000,-2466063,78692710,-76189888,-12872973,0,100000000,-100000000,3329032,5048770,-34585941,100000000,1850411,1931526,2413395⟩
+ _lC 1 d 0 (by decide +kernel) (pay d 0 (_d3 uDEI))
+theorem uCKk (z:wb9) (pay:∀ (d:Line53) (C E:ℤ),ule .e .psi 64 d C E->0<=d.total 64 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):F651 z:=
+ let d:Line53:=⟨97085010,85971782,-100000000,20074279,61200040,-81271575,-14462094,0,2076701,0,1887288,-18174797,-33085541,0,3090529,0,798099⟩
+ _lB 1 d 1610211 975989 (by decide +kernel) (pay d 1610211 975989 (_d3 uDCh))
+theorem uCKl (z:wb9) (pay:_AV .psi 128 z):F652 z:=
+ let d:Line53:=⟨100000000,100000000,-99061122,20887467,59545996,-80432067,-15794174,0,2403230,99059726,1469008,100000000,-31988729,681,3102974,0,1648761⟩
+ _lC 1 d 790712 (by decide +kernel) (pay d 790712 (_d3 uDD7))
+theorem uAxG (z:wb9) (pay:_A6 .a 1024 z):F653 z:=
+ let d:Line53:=⟨100000000,100000000,-100000000,30045186,51701168,-81718148,0,0,28501581,-100000000,1238667,100000000,-48052305,100000000,2814207,702877,2331188⟩
+ _l0 1 d (by decide +kernel) (pay d (_d3 uDEf))
+theorem uCKm (z:wb9) (pay:∀ (d:Line53) (C E:ℤ),ule .d .psi 128 d C E->0<=d.total 128 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):F654 z:=
+ let d:Line53:=⟨96237471,85213773,-100000000,21492168,59726171,-81216258,-12306544,0,1510279,0,1901389,-14938683,-35927066,8226371,3428152,13267,757757⟩
+ _lB 1 d 2562020 726 (by decide +kernel) (pay d 2562020 726 (_d3 uDD5))
+theorem uAxH (z:wb9) (pay:_AV .psi 2048 z):F655 z:=le_refl (0:ℚ)
+theorem uAfy (z:wb9) (pay:_A6 .p 512 z):F656 z:=
+ let d:Line53:=⟨92823160,67259726,-100000000,17036912,62904547,-79907763,-17983629,0,46291751,-390,2238274,3355646,-30356472,100000000,1260321,2428531,3020803⟩
+ _l0 1 d (by decide +kernel) (pay d (_d3 uDEq))
+theorem uAxI (z:wb9) (pay:_AV .aux 512 z):F657 z:=le_refl (0:ℚ)
+theorem uAfz (z:wb9) (pay:_A6 .p 256 z):F658 z:=le_refl (0:ℚ)
+theorem jxF (z:wb9) (pay:_A6 .even 64 z):jlJ z:=
+ let d:Line53:=⟨100000000,33153205,-100000000,49894753,34376927,-42702829,-48483785,-791955,12705279,93821304,0,100000000,18776,0,0,0,0⟩
+ _l0 1 d (by decide +kernel) (pay d (_d5 uBCy))
+theorem uCKn (z:wb9) (pay:∀ (d:Line53),ub6 .even 64 d->0<=d.total 64 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr) (ha:z.x20=z.x8-z.x27) (hz:2*z.dt+z.du=0):F660 z:=
+ let d:Line53:=⟨100000000,33153205,-100000000,49894753,34376927,-42702829,-48483785,-791955,12705279,93821304,0,100000000,18776,0,0,0,0⟩
+ jHT 1 d 1583910 (by decide +kernel) ha hz (pay d (_d5 uBCy))
+theorem uAxK (z:wb9) (pay:_AV .psi 1024 z):F661 z:=le_refl (0:ℚ)
+theorem uAf0 (z:wb9) (pay:_A6 .a 1024 z):F662 z:=le_refl (0:ℚ)
+theorem uCKo (z:wb9) (pay:∀ (d:Line53) (C E:ℤ),ule .d .psi 128 d C E->0<=d.total 128 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):F663 z:=
+ let d:Line53:=⟨99599660,84814770,-100000000,24014053,57181462,-81184793,-13183858,0,2184775,99989279,1909150,-13462547,-35374244,9264939,3478973,1212551,209192⟩
+ _lB 1 d 2668388 12064 (by decide +kernel) (pay d 2668388 12064 (_d3 uDD6))
+theorem uAxL (z:wb9) (pay:_AV .aux 256 z):F664 z:=le_refl (0:ℚ)
+theorem uCKp (z:wb9) (pay:∀ (d:Line53) (C E:ℤ),ule .e .psi 128 d C E->0<=d.total 128 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):F665 z:=
+ let d:Line53:=⟨95622417,84315658,-100000000,19416398,61747117,-81154035,-13874250,0,2990407,99990520,1918632,-10173546,-34729399,0,3429239,0,482133⟩
+ _lB 1 d 2022163 1145732 (by decide +kernel) (pay d 2022163 1145732 (_d3 uDEH))
+theorem uAxM (z:wb9) (pay:_AV .aux 256 z):F666 z:=le_refl (0:ℚ)
+theorem uCKq (z:wb9) (pay:∀ (d:Line53) (C E:ℤ),ule .z .psi 32 d C E->0<=d.total 32 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):F667 z:=le_refl (0:ℚ)
+theorem uCKr (z:wb9) (pay:∀ (d:Line53) (C E:ℤ),ule .z .psi 128 d C E->0<=d.total 128 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):F668 z:=le_refl (0:ℚ)
+theorem uCKs (z:wb9) (pay:∀ (d:Line53) (C E:ℤ),ule .z .skip 32 d C E->0<=d.total 32 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):F669 z:=le_refl (0:ℚ)
+theorem uCKt (z:wb9) (pay:∀ (d:Line53) (C E:ℤ),ule .d .psi 32 d C E->0<=d.total 32 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):F670 z:=le_refl (0:ℚ)
+theorem uCKu (z:wb9) (pay:∀ (d:Line53),ub6 .even 32 d->0<=d.total 32 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr) (ha:z.x20=z.x8-z.x27):F671 z:=
+ let d:Line53:=⟨100000000,27366316,-100000000,50924470,33427182,100000000,-49053344,1965190,13766129,-17981386,0,100000000,22185,0,0,0,0⟩
+ qMO 1 d (by decide +kernel) ha (pay d (_d5 uBDV))
+theorem FP5 (z:wb9) (pay:_A6 .even 32 z):jLz z:=
+ let d:Line53:=⟨100000000,27366316,-100000000,50924470,33427182,100000000,-49053344,1965190,13766129,-17981386,0,100000000,22185,0,0,0,0⟩
+ _l0 1 d (by decide +kernel) (pay d (_d5 uBDV))
+theorem uCKw (z:wb9) (pay:∀ (d:Line53) (C E:ℤ),ule .e .psi 128 d C E->0<=d.total 128 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):F673 z:=le_refl (0:ℚ)
+theorem uAxN (z:wb9) (pay:_AV .skip 128 z):F674 z:=
+ let d:Line53:=⟨100000000,91444028,-100000000,13366494,68498256,-81813063,-23003476,0,7626990,-9899733,2272375,3384029,-26084948,47799,125312,3186157,1806424⟩
+ _lC 1 d 0 (by decide +kernel) (pay d 0 (_d3 uDC4))
+end uga.Frame
+section
+namespace ube.ubf
+theorem qdf:JRulesB72 .e .psi 256 ⟨85117823,85117823,-59301857,12294964,47013985,-59308808,-9652372,0,3918039,103986151,1409826,18680775,-26045660,383068,2475771,0,1322147⟩ 160231 820493:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT yW yJ h lev hb0 hz cost mix jet _ _ _
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,l,um,n,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=le_max_right (T-2) 0
+  have B:=h.q.hc
+  have C:=h.q.hv.1
+  have E:=h.q.hi
+  have F:=h.q.hL
+  have G:=h.q.he.1
+  have J:=h.limit
+  have K:=h.cz
+  have M:=h.q.hr
+  have Q:=h.q.he.2
+  have m:=h.pay.pos
+  have x:=h.pay.pole.1
+  have YA:=h.q.hv.2
+  have YF:=h.so
+  have YG:=h.b0
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ez,j,R,kz,YE,az,ar⟩:=h.noG hz
+  simp only[Zero,ubq,psiSpec] at mix
+  change Zero45 _ _ _ _ _ at cost
+  simp only[Zero,urn,eSpec] at jet
+  obtain ⟨D,I,YL,g⟩|⟨D,I⟩|⟨D,I⟩|⟨D,I⟩|⟨D,I⟩:=cost
+  ·have f:0<=yJ:=by clear*-jet D h;have:=h.cz;omega
+   obtain ⟨YD,O,d,YB⟩|⟨YD,O,d,YB,YK⟩:=uqn (mix) D (by decide)
+   ·obtain V|V:=ubS h.q.hp (by decide) (11)
+    ·obtain N|N:=ubS h.q.hp (by decide) (0)
+     ·obtain P|P:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0)
+      ·obtain ⟨S,s⟩|⟨S,s⟩|⟨S,s,YC,YJ⟩|⟨S,s,YC,YJ⟩|⟨S,s,YC,YJ⟩|⟨S,s,YC,YJ⟩|⟨S,s,YC,YJ⟩:=h.ucJ
+       ·exact Zne 27 YE D j R re YB K f m g B I C S A E
+       ·exact Zrs 1 YE D R j re YB K f m g B I n l A E
+       ·exact Zab 21 Q YC N D s
+       ·exact Zab 21 Q YC N D s
+       ·exact Zab 21 Q YC N D s
+       ·exact Zab 21 Q YC N D s
+       ·exact Zab 21 Q YC N D s
+      ·exact ZkR 1 J P ya D j R re YB K f m g B I C x A E
+     ·obtain P|P:=ubS (show (a-a%2)%2=0 by omega) (by decide) (1)
+      ·exact Zne 23 j D YF ez N YB K g f m I B YG n x A E
+      ·exact Zne 23 j D YF ez N YB K g f m I B YG n x A E
+    ·obtain N|N:=ubS (show (a-a%2)%2=0 by omega) (by decide) (16)
+     ·exact ZqQ 19 uv D n h.pay.floor YF ez V az N ay YB K g f I B E YG A
+     ·exact ZqQ 18 uv D h.pay.floor YF n YB K g f N ya I B ez V Q E YG A
+   ·obtain V|V:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0)
+    ·exact Zrs 0 YE D R j ue YK YB f m g B I l E x A
+    ·exact ZkR 2 J V ya D R j ue YK YB f m g B I l E x A
+  ·have f:-512<=yJ:=by clear*-jet D h;have:=h.cz;omega
+   obtain ⟨YD,O⟩|⟨YD,O,d⟩:=uhz (mix) D (by decide)
+   ·obtain V|⟨V,YI⟩|V:=h.noGPay
+    ·exact Zae 9 G D V az YF hz.hw YG YA C
+    ·exact ZqQ 23 O K YI h.pay.floor I f F j D R M B yn ya ez A G C
+    ·obtain ⟨N,W⟩|⟨N,W⟩|⟨N,W,o,U⟩|⟨N,W,o,U⟩|⟨N,W,o,U⟩|⟨N,W,o,U⟩|⟨N,W,o,U⟩:=h.ucJ
+     ·exact ZqQ 22 O W V K f I F D R j av B yn ya YA A G C
+     ·exact ZpO 21 D V W O K f I B F J j ez E Q n A l
+     ·exact ZdD 15 N n O K f U I B F J D R G E M A C
+     ·obtain P|P|P|⟨P,YH⟩|P|P|P:=h.zero67
+      ·exact yk 8 N P
+      ·exact gk 0 W P
+      ·exact ZdD 14 N n O K f P I B F J D R E M A G C
+      ·exact ZdD 1 O K f YH I B F D R ue n l J E C M A
+      ·exact ZkR 0 N U n P D R O K f yn ya I B F E C M A
+      ·exact ZdD 10 N n P D R G O K f I B F J E C M A
+      ·exact ZdD 11 N n P O K f I B F J D R G E C M A
+     ·obtain P|P|P|⟨P,YH⟩|P|P|P:=h.zero67
+      ·exact yk 8 N P
+      ·exact gk 0 W P
+      ·exact ZdD 18 N U P n O K f I B F D R E M G A C
+      ·exact ZdD 9 U P O K f I B F D R ue E C n l M A
+      ·exact ZqQ 27 N o n P D R O K f I B F E yn ya G A C
+      ·exact ZdD 19 N U P n O K f D R G I B F E C M A
+      ·exact ZdD 20 N U P n O K f I F B D R G E M A C
+     ·obtain P|P|P|⟨P,YH⟩|P|P|P:=h.zero67
+      ·exact yk 8 N P
+      ·exact gk 0 W P
+      ·exact ZdD 14 N n O K f P I B F J D R E M A G C
+      ·exact ZdD 1 O K f YH I B F D R ue n l J E C M A
+      ·exact ZdD 17 N U P n O K f I B F D R G E C M A
+      ·exact ZdD 10 N n P D R G O K f I B F J E C M A
+      ·exact ZdD 11 N n P O K f I B F J D R G E C M A
+     ·obtain P|⟨P,YH⟩:=h.neg hz
+      ·obtain S|S|S|⟨S,s⟩|S|S|S:=h.zero67
+       ·exact yk 8 N S
+       ·exact gk 0 W S
+       ·exact ZdD 14 N n O K f S I B F J D R E M A G C
+       ·exact ZdD 13 N n O K f s I B F D R P J E C M A
+       ·exact ZdD 21 N U S n O K f I F B D R G E M A C
+       ·exact ZdD 10 N n S D R G O K f I B F J E C M A
+       ·exact ZdD 11 N n S O K f I B F J D R G E C M A
+      ·obtain S|S|S|⟨S,s⟩|S|S|S:=h.zero67
+       ·exact yk 8 N S
+       ·exact gk 0 W S
+       ·exact ZdD 3 O K f S I B F J j G D n A M P E l
+       ·exact ZdD 2 O K f s I B F J j ue D M n A E P l
+       ·exact ZqQ 24 O K f S I B F j G D M n yn ya A E l P
+       ·exact ZpO 24 S O K f I B F J j ue D M n A E l P
+       ·exact ZpO 25 S O K f I B F J j ue D M n A E l P
+   ·obtain V|⟨V,YI⟩|V:=h.noGPay
+    ·exact Zae 9 G D V az YF hz.hw YG YA C
+    ·exact ZqQ 25 d YI h.pay.floor O I f F j D R M B yn ya ez A G C
+    ·obtain ⟨N,W⟩|⟨N,W⟩|⟨N,W,o,U⟩|⟨N,W,o,U⟩|⟨N,W,o,U⟩|⟨N,W,o,U⟩|⟨N,W,o,U⟩:=h.ucJ
+     ·exact ZqQ 26 d W V O f I F D R j av B yn ya YA A G C
+     ·exact ZpO 22 D V W d O f I B F J j ez E Q n A l
+     ·exact ZdD 16 N n d O f U I B F J D R G E M A C
+     ·exact ZdD 4 d O f U I B F D R J j Q E C n A l
+     ·exact ZqQ 20 yn ya U D o R ue j d O f I B F n l C A
+     ·exact ZdD 5 V U D d O f I F B J j ez Q E n A l
+     ·exact ZdD 7 V U D d O f I B F J j ez A Q E n l
+  ·have f:-1024<=yJ:=by clear*-jet D h;have:=h.cz;omega
+   obtain ⟨YD,O⟩:=ugc (mix) D (by decide)
+   obtain V|⟨V,YI⟩|V:=h.noGPay
+   ·exact Zae 14 G D V az YF hz.hw YG YA C
+   ·exact ZpO 27 O K YI h.pay.floor I f F B av j D R M ez A G C
+   ·obtain ⟨N,W⟩|⟨N,W⟩|⟨N,W,o,U⟩|⟨N,W,o,U⟩|⟨N,W,o,U⟩|⟨N,W,o,U⟩|⟨N,W,o,U⟩:=h.ucJ
+    ·exact ZpO 26 O W V K f I F av j B D R M YA A G C
+    ·exact ZpO 23 D V W O K f I B F J j ez E Q n A l
+    ·exact ZdD 12 N n O K f U I B F J D R G E M A C
+    ·exact ZdD 0 O K f U I B F D R J j Q E C n A l
+    ·exact ZqQ 21 yn ya U D o R ue j O K f I B F n l C A
+    ·exact ZdD 6 V U D O K f I F B J j ez Q E n A l
+    ·exact ZdD 8 V U D O K f I B F J j ez A Q E n l
+  ·have f:-1024<=yJ:=by clear*-jet D h;have:=h.cz;omega
+   obtain ⟨YD,O⟩:=ugT (mix) D (by decide)
+   exact Zrs 2 O K rb f I B F n D R j um A ez G C
+  ·have f:-1024<=yJ:=by clear*-jet D h;have:=h.cz;omega
+   obtain ⟨YD,O,d⟩|⟨YD,O,d⟩|⟨YD,O⟩:=uqo (mix) D (by decide)
+   ·exact Zne 25 YF uk n I D YE d K f F m B YG A ez Q E
+   ·exact Zne 26 YF uk n I D YE d O f F m B YG A ez Q E
+   ·obtain V|V:=ubS h.q.hp (by decide) (63)
+    ·exact Zai 9 C YD YE ez V
+    ·exact Zne 24 YF uk n O I YE kz ez V K f m B F YG A E
+ ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 s x hw hf hp cost mix jet
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,o,uv,m,uk,ur,ue,g,l,ay,j,rb⟩:=h.basics
+  have A:=le_max_right (T-2) 0
+  have C:=h.pay.pos
+  have D:=h.q.hi
+  have E:=h.q.hL
+  have I:=h.pay.pole.1
+  have J:=h.q.he.1
+  have M:=h.cz
+  have N:=h.q.hv.1
+  have Q:=h.b0
+  have V:=h.q.he.2
+  have W:=h.so
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,her,lf⟩:=h.outside s hw hf
+  obtain ⟨cost,more⟩:=cost
+  simp only[ubq,psiSpec] at mix
+  have S:-1024<=yJ:=by norm_num[urn,eSpec] at jet;exact jet
+  obtain ⟨B,F⟩|⟨B,F⟩|⟨B,F,f⟩|⟨B,F,f⟩|⟨B,F⟩:=cost
+  obtain ⟨R,O⟩|⟨R,O,P⟩:=ulh (ucN mix hp) B (by decide);obtain K|K:=hf;obtain n|n:=ubV hb0 (by decide) (-49);exact ZsO 13 h.pay.floor O lf F n j K m M S E uk h.q.hK I x V D A;exact ZsO 15 O M h.pay.floor F n S m E j uk un x V K D I A s;exact Zrt 2 B O F W K M S C E j Q m g l N I s A J D;obtain K|K:=hf;exact Zro 2 um R F W o P M S E C j Q x J A K D s;exact Zrt 1 B F W K P M S C E j Q m g l N I s A J D
+  obtain ⟨R,O,P⟩:=uet (ucN mix hp) B (by decide);obtain K|K:=hf;exact Zro 1 um B W o P M F S E C j Q x J A K D s;obtain n|n:=h.far1 s more B;obtain YA|YA:=ubS h.q.hp (by decide) (140);exact Zsr 23 m o P M F S E C j W B K YA V A Q N g l s;obtain U|⟨U,d⟩|⟨U,d⟩|⟨U,d⟩:=h.bucket s;exact ZsO 19 m B K W o P M F S E C h.q.hc Q A x YA U J D;exact Zsr 12 m B o W K P M S C F E d N Q g l U A J D;exact Zsr 14 m B o W K P M S C F E j N Q g l U A J D;exact Zsr 13 m B o W K P M S C F E d N Q g l U A J D
+  exact Zsr 15 m B o W K P M S C F E j N Q g l n A J D;obtain ⟨R,O,P⟩|⟨R,O⟩:=umh (ucN mix hp) B (by decide);exact Zro 3 um ef f B o P M S C j O Q x J gr s A D;exact Zix 2 O M S h.pay.floor m f E j R gr hw her x h.q.hv.2 o I A D
+  obtain ⟨R,O⟩:=uqh (ucN mix hp) B (by decide);exact Zix 1 O M S h.pay.floor m f E j B gr hw her x V o I A D
+  obtain ⟨R,O⟩:=uqi (ucN mix hp) B (by decide);exact Zix 0 O M S h.pay.floor m F E j B gr hw her x V o I A D
+ ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev j V hk hs hv hL hX cost mix jet logs
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,l,f,s,m,uk,x,ue,n,o,ay,d,rb⟩:=h.basics
+  have A:=le_max_right (T-2) 0
+  have B:=h.pay.pos
+  have C:=h.q.he.1
+  have E:=h.q.hi
+  have F:=h.pay.pole.1
+  have K:=h.q.hc
+  have N:=h.cz
+  have P:=h.so
+  have Q:=h.b0
+  have W:=h.q.hv.1
+  have g:=h.q.hr
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v<=r:=by have:=h.q.hv;have:=g;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+  obtain ⟨R,nu2,lmu2,xmu2,nuq2,rest2,eqn2⟩:=mix
+  obtain ⟨U67,nu,lmu,xmu,nuq,um67,ur67⟩:=uq7 nu lmu xmu nuq nu2 lmu2 xmu2 nuq2
+  obtain ⟨D,nu3,lmu3,xmu3,nuq3,rest3,eqn3⟩:=jet
+  obtain J|J:=h.step j
+  specialize eqn J;simp only[Mode53.spec,ubL,ubM] at eqn;specialize eqn2 J;simp only[ubq,psiSpec] at eqn2;specialize eqn3 J;simp only[urn,eSpec] at eqn3
+  obtain ⟨U75,nu,lmu,xmu,nuq,lo,ud⟩:=uq7 nu lmu xmu nuq nu3 lmu3 xmu3 nuq3;obtain ⟨⟨wx0,wx1⟩,⟨wx2,wx3⟩,O⟩|⟨⟨wx0,wx1,wx2,wx3⟩,⟨wx4,wx5,wx6,wx7⟩,O⟩|⟨⟨wx0,wx1,wx2,wx3⟩,⟨wx4,wx5,wx6,wx7⟩,O⟩|⟨⟨wx0,wx1,wx2⟩,⟨wx3,wx4,wx5⟩,O⟩:=wfv eqn (lo.trans um67) eqn2 (lo.trans ur67) eqn3 ud (by decide);obtain I|I:=nu;obtain S|S:=ubS h.q.hp (by decide) (134);exact Zqz 21 m I f P hs S wx3 N O B wx1 hL K Q E wx0 A W n o j;exact Zrt 13 wx0 I m f wx3 N P hs wx1 O B hL K Q A V J S C E
+  exact ZsO 24 s f wx3 N P hs wx1 O B hL K Q V C I wx0 A E j;obtain I|I:=nu;exact Zqz 23 I P hs wx7 N O B wx3 K wx1 Q wx0 m n o W F j A C E;exact ZsO 25 s f wx7 N P hs wx3 O B wx1 K Q V C I wx0 A E j;obtain I|I:=nu;exact Zqz 24 I P hs wx7 N O B wx3 K wx1 Q wx0 m n o W F j A C E;exact ZsO 26 s f wx7 N P hs wx3 O B wx1 K Q V C I wx0 A E j;obtain I|I:=nu;exact Zrt 4 wx5 N wx2 O B lmu I K m x P hs rv Q J g F A C E;obtain S|⟨S,YA⟩:=uca nuq;exact ZsO 27 s f wx5 N P hs wx2 O B wx0 K Q V C I S A J E
+  exact Zro 0 wx5 N h.q.hs hs wx2 O B wx0 K V ue x g F A J E
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y
+  have y2:=rest2 (by omega);simp only[ubq,psiSpec] at y2
+  have y71:-768+3*U67<=yT:=Zaf 7 y um67
+  have w71:-512+2*U67<=yW:=Zaf 9 y2 ur67
+  have O:=rest3 (by omega);norm_num[urn,eSpec] at O;obtain U|U:=nu;exact Zqz 22 U P hs w71 y71 lmu hL N O B d Q m n o W F J A C E;obtain I|⟨I,YB⟩:=uca nuq;exact Zix 3 l f w71 N P hs y71 O B lmu d U I J Q V C A E;exact ZsO 14 w71 N h.q.hs hs y71 O B I d V rv U J x g F A E
+ ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 high cost restY mainY jr jm logs ex
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,o,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=le_max_right (T-2) 0
+  have B:=high.eq
+  have C:=h.q.he.1
+  have E:=h.q.hv.1
+  have F:=h.q.hc
+  have J:=h.q.hi
+  have K:=h.pay.pos
+  have M:=h.q.hL
+  have N:=h.cz
+  have Q:=high.w2
+  have j:=h.b0
+  have n:=h.so
+  have YH:=h.q.hv.2
+  have YI:=h.q.he.2
+  have YJ:=h.q.ha
+  have YR:=high.w5
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have hg:=high.hi
+  have l:=high.src
+  have hw:r+1<=w:=high.hw
+  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  obtain I|⟨I,YA⟩|⟨I,YA⟩|⟨I,YA⟩:=h.bucket hg
+  ·specialize one I
+   simp only[Main,Mode53.spec,ubL,ubM] at one
+   have extra:=mainY I
+   simp only[Main,ubq,psiSpec] at extra
+   specialize jm I
+   simp only[Main,urn,eSpec] at jm
+   obtain ⟨D,P,U,YE⟩|⟨D,P,U⟩|⟨D,P,U⟩|⟨D,P⟩|⟨D,P,U,YE⟩|⟨D,P,U⟩|⟨D,P,U,_⟩|⟨D,P⟩:=one
+   ·have W:-1024<=yJ:=by clear*-jm D;omega
+    obtain ⟨g,V,m,YC⟩:=wcn (extra) D (by decide)
+    exact Zaa 9 E YJ D B n YH hw j hg
+   ·have W:0<=yJ:=by clear*-jm D;omega
+    obtain ⟨g,V,m⟩:=wco (extra) D (by decide)
+    exact Zaa 16 E YJ D B n YH hw j hg
+   ·have W:-512<=yJ:=by clear*-jm D;omega
+    obtain ⟨g,V,m⟩:=uqj (extra) D (by decide)
+    exact Zsr 10 B l n D hw m N U W K P F h.pay.pole.1 av A j yn ya hg E
+   ·have W:-512<=yJ:=by clear*-jm D;omega
+    obtain ⟨g,V⟩:=uqk (extra) D (by decide)
+    obtain S|S:=ubS h.q.hp (by decide) (115)
+    ·obtain O|O:=step53 e (0)
+     ·exact Zam 15 E D n l j B YJ hg S O
+     ·obtain R|R:=ubS h.q.hp (by decide) (114)
+      ·exact Zah 15 YI D n j B R YH YJ E hg
+      ·obtain YB|⟨YB,YL,YN,YK,YW,YV⟩:=h.vCases
+       ·exact ZsO 20 av D B n o V N P W M K F j A I R YB J O
+       ·exact Zai 23 YI D YK B S YL hg
+    ·obtain O|O:=ubS (show (a-a%2)%2=0 by omega) (by decide) (1)
+     ·exact ZsO 21 av D B n o V N P W M K F j A l I S C J
+     ·exact Zrt 6 um D o n B V N W K P F M E j O ya hg A C J
+   ·have W:-1024<=yJ:=by clear*-jm D;omega
+    obtain ⟨g,V,m,YC⟩:=uql (extra) D (by decide)
+    obtain S|S:=ubS h.q.hp (by decide) (102)
+    ·obtain O|O:=step53 i (0)
+     ·exact Zsr 18 av D o la B S YC N W K YE F P A E j yn ya O hg
+     ·exact Zsr 16 av D o n B YC N W K YE F P j yn ya hg A l E O
+    ·obtain O|O:=ubS (show (a-a%2)%2=0 by omega) (by decide) (1)
+     ·obtain R|R:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0)
+      ·obtain YB|YB:=ubS h.q.hp (by decide) (103)
+       ·exact Zsr 26 av o YC N W K YE F D P B R ay A l S C I J
+       ·exact Zsr 25 av o YC N W h.pay.floor YE F P D A B R ay l YB C J I
+      ·exact Zsr 17 av D o n B YC N W K YE F P E j R ya hg A C J
+     ·exact Zrt 7 um D o n B YC N W K YE F P E j O ya hg A C J
+   ·have W:0<=yJ:=by clear*-jm D;omega
+    obtain ⟨g,V,m⟩:=uqm (extra) D (by decide)
+    obtain S|S:=ubS h.q.hp (by decide) (89)
+    ·obtain O|O:=step53 i (0)
+     ·exact Zar 7 YI D la B S YJ j E hg O
+     ·exact Zsr 19 av D o n B m N W K U F M j yn ya hg A l E O
+    ·obtain ⟨O,f⟩|O|⟨O,f,YD,x⟩|⟨O,f,YD,x⟩:=h.ueM high
+     ·exact ZsO 7 D n av B m N l W K I U F M j S O A J C
+     ·obtain R|R:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0)
+      ·exact ZsO 23 av o m N W K U F M D B O A l S C I J
+      ·exact Zac 4 ya R O
+     ·obtain R|R:=ubS h.q.hp (by decide) (90)
+      ·exact ZsO 8 D O o n B R m N W K U M F J j A E f hg
+      ·exact ZgZ 27 D O n o m N U W M K F j A l I R C J
+     ·exact ZsO 10 B O o h.pay.floor YD D n m N W U F M J A j YI E hg
+   ·have W:-512<=yJ:=by clear*-jm D;omega
+    obtain ⟨g,V,m,_⟩:=uiO (extra) D (by decide)
+    obtain ⟨S,s⟩|⟨S,s,YG,YF⟩|⟨S,s,YG,YF⟩|⟨S,s,YG,YF,YT⟩|⟨S,s,YG,YF,YT⟩:=h.ubv high
+    ·exact Zrt 8 Q s h.pay.floor av D l lm B yn ya m N W U P F A C I
+    ·obtain O|O:=ubS h.q.hp (by decide) (85)
+     ·obtain R|R:=step53 p (834)
+      ·obtain YB|YB:=step53 i (0)
+       ·exact Zaq 23 E YF R D YG O YJ YB
+       ·exact Zsr 11 B S o YF D s m N U W P F l A yn ya YH I YB
+      ·exact Zrt 5 YG D B lm O m N W U R F P o av yn ya A hg un
+     ·obtain ⟨R,YP⟩|R|⟨R,YP,YS,YO⟩|⟨R,YP,YS,YO⟩:=h.ueM high
+      ·exact yk 8 S R
+      ·exact Zix 8 S o m N W YF U F P D A l B R O C J I
+      ·exact ZsO 11 B S o YO D s l O m N W U F P YP A J I
+      ·exact ZsO 12 B S YG o YO D s l O m N W U F P A J I
+    ·obtain O|⟨O,f,YD,x,YM,Yf⟩:=h.vCases
+     ·obtain R|R:=ubS h.q.hp (by decide) (85)
+      ·exact Zrt 12 S s o YF D lm R B m N W U P F yn ya A I O
+      ·exact Zix 9 S o m N W YF U F P B D YR A R s J I O
+     ·exact Zag 9 YI YG Q J f O
+    ·exact Zix 10 S s o YF D B lm m N U W P F A l E C I
+    ·exact Zix 10 S s o YF D B lm m N U W P F A l E C I
+   ·have W:-1024<=yJ:=by clear*-jm D;omega
+    obtain ⟨g,V⟩:=ued (extra) D (by decide)
+    obtain ⟨S,s⟩|S:=se I D
+    ·simp only at s
+     obtain ⟨O,f⟩|⟨O,f,YD,x⟩|⟨O,f,YD,x⟩|⟨O,f,YD,x,YM⟩|⟨O,f,YD,x,YM⟩:=h.ubv high
+     ·exact Zrt 9 Q f h.pay.floor av D l lm B yn ya V N W s M F A C I
+     ·exact Zix 4 O f o x D B Q V N s W M F A C J E I
+     ·obtain R|R:=ubS h.q.hp (by decide) (85)
+      ·exact ZsO 22 av f x D Q lm B R V N s W M F o A I un
+      ·obtain ⟨YB,YL⟩|YB|⟨YB,YL,YN,YK⟩|⟨YB,YL,YN,YK⟩:=h.ueM high
+       ·exact yk 8 O YB
+       ·exact ZaC 26 J Q f YD B R I YB
+       ·exact ZsO 9 B O f o YK D YN l R V N W s F M A J I
+       ·exact ZsO 16 l YR O YK lm D Q f o V N s W M F A J I
+     ·exact Zix 11 O f o x D B lm V N s W M F A l E C I
+     ·obtain R|R:=ubS h.q.hp (by decide) (85)
+      ·exact Zak 24 E B f lm R l YH hg
+      ·exact Zix 7 O o V N s W M x F D B lm l J A R C I
+    ·obtain ⟨O,f⟩|⟨O,f,YD,x⟩|⟨O,f,YD,x⟩|⟨O,f,YD,x,YM⟩|⟨O,f,YD,x,YM⟩:=h.ubv high
+     ·exact Zrt 10 Q f h.pay.floor av S l lm B yn ya V N W P M F A C I
+     ·exact Zix 5 O f o x S B Q V N P W M F A C J E I
+     ·exact ZsO 17 l YR O x lm S Q f o V N P W M F A J I
+     ·exact Zix 12 O f o x S B lm V N P W M F A l E C I
+     ·exact Zix 12 O f o x S B lm V N P W M F A l E C I
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,ubL,ubM] at y
+   have y2:=restY (by omega)
+   simp only[ubq,psiSpec] at y2
+   have W:=jr (by omega)
+   norm_num[urn,eSpec] at W
+   obtain d|⟨d,YQ⟩|d:=hb2 I
+   ·exact Zsr 27 av d o n B y2 N W K y M YA E j yn ya I A C J
+   ·exact Zsr 20 av d o n B y2 N W K y YA YQ E j yn ya I A C J
+   ·obtain ⟨g,V⟩|⟨g,V,m,YC⟩|⟨g,V,m,YC⟩|⟨g,V,m,YC,YU⟩|⟨g,V,m,YC,YU⟩:=h.ubv high
+    ·exact Zrt 11 Q V h.pay.floor av d l lm B yn ya y2 N W y M YA A C I
+    ·exact Zix 6 g V o YC d B Q y2 N y W M YA A C J E I
+    ·exact ZsO 18 l YR g YC lm d Q V o y2 N y W M YA A J I
+    ·exact Zix 13 g V o YC d B lm y2 N y W M YA A l E C I
+    ·exact Zix 13 g V o YC d B lm y2 N y W M YA A l E C I
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,ubL,ubM] at y
+   have y2:=restY (by omega)
+   simp only[ubq,psiSpec] at y2
+   have W:=jr (by omega)
+   norm_num[urn,eSpec] at W
+   obtain d|⟨d,YQ,Yj⟩|d:=hb3 I
+   ·exact Zrt 3 d n B y2 N W K y M cm j av yn ya E h.pay.pole.1 I A C J
+   ·exact Zsr 21 av d o n Q y2 N y W K cm lm I YQ j yn ya A C J
+   ·exact Zsr 22 av l o h.pay.floor d Q lm B y2 N y W M cm yn ya A C I
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,ubL,ubM] at y
+   have y2:=restY (by omega)
+   simp only[ubq,psiSpec] at y2
+   have W:=jr (by omega)
+   norm_num[urn,eSpec] at W
+   obtain d|d:=ubV hb0 (by decide) (26)
+   ·exact Zsr 24 av o y2 N n Q B lm I W K y M YA j yn ya A C J
+   ·exact Zrt 0 av d n Q B cm lm o y2 N W K y M j yn ya A C J
+end ube.ubf
+end
+namespace uga.Frame
 open FQ RationalRows ube.ubf
-set_option maxRecDepth 25000
-set_option maxHeartbeats 240000000
-theorem LF6050 (z:Site74) (pay:∀ (d:Line53),ub6 .p 256 d → 0≤T0 256 z d):F6050 z:=by
- have h:=pay ⟨6506038,500,-17174494,2367432,6219940,-8587232,-2267393,0,4000000010,17938750,188671,829903,-2871998,4000000002,96199,223275,302917⟩ ⟨by decide,by decide,by decide,cast76xb468k5⟩
- dsimp only [F6050,holds,coords,R6050,qval,coord]
+theorem qcN (z:wb9) (J:ℚ) (b:J+1024<=2*(2*(z.x18-z.x19)+(z.x15-2*z.x19))) (pay:∀ (d:Line53) (C E:ℤ),ule .e .psi 256 d C E->0<=d.total 256 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*J):jj4 z:=by
+ have h:=pay ⟨85117823,85117823,-59301857,12294964,47013985,-59308808,-9652372,0,3918039,103986151,1409826,18680775,-26045660,383068,2475771,0,1322147⟩ (160231) (820493) (_d3 qdf)
+ dsimp only [jj4,holds,coords,qLS,qval,coord]
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (4:ℚ)/4*h+(3281972:ℚ)/4*b
+end uga.Frame
+section
+namespace ube.ubf
+theorem qlS:JRulesB72 .e .psi 512 ⟨4000000500,4000000500,-3999999980,824415225,2676397482,-3500812568,-610483229,0,229590892,1232778744,71010162,1032957096,-1472972983,2427107,141298505,0,79994385⟩ 0 46957403:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT yW yJ h lev hb0 hz cost mix jet _ _ _
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨l,x,um,m,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=le_max_right (T-2) 0
+  have B:=h.q.hv.1
+  have C:=h.q.hc
+  have E:=h.q.hL
+  have G:=h.q.hi
+  have I:=h.limit
+  have K:=h.cz
+  have M:=h.q.hr
+  have O:=h.q.he.1
+  have Q:=h.q.he.2
+  have V:=h.pay.pos
+  have W:=h.q.hv.2
+  have YA:=h.pay.pole.1
+  have YI:=h.so
+  have YJ:=h.b0
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ez,f,P,kz,YF,az,ar⟩:=h.noG hz
+  simp only[Zero,ubq,psiSpec] at mix
+  change Zero45 _ _ _ _ _ at cost
+  simp only[Zero,urn,eSpec] at jet
+  obtain ⟨D,F,YM,g⟩|⟨D,F⟩|⟨D,F⟩|⟨D,F⟩|⟨D,F⟩:=cost
+  ·have S:0<=yJ:=by clear*-jet D h;have:=h.cz;omega
+   obtain ⟨YD,j,YH,YL⟩|⟨YD,j,YH,YL,YN⟩:=uqn (mix) D (by decide)
+   ·obtain n|n:=ubS h.q.hp (by decide) (3)
+    ·obtain N|N:=ubS h.q.hp (by decide) (0)
+     ·obtain J|J:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0)
+      ·obtain ⟨s,d⟩|⟨s,d⟩|⟨s,d,YB,YG⟩|⟨s,d,YB,YG⟩|⟨s,d,YB,YG⟩|⟨s,d,YB,YG⟩|⟨s,d,YB,YG⟩:=h.ucJ
+       ·exact ZpG 24 h.q.hs D f P l K S V g F C B s A G
+       ·exact ZpG 23 h.q.hK D P f l K S V g C F m A x G
+       ·exact Zab 21 Q YB N D d
+       ·exact Zab 21 Q YB N D d
+       ·exact Zab 21 Q YB N D d
+       ·exact Zab 21 Q YB N D d
+       ·exact Zab 21 Q YB N D d
+      ·obtain s|s:=step53 e (0)
+       ·exact ZgS 13 K S V g C F YA D A f x hz.hw ar J ya N s
+       ·obtain YK|YK:=ubS (show (a-a%2)%2=0 by omega) (by decide) (1)
+        ·exact ZpG 16 s f D P l K S V g C F B YA A G
+        ·exact Zag 0 Q B ez I YK ya N
+     ·exact ZpG 15 f D YI ez N K V g S F C YJ m YA A G
+    ·exact ZpG 20 uv D YI m K V g S F C YJ n ez W A G
+   ·exact ZpG 21 YF f D P l YL S V g C F B YA A G
+  ·have S:-1024<=yJ:=by clear*-jet D h;have:=h.cz;omega
+   obtain ⟨YD,j⟩|⟨YD,j,YH⟩:=uhz (mix) D (by decide)
+   ·obtain n|⟨n,YE⟩|n:=h.noGPay
+    ·exact Zae 10 O D n az YI hz.hw YJ W B
+    ·exact Zfv 1 W P YE h.pay.floor az f ez D hz.hw l K F S E C A
+    ·obtain ⟨N,R⟩|⟨N,R⟩|⟨N,R,o,U⟩|⟨N,R,o,U⟩|⟨N,R,o,U⟩|⟨N,R,o,U⟩|⟨N,R,o,U⟩:=h.ucJ
+     ·exact Zfv 4 W P R n az f D ez hz.hw l K S F C E A
+     ·exact ZcO 26 D n R K S F C E I f ez Q G m A x
+     ·exact Zfv 18 K U I D P G S F C E f O m A x B
+     ·obtain J|J|J|⟨J,YC⟩|J|J|J:=h.zero67
+      ·exact yk 8 N J
+      ·exact gk 0 R J
+      ·exact Zfv 25 N m K J I D P G S F C E M A O B
+      ·exact Zfv 13 K YC I D P G S F C E f O m A B x
+      ·exact Zfv 7 P U J D f hz.hw K S F C E G B m A x
+      ·exact Zfv 15 K J I D P G S F C E m A f O B x
+      ·exact Zfv 16 K J I D P G S F C E m A f O B x
+     ·exact Zfv 8 M U o D P ue l K m x S F C E B A
+     ·obtain J|J|J|⟨J,YC⟩|J|J|J:=h.zero67
+      ·exact yk 8 N J
+      ·exact gk 0 R J
+      ·exact Zfv 25 N m K J I D P G S F C E M A O B
+      ·exact Zfv 12 K YC I D P ue m x S F C E B l M A
+      ·exact Zji 3 N U J m K S F E D P hz.hw G C B M A
+      ·exact Zfv 14 K J I D P ue m x S F C E l B A M
+      ·exact Zfv 26 N m K J D P hz.hw I G S F C E B A M
+     ·obtain J|J|J|⟨J,YC⟩|J|J|J:=h.zero67
+      ·exact yk 8 N J
+      ·exact gk 0 R J
+      ·exact Zfv 25 N m K J I D P G S F C E M A O B
+      ·exact Zfv 12 K YC I D P ue m x S F C E B l M A
+      ·exact Zji 5 N U J m K D P hz.hw G S F E C B M A
+      ·obtain s|s:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0)
+       ·exact ZgS 12 K J S D P ue G F C E m x s ay B A M
+       ·exact ZgS 14 N m K J S F C E D P ez I s ya B M A
+      ·exact Zfv 27 N m K J I D P G O S F C E B A M
+   ·obtain n|⟨n,YE⟩|n:=h.noGPay
+    ·exact Zae 10 O D n az YI hz.hw YJ W B
+    ·exact Zfv 2 W P YE h.pay.floor az f ez D hz.hw l j F S E C A
+    ·obtain ⟨N,R⟩|⟨N,R⟩|⟨N,R,o,U⟩|⟨N,R,o,U⟩|⟨N,R,o,U⟩|⟨N,R,o,U⟩|⟨N,R,o,U⟩:=h.ucJ
+     ·exact Zfv 5 W P R n az f D ez hz.hw l j S F C E A
+     ·exact ZcO 27 D n R j S F C E I f ez Q G m A x
+     ·exact Zfv 23 j U I D P G S F C E f O m A x B
+     ·exact Zfv 20 j S U F C E I D P f Q G m A B x
+     ·exact Zfv 9 M U o D P ue l j m x S F C E B A
+     ·obtain J|J|J|⟨J,YC⟩|J|J|J:=h.zero67
+      ·exact yk 8 N J
+      ·exact gk 0 R J
+      ·exact Zji 0 N m j J I D P G S F C E M A O B
+      ·exact Zfv 21 j YC I D P ue m x S F C E B l M A
+      ·exact Zji 4 N U J m j S F E D P hz.hw G C B M A
+      ·exact Zfv 22 j J I D P ue m x S F C E l B A M
+      ·exact Zji 1 N m j J D P hz.hw I G S F C E B A M
+     ·obtain J|J|J|⟨J,YC⟩|J|J|J:=h.zero67
+      ·exact yk 8 N J
+      ·exact gk 0 R J
+      ·exact Zji 0 N m j J I D P G S F C E M A O B
+      ·exact Zfv 21 j YC I D P ue m x S F C E B l M A
+      ·exact Zji 6 N U J m j D P hz.hw G S F E C B M A
+      ·exact Zfv 22 j J I D P ue m x S F C E l B A M
+      ·exact Zji 2 N m j J I D P G O S F C E B A M
+  ·have S:-2048<=yJ:=by clear*-jet D h;have:=h.cz;omega
+   obtain ⟨YD,j⟩:=ugc (mix) D (by decide)
+   obtain n|⟨n,YE⟩|n:=h.noGPay
+   ·exact Zae 15 O D n az YI hz.hw YJ W B
+   ·exact Zfv 3 W P YE h.pay.floor az f ez D hz.hw l K F S E C A
+   ·obtain ⟨N,R⟩|⟨N,R⟩|⟨N,R,o,U⟩|⟨N,R,o,U⟩|⟨N,R,o,U⟩|⟨N,R,o,U⟩|⟨N,R,o,U⟩:=h.ucJ
+    ·exact Zfv 6 W P R n az f D ez hz.hw l K S F C E A
+    ·exact Zfv 0 D n R K S F C E I f ez Q G m A x
+    ·exact Zfv 19 K U I D P G S F C E f O m A x B
+    ·exact Zfv 11 K S U F C E I D P f Q G m A B x
+    ·exact Zfv 10 M U o D P ue l K m x S F C E B A
+    ·exact Zfv 24 n U D K S F E C I f ez Q A G m x
+    ·exact Zfv 17 K U D P S F C E I f ez Q m A G x
+  ·have S:-2048<=yJ:=by clear*-jet D h;have:=h.cz;omega
+   obtain ⟨YD,j⟩:=ugT (mix) D (by decide)
+   exact ZpG 22 O rb D P f K S m um F C E A W B
+  ·have S:-2048<=yJ:=by clear*-jet D h;have:=h.cz;omega
+   obtain ⟨YD,j,YH⟩|⟨YD,j,YH⟩|⟨YD,j⟩:=uqo (mix) D (by decide)
+   ·exact ZpG 17 YI uk m F D YF K V S E C YJ ez Q A G
+   ·exact ZpG 18 YI uk m F D YF j V S E C YJ ez Q A G
+   ·exact ZpG 19 YI uk m F YD YF K V S E C YJ ez Q A G
+ ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 V ie hw hf hp cost mix jet
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,l,um,f,g,W,uk,ur,ue,x,d,ay,U,rb⟩:=h.basics
+  have A:=le_max_right (T-2) 0
+  have B:=h.pay.pole.1
+  have C:=h.q.he.2
+  have E:=h.pay.pos
+  have F:=h.q.hi
+  have K:=h.q.hL
+  have M:=h.cz
+  have Q:=h.so
+  have R:=h.b0
+  have j:=h.q.hv.2
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,her,lf⟩:=h.outside V hw hf
+  obtain ⟨cost,more⟩:=cost
+  simp only[ubq,psiSpec] at mix
+  have S:-2048<=yJ:=by norm_num[urn,eSpec] at jet;exact jet
+  obtain ⟨D,I⟩|⟨D,I⟩|⟨D,I,P⟩|⟨D,I,P⟩|⟨D,I⟩:=cost
+  obtain ⟨O,N⟩|⟨O,N,s⟩:=ulh (ucN mix hp) D (by decide);obtain J|J:=hf;exact ZhP 0 lf h.pay.floor I M W S K U uk l B A J ie F V C;exact ZhQ 4 D I Q J M W S E f B K U F R x d A C V;obtain J|J:=hf;exact Zlz 27 g O I Q f M E S K U R A ie J F C V;exact ZhQ 4 D I Q J M W S E f B K U F R x d A C V
+  obtain ⟨O,N,s⟩:=uet (ucN mix hp) D (by decide);obtain J|J:=hf;exact Zlz 23 D Q M J F g l E I S K U R B A C V;obtain o|o:=h.far1 V more D;obtain n|n:=ubS h.q.hp (by decide) (281);obtain m|m:=step53 i (0);exact Zah 4 C D Q R J n h.q.ha m h.q.hv.1 V;exact Zof 25 W D f Q J M j E S K I U R m A C x d V;exact Zjj 19 D U Q J M E I S K R W g l n C B A F;exact Zof 21 D Q J M W S E f B I K U F R x d A C o;obtain ⟨O,N,s⟩|⟨O,N⟩:=umh (ucN mix hp) D (by decide);obtain J|J:=hf
+  exact ZsL 0 g D P Q f M E S N U R A ie J F C V;exact ZhP 11 D P Q W J M S E U N R B l V her A C F;exact ZhP 8 M S h.pay.floor W f B P K U O gr hw her A C j F
+  obtain ⟨O,N⟩:=uqh (ucN mix hp) D (by decide);exact ZhP 7 M S h.pay.floor W f B P K U D gr hw her A C j F
+  obtain ⟨O,N⟩:=uqi (ucN mix hp) D (by decide);exact ZhP 6 M S h.pay.floor W f B I K U D gr hw her A C j F
+ ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev j x hk hs hv hL hX cost mix jet logs
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,f,n,l,uk,ur,d,yn,m,ay,g,rb⟩:=h.basics
+  have A:=le_max_right (T-2) 0
+  have B:=h.pay.pos
+  have C:=h.q.he.2
+  have E:=h.pay.pole.1
+  have F:=h.q.hi
+  have J:=h.q.hc
+  have N:=h.cz
+  have O:=h.so
+  have P:=h.b0
+  have U:=h.q.hv.1
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v<=r:=by have:=h.q.hv;have:=h.q.hr;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+  obtain ⟨R,nu2,lmu2,xmu2,nuq2,rest2,eqn2⟩:=mix
+  obtain ⟨U67,nu,lmu,xmu,nuq,um67,ur67⟩:=uq7 nu lmu xmu nuq nu2 lmu2 xmu2 nuq2
+  obtain ⟨D,nu3,lmu3,xmu3,nuq3,rest3,eqn3⟩:=jet
+  obtain I|I:=h.step j
+  specialize eqn I;simp only[Mode53.spec,ubL,ubM] at eqn;specialize eqn2 I;simp only[ubq,psiSpec] at eqn2;specialize eqn3 I;simp only[urn,eSpec] at eqn3
+  obtain ⟨U75,nu,lmu,xmu,nuq,lo,ud⟩:=uq7 nu lmu xmu nuq nu3 lmu3 xmu3 nuq3;obtain ⟨⟨wx0,wx1⟩,⟨wx2,wx3⟩,S⟩|⟨⟨wx0,wx1,wx2,wx3⟩,⟨wx4,wx5,wx6,wx7⟩,S⟩|⟨⟨wx0,wx1,wx2,wx3⟩,⟨wx4,wx5,wx6,wx7⟩,S⟩|⟨⟨wx0,wx1,wx2⟩,⟨wx3,wx4,wx5⟩,S⟩:=wfv eqn (lo.trans um67) eqn2 (lo.trans ur67) eqn3 ud (by decide);obtain K|K:=nu;exact ZpP 11 K O hs N B S hL wx1 J P wx0 F l U E yn m A C j;obtain Q|Q:=ubS h.q.hp (by decide) (383);obtain V|V:=step53 k (254);exact ZbE 4 U wx0 K hk O h.q.hv.2 P j V
+  exact ZhP 5 n f N S B wx1 J hL hk A V x K wx0 Q C j;exact ZsL 1 n f N B O hs wx1 S hL J P A x Q C I F;obtain K|K:=nu;exact ZpP 12 K O hs N B S wx1 wx3 J P wx0 F l U E yn m A C j;exact ZhP 2 n f N B O hs wx3 S wx1 J P K wx0 A x F C j;obtain K|K:=nu;exact ZpP 13 K O hs N B S wx1 wx3 J P wx0 F l U E yn m A C j;obtain Q|Q:=ubS (show (a-a%2)%2=0 by omega) (by decide) (255);exact ZhP 3 n f N B O hs wx3 S wx1 J P K wx0 A x F C j;exact ZhQ 0 n f N h.pay.floor O hs wx3 S wx1 J P h.limit h.q.hv.2 U Q m A C I
+  obtain K|K:=nu;exact ZhQ 3 N B wx2 S lmu K J O hs I P l rv d C F E un A;obtain Q|⟨Q,YH⟩:=uca nuq;exact ZhP 4 n f N B O hs wx2 S wx0 J P K Q A x F I C;obtain V|V:=ubS (show (a-a%2)%2=0 by omega) (by decide) (1);obtain W|⟨W,YC,YF,YE,YD,YB⟩:=h.vCases;obtain YA|YA:=step53 k (0);exact ZsL 3 N S B wx2 J d hk O P wx0 h.q.hK F f A I un W;exact Zlz 26 hk d N S B wx2 J C wx0 E A F I YA W;exact ZsL 2 N B O hs wx2 S wx0 J P E A C F rv I YB W;obtain W|⟨W,YC,YF,YE,YD,YB⟩:=h.vCases
+  exact ZhQ 6 uk f N B O hs wx2 S wx0 J P h.limit F V m A C I W;exact Zac 6 m V YC
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y
+  have y2:=rest2 (by omega);simp only[ubq,psiSpec] at y2
+  have y71:-1536+3*U67<=yT:=Zaf 4 y um67
+  have w71:-1024+2*U67<=yW:=Zaf 6 y2 ur67
+  have S:=rest3 (by omega);norm_num[urn,eSpec] at S;obtain s|s:=nu;exact ZpP 10 N y71 lmu O s hs d S B g P l U yn m A F E I C;obtain K|⟨K,o⟩:=uca nuq;exact ZhP 1 n f N B O hs y71 S lmu g s K I P A x F C;obtain Q|⟨Q,YH,YK,YJ,YI,YG⟩:=h.vCases;obtain V|V:=step53 k (0);exact ZhP 9 N S B y71 re hk O P g K o I f uk un A F Q;exact Zjj 21 hk d N S B y71 C g K o I E A F V Q;exact ZhP 10 N B O hs y71 S K g o I P E A C F rv YG Q
+ ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 high cost restY mainY jr jm logs ex
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,s,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=le_max_right (T-2) 0
+  have B:=high.eq
+  have C:=h.q.he.2
+  have E:=h.q.hc
+  have I:=h.q.hv.1
+  have J:=h.q.hv.2
+  have K:=h.pay.pole.1
+  have M:=h.cz
+  have N:=h.pay.pos
+  have O:=h.q.hL
+  have Q:=high.w2
+  have U:=h.q.hi
+  have o:=h.b0
+  have YE:=h.so
+  have YM:=h.q.ha
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have hg:=high.hi
+  have ie:=high.src
+  have hw:r+1<=w:=high.hw
+  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  obtain F|⟨F,l⟩|⟨F,l⟩|⟨F,l⟩:=h.bucket hg
+  ·specialize one F
+   simp only[Main,Mode53.spec,ubL,ubM] at one
+   have extra:=mainY F
+   simp only[Main,ubq,psiSpec] at extra
+   specialize jm F
+   simp only[Main,urn,eSpec] at jm
+   obtain ⟨D,P,W,YF⟩|⟨D,P,W⟩|⟨D,P,W⟩|⟨D,P⟩|⟨D,P,W,YF⟩|⟨D,P,W⟩|⟨D,P,W,_⟩|⟨D,P⟩:=one
+   ·have f:-2048<=yJ:=by clear*-jm D;omega
+    obtain ⟨YD,YC,YJ,Yf⟩:=wcn (extra) D (by decide)
+    exact Zaa 10 I YM D B YE J hw o hg
+   ·have f:0<=yJ:=by clear*-jm D;omega
+    obtain ⟨YD,YC,YJ⟩:=wco (extra) D (by decide)
+    exact Zaa 17 I YM D B YE J hw o hg
+   ·have f:-1024<=yJ:=by clear*-jm D;omega
+    obtain ⟨YD,YC,YJ⟩:=uqj (extra) D (by decide)
+    exact ZhQ 1 I av hw s la D B M N W f P E yn ya C A o hg
+   ·have f:-1024<=yJ:=by clear*-jm D;omega
+    obtain ⟨YD,YC⟩:=uqk (extra) D (by decide)
+    obtain V|V:=ubS h.q.hp (by decide) (229)
+    ·exact Zah 16 C D YE o B V J YM I hg
+    ·exact Zof 22 D B la M U av f N s K P O E yn ya C hg A o
+   ·have f:-2048<=yJ:=by clear*-jm D;omega
+    obtain ⟨YD,YC,YJ,Yf⟩:=uql (extra) D (by decide)
+    obtain V|V:=ubS h.q.hp (by decide) (204)
+    ·exact ZhQ 2 I av s la M N YF f D B V P E yn ya C A o hg
+    ·obtain S|S:=ubS h.q.hp (by decide) (205)
+     ·exact Zjj 20 D YE av B M f N F YF E P V C J o A K U
+     ·exact Zlz 24 D YE M N YF f S ie uv s P E o K A U F
+   ·have f:0<=yJ:=by clear*-jm D;omega
+    obtain ⟨YD,YC,YJ⟩:=uqm (extra) D (by decide)
+    obtain V|V:=ubS h.q.hp (by decide) (178)
+    ·exact Zah 25 C D YE o B V J YM I hg
+    ·obtain S|S:=ubS h.q.hp (by decide) (179)
+     ·obtain R|R:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0)
+      ·obtain YG|⟨YG,YU,Yo,YT,Yn,Ym⟩:=h.vCases
+       ·exact Zjj 27 YE av D la B s V M N W f O E F o A U YG
+       ·exact Zal 3 C D YT B S YU hg
+      ·exact Zof 27 av s M N W f O E YE D I o A B R ya S C hg
+     ·obtain R|R:=ubS (show (a-a%2)%2=0 by omega) (by decide) (2)
+      ·exact Zlz 25 D YE M N W f O S ie uv s E o K A U F
+      ·exact Zof 23 D YE B M uv s K f N W O E U o R ya hg A C
+   ·have f:-1024<=yJ:=by clear*-jm D;omega
+    obtain ⟨YD,YC,YJ,_⟩:=uiO (extra) D (by decide)
+    obtain ⟨V,m⟩|⟨V,m,YH,YB⟩|⟨V,m,YH,YB⟩|⟨V,m,YH,YB,YW⟩|⟨V,m,YH,YB,YW⟩:=h.ubv high
+    ·exact ZhQ 8 Q m h.pay.floor av D J lm B M yn ya f W E P C A F
+    ·obtain S|S:=ubS h.q.hp (by decide) (170)
+     ·obtain R|R:=step53 p (1653)
+      ·exact ZbP 12 C YB S D m B R J I F
+      ·exact ZhQ 7 Q D YH B S M f F W R P E s av yn ya A un
+     ·exact Zjj 25 B V m s YB D YH ie S M f W E P A U F
+    ·obtain ⟨S,j⟩|S|⟨S,j,YA,d⟩|⟨S,j,YA,d⟩:=h.ueM high
+     ·exact yk 8 V S
+     ·obtain R|R:=ubS h.q.hp (by decide) (170)
+      ·exact ZaB 17 C B Q m lm R YM hg
+      ·exact ZaC 27 U Q m YH B R F S
+     ·exact Zjj 26 B V m s d D YA ie M W f P E U A j F
+     ·obtain R|R:=ubS h.q.hp (by decide) (170)
+      ·exact Zaj 21 C J m lm R j hg
+      ·obtain YG|YG:=step53 p (1654)
+       ·obtain YI|⟨YI,YN,YS,YR,YQ,YP⟩:=h.vCases
+        ·exact ZhP 16 V d lm high.w5 D s YG M f W E P R C A F YI
+        ·exact yk 5 j YN
+       ·obtain YI|⟨YI,YN,YS,YR,YQ,YP⟩:=h.vCases
+        ·exact ZhP 17 V d s D B lm R M f W YG P E A U F YI
+        ·exact yk 5 j YN
+    ·exact ZhP 13 V m s YB D B lm M W f P E ie J A I F
+    ·exact ZhP 13 V m s YB D B lm M W f P E ie J A I F
+   ·have f:-2048<=yJ:=by clear*-jm D;omega
+    obtain ⟨YD,YC⟩:=ued (extra) D (by decide)
+    obtain ⟨V,m⟩|V:=se F D
+    ·simp only at m
+     obtain ⟨S,j⟩|⟨S,j,YA,d⟩|⟨S,j,YA,d⟩|⟨S,j,YA,d,YO⟩|⟨S,j,YA,d,YO⟩:=h.ubv high
+     ·exact ZhQ 9 Q j h.pay.floor av D J lm B M yn ya f m E O C A F
+     ·exact ZhQ 12 S YA s d D Q B M yn ya m f O E A C I F
+     ·obtain R|⟨R,n,g,x,YL,Ys⟩:=h.vCases
+      ·exact ZhQ 11 S s M d m f O D B lm j E yn ya A C F R
+      ·exact Zag 9 C YA Q U n R
+     ·exact ZhP 14 S j s d D B lm M m f O E ie J A I F
+     ·exact ZhP 14 S j s d D B lm M m f O E ie J A I F
+    ·obtain S|⟨S,j,YA,d,YO,YV⟩:=h.vCases
+     ·obtain ⟨R,n⟩|⟨R,n,g,x⟩|⟨R,n,g,x⟩|⟨R,n,g,x,YL⟩|⟨R,n,g,x,YL⟩:=h.ubv high
+      ·exact ZhP 12 Q n h.pay.floor av V B lm M J I f P E O C A F
+      ·exact ZhQ 13 R g s x V Q B M yn ya P f O E A C I F
+      ·exact ZhQ 10 R s M x P f O V B lm n E yn ya A C F S
+      ·exact ZhP 15 R n s x V B lm M P f O E ie J A I F
+      ·exact ZhP 15 R n s x V B lm M P f O E ie J A I F
+     ·obtain ⟨R,n⟩|⟨R,n,g,x⟩|⟨R,n,g,x⟩|⟨R,n,g,x,YL⟩|⟨R,n,g,x,YL⟩:=h.ubv high
+      ·exact yk 8 YO R
+      ·exact Zjj 24 B x V Q M P f O E U j K A C YV F S
+      ·exact Zag 9 C g Q U j S
+      ·exact Zad 0 ie Q n j S
+      ·exact Zad 0 ie Q n j S
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,ubL,ubM] at y
+   have y2:=restY (by omega)
+   simp only[ubq,psiSpec] at y2
+   have f:=jr (by omega)
+   norm_num[urn,eSpec] at f
+   obtain YK|⟨YK,Yj⟩|YK:=hb2 F
+   ·exact ZhQ 5 YK B la M U av f N s K y O l yn ya C A o F
+   ·exact Zof 24 YK B la M U av f N s K y Yj l yn ya C A o F
+   ·exact Zof 26 av ie s h.pay.floor YK Q lm B M y f O l yn ya A C F
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,ubL,ubM] at y
+   have y2:=restY (by omega)
+   simp only[ubq,psiSpec] at y2
+   have f:=jr (by omega)
+   norm_num[urn,eSpec] at f
+   exact Zjj 22 B la Q lm av M f N y O s cm F C U o K A
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,ubL,ubM] at y
+   have y2:=restY (by omega)
+   simp only[ubq,psiSpec] at y2
+   have f:=jr (by omega)
+   norm_num[urn,eSpec] at f
+   exact Zjj 23 B la Q lm av M F f N y O s l C U o K A
+end ube.ubf
+end
+namespace uga.Frame
+open FQ RationalRows ube.ubf
+theorem xdI (z:wb9) (J:ℚ) (b:J+2048<=2*(2*(z.x18-z.x19)+(z.x15-2*z.x19))) (pay:∀ (d:Line53) (C E:ℤ),ule .e .psi 512 d C E->0<=d.total 512 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*J):jv7 z:=by
+ have h:=pay ⟨4000000500,4000000500,-3999999980,824415225,2676397482,-3500812568,-610483229,0,229590892,1232778744,71010162,1032957096,-1472972983,2427107,141298505,0,79994385⟩ (0) (46957403) (_d3 qlS)
+ dsimp only [jv7,holds,coords,xKv,qval,coord]
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (4:ℚ)/2*h+(187829612:ℚ)/2*b
+end uga.Frame
+section
+namespace ube.ubf
+end ube.ubf
+end
+namespace uga.Frame
+open FQ RationalRows ube.ubf
+theorem qzy (z:wb9) (pay:_A6 .f 32 z):qZY z:=le_refl (0:ℚ)
+end uga.Frame
+section
+namespace ube.ubf
+theorem qcJ:Rules53 .p 32 ⟨2484180,2484180,-1136420,205323,1129094,-1334277,-431085,28950,195023,1970673,62094,266309,-400170,1354225,0,0,66714⟩:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,S,uv,av,uk,ur,ue,l,ya,V,cm,rb⟩:=h.basics
+  have A:=h.q.hv.1
+  have B:=h.q.hc
+  have C:=h.pay.pos
+  have F:=h.q.he.1
+  have G:=h.cz
+  have J:=h.q.he.2
+  have K:=h.q.hi
+  have N:=h.limit
+  have j:=h.q.hv.2
+  have s:=h.q.ha
+  have YC:=h.q.hr
+  have YD:=h.so
+  have YE:=h.b0
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨n,o,O,kz,YA,az,ar⟩:=h.noG hz
+  simp only[Mode53.zero,Zero,Mode53.spec] at cost
+  obtain ⟨D,E,f,U⟩|⟨D,E,f,U,YG⟩|⟨D,E⟩|⟨D,E,f⟩|⟨D,E⟩|⟨D,E,f⟩|⟨D,E,f⟩|⟨D,E⟩:=cost
+  obtain ⟨I,P⟩|⟨I,P⟩|⟨I,P,R,W⟩|⟨I,P,R,W⟩|⟨I,P,R,W⟩|⟨I,P,R,W⟩|⟨I,P,R,W⟩:=h.ucJ;exact Zhb 27 uk o D ue O l C U B A I K G;obtain M|⟨M,m⟩:=h.neg hz;obtain Q|Q:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);exact Zhb 25 h.q.hs l D O o C U B S K A G un;exact Zhc 0 N ya Q D O C S I U B M K A G;exact Zhb 9 YA l D o C U B S M A G K un;exact Zhb 4 R P D O V C S I A U B J K G;exact Zhb 4 R P D O V C S I A U B J K G;exact Zhb 4 R P D O V C S I A U B J K G;exact Zhb 6 R W O az D P C V U S I B A G
+  exact Zhb 8 R W O az D P C V U S I B A G;exact Zhb 26 h.q.hs l D O ue S C YG B A h.pay.pole.1 K U;obtain I|⟨I,P⟩|I:=h.noGPay;obtain ⟨M,m⟩|⟨M,m⟩|⟨M,m,YB,g⟩|⟨M,m,YB,g⟩|⟨M,m,YB,g⟩|⟨M,m,YB,g⟩|⟨M,m,YB,g⟩:=h.ucJ;exact ZkI 19 I m D O o av l C E s B F G A;exact ZkI 16 D I m N V C S M E B G n F A;obtain Q|Q|Q|Q|⟨Q,d⟩|Q|Q|Q:=h.ucM;exact yk 8 M Q;exact gk 0 m Q;exact Zhb 13 l g S M D O YC n E B Q F G A;exact ZkI 20 I Q N D O hz.hw C V S M E B F G;exact Zhc 1 V d S M E B N D O YC j F A G
+  exact Zhb 5 YB Q D O az V S M E B F j A G;exact Zhb 10 Q V S M E B N D O YC j F A G;exact Zhb 11 Q V S M N E B D O YC j F G A;exact ZkI 23 I g D O N n o re V E B S un G;exact Zhb 7 YB g D O az V S M E B n F A G;exact ZkI 21 I g D N C V E S M B n G j A;exact ZkI 22 I g D V N YC S M E B n j A G;exact ZkI 24 h.pay.floor P D O o av C l E s B F G A;obtain M|⟨M,m⟩:=h.cash67;obtain ⟨Q,d⟩|⟨Q,d⟩|⟨Q,d,YF,x⟩|⟨Q,d,YF,x⟩|⟨Q,d,YF,x⟩|⟨Q,d,YF,x⟩|⟨Q,d,YF,x⟩:=h.ucJ;exact yk 8 M Q;exact ZkI 17 D I d V N o n J A E B S un G
+  exact Zhb 23 I x N D O C V S M E B F G A;exact ZkI 26 n x D O o ue N V E B K S un G;exact Zhb 7 YF x D O az V S M E B n F A G;exact Zhb 21 I x D O N re n V E S M B A G;exact Zhb 22 I x D O N re n V S M E B A G;exact Zhb 12 l m ur D O az s E M B K G F A;obtain I|⟨I,P⟩|I:=h.noGPay;exact ZkI 18 I D O l s C f B o YC F h.pay.pole.1 E A;exact ZkI 25 h.pay.floor P D O o av C l f s B F E A;exact Zhb 19 I S av l D O az s f F B j E A;obtain I|⟨I,P⟩|I:=h.noGPay;exact Zhb 24 az I D O V C S um E B G n F A
+  exact Zhb 3 P l h.pay.floor D O o av s E B n F G A;exact Zhb 20 I S av l D O az s E B G n F A;exact Zhb 0 YD l S uk D YA C f B YE n J G K;exact Zhb 1 YD l S uk D YA C f B YE n J E K;obtain ⟨I,P⟩|⟨I,P⟩|⟨I,P,R,W⟩|⟨I,P,R,W⟩|⟨I,P,R,W⟩|⟨I,P,R,W⟩|⟨I,P,R,W⟩:=h.ucJ;exact Zhb 2 P av E D uk YA V C B n J I G K;obtain M|M:=ubS h.q.hp (by decide) (7);exact Zai 6 A D YA n M;obtain Q|Q:=ubV hb0 (by decide) (-3);exact ZkI 27 YD l E Q YA C S I B YE n J K G;exact Zhb 18 Q P E YD V n M J C S I B YE G K
+  exact Zhb 14 D E R P YD V C S I B YE n J G K;exact Zhb 17 D W E R P YD V S I A B K YE J G;exact Zhb 14 D E R P YD V C S I B YE n J G K;exact Zhb 15 D W E R P YD V n S I B YE A J G;exact Zhb 16 D W E R P YD V S I B YE n J A G
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 R Q hw hf hp cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨d,s,j,N,f,O,m,o,x,W,n,V,S,g⟩:=h.basics
+  have A:=h.pay.pos
+  have D:=h.q.hi
+  have F:=h.pay.pole.1
+  have I:=h.q.he.1
+  have K:=h.cz
+  have P:=h.b0
+  have U:=h.so
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,her,lf⟩:=h.outside R hw hf
+  simp only[Mode53.far,Mode53.spec] at cost
+  obtain ⟨E,B⟩|⟨E,B,J⟩|⟨E,B,J⟩|⟨E,B⟩:=ucN cost hp
+  obtain C|C:=hf;exact ZkJ 26 W B U m N F A Q I P S C D K R;exact Zjk 5 E B U C W A O h.q.ha F S I h.q.hv.1 P D K R;exact Zjk 6 B U O N f V A J P S Q I gr R D K;obtain C|C:=hf;exact ZkJ 1 E U O N j V A J P S Q I C D K R;exact ZkJ 2 E W ef O C N A J P S F gr I R D K;obtain C|⟨C,M⟩|⟨C,M⟩|⟨C,M⟩:=h.bucket R;exact ZkJ 25 W h.pay.floor O N F E Q her hw gr B h.q.hc C D K;exact ZkJ 13 U O N f ef Q V A P B M hw gr C K D;exact ZkJ 15 U O N f ef Q V A P B S hw gr C K D;exact ZkJ 14 U O N f ef Q V A P B M hw gr C K D
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev f U hk hs hv hL hX cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,x,j,uv,V,uk,o,ue,S,ya,s,d,rb⟩:=h.basics
+  have A:=h.pay.pos
+  have B:=h.q.he.1
+  have C:=h.pay.pole.1
+  have D:=h.q.hi
+  have F:=h.q.hc
+  have K:=h.cz
+  have N:=h.so
+  have O:=h.b0
+  have W:=h.q.hv.1
+  have g:=h.q.hr
+  have l:=h.q.ha
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v<=r:=by have:=h.q.hv;have:=g;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+  obtain J|J:=h.step f
+  specialize eqn J;simp only[Mode53.spec,ubL,ubM] at eqn;obtain ⟨I,R⟩|⟨I,R,P,Q⟩|⟨I,R,P,Q⟩|⟨I,R,P⟩:=eqn;obtain E|E:=nu;exact Zim 24 E N hs S A R O I F V l C B W f D K;exact Zim 20 V j x s A N O hs R F U B E I D K f;obtain E|E:=nu;exact Zim 25 E N hs S A Q O I F V l C B W f D K;exact Zim 21 V j x s A N O hs Q F U B E I D K f;obtain E|E:=nu;exact Zim 26 E N hs S A Q O I F V l C B W f D K;exact Zim 22 V j x s A N O hs Q F U B E I D K f;obtain E|E:=nu;exact ZkJ 27 S A N O hs P F U B C o J g D K
+  obtain n|n:=step53 k (1);obtain m|m:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);exact ZkJ 16 N S hk A j o P F O U B J g D K;exact Zjk 4 j uk N O A P hs F U B h.limit m ya J K D;exact Zjk 2 S A P F o hk rv U B C J n K D
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;obtain I|I:=nu;exact Zim 27 h.q.hs N y I hs S O A V l C d B W D K J;obtain E|⟨E,YA⟩:=uca nuq;exact Zim 19 V j uv s A N O hs y d U B I E J D K;exact Zim 23 S A N hs y rv I o g O d C J B D K
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,m,uv,av,uk,ur,ue,x,ya,ay,cm,rb⟩:=h.basics
+  have A:=high.eq
+  have B:=h.q.hv.1
+  have C:=h.q.he.1
+  have D:=h.pay.pos
+  have E:=h.q.hi
+  have F:=h.q.hc
+  have K:=h.cz
+  have M:=high.w2
+  have P:=h.b0
+  have V:=h.so
+  have g:=h.pay.pole.1
+  have YE:=h.q.ha
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have hg:=high.hi
+  have n:=high.src
+  have hw:r+1<=w:=high.hw
+  obtain ⟨d,la,lb⟩:=h.peak high
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  obtain J|⟨J,W⟩|⟨J,W⟩|⟨J,W⟩:=h.bucket hg
+  specialize one J;simp only[Main,Mode53.spec,ubL,ubM] at one;obtain ⟨I,Q,R,YD⟩|⟨I,Q,R⟩|⟨I,Q,R⟩|⟨I,Q⟩|⟨I,Q,R,YD⟩|⟨I,Q,R⟩|⟨I,Q,R,_⟩|⟨I,Q⟩:=one;exact Zaa 6 B YE I A V h.q.hv.2 hw P hg;exact Zaa 13 B YE I A V h.q.hv.2 hw P hg;exact ZkJ 21 la m av x n V I A hw D R F K hg P B;exact ZkJ 3 I la A x D Q F av m g C E B P hg K;obtain O|O:=ubS h.q.hp (by decide) (12);exact ZkJ 19 n la I A O x D YD F g av P K un B hg;obtain N|N:=step53 e (0);obtain s|s:=step53 k (19);exact Zak 9 B I V n P O N s
+  exact Zjk 3 m av x A D YD I O n B F J s K E;exact ZkJ 4 I x V D uv m g YD F P J O E K N;obtain O|O:=ubS h.q.hp (by decide) (10);exact Zah 22 h.q.he.2 I V P A O h.q.hv.2 YE B hg;obtain N|N:=ubS h.q.hp (by decide) (11);obtain s|s:=step53 e (0);exact Zam 17 B I V n P A YE hg N s;obtain YG|⟨YG,YK⟩:=h.cash67;exact ZkJ 17 V x la I A hg D m YG R F P O E K s;exact ZkJ 7 I x V av A D hg R F B P YG O E K s;obtain s|s:=ubS h.q.hp (by decide) (12);exact ZkJ 6 I V A av m ay D R F P n J N C K E
+  exact ZkJ 5 I A V ay D m uv R F P n J s C E K;obtain ⟨O,o⟩|⟨O,o,YF,YA⟩|⟨O,o,YF,YA⟩|⟨O,o,YF,YA,YJ⟩|⟨O,o,YF,YA,YJ⟩:=h.ubv high;exact Zjk 11 M o x h.pay.floor av I A d R F n C B K J;obtain ⟨N,S⟩|N|⟨N,S,l,U⟩|⟨N,S,l,U⟩:=h.ueM high;exact yk 8 O N;exact ZkJ 22 o x YA I A M R m O C F E B K J;exact Zjk 10 YF U I n o A ay R m O F S E K J;exact ZkJ 20 n U I YF o A ay R m O F S E K J;exact Zjk 15 M YA A I high.w5 ay R n E F m K uv un J;exact Zjk 7 o YA I A d ay R m O F K n C B J
+  exact Zjk 7 o YA I A d ay R m O F K n C B J;obtain ⟨O,o⟩|O:=se J I;simp only at o;obtain ⟨N,S⟩|⟨N,S,l,U⟩|⟨N,S,l,U⟩|⟨N,S,l,U,YH⟩|⟨N,S,l,U,YH⟩:=h.ubv high;exact Zjk 12 M S x h.pay.floor av I A d Q F n C B K J;exact ZkJ 23 S x U I A M Q m N C F E B K J;exact Zjk 16 M U A I high.w5 ay Q n E F m K uv un J;exact Zjk 8 S U I A d ay Q m N F K n C B J;exact Zjk 8 S U I A d ay Q m N F K n C B J;obtain ⟨N,S⟩|⟨N,S,l,U⟩|⟨N,S,l,U⟩|⟨N,S,l,U,YH⟩|⟨N,S,l,U,YH⟩:=h.ubv high
+  exact Zjk 13 M S x h.pay.floor av O A d Q F n C B K J;exact ZkJ 24 S x U O A M Q m N C F E B K J;exact Zjk 17 M U A O high.w5 ay Q n E F m K uv un J;exact Zjk 9 S U O A d ay Q m N F K n C B J;exact Zjk 9 S U O A d ay Q m N F K n C B J
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;obtain ⟨f,j⟩|⟨f,j,YC,YB⟩|⟨f,j,YC,YB⟩|⟨f,j,YC,YB,YI⟩|⟨f,j,YC,YB,YI⟩:=h.ubv high;exact ZkJ 18 V x la av M A d D y W J P f C K E;exact Zjk 1 x D la M d y m f YE W J P B C K E;exact ZkJ 11 A x la M d av j D W J y P m un K E;exact ZkJ 8 A V j d ay D y m f P W J n E K C;exact ZkJ 8 A V j d ay D y m f P W J n E K C
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact Zjk 14 M x la A d av m D y cm J P g C E K
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;obtain ⟨f,j⟩|⟨f,j,YC,YB⟩|⟨f,j,YC,YB⟩|⟨f,j,YC,YB,YI⟩|⟨f,j,YC,YB,YI⟩:=h.ubv high;exact ZkJ 10 A x V av d M D cm y P W f C B K E;exact Zjk 0 x D V M d cm y m f P W YE B C K E;exact ZkJ 12 A x la M d av j D cm W y P m un K E;exact ZkJ 9 A V j d ay D cm y m f P W n E K C;exact ZkJ 9 A V j d ay D cm y m f P W n E K C
+end ube.ubf
+end
+namespace uga.Frame
+open FQ RationalRows ube.ubf
+theorem xVO (z:wb9) (pay:_A6 .p 32 z):xJJ z:=by
+ have h:=pay ⟨2484180,2484180,-1136420,205323,1129094,-1334277,-431085,28950,195023,1970673,62094,266309,-400170,1354225,0,0,66714⟩ (_d3 qcJ)
+ dsimp only [xJJ,holds,coords,xu5,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/1*h
-end ProximityPrize.SubmissionBinaryLower.uga.Frame
-
+end uga.Frame
 section
-set_option maxHeartbeats 95000000
-set_option maxRecDepth 7600
-namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
-theorem cast76xa3k0:Rules53 .a 1024 ⟨25529238,25529238,-32126984,7459716,18511766,-25971342,1784587,0,4000000010,66910786,646011,4431917,-17443415,5734731,822004,0,943701⟩:=rC [L 0x25cba29451c12d5a5f45409e8433508428a95d8010039995501c8af4401c74c5141,L 0x2b29bb18020c15a61e4008106c3dc55871398b23600901b0f7150020118f3f828009006000c015997f80080206d031c560112d06e00080150933400201,B3 2 0 (L 0x8032b10840310150031004400) (L 0x48b698a0a09b60c150609b2903cbe200b4e2d86d5809eabe93cf2e4049a88d95d8901b8810aaf200253f10e16d902405b1ed3ea408a96301f2e671f3a00260408d380904822a8e9de01) (B7 0 (L 0x1ad506e67085bba724dc240307aa7bbdd9086d11579078a80fa1cc80ee99054c031f99b2401e6a1e10814a0075031001a53c02ffc9020161c9691a41108317f00801a66343be601) (L 0xc755ca7af891ca374d29ce025e96a1b14090d4bf1fdda4d28048fc1732248a0062f83d0b0a2817d738ebb6f0a01e2a41006c979661d090084e0b3a0bce81136c85f40c9007aac68f1eb281) (L 0xacf05ef40f2841acf42c0af4a1ce7245f8ca02804d70a3f090ee0a065df76e8037c38ef6edaa0481d9791b75680aa2a7d22874a028eab100934c2e031c900b446ae8ba4a81ae2fc42600abd630545643) (L 0x141ca48822024d690608e81e3fb8ce182fa5da27870e468d3858a00c12edccdb800c360d4e5a0114c0e9249a9004fd8c011f6ea4ae8016045c61a2011c8c3828700de3cc175c3) (L 0xc7ebbcb1c27c45353b880e18faebf86a405fe32d6f2390090a0c523201a4d173db8a9027a18c08eab2067e800ae8459737242299ce3b4f80096da12cb8242) (L 0x3920adc6de093d48ff9b2a91cbffeb339c23baeae46880e863769403081516c4f900c3175f72fa414f27eb738e9013088c04484ad34a800543057797a416a255b0a703600f3271c3) (L 0x30bd9e56481bdacf50bee0234aaa4cc8291c9ee47279c23c6ad292880c47abbef6ea402d18538b779007de6eb2ffa41502173251e9013448c0455cac2fa80055164546ba416d39f17a703600f3271c3)),L 0x25cba2954c8af440d5a61e5409e838b508428a95d8010039995500467c1150071d38541,L 0x30b483898b110f9f55c827f42e7e182189d2e938800443e7d572029572362a58004d1c486b7e4012ebbd73b4903b30ad3c860020a52d67aa9007d98c01c42110de801864d410ca00,L 0x902a28967045cab8955200c83c453e72481691b17202132564f608948db9e1c150a0d292701c0f536c1c1d708285005441aa94201314195d9a800bd880d0e1c37f700aa8bfeb9c3,L 0x6fb4c006093fc1f2f002462823802d7088ac12b4002441b630314a00a027e82827002412e01d189c00a00b1001007c8998e1809009f4c0c500240bc09de64ad9009b23d9f80241,L 0x31138d95ea00891628a0701dcc265d44240339580134e90a2458a281c21411fd74b491937529ed5c299145dab8805f9599f8ada43aded13f9b09072c1c1f632a40c3463007fd2fc6a8640afbe2ba3e80057a3578a8240] [B2 44 0 (L 0xb2ce33a00028023bb492c00900819ca2230028323bb492c00909111bac8002461e6bc4871808d53a3400024020dd5dc008006999b0321c6834e824a3c800a0510001003d32e940009048d667e3800280) (L 0x1e3303aa8ca4b12912c9ae3a2421a2c20c508beb1a30df65fda0239b7ce425d0a00824e95f8fa401c7d821b14beb0d8674d4cd2128149a084501090d67b8f528025889bc401fa009919ed0669bac0),B2 44 0 (L 0x1606412c009018d37f235002831606412c0090bc96270e002462486d1c2b8090c1a1f800241212fffa4c2ba0c9d4bbf8002415580040133cb58e002414af0c69400900b1ca481d00280) (L 0x1df6dc3664a4b13c205e78ba2421a3034cce8beb1a7112b9f5e0239b7ce425d0a00462721d0fa401ed70ca4a4beb0d916aa9f72128149a084501090d67b8f528025889bc401fa049919ed0669bac0),L 0xe33655c00800807d5bf50028021d6364e0090b8cd9570020272fc06bc0091be4c8e60dc476960c7583900861f55d7002842040040074190d500240194813d000900711173780241,L 0xe33655c00800807d5bf50028021d6364e0090b8cd9570020272fc06bc0091be4c8e60dc2194813d000905ce670d9e0e402187d575c00a1081001001d06435400900711173780240] [B2 45 0 (L 0x1eb4c7a802065af85c79270a1ceac2ee6ba828614640c959812b4765341024318492f26764a137354100c6bec30b909006629cb09e3e803d48887d848a049171303df3e80) (L 0xeeef14e56800fca33c1c252801991db27cb2a0bbbbc5395a02ea5c120aa69185ee48fcda044be15865489087d585a6589e811535d1c3b4ca0d832e900571d4055c290081db9ee18228030305e6d60aa0494d3f4fad4280),B2 45 0 (L 0x6aac1e4008190ae60de0272872c336936da8a1846d64c16a07809f310328004068157b30284a155440244c9c23392417e790b9c1090065553a4aa868022ed3144d7ca0465553a4aa8680) (L 0x5c8c9a256800ab98441625280110ced7c8b2a0972326895a028b95020ea691b730bd7e9c716b8c156027a07892ea30d3243408ba400e85bf4070a41329944954890079acc968d42803691085120aa0479acc968d4280),B2 45 0 (L 0xa9ddf18020616569e60c00a1fd11a8cc0024670cd625f710a88b2ec002422e8d906600900db34a748024435c00400c17f1630024245a1fbd880909bf131e220240) (L 0x105858bac8007e2aa8bfca28039460100bb908416162eb2023e15d9497691a1b665f8dc41933cb1968909cdf137a4ca4170b6bbcafc90c80989001ceef9d68a908404c62944ce80252c66ec71ea044699555aa6e80),L 0x6a0cdeaa70cf1abeb11c1570004044fdcd3d825700040ae580049862e3831d29e9c5d1c11659c67470d98405bcc5de6053fd74e182,B2 45 0 (L 0x4e6651600818b6469ed9ff2871e927dba1e8a1b40ff209dc43b396469819046bec34643e402985b61482902586fca4302446df744018bdea1a61240e3f422ebdc900404a2d4f22680) (L 0x8917ba15a1914a532e8c0200502932de00900884edab40242294cba300808637b2b7c024629fb0fa171194813d0020220668905809047111737802438100301d0643540200564cfeb6a190053549a780240)] [zc8,zc9,L 0x81aef4a588910abf0cd002026a679e14c99185b57ece9c4f2179950580231d3d762e02df95864c9291050661001216dd5778903f06b9d3820113a591e64f9024faca752a241,L 0x1225776f00244261c01600808a1f645020246143ee0bb70a346ce4002021104ca1c009046e2342e202403b894e5e00912d000c0a1ff3c40080121b96ff0203,L 0x1225776f00244261c01600808a1f645020246143ee0bb70a346ce4002021104ca1c009046e2342e202403b894e5e00912d000c0a1ff3c40080921b96ff0203,B2 30 358 (B2 11 0 (L 0x339dc594718ac46e618b0369f5821915e8514fcc71618420007332a9428c78755017479009813f00f00600654d87980) (L 0x10214db9873c5c72661cfc03d017d6d88515fbd82e182bda1d966068008fff5250b194b25405791a0a60bf00f00180)) (B2 36 0 (L 0x838e7f98530d584044c47a75853abf6e51c75cdc0d811915e8514c3561022e665006048001cccaa5046e282d432a00a00602a7790d40) (B2 34 0 (L 0x5fe57bd85cf748b51e6efd49471d621e760496837145cf748b508a00d915813000accbfd4177efa40ca77b87d81cae0875004cae90980) (L 0xa33798f620726fd05be281f2639d7f5c1508c56f07151b7b8910a0466c20171e4a771c262eda2a17008ba5187420111c534882800c17fc29831f02dbb9c800698c2935201))),B5 0 (B2 30 341 (L 0x1c4830b9e816b0d2e841c4b94c6c362444a1653ea0529a77e8670071d4a48dc024d0695ef80c76f0fc826011e62006d591579c017cfcb3870252098089c3721e4bf60466e19010a00) (B2 34 0 (L 0x225f3ae16205ac1423ef7106a600539ca212529ce881054cae585c01191242a6800447d3ff3a03365241fb9805170803ec61a8c700dab6fec1c015505747480c41832b99c131c13c13e800a7849744e00) (L 0x50c32bfa7144c893641c41496b6b6253977905206e280c7005732f09824a71d76470551161081c136100c2657b9802a54f7860042010e49c3cae0875123d884f982))) (B2 30 341 (B2 11 0 (L 0x673b8b18e7a22aee6146c796cd813f877af605da0295434000e6655140322bd05004dbe481811b1ec266044edbd943b74a4836018cffb3180) (L 0x48212a6614673b8b18e16e2c2261e281751412cb4a5504f8f6a91814000e6655140322bd05004dbe4818313b6f6504ee0f76d81226a6516018cffb3180)) (B4 1 zc29 (L 0xa28a96e61c9ad95098d4386aa6620c000025817a8e020605000399954500c8af4140136f92060c4edbd94116ef84b6005739239806533bdb6032f888940) (B2 31 0 (L 0x42f1004400) (B2 12 3389 (L 0x20f71ed98726b6542636e566194820a8f2d605ea38081814000e6655140322bd05005e9597185371de1760455ffd9d801a737c5049bf47098015ce48e6075e43100) (L 0x7e9f6698726b6542636a481e94667d3840045c57858278eeb40605000399954500c8af414071d3845149abea35813726fd508e0841b98015ce48e6049db7b140))) (L 0x1adc45698726b65426371b4a494814733ff605ebe7299814000e6655140322bd05004dbe481841838eb2600cba036d81128d7bd6004edbd9412a5b5f2600573923980))) (B2 33 0 (L 0x8e9c24a1c54d1d9b2605d2664058d59078413b290f6981e985145048bb840d1c3181005665fe18012d06e0601d275b01837649c450449299d79c0f294c95010415f5b1c0) (L 0x80910344071000c01)) (L 0xd1146b7de4ca14d8fdd3857fa812c1a9ed5ed930bb1162112059282b89866900651a046345a801f7b654b556a0d58a04dbfd2a818b154401f4b0896392406d07d04c10900aacd287a7f2832a1a4875d89005ed0c8eb203) (L 0x206e01e53393cc153a2082550a52c15b54a0b09d94b3162eddad5124526d37f3aeaebb013ab72cef76eec080df65690cfdb0e8ea8377440d2c1159bc646004dca054d94d2c010f07dc57750b01a7efebd433d2c34c8133bbcfba007e51c2e4fb683),L 0xd5cead74a815fe50d7a0a046705da77724f21e4d982f80394b8708a1852056600b98eea19701f931a4eb603179de069a8044f18c111cbb74be800c02eb37d203,L 0x85b9ec2aec0a16445caa6d3c2845e01bc70009088cfc4a0296a8631f0ec1b880846839dc59028234f6900d598a0592e9ad7882a80e412bc42c891059f34140143d0925110a00887d7db368e82,L 0xc18fa4a00091174299b0020281f8e57000918c5b61a59c21784898000908910c90f00241336d75280090344c9d62002441e0004006bff7d800240178a1634b805076ae90d2e41,L 0x5c1d70f941f8b10451febfc9d2823d82a7ce8724b184a29b7d5b242b045c532c90a0170a504987e41f144b980a27a045c6e27f8e11ac06104090caaaab13836fd140ca5e9a44004a04523e11c2d812c1,L 0x17610d2d0002873f0c3134800a184328addb202b0c65ee0009029541c380201aca716e200904561b6186002805fa542f5000a138600100caf23df800903dd9bf9776e41] (by decide +kernel)
-end ProximityPrize.SubmissionBinaryLower.ube.ubf
+namespace ube.ubf
+end ube.ubf
 end
-namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
-open Lean (RArray)
+namespace uga.Frame
 open FQ RationalRows ube.ubf
-set_option maxRecDepth 25000
-set_option maxHeartbeats 240000000
-theorem LF6061 (z:Site74) (pay:∀ (d:Line53),ub6 .a 1024 d → 0≤T0 1024 z d):F6061 z:=by
- have h:=pay ⟨25529238,25529238,-32126984,7459716,18511766,-25971342,1784587,0,4000000010,66910786,646011,4431917,-17443415,5734731,822004,0,943701⟩ ⟨by decide,by decide,by decide,cast76xa3k0⟩
- dsimp only [F6061,holds,coords,R6061,qval,coord]
+theorem zUN (z:wb9) (pay:_A6 .g 32 z):jC4 z:=le_refl (0:ℚ)
+end uga.Frame
+section
+namespace ube.ubf
+end ube.ubf
+end
+namespace uga.Frame
+open FQ RationalRows ube.ubf
+theorem zjS (z:wb9) (pay:_A6 .g 32 z):zBA z:=le_refl (0:ℚ)
+end uga.Frame
+section
+namespace ube.ubf
+end ube.ubf
+end
+namespace uga.Frame
+open FQ RationalRows ube.ubf
+theorem xT2 (z:wb9) (pay:_A6 .p 64 z):jyz z:=le_refl (0:ℚ)
+end uga.Frame
+section
+namespace ube.ubf
+theorem zW9:Rules53 .g 32 ⟨65146,65146,20,45,70,25,-2,0,10,-24144008,0,0,754621,0,0,0,0⟩:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨f,W,O,V,U,d,P,N,I,R,S,x,o,j⟩:=h.basics
+  have B:=h.q.hv.1
+  have C:=h.q.he.1
+  have E:=h.q.hi
+  have F:=h.q.hc
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨n,Q,G,m,J,s,g⟩:=h.noG hz
+  change Zero45 _ _ _ _ _ at cost
+  obtain ⟨A,D,M,K⟩|⟨A,D⟩|⟨A,D⟩|⟨A,D⟩|⟨A,D⟩:=cost
+  exact ZaL 14 A I F B h.q.hK C E;exact ZaL 15 A G I F B C E;exact ZaL 16 A G I F B C E;exact ZaL 18 F A N G h.q.hr C B E;exact ZaL 17 F C B A J P O E
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 I f hw hf hp cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨V,S,J,Q,P,n,M,R,U,N,O,m,j,W⟩:=h.basics
+  have B:=h.q.hv.1
+  have C:=h.q.he.2
+  have E:=h.q.hi
+  have F:=h.q.hc
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,her,lf⟩:=h.outside I hw hf
+  obtain ⟨cost,more⟩:=cost
+  obtain ⟨A,D⟩|⟨A,D⟩|⟨A,D,K⟩|⟨A,D,K⟩|⟨A,D⟩:=cost
+  exact ZbG 18 h.so h.b0 F B M J her E I C;exact ZbG 17 A h.so F h.b0 B J her E I C;exact ZbG 22 A ef F h.b0 B J her E I C;exact ZbG 20 F A B hw J her E I C;exact ZbG 21 F A B hw J her E I C
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev K o hk hs hv hL hX cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨m,I,f,V,U,x,j,W,J,R,S,s,Q,n⟩:=h.basics
+  have A:=h.q.hv.1
+  have B:=h.q.he.2
+  have D:=h.q.hi
+  have P:=h.q.hc
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v<=r:=by have:=h.q.hv;have:=h.q.hr;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+  obtain C|C:=h.step K
+  specialize eqn C;simp only[Mode53.spec,ubL,ubM] at eqn;obtain ⟨F,E⟩|⟨F,E,N,O⟩|⟨F,E,N,O⟩|⟨F,E,N⟩:=eqn;exact ZbG 19 P hk hs J I A D K B;exact ZbG 19 P hk hs J I A D K B;exact ZbG 19 P hk hs J I A D K B;exact ZbG 19 P hk hs J I A D K B
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact ZbG 23 Q hk hs J I A D C B
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨l,s,x,n,m,P,d,o,g,Q,R,ay,j,rb⟩:=h.basics
+  have A:=h.q.hv.1
+  have B:=high.eq
+  have D:=h.q.he.2
+  have E:=h.q.hi
+  have J:=h.q.hc
+  have N:=h.b0
+  have f:=h.so
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have O:=high.hi
+  have ie:=high.src
+  have hw:r+1<=w:=high.hw
+  obtain ⟨S,la,lb⟩:=h.peak high
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  obtain F|⟨F,M⟩|⟨F,M⟩|⟨F,M⟩:=h.bucket O
+  specialize one F;simp only[Main,Mode53.spec,ubL,ubM] at one;obtain ⟨C,I,K,V⟩|⟨C,I,K⟩|⟨C,I,K⟩|⟨C,I⟩|⟨C,I,K,V⟩|⟨C,I,K⟩|⟨C,I,K,_⟩|⟨C,I⟩:=one;exact Zaa 6 A h.q.ha C B f h.q.hv.2 hw N O;exact Zaa 13 A h.q.ha C B f h.q.hv.2 hw N O;exact ZsP 11 f J P la B C hw N A O D;exact ZsP 8 f C la B P J N A E O D;exact ZsP 9 f C la B P J N A E O D;exact ZsP 10 f C la B P J N A E O D;exact Zrk 27 J C P B S Q R A E O D;obtain ⟨U,W⟩|U:=se F C;simp only at W;exact Zdf 0 J C P B S Q R A E O D;exact Zdf 1 J U P B S Q R A E O D
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact Zrk 24 Q R la B S P M N A E F D
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact Zrk 26 Q R la B S P j N A E F D
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact Zrk 25 Q R la B S P M N A E F D
+end ube.ubf
+end
+namespace uga.Frame
+open FQ RationalRows ube.ubf
+theorem wjy (z:wb9) (pay:_A6 .g 32 z):wpO z:=by
+ have h:=pay ⟨65146,65146,20,45,70,25,-2,0,10,-24144008,0,0,754621,0,0,0,0⟩ (_d3 zW9)
+ dsimp only [wpO,holds,coords,wqf,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/1*h
-end ProximityPrize.SubmissionBinaryLower.uga.Frame
-
+end uga.Frame
 section
-set_option maxHeartbeats 95000000
-set_option maxRecDepth 7600
-namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
-theorem cast76xa0k0:Rules53 .a 1024 ⟨57448320,52352588,-49621012,19128032,21867681,-40995573,-5093808,0,17690269,55904250,0,0,-18206495,5595546,1096511,0,921371⟩:=rC [L 0xf6f77752918404dc0ee5305c65ef9808fbc04084573c7d80100383c6d0110bb3f50048f795181,L 0x6477dfc0082874a1ce002018854f40071064eb3ed872130fd60080193acfb00201682daba0080180080545aa2007007eecde3ee0164637a007004435c000201,L 0xf6f71f52868404dc11a52042ecfd4317198426023ee5102115cf1f600400e0f1b40123dead41,L 0x3b7eff5468faee4113704d14810bb3f50c5c66241808fb7a4084573c7d80100383c6d001c1e2950123dee141,L 0x24898777782966cc7919c0421d0aee714b36525422187393f70c75e2576fa0012007bc0702cd949001c122cb40d1f800804801c2c451b701957b6255c0,L 0x1d83ef43c8077956ca31c614b87826c81854da1818242672208712826f0b61c046f4bcd7480513a380c22003f82004a2b7ec0e0037cbf32870570e8fed81,L 0x171989000810b27c94c0201b8cbdf508c8c6f401c417fec698080064f4a401c13416d5d00800c0080bc613e60700a8b54401c095b4107f700886b8001c1,L 0x58c9f6d5201f0b9bdc071aa1bf1a91c0c96066c61444102358226f3eeac70671094e51c3350487640804a1b18d0b200254202600f0c25c020bb2adc700a8c6dab1c0] [B2 44 0 (L 0x886b80002011de1dc4008184db9b0002001e1000515de1dc54242ecfc007046533c2dc60351ae78c0080500080383c6c007048ae78f80200) (L 0xaaa1f618751ab7cc6261767e141328af0860493d999438001c1e3614058195950115cf1f180),L 0xbff634c00819719890002062ffd8d360b231bd001c14c00664d3803416d5d0020264f4a40070700080a8b5440070621ae0001c0,L 0xbff634c00819719890002062ffd8d3610b99a1c34e00d05b5740080993d29001c1c00202a2d51001c0c8c6f40070221ae0001c1,L 0xbff634c00819719890002062ffd8d360b231bd001c1326c3e4d3803416d5d0020264f4a40070700080a8b5440070221ae0001c0] [B2 45 0 (L 0x37fd24b871d5b9d85e9c146ee003626beb8561831751e8a0712a040939e9b860046cd7a81c02f22136870472b8ffe1c0) (L 0x4cded341280931da6b002066ece7d2c08184c769ad84f0c6969c709429d791a20128e63aa0080f99080ca51608c70132c77426600751b902b88056ef919cd600),B2 45 0 (L 0x17fec69871c99727ec9c11575be763638200418448100fd0fe61814b4a9b8602dd09e3180d7efba8606dd09e3180) (L 0x412c28e1e809f56a8a002067b140df408187d5aa2987455ff7d58804b5b73180203ffc20382e5ce51c110b710304801e875c300e00d2ec17c88805e875c300e00),B2 45 0 (L 0xaaa1f6187483295e6058a4450985d9f850ef21351448001c1e361428ff5275084573c7d80) (L 0x3dee6285a80840d3eb900246b86fe1dc0819034fae584190c5210c80910ea14822014413a520080c5fd0c0150c1d2bc80b06b592bf6001cb0087d989076ae6db02600),L 0x1fa1f66670fbfcf07d89e6ff5a0624ab084f7d6dec605550cc01831e10069714a9811f5eeb6607b13cf140,B2 45 0 (L 0x77f9e0f871f0ccd0929c1502b99b627cbcbbc18185821a8604a3f97201c41682004f14f7e1c02f221368700dae6ab81c0) (L 0x652bd8660cbff634d892e3312062d918de94231915fc6044435c01836001516a894040445c460043462f980)] [zc8,zc9,L 0x35529ce61c70595298b5168f186031a6c8142617e7866128008c970e5029d41d941924d015011c0915981,L 0x15543ec187849713662442ecfc18225ae1946048d7acb9803f8b5d06104040e0f1b0501ab0b9543,L 0x5550fb061ca5499698910bb3f06056d12b718025ae1946048d7acb9803f8b5d06104040e0f1b0509ab0b9543,B2 34 0 (B2 30 358 (B2 11 0 (L 0xaaa1f651d88511062e4369360885d9f94125ba6f660d1089e398420007078d9429ef4ad501962c37982422a100600a9f429180) (L 0xd54a739877c6482261d08a8501a7507651638b8b198259f71666068008c970e508425db85806ebae5660c422a1001c0)) (L 0x5c5b3666157a4ea947302b7ae61d7323f1d8164637a5157a4ea9425557e16605800545aa2504d1c9e5434e3f6a8602115080180)) (L 0x27fdf5a9871734317e71f19f8d011f5f1626047a9ba1431aa8a85271078401a5c52a608c71928d8014c30b0270c422a1001c2),B5 0 (B2 30 341 (L 0x74912a7614bff634d882bbcad461548ff9dd85fff2f150184965540b18a1276164007e87f35025a54dd40290b578615ede8afd80) (B2 34 0 (L 0x10dee9d6393704d1463e7fdb5111448d541a261f15073cda7d416ba050504400e0f1b40042ecfd4048f7b850a4813b1425d9100503ffcbc540) (L 0xca72f5d86439c6bb61fa50e71465d913107526331801350d3508fd0d645814a5b181604c002a2d51500c8c6f540dae72850bebb3114518994d36044e7b7a180))) (B2 30 341 (L 0x1c9a312616aa87d9489b8268517e5112945187ecb5049e7f12d8520007078d94021767e50247bdc1456934d55045d9100180) (L 0x86f74e9857070585055d29b5469b8268519f3fed94615e77f46062891a94320007078d94021767e50247bdc14212409d860bea530940574a6d502ec880140)) (L 0x38f0551e1c524b711ee704d39f8b1dc6419b03e071869432144c3d05fa60070e14159c0aabf27d27176040bdcbec8603877f4a1803d9103407091a4a5c81c250d9e056700d39f8b1dc0) zc16 zc16,L 0x87e1a530c09150a5d13a3c2472c60bd53ec9194ece88d82d0f261c3080609f3e24aa001eb379525c9029d9d11802004e8ff7efbe9171f40c1af92a42f08007abe4b7bd643,L 0x77333168c0915aa54ea43c247329ed67cf2918401a4618214e6eba4309051947cb8092403af7b9d05c90080348c0020058e2f05dbe9144ff410011903eeaf09007abe4b7bd642,L 0x7ff978861f6b9ca01891918de8608c763de58121098166021d688598418100545aa21801584dc504dae701181,L 0x7ff978861d2a9f38d891918de860640fd675802d9f905604842605980875a21661060401516a8860491ef56181,L 0xaaa1f618748f7b806261767e142c2ade5506c0cac9402d1e0b26120007078d850247bd5941] (by decide +kernel)
-end ProximityPrize.SubmissionBinaryLower.ube.ubf
+namespace ube.ubf
+theorem zY4:uAos .skip 32 ⟨123466465,100855794,-197194099,45221385,54120302,-97852522,-28654159,-372254,30547724,115579012,0,13105296,-29156200,6402744,4890961,0,0⟩ 0 3201370:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT yW yJ h lev hb0 hz cost mix jet _
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨l,S,d,m,x,av,uk,ur,g,yn,R,ay,cm,rb⟩:=h.basics
+  have B:=h.pay.pole.1
+  have C:=h.q.hc
+  have D:=h.cz
+  have F:=h.q.hi
+  have I:=h.limit
+  have N:=h.q.he.1
+  have P:=h.q.hL
+  have Q:=h.bi
+  have U:=h.q.hr
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨f,J,K,n,j,az,ar⟩:=h.noG hz
+  change Zero45 _ _ _ _ _ at cost
+  simp only[Zero,urn,urj] at jet
+  obtain ⟨A,G,s,o⟩|⟨A,G⟩|⟨A,G⟩|⟨A,G⟩|⟨A,G⟩:=cost
+  ·have O:0<=yJ+2*z:=by clear*-jet A h;have:=h.cz;omega
+   obtain E|⟨E,W,YD,YC,YB,YA⟩:=h.vCases
+   ·obtain M|M:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0)
+    ·exact ZaK 4 h.q.hs D M O A K g S Q F G B C E
+    ·obtain V|V:=ubS h.q.hp (by decide) (0)
+     ·exact ZaK 1 D O J A K l I M R G B C Q F E
+     ·exact ZaK 3 D d A O m h.so I R h.b0 G C V h.q.he.2 F E
+   ·obtain M|M:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0)
+    ·exact ZaK 2 D M O G B C Q A J S f n F E
+    ·exact Zac 3 R M W
+  ·have O:-64<=yJ:=by clear*-jet A h;have:=h.cz;omega
+   obtain E|⟨E,W⟩|E:=h.noGPay
+   ·exact Zla 23 E Q A K h.q.ha R J N P U O D B S C
+   ·exact Zla 26 U I A K J R N O P D E C Q F S
+   ·exact Zla 25 U I A K J R N O P D B C Q F S
+  ·have O:-64<=yJ:=by clear*-jet A h;have:=h.cz;omega
+   exact Zla 27 U I A K J R N O P D B C Q F S
+  ·have O:-64<=yJ:=by clear*-jet A h;have:=h.cz;omega
+   exact ZaK 0 U I A K J R N O P D B C Q F S
+  ·have O:-64<=yJ:=by clear*-jet A h;have:=h.cz;omega
+   obtain E|E:=ubS h.q.hp (by decide) (3)
+   ·exact Zai 3 h.q.hv.1 A j f E
+   ·exact Zla 24 x A m I h.so E f n R P O D Q C F
+ ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 I N hw hf hp cost mix jet
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨o,U,j,Q,P,V,m,f,n,W,M,x,O,s⟩:=h.basics
+  have B:=h.q.hv.2
+  have D:=h.q.hi
+  have E:=h.q.hL
+  have F:=h.limit
+  have S:=h.cz
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,her,lf⟩:=h.outside I hw hf
+  obtain ⟨cost,more⟩:=cost
+  have K:-64<=yJ:=by norm_num[urn,urj] at jet;exact jet
+  obtain ⟨A,C⟩|⟨A,C⟩|⟨A,C,R⟩|⟨A,C,R⟩|⟨A,C⟩:=cost
+  obtain J|J:=hf;exact Zog 16 P A Q h.so F M h.b0 E K S N O B J D I;exact Zog 23 A h.so J M K E S N V B h.b0 h.pay.pole.1 D O U I;exact Zog 13 P A Q h.so F M O I h.b0 E K S her N B D;exact Zog 22 h.b0 P ef h.so Q F M O I K E S her N B D;exact Zog 14 P Q F M O I K E S A h.bi hw her N B D;exact Zog 15 P Q F M O I K E S A h.bi hw her N B D
+ ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev V S hk hs hv hL hX cost mix jet logs
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,j,l,n,f,o,uk,d,ue,g,U,ay,x,rb⟩:=h.basics
+  have A:=h.pay.pole.1
+  have B:=h.q.hi
+  have I:=h.q.hc
+  have J:=h.q.hv.2
+  have O:=h.so
+  have P:=h.cz
+  have Q:=h.b0
+  have R:=h.limit
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v<=r:=by have:=h.q.hv;have:=h.q.hr;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+  obtain ⟨D,nu3,lmu3,xmu3,nuq3,rest3,eqn3⟩:=jet
+  obtain F|F:=h.step V
+  specialize eqn F;simp only[Mode53.spec,ubL,ubM] at eqn;specialize eqn3 F;simp only[urn,urj] at eqn3
+  obtain ⟨U75,nu,lmu,xmu,nuq,lo,ud⟩:=uq7 nu lmu xmu nuq nu3 lmu3 xmu3 nuq3;obtain ⟨⟨C,N⟩,K⟩|⟨⟨C,N,m,s⟩,K⟩|⟨⟨C,N,m,s⟩,K⟩|⟨⟨C,N,m⟩,K⟩:=wms eqn lo eqn3 ud (by decide);obtain E|E:=nu;exact Zqg 13 E hk O U K P hL S o J Q A C I B V j;obtain W|W:=ubS (show (a-a%2)%2=0 by omega) (by decide) (48);exact Zqg 12 Q W O hs hL K P S E B A I C f j V;exact Zog 6 hk O Q hL K P A I R f W U F S h.q.he.2 B;obtain E|E:=nu;exact Zqg 14 E hk O U K P N S o J Q A C I B V j;exact Zqg 9 f hk n O R U Q N K P S I E C J V B
+  obtain E|E:=nu;exact Zqg 15 E hk O U K P N S o J Q A C I B V j;exact Zqg 10 f hk n O R U Q N K P S I E C J V B;exact Zog 7 hk O R U Q S rv d n C K P A I F B
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y
+  have K:=rest3 (by omega);norm_num[urn,urj] at K;obtain C|C:=nu;exact Zqg 8 hk lmu C O U o rv S h.q.he.2 K Q P A j x F B;exact Zqg 11 f hk n O R U lmu C S rv J Q K P x F B
+ ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 high cost restY mainY jr jm logs
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,x,uv,d,uk,ur,ue,yn,U,ay,cm,rb⟩:=h.basics
+  have A:=high.eq
+  have C:=h.pay.pole.1
+  have E:=h.q.hi
+  have F:=h.q.hc
+  have I:=h.q.hv.2
+  have K:=h.cz
+  have M:=h.q.hL
+  have Q:=high.w2
+  have R:=h.so
+  have S:=h.b0
+  have f:=h.bi
+  have o:=h.q.hv.1
+  have s:=h.q.he.1
+  have YC:=high.w5
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have hg:=high.hi
+  have m:=high.src
+  have hw:r+1<=w:=high.hw
+  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  obtain D|⟨D,W⟩|⟨D,W⟩|⟨D,W⟩:=h.bucket hg
+  ·specialize one D
+   simp only[Main,Mode53.spec,ubL,ubM] at one
+   specialize jm D
+   simp only[Main,urn,urj] at jm
+   obtain ⟨B,J,j,YE⟩|⟨B,J,j⟩|⟨B,J,j⟩|⟨B,J⟩|⟨B,J,j,YE⟩|⟨B,J,j⟩|⟨B,J,j,_⟩|⟨B,J⟩:=one
+   ·have O:-64<=yJ:=by clear*-jm B;omega
+    exact Zaa 6 o h.q.ha B A R I hw S hg
+   ·have O:-64<=yJ:=by clear*-jm B;omega
+    exact Zaa 13 o h.q.ha B A R I hw S hg
+   ·have O:-64<=yJ:=by clear*-jm B;omega
+    exact Zog 19 hw m R B A U J O K C F d o S hg un
+   ·have O:-64<=yJ:=by clear*-jm B;omega
+    exact Zog 2 B R A U O M K m d I S C F E hg un
+   ·have O:-32<=yJ:=by clear*-jm B;omega
+    exact Zog 3 B R A U O K J m d I S C F E hg un
+   ·have O:32<=yJ:=by clear*-jm B;omega
+    obtain P|P:=ubS h.q.hp (by decide) (11)
+    ·obtain N|N:=step53 i (0)
+     ·exact Zog 4 B la P A U O M K d o x F un S hg N
+     ·obtain n|n:=ubS h.q.hp (by decide) (10)
+      ·exact Zah 22 h.q.he.2 B R S A n I h.q.ha o hg
+      ·exact Zog 12 d B x A R U S O M K D F n m I N
+    ·obtain N|⟨N,V,YA,l,YD,YF⟩:=h.vCases
+     ·exact Zog 11 d B x A R U S O M K D F E P s N
+     ·exact Zog 25 U O M B A P m I K C F f YF V D E
+   ·have O:-64<=yJ:=by clear*-jm B;omega
+    obtain P|⟨P,YB,YK,YJ,YI,YG⟩:=h.vCases
+    ·obtain ⟨N,V⟩|⟨N,V,YA,l⟩|⟨N,V,YA,l⟩|⟨N,V,YA,l,YD⟩|⟨N,V,YA,l,YD⟩:=h.ubv high
+     ·exact Zog 26 Q d B A lm U O K J N F f E s D P
+     ·exact Zog 9 A N x B V Q U s O K J F f P E D
+     ·exact ZmM 0 N x U O K J B A lm h.q.ha V F f E D P
+     ·exact ZmM 1 N V x B A lm U O K J F f m s D P
+     ·obtain n|n:=ubS h.q.hp (by decide) (11)
+      ·exact ZmM 2 N V x B f A lm n m U O K J F D P
+      ·exact Zog 27 N x U A O K J B f YC E F n s D P
+    ·exact Zog 8 A B Q U O K J C YB F f m YG E D P
+   ·have O:-64<=yJ:=by clear*-jm B;omega
+    obtain ⟨P,YB⟩|P:=se D B
+    ·simp only at YB
+     exact Zog 17 uv YC x A B Q U O M K F m I f D E
+    ·exact Zog 18 uv YC x A P Q U O M K F m I f D E
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,ubL,ubM] at y
+   have O:=jr (by omega)
+   norm_num[urn,urj] at O
+   obtain g|⟨g,YH⟩|g:=hb2 D
+   ·exact Zog 24 g R A U O M K m d I S C E W un D
+   ·exact Zog 5 g R A U O K YH m d I S C E W un D
+   ·exact Zog 10 R uv YC x A g Q m U M O K W D f E
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,ubL,ubM] at y
+   have O:=jr (by omega)
+   norm_num[urn,urj] at O
+   exact Zog 20 S A R Q lm d m U O M K C un cm D E
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,ubL,ubM] at y
+   have O:=jr (by omega)
+   norm_num[urn,urj] at O
+   exact Zog 21 S A R Q lm d m U cm O M K C un W E
+end ube.ubf
 end
-namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
-open Lean (RArray)
+namespace uga.Frame
 open FQ RationalRows ube.ubf
-set_option maxRecDepth 25000
-set_option maxHeartbeats 240000000
-theorem LF6070 (z:Site74) (pay:∀ (d:Line53),ub6 .a 1024 d → 0≤T0 1024 z d):F6070 z:=by
- have h:=pay ⟨57448320,52352588,-49621012,19128032,21867681,-40995573,-5093808,0,17690269,55904250,0,0,-18206495,5595546,1096511,0,921371⟩ ⟨by decide,by decide,by decide,cast76xa0k0⟩
- dsimp only [F6070,holds,coords,R6070,qval,coord]
+theorem zhr (z:wb9) (J:ℚ) (b:4*J<=3*(2*(z.x18-z.x19)+(z.x15-2*z.x19))) (pay:∀ (d:Line53) (C E:ℤ),u9u .skip 32 d C E->0<=T0 32 z d+C*z.mix+E*J):qHl z:=by
+ have h:=pay ⟨123466465,100855794,-197194099,45221385,54120302,-97852522,-28654159,-372254,30547724,115579012,0,13105296,-29156200,6402744,4890961,0,0⟩ (0) (3201370) (_d3 zY4)
+ dsimp only [qHl,holds,coords,zQK,qval,coord]
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (4:ℚ)/2*h+(3201370:ℚ)/2*b
+end uga.Frame
+section
+namespace ube.ubf
+theorem qcO:JRulesB72 .z .skip 32 ⟨201711089,100855794,-197194099,44644284,54697403,-97852522,-8768961,-372254,32564126,146808376,0,21465240,-50195817,0,6953599,636422,730746⟩ 0 0:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT yW yJ h lev hb0 hz cost mix jet _ _ _
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨m,S,d,j,x,av,g,ur,ue,yn,P,ay,cm,rb⟩:=h.basics
+  have A:=le_max_right (T-2) 0
+  have B:=h.pay.pole.1
+  have E:=h.q.hi
+  have F:=h.q.hc
+  have G:=h.limit
+  have O:=h.bi
+  have W:=h.q.hX
+  have f:=h.q.hL
+  have s:=h.q.he.1
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨o,K,M,n,U,az,ar⟩:=h.noG hz
+  change Zero45 _ _ _ _ _ at cost
+  obtain ⟨D,C,J,I⟩|⟨D,C⟩|⟨D,C⟩|⟨D,C⟩|⟨D,C⟩:=cost
+  obtain N|⟨N,V,YC,YB,YA,l⟩:=h.vCases;obtain R|R:=ubS h.q.hp (by decide) (0);obtain Q|Q:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);exact Zcu 2 h.so Q K D M m J I C F B O E N;exact Zcu 1 K D M m G Q P J I C F B O E N;exact Zcu 0 D h.so G P J I j d C F R h.q.he.2 O E N;exact Zcu 4 P V J I C D F B K S o n N O E;exact Zcu 5 hz.hw G D M K P W s C f F B O E S;exact Zcu 6 hz.hw G D M K P W s C f F B O E S;exact Zcu 7 hz.hw G D M K P W s C f F B O E S;exact Zcu 3 x G C j g D U n o P W f F O E
+ ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 U O hw hf hp cost mix jet
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨x,V,n,S,R,W,o,m,s,j,N,g,P,d⟩:=h.basics
+  have A:=le_max_right (T-2) 0
+  have D:=h.q.hi
+  have E:=h.q.hX
+  have F:=h.q.hL
+  have J:=h.limit
+  have M:=h.pay.pole.1
+  have Q:=h.bi
+  have f:=h.q.hv.2
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,her,lf⟩:=h.outside U hw hf
+  obtain ⟨cost,more⟩:=cost
+  obtain ⟨B,C⟩|⟨B,C⟩|⟨B,C,K⟩|⟨B,C,K⟩|⟨B,C⟩:=cost
+  obtain I|I:=hf;exact Znw 1 h.so C J N E S R F P h.q.hK I Q U O h.q.he.2 D;exact Znw 6 B C h.so I N E F W O h.q.he.1 M P Q D V U;obtain I|I:=hf;exact ZlA 15 B h.so J N E C S R F P O I f Q D U;exact ZlA 14 B h.so I N E C F W O h.q.he.1 M P Q D V U;exact Znw 5 B K h.so J N E F P gr her O R S M Q D;exact Znw 20 J N E K S R F B P gr hw her O f Q D;exact Znw 19 J N E C S R F B P gr hw her O f Q D
+ ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev V U hk hs hv hL hX cost mix jet logs
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,f,d,W,m,j,g,n,l,x,S,ay,o,rb⟩:=h.basics
+  have A:=le_max_right (T-2) 0
+  have C:=h.q.hi
+  have F:=h.q.he.1
+  have J:=h.pay.pole.1
+  have K:=h.q.hc
+  have O:=h.so
+  have P:=h.bi
+  have R:=h.limit
+  have s:=h.q.hv.2
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v<=r:=by have:=h.q.hv;have:=h.q.hr;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+  obtain E|E:=h.step V
+  specialize eqn E;simp only[Mode53.spec,ubL,ubM] at eqn;obtain ⟨B,I⟩|⟨B,I,N,Q⟩|⟨B,I,N,Q⟩|⟨B,I,N⟩:=eqn
+  have lh:=(logs rfl E).1 hL;obtain D|D:=nu;exact Zqf 14 D hk O S hX I j U F B lh J V K P C f;exact Zqf 9 hk O R S hX I W m lh K D B U s P C V;obtain D|D:=nu;exact Zqf 15 D hk O S N Q j U F B I J V K P C f;exact Zqf 10 hk O R S N Q W m I K D B U s P C V;obtain D|D:=nu;exact Zqf 16 D hk O S N Q j U F B I J V K P C f;exact Zqf 11 hk O R S N Q W m I K D B U s P C V
+  have lz:=(logs rfl E).2 B;exact ZlA 20 hk O R S I N W n rv U lz K F P C E
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;obtain B|B:=nu;exact Zqf 13 hs B O S y lmu xmu hX j U F J o P C f E;exact Zqf 12 hk O R S xmu y W n lmu B rv U F o E P C
+ ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 high cost restY mainY jr jm logs ex
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,s,uv,g,uk,ur,ue,yn,f,ay,cm,rb⟩:=h.basics
+  have A:=le_max_right (T-2) 0
+  have B:=high.eq
+  have C:=h.q.hi
+  have F:=h.q.hc
+  have I:=h.q.hX
+  have J:=h.pay.pole.1
+  have K:=h.q.hL
+  have M:=h.q.he.1
+  have O:=h.bi
+  have R:=high.w2
+  have W:=h.q.hv.1
+  have n:=h.so
+  have YB:=h.q.ha
+  have YC:=h.q.hv.2
+  have YD:=h.q.he.2
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have hg:=high.hi
+  have o:=high.src
+  have hw:r+1<=w:=high.hw
+  obtain ⟨d,la,lb⟩:=h.peak high
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  obtain E|⟨E,YA⟩|⟨E,YA⟩|⟨E,YA⟩:=h.bucket hg
+  specialize one E;simp only[Main,Mode53.spec,ubL,ubM] at one;obtain ⟨D,Q,P,YE⟩|⟨D,Q,P⟩|⟨D,Q,P⟩|⟨D,Q⟩|⟨D,Q,P,YE⟩|⟨D,Q,P⟩|⟨D,Q,P,_⟩|⟨D,Q⟩:=one
+  have lz:=(logs rfl E).1 Q;exact Zaa 6 W YB D B n YC hw h.b0 hg;exact Zaa 13 W YB D B n YC hw h.b0 hg
+  have lz:=(logs rfl E).1 Q;exact ZlA 23 B la n o D hw I f P lz J F g hg un W;obtain S|S:=ubS h.q.hp (by decide) (14);exact Znw 2 C h.b0 la D B S f I Q K F J g W un hg;exact ZlA 16 D B n I f Q s uv K S o YC F O E C
+  have lz:=(logs rfl E).1 Q;exact ZlA 17 D n B f P YE g o M lz J hg F O C un;obtain S|⟨S,j,YK,YH,YJ,YG⟩:=h.vCases;obtain N|N:=ubS h.q.hp (by decide) (11);obtain U|U:=ubS h.q.hp (by decide) (10);exact Zah 22 YD D n h.b0 B U YC YB W hg;exact Znw 3 C h.b0 la D B N f Q P K F s g W un hg;obtain U|U:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);exact Znw 4 Q P s g K D F B U ay O C N M E S;exact ZlA 18 D n B g s f Q P K F O C E N M S;obtain N|N:=ubS h.q.hp (by decide) (11);exact Zal 1 YD D YH B N j hg
+  exact Znw 12 f Q P K D B N o S F J j YG O E C
+  have lz:=(logs rfl E).1 Q;obtain S|⟨S,j,YK,YH,YJ,YG⟩:=h.vCases;obtain ⟨N,V⟩|⟨N,V,m,l⟩|⟨N,V,m,l⟩|⟨N,V,m,l,YF⟩|⟨N,V,m,l,YF⟩:=h.ubv high;exact Znw 16 R D g B d I f P lz N F O C M E S;obtain U|U:=ubS h.q.hp (by decide) (10);exact Znw 15 f I P s N lz D R W O d hg F U YD YB;exact ZlA 21 B D V f I P s N lz F U M O C E S;exact Znw 14 f I P s N lz D B d YB V F E O C S;exact Znw 9 V D B d I f P s N lz F O o E M S;exact Znw 9 V D B d I f P s N lz F O o E M S;exact ZlA 22 B D R I f P j lz J F o E S YG O C
+  obtain ⟨S,j⟩|S:=se E D;simp only at j;obtain ⟨N,V⟩|⟨N,V,m,l⟩|⟨N,V,m,l⟩|⟨N,V,m,l,YF⟩|⟨N,V,m,l,YF⟩:=h.ubv high;exact ZlA 25 B D R d g uv o f I j K F N E O C;exact ZlA 24 B V D R I f j s N o K F M O C E;obtain U|⟨U,YI,YQ,YP,YO,YN⟩:=h.vCases;exact Znw 13 f I j s N K D B d YB V F E O C U;exact Zag 9 YD m R C YI U;obtain U|U:=ubS h.q.hp (by decide) (11);exact ZlA 26 B m D O o d V U f I j s N K E F;exact Znw 11 m B D high.w5 U o f I j s N K F O E C;exact Znw 10 V m D B d o I f j s N K F E O C
+  exact ZlA 27 d s g B S R I f Q K F o M O C E
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact Znw 17 R n B d g o f I y K J un YA E O C
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;obtain x|⟨x,YM,YL⟩|x:=hb3 E;exact Znw 7 x n B f I y K g o M J cm O C un E;exact ZlA 19 x n R d g o f y YL cm E YM un J O C;exact Znw 0 d s g B x R I f y K o M cm E O C
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;obtain x|x:=ubV hb0 (by decide) (26);exact Znw 18 R n B d g o f I y K E J un YA O C;exact Znw 8 x cm d n R f I y g s K o M J O C
+end ube.ubf
+end
+namespace uga.Frame
+open FQ RationalRows ube.ubf
+theorem zTB (z:wb9) (J:ℚ) (b:J<=0) (pay:∀ (d:Line53) (C E:ℤ),ule .z .skip 32 d C E->0<=d.total 32 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*J):xH2 z:=by
+ have h:=pay ⟨201711089,100855794,-197194099,44644284,54697403,-97852522,-8768961,-372254,32564126,146808376,0,21465240,-50195817,0,6953599,636422,730746⟩ (0) (0) (_d3 qcO)
+ dsimp only [xH2,holds,coords,qmD,qval,coord]
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (4:ℚ)/4*h+(0:ℚ)/4*b
+end uga.Frame
+section
+namespace ube.ubf
+theorem qhk:JRulesB72 .z .skip 1024 ⟨4000000500,4000000500,-3999999980,731563495,2546254167,-3277817522,218838687,0,2180425726,4000000010,54709673,404789421,-2180425596,4000000002,363404287,0,0⟩ 0 0:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT yW yJ h lev hb0 hz cost mix jet _ _ _
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨l,s,um,V,uv,j,g,d,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=le_max_right (T-2) 0
+  have C:=h.q.hc
+  have E:=h.q.hi
+  have F:=h.q.hL
+  have I:=h.cz
+  have J:=h.pay.pos
+  have M:=h.q.he.2
+  have O:=h.pay.pole.1
+  have R:=h.q.hv.1
+  have W:=h.so
+  have f:=h.b0
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨U,Q,S,x,m,az,ar⟩:=h.noG hz
+  change Zero45 _ _ _ _ _ at cost
+  obtain ⟨B,K,YB,YA⟩|⟨B,K⟩|⟨B,K⟩|⟨B,K⟩|⟨B,K⟩:=cost
+  obtain D|⟨D,G,N,P,YD,YC⟩:=h.vCases;obtain o|o:=ubS h.q.hp (by decide) (0);obtain n|n:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);exact Zdb 9 h.q.hK B S Q l J D O K A C E I;exact ZtY 11 h.limit n ya B S Q l J D O K A C E I;exact Zdb 7 J B o M V g K A um C E I D;exact Zdb 6 J B O Q U x K A C E I s D;obtain D|⟨D,G⟩|D:=h.noGPay;exact Zae 11 h.q.he.1 B D az W hz.hw f h.q.hv.2 R;exact Zcz 21 G h.pay.floor j F B S d Q h.q.hr A s C R I;exact Zcz 23 d D B S ue Q j F O A s C R I
+  exact Zua 0 rb h.pay.floor j B S U Q h.q.he.1 h.q.hr F A C R I;exact Zua 1 rb h.pay.floor j B S U Q h.q.he.1 h.q.hr F A C R I;obtain ⟨D,G⟩|⟨D,G⟩|⟨D,G,N,P⟩|⟨D,G,N,P⟩|⟨D,G,N,P⟩|⟨D,G,N,P⟩|⟨D,G,N,P⟩:=h.ucJ;exact Zcz 22 x G j U uv B g m J F A C E I;exact Zdb 8 x U W B m J f F V D A C E I;exact Zcz 24 B h.pay.floor N G W F U M f A V D C E I;exact Zcz 27 B P N G W U M f F A V D C E I;exact Zcz 24 B h.pay.floor N G W F U M f A V D C E I;exact Zcz 25 B P N G W F f U M V D A C I E
+  exact Zcz 26 B P N G W F f A U M V D C E I
+ ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 F K hw hf hp cost mix jet
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨j,V,W,J,I,O,Q,U,f,R,S,n,M,m⟩:=h.basics
+  have A:=le_max_right (T-2) 0
+  have D:=h.q.hi
+  have E:=h.q.hL
+  have P:=h.pay.pos
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,her,lf⟩:=h.outside F hw hf
+  obtain ⟨cost,more⟩:=cost
+  obtain ⟨B,C⟩|⟨B,C⟩|⟨B,C,N⟩|⟨B,C,N⟩|⟨B,C⟩:=cost
+  exact ZjH 25 P F gr h.pay.floor M O J Q I K her E A h.cz D;exact ZjI 22 h.so B P h.b0 E J I K her A M gr F D h.cz;exact ZjI 24 ef B P h.b0 E J I K her A h.cz M gr F D;exact ZjH 17 h.pay.floor O E J B A I hw K her gr M F h.cz D;exact ZjH 18 h.pay.floor O E J B A I hw K her gr M F h.cz D
+ ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev R U hk hs hv hL hX cost mix jet logs
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,f,d,S,W,j,g,s,l,m,n,ay,x,rb⟩:=h.basics
+  have A:=le_max_right (T-2) 0
+  have B:=h.pay.pole.1
+  have C:=h.pay.pos
+  have E:=h.q.hi
+  have J:=h.q.hc
+  have N:=h.cz
+  have O:=h.so
+  have P:=h.b0
+  have Q:=h.q.he.1
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v<=r:=by have:=h.q.hv;have:=h.q.hr;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+  obtain I|I:=h.step R
+  specialize eqn I;simp only[Mode53.spec,ubL,ubM] at eqn;obtain ⟨D,K⟩|⟨D,K,V,o⟩|⟨D,K,V,o⟩|⟨D,K,V⟩:=eqn
+  have lh:=(logs rfl I).1 hL;obtain F|F:=nu;exact ZgS 8 F hk O C j f B D lh Q P m n A E R J N;exact ZjH 19 O hk C U W S P B lh A F E J D N R;obtain F|F:=nu;exact ZgS 9 F hk O C j f B D K Q P m n A E R J N;exact ZjH 20 O hk C U W S P B K A F E J D N R;obtain F|F:=nu;exact ZgS 10 F hk O C j f B D K Q P m n A E R J N;exact ZjH 21 O hk C U W S P B K A F E J D N R
+  have lz:=(logs rfl I).2 D;exact ZjI 23 O hk C P rv s S B lz A Q J E I N
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;obtain D|D:=nu;exact Zpc 10 C lmu D hs U j rv h.q.hr B A h.q.hK E f x N I;exact ZjH 22 O W hk S lmu D s U rv C P A E x I N
+ ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 high cost restY mainY jr jm logs ex
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,f,uv,n,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=le_max_right (T-2) 0
+  have B:=high.eq
+  have C:=h.q.hv.1
+  have E:=h.q.he.1
+  have F:=h.q.hc
+  have J:=h.pay.pos
+  have K:=h.pay.pole.1
+  have M:=h.q.hi
+  have N:=h.cz
+  have O:=h.q.hL
+  have R:=high.w2
+  have U:=h.b0
+  have x:=h.so
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have hg:=high.hi
+  have g:=high.src
+  have hw:r+1<=w:=high.hw
+  obtain ⟨l,la,lb⟩:=h.peak high
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  obtain I|⟨I,d⟩|⟨I,d⟩|⟨I,d⟩:=h.bucket hg
+  specialize one I;simp only[Main,Mode53.spec,ubL,ubM] at one;obtain ⟨D,S,m,YF⟩|⟨D,S,m⟩|⟨D,S,m⟩|⟨D,S⟩|⟨D,S,m,YF⟩|⟨D,S,m⟩|⟨D,S,m,_⟩|⟨D,S⟩:=one
+  have lz:=(logs rfl I).1 S;exact Zaa 11 C h.q.ha D B x h.q.hv.2 hw U hg;exact Zaa 18 C h.q.ha D B x h.q.hv.2 hw U hg
+  have lz:=(logs rfl I).1 S;exact ZjH 23 g la x n D B hw J K lz A F U N hg C;exact Zpc 5 D la B J n yn ya un O K M A E U hg F N
+  have lz:=(logs rfl I).1 S;obtain Q|Q:=ubS h.q.hp (by decide) (409);exact Zpc 8 x la D Q B J K lz n yn ya A C U F N hg;obtain ⟨P,YA⟩|P|⟨P,YA,YC,YE⟩|⟨P,YA,YC,YE⟩:=h.ueM high;exact ZjH 11 D x n B J I U lz P A g Q E F M N;exact ZjH 24 J D f B lz n A g Q E P F N I M;exact ZjH 10 D x B J g uv lz U f P A hg YA F M N;exact ZjH 15 B h.pay.floor YC D x lz f P A M F N U C hg h.q.he.2;obtain Q|Q:=ubS h.q.hp (by decide) (358);obtain P|P:=step53 i (0);exact Zpc 7 D la Q B J O K P n yn ya A C F U N hg
+  obtain V|V:=ubS h.q.hp (by decide) (357);exact Zah 26 h.q.he.2 D x U B V h.q.hv.2 h.q.ha C hg;exact ZjH 12 D x f n B J O U V g C I A F N P;obtain P|P:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);exact Zpc 9 J D O f B n A g Q E P ay F N I M;exact Zpc 6 D x B J O f n g E U A M P ya hg F N
+  have lz:=(logs rfl I).1 S;obtain ⟨Q,W⟩|⟨Q,W,YD,s⟩|⟨Q,W,YD,s⟩|⟨Q,W,YD,s,YI⟩|⟨Q,W,YD,s,YI⟩:=h.ubv high;exact ZpG 0 R W h.pay.floor D n B l g M lz A E F I N;exact Zpc 11 s D R l yn ya lz E f Q A M I F C N;exact ZjH 16 B s D R l W n lz f Q A M F I N;exact ZjH 26 W s D B l lz A g C f Q F E N I;exact ZjH 26 W s D B l lz A g C f Q F E N I;obtain ⟨Q,W⟩|Q:=se I D;simp only at W;obtain P|⟨P,YA,YC,YE,YJ,YH⟩:=h.vCases;obtain ⟨V,j⟩|⟨V,j,YB,o⟩|⟨V,j,YB,o⟩|⟨V,j,YB,o,YG⟩|⟨V,j,YB,o,YG⟩:=h.ubv high
+  exact ZpG 1 R j h.pay.floor D n B l P M O A E F I N;exact Zpc 12 o D R l O yn ya E f V A M I F C N;exact Zpc 13 o D B l j O A M f yn ya V F I N P;exact ZjH 27 j o D B l O A g C f V F E N I;exact ZjH 27 j o D B l O A g C f V F E N I;exact ZjH 14 B h.pay.floor D R O K YA g A M I F N P YH;exact ZjH 13 B h.pay.floor n l Q R M C O K A E I F N
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact ZpG 2 R la B J n f K O A E C U M d I N
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact ZpG 3 R la B J n f K O A E C U M cm I N
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact ZpG 4 R la B J n f K I O A E C U M d N
+end ube.ubf
+end
+namespace uga.Frame
+open FQ RationalRows ube.ubf
+theorem qzS (z:wb9) (J:ℚ) (b:J<=0) (pay:∀ (d:Line53) (C E:ℤ),ule .z .skip 1024 d C E->0<=d.total 1024 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*J):je6 z:=by
+ have h:=pay ⟨4000000500,4000000500,-3999999980,731563495,2546254167,-3277817522,218838687,0,2180425726,4000000010,54709673,404789421,-2180425596,4000000002,363404287,0,0⟩ (0) (0) (_d3 qhk)
+ dsimp only [je6,holds,coords,qOa,qval,coord]
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (4:ℚ)/2*h+(0:ℚ)/2*b
+end uga.Frame
+section
+namespace ube.ubf
+theorem zPF:Rules53 .p 1024 ⟨157709071,133235011,-245700226,60459015,62391223,-122850098,-39727615,0,18951987,190121014,0,16248159,-30163671,153171,1228145,2521983,2947544⟩:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,f,um,m,uv,av,uk,ur,g,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=h.q.hc
+  have D:=h.q.hi
+  have F:=h.pay.pole.1
+  have G:=h.bi
+  have I:=h.q.he.1
+  have J:=h.q.hL
+  have K:=h.cz
+  have M:=h.q.hX
+  have O:=h.q.he.2
+  have W:=h.q.hr
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨o,V,P,s,n,az,ar⟩:=h.noG hz
+  simp only[Mode53.zero,Zero,Mode53.spec] at cost
+  obtain ⟨B,C,E,Q⟩|⟨B,C,E,Q,d⟩|⟨B,C⟩|⟨B,C,E⟩|⟨B,C⟩|⟨B,C,E⟩|⟨B,C,E⟩|⟨B,C⟩:=cost
+  obtain U|⟨U,l,YD,YC,YB,YA⟩:=h.vCases;obtain ⟨R,N⟩|⟨R,N⟩|⟨R,N,S,j⟩|⟨R,N,S,j⟩|⟨R,N,S,j⟩|⟨R,N,S,j⟩|⟨R,N,S,j⟩:=h.ucJ;exact Zhe 3 h.q.hs f g B P K C E Q G D R A U;obtain x|x:=step53 i (0);exact Zhe 1 h.q.hs B P re K C E Q m f A G h.b0 U;exact Zhe 2 h.q.hs h.so B K C E Q m f A o h.q.hv.2 W x;exact ZaK 14 B N S P K C E Q m f A O G D U;exact ZaK 14 B N S P K C E Q m f A O G D U;exact ZaK 14 B N S P K C E Q m f A O G D U;exact ZaK 14 B N S P K C E Q m f A O G D U;exact ZaK 14 B N S P K C E Q m f A O G D U
+  exact ZbQ 27 K C E Q F A G B V f o s D U;exact ZbQ 20 g V s P B Q C E d F A G D f;obtain U|⟨U,l⟩|U:=h.noGPay;exact Zae 11 I B U az h.so hz.hw h.b0 h.q.hv.2 h.q.hv.1;exact ZbQ 21 I W B P V K J M C U A G D f;obtain ⟨R,N⟩|⟨R,N⟩|⟨R,N,S,j⟩|⟨R,N,S,j⟩|⟨R,N,S,j⟩|⟨R,N,S,j⟩|⟨R,N,S,j⟩:=h.ucJ;exact ZbQ 21 I W B P V K J M C R A G D f;exact ZaK 15 B N K J M C m A G h.limit V o D uv f;exact ZbQ 22 I W B P V K J M C m A G D f;exact ZbQ 22 I W B P V K J M C m A G D f;exact ZbQ 22 I W B P V K J M C m A G D f
+  exact ZbQ 19 g B P V I K J M C m A G D f;exact ZbQ 19 g B P V I K J M C m A G D f;exact ZbQ 23 I W B P V C J M E F A G D f;exact ZbQ 24 I W B P V K J M C F A G D f;exact ZbQ 25 K J C E m F B A G n s o D O;exact Zhe 0 C J M E m F B A G n s o D O;exact ZbQ 26 K J M C m F B A G n s o D O
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 N J hw hf hp cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨m,P,W,M,U,Q,f,V,j,R,S,o,K,n⟩:=h.basics
+  have A:=h.pay.pole.1
+  have E:=h.q.hi
+  have F:=h.q.hX
+  have O:=h.q.hL
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,her,lf⟩:=h.outside N hw hf
+  simp only[Mode53.far,Mode53.spec] at cost
+  obtain ⟨C,B⟩|⟨C,B,D⟩|⟨C,B,D⟩|⟨C,B⟩:=ucN cost hp
+  obtain I|I:=hf;exact ZmL 10 h.cz O F B h.so h.b0 M A h.q.hK K J h.q.hv.2 I N E;exact ZlB 18 C B h.so I h.cz O F h.b0 A K Q J h.q.he.1 E P N;exact ZmL 12 N B h.so K gr her J h.cz O F M A D h.b0 E;exact ZmL 15 ef C h.so K gr her J h.cz B F D M A h.b0 E;exact ZmL 11 h.cz O F B M A K gr C hw her h.bi J h.q.hv.2 E
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev S R hk hs hv hL hX cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨l,W,d,U,s,V,o,x,g,m,n,ay,f,rb⟩:=h.basics
+  have A:=h.pay.pole.1
+  have B:=h.q.hi
+  have E:=h.q.he.1
+  have F:=h.q.hc
+  have N:=h.so
+  have O:=h.cz
+  have P:=h.b0
+  have j:=h.q.hv.2
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v<=r:=by have:=h.q.hv;have:=h.q.hr;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+  obtain J|J:=h.step S
+  specialize eqn J;simp only[Mode53.spec,ubL,ubM] at eqn;obtain ⟨D,I⟩|⟨D,I,K,Q⟩|⟨D,I,K,Q⟩|⟨D,I,K⟩:=eqn;obtain C|C:=nu;exact Zbq 24 C hs N O hL hX I P D F A V R E S B W;exact ZlB 14 O hL hX U A N hs I P F C D R j S B;obtain C|C:=nu;exact Zbq 25 C hs N O I K Q P D F A V R E S B W;exact ZlB 15 O I K U A N hs Q P F C D R j S B;obtain C|C:=nu;exact Zbq 26 C hs N O I K Q P D F A V R E S B W;exact ZlB 16 O I K U A N hs Q P F C D R j S B;obtain C|C:=nu;exact ZfU 26 O lmu xmu C J K N P V m n hs A F rv R E B
+  exact ZmL 14 o N hs rv O D I U A K P F J E B
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;obtain D|D:=nu;exact Zbq 27 D hs N O lmu y xmu hX P A f V R E B W J;exact ZlB 17 O lmu xmu U A N hs y P D f rv R E J B
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,n,um,s,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=high.eq
+  have B:=h.pay.pole.1
+  have C:=h.q.hc
+  have E:=h.q.he.1
+  have I:=h.q.hi
+  have J:=h.q.hX
+  have M:=h.cz
+  have O:=h.q.hL
+  have Q:=high.w2
+  have S:=h.bi
+  have V:=h.q.hv.1
+  have W:=h.b0
+  have f:=h.so
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have l:=high.hi
+  have m:=high.src
+  have hw:r+1<=w:=high.hw
+  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  obtain K|⟨K,d⟩|⟨K,d⟩|⟨K,d⟩:=h.bucket l
+  specialize one K;simp only[Main,Mode53.spec,ubL,ubM] at one;obtain ⟨D,F,N,j⟩|⟨D,F,N⟩|⟨D,F,N⟩|⟨D,F⟩|⟨D,F,N,j⟩|⟨D,F,N⟩|⟨D,F,N,_⟩|⟨D,F⟩:=one;exact Zaa 11 V h.q.ha D A f h.q.hv.2 hw W l;exact Zaa 18 V h.q.ha D A f h.q.hv.2 hw W l;exact ZlB 7 A m f D hw M F J N B C W av n l V;exact ZmM 27 D f A M O J F C W B av m E l I n;obtain R|R:=ubS h.q.hp (by decide) (409);exact ZlB 11 m f D R A M F N j B C W av V l n;obtain ⟨P,U⟩|P|⟨P,U,x,g⟩|⟨P,U,x,g⟩:=h.ueM high;exact ZlB 0 D av A f M F N j R m E W K P C I
+  exact ZlB 13 M F N j s B D C S A m R E P K I;exact ZlB 12 E D f A m M F N j s n C W l U I;exact ZlB 10 A x D f M F N j s n C I W V h.q.he.2 l;obtain R|R:=ubS h.q.hp (by decide) (358);obtain P|P:=step53 i (0);exact ZlB 1 D la A R M O F N B C av V W n P l;exact Zbq 19 V D f A m M O F N s B C W yn ya l P;obtain P|P:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);exact Zbq 21 M O F N s B D C S A m R E P ay K I;exact Zbq 20 E D f A m M O F N s B C W P ya l I;obtain R|⟨R,YD,YK,YJ,YI,YH⟩:=h.vCases
+  obtain ⟨P,U⟩|⟨P,U,x,g⟩|⟨P,U,x,g⟩|⟨P,U,x,g,YE⟩|⟨P,U,x,g,YE⟩:=h.ubv high;exact ZlB 21 Q av D A lm M F J N C P S I K E R;exact ZlB 2 A D U Q M F J N s n C E S I K R;exact Zbq 23 M F J N s n D A lm yn ya C S U I K R;exact ZlB 19 U D A lm M F J N s n C S m K E R;exact ZlB 19 U D A lm M F J N s n C S m K E R;exact ZlB 3 A D Q M F J N C B S YD YH m K I R;obtain ⟨R,YD⟩|R:=se K D;simp only at YD;obtain P|⟨P,U,x,g,YE,YG⟩:=h.vCases
+  obtain ⟨YA,o⟩|⟨YA,o,YC,YB⟩|⟨YA,o,YC,YB⟩|⟨YA,o,YC,YB,YF⟩|⟨YA,o,YC,YB,YF⟩:=h.ubv high;exact ZlB 22 Q av D A lm M O J F C YA S I K E P;exact ZlB 8 A D o Q M O J F s n C E S I K P;exact Zbq 22 M O J F s n D A lm yn ya C S o I K P;exact ZlB 20 o D A lm M O J F s n C S m K E P;exact ZlB 20 o D A lm M O J F s n C S m K E P;exact ZlB 9 A D Q M O J F C B S U YG m K I P;exact ZmL 13 high.w5 R Q M O J s B F m h.q.hv.2 C S K I
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact ZlB 4 A f Q M O J y W B av n m d K E I
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact ZlB 5 A f Q M O J y W B av n cm m K E I
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact ZlB 6 A f Q M O cm J y W B av n m d E I
+end ube.ubf
+end
+namespace uga.Frame
+open FQ RationalRows ube.ubf
+theorem wzu (z:wb9) (pay:_A6 .p 1024 z):zll z:=by
+ have h:=pay ⟨157709071,133235011,-245700226,60459015,62391223,-122850098,-39727615,0,18951987,190121014,0,16248159,-30163671,153171,1228145,2521983,2947544⟩ (_d3 zPF)
+ dsimp only [zll,holds,coords,zla,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/1*h
-end ProximityPrize.SubmissionBinaryLower.uga.Frame
-
+end uga.Frame
 section
-set_option maxHeartbeats 95000000
-set_option maxRecDepth 7600
-namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
-theorem cast76xb1019k0:MixRules62 .aux 256 ⟨189092978,159375500,-249999980,63042572,61957543,-124999975,-16276833,0,39310472,170680652,0,29188483,-55415088,13863034,3480432,0,759544⟩ 2310504:=mC [L 0x1f44346100715ce818c4ba509b600ae4203d8234d9130600401234168506e5be101351b70500f07ce0181,L 0x57d229518801c56ea06168064ba419b600ae4203d80a00204d3644c18010048d05a140d3887a502e5be101351b70500f07a60181,L 0xf44a26100715cf0188351b7050d2e943ed802b907ef608d3644c18010048d05a141b96f8403c1f3c141,L 0x7840715cf7a62351b7014312e9455a702b907d0982d3644c06010018d05a05004682c0d802e5be0500f07cff581,L 0xf73d3bf5ca3dcf33467029ac0ce81c57b9e205086b0b4dc1c31a8756e1b80057cf43e3e007b9e20007046a858a4c20081104470fd5a1c05d712f8601691d9381c1,L 0x27b7fb8f5c39edfc4c6702dbf26e81c513dbf20608a026bdc1c31b3d814db800835fc4d3e0013dbf20008049f5e9d4c200c11046a513da1c08bcd0f860197797381c0,L 0xae4211861900b1171803130b3c60900c9b01821dcdc750b51b701426e0f8a060bb99fca181d3644c06010018d05a0508ee6e575802e5be05024d9d5941,L 0x24a3f70cc80122b3e5b1c215b3d64d88097beeded824d2bdec0710d1d040d82004947e1628805332dbe70200174204ccec2c81c1133625148802f7de7325c010d76060701ab704459c1,L 0x15b3d64d8818928fdc3320048acf96c7157beeded824d2bdec0710d1d040d82004947e1628805332dbe70200174204ccec2c81c1133625148802f7de7325c010d76060701ab704459c1,L 0x2982058f8818928fdc3320048acf96c716c85f755824d2bdec0704fd37d978202ae5fd66070222575f022014ccb6f9c08005d081333b0b207059be03a45c010d76060706496f2189c0,L 0x5e8e5c84702ee3359185fdd51950b1c9b9018140b880c870a0c068c81c0fdd5190070718b81d01c03c10610d5181803193fc98703e322905802b76220600438928181,L 0x2efb892b3200174c1836c814a6a12fcdc218bd07ec080448aa2dc36242b35ca5760800a6a12fcc0241189e1e19c0901dd081106c37b20802a99e2c4dc05661306070099a32d88200] [B2 44 0 (L 0x419a1f56924697e177cda8004b5027a2a029629d6c5c80867249509c213fe344a080666631c90a031a0013812090581881d45bf870701173d6741c01baf34f158067ca710e4200) (L 0x12cc6bfedc75cd4746e70c468a8001c211a2a050a3ae6f41813b85783a70ec26759c5c085bfce6600ac415ebfc786007c96ea1812e27be5012cc6bfedc0),L 0x25d2771187974a12862751b7014116f86b860f14e9d3180214e6ef6010018d05a05025d27711802e5be0500b29c16580,L 0x419a1f56924697e177cda8004b5027a2a02c9dbd1f5c808741113d5c213fe344a0805979b2fd0a0316c4f3ce2090581881d45bf8707027ca710e420045cf59d0700cf96b4ace00,B2 44 0 (L 0x419a1f56924697e177cda8004b5027a2a02a4b3a115c8086ac7079dc213fe344a08062c3bf350a03191776dc2090581881d45bf870705173d6741c0e98541a57067ca710e4200) (L 0x9be17d58726f86ce624d46dc14191a20cae444fd801daf4ca600401234168506e5be101474664500a510bf580),L 0x3412be3ac818788f1c5ba003bc8177e708c76bd25520265edb2d608fdeb2f81c1a6c896267011f27efbd2023e7f452608044c8812a242e5070227a0ce51c0dda7470600b95cd37dc1,B3 3 0 (L 0x40f1000400) (L 0x1da9a09c0091a5f85df36a0012d409e8a81476a68271c45b91118428004f94e21c8242161f98272090581881d45bf870701173d6741c213fe344a08006ebcd3c5601) (L 0x419a1f56924697e177cda8004b5027a2a02dbdae3b5c8087890d845c213fe344a08054f9ee8d0a0013e538872090856940ac88241606207516fe1c1c045cf59d07086ebcd3c5600),L 0x419a1f56924697e177cda8004b5027a2a021019fb255c90882020bedc213fe344a0804b88bae50a0013e53887209084d22d7208241606207516fe1c1c045cf59d0707a6150695c0,L 0x419a1f56924697e177cda8004b5027a2a02fbee5ef5c8088095b715c213fe344a0804cf50fbd0a0013e53887209084e8f2bf88241606207516fe1c1c045cf59d0703a6150695c0] [B2 45 0 (L 0x2222e4b571c9dd209f9cb45b403060b8b57b65808dbd2dd608e4b6ac25c115104b91762180f36258501c3b51618015f3bb50706da8522180) (L 0x4158c6900818974a2da02004b05228071505631a5844fa92800708a87d4fcea01e89ca500704e2fc7823201180204d3887001c011627400700662db208e002ad25f88c8047a17fc08e00),B2 45 0 (L 0x910c26961c43a328d9ceab682fd600b7a0b45821881494d70640113d4ca8601a13ae1411ddf6f06010c90a41803d7f9d06050c90a4180) (L 0x113bddc60091a586e6513200129bc60ec81444ef7719c78de8acbbe804e6cb6bb62011035847c449057d081d1e15f2070113faf181c113c2756c080217168128e00dc7a3c0cc80617168128e00),B2 45 0 (L 0xd9d295e61c70ba9969cb31c9b906085c85feedc03ba0e476089005e3f1c1f004843546180add888508c5cea4180132f305058cf588180) (L 0xcade5700718e2ef4471c07087b3c6172b795d44777dbc060913cad198115ceaf78705881494d1c1241053d4ca81801a13ae06090f04305dc0b5fb349c7052ce39f5dc0),L 0x8c95cfe1c375320c51aedae9c517a39721700bb8cd658812021101ec2fa1c19161e7260fc01210d518602b762214131c9a70607998376180,B2 45 0 (L 0xe35a0af61c70ba9969cbb67168504998a8a180129ac5fb701287341d8228d77a2b707c01210d518602b7622140581a7b0601b8694c180) (B2 46 0 (L 0xe0efb3002064158c6900818974a2da02004b05228071505631a5844fa92800708fc0437aba01e89ca500707beea8691c1180204d3887001c011627400700916dfd002001415220698014ef591a5c0) (L 0x383bd7c18782b18d26165d28b698012c148a634672b4641c13a2729460d801d3887050116274140916da906005dc80277acd96004fa928180))] [zc31,zc33,L 0xd9d295e61ee9ee7758b184bddef70be415314025e9074d708f8d35a59c1f004843546180add888500c726e41813e278b9600691a3329c1,L 0x130f39ea71c4d2a63d5c945b403060458792875c2103b88c2700a4b6101dc23f4bb9a270454412e45d88603cd896141fa304a5033f87c7981,L 0x6b545fbda05569e5732e81de6eac272e075d498c660ce65213ffe0296c482cfa80240cb70cb6015d498c600803ccfacfd9c15f7207492c8d61c0452181487044f31aa44204,B2 30 89 (L 0xae42119872b90ad161a2d9287d829f5250505c5c523d83f4169d9608aea45f9813005a710e14022c4e850885a629d80149a202270721e6e0180) (B4 1 (L 0xddd8538614bd20d2180778a7cc61a9b4c0a98028abe251bacc7bd58113ea4a06055b6b1032f9f0f460894c23071c160074e21c1404589d0505a67c9d4314d4ed927069c1244980) (L 0x4afa91061b14e8c02b8a5a96171bb0c038a20e0618445028f1c16a36e051a5c93859811dc983ee7048014682d05005cb7c1411e09690608534055f1c0185773a47025c9385980) (B2 30 90 (B2 33 0 (L 0x2585e6504a02fdb5854df114061e81859016a36e05154a2439982572104a6048014682d05005cb7c1428e8e9a500ed7fdb1845030b006092e626a180) (L 0x101c402)) (L 0x68af4d06007586d9f1c623ecba8e71c4f56cef5c13bbede06049678641831dba1ab07093cc5bf51c1121049ea654180d09d705088ea0f658514d544507046f53eea9c0)) (L 0x10ad52acc207a3ac5856681db62731d81f3f60a8070455a99308202636d71d7680316a5ef9420449820687d1d701c0353d83407085dfde8bee00988dc882080db62731c0202)),B2 33 0 (B5 0 (L 0x7077d98614ae42119885505bb261a0a26104272a05b60048f6225803dce0cf60527b632d833005a710e14022c4e85027d4941402d17709609b8f2119801a878bc27054e0922580) (B2 30 85 (L 0x7c67a946160ac634988ff11316614878b74f9c57749b30604746f9df5c13ef665260e40113d4ca8601a13ae1401ddf6f06021d1946d859818f06608cbe40a25c0) (L 0x257d48861c572108d861c573e661857b462186208075360456494358136a0918604401234168502e5be100351b70503c1f40d423a806c2600d72302182159250d604828980180)) (L 0x7077d9861484209a981fcc8ca5195416ec986828984110472e458140a13fe6068938125833005a710e14022c4e85027d4941402d17709609b8f2119801e8f90e2709051300181) zc11 zc11) (L 0x1c1df661874158c696195416ec9868289841b0b6ac8181201492760589d2fad813005a710e14022c4e85027d4941402d17709609b8f21198520149276028a7849d81),L 0x2f2795310205faf21ed0703ebb4d401c04e3970760814d074e68aa005a79b8306817ebb4d54210b320b80813bfb83f2ea00faf21ed071142081b1611340700e93e3f01c13190b2a03808b79e3be8200,L 0x107191e9e091542ac83f420050aaa380080366941581c57ce9a6c2a8019acc18c1a0550aaa386086aa116e0204139740beba90142ac83f420480820446c952d02005d1477c0700e907b280e02,L 0x572108c002471f16ede60091c63926029c14fa9280008078020aa8020226dead6c009008f231368024118e4980a009086000c134e21c0008004589d0002001262681ffb906ab9554fee01,L 0x2b90846187168bb8487249f5250184136f56b6700479189b5c1c724c0560b0011a710e06022c4e81403b6d0a3600e4e5f8181,L 0x7b412cc614572108c1c71f16ede67253ea4a0181e0082aa6089b7ab5b1c023c8c4da70463926029c218104d388701801162740601d29a20d81] (by decide +kernel)
-end ProximityPrize.SubmissionBinaryLower.ube.ubf
+namespace ube.ubf
+theorem qdt:Rules53 .f 64 ⟨216386233,130408842,-274474458,46753631,126500352,-85280668,-55608085,-18008313,23447747,124262970,0,53454418,-40997590,0,4883553,0,724828⟩:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,S,o,n,l,av,d,ur,ue,g,P,ay,cm,rb⟩:=h.basics
+  have A:=h.pay.pole.1
+  have D:=h.q.hc
+  have F:=h.limit
+  have J:=h.q.hi
+  have K:=h.bi
+  have Q:=h.q.hL
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨W,M,N,s,U,az,ar⟩:=h.noG hz
+  change udL _ _ _ _ _ at cost
+  obtain ⟨E,B,x,I⟩|⟨E,B⟩|⟨tn71,B⟩:=cost
+  obtain C|⟨C,O,m,j,f,V⟩:=h.vCases;obtain G|G:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);exact ZdL 24 N G h.q.hs hz.hw M I B D K J A S C;obtain R|R:=ubS h.q.hp (by decide) (0);exact ZdL 23 h.so M E N R F K I B D A G P C;exact ZbR 2 o E n h.so I B F R h.q.he.2 D P K J C;obtain G|G:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);exact ZbR 1 G I B E M W D A K s J S C;exact Zac 3 P G O;obtain C|⟨C,O⟩|C:=h.noGPay;exact ZbR 3 F o n B C E hz.hw Q D P K W h.q.hv.2 h.q.hv.1
+  exact ZdL 26 h.q.hr B E F N M Q K J D P C h.q.he.1 S;exact ZdL 25 h.q.hr B E F N M Q K J D A P h.q.he.1 S
+  have tf:4*(k-r+w)<=-64:=(by omega);obtain C|⟨C,O,m,j,f,V⟩:=h.vCases;exact ZbR 0 B Q F tf D A P U K d W h.q.he.2 S C;exact ZdL 27 B Q tf W U s C D A P O K J V
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 J E hw hf hp cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨R,O,P,M,D,V,I,N,Q,K,C,U,F,S⟩:=h.basics
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,her,lf⟩:=h.outside J hw hf
+  obtain ⟨cost,more⟩:=cost
+  obtain ⟨B,A⟩|⟨B,A⟩:=cost
+  exact ZsQ 27 A h.so I D h.q.hL h.pay.pole.1 h.limit C F gr h.bi her E h.q.hv.2 h.q.hi;exact ZsQ 22 A h.q.hL ef hw h.pay.pole.1 h.limit C F gr D her E h.q.hv.2 h.bi h.q.hi
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev R Q hk hs hv hL hX cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨l,U,x,o,W,V,d,f,g,s,P,ay,j,rb⟩:=h.basics
+  have A:=h.pay.pole.1
+  have C:=h.q.hi
+  have F:=h.q.hc
+  have J:=h.so
+  have K:=h.bi
+  have O:=h.limit
+  have m:=h.q.hv.2
+  have n:=h.q.he.1
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v<=r:=by have:=h.q.hv;have:=h.q.hr;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+  obtain I|I:=h.step R
+  specialize eqn I;simp only[Mode53.spec,ubL,ubM] at eqn;obtain ⟨B,E⟩|⟨B,E,S,N⟩|⟨B,E,S,N⟩|⟨B,E,S⟩:=eqn;obtain D|D:=nu;exact ZlC 6 D J hs E hL Q V U F A P B K C h.q.ha R;exact ZlC 3 E hL J hs F A O P W Q m K D B C R;obtain D|D:=nu;exact ZlC 7 D J hs N E Q V U F A P B K C h.q.ha R;exact ZlC 4 N E J hs F A O P W Q m K D B C R;obtain D|D:=nu;exact ZlC 8 D J hs N E Q V U F A P B K C h.q.ha R;exact ZlC 9 N E J hs F A O P W Q m K D B C R;exact ZsQ 26 S J hs O f rv Q n B F A P K C I
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;obtain B|B:=nu;exact ZlC 10 h.q.hs y lmu B V J hs rv K C A U P j n I;exact ZlC 5 f o y lmu J hs B O rv Q n j I P K C
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,m,uv,o,uk,ur,ue,yn,U,ay,cm,rb⟩:=h.basics
+  have A:=high.eq
+  have B:=h.pay.pole.1
+  have E:=h.q.hc
+  have J:=h.q.hi
+  have M:=h.bi
+  have O:=h.q.hL
+  have P:=h.q.hv.1
+  have Q:=h.q.he.1
+  have R:=h.q.ha
+  have S:=high.w2
+  have V:=h.so
+  have YB:=high.w5
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have g:=high.hi
+  have j:=high.src
+  have hw:r+1<=w:=high.hw
+  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  obtain D|⟨D,W⟩|⟨D,W⟩|⟨D,W⟩:=h.bucket g
+  specialize one D;simp only[Main,Mode53.spec,ubL,ubM] at one;obtain ⟨C,F,I,x⟩|⟨C,F,I⟩|⟨C,F,I⟩|⟨C,F⟩|⟨C,F,I,x⟩|⟨C,F,I⟩|⟨C,F,I,_⟩|⟨C,F⟩:=one;exact Zaa 7 P R C A V h.q.hv.2 hw h.b0 g;exact Zaa 14 P R C A V h.q.hv.2 hw h.b0 g;exact ZsQ 16 hw la j V C A I F B o U E R P g;exact ZsQ 18 la o j V C A F O B E R M U J g;obtain K|K:=ubS h.q.hp (by decide) (25);exact ZsQ 17 la V j C K A x o P F B U E R g;exact ZsQ 21 Q o C m A V K j x D F U E M J;obtain K|K:=ubS h.q.hp (by decide) (22);obtain N|N:=step53 i (0)
+  exact ZsQ 7 C la A K I O E B U o P h.b0 un N g;exact ZsQ 13 V o m la C A I O E j P R U g N;obtain N|N:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);exact ZsQ 15 o m I O C E A j K Q M N ay D J;exact ZsQ 14 o C N m A V j K I O D E U M J;obtain K|⟨K,d,YH,YG,YF,YD⟩:=h.vCases;obtain ⟨N,f⟩|⟨N,f,YA,l⟩|⟨N,f,YA,l⟩|⟨N,f,YA,l,YC⟩|⟨N,f,YA,l,YC⟩:=h.ubv high;exact ZjK 0 S o C A lm I M j F U N E Q D K;obtain n|n:=ubS h.q.hp (by decide) (21);exact ZsQ 9 A lm N m C n S M I F R E P U D
+  exact ZsQ 12 A N m C f I F E U n Q M J D K;obtain n|n:=ubS h.q.hp (by decide) (21);exact ZjK 1 N f m C M lm n A I F E U R D K;exact ZjK 2 N m I F C E U A YB n f M J D K;exact ZjK 3 N f m C A lm I F U E M j Q D K;exact ZjK 3 N f m C A lm I F U E M j Q D K;exact ZsQ 8 A C S I F B U E j d YD M J D K;obtain ⟨K,d⟩|K:=se D C;simp only at d;exact ZsQ 23 YB A C S d O j uv m B U E M J D;exact ZsQ 24 YB A K S F O j uv m B U E M J D
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;obtain s|⟨s,YE⟩|s:=hb2 D;exact ZsQ 20 la o j V s A y O B R M U W J D;exact ZsQ 19 la o j V s A y YE B R M U W J D;exact ZsQ 25 YB A s S y O j uv m B U W D M J
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact ZsQ 11 A V S y o m B O M J P U cm D Q
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact ZsQ 10 A V S lm o D y O m B U M J W Q
+end ube.ubf
 end
-namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
-open Lean (RArray)
+namespace uga.Frame
 open FQ RationalRows ube.ubf
-set_option maxRecDepth 25000
-set_option maxHeartbeats 240000000
-theorem LF6082 (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 256 d C → 0≤T0 256 z d+C*z.mix):F6082 z:=by
- have h:=pay ⟨189092978,159375500,-249999980,63042572,61957543,-124999975,-16276833,0,39310472,170680652,0,29188483,-55415088,13863034,3480432,0,759544⟩ (2310504) ⟨by decide,by decide,by decide,cast76xb1019k0⟩
- dsimp only [F6082,holds,coords,R6082,qval,coord]
+theorem qBF (z:wb9) (pay:_A6 .f 64 z):qRZ z:=by
+ have h:=pay ⟨216386233,130408842,-274474458,46753631,126500352,-85280668,-55608085,-18008313,23447747,124262970,0,53454418,-40997590,0,4883553,0,724828⟩ (_d3 qdt)
+ dsimp only [qRZ,holds,coords,qGz,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/1*h
-end ProximityPrize.SubmissionBinaryLower.uga.Frame
-
+end uga.Frame
 section
-set_option maxHeartbeats 95000000
-set_option maxRecDepth 7600
-namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
-theorem jet76z295k1:JRulesB72 .z .psi 256 ⟨4000000500,4000000500,-3999999980,3128389625,4000000070,-3999999975,-318103313,0,2791462475,4000000010,0,1840948348,-3836561264,0,574197660,50932651,26508608⟩ 0 0:=jC [zc27,zc27,zc26,zc26,L 0x20fddaea1c66e9fefb4715425f3855c6c24aeac6022398f9c1c31522667aa8005d3bb725a02392b51dc0805002651f500601a77e8791c1,L 0x62f990be20632f6ea2748145097ce08e06246e0c0470066acaed4203212e463a680117b32570a02ab81f594080700212f5df00703b41c5f21c0,zc6,zc6,L 0x335b53c28024c55abe32c7c90b818cb705c13092bab0080088e63e7002414801483108909c0ff45602008ab74a948490792b51dc002411002105cafe03cfe401947d4000804480148420a40,L 0x7d990c42f028a3aa0daa4bc8a13b264f99ee015a99af3748900ff597575e8281103dc7e2b698b0af3e201f73f280ec993e67b00a046aa24d2fda02c11dd83113232007dee402f2779ee009048e9ac901a6280,L 0x7d990c42f028a3aa0daa4bc8a13b264f99ee015a99af3748900ff597575e8281103dc7e2b698b0af3e201f73f280ec993e67b00a046aa24d2fda02c11dd830d3232007dee402f2779ee009048e9ac901a6280,L 0xea50ae2768910c33b8da6e0114c6c2da48903a8e7bb4e824132723f0db58a08bbbd55a05728030cee369b00a0587407839a02816d820863c9cbf88e40ad0392e0080152829500e240] [L 0x1e842db7548f871623ce1b59c11842198495d598044731f38705da0e2f91c01c95a8ee0814802328fa8060088f389bdc1,L 0x4002355a2827e3a50da5c62a80635a70077c976a220127f9d0e3480481f0ec8160038830ea12803aaa844c9c2e009902f3d04200161ed980702f7ef1421c0,L 0x3d0209b6ea91f020e3092bab070088e63e702011ec9cce65804b53fd6f5a00182d77d78800e4ad43da20210109c95a8ee02001947d40070071dfe42ee00,L 0xe03d424dc317edb41d78160fdd8e21c988e63e7070645ef79b5c0392b51dc0801a9cf1191c4400b092bab180651f5006010d07700dc1,L 0x3a54488edc328484029981441fbb1c420818495d5870044731f382027cf2f7745803539e2321c4800aa714ef15c0ca3ea006021a0ee019c1,L 0x1d7f6b8f9c3140ece42c8160fdd8e21c8c24aeac6022398f9c1c1538d80c2700e4ad47702006a73c464711002651f50060558deec0dc0,L 0x2dd50a76dc318be642f880ce6365d11a052cb4177c4804d4e788c9c6246e0c0470066acaed4202a00cb2f6581700212f5df00706522ec75dc0,L 0x522f256260318be642f880ce6365d11a052cb4177c4804d4e788c9c6246e0c0470066acaed420296f62c3b781700212f5df00702522ec75dc0] [B2 45 0 (L 0x1b6ea926a00a1cb6fd51e60241100d37db8c0a047a052d00802821e814b40280c48dc1808024055d57ec2ff90d408656640242d200309800807783dee50190a5ebbe000200437570cf0190aae07d6500240) (L 0x1e800c2db7548f8009153a24be3c02411d352d27809068ac645580242a2b1915670d8495d5802006d6a8556118c1f2ef00241460030880080446c488fab908ca3ea0002006c3d75b9ab909c95a8ee00240),B2 45 0 (L 0xdb7549350091c5b7ea8f302418069bedc60907d02968040242f40a5a0170e46e0c0402002a5e4d39ff90ca0432b3202426900308c00834bd77c000804f1398668064022472a8f019095703eb280240) (L 0x28820c212377c4e960a152e6e6fe5ea413523eb90af90452b78c720028214ade31c880e0416ff8e20583865a95b090573e0c22a820d0c9b2c802015ae8e5766090324bf8f4c3240e594b983909074500ff451240),B2 45 0 (L 0x445dc98e42ca1dbdcda9e4824128156c85945a053131ca76402824c4c729d980cb59483e3f24017f21a55cdda0f24a8e247ea4220b5c40bbd08317a060e100906028c482f4e418c72278088046b21b19576680) (L 0xf218c26cdf2f33089150fc33c75fa41123d2407f3cd3e340242fcf34f8d70cc0c654eaa0021f51c7cc8910c4837849124122ba30bf843191544580809a77d868606401587a70e6aca063b5e5dc7ce40),L 0x3e64e05c280f17cc85f1c31cc6cba2381459682ef8a011a9cf1197384a45d8eba046003356570f5c397aef8060048dc1809c016b2045d7069b7a00,B2 45 0 (L 0x44825d1a764a1c9ee851a382412a6a8624157a0550abc51a40282542af1469810614eeb93bce802d7d6a5654901ee6b565a7641f2b41c1cfe908831d102efc2085eb4132c0240ff816b0d589007310af2bfce80) (L 0x14cc4ac96811e842db7548f8705980cd009c35db44e64704567e76f5c11e20040878883612575660111cc7ce1c46307cbbc705980cd121c22008ca3ea0180d36bb5ee70150019839c0)] [L 0x8036008808100540b1000801,zc32,L 0x10dc029fbd00b1ce39a7828802818cca14a4100a044afdd8fda402c212bf763f69906cc7441a402403c93740615da094764726940282101ed4281e00b094764746d802823b0030106833624a8e825d38ddc000904aa2de41b0243,L 0x3fb90e41b92471836ab7c8c4a0c68796c6bc02821a1e5b1af806a4fd09f52007740906390908acc5e1f9b2421be7747f374a08acc5e3e1824237c20960591ac02011f47515a7b900433a2b3d96281,L 0x10dc029fbd00b1ce39a7828802818cca14a4100a044afdd8fda402c212bf763f6990936ee94823768251d91c9a500a08407b50a07802c251d91d1b600a08ec00c030789c6eb23a0974e377000240b31d106900904aa2de41b0243,L 0x8dbbbf4792473d0fbb514490d0ecd3584024243b34d61708424f863e42421e82c4094eb8feabd2421f920409f042c3ecab007005e1c49b52017f367197b800e26261716241,L 0x329407df3700b1eaacf6879802811a65e3dec300b04e0f98af8ec02c2383e62be3b9048655cc4ec0280dd7eff9ff17a0bd62d573bc0282305c7c785a00b0bd62d5d4880282b100302747714373a682117aa994000a05fe89ac510243,L 0x43a74c13a2451a4a0cc50491c5cdbce13924314c6fe9b00908531bfa6dc11174bb174803132be70420210511ca9d69050b9b763b20310511cb66a9097042915d03007054950533b603,L 0xecbc0efbfe2856d83c74832ca1d6788e1df5e28165089dcb3090570c2a22a002825c30a88a880522dea7eff240333cac3e4b0a091b2965736ca8546ca599140ea085fd0c225d8c821009004a20b5ff0a682,L 0x3a4b27721400b1f0ea41e00802811f0883129a00b05089c6ec1e802c242271bb07a9049ad3b311002801b45de705000b0842837ac65802c23b2fa8dbaa00b0842837b35e802c2cc003085094f3c000280f6a17b8583da04484b3d2310f6c1,L 0x49271867002877bfc118380905f1e59cdd0241a51ff77a0090a947fdde9c1c24aeac008022398f9c002451291763ae00a0a3000c2400209947d4000200be64efa73f900f10e23a9fa41,L 0x49271867002873fe2e150c09066a17fd4282411456322ac00a085158c8ab201c24aeac008022398f9c0024250219599009084a45d8eb80282502196250090900082651f50000800b56addeaae41] (by decide +kernel)
-end ProximityPrize.SubmissionBinaryLower.ube.ubf
+namespace ube.ubf
+theorem qab:Rules53 .f 256 ⟨48460301,4988350,-98951796,22731854,26744169,-49475883,-8732230,7994089,12183109,93963976,0,1011851,-19506515,0,1362304,0,468580⟩:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,n,um,j,uv,av,uk,ur,ue,f,ya,x,cm,rb⟩:=h.basics
+  have A:=h.q.hc
+  have D:=h.pay.pole.1
+  have E:=h.bi
+  have F:=h.q.hv.1
+  have J:=h.q.hv.2
+  have P:=h.q.hr
+  have Q:=h.q.hi
+  have R:=h.q.hL
+  have s:=h.q.he.1
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨W,O,S,l,YA,az,ar⟩:=h.noG hz
+  change udL _ _ _ _ _ at cost
+  obtain ⟨C,B,YC,K⟩|⟨C,B⟩|⟨tn71,B⟩:=cost
+  obtain M|⟨M,g,YF,YE,YB,YD⟩:=h.vCases;obtain ⟨G,I⟩|⟨G,I⟩|⟨G,I,N,U⟩|⟨G,I,N,U⟩|⟨G,I,N,U⟩|⟨G,I,N,U⟩|⟨G,I,N,U⟩:=h.ucJ;exact Zcl 3 C f h.so S E W O K B A F n G;obtain V|V:=ubS h.q.hp (by decide) (0);obtain d|d:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);obtain m|m:=step53 i (0);exact Zcl 15 P G f C S re j K B A E m M;obtain o|o:=step53 k (-1);exact Zcl 17 K B x I A D h.so uk W J C P F o;exact Zcl 9 f K C O P B A W J D o E m;obtain m|m:=step53 i (0);obtain o|o:=step53 e (0)
+  exact Zab 14 h.limit d ya m V o;exact Zcl 22 G o d C S re j K B A E m M;exact Zcl 4 C d h.so K B A O W F P E m D;exact Zcl 8 h.so G j I C K B V W E J x A M;exact Zcl 5 C G j I N S K B W E Q x A M;exact Zcl 6 C G j I N S K B E W h.q.he.2 x A M;exact Zcl 5 C G j I N S K B W E Q x A M;exact Zcl 5 C G j I N S K B W E Q x A M;exact Zcl 5 C G j I N S K B W E Q x A M;obtain ⟨G,I⟩|⟨G,I⟩|⟨G,I,N,U⟩|⟨G,I,N,U⟩|⟨G,I,N,U⟩|⟨G,I,N,U⟩|⟨G,I,N,U⟩:=h.ucJ;exact yk 8 YB G;exact Zcl 20 I C K B E Q f A O s D g M n
+  exact Zcl 10 f K C O n B W l E Q A D M;obtain V|V:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);exact Zcl 16 K N O W l E Q B f A g D n M;exact Zac 3 ya V g;exact Zcl 10 f K C O n B W l E Q A D M;exact Zcl 10 f K C O n B W l E Q A D M;exact Zcl 10 f K C O n B W l E Q A D M;obtain M|⟨M,g⟩|M:=h.noGPay;exact Zaq 5 s C M az h.so hz.hw h.b0 J F;exact Zcl 11 f B C O S P W R A E J F M;obtain ⟨G,I⟩|⟨G,I⟩|⟨G,I,N,U⟩|⟨G,I,N,U⟩|⟨G,I,N,U⟩|⟨G,I,N,U⟩|⟨G,I,N,U⟩:=h.ucJ;exact Zcl 12 f B C O S P R A E W s F G
+  obtain V|V:=step53 p (2083);exact Zcl 18 C B I R h.limit O W E J x A uv j n;exact Zcl 19 C B I R h.limit E W O s x A uv j n;exact Zcl 21 hz.hw f B C S O W E R A s j n;exact Zcl 13 P f B C S O R A E J F j n;exact Zcl 13 P f B C S O R A E J F j n;obtain V|V:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);exact Zcl 13 P f B C S O R A E J F j n;exact Zcl 14 P V B C S O R A E J F j n;exact Zcl 13 P f B C S O R A E J F j n
+  have tf:4*(k-r+w)<=-256:=(by omega);obtain M|M:=ubS h.q.hp (by decide) (31);exact Zai 0 F tf YA W M;exact Zcl 7 h.so uk f j B M YA l W R E Q A
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 F I hw hf hp cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨j,U,V,O,R,K,W,S,f,N,Q,P,J,m⟩:=h.basics
+  have B:=h.pay.pole.1
+  have E:=h.q.hL
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,her,lf⟩:=h.outside F hw hf
+  obtain ⟨cost,more⟩:=cost
+  obtain ⟨C,A⟩|⟨C,A⟩:=cost
+  obtain M|M:=hf;obtain D|D:=more (by omega);exact ZlD 2 h.so A D E N K h.q.ha M h.bi I h.q.hv.1 h.q.he.1 B J F;exact ZlD 12 C A D h.so E K I h.q.hv.2 h.bi h.q.hi O P B J F;obtain D|D:=more (by omega);exact ZlD 3 h.so A C D E K h.bi I h.q.hv.1 N h.q.ha h.q.he.1 B J F;exact ZlD 12 C A D h.so E K I h.q.hv.2 h.bi h.q.hi O P B J F;exact ZlD 9 K P C h.so N O A E J I her gr F h.bi h.q.hi
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev V O hk hs hv hL hX cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,d,um,R,j,W,g,n,l,P,x,ay,m,rb⟩:=h.basics
+  have A:=h.pay.pole.1
+  have E:=h.q.hc
+  have F:=h.q.he.1
+  have I:=h.so
+  have J:=h.bi
+  have N:=h.q.hi
+  have U:=h.q.hv.2
+  have s:=h.q.hr
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v<=r:=by have:=h.q.hv;have:=s;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+  obtain D|D:=h.step V
+  specialize eqn D;simp only[Mode53.spec,ubL,ubM] at eqn;obtain ⟨C,K⟩|⟨C,K,S,Q⟩|⟨C,K,S,Q⟩|⟨C,K,S⟩:=eqn;obtain B|B:=nu;exact ZqY 8 B hk I K hL C E J O W P h.q.ha R A F V;exact ZqY 3 j hk P I R K hL E O U B J N C V;obtain B|B:=nu;exact ZqY 9 B hk I Q K C E J O W P h.q.ha R A F V;exact ZqY 4 j hk P I R Q K E O U B J N C V;obtain B|B:=nu;exact ZqY 10 B hk I Q K C E J O W P h.q.ha R A F V;exact ZqY 5 j hk P I R Q K E O U B J N C V;obtain B|B:=nu;exact ZqY 1 hk lmu B I P W O F S n s D E J N A
+  exact Zil 24 hk P I S C O l n s E J N A D
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;obtain C|C:=nu;exact ZqY 6 rv y lmu C hs I h.q.hK P W J O F d m A D;obtain B|⟨B,o⟩:=uca nuq;exact ZqY 2 j hk P I R y lmu m C B D O U J N;obtain f|f:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);exact ZqY 11 g hk I P R y B C J O rv s m D F;exact ZqY 7 n hk I R y B o O rv m D h.limit f x J N
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,j,uv,o,uk,ur,ue,n,ya,ay,cm,rb⟩:=h.basics
+  have A:=high.eq
+  have B:=h.q.he.1
+  have E:=h.q.hc
+  have J:=h.q.hi
+  have K:=h.q.hL
+  have M:=h.bi
+  have O:=h.q.ha
+  have P:=h.pay.pole.1
+  have R:=h.q.hv.1
+  have S:=h.so
+  have m:=high.w2
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have g:=high.hi
+  have W:=high.src
+  have hw:r+1<=w:=high.hw
+  obtain ⟨d,la,lb⟩:=h.peak high
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  obtain D|⟨D,V⟩|⟨D,V⟩|⟨D,V⟩:=h.bucket g
+  specialize one D;simp only[Main,Mode53.spec,ubL,ubM] at one;obtain ⟨C,I,F,YA⟩|⟨C,I,F⟩|⟨C,I,F⟩|⟨C,I⟩|⟨C,I,F,YA⟩|⟨C,I,F⟩|⟨C,I,F,_⟩|⟨C,I⟩:=one;exact Zaa 9 R O C A S h.q.hv.2 hw h.b0 g;exact Zaa 16 R O C A S h.q.hv.2 hw h.b0 g;exact ZlD 0 S o hw j la C A W F I n E O g R;exact Zil 18 C S A I K E M W o n O j P B g;exact Zil 19 C S A YA I E M W o n O j P B g;obtain N|N:=ubS h.q.hp (by decide) (89);exact ZlD 1 S o j la C W A N F K n E O R g;obtain ⟨Q,s⟩|Q|⟨Q,s,YC,YE⟩|⟨Q,s,YC,YE⟩:=h.ueM high
+  exact Zil 20 C S A o F K E ay D N W B M J Q;obtain f|f:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);exact ZlD 7 o j F K n C E A N W B M Q D J;exact Zac 4 ya f Q;obtain f|⟨f,YF,YL,YK,YJ,YI⟩:=h.vCases;obtain YB|YB:=ubS h.q.hp (by decide) (90);exact Zil 22 C Q j S M W YB A F K R ay E g s;exact Zil 21 C Q S A j F K ay M W E D YB B f;exact yk 5 s YF;exact Zil 26 A Q j YC C S F K ay E M h.b0 h.q.he.2 R g;obtain ⟨N,U⟩|⟨N,U,l,YD⟩|⟨N,U,l,YD⟩|⟨N,U,l,YD,YG⟩|⟨N,U,l,YD,YG⟩:=h.ubv high
+  exact ZlD 13 m C o A d W F n I E ay M J N D;exact Zil 25 A N j n U C m F I M W R E B D;obtain Q|⟨Q,s,YC,YE,YN,YM⟩:=h.vCases;obtain f|f:=ubS h.q.hp (by decide) (85);exact Zil 27 d N j M U f C A F I E n O D Q;exact ZlD 14 N j F I A C high.w5 ay E M f U J D Q;exact Zag 9 h.q.he.2 l m J s Q;exact ZlD 15 N U j C A d F I W B ay E M J D;exact ZlD 15 N U j C A d F I W B ay E M J D;obtain ⟨N,U⟩|N:=se D C;simp only at U;exact ZlD 4 o d j n C A m M W J U K E B D;exact ZlD 5 o d j n N A m M W J I K E B D
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;obtain x|⟨x,YH⟩|x:=hb2 D;exact ZlD 8 o x j S A y K M W J n B O V D;exact Zil 23 x S A y YH M W o n O j P V B D;exact ZlD 6 o d j n x A m M W J y K B V D
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact ZlD 10 y K S A d n o O W B M J P cm D
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact ZlD 11 y K S A d D n o O W B M J P V
+end ube.ubf
 end
-namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
-open Lean (RArray)
+namespace uga.Frame
 open FQ RationalRows ube.ubf
-set_option maxRecDepth 25000
-set_option maxHeartbeats 240000000
-theorem LF6096 (z:Site74) (J:ℚ) (b:J≤0) (pay:∀ (d:Line53) (C E:ℤ),ule .z .psi 256 d C E → 0≤d.total 256 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*J):F6096 z:=by
- have h:=pay ⟨4000000500,4000000500,-3999999980,3128389625,4000000070,-3999999975,-318103313,0,2791462475,4000000010,0,1840948348,-3836561264,0,574197660,50932651,26508608⟩ (0) (0) ⟨by decide,by decide,by decide,jet76z295k1⟩
- dsimp only [F6096,holds,coords,R6096,qval,coord]
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (4:ℚ)/2*h + (0:ℚ)/2*b
-end ProximityPrize.SubmissionBinaryLower.uga.Frame
-
-section
-set_option maxHeartbeats 95000000
-set_option maxRecDepth 7600
-namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
-theorem jet76t225k0:uAos .skip 128 ⟨14761007,14761007,-12390501,3833814,5700791,-9534465,-2560185,0,3806716,30561933,119381,2011120,-3120853,834888,467162,0,0⟩ 0 417442:=aC [L 0xbfaff9461c114704b618fe750cbe7b5540100197a8904720da400e9fd9941,L 0x3be7a094c28c20a800811411879f0e0d83ee1a295014001fd92a504fec9a14223a442500491d3f981,L 0xd957315205a277421c21d4b3244a2d775829f7f0dc600752cc2b75ff7637004040c2e1c0403240060100714058042981dde700598808e8568c60c73c54f45c1,L 0x17f573154e41b440f0c8479401182097cf6a94020032f51101a7c5140474ffad41,L 0x12c32a5097f5ff14638114e047e41b440f0c7f39434c7a80500800cbd4440874fecd41,L 0x3002dd5097f5ff14638114e047e41b440f0c7f39432f3acd500800cbd4440874fecd40,L 0x8cc53a2616d0625d184239f086604b416fd4229e100c60c839e099811448eefa70445f148d9c05e10095afdf1837368c2e60908225540,zc24,zc24,zc25,zc25,L 0x158eafc616085850184acd34c86048214fd421c836806112925311805756ab8606f9ed501804010065ea201813ddf2ff605a2cd0140] [L 0x8ee39759c02f72ed174800946e4ecce0223b8e5d6709a47c69b6a061960068070846e84881200c40ac14600cbf8f70b200766c5c7128109f28c0fd7159d470d045ec309c0,L 0x10408484081ca9db9ee82061b704cf609c115a601c021c54b06021270569dc5fc02019149de01c117702cd60806d8151ea1c0,L 0x140430a01c06847fc3808013ade8ee02025010c28070b8aef1680206370be4f970899424f002001987ee8070095c88dde605560030088f29b002017ffadc7008052321f060200,L 0xa2853359c0326a00a748008a34cd8ce0228a14cd6709a136cfb6a0619b85dbe70846e84881200a9ddf14600dc54f90b200766c5c7128109f28c0fd7159d4711045ec309c0,L 0x1006006b3804d309b759c09374a137480335c2546020234c26dd670879e178436a4669deae847093cd5a9812005a5e1a14704a2fb842a2e44b1ca3011b1d2b752017ac7c717980848b68cb0a00,L 0xb760e919c0561c5dd14803e400376dc22dd83a467091b8d7a92a061e27b57c70846e848812008e0e544600cd2ae2ca200766c5c71280061a3892320327ca303f5c56751c4,L 0xd6b94c1801548b506080cd6b94c1822e0a55a07197959395822f009d70700b8aa46180292109127004e7fd31e200b3a5237a70da608029fffc3070c4c9d8e1dc0,L 0x27ef9de18012b4c932509004ee330692029fbe778608bd35ff76206566b0afd708b134ab58200390cfee870449fd0770c240ab77a4a8280d8dc0c0279620ce080849a4a2eee00] [B2 45 0 (L 0xa7b9f9061c4ad261f9c13eacdd5252b63c41839b13030612a04042e1a5060bec4d2140e04d6f86056a2896180) (L 0x69586f6604576ff018195658aa608576ff01821b66ef40719739bbd44558a38060aa04020180274338061300404c6f98060a7756995801920d7d4707cd7f79580),B2 45 0 (L 0x21c54b018641021210081df6e55300206b3681e761223bcbd65c32c224a280810fc00c019149de0080c4e099da9e00ee139e077085dc0b358200) (L 0x7bf2cb6607a4aa01412de130a60ba4aa014212449f80718f7bd2947700ab0060068b34018480100cbd4401833906d006021d8ff9580a0995146061d8ff9580),B2 45 0 (L 0x14db62b01c63d43ad6a6091dd13eb00d42466ecd7c4771064890d3c2e432dcb1729c4910f03c10017e8d837e090c67e73f556011651d6d0a890464890d3c2e40) (L 0x1d45d1ea70323ee81b1c0165d7c3f5808751747a9c22da310f7a81a5620c0d84956a997c7084333899c2004494e9fc71053d8c0858397ac7108bd0fecf60072c8f0e36804b12ba52e600),L 0x194c61298332e511e604f200c43c80308f8dbcd986101231cfa27485806f3e745108840d8918450fc973d142,B2 45 0 (L 0xef555018047734d39714ff544ac020777d857e008193ddd4e5841c115a60080cc93a1b802043f00300645277802022980a123980070456980200) (L 0x1edbade18332de8de6060800c48200308f9214d9862288313c973d1423e64e61601bcf9d144221036246114252d46fe603c973d140)] [zc31,zc33,L 0x1df37ec187665ea1d62eea3780d802d3bedb6048e7af2980aaa8122611e0402fc5bf0608d5d98c18122c68fc602946276181,L 0x29ee7e461cab5389d8912b63c4605530d82d801845309fab5481842a10042e1a518319683d2602017f18981,L 0x5fd7fc187147953962caf60c0d806de72b5065c899002f32d72610604098df3050eac51c141a38d1a500c9c4e6181,B2 30 44 (L 0x17f5ff14732362651947eb5d422ac51c50442531c983169246e6118002637cc51118062d401b48fde605dcf94140) (L 0x5cf75651448ca9012e373f51505b061476fca6b507906d1051232a409cd35014120032f511043762140a7bf70140),L 0,L 0x2651409c8205158485a888047bcb477f205530d35d271998b3f158212cf2f3b0809cb0b2361c0198b3f140801c898ef64a052a38300433ad1dc20323feaa9cb808b77b8ac6200,L 0x166d7f6200915dcf8dc182074fa3550aa81ac80e9a18235363b560806efa2d111c02ba99618c800b203a680200e7a3ea6c6815ddc0c02f8c6b4e0808fdec85dc602,L 0x17f5ff00081064f90a01c2160d37b80819ad226a982ab1470007047088e5a020010d6c6c00807ae4d4001c51800302637cc001c2132f5f4d5807c70eb355c1,L 0x47e1fd0008112eeb1e01c24227a7280818507673f9c22013d5000805519ab0e0200328454400804b0ae7c00205480030072a764002021538f18d580078e1d66aa01,L 0x82649000714bfaff800204327c8500708b069bdc0206d691354608558a3800201384472d0080086b636002011d726a000814c000c0131be600080844973435601] (by decide +kernel)
-end ProximityPrize.SubmissionBinaryLower.ube.ubf
-end
-namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
-open Lean (RArray)
-open FQ RationalRows ube.ubf
-set_option maxRecDepth 25000
-set_option maxHeartbeats 240000000
-theorem LF6102 (z:Site74) (J:ℚ) (b:4*J≤3*(2*(z.x18-z.x19)+(z.x15-2*z.x19))) (pay:∀ (d:Line53) (C E:ℤ),u9u .skip 128 d C E → 0≤T0 128 z d+C*z.mix+E*J):F6102 z:=by
- have h:=pay ⟨14761007,14761007,-12390501,3833814,5700791,-9534465,-2560185,0,3806716,30561933,119381,2011120,-3120853,834888,467162,0,0⟩ (0) (417442) ⟨by decide,by decide,by decide,jet76t225k0⟩
- dsimp only [F6102,holds,coords,R6102,qval,coord]
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (4:ℚ)/2*h + (417442:ℚ)/2*b
-end ProximityPrize.SubmissionBinaryLower.uga.Frame
-
-section
-set_option maxHeartbeats 95000000
-set_option maxRecDepth 7600
-namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
-theorem jet76e357k0:JRulesB72 .e .psi 512 ⟨30078957,23233379,-29860159,4467441,19502388,-23969689,-3706690,0,4000000010,52622873,603516,4014350,-10761298,1002818,1043838,0,532311⟩ 73559 338475:=jC [L 0x116c46946ce2df150e3040d0e888533e5cb0940ce2d65508521a291812002951590023eae40440fab9411fdafc50221532941,L 0x4d4c38c0203442af10070232f88c01c345b11a0070510a995462cf39300703c417c801c042a3b000704521a290020120020295158018023eae0060110a99540103eae007047f6bf001c2,B3 2 0 zc35 (L 0x2007bc51081723fc51424e253230701bbd73f05c23e70ec77480078133179e00cc22a98c700b49f3813a00325a0b2508018bb6fce9c04e8200655b8be1c0581c2d86049f670b61c0131884b1c80458c4a635c1) (B7 0 (L 0x2007bc51081723fc51424e253230701bbd73f05c23e70ec77480078133179e00cc22a98c700b49f3813a00325a0b2508018bb6fce9c04e8200655b8be1c0581c2d86049f670b61c0131884b1c80858c4a635c1) (L 0x1d3465b7aa241c38f6efcd09145525d79a6021dd1d98d7090c4b68a4d323280e19ef4bd0890223c93f01e2411336c142510a0477d21009ab5a5118800867d265e201f34ec9978801d67ad701464141c1aaccc802c9dc9bfa7241) (L 0x26901d7172046f8ef2640807f4516d6a20525af154d7089a5ca21e2031be2966f7c90226eb7812200f67bb844080083589a5c424018dd7c3ac89049b10c0c836aaec700ae0ba271c113adee89c8026364d3f8602b27e50a070975e5e691c0) (B7 1 zc30 zc13 (L 0x7c6727f4dc2811cab4e59408a1511355a6e60245f1f9759890c90d1d1f1472802113787de94a025d5ad5f442412d11712a8a8a05190d10016ae315cbc9013b75166b20123ab4059ac90045426c031f682ec546d31c80d5cc213c1200) zc1 (L 0x8e5c136380901c3781441c0ea455f41489147dbd6ccee0223ca29ab8890c4a0369329928010eca6bf95ca0134f954888241170f8007138a048fcf100b9aec7714800a169f05920112404bc16490236247a5a9e4278bb93c6480cb33af289200) (L 0x5ad081f6a22811a30b859e00a14f61248c72023fe5c07a0090c72808980ce2801e3756ceb00a032789f3dfc241292bde4f600a0500c010014b82a8100901202e81402012095ba0500903f41dd3087242a4aca4ad080c573084f0600) (L 0x1795d529fc228170a031a05e8a1440e2573ab642112c6f64538a0e0a7f05bf2728081f025a6944a00cc5c638f94281b10c6aaf008a044501914059196a38cc9004d7433f7f2418c1fc8fdfc9010ff22addd86822eaeb024e490cae6109e0a00)) (L 0x4a5ab7be8819fb2dda0e2051114d1ef7084d5622ca203dd7813f988011fb910092007aae3e64080185157413200c752828988044db0c0644efb247005732b6d1c19dc0adb470131dd04d2e02593f28507014eacd72c202) (B7 1 zc30 zc13 (L 0xee4c204612b90418181187b50587085f51fa41c23a5903508eeea6218326e7c2a2703567c1618136e86bf270099f10ce1c13c1004d788518043586450479d619180ec9316f6097360c28982bc50044f9ec180) zc1 (L 0x219175798452e46ae0704e47eede1c2646096e60a20941d428b5e0e860cb9d3d011c0398342ce7008bd6dd89c159cc9cd870630402d30f84602748e514147123946008a00780dc2170b83860c44f9ec180) (L 0x17ed697871065588f81c128cd85e87084f82ada9c2613f055098e314e1832ee1eb727005c96ff31c0120afab67005d029769c040247008705904020478cc601c0f7f14132c3dfc60062929ee5c22e96b050d13e7b140) (L 0x6e10e528712987f8101c1bbb167f8708ec6aeab9c21bf5517608727af9a1c3dc82673e701a9e9c911c069a14f827010e7e9619c01270e035880473080947c544600811415181e985054601c56f414dc21ce9f4860e27cf6140)) (B7 1 zc30 zc13 (L 0x4f5b5dc610e8f1701818291ac8609fcad401821373015084fa376183cf580966011d2166181124c43d670335059a181141019d2d71401672cc50689cb31404edbb25608b9b0c22ca0c45016fa1b140) zc1 (L 0x6a7a15562062d64a4f888088a3ac7e3a025588e19609bafd4061c333768850a8006701957f20090445472700fa0347a8a00475bbca28805bd08023e932fc701f37a3b1813879e8ec7006d4ee8a760298fe8e460c593f2851c0) (L 0x1fd2cc461c43fbf65f07076448bb21c2899213627087d2d7e582211989d870fd33b6ba9c07b24fc5c701258553f9c0cda248e2700554f2e9a201214202aee85718025520cc60443848331c08309681d71865ff09980) (L 0xdefd02e72244df1de4c808057c41bf1f62423bf4a6e4c690b41fd228dc2e7ee7f80880dad73bb313a4035ee11db54900807fee77ea4075b58919e690255c43742e241e8fc3012cd31e9520010581b1a4805d9196c6920039581c10cf91964fca141c0))),B3 2 0 zc35 (L 0x6c5f38d89995965501afb613d8811eb2dc6004c915198212efc023701655cd6582b8badc460448405cf70650050d079401136ea460248d0794034a9f16604f5043941) (B7 0 (L 0x7eed29c34240d5381f3c789147cc4e565c22559d93d58900c39821d5724223c16bf8840a03cacfa0c462412a3599b5a490060442056ba281258544030721a7872002a1d2308c8008f886026a240130c1e308c901b797bbf45641998fdf40701febaeb3b201) (L 0x1aebb31ea89070e3dbbf34245edc84af970877476635c24317203d23c8ca03867bd2f4224046f52320789044cdb0509442811df484026ad69446200219f49978800729770e24240f34ec9978801624829d146413a1b09ccc8014594313a7241) (L 0x19e515641e2442baa029240906c286c2aba245dc9fed1d7086bbbd090e2431ecab159408a0190d00d1532411975d614a4900456aa23e422811b0e44022ef087932001e5e2b97c800678000bb2240dbc1eb97c8014014ecc626414d3274a070134662f64203) (L 0x54f0ca239f0a04524eb4c19b22c5227d42a0e1908c8cef9ac76283232145fc432cb005ef5994ce5d2c0a2e1cf6b180a0481634d4d49a2c1326e14500411d3af157280389a8bd4cc900c0ead2194a2801999d17d4cca0256ceeed277681482fa766289014594313a7243) (L 0x1d6701630aa8b1484defa97b64247bbe957778a0cfefafbd7e3d2c021ec05b76124b0041ecbb78ac2812e3881beb3c8b05203d11401742aefb86ca01438669b0724044ea4276388a0092531d9b07280d4e7eb51f79a05ac91bbbc200d32648973c902cd7a21fd7d282) (L 0x13a21269e9d0b046052cdf0fca2c52f4eb80b7d908eb00fd9b3e28320e373d1fd7cb006f213e49b192c0141fb41159a8b04976bd1890922c13b04845004c33ceda8b280423e1e84dc900e1c4d3b7822801df5dba84dca02be83c704326816308a0fa109014594313a7243) (L 0x120d4090f240b0451e72b3dd1a2c52597251775908c7d25f322e2831c8cd0985becb005e7e257a9612c01087f07ad810b0480c08a710222c1322ea450040cb522f63280385357b5bc900bff824d69228019799d3b5bca0254aefd7e4868147c22fc5189014594313a7243)),B3 2 0 zc34 (L 0x119d78fd080c7eaf4f1a4e28529c78eb67093513daf8a2405a0d40652c9092926c7fcec2801efae98f930a044f3fc0388328031c9901bd98a005c40f8a4c2404d9ec4006438b54a9240571f5a3348009d9da68cd240106c7414223a04472920aab241) (B2 36 0 (B7 0 zc13 (L 0x226196a42a241189dcacf8d0a148f8ac590a023c0eb6c17090caa76788f232801c667997308a03303d7501e24126b2767d110a04f152100137967f3189010edcf0de2001ea06bc37890335352ca946417c1d9bccc807f78872827241) (L 0x12d8b812b8912e1ad951020120237b45a8914ded40c49c24e68e387880d30fec7db6240123b7411ec903127987102001f48ce1bb4900ca16a42b22414ec430065b358bb2005868809c7009ff1202720010c507e7e190c49c48ee8203) (L 0x587a3da61fc2c129be4aa726c8b1568bdc9a52a4265d7bcef1d8a0cf2294152ccb2c03028f0881974b0077d7a20a3602c1419eed711268b05993851402106062655ca01cb5133d3324033ef6d8f4cca005743bac0a776c18243323828907f78872827243) (L 0x1ee40a92d2061015d2303891463d15c19c2273e6632880c91fc37439240ad5c88b5880186fe4c9020119493e90989049db0c0cb9a5724700b0fde6d1c01403379b480218cb97d2e0393891dd070229422fcc202) (L 0x10ec3efabbf42c131129580bf28b15fd81e11f8a4277b965becf8a0cb6b97c53b5f2c0389da5a5ac64b00f2c17e47c6a2c14d247900c248b05e112114026d26052a2ca021bf6bd1372403d0dd4b44dca0066c0d6bd4326c1c6c744c010907f78872827243) (L 0xf74137944102c129a468463468b159018de0c4a42659896508b8a0ca1f056a98fb2c0300b13938584b00c72605347042c141763cba0088b05983a914020f18bf5d8ca01ca346356f24033cf394d5bca005721bbab6486c181d5ba9718907f78872827243)) (L 0xf443f60d20920ac943ac8918a2e081c9c24fb75edd880399caa91c202505522db849005040d2e98242335d2db6689054050c019d94bb5c80167868b31c028a6da2cc80044126fc5c641a018b70600b0da92d8201)),L 0x8ad5e2fc723999d596520225b0b1c60c4a3c52d362421575b91608909937c6275c22d4762f0880096c2c7183a43f321f0800dad62218424036cad4c9dc90074b2ef06e240108867b46c900b5f0c0eae9fbd4700cc35e491c01717179248021e0d4f9fe00,L 0x2f695fde1c0169c83ab0817d63a51a1c017361baa88084b5e5d042022574071609784ac0c1c1d848008870bfcaa50f1c02c361ee78804f27541142015e82007a0437e1c06a119d86084ada71cf6002ff919d87010ee5ac31c1,L 0x1abfc101e66b8cefc809abfc102277aeab458900eed5fcda6245277afbd370bc7fb37742046408dbcb749013bd4512082419bed0ebdb0907cc60c04e782c5088004436a14a201e87c4e430800a851316dd6407b68285288004e53a51e4a41,L 0x40f9dfc41816d8124801c4b6049200708b2fa7da802403c86d3aa00914d68647fdc2100d58fc00911e18be05c02405316889a0090685b4729efe41102004014d1fd58020012195ae00808a46b92ef024082f95ae00800532130c60241,L 0x1ec08faf08004d7e27e4200684a6a549890214b6a4214242135f89f908097a62c518224084826fa3e8917f0bd5c55c222a142aad0906cacb0471e24249ea2af06c90059ba4fa912281165032128b0a048b26100270bb8fa8802cea99b622025a4af9f6a590046a38e3ea242,L 0x157350060518f06611c21573500608e021e2e1c047458f78715c44e154213697190705424a58c1c24aa0b674702d2480001c1c81fc3f07044e08064b6468600578c8218012a62870700bd379705c09e6320860196d969981,L 0xd7615b3ab8900699f8e2e82412f86b81d470a08699f8e2e8242225f590c020a00bab11b020c285627945d2180b16eaf65fc241497bdcee0c8a089315699ba32808cd5c81b6c0a05fd9da8e5a4281c6a0840100768c7d6240def1700b88006885de3a5de8064d54f00b8900a7cfea11ba40] [B2 44 0 (L 0x11be3a400200bd0dfdde009023e58b4c020246f8e9000808defbd728024027bb905a00916a7bdd9fdc2e8f152c00806056b5519fe46ea003012e22d380200106a58600801db29618020013e00865809052c2fa5e80240) (L 0x81c33c1baca2c4212c16cc5c0a089396c93421c2c050a3bfbd2e8a149698d98542426650d835a88a02f560317420038ac1788e630b0cb988f4559728266c7bc50084b52d1925280735cd9a4e4900d0b4bf693928033c696b0cf7a0483d9ebdc5472c0),L 0x1bbdc6b9d3a444d6ab62d0809f0a65d43d24011198b539e915c15d73e1c2158a4877169025075ccf1c0adfb3c69c490e2432d73b60215a35401bf03f639e00184971303801bc216b51f640afc0a1303800436e98907240,L 0x11be3a400200bd0dfdde009023e58b4c020246f8e9000808defbd728024027bb905a00916a7bdd9fdc2e8f152c00805bed3a3bbfe46ea003012e22d380200106a586008012c2fa5e8024076ca586008004697b15e0240,B2 44 0 (L 0x11be3a400200bd0dfdde009023e58b4c020246f8e9000808defbd728024027bb905a00916a7bdd9fdc2e8f152c00806131d8be3fe46ea003012e22d380200106a58600805db29618020136c8db2808012c2fa5e80240) (L 0x1e20be461c8cc9c35803f942f5217e43d1417f1acf510e03d7f98160007bf409406bc0a404c2f02941b3531d500eb45fd580),L 0x1970ae1802009c5791880090059c6b634024265c2b8600808fdc5a688024020091c8200916e92ab2a9c2e8f152c0080b620ec82e5645ea003012e22d380200106a5860080109af7c5e564076ca58600804db236ca0200,B3 3 0 (L 0x4101000400) (L 0xcb8570c02004e2bc8c400902ce35b1a020232e15c3008087ee2d344024010048e410091574955955c431b7a311d59012c2fa5e802457500300971169c02008352c300700ed94b0c02027478a96008025b2c5bf0201) (L 0xcb8570c02004e2bc8c400902ce35b1a020232e15c3008087ee2d344024010048e410091574955955c27478a9600804be49f0e056404b0be97a00915d400c025c45a7008020d4b0c01c03b652c30080a5b2c5bf0200),L 0x107dea8802007c7ac7ea0090140ccf50020241f7aa2008085e4324b002401a64042200916115222ddc29b4b8c800804badb4122de40640fe1f8009036c8db2802049c00300c96c8d00200af1904007013cc64100202,L 0x1e8dd94f8800e4e0430442431e8dd94f880f7d504b402053d12bf457090a3aa51220119bf279f38900ab8a6869e240d528e8d988008cd67bc5200693f843bc8090b70c01594f52f48012c2d7311c021f0f5cc480066f7695ae00] [B2 45 0 (L 0x84fc67b00819a8c3204268287368ee8ec278a014336d1d33a2852c27ce6d7810528fd06c0828342814080724a1452efc1406b1600f1509005d16f7ba4240a8694dee9090057d3b4af786807ffce127d28a04aa63851b80680) (L 0x3e1a612fe20025c13785710a00541272d416282f86984bf880be4e6a503ea401443d44ef8ea148d7e764de045771a423189085a0cf317c6a802921875b9a9155f5d1001c5ac51a7c9018a60ab9b2002c97aeae6c900538882fa3c680310d13270fca046964ec0302680),B2 45 0 (L 0x65039f8802469029e2f5ad0a1d68319f458f280592d59bcd74a1618a33f82a071059bd13d84a00f4b78b25342851b73f85023725ecaaa2401ed05771489037bf07dc522411b54367ac10a0090f93c9bebe80834059f80890490f93c9bebe80) (L 0x3373a737e20018b67809910a03813b76e16242cdce9cdf880ac10ebbfbea40ce3e32e98e9146817d1bea07deb59dff1a9006dbd42466a453a9744004ba6b9f9f24041c37a26c80076f98e89b2413a5379cb18903a13bd2802640147edeaa8fca07a13bd2802640),B2 45 0 (L 0xde9f8401c619593a180091155066801c21010aeb300903f0b4d640205182418ef7113697190020235d88e500802a7c1a8402054e0030064b64680200578c82007009e632080202166a1bb80809903f87e0200) (L 0x174c2bffe200c7dc19cb10901c14fc08162425d30afff88095733cdf3ea4069bfe2238e9171bc71f95c41d354f7318909cf63073c6a40dbd19c79a814755d10097897e27c80083bb259b200ee518966c8098ca25f63c640d4595b40fc90601779d302640),L 0x416cd8ac70cc001b0d9c128200410a080102d9e96036006fff63e5c52aa231ce6396405c02fc2cc3615984020ecd22601c9f2a94033c7caa60596280d182,B2 45 0 (L 0x6494e780206a47535480091d8a23365002406b1ca21c0091616570dd9c61f5b901000905526d087002451f8004028ac12a00200235b34800803ff6cd20020024a00fbdbb900d19201a00240) (L 0x651461f11e452cb291a00800ff5b6c6802402553a48800908b2ca46802021ff1b9d6009007ed5290802454f6928477126d2e3200202207d319000901242f3b802059c00300c96c8d00200af1904007013cc641002001ce60df44790067b0d7700240)] [zc36,zc32,L 0x9823d8b9b0910f51056802029d888c39f491904615be9c41422b1dcee9004e079706e642fadd3028ce91479321009c7c23d9880088083dfe200f6198f7f880078a5cf09c24130e7800b5f9004333b0dc1c281,B2 30 230 (L 0xf105f218781aed2061bf03f8c582bf21e851449e033f1c22cd284460b0003dfa045035e05100617814504d03d6f5801d3da62070446239601c0) (B2 30 231 (B2 36 0 (L 0x5d424e0617bc9df14143f687261490a8281802a2d5d861aa31683d81bf21e8517bc9df142b61e4f860b0003dfa045035e05100617814505533df542bb099006045816f2980) (L 0x160b90514f105f218732d887c60068ed5118663dc713606fc87a141a1c5c40cf38d091824b8e3cc60b0003dfa045035e051006178145073d4665426e783e8608b7c32a180)) (L 0x100165121c43eb128060905296e31c074dd4a4619a404935dc1cb140686055495b9183416cd8ac708427080b1c2cc101076691180e4f9545019e3e55181de3a63560dd09dcfc1c0)),B2 30 204 (L 0x3c417c861d6f3de818648ab8b8622d78b1f185c000f7e81140d781440185e05141bf21e8504847ebf580f09e5206056cc680180) (B2 30 205 (B2 36 0 (B2 0 307 (L 0x68643a18577a0305044ba6e7185263f53c61c55239818777a03051500014a8ac5011f57100207d5c504fed7e14042860150d4e33291813997645013055ae180) (L 0x3c417c8621346ece1868ad53d860e77681033d939ec60845c002b1c2c000f7e81140d781440185e05141bf21e85046761365823a3b12060a6516dc180)) (B2 34 0 (L 0xa4ce50517d805f147f84e18502a6104146241d43861fd805f1422474b2060900014a8ac5011f57100207d5c504fed7e14137fc1b508b418ba182f50438503884d5140) (L 0xfcb1ae8220741c07326c81c4b7271ea203855c0dea70ddf7c6d8ca05ca020104d17b81c0e2baa606019a2ea981c1c91656c07045bbccd96e006e2cee1248045ccf4838a0110f168460cc2c697b5202))) (L 0x8f1b87b1c41442cca6087577a7b9c72b6614c870e24bf70d832b15b2e570bd6d357982721009331c99807ff4be500e77d2f981717c21c60636549c180d0c1946608d825d20dc0)),B2 30 179 (B2 2 0 (L 0x2019c0860098081003001a0004040) (L 0x123f0d4604b08a9945615e041d0ae4d013fb5f85046093001832a63cd461500014a8ac5011f57100207d5c50a0017fd402bba86060a15c980180)) (B2 31 0 (L 0x122378e21c01a4b1ce071250932e181e5b3f48615043c51180146a5f1471909ed4e7dc13bba988618442340a1c15143b8fc708f040135e2146010d6191401e758646047d82df5835e9ff64c700692c7381c0) (B2 31 1 (B2 0 333 (L 0x20308061024801601c40240018012002000) (B2 36 0 (L 0x290d14945f105f25146176900cf633a5185e26cdd811fdafc51690d149423892b16608800a54564008fab900103eae50913ccfd429b291a50290d14941199172a601da0f5940) (L 0x200bb90183240d45b0720ca61cb61c671254535705edc24218527c4abdc70ae2935351c27c100a01b351808b2e24500fbcb8918215160c09708501da4c1c0802ee406065ee4f601c0dbe80450068ef8ae1c0))) (L 0x8f9fb718367bdf850254fe1140fbcf2e5146218781801970485190ae4d013fb5f8514a98f351846caf640100014a8ac5011f57100207d5c50a0017fd402bba86060c8f9fb7180))),B5 0 (L 0x133e22dcaa0a14ef3dd2c3d2486049cd65d891521b042f9c5ccfed68c2800cfc438a6f2406fc082dab090d4c67f2bcba41147b029444903aff0c04c2cafb548004237eda920077cc3b6a4803abac1c822003a74fa4d6b90d11956c55a01) (B2 30 170 (L 0x68ef241671496a3b741c830f6a0b0714cb633d59c664f4992600afeaa7b9c115cbbaf611e04026bc4286021ac321403ceb0c8601ddd4c41801d9262de70c8a224418143e8dcf170530d59bfdc0) (B2 31 0 (B2 12 1679 (L 0x29a27131871e20be461868748a186275b072620faf96098171e84fc60900014a8ac5011f57100207d5c500fed7e140171f1c960c78b5f1412be1eaa603b41eb140426a8c26045e142140) (L 0x11f44681871e20be461868748a18639cced6619aa1d101f6202c505c0f8cb182400052a2b14047d5c40081f571403fb5f850110abc545f6202c503b41eb1404b38f806049357c140)) (L 0xf92f0e06051cc6471855a623ac619395d9e18510dde41d13f4641813f03e8460507122d182c000f7e81140d781440185e05140bf21e8500bd4278d833740e85058eb3a41802c717046051cc647180))) (B4 1 zc13 (L 0x1a47f67a0814450facf9c17e9fe24771a10cdfaa1c51c766a515c4a0779803c3dcdd470339357e21c6144201a2579b18016baa1c60291ea87180142893787013f602bc5c35d3d8786065511b109c031198c8f700d94b6951c0) (L 0x2ad416681c5bbc030c604b2260f49c635dc1728716e622906fa8678460113eeab51c1c01e0a461210402a9be2c60250a3714043028dc6020d9d3e18020876cc1714d2ee2781c125fc9f860b3cfe26980) (B2 30 209 (B2 30 171 (L 0x15f02a421c723c6e1ec7187c0a63e1c5ae8a456615239dac180e4ebedc600be0794e1c64c100622131180554dd45009a53751804ba81686004aea4fcdc51b6cee0c704577c1a182119791c4704414bcb11c0) (L 0x559a71461c7882f91861a1d228618a148a9443d6490503be680d40195f8dd60ccf2b4bd82400052a2b14047d5c40081f571403fb5f8503f1628545105b04760449abe142ed07ac504f408b940)) (L 0xcde62c79124613edb32008902933319aa206119078a478919cedad2f3a041ef2647ec801f99a8041e001049be54d990cc8ea98042022b0c303794ccc11c030511514700576945452002ada34be88022ac33dd5e07948b7bfa70e3b8b0e9da00))) (L 0x16ba3a5b3c828514d2846ae8ea045261d6f37e461c3014de748a14b87c816ca052cc89f410a9039cb55cb66240cfe9b77f0490cc89d574b43a82451544005932d5c472404d8a4cf8c8008c47c33e324044c556cb58900450926e4296831381506fa09030103a5c1c3) (L 0x382cdefe01082c51a719c8a2288b04a4023ea1c5e2c645eb8add1de8b15630c7accaa45e7a04d8d68da00acb159a3764ec037248f9c479db0d95d45ba8a612c2ab5c64500dd41f93b33280c056d081fc9015bf763207f280aa962bc0d38a00aaa486581486c322c970b56e5a03cdf6c0cfde43),B5 0 (L 0x2ffcf47aaa0a165ea6561bd248f32daf75d8916c6b7bbf5c22514a9a208908837690370a40813fa672bc900463a4efe6c283c86c0ff22e904c1b922291240253fc4030185dcd520029cf20ea48004ba3583a924191ce0cd56b90ea73bab15a01) (L 0x2adb0a75e80a1691a06ddd124136e55bf0281b62e831ce424510e40fa9a808843065d6c2431c641c9fdb9030cf28b67964173b7034e2291084ca100ab745c7b8800950b96a620010da465a9890608d437eeda4397c1cc88e806e517fbbf6a41) (L 0x47de8bfc0382c6670aba2ac28a00d50711bf522865ad158eea58a15f308c360602dd9249578890b507a54cae240316f6c3b9a2a018f9afd7feea83ae2d4dc7f890b7a4f10047d8c60514903e74d21d920070fdd88764904da5b84aca1e833fa2c65c04904976122883d281) (L 0xe03bd145220a14c9ef2f0b87a815ed11974679191b171ee48228571dcb19bb80ab2aa743e624267bcadf9aa9008ae9b4cba228022ff85dc334a0dd8eccedbb7a82ad734400dff492b6f240c2af26eac801603579bab2412a94587091da0cc69c474d4244) (L 0x8bb77031310830542cea2fc4288b059e595e1945e2c6b0a51d1cbde8b176d7c75ce5e421aef79c8ed38b0891313953b236c06a97c3d61b93b02372a20cf2676c3f4331b0b1184b086c3b191808bbed741ccca00797b091c7f280dbc62e071fca05a87f64335486c3561f3b1dee5a0096430c027de83),B5 0 (L 0x3ed8d860aa0a144059a9053d288186119185d8a168fe7a761c23b7aa2d20890901f72ddb0a40a294f89fbc90068fee72d2c2836680be912e904593c4e112003bbfc4004d258fad52404310466a48007953a19a9240bf7e56356b90b324348d5a01) (L 0xa830d471b80a14b39eee77732817c510bc9069190478cab6ac28544d89a3d080a7b7b93844243e43af24591900ef230e6febe8146235fde669127e5e1003383f29728902cc8453f22005104594fc8900801d50bcc8a82223f5241aa9046f8978cae3a81) (L 0x241b711e9e882c58d920685808a00939312930702c020c9ac2b30b8b18dfa6240bfea2c53d0cd6190890a21a507919e2829139812b7d0a005cd729bd0c9ac03d00689380beb1a241f11402c3b91e75eca026739197e724045904a25f9ca006e03ab95b526c21d690c7fb24a064646b1142d281) (L 0x125934e21220b152207534987a811651bc21067a19c676514c8228587bf02828808454c49fbe6282bb67762daa900a1d26e12a228052dd0b45734a0d6e80df65b7a8211673450167877b76f24013889d5eac902356c257ab24037e7c32c91da08ef292aa54244) (L 0xb6e67e85a1083056b2ba96e6288b0698b07d90c5e2c611b5eaf5c5de8c14412c2910322822b3590d5cd38b08d44c9dd4aa36c07c9c3e08c193b004475dd0178e7703a4f9cf62d984b08ad9f19180e02d3034ccca00c2e05e187f2801608e83461fcb022d47b9725486c2692bd0076e5a00af1440f9fde83),L 0x1c96ef5dc00a05e69df128024219c83aaa0090c93ee011002451b64be54a809ab0fc260024114b98d66200a031b19b760024113d94a2ba00a029bb1203002456b4004008a7aa0f00240786132c00800d9c84cb0024095c96498a5906c833d9a29641,L 0x1c96ef5dc00a05e69df128024219c83aaa0090c93ee011002451b64be54a809ab0fc260024114b98d66200a031b19b760024113d94a2ba00a029bb1203002456b4004008a7aa0f00240786132c00800d9c84cb002402d37de9037901dacd3bc1ba41,L 0xe4b77aee00281f34ef89400908ce41d550024349f7008800914db25f2a5202d587e13000904a5cc6b310028018d8cdbb000a049eca515d0028014dd8901800a175a00100453d507800903c30996002006ce4265800902c833d9a29641] (by decide +kernel)
-end ProximityPrize.SubmissionBinaryLower.ube.ubf
-end
-namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
-open Lean (RArray)
-open FQ RationalRows ube.ubf
-set_option maxRecDepth 25000
-set_option maxHeartbeats 240000000
-theorem LF6111 (z:Site74) (J:ℚ) (b:J+2048≤2*(2*(z.x18-z.x19)+(z.x15-2*z.x19))) (pay:∀ (d:Line53) (C E:ℤ),ule .e .psi 512 d C E → 0≤d.total 512 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*J):F6111 z:=by
- have h:=pay ⟨30078957,23233379,-29860159,4467441,19502388,-23969689,-3706690,0,4000000010,52622873,603516,4014350,-10761298,1002818,1043838,0,532311⟩ (73559) (338475) ⟨by decide,by decide,by decide,jet76e357k0⟩
- dsimp only [F6111,holds,coords,R6111,qval,coord]
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (4:ℚ)/2*h + (1353900:ℚ)/2*b
-end ProximityPrize.SubmissionBinaryLower.uga.Frame
-
-section
-set_option maxHeartbeats 95000000
-set_option maxRecDepth 7600
-namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
-theorem cast76xt1369k1:Rules53 .p 32 ⟨147828100,85943850,-142553969,40307486,47204328,-82023283,-31776898,-1829462,7269497,70254883,0,9543148,-17991166,57173,256424,2503769,1585242⟩:=rC [L 0xa99b519864bc49f505bea5614137d5ce503a251e698c10882d167004fbb454244a17f860100060c16850263459140fa6a04024b2037181,L 0x66ecf8d8837d4ac504df561d40728b92d6146faa9067f056ab600d1c610037d5405048942ff1802000c182d1401beaa40131a2c9407d350401179acb981,L 0x8635665206fa959411bebf400eba226d87263459500fa6a103446af636005abaa94211285fe60040018305a502638da141,L 0x2b9993a6720fb3d061811293f12e701c8d85de9c5109d6cf60557d7211808cdba050d8bc53bd9c03affb050084eb6781c1269ad7b87009040366cca8607155addd81,L 0x33191121862632769e705da8fb618114bc1c0e703985b5f69c3220dd2c0704441ba5981a25e7a4600428428183e5f6425670045d96a41c248eb9778701104066cd7e860079e6bbddc0,L 0xf906dfd8b37d4ac0604b751f001c048346f4070c5825d101c12c15cd9609f4d40144b392ba060108889b81c11e6ca4417008040e4369e8600c182d01804c68b20604ec7944180,L 0x14a69b7d8b37d4ac0604b751f001c048346f4070c5825d101c12c15cd960531a2c81807d3500512ce4ae8180422226e0704749c6385c02010390da7a1803060b40608ec7944180,L 0x130830875d82401c3928e438605e136fca1c0bd89aa6070e54eae2b1c1bee04e9607224b4d180148ab2060659387e51c3e885e474705684fdd61c054101cebc49d807efdd886009d5a94f5c0] [L 0x2e4bd3f4711cc9a8b1815e863fc070253b095d1c277649ecc7094b60e59819d97ef2600408f541813f4d8a027011b1a2df1c21101d162705084063c7734600589c4f580,L 0x2972fa9461672574610df52b1412dd47c060120d1bd1822c419ec6088567ed414c68b2501f4d41012c52d226005fd00498215e08826048003060b4500ec794541,B2 44 0 (L 0x25f8d2201c47326a2c6057a18ff01c094ec25747152fc6911819d97ef2609346ad109c31ecefba2705084063c7734600408f5418179ee8716008d8d16f9c0) (L 0x50a21ad8313a6ac6e700939a7081c42fe2aaf604fb4d784dc0510780a371449cd385815d1f98f608cb857e35c31786155d7049c403af5db6602626261417fd02a560053a4d365c0),L 0x381dda218422e4eb8608e6c377c9c250debf58708bdcc6bd812fc16f4601390481418a9b3c660055c9df61c01014b516700566e50a1c0ab6fa9c60450401e3c708600fe3742d80] [B2 45 0 (L 0x1f91804108009f4b33d8202366a8acb081c56f0e24da2402d0152710890e8cfca208201519f944170cacd0ca9620046cbb7c070b0c82faf32009c079fcac8104860c01b5aadc708004d02cd0de00e09a846a88050b868593e00) (L 0x3a02ce50cc3807039c47a21384605505a1469c0ae1cfd8270cc37ffc49c130e00d960e9c9415980111e3f060921c96fb1c0102a4a26711184069d389c6006b4c4dadc04e4c7b50704995d1ec5c0),B2 45 0 (L 0x1afd0e2508017ace67902021a4d95a5081c4a53e7f022402679d5bc2890d3ba169d020127742d3a70c93be702e203e01ae55ac801b7385c63204f782005d8afc0c2013c865ec0700a34672ddc0327d23a688049df2d75be00) (L 0x37e504660c73183499c45041b74604dd07fec9c0726ad27a70c7317e869c11cc603a60db759ff9833147b414702a7dca39842e101162c0b181b3fc30503f49f6ad80296b83007045abf96a5c0),B2 45 0 (L 0x1251c8701c013be13660808cf554281c73273e9760801a1df2d382039b7edba070536fdb7581a3572486029156401805a13f75870ca5fdd1702001134a33c0810a80803f7eec40715684fdd61c0) (L 0x5c833be60e699a0f984266236460469b5e929c036b8a77270e6997c89819a663b50cd21fe9980561470508667f5cf1c05149af6610584021427bc609096fc2d80779c8b0605f114c8580),L 0x4553cba609c0edc818021221c45c9d7181c033796600637e47b9c71bf9241775cced58024f2f2a612800f1e3845005f12fa18027209050598ffcc980,B2 45 0 (L 0xc3685a01c07e366ac0708fab87901c721a29ba408011694c8d0203bc09a14070578134298542db9bc0701b6398018016af51bc0803615ac701c41c0200a9527601c04eb291e570152a4ec01c0) (L 0x306cefae70d1010d3b9c41219f3c47071da26ae9c019ce5a9a280d100fc0c9c1440412960c5465f865c028982f0600eb1ce7581c3bf0cac7009956a219c4a6103ebd6971802a03f450700dc06d705c0)] [zc8,zc9,L 0x102379b81c31734e7a0700566925d020618e3cef5e8006f96ca1ca05acd24ba60561643741c229d867428809863fe859c02f54942a88109408037efd020702431520181b24f446b700dbef2a7c201,L 0x30da1681844e903160719171c5259c047d5f2fa7149d2062d8110b6e6f07006d8e6018187c117e870b258b8398093f79d8870a7397814170102a549d8181237edef7702bf526fc1c1,L 0xd15d851834260d84602264250186162a30907004aae7551c544c84a5108ba51d51c32a54caec70b76c43a9811e100b56aa318047a226e601d586c141a84e891600d1f78851c1,B2 30 11 (L 0x37d4ac50cc4a0c1b348fe51585f0c62102649609f4d41014675c5060d27d8891842000c182d1404c68b2504401655d80719b84c604c00dec180) (L 0x14efc0860deabce1406fad31061acecb41180d60fb806199b7ebf5812ef3e050674e5f6983b9d431a60a9174e3181c00048910e1801ca742c604d49045580a5c3e4c6063745dc980),B2 33 0 (B5 0 (L 0xa662b5981a77e0450c59c95d1881621ac1c7187113e940e53a1650e08b70b1805667e05006f63551811659f10c70d80091221c5005de7c14039a90ad608455ea819c02a9dd9e270486ade0180) (B2 30 10 (L 0x1c98f732705cc9a8b183f6e9bfc623cdc994d1c5415580ca706765fbc983150a17c600574cc861c07bdf11a8715084063c7734600408f5418027a4376f709f0df5ae9c23293b3207098f4acd31c0) (L 0xddd8f2504df52b145b392ba519d823ad1861e3688060131a2c945205561a604cb558f5832000c182d1407d3504004ce163d827a1df846020f272e181ac71c2500ae2e49d803a100b1be90d80)) (L 0x2998ad66069df8114316725746205886b071c61c44fa50394e859439825cc060470f310119c5c1f470d80091221c5005de7c14039a90ad608455ea819c033514fa27087113e8181) zc5 zc5) (L 0xcffb62e604d15d85185a8598e6619baa17231c3b12f86e60a3563894047a226e6113f059e580502c2f117045f33f549c31e100b56aa31807561b050048134d85c256b6521e704d98831b1273667010722d419c1),B2 33 0 (L 0x2998ad66069df811437410486ade01861621ac1c71546c81e53a165005de7c142767e38c60146c0c0435c1246045640b0b1c1333190c60580191221c500e6a42b5821157aa067007bc45a59c0) (L 0xcffb62e604d15d85185a8598e6619baa17231c3789b5ce604661cc147a226e601d586c1436c0b7c96012b792c85c11443bab270c78412d5aa8c60048134d85c256b6521e704d9883178930c6700b2449519c1),L 0x48cb2f68201494721c071075d84a10206112b3308a802270206eda0211554aa00801fa5f8e181255d46c87059125a681c0a45590060861b42d01c0db84c444700f1664743a052a0200fdfbb101c010a45b36b8052e74784c200,L 0x6fa95806105ac95101c0b192d20614aac3e701c07d0008c0716d64a894198d1640603e9a8014122306a00702ad0a8018135653e4070243a060184401018305a01801824ff9170441c4ac45c1,L 0x29df8114425b5e40086629fd8544462fb602fef318d8387972250513e5101e53a165005de7c1412f0be5f602f4617d4158914f8600583cd1984600244887140ddd8f250040b57e181,L 0xf67a9006077d4ac01842d64a88070058c96901c55561f380703e8004601c516b25446044c68b201c01f4d40060511835001c015685400705ab29f201c0121d03007120040c182d00600512c5545c1] (by decide +kernel)
-end ProximityPrize.SubmissionBinaryLower.ube.ubf
-end
-namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
-open Lean (RArray)
-open FQ RationalRows ube.ubf
-set_option maxRecDepth 25000
-set_option maxHeartbeats 240000000
-theorem LF6132 (z:Site74) (pay:∀ (d:Line53),ub6 .p 32 d → 0≤T0 32 z d):F6132 z:=by
- have h:=pay ⟨147828100,85943850,-142553969,40307486,47204328,-82023283,-31776898,-1829462,7269497,70254883,0,9543148,-17991166,57173,256424,2503769,1585242⟩ ⟨by decide,by decide,by decide,cast76xt1369k1⟩
- dsimp only [F6132,holds,coords,R6132,qval,coord]
+theorem zmg (z:wb9) (pay:_A6 .f 256 z):zBw z:=by
+ have h:=pay ⟨48460301,4988350,-98951796,22731854,26744169,-49475883,-8732230,7994089,12183109,93963976,0,1011851,-19506515,0,1362304,0,468580⟩ (_d3 qab)
+ dsimp only [zBw,holds,coords,zBr,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/1*h
-end ProximityPrize.SubmissionBinaryLower.uga.Frame
-
+end uga.Frame
 section
-set_option maxHeartbeats 95000000
-set_option maxRecDepth 7600
-namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
-theorem cast76xt629k11:EvenRules53 32 ⟨31205205,16615283,-47305943,15107168,9611076,-11143538,-13967288,-810333,3216452,12459636,0,4456843,120,0,0,0,0⟩:=evC (B3 0 0 (B2 30 1 (B2 42 0 (B7 0 (L 0x2cd75f50462eae941100937a602f2b1294a758dc2501249fd00ad1b44508801341e3450d5a368940) (B2 30 0 (B2 31 0 (B2 11 0 (L 0x8209c543cf2232503b876494a109e19a600a6bb65432000bb11714618baba502b45c6140) (B2 0 (-1) (L 0x2b579b50ef872954020833d531fac75d4210045c0c4d45c5d5d405fac75d40) (L 0x799422501942f014aa5f2f400dc6eb940688e95508401512c675171757500688e9550112220d40))) (B2 11 0 (L 0x317575015b33bc5020db0994aaa08e450238431000c073a14210f303511ee8e8d40) (B2 0 (-1) (L 0x3175750ac5d5d4035b5d7d407c88340849ecd949aa09725084001b7a742323881540) (L 0x18baba5079332e540d8730b52cb9997540125ac87608801c572b750637f62544125ac8760323881540)))) (B2 31 3 (L 0x251817504634fb5d8010ea0cf62a2cbf0d401aa203dd1d194230059bc2394132d909509ee8e8d41) (L 0x103c8052010400))) (B2 31 1 (L 0x4c522f9f782140d561bc52afecb7541946007508801c87f4150d8b8e5940c5cbf150462d7d540) (L 0x7ba44658b91e015e601a24f2198a5c616af6058ba4d558212104fd51455841ee9119604440023d80)) zc38 zc38 zc38 zc38) (L 0x43cc0c189142514060451512085c01569b23f72b863d7098080c0caa6026f30bd18230104b56df51862b2fcc960843cc0c182)) (L 0x62eae94110001d2602f4f7c94a7742ba500ee00d00adacec50880132fae4500adaced40)) (L 0x5fd390d8a17f4e43603645ba8580d63edbd6085d0330d8263952f512c5f67d18197f4ada6007b2e445811f1018e54bd40) (L 0x62eae80604f4390281c03241b0607145cbaddd8426a74a20704b975bb81c280100db4a28180)) (B2 40 0 (B2 30 1 (B2 33 0 (B2 0 0 (B2 31 0 (L 0x1091745431bba41860380ee39422d003085a0827e84d75005a0803001877621411083c4e60494605d40) (B2 11 0 zc28 zc28)) (L 0x231d7fd412518175046ee906180e03b8e508b400c216820b22d41540168200c0061dd88506f8308141)) (B2 31 0 (B2 0 1 (L 0xf3d71298016863026084d43759822d0209e1f831402d020180097b1035108f3c091844a302e500420f13980) (L 0x3b8f73940cf01f6517c042282a04503c040200178034544694ce650c70a21c98018baba502b23b1940)) (L 0x41f1008400))) (L 0xed8f28184b978735062a8d1e18046129c66085d2b371827082089def4f580708203c001e953a860052a087d80)) (L 0x51cfe67dc415a362c606eaa54ad80caee78d60a68ab40582f0b535507618cc7d802324c38603480801c103c2a05540)) (B2 33 0 (B2 40 2 (B2 30 12 (L 0xc5d5d42dd2f88d401ab3308a06fa14215c34c508d38e19434140e3508b67fdd4082823e500401365f795006d624540) (B2 31 0 (B2 2 0 (B2 0 19 (L 0x164e200600c595714614e3765060b30954382cc2550b5b17c54010599b2600c018d3e945006ab1fd402518175045480900) (L 0x76f600500439f294676728404ad8431432b610c5091c9a954056c29050040015202400bc53714091c804031757502)) (L 0x1638ffe600c04d694613917450610789d43841e2750b5b17c5401083db6600c018de7955006021ed402518175005480900)) (L 0x94605d4b194eb8b601b6c97542af17440cb06181414ca0df50dc6e3d942bf91075038dcd514030009329894087c5da500dac48941))) (B4 0 (B3 1 0 (B2 30 11 zc22 (B2 31 3 (L 0x3d595506065e28ed4c11647da87144d631143328369501afcad7584fd09125604504028940fa7702404af0181171a952c700bd940d408e12da5017f042540) (L 0xa293214604a3d51058b9f7b300b859e93dc512e0ed760e176cc012e0ed70704a370ac18229eaba25704d4406b83d8727005f7051d5c13c3cfc74702e6c82))) (B2 30 10 (L 0x25315b8870657b01e98c987635b671514c79058281f79c760472275579c06d8ac884704ee5fe605c14c5a41c270708414f38ae9970710964809c04d1633c2701043391580) (L 0x1d551ca4705d8f32558b410ce45601f3bd3fcdc5160bc9a60881adfb581160bc9a07015ceb4259c13168bf0c704e87b657dc199104fb2c21f9c19dab403c700eb4d0e39c1)) (B2 30 11 zc22 (B3 1 1 (L 0xa293214604a3d51058b9f7b300b859e93dc512e0ed760e176cc012e0ed70704a370ac18229eaba25704d4406b83d8727005f7051d5c13c3cfc7470ae6c80) (L 0x3d59551413dd2d15311647da9851c840050c49fdf1401bb97466010068c33ee0dad605400a2a1a1e6009012bc1815aef77c6099517500) (B2 30 12 (L 0x5001c016010401501d8035002400) (B3 1 2 (L 0xa293214604a3d51058b9f7b300b859e93dc512e0ed760e176cc012e0ed70704a370ac18229eaba25704d4406b83d8727005f7051d5c13c3cfc74712e6c80) (L 0xc4511141c5d5d4337a7f89455b40040c4f00c05b265c50706ed102ca757a5044002075f5d601cd08c141122fe4c6119a480) (B2 30 13 (L 0x5001c016010401501d8055002400) (L 0xd09621181d2332d52d0ef4c0ec85a45615831f4d4460e42b660748ccb542d720af36044440227c0860701e9c85cd81135244027148194c0))))))) (L 0x251817018b5671a40070142191601c21ccf23407085e858998331757406024e74301801b45124070c926ae901c1c0100546bab01c119469713706f42c4d41) (B2 40 7 (L 0xf11c9581cb2518b0a208007af018e8202c5cfda8070a27133d9831417b7207009b738881c0bbce6c0070f0edf9481c14e02092f9eb9e5c04cbcf9f27047ea18081c0) (B2 40 8 (B2 30 31 (L 0x3001401c00c40b400d800) (L 0xb9787352e169d9d5804b0e7c96091940103426564c608f74b4541ef3a0950cdf92aa581f0006881be181f56554500b8873d18219995a560084cf2e980)) (L 0x47deac962ca48b8575c027bd33bd70b6d6718982bd040b50c5fd390d804f5727f6033daf0998312b5d4fb7057440d686ab26057c5d0f1811f57ce0606f0a84d40))) (L 0xc44c6001c1128c0b8072eb38d2001c0a10c8b00708e6791a01c22f42c4c60d8baba01801273a180700da289201c349357480704600802a35d580707407444d81))) (B4 0 (B2 40 2 (B2 31 0 (L 0x20887387dc0a0621156188be861413c5db6d270040c1902393a1f947094f9d60c1c112c20877fd12d823208e2c609c9e35f81c1394de8fc7039f5a3f180) (L 0x4241014400)) (L 0x7ab2aa01c17ba5a206322c8fb501c538f84ca61062205665c0616373a7704e4c769d9c13d9737c470680422f1a240903b0d259c3b5d715d07012019b179c0)) (L 0x37a422818b5e50394070194a06f01c5e2e2ca5086df71281c1933b640601005aa701c3447cd360704480827dc7820608a59b3501c2253fc365705c5c59541) (B2 40 7 (L 0x103a8a1072dbcfedf55c076bf00337178d4d29421f19904c70689b5311804b0fdb4e70d370b31d1c115020a7375aa5822f541a5c70855e37701c025705f060780ff2940) (L 0xb9787352d49f365d805ffa1456148ca0c2f1f7b150555461d403c6a3676052affb9412c9d5dd607c02a71b885087d8c04982f56554502ee082)) (L 0x126729001c11bd2114072ef281ca01c0ca50378071471716518236fb8940704499db201c0802d538070e23e69b01c124020bee3c1018252cd9a807084b626995c1))) (by decide +kernel)
-end ProximityPrize.SubmissionBinaryLower.ube.ubf
+namespace ube.ubf
+theorem zQA:Rules53 .f 256 ⟨88127448,88127448,-82842002,18795400,48511960,-53368435,-4486914,0,4000000010,250690627,1164114,22012492,-35578804,4000000002,2329413,0,875375⟩:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,m,um,W,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=h.q.hc
+  have B:=h.q.hi
+  have E:=h.q.hL
+  have F:=h.cz
+  have G:=h.q.hv.1
+  have I:=h.q.he.1
+  have K:=h.limit
+  have O:=h.pay.pos
+  have U:=h.q.he.2
+  have o:=h.q.hr
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨x,M,J,kz,d,az,ar⟩:=h.noG hz
+  change udL _ _ _ _ _ at cost
+  obtain ⟨D,C,YA,R⟩|⟨D,C⟩|⟨tn71,C⟩:=cost
+  obtain ⟨N,Q⟩|⟨N,Q⟩|⟨N,Q,j,n⟩|⟨N,Q,j,n⟩|⟨N,Q,j,n⟩|⟨N,Q,j,n⟩|⟨N,Q,j,n⟩:=h.ucJ;exact Zgt 10 D J M re R O C uk N B m A F;obtain P|P:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);exact Zgt 11 h.q.hs D J M R O C G W B m A F;exact Zbs 7 R O C D J M K P ya G W B m A F;exact ZcH 6 D Q j J M x R O C W m B A F;exact ZcH 6 D Q j J M x R O C W m B A F;exact ZcH 6 D Q j J M x R O C W m B A F;exact ZcH 19 N j W n Q D J R x U C B A F;obtain P|P:=ubS h.q.hp (by decide) (0);exact Zab 21 U j P D Q
+  exact ZcH 10 J n P D Q R kz uv W m C B A F;obtain N|⟨N,Q⟩|N:=h.noGPay;exact Zaq 5 I D N az h.so hz.hw h.b0 h.q.hv.2 G;exact ZcH 13 C Q N E av D J x M o I G A F;obtain ⟨P,f⟩|⟨P,f⟩|⟨P,f,s,V⟩|⟨P,f,s,V⟩|⟨P,f,s,V⟩|⟨P,f,s,V⟩|⟨P,f,s,V⟩:=h.ucJ;exact ZcH 13 C f P E av D J x M o I G A F;exact ZcH 12 D N C f K M x U E B W m A F;exact ZcH 8 M C V D K J hz.hw E G B W m A F;exact ZcH 16 C V E D J K M o G W B m A F;exact Zbs 8 P s W V C D J E I B yn ya G A F;obtain g|g:=step53 p (1316)
+  obtain S|S|S|⟨S,l⟩|S|S|S:=h.zero67;exact yk 8 P S;exact gk 0 f S;exact ZcH 7 M C S D K J hz.hw E I B W m A F;exact ZcH 14 C l E D J M I K W m B o A F;exact ZcH 17 V S C E D J M W m I B o A F;exact ZcH 11 S C E K D J M I W m B o A F;exact ZcH 9 J S C K D M hz.hw E I B W m A F;exact ZcH 15 C V J K M G g E U W B m A F;exact ZcH 18 U x J C V D M K E W B m A F
+  have tf:4*(k-r+w)<=-256:=(by omega);obtain N|N:=ubS h.q.hp (by decide) (31);exact Zai 0 G tf d x N;exact Zgt 12 uk W C O E N d kz x U B A F
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 J N hw hf hp cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨m,V,W,P,O,S,f,U,j,Q,R,o,K,n⟩:=h.basics
+  have B:=h.pay.pos
+  have E:=h.q.he.1
+  have F:=h.q.hi
+  have I:=h.q.hL
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,her,lf⟩:=h.outside J hw hf
+  obtain ⟨cost,more⟩:=cost
+  obtain ⟨C,A⟩|⟨C,A⟩:=cost
+  obtain M|M:=hf;obtain D|D:=more (by omega);exact Zrs 4 h.so A D B I S N h.b0 Q R M F h.pay.pole.1 E h.cz K J;exact Znd 20 O C A D h.so P B I h.b0 N F E h.cz K J;obtain D|D:=more (by omega);exact Zrs 5 h.so A C D B I S h.q.hv.1 Q R F h.b0 h.pay.pole.1 E h.cz K J;exact Znd 20 O C A D h.so P B I h.b0 N F E h.cz K J;exact Znd 19 O C h.so P B A I h.b0 N gr E F h.cz K J
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev S U hk hs hv hL hX cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,o,d,j,m,V,g,n,l,W,f,ay,s,rb⟩:=h.basics
+  have A:=h.pay.pos
+  have B:=h.pay.pole.1
+  have C:=h.q.he.1
+  have D:=h.q.hi
+  have I:=h.q.hc
+  have N:=h.so
+  have O:=h.cz
+  have P:=h.b0
+  have x:=h.q.hv.1
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v<=r:=by have:=h.q.hv;have:=h.q.hr;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+  obtain J|J:=h.step S
+  specialize eqn J;simp only[Mode53.spec,ubL,ubM] at eqn;obtain ⟨F,K⟩|⟨F,K,R,Q⟩|⟨F,K,R,Q⟩|⟨F,K,R⟩:=eqn;obtain E|E:=nu;exact ZdD 23 hs E N K A V x hL F P W f D B S C I O;exact Zoh 12 m hk N j A K hL P E F U D S C I O;obtain E|E:=nu;exact ZdD 24 hs E N Q A V x K F P W f D B S C I O;exact Zoh 13 m hk N j A Q K P E F U D S C I O;obtain E|E:=nu;exact ZdD 25 hs E N Q A V x K F P W f D B S C I O;exact Zoh 14 m hk N j A Q K P E F U D S C I O;obtain E|E:=nu
+  exact Zrs 6 N h.q.hs lmu E hs V rv P R A j B J D C I O;exact Znd 21 R A F N P h.q.hK B n o U J C D I O
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;obtain F|F:=nu;exact ZdD 22 A y lmu N P F hs n V W f B o D C O s J;exact Zoh 6 y A lmu N P F n h.q.hr h.q.hK B U C D O s J
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,n,uv,g,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=high.eq
+  have B:=h.q.he.1
+  have C:=h.q.hc
+  have D:=h.q.hi
+  have J:=h.q.hv.1
+  have K:=h.pay.pos
+  have M:=h.cz
+  have N:=h.q.hL
+  have R:=h.pay.pole.1
+  have V:=high.w2
+  have m:=h.b0
+  have YD:=h.so
+  have YG:=h.q.hv.2
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have hg:=high.hi
+  have j:=high.src
+  have hw:r+1<=w:=high.hw
+  obtain ⟨s,la,lb⟩:=h.peak high
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  obtain F|⟨F,YC⟩|⟨F,YC⟩|⟨F,YC⟩:=h.bucket hg
+  specialize one F;simp only[Main,Mode53.spec,ubL,ubM] at one;obtain ⟨E,O,Q,YB⟩|⟨E,O,Q⟩|⟨E,O,Q⟩|⟨E,O⟩|⟨E,O,Q,YB⟩|⟨E,O,Q⟩|⟨E,O,Q,_⟩|⟨E,O⟩:=one;exact Zaa 9 J h.q.ha E A YD YG hw m hg;exact Zaa 16 J h.q.ha E A YD YG hw m hg;exact Zoh 15 la g j YD E A hw K Q O R m hg J C M;obtain P|P:=ubS h.q.hp (by decide) (115);exact Zrs 3 E la j A P K O N R g yn ya m J hg C M;exact Zoh 9 g E A YD n O K N m j F P D B C M;obtain P|P:=ubS h.q.hp (by decide) (102);exact ZkO 26 E la j A P YB K O R m g un hg J C M
+  obtain I|I:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);exact Zrs 8 g n K YB O E A I ay j F D P B C M;exact Zoh 10 g E A YD n YB K O m j F P D B C M;obtain P|P:=ubS h.q.hp (by decide) (89);exact Zoh 0 E la j A P Q K N R m g un hg J C M;obtain ⟨I,U⟩|I|⟨I,U,o,f⟩|⟨I,U,o,f⟩:=h.ueM high;exact ZkO 27 E YD g A Q K N F m j P I D B C M;exact Zoh 11 g n K Q N E A I j F D P B C M;obtain S|S:=ubS h.q.hp (by decide) (90);exact Zoh 1 E I n YD j A S Q K N m U J hg C M
+  obtain x|x:=ubS (show (a-a%2)%2=0 by omega) (by decide) (1);exact Zrs 9 I n Q K N E A x ay j F S B D C M;exact Znd 18 E I YD n K Q N m F j S D B C M;exact Zoh 3 A I n h.pay.floor o E YD Q N D h.q.he.2 m J hg C M;obtain ⟨P,W⟩|⟨P,W,YF,d⟩|⟨P,W,YF,d⟩|⟨P,W,YF,d,YJ⟩|⟨P,W,YF,d,YJ⟩:=h.ubv high;exact Zoh 19 V W g E A s Q P O j D F B C M;obtain I|I:=ubS h.q.hp (by decide) (85);exact Zrs 7 j P n d E V A I Q O yn ya hg J C M;obtain ⟨S,YA⟩|S|⟨S,YA,YE,l⟩|⟨S,YA,YE,l⟩:=h.ueM high;exact yk 8 P S
+  exact Zoh 26 P n Q d O E A S j F I B D C M;obtain x|x:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);exact Zac 13 ay x YA;exact Zoh 4 A P n l E W Q O I j F B D C M;exact Zoh 5 A P YE n l E W I j Q O F D C M;obtain I|I:=ubS h.q.hp (by decide) (85);obtain S|S:=step53 e (0);exact Zap 1 D s YF V W hg I S;exact Zoh 27 P n d Q O E V A s I D F S C M;obtain ⟨S,YA⟩|S|⟨S,YA,YE,l⟩|⟨S,YA,YE,l⟩:=h.ueM high;exact yk 8 P S;exact ZaC 26 D V W YF A I F S;exact Zoh 2 A P W n l E YE I j Q O F D C M
+  obtain x|⟨x,YI,YN,YM,YL,YK⟩:=h.vCases;exact Zoh 25 P n Q l O A E high.w5 I F W D x C M;exact yk 5 YA YI;obtain I|I:=ubS h.q.hp (by decide) (85);exact Zak 24 J A W s I j YG hg;exact Zoh 24 P n Q d O E A s I j D F B C M;obtain I|I:=ubS h.q.hp (by decide) (85);exact Zak 24 J A W s I j YG hg;obtain S|S:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);exact Zad 14 B A W I S ay F;exact Zoh 24 P n Q d O E A s I j D F B C M;obtain ⟨P,W⟩|P:=se F E;simp only at W
+  obtain ⟨I,U⟩|⟨I,U,o,f⟩|⟨I,U,o,f⟩|⟨I,U,o,f,YH⟩|⟨I,U,o,f,YH⟩:=h.ubv high;exact Zoh 20 V U g E A s W I N j D F B C M;exact Zoh 22 I U n f A E V W N D J F B C M;exact Zoh 7 j high.w5 I n f s E V U W N F D C M;exact Zgz 0 I U n f E A s W N j J F B C M;exact Zgz 0 I U n f E A s W N j J F B C M;obtain ⟨I,U⟩|⟨I,U,o,f⟩|⟨I,U,o,f⟩|⟨I,U,o,f,YH⟩|⟨I,U,o,f,YH⟩:=h.ubv high;exact Zoh 21 V U g P A s O I N j D F B C M;exact Zoh 23 I U n f A P V O N D J F B C M;exact Zoh 8 j high.w5 I n f s P V U O N F D C M
+  exact Zgz 1 I U n f P A s O N j J F B C M;exact Zgz 1 I U n f P A s O N j J F B C M
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact Zoh 16 K y N la A s g un m R j D B M YC F
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact Zoh 17 K y N la A s g un m R j D B M cm F
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact Zoh 18 K y N la A s F g un m R j D B M YC
+end ube.ubf
 end
-namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
-open Lean (RArray)
+namespace uga.Frame
 open FQ RationalRows ube.ubf
-set_option maxRecDepth 25000
-set_option maxHeartbeats 240000000
-theorem LF6149 (z:Site74) (pay:∀ (d:Line53),ub6 .even 32 d → 0≤T0 32 z d):F6149 z:=by
- have h:=pay ⟨31205205,16615283,-47305943,15107168,9611076,-11143538,-13967288,-810333,3216452,12459636,0,4456843,120,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨by decide,by decide,cast76xt629k11⟩⟩
- dsimp only [F6149,holds,coords,R6149,qval,coord]
+theorem xQb (z:wb9) (pay:_A6 .f 256 z):xx6 z:=by
+ have h:=pay ⟨88127448,88127448,-82842002,18795400,48511960,-53368435,-4486914,0,4000000010,250690627,1164114,22012492,-35578804,4000000002,2329413,0,875375⟩ (_d3 zQA)
+ dsimp only [xx6,holds,coords,xxo,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/2*h
-end ProximityPrize.SubmissionBinaryLower.uga.Frame
-
+end uga.Frame
 section
-set_option maxHeartbeats 95000000
-set_option maxRecDepth 7600
-namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
-theorem cast76xa448k2:Rules53 .p 16 ⟨43407712,33862928,-21141229,8049874,16097373,-24147107,-6267350,712053,1926343,14431846,562704,3433550,-8463245,3429551,917976,0,798576⟩:=rC [L 0x804429529184091a40a53369d7594015baa450a048e354010030bdc101e01d8401eb511941,L 0x15772e218613d7bf860c7ad4d21802a1cf3860ce4abae1813d6a23518446eda18143f37850502471a180800185ee01403d6a23505c03b0142,B7 0 (L 0xf8cfdd524bfe98898073de77e623f084c1401729c18608535df969c039e190460a451ffa980121036d57814038e22d0605287ce141) (L 0x13b1641188201a9a7a700d9ad2418129b8a59070507f9d101c5a511f9360996357818359c287bc7009ba00e69c02c8ff7c604ea106f91c074101615fb0180213a71b3704c82ecc91c1) (L 0xc900f498239ea30c63464dadc4944d45e604a865fc81c56ab8dcd60903221c183644d4b0670895384aa9c0255446c27012840385b6606005524e575c113daf38608d9234ed80) (B7 1 zc30 zc13 (L 0x15baea50930883abb4af511008f994112348a0614b89ae5421c03b050c661c9d58221f9ddb6004091c69802000617b8140934709504704217763f502257d100) zc21 (L 0x4ae0ca526aef69001188cc6614a32331421c03b050c64fc79d8060d8a7506b2046d40102471a600800185ee050237a4714144b0840d12c2100) (L 0x4f0241438471155109645ec1817f6fc6061450c3c3d82c419d050e4b1a10180419e07260588263c18070ff1b6603800aa982050101bc4fd81896b840e257d100) (L 0x1e985d062197e0b81811357d2a0714c424925821dc3eb060c64c2de55c097dcab1606ccf0ced801126b8ba700884019e4ce060271ede65812aefa050e257d100)) (L 0x2cc75ded8617e4f520714bca00958224c4d70600b7c0c236748de8700b917b2982152fd522700a8401ffc860602cf89ad5819ed79c50253a2cb182) (B7 1 zc30 zc13 (L 0xc900f498239ea30c63464dadc4944d45e604a865fc81c56ab8dcd60903221c1833b08a8717093a4ad4fdc0255446c27012840385b6606005524e575c43648d3b6004f6bce180) zc21 (L 0xebb7a34070c4bf2b0c5c6240e0d4e0814e770264dc2377b4d9070cd6c2bfa02005563f35a7045ea415242001ff82d07e800fd8803043e5a07004088c200e013b90da860e7b5e70180) (L 0x8f2dc050d0566dfd846346c1860483fce881c54cf06f9608cb1abc18325a517e8703b3ce239811e770e70700750837c9c03a100b0afd81801043b0097149ed79d40) (L 0x276cbe3070c64a39715c418d1b0607044642c49820524248f3f7086c1e3b41c3169b5e6b880194692049c1102689478803e4ca6859c01ee2005e0e2881c085b6bc6f7167b5e7140)) (B3 2 0 zc39 zc13 zc39),L 0x585b9498a357144503b75d71436ae170505ab85d021c03b050c452661183102471a600800185ee05048ac71d41,B3 2 0 (B7 0 (L 0x1fde3a9180c838c9c6207e1098180e9a47d5089ef573e9c092dd1c260848a3ff51c0241006daaf0180620247060650f9c141) (L 0x1303f43d7062fcf9381c5f0c6b8260b5d7164183108d5a7d48014a08652dc27c18297e703d840bb595a0600c58765a5c06b8538360066f11f01c1) (L 0x168cfafd825b9a2c4e72069f75005c110a4062408144513e851c2199b5ee070c9409d6e8200415d54fc70bb053f711c01d4200591ae301c0584456ba704cda078183) (L 0x211e686d9cbafd9f6e3705cff2ecd8205f0a8e4fa70ac9edf941c3d82d06f0480111849dbbe0266d82fea68032f8809b447520700a8d7e4416004db49ba77033788f8183) (L 0x1ccbfb096091468e13abca022c501535080cd8c7c944ba4010fa1a42df908662295ec1a40329e3009a3249c820096e9e94818027263d91805411efd57012536d523e02) (L 0x48d9e2fea08544a9cb0f80a18438a60e01f4228e9a08148ee2fd48a02177ad733080c59f51c0522408fed9cc59802784b5ca9c1d878b7baa8006b48c0146d049e08016b836472600995d9713700817dc3d5c3) (L 0x8dd70d667206781402c20231bf06a3b805db53c318205ee3d282a70adb704741c3c3bb3c5a48011839dc25e02695de1ab6803438809f134820700abf19d57600475d839f7039aa578183)) (L 0x1fde3a9180c838c9c6207e1098180e9a47d5089ef573e9c092dd1c260848a3ff51c0241006daaf0180620247060250f9c141) (L 0x87742d5287ae2a381c529c4986608bd18e41806063384608e885b9e1c011951abe7086cf5fef9c036100a48068180a7e5b6b6019b40f140),L 0x78a0d251448d238180123486060c91a3e41812468f9508e01d8144ded21050881238d18040029c70ed4030bdc05085b3e7940,L 0x86a69753491a47018024690c060d2347c818148d1f2509c03b01442aee5c4608e09d745808000447a03580617b80508b67cf140,B2 30 3 (L 0x804400d0051001000) (L 0xbbd808508943e70185207f468600a14b86183367aa68608ad0983d81700ec0506434ee1431f4e5c860502471a1808001336c500617b8050584f789180)] [B2 44 0 (L 0x177cb728dc11168a3e3e804b8c0b2402009b2642d17025187873dc33d33662e708ac911a6e2002b5548e4880d686f9e49c196d4438270a14461001c13d275b7828166008073c2a800704995a3770200) (L 0x6f29bb96084c993e35c7168ac41070059c88a81c35f906706057e419d42540b100604842bf59dc19a0b75060d8040491ca0060460daa9c1c0),B2 44 0 (L 0xb2828160704549a4ec1c182879d54708549a4ec1c28a4a91e870041cf00d1a052cf1f9d6708de5d4501c1186b2e616806c1f62149c33f8200c1711201c16c8429f6004010a2f3200) (L 0x15772e261e1ecc5001bf2e6e621502c4141227cd4e604688c105836001247281401d167e50460daa9d80),L 0x3ab990f1801de421861102490b181263818e07088ab88518217a4e6787008a1636f9c54b9048c610e55bc159c033e7f07870043b91429c384101921d70180738f360604798a1d40,B2 44 0 (L 0x119e6d658201903624907067308ebbc20290362490708e4214dec200b08b8a7728147a1f7539602258ff1bc08007006a1f9c0e78a41b5a80673ed0a57a032ae830082b4d760200adef0219702b49bab39200) (L 0x75931d4531df63500586d21477c1e5750a9211794036f28a507c648d02e01d84051f16e9411585f9502d8f89d4210030bdc10013f238500c77d8d40)] [B2 45 0 (L 0x15f14f209c24cbab4e871dc6dc19a9c09bf335b670eead801c1c1bab600761067bda7c1c35613431a71076880168fd5607005b2181bdc096a27fe6704c2df297dc0) (L 0x4c1e0e6f2025a00656605967054e1c25a0065660b486c9859c0eac8c64a70e3af77911c114dfeb5b710ab268741c322d71a52710c38802538e820702452c542dc0165d842b6806f052db6dc0),B2 45 0 (L 0x206660ac1c215325ed071d145ed881c05ec123e070c94b207c1c1252c81f611a52f0e583250b735071048080db55e006064b55b1d80b94439b60848a3ff51c0) (L 0x4475f1d1c23e9c1a5049eaa081823e9c1a50a48a496980a35404660c950ae3181aa4e7052060f25f984221006793381811dc3eb06018f479d5807cdc11a6058f479d580),B2 45 0 (L 0x819982b070854c97b41c74517b6207017b048f81c3252c81f070494b207d84fc2130060c942dcd41c41202036d5780182266ecd460848a3ff51c0) (L 0x1371a8001c05424968607e9c1a144fa7068508922925a1c028d50118714850bb7584770fac060d83c97e184881019e4ce01829b5bdfa608449ae2e9c0),L 0x3e7626e6084ec0f3a9c018f2744605cc08473020a0a0fac980b2f93ee617d1887213f1c560060f25f984221006793381811dc3eb06074fd593180,B2 45 0 (L 0x3c583f06089481981873d6a69060150e79c18357e5fe06055f97f946e01d80504af993c184101030bdc0140eee9ff500617b80180) (L 0x881b9800200595fcee605b644b61811f3a04ea709b644b6182ffc801d87004774c1ea205e8d480b610c2a48eb5c136db793604a9a82721c43b8200b541a201c04ceb9e5c7022d27d2b5c0)] [zc8,zc9,L 0x1738579070524ac72e5ca27b7eee07049edfbb9848e3976ae7012138cb18297e324ba71050880f53aae0600467946c1c1207ccf4e7027dac7b29c1,L 0xf113ef0604d4cbf1e5ca1b778b007046dde2c182c5da0b06059920d539c011f318c609c7ef7e69c4e2102b078381811808224e701d9cc8ba9c1,L 0x847f4506047cb89ce5cafabc120607eaf049443b9b57ee70207b0c243e1c67a712084063016e0605c73bec181e35a74e60118c61c29c1,B2 30 5 (B2 11 0 (L 0x8005c04200d8081003001a002000) (B2 30 4 (L 0x3001401401440c400d800) (B2 9 0 (B2 36 0 (L 0x3ac98e514a860c1ab7a4d51646c9e14715720b9604700ec1452a1830a537b71412000617b8142b6ed34071ca5714140c7a346006f56d59809196285005cef7540) (L 0x55dcb8987710816510553a4f9828c2aaf505502c4141143e53a60379cad14760012472814222376d501cbd6094268812fa6008d109007107565046f2ed4180)) (L 0x7d3ab1411287ce0628de3821427a2c27504e01d81411c47f6a6038a0821e3a39e61100030bdc05099dab8d401c2f1a8608d1cf5818054dd5a500509b65180)))) (B4 1 (L 0x4222bfc60061c91d18480cb14c61f1a5ee518080fd5f060d8a4ed1421086e6fb7047e1098181e4de30da19c6d984241006daaf01821e3b4d7607e7c1b140147548027069b18f8180) (B2 36 0 (L 0x3ac98e50056eba946abb9715146420c01232f98618d52e705811c03b05186d288e181284c9ba604800185ee0504f5779542430c1fc6012556a198019ee74e6005dec0540) (L 0x4222bfc60061c91d18480cb14c61f01b9f81807ad423c618421b9bedc11f842606058de2494368671b661090401b6abc060878ed35d81f9f06c50051d52009c06293b45069b18f8180)) (B2 30 6 (B2 31 0 (L 0x42b1008400) (B2 2 0 (L 0x80670218026014400c011801a0044040) (L 0x3ac98e51eaee5c545a1544050207d181461206a7d604700ec1452f0f70510800185ee05084cfedd41695eac5005bcc9b9822f0f705005dec054115baea5011ad7d140))) (L 0x3e07882607e99e57585886b7b861c5526cc19c138076006077c4b891801ad350660b3281e518440100c2f70018238ea5ce61c6150e941c0)) (L 0x19b82e2602607199464b21217615431d249802ea87ce61a0a5c9a181c419d05147c8606184e002aa608142d8516a504640fa9180a9cf83260450321b9801496c1060291741d40)),L 0x17e1e1b185b51dba4605d83011461b608c2c70f5aed4a18118de232610469a82980424173a6016e4dbf180c72c916614d040279a2c0600b617f81805af99a56086a5cfd01c0,B5 0 (L 0x48da47398815af69829e20811e6130bec9145aa1d3e860222b791dc080495311f12a0029c33c8c8802d50e9f42200879fe4aba8149ea0c11e33931808027e17dd63e023253a02cf09028d331d81c1) (L 0x2744a1da71531e25149c8c29182e07089cfd42d9c21fa14f0b7084ad9da41c343803e04701101faab9c12e7352ea70c5588110475fa07018689c8edc21f0287a688016a4f271802b1e10de7005cc5e119c1) (B2 30 5 (L 0xeb26385015b7b01462aee5c46192348a01837fde2a46049a59e3982700ec0508c11f77580ba1e43500cc39c698180ce5d760e001617b80500934709182a0e4376600896101425dec045009db847d80) (B4 1 zc29 (L 0x16119001b0245841f000401211006840) (L 0x24747cce8814889ec1642013741b64d481ad28524e020567669e24708457d2590203408861fe78015c4e56566011e19ca05080c4f60c1f1cd568070152dc3aea2021ba0a3694c9104e2870a8a004a9bb6967004680a101202) (B2 33 0 (L 0x4d288a61c072154c8617da2e2a18030a47cc0708b4b0c35f93d48070d4ef287f1c189938a460a4c4d701827035590600d7cc3e65c02aa5be2b716a0417ff2180600c14b1dc1c2fd341a14712d427ab9802d126aa60d48297df1c0) (L 0x1018402)))) (L 0x62e60bef6a451c83b4467490475cea2bf36467a81ec62e0917f269a7d7e02bc841069080cd74a15c6264041eedb3a1390c50b24c8c5241d7563068ffbbfe82003aff678a079084acc3409aa280262d9b29a803b8f5d6c1c3) (L 0x1e7d82809b24556f2f17574907875ab021324625c4d394040a1501d800668a423a1e7e6fe0908aac84426164012974bd3003a005821b0337068542634404ca3d110b024011af8ed8cf2a09663a172f8c2807ed842451801e831fd00e03),L 0x6c9e675e715f5a2b829c1812c9cba7085d04c15dc321a312fa080f582153a9c14001fa12708cf0b40c1c21231597818026ddc1518010aaa4270804c0c652342033b2200b41d2f81c09ffbfcaf704c4543b26200,B3 4 0 (L 0x189a872ae80446385317a02a508b9561c52de036ba012dbadf8570a389ad841c12e304c1f08005d87b8c0e0018c1b06c71a898807ba96aa07004a932ee2a0118132bcf880494f95c0dc0) (L 0x8e1f7011c1147de488708ce546098345048ec60fb1a2be1818e73882610f1b1d7a9c01ee9002470242053c986dc1029e311018019429b0470472eea8181c0995a0600a8084b581) (L 0x53511a981f45b4418c7d47e18318a68ca604b62bad42540b10504950fd1407b82ca5029c8bcd4016b4d55615800491ca0502c172a942304f94860296750540),B3 5 0 (L 0x875c2d41c12fd8eaeb728a1e93201c1287a4c860840587841c16894386a70064c3d491c23ed8644e71049880dfe7aa0602d0250b98064a6f19a704441807a9c0) (B5 0 (L 0x6e1a2136c8062be7fc27a0c43be31907105475b39512408bf04c519800877c63202063dea300bc9c431820025b9b1abf80cd8cf89dc200628a04a570568008785c1) (L 0x3405cc141cb098b5321493904268edaa6018f811022a125ee611800491ca0500eb2639402ca01ba609502c41417c379a50614938142) (B2 30 15 (L 0x5010598457004c00301c8847c004cc40) (L 0x1a60fd7181a3b5c34618bdedb14353370c060a4662ad18310f983aa701f6d040981474462514f0402db1e4060092f7e31805c06e14608d21ba818114a49876112d9838180)) zc4 zc4) (L 0xcf485fb9c18cd4e0c6198bad8ae1c33aa0347e70590e236582e1ddbb06045fb86bd1c0194010f67005330b225c02c6465c771440880c47cee060277f6b69815c968cb27004bee45bdc0),L 0xdc32dc01c5c3c8f5407061e88aa81c2e41aec061dc22cc301c1299b34047091824e001c116c1ac800802d782be01c022376d00719400803ced3000701208b8305c1] (by decide +kernel)
-end ProximityPrize.SubmissionBinaryLower.ube.ubf
+namespace ube.ubf
+theorem zXz:Rules53 .p 256 ⟨6506038,500,-17174494,2367432,6219940,-8587232,-2267393,0,4000000010,17938750,188671,829903,-2871998,4000000002,96199,223275,302917⟩:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,g,um,x,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=h.q.hc
+  have D:=h.q.hv.1
+  have E:=h.pay.pos
+  have F:=h.q.hv.2
+  have G:=h.bi
+  have I:=h.q.hL
+  have J:=h.q.hX
+  have K:=h.cz
+  have N:=h.q.he.1
+  have Q:=h.pay.pole.1
+  have V:=h.q.hr
+  have m:=h.limit
+  have d:=h.so
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨o,n,S,kz,l,az,ar⟩:=h.noG hz
+  simp only[Mode53.zero,Zero,Mode53.spec] at cost
+  obtain ⟨B,C,O,U⟩|⟨B,C,O,U,YC⟩|⟨B,C⟩|⟨B,C,O⟩|⟨B,C⟩|⟨B,C,O⟩|⟨B,C,O⟩|⟨B,C⟩:=cost
+  obtain P|⟨P,YB,YM,YL,YK,YJ⟩:=h.vCases;obtain ⟨M,R⟩|⟨M,R⟩|⟨M,R,j,f⟩|⟨M,R,j,f⟩|⟨M,R,j,f⟩|⟨M,R,j,f⟩|⟨M,R,j,f⟩:=h.ucJ;obtain s|s:=ubS h.modT (by decide) (0);exact Zip 20 S B n G uk o C E O U P s M A K;exact Zip 21 S B d G o n C E O U s D g A K;obtain s|s:=ubS h.q.hp (by decide) (0);obtain W|W:=step53 i (0);exact Zip 26 V B S re C E O U x M G P W A K;obtain YA|YA:=step53 k (-1);exact ZmW 0 C E O U Q uk d o F B V D YA A K;exact Zip 27 C E O U Q n B V o F G YA W A K
+  exact Zip 19 B d S G o s C E O U x M P A K;exact Zik 0 d j R B S G o C E O U x M P A K;exact Zik 0 d j R B S G o C E O U x M P A K;exact Zik 0 d j R B S G o C E O U x M P A K;exact Zik 0 d j R B S G o C E O U x M P A K;exact Zik 2 j f B R d G o E C O U D x M A K;exact Zip 22 h.q.hi B n G o kz C E O U Q g P A K;exact ZmW 1 re S B d n o G C E O YC Q g A U;obtain P|⟨P,YB⟩|P:=h.noGPay;exact Zae 9 N B P az d hz.hw h.b0 F D;obtain M|⟨M,R⟩:=h.cash67;exact yk 6 P M;exact Zmo 21 R P I J B S V av yn ya C G o N D A K
+  obtain ⟨M,R⟩|⟨M,R⟩|⟨M,R,j,f⟩|⟨M,R,j,f⟩|⟨M,R,j,f⟩|⟨M,R,j,f⟩|⟨M,R,j,f⟩:=h.ucJ;exact Zik 13 az R P av n B S I J C N G F D A K;exact Zpg 27 B P R I J m n G o F D C x g A K;exact Zik 7 I f J m B S V C x M N G F D A K;exact Zik 8 I f J C x B m S n o G F D g A K;exact Zik 5 I f J C B j S V o x M G F D A K;obtain s|⟨s,YD,YI,YH,YG,YF⟩:=h.vCases;obtain W|W|W|⟨W,YE⟩|W|W|W:=h.zero67;exact yk 8 M W;exact gk 0 R W;exact Zik 4 I W J m B S V C x M N G F D A K;exact Zik 3 I W J C x B M m S V o G F s A K
+  exact Zik 15 f W I J C x M B S N V G F D A K;exact Zik 9 W I J C m B S N x M V G F D A K;exact Zik 10 W I J m C x M B hz.hw V o G F s A K;exact Zik 12 P f B I J C Q G F n N YD s g A K;exact Zik 6 I f B S m n G o F D J C x g A K;exact Zik 14 rb h.pay.floor az I J O B S n um G o N D A C;obtain P|⟨P,YB⟩|P:=h.noGPay;exact Zaq 10 N B P az d hz.hw h.b0 F D;exact Zik 1 YB I J h.pay.floor av C n B S V G o N D A K;exact Zik 11 P I J B S n N C av x Q G F D A K;exact Zip 24 h.q.hi uv x uk B l kz o G I E C O A K
+  exact Zip 25 h.q.hi uv x uk B l kz o G I J E O A C;obtain P|P:=ubS h.q.hp (by decide) (63);exact Zai 9 D B l o P;exact Zip 23 h.q.hi C B P G o kz I J E uv x Q A K
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 K M hw hf hp cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨x,j,o,f,S,U,m,n,s,V,W,g,N,d⟩:=h.basics
+  have B:=h.pay.pole.1
+  have C:=h.pay.pos
+  have F:=h.q.hX
+  have J:=h.q.he.1
+  have O:=h.q.hi
+  have P:=h.q.hL
+  have Q:=h.cz
+  have R:=h.bi
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,her,lf⟩:=h.outside K hw hf
+  simp only[Mode53.far,Mode53.spec] at cost
+  obtain ⟨E,A⟩|⟨E,A,I⟩|⟨E,A,I⟩|⟨E,A⟩:=ucN cost hp
+  obtain D|D:=hf;exact ZrZ 23 P F C A h.so m R D M O B S j Q N K;exact ZsR 21 E A h.so D U R M h.q.hv.1 P F C B V W J Q N K;obtain D|D:=hf;exact ZrZ 24 A h.so P f S R D M O F C I J Q N K;exact ZsR 22 A h.so D U R M h.q.hv.1 P F C I B V W J Q N K;obtain D|D:=hf;exact ZrZ 21 E h.so f S R D M O A F C I J Q N K;exact ZlE 3 E U D ef A F C I M J B R O gr Q N K;exact ZlE 21 P F h.pay.floor U A E S hw her M h.q.hv.2 B R O Q N K
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev U R hk hs hv hL hX cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨l,x,o,m,j,V,d,n,g,W,f,ay,s,rb⟩:=h.basics
+  have A:=h.pay.pos
+  have B:=h.pay.pole.1
+  have C:=h.q.he.1
+  have F:=h.q.hc
+  have N:=h.so
+  have O:=h.cz
+  have P:=h.bi
+  have S:=h.q.hv.1
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v<=r:=by have:=h.q.hv;have:=h.q.hr;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+  obtain J|J:=h.step U
+  specialize eqn J;simp only[Mode53.spec,ubL,ubM] at eqn;obtain ⟨E,I⟩|⟨E,I,K,Q⟩|⟨E,I,K,Q⟩|⟨E,I,K⟩:=eqn;obtain D|D:=nu;exact Zpy 1 D N hs hL A hX I B E V P R S W f C U F O;exact ZlE 23 hL A N hs m D P R j o hX I C E U F O;obtain D|D:=nu;exact Zpy 2 D N hs I A K Q B E V P R S W f C U F O;exact ZlE 24 I A N hs m D P R j o K Q C E U F O;obtain D|D:=nu;exact Zpy 3 D N hs I A K Q B E V P R S W f C U F O;exact ZlE 25 I A N hs m D P R j o K Q C E U F O;obtain D|D:=nu
+  exact ZsR 24 lmu xmu D V n A J K B N hs R C P h.q.hi h.q.hr F O;exact ZrZ 25 E A I K N hs R rv P n h.q.hi B x J F O
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;obtain E|E:=nu;exact Zpy 4 E N hs lmu y xmu hX A B V P R S W f C O s J;exact ZsS 0 lmu A xmu y N hs R rv E n h.q.hr B P h.q.hi O s J
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,l,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=high.eq
+  have B:=h.q.hv.1
+  have C:=h.q.hc
+  have D:=h.pay.pos
+  have I:=h.q.he.1
+  have J:=h.pay.pole.1
+  have K:=h.cz
+  have N:=h.q.hL
+  have Q:=h.q.hX
+  have R:=h.bi
+  have U:=h.q.hv.2
+  have W:=high.w2
+  have j:=h.so
+  have o:=h.q.hi
+  have d:=h.q.he.2
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have hg:=high.hi
+  have n:=high.src
+  have hw:r+1<=w:=high.hw
+  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  obtain M|⟨M,YA⟩|⟨M,YA⟩|⟨M,YA⟩:=h.bucket hg
+  specialize one M;simp only[Main,Mode53.spec,ubL,ubM] at one;obtain ⟨E,F,P,x⟩|⟨E,F,P⟩|⟨E,F,P⟩|⟨E,F⟩|⟨E,F,P,x⟩|⟨E,F,P⟩|⟨E,F,P,_⟩|⟨E,F⟩:=one;exact Zaa 9 B h.q.ha E A j U hw h.b0 hg;exact Zaa 16 B h.q.ha E A j U hw h.b0 hg;exact ZlE 14 j E av la A hw n F Q D P J h.b0 hg B C K;exact ZlE 15 j E la A av R n B N Q D F J hg I C K;obtain m|m:=ubS h.q.hp (by decide) (102);obtain O|O:=step53 i (0);exact ZlE 5 E la A m F D P x J h.b0 av B un O hg C K;obtain S|S:=ubS h.q.hp (by decide) (101)
+  exact Zah 20 d E j h.b0 A S U h.q.ha B hg;exact ZlE 6 E l av A j F D P x M S n B R O C K;obtain O|O:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);exact ZsR 20 F D P x l av E A n m I R O ay o M C K;obtain S|⟨S,YB⟩:=h.cash67;exact ZsR 16 E j A F D P x R n o l S I O ya hg C K;obtain g|⟨g,YH,YG,YN,YM⟩:=h.uCases;exact ZsR 15 E j A F D P x S R n o I O ya hg g C K;exact ZlE 4 E j A F D P x S R uv n B YG I hg C K;obtain m|m:=ubS h.q.hp (by decide) (89)
+  exact ZsR 17 E la n m A N D F P h.b0 J av yn ya B hg C K;obtain ⟨O,V⟩|O|⟨O,V,s,f⟩|⟨O,V,s,f⟩:=h.ueM high;obtain S|S:=ubS h.modT (by decide) (0);exact ZlE 7 E j A N D F P av R n B S I hg O C K;exact ZlE 9 E S av A j N D F P M m n I R o C K;obtain S|S:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);obtain g|⟨g,YH⟩:=h.cash67;exact ZlE 20 N D F P E l g A m n I R O M o C K;exact ZlE 19 N D F P E av g A n m I R O o M C K;exact Zac 4 ya S O;obtain S|S:=ubS h.q.hp (by decide) (90)
+  exact ZlE 8 E j R n S A N D F P l O B hg V C K;exact ZrZ 22 E j N D F P l O S n I R M o C K;exact ZlE 11 A h.pay.floor s E j N F P l O U h.b0 d B hg C K;obtain m|⟨m,YE,YQ,YP,YO,YL⟩:=h.vCases;obtain ⟨O,V⟩|⟨O,V,s,f⟩|⟨O,V,s,f⟩|⟨O,V,s,f,YD⟩|⟨O,V,s,f,YD⟩:=h.ubv high;exact ZsS 2 W V h.pay.floor av E A lm F Q P R n U B M C K;exact ZlE 12 A f E V W F Q R n U P l O B M C K;exact ZsR 23 f E A lm yn ya F Q P l O R V d M m C K;exact ZlE 26 V f E A lm F Q P l O R n I B M C K
+  exact ZlE 26 V f E A lm F Q P l O R n I B M C K;exact ZlE 10 A h.pay.floor E W F Q P J YE R n U M YL m C K;obtain ⟨m,YE⟩|m:=se M E;simp only at YE;obtain ⟨O,V⟩|⟨O,V,s,f⟩|⟨O,V,s,f⟩|⟨O,V,s,f,YD⟩|⟨O,V,s,f,YD⟩:=h.ubv high;obtain S|⟨S,YB⟩:=h.cash67;exact yk 6 O S;exact ZsS 3 W YB av E A lm O N Q F n I R o M C K;obtain S|⟨S,YB,YK,YJ,YI,YF⟩:=h.vCases;obtain g|g:=ubS h.q.hp (by decide) (84);exact Zaj 7 d lm g U B h.q.ha hg;obtain YC|YC:=step53 i (0);exact ZsR 18 A f E V N Q F l O I yn ya R YC M S C K
+  exact ZlE 22 V f E A N Q F l O g n U R M YC C K;exact ZlE 13 A f E W N Q R n U F J YB YF M S C K;obtain S|⟨S,YB,YK,YJ,YI,YF⟩:=h.vCases;exact ZsR 19 N f E A lm yn ya Q F l O R V d M S C K;exact Zag 9 d s W o YB S;exact ZlE 27 V f E A lm N Q F l O R n I B M C K;exact ZlE 27 V f E A lm N Q F l O R n I B M C K;exact ZsS 1 W h.pay.floor av m A lm N Q F J R n U B M C K
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact ZlE 16 la j av A W N Q D y J R n I B K YA M
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact ZlE 17 la j av A W N Q D y J R n I B K cm M
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact ZlE 18 la j av A W N cm Q D y J R n I B K YA
+end ube.ubf
 end
-namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
-open Lean (RArray)
+namespace uga.Frame
 open FQ RationalRows ube.ubf
-set_option maxRecDepth 25000
-set_option maxHeartbeats 240000000
-theorem LF6165 (z:Site74) (pay:∀ (d:Line53),ub6 .p 16 d → 0≤T0 16 z d):F6165 z:=by
- have h:=pay ⟨43407712,33862928,-21141229,8049874,16097373,-24147107,-6267350,712053,1926343,14431846,562704,3433550,-8463245,3429551,917976,0,798576⟩ ⟨by decide,by decide,by decide,cast76xa448k2⟩
- dsimp only [F6165,holds,coords,R6165,qval,coord]
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)/2*h
-end ProximityPrize.SubmissionBinaryLower.uga.Frame
-
-section
-set_option maxHeartbeats 95000000
-set_option maxRecDepth 7600
-namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
-theorem cast76xa1028k0:MixRules62 .aux 256 ⟨229767846,180279917,-276471664,59982684,196294102,-93669528,-88481149,-40651778,52564139,343631922,0,118713784,-52564009,4000000002,6860284,0,750157⟩ 1235357:=mC [B2 30 0 (B2 31 0 (L 0xeb3c3c50475e3685811c9a1ae6004a5fa2d8c37c7bcf6004b6423582322102960040112d99d506dc9350168adfc50e52f98540) (B2 11 0 (L 0xeb3c3c5049b13009811c9a1ae6004a5fa2d8c37c7bcf6004b6423582322102960040112d99d506dc9350168adfc5104a5f30980) (L 0x2b7639b6049b13009812f31e706007248c589200740eca98010da44a604c8840a58010044b667541b724d405a2b7f141252f984608436912980))) (L 0xae756091c121ec184e7004cb0aed1cc398486587038e20bf580132c0b92704e1948b89c01210454d342981ce096a505d70eee18137d7424602658172580),L 0x1287ee407044d898040201e4d0d70070252fd1601c594be615186f8f79e02006520154070252f98401c1191081480802004196cce80600e4865585c05b92680604d15bf801c2,L 0x2677369fc804a480c02ed39cf6e808bb4e02802022ed380a6099f728021c35ed8d172580322aea8adc12da2084c9800c6f3022ba00fe1044acfa719c1b5b68666038c1c8309c1,L 0x1287ee407044d898040201e4d0d70070252fd1601c594be61508d15bf801c31be3de78080194805501c094be610070464420520200801065b33a0180845d2d617016e49a0182,L 0x864e9c3970c66fa9e5520160e2fe60700652419dea021948f38008086523ce1824583895870cfb2a55dc202d107fd8a7008527aecea00aa107212090980799e7226019e04be59c1,L 0x974affcae037400b6dfc804a42e1048200642c2296e8097cacce20202642bcd26084e4e26022031064a59d5090540266601c0263a1689e80257fb16aba002fe204e19c8f19c022400266700591330b0a00,L 0x32141f7572ce89c80c020146cb0558081932c1d6d829d04fa0070d1400c012f603fc080132c1d6c0201481041e0b800600811c466b8070a65850441c0112b7380706ae723701c0,zc12,zc12,zc10,zc10,L 0x150c063f582ce89c80c020146cb0558081932c1d6d829d04fa0070d1400c012f603fc080132c1d6c020136257d98b800600811c466b8070265850441c0112b7380702ae723701c0] [L 0x4bd80ff00811d13901802018d960d9008192f603fd8213a09f4008050b89d4bfe00966307b0080a53367b40201300204e2335c01c02256e70070455ce4ca0200,L 0xb74a2685c5d2cdd4ae7044c605f3fe09239320a4716974ec5cdc014b59c8d7015c41667f45b6024a9234f9c03e3d82b6018fed80f5c0,L 0x4bd80ff00811d13901802018d960d9008192f603fd8213a09f400805f58806fdc394cd9ed00804c0081388cd7007012cc60f602002256e700700ec315450200,B2 44 0 (L 0x4bd80ff00811d13901802018d960d9008192f603fd8213a09f4008057b194e9fe0394cd9ed00804c0081388cd700704895b9c01c11be3de7808012cc60f60200) (L 0x3b9c94960f2900aa185366d56e77054d4d1db1c99d04fa0604d6057879c3318dd22870460411c466b860444adce18114360f8e700966307b1c0),L 0x97b01fe00813a272030020111b2c1b20091a5ec07f98227413e80080862e318c1fe421299b3da00905800817119ae007017b194e9fe0044adce00704df1ef3c0200,B3 3 0 (L 0x40f1000400) (B2 44 0 (L 0x4bd80ff00811d13901802018d960d9008192f603fd846099478ff80e53367b40201300204e2335c01c02256e7007084e827d002011573932808012cc60f60200) (L 0x3a84b3660d948055185196b44e2704a6a68ed9cb1e577c3270c631ba451c1c00788cd7140895b9c5093a09f418187ef4f36004b3183d9c0)) (L 0x18bde62aa8186520154020426c4c0200808bc5bb1eaa051948055609a2b7f001c219631c6568006c5c559808d29b13a8803b7d6556a2011002044b667401c0b724d006084193c155600),L 0x4ca5d38e7186520154020426c4c02008086c8d8e23a051948055609a2b7f001c22d56a5572800503a801ca003d5b8d738802789dc64e2011002044b667401c0b724d00605116f5b1dc0,L 0x124f296aa819f9a06a40204c1d7c0a0080a083123eaa057e681a960882d97b00202e855e3656801a7b72355a0011c37207a8900c00ca546a24150020579004401c0393b81007004a297b15600] [B2 45 0 (L 0x1e65c7a270e5ec07f985d37908260480b578f1c014eae5c6729d70eee182acbb40560088d752e9c41210454d342980ce096a500a6fdac18010a4fb8e7067e0c9a180) (L 0x4bd80ff60fa27203181ab9ca14601be3dd098a27413e8608e2f9b79806f8f79e60853f3a071c16005c466b94044adce501237a7818093b962a605c07f72180),B2 45 0 (L 0x63d2fd11c3ca402a861484c983b1c12ae728507006f8f7421ca2f9acba60843f5b929c0286c1f1c70be4bd65181181047119ae180112b738605b5a8b998066c83c160a598c1ed80) (L 0x4bd80ff60fa27203181ab9ca14601be3dd098d3e075e1601be3de79821453ca167058017119ae50112b7394127413e8601ab5bb15807e95a1e605ab5bb1580),B2 45 0 (L 0x191b426270e5ec07f985128215c270480b578f1c014eae5c6729d70eee182bad74e560081c94be9c254a854060448411534d0a6033825a942149556060a296446180) (L 0x4bd80ff60fa27203181ab9ca14601be3dd098a27413e86099c5321406f8f79e6086d1a3121c16005c466b94044adce509ecaefd98015cede8270689b3f7980),L 0x4b3183d9c74bd80ff60fa27203181ab9ca14601be3dd09882e8d2412a379299806f8f79e609be3b231816005c466b94044adce5049c4ac5982,B2 45 0 (L 0x1e65c7a270e5ec07f985d37908260480b578f1c014eae5c672939df05981274bfa2602b2ed015802235d4ba71048411534d0a6033825a94064f663e6027e0c9a180) (L 0x97cc08661d2f603fd83e89c80c606ae72851806f8f7426289d04fa18266993f8601be3de7982f418de86058017119ae50112b73940741a24860109142b980)] [zc31,zc33,L 0x7fabfc34aa68371c417e8009172c0c3755e011717e4b7c00a18455f6631c485d2724e00903f308a40b8e408abecc6008005986f77700285d800307f9e71e002009a870f800801614b328002413a98297d009004ae6d396e3281,L 0x1fe33446520a0dbb9bbd37c2471691ff5036aa1b4b2dddd8256199a95c090618bd9d76f240fbc333b044901a596eee02001586dd8af1ea174a40c1f811d32508025a8cdd542013b73a859a3900503fbd4680281,L 0xa500b72a605e05f2f2670c7085d63dc114a4583e280201d091c9c57971a4512f5fc2dd1c011b2b4d5f800f2e34801c028a3da8ba8144708114e96a2c7032cb35b1817421039070582a649d82,B2 30 89 (L 0x3a2720318332900aa61c93e50969c61be5af077089d04fa18539d381f870872ff9ca9c16005c466b94044adce50b47ef08d8060daa2fa704a07cbe01c0) (B4 1 (L 0x3a2720318332900aa61c5e5ad981c712e720377049d04fa1813755640c46d8f831c214e0d1e6058017119ae50112b7394267030d160042806c89c11abc41b470758408e180) (L 0x6442156605362601185194805561462709005e4b6b061887436e55c1d15bf851846b891b1c120ef17d870480125b33a5005b9269411c8dccd6088d711f51c03038034c7005a1af1c1c0) (B2 30 90 (L 0x4d89804614652015585b44e7fa61966bb8bd82d15bf8514406fd8f1c266ac2a260480125b33a5005b9269423d8d24f60067cf3099c4b435e386060634f3180) (L 0x1642fa526090d35b241142072398247e2e91c7001dd738e413c1be7b40808c3959521c110bcf75fe8006a1c4c9b6244930206b4bd49c1c0692a237070a6574e1f1e001908c76a209189d8c78320240)) (L 0x39d996afc80efdde6361c1e985a27615817aa7a5a074aa73385780670ce7821c549d392de48105f8811c20b84670044523b99c21ad85ae7980123678fa6a016a26ac1ac80500a0a841c2)),B5 0 (L 0x1072d781dc132e23c2a70e8549b8581177892b618f7c692b5c6211d155105149d965c01ccd7419700a746b541c3a8b3380f704544118bd9e1603c181454089645ac6004b14868dc221ebec56704b56ffa65c0) (B2 30 85 (L 0x96632011c11d13901870d948055188236582ac7144c021fd1c613b400500bf6d77edc5c00788cd7140895b9c5013a09f4180ab9ca146093b27a14239f2a8317047274b801c0) (L 0x6442156605362601185194805561979901c986196d30261a02dcab9812675b806071dd0a141200496cce94016e49a503456fe1401c9a1ae60933ad7f18273ff384604976060180)) (L 0x12cc6402707a272031854bd80ff61846cb0559c697606411362601180744e08460042ff8a09c32be0161c7058017119ae50112b7394027413e86015739429829b11ef460afff8e1181) zc7 zc7,L 0x2eb3c874f8904907933f74244178d98f308919477758bba0026da3aeeba914d3655ffdc261861746080b02866a7c200ea5df85fc800ad45576fca431c5972aef8907ba081118fbcc48802aa7f2f21c1ac3da536180a9bc3f798200,L 0x4078ff89ca41e411723c4811e7cca462200d63431417151b937472200cebf5bd8a817fdf6c4982267cf8478809301742fb20042c54403c8004798f4183a455e2205bb90b669c0435668fa700c2bb69faa02,L 0x9161d0780245bd9c27d808144543e00c02407eee8f600815bb307198262231c4008065fe04bc0200f47fc6f00800dd9838c020022fb5cb200917c008111ac03300802aeca0c01c06041fa46380592e6db58e01,L 0x9161d0780245bd9c27d808144543e00c02407eee8f600815bb307198262231c4008065fe04bc0200f47fc6f00800dd9838c020022fb5cb200917c008111ac03300802aeca0c01c01f575eaa18010c99e790a01,L 0x605ce8be02457e681a90080c8ef79201c1b8b500200801527c290020549dd68460905b2f60020165500ca008028904ea2020024eeb42008005d48f7300245a00206f2008801c072770200700864cf3c8601] (by decide +kernel)
-end ProximityPrize.SubmissionBinaryLower.ube.ubf
-end
-namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
-open Lean (RArray)
-open FQ RationalRows ube.ubf
-set_option maxRecDepth 25000
-set_option maxHeartbeats 240000000
-theorem LF6185 (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 256 d C → 0≤T0 256 z d+C*z.mix):F6185 z:=by
- have h:=pay ⟨229767846,180279917,-276471664,59982684,196294102,-93669528,-88481149,-40651778,52564139,343631922,0,118713784,-52564009,4000000002,6860284,0,750157⟩ (1235357) ⟨by decide,by decide,by decide,cast76xa1028k0⟩
- dsimp only [F6185,holds,coords,R6185,qval,coord]
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)/2*h
-end ProximityPrize.SubmissionBinaryLower.uga.Frame
-
-section
-set_option maxHeartbeats 95000000
-set_option maxRecDepth 7600
-namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
-theorem cast76xa40k0:EvenRules53 128 ⟨71768301,55442655,-76734023,25756310,18118014,-41662048,-25151322,4821241,6428441,66493290,0,-9642475,120,0,0,0,0⟩:=evC (B3 0 0 (B2 42 0 (B2 34 0 (B7 0 (B2 30 0 (L 0xe03043836940e83b3451f8022d6274661040016740e26089f405941700169c39940) (L 0x372c8314c24d83e16027741254311b83c160f72c83142786e15500eee0854031a3ee5608c0515100a24e91180)) (B2 30 0 (L 0x13e80b51443836940e83b34528b589d8984100059d03898413e80450169c40940) (L 0x1b9641946e014700bc658032090350c6f9f3218662ad8f5009f40214011004fc6088046e5906504679b59580)) zc37 zc37 zc37 zc37 zc37) (L 0x9321f25347c8e07183648e7950e4c80d14244341976013e72c14320009a7cd2d82a811e15046f880e0013e64d140)) (L 0x2a047854a1890296601a4d6194a1768c1e602933f5032010b3a071188)) (L 0x57c5aaf9ca3131339a70383bafd1835899ed25706ce81c54431a7ab227044d92d6d8241102ce81c540) (L 0x5a993309ca310f71e67030f9d6318355e0055b706ce81c5442bfb5c5e704fc0cc95823f102ce81c540)) (B2 40 0 (B2 33 0 (L 0xeaa88541b40031ad000c0308c9f06185a082194bf156005a0803002ed183d41) (L 0xeaa88541b40031ad000c0308c9f06185a082194bf156005a0803002ed183d48)) (L 0x27d0160186310c88b57034e9eb2d8513e80b504bc338785c05691696c7007800c0401004f282d40)) (B2 40 2 (B2 30 51 (B2 11 0 (B2 2 0 (L 0x4008403300d80110014004001000) (B2 36 0 (L 0xc7106e51f19565998735641e505235b299835547d1460a3762d00aa90130603c0056f32a76086ac83c01c1) (B2 34 0 (L 0x31c41b947c65596661cd590794148d6ca660d551f451828dd8b402aa404c180f0015bcca9d821ab20e2e705a441) (L 0x4045005006300d80110014003014c02)))) (L 0x31c41b94710f2c60c71cd59079455547d1460b57fad0580aa90130603c0056f32a76046ac83c01c0)) (B4 0 (B2 36 0 (B2 31 0 (L 0x621719501ff44814613e80b517614bc14020c91e51849d1449867fd1205044c64a1d8110004f46954016ca354606762abd4013e804500d9009d40) (B2 0 77 (L 0x13e80b5145134cf9873af3a45284001d7a0e50366058940781044fa011404990f950316bf2940) (L 0x27d01651470fdac9802e416a5184ee5c4988215e1c66048009dcc01503b54be940f01049f4021409321f250316bf2940))) (B2 34 0 (B2 32 0 (L 0x4002000400) (B2 31 0 (L 0x1ea737d6009fc55318c4399ecc6028fb5e9465c458ea6189fc5531815f7dc33605400631855501c7cc06181313b4c360b1c40a1402310043d01bd80) (B2 0 77 (L 0x144d32261cebcf014a100075e87140d98146501e04327d008501c004990f950316bdd940) (L 0x1c3f6ce600b905394613b96f66208578559812002772fcd40ed5316503c0434fa0105038009321f250316bdd940)))) (B2 30 52 (L 0x12643e544d4558405c0516ca3466184a7f1198613d1fe2610400a821fb5049e900f1851796b836085e3b96980) (L 0x9f405947317d21c61c4e9a819852d18845084c6093d8130032938ed415a32705205eeae0180)))) (L 0x91e0709c20723d9b5f382924ddea7281e001ea63d97d80040f53aae200a6327224d814afe0c05914ae3e18013fcaf99801f6fa8c8d8056452b8f8601) (L 0x803600880610054032008801) (L 0x803600900610054032008800))) (B4 0 (B2 36 0 (B2 33 0 (B3 1 0 (L 0x126454b600aae601463bb821518bad50a9855573316e0ba49412ab9805051c2bc798130009360f85815c1f0e5600e14696180667316f600692c49980) (L 0x24c8a9618513e8040606a046175aa150714aae6103807e443602ab9801401b21959a704a96b6b99c31810049b07c21c12e0f87287084e06b975c0) (L 0x2dfad3b98089efd2e618954c529861d3149a4714d59f903b3498b50047df521dc0130837d60d44272715c11e1005c1c9b29c1399368f2700954c1e180336a3499702ae3673d80)) (L 0x499152c600dcb2eb186eee08451aeb542a185155cc4107740e95801101fd217068599f9983c0024d83e11811707c39470bbb80c1436a39c3a60349624c181)) (B2 35 0 zc30 (B2 34 0 (B2 30 42 (L 0x86dfc261c048fd64061123f590181268214668067d805407a331715097d116dc420de0d5870187848badc55810107c9c0a5c161c01b887199134de51c0) (B2 32 0 (L 0x4002004400) (B2 31 0 (L 0x1885c6540abe9e4537e47039469d8f7750b26801143308c9f0604cc41be981100312052d41288fc3f60c5875d358127d008503b207b14070018963ad40) (L 0x499152d809fcb7e534bad50a985557330cb3e4c798025e9840a43a136181744ff6c604c0024d83e1605707c395836739b69605ddc0614115100f39db540)))) (B2 30 43 (L 0x405f2868700c11c8da1c48b584d06228de9a4c1c5f3cd992c70c8690af79c045687c2d7028ae8627dc3378316c2706a04080f4d9387053ac72851c33540e08a70e31f888c9c04982045b661701a00) (L 0x405f2869c0c11c8da6108b584d18828de9a4c71b70072598316abc0f97010c7d375819e467a660600a10b99c12a10080f4d939c15e5ff56670cb3ec0061c4126204529cb541c0))))) (L 0x443fd3007127d008001c154003164d83e10020027741240081504a2989831e556f007038a0abc01c045abb490081700081312b8a53180482514c581) (B2 32 750 (L 0xe1c010427d008504544524d83e16027741254570e20e197ea141c2fc3d5045bb57c18114eca55604c0162171950096882) (B2 32 1684 (L 0x11f5b10427d00851c9360f85809dd049515c388385693c50713a4554116ce91860451c5bd5813005885c654025a2045441) (L 0x16bf910427d00851c9360f85809dd049515c38838436c45071d38154116a84286044f60cd5813005885c654025a2085440))) (L 0x6215ec00080221fe9801c413e804000806a000c5126c1f08009013ba0920020582514c460cf2ab7801c01c5055e008022d5da480205180030462983d4c601))) (by decide +kernel)
-end ProximityPrize.SubmissionBinaryLower.ube.ubf
-end
-namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
-open Lean (RArray)
-open FQ RationalRows ube.ubf
-set_option maxRecDepth 25000
-set_option maxHeartbeats 240000000
-theorem LF6205 (z:Site74) (pay:∀ (d:Line53),ub6 .even 128 d → 0≤T0 128 z d):F6205 z:=by
- have h:=pay ⟨71768301,55442655,-76734023,25756310,18118014,-41662048,-25151322,4821241,6428441,66493290,0,-9642475,120,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨by decide,by decide,cast76xa40k0⟩⟩
- dsimp only [F6205,holds,coords,R6205,qval,coord]
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)/2*h
-end ProximityPrize.SubmissionBinaryLower.uga.Frame
-
-section
-set_option maxHeartbeats 95000000
-set_option maxRecDepth 7600
-namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
-theorem jet76e182k3:JRulesB72 .e .psi 1024 ⟨2890143354,2890143354,-2837316061,586475202,1926948004,-2513423066,-440371027,0,4000000010,4000000010,51342310,743288458,-1058562203,4000000002,101170946,0,57632138⟩ 0 33797323:=jC [L 0x14f31b271c62eb5273b714e04b7a68dada700bad49c0dc27e30c1367048004076996609b7b2c5181c0f7e0460117a73291c1,L 0x15b3dcfc200a3117a73610024457643fcd71918a27e4002401af86e84a00a0057643fcd002811f8c304d800a0600080101da658009055d90ff35c01b7b2c5000904c0f7e0400242,B7 0 (L 0x19df2c8a084de26bb0a1c0969b329b70a77073f1fa0014183a9ef807382e5cd1c04ede78c1c8045040284a1fdc70912cfbb21c01dbfee700804787c287dc1) (L 0x2ea689e2cb92ca55699b7ebe811fcc9f1a1af9b1cb8b33f1d8a4262afc4633b0a0d189d906bcf62c02e687bd8796eb0088581b2473eec14089170f89c8b04417610020f7a738248a08e0de20d79c2801886000a7962b048987e603eaa2c1) (L 0x7fc54254a80c827b34bb8868272c29a5e706d14edcdb82471885d7e9580920829a87b2436a50d64c87fa09e42ec82a2e402f2ad937df2a06fd8801818547412908a459a202724011e334f0b15a04484f63ed4e43) (L 0xe66c28460f6688b9024e49d500110fa091f64aa1905c21c505ed76490e5300dc572a40c307384ecf901aa0017d9e241128407597c6a052c88097566e12680840842b07d24070988227c1905c6668acc203) (L 0x1df0e41e9f54b08900799da4a496924120e839085769b92415d2c02ac28118046a086033432a1aea300829c97c66e99b0b929c761dd67ac139fba401d338971c1fa82c72df9e7c44a015aa35637980ec157886d64b1da01432f4de38766c2) (B3 2 0 (L 0x8032b10840310150071014400) zc13 (B7 1 zc13 zc29 (L 0x155248db808a10c4deb867b632c71de261740290920160f198c2833066af7b1bdcb007ef3e0297d12c22f191a5cb388b06fc60c0180f43c6808a08a41bccdebc28011e1dfe49602b062e6a01fe9243337b9d1928024fdd88872640) (L 0x7c15f5896c28218aa2b2c581092f84a036026033932be890cedb85680d9a802c2c746581aa08fba4394a2f281ff4200808c80d9f24236cd1fdd889005f7e8d0dc3686bcc52e16e803272bf1cba00) (L 0xc72b5f6e8f28227d1d57b5810b27db018e028449ee3be090d5786f95dd0a803cbe8279078a095a09b1d21428115f0300b0c5389542424b5bc38360900833963d518e811065ac802291044adec0aba40) (L 0x8dfed4cfa242c21aa50f502d9108f08c4f9f64261c3145a2c8a0d03caef48965ac02ce3e60cb352b08ffb93d0a3632c11036440082a257001328237b0b3e47e8a006104cca005f6c157d771bbb0910ce09c4202a40) (L 0x683e91fcd7c2c213531b8bd191063546ed87642452d5c6e318a0cbd6ede18c41ac01fc3c255f7a6b08b4f3b98e8712c1b78c3005c7010ff0128227682812d78a0044a4d5bd1c76c14acf8415bc91044adec0aba40))) (L 0x132e440d3225e4d7e6e89210102a4c120b1c4be8b9e866421dbaf093bc4a0e6329e940d16f6fa66b7a0067ba07a262e2c1137120f482d6b053b88c09ee85b753690843be51ebf52807685f0d5f99a05e2ccf378c243),L 0x828193d775303df811837a68dc2a700bad496cdc27e30c1367048004076996604787c287dc06decb1460045e9cd85c1,B3 2 0 zc34 (L 0x4f9ec45c213789aec28701e1d1de45c297ca5454e8006fc8870a6024ede78c1c8045040284a1fdc70512cfbb21c019fb170ec804605d2c75c1) (B7 0 (L 0x9d93b8a8e24215fa837f3e18b009490b1cc4096c2178f8b9f8fdd2c024c3cfd7db906c123b2211bb59cb0397db34e5b912c13a50c401d5e6851421281c852648b478a012f5306089c42c1183e1c68c00a00b87f4a7168681) (L 0x887406b4e7e2c7163fe46b896a096d12735ed482c35b73bb6335fb4c00a7a21e3107f2300463078aecb28b04eebc98e7fb4c301f229040079f4dff6a0c2c133fdad3b71a0b004ed15c9e136ef01cb06b63c0cca0381cd321617b2c1) (L 0x22d2030a9be684c408c089d491daa8b6fcc2021877ee495d8a0c87b67c95d482c0287c2847c5da0840010a7f3b92c140ec3020b2275ac9241df04141b38901522d851b6b2811792941a72900dbd95f3c3643) (L 0x16770e09501a08971f4b8f142879b3ba5a38808787cc56cf62831b821ef3ad48b03753420c0b5a8022314789edca044ecac1238f92c14fec3028400d54092411128b073138a01a07ffbdb0c2813311f9b0d6900b6bd2cbf0e43) (L 0x9162ad739a90896609a87f7d2c326c142c1d519cc00450cd0c419837021895a7fb4105ec058efe900c8f0f0b573ea0455a9a1afdb12c081dc846e4253b053cc3dc5d564073a82c16eeaa01ab86c464f956c2) (L 0x4c663dd263e8232dc025321ca16eff63b86ca413448d715a80a1a03197a72435a6ee69f0f6a00f70b2b6c95e80115a81a0752a055fd46eb04ea81164e300b3baaa1f6a414c9eaacc0c900744eaa89f7e81e325c5bdc803355c7210203) (L 0x7bda8680c5908caf495585c287385b2748c80a80b7069482437f13ed57500a012633dbd6f22801e49a95835ca05a2fde1854c2811a90300d609c940c2415b3ef921a09008a76a0cceda8110f197164a903ce9b9950603)),L 0xada45237264842210119624a0bb46da392609c4b7eea998084774c9de33280ed1b68e498090d56c7ac22a80516506e4335a00498967155b52c011e079edd0cab02eba75cbcb0a812f663017deead378a41a2d206cafc900db7dcdc28fe80,L 0x745dc389d890842e9bbbc43285748a9563b891a6800e99dc2482cb61ff090842a3807596281cc6bf1bac49009a003a67002812f32bc43f28a06fe080181c5bdda890fcca2288a6e40291d474bb090127c191469241,L 0x10d737e6002457a68dc2a00918f4d1b50dc2242e7a0c0091319d4e16c0240f4d1b50c009045ea490e880281600203058f308020217eebc5603901c797d3b50240149c613c00900d4403f080241,L 0x3e4b4ea642241792fecbfd090a84cd166c02411141281f180a452a8860c24442b6fa82bcca00ebc5b08a402815f033579688a046060c030894bfb0890c59dcccf84a68052c3f674f09035451fd1c2241,L 0x4b18c573482811439597f52300c084b18c57348282bf703d179778b1a949a7f585e42373297590690b07e19174268142c2502f42cb7434b009b2d559cc77030124189db05c898c0649d210112707cb8c618b0a9d39efade43ec01f7181a694d0b004b69961f0812c1,L 0x10d737e6002457a68dc2a00918f4d1b50dc2242e7a0c0091319d4e16c0240f4d1b50c009045ea490e880281600203058f30802014cfecc1803901c797d3b50240149c613c00900d4403f080241,L 0x87cd6715da4225aa58d7a191475f20330ba462616d45770b03df81002013b6ef7162e90887dd5e5a9240985b515c00905f8c304d8024120020101da65802011c533b3057901b7b2c500201] [B2 44 0 (L 0x1dd14d08d00280e20da06c9400b00d98f6bf6b002c277453423400a09c03f03d42002c677e02bcddf908613ce8004002c1df6fad68fddfb19020010081ef0d25800a07764455140028023a6ca965800b05fcb48ae1b002c0) (L 0x1bbdba62c957cc13301981068c28220a12520c59bec19dbea86593a425a4a1303ee08b01a11d4cd6124033c9aa2485ee6c1bbe411001e298602462cb04cdbbd43340a2c035b0a3212263b0476169f5a48adb00),L 0x3849e80d90af8c122455c81798282410ead6f8bb7cc1ac782dae4c642b4942607dc10b010296f198c22805f82d3791fdccc1877c821403c530c048c58b04ec2d3eb4915b30066ddea19a050b02032fe1c93256c0,L 0x1dd14d08d00280e20da06c9400b00d98f6bf6b002c277453423400a09c03f03d42002c677e02bcddf908613ce8004002c1c37fe6a31fdfb19020010081ef0d25800a05fcb48ae1b002c0dd911545000a006fbf1b177802c0,B2 44 0 (L 0x1dd14d08d00280e20da06c9400b00d98f6bf6b002c277453423400a09c03f03d42002c677e02bcddf908613ce8004002c1e55416cf95dfb19020010081ef0d25800a0b76445514002815e469669800a01fcb48ae1b002c0) (L 0x1d891f1b71ca878f1fdc9607bf02605b42c014443342e35704400203b4cb608dbd962981c51e48f60104991da1c0),L 0x14d2ef92f024057e319b8880a00962fb56110282534bbe4bc0908f7c8a6243028642390386680b09e740020242b8854ce3213a148100c040f78692c0904e560a8aad4e806ec88aa280904bc8d2cd30240,B3 3 0 (L 0x4101000400) (L 0xa6977c9782402bf18cdc440a004b17dab08828229a5df25e09087be4531218286211c81c33810a96aa4146ce803f96915c360a144080c0207bc34960904dd9115450242613ce800409023a6ca9658241) (L 0xa6977c9782402bf18cdc440a004b17dab08828229a5df25e09087be4531218286211c81c3380984f3a00102412784c4df893a00fe5a4570d8285102030081ef0d258241376445514090a3a6ca9658240),L 0x6f0fa8650028031f1c115dc00b008c3cb6fa802821bc3ea19400a246cf2128b864240d34555800a06b3c05dd7186802a6460e82400b03df229890c0284ac00300569f5e190028124ed838b800a046656b52720280,L 0x98931147318a0044a28e378eb4300ac1bbe79af4a0a624c451cc628995b0af6561908586187755002c18b3a4fd954a6b039cbd47dfb802c053e522384506b00c6f7db50c22833aa00401d8651bf380281c962a0ba400a0249499b5e2b680] [B2 45 0 (L 0x26c3f8d372074f86573e28058790cfe5c91fa8aaca880d9eb4498220554102a4dd4a71c11208d51488008a59e341200c6b921a8480508fc8e6b200) (L 0x3ab279d6e00a06020f2663948ec23ab279d6e00a090e2f385bda9ac61f2ed0ba2791048f74a589b32c2652d4d41bd73b0235f211a28928530666401860085f2b8a81a642b61b0fca011b7495815d4ec0a58f080ed8bab05646bdfd9f87ec0),B2 45 0 (L 0x110758e1c00a1acc08a8aa1ee2c77cb2d5d191a8b18b4ee105e9a4850b33c515b2cb157aaa100beb3da73338a04514c3e731a42c123adc4b72d50b00be366ba9c6b6c071d43ff79b0a04be366ba9c6b6c0) (L 0x2f269d79000a0553ca70ef848ec22f269d79000a08bc2dbadef29ac6190c83a84891cfcdad5656dcec05e593933e24a14811990041045e334e2a05bb79c3273f281c2a041622cca00c2a010e6f87ec04359ca780ebab04c2a010e6f87ec0),B2 45 0 (L 0x5f785d780246ee8f5acc200a1e9de7a745802863f65ee11b810bdf400bf0028369d55326b00a15f800c0fdd2fbea009046c34fe7b00282e9efee8d40908f86ffc6250280) (L 0x191b47e600904b56251ba6b682191b47e600908646121cb3ea86d567e3237119f85c1a1d24221c5972b05da00c96ea21e7245113a3008acf61c3fa413b2cfb2b449084e3b78cd1f680244535e45a6a046833d4e73c680),L 0x1923b67dc290c469bae048e415640041159001026f6df88a6818b748c7116edf4f739004a8b29892056610335e82389c115e6274fc80499c586b3202,B2 45 0 (L 0x484f309002463a6e446db800b1c8f4a7c672002c63004963fa81af7d002fc0028120ce94b59000b147e001003f74befa800a05b0d3f9ec00280e1dc3efe1fda005127bedc4002c0) (L 0x100df887ea5fb147595adb78028129e4c7f38400b087595adb78028218f6c3233a00b1be7784497e04613ce800400a0871ec0f9f8802c02f234b34c00a144080100207bc349600a04dd911545002801251d528b45fb0041da6dfd0002c0)] [zc36,zc32,L 0x49d6cdc3a0727343fff72c53a3ddc3600283947437087f4fb614a05a00050943fb9c12259f764700f135d851c1637d9aa1700891bc1e8a01,B2 30 460 (L 0x1d891f1b71c495ebe09c6187a253470981efc09811d4f41fd70d470199a1c5100080ed32d8136f658a607c58fc3d8064686c357046cf9f801c0) (L 0x1f8743e59c59d8d040562326065c528d0e6fe71f10f88e61c1c0f7e046167634102aeee8ef27088004076996605b7b2c51812ee001e60b67cfc001c0),B2 30 409 (L 0x589b5d5171ec3cf11f5c6c913048d72056cf80ce202e0f0a09608c0060b1e61606938c2798112173d06704f908d4b5c01f932e49f807eed8a801c0) (B4 1 (L 0x26df1e01b7247a8df08ac2c91fcf85d6c47243142b49d4f290ea83ed1871a45564202b6fea59320112847f5be89048207069b2241243903510d9084c0c0db785a8011e69186880256ce0a231240) (L 0x35fc602fe815e841109d2173c814a62b9bc1c734f4c7f0e823ca677eb9c1350886ef4809800c163cc2604527184f1c1242e7a0c7007ea79aadc342262d632803ca6780a1c0) (L 0x60e36269c13446186a7153a032b21c717cf887a71dc46610b9c5200101da659816decb1460703df8118115c5f20370190091c99c11d847d0e7096382ae51c1) (L 0x475da238ad32c49916ce7b949084db7a115c402c71b6a889476fcb0c6badca810fa83130e8add90a6b166a90c01378521f00ca0484cd9c841a2813a485dd9148a05052d0b68596822242ea18c436b048607cf72c242)),B2 30 358 (B2 11 0 (L 0x76247c6dc7308af419c94883a1c2607bf026052b906b41c3a380fc68714400203b4cb604dbd9629821cb6580f70041fa660d601a37f7800701fd55bb4dc0) (L 0x1d891f1b71ca8d02dfdc720b31850581efc09854167b4687095491b00dc2100080ed32d8136f658a60b173303d8043b7083570a0b318001c0)) (L 0x5ea003b0a0591a7040442711c12e057a6be4fa71c72a3e0a4201242e7a0c716469c10220cfb5cd6809800c163cc2604527184f1c28c6985a608a37f7800200),B5 0 (L 0x3b65defa2754b16de6c42b0a3a8e5397fbc44814c0855e7450280a72ff788800a004e8c32d96362c6783c303c8d6761e524119d05b47c58a00b542d66d1e280b4b446bd0b0a0ee03536395641) (B2 30 341 (L 0x77f5b1f7a05b136baa273845bfcd0e2061951210f7006eef75e8e066003058f30981149c613c70090b9e831c0903dff1770e4b90ec981a421ab6070468893177a00) (L 0x6d154d95a8174546b9d1c1d9a9aa387378ea384b9c61c70599fa8047b860a42e04c00060b1e611c12938c2787012173d061c01207bfe2e80c49721d91c1207cc8d97804558c58ac600)) (B2 30 341 (L 0x30ef96f1bba4520e23051e96810cb24c8c9512b008160fe43738a001facccbff3901644be4233e4619e200d07f9812a0158e26352c8027021b94f20026e0b5c13390c9e5e0fbea01214ff85530907456d5e2ca00) (B4 1 zc29 (L 0x16119001b0305841f000401211006840) (L 0x20989d96e6914e4471bdba016125c604c830a50f831863e4b2d835802edb176d0e0160c4a70e711084084f49c567078ae0b651c018dff3e848018caa7d7f6056d277618080993f3a299c3) (L 0xbda67d9ca0616e200427485cf20c3c05a45147a68dbf1c07d9c23b070048816ff1a038c30f7c4709800c163cc2604527184f1c0242e7a0c70240f7fc5dc565f6a33470a4b90ec983))) (L 0x8a04739656f7b05631af4c0fe5ab04af99ac81a97acc7cf1abec24916b77d02c90ea805053752d1f76b0218e43bbf3cd2c3630b7584f998b09162a9008c16fc7d6cea07bb8a4237692801a35a6d58754b01a3dc2d259d76c369a4a3878b8a0061c1ef153243) (L 0x20dc8b4ea32feed15ef2a253be0a81b6f5db68d9afac317027525111285140d47c3339f6c015864bf8740f4b00cdaf9bfe36cf8c190959694085a2905fc15eb078f833b683a12c019007f767d2b4c018fe0d8562cb570361a494ffc97cb0115737fa806283),B5 0 (L 0x9364f5bd2354b1472d9dee8723aced1aaa43f4809c49f69c71e2827dbedd3b140a0068d5521fa002c02f69ba29a0d8b184b0f10025cd0bc4394a0501d64661162811c073a8ad0b0b0c71c92a2955681) (L 0x3111677ab9134c164d468f5c2142c1375a602c3546b32972e3dba4a42259cb880bd78b0d679cabcf97c6c0e2e06874087fb07fdef75d673a8463cbc4032425769645281156d02d6e958b06552685a2870ac397a59e0fd6aa0512077b91efeac1) (L 0x74c7d20c25a2b18f8d2e6976fa80272c3a69265cb0a3c120e0a20915bfacb37b909662d17b14b2824a9e7fad04ca004ce0e83f4d02c02d4779096936b1bb658c01de9c8bddf2a04cc091190372811634d6114d47b0c59c4349dd3a83) (L 0x55ade90e29baec17d07b41e1656ac1743e227af4d6b304d6701918e68241a9f51bad34b0868ced8c4841ac0c52844516462b0055aeff7d6eb6303e278a206d138b0ab8e690015ef8f78c31eb04959f3dc1cc12c1104acfac62bf5c0c4234abf52f52c4) (L 0x51e6b3fdf79feed176bc52526be0ac11b8ebf45e522fad33921f50a5e66823ecf0ffe072b4c08cf6e0c0a357db00d72b187389fd2c007fa665ab1403e346a6a65a50053ed960acc57b0123c77487d2e84c07e4bb77fd2cb5703ebb30aaa497cb00456c1c5e7062c3),B5 0 (L 0xf6b1d4cb328eac14f139ddf10e8fb0e15e21a35a9aa0b87c1395f0572c21307d3f00975cc00af10d1ad4d0030053edfac9bf13ec1895deb9404b7a38e63efab0602d32b70a732c02f099c45326cbc08aa1102f4288ac1) (L 0x928154e2034e4c147d491efe6563301e91ae16d3b5cb14a4d238b54ecac61f81aa5739ca0a182f60ab64e2c24bf41af46704b004dd5b73e1d483003055553c11416c1858ea71402cc79aaa29b4b0531703afc9062c01bef10b91db35c086d50113e8d02c3) (L 0x5cdecee393a832d1624c36894fd17b011a284b349cfce6d0a7cc62dfa4042c91387808061c2b0953e727ae9a03302592bb5569c182c03b97f981855d9b002779e7af52a490d1b85dc19401c631ab8b99c2c04c1a046c661cf30011b518dec5e5fbd0b81bbf6f659b2c3) (L 0x928154e2034e4c147d491efe6563301e91ae16d3b5cb14a4d238b54ecac61f81aa5739ca0a182f60ab64e2c24bf41af46704b004dd5b73e1d483003055553c11416c1858ea71402cc79aaa29b4b0531703afc9062c01bef10b91db35c086d50113e8d02c4) (L 0x6deb2ed7a40feed146b3707b27dbe0b415feb6d14b2afac30459eeab9017ac2649da085912b4c0a0e0357432c7db00133fd613d87bd2d009a96ddced153e34610af65a600867287fda857b013950dc2204e84c0053d51f1a04cb5742406f6012c97cb03bb2944f76062c3),L 0x6ec234a54002c4163e0b91400a0857c93c3d0002c6bd0f6252a80969d0c47800282deeb3cc5400a06b125858e0028028bd3635800a17c000c01e3797e5000a04ce1bcc58002807e60ee5b295a06646a9318a5681,L 0x14c469defc002c442ba22b3c00a09075bb4b70002c62372e26f7e90843d724d68002c229cc1b64fc00b048137090aa002c07a37a2a0800a14b4001005aa6c7af000a066a5365080028071041325a95a004c8d526314aac1,L 0x165a276ad0002c43887afa4800a091a4e1f3d8002c6233e379a04908485cf4180002c03350169000904ae15f525e002c121e8d22b9000b01e6659564002853000040182c7984000281a4e309e0000a03d3b49d99a0681] (by decide +kernel)
-end ProximityPrize.SubmissionBinaryLower.ube.ubf
-end
-namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
-open Lean (RArray)
-open FQ RationalRows ube.ubf
-set_option maxRecDepth 25000
-set_option maxHeartbeats 240000000
-theorem LF6219 (z:Site74) (J:ℚ) (b:J+4096≤2*(2*(z.x18-z.x19)+(z.x15-2*z.x19))) (pay:∀ (d:Line53) (C E:ℤ),ule .e .psi 1024 d C E → 0≤d.total 1024 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*J):F6219 z:=by
- have h:=pay ⟨2890143354,2890143354,-2837316061,586475202,1926948004,-2513423066,-440371027,0,4000000010,4000000010,51342310,743288458,-1058562203,4000000002,101170946,0,57632138⟩ (0) (33797323) ⟨by decide,by decide,by decide,jet76e182k3⟩
- dsimp only [F6219,holds,coords,R6219,qval,coord]
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (4:ℚ)/4*h + (135189292:ℚ)/4*b
-end ProximityPrize.SubmissionBinaryLower.uga.Frame
-
-section
-set_option maxHeartbeats 95000000
-set_option maxRecDepth 7600
-namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
-theorem cast76xa142k0:Rules53 .f 32 ⟨54964378,51799440,-49837925,17395962,23595301,-40991123,-11139159,0,5008467,62958924,0,6228040,-12524751,0,1513339,812897,134427⟩:=rC [L 0x2f84339464610d1840304ac45306cda1fd83bf1ccf50040020d1b40319d850017177b500425c1b981,L 0x2f841914a1d100c12bb547c67614005c5ded431b368fa600d442bf1ccf50040020d1b400bf98f540,L 0x9da2ffce20818cbddf40804779974c1c433fede3f704e3eb9661c06a13dd08705695aed61c27948998c7019ff6f1f820136dec56e8801260801100886778025b0d02181] [L 0x2f8433861df26e3798894d88c5004546711812a6c0cb60586720d43c0011eab36980189d44500425043580,L 0xa25d50500576c0741c5a25d5050048918d81c6b3eaf9504633b081802e2ef60605a6ee8058520102fc733c18041a360500fb62ce180,L 0x2f843381865f78a306197c219d41c676105005c5dec181549b587602fc733c180253fda06049e128c181101008346c141] [B2 45 0 (L 0xa64eb441c74e37cbde7051c28c55885d94518603c9da2e18024a9290608909b7dc1c4a810056266e1812a9a86a87045402b741c0) (L 0x8e8c9a98931c52ee62929b119408a8ce250886f03ad804a7fb4511800c4ea2403ac5551402858d1660470039f180),B2 45 0 (L 0x47464d41c7243582e67063cc0854837d1348613339f58184481024ebe614167e9a98600dfd35b180222eb68605bf182d180) (L 0x2f843394910970fa628633b0943b3eaf95006354f1442001068d9012e2ef6501f0e53540d5e69e50654203d40),B2 45 0 (L 0x76ca80c1c73cd860fa706bc333d48723a68502b4c06a18314d8f4d0711e040f624a8501578ec4182945f78506d14f04180) (L 0x99d8140ed1cd354510970fa628633b09402e2ef650acfabe54018d53c51080041a3640aa5c7d1402438512607c1beb140),L 0xbf0ecf9833b654066254bcd38988d4114e0e5b75807c2a2c51280014830e501f023d940e6eace5051eb936180,B2 45 0 (L 0x1645f8241c7b2084fee7051363fb58916c42c9870045c581a1c09b4d8606050c2ec5c1c4168200b89b7e1801cc2106870094c149c1c0) (L 0x2635b2943be10ce524425c3e98a18cec2500b8bbd942b3eaf95006354f1442001068d90088a0445016e031940)] [zc8,zc9,L 0x5f0867061d4cc48a588129b11860a2b9491d803c7c18f6049d5194980347940a6106040313a885008a8ce2181b80c5c500f0deba181,L 0x2993ad1187afc6cd9620823d7a9803c9da2e60455856075c0209694360866a81e61c42a1015899b94154bc03a600707be919c1,L 0x5f0867061d4cc48a58b9ab9d4f600dcd4cdd81177fb4a601508a8698418100c4ea2140129b1186008a8ce2181136b1e060199bb6a181,B2 30 11 (B2 2 0 (L 0x2019c0860098051003001a0004040) (L 0x3e440c13b4de6e615be21e947a7921d5079bab39417da3e6660df6cddd984a000520c39407c09ca50463523fd8083f4ed660853c90e81c0)) (L 0x98d8a65144b48c1bdf49351448931f1871f6b657604b8bbd94512d230859ea821812001068d90018cec25071b70501e53b54500a7921d180),B5 0 (L 0x1ca89f26145f0867188121c23c6188e7901404a6c4650cd98dd09804db03005f1bd31818b6842a606993b64981600313a89008a8ce2500638a5dd8268584f46048e8c6c180) (B2 30 10 (L 0x47a58dd0714ed950181c82d46596071611c53eb1c1ba0eaf060cb4845e7dc030f669ac7028d8aae51c5f01007b125418015a60350700f8d9ea61c27adabc747133c0c3a09c0) (L 0x98d8a651ef843394660961451861f33018018cec25168f1279411618702604d877149812001068d9002e2ef650212e1f5423a86efc6085861c09803e1008e7900180)) (L 0x101ed9821c53dd8ae2605298b1a55c628bf5070719409040180a7739d860c52763d98023ca4b62702f1b58db9c5d81006ec3b2180137bcfc8700dff752f1c2eac6b250709cfb96d89c1) zc14 zc14,L 0x15b7c896420548045e0e081ce23f2fafa0624be0e8f7078660d0c1c01a3fb0d108086fdff16b20024be0e8f0802362c2a11a05123030095396c41c12f26f515980a95db9714200,L 0x8c9b4cb50815d24139582075082a980a818ac3cd721c116d233770800a9f0cd342013410467f4800e0d61bc72002b0f35c80802f0479c7da051d70300f1872b41c037ce3efd980679a5bdf4200,L 0x5f0867061d4cc48a588129b1186008a8ce218173e398f601109d1dd813e55f0a6019d8a694418100c4ea21402e496cc604b49e9d181,L 0x17c219c187c714bb86204a6c4618022a3388609109d1dd813e55f0a6019d8a694418100c4ea2140f9e1a85007869be181,L 0x121c585157c219c18753312296204a6c4618022a3388605cf8e63d804427477604f957c298067629a5106040313a885005b7114181] (by decide +kernel)
-end ProximityPrize.SubmissionBinaryLower.ube.ubf
-end
-namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
-open Lean (RArray)
-open FQ RationalRows ube.ubf
-set_option maxRecDepth 25000
-set_option maxHeartbeats 240000000
-theorem LF6243 (z:Site74) (pay:∀ (d:Line53),ub6 .f 32 d → 0≤T0 32 z d):F6243 z:=by
- have h:=pay ⟨54964378,51799440,-49837925,17395962,23595301,-40991123,-11139159,0,5008467,62958924,0,6228040,-12524751,0,1513339,812897,134427⟩ ⟨by decide,by decide,by decide,cast76xa142k0⟩
- dsimp only [F6243,holds,coords,R6243,qval,coord]
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)/2*h
-end ProximityPrize.SubmissionBinaryLower.uga.Frame
-
-section
-set_option maxHeartbeats 95000000
-set_option maxRecDepth 7600
-namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
-theorem cast76xt478k4:Rules53 .p 32 ⟨925701,925701,20,-19069,158060,-138852,-19116,21270,23007,277764,34859,48174,-75159,481,4987,5444,6500⟩:=rC [L 0x5ddf9182f1029adcc21259740040019643005510c0137b30529f4c0,L 0x15e1be51c7840c91ff13185af7d00c98f74084dfc1d40111006be91001ff13005a6110014b2b4050073500,B3 2 0 (B7 0 (L 0xac894d52352a0400c2ce100c401d40921fe0d423208f7500b77e614028100fde81001597585089cce501) (L 0x11379b461caa793d41d9f904031eb31035769cc5038c4e6142bc14bc50290401044105020c91ad4120faac5004d1d18181) (L 0x41e2721864644e486117a48414710cd43d6050dcec1403dca2450d4e52fe182cbc77bc600e8cebd18032c2014224c1402c32151606201e21403169f05096340c0) (L 0x73e140461c56f2add814d6b905011baf3143e0d9ac501429d6618242cd9bc600e90805c7010500d4b774d8180d81c5010863c143) (L 0x86f408a1ccb4724eb604dd0bd4180329f61c6015d3a8221c22de35b8c7005f534041c22faeea4c700a650c041fb1d060086e23c5dc1495f8f0600b078dd183) (L 0x27eb921462a904f86121b98c79842337f956084f2e54d8128deb050095c1914435d0300b749e15812343e346007b08030cc305009192e9d819a81aa5007ba0f543) (L 0xa6e6f18619c6ff881846f8ad08c71f5cf415d812ab7d906009c8753183e2258ec600959269e1c224dc293c7008090c033012106007b347bcdc175559fc60076393c183)) (L 0xac894d52352a0400c2ce100c401d40921fe0d423208f7500b77e614028100fde81001597585049cce501) (L 0x10456206095fc0c3458e2a8633e4aabd4142c990500f4b9314055cc9c86094d28361821742dd4600e6838f1803242013ef841402ab264b60528a76140),L 0x2b5830c41c8c1423f0104250bc4501ff30303a710c03f01040855f2814211e63450370c5100c0004c2c100168c301c02a501,L 0x48b6c142454d6852532dd394110f230503e181100454d6850c42121618062a1f0500ad4ae1180e9f4545033040143bb0501ef0fa540,L 0x12b8834d62641d7847e9c4312f0ad102dc31440300036a7f4004c2c100ff303077f54c0,L 0x2b7b33d7846ff30303a710c4109d8850b65e6500c0008cf2900130b040b7f54c0,L 0x5410d49080541049b07614a2e030c5045c06d0125370400885d1012e0d1c514807211401c100d4fe5002c6f0402b1c2d00] [L 0xc57201436c1006b903044bcb65426b90325c924c1154404004dec101dd7f94004965c144101006590101,L 0xc23130ff6d5d075e11bfcc0c0e9c4306bb06500dc314413000130b04037f54c1,L 0x885430ea2d710eaa20309d05490092cb8401784380032c80c09bd830654a4c0,L 0x1c150404643d01421c15042477595011a9504006167101c71f44005bbf314115136c50850401fbd0400838bd00] [B2 45 0 (L 0xae67ac51967d2a2c1c47de34424e9b8b65837d99a00601cc39e01832bbef3947117a00c095f6a00601dc2c47d804779577870459ecca7dc0) (L 0x60f9f9981df770405eb57c942df770427b5b9d031fe60050074e2014337f540510600802616005026025354019c3cb4607549f3540),B2 45 0 (L 0x655cf6506a2ed714494fa0426792690315440051169c8514410020065900141137b005004a5bbd401940785049f6bbd40) (L 0x1d65c103f554341fe60c45e1046fbb90260026160c174e23008c07d003dd52404abedd00),B2 45 0 (L 0x2d1cfe141ea28b05137ddc109ed6e7409848c1001fe6005005c994143815b0051060080261600514dc314140) (L 0x42762450ff30c03a7130cbc41df77308c004c2c309e348c05b77307cc3cc0),L 0x11e76d50d19ede94116b03105ac0c9181b321777cc1e2167408cc4050eec4010f231003e181404a256a140,B2 45 0 (L 0x8f3a4141d46fa051253e81099e49a41455100140137b00505a40e01441002006590014028f84d500cb200140) (L 0xdf730e86058710414461c4105259f814543bdc267503322e014021879950861ed30184a8020042a680180273561c600e7e079d80)] [zc8,zc9,L 0x37627051c5c3fb9484fbf040c7fced024524c6510f0405f3704012435101fe54a40135dc5141,L 0x136274147633bf421be941006645c40474dc7d402feb309a8c4b94454102153410117d1b0501d331f141,B2 30 12 (L 0x2c4ec107637684190dee10812a404513000130b0403fcc0c0e9c4304fecad001784f450567e8100) (L 0x59df105970c30529d1905329831d85e6107970c31100065903015440c04dec3058f24c1200c8401dfe0100),B2 30 11 (B2 30 10 (L 0x200d800a005c086020400c00a800) (B2 2 0 (L 0x2019c0860098051003001a0044040) (L 0x1677c41589b0c14f6364356b2ad014dec304c650c3940031100065903015440c1634730481b81017849440040c2a140))) (L 0x59df10525303055484105ca421d8b7cd014dec31494c0c440019640c05510305433cc12e4804020f51100),B5 0 (L 0x5d782dc6170d2c5798eb5c0025045877e418349e577e602d7000818610a430069a1041801442acc602103c445822834a468703c9213d41) (L 0x1e4cffb185d1fd8ac6068c354d98c346a1a660472b7d4184c1c7218608ab92cd183159430088f8741801a45a1c6038f13e3d8246fa3d2870065274c183) (L 0x196a4372c80118515271c454762050590d5d86220c5d30486670580e24941c3da3adedc700c1bf4c2ba001d8859866815219510072e2acd070160931971c02802e034f80b13339bea2004871a5e87046e79180a201) zc23 zc23,L 0x10d9d105e01044270e14266204418be5a914284fa7407fcc0c0e9c430847569140acda30356049013be210504cc037141c0044c2c100be491408f2b66140,L 0x10465e24714ab2c3bc1c4cf9261c627eebff61813d9dc70600e1c68d182cec3c5e6007c91d691c62e5c3012645fc1801692fd7d705b714ace1c0,B5 0 (L 0xd7b7fc18e53efe4053efc0140490d40508527b9018053efe0518f00805f370050052c637d81d61c1f505beee101) (L 0x6ec4e001ce7509ea5049f7e001802486a0060a5bfec01801c008006187800c02f9b8006029f93fd5816d669f5604df770143) (L 0x6ec4e001ce6016c25049f7e001802486a0060a93dc8018029f7f006187800c02f9b8006029cf5985816cbf061604df770143) (L 0x6ec4e001ce7509ea5049f7e001802486a0060a5bfec01801c008006187800c02f9b8006029f93fd5816d669f5604df770144) (L 0x6ec4e001ce559d2e5049f7e001802486a0060a93dc8018029f7f006187800c02f9b8006029ba665d816c6b397608df770143),B3 5 0 (L 0x2c4ec110ff30303a710c1c072300e77750223f22413000130b040059df1008019c4044fec100) (L 0x43275b0610d38c31494022c4514634e8d9807f1874519230807372b050220d7f14012086c50582c4c14058934450054680541) (L 0x4d89d05104b71114916de77505be941006645c408629de9402d46ec5195040854d040275191019f2a8c5007e711d40),L 0xe9f9801851bb1380071045d530189152c1fc6049f7e001802486a0060a93dc8018029f7f006187800c02f9b80060123271fd81] (by decide +kernel)
-end ProximityPrize.SubmissionBinaryLower.ube.ubf
-end
-namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
-open Lean (RArray)
-open FQ RationalRows ube.ubf
-set_option maxRecDepth 25000
-set_option maxHeartbeats 240000000
-theorem LF6261 (z:Site74) (pay:∀ (d:Line53),ub6 .p 32 d → 0≤T0 32 z d):F6261 z:=by
- have h:=pay ⟨925701,925701,20,-19069,158060,-138852,-19116,21270,23007,277764,34859,48174,-75159,481,4987,5444,6500⟩ ⟨by decide,by decide,by decide,cast76xt478k4⟩
- dsimp only [F6261,holds,coords,R6261,qval,coord]
+theorem Vgu (z:wb9) (pay:_A6 .p 256 z):jwc z:=by
+ have h:=pay ⟨6506038,500,-17174494,2367432,6219940,-8587232,-2267393,0,4000000010,17938750,188671,829903,-2871998,4000000002,96199,223275,302917⟩ (_d3 zXz)
+ dsimp only [jwc,holds,coords,jqm,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/1*h
-end ProximityPrize.SubmissionBinaryLower.uga.Frame
+end uga.Frame
+section
+namespace ube.ubf
+theorem qrR:Rules53 .a 1024 ⟨25529238,25529238,-32126984,7459716,18511766,-25971342,1784587,0,4000000010,66910786,646011,4431917,-17443415,5734731,822004,0,943701⟩:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,g,um,f,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=h.q.hc
+  have D:=h.pay.pos
+  have E:=h.q.hv.1
+  have F:=h.cz
+  have I:=h.q.hi
+  have J:=h.q.hL
+  have O:=h.q.he.2
+  have R:=h.q.hv.2
+  have U:=h.q.he.1
+  have n:=h.q.hr
+  have d:=h.limit
+  have l:=h.pay.pole.1
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨j,N,P,kz,YA,az,ar⟩:=h.noG hz
+  simp only[Mode53.zero,Zero,Mode53.spec] at cost
+  obtain ⟨B,C,S,G⟩|⟨B,C,S,G,YC⟩|⟨B,C⟩|⟨B,C,S⟩|⟨B,C⟩|⟨B,C,S⟩|⟨B,C,S⟩|⟨B,C⟩:=cost
+  obtain ⟨K,Q⟩|⟨K,Q⟩|⟨K,Q,W,s⟩|⟨K,Q,W,s⟩|⟨K,Q,W,s⟩|⟨K,Q,W,s⟩|⟨K,Q,W,s⟩:=h.ucJ;obtain M|M:=ubS h.modT (by decide) (0);exact Zoi 4 D C G B N O F uk E M I K A;obtain o|o:=step53 i (0);exact Zoi 10 h.q.hK B P N D C G F M E h.bi h.b0 g A;exact Zoi 6 D C G B h.q.hK F N j M E g o A;obtain M|M:=ubS h.q.hp (by decide) (0);obtain o|o:=step53 i (0);exact Zoi 2 n B P N re D C G F f g h.bi h.b0 A;obtain YB|YB:=step53 k (-1);exact Zoi 5 D C G B j R F l uk YB n o A;exact Zoi 3 D C G B N j E F l YB n o A
+  exact Zoi 0 h.so j B N M D C G h.b0 f F g I A;exact Zes 24 B Q W P N j D C G F f K I A;exact Zes 24 B Q W P N j D C G F f K I A;exact Zes 24 B Q W P N j D C G F f K I A;obtain M|M:=ubS (show (a-a%2)%2=0 by omega) (by decide) (1);exact Zfw 0 W s Q B P C G j O I F f K A;exact Zby 24 B P Q j D C G F f K O I M ya A;exact Zfw 1 W s Q B P C G j E O F f K A;exact Zoi 1 h.b0 h.so B P N D C YC l G I E g A;obtain K|⟨K,Q⟩|K:=h.noGPay;exact Zae 11 U B K az h.so hz.hw h.b0 R E
+  exact Zes 26 Q h.pay.floor J av C N B P U n F R E A;obtain ⟨M,m⟩|⟨M,m⟩|⟨M,m,x,V⟩|⟨M,m,x,V⟩|⟨M,m,x,V⟩|⟨M,m,x,V⟩|⟨M,m,x,V⟩:=h.ucJ;exact Zes 27 m K J C av N B P n U F R E A;exact Zes 25 B K m J C d j N O E F f g A;exact Zfw 8 V J B P U C d R n F f M E A;exact Zfw 4 K V B J C d I N O F f E g A;exact Zfw 7 V J C B x P j E re n F f M A;exact Zfw 2 K V B d N j I J C O F f g A;exact Zfw 3 K V B J d j N E C f O F g A;exact Zfw 5 rb h.pay.floor az J B P N U S um C R E A;exact Zfw 6 rb h.pay.floor az J B P N U C um F R E A
+  exact Zoi 8 kz f B YA uk uv j D J S F I A;exact Zoi 7 kz f B YA uk uv j D J S C I A;exact Zoi 9 kz f B YA uk uv j D J C F I A
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 K M hw hf hp cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨n,j,V,P,U,Q,W,f,m,R,S,s,N,o⟩:=h.basics
+  have B:=h.q.he.1
+  have C:=h.pay.pos
+  have F:=h.q.hi
+  have J:=h.q.hL
+  have O:=h.cz
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,her,lf⟩:=h.outside K hw hf
+  simp only[Mode53.far,Mode53.spec] at cost
+  obtain ⟨D,A⟩|⟨D,A,I⟩|⟨D,A,I⟩|⟨D,A⟩:=ucN cost hp
+  obtain E|E:=hf;exact Zoj 21 h.pay.floor C Q J P W h.q.hK A O M B E F N K;exact ZsT 14 D h.so E Q M J C A F h.b0 O h.pay.pole.1 R S B N K;obtain E|E:=hf;exact ZsU 17 D h.so C J I h.b0 P U M E F O B N K;exact ZsT 15 A h.so E Q M J C I F h.b0 O h.pay.pole.1 R S B N K;exact ZsU 14 D h.so C A I h.b0 P O M B V gr F N K;obtain E|E:=ubS h.q.hp (by decide) (768);exact Zjl 2 J h.pay.floor Q A D O P M B V hw gr F N K;exact ZsU 18 D h.so C J A h.b0 P O U M E F B N K
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev U S hk hs hv hL hX cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨l,s,x,f,n,m,d,j,g,V,W,ay,o,rb⟩:=h.basics
+  have A:=h.pay.pos
+  have B:=h.q.he.1
+  have C:=h.pay.pole.1
+  have D:=h.q.hi
+  have I:=h.q.hc
+  have N:=h.cz
+  have O:=h.so
+  have P:=h.b0
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v<=r:=by have:=h.q.hv;have:=h.q.hr;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+  obtain J|J:=h.step U
+  specialize eqn J;simp only[Mode53.spec,ubL,ubM] at eqn;obtain ⟨F,K⟩|⟨F,K,R,Q⟩|⟨F,K,R,Q⟩|⟨F,K,R⟩:=eqn;obtain E|E:=nu;exact ZsV 18 E hk O m S A hL K F D P N C V W U B I;exact Zoj 22 O hk A hL K P f E n S D N F B U I;obtain E|E:=nu;exact ZsV 19 E hk O m S A K Q F D P N C V W U B I;exact Zoj 23 O hk A K Q P f E n S D N F B U I;obtain E|E:=nu;exact ZsV 20 E hk O m S A K Q F D P N C V W U B I;exact Zoj 24 O hk A K Q P f E n S D N F B U I;obtain E|E:=nu
+  exact ZsV 21 lmu E hs A R j h.q.hr V W h.q.hK N C S B J D I;exact ZsU 16 O hk rv j f A F R P C D N J B I
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;obtain F|F:=nu;exact ZsV 17 A lmu y O F hs m V W P j D N C s B o J;exact Zoj 25 O hk A lmu y P F f j rv S D N B o J
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,n,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=high.eq
+  have B:=h.q.hc
+  have C:=h.q.hv.1
+  have D:=h.q.he.1
+  have J:=h.cz
+  have M:=h.pay.pos
+  have N:=h.q.hL
+  have P:=h.q.hi
+  have R:=high.w2
+  have S:=h.pay.pole.1
+  have m:=h.b0
+  have o:=h.so
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have hg:=high.hi
+  have j:=high.src
+  have hw:r+1<=w:=high.hw
+  obtain ⟨s,la,lb⟩:=h.peak high
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  obtain I|⟨I,g⟩|⟨I,g⟩|⟨I,g⟩:=h.bucket hg
+  specialize one I;simp only[Main,Mode53.spec,ubL,ubM] at one;obtain ⟨E,F,O,YD⟩|⟨E,F,O⟩|⟨E,F,O⟩|⟨E,F⟩|⟨E,F,O,YD⟩|⟨E,F,O⟩|⟨E,F,O,_⟩|⟨E,F⟩:=one;exact Zaa 11 C h.q.ha E A o h.q.hv.2 hw m hg;exact Zaa 18 C h.q.ha E A o h.q.hv.2 hw m hg;exact ZsT 9 A j o E hw M F O S J av m yn ya hg C B;exact ZsT 4 E o A av j N M F P m J S yn ya hg D B;obtain Q|Q:=ubS h.q.hp (by decide) (409);exact ZsT 5 E o j A Q M F YD J S av m yn ya C hg B;exact Zoj 16 E o n av A M F YD m J I j Q D P B;obtain Q|Q:=ubS h.q.hp (by decide) (358)
+  obtain K|K:=step53 i (0);exact ZsT 7 E la A Q N M O J S av yn ya C m K hg B;exact ZsT 6 E la A N M O n av yn ya J m hg j C K B;obtain K|⟨K,U⟩:=h.cash67;obtain V|V:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);exact ZsT 12 N M O E J A V ay n K j I Q D P B;exact ZsT 13 N M O o m J A V ya I n K Q j P D B;obtain V|⟨V,YC,YB,YA,YH⟩:=h.uCases;exact ZsU 15 E o M N O m K J I Q V j D P B;exact Zoj 17 E o A N M O P m J K hg YB uv C D B
+  obtain ⟨Q,f⟩|⟨Q,f,l,x⟩|⟨Q,f,l,x⟩|⟨Q,f,l,x,YI⟩|⟨Q,f,l,x,YI⟩:=h.ubv high;obtain K|K:=ubS h.q.hp (by decide) (341);exact ZsT 11 s f h.pay.floor E R j K F O av yn ya J I C B;obtain V|⟨V,YC,YB,YA,YH⟩:=h.uCases;exact Zoj 27 f h.pay.floor F O J E A s K V j D P I B;exact Zoj 26 f h.pay.floor F O E uv A s j C J YB D I B;obtain K|K:=ubS h.q.hp (by decide) (341);obtain V|V:=step53 i (0);exact ZsT 10 A x E l K F O J n Q C hg yn ya V B;exact Zjl 4 f x A E R F O J n Q j I V C B
+  obtain ⟨V,YC⟩|V|⟨V,YC,YB,YA⟩|⟨V,YC,YB,YA⟩:=h.ueM high;exact yk 8 Q V;exact Zjl 8 x F O J E n Q A V j K D P I B;obtain YG|YG:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);exact Zac 13 ay YG YC;obtain YF|YF:=step53 p (3389);exact Zjl 3 f YA E A K j F O C YF J n Q I B;exact ZsT 8 A E f K j F O YF J n Q YG ya I P B;exact Zoj 18 A l YA E f K j F O J n Q P I B;obtain K|⟨K,U,d,W,YE,YJ⟩:=h.vCases;exact ZsT 16 x F O E A s yn ya J n Q f P I K B;exact Zag 9 h.q.he.2 l R P U K
+  exact Zjl 5 f x E A s F O J n Q j C I D B;exact Zjl 5 f x E A s F O J n Q j C I D B;obtain ⟨Q,f⟩|Q:=se I E;simp only at f;obtain ⟨K,U⟩|⟨K,U,d,W⟩|⟨K,U,d,W⟩|⟨K,U,d,W,YE⟩|⟨K,U,d,W,YE⟩:=h.ubv high;exact Zjl 12 R U h.pay.floor av E A s N F J j C D I B;exact Zoj 19 s W A E R N F j J n K D C I B;exact Zjl 0 j high.w5 W s E R U N F J n K P I B;exact Zjl 6 U W E A s N F J n K j C I D B;exact Zjl 6 U W E A s N F J n K j C I D B;obtain ⟨K,U⟩|⟨K,U,d,W⟩|⟨K,U,d,W⟩|⟨K,U,d,W,YE⟩|⟨K,U,d,W,YE⟩:=h.ubv high
+  exact Zjl 13 R U h.pay.floor av Q A s N F J j C D I B;exact Zoj 20 s W A Q R N F j J n K D C I B;exact Zjl 1 j high.w5 W s Q R U N F J n K P I B;exact Zjl 7 U W Q A s N F J n K j C I D B;exact Zjl 7 U W Q A s N F J n K j C I D B
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact Zjl 9 R o A s av M N y m J S P un D g I
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact Zjl 10 R o A s av M N y m J S P un D cm I
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact Zjl 11 R o A s av M N y I m J S P un D g
+end ube.ubf
+end
+namespace uga.Frame
+open FQ RationalRows ube.ubf
+theorem FsO (z:wb9) (pay:_A6 .a 1024 z):jBa z:=by
+ have h:=pay ⟨25529238,25529238,-32126984,7459716,18511766,-25971342,1784587,0,4000000010,66910786,646011,4431917,-17443415,5734731,822004,0,943701⟩ (_d3 qrR)
+ dsimp only [jBa,holds,coords,jIW,qval,coord]
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)/1*h
+end uga.Frame
+section
+namespace ube.ubf
+theorem qqQ:Rules53 .a 1024 ⟨57448320,52352588,-49621012,19128032,21867681,-40995573,-5093808,0,17690269,55904250,0,0,-18206495,5595546,1096511,0,921371⟩:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,f,um,x,uv,av,g,ur,l,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=h.q.hc
+  have D:=h.q.hi
+  have E:=h.bi
+  have F:=h.cz
+  have G:=h.q.he.2
+  have I:=h.q.hL
+  have J:=h.q.hr
+  have O:=h.q.hv.1
+  have d:=h.so
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨j,P,N,kz,m,az,ar⟩:=h.noG hz
+  simp only[Mode53.zero,Zero,Mode53.spec] at cost
+  obtain ⟨B,C,S,K⟩|⟨B,C,S,K,YA⟩|⟨B,C⟩|⟨B,C,S⟩|⟨B,C⟩|⟨B,C,S⟩|⟨B,C,S⟩|⟨B,C⟩:=cost
+  obtain ⟨M,R⟩|⟨M,R⟩|⟨M,R,U,s⟩|⟨M,R,U,s⟩|⟨M,R,U,s⟩|⟨M,R,U,s⟩|⟨M,R,U,s⟩:=h.ucJ;obtain Q|Q:=ubS h.modT (by decide) (0);exact ZaE 12 K C E F N P uv A G g D Q M;exact ZcL 4 d B N P l f K C E F D A;obtain Q|Q:=step53 i (0);obtain W|W:=ubS h.q.hp (by decide) (0);exact ZaE 11 J B N P re K C F x M A E h.b0;exact ZaE 10 P B d j W C K F x M A E h.b0;obtain W|W:=step53 k (-1);exact ZcL 3 B d K C F g W j O A J Q;exact ZaE 13 K C E F x B M j h.q.hv.2 J A W Q;exact Zis 18 B R U N K j C E F x M G A D
+  exact Zis 18 B R U N K j C E F x M G A D;exact Zis 18 B R U N K j C E F x M G A D;exact Zis 18 B R U N K j C E F x M G A D;exact Zis 18 B R U N K j C E F x M G A D;exact ZcL 8 m B N P YA C E K f A D O;obtain M|⟨M,R⟩|M:=h.noGPay;exact Zae 11 h.q.he.1 B M az d hz.hw h.b0 h.q.hv.2 O;exact ZcL 10 J B N P l f C I E F D A;obtain ⟨Q,V⟩|⟨Q,V⟩|⟨Q,V,o,n⟩|⟨Q,V,o,n⟩|⟨Q,V,o,n⟩|⟨Q,V,o,n⟩|⟨Q,V,o,n⟩:=h.ucJ;exact ZcL 10 J B N P l f C I E F D A;exact ZaE 9 B V C I h.limit P j G E F f A D;exact ZcL 11 J B N P C I E F f A D O
+  exact ZcL 11 J B N P C I E F f A D O;exact ZcL 11 J B N P C I E F f A D O;exact ZcL 11 J B N P C I E F f A D O;exact ZcL 11 J B N P C I E F f A D O;exact ZcL 9 J B N P l f S I E C D A;exact ZcL 12 J B N P l f C I E F D A;exact ZcL 6 d B g m I j G S E F A D;exact ZcL 5 d B g m I j G S E C A D;exact ZcL 7 d B g m I j G C E F A D
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 F K hw hf hp cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨f,O,N,U,J,Q,P,V,W,R,S,m,I,j⟩:=h.basics
+  have D:=h.q.hi
+  have M:=h.q.hL
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,her,lf⟩:=h.outside F hw hf
+  simp only[Mode53.far,Mode53.spec] at cost
+  obtain ⟨B,A⟩|⟨B,A,C⟩|⟨B,A,C⟩|⟨B,A⟩:=ucN cost hp
+  obtain E|E:=hf;exact Zkf 2 h.bi h.so A M K J P h.q.hK h.cz E D I F;exact ZrQ 14 B h.so E M A h.cz h.b0 h.q.he.1 D Q h.q.hv.1 I O F;exact Zkf 0 B h.so M C K J h.b0 h.cz N I gr F D;exact Zif 25 B ef h.b0 C A h.cz K J N I gr F D;exact Zkf 1 I gr A M B J hw her K h.q.hv.2 h.bi h.cz D
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev Q R hk hs hv hL hX cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨g,s,x,o,W,S,j,f,d,U,V,ay,m,l⟩:=h.basics
+  have A:=h.q.he.1
+  have B:=h.q.hi
+  have E:=h.q.hc
+  have J:=h.so
+  have K:=h.cz
+  have P:=h.b0
+  have n:=h.q.hv.1
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v<=r:=by have:=h.q.hv;have:=h.q.hr;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+  obtain F|F:=h.step Q
+  specialize eqn F;simp only[Mode53.spec,ubL,ubM] at eqn;obtain ⟨D,I⟩|⟨D,I,O,N⟩|⟨D,I,O,N⟩|⟨D,I,O⟩:=eqn;obtain C|C:=nu;exact ZpL 14 C hk J hL I K S D n P U V Q E A B;exact ZrQ 3 hk J W R hL I P C B K E A D Q;obtain C|C:=nu;exact ZpL 15 C hk J I N K S D n P U V Q E A B;exact ZrQ 4 hk J W R I N P C B K E A D Q;obtain C|C:=nu;exact ZpL 16 C hk J I N K S D n P U V Q E A B;exact ZrQ 5 hk J W R I N P C B K E A D Q;obtain C|C:=nu;exact Zeh 12 hk lmu C J O S f P R A K F E h.q.hr B
+  exact Zif 27 hk J j f rv D O h.bi K E A F B
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;obtain D|D:=nu;exact ZpL 17 j lmu y S J hs D h.q.hr P K U V A B m F;exact ZrQ 7 J hk y lmu j f D K rv R A m F B
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,g,uv,o,uk,ur,ue,yn,l,ay,cm,rb⟩:=h.basics
+  have A:=high.eq
+  have C:=h.q.hc
+  have D:=h.q.he.1
+  have E:=h.q.hi
+  have J:=h.q.hv.1
+  have M:=h.cz
+  have O:=h.q.hL
+  have Q:=high.w2
+  have R:=h.b0
+  have V:=h.so
+  have W:=h.bi
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have n:=high.hi
+  have m:=high.src
+  have hw:r+1<=w:=high.hw
+  obtain ⟨d,la,lb⟩:=h.peak high
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  obtain I|⟨I,j⟩|⟨I,j⟩|⟨I,j⟩:=h.bucket n
+  specialize one I;simp only[Main,Mode53.spec,ubL,ubM] at one;obtain ⟨B,F,K,s⟩|⟨B,F,K⟩|⟨B,F,K⟩|⟨B,F⟩|⟨B,F,K,s⟩|⟨B,F,K⟩|⟨B,F,K,_⟩|⟨B,F⟩:=one;exact Zaa 11 J h.q.ha B A V h.q.hv.2 hw R n;exact Zaa 18 J h.q.ha B A V h.q.hv.2 hw R n;exact ZrQ 12 la o m V B A hw K F M C n R J;obtain N|N:=ubS h.q.hp (by decide) (460);exact ZrQ 11 la V B A N F O M C R o J un n;exact ZrQ 1 B o A V O F R m M I C N D E;obtain N|N:=ubS h.q.hp (by decide) (410);exact ZrQ 6 V B la A o F s M E J n C D R
+  exact Zif 26 B V F s R M C um m I N D E;obtain N|⟨N,S,f,x,YA⟩:=h.uCases;obtain U|U:=ubS h.q.hp (by decide) (358);obtain P|P:=step53 i (0);exact Zeh 11 B la A U K O M yn l N C J P R n;exact Zeh 10 B la A O K yn l M n C R N m J P;obtain P|P:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);exact Zeh 15 K O W M B N C A m U D P ay I E;exact Zeh 9 B V A O K J M R n C D E P l N;exact ZrQ 2 B V A O K M R n C D E uv J f;obtain ⟨N,S⟩|⟨N,S,f,x⟩|⟨N,S,f,x⟩|⟨N,S,f,x,YA⟩|⟨N,S,f,x,YA⟩:=h.ubv high
+  obtain U|U:=ubS h.q.hp (by decide) (341);exact ZrQ 15 Q B A o d U K F W M I E C un;obtain P|⟨P,YE,YB,YD,YC⟩:=h.uCases;exact Zkf 3 Q B high.w5 U m F K W M C P I E;exact ZrQ 13 F K W B M A d YB C E D I uv P;obtain U|U:=ubS h.q.hp (by decide) (341);obtain P|P:=step53 i (0);exact ZpL 13 A B f U K F W M g N C J n P yn l;exact ZpL 12 A B S F K W h.q.he.2 M g N C yn l I h.q.hv.2 P;exact Zeh 14 S f B A U m K F W M g N C I E;exact Zeh 13 A B Q d o S K F W M g N C I E;exact Zeh 16 S B A d m D F K W M g N C E I
+  exact Zeh 16 S B A d m D F K W M g N C E I;obtain ⟨N,S⟩|N:=se I B;simp only at S;exact ZrQ 16 Q o B A d O m D F W M C E I;exact ZrQ 17 Q o N A d O m D F W M C E I
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact ZrQ 8 V o la A Q O y R M D E J j I
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact ZrQ 9 V o la A Q O y R M D E J cm I
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact ZrQ 10 V o la Q A d O y I M E R j D
+end ube.ubf
+end
+namespace uga.Frame
+open FQ RationalRows ube.ubf
+theorem qBU (z:wb9) (pay:_A6 .a 1024 z):qNQ z:=by
+ have h:=pay ⟨57448320,52352588,-49621012,19128032,21867681,-40995573,-5093808,0,17690269,55904250,0,0,-18206495,5595546,1096511,0,921371⟩ (_d3 qqQ)
+ dsimp only [qNQ,holds,coords,qJQ,qval,coord]
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)/1*h
+end uga.Frame
+section
+namespace ube.ubf
+theorem zRD:MixRules62 .aux 256 ⟨189092978,159375500,-249999980,63042572,61957543,-124999975,-16276833,0,39310472,170680652,0,29188483,-55415088,13863034,3480432,0,759544⟩ 2310504:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT yW h lev hb0 hz cost mix
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,U,um,n,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=h.q.hi
+  have B:=h.q.hc
+  have E:=h.q.hL
+  have F:=h.bi
+  have G:=h.cz
+  have I:=h.q.he.1
+  have J:=h.pay.pole.1
+  have N:=h.q.he.2
+  have j:=h.q.hr
+  have YA:=h.so
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨d,V,P,kz,l,az,ar⟩:=h.noG hz
+  simp only[Zero,ubq,auxSpec] at mix
+  change Zero45 _ _ _ _ _ at cost
+  obtain ⟨C,D,YD,Q⟩|⟨C,D⟩|⟨C,D⟩|⟨C,D⟩|⟨C,D⟩:=cost
+  obtain ⟨x,M,f,m⟩|⟨x,M,f,m,YC⟩:=uqn (mix) C (by decide);obtain K|⟨K,W,o,g,YF,YE⟩:=h.vCases;obtain ⟨R,O⟩|⟨R,O⟩|⟨R,O,S,s⟩|⟨R,O,S,s⟩|⟨R,O,S,s⟩|⟨R,O,S,s⟩|⟨R,O,S,s⟩:=h.ucJ;exact Zgh 25 h.q.hs U ue C P Q D m G F R B A K;obtain YB|YB:=ubS h.q.hp (by decide) (0);exact Zgh 12 YA C P re Q D m G n U F B A K;exact Zgh 11 C YA Q m F D G n U B YB N A K;exact ZcX 13 C O S P Q D m G n U F B N A K;exact ZcX 13 C O S P Q D m G n U F B N A K;exact ZcX 13 C O S P Q D m G n U F B N A K
+  exact ZcX 13 C O S P Q D m G n U F B N A K;exact ZcX 13 C O S P Q D m G n U F B N A K;exact Zgh 21 Q D m G C F J B V U d kz K A;exact Zgh 14 ue V kz P C Q D YC m F J B U A;obtain ⟨x,M⟩|⟨x,M,f⟩:=uhz (mix) C (by decide);obtain K|⟨K,W⟩|K:=h.noGPay;exact Zae 9 I C K az YA hz.hw h.b0 h.q.hv.2 h.q.hv.1;exact Zgh 17 I j C P V D E M G F K B U A;obtain ⟨R,O⟩|⟨R,O⟩|⟨R,O,S,s⟩|⟨R,O,S,s⟩|⟨R,O,S,s⟩|⟨R,O,S,s⟩|⟨R,O,S,s⟩:=h.ucJ;exact Zgh 17 I j C P V D E M G F R B U A;exact ZcX 14 C O D E M G F n B h.limit V d uv A U
+  exact Zgh 18 I j C P V D E M G F n B A U;exact Zgh 18 I j C P V D E M G F n B A U;exact Zgh 18 I j C P V D E M G F n B A U;exact Zgh 15 I ue C P V D E M G F n B A U;exact Zgh 18 I j C P V D E M G F n B A U;exact Zgh 16 I j C P V D E f M F J B U A
+  obtain ⟨x,M⟩:=ugc (mix) C (by decide);exact Zgh 19 I j C P V D E M G F J B U A
+  obtain ⟨x,M⟩:=ugT (mix) C (by decide);exact Zgh 20 I j C P V D E M G F J B U A;obtain ⟨x,M,f⟩|⟨x,M,f⟩|⟨x,M⟩:=uqo (mix) C (by decide);obtain ⟨K,W⟩|⟨K,W⟩|⟨K,W,o,g⟩|⟨K,W,o,g⟩|⟨K,W,o,g⟩|⟨K,W,o,g⟩|⟨K,W,o,g⟩:=h.ucJ;exact Zgh 13 uv D C uk l kz d f E G B F K A;exact Zgh 24 D E f G n U C F B l kz d N A;exact ZcX 15 C D o W YA f E F G d uv B n U A;exact ZcX 15 C D o W YA f E F G d uv B n U A;exact ZcX 15 C D o W YA f E F G d uv B n U A;exact ZcX 15 C D o W YA f E F G d uv B n U A
+  exact ZcX 15 C D o W YA f E F G d uv B n U A;exact Zgh 23 D E f n J C M F B l kz d N A;exact Zgh 22 D E M n J G x F B l kz d N A
+ ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 R P hw hf hp cost mix
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨g,W,x,V,j,f,o,s,d,m,n,ay,Q,l⟩:=h.basics
+  have A:=h.pay.pole.1
+  have D:=h.q.hv.2
+  have E:=h.q.hL
+  have J:=h.q.hi
+  have N:=h.cz
+  have S:=h.so
+  have U:=h.bi
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,her,lf⟩:=h.outside R hw hf
+  obtain ⟨cost,more⟩:=cost
+  simp only[ubq,auxSpec] at mix
+  obtain ⟨B,C⟩|⟨B,C⟩|⟨B,C,O⟩|⟨B,C,O⟩|⟨B,C⟩:=cost
+  obtain ⟨K,F⟩|⟨K,F,M⟩:=ulh (ucN mix hp) B (by decide);obtain I|I:=hf;exact ZmJ 6 C E F S N o W A Q P I R D U h.b0;exact Zok 6 B C S I E f P h.q.he.1 F h.b0 N A Q J W R;obtain I|I:=hf;exact ZmJ 7 K C S M E V A N Q P I D U h.b0 R;exact Zok 7 B C S I E f P h.q.he.1 M h.b0 N A Q J W R
+  obtain ⟨K,F,M⟩:=uet (ucN mix hp) B (by decide);obtain I|I:=hf;exact ZmJ 1 B S C M E U V A N Q P I D J R;exact ZsW 17 B S I C E P f m n M h.b0 N A Q J W R;obtain ⟨K,F,M⟩|⟨K,F⟩:=umh (ucN mix hp) B (by decide);exact ZmJ 11 B O S M U F V A N Q gr her P D J;exact ZmJ 14 O E F V A N Q gr U K hw her P D J
+  obtain ⟨K,F⟩:=uqh (ucN mix hp) B (by decide);exact ZmJ 10 O E F N Q gr B U A hw her j P D J
+  obtain ⟨K,F⟩:=uqi (ucN mix hp) B (by decide);exact ZmJ 8 C E F N Q gr B U A hw her j P D J
+ ·intro k r e w a H G c b v i p T u z L xT yT yW h lev V K hk hs hv hL hX cost mix
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,P,l,S,j,f,g,d,ue,n,o,ay,m,rb⟩:=h.basics
+  have A:=h.pay.pole.1
+  have B:=h.q.hi
+  have C:=h.q.hc
+  have F:=h.cz
+  have I:=h.so
+  have O:=h.b0
+  have U:=h.bi
+  have x:=h.q.hv.2
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v<=r:=by have:=h.q.hv;have:=h.q.hr;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+  obtain ⟨R,nu2,lmu2,xmu2,nuq2,rest2,eqn2⟩:=mix
+  obtain ⟨U67,nu,lmu,xmu,nuq,um67,ur67⟩:=uq7 nu lmu xmu nuq nu2 lmu2 xmu2 nuq2
+  obtain D|D:=h.step V
+  specialize eqn D;simp only[Mode53.spec,ubL,ubM] at eqn;specialize eqn2 D;simp only[ubq,auxSpec] at eqn2;obtain ⟨⟨wx0,wx1⟩,⟨wx2,wx3⟩⟩|⟨⟨wx0,wx1,wx2,wx3⟩,⟨wx4,wx5,wx6,wx7⟩⟩|⟨⟨wx0,wx1,wx2,wx3⟩,⟨wx4,wx5,wx6,wx7⟩⟩|⟨⟨wx0,wx1,wx2⟩,⟨wx3,wx4,wx5⟩⟩:=u1e eqn eqn2 um67 ur67 (by decide);obtain E|E:=nu;exact Zpl 14 E hk I wx1 K f n o hL wx3 O F wx0 A V C B P;obtain J|J:=ubS h.q.hp (by decide) (191);exact Zol 25 hk I wx1 wx3 U hL S A F C K E wx0 J h.q.he.2 V;obtain N|N:=step53 k (129)
+  exact ZmJ 5 hk I J K wx1 O wx3 hL S P F N C D B;exact ZmJ 9 wx1 hL wx3 F hk U A C j D J K x N B;obtain E|E:=nu;exact Zpl 15 E hk I wx3 K f n o wx1 wx7 O F wx0 A V C B P;exact Zol 26 hk I wx3 wx7 U wx1 F C A E wx0 K B j P V;obtain E|E:=nu;exact Zpl 16 E hk I wx3 K f n o wx1 wx7 O F wx0 A V C B P;obtain J|J:=ubS h.q.hp (by decide) (63);exact Zol 27 hk I wx3 wx7 U wx1 S A F C K E wx0 J h.q.he.2 V;obtain N|N:=step53 k (42);exact ZmJ 3 hk I K J wx3 wx1 wx7 F S P C D O N h.q.hv.1
+  obtain W|W:=step53 k (44);exact ZmJ 4 hk I J K wx3 O wx7 wx1 S P F W C D B;exact ZmJ 13 wx3 wx1 wx7 F hk U A C j D J K x W B;obtain E|E:=nu;exact ZsW 22 hk lmu E I O wx2 f d wx5 K rv h.q.hr F C A D B;exact ZmJ 15 g hk I rv wx2 U wx0 wx5 S A F C h.q.he.1 D B
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y
+  have y2:=rest2 (by omega);simp only[ubq,auxSpec] at y2
+  have y71:-768+3*U67<=yT:=Zaf 7 y um67
+  have w71:-1024+2*U67<=yW:=Zaf 5 y2 ur67;obtain Q|Q:=nu;exact ZsW 24 y71 w71 lmu Q I hs f K rv h.q.hr O F A m P D B;obtain E|⟨E,s⟩:=uca nuq;exact Zol 23 hk I y71 w71 U lmu F A m Q E D j K x B;obtain J|J:=step53 k (0);exact Zol 22 hk y71 w71 Q I rv O E F S P J m D h.q.he.1 B;exact Zol 24 hk I K rv y71 w71 E U S A s F m D J B
+ ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 high cost restY mainY _
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,o,um,d,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=high.eq
+  have B:=h.pay.pole.1
+  have D:=h.q.hi
+  have E:=h.q.hc
+  have I:=h.q.hL
+  have J:=h.cz
+  have Q:=h.bi
+  have S:=h.q.he.1
+  have U:=high.w2
+  have W:=h.so
+  have m:=h.b0
+  have l:=h.q.hv.1
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have hg:=high.hi
+  have n:=high.src
+  have hw:r+1<=w:=high.hw
+  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  obtain F|⟨F,s⟩|⟨F,s⟩|⟨F,s⟩:=h.bucket hg
+  specialize one F;simp only[Main,Mode53.spec,ubL,ubM] at one
+  have extra:=mainY F;simp only[Main,ubq,auxSpec] at extra;obtain ⟨C,K,M,YD⟩|⟨C,K,M⟩|⟨C,K,M⟩|⟨C,K⟩|⟨C,K,M,YD⟩|⟨C,K,M⟩|⟨C,K,M,_⟩|⟨C,K⟩:=one
+  obtain ⟨g,f,P,YF⟩:=wcn (extra) C (by decide);exact Zaa 9 l h.q.ha C A W h.q.hv.2 hw m hg
+  obtain ⟨g,f,P⟩:=wco (extra) C (by decide);exact Zaa 16 l h.q.ha C A W h.q.hv.2 hw m hg
+  obtain ⟨g,f,P⟩:=uqj (extra) C (by decide);exact ZsW 23 A n W C hw M P K J av E B m yn ya hg l
+  obtain ⟨g,f⟩:=uqk (extra) C (by decide);exact ZsW 18 C W A K I n av yn ya f m J B hg E D o
+  obtain ⟨g,f,P,YF⟩:=uql (extra) C (by decide);exact ZsW 19 C W A YD n av yn ya K YF m J B hg E D o
+  obtain ⟨g,f,P⟩:=uqm (extra) C (by decide);obtain O|O:=ubS h.q.hp (by decide) (89);exact ZsW 25 W la C A O M I P J B av yn ya E m o hg;obtain ⟨R,N⟩|R|⟨R,N,j,x⟩|⟨R,N,j,x⟩:=h.ueM high;exact Zol 19 C W A av uv O n Q M P I J R E F D;obtain V|⟨V,YR,YQ,YP,YO,YH⟩:=h.vCases;exact Zok 5 M I P d B J C Q E A R O S D F V;exact Zol 21 V C A n O M I P J Q B E YH R F D;obtain V|V:=ubS h.q.hp (by decide) (90);obtain YA|⟨YA,YG,YN,YM,YL,YK⟩:=h.vCases;exact Zol 20 C W V A M P I d o m J E D YA hg N;exact yk 5 N YG
+  obtain YA|YA:=ubS (show (a-a%2)%2=0 by omega) (by decide) (2);exact ZmJ 2 C W M P I Q J E d V n uv o F D;exact ZsW 20 C W A M I P m J d hg E n uv o YA ya D;exact Zok 3 A j C W M I P J d o E D l m h.q.he.2 hg
+  obtain ⟨g,f,P,_⟩:=uiO (extra) C (by decide);obtain O|⟨O,YC,YU,YT,YS,YI⟩:=h.vCases;obtain ⟨R,N⟩|⟨R,N,j,x⟩|⟨R,N,j,x⟩|⟨R,N,j,x,YE⟩|⟨R,N,j,x,YE⟩:=h.ubv high;exact Zok 14 U av C A lm M P K J E Q R S D F O;obtain V|V:=ubS h.q.hp (by decide) (85);exact ZsW 27 j C Q A lm V M P K F J d o E yn ya O;exact Zok 0 A C N M K P J d o Q E V S D F O;exact ZsW 26 M K P J d o Q C A lm yn ya N E D F O;obtain V|V:=ubS h.q.hp (by decide) (85);exact Zak 24 l A N lm V n h.q.hv.2 hg;exact Zok 4 M P K J d o C E Q A lm D V S F O
+  exact Zok 11 N C A lm M P K J d o Q n E F S O;exact Zok 1 A C U M P K J YC E Q B n F O YI D
+  obtain ⟨g,f⟩:=ued (extra) C (by decide);obtain ⟨O,YC⟩|O:=se F C;simp only at YC;exact Zok 9 high.w5 lm A C U n YC f I d B J E Q F D;obtain ⟨R,N⟩|⟨R,N,j,x⟩|⟨R,N,j,x⟩|⟨R,N,j,x,YE⟩|⟨R,N,j,x,YE⟩:=h.ubv high;exact Zok 15 U O A lm av uv n K f I J E Q R F D;exact Zok 2 A O N U K f I n S J d o E Q F D;exact ZmJ 12 high.w5 N O U n K f I J d o E Q F D;exact Zok 12 N j O A lm n K f I J d o E Q F D;exact Zok 12 N j O A lm n K f I J d o E Q F D
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y
+  have y2:=restY (by omega);simp only[ubq,auxSpec] at y2;obtain YB|⟨YB,YJ⟩|YB:=hb2 F;exact Zok 8 YB W A y I av n S y2 m J B s D o F;exact ZsW 21 YB W A y n av yn ya y2 YJ m J B s D o F;exact Zok 10 high.w5 lm A YB U n y y2 I d B J Q s F D
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y
+  have y2:=restY (by omega);simp only[ubq,auxSpec] at y2;exact Zok 13 U W A y m I y2 av n S J B o cm F D
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y
+  have y2:=restY (by omega);simp only[ubq,auxSpec] at y2;exact Zqf 0 U W A y m I n av o y2 F J yn ya B s D
+end ube.ubf
+end
+namespace uga.Frame
+open FQ RationalRows ube.ubf
+theorem zj0 (z:wb9) (pay:_AV .aux 256 z):zvI z:=by
+ have h:=pay ⟨189092978,159375500,-249999980,63042572,61957543,-124999975,-16276833,0,39310472,170680652,0,29188483,-55415088,13863034,3480432,0,759544⟩ (2310504) (_d3 zRD)
+ dsimp only [zvI,holds,coords,zyo,qval,coord]
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)/1*h
+end uga.Frame
+section
+namespace ube.ubf
+theorem qtm:JRulesB72 .z .psi 256 ⟨4000000500,4000000500,-3999999980,3128389625,4000000070,-3999999975,-318103313,0,2791462475,4000000010,0,1840948348,-3836561264,0,574197660,50932651,26508608⟩ 0 0:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT yW yJ h lev hb0 hz cost mix jet _ _ _
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,o,uv,av,x,f,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=le_max_right (T-2) 0
+  have B:=h.pay.pole.1
+  have C:=h.q.hv.1
+  have F:=h.q.hc
+  have G:=h.q.he.1
+  have I:=h.q.hL
+  have J:=h.q.hr
+  have K:=h.q.hX
+  have j:=h.so
+  have m:=h.b0
+  have n:=h.q.hi
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨d,N,Q,kz,U,az,ar⟩:=h.noG hz
+  simp only[Zero,ubq,psiSpec] at mix
+  change Zero45 _ _ _ _ _ at cost
+  obtain ⟨D,E,S,R⟩|⟨D,E⟩|⟨D,E⟩|⟨D,E⟩|⟨D,E⟩:=cost
+  obtain ⟨P,O,W,l⟩|⟨P,O,W,l,YB⟩:=uqn (mix) D (by decide);obtain M|M:=ubS h.q.hp (by decide) (2);obtain V|⟨V,YA⟩:=h.neg hz;obtain s|s:=ubS h.q.hp (by decide) (0);exact ZdR 18 J Q N re h.q.hK R S E V C B F;exact ZdR 24 x D j o R S s G n C E m F;exact ZdR 23 f ue N U R S E B F C un V;exact ZdR 13 j um D o R S n C E M G m F;exact ZdR 14 U j D R S N J E m F B un C;obtain ⟨P,O⟩|⟨P,O,W⟩:=uhz (mix) D (by decide);obtain M|⟨M,g⟩|M:=h.noGPay;exact Zae 9 G D M az j hz.hw m h.q.hv.2 C
+  exact ZdR 22 E K I D Q f N G J M F C;obtain V|V:=step53 p (1285);exact ZdR 21 E K I D Q f N G J B F C;exact ZdR 21 E K I D Q f N G J B F C;obtain M|⟨M,g⟩|M:=h.noGPay;exact Zae 9 G D M az j hz.hw m h.q.hv.2 C;exact ZdR 22 E K I D Q f N G J M F C;exact ZdR 21 E K I D Q f N G J B F C
+  obtain ⟨P,O⟩:=ugc (mix) D (by decide);exact ZdR 20 E K I D Q f N G J B F C
+  obtain ⟨P,O⟩:=ugT (mix) D (by decide);exact ZdR 19 E K I D Q f N G J B F C;obtain ⟨P,O,W⟩|⟨P,O,W⟩|⟨P,O⟩:=uqo (mix) D (by decide);exact ZdR 15 m j d E O D U x o I n B F;exact ZdR 16 m j d E K D U x o I n B F;exact ZdR 17 m j d E K P U x o I n B F
+ ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 R Q hw hf hp cost mix jet
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨g,x,m,N,S,o,n,s,d,f,j,ay,O,l⟩:=h.basics
+  have A:=le_max_right (T-2) 0
+  have D:=h.q.hX
+  have E:=h.pay.pole.1
+  have I:=h.q.hi
+  have J:=h.q.hL
+  have V:=h.q.hv.1
+  have W:=h.q.he.1
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,her,lf⟩:=h.outside R hw hf
+  obtain ⟨cost,more⟩:=cost
+  simp only[ubq,psiSpec] at mix
+  obtain ⟨B,C⟩|⟨B,C⟩|⟨B,C,M⟩|⟨B,C,M⟩|⟨B,C⟩:=cost
+  obtain ⟨F,K⟩|⟨F,K,U⟩:=ulh (ucN mix hp) B (by decide);obtain P|P:=hf;exact Zpb 27 h.b0 h.so Q C D n N J h.q.hv.2 P I E O R;exact ZgW 15 o B N C h.so P D J h.b0 Q h.q.he.2 f j O V R;exact Zpb 26 S F W C h.so N D J I V h.b0 O gr R
+  obtain ⟨F,K,U⟩:=uet (ucN mix hp) B (by decide);exact Zpb 25 S B W h.so N C D J I V h.b0 O gr R;obtain ⟨F,K,U⟩|⟨F,K⟩:=umh (ucN mix hp) B (by decide);exact ZkV 4 m B M ef N D Q W h.b0 K I O gr R;exact ZkV 2 M D J O gr F hw her Q S N E I
+  obtain ⟨F,K⟩:=uqh (ucN mix hp) B (by decide);exact ZkV 1 M D J O gr B hw her Q S N E I
+  obtain ⟨F,K⟩:=uqi (ucN mix hp) B (by decide);exact ZkV 0 C D J O gr B hw her Q S N E I
+ ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev N K hk hs hv hL hX cost mix jet logs
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨W,m,S,I,f,Q,V,j,n,O,P,s,U,o⟩:=h.basics
+  have A:=le_max_right (T-2) 0
+  have B:=h.q.hv.1
+  have E:=h.q.he.2
+  have F:=h.q.hc
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v<=r:=by have:=h.q.hv;have:=h.q.hr;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+  obtain ⟨R,nu2,lmu2,xmu2,nuq2,rest2,eqn2⟩:=mix
+  obtain ⟨U67,nu,lmu,xmu,nuq,um67,ur67⟩:=uq7 nu lmu xmu nuq nu2 lmu2 xmu2 nuq2
+  obtain D|D:=h.step N
+  specialize eqn D;simp only[Mode53.spec,ubL,ubM] at eqn;specialize eqn2 D;simp only[ubq,psiSpec] at eqn2;obtain ⟨⟨wx0,wx1⟩,⟨wx2,wx3⟩⟩|⟨⟨wx0,wx1,wx2,wx3⟩,⟨wx4,wx5,wx6,wx7⟩⟩|⟨⟨wx0,wx1,wx2,wx3⟩,⟨wx4,wx5,wx6,wx7⟩⟩|⟨⟨wx0,wx1,wx2⟩,⟨wx3,wx4,wx5⟩⟩:=uz3 eqn eqn2 um67 ur67 (by decide)
+  have lh:=(logs rfl D).1 hL;obtain C|C:=nu;exact ZdM 13 Q C I hk hs wx1 hX wx0 lh N F K E O P B;exact ZmE 27 S I wx1 hX lh hk hs F C wx0 K E B N;obtain C|C:=nu;exact ZdM 14 Q C I hk hs wx3 wx2 wx0 wx1 N F K E O P B;exact Zom 0 S I wx3 wx2 wx1 hk hs F C wx0 K E B N;obtain C|C:=nu;exact ZdM 15 Q C I hk hs wx3 wx2 wx0 wx1 N F K E O P B;exact Zom 1 S I wx3 wx2 wx1 hk hs F C wx0 K E B N
+  have lz:=(logs rfl D).2 wx0;exact ZkV 3 V h.q.he.1 I wx2 wx1 hs h.q.hK h.q.hi lz F rv h.q.hr D
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y
+  have y2:=rest2 (by omega);simp only[ubq,psiSpec] at y2
+  have y71:-768+3*U67<=yT:=Zaf 7 y um67
+  have w71:-512+2*U67<=yW:=Zaf 9 y2 ur67;obtain J|J:=nu;obtain C|C:=ubS h.q.hp (by decide) (445);exact ZdM 11 Q I y71 xmu lmu J hk hs W K h.q.hv.2 O P U D B;exact ZdM 12 Q I U J hk hs h.q.hi y71 hX lmu O P hL B C h.q.he.1;exact ZmE 26 V I y71 xmu hs lmu J h.q.hK K W rv h.q.hr U D
+ ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 high cost restY mainY jr jm logs ex
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,o,uv,f,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=le_max_right (T-2) 0
+  have B:=high.eq
+  have D:=h.q.hv.1
+  have F:=h.pay.pole.1
+  have I:=h.q.hc
+  have M:=h.q.hX
+  have N:=h.q.hL
+  have O:=h.q.hi
+  have Q:=h.q.he.2
+  have R:=h.b0
+  have S:=high.w2
+  have l:=h.so
+  have YA:=h.q.hv.2
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have g:=high.hi
+  have V:=high.src
+  have hw:r+1<=w:=high.hw
+  obtain ⟨d,la,lb⟩:=h.peak high
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  obtain E|⟨E,n⟩|⟨E,n⟩|⟨E,n⟩:=h.bucket g
+  specialize one E;simp only[Main,Mode53.spec,ubL,ubM] at one
+  have extra:=mainY E;simp only[Main,ubq,psiSpec] at extra;obtain ⟨C,J,K,YB⟩|⟨C,J,K⟩|⟨C,J,K⟩|⟨C,J⟩|⟨C,J,K,YB⟩|⟨C,J,K⟩|⟨C,J,K,_⟩|⟨C,J⟩:=one
+  have lz:=(logs rfl E).1 J
+  obtain ⟨m,j,s,YJ⟩:=wcn (extra) C (by decide);exact Zaa 9 D h.q.ha C B l YA hw R g
+  obtain ⟨m,j,s⟩:=wco (extra) C (by decide);exact Zaa 16 D h.q.ha C B l YA hw R g
+  have lz:=(logs rfl E).1 J
+  obtain ⟨m,j,s⟩:=uqj (extra) C (by decide);exact ZgW 11 f C o la B K M yn ya lz g I V Q R D
+  obtain ⟨m,j⟩:=uqk (extra) C (by decide);exact ZgW 12 f C o la B J M N yn ya g I V Q R D
+  have lz:=(logs rfl E).1 J
+  obtain ⟨m,j,s,YJ⟩:=uql (extra) C (by decide);exact ZgW 13 f C o la B YB K yn ya lz g I V Q R D
+  obtain ⟨m,j,s⟩:=uqm (extra) C (by decide);obtain P|P:=ubS h.q.hp (by decide) (89);exact ZmE 18 C B la K J N f o F I V Q g R D;obtain ⟨W,YC⟩|W|⟨W,YC,YG,YH⟩|⟨W,YC,YG,YH⟩:=h.ueM high;exact ZmE 19 C l f B K J N V P h.q.he.1 R E W I D;obtain YF|YF:=step53 e (0);exact ZmE 23 f o K J N C I B W P V D E O;exact ZmE 24 K J N C F f I YA B O W E P YF;exact ZmE 20 C W o l V B P K J g N R YC I D;exact ZmE 21 B W o YG C l K J N O I R Q D g
+  have lz:=(logs rfl E).1 J
+  obtain ⟨m,j,s,_⟩:=uiO (extra) C (by decide);obtain ⟨P,U⟩|⟨P,U,YE,YD⟩|⟨P,U,YE,YD⟩|⟨P,U,YE,YD,YI⟩|⟨P,U,YE,YD,YI⟩:=h.ubv high;exact Zom 2 S C B d f V K M O lz un P I E;exact ZgW 10 d P C S B o K M h.q.he.1 yn ya lz I E D;exact Zom 3 S C B d U f O K M lz o I E un;exact Zom 7 P U o C B d K M V O lz I D E;exact Zom 7 P U o C B d K M V O lz I D E
+  obtain ⟨m,j⟩:=ued (extra) C (by decide);obtain ⟨P,U⟩|P:=se E C;simp only at U;exact Zom 4 S C B d f V U M O N F un I E;exact Zom 5 S P B d f V J M O N F un I E
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y
+  have y2:=restY (by omega);simp only[ubq,psiSpec] at y2;exact ZgW 14 f o y M N l B d V Q R yn ya n D E
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y
+  have y2:=restY (by omega);simp only[ubq,psiSpec] at y2;obtain x|⟨x,YL,YK⟩|x:=hb3 E;exact ZmE 25 x B la y M N f o F V Q cm R E D;exact ZmE 22 l x B d f V y YK R O cm E YL F un;exact Zom 6 S x B d f V y M O N cm E F un
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y
+  have y2:=restY (by omega);simp only[ubq,psiSpec] at y2;exact ZgW 16 S V l B y M E N f yn ya YA R F n D
+end ube.ubf
+end
+namespace uga.Frame
+open FQ RationalRows ube.ubf
+theorem qBI (z:wb9) (J:ℚ) (b:J<=0) (pay:∀ (d:Line53) (C E:ℤ),ule .z .psi 256 d C E->0<=d.total 256 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*J):jlg z:=by
+ have h:=pay ⟨4000000500,4000000500,-3999999980,3128389625,4000000070,-3999999975,-318103313,0,2791462475,4000000010,0,1840948348,-3836561264,0,574197660,50932651,26508608⟩ (0) (0) (_d3 qtm)
+ dsimp only [jlg,holds,coords,qMh,qval,coord]
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (4:ℚ)/2*h+(0:ℚ)/2*b
+end uga.Frame
+section
+namespace ube.ubf
+theorem qwB:uAos .skip 128 ⟨14761007,14761007,-12390501,3833814,5700791,-9534465,-2560185,0,3806716,30561933,119381,2011120,-3120853,834888,467162,0,0⟩ 0 417442:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT yW yJ h lev hb0 hz cost mix jet _
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,S,um,R,o,av,uk,ur,ue,yn,ya,ay,cm,s⟩:=h.basics
+  have B:=h.q.hv.1
+  have C:=h.q.hc
+  have D:=h.pay.pos
+  have E:=h.cz
+  have G:=h.q.hi
+  have I:=h.q.he.2
+  have V:=h.pay.pole.1
+  have W:=h.q.hL
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨f,U,M,kz,j,az,ar⟩:=h.noG hz
+  change Zero45 _ _ _ _ _ at cost
+  simp only[Zero,urn,urj] at jet
+  obtain ⟨A,F,YB,YA⟩|⟨A,F⟩|⟨A,F⟩|⟨A,F⟩|⟨A,F⟩:=cost
+  ·have O:0<=yJ+2*z:=by clear*-jet A h;have:=h.cz;omega
+   obtain P|⟨P,l,g,d,x,n⟩:=h.vCases
+   ·obtain ⟨K,J⟩|⟨K,J⟩|⟨K,J,N,Q⟩|⟨K,J,N,Q⟩|⟨K,J,N,Q⟩|⟨K,J,N,Q⟩|⟨K,J,N,Q⟩:=h.ucJ
+    ·exact Zlg 7 h.q.hs E S ue A M O D B F K C G
+    ·obtain m|m:=ubS h.q.hp (by decide) (0)
+     ·exact Zlg 2 h.b0 E h.so O A M re D B F R S C G
+     ·exact Zlg 4 E A O h.so D F R S C h.b0 P m I G
+    ·exact Zfo 21 E A O J N M D B F R S C I G
+    ·exact Zfo 21 E A O J N M D B F R S C I G
+    ·exact Zfo 21 E A O J N M D B F R S C I G
+    ·exact Zfo 23 E N O Q J A M F R S I C B G
+    ·exact Zfo 22 E A O Q J N M F R S I C G B
+   ·exact Zlg 5 E O D F V C A U S f kz G P
+  ·have O:-256<=yJ:=by clear*-jet A h;have:=h.cz;omega
+   exact Zhf 27 o s R U A M f h.q.he.1 W O E C B
+  ·have O:-256<=yJ:=by clear*-jet A h;have:=h.cz;omega
+   exact Zlg 0 o s R U A M f h.q.he.1 W O E C B
+  ·have O:-256<=yJ:=by clear*-jet A h;have:=h.cz;omega
+   exact Zlg 1 o s R U A M f h.q.he.1 W O E C B
+  ·have O:-256<=yJ:=by clear*-jet A h;have:=h.cz;omega
+   obtain P|⟨P,l,g,d,x,n⟩:=h.vCases
+   ·obtain K|K:=ubS h.q.hp (by decide) (15)
+    ·exact Zai 1 B A j f K
+    ·exact Zlg 6 A h.so D W R V O E C h.b0 P K I G
+   ·exact Zlg 3 D W O E V A C j n kz f G P
+ ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 I M hw hf hp cost mix jet
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨n,W,f,K,U,Q,j,V,m,R,S,s,N,o⟩:=h.basics
+  have A:=h.pay.pole.1
+  have C:=h.q.he.1
+  have E:=h.q.hi
+  have F:=h.q.hL
+  have P:=h.pay.pos
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,her,lf⟩:=h.outside I hw hf
+  obtain ⟨cost,more⟩:=cost
+  have J:-256<=yJ:=by norm_num[urn,urj] at jet;exact jet
+  obtain ⟨B,D⟩|⟨B,D⟩|⟨B,D,O⟩|⟨B,D,O⟩|⟨B,D⟩:=cost
+  exact Zmt 5 B h.so P F K A J h.cz h.b0 N M gr I E C;exact Zmt 1 B h.so P F K A J h.cz h.b0 N M gr I E C;exact Zmt 4 B ef P F K A J h.cz h.b0 N gr I M C E;exact ZnC 9 h.pay.floor Q F J h.cz K A B N hw gr I M C E;exact ZnC 10 h.pay.floor Q F J h.cz K A B N hw gr I M C E
+ ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev S f hk hs hv hL hX cost mix jet logs
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,g,l,j,d,n,uk,m,ue,V,W,ay,s,rb⟩:=h.basics
+  have A:=h.pay.pole.1
+  have B:=h.pay.pos
+  have C:=h.q.he.1
+  have F:=h.q.hi
+  have K:=h.q.hc
+  have P:=h.so
+  have Q:=h.cz
+  have R:=h.b0
+  have x:=h.q.hv.1
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v<=r:=by have:=h.q.hv;have:=h.q.hr;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+  obtain ⟨D,nu3,lmu3,xmu3,nuq3,rest3,eqn3⟩:=jet
+  obtain J|J:=h.step S
+  specialize eqn J;simp only[Mode53.spec,ubL,ubM] at eqn;specialize eqn3 J;simp only[urn,urj] at eqn3
+  obtain ⟨U75,nu,lmu,xmu,nuq,lo,ud⟩:=uq7 nu lmu xmu nuq nu3 lmu3 xmu3 nuq3;obtain ⟨⟨E,N⟩,O⟩|⟨⟨E,N,U,o⟩,O⟩|⟨⟨E,N,U,o⟩,O⟩|⟨⟨E,N,U⟩,O⟩:=wms eqn lo eqn3 ud (by decide);obtain I|I:=nu;exact ZsX 3 I P hs B hL O Q n E x R A V W K S F C;exact ZnC 17 B P hs j A hL O Q R K f I E F S C;obtain I|I:=nu;exact ZsX 4 I P hs B N O Q n E x R A V W K S F C;exact ZnC 18 B P hs j A N O Q R K f I E F S C;obtain I|I:=nu;exact ZsX 5 I P hs B N O Q n E x R A V W K S F C;exact ZnC 19 B P hs j A N O Q R K f I E F S C
+  exact Zmt 6 h.q.hs P hs m rv B O Q E R A J K F C
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y
+  have O:=rest3 (by omega);norm_num[urn,urj] at O;obtain E|E:=nu;exact ZsX 2 B lmu E P hs m h.q.hr O Q f R A V W s J F C;exact ZnC 22 h.q.hs P hs lmu E m rv B O Q R A s J F C
+ ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 high cost restY mainY jr jm logs
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,d,uv,l,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=h.pay.pole.1
+  have B:=high.eq
+  have D:=h.pay.pos
+  have E:=h.q.he.1
+  have F:=h.q.hc
+  have I:=h.q.hi
+  have M:=h.cz
+  have O:=h.q.hL
+  have Q:=high.w2
+  have R:=h.q.hv.1
+  have S:=h.b0
+  have V:=h.so
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have hg:=high.hi
+  have o:=high.src
+  have hw:r+1<=w:=high.hw
+  obtain ⟨g,la,lb⟩:=h.peak high
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  obtain J|⟨J,n⟩|⟨J,n⟩|⟨J,n⟩:=h.bucket hg
+  ·specialize one J
+   simp only[Main,Mode53.spec,ubL,ubM] at one
+   specialize jm J
+   simp only[Main,urn,urj] at jm
+   obtain ⟨C,K,j,YE⟩|⟨C,K,j⟩|⟨C,K,j⟩|⟨C,K⟩|⟨C,K,j,YE⟩|⟨C,K,j⟩|⟨C,K,j,_⟩|⟨C,K⟩:=one
+   ·have P:-256<=yJ:=by clear*-jm C;omega
+    exact Zaa 8 R h.q.ha C B V h.q.hv.2 hw S hg
+   ·have P:-256<=yJ:=by clear*-jm C;omega
+    exact Zaa 15 R h.q.ha C B V h.q.hv.2 hw S hg
+   ·have P:-256<=yJ:=by clear*-jm C;omega
+    exact ZnC 12 V C l la B hw o D K P M A F S hg R
+   ·have P:-256<=yJ:=by clear*-jm C;omega
+    obtain N|⟨N,x,YL,YK,YJ,YC⟩:=h.vCases
+    ·exact ZnC 3 C B la V D R P O M d A I hg F S E
+    ·exact ZnC 4 C V B D P O M S A hg x YC F o I N
+   ·have P:-128<=yJ:=by clear*-jm C;omega
+    obtain N|N:=ubS h.q.hp (by decide) (51)
+    ·exact ZrO 20 C la o B N D K P M l A F yn ya S R hg
+    ·obtain U|⟨U,s,YI,YH,YG,YB⟩:=h.vCases
+     ·exact Zmt 2 C V D d A K P M F S J U I N E
+     ·exact ZnC 11 h.pay.floor K P M A C F YB B s J N o U I
+   ·have P:128<=yJ:=by clear*-jm C;omega
+    obtain N|N:=ubS h.q.hp (by decide) (44)
+    ·exact ZrO 21 C la o B N D O P M l A F yn ya S R hg
+    ·obtain U|⟨U,s,YI,YH,YG,YB⟩:=h.vCases
+     ·obtain f|⟨f,W⟩:=h.cash67
+      ·exact Zmt 3 C V D O P M d un F S J U I N E
+      ·exact ZnC 5 C l B V D P O M J U S N f F I E
+     ·exact ZnC 20 D O P M C A F YB B s J N o U I
+   ·have P:-256<=yJ:=by clear*-jm C;omega
+    obtain N|⟨N,x,YL,YK,YJ,YC⟩:=h.vCases
+    ·obtain U|⟨U,s⟩:=h.cash67
+     ·obtain ⟨f,W⟩|⟨f,W,YA,m⟩|⟨f,W,YA,m⟩|⟨f,W,YA,m,YF⟩|⟨f,W,YA,m,YF⟩:=h.ubv high
+      ·exact yk 8 U f
+      ·exact ZnC 16 W m C B Q K P M d un F R I J E
+      ·exact ZrO 23 m C B g yn ya K P M d un F W J I N
+      ·exact ZnC 21 W m C B g K P M d un F o N J E
+      ·exact ZnC 21 W m C B g K P M d un F o N J E
+     ·exact ZnC 23 Q s l C B g K P M U F I N J E
+    ·exact ZnC 6 B h.pay.floor C Q K P M A x F YC J o I N
+   ·have P:-256<=yJ:=by clear*-jm C;omega
+    obtain ⟨N,x⟩|N:=se J C
+    ·simp only at x
+     exact ZnC 7 g h.pay.floor C B Q O d A P M o F I J E
+    ·exact ZnC 8 g h.pay.floor N B Q O d A P M o F I J E
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,ubL,ubM] at y
+   have P:=jr (by omega)
+   norm_num[urn,urj] at P
+   exact ZnC 13 V l la Q B g D O P M A I S n J E
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,ubL,ubM] at y
+   have P:=jr (by omega)
+   norm_num[urn,urj] at P
+   exact ZnC 14 V l la Q B g D O P M A I S cm J E
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,ubL,ubM] at y
+   have P:=jr (by omega)
+   norm_num[urn,urj] at P
+   obtain YD|YD:=ubV hb0 (by decide) (26)
+   ·exact ZrO 22 B YD g Q V l D O P M yn ya S A n I E
+   ·exact ZnC 15 V l YD Q B g cm D O P S M d A I E
+end ube.ubf
+end
+namespace uga.Frame
+open FQ RationalRows ube.ubf
+theorem wzI (z:wb9) (J:ℚ) (b:4*J<=3*(2*(z.x18-z.x19)+(z.x15-2*z.x19))) (pay:∀ (d:Line53) (C E:ℤ),u9u .skip 128 d C E->0<=T0 128 z d+C*z.mix+E*J):jJd z:=by
+ have h:=pay ⟨14761007,14761007,-12390501,3833814,5700791,-9534465,-2560185,0,3806716,30561933,119381,2011120,-3120853,834888,467162,0,0⟩ (0) (417442) (_d3 qwB)
+ dsimp only [jJd,holds,coords,zQt,qval,coord]
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (4:ℚ)/2*h+(417442:ℚ)/2*b
+end uga.Frame
+section
+namespace ube.ubf
+theorem qts:JRulesB72 .e .psi 512 ⟨30078957,23233379,-29860159,4467441,19502388,-23969689,-3706690,0,4000000010,52622873,603516,4014350,-10761298,1002818,1043838,0,532311⟩ 73559 338475:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT yW yJ h lev hb0 hz cost mix jet _ _ _
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,n,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=le_max_right (T-2) 0
+  have B:=h.q.hv.1
+  have C:=h.q.hc
+  have E:=h.q.hL
+  have G:=h.cz
+  have I:=h.bi
+  have J:=h.limit
+  have K:=h.q.he.1
+  have N:=h.q.hv.2
+  have R:=h.q.hr
+  have U:=h.q.he.2
+  have V:=h.pay.pos
+  have W:=h.q.hi
+  have YJ:=h.so
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨s,j,Q,kz,YH,az,ar⟩:=h.noG hz
+  simp only[Zero,ubq,psiSpec] at mix
+  change Zero45 _ _ _ _ _ at cost
+  simp only[Zero,urn,eSpec] at jet
+  obtain ⟨D,F,YL,d⟩|⟨D,F⟩|⟨D,F⟩|⟨D,F⟩|⟨D,F⟩:=cost
+  ·have f:0<=yJ:=by clear*-jet D h;have:=h.cz;omega
+   obtain ⟨YD,P,YE,l⟩|⟨YD,P,YE,l,YK⟩:=uqn (mix) D (by decide)
+   ·obtain ⟨S,x⟩|⟨S,x⟩|⟨S,x,YC,YG⟩|⟨S,x,YC,YG⟩|⟨S,x,YC,YG⟩|⟨S,x,YC,YG⟩|⟨S,x,YC,YG⟩:=h.ucJ
+    ·obtain O|O:=ubS h.modT (by decide) (0)
+     ·exact Zsn 25 l f G V F d Q j U I uk A W B O S C
+     ·exact Zsn 18 YJ D Q j l f G V F d O I A W B un C
+    ·obtain O|O:=ubS h.q.hp (by decide) (0)
+     ·obtain M|⟨M,g⟩:=h.neg hz
+      ·exact Zsn 26 h.q.hK D Q j re l f G V F d n un A I h.b0 C
+      ·exact Zsn 22 YH D j re l f G V F d n I M A W un C
+     ·exact Zsn 24 l f G V F d YJ Q n I O s uv un A W C
+    ·exact Zev 1 YC x D Q l f G V F d s U n S I A W C
+    ·exact Zev 1 YC x D Q l f G V F d s U n S I A W C
+    ·exact Zev 1 YC x D Q l f G V F d s U n S I A W C
+    ·obtain O|O:=ubS h.q.hp (by decide) (0)
+     ·exact Zab 21 U YC O D x
+     ·exact Zrf 26 N YJ YG I Q x D O K l f G F d n S A C
+    ·exact Zrf 25 YJ YC YG x D Q I s l f G F d n S A B C
+   ·exact Zsn 19 YJ j D Q re YK f V F d l B h.pay.pole.1 I A W C
+  ·have f:-1024<=yJ:=by clear*-jet D h;have:=h.cz;omega
+   obtain ⟨YD,P⟩|⟨YD,P,YE⟩:=uhz (mix) D (by decide)
+   ·obtain S|⟨S,x⟩|S:=h.noGPay
+    ·exact Zae 10 K D S az YJ hz.hw h.b0 N B
+    ·obtain O|⟨O,m⟩:=h.cash67
+     ·exact yk 6 S O
+     ·exact ZqF 5 re m az ur D Q hz.hw P f E G F S I W B A C
+    ·obtain ⟨O,m⟩|⟨O,m⟩|⟨O,m,YA,o⟩|⟨O,m,YA,o⟩|⟨O,m,YA,o⟩|⟨O,m,YA,o⟩|⟨O,m,YA,o⟩:=h.ucJ
+     ·exact Zev 16 P m S F f E G az D I hz.hw j s N B un A C
+     ·exact Zrf 22 D S m P I J s j U f E G F B n A un C
+     ·obtain M|M|M|⟨M,g⟩|M|M|M:=h.zero67
+      ·exact yk 8 O M
+      ·exact gk 0 m M
+      ·exact Zrf 24 s j M o Q J D hz.hw I P n O f F E G A C
+      ·exact Zev 17 P f g E G D Q j F J n O I N B A R C
+      ·exact Zev 2 M o P f E G F D n O Q K I N R A B C
+      ·exact Zev 4 M P D Q K f E G F J n O I N B A R C
+      ·exact Zev 8 M P f E G J F D n O I Q s A K B R C
+     ·obtain M|M|M|⟨M,g⟩|M|M|M:=h.zero67
+      ·exact yk 8 O M
+      ·exact gk 0 m M
+      ·exact ZqF 4 o M J D Q s I P f F E G K n O R A C
+      ·exact Zev 3 g o I J D Q s j P f G F E n A B un C
+      ·exact ZqF 3 o M P f E G F D Q re I N B n O A R C
+      ·obtain YF|YF:=step53 p (2518)
+       ·exact Zev 7 M P f E G F J n D I Q s A j K un B C
+       ·exact Zsn 23 R D Q j P f E G F YF n I A W B un C
+      ·exact Zev 8 M P f E G J F D n O I Q s A K B R C
+     ·exact Zev 21 P f o E G F D I YA Q s K n O R A B C
+     ·obtain M|M|M|⟨M,g⟩|M|M|M:=h.zero67
+      ·exact yk 8 O M
+      ·exact gk 0 m M
+      ·exact Zev 20 P f M E G F J D Q R n O I s A K B C
+      ·exact Zev 19 P f M E D Q I J N j B G F R n A un C
+      ·exact ZqF 1 o M P f F E G D Q K I N n O B R A C
+      ·obtain YF|YF:=ubS h.q.hp (by decide) (0)
+       ·exact Zev 5 M P f D Q YF E G F J n O I N B A R C
+       ·exact Zev 6 M P f E G F J D n O I Q N B A YF K C
+      ·exact Zev 8 M P f E G J F D n O I Q s A K B R C
+     ·obtain M|M|M|⟨M,g⟩|M|M|M:=h.zero67
+      ·exact yk 8 O M
+      ·exact gk 0 m M
+      ·exact Zev 22 P M J D Q j n O f E G F I s A K B C
+      ·exact Zev 18 P f g E G F J n D I Q N A j K un B C
+      ·exact ZqF 2 o M P f F E G D Q K I N n O B R A C
+      ·exact Zev 7 M P f E G F J n D I Q s A j K un B C
+      ·exact Zev 8 M P f E G J F D n O I Q s A K B R C
+   ·exact Zev 23 YE rb h.pay.floor az f F E P D hz.hw j I s N B um A C
+  ·have f:-2048<=yJ:=by clear*-jet D h;have:=h.cz;omega
+   obtain ⟨YD,P⟩:=ugc (mix) D (by decide)
+   obtain S|⟨S,x⟩|S:=h.noGPay
+   ·exact Zae 15 K D S az YJ hz.hw h.b0 N B
+   ·exact Zrf 27 N Q x h.pay.floor av I j D s hz.hw re P f F E G A C
+   ·obtain O|⟨O,m⟩:=h.cash67
+    ·obtain ⟨M,g⟩|⟨M,g⟩|⟨M,g,YI,YB⟩|⟨M,g,YI,YB⟩|⟨M,g,YI,YB⟩|⟨M,g,YI,YB⟩|⟨M,g,YI,YB⟩:=h.ucJ
+     ·exact yk 8 O M
+     ·exact Zrf 23 D S g P I J s j U f E G F B n A un C
+     ·exact Zev 13 P f YB E G F D Q K J R n O I N A B C
+     ·exact Zev 14 P f YB E G D Q I J s F j U n B A un C
+     ·exact Zev 11 P f YB E G F D I YI Q s K n O R A B C
+     ·exact Zev 25 S YB D P f F E G J j s U I W n un A C
+     ·exact Zev 27 S YB D P F f E G J j s U I W n A un C
+    ·exact ZqF 6 re m az ur D Q hz.hw P f E G F O I W B A C
+  ·have f:-2048<=yJ:=by clear*-jet D h;have:=h.cz;omega
+   obtain ⟨YD,P⟩:=ugT (mix) D (by decide)
+   obtain S|⟨S,x⟩|S:=h.noGPay
+   ·exact Zaq 16 K D S az YJ hz.hw h.b0 N B
+   ·exact Zev 0 N Q x h.pay.floor av I j D s hz.hw re P f F E G A C
+   ·obtain ⟨O,m⟩|⟨O,m⟩|⟨O,m,YA,o⟩|⟨O,m,YA,o⟩|⟨O,m,YA,o⟩|⟨O,m,YA,o⟩|⟨O,m,YA,o⟩:=h.ucJ
+    ·exact Zev 9 P m S F f E G az D I hz.hw j s N B un A C
+    ·exact Zev 24 D S m P I J s j U f E G F B n A un C
+    ·exact Zev 12 P f o E G F D Q K J R n O I N A B C
+    ·exact Zev 15 P f o E G D Q I J s F j U n B A un C
+    ·exact Zev 10 P f o E G F D I YA Q s K n O R A B C
+    ·exact Zev 26 S o D P f F E G J j s U I W n un A C
+    ·exact ZqF 0 S o D P F f E G J j s U I W n A un C
+  ·have f:-2048<=yJ:=by clear*-jet D h;have:=h.cz;omega
+   obtain ⟨YD,P,YE⟩|⟨YD,P,YE⟩|⟨YD,P⟩:=uqo (mix) D (by decide)
+   ·exact Zsn 20 uv F n D uk YH kz s YE f E G V I A W C
+   ·exact Zsn 21 uv F n D uk YH kz s YE f E V P I A W C
+   ·obtain S|S:=ubS h.q.hp (by decide) (127)
+    ·exact Zai 10 B YD YH s S
+    ·exact Zsn 27 uk P F n YH uv kz s S f V E G I A W C
+ ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 S j hw hf hp cost mix jet
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,l,g,o,uv,n,uk,ur,ue,x,d,ay,W,rb⟩:=h.basics
+  have A:=le_max_right (T-2) 0
+  have B:=h.q.he.1
+  have D:=h.pay.pos
+  have F:=h.q.hi
+  have I:=h.q.hL
+  have J:=h.pay.pole.1
+  have N:=h.cz
+  have O:=h.bi
+  have U:=h.q.hv.1
+  have m:=h.so
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,her,lf⟩:=h.outside S hw hf
+  obtain ⟨cost,more⟩:=cost
+  simp only[ubq,psiSpec] at mix
+  have V:-2048<=yJ:=by norm_num[urn,eSpec] at jet;exact jet
+  obtain ⟨C,E⟩|⟨C,E⟩|⟨C,E,R⟩|⟨C,E,R⟩|⟨C,E⟩:=cost
+  obtain ⟨Q,M⟩|⟨Q,M,P⟩:=ulh (ucN mix hp) C (by decide);obtain K|K:=hf;obtain f|f:=ubV hb0 (by decide) (-49);exact ZsY 6 M lf h.pay.floor x d V E f I K O uk j h.q.hv.2 U N l A W S;exact ZsZ 19 B h.pay.floor n j M E f V I N uk l J O K F A W S;exact ZsY 14 C M E m K V O D I n U N J F x d A B W S;obtain K|K:=hf;exact Zon 27 Q E m P V D I N O o j B g A K F W S;exact ZsY 13 C E m K P V O D I n U N J F x d A B W S
+  obtain ⟨Q,M,P⟩:=uet (ucN mix hp) C (by decide);obtain K|K:=hf;exact Zon 20 C m P V D E I N O o uv j K F A B W S;obtain f|f:=h.far1 S more C;obtain s|s:=ubS h.q.hp (by decide) (281);exact ZsY 7 j m C K s P V D E I N h.b0 J n A x d U W S;exact ZsZ 1 C m K n o P V D E I N O j s A F B W S;exact ZsY 1 C m K P V O D E I n U N J F x d A B W f;obtain ⟨Q,M,P⟩|⟨Q,M⟩:=umh (ucN mix hp) C (by decide);obtain K|K:=hf;exact Zta 2 C R m P V D N M O o j B g A K F W S
+  exact Zjm 7 R m K n j P V N D M O J gr A F l B W S;exact ZsZ 22 B h.pay.floor n j M V I N R o Q O g A hw gr F W S
+  obtain ⟨Q,M⟩:=uqh (ucN mix hp) C (by decide);exact ZsZ 21 B h.pay.floor n j M V I N R o C O g A hw gr F W S
+  obtain ⟨Q,M⟩:=uqi (ucN mix hp) C (by decide);exact ZsZ 20 B h.pay.floor n j M V I N E o C O g A hw gr F W S
+ ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev U j hk hs hv hL hX cost mix jet logs
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,g,l,f,s,m,uk,x,ue,n,o,ay,d,rb⟩:=h.basics
+  have A:=le_max_right (T-2) 0
+  have B:=h.pay.pos
+  have C:=h.q.he.1
+  have E:=h.pay.pole.1
+  have F:=h.q.hi
+  have J:=h.q.hc
+  have N:=h.cz
+  have P:=h.q.hv.1
+  have Q:=h.bi
+  have S:=h.so
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v<=r:=by have:=h.q.hv;have:=h.q.hr;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+  obtain ⟨R,nu2,lmu2,xmu2,nuq2,rest2,eqn2⟩:=mix
+  obtain ⟨U67,nu,lmu,xmu,nuq,um67,ur67⟩:=uq7 nu lmu xmu nuq nu2 lmu2 xmu2 nuq2
+  obtain ⟨D,nu3,lmu3,xmu3,nuq3,rest3,eqn3⟩:=jet
+  obtain K|K:=h.step U
+  specialize eqn K;simp only[Mode53.spec,ubL,ubM] at eqn;specialize eqn2 K;simp only[ubq,psiSpec] at eqn2;specialize eqn3 K;simp only[urn,eSpec] at eqn3
+  obtain ⟨U75,nu,lmu,xmu,nuq,lo,ud⟩:=uq7 nu lmu xmu nuq nu3 lmu3 xmu3 nuq3;obtain ⟨⟨wx0,wx1⟩,⟨wx2,wx3⟩,O⟩|⟨⟨wx0,wx1,wx2,wx3⟩,⟨wx4,wx5,wx6,wx7⟩,O⟩|⟨⟨wx0,wx1,wx2,wx3⟩,⟨wx4,wx5,wx6,wx7⟩,O⟩|⟨⟨wx0,wx1,wx2⟩,⟨wx3,wx4,wx5⟩,O⟩:=wfv eqn (lo.trans um67) eqn2 (lo.trans ur67) eqn3 ud (by decide);obtain I|I:=nu;exact Zqt 11 I S hs wx3 O B wx1 m P N hL wx0 Q E F n o A U C J;exact ZsZ 25 wx3 O B S hs wx1 N hL Q f s I j F wx0 A C U J;obtain I|I:=nu;exact Zqt 12 I S hs wx7 O B wx3 m P N wx1 wx0 Q E F n o A U C J
+  exact ZsZ 27 wx7 O B S hs wx3 N wx1 Q f s I j F wx0 A C U J;obtain I|I:=nu;exact Zqt 13 I S hs wx7 O B wx3 m P N wx1 wx0 Q E F n o A U C J;obtain V|V:=step53 k (85);exact ZsZ 6 hk S I j wx7 O N B wx1 wx3 h.b0 f l A wx0 V P U J;exact Zjm 0 wx7 O N B wx1 wx3 f hk s j C Q I wx0 V A F U J;obtain I|I:=nu;exact ZsY 16 uk h.q.hs lmu I m x hs rv wx5 O N B wx2 E K Q A F C J;exact Zta 3 wx5 O B S hs wx2 N wx0 rv x g Q E F K A C J
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y
+  have y2:=rest2 (by omega);simp only[ubq,psiSpec] at y2
+  have y71:-1536+3*U67<=yT:=Zaf 4 y um67
+  have w71:-1024+2*U67<=yW:=Zaf 6 y2 ur67
+  have O:=rest3 (by omega);norm_num[urn,eSpec] at O;obtain W|W:=nu;exact Zqt 10 W S hs w71 y71 lmu hL O B m P N Q E F n o A C d K;exact ZsZ 14 w71 O B S hs y71 N lmu W f x rv j Q F A C d K
+ ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 high cost restY mainY jr jm logs ex
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,g,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=le_max_right (T-2) 0
+  have B:=high.eq
+  have C:=h.q.hc
+  have E:=h.q.he.1
+  have F:=h.q.hv.1
+  have J:=h.pay.pos
+  have K:=h.cz
+  have M:=h.q.hi
+  have P:=h.q.hL
+  have Q:=h.bi
+  have W:=high.w2
+  have x:=h.pay.pole.1
+  have l:=h.so
+  have YD:=h.b0
+  have YE:=high.w5
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have hg:=high.hi
+  have s:=high.src
+  have hw:r+1<=w:=high.hw
+  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  obtain I|⟨I,YI⟩|⟨I,YI⟩|⟨I,YI⟩:=h.bucket hg
+  ·specialize one I
+   simp only[Main,Mode53.spec,ubL,ubM] at one
+   have extra:=mainY I
+   simp only[Main,ubq,psiSpec] at extra
+   specialize jm I
+   simp only[Main,urn,eSpec] at jm
+   obtain ⟨D,N,S,YA⟩|⟨D,N,S⟩|⟨D,N,S⟩|⟨D,N⟩|⟨D,N,S,YA⟩|⟨D,N,S⟩|⟨D,N,S,_⟩|⟨D,N⟩:=one
+   ·have f:-2048<=yJ:=by clear*-jm D;omega
+    obtain ⟨YH,o,m,YG⟩:=wcn (extra) D (by decide)
+    exact Zaa 10 F h.q.ha D B l h.q.hv.2 hw YD hg
+   ·have f:0<=yJ:=by clear*-jm D;omega
+    obtain ⟨YH,o,m⟩:=wco (extra) D (by decide)
+    exact Zaa 17 F h.q.ha D B l h.q.hv.2 hw YD hg
+   ·have f:-1024<=yJ:=by clear*-jm D;omega
+    obtain ⟨YH,o,m⟩:=uqj (extra) D (by decide)
+    exact ZsZ 16 la g av s l D B hw m f J S K N A YD hg F C
+   ·have f:-1024<=yJ:=by clear*-jm D;omega
+    obtain ⟨YH,o⟩:=uqk (extra) D (by decide)
+    obtain R|R:=ubS h.q.hp (by decide) (230)
+    ·exact ZsZ 3 D la s B R o f P K J N x A YD av un F hg C
+    ·obtain O|O:=ubS h.q.hp (by decide) (231)
+     ·obtain U|⟨U,YJ⟩:=h.cash67
+      ·exact Zon 22 D l o f J N P K Q g U I A s R E M C
+      ·exact ZsZ 2 D l av B o I f J N P K Q s U R A M E C
+     ·exact Zon 21 D l o f J N P K Q g uv I A s O E M C
+   ·have f:-2048<=yJ:=by clear*-jm D;omega
+    obtain ⟨YH,o,m,YG⟩:=uql (extra) D (by decide)
+    obtain R|R:=ubS h.q.hp (by decide) (204)
+    ·exact ZsZ 4 D la s B R YG f K J N YA x A YD av un F hg C
+    ·obtain O|O:=ubS h.q.hp (by decide) (205)
+     ·obtain U|⟨U,YJ⟩:=h.cash67
+      ·obtain V|V:=step53 k (307)
+       ·exact Zon 25 D l R s YG f K J N YA g U A I YD V F C
+       ·exact Zta 0 YG f K J D N YA g U Q V A R s E I M C
+      ·obtain V|⟨V,YN,YM,YL,YU⟩:=h.uCases
+       ·exact Zon 23 D l YG f J YA K N Q U I A s R V E M C
+       ·exact ZsZ 15 s l D B O YG f K J N YA U YD A uv YM F hg C
+     ·exact Zon 24 D l YG f J YA K N Q g uv I A s O E M C
+   ·have f:0<=yJ:=by clear*-jm D;omega
+    obtain ⟨YH,o,m⟩:=uqm (extra) D (by decide)
+    obtain R|R:=ubS h.q.hp (by decide) (179)
+    ·obtain O|O:=step53 e (0)
+     ·exact Zam 18 F D l s YD B h.q.ha hg R O
+     ·exact ZsZ 5 D la B m f P av F K J g S x M YD A hg O C
+    ·obtain O|O:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0)
+     ·exact ZsY 12 m f J S P K D g av Q B O ay A s R E I M C
+     ·obtain U|U:=ubS (show (a-a%2)%2=0 by omega) (by decide) (1)
+      ·obtain V|V:=step53 k (333)
+       ·exact ZaH 8 F l D s B R YD U ay I V
+       ·obtain YK|⟨YK,YS⟩:=h.cash67
+        ·obtain YQ|YQ:=ubS h.q.hp (by decide) (180)
+         ·exact Zta 1 m f P K J D S g YK Q V A R s E I M C
+         ·exact ZsY 11 m f P K h.pay.floor S D g YK Q A B U ay s YQ E M I C
+        ·exact Zjm 1 m YS av B f S P K YK D R s E Q I A V M C
+      ·obtain V|V:=ubS h.q.hp (by decide) (180)
+       ·exact ZsY 8 s l D B V m f P K J S g YD um A F U ya hg C
+       ·exact Zon 26 D l m f J S P K Q g uv I A s V E M C
+   ·have f:-1024<=yJ:=by clear*-jm D;omega
+    obtain ⟨YH,o,m,_⟩:=uiO (extra) D (by decide)
+    obtain ⟨R,n⟩|⟨R,n,YF,YC⟩|⟨R,n,YF,YC⟩|⟨R,n,YF,YC,YT⟩|⟨R,n,YF,YC,YT⟩:=h.ubv high
+    ·obtain O|⟨O,j⟩:=h.cash67
+     ·exact yk 6 R O
+     ·exact Zjm 10 W j av D B lm m f S K N R Q A s M E I C
+    ·obtain O|O:=ubS h.q.hp (by decide) (170)
+     ·exact ZsY 5 B YC D Q YF O s m f S K N hg g R A F yn ya C
+     ·obtain U|U:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0)
+      ·obtain V|V:=step53 p (1679)
+       ·exact ZsY 15 YC Q D s B O m f K N S g R A V F U ay C I
+       ·exact ZsY 9 m f K N S V D g R Q B U ay A s O E I M C
+      ·obtain ⟨V,YN⟩|V|⟨V,YN,YM,YL⟩|⟨V,YN,YM,YL⟩:=h.ueM high
+       ·exact yk 8 R V
+       ·exact Zac 4 ya U V
+       ·exact ZsY 3 B YF YL D n s m f S K N g R Q A U ya I M C
+       ·exact ZsY 2 B n YL D YF s m f S K N g R Q A U ya I M C
+    ·obtain ⟨O,j⟩|O|⟨O,j,YB,d⟩|⟨O,j,YB,d⟩:=h.ueM high
+     ·exact yk 8 R O
+     ·obtain U|U:=ubS h.q.hp (by decide) (170)
+      ·exact ZaB 17 h.q.he.2 B W n lm U h.q.ha hg
+      ·exact ZaC 27 M W n YF B U I O
+     ·exact ZsZ 10 B n d D YB s m f S K N g R Q A I j M C
+     ·obtain U|U:=ubS h.q.hp (by decide) (209)
+      ·obtain V|V:=ubS h.q.hp (by decide) (171)
+       ·exact ZsZ 12 lm d D B W n V m f S K N Q M g R A I C
+       ·exact ZsZ 24 n d B D YE V s m f S K N g R Q A M I C
+      ·exact ZsZ 23 n h.pay.floor B D YE U s m f S K N g R Q A I M C
+    ·obtain O|O:=ubS h.q.hp (by decide) (171)
+     ·exact Zjm 6 n YC Q D B lm O s m f K N S g R A I F C
+     ·exact ZsZ 26 m f S YC B Q D YE s F K N g R A O I E C
+    ·obtain O|O:=ubS h.q.hp (by decide) (171)
+     ·exact Zjm 6 n YC Q D B lm O s m f K N S g R A I F C
+     ·obtain U|U:=ubS (show (a-a%2)%2=0 by omega) (by decide) (2)
+      ·exact ZsY 10 m f K N S YC g R Q D A s M B U ay O E I C
+      ·exact ZsY 4 B YC D YE m f S K N Q g R s F U ya A E I C
+   ·have f:-2048<=yJ:=by clear*-jm D;omega
+    obtain ⟨YH,o⟩:=ued (extra) D (by decide)
+    obtain ⟨R,n⟩|R:=se I D
+    ·simp only at n
+     obtain ⟨O,j⟩|⟨O,j,YB,d⟩|⟨O,j,YB,d⟩|⟨O,j,YB,d,YP⟩|⟨O,j,YB,d,YP⟩:=h.ubv high
+     ·exact Zjm 8 W j h.pay.floor av D B lm o n f P K Q s F A E I C
+     ·exact ZsZ 17 j d B D W o f n P K Q s g O A F I E C
+     ·obtain ⟨U,YJ⟩|U|⟨U,YJ,YR,YO⟩|⟨U,YJ,YR,YO⟩:=h.ueM high
+      ·exact yk 8 O U
+      ·exact ZsZ 13 lm d D j W B o f n P K U Q g O M A I C
+      ·exact ZsZ 11 B j YO D YR s o f n P K g O Q A I YJ M C
+      ·obtain V|V:=ubS h.q.hp (by decide) (170)
+       ·exact Zaj 21 h.q.he.2 h.q.hv.2 j lm V YJ hg
+       ·exact Zjm 2 YE j YO lm D W s o f n P K g O Q A M I C
+     ·exact Zjm 4 j d D B lm o f n P K g O Q A s F E I C
+     ·exact Zjm 4 j d D B lm o f n P K g O Q A s F E I C
+    ·obtain ⟨O,j⟩|⟨O,j,YB,d⟩|⟨O,j,YB,d⟩|⟨O,j,YB,d,YP⟩|⟨O,j,YB,d,YP⟩:=h.ubv high
+     ·exact Zjm 9 W j h.pay.floor av R B lm o N f P K Q s F A E I C
+     ·exact ZsZ 18 j d B R W o f N P K Q s g O A F I E C
+     ·exact Zjm 3 YE j d lm R W s o f N P K g O Q A M I C
+     ·exact Zjm 5 j d R B lm o f N P K g O Q A s F E I C
+     ·exact Zjm 5 j d R B lm o f N P K g O Q A s F E I C
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,ubL,ubM] at y
+   have y2:=restY (by omega)
+   simp only[ubq,psiSpec] at y2
+   have f:=jr (by omega)
+   norm_num[urn,eSpec] at f
+   exact ZsZ 7 B l W lm av y2 f J y P K Q x un M A E YI I
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,ubL,ubM] at y
+   have y2:=restY (by omega)
+   simp only[ubq,psiSpec] at y2
+   have f:=jr (by omega)
+   norm_num[urn,eSpec] at f
+   exact ZsZ 8 B l W lm av y2 f J y P K Q x un M A E cm I
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,ubL,ubM] at y
+   have y2:=restY (by omega)
+   simp only[ubq,psiSpec] at y2
+   have f:=jr (by omega)
+   norm_num[urn,eSpec] at f
+   exact ZsZ 9 B la W lm av y2 I f J g y P K Q x M A E YI
+end ube.ubf
+end
+namespace uga.Frame
+open FQ RationalRows ube.ubf
+theorem qBG (z:wb9) (J:ℚ) (b:J+2048<=2*(2*(z.x18-z.x19)+(z.x15-2*z.x19))) (pay:∀ (d:Line53) (C E:ℤ),ule .e .psi 512 d C E->0<=d.total 512 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*J):jHd z:=by
+ have h:=pay ⟨30078957,23233379,-29860159,4467441,19502388,-23969689,-3706690,0,4000000010,52622873,603516,4014350,-10761298,1002818,1043838,0,532311⟩ (73559) (338475) (_d3 qts)
+ dsimp only [jHd,holds,coords,qQl,qval,coord]
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (4:ℚ)/2*h+(1353900:ℚ)/2*b
+end uga.Frame
+section
+namespace ube.ubf
+theorem zP1:Rules53 .p 32 ⟨147828100,85943850,-142553969,40307486,47204328,-82023283,-31776898,-1829462,7269497,70254883,0,9543148,-17991166,57173,256424,2503769,1585242⟩:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨f,d,um,j,uv,av,s,o,g,yn,S,ay,cm,rb⟩:=h.basics
+  have C:=h.pay.pole.1
+  have D:=h.q.hc
+  have E:=h.limit
+  have G:=h.q.hi
+  have I:=h.q.hv.1
+  have J:=h.bi
+  have K:=h.q.hL
+  have P:=h.q.hX
+  have R:=h.cz
+  have l:=h.q.he.2
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨x,Q,N,kz,U,az,ar⟩:=h.noG hz
+  simp only[Mode53.zero,Zero,Mode53.spec] at cost
+  obtain ⟨B,A,F,M⟩|⟨B,A,F,M,n⟩|⟨B,A⟩|⟨B,A,F⟩|⟨B,A⟩|⟨B,A,F⟩|⟨B,A,F⟩|⟨B,A⟩:=cost
+  obtain O|⟨O,m,YD,YC,YB,YA⟩:=h.vCases;obtain W|W:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);exact ZqO 11 W R A B N I J g h.q.hr d M h.q.he.1 F D C;obtain V|V:=step53 e (0);exact ZqO 12 s B j h.so R A F M D E J G W S O V;exact ZqO 13 E g B N R J G A I S M V F D C;exact ZqO 6 R A S M m F D C B Q d J x kz G O;exact ZqO 5 h.so E Q B N f M A S n F D C J G I;obtain O|⟨O,m⟩|O:=h.noGPay;exact ZqO 1 Q O j E B N hz.hw J R K f h.q.he.1 P S A D;exact ZqO 8 o E Q B N f R K S A P D O J G I
+  exact ZqO 7 o E Q B N f R K S A P D C J G I;exact ZqO 9 o E Q B N f A K S F P D C J G I;exact ZqO 10 o E Q B N f R K S A P D C J G I;exact ZqO 2 h.so s j E B U R K S A F D x l J G;exact ZqO 3 h.so s j E B U A K P S F D x l J G;exact ZqO 4 h.so s j E A B U R K P S D x l J G
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 P Q hw hf hp cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨o,S,j,W,O,U,m,f,n,V,K,x,M,s⟩:=h.basics
+  have A:=h.pay.pole.1
+  have E:=h.q.hv.2
+  have F:=h.q.hi
+  have I:=h.q.hX
+  have N:=h.limit
+  have R:=h.q.he.2
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,her,lf⟩:=h.outside P hw hf
+  simp only[Mode53.far,Mode53.spec] at cost
+  obtain ⟨C,B⟩|⟨C,B,D⟩|⟨C,B,D⟩|⟨C,B⟩:=ucN cost hp
+  exact Zoo 2 C B h.so h.cz h.q.hL N K I A M O gr her Q E h.bi F;exact Zoo 3 B h.so h.cz h.q.hL N K D I A M O gr her Q E h.bi F;obtain J|J:=hf;exact Zop 11 C h.so h.cz B N K D I A M R O E h.bi J F P;exact Zop 10 C h.so U J h.cz B K D I her R A M h.bi F P S;exact Zoo 0 h.cz h.q.hL N M gr C hw her K B I A R O h.bi E F
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev U ie hk hs hv hL hX cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨l,V,d,o,f,W,g,s,j,x,S,ay,m,rb⟩:=h.basics
+  have A:=h.pay.pole.1
+  have B:=h.q.he.2
+  have D:=h.q.hi
+  have I:=h.q.hc
+  have N:=h.so
+  have O:=h.cz
+  have P:=h.bi
+  have R:=h.limit
+  have n:=h.q.hv.2
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v<=r:=by have:=h.q.hv;have:=h.q.hr;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+  obtain J|J:=h.step U
+  specialize eqn J;simp only[Mode53.spec,ubL,ubM] at eqn;obtain ⟨C,F⟩|⟨C,F,K,Q⟩|⟨C,F,K,Q⟩|⟨C,F,K⟩:=eqn;obtain E|E:=nu;exact Ztb 12 E hk N O hL F S hX A C I B W h.q.ha P D V U;exact Ztb 9 O hL R S F N hs hX I A B f E n P D C U;obtain E|E:=nu;exact Ztb 13 E hk N O F Q S K A C I B W h.q.hv.1 P D U V;exact Ztb 10 O F R S Q N hs K I A B f E n P D C U;obtain E|E:=nu;exact Ztb 14 E hk N O F Q S K A C I B W h.q.hv.1 P D U V;exact Ztb 11 O F R S Q N hs K I A B f E n P D C U
+  exact Zoo 1 s j O C R N hs rv h.q.hr S K F I A P D J
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;obtain C|C:=nu;exact Ztb 15 C hs N y xmu lmu hL O S A B P D W h.q.ha m V J;exact Ztb 8 hk N O lmu R y xmu C rv j o A S m B J P D
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,x,uv,d,uk,ur,ue,yn,V,ay,cm,rb⟩:=h.basics
+  have A:=high.eq
+  have B:=h.pay.pole.1
+  have E:=h.q.hi
+  have F:=h.q.hc
+  have I:=h.q.hX
+  have K:=h.q.he.2
+  have N:=h.cz
+  have O:=h.bi
+  have R:=high.w2
+  have S:=h.q.hL
+  have U:=h.so
+  have W:=h.q.hv.1
+  have f:=h.q.he.1
+  have n:=h.q.hv.2
+  have s:=h.q.ha
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have hg:=high.hi
+  have ie:=high.src
+  have hw:r+1<=w:=high.hw
+  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  obtain J|⟨J,m⟩|⟨J,m⟩|⟨J,m⟩:=h.bucket hg
+  specialize one J;simp only[Main,Mode53.spec,ubL,ubM] at one;obtain ⟨C,D,M,o⟩|⟨C,D,M⟩|⟨C,D,M⟩|⟨C,D⟩|⟨C,D,M,o⟩|⟨C,D,M⟩|⟨C,D,M,_⟩|⟨C,D⟩:=one;exact Zaa 6 W s C A U n hw h.b0 hg;exact Zaa 13 W s C A U n hw h.b0 hg;exact Zop 17 ie hw la U C A N D I V M d F s B hg W;exact Zop 23 la C U A d N S D I V K B F O E un hg;obtain Q|⟨Q,g,YI,YH,YG,YD⟩:=h.vCases;obtain P|P:=ubS h.q.hp (by decide) (12);exact Zop 21 d x N D V M o F U C n A P K W s hg;exact Zop 18 d C x A U N D V o M F J P f O E Q
+  exact Zop 12 C A U N D o V M B F K YD n g O E hg;obtain Q|Q:=ubS h.q.hp (by decide) (11);exact Zop 26 E B d x la C A Q N S V M D F W h.b0 hg;exact Zop 13 C A U N S V D M F B Q ie uv un J O E;obtain Q|⟨Q,g,YI,YH,YG,YD⟩:=h.vCases;obtain ⟨P,j⟩|⟨P,j,YB,YA⟩|⟨P,j,YB,YA⟩|⟨P,j,YB,YA,YE⟩|⟨P,j,YB,YA,YE⟩:=h.ubv high;exact Zoo 5 R d C A lm N D I V M F O E P f J Q;obtain YC|YC:=ubS h.q.hp (by decide) (10);exact Zoo 6 P x N D C O R lm hg V M I F s YC K W;exact Zop 27 f A P x C j YC N D V M I F O E J Q
+  exact Zoo 7 P x N D V M I F C A lm s j O E J Q;exact Zoo 8 P j x C A lm N D I V M F O ie f J Q;exact Zoo 8 P j x C A lm N D I V M F O ie f J Q;exact Zop 14 A C R N D I V M F B K g YD O E J Q;obtain ⟨Q,g⟩|Q:=se J C;simp only at g;obtain P|⟨P,j,YB,YA,YE,YF⟩:=h.vCases;exact Zop 22 d R x C A lm N S I V D F f O E J P;exact Zop 15 A C R N S I V D F B K j YF O E J P;exact Zoo 4 high.w5 A Q R N S I V D F B ie uv n O E J
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;obtain l|⟨l,YJ⟩|l:=hb2 J;exact Zop 25 la l U A d N S y I V K B m O E un J;exact Zop 24 la l U A d N YJ y I V K B m O E un J;exact Zop 16 U high.w5 A l R uv N S K V y I B m O E J
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact Zop 19 d la U R A lm x N S I K V y cm J O E
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact Zop 20 d la U R A lm x N S I K V cm y m O E
+end ube.ubf
+end
+namespace uga.Frame
+open FQ RationalRows ube.ubf
+theorem xdH (z:wb9) (pay:_A6 .p 32 z):qZn z:=by
+ have h:=pay ⟨147828100,85943850,-142553969,40307486,47204328,-82023283,-31776898,-1829462,7269497,70254883,0,9543148,-17991166,57173,256424,2503769,1585242⟩ (_d3 zP1)
+ dsimp only [qZn,holds,coords,xhi,qval,coord]
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)/1*h
+end uga.Frame
+section
+namespace ube.ubf
+theorem zOw:EvenRules53 32 ⟨31205205,16615283,-47305943,15107168,9611076,-11143538,-13967288,-810333,3216452,12459636,0,4456843,120,0,0,0,0⟩:=by
+ constructor
+ ·intro k r e w a H c b v i p T u h lev hb0 hz cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨x,O,um,f,uv,av,uk,ur,ue,yn,W,ay,cm,rb⟩:=h.basics
+  have A:=h.q.hc
+  have B:=h.pay.pole.1
+  have D:=h.q.hv.1
+  have F:=h.bi
+  have G:=h.q.hv.2
+  have I:=h.q.he.2
+  have K:=h.so
+  have Q:=h.limit
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨R,d,L,kz,n,az,s⟩:=h.noG hz
+  obtain J|J|J:=cost
+  obtain m|m:=ubS h.q.hp (by decide) (1);obtain P|⟨P,o,YB,YA,l,g⟩:=h.vCases;obtain ⟨V,E⟩|⟨V,E⟩|⟨V,E,N,j⟩|⟨V,E,N,j⟩|⟨V,E,N,j⟩|⟨V,E,N,j⟩|⟨V,E,N,j⟩:=h.ucJ;exact Zhh 1 J Q K L x R F W P A V O;obtain C|C:=ubS h.q.hp (by decide) (0);obtain M|M:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);obtain U|U:=step53 i (0);exact Zhh 9 M A f J L D C h.q.hr F O U;obtain S|S:=step53 k (-1);exact Zhh 7 M K J R G A B O h.q.hr S D;exact Zhh 8 M A B O J C F R G S U;obtain U|U:=step53 i (0)
+  exact Zhh 6 A f J L C Q M W D F O U;obtain S|S:=step53 k (-1);exact Zhh 11 W s K J A R G B O h.q.hr S D;exact Zhh 12 W s A B O J C F R G S U;obtain M|M:=ubS (show (a-a%2)%2=0 by omega) (by decide) (3);exact Zhh 0 J M K L C R F P A f O;exact Zag 2 I D R Q M W m;obtain C|C:=ubS (show (a-a%2)%2=0 by omega) (by decide) (1);exact Zhh 2 K N C E J L F R D A f O;exact Zhh 3 E J K F R D A f C W I O;obtain C|C:=ubS h.q.hp (by decide) (0);exact Zab 21 I N C J E;exact ZcI 27 J E K L C R F P W A f O
+  obtain C|C:=ubS h.q.hp (by decide) (0);exact Zab 21 I N C J E;exact ZcI 27 J E K L C R F P W A f O;obtain C|C:=ubS h.q.hp (by decide) (0);exact Zab 21 I N C J E;exact ZcI 27 J E K L C R F P W A f O;obtain C|C:=ubS h.q.hp (by decide) (0);exact Zab 21 I N C J E;exact ZcI 27 J E K L C R F P W A f O;exact Zhh 10 W o A B O J L m h.q.he.1 F G P;exact ZcI 26 J K Q m R G W A F h.q.hi B O;exact Zhh 5 h.q.he.1 Q L J K W A B F G D O;exact Zhh 4 n Q J K F R h.q.hi W I A B O
+ ·intro k r e w a H G c b v i p T u h lev hb0 J R hw
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨f,I,d,s,o,av,g,x,l,n,Q,ay,cm,rb⟩:=h.basics
+  have A:=h.pay.pole.1
+  have B:=h.q.hc
+  have E:=h.q.hv.2
+  have F:=h.limit
+  have K:=h.bi
+  have M:=h.q.hi
+  have W:=h.so
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain L|L:=ubV hb0 (by decide) (0)
+  obtain P|P:=ubS h.q.hp (by decide) (1);obtain O|⟨O,V,U,S,m,j⟩:=h.vCases;obtain C|C:=step53 k (0);obtain D|D:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);exact ZgX 7 L J D W K R f B h.q.hr A I O;obtain N|N:=step53 i (0);exact ZnU 27 J W K h.q.he.1 B A F D I Q h.q.hv.1 C N;exact ZgX 6 L J W F Q B f R E K A N I;exact ZgX 2 J F Q B A L P h.q.he.2 I K M C O;obtain C|C:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);obtain D|D:=step53 k (1);exact ZgX 0 J C R B A I K U S D E M
+  exact ZgX 1 J C R B A L W I K D E M;exact Zac 3 Q C V;exact ZgX 5 L J W F Q B P R E K M A I;exact ZgX 13 L J F W hw Q R B A I K E M
+ ·intro k r e w a H G c b v i p T u h lev hb0 high
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,P,um,ut,uv,av,uk,ur,ue,yn,R,ay,f,rb⟩:=h.basics
+  have A:=h.pay.pole.1
+  have B:=high.eq
+  have C:=h.q.hv.2
+  have E:=h.bi
+  have I:=h.q.hc
+  have K:=high.w5
+  have M:=h.q.he.1
+  have O:=h.q.hv.1
+  have Q:=h.q.hi
+  have U:=h.so
+  have W:=high.w2
+  have l:=high.step66
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have s:=high.hi
+  have S:=high.src
+  have hw:r+1<=w:=high.hw
+  obtain ⟨x,la,lb⟩:=h.peak high.toHigh53
+  obtain V|⟨V,d,Z2,Z3,Z4,Z5⟩:=h.vCases
+  obtain F|F:=ubV hb0 (by decide) (2);obtain D|D:=ubS h.q.hp (by decide) (12);exact ZnU 22 la U F B R D S C O A f P s;obtain L|L:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);obtain J|J:=step53 e (0);obtain N|N:=step53 k (19);exact ZgX 15 L U E S D J A f s P N O;exact ZgX 19 f B F U L ay A P E N S Q J;exact ZgX 9 F f B U E C L ay A P D V J;exact ZgX 8 F U B E S D L R A f V P s;obtain D|⟨D,n⟩|⟨D,n⟩|⟨D,n⟩:=h.bucket s;obtain L|L|L:=l (0) Q M A;obtain J|J:=ubS h.q.hp (by decide) (11)
+  exact ZnU 21 x F K J S E C R I A P D V;obtain N|N:=ubS (show (a-a%2)%2=0 by omega) (by decide) (3);exact ZgX 12 L N F K J E S I A P D V;exact ZgX 11 L N B F K E S R I A P D V;obtain J|J:=ubS h.q.hp (by decide) (10);exact ZgX 14 J S F E W B R I A P L O D;exact ZgX 18 R I A F E Q B J M av D L P;obtain J|J:=ubS h.q.hp (by decide) (11);exact ZnU 21 x F K J S E C R I A P D V;obtain N|N|N:=l (1) Q M A;exact ZgX 3 J N B F K S E R I A P D V;exact ZgX 16 R I A P F E Q B N J M V D
+  obtain m|m:=ubS h.q.hp (by decide) (12);exact Zch 20 h.q.he.2 K B m C O s N;obtain j|j|j:=l (2) Q M A;exact ZgX 4 m j B F K S E R I A P D V;exact ZgX 17 R I A P F E Q B j m M V D;obtain g|g:=ubS h.q.hp (by decide) (13);exact Zch 21 h.q.he.2 K B g C O s j;exact ZnU 26 M g B F K S E R I A P D V;exact ZnU 19 x B la U R n D S E C A P V;obtain L|L:=ubV hb0 (by decide) (7);exact ZnU 14 B la L U E S C O R A f P D;obtain J|J:=ubV hb0 (by decide) (8);obtain N|N:=ubS h.q.hp (by decide) (31)
+  exact Zal 25 h.q.he.2 x N C O h.q.ha D;exact ZgX 10 J x U W N E S R A f V P D;exact ZnU 25 M x B J K E S R A f P D V;exact ZnU 20 x B la U R f n S E C A P V;obtain F|⟨F,o⟩|⟨F,o⟩|⟨F,o⟩:=h.bucket s;obtain D|D:=ubV hb0 (by decide) (2);obtain L|L:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);exact ZnU 15 B D U S E C V L I A d P s;exact Zac 3 R L d;exact ZnU 23 Q S D E W B R I A P d V F;exact ZnU 17 B W U R S o F E C d A P V;obtain D|D:=ubV hb0 (by decide) (7);exact ZnU 16 B D U R S E C V A f d P F
+  exact ZnU 24 Q S D E W B R A f P d V F;exact ZnU 18 B W U R S f o E C d A P V
+end ube.ubf
+end
+namespace uga.Frame
+open FQ RationalRows ube.ubf
+theorem FTt (z:wb9) (pay:_A6 .even 32 z):xZf z:=by
+ have h:=pay ⟨31205205,16615283,-47305943,15107168,9611076,-11143538,-13967288,-810333,3216452,12459636,0,4456843,120,0,0,0,0⟩ (_d5 zOw)
+ dsimp only [xZf,holds,coords,jaa,qval,coord]
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)/2*h
+end uga.Frame
+section
+namespace ube.ubf
+theorem zXK:Rules53 .p 16 ⟨43407712,33862928,-21141229,8049874,16097373,-24147107,-6267350,712053,1926343,14431846,562704,3433550,-8463245,3429551,917976,0,798576⟩:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,U,uv,av,uk,ur,ue,V,ya,W,cm,rb⟩:=h.basics
+  have A:=h.q.hv.1
+  have B:=h.q.hc
+  have C:=h.q.hL
+  have D:=h.q.he.1
+  have G:=h.limit
+  have I:=h.bi
+  have K:=h.cz
+  have N:=h.pay.pos
+  have O:=h.q.hr
+  have Q:=h.q.hi
+  have f:=h.q.he.2
+  have YB:=h.pay.pole.1
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨g,x,P,kz,YA,az,ar⟩:=h.noG hz
+  simp only[Mode53.zero,Zero,Mode53.spec] at cost
+  obtain ⟨F,E,s,m⟩|⟨F,E,s,m,YD⟩|⟨F,E⟩|⟨F,E,s⟩|⟨F,E⟩|⟨F,E,s⟩|⟨F,E,s⟩|⟨F,E⟩:=cost
+  obtain ⟨J,S⟩|⟨J,S⟩|⟨J,S,n,j⟩|⟨J,S,n,j⟩|⟨J,S,n,j⟩|⟨J,S,n,j⟩|⟨J,S,n,j⟩:=h.ucJ;exact Zcp 10 h.so x F ue P V N E m B K J I Q A;obtain M|M:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);obtain R|R:=step53 i (0);exact Zgs 4 h.q.hK V F P x N E m B K U A I h.b0 un;exact Zcp 3 F V h.so N E m U J B K I O g A R;exact Zgs 11 G ya M F P ue N E m B K A U un I Q;exact Zcp 2 F S n P N W E m U J B K A f I Q;exact Zcp 2 F S n P N W E m U J B K A f I Q;exact Zcp 2 F S n P N W E m U J B K A f I Q
+  exact Zcp 15 n j S F P W E m U J B K g I Q A;exact Zcp 18 n j S F P g I Q W E m U J B K A;exact Zcp 11 h.so V F P ue N U E YD B YB m A I Q;obtain ⟨J,S⟩|⟨J,S⟩|⟨J,S,n,j⟩|⟨J,S,n,j⟩|⟨J,S,n,j⟩|⟨J,S,n,j⟩|⟨J,S,n,j⟩:=h.ucJ;exact Zcp 9 x S ur F I P hz.hw O N C V E h.q.ha B K A;exact Zcp 19 ue F rb S G C W E B I g Q f K U J;obtain M|M|M|M|⟨M,o⟩|M|M|M:=h.ucM;exact yk 8 J M;exact gk 0 S M;exact Zgs 8 j C V E U J B F I P Q K M O D A;exact Zcp 27 Q V M G F P I C W E U J B K D A;exact Zcp 21 V o G F I P C W E U J B K D O A
+  exact Zcp 14 n M F P V W C I h.q.hv.2 E U J B K D A;exact Zcp 23 V M G F I P C W E B K U x D un A;exact Zcp 25 V M G F I P C W E U J B K D O A;obtain M|M|M|⟨M,o⟩|M|M|M:=h.zero67;exact yk 8 J M;exact gk 0 S M;exact Zgs 0 Q V M G F P I C W E U J B K D A;exact Zcp 22 V o G F I P C W E U J B K D O A;exact Zgs 9 j M V C E U J B F P D I Q K O A;exact Zcp 24 V M G F I P C W E U J B K D O A;exact Zcp 26 V M G F I P C W E U J B K D O A;exact Zcp 16 n j F P V W C I g D E U J B K A;obtain M|M|M|⟨M,o⟩|M|M|M:=h.zero67
+  exact yk 8 J M;exact gk 0 S M;exact Zgs 0 Q V M G F P I C W E U J B K D A;exact Zcp 22 V o G F I P C W E U J B K D O A;exact Zgs 6 j M V F I P Q C E U J B O K D A;exact Zcp 24 V M G F I P C W E U J B K D O A;exact Zcp 26 V M G F I P C W E U J B K D O A;obtain M|⟨M,o⟩|M:=h.noGPay;obtain R|R|R|⟨R,YC⟩|R|R|R:=h.zero67;exact yk 8 J R;exact gk 0 S R;exact Zgs 0 Q V R G F P I C W E U J B K D A;exact Zcp 22 V YC G F I P C W E U J B K D O A;exact Zgs 7 j R V F I P C W E U J B K D O A
+  exact Zcp 24 V R G F I P C W E U J B K D O A;exact Zcp 26 V R G F I P C W E U J B K D O A;exact yk 8 J M;obtain R|R|R|⟨R,YC⟩|R|R|R:=h.zero67;exact yk 8 J R;exact gk 0 S R;exact Zgs 0 Q V R G F P I C W E U J B K D A;exact Zcp 22 V YC G F I P C W E U J B K D O A;exact Zgs 7 j R V F I P C W E U J B K D O A;exact Zcp 24 V R G F I P C W E U J B K D O A;exact Zcp 26 V R G F I P C W E U J B K D O A;exact Zgs 10 hz.hw V F P x C N s B E YB I un Q A;obtain J|⟨J,S⟩|J:=h.noGPay
+  obtain ⟨M,o⟩|⟨M,o⟩|⟨M,o,l,d⟩|⟨M,o,l,d⟩|⟨M,o,l,d⟩|⟨M,o,l,d⟩|⟨M,o,l,d⟩:=h.ucJ;exact Zcp 4 J o F I P N C V E B av x O K D A;exact Zgs 2 F J h.so o G C N W E U M B K g h.q.hv.2 A;exact Zgs 1 O J d G F P I C W E U M B K D A;exact Zcp 6 J d I G F P g re C A W E U M B K;exact Zcp 17 l d F P V W C I g D E U M B K A;exact Zcp 8 x J d F P g re G I U M C W E B K;exact Zcp 5 J d I F P G x g C W E B K U un A;exact Zcp 7 h.pay.floor x S F P hz.hw I av N C V h.q.ha E B K A;exact Zgs 5 J U av C V F P az E B h.q.ha K I g D A
+  exact Zcp 12 h.so V U uk F YA C N s B K g I Q f;exact Zcp 13 h.so V U uk F YA C N s B g E I Q f;obtain J|J:=ubS h.q.hp (by decide) (3);exact Zai 5 A F YA g J;obtain M|M:=ubV hb0 (by decide) (-3);exact Zcp 20 V C N E B M kz YA uk U YB K I Q f;exact Zgs 3 M az E h.so uk U C N W B g J f K I Q
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 N l hw hf hp cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨d,j,s,V,S,U,m,o,x,M,n,ay,O,g⟩:=h.basics
+  have A:=h.pay.pos
+  have D:=h.pay.pole.1
+  have E:=h.q.he.2
+  have I:=h.q.hi
+  have K:=h.q.hL
+  have P:=h.cz
+  have Q:=h.bi
+  have R:=h.q.hv.2
+  have W:=h.so
+  have f:=h.q.hv.1
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,her,lf⟩:=h.outside N hw hf
+  simp only[Mode53.far,Mode53.spec] at cost
+  obtain ⟨F,B⟩|⟨F,B,J⟩|⟨F,B,J⟩|⟨F,B⟩:=ucN cost hp
+  obtain C|C:=hf;exact ZmD 8 M K A B O W P m S j Q D E C I N;exact ZmD 11 F B W C K A M Q O P U h.q.ha D E f N I;obtain C|C:=hf;exact ZmD 13 B M W V S R K A J O P Q E C I N;exact ZmD 12 B W C K A M J Q O P U h.q.ha D E f N I;obtain C|C:=hf;exact ZiT 5 F M W V S R A B J O P Q E C I N;exact ZiT 6 F ef her C A M U h.q.ha B J f O Q P D N I;obtain C|C:=hf;exact ZiT 26 W M ef K A B V S O R P E Q C I N;exact ZmD 4 K A M B O C U S F P hw her E D R Q I
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev V ie hk hs hv hL hX cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,l,um,j,m,f,x,g,n,S,d,ay,o,rb⟩:=h.basics
+  have A:=h.pay.pos
+  have B:=h.pay.pole.1
+  have C:=h.q.he.2
+  have D:=h.q.hi
+  have I:=h.q.hc
+  have N:=h.q.hv.1
+  have O:=h.so
+  have P:=h.cz
+  have Q:=h.bi
+  have W:=h.q.ha
+  have s:=h.q.hv.2
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v<=r:=by have:=h.q.hv;have:=h.q.hr;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+  obtain J|J:=h.step V
+  specialize eqn J;simp only[Mode53.spec,ubL,ubM] at eqn;obtain ⟨F,K⟩|⟨F,K,U,R⟩|⟨F,K,U,R⟩|⟨F,K,U⟩:=eqn;obtain E|E:=nu;exact ZeR 21 E O hs A S hL K I F P f W Q B C D N V;exact ZeR 16 S O hs j m s A hL K I P Q E F C D V;obtain E|E:=nu;exact ZeR 22 E O hs A S K R I F P f W Q B C D N V;exact ZeR 17 S O hs j m s A K R I P Q E F C D V;obtain E|E:=nu;exact ZeR 23 E O hs A S K R I F P f W Q B C D N V;exact ZeR 18 S O hs j m s A K R I P Q E F C D V;obtain E|E:=nu
+  exact ZeR 19 A lmu E O hs n f S U I C J N W P Q B D;exact ZmD 18 h.q.hs S n x O hs rv A U F I P B Q D J
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;obtain F|F:=nu;exact ZeR 20 F O hs y lmu hL A S o P f W Q B C D N J;exact ZeR 15 hk S O A rv lmu y F n C j o P B J Q D
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,o,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=high.eq
+  have B:=h.pay.pos
+  have C:=h.q.hv.1
+  have D:=h.q.he.2
+  have F:=h.q.hc
+  have J:=h.cz
+  have K:=h.q.hi
+  have M:=h.q.hL
+  have Q:=h.bi
+  have S:=high.w2
+  have U:=h.pay.pole.1
+  have j:=h.q.he.1
+  have n:=h.so
+  have s:=h.q.hv.2
+  have x:=h.q.ha
+  have YA:=h.b0
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have hg:=high.hi
+  have ie:=high.src
+  have hw:r+1<=w:=high.hw
+  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  obtain E|⟨E,YE⟩|⟨E,YE⟩|⟨E,YE⟩:=h.bucket hg
+  specialize one E;simp only[Main,Mode53.spec,ubL,ubM] at one;obtain ⟨I,O,R,YG⟩|⟨I,O,R⟩|⟨I,O,R⟩|⟨I,O⟩|⟨I,O,R,YG⟩|⟨I,O,R⟩|⟨I,O,R,_⟩|⟨I,O⟩:=one;exact Zaa 5 C x I A n s hw YA hg;exact Zaa 12 C x I A n s hw YA hg;exact ZmD 1 hw la n I A yn av o U B O R F J YA hg C;obtain P|P:=ubS h.q.hp (by decide) (6);exact Zah 12 D I n YA A P s x C hg;obtain N|N:=ubS h.q.hp (by decide) (7);exact ZiT 24 n I la P A yn av o M B O F YA J C hg K;exact ZiT 7 I n A av o B M ay O F ie N j Q J E K
+  obtain P|P:=ubS h.q.hp (by decide) (6);obtain N|N:=step53 i (0);exact ZiT 8 I A la o av yn x B YG O F D J C Q hg YA;exact ZmD 2 la n I A B o av yn YG O F x J D C hg N;exact ZiT 9 I n A av o B ay O YG F ie P j Q J E K;obtain P|P:=ubS h.q.hp (by decide) (5);obtain N|N:=step53 i (0);exact Zar 5 D I la A P x YA C hg N;obtain V|V:=ubS h.q.hp (by decide) (4);exact Zaj 5 D lm V s C x hg;obtain f|f:=step53 b (0);obtain YC|⟨YC,YL⟩:=h.cash67;exact ZiT 13 I yn n M B R o YC F V ie C J f E N
+  exact ZiT 12 I yn n av A M B R V D E F J f C YC N;exact ZiT 14 I o av yn la A M V D B R F J hg f C N;obtain ⟨N,W⟩|N|⟨N,W,l,g⟩|⟨N,W,l,g⟩:=h.ueM high;exact ZiT 11 I n A av P D M B ay R F J E C Q N K;obtain V|⟨V,YT⟩:=h.cash67;exact ZmD 5 M B yn R o V F I J A ie P j Q N K E;exact ZmD 10 B M yn R F I J av V Q ie A P j N E K;obtain V|V:=ubS h.q.hp (by decide) (6);obtain f|f:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);exact Zac 13 ay f W;obtain YC|YC:=step53 e (0);exact Zam 7 C I n ie YA A W hg V YC
+  exact ZmD 3 M B n I R o N f F A W J P YC Q E K;exact ZiT 10 I A n M B ay R o N F ie V j J Q E K;exact ZiT 17 A I l n P B M ay R o N F C Q J E K;obtain ⟨P,m⟩|⟨P,m,YD,YB⟩|⟨P,m,YD,YB⟩|⟨P,m,YD,YB,YK⟩|⟨P,m,YD,YB,YK⟩:=h.ubv high;exact ZmD 23 S m I A lm ie av uv B ay O R F Q K J E;obtain N|N:=ubS h.q.hp (by decide) (4);exact Zaj 5 D lm N s C x hg;exact ZmD 6 m YD YB yn S I A lm N Q O R o P F J E;obtain ⟨N,W⟩|N|⟨N,W,l,g⟩|⟨N,W,l,g⟩:=h.ueM high;exact yk 8 P N;exact ZmD 20 YB yn O R o P F I Q S A lm K J N D E
+  exact ZiT 27 ie m l g I A ay O R o P F J Q K W E;exact ZmD 19 g S I A lm B ay O R o P F J D Q K E;obtain N|N:=ubS h.q.hp (by decide) (5);exact Zak 20 C A m lm N ie s hg;exact ZmD 25 ay O R o P YB F I Q A lm ie C J N j E;exact ZmD 16 m YB I A lm ay O R o P F Q ie j J C E;obtain ⟨P,m⟩|P:=se E I;simp only at m;obtain ⟨N,W⟩|⟨N,W,l,g⟩|⟨N,W,l,g⟩|⟨N,W,l,g,YO⟩|⟨N,W,l,g,YO⟩:=h.ubv high;exact ZiT 23 h.pay.floor S W I A lm ie av uv Q B M ay O F J E;obtain V|V:=ubS h.q.hp (by decide) (5)
+  obtain f|⟨f,YH,YJ,YI,YN,YM⟩:=h.vCases;exact ZiT 21 lm W g yn I l A S Q M O o N F J C E;exact Zch 11 D s S A V YH hg f;exact ZmD 7 W l g I A ie V M ay O o N F J Q K E;obtain V|V:=ubS h.q.hp (by decide) (5);obtain f|⟨f,YH,YJ,YI,YN,YM⟩:=h.vCases;exact ZmD 21 g yn I Q A lm W M O o N F V J D E f;exact ZaB 9 D A l S V hg f;obtain ⟨f,YH⟩|f|⟨f,YH,YJ,YI⟩|⟨f,YH,YJ,YI⟩:=h.ueM high;exact yk 8 N f;exact ZaC 22 K S W l A V E f;exact ZiT 20 A W YI I YJ ie V M ay O o N F J Q K E
+  obtain YC|⟨YC,YL,YS,YR,YQ,YP⟩:=h.vCases;exact ZmD 9 K YI A I high.w5 Q ay O o N M V D F J YC E;exact yk 5 YH YL;exact ZmD 17 W g I A lm M ay O o N F Q ie j J C E;exact ZmD 17 W g I A lm M ay O o N F Q ie j J C E;exact ZmD 22 S h.pay.floor yn P A lm av s Q M o O F D J U E
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;obtain d|⟨d,YF⟩|d:=hb2 E;exact ZmD 14 d A la B yn av o U y M D YE YA J K C E;exact ZiT 15 d A la B yn av o U y YF D YE YA J K C E;exact ZmD 0 av yn d S A lm B y M o U YE D J Q E K
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;obtain d|⟨d,YF,YU⟩|d:=hb3 E;exact ZmD 15 d A la B yn av o U y M D cm YA J K C E;obtain ⟨P,m⟩|⟨P,m,YD,YB⟩|⟨P,m,YD,YB⟩|⟨P,m,YD,YB,YK⟩|⟨P,m,YD,YB,YK⟩:=h.ubv high;exact ZiT 25 n av la d yn A lm B y YF Q D J cm E P K;exact ZiT 16 d la YD A B yn y YF o P x cm YA J C E K;obtain N|N:=ubS h.q.hp (by decide) (15);exact ZaB 12 D A S m lm N x E;exact ZiT 18 A d yn YD n m N B y YF o P cm Q J E K;exact ZiT 19 A lm m d n ie B ay y YF o P cm J YA E C
+  exact ZiT 19 A lm m d n ie B ay y YF o P cm J YA E C;exact ZiT 22 h.pay.floor av yn S d A lm Q B M y o U cm D J E
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact ZmD 24 S yn la A av lm B M cm y Q o YE D J U K
+end ube.ubf
+end
+namespace uga.Frame
+open FQ RationalRows ube.ubf
+theorem qBQ (z:wb9) (pay:_A6 .p 16 z):qJs z:=by
+ have h:=pay ⟨43407712,33862928,-21141229,8049874,16097373,-24147107,-6267350,712053,1926343,14431846,562704,3433550,-8463245,3429551,917976,0,798576⟩ (_d3 zXK)
+ dsimp only [qJs,holds,coords,qNW,qval,coord]
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)/2*h
+end uga.Frame
+section
+namespace ube.ubf
+theorem zPy:MixRules62 .aux 256 ⟨229767846,180279917,-276471664,59982684,196294102,-93669528,-88481149,-40651778,52564139,343631922,0,118713784,-52564009,4000000002,6860284,0,750157⟩ 1235357:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT yW h lev hb0 hz cost mix
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,l,um,s,uv,av,uk,ur,ue,yn,U,ay,cm,rb⟩:=h.basics
+  have A:=h.pay.pole.1
+  have C:=h.limit
+  have D:=h.q.hc
+  have E:=h.q.hv.2
+  have G:=h.q.he.1
+  have I:=h.q.hL
+  have K:=h.bi
+  have M:=h.q.hr
+  have N:=h.cz
+  have Q:=h.q.hv.1
+  have n:=h.q.hi
+  have o:=h.so
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ez,R,O,kz,x,az,ar⟩:=h.noG hz
+  simp only[Zero,ubq,auxSpec] at mix
+  change Zero45 _ _ _ _ _ at cost
+  obtain ⟨B,F,YD,W⟩|⟨B,F⟩|⟨B,F⟩|⟨B,F⟩|⟨B,F⟩:=cost
+  obtain ⟨V,J,j,m⟩|⟨V,J,j,m,YC⟩:=uqn (mix) B (by decide);obtain P|P:=ubS h.q.hp (by decide) (0);obtain S|S:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);exact ZlC 13 o S K x O W m F R Q A P D M N;obtain YA|YA:=step53 i (0);exact ZlC 21 W m F B O Q ue D K A P C S U YA N;exact Zcs 0 hz.hw o B W m F R ez Q D ar M A U YA N;exact ZlC 20 h.b0 o B W m F R C P ez E A U D n N;exact ZlC 11 B o O R C re W YC F K n D A l U m;obtain ⟨V,J⟩|⟨V,J,j⟩:=uhz (mix) B (by decide);obtain P|⟨P,YB⟩|P:=h.noGPay
+  exact Zae 9 G B P az o hz.hw h.b0 E Q;exact ZlC 16 E R B O hz.hw K C F J I M D G U P N;obtain ⟨S,f⟩|⟨S,f⟩|⟨S,f,g,d⟩|⟨S,f,g,d⟩|⟨S,f,g,d⟩|⟨S,f,g,d⟩|⟨S,f,g,d⟩:=h.ucJ;exact ZlC 16 E R B O hz.hw K C F J I M D G U S N;exact ZlC 12 B f F J I C R D K ez n s U uv l N;exact ZlC 27 hz.hw B C O R E K F J I D G s U l N;exact ZlC 22 F J I B K C O E R D s U G Q l N;exact ZlC 23 F J I B K C O E Q M D G s l U N;exact ZlC 14 E B O hz.hw K C F J I M D G s l U N;exact ZlC 14 E B O hz.hw K C F J I M D G s l U N
+  exact ZlC 15 E R B O hz.hw K C F j I M D G A U J
+  obtain ⟨V,J⟩:=ugc (mix) B (by decide);exact ZlC 17 E R B O hz.hw K C F J I M D G A U N
+  obtain ⟨V,J⟩:=ugT (mix) B (by decide);obtain P|⟨P,YB⟩|P:=h.noGPay;exact Zaq 15 G B P az o hz.hw h.b0 E Q;exact ZlC 19 E R B O hz.hw K C F J I M D G U P N;exact ZlC 18 E R B O hz.hw K C F J I M D G A U N;obtain ⟨V,J,j⟩|⟨V,J,j⟩|⟨V,J⟩:=uqo (mix) B (by decide);exact ZlC 26 F j ez o K I C B x uk s A D n U N;exact ZlC 25 F j ez o K I C B x uk s A D n U J;exact ZlC 24 F J ez o K I C V x uk s A D n U N
+ ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 Q S hw hf hp cost mix
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨l,s,x,V,n,j,d,o,g,m,R,ay,U,rb⟩:=h.basics
+  have A:=h.pay.pole.1
+  have E:=h.limit
+  have F:=h.q.hi
+  have I:=h.q.he.1
+  have K:=h.q.hL
+  have P:=h.cz
+  have W:=h.so
+  have f:=h.b0
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,her,lf⟩:=h.outside Q hw hf
+  obtain ⟨cost,more⟩:=cost
+  simp only[ubq,auxSpec] at mix
+  obtain ⟨B,C⟩|⟨B,C⟩|⟨B,C,M⟩|⟨B,C,M⟩|⟨B,C⟩:=cost
+  obtain ⟨J,D⟩|⟨J,D,O⟩:=ulh (ucN mix hp) B (by decide);exact Zoq 25 f C W B D K V A E R U gr Q S I F P;exact Zoq 26 f C W B O K V A E R U gr Q S I F P
+  obtain ⟨J,D,O⟩:=uet (ucN mix hp) B (by decide);obtain N|N:=hf;exact Zoq 27 f W B C O K V E S N F A R U I Q P;exact Zoq 11 B W N C O K j S f h.q.hv.1 h.q.ha A R U I Q P;obtain ⟨J,D,O⟩|⟨J,D⟩:=umh (ucN mix hp) B (by decide);obtain N|N:=hf;exact Zjn 0 f M W J O D V E S N F A R U I Q P;exact Zoq 12 J M j N W O S D f F A R U gr Q I P;exact Zjn 4 Q gr U M J E hw her S D K V A h.bi R F P
+  obtain ⟨J,D⟩:=uqh (ucN mix hp) B (by decide);exact Zjn 2 Q gr U B E hw her S M D K V A h.bi R F P
+  obtain ⟨J,D⟩:=uqi (ucN mix hp) B (by decide);exact Zjn 3 Q gr U B E hw her S C D K V A h.bi R F P
+ ·intro k r e w a H G c b v i p T u z L xT yT yW h lev Q P hk hs hv hL hX cost mix
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,d,g,V,x,W,l,j,o,s,O,ay,m,rb⟩:=h.basics
+  have A:=h.pay.pole.1
+  have B:=h.q.he.1
+  have D:=h.q.hc
+  have F:=h.so
+  have I:=h.cz
+  have J:=h.q.hi
+  have K:=h.bi
+  have N:=h.limit
+  have f:=h.q.hr
+  have n:=h.q.hv.1
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v<=r:=by have:=h.q.hv;have:=f;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+  obtain ⟨R,nu2,lmu2,xmu2,nuq2,rest2,eqn2⟩:=mix
+  obtain ⟨U67,nu,lmu,xmu,nuq,um67,ur67⟩:=uq7 nu lmu xmu nuq nu2 lmu2 xmu2 nuq2
+  obtain E|E:=h.step Q
+  specialize eqn E;simp only[Mode53.spec,ubL,ubM] at eqn;specialize eqn2 E;simp only[ubq,auxSpec] at eqn2;obtain ⟨⟨wx0,wx1⟩,⟨wx2,wx3⟩⟩|⟨⟨wx0,wx1,wx2,wx3⟩,⟨wx4,wx5,wx6,wx7⟩⟩|⟨⟨wx0,wx1,wx2,wx3⟩,⟨wx4,wx5,wx6,wx7⟩⟩|⟨⟨wx0,wx1,wx2⟩,⟨wx3,wx4,wx5⟩⟩:=u1e eqn eqn2 um67 ur67 (by decide);obtain C|C:=nu;obtain S|S:=ubS h.q.hp (by decide) (134);exact Ztc 1 hs F hk C P S wx1 wx3 W hL A O D wx0 h.q.ha n Q I;exact Ztb 27 wx1 wx3 hL V C wx0 F K A Q hs P D J O S B I;exact Ztb 26 wx1 wx3 hL F K V hs N C P J A O wx0 D B Q I
+  obtain C|C:=nu;exact Ztc 2 C F hs wx3 wx7 W wx1 K P wx0 D h.q.ha A O n Q B I;exact Ztc 0 wx3 wx7 wx1 F K V hs N C P J A O wx0 D B Q I;obtain C|C:=nu;exact Ztc 3 C F hs wx3 wx7 W wx1 K P wx0 D h.q.ha A O n Q B I;exact Ztc 4 wx3 wx7 wx1 F K V hs N C P J A O wx0 D B Q I;exact Zjn 7 wx2 wx5 wx0 F K j hs A N O D P J f E B I
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y
+  have y2:=rest2 (by omega);simp only[ubq,auxSpec] at y2
+  have y71:-768+3*U67<=yT:=Zaf 7 y um67
+  have w71:-1024+2*U67<=yW:=Zaf 5 y2 ur67;obtain U|U:=nu;exact Ztb 25 y71 w71 lmu U W o F hs P K J A O m f E B I;exact Ztb 24 y71 w71 lmu F K j hs U N P rv f A O m E B I
+ ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 high cost restY mainY _
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,x,um,g,uv,av,uk,ur,ue,yn,W,ay,cm,rb⟩:=h.basics
+  have B:=high.eq
+  have C:=h.pay.pole.1
+  have D:=h.q.he.1
+  have E:=h.q.hc
+  have F:=h.q.hv.1
+  have M:=h.cz
+  have N:=h.q.hi
+  have O:=h.q.hL
+  have Q:=high.w2
+  have S:=h.so
+  have f:=h.bi
+  have j:=h.b0
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have d:=high.hi
+  have n:=high.src
+  have hw:r+1<=w:=high.hw
+  obtain ⟨l,la,lb⟩:=h.peak high
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  obtain K|⟨K,s⟩|⟨K,s⟩|⟨K,s⟩:=h.bucket d
+  specialize one K;simp only[Main,Mode53.spec,ubL,ubM] at one
+  have extra:=mainY K;simp only[Main,ubq,auxSpec] at extra;obtain ⟨A,J,I,YA⟩|⟨A,J,I⟩|⟨A,J,I⟩|⟨A,J⟩|⟨A,J,I,YA⟩|⟨A,J,I⟩|⟨A,J,I,_⟩|⟨A,J⟩:=one
+  obtain ⟨o,V,P,YG⟩:=wcn (extra) A (by decide);exact Zaa 9 F h.q.ha A B S h.q.hv.2 hw j d
+  obtain ⟨o,V,P⟩:=wco (extra) A (by decide);exact Zaa 16 F h.q.ha A B S h.q.hv.2 hw j d
+  obtain ⟨o,V,P⟩:=uqj (extra) A (by decide);exact Zoq 19 B n S A hw I P J E C W j av x d F M
+  obtain ⟨o,V⟩:=uqk (extra) A (by decide);exact Zoq 13 A S B J V O n E j C W av F x d D M
+  obtain ⟨o,V,P,YG⟩:=uql (extra) A (by decide);exact Zoq 14 A S B YA YG n J E j C W av F x d D M
+  obtain ⟨o,V,P⟩:=uqm (extra) A (by decide);obtain R|R:=ubS h.q.hp (by decide) (89);exact Zoq 16 A S n B R I P O E j C W av F x d M;obtain ⟨m,YC⟩|m|⟨m,YC,YF,YH⟩|⟨m,YC,YF,YH⟩:=h.ueM high;exact Zoq 18 A av B S I P n O j E N W d m R D M;exact Zjn 5 I P O g A C E f W B m n R D N K M;obtain YB|YB:=ubS h.q.hp (by decide) (90);exact Zoq 17 A S n B YB I P O E j g x W F YC d M;exact Zoq 15 A S B I P O j d n E N g x W YB D M;exact Zoq 23 B YF A S I P O E N g x W j h.q.he.2 F d M
+  obtain ⟨o,V,P,_⟩:=uiO (extra) A (by decide);obtain ⟨R,U⟩|⟨R,U,YE,YD⟩|⟨R,U,YE,YD⟩|⟨R,U,YE,YD,YI⟩|⟨R,U,YE,YD,YI⟩:=h.ubv high;exact Zjn 9 Q av A B l I P J W R E n D f K N M;obtain m|m:=ubS h.q.hp (by decide) (85);exact Zoq 24 l A f Q n m I P J E h.q.ha g x W d F M;exact Zjn 1 D B A U m n I P J E f g x W K N M;exact Zjn 6 high.w5 U l A Q n I P J g W E f x K N M;exact Zjn 8 U A B l I P J g W E n D f x K N M;exact Zjn 8 U A B l I P J g W E n D f x K N M
+  obtain ⟨o,V⟩:=ued (extra) A (by decide);obtain ⟨R,U⟩|R:=se K A;simp only at U;exact Zjn 10 Q A B l V U O g C W E f K n D N M;exact Zjn 11 Q R B l J V O g C W E f K n D N M
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y
+  have y2:=restY (by omega);simp only[ubq,auxSpec] at y2;exact Zoq 20 B av S Q l y y2 O F f j C W s K D M
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y
+  have y2:=restY (by omega);simp only[ubq,auxSpec] at y2;exact Zoq 21 B av S Q l y y2 O F f j C W cm K D M
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y
+  have y2:=restY (by omega);simp only[ubq,auxSpec] at y2;exact Zoq 22 B av S Q l K y y2 O F f N C W s D M
+end ube.ubf
+end
+namespace uga.Frame
+open FQ RationalRows ube.ubf
+theorem xfo (z:wb9) (pay:_AV .aux 256 z):xpn z:=by
+ have h:=pay ⟨229767846,180279917,-276471664,59982684,196294102,-93669528,-88481149,-40651778,52564139,343631922,0,118713784,-52564009,4000000002,6860284,0,750157⟩ (1235357) (_d3 zPy)
+ dsimp only [xpn,holds,coords,xce,qval,coord]
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)/2*h
+end uga.Frame
+section
+namespace ube.ubf
+theorem qhW:EvenRules53 128 ⟨71768301,55442655,-76734023,25756310,18118014,-41662048,-25151322,4821241,6428441,66493290,0,-9642475,120,0,0,0,0⟩:=by
+ constructor
+ ·intro k r e w a H c b v i p T u h lev hb0 hz cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,f,l,av,d,ur,ue,V,ya,Q,cm,rb⟩:=h.basics
+  have A:=h.q.he.2
+  have B:=h.q.hc
+  have C:=h.q.hi
+  have D:=h.pay.pole.1
+  have G:=h.bi
+  have I:=h.q.hv.1
+  have m:=h.so
+  have g:=h.q.he.1
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨n,j,M,kz,o,R,ar⟩:=h.noG hz
+  obtain K|K|K:=cost
+  obtain F|⟨F,P,U,S,YD,x⟩:=h.vCases;obtain L|⟨L,s,YC,YB,YA⟩:=h.uCases;obtain ⟨O,J⟩|⟨O,J⟩|⟨O,J,N,W⟩|⟨O,J,N,W⟩|⟨O,J,N,W⟩|⟨O,J,N,W⟩|⟨O,J,N,W⟩:=h.ucJ;obtain E|E:=ubS h.q.hp (by decide) (0);exact Zbz 12 h.q.hs O V K M E L B G C I;exact Zbz 2 K O R m G L B Q E A C F;obtain E|E:=ubS h.q.hp (by decide) (0);exact Zbz 11 h.q.hs D V K M E L B G C I;exact Zbz 1 K D J m G L Q B F E A C;obtain E|E:=ubS h.q.hp (by decide) (0);exact Zab 21 A N E K J;exact Zbz 0 K D R m G L B Q E A C F
+  obtain E|E:=ubS h.q.hp (by decide) (0);exact Zab 21 A N E K J;exact Zbz 0 K D R m G L B Q E A C F;obtain E|E:=ubS h.q.hp (by decide) (0);exact Zab 21 A N E K J;exact Zbz 0 K D R m G L B Q E A C F;obtain E|E:=ubS h.q.hp (by decide) (0);exact Zab 21 A N E K J;exact Zbz 4 D J R M E G n A L B Q F;obtain E|E:=ubS h.q.hp (by decide) (0);exact Zab 21 A N E K J;exact Zbz 4 D J R M E G n A L B Q F;exact Zbz 7 s R K j B G d C Q A L F;exact Zbz 5 D V x B K m G kz n C F
+  obtain ⟨F,P⟩|⟨F,P⟩|⟨F,P,U,S⟩|⟨F,P,U,S⟩|⟨F,P,U,S⟩|⟨F,P,U,S⟩|⟨F,P,U,S⟩:=h.ucJ;exact Zbz 6 F j K M hz.hw R V Q B G C I;exact Zbz 8 K f P h.limit j B Q G n l C un;exact Zbz 9 f K M R V F g Q B G C I;exact Zbz 9 f K M R V F g Q B G C I;exact Zbz 9 f K M R V F g Q B G C I;exact Zbz 10 f K M hz.hw R V F Q B G C I;exact Zbz 10 f K M hz.hw R V F Q B G C I;exact Zbz 3 o f V d K m G B n A C
+ ·intro k r e w a H G c b v i p T u h lev hb0 C J hw
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨f,U,V,I,R,M,K,S,W,B,Q,L,m,j⟩:=h.basics
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain D|D:=ubV hb0 (by decide) (0)
+  obtain A|⟨A,P,F,O,N,E⟩:=h.vCases;exact Ztd 2 I C B K h.q.hc hw h.so h.q.hK h.bi h.q.hi h.q.he.1 A;exact Zst 26 D h.pay.pole.1 C B h.so h.b0 E h.q.hc F J A h.q.hi;exact Zst 20 h.so I C D hw M B L h.q.hc h.bi J h.q.he.2 h.q.hi
+ ·intro k r e w a H G c b v i p T u h lev hb0 high
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,W,uv,x,uk,ur,ue,V,ya,m,s,rb⟩:=h.basics
+  have A:=high.eq
+  have B:=h.q.he.1
+  have C:=h.q.hi
+  have D:=h.q.hc
+  have L:=h.so
+  have M:=h.bi
+  have N:=h.q.hv.1
+  have Q:=h.b0
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have f:=high.hi
+  have S:=high.src
+  have hw:r+1<=w:=high.hw
+  obtain ⟨j,la,lb⟩:=h.peak high.toHigh53
+  obtain O|O:=ubV hb0 (by decide) (2)
+  obtain E|E:=ubS h.q.hp (by decide) (51);obtain I|I:=step53 i (0);obtain K|K:=step53 e (0);exact Zan 6 N L Q O A h.q.ha I f E K;obtain F|⟨F,g⟩:=h.cash67;exact Zst 10 A V la L O W E F M s Q f K;obtain J|⟨J,YG,l,YF,YE⟩:=h.uCases;exact Zst 12 A F V la L O E J M s Q f K;exact Zar 19 h.q.he.2 Q L O A E I l N f;exact Zst 13 A W x V la O L s Q f S N I;obtain I|⟨I,n⟩|⟨I,n⟩|⟨I,n⟩:=h.bucket f;obtain K|⟨K,R⟩:=h.cash67;obtain F|F:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0)
+  exact Ztd 3 W K L M D A F m S E B I C;obtain J|J:=step53 k (77);exact Zst 25 f F W K L S D Q N E J B;exact Ztd 0 O f F E L S W K D M J C;obtain F|⟨F,g,d,YB,YA⟩:=h.uCases;obtain J|J:=ubS h.modT (by decide) (0);exact Zac 2 K J F;obtain P|P:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);exact Ztd 5 J L M F D A P m S E B I C;obtain U|U:=step53 k (77);exact Ztd 6 J f P L S F D Q N E U B;exact Ztd 1 O J f P E L S F D M U C;obtain J|J:=ubS h.q.hp (by decide) (52)
+  exact Zst 23 C K L O A J uv D m Q N d f;exact Zst 27 O K A L M m D I uv F J B C;exact Zst 22 la W x V S L A O hw n Q I N;exact Zaa 24 N h.q.ha L A h.q.hv.2 O hw Q I;exact Zaa 25 N h.q.ha L A h.q.hv.2 O hw Q I;obtain E|⟨E,o⟩|⟨E,o⟩|⟨E,o⟩:=h.bucket f;obtain I|⟨I,n⟩:=h.cash67;obtain K|⟨K,R,YD,YI,YH,YC⟩:=h.vCases;obtain F|F|F:=high.step66 (0) C B h.pay.pole.1;exact Ztd 10 high.w2 V O F W D M S B I E K;exact Ztd 4 W I V O A j F D M C B E K;exact Ztd 9 O high.w5 j W I M C D m F B E K
+  exact Zst 11 A h.pay.pole.1 O high.w2 YC V D M R S E C K;obtain K|⟨K,R,YD⟩:=h.fix;exact yk 6 I K;obtain F|⟨F,g,d,YB,YA⟩:=h.uCases;obtain J|J:=ubS h.q.hp (by decide) (42);exact Zst 14 j I O A J F D V E M h.q.hv.2 h.q.ha R;obtain P|P:=ubS h.modT (by decide) (0);exact Zac 2 I P F;obtain U|U:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0);exact Ztd 8 P F D M O C A U m J B E R;exact Ztd 7 P O A j U F m D M C B E R;obtain J|J:=ubS h.q.hp (by decide) (43);exact Zst 21 S I M O j A J um D m E d R
+  exact Zst 24 I um D m A O high.w5 M C J E B R;exact Zst 15 j W x V A la L M o E S B C;obtain I|I:=ubS h.modT (by decide) (750);exact Zst 16 j W x V A la L M s E S B C;obtain K|K:=ubS h.modT (by decide) (1684);exact Zst 18 j I x V A la L M s E S B C;exact Zst 19 j K x V A la L M s E S B C;exact Zst 17 j W x V A la L M s o S B C
+end ube.ubf
+end
+namespace uga.Frame
+open FQ RationalRows ube.ubf
+theorem qZR (z:wb9) (pay:_A6 .even 128 z):xeo z:=by
+ have h:=pay ⟨71768301,55442655,-76734023,25756310,18118014,-41662048,-25151322,4821241,6428441,66493290,0,-9642475,120,0,0,0,0⟩ (_d5 qhW)
+ dsimp only [xeo,holds,coords,xdc,qval,coord]
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)/2*h
+end uga.Frame
+section
+namespace ube.ubf
+theorem qtE:JRulesB72 .e .psi 1024 ⟨2890143354,2890143354,-2837316061,586475202,1926948004,-2513423066,-440371027,0,4000000010,4000000010,51342310,743288458,-1058562203,4000000002,101170946,0,57632138⟩ 0 33797323:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT yW yJ h lev hb0 hz cost mix jet _ _ _
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,m,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=le_max_right (T-2) 0
+  have C:=h.q.hc
+  have D:=h.q.hv.1
+  have E:=h.q.hL
+  have G:=h.q.he.2
+  have I:=h.q.hi
+  have J:=h.cz
+  have K:=h.limit
+  have M:=h.q.he.1
+  have N:=h.q.hr
+  have S:=h.pay.pos
+  have f:=h.q.hv.2
+  have g:=h.pay.pole.1
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ez,R,P,kz,YE,az,ar⟩:=h.noG hz
+  simp only[Zero,ubq,psiSpec] at mix
+  change Zero45 _ _ _ _ _ at cost
+  simp only[Zero,urn,eSpec] at jet
+  obtain ⟨B,F,YK,x⟩|⟨B,F⟩|⟨B,F⟩|⟨B,F⟩|⟨B,F⟩:=cost
+  ·have U:0<=yJ:=by clear*-jet B h;have:=h.cz;omega
+   obtain ⟨YB,d,YG,YI⟩|⟨YB,d,YG,YI,YL⟩:=uqn (mix) B (by decide)
+   ·obtain O|O:=ubS h.q.hp (by decide) (7)
+    ·obtain Q|Q:=ubS h.q.hp (by decide) (0)
+     ·obtain j|j:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0)
+      ·obtain ⟨YC,o⟩|⟨YC,o⟩|⟨YC,o,l,YF⟩|⟨YC,o,l,YF⟩|⟨YC,o,l,YF⟩|⟨YC,o,l,YF⟩|⟨YC,o,l,YF⟩:=h.ucJ
+       ·exact ZsI 26 h.q.hK R B P re S x U F D YC A I C J
+       ·obtain YH|YH:=step53 i (0)
+        ·exact ZsI 24 N B P R re S x U F m un A h.bi h.b0 C J
+        ·exact ZsI 25 S x U F R ez D B hz.hw N g A C J YH
+       ·exact Zab 21 G l Q B o
+       ·exact Zab 21 G l Q B o
+       ·exact Zab 21 G l Q B o
+       ·exact Zab 21 G l Q B o
+       ·exact Zab 21 G l Q B o
+      ·exact ZfW 20 K j ya R B P re S x U F D g A I C J
+     ·exact ZsI 23 h.b0 h.so B P R Q S x U F m g A I C J
+    ·exact ZfX 6 uv B h.pay.floor az h.so m U x F ez O M I h.b0 A C J
+   ·exact ZsI 22 YE B P R ue S x U F un I g A C YI
+  ·have U:-2048<=yJ:=by clear*-jet B h;have:=h.cz;omega
+   obtain ⟨YB,d⟩|⟨YB,d,YG⟩:=uhz (mix) B (by decide)
+   ·obtain ⟨O,n⟩|⟨O,n⟩|⟨O,n,YD,YA⟩|⟨O,n,YD,YA⟩|⟨O,n,YD,YA⟩|⟨O,n,YD,YA⟩|⟨O,n,YD,YA⟩:=h.ucJ
+    ·exact ZfX 3 n h.pay.floor F U E av R B P N A M f C D J
+    ·exact Zlx 27 B rb n U F K R m O E ez G I A C J
+    ·exact ZfX 23 O m YA K B P I F U E M N A D C J
+    ·exact ZfX 20 YA F U E B P K R G I m A D C J un
+    ·exact ZfW 19 yn ya YA B YD P ue re m un F U E D A C J
+    ·obtain Q|⟨Q,W⟩|Q:=h.noGPay
+     ·exact Zae 11 M B Q az h.so hz.hw h.b0 f D
+     ·exact yk 8 O Q
+     ·obtain j|j|j|⟨j,YJ⟩|j|j|j:=h.zero67
+      ·exact yk 8 O j
+      ·exact gk 0 n j
+      ·exact ZfX 21 O m j K B P I F U E N A M D C J
+      ·exact ZfX 10 YJ K B P ue m un F U E D re N A C J
+      ·exact ZfX 25 O YA j m U B P I F E M D A N C J
+      ·exact ZfX 11 j K B P ue m un U F E re D A N C J
+      ·exact ZfX 22 O m j K B P I U M F E D A N C J
+    ·exact ZfX 7 P YA B F U E K R ez G I m A un C J
+   ·exact ZsI 27 rb U F E m B P R um A ez M C D d
+  ·have U:-4096<=yJ:=by clear*-jet B h;have:=h.cz;omega
+   obtain ⟨YB,d⟩:=ugc (mix) B (by decide)
+   obtain O|⟨O,n⟩|O:=h.noGPay
+   ·exact Zae 16 M B O az h.so hz.hw h.b0 f D
+   ·exact ZfX 2 n h.pay.floor F U E av R B P N A M f C D J
+   ·obtain ⟨Q,W⟩|⟨Q,W⟩|⟨Q,W,s,V⟩|⟨Q,W,s,V⟩|⟨Q,W,s,V⟩|⟨Q,W,s,V⟩|⟨Q,W,s,V⟩:=h.ucJ
+    ·exact ZfX 5 W O U F E av R B P N f A M C J D
+    ·exact ZfX 0 B O W U F E K R ez G I A m un C J
+    ·exact ZfX 24 Q m V K B P I F U E M N A D C J
+    ·exact ZfX 19 V F U E B P K R G I m A D C J un
+    ·exact ZfX 12 N V B s P ue R F U E m A D un C J
+    ·exact ZfX 15 O V B U E F K R ez G m A I un C J
+    ·exact ZfX 8 P V B F U E K R ez G I m A un C J
+  ·have U:-4096<=yJ:=by clear*-jet B h;have:=h.cz;omega
+   obtain ⟨YB,d⟩:=ugT (mix) B (by decide)
+   obtain O|⟨O,n⟩|O:=h.noGPay
+   ·exact Zaq 17 M B O az h.so hz.hw h.b0 f D
+   ·exact ZfX 1 n h.pay.floor F U E av R B P N A M f C D J
+   ·obtain ⟨Q,W⟩|⟨Q,W⟩|⟨Q,W,s,V⟩|⟨Q,W,s,V⟩|⟨Q,W,s,V⟩|⟨Q,W,s,V⟩|⟨Q,W,s,V⟩:=h.ucJ
+    ·exact ZfX 4 W O U F E av R B P N f A M C J D
+    ·exact ZfX 14 B O W U F E K R ez G I A m un C J
+    ·exact ZfX 17 V K B P I F U E R M m un A C D J
+    ·exact ZfX 18 V F U E B P K R G I m A D C J un
+    ·exact ZfX 13 N V B s P ue R F U E m A D un C J
+    ·exact ZfX 16 O V B U E F K R ez G m A I un C J
+    ·exact ZfX 9 P V B F U E K R ez G I m A un C J
+  ·have U:-4096<=yJ:=by clear*-jet B h;have:=h.cz;omega
+   obtain ⟨YB,d,YG⟩|⟨YB,d,YG⟩|⟨YB,d⟩:=uqo (mix) B (by decide)
+   ·exact Zmx 0 uk m S F U E B YE kz ez A G I C J
+   ·exact Zmx 1 uk m S F U E B YE kz ez A G I C d
+   ·exact Zmx 2 uk m S F U E YB YE kz ez A G I C J
+ ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 Q U hw hf hp cost mix jet
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,l,n,W,d,V,x,g,ue,j,m,ay,S,rb⟩:=h.basics
+  have A:=le_max_right (T-2) 0
+  have B:=h.pay.pole.1
+  have E:=h.q.hi
+  have F:=h.q.hL
+  have I:=h.pay.pos
+  have N:=h.q.he.1
+  have O:=h.cz
+  have o:=h.b0
+  have s:=h.q.hv.1
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,her,lf⟩:=h.outside Q hw hf
+  obtain ⟨cost,more⟩:=cost
+  simp only[ubq,psiSpec] at mix
+  have R:-4096<=yJ:=by norm_num[urn,eSpec] at jet;exact jet
+  obtain ⟨C,D⟩|⟨C,D⟩|⟨C,D,P⟩|⟨C,D,P⟩|⟨C,D⟩:=cost
+  obtain ⟨K,M⟩|⟨K,M,f⟩:=ulh (ucN mix hp) C (by decide);obtain J|J:=hf;exact Zor 8 lf h.pay.floor D V R F x h.q.hK J U h.q.hv.2 E B A O S Q;exact Zjo 24 C D h.so J I R F V s E o B j m A N O S Q;obtain J|J:=hf;exact Zpr 10 n K D h.so W U N R I F o A J E O S Q;exact Zjo 24 C D h.so J I R F V s E o B j m A N O S Q
+  obtain ⟨K,M,f⟩:=uet (ucN mix hp) C (by decide);obtain J|J:=hf;exact Zpr 9 n C h.so W U N R I D F o A J E O S Q;exact Zjo 11 C h.so J I D R F V s E o B j m A N O S Q;obtain ⟨K,M,f⟩|⟨K,M⟩:=umh (ucN mix hp) C (by decide);exact Zpr 11 n ef P C W I R U her M o A gr E O S Q;exact Zor 6 h.pay.floor V P K hw U her gr R F W B A E O S Q
+  obtain ⟨K,M⟩:=uqh (ucN mix hp) C (by decide);exact Zor 4 h.pay.floor V C hw U her gr P R F W B A E O S Q
+  obtain ⟨K,M⟩:=uqi (ucN mix hp) C (by decide);exact Zor 5 h.pay.floor V C hw U her gr D R F W B A E O S Q
+ ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev U j hk hs hv hL hX cost mix jet logs
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,x,n,S,g,m,d,o,l,W,f,ay,s,rb⟩:=h.basics
+  have A:=le_max_right (T-2) 0
+  have B:=h.pay.pos
+  have C:=h.q.he.1
+  have E:=h.q.hi
+  have F:=h.pay.pole.1
+  have K:=h.q.hc
+  have O:=h.cz
+  have P:=h.so
+  have Q:=h.b0
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v<=r:=by have:=h.q.hv;have:=h.q.hr;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+  obtain ⟨R,nu2,lmu2,xmu2,nuq2,rest2,eqn2⟩:=mix
+  obtain ⟨U67,nu,lmu,xmu,nuq,um67,ur67⟩:=uq7 nu lmu xmu nuq nu2 lmu2 xmu2 nuq2
+  obtain ⟨D,nu3,lmu3,xmu3,nuq3,rest3,eqn3⟩:=jet
+  obtain J|J:=h.step U
+  specialize eqn J;simp only[Mode53.spec,ubL,ubM] at eqn;specialize eqn2 J;simp only[ubq,psiSpec] at eqn2;specialize eqn3 J;simp only[urn,eSpec] at eqn3
+  obtain ⟨U75,nu,lmu,xmu,nuq,lo,ud⟩:=uq7 nu lmu xmu nuq nu3 lmu3 xmu3 nuq3;obtain ⟨⟨wx0,wx1⟩,⟨wx2,wx3⟩,N⟩|⟨⟨wx0,wx1,wx2,wx3⟩,⟨wx4,wx5,wx6,wx7⟩,N⟩|⟨⟨wx0,wx1,wx2,wx3⟩,⟨wx4,wx5,wx6,wx7⟩,N⟩|⟨⟨wx0,wx1,wx2⟩,⟨wx3,wx4,wx5⟩,N⟩:=wfv eqn (lo.trans um67) eqn2 (lo.trans ur67) eqn3 ud (by decide);obtain I|I:=nu;exact ZjT 10 hs P I m S F B wx1 N hL Q wx0 E A C W f U K O;exact Zor 15 n S P hs j C N B wx1 hL Q A I wx0 E U K O;obtain I|I:=nu;exact ZjT 12 hs P I B wx3 N wx1 m h.q.hv.1 Q wx0 E F W f A C U K O
+  exact Zor 16 n S P hs j C N B wx3 wx1 Q A I wx0 E U K O;obtain I|I:=nu;exact ZjT 11 hs P I m S F B wx3 N wx1 Q wx0 E A C W f U K O;exact Zor 17 n S P hs j C N B wx3 wx1 Q A I wx0 E U K O;obtain I|I:=nu;exact ZjT 9 B wx2 N lmu I P hs J Q W f j C F o x A E K O;exact Zpr 8 d S B h.q.hs hs wx2 N wx0 rv h.q.hr J A C E K O
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y
+  have y2:=rest2 (by omega);simp only[ubq,psiSpec] at y2
+  have y71:-3072+3*U67<=yT:=Zaf 1 y um67
+  have w71:-2048+2*U67<=yW:=Zaf 3 y2 ur67
+  have N:=rest3 (by omega);norm_num[urn,eSpec] at N;obtain V|V:=nu;exact ZjT 13 h.q.hs y71 lmu P V hs B N m h.q.hv.1 Q E F W f A C O s J;exact Zor 7 P o S h.q.hs hs y71 lmu V rv N Q B A E C O s J
+ ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 high cost restY mainY jr jm logs ex
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,s,uv,l,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=le_max_right (T-2) 0
+  have B:=high.eq
+  have D:=h.q.hc
+  have E:=h.q.he.1
+  have F:=h.q.hv.1
+  have K:=h.cz
+  have N:=h.q.hi
+  have O:=h.pay.pos
+  have P:=h.q.hL
+  have S:=high.w2
+  have U:=h.pay.pole.1
+  have o:=h.b0
+  have x:=h.so
+  have YL:=high.w5
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have hg:=high.hi
+  have m:=high.src
+  have hw:r+1<=w:=high.hw
+  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  obtain I|⟨I,YE⟩|⟨I,YE⟩|⟨I,YE⟩:=h.bucket hg
+  ·specialize one I
+   simp only[Main,Mode53.spec,ubL,ubM] at one
+   have extra:=mainY I
+   simp only[Main,ubq,psiSpec] at extra
+   specialize jm I
+   simp only[Main,urn,eSpec] at jm
+   obtain ⟨C,M,R,g⟩|⟨C,M,R⟩|⟨C,M,R⟩|⟨C,M⟩|⟨C,M,R,g⟩|⟨C,M,R⟩|⟨C,M,R,_⟩|⟨C,M⟩:=one
+   ·have V:-4096<=yJ:=by clear*-jm C;omega
+    obtain ⟨YD,YC,YI,YO⟩:=wcn (extra) C (by decide)
+    exact Zaa 11 F h.q.ha C B x h.q.hv.2 hw o hg
+   ·have V:0<=yJ:=by clear*-jm C;omega
+    obtain ⟨YD,YC,YI⟩:=wco (extra) C (by decide)
+    exact Zaa 18 F h.q.ha C B x h.q.hv.2 hw o hg
+   ·have V:-2048<=yJ:=by clear*-jm C;omega
+    obtain ⟨YD,YC,YI⟩:=uqj (extra) C (by decide)
+    exact Zjo 23 hw m x C B O R V M l U yn ya A o hg D K F
+   ·have V:-2048<=yJ:=by clear*-jm C;omega
+    obtain ⟨YD,YC⟩:=uqk (extra) C (by decide)
+    obtain Q|Q:=ubS h.q.hp (by decide) (460)
+    ·exact Zjo 18 m x C B Q O M V P l o U A F yn ya D K hg
+    ·exact Zor 9 l C B x s O M V P o A m Q E I N D K
+   ·have V:-4096<=yJ:=by clear*-jm C;omega
+    obtain ⟨YD,YC,YI,YO⟩:=uql (extra) C (by decide)
+    obtain Q|Q:=ubS h.q.hp (by decide) (409)
+    ·exact Zjo 19 m x C B Q O g V M l o U A F yn ya D K hg
+    ·obtain ⟨J,W⟩|J|⟨J,W,d,j⟩|⟨J,W,d,j⟩:=h.ueM high
+     ·exact Zor 1 C x l B O g V I M o m Q J A N D E K
+     ·exact Zor 11 l s V O g C M A B J m Q E D K I N
+     ·exact Zor 2 C J s x B m O g V M N o A E hg W D K
+     ·exact Zor 3 B J s h.pay.floor d C x g V M m A D K o h.q.he.2 F hg
+   ·have V:0<=yJ:=by clear*-jm C;omega
+    obtain ⟨YD,YC,YI⟩:=uqm (extra) C (by decide)
+    obtain Q|Q:=ubS h.q.hp (by decide) (358)
+    ·obtain J|J:=step53 i (0)
+     ·exact Zjo 12 C la B Q O R V P l U yn ya A J D F o K hg
+     ·exact Zjo 21 l C s x B V O R P o A yn ya hg m F J D K
+    ·obtain J|J:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0)
+     ·exact Zjo 22 l s V O R P C A B J ay m Q E D K I N
+     ·exact Zjo 20 l C s x B m V O R P o A N J ya hg E D K
+   ·have V:-2048<=yJ:=by clear*-jm C;omega
+    obtain ⟨YD,YC,YI,_⟩:=uiO (extra) C (by decide)
+    obtain ⟨Q,f⟩|⟨Q,f,YH,YA⟩|⟨Q,f,YH,YA⟩|⟨Q,f,YH,YA,YN⟩|⟨Q,f,YH,YA,YN⟩:=h.ubv high
+    ·exact Zjo 25 S f h.pay.floor l C m lm B yn ya V R M A E D K I
+    ·obtain J|J:=ubS h.q.hp (by decide) (341)
+     ·exact Zjo 17 B Q s YA C S m J R V M yn ya A I D K F
+     ·obtain ⟨n,YG⟩|n|⟨n,YG,YJ,YB⟩|⟨n,YG,YJ,YB⟩:=h.ueM high
+      ·exact yk 8 Q n
+      ·exact Zor 25 Q s YA R V M C A B n D m J E K N I
+      ·obtain YF|YF:=ubS (show (a-a%2)%2=0 by omega) (by decide) (0)
+       ·exact Zac 13 ay YF YG
+       ·obtain YM|YM:=step53 p (3389)
+        ·exact Zor 20 Q f YH s YB C B J m R V M A D K I N
+        ·exact Zjo 16 B Q s C f J m R V YM YF ya M A I D K N
+      ·exact Zor 21 Q f YH s YB C B J m R V M A D K I N
+    ·obtain J|J:=ubS h.q.hp (by decide) (341)
+     ·exact Zor 10 l f YA C S lm B J R V M s un A I D K
+     ·obtain ⟨n,YG⟩|n|⟨n,YG,YJ,YB⟩|⟨n,YG,YJ,YB⟩:=h.ueM high
+      ·exact yk 8 Q n
+      ·exact ZaB 0 N S f YH B J I n
+      ·exact Zor 22 Q f YJ s YB C B J m R V M A D K I N
+      ·exact Zor 12 YL Q f YB lm C S m s V R M A N I D K
+    ·exact Zor 26 Q f s YA C B lm R V M A m F D E K I
+    ·obtain J|J:=ubS h.q.hp (by decide) (341)
+     ·exact Zak 26 F B f lm J m h.q.hv.2 hg
+     ·exact Zor 24 Q s V R YA M C A B lm m N J D E K I
+   ·have V:-4096<=yJ:=by clear*-jm C;omega
+    obtain ⟨YD,YC⟩:=ued (extra) C (by decide)
+    obtain ⟨Q,f⟩|Q:=se I C
+    ·simp only at f
+     obtain ⟨J,W⟩|⟨J,W,d,j⟩|⟨J,W,d,j⟩|⟨J,W,d,j,YK⟩|⟨J,W,d,j,YK⟩:=h.ubv high
+     ·exact Zjo 26 S W h.pay.floor l C m lm B yn ya V f P A E D K I
+     ·exact Zor 18 J W s j B C S V f P N A E F I D K
+     ·exact Zor 13 YL J W j lm C S m s V f P A N I D K
+     ·exact Zor 27 J W s j C B lm f V P A m F D E K I
+     ·obtain n|n:=ubS h.q.hp (by decide) (342)
+      ·exact Zor 27 J W s j C B lm f V P A m F D E K I
+      ·obtain YF|YF:=ubS (show (a-a%2)%2=0 by omega) (by decide) (2)
+       ·exact Zad 16 E B W n YF ay I
+       ·exact Zor 23 J s V j P f B C YL m N A n D E K I
+    ·obtain ⟨J,W⟩|⟨J,W,d,j⟩|⟨J,W,d,j⟩|⟨J,W,d,j,YK⟩|⟨J,W,d,j,YK⟩:=h.ubv high
+     ·exact Zjo 27 S W h.pay.floor l Q m lm B yn ya V M P A E D K I
+     ·exact Zor 19 J W s j B Q S V M P N A E F I D K
+     ·exact Zor 14 YL J W j lm Q S m s V M P A N I D K
+     ·exact Zmy 0 J W s j Q B lm M V P A m F D E K I
+     ·exact Zmy 0 J W s j Q B lm M V P A m F D E K I
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,ubL,ubM] at y
+   have y2:=restY (by omega)
+   simp only[ubq,psiSpec] at y2
+   have V:=jr (by omega)
+   norm_num[urn,eSpec] at V
+   exact Zjo 13 B x S V O l yn ya y P o A N U E F K YE I
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,ubL,ubM] at y
+   have y2:=restY (by omega)
+   simp only[ubq,psiSpec] at y2
+   have V:=jr (by omega)
+   norm_num[urn,eSpec] at V
+   exact Zjo 14 B x S V O l yn ya y P o A N U E F K cm I
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,ubL,ubM] at y
+   have y2:=restY (by omega)
+   simp only[ubq,psiSpec] at y2
+   have V:=jr (by omega)
+   norm_num[urn,eSpec] at V
+   exact Zjo 15 B x S I V O l yn ya y P o A N U E F K YE
+end ube.ubf
+end
+namespace uga.Frame
+open FQ RationalRows ube.ubf
+theorem VlJ (z:wb9) (J:ℚ) (b:J+4096<=2*(2*(z.x18-z.x19)+(z.x15-2*z.x19))) (pay:∀ (d:Line53) (C E:ℤ),ule .e .psi 1024 d C E->0<=d.total 1024 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*J):jAM z:=by
+ have h:=pay ⟨2890143354,2890143354,-2837316061,586475202,1926948004,-2513423066,-440371027,0,4000000010,4000000010,51342310,743288458,-1058562203,4000000002,101170946,0,57632138⟩ (0) (33797323) (_d3 qtE)
+ dsimp only [jAM,holds,coords,jdn,qval,coord]
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (4:ℚ)/4*h+(135189292:ℚ)/4*b
+end uga.Frame
+section
+namespace ube.ubf
+theorem zYr:Rules53 .f 32 ⟨54964378,51799440,-49837925,17395962,23595301,-40991123,-11139159,0,5008467,62958924,0,6228040,-12524751,0,1513339,812897,134427⟩:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨V,d,W,R,s,av,f,x,j,n,o,ay,cm,g⟩:=h.basics
+  have A:=h.q.hv.1
+  have C:=h.q.hi
+  have D:=h.q.hc
+  have J:=h.q.he.2
+  have O:=h.bi
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨m,S,M,l,U,az,ar⟩:=h.noG hz
+  change udL _ _ _ _ _ at cost
+  obtain ⟨E,B,I,G⟩|⟨E,B⟩|⟨tn71,B⟩:=cost
+  obtain ⟨F,K⟩|⟨F,K⟩|⟨F,K,N,Q⟩|⟨F,K,N,Q⟩|⟨F,K,N,Q⟩|⟨F,K,N,Q⟩|⟨F,K,N,Q⟩:=h.ucJ;obtain P|P:=ubS h.q.hp (by decide) (0);exact Znn 7 h.so S E M V G I B O D F C A;exact Znn 6 E h.so G S W I B D h.b0 F P J C;obtain P|P:=ubS h.q.hp (by decide) (0);exact Znn 10 h.q.hs F R E M V G I B O D A C;exact Znn 9 h.so F R E M P G I B O D A C;exact Zcc 11 E F R K N M G I B O D A J C;exact Zcc 11 E F R K N M G I B O D A J C;exact Zcc 11 E F R K N M G I B O D A J C;exact Zcc 11 E F R K N M G I B O D A J C
+  exact Zcc 11 E F R K N M G I B O D A J C;exact Znn 11 hz.hw B E j M h.q.hX h.q.hL O D A h.pay.pole.1 C
+  have tf:4*(k-r+w)<=-32:=(by omega);exact Znn 8 h.so f R B tf U h.q.hX h.q.hL D h.b0 m C J
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 C D hw hf hp cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨R,P,I,F,N,V,J,O,Q,K,M,U,E,S⟩:=h.basics
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,her,lf⟩:=h.outside C hw hf
+  obtain ⟨cost,more⟩:=cost
+  obtain ⟨B,A⟩|⟨B,A⟩:=cost
+  exact ZfI 1 A h.so J h.q.hK h.q.hX h.q.hL h.b0 E D her gr C h.pay.pole.1 h.q.hi;exact ZfI 2 I ef h.so F A h.q.hX h.q.hL h.b0 E D h.q.he.1 gr C h.q.hi
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev Q U hk hs hv hL hX cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨l,s,x,S,j,f,d,m,g,V,W,ay,n,rb⟩:=h.basics
+  have A:=h.q.he.1
+  have B:=h.pay.pole.1
+  have D:=h.q.hi
+  have I:=h.q.hc
+  have N:=h.so
+  have O:=h.b0
+  have o:=h.q.hv.1
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v<=r:=by have:=h.q.hv;have:=h.q.hr;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+  obtain J|J:=h.step Q
+  specialize eqn J;simp only[Mode53.spec,ubL,ubM] at eqn;obtain ⟨C,F⟩|⟨C,F,K,P⟩|⟨C,F,K,P⟩|⟨C,F,K⟩:=eqn;obtain E|E:=nu;obtain R|R:=ubS h.q.hp (by decide) (16);exact ZhJ 15 N hk E R h.q.he.2 F hX hL I f B C O V W o Q;exact ZpB 16 hk C E f S N F hX hL I O U J R A D;exact ZmC 10 j hk S N F hX hL I O U A E D C Q;obtain E|E:=nu;exact ZhJ 16 E hk N P K F f C I B D o O V W Q A;exact ZmC 11 j hk S N P K F I O U A E D C Q;obtain E|E:=nu;exact ZhJ 17 E hk N P K F f C I B D o O V W Q A
+  exact ZmC 12 j hk S N P K F I O U A E D C Q;exact ZkE 27 hk N K F C I O B m U A h.q.hr J D
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;obtain C|C:=nu;exact ZhJ 18 h.q.hs y xmu lmu C N hk m S B n D O V W J A;exact ZmC 2 hk N y xmu lmu C m rv h.q.hr O B n J D A
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,o,uv,m,uk,ur,ue,l,ya,ay,cm,rb⟩:=h.basics
+  have A:=high.eq
+  have C:=h.q.hc
+  have E:=h.q.hi
+  have F:=h.q.hX
+  have I:=h.q.hv.1
+  have J:=h.q.he.1
+  have N:=h.pay.pole.1
+  have Q:=high.w2
+  have R:=h.q.hL
+  have S:=h.so
+  have V:=h.b0
+  have W:=h.bi
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have d:=high.hi
+  have j:=high.src
+  have hw:r+1<=w:=high.hw
+  obtain ⟨g,la,lb⟩:=h.peak high
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  obtain M|⟨M,n⟩|⟨M,n⟩|⟨M,n⟩:=h.bucket d
+  specialize one M;simp only[Main,Mode53.spec,ubL,ubM] at one;obtain ⟨B,D,K,f⟩|⟨B,D,K⟩|⟨B,D,K⟩|⟨B,D⟩|⟨B,D,K,f⟩|⟨B,D,K⟩|⟨B,D,K,_⟩|⟨B,D⟩:=one;exact Zaa 6 I h.q.ha B A S h.q.hv.2 hw V d;exact Zaa 13 I h.q.ha B A S h.q.hv.2 hw V d;exact ZpB 19 A j S B hw K F D C m N l ya V d I;exact ZpB 15 B S A D F R m C N E I V l ya d J;obtain O|O:=ubS h.q.hp (by decide) (12);exact ZpB 20 la S B O A f K D C m N V l ya I d;obtain P|P:=step53 k (19);exact ZmC 6 m B A o S j O f K D C M V P I;obtain x|⟨x,YD⟩:=h.cash67
+  exact ZfI 0 S x o B O j W f K D C M P E;exact ZmC 5 S m A B O j f V K D M C x P E;obtain O|O:=ubS h.q.hp (by decide) (11);obtain P|P:=step53 e (0);exact Zam 17 I B S j V A h.q.ha d O P;exact ZmC 7 m B A la S o E K D R C I d V P;exact ZmC 8 m B A o S K D R C V j M O J E;obtain ⟨O,U⟩|⟨O,U,s,YA⟩|⟨O,U,s,YA⟩|⟨O,U,s,YA,YC⟩|⟨O,U,s,YA,YC⟩:=h.ubv high;exact ZmC 14 Q m B A g K F j J D C W O M E;obtain P|P:=ubS h.q.hp (by decide) (10);exact ZpB 23 O s o W B Q A P K F D C d l ya I;obtain x|x:=step53 p (79)
+  exact ZmC 3 A O s o B U P j K F D W C M E;exact ZmC 3 A O s o B U P j K F D W C M E;exact ZmC 13 high.w5 g O o A B Q U K F D W C M E;obtain P|P:=ubS h.q.hp (by decide) (11);exact ZmC 17 O U o W B A g P j K F d D C I;exact ZfI 3 O o K F D B high.w5 P j J W C M E;exact ZmC 16 O U o B A g K F j J D C W M E;obtain ⟨O,U⟩|O:=se M B;simp only at U;obtain P|⟨P,YE⟩:=h.cash67;exact ZmC 4 g P o B A Q j U F R C W J E M;exact ZmC 15 Q m B A g U F R j J C W P M E;exact ZmC 9 m g o O A Q j D F R C W J E M
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact ZpB 17 A S Q y F R m l ya V n M N J E I
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact ZpB 18 A S Q y F R m l ya V cm M N J E I
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;obtain YB|YB:=ubV hb0 (by decide) (26);exact ZpB 21 YB m S Q A g y F R V l ya n N E J;exact ZpB 22 YB m cm S Q A g y F R V l ya N E J
+end ube.ubf
+end
+namespace uga.Frame
+open FQ RationalRows ube.ubf
+theorem xSo (z:wb9) (pay:_A6 .f 32 z):xu2 z:=by
+ have h:=pay ⟨54964378,51799440,-49837925,17395962,23595301,-40991123,-11139159,0,5008467,62958924,0,6228040,-12524751,0,1513339,812897,134427⟩ (_d3 zYr)
+ dsimp only [xu2,holds,coords,xFu,qval,coord]
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)/2*h
+end uga.Frame
+section
+namespace ube.ubf
+theorem zXr:Rules53 .p 32 ⟨925701,925701,20,-19069,158060,-138852,-19116,21270,23007,277764,34859,48174,-75159,481,4987,5444,6500⟩:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,V,uv,av,uk,ur,ue,m,ya,W,cm,rb⟩:=h.basics
+  have A:=h.pay.pos
+  have B:=h.q.hv.1
+  have C:=h.q.hc
+  have F:=h.q.hL
+  have G:=h.q.hX
+  have J:=h.cz
+  have N:=h.q.hi
+  have R:=h.q.he.2
+  have U:=h.q.he.1
+  have j:=h.q.hv.2
+  have d:=h.q.hr
+  have l:=h.limit
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨g,n,f,kz,s,o,ar⟩:=h.noG hz
+  simp only[Mode53.zero,Zero,Mode53.spec] at cost
+  obtain ⟨E,D,K,Q⟩|⟨E,D,K,Q,YB⟩|⟨E,D⟩|⟨E,D,K⟩|⟨E,D⟩|⟨E,D,K⟩|⟨E,D,K⟩|⟨E,D⟩:=cost
+  obtain I|⟨I,x⟩:=h.cash67;obtain ⟨M,O⟩|⟨M,O⟩|⟨M,O,S,P⟩|⟨M,O,S,P⟩|⟨M,O,S,P⟩|⟨M,O,S,P⟩|⟨M,O,S,P⟩:=h.ucJ;exact yk 8 I M;obtain YA|⟨YA,YC⟩:=h.neg hz;exact Zlc 6 d h.q.hs I B m E re V J D K Q C A N;exact Zlc 7 d I YA B m E V J re D K Q C A N;exact Zlc 13 W I S B E O m V J D K Q C A R N;exact Zlc 13 W I S B E O m V J D K Q C A R N;exact Zlc 13 W I S B E O m V J D K Q C A R N;exact Zlc 14 I P V f E O o J D K Q C A W B N;exact Zlc 1 h.so I P f o E O V J D K A Q W C h.b0 B
+  exact Zlc 4 d h.q.hs m E n J D K Q C A un I B N;exact Zlc 5 d h.q.hs m E n Q D K YB C A h.pay.pole.1 un B N;obtain I|⟨I,x⟩|I:=h.noGPay;obtain ⟨M,O⟩|⟨M,O⟩|⟨M,O,S,P⟩|⟨M,O,S,P⟩|⟨M,O,S,P⟩|⟨M,O,S,P⟩|⟨M,O,S,P⟩:=h.ucJ;exact Zlc 10 o I O E f n J m W F G D C A U B;exact ZsL 20 E I M V J O l F G D C W A g j B;exact Zlc 11 o P I f E hz.hw V M J F G D C A W B;exact ZsL 24 I M V P E J F G D C W g l d j B;exact ZsL 22 I P E S o g V M J F G D C A W B;exact ZsL 21 I P E V M l J F G D C A W g j B
+  exact ZsL 23 I P E V M l J F G D C A W g j B;exact ZsL 27 h.pay.floor o x E f n J m W F G D A C U B;obtain M|⟨M,O⟩:=h.cash67;exact ZsL 26 h.pay.floor I E f o V M J F G D C A W U B;exact Zlc 0 h.so J O o E f F G D A C W h.b0 un U N B;exact ZsL 25 h.pay.floor E f D F G K C m h.q.ha A n V h.pay.pole.1 U B;exact Zlc 12 rb h.pay.floor V n o E f J F G D C W U j B;exact Zlc 3 av uk W B m V J E s F D K C A R N;exact Zlc 2 av uk W B m V E s D F G K C A R N;obtain I|⟨I,x⟩:=h.cash67
+  exact Zlc 8 h.q.hK I B m V J D E s F G C A R N;exact Zlc 9 x D av E uk s J F G C W B A I R N
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 O s hw hf hp cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨n,W,f,N,U,Q,j,V,m,M,S,R,P,o⟩:=h.basics
+  have C:=h.pay.pos
+  have D:=h.q.hv.1
+  have E:=h.q.he.1
+  have I:=h.q.hi
+  have J:=h.q.hX
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,her,lf⟩:=h.outside O hw hf
+  simp only[Mode53.far,Mode53.spec] at cost
+  obtain ⟨B,A⟩|⟨B,A,F⟩|⟨B,A,F⟩|⟨B,A⟩:=ucN cost hp
+  exact ZlF 13 Q D N h.cz A h.pay.floor M h.q.ha h.q.hL J h.q.hK C P gr O E I;exact ZlF 21 h.b0 Q R h.so A M N D h.cz h.q.hL J F C P gr O E I;obtain K|K:=hf;exact ZlF 20 h.b0 Q R h.so B M N D h.cz J A F C P E K O I;exact ZlF 19 h.b0 Q ef B K M N D h.cz J A F C P gr O E I;exact ZlF 4 h.pay.floor Q D N P B gr hw h.cz h.q.hL J A M h.q.ha C E I
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev S ie hk hs hv hL hX cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨l,s,x,W,o,U,d,f,g,R,n,j,m,rb⟩:=h.basics
+  have A:=h.pay.pos
+  have B:=h.q.hv.1
+  have C:=h.q.he.1
+  have D:=h.q.hi
+  have E:=h.pay.pole.1
+  have J:=h.q.hc
+  have P:=h.cz
+  have V:=h.q.ha
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v<=r:=by have:=h.q.hv;have:=h.q.hr;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+  obtain O|O:=h.step S
+  specialize eqn O;simp only[Mode53.spec,ubL,ubM] at eqn;obtain ⟨I,K⟩|⟨I,K,N,Q⟩|⟨I,K,N,Q⟩|⟨I,K,N⟩:=eqn;obtain F|F:=nu;exact Zte 11 hs hk F P hL hX K J R U V A I C E S B D;exact Zte 7 U j hs R hk B W P hL hX K J A F I C S D;obtain F|F:=nu;exact Zte 12 hs hk F P K N Q J R U V A I C E S B D;exact Zte 8 U j hs R hk B W P K N Q J A F I C S D;obtain F|F:=nu;exact Zte 13 hs hk F P K N Q J R U V A I C E S B D;exact Zte 9 U j hs R hk B W P K N Q J A F I C S D;obtain F|F:=nu
+  exact Zte 10 P lmu xmu F S N hk hs f W R J V A B E C D;exact ZlF 25 f hs B R hk W P I K N J A O C h.q.hr D
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;obtain I|I:=nu;exact Zte 6 U hs hk I W P lmu y xmu hX A R m C B V O D;exact Zte 14 h.q.hs B R hk P lmu xmu y I f h.q.hr A m O C E D
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,V,uv,x,uk,ur,ue,o,ya,ay,cm,rb⟩:=h.basics
+  have A:=h.q.hv.1
+  have B:=high.eq
+  have C:=h.pay.pos
+  have F:=h.q.hX
+  have J:=h.q.he.1
+  have K:=h.q.hi
+  have M:=h.q.hc
+  have N:=h.cz
+  have Q:=h.q.hL
+  have W:=high.w2
+  have f:=h.q.ha
+  have j:=h.q.hv.2
+  have l:=h.b0
+  have YG:=high.w5
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have hg:=high.hi
+  have ie:=high.src
+  have hw:r+1<=w:=high.hw
+  obtain ⟨s,la,lb⟩:=h.peak high
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  obtain E|⟨E,U⟩|⟨E,U⟩|⟨E,U⟩:=h.bucket hg
+  specialize one E;simp only[Main,Mode53.spec,ubL,ubM] at one;obtain ⟨D,I,O,YA⟩|⟨D,I,O⟩|⟨D,I,O⟩|⟨D,I⟩|⟨D,I,O,YA⟩|⟨D,I,O⟩|⟨D,I,O,_⟩|⟨D,I⟩:=one;exact Zaa 6 A f D B h.so j hw l hg;exact Zaa 13 A f D B h.so j hw l hg;exact ZlF 9 x la V o ie h.so B D hw N F I O M C l hg A;exact ZlF 8 x la V D B N Q F I M C o f l A hg J K;obtain P|P:=ubS h.q.hp (by decide) (12);exact ZlF 14 x V N I O YA o M C la D B P h.q.he.2 f l A hg;obtain R|R:=step53 e (0);exact ZlF 17 l x h.so D B o V N I O YA M C E P ie A K
+  exact ZlF 11 x A D B o ay V N I O YA M C E P R K;obtain P|P:=ubS h.q.hp (by decide) (11);obtain R|R:=ubS h.q.hp (by decide) (10);exact Zah 22 h.q.he.2 D h.so l B R j f A hg;obtain YE|YE:=step53 e (0);exact Zam 17 A D h.so ie l B f hg P YE;exact ZlF 18 l x h.so D B o V A N Q I O M C E R YE K;exact ZlF 12 x A D B o ay V N Q I O M C E P J K;obtain ⟨P,n⟩|⟨P,n,YD,d⟩|⟨P,n,YD,d⟩|⟨P,n,YD,d,YI⟩|⟨P,n,YD,d,YI⟩:=h.ubv high;obtain R|⟨R,YB⟩:=h.cash67;exact yk 6 P R
+  exact ZlF 26 YG A YB h.pay.floor D B s N F I O ay M un K J E;exact ZlF 3 s P YD d D n B o V N F I O A M K E;obtain ⟨R,YB⟩|R|⟨R,YB,YH,YF⟩|⟨R,YB,YH,YF⟩:=h.ueM high;exact yk 8 P R;exact ZlF 24 n V P d W s D B N I F O M o h.q.he.2 R E;exact ZlF 2 B P V YF D YH N F I O M ay n A YB K E;exact ZlF 5 h.pay.floor YF B D YG ie j V P N F I C O M ay E;exact ZlF 27 YG P V d D B s N F I O ay M ie J A E;exact ZlF 27 YG P V d D B s N F I O ay M ie J A E;obtain ⟨P,n⟩|P:=se E D;simp only at n
+  exact ZlF 15 x W V o h.pay.floor D B s N Q F I M ie j E A;exact ZlF 16 x W V o h.pay.floor P B s N Q F I M ie j E A
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;obtain ⟨S,m⟩|⟨S,m,YC,g⟩|⟨S,m,YC,g⟩|⟨S,m,YC,g,YJ⟩|⟨S,m,YC,g,YJ⟩:=h.ubv high;exact ZlF 0 B m W o s x N Q F y U E C A S J K;exact ZlF 22 A V S N g Q F y B s U E C o ya J K;exact Ztf 0 g B s m x o ya N Q F y U E C V un K;exact ZlF 1 B A g m s V S N Q F y U E C ay J K;exact ZlF 1 B A g m s V S N Q F y U E C ay J K
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;obtain S|⟨S,m,YC⟩|S:=hb3 E;exact ZlF 10 x la V S B N Q F y C o cm f l A E J K;exact ZlF 7 x S W V A N m YC y o C cm s E f J K;exact ZlF 6 h.pay.floor W V x o S B s ie N Q F C y cm E A
+  have y:=rest (by omega);simp only[Mode53.spec,ubL,ubM] at y;exact ZlF 23 N h.pay.floor Q F W s cm y o x V U C h.pay.pole.1 J A K
+end ube.ubf
+end
+namespace uga.Frame
+open FQ RationalRows ube.ubf
+theorem Vak (z:wb9) (pay:_A6 .p 32 z):jah z:=by
+ have h:=pay ⟨925701,925701,20,-19069,158060,-138852,-19116,21270,23007,277764,34859,48174,-75159,481,4987,5444,6500⟩ (_d3 zXr)
+ dsimp only [jah,holds,coords,jyB,qval,coord]
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)/1*h
+end uga.Frame

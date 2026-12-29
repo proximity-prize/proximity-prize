@@ -1,0 +1,346 @@
+import ProximityPrize.SubmissionBinaryLower.G2Ledger77PartBase
+set_option Elab.async false
+set_option linter.all false
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 7000
+noncomputable section
+namespace ProximityPrize.SubmissionBinaryLower.Ledger77
+private theorem billOr {x:ℚ} {P:Prop} (h:0 < x->P):x<=0\/P:=
+ or_iff_not_imp_left.mpr fun no => h (lt_of_not_ge no)
+section
+variable {t n m v db dt du ix back j l g boost cut q h ds Y F E : ℚ}
+variable (c : Cost t n m v db dt du ix back j l g boost cut q h ds Y F E 0)
+include c
+theorem gG2center10 :
+ -138880572800+9680*back+11792*boost-3032000*db-3757120*dt-454080*du+4480000*g-3225600*ix-1982540*j-3024000*l+444400*t+1452900*n+498360*m-546981*v<=0\/
+ Below n m v db dt ix j l ds Y F E 10 705000 40500 0 51500 70:=by
+ refine billOr fun bad => ?_
+ unfold Below bill
+ linear_combination 25000000*bad+12100*c.spend+2200000000*c.earn+112000000000000*c.sDeg+14740000000000*c.qDeg+11110000000000*c.sl+294800000000*c.bt+600000000000*c.l0
+theorem gG2center11 :
+ -13891402921600+985680*back+1184592*boost-301432000*db-374461120*dt-45430080*du+444800000*g-321145600*ix-195919440*j-300240000*l+44444400*t+144317600*n+49043960*m-54780001*v<=0\/
+ Below n m v db dt ix j l ds Y F E 11 775500 40500 0 51500 70:=by
+ refine billOr fun bad => ?_
+ unfold Below bill
+ linear_combination 250000*bad+12321*c.spend+2220000000*c.earn+111200000000000*c.sDeg+14807400000000*c.qDeg+11111100000000*c.sl+296148000000*c.bt+660000000000*c.l0
+theorem gG2center12 :
+ -868316926400+62720*back+74368*boost-18728000*db-23324480*dt-2840320*du+27600000*g-19982400*ix-12098135*j-18630000*l+2777600*t+8958525*n+3014340*m-3428404*v<=0\/
+ Below n m v db dt ix j l ds Y F E 12 846000 40500 0 51500 70:=by
+ refine billOr fun bad => ?_
+ unfold Below bill
+ linear_combination 4000000*bad+12544*c.spend+2240000000*c.earn+110400000000000*c.sDeg+14873600000000*c.qDeg+11110400000000*c.sl+297472000000*c.bt+720000000000*c.l0
+theorem gG2center13 :
+ -13893060982400+1021520*back+1195088*boost-297848000*db-371903680*dt-45453120*du+438400000*g-318278400*ix-191206160*j-295920000*l+44431600*t+142346400*n+47392440*m-54921489*v<=0\/
+ Below n m v db dt ix j l ds Y F E 13 916500 40500 0 51500 70:=by
+ refine billOr fun bad => ?_
+ unfold Below bill
+ linear_combination 250000*bad+12769*c.spend+2260000000*c.earn+109600000000000*c.sDeg+14938600000000*c.qDeg+11107900000000*c.sl+298772000000*c.bt+780000000000*c.l0
+theorem gG2center14 :
+ -3472843350400+259920*back+300048*boost-74008000*db-92649280*dt-11363520*du+108800000*g-79206400*ix-47206860*j-73440000*l+11103600*t+35336900*n+11633240*m-13745269*v<=0\/
+ Below n m v db dt ix j l ds Y F E 14 987000 40500 0 51500 70:=by
+ refine billOr fun bad => ?_
+ unfold Below bill
+ linear_combination 1000000*bad+12996*c.spend+2280000000*c.earn+108800000000000*c.sDeg+15002400000000*c.qDeg+11103600000000*c.sl+300048000000*c.bt+840000000000*c.l0
+theorem gG2center15 :
+ -555520323200+42320*back+48208*boost-11768000*db-14770880*dt-1817920*du+17280000*g-12614400*ix-7457360*j-11664000*l+1775600*t+5613600*n+1826040*m-2201329*v<=0\/
+ Below n m v db dt ix j l ds Y F E 15 1057500 40500 0 51500 70:=by
+ refine billOr fun bad => ?_
+ unfold Below bill
+ linear_combination 6250000*bad+13225*c.spend+2300000000*c.earn+108000000000000*c.sDeg+15065000000000*c.qDeg+11097500000000*c.sl+301300000000*c.bt+900000000000*c.l0
+theorem gG2center16 :
+ -867685313600+67280*back+75632*boost-18272000*db-22995520*dt-2839680*du+26800000*g-19617600*ix-11501615*j-18090000*l+2772400*t+8707725*n+2796660*m-3442371*v<=0\/
+ Below n m v db dt ix j l ds Y F E 16 1128000 40500 0 51500 70:=by
+ refine billOr fun bad => ?_
+ unfold Below bill
+ linear_combination 4000000*bad+13456*c.spend+2320000000*c.earn+107200000000000*c.sDeg+15126400000000*c.qDeg+11089600000000*c.sl+302528000000*c.bt+960000000000*c.l0
+theorem gG2center17 :
+ -13876244214400+1095120*back+1214928*boost-290488000*db-366566080*dt-45414720*du+425600000*g-312390400*ix-181602960*j-287280000*l+44319600*t+138298400*n+43819640*m-55115209*v<=0\/
+ Below n m v db dt ix j l ds Y F E 17 1198500 40500 0 51500 70:=by
+ refine billOr fun bad => ?_
+ unfold Below bill
+ linear_combination 250000*bad+13689*c.spend+2340000000*c.earn+106400000000000*c.sDeg+15186600000000*c.qDeg+11079900000000*c.sl+303732000000*c.bt+1020000000000*c.l0
+theorem gG2center18 :
+ -3466961417600+278480*back+304912*boost-72152000*db-91296320*dt-11346880*du+105600000*g-77721600*ix-44791340*j-71280000*l+11068400*t+34316100*n+10717560*m-13786261*v<=0\/
+ Below n m v db dt ix j l ds Y F E 18 1269000 40500 0 51500 70:=by
+ refine billOr fun bad => ?_
+ unfold Below bill
+ linear_combination 1000000*bad+13924*c.spend+2360000000*c.earn+105600000000000*c.sDeg+15245600000000*c.qDeg+11068400000000*c.sl+304912000000*c.bt+1080000000000*c.l0
+theorem gG2center19 :
+ -13857769385600+1132880*back+1224272*boost-286712000*db-363785920*dt-45353280*du+419200000*g-309369600*ix-176713040*j-282960000*l+44220400*t+136221600*n+41898360*m-55167441*v<=0\/
+ Below n m v db dt ix j l ds Y F E 19 1339500 40500 0 51500 70:=by
+ refine billOr fun bad => ?_
+ unfold Below bill
+ linear_combination 250000*bad+14161*c.spend+2380000000*c.earn+104800000000000*c.sDeg+15303400000000*c.qDeg+11055100000000*c.sl+306068000000*c.bt+1140000000000*c.l0
+theorem gG2center20 :
+ -34615038400+2880*back+3072*boost-712000*db-905920*dt-113280*du+1040000*g-769600*ix-435615*j-702000*l+110400*t+337925*n+102260*m-137956*v<=0\/
+ Below n m v db dt ix j l ds Y F E 20 1410000 40500 0 51500 70:=by
+ refine billOr fun bad => ?_
+ unfold Below bill
+ linear_combination 100000000*bad+14400*c.spend+2400000000*c.earn+104000000000000*c.sDeg+15360000000000*c.qDeg+11040000000000*c.sl+307200000000*c.bt+1200000000000*c.l0
+theorem gG2center21 :
+ -13832583593600+1171280*back+1233232*boost-282872000*db-360931520*dt-45263680*du+412800000*g-306297600*ix-171764240*j-278640000*l+44092400*t+134109600*n+39887160*m-55189921*v<=0\/
+ Below n m v db dt ix j l ds Y F E 21 1480500 40500 0 51500 70:=by
+ refine billOr fun bad => ?_
+ unfold Below bill
+ linear_combination 250000*bad+14641*c.spend+2420000000*c.earn+103200000000000*c.sDeg+15415400000000*c.qDeg+11023100000000*c.sl+308308000000*c.bt+1260000000000*c.l0
+theorem gG2center22 :
+ -3454368521600+297680*back+309392*boost-70232000*db-89869120*dt-11302080*du+102400000*g-76185600*ix-42316940*j-69120000*l+11004400*t+33260100*n+9711960*m-13797501*v<=0\/
+ Below n m v db dt ix j l ds Y F E 22 1551000 40500 0 51500 70:=by
+ refine billOr fun bad => ?_
+ unfold Below bill
+ linear_combination 1000000*bad+14884*c.spend+2440000000*c.earn+102400000000000*c.sDeg+15469600000000*c.qDeg+11004400000000*c.sl+309392000000*c.bt+1320000000000*c.l0
+theorem gG2center5 :
+ -553846518400+35280*back+46032*boost-12472000*db-15267520*dt-1807680*du+18560000*g-13177600*ix-8388240*j-12528000*l+1772400*t+6000800*n+2138360*m-2167081*v<=0\/
+ Below n m v db dt ix j l ds Y F E 5 352500 40500 0 51500 70:=by
+ refine billOr fun bad => ?_
+ unfold Below bill
+ linear_combination 6250000*bad+11025*c.spend+2100000000*c.earn+116000000000000*c.sDeg+14385000000000*c.qDeg+11077500000000*c.sl+287700000000*c.bt+300000000000*c.l0
+theorem gG2center6 :
+ -3464474326400+224720*back+289168*boost-77528000*db-95132480*dt-11312320*du+115200000*g-82022400*ix-51861260*j-77760000*l+11087600*t+37272900*n+13194840*m-13574029*v<=0\/
+ Below n m v db dt ix j l ds Y F E 6 423000 40500 0 51500 70:=by
+ refine billOr fun bad => ?_
+ unfold Below bill
+ linear_combination 1000000*bad+11236*c.spend+2120000000*c.earn+115200000000000*c.sDeg+14458400000000*c.qDeg+11087600000000*c.sl+289168000000*c.bt+360000000000*c.l0
+theorem gG2center8 :
+ -867270798400+58320*back+73008*boost-19168000*db-23634880*dt-2833920*du+28400000*g-20334400*ix-12679935*j-19170000*l+2775600*t+9200525*n+3209540*m-3406999*v<=0\/
+ Below n m v db dt ix j l ds Y F E 8 564000 40500 0 51500 70:=by
+ refine billOr fun bad => ?_
+ unfold Below bill
+ linear_combination 4000000*bad+11664*c.spend+2160000000*c.earn+113600000000000*c.sDeg+14601600000000*c.qDeg+11102400000000*c.sl+292032000000*c.bt+480000000000*c.l0
+theorem gG2center9 :
+ -13883033897600+950480*back+1173712*boost-304952000*db-376944320*dt-45378880*du+451200000*g-323961600*ix-200573840*j-304560000*l+44428400*t+146253600*n+50605560*m-54608761*v<=0\/
+ Below n m v db dt ix j l ds Y F E 9 634500 40500 0 51500 70:=by
+ refine billOr fun bad => ?_
+ unfold Below bill
+ linear_combination 250000*bad+11881*c.spend+2180000000*c.earn+112800000000000*c.sDeg+14671400000000*c.qDeg+11107100000000*c.sl+293428000000*c.bt+540000000000*c.l0
+theorem gG2phi1110 :
+ -13891402921600+985680*back+800000*boost-301432000*db-374461120*dt-45430080*du+444800000*g-321145600*ix-222319440*j-324000000*l+44444400*t+144317600*n+49043960*m-54780001*v<=0\/
+ Below n m v db dt ix j l ds Y F E 11 775500 40500 0 51500 70:=by
+ refine billOr fun bad => ?_
+ unfold Below bill
+ linear_combination 250000*bad+12321*c.spend+2220000000*c.earn+111200000000000*c.sDeg+14807400000000*c.qDeg+11111100000000*c.sl+200000000000*c.bt+4807400000000*c.cut0+6600000000000*c.j0+6600000000000*c.l0
+theorem gG2phi1410 :
+ -3472843350400+259920*back+200000*boost-74008000*db-92649280*dt-11363520*du+108800000*g-79206400*ix-55606860*j-81000000*l+11103600*t+35336900*n+11633240*m-13745269*v<=0\/
+ Below n m v db dt ix j l ds Y F E 14 987000 40500 0 51500 70:=by
+ refine billOr fun bad => ?_
+ unfold Below bill
+ linear_combination 1000000*bad+12996*c.spend+2280000000*c.earn+108800000000000*c.sDeg+15002400000000*c.qDeg+11103600000000*c.sl+200000000000*c.bt+5002400000000*c.cut0+8400000000000*c.j0+8400000000000*c.l0
+theorem gG2phi1710 :
+ -13876244214400+1095120*back+800000*boost-290488000*db-366566080*dt-45414720*du+425600000*g-312390400*ix-222402960*j-324000000*l+44319600*t+138298400*n+43819640*m-55115209*v<=0\/
+ Below n m v db dt ix j l ds Y F E 17 1198500 40500 0 51500 70:=by
+ refine billOr fun bad => ?_
+ unfold Below bill
+ linear_combination 250000*bad+13689*c.spend+2340000000*c.earn+106400000000000*c.sDeg+15186600000000*c.qDeg+11079900000000*c.sl+200000000000*c.bt+5186600000000*c.cut0+10200000000000*c.j0+10200000000000*c.l0
+theorem gG2phi2010 :
+ -34615038400+2880*back+2000*boost-712000*db-905920*dt-113280*du+1040000*g-769600*ix-555615*j-810000*l+110400*t+337925*n+102260*m-137956*v<=0\/
+ Below n m v db dt ix j l ds Y F E 20 1410000 40500 0 51500 70:=by
+ refine billOr fun bad => ?_
+ unfold Below bill
+ linear_combination 100000000*bad+14400*c.spend+2400000000*c.earn+104000000000000*c.sDeg+15360000000000*c.qDeg+11040000000000*c.sl+200000000000*c.bt+5360000000000*c.cut0+12000000000000*c.j0+12000000000000*c.l0
+theorem gG2phi2210 :
+ -3454368521600+297680*back+200000*boost-70232000*db-89869120*dt-11302080*du+102400000*g-76185600*ix-55516940*j-81000000*l+11004400*t+33260100*n+9711960*m-13797501*v<=0\/
+ Below n m v db dt ix j l ds Y F E 22 1551000 40500 0 51500 70:=by
+ refine billOr fun bad => ?_
+ unfold Below bill
+ linear_combination 1000000*bad+14884*c.spend+2440000000*c.earn+102400000000000*c.sDeg+15469600000000*c.qDeg+11004400000000*c.sl+200000000000*c.bt+5469600000000*c.cut0+13200000000000*c.j0+13200000000000*c.l0
+theorem gG2small10 :
+ -138868572800+9680*back+11792*boost-3032000*db-3757120*dt-454080*du+4480000*g-3225600*ix-1982540*j-3024000*l+444400*t+1453100*n+498560*m-546781*v<=0\/
+ Under n m v db dt ix j l ds Y F E 40500 51800 65 0:=by
+ refine billOr fun bad => ?_
+ refine ⟨10,705000,by norm_num,by norm_num,by norm_num,?_⟩
+ unfold Below bill
+ rw [if_pos rfl]
+ linear_combination 25000000*bad+12100*c.spend+2200000000*c.earn+112000000000000*c.sDeg+14740000000000*c.qDeg+11110000000000*c.sl+294800000000*c.bt+600000000000*c.l0
+theorem gG2small11 :
+ -13890202921600+985680*back+1184592*boost-301432000*db-374461120*dt-45430080*du+444800000*g-321145600*ix-195919440*j-300240000*l+44444400*t+144337600*n+49063960*m-54760001*v<=0\/
+ Under n m v db dt ix j l ds Y F E 40500 51800 65 0:=by
+ refine billOr fun bad => ?_
+ refine ⟨11,775500,by norm_num,by norm_num,by norm_num,?_⟩
+ unfold Below bill
+ rw [if_pos rfl]
+ linear_combination 250000*bad+12321*c.spend+2220000000*c.earn+111200000000000*c.sDeg+14807400000000*c.qDeg+11111100000000*c.sl+296148000000*c.bt+660000000000*c.l0
+theorem gG2small12 :
+ -868241926400+62720*back+74368*boost-18728000*db-23324480*dt-2840320*du+27600000*g-19982400*ix-12098135*j-18630000*l+2777600*t+8959775*n+3015590*m-3427154*v<=0\/
+ Under n m v db dt ix j l ds Y F E 40500 51800 65 0:=by
+ refine billOr fun bad => ?_
+ refine ⟨12,846000,by norm_num,by norm_num,by norm_num,?_⟩
+ unfold Below bill
+ rw [if_pos rfl]
+ linear_combination 4000000*bad+12544*c.spend+2240000000*c.earn+110400000000000*c.sDeg+14873600000000*c.qDeg+11110400000000*c.sl+297472000000*c.bt+720000000000*c.l0
+theorem gG2small13 :
+ -13891860982400+1021520*back+1195088*boost-297848000*db-371903680*dt-45453120*du+438400000*g-318278400*ix-191206160*j-295920000*l+44431600*t+142366400*n+47412440*m-54901489*v<=0\/
+ Under n m v db dt ix j l ds Y F E 40500 51800 65 0:=by
+ refine billOr fun bad => ?_
+ refine ⟨13,916500,by norm_num,by norm_num,by norm_num,?_⟩
+ unfold Below bill
+ rw [if_pos rfl]
+ linear_combination 250000*bad+12769*c.spend+2260000000*c.earn+109600000000000*c.sDeg+14938600000000*c.qDeg+11107900000000*c.sl+298772000000*c.bt+780000000000*c.l0
+theorem gG2small14 :
+ -3472543350400+259920*back+300048*boost-74008000*db-92649280*dt-11363520*du+108800000*g-79206400*ix-47206860*j-73440000*l+11103600*t+35341900*n+11638240*m-13740269*v<=0\/
+ Under n m v db dt ix j l ds Y F E 40500 51800 65 0:=by
+ refine billOr fun bad => ?_
+ refine ⟨14,987000,by norm_num,by norm_num,by norm_num,?_⟩
+ unfold Below bill
+ rw [if_pos rfl]
+ linear_combination 1000000*bad+12996*c.spend+2280000000*c.earn+108800000000000*c.sDeg+15002400000000*c.qDeg+11103600000000*c.sl+300048000000*c.bt+840000000000*c.l0
+theorem gG2small15 :
+ -555472323200+42320*back+48208*boost-11768000*db-14770880*dt-1817920*du+17280000*g-12614400*ix-7457360*j-11664000*l+1775600*t+5614400*n+1826840*m-2200529*v<=0\/
+ Under n m v db dt ix j l ds Y F E 40500 51800 65 0:=by
+ refine billOr fun bad => ?_
+ refine ⟨15,1057500,by norm_num,by norm_num,by norm_num,?_⟩
+ unfold Below bill
+ rw [if_pos rfl]
+ linear_combination 6250000*bad+13225*c.spend+2300000000*c.earn+108000000000000*c.sDeg+15065000000000*c.qDeg+11097500000000*c.sl+301300000000*c.bt+900000000000*c.l0
+theorem gG2small16 :
+ -867610313600+67280*back+75632*boost-18272000*db-22995520*dt-2839680*du+26800000*g-19617600*ix-11501615*j-18090000*l+2772400*t+8708975*n+2797910*m-3441121*v<=0\/
+ Under n m v db dt ix j l ds Y F E 40500 51800 65 0:=by
+ refine billOr fun bad => ?_
+ refine ⟨16,1128000,by norm_num,by norm_num,by norm_num,?_⟩
+ unfold Below bill
+ rw [if_pos rfl]
+ linear_combination 4000000*bad+13456*c.spend+2320000000*c.earn+107200000000000*c.sDeg+15126400000000*c.qDeg+11089600000000*c.sl+302528000000*c.bt+960000000000*c.l0
+theorem gG2small17 :
+ -13875044214400+1095120*back+1214928*boost-290488000*db-366566080*dt-45414720*du+425600000*g-312390400*ix-181602960*j-287280000*l+44319600*t+138318400*n+43839640*m-55095209*v<=0\/
+ Under n m v db dt ix j l ds Y F E 40500 51800 65 0:=by
+ refine billOr fun bad => ?_
+ refine ⟨17,1198500,by norm_num,by norm_num,by norm_num,?_⟩
+ unfold Below bill
+ rw [if_pos rfl]
+ linear_combination 250000*bad+13689*c.spend+2340000000*c.earn+106400000000000*c.sDeg+15186600000000*c.qDeg+11079900000000*c.sl+303732000000*c.bt+1020000000000*c.l0
+theorem gG2small18 :
+ -3466661417600+278480*back+304912*boost-72152000*db-91296320*dt-11346880*du+105600000*g-77721600*ix-44791340*j-71280000*l+11068400*t+34321100*n+10722560*m-13781261*v<=0\/
+ Under n m v db dt ix j l ds Y F E 40500 51800 65 0:=by
+ refine billOr fun bad => ?_
+ refine ⟨18,1269000,by norm_num,by norm_num,by norm_num,?_⟩
+ unfold Below bill
+ rw [if_pos rfl]
+ linear_combination 1000000*bad+13924*c.spend+2360000000*c.earn+105600000000000*c.sDeg+15245600000000*c.qDeg+11068400000000*c.sl+304912000000*c.bt+1080000000000*c.l0
+theorem gG2small19 :
+ -13856569385600+1132880*back+1224272*boost-286712000*db-363785920*dt-45353280*du+419200000*g-309369600*ix-176713040*j-282960000*l+44220400*t+136241600*n+41918360*m-55147441*v<=0\/
+ Under n m v db dt ix j l ds Y F E 40500 51800 65 0:=by
+ refine billOr fun bad => ?_
+ refine ⟨19,1339500,by norm_num,by norm_num,by norm_num,?_⟩
+ unfold Below bill
+ rw [if_pos rfl]
+ linear_combination 250000*bad+14161*c.spend+2380000000*c.earn+104800000000000*c.sDeg+15303400000000*c.qDeg+11055100000000*c.sl+306068000000*c.bt+1140000000000*c.l0
+theorem gG2small2 :
+ -3449923369600+208080*back+283152*boost-79192000*db-96262720*dt-11244480*du+118400000*g-83353600*ix-54100140*j-79920000*l+11036400*t+38193100*n+13845760*m-13438781*v<=0\/
+ Under n m v db dt ix j l ds Y F E 40500 51800 65 0:=by
+ refine billOr fun bad => ?_
+ refine ⟨2,141000,by norm_num,by norm_num,by norm_num,?_⟩
+ unfold Below bill
+ rw [if_pos rfl]
+ linear_combination 1000000*bad+10404*c.spend+2040000000*c.earn+118400000000000*c.sDeg+14157600000000*c.qDeg+11036400000000*c.sl+283152000000*c.bt+120000000000*c.l0
+theorem gG2small20 :
+ -34612038400+2880*back+3072*boost-712000*db-905920*dt-113280*du+1040000*g-769600*ix-435615*j-702000*l+110400*t+337975*n+102310*m-137906*v<=0\/
+ Under n m v db dt ix j l ds Y F E 40500 51800 65 0:=by
+ refine billOr fun bad => ?_
+ refine ⟨20,1410000,by norm_num,by norm_num,by norm_num,?_⟩
+ unfold Below bill
+ rw [if_pos rfl]
+ linear_combination 100000000*bad+14400*c.spend+2400000000*c.earn+104000000000000*c.sDeg+15360000000000*c.qDeg+11040000000000*c.sl+307200000000*c.bt+1200000000000*c.l0
+theorem gG2small21 :
+ -13831383593600+1171280*back+1233232*boost-282872000*db-360931520*dt-45263680*du+412800000*g-306297600*ix-171764240*j-278640000*l+44092400*t+134129600*n+39907160*m-55169921*v<=0\/
+ Under n m v db dt ix j l ds Y F E 40500 51800 65 0:=by
+ refine billOr fun bad => ?_
+ refine ⟨21,1480500,by norm_num,by norm_num,by norm_num,?_⟩
+ unfold Below bill
+ rw [if_pos rfl]
+ linear_combination 250000*bad+14641*c.spend+2420000000*c.earn+103200000000000*c.sDeg+15415400000000*c.qDeg+11023100000000*c.sl+308308000000*c.bt+1260000000000*c.l0
+theorem gG2small22 :
+ -3454068521600+297680*back+309392*boost-70232000*db-89869120*dt-11302080*du+102400000*g-76185600*ix-42316940*j-69120000*l+11004400*t+33265100*n+9716960*m-13792501*v<=0\/
+ Under n m v db dt ix j l ds Y F E 40500 51800 65 0:=by
+ refine billOr fun bad => ?_
+ refine ⟨22,1551000,by norm_num,by norm_num,by norm_num,?_⟩
+ unfold Below bill
+ rw [if_pos rfl]
+ linear_combination 1000000*bad+14884*c.spend+2440000000*c.earn+102400000000000*c.sDeg+15469600000000*c.qDeg+11004400000000*c.sl+309392000000*c.bt+1320000000000*c.l0
+theorem gG2small4 :
+ -864471929600+54080*back+71552*boost-19592000*db-23926720*dt-2820480*du+29200000*g-20673600*ix-13247015*j-19710000*l+2766400*t+9434975*n+3383510*m-3376906*v<=0\/
+ Under n m v db dt ix j l ds Y F E 40500 51800 65 0:=by
+ refine billOr fun bad => ?_
+ refine ⟨4,282000,by norm_num,by norm_num,by norm_num,?_⟩
+ unfold Below bill
+ rw [if_pos rfl]
+ linear_combination 4000000*bad+10816*c.spend+2080000000*c.earn+116800000000000*c.sDeg+14310400000000*c.qDeg+11065600000000*c.sl+286208000000*c.bt+240000000000*c.l0
+theorem gG2small5 :
+ -553798518400+35280*back+46032*boost-12472000*db-15267520*dt-1807680*du+18560000*g-13177600*ix-8388240*j-12528000*l+1772400*t+6001600*n+2139160*m-2166281*v<=0\/
+ Under n m v db dt ix j l ds Y F E 40500 51800 65 0:=by
+ refine billOr fun bad => ?_
+ refine ⟨5,352500,by norm_num,by norm_num,by norm_num,?_⟩
+ unfold Below bill
+ rw [if_pos rfl]
+ linear_combination 6250000*bad+11025*c.spend+2100000000*c.earn+116000000000000*c.sDeg+14385000000000*c.qDeg+11077500000000*c.sl+287700000000*c.bt+300000000000*c.l0
+theorem gG2small6 :
+ -3464174326400+224720*back+289168*boost-77528000*db-95132480*dt-11312320*du+115200000*g-82022400*ix-51861260*j-77760000*l+11087600*t+37277900*n+13199840*m-13569029*v<=0\/
+ Under n m v db dt ix j l ds Y F E 40500 51800 65 0:=by
+ refine billOr fun bad => ?_
+ refine ⟨6,423000,by norm_num,by norm_num,by norm_num,?_⟩
+ unfold Below bill
+ rw [if_pos rfl]
+ linear_combination 1000000*bad+11236*c.spend+2120000000*c.earn+115200000000000*c.sDeg+14458400000000*c.qDeg+11087600000000*c.sl+289168000000*c.bt+360000000000*c.l0
+theorem gG2small8 :
+ -867195798400+58320*back+73008*boost-19168000*db-23634880*dt-2833920*du+28400000*g-20334400*ix-12679935*j-19170000*l+2775600*t+9201775*n+3210790*m-3405749*v<=0\/
+ Under n m v db dt ix j l ds Y F E 40500 51800 65 0:=by
+ refine billOr fun bad => ?_
+ refine ⟨8,564000,by norm_num,by norm_num,by norm_num,?_⟩
+ unfold Below bill
+ rw [if_pos rfl]
+ linear_combination 4000000*bad+11664*c.spend+2160000000*c.earn+113600000000000*c.sDeg+14601600000000*c.qDeg+11102400000000*c.sl+292032000000*c.bt+480000000000*c.l0
+theorem gG2small9 :
+ -13881833897600+950480*back+1173712*boost-304952000*db-376944320*dt-45378880*du+451200000*g-323961600*ix-200573840*j-304560000*l+44428400*t+146273600*n+50625560*m-54588761*v<=0\/
+ Under n m v db dt ix j l ds Y F E 40500 51800 65 0:=by
+ refine billOr fun bad => ?_
+ refine ⟨9,634500,by norm_num,by norm_num,by norm_num,?_⟩
+ unfold Below bill
+ rw [if_pos rfl]
+ linear_combination 250000*bad+11881*c.spend+2180000000*c.earn+112800000000000*c.sDeg+14671400000000*c.qDeg+11107100000000*c.sl+293428000000*c.bt+540000000000*c.l0
+end
+section
+variable {t n m v db dt du ix back j l g boost cut q h ds Y F E : ℚ} (c : Cost t n m v db dt du ix back j l g boost cut q h ds Y F E 0)
+include c
+theorem g5D107 :
+ (((((-13890202921600+985680*back+1184592*boost-301432000*db-374461120*dt-45430080*du+444800000*g-321145600*ix-195919440*j-300240000*l+44444400*t+144337600*n+49063960*m-54760001*v<=0/\
+  -553798518400+35280*back+46032*boost-12472000*db-15267520*dt-1807680*du+18560000*g-13177600*ix-8388240*j-12528000*l+1772400*t+6001600*n+2139160*m-2166281*v<=0)/\
+  (-867195798400+58320*back+73008*boost-19168000*db-23634880*dt-2833920*du+28400000*g-20334400*ix-12679935*j-19170000*l+2775600*t+9201775*n+3210790*m-3405749*v<=0/\
+  -3472543350400+259920*back+300048*boost-74008000*db-92649280*dt-11363520*du+108800000*g-79206400*ix-47206860*j-73440000*l+11103600*t+35341900*n+11638240*m-13740269*v<=0))/\
+  ((-13875044214400+1095120*back+1214928*boost-290488000*db-366566080*dt-45414720*du+425600000*g-312390400*ix-181602960*j-287280000*l+44319600*t+138318400*n+43839640*m-55095209*v<=0/\
+  -34612038400+2880*back+3072*boost-712000*db-905920*dt-113280*du+1040000*g-769600*ix-435615*j-702000*l+110400*t+337975*n+102310*m-137906*v<=0)/\
+  (-3454068521600+297680*back+309392*boost-70232000*db-89869120*dt-11302080*du+102400000*g-76185600*ix-42316940*j-69120000*l+11004400*t+33265100*n+9716960*m-13792501*v<=0/\
+  (-3449923369600+208080*back+283152*boost-79192000*db-96262720*dt-11244480*du+118400000*g-83353600*ix-54100140*j-79920000*l+11036400*t+38193100*n+13845760*m-13438781*v<=0/\
+  -864471929600+54080*back+71552*boost-19592000*db-23926720*dt-2820480*du+29200000*g-20673600*ix-13247015*j-19710000*l+2766400*t+9434975*n+3383510*m-3376906*v<=0))))/\
+  (((-3464174326400+224720*back+289168*boost-77528000*db-95132480*dt-11312320*du+115200000*g-82022400*ix-51861260*j-77760000*l+11087600*t+37277900*n+13199840*m-13569029*v<=0/\
+  -13881833897600+950480*back+1173712*boost-304952000*db-376944320*dt-45378880*du+451200000*g-323961600*ix-200573840*j-304560000*l+44428400*t+146273600*n+50625560*m-54588761*v<=0)/\
+  (-138868572800+9680*back+11792*boost-3032000*db-3757120*dt-454080*du+4480000*g-3225600*ix-1982540*j-3024000*l+444400*t+1453100*n+498560*m-546781*v<=0/\
+  (-868241926400+62720*back+74368*boost-18728000*db-23324480*dt-2840320*du+27600000*g-19982400*ix-12098135*j-18630000*l+2777600*t+8959775*n+3015590*m-3427154*v<=0/\
+  -13891860982400+1021520*back+1195088*boost-297848000*db-371903680*dt-45453120*du+438400000*g-318278400*ix-191206160*j-295920000*l+44431600*t+142366400*n+47412440*m-54901489*v<=0)))/\
+  ((-555472323200+42320*back+48208*boost-11768000*db-14770880*dt-1817920*du+17280000*g-12614400*ix-7457360*j-11664000*l+1775600*t+5614400*n+1826840*m-2200529*v<=0/\
+  -867610313600+67280*back+75632*boost-18272000*db-22995520*dt-2839680*du+26800000*g-19617600*ix-11501615*j-18090000*l+2772400*t+8708975*n+2797910*m-3441121*v<=0)/\
+  (-3466661417600+278480*back+304912*boost-72152000*db-91296320*dt-11346880*du+105600000*g-77721600*ix-44791340*j-71280000*l+11068400*t+34321100*n+10722560*m-13781261*v<=0/\
+  (-13856569385600+1132880*back+1224272*boost-286712000*db-363785920*dt-45353280*du+419200000*g-309369600*ix-176713040*j-282960000*l+44220400*t+136241600*n+41918360*m-55147441*v<=0/\
+  -13831383593600+1171280*back+1233232*boost-282872000*db-360931520*dt-45263680*du+412800000*g-306297600*ix-171764240*j-278640000*l+44092400*t+134129600*n+39907160*m-55169921*v<=0)))))\/(8030450-75*db-75*dt-75*ix-50*j-25*t-83*n-33*m+67*v < 0))\/
+ (100*(t+4194300+4*(n+m)+3*(db+dt+ix)+2*(2241+n+j))<=452000000+268*(n+m+v)/\
+  Under n m v db dt ix j l ds Y F E 40500 51800 65 0):=by
+ by_cases wide:8030450-75*db-75*dt-75*ix-50*j-25*t-83*n-33*m+67*v < 0
+ ·exact .inl (.inr wide)
+ rcases (both (both (both (both (gG2small11 c) (gG2small5 c)) (both (gG2small8 c) (gG2small14 c))) (both (both (gG2small17 c) (gG2small20 c)) (both (gG2small22 c) (both (gG2small2 c) (gG2small4 c))))) (both (both (both (gG2small6 c) (gG2small9 c)) (both (gG2small10 c) (both (gG2small12 c) (gG2small13 c)))) (both (both (gG2small15 c) (gG2small16 c)) (both (gG2small18 c) (both (gG2small19 c) (gG2small21 c)))))) with rows | paid
+ ·exact .inl (.inl rows)
+ exact .inr ⟨by linear_combination 4*le_of_not_gt wide,paid⟩
+end
+theorem g5D79 {H z:ℤ} {x18 x19:ℚ} (period:min H 2048=128)
+ (dz:H ∣ z) (coord:x18-x19=2*(z:ℚ)) :
+ -3072+x18-x19<=0\/3328-x18+x19<=0:=by
+ have hh:H=128:=by omega
+ rw [hh] at dz
+ have a:2*(z:ℚ)<=3072\/3328<=2*(z:ℚ):=by
+  exact_mod_cast (show 2*z<=3072\/3328<=2*z by omega)
+ rcases a with h|h
+ ·left;linear_combination coord+h
+ ·right;linear_combination h-coord
+theorem g5D80 {H c:ℤ} (period:min H 2048=1024) (dc:2*H ∣ c) :
+ (c:ℚ)<=0\/2048-(c:ℚ)<=0:=by
+ have hh:H=1024:=by omega
+ rw [hh] at dc
+ exact_mod_cast (show c<=0\/2048-c<=0 by omega)
+end ProximityPrize.SubmissionBinaryLower.Ledger77
+end

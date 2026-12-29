@@ -5,6 +5,7 @@ import Mathlib.Algebra.Polynomial.HasseDeriv
 import Mathlib.FieldTheory.Separable
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 section
 section
 namespace ProximityPrize.SubmissionBinaryLower.uAYR
@@ -13,19 +14,19 @@ set_option maxHeartbeats 1200000
 set_option maxRecDepth 4000
 local notation (priority := high) "X" => Polynomial.X
 theorem uBNz {R:Type*} [CommRing R] (f g:R[X]) (a:R) (d s:ℕ)
-  (df:f.natDegree=d) (dg:g.natDegree≤ s):
-  (taylor a f).resultant (taylor a g) d s=f.resultant g d s:=by
+ (df:f.natDegree=d) (dg:g.natDegree<=s):
+ (taylor a f).resultant (taylor a g) d s=f.resultant g d s:=by
  obtain ⟨k,e⟩:=Nat.exists_eq_add_of_le dg
  have tf:(taylor a f).natDegree=d:=(natDegree_taylor _ _).trans df
  have tg:(taylor a g).natDegree=g.natDegree:=natDegree_taylor _ _
- conv_lhs=> arg 4;rw[e,←tg]
+ conv_lhs=> arg 4;rw[e,<-tg]
  conv_rhs=> arg 4;rw[e]
  rw[resultant_add_right_deg _ _ _ _ k le_rfl,resultant_add_right_deg _ _ _ _ k le_rfl]
  have lc:(taylor a f).coeff d=f.coeff d:=by
   calc
-   _=(taylor a f).leadingCoeff:=by rw[←tf,coeff_natDegree]
+   _=(taylor a f).leadingCoeff:=by rw[<-tf,coeff_natDegree]
    _=f.leadingCoeff:=leadingCoeff_taylor _ _
-   _=_:=by rw[←coeff_natDegree,df]
+   _=_:=by rw[<-coeff_natDegree,df]
  have e:=resultant_taylor f g a
  rw[natDegree_taylor,natDegree_taylor,df] at e
  rw[lc,tg,e]
@@ -68,18 +69,18 @@ local notation "PP" R => Polynomial (Polynomial R)
 section Ring
 variable {R:Type*} [CommRing R]
 def Homogeneous (d:ℕ) (P:PP R):Prop:=
- ∀ k j,k+j≠d→(P.coeff k).coeff j=0
+ ∀ k j,k+j≠d->(P.coeff k).coeff j=0
 noncomputable def dehom:(PP R)→+*R[X]:=mapRingHom (evalRingHom 1)
 noncomputable def homogenize (d:ℕ) (p:R[X]):PP R:=
  ∑ k∈Finset.range (d+1),monomial k (monomial (d-k) (p.coeff k))
 theorem uAhJ (d k j:ℕ) (p:R[X]):
-  ((homogenize d p).coeff k).coeff j=if k+j=d then p.coeff k else 0:=by
+ ((homogenize d p).coeff k).coeff j=if k+j=d then p.coeff k else 0:=by
  classical
  unfold homogenize
  simp only[finsetSum_coeff,coeff_monomial]
  by_cases hk:k∈Finset.range (d+1)
  ·rw[Finset.sum_eq_single k]
-  ·have h:k≤ d:=Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
+  ·have h:k<=d:=Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
    by_cases e:k+j=d
    ·have:d-k=j:=by omega
     simp[e,this]
@@ -100,12 +101,12 @@ theorem uAUO (d:ℕ) (p:R[X]):Homogeneous d (homogenize d p):=by
  intro k j ne
  rw[uAhJ,if_neg ne]
 theorem uAAc {d:ℕ} {P:PP R}
-  (hP:Homogeneous d P) (k:ℕ):
-  (dehom P).coeff k=if k≤ d then (P.coeff k).coeff (d-k) else 0:=by
+ (hP:Homogeneous d P) (k:ℕ):
+ (dehom P).coeff k=if k<=d then (P.coeff k).coeff (d-k) else 0:=by
  change (P.map (evalRingHom 1)).coeff k=_
  rw[coeff_map]
  change (P.coeff k).eval 1=_
- by_cases h:k≤ d
+ by_cases h:k<=d
  ·rw[if_pos h]
   have e:P.coeff k=monomial (d-k) ((P.coeff k).coeff (d-k)):=by
    ext j
@@ -122,19 +123,19 @@ theorem uAAc {d:ℕ} {P:PP R}
    ext j
    exact hP k j (by omega)
   rw[e,eval_zero]
-theorem uAs3 {P:PP R} {d:ℕ} (hP:Homogeneous d P):(dehom P).natDegree≤ d:=by
+theorem uAs3 {P:PP R} {d:ℕ} (hP:Homogeneous d P):(dehom P).natDegree<=d:=by
  apply natDegree_le_iff_coeff_eq_zero.mpr
  intro k hk
  rw[uAAc hP,if_neg (by omega)]
-theorem uAs4 (d:ℕ) (p:R[X]) (hp:p.natDegree≤ d):
-  dehom (homogenize d p)=p:=by
+theorem uAs4 (d:ℕ) (p:R[X]) (hp:p.natDegree<=d):
+ dehom (homogenize d p)=p:=by
  ext k
  rw[uAAc (uAUO d p)]
  split_ifs with h
  ·rw[uAhJ,if_pos (by omega)]
  ·exact (coeff_eq_zero_of_natDegree_lt (by omega)).symm
 theorem uAs5 {P Q:PP R} {d:ℕ}
-  (hP:Homogeneous d P) (hQ:Homogeneous d Q) (e:dehom P=dehom Q):P=Q:=by
+ (hP:Homogeneous d P) (hQ:Homogeneous d Q) (e:dehom P=dehom Q):P=Q:=by
  ext k j
  by_cases h:k+j=d
  ·have eq:=congrArg (fun p:R[X]=> p.coeff k) e
@@ -143,7 +144,7 @@ theorem uAs5 {P Q:PP R} {d:ℕ}
   exact eq
  ·rw[hP k j h,hQ k j h]
 theorem u7S {P Q:PP R} {d e:ℕ}
-  (hp:Homogeneous d P) (hq:Homogeneous e Q):Homogeneous (d+e) (P*Q):=by
+ (hp:Homogeneous d P) (hq:Homogeneous e Q):Homogeneous (d+e) (P*Q):=by
  intro k j bad
  rw[coeff_mul,finsetSum_coeff]
  apply Finset.sum_eq_zero
@@ -178,7 +179,7 @@ theorem ukK (a:K[X]):a.derivative.derivative=0:=by
 noncomputable def denominator (a:K[X]):K[X]:=
  a/EuclideanDomain.gcd a a.derivative
 theorem uta (a:K[X]) (an:a≠0):
-  denominator a≠0∧denominator a*a.derivative=(denominator a).derivative*a:=by
+ denominator a≠0/\denominator a*a.derivative=(denominator a).derivative*a:=by
  let g:=EuclideanDomain.gcd a a.derivative
  have ga:g∣a:=EuclideanDomain.gcd_dvd_left _ _
  have gd:g∣a.derivative:=EuclideanDomain.gcd_dvd_right _ _
@@ -201,7 +202,7 @@ theorem uta (a:K[X]) (an:a≠0):
  constructor
  ·intro z
   apply an
-  rw[←fact,z,mul_zero]
+  rw[<-fact,z,mul_zero]
  ·calc
    denominator a*a.derivative=denominator a*(g*(denominator a).derivative):=
     congrArg (denominator a * ·) rel.symm
@@ -217,7 +218,7 @@ set_option maxHeartbeats 800000
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type*} [Field K] [CharP K 2]
 theorem ueT (a:K[X]) (an:a≠0):
-  IsCoprime (denominator a) (denominator a).derivative:=by
+ IsCoprime (denominator a) (denominator a).derivative:=by
  let g:=EuclideanDomain.gcd a a.derivative
  have ga:g∣a:=EuclideanDomain.gcd_dvd_left _ _
  have gn:g≠0:=fun z=> an (by simpa [z] using ga)
@@ -237,7 +238,7 @@ theorem ueT (a:K[X]) (an:a≠0):
     rw[mul_add]
     nth_rewrite 1 [mul_comm (EuclideanDomain.gcdA a a.derivative)]
     nth_rewrite 1 [mul_comm (EuclideanDomain.gcdB a a.derivative)]
-    rw[←mul_assoc,←mul_assoc,fact,gd]
+    rw[<-mul_assoc,<-mul_assoc,fact,gd]
   _=g:=(EuclideanDomain.gcd_eq_gcd_ab _ _).symm
   _=_:=(mul_one _).symm
 end ProximityPrize.SubmissionBinaryLower.ucF
@@ -251,7 +252,7 @@ set_option maxRecDepth 5000
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type*} [Field K] [CharP K 2]
 theorem unR (P Q:K[X]):
-  hasseDeriv 2 (P*Q)=hasseDeriv 2 P*Q+P.derivative*Q.derivative+P*hasseDeriv 2 Q:=by
+ hasseDeriv 2 (P*Q)=hasseDeriv 2 P*Q+P.derivative*Q.derivative+P*hasseDeriv 2 Q:=by
  rw[hasseDeriv_mul]
  have e:Finset.antidiagonal 2={(0,2),(1,1),(2,0)}:=by decide
  rw[e]
@@ -276,7 +277,7 @@ theorem op_add (a κ U V:K[X]):op a κ (U+V)=op a κ U+op a κ V:=by
  rw[map_add,derivative_add]
  ring
 theorem ukk (a κ U V:K[X]) (d:U.derivative=0) (h:hasseDeriv 2 U=0):
-  op a κ (U*V)=U*op a κ V:=by
+ op a κ (U*V)=U*op a κ V:=by
  unfold op
  simp only[unR,derivative_mul,d,h,zero_mul,zero_add]
  ring
@@ -285,33 +286,33 @@ theorem uAVy (a κ U V:K[X]) (h:U^4∣V):U^4∣op a κ V:=by
  rw[e,ukk a κ _ _ (ufG U) (uku U)]
  exact dvd_mul_right _ _
 theorem op_aM (a κ M:K[X]) (h:hasseDeriv 2 M=κ*M.derivative):
-  op a κ (a*M)=0:=by
+ op a κ (a*M)=0:=by
  unfold op
  rw[unR,derivative_mul,h]
  have htwo:(2:K[X])=0:=CharP.cast_eq_zero _ 2
  linear_combination htwo*(a^2*hasseDeriv 2 a*M+a^2*a.derivative*M.derivative+
   κ*a^2*a.derivative*M+a*a.derivative^2*M+κ*a^3*M.derivative)
 theorem op_degree (a κ J:K[X]) (T D:ℕ)
-  (ha:a.natDegree≤ T) (hk:κ.natDegree≤0) (hJ:J.natDegree≤ D):
-  (op a κ J).natDegree≤2*T+D:=by
+ (ha:a.natDegree<=T) (hk:κ.natDegree<=0) (hJ:J.natDegree<=D):
+ (op a κ J).natDegree<=2*T+D:=by
  have ad:=(natDegree_derivative_le a).trans (Nat.sub_le _ _) |>.trans ha
  have hd:=(natDegree_hasseDeriv_le a 2).trans (Nat.sub_le _ _) |>.trans ha
  have jd:=(natDegree_derivative_le J).trans (Nat.sub_le _ _) |>.trans hJ
  have jh:=(natDegree_hasseDeriv_le J 2).trans (Nat.sub_le _ _) |>.trans hJ
  have a2:=natDegree_pow_le_of_le 2 ha
- have k2:(κ*a^2).natDegree≤2*T:=natDegree_mul_le.trans (by omega)
- have ka:(κ*a*a.derivative).natDegree≤2*T:=by
-  have aa:(κ*a).natDegree≤ T:=natDegree_mul_le.trans (by omega)
+ have k2:(κ*a^2).natDegree<=2*T:=natDegree_mul_le.trans (by omega)
+ have ka:(κ*a*a.derivative).natDegree<=2*T:=by
+  have aa:(κ*a).natDegree<=T:=natDegree_mul_le.trans (by omega)
   exact natDegree_mul_le.trans (by omega)
- have mul1:(a*a.derivative).natDegree≤2*T:=natDegree_mul_le.trans (by omega)
- have mul2:(a*hasseDeriv 2 a).natDegree≤2*T:=natDegree_mul_le.trans (by omega)
- have dg1:(a*a.derivative+κ*a^2).natDegree≤2*T:=(natDegree_add_le _ _).trans (max_le mul1 k2)
- have dg2:(a*hasseDeriv 2 a+a.derivative^2+κ*a*a.derivative).natDegree≤2*T:=by
+ have mul1:(a*a.derivative).natDegree<=2*T:=natDegree_mul_le.trans (by omega)
+ have mul2:(a*hasseDeriv 2 a).natDegree<=2*T:=natDegree_mul_le.trans (by omega)
+ have dg1:(a*a.derivative+κ*a^2).natDegree<=2*T:=(natDegree_add_le _ _).trans (max_le mul1 k2)
+ have dg2:(a*hasseDeriv 2 a+a.derivative^2+κ*a*a.derivative).natDegree<=2*T:=by
   apply (natDegree_add_le _ _).trans
   exact max_le ((natDegree_add_le _ _).trans (max_le mul2 (natDegree_pow_le_of_le 2 ad))) ka
- have q1:(a^2*hasseDeriv 2 J).natDegree≤2*T+D:=natDegree_mul_le.trans (by omega)
- have q2:((a*a.derivative+κ*a^2)*J.derivative).natDegree≤2*T+D:=natDegree_mul_le.trans (by omega)
- have q3:((a*hasseDeriv 2 a+a.derivative^2+κ*a*a.derivative)*J).natDegree≤2*T+D:=
+ have q1:(a^2*hasseDeriv 2 J).natDegree<=2*T+D:=natDegree_mul_le.trans (by omega)
+ have q2:((a*a.derivative+κ*a^2)*J.derivative).natDegree<=2*T+D:=natDegree_mul_le.trans (by omega)
+ have q3:((a*hasseDeriv 2 a+a.derivative^2+κ*a*a.derivative)*J).natDegree<=2*T+D:=
   natDegree_mul_le.trans (by omega)
  unfold op
  exact (natDegree_add_le _ _).trans (max_le ((natDegree_add_le _ _).trans (max_le q1 q2)) q3)
@@ -326,8 +327,8 @@ set_option maxRecDepth 5000
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type*} [Field K] [CharP K 2]
 theorem uBOP (δ:K[X]) (x:K)
-  (root:δ.eval x=0) (flat:δ.derivative=0):
-  (X-C x)^2∣δ:=by
+ (root:δ.eval x=0) (flat:δ.derivative=0):
+ (X-C x)^2∣δ:=by
  obtain ⟨p,h⟩:=dvd_iff_isRoot.mpr (show IsRoot δ x from root)
  have dd:=congrArg (fun q:K[X]=> q.eval x) flat
  rw[h,derivative_mul] at dd
@@ -336,9 +337,9 @@ theorem uBOP (δ:K[X]) (x:K)
  refine ⟨q,?_⟩
  rw[h,hq,pow_two,mul_assoc]
 theorem uCcU (a b c δ B:K[X]) (x y:K)
-  (plane:B.eval x=δ.eval x*y) (xb:b.eval x=0)
-  (root:(X-C x)^3∣a*(C y)^4+b*(C y)^2+c):
-  (X-C x)^3∣a*B^4+δ^2*(b*B^2+c*δ^2):=by
+ (plane:B.eval x=δ.eval x*y) (xb:b.eval x=0)
+ (root:(X-C x)^3∣a*(C y)^4+b*(C y)^2+c):
+ (X-C x)^3∣a*B^4+δ^2*(b*B^2+c*δ^2):=by
  let ℓ:=X-C x
  let q:=B-δ*C y
  have q0:q.eval x=0:=by simp[q,plane]
@@ -347,9 +348,9 @@ theorem uCcU (a b c δ B:K[X]) (x y:K)
  have B_eq:B=δ*C y+q:=by unfold q;ring
  have δtwo:(δ*C y+q)^2=(δ*C y)^2+q^2:=add_pow_char _ _ 2
  have δfour:(δ*C y+q)^4=(δ*C y)^4+q^4:=by
-  rw[show (4:ℕ)=2*2 by decide,pow_mul,δtwo,add_pow_char _ _ 2,←pow_mul,←pow_mul]
+  rw[show (4:ℕ)=2*2 by decide,pow_mul,δtwo,add_pow_char _ _ 2,<-pow_mul,<-pow_mul]
  have eq:a*B^4+δ^2*(b*B^2+c*δ^2)=
-   δ^4*(a*(C y)^4+b*(C y)^2+c)+a*q^4+δ^2*(b*q^2):=by
+  δ^4*(a*(C y)^4+b*(C y)^2+c)+a*q^4+δ^2*(b*q^2):=by
   rw[B_eq,δtwo,δfour]
   ring
  have cubeB:ℓ^3∣b*q^2:=by
@@ -357,22 +358,22 @@ theorem uCcU (a b c δ B:K[X]) (x y:K)
   exact mul_dvd_mul db (pow_dvd_pow_of_dvd dq _)
  rw[eq]
  exact dvd_add (dvd_add (dvd_mul_of_dvd_right root _)
-  (dvd_mul_of_dvd_right ((pow_dvd_pow ℓ (by decide:3≤4)).trans (pow_dvd_pow_of_dvd dq 4)) _))
+  (dvd_mul_of_dvd_right ((pow_dvd_pow ℓ (by decide:3<=4)).trans (pow_dvd_pow_of_dvd dq 4)) _))
   (dvd_mul_of_dvd_right cubeB _)
 theorem op_plane (a b c δ B M κ:K[X]) (hκ:hasseDeriv 2 M=κ*M.derivative)
-  (δflat:δ.derivative=0):
-  op a κ (M*(a*B^4+δ^2*(b*B^2+c*δ^2)))=
-   δ^2*op a κ (M*(b*B^2+c*δ^2)):=by
+ (δflat:δ.derivative=0):
+ op a κ (M*(a*B^4+δ^2*(b*B^2+c*δ^2)))=
+  δ^2*op a κ (M*(b*B^2+c*δ^2)):=by
  have eq:M*(a*B^4+δ^2*(b*B^2+c*δ^2))=
-   B^4*(a*M)+δ^2*(M*(b*B^2+c*δ^2)):=by ring
+  B^4*(a*M)+δ^2*(M*(b*B^2+c*δ^2)):=by ring
  have flat:hasseDeriv 2 (δ^2)=0:=by rw[ulk,δflat];simp
  rw[eq,op_add,ukk _ _ (B^4) _ (ufG B) (uku B),op_aM a κ M hκ,
   mul_zero,zero_add,ukk _ _ (δ^2) _ (uc9 δ) flat]
 theorem u42 (a b c δ B M κ:K[X]) (hκ:hasseDeriv 2 M=κ*M.derivative)
-  (δflat:δ.derivative=0) (x y:K) (dom:M.eval x=0)
-  (plane:B.eval x=δ.eval x*y) (xb:b.eval x=0)
-  (root:(X-C x)^3∣a*(C y)^4+b*(C y)^2+c):
-  (X-C x)^4∣op a κ (M*(b*B^2+c*δ^2)):=by
+ (δflat:δ.derivative=0) (x y:K) (dom:M.eval x=0)
+ (plane:B.eval x=δ.eval x*y) (xb:b.eval x=0)
+ (root:(X-C x)^3∣a*(C y)^4+b*(C y)^2+c):
+ (X-C x)^4∣op a κ (M*(b*B^2+c*δ^2)):=by
  let ℓ:=X-C x
  have Md:ℓ∣M:=dvd_iff_isRoot.mpr (show IsRoot M x from dom)
  by_cases ndz:δ.eval x=0
@@ -384,7 +385,7 @@ theorem u42 (a b c δ B M κ:K[X]) (hκ:hasseDeriv 2 M=κ*M.derivative)
    exact mul_dvd_mul bd (pow_dvd_pow_of_dvd Bd 2)
   have hd2:ℓ^3∣c*δ^2:=by
    apply dvd_mul_of_dvd_right
-   apply (pow_dvd_pow ℓ (by decide:3≤4)).trans
+   apply (pow_dvd_pow ℓ (by decide:3<=4)).trans
    rw[show ℓ^4=(ℓ^2)^2 by ring]
    exact pow_dvd_pow_of_dvd (uBOP δ x ndz δflat) 2
   apply uAVy
@@ -410,7 +411,7 @@ variable {K:Type*} [Field K] [CharP K 2]
 theorem uif (P:K[X]):(P.comp (X^2)).derivative=0:=by
  rw[derivative_comp,uc9,zero_mul]
 theorem uAXb (b c:K[X]):
-  (b.comp (X^2)+X*c.comp (X^2)).derivative=c.comp (X^2):=by
+ (b.comp (X^2)+X*c.comp (X^2)).derivative=c.comp (X^2):=by
  rw[derivative_add,derivative_mul,uif,uif,
   derivative_X,one_mul,mul_zero,add_zero,zero_add]
 end ProximityPrize.SubmissionBinaryLower.udk
@@ -422,7 +423,7 @@ set_option maxHeartbeats 1600000
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type*} [Field K] [CharP K 2]
 theorem u6m (a:K[X]) (an:a≠0):
-  ∃ g:K[X],g≠0∧g.derivative=0∧g*denominator a=a:=by
+ ∃ g:K[X],g≠0/\g.derivative=0/\g*denominator a=a:=by
  let d:=denominator a
  let g:=EuclideanDomain.gcd a a.derivative
  have ga:g∣a:=EuclideanDomain.gcd_dvd_left _ _
@@ -445,13 +446,13 @@ open scoped Classical BigOperators
 set_option maxHeartbeats 1800000
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type*} [Field K] [CharP K 2]
-theorem uCco {I:Type*} [Fintype I] (x:I↪K) (y:I→ K)
-  (a c M κ:K[X]) (hκ:hasseDeriv 2 M=κ*M.derivative)
-  (kDeg:κ.natDegree≤0)
-  (localCube: ∀ i,(X-C (x i))^3∣a*(C (y i))^4+c)
-  (dom: ∀ i,M.eval (x i)=0)
-  (degree:2*a.natDegree+M.natDegree+c.natDegree<4*Fintype.card I):
-  op a κ (M*c)=0:=by
+theorem uCco {I:Type*} [Fintype I] (x:I↪K) (y:I->K)
+ (a c M κ:K[X]) (hκ:hasseDeriv 2 M=κ*M.derivative)
+ (kDeg:κ.natDegree<=0)
+ (localCube: ∀ i,(X-C (x i))^3∣a*(C (y i))^4+c)
+ (dom: ∀ i,M.eval (x i)=0)
+ (degree:2*a.natDegree+M.natDegree+c.natDegree<4*Fintype.card I):
+ op a κ (M*c)=0:=by
  classical
  let u (i:I):=X-C (x i)
  have atNode (i:I):(u i)^4∣op a κ (M*c):=by

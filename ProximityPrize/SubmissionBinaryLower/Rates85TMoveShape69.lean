@@ -1,50 +1,51 @@
 import ProximityPrize.SubmissionBinaryLower.Rates85EdgePrice70
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.uiD
 noncomputable section
-def Qn:FQ.E:=.k 0
-def Q1:FQ.E:=.k 1
-def Zn:FQ.E:=.k 2
-def QbK:FQ.E:=.k 3
-def Qbv:FQ.E:=.k 4
+noncomputable def Qn:FQ.E:=.k 0
+noncomputable def Q1:FQ.E:=.k 1
+noncomputable def Zn:FQ.E:=.k 2
+noncomputable def QbK:FQ.E:=.k 3
+noncomputable def Qbv:FQ.E:=.k 4
 def Qee:FQ.E:=.k 5
 def Qka:FQ.E:=.k 6
 def QgG:FQ.E:=.k 7
 def QeT:FQ.E:=.k 8
 def QmU:FQ.E:=.k 9
-def Q5:FQ.E:=.v 0
-def QI:FQ.E:=.v 1
-def QJ:FQ.E:=.v 2
-def QH:FQ.E:=.v 3
-def QW:FQ.E:=.v 4
-def Q3:FQ.E:=.v 5
-def QF:FQ.E:=.v 6
-def Q9:FQ.E:=.v 7
-def QQ:FQ.E:=.v 8
-def Q8:FQ.E:=.v 9
+noncomputable def Q5:FQ.E:=.v 0
+noncomputable def QI:FQ.E:=.v 1
+noncomputable def QJ:FQ.E:=.v 2
+noncomputable def QH:FQ.E:=.v 3
+noncomputable def QW:FQ.E:=.v 4
+noncomputable def Q3:FQ.E:=.v 5
+noncomputable def QF:FQ.E:=.v 6
+noncomputable def Q9:FQ.E:=.v 7
+noncomputable def QQ:FQ.E:=.v 8
+noncomputable def Q8:FQ.E:=.v 9
 def Qnv:FQ.E:=.k 10
 def Qqo:FQ.E:=.k 11
 def QkT:FQ.E:=.k 12
 def QqQ:FQ.E:=.k 13
 def QxD:FQ.E:=.k 14
 def Qsv:FQ.E:=.k 15
-def QaX:FQ.E:=.k 16
+noncomputable def QaX:FQ.E:=.k 16
 def QtO:FQ.E:=.k 17
 def Qvk:FQ.E:=.k 18
 def Wk3:FQ.E:=.k 19
 def QSd:FQ.E:=.k 20
-def QlG:FQ.E:=.k 21
+noncomputable def QlG:FQ.E:=.k 21
 def QCE:FQ.E:=.k 22
 def QFb:FQ.E:=.k 23
 def QBt:FQ.E:=.k 24
-def QnZ:FQ.E:=.k 25
+noncomputable def QnZ:FQ.E:=.k 25
 def QFc:FQ.E:=.k 26
 def QIq:FQ.E:=.k 27
 def QrE:FQ.E:=.k 28
 def Q6W:FQ.E:=.k 30
 def QnK:FQ.E:=.k 31
-def QbD:FQ.E:=.k 32
+noncomputable def QbD:FQ.E:=.k 32
 def QFd:FQ.E:=.k 33
 def QkI:FQ.E:=.k 34
 def QPO:FQ.E:=.k 41
@@ -56,28 +57,28 @@ def Q6X:FQ.E:=.k 46
 def WbG:FQ.E:=.k 52
 def QSf:FQ.E:=.k 53
 def Wk5:FQ.E:=.k 63
-def Qa1:FQ.E:=.k 64
+noncomputable def Qa1:FQ.E:=.k 64
 def WfX:FQ.E:=.k 69
 def Wk6:FQ.E:=.k 85
 def Wk7:FQ.E:=.k 86
-def Q4:FQ.E:=.v 10
-def QS:FQ.E:=.v 11
-def QP:FQ.E:=.v 12
-def QK:FQ.E:=.v 13
-def QT:FQ.E:=.v 14
-def Q0:FQ.E:=.v 15
+noncomputable def Q4:FQ.E:=.v 10
+noncomputable def QS:FQ.E:=.v 11
+noncomputable def QP:FQ.E:=.v 12
+noncomputable def QK:FQ.E:=.v 13
+noncomputable def QT:FQ.E:=.v 14
+noncomputable def Q0:FQ.E:=.v 15
 def Wk:FQ.E:=.v 16
 def WI:FQ.E:=.v 17
 def WB:FQ.E:=.v 20
 def WL:FQ.E:=.v 21
 def WG:FQ.E:=.v 22
 def W0:FQ.E:=.v 23
-def QaG:FQ.E:=.k 128
+noncomputable def QaG:FQ.E:=.k 128
 def W2j:FQ.E:=.k 129
 def W2k:FQ.E:=.k 173
 def Wq8:FQ.E:=.k 213
-def QbP:FQ.E:=.k 256
-def Qdv:FQ.E:=.k 1024
+noncomputable def QbP:FQ.E:=.k 256
+noncomputable def Qdv:FQ.E:=.k 1024
 def QfU:FQ.E:=.k (-64)
 def W2l:FQ.E:=.k 524288
 def Z3:FQ.E:=.neg Q1
@@ -1452,7 +1453,7 @@ def Xpq:Int:=15626635
 def XqH:Int:=180000000000
 def Xqm:Int:=17514368
 def Xrr:Int:=199929432420
-def Xt:Int:=5000000000
+noncomputable def Xt:Int:=5000000000
 def XtE:Int:=25502964
 def XtR:Int:=26717727
 def XuO:Int:=30010667928
@@ -1490,35 +1491,33 @@ namespace ProximityPrize.SubmissionBinaryLower.uiD
 open FQ ucx
 /-- Apply the rows after the strict reverse of the target inequality.
 Each argument is still one hypothesis of the original integer certificate. -/
-@[reducible] def Finish (env : List Int) (P : Prop) (rs : List R) : Prop :=
-  @List.rec R (fun _ => Prop) P (fun r _ ih => rden env r → ih) rs
-
-theorem finish_of (env : List Int) (P : Prop) (rs : List R)
-    (h : All env rs → P) : Finish env P rs := by
-  induction rs with
-  | nil => exact h True.intro
-  | cons r rs ih =>
-    change rden env r → Finish env P rs
-    exact fun x => ih fun tail => h ⟨x, tail⟩
-
-theorem jnt1 {P : Prop} {x0 : Int} {cs : List C} (g : allOk 1 cs = true) (i : Nat) : Finish [x0] P (getC cs i).rs :=
-  finish_of [x0] P _ (fun h => False.elim (refuteC [x0] 1 cs g i h rfl))
-theorem jnt2 {P : Prop} {x0 x1 : Int} {cs : List C} (g : allOk 2 cs = true) (i : Nat) : Finish [x0,x1] P (getC cs i).rs :=
-  finish_of [x0,x1] P _ (fun h => False.elim (refuteC [x0,x1] 2 cs g i h rfl))
-theorem jnt3 {P : Prop} {x0 x1 x2 : Int} {cs : List C} (g : allOk 3 cs = true) (i : Nat) : Finish [x0,x1,x2] P (getC cs i).rs :=
-  finish_of [x0,x1,x2] P _ (fun h => False.elim (refuteC [x0,x1,x2] 3 cs g i h rfl))
-theorem jnt4 {P : Prop} {x0 x1 x2 x3 : Int} {cs : List C} (g : allOk 4 cs = true) (i : Nat) : Finish [x0,x1,x2,x3] P (getC cs i).rs :=
-  finish_of [x0,x1,x2,x3] P _ (fun h => False.elim (refuteC [x0,x1,x2,x3] 4 cs g i h rfl))
-theorem jnt5 {P : Prop} {x0 x1 x2 x3 x4 : Int} {cs : List C} (g : allOk 5 cs = true) (i : Nat) : Finish [x0,x1,x2,x3,x4] P (getC cs i).rs :=
-  finish_of [x0,x1,x2,x3,x4] P _ (fun h => False.elim (refuteC [x0,x1,x2,x3,x4] 5 cs g i h rfl))
-theorem jnt6 {P : Prop} {x0 x1 x2 x3 x4 x5 : Int} {cs : List C} (g : allOk 6 cs = true) (i : Nat) : Finish [x0,x1,x2,x3,x4,x5] P (getC cs i).rs :=
-  finish_of [x0,x1,x2,x3,x4,x5] P _ (fun h => False.elim (refuteC [x0,x1,x2,x3,x4,x5] 6 cs g i h rfl))
-theorem jnt7 {P : Prop} {x0 x1 x2 x3 x4 x5 x6 : Int} {cs : List C} (g : allOk 7 cs = true) (i : Nat) : Finish [x0,x1,x2,x3,x4,x5,x6] P (getC cs i).rs :=
-  finish_of [x0,x1,x2,x3,x4,x5,x6] P _ (fun h => False.elim (refuteC [x0,x1,x2,x3,x4,x5,x6] 7 cs g i h rfl))
-theorem jnt8 {P : Prop} {x0 x1 x2 x3 x4 x5 x6 x7 : Int} {cs : List C} (g : allOk 8 cs = true) (i : Nat) : Finish [x0,x1,x2,x3,x4,x5,x6,x7] P (getC cs i).rs :=
-  finish_of [x0,x1,x2,x3,x4,x5,x6,x7] P _ (fun h => False.elim (refuteC [x0,x1,x2,x3,x4,x5,x6,x7] 8 cs g i h rfl))
-theorem jnt9 {P : Prop} {x0 x1 x2 x3 x4 x5 x6 x7 x8 : Int} {cs : List C} (g : allOk 9 cs = true) (i : Nat) : Finish [x0,x1,x2,x3,x4,x5,x6,x7,x8] P (getC cs i).rs :=
-  finish_of [x0,x1,x2,x3,x4,x5,x6,x7,x8] P _ (fun h => False.elim (refuteC [x0,x1,x2,x3,x4,x5,x6,x7,x8] 9 cs g i h rfl))
-theorem jnt10 {P : Prop} {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 : Int} {cs : List C} (g : allOk 10 cs = true) (i : Nat) : Finish [x0,x1,x2,x3,x4,x5,x6,x7,x8,x9] P (getC cs i).rs :=
-  finish_of [x0,x1,x2,x3,x4,x5,x6,x7,x8,x9] P _ (fun h => False.elim (refuteC [x0,x1,x2,x3,x4,x5,x6,x7,x8,x9] 10 cs g i h rfl))
+@[reducible] def Finish (env:List Int) (P:Prop) (rs:List R):Prop:=
+ @List.rec R (fun _ => Prop) P (fun r _ ih => rden env r->ih) rs
+theorem finish_of (env:List Int) (P:Prop) (rs:List R)
+ (h:All env rs->P):Finish env P rs:=by
+ induction rs with
+ | nil => exact h True.intro
+ | cons r rs ih =>
+  change rden env r->Finish env P rs
+  exact fun x => ih fun tail => h ⟨x,tail⟩
+theorem jnt1 {P:Prop} {x0:Int} {cs:List C} (g:allOk 1 cs=true) (i:Nat):Finish [x0] P (getC cs i).rs:=
+ finish_of [x0] P _ (fun h => False.elim (refuteC [x0] 1 cs g i h rfl))
+theorem jnt2 {P:Prop} {x0 x1:Int} {cs:List C} (g:allOk 2 cs=true) (i:Nat):Finish [x0,x1] P (getC cs i).rs:=
+ finish_of [x0,x1] P _ (fun h => False.elim (refuteC [x0,x1] 2 cs g i h rfl))
+theorem jnt3 {P:Prop} {x0 x1 x2:Int} {cs:List C} (g:allOk 3 cs=true) (i:Nat):Finish [x0,x1,x2] P (getC cs i).rs:=
+ finish_of [x0,x1,x2] P _ (fun h => False.elim (refuteC [x0,x1,x2] 3 cs g i h rfl))
+theorem jnt4 {P:Prop} {x0 x1 x2 x3:Int} {cs:List C} (g:allOk 4 cs=true) (i:Nat):Finish [x0,x1,x2,x3] P (getC cs i).rs:=
+ finish_of [x0,x1,x2,x3] P _ (fun h => False.elim (refuteC [x0,x1,x2,x3] 4 cs g i h rfl))
+theorem jnt5 {P:Prop} {x0 x1 x2 x3 x4:Int} {cs:List C} (g:allOk 5 cs=true) (i:Nat):Finish [x0,x1,x2,x3,x4] P (getC cs i).rs:=
+ finish_of [x0,x1,x2,x3,x4] P _ (fun h => False.elim (refuteC [x0,x1,x2,x3,x4] 5 cs g i h rfl))
+theorem jnt6 {P:Prop} {x0 x1 x2 x3 x4 x5:Int} {cs:List C} (g:allOk 6 cs=true) (i:Nat):Finish [x0,x1,x2,x3,x4,x5] P (getC cs i).rs:=
+ finish_of [x0,x1,x2,x3,x4,x5] P _ (fun h => False.elim (refuteC [x0,x1,x2,x3,x4,x5] 6 cs g i h rfl))
+theorem jnt7 {P:Prop} {x0 x1 x2 x3 x4 x5 x6:Int} {cs:List C} (g:allOk 7 cs=true) (i:Nat):Finish [x0,x1,x2,x3,x4,x5,x6] P (getC cs i).rs:=
+ finish_of [x0,x1,x2,x3,x4,x5,x6] P _ (fun h => False.elim (refuteC [x0,x1,x2,x3,x4,x5,x6] 7 cs g i h rfl))
+theorem jnt8 {P:Prop} {x0 x1 x2 x3 x4 x5 x6 x7:Int} {cs:List C} (g:allOk 8 cs=true) (i:Nat):Finish [x0,x1,x2,x3,x4,x5,x6,x7] P (getC cs i).rs:=
+ finish_of [x0,x1,x2,x3,x4,x5,x6,x7] P _ (fun h => False.elim (refuteC [x0,x1,x2,x3,x4,x5,x6,x7] 8 cs g i h rfl))
+theorem jnt9 {P:Prop} {x0 x1 x2 x3 x4 x5 x6 x7 x8:Int} {cs:List C} (g:allOk 9 cs=true) (i:Nat):Finish [x0,x1,x2,x3,x4,x5,x6,x7,x8] P (getC cs i).rs:=
+ finish_of [x0,x1,x2,x3,x4,x5,x6,x7,x8] P _ (fun h => False.elim (refuteC [x0,x1,x2,x3,x4,x5,x6,x7,x8] 9 cs g i h rfl))
+theorem jnt10 {P:Prop} {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9:Int} {cs:List C} (g:allOk 10 cs=true) (i:Nat):Finish [x0,x1,x2,x3,x4,x5,x6,x7,x8,x9] P (getC cs i).rs:=
+ finish_of [x0,x1,x2,x3,x4,x5,x6,x7,x8,x9] P _ (fun h => False.elim (refuteC [x0,x1,x2,x3,x4,x5,x6,x7,x8,x9] 10 cs g i h rfl))
 end ProximityPrize.SubmissionBinaryLower.uiD

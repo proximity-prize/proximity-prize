@@ -1,17 +1,92 @@
+import ProximityPrize.SubmissionBinaryLower.GroupOfSquarePayment6430
 import ProximityPrize.SubmissionBinaryLower.ShiftNative73
 import ProximityPrize.SubmissionBinaryLower.TerminalCharge69
-import ProximityPrize.SubmissionBinaryLower.PoleBonus72
-import ProximityPrize.SubmissionBinaryLower.DropHasse72
-import ProximityPrize.SubmissionBinaryLower.Charge32Extra71
+import ProximityPrize.SubmissionBinaryLower.GapSignal63
+import ProximityPrize.SubmissionBinaryLower.EDApplyFast47
 import ProximityPrize.SubmissionBinaryLower.FlatJoint71
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthCloseCost47
 import ProximityPrize.SubmissionBinaryLower.ExpenseGoal69
 import ProximityPrize.SubmissionBinaryLower.GCapsZ47
-import ProximityPrize.SubmissionBinaryLower.CollectNative68
-import ProximityPrize.SubmissionBinaryLower.FourthJetTCharge49
+import ProximityPrize.SubmissionBinaryLower.P6AllPrices77
+import ProximityPrize.SubmissionBinaryLower.AffineZero68
 import ProximityPrize.SubmissionBinaryLower.PackOfFourthTVal47
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
+namespace ProximityPrize.SubmissionBinaryLower
+set_option autoImplicit false
+set_option maxHeartbeats 4200000
+set_option maxRecDepth 14000
+open ucl
+namespace ubQ.Cp60.Collect77
+theorem scalarUnpaid77 {x:Scalar77.Point}
+ (miss : ∀ t,ScalarMiss (P6NewSharp77.scalarCounts x) t)
+ (flat:Scalar77.newsharp_1d6dfb8eb9 x)
+ (third:Scalar77.newsharp_6d7d2435cf x) (eighth:Bill77.EighthUnpaid x):Bill77.Unpaid x:=by
+ refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,flat,third,eighth⟩
+ ·have h:=miss .pay_41
+  simp only [ScalarMiss,P6NewSharp77.scalarCounts] at h
+  omega
+ ·have h:=miss .pay_63
+  simp only [ScalarMiss,P6NewSharp77.scalarCounts] at h
+  omega
+ ·have h:=miss .pay_CrossEighth64_1
+  simp only [ScalarMiss,P6NewSharp77.scalarCounts] at h
+  omega
+ ·have h:=miss .pay_CrossEven73
+  simp only [ScalarMiss,P6NewSharp77.scalarCounts] at h
+  omega
+ ·have h:=miss .pay_CrossFour73
+  simp only [ScalarMiss,P6NewSharp77.scalarCounts] at h
+  omega
+ ·have h:=miss .pay_CrossPlan432
+  simp only [ScalarMiss,P6NewSharp77.scalarCounts] at h
+  omega
+ ·have h:=miss .pay_CrossPlus73
+  simp only [ScalarMiss,P6NewSharp77.scalarCounts] at h
+  omega
+ ·have h:=miss .pay_MuTail72
+  simp only [ScalarMiss,P6NewSharp77.scalarCounts] at h
+  omega
+ ·have h:=miss .pay_MuTail72_1
+  simp only [ScalarMiss,P6NewSharp77.scalarCounts] at h
+  omega
+ ·have h:=miss .pay_NewTail711_3
+  simp only [ScalarMiss,P6NewSharp77.scalarCounts] at h
+  omega
+ ·have h:=miss .pay_P6Cross74x2
+  simp only [ScalarMiss,P6NewSharp77.scalarCounts] at h
+  omega
+ ·have h:=miss .pay_TailFinish65
+  simp only [ScalarMiss,P6NewSharp77.scalarCounts] at h
+  omega
+ ·have h:=miss .pay_TwinPayment64
+  simp only [ScalarMiss,P6NewSharp77.scalarCounts] at h
+  omega
+ ·have h:=miss .pay_clip_uAQF_0_1
+  simp only [ScalarMiss,P6NewSharp77.scalarCounts] at h
+  omega
+ ·have h:=miss .pay_global_0_1
+  simp only [ScalarMiss,P6NewSharp77.scalarCounts] at h
+  omega
+ ·have h:=miss .pay_CrossFour68
+  simp only [ScalarMiss,P6NewSharp77.scalarCounts] at h
+  omega
+ ·have h:=miss .pay_CrossPlan435
+  simp only [ScalarMiss,P6NewSharp77.scalarCounts] at h
+  omega
+theorem AllPrices.scalar77 {b:P6NewSharp77.Inputs} {x:Scalar77.Point}
+ (prices:AllPrices b) (eq:b.counts=P6NewSharp77.scalarCounts x)
+ (no : ¬ b.Paid) (eighth:Bill77.EighthUnpaid x):Bill77.Unpaid x:=by
+ apply scalarUnpaid77
+ ·intro t
+  rw [<- eq]
+  exact Classical.byContradiction fun h => no (prices t h)
+ ·exact P6NewSharp77.newsharp_1d6dfb8eb9.of_unpaid b eq no
+ ·exact P6NewSharp77.newsharp_6d7d2435cf.of_unpaid b eq no
+ ·exact eighth
+end ubQ.Cp60.Collect77
+end ProximityPrize.SubmissionBinaryLower
 namespace ProximityPrize.SubmissionBinaryLower.ubQ
 section
 open Polynomial ubl ubY ucB ucP
@@ -21,31 +96,14 @@ open ucl
 open uby (denominator)
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 6000
-local notation "K" => BinaryIRSProfile.Field
-local notation "E" => FractionRing K[X]
+local notation "K" =>BinaryIRSProfile.Field
+local notation "E" =>FractionRing K[X]
 section
-private theorem uCR4 {D:ubN} (miss:¬ujH D):
-  ((ucu.nativeExceptional D:ℤ)+3*(D.n3:ℤ)≤282503∧1788184254<((D.W_F:ℤ)-5242874)+3288*((uby.denominator (D.gj 2)).natDegree:ℤ)+2770*((D.n0:ℤ)+(D.n1:ℤ))+66*(D.n3:ℤ)+2770*(ucu.nativeExceptional D:ℤ))∨1000000*((D.W_F:ℤ)-5242874)+2438450*(D.n0:ℤ)+1219161*(D.n1:ℤ)-1153087*(D.n3:ℤ)-81240*((uby.denominator (D.gj 2)).natDegree:ℤ)<293214000000:=by
- by_cases small:1000000*((D.W_F:ℤ)-5242874)+2438450*(D.n0:ℤ)+1219161*(D.n1:ℤ)-1153087*(D.n3:ℤ)-81240*((uby.denominator (D.gj 2)).natDegree:ℤ)<293214000000
- ·exact Or.inr small
- left
- by_contra unpaid
- apply miss
- unfold ujH
- iterate 16 right
- left
- constructor
- ·intro low
-  clear * - low unpaid
-  omega
- ·clear * - small
-  omega
-
-theorem uATH {D:ubN} {s:ubh D}
-  {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
-  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  (r:K[X]) (h:¬uqt (terminalCoordinates A B r) ((uby.denominator (D.gj 2)).natDegree:ℚ)):
-  ujH D:=by
+theorem VMs {D:ubN} {s:ubh D}
+ {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
+ (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+ (r:K[X]) (h:¬uqt (terminalCoordinates A B r) ((uby.denominator (D.gj 2)).natDegree:ℚ)):
+ ujH D:=by
  unfold ujH
  iterate 12 right
  unfold uqt at h
@@ -103,35 +161,140 @@ theorem uATH {D:ubN} {s:ubh D}
    ·apply (Int.cast_le (R:=ℚ)).mp;push_cast at line76 ⊢;linarith only[line76]
    ·apply (Int.cast_le (R:=ℚ)).mp;push_cast at w ⊢;linarith only[w]
    ·apply (Int.cast_le (R:=ℚ)).mp;push_cast at bad ⊢;linarith only[bad]
-theorem uDKf [ProximityPrize.SubmissionBinaryLower.ucl.ExpenseProof69] {D:ubN} {s:ubh D}
-  {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
-  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  (r:K[X]) (input:NativeInputs A r)
-  (On:rationalOdd (udN D)≠0)
-  (gate:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<333107001+1053*(D.n3:ℤ))
-  (short39:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))≤317720000+1197*(D.n3:ℤ))
-  (extra65:StableGuard63 (terminalCoordinates A B r) ((uby.denominator (D.gj 2)).natDegree:ℚ))
-  (eft:1000000*((D.W_F:ℤ)-5242874)+1978040*(D.n0:ℤ)+988800*(D.n1:ℤ)-987960*(D.n3:ℤ)-163660*((uby.denominator (D.gj 2)).natDegree:ℤ)<273291000000)
-  (qat:1000000*((D.W_F:ℤ)-5242874)+2231880*(D.n0:ℤ)+1115773*(D.n1:ℤ)-1113741*(D.n3:ℤ)-115585*((uby.denominator (D.gj 2)).natDegree:ℤ)<282503000000)
-  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤321267000+1145*(D.n3:ℤ))
-  (pcH182:(0≤-1242171021+((D.W_F:ℤ)-5242874)+530*(D.n3:ℤ)+1576*(ucu.nativeExceptional D:ℤ)+2510*((uby.denominator (D.gj 2)).natDegree:ℤ)+2238*(D.n0:ℤ)+2238*(D.n1:ℤ)∨0≤287850341906059+(-1000000000)*((D.W_F:ℤ)-5242874)+1097861693*(D.n3:ℤ)+(-19751674)*(ucu.nativeExceptional D:ℤ)+91522917*((uby.denominator (D.gj 2)).natDegree:ℤ)+(-2312719386)*(D.n0:ℤ)+(-1156215107)*(D.n1:ℤ)))
-  (pcH205:(0≤-1301961095+((D.W_F:ℤ)-5242874)+504*(D.n3:ℤ)+1674*(ucu.nativeExceptional D:ℤ)+2622*((uby.denominator (D.gj 2)).natDegree:ℤ)+2330*(D.n0:ℤ)+2330*(D.n1:ℤ)∨0≤288069685107353+(-1000000000)*((D.W_F:ℤ)-5242874)+1101088056*(D.n3:ℤ)+(-19823068)*(ucu.nativeExceptional D:ℤ)+90825385*((uby.denominator (D.gj 2)).natDegree:ℤ)+(-2320632483)*(D.n0:ℤ)+(-1160179016)*(D.n1:ℤ)))
-  (eighthPrice:1000000*((D.W_F:ℤ)-5242874)+1924341*(D.n0:ℤ)+961526*(D.n1:ℤ)-961668*(D.n3:ℤ)-592*(ucu.nativeExceptional D:ℤ)-171022*((uby.denominator (D.gj 2)).natDegree:ℤ)<271704287956)
-  (eighthEF:1000000*((D.W_F:ℤ)-5242874)+1980449*(D.n0:ℤ)+989979*(D.n1:ℤ)-989228*(D.n3:ℤ)+11*(ucu.nativeExceptional D:ℤ)-163876*((uby.denominator (D.gj 2)).natDegree:ℤ)<273102710215)
-  (nqFourPrice:1000000*((D.W_F:ℤ)-5242874)+2282276*(D.n0:ℤ)+1140995*(D.n1:ℤ)-1098913*(D.n3:ℤ)-99221*((uby.denominator (D.gj 2)).natDegree:ℤ)+95*(ucu.nativeExceptional D:ℤ)<285456547041)
-  (nqNonflatPrice:(0≤282527535786-1000000*((D.W_F:ℤ)-5242874)+1112974*(D.n3:ℤ)+110522*((uby.denominator (D.gj 2)).natDegree:ℤ)-2228049*(D.n0:ℤ)-1113873*(D.n1:ℤ)-92*(ucu.nativeExceptional D:ℤ)∨0≤-1304854195+2796*((uby.denominator (D.gj 2)).natDegree:ℤ)+2400*((D.n0:ℤ)+(D.n1:ℤ))-414*(D.n3:ℤ)+2398*(ucu.nativeExceptional D:ℤ)∨0≤-1304854196+2795*((uby.denominator (D.gj 2)).natDegree:ℤ)+((D.W_F:ℤ)-5242874)+2400*((D.n0:ℤ)+(D.n1:ℤ))-414*(D.n3:ℤ)+2398*(ucu.nativeExceptional D:ℤ)))
-  (haRootPrice:1000000*((D.W_F:ℤ)-5242874)+2062239*(D.n0:ℤ)+1030870*(D.n1:ℤ)-1026443*(D.n3:ℤ)+42*(ucu.nativeExceptional D:ℤ)-145541*((uby.denominator (D.gj 2)).natDegree:ℤ)<275715029302)
-  (pcH212:0≤288774609890+(-1000000)*((D.W_F:ℤ)-5242874)+1087569*(D.n3:ℤ)+89769*((uby.denominator (D.gj 2)).natDegree:ℤ)+(-2308008)*(D.n0:ℤ)+(-1153875)*(D.n1:ℤ)):
-  ujH D∨(A.secondPhi B=0∧((Core48 (terminalCoordinates A B r) ((denominator (D.gj 2)).natDegree:ℚ) ∧ ¬T60.uoJ A B r) ∨ (BareCore69 (terminalCoordinates A B r) ((denominator (D.gj 2)).natDegree:ℚ) ∧ T60.uoJ A B r))):=by
+private theorem cross77 {t n m v e z:ℤ} (hn:0<=n) (hm:0<=m) (he:0<=e)
+ (ht:z<=t)
+ (tail:100000000*t-109502119*v-7578458*z+239264474*n+119617315*m+3349991*e<=29445201807896)
+ (eighth:100000000*t-106700468*v-7312345*z+237497728*n+118731276*m-149928*e<=29650851035673) :
+ 1000*t+1200*(n+m)<=297500000+1090*v+68*z:=by
+ omega
+theorem nativePrices77 (b:P6NewSharp77.Inputs)
+ (plane:b.f.WF-5242874+2*(ucg.count b.f.k 0+ucg.count b.f.k 1)<=529398)
+ (tight42:1000*(b.f.WF-5242874)+1317*(ucg.count b.f.k 0+ucg.count b.f.k 1)<=
+  322017000+1145*ucg.count b.f.k 3)
+ (unpaid : ¬ b.Paid) :
+ Cp60.Collect77.AllPrices b/\
+ 1000*(b.f.WF-5242874)+1200*(ucg.count b.f.k 0+ucg.count b.f.k 1)<=
+  297500000+1090*ucg.count b.f.k 3+68*b.d.natDegree:=by
+ have ev:=ucb.uqZ b.window
+ have n3:(udj.three b.f).card<=95320:=by clear * - ev;omega
+ have ec:(ucu.exceptionalCount b.f:ℤ)+3*(ucg.count b.f.k 3:ℤ)<=285962:=by
+  have eq:(udj.three b.f).card=ucg.count b.f.k 3:=rfl
+  clear * - ev eq
+  omega
+ have w:=(udR.ue6 b.f.F b.q wY b.f.slope b.f.invariant (b.f.degree 0) b.f.quartic b.d b.red).2.1
+ rw [b.f.fw] at w
+ change b.d.natDegree+4*1048575+(1048575-1)<=b.f.WF at w
+ have ht:(b.d.natDegree:ℤ)<=(b.f.WF:ℤ)-5242874:=by clear * - w;omega
+ have lo:=b.window.lower
+ have prices:=P6AllPrices77.allPrices b b.window.weightCap n3
+  (by clear * - plane lo;omega) ec (by clear * - tight42 lo;omega) ht
+ refine ⟨prices,?_⟩
+ have miss (t:Cp60.Collect77.Ticket):Cp60.Collect77.ScalarMiss b.counts t:=by
+  by_contra hit
+  exact unpaid (prices t hit)
+ have tail:=miss .pay_NewTail711_3
+ have eighth:=miss .pay_CrossEighth64_1
+ simp only [Cp60.Collect77.ScalarMiss,P6NewSharp77.Inputs.counts] at tail eighth
+ have h:=cross77 (n:=(ucg.count b.f.k 0:ℤ)) (m:=(ucg.count b.f.k 1:ℤ))
+  (v:=(ucg.count b.f.k 3:ℤ)) (e:=(ucu.exceptionalCount b.f:ℤ))
+  (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) ht
+  (by clear * - tail;omega) (by clear * - eighth;omega)
+ clear * - h lo
+ omega
+theorem terminalCounts77 {D:ubN} {s:ubh D} {p q:K[X]} {R T:E}
+ (A:NativeAlphaData s p q R T)
+ (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) (r:K[X])
+ {w n m v z exc thin:ℕ} (degree:ℕ)
+ (hw:D.W_F=w) (hn:D.n0=n) (hm:D.n1=m) (hv:D.n3=v)
+ (hz:(uby.denominator (D.gj 2)).natDegree=z)
+ (he:ucu.nativeExceptional D=exc) (hu:(urW D).card=thin)
+ (j8 pu ou cr mk j:ℤ) :
+ (⟨(w:ℤ)-5242874,n,m,v,z,exc,thin,degree⟩ : P6NewSharp77.Counts)=
+  P6NewSharp77.scalarCounts (Bill77.terminalPoint A B r degree j8 pu ou cr mk j):=by
+ simp only [P6NewSharp77.scalarCounts,Bill77.terminalPoint,hw,hn,hm,hv,hz,he,hu]
+/-- Transport the family prices, including both scalar sharp rows, to any
+choice of the joint order sums. -/
+theorem nativeUnpaid77 {D:ubN} {s:ubh D} {p q:K[X]} {R T:E}
+ (A:NativeAlphaData s p q R T)
+ (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) (r:K[X])
+ (b:P6NewSharp77.Inputs) {z₀ : K} (hz:z₀ ∈ b.S)
+ (d:ucb.NativeAt b.f z₀ (b.P z₀) (b.Az z₀)) (same:d.D=D)
+ (stable:(uby.denominator (D.gj 2)).natDegree=b.d.natDegree)
+ (caught:uiU.Caught BinaryIRSProfile.domain b.f.F b.hE z₀)
+ (prices:Cp60.Collect77.AllPrices b) (unpaid : ¬ b.Paid)
+ (plane:b.f.WF-5242874+2*(ucg.count b.f.k 0+ucg.count b.f.k 1)<=529398)
+ (tight42:1000*(b.f.WF-5242874)+1317*(ucg.count b.f.k 0+ucg.count b.f.k 1)<=
+  322017000+1145*ucg.count b.f.k 3)
+ (gateCap:b.hE.natDegree<=426756)
+ (j8 pu ou cr mk j:ℤ) :
+ let x:=Bill77.terminalPoint A B r b.hE.natDegree j8 pu ou cr mk j
+ Bill77.Unpaid x/\0<=x.x7/\0<=x.x20/\x.x20<=x.x7/\0<=x.x25/\x.x25<=x.degreeGate:=by
+ have counts:=ucg.ueQ d b.kcap
+ have weight:D.W_F=b.f.WF:=same ▸ d.weight
+ have cn0:D.n0=ucg.count b.f.k 0:=same ▸ counts.1
+ have cn1:D.n1=ucg.count b.f.k 1:=same ▸ counts.2.1
+ have cn3:D.n3=ucg.count b.f.k 3:=same ▸ counts.2.2.2
+ have exc:ucu.nativeExceptional D=ucu.exceptionalCount b.f:=by
+  rw [<- same,<- ucu.uss d]
+ have thin:(urW D).card=(ucb.udc b.f).card:=by rw [<- same,u52.FGi d]
+ have spots:(uiU.spots D).card<=b.hE.natDegree:=same ▸ uiU.qaC d (b.safe z₀ hz) caught
+ have eq:=terminalCounts77 A B r b.hE.natDegree weight cn0 cn1 cn3 stable exc thin j8 pu ou cr mk j
+ let x:=Bill77.terminalPoint A B r b.hE.natDegree j8 pu ou cr mk j
+ have range:=Bill77.terminalPoint_counts A B r b.hE.natDegree j8 pu ou cr mk j (Int.ofNat_le.mpr spots)
+ have one:((une.ones b.f).card:ℤ)=x.x22:=by
+  change _=((u2S D).card:ℤ)
+  rw [<- same,ucb.uCcb d]
+ have tail:((une.uo7 b.f).card:ℤ)=x.x24:=by
+  change _=((uo7 D).card:ℤ)
+  rw [<- same,ucb.uDAk d]
+ have ev:=ucb.uqZ b.window
+ have n3:(udj.three b.f).card<=95320:=by clear * - ev;omega
+ have ec:(ucu.exceptionalCount b.f:ℤ)+3*(ucg.count b.f.k 3:ℤ)<=285962:=by
+  have same3:(udj.three b.f).card=ucg.count b.f.k 3:=rfl
+  clear * - ev same3
+  omega
+ have w:=(udR.ue6 b.f.F b.q wY b.f.slope b.f.invariant (b.f.degree 0) b.f.quartic b.d b.red).2.1
+ rw [b.f.fw] at w
+ change b.d.natDegree+4*1048575+(1048575-1)<=b.f.WF at w
+ have ht:(b.d.natDegree:ℤ)<=(b.f.WF:ℤ)-5242874:=by clear * - w;omega
+ have lo:=b.window.lower
+ have thinCap:x.x20<=286500:=by
+  apply range.2.2.1.trans
+  change (ucu.nativeExceptional D:ℤ)<=286500
+  rw [exc]
+  clear * - ec
+  omega
+ have gate:0<=x.degreeGate/\x.degreeGate<=427000:=by
+  change 0<=(b.hE.natDegree:ℤ)/\(b.hE.natDegree:ℤ)<=427000
+  clear * - gateCap
+  omega
+ have tiers:=Bill77.EighthUnpaid.ofFamily b unpaid b.window.weightCap n3
+  (by clear * - plane lo;omega) ec (by clear * - tight42 lo;omega) ht eq one tail ⟨range.2.1,thinCap⟩ gate
+ exact ⟨Cp60.Collect77.AllPrices.scalar77 prices eq unpaid tiers,range⟩
+theorem uDKf {D:ubN} {s:ubh D}
+ {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
+ (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+ (r:K[X]) (input:NativeInputs A r)
+ (On:rationalOdd (udN D)≠0)
+ (gate:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<334037001+1053*(D.n3:ℤ))
+ (short39:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))<=318339000+1197*(D.n3:ℤ))
+ (extra65:StableGuard63 (terminalCoordinates A B r) ((uby.denominator (D.gj 2)).natDegree:ℚ))
+ (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))<=322017000+1145*(D.n3:ℤ))
+ (b:P6NewSharp77.Inputs) {z₀ : K} (hz:z₀ ∈ b.S)
+ (d:ucb.NativeAt b.f z₀ (b.P z₀) (b.Az z₀)) (same:d.D=D)
+ (stable:(denominator (D.gj 2)).natDegree=b.d.natDegree)
+ (caught:uiU.Caught BinaryIRSProfile.domain b.f.F b.hE z₀)
+ (prices:Cp60.Collect77.AllPrices b) (unpaid : ¬ b.Paid) (tickets:Bill77.Unpaid77 A B r):
+ ujH D\/(A.secondPhi B=0/\((Core48 (terminalCoordinates A B r) ((denominator (D.gj 2)).natDegree:ℚ)/\¬T60.uoJ A B r)\/(weY (terminalCoordinates A B r) ((denominator (D.gj 2)).natDegree:ℚ)/\T60.uoJ A B r))):=by
  by_cases h:A.secondPhi B=0
  ·by_cases e8gate:uqt (terminalCoordinates A B r) ((uby.denominator (D.gj 2)).natDegree:ℚ)
   swap
-  ·exact Or.inl (uATH A B r e8gate)
+  ·exact Or.inl (VMs A B r e8gate)
   by_cases obj:terminalPrices (terminalCoordinates A B r) ((denominator (D.gj 2)).natDegree:ℚ)
   swap
   ·by_cases hp:T60.uoJ A B r
    ·exact Or.inr ⟨h,.inr ⟨uBUt input h short39 tight42 obj,hp⟩⟩
-   exact Or.inr ⟨h,.inl ⟨uBhv input h hp short39 tight42 extra65 e8gate obj,hp⟩⟩
+   exact Or.inr ⟨h,.inl ⟨uBhv77 input h hp short39 tight42 extra65 tickets e8gate obj,hp⟩⟩
   left
   unfold terminalPrices directObjective leadingObjective uhL at obj
   simp only[terminalCoordinates] at obj
@@ -150,25 +313,15 @@ theorem uDKf [ProximityPrize.SubmissionBinaryLower.ucl.ExpenseProof69] {D:ubN} {
    apply (Int.cast_le (R:=ℚ)).mp
    push_cast at h₃ ⊢
    linarith only[h₃]
- ·left
-  have a4:1000000*((D.W_F:ℤ)-5242874)+2294668*(D.n0:ℤ)+1147192*(D.n1:ℤ)-1103801*(D.n3:ℤ)-96674*((uby.denominator (D.gj 2)).natDegree:ℤ)<286580000000:=by
-   have ht:=extra65.crossFour68
-   simp only[terminalCoordinates] at ht
-   apply (Int.cast_lt (R:=ℚ)).mp
-   push_cast at ht ⊢
-   exact ht
-  by_cases paid73:ujH D
-  ·exact paid73
-  have hComp:=uCZy s input.p0 p q r input.qn input.p2 input.q2 input.r2
-   On R T input.Tn input.norm A B h input.width gate short39 a4 eft qat (uCR4 paid73) pcH182 pcH205 eighthPrice eighthEF nqFourPrice nqNonflatPrice haRootPrice pcH212 input.cap input.primitive
-  unfold ujH
-  exact Or.imp_right (Or.imp_right (Or.imp_right (Or.imp_right
-   (Or.imp_right (Or.imp_right (Or.imp_right (Or.imp_right (Or.imp_right Or.inl)))))))) hComp
+ ·have tight:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0+D.n1:ℕ):ℤ)<=322017000+1145*(D.n3:ℤ):=by
+   simpa only [Nat.cast_add] using tight42
+  exact (unpaid (uCZy s input.p0 p q r input.qn input.p2 input.q2 input.r2
+   On R T input.Tn input.norm A B h input.width gate tight
+   b hz d same stable caught prices)).elim
 end
 end
 end
 end ProximityPrize.SubmissionBinaryLower.ubQ
-
 section UnitGroupOfFourthMoveGlobal47
 section
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
@@ -182,50 +335,50 @@ open scoped BigOperators Classical
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 6000
 section GlobalBridge
-local notation "K" => BinaryIRSProfile.Field
-local notation "L" => AlgebraicClosure K
-local notation "I" => BinaryIRSProfile.Index
-local notation "E" => FractionRing K[X]
-local notation "EL" => FractionRing L[X]
-local notation "jK" => (algebraMap K L)
-local notation "ext" => extend jK
-local notation "SL48" => Finset.subset_union_left
-local notation "SR48" => Finset.subset_union_right
-private lemma nzK (f:K[X]) (h:f≠0):planeMap f≠0 :=
+local notation "K" =>BinaryIRSProfile.Field
+local notation "L" =>AlgebraicClosure K
+local notation "I" =>BinaryIRSProfile.Index
+local notation "E" =>FractionRing K[X]
+local notation "EL" =>FractionRing L[X]
+local notation "jK" =>(algebraMap K L)
+local notation "ext" =>extend jK
+local notation "SL48" =>Finset.subset_union_left
+local notation "SR48" =>Finset.subset_union_right
+private lemma nzK (f:K[X]) (h:f≠0):planeMap f≠0:=
  (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
 variable {D:ubN} {s:ubh D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 attribute [local irreducible] uhB ujD Ndom
 theorem uCav
-  (data:A.TerminalData B r) (cut pole T₀:K[X]) (tn:T₀≠0) (cn:cut≠0) (pn:pole≠0) (moved:um0 data cut pole T₀) (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0)
-  (p2:p ^ 2=(D.gj 2*D.gj 0).derivative)
-  (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
-  (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
-   (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<527182)
-  (cap:∀ i,D.k i≤3)
-  (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
-   D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-  (j:ℕ) (level:4≤j) (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
-  (gPow:A.secondG B=J ^ (2 ^ j)) (dPow:B.den=e ^ (2 ^ j))
-  (C₄ root:EL) (cPow:C₄ ^ 4=ext (A.terminalV B)*ext data.S*ext (A.terminalY B))
-  (ratioPow:upA A B j e C₄=root ^ (2 ^ (j-4)))
-  (hdr:rationalDerivative root≠0)
-  (hRn:hasseR (J.map jK) (e.map jK) (ratModel root).num (ratModel root).denom≠0)
-  (t:ubf.Window) (range:t.bound ((2^j:ℕ):ℤ))
-  (tnsp:t≠.sp)
-  (hrange:t=.h512 → ((2^j:ℕ):ℤ)=512∨1024≤((2^j:ℕ):ℤ))
-  (nonzero45:¬ FifthJet.Trial.Zero45 (J.map jK) (e.map jK) root) :
-  let degR:ℚ:=spatialDegree R
-  let zDen:ℚ:=(B.den.natDegree:ℤ)
-  let degK:ℚ:=spatialDegree (udG p q r)
-  let degY:ℚ:=((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
-  let degU:ℚ:=(spatialDegree A.P:ℚ)+(spatialDegree B.next:ℚ)+degY
-  let nLow:ℚ:=((D.n0+D.n1:ℕ):ℤ)
-  let nOne:ℚ:=(D.n1:ℤ)
-  let nThree:ℚ:=(D.n3:ℤ)
-  ubf.uADF (cut.natDegree:ℚ) (pole.natDegree:ℚ) (ujD D cut pole:ℚ) (T₀.natDegree:ℚ) degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((uby.denominator (D.gj 2)).natDegree:ℚ)) (ukG T₀) (ucl.uqW A B):=by
+ (data:A.TerminalData B r) (cut pole T₀:K[X]) (tn:T₀≠0) (cn:cut≠0) (pn:pole≠0) (moved:um0 data cut pole T₀) (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0)
+ (p2:p ^ 2=(D.gj 2*D.gj 0).derivative)
+ (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
+ (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
+  (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
+ (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<529399)
+ (cap:∀ i,D.k i<=3)
+ (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0\/
+  D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
+ (j:ℕ) (level:4<=j) (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
+ (gPow:A.secondG B=J ^ (2 ^ j)) (dPow:B.den=e ^ (2 ^ j))
+ (C₄ root:EL) (cPow:C₄ ^ 4=ext (A.terminalV B)*ext data.S*ext (A.terminalY B))
+ (ratioPow:upA A B j e C₄=root ^ (2 ^ (j-4)))
+ (hdr:rationalDerivative root≠0)
+ (hRn:hasseR (J.map jK) (e.map jK) (ratModel root).num (ratModel root).denom≠0)
+ (t:ubf.Window) (range:t.bound ((2^j:ℕ):ℤ))
+ (tnsp:t≠.sp)
+ (hrange:t=.h512->((2^j:ℕ):ℤ)=512\/1024<=((2^j:ℕ):ℤ))
+ (nonzero45:¬ FifthJet.Trial.Zero45 (J.map jK) (e.map jK) root):
+ let degR:ℚ:=spatialDegree R
+ let zDen:ℚ:=(B.den.natDegree:ℤ)
+ let degK:ℚ:=spatialDegree (udG p q r)
+ let degY:ℚ:=((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
+ let degU:ℚ:=(spatialDegree A.P:ℚ)+(spatialDegree B.next:ℚ)+degY
+ let nLow:ℚ:=((D.n0+D.n1:ℕ):ℤ)
+ let nOne:ℚ:=(D.n1:ℤ)
+ let nThree:ℚ:=(D.n3:ℤ)
+ ubf.VBx (cut.natDegree:ℚ) (pole.natDegree:ℚ) (ujD D cut pole:ℚ) (T₀.natDegree:ℚ) degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((uby.denominator (D.gj 2)).natDegree:ℚ)) (ukG T₀) (ucl.uqW A B):=by
  let H:ℤ:=((2 ^ j:ℕ):ℤ)
  let JL:=J.map jK
  let eL:=e.map jK
@@ -236,11 +389,11 @@ theorem uCav
  have hjK:Function.Injective jK:=(algebraMap K L).injective
  have hJnL:JL≠0:=(Polynomial.map_ne_zero_iff hjK).mpr Jn
  have lift (w:E) (wn:w≠0):ext w≠0:=(_root_.map_ne_zero ext).mpr wn
- have rn:root≠0:=fun hz => hdr (by
-  rw[hz,← map_zero (algebraMap L[X] EL),ufU,derivative_zero,map_zero])
- have hr1:root+1≠0:=fun hz => hdr (by
+ have rn:root≠0:=fun hz =>hdr (by
+  rw[hz,<- map_zero (algebraMap L[X] EL),ufU,derivative_zero,map_zero])
+ have hr1:root+1≠0:=fun hz =>hdr (by
   have h1:root=1:=(eq_neg_of_add_eq_zero_left hz).trans (CharTwo.neg_eq _)
-  rw[h1,← map_one (algebraMap L[X] EL),ufU,derivative_one,map_zero])
+  rw[h1,<- map_one (algebraMap L[X] EL),ufU,derivative_one,map_zero])
  obtain ⟨hPn,hQn,hcopPQ,hord_root,hlog_rel,_,rootPlus⟩:=utr root rn
  obtain ⟨hWn,hord_log⟩:=hlog_rel hdr
  let gV:=ext (planeMap (A.secondG B))
@@ -249,11 +402,11 @@ theorem uCav
  let dV:=ext (A.terminalD B)
  let yV:=ext (A.terminalY B)
  let zV:=ext (planeMap B.den)
- have hHpos:0<H:=by unfold H; positivity
+ have hHpos:0<H:=by unfold H;positivity
  have henL:eL≠0:=(Polynomial.map_ne_zero_iff hjK).mpr en
  have dfL:(JL*eL).derivative≠0:=by
   unfold JL eL
-  rw[← Polynomial.map_mul,derivative_map]
+  rw[<- Polynomial.map_mul,derivative_map]
   exact (Polynomial.map_ne_zero_iff hjK).mpr df
  have copL (x:L) (hx:(JL.rootMultiplicity x:ℤ)=1):(eL.rootMultiplicity x:ℤ)=0:=by
   obtain ⟨kind,atSite⟩:=ujT D cap x
@@ -265,7 +418,7 @@ theorem uCav
    change ord x (ext (planeMap B.den))=_
    rw[dPow,map_pow,map_pow,ord_pow x (lift _ (nzK _ en)),ucj]
   rw[hx,mul_one] at hg
-  have nz:(data.pointNumbers x m).secondNumerator≠0:=by rw[hg]; exact hHpos.ne'
+  have nz:(data.pointNumbers x m).secondNumerator≠0:=by rw[hg];exact hHpos.ne'
   have h0:(data.pointNumbers x m).secondDenominator=0:=by
    exact pr.coprime_second.resolve_left nz
   rw[h0] at he
@@ -273,20 +426,20 @@ theorem uCav
  have denL:(B.den.natDegree:ℤ)=H*(eL.natDegree:ℤ):=by
   unfold eL H
   rw[dPow,natDegree_pow,natDegree_map_eq_of_injective hjK,Nat.cast_mul]
- have minY43:2*2^j+4*B.den.natDegree≤(alphaY (C A.eta) B.num B.den).natDegree:=by
+ have minY43:2*2^j+4*B.den.natDegree<=(alphaY (C A.eta) B.num B.den).natDegree:=by
   have hj:=A.uAA8 B bn width j J e gPow dPow
   obtain ⟨low,high,ld,_,split⟩:=uABM j hj
   have deg:=A.u0d B j J e gPow dPow low high ld split
   rw[deg]
   exact le_max_left _ _
- have minY:4*B.den.natDegree≤(alphaY (C A.eta) B.num B.den).natDegree :=
+ have minY:4*B.den.natDegree<=(alphaY (C A.eta) B.num B.den).natDegree:=
   (Nat.le_add_left _ _).trans minY43
  let Y41:=((alphaY (C A.eta) B.num B.den).natDegree:ℤ)-4*(B.den.natDegree:ℤ)
- have Y41n:0≤Y41:=by clear * - minY Y41;unfold Y41;omega
- have capsL (i:ℕ) :
-   4*H*((eL*hasseDeriv i JL+JL*hasseDeriv i eL).natDegree:ℤ) ≤
-   8*(B.den.natDegree:ℤ)+Y41-2*H:=by
-  change 4*H*((hasseD i (J.map jK) (e.map jK)).natDegree:ℤ)≤_
+ have Y41n:0<=Y41:=by clear*-minY Y41;unfold Y41;omega
+ have capsL (i:ℕ):
+  4*H*((eL*hasseDeriv i JL+JL*hasseDeriv i eL).natDegree:ℤ)<=
+  8*(B.den.natDegree:ℤ)+Y41-2*H:=by
+  change 4*H*((hasseD i (J.map jK) (e.map jK)).natDegree:ℤ)<=_
   rw[hasseD_map,natDegree_map_eq_of_injective hjK]
   have h:=Int.ofNat_le.mpr (uBFj A B j J e gPow dPow i minY43)
   simp only[Nat.cast_add,Nat.cast_mul] at h
@@ -294,33 +447,33 @@ theorem uCav
   norm_num only [Nat.cast_ofNat] at h
   linarith only[h]
  obtain ⟨ded72,dn72,yn72,cost72,top72,extra72,top73⟩:=ubf.uCrW _
-    ((alphaY (C A.eta) B.num B.den).natDegree:ℤ) (B.den.natDegree:ℤ) (2*H)
-    (by clear * - hHpos;omega) (by unfold H;clear * - minY43;omega)
-    (fun i=>by simpa only[add_sub_assoc, Y41] using capsL i)
- have hdeg39:eL.natDegree≤JL.natDegree:=by
+  ((alphaY (C A.eta) B.num B.den).natDegree:ℤ) (B.den.natDegree:ℤ) (2*H)
+  (by clear*-hHpos;omega) (by unfold H;clear*-minY43;omega)
+  (fun i=>by simpa only[add_sub_assoc,Y41] using capsL i)
+ have hdeg39:eL.natDegree<=JL.natDegree:=by
   unfold eL JL
   rw[natDegree_map_eq_of_injective hjK,natDegree_map_eq_of_injective hjK]
   have dg:=(A.uln B bn width).2
   rw[gPow,dPow,natDegree_pow,natDegree_pow] at dg
   apply Nat.le_of_mul_le_mul_left _ (by positivity:0<2 ^ j)
-  clear * - dg
+  clear*-dg
   omega
- obtain ⟨mode,jet,jetNZ,jetCap0,jetLocal,jetDiv72,sel,W,Wn,psiEx73,capW,atW,R2,R2nz,cap20,at2⟩ :=
+ obtain ⟨mode,jet,jetNZ,jetCap0,jetLocal,jetDiv72,sel,W,Wn,psiEx73,capW,atW,R2,R2nz,cap20,at2⟩:=
   FifthJet.Trial.uCZU JL eL hJnL henL dfL copL root rn hr1 hdr H (B.den.natDegree:ℤ)
    (Y41-ded72) hHpos denL yn72 cost72 hdeg39
- obtain ⟨Wg,Wgn,capG,atG⟩ :=
+ obtain ⟨Wg,Wgn,capG,atG⟩:=
   (FifthJet.Trial.uCZu JL eL hJnL henL dfL copL root rn hr1 H (B.den.natDegree:ℤ)
    (Y41-ded72) hHpos denL yn72 cost72 hdeg39).resolve_left nonzero45
- have jetCap:H*spatialDegree jet≤FifthJet.Price mode (B.den.natDegree:ℤ)
-   ((alphaY (C A.eta) B.num B.den).natDegree:ℤ):=by
+ have jetCap:H*spatialDegree jet<=FifthJet.Price mode (B.den.natDegree:ℤ)
+  ((alphaY (C A.eta) B.num B.den).natDegree:ℤ):=by
   refine jetCap0.trans ?_
-  clear * - mode Y41 dn72
+  clear*-mode Y41 dn72
   unfold Y41
   cases mode<;>simp only[FifthJet.Price]<;>omega
- have cap2:4*H*spatialDegree R2≤3*(8*(B.den.natDegree:ℤ)+
-   ((alphaY (C A.eta) B.num B.den).natDegree:ℤ)):=by
+ have cap2:4*H*spatialDegree R2<=3*(8*(B.den.natDegree:ℤ)+
+  ((alphaY (C A.eta) B.num B.den).natDegree:ℤ)):=by
   refine cap20.trans ?_
-  clear * - Y41 dn72
+  clear*-Y41 dn72
   unfold Y41
   omega
  let dp:=ext (planeMap pole)
@@ -355,7 +508,7 @@ theorem uCav
  have hsub_th:uil D ⊆ sites:=((((((SL48).trans SR48)).trans SR48)).trans SR48)
  have hsub_jet:terminalSupport jet ⊆ sites:=((((((((SL48).trans SR48)).trans SR48)).trans SR48)).trans SR48)
  have hsub_one:ui8 D ⊆ sites:=((((((((SR48).trans SR48)).trans SR48)).trans SR48)).trans SR48)
- have sa:terminalSupport (ext lead) ⊆ sites:=by intro x hx; simp[sites,hx]
+ have sa:terminalSupport (ext lead) ⊆ sites:=by intro x hx;simp[sites,hx]
  let odd (x:L):=ord x (ext lead)%2
  have osum:(∑ x∈sites,odd x)=((uby.denominator (D.gj 2)).natDegree:ℤ):=by
   have h:=unq jK (D.gj 2) D.ucc sites (by intro x hx;simp[sites,hx])
@@ -363,59 +516,59 @@ theorem uCav
   apply Finset.sum_congr rfl
   intro x _
   dsimp only[odd,lead]
-  rw[ucj]; omega
+  rw[ucj];omega
  have asum:(∑ x∈sites,ord x (ext lead))=((D.gj 2).natDegree:ℤ):=by
   rw[ucW (ext lead) sites sa,uec jK lead (nzK _ D.ucc)]
   exact spatialDegree_algebraMap _
  have hpoint:∀ x∈sites,
-   ((∀(p':ℤ) (d':ubf.Line53),ubf.ubJ p' H → ubf.ub6 .g p' d' →
-    0≤d'.val (ord x kV-2*ord x dc-ord x dp) (2*ord x dV+ord x yV-ord x dc-ord x dp-ord x ds)
-     (ord x yV) (ord x gV-ord x rV+ord x dc-ord x ds) (ord x (ext lead)-odd x-d'.offset*ord x dp) (ord x gV) (uf0 j J x)
-     (uem D x) (udQ D x) (ucY D x) (uhB D cut pole x:ℤ)
-     (2*ord x ds) (ord x zV) (H*ord x log) (H*(ord x Rexpr-|ord x root|)) (H*ord x Wg)
-     (if 0<ord x gV then ord x yV else 0)) ∧
-   (((∀(p':ℤ) (d':ubf.Line53) (C':ℤ),ubf.ubJ p' H → ubf.udV sel p' d' C' →
-    0≤d'.val (ord x kV-2*ord x dc-ord x dp) (2*ord x dV+ord x yV-ord x dc-ord x dp-ord x ds)
-     (ord x yV) (ord x gV-ord x rV+ord x dc-ord x ds) (ord x (ext lead)-odd x-d'.offset*ord x dp) (ord x gV) (uf0 j J x)
-     (uem D x) (udQ D x) (ucY D x) (uhB D cut pole x:ℤ)
-     (2*ord x ds) (ord x zV) (H*ord x log) (H*(ord x Rexpr-|ord x root|)) (H*ord x Wg)
-     (if 0<ord x gV then ord x yV else 0)+C'*(H*ord x W)) ∧
-   (∀(p':ℤ) (d':ubf.Line53) (C' u74:ℤ),ubf.ubJ p' H → ubf.uiA sel p' d' C' u74 →
-    0≤d'.val (ord x kV-2*ord x dc-ord x dp) (2*ord x dV+ord x yV-ord x dc-ord x dp-ord x ds)
-     (ord x yV) (ord x gV-ord x rV+ord x dc-ord x ds) (ord x (ext lead)-odd x-d'.offset*ord x dp) (ord x gV) (uf0 j J x)
-     (uem D x) (udQ D x) (ucY D x) (uhB D cut pole x:ℤ)
-     (2*ord x ds) (ord x zV) (H*ord x log) (H*(ord x Rexpr-|ord x root|)) (H*ord x Wg)
-     (if 0<ord x gV then ord x yV else 0)+C'*(H*ord x W)+u74*ucl.upo A B x)) ∧
-   ((∀(p':ℤ) (d':ubf.Line53) (C' E':ℤ),ubf.ubJ p' H → ubf.uAQt mode sel p' d' C' E' →
-    0≤d'.val (ord x kV-2*ord x dc-ord x dp) (2*ord x dV+ord x yV-ord x dc-ord x dp-ord x ds)
-     (ord x yV) (ord x gV-ord x rV+ord x dc-ord x ds) (ord x (ext lead)-odd x-d'.offset*ord x dp) (ord x gV) (uf0 j J x)
-     (uem D x) (udQ D x) (ucY D x) (uhB D cut pole x:ℤ)
-     (2*ord x ds) (ord x zV) (H*ord x log) (H*(ord x Rexpr-|ord x root|)) (H*ord x Wg)
-     (if 0<ord x gV then ord x yV else 0)+C'*(H*ord x W)+E'*(H*ord x jet)) ∧
-   (mode≠.z → sel=.skip → ∀(p':ℤ) (d':ubf.Line53) (C' E':ℤ),ubf.ubJ p' H → ubf.u9u sel p' d' C' E' →
-    0≤d'.val (ord x kV-2*ord x dc-ord x dp) (2*ord x dV+ord x yV-ord x dc-ord x dp-ord x ds)
-     (ord x yV) (ord x gV-ord x rV+ord x dc-ord x ds) (ord x (ext lead)-odd x-d'.offset*ord x dp) (ord x gV) (uf0 j J x)
-     (uem D x) (udQ D x) (ucY D x) (uhB D cut pole x:ℤ)
-     (2*ord x ds) (ord x zV) (H*ord x log) (H*(ord x Rexpr-|ord x root|)) (H*ord x Wg)
-     (if 0<ord x gV then ord x yV else 0)+C'*(H*ord x W)+E'*(H*ord x R2))) ∧
-   (∀(p':ℤ) (d':ubf.Line53) (C' E':ℤ),ubf.ubJ p' H → ubf.ule mode sel p' d' C' E' →
-    0≤d'.val (ord x kV-2*ord x dc-ord x dp) (2*ord x dV+ord x yV-ord x dc-ord x dp-ord x ds)
-     (ord x yV) (ord x gV-ord x rV+ord x dc-ord x ds) (ord x (ext lead)-odd x-d'.offset*ord x dp) (ord x gV) (uf0 j J x)
-     (uem D x) (udQ D x) (ucY D x) ((uhB D cut pole x:ℤ)+25*max (2*ord x ds-2) 0)
-     (2*ord x ds) (ord x zV) (H*ord x log) (H*(ord x Rexpr-|ord x root|)) (H*ord x Wg)
-     (if 0<ord x gV then ord x yV else 0)+C'*(H*ord x W)+E'*(H*ord x jet)))) ∧
-   (∀ (t':ℤ) (P':ubf.Weight) (Q':ℤ),0≤ Q' → ubf.ufo t' H → (t'= -512 → (B.den.natDegree:ℤ)=0) →
-    P'.V=0 → 0≤ P'.A∧0≤ P'.B∧P'.C+4*Q'≤ P'.B → ubf.Valid49 t' ubf.ubL P' Q' →
-   0≤P'.score (ord x kV-2*ord x dc-ord x dp) (2*ord x dV+ord x yV-ord x dc-ord x dp) (ord x gV-ord x rV+ord x dc)
-    (ord x gV) (ord x yV) (uf0 j J x) (H*ord x log)
-    (H*(ord x Rexpr - |ord x root|)) (H*ord x jet) (ord x zV) (udQ D x)
-    (ucY D x) (uem D x) (if 0< ord x gV then ord x yV else 0) (H*ord x Wg)+Q'*(uhB D cut pole x:ℤ)) ∧
-   (∀ (t':ℤ) (P':ubf.Weight) (Q':ℤ),0≤ Q' → ubf.ufo t' H → (t'= -512 → (B.den.natDegree:ℤ)=0) →
-    P'.V=0 → 0≤ P'.A∧0≤ P'.B∧P'.C+4*Q'≤ P'.B → ubf.Valid51 t' ubf.ubL P' Q' →
-   0≤P'.score (ord x kV-2*ord x dc-ord x dp) (2*ord x dV+ord x yV-ord x dc-ord x dp-ord x ds) (ord x gV-ord x rV+ord x dc-ord x ds)
-    (ord x gV) (ord x yV) (uf0 j J x) (H*ord x log)
-    (H*(ord x Rexpr - |ord x root|)) (H*ord x jet) (ord x zV) (udQ D x)
-    (ucY D x) (uem D x) (if 0< ord x gV then ord x yV else 0) (H*ord x Wg)+Q'*((uhB D cut pole x:ℤ)+4*ord x ds+8*ord x dp)):=by
+  ((∀(p':ℤ) (d':ubf.Line53),ubf.ubJ p' H->ubf.ub6 .g p' d'->
+   0<=d'.val (ord x kV-2*ord x dc-ord x dp) (2*ord x dV+ord x yV-ord x dc-ord x dp-ord x ds)
+    (ord x yV) (ord x gV-ord x rV+ord x dc-ord x ds) (ord x (ext lead)-odd x-d'.offset*ord x dp) (ord x gV) (uf0 j J x)
+    (uem D x) (udQ D x) (ucY D x) (uhB D cut pole x:ℤ)
+    (2*ord x ds) (ord x zV) (H*ord x log) (H*(ord x Rexpr-|ord x root|)) (H*ord x Wg)
+    (if 0<ord x gV then ord x yV else 0))/\
+  (((∀(p':ℤ) (d':ubf.Line53) (C':ℤ),ubf.ubJ p' H->ubf.udV sel p' d' C'->
+   0<=d'.val (ord x kV-2*ord x dc-ord x dp) (2*ord x dV+ord x yV-ord x dc-ord x dp-ord x ds)
+    (ord x yV) (ord x gV-ord x rV+ord x dc-ord x ds) (ord x (ext lead)-odd x-d'.offset*ord x dp) (ord x gV) (uf0 j J x)
+    (uem D x) (udQ D x) (ucY D x) (uhB D cut pole x:ℤ)
+    (2*ord x ds) (ord x zV) (H*ord x log) (H*(ord x Rexpr-|ord x root|)) (H*ord x Wg)
+    (if 0<ord x gV then ord x yV else 0)+C'*(H*ord x W))/\
+  (∀(p':ℤ) (d':ubf.Line53) (C' u74:ℤ),ubf.ubJ p' H->ubf.uiA sel p' d' C' u74->
+   0<=d'.val (ord x kV-2*ord x dc-ord x dp) (2*ord x dV+ord x yV-ord x dc-ord x dp-ord x ds)
+    (ord x yV) (ord x gV-ord x rV+ord x dc-ord x ds) (ord x (ext lead)-odd x-d'.offset*ord x dp) (ord x gV) (uf0 j J x)
+    (uem D x) (udQ D x) (ucY D x) (uhB D cut pole x:ℤ)
+    (2*ord x ds) (ord x zV) (H*ord x log) (H*(ord x Rexpr-|ord x root|)) (H*ord x Wg)
+    (if 0<ord x gV then ord x yV else 0)+C'*(H*ord x W)+u74*ucl.upo A B x))/\
+  ((∀(p':ℤ) (d':ubf.Line53) (C' E':ℤ),ubf.ubJ p' H->ubf.uAQt mode sel p' d' C' E'->
+   0<=d'.val (ord x kV-2*ord x dc-ord x dp) (2*ord x dV+ord x yV-ord x dc-ord x dp-ord x ds)
+    (ord x yV) (ord x gV-ord x rV+ord x dc-ord x ds) (ord x (ext lead)-odd x-d'.offset*ord x dp) (ord x gV) (uf0 j J x)
+    (uem D x) (udQ D x) (ucY D x) (uhB D cut pole x:ℤ)
+    (2*ord x ds) (ord x zV) (H*ord x log) (H*(ord x Rexpr-|ord x root|)) (H*ord x Wg)
+    (if 0<ord x gV then ord x yV else 0)+C'*(H*ord x W)+E'*(H*ord x jet))/\
+  (mode≠.z->sel=.skip->∀(p':ℤ) (d':ubf.Line53) (C' E':ℤ),ubf.ubJ p' H->ubf.u9u sel p' d' C' E'->
+   0<=d'.val (ord x kV-2*ord x dc-ord x dp) (2*ord x dV+ord x yV-ord x dc-ord x dp-ord x ds)
+    (ord x yV) (ord x gV-ord x rV+ord x dc-ord x ds) (ord x (ext lead)-odd x-d'.offset*ord x dp) (ord x gV) (uf0 j J x)
+    (uem D x) (udQ D x) (ucY D x) (uhB D cut pole x:ℤ)
+    (2*ord x ds) (ord x zV) (H*ord x log) (H*(ord x Rexpr-|ord x root|)) (H*ord x Wg)
+    (if 0<ord x gV then ord x yV else 0)+C'*(H*ord x W)+E'*(H*ord x R2)))/\
+  (∀(p':ℤ) (d':ubf.Line53) (C' E':ℤ),ubf.ubJ p' H->ubf.ule mode sel p' d' C' E'->
+   0<=d'.val (ord x kV-2*ord x dc-ord x dp) (2*ord x dV+ord x yV-ord x dc-ord x dp-ord x ds)
+    (ord x yV) (ord x gV-ord x rV+ord x dc-ord x ds) (ord x (ext lead)-odd x-d'.offset*ord x dp) (ord x gV) (uf0 j J x)
+    (uem D x) (udQ D x) (ucY D x) ((uhB D cut pole x:ℤ)+25*max (2*ord x ds-2) 0)
+    (2*ord x ds) (ord x zV) (H*ord x log) (H*(ord x Rexpr-|ord x root|)) (H*ord x Wg)
+    (if 0<ord x gV then ord x yV else 0)+C'*(H*ord x W)+E'*(H*ord x jet))))/\
+  (∀ (t':ℤ) (P':ubf.Weight) (Q':ℤ),0<=Q'->ubf.ufo t' H->(t'=-512->(B.den.natDegree:ℤ)=0)->
+   P'.V=0->0<=P'.A/\0<=P'.B/\P'.C+4*Q'<=P'.B->ubf.Valid49 t' ubf.ubL P' Q'->
+  0<=P'.score (ord x kV-2*ord x dc-ord x dp) (2*ord x dV+ord x yV-ord x dc-ord x dp) (ord x gV-ord x rV+ord x dc)
+   (ord x gV) (ord x yV) (uf0 j J x) (H*ord x log)
+   (H*(ord x Rexpr - |ord x root|)) (H*ord x jet) (ord x zV) (udQ D x)
+   (ucY D x) (uem D x) (if 0< ord x gV then ord x yV else 0) (H*ord x Wg)+Q'*(uhB D cut pole x:ℤ))/\
+  (∀ (t':ℤ) (P':ubf.Weight) (Q':ℤ),0<=Q'->ubf.ufo t' H->(t'=-512->(B.den.natDegree:ℤ)=0)->
+   P'.V=0->0<=P'.A/\0<=P'.B/\P'.C+4*Q'<=P'.B->ubf.Valid51 t' ubf.ubL P' Q'->
+  0<=P'.score (ord x kV-2*ord x dc-ord x dp) (2*ord x dV+ord x yV-ord x dc-ord x dp-ord x ds) (ord x gV-ord x rV+ord x dc-ord x ds)
+   (ord x gV) (ord x yV) (uf0 j J x) (H*ord x log)
+   (H*(ord x Rexpr - |ord x root|)) (H*ord x jet) (ord x zV) (udQ D x)
+   (ucY D x) (uem D x) (if 0< ord x gV then ord x yV else 0) (H*ord x Wg)+Q'*((uhB D cut pole x:ℤ)+4*ord x ds+8*ord x dp)):=by
   intro x _
   obtain ⟨kind,atSite⟩:=ujT D cap x
   obtain ⟨m,pr⟩:=data.point_rows p0 bn qn p2 q2 r2 Tn norm width cap primitive x atSite
@@ -424,99 +577,99 @@ theorem uCav
   have hpowG:=uk9 j J Jn x
   have hpowE:=uk9 j e en x
   dsimp only at hpowG hpowE
-  rw[← gPow] at hpowG
-  rw[← dPow] at hpowE
-  have hGdiv:H∣(data.pointNumbers x m).secondNumerator :=
+  rw[<- gPow] at hpowG
+  rw[<- dPow] at hpowE
+  have hGdiv:H∣(data.pointNumbers x m).secondNumerator:=
    Int.dvd_iff_emod_eq_zero.mpr hpowG.2.1
-  have hzdiv:H∣(data.pointNumbers x m).secondDenominator :=
+  have hzdiv:H∣(data.pointNumbers x m).secondDenominator:=
    Int.dvd_iff_emod_eq_zero.mpr hpowE.2.1
-  have hc_eq:uf0 j J x =
-    (data.pointNumbers x m).secondNumerator-H*((data.pointNumbers x m).secondNumerator/H % 2):=by
-   change uf0 j J x =
+  have hc_eq:uf0 j J x=
+   (data.pointNumbers x m).secondNumerator-H*((data.pointNumbers x m).secondNumerator/H % 2):=by
+   change uf0 j J x=
     ord x (ext (planeMap (A.secondG B)))-H*(ord x (ext (planeMap (A.secondG B)))/H % 2)
    have hGdiv':((2 ^ j:ℕ):ℤ)∣ord x (ext (planeMap (A.secondG B))):=hGdiv
    dsimp only[H]
    rw[hpowG.2.2.1,mul_sub,Int.mul_ediv_cancel' hGdiv']
   have hb_eq:=u1K data j level e en dPow C₄ root cPow ratioPow rn x m pr
   have hlog_bounds:=uAUJ x hPn hQn hcopPQ hWn
-  have hΛ_lo : -H≤H*ord x log:=by
+  have hΛ_lo: -H<=H*ord x log:=by
    rw[hord_log x,hord_root x]
-   have h1:=hlog_bounds.1; nlinarith only[h1,hHpos]
-  have hΛ_ev:ord x root % 2=0 → 0≤H*ord x log:=by
+   have h1:=hlog_bounds.1;nlinarith only[h1,hHpos]
+  have hΛ_ev:ord x root % 2=0->0<=H*ord x log:=by
    intro hev
    rw[hord_log x,hord_root x]
-   have h2:=hlog_bounds.2 (by rwa [← hord_root x]); nlinarith only[h2,hHpos]
-  have hh_lo : -2≤ord x Rexpr - |ord x root|:=by
-   rw[hord_root x]; exact uAFp x hJnL hPn hQn hcopPQ hRn
+   have h2:=hlog_bounds.2 (by rwa [<- hord_root x]);nlinarith only[h2,hHpos]
+  have hh_lo: -2<=ord x Rexpr - |ord x root|:=by
+   rw[hord_root x];exact uAFp x hJnL hPn hQn hcopPQ hRn
   have hJmult:(data.pointNumbers x m).secondNumerator=H*(JL.rootMultiplicity x:ℤ):=by
    change ord x (ext (planeMap (A.secondG B)))=_
    rw[gPow,map_pow,map_pow,ord_pow x (lift _ (nzK _ Jn)),ucj]
-  have hh_unit:(data.pointNumbers x m).secondNumerator=0 → 4∣ord x root →
-    0≤ord x Rexpr - |ord x root|:=by
+  have hh_unit:(data.pointNumbers x m).secondNumerator=0->4∣ord x root->
+   0<=ord x Rexpr - |ord x root|:=by
    intro hG0 h4b
    have hJ0:JL.rootMultiplicity x=0:=by
     rw[hG0] at hJmult
     have:(JL.rootMultiplicity x:ℤ)=0:=by nlinarith only[hJmult,hHpos]
-    clear * - this
+    clear*-this
     omega
    rw[hord_root x] at h4b ⊢
    exact (u0Q x hJnL hPn hQn hcopPQ hRn h4b).2 hJ0
-  have hh_pole:(data.pointNumbers x m).secondNumerator=0 → ord x root = -1 →
-    -1≤ord x Rexpr - |ord x root|:=by
+  have hh_pole:(data.pointNumbers x m).secondNumerator=0->ord x root=-1->
+   -1<=ord x Rexpr - |ord x root|:=by
    intro hG0 hb
    have hJ0:JL.rootMultiplicity x=0:=by
     rw[hG0] at hJmult
     have:(JL.rootMultiplicity x:ℤ)=0:=by nlinarith only[hJmult,hHpos]
-    clear * - this
+    clear*-this
     omega
    rw[hord_root x] at hb ⊢
    exact uAUI x hJnL hPn hQn hcopPQ hRn hJ0 hb
-  have hh_4:4∣ord x root → -1≤ord x Rexpr - |ord x root|:=by
+  have hh_4:4∣ord x root->-1<=ord x Rexpr - |ord x root|:=by
    intro h4b
    rw[hord_root x] at h4b ⊢
    exact (u0Q x hJnL hPn hQn hcopPQ hRn h4b).1
-  have hh_mod1:(data.pointNumbers x m).secondNumerator=H → 0<ord x root →
-    ord x root % 4=1 → 0≤ord x Rexpr - |ord x root|:=by
+  have hh_mod1:(data.pointNumbers x m).secondNumerator=H->0<ord x root->
+   ord x root % 4=1->0<=ord x Rexpr - |ord x root|:=by
    intro hGH hbpos hbmod1
    have hJ1:JL.rootMultiplicity x=1:=by
     rw[hGH] at hJmult
     have:(JL.rootMultiplicity x:ℤ)=1:=by nlinarith only[hJmult,hHpos]
-    clear * - this
+    clear*-this
     omega
    rw[hord_root x] at hbpos hbmod1 ⊢
    exact uAFq x hJnL hPn hQn hcopPQ hRn hJ1 hbpos hbmod1
   have jloc:FifthJet.Local mode ((data.pointNumbers x m).secondNumerator/H)
-    (ord x root) (ord x (root+1)) ((H*ord x log)/H) (ord x jet):=by
+   (ord x root) (ord x (root+1)) ((H*ord x log)/H) (ord x jet):=by
    rw[hJmult,Int.mul_ediv_cancel_left _ hHpos.ne',Int.mul_ediv_cancel_left _ hHpos.ne']
    exact (jetLocal x).1
-  have poleJ:0<(data.pointNumbers x m).secondDenominator → 0≤ord x jet:=by
+  have poleJ:0<(data.pointNumbers x m).secondDenominator->0<=ord x jet:=by
    intro hx
    apply (jetLocal x).2
    have he:(data.pointNumbers x m).secondDenominator=H*(eL.rootMultiplicity x:ℤ):=by
     change ord x (ext (planeMap B.den))=_
     rw[dPow,map_pow,map_pow,ord_pow x (lift _ (nzK _ en)),ucj]
    by_contra ht
-   have ht':(eL.rootMultiplicity x:ℤ)=0:=by clear * - ht; omega
+   have ht':(eL.rootMultiplicity x:ℤ)=0:=by clear*-ht;omega
    rw[ht',mul_zero] at he
    exact hx.ne' he
   have gloc:FifthJet.Trial.un2 ((data.pointNumbers x m).secondNumerator/H)
-    ((data.pointNumbers x m).secondDenominator/H) (ord x root) (ord x (root+1)) (ord x Wg):=by
+   ((data.pointNumbers x m).secondDenominator/H) (ord x root) (ord x (root+1)) (ord x Wg):=by
    have he:(data.pointNumbers x m).secondDenominator=H*(eL.rootMultiplicity x:ℤ):=by
     change ord x (ext (planeMap B.den))=_
     rw[dPow,map_pow,map_pow,ord_pow x (lift _ (nzK _ en)),ucj]
    rw[hJmult,he,Int.mul_ediv_cancel_left _ hHpos.ne',Int.mul_ediv_cancel_left _ hHpos.ne']
    exact atG x
-  have lowg:min 0 (ord x root)≤ord x (root+1):=by
+  have lowg:min 0 (ord x root)<=ord x (root+1):=by
    rw[min_comm]
    have hv:=(FifthJet.finite x).add rn one_ne_zero hr1
    rw[FifthJet.Trial.one_zero] at hv
    exact hv
   have wloc:FifthJet.Trial.upE sel ((data.pointNumbers x m).secondNumerator/H)
-    (ord x root) (ord x (root+1)) (ord x W):=by
+   (ord x root) (ord x (root+1)) (ord x W):=by
    rw[hJmult,Int.mul_ediv_cancel_left _ hHpos.ne']
    exact (atW x).1
-  have strongPole:sel=.psi → (data.pointNumbers x m).secondNumerator/H=0 →
-    0<(data.pointNumbers x m).secondDenominator → min 0 (ord x root)≤ord x W:=by
+  have strongPole:sel=.psi->(data.pointNumbers x m).secondNumerator/H=0->
+   0<(data.pointNumbers x m).secondDenominator->min 0 (ord x root)<=ord x W:=by
    rw[hJmult,Int.mul_ediv_cancel_left _ hHpos.ne']
    intro hsel hz0 hpole
    refine (atW x).2 hsel hz0 ?_
@@ -524,53 +677,53 @@ theorem uCav
     change ord x (ext (planeMap B.den))=_
     rw[dPow,map_pow,map_pow,ord_pow x (lift _ (nzK _ en)),ucj]
    by_contra ht
-   have ht':(eL.rootMultiplicity x:ℤ)=0:=by clear * - ht; omega
+   have ht':(eL.rootMultiplicity x:ℤ)=0:=by clear*-ht;omega
    rw[ht',mul_zero] at he
    exact hpole.ne' he
-  have tloc (hm:mode≠.z) (hk:sel=.skip) :
-    FifthJet.Trial.Skip41 ((data.pointNumbers x m).secondNumerator/H)
-     (ord x root) (ord x (root+1)) (ord x R2):=by
+  have tloc (hm:mode≠.z) (hk:sel=.skip):
+   FifthJet.Trial.Skip41 ((data.pointNumbers x m).secondNumerator/H)
+    (ord x root) (ord x (root+1)) (ord x R2):=by
    rw[hJmult,Int.mul_ediv_cancel_left _ hHpos.ne']
    exact at2 hm hk x
-  have hnearAll:0<(data.pointNumbers x m).secondNumerator →
-    0<(data.pointNumbers x m).leading+2*(data.pointNumbers x m).secondNumerator -
+  have hnearAll:0<(data.pointNumbers x m).secondNumerator->
+   0<(data.pointNumbers x m).leading+2*(data.pointNumbers x m).secondNumerator -
+    ((data.pointNumbers x m).secondNumerator-(data.pointNumbers x m).firstDirection) -
+    (2*(data.pointNumbers x m).terminalDenominator+(data.pointNumbers x m).finalSource)->
+   0<(data.pointNumbers x m).secondNumerator+(data.pointNumbers x m).firstDenominator -
+    (data.pointNumbers x m).crossPolynomial->
+   ord x root=0/\∃ ν:ℤ,0<ν/\
+    4*min ((data.pointNumbers x m).leading+2*(data.pointNumbers x m).secondNumerator -
      ((data.pointNumbers x m).secondNumerator-(data.pointNumbers x m).firstDirection) -
-     (2*(data.pointNumbers x m).terminalDenominator+(data.pointNumbers x m).finalSource) →
-    0<(data.pointNumbers x m).secondNumerator+(data.pointNumbers x m).firstDenominator -
-     (data.pointNumbers x m).crossPolynomial →
-    ord x root=0∧∃ ν:ℤ,0<ν ∧
-     4*min ((data.pointNumbers x m).leading+2*(data.pointNumbers x m).secondNumerator -
-       ((data.pointNumbers x m).secondNumerator-(data.pointNumbers x m).firstDirection) -
-       (2*(data.pointNumbers x m).terminalDenominator+(data.pointNumbers x m).finalSource))
-      ((data.pointNumbers x m).secondNumerator+(data.pointNumbers x m).firstDenominator -
-       (data.pointNumbers x m).crossPolynomial)≤H*ν ∧
-     H*(ν-ν % 2)≤H*ord x log∧ν-2≤ord x Rexpr - |ord x root| ∧
-     (4≤ν → 3≤ord x Rexpr - |ord x root|) ∧
-     FifthJet.Local mode ((data.pointNumbers x m).secondNumerator/H) (ord x root)
-      ν ((H*ord x log)/H) (ord x jet) ∧
-     FifthJet.Trial.upE sel ((data.pointNumbers x m).secondNumerator/H) (ord x root) ν (ord x W) ∧
-     FifthJet.Trial.un2 ((data.pointNumbers x m).secondNumerator/H)
-       ((data.pointNumbers x m).secondDenominator/H) (ord x root) ν (ord x Wg) ∧
-     (mode≠.z → sel=.skip → FifthJet.Trial.Skip41 ((data.pointNumbers x m).secondNumerator/H)
-       (ord x root) ν (ord x R2)):=by
+     (2*(data.pointNumbers x m).terminalDenominator+(data.pointNumbers x m).finalSource))
+     ((data.pointNumbers x m).secondNumerator+(data.pointNumbers x m).firstDenominator -
+      (data.pointNumbers x m).crossPolynomial)<=H*ν/\
+    H*(ν-ν % 2)<=H*ord x log/\ν-2<=ord x Rexpr - |ord x root|/\
+    (4<=ν->3<=ord x Rexpr - |ord x root|)/\
+    FifthJet.Local mode ((data.pointNumbers x m).secondNumerator/H) (ord x root)
+     ν ((H*ord x log)/H) (ord x jet)/\
+    FifthJet.Trial.upE sel ((data.pointNumbers x m).secondNumerator/H) (ord x root) ν (ord x W)/\
+    FifthJet.Trial.un2 ((data.pointNumbers x m).secondNumerator/H)
+     ((data.pointNumbers x m).secondDenominator/H) (ord x root) ν (ord x Wg)/\
+    (mode≠.z->sel=.skip->FifthJet.Trial.Skip41 ((data.pointNumbers x m).secondNumerator/H)
+     (ord x root) ν (ord x R2)):=by
    intro hGpos hLF hLS
    have hz0:(data.pointNumbers x m).secondDenominator=0:=by
     exact pr.coprime_second.resolve_left hGpos.ne'
-   obtain ⟨hb0,hνpos,hHν⟩ :=
+   obtain ⟨hb0,hνpos,hHν⟩:=
     uAX3 data j level e en dPow C₄ root cPow ratioPow rn hr1 x m hz0 hLF hLS
    have hνpos':0<(P+Q).rootMultiplicity x:=hνpos
-   refine ⟨hb0,((P+Q).rootMultiplicity x:ℤ),by exact_mod_cast hνpos',hHν, ?_, ?_, ?_, ?_⟩
+   refine ⟨hb0,((P+Q).rootMultiplicity x:ℤ),by exact_mod_cast hνpos',hHν,?_,?_,?_,?_⟩
    ·rw[hord_log x,hb0,abs_zero,sub_zero]
     have hne:=uAUK x hWn
     nlinarith only[hne,hHpos]
    ·rw[hb0,abs_zero,sub_zero]
     have hb0':(P.rootMultiplicity x:ℤ)-(Q.rootMultiplicity x:ℤ)=0:=by
-     rw[← hord_root x]; exact hb0
+     rw[<- hord_root x];exact hb0
     exact (u2H x hJnL hPn hQn hcopPQ hRn hb0').1 (Nat.succ_le_of_lt hνpos')
    ·intro hν4
     rw[hb0,abs_zero,sub_zero]
     have hb0':(P.rootMultiplicity x:ℤ)-(Q.rootMultiplicity x:ℤ)=0:=by
-     rw[← hord_root x]; exact hb0
+     rw[<- hord_root x];exact hb0
     exact (u2H x hJnL hPn hQn hcopPQ hRn hb0').2 (by exact_mod_cast hν4)
    ·rw[rootPlus hr1 x hb0] at jloc wloc gloc
     refine ⟨jloc,wloc,gloc,?_⟩
@@ -578,33 +731,33 @@ theorem uCav
     have h:=tloc hm hk
     rw[rootPlus hr1 x hb0] at h
     exact h
-  have hnear:0<(data.pointNumbers x m).secondNumerator →
-    0<(data.pointNumbers x m).leading+2*(data.pointNumbers x m).secondNumerator -
+  have hnear:0<(data.pointNumbers x m).secondNumerator->
+   0<(data.pointNumbers x m).leading+2*(data.pointNumbers x m).secondNumerator -
+    ((data.pointNumbers x m).secondNumerator-(data.pointNumbers x m).firstDirection) -
+    (2*(data.pointNumbers x m).terminalDenominator+(data.pointNumbers x m).finalSource)->
+   0<(data.pointNumbers x m).secondNumerator+(data.pointNumbers x m).firstDenominator -
+    (data.pointNumbers x m).crossPolynomial->
+   ord x root=0/\∃ ν:ℤ,0<ν/\
+    4*min ((data.pointNumbers x m).leading+2*(data.pointNumbers x m).secondNumerator -
      ((data.pointNumbers x m).secondNumerator-(data.pointNumbers x m).firstDirection) -
-     (2*(data.pointNumbers x m).terminalDenominator+(data.pointNumbers x m).finalSource) →
-    0<(data.pointNumbers x m).secondNumerator+(data.pointNumbers x m).firstDenominator -
-     (data.pointNumbers x m).crossPolynomial →
-    ord x root=0∧∃ ν:ℤ,0<ν ∧
-     4*min ((data.pointNumbers x m).leading+2*(data.pointNumbers x m).secondNumerator -
-       ((data.pointNumbers x m).secondNumerator-(data.pointNumbers x m).firstDirection) -
-       (2*(data.pointNumbers x m).terminalDenominator+(data.pointNumbers x m).finalSource))
-      ((data.pointNumbers x m).secondNumerator+(data.pointNumbers x m).firstDenominator -
-       (data.pointNumbers x m).crossPolynomial)≤H*ν ∧
-     H*(ν-ν % 2)≤H*ord x log∧ν-2≤ord x Rexpr - |ord x root| ∧
-     (4≤ν → 3≤ord x Rexpr - |ord x root|) ∧
-     FifthJet.Local mode ((data.pointNumbers x m).secondNumerator/H) (ord x root)
-      ν ((H*ord x log)/H) (ord x jet) ∧
-     FifthJet.Trial.upE sel ((data.pointNumbers x m).secondNumerator/H) (ord x root) ν (ord x W):=by
+     (2*(data.pointNumbers x m).terminalDenominator+(data.pointNumbers x m).finalSource))
+     ((data.pointNumbers x m).secondNumerator+(data.pointNumbers x m).firstDenominator -
+      (data.pointNumbers x m).crossPolynomial)<=H*ν/\
+    H*(ν-ν % 2)<=H*ord x log/\ν-2<=ord x Rexpr - |ord x root|/\
+    (4<=ν->3<=ord x Rexpr - |ord x root|)/\
+    FifthJet.Local mode ((data.pointNumbers x m).secondNumerator/H) (ord x root)
+     ν ((H*ord x log)/H) (ord x jet)/\
+    FifthJet.Trial.upE sel ((data.pointNumbers x m).secondNumerator/H) (ord x root) ν (ord x W):=by
    intro a b c
    obtain ⟨w,z,wt,jt,yt,xt,uv,ww,jj,_⟩:=hnearAll a b c
    exact ⟨w,z,wt,jt,yt,xt,uv,ww,jj⟩
   have one:=uAjF (D:=D) x
-  have one0:0≤uem D x:=by unfold uem; split<;>decide
+  have one0:0<=uem D x:=by unfold uem;split<;>decide
   have hs:=data.S_order_lower A B p0 bn qn p2 q2 r2 Tn norm cap primitive x
   rw[hδ_eq] at one
   rw[hδ_eq,hv_eq] at hs
-  have zd:t=.sp → (data.pointNumbers x m).secondDenominator=0 :=
-   fun h => (tnsp h).elim
+  have zd:t=.sp->(data.pointNumbers x m).secondDenominator=0:=
+   fun h =>(tnsp h).elim
   constructor
   ·constructor
    ·intro p' d' lev eligible
@@ -614,10 +767,10 @@ theorem uCav
     have direct:=data.uso p0 bn qn p2 q2 r2 Tn norm width cap primitive x atSite cut pole pr
     have ticket:=data.utH p2 q2 r2 cut pole x atSite pr bn qn direct
     obtain ⟨hH,h16,_,_⟩:=H_properties j level
-    have value:= (moved x m kind atSite pr).utj (m:=.g) (S:=ord x Wg) pr
-     one0 one (fun eq => up1 (eq ▸ atSite)) hs (Int.natCast_nonneg _) ticket
+    have value:=(moved x m kind atSite pr).utj (m:=.g) (S:=ord x Wg) pr
+     one0 one (fun eq =>up1 (eq ▸ atSite)) hs (Int.natCast_nonneg _) ticket
      hH h16 hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev hh_lo hh_unit hh_4 hh_mod1
-     (ubf.u33 gloc lowg) (fun _ => hh_pole) (fun _ => ucl.uy8 data x m pr)
+     (ubf.u33 gloc lowg) (fun _ =>hh_pole) (fun _ =>ucl.uy8 data x m pr)
      (by
       intro h1 h2 h3
       obtain ⟨w,z,wt,jt,yt,xt,uv,_,_,fresh,_⟩:=hnearAll h1 h2 h3
@@ -632,14 +785,14 @@ theorem uCav
       have direct:=data.uso p0 bn qn p2 q2 r2 Tn norm width cap primitive x atSite cut pole pr
       have ticket:=data.utH p2 q2 r2 cut pole x atSite pr bn qn direct
       obtain ⟨hH,h16,_,_⟩:=H_properties j level
-      have value:= (moved x m kind atSite pr).uCTW (sel:=sel) (S:=ord x Wg) pr (ucl.uy8 data x m pr)
-       one0 one (fun eq => up1 (eq ▸ atSite)) hs (Int.natCast_nonneg _) ticket
+      have value:=(moved x m kind atSite pr).uCTW (sel:=sel) (S:=ord x Wg) pr (ucl.uy8 data x m pr)
+       one0 one (fun eq =>up1 (eq ▸ atSite)) hs (Int.natCast_nonneg _) ticket
        hH h16 (by
-        by_cases hj:j≤11
+        by_cases hj:j<=11
         ·left
-         exact_mod_cast (show 2^j≤2048 from Nat.pow_le_pow_right (by decide:0<2) hj)
+         exact_mod_cast (show 2^j<=2048 from Nat.pow_le_pow_right (by decide:0<2) hj)
         ·right
-         exact_mod_cast (show 4096≤2^j from Nat.pow_le_pow_right (by decide:0<2) (by omega:12≤j))) hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev hh_lo hh_unit hh_4 hh_mod1
+         exact_mod_cast (show 4096<=2^j from Nat.pow_le_pow_right (by decide:0<2) (by omega:12<=j))) hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev hh_lo hh_unit hh_4 hh_mod1
        (ubf.u33 gloc lowg) hh_pole (ubf.u0R wloc.forget strongPole)
        (by
         intro h1 h2 h3
@@ -653,8 +806,8 @@ theorem uCav
       have direct:=data.uso p0 bn qn p2 q2 r2 Tn norm width cap primitive x atSite cut pole pr
       have ticket:=data.utH p2 q2 r2 cut pole x atSite pr bn qn direct
       obtain ⟨hH,h16,_,_⟩:=H_properties j level
-      have value:= (moved x m kind atSite pr).uCTX (sel:=sel) (S:=ord x Wg) pr (ucl.uy8 data x m pr)
-       one0 one (fun eq => up1 (eq ▸ atSite)) hs (Int.natCast_nonneg _) ticket
+      have value:=(moved x m kind atSite pr).uCTX (sel:=sel) (S:=ord x Wg) pr (ucl.uy8 data x m pr)
+       one0 one (fun eq =>up1 (eq ▸ atSite)) hs (Int.natCast_nonneg _) ticket
        hH h16 hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev hh_lo hh_unit hh_4 hh_mod1
        (ubf.u33 gloc lowg) hh_pole (ubf.u0R wloc.forget strongPole)
        (by
@@ -674,11 +827,11 @@ theorem uCav
        have direct:=data.uso p0 bn qn p2 q2 r2 Tn norm width cap primitive x atSite cut pole pr
        have ticket:=data.utH p2 q2 r2 cut pole x atSite pr bn qn direct
        obtain ⟨hH,h16,_,_⟩:=H_properties j level
-       have value:= (moved x m kind atSite pr).uA32 (mode:=mode) (profile73:=ubf.urn mode) (J:=ord x jet) (sel:=sel) (S:=ord x Wg) pr (ucl.uy8 data x m pr)
-        one0 one (fun eq => up1 (eq ▸ atSite)) hs (Int.natCast_nonneg _) ticket
+       have value:=(moved x m kind atSite pr).uA32 (mode:=mode) (profile73:=ubf.urn mode) (J:=ord x jet) (sel:=sel) (S:=ord x Wg) pr (ucl.uy8 data x m pr)
+        one0 one (fun eq =>up1 (eq ▸ atSite)) hs (Int.natCast_nonneg _) ticket
         hH h16 hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev hh_lo hh_unit hh_4 hh_mod1
         (ubf.u33 gloc lowg) hh_pole (ubf.u0R wloc.forget strongPole)
-        (fun _=>rfl) (by cases mode <;> rfl)
+        (fun _=>rfl) (by cases mode<;>rfl)
         (ubf.uA0N (ubf.uAUV jloc poleJ))
         (by
          intro hd h0 h1
@@ -703,8 +856,8 @@ theorem uCav
        have direct:=data.uso p0 bn qn p2 q2 r2 Tn norm width cap primitive x atSite cut pole pr
        have ticket:=data.utH p2 q2 r2 cut pole x atSite pr bn qn direct
        obtain ⟨hH,h16,_,_⟩:=H_properties j level
-       have value:= (moved x m kind atSite pr).uA32 (mode:=.e) (profile73:=ubf.urj) (J:=ord x R2) (sel:=sel) (S:=ord x Wg) pr (ucl.uy8 data x m pr)
-        one0 one (fun eq => up1 (eq ▸ atSite)) hs (Int.natCast_nonneg _) ticket
+       have value:=(moved x m kind atSite pr).uA32 (mode:=.e) (profile73:=ubf.urj) (J:=ord x R2) (sel:=sel) (S:=ord x Wg) pr (ucl.uy8 data x m pr)
+        one0 one (fun eq =>up1 (eq ▸ atSite)) hs (Int.natCast_nonneg _) ticket
         hH h16 hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev hh_lo hh_unit hh_4 hh_mod1
         (ubf.u33 gloc lowg) hh_pole (ubf.u0R wloc.forget strongPole)
         (fun h=>by cases h) rfl
@@ -714,7 +867,7 @@ theorem uCav
          intro h1 h2 h3
          obtain ⟨w,z,wt,jt,yt,xt,uv,fine,aux1,fresh,sk⟩:=hnearAll h1 h2 h3
          exact ⟨w,z,wt,jt,yt,xt,uv,fresh,ubf.u0R aux1 strongPole,
-           ubf.uBPZ (sk em73 sk73)⟩)
+          ubf.uBPZ (sk em73 sk73)⟩)
         lev valid
        unfold ubf.Line53.atSite at value
        exact value
@@ -723,8 +876,8 @@ theorem uCav
       have direct:=data.uso p0 bn qn p2 q2 r2 Tn norm width cap primitive x atSite cut pole pr
       have ticket:=data.utH p2 q2 r2 cut pole x atSite pr bn qn direct
       obtain ⟨hH,h16,_,_⟩:=H_properties j level
-      have value:= (moved x m kind atSite pr).uCTV (mode:=mode) (J:=ord x jet) (sel:=sel) (S:=ord x Wg) pr (ucl.uy8 data x m pr)
-       one0 one (fun eq => up1 (eq ▸ atSite)) hs (Int.natCast_nonneg _) ticket
+      have value:=(moved x m kind atSite pr).uCTV (mode:=mode) (J:=ord x jet) (sel:=sel) (S:=ord x Wg) pr (ucl.uy8 data x m pr)
+       one0 one (fun eq =>up1 (eq ▸ atSite)) hs (Int.natCast_nonneg _) ticket
        hH h16 hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev hh_lo hh_unit hh_4 hh_mod1
        (ubf.u33 gloc lowg) hh_pole (ubf.u0R wloc.forget strongPole)
        (ubf.uA0N (ubf.uAUV jloc poleJ))
@@ -750,7 +903,7 @@ theorem uCav
         intro hsel md h0 h3
         have hj:(JL.rootMultiplicity x:ℤ)=1:=by
          apply mul_left_cancel₀ hHpos.ne'
-         rw[mul_one,←hJmult,h0]
+         rw[mul_one,<-hJmult,h0]
         exact (psiEx73 hsel x).2 md hj h3)
        (ubf.jLog72 hH jloc)
        (by
@@ -762,23 +915,23 @@ theorem uCav
       exact value
   constructor
   ·intro t' P' Q' qp rg sp vz plus val
-   have zv:t'= -512 → (data.pointNumbers x m).secondDenominator=0:=by
+   have zv:t'=-512->(data.pointNumbers x m).secondDenominator=0:=by
     intro h
     exact uAEx x B.den (by exact_mod_cast sp h)
    refine (moved x m kind atSite pr).old.u99 pr j level (ord x root) (H*ord x log)
     (ord x Rexpr - |ord x root|) (uf0 j J x) t' (uem D x)
-    (ord x jet) (ord x Wg) P' vz Q' qp val plus rg one0 one (fun eq => up1 (eq ▸ atSite)) hs zv hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev
+    (ord x jet) (ord x Wg) P' vz Q' qp val plus rg one0 one (fun eq =>up1 (eq ▸ atSite)) hs zv hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev
     hh_lo hh_unit hh_4 hh_mod1 (ubf.u33 gloc lowg) ?_ (uhB D cut pole x:ℤ) (Int.natCast_nonneg _) (data.u7y p2 q2 r2 cut pole x atSite pr)
    intro h1 h2 h3
    obtain ⟨w,z,wt,jt,yt,xt,uv,_,_,fresh,_⟩:=hnearAll h1 h2 h3
    exact ⟨w,z,wt,jt,yt,xt,uv,fresh⟩
   intro t' P' Q' qp rg sp vz plus val
-  have zv:t'= -512 → (data.pointNumbers x m).secondDenominator=0:=by
+  have zv:t'=-512->(data.pointNumbers x m).secondDenominator=0:=by
    intro h
    exact uAEx x B.den (by exact_mod_cast sp h)
   refine (moved x m kind atSite pr).charge pr j level (ord x root) (H*ord x log)
    (ord x Rexpr - |ord x root|) (uf0 j J x) t' (uem D x)
-   (ord x jet) (ord x Wg) P' vz Q' qp val plus rg one0 one (fun eq => up1 (eq ▸ atSite)) hs zv hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev
+   (ord x jet) (ord x Wg) P' vz Q' qp val plus rg one0 one (fun eq =>up1 (eq ▸ atSite)) hs zv hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev
    hh_lo hh_unit hh_4 hh_mod1 (ubf.u33 gloc lowg) ?_ (uhB D cut pole x:ℤ) (Int.natCast_nonneg _) (data.u7y p2 q2 r2 cut pole x atSite pr)
    (data.uAV5 p2 q2 r2 cut pole x atSite pr bn (moved x m kind atSite pr).old)
   intro h1 h2 h3
@@ -789,28 +942,28 @@ theorem uCav
  have hlow_sum:=umP D sites
  have hc_cap:=u09 A B j J e Jn en df gPow dPow sites
  have hR_cap:=uAGf A B j J e Jn gPow dPow root rn hRn sites hsub_R hsub_root
- have hlog_deg:spatialDegree log ≤ -1:=utG rn hdr
- have hlog_le0:H*spatialDegree log ≤ -H:=by nlinarith only[hlog_deg,hHpos]
+ have hlog_deg:spatialDegree log<=-1:=utG rn hdr
+ have hlog_le0:H*spatialDegree log<=-H:=by nlinarith only[hlog_deg,hHpos]
  obtain ⟨hdG,hdK,hdY,hdR,hdD⟩:=utx data bn qn q2 width
- have hsum_R_mul :
-   4*(H*(∑ x∈sites,ord x Rexpr - ∑ x∈sites, |ord x root|)) ≤
-    8*(B.den.natDegree:ℤ)+((alphaY (C A.eta) B.num B.den).natDegree:ℤ):=by
-  rw[← Finset.sum_sub_distrib]
+ have hsum_R_mul:
+  4*(H*(∑ x∈sites,ord x Rexpr - ∑ x∈sites,|ord x root|))<=
+   8*(B.den.natDegree:ℤ)+((alphaY (C A.eta) B.num B.den).natDegree:ℤ):=by
+  rw[<- Finset.sum_sub_distrib]
   simpa only [mul_assoc] using hR_cap
  have hdZ:spatialDegree zV=(B.den.natDegree:ℤ):=by
   unfold zV
   rw[uec _ _ (nzK _ B.den_ne),spatialDegree_algebraMap]
- have hroot_sum :
-   H*spatialDegree root=4*((B.den.natDegree:ℤ)+spatialDegree kV -
-    (2*spatialDegree dV+spatialDegree yV)+(spatialDegree gV-spatialDegree rV)):=by
+ have hroot_sum:
+  H*spatialDegree root=4*((B.den.natDegree:ℤ)+spatialDegree kV -
+   (2*spatialDegree dV+spatialDegree yV)+(spatialDegree gV-spatialDegree rV)):=by
   have hx:∀ x∈sites,H*ord x root=4*(ord x zV+ord x kV -
-    (2*ord x dV+ord x yV)+(ord x gV-ord x rV)):=by
+   (2*ord x dV+ord x yV)+(ord x gV-ord x rV)):=by
    intro x _
    obtain ⟨kind,site⟩:=ujT D cap x
    obtain ⟨m,pr⟩:=data.point_rows p0 bn qn p2 q2 r2 Tn norm width cap primitive x site
    exact u1K data j level e en dPow C₄ root cPow ratioPow rn x m pr
   have eq:=Finset.sum_congr (rfl:sites=sites) hx
-  simpa only [Finset.sum_add_distrib,Finset.sum_sub_distrib,← Finset.mul_sum,
+  simpa only [Finset.sum_add_distrib,Finset.sum_sub_distrib,<- Finset.mul_sum,
    ucW root sites hsub_root,ucW zV sites hsub_z,hdZ,
    ucW kV sites hsub_k,ucW dV sites hsub_d,
    ucW gV sites hsub_g,ucW yV sites hsub_y,
@@ -822,8 +975,8 @@ theorem uCav
   rw[natDegree_map_eq_of_injective hjK]
   exact_mod_cast dg
  let U:ℤ:=spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
- have heq:H*(spatialDegree root-4*((JL.natDegree:ℤ)-(eL.natDegree:ℤ))) =
-   8*(B.den.natDegree:ℤ)+2*spatialDegree (udG p q r)-4*U-4*spatialDegree R:=by
+ have heq:H*(spatialDegree root-4*((JL.natDegree:ℤ)-(eL.natDegree:ℤ)))=
+  8*(B.den.natDegree:ℤ)+2*spatialDegree (udG p q r)-4*U-4*spatialDegree R:=by
   unfold U
   unfold kV dV yV gV rV at hroot_sum
   linarith only[hroot_sum,numL,denL,hdK,hdD,hdR,hdY,hdG]
@@ -838,49 +991,49 @@ theorem uCav
   rw[gPow,natDegree_pow] at d
   exact d
  have caps44:=ucG.caps52 A B j J e Jn en gPow dPow num43 sites
- have min43:4*(B.den.natDegree:ℤ)+2*H≤((alphaY (C A.eta) B.num B.den).natDegree:ℤ):=by
+ have min43:4*(B.den.natDegree:ℤ)+2*H<=((alphaY (C A.eta) B.num B.den).natDegree:ℤ):=by
   unfold H
   rw[add_comm]
   exact_mod_cast minY43
  have additional:=ubf.uBU6 t (cut.natDegree:ℤ) (pole.natDegree:ℤ) (ujD D cut pole:ℤ) (T₀.natDegree:ℤ) H (spatialDegree R) (B.den.natDegree:ℤ)
-   (spatialDegree (udG p q r)) U ((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
-   ((D.n0+D.n1:ℕ):ℤ) (D.n1:ℤ) (D.n3:ℤ) _ _ _ _ _ _ _ _ hdK hc_cap hlog_le0 hsum_R_mul hlow_sum
-   capG range min43
-   (fun t' P' Q' qp rg sp vz plus val => by
-    have sum43:=Finset.sum_le_sum (fun x hx => (hpoint x hx).2.1 t' P' Q' qp rg sp vz plus val)
-    simp only[ubf.Weight.score,Finset.sum_const_zero,Finset.sum_sub_distrib,
-     Finset.sum_add_distrib,← Finset.mul_sum,
-     ucW zV sites hsub_z,ucW gV sites hsub_g,ucW rV sites hsub_r,
-     ucW kV sites hsub_k,ucW dV sites hsub_d,ucW yV sites hsub_y,
-     ucW jet sites hsub_jet,ucW log sites hsub_log,ucW Wg sites hsub_Wg,ucW dc sites hsub_dc,hdC,ucW dp sites hsub_dp,hdP,
-     hone_sum,hth_sum,hdZ] at sum43
-    rw[hdG,hdY,hdR,hdD] at sum43
-    have rec49:(∑x∈sites,(uhB D cut pole x:ℤ))≤(ujD D cut pole:ℤ):=by
-     exact_mod_cast usT D cut pole sites
-    exact sum43.trans (add_le_add_right (mul_le_mul_of_nonneg_left rec49 qp) _))
-   (fun t' P' Q' qp rg sp vz plus val => by
-    have sum43:=Finset.sum_le_sum (fun x hx => (hpoint x hx).2.2 t' P' Q' qp rg sp vz plus val)
-    simp only[ubf.Weight.score,Finset.sum_const_zero,Finset.sum_sub_distrib,
-     Finset.sum_add_distrib,← Finset.mul_sum,
-     ucW zV sites hsub_z,ucW gV sites hsub_g,ucW rV sites hsub_r,
-     ucW kV sites hsub_k,ucW dV sites hsub_d,ucW yV sites hsub_y,
-     ucW jet sites hsub_jet,ucW log sites hsub_log,ucW Wg sites hsub_Wg,ucW dc sites hsub_dc,hdC,ucW dp sites hsub_dp,hdP,ucW ds sites hsub_ds,hdS,
-     hone_sum,hth_sum,hdZ] at sum43
-    rw[hdG,hdY,hdR,hdD] at sum43
-    have rec49:(∑x∈sites,(uhB D cut pole x:ℤ))≤(ujD D cut pole:ℤ):=by
-     exact_mod_cast usT D cut pole sites
-    have grow:=add_le_add_left (add_le_add_left rec49 (4*(T₀.natDegree:ℤ))) (8*(pole.natDegree:ℤ))
-    exact sum43.trans (add_le_add_right (mul_le_mul_of_nonneg_left grow qp) _))
+  (spatialDegree (udG p q r)) U ((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
+  ((D.n0+D.n1:ℕ):ℤ) (D.n1:ℤ) (D.n3:ℤ) _ _ _ _ _ _ _ _ hdK hc_cap hlog_le0 hsum_R_mul hlow_sum
+  capG range min43
+  (fun t' P' Q' qp rg sp vz plus val =>by
+   have sum43:=Finset.sum_le_sum (fun x hx =>(hpoint x hx).2.1 t' P' Q' qp rg sp vz plus val)
+   simp only[ubf.Weight.score,Finset.sum_const_zero,Finset.sum_sub_distrib,
+    Finset.sum_add_distrib,<- Finset.mul_sum,
+    ucW zV sites hsub_z,ucW gV sites hsub_g,ucW rV sites hsub_r,
+    ucW kV sites hsub_k,ucW dV sites hsub_d,ucW yV sites hsub_y,
+    ucW jet sites hsub_jet,ucW log sites hsub_log,ucW Wg sites hsub_Wg,ucW dc sites hsub_dc,hdC,ucW dp sites hsub_dp,hdP,
+    hone_sum,hth_sum,hdZ] at sum43
+   rw[hdG,hdY,hdR,hdD] at sum43
+   have rec49:(∑x∈sites,(uhB D cut pole x:ℤ))<=(ujD D cut pole:ℤ):=by
+    exact_mod_cast usT D cut pole sites
+   exact sum43.trans (add_le_add_right (mul_le_mul_of_nonneg_left rec49 qp) _))
+  (fun t' P' Q' qp rg sp vz plus val =>by
+   have sum43:=Finset.sum_le_sum (fun x hx =>(hpoint x hx).2.2 t' P' Q' qp rg sp vz plus val)
+   simp only[ubf.Weight.score,Finset.sum_const_zero,Finset.sum_sub_distrib,
+    Finset.sum_add_distrib,<- Finset.mul_sum,
+    ucW zV sites hsub_z,ucW gV sites hsub_g,ucW rV sites hsub_r,
+    ucW kV sites hsub_k,ucW dV sites hsub_d,ucW yV sites hsub_y,
+    ucW jet sites hsub_jet,ucW log sites hsub_log,ucW Wg sites hsub_Wg,ucW dc sites hsub_dc,hdC,ucW dp sites hsub_dp,hdP,ucW ds sites hsub_ds,hdS,
+    hone_sum,hth_sum,hdZ] at sum43
+   rw[hdG,hdY,hdR,hdD] at sum43
+   have rec49:(∑x∈sites,(uhB D cut pole x:ℤ))<=(ujD D cut pole:ℤ):=by
+    exact_mod_cast usT D cut pole sites
+   have grow:=add_le_add_left (add_le_add_left rec49 (4*(T₀.natDegree:ℤ))) (8*(pole.natDegree:ℤ))
+   exact sum43.trans (add_le_add_right (mul_le_mul_of_nonneg_left grow qp) _))
  dsimp only
  obtain ⟨mn,dz,dy,dc'⟩:=uAXL A B bn width j J e gPow dPow sites
  have caps:=ucG.usJ A B j J e Jn en gPow dPow num43 sites
- have extraFlat71:=ucG.uASU
-   (fun f h y=>ucG.uADG.uATX (algebraMap BF64 _) f h y)
-   A B j J e Jn en df gPow dPow num43 sites
- have rec49:(∑x∈sites,(uhB D cut pole x:ℤ))≤(ujD D cut pole:ℤ):=by
+ have extraFlat71:=ucG.VZ7
+  (fun f h y=>ucG.uADG.VTU (algebraMap BF64 _) f h y)
+  A B j J e Jn en df gPow dPow num43 sites
+ have rec49:(∑x∈sites,(uhB D cut pole x:ℤ))<=(ujD D cut pole:ℤ):=by
   exact_mod_cast usT D cut pole sites
- have bsum:(∑x∈sites,(uhB D cut pole x:ℤ))+25*(∑x∈sites,max (2*ord x ds-2) 0)≤
-    (ujD D cut pole:ℤ)+(ukG T₀:ℤ):=by
+ have bsum:(∑x∈sites,(uhB D cut pole x:ℤ))+25*(∑x∈sites,max (2*ord x ds-2) 0)<=
+  (ujD D cut pole:ℤ)+(ukG T₀:ℤ):=by
   exact add_le_add rec49 (by rw[Finset.mul_sum];exact uAkK T₀ tn sites)
  have claim:=ubf.uBTN bsum (sp:=ucl.uqW A B) (T73:=H*spatialDegree R2) (mode:=mode) (J:=H*spatialDegree jet) (sel:=sel) (W:=H*spatialDegree W) (db:=(cut.natDegree:ℤ)) (dt:=(pole.natDegree:ℤ))
   (δ:=(T₀.natDegree:ℤ)) (R:=spatialDegree R) (U:=U) (b:=(D.n1:ℤ)) (v:=(D.n3:ℤ))
@@ -893,7 +1046,7 @@ theorem uCav
   exact cast) (by
    intro p' d' lev eligible
    have total:=Finset.sum_nonneg (s:=sites) (fun x hx=>(hpoint x hx).1.1 p' d' lev eligible)
-   simp only[ubf.Line53.val,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+   simp only[ubf.Line53.val,Finset.sum_sub_distrib,Finset.sum_add_distrib,<- Finset.mul_sum,
     ucW zV sites hsub_z,ucW gV sites hsub_g,ucW rV sites hsub_r,
     ucW kV sites hsub_k,ucW dV sites hsub_d,ucW yV sites hsub_y,
     ucW log sites hsub_log,ucW Wg sites hsub_Wg,ucW dc sites hsub_dc,
@@ -903,33 +1056,34 @@ theorem uCav
    exact total) (by
    have cast:=(Int.cast_le (R:=ℚ)).mpr capW
    unfold Y41 at cast
-   cases sel <;> simp only[FifthJet.Trial.umu,ubf.uAYy] at cast ⊢ <;>
-    push_cast at cast ⊢ <;> exact cast) (by
+   cases sel<;>simp only[FifthJet.Trial.umu,ubf.uAYy] at cast ⊢ <;>
+    push_cast at cast ⊢<;>exact cast) (by
    have cases72:=ucG.umB.uA9U A B j J e Jn en gPow dPow num43 sites ded72 top72
    have bill72:=ubf.uDGY (sel:=sel) (z:=(B.den.natDegree:ℤ))
-     (y:=((alphaY (C A.eta) B.num B.den).natDegree:ℤ)) (d:=ded72) capG72 capW72 ((mul_le_mul_of_nonneg_left (min_le_left H 2048) (by decide : (0:ℤ)≤2)).trans extra72) cases72
+    (y:=((alphaY (C A.eta) B.num B.den).natDegree:ℤ)) (d:=ded72) capG72 capW72 ((mul_le_mul_of_nonneg_left (min_le_left H 2048) (by decide:(0:ℤ)<=2)).trans extra72) cases72
    push_cast at bill72 ⊢
    exact bill72) (by
    have cast:=(Int.cast_le (R:=ℚ)).mpr jetCap0
    have dn:=(Int.cast_le (R:=ℚ)).mpr dn72
    unfold Y41 at cast
    cases mode <;>simp only[ubf.JFee72,FifthJet.Price] at cast ⊢ <;>push_cast at cast dn ⊢ <;>linarith only[cast,dn]) (by
-   have low73:4*(B.den.natDegree:ℤ)+ded72≤((alphaY (C A.eta) B.num B.den).natDegree:ℤ):=by
-    clear * - yn72
+   have low73:4*(B.den.natDegree:ℤ)+ded72<=((alphaY (C A.eta) B.num B.den).natDegree:ℤ):=by
+    clear*-yn72
     omega
    have val64:=ucG.umB.uA9U A B j J e Jn en gPow dPow num43 sites ded72 top72
    have val73:=ucG.umB.uCZZ A B j J e Jn en gPow dPow num43 sites ded72 extra72 low73 cost72 top73
-   have h73:=ubf.uCQ4 (mode:=mode) extra72 low73 capG72 jetCap0 (sel:=sel) capW72 val64 val73
+   have cash128:=ucG.umB.uCZZ_cash128 A B j J e Jn en gPow dPow num43 sites ded72 extra72 low73 cost72 top72 top73
+   have h73:=ubf.uCQ4 (mode:=mode) extra72 low73 capG72 jetCap0 (sel:=sel) capW72 val64 val73 cash128
    push_cast at h73 ⊢
    exact h73) (by
    have htrial:=cap20
    unfold Y41 at htrial
-   rw [← mul_assoc]
-   clear * - htrial dn72
+   rw [<- mul_assoc]
+   clear*-htrial dn72
    omega) (by
    intro em73 sk73 p' d' C' E' lev eligible
    have total:=Finset.sum_nonneg (s:=sites) (fun x hx=>(hpoint x hx).1.2.2.1.2 em73 sk73 p' d' C' E' lev eligible)
-   simp only[ubf.Line53.val,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+   simp only[ubf.Line53.val,Finset.sum_sub_distrib,Finset.sum_add_distrib,<- Finset.mul_sum,
     ucW zV sites hsub_z,ucW gV sites hsub_g,ucW rV sites hsub_r,
     ucW kV sites hsub_k,ucW dV sites hsub_d,ucW yV sites hsub_y,
     ucW log sites hsub_log,ucW Wg sites hsub_Wg,ucW W sites hsub_W,ucW R2 sites hsub_2,ucW dc sites hsub_dc,
@@ -939,7 +1093,7 @@ theorem uCav
    exact total) (by
    intro p' d' C' E' lev eligible
    have total:=Finset.sum_nonneg (s:=sites) (fun x hx=>(hpoint x hx).1.2.2.1.1 p' d' C' E' lev eligible)
-   simp only[ubf.Line53.val,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+   simp only[ubf.Line53.val,Finset.sum_sub_distrib,Finset.sum_add_distrib,<- Finset.mul_sum,
     ucW zV sites hsub_z,ucW gV sites hsub_g,ucW rV sites hsub_r,
     ucW kV sites hsub_k,ucW dV sites hsub_d,ucW yV sites hsub_y,
     ucW log sites hsub_log,ucW Wg sites hsub_Wg,ucW W sites hsub_W,ucW jet sites hsub_jet,ucW dc sites hsub_dc,
@@ -949,7 +1103,7 @@ theorem uCav
    exact total) (by
    intro p' d' C' E' lev eligible
    have total:=Finset.sum_nonneg (s:=sites) (fun x hx=>(hpoint x hx).1.2.2.2 p' d' C' E' lev eligible)
-   simp only[ubf.Line53.val,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+   simp only[ubf.Line53.val,Finset.sum_sub_distrib,Finset.sum_add_distrib,<- Finset.mul_sum,
     ucW zV sites hsub_z,ucW gV sites hsub_g,ucW rV sites hsub_r,
     ucW kV sites hsub_k,ucW dV sites hsub_d,ucW yV sites hsub_y,
     ucW log sites hsub_log,ucW Wg sites hsub_Wg,ucW W sites hsub_W,ucW jet sites hsub_jet,ucW dc sites hsub_dc,
@@ -959,7 +1113,7 @@ theorem uCav
    exact total) (by
    intro p' d' C' lev eligible
    have total:=Finset.sum_nonneg (s:=sites) (fun x hx=>(hpoint x hx).1.2.1.1 p' d' C' lev eligible)
-   simp only[ubf.Line53.val,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+   simp only[ubf.Line53.val,Finset.sum_sub_distrib,Finset.sum_add_distrib,<- Finset.mul_sum,
     ucW zV sites hsub_z,ucW gV sites hsub_g,ucW rV sites hsub_r,
     ucW kV sites hsub_k,ucW dV sites hsub_d,ucW yV sites hsub_y,
     ucW log sites hsub_log,ucW Wg sites hsub_Wg,ucW W sites hsub_W,ucW dc sites hsub_dc,
@@ -969,7 +1123,7 @@ theorem uCav
    exact total) (by
    intro p' d' C' u74 lev eligible
    have total:=Finset.sum_nonneg (s:=sites) (fun x hx=>(hpoint x hx).1.2.1.2 p' d' C' u74 lev eligible)
-   simp only[ubf.Line53.val,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+   simp only[ubf.Line53.val,Finset.sum_sub_distrib,Finset.sum_add_distrib,<- Finset.mul_sum,
     ucW zV sites hsub_z,ucW gV sites hsub_g,ucW rV sites hsub_r,
     ucW kV sites hsub_k,ucW dV sites hsub_d,ucW yV sites hsub_y,
     ucW log sites hsub_log,ucW Wg sites hsub_Wg,ucW W sites hsub_W,ucW dc sites hsub_dc,
@@ -987,7 +1141,7 @@ theorem uCav
  right
  unfold U at claim guard
  push_cast at claim guard ⊢
- refine ⟨.g,min H 2048,by decide,levels,(fun h=>by cases h),(fun _=>⟨guard,claim⟩),?_,fun h => (h rfl).elim⟩
+ refine ⟨.g,min H 2048,by decide,levels,(fun h=>by cases h),(fun _=>⟨guard,claim⟩),?_,fun h =>(h rfl).elim⟩
  obtain ⟨_,j',c',x',S',_,band,fee,total,_⟩:=claim
  exact ⟨j',c',x',S',band,fee,total⟩
 end GlobalBridge
@@ -996,13 +1150,13 @@ end ProximityPrize.SubmissionBinaryLower.ube
 end
 end UnitGroupOfFourthMoveGlobal47
 namespace ProximityPrize.SubmissionBinaryLower.ube
-def u9g (uAHq:Prop) (db dt back δ boost:ℚ) (_count:ℕ) (a degR zDen degK degU degY nLow nOne nThree sp:ℚ):Prop :=
-  (ubf.uADF db dt back δ degR zDen degK degU degY nLow nOne nThree a boost sp ∨ uAHq) ∨
-  ubf.uiR .f 16 db dt back δ degR zDen degK degU degY nLow nOne nThree a boost sp ∨
-  (DirectCaps70 degR zDen degK degU degY nLow nOne nThree a ∨
-   ubf.AuxNear76 db dt back δ degR zDen degK degU degY nLow nOne nThree) ∨
-  ubf.uiR .p 16 db dt back δ degR zDen degK degU degY nLow nOne nThree a boost sp
-def uAQz (uAHq:Prop) (db dt back δ boost:ℚ) (count:ℕ) (a:ℚ) (x:ℕ → ℚ):Prop :=
+def u9g (uAHq:Prop) (db dt back δ boost:ℚ) (_count:ℕ) (a degR zDen degK degU degY nLow nOne nThree sp:ℚ):Prop:=
+ (ubf.VBx db dt back δ degR zDen degK degU degY nLow nOne nThree a boost sp\/uAHq)\/
+ ubf.uiR .f 16 db dt back δ degR zDen degK degU degY nLow nOne nThree a boost sp\/
+ (DirectCaps70 degR zDen degK degU degY nLow nOne nThree a\/
+  ubf.zbI db dt back δ degR zDen degK degU degY nLow nOne nThree)\/
+ ubf.uiR .p 16 db dt back δ degR zDen degK degU degY nLow nOne nThree a boost sp
+def VJc (uAHq:Prop) (db dt back δ boost:ℚ) (count:ℕ) (a:ℚ) (x:ℕ->ℚ):Prop:=
  u9g uAHq db dt back δ boost count a (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19)
   (x 4+x 5) (x 5) (x 6) (x 23)
 end ProximityPrize.SubmissionBinaryLower.ube
@@ -1014,33 +1168,45 @@ open scoped BigOperators Classical
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 4000
 section GlobalBridge
-local notation "K" => BinaryIRSProfile.Field
-local notation "L" => AlgebraicClosure K
-local notation "I" => BinaryIRSProfile.Index
-local notation "E" => FractionRing K[X]
-local notation "EL" => FractionRing L[X]
-local notation "jK" => (algebraMap K L)
-local notation "ext" => extend jK
+local notation "K" =>BinaryIRSProfile.Field
+local notation "L" =>AlgebraicClosure K
+local notation "I" =>BinaryIRSProfile.Index
+local notation "E" =>FractionRing K[X]
+local notation "EL" =>FractionRing L[X]
+local notation "jK" =>(algebraMap K L)
+local notation "ext" =>extend jK
 attribute [local irreducible] Ndom
 variable {D:ubN} {s:ubh D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 theorem uCar
-  (data:A.TerminalData B r) (cut pole T₀:K[X]) (tn:T₀≠0) (cn:cut≠0) (pn:pole≠0) (moved:um0 data cut pole T₀) (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0)
-  (p2:p ^ 2=(D.gj 2*D.gj 0).derivative)
-  (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
-  (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
-   (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<527182)
-  (cap:∀ i,D.k i≤3)
-  (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
-   D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-  (j:ℕ) (level:4≤j) (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
-  (gPow:A.secondG B=J ^ (2 ^ j)) (dPow:B.den=e ^ (2 ^ j))
-  (C₄ root:EL) (cPow:C₄ ^ 4=ext (A.terminalV B)*ext data.S*ext (A.terminalY B))
-  (ratioPow:upA A B j e C₄=root ^ (2 ^ (j-4)))
-  (hdr:rationalDerivative root≠0)
-  (hRn:hasseR (J.map jK) (e.map jK) (ratModel root).num (ratModel root).denom≠0) :
+ (data:A.TerminalData B r) (cut pole T₀:K[X]) (tn:T₀≠0) (cn:cut≠0) (pn:pole≠0) (moved:um0 data cut pole T₀) (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0)
+ (p2:p ^ 2=(D.gj 2*D.gj 0).derivative)
+ (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
+ (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
+  (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
+ (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<529399)
+ (cap:∀ i,D.k i<=3)
+ (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0\/
+  D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
+ (j:ℕ) (level:4<=j) (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
+ (gPow:A.secondG B=J ^ (2 ^ j)) (dPow:B.den=e ^ (2 ^ j))
+ (C₄ root:EL) (cPow:C₄ ^ 4=ext (A.terminalV B)*ext data.S*ext (A.terminalY B))
+ (ratioPow:upA A B j e C₄=root ^ (2 ^ (j-4)))
+ (hdr:rationalDerivative root≠0)
+ (hRn:hasseR (J.map jK) (e.map jK) (ratModel root).num (ratModel root).denom≠0):
+ let degR:ℚ:=spatialDegree R
+ let zDen:ℚ:=(B.den.natDegree:ℤ)
+ let degK:ℚ:=spatialDegree (udG p q r)
+ let degY:ℚ:=((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
+ let degU:ℚ:=(spatialDegree A.P:ℚ)+(spatialDegree B.next:ℚ)+degY
+ let nLow:ℚ:=((D.n0+D.n1:ℕ):ℤ)
+ let nOne:ℚ:=(D.n1:ℤ)
+ let nThree:ℚ:=(D.n3:ℤ)
+ u9g (T60.u54 A B r) (cut.natDegree:ℚ) (pole.natDegree:ℚ) (ujD D cut pole:ℚ) (T₀.natDegree:ℚ) (ukG T₀) (uqb.uABL D) (((D.gj 2).natDegree:ℚ)-((uby.denominator (D.gj 2)).natDegree:ℚ)) degR zDen degK degU degY nLow nOne nThree (ucl.uqW A B):=by
+ have all (t:ubf.Window) (range:t.bound ((2^j:ℕ):ℤ))
+  (tnsp:t≠.sp)
+  (hrange:t=.h512->((2^j:ℕ):ℤ)=512\/1024<=((2^j:ℕ):ℤ)):
   let degR:ℚ:=spatialDegree R
   let zDen:ℚ:=(B.den.natDegree:ℤ)
   let degK:ℚ:=spatialDegree (udG p q r)
@@ -1050,18 +1216,6 @@ theorem uCar
   let nOne:ℚ:=(D.n1:ℤ)
   let nThree:ℚ:=(D.n3:ℤ)
   u9g (T60.u54 A B r) (cut.natDegree:ℚ) (pole.natDegree:ℚ) (ujD D cut pole:ℚ) (T₀.natDegree:ℚ) (ukG T₀) (uqb.uABL D) (((D.gj 2).natDegree:ℚ)-((uby.denominator (D.gj 2)).natDegree:ℚ)) degR zDen degK degU degY nLow nOne nThree (ucl.uqW A B):=by
- have all (t:ubf.Window) (range:t.bound ((2^j:ℕ):ℤ))
-   (tnsp:t≠.sp)
-   (hrange:t=.h512 → ((2^j:ℕ):ℤ)=512∨1024≤((2^j:ℕ):ℤ)) :
-   let degR:ℚ:=spatialDegree R
-   let zDen:ℚ:=(B.den.natDegree:ℤ)
-   let degK:ℚ:=spatialDegree (udG p q r)
-   let degY:ℚ:=((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
-   let degU:ℚ:=(spatialDegree A.P:ℚ)+(spatialDegree B.next:ℚ)+degY
-   let nLow:ℚ:=((D.n0+D.n1:ℕ):ℤ)
-   let nOne:ℚ:=(D.n1:ℤ)
-   let nThree:ℚ:=(D.n3:ℤ)
-   u9g (T60.u54 A B r) (cut.natDegree:ℚ) (pole.natDegree:ℚ) (ujD D cut pole:ℚ) (T₀.natDegree:ℚ) (ukG T₀) (uqb.uABL D) (((D.gj 2).natDegree:ℚ)-((uby.denominator (D.gj 2)).natDegree:ℚ)) degR zDen degK degU degY nLow nOne nThree (ucl.uqW A B):=by
   unfold u9g
   by_cases g45:FifthJet.Trial.Zero45 (J.map jK) (e.map jK) root
   ·by_cases s45:FifthJet.Trial.uADh (J.map jK) (e.map jK) root
@@ -1089,29 +1243,29 @@ theorem uCar
    t range tnsp hrange g45))
  by_cases hj4:j=4
  ·subst j
-  exact all .h16 (by simp[ubf.Window.bound]) (fun h => by cases h) (fun h => by cases h)
+  exact all .h16 (by simp[ubf.Window.bound]) (fun h =>by cases h) (fun h =>by cases h)
  by_cases hj5:j=5
  ·subst j
-  exact all .h32 (by simp[ubf.Window.bound]) (fun h => by cases h) (fun h => by cases h)
+  exact all .h32 (by simp[ubf.Window.bound]) (fun h =>by cases h) (fun h =>by cases h)
  by_cases hj6:j=6
  ·subst j
-  exact all .h64 (by simp[ubf.Window.bound]) (fun h => by cases h) (fun h => by cases h)
- by_cases mid:j≤8
+  exact all .h64 (by simp[ubf.Window.bound]) (fun h =>by cases h) (fun h =>by cases h)
+ by_cases mid:j<=8
  ·have range:ubf.Window.h128.bound ((2^j:ℕ):ℤ):=by
-   have h:j=7∨j=8:=by omega
+   have h:j=7\/j=8:=by omega
    rcases h with rfl|rfl<;>simp[ubf.Window.bound]
-  exact all _ range (fun h => by cases h) (fun h => by cases h)
- have h9:9≤j:=by omega
- have h512:(512:ℕ)≤2^j:=Nat.pow_le_pow_right (by decide:0<2) h9
+  exact all _ range (fun h =>by cases h) (fun h =>by cases h)
+ have h9:9<=j:=by omega
+ have h512:(512:ℕ)<=2^j:=Nat.pow_le_pow_right (by decide:0<2) h9
  have range:ubf.Window.h512.bound ((2^j:ℕ):ℤ):=by
   unfold ubf.Window.bound
   exact_mod_cast h512
- refine all _ range (fun h => by cases h) ?_
+ refine all _ range (fun h =>by cases h) ?_
  intro _
  by_cases hj9:j=9
- ·left; subst j; norm_num
+ ·left;subst j;norm_num
  right
- have h1024:(1024:ℕ)≤2^j:=Nat.pow_le_pow_right (by decide:0<2) (by omega:10≤ j)
+ have h1024:(1024:ℕ)<=2^j:=Nat.pow_le_pow_right (by decide:0<2) (by omega:10<=j)
  exact_mod_cast h1024
 end GlobalBridge
 end ProximityPrize.SubmissionBinaryLower.ube
@@ -1124,44 +1278,44 @@ open scoped BigOperators Classical
 set_option maxHeartbeats 1950000
 set_option maxRecDepth 4000
 section GlobalBridgeCuts
-local notation "K" => BinaryIRSProfile.Field
-local notation "L" => AlgebraicClosure K
-local notation "I" => BinaryIRSProfile.Index
-local notation "E" => FractionRing K[X]
-local notation "EL" => FractionRing L[X]
-local notation "jK" => (algebraMap K L)
-local notation "ext" => extend jK
+local notation "K" =>BinaryIRSProfile.Field
+local notation "L" =>AlgebraicClosure K
+local notation "I" =>BinaryIRSProfile.Index
+local notation "E" =>FractionRing K[X]
+local notation "EL" =>FractionRing L[X]
+local notation "jK" =>(algebraMap K L)
+local notation "ext" =>extend jK
 variable {D:ubN} {s:ubh D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 theorem uCao
-  (data:A.TerminalData B r) (cut pole T₀:K[X]) (tn:T₀≠0) (cn:cut≠0) (pn:pole≠0) (moved:um0 data cut pole T₀) (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0)
-  (p2:p ^ 2=(D.gj 2*D.gj 0).derivative)
-  (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
-  (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
-   (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<527182)
-  (cap:∀ i,D.k i≤3)
-  (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
-   D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-  (j:ℕ) (level:4≤j) (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
-  (gPow:A.secondG B=J ^ (2 ^ j)) (dPow:B.den=e ^ (2 ^ j))
-  (C₄ root:EL) (cPow:C₄ ^ 4=ext (A.terminalV B)*ext data.S*ext (A.terminalY B))
-  (ratioPow:upA A B j e C₄=root ^ (2 ^ (j-4))) :
-  let degR:ℚ:=spatialDegree R
-  let zDen:ℚ:=(B.den.natDegree:ℤ)
-  let degK:ℚ:=spatialDegree (udG p q r)
-  let degY:ℚ:=((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
-  let degU:ℚ:=(spatialDegree A.P:ℚ)+(spatialDegree B.next:ℚ)+degY
-  let nLow:ℚ:=((D.n0+D.n1:ℕ):ℤ)
-  let nThree:ℚ:=(D.n3:ℤ)
-  (u9w degR zDen degK degU degY nLow nThree ∧
-   u9g (T60.u54 A B r) (cut.natDegree:ℚ) (pole.natDegree:ℚ) (ujD D cut pole:ℚ) (T₀.natDegree:ℚ) (ukG T₀) (uqb.uABL D) (((D.gj 2).natDegree:ℚ)-((uby.denominator (D.gj 2)).natDegree:ℚ)) degR zDen degK degU degY nLow ((D.n1:ℤ):ℚ) nThree (ucl.uqW A B)) ∨
-  (rationalDerivative root≠0 ∧ hasseR (J.map jK) (e.map jK)
-   (ratModel root).num (ratModel root).denom=0) ∨
-  (u9x degR zDen degK degU degY nLow nThree ((D.n1:ℤ):ℚ) ∧
-   u9y degR zDen degK degU degY nLow nThree ∧
-   uADg degR zDen degK degU degY nLow nThree∧rationalDerivative root=0):=by
+ (data:A.TerminalData B r) (cut pole T₀:K[X]) (tn:T₀≠0) (cn:cut≠0) (pn:pole≠0) (moved:um0 data cut pole T₀) (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0)
+ (p2:p ^ 2=(D.gj 2*D.gj 0).derivative)
+ (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
+ (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
+  (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
+ (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<529399)
+ (cap:∀ i,D.k i<=3)
+ (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0\/
+  D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
+ (j:ℕ) (level:4<=j) (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
+ (gPow:A.secondG B=J ^ (2 ^ j)) (dPow:B.den=e ^ (2 ^ j))
+ (C₄ root:EL) (cPow:C₄ ^ 4=ext (A.terminalV B)*ext data.S*ext (A.terminalY B))
+ (ratioPow:upA A B j e C₄=root ^ (2 ^ (j-4))):
+ let degR:ℚ:=spatialDegree R
+ let zDen:ℚ:=(B.den.natDegree:ℤ)
+ let degK:ℚ:=spatialDegree (udG p q r)
+ let degY:ℚ:=((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
+ let degU:ℚ:=(spatialDegree A.P:ℚ)+(spatialDegree B.next:ℚ)+degY
+ let nLow:ℚ:=((D.n0+D.n1:ℕ):ℤ)
+ let nThree:ℚ:=(D.n3:ℤ)
+ (u9w degR zDen degK degU degY nLow nThree/\
+  u9g (T60.u54 A B r) (cut.natDegree:ℚ) (pole.natDegree:ℚ) (ujD D cut pole:ℚ) (T₀.natDegree:ℚ) (ukG T₀) (uqb.uABL D) (((D.gj 2).natDegree:ℚ)-((uby.denominator (D.gj 2)).natDegree:ℚ)) degR zDen degK degU degY nLow ((D.n1:ℤ):ℚ) nThree (ucl.uqW A B))\/
+ (rationalDerivative root≠0/\hasseR (J.map jK) (e.map jK)
+  (ratModel root).num (ratModel root).denom=0)\/
+ (u9x degR zDen degK degU degY nLow nThree ((D.n1:ℤ):ℚ)/\
+  u9y degR zDen degK degU degY nLow nThree/\
+  VDb degR zDen degK degU degY nLow nThree/\rationalDerivative root=0):=by
  by_cases hdr:rationalDerivative root=0
  ·exact Or.inr (Or.inr ⟨
    uA9s data p0 bn qn p2 q2 r2 Tn norm
@@ -1186,21 +1340,21 @@ open scoped Classical BigOperators
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1400000
 set_option maxRecDepth 5500
-local notation "K" => BinaryIRSProfile.Field
-local notation "L" => AlgebraicClosure K
-local notation "E" => FractionRing K[X]
-local notation "EL" => FractionRing L[X]
-local notation "ext" => extend (algebraMap K L)
+local notation "K" =>BinaryIRSProfile.Field
+local notation "L" =>AlgebraicClosure K
+local notation "E" =>FractionRing K[X]
+local notation "EL" =>FractionRing L[X]
+local notation "ext" =>extend (algebraMap K L)
 variable {D:ubN} {s:ubh D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 open ufC
 private theorem uCXw (data:A.TerminalData B r) (cut pole T₀:K[X]) (tn:T₀≠0) (cn:cut≠0) (pn:pole≠0) (moved:um0 data cut pole T₀) (input:NativeInputs A r)
-  (j:ℕ) (j4:4≤j) (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
-  (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
-  (f:EL) (hf:rho data=f^(2^(j-2))) :
-  let x:=terminalCoordinates A B r
-  (ufj x∧url x∧lossE x∧uAQz (T60.u54 A B r) (cut.natDegree:ℚ) (pole.natDegree:ℚ) (ujD D cut pole:ℚ) (T₀.natDegree:ℚ) (ukG T₀) (uqb.uABL D) (((D.gj 2).natDegree:ℚ)-((uby.denominator (D.gj 2)).natDegree:ℚ)) x)∨T60.uoJ A B r∨(upy x∧uo1 x∧url x∧(u9W x ((uby.denominator (D.gj 2)).natDegree:ℚ)∨u9V x ((uby.denominator (D.gj 2)).natDegree:ℚ) (cut.natDegree:ℚ) (pole.natDegree:ℚ) (ujD D cut pole) (T₀.natDegree:ℚ))):=by
+ (j:ℕ) (j4:4<=j) (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
+ (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
+ (f:EL) (hf:rho data=f^(2^(j-2))):
+ let x:=terminalCoordinates A B r
+ (ufj x/\url x/\lossE x/\VJc (T60.u54 A B r) (cut.natDegree:ℚ) (pole.natDegree:ℚ) (ujD D cut pole:ℚ) (T₀.natDegree:ℚ) (ukG T₀) (uqb.uABL D) (((D.gj 2).natDegree:ℚ)-((uby.denominator (D.gj 2)).natDegree:ℚ)) x)\/T60.uoJ A B r\/(upy x/\uo1 x/\url x/\(EvenPlus x ((uby.denominator (D.gj 2)).natDegree:ℚ)\/u9V77 x ((uby.denominator (D.gj 2)).natDegree:ℚ) (cut.natDegree:ℚ) (pole.natDegree:ℚ) (ujD D cut pole) (T₀.natDegree:ℚ))):=by
  have native:=input
  obtain ⟨C₄,cp,rp⟩:=uBEy data j j4 e dPow f hf
  obtain ⟨p0,bn,qn,p2,q2,r2,Tn,norm,width,cap,primitive⟩:=input
@@ -1212,14 +1366,14 @@ private theorem uCXw (data:A.TerminalData B r) (cut pole T₀:K[X]) (tn:T₀≠0
  rw[uqq (A:=A) (B:=B) (r:=r),
   umx (A:=A) (B:=B) (r:=r),
   u5t (A:=A) (B:=B) (r:=r)] at hw
- change (uARZ x∧uAQz (T60.u54 A B r) (cut.natDegree:ℚ) (pole.natDegree:ℚ) (ujD D cut pole:ℚ) (T₀.natDegree:ℚ) (ukG T₀) (uqb.uABL D) (((D.gj 2).natDegree:ℚ)-((uby.denominator (D.gj 2)).natDegree:ℚ)) x)∨(rationalDerivative f≠0 ∧ hasseR (J.map (algebraMap K L)) (e.map (algebraMap K L)) (ratModel f).num (ratModel f).denom=0)∨(uAZR x∧uAZS x∧uAox x∧rationalDerivative f=0) at hw
- have qeq:qDegree x-524288=(x 18-x 19)/2:=by unfold qDegree; ring
- change (ufj x∧url x∧lossE x∧uAQz (T60.u54 A B r) (cut.natDegree:ℚ) (pole.natDegree:ℚ) (ujD D cut pole:ℚ) (T₀.natDegree:ℚ) (ukG T₀) (uqb.uABL D) (((D.gj 2).natDegree:ℚ)-((uby.denominator (D.gj 2)).natDegree:ℚ)) x)∨T60.uoJ A B r∨(upy x∧uo1 x∧url x∧(u9W x ((uby.denominator (D.gj 2)).natDegree:ℚ)∨u9V x ((uby.denominator (D.gj 2)).natDegree:ℚ) (cut.natDegree:ℚ) (pole.natDegree:ℚ) (ujD D cut pole) (T₀.natDegree:ℚ)))
+ change (VQ9 x/\VJc (T60.u54 A B r) (cut.natDegree:ℚ) (pole.natDegree:ℚ) (ujD D cut pole:ℚ) (T₀.natDegree:ℚ) (ukG T₀) (uqb.uABL D) (((D.gj 2).natDegree:ℚ)-((uby.denominator (D.gj 2)).natDegree:ℚ)) x)\/(rationalDerivative f≠0/\hasseR (J.map (algebraMap K L)) (e.map (algebraMap K L)) (ratModel f).num (ratModel f).denom=0)\/(uAZR x/\uAZS x/\uAox x/\rationalDerivative f=0) at hw
+ have qeq:qDegree x-524288=(x 18-x 19)/2:=by unfold qDegree;ring
+ change (ufj x/\url x/\lossE x/\VJc (T60.u54 A B r) (cut.natDegree:ℚ) (pole.natDegree:ℚ) (ujD D cut pole:ℚ) (T₀.natDegree:ℚ) (ukG T₀) (uqb.uABL D) (((D.gj 2).natDegree:ℚ)-((uby.denominator (D.gj 2)).natDegree:ℚ)) x)\/T60.uoJ A B r\/(upy x/\uo1 x/\url x/\(EvenPlus x ((uby.denominator (D.gj 2)).natDegree:ℚ)\/u9V77 x ((uby.denominator (D.gj 2)).natDegree:ℚ) (cut.natDegree:ℚ) (pole.natDegree:ℚ) (ujD D cut pole) (T₀.natDegree:ℚ)))
  rcases hw with ⟨hI,ar⟩ | hII | ⟨hIII,h72,mass,hdr⟩
  ·left
-  unfold uARZ u9w at hI
+  unfold VQ9 u9w at hI
   obtain ⟨hI,cor⟩:=hI
-  refine ⟨?_, ?_, ?_,ar⟩
+  refine ⟨?_,?_,?_,ar⟩
   ·unfold uARY at hI
    unfold ufj uDegree yDegree
    rw[qeq]
@@ -1237,45 +1391,43 @@ private theorem uCXw (data:A.TerminalData B r) (cut pole T₀:K[X]) (tn:T₀≠0
   unfold uAZS u9y at h72
   unfold upy uo1 uDegree yDegree
   rw[qeq]
-  have n1:0≤x 5:=by change 0≤(D.n1:ℚ);positivity
-  have n3:0≤x 6:=by change 0≤(D.n3:ℚ);positivity
+  have n1:0<=x 5:=by change 0<=(D.n1:ℚ);positivity
+  have n3:0<=x 6:=by change 0<=(D.n3:ℚ);positivity
   exact ⟨by linarith only[hIII,n1,n3],by linarith only[h72],mass,
-   uDiY data ⟨p0,bn,qn,p2,q2,r2,Tn,norm,width,cap,primitive⟩ cut pole T₀ cn pn tn moved
+   uDiY77 data ⟨p0,bn,qn,p2,q2,r2,Tn,norm,width,cap,primitive⟩ cut pole T₀ cn pn tn moved
     j j4 J e Jn en df gPow dPow f hf hdr⟩
-/-  The native terminal case yields one of the 64.47 leading objectives or the nonflat Hasse case at the exact maximal level. -/
-theorem uBPA [ProximityPrize.SubmissionBinaryLower.ucl.ExpenseProof69] (cut pole T₀:K[X]) (tn:T₀≠0) (cn:cut≠0) (pn:pole≠0) (moved:∀data:A.TerminalData B r,um0 data cut pole T₀) (input:NativeInputs A r) (zero:A.secondPhi B=0) (nb:¬T60.uoJ A B r)
-  (short39:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))≤317720000+1197*(D.n3:ℤ))
-  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤321267000+1145*(D.n3:ℤ))
-  (extra65:StableGuard63 (terminalCoordinates A B r) ((uby.denominator (D.gj 2)).natDegree:ℚ))
-  (e8gate:uqt (terminalCoordinates A B r) ((uby.denominator (D.gj 2)).natDegree:ℚ)) :
-  terminalPrices (terminalCoordinates A B r)
-   ((uby.denominator (D.gj 2)).natDegree:ℚ) ∨
-   (let x:=terminalCoordinates A B r
-    url x∧(ubf.shift76 x ((uby.denominator (D.gj 2)).natDegree:ℚ) (cut.natDegree:ℚ) (pole.natDegree:ℚ) (ujD D cut pole) (T₀.natDegree:ℚ) (ukG T₀) ∨ T60.u9Z A B r)):=by
+theorem uBPA77 (cut pole T₀:K[X]) (tn:T₀≠0) (cn:cut≠0) (pn:pole≠0) (moved:∀data:A.TerminalData B r,um0 data cut pole T₀) (input:NativeInputs A r) (zero:A.secondPhi B=0) (nb:¬T60.uoJ A B r)
+ (short39:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))<=318339000+1197*(D.n3:ℤ))
+ (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))<=322017000+1145*(D.n3:ℤ))
+ (extra65:StableGuard63 (terminalCoordinates A B r) ((uby.denominator (D.gj 2)).natDegree:ℚ))
+ (tickets:Bill77.Unpaid77 A B r)
+ (e8gate:uqt (terminalCoordinates A B r) ((uby.denominator (D.gj 2)).natDegree:ℚ)):
+ terminalPrices (terminalCoordinates A B r)
+  ((uby.denominator (D.gj 2)).natDegree:ℚ)\/
+  (let x:=terminalCoordinates A B r
+   url x/\(wcc77 x ((uby.denominator (D.gj 2)).natDegree:ℚ) (cut.natDegree:ℚ) (pole.natDegree:ℚ) (ujD D cut pole) (T₀.natDegree:ℚ) (ukG T₀)\/T60.u9Z A B r)):=by
  obtain ⟨data⟩:=A.u4y B input.p0 input.bn r input.p2 input.q2 input.r2
   input.Tn zero input.norm input.width
  have rows:=u7r data input
  have hz:=uAHe (A:=A) (B:=B) (r:=r)
  have hshort:let x:=terminalCoordinates A B r
-        1000*x 1+1300*(2*x 4+x 5)≤317720000+1197*x 6:=by
+  1000*x 1+1300*(2*x 4+x 5)<=318339000+1197*x 6:=by
   have c:=Int.cast_le (R:=ℚ).mpr short39
   simp only[terminalCoordinates]
   push_cast at c ⊢
   exact c
  have htight:let x:=terminalCoordinates A B r
-        1000*x 1+1317*(x 4+x 5)≤321267000+1145*x 6:=by
+  1000*x 1+1317*(x 4+x 5)<=322017000+1145*x 6:=by
   have c:=Int.cast_le (R:=ℚ).mpr tight42
   simp only[terminalCoordinates]
   push_cast at c ⊢
   exact c
- have finish:=ExpenseProof69.settle rows hz hshort htight extra65 e8gate
- have even:=uCBA rows hz hshort htight extra65 e8gate (by simp only[terminalCoordinates];positivity)
  obtain ⟨j,J,e,_,Jn,en,_,gPow,dPow,df⟩:=A.uBFf B input.bn input.width
- rcases T60.alternatives data input j J e Jn en gPow dPow df with bill | ⟨j4,f,hf⟩
- ·exact Or.inl (finish (bill.resolve_right nb))
+ rcases T60.alternatives77 data input j J e Jn en gPow dPow df with bill | ⟨j4,f,hf⟩
+ ·exact .inl (reviewBill77 rows hz hshort htight extra65 tickets e8gate nb bill)
  ·rcases uCXw data cut pole T₀ tn cn pn (moved data) input j j4 J e Jn en df gPow dPow f hf with h | h | h
   ·obtain ⟨ri,cor,le,ar⟩:=h
-   unfold uAQz u9g at ar
+   unfold VJc u9g at ar
    rcases ar with (g|fast)|p|(e|near76)|f
    ·have ag:=g
     rw[show ((D.gj 2).natDegree:ℚ)=(terminalCoordinates A B r) 8 by simp[terminalCoordinates]] at ag
@@ -1284,12 +1436,12 @@ theorem uBPA [ProximityPrize.SubmissionBinaryLower.ucl.ExpenseProof69] (cut pole
    ·rw[show ((D.gj 2).natDegree:ℚ)=(terminalCoordinates A B r) 8 by simp[terminalCoordinates]] at p
     exact Or.inr ⟨cor,.inl (.inl (.inr ⟨ri,le,.inl p⟩))⟩
    ·rw[show ((D.gj 2).natDegree:ℚ)=(terminalCoordinates A B r) 8 by simp[terminalCoordinates]] at e
-    exact Or.inl (uB73 rows hz hshort htight extra65 ri cor le e)
+    exact .inl (uB73 rows hz hshort htight extra65 ri cor le e)
    ·exact Or.inr ⟨cor,.inl (.inr near76)⟩
    ·rw[show ((D.gj 2).natDegree:ℚ)=(terminalCoordinates A B r) 8 by simp[terminalCoordinates]] at f
     exact Or.inr ⟨cor,.inl (.inl (.inr ⟨ri,le,.inr f⟩))⟩
   ·exact (nb h).elim
   ·rcases h with ⟨ri,le,cor,h|h⟩
-   ·exact Or.inl (even ⟨ri,le,cor,h⟩)
+   ·exact .inl (evenTerminal rows extra65 ri h)
    exact Or.inr ⟨cor,.inl (.inl (.inl (.inr ⟨ri,le,h⟩)))⟩
 end ProximityPrize.SubmissionBinaryLower.ucl

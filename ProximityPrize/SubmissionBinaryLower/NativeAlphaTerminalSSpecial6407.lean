@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalOrderOne6407
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.ubQ
 open Polynomial ujA ubl ubY ucB ucP uACv
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -21,21 +22,21 @@ private theorem Mn:Ndom≠0:=fun z=> by
  rw[z,natDegree_zero] at h
  omega
 private theorem u8r {D:ubN} (s:ubh D) (y:K):
-  let v:=planeValue s+planeMap (C y)
-  (D.f1.map planeMap).eval (planeValue s)=planeMap (D.gj 2)*v^4+
-   planeMap (D.gj 1)*v^2+planeMap (D.f1.eval (C y)):=by
+ let v:=planeValue s+planeMap (C y)
+ (D.f1.map planeMap).eval (planeValue s)=planeMap (D.gj 2)*v^4+
+  planeMap (D.gj 1)*v^2+planeMap (D.f1.eval (C y)):=by
  rw[(unF s).1,uuk]
  simp only[quartic,eval_add,eval_mul,eval_pow,eval_X,eval_C,map_add,map_mul,map_pow]
  exact (u5G _ _ _ _ _).symm
 theorem NativeAlphaData.TerminalData.order_one_S_order {D:ubN} {s:ubh D}
-  {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
-  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  {r:K[X]} (data:A.TerminalData B r)
-  (bn:D.gj 1≠0) (qn:q≠0)
-  (p2:p^2=(D.gj 2*D.gj 0).derivative)
-  (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (j:I) (one:D.k j=1) (x:L) (ix:x=jK (BinaryIRSProfile.domain j)):
-  -2≤ ord x (ext data.S):=by
+ {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
+ (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+ {r:K[X]} (data:A.TerminalData B r)
+ (bn:D.gj 1≠0) (qn:q≠0)
+ (p2:p^2=(D.gj 2*D.gj 0).derivative)
+ (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
+ (j:I) (one:D.k j=1) (x:L) (ix:x=jK (BinaryIRSProfile.domain j)):
+ -2<=ord x (ext data.S):=by
  let a:=ext (planeMap (D.gj 2))
  let b:=ext (planeMap (D.gj 1))
  let Q₀:=ext (planeMap q)
@@ -64,8 +65,8 @@ theorem NativeAlphaData.TerminalData.order_one_S_order {D:ubN} {s:ubh D}
  have dn:det≠0:=(_root_.map_ne_zero ext).mpr data.det_ne
  have y1p:(alphaY (C A.eta) B.num B.den).Separable:=uic B.coprime
  have y1n:Y₁≠0:=(_root_.map_ne_zero ext).mpr (nz _ y1p.ne_zero)
- have z1:ord x Y₁≤1:=by
-  change ord x (ext (planeMap (alphaY _ _ _)))≤1
+ have z1:ord x Y₁<=1:=by
+  change ord x (ext (planeMap (alphaY _ _ _)))<=1
   rw[ucj]
   exact_mod_cast rootMultiplicity_le_one_of_separable (y1p.map (f:=jK)) x
  let g:=ext (planeMap A.G)
@@ -121,26 +122,26 @@ theorem NativeAlphaData.TerminalData.order_one_S_order {D:ubN} {s:ubh D}
  norm_num at hOrd
  have hOrd':ord x H=ord x a+3+ord x Y₁+4*ord x U:=by linarith only[hOrd]
  rw[me] at abO
- have o0: -1≤ ord x f₁:=by
+ have o0: -1<=ord x f₁:=by
   have h:=(A.u15 bn x).1
-  have lo:ucY D x≤1:=by unfold ucY;split<;>decide
-  change -ucY D x≤ ord x f₁ at h
+  have lo:ucY D x<=1:=by unfold ucY;split<;>decide
+  change -ucY D x<=ord x f₁ at h
   linarith only[h,lo]
- have poly0 (u:K[X]):0≤ ord x (ext (planeMap u)):=by rw[ucj];positivity
- have y1:ord x yf≤1:=by
-  change ord x (ext (planeMap A.Y))≤1
+ have poly0 (u:K[X]):0<=ord x (ext (planeMap u)):=by rw[ucj];positivity
+ have y1:ord x yf<=1:=by
+  change ord x (ext (planeMap A.Y))<=1
   rw[ucj]
   exact_mod_cast rootMultiplicity_le_one_of_separable (yp.map (f:=jK)) x
- have c1:cY=0∨1≤ ord x cY:=by
+ have c1:cY=0\/1<=ord x cY:=by
   by_cases z:D.f1.eval (C y)=0
   ·left
    simp only[cY,z,map_zero]
   ·right
    have h:=(le_rootMultiplicity_iff z).mpr (uqS j)
-   change 2*D.k j-1≤(D.f1.eval (C y)).rootMultiplicity (BinaryIRSProfile.domain j) at h
+   change 2*D.k j-1<=(D.f1.eval (C y)).rootMultiplicity (BinaryIRSProfile.domain j) at h
    rw[one] at h
    unfold cY
-   rw[ix,ucj,←eq_rootMultiplicity_map (jK).injective]
+   rw[ix,ucj,<-eq_rootMultiplicity_map (jK).injective]
    norm_num at h
    exact_mod_cast h
  obtain ⟨pd,qd,rd⟩:=uBGE p q r (C y) p2 q2 r2
@@ -154,19 +155,19 @@ theorem NativeAlphaData.TerminalData.order_one_S_order {D:ubN} {s:ubh D}
   (uAVf s j one p q r p2 q2 r2 x ix)
   (ord x f₁) (ord x g) (ord x yf) (ord x Y₁) (ord x f₂)
   o0 (poly0 _) (poly0 _) y1 z1 f₂Ord (by linarith only[abO]) qOrd hOrd'
- change -2≤ ord x (ext ((udG p q r)*data.direction))
+ change -2<=ord x (ext ((udG p q r)*data.direction))
  rwa [map_mul,ord_mul x dn Un]
 theorem NativeAlphaData.TerminalData.order_three_S_order {D:ubN} {s:ubh D}
-  {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
-  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  {r:K[X]} (data:A.TerminalData B r)
-  (p2:p^2=(D.gj 2*D.gj 0).derivative)
-  (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (j:I) (three:D.k j=3)
-  (primitive:D.f0.map (evalRingHom (BinaryIRSProfile.domain j))≠0 ∨
-   D.f1.map (evalRingHom (BinaryIRSProfile.domain j))≠0)
-  (x:L) (ix:x=jK (BinaryIRSProfile.domain j)):
-  4≤ ord x (ext data.S):=by
+ {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
+ (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+ {r:K[X]} (data:A.TerminalData B r)
+ (p2:p^2=(D.gj 2*D.gj 0).derivative)
+ (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
+ (j:I) (three:D.k j=3)
+ (primitive:D.f0.map (evalRingHom (BinaryIRSProfile.domain j))≠0\/
+  D.f1.map (evalRingHom (BinaryIRSProfile.domain j))≠0)
+ (x:L) (ix:x=jK (BinaryIRSProfile.domain j)):
+ 4<=ord x (ext data.S):=by
  let Y₁:=alphaY (C A.eta) B.num B.den
  let gamma:=ext (planeMap (C A.gamma))
  let a:=ext (planeMap (D.gj 2))
@@ -181,10 +182,10 @@ theorem NativeAlphaData.TerminalData.order_three_S_order {D:ubN} {s:ubh D}
  have me:ord x M=1:=ulo x ⟨j,ix⟩
  have a1:ord x a=1:=by
   unfold a
-  rw[ix,ucj,←eq_rootMultiplicity_map (jK).injective]
+  rw[ix,ucj,<-eq_rootMultiplicity_map (jK).injective]
   exact_mod_cast (u2c j three primitive).2.2.2
  have ga:ord x gamma=0:=uiZ x _
- have y1:ord x source≤1:=by
+ have y1:ord x source<=1:=by
   unfold source
   rw[ucj]
   exact_mod_cast rootMultiplicity_le_one_of_separable ((uic B.coprime).map (f:=jK)) x
@@ -192,19 +193,19 @@ theorem NativeAlphaData.TerminalData.order_three_S_order {D:ubN} {s:ubh D}
   simpa only [gamma,a,M,source,Y₁,S,map_mul,map_pow] using congrArg ext (data.resultant p2 q2 r2)
  have v:=congrArg (ord x) res
  rw[ord_mul x (mul_ne_zero (mul_ne_zero (mul_ne_zero (pow_ne_zero 4 gamman) (pow_ne_zero 11 mn)) an) yn)
-   (pow_ne_zero 4 sn),
+  (pow_ne_zero 4 sn),
   ord_mul x (mul_ne_zero (mul_ne_zero (pow_ne_zero 4 gamman) (pow_ne_zero 11 mn)) an) yn,
   ord_mul x (mul_ne_zero (pow_ne_zero 4 gamman) (pow_ne_zero 11 mn)) an,
   ord_mul x (pow_ne_zero 4 gamman) (pow_ne_zero 11 mn),ord_pow x gamman,ord_pow x mn,
   ord_pow x sn,me,a1,ga] at v
  change ord x (ext (planeMap D.ResY))=0+11+1+ord x source+4*ord x S at v
  simp only[zero_add,show (11:ℤ)+1=12 by decide] at v
- have lb:29≤ ord x (ext (planeMap D.ResY)):=by
+ have lb:29<=ord x (ext (planeMap D.ResY)):=by
   have h:=(le_rootMultiplicity_iff D.ResY_ne_zero).mpr (D.uAkS j)
   rw[three] at h
-  rw[ix,ucj,←eq_rootMultiplicity_map (jK).injective]
+  rw[ix,ucj,<-eq_rootMultiplicity_map (jK).injective]
   exact_mod_cast h
- change 4≤ ord x S
- have scalar (sv z rv:ℤ) (e:rv=12+z+4*sv) (lower:29≤ rv) (hi:z≤1):4≤ sv:=by
+ change 4<=ord x S
+ have scalar (sv z rv:ℤ) (e:rv=12+z+4*sv) (lower:29<=rv) (hi:z<=1):4<=sv:=by
   omega
  exact scalar _ _ _ v lb y1

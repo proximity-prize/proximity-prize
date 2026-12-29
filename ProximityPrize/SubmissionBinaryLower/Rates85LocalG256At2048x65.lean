@@ -14,21 +14,6 @@ set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower
 open AP73
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 end ProximityPrize.SubmissionBinaryLower
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
 open FQ

@@ -3,10 +3,11 @@ import ProximityPrize.SubmissionBinaryLower.Extra53
 import ProximityPrize.SubmissionBinaryLower.AffineZero68
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.uvB
 noncomputable section
-theorem LB {a b : Int} (h : a < b → False) : b ≤ a := Int.not_lt.mp h
-theorem XF {p : Prop} (h : False) : p := False.elim h
+theorem LB {a b:Int} (h:a < b->False):b<=a:=Int.not_lt.mp h
+theorem XF {p:Prop} (h:False):p:=False.elim h
 def xv0:FQ.E:=.v 0
 def xv1:FQ.E:=.v 1
 def xv2:FQ.E:=.v 2

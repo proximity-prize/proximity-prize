@@ -6,6 +6,7 @@ import ProximityPrize.SubmissionBinaryLower.Rates85EdgePrice70
 import ProximityPrize.SubmissionBinaryLower.Rates85PayCore85
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 open ProximityPrize.SubmissionBinaryLower.uvB
 namespace ProximityPrize.SubmissionBinaryLower.uAoZ
 noncomputable section
@@ -286,8 +287,6 @@ open ProximityPrize.SubmissionBinaryLower.ucx renaming f15 → w15
 open ProximityPrize.SubmissionBinaryLower.ucx renaming f16 → w16
 open ProximityPrize.SubmissionBinaryLower.ucx renaming f17 → w17
 open ProximityPrize.SubmissionBinaryLower.ucx renaming f18 → w18
-
-
 section
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
 set_option autoImplicit false
@@ -384,7 +383,7 @@ theorem uBRk:MixRules62 .skip 32 ⟨3297687331909360588969451136,329768733190936
   have n:=h.q.he.1
   have s:=h.q.hc
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v≤r:=h.twoV73 hv
+  have rv:2*v<=r:=h.twoV73 hv
   obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
   refine LB fun J=>?_
   obtain g0x0|g0x0:=h.step hg
@@ -416,7 +415,7 @@ theorem uBRk:MixRules62 .skip 32 ⟨3297687331909360588969451136,329768733190936
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   have hg:=high.hi
   have ie:=high.src
-  have hw:r+1≤w:=high.hw
+  have hw:r+1<=w:=high.hw
   obtain ⟨lm,la,lb⟩:=h.peak high
   obtain ⟨rest,hb2,hb3,one,se⟩:=cost
   rcases h.bucket hg with g0x0|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩

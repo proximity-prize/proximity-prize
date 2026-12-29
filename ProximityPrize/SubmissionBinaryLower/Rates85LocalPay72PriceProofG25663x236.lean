@@ -3,6 +3,7 @@ import ProximityPrize.SubmissionBinaryLower.Extra53
 import ProximityPrize.SubmissionBinaryLower.AffineZero68
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 open ProximityPrize.SubmissionBinaryLower.FQ.E renaming mul → Q9
 open ProximityPrize.SubmissionBinaryLower.FQ.E renaming add → K9
 open ProximityPrize.SubmissionBinaryLower.FQ.E renaming sub → W9

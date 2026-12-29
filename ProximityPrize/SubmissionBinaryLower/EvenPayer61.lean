@@ -1,8 +1,8 @@
-import ProximityPrize.SubmissionBinaryLower.EvenPayer47
+import ProximityPrize.SubmissionBinaryLower.OuterLoad72
 set_option Elab.async false
 set_option linter.all false
-set_option autoImplicit false
-namespace ProximityPrize.SubmissionBinaryLower.uAYZ
+noncomputable section
+namespace ProximityPrize.SubmissionBinaryLower
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open ubl (wY Ndom)
 open ubi ubw ucq ucZ
@@ -20,109 +20,187 @@ open ucu (exceptionalCount nativeExceptional)
 open ucV (evalXAt lineOrd)
 open ucT.Weighted (ubm)
 open scoped Classical BigOperators
-set_option maxHeartbeats 1950000
+set_option maxHeartbeats 4800000
 set_option maxRecDepth 34000
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-section
-private theorem uDcX:affineMoments 1048575 2936 18537 2937 = ![4314453,8444822672,0,8855025710881064,19500980371787823194,0,0,0]:=
- uel _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
-private theorem uDb2:affineMoments 1048575 2936 18537 18537 = ![50123853,500277449672,0,524578355330657264,6530706066487320311594,0,0,0]:=by
- apply udB 1048575 2936 18537 2937 7800 0 2936 0 2937 0 0 (by decide) _ _ uDcX
- ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
- ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
- ·decide +kernel
-private theorem uDb3:affineMoments 1048575 2936 18537 18538 = ![50126789,500331874304,0,524635423634848084,6531763941642105541934,0,0,0]:=by
- rw[show (18538:ℕ)=18537+1 by decide,momentsNext,uDb2]
- decide +kernel
-theorem ufc:affineMoments 1048575 2936 18537 21474 = ![54436837,584447488924,4220254844,612836945798813476,8255283855180739207844,88528297185207194406,84427252678808,6196388635580]:=by
- apply udB 1048575 2936 18537 18538 1468 1 2936 2 2934 2 (-2) (by decide) _ _ uDb3
- ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
- ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
- ·decide +kernel
-private theorem uBfJ:affineMoments 1048575 2935 18533 2936 = ![4311516,8436199640,0,8845983819413180,19474433378438115770,0,0,0]:=
- uel _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
-private theorem uBei:affineMoments 1048575 2935 18533 18534 = ![50099445,499946727390,0,524231568272528655,6525316317547949592000,0,0,0]:=by
- apply udB 1048575 2935 18533 2936 7799 0 2935 0 2936 0 0 (by decide) _ _ uBfJ
- ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
- ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
- ·decide +kernel
-private theorem uBet:affineMoments 1048575 2935 18533 21468 = ![54406557,583986378882,4215944796,612353437408170075,8246896910234478874170,88417991995686845310,84322057340208,6187952435940]:=by
- apply udB 1048575 2935 18533 18534 1467 1 2934 2 2934 2 (-2) (by decide) _ _ uBei
- ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
- ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
- ·decide +kernel
-theorem ufa:affineMoments 1048575 2935 18533 21469 = ![54406557,583986378882,4215944796,612353437408170075,8246896910234478874170,88417991995686845310,84322057340208,6187952435940]:=by
- rw[show (21469:ℕ)=21468+1 by decide,momentsNext,uBet]
- decide +kernel
-def priceWitness (q:ℕ):CapWitness:=
- ⟨true,915,10675671167,194,144,428101,9395638878,(if q=1 then 20069212893 else 35441716645),0,0⟩
-theorem priced (q:ℕ) (hq:q=1∨q=2):
-  uhe.allowance 6264 30281 32360694901 239261806 q (631698465*q)
-   (5936200000000000000*q) (priceWitness q)=true:=by
- rcases hq with rfl | rfl<;>decide +kernel
-theorem uA6P:rankKerD 6264 2936=92450652136∧localMoment 6264 2936=484285931504874:=
- ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem uA6O:rankKerD 6264 2935=92425490700∧localMoment 6264 2935=484117842708210:=
- ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem uA6N:rankKerD 6263 2935=92393023336∧localMoment 6263 2935=483887510662358:=
- ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem uA6Q:rankKerD 6265 2936=92483134965∧localMoment 6265 2936=484516415593470:=
- ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem uA7j:rankKerD 7630 2936=142297565085∧localMoment 7630 2936=872712499391720:=
- ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem uA7i:rankKerD 7628 2935=142176465226∧localMoment 7628 2935=871728720953438:=
- ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem uA7t:rankKerD 7847 2936=151224865012∧localMoment 7847 2936=949037547577638:=
- ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel)
-theorem uA7s:rankKerD 7844 2935=151056746110∧localMoment 7844 2935=947627063239430:=
- ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel)
-end
-section
-private def _cfg : UgZCore.Cfg :=
-  ⟨6264, 2936, 1366, 1583, 1, 18537, 30281, 32360694901, 239261806, 631575153, 631698465, 5936200000000000000, false, 0, 3,
-   ⟨true,915,10675671167,194,144,428101,9395638878,20069212893,0,0⟩, ⟨true,915,10675671167,194,144,428101,9395638878,35441716645,0,0⟩,
-   54436837, 584447488924, 4220254844, 612836945798813476, 8255283855180739207844, 88528297185207194406, 84427252678808, 6196388635580,
-   54406557, 583986378882, 4215944796, 612353437408170075, 8246896910234478874170, 88417991995686845310, 84322057340208, 6187952435940,
-   92450652136, 484285931504874, 92425490700, 484117842708210, 92393023336, 483887510662358, 92483134965, 484516415593470, 92393023336, 483887510662358, 142297565085, 872712499391720, 142176465226, 871728720953438, 151224865012, 949037547577638, 151056746110, 947627063239430⟩
-abbrev affineWeight := _cfg.affineWeight
-abbrev rawMargin := _cfg.rawMargin
-abbrev udx := _cfg.udx
-private theorem _cert : UgZCore.Cert _cfg :=
-  ⟨ufc, ufa, priced 1 (.inl rfl), priced 2 (.inr rfl), (.inl rfl), by decide +kernel, uA6P, uA6O, uA6N, uA6Q, uA6N, uA7j, uA7i, uA7t, uA7s⟩
-private theorem _aw : _cfg.checkAW 22516050975 2936 22510808100 2935 24231020223 (-2732) 434 (-2730) = true := by decide +kernel
-private theorem _rm10 : _cfg.checkRM 1 5 0 (-10043428596231080026880) 34361245357473111 82014592368721144 41003892520938376 (-38013988110707138) 4485470625390 (-2722035113732772) = true := by decide +kernel
-private theorem _rm11 : _cfg.checkRM 1 42 0 (-10044099566607950081936) 34361243344430502 82015023623935576 41004326178737744 (-38011522275492952) 4918487393764 (-2722191103690224) = true := by decide +kernel
-private theorem _rm12 : _cfg.checkRM 1 42 37 (-10044700273961306602804) 34361087354473050 82015459300827608 41004761855629776 (-38011591486243736) 5353845342244 (-2721878964303544) = true := by decide +kernel
-private theorem _rm20 : _cfg.checkRM 2 10 0 (-20086857176562838906348) 68722490660539665 164029184607584574 82007784976953766 (-76027976161223538) 8970941244640 (-5444070223155496) = true := by decide +kernel
-private theorem _rm21 : _cfg.checkRM 2 84 0 (-20088199117316579016460) 68722486634454447 164030047118013438 82008652292552502 (-76023044490795166) 9836974781388 (-5444382203070400) = true := by decide +kernel
-private theorem _rm22 : _cfg.checkRM 2 84 74 (-20089400532023292058196) 68722174654539543 164030918471797502 82009523646336566 (-76023182912296734) 10707690678348 (-5443757924297040) = true := by decide +kernel
-theorem cross_pass (q:ℕ) (hq:q=1∨q=2) (t n₀ n₁ n₃ E tau:ℤ)
-  (hn0:0≤n₀) (hn1:0≤n₁) (hv:0≤n₃) (he:0≤E) (hz:0≤tau)
-  (plane:t+2*(n₀+n₁)≤527181) (ec:E+3*n₃≤282503)
-  (tight42:1000*t+1317*(n₀+n₁)≤321267000+1145*n₃) (upper:t≤424556) (ht:tau≤t)
-  (row:293160*1000000≤1000000*t+2378381*n₀+1189100*n₁-1098466*n₃-78933*tau):
-  udx q t n₀ n₁ n₃ E tau:=by
- refine ⟨?_,?_,?_,?_,?_⟩
- · apply UgZCore.aw1_of_check _aw; linarith only[hn0,hn1,hv,he,hz,ec,tight42,upper,ht,plane]
- · apply UgZCore.aw2_of_check _aw; linarith only[hn0,hn1,hv,he,hz,ec,tight42,upper,ht,plane]
- · rcases hq with rfl | rfl
-   · rw [UgZCore.rawMargin_of_check _rm10]; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42,plane]
-   · rw [UgZCore.rawMargin_of_check _rm20]; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42,plane]
- · rcases hq with rfl | rfl
-   · rw [UgZCore.rawMargin_of_check _rm11]; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42,plane]
-   · rw [UgZCore.rawMargin_of_check _rm21]; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42,plane]
- · rcases hq with rfl | rfl
-   · rw [UgZCore.rawMargin_of_check _rm12]; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42,plane]
-   · rw [UgZCore.rawMargin_of_check _rm22]; linarith only[row,hn0,hn1,hv,he,hz,ec,ht,upper,tight42,plane]
-theorem ugZ {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
-  (f:Model u₀ u₁ q) (window:ResidualWindow f)
-  (kcap: ∀ i,f.k i≤3) (hi:f.WF≤5667430) (n3:(three f).card≤94168)
-  (d:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) d)
-  (S:Finset K) (P:K→K[X]) (Az:K→Finset I)
-  (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<81301)
-  (pass:udx q ((f.WF:ℤ)-5242874) (count f.k 0) (count f.k 1) (count f.k 3) (exceptionalCount f) d.natDegree):
-  FamilyPayment u₀ u₁ q S P Az (5936200000000000000*q+2097152*(42*q)):= UgZCore.ugZ _cert rfl rfl hq f window kcap hi n3 d red S P Az native gap pass
-end
-end ProximityPrize.SubmissionBinaryLower.uAYZ
+local notation "K" =>BinaryIRSProfile.Field
+local notation "I" =>BinaryIRSProfile.Index
+open Residual6477
+namespace Guard77
+namespace p120
+def plan:Plan:=⟨6354,3041,1441,1557,2,18876,600976006,33115869703,251418147,5936200000000000000,303482686892,12172,133414256⟩
+theorem valid:plan.Valid:=by
+ constructor
+ all_goals first | decide +kernel | (intro v e h;dsimp only [plan];omega)
+private def values:Data:=
+ ⟨![57414396,629161308087,4689345921,659722731343087386,9063559642001961922254,100293480790398283674,95647418148477,7131324543681],
+  ![57383357,628677716572,4684722080,659215649446124980,9054575659561605345560,100172483030893351480,95532025569440,7121950475680],
+  (98112254991,523751836027584,98086575515,523576112932570),
+  (98112254991,523751836027584,98052559161,523330636814328),
+  (98180325282,524243181658456,98086575515,523576112932570),
+  (153463751015,963981021141555,153336511401,962921747642808),
+  (158468858637,1007498151551871,158295266666,1006022078064988)⟩
+private theorem readData:inputs plan=values:=
+ readAll 6354 3041 1441 1557 2 18876 values (by decide +kernel)
+def ticket:Quote:=
+ ⟨plan,fun q => ⟨true,960,11096415527,191,138,428027,9873750218,(if q=1 then 20968068593 else 37000373816),0,0⟩,82300,
+  ⟨100000000000000,237096993033241,118537998106686,-109991222803677,-8058191870527,21947857627,0,-29230585499020492758⟩⟩
+theorem ticket_ok:Checked ticket:=by
+ refine ⟨valid,rfl,rfl,?_,?_,?_⟩
+ ·rintro q (rfl|rfl) <;> decide +kernel
+ ·exact fun _ d hs => enough (p:=plan) (a:=3041) (b:=2568518130) (c:=3040074742) d hs (by decide +kernel)
+ ·intro q hq
+  change Corners plan (inputs plan) ticket.row q
+  rw [readData]
+  rcases hq with rfl|rfl <;> decide +kernel
+end p120
+namespace p150
+def plan:Plan:=⟨6295,2894,1372,1585,2,18699,631305863,32267657071,239320047,5936200000000000000,276598670474,11584,125092727⟩
+theorem valid:plan.Valid:=by
+ constructor
+ all_goals first | decide +kernel | (intro v e h;dsimp only [plan];omega)
+private def values:Data:=
+ ⟨![54127150,584370240850,4041748824,612755946990832150,8309020440687949172850,85381344869216517404,81426081721696,5849420461720],
+  ![54096876,583908152988,4037561206,612271413281782848,8300576937286012387800,85273830477004556387,81323547897860,5841341151690],
+  (92388135580,484306474069060,92362533819,484136118971766),
+  (92388135580,484306474069060,92330290825,483906829621085),
+  (92452658327,484765429921238,92362533819,484136118971766),
+  (142091358002,872631175101048,141970209844,871646474443556),
+  (150784872275,947147036871605,150617159738,945739152952792)⟩
+private theorem readData:inputs plan=values:=
+ readAll 6295 2894 1372 1585 2 18699 values (by decide +kernel)
+def ticket:Quote:=
+ ⟨plan,fun q => ⟨true,914,11102818789,186,143,428022,9399652007,(if q=1 then 20500373644 else 36302031406),0,0⟩,82300,
+  ⟨100000000000000,238389459570483,119184121061879,-109605046617056,-7741290047796,23900491974,0,-29366232916120769050⟩⟩
+theorem ticket_ok:Checked ticket:=by
+ refine ⟨valid,rfl,rfl,?_,?_,?_⟩
+ ·rintro q (rfl|rfl) <;> decide +kernel
+ ·exact fun _ d hs => enough (p:=plan) (a:=2894) (b:=2445394524) (c:=2893074742) d hs (by decide +kernel)
+ ·intro q hq
+  change Corners plan (inputs plan) ticket.row q
+  rw [readData]
+  rcases hq with rfl|rfl <;> decide +kernel
+end p150
+namespace p164
+def plan:Plan:=⟨6580,3084,1485,1648,2,19537,592644272,33999409831,254957047,5936200000000000000,329740107840,12344,139644593⟩
+theorem valid:plan.Valid:=by
+ constructor
+ all_goals first | decide +kernel | (intro v e h;dsimp only [plan];omega)
+private def values:Data:=
+ ⟨![60264961,681611772708,4891060034,714720971653785036,10143993360712823965798,108107941821607339549,103099876626868,7543236742610],
+  ![60233089,681100709698,4886304506,714185083837329487,10134202197095217675768,107979773116165677637,102977645293768,7533459378070],
+  (107155203480,589627462588295,107127439234,589432631497011),
+  (107155203480,589627462588295,107091614360,589165658423085),
+  (107226891887,590161825466053,107127439234,589432631497011),
+  (167176701225,1082519862461465,167041807838,1081363166505645),
+  (174593490224,1149256455362647,174408457409,1147628114049201)⟩
+private theorem readData:inputs plan=values:=
+ readAll 6580 3084 1485 1648 2 19537 values (by decide +kernel)
+def ticket:Quote:=
+ ⟨plan,fun q => ⟨true,974,11045454739,197,137,428028,10012443155,(if q=1 then 21055800742 else 37106493331),0,0⟩,82300,
+  ⟨100000000000000,237889538749570,118934633178824,-109906819135516,-7895592266477,22028129526,0,-29298144332836917964⟩⟩
+theorem ticket_ok:Checked ticket:=by
+ refine ⟨valid,rfl,rfl,?_,?_,?_⟩
+ ·rintro q (rfl|rfl) <;> decide +kernel
+ ·exact fun _ d hs => enough (p:=plan) (a:=3084) (b:=2648606372) (c:=3083074742) d hs (by decide +kernel)
+ ·intro q hq
+  change Corners plan (inputs plan) ticket.row q
+  rw [readData]
+  rcases hq with rfl|rfl <;> decide +kernel
+end p164
+namespace p208
+def plan:Plan:=⟨6536,2995,1455,1670,1,19398,611556254,33462376803,247060423,5936200000000000000,313601192545,5992,67092424⟩
+theorem valid:plan.Valid:=by
+ constructor
+ all_goals first | decide +kernel | (intro v e h;dsimp only [plan];omega)
+private def values:Data:=
+ ⟨![58109705,650610787780,4479780984,682214119791654515,9594647814613391438680,98155402426576527585,93608385178672,6709593651040],
+  ![58078328,650114287223,4475295971,681693501796116618,9585240316290694860063,98036015315417044036,93494528635659,6700638574085],
+  (103138937376,560968625178285,103111303349,560777990341420),
+  (103138937376,560968625178285,103076642760,560522179138265),
+  (103173614033,561224600124307,103076642760,560522179138265),
+  (159930663246,1022403217500855,159799505525,1021293852205995),
+  (169398102031,1106887790973515,169216880154,1105305466344877)⟩
+private theorem readData:inputs plan=values:=
+ readAll 6536 2995 1455 1670 1 19398 values (by decide +kernel)
+def ticket:Quote:=
+ ⟨plan,fun q => ⟨true,944,10707890340,200,141,428024,9703011435,(if q=1 then 20408804623 else 35967215928),0,0⟩,82300,
+  ⟨100000000000000,238697220490091,119338394850457,-109759576018506,-7722702657801,11650951895,0,-29372809384100376005⟩⟩
+theorem ticket_ok:Checked ticket:=by
+ refine ⟨valid,rfl,rfl,?_,?_,?_⟩
+ ·rintro q (rfl|rfl) <;> decide +kernel
+ ·exact fun _ d hs => enough (p:=plan) (a:=2995) (b:=2597703434) (c:=2994074742) d hs (by decide +kernel)
+ ·intro q hq
+  change Corners plan (inputs plan) ticket.row q
+  rw [readData]
+  rcases hq with rfl|rfl <;> decide +kernel
+end p208
+end Guard77
+namespace uAYZ
+open Guard77
+def Win (x:Point):Prop:=
+ 0 < p120.ticket.row.eval x\/
+ 0 < p150.ticket.row.eval x\/
+ 0 < p164.ticket.row.eval x\/
+ 0 < p208.ticket.row.eval x
+def udx (q:ℕ) (t n₀ n₁ n₃ E tau:ℤ):Prop:=
+ Domain ⟨t,n₀,n₁,n₃,tau,E,0⟩/\Win ⟨t,n₀,n₁,n₃,tau,E,0⟩
+private def invoice:Row:=⟨-1000000,-2378381,-1189100,1098466,78933,0,0,293005855408⟩
+private theorem select77 (x:Point) (d:Domain x)
+ (h:invoice.eval x<=0):Win x:=by
+ by_contra bad
+ simp only [Win,not_or,not_and,not_lt] at bad
+ obtain ⟨hp120,hp150,hp164,hp208⟩:=bad
+ exact Row.reject d.nn
+  (Row.combine 128635992660224583069819497780707 hp208
+  (Row.combine 66286384026722473125824895768955 hp164
+  (Row.combine 110057684228252965793497271474687 hp150
+  (Row.combine 233625075627304271811136915888678 hp120
+  (Row.times 53860513654250429380027858091302700000000 h))))) (by decide +kernel)
+theorem cross_pass (q:ℕ) (hq:q=1\/q=2) (t n₀ n₁ n₃ E tau:ℤ)
+ (hn0:0<=n₀) (hn1:0<=n₁) (hv:0<=n₃) (he:0<=E) (hz:0<=tau)
+ (plane:t+2*(n₀+n₁)<=529398) (ec:E+3*n₃<=285962)
+ (tight42:1000*t+1317*(n₀+n₁)<=322017000+1145*n₃) (upper:t<=426756) (ht:tau<=t)
+ (row:293005855408<=1000000*t+2378381*n₀+1189100*n₁-1098466*n₃-78933*tau):
+ udx q t n₀ n₁ n₃ E tau:=by
+ have d:Domain ⟨t,n₀,n₁,n₃,tau,E,0⟩:=⟨⟨hz.trans ht,hn0,hn1,hv,hz,he,le_rfl⟩,plane,ec,tight42,upper,ht⟩
+ refine ⟨d,select77 _ d ?_⟩
+ ·dsimp only [invoice,Row.eval]
+  omega
+end uAYZ
+namespace uAYZ
+open Guard77
+private theorem dispatch77 (b:Family) (d:Domain b.pt) (w:Win b.pt):b.Paid:=by
+ rcases b.base d with paid|hs
+ ·exact paid
+ rcases w with h|h|h|h
+ ·exact b.redeem p120.ticket_ok rfl d hs h
+ ·exact b.redeem p150.ticket_ok rfl d hs h
+ ·exact b.redeem p164.ticket_ok rfl d hs h
+ ·exact b.redeem p208.ticket_ok rfl d hs h
+theorem ugZ {u₀ u₁:I->K} {q:ℕ} (hq:q=1\/q=2)
+ (f:Model u₀ u₁ q) (window:ResidualWindow f)
+ (kcap: ∀ i,f.k i<=3) (hi:f.WF<=5669630) (n3:(three f).card<=95320)
+ (d:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) d)
+ (S:Finset K) (P:K->K[X]) (Az:K->Finset I)
+ (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
+ (gap: ∀ z∈S,G_val f.WF f.k (Az z)<82301)
+ (pass:udx q ((f.WF:ℤ)-5242874) (count f.k 0) (count f.k 1) (count f.k 3) (exceptionalCount f) d.natDegree):
+ FamilyPayment u₀ u₁ q S P Az (5936200000000000000*q+2097152*(42*q)):=by
+ exact dispatch77 ⟨u₀,u₁,q,hq,f,window,kcap,hi,n3,d,red,S,P,Az,native,gap⟩ pass.1 pass.2
+theorem pay77 {u₀ u₁:I->K} {q:ℕ} (hq:q=1\/q=2)
+ (f:Model u₀ u₁ q) (window:ResidualWindow f)
+ (kcap: ∀ i,f.k i<=3) (hi:f.WF<=5669630) (n3:(three f).card<=95320)
+ (d:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) d)
+ (S:Finset K) (P:K->K[X]) (Az:K->Finset I)
+ (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
+ (gap: ∀ z∈S,G_val f.WF f.k (Az z)<82301)
+ (plane:((f.WF:ℤ)-5242874)+2*((count f.k 0:ℤ)+(count f.k 1:ℤ))<=529398) (ec:(exceptionalCount f:ℤ)+3*(count f.k 3:ℤ)<=285962)
+ (tight42:1000*((f.WF:ℤ)-5242874)+1317*((count f.k 0:ℤ)+(count f.k 1:ℤ))<=322017000+1145*(count f.k 3:ℤ)) (upper:((f.WF:ℤ)-5242874)<=426756) (ht:(d.natDegree:ℤ)<=((f.WF:ℤ)-5242874))
+ (row:293005855408<=1000000*((f.WF:ℤ)-5242874)+2378381*(count f.k 0:ℤ)+1189100*(count f.k 1:ℤ)-1098466*(count f.k 3:ℤ)-78933*(d.natDegree:ℤ)):
+  FamilyPayment u₀ u₁ q S P Az (5936200000000000000*q+2097152*(42*q)):=by
+ exact ugZ hq f window kcap hi n3 d red S P Az native gap
+  (cross_pass q hq _ _ _ _ _ _ (Int.natCast_nonneg _) (Int.natCast_nonneg _)
+   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
+   plane ec tight42 upper ht row)
+end uAYZ
+end ProximityPrize.SubmissionBinaryLower

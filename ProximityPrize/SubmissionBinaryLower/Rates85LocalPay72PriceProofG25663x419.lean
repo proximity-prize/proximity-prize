@@ -1,7 +1,7 @@
-import ProximityPrize.SubmissionBinaryLower.Band85
+import Mathlib.Tactic.Linarith
+import ProximityPrize.SubmissionBinaryLower.BranchP64Cert0x66
 import ProximityPrize.SubmissionBinaryLower.FarkasCore
 import ProximityPrize.SubmissionBinaryLower.Extra53
-import ProximityPrize.SubmissionBinaryLower.Rates85AlignCore85
 import ProximityPrize.SubmissionBinaryLower.AffineZero68
 import ProximityPrize.SubmissionBinaryLower.Rates85EdgePrice70
 import ProximityPrize.SubmissionBinaryLower.Rates85LocalPay72PriceProofG25663x236
@@ -9,13 +9,11 @@ import ProximityPrize.SubmissionBinaryLower.Rates85OuterBand72
 import ProximityPrize.SubmissionBinaryLower.Rates85PayCore85
 set_option Elab.async false
 set_option linter.all false
-private theorem LB {a b : Int} (h : a < b → False) : b ≤ a := Int.not_lt.mp h
+noncomputable section
+private theorem LB {a b:Int} (h:a < b->False):b<=a:=Int.not_lt.mp h
 open ProximityPrize.SubmissionBinaryLower.FQ renaming f1 → l0
 open ProximityPrize.SubmissionBinaryLower.FQ renaming f3 → f0
 open ProximityPrize.SubmissionBinaryLower.LPR
-
-
-
 section ProofsLocalPay72PriceProofG25663x236
 namespace ProximityPrize.SubmissionBinaryLower
 section
@@ -27,7 +25,320 @@ namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
 set_option autoImplicit false
 set_option maxHeartbeats 70000000
 set_option maxRecDepth 7200
-theorem uCg9:MixRules62 .psi 256 ⟨30000003000,30000003000,-29999997000,5415308308,19436078311,-24851370619,-4303867928,0,566291066,5000,581792947,2285275428,-10465281951,100,1055723594,0,23712042⟩ 1004830867:=
- ZWMix.mixRules62_ofZW .psi 176 64 128 192 256 256 true _ 1004830867 [0x60002da016ce2844c148402c1c843025b3094146410c2191d580631004b51501081012142d213017804f900154004960061a801180009680573880d00a851,0x5500534aa61280251835728021300211025d005831197230c096d425451b043086c7d6019c4013d45c0420404858c485405e003e4005d0013580196a005,0x246d0b64517390046040208c1879c845009868094009b0009c800cd400cc0027b4019bc024a00229c5089578080503410002105a080010b02532590800b20,0x63009a14e30908544a094f484231c5899400180442d50204e3051b0c7844040630815a1815214a8b4139a68f4c4251c68b900809829295800805034180021,0x3f000aaf00a28009a71c325660ea1e9e60a4a02006265272d684c435820f0431804d0a7184842a2504a7a42118e2c4cac0040220c4cb501310d6149c41e08,0x5899400180442c088242940990cc1818594664001e2011e1005632602c0046a4202e001ed2aa2201021003a31802c002aa3402e300261e02d00832003f500,0x6265600201106261ac293963426220f0431804d0a7184842a2504a7a42118e2c4cac0040220c4ca4e5ad09886b041e0863009a14e30908544a094f484231c,0xa1160261e721120261a02c002b2003750037000a2d006af00968008e716260190d0800084931329396b43581311078218c0268538c24215128253d2108c71,0x443431c64628528099063cb522100439805212a8a4131e9484838c1528005008853c140961820c12b08022000a30012e3c9b38cbe2010233402e34024000,0x5c6404c4005a010e40086a00860015de014d0013ce3c6cad01d44144c189c0400c5035a5282c704c84200873009a18e329095452098f4a4241c60a958808,0x1d800537804f4004b38d1750f4f3052500d0581104852c1321983030b2ccc8003c40244200ac64c058008d48805c003da594c4020c20074630058005546c,0x4d0c719484aa2904c7a52120e3054ac40402208042880930df9648c10293291008508021180775801b6020128d019aa535190130f0168d0171f019001da8,0xf009e8009671a2e4040260a4a01a0d0800082131429416b835a132108021cc0268638ca4255148263d290907182a5620201106285282d706b426421004398,0xa0f4e4261c70c9420380442c08a1c2072250a0220203394cea7e0230012e3c9a20106a7602334021002e41a02e300261e02c002f2003f5003f000aad0072,0x24838042006580404a407d46c04c4405a2405c840640086a00860015de014d0013ce3c6cc20ad4414402e0c58a545b009a06bc4240893009a08e3690b5462,0xf84021420478680c0c29223100810801919c016010128e193100168801720019001fa801f80055780514004d38e193072900b85ba0a1860442008f3028a52,0xa2d806bc2682120449804d0471b485aa310507a72130e3864a101c0220c58b561af29504d04240893009a08e3690b54620a0f4e4261c70c94203804429c16,0xca4c58c098083810a6013421c5d20ea884121e8c84438a112af0100883120d59498b181301070214c0268438ba41d5108243d190887142255e02011062c52,0x1490b5412e0d4883010470b3009a7d208785411108150c3880d2af2b00882af2919c5861e1a808516904160823181a05208a854109e8083e388064418906a,0x5620e0110e026924f527015ba0119901100332000508b0130e370890130c01688016004d90017a80178004d780494004538a112af0300a06820004108c988,0x4418a86b0a5258f38c0440422088300a42951682734d1e9884a38d17280099b63f009031429416b82641ad108021cc0268238ca4255148263d290907182a,0x4c40064008ea008e00165e015500144e40742080480804c1ca480114ac41c0301a08e3231409914a031e5ae108021cc029095452098f4a4241c60a941828,0xb010801520b013100190023a80238005978055400513901d080032024920101306272b10700c01bb39396e42026a930694741da013d8005546c0422c0482c,0x35422080f3e41e1c304956938044157948ce2c30f0d40428b4820b04118c0d02904542a084f4041f1c4032206ece4e5b90809aa4c1a51d076804f6001551,0xe42080560195c901560185c8004c00cc800b4400564005c63c06a00560012da00bde01150010580164e1c2c0280c38a445a8096069c4140823849804d3a9,0xf580154e141c0281404108584390820158065724055806172001300332002d100159001718f01780118004b6802f400436005ba800b3870b00a0501042161,0x5010421610d42080560185c881560175c7804c00bc800a44004e4004ea004c630060011da00ade0105000] [0x5141aa210a094d307a43052f9000284280a52abb8011940949828c80582d194a0e281a505898ac40230e1c38409208a8520e2080d267853d2ad2700882939,0x6534a35300903182d694c835e1161008230542004e4005ea005dc6404e3c05000fe00115e01058015da1545289440240e18a4e5a808088101067051862425,0x8241045a32941c50c029045428e2c8388203cf9a1544ab49c0220c64b5c5330d8045c40208c150801390019a801971a013900140041780456005b8000968,0x2080411688a4e713300a40d50838a20da07cf3c6844f2ac25008830e0d284304120822d194a0e286014822a1471641c4101e7cd0aa255a4e011061c1a5086,0x1868690216] [0x42500e7ab21518dd51468c694ae6920f01a020f00a03181c294b05705ad081084010271f483aa2035e7a921418d502468a654ac6520d01a020b00a0392901,0x3da120f4ab63009831a1c294b85745af081084810272148486c500e7ab21518dd51468c694ae6920f01a020f00a031a1c294b85745af08108481027210d8a,0xc8950290a0d910a4f58638346b5d8486a57349078098016d08809c002942338064208d8046ca165ae108820c6327231c22005210a893d510a4c6c68b67280,0x42956c740416012072a102b638e86b4b56120107020862c384540a81d20a4244091a6cf4e60865b04034a95f00a081529796c020621318da8187122bb0411,0x7804818c8e10b5c102285884410271d0d8242100c69e3d510a4c6ca8b114ad67a020f00903171c216b0204509107820520ca8738d86b8d387a821398d1012,0x5009801fc800dd400dc00099c300bc02ba0029b0035b4032a8409805400088c647085ae081142c4220814841c7436080634f1ea885263654588a56b3d010,0x23d610acc7050d0e400d8046c40652d2c88204632908544a01870870234f1ea885260b6b4ad6700880918109416ece600851079b88026ac038b9600840299,0x94042d800ed001184008b9280c800cd400c8d900a0028bc02ab0035b4532a56329068094034d8880807c2098da42951680838f8e1836468110296c010811,0x5620e0410c58708a815039c8120a4244091a6cf4e60865b04034a95f00988012e1041865a39b28b40ac04088180980299c016d1198980269c013a870090d8,0xa8b2ca3690100d02009440b84a0d80501900e18202204048242151250c0db9c48d4a7b121818f50345926920201a0401286130921700a039291ad08c1420b,0x30644386080881012490a28706e50107143539ecc86463f5459651b48080681004a205c2506c0280c8870c1011020248a1c1b94852020e286a73d990c8c7e,0x9801ed0c80940099c2828488a80642088e0804146721006e600aa71a030002b2003f5003ea220237602e2a02d009ef00ca800c2c00f2b22cf4320250c2601,0x18e8e11504a0148286d08568193879a88f5c60f7328511b0301009881c081081c1243225028a3c712a81485143837243038a1a9cf6663f2ca36d848690200,0xc2c00f35221f4041e012065038e2de843040209e2f0802d9001ba801b50f011b901713016804b780614005d6007580f2da020b00903950908616c842a08d,0xc64007d448046f00600055c5405a013de019500185801e6a443e8083c0240ca871c5bf08608041406610062a260237a03200370002ae2a02d009ef00ca80,0x8411c208708041426a10066600a32003f5003f0002ea200270e02e2802d009af00c6800bec00eeb20ca01102181b4000800019950e38b7e10c1008280cc20,0x2eb2f2b10401584013005d38029a282d58081300553802120d010802fb0015a001f90019a801950e011b8014005d71101680477805d60f73281110911500e,0xa1010b2d8885011831c1c1aa0540c9040d990a903070e3509eb4c1ce36060201210021061990e644] [0x4e63440588a49b18860da8d2798092805418b080421c08729516c0956c6218027000a516ca00a040211004414b0b644ad6710e013002b3800528c67005041,0x28009ac14ca954c2013002126341010d8079000484480a802aad780a55309c003945b280287201b591c70708283101044060c52b04406b8b0290a5459ea08,0xe106a13d69044b1106421010db8490001848089c00d94a83801c73018dc043ca1a5b610082306424a1002a63e03200435004271403000b2e0c02d0076f00a,0x63a72129196c82022040428e0d220a910da20bcd0e7ae2169845cc80804e0054a4824228052b59c02a0c74a045b10c9840071628410b0234c7a90f54820b8,0x818ad840208725914a8b024e71a0e00a0005ab2036b438f0c6436038729696b8202203042243151a7aa21498d901a264020251e7610a0251a02922be0150,0x835e82a3811a74f5290b21418d551a1880318040040c41052c2d912b8d07000a5428006c24c6020620104494b0b644ad673800b28e6b0048005922462c1ad,0x8086e0748002424005401956dc052c9c4a001ce4c4c0140c802021b6192000908e01500615b5014b06d280033910f9a3010058319040040c4125842990e1,0x12de01864008d0016d801cea407c02206e021c50d2db0804118321230801531f017210138a018005b6803f78055900174004f60067a8a134aa61009801322,0x601bca78048680546805c94042006d801eda00364006ea006de014d0013e02c440301a000410325264c50b2dd06702243931008a30f42009e001a5c3405a0,0x804c18e04087162bc0c09608c48149c00e00154890016804c683621032c094cd6ce003ca51bc00e2a00cc982023940de96ec5462202909cac3ce48046e805,0xeb0180944968d90094294805c00c796238119619880108e000ac780a8780900019489f9401e9801184012b000eb4500b9200c8011d4011a002abc02cc078c,0xf5004e800b2b0012f00b700036a043e011065e5812a4429cd809000c8800f8401ab000c8df80aa080b4800b9500c8017d4017a0030bc032c0a92880038400,0x8a446c4013ca005ce6004200cd800ae400d6a00d46f005c3005a0145e019d0018e05494e34cc0280c9c37a10f1ca08045207e10052d1a02e4e02c001f2004,0x8521ea902151eb5020365261e01106380821c50a04b061992820690a0a8020003550a002d18c06bc20038715c1654a062131120540180997143cb86201094,0x910808a5c42808a3419c7cc0c90d54710a0f5680e17295012110300985002d984645061b50a140d81600a04081831d0d9841010420d1c51414b626013431c,0xaaf00a28169a0190d000208192931c1c506cc2022842cc8858a2608c3429c84c1090f54810a8f5a8101b280055802d50f592110300a831a29716d07101,0x5003a8009f000aaf18a27084201402023271ca86f8b782a41109488e5822600967240237402b00de53c0243402a3402e4a0210036c00f6d001b2003750037,0x9c700b40248400eb0005c800fd400fa0028c002bbc6a9948049c212806c19214e0b7c1bb100840851e32200765002a71c021003ec002ed0e02e42032003b,0x808a5c42808a3419c7cc0c90d54710a105878e552950121103009832c100961c3861152a289ac0058e00088011a9100b8005b47aa8dd808800ca8e80b938,0x13a80138004d780494074500e82931c1c506cc2022842cc8858a2608c3429c84c1090f54810a905c79059280055802d50f592110300a831a29716d0710191,0x5178a4d3841d00a0327080941cb823970df0a9044272c19505015be01393011b90129e0121a0b5b90138e011b40129901216017210108017600736800d900,0x758002e4006ea006d001360014de2d3ca3824e10840360c88a6c5bc0dc880420428f19100372801538e010801f600176870171f0190019a80194004b800,0x486aa3885082c3c72a94002ac014a86aa9078180541950804b0e1c108a950c4d6002c6f8044008d48005c002da3d446e4044006546c05c9404e3805a01142,0x42498d0e28362101142165c4285110461a14e3e608486aa3885082c3c72a94002ac014a86aa90781805418d0e28362101142165c4285110461a14e3e608,0xf201012903d0830128e014926100a86b338e8c6035e38829616b4202203042242c814a8c4151ea4c18d24020251c721040251802920ba015070200083020,0xe0121a0151a0172501080176007b6800d9001b40017a80198005378b4f00c068001040c94b5a9c7c6341b11c514b8b5e101101821121a40c5471eacc6e80e,0x1860b0c50e34d1072348890415248303c92e9400284009b0187880019c3928c182805c005d5623260808e5437a5bb1518880a4272b0f393011ba015806f29,0xa26216113005358f012808f101013a2033930150b0121c010801f6001b6890172301900214001da801f8005978e5500c8002d0098f14c8b7020114204181,0x351bd014002fa80318006b70a016804d7956338e3300a031a1c406c0b002b908b084c10e68338f180921840b546a0acf545010e440c08cacb242cb0830ea,0xcc2322830da850a06b8a0058218b8e1856e1141088214c0868138e2428812a8b4149e30a1100265c50f2e188042522911b1004f28017399010802f6002b90,0x4e42608487903952082e3c82c94002ac016a87ac90881805418d14b8b683890c8840452e2140441a0ce3e606486903151c82c3c72a94a8090881804c28016,0xc5c7101ae29596b0202203042242884aa8b4149ea0c16ce4020251a6e104025160291eb60150702000830200042898e0e2c366101142166442c5130451a1,0x49a80138004d788493820128e1700f831a0d88a14a5c5af080880c108393390a434850a8e34f9eacc6e80e0f201013901108301493639a03f00b06b238e,0x3e01a0b0232b105070823054419300532000f1be011002753f01394012a001729016874d1b701100195190138d0129901722016806b0801160073900154,0x39208086e4b6e29f2889ca4d0c9a36e02b00d253602a1802e4602d00da61602428021001b2002a80023500270009af0092c0ebe91eb6416266] ⟨rfl, by decide⟩ (by decide +kernel)
+theorem uCg9:MixRules62 .psi 256 ⟨30000003000,30000003000,-29999997000,5415308308,19436078311,-24851370619,-4303867928,0,566291066,5000,581792947,2285275428,-10465281951,100,1055723594,0,23712042⟩ 1004830867:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT yW h lev hb0 hz cost mix
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have s:=h.q.hc
+  have x:=h.q.hL
+  have y:=h.q.hv.1
+  have d:=h.q.he.1
+  have u0:=h.q.hr
+  have u1:=h.limit
+  have u4:=h.q.hi
+  have u8:=h.pay.pole.1
+  have u9:=h.q.hv.2
+  have v0:=hz.hw
+  have v4:=h.q.he.2
+  have v9:=h.pay.pos
+  have y2:=h.pay.floor
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
+  change Zero45 _ _ _ _ _ at cost
+  refine LB fun ζ=>?_
+  rcases cost with ⟨l,n,y5,y1⟩|⟨l,n⟩|⟨l,n⟩|⟨l,n⟩|⟨l,n⟩
+  ·have fee73:=uo5 (by decide) l mix
+   try simp only[ubq,psiSpec] at fee73
+   rcases fee73 with ⟨u6,v6,v7,v8⟩|⟨u6,v6,v7,v8,y3⟩;linarith only[ζ,s,u4,h.cz,v9,u8,un,ue,ezr,erz,kwz,l,n,y1,v8];linarith only[ζ,s,u4,v9,u8,un,ue,ezr,erz,kwz,l,n,y1,v8,y3]
+  ·have fee73:=ukU (by decide) l mix
+   try simp only[ubq,psiSpec] at fee73
+   rcases h.noGPay with u6|⟨u6,v6⟩|u6
+   ·linarith only[d,y,u9,h.b0,h.so,az,v0,l,u6]
+   ·rcases h.cash67 with m|⟨m,u2⟩;exact l0 Yj 0 u6 m;rcases fee73 with ⟨u5,j⟩|⟨u5,j,v2⟩;linarith only[ζ,s,x,d,u4,y,u0,h.cz,y2,av,ur,erz,l,n,u2,j];linarith only[ζ,s,x,d,u4,y,u0,y2,av,ur,erz,l,n,u2,j,v2]
+   ·rcases h.ucJ with ⟨m,u2⟩|⟨m,u2⟩|⟨m,u2,v1,u3⟩|⟨m,u2,v1,u3⟩|⟨m,u2,v1,u3⟩|⟨m,u2,v1,u3⟩|⟨m,u2,v1,u3⟩
+    ·rcases h.cash67 with u5|⟨u5,j⟩;exact l0 Yj 0 m u5;rcases fee73 with ⟨o,v3⟩|⟨o,v3,y4⟩;linarith only[ζ,s,x,d,u4,y,u0,h.cz,av,ur,erz,l,n,u6,j,v3];linarith only[ζ,s,x,d,u4,y,u0,av,ur,erz,l,n,u6,j,v3,y4]
+    ·rcases fee73 with ⟨u5,j⟩|⟨u5,j,v2⟩;linarith only[ζ,s,x,v4,u4,h.cz,u1,u8,un,ez,ezr,l,n,u6,u2,j];linarith only[ζ,s,x,v4,u4,u1,u8,un,ez,ezr,l,n,u6,u2,j,v2]
+    ·rcases fee73 with ⟨u5,j⟩|⟨u5,j,v2⟩;rcases h.ucM with o|o|o|o|⟨o,v3⟩|o|o|o;exact l0 Yj 1 m o;exact f0 Y1c 0 u2 o;linarith only[ζ,s,x,d,u4,y,u0,h.cz,ut,erz,l,n,m,u3,j,o];linarith only[ζ,s,x,d,y,u0,h.cz,u1,ut,ez,erz,l,n,m,j,o];linarith only[ζ,s,x,d,y,h.cz,u1,u8,un,ezr,erz,l,n,j,o,v3];linarith only[ζ,s,x,d,u9,u0,h.cz,ut,erz,v0,l,n,m,v1,j,o];linarith only[ζ,s,x,d,y,u9,h.cz,u1,u8,un,ezr,erz,l,n,j,o];linarith only[ζ,s,x,d,y,u9,u0,h.cz,u1,ut,erz,l,n,m,j,o];linarith only[ζ,s,x,d,y,u9,u1,ut,ezr,erz,l,n,m,u3,j,v2]
+    ·rcases fee73 with ⟨u5,j⟩|⟨u5,j,v2⟩;rcases h.zero66 with o|o|o|o;exact l0 Yj 1 m o;exact f0 Y1c 0 u2 o;rcases h.zero67 with t|t|t|⟨t,v5⟩|t|t|t;exact l0 Yj 1 m t;exact f0 Y1c 0 u2 t;rcases h.ucM with u7|u7|u7|u7|⟨u7,y0⟩|u7|u7|u7;exact l0 Yj 1 m u7;exact f0 Y1c 0 u2 u7;linarith only[ζ,s,x,d,u4,u0,h.cz,ut,erz,v0,l,n,m,j,t,u7];linarith only[ζ,s,x,d,u9,u0,h.cz,u1,ut,erz,v0,l,n,m,j,u7];linarith only[ζ,s,x,u0,h.cz,u1,ut,ezr,erz,l,n,m,j,o,u7,y0];linarith only[ζ,s,x,d,y,u0,h.cz,ut,erz,l,n,m,v1,u3,j,u7];linarith only[ζ,s,x,d,y,u9,u0,h.cz,u1,ut,erz,l,n,m,j,u7];linarith only[ζ,s,x,d,y,u9,u0,h.cz,u1,ut,erz,l,n,m,j,u7];rcases h.ucM with u7|u7|u7|u7|⟨u7,y0⟩|u7|u7|u7;exact l0 Yj 1 m u7;exact f0 Y1c 0 u2 u7;linarith only[ζ,s,x,u4,y,u0,h.cz,ut,erz,l,n,m,j,o,v5,u7];linarith only[ζ,s,x,d,u9,u0,h.cz,u1,ut,erz,v0,l,n,m,j,u7];linarith only[ζ,s,x,u9,u0,h.cz,u1,ut,erz,l,n,m,j,o,u7,y0];linarith only[ζ,s,x,d,y,u0,h.cz,ut,erz,l,n,m,v1,u3,j,u7];linarith only[ζ,s,x,d,y,u9,u0,h.cz,u1,ut,erz,l,n,m,j,u7];linarith only[ζ,s,x,d,y,u9,u0,h.cz,u1,ut,erz,l,n,m,j,u7];linarith only[ζ,s,x,u4,y,u0,h.cz,ut,erz,l,n,m,u3,j,o,t];linarith only[ζ,s,x,d,y,u9,u0,h.cz,u1,ut,erz,l,n,m,j,t];linarith only[ζ,s,x,d,y,u9,u0,h.cz,u1,ut,erz,l,n,m,j,t];rcases h.zero67 with t|t|t|⟨t,v5⟩|t|t|t;exact l0 Yj 1 m t;exact f0 Y1c 0 u2 t;linarith only[ζ,s,x,d,u4,h.cz,ut,ezr,erz,v0,l,n,m,j,o,t];linarith only[ζ,s,x,d,u4,y,h.cz,u8,un,ezr,erz,l,n,j,o,v5];linarith only[ζ,s,x,u4,y,h.cz,u8,un,ezr,erz,v0,l,n,u3,j,t];linarith only[ζ,s,x,d,u4,y,h.cz,u8,un,ezr,erz,l,n,j,o,t];linarith only[ζ,s,x,d,u4,y,u0,h.cz,ut,erz,l,n,m,j,o,t];linarith only[ζ,s,x,v4,u4,y,u1,u8,un,ezr,erz,l,n,u3,j,v2]
+    ·rcases fee73 with ⟨u5,j⟩|⟨u5,j,v2⟩;linarith only[ζ,s,x,y,u0,h.cz,re,ut,ez,erz,l,n,m,v1,u3,j];linarith only[ζ,s,x,y,u0,re,ut,ez,erz,l,n,m,v1,u3,j,v2]
+    ·rcases fee73 with ⟨u5,j⟩|⟨u5,j,v2⟩;rcases h.zero67 with o|o|o|⟨o,v3⟩|o|o|o;exact l0 Yj 1 m o;exact f0 Y1c 0 u2 o;rcases h.ucM with t|t|t|t|⟨t,v5⟩|t|t|t;exact l0 Yj 1 m t;exact f0 Y1c 0 u2 t;linarith only[ζ,s,x,d,u4,y,u0,h.cz,ut,erz,l,n,m,j,o,t];linarith only[ζ,s,x,d,y,u0,h.cz,u1,ut,ez,erz,l,n,m,j,t];linarith only[ζ,s,x,y,h.cz,u1,u8,un,ez,ezr,erz,v0,l,n,j,v5];linarith only[ζ,s,x,d,u4,h.cz,u8,un,ezr,erz,v0,l,n,u3,j,t];linarith only[ζ,s,x,d,h.cz,u1,u8,un,ez,ezr,erz,v0,l,n,j,t];linarith only[ζ,s,x,d,h.cz,u1,u8,un,ez,ezr,erz,v0,l,n,j,t];rcases h.ucM with t|t|t|t|⟨t,v5⟩|t|t|t;exact l0 Yj 1 m t;exact f0 Y1c 0 u2 t;linarith only[ζ,s,x,u4,y,u0,h.cz,ut,ue,erz,l,n,m,j,v3,t];linarith only[ζ,s,x,d,h.cz,u1,ut,ez,ezr,erz,v0,l,n,m,j,t];linarith only[ζ,s,x,y,u0,h.cz,u1,ut,ez,erz,l,n,m,j,t,v5];linarith only[ζ,s,x,d,u4,y,u0,h.cz,ut,erz,l,n,m,u3,j,t];linarith only[ζ,s,x,d,y,u0,h.cz,u1,ut,ez,erz,l,n,m,j,t];linarith only[ζ,s,x,d,y,u9,u0,h.cz,u1,ut,erz,l,n,m,j,t];linarith only[ζ,s,x,d,u4,u0,h.cz,ut,erz,v0,l,n,m,u3,j,o];linarith only[ζ,s,x,y,u9,u0,h.cz,u1,ut,erz,v0,l,n,m,j,o];linarith only[ζ,s,x,d,y,u0,h.cz,u1,ut,ez,erz,l,n,m,j,o];linarith only[ζ,s,x,v4,u4,u1,u8,un,ez,ezr,l,n,u6,u3,j,v2]
+    ·rcases fee73 with ⟨u5,j⟩|⟨u5,j,v2⟩;rcases h.zero67 with o|o|o|⟨o,v3⟩|o|o|o;exact l0 Yj 1 m o;exact f0 Y1c 0 u2 o;rcases h.ucM with t|t|t|t|⟨t,v5⟩|t|t|t;exact l0 Yj 1 m t;exact f0 Y1c 0 u2 t;linarith only[ζ,s,x,d,u4,y,u0,h.cz,ut,erz,l,n,m,j,o,t];linarith only[ζ,s,x,d,y,u0,h.cz,u1,ut,ez,erz,l,n,m,j,t];linarith only[ζ,s,x,y,h.cz,u1,u8,un,ez,ezr,erz,v0,l,n,j,v5];linarith only[ζ,s,x,d,h.cz,u8,un,ez,ezr,erz,v0,l,n,u3,j,t];linarith only[ζ,s,x,d,h.cz,u1,u8,un,ez,ezr,erz,v0,l,n,j,t];linarith only[ζ,s,x,d,h.cz,u1,u8,un,ez,ezr,erz,v0,l,n,j,t];rcases h.ucM with t|t|t|t|⟨t,v5⟩|t|t|t;exact l0 Yj 1 m t;exact f0 Y1c 0 u2 t;linarith only[ζ,s,x,u4,y,u0,h.cz,ut,ue,erz,l,n,m,j,v3,t];linarith only[ζ,s,x,d,h.cz,u1,ut,ez,ezr,erz,v0,l,n,m,j,t];linarith only[ζ,s,x,y,u9,u0,h.cz,u1,ut,ez,erz,l,n,m,j,v5];linarith only[ζ,s,x,d,y,u9,u0,h.cz,ut,erz,l,n,m,u3,j,t];linarith only[ζ,s,x,y,u9,u0,h.cz,u1,ut,erz,v0,l,n,m,j,t];linarith only[ζ,s,x,d,y,u9,u0,h.cz,u1,ut,erz,l,n,m,j,t];linarith only[ζ,s,x,d,y,u9,u0,h.cz,ut,erz,l,n,m,u3,j,o];linarith only[ζ,s,x,y,u9,u0,h.cz,u1,ut,erz,v0,l,n,m,j,o];linarith only[ζ,s,x,d,y,u9,u0,h.cz,u1,ut,erz,l,n,m,j,o];linarith only[ζ,s,x,v4,u4,u1,u8,un,ez,ezr,l,n,u6,u3,j,v2]
+  ·have fee73:=uih (by decide) l mix
+   try simp only[ubq,psiSpec] at fee73
+   rcases h.noGPay with u6|⟨u6,v6⟩|u6
+   ·linarith only[d,y,u9,h.b0,h.so,az,v0,l,u6]
+   ·rcases h.cash67 with m|⟨m,u2⟩
+    ·exact l0 Yj 0 u6 m
+    ·rcases fee73 with ⟨u5,j⟩
+     ·linarith only[ζ,s,x,d,u4,y,u0,h.cz,y2,av,ur,erz,l,n,u2,j]
+   ·rcases h.ucJ with ⟨m,u2⟩|⟨m,u2⟩|⟨m,u2,v1,u3⟩|⟨m,u2,v1,u3⟩|⟨m,u2,v1,u3⟩|⟨m,u2,v1,u3⟩|⟨m,u2,v1,u3⟩
+    ·rcases h.cash67 with u5|⟨u5,j⟩
+     ·exact l0 Yj 0 m u5
+     ·rcases fee73 with ⟨o,v3⟩
+      ·linarith only[ζ,s,x,d,u4,y,u0,h.cz,av,ur,erz,l,n,u6,j,v3]
+    ·rcases fee73 with ⟨u5,j⟩
+     ·linarith only[ζ,s,x,v4,u4,h.cz,u1,u8,un,ez,ezr,l,n,u6,u2,j]
+    ·rcases fee73 with ⟨u5,j⟩
+     ·linarith only[ζ,s,x,d,y,u9,h.cz,u1,ut,ezr,erz,l,n,m,u3,j]
+    ·rcases fee73 with ⟨u5,j⟩
+     ·linarith only[ζ,s,x,v4,u4,y,h.cz,u1,u8,un,ezr,erz,l,n,u3,j]
+    ·rcases fee73 with ⟨u5,j⟩
+     ·linarith only[ζ,s,x,y,u0,h.cz,re,ut,ez,erz,l,n,m,v1,u3,j]
+    ·rcases fee73 with ⟨u5,j⟩
+     ·linarith only[ζ,s,x,v4,u4,h.cz,u1,u8,un,ez,ezr,l,n,u6,u3,j]
+    ·rcases fee73 with ⟨u5,j⟩
+     ·linarith only[ζ,s,x,v4,u4,h.cz,u1,u8,un,ez,ezr,l,n,u6,u3,j]
+  ·have fee73:=uiS (by decide) l mix
+   try simp only[ubq,psiSpec] at fee73
+   rcases h.noGPay with u6|⟨u6,v6⟩|u6
+   ·linarith only[d,y,u9,h.b0,h.so,az,v0,l,u6]
+   ·rcases h.cash67 with m|⟨m,u2⟩
+    ·exact l0 Yj 0 u6 m
+    ·rcases fee73 with ⟨u5,j⟩
+     ·linarith only[ζ,s,x,d,u4,y,h.q.ha,h.cz,y2,av,ur,erz,l,n,u2,j]
+   ·rcases h.ucJ with ⟨m,u2⟩|⟨m,u2⟩|⟨m,u2,v1,u3⟩|⟨m,u2,v1,u3⟩|⟨m,u2,v1,u3⟩|⟨m,u2,v1,u3⟩|⟨m,u2,v1,u3⟩
+    ·rcases h.cash67 with u5|⟨u5,j⟩
+     ·exact l0 Yj 0 m u5
+     ·rcases fee73 with ⟨o,v3⟩
+      ·linarith only[ζ,s,x,d,u4,y,u0,h.cz,av,ur,erz,l,n,u6,j,v3]
+    ·rcases fee73 with ⟨u5,j⟩
+     ·linarith only[ζ,s,x,v4,u4,h.cz,u1,u8,un,ez,ezr,l,n,u6,u2,j]
+    ·rcases fee73 with ⟨u5,j⟩
+     ·linarith only[ζ,s,x,d,y,u9,h.cz,u1,ut,ezr,erz,l,n,m,u3,j]
+    ·rcases fee73 with ⟨u5,j⟩
+     ·linarith only[ζ,s,x,v4,u4,y,h.cz,u1,u8,un,ezr,erz,l,n,u3,j]
+    ·rcases fee73 with ⟨u5,j⟩
+     ·linarith only[ζ,s,x,y,u9,u0,h.cz,re,ut,erz,l,n,m,v1,u3,j]
+    ·rcases fee73 with ⟨u5,j⟩
+     ·linarith only[ζ,s,x,v4,u4,h.cz,u1,u8,un,ez,ezr,l,n,u6,u3,j]
+    ·rcases fee73 with ⟨u5,j⟩
+     ·linarith only[ζ,s,x,v4,u4,h.cz,u1,u8,un,ez,ezr,l,n,u6,u3,j]
+  ·have fee73:=ums (by decide) l mix
+   try simp only[ubq,psiSpec] at fee73
+   rcases fee73 with ⟨u6,v6,v7⟩|⟨u6,v6,v7⟩|⟨u6,v6⟩;linarith only[ζ,s,x,u4,h.cz,v9,ut,uv,uk,ez,kz,kwz,l,n,v7];linarith only[ζ,s,x,u4,v9,ut,uv,uk,ez,kz,kwz,l,n,v6,v7];linarith only[ζ,s,x,u4,h.cz,v9,ut,uv,uk,ez,kz,kwz,n,u6,v6]
+ ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 hg ie hw hf hp cost mix
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have x:=h.q.he.2
+  have y:=h.q.hi
+  have o:=h.q.hL
+  have d:=h.pay.pole.1
+  have u1:=h.pay.pos
+  have u3:=h.q.hv.2
+  have u8:=h.q.hv.1
+  have v0:=h.pay.floor
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
+  simp only[ubq,psiSpec] at mix
+  obtain ⟨cost,more⟩:=cost
+  refine LB fun ζ=>?_
+  rcases cost with ⟨j,m⟩|⟨j,m⟩|⟨j,m,u7⟩|⟨j,m,u7⟩|⟨j,m⟩
+  ·have fee73:=uib.low mix j
+   rcases hf with l|l
+   ·rcases fee73 with ⟨n,u2⟩
+    ·linarith only[ζ,o,x,y,u3,h.q.hK,h.cz,u1,v0,ut,uv,av,cm,hg,m,l,u2]
+   ·rcases fee73 with ⟨n,u2⟩
+    ·linarith only[ζ,o,x,y,u8,h.b0,h.so,h.cz,u1,d,un,av,cm,hg,j,m,l,u2]
+  ·have fee73:=uib.one mix j (by decide)
+   rcases hf with l|l
+   ·rcases h.far1 hg more j with n|n
+    ·rcases fee73 with ⟨s,t,u9⟩
+     ·linarith only[ζ,o,x,y,u3,h.b0,h.so,h.cz,u1,d,uv,cm,hg,j,m,l,u9]
+    ·rcases h.bucket hg with s|⟨s,t⟩|⟨s,t⟩|⟨s,t⟩
+     ·exact l0 Yj 2 n s
+     ·rcases fee73 with ⟨u4,u5,u0⟩
+      ·linarith only[ζ,o,x,y,u3,h.b0,h.so,h.cz,u1,d,uv,j,m,l,n,t,u0]
+     ·rcases fee73 with ⟨u4,u5,u0⟩
+      ·linarith only[ζ,o,x,y,u3,h.b0,h.so,h.cz,u1,d,uv,j,m,l,s,t,u0]
+     ·rcases fee73 with ⟨u4,u5,u0⟩
+      ·linarith only[ζ,o,x,y,u3,h.b0,h.so,h.cz,u1,d,uv,j,m,l,s,t,u0]
+   ·rcases h.far1 hg more j with n|n
+    ·rcases fee73 with ⟨s,t,u9⟩
+     ·linarith only[ζ,o,x,y,u8,h.q.ha,h.b0,h.so,h.cz,u1,d,av,cm,hg,j,m,l,u9]
+    ·rcases h.bucket hg with s|⟨s,t⟩|⟨s,t⟩|⟨s,t⟩
+     ·exact l0 Yj 2 n s
+     ·rcases fee73 with ⟨u4,u5,u0⟩
+      ·linarith only[ζ,o,x,y,u8,h.q.ha,h.b0,h.so,h.cz,u1,d,av,j,m,l,n,t,u0]
+     ·rcases fee73 with ⟨u4,u5,u0⟩
+      ·linarith only[ζ,o,x,y,u8,h.q.ha,h.b0,h.so,h.cz,u1,d,av,j,m,l,s,t,u0]
+     ·rcases fee73 with ⟨u4,u5,u0⟩
+      ·linarith only[ζ,o,x,y,u8,h.q.ha,h.b0,h.so,h.cz,u1,d,av,j,m,l,s,t,u0]
+  ·have fee73:=uib.middle mix j (by decide) hp
+   rcases id hp with l|⟨l,u6⟩|l;exact f0 Y1c 1 j l;rcases fee73 with ⟨n,u2,v1⟩|⟨n,u2⟩;linarith only[ζ,x,y,u3,h.b0,h.so,h.cz,u1,d,uv,cm,gr,her,u7,l,u6,v1];exact f0 Y1c 2 l n;rcases fee73 with ⟨n,u2,v1⟩|⟨n,u2⟩;exact f0 Y1c 3 l n;linarith only[ζ,o,x,y,u3,h.cz,d,v0,uv,av,cm,gr,her,hw,u7,l,u2]
+  ·have fee73:=uib.high mix j (by decide) (by decide)
+   rcases fee73 with ⟨l,u6⟩
+   ·linarith only[ζ,o,x,y,u3,h.cz,d,v0,uv,av,cm,gr,her,hw,j,u7,u6]
+  ·have fee73:=uib.high mix j (by decide) (by decide)
+   rcases fee73 with ⟨l,u6⟩
+   ·linarith only[ζ,o,x,y,u3,h.cz,d,v0,uv,av,cm,gr,her,hw,j,m,u6]
+ ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hg ie hk hs hv hL hX cost mix
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have s:=h.q.he.2
+  have x:=h.pay.pos
+  have o:=h.q.hi
+  have d:=h.pay.pole.1
+  have u0:=h.q.hc
+  have u8:=h.q.hv.1
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v<=r:=h.twoV73 hv
+  refine LB fun ζ=>?_
+  obtain g0x0|g0x0:=h.step hg
+  ·obtain ⟨M,nu,lmu,xmu,nuq,eqn⟩:=unO (by decide) g0x0 cost mix mix (by decide) (by decide) (by decide)
+   simp only[ubq,psiSpec,Mode53.spec,ubL,ubM] at eqn
+   rcases eqn with ⟨⟨wax0,wax1⟩,mixCell,_⟩|⟨⟨wax0,wax1,wax2,wax3⟩,mixCell,_⟩|⟨⟨wax0,wax1,wax2,wax3⟩,mixCell,_⟩|⟨⟨wax0,wax1,wax2⟩,mixCell,_⟩
+   ·rcases nu with j|j
+    ·have m:=j
+     obtain ⟨l,u7⟩:=mixCell
+     linarith only[ζ,u0,s,o,u8,h.q.ha,h.b0,h.so,h.cz,x,d,av,hg,hs,hL,wax1,j,l,u7]
+    ·rcases uca nuq with m|⟨m,u2⟩
+     ·have l:=j
+      obtain ⟨n,u3⟩:=mixCell
+      linarith only[ζ,u0,s,o,h.b0,h.so,h.cz,x,d,un,uv,hg,hs,hL,wax1,j,n,u3]
+     ·have l:=j
+      obtain ⟨n,u3⟩:=mixCell
+      linarith only[hg,u2,n]
+   ·rcases nu with j|j
+    ·have m:=j
+     obtain ⟨l,u7,u1,v0⟩:=mixCell
+     linarith only[ζ,u0,s,o,u8,h.q.ha,h.b0,h.so,h.cz,x,d,av,hg,hs,wax1,wax3,j,l,v0]
+    ·rcases uca nuq with m|⟨m,u2⟩
+     ·have l:=j
+      obtain ⟨n,u3,u9,u5⟩:=mixCell
+      linarith only[ζ,u0,s,o,h.b0,h.so,h.cz,x,d,un,uv,hg,hs,wax1,wax3,j,n,u5]
+     ·have l:=j
+      obtain ⟨n,u3,u9,u5⟩:=mixCell
+      linarith only[hg,u2,n]
+   ·rcases nu with j|j
+    ·have m:=j
+     obtain ⟨l,u7,u1,v0⟩:=mixCell
+     linarith only[ζ,u0,s,o,u8,h.q.ha,h.b0,h.so,h.cz,x,d,av,hg,hs,wax1,wax3,j,l,v0]
+    ·rcases uca nuq with m|⟨m,u2⟩
+     ·have l:=j
+      obtain ⟨n,u3,u9,u5⟩:=mixCell
+      linarith only[ζ,u0,s,o,h.b0,h.so,h.cz,x,d,un,uv,hs,g0x0,wax1,wax3,j,m,u5]
+     ·have l:=j
+      obtain ⟨n,u3,u9,u5⟩:=mixCell
+      linarith only[hg,u2,n]
+   ·rcases nu with j|j
+    ·have m:=j
+     obtain ⟨l,u7,u1⟩:=mixCell
+     linarith only[ζ,u0,s,o,h.b0,h.so,h.cz,x,d,un,av,ue,hs,rv,lmu,g0x0,wax2,j,u1]
+    ·have m:=j
+     obtain ⟨l,u7,u1⟩:=mixCell
+     rcases h.vCases with n|⟨n,u3,u9,u5,v3,v1⟩
+     ·obtain u6|u6:=step53 w 0;linarith only[ζ,u0,o,h.cz,x,d,re,uk,ue,hk,g0x0,wax0,wax2,u1,n,u6];rcases h.uCases with u4|⟨u4,v2,v4,v5,v6⟩;linarith only[ζ,u0,s,u8,h.b0,h.so,h.cz,x,d,re,hs,g0x0,wax0,wax2,u1,u6,u4];linarith only[ζ,u0,s,o,h.cz,x,uk,ur,hk,g0x0,wax0,wax2,u1,n,u4,v2]
+     ·have vr:=hv n
+      rcases uca nuq with u6|⟨u6,v7⟩;linarith only[ζ,u0,s,o,h.b0,h.so,h.cz,x,d,hs,g0x0,wax0,wax2,j,u1,n,v1,u6];obtain u4|u4:=h.byR74 0;linarith only[s,vr,u4];linarith only[ζ,u0,s,o,h.b0,h.so,h.cz,x,d,hs,g0x0,wax0,wax2,u1,n,v1,u4]
+  ·obtain ⟨R,nu2,lmu2,xmu2,nuq2,rest2,eqn2⟩:=mix
+   obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+   have y2:=rest2 (by clear ζ;omega)
+   simp only[ubq,psiSpec] at y2
+   have y:=rest (by clear ζ;omega)
+   simp only[Mode53.spec,ubL,ubM] at y
+   obtain j|j:=nu2;rcases nu with m|m;linarith only[ζ,s,o,u8,h.q.ha,h.b0,h.so,h.cz,x,d,av,cm,hs,hL,lmu2,g0x0,y2,y,j,m];linarith only[ζ,s,o,u8,h.q.ha,h.b0,h.so,h.cz,x,d,av,cm,hs,lmu2,lmu,g0x0,y2,y,j,m];rcases uca nuq2 with m|⟨m,u2⟩;rcases nu with l|l;linarith only[ζ,s,o,h.q.hv.2,h.b0,h.so,h.cz,x,d,ut,av,cm,hs,lmu,g0x0,y2,y,j,m,l];linarith only[ζ,s,o,h.q.hv.2,h.b0,h.so,h.cz,x,d,uv,cm,hs,lmu2,g0x0,y2,y,j,m,l];rcases nu with l|l;linarith only[ζ,s,o,h.b0,h.so,h.cz,x,d,un,av,ue,cm,hs,rv,lmu,g0x0,y2,y,u2,l];linarith only[ζ,s,o,h.b0,h.so,h.cz,x,ut,uv,ue,cm,hs,rv,g0x0,y2,y,m,u2,l]
+ ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 high cost restY mainY pw85
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have m:=high.eq
+  have n:=h.q.he.2
+  have d:=h.q.hL
+  have u1:=h.q.hc
+  have u2:=h.q.hv.1
+  have u4:=h.q.hi
+  have u9:=h.pay.pole.1
+  have v1:=h.q.hv.2
+  have v2:=h.pay.pos
+  have v3:=h.q.ha
+  have v4:=high.w2
+  have v8:=h.pay.floor
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have hg:=high.hi
+  have ie:=high.src
+  have hw:r+1<=w:=high.hw
+  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  refine LB fun ζ=>?_
+  rcases h.bucket hg with g0x0|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩
+  ·have both73:=unV (by decide) (one g0x0) (mainY g0x0) (mainY g0x0)
+   simp only[ubq,psiSpec,Mode53.spec,ubL,ubM] at both73
+   rcases both73 with ⟨⟨wax0,wax1,wax2,wax3⟩,fee73,_⟩|⟨⟨wax0,wax1,wax2⟩,fee73,_⟩|⟨⟨wax0,wax1,wax2⟩,fee73,_⟩|⟨⟨wax0,wax1⟩,fee73,_⟩|⟨⟨wax0,wax1,wax2,wax3⟩,fee73,_⟩|⟨⟨wax0,wax1,wax2⟩,fee73,_⟩|⟨⟨wax0,wax1,wax2,_⟩,fee73,_⟩|⟨⟨wax0,wax1⟩,fee73,_⟩
+   ·linarith only[u2,v1,v3,h.b0,h.so,hg,hw,m,wax0]
+   ·linarith only[u2,v1,v3,h.b0,h.so,hg,hw,m,wax0]
+   ·rcases fee73 with ⟨j,t,u0⟩
+    ·linarith only[ζ,u1,n,u2,h.b0,h.cz,v2,u9,ut,av,hg,la,hw,m,wax0,wax1,wax2,u0]
+   ·rcases fee73 with ⟨j,t⟩
+    ·obtain l|l:=step53 r 230;obtain s|s:=h.byR74 114;exact FQ.f9 Y2w 0 n u2 v1 v3 h.b0 h.so hg m wax0 s;exact FQ.f9 Y2w 1 u2 v3 h.b0 h.so hg ie m wax0 l s;rcases h.uCases with s|⟨s,u8,v7,y8,w0⟩;rcases h.vCases with o|⟨o,v6,y0,y1,y9,y3⟩;linarith only[ζ,u1,d,n,u4,h.b0,h.so,h.cz,v2,u9,g0x0,wax0,wax1,t,l,s,o];obtain u5|u5:=h.byR74 115;linarith only[n,hg,m,wax0,v6,y1,u5];linarith only[ζ,u1,d,u4,h.cz,u9,v8,ie,m,g0x0,wax0,wax1,t,s,o,v6,u5];linarith only[ζ,u1,d,n,u4,h.b0,h.so,h.cz,v2,um,uv,hg,m,wax0,wax1,t,u8,v7]
+   ·rcases fee73 with ⟨j,t,u0,u3⟩
+    ·linarith only[ζ,u1,n,u4,u2,h.b0,h.cz,v2,u9,ut,av,hg,la,m,wax0,wax1,wax3,u3]
+   ·rcases fee73 with ⟨j,t,u0⟩
+    ·obtain l|l:=step53 r 179;obtain s|s:=step53 i 0;linarith only[u2,v3,h.b0,h.so,hg,m,wax0,l,s];obtain o|o:=step53 r 178;linarith only[u2,v1,v3,h.b0,h.so,hg,m,wax0,o];rcases h.uCases with u5|⟨u5,y4,y5,w1,w5⟩;obtain u6|u6:=ubS (ubj a) (by decide) 0;obtain v0|v0:=step53 k 165;linarith only[u2,v1,h.b0,h.so,wax0,o,v0];linarith only[ζ,u1,d,n,v1,h.cz,v2,u9,g0x0,wax2,j,u0,s,o,u5,v0];exact FQ.f9 Y2w 2 u2 v1 h.b0 h.so ya hg m wax0 l u6;linarith only[u2,v1,h.b0,h.so,hg,m,wax0,l,y5];rcases h.vCases with s|⟨s,u8,v7,y8,w0,w3⟩;rcases h.uCases with o|⟨o,v6,y0,y1,y9⟩;rcases h.ueM high with ⟨u5,y4⟩|u5|⟨u5,y4,y5,w1⟩|⟨u5,y4,y5,w1⟩;obtain u6|u6:=h.byR74 89;linarith only[n,l,u6];linarith only[ζ,u1,d,n,u4,h.b0,h.so,h.cz,v2,g0x0,wax0,wax2,u0,s,o,u5,u6];obtain u6|u6:=h.byR74 89;linarith only[n,l,u6];linarith only[ζ,u1,d,h.q.he.1,u4,h.cz,v2,u9,m,g0x0,wax0,wax2,u0,s,o,u5,u6];obtain u6|u6:=ubS (ubj a) (by decide) 0;linarith only[ay,y4,u6];obtain v0|v0:=step53 r 180;linarith only[ζ,u1,d,n,u2,h.b0,h.so,h.cz,v2,u9,ya,hg,m,wax0,wax2,u0,o,u6,v0];linarith only[ζ,u1,d,n,u4,h.b0,h.so,h.cz,v2,u9,g0x0,wax0,wax2,u0,s,o,v0];linarith only[ζ,u1,d,n,u2,v1,h.b0,h.so,h.cz,u9,v8,hg,m,wax0,wax2,u0,o,y5];linarith only[ζ,u1,d,n,u4,h.b0,h.so,h.cz,v2,um,hg,m,wax0,wax2,u0,s,v6,y0];obtain o|o:=step53 r 180;linarith only[hg,m,wax0,u8,y8,o];linarith only[ζ,u1,d,n,u4,h.cz,v2,u9,m,g0x0,wax0,wax2,u0,s,u8,w3,o]
+   ·rcases h.ubv high with ⟨j,t⟩|⟨j,t,u0,u3⟩|⟨j,t,u0,u3⟩|⟨j,t,u0,u3,v9⟩|⟨j,t,u0,u3,v9⟩
+    ·rcases h.cash67 with l|⟨l,x⟩
+     ·exact l0 Yj 0 j l
+     ·rcases fee73 with ⟨s,u8,v7,_⟩
+      ·linarith only[ζ,u1,n,u4,h.cz,v8,uv,av,lm,m,v4,g0x0,wax0,wax1,wax2,x,v7]
+    ·rcases fee73 with ⟨l,x,u7,_⟩
+     ·obtain s|s:=h.byR74 84;linarith only[n,u2,v1,v3,hg,lm,s];rcases h.vCases with o|⟨o,v6,y0,y1,y9,y3⟩;obtain u5|u5:=step53 a 0;obtain u6|u6:=step53 k 213;obtain v0|v0:=step53 r 170;linarith only[v3,hg,m,t,s,v0];linarith only[m,g0x0,wax0,u5,u6,v0];linarith only[ζ,u1,n,u4,v3,h.cz,ut,m,g0x0,wax0,wax1,wax2,j,u3,u7,o,u6];obtain u6|u6:=step53 p 798;linarith only[ζ,u1,n,u2,v1,h.cz,ut,m,g0x0,wax0,wax1,wax2,j,t,u3,u7,u6];obtain v0|v0:=step53 i 0;linarith only[ζ,u1,h.cz,ut,m,g0x0,wax0,wax1,wax2,j,t,u0,u3,u7,o,u5,v0];linarith only[ζ,u1,n,h.cz,ut,m,g0x0,wax0,wax1,wax2,j,t,u7,s,o,u6,v0];linarith only[ζ,u1,n,u4,h.cz,u9,m,v4,g0x0,wax0,wax1,wax2,u3,u7,o,v6,y3]
+    ·rcases h.vCases with l|⟨l,x,u7,v5,y6,w4⟩
+     ·rcases fee73 with ⟨s,u8,v7,_⟩
+      ·obtain o|o:=step53 i 0;obtain u5|u5:=step53 k 213;linarith only[lm,m,g0x0,wax0,t,l,o,u5];linarith only[ζ,u1,n,u4,v3,h.cz,ut,m,g0x0,wax0,wax1,wax2,j,u3,l,v7,u5];exact f0 Y1c 4 n t l o
+     ·linarith only[n,u4,v4,u0,l,x]
+    ·rcases fee73 with ⟨l,x,u7,_⟩
+     ·linarith only[ζ,u1,n,u2,h.cz,ut,ie,lm,m,g0x0,wax0,wax1,wax2,j,t,u3,u7]
+    ·rcases fee73 with ⟨l,x,u7,_⟩
+     ·linarith only[ζ,u1,u2,v1,h.cz,ut,ie,lm,m,g0x0,wax0,wax1,wax2,j,t,u3,u7]
+   ·rcases se g0x0 wax0 with ⟨eq7,y7⟩|ge8
+    ·simp only at y7
+     rcases h.ubv high with ⟨j,t⟩|⟨j,t,u0,u3⟩|⟨j,t,u0,u3⟩|⟨j,t,u0,u3,v9⟩|⟨j,t,u0,u3,v9⟩
+     ·rcases h.cash67 with l|⟨l,x⟩
+      ·exact l0 Yj 0 j l
+      ·rcases fee73 with ⟨s,u8⟩
+       ·linarith only[ζ,u1,d,n,u4,h.cz,v8,uv,av,lm,m,v4,g0x0,wax0,y7,x,u8]
+     ·rcases fee73 with ⟨l,x⟩
+      ·linarith only[ζ,u1,d,n,u2,v1,h.cz,ut,m,v4,g0x0,wax0,y7,j,u0,u3,x]
+     ·rcases h.vCases with l|⟨l,x,u7,v5,y6,w4⟩
+      ·rcases fee73 with ⟨s,u8⟩
+       ·linarith only[ζ,u1,d,n,v3,h.cz,ut,lm,m,g0x0,wax0,y7,j,t,u3,l,u8]
+      ·linarith only[n,u4,v4,u0,l,x]
+     ·rcases fee73 with ⟨l,x⟩
+      ·linarith only[ζ,u1,d,n,u2,h.cz,ut,ie,lm,m,g0x0,wax0,y7,j,t,u3,x]
+     ·rcases fee73 with ⟨l,x⟩
+      ·linarith only[ζ,u1,d,n,u2,h.cz,ut,ie,lm,m,g0x0,wax0,y7,j,t,u3,x]
+    ·rcases h.ubv high with ⟨j,t⟩|⟨j,t,u0,u3⟩|⟨j,t,u0,u3⟩|⟨j,t,u0,u3,v9⟩|⟨j,t,u0,u3,v9⟩
+     ·rcases h.cash67 with l|⟨l,x⟩
+      ·exact l0 Yj 0 j l
+      ·rcases fee73 with ⟨s,u8⟩
+       ·linarith only[ζ,u1,d,n,u4,h.cz,v8,uv,av,lm,m,v4,g0x0,wax1,ge8,x,u8]
+     ·rcases fee73 with ⟨l,x⟩
+      ·linarith only[ζ,u1,d,n,u2,v1,h.cz,ut,m,v4,g0x0,wax1,ge8,j,u0,u3,x]
+     ·rcases h.vCases with l|⟨l,x,u7,v5,y6,w4⟩
+      ·rcases fee73 with ⟨s,u8⟩
+       ·linarith only[ζ,u1,d,n,v3,h.cz,ut,lm,m,g0x0,wax1,ge8,j,t,u3,l,u8]
+      ·linarith only[n,u4,v4,u0,l,x]
+     ·rcases fee73 with ⟨l,x⟩
+      ·linarith only[ζ,u1,d,n,u2,h.cz,ut,ie,lm,m,g0x0,wax1,ge8,j,t,u3,x]
+     ·rcases fee73 with ⟨l,x⟩
+      ·linarith only[ζ,u1,d,n,u2,h.cz,ut,ie,lm,m,g0x0,wax1,ge8,j,t,u3,x]
+  ·have y:=rest (by clear ζ;omega)
+   simp only[Mode53.spec,ubL,ubM] at y
+   have y2:=restY (by clear ζ;omega)
+   simp only[ubq,psiSpec] at y2
+   rcases hb2 g0x0 with j|⟨j,t⟩|j;linarith only[ζ,d,n,u4,u2,h.b0,h.cz,v2,u9,ut,av,la,m,g0x0,g0x1,y,y2,j];linarith only[ζ,n,u4,u2,h.b0,h.cz,v2,u9,ut,av,la,m,g0x0,g0x1,y,y2,j,t];rcases h.ubv high with ⟨l,x⟩|⟨l,x,u7,v5⟩|⟨l,x,u7,v5⟩|⟨l,x,u7,v5,y6⟩|⟨l,x,u7,v5,y6⟩;rcases h.cash67 with s|⟨s,u8⟩;exact l0 Yj 0 l s;linarith only[ζ,d,n,u4,h.cz,v8,uv,av,lm,m,v4,g0x0,g0x1,y,y2,j,u8];obtain s|s:=step53 p 373;linarith only[ζ,d,u2,v1,h.cz,ut,m,g0x0,g0x1,y,y2,j,l,x,u7,v5,s];rcases h.vCases with o|⟨o,v6,y0,y1,y9,y3⟩;obtain u5|u5:=step53 i 0;linarith only[ζ,d,v3,h.cz,ut,lm,m,g0x0,g0x1,y,y2,j,l,u7,v5,o,u5];linarith only[ζ,d,n,v3,h.cz,ut,m,g0x0,g0x1,y,y2,j,l,x,s,o,u5];linarith only[ζ,d,n,u4,h.cz,u9,m,v4,g0x0,g0x1,y,y2,j,v5,o,v6,y3];rcases h.vCases with s|⟨s,u8,v7,y8,w0,w3⟩;linarith only[ζ,d,n,v3,h.cz,ut,lm,m,g0x0,g0x1,y,y2,j,l,x,v5,s];linarith only[n,u4,v4,u7,s,u8];linarith only[ζ,d,n,u2,h.cz,ut,ie,lm,m,g0x0,g0x1,y,y2,j,l,x,v5];linarith only[ζ,d,n,u2,h.cz,ut,ie,lm,m,g0x0,g0x1,y,y2,j,l,x,v5]
+  ·have y:=rest (by clear ζ;omega)
+   simp only[Mode53.spec,ubL,ubM] at y
+   have y2:=restY (by clear ζ;omega)
+   simp only[ubq,psiSpec] at y2
+   rcases hb3 g0x0 with j|⟨j,t,u0⟩|j;linarith only[ζ,d,n,u4,u2,h.b0,h.cz,v2,u9,ut,av,la,m,g0x0,g0x1,y,y2,j];linarith only[ζ,n,u4,u2,h.b0,h.cz,v2,u9,ut,av,la,m,g0x0,g0x1,y,y2,j,t];linarith only[ζ,d,n,v1,h.cz,u9,v8,ut,av,lm,m,v4,g0x0,g0x1,y,y2,j]
+  ·have y:=rest (by clear ζ;omega)
+   simp only[Mode53.spec,ubL,ubM] at y
+   have y2:=restY (by clear ζ;omega)
+   simp only[ubq,psiSpec] at y2
+   linarith only[ζ,d,n,u4,h.b0,h.cz,v2,u9,ut,av,lm,la,m,v4,g0x0,g0x1,y,y2]
 end ProximityPrize.SubmissionBinaryLower.ube.ubf
 end ProofsLocalPay72PriceProofG25663x236

@@ -1,6 +1,100 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionNormalized6432
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
+section
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ucs
+open Polynomial ubl ubY ucB
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped Classical BigOperators
+set_option maxHeartbeats 2800000
+set_option maxRecDepth 4900
+local notation "K" => BinaryIRSProfile.Field
+local notation "L" => AlgebraicClosure K
+local notation "E" => FractionRing K[X]
+local notation "G" => FractionRing L[X]
+local notation "I" => BinaryIRSProfile.Index
+local notation "jK" => (algebraMap K L)
+local notation "ext" => (extend jK)
+attribute [local irreducible] Ndom
+private noncomputable def support (u:G):Finset L:=
+ (ratModel u).num.roots.toFinset∪(ratModel u).denom.roots.toFinset
+local notation "∂" => rationalDerivative
+private theorem uBTT {u:G} (un:u≠0) (ev:∀ x:L,ord x u%2=0) : ∂ u=0:=by
+ by_contra bad
+ let s:=support u∪support (∂ u)
+ have h (v:G) (hc:support v⊆s):(∑ x∈s,ord x v)=spatialDegree v:=
+  ujp v s (Finset.subset_union_left.trans hc) (Finset.subset_union_right.trans hc)
+ have cmp:spatialDegree u<=spatialDegree (∂ u):=by
+  rw[<-h u Finset.subset_union_left,<-h (∂ u) Finset.subset_union_right]
+  apply Finset.sum_le_sum
+  intro x _
+  simpa only [ev x,sub_zero] using ugV x un bad
+ have drop:=ujh u bad
+ omega
+def uAWv (flag:Bool) (n:ℤ):ℤ:=if flag then n/4 else 0
+def uAlb (flag:Bool) (R T w:ℤ):Prop:=
+ if flag then ∃ u:ℤ,2*u=R-T/\T+u-u%2<=w else (R-T)%4=0
+theorem uDFu {D:ubN} {s:ubh D}
+ {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
+ (Rn:R≠0) (Tn:T≠0)
+ (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
+  (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
+ (t:Route) (ev:A.P=0->t=.quotient->∀ x:L,(ord x (ext R)+ord x (ext T))%2=0):
+ ∃ (flag:Bool) (w:G),w≠0/\
+  spatialDegree w<=uAWv flag ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)/\
+  (A.P=0->t=.quotient->∀ x:L,uAlb flag (ord x (ext R)) (ord x (ext T)) (ord x w)):=by
+ by_cases pass:A.P=0/\t=.quotient
+ ·have rn:=(_root_.map_ne_zero ext).mpr Rn
+  have tn:=(_root_.map_ne_zero ext).mpr Tn
+  have flat:∂ (ext R*ext T)=0:=by
+   apply uBTT (mul_ne_zero rn tn)
+   intro x
+   rw[ord_mul x rn tn]
+   exact ev pass.1 pass.2 x
+  obtain ⟨U,ue⟩:=uAk4 (ext R) (ext T) tn flat
+  have un:U≠0:=fun z=>div_ne_zero rn tn (by rw[<-ue,z,zero_pow (by decide)])
+  have eo (x:L):ord x (ext R)-ord x (ext T)=2*ord x U:=by
+   rw[<-ord_div x rn tn,<-ue,ord_pow x un]
+   rfl
+  by_cases du:∂ U=0
+  ·refine ⟨false,1,one_ne_zero,?_,fun _ _ x=>?_⟩
+   ·change spatialDegree (1:G)<=0
+    exact le_of_eq (by simpa using udA (one_ne_zero:(1:G)≠0) 0)
+   ·change (ord x (ext R)-ord x (ext T))%4=0
+    have u2:=flat_order un du x
+    rw[eo]
+    clear * - u2
+    omega
+  obtain ⟨td,rd⟩:=A.u2l Tn norm
+  have tl:4*spatialDegree (ext T)<=NativeAlphaData.bound4 D s-2097152:=by
+   rwa [uec jK _ Tn]
+  have rl:ext R+ext (planeMap A.nu)*ext T=0\/
+   4*spatialDegree (ext R+ext (planeMap A.nu)*ext T)<=NativeAlphaData.bound4 D s-2097152:=by
+   rw[<-map_mul,<-map_add]
+   by_cases zero:R+planeMap A.nu*T=0
+   ·left;rw[zero,map_zero]
+   right
+   rw[uec jK _ zero]
+   exact rd.resolve_left zero
+  have hb:=uBOO (ext R) (ext T) (ext (planeMap A.nu)) U _ tn tl rl (uABQ A) ue.symm du
+  rw[uec jK _ Tn] at hb
+  refine ⟨true,ext T*∂ U,mul_ne_zero tn du,?_,fun _ _ x=>?_⟩
+  ·change _<=((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)/4
+   clear * - hb
+   omega
+  ·change ∃ u:ℤ,2*u=ord x (ext R)-ord x (ext T)/\ord x (ext T)+u-u%2<=ord x (ext T*∂ U)
+   refine ⟨ord x U,(eo x).symm,?_⟩
+   rw[ord_mul x tn du]
+   have h:=ugV x un du
+   clear * - h
+   omega
+ ·refine ⟨false,1,one_ne_zero,?_,fun he ht=> False.elim (pass ⟨he,ht⟩)⟩
+  change spatialDegree (1:G)<=0
+  exact le_of_eq (by simpa using udA (one_ne_zero:(1:G)≠0) 0)
+end ProximityPrize.SubmissionBinaryLower.ubQ.ucs
+end
+section
 section
 namespace ProximityPrize.SubmissionBinaryLower.ubQ
 section
@@ -15,13 +109,13 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 private noncomputable def geometricNode:I ↪ L:=
  ⟨fun i=> jK (BinaryIRSProfile.domain i),(jK).injective.comp BinaryIRSProfile.domain.injective⟩
-noncomputable def uwH (mark:I→ Prop):Finset L:=
+noncomputable def uwH (mark:I->Prop):Finset L:=
  (Finset.univ.filter mark).map geometricNode
-noncomputable def u5m (mark:I→ Prop) (x:L):ℤ:=
+noncomputable def u5m (mark:I->Prop) (x:L):ℤ:=
  if x∈uwH mark then 1 else 0
-theorem uAPw (mark:I→ Prop) (i:I) (x:L)
-  (ix:x=jK (BinaryIRSProfile.domain i)):
-  u5m mark x=(if mark i then 1 else 0):=by
+theorem uAPw (mark:I->Prop) (i:I) (x:L)
+ (ix:x=jK (BinaryIRSProfile.domain i)):
+ u5m mark x=(if mark i then 1 else 0):=by
  have e:x∈uwH mark↔mark i:=by
   unfold uwH
   rw[Finset.mem_map]
@@ -34,25 +128,25 @@ theorem uAPw (mark:I→ Prop) (i:I) (x:L)
   ·intro h
    exact ⟨i,Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩,ix.symm⟩
  simp only[u5m,e]
-theorem uDh8 (mark:I→ Prop) (x:L)
-  (outside: ¬∃ i:I,x=jK (BinaryIRSProfile.domain i)):
-  u5m mark x=0:=by
+theorem uDh8 (mark:I->Prop) (x:L)
+ (outside: ¬∃ i:I,x=jK (BinaryIRSProfile.domain i)):
+ u5m mark x=0:=by
  unfold u5m
  apply if_neg
  intro h
  obtain ⟨i,_,e⟩:=Finset.mem_map.mp h
  exact outside ⟨i,e.symm⟩
-theorem uBOn (mark:I→ Prop) (s:Finset L) (h:uwH mark⊆s):
-  (∑ x∈s,u5m mark x)=((Finset.univ.filter mark).card:ℤ):=by
+theorem uBOn (mark:I->Prop) (s:Finset L) (h:uwH mark⊆s):
+ (∑ x∈s,u5m mark x)=((Finset.univ.filter mark).card:ℤ):=by
  unfold u5m
- rw[←Finset.sum_filter]
+ rw[<-Finset.sum_filter]
  have eq:s.filter (·∈uwH mark)=uwH mark:=by
   ext x
   simp only[Finset.mem_filter]
   exact ⟨fun a=> a.2,fun a=> ⟨h a,a⟩⟩
  rw[eq,Finset.sum_const,nsmul_eq_mul,mul_one,uwH,Finset.card_map]
 def terminalExceptional (D:ubN) (i:I):Prop:=
- D.k i=2∧(D.gj 2).eval (BinaryIRSProfile.domain i)=0
+ D.k i=2/\(D.gj 2).eval (BinaryIRSProfile.domain i)=0
 end
 section
 open Polynomial ubl ubY ucB ucP
@@ -67,12 +161,12 @@ local notation "ext" => (extend jK)
 private theorem nz (x:K[X]) (h:x≠0):planeMap x≠0:=
  (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
 theorem uAml {F:Type*} [Field F]
-  (x:F) {a b c:FractionRing F[X]} (an:a≠0) (bn:b≠0) (cn:c≠0) (e:a+b=c):
-  min (ord x a) (ord x b)≤ ord x c ∧
-  min (ord x a) (ord x c)≤ ord x b ∧
-  min (ord x b) (ord x c)≤ ord x a:=by
- have e₁:c+-a=b:=by rw[←e,add_comm a b,add_assoc,add_neg_cancel,add_zero]
- have e₂:c+-b=a:=by rw[←e,add_assoc,add_neg_cancel,add_zero]
+ (x:F) {a b c:FractionRing F[X]} (an:a≠0) (bn:b≠0) (cn:c≠0) (e:a+b=c):
+ min (ord x a) (ord x b)<=ord x c/\
+ min (ord x a) (ord x c)<=ord x b/\
+ min (ord x b) (ord x c)<=ord x a:=by
+ have e₁:c+-a=b:=by rw[<-e,add_comm a b,add_assoc,add_neg_cancel,add_zero]
+ have e₂:c+-b=a:=by rw[<-e,add_assoc,add_neg_cancel,add_zero]
  have a:=ulG x an bn (e.symm ▸ cn)
  have b:=ulG x cn (neg_ne_zero.mpr an) (e₁.symm ▸ bn)
  have c:=ulG x cn (neg_ne_zero.mpr bn) (e₂.symm ▸ an)
@@ -100,36 +194,36 @@ theorem TerminalData.polar_ne (data:TerminalData A B r):A.terminalPolar≠0:=
  mul_ne_zero (mul_ne_zero (pow_ne_zero 2 (nz _ (C_ne_zero.mpr A.gamma_ne))) (nz _ D.ucc))
   (pow_ne_zero 2 data.R_ne)
 theorem TerminalData.terminalPolar_sum (data:TerminalData A B r):
-  A.terminalK+A.terminalPolar=A.layer.next*planeMap A.G*A.phi:=by
+ A.terminalK+A.terminalPolar=A.layer.next*planeMap A.G*A.phi:=by
  unfold terminalK terminalPolar
  rw[add_assoc,CharTwo.add_self_eq_zero,add_zero]
 theorem TerminalData.order_rows (data:TerminalData A B r) (qn:q≠0)
-  (p0:s.P0≠0) (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (x:L):
-  let o:=ord x (ext A.layer.next)
-  let g:=ord x (ext (planeMap A.G))
-  let g₁:=ord x (ext (planeMap (A.secondG B)))
-  let xx:=ord x (ext (A.terminalD B))
-  let wp:=ord x (ext (A.terminalCross B))
-  let e₂:=ord x (ext B.next)
-  let κ:=ord x (ext A.terminalK)
-  let j:=ord x (ext A.terminalPolar)
-  let w:=ord x (ext (A.terminalK+A.terminalPolar))
-  let f:=ord x (ext A.phi)
-  let k:=ord x (ext (udG p q r))
-  let v:=ord x (ext (A.terminalV B))
-  let sc:=ord x (ext data.S)
-  let l:= -ord x (ext (ud5 s q r))
-  let a:=ord x (ext (planeMap (D.gj 2)))
-  let θ:=ord x (ext (planeMap q))
-  let zd:=ord x (ext (planeMap B.den))
-  let yd:=ord x (ext (planeMap A.layer.den))
-  xx=e₂+wp∧v=κ-2*xx∧k=2*κ∧sc=k+ord x (ext R)-g₁∧j=a+2*ord x (ext R) ∧
-  f=w-o-g∧f=wp+ord x (ext R)-g₁∧θ=o+2*g∧l=-(o+2*f) ∧
-  (min κ j≤ w∧min κ w≤ j∧min j w≤κ) ∧
-  (min (g+zd) (g₁+yd)≤ wp∧min (g+zd) wp≤ g₁+yd∧min (g₁+yd) wp≤ g+zd) ∧
-  min (yd+ord x (ext R)) (g+ord x (ext T))≤ f ∧
-  zd+ord x (ext R)=g₁+ord x (ext T):=by
+ (p0:s.P0≠0) (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
+ (x:L):
+ let o:=ord x (ext A.layer.next)
+ let g:=ord x (ext (planeMap A.G))
+ let g₁:=ord x (ext (planeMap (A.secondG B)))
+ let xx:=ord x (ext (A.terminalD B))
+ let wp:=ord x (ext (A.terminalCross B))
+ let e₂:=ord x (ext B.next)
+ let κ:=ord x (ext A.terminalK)
+ let j:=ord x (ext A.terminalPolar)
+ let w:=ord x (ext (A.terminalK+A.terminalPolar))
+ let f:=ord x (ext A.phi)
+ let k:=ord x (ext (udG p q r))
+ let v:=ord x (ext (A.terminalV B))
+ let sc:=ord x (ext data.S)
+ let l:=-ord x (ext (ud5 s q r))
+ let a:=ord x (ext (planeMap (D.gj 2)))
+ let θ:=ord x (ext (planeMap q))
+ let zd:=ord x (ext (planeMap B.den))
+ let yd:=ord x (ext (planeMap A.layer.den))
+ xx=e₂+wp/\v=κ-2*xx/\k=2*κ/\sc=k+ord x (ext R)-g₁/\j=a+2*ord x (ext R)/\
+ f=w-o-g/\f=wp+ord x (ext R)-g₁/\θ=o+2*g/\l=-(o+2*f)/\
+ (min κ j<=w/\min κ w<=j/\min j w<=κ)/\
+ (min (g+zd) (g₁+yd)<=wp/\min (g+zd) wp<=g₁+yd/\min (g₁+yd) wp<=g+zd)/\
+ min (yd+ord x (ext R)) (g+ord x (ext T))<=f/\
+ zd+ord x (ext R)=g₁+ord x (ext T):=by
  have en (u:E) (hn:u≠0):ext u≠0:=(_root_.map_ne_zero ext).mpr hn
  have f₁:=en _ A.layer.next_ne
  have f₂:=en _ B.next_ne
@@ -204,9 +298,14 @@ theorem TerminalData.order_rows (data:TerminalData A B r) (qn:q≠0)
  ·linarith only[rw₁,rw₃]
  ·exact qOrd
  ·have e:ord x (ext (planeMap q))+ord x (ext (ud5 s q r))=
-    2*(ord x (ext A.layer.next)+ord x (ext (planeMap A.G))+ord x (ext A.phi)):=Eq
+   2*(ord x (ext A.layer.next)+ord x (ext (planeMap A.G))+ord x (ext A.phi)):=Eq
   have qr:ord x (ext (planeMap q))=ord x (ext A.layer.next)+2*ord x (ext (planeMap A.G)):=by
    simpa only [Nat.cast_ofNat] using qOrd
   linarith only[e,qr]
  ·exact tri
  ·linarith only[rw₁,rw₂]
+end NativeAlphaData
+end
+end ProximityPrize.SubmissionBinaryLower.ubQ
+end
+end

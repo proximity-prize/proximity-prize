@@ -2,16 +2,17 @@ import ProximityPrize.SubmissionBinaryLower.TerminalCompanion6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceOddLocal6407
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.ubQ
 open Polynomial
 set_option maxHeartbeats 500000
 variable {F:Type*} [Field F] [CharP F 2]
 local notation "E" => FractionRing F[X]
 theorem uDiF (D V S Y zd z a Z G yd f W C₄:E)
-  (Vn:V≠0) (Sn:S≠0) (Yn:Y≠0) (fn:f≠0) (Wn:W≠0)
-  (zp:z^4=zd) (cp:C₄^4=V*S*Y) (dw:D=f*W)
-  (rel:V*S*Y+zd*(D*V)^4=zd*a*Z^2*S^2/V+(G/D)*S*Y*yd*f*V):
-  (z*(D*V)/C₄+1)^4=zd*a*Z^2*S/(V^2*Y)+G*yd/W:=by
+ (Vn:V≠0) (Sn:S≠0) (Yn:Y≠0) (fn:f≠0) (Wn:W≠0)
+ (zp:z^4=zd) (cp:C₄^4=V*S*Y) (dw:D=f*W)
+ (rel:V*S*Y+zd*(D*V)^4=zd*a*Z^2*S^2/V+(G/D)*S*Y*yd*f*V):
+ (z*(D*V)/C₄+1)^4=zd*a*Z^2*S/(V^2*Y)+G*yd/W:=by
  have expand (U:E):(U+1)^4=U^4+1:=by
   simp only[show (4:ℕ)=2*2 by decide,pow_mul,add_pow_char _ _ 2,one_pow]
  have non:=mul_ne_zero (mul_ne_zero Vn Sn) Yn
@@ -25,9 +26,9 @@ theorem uDiF (D V S Y zd z a Z G yd f W C₄:E)
    <;> ring
 omit [CharP F 2] in
 theorem uBPB (x:F) (D V S Y zd z C₄:E)
-  (Dn:D≠0) (Vn:V≠0) (Sn:S≠0) (Yn:Y≠0) (zn:z≠0) (cn:C₄≠0)
-  (zp:z^4=zd) (cp:C₄^4=V*S*Y):
-  4*ord x (z*(D*V)/C₄)=ord x zd+4*ord x D+3*ord x V-ord x S-ord x Y:=by
+ (Dn:D≠0) (Vn:V≠0) (Sn:S≠0) (Yn:Y≠0) (zn:z≠0) (cn:C₄≠0)
+ (zp:z^4=zd) (cp:C₄^4=V*S*Y):
+ 4*ord x (z*(D*V)/C₄)=ord x zd+4*ord x D+3*ord x V-ord x S-ord x Y:=by
  have oz:=congrArg (ord x) zp
  have oc:=congrArg (ord x) cp
  rw[ord_pow x zn] at oz
