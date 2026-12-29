@@ -2,56 +2,20 @@ import ProximityPrize.SubmissionLower.Structural107
 import ProximityPrize.SubmissionLower.PeakLinearBand7114
 import ProximityPrize.SubmissionLower.Cover14N0
 import ProximityPrize.SubmissionLower.Cover14N1
+import ProximityPrize.SubmissionLower.Cover14N2
+import ProximityPrize.SubmissionLower.Cover14N3
+import ProximityPrize.SubmissionLower.Cover14N4
+import ProximityPrize.SubmissionLower.Cover14N5
+import ProximityPrize.SubmissionLower.Cover14N6
+import ProximityPrize.SubmissionLower.Cover14N7
+import ProximityPrize.SubmissionLower.Cover14N8
+import ProximityPrize.SubmissionLower.Cover14N9
 import ProximityPrize.SubmissionLower.Cover14N10
 import ProximityPrize.SubmissionLower.Cover14N11
 import ProximityPrize.SubmissionLower.Cover14N12
 import ProximityPrize.SubmissionLower.Cover14N13
 import ProximityPrize.SubmissionLower.Cover14N14
 import ProximityPrize.SubmissionLower.Cover14N15
-import ProximityPrize.SubmissionLower.Cover14N16
-import ProximityPrize.SubmissionLower.Cover14N17
-import ProximityPrize.SubmissionLower.Cover14N18
-import ProximityPrize.SubmissionLower.Cover14N19
-import ProximityPrize.SubmissionLower.Cover14N2
-import ProximityPrize.SubmissionLower.Cover14N20
-import ProximityPrize.SubmissionLower.Cover14N21
-import ProximityPrize.SubmissionLower.Cover14N22
-import ProximityPrize.SubmissionLower.Cover14N23
-import ProximityPrize.SubmissionLower.Cover14N24
-import ProximityPrize.SubmissionLower.Cover14N25
-import ProximityPrize.SubmissionLower.Cover14N26
-import ProximityPrize.SubmissionLower.Cover14N27
-import ProximityPrize.SubmissionLower.Cover14N28
-import ProximityPrize.SubmissionLower.Cover14N29
-import ProximityPrize.SubmissionLower.Cover14N3
-import ProximityPrize.SubmissionLower.Cover14N30
-import ProximityPrize.SubmissionLower.Cover14N31
-import ProximityPrize.SubmissionLower.Cover14N32
-import ProximityPrize.SubmissionLower.Cover14N33
-import ProximityPrize.SubmissionLower.Cover14N34
-import ProximityPrize.SubmissionLower.Cover14N35
-import ProximityPrize.SubmissionLower.Cover14N36
-import ProximityPrize.SubmissionLower.Cover14N37
-import ProximityPrize.SubmissionLower.Cover14N38
-import ProximityPrize.SubmissionLower.Cover14N39
-import ProximityPrize.SubmissionLower.Cover14N4
-import ProximityPrize.SubmissionLower.Cover14N40
-import ProximityPrize.SubmissionLower.Cover14N41
-import ProximityPrize.SubmissionLower.Cover14N42
-import ProximityPrize.SubmissionLower.Cover14N43
-import ProximityPrize.SubmissionLower.Cover14N44
-import ProximityPrize.SubmissionLower.Cover14N45
-import ProximityPrize.SubmissionLower.Cover14N46
-import ProximityPrize.SubmissionLower.Cover14N47
-import ProximityPrize.SubmissionLower.Cover14N48
-import ProximityPrize.SubmissionLower.Cover14N49
-import ProximityPrize.SubmissionLower.Cover14N5
-import ProximityPrize.SubmissionLower.Cover14N50
-import ProximityPrize.SubmissionLower.Cover14N51
-import ProximityPrize.SubmissionLower.Cover14N6
-import ProximityPrize.SubmissionLower.Cover14N7
-import ProximityPrize.SubmissionLower.Cover14N8
-import ProximityPrize.SubmissionLower.Cover14N9
 set_option Elab.async false
 set_option linter.all false
 set_option autoImplicit false
@@ -62,7 +26,7 @@ open Aster71.Step14 Aster71.Swell
 def Flight14 (b u r t : ℕ) :=
   ∀ g, g≤u → ¬excludedSlope b u g → Ready14 b u r t g (altStart b u) (altEnd b u)
 def Plain14 (b u : ℕ) :=
-  ∀ g, g≤u → ¬excludedSlope b u g → Aster71.Step14.Covered ⟨b,u,3,0,0,0⟩ g (altStart b u) (altEnd b u)
+  ∀ g, g≤u → ¬excludedSlope b u g → Ready14 b u 3 0 g (altStart b u) (altEnd b u)
 
 theorem route_five5_15_3 : Plain14 15 5 := by
   intro g hg hn
@@ -70,8 +34,8 @@ theorem route_five5_15_3 : Plain14 15 5 := by
   · exact False.elim (hn (by unfold excludedSlope; decide))
   · exact False.elim (hn (by unfold excludedSlope; decide))
   · exact False.elim (hn (by unfold excludedSlope; decide))
-  · exact cv_five5_15_3_0_0_3
-  · exact cv_five5_15_3_0_0_4
+  · exact .pair cv_five5_15_3_1_0_3 cv_five5_15_3_2_0_3
+  · exact False.elim (hn (by unfold excludedSlope; decide))
   · exact False.elim (hn (by unfold excludedSlope; decide))
 
 theorem route_lin6_2_2 : Flight14 2 6 2 1 := by
@@ -290,7 +254,7 @@ theorem route_lin6_12_2 : Flight14 12 6 2 1 := by
   · exact .both rfl (by decide) cv_lin6_12_2_1_1_1 cv_lin6_12_2_1_2_1 cv_lin6_12_2_2_1_1 cv_lin6_12_2_2_2_1
   · exact .both rfl (by decide) cv_lin6_12_2_1_1_2 cv_lin6_12_2_1_2_2 cv_lin6_12_2_2_1_2 cv_lin6_12_2_2_2_2
   · exact .both rfl (by decide) cv_lin6_12_2_1_1_3 cv_lin6_12_2_1_2_3 cv_lin6_12_2_2_1_3 cv_lin6_12_2_2_2_3
-  · exact .both rfl (by decide) cv_lin6_12_2_1_1_4 cv_lin6_12_2_1_2_4 cv_lin6_12_2_2_1_4 cv_lin6_12_2_2_2_4
+  · exact .fork rfl (by decide) cv_lin6_12_2_1_1_4 cv_lin6_12_2_1_2_4 cv_lin6_12_2_2_1_4 fork12_2_4
   · exact .both rfl (by decide) cv_lin6_12_2_1_1_5 cv_lin6_12_2_1_2_5 cv_lin6_12_2_2_1_5 cv_lin6_12_2_2_2_5
   · exact .both rfl (by decide) cv_lin6_12_2_1_1_6 cv_lin6_12_2_1_2_6 cv_lin6_12_2_2_1_6 cv_lin6_12_2_2_2_6
 
@@ -310,8 +274,8 @@ theorem route_lin6_13_2 : Flight14 13 6 2 1 := by
   interval_cases g
   · exact .both rfl (by decide) cv_lin6_13_2_1_1_0 cv_lin6_13_2_1_2_0 cv_lin6_13_2_2_1_0 cv_lin6_13_2_2_2_0
   · exact .both rfl (by decide) cv_lin6_13_2_1_1_1 cv_lin6_13_2_1_2_1 cv_lin6_13_2_2_1_1 cv_lin6_13_2_2_2_1
-  · exact .both rfl (by decide) cv_lin6_13_2_1_1_2 cv_lin6_13_2_1_2_2 cv_lin6_13_2_2_1_2 cv_lin6_13_2_2_2_2
-  · exact .both rfl (by decide) cv_lin6_13_2_1_1_3 cv_lin6_13_2_1_2_3 cv_lin6_13_2_2_1_3 cv_lin6_13_2_2_2_3
+  · exact .fork rfl (by decide) cv_lin6_13_2_1_1_2 cv_lin6_13_2_1_2_2 cv_lin6_13_2_2_1_2 fork13_2_2
+  · exact .fork rfl (by decide) cv_lin6_13_2_1_1_3 cv_lin6_13_2_1_2_3 cv_lin6_13_2_2_1_3 fork13_2_3
   · exact .both rfl (by decide) cv_lin6_13_2_1_1_4 cv_lin6_13_2_1_2_4 cv_lin6_13_2_2_1_4 cv_lin6_13_2_2_2_4
   · exact .both rfl (by decide) cv_lin6_13_2_1_1_5 cv_lin6_13_2_1_2_5 cv_lin6_13_2_2_1_5 cv_lin6_13_2_2_2_5
   · exact .both rfl (by decide) cv_lin6_13_2_1_1_6 cv_lin6_13_2_1_2_6 cv_lin6_13_2_2_1_6 cv_lin6_13_2_2_2_6
@@ -321,8 +285,8 @@ theorem route_lin6_13_3 : Flight14 13 6 3 1 := by
   interval_cases g
   · exact .both rfl (by decide) cv_lin6_13_3_1_1_0 cv_lin6_13_3_1_2_0 cv_lin6_13_3_2_1_0 cv_lin6_13_3_2_2_0
   · exact .both rfl (by decide) cv_lin6_13_3_1_1_1 cv_lin6_13_3_1_2_1 cv_lin6_13_3_2_1_1 cv_lin6_13_3_2_2_1
-  · exact .both rfl (by decide) cv_lin6_13_3_1_1_2 cv_lin6_13_3_1_2_2 cv_lin6_13_3_2_1_2 cv_lin6_13_3_2_2_2
-  · exact .both rfl (by decide) cv_lin6_13_3_1_1_3 cv_lin6_13_3_1_2_3 cv_lin6_13_3_2_1_3 cv_lin6_13_3_2_2_3
+  · exact .fork rfl (by decide) cv_lin6_13_3_1_1_2 cv_lin6_13_3_1_2_2 cv_lin6_13_3_2_1_2 fork13_3_2
+  · exact .fork rfl (by decide) cv_lin6_13_3_1_1_3 cv_lin6_13_3_1_2_3 cv_lin6_13_3_2_1_3 fork13_3_3
   · exact .both rfl (by decide) cv_lin6_13_3_1_1_4 cv_lin6_13_3_1_2_4 cv_lin6_13_3_2_1_4 cv_lin6_13_3_2_2_4
   · exact .both rfl (by decide) cv_lin6_13_3_1_1_5 cv_lin6_13_3_1_2_5 cv_lin6_13_3_2_1_5 cv_lin6_13_3_2_2_5
   · exact .both rfl (by decide) cv_lin6_13_3_1_1_6 cv_lin6_13_3_1_2_6 cv_lin6_13_3_2_1_6 cv_lin6_13_3_2_2_6
@@ -342,8 +306,8 @@ theorem route_lin6_14_3 : Flight14 14 6 3 1 := by
   intro g hg hn
   interval_cases g
   · exact .fixed cv_lin6_14_3_0_0_0
-  · exact .fixed cv_lin6_14_3_0_0_1
-  · exact .fixed cv_lin6_14_3_0_0_2
+  · exact .pair cv_lin6_14_3_1_0_1 cv_lin6_14_3_2_0_1
+  · exact .pair cv_lin6_14_3_1_0_2 cv_lin6_14_3_2_0_2
   · exact .fixed cv_lin6_14_3_0_0_3
   · exact .fixed cv_lin6_14_3_0_0_4
   · exact .fixed cv_lin6_14_3_0_0_5
@@ -369,7 +333,7 @@ theorem route_lin6_15_3 : Flight14 15 6 3 1 := by
   · exact .fixed cv_lin6_15_3_0_0_3
   · exact .fixed cv_lin6_15_3_0_0_4
   · exact .fixed cv_lin6_15_3_0_0_5
-  · exact .fixed cv_lin6_15_3_0_0_6
+  · exact .pair cv_lin6_15_3_1_0_6 cv_lin6_15_3_2_0_6
 
 theorem route_lin6_16_2 : Flight14 16 6 2 1 := by
   intro g hg hn
@@ -587,7 +551,7 @@ theorem route_quad6_11_2 : Flight14 11 6 2 2 := by
   · exact .fixed cv_quad6_11_2_0_0_1
   · exact .fixed cv_quad6_11_2_0_0_2
   · exact .fixed cv_quad6_11_2_0_0_3
-  · exact .fixed cv_quad6_11_2_0_0_4
+  · exact .pair cv_quad6_11_2_1_0_4 cv_quad6_11_2_2_0_4
   · exact .fixed cv_quad6_11_2_0_0_5
   · exact .fixed cv_quad6_11_2_0_0_6
 
@@ -596,9 +560,9 @@ theorem route_quad6_11_3 : Flight14 11 6 3 2 := by
   interval_cases g
   · exact .fixed cv_quad6_11_3_0_0_0
   · exact .fixed cv_quad6_11_3_0_0_1
-  · exact .fixed cv_quad6_11_3_0_0_2
-  · exact .fixed cv_quad6_11_3_0_0_3
-  · exact .fixed cv_quad6_11_3_0_0_4
+  · exact .pair cv_quad6_11_3_1_0_2 cv_quad6_11_3_2_0_2
+  · exact .pair cv_quad6_11_3_1_0_3 cv_quad6_11_3_2_0_3
+  · exact .pair cv_quad6_11_3_1_0_4 cv_quad6_11_3_2_0_4
   · exact .fixed cv_quad6_11_3_0_0_5
   · exact .fixed cv_quad6_11_3_0_0_6
 
@@ -617,7 +581,7 @@ theorem route_quad6_12_3 : Flight14 12 6 3 2 := by
   intro g hg hn
   interval_cases g
   · exact .fixed cv_quad6_12_3_0_0_0
-  · exact .fixed cv_quad6_12_3_0_0_1
+  · exact .pair cv_quad6_12_3_1_0_1 cv_quad6_12_3_2_0_1
   · exact .fixed cv_quad6_12_3_0_0_2
   · exact .fixed cv_quad6_12_3_0_0_3
   · exact .fixed cv_quad6_12_3_0_0_4
@@ -639,10 +603,10 @@ theorem route_quad6_13_3 : Flight14 13 6 3 2 := by
   intro g hg hn
   interval_cases g
   · exact .fixed cv_quad6_13_3_0_0_0
-  · exact .fixed cv_quad6_13_3_0_0_1
-  · exact .fixed cv_quad6_13_3_0_0_2
-  · exact .fixed cv_quad6_13_3_0_0_3
-  · exact .fixed cv_quad6_13_3_0_0_4
+  · exact .pair cv_quad6_13_3_1_0_1 cv_quad6_13_3_2_0_1
+  · exact .pair cv_quad6_13_3_1_0_2 cv_quad6_13_3_2_0_2
+  · exact .pair cv_quad6_13_3_1_0_3 cv_quad6_13_3_2_0_3
+  · exact .pair cv_quad6_13_3_1_0_4 cv_quad6_13_3_2_0_4
   · exact .fixed cv_quad6_13_3_0_0_5
   · exact .fixed cv_quad6_13_3_0_0_6
 
@@ -708,7 +672,7 @@ theorem route_quad6_16_3 : Flight14 16 6 3 2 := by
   · exact .fixed cv_quad6_16_3_0_0_1
   · exact .fixed cv_quad6_16_3_0_0_2
   · exact .fixed cv_quad6_16_3_0_0_3
-  · exact .fixed cv_quad6_16_3_0_0_4
+  · exact .pair cv_quad6_16_3_1_0_4 cv_quad6_16_3_2_0_4
   · exact .fixed cv_quad6_16_3_0_0_5
   · exact .fixed cv_quad6_16_3_0_0_6
 
@@ -821,12 +785,12 @@ theorem route_quad7_12_2 : Flight14 12 7 2 2 := by
 theorem route_quad7_12_3 : Flight14 12 7 3 2 := by
   intro g hg hn
   interval_cases g
-  · exact .fixed cv_quad7_12_3_0_0_0
-  · exact .fixed cv_quad7_12_3_0_0_1
+  · exact .pair cv_quad7_12_3_1_0_0 cv_quad7_12_3_2_0_0
+  · exact .pair cv_quad7_12_3_1_0_1 cv_quad7_12_3_2_0_1
   · exact .fixed cv_quad7_12_3_0_0_2
   · exact .fixed cv_quad7_12_3_0_0_3
   · exact .fixed cv_quad7_12_3_0_0_4
-  · exact .fixed cv_quad7_12_3_0_0_5
+  · exact .pair cv_quad7_12_3_1_0_5 cv_quad7_12_3_2_0_5
   · exact .fixed cv_quad7_12_3_0_0_6
   · exact .fixed cv_quad7_12_3_0_0_7
 
@@ -834,10 +798,10 @@ theorem route_quad7_13_2 : Flight14 13 7 2 2 := by
   intro g hg hn
   interval_cases g
   · exact .fixed cv_quad7_13_2_0_0_0
-  · exact .fixed cv_quad7_13_2_0_0_1
-  · exact .fixed cv_quad7_13_2_0_0_2
-  · exact .fixed cv_quad7_13_2_0_0_3
-  · exact .fixed cv_quad7_13_2_0_0_4
+  · exact .pair cv_quad7_13_2_1_0_1 cv_quad7_13_2_2_0_1
+  · exact .pair cv_quad7_13_2_1_0_2 cv_quad7_13_2_2_0_2
+  · exact .pair cv_quad7_13_2_1_0_3 cv_quad7_13_2_2_0_3
+  · exact .pair cv_quad7_13_2_1_0_4 cv_quad7_13_2_2_0_4
   · exact .fixed cv_quad7_13_2_0_0_5
   · exact .fixed cv_quad7_13_2_0_0_6
   · exact .fixed cv_quad7_13_2_0_0_7
@@ -870,11 +834,11 @@ theorem route_quad7_14_3 : Flight14 14 7 3 2 := by
   intro g hg hn
   interval_cases g
   · exact .fixed cv_quad7_14_3_0_0_0
-  · exact .fixed cv_quad7_14_3_0_0_1
-  · exact .fixed cv_quad7_14_3_0_0_2
-  · exact .fixed cv_quad7_14_3_0_0_3
-  · exact .fixed cv_quad7_14_3_0_0_4
-  · exact .fixed cv_quad7_14_3_0_0_5
+  · exact .pair cv_quad7_14_3_1_0_1 cv_quad7_14_3_2_0_1
+  · exact .pair cv_quad7_14_3_1_0_2 cv_quad7_14_3_2_0_2
+  · exact .pair cv_quad7_14_3_1_0_3 cv_quad7_14_3_2_0_3
+  · exact .pair cv_quad7_14_3_1_0_4 cv_quad7_14_3_2_0_4
+  · exact .pair cv_quad7_14_3_1_0_5 cv_quad7_14_3_2_0_5
   · exact .fixed cv_quad7_14_3_0_0_6
   · exact .fixed cv_quad7_14_3_0_0_7
 
@@ -896,8 +860,8 @@ theorem route_quad7_15_3 : Flight14 15 7 3 2 := by
   · exact .fixed cv_quad7_15_3_0_0_0
   · exact .fixed cv_quad7_15_3_0_0_1
   · exact .fixed cv_quad7_15_3_0_0_2
-  · exact .fixed cv_quad7_15_3_0_0_3
-  · exact .fixed cv_quad7_15_3_0_0_4
+  · exact .pair cv_quad7_15_3_1_0_3 cv_quad7_15_3_2_0_3
+  · exact .pair cv_quad7_15_3_1_0_4 cv_quad7_15_3_2_0_4
   · exact .fixed cv_quad7_15_3_0_0_5
   · exact .fixed cv_quad7_15_3_0_0_6
   · exact .fixed cv_quad7_15_3_0_0_7
@@ -918,11 +882,11 @@ theorem route_quad7_16_3 : Flight14 16 7 3 2 := by
   intro g hg hn
   interval_cases g
   · exact .fixed cv_quad7_16_3_0_0_0
-  · exact .fixed cv_quad7_16_3_0_0_1
-  · exact .fixed cv_quad7_16_3_0_0_2
-  · exact .fixed cv_quad7_16_3_0_0_3
-  · exact .fixed cv_quad7_16_3_0_0_4
-  · exact .fixed cv_quad7_16_3_0_0_5
+  · exact .pair cv_quad7_16_3_1_0_1 cv_quad7_16_3_2_0_1
+  · exact .pair cv_quad7_16_3_1_0_2 cv_quad7_16_3_2_0_2
+  · exact .pair cv_quad7_16_3_1_0_3 cv_quad7_16_3_2_0_3
+  · exact .pair cv_quad7_16_3_1_0_4 cv_quad7_16_3_2_0_4
+  · exact .pair cv_quad7_16_3_1_0_5 cv_quad7_16_3_2_0_5
   · exact .fixed cv_quad7_16_3_0_0_6
   · exact False.elim (hn (by unfold excludedSlope; decide))
 
@@ -943,47 +907,47 @@ theorem route_quad7_17_3 : Flight14 17 7 3 2 := by
   interval_cases g
   · exact False.elim (hn (by unfold excludedSlope; decide))
   · exact False.elim (hn (by unfold excludedSlope; decide))
-  · exact .fixed cv_quad7_17_3_0_0_2
-  · exact .fixed cv_quad7_17_3_0_0_3
-  · exact .fixed cv_quad7_17_3_0_0_4
-  · exact .fixed cv_quad7_17_3_0_0_5
+  · exact .pair cv_quad7_17_3_1_0_2 cv_quad7_17_3_2_0_2
+  · exact .pair cv_quad7_17_3_1_0_3 cv_quad7_17_3_2_0_3
+  · exact .pair cv_quad7_17_3_1_0_4 cv_quad7_17_3_2_0_4
+  · exact .pair cv_quad7_17_3_1_0_5 cv_quad7_17_3_2_0_5
   · exact False.elim (hn (by unfold excludedSlope; decide))
   · exact False.elim (hn (by unfold excludedSlope; decide))
 
 theorem route_seven7_14_3 : Plain14 14 7 := by
   intro g hg hn
   interval_cases g
-  · exact cv_seven7_14_3_0_0_0
-  · exact cv_seven7_14_3_0_0_1
-  · exact cv_seven7_14_3_0_0_2
-  · exact cv_seven7_14_3_0_0_3
-  · exact cv_seven7_14_3_0_0_4
-  · exact cv_seven7_14_3_0_0_5
-  · exact cv_seven7_14_3_0_0_6
-  · exact cv_seven7_14_3_0_0_7
+  · exact .fixed cv_seven7_14_3_0_0_0
+  · exact .fixed cv_seven7_14_3_0_0_1
+  · exact .pair cv_seven7_14_3_1_0_2 cv_seven7_14_3_2_0_2
+  · exact .pair cv_seven7_14_3_1_0_3 cv_seven7_14_3_2_0_3
+  · exact .fixed cv_seven7_14_3_0_0_4
+  · exact .pair cv_seven7_14_3_1_0_5 cv_seven7_14_3_2_0_5
+  · exact .pair cv_seven7_14_3_1_0_6 cv_seven7_14_3_2_0_6
+  · exact .pair cv_seven7_14_3_1_0_7 cv_seven7_14_3_2_0_7
 
 theorem route_seven7_15_3 : Plain14 15 7 := by
   intro g hg hn
   interval_cases g
-  · exact cv_seven7_15_3_0_0_0
-  · exact cv_seven7_15_3_0_0_1
-  · exact cv_seven7_15_3_0_0_2
-  · exact cv_seven7_15_3_0_0_3
-  · exact cv_seven7_15_3_0_0_4
-  · exact cv_seven7_15_3_0_0_5
-  · exact cv_seven7_15_3_0_0_6
-  · exact cv_seven7_15_3_0_0_7
+  · exact .fixed cv_seven7_15_3_0_0_0
+  · exact .fixed cv_seven7_15_3_0_0_1
+  · exact .fixed cv_seven7_15_3_0_0_2
+  · exact .fixed cv_seven7_15_3_0_0_3
+  · exact .fixed cv_seven7_15_3_0_0_4
+  · exact .fixed cv_seven7_15_3_0_0_5
+  · exact .fixed cv_seven7_15_3_0_0_6
+  · exact .fixed cv_seven7_15_3_0_0_7
 
 theorem route_seven7_16_3 : Plain14 16 7 := by
   intro g hg hn
   interval_cases g
-  · exact cv_seven7_16_3_0_0_0
-  · exact cv_seven7_16_3_0_0_1
-  · exact cv_seven7_16_3_0_0_2
-  · exact cv_seven7_16_3_0_0_3
-  · exact cv_seven7_16_3_0_0_4
-  · exact cv_seven7_16_3_0_0_5
-  · exact cv_seven7_16_3_0_0_6
+  · exact .fixed cv_seven7_16_3_0_0_0
+  · exact .fixed cv_seven7_16_3_0_0_1
+  · exact .fixed cv_seven7_16_3_0_0_2
+  · exact .fixed cv_seven7_16_3_0_0_3
+  · exact .fixed cv_seven7_16_3_0_0_4
+  · exact .fixed cv_seven7_16_3_0_0_5
+  · exact .fixed cv_seven7_16_3_0_0_6
   · exact False.elim (hn (by unfold excludedSlope; decide))
 
 theorem route_seven7_17_3 : Plain14 17 7 := by
@@ -991,10 +955,10 @@ theorem route_seven7_17_3 : Plain14 17 7 := by
   interval_cases g
   · exact False.elim (hn (by unfold excludedSlope; decide))
   · exact False.elim (hn (by unfold excludedSlope; decide))
-  · exact cv_seven7_17_3_0_0_2
-  · exact cv_seven7_17_3_0_0_3
-  · exact cv_seven7_17_3_0_0_4
-  · exact cv_seven7_17_3_0_0_5
+  · exact .fixed cv_seven7_17_3_0_0_2
+  · exact .fixed cv_seven7_17_3_0_0_3
+  · exact .fixed cv_seven7_17_3_0_0_4
+  · exact .fixed cv_seven7_17_3_0_0_5
   · exact False.elim (hn (by unfold excludedSlope; decide))
   · exact False.elim (hn (by unfold excludedSlope; decide))
 

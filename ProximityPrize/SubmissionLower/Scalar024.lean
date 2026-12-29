@@ -255,8 +255,8 @@ structure Seed (f : Family) (y : K → Coord → E)
   ne : R ≠ 0
   degree : R.totalDegree ≤ 95
   banded : bandMax R ≤ 282
-  order : index R ≤ 38
-  height : altitude 131071 R < 70*178334
+  order : index R ≤ 39
+  height : altitude 131071 R < 70*178324
   vanishes : ∀ z ∈ f.labels,eval (y z) (toE R) = 0
   count : 24720000000000000 = f.labels.card
 
@@ -277,16 +277,16 @@ theorem degree_pos : 0 < H.totalDegree := by
 theorem typeCap : TypeCap (toE H) H.totalDegree (index H) :=
   ⟨local_prime h.prime h.degree_pos,base_degree _,base_index _⟩
 
-theorem short_height (hr : Seed f y R) : altitude 131071 H < 70*178334 :=
+theorem short_height (hr : Seed f y R) : altitude 131071 H < 70*178324 :=
   (altitude_factors _ hr.ne h.divides).trans_lt hr.height
 
-theorem box (hr : Seed f y R) : PolyBox k (70*178334) (toE H) :=
+theorem box (hr : Seed f y R) : PolyBox k (70*178324) (toE H) :=
   polyBox_map (altitude_iff.mp (h.short_height hr).le)
 
 theorem degree (hr : Seed f y R) : H.totalDegree ≤ 95 :=
   (degree_factor hr.ne h.divides).trans hr.degree
 
-theorem bound (hr : Seed f y R) : index H ≤ 38 :=
+theorem bound (hr : Seed f y R) : index H ≤ 39 :=
   (index_factor hr.ne h.divides).trans hr.order
 
 theorem short (hr : Seed f y R) : ShortEq k (toE H) :=
@@ -490,7 +490,7 @@ structure Excess (f : Family) (y : K → Coord → E)
   large : W.price (index H) < (sites f y D H).card
 
 theorem Seed.search (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
-    (hl : 95 + W.price (38-index D) < (rest f y D).card) :
+    (hl : 95 + W.price (39-index D) < (rest f y D).card) :
     ∃ H, Excess f y R D H W := by
   obtain ⟨F,rfl⟩ := hd
   have hn := h.ne
@@ -504,7 +504,7 @@ theorem Seed.search (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
   have hb := (degree_factor hn (dvd_mul_left F D)).trans h.degree
   have hi := h.order
   rw [index_mul (left_ne_zero_of_mul hn) ht] at hi
-  have hu := W.price_mono (show index F ≤ 38-index D by omega)
+  have hu := W.price_mono (show index F ≤ 39-index D by omega)
   by_contra! hh
   have ht' : ∀ H,Atom F H → (locus y (rest f y D) H).card ≤ W.price (index H) := by
     intro H hH
@@ -574,7 +574,7 @@ theorem focus (g : Concrete k f y) (hr : Seed f y R) (hw : W.Checked)
   have hu := hd.prior.index
   rw [base_degree] at hb
   rw [base_index] at hu
-  have guard : W.r=9 → index H=34 → H.totalDegree=86 → 3 ∉ (toE H).vars → 2 ∈ (toE H).vars := by
+  have guard : W.r=9 → index H=35 → H.totalDegree=86 → 3 ∉ (toE H).vars → 2 ∈ (toE H).vars := by
     intro hr₀ hu₀ he h3
     exact band_restrict hr.ne hr.banded h.joint (by omega) (by omega) he h3
   obtain ⟨hf,_,hl⟩ := hw.focus g h.incidence hd.prior
@@ -631,7 +631,7 @@ variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
 def target : ℕ := 24720000000000000
 
 theorem Seed.retry (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
-    (hl : (hits f y D).card + 95 + W.price (38-index D) < target) :
+    (hl : (hits f y D).card + 95 + W.price (39-index D) < target) :
     ∃ H, Excess f y R D H W := by
   apply h.search g hd
   have he := sum_rest f y D
@@ -661,7 +661,7 @@ theorem Seed.retry_two {V : Trial}
     (hr : Seed f y R) (g : Setup f y)
     (h : Excess f y R D H W) (hD : Rich f y R D n)
     (hl : (hits f y D).card ≤ i) (hh : (hits f y H).card ≤ j)
-    (he : i+j+95+V.price (38-index D-index H) < target) :
+    (he : i+j+95+V.price (39-index D-index H) < target) :
     ∃ G,Excess f y R (D*H) G V := by
   apply hr.retry g h.joint
   rw [hits,locus_mul,index_mul hD.prime.ne_zero h.prime.ne_zero,←Nat.sub_sub]

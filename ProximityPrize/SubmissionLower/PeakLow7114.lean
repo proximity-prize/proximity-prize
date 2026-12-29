@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.EdgeProof
 import ProximityPrize.SubmissionLower.Paid
 import ProximityPrize.SubmissionLower.Gate7101
 set_option Elab.async false
@@ -8,11 +9,65 @@ set_option maxHeartbeats 36000000
 noncomputable section
 namespace Aster71.Tests
 open Layers
-def taxBox7 : Trial := ⟨1500,27,10,73,[6,3,1]⟩
-def taxBox7H : List (List Window) := [r103 2 0x8202380a15c56304b023de42200486cb7914a600f07807,r103 1 0x220076b65ced58c00788f04,r103 1 0x2080a87e25e458c00a58f02,r103 1 0x2080ceec7ec358c00e78f02,r103 1 0x2080f631fc1c58c01298f03,r103 1 0x20811e7c577b58c016b8f03,r103 1 0x208147f5254758c01ad8f03,r103 1 0x208172c2a38758c01ef8f04,r103 1 0x20819f080b3d58c02318f04,r103 1 0x2081cce5b89458c02738f04,r103 1 0x2081fc79471e58c02b58f05,r103 1 0x2083bce80f5158c02f78f05,r103 1 0x20846810387258c03398f05,r103 1 0x2084c1fb7f0258c037b8f06,r103 1 0x20851e3cac2f58c03bd8f06,r103 1 0x20857cedc9ea58c03ff8f06,r103 1 0x2085de27093358c04418f07,r103 1 0x208641fed20858c04838f07,r103 1 0x2086a889d4c358c04c58f07,r103 1 0x208711db1c8058c05078f08,r103 1 0x20877e04225958c05498f08,r103 1 0x2087ed14e11958c058b8f08,r103 1 0x20885f1be92f58c05cd8f09,r103 1 0x2088d426749658c060f8f09,r103 1 0x20894c407a8358c06518f09,r103 1 0x2089c774c2a858c06938f0a,r103 1 0x220a45ccf7eb58c06d58f0a,r103 1 0x208b8bb72a4f58c07178f0a,r103 1 0x220c17d07dcc58c07598f0b,r103 1 0x220ca73aae0458c079b8f0b,r103 1 0x220d39fc6c6758c07dd8f0b,r103 1 0x220dd01b95ee58c081f8f0c,r103 1 0x220e699d40e258c08618f0c,r103 1 0x220f0685c9da58c08a38f0c,r103 1 0x220fa6d8dffd58c08e58f0d,r103 1 0x22104a99907a58c09278f0d,r103 1 0x2210f1ca514f58c09698f0d,r103 1 0x22119c6d0b5658c09ab8f0e,r103 1 0x22124a8323a858c09ed8f0e,r103 1 0x2212fc0d845658c0a2f8f0e,r103 1 0x2213b10ca48e58c0a718f0f,r103 1 0x22146980901e58c0ab38f0f,r103 1 0x22152568ee7c58c0af58f0f,r103 1 0x2215e4c5093a58c0b378f10,r103 1 0x2216a793d20b58c0b798f10,r103 1 0x22176dd3e84f58c0bbb8f10,r103 1 0x221837839e3658c0bfd8f11,r103 1 0x221904a0fd7b58c0c3f8f11,r103 1 0x221aa19394ef58c0c818f11,r103 1 0x221b7abe711f58c0cc38f12,r103 1 0x221c575ffc1958c0d058f12,r103 1 0x221d37755a0258c0d478f12,r103 1 0x221e1afb767858c0d898f13,r103 1 0x221f01ef07a258c0dcb8f13,r103 1 0x221fec4c910358c0e0d8f13,r103 1 0x2220da10661558c0e4f8f14]
-def taxBox7F : List (List Window) := [r103 1 0x7001,r103 1 0x7002,r103 1 0x7002,r103 1 0x7002,r103 1 0x7003,r103 1 0x7003,r103 1 0x7003,r103 1 0x7004,r103 1 0x7004,r103 1 0x7004,r103 1 0x7005,r103 1 0x7005,r103 1 0x7005,r103 1 0x7006,r103 1 0x7006,r103 1 0x7006,r103 1 0x7007,r103 1 0x7007,r103 1 0x7007,r103 1 0x7008,r103 1 0x7008,r103 1 0x7008,r103 1 0x7009,r103 1 0x7009,r103 1 0x7009,r103 1 0x700a,r103 1 0x700a,r103 1 0x700a,r103 1 0x2086d8d60db84560759700b,r103 1 0x208727137a1e456079b700b,r103 1 0x208776f7fe0645607dd700b,r103 1 0x2087c8864508456081f700c,r103 1 0x20881bc08e234560861700c,r103 1 0x208870a8b1d045608a3700c,r103 1 0x2088c74027ce45608e5700d,r103 1 0x20891f880c9f4560927700d,r103 1 0x2089798126b44560969700d,r103 1 0x2089d52beb5645609ab700e,r103 1 0x208a3288833d45609ed700e,r103 1 0x208a9196cee44560a2f700e,r103 1 0x208af2566a984560a71700f,r103 1 0x208b54c6b2424560ab3700f,r103 1 0x208bb8e6c4f44560af5700f,r103 1 0x208c1eb5883b4560b377010,r103 1 0x208c8631ab304560b797010,r103 1 0x208cef59a95d4560bbb7010,r103 1 0x208d5a2bcd694560bfd7011]
-theorem taxBox7Valid : Taxed taxBox7 143 58 := taxTest.sound (M:=taxBox7H) (N:=taxBox7F) (by decide +kernel)
+def taxBox7 : Trial := ⟨1500,27,10,73,[6, 3, 1]⟩
+def taxBox7H : List (List Window) := [r103 2 0x82023782181563042423dac220043fc3be641a00f06a07,r103 1 0x220076a122c358c00788f04,r103 1 0x2200a86032a758c00a58f02,r103 1 0x2080cec8022e58c00e78f02,r103 1 0x2080f60701b658c01298f03,r103 1 0x20811e4aeb8f58c016b8f03,r103 1 0x208147bd54c158c01ad8f03,r103 1 0x208172847b9758c01ef8f04,r103 1 0x20819ec398f058c02318f04,r103 1 0x2081cc9b086a58c02738f04,r103 1 0x2081fc2864a658c02b58f05,r103 1 0x2083bc141ad258c02f78f05,r103 1 0x208467c014bb58c03398f05,r103 1 0x2084c1a6685158c037b8f06,r103 1 0x20851de2ba1d58c03bd8f06,r103 1 0x20857c8f141258c03ff8f06,r103 1 0x2085ddc3a70158c04418f07,r103 1 0x20864196da9558c04838f07,r103 1 0x2086a81d5eb058c04c58f07,r103 1 0x2087116a3dda58c05078f08,r103 1 0x20877d8ef08058c05498f08,r103 1 0x2087ec9b70ac58c058b8f08,r103 1 0x20885e9e4df758c05cd8f09,r103 1 0x2088d3a4c17f58c060f8f09,r103 1 0x20894bbac18d58c06518f09,r103 1 0x2089c6eb14e258c06938f0a,r103 1 0x220a453f657258c06d58f0a,r103 1 0x220b8b17f53558c07178f0a,r103 1 0x220c172d1b9158c07598f0b,r103 1 0x220ca6932da758c079b8f0b,r103 1 0x220d3950dbf358c07dd8f0b,r103 1 0x220dcf6c028158c081f8f0c,r103 1 0x220e68e9b6ae58c08618f0c,r103 1 0x220f05ce542c58c08a38f0c,r103 1 0x220fa61d894358c08e58f0d,r103 1 0x221049da624858c09278f0d,r103 1 0x2210f107546858c09698f0d,r103 1 0x22119ba647b158c09ab8f0e,r103 1 0x221249b8a07858c09ed8f0e,r103 1 0x2212fb3f481458c0a2f8f0e,r103 1 0x2213b03ab4fd58c0a718f0f,r103 1 0x221468aaf25658c0ab38f0f,r103 1 0x2215248fa6f058c0af58f0f,r103 1 0x2215e3e81bc158c0b378f10,r103 1 0x212120de6bb358c0e0d8f10,r103 1 0x2121c85ffcd558c0e0d8f10,r103 1 0x2122705f103d58c0e0d8f11,r103 1 0x212318dc6f0b58c0e0d8f11,r103 1 0x2123c1d8ce5c58c0e0d8f11,r103 1 0x21246b54d0fd58c0e0d8f12,r103 1 0x2125155108fc58c0e0d8f12,r103 1 0x2125bfcdf90858c0e0d8f12,r103 1 0x21266acc15b758c0e0d8f13,r103 1 0x2127164bc6a958c0e0d8f13,r103 1 0x2127c24d679158c0e0d8f13,r103 1 0x2128ddf84fba58c0e4f8f14]
+def taxBox7F : List (List Window) := [r103 1 0x7201,r103 1 0x7202,r103 1 0x7202,r103 1 0x7202,r103 1 0x7203,r103 1 0x7203,r103 1 0x7203,r103 1 0x7204,r103 1 0x7204,r103 1 0x7204,r103 1 0x7205,r103 1 0x7205,r103 1 0x7205,r103 1 0x7206,r103 1 0x7206,r103 1 0x7206,r103 1 0x7207,r103 1 0x7207,r103 1 0x7207,r103 1 0x7208,r103 1 0x7208,r103 1 0x7208,r103 1 0x7209,r103 1 0x7209,r103 1 0x7209,r103 1 0x720a,r103 1 0x720a,r103 1 0x720a,r103 1 0x2086ed07674f46a0759720b,r103 1 0x20873c759ec546a079b720b,r103 1 0x20878d95b16946a07dd720b,r103 1 0x2087e06a5f4246a081f720c,r103 1 0x208834f5f9f446a0861720c,r103 1 0x20888b3a6b0d46a08a3720c,r103 1 0x2088e33939f746a08e5720d,r103 1 0x20893cf391a546a0927720d,r103 1 0x2089986a45eb46a0969720d,r103 1 0x2089f59dd88146a09ab720e,r103 1 0x208a548e7dc346a09ed720e,r103 1 0x208ab53c212346a0a2f720e,r103 1 0x208b17a6694d46a0a71720f,r103 1 0x208b7bccbc1046a0ab3720f,r103 1 0x208be1ae41ff46a0af5720f,r103 1 0x208c4949e9d646a0b377210,r103 1 0x208cb29e6b9d46a0b797210,r103 1 0x208d1daa4ba146a0bbb7210,r103 1 0x208d8a6bdd2b46a0bfd7211,r103 1 0x208df8e1450846a0c3f7211]
+theorem taxBox7Valid : Taxed taxBox7 143 58 := Quick.taxTest.sound (M:=taxBox7H) (N:=taxBox7F) (by decide +kernel)
+def boxTry12 : Trial := ⟨1670,8,12,105,[8, 3]⟩
+def boxTry12H : List (List Window) := [r103 2 0x820156ebd7e177015e25c90220028e0b3a415401402309,r103 2 0x82035d1f6f697702ee25d3022005a51a1822e400784b04,r103 2 0x820453c6b14177052825e142200aa70a45751e00a58402,r103 1 0x2200e00d7d545dc00e79702,r103 1 0x20810a783dca5dc01299703,r103 1 0x208135f002825dc016b9703,r103 1 0x208162a025645dc01ad9703,r103 1 0x208190b09d8f5dc01ef9704,r103 1 0x2081c04657305dc02319704,r103 1 0x2081f1835d275dc02739704,r103 1 0x20822486f47e5dc02b59705,r103 1 0x2202596db5b75dc02f79705,r103 1 0x22029051a8325dc03399705,r103 1 0x208523378cfc5dc037b9706,r103 1 0x208586385c795dc03bd9706,r103 1 0x2085ebc239045dc03ff9706,r103 1 0x208653eef5915dc04419707,r103 1 0x2086bed695255dc04839707,r103 1 0x20872c8f5b015dc04c59707,r103 1 0x20879d2ddbff5dc05079708,r103 1 0x220810c510e05dc05499708,r103 1 0x2208876669335dc058b9708,r103 1 0x22090121dea65dc05cd9709,r103 1 0x22097e06086d5dc060f9709,r103 1 0x2209fe202e975dc06519709,r103 1 0x220a817c5d195dc0693970a,r103 1 0x220b082576675dc06d5970a,r103 1 0x220c667500d95dc0717970a,r103 1 0x220cfbc1c36a5dc0759970b,r103 1 0x220d948c5f595dc079b970b,r103 1 0x220e30dc9bbf5dc07dd970b,r103 1 0x220ed0b95f985dc081f970c,r103 1 0x220f7428bfce5dc0861970c,r103 1 0x22101b300c8d5dc08a3970c,r103 1 0x2210c5d3dddd5dc08e5970d,r103 1 0x221174181f7f5dc0927970d,r103 1 0x221226001c1c5dc0969970d,r103 1 0x2212db8e87be5dc09ab970e,r103 1 0x221394c5899d5dc09ed970e,r103 1 0x221451a6c54b5dc0a2f970e,r103 1 0x2215123363445dc0a71970f,r103 1 0x2215d66c18e15dc0ab3970f,r103 1 0x22169e512fc95dc0af5970f,r103 1 0x221769e28cd15dc0b379710,r103 1 0x2298391fb6675dc0b799710,r103 1 0x22990c07da7e5dc0bbb9710,r103 1 0x2299e299d4185dc0bfd9711,r103 1 0x229abcd4305a5dc0c3f9711,r103 1 0x229c76bf14405dc0c819711,r103 1 0x229d5dd900655dc0cc39712,r103 1 0x229e48a6b3c85dc0d059712,r103 1 0x229f3725c9a85dc0d479712,r103 1 0x22a02953a0bc5dc0d899713,r103 1 0x22a11f2d5e905dc0dcb9713,r103 1 0x22a218aff29a5dc0e0d9713,r103 1 0x22a315d819165dc0e4f9714,r103 1 0x22a416a25dab5dc0e919714,r103 1 0x22a51b0b1de05dc0ed39714,r103 1 0x22a6230e8b5f5dc0f159715,r103 1 0x23272ea8ae115dc0f579715,r103 1 0x23283dd566095dc0f999715]
+def boxTry12F : List (List Window) := [r103 1 0x7c01,r103 1 0x7c02,r103 1 0x7c02,r103 1 0x7c02,r103 1 0x7c03,r103 1 0x7c03,r103 1 0x7c03,r103 1 0x7c04,r103 1 0x7c04,r103 1 0x7c04,r103 1 0x7c05,r103 1 0x7c05,r103 1 0x7c05,r103 1 0x7c06,r103 1 0x7c06,r103 1 0x7c06,r103 1 0x7c07,r103 1 0x7c07,r103 1 0x7c07,r103 1 0x7c08,r103 1 0x7c08,r103 1 0x7c08,r103 1 0x7c09,r103 1 0x7c09,r103 1 0x7c09,r103 1 0x7c0a,r103 1 0x7c0a,r103 1 0x7c0a,r103 1 0x220798a1deba4ce07597c0b]
+theorem boxTry12OK : Rated boxTry12 151 63 := Quick.ratedTest.sound (M:=boxTry12H) (N:=boxTry12F) (by decide +kernel)
+def last12 : Trial := ⟨1560,16,15,105,[6, 3]⟩
+def last12H : List (List Window) := [r103 1 0x2200509f5a7858c00f08f07,r103 1 0x220078f654b458c00788f04,r103 1 0x2080aba8578658c00a58f02,r103 1 0x2080d2c36c3058c00e78f02,r103 1 0x2080fab1ba7758c01298f03,r103 1 0x208123a069ea58c016b8f03,r103 1 0x20814db88d5d58c01ad8f03,r103 1 0x2081791ff72e58c01ef8f04,r103 1 0x2081a5f98c8658c02318f04,r103 1 0x2081d4656d6f58c02738f04,r103 1 0x208204810fdc58c02b58f05,r103 1 0x2082366758c858c02f78f05,r103 1 0x20826a30b76f58c03398f05,r103 1 0x2084d64e2eb358c037b8f06,r103 1 0x208533a8b3f758c03bd8f06,r103 1 0x2085936ae6d558c03ff8f06,r103 1 0x2085f5acf16558c04418f07,r103 1 0x20865a8540dd58c04838f07,r103 1 0x2086c208958858c04c58f07,r103 1 0x20872c4a13ea58c05078f08,r103 1 0x2087995b56a758c05498f08,r103 1 0x2088094c810458c058b8f08,r103 1 0x20887c2c51af58c05cd8f09,r103 1 0x2088f208359258c060f8f09,r103 1 0x20896aec5a8d58c06518f09,r103 1 0x2089e6e3c1d258c06938f0a,r103 1 0x220a65f851d458c06d58f0a,r103 1 0x220bb016d38358c07178f0a,r103 1 0x220c3cf8c00558c07598f0b,r103 1 0x220ccd24f6d358c079b8f0b,r103 1 0x220d60a266e258c07dd8f0b,r103 1 0x220df7772a9158c081f8f0c,r103 1 0x220e91a8951358c08618f0c,r103 1 0x220f2f3b3f1d58c08a38f0c,r103 1 0x220fd03312e758c08e58f0d,r103 1 0x22107493577158c09278f0d,r103 1 0x22111c5ebb1e58c09698f0d,r103 1 0x2211c7975da058c09ab8f0e,r103 1 0x2212763ed94058c09ed8f0e,r103 1 0x221328564b8a58c0a2f8f0e,r103 1 0x2213ddde5d6058c0a718f0f,r103 1 0x221496d74a7d58c0ab38f0f,r103 1 0x22155340e87358c0af58f0f,r103 1 0x2216131aad2858c0b378f10,r103 1 0x2216d663b4da58c0b798f10,r103 1 0x22179d1ac7b458c0bbb8f10,r103 1 0x2122bb6b25d558c0e0d8f11,r103 1 0x21236504860558c0e0d8f11,r103 1 0x21240f1b922958c0e0d8f11,r103 1 0x2124b9b0f2ba58c0e0d8f12,r103 1 0x212564c53f3558c0e0d8f12,r103 1 0x21261058ff8158c0e0d8f12,r103 1 0x2126bc6cad3758c0e0d8f13,r103 1 0x21276900b4ca58c0e0d8f13,r103 1 0x21281615769258c0e0d8f13,r103 1 0x2129327a9aff58c0e4f8f14,r103 1 0x212a52bd932458c0e918f14,r103 1 0x212b76dad62358c0ed38f14]
+def last12F : List (List Window) := [r103 1 0x7801,r103 1 0x7802,r103 1 0x7802,r103 1 0x7802,r103 1 0x7803,r103 1 0x7803,r103 1 0x7803,r103 1 0x7804,r103 1 0x7804,r103 1 0x7804,r103 1 0x7805,r103 1 0x7805,r103 1 0x7805,r103 1 0x7806,r103 1 0x7806,r103 1 0x7806,r103 1 0x7807,r103 1 0x7807,r103 1 0x7807,r103 1 0x7808,r103 1 0x7808,r103 1 0x7808,r103 1 0x7809,r103 1 0x7809,r103 1 0x7809,r103 1 0x780a,r103 1 0x780a,r103 1 0x780a,r103 1 0x208743b9c39f4a60759780b,r103 1 0x20879756324d4a6079b780b,r103 1 0x2207ecc13f964a607dd780b,r103 1 0x208843fe08fd4a6081f780c,r103 1 0x20889d0f38564a60861780c,r103 1 0x2088f7f70a794a608a3780c,r103 1 0x208954b755a14a608e5780d,r103 1 0x2089b3518f6c4a60927780d,r103 1 0x208a13c6d28e4a60969780d,r103 1 0x208a7617e4314a609ab780e,r103 1 0x208ada4538f54a609ed780e,r103 1 0x208b404ef9b44a60a2f780e,r103 1 0x208ba83507eb4a60a71780f,r103 1 0x208c11f701dd4a60ab3780f,r103 1 0x208c7d9446744a60af5780f,r103 1 0x208ceb0bf8dc4a60b377810,r103 1 0x208d5a5d03de4a60b797810,r103 1 0x208dcb861d014a60bbb7810]
+theorem last12OK : Taxed last12 143 60 := Quick.taxTest.sound (M:=last12H) (N:=last12F) (by decide +kernel)
 end Aster71.Tests
+namespace Aster71.Biv
+
+
+theorem twin_7_25 : Contact.TwinPlan 25 7 16520000000000000 145 61 :=
+  twinTest.sound (xs:=[
+    ⟨4827839,1531,887,1377,9,146,2,1,7095,623262817600⟩,
+    ⟨5706368,1805,865,1479,5,135,1,1,19099,1145631318543⟩]) (by decide +kernel)
+
+theorem twin_12_8 : Contact.TwinPlan 8 12 28320000000000000 151 63 :=
+  twinTest.sound (xs:=[
+    ⟨1847866,1318,500,1080,10,163,6,32,4143,2960289773976⟩,
+    ⟨2239743,1549,588,1270,10,157,4,1,526,195085824042⟩,
+    ⟨2532825,1549,588,1270,9,167,4,1,590,205112269034⟩,
+    ⟨2812027,1549,588,1270,8,157,3,1,923,222765677105⟩,
+    ⟨3219912,1496,613,1227,7,166,3,1,1126,241792347834⟩,
+    ⟨3566480,1496,613,1227,6,147,2,1,2003,274909578398⟩]) (by decide +kernel)
+
+theorem twin_12_9 : Contact.TwinPlan 9 12 28320000000000000 151 63 :=
+  twinTest.sound (xs:=[
+    ⟨2007378,1522,577,1189,6,134,2,1,1838,218262874631⟩,
+    ⟨2331217,1469,601,1205,9,146,3,1,868,194962623352⟩,
+    ⟨2722820,1469,601,1205,8,155,3,1,941,207109505314⟩,
+    ⟨3159269,1469,601,1205,7,165,3,1,1028,222094823712⟩,
+    ⟨3676924,1207,530,989,5,171,3,1,630,124315596690⟩,
+    ⟨3744804,1522,577,1187,3,153,2,1,2176,270868930174⟩]) (by decide +kernel)
+
+theorem twin_12_10 : Contact.TwinPlan 10 12 28320000000000000 151 63 :=
+  twinTest.sound (xs:=[
+    ⟨2143907,1496,567,1227,10,164,5,1,348,163786683425⟩,
+    ⟨2448713,1496,567,1227,9,166,4,1,471,175081237232⟩,
+    ⟨2727333,1496,567,1226,8,159,3,4,2937,762271764220⟩,
+    ⟨3103893,1442,590,1183,7,165,3,1,927,204593275995⟩,
+    ⟨3413302,1442,590,1183,6,146,2,1,1692,233100803516⟩,
+    ⟨3923128,1332,638,1093,5,149,2,1,2112,252371502646⟩]) (by decide +kernel)
+
+theorem twin_12_11 : Contact.TwinPlan 11 12 28320000000000000 151 63 :=
+  twinTest.sound (xs:=[
+    ⟨2388874,1451,559,1160,6,135,2,1,1569,193298365929⟩,
+    ⟨2691046,1470,557,1206,8,156,3,1,681,175799870935⟩,
+    ⟨3019829,1417,580,1162,7,162,3,1,871,188472576499⟩,
+    ⟨3381970,1204,493,986,5,146,2,1,810,112356988375⟩,
+    ⟨4101452,1052,557,863,4,154,2,1,1044,123781389000⟩]) (by decide +kernel)
+
+
+end Aster71.Biv
+
 end
 section
 set_option linter.all false
@@ -136,9 +191,9 @@ private theorem reject_boostedBox {k E : Type} [Field k] [Field E]
       have hte : boxTry7.t ≤ Raw.index H := by rw [hu7]; decide
       have hah : Ahead H.totalDegree (Raw.index H) (primary.price (Raw.index H)) boxTry7.z := by
         rw [hu7, hb25]; decide +kernel
-      have hbd : 66000000000000000 + 251 + boxTry7.price 61 < target := by decide +kernel
+      have hbd : 66000000000000000 + 256 + boxTry7.price 61 < target := by decide +kernel
       obtain ⟨G, hG⟩ := hF.retry_cap (W:=boxTry7) q.toSetup h'.divides hy
-        (lt_of_le_of_lt (Nat.add_le_add_right (Nat.add_le_add_right hn₀ 251) _) hbd)
+        (lt_of_le_of_lt (Nat.add_le_add_right (Nat.add_le_add_right hn₀ 256) _) hbd)
       obtain ⟨hg, hk⟩ := hG.focus q hF PassboxTry7.valid (h'.reserve q.toSetup hre hte hah.sound)
       by_cases hgr0 : graphI G.totalDegree (Raw.index G) (boxTry7.price (Raw.index G)) true
       · exact hg.reject q hF (graph_sound hgr0)
@@ -147,7 +202,7 @@ private theorem reject_boostedBox {k E : Type} [Field k] [Field E]
       have hG_info : (Raw.index G = 3 ∧ 10 ≤ G.totalDegree ∧ G.totalDegree ≤ 14) ∨
           (Raw.index G = 4 ∧ 5 ≤ G.totalDegree ∧ G.totalDegree ≤ 10) ∨
           (Raw.index G = 5 ∧ 2 ≤ G.totalDegree ∧ G.totalDegree ≤ 5 ∧
-            graphI G.totalDegree 5 35200000000000000 true) := by
+            graphI G.totalDegree 5 35300000000000000 true) := by
         rcases hsmall with hgr | ⟨hv4, he14⟩ | h5
         · exact (hgr0 hgr).elim
         · have hv3 := hg.full.low
@@ -167,7 +222,7 @@ private theorem reject_boostedBox {k E : Type} [Field k] [Field E]
             have : e ≤ 4 := by omega
             interval_cases e <;> exact hgr0 (by decide +kernel)
         · exact Or.inr (Or.inr h5)
-      have hG_card : (hits f (fieldJet E ρ f) G).card ≤ 50859275431351200 := by
+      have hG_card : (hits f (fieldJet E ρ f) G).card ≤ 50931284117875200 := by
         rcases hG_info with ⟨hv, _, he⟩ | ⟨hv, _, he⟩ | ⟨hv, _, _, hgr5⟩
         · have h1 := Inlet.early_bound40 ⟨hF, fit, src.table⟩ hg (by omega) (by omega)
           rw [hv] at h1; exact h1.trans (by decide +kernel)
@@ -190,7 +245,7 @@ private theorem reject_boostedBox {k E : Type} [Field k] [Field E]
         rw [index_mul rich.prime.ne_zero hg.prime.ne_zero]
         have : Raw.index G ≤ 5 := by rcases hG_info with ⟨hv,_,_⟩|⟨hv,_,_⟩|⟨hv,_,_,_⟩ <;> omega
         omega
-      have hc : (hits f (fieldJet E ρ f) (H*G)).card + 251 + taxBox7.price (61 - Raw.index G) < target := by
+      have hc : (hits f (fieldJet E ρ f) (H*G)).card + 256 + taxBox7.price (61 - Raw.index G) < target := by
         rw [hits, locus_mul]
         have hsum := (Finset.card_union_le (hits f (fieldJet E ρ f) H) (hits f (fieldJet E ρ f) G)).trans
           (Nat.add_le_add hn₀ hG_card)
@@ -222,8 +277,11 @@ private theorem reject_boostedBox {k E : Type} [Field k] [Field E]
         · exact Biv.twin_12_9
         · exact Biv.twin_12_10
         · exact Biv.twin_12_11
-      obtain ⟨F, hF, _, huF⟩ := htw.seed src rich fit
+      obtain ⟨F, hF, hbF, huF⟩ := htw.seed src rich fit
       have hnF := right_ne_zero_of_mul hF.ne
+      have hx : (H*F).totalDegree ≤ 151 + H.totalDegree := by
+        rw [MvPolynomial.totalDegree_mul_of_isDomain rich.prime.ne_zero hnF, add_comm]
+        exact Nat.add_le_add_right hbF _
       have hy : Raw.index (H*F) ≤ 63 + Raw.index H := by
         rw [index_mul rich.prime.ne_zero hnF, add_comm]
         exact Nat.add_le_add_right huF _
@@ -233,11 +291,47 @@ private theorem reject_boostedBox {k E : Type} [Field k] [Field E]
       have hte : boxTry12.t ≤ Raw.index H := by rw [hu12]; decide
       have hah : Ahead H.totalDegree (Raw.index H) (primary.price (Raw.index H)) boxTry12.z := by
         rw [hu12]; generalize H.totalDegree = b at hlo8 hhi11 ⊢; interval_cases b <;> decide +kernel
-      have hbd : 145000000000000000 + 251 + boxTry12.price 63 < target := by decide +kernel
+      have hbd : 145000000000000000 + 256 + boxTry12.price 63 < target := by decide +kernel
       obtain ⟨G, hG⟩ := hF.retry_cap (W:=boxTry12) q.toSetup h'.divides hy
-        (lt_of_le_of_lt (Nat.add_le_add_right (Nat.add_le_add_right hn₀ 251) _) hbd)
-      obtain ⟨hg, hk⟩ := hG.focus q hF PassboxTry12.valid (h'.reserve q.toSetup hre hte hah.sound)
-      exact hg.reject q hF (graph_sound (box_small_12 (hg.possible hF hk)))
+        (lt_of_le_of_lt (Nat.add_le_add_right (Nat.add_le_add_right hn₀ 256) _) hbd)
+      obtain ⟨hg, hk⟩ := hG.focus_rate q hF boxTry12OK hx hy (h'.reserve q.toSetup hre hte hah.sound)
+      by_cases hgr : graphI G.totalDegree (Raw.index G) (boxTry12.price (Raw.index G)) true
+      · exact hg.reject q hF (graph_sound hgr)
+      obtain ⟨he8,hv3⟩ : G.totalDegree = 8 ∧ Raw.index G = 3 := by
+        have h := hg.possible hF hk
+        have hh := of_decide_eq_true (limits_sound (W:=boxTry12)
+          (by decide +kernel : limits boxTry12 (fun b u => decide
+            (graphI b u (boxTry12.price u) true ∨ b = 8 ∧ u = 3)) = true) h)
+        exact hh.resolve_left hgr
+      have hG_card := hg.graph q hF (graph_sound (show
+          graphI G.totalDegree (Raw.index G) 5600000000000000 true by rw [he8,hv3];decide +kernel)) (fun _ => rfl)
+      have hd1 : last12.r ≤ H.totalDegree + G.totalDegree := by rw [he8]; change 16 ≤ _; omega
+      have hd2 : last12.t ≤ Raw.index H + Raw.index G := by rw [hu12,hv3]; decide
+      have hf1 : Ahead H.totalDegree (Raw.index H) (primary.price (Raw.index H)) last12.z := by
+        rw [hu12]; generalize H.totalDegree = b at hlo8 hhi11 ⊢; interval_cases b <;> decide +kernel
+      have hf2 : Ahead G.totalDegree (Raw.index G) (boxTry12.price (Raw.index G)) last12.z := by
+        rw [he8,hv3]; decide +kernel
+      have hp : Reserve f (fieldJet E ρ f) (H*F) (H*G) last12 :=
+        hG.reserve q.toSetup h' hg hd1 hd2 hf1.sound hf2.sound
+      have hu' : Raw.index (H*F) ≤ 60 + Raw.index (H*G) := by
+        rw [index_mul rich.prime.ne_zero hg.prime.ne_zero,hv3]
+        omega
+      have hc : (hits f (fieldJet E ρ f) (H*G)).card + 256 + last12.price 60 < target := by
+        rw [hits, locus_mul]
+        have hsum := (Finset.card_union_le (hits f (fieldJet E ρ f) H) (hits f (fieldJet E ρ f) G)).trans
+          (Nat.add_le_add hn₀ hG_card)
+        exact lt_of_le_of_lt (Nat.add_le_add_right (Nat.add_le_add_right hsum 256) _) (by decide +kernel)
+      obtain ⟨Q,hQ⟩ := hF.retry_cap (W:=last12) q.toSetup hG.joint hu' hc
+      obtain ⟨hq,hq'⟩ := hQ.focus_tax q hF last12OK (by decide) (by decide)
+        (by
+          rw [limitA, ite_eq_right (by decide : ¬143 = 0),
+              MvPolynomial.totalDegree_mul_of_isDomain rich.prime.ne_zero hg.prime.ne_zero,he8]
+          omega)
+        (by simpa only [limitU,ite_eq_right (by decide : ¬60 = 0)] using hu') hp
+      have hlt := of_decide_eq_true (limits_sound
+        (by decide +kernel : limits last12 (fun e v => decide (graphI e v (last12.price v) true)) = true)
+        (hq.possible hF hq'))
+      exact hq.reject q hF (graph_sound hlt)
     have hcert : GridCertificate 132078 H.totalDegree (Raw.index H) 145000000000000000 := by
       rw [hu12]
       generalize H.totalDegree = b at hlo8 hhi11 ⊢

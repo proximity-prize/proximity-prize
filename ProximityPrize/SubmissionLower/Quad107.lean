@@ -42,7 +42,7 @@ variable {f : Info} {x : Bevel.Window} {sheet : Aster71.Step14.Sheet}
 open Bevel.Tilt Bevel.Tilt.Four
 
 theorem Trace.quad14 {gap : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
-    (hh : PrimeCase fam jets R H) (hd : 705<D.natDegree)
+    (hh : PrimeCase fam jets R H)
     (hgate : floorCash (Raw.index H) ≤ cash H.totalDegree (Raw.index H))
     (hu : Raw.index H≤7) (ht : Clipped.endWeight H=2)
     (hpair : Bevel.topPair H=r) (hr₃ : r≤3) (hs : topSlope H=H.totalDegree+j)
@@ -53,14 +53,14 @@ theorem Trace.quad14 {gap : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
   let f := data14 H r 2 gap 0
   obtain ⟨htest,_,_,hwin⟩ := Aster71.Step14.Sheet.terms hc
   change sheet.quad f=true at htest
-  have hwin' : x.quad (f.fund j) H.totalDegree (Raw.index H) j sheet.a sheet.w sheet.z sheet.p sheet.R
+  have hwin' : x.quad (f.fundFor j x) H.totalDegree (Raw.index H) j sheet.a sheet.w sheet.z sheet.p sheet.R
       r sheet.l sheet.d sheet.c=true := hwin
   obtain ⟨hguard,hstep,hallow,plan⟩ := Bevel.Window.quad_sound hwin' τ.tight hl hr
     (altitude_degree _ hh.prime.ne_zero)
   obtain ⟨L,hL',hAL,φ,hφ,hff⟩ := field hh.full.prime
   choose μ hμ using fun i => precision_exists hh.toAtom (grid ρ i) (word ρ fam i)
-  have hdue := τ.grant g hh hm hd rfl rfl hs (fun _ => ht) (by intro h; cases h)
-    (by intro h; cases h) (by intro h; cases h) hμ
+  have hdue := τ.grant g hh hm  rfl rfl hs (fun _ => ht) (by intro h; cases h) (by intro h; cases h) (fun _ => hpair)
+    (by intro h; cases h) (by intro h; cases h) hμ x
   have hpay := Bevel.Window.licensed hguard hr hdue
   obtain ⟨table⟩ := g.table
   have hw : Banner.width (toE H)=6 ∨ Banner.width (toE H)=7 ∧ f.u=7 ∧ f.r=3 := by
@@ -82,8 +82,9 @@ theorem Trace.quad14 {gap : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     have hn : pderiv 3 (pderiv 3 (toE H)) ≠ 0 := by
       rw [pderiv_map,pderiv_map]
       exact base_ne (second_ne ht)
-    obtain ⟨fast,cut,δ',hpath⟩ := Affine.choice 10 (by decide) ((DoubleCut.base_pair H).trans hpair)
-      hfull table hφ hff he hn hb₈ hb₁ (by intro _ h;omega)
+    obtain ⟨fast,cut,δ',hpath⟩ := Affine.choice (if f.gap=2 then 20 else 10)
+      (by split <;> decide) ((DoubleCut.base_pair H).trans hpair)
+      hfull table hφ hff he hn hb₈ hb₁ (by intro _ h; split_ifs at h <;> omega)
     exact ⟨fast,cut,δ',fun _ => hpath⟩
   obtain ⟨fast,cut,δ',hpath⟩ := pick
   obtain ⟨N,v,hstride,hcost,hpage⟩ := pick14 htest hw fast cut
@@ -134,7 +135,19 @@ theorem Trace.quad14 {gap : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
         sheet.l sheet.d (Raw.index H) n (N.cost v (Banner.width (toE H)) n) := by
       conv => arg 8;rw [←hw']
       exact ho
-    obtain ⟨I₀,hI,hcard,hsecond⟩ := sample14 (σ:=f.prefix fast cut) g hh hu₆ ht hb₈ hb₁ rfl
+    have hσlt : (f.prefix fast cut).1.1 < 30 := by
+      dsimp only [Info.prefix]; split <;> decide
+    have hcard0 : Affine.amount (f.prefix fast cut) H.totalDegree (Raw.index H) < (hits fam jets H).card := by
+      dsimp only [Info.prefix, Affine.amount]
+      by_cases hg2 : f.gap = 2
+      · rw [if_pos hg2, if_neg (by decide : ¬20<20)]
+        have hg2' : gap = 2 := hg2
+        have hm' := hm.money
+        simp only [f, data14, Info.lane, hg2', Affine.lane, Affine.budget] at hm'
+        simpa using hm'
+      · rw [if_neg hg2, if_pos (by decide : 10<20)]
+        exact hh.large
+    obtain ⟨I₀,hI,hcard,hsecond⟩ := sample14 (σ:=f.prefix fast cut) g hh hu₆ ht hb₈ hb₁ hσlt hcard0
     have hh' := hh.full.restrict hI (card_pos.mp (lt_of_le_of_lt (Nat.zero_le _) hcard))
     apply Affine.rejectWide hh' table hcard hh.band (hh.toAtom.short g.seed) hpath hsecond hφ hff
       ρ h₀ (FourthMotion.widen hroof) hW hu₆ hp (Or.inr rfl) ho' τ.tight hstep

@@ -86,7 +86,7 @@ theorem Tiers.reject {o : Tiers} (hh : Full family J H b u I₀) (g : Concrete k
     (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom)
     (ρ : K→+*k₀) (hroof : h∈Banner.roof φ l a w (n+1)) (hn' : n≤w)
     (hd : d≤1007) (hm : e≤m)
-    (ht : ∀z∈I₀,∀ i' j' : ℕ,47263*j'+d*i'≤o.rowFee w u (Banner.width H) n → hazard u*j'≤m →
+    (ht : ∀z∈I₀,∀ i' j' : ℕ,47253*j'+d*i'≤o.rowFee w u (Banner.width H) n → hazard u*j'≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i' (j'+1)) :
     h=0 := by
   by_contra h₀
@@ -101,7 +101,7 @@ theorem Tiers.reject {o : Tiers} (hh : Full family J H b u I₀) (g : Concrete k
   have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
   have h₃ : κ*(μ*τ)<o.rowFee w u (Banner.width H) n+1 := hb.trans_lt (by linarith)
   have h₄ : hazard u*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr hm)
-  obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47263:ℕ)≤κ)
+  obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47253:ℕ)≤κ)
     h₂ hμ.le h₃ h₄ hij
   exact ht z hz i' j' h₅ h₆
 
@@ -325,7 +325,7 @@ theorem coupon {z : Block} (ht : a≤l) (hx : z.passes b u a w l 0 c i=true)
   change L≤j at hr
   have ha : allowed 131071 j m e := ⟨by decide,(Nat.le_add_right ..).trans hk⟩
   have hw : L+131071*(a-b)≤limitAt (131071+h) L m e := by
-    have hv := Nat.mul_le_mul_left e (show L+178334-(131071+h)≤j+178334-131071 by omega)
+    have hv := Nat.mul_le_mul_left e (show L+178324-(131071+h)≤j+178324-131071 by omega)
     unfold limitAt
     omega
   have hV := hm
@@ -351,7 +351,7 @@ structure Coupon where
   snd : Tiers
 
 def ready (b u : ℕ) : ℕ → List Coupon → Bool
-  | i,[] => decide ((b+u)*178334 ≤ i)
+  | i,[] => decide ((b+u)*178324 ≤ i)
   | i,z::zs => decide (z.a≤z.l) && z.block.passes b u z.a z.w z.l 0 z.c i &&
       ready b u z.block.top zs
 
@@ -364,7 +364,7 @@ def fitsOne (b u c v x y : ℕ) (z : Coupon) :=
 
 theorem available {zs : List Coupon} (hr : ready (b+c) (u+v) i zs=true)
     (hf : zs.all (fitsOne b u c v x y)=true) (hx : Allows b u c v n x) (hy : Allows c v b u p y)
-    (hh : h≤1007) (hl : i≤L) (ht : L<(b+c+(u+v))*178334) (hd : (131071+h)*(b+c)≤L) :
+    (hh : h≤1007) (hl : i≤L) (ht : L<(b+c+(u+v))*178324) (hd : (131071+h)*(b+c)≤L) :
     Twins b u n c v p L h := by
   induction zs generalizing i with
   | nil => rw [ready,decide_eq_true_eq] at hr;omega
@@ -379,14 +379,14 @@ theorem available {zs : List Coupon} (hr : ready (b+c) (u+v) i zs=true)
     exact ih hr.2 hf.2 (by omega)
 
 def JointPlan (b u n c v p : ℕ) :=
-  Below b u (251+b) (109+u) n ∧ Below c v (251+c) (109+v) p ∧
-    ∀ L h : ℕ,h≤1007 → (131071+h)*(b+c)≤L → L<(b+c+(u+v))*178334 →
+  Below b u (256+b) (111+u) n ∧ Below c v (256+c) (111+v) p ∧
+    ∀ L h : ℕ,h≤1007 → (131071+h)*(b+c)≤L → L<(b+c+(u+v))*178324 →
       Twins b u n c v p L h
 
 theorem planned {zs : List Coupon} (hr : ready (b+c) (u+v) (131071*(b+c)) zs=true)
     (hf : zs.all (fitsOne b u c v x y)=true)
     (hc : Allows b u c v n x ∧ Allows c v b u p y ∧
-      Below b u (251+b) (109+u) n ∧ Below c v (251+c) (109+v) p) :
+      Below b u (256+b) (111+u) n ∧ Below c v (256+c) (111+v) p) :
     JointPlan b u n c v p := by
   refine ⟨hc.2.2.1,hc.2.2.2,fun L h hh hd ht => available hr hf hc.1 hc.2.1 hh ?_ ht hd⟩
   exact (Nat.mul_le_mul_right _ (Nat.le_add_right ..)).trans hd

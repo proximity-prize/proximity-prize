@@ -242,30 +242,30 @@ theorem Trace.midgraph_long [CharP E 2130706433] (h : Trace B₀ D T j₀ l s v�
     {i : Coord} (hjet : JetData f ι u d j₀ T i n) (h₀ : M.value = 0)
     (hreg : ∀ z ∈ T, M.Regular d (j₀ z))
     (h₁ : M.Small B₀.S s) (h₂ : M.Small B₀.T v₀)
-    (hr : r.Valid b.d) (hn : 2*r.x ≤ n) (hmax : r.surface ≤ 75122)
+    (hr : r.Valid b.d) (hn : 2*r.x ≤ n) (hmax : r.surface ≤ 75164)
     (hs : 109 ≤ s) (hv : 109 ≤ v₀) (hs' : s ≤ 500) (hl : l ≤ 35000)
     (hp : G.IsPrime) (hd : dim G = 2) (hgd : affineDegree G ≤ 1913000) (hle : G ≤ D)
     (ht : Tangent (M.differential d) G)
     (hU : Prime U) (hU' : U ∈ G) (hU'' : pderiv 3 U ≠ 0) (hdeg : U.totalDegree ≤ 251)
     (hR : R ∈ G) (hR' : pderiv 3 R ∉ G)
     (hcheck : M.check d b ι u n r.x ∉ G)
-    (hstill : Still (M.differential d) D (9000*(r.x-18778)) (M.check d b ι u n r.x)) :
+    (hstill : Still (M.differential d) D (9000*(r.x-18788)) (M.check d b ι u n r.x)) :
     M.check d b ι u n r.x ∈ D ∧
       Tangent (M.differential d) D := by
   let H := M.check d b ι u n r.x
   obtain ⟨hb,hx,hx',_⟩ := hr.bounds
-  change b.d ≤ 18778 at hb
+  change b.d ≤ 18788 at hb
   have h' : b.d ≤ r.x := by omega
   have hfee : Tariff B₀ s v₀ H (r.wt b.d) :=
     ⟨h₁.check _ _ _ _ h' hn,h₂.check _ _ _ _ h' hn⟩
   have hc := Motion.controlled h₁ h₂ hreg
   have hc' := hr.charges.1
-  change r.wt b.d < r.surface * (r.x - 18778) at hc'
-  generalize hδ : (18778:ℕ) = δ at hc' hb hstill
+  change r.wt b.d < r.surface * (r.x - 18788) at hc'
+  generalize hδ : (18788:ℕ) = δ at hc' hb hstill
   let t := r.x-δ
   have ht' : 0 < t := by unfold t;omega
   have hlen : 9000*t < 2130706433 := by unfold t;omega
-  have hw : r.wt b.d ≤ 75122*t :=
+  have hw : r.wt b.d ≤ 75164*t :=
     hc'.le.trans (Nat.mul_le_mul_right t hmax)
   refine ⟨by simpa using hstill 0 (by omega),?_⟩
   by_cases hz : affineDegree D ≤ 40000
@@ -449,7 +449,7 @@ theorem Trace.midgraph_absurd [CharP E 2130706433]
     (he : Speeds B₀ l s v₀) (hι : ι = (lifted E).comp κ₀) (hd' : NaturalDeriv k d)
     (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
     (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
-    (hmax : r.surface ≤ 75122) (hl : l ≤ 35000) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
+    (hmax : r.surface ≤ 75164) (hl : l ≤ 35000) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
     (hs : 109 ≤ s) (hv : 109 ≤ v₀) (hs' : s ≤ 500)
     (hp : G.IsPrime) (hd : dim G = 2) (hgd : affineDegree G ≤ 1913000)
     (ht : Tangent ((scalarMotion d R).differential d) G)
@@ -466,7 +466,7 @@ theorem Trace.midgraph_absurd [CharP E 2130706433]
       U ∈ J → V ∈ J → L ∉ J → J ≤ G)
     (hcheck : (scalarMotion d R).check d b ι (ν Polynomial.X) n r.x ∉ G)
     (hle : G ≤ D) (h : Trace B₀ D (incident D T j₀) j₀ l s v₀ 42000)
-    (hstill : Still ((scalarMotion d R).differential d) D (9000*(r.x-18778))
+    (hstill : Still ((scalarMotion d R).differential d) D (9000*(r.x-18788))
       ((scalarMotion d R).check d b ι (ν Polynomial.X) n r.x)) :
     False := by
   let U₁ := incident D T j₀
@@ -835,7 +835,7 @@ theorem midgraph_separate [Infinite E] [CharP E 2130706433]
     (ht : Tangent ((scalarMotion d R).differential d) P)
     (he : Speeds B l s v) (hs : 109 ≤ s) (hmax : s ≤ 500) (hv : 109 ≤ v)
     (hq : Prime Q) (ha : 3 ∈ Q.vars) (hl : Law Q 3 b w)
-    (hb : 2*(b-1) ≤ s) (hb' : b ≤ 251) (hw : w ≤ 64) (hws : 33*v ≤ 20*s+19) (hwv : 2*(w-3)+1 ≤ v)
+    (hb : 2*(b-1) ≤ s) (hb' : b ≤ 251) (hw : w ≤ 111) (hws : 33*v ≤ 20*s+19) (hwv : 2*(w-3)+1 ≤ v)
     (hF : F ∉ Ideal.span {Q}) (hF' : F.totalDegree ≤ 7619) (hfw : WeightCap Fin.val 3284 F)
     (hqp : Q ∈ P) (hfp : F ∈ P) :
     ∃ L ∉ P, Tariff B s v L 1900 ∧
@@ -905,11 +905,11 @@ set_option maxHeartbeats 1250000
 noncomputable section
 namespace Aster71.Trace
 
-theorem midgraph_costs {r : Rate} {l : ℕ} (hc : r.c+1 ≤ 117500) :
-    ((r.c+1:ℚ)/l)*(35000/l) ≤ 4549000000/(l:ℚ)^2 ∧
-    4270000000/(l:ℚ)^2 + ((r.c+1:ℚ)/l)*(1900/l) ≤ 4549000000/(l:ℚ)^2 ∧
-    4549000000/(l:ℚ)^2 + ((r.c+1:ℚ)/l)*(1/l) ≤ 4550000000/(l:ℚ)^2 := by
-  have hh : (r.c:ℚ)+1 ≤ 117500 := by exact_mod_cast hc
+theorem midgraph_costs {r : Rate} {l : ℕ} (hc : r.c+1 ≤ 117540) :
+    ((r.c+1:ℚ)/l)*(35000/l) ≤ 4494000000/(l:ℚ)^2 ∧
+    4270000000/(l:ℚ)^2 + ((r.c+1:ℚ)/l)*(1900/l) ≤ 4494000000/(l:ℚ)^2 ∧
+    4494000000/(l:ℚ)^2 + ((r.c+1:ℚ)/l)*(1/l) ≤ 4495000000/(l:ℚ)^2 := by
+  have hh : (r.c:ℚ)+1 ≤ 117540 := by exact_mod_cast hc
   rw [pow_two,div_mul_div_comm,div_mul_div_comm,div_mul_div_comm,←add_div,←add_div]
   refine ⟨div_le_div_of_nonneg_right ?_ (by positivity),
     div_le_div_of_nonneg_right ?_ (by positivity),div_le_div_of_nonneg_right ?_ (by positivity)⟩
@@ -968,7 +968,7 @@ def MidCut (B₀ : Box Coord) (j₀ : K → Coord → E) (l s v₀ : ℕ)
     (scalarMotion d R).check d b ι u n r.x ∉ G →
     ¬ Cap (load G T j₀ (fun _ => 1)) 2 ((4270000000/(l:ℚ)^2)*coeff (B₀.chart E) G 2) →
     ∃ D, G ≤ D ∧ Trace B₀ D (incident D T j₀) j₀ l s v₀ 42000 ∧
-      Still ((scalarMotion d R).differential d) D (9000*(r.x-18778))
+      Still ((scalarMotion d R).differential d) D (9000*(r.x-18788))
         ((scalarMotion d R).check d b ι u n r.x)
 
 theorem Trace.midgraph_trim [CharP E 2130706433]
@@ -976,19 +976,19 @@ theorem Trace.midgraph_trim [CharP E 2130706433]
     (he : Speeds B₀ l s v₀) (hι : ι = (lifted E).comp κ₀) (hd' : NaturalDeriv k d)
     (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
     (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
-    (hmax : r.surface ≤ 75122) (hl : l ≤ 35000) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
+    (hmax : r.surface ≤ 75164) (hl : l ≤ 35000) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
     (hs : 109 ≤ s) (hv : 109 ≤ v₀) (hs' : s ≤ 500)
     (graph : MidCut B₀ j₀ l s v₀ d b ι (ν Polynomial.X) n r)
     (hh : Heavy B₀ G T j₀ s v₀ l ((r.c+1:ℚ)/l) 35000)
     (hU : Prime U) (hU' : U ∈ G) (hi : 3 ∈ U.vars)
-    (hu : Law U 3 b₀ w₀) (hb : 2*(b₀-1) ≤ s) (hb' : b₀ ≤ 251) (hw : w₀ ≤ 64) (hws : 33*v₀ ≤ 20*s+19) (hwv : 2*(w₀-3)+1 ≤ v₀)
+    (hu : Law U 3 b₀ w₀) (hb : 2*(b₀-1) ≤ s) (hb' : b₀ ≤ 251) (hw : w₀ ≤ 111) (hws : 33*v₀ ≤ 20*s+19) (hwv : 2*(w₀-3)+1 ≤ v₀)
     (hV : V ∉ Ideal.span {U}) (hVd : V.totalDegree ≤ 7619) (hVw : WeightCap Fin.val 3284 V)
     (hVz : ∀ z ∈ T, eval (j₀ z) V = 0)
     (hR : R ∈ G) (hR' : pderiv 3 R ∉ G) (hreg : ∀ z ∈ T, eval (j₀ z) (pderiv 3 R) ≠ 0)
     (hLaw : Law R 3 b₀ w₁) (hw' : 2*(w₁-3)+1 ≤ v₀)
     (hRk : ShortEq k R) (hUk : ShortEq k U) (hVk : ShortEq k V) :
-    Cap (load G T j₀ (fun _ => 1)) 2 ((4549000000/(l:ℚ)^2)*coeff (B₀.chart E) G 2) := by
-  have hc : r.c+1 ≤ 117500 := by have := hr.tight; omega
+    Cap (load G T j₀ (fun _ => 1)) 2 ((4494000000/(l:ℚ)^2)*coeff (B₀.chart E) G 2) := by
+  have hc : r.c+1 ≤ 117540 := by have := hr.tight; omega
   have h₁ : (scalarMotion d R).Small B₀.S s := by
     rw [he.first];exact hLaw.first he.ordinary hb
   have h₂ : (scalarMotion d R).Small B₀.T v₀ := by
@@ -1074,18 +1074,18 @@ theorem JetData.midgraph_reduced [CharP E 2130706433]
     (he : Speeds B₀ l s v₀) (hι : ι = (lifted E).comp κ₀) (hd' : NaturalDeriv k d)
     (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
     (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
-    (hmax : r.surface ≤ 75122) (hl : l ≤ 35000) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
+    (hmax : r.surface ≤ 75164) (hl : l ≤ 35000) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
     (hs : 109 ≤ s) (hv : 109 ≤ v₀) (hs' : s ≤ 500)
     (hu : Law U 3 b₀ w₀) (hb : 2*(b₀-1) ≤ s) (hw : 2*(w₀-3)+1 ≤ v₀) (hws : 33*v₀ ≤ 20*s+19)
-    (hi : 3 ∈ U.vars) (hb' : b₀ ≤ 251) (hw' : w₀ ≤ 64) (hq : Prime U)
+    (hi : 3 ∈ U.vars) (hb' : b₀ ≤ 251) (hw' : w₀ ≤ 111) (hq : Prime U)
     (graph : MidCut B₀ j₀ l s v₀ d b ι (ν Polynomial.X) n r)
     (hU : PolyBox k w₁ U) (hu' : w₁ ≤ 1100000000)
     (haux : ∃ V, V ∉ Ideal.span {U} ∧ V.totalDegree ≤ 7619 ∧ WeightCap Fin.val 3284 V ∧
       ShortEq k V ∧ ∀ z ∈ T, eval (j₀ z) V = 0) :
-    RateCap (B₀.chart E) (Ideal.span {U}) T j₀ (fun _ => 1) 2 (4550000000/(l:ℚ)^2) := by
+    RateCap (B₀.chart E) (Ideal.span {U}) T j₀ (fun _ => 1) 2 (4495000000/(l:ℚ)^2) := by
   obtain ⟨V,hV,hVd,hVw,hVk,hVz⟩ := haux
   have hc' := hr.bounds.2.2.2.1
-  have hc : r.c+1 ≤ 117500 := by have := hr.tight; omega
+  have hc : r.c+1 ≤ 117540 := by have := hr.tight; omega
   have hβ := hr.bounds.2.2.2.2.2.2.2.2.2.1
   obtain ⟨hcost,_,hend⟩ := Trace.midgraph_costs (l:=l) hc
   intro P hP hprime hdim
@@ -1102,7 +1102,7 @@ theorem JetData.midgraph_reduced [CharP E 2130706433]
     (by omega) (by omega)).restrict hP)
   have hbase := hP (Ideal.mem_span_singleton_self U)
   rw [←load_incident]
-  have hdir : 4549000000/(l:ℚ)^2 ≤ 4550000000/(l:ℚ)^2 :=
+  have hdir : 4494000000/(l:ℚ)^2 ≤ 4495000000/(l:ℚ)^2 :=
     div_le_div_of_nonneg_right (by norm_num) (by positivity)
   by_cases hh : Cap (load P W₀ j₀ (fun _ => 1)) 2 (A₀*M₀)
   · exact cap_mono hh (fun _ => le_rfl) (mul_le_mul_of_nonneg_right (hcost.trans hdir) hm)

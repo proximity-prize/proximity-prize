@@ -111,7 +111,7 @@ structure Data (R : Driver E) (a w : ℕ) : Prop where
   num_bounds : ∀ d, WeightCap (fun _ => 1) (a+1) (num d R) ∧ WeightCap Fin.val (w+3) (num d R)
 
 theorem from_law {P : Poly E} {b u s v : ℕ} (hr : Law P 3 b u) (hb : 2*(b-1) ≤ s)
-    (hu : 2*(u-3)+1 ≤ v) (hs : 161 ≤ s) (hv : 161 ≤ v) :
+    (hu : 2*(u-3)+1 ≤ v) (hs : 169 ≤ s) (hv : 169 ≤ v) :
     Data (implicitDriver P) (s/2) ((v+1)/2) := by
   have ho : WeightCap (fun _ => 1) (s/2+1) P :=
     WeightCap.of_total (hr.ordinary.trans (by omega))
@@ -703,7 +703,7 @@ theorem section_lift {s v : ℕ} (hs : Speeds B l s v)
     obtain ⟨Q,hq,he'⟩ := iq
     exact ⟨P-Q,lifts_sub hp hq,by rw [map_sub,map_sub,map_sub,he,he',mul_sub]⟩
 
-theorem scaled_lift {s v : ℕ} (hs : Speeds B l s v) (hs' : 161 ≤ s) (hv : 161 ≤ v)
+theorem scaled_lift {s v : ℕ} (hs : Speeds B l s v) (hs' : 169 ≤ s) (hv : 169 ≤ v)
     {U : Type} [CommRing U] (φ : MvPolynomial Y E →+* U)
     (hW : φ (inc E (sep R)) * φ (W E) = φ (inc E (num d R)))
     (hf : Section d R (s/2) ((v+1)/2) e n F) :
@@ -1230,7 +1230,7 @@ structure Room (B : Box J) (l : ℕ) (Q : Ideal (Ext E)) (D A S : Poly E) : Prop
   num : up Q A ∈ level B l Q 261
   lastSlot : up Q S ∈ level B l Q 252
 
-theorem room (hs : Speeds B l s v) (hs' : 161 ≤ s) (hv : 161 ≤ v)
+theorem room (hs : Speeds B l s v) (hs' : 169 ≤ s) (hv : 169 ≤ v)
     (hz : Data R (s/2) ((v+1)/2)) (hd : sep R ∉ base Q) (he : eqn (sep R) (num d R) ∈ Q) :
     Room B l Q (sep R) (num d R) (last R) := by
   refine ⟨hs.pos,fun h => hd (show inc E (sep R) ∈ Q from Ideal.Quotient.eq_zero_iff_mem.mp h),?_,?_,?_,?_⟩
@@ -1743,49 +1743,49 @@ variable {E : Type} [Field E] {P I : Ideal (MvPolynomial Coord E)}
   {B : Box Coord} {j : K → Coord → E} {T : Finset K}
 
 theorem graph_window {a b : ℚ} {m : ℕ}
-    (ha : 0 < a) (ha' : a ≤ 1921000) (hm : a ≤ 251*m)
-    (hb : 40000 ≤ b) (hb' : b ≤ 5000*a) :
-    ∃ n c k j : ℕ, 2*n ≤ k*161 ∧ k+j ≤ 39000 ∧ j ≤ 33630 ∧ c ≤ m ∧ c ≤ n/4 ∧
+    (ha : 0 < a) (ha' : a ≤ 1958912) (hm : a ≤ 256*m)
+    (hb : 40000 ≤ b) (hb' : b ≤ 6150*a) :
+    ∃ n c k j : ℕ, 2*n ≤ k*169 ∧ k+j ≤ 40180 ∧ j ≤ 35000 ∧ c ≤ m ∧ c ≤ n/4 ∧
       (n:ℚ)*a < j*b ∧ ((n:ℚ)*b+1 < c*(n:ℚ)^2/3 ∨
         c ≤ n/20 ∧ (n:ℚ)*b+1 < 19*c*(n:ℚ)^2/40) := by
-  by_cases hhi : 1200*a ≤ b
-  · refine ⟨2935000,min m 146750,36500,2450,by decide,by decide,by decide,
+  by_cases hhi : 3600*a ≤ b
+  · refine ⟨3315000,min m 165750,39240,940,by decide,by decide,by decide,
       min_le_left _ _,by omega,?_,?_⟩
     · push_cast;linarith
     right
     refine ⟨by omega,?_⟩
-    rcases le_total m 146750 with h|h
+    rcases le_total m 165750 with h|h
     · rw [min_eq_left h];push_cast;linarith
     rw [min_eq_right h];push_cast;linarith
-  by_cases hmid : 550*a ≤ b
-  · refine ⟨640000,min m 32000,14000,1200,by decide,by decide,by decide,
+  by_cases hmid : 400*a ≤ b
+  · refine ⟨2000000,min m 100000,26000,5500,by decide,by decide,by decide,
       min_le_left _ _,by omega,?_,?_⟩
     · push_cast;linarith
     right
     refine ⟨by omega,?_⟩
-    rcases le_total m 32000 with h|h
+    rcases le_total m 100000 with h|h
     · rw [min_eq_left h];push_cast;linarith
     rw [min_eq_right h];push_cast;linarith
-  let t := min 108000 ⌊8400*b/a⌋₊
-  have ht : t ≤ 108000 := min_le_left _ _
-  have hta : (t:ℚ)*a ≤ 8400*b :=
+  let t := min 80000 ⌊8700*b/a⌋₊
+  have ht : t ≤ 80000 := min_le_left _ _
+  have hta : (t:ℚ)*a ≤ 8700*b :=
     (le_div_iff₀ ha).mp ((Nat.cast_le.mpr (min_le_right _ _)).trans
       (Nat.floor_le (by have : 0 < b := (by linarith); positivity)))
-  have hlo : 174 ≤ (t:ℚ) := by
-    have hh : (174:ℚ) ≤ 8400*b/a := (le_div_iff₀ ha).mpr (by linarith)
-    exact_mod_cast (le_min (by decide : 174 ≤ 108000) (Nat.le_floor hh))
+  have hlo : 177 ≤ (t:ℚ) := by
+    have hh : (177:ℚ) ≤ 8700*b/a := (le_div_iff₀ ha).mpr (by linarith)
+    exact_mod_cast (le_min (by decide : 177 ≤ 80000) (Nat.le_floor hh))
   have hm' : 3*b+3 < 4*(t:ℚ)*m ∧ 3*b+3 < 4*(t:ℚ)*t := by
     have hx := mul_le_mul_of_nonneg_left hm (Nat.cast_nonneg (α:=ℚ) t)
-    rcases le_total 108000 ⌊8400*b/a⌋₊ with hh|hh
-    · have he : (t:ℚ) = 108000 := by rw [show t = 108000 from min_eq_left hh];norm_num
+    rcases le_total 80000 ⌊8700*b/a⌋₊ with hh|hh
+    · have he : (t:ℚ) = 80000 := by rw [show t = 80000 from min_eq_left hh];norm_num
       rw [he] at hx ⊢
       constructor <;> linarith
-    have hh' := (div_lt_iff₀ ha).mp (Nat.lt_floor_add_one (8400*b/a))
-    rw [show ⌊8400*b/a⌋₊ = t from (min_eq_right hh).symm] at hh'
+    have hh' := (div_lt_iff₀ ha).mp (Nat.lt_floor_add_one (8700*b/a))
+    rw [show ⌊8700*b/a⌋₊ = t from (min_eq_right hh).symm] at hh'
     have hta' := mul_le_mul_of_nonneg_left ha' (Nat.cast_nonneg (α:=ℚ) t)
     have ht' := mul_le_mul_of_nonneg_left hlo (Nat.cast_nonneg (α:=ℚ) t)
     constructor <;> linarith
-  refine ⟨4*t,min m t,5370,33630,by omega,by decide,by decide,min_le_left _ _,by omega,?_,?_⟩
+  refine ⟨4*t,min m t,4000,35000,by omega,by decide,by decide,min_le_left _ _,by omega,?_,?_⟩
   · push_cast; linarith
   left
   have hc : 3*b+3 < 4*(t:ℚ)*(min m t:ℕ) := by
@@ -1798,11 +1798,11 @@ theorem graph_window {a b : ℚ} {m : ℕ}
 theorem graph_tangent_mid [CharP E 2130706433] [Infinite E] (h : Trace B P T j l s v r)
     (hc : Controlled B D T j s v) (hi : I.IsPrime) (hd : dim I = 2)
     (hip : I ≤ P) (ht : Tangent D I) (hr : Prime R) (hm : R ∈ I)
-    (hr' : pderiv 3 R ≠ 0) (h₀ : R.totalDegree ≤ 251)
+    (hr' : pderiv 3 R ≠ 0) (h₀ : R.totalDegree ≤ 256)
     (hh : H ∈ I) (hh' : pderiv 3 H ∉ I)
-    (ha : affineDegree I ≤ 1921000)
-    (hz : 40000 ≤ affineDegree P) (hx : affineDegree P ≤ 5000*affineDegree I)
-    (hs : 161 ≤ s) (hv : 161 ≤ v) (hf : 39000 ≤ r) : Tangent D P := by
+    (ha : affineDegree I ≤ 1958912)
+    (hz : 40000 ≤ affineDegree P) (hx : affineDegree P ≤ 6150*affineDegree I)
+    (hs : 169 ≤ s) (hv : 169 ≤ v) (hf : 40180 ≤ r) : Tangent D P := by
   have he := Projection.base_dim hi hd hh hh'
   have hb : (Projection.base I).IsPrime := Ideal.comap_isPrime _ _
   obtain ⟨p,hp,hp'⟩ := Projection.prime_surface hb he
@@ -1811,7 +1811,7 @@ theorem graph_tangent_mid [CharP E 2130706433] [Infinite E] (h : Trace B P T j l
     rw [hp'];exact Ideal.mem_span_singleton_self _
   have hp₁ : Projection.lower E p ≠ 0 :=
     (map_ne_zero_iff _ (rename_injective Fin.castSucc (Fin.castSucc_injective 3))).mpr hp.ne_zero
-  have hbound : affineDegree I ≤ 251*p.totalDegree := by
+  have hbound : affineDegree I ≤ 256*p.totalDegree := by
     apply (joint_degree hd hr hm (Projection.independent hp₁ (Projection.lower_degree3 _) hr') hp₀).trans
     exact mul_le_mul (by exact_mod_cast h₀) (Nat.cast_le.mpr (totalDegree_rename_le _ _))
       (by positivity) (by norm_num)
@@ -1880,7 +1880,7 @@ variable {E : Type} [Field E] {P : Ideal (MvPolynomial Coord E)}
 
 theorem graph_tangent_small [CharP E 2130706433] (h : Trace B P T j l s v r)
     (hc : Controlled B D T j s v) (hz : affineDegree P ≤ 40000)
-    (hs : 161 ≤ s) (hv : 161 ≤ v) (hf : 39000 ≤ r) (hl : l ≤ r)
+    (hs : 169 ≤ s) (hv : 169 ≤ v) (hf : 40180 ≤ r) (hl : l ≤ r)
     (hj : Set.InjOn (fun z => j z 0) (T : Set K)) : Tangent D P := by
   have hmany : 1 < T.card := by
     by_contra! h'
@@ -1920,7 +1920,7 @@ theorem graph_tangent_small [CharP E 2130706433] (h : Trace B P T j l s v r)
 end Aster71.Trace
 end
 set_option maxHeartbeats 900000
-set_option maxRecDepth 14000
+set_option maxRecDepth 26000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace Aster71
@@ -1954,56 +1954,56 @@ variable {T : Finset K} {j₀ : K → Coord → E} {B₀ : Box Coord} {v₀ : �
 
 variable {U V : MvPolynomial Coord E}
 
-theorem Trace.graph_long [CharP E 2130706433] (h : Trace B₀ D T j₀ l s v₀ 39000)
+theorem Trace.graph_long [CharP E 2130706433] (h : Trace B₀ D T j₀ l s v₀ 40180)
     {i : Coord} (hjet : JetData f ι u d j₀ T i n) (h₀ : M.value = 0)
     (hreg : ∀ z ∈ T, M.Regular d (j₀ z))
     (h₁ : M.Small B₀.S s) (h₂ : M.Small B₀.T v₀)
-    (hr : r.Valid b.d) (hn : 2*r.x ≤ n) (hmax : r.surface ≤ 75122)
-    (hs : 161 ≤ s) (hv : 161 ≤ v₀) (hs' : s ≤ 395) (hl : l ≤ 34000)
-    (hp : G.IsPrime) (hd : dim G = 2) (hgd : affineDegree G ≤ 1921000) (hle : G ≤ D)
+    (hr : r.Valid b.d) (hn : 2*r.x ≤ n) (hmax : r.surface ≤ 75164)
+    (hs : 169 ≤ s) (hv : 169 ≤ v₀) (hs' : s ≤ 400) (hl : l ≤ 34000)
+    (hp : G.IsPrime) (hd : dim G = 2) (hgd : affineDegree G ≤ 1958912) (hle : G ≤ D)
     (ht : Tangent (M.differential d) G)
-    (hU : Prime U) (hU' : U ∈ G) (hU'' : pderiv 3 U ≠ 0) (hdeg : U.totalDegree ≤ 251)
+    (hU : Prime U) (hU' : U ∈ G) (hU'' : pderiv 3 U ≠ 0) (hdeg : U.totalDegree ≤ 256)
     (hR : R ∈ G) (hR' : pderiv 3 R ∉ G)
     (hcheck : M.check d b ι u n r.x ∉ G)
-    (hstill : Still (M.differential d) D (5942*(r.x-18778)) (M.check d b ι u n r.x)) :
+    (hstill : Still (M.differential d) D (4896*(r.x-18788)) (M.check d b ι u n r.x)) :
     M.check d b ι u n r.x ∈ D ∧
       Tangent (M.differential d) D := by
   let H := M.check d b ι u n r.x
   obtain ⟨hb,hx,hx',_⟩ := hr.bounds
-  change b.d ≤ 18778 at hb
+  change b.d ≤ 18788 at hb
   have h' : b.d ≤ r.x := by omega
   have hfee : Tariff B₀ s v₀ H (r.wt b.d) :=
     ⟨h₁.check _ _ _ _ h' hn,h₂.check _ _ _ _ h' hn⟩
   have hc := Motion.controlled h₁ h₂ hreg
   have hc' := hr.charges.1
-  change r.wt b.d < r.surface * (r.x - 18778) at hc'
-  generalize hδ : (18778:ℕ) = δ at hc' hb hstill
+  change r.wt b.d < r.surface * (r.x - 18788) at hc'
+  generalize hδ : (18788:ℕ) = δ at hc' hb hstill
   let t := r.x-δ
   have ht' : 0 < t := by unfold t;omega
-  have hlen : 5942*t < 2130706433 := by unfold t;omega
-  have hw : r.wt b.d ≤ 75122*t :=
+  have hlen : 4896*t < 2130706433 := by unfold t;omega
+  have hw : r.wt b.d ≤ 75164*t :=
     hc'.le.trans (Nat.mul_le_mul_right t hmax)
   refine ⟨by simpa using hstill 0 (by omega),?_⟩
   by_cases hz : affineDegree D ≤ 40000
   · exact h.graph_tangent_small hc hz hs hv (by decide) (by omega) hjet.values
-  by_cases hmid : affineDegree D ≤ 5000*affineDegree G
+  by_cases hmid : affineDegree D ≤ 6150*affineDegree G
   · exact h.graph_tangent_mid hc hp hd hle ht hU hU' hU'' hdeg hR hR' hgd
       (le_of_not_ge hz) hmid hs hv (by decide)
   refine trace_tangent hp hd hle h.prime h.dim_eq ht hcheck hstill hlen ?_
-  have hcost : H.totalDegree ≤ 5942*t*5000 := by
+  have hcost : H.totalDegree ≤ 4896*t*6150 := by
     have hh := hfee.first
     rw [h.speeds.first] at hh
     exact (total_of_cap hh).trans ((Nat.mul_le_mul hw hs').trans (by omega))
   calc
-    _ ≤ ((5942*t*5000:ℕ):ℚ)*affineDegree G :=
+    _ ≤ ((4896*t*6150:ℕ):ℚ)*affineDegree G :=
       mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hcost) (affineDegree_nonneg _)
-    _ = ((5942*t:ℕ):ℚ)*(5000*affineDegree G) := by push_cast;ring
+    _ = ((4896*t:ℕ):ℚ)*(6150*affineDegree G) := by push_cast;ring
     _ < _ := mul_lt_mul_of_pos_left (lt_of_not_ge hmid) (by positivity)
 
 end Aster71
 end
 set_option maxHeartbeats 900000
-set_option maxRecDepth 14000
+set_option maxRecDepth 26000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace Aster71
@@ -2035,11 +2035,11 @@ variable {D G : Ideal (MvPolynomial Coord E)} {R S : MvPolynomial Coord E}
 variable {T : Finset K} {j₀ : K → Coord → E} {B₀ : Box Coord} {v₀ : ℕ}
   [Infinite E]
 
-theorem Trace.graph_closed (h : Trace B₀ D T j₀ l s v₀ 39000)
+theorem Trace.graph_closed (h : Trace B₀ D T j₀ l s v₀ 40180)
     (hjet : JetData f ι (ν Polynomial.X) d j₀ T 3 n)
     (hlaw : R ∈ D) (hsep : pderiv 3 R ∉ D)
     (hreg : ∀ z ∈ T, (scalarMotion d R).Regular d (j₀ z))
-    (hsp : (scalarMotion d R).Small B₀.T 213)
+    (hsp : (scalarMotion d R).Small B₀.T 217)
     (htan : Tangent ((scalarMotion d R).differential d) D)
     (hsing : (scalarMotion d R).check d b ι (ν Polynomial.X) n r.x ∈ D)
     (haux : ∃ S ∈ D, active S 2 ∧ ∀ z ∈ T, eval (j₀ z) (pderiv 2 S) ≠ 0)
@@ -2069,7 +2069,7 @@ theorem Trace.graph_closed (h : Trace B₀ D T j₀ l s v₀ 39000)
       ((he z hz).trans (he y hy).symm)
     refine h.excess (load_unit h.dim_eq ?_)
     rw [le_div_iff₀ (by positivity)]
-    exact_mod_cast (show T.card*l ≤ 39000 from
+    exact_mod_cast (show T.card*l ≤ 40180 from
       (Nat.mul_le_mul_right l ht).trans (by omega))
   obtain ⟨hd',hx,_⟩ := hr.bounds
   obtain ⟨y,hy,hy',q,hq,hq'⟩ := hδ.pair (b:=b) hjet.constant hjet.unit
@@ -2088,7 +2088,7 @@ theorem Trace.graph_closed (h : Trace B₀ D T j₀ l s v₀ 39000)
   have hp : 0 < L := MvPolynomial.leadingCoeff_affineHilbertPolynomial_pos h.prime.ne_top
   have hu : Cap (coeffRank k g.A g.B) 1 (4*L) := by
     refine g.orbit_rank hbase hι hd hjet.fresh hchar hr hn hn' hsp
-      (fun i hi' => by rw [hi];omega) (by decide : 0 < 213) hlaw hR hcut h.dim_eq
+      (fun i hi' => by rw [hi];omega) (by decide : 0 < 217) hlaw hR hcut h.dim_eq
       (e:=2*L) (by change L<2*L;linarith) ?_
     push_cast
     apply le_of_eq
@@ -2125,7 +2125,7 @@ theorem Trace.graph_closed (h : Trace B₀ D T j₀ l s v₀ 39000)
 end Aster71
 end
 set_option maxHeartbeats 900000
-set_option maxRecDepth 14000
+set_option maxRecDepth 26000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace Aster71
@@ -2165,17 +2165,17 @@ theorem Trace.graph_absurd [CharP E 2130706433]
     (he : Speeds B₀ l s v₀) (hι : ι = (lifted E).comp κ₀) (hd' : NaturalDeriv k d)
     (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
     (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
-    (hmax : r.surface ≤ 75122) (hl : l ≤ 34000) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
-    (hs : 161 ≤ s) (hv : 161 ≤ v₀) (hs' : s ≤ 395)
-    (hp : G.IsPrime) (hd : dim G = 2) (hgd : affineDegree G ≤ 1921000)
+    (hmax : r.surface ≤ 75164) (hl : l ≤ 34000) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
+    (hs : 169 ≤ s) (hv : 169 ≤ v₀) (hs' : s ≤ 400)
+    (hp : G.IsPrime) (hd : dim G = 2) (hgd : affineDegree G ≤ 1958912)
     {M : Motion E Coord} (h₀ : M.value = 0)
     (ht : Tangent (M.differential d) G)
     (h₁ : M.Small B₀.S s) (h₂ : M.Small B₀.T v₀)
     (hm : ∀ z ∈ T, M.Regular d (j₀ z))
     (hM : Normal d M) (hcros : Parallel d G M (scalarMotion d R))
-    (hsp : (scalarMotion d R).Small B₀.T 213)
+    (hsp : (scalarMotion d R).Small B₀.T 217)
     (hreg : ∀ z ∈ T, (scalarMotion d R).Regular d (j₀ z))
-    (hU : Prime U) (hU' : U ∈ G) (hU'' : pderiv 3 U ≠ 0) (hdeg : U.totalDegree ≤ 251)
+    (hU : Prime U) (hU' : U ∈ G) (hU'' : pderiv 3 U ≠ 0) (hdeg : U.totalDegree ≤ 256)
     (hR : R ∈ G) (hR' : pderiv 3 R ∉ G)
     (hV : V ∉ Ideal.span {U}) (hV' : V ∈ G)
     (hRk : ShortEq k R) (hUk : ShortEq k U) (hVk : ShortEq k V)
@@ -2185,9 +2185,9 @@ theorem Trace.graph_absurd [CharP E 2130706433]
       pderiv 3 R ∉ J → Tangent ((scalarMotion d R).differential d) J →
       U ∈ J → V ∈ J → L ∉ J → J ≤ G)
     (hcheck : (scalarMotion d R).check d b ι (ν Polynomial.X) n r.x ∉ G)
-    (hle : G ≤ D) (h : Trace B₀ D (incident D T j₀) j₀ l s v₀ 39000)
+    (hle : G ≤ D) (h : Trace B₀ D (incident D T j₀) j₀ l s v₀ 40180)
     (hnc : M.check d b ι (ν Polynomial.X) n r.x ∉ G)
-    (hstill : Still (M.differential d) D (5942*(r.x-18778))
+    (hstill : Still (M.differential d) D (4896*(r.x-18788))
       (M.check d b ι (ν Polynomial.X) n r.x)) :
     False := by
   let U₁ := incident D T j₀
@@ -2260,7 +2260,7 @@ variable {H : MvPolynomial Coord E}
 theorem Heavy.graph_scalar_tangent [CharP E p] [Infinite E]
     (h : Heavy B P T j s v l c m) (hs : Speeds B l s v) (hc : Controlled B D T j s v)
     (hp : 10000 < p) (hr : 34000 ≤ m)
-    (hH : H ∈ P) (hH' : pderiv 3 H ∉ P) (hb : H.totalDegree ≤ 251)
+    (hH : H ∈ P) (hH' : pderiv 3 H ∉ P) (hb : H.totalDegree ≤ 256)
     (haux : ∀ Q ∈ P, Prime Q → Q ∣ H → pderiv 3 Q ∉ P →
       ∃ F, F ∉ Ideal.span {Q} ∧ F.totalDegree ≤ 7652 ∧ ∀ z ∈ T, eval (j z) F = 0) :
     Tangent D P := by
@@ -2277,7 +2277,7 @@ theorem Heavy.graph_scalar_tangent [CharP E p] [Infinite E]
   obtain ⟨F,hf,hf',hfv⟩ := haux Q hq hq' hd hq₁
   have t := h.impose hs hc hfv (n:=10000) (by omega)
   apply Tangent.test h.prime h.dim_eq hq' hf hq₂ t hp
-  have h₁ : (Q.totalDegree:ℚ) ≤ 251 := by exact_mod_cast hb'
+  have h₁ : (Q.totalDegree:ℚ) ≤ 256 := by exact_mod_cast hb'
   have h₂ : (F.totalDegree:ℚ) ≤ 7652 := by exact_mod_cast hf'
   have h₃ := mul_le_mul h₁ h₂ (by positivity) (by positivity)
   norm_num
@@ -2289,8 +2289,8 @@ theorem Heavy.graph_implies_tangent [CharP E p] [Infinite E]
     (hr : 34000 ≤ m)
     {M : Motion E Coord} (hQ : Law Q 3 b w)
     (h₁ : M.Small B.S s) (h₂ : M.Small B.T v) (hx : ∀ z ∈ T, M.Regular d (j z))
-    (hH : Q ∈ P) (hH' : pderiv 3 Q ∉ P) (bmax : b ≤ 251)
-    (hR : R ∈ P) (hR' : Prime R) (hR'' : R.totalDegree ≤ 251)
+    (hH : Q ∈ P) (hH' : pderiv 3 Q ∉ P) (bmax : b ≤ 256)
+    (hR : R ∈ P) (hR' : Prime R) (hR'' : R.totalDegree ≤ 256)
     (haux : ∃ F, F ∉ Ideal.span {R} ∧ F.totalDegree ≤ 7652 ∧
       ∀ z ∈ T, eval (j z) F = 0) :
     Tangent (M.differential d) P := by
@@ -2319,7 +2319,7 @@ chart. All the geometric work specific to the new chart is isolated in the
 hypothesis GraphCut of JetData.graph_reduced.
 -/
 set_option maxHeartbeats 1500000
-set_option maxRecDepth 14000
+set_option maxRecDepth 26000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace Aster71
@@ -2351,19 +2351,19 @@ variable {D G : Ideal (MvPolynomial Coord E)} {R S : MvPolynomial Coord E}
 variable {Z₀ : MvPolynomial Coord (Polynomial k)} {w₀ h₀ : ℕ}
 
 theorem PolyBox.graph_short (h : PolyBox k w₀ R)
-    (hw : w₀ ≤ 1100000000) (ht : R.totalDegree ≤ 251) : ShortEq k R := by
+    (hw : w₀ ≤ 1100000000) (ht : R.totalDegree ≤ 256) : ShortEq k R := by
   obtain ⟨F,rfl,hF⟩ := h.descent
   have hf : F.support = (MvPolynomial.map ν F).support :=
     (support_map_of_injective _ (IsFractionRing.injective ..)).symm
-  have hm (i) (hi : i ∈ F.support) : Finsupp.degree i ≤ 251 :=
+  have hm (i) (hi : i ∈ F.support) : Finsupp.degree i ≤ 256 :=
     (le_totalDegree (hf ▸ hi)).trans ht
-  refine ⟨F,1004,1150000000,⟨?_,?_⟩,by decide,rfl⟩
+  refine ⟨F,1024,1150000000,⟨?_,?_⟩,by decide,rfl⟩
   · intro i hi
     have he := hm i hi
     have hw' := hF i
     omega
   · intro i hi
-    have ht' : WeightCap Fin.val (251*3) (MvPolynomial.map ν F) :=
+    have ht' : WeightCap Fin.val (256*3) (MvPolynomial.map ν F) :=
       (weight_ordinary (k:=3) (fun j : Coord => by omega) _).mono
         (Nat.mul_le_mul_right _ ht)
     have hx := ht' i (hf ▸ hi)
@@ -2371,7 +2371,7 @@ theorem PolyBox.graph_short (h : PolyBox k w₀ R)
     omega
 
 theorem Derived.graph_short (h : Derived d R S) (hd : NaturalDeriv k d)
-    (hR : PolyBox k w₀ R) (hw : w₀ ≤ 1100000000) (ht : R.totalDegree ≤ 251) :
+    (hR : PolyBox k w₀ R) (hw : w₀ ≤ 1100000000) (ht : R.totalDegree ≤ 256) :
     ShortEq k S := (h.polyBox hd hR).graph_short hw (h.total ht)
 
 end Aster71
@@ -2404,7 +2404,7 @@ structure GraphStable (P : Ideal (MvPolynomial Coord E)) (S : Finset K)
   law : Q ∈ P
   sep : pderiv 3 Q ∉ P
   regular : ∀ z ∈ S, (scalarMotion d Q).Regular d (j z)
-  speed₂ : (scalarMotion d Q).Small B.T 213
+  speed₂ : (scalarMotion d Q).Small B.T 217
   tangent : Tangent ((scalarMotion d Q).differential d) P
   singular : (scalarMotion d Q).check d basis ι u n r.x ∈ P
 
@@ -2434,7 +2434,7 @@ end GraphGuardProof
 
 section
 set_option maxHeartbeats 1500000
-set_option maxRecDepth 14000
+set_option maxRecDepth 26000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace Aster71
@@ -2492,7 +2492,7 @@ theorem GraphStable.closed (h : GraphStable D T b ι (ν Polynomial.X) d j₀ n 
     (hι : ι = (lifted E).comp κ₀) (hd : NaturalDeriv k d)
     (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
     (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
-    (hv : 161 ≤ v₀) (hl : l ≤ 34000) (h3 : 3 ∣ l) (hi : B₀.T = Fin.val)
+    (hv : 169 ≤ v₀) (hl : l ≤ 34000) (h3 : 3 ∣ l) (hi : B₀.T = Fin.val)
     (ha : ∀ i,l*v₀*B₀.S i ≤ B₀.a) (hb : l*v₀ ≤ B₀.b)
     (hR : ShortEq k R)
     (hcut : ChartBound k D ((scalarMotion d R).check d b ι (ν Polynomial.X) n r.x) 1) :
@@ -2509,9 +2509,9 @@ theorem GraphStable.closed (h : GraphStable D T b ι (ν Polynomial.X) d j₀ n 
     hr.bounds.2.2.1 (by omega)
   let L := (MvPolynomial.affineHilbertPolynomial (RingHom.ker φ)).leadingCoeff
   have hp : 0 < L := MvPolynomial.leadingCoeff_affineHilbertPolynomial_pos h.heavy.prime.ne_top
-  have hu : Cap (coeffRank k g.A g.B) 2 (204000*(213:ℚ)*L) := by
+  have hu : Cap (coeffRank k g.A g.B) 2 (204000*(217:ℚ)*L) := by
     refine g.scalar_rank hbase hι hd h.jets.fresh hchar hr hn hn' h.speed₂
-      (fun i hi' => by rw [hi];omega) (by decide : 0 < 213) h.law hR hcut h.heavy.dim_eq
+      (fun i hi' => by rw [hi];omega) (by decide : 0 < 217) h.law hR hcut h.heavy.dim_eq
       (e:=2*L) (by change L<2*L;linarith) ?_
     push_cast
     apply le_of_eq
@@ -2525,7 +2525,7 @@ theorem GraphStable.closed (h : GraphStable D T b ι (ν Polynomial.X) d j₀ n 
   have hm := hg.mass h.heavy.prime h.heavy.dim_eq (by decide) he hu
     (b:=60000000*v₀*L) (by
       norm_num [Nat.factorial]
-      have hv' : (161:ℚ)*L ≤ v₀*L := mul_le_mul_of_nonneg_right (by exact_mod_cast hv) hp.le
+      have hv' : (169:ℚ)*L ≤ v₀*L := mul_le_mul_of_nonneg_right (by exact_mod_cast hv) hp.le
       linarith only [hp,hv'])
   apply h.heavy.excess
   refine cap_mono hm (fun _ => le_rfl) ?_
@@ -2547,7 +2547,7 @@ end
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option maxHeartbeats 950000
-set_option maxRecDepth 14000
+set_option maxRecDepth 26000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace Aster71.Shadow
@@ -2561,12 +2561,12 @@ variable {E : Type} [Field E] {P J : Ideal (MvPolynomial Coord E)}
 theorem graph_separate [Infinite E] [CharP E 2130706433]
     (hp : P.IsPrime) (hd : dim P = 2) (hm : R ∈ P) (hr : pderiv 3 R ∉ P)
     (ht : Tangent ((scalarMotion d R).differential d) P)
-    (he : Speeds B l s v) (hs : 161 ≤ s) (hmax : s ≤ 395) (hv : 161 ≤ v)
+    (he : Speeds B l s v) (hs : 169 ≤ s) (hmax : s ≤ 400) (hv : 169 ≤ v)
     (hq : Prime Q) (ha : 3 ∈ Q.vars) (hl : Law Q 3 b w)
-    (hb : 394 ≤ s) (hb' : b ≤ 251) (hw : w ≤ 109) (hwv : 169 ≤ v)
+    (hb : 400 ≤ s) (hb' : b ≤ 256) (hw : w ≤ 111) (hwv : 169 ≤ v)
     (hF : F ∉ Ideal.span {Q}) (hF' : F.totalDegree ≤ 7652) (hfw : WeightCap Fin.val 3284 F)
     (hqp : Q ∈ P) (hfp : F ∈ P) :
-    ∃ L ∉ P, Tariff B s v L 1410 ∧
+    ∃ L ∉ P, Tariff B s v L 1438 ∧
       (∃ g ∈ P, active g 2 ∧ ∀ x, eval x L ≠ 0 → eval x (pderiv 2 g) ≠ 0) ∧
       ∀ J : Ideal (MvPolynomial Coord E),
       J.IsPrime → dim J = 2 → R ∈ J → pderiv 3 R ∉ J →
@@ -2582,7 +2582,7 @@ theorem graph_separate [Infinite E] [CharP E 2130706433]
   have h₂ := order_cap hfw
   change (roll E 3 Q).natDegree * 3 ≤ w at h₁
   change (roll E 3 F).natDegree * 3 ≤ 3284 at h₂
-  have hfull : Tariff B s v (Projection.lower E ((roll E 3 Q).resultant (roll E 3 F))) 1410 := by
+  have hfull : Tariff B s v (Projection.lower E ((roll E 3 Q).resultant (roll E 3 F))) 1438 := by
     refine ⟨?_,?_⟩
     · rw [he.first]
       apply charge (WeightCap.of_total hl.ordinary) (WeightCap.of_total hF') hn (dvd_refl _)
@@ -2607,7 +2607,7 @@ theorem graph_separate [Infinite E] [CharP E 2130706433]
   rw [he.first] at H
   rw [he.second] at K
   have hd' := total_of_cap H
-  have hw' : weightedTotalDegree Fin.val (Projection.lower E L*Projection.lower E a) ≤ 1410*v :=
+  have hw' : weightedTotalDegree Fin.val (Projection.lower E L*Projection.lower E a) ≤ 1438*v :=
     Finset.sup_le_iff.mpr K
   rw [totalDegree_mul_of_isDomain hne' hne] at hd'
   rw [weightedTotalDegree_mul _ _ _ hne' hne] at hw'
@@ -2633,11 +2633,11 @@ set_option maxHeartbeats 1250000
 noncomputable section
 namespace Aster71.Trace
 
-theorem graph_costs {r : Rate} {l : ℕ} (hc : r.c+1 ≤ 117500) :
-    ((r.c+1:ℚ)/l)*(34000/l) ≤ 4119000000/(l:ℚ)^2 ∧
-    3951000000/(l:ℚ)^2 + ((r.c+1:ℚ)/l)*(1410/l) ≤ 4119000000/(l:ℚ)^2 ∧
-    4119000000/(l:ℚ)^2 + ((r.c+1:ℚ)/l)*(2/l) ≤ 4120000000/(l:ℚ)^2 := by
-  have hh : (r.c:ℚ)+1 ≤ 117500 := by exact_mod_cast hc
+theorem graph_costs {r : Rate} {l : ℕ} (hc : r.c+1 ≤ 117540) :
+    ((r.c+1:ℚ)/l)*(34000/l) ≤ 4075000000/(l:ℚ)^2 ∧
+    3905000000/(l:ℚ)^2 + ((r.c+1:ℚ)/l)*(1438/l) ≤ 4075000000/(l:ℚ)^2 ∧
+    4075000000/(l:ℚ)^2 + ((r.c+1:ℚ)/l)*(2/l) ≤ 4076000000/(l:ℚ)^2 := by
+  have hh : (r.c:ℚ)+1 ≤ 117540 := by exact_mod_cast hc
   rw [pow_two,div_mul_div_comm,div_mul_div_comm,div_mul_div_comm,←add_div,←add_div]
   refine ⟨div_le_div_of_nonneg_right ?_ (by positivity),
     div_le_div_of_nonneg_right ?_ (by positivity),div_le_div_of_nonneg_right ?_ (by positivity)⟩
@@ -2646,7 +2646,7 @@ theorem graph_costs {r : Rate} {l : ℕ} (hc : r.c+1 ≤ 117500) :
 end Aster71.Trace
 end
 set_option maxHeartbeats 1500000
-set_option maxRecDepth 14000
+set_option maxRecDepth 26000
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace Aster71
@@ -2694,9 +2694,9 @@ def GraphCut (B₀ : Box Coord) (j₀ : K → Coord → E) (l s v₀ : ℕ)
     (∀ z ∈ T, (Pole.mover d R).Regular d (j₀ z)) →
     JetData f ι u d j₀ T 3 n →
     (Pole.mover d R).check d b ι u n r.x ∉ G →
-    ¬ Cap (load G T j₀ (fun _ => 1)) 2 ((3951000000/(l:ℚ)^2)*coeff (B₀.chart E) G 2) →
-    ∃ D, G ≤ D ∧ Trace B₀ D (incident D T j₀) j₀ l s v₀ 39000 ∧
-      Still ((Pole.mover d R).differential d) D (5942*(r.x-18778))
+    ¬ Cap (load G T j₀ (fun _ => 1)) 2 ((3905000000/(l:ℚ)^2)*coeff (B₀.chart E) G 2) →
+    ∃ D, G ≤ D ∧ Trace B₀ D (incident D T j₀) j₀ l s v₀ 40180 ∧
+      Still ((Pole.mover d R).differential d) D (4896*(r.x-18788))
         ((Pole.mover d R).check d b ι u n r.x)
 
 end Aster71
@@ -2777,7 +2777,7 @@ theorem lift_proper (hp : Q.IsPrime) (hf : F ∉ base Q)
   exact hf (hp.mem_of_pow_mem _ hz)
 
 theorem lift_section (he : eqn (sep R) (num d R) ∈ Q)
-    (hs : Speeds B l s v) (hs' : 161 ≤ s) (hv : 161 ≤ v)
+    (hs : Speeds B l s v) (hs' : 169 ≤ s) (hv : 169 ≤ v)
     (hD : ∀ z ∈ T, eval (j z) (sep R) ≠ 0)
     (hh : Section d R (s/2) ((v+1)/2) e n F)
     (ht : 0 < t) (hf : ∀ z ∈ T,F ∈ thick (j z) t) :
@@ -2798,49 +2798,49 @@ theorem lift_section (he : eqn (sep R) (num d R) ∈ Q)
   exact h
 
 theorem cost_surface (hl : 0 < l) {x y : ℚ} (hx : 0 ≤ x) (hy : y ≤ 162200*x) :
-    (81064/(500*l:ℚ)) * (75122/(500*l:ℚ)) * y ≤ 3951000000/(l:ℚ)^2*x := by
+    (80060/(500*l:ℚ)) * (75164/(500*l:ℚ)) * y ≤ 3905000000/(l:ℚ)^2*x := by
   field_simp
   linarith only [hx,hy]
 
 theorem cost_curve (hl : 0 < l) {x y : ℚ} (hx : 0 ≤ x) (hy : 251*x ≤ y) :
-    39000/(l:ℚ)*x ≤ 81064/(500*l:ℚ)*y := by
+    40180/(l:ℚ)*x ≤ 80060/(500*l:ℚ)*y := by
   field_simp
   linarith only [hx,hy]
 
-theorem pay_surface (hl : 0 < l) (ht : n+1 ≤ 75122*t) :
-    (81064/(500*l:ℚ))*(↑(n+1):ℚ) ≤ (↑(t*(500*l)):ℚ)*
-      ((81064/(500*l:ℚ))*(75122/(500*l:ℚ))) := by
-  have hh : (↑(n+1):ℚ) ≤ 75122*(t:ℚ) := by exact_mod_cast ht
+theorem pay_surface (hl : 0 < l) (ht : n+1 ≤ 75164*t) :
+    (80060/(500*l:ℚ))*(↑(n+1):ℚ) ≤ (↑(t*(500*l)):ℚ)*
+      ((80060/(500*l:ℚ))*(75164/(500*l:ℚ))) := by
+  have hh : (↑(n+1):ℚ) ≤ 75164*(t:ℚ) := by exact_mod_cast ht
   push_cast
   push_cast at hh
   field_simp
   linarith only [hh]
 
-theorem pay_curve (hl : 0 < l) (ht : n+1 ≤ 81064*t) :
-    (↑(n+1):ℚ) ≤ (↑(t*(500*l)):ℚ)*(81064/(500*l:ℚ)) := by
-  have hh : (↑(n+1):ℚ) ≤ 81064*(t:ℚ) := by exact_mod_cast ht
+theorem pay_curve (hl : 0 < l) (ht : n+1 ≤ 80060*t) :
+    (↑(n+1):ℚ) ≤ (↑(t*(500*l)):ℚ)*(80060/(500*l:ℚ)) := by
+  have hh : (↑(n+1):ℚ) ≤ 80060*(t:ℚ) := by exact_mod_cast ht
   push_cast
   push_cast at hh
   field_simp
   linarith only [hh]
 
 /-- A failed surface cut gives one expensive graph curve. -/
-theorem expensive (hs : Speeds B l s v) (hs' : 161 ≤ s) (hv : 161 ≤ v)
+theorem expensive (hs : Speeds B l s v) (hs' : 169 ≤ s) (hv : 169 ≤ v)
     (h : Room B l Q (sep R) (num d R) (last R)) (hq : Q.IsPrime)
     (he : eqn (sep R) (num d R) ∈ Q)
     (hd : dim (base Q) = 2) (hq' : dim Q = 2)
     (hD : ∀ z ∈ T, eval (j z) (sep R) ≠ 0)
     (hh : Section d R (s/2) ((v+1)/2) e n F) (hne : F ∉ base Q)
-    (ht : 0 < t) (ht' : n+1 ≤ 75122*t) (hf : ∀ z ∈ T,F ∈ thick (j z) t)
+    (ht : 0 < t) (ht' : n+1 ≤ 75164*t) (hf : ∀ z ∈ T,F ∈ thick (j z) t)
     (hex : ¬ Cap (load (base Q) T j (fun _ => 1)) 2
-      ((3951000000/(l:ℚ)^2)*coeff (B.chart E) (base Q) 2)) :
+      ((3905000000/(l:ℚ)^2)*coeff (B.chart E) (base Q) 2)) :
     ∃ P : Ideal (Ext E), Q ≤ P ∧ P.IsPrime ∧ dim P = 1 ∧
       ¬ Cap (load P T (liftPoint (sep R) (num d R) ∘ j) (fun _ => 1)) 1
-        ((81064/(500*l:ℚ))*coeff (chart B hs.pos R) P 1) := by
+        ((80060/(500*l:ℚ))*coeff (chart B hs.pos R) P 1) := by
   have hl := hs.pos
   by_contra! H
   have hu : RateCap (chart B hl R) Q T (liftPoint (sep R) (num d R) ∘ j)
-      (fun _ => 1) 1 (81064/(500*l:ℚ)) := H
+      (fun _ => 1) 1 (80060/(500*l:ℚ)) := H
   obtain ⟨g,hg,hg',hg₀⟩ := lift_section he hs hs' hv hD hh ht hf
   have hc := hu.uniform (P:=Q) (d:=2) (by positivity) (by decide) le_rfl hq hq'
     (hg₀ Q le_rfl hq hne) (lift_allowed hg) hg' (by positivity) (pay_surface hl ht')
@@ -2849,14 +2849,14 @@ theorem expensive (hs : Speeds B l s v) (hs' : 161 ≤ s) (hv : 161 ≤ v)
 
 /-- Every affordable graph section specializing to a shifted determinant
 vanishes on an expensive curve. The curve need not yet be tangent. -/
-theorem force (hs : Speeds B l s v) (hs' : 161 ≤ s) (hv : 161 ≤ v)
+theorem force (hs : Speeds B l s v) (hs' : 169 ≤ s) (hv : 169 ≤ v)
     (he : eqn (sep R) (num d R) ∈ Q) (hj : Set.InjOn j (T : Set K))
     (hD : ∀ z ∈ T, eval (j z) (sep R) ≠ 0)
     (hp : Q.IsPrime) (hd : dim Q = 1)
     (hex : ¬ Cap (load Q T (liftPoint (sep R) (num d R) ∘ j) (fun _ => 1)) 1
-        ((81064/(500*l:ℚ))*coeff (chart B hs.pos R) Q 1))
+        ((80060/(500*l:ℚ))*coeff (chart B hs.pos R) Q 1))
     (hh : Section d R (s/2) ((v+1)/2) e n F) (ht : 0 < t)
-    (ht' : n+1 ≤ 81064*t) (hf : ∀ z ∈ T,F ∈ thick (j z) t) :
+    (ht' : n+1 ≤ 80060*t) (hf : ∀ z ∈ T,F ∈ thick (j z) t) :
     F ∈ base Q := by
   by_contra hne
   have hl := hs.pos
@@ -2874,8 +2874,8 @@ theorem project_trace (hs : Speeds B l s v)
     (hD : ∀ z ∈ T, eval (j z) (sep R) ≠ 0)
     (hp : Q.IsPrime) (hd : dim Q = 1)
     (hex : ¬ Cap (load Q T (liftPoint (sep R) (num d R) ∘ j) (fun _ => 1)) 1
-        ((81064/(500*l:ℚ))*coeff (chart B hs.pos R) Q 1)) :
-    Trace B (base Q) (incident (base Q) T j) j l s v 39000 := by
+        ((80060/(500*l:ℚ))*coeff (chart B hs.pos R) Q 1)) :
+    Trace B (base Q) (incident (base Q) T j) j l s v 40180 := by
   have hl := hs.pos
   have hsep : sep R ∉ base Q := by
     intro hz
@@ -2902,20 +2902,20 @@ theorem project_trace (hs : Speeds B l s v)
 
 /-- Both chart comparisons and the derivative filtration are now
 instantiated on the law supplied by the preliminary surface test. -/
-theorem graph_cut (hs : Speeds B l s v) (hs' : 161 ≤ s) (hv : 161 ≤ v)
-    (hr : r.Valid b.d) (hmax : r.surface ≤ 75122) (hn : 2*r.x ≤ n) :
+theorem graph_cut (hs : Speeds B l s v) (hs' : 169 ≤ s) (hv : 169 ≤ v)
+    (hr : r.Valid b.d) (hmax : r.surface ≤ 75164) (hn : 2*r.x ≤ n) :
     GraphCut B j l s v d b ι u n r := by
   intro R G T hdata hp hd hsep _hsite hD hreg hj hcheck hex
   obtain ⟨Q,hq,hbase,he⟩ := graph_exists hp hsep (num d R)
   rw [←hbase] at hsep hd hcheck hex
   have hd' := (graph_dimension hq he hsep).symm.trans hd
   have hh := room hs hs' hv hdata hsep he
-  have ht : 0 < r.x-18778 := by
+  have ht : 0 < r.x-18788 := by
     obtain ⟨_,hx,_⟩ := hr.bounds
     omega
-  have hcost : r.wt b.d + 1 ≤ 75122*(r.x-18778) :=
-    ((show r.wt b.d < r.surface * (r.x - 18778) from hr.charges.1)).trans_le (Nat.mul_le_mul_right _ hmax)
-  generalize hδ : (18778:ℕ) = δ at ht hcost ⊢
+  have hcost : r.wt b.d + 1 ≤ 75164*(r.x-18788) :=
+    ((show r.wt b.d < r.surface * (r.x - 18788) from hr.charges.1)).trans_le (Nat.mul_le_mul_right _ hmax)
+  generalize hδ : (18788:ℕ) = δ at ht hcost ⊢
   have hvan := hj.check hreg rfl b (y:=r.x) hδ (by omega) hn
   obtain ⟨P,hle,hprime,h₁,hheavy⟩ :=
     expensive hs hs' hv hh hq he hd hd' hD (hdata.check d b ι u hr hn)

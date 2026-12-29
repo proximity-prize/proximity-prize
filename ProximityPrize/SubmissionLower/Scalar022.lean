@@ -61,7 +61,7 @@ theorem Licensed.deny (h : Licensed a w b u r t z n f σ)
     (hX : ∀ x ∈ S,eval (y x) H = 0)
     (hc : ∀ {B : Box Coord} {l : ℕ}, Band B H b u (sRate b u) (vRate u) l →
       ∀ e : J → ℕ, (∀ x ∈ S,H ∈ thick (y x) (e x)) → 0 < ∑ x ∈ S,e x →
-        B.Scene H S y e (f/(l:ℚ)^2) (117485/(l:ℚ))) : False := by
+        B.Scene H S y e (f/(l:ℚ)^2) (117540/(l:ℚ))) : False := by
   obtain ⟨B,l,m,s,κ,ε,τ,hm,hε,hτ,hg,ha'⟩ := h
   choose e he using fun x => Exact.of_ne (y x) hH.prime.ne_zero
   have hv (x) (hx : x ∈ S) : 0 < e x := (he x).vanishes.mp (hX x hx)
@@ -307,8 +307,8 @@ variable {E : Type} [Field E] [Infinite E] [CharP E 2130706433]
 
 local notation "ν" => algebraMap (Polynomial k) E
 
-def longSum : ℚ := 113856069239357640381251044/47263
-def shortSum : ℚ := 41783517558049732789/47263
+def longSum : ℚ := 112948728605777584662682644/47253
+def shortSum : ℚ := 41442846052327206189/47253
 
 structure Setup (f : Family) (y : K → Coord → E) where
   basis : f.Basis
@@ -351,7 +351,7 @@ theorem Incidence.projected (h : Incidence f y H b u T) (g : Concrete k f y)
     (hv : ∀ i : Coord, i ∈ H.vars → active H i → 0 < i.val → 2*(u-i.val)+1 ≤ v) :
     (T.card:ℚ) ≤ Scalar7109.Census.projectedCost m u (↑(2*(m-1):ℕ)) v :=
   Scalar7109.Census.TypeCap.lower_count h.toTypeCap (g.jets_at h.inside) g.rates g.properties
-    (hpoly.short hq (h.degree.le.trans (hb.trans (hm.trans (by decide : 229 ≤ 251)))))
+    (hpoly.short hq (h.degree.le.trans (hb.trans (hm.trans (by decide : 229 ≤ 256)))))
     h.nonempty h.vanishes hu h₀ hb hm le_rfl hv hw
 
 namespace Full
@@ -364,7 +364,7 @@ theorem derivative : pderiv 3 H ≠ 0 :=
   active_partial (h.degree.le.trans_lt (h.small.trans_lt (by decide : 229 < 2130706433))) h.active
 
 theorem unit (g : Setup f y) (hg : Gauge B b u l s) :
-    B.Scene H T y (fun _ => 1) (117630^2/(l:ℚ)^2) (117485/(l:ℚ)) :=
+    B.Scene H T y (fun _ => 1) (117630^2/(l:ℚ)^2) (117540/(l:ℚ)) :=
   let hb := hg.band h.toTypeCap h.active
   let hj := g.jets.sub h.inside le_rfl
   hb.scene g.rates (by decide) hj
@@ -438,7 +438,7 @@ theorem graph_count (g : Concrete k f y) (hF : ShortEq k H) (hu : u = v+2)
     (hs : m ≤ 17) (hv : 0 < v) (hv' : v ≤ 3) (hy : b ≤ m+1) (hw : v ≤ m)
     (h₁ : firstCost m v ≤ A)
     (h₂ : pderiv 2 (pderiv 3 H) ≠ 0 → 3 ≤ v → secondCost m v ≤ A) :
-    (T.card:ℚ) ≤ 518700000000000*A + discard b u := by
+    (T.card:ℚ) ≤ 519550000000000*A + discard b u := by
   subst u
   obtain ⟨B,l,hg⟩ := origin_gauge h.low h.small
 

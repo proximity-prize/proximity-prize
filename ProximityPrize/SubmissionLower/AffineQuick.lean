@@ -230,7 +230,7 @@ theorem Flow.quick [CharP Φ 2130706433] [CharP E 2130706433]
     (hd : H.degreeOf 3 = 2) (ha₀ : pd 3 (pd 3 H) ≠ 0)
     (hf : Flow φ d₀ D₀) (hz : D₀ z=0) (ht : Transcendental (base φ 2) z)
     (hs : axis φ 2 ∈ IntermediateField.adjoin (base φ 2) {z})
-    (hw : WeightCap Fin.val 6 H) (hb : H.totalDegree ≤ b) (hbl : 8 ≤ b) (hbh : b ≤ 16)
+    (hw : WeightCap Fin.val 6 H) (hb : H.totalDegree ≤ b) (hbl : 8 ≤ b) (hbh : b ≤ 17)
     (hsmall : (middle H^2-pd 3 (pd 3 H)*rootPart H).degreeOf 2 ≤ 2) :
     ∃ R V s t, Quick d₀ H R V s t ∧ ((s=3*b-5 ∧ t=2) ∨ (s=2*b-5 ∧ t=3)) := by
   let G := pd 3 H
@@ -248,7 +248,7 @@ theorem Flow.quick [CharP Φ 2130706433] [CharP E 2130706433]
     have hu := degreeOf_pderiv_le_sub_one 3 H
     unfold G;omega
   have hh' : G=A*TT+B := by unfold B A G middle;ring
-  obtain ⟨hA,hB,hC⟩ := quad_active hw (hb.trans (by omega))
+  obtain ⟨hA,hB,hC⟩ := quad_active17 hw (hb.trans (by omega))
   have hAn : φ A≠0 := low_ne hp hH (hA.weaken (by decide)) ha₀
   have hΔ : active Δ 2 := by
     rw [show Δ=B*B-A*C₀ by unfold Δ;ring]
@@ -682,7 +682,7 @@ theorem Flow.cubic [CharP Φ 2130706433] [CharP E 2130706433]
     (hd : H.degreeOf 3 = 2) (ha₀ : pd 3 (pd 3 H) ≠ 0)
     (hf : Flow φ d₀ D₀) (hz : D₀ z=0) (ht : Transcendental (base φ 2) z)
     (hs : axis φ 2 ∈ IntermediateField.adjoin (base φ 2) {z})
-    (hw : WeightCap Fin.val 6 H) (hb : H.totalDegree ≤ b) (hbl : 8 ≤ b) (hbh : b ≤ 16)
+    (hw : WeightCap Fin.val 6 H) (hb : H.totalDegree ≤ b) (hbl : 8 ≤ b) (hbh : b ≤ 17)
     (h12 : 12≤b) (hpair : DoubleCut.topPair H=3) :
     ∃ R V, Quick d₀ H R V (3*b-10) 3 := by
   let G := pd 3 H
@@ -700,7 +700,7 @@ theorem Flow.cubic [CharP Φ 2130706433] [CharP E 2130706433]
     have hu := degreeOf_pderiv_le_sub_one 3 H
     unfold G;omega
   have hh' : G=A*TT+B := by unfold B A G middle;ring
-  obtain ⟨hA,hB,hC⟩ := quad_active hw (hb.trans (by omega))
+  obtain ⟨hA,hB,hC⟩ := quad_active17 hw (hb.trans (by omega))
   have hAn : φ A≠0 := low_ne hp hH (hA.weaken (by decide)) ha₀
   have hΔ : active Δ 2 := by
     rw [show Δ=B*B-A*C₀ by unfold Δ;ring]
@@ -832,7 +832,7 @@ theorem Flow.cubicLow [CharP Φ 2130706433] [CharP E 2130706433]
     (hd : H.degreeOf 3 = 2) (ha₀ : pd 3 (pd 3 H) ≠ 0)
     (hf : Flow φ d₀ D₀) (hz : D₀ z=0) (ht : Transcendental (base φ 2) z)
     (hs : axis φ 2 ∈ IntermediateField.adjoin (base φ 2) {z})
-    (hw : WeightCap Fin.val 6 H) (hb : H.totalDegree ≤ b) (hbl : 8 ≤ b) (hbh : b ≤ 16)
+    (hw : WeightCap Fin.val 6 H) (hb : H.totalDegree ≤ b) (hbl : 8 ≤ b) (hbh : b ≤ 17)
     (h12 : 9≤b) (hpair : DoubleCut.topPair H=3) :
     ∃ R V, Quick d₀ H R V (3*b-9) 3 := by
   let G := pd 3 H
@@ -850,7 +850,7 @@ theorem Flow.cubicLow [CharP Φ 2130706433] [CharP E 2130706433]
     have hu := degreeOf_pderiv_le_sub_one 3 H
     unfold G;omega
   have hh' : G=A*TT+B := by unfold B A G middle;ring
-  obtain ⟨hA,hB,hC⟩ := quad_active hw (hb.trans (by omega))
+  obtain ⟨hA,hB,hC⟩ := quad_active17 hw (hb.trans (by omega))
   have hAn : φ A≠0 := low_ne hp hH (hA.weaken (by decide)) ha₀
   have hΔ : active Δ 2 := by
     rw [show Δ=B*B-A*C₀ by unfold Δ;ring]
@@ -1425,7 +1425,7 @@ theorem Flow.edge [CharP Φ 2130706433] [CharP E 2130706433]
     (hd : H.degreeOf 3 = 2) (ha₀ : pd 3 (pd 3 H) ≠ 0)
     (hf : Flow φ d₀ D₀) (hz : D₀ z=0) (ht : Transcendental (base φ 2) z)
     (hs : axis φ 2 ∈ IntermediateField.adjoin (base φ 2) {z})
-    (hw : WeightCap Fin.val 6 H) (hb : H.totalDegree ≤ b) (hbl : 8 ≤ b) (hbh : b ≤ 16)
+    (hw : WeightCap Fin.val 6 H) (hb : H.totalDegree ≤ b) (hbl : 8 ≤ b) (hbh : b ≤ 17)
     (h12 : b=12) (hslope : WeightCap Bevel.slope 15 H)
     (hsmall : (middle H^2-pd 3 (pd 3 H)*rootPart H).degreeOf 2 ≤ 2) :
     ∃ R V s t, Quick d₀ H R V s t ∧ ((s=3*b-6 ∧ t=2) ∨ (s=2*b-6 ∧ t=3)) := by
@@ -1444,7 +1444,7 @@ theorem Flow.edge [CharP Φ 2130706433] [CharP E 2130706433]
     have hu := degreeOf_pderiv_le_sub_one 3 H
     unfold G;omega
   have hh' : G=A*TT+B := by unfold B A G middle;ring
-  obtain ⟨hA,hB,hC⟩ := quad_active hw (hb.trans (by omega))
+  obtain ⟨hA,hB,hC⟩ := quad_active17 hw (hb.trans (by omega))
   have hAn : φ A≠0 := low_ne hp hH (hA.weaken (by decide)) ha₀
   have hΔ : active Δ 2 := by
     rw [show Δ=B*B-A*C₀ by unfold Δ;ring]

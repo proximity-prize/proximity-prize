@@ -23,19 +23,19 @@ def feasible (d b u i : ℕ) (x : Step) :=
   let e := x.step
   let j := x.high
   let δ := x.toll
-  decide (d≤178334 ∧ e*(j+178334-d)+j ≤ m*178334) &&
+  decide (d≤178324 ∧ e*(j+178324-d)+j ≤ m*178324) &&
     endTest d i b u a w m e δ && endTest d j b u a w m e δ && meterTest b u a w m e δ
 
 def pairFits (b u n c v p : ℕ) (x : Step) :=
   decide (Below b u (x.total+c+b) (x.width+v+u) n ∧ Below c v (x.total+b+c) (x.width+u+v) p)
 
 def walk (d b u : ℕ) : ℕ → List Step → Bool
-  | i,[] => decide ((b+u)*178334 ≤ i)
+  | i,[] => decide ((b+u)*178324 ≤ i)
   | i,x::xs => feasible d b u i x && walk d b u x.high xs
 
 theorem traverse {xs : List Step} (h : walk d (b+c) (u+v) i xs=true)
     (hf : xs.all (pairFits b u n c v p)=true)
-    (hi : i≤L) (hl : L≤(b+c+(u+v))*178334) (hj : i<L) :
+    (hi : i≤L) (hl : L≤(b+c+(u+v))*178324) (hj : i<L) :
     ∃ a w m e δ,Meter (b+c) (u+v) a w m e δ ∧ Gain d L (b+c) (u+v) a w m e δ ∧
       Below b u (a+c+b) (w+v+u) n ∧ Below c v (a+b+c) (w+u+v) p := by
   induction xs generalizing i with
@@ -56,7 +56,7 @@ theorem traverse {xs : List Step} (h : walk d (b+c) (u+v) i xs=true)
 theorem walked {x : Step} {xs : List Step}
     (h : walk d (b+c) (u+v) (d*(b+c)) (x::xs)=true)
     (hf : (x::xs).all (pairFits b u n c v p)=true)
-    (hc : Below b u (251+b) (109+u) n ∧ Below c v (251+c) (109+v) p) :
+    (hc : Below b u (256+b) (111+u) n ∧ Below c v (256+c) (111+v) p) :
     JointCertificate d b u n c v p := by
   refine ⟨hc.1,hc.2,fun L hi hl => ?_⟩
   rw [walk,Bool.and_eq_true] at h

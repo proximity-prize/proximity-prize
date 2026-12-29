@@ -613,6 +613,26 @@ theorem rectangle_span (e : F →ₐ[D] E) (h : Rect.support D x y b 1000 = ⊤)
   · exact Algebra.subset_adjoin (by simp)
   · exact Algebra.subset_adjoin (by simp)
   · exact zero_mem _
+theorem rectangle_span1158 (e : F →ₐ[D] E) (h : Rect.support D x y b 1158 = ⊤) :
+    ∀ p, aeval (R:=D) ![e y,e x,0] p ∈ space D ![e y,e x,0] (Rectangle 1158 b) := by
+  have hl : Rect.support D (e x) (e y) b 1158 ≤ space D ![e y,e x,0] (Rectangle 1158 b) := by
+    apply span_le.mpr
+    rintro z ⟨i,j,hi,hj,rfl⟩
+    apply subset_span
+    exact ⟨Finsupp.single 0 j+Finsupp.single 1 i,by simp [Rectangle,hj,hi],
+      by simp [Physical.value,mul_comm]⟩
+  intro p
+  apply hl
+  apply Pair.rect_spans e h
+  have hn : aeval ![e y,e x,0] p ∈ Algebra.adjoin D (Set.range ![e y,e x,0]) := by
+    rw [Algebra.adjoin_range_eq_range_aeval]
+    exact ⟨p,rfl⟩
+  refine Algebra.adjoin_le (s:=Set.range ![e y,e x,0]) ?_ hn
+  rintro _ ⟨i,rfl⟩
+  fin_cases i
+  · exact Algebra.subset_adjoin (by simp)
+  · exact Algebra.subset_adjoin (by simp)
+  · exact zero_mem _
 end Pair
 variable [Algebra (Generic 1) E] [IsScalarTower Ω (Generic 1) E] [Module.Finite (Generic 1) E]
 theorem Marked.scalar_price (h : Marked J G w Γ) (hf : Fibre J f)

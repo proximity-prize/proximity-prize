@@ -235,7 +235,7 @@ def Ticket.check (b u a w z q₀ t₀ r₀ l d c g₀ g₁ i : ℕ) (x : Ticket)
   decide (a≤l ∧ a≤L₀ ∧ a-b≤L₀-L₁ ∧ (g₀=g₁ ∨ a-b+(w-u)≤L₀-L₁)) &&
   ready a w z q₀ L₀ && ready (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁) &&
   decide (d≤e ∧ (i=131071*b ∨ 132078*b≤ i) ∧ max i (132078*b)≤j ∧
-    e*(j+178334-131071)+j+131071*(a-b)≤m*178334) &&
+    e*(j+178324-131071)+j+131071*(a-b)≤m*178324) &&
     cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c i 0 && cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c (max i (132078*b)) 1007 &&
     cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 0 && cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 1007 &&
     ticketMeter b u a w z q₀ L₀ t₀ r₀ L₁ m e δ
@@ -258,7 +258,7 @@ theorem Ticket.sound (x : Ticket) (hg : g₀≤g) (hg' : g≤g₁)
   change L≤j at hr
   have ha : allowed 131071 j m e := ⟨by decide,(Nat.le_add_right ..).trans hk⟩
   have hw : L+131071*(a-b)≤limitAt (131071+h) L m e := by
-    have hv := Nat.mul_le_mul_left e (show L+178334-(131071+h)≤j+178334-131071 by omega)
+    have hv := Nat.mul_le_mul_left e (show L+178324-(131071+h)≤j+178324-131071 by omega)
     unfold limitAt
     omega
   exact ⟨a+w-localY₀,b+g₁,m,e,δ,Nat.add_le_add_left hg' _,hg₁.imp_left

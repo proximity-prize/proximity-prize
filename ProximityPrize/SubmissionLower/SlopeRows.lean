@@ -29,7 +29,7 @@ def entryFee (d L b u a w y r m e δ : ℕ) :=
   volumeTest b u a w y r d (Contact.limitAt d L m e) L δ
 
 def interval (b u d r n i l a w y m e δ : ℕ) :=
-  decide ((d≤178334 ∧ e*(l+178334-d)+l≤m*178334) ∧ d*a≤Contact.limitAt d l m e ∧ Tests.Below b u (a+b) (w+u) n) &&
+  decide ((d≤178324 ∧ e*(l+178324-d)+l≤m*178324) ∧ d*a≤Contact.limitAt d l m e ∧ Tests.Below b u (a+b) (w+u) n) &&
   meter b u a w y r m e δ &&
   entryFee d i b u a w y r m e δ && entryFee d l b u a w y r m e δ
 
@@ -79,7 +79,7 @@ theorem slopeList_sound {ts : List SlopeStep} (h : slopeList d b u n r i l ts = 
     · exact interval_sound h.1 hi hj
     exact ih h.2 (by omega)
 
-theorem split_grid {ts : List Step} (tall : Tests.Below b u (251+b) (109+u) n)
+theorem split_grid {ts : List Step} (tall : Tests.Below b u (256+b) (111+u) n)
     (low : ∀ r j, b ≤ r → r ≤ b+u → d*b ≤ j → j ≤ l → Contact.SlopeSupply d b u n r j)
     (hi : schedule d b u n (l+1) ts = true) : Contact.GridCertificate d b u n := by
   refine ⟨tall,?_⟩

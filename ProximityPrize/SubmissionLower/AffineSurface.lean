@@ -194,7 +194,7 @@ variable {steps extra price : ℕ}
 /-- Price the tangent degree at this row's actual weight. -/
 structure RapidReserve (r : Rate) (d b s price extra steps : ℕ) : Prop where
   upper : (r.c+1)*(r.surface+extra) ≤ price^2
-  room : r.wt d + steps ≤ (r.x-18778)*(r.surface+extra)
+  room : r.wt d + steps ≤ (r.x-18788)*(r.surface+extra)
   size : steps < 2130706433
   positive : 0 < steps
   tangent : b*(r.wt d*s) ≤ steps*43200
@@ -205,25 +205,25 @@ theorem RapidReserve.money (h : RapidReserve r b.d b₀ s price extra steps) :
   apply div_le_div_of_nonneg_right _ (by positivity)
   exact_mod_cast h.upper
 
-theorem reserveWide (hr : r.Valid b.d) (hb : b₀≤16) (hs : s≤3*b₀-5)
-    (hw : 7687000000*(43200+b₀*s) ≤ price^2*43200) :
+theorem reserveWide (hr : r.Valid b.d) (hb : b₀≤17) (hs : s≤3*b₀-5)
+    (hw : 7696000000*(43200+b₀*s) ≤ price^2*43200) :
     ∃ extra steps, RapidReserve r b.d b₀ s price extra steps ∧
       65000 ≤ r.surface+extra := by
   let t := b₀*s
   let a := r.surface*t/43200+1
   let e := max a (65000-r.surface)
-  let x := r.x-18778
+  let x := r.x-18788
   have hx : 0<x := by have := hr.bounds;unfold x;omega
   have hstep : r.surface*t ≤ a*43200 := by unfold a;omega
   have hcut : a*43200 ≤ r.surface*t+43200 := by unfold a;omega
   have hc := hr.bounds.2.2.2.2.1
   have hlim := hr.charges.2.2.1
-  have hsize : t ≤ 688 := (Nat.mul_le_mul hb (by omega : s ≤ 43)).trans (by decide)
-  have ha : a ≤ 1197 := by
+  have hsize : t ≤ 782 := (Nat.mul_le_mul hb (by omega : s ≤ 46)).trans (by decide)
+  have ha : a ≤ 1361 := by
     have := Nat.mul_le_mul hr.ceiling hsize
     unfold a
     omega
-  have hu : (r.c+1)*(r.surface+a)*43200 ≤ 7687000000*(43200+t) := by
+  have hu : (r.c+1)*(r.surface+a)*43200 ≤ 7696000000*(43200+t) := by
     have h₀ := Nat.mul_le_mul_left (r.c+1) hcut
     have h₁ := Nat.mul_le_mul_right (43200+t) hlim.le
     nlinarith only [h₀,h₁,hc]
@@ -236,9 +236,9 @@ theorem reserveWide (hr : r.Valid b.d) (hb : b₀≤16) (hs : s≤3*b₀-5)
       exact hu.trans hw
     rw [show r.surface+e=65000 by unfold e;omega]
     calc
-      _ ≤ 117485*65000*43200 := Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ hc)
-      _ ≤ 7687000000*43200 := by decide
-      _ ≤ 7687000000*(43200+b₀*s) := Nat.mul_le_mul_left _ (Nat.le_add_right ..)
+      _ ≤ 117540*65000*43200 := Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ hc)
+      _ ≤ 7696000000*43200 := by decide
+      _ ≤ 7696000000*(43200+b₀*s) := Nat.mul_le_mul_left _ (Nat.le_add_right ..)
       _ ≤ price^2*43200 := hw
   · change r.wt b.d + x*a ≤ x*(r.surface+e)
     rw [Nat.mul_add x r.surface e]
@@ -254,7 +254,7 @@ theorem reserveWide (hr : r.Valid b.d) (hb : b₀≤16) (hs : s≤3*b₀-5)
 
 theorem Heavy.rapidFresh [CharP E 2130706433]
     (spec : RapidReserve r b.d b₀ s price extra steps)
-    (hh' : Quick d R F₀ G₀ s v₀) (hmax' : b₀ ≤ 16)
+    (hh' : Quick d R F₀ G₀ s v₀) (hmax' : b₀ ≤ 17)
     (h : Heavy B₀ D T j₀ s v₀ l ((r.c+1:ℚ)/l) (r.surface+extra))
     (hr : r.Valid b.d) (hn : 2*r.x ≤ n)
     (hJ : JetData f ι u d j₀ T 3 n)
@@ -273,9 +273,9 @@ theorem Heavy.rapidFresh [CharP E 2130706433]
   have h' : b.d ≤ r.x := by omega
   have hfee : Tariff B₀ s v₀ Q (r.wt b.d) :=
     ⟨h₁.check _ _ _ _ h' hn,h₂.check _ _ _ _ h' hn⟩
-  have hw : 18778 < r.x := by omega
+  have hw : 18788 < r.x := by omega
   have he := spec.room
-  generalize hδ : (18778:ℕ) = δ₁ at hw he
+  generalize hδ : (18788:ℕ) = δ₁ at hw he
   have hc := Motion.controlled h₁ h₂ hm
   have hQ : Still (M₀.differential d) D steps Q := h.still hfee
     (t:=r.x-δ₁) (by omega) he (hJ.check hm rfl b hδ hw.le hn)
@@ -315,10 +315,10 @@ theorem JetData.rapid_surface [CharP E 2130706433]
     (hv : ∀ z ∈ T,eval (j₀ z) R = 0)
     (ha : ∀ z ∈ T,eval (j₀ z) (pderiv 3 R) ≠ 0)
     (hs : Speeds B₀ 6 s v₀)
-    (hdeg : Law R 3 b₀ 6) (hq' : Quick d R F₀ G₀ s v₀) (hmax : b₀ ≤ 16)
+    (hdeg : Law R 3 b₀ 6) (hq' : Quick d R F₀ G₀ s v₀) (hmax : b₀ ≤ 17)
     (hu' : ∀ z ∈ T,eval (j₀ z) (pderiv 3 (pderiv 3 R)) ≠ 0)
     (hv₀ : 2 ≤ v₀) (hs' : v₀ ≤ s) (hmax' : s ≤ 3*b₀-5)
-    (hw : 7687000000*(43200+b₀*s) ≤ price^2*43200) :
+    (hw : 7696000000*(43200+b₀*s) ≤ price^2*43200) :
     RateCap (B₀.chart E) (Ideal.span {R}) T j₀ (fun _ => 1) 2 (((price:ℕ):ℚ)^2/(6:ℚ)^2) := by
   obtain ⟨κ₀,hι⟩ := hb.inclusion
   have hW : (scalarMotion d R).Small Fin.val 7 := hdeg.second (by decide)

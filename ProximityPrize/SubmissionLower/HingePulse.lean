@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.FourthPrice
 -- PrimeFactor
 import ProximityPrize.SubmissionLower.HingeShift
 import ProximityPrize.SubmissionLower.JointTable
@@ -32,7 +33,7 @@ include h
 theorem price_plain (new : Supply f.labels y 144500 63000 144500 (fun _ _ => True) freshSum) (g : Setup f y) (hp : Prior D f.labels y 144500 63000 0 0 0)
     (hd : ∀ x ∈ T,eval (y x) D ≠ 0)
     (ha : Accessible (Ideal.span {H})) (h₀ : 0 < n)
-    (he : Licensed 144500 63000 b u 0 0 0 n (117485^2) freshSum) : T.card < n := by
+    (he : Licensed 144500 63000 b u 0 0 0 n (117540^2) freshSum) : T.card < n := by
   by_contra! hn
   obtain ⟨S,hS,hs⟩ := exists_subset_card_eq hn
   refine Licensed.deny he new hp h.toTypeCap h.active h.derivative ha
@@ -112,9 +113,9 @@ variable {p q : ℕ}
 structure Launch (ρ : K →+* k) (fam : Family) (F : Form k) (E : Type) [Field E]
     [Algebra (Polynomial k) E] : Prop where
   ne : F ≠ 0
-  low : F.totalDegree ≤ 251
-  thin : Raw.index F ≤ 109
-  head : altitude 132078 F < 186*178334
+  low : F.totalDegree ≤ 256
+  thin : Raw.index F ≤ 111
+  head : altitude 132078 F < 190*178324
   vanishes : ∀ z ∈ fam.labels,eval (fieldJet E ρ fam z) (MvPolynomial.map (algebraMap (Polynomial k) E) F) = 0
 
 theorem launch (ρ : K →+* k) (fam : Family) (fit : Fits fam 132078) :
@@ -122,14 +123,14 @@ theorem launch (ρ : K →+* k) (fam : Family) (fit : Fits fam 132078) :
   obtain ⟨F,hF,hn⟩ := JointSeed.small_pick (grid ρ) (word ρ fam) IRSProfile.card_index
   obtain ⟨hp,ha⟩ := mem_vault.mp hF
   obtain ⟨hb,hh⟩ := (physical_iff (by decide)).mp hp
-  obtain ⟨hd,hi⟩ := full_box.mp (box_mono le_rfl le_rfl (by decide : 30 ≤ 109) hb)
+  obtain ⟨hd,hi⟩ := full_box.mp (box_mono le_rfl le_rfl (by decide : 30 ≤ 111) hb)
   refine ⟨F,⟨hn,hd,hi,hh,fun z hz => ?_⟩⟩
   rw [←aeval_eq_eval,←thick_one]
-  exact sample_order (j:=0) (g:=46256) hz (fit z hz) (by decide)
+  exact sample_order (j:=0) (g:=46246) hz (fit z hz) (by decide)
     (by rw [mul_zero,add_zero];exact hh) ha
 
-theorem Launch.higher (h : Launch ρ fam F E) : altitude 132078 F < 186*178334 := by
-  suffices altitude 132078 F ≤ 186*178334-1 by omega
+theorem Launch.higher (h : Launch ρ fam F E) : altitude 132078 F < 190*178324 := by
+  suffices altitude 132078 F ≤ 190*178324-1 by omega
   apply altitude_iff.mpr
   intro i hi
   have he := ceiling 132078 F i hi
@@ -137,14 +138,98 @@ theorem Launch.higher (h : Launch ρ fam F E) : altitude 132078 F < 186*178334 :
   omega
 
 def Edge (b u : ℕ) :=
-  3≤u ∧ u≤15 ∧ u≤3*b ∧ broad.limit u < b ∧ b < bottom7110 u
+  3≤u ∧ u≤16 ∧ u≤3*b ∧ broad.limit u < b ∧ b < bottom7110 u
 
-theorem low_window {u : ℕ} (h : 3≤u) (hi : u≤109) :
-    (if u ≤ 41 then 251 else if u ≤ 64 then 197 else 0) ≤ top7110 u ∧ (u≤15 ∨ bottom7110 u ≤ (u+2)/3) := by
-  have hc : check (fun i => decide ((if i+3 ≤ 41 then 251 else if i+3 ≤ 64 then 197 else 0) ≤ top7110 (i+3) ∧
-      (i+3≤15 ∨ bottom7110 (i+3) ≤ (i+3+2)/3))) 107 = true := by decide +kernel
-  obtain ⟨i,rfl⟩ : ∃ i, u = i+3 := ⟨u-3,by omega⟩
-  exact of_decide_eq_true (checked hc (show i < 107 by omega))
+theorem low_window {u : ℕ} (h : 3≤u) (hi : u≤111) :
+    u≤16 ∨ bottom7110 u ≤ (u+2)/3 := by
+  by_cases he : u ≤ 16
+  · exact Or.inl he
+  right
+  unfold bottom7110
+  rw [List.getElem?_eq_none (by simp;omega)]
+  exact le_rfl
 
 end Aster71.Contact
+end
+set_option linter.all false
+set_option maxRecDepth 24000
+set_option maxHeartbeats 45000000
+noncomputable section
+namespace Aster71.Tests
+open Layers Raw Census Finset
+def startFocus : Trial := ⟨1958,0,0,0,List.replicate 109 256⟩
+namespace PassstartFocus
+theorem projection_ok : checkProjection startFocus = true := by decide +kernel
+def home : List (List Window) := List.replicate 109 []
+def far : List (List Window) := [
+  [⟨1,128,0,0,0,0,0⟩],
+  [⟨2,128,0,0,0,0,0⟩],
+  [⟨2,128,0,0,0,0,0⟩],
+  [⟨2,128,0,0,0,0,0⟩],
+  [⟨3,128,0,0,0,0,0⟩],
+  [⟨3,128,0,0,0,0,0⟩],
+  [⟨3,128,0,0,0,0,0⟩],
+  [⟨4,128,0,0,0,0,0⟩],
+  [⟨4,128,0,0,0,0,0⟩],
+  [⟨4,128,0,0,0,0,0⟩],
+  [⟨5,128,0,0,0,0,0⟩],
+  [⟨5,128,0,0,0,0,0⟩],
+  [⟨5,128,0,0,0,0,0⟩],
+  [⟨6,128,0,0,0,0,0⟩],
+  [⟨6,128,0,0,0,0,0⟩],
+  [⟨6,128,0,0,0,0,0⟩],
+  [⟨7,128,0,0,0,0,0⟩],
+  [⟨7,128,0,0,0,0,0⟩],
+  [⟨7,128,0,0,0,0,0⟩],
+  [⟨8,128,0,0,0,0,0⟩],
+  [⟨8,128,0,0,0,0,0⟩],
+  [⟨8,128,0,0,0,0,0⟩],
+  [⟨9,128,0,0,0,0,0⟩],
+  [⟨9,128,0,0,0,0,0⟩],
+  [⟨9,128,0,0,0,0,0⟩],
+  [⟨10,128,0,0,0,0,0⟩],
+  [⟨10,128,0,0,0,0,0⟩],
+  [⟨10,128,0,0,0,0,0⟩],
+  [⟨11,128,0,0,0,0,0⟩],
+  [⟨11,128,0,0,0,0,0⟩],
+  [⟨11,124,0,0,0,0,0⟩,⟨125,128,4960,5080,32464769468,1,1⟩],
+  [⟨12,118,0,0,0,0,0⟩,⟨119,128,4720,5080,33825894515,1,1⟩],
+  [⟨12,112,0,0,0,0,0⟩,⟨113,128,4480,5080,35214255129,1,1⟩],
+  [⟨12,107,0,0,0,0,0⟩,⟨108,128,4280,5080,36630032368,1,1⟩],
+  [⟨13,103,0,0,0,0,0⟩,⟨104,128,4120,5080,38073383643,1,1⟩],
+  [⟨13,98,0,0,0,0,0⟩,⟨99,128,3920,5080,39544443973,1,1⟩],
+  [⟨13,94,0,0,0,0,0⟩,⟨95,128,3760,5080,41043327182,1,1⟩],
+  [⟨14,91,0,0,0,0,0⟩,⟨92,128,3640,5080,42570127039,1,1⟩],
+  [⟨14,88,0,0,0,0,0⟩,⟨89,128,3520,5080,44200864165,1,1⟩],
+  [⟨14,85,0,0,0,0,0⟩,⟨86,128,3400,5080,47188570428,1,1⟩],
+  [⟨15,82,0,0,0,0,0⟩,⟨83,128,3280,5080,50362940146,1,1⟩],
+  [⟨15,80,0,0,0,0,0⟩,⟨81,128,3200,5080,53402071623,1,1⟩],
+  [⟨15,77,0,0,0,0,0⟩,⟨78,128,3080,5080,56960130736,1,1⟩],
+  [⟨16,75,0,0,0,0,0⟩,⟨76,128,3000,5080,60344943996,1,1⟩],
+  [⟨16,72,0,0,0,0,0⟩,⟨73,128,2937,5080,63717623953,1,1⟩],
+  [⟨16,67,0,0,0,0,0⟩,⟨68,128,3003,5080,65782574850,1,1⟩],
+  [⟨17,62,0,0,0,0,0⟩,⟨63,128,3069,5080,67880560317,1,1⟩],
+  [⟨17,57,0,0,0,0,0⟩,⟨58,128,3135,5080,70011514358,1,1⟩],
+  [⟨17,55,3201,3201,46052996434,1,1⟩,⟨56,128,3201,5080,72175358040,1,1⟩],
+  [⟨18,58,3267,3267,48288219626,1,1⟩,⟨59,128,3267,5080,74372000140,1,1⟩],
+  [⟨18,55,3333,3333,49456881225,1,1⟩,⟨56,128,3333,5080,76601337764,1,1⟩],
+  [⟨18,52,3399,3399,50623577540,1,1⟩,⟨53,128,3399,5080,78863256916,1,1⟩],
+  [⟨19,53,3465,3465,52617312475,1,1⟩,⟨54,128,3465,5080,81157633031,1,1⟩]]
+theorem coverage : scans startFocus home far = true := by decide +kernel
+theorem valid : startFocus.Checked := by
+  have h := coverage
+  let W := startFocus
+  simp only [scans,Bool.and_eq_true,decide_eq_true_eq] at h
+  refine ⟨h.1.1,fun _ hu hv => projection_sound projection_ok hu hv,?_,?_⟩
+  · rintro b u ⟨hu,he,hb,ht⟩ hl
+    exact scan_ok h.1.2 hu hu ht (b:=b)
+      (by simp [lowerI];omega) (by simp [upperI];omega)
+  intro b u hu he hb ht
+  exact scan_ok h.2 hu hu ht (b:=b)
+    (by simp [lowerI];omega) (by simp [upperI];omega)
+
+end PassstartFocus
+
+
+end Aster71.Tests
 end

@@ -13,7 +13,7 @@ def Step.tight_passes (d b u n i : ℕ) (x : Step) :=
   let e := x.step
   let j := x.high
   let δ := x.toll
-  decide (d≤178334 ∧ e*(j+178334-d)+j ≤ m*178334 ∧ Contact.Tight d b u n a w m) &&
+  decide (d≤178324 ∧ e*(j+178324-d)+j ≤ m*178324 ∧ Contact.Tight d b u n a w m) &&
     endTest d i b u a w m e δ && endTest d j b u a w m e δ && meterTest b u a w m e δ
 
 def tight_usable (d b u n L : ℕ) :=
@@ -28,11 +28,11 @@ theorem Step.tight_sound {x : Step} (h : x.tight_passes d b u n i=true) (hi : i�
   exact ⟨_,_,_,_,_,meter_sound hm,interpolate (end_sound h₁) (end_sound h₂) ⟨hd,he⟩ hi hl,hb⟩
 
 def tight_schedule (d b u n : ℕ) : ℕ → List Step → Bool
-  | i,[] => decide ((b+u)*178334 < i)
+  | i,[] => decide ((b+u)*178324 < i)
   | i,x::xs => x.tight_passes d b u n i && tight_schedule d b u n (x.high+1) xs
 
 theorem tight_schedule_sound {xs : List Step} (h : tight_schedule d b u n i xs=true)
-    (hi : i≤L) (hl : L≤(b+u)*178334) : tight_usable d b u n L := by
+    (hi : i≤L) (hl : L≤(b+u)*178324) : tight_usable d b u n L := by
   induction xs generalizing i with
   | nil =>
     rw [tight_schedule,decide_eq_true_eq] at h
@@ -44,7 +44,7 @@ theorem tight_schedule_sound {xs : List Step} (h : tight_schedule d b u n i xs=t
     exact ih h.2 (by omega)
 
 def tight_gridTest (d b u n : ℕ) (xs : List Step) :=
-  decide (Tests.Below b u (251+b) (109+u) n) && tight_schedule d b u n (d*b) xs
+  decide (Tests.Below b u (256+b) (111+u) n) && tight_schedule d b u n (d*b) xs
 
 theorem tight_grid_sound {xs : List Step} (h : tight_gridTest d b u n xs=true) :
     Contact.GridCertificate d b u n := by
@@ -54,921 +54,964 @@ theorem tight_grid_sound {xs : List Step} (h : tight_gridTest d b u n xs=true) :
 
 theorem box3_15 : Contact.GridCertificate 132078 15 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
-    ⟨1497,956,1595,40,2084295,255080170055⟩,
+    ⟨1497,956,1592,40,2084295,253882460589⟩,
     ⟨1497,956,1599,40,2187421,256704500051⟩,
     ⟨473,330,522,12,2414053,3495343328⟩,
     ⟨473,330,524,12,2640684,3528354168⟩,
-    ⟨533,370,609,12,3210012,6626416827⟩]) (by decide +kernel)
+    ⟨533,370,609,12,3209832,6626416827⟩]) (by decide +kernel)
 
 theorem box3_16 : Contact.GridCertificate 132078 16 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
-    ⟨1819,1218,2003,47,2494901,690374615676⟩,
-    ⟨196,132,213,4,3236797,105901209⟩,
-    ⟨533,370,651,12,3388346,7823005300⟩]) (by decide +kernel)
+    ⟨1819,1218,2002,47,2494901,689516681196⟩,
+    ⟨196,136,213,4,3236797,113153095⟩,
+    ⟨533,370,651,12,3388156,7823005300⟩]) (by decide +kernel)
 
 theorem box3_17 : Contact.GridCertificate 132078 17 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
-    ⟨1415,967,1588,35,2519228,287450197414⟩,
+    ⟨1415,967,1586,35,2519228,286548455851⟩,
     ⟨1415,967,1589,35,2793131,287900852388⟩,
-    ⟨174,111,184,3,3566680,61188418⟩]) (by decide +kernel)
+    ⟨174,111,184,3,3566480,61188418⟩]) (by decide +kernel)
 
 theorem box3_18 : Contact.GridCertificate 132078 18 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
-    ⟨564,377,633,13,2712791,7263618603⟩,
+    ⟨564,377,632,13,2712791,7235018363⟩,
     ⟨564,377,634,13,3048178,7292278828⟩,
-    ⟨842,641,949,16,3745014,56849739661⟩]) (by decide +kernel)
+    ⟨842,641,949,16,3744804,56849739661⟩]) (by decide +kernel)
 
 theorem box3_19 : Contact.GridCertificate 132078 19 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
     ⟨295,194,323,6,3299978,536244130⟩,
-    ⟨716,431,776,12,3923348,17515556500⟩]) (by decide +kernel)
+    ⟨716,431,776,12,3923128,17515556500⟩]) (by decide +kernel)
 
 theorem box3_20 : Contact.GridCertificate 132078 20 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
     ⟨214,141,233,4,3099052,155313939⟩,
     ⟨214,141,234,4,3556544,156971237⟩,
-    ⟨1672,1178,1691,21,4101682,795884521294⟩]) (by decide +kernel)
+    ⟨1672,1178,1691,21,4101452,795884521294⟩]) (by decide +kernel)
 
 theorem box3_21 : Contact.GridCertificate 132078 21 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
-    ⟨274,191,303,5,3828470,506509378⟩,
-    ⟨1564,841,1819,28,4280016,351182928684⟩]) (by decide +kernel)
+    ⟨274,187,303,5,3828470,482711812⟩,
+    ⟨1564,841,1818,28,4279776,350716063175⟩]) (by decide +kernel)
 
 theorem box3_22 : Contact.GridCertificate 132078 22 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
     ⟨280,192,315,5,4055436,566169923⟩,
-    ⟨1587,1200,1633,17,4458350,888627924676⟩]) (by decide +kernel)
+    ⟨1587,1200,1633,17,4458100,888627924676⟩]) (by decide +kernel)
 
 theorem box3_23 : Contact.GridCertificate 132078 23 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
     ⟨238,159,267,4,4294413,288005395⟩,
-    ⟨1396,1266,1598,22,4636684,794186851248⟩]) (by decide +kernel)
+    ⟨1396,1266,1598,22,4636424,794186851248⟩]) (by decide +kernel)
 
 theorem box3_24 : Contact.GridCertificate 132078 24 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
     ⟨248,169,279,4,3876998,369937143⟩,
     ⟨248,169,281,4,4584124,376569906⟩,
-    ⟨1509,884,1261,6,4815018,402410633006⟩]) (by decide +kernel)
+    ⟨1509,884,1261,6,4814748,402410633006⟩]) (by decide +kernel)
 
 theorem box3_25 : Contact.GridCertificate 132078 25 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
-    ⟨262,184,295,4,4851323,517179522⟩,
-    ⟨746,373,660,4,4993352,17174173004⟩]) (by decide +kernel)
+    ⟨262,184,294,4,4812005,512863792⟩,
+    ⟨262,184,296,4,4851323,521515624⟩,
+    ⟨746,373,660,4,4993072,17174173004⟩]) (by decide +kernel)
 
 theorem box3_26 : Contact.GridCertificate 132078 26 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
     ⟨217,150,238,3,4267235,234195188⟩,
     ⟨217,150,240,3,5100442,239075174⟩,
-    ⟨1512,666,1727,21,5171686,225081136362⟩]) (by decide +kernel)
+    ⟨1512,666,1728,21,5171396,225390568651⟩]) (by decide +kernel)
 
 theorem box3_27 : Contact.GridCertificate 132078 27 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
     ⟨223,152,247,3,5304685,265302095⟩,
-    ⟨754,369,614,2,5350020,18048186734⟩]) (by decide +kernel)
+    ⟨754,369,614,2,5349720,18048186734⟩]) (by decide +kernel)
 
 theorem box3_28 : Contact.GridCertificate 132078 28 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
     ⟨166,112,180,2,5522890,79822875⟩,
-    ⟨1129,498,1308,15,5528354,75109463592⟩]) (by decide +kernel)
+    ⟨1129,498,1308,15,5528044,75109463592⟩]) (by decide +kernel)
 
 theorem box3_29 : Contact.GridCertificate 132078 29 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
-    ⟨172,116,186,2,5706688,93997154⟩]) (by decide +kernel)
+    ⟨172,116,186,2,5706368,93997154⟩]) (by decide +kernel)
 
 theorem box3_30 : Contact.GridCertificate 132078 30 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
-    ⟨306,204,349,4,5885022,1006410244⟩]) (by decide +kernel)
+    ⟨306,204,348,4,5884692,999248840⟩]) (by decide +kernel)
 
 theorem box3_31 : Contact.GridCertificate 132078 31 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
-    ⟨186,115,198,2,6063356,107916891⟩]) (by decide +kernel)
+    ⟨186,115,198,2,6063016,107916891⟩]) (by decide +kernel)
 
 theorem box3_32 : Contact.GridCertificate 132078 32 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
-    ⟨1364,1016,1690,20,6241690,606975859762⟩]) (by decide +kernel)
+    ⟨1364,1016,1690,20,6241340,606975859762⟩]) (by decide +kernel)
 
 theorem box3_33 : Contact.GridCertificate 132078 33 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
-    ⟨571,400,655,7,6420024,15076748367⟩]) (by decide +kernel)
+    ⟨571,400,655,7,6419664,15076748367⟩]) (by decide +kernel)
 
 theorem box3_34 : Contact.GridCertificate 132078 34 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
-    ⟨279,180,308,3,6598358,686784145⟩]) (by decide +kernel)
+    ⟨279,180,308,3,6597988,686784145⟩]) (by decide +kernel)
 
 theorem box3_35 : Contact.GridCertificate 132078 35 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
-    ⟨216,146,225,2,6776692,258884885⟩]) (by decide +kernel)
+    ⟨216,146,225,2,6776312,258884885⟩]) (by decide +kernel)
 
 theorem box3_36 : Contact.GridCertificate 132078 36 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
-    ⟨1395,1031,1669,17,6955026,699120239180⟩]) (by decide +kernel)
+    ⟨1395,1031,1669,17,6954636,699120239180⟩]) (by decide +kernel)
 
 theorem box3_37 : Contact.GridCertificate 132078 37 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
-    ⟨1311,1005,1582,16,7133360,607686074389⟩]) (by decide +kernel)
+    ⟨1311,1005,1582,16,7132960,607686074389⟩]) (by decide +kernel)
 
 theorem box3_38 : Contact.GridCertificate 132078 38 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
-    ⟨201,144,233,2,7311694,276843604⟩]) (by decide +kernel)
+    ⟨201,144,233,2,7311284,276843604⟩]) (by decide +kernel)
 
 theorem box3_39 : Contact.GridCertificate 132078 39 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
-    ⟨409,293,458,4,7490028,4668430828⟩]) (by decide +kernel)
+    ⟨409,293,458,4,7489608,4668430828⟩]) (by decide +kernel)
 
 theorem box3_40 : Contact.GridCertificate 132078 40 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
-    ⟨1114,808,1323,12,7668362,296305526895⟩]) (by decide +kernel)
+    ⟨1114,808,1323,12,7667932,296305526895⟩]) (by decide +kernel)
 
 theorem box3_41 : Contact.GridCertificate 132078 41 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
-    ⟨357,251,377,3,7846696,2496092042⟩]) (by decide +kernel)
+    ⟨357,251,377,3,7846256,2496092042⟩]) (by decide +kernel)
 
 theorem box3_42 : Contact.GridCertificate 132078 42 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
-    ⟨488,354,571,5,8025030,10677164036⟩]) (by decide +kernel)
+    ⟨488,354,571,5,8024580,10677164036⟩]) (by decide +kernel)
 
 theorem box3_43 : Contact.GridCertificate 132078 43 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
-    ⟨355,250,384,3,8203364,2595834377⟩]) (by decide +kernel)
+    ⟨355,250,384,3,8202904,2595834377⟩]) (by decide +kernel)
 
 theorem box3_44 : Contact.GridCertificate 132078 44 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
-    ⟨255,169,271,2,8381698,585422971⟩]) (by decide +kernel)
+    ⟨255,169,271,2,8381228,585422971⟩]) (by decide +kernel)
 
 theorem box3_45 : Contact.GridCertificate 132078 45 3 (Raw.primary.price 3) :=
   grid_sound (xs:=[
-    ⟨465,325,526,4,8560032,8480773636⟩]) (by decide +kernel)
+    ⟨465,325,526,4,8559552,8480773636⟩]) (by decide +kernel)
 
 theorem box4_18 : Contact.GridCertificate 132078 18 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
-    ⟨1649,1024,1754,36,2517431,437783174106⟩,
+    ⟨1649,1024,1750,36,2517431,435278062278⟩,
     ⟨1649,1024,1756,36,2657459,439044240251⟩,
     ⟨420,275,449,8,2962931,2277480065⟩,
     ⟨420,275,451,8,3268402,2302675783⟩,
-    ⟨543,370,618,10,3923348,8340850126⟩]) (by decide +kernel)
+    ⟨543,370,618,10,3923128,8340850126⟩]) (by decide +kernel)
 
 theorem box4_19 : Contact.GridCertificate 132078 19 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
-    ⟨1331,880,1449,28,2989874,232482152085⟩,
-    ⟨199,131,207,3,3462986,124347459⟩,
+    ⟨1331,864,1449,28,2989874,223211292143⟩,
+    ⟨199,131,206,3,3462986,122880785⟩,
     ⟨199,131,208,3,3936098,125822892⟩,
-    ⟨538,417,616,8,4101682,12722985867⟩]) (by decide +kernel)
+    ⟨538,417,616,8,4101452,12722985867⟩]) (by decide +kernel)
 
 theorem box4_20 : Contact.GridCertificate 132078 20 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
     ⟨857,573,937,17,3253767,43144682326⟩,
-    ⟨96,59,93,1,4280016,5690440⟩]) (by decide +kernel)
+    ⟨96,59,93,1,4279776,5690440⟩]) (by decide +kernel)
 
 theorem box4_21 : Contact.GridCertificate 132078 21 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
-    ⟨736,496,816,14,3178841,25505051099⟩,
+    ⟨736,496,815,14,3178841,25427313227⟩,
     ⟨736,496,818,14,3584044,25661707737⟩,
-    ⟨1600,1196,1835,27,4458350,860379795424⟩]) (by decide +kernel)
+    ⟨1600,1196,1835,27,4458100,860379795424⟩]) (by decide +kernel)
 
 theorem box4_22 : Contact.GridCertificate 132078 22 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
     ⟨397,264,437,7,3808723,2153929051⟩,
-    ⟨180,103,178,2,4636684,65734399⟩]) (by decide +kernel)
+    ⟨180,103,178,2,4636424,65734399⟩]) (by decide +kernel)
 
 theorem box4_23 : Contact.GridCertificate 132078 23 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
-    ⟨404,276,453,7,4063129,2609476541⟩,
-    ⟨832,520,936,12,4815018,45090744730⟩]) (by decide +kernel)
+    ⟨404,280,453,7,4063129,2695295467⟩,
+    ⟨832,520,936,12,4814748,45090744730⟩]) (by decide +kernel)
 
 theorem box4_24 : Contact.GridCertificate 132078 24 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
-    ⟨419,295,474,7,4334674,3401277172⟩,
-    ⟨650,377,715,9,4993352,13786566088⟩]) (by decide +kernel)
+    ⟨476,336,539,8,4334674,5706422544⟩,
+    ⟨650,377,715,9,4993072,13786566088⟩]) (by decide +kernel)
 
 theorem box4_25 : Contact.GridCertificate 132078 25 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
     ⟨451,303,502,7,3946307,4174435089⟩,
     ⟨451,303,504,7,4590665,4216100563⟩,
-    ⟨1442,783,1666,21,5171686,316439611601⟩]) (by decide +kernel)
+    ⟨1442,783,1666,21,5171396,316439611601⟩]) (by decide +kernel)
 
 theorem box4_26 : Contact.GridCertificate 132078 26 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
     ⟨344,229,381,5,4809862,1422100874⟩,
-    ⟨700,358,744,8,5350020,14880893229⟩]) (by decide +kernel)
+    ⟨700,358,744,8,5349720,14880893229⟩]) (by decide +kernel)
 
 theorem box4_27 : Contact.GridCertificate 132078 27 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
-    ⟨396,287,457,6,5047734,3286813321⟩,
-    ⟨1477,817,1466,13,5528354,369547594842⟩]) (by decide +kernel)
+    ⟨460,333,531,7,5047734,5981506679⟩,
+    ⟨1477,817,1466,13,5528044,369547594842⟩]) (by decide +kernel)
 
 theorem box4_28 : Contact.GridCertificate 132078 28 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
-    ⟨365,245,409,5,4509556,1986008526⟩,
+    ⟨365,245,408,5,4509556,1973980049⟩,
     ⟨365,245,410,5,5320929,1998074652⟩,
-    ⟨1500,1022,1203,3,5706688,678381399375⟩]) (by decide +kernel)
+    ⟨1500,1022,1203,3,5706368,678381399375⟩]) (by decide +kernel)
 
 theorem box4_29 : Contact.GridCertificate 132078 29 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
     ⟨305,206,343,4,5565522,1015449752⟩,
-    ⟨782,383,764,6,5885022,22897931948⟩]) (by decide +kernel)
+    ⟨782,383,764,6,5884692,22897931948⟩]) (by decide +kernel)
 
 theorem box4_30 : Contact.GridCertificate 132078 30 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
     ⟨250,180,277,3,5803929,538244592⟩,
-    ⟨727,346,728,6,6063356,16220524789⟩]) (by decide +kernel)
+    ⟨727,346,728,6,6063016,16220524789⟩]) (by decide +kernel)
 
 theorem box4_31 : Contact.GridCertificate 132078 31 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
-    ⟨191,122,203,2,6054789,134874634⟩,
-    ⟨1555,684,1664,15,6241690,301238300029⟩]) (by decide +kernel)
+    ⟨191,126,203,2,6054789,145167191⟩,
+    ⟨1491,684,1612,15,6241340,279385030253⟩]) (by decide +kernel)
 
 theorem box4_32 : Contact.GridCertificate 132078 32 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
     ⟨194,127,208,2,5281653,157304285⟩,
     ⟨194,127,210,2,6336810,161065798⟩,
-    ⟨171,91,166,1,6420024,64729374⟩]) (by decide +kernel)
+    ⟨171,91,166,1,6419664,64729374⟩]) (by decide +kernel)
 
 theorem box4_33 : Contact.GridCertificate 132078 33 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
-    ⟨203,133,217,2,6571814,194433821⟩,
-    ⟨833,358,920,8,6598358,25056201766⟩]) (by decide +kernel)
+    ⟨203,135,217,2,6571814,201198284⟩,
+    ⟨833,358,919,8,6597988,24992296349⟩]) (by decide +kernel)
 
 theorem box4_34 : Contact.GridCertificate 132078 34 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
-    ⟨210,138,224,2,6776692,229305024⟩]) (by decide +kernel)
+    ⟨210,138,224,2,6776312,229305024⟩]) (by decide +kernel)
 
 theorem box4_35 : Contact.GridCertificate 132078 35 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
-    ⟨364,262,415,4,6955026,2863143375⟩]) (by decide +kernel)
+    ⟨364,262,415,4,6954636,2863143375⟩]) (by decide +kernel)
 
 theorem box4_36 : Contact.GridCertificate 132078 36 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
-    ⟨381,257,429,4,7133360,2977921188⟩]) (by decide +kernel)
+    ⟨381,257,429,4,7132960,2977921188⟩]) (by decide +kernel)
 
 theorem box4_37 : Contact.GridCertificate 132078 37 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
-    ⟨449,323,530,5,7311694,7268551016⟩]) (by decide +kernel)
+    ⟨449,323,530,5,7311284,7268551016⟩]) (by decide +kernel)
 
 theorem box4_38 : Contact.GridCertificate 132078 38 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
-    ⟨463,322,540,5,7490028,7569312705⟩]) (by decide +kernel)
+    ⟨463,322,540,5,7489608,7569312705⟩]) (by decide +kernel)
 
 theorem box4_39 : Contact.GridCertificate 132078 39 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
-    ⟨402,278,461,4,7668362,4293594610⟩]) (by decide +kernel)
+    ⟨402,278,461,4,7667932,4293594610⟩]) (by decide +kernel)
 
 theorem box4_40 : Contact.GridCertificate 132078 40 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
-    ⟨617,437,697,6,7846696,25326222216⟩]) (by decide +kernel)
+    ⟨617,437,697,6,7846256,25326222216⟩]) (by decide +kernel)
 
 theorem box4_41 : Contact.GridCertificate 132078 41 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
-    ⟨634,451,718,6,8025030,29395358562⟩]) (by decide +kernel)
+    ⟨634,451,718,6,8024580,29395358562⟩]) (by decide +kernel)
 
 theorem box4_42 : Contact.GridCertificate 132078 42 4 (Raw.primary.price 4) :=
   grid_sound (xs:=[
-    ⟨321,245,376,3,8203364,2401724704⟩]) (by decide +kernel)
+    ⟨321,245,376,3,8202904,2401724704⟩]) (by decide +kernel)
 
 theorem box5_21 : Contact.GridCertificate 132078 21 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
-    ⟨1521,946,1616,28,2968407,379840694744⟩,
+    ⟨1521,946,1613,28,2968407,378068393611⟩,
     ⟨1521,946,1620,28,3163177,382209799237⟩,
     ⟨275,180,286,4,3569692,486437284⟩,
     ⟨275,180,287,4,3976206,490616079⟩,
-    ⟨538,372,614,8,4636684,10211372826⟩]) (by decide +kernel)
+    ⟨538,372,614,8,4636424,10211372826⟩]) (by decide +kernel)
 
 theorem box5_22 : Contact.GridCertificate 132078 22 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
-    ⟨1860,1181,2013,33,3200350,957757712133⟩,
+    ⟨1860,1181,2011,33,3200350,955377236229⟩,
     ⟨1860,1181,2016,33,3494984,961334625763⟩,
     ⟨169,110,172,2,4597923,71708496⟩,
-    ⟨543,421,628,7,4815018,15651673257⟩]) (by decide +kernel)
+    ⟨543,421,628,7,4814748,15651673257⟩]) (by decide +kernel)
 
 theorem box5_23 : Contact.GridCertificate 132078 23 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
-    ⟨892,571,969,15,3411130,53756366219⟩,
+    ⟨892,571,968,15,3411130,53617730883⟩,
     ⟨892,571,971,15,3784466,54034305556⟩,
-    ⟨180,118,183,2,4993352,98071108⟩]) (by decide +kernel)
+    ⟨180,118,183,2,4993072,98071108⟩]) (by decide +kernel)
 
 theorem box5_24 : Contact.GridCertificate 132078 24 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
     ⟨576,369,621,9,3612910,9606147854⟩,
     ⟨576,369,623,9,4055948,9683411530⟩,
-    ⟨667,467,744,9,5171686,25508894823⟩]) (by decide +kernel)
+    ⟨667,467,744,9,5171396,25508894823⟩]) (by decide +kernel)
 
 theorem box5_25 : Contact.GridCertificate 132078 25 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
-    ⟨475,303,511,7,4296837,4541167730⟩,
-    ⟨637,388,696,8,5350020,15593787927⟩]) (by decide +kernel)
+    ⟨475,319,511,7,4296837,5092075115⟩,
+    ⟨637,388,696,8,5349720,15593787927⟩]) (by decide +kernel)
 
 theorem box5_26 : Contact.GridCertificate 132078 26 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
     ⟨359,238,386,5,4021710,1661604815⟩,
     ⟨359,238,388,5,4609392,1683031164⟩,
-    ⟨1222,756,1362,15,5528354,237974782249⟩]) (by decide +kernel)
+    ⟨1222,756,1362,15,5528044,237974782249⟩]) (by decide +kernel)
 
 theorem box5_27 : Contact.GridCertificate 132078 27 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
     ⟨308,201,328,4,4215077,884576687⟩,
     ⟨308,201,330,4,4864048,898016795⟩,
-    ⟨1128,625,1264,14,5706688,135292852116⟩]) (by decide +kernel)
+    ⟨1128,625,1264,14,5706368,135292852116⟩]) (by decide +kernel)
 
 theorem box5_28 : Contact.GridCertificate 132078 28 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
     ⟨626,442,711,9,5092770,20314481152⟩,
-    ⟨720,368,785,8,5885022,18768909495⟩]) (by decide +kernel)
+    ⟨720,368,784,8,5884692,18710707336⟩]) (by decide +kernel)
 
 theorem box5_29 : Contact.GridCertificate 132078 29 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
     ⟨862,611,982,12,5332420,76689886675⟩,
-    ⟨727,387,718,6,6063356,20999837686⟩]) (by decide +kernel)
+    ⟨727,387,718,6,6063016,20999837686⟩]) (by decide +kernel)
 
 theorem box5_30 : Contact.GridCertificate 132078 30 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
     ⟨681,481,772,9,4792338,30290426801⟩,
     ⟨681,481,774,9,5622337,30485601356⟩,
-    ⟨1532,831,1759,18,6241690,489046166578⟩]) (by decide +kernel)
+    ⟨1532,831,1759,18,6241340,489046166578⟩]) (by decide +kernel)
 
 theorem box5_31 : Contact.GridCertificate 132078 31 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
     ⟨269,174,290,3,4979708,574932677⟩,
     ⟨269,174,291,3,5864998,579877002⟩,
-    ⟨539,312,561,5,6420024,7910728785⟩]) (by decide +kernel)
+    ⟨539,312,561,5,6419664,7910728785⟩]) (by decide +kernel)
 
 theorem box5_32 : Contact.GridCertificate 132078 32 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
-    ⟨202,128,212,2,5166188,172076111⟩,
+    ⟨202,128,211,2,5166188,170066744⟩,
     ⟨202,128,213,2,6105881,174097766⟩,
-    ⟨572,270,599,5,6598358,6688539049⟩]) (by decide +kernel)
+    ⟨572,270,599,5,6597988,6688539049⟩]) (by decide +kernel)
 
 theorem box5_33 : Contact.GridCertificate 132078 33 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
-    ⟨280,192,308,3,6369774,837455708⟩,
-    ⟨1199,764,1165,7,6776692,288214535226⟩]) (by decide +kernel)
+    ⟨280,196,308,3,6369774,877697901⟩,
+    ⟨1199,764,1165,7,6776312,288214535226⟩]) (by decide +kernel)
 
 theorem box5_34 : Contact.GridCertificate 132078 34 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
     ⟨291,189,317,3,6535084,869305039⟩,
-    ⟨1139,763,1012,4,6955026,269446182931⟩]) (by decide +kernel)
+    ⟨1139,763,1012,4,6954636,269446182931⟩]) (by decide +kernel)
 
 theorem box5_35 : Contact.GridCertificate 132078 35 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
     ⟨298,199,327,3,6868223,1057659873⟩,
-    ⟨664,397,719,6,7133360,22397236348⟩]) (by decide +kernel)
+    ⟨664,397,719,6,7132960,22397236348⟩]) (by decide +kernel)
 
 theorem box5_36 : Contact.GridCertificate 132078 36 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
     ⟨698,521,818,8,5916640,46347188602⟩,
     ⟨698,521,820,8,7078472,46625753487⟩,
-    ⟨765,477,617,1,7311694,47922838652⟩]) (by decide +kernel)
+    ⟨765,477,617,1,7311284,47922838652⟩]) (by decide +kernel)
 
 theorem box5_37 : Contact.GridCertificate 132078 37 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
     ⟨230,148,245,2,6115862,345216120⟩,
     ⟨230,148,246,2,7344839,348722341⟩,
-    ⟨1522,1086,1207,3,7490028,972497046093⟩]) (by decide +kernel)
+    ⟨1522,1086,1207,3,7489608,972497046093⟩]) (by decide +kernel)
 
 theorem box5_38 : Contact.GridCertificate 132078 38 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
     ⟨237,155,252,2,7562252,412061851⟩,
-    ⟨534,354,601,4,7668362,14848331076⟩]) (by decide +kernel)
+    ⟨534,354,601,4,7667932,14848331076⟩]) (by decide +kernel)
 
 theorem box5_39 : Contact.GridCertificate 132078 39 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
     ⟨244,158,259,2,7800912,461531868⟩,
-    ⟨534,354,598,4,7846696,14710191463⟩]) (by decide +kernel)
+    ⟨534,354,598,4,7846256,14710191463⟩]) (by decide +kernel)
 
 theorem box5_40 : Contact.GridCertificate 132078 40 5 (Raw.primary.price 5) :=
   grid_sound (xs:=[
-    ⟨421,305,481,4,8025030,6054540872⟩]) (by decide +kernel)
+    ⟨421,305,481,4,8024580,6054540872⟩]) (by decide +kernel)
 
 theorem box6_23 : Contact.GridCertificate 132078 23 6 (Raw.primary.price 6) :=
   grid_sound (xs:=[
-    ⟨1902,1145,1955,30,3174592,933683025507⟩,
+    ⟨2046,1198,2095,32,3174592,1173324461722⟩,
     ⟨1897,1143,1958,30,3311391,933716587813⟩,
-    ⟨1116,717,1191,17,3631574,142520236078⟩,
+    ⟨1116,717,1190,17,3631574,142224422846⟩,
     ⟨1116,717,1193,17,3951757,143113418859⟩,
-    ⟨278,184,283,3,5171686,624605129⟩]) (by decide +kernel)
+    ⟨278,184,283,3,5171396,624605129⟩]) (by decide +kernel)
 
 theorem box6_24 : Contact.GridCertificate 132078 24 6 (Raw.primary.price 6) :=
   grid_sound (xs:=[
-    ⟨1050,646,1099,16,3430118,96872579216⟩,
+    ⟨1050,646,1096,16,3430118,96215005088⟩,
     ⟨1050,646,1102,16,3690364,97532257393⟩,
     ⟨261,166,264,3,4216471,417966180⟩,
     ⟨261,166,266,3,4742577,425766415⟩,
-    ⟨247,139,237,2,5350020,280412856⟩]) (by decide +kernel)
+    ⟨247,139,237,2,5349720,280412856⟩]) (by decide +kernel)
 
 theorem box6_25 : Contact.GridCertificate 132078 25 6 (Raw.primary.price 6) :=
   grid_sound (xs:=[
-    ⟨822,514,868,12,3661178,39552242069⟩,
+    ⟨822,514,867,12,3661178,39439162411⟩,
     ⟨822,514,871,12,4020406,39892855375⟩,
-    ⟨267,179,280,3,5362530,571774614⟩,
-    ⟨1127,758,1325,14,5528354,240796236011⟩]) (by decide +kernel)
+    ⟨267,179,280,3,5362185,571774614⟩,
+    ⟨267,179,281,3,5362530,576754674⟩,
+    ⟨1127,758,1325,14,5528044,240796236011⟩]) (by decide +kernel)
 
 theorem box6_26 : Contact.GridCertificate 132078 26 6 (Raw.primary.price 6) :=
   grid_sound (xs:=[
-    ⟨702,455,751,10,3867309,23862280657⟩,
+    ⟨702,455,750,10,3867309,23783371473⟩,
     ⟨702,455,753,10,4300590,24020465999⟩,
-    ⟨125,77,122,1,5706688,21214406⟩]) (by decide +kernel)
+    ⟨125,77,123,1,5706368,21639548⟩]) (by decide +kernel)
 
 theorem box6_27 : Contact.GridCertificate 132078 27 6 (Raw.primary.price 6) :=
   grid_sound (xs:=[
-    ⟨966,641,1064,14,4067050,96586965740⟩,
+    ⟨966,641,1063,14,4067050,96362044533⟩,
     ⟨966,641,1066,14,4567995,97037479441⟩,
-    ⟨443,307,482,5,5885022,5284553575⟩]) (by decide +kernel)
+    ⟨443,307,482,5,5884692,5284553575⟩]) (by decide +kernel)
 
 theorem box6_28 : Contact.GridCertificate 132078 28 6 (Raw.primary.price 6) :=
   grid_sound (xs:=[
     ⟨453,298,491,6,4267647,4589882283⟩,
     ⟨453,298,493,6,4837111,4636256717⟩,
-    ⟨510,347,571,6,6063356,9368524657⟩]) (by decide +kernel)
+    ⟨510,347,571,6,6063016,9368524657⟩]) (by decide +kernel)
 
 theorem box6_29 : Contact.GridCertificate 132078 29 6 (Raw.primary.price 6) :=
   grid_sound (xs:=[
-    ⟨401,261,433,5,4470673,2827543214⟩,
+    ⟨401,261,432,5,4470673,2811321315⟩,
     ⟨401,261,434,5,5111084,2843812267⟩,
-    ⟨165,87,148,1,6241690,45585851⟩]) (by decide +kernel)
+    ⟨165,87,148,1,6241340,45585851⟩]) (by decide +kernel)
 
 theorem box6_30 : Contact.GridCertificate 132078 30 6 (Raw.primary.price 6) :=
   grid_sound (xs:=[
     ⟨569,395,618,7,4659489,13777172179⟩,
     ⟨569,395,620,7,5356638,13888088962⟩,
-    ⟨162,81,149,1,6420024,39458853⟩]) (by decide +kernel)
+    ⟨162,81,149,1,6419664,39458853⟩]) (by decide +kernel)
 
 theorem box6_31 : Contact.GridCertificate 132078 31 6 (Raw.primary.price 6) :=
   grid_sound (xs:=[
     ⟨426,284,464,5,4881625,4067746861⟩,
     ⟨426,284,466,5,5668833,4111357462⟩,
-    ⟨368,225,371,3,6598358,1964823310⟩]) (by decide +kernel)
+    ⟨368,225,371,3,6597988,1964823310⟩]) (by decide +kernel)
 
 theorem box6_32 : Contact.GridCertificate 132078 32 6 (Raw.primary.price 6) :=
   grid_sound (xs:=[
     ⟨356,237,388,4,5073149,2022224214⟩,
     ⟨356,237,390,4,5919802,2048228069⟩,
-    ⟨562,291,592,5,6776692,7943598969⟩]) (by decide +kernel)
+    ⟨562,291,592,5,6776312,7943598969⟩]) (by decide +kernel)
 
 theorem box6_33 : Contact.GridCertificate 132078 33 6 (Raw.primary.price 6) :=
   grid_sound (xs:=[
-    ⟨527,358,585,6,6147103,10782736590⟩,
-    ⟨381,180,387,3,6955026,1316932726⟩]) (by decide +kernel)
+    ⟨527,366,585,6,6147103,11332346930⟩,
+    ⟨381,180,387,3,6954636,1316932726⟩]) (by decide +kernel)
 
 theorem box6_34 : Contact.GridCertificate 132078 34 6 (Raw.primary.price 6) :=
   grid_sound (xs:=[
     ⟨386,251,417,4,5445640,2761302334⟩,
     ⟨386,251,419,4,6400629,2794212391⟩,
-    ⟨1000,510,1093,9,7133360,85807766920⟩]) (by decide +kernel)
+    ⟨1000,510,1093,9,7132960,85807766920⟩]) (by decide +kernel)
 
 theorem box6_35 : Contact.GridCertificate 132078 35 6 (Raw.primary.price 6) :=
   grid_sound (xs:=[
     ⟨310,210,332,3,6600166,1271534883⟩,
-    ⟨492,327,473,3,7311694,8523631562⟩]) (by decide +kernel)
+    ⟨492,327,473,3,7311284,8523631562⟩]) (by decide +kernel)
 
 theorem box6_36 : Contact.GridCertificate 132078 36 6 (Raw.primary.price 6) :=
   grid_sound (xs:=[
     ⟨316,206,340,3,5837714,1293783217⟩,
     ⟨316,206,342,3,6920620,1312703169⟩,
-    ⟨1639,772,1825,15,7490028,538873920739⟩]) (by decide +kernel)
+    ⟨1639,772,1825,15,7489608,538873920739⟩]) (by decide +kernel)
 
 theorem box6_37 : Contact.GridCertificate 132078 37 6 (Raw.primary.price 6) :=
   grid_sound (xs:=[
-    ⟨319,209,348,3,7144815,1418457376⟩,
-    ⟨1430,712,1598,13,7668362,359523548017⟩]) (by decide +kernel)
+    ⟨319,217,348,3,7144815,1544450140⟩,
+    ⟨1430,712,1598,13,7667932,359523548017⟩]) (by decide +kernel)
 
 theorem box6_38 : Contact.GridCertificate 132078 38 6 (Raw.primary.price 6) :=
   grid_sound (xs:=[
-    ⟨329,214,358,3,7369913,1608103933⟩,
-    ⟨755,405,823,6,7846696,33858399638⟩]) (by decide +kernel)
+    ⟨329,222,358,3,7369913,1747751734⟩,
+    ⟨755,405,823,6,7846256,33858399638⟩]) (by decide +kernel)
 
 theorem box7_26 : Contact.GridCertificate 132078 26 7 (Raw.primary.price 7) :=
   grid_sound (xs:=[
-    ⟨1454,831,1505,20,3653284,332326530706⟩,
+    ⟨1454,831,1497,20,3653284,327952811973⟩,
     ⟨1454,831,1507,20,3872541,333423935054⟩,
     ⟨422,264,438,5,4339830,3073557338⟩,
     ⟨422,264,440,5,4807119,3108343113⟩,
-    ⟨205,133,215,2,5885022,202061306⟩]) (by decide +kernel)
+    ⟨205,133,215,2,5884692,202061306⟩]) (by decide +kernel)
 
 theorem box7_27 : Contact.GridCertificate 132078 27 7 (Raw.primary.price 7) :=
   grid_sound (xs:=[
-    ⟨1049,634,1100,14,3898962,106606005111⟩,
+    ⟨1049,634,1099,14,3898962,106363417967⟩,
     ⟨1049,634,1102,14,4231818,107091962914⟩,
-    ⟨215,136,215,2,5543152,213342903⟩,
-    ⟨323,168,340,3,6063356,836425883⟩]) (by decide +kernel)
+    ⟨215,137,215,2,5543152,216802974⟩,
+    ⟨323,168,340,3,6063016,836425883⟩]) (by decide +kernel)
 
 theorem box7_28 : Contact.GridCertificate 132078 28 7 (Raw.primary.price 7) :=
   grid_sound (xs:=[
     ⟨1287,792,1373,17,4504671,265271655264⟩,
     ⟨218,140,223,2,5293701,249178945⟩,
     ⟨218,140,225,2,6082730,254681628⟩,
-    ⟨118,68,85,0,6241690,14895996⟩]) (by decide +kernel)
+    ⟨118,68,85,0,6241340,14895996⟩]) (by decide +kernel)
 
 theorem box7_29 : Contact.GridCertificate 132078 29 7 (Raw.primary.price 7) :=
   grid_sound (xs:=[
-    ⟨649,397,687,8,4319712,17126663826⟩,
+    ⟨649,397,686,8,4319712,17064856619⟩,
     ⟨649,397,689,8,4809162,17250601344⟩,
-    ⟨400,275,428,4,6420024,3681520695⟩]) (by decide +kernel)
+    ⟨400,275,428,4,6419664,3681520695⟩]) (by decide +kernel)
 
 theorem box7_30 : Contact.GridCertificate 132078 30 7 (Raw.primary.price 7) :=
   grid_sound (xs:=[
-    ⟨665,406,710,8,4509731,19554984410⟩,
+    ⟨665,406,709,8,4509731,19486683711⟩,
     ⟨665,406,711,8,5057123,19623393188⟩,
-    ⟨153,83,147,1,6598358,40941794⟩]) (by decide +kernel)
+    ⟨153,83,147,1,6597988,40941794⟩]) (by decide +kernel)
 
 theorem box7_31 : Contact.GridCertificate 132078 31 7 (Raw.primary.price 7) :=
   grid_sound (xs:=[
-    ⟨917,585,995,11,5343055,82104165191⟩,
-    ⟨1036,719,1174,11,6776692,195930398477⟩]) (by decide +kernel)
+    ⟨917,601,995,11,5343055,87137259652⟩,
+    ⟨1036,719,1174,11,6776312,195930398477⟩]) (by decide +kernel)
 
 theorem box7_32 : Contact.GridCertificate 132078 32 7 (Raw.primary.price 7) :=
   grid_sound (xs:=[
-    ⟨677,452,744,8,5596064,27915332689⟩,
-    ⟨1029,616,1131,10,6955026,136137126793⟩]) (by decide +kernel)
+    ⟨677,448,744,8,5596064,27372011120⟩,
+    ⟨1029,616,1131,10,6954636,136137126793⟩]) (by decide +kernel)
 
 theorem box7_33 : Contact.GridCertificate 132078 33 7 (Raw.primary.price 7) :=
   grid_sound (xs:=[
-    ⟨468,300,502,5,5875091,5778983569⟩,
-    ⟨358,212,374,3,7133360,1792143913⟩]) (by decide +kernel)
+    ⟨464,304,499,5,5875091,5863197250⟩,
+    ⟨358,212,374,3,7132960,1792143913⟩]) (by decide +kernel)
 
 theorem box7_34 : Contact.GridCertificate 132078 34 7 (Raw.primary.price 7) :=
   grid_sound (xs:=[
-    ⟨716,481,794,8,6136708,37805160431⟩,
-    ⟨342,191,372,3,7311694,1398090772⟩]) (by decide +kernel)
+    ⟨712,489,791,8,6136708,38851484760⟩,
+    ⟨342,191,372,3,7311284,1398090772⟩]) (by decide +kernel)
 
 theorem box7_35 : Contact.GridCertificate 132078 35 7 (Raw.primary.price 7) :=
   grid_sound (xs:=[
-    ⟨318,197,335,3,6362602,1155152633⟩,
-    ⟨693,412,696,5,7490028,27070352424⟩]) (by decide +kernel)
+    ⟨318,205,335,3,6362602,1262310910⟩,
+    ⟨693,412,696,5,7489608,27070352424⟩]) (by decide +kernel)
 
 theorem box7_36 : Contact.GridCertificate 132078 36 7 (Raw.primary.price 7) :=
   grid_sound (xs:=[
     ⟨329,207,346,3,6624046,1400169702⟩,
-    ⟨689,369,764,6,7668362,23228930959⟩]) (by decide +kernel)
+    ⟨689,369,764,6,7667932,23228930959⟩]) (by decide +kernel)
 
 theorem box8_28 : Contact.GridCertificate 132078 28 8 (Raw.primary.price 8) :=
   tight_grid_sound (xs:=[
-    ⟨1972,1143,2026,25,4055510,1256567245594⟩,
-    ⟨788,457,813,9,4734625,34035652948⟩,
-    ⟨713,463,742,7,5976724,32867440663⟩,
-    ⟨2240,1120,2203,16,6420024,2023430125050⟩]) (by decide +kernel)
+    ⟨1941,1080,1979,24,4055510,1076984199793⟩,
+    ⟨788,457,814,9,4734625,34139255797⟩,
+    ⟨713,463,743,7,5976724,32976162178⟩,
+    ⟨2237,1118,2201,16,6419664,2010916016514⟩]) (by decide +kernel)
 
 theorem box8_29 : Contact.GridCertificate 132078 29 8 (Raw.primary.price 8) :=
   grid_sound (xs:=[
-    ⟨1014,576,1040,12,4129547,86633212565⟩,
+    ⟨1014,576,1038,12,4129547,86218955841⟩,
     ⟨1014,576,1043,12,4428833,87256194279⟩,
-    ⟨234,141,230,2,5640830,281266698⟩,
-    ⟨767,416,811,7,6598358,32557255155⟩]) (by decide +kernel)
+    ⟨234,141,229,2,5555068,278275515⟩,
+    ⟨234,141,231,2,5640830,284277101⟩,
+    ⟨767,416,811,7,6597988,32557255155⟩]) (by decide +kernel)
 
 theorem box8_30 : Contact.GridCertificate 132078 30 8 (Raw.primary.price 8) :=
   grid_sound (xs:=[
-    ⟨795,460,817,9,4350569,35010300210⟩,
+    ⟨795,460,816,9,4350569,34903880196⟩,
     ⟨795,460,820,9,4738798,35330397331⟩,
-    ⟨241,150,242,2,6284854,366053688⟩,
-    ⟨305,222,271,1,6776692,1621473183⟩]) (by decide +kernel)
+    ⟨241,152,242,2,6284854,376860706⟩,
+    ⟨305,222,271,1,6776312,1621473183⟩]) (by decide +kernel)
 
 theorem box8_31 : Contact.GridCertificate 132078 31 8 (Raw.primary.price 8) :=
   grid_sound (xs:=[
-    ⟨634,377,658,7,4562974,15536351506⟩,
+    ⟨634,377,657,7,4562974,15477596815⟩,
     ⟨634,377,660,7,5031530,15654166426⟩,
     ⟨251,162,255,2,5949832,495068714⟩,
     ⟨251,162,256,2,6868134,499828345⟩,
-    ⟨705,560,643,3,6955026,59411069134⟩]) (by decide +kernel)
+    ⟨705,560,643,3,6954636,59411069134⟩]) (by decide +kernel)
 
 theorem box8_32 : Contact.GridCertificate 132078 32 8 (Raw.primary.price 8) :=
   grid_sound (xs:=[
     ⟨659,391,684,7,4761331,18551186500⟩,
     ⟨659,391,686,7,5296166,18686086673⟩,
-    ⟨362,242,377,3,7133360,2506423795⟩]) (by decide +kernel)
+    ⟨362,242,377,3,7132960,2506423795⟩]) (by decide +kernel)
 
 theorem box8_33 : Contact.GridCertificate 132078 33 8 (Raw.primary.price 8) :=
   grid_sound (xs:=[
-    ⟨483,302,507,5,4983563,6191051336⟩,
+    ⟨483,302,506,5,4983563,6160689470⟩,
     ⟨483,302,508,5,5608553,6221485911⟩,
-    ⟨357,253,378,3,7311694,2783087827⟩]) (by decide +kernel)
+    ⟨357,253,378,3,7311284,2783087827⟩]) (by decide +kernel)
 
 theorem box9_30 : Contact.GridCertificate 132078 30 9 (Raw.primary.price 9) :=
   tight_grid_sound (xs:=[
-    ⟨1521,831,1536,17,4176992,421414807031⟩,
+    ⟨1553,831,1554,17,4176992,433902233627⟩,
     ⟨1521,831,1542,17,4391644,425508811189⟩,
     ⟨602,360,612,6,4830902,13327389330⟩,
     ⟨602,360,614,6,5270160,13435544090⟩,
-    ⟨278,181,274,2,6955026,775761025⟩]) (by decide +kernel)
+    ⟨278,181,274,2,6954636,775761025⟩]) (by decide +kernel)
 
 theorem box12_4 : Contact.GridCertificate 132078 4 12 (Raw.primary.price 12) :=
   tight_grid_sound (xs:=[
-    ⟨1869,654,1483,18,1029158,274061550952⟩,
-    ⟨3115,1090,2525,29,1370831,2249263588362⟩,
-    ⟨1246,436,1017,11,1545823,58726280046⟩,
-    ⟨3015,1145,2503,29,1677043,2399446086014⟩,
-    ⟨1809,687,1511,17,1811187,316333328749⟩,
-    ⟨2412,916,2036,23,1931147,1024806953909⟩,
-    ⟨3015,1145,2552,28,2033249,2543952904107⟩,
-    ⟨3015,1145,2568,28,2129490,2583411053879⟩,
-    ⟨3015,1145,2582,28,2208226,2618178075987⟩,
-    ⟨2412,916,2069,22,2271549,1080949509097⟩,
-    ⟨2336,957,2034,23,2323284,1106468511779⟩,
-    ⟨2921,1197,2541,28,2388781,2732588341481⟩,
-    ⟨2921,1197,2552,28,2462070,2761778812014⟩,
-    ⟨2921,1197,2564,28,2538040,2793785040959⟩,
-    ⟨2921,1197,2576,28,2610443,2825958389866⟩,
-    ⟨2921,1197,2588,28,2678960,2858296739343⟩,
-    ⟨2921,1197,2579,27,2733245,2875246776235⟩,
-    ⟨2921,1197,2592,27,2824397,2910904465573⟩,
-    ⟨3115,1090,2327,1,2853344,2795947785239⟩]) (by decide +kernel)
+    ⟨1869,654,1484,18,1029158,274520596479⟩,
+    ⟨2837,1040,2315,28,1370831,1683312773744⟩,
+    ⟨3015,1065,2475,28,1545823,2070847246597⟩,
+    ⟨3012,1143,2502,29,1677043,2389499451332⟩,
+    ⟨1809,687,1511,17,1802513,316333328749⟩,
+    ⟨1809,687,1512,17,1811187,316849929189⟩,
+    ⟨2412,916,2035,23,1916701,1023567364675⟩,
+    ⟨2412,916,2038,23,1931147,1027288323182⟩,
+    ⟨2687,1016,2276,25,2033249,1592308935385⟩,
+    ⟨3012,1143,2565,28,2115976,2567628552516⟩,
+    ⟨3012,1143,2568,28,2129490,2575024991373⟩,
+    ⟨2994,1151,2567,28,2208226,2605531206362⟩,
+    ⟨2916,1175,2520,28,2271549,2585326613735⟩,
+    ⟨2916,1134,2517,27,2323284,2443019904908⟩,
+    ⟨2935,1179,2553,28,2388781,2686945237870⟩,
+    ⟨2918,1195,2549,28,2446894,2745006391228⟩,
+    ⟨2918,1195,2552,28,2462070,2752955695986⟩,
+    ⟨2918,1195,2562,28,2528372,2779529180671⟩,
+    ⟨2918,1195,2564,28,2538040,2784857800284⟩,
+    ⟨2808,1163,2478,27,2610443,2462684924860⟩,
+    ⟨2822,1184,2499,27,2678960,2602240213882⟩,
+    ⟨2918,1195,2579,27,2733245,2865870780630⟩,
+    ⟨2918,1195,2588,27,2801842,2890454249811⟩,
+    ⟨2918,1195,2592,27,2824397,2901410251521⟩,
+    ⟨3111,1088,2324,1,2853184,2778538097874⟩]) (by decide +kernel)
 
 theorem box12_5 : Contact.GridCertificate 132078 5 12 (Raw.primary.price 12) :=
   tight_grid_sound (xs:=[
-    ⟨2712,954,2196,26,1295050,1292602203130⟩,
-    ⟨1934,689,1586,18,1425616,353627207402⟩,
-    ⟨1934,689,1590,18,1556181,355833144427⟩,
-    ⟨2653,942,2194,24,1646287,1282815250259⟩,
-    ⟨2653,942,2198,24,1736393,1288585542355⟩,
-    ⟨2721,999,2276,25,1813048,1544398675138⟩,
-    ⟨2721,999,2280,25,1889703,1551100255868⟩,
-    ⟨1718,658,1452,16,1948641,269617615689⟩,
-    ⟨1718,658,1454,16,2007578,270532873057⟩,
-    ⟨2507,986,2141,24,2063524,1311061110439⟩,
-    ⟨2507,986,2144,24,2119469,1315596707781⟩,
-    ⟨2923,1116,2501,27,2173759,2334325307887⟩,
-    ⟨2923,1116,2504,27,2228048,2341227963815⟩,
-    ⟨2193,848,1883,20,2274495,765165579788⟩,
-    ⟨2193,848,1887,20,2320942,769162701333⟩,
-    ⟨2053,807,1778,19,2368630,615386954338⟩,
-    ⟨2053,807,1781,19,2416318,617942189401⟩,
-    ⟨2384,941,2074,22,2460396,1143553792634⟩,
-    ⟨2384,941,2078,22,2504474,1148974380573⟩,
-    ⟨2237,909,1963,21,2552802,950011713722⟩,
-    ⟨2237,909,1966,21,2601130,953587714544⟩,
-    ⟨2660,1131,2363,26,2644585,2104385339003⟩,
-    ⟨2660,1131,2366,26,2688039,2110954560459⟩,
-    ⟨2528,1007,2230,23,2733511,1531395295714⟩,
-    ⟨2528,1007,2234,23,2778983,1538146990689⟩,
-    ⟨2660,1122,2374,25,2836394,2130126786275⟩,
-    ⟨2660,1122,2377,25,2893804,2136716843581⟩,
-    ⟨2171,951,1962,21,2955714,1033389970201⟩,
-    ⟨2171,951,1964,21,3017624,1035977377830⟩,
-    ⟨1080,582,876,4,3031678,95766001443⟩]) (by decide +kernel)
+    ⟨2712,954,2198,26,1295050,1295518518293⟩,
+    ⟨1934,689,1585,18,1425616,353076813575⟩,
+    ⟨1934,689,1591,18,1556181,356385717289⟩,
+    ⟨2653,942,2193,24,1646287,1281374732750⟩,
+    ⟨2653,942,2199,24,1736393,1290030168349⟩,
+    ⟨2721,999,2275,25,1813048,1542725551288⟩,
+    ⟨2721,999,2281,25,1889703,1552777919289⟩,
+    ⟨1718,658,1451,16,1948641,269160556844⟩,
+    ⟨1718,658,1455,16,2007578,270991070630⟩,
+    ⟨2507,986,2140,24,2063524,1309550926506⟩,
+    ⟨2507,986,2145,24,2119469,1317110252793⟩,
+    ⟨2923,1116,2500,27,2173759,2332026618922⟩,
+    ⟨2923,1116,2506,27,2228048,2345835216852⟩,
+    ⟨2461,998,2134,24,2274495,1329110150628⟩,
+    ⟨2507,1018,2173,24,2320942,1443151521350⟩,
+    ⟨2459,976,2131,23,2368630,1289689158947⟩,
+    ⟨2357,932,2048,22,2416318,1088311560692⟩,
+    ⟨2836,1157,2478,27,2460396,2439888786731⟩,
+    ⟨2376,949,2073,22,2504474,1160518382425⟩,
+    ⟨2239,909,1963,21,2552802,950039320337⟩,
+    ⟨2353,949,2068,22,2601130,1153283171835⟩,
+    ⟨2660,1131,2361,26,2644585,2100010916468⟩,
+    ⟨2668,1131,2374,26,2688039,2128835754967⟩,
+    ⟨2508,1009,2214,23,2733511,1509968247186⟩,
+    ⟨2272,931,2014,21,2778983,1059794558572⟩,
+    ⟨2660,1122,2372,25,2836394,2125738365282⟩,
+    ⟨2660,1122,2378,25,2893804,2138915504615⟩,
+    ⟨2171,951,1961,21,2955714,1032097297116⟩,
+    ⟨2171,951,1966,21,3017624,1038567526527⟩,
+    ⟨1080,582,876,4,3031508,95766001443⟩]) (by decide +kernel)
 
 theorem box12_6 : Contact.GridCertificate 132078 6 12 (Raw.primary.price 12) :=
   tight_grid_sound (xs:=[
-    ⟨1659,601,1355,16,1390759,193485547510⟩,
-    ⟨2125,776,1755,20,1522533,546790616396⟩,
-    ⟨2125,776,1758,20,1654307,549102959960⟩,
-    ⟨2278,834,1898,21,1734727,745785816660⟩,
-    ⟨2278,834,1901,21,1815146,748695172995⟩,
-    ⟨2263,843,1904,21,1883278,766223423068⟩,
-    ⟨2263,843,1907,21,1951409,769204185989⟩,
-    ⟨1925,739,1634,18,2013310,431454968940⟩,
-    ⟨1925,739,1637,18,2075210,433408299462⟩,
-    ⟨2449,979,2106,24,2117100,1241605087540⟩,
-    ⟨2449,979,2109,24,2158989,1245962261937⟩,
-    ⟨2442,957,2100,23,2210810,1198863911708⟩,
-    ⟨2442,957,2103,23,2262631,1203090366499⟩,
-    ⟨2626,1058,2274,25,2309105,1712254914629⟩,
-    ⟨2626,1058,2278,25,2355579,1719668832291⟩,
-    ⟨1954,767,1693,18,2395535,504740928025⟩,
-    ⟨1954,767,1695,18,2415513,506209410936⟩,
-    ⟨1954,767,1698,18,2435491,508415935715⟩,
-    ⟨2529,1030,2212,24,2478419,1542058093720⟩,
-    ⟨2529,1030,2216,24,2521346,1548917865386⟩,
-    ⟨2246,910,1971,21,2564770,961754909675⟩,
-    ⟨2246,910,1974,21,2608193,965359921761⟩,
-    ⟨2752,1137,2431,26,2654397,2282652896406⟩,
-    ⟨2752,1137,2435,26,2700601,2291876961308⟩,
-    ⟨2306,922,2036,21,2740438,1068765379032⟩,
-    ⟨2306,922,2040,21,2780275,1073928320369⟩,
-    ⟨2725,1119,2420,25,2830402,2223432903336⟩,
-    ⟨2725,1119,2424,25,2880529,2232477747235⟩,
-    ⟨2063,908,1863,20,2936236,847547687419⟩,
-    ⟨2063,908,1866,20,2991942,850887883763⟩,
-    ⟨1997,881,1810,19,3059285,760216620949⟩,
-    ⟨1997,881,1812,19,3126627,762269029880⟩,
-    ⟨1721,757,1544,15,3210012,421727632632⟩]) (by decide +kernel)
+    ⟨1659,601,1356,16,1390759,193839117939⟩,
+    ⟨2125,776,1753,20,1522533,545253700689⟩,
+    ⟨2125,776,1759,20,1654307,549875224809⟩,
+    ⟨2278,834,1897,21,1734727,744817299101⟩,
+    ⟨2278,834,1902,21,1815146,749666224722⟩,
+    ⟨2263,843,1903,21,1883278,765231117399⟩,
+    ⟨2263,843,1908,21,1951409,770199053858⟩,
+    ⟨1925,739,1633,18,2013310,430805402870⟩,
+    ⟨1925,739,1638,18,2075210,434061710748⟩,
+    ⟨2465,979,2117,24,2117100,1257903052930⟩,
+    ⟨2463,989,2120,24,2158989,1286182126290⟩,
+    ⟨2442,957,2099,23,2210810,1197456687068⟩,
+    ⟨2442,957,2105,23,2262631,1205911979654⟩,
+    ⟨2626,1058,2273,25,2309105,1710403801748⟩,
+    ⟨2626,1058,2280,25,2355579,1723381458306⟩,
+    ⟨2674,1058,2321,25,2395535,1801610171351⟩,
+    ⟨2394,977,2092,23,2415513,1233765868541⟩,
+    ⟨2426,976,2117,23,2435491,1268482650855⟩,
+    ⟨2814,1116,2450,26,2478419,2246957521435⟩,
+    ⟨2529,1038,2217,24,2521346,1573484058013⟩,
+    ⟨2538,1036,2230,24,2564770,1590614525365⟩,
+    ⟨2542,1036,2239,24,2608193,1606537437943⟩,
+    ⟨2752,1137,2430,26,2654397,2280349520393⟩,
+    ⟨2752,1137,2437,26,2700601,2296495314775⟩,
+    ⟨2417,1019,2148,23,2740438,1426860458860⟩,
+    ⟨2481,1018,2201,23,2780275,1513565854866⟩,
+    ⟨2725,1119,2419,25,2830402,2221182451267⟩,
+    ⟨2725,1119,2425,25,2880529,2234741545959⟩,
+    ⟨2063,908,1861,20,2936236,845326208120⟩,
+    ⟨2063,908,1867,20,2991942,852008160706⟩,
+    ⟨1997,881,1809,19,3059285,759191290174⟩,
+    ⟨1997,881,1813,19,3126627,763296105946⟩,
+    ⟨2354,1024,2121,21,3209832,1451702709267⟩]) (by decide +kernel)
 
 theorem box12_7 : Contact.GridCertificate 132078 7 12 (Raw.primary.price 12) :=
   tight_grid_sound (xs:=[
-    ⟨1811,724,1475,19,1243848,317595594288⟩,
-    ⟨1873,692,1522,18,1377884,321665336052⟩,
-    ⟨1873,692,1536,18,1498358,329055171301⟩,
-    ⟨2450,906,2019,23,1612420,984510892248⟩,
-    ⟨2450,906,2035,23,1727305,1003907243299⟩,
-    ⟨2450,906,2050,23,1825981,1022290330957⟩,
-    ⟨1873,692,1569,17,1905929,351986114160⟩,
-    ⟨1873,692,1577,17,1976504,356421681532⟩,
-    ⟨2883,1066,2435,26,2046440,2031946430851⟩,
-    ⟨2883,1066,2445,26,2109866,2052527595619⟩,
-    ⟨2787,1114,2396,27,2172610,2091110150015⟩,
-    ⟨2787,1114,2406,27,2232163,2112682387407⟩,
-    ⟨2787,1114,2415,27,2281180,2132188262001⟩,
-    ⟨2787,1114,2421,27,2308273,2145239675632⟩,
-    ⟨2787,1114,2409,26,2327766,2147871619618⟩,
-    ⟨2787,1114,2413,26,2363185,2156663561954⟩,
-    ⟨2787,1114,2420,26,2417134,2172090748265⟩,
-    ⟨2787,1114,2428,26,2474250,2189785824492⟩,
-    ⟨2787,1114,2435,26,2521757,2205324673658⟩,
-    ⟨2787,1114,2442,26,2567159,2220915138917⟩,
-    ⟨2787,1114,2449,26,2610471,2236556898443⟩,
-    ⟨2787,1114,2455,26,2645225,2250004698893⟩,
-    ⟨2787,1114,2460,26,2671146,2261239652080⟩,
-    ⟨2695,1158,2395,26,2701317,2277437445576⟩,
-    ⟨2695,1158,2401,26,2750511,2291504898787⟩,
-    ⟨2695,1158,2408,26,2802995,2307966070856⟩,
-    ⟨2290,984,2053,22,2866235,1213159022142⟩,
-    ⟨2290,984,2061,22,2929989,1224782237377⟩,
-    ⟨2695,1158,2436,26,2991863,2374332093061⟩,
-    ⟨2695,1158,2428,25,3077924,2395952150345⟩,
-    ⟨2290,984,2070,21,3179603,1263379859759⟩,
-    ⟨1751,752,1593,16,3301925,437169397114⟩,
-    ⟨2695,1158,2408,22,3388346,2485940053122⟩]) (by decide +kernel)
+    ⟨1875,724,1528,19,1243848,347058658637⟩,
+    ⟨1873,692,1523,18,1377884,322190299395⟩,
+    ⟨1873,692,1537,18,1498358,329586330652⟩,
+    ⟨2450,906,2020,23,1612420,985716708029⟩,
+    ⟨2450,906,2036,23,1727305,1005127518298⟩,
+    ⟨2450,906,2052,23,1825981,1024754148720⟩,
+    ⟨1865,692,1565,17,1905929,349758687954⟩,
+    ⟨1861,698,1569,17,1976504,357550155538⟩,
+    ⟨2865,1055,2423,26,2046440,1969074429203⟩,
+    ⟨2803,1097,2400,27,2109866,2041310166167⟩,
+    ⟨2703,1031,2310,25,2172610,1697209014655⟩,
+    ⟨2816,1075,2415,26,2232163,2021511922561⟩,
+    ⟨2767,1080,2387,26,2281180,1980655830196⟩,
+    ⟨2803,1101,2418,26,2308273,2120329313046⟩,
+    ⟨2783,1096,2407,26,2327766,2078417021205⟩,
+    ⟨2783,1096,2411,26,2363185,2086912585418⟩,
+    ⟨2783,1096,2415,26,2394916,2095424681981⟩,
+    ⟨2783,1096,2419,26,2417134,2103953255886⟩,
+    ⟨2783,1096,2424,26,2446063,2114655141210⟩,
+    ⟨2783,1112,2428,26,2474250,2182264452333⟩,
+    ⟨2783,1112,2432,26,2502875,2191105986170⟩,
+    ⟨2783,1112,2436,26,2521757,2199964318124⟩,
+    ⟨2765,1120,2427,26,2567159,2209355828636⟩,
+    ⟨2771,1115,2437,26,2591952,2213112847816⟩,
+    ⟨2776,1116,2444,26,2610471,2232641137052⟩,
+    ⟨2720,1127,2405,26,2634654,2185090528719⟩,
+    ⟨2720,1127,2407,26,2645225,2189562179900⟩,
+    ⟨2719,1094,2394,25,2671146,2072851158837⟩,
+    ⟨2695,1147,2396,26,2701317,2238233493954⟩,
+    ⟨2669,1098,2367,25,2750511,2028831282625⟩,
+    ⟨2693,1157,2406,26,2784229,2299339297666⟩,
+    ⟨2693,1157,2409,26,2802995,2306391216177⟩,
+    ⟨2310,980,2066,22,2834750,1222934344633⟩,
+    ⟨2310,996,2070,22,2866235,1267778840478⟩,
+    ⟨2297,996,2066,22,2929989,1261427627136⟩,
+    ⟨2661,1129,2393,25,2991863,2199003226867⟩,
+    ⟨2694,1148,2428,25,3077924,2355355677740⟩,
+    ⟨2194,972,2001,21,3179603,1132475556173⟩,
+    ⟨2266,984,2067,21,3301925,1258240841637⟩,
+    ⟨2693,1157,2408,22,3388156,2481596806720⟩]) (by decide +kernel)
 
 theorem box7_25_hi : Contact.GridCertificate 132078 25 7 66000000000000000 :=
   grid_sound (xs:=[
-    ⟨6454,3549,6578,92,3466350,112626759980841⟩,
-    ⟨4195,2306,4194,55,3533657,20203260020039⟩,
-    ⟨4195,2306,4215,55,3612964,20457681723863⟩,
-    ⟨4195,2306,4219,54,3704012,20762230790216⟩,
-    ⟨4195,2306,4226,53,3806629,21121034187158⟩,
-    ⟨4195,2306,4236,52,3925183,21529489996450⟩,
-    ⟨4195,2306,4271,52,4056937,21975746006859⟩,
-    ⟨4195,2306,4260,50,4190846,22446822295800⟩,
-    ⟨4195,2306,4275,49,4342290,22975700086971⟩,
-    ⟨4195,2306,4268,47,4510800,23585101361205⟩,
-    ⟨4195,2306,4313,47,4696844,24209835469387⟩,
-    ⟨4195,2306,4363,47,4899561,24909924795601⟩,
-    ⟨4195,2306,4331,44,5117471,25689553509362⟩,
-    ⟨4195,2306,4357,43,5359781,26531480888515⟩,
-    ⟨6454,3549,5994,40,5706688,156306890364382⟩]) (by decide +kernel)
+    ⟨6336,3514,6423,90,3405864,105358685727650⟩,
+    ⟨6336,3514,6455,90,3466350,106680180662806⟩,
+    ⟨4195,2306,4195,55,3533657,20215345901209⟩,
+    ⟨4195,2306,4216,55,3612964,20469829226558⟩,
+    ⟨4195,2306,4220,54,3704012,20774449843371⟩,
+    ⟨4195,2306,4227,53,3806629,21133487196388⟩,
+    ⟨4195,2306,4237,52,3925183,21542193076849⟩,
+    ⟨4195,2306,4272,52,4056937,21988545303318⟩,
+    ⟨4195,2306,4261,50,4190846,22459886541484⟩,
+    ⟨4195,2306,4276,49,4342290,22989044040733⟩,
+    ⟨4195,2306,4269,47,4510800,23598925224814⟩,
+    ⟨4195,2306,4314,47,4696844,24223777825364⟩,
+    ⟨4195,2306,4364,47,4899561,24923986477712⟩,
+    ⟨4195,2306,4332,44,5117471,25704338457627⟩,
+    ⟨4195,2306,4358,43,5359781,26546606820605⟩,
+    ⟨6449,3546,5991,40,5706368,155834763007499⟩]) (by decide +kernel)
 
 theorem box12_8_hi : Contact.GridCertificate 132078 8 12 145000000000000000 :=
   grid_sound (xs:=[
-    ⟨5090,2035,4170,54,1310163,20173113918130⟩,
-    ⟨5273,1950,4297,51,1386217,20477305893532⟩,
-    ⟨5273,1950,4319,51,1461708,20738323199356⟩,
-    ⟨5273,1950,4333,50,1536118,21013791260115⟩,
-    ⟨5273,1950,4354,50,1610372,21267130967392⟩,
-    ⟨5273,1950,4375,50,1682885,21522036082345⟩,
-    ⟨5273,1950,4396,50,1753561,21778497893847⟩,
-    ⟨5273,1950,4406,49,1823392,22027813216562⟩,
-    ⟨5273,1950,4436,50,1881716,22271270220487⟩,
-    ⟨5090,2035,4328,51,1935326,22484656332202⟩,
-    ⟨6657,2662,5671,66,1985375,66402344427383⟩,
-    ⟨5273,1950,4456,48,2035731,22794094029313⟩,
-    ⟨5273,1950,4470,48,2086047,22970736513058⟩,
-    ⟨5273,1950,4483,48,2131556,23135371142142⟩,
-    ⟨5090,2035,4373,49,2177018,23378613531260⟩,
-    ⟨5090,2035,4385,49,2221737,23537357688750⟩,
-    ⟨5090,2035,4398,49,2269035,23709920129876⟩,
-    ⟨5090,2035,4411,49,2315195,23883092600982⟩,
-    ⟨5090,2035,4411,48,2360635,24064184801596⟩,
-    ⟨5090,2035,4423,48,2407555,24225756844984⟩,
-    ⟨5090,2035,4436,48,2456842,24401377393230⟩,
-    ⟨5090,2035,4450,48,2508548,24591182793441⟩,
-    ⟨5090,2035,4464,48,2558844,24781684513444⟩,
-    ⟨5090,2035,4463,47,2609803,24970224787551⟩,
-    ⟨5090,2035,4492,48,2654793,25164758946486⟩,
-    ⟨4921,2115,4378,48,2699207,25398483129833⟩,
-    ⟨4921,2115,4391,48,2751136,25584709367855⟩,
-    ⟨4921,2115,4402,48,2793721,25742766399943⟩,
-    ⟨5090,2035,4507,46,2835915,25803338238441⟩,
-    ⟨4921,2115,4409,47,2883954,26079364466819⟩,
-    ⟨4921,2115,4422,47,2937086,26268831035719⟩,
-    ⟨4921,2115,4436,47,2992699,26473552697114⟩,
-    ⟨4921,2115,4451,47,3050931,26693674196413⟩,
-    ⟨4921,2115,4449,46,3113463,26923017078808⟩,
-    ⟨4921,2115,4466,46,3183341,27175806234706⟩,
-    ⟨4921,2115,4484,46,3255479,27444576722882⟩,
-    ⟨4921,2115,4485,45,3335831,27742085074485⟩,
-    ⟨4762,2190,4407,46,3425789,28127827932869⟩,
-    ⟨4762,2190,4332,41,3534373,28517019964592⟩,
-    ⟨8113,3001,6025,1,3566680,157109885759898⟩]) (by decide +kernel)
+    ⟨5090,2035,4172,54,1310163,20197301090283⟩,
+    ⟨5273,1950,4299,51,1386217,20500963775311⟩,
+    ⟨5273,1950,4321,51,1461708,20762137050586⟩,
+    ⟨5273,1950,4335,50,1536118,21037851175885⟩,
+    ⟨5273,1950,4356,50,1610372,21291340335607⟩,
+    ⟨5273,1950,4377,50,1682885,21546394088037⟩,
+    ⟨5273,1950,4398,50,1753561,21803003689634⟩,
+    ⟨5273,1950,4408,49,1823392,22052514943470⟩,
+    ⟨5273,1950,4438,50,1881716,22296055060274⟩,
+    ⟨5090,2035,4330,51,1935326,22510405762554⟩,
+    ⟨6657,2662,5673,66,1985375,66460235322332⟩,
+    ⟨5273,1950,4458,48,2035731,22819286884436⟩,
+    ⟨5273,1950,4473,48,2086047,23008677124997⟩,
+    ⟨5273,1950,4486,48,2131556,23173446821098⟩,
+    ⟨5090,2003,4375,49,2177018,22725315658059⟩,
+    ⟨5090,2035,4388,49,2221737,23577125475289⟩,
+    ⟨5090,2035,4401,49,2269035,23749828982384⟩,
+    ⟨5090,2035,4414,49,2315195,23923141763054⟩,
+    ⟨5090,2003,4412,48,2360635,23368023010553⟩,
+    ⟨5090,2003,4425,48,2407555,23537589873278⟩,
+    ⟨5082,2009,4433,48,2456842,23774774219238⟩,
+    ⟨5054,2051,4425,48,2508548,24609418812330⟩,
+    ⟨5090,2051,4466,48,2558844,25179805371954⟩,
+    ⟨5058,2051,4456,48,2609803,25036626777270⟩,
+    ⟨5074,2067,4480,48,2654793,25751647391021⟩,
+    ⟨4937,2099,4391,48,2699207,25216907754377⟩,
+    ⟨4937,2099,4404,48,2751136,25400455733323⟩,
+    ⟨4921,2115,4405,48,2793721,25785948999364⟩,
+    ⟨4857,2087,4353,47,2835915,24614094725612⟩,
+    ⟨4921,2115,4411,47,2883954,26108473355688⟩,
+    ⟨4921,2115,4424,47,2937086,26298033893306⟩,
+    ⟨4921,2115,4438,47,2992699,26502855947233⟩,
+    ⟨4921,2115,4453,47,3050931,26723084068102⟩,
+    ⟨4921,2115,4451,46,3113463,26952703684251⟩,
+    ⟨4921,2115,4468,46,3183341,27205613400966⟩,
+    ⟨4921,2115,4486,46,3255479,27474510111881⟩,
+    ⟨4921,2115,4487,45,3335831,27772333183601⟩,
+    ⟨4762,2190,4409,46,3425789,28159002395402⟩,
+    ⟨4889,2107,4492,44,3534373,27930362558584⟩,
+    ⟨8106,2998,6020,1,3566480,156534385346138⟩]) (by decide +kernel)
 
 theorem box12_9_hi : Contact.GridCertificate 132078 9 12 145000000000000000 :=
   grid_sound (xs:=[
-    ⟨5000,2000,4137,53,1440320,19274351251999⟩,
-    ⟨5183,1917,4259,50,1512199,19531109110866⟩,
-    ⟨5183,1917,4280,50,1582950,19770820159830⟩,
-    ⟨5183,1917,4291,49,1654137,20003396187935⟩,
-    ⟨5183,1917,4311,49,1724211,20234905317555⟩,
-    ⟨5183,1917,4331,49,1792412,20467781700500⟩,
-    ⟨5183,1917,4339,48,1857846,20683895525986⟩,
-    ⟨5183,1917,4357,48,1922366,20896223839423⟩,
-    ⟨5183,1917,4375,48,1985017,21109651109128⟩,
-    ⟨5183,1917,4392,48,2042107,21312225158794⟩,
-    ⟨5000,2000,4284,49,2095347,21508183675101⟩,
-    ⟨5183,1917,4407,47,2141309,21632922721300⟩,
-    ⟨5183,1917,4419,47,2183724,21777923971567⟩,
-    ⟨5000,2000,4307,48,2222997,21951536229038⟩,
-    ⟨5000,2000,4318,48,2264671,22090139414327⟩,
-    ⟨5000,2000,4330,48,2309047,22241827930921⟩,
-    ⟨5000,2000,4342,48,2352302,22394020241979⟩,
-    ⟨5000,2000,4354,48,2394434,22546713904109⟩,
-    ⟨5000,2000,4352,47,2440800,22696703108434⟩,
-    ⟨5000,2000,4364,47,2487621,22850943544492⟩,
-    ⟨5000,2000,4377,47,2536913,23018600916580⟩,
-    ⟨5000,2000,4390,47,2584901,23186841180392⟩,
-    ⟨5000,2000,4388,46,2632973,23355389604304⟩,
-    ⟨5000,2000,4401,46,2684753,23526151153622⟩,
-    ⟨5000,2000,4414,46,2734892,23697499981918⟩,
-    ⟨4830,2076,4317,47,2781635,23868308494930⟩,
-    ⟨4830,2076,4330,47,2832942,24045532628658⟩,
-    ⟨6317,2715,5671,61,2883791,70915446651318⟩,
-    ⟨4830,2076,4357,47,2935035,24415501684295⟩,
-    ⟨4830,2076,4350,46,2982288,24546768008720⟩,
-    ⟨4830,2076,4363,46,3034870,24727179848100⟩,
-    ⟨4830,2076,4360,45,3091512,24931084171562⟩,
-    ⟨4830,2076,4374,45,3152364,25127814302769⟩,
-    ⟨4830,2076,4390,45,3219700,25353477375619⟩,
-    ⟨4670,2148,4289,45,3290004,25573429672040⟩,
-    ⟨4830,2076,4407,44,3369042,25864282952840⟩,
-    ⟨4670,2148,4327,45,3454034,26131145124860⟩,
-    ⟨4670,2148,4330,44,3552396,26471120433527⟩,
-    ⟨4670,2148,4314,42,3656211,26861644503331⟩,
-    ⟨7432,3195,6583,52,3745014,152369298903754⟩]) (by decide +kernel)
+    ⟨5000,2000,4139,53,1440320,19297609137304⟩,
+    ⟨5183,1917,4261,50,1512199,19553873368067⟩,
+    ⟨5183,1917,4282,50,1582950,19793728778234⟩,
+    ⟨5183,1917,4293,49,1654137,20026485371834⟩,
+    ⟨5183,1917,4313,49,1724211,20258131547854⟩,
+    ⟨5183,1917,4333,49,1792412,20491144258949⟩,
+    ⟨5183,1917,4341,48,1857846,20707433115247⟩,
+    ⟨5183,1917,4359,48,1922366,20919883815496⟩,
+    ⟨5183,1917,4377,48,1985017,21133432836973⟩,
+    ⟨5183,1917,4395,48,2042107,21348074362258⟩,
+    ⟨5000,1984,4286,49,2095347,21215880508463⟩,
+    ⟨5183,1917,4410,47,2141309,21669127773248⟩,
+    ⟨5183,1917,4422,47,2183724,21814249620575⟩,
+    ⟨5000,2000,4310,48,2222997,21989294810251⟩,
+    ⟨5000,2000,4321,48,2264671,22128014180681⟩,
+    ⟨5000,2000,4333,48,2309047,22279828872691⟩,
+    ⟨5000,2016,4345,48,2352302,22768716890203⟩,
+    ⟨5000,2016,4356,48,2394434,22911312433766⟩,
+    ⟨4952,1966,4319,47,2440800,21559472901640⟩,
+    ⟨5000,2000,4364,47,2478334,22850943544492⟩,
+    ⟨5000,2000,4367,47,2487621,22889581797592⟩,
+    ⟨5000,2000,4377,47,2527959,23018600916580⟩,
+    ⟨5000,2000,4380,47,2536913,23057373978294⟩,
+    ⟨4988,2005,4383,47,2584901,23203863758904⟩,
+    ⟨5000,1968,4386,46,2609386,22620984546710⟩,
+    ⟨4968,2000,4368,46,2632973,23090861275429⟩,
+    ⟨5000,2000,4399,46,2665798,23499841834825⟩,
+    ⟨5000,2000,4407,46,2684753,23605162461208⟩,
+    ⟨5102,2090,4522,48,2734892,26918092568283⟩,
+    ⟨4846,2056,4330,47,2781635,23603552882930⟩,
+    ⟨4830,2076,4329,47,2819707,24031878914268⟩,
+    ⟨4830,2076,4333,47,2832942,24086514798752⟩,
+    ⟨6329,2713,5682,61,2883791,71158100456788⟩,
+    ⟨4830,2108,4358,47,2935035,25161534953303⟩,
+    ⟨4830,2076,4352,46,2982288,24574485449297⟩,
+    ⟨4830,2076,4365,46,3034870,24754987511095⟩,
+    ⟨4830,2076,4362,45,3091512,24959146808961⟩,
+    ⟨4830,2076,4376,45,3152364,25155974007192⟩,
+    ⟨4830,2076,4392,45,3219700,25381747000534⟩,
+    ⟨4670,2148,4291,45,3290004,25602659062352⟩,
+    ⟨4830,2076,4409,44,3369042,25892960568275⟩,
+    ⟨4670,2148,4329,45,3454034,26160635120720⟩,
+    ⟨4670,2148,4331,44,3552396,26486045114562⟩,
+    ⟨4670,2148,4316,42,3656211,26891889193586⟩,
+    ⟨7425,3192,6751,60,3744804,152074934894413⟩]) (by decide +kernel)
 
 theorem box12_10_hi : Contact.GridCertificate 132078 10 12 145000000000000000 :=
   grid_sound (xs:=[
-    ⟨4913,1964,4088,51,1553721,18300558036375⟩,
-    ⟨5096,1885,4209,48,1622152,18606161509973⟩,
-    ⟨5096,1885,4227,48,1688140,18803737602890⟩,
-    ⟨5096,1885,4246,48,1756103,19013460792745⟩,
-    ⟨5096,1885,4264,48,1818793,19213249986346⟩,
-    ⟨5096,1885,4271,47,1882144,19410050407217⟩,
-    ⟨5096,1885,4288,47,1944860,19601100078794⟩,
-    ⟨5096,1885,4305,47,2005797,19793101179760⟩,
-    ⟨5096,1885,4310,46,2062423,19984798781668⟩,
-    ⟨4913,1964,4213,48,2112673,20089196494788⟩,
-    ⟨4913,1964,4227,48,2162863,20254568803290⟩,
-    ⟨4913,1964,4240,48,2207951,20408729287372⟩,
-    ⟨7559,3023,6541,74,2245502,115318319420164⟩,
-    ⟨4913,1964,4246,47,2282422,20631246453757⟩,
-    ⟨4913,1964,4256,47,2320460,20751244093775⟩,
-    ⟨4913,1964,4267,47,2361314,20883634052435⟩,
-    ⟨4913,1964,4278,47,2401120,21016433571401⟩,
-    ⟨4913,1964,4275,46,2442706,21147955534931⟩,
-    ⟨4913,1964,4285,46,2483704,21269830076576⟩,
-    ⟨4913,1964,4296,46,2527479,21404281888139⟩,
-    ⟨4913,1964,4308,46,2572898,21551814968136⟩,
-    ⟨4913,1964,4320,46,2616553,21699996385075⟩,
-    ⟨4913,1964,4331,46,2655173,21836254783420⟩,
-    ⟨4913,1964,4326,45,2696141,21963283418479⟩,
-    ⟨4913,1964,4337,45,2740772,22100874161727⟩,
-    ⟨4913,1964,4348,45,2783909,22238870789516⟩,
-    ⟨4743,2039,4249,46,2825818,22360229289212⟩,
-    ⟨4743,2039,4261,46,2874281,22515790180490⟩,
-    ⟨4743,2039,4256,45,2921507,22666495607958⟩,
-    ⟨4743,2039,4269,45,2979225,22836956617257⟩,
-    ⟨6202,2666,5619,60,3028254,67356617249662⟩,
-    ⟨4743,2039,4293,45,3079919,23153160185730⟩,
-    ⟨4583,2107,4191,45,3138490,23236717030929⟩,
-    ⟨4743,2039,4303,44,3198444,23523390568760⟩,
-    ⟨4743,2039,4318,44,3263204,23724494785985⟩,
-    ⟨4743,2039,4335,44,3332949,23954582128330⟩,
-    ⟨4583,2107,4234,44,3411500,24086154765149⟩,
-    ⟨4583,2107,4254,44,3498186,24364997192927⟩,
-    ⟨4583,2107,4256,43,3595392,24676583102680⟩,
-    ⟨4583,2107,4280,43,3700184,25019295288289⟩,
-    ⟨4386,2193,4160,43,3818970,25206824224917⟩,
-    ⟨7297,3137,6579,54,3923348,144923623598639⟩]) (by decide +kernel)
+    ⟨4913,1964,4090,51,1553721,18322877955193⟩,
+    ⟨5096,1885,4211,48,1622152,18628060974062⟩,
+    ⟨5096,1885,4229,48,1688140,18825757201508⟩,
+    ⟨5096,1885,4248,48,1756103,19035606636578⟩,
+    ⟨5096,1885,4266,48,1818793,19235514878795⟩,
+    ⟨5096,1885,4273,47,1882144,19432477313308⟩,
+    ⟨5096,1885,4290,47,1944860,19623639147452⟩,
+    ⟨5096,1885,4307,47,2005797,19815751887353⟩,
+    ⟨5084,1883,4315,47,2062423,19867313654401⟩,
+    ⟨4913,1948,4215,48,2112673,19811096450812⟩,
+    ⟨4933,1956,4244,48,2162863,20304675890654⟩,
+    ⟨4933,1980,4257,48,2207951,20924482570666⟩,
+    ⟨7554,3019,6541,74,2245502,115034921224028⟩,
+    ⟨4913,1964,4249,47,2282422,20667209977494⟩,
+    ⟨4913,1964,4259,47,2320460,20787309728776⟩,
+    ⟨4927,1972,4280,47,2361314,21202665772028⟩,
+    ⟨4913,1972,4280,47,2401120,21201056199335⟩,
+    ⟨7433,2973,6490,71,2442706,111220660991593⟩,
+    ⟨4913,1964,4285,46,2472792,21269830076576⟩,
+    ⟨4913,1964,4288,46,2483704,21306458323671⟩,
+    ⟨4913,1964,4296,46,2517551,21404281888139⟩,
+    ⟨4913,1964,4299,46,2527479,21441021207519⟩,
+    ⟨4913,1964,4308,46,2562886,21551814968136⟩,
+    ⟨4913,1964,4311,46,2572898,21588814791715⟩,
+    ⟨4913,1964,4320,46,2605555,21699996385075⟩,
+    ⟨4913,1964,4324,46,2616553,21749497917394⟩,
+    ⟨4913,1964,4330,46,2638603,21823850893598⟩,
+    ⟨4913,1996,4334,46,2655173,22559657563642⟩,
+    ⟨4913,1948,4324,45,2676186,21595406289122⟩,
+    ⟨4913,1948,4329,45,2696141,21656688246142⟩,
+    ⟨4913,1948,4335,45,2719612,21730335101754⟩,
+    ⟨4917,1949,4344,45,2740772,21862959731640⟩,
+    ⟨4901,1956,4337,45,2762401,21926026593287⟩,
+    ⟨4817,1964,4280,45,2783909,21382264949210⟩,
+    ⟨4759,2007,4260,46,2810696,21829811390156⟩,
+    ⟨4791,2007,4290,46,2825818,22214786775553⟩,
+    ⟨4743,2039,4259,46,2855039,22489829279407⟩,
+    ⟨4743,2039,4267,46,2874281,22593754426415⟩,
+    ⟨4759,2007,4269,45,2921507,22146106293319⟩,
+    ⟨4743,2039,4268,45,2965686,22823823781742⟩,
+    ⟨4743,2039,4272,45,2979225,22876375514012⟩,
+    ⟨6202,2666,5622,60,3028254,67444655873442⟩,
+    ⟨4743,2039,4295,45,3079919,23179598046652⟩,
+    ⟨4583,2075,4192,45,3138490,22560797645571⟩,
+    ⟨4743,2039,4305,44,3198444,23550158340815⟩,
+    ⟨4743,2039,4320,44,3263204,23751513556720⟩,
+    ⟨4743,2039,4337,44,3332949,23981714756237⟩,
+    ⟨4583,2107,4236,44,3411500,24113971417728⟩,
+    ⟨4583,2107,4256,44,3498186,24393137644654⟩,
+    ⟨4583,2107,4258,43,3595392,24705069350215⟩,
+    ⟨4583,2107,4281,43,3700184,25033616254669⟩,
+    ⟨4386,2193,4161,43,3818970,25221557707290⟩,
+    ⟨7275,3137,6563,54,3923128,144073304620667⟩]) (by decide +kernel)
 
 theorem box12_11_hi : Contact.GridCertificate 132078 11 12 145000000000000000 :=
   grid_sound (xs:=[
-    ⟨6314,2525,5297,65,1680133,51149404953253⟩,
-    ⟨5011,1853,4170,47,1744414,17732347722205⟩,
-    ⟨5011,1853,4187,47,1806072,17911510828912⟩,
-    ⟨5011,1853,4194,46,1867327,18100080121636⟩,
-    ⟨5011,1853,4210,46,1929321,18270799260616⟩,
-    ⟨5011,1853,4226,46,1989425,18442443535142⟩,
-    ⟨5011,1853,4242,46,2047138,18615186081868⟩,
-    ⟨5011,1853,4257,46,2099187,18777875676231⟩,
-    ⟨5011,1853,4259,45,2146955,18933339324704⟩,
-    ⟨5011,1853,4271,45,2192503,19064877672015⟩,
-    ⟨6314,2525,5449,61,2235096,55989025343719⟩,
-    ⟨4828,1931,4171,46,2283148,19267814408146⟩,
-    ⟨6314,2525,5480,61,2322362,56779083645517⟩,
-    ⟨7429,2971,6452,71,2363141,109484502570046⟩,
-    ⟨4828,1931,4201,46,2400607,19611008661665⟩,
-    ⟨4828,1931,4211,46,2436743,19726409720763⟩,
-    ⟨6314,2525,5516,60,2468907,58049344010272⟩,
-    ⟨4828,1931,4215,45,2504955,19936960992155⟩,
-    ⟨4828,1931,4224,45,2541588,20042071799482⟩,
-    ⟨4828,1931,4233,45,2577187,20147449945784⟩,
-    ⟨4828,1931,4243,45,2615532,20264849164949⟩,
-    ⟨4828,1931,4252,45,2648959,20370788558188⟩,
-    ⟨6314,2525,5558,58,2681681,59923713480700⟩,
-    ⟨6314,2525,5569,58,2716626,60216003749551⟩,
-    ⟨6314,2525,5580,58,2750744,60508971815046⟩,
-    ⟨6314,2525,5592,58,2787101,60829343532770⟩,
-    ⟨6314,2525,5604,58,2822561,61150515845263⟩,
-    ⟨7167,3081,6424,69,2858509,117333992851201⟩,
-    ⟨4658,2002,4189,45,2899976,21023502024279⟩,
-    ⟨4658,2002,4200,45,2944456,21159291230120⟩,
-    ⟨4658,2002,4195,44,3000476,21305528094504⟩,
-    ⟨4658,2002,4209,44,3062274,21480340322703⟩,
-    ⟨4658,2002,4224,44,3126047,21668352352219⟩,
-    ⟨4658,2002,4240,44,3190835,21870395700998⟩,
-    ⟨4498,2068,4138,44,3259921,21920247079040⟩,
-    ⟨4658,2002,4252,43,3324439,22255324148196⟩,
-    ⟨4498,2068,4149,43,3395278,22311274058845⟩,
-    ⟨4498,2068,4167,43,3475399,22549853907677⟩,
-    ⟨4498,2068,4167,42,3563494,22819129832614⟩,
-    ⟨4498,2068,4188,42,3659999,23102410521569⟩,
-    ⟨4303,2151,4067,42,3768060,23199647374197⟩,
-    ⟨4303,2151,4071,41,3887306,23565834001061⟩,
-    ⟨4081,2244,3847,37,4032818,23560769169445⟩,
-    ⟨7167,3081,6016,31,4101682,138364677025947⟩]) (by decide +kernel)
+    ⟨6314,2525,5300,65,1680133,51221454602282⟩,
+    ⟨5011,1853,4172,47,1744414,17753377442018⟩,
+    ⟨5011,1853,4189,47,1806072,17932649930991⟩,
+    ⟨5011,1853,4196,46,1867327,18121375056127⟩,
+    ⟨5011,1853,4212,46,1929321,18292196878795⟩,
+    ⟨5011,1853,4228,46,1989425,18463991470791⟩,
+    ⟨5011,1853,4244,46,2047138,18636836525173⟩,
+    ⟨5011,1853,4260,46,2099187,18810499667091⟩,
+    ⟨5011,1885,4274,46,2146955,19572721255334⟩,
+    ⟨4947,1885,4237,46,2192503,19154574229967⟩,
+    ⟨6330,2498,5466,61,2235096,55305757175971⟩,
+    ⟨6346,2461,5479,60,2283148,54416895536478⟩,
+    ⟨7398,2944,6417,71,2322362,106187798202495⟩,
+    ⟨7422,2968,6450,71,2363141,109191263349954⟩,
+    ⟨7358,2926,6406,70,2400607,105047530477338⟩,
+    ⟨7408,2967,6470,71,2436743,109952961682698⟩,
+    ⟨6314,2525,5516,60,2459335,58049344010272⟩,
+    ⟨6314,2525,5520,60,2468907,58153149415215⟩,
+    ⟨4844,1915,4226,45,2491098,19751419526882⟩,
+    ⟨4844,1915,4230,45,2504955,19797402837060⟩,
+    ⟨4828,1915,4223,45,2525423,19715478699420⟩,
+    ⟨4844,1921,4241,45,2541588,20042797526318⟩,
+    ⟨6378,2554,5602,60,2577187,61633127030096⟩,
+    ⟨4824,1920,4239,45,2597543,19997793361794⟩,
+    ⟨6330,2525,5567,59,2615532,59762092882033⟩,
+    ⟨7326,2889,6446,68,2633092,105252830598377⟩,
+    ⟨7262,2953,6402,68,2648959,107897507510774⟩,
+    ⟨7287,2950,6432,68,2681681,108942150612157⟩,
+    ⟨6282,2565,5562,59,2716626,61436376746096⟩,
+    ⟨6332,2558,5611,59,2750744,62460492967954⟩,
+    ⟨6294,2525,5575,58,2769112,60371174823403⟩,
+    ⟨6262,2525,5557,58,2787101,59885429092746⟩,
+    ⟨6314,2557,5602,58,2809085,62600527010222⟩,
+    ⟨6314,2557,5606,58,2822561,62710230366046⟩,
+    ⟨7160,3078,6418,69,2847065,116840494040098⟩,
+    ⟨7160,3078,6422,69,2858509,117019377171041⟩,
+    ⟨5554,2364,4984,53,2899976,41738178959139⟩,
+    ⟨7164,3072,6456,69,2944456,118102653696406⟩,
+    ⟨4658,2002,4192,44,2975437,21268152436003⟩,
+    ⟨4658,2002,4200,44,3000476,21367886929645⟩,
+    ⟨4658,2002,4209,44,3054079,21480340322703⟩,
+    ⟨4658,2002,4211,44,3062274,21505366089208⟩,
+    ⟨4658,2002,4226,44,3126047,21693476050668⟩,
+    ⟨4658,2002,4242,44,3190835,21895756478840⟩,
+    ⟨4498,2068,4140,44,3259921,21946190249879⟩,
+    ⟨4658,2002,4254,43,3324439,22281021343797⟩,
+    ⟨4498,2068,4151,43,3395278,22337581191244⟩,
+    ⟨4498,2068,4169,43,3475399,22576455270079⟩,
+    ⟨4498,2068,4169,42,3563494,22846046970855⟩,
+    ⟨4498,2068,4190,42,3659999,23129464277062⟩,
+    ⟨4303,2151,4068,42,3768060,23213542852253⟩,
+    ⟨4303,2151,4072,41,3887306,23580054204640⟩,
+    ⟨4081,2244,3848,37,4032818,23575328309421⟩,
+    ⟨7096,3078,5962,31,4101452,135341241593767⟩]) (by decide +kernel)
 
 end Aster71.Biv
 end

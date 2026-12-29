@@ -52,7 +52,7 @@ local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k�
 
 
 open Aster71.Step14
-def steadyRate (b u : ℕ) := if u=5 then 88520 else rate b u
+def steadyRate (b u : ℕ) := if u=5 then 87915 else rate b u
 theorem steadyPrice {s t : ℕ} (hp : core b u₁) (hv : u₁-2≤b-1) (hx : Tile B₁ (b-1) (u₁-2))
     (hg : simpleGross b u₁ a w ≤ gross b u₁ s t) :
     ticket B₁ 6 b u₁ ((steadyRate b u₁:ℚ)^2) a w ≤ price b u₁ s t := by
@@ -77,7 +77,7 @@ theorem regularFive (h : Full family J H b u₁ I₀) (g : Concrete k₀ family 
     (hu : u₁=5) (hb₀ : b=15) (htop : Clipped.endWeight H ≤ 1)
     (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom) :
     ∃ (B₁ : Box Coord) (v₀ : K → Scale Φ),Tile B₁ ((b-1)) 3 ∧
-      Setting B₁ H φ b u₁ 6 (clearSet H J I₀) J v₀ ((steadyRate b u₁:ℚ)^2) (117485/6) := by
+      Setting B₁ H φ b u₁ 6 (clearSet H J I₀) J v₀ ((steadyRate b u₁:ℚ)^2) (117540/6) := by
   subst u₁
   have hs : clearSet H J I₀⊆I₀ := filter_subset _ _
   have ht := (clear_price h g hn hx).2
@@ -96,16 +96,16 @@ theorem regularFive (h : Full family J H b u₁ I₀) (g : Concrete k₀ family 
     omega
   have hz := hj.steadyFive g.properties g.rates high hh.prime hR hh.vanishes he
     hB.speed (hh.model hB.toRoom).law htop hb hb₀ (by omega) le_rfl hv hN
-  have hrate : freshRate 25 48 ≤ steadyRate b 5 := by
+  have hrate : freshRate 13 24 ≤ steadyRate b 5 := by
     exact le_rfl
-  have hcost : ((freshRate 25 48:ℚ)^2/(6:ℚ)^2) ≤ (steadyRate b 5:ℚ)^2/(6:ℚ)^2 := by
+  have hcost : ((freshRate 13 24:ℚ)^2/(6:ℚ)^2) ≤ (steadyRate b 5:ℚ)^2/(6:ℚ)^2 := by
     gcongr
   have hT : B.Scene H (clearSet H J I₀) J (fun _ => 1) ((steadyRate b 5:ℚ)^2/(6:ℚ)^2)
-      (117485/(6:ℚ)) :=
+      (117540/(6:ℚ)) :=
     ⟨hh.prime,hB.toStandard,(fun z hz => by rw [thick_one,aeval_eq_eval];exact hh.vanishes z hz),
       by simpa using card_pos.mpr hh.nonempty,hz.mono hcost,
       (linearFiveSurface (hh.model hB.toRoom) htop g hB le_rfl hh.inside hh.vanishes he).1,
-      by have : 0<steadyRate b 5 := by exact (by decide : 0 < 88520)
+      by have : 0<steadyRate b 5 := by exact (by decide : 0 < 87915)
          positivity,by positivity⟩
   obtain ⟨v,hv⟩ := has_setting (A₀:=((steadyRate b 5:ℚ)^2)) (l₀:=6) hφ hf
     (h.model hB.toRoom) (by decide) (by simpa only [Nat.cast_ofNat] using hT) he
@@ -117,7 +117,7 @@ theorem regularSeven (h : Full family J H b u₁ I₀) (g : Concrete k₀ family
     (hu : u₁=7) (hb₀ : 14≤b) (hb₁ : b≤17) (htop : Clipped.endWeight H ≤ 1)
     (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom) :
     ∃ (B₁ : Box Coord) (v₀ : K → Scale Φ),Tile B₁ ((b-1)) 5 ∧
-      Setting B₁ H φ b u₁ 6 (clearSet H J I₀) J v₀ ((steadyRate b u₁:ℚ)^2) (117485/6) := by
+      Setting B₁ H φ b u₁ 6 (clearSet H J I₀) J v₀ ((steadyRate b u₁:ℚ)^2) (117540/6) := by
   subst u₁
   have hs : clearSet H J I₀⊆I₀ := filter_subset _ _
   have ht := (clear_price h g hn hx).2
@@ -141,7 +141,7 @@ theorem regularSeven (h : Full family J H b u₁ I₀) (g : Concrete k₀ family
   have hcost : ((freshRate b ((b-1)):ℚ)^2/(6:ℚ)^2) ≤ (steadyRate b 7:ℚ)^2/(6:ℚ)^2 := by
     gcongr
   have hT : B.Scene H (clearSet H J I₀) J (fun _ => 1) ((steadyRate b 7:ℚ)^2/(6:ℚ)^2)
-      (117485/(6:ℚ)) :=
+      (117540/(6:ℚ)) :=
     ⟨hh.prime,hB.toStandard,(fun z hz => by rw [thick_one,aeval_eq_eval];exact hh.vanishes z hz),
       by simpa using card_pos.mpr hh.nonempty,hz.mono hcost,
       (linearSevenSurface (hh.model hB.toRoom) htop g hB le_rfl hh.inside hh.vanishes he).1,
@@ -158,7 +158,7 @@ theorem steadyRegular (h : Full family J H b u₁ I₀) (g : Concrete k₀ famil
     (hu : (u₁=5 ∧ b=15) ∨ (u₁=7 ∧ 14≤b ∧ b≤17)) (htop : Clipped.endWeight H ≤ 1)
     (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom) :
     ∃ (B₁ : Box Coord) (v₀ : K → Scale Φ),Tile B₁ (b-1) (u₁-2) ∧
-      Setting B₁ H φ b u₁ 6 (clearSet H J I₀) J v₀ ((steadyRate b u₁:ℚ)^2) (117485/6) := by
+      Setting B₁ H φ b u₁ 6 (clearSet H J I₀) J v₀ ((steadyRate b u₁:ℚ)^2) (117540/6) := by
   rcases hu with ⟨rfl,hb⟩|⟨rfl,hb,hb'⟩
   · exact regularFive h g hn hx hp hR rfl hb htop hφ hf
   exact regularSeven h g hn hx hp hR rfl hb hb' htop hφ hf

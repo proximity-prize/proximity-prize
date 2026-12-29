@@ -51,7 +51,7 @@ def Third.charge (C : Third) (u : ℕ) :=
 
 def thirdOK (W : Trial) (C : Third) (A U : ℕ) (b u n floor e v : ℕ) :=
   let V := C.plan
-  let burden := n+251+C.charge (U-v)
+  let burden := n+256+C.charge (U-v)
   let m := target-burden-1
   decide (graphI e v (W.price v) true ∨
     (priority b u < priority e v ∧ primary.price v ≤ W.price v) ∨
@@ -67,9 +67,9 @@ def thirdOK (W : Trial) (C : Third) (A U : ℕ) (b u n floor e v : ℕ) :=
 def paidOK (W : Trial) (A U : ℕ) (next : ℕ → ℕ → Third)
     (b u n floor : ℕ) (xs : List (Voucher b u floor)) :=
   decide (W.r ≤ b ∧ W.t ≤ u ∧ Ahead b u floor W.z ∧
-      n+251+W.price U < target) &&
+      n+256+W.price U < target) &&
     limits W (fun e v =>
-      decide (v≤12 ∧ e≤broad.limit v ∧ (Below e v (251+e) (109+v) (W.price v))) &&
+      decide (v≤12 ∧ e≤broad.limit v ∧ (Below e v (256+e) (111+v) (W.price v))) &&
         (listed xs e v (W.price v) || thirdOK W (next e v) A U b u n floor e v))
 
 def Compact (b u floor A U : ℕ) :=
@@ -77,12 +77,29 @@ def Compact (b u floor A U : ℕ) :=
 
 structure CompactBill (b u n floor : ℕ) : Prop where
   ready : ∃ (W : Trial) (A U : ℕ) (xs : List (Voucher b u floor)) (next : ℕ → ℕ → Third),
-    (Compact b u floor A U ∨ (0<A ∧ 0<U ∧ Contact.JointSeed b u floor A U)) ∧ Trimmed W A U ∧
+    (Compact b u floor A U ∨ (0<A ∧ 0<U ∧ Contact.JointSeed b u floor A U)) ∧ Rated W A U ∧
+      paidOK W A U next b u n floor xs=true
+
+open Koala73.Geometry Koala73.Loom Koala73.Pivot7101 ProximityPrize.Benchmark Koala73.Protocol Aster71.Contact in
+def SeedSupply (b u floor A U : ℕ) : Prop :=
+  ∀ {k : Type} [Field k] [CharP k 2130706433]
+    {E : Type} [Field E] [CharP E 2130706433] [Algebra (Polynomial k) E]
+    [IsFractionRing (Polynomial k) E] [Infinite E]
+    {fam : Family} {ρ : K →+* k} {H R : Form k} {D : Polynomial k} {S : Banner.Axis k},
+    H.totalDegree = b → Raw.index H = u →
+    Contact.Source ρ fam R E → Contact.Fits fam 132078 → Swell.Trace ρ fam D S →
+    Rich fam (fieldJet E ρ fam) R H floor →
+    ∃ F : Form k, Seed fam (fieldJet E ρ fam) (H*F) ∧ F.totalDegree ≤ A ∧ Raw.index F ≤ U
+
+structure SuppliedBill (b u n floor : ℕ) : Prop where
+  ready : ∃ (W : Trial) (A U : ℕ) (xs : List (Voucher b u floor)) (next : ℕ → ℕ → Third),
+    (0<A ∧ 0<U ∧ SeedSupply b u floor A U) ∧ Rated W A U ∧
       paidOK W A U next b u n floor xs=true
 
 inductive Climb (b u : ℕ) : ℕ → Prop where
   | base : Climb b u (primary.price u)
   | step {n floor : ℕ} : Climb b u floor → CompactBill b u n floor → Climb b u n
+  | stepSeed {n floor : ℕ} : Climb b u floor → SuppliedBill b u n floor → Climb b u n
 
 def Voucher.mono {b u f₁ f₂ : ℕ} (hf : f₁ ≤ f₂) (v : Voucher b u f₁) : Voucher b u f₂ :=
   ⟨v.degree, v.weight, v.amount, by
@@ -135,11 +152,11 @@ variable {W : Trial} {A U floor : ℕ}
 theorem compactSecondAux (src : Source ρ fam R E) (fit : Fits fam 132078)
     (h : Rich fam jets R H floor) (hn : (hits fam jets H).card ≤ n)
     (hA : 0<A) (hU : 0<U)
-    (hs : ∃ F : Form k, Seed fam jets (H*F) ∧ F.totalDegree ≤ A ∧ Raw.index F ≤ U) (hw : Trimmed W A U)
+    (hs : ∃ F : Form k, Seed fam jets (H*F) ∧ F.totalDegree ≤ A ∧ Raw.index F ≤ U) (hw : Rated W A U)
     (h₁ : W.r≤H.totalDegree) (h₂ : W.t≤Raw.index H)
     (h₃ : Ahead H.totalDegree (Raw.index H) floor W.z)
-    (h₄ : n+251+W.price U<target)
-    (hb : ∀ e v, possible W e v → Below e v (251+e) (109+v) (W.price v)) :
+    (h₄ : n+256+W.price U<target)
+    (hb : ∀ e v, possible W e v → Below e v (256+e) (111+v) (W.price v)) :
     ∃ G, Excess fam jets R H G W ∧ Rich fam jets R G (W.price (Raw.index G)) ∧
       G.totalDegree ≤ W.limit (Raw.index G) ∧
       ∃ S, Seed fam jets S ∧ Excess fam jets S H G W ∧
@@ -156,8 +173,8 @@ theorem compactSecondAux (src : Source ρ fam R E) (fit : Fits fam 132078)
   have h' : Rich fam jets (H*F) H floor :=
     ⟨⟨h.prime,dvd_mul_right ..,h.positive⟩,h.full,h.large⟩
   obtain ⟨G,hG⟩ := hF.retry_cap q.toSetup h'.divides hy
-    (lt_of_le_of_lt (Nat.add_le_add_right (Nat.add_le_add_right hn 251) _) h₄)
-  obtain ⟨hg,hk⟩ := hG.focus_trim q hF hw
+    (lt_of_le_of_lt (Nat.add_le_add_right (Nat.add_le_add_right hn 256) _) h₄)
+  obtain ⟨hg,hk⟩ := hG.focus_rate q hF hw
     (by rw [limitA,ite_eq_right (Nat.ne_of_gt hA)];exact hx)
     (by rw [limitU,ite_eq_right (Nat.ne_of_gt hU)];exact hy)
     (h'.reserve q.toSetup h₁ h₂ h₃.sound)
@@ -167,11 +184,11 @@ theorem compactSecondAux (src : Source ρ fam R E) (fit : Fits fam 132078)
 
 theorem compactSecond (src : Source ρ fam R E) (fit : Fits fam 132078)
     (h : Rich fam jets R H floor) (hn : (hits fam jets H).card ≤ n)
-    (hs : Compact H.totalDegree (Raw.index H) floor A U) (hw : Trimmed W A U)
+    (hs : Compact H.totalDegree (Raw.index H) floor A U) (hw : Rated W A U)
     (h₁ : W.r≤H.totalDegree) (h₂ : W.t≤Raw.index H)
     (h₃ : Ahead H.totalDegree (Raw.index H) floor W.z)
-    (h₄ : n+251+W.price U<target)
-    (hb : ∀ e v, possible W e v → Below e v (251+e) (109+v) (W.price v)) :
+    (h₄ : n+256+W.price U<target)
+    (hb : ∀ e v, possible W e v → Below e v (256+e) (111+v) (W.price v)) :
     ∃ G, Excess fam jets R H G W ∧ Rich fam jets R G (W.price (Raw.index G)) ∧
       G.totalDegree ≤ W.limit (Raw.index G) ∧
       ∃ S, Seed fam jets S ∧ Excess fam jets S H G W ∧
@@ -180,7 +197,7 @@ theorem compactSecond (src : Source ρ fam R E) (fit : Fits fam 132078)
 
 variable {D : Polynomial k} {S : Banner.Axis k}
 
-theorem advanceCompact {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 132078)
+theorem advanceCompactFromSeed {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 132078)
     (τ : Swell.Trace ρ fam D S)
     (h : Rich fam jets R H floor) (pick : ShortPick fam jets R H)
     (early : ∀ {G : Form k} {n : ℕ}, Rich fam jets R G n → Raw.index G ≤ 4 →
@@ -189,17 +206,14 @@ theorem advanceCompact {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 1
       (Raw.index G=6 ∧ 2 ≤ G.totalDegree ∧ G.totalDegree ≤ 21 ∨
        Raw.index G=5 ∧ 15 ≤ G.totalDegree ∧ G.totalDegree ≤ 19) →
       (hits fam jets G).card ≤ income G.totalDegree (Raw.index G))
-    (bill : CompactBill H.totalDegree (Raw.index H) n floor) :
+    (xs : List (Voucher H.totalDegree (Raw.index H) floor)) (next : ℕ → ℕ → Third)
+    (hseed : 0<A ∧ 0<U ∧ ∃ F : Form k, Seed fam jets (H*F) ∧ F.totalDegree ≤ A ∧ Raw.index F ≤ U)
+    (hw : Rated W A U) (ok : paidOK W A U next H.totalDegree (Raw.index H) n floor xs=true) :
     Rich fam jets R H n := by
   obtain ⟨q⟩ := src.table
-  obtain ⟨W,A,U,xs,next,hs,hw,ok⟩ := bill.ready
   rw [paidOK,Bool.and_eq_true,decide_eq_true_eq] at ok
   obtain ⟨⟨h₁,h₂,h₃,h₄⟩,h₅⟩ := ok
   refine ⟨h.toAtom,h.full,lt_of_not_ge fun hn => ?_⟩
-  have hseed : 0<A ∧ 0<U ∧ ∃ F : Form k, Seed fam jets (H*F) ∧ F.totalDegree ≤ A ∧ Raw.index F ≤ U := by
-    rcases hs with hs|hs
-    · exact ⟨hs.1,hs.2.1,hs.2.2.seed src h fit⟩
-    exact ⟨hs.1,hs.2.1,hs.2.2.seed src h fit τ⟩
   obtain ⟨G,hG,h',hk,R₀,hr,hg,ha,hk',hd⟩ := compactSecondAux src fit h hn hseed.1 hseed.2.1 hseed.2.2 hw h₁ h₂ h₃ h₄
     (by
       intro e v ht
@@ -218,7 +232,7 @@ theorem advanceCompact {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 1
   · exact h'.large.not_ge ((early h' hl hdeg).trans hh)
   let C := next G.totalDegree (Raw.index G)
   let V := C.plan
-  have hm : (hits fam jets G).card ≤ target-(n+251+C.charge (U-Raw.index G))-1 := by
+  have hm : (hits fam jets G).card ≤ target-(n+256+C.charge (U-Raw.index G))-1 := by
     rcases choice with he|⟨hl,hu',he⟩|⟨ha,hb'⟩|⟨ha,hb',hc⟩|⟨hcase,hc⟩
     · exact h'.graph q src.seed (graph_sound he) (fun _ => rfl)
     · exact (early h' hl (by omega)).trans he
@@ -233,11 +247,11 @@ theorem advanceCompact {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 1
     hg.reserve q.toSetup hrH hrG hd₁ hd₂ hf₁.sound hf₂.sound
   have hu' : Raw.index R₀ ≤ U-Raw.index G + Raw.index (H*G) := by
     rw [index_mul h.prime.ne_zero h'.prime.ne_zero];omega
-  have hc : (hits fam jets (H*G)).card+251+C.charge (U-Raw.index G)<target := by
+  have hc : (hits fam jets (H*G)).card+256+C.charge (U-Raw.index G)<target := by
     rw [hits,locus_mul]
     have hb := (card_union_le (hits fam jets H) (hits fam jets G)).trans (Nat.add_le_add hn hm)
     unfold hits at hb
-    change n+251+C.charge (U-Raw.index G)<target at fee
+    change n+256+C.charge (U-Raw.index G)<target at fee
     omega
   obtain ⟨Q,hQ⟩ := hr.retry_cap (W:=V) q.toSetup hg.joint hu' (lt_of_le_of_lt (Nat.add_le_add_left (le_max_left ..) _) hc)
   change 0<C.degree at pa
@@ -271,7 +285,7 @@ theorem advanceCompact {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 1
   have hu'' : Raw.index R₀ ≤ U-Raw.index G-Raw.index Q + Raw.index (H*G*Q) := by
     rw [index_mul hne hq.prime.ne_zero,index_mul h.prime.ne_zero h'.prime.ne_zero]
     omega
-  have hch : (hits fam jets (H*G*Q)).card+251+T.price (U-Raw.index G-Raw.index Q)<target := by
+  have hch : (hits fam jets (H*G*Q)).card+256+T.price (U-Raw.index G-Raw.index Q)<target := by
     have hle : (hits fam jets (H*G*Q)).card ≤ (hits fam jets (H*G)).card + (hits fam jets Q).card := by
       rw [hits,locus_mul]; exact card_union_le ..
     have hcost : T.price (U-Raw.index G-Raw.index Q)+T.price (Raw.index Q) ≤ C.charge (U-Raw.index G) := by
@@ -294,6 +308,39 @@ theorem advanceCompact {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 1
          index_mul h.prime.ne_zero h'.prime.ne_zero];omega) hprior
   exact hx.reject q hr (graph_sound (of_decide_eq_true (limits_sound L.done (hx.possible hr hx'))))
 
+theorem advanceCompact {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 132078)
+    (τ : Swell.Trace ρ fam D S)
+    (h : Rich fam jets R H floor) (pick : ShortPick fam jets R H)
+    (early : ∀ {G : Form k} {n : ℕ}, Rich fam jets R G n → Raw.index G ≤ 4 →
+      G.totalDegree ≤ 40 → (hits fam jets G).card ≤ due (Raw.index G))
+    (six : ∀ {G : Form k} {n : ℕ}, Rich fam jets R G n →
+      (Raw.index G=6 ∧ 2 ≤ G.totalDegree ∧ G.totalDegree ≤ 21 ∨
+       Raw.index G=5 ∧ 15 ≤ G.totalDegree ∧ G.totalDegree ≤ 19) →
+      (hits fam jets G).card ≤ income G.totalDegree (Raw.index G))
+    (bill : CompactBill H.totalDegree (Raw.index H) n floor) :
+    Rich fam jets R H n := by
+  obtain ⟨W,A,U,xs,next,hs,hw,ok⟩ := bill.ready
+  have hseed : 0<A ∧ 0<U ∧ ∃ F : Form k, Seed fam jets (H*F) ∧ F.totalDegree ≤ A ∧ Raw.index F ≤ U := by
+    rcases hs with hs|hs
+    · exact ⟨hs.1,hs.2.1,hs.2.2.seed src h fit⟩
+    exact ⟨hs.1,hs.2.1,hs.2.2.seed src h fit τ⟩
+  exact advanceCompactFromSeed src fit τ h pick early six xs next hseed hw ok
+
+theorem advanceSupplied {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 132078)
+    (τ : Swell.Trace ρ fam D S)
+    (h : Rich fam jets R H floor) (pick : ShortPick fam jets R H)
+    (early : ∀ {G : Form k} {n : ℕ}, Rich fam jets R G n → Raw.index G ≤ 4 →
+      G.totalDegree ≤ 40 → (hits fam jets G).card ≤ due (Raw.index G))
+    (six : ∀ {G : Form k} {n : ℕ}, Rich fam jets R G n →
+      (Raw.index G=6 ∧ 2 ≤ G.totalDegree ∧ G.totalDegree ≤ 21 ∨
+       Raw.index G=5 ∧ 15 ≤ G.totalDegree ∧ G.totalDegree ≤ 19) →
+      (hits fam jets G).card ≤ income G.totalDegree (Raw.index G))
+    (bill : SuppliedBill H.totalDegree (Raw.index H) n floor) :
+    Rich fam jets R H n := by
+  obtain ⟨W,A,U,xs,next,hs,hw,ok⟩ := bill.ready
+  exact advanceCompactFromSeed src fit τ h pick early six xs next
+    ⟨hs.1,hs.2.1,hs.2.2 rfl rfl src fit τ h⟩ hw ok
+
 theorem climbRich (src : Source ρ fam R E) (fit : Fits fam 132078)
     (τ : Swell.Trace ρ fam D S)
     (h : Rich fam jets R H (primary.price (Raw.index H))) (pick : ShortPick fam jets R H)
@@ -308,6 +355,7 @@ theorem climbRich (src : Source ρ fam R E) (fit : Fits fam 132078)
   induction bill with
   | base => exact h
   | step _ ticket ih => exact advanceCompact src fit τ ih pick early six ticket
+  | stepSeed _ ticket ih => exact advanceSupplied src fit τ ih pick early six ticket
 
 end Aster71.Contact
 end

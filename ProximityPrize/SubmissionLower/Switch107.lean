@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.Linear107
+import ProximityPrize.SubmissionLower.Fork107
 import ProximityPrize.SubmissionLower.Quad107
 set_option Elab.async false
 set_option linter.all false
@@ -45,6 +45,8 @@ inductive Ready14 (b u r t g i j : ℕ) : Prop where
   | pair (h₁ : Aster71.Step14.Covered ⟨b,u,r,t,1,0⟩ g i j) (h₂ : Aster71.Step14.Covered ⟨b,u,r,t,2,0⟩ g i j)
   | both (ht : t=1) (hb : b≤13) (h₁ : Aster71.Step14.Covered ⟨b,u,r,t,1,1⟩ g i j) (h₂ : Aster71.Step14.Covered ⟨b,u,r,t,1,2⟩ g i j)
     (h₃ : Aster71.Step14.Covered ⟨b,u,r,t,2,1⟩ g i j) (h₄ : Aster71.Step14.Covered ⟨b,u,r,t,2,2⟩ g i j)
+  | fork (ht : t=1) (hb : b≤13) (h₁ : Aster71.Step14.Covered ⟨b,u,r,t,1,1⟩ g i j) (h₂ : Aster71.Step14.Covered ⟨b,u,r,t,1,2⟩ g i j)
+    (h₃ : Aster71.Step14.Covered ⟨b,u,r,t,2,1⟩ g i j) (h₄ : Forked b r g i j)
 
 theorem Ready14.get (g : Inlet ρ fam R E) (hh : PrimeCase fam jets R H)
     (h : Ready14 H.totalDegree (Raw.index H) r t v i j) :
@@ -52,7 +54,8 @@ theorem Ready14.get (g : Inlet ρ fam R E) (hh : PrimeCase fam jets R H)
       (parity=1 → H.totalDegree≤13 ∧ summit H%2=0) ∧
       (parity=2 → H.totalDegree≤13 ∧ summit H%2=1) ∧
       (t=2 → parity=0) ∧
-      Aster71.Step14.Covered (data14 H r t gap parity) v i j := by
+      (Aster71.Step14.Covered (data14 H r t gap parity) v i j ∨
+        t=1 ∧ gap=2 ∧ parity=2 ∧ Forked H.totalDegree r v i j) := by
   have hsplit : ∃ gap : ℕ, (gap=1 ∨ gap=2) ∧ ∀ p, Means ρ fam E H (data14 H r t gap p) := by
     by_cases hg : ∃ z ∈ fam.labels, eval (jets z) (toE H) ≠ 0
     · exact ⟨1,Or.inl rfl,fun _ => ⟨by simpa [data14,Info.lane,Affine.lane,Affine.budget] using hh.large,fun _ => hg⟩⟩
@@ -65,22 +68,32 @@ theorem Ready14.get (g : Inlet ρ fam R E) (hh : PrimeCase fam jets R H)
     exact ⟨2,Or.inr rfl,fun _ => ⟨by simpa [data14,Info.lane,Affine.lane,Affine.budget] using hv,fun h => by cases h⟩⟩
   obtain ⟨gap,hg,hm⟩ := hsplit
   cases h with
-  | fixed h => exact ⟨0,0,Means.standard hh rfl,by omega,by omega,by omega,h⟩
+  | fixed h => exact ⟨0,0,Means.standard hh rfl,by omega,by omega,by omega,Or.inl h⟩
   | pair h₁ h₂ =>
-    refine ⟨gap,0,hm 0,by omega,by omega,by omega,?_⟩
+    refine ⟨gap,0,hm 0,by omega,by omega,by omega,Or.inl ?_⟩
     rcases hg with rfl|rfl
     · exact h₁
     exact h₂
   | both ht hb h₁ h₂ h₃ h₄ =>
     by_cases he : summit H%2=0
-    · refine ⟨gap,1,hm 1,fun _ => ⟨hb,he⟩,by omega,by omega,?_⟩
+    · refine ⟨gap,1,hm 1,fun _ => ⟨hb,he⟩,by omega,by omega,Or.inl ?_⟩
+      rcases hg with rfl|rfl
+      · exact h₁
+      exact h₃
+    refine ⟨gap,2,hm 2,by omega,fun _ => ⟨hb,by omega⟩,by omega,Or.inl ?_⟩
+    rcases hg with rfl|rfl
+    · exact h₂
+    exact h₄
+  | fork ht hb h₁ h₂ h₃ h₄ =>
+    by_cases he : summit H%2=0
+    · refine ⟨gap,1,hm 1,fun _ => ⟨hb,he⟩,by omega,by omega,Or.inl ?_⟩
       rcases hg with rfl|rfl
       · exact h₁
       exact h₃
     refine ⟨gap,2,hm 2,by omega,fun _ => ⟨hb,by omega⟩,by omega,?_⟩
     rcases hg with rfl|rfl
-    · exact h₂
-    exact h₄
+    · exact Or.inl h₂
+    exact Or.inr ⟨ht,rfl,rfl,h₄⟩
 
 theorem pairDegree14 (H : Form k) : Bevel.topPair H≤H.totalDegree := by
   refine Finset.sup_le fun x hx => ?_

@@ -123,7 +123,7 @@ theorem mono_four (x : Shape) (P : Polynomial k) (v : Coord → Form k) (Q : For
   rw [mono_eq]
   exact top_four (bottom_der x P) v Q (bottom_fix x P v Q) hi
 
-theorem quartic (hh : Raw.index H ≤ 12) (v : Coord → Form k) (Q : Form k) :
+theorem quartic (hh : Raw.index H ≤ 14) (v : Coord → Form k) (Q : Form k) :
     24*aeval (raise v Q) H=24*aeval v H+
       (24*aeval v (pderiv 3 H))*Q+
       12*aeval v (pderiv 3 (pderiv 3 H))*Q^2+
@@ -132,11 +132,11 @@ theorem quartic (hh : Raw.index H ≤ 12) (v : Coord → Form k) (Q : Form k) :
   rw [H.as_sum]
   simp only [map_sum,mul_sum,sum_mul,←sum_add_distrib]
   refine sum_congr rfl fun x hx => mono_four x _ v Q ?_
-  have h₀ : ord x ≤ 12 := (Finset.le_sup (f:=Finsupp.weight Fin.val) hx).trans hh
+  have h₀ : ord x ≤ 14 := (Finset.le_sup (f:=Finsupp.weight Fin.val) hx).trans hh
   rw [ord_eq] at h₀
   omega
 
-theorem cleared_four (hh : Raw.index H ≤ 12)
+theorem cleared_four (hh : Raw.index H ≤ 14)
     {Z₀ : Polynomial k}
     (hf : cc B*F=2*aeval (perturb P Z₀) H)
     (hg : cc B*G=2*(cc W*aeval (perturb P Z₀) (pderiv 3 H)))
@@ -188,7 +188,7 @@ theorem fourth : ∃ P₄ : Form k,cc (bundle pin J μ)*P₄=
     omega)
   exact ⟨P₄,hw,hW.mono (by push_cast;omega)⟩
 
-theorem lift_four (hh : Raw.index H ≤ 12) (n : ℕ) :
+theorem lift_four (hh : Raw.index H ≤ 14) (n : ℕ) :
     ∃ A Q,Lift P Z₀ (locator pin J) H γ g (2*δ) n A Q := by
   obtain ⟨F,hf,hF,hf₀⟩ := ctx.low
   obtain ⟨G,hg,hG,hg₀⟩ := ctx.middle
@@ -254,7 +254,7 @@ variable [CharP k 2130706433] (ctx : Hit pin msg J μ H P Z₀ d γ δ g)
 include ctx
 
 theorem here_four (hz : Z₀ ≠ 0) (hφ : φ (toE H)=0)
-    (hh : Raw.index H ≤ 12)
+    (hh : Raw.index H ≤ 14)
     (hd : D≠0) (hz' : D∣Z₀) (hs : ∀ i∈J,IsCoprime D (localX (pin i)))
     (hc : IsCoprime D S.determinant) (hr : S.residue D z P)
     (hp : T ∈ layer (archive pin msg (fun i=>m-e*μ i) H D (S.swap l) l a w d b) H l a w d b r)
@@ -269,7 +269,7 @@ theorem here_four (hz : Z₀ ≠ 0) (hφ : φ (toE H)=0)
     ((Nat.mul_le_mul_left 2 hu).trans h₂)
 
 theorem triangle_four (hz : Z₀ ≠ 0) (hφ : φ (toE H)=0)
-    (hh : Raw.index H ≤ 12)
+    (hh : Raw.index H ≤ 14)
     (hd : D≠0) (hz' : D∣Z₀) (hs : ∀ i∈J,IsCoprime D (localX (pin i)))
     (hc : IsCoprime D S.determinant) (hr : S.residue D z P)
     (hb : b+e*(altitude d H+γ)=m*J.card+D.natDegree*a)
@@ -329,7 +329,7 @@ theorem Trace.further (τ : Trace ρ fam D S)
       (S.swap l) l a w (131071+D.natDegree)
       (limitAt (131071+D.natDegree) (altitude (131071+D.natDegree) H) m e+D.natDegree*a) r)
     (hz : z ∈ clearSet (toE H) jets (hits fam jets H))
-    (h₁ : 47263*j+D.natDegree*i≤r) (h₂ : hazard (Raw.index H)*j≤e) :
+    (h₁ : 47253*j+D.natDegree*i≤r) (h₂ : hazard (Raw.index H)*j≤e) :
     y ∈ Sprig.touch φ (jets z) (algebraMap E Φ (lifted E (ρ z))) i (j+1) := by
   obtain ⟨hz',hr⟩ := mem_filter.mp hz
   obtain ⟨hl,hv⟩ := mem_filter.mp hz'
@@ -345,7 +345,7 @@ theorem Trace.further (τ : Trace ρ fam D S)
       (dvd_mul_left ..) (fun i _ => τ.sites i) τ.clean (τ.residue z hl)
       (τ.cost_eq ha hc a) h₁ h₂ hy
   rw [hazard,if_neg (by omega : Raw.index H ≠ 5)] at h₂
-  exact ctx.triangle_four hne hzero hu τ.nonzero
+  exact ctx.triangle_four hne hzero (hu.trans (by decide)) τ.nonzero
     (dvd_mul_left ..) (fun i _ => τ.sites i) τ.clean (τ.residue z hl)
     (τ.cost_eq ha hc a) h₁ h₂ hy
 

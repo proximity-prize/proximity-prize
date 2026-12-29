@@ -111,14 +111,14 @@ theorem linearSevenSurface (hm : Model B₁ H b 7)
     (hx : Tile B₁ s 5) (hb : b-1≤s)
     (ht : I₀⊆family.labels) (hh : ∀ z∈I₀,eval (J z) H=0)
     (he : ∀ z∈I₀,eval (J z) (pderiv 3 H)≠0) :
-    RateCap (B₁.chart E) (Ideal.span {H}) I₀ J (fun _ => 1) 1 (117485/(6:ℚ)) ∧
-    RateCap (B₁.chart E) (Ideal.span {H}) I₀ J (fun _ => 1) 2 (117485^2/(6:ℚ)^2) := by
+    RateCap (B₁.chart E) (Ideal.span {H}) I₀ J (fun _ => 1) 1 (117540/(6:ℚ)) ∧
+    RateCap (B₁.chart E) (Ideal.span {H}) I₀ J (fun _ => 1) 2 (117540^2/(6:ℚ)^2) := by
   have h₁ := g.rates.bounds.2.2.2.1
   have h₂ := g.rates.bounds.2.2.2.2.2.2.2.2.2.1
   have hc := Coast.linearSevenCurve (g.jets.sub ht (le_refl 3)) hm.law htop hx.speed hb hh he g.rates
     (by omega) (by omega)
-  have hy : (g.rate.c:ℚ)+1≤117485 := by exact_mod_cast g.rates.bounds.2.2.2.2.1
-  have hy' : (g.rate.c:ℚ)≤117485 := by linarith
+  have hy : (g.rate.c:ℚ)+1≤117540 := by exact_mod_cast g.rates.bounds.2.2.2.2.1
+  have hy' : (g.rate.c:ℚ)≤117540 := by linarith
   constructor
   · exact hc.mono (div_le_div_of_nonneg_right hy' (by positivity))
   refine (hc.surface (by omega) hx.speed.pos).mono ?_
@@ -179,6 +179,7 @@ theorem JetData.steadySeven [CharP E 2130706433]
     (hdeg : Law R 3 b₀ 7) (htop : Clipped.endWeight R ≤ 1) (hmax : b₀ ≤ 28)
     (hb₀ : b₀-1 ≤ s) (hs' : 5 ≤ s) (hmax' : s ≤ 54) :
     RateCap (B₀.chart E) (Ideal.span {R}) T j₀ (fun _ => 1) 2 ((freshRate b₀ s:ℚ)^2/(6:ℚ)^2) := by
+  obtain ⟨r,hr,env⟩ := Rate.valid_fresh b.range
   obtain ⟨κ₀,hι⟩ := hb.inclusion
   have hW : (scalarMotion d R).Small Fin.val 9 := hdeg.second (by decide)
   have hf := h.ambientFresh hb hr ⟨by omega,Or.inr ht⟩ hq (hdeg.ordinary.trans hmax)
@@ -195,7 +196,7 @@ theorem JetData.steadySeven [CharP E 2130706433]
   have hx := hr.bounds.2.2.1
   have ht' := hr.bounds.2.2.2.2.2.2.2.2.2.1
   have hcurve := linearSevenCurve h hdeg htop hs hb₀ hv ha hr (by omega) (by omega)
-  obtain ⟨extra,steps,spec,hcost⟩ := reserveSimple hr hmax hmax'
+  obtain ⟨extra,steps,spec,hcost⟩ := reserveSimple hr env hmax hmax'
   refine RateCap.mono ?_ (spec.money (l:=6))
   intro D hD hp hd
   rw [←load_incident]

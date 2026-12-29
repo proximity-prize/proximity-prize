@@ -165,7 +165,7 @@ theorem rejectSExtra (hh : Full family J H b u₁ I₀) (g : Concrete k₀ famil
     (page : Affine.Basics (Affine.lane χ) b u₁ a w l e)
     (hs : Affine.SimpleOffer χ b u₁ z₀ l e (Banner.width H) n r)
     (hd : d≤1007) (he : e≤m)
-    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47263*j+d*i≤r → hazard u₁*j≤m →
+    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47253*j+d*i≤r → hazard u₁*j≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
     False := by
   obtain ⟨k,y,hu,hy,ho|ho⟩ := hs
@@ -178,7 +178,7 @@ theorem rejectSExtra (hh : Full family J H b u₁ I₀) (g : Concrete k₀ famil
     have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
     have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
     have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47263:ℕ)≤κ)
+    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47253:ℕ)≤κ)
       h₂ hμ.le h₃ h₄ hij
     exact ht z hz i j h₅ h₆
   · obtain ⟨κ,μ,τ,hκ,hμ,hk,hτ,ha,hb,hc,hcost⟩ := ho.slope page.positive
@@ -191,7 +191,7 @@ theorem rejectSExtra (hh : Full family J H b u₁ I₀) (g : Concrete k₀ famil
     have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
     have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
     have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47263:ℕ)≤κ)
+    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47253:ℕ)≤κ)
       h₂ hμ.le h₃ h₄ hij
     exact ht z hz i j h₅ h₆
 

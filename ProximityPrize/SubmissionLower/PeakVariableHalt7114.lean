@@ -33,18 +33,13 @@ local notation "jets" => fieldJet E ρ fam
 
 open Clipped Bevel
 
-theorem Trace.haltAtHeight (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
+theorem Trace.haltAtPoint (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 12)
-    (hp : AtHeight H.totalDegree (Raw.index H) D.natDegree) : False := by
-  let d := 131071+D.natDegree
-  have hd : d≤132078 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178334 := by
-    by_contra! he
-    exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
-  have ⟨hlo,hhi⟩ := slope_range H
-  obtain ⟨a,w,l,d₀,c,p,L₀,L₁,m,e,δ,hS,hS',he,hallow,hF⟩ :=
-    hp (altitude d H) (topSlope H-H.totalDegree)
-      (altitude_degree d hh.prime.ne_zero) hL (by omega)
+    (hp : ∃ a w l d c, Card H.totalDegree (Raw.index H) a w l d c ∧
+      FundsB H.totalDegree (Raw.index H) a w w w (Raw.index H) (Raw.index H) l d c
+        (topSlope H-H.totalDegree) (altitude (131071+D.natDegree) H) D.natDegree) : False := by
+  have ⟨hlo,_⟩ := slope_range H
+  obtain ⟨a,w,l,d₀,c,p,L₀,L₁,m,e,δ,hS,hS',he,hallow,hF⟩ := hp
   rw [Nat.add_sub_of_le hlo] at hS hS'
   have hq := (Banner.width_bound (toE H)).trans hh.full.index.le
   obtain ⟨r,hr,hs⟩ := p.supply _ (full_width hh hu) hq
@@ -57,6 +52,23 @@ theorem Trace.haltAtHeight (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
   exact rejectB hh.full table hh.large hh.band (hh.toAtom.short g.seed) hh.mixed hφ hf
     ρ h₀ hroof p.toBasics (hs n hn) τ.short he
     (fun z hz i j h₁ h₂ => τ.further hh hu hμ hφ hallow hy hz h₁ h₂)
+
+theorem Trace.haltAtHeight (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
+    (hh : PrimeCase fam jets R H) (hu : Raw.index H ≤ 12)
+    (hp : AtHeight H.totalDegree (Raw.index H) D.natDegree) : False := by
+  let d := 131071+D.natDegree
+  have hd : d≤132078 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178334 := by
+    by_contra! he
+    exact hh.high.not_ge (Inlet.tall_cost hh.toRich g
+      (by
+        exact (Nat.mul_le_mul_left _ (by decide : 178324 ≤ 178334)).trans he.le)
+      hd τ.fits).le
+  have ⟨hlo,hhi⟩ := slope_range H
+  exact τ.haltAtPoint g hh hu
+    (hp (altitude d H) (topSlope H-H.totalDegree)
+      (altitude_degree d hh.prime.ne_zero) hL (by omega))
+
 
 end Aster71.Swell
 end

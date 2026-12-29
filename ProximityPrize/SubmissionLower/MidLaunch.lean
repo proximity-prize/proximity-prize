@@ -33,9 +33,9 @@ include h
 theorem price_mid (mini : Supply f.labels y 7619 3284 7619 (brief k f.labels y 7619) tinySum) (new : Supply f.labels y 144500 63000 144500 (fun _ _ => True) freshSum) (g : Concrete k f y) (hp : Prior D f.labels y 144500 63000 0 0 0)
     (hd : ∀ x ∈ T,eval (y x) D ≠ 0)
     (ha : Accessible (Ideal.span {H})) (hR : PolyBox k m H)
-    (hm : m ≤ 1100000000) (hu : 42 ≤ u) (hu' : u ≤ 64) (hb' : 198 ≤ b) (hb'' : b ≤ 251) :
+    (hm : m ≤ 1100000000) (he : midFee b u) (hu' : u ≤ 111) (hb'' : b ≤ 251) :
     T.card ≤ price7110 b u := by
-  obtain ⟨n,h₀,hnn,hs₀,he⟩ := midScan.sound midReady hu hu hu' hb' hb''
+  obtain ⟨n,h₀,hnn,hs₀,he⟩ := he
   refine le_trans (le_of_lt ?_) hnn
   have hx := mini.auxiliary (hp.narrow (by decide) (by decide) le_rfl le_rfl le_rfl)
     h.toTypeCap h.derivative (h.coprime hd) (by decide) hs₀
@@ -49,7 +49,7 @@ theorem price_mid (mini : Supply f.labels y 7619 3284 7619 (brief k f.labels y 7
   obtain ⟨F,hF,hdeg,hfw,hsf,hv⟩ := hx.subset (hS.trans h.inside)
 
   have hm₀ : Band B H b u (MidsRate b u) (MidvRate u) l :=
-    ⟨h.toTypeCap.model hb.toRoom,h.active,hb'',hb.speed,hb.scale.trans (by decide),hb.multiple,
+    ⟨h.toTypeCap.model hb.toRoom,h.active,hb''.trans (by decide),hb.speed,hb.scale.trans (by decide),hb.multiple,
       by unfold MidsRate;omega,by unfold MidvRate;omega⟩
   refine hm₀.scene g.rates (by decide) hj ho hw (by positivity) ?_
   obtain ⟨κ₀,hι⟩ := g.properties.inclusion

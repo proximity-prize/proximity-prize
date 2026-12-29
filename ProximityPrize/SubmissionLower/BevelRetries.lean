@@ -1,7 +1,9 @@
 -- EarlyRoute
 import ProximityPrize.SubmissionLower.Arc119
 import ProximityPrize.SubmissionLower.TrialChoice
-import ProximityPrize.SubmissionLower.Arc053
+import ProximityPrize.SubmissionLower.Dues
+import ProximityPrize.SubmissionLower.Debit
+import ProximityPrize.SubmissionLower.Grid00
 set_option linter.all false
 set_option Elab.async false
 set_option autoImplicit false
@@ -46,10 +48,10 @@ variable {δ : ℕ}
 local notation "jets" => fieldJet E ρ fam
 open Tests
 theorem tall_cost (h : Rich fam jets R H n) (g : Inlet ρ fam R E)
-    (hh : (H.totalDegree+Raw.index H)*178334 ≤ altitude d H)
+    (hh : (H.totalDegree+Raw.index H)*178324 ≤ altitude d H)
     (hd : d ≤ 132078) (ht : Fits fam d) :
     (n:ℚ) < Layers.slice H.totalDegree (Raw.index H)
-      (251+H.totalDegree) (109+Raw.index H) := by
+      (256+H.totalDegree) (111+Raw.index H) := by
   obtain ⟨P₀,hs,h₀⟩ := new_seed (E:=E) ρ fam (fun {_} hz => g.small _ hz) g.seed.count
   obtain ⟨G,hb,hn,t,hg,ha⟩ := remove_tall h.toAtom hh hs.ne
     ((altitude_mono hd P₀).trans_lt hs.height) h₀
@@ -85,7 +87,7 @@ theorem grid_cost (h : Rich fam jets R H n) (g : Inlet ρ fam R E)
 theorem grid_reject (g : Inlet ρ fam R E) (h : Rich fam jets R H n)
     (hh : GridCertificate d H.totalDegree (Raw.index H) n)
     (hd : d ≤ 132078) (hf : Fits fam d) : False := by
-  by_cases he : (H.totalDegree+Raw.index H)*178334 ≤ altitude d H
+  by_cases he : (H.totalDegree+Raw.index H)*178324 ≤ altitude d H
   · exact hh.tall.sound.not_ge (tall_cost h g he hd hf).le
   have hs := Aster71.Bevel.slope_range H
   rcases hh.supply (altitude d H) (altitude_degree d h.prime.ne_zero) (le_of_not_ge he)
@@ -93,60 +95,6 @@ theorem grid_reject (g : Inlet ρ fam R E) (h : Rich fam jets R H n)
   · exact hc.sound.not_ge (grid_cost h g hf hm hg).le
   · exact hc.sound.not_ge (Aster71.Contact.slope_cost h g.table hf hm hg).le
   exact tight_cost h g.seed g.table hf hm hg hc
-
-theorem early_bound_wide (src : Inlet ρ fam R E)
-    (h : Rich fam jets R H n)
-    (hu : Raw.index H ≤ 4) (hb : H.totalDegree ≤ 40) :
-    (hits fam jets H).card ≤ due (Raw.index H) := by
-  obtain ⟨q⟩ := src.table
-  rcases early h.full.low hu hb with he|hc
-  · exact h.graph q src.seed (graph_sound he) (fun _ => rfl)
-  have he : (hits fam jets H).card ≤ primary.price (Raw.index H) :=
-    le_of_not_gt (fun hm => grid_reject src ⟨h.toAtom,h.full,hm⟩ hc le_rfl src.small)
-  exact he.trans (by
-    have hh := h.full.low
-    generalize Raw.index H = i at hu hh ⊢
-    interval_cases i <;> decide +kernel)
-
-
-theorem early_bound (src : Inlet ρ fam R E)
-    (h : Rich fam jets R H n)
-    (hu : Raw.index H ≤ 4) (hb : H.totalDegree ≤ 30) :
-    (hits fam jets H).card ≤ due (Raw.index H) := by
-  exact early_bound_wide src h hu (hb.trans (by decide))
-
-
-theorem early_bound40 (src : Inlet ρ fam R E) (h : Rich fam jets R H n)
-    (hu : Raw.index H ≤ 4) (hb : H.totalDegree ≤ 40) :
-    (hits fam jets H).card ≤ due (Raw.index H) :=
-  src.early_bound_wide h hu hb
-
-theorem lowGrid_bound (src : Inlet ρ fam R E) (h : Rich fam jets R H n)
-    (hg : LowGrid H.totalDegree (Raw.index H)) :
-    (hits fam jets H).card ≤ primary.price (Raw.index H) := by
-  apply le_of_not_gt
-  intro hb
-  exact grid_reject src ⟨h.toAtom,h.full,hb⟩ (lowGrid_certificate hg) le_rfl src.small
-
-theorem beyond_four (src : Source ρ fam R E) (fit : Fits fam 132078)
-    (h : Rich fam jets R H (primary.price (Raw.index H)))
-    (pick : ShortPick fam jets R H)
-    (noHigh : ∀ {S₀ Q : Form k}, Seed fam jets S₀ → Rich fam jets S₀ Q (primary.price (Raw.index Q)) →
-      5 ≤ Raw.index Q → Raw.index Q ≤ 12 → Q.totalDegree ≤ broad.limit (Raw.index Q) → False)
-    (hg : garden H.totalDegree (Raw.index H)) :
-    5 ≤ Raw.index H := by
-  by_contra! hs
-  have hb := hg
-  unfold garden at hb
-  have hu : Raw.index H = 3 ∨ Raw.index H = 4 := by omega
-  rcases hu with hu|hu
-  · apply reject_gardenDirect src fit h pick
-    rw [hu]
-    exact garden_three (by omega) (by omega)
-  · refine reject_gardenFour src fit h pick (fun hr0 hG hg' =>
-      lowGrid_bound ⟨hr0,fit,src.table⟩ hG hg') noHigh ?_
-    rw [hu]
-    exact garden_four (by omega) (by omega)
 
 end Inlet
 end Aster71.Contact

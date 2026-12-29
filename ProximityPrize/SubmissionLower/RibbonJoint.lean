@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionLower.RevisedGates
-import ProximityPrize.SubmissionLower.RevisedCatalog
 import ProximityPrize.SubmissionLower.RibbonAxis
 import ProximityPrize.SubmissionLower.RibbonParents
 import ProximityPrize.SubmissionLower.RibbonPort
@@ -26,7 +25,7 @@ variable {P : Ideal R} {F : R} {d : ℕ} {E : ℚ} {g : Decoders} {w : K} {t : F
 variable {e : Entry} {c : Children N C i j} {a : Bounds}
 
 theorem Batch.payPlane (u : Batch c g w t E e) (s : Selection N G C E L f (Settlement.lane laneNo) i j)
-    (ok : Qualified p E height) (hh : h ≤ height) (lo : 1008 ≤ h) (hi : h ≤ 5464)
+    (ok : Qualified p E height) (hh : h ≤ height) (lo : 1004 ≤ h) (hi : h ≤ 5485)
     (pk : Packet72 g w t h) (fit : Fitted p i base E) (hM : 5411000 ≤ M)
     (hc : Edge72.Checks p.sheet.law.tax) (he : 0 ≤ e.N)
     (through : ∀ J ∈ u.nodes, P ≤ J) (pl : PlaneLaw P F d) (hy : 1 ≤ planeY F)
@@ -41,6 +40,7 @@ theorem Batch.payPlane (u : Batch c g w t E e) (s : Selection N G C E L f (Settl
   have hp : Surface J := (hvalid.resolve_left (by simp)).2
   obtain ⟨hf,hm₀,h₁,h₂,h₃⟩ := ok
   have hjc := jetCeiling71_mono hh
+  have hjFrame := jetFrame72_mono hh
   have tune : Tuning72 p.sheet.law.phase h := ⟨lo,hi,by omega,by omega,by omega⟩
   have frame := Sheets.frame hf
   have ht : i.hi ≤ 8420 := fit.1.symm.trans_le (hm₀.trans (by decide))
@@ -60,204 +60,6 @@ theorem Batch.payPlane (u : Batch c g w t E e) (s : Selection N G C E L f (Settl
   exact hq'
 end Iris71.Certificate.Corridor.Auction
 end
-/- AtlasPowerGrowth71 -/
-section
-set_option maxHeartbeats 1250000
-set_option maxRecDepth 12000
-noncomputable section
-namespace Atlas71.Multi
-open Module MvPolynomial Koala73.Geometry
-open scoped Classical
-variable {σ K L : Type} [Field K] [Field L] [Algebra K L]
-local notation "R" => MvPolynomial σ K
-variable {A B : Submodule K (MvPolynomial σ K)} {φ : MvPolynomial σ K →ₐ[K] L}
-variable {P : Ideal (MvPolynomial σ K)} {n : ℕ}
-theorem lead_monomial (n a : ℕ) :
-    Coeff (fun i : ℕ => (↑(a*i^n) : ℤ)) n ((n.factorial:ℤ)*a) := by
-  induction n with
-  | zero => exact ⟨0,by simp⟩
-  | succ n ih =>
-    have h := coeff_affine ih 1 0
-    convert h using 1
-    · ext m; simp [pow_succ]; ring
-    · simp [Nat.factorial_succ];ring
-theorem growth_from_coeff {f : ℕ → ℕ} {r : ℤ}
-    (hc : Coeff (fun i => ↑(f i)) n r) (hr : 0 < r) : Growth f n := by
-  constructor
-  · let a := r.toNat+1
-    have ha : r < (n.factorial:ℤ)*a := by
-      have hp : (1:ℤ) ≤ n.factorial := by exact_mod_cast Nat.factorial_pos n
-      have hl : r < (a:ℤ) := by unfold a;omega
-      exact hl.trans_le (le_mul_of_one_le_left (by positivity) hp)
-    obtain ⟨k,hk⟩ := coeff_plus (lead_monomial n a) (scale_coeff hc (-1))
-    obtain ⟨p,hp⟩ := eventually_positive (d:=n)
-      (f:=fun i => (↑(a*i^n):ℤ)+(-1)*(f i:ℤ))
-      (show ∃ k, ∀ i ≥ k, _ from ⟨k,fun i hi => by rw [hk i hi];omega⟩)
-    exact ⟨p,a,fun i hi => by have := hp i hi;omega⟩
-  · rintro j rfl ⟨m,b,hb⟩
-    have hl := hc.compare (coeff_up (lead_monomial j b) (Nat.lt_succ_self j))
-      ⟨m,fun i hi => by exact_mod_cast hb i hi⟩
-    omega
-end Atlas71.Multi
-end
-end
-
-/- AtlasPrimeGrowth71 -/
-section
-set_option maxHeartbeats 1250000
-set_option maxRecDepth 12000
-noncomputable section
-namespace Atlas71.Multi
-open Module MvPolynomial Koala73.Geometry
-open scoped Classical
-variable {σ K L : Type} [Field K] [Field L] [Algebra K L]
-local notation "R" => MvPolynomial σ K
-variable {A B : Submodule K (MvPolynomial σ K)} {φ : MvPolynomial σ K →ₐ[K] L}
-variable {P : Ideal (MvPolynomial σ K)} {n : ℕ}
-theorem Ratios.cover (h : Ratios φ)
-    {A : Submodule K L}
-    (hA : (1:L) ∈ A) (vars : ∀ i, φ («X» i) ∈ A) : Cover A := by
-  have hp (f : MvPolynomial σ K) : ∃ m : ℕ, φ f ∈ A^m := by
-    induction f using MvPolynomial.induction_on with
-    | C a =>
-      refine ⟨0,?_⟩
-      rw [show C a = algebraMap K (MvPolynomial σ K) a from rfl, φ.commutes]
-      simp
-    | add p q h1 h2 =>
-      obtain ⟨m,hm⟩ := h1
-      obtain ⟨n,hn⟩ := h2
-      refine ⟨max m n,?_⟩
-      rw [map_add]
-      exact Submodule.add_mem _ (pow_inc hA (le_max_left _ _) hm) (pow_inc hA (le_max_right _ _) hn)
-    | mul_X p i h1 =>
-      obtain ⟨m,hm⟩ := h1
-      refine ⟨m+1,?_⟩
-      rw [map_mul,pow_succ]
-      exact Submodule.mul_mem_mul hm (vars i)
-  apply cover_from_ratios
-  intro x
-  obtain ⟨p,q,hq,rfl⟩ := h x
-  obtain ⟨m,hm⟩ := hp p
-  obtain ⟨n,hn⟩ := hp q
-  refine ⟨max m n,φ q,hq,pow_inc hA (le_max_right _ _) hn,?_⟩
-  rw [mul_div_cancel₀ _ hq]
-  exact pow_inc hA (le_max_left _ _) hm
-theorem rank_table (φ : R →ₐ[K] L) (A B : Submodule K R)
-    [Module.Finite K A] [Module.Finite K B] :
-    H (A.map φ.toLinearMap) (B.map φ.toLinearMap) = ranks A B (RingHom.ker φ) := by
-  funext i j
-  have he : Atlas71.cell (A.map φ.toLinearMap) (B.map φ.toLinearMap) (i,j) =
-      (cell A B i j).map φ.toLinearMap := by
-    change (A.map φ.toLinearMap)^i * (B.map φ.toLinearMap)^j = _
-    rw [← scaled_plain,← scaled_plain φ B,scaled_pow,scaled_pow,scaled_prod,
-        one_pow,one_pow,one_mul,scaled_plain,cell]
-  rw [H,Hilb,he,ranks,col_ker]
-theorem rank_col (φ : R →ₐ[K] L) (A : Submodule K R)
-    (h : Good A) (i : ℕ) :
-    col (RingHom.ker φ) (A^i) = term (A.map φ.toLinearMap) i := by
-  have := (h.pow i).2
-  rw [col_ker,term,Rk,← scaled_plain φ A,scaled_pow,one_pow,scaled_plain]
-theorem prime_growth [Finite σ] [Infinite K] (φ : R →ₐ[K] L) (h : Good A) (ha : Ample A) :
-    Growth (Rk (A.map φ.toLinearMap)) (dim (RingHom.ker φ)) := by
-  have := h.2
-  have h' := pure_symbol (RingHom.ker φ) h ha le_rfl
-  simp_rw [rank_col φ A h] at h'
-  apply growth_from_coeff h'
-  have hp := deg_positive (RingHom.ker_isPrime φ).ne_top h ha
-  rw [deg,mixed] at hp
-  exact_mod_cast hp
-end Atlas71.Multi
-end
-end
-
-/- AtlasPrimeIndex71 -/
-section
-set_option maxHeartbeats 1250000
-set_option maxRecDepth 12000
-noncomputable section
-namespace Atlas71.Multi
-open Module MvPolynomial Koala73.Geometry
-open scoped Classical
-variable {σ K L : Type} [Field K] [Field L] [Algebra K L]
-local notation "R" => MvPolynomial σ K
-variable {A B : Submodule K (MvPolynomial σ K)} {φ : MvPolynomial σ K →ₐ[K] L}
-variable {P : Ideal (MvPolynomial σ K)} {n : ℕ}
-variable [Fintype σ] [Infinite K]
-theorem geom_pair_degree (hm : Ratios φ) (ha : Ample A) (hA : Good A)
-    (hB : Good B) (hx : ∀ i, MvPolynomial.X i ∈ A) (hy : ∀ i, MvPolynomial.X i ∈ B)
-    {u v : ℕ} (hg : Growth (Rk (A.map φ.toLinearMap)) (u+v))
-    (hd : dim (RingHom.ker φ) ≤ u+v) :
-    ∃ r : ℕ, Degree (H (A.map φ.toLinearMap) (B.map φ.toLinearMap)) u v r ∧
-      mixed (RingHom.ker φ) (List.replicate v B ++ List.replicate u A) = r := by
-  have h₁ : (1:L) ∈ A.map φ.toLinearMap := ⟨1,hA.1,map_one φ⟩
-  have h₂ : (1:L) ∈ B.map φ.toLinearMap := ⟨1,hB.1,map_one φ⟩
-  have := hA.2
-  have := hB.2
-  obtain ⟨r,_,hr⟩ := degree_exists h₁ h₂
-    (hm.cover h₁ (fun i => Submodule.mem_map_of_mem (hx i)))
-    (hm.cover h₂ (fun i => Submodule.mem_map_of_mem (hy i))) u v hg
-  refine ⟨r,hr,?_⟩
-  obtain ⟨k,hk⟩ := symbol_pair ha hA hB hd
-  obtain ⟨t,ht⟩ := hr
-  have he := rank_table φ A B
-  rw [he] at ht
-  have h := (hk (t+k) (t+k) (by omega) (by omega)).symm.trans
-    (ht _ _ (by omega) (fun _ => by omega) (fun _ => by omega))
-  rw [mixed,h,Int.cast_natCast]
-theorem geom_index_gen (hm : Ratios φ) (hA : Good A) (hB : Good B)
-    (hx : ∀ i, MvPolynomial.X i ∈ A) (hy : ∀ i, MvPolynomial.X i ∈ B)
-    (hg : Growth (Rk (A.map φ.toLinearMap)) (n+2))
-    (hd : dim (RingHom.ker φ) ≤ n+2) :
-    mixed (RingHom.ker φ) (List.replicate (n+2) A) *
-      mixed (RingHom.ker φ) (B::B::List.replicate n A) ≤
-      mixed (RingHom.ker φ) (B::List.replicate (n+1) A) ^ 2 := by
-  have h₁ : (1:L) ∈ A.map φ.toLinearMap := ⟨1,hA.1,map_one φ⟩
-  have h₂ : (1:L) ∈ B.map φ.toLinearMap := ⟨1,hB.1,map_one φ⟩
-  have := hA.2
-  have := hB.2
-  have hf (u v : ℕ) := geom_pair_degree hm (ample_coords hA.1 hx) hA hB hx hy (u:=u) (v:=v)
-  obtain ⟨r,hr,pr⟩ := hf (u:=n+2) (v:=0) hg hd
-  obtain ⟨s,hs,ps⟩ := hf (u:=n+1) (v:=1) hg hd
-  obtain ⟨t,ht,pt⟩ := hf (u:=n) (v:=2) hg hd
-  have he := mixed_index h₁ h₂
-    (hm.cover h₁ (fun i => Submodule.mem_map_of_mem (hx i)))
-    (hm.cover h₂ (fun i => Submodule.mem_map_of_mem (hy i))) n 0 hg hr hs ht
-  simp only [List.replicate_succ,List.replicate_zero,List.nil_append,List.cons_append] at pr ps pt ⊢
-  rw [pr,pt,ps]
-  exact_mod_cast he
-theorem geom_index_any (hm : Ratios φ) (hA : Good A) (hB : Good B)
-    (hx : ∀ i, MvPolynomial.X i ∈ A) (hg : Growth (Rk (A.map φ.toLinearMap)) (n+2))
-    (hd : dim (RingHom.ker φ) ≤ n+2) :
-    mixed (RingHom.ker φ) (List.replicate (n+2) A) *
-      mixed (RingHom.ker φ) (B::B::List.replicate n A) ≤
-      mixed (RingHom.ker φ) (B::List.replicate (n+1) A) ^ 2 := by
-  have hy : ∀ i, MvPolynomial.X i ∈ A*B := fun i => le_prod hB.1 (hx i)
-  have h := geom_index_gen hm hA (hA.mul hB) hx hy hg hd
-  have hl := ProperList.replicate hA n
-  have hs : dim (RingHom.ker φ) ≤ (A::List.replicate n A).length+1 := by simpa using hd
-  have hb : dim (RingHom.ker φ) ≤ (B::List.replicate n A).length+1 := by simpa using hd
-  have ht : dim (RingHom.ker φ) ≤ (A*B::List.replicate n A).length+1 := by simpa using hd
-  simp only [List.replicate_succ] at h ⊢
-  rw [mixed_mul (hl.cons (hA.mul hB)) ht hA hB,
-    mixed_perm ((hl.cons (hA.mul hB)).cons hA) (by simpa using hd) (List.Perm.swap _ _ _),
-    mixed_perm ((hl.cons (hA.mul hB)).cons hB) (by simpa using hd) (List.Perm.swap _ _ _),
-    mixed_mul (hl.cons hA) hs hA hB,mixed_mul (hl.cons hB) hb hA hB,
-    mixed_perm ((hl.cons hB).cons hA) (by simpa using hd) (List.Perm.swap _ _ _)] at h
-  linarith only [h]
-theorem prime_index (hp : P.IsPrime) (hA : Good A) (hB : Good B)
-    (hx : ∀ i, MvPolynomial.X i ∈ A) (hd : dim P = n+2) :
-    mixed P (List.replicate (n+2) A) *
-      mixed P (B::B::List.replicate n A) ≤
-      mixed P (B::List.replicate (n+1) A) ^ 2 := by
-  have hu := prime_growth (geomPoint P) hA (ample_coords hA.1 hx)
-  have h := geom_index_any (geom_ratios P) hA hB hx (n:=n)
-  rw [ker_geomPoint,hd] at hu
-  rw [ker_geomPoint] at h
-  exact h hu hd.le
-end Atlas71.Multi
-end
-end
-
 /- AtlasAxisMix71 -/
 section
 set_option maxHeartbeats 3000000
@@ -787,21 +589,41 @@ theorem AxisBounds.jets (b : AxisBounds P F) (hp : Parent P true) :
   have hh := (axis_index hp h₀).trans (sq_le_sq' (by linarith only [hl,hu]) hu)
   apply le_of_mul_le_mul_right _ (show 0 < 2*degreeG P by linarith only [b.one])
   linarith only [hh,mul_le_mul_of_nonneg_right b.width h₀,b.one]
+theorem AxisBounds.jets_high (b : AxisBounds P F) (hp : Parent P true) (ht : 20 ≤ degreeG P) :
+    thirdJet P ≤ 100000000 := by
+  have h₀ := degreeG_nn hp
+  have hl : 0 ≤ degreeI P+degreeJ P+2*(Lines.A+Lines.B)*degreeG P :=
+    add_nonneg (add_nonneg b.front b.reverse) (mul_nonneg
+      (by norm_num [Lines.A,Lines.B]) h₀)
+  have hu : degreeI P+degreeJ P+2*(Lines.A+Lines.B)*degreeG P ≤ 17750+89*degreeG P := by
+    rw [Lines.A,Lines.B]; linarith only [b.maxI,b.maxJ,h₀,b.width]
+  have hh := (axis_index hp h₀).trans (sq_le_sq' (by linarith only [hl,hu]) hu)
+  apply le_of_mul_le_mul_right _ (show 0 < 2*degreeG P by linarith only [b.one])
+  linarith only [hh,mul_le_mul_of_nonneg_right b.width h₀,b.one,ht]
 structure AxisExtra (L : List (Ideal R)) : Prop where
   count : axisPairSum L S T ≤ 20520
   reverse : axisPairSum L «Y» T/88024 ≤ 3490000
   jets : axisPairSum L «Y» «Y»/88024^2 ≤ 14700000000
 theorem AxisSums.extra (h : AxisSums L P F k) (b : AxisBounds P F)
-    (hp : Parent P true) (hk : 0 ≤ k) (hk' : k ≤ 90) : AxisExtra L := by
+    (hp : Parent P true) (hk : 0 ≤ k) (hr : k ≤ 90 ∨ k ≤ 135 ∧ 20 ≤ degreeG P ∧ degreeG P ≤ 42) : AxisExtra L := by
   have hs : (planeB F:ℚ) ≤ 2330 := by linarith only [b.seedB,b.maxI]
-  constructor
-  · exact h.count.trans ((mul_le_mul hk' b.width (degreeG_nn hp) (by norm_num)).trans (by norm_num))
-  · linarith only [h.reverse,mul_le_mul hk' b.maxJ b.reverse (by norm_num),
-      b.paired]
-  linarith only [h.jets,mul_le_mul hk' (b.jets hp)
-    (show 0 ≤ thirdJet P from div_nonneg
-      (mixed_nonneg ((repeat_pair jet_good jet_good).cons jet_good) hp.size.le) (by norm_num)) (by norm_num),
-    mul_le_mul b.seedA b.maxI b.front (by norm_num),mul_le_mul hs b.maxJ b.reverse (by norm_num)]
+  rcases hr with hk'|⟨hk',ht,hw⟩
+  · constructor
+    · exact h.count.trans ((mul_le_mul hk' b.width (degreeG_nn hp) (by norm_num)).trans (by norm_num))
+    · linarith only [h.reverse,mul_le_mul hk' b.maxJ b.reverse (by norm_num),
+        b.paired]
+    linarith only [h.jets,mul_le_mul hk' (b.jets hp)
+      (show 0 ≤ thirdJet P from div_nonneg
+        (mixed_nonneg ((repeat_pair jet_good jet_good).cons jet_good) hp.size.le) (by norm_num)) (by norm_num),
+      mul_le_mul b.seedA b.maxI b.front (by norm_num),mul_le_mul hs b.maxJ b.reverse (by norm_num)]
+  · constructor
+    · exact h.count.trans ((mul_le_mul hk' hw (degreeG_nn hp) (by norm_num)).trans (by norm_num))
+    · linarith only [h.reverse,mul_le_mul hk' b.maxJ b.reverse (by norm_num),
+        b.paired]
+    linarith only [h.jets,mul_le_mul hk' (b.jets_high hp ht)
+      (show 0 ≤ thirdJet P from div_nonneg
+        (mixed_nonneg ((repeat_pair jet_good jet_good).cons jet_good) hp.size.le) (by norm_num)) (by norm_num),
+      mul_le_mul b.seedA b.maxI b.front (by norm_num),mul_le_mul hs b.maxJ b.reverse (by norm_num)]
 theorem AxisExtra.total (e : AxisExtra L) (h : AxisSums L P F k) (hu : 0 ≤ u) :
     (L.map (axisBill u)).sum ≤
       u*Census.p*(k*degreeI P+planeB F*degreeG P)+3500000000000 := by
@@ -840,7 +662,7 @@ theorem axis_sum (hp : Parent P true) (pk : Packet72 g s t h) (tc : Tuning72 c h
     (pr : c.L ≤ 72936) (sub : Γ ⊆ t) (onP : On g s P Γ)
     (p : PlaneLaw P F d) (hy : 1 ≤ planeY F) (hn : ParentProbe P F)
     (b : AxisBounds P F) (hr : AxisRead P F w) (r : AxisRate w u)
-    (hx : θ*(planeX F:ℚ) ≤ v) (hy' : (planeY F:ℚ)+1 ≤ v) (hv : v/θ ≤ 90) :
+    (hx : θ*(planeX F:ℚ) ≤ v) (hy' : (planeY F:ℚ)+1 ≤ v) (hv : v/θ ≤ 90 ∨ v/θ ≤ 135 ∧ 20 ≤ degreeG P ∧ degreeG P ≤ 42) :
     (Γ.card:ℚ) ≤ u*Census.p*(v/θ*degreeI P+planeB F*degreeG P)+3500000000000 := by
   obtain ⟨Q,N,D₀,a,hn⟩ := hn hy
   obtain ⟨L,hL⟩ := proper_cut hp.prime hn (show dim P = 2+1 from hp.size)
@@ -1097,7 +919,7 @@ theorem proper (a : Fence72 r P E) (hv : dim (planeIdeal P) = 3) (p : PlaneLaw P
       unfold Plane.fee at hfc
       linarith only [hfc,mul_nonneg (sub_nonneg.mpr Dual.slope.lt.le) (Nat.cast_nonneg (α:=ℚ) (planeY F))]
     have hk : (degreeG P+1)/θ ≤ 90 := by rw [θ];linarith only [hv']
-    have hs := cnt.trans (axis_sum a.par pk tc pr sub hon p hy hn b rd (axis_rate_full b.one (hv'.trans (by norm_num))) hx' (add_le_add hy' le_rfl) hk)
+    have hs := cnt.trans (axis_sum a.par pk tc pr sub hon p hy hn b rd (axis_rate_full b.one (hv'.trans (by norm_num))) hx' (add_le_add hy' le_rfl) (Or.inl hk))
     rcases a.wide with h₃|h₃
     · exact .inr ⟨.inl hc,fun _ h => (room' h₃).large b.seedB hs h⟩
     have hu : degreeG P ≤ 7 := by linarith only [h₁,hg,h₃.2.2.1 hc]
@@ -1110,14 +932,14 @@ theorem proper (a : Fence72 r P E) (hv : dim (planeIdeal P) = 3) (p : PlaneLaw P
   have hk : 2/θ ≤ 90 := by norm_num [θ]
   by_cases hb : planeB F ≤ 18
   · exact .inl (axis_base b.one hm he (by exact_mod_cast hb)
-      (cnt.trans (axis_sum a.par pk tc pr sub hon p hy hn b rd (axis_rate_tall b.one ht) hx' hy' hk)))
+      (cnt.trans (axis_sum a.par pk tc pr sub hon p hy hn b rd (axis_rate_tall b.one ht) hx' hy' (Or.inl hk))))
   have hc := p.front hy (.inl ⟨hy.trans p.xy,by omega⟩)
   have hv' : degreeG P ≤ 82 := by
     rcases a.wide with he'|hs
     · linarith only [(room' he').spare,a.first hc,mul_le_mul_of_nonneg_right he' h₀,
         hg,hf,h₂,b.front]
     linarith only [hm,hs.2.2.2 hc]
-  have hs := cnt.trans (axis_sum a.par pk tc pr sub hon p hy hn b rd (axis_rate_full b.one hv') hx' hy' hk)
+  have hs := cnt.trans (axis_sum a.par pk tc pr sub hon p hy hn b rd (axis_rate_full b.one hv') hx' hy' (Or.inl hk))
   rcases a.wide with h₃|h₃
   · exact .inr ⟨.inr hc,fun _ h => (room' h₃).medium b.seedB hs h⟩
   exact (not_le.mpr high (axis_short b.one (by linarith only [hm,h₃.2.2.2 hc]) hm he b.front b.seedB
@@ -1187,7 +1009,8 @@ theorem WindowSurvey.tightRight (ss : WindowSurvey N G C E tab)
     (hp : EitherPane N C tab z s c b Q)
     (h : secondProjection.lens.TightSource N C U tab I w t n) :
     U.Timed (secondProjection.lens.cutoff U) 5 tab I w t n z s c b Q := by
-  refine ⟨h.nonneg,h.time,h.price,?_⟩
+  refine ⟨h.nonneg,h.time,h.price,?_,h.sectioned
+    ⟨orderT,alignT,rfl⟩ ss.box ss.massWitness⟩
   intro J hJ hpos i hi hR
   rcases hp with hp | hp
   · obtain ⟨j,d,f,hj,he,q,u,hc⟩ := ss.reverseSynchronized hi hR
@@ -1221,6 +1044,18 @@ def OuterTick (M : ℕ) (i : Bin) (p : Sheet) (E : ℚ) (xx : ℕ → ℕ) : Pro
     CoarseSource L (value 215000) (value i.gap) (E*Dual.V) I w t →
     ∀ j ≤ p.n, AtMass I w t (value (p.row j).C) (value (p.tick j + 1))
 
+def backMotion (q : Motion) : Motion := {q with gain := 1000/1000}
+
+theorem AtTick.reverse {M : ℕ} {i : Bin} {p : Sheet} {F : Motion} {xx : ℕ → ℕ}
+    (h : AtTick M i p F (firstProjection.lens.cutoff F) 5 Span.H 1 xx)
+    (hone : F.gain = 1000/1000) :
+    AtTick M i p (backMotion F) (secondProjection.lens.cutoff (backMotion F)) 5 Span.J 1 xx := by
+  have eq : backMotion F = F := by unfold backMotion; rw [← hone]
+  rw [eq]
+  intro L I w t n hp ht j hj hh
+  have hj' : (p.row j).H ≤ (p.row j).J := le_max_left _ _
+  exact (h hp ht j hj (lt_of_le_of_lt hj' hh)).mono (val_le.mpr hj') le_rfl
+
 structure TickBook {E : ℚ} (M : ℕ) (i : Bin) (p : Sheet)
     (a b : Iris71.Certificate.Interval.Terms E) (xx : ℕ → ℕ) : Prop where
   highG : b.g.Y = topRate
@@ -1231,6 +1066,8 @@ structure TickBook {E : ℚ} (M : ℕ) (i : Bin) (p : Sheet)
   limit : b.g.L = a.g.L
   full : AtTick M i p b.g (baseProjection.cutoff b.g) 3 Span.G 2 xx
   strong : AtTick M i p b.h (firstProjection.lens.cutoff b.h) 5 Span.H 1 xx
+  reverse : AtTick M i p (backMotion b.h) (secondProjection.lens.cutoff (backMotion b.h))
+    5 Span.J 1 xx
   weak : AtTick M i p a.g (baseProjection.cutoff a.g) 3 Span.g 2 xx
   half : AtTick M i p a.h (firstProjection.lens.cutoff a.h) 5 Span.h 1 xx
   outer : OuterTick M i p E xx
@@ -1268,7 +1105,7 @@ def Correct {E : ℚ} (a b : Interval.Terms E) : Prop :=
 
 theorem Stamped.onSheet {k M : ℕ} {E : ℚ} {a b : Interval.Terms E}
     {i : Bin} {p : Sheet} {d : Docket} (r : Stamped k M i p a b d)
-    (hi : i.check = true) (hc : Correct a b) :
+    (hi : i.check = true) (hc : Correct a b) (hone : b.h.gain = 1000/1000) :
     TickBook M i p a b (d.parcel.cap i) := by
   obtain ⟨u,hu⟩ := r
   simp only [Bundle72.test,Bool.and_eq_true] at hu
@@ -1277,6 +1114,7 @@ theorem Stamped.onSheet {k M : ℕ} {E : ℚ} {a b : Interval.Terms E}
   exact ⟨yg,yh,fg,fh,ha,hl,
     Trail.atTick (mode:=3) (d:=2) hi rfl Ribbon.Store.cubic b.gv hG,
     Trail.atTick (mode:=5) (d:=3) hi rfl Ribbon.Store.quartic b.hv hH,
+    AtTick.reverse (Trail.atTick (mode:=5) (d:=3) hi rfl Ribbon.Store.quartic b.hv hH) hone,
     Trail.atTick (mode:=3) (d:=2) hi rfl Ribbon.Store.cubic a.gv hg,
     Trail.atTick (mode:=5) (d:=3) hi rfl Ribbon.Store.quartic a.hv hh,
     Bundle72.onOuter (a:=a) ho⟩
@@ -1328,7 +1166,12 @@ theorem Register.tick {lanes : List Iris71.Certificate.Corridor.Bin} (reg : Regi
     (inv : Lens.Invoices a.g I id (fun J => (row J).N))
     (hg : Gates72 a) (fg : a.g.f = 3/100) (fh : a.h.f = 303/10000)
     (hv : Eligible72 v P) (o : Section.OpenGroup p (row P))
-    (low : (row P).G/2 ≤ (row P).H) :
+    (low : (row P).G/2 ≤ (row P).H)
+    (sG : v.strongG → baseProjection.Rebates b.g {P} id (fun J => (row J).G))
+    (sH : v = .full → firstProjection.lens.Rebates b.h {P} id (fun J => (row J).H))
+    (wG : v.useG → baseProjection.Rebates a.g {P} id (fun J => (row J).G) ∨
+      ∀ j ≤ p.sheet.n, 2*(p.sheet.row j).C ≤ (p.sheet.row j).g)
+    (wH : v.useH → firstProjection.lens.Rebates a.h {P} id (fun J => (row J).H)) :
     Section.CapsAt p (Section.WithGrade (row P) v) := by
   have nn : 0 ≤ (row P).H := by
     rw [reg.first P hp hn]
@@ -1349,7 +1192,7 @@ theorem Register.tick {lanes : List Iris71.Certificate.Corridor.Bin} (reg : Regi
     exact inv U hu hq hsmall hcost J (hJ.trans sub) hmem
   have mv := hv.1.directions hg
   have sv := hv.screens (D:=b) hc.highG hc.highH
-  have right : secondProjection.lens.Compatible b.h E :=
+  have right : secondProjection.lens.Compatible (backMotion b.h) E :=
     ⟨b.hc.size,b.hc.heavy,b.hc.volume,b.hc.threshold,b.hc.staticCost⟩
   have sho := s.survey
   have outerH := reg.outer sho s.located.valid firstProjection Entry.H sho.left reg.first
@@ -1370,7 +1213,7 @@ theorem Register.tick {lanes : List Iris71.Certificate.Corridor.Bin} (reg : Regi
     split
     · next hu =>
         have src := single.tight sho Lens.flight_thin b.gm b.gc
-          (hz (F:=b.g) hc.limit hc.budget) Entry.G (by
+          (hz (F:=b.g) hc.limit hc.budget) Entry.G (sG hu) (by
             intro J hJ _
             have eJ : J = P := mem_singleton.mp hJ
             subst J
@@ -1378,35 +1221,56 @@ theorem Register.tick {lanes : List Iris71.Certificate.Corridor.Bin} (reg : Regi
             rw [hc.fg];exact cost.1)
         exact AtTick.single (p:=p.sheet) (j:=j) hc.full hx (sho.tightBase s.located.lower src) here hj ht hG
     exact val_nn _
-  · change (if v.strongH then (row P).H else 0) ≤ _
+  · change (if v.strongH then (row P).H else 0) ≤
+      value (if v = .front then (p.sheet.row j).J else (p.sheet.row j).H)
     split
     · next hu =>
-        have src := single.tight sho (Lens.project_thin firstProjection) b.hm b.hc
-          (hz (F:=b.h) (b.limits.trans hc.limit) (b.amount.trans hc.budget)) Entry.H (by
+        by_cases hfull : v = .full
+        · rw [if_neg (show v ≠ .front by simp [hfull])]
+          have src := single.tight sho (Lens.project_thin firstProjection) b.hm b.hc
+            (hz (F:=b.h) (b.limits.trans hc.limit) (b.amount.trans hc.budget)) Entry.H (sH hfull) (by
+              intro J hJ _
+              have eJ : J = P := mem_singleton.mp hJ
+              subst J
+              refine ⟨hn,reg.first _ hp hn,sv.2.1 hu,?_⟩
+              rw [hc.fh];exact cost.2.1)
+          exact AtTick.single (p:=p.sheet) (j:=j) hc.strong hx (sho.tightLeft s.located.lower src) here hj ht hH'
+        have hf : v = .front := by
+          cases v <;> simp [Family.strongH] at hu hfull ⊢
+        rw [if_pos hf]
+        have cp : firstProjection.lens.Compatible (backMotion b.h) E :=
+          ⟨b.hc.size,b.hc.heavy,b.hc.volume,b.hc.threshold,b.hc.staticCost⟩
+        have src := single.tight (F:=backMotion b.h) sho (Lens.project_thin firstProjection) b.hm cp
+          (hz (F:=backMotion b.h) (b.limits.trans hc.limit) (b.amount.trans hc.budget)) Entry.H (firstProjection.lens.rebate_free (by norm_num [backMotion])) (by
             intro J hJ _
             have eJ : J = P := mem_singleton.mp hJ
             subst J
             refine ⟨hn,reg.first _ hp hn,sv.2.1 hu,?_⟩
-            rw [hc.fh];exact cost.2.1)
-        exact AtTick.single (p:=p.sheet) (j:=j) hc.strong hx (sho.tightLeft s.located.lower src) here hj ht hH'
+            simpa only [backMotion,hc.fh] using cost.2.1)
+        exact AtTick.single (p:=p.sheet) (j:=j) hc.reverse hx (sho.tightLeft s.located.lower src) here hj ht hH'
     exact val_nn _
   · change (if v.strongJ then (row P).J else 0) ≤ _
     split
     · next hu =>
-        have src := single.tight sho (Lens.project_thin secondProjection) b.hm right
-          (hz (F:=b.h) (b.limits.trans hc.limit) (b.amount.trans hc.budget)) Entry.J (by
+        have src := single.tight (F:=backMotion b.h) sho (Lens.project_thin secondProjection) b.hm right
+          (hz (F:=backMotion b.h) (b.limits.trans hc.limit) (b.amount.trans hc.budget)) Entry.J (secondProjection.lens.rebate_free (by norm_num [backMotion])) (by
             intro J hJ _
             have eJ : J = P := mem_singleton.mp hJ
             subst J
             refine ⟨hn,reg.second _ hp hn,sv.2.2 hu,?_⟩
-            rw [hc.fh];exact cost.2.2)
-        exact AtTick.single (p:=p.sheet) (j:=j) hc.strong hx (sho.tightRight s.located.lower src) here hj ht hJ'
+            simpa only [backMotion,hc.fh] using cost.2.2)
+        exact AtTick.single (p:=p.sheet) (j:=j) hc.reverse hx (sho.tightRight s.located.lower src) here hj ht hJ'
     exact val_nn _
   · change (if v.useG then (row P).G else 0) ≤ _
     split
     · next hu =>
+        by_cases safe : 2*(p.sheet.row j).C ≤ (p.sheet.row j).g
+        · have hl := val_le.mpr safe
+          rw [val_scale] at hl
+          exact hG.trans hl
+        have rebate := (wG hu).resolve_right (fun h => safe (h j hj))
         have src := single.tight sho Lens.flight_thin a.gm a.gc
-          (hz (F:=a.g) rfl rfl) Entry.G (by
+          (hz (F:=a.g) rfl rfl) Entry.G rebate (by
             intro J hJ _
             have eJ : J = P := mem_singleton.mp hJ
             subst J
@@ -1418,7 +1282,7 @@ theorem Register.tick {lanes : List Iris71.Certificate.Corridor.Bin} (reg : Regi
     split
     · next hu =>
         have src := single.tight sho (Lens.project_thin firstProjection) a.hm a.hc
-          (hz (F:=a.h) (a.limits.trans rfl) (a.amount.trans rfl)) Entry.H (by
+          (hz (F:=a.h) (a.limits.trans rfl) (a.amount.trans rfl)) Entry.H (wH hu) (by
             intro J hJ _
             have eJ : J = P := mem_singleton.mp hJ
             subst J
@@ -1463,7 +1327,7 @@ theorem shaped72 (f : Geometry72) : Shape72 := by
   have reg := q.register ((panel h m).slope/1000) pick loc.gap
   have hc' : Correct plan.terms plan.strong :=
     ⟨plan.gates,plan.ratios.1,plan.ratios.2,plan.early⟩
-  have hb := (plan.stamped i loc.row).onSheet loc.valid hc'
+  have hb := (plan.stamped i loc.row).onSheet loc.valid hc' plan.strongHOne
   obtain ⟨d,hc,hd⟩ := plan.bound
   have inv := q.invoices s.data s.count ⟨by have := s.low; omega,s.high⟩ hc _ plan.limit hd ((panel h m).slope/1000) pick
   have ok := plan.ordered i loc.row
@@ -1474,6 +1338,10 @@ theorem shaped72 (f : Geometry72) : Shape72 := by
   refine ⟨v,hv.1,hv',?_⟩
   have hm := q.measured (D:=plan.terms) s.sel s.count hq.stop hq.ceiling hp s.service
   exact reg.tick hp hn s.sel hb pay inv plan.gates plan.ratios.1 plan.ratios.2 hv ho hm.low
+    (fun _ => baseProjection.rebate_free (by rw [plan.strongGOne];norm_num))
+    (fun _ => firstProjection.lens.rebate_free (by rw [plan.strongHOne];norm_num))
+    (fun _ => Or.inl (baseProjection.rebate_free (by rw [plan.weakGOne];norm_num)))
+    (fun _ => firstProjection.lens.rebate_free (by rw [plan.weakHOne];norm_num))
 
 end Atlas71.Physical.Mixed.Numeric
 end
@@ -1508,7 +1376,7 @@ theorem motion72 : MotionGrades72 := by
   have reg := q.register ((panel h m).slope/1000) pick loc.gap
   have hc' : Correct plan.terms plan.strong :=
     ⟨plan.gates,plan.ratios.1,plan.ratios.2,plan.early⟩
-  have hb := (plan.stamped i loc.row).onSheet loc.valid hc'
+  have hb := (plan.stamped i loc.row).onSheet loc.valid hc' plan.strongHOne
   obtain ⟨d,hc,hd⟩ := plan.bound
   have inv := q.invoices s.data s.count ⟨by have := s.low; omega,s.high⟩ hc _ plan.limit hd ((panel h m).slope/1000) pick
   have ok := plan.ordered i loc.row
@@ -1518,6 +1386,10 @@ theorem motion72 : MotionGrades72 := by
   intro v hv hback
   have hm := q.measured (D:=plan.terms) s.sel s.count hq.stop hq.ceiling hp s.service
   exact reg.tick hp hn s.sel hb pay inv plan.gates plan.ratios.1 plan.ratios.2 ⟨hv,hback⟩ ho hm.low
+    (fun _ => baseProjection.rebate_free (by rw [plan.strongGOne];norm_num))
+    (fun _ => firstProjection.lens.rebate_free (by rw [plan.strongHOne];norm_num))
+    (fun _ => Or.inl (baseProjection.rebate_free (by rw [plan.weakGOne];norm_num)))
+    (fun _ => firstProjection.lens.rebate_free (by rw [plan.weakHOne];norm_num))
 
 end Atlas71.Physical.Mixed.Numeric
 end
@@ -1539,7 +1411,7 @@ def tree : ℕ → ℕ → Bounds
 def Pass (k : ℕ) (b : QuotePanel) : Prop :=
   Checks b.sheet.law.tax ∧ 8400 ≤ b.sheet.law.tax.proper ∧ 157 ≤ b.sheet.law.tax.curve ∧
   (k = 4 → (b.sheet.row b.sheet.n).C ≤ 207*unit ∧ (b.sheet.row b.sheet.n).G ≤ 75*unit ∧
-    (b.sheet.row b.sheet.n).H ≤ 64*unit)
+    (b.sheet.row b.sheet.n).J ≤ 64*unit)
 instance (k : ℕ) (b : QuotePanel) : Decidable (Pass k b) := by unfold Pass;infer_instance
 
 def Aligned (k : ℕ) (b : QuotePanel) := b.sheet.book = tree k ∧ Pass k b
@@ -1678,7 +1550,7 @@ def desk : ℕ → Panel
 def factor72 : ℕ → ℕ
   | 0 => 15959
   | 1 => 16374
-  | 2 => 17484
+  | 2 => 17555
   | 3 => 16095
   | _ => 10751
 

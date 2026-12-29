@@ -65,7 +65,7 @@ def Ticket.check (b u a w z q₀ t₀ r₀ l d c χ g₀ g₁ i : ℕ) (x : Tick
   decide (a≤l ∧ a≤L₀ ∧ a-b≤L₀-L₁ ∧ (g₀=g₁ ∨ a-b+(w-u)≤L₀-L₁)) &&
   ready a w z q₀ L₀ && ready (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁) &&
   decide (d+5*x.rate≤e ∧ (x.rate=0 ∨ (9≤b ∧ b≤14 ∧ (χ%100=10 ∨ χ%100=20))) ∧ (i=131071*b ∨ 132078*b≤ i) ∧ max i (132078*b)≤j ∧
-    e*(j+178334-131071)+j+131071*(a-b)≤m*178334) &&
+    e*(j+178324-131071)+j+131071*(a-b)≤m*178324) &&
     Spot.cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e (δ+1007*x.cost) c i 0 && Spot.cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c (max i (132078*b)) 1007 &&
     Spot.cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e (δ+1007*x.cost) c j 0 && Spot.cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 1007 &&
     slideTest b u a w z q₀ L₀ t₀ r₀ L₁ m e δ x.slope x.weight x.refund j x.bonus x.rate χ x.cost
@@ -88,7 +88,7 @@ theorem Ticket.sound (x : Ticket) (hg : g₀≤g) (hg' : g≤g₁)
   change L≤j at hr
   have ha : allowed 131071 j m e := ⟨by decide,(Nat.le_add_right ..).trans hk⟩
   have hw : L+131071*(a-b)≤limitAt (131071+h) L m e := by
-    have hv := Nat.mul_le_mul_left e (show L+178334-(131071+h)≤j+178334-131071 by omega)
+    have hv := Nat.mul_le_mul_left e (show L+178324-(131071+h)≤j+178324-131071 by omega)
     unfold limitAt
     omega
   exact ⟨a+w-Y₀,b+g₁,m,e,δ+(1007-h)*Z₁,R,Nat.add_le_add_left hg' _,hg₁.imp_left
@@ -168,10 +168,10 @@ theorem Coverage.stack (h₀ : Coverage b u a w z q₀ t₀ r₀ l d c χ i j g�
   exact h₁ h L g hh hd hl hr he hk
 
 def MapReady (b u a w z q₀ t₀ r₀ l d c χ : ℕ) :=
-  Coverage b u a w z q₀ t₀ r₀ l d c χ (131071*b) ((b+u)*178334+1) 0 u
+  Coverage b u a w z q₀ t₀ r₀ l d c χ (131071*b) ((b+u)*178324+1) 0 u
 
 theorem choose_funds (hm : MapReady b u a w z q₀ t₀ r₀ l d c χ)
-    (hh : h≤1007) (hd : (131071+h)*b≤L) (hr : L≤(b+u)*178334) (H : Form k)
+    (hh : h≤1007) (hd : (131071+h)*b≤L) (hr : L≤(b+u)*178324) (H : Form k)
     (hb : H.totalDegree=b) (hu : Raw.index H=u) :
     ∃ L₀ L₁ m e δ ξ,topSlope H≤L₁ ∧ (topSlope H=L₁ ∨ a-b+(w-u)≤L₀-L₁) ∧ d+5*ξ≤e ∧ (ξ=0 ∨ (9≤b ∧ b≤14 ∧ (χ%100=10 ∨ χ%100=20))) ∧
       allowed (131071+h) L m e ∧ Flexible χ ξ b u L h l a w z q₀ L₀ t₀ r₀ L₁ m e δ c := by
@@ -185,7 +185,7 @@ theorem choose_funds (hm : MapReady b u a w z q₀ t₀ r₀ l d c χ)
 def firstSlope (χ i : ℕ) := if (χ=14 ∨ χ=16) then 3 else 0
 
 theorem choose_funds_at (hm : Coverage b u a w z q₀ t₀ r₀ l d c χ L (L+1) (firstSlope χ (L+1)) u)
-    (hh : h≤1007) (hd : (131071+h)*b≤L) (hr : L≤(b+u)*178334) (H : Form k)
+    (hh : h≤1007) (hd : (131071+h)*b≤L) (hr : L≤(b+u)*178324) (H : Form k)
     (hb : H.totalDegree=b) (hu : Raw.index H=u) (h14 : (χ=14 ∨ χ=16) → b+3 ≤ topSlope H) :
     ∃ L₀ L₁ m e δ ξ,topSlope H≤L₁ ∧ (topSlope H=L₁ ∨ a-b+(w-u)≤L₀-L₁) ∧ d+5*ξ≤e ∧ (ξ=0 ∨ (9≤b ∧ b≤14 ∧ (χ%100=10 ∨ χ%100=20))) ∧
       allowed (131071+h) L m e ∧ Flexible χ ξ b u L h l a w z q₀ L₀ t₀ r₀ L₁ m e δ c := by
@@ -218,7 +218,7 @@ def Affine.Window (b u r χ i j : ℕ) :=
   ∀ L, i≤L → L<j → Affine.Span b u r χ L (L+1)
 
 def Affine.Plan (b u r χ : ℕ) :=
-  Affine.Window b u r χ (131071*b) ((b+u)*178334+1)
+  Affine.Window b u r χ (131071*b) ((b+u)*178324+1)
 
 theorem Affine.Span.window {b u r χ i j : ℕ} (h : Affine.Span b u r χ i j) :
     Affine.Window b u r χ i j := by

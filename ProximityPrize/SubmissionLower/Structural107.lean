@@ -41,9 +41,9 @@ open Aster71.Contact.Triple.LineEight
 variable {f : Info} {x : Bevel.Window} {sheet : Aster71.Step14.Sheet}
 
 theorem priceSeven14 (hb : 9≤b) (ht : b≤13) :
-    565000000000000*firstCost (↑(b-1:ℕ)) 5 + discard b 7 ≤ (income b 7 : ℚ) := by
-  have h : 565000000000000*180*(6*(b-1)*5^2)+Tests.fee b 7 b 7 ≤
-      720*income b 7+565000000000000*180*(3*5^3) := by
+    565800000000000*firstCost (↑(b-1:ℕ)) 5 + discard b 7 ≤ (income b 7 : ℚ) := by
+  have h : 565800000000000*180*(6*(b-1)*5^2)+Tests.fee b 7 b 7 ≤
+      720*income b 7+565800000000000*180*(3*5^3) := by
     interval_cases b <;> decide +kernel
   have hh := graph_cleared h
   push_cast at hh
@@ -73,7 +73,7 @@ theorem priceGate14 (h : (u=5 ∧ b=15) ∨ (u=6 ∧ 2≤b ∧ b≤17) ∨ (u=7 
   interval_cases b <;> decide +kernel
 
 theorem Trace.routeQuad14 (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
-    (hh : PrimeCase fam jets R H) (hd : 705<D.natDegree)
+    (hh : PrimeCase fam jets R H)
     (hgate : floorCash (Raw.index H) ≤ cash H.totalDegree (Raw.index H))
     (hu : Raw.index H≤7) (ht : Clipped.endWeight H=2)
     (hs : topSlope H=H.totalDegree+v)
@@ -81,11 +81,12 @@ theorem Trace.routeQuad14 (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hc : Ready14 H.totalDegree (Raw.index H) (Bevel.topPair H) 2 v i j) : False := by
   obtain ⟨gap,p,hm,_,_,hp,hc⟩ := hc.get g hh
   obtain rfl := hp rfl
+  have hc := hc.resolve_right (by rintro ⟨h,_⟩; cases h)
   obtain ⟨sheet,x,h₁,h₂,hc⟩ := hc _ hl hr
-  exact τ.quad14 g hh hd hgate hu ht rfl (pairHigh14 hu) hs hm hc h₁ h₂
+  exact τ.quad14 g hh hgate hu ht rfl (pairHigh14 hu) hs hm hc h₁ h₂
 
 theorem Trace.routeLin14 (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
-    (hh : PrimeCase fam jets R H) (hd : 705<D.natDegree)
+    (hh : PrimeCase fam jets R H)
     (hgate : floorCash (Raw.index H) ≤ cash H.totalDegree (Raw.index H))
     (hu : Raw.index H=6) (ht : Clipped.endWeight H≤1)
     (hmix : pderiv 2 (pderiv 3 (toE H))≠0)
@@ -93,11 +94,13 @@ theorem Trace.routeLin14 (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hl : i≤ altitude (131071+D.natDegree) H) (hr : altitude (131071+D.natDegree) H<j)
     (hc : Ready14 H.totalDegree (Raw.index H) (Bevel.topPair H) 1 v i j) : False := by
   obtain ⟨gap,p,hm,hE,hO,_,hc⟩ := hc.get g hh
+  rcases hc with hc|⟨_,rfl,rfl,hf⟩
+  case inr => exact τ.fork14 g hh hgate hu ht hmix hs hm (hO rfl).2 hl hr hf
   obtain ⟨sheet,x,h₁,h₂,hc⟩ := hc _ hl hr
-  exact τ.lin14 g hh hd hgate hu ht hmix rfl hs hm hE hO hc h₁ h₂
+  exact τ.lin14 g hh hgate hu ht hmix rfl hs hm hE hO hc h₁ h₂
 
 theorem Trace.routePlain14 (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
-    (hh : PrimeCase fam jets R H) (hd : 705<D.natDegree)
+    (hh : PrimeCase fam jets R H)
     (hgate : floorCash (Raw.index H) ≤ cash H.totalDegree (Raw.index H))
     (hcase : (Raw.index H=5 ∧ H.totalDegree=15) ∨ (Raw.index H=7 ∧ 14≤H.totalDegree ∧ H.totalDegree≤17))
     (ht : Clipped.endWeight H≤1)
@@ -105,8 +108,27 @@ theorem Trace.routePlain14 (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
       (Banner.width (toE H)=6 ∧ Raw.index H=7))
     (hs : topSlope H=H.totalDegree+v)
     (hl : i≤ altitude (131071+D.natDegree) H) (hr : altitude (131071+D.natDegree) H<j)
-    (hc : Aster71.Step14.Covered (data14 H 3 0 0 0) v i j) : False := by
-  obtain ⟨sheet,x,h₁,h₂,hc⟩ := hc _ hl hr
-  exact τ.plain14 g hh hd hgate hcase ht hw hs hc h₁ h₂
+    (hc : Ready14 H.totalDegree (Raw.index H) 3 0 v i j) : False := by
+  cases hc with
+  | fixed h =>
+    obtain ⟨sheet,x,h₁,h₂,hc₁⟩ := h _ hl hr
+    exact τ.plain14 g hh hgate hcase ht hw hs (Means.standard hh rfl) hc₁ h₁ h₂
+  | pair h₁ h₂ =>
+    by_cases hg : ∃ z ∈ fam.labels, eval (jets z) (toE H) ≠ 0
+    · have hm1 : Means ρ fam E H (data14 H 3 0 1 0) :=
+        ⟨by simpa [data14,Info.lane,Affine.lane,Affine.budget] using hh.large, fun _ => hg⟩
+      obtain ⟨sheet,x,h₁',h₂',hc₁⟩ := h₁ _ hl hr
+      exact τ.plain14 g hh hgate hcase ht hw hs hm1 hc₁ h₁' h₂'
+    · have hv : 250219999999999999 < (hits fam jets H).card := by
+        push Not at hg
+        refine lt_of_lt_of_le (show 250219999999999999 < fam.labels.card by
+          rw [←g.seed.count]; decide) (Finset.card_le_card ?_)
+        intro z hz; exact mem_filter.mpr ⟨hz, hg z hz⟩
+      have hm2 : Means ρ fam E H (data14 H 3 0 2 0) :=
+        ⟨by simpa [data14,Info.lane,Affine.lane,Affine.budget] using hv, fun h => by cases h⟩
+      obtain ⟨sheet,x,h₁',h₂',hc₁⟩ := h₂ _ hl hr
+      exact τ.plain14 g hh hgate hcase ht hw hs hm2 hc₁ h₁' h₂'
+  | both ht' => cases ht'
+  | fork ht' => cases ht'
 end Aster71.Swell
 end

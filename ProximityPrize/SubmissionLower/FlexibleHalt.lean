@@ -326,9 +326,9 @@ theorem volume [CharP E 2130706433] :
   have h' : b.d ≤ r.x := hd.trans (le_trans (by decide) hx)
   have hfee : Tariff B₀ s v₀ ((G.motion d).check d b ι (ν Polynomial.X) n r.x) (r.wt b.d) :=
     ⟨h.first.check _ _ _ _ h' h.length,h.second.check _ _ _ _ h' h.length⟩
-  have hw : 18778 < r.x := by omega
+  have hw : 18788 < r.x := by omega
   have hc := h.rate.charges.2.1
-  generalize hδ : (18778:ℕ) = δ₁ at hw hc
+  generalize hδ : (18788:ℕ) = δ₁ at hw hc
   have hcheck := h.jet.check h.regular rfl b hδ hw.le h.length
   have hs : price r 1 * ((r.wt b.d:ℚ)/2) ≤ ↑(r.x-δ₁:ℕ)*price r 2 := by
     have h₀ : price r 2 = price r 1 * ((r.graph:ℚ)/2) := by unfold price;ring
@@ -342,7 +342,7 @@ theorem volume [CharP E 2130706433] :
     (fun z hz => Ideal.mem_sup_right (hcheck _ hz)) (by omega) hs
 
 theorem count [CharP E 2130706433] :
-    (T.card:ℚ) ≤ 565000000000000/8 * coeff (B₀.chart E) (Ideal.span {R}) 3 * 6 := by
+    (T.card:ℚ) ≤ 565800000000000/8 * coeff (B₀.chart E) (Ideal.span {R}) 3 * 6 := by
   apply le_trans (cap_points (d:=3) (by simp) h.sites h.volume)
   rw [show Nat.factorial 3 = 6 by decide,Nat.cast_ofNat]
   exact mul_le_mul_of_nonneg_right
@@ -405,7 +405,7 @@ theorem regular_count_five [CharP E 2130706433]
     (hshort : ShortEq k G.law)
     (h₁ : firstCost s v₀ ≤ e)
     (h₂ : G.a ≠ 0 → 3 ≤ v₀ → secondCost s v₀ ≤ e) :
-    (T.card:ℚ) ≤ 565000000000000*e := by
+    (T.card:ℚ) ≤ 565800000000000*e := by
   rcases T.eq_empty_or_nonempty with ht|⟨z,hz⟩
   · have h₀ : (v₀:ℚ) ≤ s := by exact_mod_cast hb.wide
     have hn : 0 ≤ e := le_trans (by
@@ -484,7 +484,7 @@ theorem graph_countC_five [CharP E 2130706433]
     (hs : s ≤ 17) (hv : 0 < v₀) (hv' : v₀ ≤ 5) (ht : Clipped.endWeight R ≤ 1) (hmix : pderiv 2 (pderiv 3 R)=0) (hy : y ≤ s+1) (hw : v₀ ≤ s)
     (hd : pderiv 3 R ≠ 0) (hshort : ShortEq k R)
     (h₁ : firstCost s v₀ ≤ e) :
-    (T.card:ℚ) ≤ 565000000000000*e + a₀*mixed B₀.a B₀.b y (↑(v₀+2:ℕ)) y (↑(v₀+2:ℕ)) := by
+    (T.card:ℚ) ≤ 565800000000000*e + a₀*mixed B₀.a B₀.b y (↑(v₀+2:ℕ)) y (↑(v₀+2:ℕ)) := by
   obtain ⟨G,rfl,hb⟩ := graph_decompC hm.law hv ht hmix hw hy
   let p := fun z => eval (j₀ z) (pderiv 3 G.law) = 0
   have hh : ∀ z ∈ T.filter (fun z => ¬p z),eval (j₀ z) G.law = 0 := by
@@ -537,7 +537,7 @@ include h
 theorem graph_countC_five (g : Concrete k f y) (hF : ShortEq k H) (hu : u = v+2)
     (hs : m ≤ 17) (hv : 0 < v) (hv' : v ≤ 5) (ht : Clipped.endWeight H ≤ 1) (hmix : pderiv 2 (pderiv 3 H)=0) (hy : b ≤ m+1) (hw : v ≤ m)
     (h₁ : firstCost m v ≤ A) :
-    (T.card:ℚ) ≤ 565000000000000*A + discard b u := by
+    (T.card:ℚ) ≤ 565800000000000*A + discard b u := by
   subst u
   obtain ⟨B,l,hg⟩ := origin_gauge h.low h.small
   rw [discard,←hg.convert]

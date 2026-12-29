@@ -78,7 +78,8 @@ theorem quadWidth14 (he : Clipped.endWeight H=2) (hi : Raw.index H≤7)
 
 theorem sample14 {σ : Affine.Scheme} (g : Inlet ρ fam R E) (hh : PrimeCase fam jets R H)
     (hu : Raw.index H=6) (htop : Clipped.endWeight H=2)
-    (hl : 8≤H.totalDegree) (hr : H.totalDegree≤16) (hσ : σ.1.1=10) :
+    (hl : 8≤H.totalDegree) (hr : H.totalDegree≤17) (hσ : σ.1.1<30)
+    (hlarge : Affine.amount σ H.totalDegree (Raw.index H)<(hits fam jets H).card) :
     ∃ A : Finset K,A⊆hits fam jets H ∧ Affine.budget σ H.totalDegree (Raw.index H)<A.card ∧
       ∀ z∈A,eval (jets z) (pderiv 3 (pderiv 3 (toE H)))≠0 := by
   let A := hits fam jets H
@@ -93,7 +94,7 @@ theorem sample14 {σ : Affine.Scheme} (g : Inlet ρ fam R E) (hh : PrimeCase fam
     case neg =>
       rw [not_nonempty_iff_eq_empty.mp hnB,card_empty]
       exact Nat.zero_le _
-    have hv : toE F ∈ flat.frame E 14 0 := by
+    have hv : toE F ∈ flat.frame E 15 0 := by
       rw [flat_mem,base_degree,base_index]
       exact ⟨(degree_step 3 (degree_step 3 hr)).trans (by decide),hw⟩
     have hd : ¬toE H ∣ toE F := by
@@ -104,20 +105,23 @@ theorem sample14 {σ : Affine.Scheme} (g : Inlet ρ fam R E) (hh : PrimeCase fam
     have hh' := hh.full.restrict (show B ⊆ A from filter_subset ..) hnB
     have hroot := hh'.intersection table.toSetup hv hd (fun z hz => (mem_filter.mp hz).2)
     rw [hu] at hroot
-    have Hpay : Below H.totalDegree 6 14 0 170000000000000 := by
+    have Hpay : Below H.totalDegree 6 15 0 170000000000000 := by
       generalize H.totalDegree = b at hl hr ⊢
       interval_cases b <;> decide
     exact Nat.cast_le.mp (hroot.trans (Below.sound Hpay).le)
   refine ⟨A.filter (fun z => ¬bad z),filter_subset ..,?_,fun z hz => ?_⟩
   · have hsum : B.card+(A.filter (fun z => ¬bad z)).card=A.card :=
       card_filter_add_card_filter_not bad
-    have hn' : 170000000000000≤ income H.totalDegree (Raw.index H) := by
-      rw [hu]
-      generalize H.totalDegree = b at hl hr ⊢
-      interval_cases b <;> decide
-    have hlarge : income H.totalDegree (Raw.index H)<A.card := hh.large
-    rw [Affine.budget,Affine.amount,hσ,if_neg (by decide : ¬30≤10),if_pos (by decide : 10<20)]
-    clear * - hsum hn' hlarge hbad
+    have hn' : 170000000000000≤ Affine.amount σ H.totalDegree (Raw.index H) := by
+      unfold Affine.amount
+      split
+      · rw [hu]
+        generalize H.totalDegree = b at hl hr ⊢
+        interval_cases b <;> decide
+      · decide
+    have hlarge' : Affine.amount σ H.totalDegree (Raw.index H)<A.card := hlarge
+    rw [Affine.budget,if_neg (by omega : ¬30≤σ.1.1)]
+    clear * - hsum hn' hlarge' hbad
     omega
   rw [pderiv_map,pderiv_map]
   exact (mem_filter.mp hz).2
@@ -145,10 +149,10 @@ theorem pick14 {s : Aster71.Step14.Sheet} (h : s.quad f=true)
       subst q
       refine ⟨s.slow,5,?_⟩
       rw [if_pos hf]
-      exact ⟨rfl,hp.2,by simpa [Info.prefix] using hp.1.2⟩
+      exact ⟨by by_cases hg2 : f.gap=2 <;> simp [Info.prefix, Affine.stride, hg2] <;> rfl,hp.2,by simpa [Info.prefix] using hp.1.2⟩
     refine ⟨s.fast,6,?_⟩
     rw [if_pos hf]
-    exact ⟨rfl,hh,by cases cut; exact hp.1.1.1;exact hp.1.1.2⟩
+    exact ⟨by by_cases hg2 : f.gap=2 <;> simp [Info.prefix, Affine.stride, hg2] <;> rfl,hh,by cases cut; exact hp.1.1.1;exact hp.1.1.2⟩
   rw [if_neg hf] at hp
   refine ⟨s.fast,6,?_⟩
   rw [if_neg hf]

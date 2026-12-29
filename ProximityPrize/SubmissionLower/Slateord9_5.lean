@@ -25,13 +25,13 @@ def twinLeft (d L b u a w m e A U M r₁ p q δ : ℕ) :=
   let n := limitAt d L m e
   262144*δ+p*columns (a-b) (w-u) (w-u) d (n-L)
     +p*(d*degBox a w)+q*(d*degBox A U)
-    < p*(n*sizeBox a w)+q*((M*178334-r₁*L)*sizeBox A U)
+    < p*(n*sizeBox a w)+q*((M*178324-r₁*L)*sizeBox A U)
 
 theorem twinLeft.sound (hx : twinLeft d L b u a w m e A U M r₁ p q δ) :
     TwinGain d L b u a w m e A U M r₁ p q δ := by
   have hx' := hx.trans_le (Nat.add_le_add
     (Nat.mul_le_mul_left p (linear_lower a w d (limitAt d L m e)))
-    (Nat.mul_le_mul_left q (linear_lower A U d (M*178334-r₁*L))))
+    (Nat.mul_le_mul_left q (linear_lower A U d (M*178324-r₁*L))))
   rw [mul_add,mul_add q] at hx'
   unfold TwinGain
   dsimp only
@@ -39,7 +39,7 @@ theorem twinLeft.sound (hx : twinLeft d L b u a w m e A U M r₁ p q δ) :
 
 theorem twinInterpolation (h₁ : twinLeft d i b u a w m e A U M r₁ p q δ)
     (h₂ : twinLeft d l b u a w m e A U M r₁ p q δ) (h₃ : Biv.allowed d l m e)
-    (hf : r₁*l≤M*178334) (hi : i≤j) (hl : j≤l) :
+    (hf : r₁*l≤M*178324) (hi : i≤j) (hl : j≤l) :
     TwinGain d j b u a w m e A U M r₁ p q δ := by
   obtain ⟨r,s,hr,hg⟩ := weights hi hl
   have ha := h₃.mono (hi.trans hl)
@@ -60,7 +60,7 @@ def twinEnd (d L b u a w m e A U M r₁ p q δ : ℕ) :=
   decide (0<d ∧ w≤a ∧ w-u≤a-b ∧ U≤A ∧ d*(w-u)≤n-L ∧
     262144*δ+p*columnsFast (a-b) (w-u) d (n-L)
       +p*(d*degFast a w)+q*(d*degFast A U)
-      < p*(n*massFast a w)+q*((M*178334-r₁*L)*massFast A U))
+      < p*(n*massFast a w)+q*((M*178324-r₁*L)*massFast A U))
 
 theorem twinEnd.sound (h₀ : twinEnd d L b u a w m e A U M r₁ p q δ=true) :
     twinLeft d L b u a w m e A U M r₁ p q δ := by
@@ -110,8 +110,8 @@ def TwinStep.test (b u n A U i : ℕ) (x : TwinStep) :=
   let p := x.first
   let q := x.second
   let δ := x.bill
-  decide (e*(j+178334-d)+j ≤ m*178334 ∧ 0<r₁ ∧ r₁*j≤M*178334 ∧ M≤186 ∧
-    Tests.Below b u (a+b) (w+u) n) &&
+  decide (e*(j+178324-d)+j ≤ m*178324 ∧ 0<r₁ ∧ r₁*j≤M*178324 ∧ M≤190 ∧
+    (Tests.Below b u (a+b) (w+u) n ∨ Contact.Tight d b u n a w m)) &&
     twinEnd d i b u a w m e A U M r₁ p q δ &&
     twinEnd d j b u a w m e A U M r₁ p q δ && twinMeterTest b u a w m e A U M r₁ p q δ
 
@@ -123,11 +123,11 @@ theorem TwinStep.sound {x : TwinStep} (h : x.test b u n A U i=true)
     twinInterpolation (twinEnd.sound h₁) (twinEnd.sound h₂) ⟨by decide,he⟩ hf hi hl,hb,hm⟩
 
 def twinSchedule (b u n A U : ℕ) : ℕ → List TwinStep → Bool
-  | i,[] => decide ((b+u)*178334 < i)
+  | i,[] => decide ((b+u)*178324 < i)
   | i,x::xs => x.test b u n A U i && twinSchedule b u n A U (x.high+1) xs
 
 theorem twinSchedule.sound {xs : List TwinStep} (h : twinSchedule b u n A U i xs=true)
-    (hi : i≤L) (hl : L≤(b+u)*178334) : TwinUsable L b u n A U := by
+    (hi : i≤L) (hl : L≤(b+u)*178324) : TwinUsable L b u n A U := by
   induction xs generalizing i with
   | nil =>
     rw [twinSchedule,decide_eq_true_eq] at h
@@ -139,7 +139,7 @@ theorem twinSchedule.sound {xs : List TwinStep} (h : twinSchedule b u n A U i xs
     exact ih h.2 (by omega)
 
 def twinTest (b u n A U : ℕ) (xs : List TwinStep) :=
-  decide ((A+b≤251 ∧ U+u≤109) ∧ Tests.Below b u (251+b) (109+u) n) &&
+  decide ((A+b≤256 ∧ U+u≤111) ∧ Tests.Below b u (256+b) (111+u) n) &&
     twinSchedule b u n A U (132078*b) xs
 
 theorem twinTest.sound {xs : List TwinStep} (h : twinTest b u n A U xs=true) :

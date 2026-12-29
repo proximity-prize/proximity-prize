@@ -49,15 +49,16 @@ def left := d.upper*4*B*V*d.slope^2/(mid-start)
 def right := d.upper*4*A*V*d.slope^2/(mid-start)
 def surfaces := H*d.slope^3*d.blend start/((mid-start)*(d.cut-start))
 def lines := H*d.slope^3*d.blend last/((start-last)*(mid-last)*(d.cut-last))
-def rate := max 14175 (155/100000*(d.surfaces/p)^2*scale/p)
+def rate := max 14175 (16/10000*(d.surfaces/p)^2*scale/p)
 def extra := max 0 (14860000000-(mid-start)*scale/(4*B*V*d.slope^2))*d.left
 def irregular := (29300000*d.right+d.rate*d.surfaces+d.extra)/scale
-def bill := d.j*d.blend 0+d.reserve*d.blend d.stop+d.trim+d.irregular+973/1000
+def fixedCharge : ℚ := if d.slope = 15480/1000 then 965/1000 else 940/1000
+def bill := d.j*d.blend 0+d.reserve*d.blend d.stop+d.trim+d.irregular+(d.fixedCharge+33/1000)
 def safe (cost : ℕ) : Prop :=
   0 < d.slope ∧ d.slope ≤ 20 ∧ mid < d.stop ∧ d.stop < d.cut ∧ d.gate < d.mass ∧
-  95/100 ≤ d.pay ∧ d.left ≤ 2813875 ∧ d.right ≤ 31717083 ∧
-  d.surfaces ≤ 11*p ∧ 61/10*d.lines ≤ 28/1000*scale ∧
-  (cost:ℚ)/10000000000000000 + d.bill < 25022/100
+  95/100 ≤ d.pay ∧ d.left ≤ 3160590 ∧ d.right ≤ 35650000 ∧
+  d.surfaces ≤ 11*p ∧ 61/10*d.lines ≤ 33/1000*scale ∧
+  (cost:ℚ)/10000000000000000 + d.bill < 26494/100
 instance (cost : ℕ) : Decidable (d.safe cost) := by unfold safe;infer_instance
 end Frame
 end Settlement
@@ -89,117 +90,117 @@ def lane : ℕ → List Bin
   | 4 => b4_0::lane4
   | _ => []
 def price0 (i : Bin) : ℕ :=
-  if i.lo = 0 then 1798211553704456610 else
-  if i.lo = 1900 then 2051097120540716691 else
-  if i.lo = 3000 then 2221464875280321484 else
-  if i.lo = 3900 then 2341314197650861561 else
-  if i.lo = 4500 then 2387467449707212272 else
-  if i.lo = 4830 then 2399456153675869737 else
-  if i.lo = 5080 then 2389620085351354273 else
-  if i.lo = 5250 then 2392597373327670678 else
-  if i.lo = 5380 then 2401114866392334701 else
-  if i.lo = 5480 then 2390897832474300936 else
-  if i.lo = 5570 then 2398774087150533683 else
-  if i.lo = 5650 then 2404331950050002739 else
-  if i.lo = 5720 then 2400188269031702320 else
-  if i.lo = 5780 then 2403244262533226540 else
-  if i.lo = 5830 then 2400990026694457348 else
-  if i.lo = 5870 then 2403278695866877796 else
-  if i.lo = 5910 then 2399711948592466550 else
-  if i.lo = 5940 then 2402535539123254281 else
-  if i.lo = 5970 then 2401744899531372530 else
-  if i.lo = 5987 then 2402002859817098258 else
-  if i.lo = 6004 then 2402673313989566941 else
-  if i.lo = 6021 then 2404645122673192708 else
-  if i.lo = 6038 then 2405572674151329173 else
-  if i.lo = 6055 then 2406017383517101202 else
-  if i.lo = 6072 then 2407245780754960744 else
-  if i.lo = 6089 then 2408222250780502880 else
-  if i.lo = 6106 then 2399031481095870618 else
-  if i.lo = 6123 then 2399952034654952064 else
-  if i.lo = 6140 then 2401490342634110542 else
-  if i.lo = 6160 then 2403266351361637482 else
-  if i.lo = 6190 then 2405340637130641033 else
-  if i.lo = 6220 then 2405777371596623476 else
-  if i.lo = 6250 then 2406212295398015475 else
-  if i.lo = 6280 then 2405359795193053851 else
-  if i.lo = 6300 then 2404061202050420424 else
-  if i.lo = 6320 then 2405151080077113142 else
-  if i.lo = 6340 then 2406190832375253895 else
-  if i.lo = 6360 then 2405599489732824465 else
-  if i.lo = 6380 then 2406572783792290960 else
-  if i.lo = 6400 then 2406447954481265323 else
-  if i.lo = 6420 then 2407299715018625876 else
-  if i.lo = 6440 then 2407331236583425184 else
-  if i.lo = 6460 then 2407638357833819526 else
-  if i.lo = 6480 then 2407920035248182346 else
-  if i.lo = 6500 then 2402567013628769028 else
-  if i.lo = 6520 then 2403341253481574853 else
-  if i.lo = 6545 then 2402427406369905351 else
-  if i.lo = 6570 then 2399148661743472699 else
-  if i.lo = 6600 then 2397972197857931101 else
-  if i.lo = 6630 then 2395839093971375944 else
-  if i.lo = 6660 then 2386034167840189176 else
-  if i.lo = 6700 then 2394031148199750421 else
-  if i.lo = 6760 then 2398304158644896900 else
-  if i.lo = 6820 then 2401619457878004005 else
-  if i.lo = 6880 then 2403646616822376668 else
-  if i.lo = 6920 then 2404262691149331740 else
-  if i.lo = 6960 then 2407804042631042891 else
-  if i.lo = 7000 then 2353462801206034057 else
-  if i.lo = 7100 then 2361853735524308330 else
-  if i.lo = 7250 then 2329680860002910880 else
-  if i.lo = 7500 then 2236731673549116626 else
-  if i.lo = 7800 then 1631086986643556615 else
+  if i.lo = 0 then 1900709614484941729 else
+  if i.lo = 1900 then 2168009658641072340 else
+  if i.lo = 3000 then 2348088376808221344 else
+  if i.lo = 3900 then 2474769109274653100 else
+  if i.lo = 4500 then 2523553097143623508 else
+  if i.lo = 4830 then 2536225156429050356 else
+  if i.lo = 5080 then 2525828433547881501 else
+  if i.lo = 5250 then 2528975425424893941 else
+  if i.lo = 5380 then 2537978417285935867 else
+  if i.lo = 5480 then 2527179010991181037 else
+  if i.lo = 5570 then 2535504213290731965 else
+  if i.lo = 5650 then 2541378875190387715 else
+  if i.lo = 5720 then 2536999002616422410 else
+  if i.lo = 5780 then 2540229188360534195 else
+  if i.lo = 5830 then 2537846459044870200 else
+  if i.lo = 5870 then 2540265583043564607 else
+  if i.lo = 5910 then 2536495532948798543 else
+  if i.lo = 5940 then 2539480068860953227 else
+  if i.lo = 5970 then 2538644362130120267 else
+  if i.lo = 5987 then 2538917025011845084 else
+  if i.lo = 6004 then 2539625695865883193 else
+  if i.lo = 6021 then 2541709898774819058 else
+  if i.lo = 6038 then 2542690319871076157 else
+  if i.lo = 6055 then 2543160376664974468 else
+  if i.lo = 6072 then 2544458793957595582 else
+  if i.lo = 6089 then 2545490922815341072 else
+  if i.lo = 6106 then 2535776277309535697 else
+  if i.lo = 6123 then 2536749302658292205 else
+  if i.lo = 6140 then 2538375293998572271 else
+  if i.lo = 6160 then 2540252535330562591 else
+  if i.lo = 6190 then 2542445057048082906 else
+  if i.lo = 6220 then 2542906685854269299 else
+  if i.lo = 6250 then 2543366398643218044 else
+  if i.lo = 6280 then 2542465305802457542 else
+  if i.lo = 6300 then 2541092694863517938 else
+  if i.lo = 6320 then 2542244693885320835 else
+  if i.lo = 6340 then 2543343713344814969 else
+  if i.lo = 6360 then 2542718662789393170 else
+  if i.lo = 6380 then 2543747434222878610 else
+  if i.lo = 6400 then 2543615490662789342 else
+  if i.lo = 6420 then 2544515802008730100 else
+  if i.lo = 6440 then 2544549120216460983 else
+  if i.lo = 6460 then 2544873746549516054 else
+  if i.lo = 6480 then 2545171479492927022 else
+  if i.lo = 6500 then 2539513336338939446 else
+  if i.lo = 6520 then 2540331708791365913 else
+  if i.lo = 6545 then 2539365769773241971 else
+  if i.lo = 6570 then 2535900137478704832 else
+  if i.lo = 6600 then 2534656616180969696 else
+  if i.lo = 6630 then 2532401925997209347 else
+  if i.lo = 6660 then 2522038118514146323 else
+  if i.lo = 6700 then 2530490924737926858 else
+  if i.lo = 6760 then 2535007496399450179 else
+  if i.lo = 6820 then 2538511770858357517 else
+  if i.lo = 6880 then 2540654475976279180 else
+  if i.lo = 6920 then 2541305668315316956 else
+  if i.lo = 6960 then 2545048875893549552 else
+  if i.lo = 7000 then 2487610185011470853 else
+  if i.lo = 7100 then 2496479402448435613 else
+  if i.lo = 7250 then 2462472673897816042 else
+  if i.lo = 7500 then 2364225381958846645 else
+  if i.lo = 7800 then 1724058945992075257 else
   0
 theorem audited0 : audit 11912438 15959 price0 (lane 0) = true := by decide +kernel
 def price1 (i : Bin) : ℕ :=
-  if i.lo = 0 then 1806159226435476537 else
-  if i.lo = 2500 then 2039775743562224740 else
-  if i.lo = 3700 then 2185734007607926252 else
-  if i.lo = 4500 then 2244173450008501269 else
-  if i.lo = 5000 then 2274311684844131290 else
-  if i.lo = 5400 then 2272918301028491428 else
-  if i.lo = 5700 then 2276139479254041119 else
-  if i.lo = 6000 then 2269153273726108115 else
-  if i.lo = 6300 then 2268236487777414093 else
-  if i.lo = 6600 then 2194689892405652533 else
-  if i.lo = 6900 then 2123963875175845939 else
-  if i.lo = 7200 then 1901291637265151996 else
-  if i.lo = 7500 then 1401719359967257280 else
+  if i.lo = 0 then 1909110305197872769 else
+  if i.lo = 2500 then 2156042963403686527 else
+  if i.lo = 3700 then 2310320847954496948 else
+  if i.lo = 4500 then 2372091339420444358 else
+  if i.lo = 5000 then 2403947454323119289 else
+  if i.lo = 5400 then 2402474646962995505 else
+  if i.lo = 5700 then 2405879433240781472 else
+  if i.lo = 6000 then 2398495011855641820 else
+  if i.lo = 6300 then 2397525970506952728 else
+  if i.lo = 6600 then 2319787218238301920 else
+  if i.lo = 6900 then 2245029817749626123 else
+  if i.lo = 7200 then 2009665261617661813 else
+  if i.lo = 7500 then 1481617363927935696 else
   0
 theorem audited1 : audit 12176043 16374 price1 (lane 1) = true := by decide +kernel
 def price2 (i : Bin) : ℕ :=
-  if i.lo = 0 then 1743261209704147399 else
-  if i.lo = 2500 then 1966372008862068381 else
-  if i.lo = 3700 then 2127389876727761653 else
-  if i.lo = 4500 then 2174045602863129826 else
-  if i.lo = 5000 then 2155331652215080040 else
-  if i.lo = 5400 then 2171102412026357117 else
-  if i.lo = 5700 then 2133130935265905428 else
-  if i.lo = 6000 then 2092447480226909963 else
-  if i.lo = 6300 then 2044376315576775224 else
-  if i.lo = 6600 then 1826231569660409532 else
-  if i.lo = 6900 then 1469650237606451040 else
+  if i.lo = 0 then 1845179429756741846 else
+  if i.lo = 2500 then 2080734691142889476 else
+  if i.lo = 3700 then 2250865909115257835 else
+  if i.lo = 4500 then 2300079520270654108 else
+  if i.lo = 5000 then 2280127171113216079 else
+  if i.lo = 5400 then 2296560983268128549 else
+  if i.lo = 5700 then 2257299954507161728 else
+  if i.lo = 6000 then 2214043118653298897 else
+  if i.lo = 6300 then 2162735038303650563 else
+  if i.lo = 6600 then 1931915761916935160 else
+  if i.lo = 6900 then 1553424805352037095 else
   0
-theorem audited2 : audit 12559854 17484 price2 (lane 2) = true := by decide +kernel
+theorem audited2 : audit 12559854 17555 price2 (lane 2) = true := by decide +kernel
 def price3 (i : Bin) : ℕ :=
-  if i.lo = 0 then 1838539367360186319 else
-  if i.lo = 2500 then 2071416542957323967 else
-  if i.lo = 3700 then 2196736508295232311 else
-  if i.lo = 4500 then 2267900277676305566 else
-  if i.lo = 5000 then 2319356684759974412 else
-  if i.lo = 5400 then 2299266758816845627 else
-  if i.lo = 5700 then 2299095448410905414 else
-  if i.lo = 6000 then 2305523617302904787 else
-  if i.lo = 6300 then 2296234186954761615 else
-  if i.lo = 6600 then 2234710210301004574 else
-  if i.lo = 6900 then 2166910242943280210 else
-  if i.lo = 7200 then 2054134413349357084 else
-  if i.lo = 7500 then 1356974195360361264 else
+  if i.lo = 0 then 1943336112980918697 else
+  if i.lo = 2500 then 2189487287297946772 else
+  if i.lo = 3700 then 2321950490927330345 else
+  if i.lo = 4500 then 2397170595186930660 else
+  if i.lo = 5000 then 2451560019122768708 else
+  if i.lo = 5400 then 2430324965106989970 else
+  if i.lo = 5700 then 2430143891890804236 else
+  if i.lo = 6000 then 2436938466125136041 else
+  if i.lo = 6300 then 2427119539348004027 else
+  if i.lo = 6600 then 2362088696274946081 else
+  if i.lo = 6900 then 2290424131457790329 else
+  if i.lo = 7200 then 2171220079227773515 else
+  if i.lo = 7500 then 1434321727370460064 else
   0
-theorem audited3 : audit 12087628 16095 price3 (lane 3) = true := by decide +kernel
-def price4 (_ : Bin) : ℕ := 2400638194889357784
+theorem audited3 : audit 12096628 16095 price3 (lane 3) = true := by decide +kernel
+def price4 (_ : Bin) : ℕ := 2537474575885438349
 theorem audited4 : audit 13706000 10751 price4 (lane 4) = true := by decide +kernel
 
 def price (k : ℕ) : Bin → ℕ :=
@@ -347,7 +348,7 @@ theorem below {i j : Bin} {limit M E : ℕ} (hs : s.valid i.hi limit = true)
     (hf : (Settlement.mkFrame M E i j).safe limit)
     {card : ℕ} (he : (card:ℚ)/Settlement.scale ≤
         (∑ a ∈ I, (r a).N) + (Settlement.mkFrame M E i j).bill) :
-    card < 250220000000000000 := by
+    card < 264940000000000000 := by
   obtain ⟨_,_,_,_,_,_,_,_,_,_,hb⟩ := hf
   have hu := total hs hc hq
   apply (Nat.cast_lt (α:=ℚ)).mp
@@ -615,7 +616,7 @@ theorem complete {ι : Type*} {I : Finset ι} {r : ι → Entry}
     (hgrid : ∀ a ∈ (fees k i).lots, a.Full I r)
     (hrow : ∀ a ∈ I, ∃ x : Quote, x.Applies (r a) ∧ 10000000000000000 ≤ x.score (fees k i))
     (he : (card:ℚ)/Settlement.scale ≤ (∑ a ∈ I, (r a).N)+(Settlement.mkFrame M E i j).bill) :
-    card < 250220000000000000 := by
+    card < 264940000000000000 := by
   have hv := verified k hk i hi
   refine Scheme.below hv ⟨hgrid,?_⟩ hq hf he
   intro a ha
@@ -679,7 +680,7 @@ structure Ledger (N : Net Ω (Fin 5)) (C M slope k : ℕ) (E : ℚ) (i j : Bin) 
 theorem Ledger.bound {slope card : ℕ} (a : Ledger N C M slope k E i j card) (hk : k ≤ 4)
     (s : Selection N G C E L f (Settlement.lane k) i j)
     (hf : (Settlement.mkFrame M slope i j).safe (Settlement.price k i)) :
-    card < 250220000000000000 := by
+    card < 264940000000000000 := by
   have hq := (max_lt_iff.mp (a.children.both s)).1
   refine complete hk s.located.row hf (a.credit.trans hq.le) ?_ a.quotes a.loss
   intro b hb

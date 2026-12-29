@@ -79,10 +79,10 @@ theorem Trace.collectWide (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
 
     (drop : ∀ i, lineX (grid ρ i)^(min (μ i) M - κ) ∣ tube (grid ρ i) (word ρ fam i) F)
     (extra : ∀ i, ∀ j≤10, lineX (grid ρ i)^(min (μ i) M - κ - n) ∣ tube (grid ρ i) (word ρ fam i) (iter 0 j F)) :
-    (M-κ)*178334+(M-κ-n)*83810+b*(131071+D.natDegree) ≤
+    (M-κ)*178324+(M-κ-n)*83820+b*(131071+D.natDegree) ≤
       (∑ i,(M-μ i)) + altitude (131071+D.natDegree) H := by
   obtain ⟨hdn,hw⟩ := full_box.mp hbase.mem
-  have hb : F.totalDegree ≤251 := by omega
+  have hb : F.totalDegree ≤256 := by omega
   have hd : ¬ H ∣ F := by
     intro h
     have := Raw.index_factor hn h
@@ -91,7 +91,7 @@ theorem Trace.collectWide (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
   have hex : ∃ z∈fam.labels, eval (state ((fam.g z).map ρ)) F ≠ 0 := by
     by_contra! he
     exact hh.high.not_ge (regular_section hh.toRich table.toSetup
-      (full_box.mpr ⟨hb,hw.trans (by decide : 0≤109)⟩) hd (fun z hz _ _ => he z hz)).le
+      (full_box.mpr ⟨hb,hw.trans (by decide : 0≤111)⟩) hd (fun z hz _ _ => he z hz)).le
   obtain ⟨z,hz,hne⟩ := hex
   obtain ⟨J,hc,hs⟩ := chosen ρ fam hz
   have hdeg := hbase.cost ((fam.g z).map ρ) (131071+D.natDegree) ((Polynomial.natDegree_map_le ..).trans (τ.fits z hz)) hne
@@ -109,11 +109,11 @@ theorem Trace.collectWide (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     rw [hG,map_mul,map_pow,lineX,eval_C]
     exact dvd_mul_right _ _
   have hr := (roots_bound (J:=univ) (μ:=v) (grid_inj ρ) hne (fun i _ => hroot i)).trans (Nat.le_refl _)
-  have hsum : (M-κ)*178334+(M-κ-n)*83810 ≤ (∑ i,(M-μ i)) + ∑ i,v i := by
+  have hsum : (M-κ)*178324+(M-κ-n)*83820 ≤ (∑ i,(M-μ i)) + ∑ i,v i := by
     have hi : (∑ _ : I,(M-κ-n)) = (M-κ-n)*262144 := by simp [IRSProfile.card_index,mul_comm]
-    have hj : (∑ i : I, if i∈J then min (M-κ) n else (0:ℕ)) = min (M-κ) n *178334 := by
+    have hj : (∑ i : I, if i∈J then min (M-κ) n else (0:ℕ)) = min (M-κ) n *178324 := by
       rw [←sum_filter,filter_mem_eq_inter,univ_inter,sum_const,hc,smul_eq_mul,mul_comm]
-    rw [show (M-κ)*178334+(M-κ-n)*83810=(M-κ-n)*262144+min (M-κ) n*178334 by omega,
+    rw [show (M-κ)*178324+(M-κ-n)*83820=(M-κ-n)*262144+min (M-κ) n*178324 by omega,
       ←hi,←hj,←sum_add_distrib,←sum_add_distrib]
     exact sum_le_sum (fun i _ => by unfold v val;split <;> omega)
   refine (Nat.add_le_add_right hsum _).trans ?_

@@ -25,8 +25,8 @@ variable {τ : ℚ} {z₀ : K} {J : Ideal R}
 variable {h : ℕ} {D : Settlement.Frame}
 theorem still_static (hp : P.IsPrime) (hd : dim (jetIdeal P) = 2)
     (hz : On g w₀ P Γ) (hs : Γ ⊆ Δ) (hx : jetMass P < 11)
-    (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hn : 250220000000000000 = Δ.card) (ht : Span72 h) :
-    (Γ.card:ℚ) ≤ Ruling.Tuned.trimRate 84044 * jetMass P ^ 3 := by
+    (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hn : 264940000000000000 = Δ.card) (ht : Span72 h) :
+    (Γ.card:ℚ) ≤ Ruling.Tuned.trimRate 84129 * jetMass P ^ 3 := by
   obtain ⟨f,hf,he⟩ := prime_view hp jet_inj
     (show dim (jetIdeal P) + 1 = Fintype.card (Fin 3) by rw [hd,Fintype.card_fin])
   change Prime (fromJet f) at hf
@@ -43,7 +43,7 @@ theorem still_static (hp : P.IsPrime) (hd : dim (jetIdeal P) = 2)
 theorem defective (hp : P.IsPrime) (hd : dim P = 2) (hm : ¬ TwoLight P)
     (hj : dim (jetIdeal P) = 2)
     (hz : On g w₀ P Γ) (hs : Γ ⊆ Δ)
-    (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hn : 250220000000000000 = Δ.card) (ht : Span72 h)
+    (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hn : 264940000000000000 = Δ.card) (ht : Span72 h)
     (h₁ : area5 P 2 ≤ D.surfaces) (h₂ : D.surfaces < 11*Settlement.p) :
     (Γ.card:ℚ) ≤ D.rate * area5 P 2 := by
   have hm' := jet_cost hp hm (hd.trans hj.symm)
@@ -58,15 +58,15 @@ theorem defective (hp : P.IsPrime) (hd : dim P = 2) (hm : ¬ TwoLight P)
   have hv := still_static hp hj hz hs hy pk hn ht
   have hb := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hx he 2) hx
   rw [←pow_succ] at hb
-  have hr : 155/100000*(D.surfaces/Settlement.p)^2*Settlement.scale/Settlement.p ≤ D.rate :=
+  have hr : 16/10000*(D.surfaces/Settlement.p)^2*Settlement.scale/Settlement.p ≤ D.rate :=
     le_max_right _ _
-  have hc : Ruling.Tuned.trimRate 84044 ≤ 155/100000*Settlement.scale := by
+  have hc : Ruling.Tuned.trimRate 84129 ≤ 16/10000*Settlement.scale := by
     norm_num [Ruling.Tuned.trimRate,Dual.V,Settlement.scale]
   calc
     _ ≤ _ := hv
     _ ≤ _ := mul_le_mul_of_nonneg_right hc (pow_nonneg hx 3)
-    _ ≤ _ := mul_le_mul_of_nonneg_left hb (by norm_num [Settlement.scale] : (0:ℚ) ≤ 155/100000*Settlement.scale)
-    _ = (155/100000*(D.surfaces/Settlement.p)^2*Settlement.scale/Settlement.p)*(Settlement.p*jetMass P) := by field_simp
+    _ ≤ _ := mul_le_mul_of_nonneg_left hb (by norm_num [Settlement.scale] : (0:ℚ) ≤ 16/10000*Settlement.scale)
+    _ = (16/10000*(D.surfaces/Settlement.p)^2*Settlement.scale/Settlement.p)*(Settlement.p*jetMass P) := by field_simp
     _ ≤ _ := mul_le_mul hr hm' (mul_nonneg hp₀.le hx)
       ((show (0:ℚ) ≤ 14175 by norm_num).trans (le_max_left _ _))
 
@@ -76,11 +76,11 @@ def budgetSide (D : Settlement.Frame) (J : Ideal R) :=
   D.rate * area5 J 2 + if includeSide J then bothFees J else 0
 
 theorem surplus (hp : P.IsPrime) (hd : dim P = 2)
-    (pk : Ruling.Tuned.Agreement g w₀ Δ h) (ht : Span72 h) (hn : 250220000000000000 = Δ.card)
+    (pk : Ruling.Tuned.Agreement g w₀ Δ h) (ht : Span72 h) (hn : 264940000000000000 = Δ.card)
     (hs : Γ ⊆ Δ) (hz : On g w₀ P Γ) (hb : ¬ Surface P)
     (ha : area5 P 2 ≤ D.surfaces) (hc : D.surfaces < 11*Settlement.p)
-    (h₅ : includeSide P → edgeCost S P 1 ≤ 2813875)
-    (h₆ : includeSide P → edgeCost T P 1 ≤ 31717083) :
+    (h₅ : includeSide P → edgeCost S P 1 ≤ 3160590)
+    (h₆ : includeSide P → edgeCost T P 1 ≤ 35650000) :
     (Γ.card:ℚ) ≤ budgetSide D P := by
   have h₀ := area5_floor hp hd
   have h₃' := area5_nn P 2

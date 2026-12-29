@@ -40,27 +40,27 @@ open Settlement Auction
 variable {i j : Bin} {h e f k : ℕ} {L : Layers (value M)}
 
 
-theorem peak_screen : checkList (bp0::peakLane) 11673472 15386 = true := by decide +kernel
-structure PeakReport (N : Net Ω (Fin 5)) (C : ℕ) (L : Layers (value 11673472))
+theorem peak_screen : checkList (bp0::peakLane) 11431922 15480 = true := by decide +kernel
+structure PeakReport (N : Net Ω (Fin 5)) (C : ℕ) (L : Layers (value 11431922))
     (i : Bin) (Γ : Finset K) (cut : K → Ideal R) where
   kept : Finset K
   sub : kept ⊆ keepOnly N C i Γ cut
   pick : Ideal R → Dual.Family
   active : Ideal R → Bool
   z : Ideal R → ℚ
-  debit : remain N C i Γ cut (∑ P ∈ sponsors N C i kept cut, (registerRow N C i (15386/1000) kept cut pick P).N)
-  reg : Register N C (15386/1000) i (sponsors N C i kept cut) active (registerRow N C i (15386/1000) kept cut pick)
-  src : FourSources Interval.billPeak N C L i (sponsors N C i kept cut) (registerRow N C i (15386/1000) kept cut pick)
+  debit : remain (965/1000) N C i Γ cut (∑ P ∈ sponsors N C i kept cut, (registerRow N C i (15480/1000) kept cut pick P).N)
+  reg : Register N C (15480/1000) i (sponsors N C i kept cut) active (registerRow N C i (15480/1000) kept cut pick)
+  src : FourSources Interval.billPeak N C L i (sponsors N C i kept cut) (registerRow N C i (15480/1000) kept cut pick)
   grid : ∀ a ∈ (Peak.sale i).lots, GridBound (sponsors N C i kept cut)
-    (fun P => Peak.row (registerRow N C i (15386/1000) kept cut pick P) (z P) a.slot) a
+    (fun P => Peak.row (registerRow N C i (15480/1000) kept cut pick P) (z P) a.slot) a
   classified : ∀ P ∈ sponsors N C i kept cut, Peak.Classified (Peak.venue i)
-    (registerRow N C i (15386/1000) kept cut pick P) (z P)
+    (registerRow N C i (15480/1000) kept cut pick P) (z P)
 
-theorem PeakReport.bound {tab : Layers (value 11673472)}
+theorem PeakReport.bound {tab : Layers (value 11431922)}
     (r : PeakReport N C tab i Γ cut) (sel : Assignment N C (gateTime j) g w₀ Γ cut)
-    (s : Selection N G C (15386/1000) tab 6199157 (bp0::peakLane) i j)
-    (hs : (mkFrame 11673472 15386 i j).safe (peakCost i))
-    (u : Ruling.Tuned.Agreement g w₀ Γ h) (hh : Span72 h) (hn : 250220000000000000 = Γ.card) : False := by
+    (s : Selection N G C (15480/1000) tab 5135242 (bp0::peakLane) i j)
+    (hs : (mkFrame 11431922 15480 i j).safe (peakCost i))
+    (u : Ruling.Tuned.Agreement g w₀ Γ h) (hh : Span72 h) (hn : 264940000000000000 = Γ.card) : False := by
   have ht : median < value i.stop := lt_of_eq_of_lt
     (show median=mid by norm_num [median,mid,value,rat]) hs.2.2.1
   have keep := sel.keep ht
@@ -73,7 +73,8 @@ theorem PeakReport.bound {tab : Layers (value 11673472)}
   · intro a ha
     obtain ⟨n,w,ℓ,lo,hi,hg,hm,hc⟩ := r.grid a ha
     exact Lot.of_grid hg hm hc
-  rcases sel.balance s hs peak_screen u hh hn r.debit with h|⟨tag,h⟩
+  rcases sel.balance s hs peak_screen u hh hn r.debit
+    (by norm_num [Frame.fixedCharge,mkFrame]) with h|⟨tag,h⟩
   · exact Or.inl h
   exact Or.inr ⟨h,Peak.shadow r.reg s.survey s.located r.src tag⟩
 
@@ -88,13 +89,13 @@ open Iris71.Certificate.Corridor.Section
 open Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 open scoped Classical
 def PeakReported : Prop :=
-  ∀ {g w t h m}, Ruling.Tuned.Agreement g w t h → 250220000000000000 = t.card →
-    1008 ≤ h → h ≤ 1081 → 883 ≤ m → m ≤ h →
+  ∀ {g w t h m}, Ruling.Tuned.Agreement g w t h → 264940000000000000 = t.card →
+    1004 ≤ h → h ≤ 1126 → 0 ≤ m → m ≤ h →
     Catalog.Tight5 g w t h m → Iris71.Geo.Radial.Sextic.Catalog.Price6 g w t h m →
-    (∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m → Atlas71.Lift.HasMixedLift g w t h τ C) →
-    ∀ {N : Net Ω (Fin 5)} {tab : Layers (value 11673472)} {i j : Bin},
-    Selection N (3*h*15386) (3*h*1000) (15386/1000) tab 6199157 (bp0::peakLane) i j →
-    (Settlement.mkFrame 11673472 15386 i j).safe (Settlement.peakCost i) →
+    (∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47255+h ≤ τ+2*m → Atlas71.Lift.HasMixedLift g w t h τ C) →
+    ∀ {N : Net Ω (Fin 5)} {tab : Layers (value 11431922)} {i j : Bin},
+    Selection N (3*h*15480) (3*h*1000) (15480/1000) tab 5135242 (bp0::peakLane) i j →
+    (Settlement.mkFrame 11431922 15480 i j).safe (Settlement.peakCost i) →
     (∀ z ∈ t, N.top (RingHom.ker (MvPolynomial.aeval (R:=Ω) (point g w z))) = 0) →
     ∀ cut, Assignment N (3*h*1000) (gateTime j) g w t cut → Nonempty (PeakReport N (3*h*1000) tab i t cut)
 
@@ -181,8 +182,6 @@ theorem enrolled : ∀ i ∈ bp0 :: peakLane, Enrolled i := by
     add_book (i:=bp54) ⟨pkg54,verified54⟩ <|
     add_book (i:=bp55) ⟨pkg55,verified55⟩ <|
     add_book (i:=bp56) ⟨pkg56,verified56⟩ <|
-    add_book (i:=bp57) ⟨pkg57,verified57⟩ <|
-    add_book (i:=bp58) ⟨pkg58,verified58⟩ <|
     fun j hj => by simp at hj
 end Iris71.Certificate.Corridor.Auction.Peak
 end

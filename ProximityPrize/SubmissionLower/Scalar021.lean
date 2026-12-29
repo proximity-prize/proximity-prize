@@ -463,7 +463,7 @@ theorem fit (hg : Gauge B b u l s) (ht : 0 ≤ τ) (hε : 0 < ε) (hf : 0 < f) :
   have hκ : 0 ≤ κ := le_trans (hg.mixed_eq b u ▸ charge_nonneg hg.toRoom l b u b u) h.cap
   have hd : 0 ≤ density f n + κ / 2 := add_nonneg (mul_nonneg (div_nonneg (by norm_num) hf.le) (Nat.cast_nonneg n)) (by linarith only [hκ])
   have hc := charge_nonneg hg.toRoom l b u (a+3) (w+3)
-  have hm : 117485*charge B l b u (a+3) (w+3)*τ*(density f n + κ/2) ≤
+  have hm : 117540*charge B l b u (a+3) (w+3)*τ*(density f n + κ/2) ≤
       117630*charge B l b u (a+3) (w+3)*τ*(density f n + κ/2) := by
     have h0 : 0 ≤ charge B l b u (a+3) (w+3)*τ*(density f n + κ/2) := mul_nonneg (mul_nonneg hc ht) hd
     linarith only [h0]

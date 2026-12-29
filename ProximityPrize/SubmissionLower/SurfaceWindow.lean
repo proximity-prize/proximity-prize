@@ -37,7 +37,7 @@ theorem joint_degree (hd : dim I = 2) (hr : Prime R)
 
 theorem window {a b : ℚ} {m : ℕ}
     (ha : 0 < a) (ha' : a ≤ 1610000) (hm : a ≤ 210*m)
-    (hb : 40000 ≤ b) (hb' : b ≤ 8150*a) :
+    (hb : 40000 ≤ b) (hb' : b ≤ 8160*a) :
     ∃ n c k j : ℕ, 2*n ≤ k*96 ∧ k+j ≤ 78750 ∧ j ≤ 31000 ∧ c ≤ m ∧ c ≤ n/4 ∧
       (n:ℚ)*a < j*b ∧ ((n:ℚ)*b+1 < c*(n:ℚ)^2/3 ∨
         c ≤ n/20 ∧ (n:ℚ)*b+1 < 19*c*(n:ℚ)^2/40) := by
@@ -85,7 +85,7 @@ theorem tangent_mid [CharP E 2130706433] [Infinite E] (h : Trace B P T j l s v r
     (hr' : pderiv 3 R ≠ 0) (h₀ : R.totalDegree ≤ 210)
     (hh : H ∈ I) (hh' : pderiv 3 H ∉ I)
     (ha : affineDegree I ≤ 1610000)
-    (hz : 40000 ≤ affineDegree P) (hx : affineDegree P ≤ 8150*affineDegree I)
+    (hz : 40000 ≤ affineDegree P) (hx : affineDegree P ≤ 8160*affineDegree I)
     (hs : 96 ≤ s) (hv : 96 ≤ v) (hf : 78750 ≤ r) : Tangent D P := by
   have he := Projection.base_dim hi hd hh hh'
   have hb : (Projection.base I).IsPrime := Ideal.comap_isPrime _ _

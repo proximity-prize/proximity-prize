@@ -286,7 +286,7 @@ open Tests
 def plainGross (b u a w : ℕ) : ℕ :=
   let s := plainHorizontal b u
   let t := vertical u
-  117485 ^ 2 * t * ((6*u*a+6*w*b)*t+12*u*w*s-11*u*w*t)
+  117540 ^ 2 * t * ((6*u*a+6*w*b)*t+12*u*w*s-11*u*w*t)
 
 def plainBill (b u a w : ℕ) : ℕ := (plainGross b u a w + 35999999)/36000000
 
@@ -321,14 +321,14 @@ structure plainOffer (b u a w l e p : ℕ) (k y : ℚ) : Prop where
   above : 1007*k<y
   cap : y≤1007*l
   gain : Cut p (1007*(plainBoth b u a w l+plainDrift b u l)) (plainDrift b u l)
-    (1007*plainBoth b u a w l*47263) y (y-1007*k) y (y/1007)
+    (1007*plainBoth b u a w l*47253) y (y-1007*k) y (y/1007)
   bend : Cut p (1007*(plainBoth b u a w l+plainDrift b u l)) (plainDrift b u l)
     (1007*plainBoth b u a w l*hazard u) y (y-1007*k) e (y/1007)
 def plainNodeTest (b u a w l e p k y : ℕ) :=
   let m := plainBoth b u a w l
   let n := plainDrift b u l
   decide (1007*k<y ∧ y≤1007*l) &&
-    oldCutTest p (1007*(m+n)) n (1007*m*47263) y (y-1007*k) y y &&
+    oldCutTest p (1007*(m+n)) n (1007*m*47253) y (y-1007*k) y y &&
     oldCutTest p (1007*(m+n)) n (1007*m*hazard u) y (y-1007*k) e y
 
 theorem plainNode_sound (he : 0<e) (h : plainNodeTest b u a w l e p k j=true) :
@@ -342,14 +342,14 @@ theorem plainNode_sound (he : 0<e) (h : plainNodeTest b u a w l e p k j=true) :
   exact ⟨Nat.cast_nonneg _,by exact_mod_cast ha,by exact_mod_cast hb,hx,hy⟩
 
 theorem plainOffer.slope {y : ℚ} (he : 0<e) (h : plainOffer b u a w l e p k y) :
-    ∃ κ μ τ : ℚ,47263≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 1007=κ*μ ∧
+    ∃ κ μ τ : ℚ,47253≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 1007=κ*μ ∧
       κ*(μ*τ)=y ∧ hazard u*(μ*τ)≤e ∧
       Slash p (plainBoth b u a w l) (plainDrift b u l) k μ τ := by
   have h₀ := h.above
   have h₁ := h.cap
   have hy : 0<y := lt_of_le_of_lt (by positivity) h₀
-  let κ : ℚ := max 47263 ((hazard u:ℚ)*y/e)
-  have hk : 47263≤κ := le_max_left ..
+  let κ : ℚ := max 47253 ((hazard u:ℚ)*y/e)
+  have hk : 47253≤κ := le_max_left ..
   have hk' : 0<κ := lt_of_lt_of_le (by norm_num) hk
   refine ⟨κ,1007/κ,y/1007,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
     ?_,?_,?_,oldSlash hy he h.gain h.bend⟩

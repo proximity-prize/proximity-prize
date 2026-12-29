@@ -64,21 +64,19 @@ def sale (i : Bin) : Scheme :=
   if i.lo = 7537 then lots53 else
   if i.lo = 7549 then lots54 else
   if i.lo = 7645 then lots55 else
-  if i.lo = 7800 then lots56 else
-  if i.lo = 8100 then lots57 else
-  lots58
+  lots56
 theorem auctionOk : (bp0::peakLane).all
     (fun i => legal (sale i) i.hi (Settlement.peakCost i)) = true := by decide +kernel
 
 theorem below {ι : Type*} {I : Finset ι} {r : ι → Entry} {z : ι → ℚ} {i j : Bin}
     (hi : i ∈ bp0::peakLane)
-    (hf : (Settlement.mkFrame 11673472 15386 i j).safe (Settlement.peakCost i))
+    (hf : (Settlement.mkFrame 11431922 15480 i j).safe (Settlement.peakCost i))
     (hq : (∑ a ∈ I, (r a).Q) ≤ rat 200 i.hi)
     (hgrid : ∀ a ∈ (sale i).lots, a.Full I (fun v => row (r v) (z v) a.slot))
     (hrow : ∀ a ∈ I, ∃ x : Quote, Applies x (r a) (z a) ∧ 10000000000000000 ≤ score x (sale i))
     {card : ℕ} (he : (card:ℚ)/Settlement.scale ≤
-      (∑ a ∈ I, (r a).N)+(Settlement.mkFrame 11673472 15386 i j).bill) :
-    card < 250220000000000000 := by
+      (∑ a ∈ I, (r a).N)+(Settlement.mkFrame 11431922 15480 i j).bill) :
+    card < 264940000000000000 := by
   have bound := settle (List.all_eq_true.mp auctionOk i hi) hgrid hrow hq
   obtain ⟨_,_,_,_,_,_,_,_,_,_,hb⟩ := hf
   apply (Nat.cast_lt (α:=ℚ)).mp

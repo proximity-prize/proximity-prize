@@ -59,7 +59,7 @@ theorem mixedIndex14 {F : MvPolynomial Coord E} (hm : pderiv 2 (pderiv 3 F)≠0)
   omega
 
 theorem Trace.lin14 {gap parity : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
-    (hh : PrimeCase fam jets R H) (hd : 705<D.natDegree)
+    (hh : PrimeCase fam jets R H)
     (hgate : floorCash (Raw.index H) ≤ cash H.totalDegree (Raw.index H))
     (hu : Raw.index H=6) (ht : Clipped.endWeight H≤1)
     (hmix : pderiv 2 (pderiv 3 (toE H))≠0)
@@ -79,7 +79,7 @@ theorem Trace.lin14 {gap parity : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam
   rw [Aster71.Step14.Sheet.line,Bool.and_eq_true,Bool.and_eq_true,decide_eq_true_eq] at htest
   obtain ⟨⟨⟨_,hb₁,hw₁,hj⟩,hpage⟩,hrest⟩ := htest
   obtain ⟨page,permit,hchain⟩ := Affine.linearPage_basic hpage
-  have hwin' : x.basic (f.fund j) H.totalDegree (Raw.index H) j sheet.a sheet.w sheet.z sheet.p
+  have hwin' : x.basic (f.fundFor j x) H.totalDegree (Raw.index H) j sheet.a sheet.w sheet.z sheet.p
       (sheet.tip f) (sheet.edge f) sheet.l sheet.d sheet.c=true := hwin
   obtain ⟨hguard,hstep,hallow,plan⟩ := Bevel.Window.basic_sound hwin' τ.tight hl hr
     (altitude_degree _ hh.prime.ne_zero)
@@ -96,7 +96,7 @@ theorem Trace.lin14 {gap parity : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam
   have hw := le_antisymm hq (Plane.mixed_widthLin hmix)
   obtain ⟨L,hL',hAL,φ,hφ,hff⟩ := field hh.full.prime
   choose μ hμ using fun i => precision_exists hh.toAtom (grid ρ i) (word ρ fam i)
-  have hdue := τ.grant g hh hm hd rfl rfl hs (by intro h; cases h) (fun _ => ⟨hu,ht⟩) hE hO hμ
+  have hdue := τ.grant g hh hm  rfl rfl hs (by intro h; cases h) (fun _ => ⟨hu,ht⟩) (by intro h; cases h) (by intro h; cases h) hE hO hμ x
   have hpay := Bevel.Window.licensed hguard hr hdue
   have ht₀ : Clipped.endWeight H≤sheet.tip f ∧
       (Clipped.endWeight H=sheet.tip f ∨ sheet.w-Raw.index H≤sheet.z-sheet.tip f) ∧

@@ -186,7 +186,7 @@ theorem Trace.flat_rate [CharP E 2130706433]
     (ht : Tangent ((planeMotion d R).differential d) G)
     (h₁ : (planeMotion d R).Small B₀.S s) (h₂ : (planeMotion d R).Small B₀.T v₀)
     (hreg : ∀ z ∈ T, (planeMotion d R).Regular d (j₀ z))
-    (hR : R ∈ G) (hpR : Prime R) (hdeg : R.totalDegree ≤ 251)
+    (hR : R ∈ G) (hpR : Prime R) (hdeg : R.totalDegree ≤ 256)
     (hRk : ShortEq k R) (hact : active R 2) (hneq : ∀ z ∈ T, eval (j₀ z) (pderiv 2 R) ≠ 0)
     (hcheck : (planeMotion d R).check d b ι (ν Polynomial.X) n r.x ∉ G) :
     RateCap (B₀.chart E) G T j₀ (fun _ => 1) 1 (79200/(l:ℚ)) := by
@@ -283,7 +283,7 @@ variable {b₀ u₀ : ℕ} {w₀ : K → ℕ} {a₀ : ℚ}
 
 
 def planeFee (s v : ℕ) : ℕ :=
-  if 96 ≤ s ∧ 96 ≤ v ∧ s ≤ 438 then 5954500000 else 7687000000
+  if 96 ≤ s ∧ 96 ≤ v ∧ s ≤ 438 then 5954500000 else 7696000000
 
 theorem planeFee_pos (s v : ℕ) : 0 < planeFee s v := by
   unfold planeFee
@@ -295,7 +295,7 @@ theorem thin_surface (hm : Model B₀ R b₀ u₀)
     (hvar : i₀ ∈ R.vars) (ha : active R i₀) (hi : i₀ < 3)
     (hz : ∀ z ∈ T, ∀ i : Coord, i₀ < i → j₀ z i = 0)
     (hs : Speeds B₀ 6 s v₀) (hb : 2*(b₀-1) ≤ s) (hw : 2*(u₀-i₀.val)+1 ≤ v₀)
-    (hdeg : b₀ ≤ 251) (hR : ShortEq k R) :
+    (hdeg : b₀ ≤ 256) (hR : ShortEq k R) :
     RateCap (B₀.chart E) (Ideal.span {R}) T j₀ (fun _ => 1) 2 ((planeFee s v₀:ℚ)/(6:ℚ)^2) := by
   have hl : Law R i₀ b₀ u₀ := ⟨hm.law.ordinary,hm.law.index,ha⟩
   have hβ := hr.bounds.2.2.2.2.2.2.2.2.2.1
@@ -307,7 +307,7 @@ theorem thin_surface (hm : Model B₀ R b₀ u₀)
   let U := incident P T j₀
   let C₀ := (r.c+1:ℚ)/6
   let A := if 96 ≤ s ∧ 96 ≤ v₀ ∧ s ≤ 438 then (5954300000:ℚ)/6^2 else C₀*((r.surface:ℚ)/6)
-  have hc' : (r.c:ℚ)+1 ≤ 117485 := by exact_mod_cast (show r.c+1 ≤ 117485 by have := hr.tight;omega)
+  have hc' : (r.c:ℚ)+1 ≤ 117540 := by exact_mod_cast (show r.c+1 ≤ 117540 by have := hr.tight;omega)
   have ha' : C₀*(49584/6) ≤ A := by
     unfold A
     split
@@ -399,7 +399,7 @@ theorem thin_surface (hm : Model B₀ R b₀ u₀)
         (hm.law.ordinary.trans hdeg) hR ha (fun z hz => (mem_filter.mp hz).2) hneq
       have hm' : (79200/(6:ℚ))*(r.surface/6) ≤ A := by
         rw [show A = (5954300000:ℚ)/6^2 from if_pos hsp]
-        linarith only [show (r.surface:ℚ) ≤ 75122 by exact_mod_cast hr.ceiling]
+        linarith only [show (r.surface:ℚ) ≤ 75164 by exact_mod_cast hr.ceiling]
       have heavy : Heavy B₀ P S j₀ s v₀ 6 (79200/(6:ℚ)) r.surface :=
         ⟨hprime,hdim,fun z hu => hv z (hS hu),hs.pos,hs.horizontal,hs.vertical,
           by norm_num,hc₂,fun h₀ => h' (cap_mono h₀ (fun _ => le_rfl)
@@ -420,7 +420,7 @@ theorem Model.thin
     (hvar : i₀ ∈ R.vars) (ha : active R i₀) (hi : i₀ < 3)
     (ht : T.Nonempty) (he : ∀ z ∈ T,eval (j₀ z) R = 0)
     (hs : Speeds B₀ 6 s v₀) (hb : 2*(b₀-1) ≤ s) (hw : 2*(u₀-i₀.val)+1 ≤ v₀)
-    (hdeg : b₀ ≤ 251) :
+    (hdeg : b₀ ≤ 256) :
     (T.card:ℚ) ≤ ((planeFee s v₀:ℚ)/(6:ℚ)^2) * mixed B₀.a B₀.b b₀ u₀ 1 3 := by
   have hn := hd.length
   have h₀ := frozen hj i₀

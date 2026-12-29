@@ -44,7 +44,7 @@ structure Offer (b u a w l e : ℕ) (k y : ℚ) : Prop where
   above : 1007*k<y
   cap : y≤1007*l
   gain : Cut (fuel b u) (1007*(both b u a w l+drift b u l)) (drift b u l)
-    (1007*both b u a w l*47263) y (y-1007*k) y (y/1007)
+    (1007*both b u a w l*47253) y (y-1007*k) y (y/1007)
   bend : Cut (fuel b u) (1007*(both b u a w l+drift b u l)) (drift b u l)
     (1007*both b u a w l*hazard u) y (y-1007*k) e (y/1007)
 
@@ -95,7 +95,7 @@ def nodeTest (b u a w l e k y : ℕ) :=
   let m := both b u a w l
   let n := drift b u l
   decide (1007*k<y ∧ y≤1007*l) &&
-    cutTest (fuel b u) (1007*(m+n)) n (1007*m*47263) y (y-1007*k) y y &&
+    cutTest (fuel b u) (1007*(m+n)) n (1007*m*47253) y (y-1007*k) y y &&
     cutTest (fuel b u) (1007*(m+n)) n (1007*m*hazard u) y (y-1007*k) e y
 
 theorem node_sound (he : 0<e) (h : nodeTest b u a w l e k j=true) :
@@ -112,9 +112,9 @@ def Slash (c m n k : ℕ) (μ τ : ℚ) :=
   ((m:ℚ)+n)/(τ*τ)+n/τ+m/(μ*τ*(τ-k))<c
 
 theorem slash (hp : 0<y) (he : 0<e)
-    (hc : Cut c (1007*(m+n)) n (1007*m*47263) y (y-1007*k) y (y/1007))
+    (hc : Cut c (1007*(m+n)) n (1007*m*47253) y (y-1007*k) y (y/1007))
     (hd : Cut c (1007*(m+n)) n (1007*m*t) y (y-1007*k) e (y/1007)) :
-    Slash c m n k (1007/max 47263 ((t:ℚ)*y/e)) (y/1007) := by
+    Slash c m n k (1007/max 47253 ((t:ℚ)*y/e)) (y/1007) := by
   unfold Cut at hc hd
   have hpay : (((1007*(m+n):ℕ):ℚ))/(y*(y/1007))=((m:ℚ)+n)/((y/1007)*(y/1007)) := by
     push_cast
@@ -143,14 +143,14 @@ theorem slash (hp : 0<y) (he : 0<e)
       field_simp
 
 theorem Offer.slope (he : 0<e) (h : Offer b u a w l e k y) :
-    ∃ κ μ τ : ℚ,47263≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 1007=κ*μ ∧
+    ∃ κ μ τ : ℚ,47253≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 1007=κ*μ ∧
       κ*(μ*τ)=y ∧ hazard u*(μ*τ)≤e ∧
       Slash (fuel b u) (both b u a w l) (drift b u l) k μ τ := by
   have h₀ := h.above
   have h₁ := h.cap
   have hy : 0<y := lt_of_le_of_lt (by positivity) h₀
-  let κ : ℚ := max 47263 ((hazard u:ℚ)*y/e)
-  have hk : 47263≤κ := le_max_left ..
+  let κ : ℚ := max 47253 ((hazard u:ℚ)*y/e)
+  have hk : 47253≤κ := le_max_left ..
   have hk' : 0<κ := lt_of_lt_of_le (by norm_num) hk
   refine ⟨κ,1007/κ,y/1007,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
     ?_,?_,?_,slash hy he h.gain h.bend⟩
@@ -319,7 +319,7 @@ structure OfferF (b u a w l e : ℕ) (k y : ℚ) : Prop where
   above : 1007*k<y
   cap : y≤1007*l
   gain : Cut (fuel b u) (1007*(both b u a w l+drift b u l)) (drift b u l)
-    (39*1007*both b u a w l*47263) y (y-1007*k) (38*y+40*1007*k) (y/1007)
+    (39*1007*both b u a w l*47253) y (y-1007*k) (38*y+40*1007*k) (y/1007)
   bend : Turn (fuel b u) (both b u a w l) (drift b u l)
     (both b u a w l*hazard u) k (y-1007*k) e (y/1007)
 
@@ -356,7 +356,7 @@ def nodeTestF (b u a w l e k y : ℕ) :=
   let m := both b u a w l
   let n := drift b u l
   decide (0<k ∧ 1007*k<y ∧ y≤1007*l) &&
-    cutTest (fuel b u) (1007*(m+n)) n (39*1007*m*47263) y (y-1007*k) (38*y+40*1007*k) y &&
+    cutTest (fuel b u) (1007*(m+n)) n (39*1007*m*47253) y (y-1007*k) (38*y+40*1007*k) y &&
     cutTest (fuel b u) (1007*(m+n)) n (39*1007*(m*hazard u)*y) y (y-1007*k) ((38*y+40*1007*k)*e) y
 
 theorem node_soundF (he : 0<e) (h : nodeTestF b u a w l e k j=true) :
@@ -373,9 +373,9 @@ def SlashF (c m n k : ℕ) (μ τ : ℚ) :=
   ((m:ℚ)+n)/(τ*τ)+n/τ+m/(μ*Gauge.shiftWidth μ τ k*(τ-k))<c
 
 theorem slashF (hk : (0:ℚ)<k) (hp : 1007*k<y) (he : 0<e)
-    (hc : Cut c (1007*(m+n)) n (39*1007*m*47263) y (y-1007*k) (38*y+40*1007*k) (y/1007))
+    (hc : Cut c (1007*(m+n)) n (39*1007*m*47253) y (y-1007*k) (38*y+40*1007*k) (y/1007))
     (hd : Turn c m n (m*t) (k:ℚ) (y-1007*k) e (y/1007)) :
-    SlashF c m n k (1007/max 47263 ((t:ℚ)*y/e)) (y/1007) := by
+    SlashF c m n k (1007/max 47253 ((t:ℚ)*y/e)) (y/1007) := by
   unfold Cut at hc
   have hpay : (((1007*(m+n):ℕ):ℚ))/(y*(y/1007))=((m:ℚ)+n)/((y/1007)*(y/1007)) := by
     push_cast
@@ -387,8 +387,8 @@ theorem slashF (hk : (0:ℚ)<k) (hp : 1007*k<y) (he : 0<e)
   have hf := sub_pos.mpr hp
   have he' : (0:ℚ)<e := by exact_mod_cast he
   have hR : y/1007-k=(y-1007*k)/1007 := by ring
-  have hsmall : (1007:ℚ)/max 47263 ((t:ℚ)*y/e) ≤ 1/46 := by
-    have hm : (47263:ℚ) ≤ max 47263 ((t:ℚ)*y/e) := le_max_left ..
+  have hsmall : (1007:ℚ)/max 47253 ((t:ℚ)*y/e) ≤ 1/46 := by
+    have hm : (47253:ℚ) ≤ max 47253 ((t:ℚ)*y/e) := le_max_left ..
     rw [div_le_iff₀ (lt_of_lt_of_le (by norm_num) hm)]
     linarith only [hm]
   rw [show (38:ℚ)*(y-1007*k)+78*1007*k=38*y+40*1007*k by ring] at hd
@@ -410,14 +410,14 @@ theorem slashF (hk : (0:ℚ)<k) (hp : 1007*k<y) (he : 0<e)
     <;> ring
 
 theorem OfferF.slope (he : 0<e) (h : OfferF b u a w l e k y) :
-    ∃ κ μ τ : ℚ,47263≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 1007=κ*μ ∧
+    ∃ κ μ τ : ℚ,47253≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 1007=κ*μ ∧
       κ*(μ*τ)=y ∧ hazard u*(μ*τ)≤e ∧
       SlashF (fuel b u) (both b u a w l) (drift b u l) k μ τ := by
   have h₀ := h.above
   have h₁ := h.cap
   have hy : 0<y := lt_of_le_of_lt (by positivity) h₀
-  let κ : ℚ := max 47263 ((hazard u:ℚ)*y/e)
-  have hk : 47263≤κ := le_max_left ..
+  let κ : ℚ := max 47253 ((hazard u:ℚ)*y/e)
+  have hk : 47253≤κ := le_max_left ..
   have hk' : 0<κ := lt_of_lt_of_le (by norm_num) hk
   refine ⟨κ,1007/κ,y/1007,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
     ?_,?_,?_,slashF h.step h.above he h.gain h.bend⟩

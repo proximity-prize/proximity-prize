@@ -135,15 +135,15 @@ open Aster71.Contact.Triple
 local notation "pd" => MvPolynomial.pderiv
 
 theorem Trace.second_reserve (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
-    (hh : PrimeCase fam jets R H) (hu : Raw.index H=6)
+    (hh : PrimeCase fam jets R H) (hu : 6 ≤ Raw.index H ∧ Raw.index H ≤ 7)
     (ht : Clipped.endWeight H=2)
     (hp : ∀ i,Precision (grid ρ i) (word ρ fam i) H (μ i)) :
-    ∀ M, M≤7 → (M-1)*178334+2*(131071+D.natDegree) ≤
+    ∀ M, M≤7 → (M-1)*178324+2*(131071+D.natDegree) ≤
       (∑ i,(M-μ i)) + altitude (131071+D.natDegree) H := by
   intro M hM
   let F := pd 3 (pd 3 H)
   have hn : F ≠ 0 := second_ne ht
-  have hw : Raw.index F ≤ 0 := index_lo 3 (index_lo 3 hu.le)
+  have hw : Raw.index F ≤ 1 := index_lo 3 (index_lo 3 hu.2)
   have drop (i : Coord) (F : Form k) : (pd i F).totalDegree ≤ F.totalDegree := by
     apply Finset.sup_le
     intro x hx
@@ -153,7 +153,7 @@ theorem Trace.second_reserve (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
       le_totalDegree (mem_support_iff.mpr (left_ne_zero_of_mul he))
     rw [map_add Finsupp.degree] at hl
     exact (Nat.le_add_right _ _).trans hl
-  have hb : F.totalDegree ≤ 251 :=
+  have hb : F.totalDegree ≤ 256 :=
     (drop 3 _).trans ((drop 3 _).trans (hh.toAtom.degree g.seed))
   have hd : ¬ H ∣ F := by
     intro h
@@ -163,13 +163,13 @@ theorem Trace.second_reserve (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
   have hex : ∃ z∈fam.labels, eval (state ((fam.g z).map ρ)) F ≠ 0 := by
     by_contra! he
     exact hh.high.not_ge (regular_section hh.toRich table.toSetup
-      (full_box.mpr ⟨hb,hw.trans (by decide : 0≤109)⟩) hd (fun z hz _ _ => he z hz)).le
+      (full_box.mpr ⟨hb,hw.trans (by decide : 1≤111)⟩) hd (fun z hz _ _ => he z hz)).le
   obtain ⟨z,hz,hne⟩ := hex
   obtain ⟨J,hc,hs⟩ := chosen ρ fam hz
   have hdeg := read_degree (P:=(fam.g z).map ρ) ((Polynomial.natDegree_map_le ..).trans (τ.fits z hz)) F
   have hr := roots_bound (J:=J) (μ:=fun i => min (μ i) 7-1) (grid_inj ρ) hne
     (fun i hi => read_order (hs i hi) (second_drop (hp i).divides))
-  have hsum : (M-1)*178334 ≤ (∑ i∈J,(M-μ i)) + ∑ i∈J,(min (μ i) 7-1) := by
+  have hsum : (M-1)*178324 ≤ (∑ i∈J,(M-μ i)) + ∑ i∈J,(min (μ i) 7-1) := by
     rw [←hc,mul_comm (M-1),←smul_eq_mul,←sum_const,←sum_add_distrib]
     exact sum_le_sum (fun i _ => by omega)
   have hfull := sum_le_univ_sum_of_nonneg (s:=J) (f:=fun i => M-μ i) (fun _ => Nat.zero_le _)
@@ -212,8 +212,8 @@ local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
 namespace Triple
 local notation "pd" => MvPolynomial.pderiv
 
-theorem flat_crest (hu : Raw.index H ≤ 6) (hd : H.totalDegree ≤ 251) :
-    (crest H).totalDegree ≤ 251 ∧ Raw.index (crest H) ≤ 0 := by
+theorem flat_crest (hu : Raw.index H ≤ 6) (hd : H.totalDegree ≤ 256) :
+    (crest H).totalDegree ≤ 256 ∧ Raw.index (crest H) ≤ 0 := by
   have drop (i : Coord) (F : Form k) : (pd i F).totalDegree ≤ F.totalDegree := by
     apply Finset.sup_le
     intro x hx
@@ -223,16 +223,16 @@ theorem flat_crest (hu : Raw.index H ≤ 6) (hd : H.totalDegree ≤ 251) :
       le_totalDegree (mem_support_iff.mpr (left_ne_zero_of_mul he))
     rw [map_add Finsupp.degree] at hl
     exact (Nat.le_add_right _ _).trans hl
-  have hd' (i j q : Coord) : (pd i (pd j (pd q H))).totalDegree ≤ 251 :=
+  have hd' (i j q : Coord) : (pd i (pd j (pd q H))).totalDegree ≤ 256 :=
     (drop i _).trans ((drop j _).trans ((drop q H).trans hd))
   have hb (i j q : Coord) (hv : i.val+j.val+q.val=6) :
-      pd i (pd j (pd q H)) ∈ box k 251 0 0 := by
+      pd i (pd j (pd q H)) ∈ box k 256 0 0 := by
     have ht := index_lo i (index_lo j (index_lo q hu))
     exact full_box.mpr ⟨hd' _ _ _,by omega⟩
   apply full_box.mp
   unfold crest
   have step (i j q : Coord) (hv : i.val+j.val+q.val=6) (t : ℕ) :
-      (t:Form k)* pd i (pd j (pd q H)) ∈ box k 251 0 0 := by
+      (t:Form k)* pd i (pd j (pd q H)) ∈ box k 256 0 0 := by
     induction t with
     | zero => rw [Nat.cast_zero,zero_mul];exact Submodule.zero_mem _
     | succ t ih => rw [Nat.cast_succ,add_mul,one_mul];exact Submodule.add_mem _ ih (hb i j q hv)
@@ -318,7 +318,7 @@ open Aster71.Contact.Triple
 theorem Trace.crest_reserve (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hh : PrimeCase fam jets R H) (hu : Raw.index H=6) (hn : crest H≠0)
     (hp : ∀ i,Precision (grid ρ i) (word ρ fam i) H (μ i)) (M : ℕ) (hM : M≤8) :
-    (M-2)*178334+3*(131071+D.natDegree) ≤
+    (M-2)*178324+3*(131071+D.natDegree) ≤
       (∑ i,(M-μ i)) + altitude (131071+D.natDegree) H := by
   obtain ⟨hb,hw⟩ := flat_crest hu.le (hh.toAtom.degree g.seed)
   have hd : ¬ H ∣ crest H := by
@@ -329,13 +329,13 @@ theorem Trace.crest_reserve (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
   have hex : ∃ z∈fam.labels, eval (state ((fam.g z).map ρ)) (crest H) ≠ 0 := by
     by_contra! he
     exact hh.high.not_ge (regular_section hh.toRich table.toSetup
-      (full_box.mpr ⟨hb,hw.trans (by decide : 0≤109)⟩) hd (fun z hz _ _ => he z hz)).le
+      (full_box.mpr ⟨hb,hw.trans (by decide : 0≤111)⟩) hd (fun z hz _ _ => he z hz)).le
   obtain ⟨z,hz,hne⟩ := hex
   obtain ⟨J,hc,hs⟩ := chosen ρ fam hz
   have hdeg := crest_height ((Polynomial.natDegree_map_le ..).trans (τ.fits z hz)) hne
   have hr := roots_bound (J:=J) (μ:=fun i => min (μ i) 8-2) (grid_inj ρ) hne
     (fun i hi => read_order (hs i hi) (crest_drop hu.le (hp i).divides))
-  have hsum : (M-2)*178334 ≤ (∑ i∈J,(M-μ i)) + ∑ i∈J,(min (μ i) 8-2) := by
+  have hsum : (M-2)*178324 ≤ (∑ i∈J,(M-μ i)) + ∑ i∈J,(min (μ i) 8-2) := by
     rw [←hc,mul_comm (M-2),←smul_eq_mul,←sum_const,←sum_add_distrib]
     exact sum_le_sum (fun i _ => by omega)
   have hfull := sum_le_univ_sum_of_nonneg (s:=J) (f:=fun i => M-μ i) (fun _ => Nat.zero_le _)
@@ -549,7 +549,7 @@ theorem Trace.fourth_low_reserve (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (ht : Clipped.endWeight H=2) (hz : fourth H=0)
     (hl : (pd 3 (pd 3 H)).totalDegree ≤ 7)
     (hp : ∀ i,Precision (grid ρ i) (word ρ fam i) H (μ i)) :
-    2*262144+5*178334+2*(131071+D.natDegree) ≤
+    2*262144+5*178324+2*(131071+D.natDegree) ≤
       (∑ i,(9-μ i)) + altitude (131071+D.natDegree) H := by
   let F := pd 3 (pd 3 H)
   have hn : F ≠ 0 := twice_ne ht
@@ -562,7 +562,7 @@ theorem Trace.fourth_low_reserve (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
   have hex : ∃ z∈fam.labels, eval (state ((fam.g z).map ρ)) F ≠ 0 := by
     by_contra! he
     exact hh.high.not_ge (regular_section hh.toRich table.toSetup
-      (full_box.mpr ⟨hl.trans (by decide : 7≤251),hw.trans (by decide : 0≤109)⟩)
+      (full_box.mpr ⟨hl.trans (by decide : 7≤256),hw.trans (by decide : 0≤111)⟩)
       hd (fun z hz _ _ => he z hz)).le
   obtain ⟨z,hz',hne⟩ := hex
   obtain ⟨J,hc,hs⟩ := chosen ρ fam hz'
@@ -587,9 +587,9 @@ theorem Trace.fourth_low_reserve (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     rw [hG,map_mul,map_pow,lineX,eval_C]
     exact dvd_mul_right _ _
   have hr := (roots_bound (J:=univ) (μ:=v) (grid_inj ρ) hne (fun i _ => hroot i)).trans hdeg
-  have hsum : 2*262144+5*178334 ≤ (∑ i,(9-μ i)) + ∑ i,v i := by
+  have hsum : 2*262144+5*178324 ≤ (∑ i,(9-μ i)) + ∑ i,v i := by
     have hu' : (∑ _ : I,(2:ℕ)) = 2*262144 := by simp [IRSProfile.card_index]
-    have hj : (∑ i : I, if i∈J then 5 else (0:ℕ)) = 5*178334 := by
+    have hj : (∑ i : I, if i∈J then 5 else (0:ℕ)) = 5*178324 := by
       rw [←sum_filter,filter_mem_eq_inter,univ_inter,sum_const,hc];decide
     rw [←hu',←hj,←sum_add_distrib,←sum_add_distrib]
     exact sum_le_sum (fun i _ => by unfold v;split <;> omega)
@@ -892,8 +892,8 @@ theorem Trace.floor_reserve (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hh : PrimeCase fam jets R H) (hu : Raw.index H=6)
     (ht : Clipped.endWeight H=2)
     (hp : ∀ i,Precision (grid ρ i) (word ρ fam i) H (μ i))
-    (M : ℕ) (hm : 7≤M) (hu' : M≤8) (hb : H.totalDegree ≤ M+2) (hd₀ : 705 < D.natDegree) :
-    (if M=7 then 1284933 else 1441783) ≤
+    (M : ℕ) (hm : 7≤M) (hu' : M≤8) (hb : H.totalDegree ≤ M+2) :
+    (if M=7 then 1284833 else 1441783) ≤
       (∑ i,(M-μ i)) + altitude (131071+D.natDegree) H := by
   have short := τ.short
   by_cases hz : crest H = 0
@@ -923,7 +923,7 @@ theorem Trace.floor_reserve (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
   have hex : ∃ z∈fam.labels, eval (state ((fam.g z).map ρ)) F ≠ 0 := by
     by_contra! he
     exact hh.high.not_ge (regular_section hh.toRich table.toSetup
-      (full_box.mpr ⟨hl.trans (by omega : M-2≤251),hw.trans (by decide : 0≤109)⟩)
+      (full_box.mpr ⟨hl.trans (by omega : M-2≤256),hw.trans (by decide : 0≤111)⟩)
       hd (fun z hz _ _ => he z hz)).le
   obtain ⟨z,hz',hne⟩ := hex
   obtain ⟨J,hc,hs⟩ := chosen ρ fam hz'
@@ -950,9 +950,9 @@ theorem Trace.floor_reserve (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     rw [hG,map_mul,map_pow,lineX,eval_C]
     exact dvd_mul_right _ _
   have hr := (roots_bound (J:=univ) (μ:=v) (grid_inj ρ) hne (fun i _ => hroot i)).trans hdeg
-  have hsum : 2*262144+(M-4)*178334 ≤ (∑ i,(M-μ i)) + ∑ i,v i := by
+  have hsum : 2*262144+(M-4)*178324 ≤ (∑ i,(M-μ i)) + ∑ i,v i := by
     have hu' : (∑ _ : I,(2:ℕ)) = 2*262144 := by simp [IRSProfile.card_index]
-    have hj : (∑ i : I, if i∈J then M-4 else (0:ℕ)) = (M-4)*178334 := by
+    have hj : (∑ i : I, if i∈J then M-4 else (0:ℕ)) = (M-4)*178324 := by
       rw [←sum_filter,filter_mem_eq_inter,univ_inter,sum_const,hc,smul_eq_mul,mul_comm]
     rw [←hu',←hj,←sum_add_distrib,←sum_add_distrib]
     exact sum_le_sum (fun i _ => by unfold v;split <;> omega)

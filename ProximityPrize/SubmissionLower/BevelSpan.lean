@@ -134,81 +134,11 @@ theorem fastSpan_eq (hv : 0<v) (n x : ℕ) : fastSpan n v x = spanCharge n v x :
   rw [fours]
   omega
 
--- [ag1 esp_fastline_nat: fastLine]
-private theorem fl_add (a b : ℕ) : Nat.add a b = a + b := rfl
-private theorem fl_mul (a b : ℕ) : Nat.mul a b = a * b := rfl
-private theorem fl_sub (a b : ℕ) : Nat.sub a b = a - b := rfl
-private theorem fl_div (a b : ℕ) : Nat.div a b = a / b := rfl
-
-private def flRowNum (a b c d e f n : ℕ) : ℕ :=
-  let s := Nat.mul n (Nat.sub n 1)
-  let p := Nat.mul s (Nat.sub (Nat.mul 2 n) 1)
-  let g := Nat.mul (Nat.mul 15 s) s
-  let t1 := Nat.mul (Nat.mul (Nat.mul 60 n) a) d
-  let t2 := Nat.mul (Nat.mul (Nat.mul 30 s) b) d
-  let t3 := Nat.mul (Nat.mul 10 p) (Nat.add (Nat.mul a f) (Nat.mul c d))
-  let t4 := Nat.mul (Nat.mul g b) f
-  let t5 := Nat.mul (Nat.mul (Nat.mul (Nat.mul 2 p) (Nat.sub (Nat.mul 3 s) 1)) c) f
-  let pos := Nat.add (Nat.add (Nat.add (Nat.add t1 t2) t3) t4) t5
-  let neg := Nat.mul e (Nat.add (Nat.add (Nat.mul (Nat.mul 30 s) a) (Nat.mul (Nat.mul 10 p) b)) (Nat.mul g c))
-  Nat.sub pos neg
-
-private theorem flRowNum_eq (a b c d e f n : ℕ) :
-    flRowNum a b c d e f n = rowNumerator a b c d e f n := rfl
-
-private def flTicketRow (n v f2 a b x r : ℕ) : ℕ :=
-  let t := Nat.sub x (Nat.mul v r)
-  let q := Nat.div t 4
-  let d := Nat.sub t (Nat.mul 2 q)
-  let q1 := Nat.add q 1
-  let m1 := Nat.div (Nat.sub (Nat.add n 3) r) 4
-  let m2 := Nat.add (Nat.div q v) 1
-  let k := match Nat.ble m1 m2 with | true => m1 | false => m2
-  flRowNum a b 4 (Nat.mul q1 d) (Nat.mul v (Nat.add d (Nat.mul 2 q1))) f2 k
-
-private theorem flTicketRow_eq (n v x r : ℕ) :
-    flTicketRow n v (2 * v ^ 2) ((r / 2 + 1) * ((r + 1) / 2 + 1)) (2 * (r / 2 + 1 + ((r + 1) / 2 + 1))) x r =
-    ticketRow n v x r := by
-  unfold flTicketRow ticketRow
-  dsimp only
-  rw [flRowNum_eq]
-  simp only [fl_add, fl_mul, fl_sub, fl_div]
-  congr 1
-  cases hq : Nat.ble ((n + 3 - r) / 4) ((x - v * r) / 4 / v + 1)
-  · have hlt : ¬ (n + 3 - r) / 4 ≤ (x - v * r) / 4 / v + 1 := fun h => by
-      rw [Nat.ble_eq.mpr h] at hq; exact Bool.false_ne_true hq.symm
-    exact (Nat.min_eq_right (Nat.le_of_not_ge hlt)).symm
-  · exact (Nat.min_eq_left (Nat.ble_eq.mp hq)).symm
-
-private def flSpan (n v f2 x : ℕ) : ℕ :=
-  Nat.div
-    (Nat.add
-      (Nat.add (flTicketRow n v f2 1 4 x 0) (flTicketRow n v f2 4 8 x 2))
-      (Nat.add (flTicketRow n v f2 2 6 x 1) (flTicketRow n v f2 6 10 x 3)))
-    60
-
-private theorem flSpan_eq2 (n x : ℕ) : flSpan n 2 8 x = fastSpan n 2 x := by
-  unfold flSpan fastSpan
-  simp only [fl_add, fl_div]
-  rw [← flTicketRow_eq n 2 x 0, ← flTicketRow_eq n 2 x 1, ← flTicketRow_eq n 2 x 2, ← flTicketRow_eq n 2 x 3]
-  rfl
-
-private theorem flSpan_eq1 (n x : ℕ) : flSpan n 1 2 x = fastSpan n 1 x := by
-  unfold flSpan fastSpan
-  simp only [fl_add, fl_div]
-  rw [← flTicketRow_eq n 1 x 0, ← flTicketRow_eq n 1 x 1, ← flTicketRow_eq n 1 x 2, ← flTicketRow_eq n 1 x 3]
-  rfl
-
 def fastLine (a w y m : ℕ) :=
-  let base := Nat.add m w
-  let a1 := Nat.add a 1
-  Nat.sub (flSpan y 2 8 (Nat.sub (Nat.add base y) a1)) (flSpan y 1 2 (Nat.sub base a1))
+  fastSpan y 2 (m+w+y-(a+1)) - fastSpan y 1 (m+w-(a+1))
 
 theorem fastLine_eq (a w y m : ℕ) : fastLine a w y m = baseLine a w y m := by
-  unfold fastLine
-  dsimp only
-  simp only [fl_add, fl_sub, flSpan_eq2, flSpan_eq1]
-  rw [fastSpan_eq (by decide : 0<2), fastSpan_eq (by decide : 0<1), ← line_eq,
+  rw [fastLine,fastSpan_eq (by decide : 0<2),fastSpan_eq (by decide : 0<1),←line_eq,
     Nat.add_sub_cancel]
 
 end Aster71.Bevel

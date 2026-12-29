@@ -306,7 +306,7 @@ def Panel.ok (s : Panel) (w : ℕ → Bounds) (n : ℕ) :=
 
 variable {s : Panel}
 theorem Panel.border.outside (h : s.border w n = true) (hy : 1 ≤ y) (hx : y ≤ x)
-    (ha : 1 ≤ a) (hb : 1 ≤ k) (hn : N ≤ 251)
+    (ha : 1 ≤ a) (hb : 1 ≤ k) (hn : N ≤ 265)
     (hout : ¬(x+2*y ≤ 18 ∧ y ≤ 5)) : Covered w (↑n/1000) x y a k N := by
   obtain ⟨he,hg⟩ := Bool.and_eq_true_iff.mp h
   have hf : family x y k = Family.full := by
@@ -348,7 +348,7 @@ theorem Panel.border.outside (h : s.border w n = true) (hy : 1 ≤ y) (hx : y �
 
 theorem Panel.locate (h : s.ok w n = true) (hy : 1 ≤ y) (hx : y ≤ x)
     (h₄ : y ≤ 2 → 4 ≤ x) (ha : 1 ≤ a) (ha' : a ≤ 11000)
-    (hb : 1 ≤ k) (hb' : k ≤ 2000) (hn : N ≤ 251)
+    (hb : 1 ≤ k) (hb' : k ≤ 2000) (hn : N ≤ 265)
     (bound : ∀ j < s.book.size, (s.book.row j).covers x y a k → N ≤ val (s.book.row j).rate) :
     Covered w (↑n/1000) x y a k N := by
   simp only [ok,Bool.and_eq_true,allN_eq] at h

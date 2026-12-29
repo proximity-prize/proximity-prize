@@ -14,42 +14,6 @@ import ProximityPrize.SubmissionLower.Steady107
 import ProximityPrize.SubmissionLower.Odd107
 import ProximityPrize.SubmissionLower.Slateord7_10
 import ProximityPrize.SubmissionLower.LowRows107
-import ProximityPrize.SubmissionLower.Cover14N51
-import ProximityPrize.SubmissionLower.Cover14N50
-import ProximityPrize.SubmissionLower.Cover14N49
-import ProximityPrize.SubmissionLower.Cover14N48
-import ProximityPrize.SubmissionLower.Cover14N47
-import ProximityPrize.SubmissionLower.Cover14N46
-import ProximityPrize.SubmissionLower.Cover14N45
-import ProximityPrize.SubmissionLower.Cover14N44
-import ProximityPrize.SubmissionLower.Cover14N43
-import ProximityPrize.SubmissionLower.Cover14N42
-import ProximityPrize.SubmissionLower.Cover14N41
-import ProximityPrize.SubmissionLower.Cover14N40
-import ProximityPrize.SubmissionLower.Cover14N39
-import ProximityPrize.SubmissionLower.Cover14N38
-import ProximityPrize.SubmissionLower.Cover14N37
-import ProximityPrize.SubmissionLower.Cover14N36
-import ProximityPrize.SubmissionLower.Cover14N35
-import ProximityPrize.SubmissionLower.Cover14N34
-import ProximityPrize.SubmissionLower.Cover14N33
-import ProximityPrize.SubmissionLower.Cover14N32
-import ProximityPrize.SubmissionLower.Cover14N31
-import ProximityPrize.SubmissionLower.Cover14N30
-import ProximityPrize.SubmissionLower.Cover14N29
-import ProximityPrize.SubmissionLower.Cover14N28
-import ProximityPrize.SubmissionLower.Cover14N27
-import ProximityPrize.SubmissionLower.Cover14N26
-import ProximityPrize.SubmissionLower.Cover14N25
-import ProximityPrize.SubmissionLower.Cover14N24
-import ProximityPrize.SubmissionLower.Cover14N23
-import ProximityPrize.SubmissionLower.Cover14N22
-import ProximityPrize.SubmissionLower.Cover14N21
-import ProximityPrize.SubmissionLower.Cover14N20
-import ProximityPrize.SubmissionLower.Cover14N19
-import ProximityPrize.SubmissionLower.Cover14N18
-import ProximityPrize.SubmissionLower.Cover14N17
-import ProximityPrize.SubmissionLower.Cover14N16
 import ProximityPrize.SubmissionLower.Cover14N15
 import ProximityPrize.SubmissionLower.Cover14N14
 import ProximityPrize.SubmissionLower.Cover14N13
@@ -97,9 +61,9 @@ noncomputable section
 namespace Aster71.Tests
 open Layers Raw Census
 theorem priceSeventeen :
-    565000000000000*firstCost 16 4 + discard 17 6 ≤ (income 17 6 : ℚ) := by
-  have h : 565000000000000*180*(6*16*4^2)+fee 17 6 17 6 ≤
-      720*income 17 6+565000000000000*180*(3*4^3) := by decide +kernel
+    565800000000000*firstCost 16 4 + discard 17 6 ≤ (income 17 6 : ℚ) := by
+  have h : 565800000000000*180*(6*16*4^2)+fee 17 6 17 6 ≤
+      720*income 17 6+565800000000000*180*(3*4^3) := by decide +kernel
   have hh := graph_cleared h
   push_cast at hh
   unfold firstCost
@@ -146,65 +110,6 @@ local notation "sitesK" => fieldJet extK embedK
 
 open Aster71.Swell Aster71.Bevel
 
-theorem lift_plan {b u h : ℕ} (hp : Pending b u h) (hd : h ≤ 705) :
-    LocalAt 705 b u h := by
-  have hlt := hp.2.1.trans_le hd
-  rcases hp.2.2 with ⟨rfl,rfl⟩ | ⟨rfl,hl,hr⟩ | ⟨rfl,hl,hr⟩
-  · exact False.elim ((by decide +kernel : ¬ cutoff 15 5 < 705) hlt)
-  · interval_cases b
-    · exact False.elim ((by decide +kernel : ¬ cutoff 2 6 < 705) hlt)
-    · exact False.elim ((by decide +kernel : ¬ cutoff 3 6 < 705) hlt)
-    · exact False.elim ((by decide +kernel : ¬ cutoff 4 6 < 705) hlt)
-    · exact False.elim ((by decide +kernel : ¬ cutoff 5 6 < 705) hlt)
-    · exact False.elim ((by decide +kernel : ¬ cutoff 6 6 < 705) hlt)
-    · exact False.elim ((by decide +kernel : ¬ cutoff 7 6 < 705) hlt)
-    · exact False.elim ((by decide +kernel : ¬ cutoff 8 6 < 705) hlt)
-    · exact False.elim ((by decide +kernel : ¬ cutoff 9 6 < 705) hlt)
-    · exact lifted_6_10.apply (by decide) hd
-    · exact False.elim ((by decide +kernel : ¬ cutoff 11 6 < 705) hlt)
-    · exact False.elim ((by decide +kernel : ¬ cutoff 12 6 < 705) hlt)
-    · exact False.elim ((by decide +kernel : ¬ cutoff 13 6 < 705) hlt)
-    · exact False.elim ((by decide +kernel : ¬ cutoff 14 6 < 705) hlt)
-    · exact False.elim ((by decide +kernel : ¬ cutoff 15 6 < 705) hlt)
-    · exact False.elim ((by decide +kernel : ¬ cutoff 16 6 < 705) hlt)
-    · exact False.elim ((by decide +kernel : ¬ cutoff 17 6 < 705) hlt)
-  · interval_cases b
-    · exact False.elim ((by decide +kernel : ¬ cutoff 9 7 < 705) hlt)
-    · exact False.elim ((by decide +kernel : ¬ cutoff 10 7 < 705) hlt)
-    · exact False.elim ((by decide +kernel : ¬ cutoff 11 7 < 705) hlt)
-    · exact False.elim ((by decide +kernel : ¬ cutoff 12 7 < 705) hlt)
-    · exact False.elim ((by decide +kernel : ¬ cutoff 13 7 < 705) hlt)
-    · exact False.elim ((by decide +kernel : ¬ cutoff 14 7 < 705) hlt)
-    · exact False.elim ((by decide +kernel : ¬ cutoff 15 7 < 705) hlt)
-    · exact False.elim ((by decide +kernel : ¬ cutoff 16 7 < 705) hlt)
-    · exact False.elim ((by decide +kernel : ¬ cutoff 17 7 < 705) hlt)
-
-theorem short_lifted : PrimeBelow 705 := by
-  intro f D S R H hd τ g hh
-  let _ : CharP baseK 2130706433 := charP_of_injective_ringHom (algebraMap K baseK).injective 2130706433
-  let _ : CharP extK 2130706433 :=
-    charP_of_injective_ringHom (lifted extK (F:=baseK)).injective 2130706433
-  let _ : Infinite extK := Infinite.of_injective (algebraMap (Polynomial baseK) extK)
-    (IsFractionRing.injective ..)
-  have hu := (Swell.bounds hh.band).2.2.2.1
-  exact τ.haltLocal (by decide : 705 ≤ 1007) hd g hh hu
-    (lift_plan (pending_of_trace τ g hh) hd)
-
-theorem height_gt_705 {f : Family} {D : Polynomial baseK} {S : Banner.Axis baseK}
-    {R H : Form baseK} (τ : Swell.Trace embedK f D S) (g : Inlet embedK f R extK)
-    (hh : PrimeCase f (sitesK f) R H) : 705 < D.natDegree :=
-  Nat.lt_of_not_ge (fun hd => short_lifted hd τ g hh)
-
-def MiddleResidual : Prop :=
-  ∀ {f : Family} {D : Polynomial baseK} {S : Banner.Axis baseK} {R H : Form baseK},
-    Swell.Trace embedK f D S → Inlet embedK f R extK → PrimeCase f (sitesK f) R H →
-      705 < D.natDegree → Restricted H D.natDegree → False
-
-theorem residual_of_middle (done : MiddleResidual) : Residual := by
-  intro f D S R H τ g hh ht
-  exact done τ g hh (height_gt_705 τ g hh) ht
-
-
 /-- The quadratic case has only two pair weights. In the linear case,
 the index and total degree determine whether the mixed derivative vanishes. -/
 def FormCases (H : Form baseK) : Prop :=
@@ -221,7 +126,8 @@ theorem form_cases {f : Family} {D : Polynomial baseK}
     charP_of_injective_ringHom (lifted extK (F:=baseK)).injective 2130706433
   let _ : Infinite extK := Infinite.of_injective (algebraMap (Polynomial baseK) extK)
     (IsFractionRing.injective ..)
-  have hp := hi.1.1.2.2
+  have hp := hi.1.1
+  unfold Pending at hp
   have hu : Raw.index H ≤ 7 := by omega
   have ht : 3 * Clipped.endWeight H ≤ Raw.index H := by
     have he : Clipped.endWeight H ≤ Raw.index H / 3 := by
@@ -273,11 +179,11 @@ theorem form_cases {f : Family} {D : Polynomial baseK}
 def SplitResidual : Prop :=
   ∀ {f : Family} {D : Polynomial baseK} {S : Banner.Axis baseK} {R H : Form baseK},
     Swell.Trace embedK f D S → Inlet embedK f R extK → PrimeCase f (sitesK f) R H →
-      705 < D.natDegree → Restricted H D.natDegree → FormCases H → False
+      Restricted H D.natDegree → FormCases H → False
 
-theorem middle_of_split (done : SplitResidual) : MiddleResidual := by
-  intro f D S R H τ g hh ht hi
-  exact done τ g hh ht hi (form_cases g hh hi)
+theorem residual_of_split (done : SplitResidual) : Residual := by
+  intro f D S R H τ g hh hi
+  exact done τ g hh hi (form_cases g hh hi)
 
 end Peak7114Low
 end
@@ -299,7 +205,7 @@ theorem sevenFloor14 {b : ℕ} (hl : 14≤b) (hr : b≤17) :
   interval_cases b <;> decide +kernel
 
 theorem close14 : SplitResidual := by
-  intro f D S R H τ g hh hd hi hc
+  intro f D S R H τ g hh hi hc
   let _ : CharP baseK 2130706433 := charP_of_injective_ringHom (algebraMap K baseK).injective 2130706433
   let _ : CharP extK 2130706433 :=
     charP_of_injective_ringHom (lifted extK (F:=baseK)).injective 2130706433
@@ -307,7 +213,8 @@ theorem close14 : SplitResidual := by
     (IsFractionRing.injective ..)
   let P := MvPolynomial.map (algebraMap (Polynomial baseK) extK) H
   obtain ⟨⟨hp,hl,hr,_⟩,hs,hwidth,_⟩ := hi
-  have hcases := hp.2.2
+  have hcases := hp
+  unfold Pending at hcases
   have hu : Raw.index H≤7 := by clear * - hcases;omega
   have hgate := priceGate14 hcases
   let v := topSlope H-H.totalDegree
@@ -326,13 +233,13 @@ theorem close14 : SplitResidual := by
         exact plan_quad6 h₁ h₂ hmin hmax hdegree
       rw [he]
       exact plan_quad7 h₁ h₂ hmin hmax hdegree
-    exact τ.routeQuad14 g hh hd hgate hu ht hdg hl hr (card v hv hs)
+    exact τ.routeQuad14 g hh hgate hu ht hdg hl hr (card v hv hs)
   change newFloor H.totalDegree (Raw.index H) < Banner.width P at hwidth
   have hw : Banner.width P ≤ Raw.index H := (Banner.width_bound P).trans hh.full.index.le
   rcases hcases with ⟨he,hb'⟩|⟨he,h₁,h₂⟩|⟨he,h₁,h₂⟩
   · have low : 5≤Banner.width P := Plane.mixed_width (hh.mixed he)
     have card : Plain14 H.totalDegree (Raw.index H) := by rw [he,hb'];exact route_five5_15_3
-    exact τ.routePlain14 g hh hd hgate (Or.inl ⟨he,hb'⟩) ht
+    exact τ.routePlain14 g hh hgate (Or.inl ⟨he,hb'⟩) ht
       (Or.inl ⟨le_antisymm (hw.trans he.le) low,Or.inl he⟩) hdg hl hr (card v hv hs)
   · have hi₆ := hb he
     have hmix : pderiv 2 (pderiv 3 P)≠0 := hm.mpr (Or.inr ⟨he,hi₆⟩)
@@ -342,7 +249,7 @@ theorem close14 : SplitResidual := by
     have card : Flight14 H.totalDegree (Raw.index H) (Bevel.topPair H) 1 := by
       rw [he]
       exact plan_lin6 h₁ hi₆ hmin hmax hdegree
-    exact τ.routeLin14 g hh hd hgate he ht hmix hdg hl hr (card v hv hs)
+    exact τ.routeLin14 g hh hgate he ht hmix hdg hl hr (card v hv hs)
   have hnomix : pderiv 2 (pderiv 3 P)=0 := by
     by_contra hn
     have := hm.mp hn
@@ -359,47 +266,12 @@ theorem close14 : SplitResidual := by
       (Banner.width P=6 ∧ Raw.index H=7) := by
     clear * - he w hwidth w₆
     omega
-  exact τ.routePlain14 g hh hd hgate (Or.inr ⟨he,h₃,h₂⟩) ht hh' hdg hl hr (card v hv hs)
+  exact τ.routePlain14 g hh hgate (Or.inr ⟨he,h₃,h₂⟩) ht hh' hdg hl hr (card v hv hs)
 end Peak7114Low
 end
 
 namespace ProximityPrize.Benchmark
 open Atlas71.Physical.Mixed.Numeric
-
-theorem upper_of_no_peak (closed : ¬ Peak7114) :
-    GoalPacket7101.ExcludeAt 250220000000000000 1008 5464 := by
-  have col : Reported72 := reported (group_allocated (classified_groups (shaped finalShape)))
-  intro r g t B V F a w c n u lo hi
-  exact closed (reduce_peak col c n u lo hi)
-
-theorem candidate_of_split
-    (lower : GoalPacket7101.ExcludeAt 250220000000000000 1 1007)
-    (closed : ¬ Peak7114) : ProtocolClaim 7114 133 416 :=
-  Koala7101.join_at 1007 Koala7101.Protocol.scalar_list lower (upper_of_no_peak closed)
-
-theorem candidate_of_report
-    (lower : GoalPacket7101.ExcludeAt 250220000000000000 1 1007)
-    (report : PeakReported) : ProtocolClaim 7114 133 416 :=
-  candidate_of_split lower (no_peak report)
-
-theorem candidate_of_allocation
-    (lower : GoalPacket7101.ExcludeAt 250220000000000000 1 1007)
-    (alloc : PeakAllocated) : ProtocolClaim 7114 133 416 :=
-  candidate_of_report lower (peak_report alloc)
-
-theorem candidate_of_axes
-    (lower : GoalPacket7101.ExcludeAt 250220000000000000 1 1007)
-    (axes : PeakAxes) : ProtocolClaim 7114 133 416 :=
-  candidate_of_allocation lower (peak_of_groups (groups_of_axes axes))
-
-theorem upper7114 :
-    GoalPacket7101.ExcludeAt 250220000000000000 1008 5464 :=
-  upper_of_no_peak (no_peak (peak_report (peak_of_groups (groups_of_axes peakAxes))))
-
-theorem candidate_of_lower
-    (lower : GoalPacket7101.ExcludeAt 250220000000000000 1 1007) :
-    ProtocolClaim 7114 133 416 :=
-  Koala7101.join_at 1007 Koala7101.Protocol.scalar_list lower upper7114
 
 open Koala73.Protocol Aster71 Aster71.Raw Aster71.Tests Aster71.Contact Aster71.Layers in
 theorem transfer7114 : Peak7114Low.Transfer := by
@@ -413,44 +285,18 @@ theorem transfer7114 : Peak7114Low.Transfer := by
   intro f R H D S τ src fit rich band bound
   exact Aster71.Contact.relayTransfer (ρ:=algebraMap Koala73.Protocol.K k) (E:=E) Aster71.Contact.relayCards τ src fit rich band bound
 
-theorem candidate_of_prime (close : Peak7114Low.PrimeExclusion) :
-    ProtocolClaim 7114 133 416 :=
-  candidate_of_lower (Peak7114Low.lower transfer7114 close)
+theorem lower7115 : GoalPacket7101.ExcludeAt 250220000000000000 1 1007 :=
+  Peak7114Low.lower transfer7114
+    (Peak7114Low.finish (Peak7114Low.remaining_of_interior (Peak7114Low.interior_of_residual
+      (Peak7114Low.residual_of_split Peak7114Low.close14))))
 
-theorem lower7114 :
-    GoalPacket7101.ExcludeAt 250220000000000000 1 705 :=
-  Peak7114Low.lowerBelow (by decide) transfer7114 Peak7114Low.short_lifted
+theorem upper7115 : GoalPacket7101.ExcludeAt 264940000000000000 1008 5485 := by
+  have col : Reported72 := reported (group_allocated (classified_groups (shaped finalShape)))
+  have closed : ¬ Peak7114 := no_peak (peak_report (peak_of_groups (groups_of_axes peakAxes)))
+  intro r g t B V F a w c n u lo hi
+  exact closed (reduce_peak col c n u (by omega) (by omega) hi)
 
-theorem candidate_of_remaining (close : Peak7114Low.Remaining) :
-    ProtocolClaim 7114 133 416 :=
-  candidate_of_prime (Peak7114Low.finish close)
-
-theorem candidate_of_middle
-    (middle : GoalPacket7101.ExcludeAt 250220000000000000 706 1007) :
-    ProtocolClaim 7114 133 416 := by
-  apply candidate_of_lower
-  intro r g t B V F a w h ht hm lo hi
-  by_cases hs : B.natDegree ≤ a + 705
-  · exact lower7114 h ht hm lo hs
-  exact middle h ht hm (by omega) hi
-
-theorem candidate_of_interior (done : Peak7114Low.Interior) :
-    ProtocolClaim 7114 133 416 :=
-  candidate_of_remaining (Peak7114Low.remaining_of_interior done)
-
-theorem candidate_of_residual (done : Peak7114Low.Residual) :
-    ProtocolClaim 7114 133 416 :=
-  candidate_of_interior (Peak7114Low.interior_of_residual done)
-
-theorem candidate_of_middle_residual (done : Peak7114Low.MiddleResidual) :
-    ProtocolClaim 7114 133 416 :=
-  candidate_of_residual (Peak7114Low.residual_of_middle done)
-
-theorem candidate_of_split_residual (done : Peak7114Low.SplitResidual) :
-    ProtocolClaim 7114 133 416 :=
-  candidate_of_middle_residual (Peak7114Low.middle_of_split done)
-
-theorem candidate : ProtocolClaim 7114 133 416 :=
-  candidate_of_split_residual Peak7114Low.close14
+theorem candidate : ProtocolClaim 7115 102 319 :=
+  Koala7101.join_at 1007 Koala7101.Protocol.scalar_list lower7115 upper7115
 
 end ProximityPrize.Benchmark

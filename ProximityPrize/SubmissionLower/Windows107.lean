@@ -13,7 +13,7 @@ variable {a b c d e f h i j l m n p q r s t u v w z q₀ r₀ L : ℕ}
 variable {L₀ L₁ t₀ δ R δ₀ δ₁ k i' h' k' N : ℕ}
 theorem heightDown (ha : allowed 131071 j m e) (hl : L≤j) (hh : h≤1007) :
     allowed (131071+h) L m e := by
-  have hx := Nat.mul_le_mul_left e (show L+178334-(131071+h)≤j+178334-131071 by omega)
+  have hx := Nat.mul_le_mul_left e (show L+178324-(131071+h)≤j+178324-131071 by omega)
   exact ⟨by omega,(Nat.add_le_add hx hl).trans ha.2⟩
 
 theorem moveWithHeight (hp : 0<p+q)
@@ -84,7 +84,7 @@ def GoodB (b u a w z q₀ J₀ L₀ t₀ r₀ J₁ L₁ l m e δ c L h : ℕ) :=
 
 theorem heightDown (ha : allowed 131071 j m e) (hl : L≤j) (hh : h≤1007) :
     allowed (131071+h) L m e := by
-  have hx := Nat.mul_le_mul_left e (show L+178334-(131071+h)≤j+178334-131071 by omega)
+  have hx := Nat.mul_le_mul_left e (show L+178324-(131071+h)≤j+178324-131071 by omega)
   exact ⟨by omega,(Nat.add_le_add hx hl).trans ha.2⟩
 
 theorem moveWithHeight (hp : 0<p+q)
@@ -205,7 +205,7 @@ def Window.guard (x : Window) (T : Stipend) (b a d : ℕ) :=
   let m := x.level
   let e := x.stride
   decide (d≤e ∧ (i=131071*b ∨ 132078*b≤ i) ∧ max i (132078*b)≤j ∧
-    e*(j+178334-131071)+j+131071*(a-b)≤m*178334 ∧
+    e*(j+178324-131071)+j+131071*(a-b)≤m*178324 ∧
     262144*x.rebate≤x.wage*(T.floorAt x.order-j) ∧
     x.wage*T.depthAt x.order≤262144*x.decay)
 def Window.fund (x : Window) (h : ℕ) :=
@@ -242,7 +242,7 @@ theorem Window.basic_sound {x : Window}
   obtain ⟨he,hi,hj,hk,_⟩ := hx
   have ha : allowed 131071 x.upper x.level x.stride := ⟨by decide,(Nat.le_add_right ..).trans hk⟩
   have hw : L+131071*(a-b)≤limitAt (131071+h) L x.level x.stride := by
-    have hv := Nat.mul_le_mul_left x.stride (show L+178334-(131071+h)≤x.upper+178334-131071 by omega)
+    have hv := Nat.mul_le_mul_left x.stride (show L+178324-(131071+h)≤x.upper+178324-131071 by omega)
     unfold limitAt
     omega
   obtain ⟨hM,hF⟩ := ready_sound hA
@@ -279,7 +279,7 @@ theorem Window.quad_sound {x : Window}
   obtain ⟨he,hi,hj,hk,_⟩ := hx
   have ha : allowed 131071 x.upper x.level x.stride := ⟨by decide,(Nat.le_add_right ..).trans hk⟩
   have hw : L+131071*(a-b)≤limitAt (131071+h) L x.level x.stride := by
-    have hv := Nat.mul_le_mul_left x.stride (show L+178334-(131071+h)≤x.upper+178334-131071 by omega)
+    have hv := Nat.mul_le_mul_left x.stride (show L+178324-(131071+h)≤x.upper+178324-131071 by omega)
     unfold limitAt
     omega
   have lo : max x.lower ((131071+0)*b)=x.lower := max_eq_left (by omega)

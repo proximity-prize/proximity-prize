@@ -196,7 +196,7 @@ open Coast
 variable {steps extra price : ℕ}
 
 theorem Heavy.fiveFresh [CharP E 2130706433]
-    (spec : ReserveFresh r b.d 25 48 price extra steps)
+    (spec : ReserveFresh r b.d 13 24 price extra steps)
     (h : Heavy B₀ D T j₀ s v₀ l ((r.c+1:ℚ)/l) (r.surface+extra))
     (hr : r.Valid b.d) (hn : 2*r.x ≤ n)
     (hJ : JetData f ι u d j₀ T 3 n)
@@ -215,9 +215,9 @@ theorem Heavy.fiveFresh [CharP E 2130706433]
   have h' : b.d ≤ r.x := by omega
   have hfee : Tariff B₀ s v₀ Q (r.wt b.d) :=
     ⟨h₁.check _ _ _ _ h' hn,h₂.check _ _ _ _ h' hn⟩
-  have hw : 18778 < r.x := by omega
+  have hw : 18788 < r.x := by omega
   have he := spec.room
-  generalize hδ : (18778:ℕ) = δ₁ at hw he
+  generalize hδ : (18788:ℕ) = δ₁ at hw he
   have hc := Motion.controlled h₁ h₂ hm
   have hQ : Still (M₀.differential d) D steps Q := h.still hfee
     (t:=r.x-δ₁) (by omega) he (hJ.check hm rfl b hδ hw.le hn)

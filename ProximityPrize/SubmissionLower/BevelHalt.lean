@@ -79,7 +79,8 @@ theorem Trace.haltB (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
   have hd : d≤132078 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
   have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178334 := by
     by_contra! he
-    exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
+    exact hh.high.not_ge (Inlet.tall_cost hh.toRich g
+      ((Nat.mul_le_mul_left _ (by decide : 178324 ≤ 178334)).trans he.le) hd τ.fits).le
   obtain ⟨a,w,l,d₀,c,p,hfund⟩ := hp
   obtain ⟨L₀,L₁,m,e,δ,hS,hS',he,hallow,hF⟩ := Bevel.choose_funds hfund
     τ.short (altitude_degree d hh.prime.ne_zero) hL H rfl rfl
@@ -104,7 +105,8 @@ theorem Trace.haltC (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
   have hd : d≤132078 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
   have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178334 := by
     by_contra! he
-    exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
+    exact hh.high.not_ge (Inlet.tall_cost hh.toRich g
+      ((Nat.mul_le_mul_left _ (by decide : 178324 ≤ 178334)).trans he.le) hd τ.fits).le
   obtain ⟨a,w,z₀,l,d₀,c,p,hfund⟩ := hp
   obtain ⟨L₀,L₁,m,e,δ,hS,hS',he,hallow,hF⟩ := Bevel.choose_funds hfund
     τ.short (altitude_degree d hh.prime.ne_zero) hL H rfl rfl
@@ -130,7 +132,8 @@ theorem Trace.haltD {r₂ : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
   have hd : d≤132078 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
   have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178334 := by
     by_contra! he
-    exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
+    exact hh.high.not_ge (Inlet.tall_cost hh.toRich g
+      ((Nat.mul_le_mul_left _ (by decide : 178324 ≤ 178334)).trans he.le) hd τ.fits).le
   obtain ⟨a,w,z₀,p₀,l,d₀,c,p,hfund⟩ := hp
   obtain ⟨L₀,L₁,m,e,δ,hS,hS',he,hallow,hF⟩ := Bevel.choose_funds hfund
     τ.short (altitude_degree d hh.prime.ne_zero) hL H rfl rfl
@@ -162,7 +165,8 @@ theorem Trace.haltM (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
   have hd : d≤132078 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
   have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178334 := by
     by_contra! he
-    exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
+    exact hh.high.not_ge (Inlet.tall_cost hh.toRich g
+      ((Nat.mul_le_mul_left _ (by decide : 178324 ≤ 178334)).trans he.le) hd τ.fits).le
   obtain ⟨a,w,l,d₀,c,p,hfund⟩ := hp
   obtain ⟨L₀,L₁,m,e,δ,hS,hS',he,hallow,hF⟩ := Bevel.choose_funds hfund
     τ.short (altitude_degree d hh.prime.ne_zero) hL H rfl rfl

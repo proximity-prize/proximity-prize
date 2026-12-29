@@ -34,7 +34,7 @@ theorem premI_ok (hh : 0 < h) (hk : 0 < k) (z n : ℕ) :
   simp only [Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat]
   exact div_le_div_of_nonneg_right (le_max_right ..) (by positivity)
 
-def budget := 2408989468280846336061
+def budget := 2390297517740198181335
 
 theorem budget_lt : (budget:ℚ) < longSum := by norm_num [budget,longSum]
 
@@ -360,7 +360,7 @@ theorem windowI.sound (h : windowI D u r t z n f) (hu : 3 ≤ u) (hl : D.lo ≤ 
 
 def light (l u r t z : ℕ) :=
   0 < l ∧ 0 < u ∧ z*l ≤ 7619 ∧ z*u ≤ 3284 ∧
-    occI 7619 3284 l u r t z*47263 < 41783517558049732789
+    occI 7619 3284 l u r t z*47253 < 41442846052327206189
 
 instance : Decidable (light l u r t z) := by unfold light;infer_instance
 
@@ -464,7 +464,7 @@ def lowerI (W : Trial) (foreign : Bool) (u : ℕ) :=
   if foreign then (u+2)/3 else max ((u+2)/3) (W.limit u+1)
 
 def scanI (W : Trial) (foreign : Bool) : ℕ → List (List Window) → Bool
-  | i,[] => decide (38 < weightI foreign i+W.t)
+  | i,[] => decide (39 < weightI foreign i+W.t)
   | i,L::M => coverI W foreign i (upperI W foreign) (lowerI W foreign i) L &&
     scanI W foreign (i+1) M
 
@@ -486,7 +486,7 @@ theorem scanJoin {j : ℕ}
     exact ⟨h.1,ih h.2⟩
 
 theorem scan_ok (h : scanI W foreign i L = true)
-    (hi : i ≤ u) (hu : 3 ≤ u) (hw : weightI foreign u + W.t ≤ 38)
+    (hi : i ≤ u) (hu : 3 ≤ u) (hw : weightI foreign u + W.t ≤ 39)
     (hl : lowerI W foreign u ≤ b) (hv : b ≤ upperI W foreign) :
     allowed W foreign u b := by
   induction L generalizing i with

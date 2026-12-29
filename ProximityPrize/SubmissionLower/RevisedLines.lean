@@ -54,7 +54,7 @@ theorem Late.line_others (hl : Late N C D.gate P 1 median) (ss : WindowSurvey N 
   have hd := le_antisymm ((jet_dimension hl.prime).1.trans hl.dimP.le) hv'
   have hu := jet_cost hl.prime hn (hl.dimP.trans hd.symm)
   rw [hl.dimP] at hu
-  have h₂ : area5 P 1 ≤ 4600000000000 := by
+  have h₂ : area5 P 1 ≤ 8700000000000 := by
     have hh := line_limit (A₀:={P}) ss s hm (by simpa using hl)
     simp only [sum_singleton] at hh
     obtain ⟨_,_,_,_,_,_,_,_,_,hs,_⟩ := s
@@ -66,7 +66,7 @@ theorem Late.line_others (hl : Late N C D.gate P 1 median) (ss : WindowSurvey N 
 theorem Assignment.lines (sel : Assignment N C (gateTime j₁) g w₀ Γ cut)
     (ss : WindowSurvey N G C (e/1000) rows) (s : (Settlement.mkFrame M e i₁ j₁).safe cost)
     (pk : Ruling.Tuned.Agreement g w₀ Γ h) (ht : Span72 h) :
-    ((failsLine Γ cut).card:ℚ) ≤ 28/1000*Settlement.scale := by
+    ((failsLine Γ cut).card:ℚ) ≤ 33/1000*Settlement.scale := by
   let D := Settlement.mkFrame M e i₁ j₁
   have hgate : median < D.gate := by
     rw [show median = Settlement.mid by norm_num [median,Settlement.mid,value,rat]]

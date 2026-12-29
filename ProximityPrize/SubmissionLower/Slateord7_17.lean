@@ -33,8 +33,8 @@ variable {μ : ι → ℕ}
 def quota (b _s M : ℕ) : ℕ :=
   if b≤7 then
     let v := M-(if M≤7 then 1 else 2)
-    v*178334+(v-(b-2))*83810+2*131071
-  else if M≤7 then (M-1)*178334+2*131071
+    v*178324+(v-(b-2))*83820+2*131071
+  else if M≤7 then (M-1)*178324+2*131071
   else if M=8 ∧ b≤10 then 1441783
   else 0
 

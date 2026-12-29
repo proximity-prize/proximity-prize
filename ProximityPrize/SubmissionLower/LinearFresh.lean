@@ -211,17 +211,17 @@ open Coast
 
 variable {steps extra price : ℕ}
 
-theorem reserveSimple (hr : r.Valid b.d) (hb : b₀≤28) (hs : s≤54) :
+theorem reserveSimple (hr : r.Valid b.d) (env : r.FreshEnvelope) (hb : b₀≤28) (hs : s≤54) :
     ∃ extra steps, ReserveFresh r b.d b₀ s (freshRate b₀ s) extra steps ∧
       63000 ≤ r.surface+extra := by
-  obtain ⟨extra,steps,h⟩ := reserve_fresh hr hb hs
+  obtain ⟨extra,steps,h⟩ := reserve_fresh hr env hb hs
   by_cases hh : 63000 ≤ r.surface+extra
   · exact ⟨extra,steps,h,hh⟩
-  have hc : r.c+1 ≤ 117485 := hr.bounds.2.2.2.2.1
+  have hc : r.c+1 ≤ 117540 := hr.bounds.2.2.2.2.1
   have he : r.surface + (63000-r.surface) = 63000 := by omega
   refine ⟨63000-r.surface,steps,⟨?_,?_,h.size,h.positive,h.tangent⟩,he.ge⟩
   · rw [he]
-    exact (Nat.mul_le_mul_right _ hc).trans ((by decide : 117485*63000 ≤ 87841^2).trans (Nat.pow_le_pow_left (freshRate_floor _ _) 2))
+    exact (Nat.mul_le_mul_right _ hc).trans ((by decide : 117540*63000 ≤ 87745^2).trans (Nat.pow_le_pow_left (freshRate_floor _ _) 2))
   · exact h.room.trans (Nat.mul_le_mul_left _ (by omega))
 
 theorem Heavy.simpleFresh [CharP E 2130706433]
@@ -244,9 +244,9 @@ theorem Heavy.simpleFresh [CharP E 2130706433]
   have h' : b.d ≤ r.x := by omega
   have hfee : Tariff B₀ s v₀ Q (r.wt b.d) :=
     ⟨h₁.check _ _ _ _ h' hn,h₂.check _ _ _ _ h' hn⟩
-  have hw : 18778 < r.x := by omega
+  have hw : 18788 < r.x := by omega
   have he := spec.room
-  generalize hδ : (18778:ℕ) = δ₁ at hw he
+  generalize hδ : (18788:ℕ) = δ₁ at hw he
   have hc := Motion.controlled h₁ h₂ hm
   have hQ : Still (M₀.differential d) D steps Q := h.still hfee
     (t:=r.x-δ₁) (by omega) he (hJ.check hm rfl b hδ hw.le hn)
@@ -339,6 +339,7 @@ theorem JetData.simple_surface [CharP E 2130706433]
     (hdeg : Law R 3 b₀ 6) (htop : Clipped.endWeight R ≤ 1) (hmax : b₀ ≤ 28)
     (hb₀ : b₀-1 ≤ s) (hs' : 4 ≤ s) (hmax' : s ≤ 54) :
     RateCap (B₀.chart E) (Ideal.span {R}) T j₀ (fun _ => 1) 2 ((freshRate b₀ s:ℚ)^2/(6:ℚ)^2) := by
+  obtain ⟨r,hr,env⟩ := Rate.valid_fresh b.range
   obtain ⟨κ₀,hι⟩ := hb.inclusion
   have hW : (scalarMotion d R).Small Fin.val 7 := hdeg.second (by decide)
   have hf := h.ambientFresh hb hr ⟨ht,Or.inl (by decide)⟩ hq (hdeg.ordinary.trans hmax)
@@ -355,7 +356,7 @@ theorem JetData.simple_surface [CharP E 2130706433]
   have hx := hr.bounds.2.2.1
   have ht' := hr.bounds.2.2.2.2.2.2.2.2.2.1
   have hcurve := linearSixCurve h hdeg htop hs hb₀ hv ha hr (by omega) (by omega)
-  obtain ⟨extra,steps,spec,hcost⟩ := reserveSimple hr hmax hmax'
+  obtain ⟨extra,steps,spec,hcost⟩ := reserveSimple hr env hmax hmax'
   refine RateCap.mono ?_ (spec.money (l:=6))
   intro D hD hp hd
   rw [←load_incident]

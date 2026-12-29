@@ -34,8 +34,8 @@ set_option maxHeartbeats 4000000
 def check (k M e : ℕ) := checkList (lane k) M e
 theorem certified0 : check 0 11912438 15959 = true := by decide +kernel
 theorem certified1 : check 1 12176043 16374 = true := by decide +kernel
-theorem certified2 : check 2 12559854 17484 = true := by decide +kernel
-theorem certified3 : check 3 12087628 16095 = true := by decide +kernel
+theorem certified2 : check 2 12559854 17555 = true := by decide +kernel
+theorem certified3 : check 3 12096628 16095 = true := by decide +kernel
 theorem certified4 : check 4 13706000 10751 = true := by decide +kernel
 open Atlas71.Physical.Mixed.Numeric (band panel)
 theorem certified (h m : ℕ) : check (band h m) (panel h m).mass (panel h m).slope = true := by
@@ -74,7 +74,7 @@ theorem cost_bound (s : Selection N G C ((e:ℚ)/1000) L f ls i j)
     (hs : (mkFrame M e i j).safe limit) (ok : checkList ls M e = true)
     (sel : Assignment N C (gateTime j) g w Γ cut) {h : ℕ}
     (u : Ruling.Tuned.Agreement g w Γ h) (hh : Span72 h)
-    (hn : 250220000000000000 = Γ.card) (loss : ℚ)
+    (hn : 264940000000000000 = Γ.card) (loss : ℚ)
     (hl : (mkFrame M e i j).trim ≤ loss)
     (hw : TagShadow N C (gateTime j) (304/100) → ceilingFee (mkFrame M e i j) ≤ loss) :
     ((pointsOnly Γ cut).card+(drops N C i Γ cut).card+((divisors Γ cut).card:ℚ)+jobs N C i Γ cut)/scale ≤

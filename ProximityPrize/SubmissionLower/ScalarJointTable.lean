@@ -19,43 +19,45 @@ open scoped Classical
 
 def subtotal (g : ℕ → ℕ → ℕ → ℕ) (d : ℕ) :=
   if d ≤ 10 then
-    loop (fun c => loop (fun b => g b c d) (38-3*d-2*c+1)) ((38-3*d)/2+1) else 0
-def capacity := clipped (rowCols 81 131071 (70*178334)) (extraCol 131071 (70*178334))
+    loop (fun c => loop (fun b => g b c d) (39-3*d-2*c+1)) ((39-3*d)/2+1) else 0
+def capacity := clipped (rowCols 81 131071 (70*178324)) (extraCol 131071 (70*178324))
 def demand := clipped (baseFee 70) (extraFee 70)
 
-theorem sum0 : subtotal capacity 0 = 152351753525 ∧ subtotal demand 0 = 516662 := by decide +kernel
-theorem sum1 : subtotal capacity 1 = 132480356712 ∧ subtotal demand 1 = 465092 := by decide +kernel
-theorem sum2 : subtotal capacity 2 = 113702059830 ∧ subtotal demand 2 = 413929 := by decide +kernel
-theorem sum3 : subtotal capacity 3 = 96069996311 ∧ subtotal demand 3 = 363187 := by decide +kernel
-theorem sum4 : subtotal capacity 4 = 79636603617 ∧ subtotal demand 4 = 313000 := by decide +kernel
-theorem sum5 : subtotal capacity 5 = 64455742785 ∧ subtotal demand 5 = 263622 := by decide +kernel
-theorem sum6 : subtotal capacity 6 = 50580547247 ∧ subtotal demand 6 = 215427 := by decide +kernel
-theorem sum7 : subtotal capacity 7 = 38064150435 ∧ subtotal demand 7 = 168909 := by decide +kernel
-theorem sum8 : subtotal capacity 8 = 27386918256 ∧ subtotal demand 8 = 126798 := by decide +kernel
-theorem sum9 : subtotal capacity 9 = 18185729996 ∧ subtotal demand 9 = 87961 := by decide +kernel
-theorem sum10 : subtotal capacity 10 = 10953575075 ∧ subtotal demand 10 = 55575 := by decide +kernel
+theorem sum0 : subtotal capacity 0 = 156944867389 ∧ subtotal demand 0 = 531129 := by decide +kernel
+theorem sum1 : subtotal capacity 1 = 137027778835 ∧ subtotal demand 1 = 479768 := by decide +kernel
+theorem sum2 : subtotal capacity 2 = 118179508144 ∧ subtotal demand 2 = 428877 := by decide +kernel
+theorem sum3 : subtotal capacity 3 = 100449447090 ∧ subtotal demand 3 = 378423 := by decide +kernel
+theorem sum4 : subtotal capacity 4 = 83890169806 ∧ subtotal demand 4 = 328508 := by decide +kernel
+theorem sum5 : subtotal capacity 5 = 68555642500 ∧ subtotal demand 5 = 279354 := by decide +kernel
+theorem sum6 : subtotal capacity 6 = 54499119875 ∧ subtotal demand 6 = 231303 := by decide +kernel
+theorem sum7 : subtotal capacity 7 = 41773856634 ∧ subtotal demand 7 = 184817 := by decide +kernel
+theorem sum8 : subtotal capacity 8 = 30433107480 ∧ subtotal demand 8 = 140478 := by decide +kernel
+theorem sum9 : subtotal capacity 9 = 20957302891 ∧ subtotal demand 9 = 101161 := by decide +kernel
+theorem sum10 : subtotal capacity 10 = 12984163510 ∧ subtotal demand 10 = 65775 := by decide +kernel
 theorem sum11 : subtotal capacity 11 = 0 ∧ subtotal demand 11 = 0 := by decide +kernel
 theorem sum12 : subtotal capacity 12 = 0 ∧ subtotal demand 12 = 0 := by decide +kernel
+theorem sum13 : subtotal capacity 13 = 0 ∧ subtotal demand 13 = 0 := by decide +kernel
 
 def subtotals : List (ℕ × ℕ) := [
-  (152351753525,516662),
-  (132480356712,465092),
-  (113702059830,413929),
-  (96069996311,363187),
-  (79636603617,313000),
-  (64455742785,263622),
-  (50580547247,215427),
-  (38064150435,168909),
-  (27386918256,126798),
-  (18185729996,87961),
-  (10953575075,55575),
+  (156944867389,531129),
+  (137027778835,479768),
+  (118179508144,428877),
+  (100449447090,378423),
+  (83890169806,328508),
+  (68555642500,279354),
+  (54499119875,231303),
+  (41773856634,184817),
+  (30433107480,140478),
+  (20957302891,101161),
+  (12984163510,65775),
+  (0,0),
   (0,0),
   (0,0)]
 
 def cols (i : ℕ) := (subtotals[i]?.getD (0,0)).1
 def fees (i : ℕ) := (subtotals[i]?.getD (0,0)).2
 
-theorem read_sums (i : ℕ) (hi : i<13) :
+theorem read_sums (i : ℕ) (hi : i<14) :
     subtotal capacity i = cols i ∧ subtotal demand i = fees i := by
   interval_cases i
   · exact sum0
@@ -71,27 +73,28 @@ theorem read_sums (i : ℕ) (hi : i<13) :
   · exact sum10
   · exact sum11
   · exact sum12
+  · exact sum13
 
-theorem table (g : ℕ → ℕ → ℕ → ℕ) (data : ℕ → ℕ) (h : ∀ i : ℕ,i<13 → subtotal g i = data i) :
-    rows 38 10 g = loop data 13 := by
+theorem table (g : ℕ → ℕ → ℕ → ℕ) (data : ℕ → ℕ) (h : ∀ i : ℕ,i<14 → subtotal g i = data i) :
+    rows 39 10 g = loop data 14 := by
   unfold rows
-  rw [show 38/3+1=13 by decide,loop_eq,loop_eq]
+  rw [show 39/3+1=14 by decide,loop_eq,loop_eq]
   exact sum_congr rfl fun i hi => h i (mem_range.mp hi)
 
-theorem join {a b c d : ℕ} (ha : a=c) (hb : b=d) (he : c=262144*d+14406461) :
-    a = 262144*b+14406461 := by rw [ha,hb,he]
+theorem join {a b c d : ℕ} (ha : a=c) (hb : b=d) (he : c=262144*d+48056762) :
+    a = 262144*b+48056762 := by rw [ha,hb,he]
 
 theorem surplus :
-    heightSum 131071 (70*178334) = 262144 * bill 70 + 14406461 := by
+    heightSum 131071 (70*178324) = 262144 * bill 70 + 48056762 := by
   have hc := table capacity cols (fun i hi => (read_sums i hi).1)
   have hf := table demand fees (fun i hi => (read_sums i hi).2)
-  have ha := (col_rows (show 0 < 131071 by decide) (70*178334)).symm.trans hc
+  have ha := (col_rows (show 0 < 131071 by decide) (70*178324)).symm.trans hc
   have hb := (fee_rows 70).symm.trans hf
   exact join ha hb (by decide +kernel)
 
 theorem small_pick {k ι : Type} [Field k] [Fintype ι] (pin msg : ι → k)
     (hn : Fintype.card ι = 262144) :
-    ∃ F ∈ (vault pin msg 70 95 38 10 131071 (70*178334) ⊓ collect k 131071 (70*178334)),F ≠ 0 := by
+    ∃ F ∈ (vault pin msg 70 95 39 10 131071 (70*178324) ⊓ collect k 131071 (70*178324)),F ≠ 0 := by
   apply pick_tile
   rewrite [hn,surplus]
   exact Nat.lt_add_of_pos_right (by decide)
@@ -135,8 +138,8 @@ theorem grid_inj (ρ : K →+* k) : Function.Injective (grid ρ) :=
 variable [CharP k 2130706433]
 
 theorem sample_order {g : ℕ} (hz : z ∈ fam.labels)
-    (hp : (fam.g z).natDegree ≤ d) (hg : d+g = 178334)
-    (hf : altitude d F + g*j < m*178334) (ha : accepts (grid ρ) (word ρ fam) m F) :
+    (hp : (fam.g z).natDegree ≤ d) (hg : d+g = 178324)
+    (hf : altitude d F + g*j < m*178324) (ha : accepts (grid ρ) (word ρ fam) m F) :
     toE F ∈ thick (fieldJet E ρ fam z) (j+1) := by
   obtain ⟨s,hs,hc⟩ := fam.choose_hits hz
   refine order_at (grid_inj ρ) ((Polynomial.natDegree_map_le ..).trans hp)
@@ -150,10 +153,10 @@ theorem new_seed (ρ : K →+* k) (fam : Family) (hcount : 24720000000000000 = f
   obtain ⟨F,hF,hn⟩ := JointSeed.small_pick (grid ρ) (word ρ fam) IRSProfile.card_index
   obtain ⟨hp,ha⟩ := mem_vault.mp hF.1
   obtain ⟨hb,hh⟩ := (physical_iff (by decide)).mp hp
-  obtain ⟨hd,hi⟩ := full_box.mp (box_mono le_rfl le_rfl (by decide : 10 ≤ 38) hb)
+  obtain ⟨hd,hi⟩ := full_box.mp (box_mono le_rfl le_rfl (by decide : 10 ≤ 39) hb)
   refine ⟨F,⟨hn,hd,JointSeed.collect_band hF.2,hi,hh,(fun z hz => ?_),hcount⟩,ha⟩
   rw [←aeval_eq_eval,←thick_one]
-  exact sample_order (j:=0) (g:=47263) hz (hdeg hz) (by decide)
+  exact sample_order (j:=0) (g:=47253) hz (hdeg hz) (by decide)
     (by rw [mul_zero,add_zero];exact hh) ha
 
 end Scalar7109.Contact
@@ -383,15 +386,15 @@ local notation "XE" => MvPolynomial.X (σ:=Coord) (R:=E)
 open ProximityPrize.Benchmark Koala73.Protocol
 variable {fam : Family} {ρ : K →+* k} {z : K}
 
-def heightAt (m j : ℕ) := m*178334-47263*j
+def heightAt (m j : ℕ) := m*178324-47253*j
 
 def tier (E : Type) [Field E] [Algebra (Polynomial k) E] (ρ : K →+* k)
     (fam : Family) (m a w j : ℕ) :=
   strata E (grid ρ) (word ρ fam) m a w 131071 (heightAt m j)
 
 theorem short_row (hf : F ∈ physical k 7619 3284 3284 131071 n)
-    (hn : n ≤ 5645*178334) : ShortEq k (toE F) := by
-  refine ⟨F,10903,5645*178334+1055*7619,⟨?_,?_⟩,by decide,rfl⟩
+    (hn : n ≤ 5645*178324) : ShortEq k (toE F) := by
+  refine ⟨F,10903,5645*178324+1055*7619,⟨?_,?_⟩,by decide,rfl⟩
   · intro x hx
     obtain ⟨he,ht⟩ := phys_mem.mp hf x hx
     have hd := (entry.mp he).1
@@ -407,7 +410,7 @@ theorem vault_order (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree �
   by_cases hh : 0 < heightAt m j
   · obtain ⟨hp,ha⟩ := mem_vault.mp hf
     have ht := ((physical_iff hh).mp hp).2
-    exact sample_order (g:=47263) hz (hdeg hz) (by decide) (Nat.lt_sub_iff_add_lt.mp ht) ha
+    exact sample_order (g:=47253) hz (hdeg hz) (by decide) (Nat.lt_sub_iff_add_lt.mp ht) ha
   rw [Nat.eq_zero_of_not_pos hh,vault_zero,Submodule.mem_bot] at hf
   rw [hf,map_zero]
   exact zero_mem _
@@ -489,13 +492,13 @@ variable {fam : Family} {ρ : K →+* k} {z : K}
 variable [CharP k 2130706433]
 
 theorem tier_bill (ρ : K →+* k) (fam : Family) (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 131071) (m a w : ℕ) :
-    columns a w w 131071 (m*178334) ≤
-      262144*cost a w w m + 47263*∑ j ∈ range a,finrank E (tier E ρ fam m a w j) := by
-  have h := vault_bound (grid ρ) (word ρ fam) m a w w 131071 (m*178334)
+    columns a w w 131071 (m*178324) ≤
+      262144*cost a w w m + 47253*∑ j ∈ range a,finrank E (tier E ρ fam m a w j) := by
+  have h := vault_bound (grid ρ) (word ρ fam) m a w w 131071 (m*178324)
   rw [IRSProfile.card_index] at h
   refine h.trans (Nat.add_le_add_left ?_ _)
   apply tally (fun n => finrank k (vault (grid ρ) (word ρ fam) m a w w 131071 n))
-    (fun j => finrank E (tier E ρ fam m a w j)) (m*178334) 47263 a
+    (fun j => finrank E (tier E ρ fam m a w j)) (m*178324) 47253 a
   · rw [vault_zero,finrank_bot]
   · exact fun j i hi => strata_step hi
   obtain ⟨z,hz,_⟩ := fam.pair

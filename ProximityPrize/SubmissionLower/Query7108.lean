@@ -9,29 +9,29 @@ open ProximityPrize.Benchmark
 open scoped NNReal
 noncomputable section
 
-def radius : ℝ≥0 := claimedRadius 133 416
+def radius : ℝ≥0 := claimedRadius 102 319
 
-theorem admissible : claimedRadius 133 416 ∈ Set.Ioo (0 : ℝ≥0) IRSProfile.minRelativeDistance := by
+theorem admissible : claimedRadius 102 319 ∈ Set.Ioo (0 : ℝ≥0) IRSProfile.minRelativeDistance := by
   constructor <;> norm_num [claimedRadius, IRSProfile.minRelativeDistance]
 
-theorem errors : ⌊radius * 262144⌋₊ = 83810 := by
+theorem errors : ⌊radius * 262144⌋₊ = 83820 := by
   rw [Nat.floor_eq_iff zero_le]
   norm_num [radius, claimedRadius]
   rw [le_div_iff₀ (by positivity)]
   norm_num
 
-theorem threshold {s : ℕ} (h : 262144 * (1 - (radius : ℝ)) ≤ s) : 178334 ≤ s := by
-  have strict : (178333 : ℝ) < 262144 * (1 - (radius : ℝ)) := by
+theorem threshold {s : ℕ} (h : 262144 * (1 - (radius : ℝ)) ≤ s) : 178324 ≤ s := by
+  have strict : (178323 : ℝ) < 262144 * (1 - (radius : ℝ)) := by
     norm_num [radius, claimedRadius]
-  exact (show 178333 < s by exact_mod_cast strict.trans_le h)
+  exact (show 178323 < s by exact_mod_cast strict.trans_le h)
 
-theorem power : (283 : ℕ) ^ 12800 * 2 ^ 7114 ≤ 416 ^ 12800 := by decide +kernel
+theorem power : (217 : ℕ) ^ 12800 * 2 ^ 7115 ≤ 319 ^ 12800 := by decide +kernel
 
-theorem query_score : (1 - radius) ^ IRSProfile.repetitions ≤ claimedError 7114 := by
+theorem query_score : (1 - radius) ^ IRSProfile.repetitions ≤ claimedError 7115 := by
   have small : radius ≤ 1 := by
     unfold radius claimedRadius
     exact (div_le_one (by positivity)).mpr (by norm_num)
-  have diff : 1 - radius = (283 : ℝ≥0) / 416 := by
+  have diff : 1 - radius = (217 : ℝ≥0) / 319 := by
     apply NNReal.coe_injective
     rw [NNReal.coe_sub small]
     norm_num [radius, claimedRadius]
@@ -39,7 +39,7 @@ theorem query_score : (1 - radius) ^ IRSProfile.repetitions ≤ claimedError 711
   apply (NNReal.rpow_le_rpow_iff h).mp
   rw [claimedError, ← NNReal.rpow_mul, neg_mul, Nat.cast_ofNat, div_mul_cancel₀ _ (by norm_num),
       NNReal.rpow_neg, NNReal.rpow_natCast, ← one_div, diff]
-  change (((283 : ℝ≥0) / 416) ^ (128 : ℕ)) ^ (100 : ℝ) ≤ _
+  change (((217 : ℝ≥0) / 319) ^ (128 : ℕ)) ^ (100 : ℝ) ≤ _
   rw [show (100 : ℝ) = ((100 : ℕ) : ℝ) by norm_num, NNReal.rpow_natCast, ← pow_mul,
       div_pow, div_le_div_iff₀ (by positivity) (by positivity), one_mul]
   have hp := Nat.cast_le (α := ℝ≥0) |>.mpr power
@@ -50,6 +50,6 @@ theorem query_score : (1 - radius) ^ IRSProfile.repetitions ≤ claimedError 711
 theorem from_reduction
     (h : ToyProblem.Impl.IRS.certifiedGammaError IRSProfile.totalDimension
       IRSProfile.interleaving IRSProfile.domain radius ≤ reductionTarget) :
-    ProtocolClaim 7114 133 416 := ⟨admissible, h, query_score⟩
+    ProtocolClaim 7115 102 319 := ⟨admissible, h, query_score⟩
 end
 end Koala7114

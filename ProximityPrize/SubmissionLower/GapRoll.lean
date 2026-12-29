@@ -138,7 +138,7 @@ theorem GapClipSpan.join {χ i j k g b u : ℕ}
   · exact c h L hh hd hj hk
 
 def GapClipM (b u χ : ℕ) :=
-  ∀ g≤u, GapClipSpan b u χ (131071*b) ((b+u)*178334+1) g
+  ∀ g≤u, GapClipSpan b u χ (131071*b) ((b+u)*178324+1) g
 def GapLinSpan (b u χ lo hi g : ℕ) :=
   ∀ h L,h≤1007 → (131071+h)*b≤L → lo≤L → L<hi →
     ∃ a w l d c, Affine.LineCardM χ b u a w l d c ∧
@@ -160,7 +160,7 @@ theorem GapLinSpan.join {χ i j k g b u : ℕ}
   · exact c h L hh hd hj hk
 
 def GapLinChoice (b u χ : ℕ) :=
-  ∀ g≤u, GapLinSpan b u χ (131071*b) ((b+u)*178334+1) g
+  ∀ g≤u, GapLinSpan b u χ (131071*b) ((b+u)*178324+1) g
 
 
 end Aster71.Bevel
@@ -387,7 +387,7 @@ theorem rejectBExtra (hh : Full family J H b u₁ I₀) (g : Concrete k₀ famil
     (page : Affine.Basics (Affine.lane χ) b u₁ a w l e)
     (hs : Affine.Mixed (Affine.lane χ) b u₁ a w l e (Banner.width H) n r)
     (hd : d≤1007) (he : e≤m)
-    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47263*j+d*i≤r → hazard u₁*j≤m →
+    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47253*j+d*i≤r → hazard u₁*j≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
     False := by
   rcases hs with hs | hs
@@ -401,7 +401,7 @@ theorem rejectBExtra (hh : Full family J H b u₁ I₀) (g : Concrete k₀ famil
     have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
     have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
     have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47263:ℕ)≤κ)
+    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47253:ℕ)≤κ)
       h₂ hμ.le h₃ h₄ hij
     exact ht z hz i j h₅ h₆
   · obtain ⟨k,y,hu,hy,ho⟩ := hs
@@ -415,7 +415,7 @@ theorem rejectBExtra (hh : Full family J H b u₁ I₀) (g : Concrete k₀ famil
     have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
     have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
     have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47263:ℕ)≤κ)
+    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47253:ℕ)≤κ)
       h₂ hμ.le h₃ h₄ hij
     exact ht z hz i j h₅ h₆
 
@@ -509,7 +509,7 @@ theorem rejectMExtra (hh : Full family J H b u₁ I₀) (g : Concrete k₀ famil
     (page : Affine.Basics (Affine.lane χ) b u₁ a w l e)
     (hs : Affine.MixedLin χ b u₁ z₀ 0 l e n r)
     (hd : d≤1007) (he : e≤m)
-    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47263*j+d*i≤r → hazard u₁*j≤m →
+    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47253*j+d*i≤r → hazard u₁*j≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
     False := by
   obtain ⟨k,y,hu,hy,ho|ho⟩ := hs
@@ -523,7 +523,7 @@ theorem rejectMExtra (hh : Full family J H b u₁ I₀) (g : Concrete k₀ famil
     have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
     have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
     have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47263:ℕ)≤κ)
+    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47253:ℕ)≤κ)
       h₂ hμ.le h₃ h₄ hij
     exact ht z hz i j h₅ h₆
   · rw [←hW] at hu
@@ -537,7 +537,7 @@ theorem rejectMExtra (hh : Full family J H b u₁ I₀) (g : Concrete k₀ famil
     have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
     have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
     have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47263:ℕ)≤κ)
+    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47253:ℕ)≤κ)
       h₂ hμ.le h₃ h₄ hij
     exact ht z hz i j h₅ h₆
 
@@ -698,7 +698,7 @@ theorem Trace.gapCrop {χ : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hbig : Raw.index H=6 → 12≤H.totalDegree := by omega) : False := by
   let d := 131071+D.natDegree
   have hd : d≤132078 := (Nat.add_le_add_left τ.tight 131071).trans (by decide)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178334 := by
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178324 := by
     by_contra! he
     exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
   obtain ⟨a,w,z₀,l,d₀,c,p,hfund⟩ := hp
@@ -737,7 +737,7 @@ theorem Trace.gapLine {χ : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hp : Bevel.GapM H.totalDegree (Raw.index H) χ) : False := by
   let d := 131071+D.natDegree
   have hd : d≤132078 := (Nat.add_le_add_left τ.tight 131071).trans (by decide)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178334 := by
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178324 := by
     by_contra! he
     exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
   obtain ⟨a,w,l,d₀,c,p,hfund⟩ := hp
@@ -786,7 +786,7 @@ theorem Trace.gapClipLine {χ : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R
     (hp : Bevel.GapClipM H.totalDegree (Raw.index H) χ) : False := by
   let d := 131071+D.natDegree
   have hd : d≤132078 := (Nat.add_le_add_left τ.tight 131071).trans (by decide)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178334 := by
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178324 := by
     by_contra! he
     exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
   have hG := slope_range H
@@ -852,7 +852,7 @@ theorem Trace.gapLineChoice {χ : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam
     (hp : Bevel.GapLinChoice H.totalDegree (Raw.index H) χ) : False := by
   let d := 131071+D.natDegree
   have hd : d≤132078 := (Nat.add_le_add_left τ.tight 131071).trans (by decide)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178334 := by
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178324 := by
     by_contra! he
     exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
   have hG := slope_range H

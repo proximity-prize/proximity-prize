@@ -1,0 +1,3859 @@
+import ProximityPrize.SubmissionLower.PeakVariableSeven18
+import ProximityPrize.SubmissionLower.PeakBudget7115
+set_option linter.all false
+section
+set_option autoImplicit false
+set_option maxRecDepth 36000
+set_option maxHeartbeats 48000000
+set_option linter.all false
+namespace Aster71.Bevel
+open Swell
+private def slope5_15_0Chart0to0p0x0_roof_nodes : List Node := unpackNodes 19655 2258993 18 28 11 9828 119699659 0x9c4c2bc8ff6969ea881331f2be72971ccb1d0c860da64b4d881ac432f03c606280000476f9b1432f0b6092f8bff413f3f551ccb000000002664 []
+private theorem slope5_15_0Chart0to0p0x0_roof : RegionCard 15 5 5 1927684 955265 14464164 39779 180113434055614576098004211 := by
+  have hp : pageMix 15 5 1927684 955265 14464164 39779 0 114754261 slope5_15_0Chart0to0p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 5≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem slope5_15_0Chart0to0p0x0_s0 : Bevel.Coverage 15 5 1927684 955265 955265 955265 5 5 14464164 39779 180113434055614576098004211 1966065 2044000 0 0 :=
+  agree (xs:=[⟨1881344,39779,2034882,449695238048515161654052,361845⟩,⟨1883378,39779,2043999,450904479971361215816395,361845⟩]) (by decide +kernel)
+private theorem slope5_15_0Chart0to0p0x0_receipt : Bevel.Coverage 15 5 1927684 955265 955265 955265 5 5 14464164 39779 180113434055614576098004211 1966065 2044000 0 0 :=
+  slope5_15_0Chart0to0p0x0_s0
+private theorem slope5_15_0Chart0to0p0x0 : SizedCoverage (RegionCard 15 5 5) 15 5 1966065 2044000 0 0 :=
+  SizedCoverage.of_card slope5_15_0Chart0to0p0x0_roof slope5_15_0Chart0to0p0x0_receipt
+theorem slope_5_15_0 : FlexiblePlan 15 5 5 1966065 2044000 0 :=
+  .plain slope5_15_0Chart0to0p0x0
+end Aster71.Bevel
+end
+section
+set_option autoImplicit false
+set_option maxRecDepth 36000
+set_option maxHeartbeats 48000000
+set_option linter.all false
+namespace Aster71.Bevel
+open Swell
+private def slope5_15_1Chart1to1p0x0_roof_nodes : List Node := unpackNodes 20878 2236711 18 28 11 10439 131167892 0xa60966598eb580913c1463a2eb65fc1e95ded2442dc090522b036475cc4058ab000004b61b85475ccbec3bc4cbe514be48b1e958000000028c8 []
+private theorem slope5_15_1Chart1to1p0x0_roof : RegionCard 15 5 5 2065133 1014694 16370716 42391 233532704354501875908630153 := by
+  have hp : pageMix 15 5 2065133 1014694 16370716 42391 0 125919178 slope5_15_1Chart1to1p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 5≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem slope5_15_1Chart1to1p0x0_s0 : Bevel.Coverage 15 5 2065133 1014694 1014694 1014694 5 5 16370716 42391 233532704354501875908630153 1966065 2044000 1 1 :=
+  agree (xs:=[⟨2015694,42567,2038105,582859671435004880266239,363115⟩,⟨2017101,42567,2043999,583866766104241322590972,363115⟩]) (by decide +kernel)
+private theorem slope5_15_1Chart1to1p0x0_receipt : Bevel.Coverage 15 5 2065133 1014694 1014694 1014694 5 5 16370716 42391 233532704354501875908630153 1966065 2044000 1 1 :=
+  slope5_15_1Chart1to1p0x0_s0
+private theorem slope5_15_1Chart1to1p0x0 : SizedCoverage (RegionCard 15 5 5) 15 5 1966065 2044000 1 1 :=
+  SizedCoverage.of_card slope5_15_1Chart1to1p0x0_roof slope5_15_1Chart1to1p0x0_receipt
+theorem slope_5_15_1 : FlexiblePlan 15 5 5 1966065 2044000 1 :=
+  .plain slope5_15_1Chart1to1p0x0
+end Aster71.Bevel
+end
+section
+set_option autoImplicit false
+set_option maxRecDepth 36000
+set_option maxHeartbeats 48000000
+set_option linter.all false
+namespace Aster71.Bevel
+open Swell
+private def slope5_15_2Chart2to2p0x0_roof_nodes : List Node := unpackNodes 8987 286285 17 27 21 2996 135037665 0xbaeb8b95f0d8be51d4ff19227d07a2572a2cdc9d303f7df7acee55a17faf18106289ef85101707d087c4ea091c93f441c1552880d4937161a41aabb3a52d00b2a3d31c424cc257226479fc43df32b3406750422920bc5d9d144fb844636098d5962ece02f6944176700000000000 []
+private theorem slope5_15_2Chart2to2p0x0_roof : RegionCard 15 5 5 2135756 1038889 17907492 43576 260977863113827341014029110 := by
+  have hp : pageMix 15 5 2135756 1038889 17907492 43576 0 133377269 slope5_15_2Chart2to2p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 5≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem slope5_15_2Chart2to2p0x0_s0 : Bevel.Coverage 15 5 2135756 1038889 1038889 1038889 5 5 17907492 43576 260977863113827341014029110 1966065 2044000 2 2 :=
+  agree (xs:=[⟨2065820,43576,1982290,642303502864016467024058,406225⟩,⟨2070099,43630,1997501,645190268493233799983863,397567⟩,⟨2083386,43811,2043132,653975207053065272356020,384581⟩,⟨2083599,43811,2043999,654139451669796680575417,384581⟩]) (by decide +kernel)
+private theorem slope5_15_2Chart2to2p0x0_receipt : Bevel.Coverage 15 5 2135756 1038889 1038889 1038889 5 5 17907492 43576 260977863113827341014029110 1966065 2044000 2 2 :=
+  slope5_15_2Chart2to2p0x0_s0
+private theorem slope5_15_2Chart2to2p0x0 : SizedCoverage (RegionCard 15 5 5) 15 5 1966065 2044000 2 2 :=
+  SizedCoverage.of_card slope5_15_2Chart2to2p0x0_roof slope5_15_2Chart2to2p0x0_receipt
+theorem slope_5_15_2 : FlexiblePlan 15 5 5 1966065 2044000 2 :=
+  .plain slope5_15_2Chart2to2p0x0
+end Aster71.Bevel
+end
+section
+set_option autoImplicit false
+set_option maxRecDepth 36000
+set_option maxHeartbeats 48000000
+set_option linter.all false
+namespace Aster71.Bevel
+open Swell
+private def slope5_15_5Chart5to5p3x0_roof_nodes : List Node := unpackNodes 1264 597153 17 27 13 3794 54248033 0x96bdd6f324987c5f6914a601415e600007634d12f2116917f4cd95e3b4195a7b811c98d5a3b4847da6b29e163508b30807220901f262cd0db9f86452a00000002786 []
+private theorem slope5_15_5Chart5to5p3x0_roof : RegionCard 15 5 5 1136405 550884 5205022 15835 18786456941762357283123977 := by
+  have hp : pageMix 15 5 1136405 550884 5205022 15835 0 52344628 slope5_15_5Chart5to5p3x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 5≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem slope5_15_5Chart5to5p3x0_block0 : CashPlan (RegionCard 15 5 5) 2 15 5 5 1966065 2044000 :=
+  cashProof slope5_15_5Chart5to5p3x0_roof (zs:=[⟨1966065,2043999,274736,1107760,23235,52046220074540565743177,11,101123384175461553156,71059946437689867808,0⟩]) (by decide +kernel)
+private theorem slope5_15_5Chart5to5p3x0 : CashPlan (RegionCard 15 5 5) 2 15 5 5 1966065 2044000 :=
+  slope5_15_5Chart5to5p3x0_block0
+theorem slope_5_15_5 : FlexiblePlan 15 5 5 1966065 2044000 5 :=
+  .peak slope5_15_5Chart5to5p3x0
+end Aster71.Bevel
+end
+section
+set_option autoImplicit false
+set_option maxRecDepth 36000
+set_option maxHeartbeats 48000000
+set_option linter.all false
+namespace Aster71.Bevel
+open Swell
+private def slope6_17_0Chart0to0p0x0_roof_nodes : List Node := unpackNodes 10385 719829 17 27 11 5193 77993526 0xa6e9ee930445f8cd50a2462eadb7a3cdb795f186df20502d9068dfe10120d6000047835368dfe2b5dfca656c120e5e83cdb00000001449 []
+private theorem slope6_17_0Chart0to0p0x0_roof : RegionCard 17 6 6 891768 420612 6834169 15730 17247198836086650786300353 := by
+  have hp : pageMix 17 6 891768 420612 6834169 15730 0 75396992 slope6_17_0Chart0to0p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem slope6_17_0Chart0to0p0x0_s0 : Bevel.Coverage 17 6 891768 420612 420612 420612 6 6 6834169 15730 17247198836086650786300353 2228207 2348000 0 0 :=
+  agree (xs:=[⟨861962,15749,2290894,21434158066866490556760,145615⟩,⟨867006,15749,2347999,21746016913376695373401,145615⟩]) (by decide +kernel)
+private theorem slope6_17_0Chart0to0p0x0_receipt : Bevel.Coverage 17 6 891768 420612 420612 420612 6 6 6834169 15730 17247198836086650786300353 2228207 2348000 0 0 :=
+  slope6_17_0Chart0to0p0x0_s0
+private theorem slope6_17_0Chart0to0p0x0 : SizedCoverage (RegionCard 17 6 6) 17 6 2228207 2348000 0 0 :=
+  SizedCoverage.of_card slope6_17_0Chart0to0p0x0_roof slope6_17_0Chart0to0p0x0_receipt
+theorem slope_6_17_0 : FlexiblePlan 17 6 6 2228207 2348000 0 :=
+  .plain slope6_17_0Chart0to0p0x0
+end Aster71.Bevel
+end
+section
+set_option autoImplicit false
+set_option maxRecDepth 36000
+set_option maxHeartbeats 48000000
+set_option linter.all false
+namespace Aster71.Bevel
+open Swell
+private def slope6_17_6Chart6to6p3x0_roof_nodes : List Node := unpackNodes 1137 189997 17 27 13 3411 73336908 0x892a4dd13617c0a296f8bb01d1d3a00006b04860d9a35bd26e6c36f33155546f0a188cb16354d3ad39a68e212860892737c166a3f058d508a94ea3e2e00000002389 []
+private theorem slope6_17_6Chart6to6p3x0_roof : RegionCard 17 6 6 892208 412749 6268401 10607 16159775587920917068973566 := by
+  have hp : pageMix 17 6 892208 412749 6268401 10607 0 71640736 slope6_17_6Chart6to6p3x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem slope6_17_6Chart6to6p3x0_block0 : CashPlan (RegionCard 17 6 6) 2 17 6 6 2228207 2348000 :=
+  cashProof slope6_17_6Chart6to6p3x0_roof (zs:=[⟨2228207,2336060,206360,859003,15181,20888723779027536345448,13,15373479357866209829,9048421873491422198,0⟩,⟨2336061,2347999,206360,860020,15181,20950156694211692813008,13,15907605441308900078,8638303565144365478,0⟩]) (by decide +kernel)
+private theorem slope6_17_6Chart6to6p3x0 : CashPlan (RegionCard 17 6 6) 2 17 6 6 2228207 2348000 :=
+  slope6_17_6Chart6to6p3x0_block0
+theorem slope_6_17_6 : FlexiblePlan 17 6 6 2228207 2348000 6 :=
+  .peak slope6_17_6Chart6to6p3x0
+end Aster71.Bevel
+end
+section
+set_option autoImplicit false
+set_option maxRecDepth 36000
+set_option maxHeartbeats 48000000
+set_option linter.all false
+namespace Aster71.Bevel
+open Swell
+private def slope7_16_7Chart7to7p0x0_roof_nodes : List Node := unpackNodes 17306 1042753 17 28 11 8653 137072776 0x230ceb5bf602a34048f0e6726e003a32b33254c3edcf39090dc9dd9341aae54c00003a8908e764d1182bcf2a4003997db8cacc000000021cd []
+private theorem slope7_16_7Chart7to7p0x0_roof : RegionCard 16 7 7 1419530 600758 8544857 21178 98820508590764785533565072 := by
+  have hp : pageMix 16 7 1419530 600758 8544857 21178 0 132758039 slope7_16_7Chart7to7p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem slope7_16_7Chart7to7p0x0_s0 : Bevel.Coverage 16 7 1419530 600758 600758 600758 7 7 8544857 21178 98820508590764785533565072 2097136 2276573 7 7 :=
+  agree (xs:=[⟨1318440,21178,2268832,117399551739506423792314,300266⟩,⟨1319315,21178,2276201,117591349464978571468354,300266⟩,⟨1319356,21178,2276547,117600340349870274889340,300266⟩,⟨1319359,21178,2276565,117600904472395143768892,300328⟩,⟨1319359,21178,2276567,117600895397043977747070,300334⟩,⟨1319359,21178,2276571,117600895397043977747070,300334⟩,⟨1319359,21178,2276572,117600886321382012619132,300340⟩]) (by decide +kernel)
+private theorem slope7_16_7Chart7to7p0x0_receipt : Bevel.Coverage 16 7 1419530 600758 600758 600758 7 7 8544857 21178 98820508590764785533565072 2097136 2276573 7 7 :=
+  slope7_16_7Chart7to7p0x0_s0
+private theorem slope7_16_7Chart7to7p0x0 : SizedCoverage (RegionCard 16 7 7) 16 7 2097136 2276573 7 7 :=
+  SizedCoverage.of_card slope7_16_7Chart7to7p0x0_roof slope7_16_7Chart7to7p0x0_receipt
+private def slope7_16_7Chart7to7p0x1_roof_nodes : List Node := unpackNodes 15296 916960 17 27 11 7648 121384904 0xf7d5b15c01e910600aeeff4532274599fb1e8d23489f751900ed11f1793f0a0000676770ed11f3dd60c8955f1969538599f00000001de0 []
+private theorem slope7_16_7Chart7to7p0x1_roof : RegionCard 16 7 7 1225404 530982 7626010 17994 59137993551698201755655582 := by
+  have hp : pageMix 16 7 1225404 530982 7626010 17994 0 117571607 slope7_16_7Chart7to7p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem slope7_16_7Chart7to7p0x1_s0 : Bevel.Coverage 16 7 1225404 530982 530982 530982 7 7 7626010 17994 59137993551698201755655582 2276573 2316000 7 7 :=
+  agree (xs:=[⟨1136995,17994,2294541,68785526205538084950453,265475⟩,⟨1139160,17994,2315999,69108868662827352897970,265475⟩]) (by decide +kernel)
+private theorem slope7_16_7Chart7to7p0x1_receipt : Bevel.Coverage 16 7 1225404 530982 530982 530982 7 7 7626010 17994 59137993551698201755655582 2276573 2316000 7 7 :=
+  slope7_16_7Chart7to7p0x1_s0
+private theorem slope7_16_7Chart7to7p0x1 : SizedCoverage (RegionCard 16 7 7) 16 7 2276573 2316000 7 7 :=
+  SizedCoverage.of_card slope7_16_7Chart7to7p0x1_roof slope7_16_7Chart7to7p0x1_receipt
+theorem slope_7_16_7 : FlexiblePlan 16 7 7 2097136 2316000 7 :=
+  .plain (slope7_16_7Chart7to7p0x0.join slope7_16_7Chart7to7p0x1)
+end Aster71.Bevel
+end
+section
+set_option autoImplicit false
+set_option maxRecDepth 36000
+set_option maxHeartbeats 48000000
+set_option linter.all false
+namespace Aster71.Bevel
+open Swell
+private def slope7_17_0Chart0to0p1x0_roof_nodes : List Node := unpackNodes 25626 1445070 18 28 11 12813 208083394 0xcfae0b9bbafde63caed906639dbca32589a52c6926268c61b5639579644ed02a4000055ea39d57964cc55e08fa3f14e2f03258980000000320c []
+private theorem slope7_17_0Chart0to0p1x0_roof : RegionCard 17 7 7 2049408 889573 11775299 30306 478903141360324459460743592 := by
+  have hp : pageMix 17 7 2049408 889573 11775299 30306 0 201698903 slope7_17_0Chart0to0p1x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem slope7_17_0Chart0to0p1x0_block0 : CashPlan (RegionCard 17 7 7) 1 17 7 0 2228207 2390000 :=
+  cashProof slope7_17_0Chart0to0p1x0_roof (zs:=[⟨2228207,2246214,298319,1896156,30306,534095715396781429022942,13,730145190094189837399,200534795365911407139,0⟩,⟨2246215,2266472,292017,1899875,30330,536552998640725215970617,13,727490111903975351784,143586495933195818715,0⟩,⟨2266473,2289261,292017,1907053,30582,539336870227777792813138,13,574152503155885260996,63409000850166451229,0⟩,⟨2289262,2323444,280898,1911227,30455,543530841987729461229818,0,0,0,0⟩,⟨2323445,2382359,280898,1921290,30455,550570585153469438442375,14,11726560565318137158,5107511542001071725,0⟩,⟨2382360,2389999,280898,1922594,30455,551489731398819329674715,14,18782488004076097295,7633323381386776647,0⟩]) (by decide +kernel)
+private theorem slope7_17_0Chart0to0p1x0 : CashPlan (RegionCard 17 7 7) 1 17 7 0 2228207 2390000 :=
+  slope7_17_0Chart0to0p1x0_block0
+private def slope7_17_0Chart0to0p2x0_roof_nodes : List Node := unpackNodes 20185 1504664 18 28 11 10093 147241229 0xa34713593d757bb7cf93b652d5c98f1d919d8e2c3db1ab4e3b1f044fe03e8cb400000461db2e44fe4ab398e4c51f11ee94a1d9180000000276c []
+private theorem slope7_17_0Chart0to0p2x0_roof : FullCard 17 7 7 1614617 700715 10009670 24709 179915300942163600970161396 := by
+  have hp : Affine.pageMix (Affine.lane 30) 17 7 1614617 700715 10009670 24709 0 142198846 slope7_17_0Chart0to0p2x0_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem slope7_17_0Chart0to0p2x0_block0 : CashPlan (FullCard 17 7 7) 0 17 7 0 2228207 2348855 :=
+  cashProof slope7_17_0Chart0to0p2x0_roof (zs:=[⟨2228207,2300110,221419,1512421,24739,208298577726995660185812,0,0,0,0⟩,⟨2300111,2325392,221419,1515530,24709,209489032430303789890019,0,0,0,0⟩,⟨2325393,2339613,227258,1517500,24709,210139547522001267220258,0,0,0,0⟩,⟨2339614,2344946,227258,1518239,24709,210391701232205571230721,0,0,0,0⟩,⟨2344947,2347695,227258,1518620,24709,210521759900894891522078,0,0,0,0⟩,⟨2347696,2348854,227258,1518781,24709,210576730915338928250002,0,0,0,0⟩]) (by decide +kernel)
+private theorem slope7_17_0Chart0to0p2x0_block6 : CashPlan (FullCard 17 7 7) 0 17 7 0 2348855 2349675 :=
+  cashProof slope7_17_0Chart0to0p2x0_roof (zs:=[⟨2348855,2349289,227258,1518841,24709,210597218806626585547207,0,0,0,0⟩,⟨2349290,2349452,227258,1518864,24709,210605072757278144144671,0,0,0,0⟩,⟨2349453,2349513,227258,1518872,24709,210607804599840431990708,0,0,0,0⟩,⟨2349514,2349579,227258,1518881,24709,210610877943467737784052,0,0,0,0⟩,⟨2349580,2349609,230177,1518886,24709,210601631854685647234390,0,0,0,0⟩,⟨2349610,2349674,229302,1518895,24709,210608006851453845535608,0,0,0,0⟩]) (by decide +kernel)
+private theorem slope7_17_0Chart0to0p2x0_block12 : CashPlan (FullCard 17 7 7) 0 17 7 0 2349675 2349754 :=
+  cashProof slope7_17_0Chart0to0p2x0_roof (zs:=[⟨2349675,2349718,229011,1518901,24709,210611150242184562221610,0,0,0,0⟩,⟨2349719,2349738,229011,1518903,24709,210611833141444442649850,0,0,0,0⟩,⟨2349739,2349746,229011,1518904,24709,210612174591469886702917,0,0,0,0⟩,⟨2349747,2349753,229011,1518905,24709,210612516041789592670700,0,0,0,0⟩]) (by decide +kernel)
+private theorem slope7_17_0Chart0to0p2x0 : CashPlan (FullCard 17 7 7) 0 17 7 0 2228207 2349754 :=
+  ((slope7_17_0Chart0to0p2x0_block0.join slope7_17_0Chart0to0p2x0_block6).join slope7_17_0Chart0to0p2x0_block12)
+private def slope7_17_0Chart0to0p2x1_roof_nodes : List Node := unpackNodes 17387 1374040 17 28 11 8693 123914134 0x2324162ffab8a4425130fa8272e2d432ef32ff2c35d61d0e533eddb661af339e00003ccde1576d912aa6232a7243ee5574cbbe000000021f4 []
+private theorem slope7_17_0Chart0to0p2x1_roof : FullCard 17 7 7 1355726 603550 8266150 20447 96498284380385306587130562 := by
+  have hp : Affine.pageMix (Affine.lane 30) 17 7 1355726 603550 8266150 20447 0 119568763 slope7_17_0Chart0to0p2x1_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem slope7_17_0Chart0to0p2x1_block0 : CashPlan (FullCard 17 7 7) 0 17 7 0 2349754 2390000 :=
+  cashProof slope7_17_0Chart0to0p2x1_roof (zs:=[⟨2349754,2386534,200890,1275545,20447,111126503615153060957194,0,0,0,0⟩,⟨2386535,2389999,200890,1275942,20447,111211892602472979421491,0,0,0,0⟩]) (by decide +kernel)
+private theorem slope7_17_0Chart0to0p2x1 : CashPlan (FullCard 17 7 7) 0 17 7 0 2349754 2390000 :=
+  slope7_17_0Chart0to0p2x1_block0
+theorem slope_7_17_0 : FlexiblePlan 17 7 7 2228207 2390000 0 :=
+  .paired slope7_17_0Chart0to0p1x0 (slope7_17_0Chart0to0p2x0.join slope7_17_0Chart0to0p2x1)
+end Aster71.Bevel
+end
+section
+set_option autoImplicit false
+set_option maxRecDepth 36000
+set_option maxHeartbeats 48000000
+set_option linter.all false
+namespace Aster71.Bevel
+open Swell
+private def slope7_17_1Chart1to1p1x0_roof_nodes : List Node := unpackNodes 15934 863754 17 28 11 7967 131343945 0x204aed83a5b0973c06ef8fb23ff0ee2eafae28dd855968f2635e5b3ba187523400003521f3d6cee8fbcaffa6e78334dfd8babc00000001f21 []
+private theorem slope7_17_1Chart1to1p1x0_roof : RegionCard 17 7 7 1275829 553164 7548617 18839 71937481139372401507237994 := by
+  have hp : pageMix 17 7 1275829 553164 7548617 18839 0 127375537 slope7_17_1Chart1to1p1x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem slope7_17_1Chart1to1p1x0_block0 : CashPlan (RegionCard 17 7 7) 1 17 7 1 2228207 2359980 :=
+  cashProof slope7_17_1Chart1to1p1x0_roof (zs:=[⟨2228207,2246140,186630,1180040,18839,80043644568215674460255,13,109193532080433151820,30020890213397896263,0⟩,⟨2246141,2256227,186169,1181209,18847,80225769601714241344353,13,109156570909355877740,25810508910432525946,0⟩,⟨2256228,2268519,186169,1183522,18925,80449419360764541464648,13,97876183226861444487,18553776447648718875,0⟩,⟨2268520,2286956,183865,1185177,18902,80785312200359419982134,13,103846303467680359001,12381820912116307452,0⟩,⟨2286957,2309425,183865,1187559,18902,81192522774052965519874,13,106786314739033978763,3579450025985304151,0⟩,⟨2309426,2359979,172341,1193228,18925,82116373538372299822603,0,0,0,0⟩]) (by decide +kernel)
+private theorem slope7_17_1Chart1to1p1x0_block6 : CashPlan (RegionCard 17 7 7) 1 17 7 1 2359980 2390000 :=
+  cashProof slope7_17_1Chart1to1p1x0_roof (zs:=[⟨2359980,2389999,172341,1196415,18925,82656644678090103499381,14,4017931922510020093,1632913258470344584,0⟩]) (by decide +kernel)
+private theorem slope7_17_1Chart1to1p1x0 : CashPlan (RegionCard 17 7 7) 1 17 7 1 2228207 2390000 :=
+  (slope7_17_1Chart1to1p1x0_block0.join slope7_17_1Chart1to1p1x0_block6)
+private def slope7_17_1Chart1to1p2x0_roof_nodes : List Node := unpackNodes 465 3969 16 26 67 465 220882609 0xb432ddad60573147e5c9253d73a94df6b435faae3f100ae903a1665af799a487784575df2cb979fa2d60a252a268d6900d39b3f875e87981798a6cafe49c18172cb845721fc816680de8b8956e44d00db1c001d08b0b1ce44d5ded72b7d3d0f5870c3a160c3e9e89f1717fa21df2c3600c00cb47aec3820abddb20377f0e01a73a80001c3a7b6799b6e53a85df2c75d0101edb4c89b7d4df99675dc7089449cda130ec7210e71edb5c97af1a5155fd8fc65a51cf029c82acd921a43f874e6c9cd79892616695ac012638145720c88fc83f873f7cc714df4e98bf24fdd1f47454ae3c57d5f61edb30205612268ac2f7f44f9260f171055c45bcd91edb0fc5d607428725cb13a1518379b0d9cc50a06d32d210730b0bcc42289481b39047a0ac3a1428d4d927ee07b334491341662bd20ac03e13dc74280a1a2a1969017ff3c571c030fb1122700479d43a100000000ae406f4cfc1d080a649403a1 []
+private theorem slope7_17_1Chart1to1p2x0_roof : FullCard 17 7 7 2396317 1035920 16279457 36556 869474319641846231778735587 := by
+  have hp : Affine.pageMix (Affine.lane 30) 17 7 2396317 1035920 16279457 36556 0 220654605 slope7_17_1Chart1to1p2x0_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem slope7_17_1Chart1to1p2x0_block0 : CashPlan (FullCard 17 7 7) 0 17 7 1 2228207 2290456 :=
+  cashProof slope7_17_1Chart1to1p2x0_roof (zs:=[⟨2228207,2247406,349615,2231732,36556,990696188506085838725064,0,0,0,0⟩,⟨2247407,2254606,344005,2233246,36559,992369389606038902677630,0,0,0,0⟩,⟨2254607,2266754,342711,2235932,36574,995115958172332021416372,0,0,0,0⟩,⟨2266755,2277003,342711,2238034,36574,997425588937343452094007,0,0,0,0⟩,⟨2277004,2284690,342711,2239610,36574,999158989093800687024572,0,0,0,0⟩,⟨2284691,2290455,342711,2240557,36556,1000458909569303295685603,0,0,0,0⟩]) (by decide +kernel)
+private theorem slope7_17_1Chart1to1p2x0_block6 : CashPlan (FullCard 17 7 7) 0 17 7 1 2290456 2300198 :=
+  cashProof slope7_17_1Chart1to1p2x0_roof (zs:=[⟨2290456,2294507,342711,2241388,36556,1001374083094679803306740,0,0,0,0⟩,⟨2294508,2296976,342711,2241894,36556,1001931538592243771170258,0,0,0,0⟩,⟨2296977,2298479,342711,2242202,36556,1002270933923569611150141,0,0,0,0⟩,⟨2298480,2299394,342711,2242389,36556,1002477023751569364338874,0,0,0,0⟩,⟨2299395,2299908,342711,2242495,36556,1002593853487585596121010,0,0,0,0⟩,⟨2299909,2300197,342711,2242554,36556,1002658883416906705115473,0,0,0,0⟩]) (by decide +kernel)
+private theorem slope7_17_1Chart1to1p2x0_block12 : CashPlan (FullCard 17 7 7) 0 17 7 1 2300198 2300619 :=
+  cashProof slope7_17_1Chart1to1p2x0_roof (zs:=[⟨2300198,2300360,342711,2242587,36556,1002695258299954491440071,0,0,0,0⟩,⟨2300361,2300482,342711,2242612,36556,1002722813987023267952439,0,0,0,0⟩,⟨2300483,2300550,342711,2242626,36556,1002738245803805542931074,0,0,0,0⟩,⟨2300551,2300589,342711,2242634,36556,1002747064037173928462943,0,0,0,0⟩,⟨2300590,2300608,342711,2242638,36556,1002751473168136490600617,0,0,0,0⟩,⟨2300609,2300618,342711,2242640,36556,1002753677737180018933412,0,0,0,0⟩]) (by decide +kernel)
+private theorem slope7_17_1Chart1to1p2x0_block18 : CashPlan (FullCard 17 7 7) 0 17 7 1 2300619 2300639 :=
+  cashProof slope7_17_1Chart1to1p2x0_roof (zs:=[⟨2300619,2300628,342711,2242642,36556,1002755882308617952628416,0,0,0,0⟩,⟨2300629,2300633,342711,2242643,36556,1002756985433787864731354,0,0,0,0⟩,⟨2300634,2300638,342497,2242644,36556,1002760307235814808792301,0,0,0,0⟩]) (by decide +kernel)
+private theorem slope7_17_1Chart1to1p2x0 : CashPlan (FullCard 17 7 7) 0 17 7 1 2228207 2300639 :=
+  (((slope7_17_1Chart1to1p2x0_block0.join slope7_17_1Chart1to1p2x0_block6).join slope7_17_1Chart1to1p2x0_block12).join slope7_17_1Chart1to1p2x0_block18)
+private def slope7_17_1Chart1to1p2x1_roof_nodes : List Node := unpackNodes 21458 1542685 18 28 11 10729 158792647 0xad9f5809d2a996026814f49305c1671f6f1f62b5edcd05530153f4958042762fc00004a369d749584b498c98d18e12d98361f6ec000000029ea []
+private theorem slope7_17_1Chart1to1p2x1_roof : FullCard 17 7 7 1701056 744910 10983101 25330 228806064591033122217179627 := by
+  have hp : Affine.pageMix (Affine.lane 30) 17 7 1701056 744910 10983101 25330 0 153434523 slope7_17_1Chart1to1p2x1_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem slope7_17_1Chart1to1p2x1_block0 : CashPlan (FullCard 17 7 7) 0 17 7 1 2300639 2390000 :=
+  cashProof slope7_17_1Chart1to1p2x1_roof (zs:=[⟨2300639,2354687,250941,1591488,25330,264473719389391677517752,0,0,0,0⟩,⟨2354688,2389999,250941,1596504,25330,266533761044198048278618,0,0,0,0⟩]) (by decide +kernel)
+private theorem slope7_17_1Chart1to1p2x1 : CashPlan (FullCard 17 7 7) 0 17 7 1 2300639 2390000 :=
+  slope7_17_1Chart1to1p2x1_block0
+theorem slope_7_17_1 : FlexiblePlan 17 7 7 2228207 2390000 1 :=
+  .paired slope7_17_1Chart1to1p1x0 (slope7_17_1Chart1to1p2x0.join slope7_17_1Chart1to1p2x1)
+end Aster71.Bevel
+end
+section
+set_option autoImplicit false
+set_option maxRecDepth 36000
+set_option maxHeartbeats 48000000
+set_option linter.all false
+namespace Aster71.Bevel
+open Swell
+private def slope7_17_6Chart6to6p3x0_roof_nodes : List Node := unpackNodes 2496 362321 18 28 13 7488 175711200 0x9685fa2971fa205a6fe21fe020c16800001dcec0b5ddbe680bffd6b3fcdc8ea54f3bf1a630171d400fa5d93937fe2a2a6bf3f6005b9f548c2ff08b0e6c221fc00000004e00 []
+private theorem slope7_17_6Chart6to6p3x0_roof : RegionCard 17 7 7 1797747 776603 9800631 18765 279497586353192093104556005 := by
+  have hp : pageMix 17 7 1797747 776603 9800631 18765 0 171999347 slope7_17_6Chart6to6p3x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem slope7_17_6Chart6to6p3x0_block0 : CashPlan (RegionCard 17 7 7) 2 17 7 6 2228207 2390000 :=
+  cashProof slope7_17_6Chart6to6p3x0_roof (zs:=[⟨2228207,2307374,387188,1670110,26411,317463485975270840246866,13,388920549691274860529,77008476456738711969,0⟩,⟨2307375,2340941,387188,1675082,26411,319830718132085035124430,13,404602005435022869106,28305039129916703783,0⟩,⟨2340942,2368536,348362,1680212,26488,321919452163191303625071,0,0,0,0⟩,⟨2368537,2389999,348362,1683400,26488,323417882050633639930715,0,0,0,0⟩]) (by decide +kernel)
+private theorem slope7_17_6Chart6to6p3x0 : CashPlan (RegionCard 17 7 7) 2 17 7 6 2228207 2390000 :=
+  slope7_17_6Chart6to6p3x0_block0
+theorem slope_7_17_6 : FlexiblePlan 17 7 7 2228207 2390000 6 :=
+  .peak slope7_17_6Chart6to6p3x0
+end Aster71.Bevel
+end
+section
+set_option autoImplicit false
+set_option maxRecDepth 36000
+set_option maxHeartbeats 48000000
+set_option linter.all false
+namespace Aster71.Bevel
+open Swell
+private def slope7_17_7Chart7to7p0x0_roof_nodes : List Node := unpackNodes 7548 455244 16 26 11 3774 59759375 0xf49a8af74923a5f3275f143d3eb0b0eebe87b6a22c739e07d9ccc5d19c000006623fc19cccf476e449b71920db8b0ec0000000ebe []
+private theorem slope7_17_7Chart7to7p0x0_roof : RegionCard 17 7 7 605811 262032 3290083 9179 3593310230756183905594173 := by
+  have hp : pageMix 17 7 605811 262032 3290083 9179 0 57877709 slope7_17_7Chart7to7p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem slope7_17_7Chart7to7p0x0_s0 : Bevel.Coverage 17 7 605811 262032 262032 262032 7 7 3290083 9179 3593310230756183905594173 2228207 2305957 7 7 :=
+  agree (xs:=[⟨570295,9179,2292946,4176688676276249493967,130990⟩,⟨567626,9179,2305077,4128684049904828390832,130990⟩,⟨567689,9179,2305930,4129808553866001021038,130990⟩,⟨567683,9179,2305934,4129700921631731159111,130990⟩,⟨567683,9179,2305938,4129700921631731159111,130990⟩,⟨567684,9179,2305944,4129718621931485133786,130992⟩,⟨567684,9179,2305950,4129718213385160252883,130996⟩,⟨567684,9179,2305956,4129718009104193606533,130998⟩]) (by decide +kernel)
+private theorem slope7_17_7Chart7to7p0x0_s8 : Bevel.Coverage 17 7 605811 262032 262032 262032 7 7 3290083 9179 3593310230756183905594173 2305957 2305997 7 7 :=
+  agree (xs:=[⟨567684,9179,2305960,4129718009104193606533,130998⟩,⟨567684,9179,2305962,4129717804818024058093,131000⟩,⟨567685,9179,2305968,4129735573207550870967,131002⟩,⟨567685,9179,2305974,4129735164605727582495,131006⟩,⟨567685,9179,2305978,4129735164605727582495,131006⟩,⟨567686,9179,2305984,4129752864907541137310,131008⟩,⟨567686,9179,2305990,4129752660590152232765,131010⟩,⟨567684,9179,2305996,4129716578991740522951,131012⟩]) (by decide +kernel)
+private theorem slope7_17_7Chart7to7p0x0_receipt : Bevel.Coverage 17 7 605811 262032 262032 262032 7 7 3290083 9179 3593310230756183905594173 2228207 2305997 7 7 :=
+  (slope7_17_7Chart7to7p0x0_s0.join slope7_17_7Chart7to7p0x0_s8)
+private theorem slope7_17_7Chart7to7p0x0 : SizedCoverage (RegionCard 17 7 7) 17 7 2228207 2305997 7 7 :=
+  SizedCoverage.of_card slope7_17_7Chart7to7p0x0_roof slope7_17_7Chart7to7p0x0_receipt
+private def slope7_17_7Chart7to7p0x1_roof_nodes : List Node := unpackNodes 13416 767162 17 27 11 6708 108363337 0xd96e5bf89087f425bed19e3cbed764e9b9bc5941203966661cab76a14a496200005a20c1eb76a35a8bda830215f70d24e9b00000001a33 []
+private theorem slope7_17_7Chart7to7p0x1_roof : RegionCard 17 7 7 1075368 465712 6095096 15770 35999575691348719247051436 := by
+  have hp : pageMix 17 7 1075368 465712 6095096 15770 0 105020427 slope7_17_7Chart7to7p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem slope7_17_7Chart7to7p0x1_s0 : Bevel.Coverage 17 7 1075368 465712 465712 465712 7 7 6095096 15770 35999575691348719247051436 2305997 2390000 7 7 :=
+  agree (xs:=[⟨1005085,15770,2380198,41534783889471429489975,232826⟩,⟨1005951,15770,2389999,41622985182748917096060,232826⟩]) (by decide +kernel)
+private theorem slope7_17_7Chart7to7p0x1_receipt : Bevel.Coverage 17 7 1075368 465712 465712 465712 7 7 6095096 15770 35999575691348719247051436 2305997 2390000 7 7 :=
+  slope7_17_7Chart7to7p0x1_s0
+private theorem slope7_17_7Chart7to7p0x1 : SizedCoverage (RegionCard 17 7 7) 17 7 2305997 2390000 7 7 :=
+  SizedCoverage.of_card slope7_17_7Chart7to7p0x1_roof slope7_17_7Chart7to7p0x1_receipt
+theorem slope_7_17_7 : FlexiblePlan 17 7 7 2228207 2390000 7 :=
+  .plain (slope7_17_7Chart7to7p0x0.join slope7_17_7Chart7to7p0x1)
+end Aster71.Bevel
+end
+section
+set_option autoImplicit false
+set_option maxRecDepth 36000
+set_option maxHeartbeats 48000000
+set_option linter.all false
+namespace Aster71.Bevel
+open Swell
+private def thin7_10Chart0to0p0x0_roof_nodes : List Node := unpackNodes 23975 2105659 18 28 11 11987 163779579 0xc0eef21af991b9b6a91769c35d0a54231ee340a37e03165da3ba651f244a484b0000054d512051f20d281238ea2216672eb231e800000002ed4 []
+private theorem thin7_10Chart0to0p0x0_roof : RegionCard 10 7 5 2226847 832275 15014323 35063 308684741210077720032655530 := by
+  have hp : pageMix 10 7 2226847 832275 15014323 35063 0 157774401 thin7_10Chart0to0p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart0to0p0x0_four : NarrowFour 10 7 2226847 832275 15014323 35063 308684741210077720032655530 := by
+  have hp : pageMix 10 7 2226847 832275 15014323 35063 0 157774401 thin7_10Chart0to0p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart0to0p0x0_s0 : Bevel.Coverage 10 7 2226847 832275 832275 832275 7 7 15014323 35063 308684741210077720032655530 1310710 1391710 0 0 :=
+  agree (xs:=[⟨1919249,35063,1389388,453280904197265421294035,225622⟩,⟨1919657,35063,1391463,453518215010779065208494,225622⟩,⟨1919695,35063,1391658,453551624032555542690155,222155⟩,⟨1919705,35063,1391709,453557442186298928341981,222155⟩]) (by decide +kernel)
+private theorem thin7_10Chart0to0p0x0_receipt : Bevel.Coverage 10 7 2226847 832275 832275 832275 7 7 15014323 35063 308684741210077720032655530 1310710 1391710 0 0 :=
+  thin7_10Chart0to0p0x0_s0
+private theorem thin7_10Chart0to0p0x0 : SizedCoverage (RegionCard 10 7 5) 10 7 1310710 1391710 0 0 :=
+  SizedCoverage.of_card thin7_10Chart0to0p0x0_roof thin7_10Chart0to0p0x0_receipt
+private theorem thin7_10Chart0to0p0x0_small : SizedCoverage (NarrowFour 10 7) 10 7 1310710 1391710 0 0 :=
+  SizedCoverage.of_card thin7_10Chart0to0p0x0_four thin7_10Chart0to0p0x0_receipt
+private def thin7_10Chart0to0p0x1_roof_nodes : List Node := unpackNodes 16670 1406432 17 28 11 8335 115762221 0x21a0c697d0c0998bd2b0477256eb6730d6b0f9880d989103f6265c7d019d55b200003ab9bc171f4122503228b2c3d8c32cc3580000000208f []
+private theorem thin7_10Chart0to0p0x1_roof : RegionCard 10 7 5 1537965 578682 10830944 23632 71936877487341223584194125 := by
+  have hp : pageMix 10 7 1537965 578682 10830944 23632 0 111588354 thin7_10Chart0to0p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart0to0p0x1_four : NarrowFour 10 7 1537965 578682 10830944 23632 71936877487341223584194125 := by
+  have hp : pageMix 10 7 1537965 578682 10830944 23632 0 111588354 thin7_10Chart0to0p0x1_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart0to0p0x1_s0 : Bevel.Coverage 10 7 1537965 578682 578682 578682 7 7 10830944 23632 71936877487341223584194125 1391710 1573222 0 0 :=
+  agree (xs:=[⟨1325076,23632,1421518,105283278722562355226027,140812⟩,⟨1331341,23672,1466231,106444274884024116732890,140812⟩,⟨1336349,23672,1503957,107431191550758893509543,140812⟩,⟨1340105,23672,1532251,108175564437161712101479,140812⟩,⟨1342570,23672,1550817,108665501217047062152696,140812⟩,⟨1344072,23672,1562129,108964584378591112188095,140812⟩,⟨1344624,23632,1569021,109146387689224291062407,140812⟩,⟨1345181,23632,1573221,109257498556472457009613,140812⟩]) (by decide +kernel)
+private theorem thin7_10Chart0to0p0x1_s8 : Bevel.Coverage 10 7 1537965 578682 578682 578682 7 7 10830944 23632 71936877487341223584194125 1573222 1580514 0 0 :=
+  agree (xs:=[⟨1345546,23632,1575976,109330340162763664287300,140812⟩,⟨1345768,23632,1577654,109374655781478341017371,140812⟩,⟨1345904,23632,1578675,109401808568203098760967,140812⟩,⟨1346005,23632,1579441,109414119758982967768521,148045⟩,⟨1346071,23632,1579942,109427294942259413776100,148045⟩,⟨1346109,23632,1580223,109434881017379541192107,148045⟩,⟨1346137,23632,1580434,109443159744586559971253,145634⟩,⟨1346147,23632,1580513,109445156403248117084799,145634⟩]) (by decide +kernel)
+private theorem thin7_10Chart0to0p0x1_s16 : Bevel.Coverage 10 7 1537965 578682 578682 578682 7 7 10830944 23632 71936877487341223584194125 1580514 1580796 0 0 :=
+  agree (xs:=[⟨1346156,23632,1580579,109446953476119220109403,145634⟩,⟨1346165,23632,1580645,109448750435194557563224,145634⟩,⟨1346172,23632,1580704,109450148194731340214607,145634⟩,⟨1346177,23632,1580742,109451146489606575707653,145634⟩,⟨1346180,23632,1580765,109451745571697858129313,145634⟩,⟨1346182,23632,1580780,109452144917777781824342,145634⟩,⟨1346183,23632,1580787,109452344526747877945431,145634⟩,⟨1346184,23632,1580795,109451744628204873133779,146357⟩]) (by decide +kernel)
+private theorem thin7_10Chart0to0p0x1_receipt : Bevel.Coverage 10 7 1537965 578682 578682 578682 7 7 10830944 23632 71936877487341223584194125 1391710 1580796 0 0 :=
+  ((thin7_10Chart0to0p0x1_s0.join thin7_10Chart0to0p0x1_s8).join thin7_10Chart0to0p0x1_s16)
+private theorem thin7_10Chart0to0p0x1 : SizedCoverage (RegionCard 10 7 5) 10 7 1391710 1580796 0 0 :=
+  SizedCoverage.of_card thin7_10Chart0to0p0x1_roof thin7_10Chart0to0p0x1_receipt
+private theorem thin7_10Chart0to0p0x1_small : SizedCoverage (NarrowFour 10 7) 10 7 1391710 1580796 0 0 :=
+  SizedCoverage.of_card thin7_10Chart0to0p0x1_four thin7_10Chart0to0p0x1_receipt
+private def thin7_10Chart0to0p0x2_roof_nodes : List Node := unpackNodes 26572 2420957 18 28 11 13286 178759637 0xd68c47ec29d1ea7e1019f2d3b9de9326ec271a84e23add67f1fa05ad1c524a24400005e64a8b5ad1ceb1120d037b191c69226ec0000000033e5 []
+private theorem thin7_10Chart0to0p0x2_roof : RegionCard 10 7 5 2370031 922404 16396920 36428 444936313534772375193838157 := by
+  have hp : pageMix 10 7 2370031 922404 16396920 36428 0 172101576 thin7_10Chart0to0p0x2_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart0to0p0x2_four : NarrowFour 10 7 2370031 922404 16396920 36428 444936313534772375193838157 := by
+  have hp : pageMix 10 7 2370031 922404 16396920 36428 0 172101576 thin7_10Chart0to0p0x2_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart0to0p0x2_s0 : Bevel.Coverage 10 7 2370031 922404 922404 922404 7 7 16396920 36428 444936313534772375193838157 1580796 1771000 0 0 :=
+  agree (xs:=[⟨2078949,36428,1602130,661867628492668976237101,249423⟩,⟨2086061,36489,1634132,667041082030955828692922,237892⟩,⟨2092814,36489,1667133,672362733798213130759193,237892⟩,⟨2099145,36489,1698071,677377614291831582563438,237892⟩,⟨2104486,36489,1724174,681622653263050102251708,237892⟩,⟨2108993,36489,1746198,685215015501823931987129,237892⟩,⟨2112496,36428,1766349,688501452088687217478963,237892⟩,⟨2113446,36428,1770999,689261635843316915339574,237892⟩]) (by decide +kernel)
+private theorem thin7_10Chart0to0p0x2_receipt : Bevel.Coverage 10 7 2370031 922404 922404 922404 7 7 16396920 36428 444936313534772375193838157 1580796 1771000 0 0 :=
+  thin7_10Chart0to0p0x2_s0
+private theorem thin7_10Chart0to0p0x2 : SizedCoverage (RegionCard 10 7 5) 10 7 1580796 1771000 0 0 :=
+  SizedCoverage.of_card thin7_10Chart0to0p0x2_roof thin7_10Chart0to0p0x2_receipt
+private theorem thin7_10Chart0to0p0x2_small : SizedCoverage (NarrowFour 10 7) 10 7 1580796 1771000 0 0 :=
+  SizedCoverage.of_card thin7_10Chart0to0p0x2_four thin7_10Chart0to0p0x2_receipt
+private def thin7_10Chart1to1p0x0_roof_nodes : List Node := unpackNodes 25551 2134371 18 28 11 12776 178156852 0xcdb5605bb25dd6b2ff58f3f3961ccb256e658672da24f76392ce7575604f32680000059eaca857560de0a540f9881783d95256e4000000031e8 []
+private theorem thin7_10Chart1to1p0x0_roof : RegionCard 10 7 5 2373284 887010 16693070 37357 400279314425801873744395828 := by
+  have hp : pageMix 10 7 2373284 887010 16693070 37357 0 171759654 thin7_10Chart1to1p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart1to1p0x0_four : NarrowFour 10 7 2373284 887010 16693070 37357 400279314425801873744395828 := by
+  have hp : pageMix 10 7 2373284 887010 16693070 37357 0 171759654 thin7_10Chart1to1p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart1to1p0x0_s0 : Bevel.Coverage 10 7 2373284 887010 887010 887010 7 7 16693070 37357 400279314425801873744395828 1310710 1388275 1 1 :=
+  agree (xs:=[⟨2044559,37357,1385548,584265867713859411446872,243211⟩,⟨2045111,37357,1388180,584654481765774755656183,243211⟩,⟨2045124,37357,1388242,584663635816076309561741,243211⟩,⟨2045131,37357,1388274,584670593968593251204128,242657⟩]) (by decide +kernel)
+private theorem thin7_10Chart1to1p0x0_receipt : Bevel.Coverage 10 7 2373284 887010 887010 887010 7 7 16693070 37357 400279314425801873744395828 1310710 1388275 1 1 :=
+  thin7_10Chart1to1p0x0_s0
+private theorem thin7_10Chart1to1p0x0 : SizedCoverage (RegionCard 10 7 5) 10 7 1310710 1388275 1 1 :=
+  SizedCoverage.of_card thin7_10Chart1to1p0x0_roof thin7_10Chart1to1p0x0_receipt
+private theorem thin7_10Chart1to1p0x0_small : SizedCoverage (NarrowFour 10 7) 10 7 1310710 1388275 1 1 :=
+  SizedCoverage.of_card thin7_10Chart1to1p0x0_four thin7_10Chart1to1p0x0_receipt
+private def thin7_10Chart1to1p0x1_roof_nodes : List Node := unpackNodes 23007 1900354 18 28 11 11503 161151441 0xb9af2f6a8811a7cc6bd677a33ab78321b361c71645ee48599b5a94ea2847504d4000050db6424ea28c772cf4e0ac151933f21b3400000002cef []
+private theorem thin7_10Chart1to1p0x1_roof : RegionCard 10 7 5 2124467 798655 15211547 32608 261799853389326693773339005 := by
+  have hp : pageMix 10 7 2124467 798655 15211547 32608 0 155392377 thin7_10Chart1to1p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart1to1p0x1_four : NarrowFour 10 7 2124467 798655 15211547 32608 261799853389326693773339005 := by
+  have hp : pageMix 10 7 2124467 798655 15211547 32608 0 155392377 thin7_10Chart1to1p0x1_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart1to1p0x1_s0 : Bevel.Coverage 10 7 2124467 798655 798655 798655 7 7 15211547 32608 261799853389326693773339005 1388275 1561270 1 1 :=
+  agree (xs:=[⟨1827761,32608,1408755,381473711609602210377922,211021⟩,⟨1833379,32608,1439476,384391906273906075938680,201038⟩,⟨1840851,32743,1474037,387695813317460896020530,191055⟩,⟨1846205,32743,1503198,390466315781279895649041,191055⟩,⟨1850221,32743,1525069,392551060606742797184171,191055⟩,⟨1853233,32743,1541472,394118330095771631331314,191055⟩,⟨1855501,32744,1553774,395249214397624727245853,207692⟩,⟨1856877,32744,1561269,395967007985563120723209,207692⟩]) (by decide +kernel)
+private theorem thin7_10Chart1to1p0x1_s8 : Bevel.Coverage 10 7 2124467 798655 798655 798655 7 7 15211547 32608 261799853389326693773339005 1561270 1573387 1 1 :=
+  agree (xs:=[⟨1856486,32608,1565836,396402991343123136531349,207692⟩,⟨1856995,32608,1568619,396670023448870269791564,207692⟩,⟨1857329,32608,1570445,396845296273836435098916,207692⟩,⟨1857548,32608,1571643,396960241915406250595414,207692⟩,⟨1857691,32608,1572428,397035306824928275342000,207692⟩,⟨1857772,32608,1572870,397077829291502356154358,207692⟩,⟨1857833,32608,1573201,397118850142944508069864,204365⟩,⟨1857866,32608,1573386,397136177224293061731183,204365⟩]) (by decide +kernel)
+private theorem thin7_10Chart1to1p0x1_s16 : Bevel.Coverage 10 7 2124467 798655 798655 798655 7 7 15211547 32608 261799853389326693773339005 1573387 1573808 1 1 :=
+  agree (xs:=[⟨1857892,32608,1573525,397149829133150213833178,204365⟩,⟨1857911,32608,1573629,397159805678013234117286,204365⟩,⟨1857923,32608,1573696,397166106718956158563012,204365⟩,⟨1857931,32608,1573742,397170307440975994535676,204365⟩,⟨1857937,32608,1573774,397173457997221196542416,204365⟩,⟨1857940,32608,1573791,397175033280086362256882,204365⟩,⟨1857942,32608,1573802,397176083470411520555971,204365⟩,⟨1857943,32608,1573807,397176608566092348910662,204365⟩]) (by decide +kernel)
+private theorem thin7_10Chart1to1p0x1_s24 : Bevel.Coverage 10 7 2124467 798655 798655 798655 7 7 15211547 32608 261799853389326693773339005 1573808 1573819 1 1 :=
+  agree (xs:=[⟨1857944,32608,1573813,397177133662139558614677,204365⟩,⟨1857945,32608,1573818,397177658758521826158920,204365⟩]) (by decide +kernel)
+private theorem thin7_10Chart1to1p0x1_receipt : Bevel.Coverage 10 7 2124467 798655 798655 798655 7 7 15211547 32608 261799853389326693773339005 1388275 1573819 1 1 :=
+  (((thin7_10Chart1to1p0x1_s0.join thin7_10Chart1to1p0x1_s8).join thin7_10Chart1to1p0x1_s16).join thin7_10Chart1to1p0x1_s24)
+private theorem thin7_10Chart1to1p0x1 : SizedCoverage (RegionCard 10 7 5) 10 7 1388275 1573819 1 1 :=
+  SizedCoverage.of_card thin7_10Chart1to1p0x1_roof thin7_10Chart1to1p0x1_receipt
+private theorem thin7_10Chart1to1p0x1_small : SizedCoverage (NarrowFour 10 7) 10 7 1388275 1573819 1 1 :=
+  SizedCoverage.of_card thin7_10Chart1to1p0x1_four thin7_10Chart1to1p0x1_receipt
+private def thin7_10Chart1to1p0x2_roof_nodes : List Node := unpackNodes 11694 1090012 17 27 11 5847 77935854 0xbccf171569e6bee5e0b6ba3476640448789bff4efb405b9543a9fe412197be000053499489fe433f78ce72351641aa64486000000016d8 []
+private theorem thin7_10Chart1to1p0x2_roof : RegionCard 10 7 5 1045124 405968 7071140 16029 16690785549729691222809341 := by
+  have hp : pageMix 10 7 1045124 405968 7071140 16029 0 75005016 thin7_10Chart1to1p0x2_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart1to1p0x2_four : NarrowFour 10 7 1045124 405968 7071140 16029 16690785549729691222809341 := by
+  have hp : pageMix 10 7 1045124 405968 7071140 16029 0 75005016 thin7_10Chart1to1p0x2_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart1to1p0x2_s0 : Bevel.Coverage 10 7 1045124 405968 405968 405968 7 7 7071140 16029 16690785549729691222809341 1573819 1765165 1 1 :=
+  agree (xs:=[⟨915490,16029,1591529,24872834131853793612355,110202⟩,⟨918121,16055,1618095,25034219074029183498715,105127⟩,⟨920812,16055,1647980,25214865456193874865271,105127⟩,⟨923334,16055,1675997,25385185125873677746904,105127⟩,⟨925699,16055,1702263,25545418965892975790633,105127⟩,⟨927916,16055,1726886,25696078590674085056671,105127⟩,⟨929787,16055,1747661,25823565424882990925054,105127⟩,⟨931099,16029,1765164,25930919083765765992063,105127⟩]) (by decide +kernel)
+private theorem thin7_10Chart1to1p0x2_s8 : Bevel.Coverage 10 7 1045124 405968 405968 405968 7 7 7071140 16029 16690785549729691222809341 1765165 1771000 1 1 :=
+  agree (xs:=[⟨931623,16029,1770999,25966752289595883777996,105127⟩]) (by decide +kernel)
+private theorem thin7_10Chart1to1p0x2_receipt : Bevel.Coverage 10 7 1045124 405968 405968 405968 7 7 7071140 16029 16690785549729691222809341 1573819 1771000 1 1 :=
+  (thin7_10Chart1to1p0x2_s0.join thin7_10Chart1to1p0x2_s8)
+private theorem thin7_10Chart1to1p0x2 : SizedCoverage (RegionCard 10 7 5) 10 7 1573819 1771000 1 1 :=
+  SizedCoverage.of_card thin7_10Chart1to1p0x2_roof thin7_10Chart1to1p0x2_receipt
+private theorem thin7_10Chart1to1p0x2_small : SizedCoverage (NarrowFour 10 7) 10 7 1573819 1771000 1 1 :=
+  SizedCoverage.of_card thin7_10Chart1to1p0x2_four thin7_10Chart1to1p0x2_receipt
+private def thin7_10Chart2to2p0x0_roof_nodes : List Node := unpackNodes 11777 990219 17 27 11 5888 81897494 0xbd9b3bf59036c78abcb80134e39c445008a61098fd015bcf796a10112403c2000052f0f10a101333bfd6730015b796a450000000001700 []
+private theorem thin7_10Chart2to2p0x0_roof : RegionCard 10 7 5 1096332 408810 7645074 17218 18092033264145557965263777 := by
+  have hp : pageMix 10 7 1096332 408810 7645074 17218 0 78949057 thin7_10Chart2to2p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart2to2p0x0_four : NarrowFour 10 7 1096332 408810 7645074 17218 18092033264145557965263777 := by
+  have hp : pageMix 10 7 1096332 408810 7645074 17218 0 78949057 thin7_10Chart2to2p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart2to2p0x0_s0 : Bevel.Coverage 10 7 1096332 408810 408810 408810 7 7 7645074 17218 18092033264145557965263777 1310710 1384526 2 2 :=
+  agree (xs:=[⟨943928,17218,1383084,26474676364977564705612,117053⟩,⟨944061,17218,1384463,26483864906053933737616,117053⟩,⟨944064,17218,1384489,26484647527869075488015,115350⟩,⟨944066,17218,1384517,26484785728915984556240,115350⟩,⟨944067,17218,1384525,26484697652024541263587,115819⟩]) (by decide +kernel)
+private theorem thin7_10Chart2to2p0x0_receipt : Bevel.Coverage 10 7 1096332 408810 408810 408810 7 7 7645074 17218 18092033264145557965263777 1310710 1384526 2 2 :=
+  thin7_10Chart2to2p0x0_s0
+private theorem thin7_10Chart2to2p0x0 : SizedCoverage (RegionCard 10 7 5) 10 7 1310710 1384526 2 2 :=
+  SizedCoverage.of_card thin7_10Chart2to2p0x0_roof thin7_10Chart2to2p0x0_receipt
+private theorem thin7_10Chart2to2p0x0_small : SizedCoverage (NarrowFour 10 7) 10 7 1310710 1384526 2 2 :=
+  SizedCoverage.of_card thin7_10Chart2to2p0x0_four thin7_10Chart2to2p0x0_receipt
+private def thin7_10Chart2to2p0x1_roof_nodes : List Node := unpackNodes 25673 2146612 18 28 11 12836 178935960 0xcf2e835bc085d8edc31912239a7140259b65b41cbe278f640c64857bf84f92f9000005a59de857bf8df21294fab517a1d3d259b400000003224 []
+private theorem thin7_10Chart2to2p0x1_roof : RegionCard 10 7 5 2372818 891209 16794566 36381 405803217642620643468127866 := by
+  have hp : pageMix 10 7 2372818 891209 16794566 36381 0 172508722 thin7_10Chart2to2p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart2to2p0x1_four : NarrowFour 10 7 2372818 891209 16794566 36381 405803217642620643468127866 := by
+  have hp : pageMix 10 7 2372818 891209 16794566 36381 0 172508722 thin7_10Chart2to2p0x1_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart2to2p0x1_s0 : Bevel.Coverage 10 7 2372818 891209 891209 891209 7 7 16794566 36381 405803217642620643468127866 1384526 1558911 2 2 :=
+  agree (xs:=[⟨2040245,36443,1402046,591637875996897478116900,249404⟩,⟨2046959,36443,1434897,596425235120534677577381,249404⟩,⟨2054511,36443,1471853,601843109763808483506961,249404⟩,⟨2060884,36443,1503034,606447590977639368030172,249404⟩,⟨2065663,36443,1526420,609951686025852352350454,238264⟩,⟨2069836,36509,1543959,612589653179368100641942,227495⟩,⟨2071964,36521,1553824,614054948223402228124888,229352⟩,⟨2073006,36521,1558910,614814610789931583311229,229352⟩]) (by decide +kernel)
+private theorem thin7_10Chart2to2p0x1_s8 : Bevel.Coverage 10 7 2372818 891209 891209 891209 7 7 16794566 36381 405803217642620643468127866 1558911 1566155 2 2 :=
+  agree (xs:=[⟨2073542,36521,1561531,615205562721253680624367,229352⟩,⟨2072630,36381,1563250,615459456991385730128107,229352⟩,⟨2072860,36381,1564378,615627289740810689727229,229352⟩,⟨2073011,36381,1565117,615737488417507462492877,229352⟩,⟨2073110,36381,1565601,615809742875099119784947,229352⟩,⟨2073165,36381,1565873,615849886482807690687595,229352⟩,⟨2073207,36381,1566077,615880542299974770906100,229352⟩,⟨2073223,36381,1566154,615892220909349462317912,229352⟩]) (by decide +kernel)
+private theorem thin7_10Chart2to2p0x1_s16 : Bevel.Coverage 10 7 2372818 891209 891209 891209 7 7 16794566 36381 405803217642620643468127866 1566155 1566444 2 2 :=
+  agree (xs:=[⟨2073236,36381,1566220,615901709610526579062301,229352⟩,⟨2073249,36381,1566286,615911198888259158600134,229352⟩,⟨2073260,36381,1566336,615906663430985439666308,233065⟩,⟨2073268,36381,1566379,615912502410804577012696,233065⟩,⟨2073273,36381,1566403,615916151523651598578229,233065⟩,⟨2073277,36381,1566419,615922877046042553258502,231951⟩,⟨2073279,36381,1566433,615924336840879572046508,231951⟩,⟨2073281,36381,1566443,615925796637458388725042,231951⟩]) (by decide +kernel)
+private theorem thin7_10Chart2to2p0x1_s24 : Bevel.Coverage 10 7 2372818 891209 891209 891209 7 7 16794566 36381 405803217642620643468127866 1566444 1566448 2 2 :=
+  agree (xs:=[⟨2073282,36381,1566447,615926526796391387562339,231951⟩]) (by decide +kernel)
+private theorem thin7_10Chart2to2p0x1_receipt : Bevel.Coverage 10 7 2372818 891209 891209 891209 7 7 16794566 36381 405803217642620643468127866 1384526 1566448 2 2 :=
+  (((thin7_10Chart2to2p0x1_s0.join thin7_10Chart2to2p0x1_s8).join thin7_10Chart2to2p0x1_s16).join thin7_10Chart2to2p0x1_s24)
+private theorem thin7_10Chart2to2p0x1 : SizedCoverage (RegionCard 10 7 5) 10 7 1384526 1566448 2 2 :=
+  SizedCoverage.of_card thin7_10Chart2to2p0x1_roof thin7_10Chart2to2p0x1_receipt
+private theorem thin7_10Chart2to2p0x1_small : SizedCoverage (NarrowFour 10 7) 10 7 1384526 1566448 2 2 :=
+  SizedCoverage.of_card thin7_10Chart2to2p0x1_four thin7_10Chart2to2p0x1_receipt
+private def thin7_10Chart2to2p0x2_roof_nodes : List Node := unpackNodes 17400 1519299 17 28 11 8700 119141798 0x2323a2ebfb8aa09bef30fe1270f15e32fa3329d5edd7550fc54b9dbc81af529e00003d87f4676f293130d8aa7b040ecd50cbea000000021fc []
+private theorem thin7_10Chart2to2p0x2_roof : RegionCard 10 7 5 1562725 604033 11104767 23861 82758161844157039552173128 := by
+  have hp : pageMix 10 7 1562725 604033 11104767 23861 0 114783827 thin7_10Chart2to2p0x2_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart2to2p0x2_four : NarrowFour 10 7 1562725 604033 11104767 23861 82758161844157039552173128 := by
+  have hp : pageMix 10 7 1562725 604033 11104767 23861 0 114783827 thin7_10Chart2to2p0x2_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart2to2p0x2_s0 : Bevel.Coverage 10 7 1562725 604033 604033 604033 7 7 11104767 23861 82758161844157039552173128 1566448 1737390 2 2 :=
+  agree (xs:=[⟨1366546,23872,1580578,122852291895723370614772,154263⟩,⟨1369028,23872,1599123,123401413098703126090934,154263⟩,⟨1371821,23872,1619986,124022520890226477936877,154263⟩,⟨1374963,23872,1643456,124723099530743664126862,154263⟩,⟨1379451,23971,1669858,125522941121299137787839,146713⟩,⟨1382778,23971,1694609,126265293801666128955587,146713⟩,⟨1385898,23971,1717812,126963435597839652812807,146713⟩,⟨1388529,23971,1737389,127555372526936320599200,146713⟩]) (by decide +kernel)
+private theorem thin7_10Chart2to2p0x2_s8 : Bevel.Coverage 10 7 1562725 604033 604033 604033 7 7 11104767 23861 82758161844157039552173128 1737390 1771000 2 2 :=
+  agree (xs:=[⟨1390503,23971,1752072,128001542908038452806387,146713⟩,⟨1391134,23861,1765084,128393420336487096478327,146713⟩,⟨1391926,23861,1770999,128572915814300254311478,146713⟩]) (by decide +kernel)
+private theorem thin7_10Chart2to2p0x2_receipt : Bevel.Coverage 10 7 1562725 604033 604033 604033 7 7 11104767 23861 82758161844157039552173128 1566448 1771000 2 2 :=
+  (thin7_10Chart2to2p0x2_s0.join thin7_10Chart2to2p0x2_s8)
+private theorem thin7_10Chart2to2p0x2 : SizedCoverage (RegionCard 10 7 5) 10 7 1566448 1771000 2 2 :=
+  SizedCoverage.of_card thin7_10Chart2to2p0x2_roof thin7_10Chart2to2p0x2_receipt
+private theorem thin7_10Chart2to2p0x2_small : SizedCoverage (NarrowFour 10 7) 10 7 1566448 1771000 2 2 :=
+  SizedCoverage.of_card thin7_10Chart2to2p0x2_four thin7_10Chart2to2p0x2_receipt
+private def thin7_10Chart3to3p0x0_roof_nodes : List Node := unpackNodes 14164 1174421 17 27 11 7082 99067068 0xe4153cb9ef98275faadd523f9f0bc52ffa66171b30506e5b1bcc1a815f38200000639aa92c1a83d71af88a531a0259252ff00000001bab []
+private theorem thin7_10Chart3to3p0x0_roof : RegionCard 10 7 5 1317964 491706 9306276 20702 37897929786207077589075388 := by
+  have hp : pageMix 10 7 1317964 491706 9306276 20702 0 95521232 thin7_10Chart3to3p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart3to3p0x0_four : NarrowFour 10 7 1317964 491706 9306276 20702 37897929786207077589075388 := by
+  have hp : pageMix 10 7 1317964 491706 9306276 20702 0 95521232 thin7_10Chart3to3p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart3to3p0x0_s0 : Bevel.Coverage 10 7 1317964 491706 491706 491706 7 7 9306276 20702 37897929786207077589075388 1310710 1383232 3 3 :=
+  agree (xs:=[⟨1135721,20702,1375492,55458505698421422486192,152158⟩,⟨1134688,20702,1382325,55334359487193510627885,152158⟩,⟨1134763,20702,1382966,55343368222509563439975,152158⟩,⟨1134791,20702,1383207,55349148365409282294029,148060⟩,⟨1134793,20702,1383231,55349388663995637893874,148060⟩]) (by decide +kernel)
+private theorem thin7_10Chart3to3p0x0_receipt : Bevel.Coverage 10 7 1317964 491706 491706 491706 7 7 9306276 20702 37897929786207077589075388 1310710 1383232 3 3 :=
+  thin7_10Chart3to3p0x0_s0
+private theorem thin7_10Chart3to3p0x0 : SizedCoverage (RegionCard 10 7 5) 10 7 1310710 1383232 3 3 :=
+  SizedCoverage.of_card thin7_10Chart3to3p0x0_roof thin7_10Chart3to3p0x0_receipt
+private theorem thin7_10Chart3to3p0x0_small : SizedCoverage (NarrowFour 10 7) 10 7 1310710 1383232 3 3 :=
+  SizedCoverage.of_card thin7_10Chart3to3p0x0_four thin7_10Chart3to3p0x0_receipt
+private def thin7_10Chart3to3p0x1_roof_nodes : List Node := unpackNodes 25364 2077265 18 28 11 12682 178276085 0xccbb0fbb9c51d3347198c4f38f7ae02527653ae9be20ec62bfb6d56b144e9f0180000590e8d856b14db7e2dcf7b117332e9252740000000318a []
+private theorem thin7_10Chart3to3p0x1_roof : RegionCard 10 7 5 2347116 880485 16874792 35940 387930918851211504682396901 := by
+  have hp : pageMix 10 7 2347116 880485 16874792 35940 0 171927256 thin7_10Chart3to3p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart3to3p0x1_four : NarrowFour 10 7 2347116 880485 16874792 35940 387930918851211504682396901 := by
+  have hp : pageMix 10 7 2347116 880485 16874792 35940 0 171927256 thin7_10Chart3to3p0x1_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart3to3p0x1_s0 : Bevel.Coverage 10 7 2347116 880485 880485 880485 7 7 16874792 35940 387930918851211504682396901 1383232 1550927 3 3 :=
+  agree (xs:=[⟨2017128,36091,1395304,564164341441827917242448,267362⟩,⟨2021628,35970,1422467,567954739486341628955575,258740⟩,⟨2027792,35970,1453024,572228654680037656442241,258740⟩,⟨2035105,36014,1487400,577123301796849698147190,233060⟩,⟨2040312,36014,1513182,580764623639527833557951,233060⟩,⟨2044616,36059,1532518,583498859232935857588689,233060⟩,⟨2046999,36059,1544300,585173181136817215988408,233060⟩,⟨2048338,36059,1550926,586115043113697578421171,233060⟩]) (by decide +kernel)
+private theorem thin7_10Chart3to3p0x1_s8 : Bevel.Coverage 10 7 2347116 880485 880485 880485 7 7 16874792 35940 387930918851211504682396901 1550927 1558700 3 3 :=
+  agree (xs:=[⟨2049227,36074,1554653,586638032494957623205249,235628⟩,⟨2049615,36074,1556574,586911208970733087819377,235628⟩,⟨2049915,36083,1557655,587063186957870839600400,236362⟩,⟨2050018,36083,1558162,587135724841567327672149,236362⟩,⟨2050075,36083,1558446,587175869113359040240400,236362⟩,⟨2050097,36083,1558553,587191363764880507061081,236362⟩,⟨2050113,36083,1558633,587202632732198480108105,236362⟩,⟨2050126,36083,1558699,587211788848654407851196,236362⟩]) (by decide +kernel)
+private theorem thin7_10Chart3to3p0x1_s16 : Bevel.Coverage 10 7 2347116 880485 880485 880485 7 7 16874792 35940 387930918851211504682396901 1558700 1558803 3 3 :=
+  agree (xs:=[⟨2048846,35940,1558738,587216719095111745632095,236362⟩,⟨2048851,35940,1558763,587220240712531855821789,236362⟩,⟨2048854,35940,1558777,587222353688114981715047,236362⟩,⟨2048856,35940,1558787,587223762340637015067890,236362⟩,⟨2048858,35940,1558797,587225170994867535048425,236362⟩,⟨2048859,35940,1558802,587225875322619985351701,236362⟩]) (by decide +kernel)
+private theorem thin7_10Chart3to3p0x1_receipt : Bevel.Coverage 10 7 2347116 880485 880485 880485 7 7 16874792 35940 387930918851211504682396901 1383232 1558803 3 3 :=
+  ((thin7_10Chart3to3p0x1_s0.join thin7_10Chart3to3p0x1_s8).join thin7_10Chart3to3p0x1_s16)
+private theorem thin7_10Chart3to3p0x1 : SizedCoverage (RegionCard 10 7 5) 10 7 1383232 1558803 3 3 :=
+  SizedCoverage.of_card thin7_10Chart3to3p0x1_roof thin7_10Chart3to3p0x1_receipt
+private theorem thin7_10Chart3to3p0x1_small : SizedCoverage (NarrowFour 10 7) 10 7 1383232 1558803 3 3 :=
+  SizedCoverage.of_card thin7_10Chart3to3p0x1_four thin7_10Chart3to3p0x1_receipt
+private def thin7_10Chart3to3p0x2_roof_nodes : List Node := unpackNodes 26231 2263114 18 28 11 13116 180488187 0xd3eae3fc01f5e44043d99dd3ae3e79266ce68dd136338f665f42959a845149f2400005ca398859a84e57b111002a18614f6266cc0000000333b []
+private theorem thin7_10Chart3to3p0x2_roof : RegionCard 10 7 5 2361737 910595 16893055 35973 429057193764398485762254978 := by
+  have hp : pageMix 10 7 2361737 910595 16893055 35973 0 173918938 thin7_10Chart3to3p0x2_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart3to3p0x2_four : NarrowFour 10 7 2361737 910595 16893055 35973 429057193764398485762254978 := by
+  have hp : pageMix 10 7 2361737 910595 16893055 35973 0 173918938 thin7_10Chart3to3p0x2_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart3to3p0x2_s0 : Bevel.Coverage 10 7 2361737 910595 910595 910595 7 7 16893055 35973 429057193764398485762254978 1558803 1708407 3 3 :=
+  agree (xs:=[⟨2061304,35973,1565745,635494952578997255334473,259495⟩,⟨2064761,36122,1576159,637137664586691708102802,248113⟩,⟨2067098,36032,1591779,639506678121747631212741,251907⟩,⟨2071240,36032,1612279,642650793668109312548509,251907⟩,⟨2075900,36032,1635341,646212135965811137919220,251907⟩,⟨2081574,36077,1661284,650306687748143479472111,229143⟩,⟨2086494,36077,1685605,654093156557367672217804,229143⟩,⟨2091107,36077,1708406,657655804653599877932274,229143⟩]) (by decide +kernel)
+private theorem thin7_10Chart3to3p0x2_s8 : Bevel.Coverage 10 7 2361737 910595 910595 910595 7 7 16893055 35973 429057193764398485762254978 1708407 1771000 3 3 :=
+  agree (xs:=[⟨2095000,36077,1727644,660669837544504018667089,229143⟩,⟨2097919,36077,1742072,662934242227638675598070,229143⟩,⟨2100381,36077,1754245,664847098032370930741452,229143⟩,⟨2101443,35973,1764716,666482396779490665158684,229143⟩,⟨2102711,35973,1770999,667469820913522768894505,229143⟩]) (by decide +kernel)
+private theorem thin7_10Chart3to3p0x2_receipt : Bevel.Coverage 10 7 2361737 910595 910595 910595 7 7 16893055 35973 429057193764398485762254978 1558803 1771000 3 3 :=
+  (thin7_10Chart3to3p0x2_s0.join thin7_10Chart3to3p0x2_s8)
+private theorem thin7_10Chart3to3p0x2 : SizedCoverage (RegionCard 10 7 5) 10 7 1558803 1771000 3 3 :=
+  SizedCoverage.of_card thin7_10Chart3to3p0x2_roof thin7_10Chart3to3p0x2_receipt
+private theorem thin7_10Chart3to3p0x2_small : SizedCoverage (NarrowFour 10 7) 10 7 1558803 1771000 3 3 :=
+  SizedCoverage.of_card thin7_10Chart3to3p0x2_four thin7_10Chart3to3p0x2_receipt
+private def thin7_10Chart4to4p0x0_roof_nodes : List Node := unpackNodes 13392 1152283 17 27 11 6696 92264133 0xd7990c1885b7b5cd02d1413c2253e4e799d751e11fba6884a16b71a14c018a00005e8f99ab7193a8b7c482ca18deeae4e7800000001a29 []
+private theorem thin7_10Chart4to4p0x0_roof : RegionCard 10 7 5 1244173 464905 8534304 19564 30123516676933626059556467 := by
+  have hp : pageMix 10 7 1244173 464905 8534304 19564 0 88910317 thin7_10Chart4to4p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart4to4p0x0_four : NarrowFour 10 7 1244173 464905 8534304 19564 30123516676933626059556467 := by
+  have hp : pageMix 10 7 1244173 464905 8534304 19564 0 88910317 thin7_10Chart4to4p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart4to4p0x0_s0 : Bevel.Coverage 10 7 1244173 464905 464905 464905 7 7 8534304 19564 30123516676933626059556467 1310710 1384997 4 4 :=
+  agree (xs:=[⟨1071280,19564,1381890,44064717906988990552759,161645⟩,⟨1071600,19564,1384810,44100233213144354810767,155834⟩,⟨1071608,19564,1384879,44101044146262040188215,155834⟩,⟨1071611,19564,1384905,44101348248176421299596,155834⟩,⟨1071618,19564,1384971,44103049222509532545919,153897⟩,⟨1071620,19564,1384991,44103251979873824461807,153897⟩,⟨1071621,19564,1384995,44103646886539104803024,153316⟩,⟨1071621,19564,1384996,44103719866848981770243,153171⟩]) (by decide +kernel)
+private theorem thin7_10Chart4to4p0x0_receipt : Bevel.Coverage 10 7 1244173 464905 464905 464905 7 7 8534304 19564 30123516676933626059556467 1310710 1384997 4 4 :=
+  thin7_10Chart4to4p0x0_s0
+private theorem thin7_10Chart4to4p0x0 : SizedCoverage (RegionCard 10 7 5) 10 7 1310710 1384997 4 4 :=
+  SizedCoverage.of_card thin7_10Chart4to4p0x0_roof thin7_10Chart4to4p0x0_receipt
+private theorem thin7_10Chart4to4p0x0_small : SizedCoverage (NarrowFour 10 7) 10 7 1310710 1384997 4 4 :=
+  SizedCoverage.of_card thin7_10Chart4to4p0x0_four thin7_10Chart4to4p0x0_receipt
+private def thin7_10Chart4to4p0x1_roof_nodes : List Node := unpackNodes 24666 2023161 18 28 11 12333 173263722 0xc719bddb4a85c659af1816737662f12421a434fd7211ed6009ca0544e84c751480000569eee3544e8d585274f0e0169268b242180000000302d []
+private theorem thin7_10Chart4to4p0x1_roof : RegionCard 10 7 5 2279553 856254 16398638 34936 346436458439041089074556233 := by
+  have hp : pageMix 10 7 2279553 856254 16398638 34936 0 167089529 thin7_10Chart4to4p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart4to4p0x1_four : NarrowFour 10 7 2279553 856254 16398638 34936 346436458439041089074556233 := by
+  have hp : pageMix 10 7 2279553 856254 16398638 34936 0 167089529 thin7_10Chart4to4p0x1_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart4to4p0x1_s0 : Bevel.Coverage 10 7 2279553 856254 856254 856254 7 7 16398638 34936 346436458439041089074556233 1384997 1550281 4 4 :=
+  agree (xs:=[⟨1960583,35039,1403573,504191652538565698385832,282034⟩,⟨1966058,35039,1431438,507652922867827124893988,282034⟩,⟨1972731,35039,1465398,511888146039876481107805,282034⟩,⟨1978987,35039,1497235,515875236300784477806725,282034⟩,⟨1983679,35039,1521113,518918187851855955961589,271331⟩,⟨1986318,35039,1534543,520617652033094276105878,271331⟩,⟨1988422,35053,1544615,521970280146426681027319,246358⟩,⟨1989589,35059,1550280,522692304912752342073536,245288⟩]) (by decide +kernel)
+private theorem thin7_10Chart4to4p0x1_s8 : Bevel.Coverage 10 7 2279553 856254 856254 856254 7 7 16398638 34936 346436458439041089074556233 1550281 1556249 4 4 :=
+  agree (xs:=[⟨1990164,35059,1553201,523063950651243449222354,245288⟩,⟨1990460,35059,1554707,523255319652701973883148,245288⟩,⟨1990599,35059,1555413,523345198021198898770183,245288⟩,⟨1990677,35059,1555810,523395636610491099795040,245288⟩,⟨1990720,35059,1556033,523423443242742823686768,245288⟩,⟨1990737,35059,1556117,523434437197470526232440,245288⟩,⟨1990750,35059,1556183,523442843875496702238264,245288⟩,⟨1990844,35068,1556248,523453525681025962890523,244485⟩]) (by decide +kernel)
+private theorem thin7_10Chart4to4p0x1_s16 : Bevel.Coverage 10 7 2279553 856254 856254 856254 7 7 16398638 34936 346436458439041089074556233 1556249 1556319 4 4 :=
+  agree (xs:=[⟨1990850,35068,1556282,523457405936878826244628,244485⟩,⟨1990853,35068,1556298,523459346374703520079768,244485⟩,⟨1990855,35068,1556308,523460639798977958735433,244485⟩,⟨1990856,35068,1556313,523461286207263918018667,244485⟩,⟨1990866,35069,1556318,523461178174613558955542,244752⟩]) (by decide +kernel)
+private theorem thin7_10Chart4to4p0x1_receipt : Bevel.Coverage 10 7 2279553 856254 856254 856254 7 7 16398638 34936 346436458439041089074556233 1384997 1556319 4 4 :=
+  ((thin7_10Chart4to4p0x1_s0.join thin7_10Chart4to4p0x1_s8).join thin7_10Chart4to4p0x1_s16)
+private theorem thin7_10Chart4to4p0x1 : SizedCoverage (RegionCard 10 7 5) 10 7 1384997 1556319 4 4 :=
+  SizedCoverage.of_card thin7_10Chart4to4p0x1_roof thin7_10Chart4to4p0x1_receipt
+private theorem thin7_10Chart4to4p0x1_small : SizedCoverage (NarrowFour 10 7) 10 7 1384997 1556319 4 4 :=
+  SizedCoverage.of_card thin7_10Chart4to4p0x1_four thin7_10Chart4to4p0x1_receipt
+private def thin7_10Chart4to4p0x2_roof_nodes : List Node := unpackNodes 23848 2067788 18 28 11 11924 163763865 0xc06686faeab1b75c1a5749f358978222ef230e2f26005c5d176685183049e65800000544430c5182cd0d7294e8e41632a7e22ef000000002e94 []
+private theorem thin7_10Chart4to4p0x2_roof : RegionCard 10 7 5 2150305 827865 15285881 33765 293423322391335740947082101 := by
+  have hp : pageMix 10 7 2150305 827865 15285881 33765 0 157791330 thin7_10Chart4to4p0x2_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart4to4p0x2_four : NarrowFour 10 7 2150305 827865 15285881 33765 293423322391335740947082101 := by
+  have hp : pageMix 10 7 2150305 827865 15285881 33765 0 157791330 thin7_10Chart4to4p0x2_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart4to4p0x2_s0 : Bevel.Coverage 10 7 2150305 827865 827865 827865 7 7 15285881 33765 293423322391335740947082101 1556319 1568709 4 4 :=
+  agree (xs:=[⟨1885268,33765,1562273,435132194647910602043468,249339⟩,⟨1885850,33765,1565343,435463224354455354813852,249339⟩,⟨1886149,33765,1566925,435633339099569638485984,249339⟩,⟨1886318,33765,1567814,435729505215985634187773,249339⟩,⟨1886397,33765,1568231,435774462749708746165322,249339⟩,⟨1886441,33765,1568466,435799503222089580185674,249339⟩,⟨1886474,33765,1568642,435828599242992168533900,245890⟩,⟨1886487,33765,1568708,435835998069455975054282,245890⟩]) (by decide +kernel)
+private theorem thin7_10Chart4to4p0x2_s8 : Bevel.Coverage 10 7 2150305 827865 827865 827865 7 7 15285881 33765 293423322391335740947082101 1568709 1568833 4 4 :=
+  agree (xs:=[⟨1886498,33765,1568769,435842259236164932930548,245890⟩,⟨1886504,33765,1568800,435845674268151337456455,245890⟩,⟨1886507,33765,1568816,435847381479470421001042,245890⟩,⟨1886509,33765,1568822,435845457081467107379330,246924⟩,⟨1886509,33765,1568827,435845457081467107379330,246924⟩,⟨1886510,33765,1568832,435846026558530831984705,246924⟩]) (by decide +kernel)
+private theorem thin7_10Chart4to4p0x2_receipt : Bevel.Coverage 10 7 2150305 827865 827865 827865 7 7 15285881 33765 293423322391335740947082101 1556319 1568833 4 4 :=
+  (thin7_10Chart4to4p0x2_s0.join thin7_10Chart4to4p0x2_s8)
+private theorem thin7_10Chart4to4p0x2 : SizedCoverage (RegionCard 10 7 5) 10 7 1556319 1568833 4 4 :=
+  SizedCoverage.of_card thin7_10Chart4to4p0x2_roof thin7_10Chart4to4p0x2_receipt
+private theorem thin7_10Chart4to4p0x2_small : SizedCoverage (NarrowFour 10 7) 10 7 1556319 1568833 4 4 :=
+  SizedCoverage.of_card thin7_10Chart4to4p0x2_four thin7_10Chart4to4p0x2_receipt
+private def thin7_10Chart4to4p0x3_roof_nodes : List Node := unpackNodes 24499 2154291 18 28 11 12249 167263149 0xc5e1bfdb36e5c4406dd7ec936fd26d23e2e405f8260e545fb047953bbc4be7e64000056b253d53bbcd72796cef3d16e6b1323e2c00000002fd9 []
+private theorem thin7_10Chart4to4p0x3_roof : RegionCard 10 7 5 2206276 850443 15524430 33593 325896780762022227829329784 := by
+  have hp : pageMix 10 7 2206276 850443 15524430 33593 0 161126955 thin7_10Chart4to4p0x3_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart4to4p0x3_four : NarrowFour 10 7 2206276 850443 15524430 33593 325896780762022227829329784 := by
+  have hp : pageMix 10 7 2206276 850443 15524430 33593 0 161126955 thin7_10Chart4to4p0x3_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart4to4p0x3_s0 : Bevel.Coverage 10 7 2206276 850443 850443 850443 7 7 15524430 33593 325896780762022227829329784 1568833 1714633 4 4 :=
+  agree (xs:=[⟨1928342,33634,1578793,485309823756489711605043,241052⟩,⟨1930984,33634,1592800,486941381634597512664216,241052⟩,⟨1934451,33634,1611183,489086587596682273267484,241052⟩,⟨1938352,33634,1631863,491518431269216821182677,241052⟩,⟨1943140,33676,1655127,494280339659682670644632,230422⟩,⟨1947259,33676,1676936,496863244228002745726944,230422⟩,⟨1951120,33676,1697382,499290427200009301834472,230422⟩,⟨1954378,33676,1714632,501343093739309243417156,230422⟩]) (by decide +kernel)
+private theorem thin7_10Chart4to4p0x3_s8 : Bevel.Coverage 10 7 2206276 850443 850443 850443 7 7 15524430 33593 325896780762022227829329784 1714633 1771000 4 4 :=
+  agree (xs:=[⟨1957127,33676,1729186,503078306721632786235100,230422⟩,⟨1959446,33676,1741465,504544396295817559897936,230422⟩,⟨1961402,33676,1751825,505782628282523036052962,230422⟩,⟨1962212,33593,1760566,506821969613990294663597,230422⟩,⟨1963563,33593,1767739,507678946526568422259925,230422⟩,⟨1964177,33593,1770999,508068658870400441735055,230422⟩]) (by decide +kernel)
+private theorem thin7_10Chart4to4p0x3_receipt : Bevel.Coverage 10 7 2206276 850443 850443 850443 7 7 15524430 33593 325896780762022227829329784 1568833 1771000 4 4 :=
+  (thin7_10Chart4to4p0x3_s0.join thin7_10Chart4to4p0x3_s8)
+private theorem thin7_10Chart4to4p0x3 : SizedCoverage (RegionCard 10 7 5) 10 7 1568833 1771000 4 4 :=
+  SizedCoverage.of_card thin7_10Chart4to4p0x3_roof thin7_10Chart4to4p0x3_receipt
+private theorem thin7_10Chart4to4p0x3_small : SizedCoverage (NarrowFour 10 7) 10 7 1568833 1771000 4 4 :=
+  SizedCoverage.of_card thin7_10Chart4to4p0x3_four thin7_10Chart4to4p0x3_receipt
+private def thin7_10Chart5to5p0x0_roof_nodes : List Node := unpackNodes 23942 2134553 18 28 11 11971 162526084 0xc0acbc3af5a1b91c96d761635badda2311e3374fe6025e5d91e9751d484a2b10c000054da70051d48d2de2b8e9cd167a1312312000000002ec2 []
+private theorem thin7_10Chart5to5p0x0_roof : RegionCard 10 7 5 2209569 831111 14839540 34927 304469958004127151849824018 := by
+  have hp : pageMix 10 7 2209569 831111 14839540 34927 0 156528034 thin7_10Chart5to5p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart5to5p0x0_four : NarrowFour 10 7 2209569 831111 14839540 34927 304469958004127151849824018 := by
+  have hp : pageMix 10 7 2209569 831111 14839540 34927 0 156528034 thin7_10Chart5to5p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart5to5p0x0_s0 : Bevel.Coverage 10 7 2209569 831111 831111 831111 7 7 14839540 34927 304469958004127151849824018 1310710 1394121 5 5 :=
+  agree (xs:=[⟨1904310,34927,1383550,443826376100644691491096,355422⟩,⟨1906317,34927,1393793,445094254861091509121129,324258⟩,⟨1906376,34927,1394094,445162806881529387399575,313870⟩,⟨1906379,34927,1394109,445164533064990363080612,313870⟩,⟨1906379,34927,1394113,445156622861738679507228,316294⟩,⟨1906380,34927,1394119,445157197591301539331446,316294⟩,⟨1906381,34927,1394120,445160041893162617373073,315602⟩]) (by decide +kernel)
+private theorem thin7_10Chart5to5p0x0_receipt : Bevel.Coverage 10 7 2209569 831111 831111 831111 7 7 14839540 34927 304469958004127151849824018 1310710 1394121 5 5 :=
+  thin7_10Chart5to5p0x0_s0
+private theorem thin7_10Chart5to5p0x0 : SizedCoverage (RegionCard 10 7 5) 10 7 1310710 1394121 5 5 :=
+  SizedCoverage.of_card thin7_10Chart5to5p0x0_roof thin7_10Chart5to5p0x0_receipt
+private theorem thin7_10Chart5to5p0x0_small : SizedCoverage (NarrowFour 10 7) 10 7 1310710 1394121 5 5 :=
+  SizedCoverage.of_card thin7_10Chart5to5p0x0_four thin7_10Chart5to5p0x0_receipt
+private def thin7_10Chart5to5p0x1_roof_nodes : List Node := unpackNodes 23206 1943403 18 28 11 11603 161637733 0xbb4a690a9f71ab7d3056a97341c88921fe221509f1f2905a710424f51047ed5e0000051af0c24f510c9c2314e29f155f15f21fe000000002d53 []
+private theorem thin7_10Chart5to5p0x1_roof : RegionCard 10 7 5 2135729 805574 15187640 32842 269673236598937566938774578 := by
+  have hp : pageMix 10 7 2135729 805574 15187640 32842 0 155827829 thin7_10Chart5to5p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart5to5p0x1_four : NarrowFour 10 7 2135729 805574 15187640 32842 269673236598937566938774578 := by
+  have hp : pageMix 10 7 2135729 805574 15187640 32842 0 155827829 thin7_10Chart5to5p0x1_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart5to5p0x1_s0 : Bevel.Coverage 10 7 2135729 805574 805574 805574 7 7 15187640 32842 269673236598937566938774578 1394121 1554955 5 5 :=
+  agree (xs:=[⟨1841567,32842,1428393,393916001012811793834986,295718⟩,⟨1849823,32978,1466950,397731174723230311266673,275580⟩,⟨1855171,32978,1495868,400557231562952638268632,275580⟩,⟨1857988,32842,1517556,402673413158329870077344,275580⟩,⟨1861348,32883,1533822,404322121801590597261266,255442⟩,⟨1864106,32940,1546021,405525403518195714048802,254436⟩,⟨1865163,32940,1551739,406091409511537507543734,254436⟩,⟨1865757,32940,1554954,406409664852576839524557,254436⟩]) (by decide +kernel)
+private theorem thin7_10Chart5to5p0x1_s8 : Bevel.Coverage 10 7 2135729 805574 805574 805574 7 7 15187640 32842 269673236598937566938774578 1554955 1558392 5 5 :=
+  agree (xs:=[⟨1866063,32940,1556611,406573664604743061788109,254436⟩,⟨1866352,32953,1557543,406671724571023643216385,252086⟩,⟨1866433,32953,1557980,406715149916653732751052,252086⟩,⟨1866463,32953,1558144,406731233983121242770146,252086⟩,⟨1866486,32953,1558267,406743565322253132932042,252086⟩,⟨1866498,32953,1558335,406749999140734165991585,252086⟩,⟨1866505,32953,1558374,406753752225690689726364,252086⟩,⟨1866508,32953,1558391,406755360696112759981030,252086⟩]) (by decide +kernel)
+private theorem thin7_10Chart5to5p0x1_s16 : Bevel.Coverage 10 7 2135729 805574 805574 805574 7 7 15187640 32842 269673236598937566938774578 1558392 1558408 5 5 :=
+  agree (xs:=[⟨1866510,32953,1558401,406756433011549680124634,252086⟩,⟨1866511,32953,1558407,406756969169820850345074,252086⟩]) (by decide +kernel)
+private theorem thin7_10Chart5to5p0x1_receipt : Bevel.Coverage 10 7 2135729 805574 805574 805574 7 7 15187640 32842 269673236598937566938774578 1394121 1558408 5 5 :=
+  ((thin7_10Chart5to5p0x1_s0.join thin7_10Chart5to5p0x1_s8).join thin7_10Chart5to5p0x1_s16)
+private theorem thin7_10Chart5to5p0x1 : SizedCoverage (RegionCard 10 7 5) 10 7 1394121 1558408 5 5 :=
+  SizedCoverage.of_card thin7_10Chart5to5p0x1_roof thin7_10Chart5to5p0x1_receipt
+private theorem thin7_10Chart5to5p0x1_small : SizedCoverage (NarrowFour 10 7) 10 7 1394121 1558408 5 5 :=
+  SizedCoverage.of_card thin7_10Chart5to5p0x1_four thin7_10Chart5to5p0x1_receipt
+private def thin7_10Chart5to5p0x2_roof_nodes : List Node := unpackNodes 26515 2258887 18 28 11 13258 183398313 0xd5f6ebfc2345e87b0a59e4d3b88ec726d766f59c9e39aa676bf4a5aa10522d13000005d82ee85aa10e75a60d02f0188c4bc26d74000000033ca []
+private theorem thin7_10Chart5to5p0x2_roof : RegionCard 10 7 5 2392406 920459 17246178 37525 449520661574831668285493024 := by
+  have hp : pageMix 10 7 2392406 920459 17246178 37525 0 176758783 thin7_10Chart5to5p0x2_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart5to5p0x2_four : NarrowFour 10 7 2392406 920459 17246178 37525 449520661574831668285493024 := by
+  have hp : pageMix 10 7 2392406 920459 17246178 37525 0 176758783 thin7_10Chart5to5p0x2_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart5to5p0x2_s0 : Bevel.Coverage 10 7 2392406 920459 920459 920459 7 7 17246178 37525 449520661574831668285493024 1558408 1566525 5 5 :=
+  agree (xs:=[⟨2097198,37525,1562483,665898755355971516797809,301050⟩,⟨2097640,37525,1564585,666244572994187516814096,301050⟩,⟨2097847,37525,1565569,666406560055206031869847,301050⟩,⟨2097944,37525,1566030,666482474002450729650976,301050⟩,⟨2097999,37525,1566289,666525519968310427036447,301050⟩,⟨2098019,37525,1566386,666541173401188346368047,301050⟩,⟨2098035,37525,1566459,666553696283574811554943,301050⟩,⟨2098048,37525,1566524,666580073394021251657581,297215⟩]) (by decide +kernel)
+private theorem thin7_10Chart5to5p0x2_s8 : Bevel.Coverage 10 7 2392406 920459 920459 920459 7 7 17246178 37525 449520661574831668285493024 1566525 1566601 5 5 :=
+  agree (xs:=[⟨2098056,37525,1566558,666581510129617470700501,298365⟩,⟨2098060,37525,1566581,666584641140961307762493,298365⟩,⟨2098062,37525,1566591,666586206649469478188063,298365⟩,⟨2098063,37525,1566595,666586989404421867249754,298365⟩,⟨2098064,37525,1566600,666586158693947919029792,298748⟩]) (by decide +kernel)
+private theorem thin7_10Chart5to5p0x2_receipt : Bevel.Coverage 10 7 2392406 920459 920459 920459 7 7 17246178 37525 449520661574831668285493024 1558408 1566601 5 5 :=
+  (thin7_10Chart5to5p0x2_s0.join thin7_10Chart5to5p0x2_s8)
+private theorem thin7_10Chart5to5p0x2 : SizedCoverage (RegionCard 10 7 5) 10 7 1558408 1566601 5 5 :=
+  SizedCoverage.of_card thin7_10Chart5to5p0x2_roof thin7_10Chart5to5p0x2_receipt
+private theorem thin7_10Chart5to5p0x2_small : SizedCoverage (NarrowFour 10 7) 10 7 1558408 1566601 5 5 :=
+  SizedCoverage.of_card thin7_10Chart5to5p0x2_four thin7_10Chart5to5p0x2_receipt
+private def thin7_10Chart5to5p0x3_roof_nodes : List Node := unpackNodes 24221 2059369 18 28 11 12111 167666756 0xc3b56beb1671bf31cdd7a753662978237b23964a3608615e7733252c9c4b1146c000055670fe52c9cd340160ec8916691da237b000000002f4f []
+private theorem thin7_10Chart5to5p0x3_roof : RegionCard 10 7 5 2179767 840824 15797458 33195 312230093582837898825954172 := by
+  have hp : pageMix 10 7 2179767 840824 15797458 33195 0 161601785 thin7_10Chart5to5p0x3_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart5to5p0x3_four : NarrowFour 10 7 2179767 840824 15797458 33195 312230093582837898825954172 := by
+  have hp : pageMix 10 7 2179767 840824 15797458 33195 0 161601785 thin7_10Chart5to5p0x3_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart5to5p0x3_s0 : Bevel.Coverage 10 7 2179767 840824 840824 840824 7 7 15797458 33195 312230093582837898825954172 1566601 1702025 5 5 :=
+  agree (xs:=[⟨1904019,33195,1574305,462509225793799624951220,263269⟩,⟨1906307,33210,1585862,463758610151051596304337,273778⟩,⟨1908729,33210,1598863,465211360965095930824855,273778⟩,⟨1912622,33238,1618364,467426902608175649920902,259414⟩,⟨1917099,33279,1640302,469910168965189738479248,252407⟩,⟨1921321,33279,1662924,472451446381939776037531,252407⟩,⟨1925279,33279,1684131,474850589956812210449594,252407⟩,⟨1928618,33279,1702024,476879240996606073850772,252407⟩]) (by decide +kernel)
+private theorem thin7_10Chart5to5p0x3_s8 : Bevel.Coverage 10 7 2179767 840824 840824 840824 7 7 15797458 33195 312230093582837898825954172 1702025 1769627 5 5 :=
+  agree (xs:=[⟨1931436,33279,1717121,478594679881238812788463,252407⟩,⟨1933813,33279,1729859,480044027593878356333915,252407⟩,⟨1935819,33279,1740606,481268843175392705906229,252407⟩,⟨1937323,33279,1748666,482188157697490548232825,252407⟩,⟨1937743,33195,1755466,482958992537485230453415,252407⟩,⟨1938811,33195,1761203,483612840805718164559316,252407⟩,⟨1939612,33195,1765506,484103511882274551741222,252407⟩,⟨1940379,33195,1769626,484605136033714574764634,241897⟩]) (by decide +kernel)
+private theorem thin7_10Chart5to5p0x3_s16 : Bevel.Coverage 10 7 2179767 840824 840824 840824 7 7 15797458 33195 312230093582837898825954172 1769627 1771000 5 5 :=
+  agree (xs:=[⟨1940634,33195,1770999,484761488197513696050555,241897⟩]) (by decide +kernel)
+private theorem thin7_10Chart5to5p0x3_receipt : Bevel.Coverage 10 7 2179767 840824 840824 840824 7 7 15797458 33195 312230093582837898825954172 1566601 1771000 5 5 :=
+  ((thin7_10Chart5to5p0x3_s0.join thin7_10Chart5to5p0x3_s8).join thin7_10Chart5to5p0x3_s16)
+private theorem thin7_10Chart5to5p0x3 : SizedCoverage (RegionCard 10 7 5) 10 7 1566601 1771000 5 5 :=
+  SizedCoverage.of_card thin7_10Chart5to5p0x3_roof thin7_10Chart5to5p0x3_receipt
+private theorem thin7_10Chart5to5p0x3_small : SizedCoverage (NarrowFour 10 7) 10 7 1566601 1771000 5 5 :=
+  SizedCoverage.of_card thin7_10Chart5to5p0x3_four thin7_10Chart5to5p0x3_receipt
+private def thin7_10Chart6to6p0x0_roof_nodes : List Node := unpackNodes 14892 1414072 17 27 11 7446 98469541 0xef9a803b449893136ce8af42c983a5742af7b6553ff174b5c30cb9a170a60c00006a43578cb99426d0c6916e1c8126e574100000001d16 []
+private theorem thin7_10Chart6to6p0x0_roof : RegionCard 10 7 5 1359481 516961 8781276 21669 44782770922183976154713603 := by
+  have hp : pageMix 10 7 1359481 516961 8781276 21669 0 94736310 thin7_10Chart6to6p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart6to6p0x0_four : NarrowFour 10 7 1359481 516961 8781276 21669 44782770922183976154713603 := by
+  have hp : pageMix 10 7 1359481 516961 8781276 21669 0 94736310 thin7_10Chart6to6p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart6to6p0x0_s0 : Bevel.Coverage 10 7 1359481 516961 516961 516961 7 7 8781276 21669 44782770922183976154713603 1310710 1418538 6 6 :=
+  agree (xs:=[⟨1176417,21669,1410805,65348785215813440772650,258117⟩,⟨1177272,21669,1417842,65472982509704408457001,251655⟩,⟨1177352,21669,1418502,65493131685928617174961,243039⟩,⟨1177356,21669,1418535,65494346001492482581297,242393⟩,⟨1177357,21669,1418537,65494482942264384819186,242393⟩]) (by decide +kernel)
+private theorem thin7_10Chart6to6p0x0_receipt : Bevel.Coverage 10 7 1359481 516961 516961 516961 7 7 8781276 21669 44782770922183976154713603 1310710 1418538 6 6 :=
+  thin7_10Chart6to6p0x0_s0
+private theorem thin7_10Chart6to6p0x0 : SizedCoverage (RegionCard 10 7 5) 10 7 1310710 1418538 6 6 :=
+  SizedCoverage.of_card thin7_10Chart6to6p0x0_roof thin7_10Chart6to6p0x0_receipt
+private theorem thin7_10Chart6to6p0x0_small : SizedCoverage (NarrowFour 10 7) 10 7 1310710 1418538 6 6 :=
+  SizedCoverage.of_card thin7_10Chart6to6p0x0_four thin7_10Chart6to6p0x0_receipt
+private def thin7_10Chart6to6p0x1_roof_nodes : List Node := unpackNodes 25716 2313907 18 28 11 12858 173903106 0xcf6d942bc58dd9cdaf591ce39b4bcf25ab65d56426287b648b4e057e504fa767000005b3b56857e50e2ec188fb211835ce225ab400000003239 []
+private theorem thin7_10Chart6to6p0x1_roof : RegionCard 10 7 5 2340773 892699 15905397 36319 399132254510003611914726205 := by
+  have hp : pageMix 10 7 2340773 892699 15905397 36319 0 167460157 thin7_10Chart6to6p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart6to6p0x1_four : NarrowFour 10 7 2340773 892699 15905397 36319 399132254510003611914726205 := by
+  have hp : pageMix 10 7 2340773 892699 15905397 36319 0 167460157 thin7_10Chart6to6p0x1_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart6to6p0x1_s0 : Bevel.Coverage 10 7 2340773 892699 892699 892699 7 7 15905397 36319 399132254510003611914726205 1418538 1568694 6 6 :=
+  agree (xs:=[⟨2033321,36319,1488582,588747475524976856707979,419788⟩,⟨2041731,36364,1527982,594698059677304069578899,375157⟩,⟨2046653,36409,1550144,598121460762382735184346,334245⟩,⟨2048562,36409,1559493,599495410602749022889002,334245⟩,⟨2048644,36319,1563875,600137958732518765424288,334245⟩,⟨2049187,36319,1566544,600573860801681270729760,323087⟩,⟨2049468,36319,1567920,600776480799685487042024,323087⟩,⟨2049625,36319,1568693,600931949432409487084960,311929⟩]) (by decide +kernel)
+private theorem thin7_10Chart6to6p0x1_s8 : Bevel.Coverage 10 7 2340773 892699 892699 892699 7 7 15905397 36319 399132254510003611914726205 1568694 1569561 6 6 :=
+  agree (xs:=[⟨2049699,36319,1569055,600985335442925217820561,311929⟩,⟨2049740,36319,1569258,601014914704040788310975,311929⟩,⟨2049771,36319,1569410,601023454498207052791942,315648⟩,⟨2049786,36319,1569481,601034276245398932702259,315648⟩,⟨2049794,36319,1569524,601040047598975735414728,315648⟩,⟨2049798,36319,1569544,601042933286463246384828,315648⟩,⟨2049800,36319,1569554,601044376132881777446488,315648⟩,⟨2049802,36319,1569560,601049991802820291253836,314533⟩]) (by decide +kernel)
+private theorem thin7_10Chart6to6p0x1_s16 : Bevel.Coverage 10 7 2340773 892699 892699 892699 7 7 15905397 36319 399132254510003611914726205 1569561 1569569 6 6 :=
+  agree (xs:=[⟨2049802,36319,1569563,601049991802820291253836,314533⟩,⟨2049803,36319,1569568,601050713782000168165082,314533⟩]) (by decide +kernel)
+private theorem thin7_10Chart6to6p0x1_receipt : Bevel.Coverage 10 7 2340773 892699 892699 892699 7 7 15905397 36319 399132254510003611914726205 1418538 1569569 6 6 :=
+  ((thin7_10Chart6to6p0x1_s0.join thin7_10Chart6to6p0x1_s8).join thin7_10Chart6to6p0x1_s16)
+private theorem thin7_10Chart6to6p0x1 : SizedCoverage (RegionCard 10 7 5) 10 7 1418538 1569569 6 6 :=
+  SizedCoverage.of_card thin7_10Chart6to6p0x1_roof thin7_10Chart6to6p0x1_receipt
+private theorem thin7_10Chart6to6p0x1_small : SizedCoverage (NarrowFour 10 7) 10 7 1418538 1569569 6 6 :=
+  SizedCoverage.of_card thin7_10Chart6to6p0x1_four thin7_10Chart6to6p0x1_receipt
+private def thin7_10Chart6to6p0x2_roof_nodes : List Node := unpackNodes 22847 1975301 18 28 11 11424 157067247 0xb89360ca7569a5d6b6564fd334abfa2177e1950b29eadc592c8524e17446cd050000050b52314e178c7f6bc8df1e153fac62177c00000002c9f []
+private theorem thin7_10Chart6to6p0x2_roof : RegionCard 10 7 5 2055605 793124 14691558 31300 246698252460497959365806641 := by
+  have hp : pageMix 10 7 2055605 793124 14691558 31300 0 151345331 thin7_10Chart6to6p0x2_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart6to6p0x2_four : NarrowFour 10 7 2055605 793124 14691558 31300 246698252460497959365806641 := by
+  have hp : pageMix 10 7 2055605 793124 14691558 31300 0 151345331 thin7_10Chart6to6p0x2_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart6to6p0x2_s0 : Bevel.Coverage 10 7 2055605 793124 793124 793124 7 7 14691558 31300 246698252460497959365806641 1569569 1711891 6 6 :=
+  agree (xs:=[⟨1796947,31339,1580375,366472188973955645280751,276509⟩,⟨1799440,31339,1594558,367719926055542104745182,276509⟩,⟨1802711,31339,1613172,369360361742604506221141,276509⟩,⟨1806391,31339,1634111,371217639572794791333885,276509⟩,⟨1810808,31368,1657666,373347092425747707679804,261968⟩,⟨1814304,31368,1677540,375123607702341404849696,261968⟩,⟨1817581,31368,1696171,376792735443723644849806,261968⟩,⟨1820347,31368,1711890,378204521683324600072883,261968⟩]) (by decide +kernel)
+private theorem thin7_10Chart6to6p0x2_s8 : Bevel.Coverage 10 7 2055605 793124 793124 793124 7 7 14691558 31300 246698252460497959365806641 1711891 1765978 6 6 :=
+  agree (xs:=[⟨1822680,31368,1725152,379397389004403574518476,261968⟩,⟨1824429,31368,1735098,380292908257120812476974,261968⟩,⟨1825741,31368,1742557,380965379874623418019806,261968⟩,⟨1826848,31368,1748850,381533247216006812259744,261968⟩,⟨1827095,31300,1754159,382009108861260269276394,261968⟩,⟨1827794,31300,1758141,382368129265275920621865,261968⟩,⟨1828580,31300,1762619,382847224168574584434154,232226⟩,⟨1829170,31300,1765977,383150684362514128183603,232226⟩]) (by decide +kernel)
+private theorem thin7_10Chart6to6p0x2_s16 : Bevel.Coverage 10 7 2055605 793124 793124 793124 7 7 14691558 31300 246698252460497959365806641 1765978 1771000 6 6 :=
+  agree (xs:=[⟨1829665,31300,1768801,383405373300666956810544,232226⟩,⟨1830051,31300,1770999,383604036807705321202235,232226⟩]) (by decide +kernel)
+private theorem thin7_10Chart6to6p0x2_receipt : Bevel.Coverage 10 7 2055605 793124 793124 793124 7 7 14691558 31300 246698252460497959365806641 1569569 1771000 6 6 :=
+  ((thin7_10Chart6to6p0x2_s0.join thin7_10Chart6to6p0x2_s8).join thin7_10Chart6to6p0x2_s16)
+private theorem thin7_10Chart6to6p0x2 : SizedCoverage (RegionCard 10 7 5) 10 7 1569569 1771000 6 6 :=
+  SizedCoverage.of_card thin7_10Chart6to6p0x2_roof thin7_10Chart6to6p0x2_receipt
+private theorem thin7_10Chart6to6p0x2_small : SizedCoverage (NarrowFour 10 7) 10 7 1569569 1771000 6 6 :=
+  SizedCoverage.of_card thin7_10Chart6to6p0x2_four thin7_10Chart6to6p0x2_receipt
+private def thin7_10Chart7to7p0x0_roof_nodes : List Node := unpackNodes 6668 740993 16 26 11 3334 41188862 0xd6395830d51eb2f97682d3b9f1349c42765a908f3d6919a456c9c5215d7000060a3e996c9cf56878411b1ac8f009c400000000d05 []
+private theorem thin7_10Chart7to7p0x0_roof : RegionCard 10 7 5 605539 231451 3421439 9688 1762700948457528527791166 := by
+  have hp : pageMix 10 7 605539 231451 3421439 9688 0 39514298 thin7_10Chart7to7p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart7to7p0x0_four : NarrowFour 10 7 605539 231451 3421439 9688 1762700948457528527791166 := by
+  have hp : pageMix 10 7 605539 231451 3421439 9688 0 39514298 thin7_10Chart7to7p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart7to7p0x0_s0 : Bevel.Coverage 10 7 605539 231451 231451 231451 7 7 3421439 9688 1762700948457528527791166 1310710 1456895 7 7 :=
+  agree (xs:=[⟨526567,9688,1452620,2625905102424771923322,115590⟩,⟨526793,9688,1456778,2628680672211736905567,115590⟩,⟨526794,9688,1456782,2628692938792475104574,115590⟩,⟨526797,9688,1456848,2628721122355062956970,115686⟩,⟨526798,9688,1456868,2628733388890071340610,115686⟩,⟨526799,9688,1456890,2628743336163370072531,115712⟩,⟨526800,9688,1456892,2628755240232715308482,115716⟩,⟨526800,9688,1456894,2628755058984008809736,115718⟩]) (by decide +kernel)
+private theorem thin7_10Chart7to7p0x0_s8 : Bevel.Coverage 10 7 605539 231451 231451 231451 7 7 3421439 9688 1762700948457528527791166 1456895 1456899 7 7 :=
+  agree (xs:=[⟨526800,9688,1456896,2628754877729606427564,115720⟩,⟨526800,9688,1456898,2628754696469508018769,115722⟩]) (by decide +kernel)
+private theorem thin7_10Chart7to7p0x0_receipt : Bevel.Coverage 10 7 605539 231451 231451 231451 7 7 3421439 9688 1762700948457528527791166 1310710 1456899 7 7 :=
+  (thin7_10Chart7to7p0x0_s0.join thin7_10Chart7to7p0x0_s8)
+private theorem thin7_10Chart7to7p0x0 : SizedCoverage (RegionCard 10 7 5) 10 7 1310710 1456899 7 7 :=
+  SizedCoverage.of_card thin7_10Chart7to7p0x0_roof thin7_10Chart7to7p0x0_receipt
+private theorem thin7_10Chart7to7p0x0_small : SizedCoverage (NarrowFour 10 7) 10 7 1310710 1456899 7 7 :=
+  SizedCoverage.of_card thin7_10Chart7to7p0x0_four thin7_10Chart7to7p0x0_receipt
+private def thin7_10Chart7to7p0x1_roof_nodes : List Node := unpackNodes 21720 2135531 18 28 11 10860 141504622 0xaf0db639f145902e8d5535f30ad5751fd0e003fb31d2a2553a1a54a3cc4326df800004dc54584a3c8c320944d41b1502e7f1fd1000000002a6b []
+private theorem thin7_10Chart7to7p0x1_roof : RegionCard 10 7 5 1958203 753984 12484869 30604 199351489181892738767111016 := by
+  have hp : pageMix 10 7 1958203 753984 12484869 30604 0 136057728 thin7_10Chart7to7p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart7to7p0x1_four : NarrowFour 10 7 1958203 753984 12484869 30604 199351489181892738767111016 := by
+  have hp : pageMix 10 7 1958203 753984 12484869 30604 0 136057728 thin7_10Chart7to7p0x1_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart7to7p0x1_s0 : Bevel.Coverage 10 7 1958203 753984 753984 753984 7 7 12484869 30604 199351489181892738767111016 1456899 1587700 7 7 :=
+  agree (xs:=[⟨1716022,30604,1564980,299247656037266167267264,376259⟩,⟨1718613,30604,1580179,300424422876069516691279,357411⟩,⟨1719346,30604,1584453,300799215207416194963589,338563⟩,⟨1719656,30604,1586256,300960410351802330046660,329139⟩,⟨1719830,30604,1587269,301070352485057707856529,316574⟩,⟨1719878,30604,1587553,301091024117897490078753,316574⟩,⟨1719897,30604,1587660,301099206841049362759405,316574⟩,⟨1719903,30604,1587699,301101790882670620742457,316574⟩]) (by decide +kernel)
+private theorem thin7_10Chart7to7p0x1_s8 : Bevel.Coverage 10 7 1958203 753984 753984 753984 7 7 12484869 30604 199351489181892738767111016 1587700 1587735 7 7 :=
+  agree (xs:=[⟨1719906,30604,1587711,301111484708753336485690,313433⟩,⟨1719908,30604,1587723,301109841343339818629874,314375⟩,⟨1719908,30604,1587728,301109841343339818629874,314375⟩,⟨1719909,30604,1587734,301110272051480066501355,314375⟩]) (by decide +kernel)
+private theorem thin7_10Chart7to7p0x1_receipt : Bevel.Coverage 10 7 1958203 753984 753984 753984 7 7 12484869 30604 199351489181892738767111016 1456899 1587735 7 7 :=
+  (thin7_10Chart7to7p0x1_s0.join thin7_10Chart7to7p0x1_s8)
+private theorem thin7_10Chart7to7p0x1 : SizedCoverage (RegionCard 10 7 5) 10 7 1456899 1587735 7 7 :=
+  SizedCoverage.of_card thin7_10Chart7to7p0x1_roof thin7_10Chart7to7p0x1_receipt
+private theorem thin7_10Chart7to7p0x1_small : SizedCoverage (NarrowFour 10 7) 10 7 1456899 1587735 7 7 :=
+  SizedCoverage.of_card thin7_10Chart7to7p0x1_four thin7_10Chart7to7p0x1_receipt
+private def thin7_10Chart7to7p0x2_roof_nodes : List Node := unpackNodes 23752 2149698 18 28 11 11876 160247267 0xbfccbc5adf7db69bef57321354bf4322cb62f31ea9fe4e5ce3dc8512f449902700000545168d512f8d1d63d0e7f5166654a22cb000000002e65 []
+private theorem thin7_10Chart7to7p0x2_roof : RegionCard 10 7 5 2120736 824544 14737300 32480 284590254646558644080051755 := by
+  have hp : pageMix 10 7 2120736 824544 14737300 32480 0 154296226 thin7_10Chart7to7p0x2_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart7to7p0x2_four : NarrowFour 10 7 2120736 824544 14737300 32480 284590254646558644080051755 := by
+  have hp : pageMix 10 7 2120736 824544 14737300 32480 0 154296226 thin7_10Chart7to7p0x2_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_10Chart7to7p0x2_s0 : Bevel.Coverage 10 7 2120736 824544 824544 824544 7 7 14737300 32480 284590254646558644080051755 1587735 1746169 7 7 :=
+  agree (xs:=[⟨1862611,32615,1613973,424610365100521324234667,354387⟩,⟨1867252,32535,1643491,427663788883278359450235,340646⟩,⟨1871796,32535,1668396,430225443831702514471470,340646⟩,⟨1875629,32535,1689409,432395496448422964657124,340646⟩,⟨1878505,32535,1705169,434027382920000448612633,340646⟩,⟨1882137,32575,1722898,436011969991876534992715,299423⟩,⟨1884566,32575,1736195,437397462447816796716061,299423⟩,⟨1886388,32575,1746168,438470962615298574116376,289117⟩]) (by decide +kernel)
+private theorem thin7_10Chart7to7p0x2_s8 : Bevel.Coverage 10 7 2120736 824544 824544 824544 7 7 14737300 32480 284590254646558644080051755 1746169 1771000 7 7 :=
+  agree (xs:=[⟨1886795,32480,1753648,439247140990388432184388,289117⟩,⟨1887817,32480,1759258,439832167685240703785504,289117⟩,⟨1888678,32480,1763990,440325340881377204673771,289117⟩,⟨1889317,32480,1767495,440691535598398184032879,289117⟩,⟨1889795,32480,1770122,440965566968782244475388,289117⟩,⟨1889955,32480,1770999,441057312324060083738508,289117⟩]) (by decide +kernel)
+private theorem thin7_10Chart7to7p0x2_receipt : Bevel.Coverage 10 7 2120736 824544 824544 824544 7 7 14737300 32480 284590254646558644080051755 1587735 1771000 7 7 :=
+  (thin7_10Chart7to7p0x2_s0.join thin7_10Chart7to7p0x2_s8)
+private theorem thin7_10Chart7to7p0x2 : SizedCoverage (RegionCard 10 7 5) 10 7 1587735 1771000 7 7 :=
+  SizedCoverage.of_card thin7_10Chart7to7p0x2_roof thin7_10Chart7to7p0x2_receipt
+private theorem thin7_10Chart7to7p0x2_small : SizedCoverage (NarrowFour 10 7) 10 7 1587735 1771000 7 7 :=
+  SizedCoverage.of_card thin7_10Chart7to7p0x2_four thin7_10Chart7to7p0x2_receipt
+theorem thin_7_10 : RegionPlan 10 7 5 1310710 1771000 :=
+  (((((((((thin7_10Chart0to0p0x0.join thin7_10Chart0to0p0x1).join thin7_10Chart0to0p0x2).stack ((thin7_10Chart1to1p0x0.join thin7_10Chart1to1p0x1).join thin7_10Chart1to1p0x2)).stack ((thin7_10Chart2to2p0x0.join thin7_10Chart2to2p0x1).join thin7_10Chart2to2p0x2)).stack ((thin7_10Chart3to3p0x0.join thin7_10Chart3to3p0x1).join thin7_10Chart3to3p0x2)).stack (((thin7_10Chart4to4p0x0.join thin7_10Chart4to4p0x1).join thin7_10Chart4to4p0x2).join thin7_10Chart4to4p0x3)).stack (((thin7_10Chart5to5p0x0.join thin7_10Chart5to5p0x1).join thin7_10Chart5to5p0x2).join thin7_10Chart5to5p0x3)).stack ((thin7_10Chart6to6p0x0.join thin7_10Chart6to6p0x1).join thin7_10Chart6to6p0x2)).stack ((thin7_10Chart7to7p0x0.join thin7_10Chart7to7p0x1).join thin7_10Chart7to7p0x2))
+theorem linear_band_7_10 : LinearBand 10 7 1771000 :=
+  (((((((((thin7_10Chart0to0p0x0_small.join thin7_10Chart0to0p0x1_small).join thin7_10Chart0to0p0x2_small).stack ((thin7_10Chart1to1p0x0_small.join thin7_10Chart1to1p0x1_small).join thin7_10Chart1to1p0x2_small)).stack ((thin7_10Chart2to2p0x0_small.join thin7_10Chart2to2p0x1_small).join thin7_10Chart2to2p0x2_small)).stack ((thin7_10Chart3to3p0x0_small.join thin7_10Chart3to3p0x1_small).join thin7_10Chart3to3p0x2_small)).stack (((thin7_10Chart4to4p0x0_small.join thin7_10Chart4to4p0x1_small).join thin7_10Chart4to4p0x2_small).join thin7_10Chart4to4p0x3_small)).stack (((thin7_10Chart5to5p0x0_small.join thin7_10Chart5to5p0x1_small).join thin7_10Chart5to5p0x2_small).join thin7_10Chart5to5p0x3_small)).stack ((thin7_10Chart6to6p0x0_small.join thin7_10Chart6to6p0x1_small).join thin7_10Chart6to6p0x2_small)).stack ((thin7_10Chart7to7p0x0_small.join thin7_10Chart7to7p0x1_small).join thin7_10Chart7to7p0x2_small))
+end Aster71.Bevel
+end
+section
+set_option autoImplicit false
+set_option maxRecDepth 36000
+set_option maxHeartbeats 48000000
+set_option linter.all false
+namespace Aster71.Bevel
+open Swell
+private def thin6_16Chart0to0p0x0_roof_nodes : List Node := unpackNodes 18250 1279096 18 28 11 9125 136473933 0x928ced785aa94fd723d1d2729032e61abbdaab480d8816467cb803e608387e46400003eea7863e60898c7364b2390feae551abb8000000023a5 []
+private theorem thin6_16Chart0to0p0x0_roof : RegionCard 16 6 3 1611555 739119 9641775 27857 118365141261330132346251385 := by
+  have hp : pageMix 16 6 1611555 739119 9641775 27857 0 131910640 thin6_16Chart0to0p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin6_16Chart0to0p0x0_s0 : Bevel.Coverage 16 6 1611555 739119 739119 739119 6 6 9641775 27857 118365141261330132346251385 2097136 2310000 0 0 :=
+  agree (xs:=[⟨1540169,28205,2201312,210824481452196571360946,252025⟩,⟨1557360,28205,2309999,216638463297881001763625,252025⟩]) (by decide +kernel)
+private theorem thin6_16Chart0to0p0x0_receipt : Bevel.Coverage 16 6 1611555 739119 739119 739119 6 6 9641775 27857 118365141261330132346251385 2097136 2310000 0 0 :=
+  thin6_16Chart0to0p0x0_s0
+private theorem thin6_16Chart0to0p0x0 : SizedCoverage (RegionCard 16 6 3) 16 6 2097136 2310000 0 0 :=
+  SizedCoverage.of_card thin6_16Chart0to0p0x0_roof thin6_16Chart0to0p0x0_receipt
+private def thin6_16Chart1to1p0x0_roof_nodes : List Node := unpackNodes 25412 1729726 18 28 11 12706 192203859 0xcc0d203ba1f9d3879218d11391b39a2539a519f1c221f661fdd0b56db84e9e3cc0000574b5bf56dbcd362774f82a15f788425398000000031a2 []
+private theorem thin6_16Chart1to1p0x0_roof : RegionCard 16 6 3 2257441 1029188 13728439 38856 449170076029455557990624316 := by
+  have hp : pageMix 16 6 2257441 1029188 13728439 38856 0 185851389 thin6_16Chart1to1p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin6_16Chart1to1p0x0_s0 : Bevel.Coverage 16 6 2257441 1029188 1029188 1029188 6 6 13728439 38856 449170076029455557990624316 2097136 2310000 1 1 :=
+  agree (xs:=[⟨2149434,39178,2183856,798485504146351934915609,340686⟩,⟨2177148,39178,2309999,824149669440760915929293,327822⟩]) (by decide +kernel)
+private theorem thin6_16Chart1to1p0x0_receipt : Bevel.Coverage 16 6 2257441 1029188 1029188 1029188 6 6 13728439 38856 449170076029455557990624316 2097136 2310000 1 1 :=
+  thin6_16Chart1to1p0x0_s0
+private theorem thin6_16Chart1to1p0x0 : SizedCoverage (RegionCard 16 6 3) 16 6 2097136 2310000 1 1 :=
+  SizedCoverage.of_card thin6_16Chart1to1p0x0_roof thin6_16Chart1to1p0x0_receipt
+private def thin6_16Chart2to2p0x0_roof_nodes : List Node := unpackNodes 23526 1534375 18 28 11 11763 180907211 0xbce81ccac501b0a7a296f9934dd2a52276a24ce549f9735a7f97e5069c48b52980000506234850698c1de134e5c114120a32276400000002df4 []
+private theorem thin6_16Chart2to2p0x0_roof : RegionCard 16 6 3 2101215 952816 13136798 36023 333545036446239118375382387 := by
+  have hp : pageMix 16 6 2101215 952816 13136798 36023 0 175028397 thin6_16Chart2to2p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin6_16Chart2to2p0x0_s0 : Bevel.Coverage 16 6 2101215 952816 952816 952816 6 6 13136798 36023 333545036446239118375382387 2097136 2310000 2 2 :=
+  agree (xs:=[⟨1986482,36173,2131968,584996734486575068279807,340601⟩,⟨2002381,36173,2210341,596653862295336928386362,328691⟩,⟨2022597,36173,2309999,611640860165912246225187,328691⟩]) (by decide +kernel)
+private theorem thin6_16Chart2to2p0x0_receipt : Bevel.Coverage 16 6 2101215 952816 952816 952816 6 6 13136798 36023 333545036446239118375382387 2097136 2310000 2 2 :=
+  thin6_16Chart2to2p0x0_s0
+private theorem thin6_16Chart2to2p0x0 : SizedCoverage (RegionCard 16 6 3) 16 6 2097136 2310000 2 2 :=
+  SizedCoverage.of_card thin6_16Chart2to2p0x0_roof thin6_16Chart2to2p0x0_receipt
+private def thin6_16Chart3to3p1x0_roof_nodes : List Node := unpackNodes 12998 874711 17 27 11 6499 98755992 0xd0b5e3d7cd2778ef26cb1a3a6bcd44c2b97c3c591744642ecdab1b81419c960000592d000b1b835ed0867ef1166475a4c2a00000001964 []
+private theorem thin6_16Chart3to3p1x0_roof : RegionCard 16 6 3 1166367 526441 7074031 19925 31075429962797854755926457 := by
+  have hp : pageMix 16 6 1166367 526441 7074031 19925 0 95507074 thin6_16Chart3to3p1x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin6_16Chart3to3p1x0_block0 : CashPlan (RegionCard 16 6 3) 1 16 6 3 2097136 2310000 :=
+  cashProof thin6_16Chart3to3p1x0_roof (zs:=[⟨2097136,2116391,200789,1099053,19925,54789341748327390260349,12,99845618899106216166,8949556378449626011,0⟩,⟨2116392,2130833,194209,1101681,20008,55001281151851555685185,12,91716483691103401721,3168078460017934046,0⟩,⟨2130834,2190401,194209,1108365,20008,55826399723729369809908,0,0,0,0⟩,⟨2190402,2279752,194209,1118391,20008,57080529373728387095656,13,11892472346800060961,1744783349830361726,0⟩,⟨2279753,2309999,194209,1121784,20008,57509799046984729931868,13,15931981745996394735,499150718993638572,0⟩]) (by decide +kernel)
+private theorem thin6_16Chart3to3p1x0 : CashPlan (RegionCard 16 6 3) 1 16 6 3 2097136 2310000 :=
+  thin6_16Chart3to3p1x0_block0
+private def thin6_16Chart3to3p2x0_roof_nodes : List Node := unpackNodes 26355 2124766 18 28 11 13178 186441161 0xd374412c107de56c6219bcc3b33334269b66ab2436363966875c55a14c51b0f1000005c5f38e5a14ce3556e1015f17ff10f269b400000003379 []
+private theorem thin6_16Chart3to3p2x0_roof : FullCard 16 6 3 2366943 1067380 17539413 40407 512737955654197333159033534 := by
+  have hp : Affine.pageMix (Affine.lane 30) 16 6 2366943 1067380 17539413 40407 0 179842301 thin6_16Chart3to3p2x0_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin6_16Chart3to3p2x0_block0 : CashPlan (FullCard 16 6 3) 0 16 6 3 2097136 2310000 :=
+  cashProof thin6_16Chart3to3p2x0_roof (zs:=[⟨2097136,2169792,378253,2246274,40742,940424223564094273885158,0,0,0,0⟩,⟨2169793,2286582,378253,2272958,40742,968087311699480848692583,0,0,0,0⟩,⟨2286583,2309999,378253,2278308,40742,973722016997007548044625,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin6_16Chart3to3p2x0 : CashPlan (FullCard 16 6 3) 0 16 6 3 2097136 2310000 :=
+  thin6_16Chart3to3p2x0_block0
+private def thin6_16Chart4to4p1x0_roof_nodes : List Node := unpackNodes 14621 973689 17 27 11 7311 111524744 0xeacec13ac5e86796cee47641b6b4455adaaa8c933a2370a0336c7e8169b1020000642eb50c7e83c8612c8eca191c56855ad00000001c8f []
+private theorem thin6_16Chart4to4p1x0_roof : RegionCard 16 6 3 1312805 592171 8021139 22378 49849866496306947387290805 := by
+  have hp : pageMix 16 6 1312805 592171 8021139 22378 0 107870221 thin6_16Chart4to4p1x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin6_16Chart4to4p1x0_block0 : CashPlan (RegionCard 16 6 3) 1 16 6 4 2097136 2310000 :=
+  cashProof thin6_16Chart4to4p1x0_roof (zs:=[⟨2097136,2119035,248208,1236782,22378,87886528771852464683146,12,159463950020371957025,12685019492244020156,0⟩,⟨2119036,2128274,240806,1239841,22444,88297248077838326870027,12,152725343439404409782,6766327433415385495,0⟩,⟨2128275,2149060,240806,1241055,22419,88568724839201329582230,13,68015105050052963,43887676427561030,0⟩,⟨2149061,2219209,226002,1251057,22512,90148643397434129103904,13,504599461402857976,190570299061840622,0⟩,⟨2219210,2309999,203796,1263748,22605,92233600841984337883363,13,5162852094037292289,161752717011750341,0⟩]) (by decide +kernel)
+private theorem thin6_16Chart4to4p1x0 : CashPlan (RegionCard 16 6 3) 1 16 6 4 2097136 2310000 :=
+  thin6_16Chart4to4p1x0_block0
+private def thin6_16Chart4to4p2x0_roof_nodes : List Node := unpackNodes 16548 1342129 17 28 11 8274 116778161 0x21317b77c9969865e37028f252b16a307ab090d0ed8e110193829c47a19a585600003a09807711e11dd6baa86643c60f9cc1ec00000002051 []
+private theorem thin6_16Chart4to4p2x0_roof : FullCard 16 6 3 1489023 670182 10953469 25345 79760619606665279004068373 := by
+  have hp : Affine.pageMix (Affine.lane 30) 16 6 1489023 670182 10953469 25345 0 112634725 thin6_16Chart4to4p2x0_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin6_16Chart4to4p2x0_block0 : CashPlan (FullCard 16 6 3) 0 16 6 4 2097136 2310000 :=
+  cashProof thin6_16Chart4to4p2x0_roof (zs:=[⟨2097136,2146080,267744,1407484,25450,145822358047097245367923,0,0,0,0⟩,⟨2146081,2228674,267744,1419272,25450,148848654519511594793727,0,0,0,0⟩,⟨2228675,2309999,267744,1430879,25450,151870522849944945011762,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin6_16Chart4to4p2x0 : CashPlan (FullCard 16 6 3) 0 16 6 4 2097136 2310000 :=
+  thin6_16Chart4to4p2x0_block0
+private def thin6_16Chart5to5p0x0_roof_nodes : List Node := unpackNodes 17792 1141390 18 28 11 8896 137676015 0x8eed430824f9472477915ff27f9c011a0fd9ece0057e3e445f8e53ccfc36f653400003ca9eff3ccfc9214278adbf0f1a1b71a0fc000000022c0 []
+private theorem thin6_16Chart5to5p0x0_roof : RegionCard 16 6 3 1593848 720566 10058763 27115 109644523339182062713561752 := by
+  have hp : pageMix 16 6 1593848 720566 10058763 27115 0 133230668 thin6_16Chart5to5p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin6_16Chart5to5p0x0_s0 : Bevel.Coverage 16 6 1593848 720566 720566 720566 6 6 10058763 27115 109644523339182062713561752 2097136 2310000 5 5 :=
+  agree (xs:=[⟨1507932,27163,2161376,193860883473386970967823,359994⟩,⟨1522228,27276,2245692,197980662834258680823661,350987⟩,⟨1532065,27276,2309999,201202012921394163949895,332973⟩]) (by decide +kernel)
+private theorem thin6_16Chart5to5p0x0_receipt : Bevel.Coverage 16 6 1593848 720566 720566 720566 6 6 10058763 27115 109644523339182062713561752 2097136 2310000 5 5 :=
+  thin6_16Chart5to5p0x0_s0
+private theorem thin6_16Chart5to5p0x0 : SizedCoverage (RegionCard 16 6 3) 16 6 2097136 2310000 5 5 :=
+  SizedCoverage.of_card thin6_16Chart5to5p0x0_roof thin6_16Chart5to5p0x0_receipt
+private def thin6_16Chart6to6p0x0_roof_nodes : List Node := unpackNodes 5320 355803 16 26 11 2660 40512728 0xaae0c6a6f7587717553202fd2bd87cb5f0d175724c51fae3d22f441cf0e000048f0bb522f0b0582233f5124bcb47cb00000000a64 []
+private theorem thin6_16Chart6to6p0x0_roof : RegionCard 16 6 3 480233 215464 2905808 8138 877379399359730955670395 := by
+  have hp : pageMix 16 6 480233 215464 2905808 8138 0 39183030 thin6_16Chart6to6p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin6_16Chart6to6p0x0_s0 : Bevel.Coverage 16 6 480233 215464 215464 215464 6 6 2905808 8138 877379399359730955670395 2097136 2310000 6 6 :=
+  agree (xs:=[⟨458119,8138,2256588,1611180022170940742119,107704⟩,⟨460556,8138,2309999,1632389184139552495580,107704⟩]) (by decide +kernel)
+private theorem thin6_16Chart6to6p0x0_receipt : Bevel.Coverage 16 6 480233 215464 215464 215464 6 6 2905808 8138 877379399359730955670395 2097136 2310000 6 6 :=
+  thin6_16Chart6to6p0x0_s0
+private theorem thin6_16Chart6to6p0x0 : SizedCoverage (RegionCard 16 6 3) 16 6 2097136 2310000 6 6 :=
+  SizedCoverage.of_card thin6_16Chart6to6p0x0_roof thin6_16Chart6to6p0x0_receipt
+theorem thin_6_16 : WidePlan 16 6 3 2097136 2310000 := by
+  intro g h
+  interval_cases g
+  · exact .plain thin6_16Chart0to0p0x0
+  · exact .plain thin6_16Chart1to1p0x0
+  · exact .plain thin6_16Chart2to2p0x0
+  · exact .paired thin6_16Chart3to3p1x0 thin6_16Chart3to3p2x0
+  · exact .paired thin6_16Chart4to4p1x0 thin6_16Chart4to4p2x0
+  · exact .plain thin6_16Chart5to5p0x0
+  · exact .plain thin6_16Chart6to6p0x0
+end Aster71.Bevel
+end
+section
+set_option autoImplicit false
+set_option maxRecDepth 36000
+set_option maxHeartbeats 48000000
+set_option linter.all false
+namespace Aster71.Bevel
+open Swell
+private def thin6_17Chart0to0p0x0_roof_nodes : List Node := unpackNodes 27292 2333526 18 28 11 13646 188510187 0xdb220bac7e31f6c6e55aa6d3d461a327fa281a281e4a556a7663a5d47c549434400006048b4f5d47cee4f4050a83194c5db27fa00000000354d []
+private theorem thin6_17Chart0to0p0x0_roof : RegionCard 17 6 4 2333216 1105298 15121478 41251 669317532855730107549351402 := by
+  have hp : pageMix 17 6 2333216 1105298 15121478 41251 0 181673526 thin6_17Chart0to0p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin6_17Chart0to0p0x0_four : NarrowFour 17 6 2333216 1105298 15121478 41251 669317532855730107549351402 := by
+  have hp : pageMix 17 6 2333216 1105298 15121478 41251 0 181673526 thin6_17Chart0to0p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin6_17Chart0to0p0x0_s0 : Bevel.Coverage 17 6 2333216 1105298 1105298 1105298 6 6 15121478 41251 669317532855730107549351402 2228207 2348000 0 0 :=
+  agree (xs:=[⟨2268589,41251,2346038,1027532512334245060525411,402925⟩,⟨2269043,41251,2347999,1028040901932683396322433,402925⟩]) (by decide +kernel)
+private theorem thin6_17Chart0to0p0x0_receipt : Bevel.Coverage 17 6 2333216 1105298 1105298 1105298 6 6 15121478 41251 669317532855730107549351402 2228207 2348000 0 0 :=
+  thin6_17Chart0to0p0x0_s0
+private theorem thin6_17Chart0to0p0x0 : SizedCoverage (RegionCard 17 6 4) 17 6 2228207 2348000 0 0 :=
+  SizedCoverage.of_card thin6_17Chart0to0p0x0_roof thin6_17Chart0to0p0x0_receipt
+private theorem thin6_17Chart0to0p0x0_small : SizedCoverage (NarrowFour 17 6) 17 6 2228207 2348000 0 0 :=
+  SizedCoverage.of_card thin6_17Chart0to0p0x0_four thin6_17Chart0to0p0x0_receipt
+private def thin6_17Chart1to1p0x0_roof_nodes : List Node := unpackNodes 19256 1579717 18 28 11 9628 135269102 0x9a9ea338d09562b20092ce02b3fcda1c355c43fa999db44af962e41d143baf9880000439f6e541d10a6b46dcbc0d119ffbe1c3500000000259c []
+private theorem thin6_17Chart1to1p0x0_roof : RegionCard 17 6 4 1659387 779872 11032828 29183 167711093742435102473559319 := by
+  have hp : pageMix 17 6 1659387 779872 11032828 29183 0 130447421 thin6_17Chart1to1p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin6_17Chart1to1p0x0_four : NarrowFour 17 6 1659387 779872 11032828 29183 167711093742435102473559319 := by
+  have hp : pageMix 17 6 1659387 779872 11032828 29183 0 130447421 thin6_17Chart1to1p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin6_17Chart1to1p0x0_s0 : Bevel.Coverage 17 6 1659387 779872 779872 779872 6 6 11032828 29183 167711093742435102473559319 2228207 2348000 1 1 :=
+  agree (xs:=[⟨1609730,29183,2336179,258003516987598480629247,285355⟩,⟨1611664,29183,2347999,258770463187699055202729,285355⟩]) (by decide +kernel)
+private theorem thin6_17Chart1to1p0x0_receipt : Bevel.Coverage 17 6 1659387 779872 779872 779872 6 6 11032828 29183 167711093742435102473559319 2228207 2348000 1 1 :=
+  thin6_17Chart1to1p0x0_s0
+private theorem thin6_17Chart1to1p0x0 : SizedCoverage (RegionCard 17 6 4) 17 6 2228207 2348000 1 1 :=
+  SizedCoverage.of_card thin6_17Chart1to1p0x0_roof thin6_17Chart1to1p0x0_receipt
+private theorem thin6_17Chart1to1p0x0_small : SizedCoverage (NarrowFour 17 6) 17 6 2228207 2348000 1 1 :=
+  SizedCoverage.of_card thin6_17Chart1to1p0x0_four thin6_17Chart1to1p0x0_receipt
+private def thin6_17Chart2to2p0x0_roof_nodes : List Node := unpackNodes 18667 1450365 18 28 11 9334 134039040 0x95e934888ba557c5f4123b029f10531b58db5cc0399112487dbf83fce839daa2400004126b773fcec9fc4164b64e10cdcfc1b58800000002477 []
+private theorem thin6_17Chart2to2p0x0_roof : RegionCard 17 6 4 1619554 756046 11177765 28349 149827309346193456547215061 := by
+  have hp : pageMix 17 6 1619554 756046 11177765 28349 0 129367029 thin6_17Chart2to2p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin6_17Chart2to2p0x0_four : NarrowFour 17 6 1619554 756046 11177765 28349 149827309346193456547215061 := by
+  have hp : pageMix 17 6 1619554 756046 11177765 28349 0 129367029 thin6_17Chart2to2p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin6_17Chart2to2p0x0_s0 : Bevel.Coverage 17 6 1619554 756046 756046 756046 6 6 11177765 28349 149827309346193456547215061 2228207 2348000 2 2 :=
+  agree (xs:=[⟨1569443,28349,2337047,230951923019778607897654,281138⟩,⟨1571184,28349,2347999,231585672489021507969929,281138⟩]) (by decide +kernel)
+private theorem thin6_17Chart2to2p0x0_receipt : Bevel.Coverage 17 6 1619554 756046 756046 756046 6 6 11177765 28349 149827309346193456547215061 2228207 2348000 2 2 :=
+  thin6_17Chart2to2p0x0_s0
+private theorem thin6_17Chart2to2p0x0 : SizedCoverage (RegionCard 17 6 4) 17 6 2228207 2348000 2 2 :=
+  SizedCoverage.of_card thin6_17Chart2to2p0x0_roof thin6_17Chart2to2p0x0_receipt
+private theorem thin6_17Chart2to2p0x0_small : SizedCoverage (NarrowFour 17 6) 17 6 2228207 2348000 2 2 :=
+  SizedCoverage.of_card thin6_17Chart2to2p0x0_four thin6_17Chart2to2p0x0_receipt
+private def thin6_17Chart3to3p0x0_roof_nodes : List Node := unpackNodes 15010 1117759 17 27 11 7505 109594381 0xf116351b7ba8a2b2faea8643741b657f1afcaa3342787451d7acd341740ac40000683f98ccd343fa75ee92931aacec857f200000001d50 []
+private theorem thin6_17Chart3to3p0x0_roof : RegionCard 17 6 4 1308859 607883 9295714 22819 63167538886248115149071686 := by
+  have hp : pageMix 17 6 1308859 607883 9295714 22819 0 105839329 thin6_17Chart3to3p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin6_17Chart3to3p0x0_four : NarrowFour 17 6 1308859 607883 9295714 22819 63167538886248115149071686 := by
+  have hp : pageMix 17 6 1308859 607883 9295714 22819 0 105839329 thin6_17Chart3to3p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin6_17Chart3to3p0x0_s0 : Bevel.Coverage 17 6 1308859 607883 607883 607883 6 6 9295714 22819 63167538886248115149071686 2228207 2348000 3 3 :=
+  agree (xs:=[⟨1267207,22819,2337463,97502493086629143819641,233403⟩,⟨1268555,22819,2347999,97759027672062277713372,233403⟩]) (by decide +kernel)
+private theorem thin6_17Chart3to3p0x0_receipt : Bevel.Coverage 17 6 1308859 607883 607883 607883 6 6 9295714 22819 63167538886248115149071686 2228207 2348000 3 3 :=
+  thin6_17Chart3to3p0x0_s0
+private theorem thin6_17Chart3to3p0x0 : SizedCoverage (RegionCard 17 6 4) 17 6 2228207 2348000 3 3 :=
+  SizedCoverage.of_card thin6_17Chart3to3p0x0_roof thin6_17Chart3to3p0x0_receipt
+private theorem thin6_17Chart3to3p0x0_small : SizedCoverage (NarrowFour 17 6) 17 6 2228207 2348000 3 3 :=
+  SizedCoverage.of_card thin6_17Chart3to3p0x0_four thin6_17Chart3to3p0x0_receipt
+private def thin6_17Chart4to4p0x0_roof_nodes : List Node := unpackNodes 19714 1450097 18 28 11 9857 144644275 0x9e54687906316ae94d134062c4c9f61ce09cd9a839a7884c56d97436143d122740000445c61b43614a6c45ecc08411739e61ce0800000002680 []
+private theorem thin6_17Chart4to4p0x0_roof : RegionCard 17 6 4 1726059 798401 12323569 29975 188867522568029174694494041 := by
+  have hp : pageMix 17 6 1726059 798401 12323569 29975 0 139712975 thin6_17Chart4to4p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin6_17Chart4to4p0x0_four : NarrowFour 17 6 1726059 798401 12323569 29975 188867522568029174694494041 := by
+  have hp : pageMix 17 6 1726059 798401 12323569 29975 0 139712975 thin6_17Chart4to4p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin6_17Chart4to4p0x0_s0 : Bevel.Coverage 17 6 1726059 798401 798401 798401 6 6 12323569 29975 188867522568029174694494041 2228207 2348000 4 4 :=
+  agree (xs:=[⟨1670014,29975,2336087,292629712054650320187551,331916⟩,⟨1672016,29975,2347999,293497173852257054998031,331916⟩]) (by decide +kernel)
+private theorem thin6_17Chart4to4p0x0_receipt : Bevel.Coverage 17 6 1726059 798401 798401 798401 6 6 12323569 29975 188867522568029174694494041 2228207 2348000 4 4 :=
+  thin6_17Chart4to4p0x0_s0
+private theorem thin6_17Chart4to4p0x0 : SizedCoverage (RegionCard 17 6 4) 17 6 2228207 2348000 4 4 :=
+  SizedCoverage.of_card thin6_17Chart4to4p0x0_roof thin6_17Chart4to4p0x0_receipt
+private theorem thin6_17Chart4to4p0x0_small : SizedCoverage (NarrowFour 17 6) 17 6 2228207 2348000 4 4 :=
+  SizedCoverage.of_card thin6_17Chart4to4p0x0_four thin6_17Chart4to4p0x0_receipt
+private def thin6_17Chart5to5p0x0_roof_nodes : List Node := unpackNodes 17897 1369840 18 28 11 8949 129271319 0x8fc74bd8316549902b917a72836a4b1a37da390135808645731ad3d2cc377699800003e5b0ec3d2cc98b1f50aec91009b5d1a37c000000022f5 []
+private theorem thin6_17Chart5to5p0x0_roof : RegionCard 17 6 4 1565813 724855 10832508 27079 127689978099314575356900720 := by
+  have hp : pageMix 17 6 1565813 724855 10832508 27079 0 124792617 thin6_17Chart5to5p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin6_17Chart5to5p0x0_four : NarrowFour 17 6 1565813 724855 10832508 27079 127689978099314575356900720 := by
+  have hp : pageMix 17 6 1565813 724855 10832508 27079 0 124792617 thin6_17Chart5to5p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin6_17Chart5to5p0x0_s0 : Bevel.Coverage 17 6 1565813 724855 724855 724855 6 6 10832508 27079 127689978099314575356900720 2228207 2348000 5 5 :=
+  agree (xs:=[⟨1512646,27079,2334967,198196905697891626884690,361806⟩,⟨1514625,27079,2347999,198859930171498632747945,352746⟩]) (by decide +kernel)
+private theorem thin6_17Chart5to5p0x0_receipt : Bevel.Coverage 17 6 1565813 724855 724855 724855 6 6 10832508 27079 127689978099314575356900720 2228207 2348000 5 5 :=
+  thin6_17Chart5to5p0x0_s0
+private theorem thin6_17Chart5to5p0x0 : SizedCoverage (RegionCard 17 6 4) 17 6 2228207 2348000 5 5 :=
+  SizedCoverage.of_card thin6_17Chart5to5p0x0_roof thin6_17Chart5to5p0x0_receipt
+private theorem thin6_17Chart5to5p0x0_small : SizedCoverage (NarrowFour 17 6) 17 6 2228207 2348000 5 5 :=
+  SizedCoverage.of_card thin6_17Chart5to5p0x0_four thin6_17Chart5to5p0x0_receipt
+private def thin6_17Chart6to6p0x0_roof_nodes : List Node := unpackNodes 18341 1509419 18 28 11 9171 128677860 0x93459ad8656951da4e51e9629319581ade5aecea658a0f476c7783eb1038d98080000406f4b73eb109ee4590b31e10ce06b1ade4000000023d3 []
+private theorem thin6_17Chart6to6p0x0_roof : RegionCard 17 6 4 1613637 742831 10443139 27801 140435424553716346526415336 := by
+  have hp : pageMix 17 6 1613637 742831 10443139 27801 0 124084833 thin6_17Chart6to6p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin6_17Chart6to6p0x0_four : NarrowFour 17 6 1613637 742831 10443139 27801 140435424553716346526415336 := by
+  have hp : pageMix 17 6 1613637 742831 10443139 27801 0 124084833 thin6_17Chart6to6p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin6_17Chart6to6p0x0_s0 : Bevel.Coverage 17 6 1613637 742831 742831 742831 6 6 10443139 27801 140435424553716346526415336 2228207 2348000 6 6 :=
+  agree (xs:=[⟨1566651,27801,2337935,224335071820434206256000,371100⟩,⟨1559474,27801,2347999,221805154664405808789007,371100⟩]) (by decide +kernel)
+private theorem thin6_17Chart6to6p0x0_receipt : Bevel.Coverage 17 6 1613637 742831 742831 742831 6 6 10443139 27801 140435424553716346526415336 2228207 2348000 6 6 :=
+  thin6_17Chart6to6p0x0_s0
+private theorem thin6_17Chart6to6p0x0 : SizedCoverage (RegionCard 17 6 4) 17 6 2228207 2348000 6 6 :=
+  SizedCoverage.of_card thin6_17Chart6to6p0x0_roof thin6_17Chart6to6p0x0_receipt
+private theorem thin6_17Chart6to6p0x0_small : SizedCoverage (NarrowFour 17 6) 17 6 2228207 2348000 6 6 :=
+  SizedCoverage.of_card thin6_17Chart6to6p0x0_four thin6_17Chart6to6p0x0_receipt
+theorem thin_6_17 : RegionPlan 17 6 4 2228207 2348000 :=
+  ((((((thin6_17Chart0to0p0x0.stack thin6_17Chart1to1p0x0).stack thin6_17Chart2to2p0x0).stack thin6_17Chart3to3p0x0).stack thin6_17Chart4to4p0x0).stack thin6_17Chart5to5p0x0).stack thin6_17Chart6to6p0x0)
+theorem linear_band_6_17 : LinearBand 17 6 2348000 :=
+  ((((((thin6_17Chart0to0p0x0_small.stack thin6_17Chart1to1p0x0_small).stack thin6_17Chart2to2p0x0_small).stack thin6_17Chart3to3p0x0_small).stack thin6_17Chart4to4p0x0_small).stack thin6_17Chart5to5p0x0_small).stack thin6_17Chart6to6p0x0_small)
+end Aster71.Bevel
+end
+section
+set_option autoImplicit false
+set_option maxRecDepth 36000
+set_option maxHeartbeats 48000000
+set_option linter.all false
+namespace Aster71.Bevel
+open Swell
+private def thin7_9Chart0to0p1x0_roof_nodes : List Node := unpackNodes 14210 1037702 17 27 11 7105 104562330 0xe502b0ba04f82ca774de083fdd6c45343a6550f9314b6e03260c2471602110000062774f2c2473c023988ac51919f50534300000001bc1 []
+private theorem thin7_9Chart0to0p1x0_roof : RegionCard 9 7 6 1343052 493290 8355287 20781 41286546292829320648913182 := by
+  have hp : pageMix 9 7 1343052 493290 8355287 20781 0 101008342 thin7_9Chart0to0p1x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart0to0p1x0_block0 : CashPlan (RegionCard 9 7 6) 1 9 7 0 1179639 1345054 :=
+  cashProof thin7_9Chart0to0p1x0_roof (zs:=[⟨1179639,1231803,127903,1138078,21040,55794375973019035558267,7,47713137297215851272,2996813986200939144,0⟩,⟨1231804,1261145,127903,1139640,20781,56206208450072807012102,8,2891379557908978425,1824837012166468633,0⟩,⟨1261146,1294153,121737,1143487,20781,56677808890023300597371,8,4055934871615553380,2049117883536881538,0⟩,⟨1294154,1318909,121737,1146372,20781,57030395307734253719697,8,5400637409259298458,2218463280263019698,0⟩,⟨1318910,1335155,121737,1148265,20781,57262495828574589165035,8,6286373971528188535,2192715365732662105,0⟩,⟨1335156,1345053,121737,1149419,20781,57404279020471138393003,8,6827691454334476201,2123730215053477687,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart0to0p1x0_block6 : CashPlan (RegionCard 9 7 6) 1 9 7 0 1345054 1356113 :=
+  cashProof thin7_9Chart0to0p1x0_roof (zs:=[⟨1345054,1350156,121737,1150013,20781,57477345556891286337979,8,7106717047222411833,2072177979360550960,0⟩,⟨1350157,1353026,121737,1150348,20781,57518578721213575000849,8,7264234797017646791,2038576877889252486,0⟩,⟨1353027,1354639,121737,1150536,20781,57541726724753474383406,8,7352648697865254694,2018147017507548030,0⟩,⟨1354640,1355470,121737,1150633,20781,57553672338170523383378,8,7398239306941185663,2007208160355648066,0⟩,⟨1355471,1355937,123792,1150687,20781,57559077630457791499968,8,7626054450030624542,2055430897395758731,0⟩,⟨1355938,1356112,123792,1150707,20781,57561540990021892193686,8,7635464014556689202,2052869811042615718,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart0to0p1x0_block12 : CashPlan (RegionCard 9 7 6) 1 9 7 0 1356113 1356464 :=
+  cashProof thin7_9Chart0to0p1x0_roof (zs:=[⟨1356113,1356243,123792,1150723,20781,57563511463180170302106,8,7642991882325338948,2051074355810948446,0⟩,⟨1356244,1356341,123792,1150734,20781,57564866390530587649333,8,7648127880120230411,2049593474221520639,0⟩,⟨1356342,1356402,123792,1150741,20781,57565728635078565994814,8,7651460966074113895,2048706227145164696,0⟩,⟨1356403,1356438,123792,1150745,20781,57566221366740743685424,8,7653343017063845960,2048159126354587743,0⟩,⟨1356439,1356455,123792,1150747,20781,57566467704376335434467,8,7654284044187685397,2047914581326262247,0⟩,⟨1356456,1356463,123792,1150748,20781,57566590829895631079804,8,7654715038531214980,2047796291111585904,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart0to0p1x0_block18 : CashPlan (RegionCard 9 7 6) 1 9 7 0 1356464 1356473 :=
+  cashProof thin7_9Chart0to0p1x0_roof (zs:=[⟨1356464,1356465,123792,1150749,20781,57566713838257540968156,8,7655225080059365528,2047874333150188928,0⟩,⟨1356466,1356472,123792,1150749,20781,57566714042674104232681,8,7655225080059365528,2047669916586924403,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart0to0p1x0 : CashPlan (RegionCard 9 7 6) 1 9 7 0 1179639 1356473 :=
+  (((thin7_9Chart0to0p1x0_block0.join thin7_9Chart0to0p1x0_block6).join thin7_9Chart0to0p1x0_block12).join thin7_9Chart0to0p1x0_block18)
+private def thin7_9Chart0to0p1x1_roof_nodes : List Node := unpackNodes 13829 1052462 17 27 11 6914 100118863 0xdf6540b95247f50decd8133e24d925107a20fd93291a6b4a0fcbd11156d4120000604a2b0bd103ae9e34870c18bc77a510700000001b03 []
+private theorem thin7_9Chart0to0p1x1_roof : RegionCard 9 7 6 1277852 480058 7946850 19598 36026825768308740656128709 := by
+  have hp : pageMix 9 7 1277852 480058 7946850 19598 0 96659240 thin7_9Chart0to0p1x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart0to0p1x1_block0 : CashPlan (RegionCard 9 7 6) 1 9 7 0 1356473 1421895 :=
+  cashProof thin7_9Chart0to0p1x1_roof (zs:=[⟨1356473,1372341,126086,1096548,19760,49405961399523802607395,8,52320109950138628167,10827706470126994005,0⟩,⟨1372342,1385730,126086,1098032,19760,49572887249150167684365,8,53061063744832628908,8270954844441798715,0⟩,⟨1385731,1395772,126086,1099144,19760,49698203668604574331661,8,53617167929947985603,6303715193180072465,0⟩,⟨1395773,1407068,126086,1099727,19678,49837413456262873607716,8,63310733048928921689,4715266235531952923,0⟩,⟨1407069,1415540,126086,1100662,19678,49943422658028285659402,8,63789216515275124205,2689355548579485598,0⟩,⟨1415541,1421894,126086,1101364,19678,50023105972302031451078,8,64148832223491078744,1149639945167393066,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart0to0p1x1_block6 : CashPlan (RegionCard 9 7 6) 1 9 7 0 1421895 1482589 :=
+  cashProof thin7_9Chart0to0p1x1_roof (zs:=[⟨1421895,1429041,126086,1101490,19598,50110948017288183449611,9,4112929355672064549,2759404947009370241,0⟩,⟨1429042,1437750,126086,1102447,19598,50217992005959568157636,9,4624242081395862312,2948822219004137875,0⟩,⟨1437751,1447547,126086,1103524,19598,50338637633480390007148,9,5200854486473575628,3122151449897232524,0⟩,⟨1447548,1458568,126086,1104735,19598,50474520910250423808422,9,5850504875376356010,3266180753713908955,0⟩,⟨1458569,1470966,120086,1106098,19598,50631640591365219883576,9,6037207810389171119,3084884590918081174,0⟩,⟨1470967,1482588,120086,1107375,19598,50775501111734644729210,9,6725590012853451090,3138458156937930927,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart0to0p1x1_block12 : CashPlan (RegionCard 9 7 6) 1 9 7 0 1482589 1534592 :=
+  cashProof thin7_9Chart0to0p1x1_roof (zs:=[⟨1482589,1494571,120086,1108692,19598,50924147308660444299081,9,7437304160587371352,3130605039978078811,0⟩,⟨1494572,1504681,120086,1109803,19598,51049763649801258818567,9,8038964185002482644,3073828029951949492,0⟩,⟨1504682,1514158,120086,1110845,19598,51167761817656377263532,9,8604399444460997708,2978966082688870353,0⟩,⟨1514159,1522154,120086,1111724,19598,51267439711373774318992,9,9082251925383042853,2867375693697171755,0⟩,⟨1522155,1528900,120086,1112465,19598,51351566925941948163491,9,9485607010890984473,2750617609176212599,0⟩,⟨1528901,1534591,120086,1113091,19598,51422707656498898332704,9,9826813594751558933,2636225380138028648,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart0to0p1x1_block18 : CashPlan (RegionCard 9 7 6) 1 9 7 0 1534592 1552586 :=
+  cashProof thin7_9Chart0to0p1x1_roof (zs:=[⟨1534592,1539392,120086,1113618,19598,51482647763984068175441,9,10114393185177762299,2528135296118117129,0⟩,⟨1539393,1543443,120086,1114063,19598,51533296613004352406651,9,10357371132794408414,2428812697014887498,0⟩,⟨1543444,1546481,120086,1114397,19598,51571332877296244434586,9,10539895313611072440,2349467402080013343,0⟩,⟨1546482,1549043,120086,1114679,19598,51603461409970078826055,9,10694087352623858259,2279322596180545167,0⟩,⟨1549044,1550964,120086,1114890,19598,51627509507003396927884,9,10809544803844257524,2224718327549001243,0⟩,⟨1550965,1552585,120086,1115068,19598,51647802215126037291708,9,10906948249633301631,2177320514112702589,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart0to0p1x1_block24 : CashPlan (RegionCard 9 7 6) 1 9 7 0 1552586 1556733 :=
+  cashProof thin7_9Chart0to0p1x1_roof (zs:=[⟨1552586,1553801,120086,1115202,19598,51663081987416892235640,9,10980294805936270985,2141028476735811200,0⟩,⟨1553802,1554713,120086,1115302,19598,51674486905833754446647,9,11035042438165981510,2113312666028010443,0⟩,⟨1554714,1555397,120086,1115377,19598,51683041675282821141739,9,11076073480019700925,2092270212772733955,0⟩,⟨1555398,1555974,120086,1115441,19598,51690342183996385851057,9,11111121747069733461,2074434358768794613,0⟩,⟨1555975,1556407,120086,1115488,19598,51695704307725419726804,9,11136898929870177761,2060851403003969013,0⟩,⟨1556408,1556732,120086,1115524,19598,51699811433097387071065,9,11156616978476292878,2050668458903891357,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart0to0p1x1_block30 : CashPlan (RegionCard 9 7 6) 1 9 7 0 1556733 1557652 :=
+  cashProof thin7_9Chart0to0p1x1_roof (zs:=[⟨1556733,1556976,120086,1115551,19598,51702891933215505018952,9,11171370268618007988,2042982065878094875,0⟩,⟨1556977,1557159,120086,1115571,19598,51705173953354950142378,9,11182325810328702123,2037179312606307324,0⟩,⟨1557160,1557296,120086,1115586,19598,51706885494215504633963,9,11190578794935974969,2032834481105236541,0⟩,⟨1557297,1557450,120086,1115603,19598,51708825244913854672966,9,11199855486469385119,2027940141757033668,0⟩,⟨1557451,1557565,120086,1115616,19598,51710308485812644374105,9,11207013275789130001,2024319784629406336,0⟩,⟨1557566,1557651,120086,1115625,19598,51711335645084237468774,9,11211907717541133068,2021525643423391931,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart0to0p1x1_block36 : CashPlan (RegionCard 9 7 6) 1 9 7 0 1557652 1557956 :=
+  cashProof thin7_9Chart0to0p1x1_roof (zs:=[⟨1557652,1557717,120086,1115632,19598,51712134506405494940986,9,11215778689728999887,2019399789339138281,0⟩,⟨1557718,1557782,118086,1115639,19598,51714227208296349442096,9,11046754771564711969,1986227948772167716,0⟩,⟨1557783,1557843,118086,1115646,19598,51715025918676615104895,9,11050624066495869019,1984352213600769204,0⟩,⟨1557844,1557891,118086,1115651,19598,51715596628244067241717,9,11053329077130995163,1982814025314655485,0⟩,⟨1557892,1557928,118086,1115655,19598,51716053134906613974376,9,11055520543443668775,1981646725827526506,0⟩,⟨1557929,1557955,118086,1115658,19598,51716395478844770815447,9,11057198453762380834,1980808626507321038,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart0to0p1x1_block42 : CashPlan (RegionCard 9 7 6) 1 9 7 0 1557956 1558029 :=
+  cashProof thin7_9Chart0to0p1x1_roof (zs:=[⟨1557956,1557973,118086,1115660,19598,51716623713053133716053,9,11058294199461550211,1980245607777876096,0⟩,⟨1557974,1557992,118086,1115662,19598,51716851990102513598830,9,11059389947307795225,1979640250730403835,0⟩,⟨1557993,1558001,118086,1115663,19598,51716966113921451897360,9,11059903522753738364,1979352469520536939,0⟩,⟨1558002,1558010,118086,1115664,19598,51717080225620017249090,9,11060485700787640173,1979076928257541847,0⟩,⟨1558011,1558019,118086,1115665,19598,51717194349762840334301,9,11060999278178530623,1978789074511484339,0⟩,⟨1558020,1558028,118086,1115666,19598,51717308461790312689357,9,11061581456414512969,1978513455689863907,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart0to0p1x1 : CashPlan (RegionCard 9 7 6) 1 9 7 0 1356473 1558029 :=
+  (((((((thin7_9Chart0to0p1x1_block0.join thin7_9Chart0to0p1x1_block6).join thin7_9Chart0to0p1x1_block12).join thin7_9Chart0to0p1x1_block18).join thin7_9Chart0to0p1x1_block24).join thin7_9Chart0to0p1x1_block30).join thin7_9Chart0to0p1x1_block36).join thin7_9Chart0to0p1x1_block42)
+private def thin7_9Chart0to0p1x2_roof_nodes : List Node := unpackNodes 13482 1070441 17 27 11 6741 95958514 0xda01b6f8afa7c7854cd2a73c92e5e4eff9e2eeab21a668d1c7cb85214e4fae00005e56f40b85239f4fd683a9186e7224efe00000001a55 []
+private theorem thin7_9Chart0to0p1x2_roof : RegionCard 9 7 6 1199739 468013 7610664 18468 31163882407392190548062447 := by
+  have hp : pageMix 9 7 1199739 468013 7610664 18468 0 92584314 thin7_9Chart0to0p1x2_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart0to0p1x2_block0 : CashPlan (RegionCard 9 7 6) 1 9 7 0 1558029 1633000 :=
+  cashProof thin7_9Chart0to0p1x2_roof (zs:=[⟨1558029,1570977,122872,1051508,18698,43321752543377267984735,9,39973218025285979898,5175213037720416533,0⟩,⟨1570978,1585544,122872,1051626,18544,43475037536948696862046,9,56344284437124447716,4163747703994654850,0⟩,⟨1585545,1597834,122872,1052904,18544,43607259777484548235465,9,57094866004122109110,1542456974186678988,0⟩,⟨1597835,1611659,122872,1053634,18468,43753567695488854010257,10,3327384713194305493,2177871690653198741,0⟩,⟨1611660,1628508,122872,1055379,18468,43931774266560800285206,10,4389364111704234446,2590847350052717606,0⟩,⟨1628509,1632999,122872,1055845,18468,43979447569199700129329,10,4673566249499019446,2678532664836815569,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart0to0p1x2 : CashPlan (RegionCard 9 7 6) 1 9 7 0 1558029 1633000 :=
+  thin7_9Chart0to0p1x2_block0
+private def thin7_9Chart0to0p2x0_roof_nodes : List Node := unpackNodes 22990 2125495 18 28 11 11495 153729976 0xb886f56a8609a79457967353391c7021ace1d7b14dede859fc1b54e934472d4e8000051cb0a04e934cbfe888e08015d3d4621ad000000002ce5 []
+private theorem thin7_9Chart0to0p2x0_roof : FullCard 9 7 6 2179309 798055 16757204 34675 277487644800257030383235100 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 2179309 798055 16757204 34675 0 147966643 thin7_9Chart0to0p2x0_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart0to0p2x0_block0 : CashPlan (FullCard 9 7 6) 0 9 7 0 1179639 1225365 :=
+  cashProof thin7_9Chart0to0p2x0_roof (zs:=[⟨1179639,1222792,206423,1848787,34675,383856874913034284175496,0,0,0,0⟩,⟨1222793,1225320,206423,1849279,34675,384108752307765526887870,0,0,0,0⟩,⟨1225321,1225327,209748,1849280,34675,384100690516900770386133,0,0,0,0⟩,⟨1225328,1225361,209748,1849287,34675,384104274321129018123931,0,0,0,0⟩,⟨1225362,1225363,208751,1849287,34675,384106864643772261705300,0,0,0,0⟩,⟨1225364,1225364,209083,1849287,34675,384106003904209253896126,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart0to0p2x0 : CashPlan (FullCard 9 7 6) 0 9 7 0 1179639 1225365 :=
+  thin7_9Chart0to0p2x0_block0
+private def thin7_9Chart0to0p2x1_roof_nodes : List Node := unpackNodes 21252 2031402 18 28 11 10626 140154674 0xaae5b789ba858792e354c122fa68951f21df4ec659c898534c58848a4041bfacc00004bdff0c48a40bdd80accf8b1461fc51f21c00000002983 []
+private theorem thin7_9Chart0to0p2x1_roof : FullCard 9 7 6 2006562 737761 15080165 31090 201211601774742012248097820 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 2006562 737761 15080165 31090 0 134825210 thin7_9Chart0to0p2x1_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart0to0p2x1_block0 : CashPlan (FullCard 9 7 6) 0 9 7 0 1225365 1386548 :=
+  cashProof thin7_9Chart0to0p2x1_roof (zs:=[⟨1225365,1309989,175751,1711897,31144,284084999476571861578755,0,0,0,0⟩,⟨1309990,1357591,166529,1720305,31156,287504446640259729429130,0,0,0,0⟩,⟨1357592,1375442,166529,1723424,31156,288789180562999767271671,0,0,0,0⟩,⟨1375443,1382136,175751,1724594,31156,289255175426753999287873,0,0,0,0⟩,⟨1382137,1384959,175751,1725087,31156,289458634185737882511492,0,0,0,0⟩,⟨1384960,1386547,181899,1724834,31090,289560184958369862607204,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart0to0p2x1_block6 : CashPlan (FullCard 9 7 6) 0 9 7 0 1386548 1387872 :=
+  cashProof thin7_9Chart0to0p2x1_roof (zs:=[⟨1386548,1387291,181899,1724963,31090,289613434430773260110398,0,0,0,0⟩,⟨1387292,1387570,181899,1725012,31090,289633662115819133574119,0,0,0,0⟩,⟨1387571,1387727,181899,1725039,31090,289644808486759295355731,0,0,0,0⟩,⟨1387728,1387815,181899,1725055,31090,289651413772976507187435,0,0,0,0⟩,⟨1387816,1387854,181899,1725061,31090,289653890775195151351302,0,0,0,0⟩,⟨1387855,1387871,181899,1725064,31090,289655129154990661361814,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart0to0p2x1_block12 : CashPlan (FullCard 9 7 6) 0 9 7 0 1387872 1387889 :=
+  cashProof thin7_9Chart0to0p2x1_roof (zs:=[⟨1387872,1387882,181899,1725066,31090,289655954826618545783846,0,0,0,0⟩,⟨1387883,1387888,181592,1725067,31090,289656981270866201730811,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart0to0p2x1 : CashPlan (FullCard 9 7 6) 0 9 7 0 1225365 1387889 :=
+  ((thin7_9Chart0to0p2x1_block0.join thin7_9Chart0to0p2x1_block6).join thin7_9Chart0to0p2x1_block12)
+private def thin7_9Chart0to0p2x2_roof_nodes : List Node := unpackNodes 24585 2348329 18 28 11 12292 162170567 0xc620227b4101c4f97298023371f3cc2403243761fa102f605b58f540784c0ffb0000057c41d154078db953f8f0151792ec62403400000003004 []
+private theorem thin7_9Chart0to0p2x2_roof : FullCard 9 7 6 2265130 853439 17654626 34850 351269388206587491531877207 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 2265130 853439 17654626 34850 0 156005823 thin7_9Chart0to0p2x2_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart0to0p2x2_block0 : CashPlan (FullCard 9 7 6) 0 9 7 0 1387889 1513228 :=
+  cashProof thin7_9Chart0to0p2x2_roof (zs:=[⟨1387889,1400499,222132,1947844,34850,494012634349567122208860,0,0,0,0⟩,⟨1400500,1419415,199375,1951894,34893,496393379954882716170869,0,0,0,0⟩,⟨1419416,1442468,199375,1956405,34893,499211732365862605802706,0,0,0,0⟩,⟨1442469,1468402,199375,1961480,34893,502400887596302093022626,0,0,0,0⟩,⟨1468403,1492714,199375,1966237,34893,505405659712518498555220,0,0,0,0⟩,⟨1492715,1513227,199375,1970251,34893,507948148496221685011672,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart0to0p2x2_block6 : CashPlan (FullCard 9 7 6) 0 9 7 0 1513228 1575085 :=
+  cashProof thin7_9Chart0to0p2x2_roof (zs:=[⟨1513228,1530535,199375,1973638,34893,510098490074205918824908,0,0,0,0⟩,⟨1530536,1545138,199375,1976496,34893,511916531675327281678901,0,0,0,0⟩,⟨1545139,1556090,199375,1978639,34893,513281874393601271131174,0,0,0,0⟩,⟨1556091,1564304,199375,1980246,34893,514306918154809187564370,0,0,0,0⟩,⟨1564305,1570464,199375,1981451,34893,515076213381545658356272,0,0,0,0⟩,⟨1570465,1575084,199375,1982355,34893,515653722175154029011819,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart0to0p2x2_block12 : CashPlan (FullCard 9 7 6) 0 9 7 0 1575085 1587900 :=
+  cashProof thin7_9Chart0to0p2x2_roof (zs:=[⟨1575085,1578982,199375,1982726,34850,516138210229430358774456,0,0,0,0⟩,⟨1578983,1581905,199375,1983297,34850,516503324404540195279104,0,0,0,0⟩,⟨1581906,1584097,199375,1983726,34850,516777724501528584905081,0,0,0,0⟩,⟨1584098,1585741,199375,1984047,34850,516983092483224345869948,0,0,0,0⟩,⟨1585742,1586974,210042,1984288,34850,517100006902659706620539,0,0,0,0⟩,⟨1586975,1587899,210042,1984469,34850,517215806116220600875643,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart0to0p2x2_block18 : CashPlan (FullCard 9 7 6) 0 9 7 0 1587900 1590220 :=
+  cashProof thin7_9Chart0to0p2x2_roof (zs:=[⟨1587900,1588593,210042,1984604,34850,517302184131474826558059,0,0,0,0⟩,⟨1588594,1589177,210042,1984718,34850,517375131179471755006485,0,0,0,0⟩,⟨1589178,1589559,210042,1984793,34850,517423125461125305531101,0,0,0,0⟩,⟨1589560,1589845,210042,1984849,34850,517458962641858830709878,0,0,0,0⟩,⟨1589846,1590059,210042,1984891,34850,517485841341170103574609,0,0,0,0⟩,⟨1590060,1590219,210042,1984922,34850,517505680828547005696553,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart0to0p2x2_block24 : CashPlan (FullCard 9 7 6) 0 9 7 0 1590220 1590656 :=
+  cashProof thin7_9Chart0to0p2x2_roof (zs:=[⟨1590220,1590339,210042,1984946,34850,517521040692631704718768,0,0,0,0⟩,⟨1590340,1590429,210042,1984963,34850,517531920734142483437380,0,0,0,0⟩,⟨1590430,1590496,210042,1984976,34850,517540240843003500695917,0,0,0,0⟩,⟨1590497,1590562,210042,1984989,34850,517548561018665056407008,0,0,0,0⟩,⟨1590563,1590614,210042,1984999,34850,517554961199265561479752,0,0,0,0⟩,⟨1590615,1590655,210042,1985007,34850,517560081372213224367321,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart0to0p2x2_block30 : CashPlan (FullCard 9 7 6) 0 9 7 0 1590656 1590748 :=
+  cashProof thin7_9Chart0to0p2x2_roof (zs:=[⟨1590656,1590686,210042,1985013,34850,517563921518529796274631,0,0,0,0⟩,⟨1590687,1590707,210042,1985017,34850,517566481623981685662297,0,0,0,0⟩,⟨1590708,1590722,210042,1985020,34850,517568401707231684709199,0,0,0,0⟩,⟨1590723,1590732,210042,1985022,34850,517569681764702119096603,0,0,0,0⟩,⟨1590733,1590738,208976,1985024,34850,517574848135498793308824,0,0,0,0⟩,⟨1590739,1590747,208976,1985025,34850,517575488186079088353718,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart0to0p2x2_block36 : CashPlan (FullCard 9 7 6) 0 9 7 0 1590748 1590764 :=
+  cashProof thin7_9Chart0to0p2x2_roof (zs:=[⟨1590748,1590753,208976,1985026,34850,517576128237073861892953,0,0,0,0⟩,⟨1590754,1590758,208976,1985027,34850,517576768288444901935046,0,0,0,0⟩,⟨1590759,1590763,208976,1985028,34850,517577408340230419651327,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart0to0p2x2 : CashPlan (FullCard 9 7 6) 0 9 7 0 1387889 1590764 :=
+  ((((((thin7_9Chart0to0p2x2_block0.join thin7_9Chart0to0p2x2_block6).join thin7_9Chart0to0p2x2_block12).join thin7_9Chart0to0p2x2_block18).join thin7_9Chart0to0p2x2_block24).join thin7_9Chart0to0p2x2_block30).join thin7_9Chart0to0p2x2_block36)
+private def thin7_9Chart0to0p2x3_roof_nodes : List Node := unpackNodes 22590 2456254 18 28 11 11295 140914669 0xb606b30a572da09f62960f53286a642116e15bac35e55058f4dc74d3584597000000051af9184d358cefdf20dc9816896fc2116c00000002c1e []
+private theorem thin7_9Chart0to0p2x3_roof : FullCard 9 7 6 2005999 784172 14693409 30963 238193984936616519494541745 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 2005999 784172 14693409 30963 0 135242049 thin7_9Chart0to0p2x3_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart0to0p2x3_block0 : CashPlan (FullCard 9 7 6) 0 9 7 0 1590764 1633000 :=
+  cashProof thin7_9Chart0to0p2x3_roof (zs:=[⟨1590764,1610663,204978,1762314,30963,343279561557489932268919,0,0,0,0⟩,⟨1610664,1632999,204978,1766192,30963,345142830548951616458414,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart0to0p2x3 : CashPlan (FullCard 9 7 6) 0 9 7 0 1590764 1633000 :=
+  thin7_9Chart0to0p2x3_block0
+private def thin7_9Chart1to1p1x0_roof_nodes : List Node := unpackNodes 10398 739299 17 27 11 5199 77318600 0xa79c0d130a35fb00e4a2792ebc69a3cee799dbf2df6650632ec8e2a101910e000047d27568e2a2ba8f86658c12380143cee0000000144f []
+private theorem thin7_9Chart1to1p1x0_roof : RegionCard 9 7 6 984120 360967 6243406 15205 11885357396832404386809863 := by
+  have hp : pageMix 9 7 984120 360967 6243406 15205 0 74718642 thin7_9Chart1to1p1x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart1to1p1x0_block0 : CashPlan (RegionCard 9 7 6) 1 9 7 1 1179639 1338019 :=
+  cashProof thin7_9Chart1to1p1x0_roof (zs:=[⟨1179639,1230156,97107,833626,15395,16037580619643429260951,7,13686630661327048460,945633905555555350,0⟩,⟨1230157,1258571,91091,834827,15224,16153581315919002421513,0,0,0,0⟩,⟨1258572,1290537,91091,837556,15224,16283639101360274697275,8,243028732636841236,126134011149999368,0⟩,⟨1290538,1314511,91091,839603,15224,16381694939345959436771,8,613656970377668447,262372157657239750,0⟩,⟨1314512,1329118,91091,840850,15224,16441611154157111002643,8,840312842685914706,312456718551509285,0⟩,⟨1329119,1338018,91091,841610,15224,16478195475248855588468,8,978754642209319001,330704550472443470,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart1to1p1x0_block6 : CashPlan (RegionCard 9 7 6) 1 9 7 1 1338019 1349632 :=
+  cashProof thin7_9Chart1to1p1x0_roof (zs:=[⟨1338019,1343441,91091,841925,15205,16500411271303578157918,8,1976690883563703424,626998228680440915,0⟩,⟨1343442,1346491,91091,842185,15205,16512960004433382809810,8,2024512133156581939,618612084876920203,0⟩,⟨1346492,1348063,91091,842319,15205,16519429772983133153815,8,2049169163769625257,613858052298221213,0⟩,⟨1348064,1348947,91091,842394,15205,16523051645310392147804,8,2062957163895045730,611031757318995764,0⟩,⟨1348948,1349444,91091,842436,15205,16525080125000751412140,8,2070688257163194790,609395819334511381,0⟩,⟨1349445,1349631,91091,842452,15205,16525852901975540667345,8,2073633622965022604,608783406284374636,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart1to1p1x0_block12 : CashPlan (RegionCard 9 7 6) 1 9 7 1 1349632 1349986 :=
+  cashProof thin7_9Chart1to1p1x0_roof (zs:=[⟨1349632,1349771,91091,842464,15205,16526432497632999423973,8,2075842715234097434,608323338420862575,0⟩,⟨1349772,1349876,91091,842473,15205,16526867198151162301065,8,2077515319696255735,607981358588477916,0⟩,⟨1349877,1349937,91091,842478,15205,16527108729852477893730,8,2078420062600143651,607762488932090803,0⟩,⟨1349938,1349961,91091,842480,15205,16527205338144215409340,8,2078788262140916700,607679837479097700,0⟩,⟨1349962,1349979,91091,842482,15205,16527301899204800769250,8,2079156462261469155,607644706891013856,0⟩,⟨1349980,1349985,92595,842483,15205,16527017003329297440099,8,2127420627817601998,621701477185146470,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart1to1p1x0_block18 : CashPlan (RegionCard 9 7 6) 1 9 7 1 1349986 1350055 :=
+  cashProof thin7_9Chart1to1p1x0_roof (zs:=[⟨1349986,1350019,92595,842485,15205,16527113688551860527061,8,2127788830345889414,621533104347518120,0⟩,⟨1350020,1350043,92595,842487,15205,16527210292976113081223,8,2128157035562645820,621445819531574153,0⟩,⟨1350044,1350054,92595,842488,15205,16527258592030807986007,8,2128324597975844203,621405441588879255,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart1to1p1x0 : CashPlan (RegionCard 9 7 6) 1 9 7 1 1179639 1350055 :=
+  (((thin7_9Chart1to1p1x0_block0.join thin7_9Chart1to1p1x0_block6).join thin7_9Chart1to1p1x0_block12).join thin7_9Chart1to1p1x0_block18)
+private def thin7_9Chart1to1p1x1_roof_nodes : List Node := unpackNodes 23417 1762890 18 28 11 11709 170251066 0xbd2bb67ab841af2aaa56de7349ea36224de24b5e9df71e5acadf8500a8488f88c0000516dbb3500a8c715070e4b114e0844224dc00000002dbd []
+private theorem thin7_9Chart1to1p1x1_roof : RegionCard 9 7 6 2166178 812925 13567128 33177 296871840498920486736605500 := by
+  have hp : pageMix 9 7 2166178 812925 13567128 33177 0 164392686 thin7_9Chart1to1p1x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart1to1p1x1_block0 : CashPlan (RegionCard 9 7 6) 1 9 7 1 1350055 1419704 :=
+  cashProof thin7_9Chart1to1p1x1_roof (zs:=[⟨1350055,1364655,217658,1858139,33591,406407380360503562246221,8,355422831909788409280,83976073989855059454,0⟩,⟨1364656,1381081,212916,1858246,33218,408071358761369145040356,8,561060412326438741179,97406083776048864554,0⟩,⟨1381082,1394939,212916,1860827,33218,409492230206097343850965,8,567550940152479384144,68529853472314567361,0⟩,⟨1394940,1405332,212916,1863228,33275,410567406685587954298476,8,541784037457649086371,43938936753653028779,0⟩,⟨1405333,1413127,212916,1864682,33275,411369601233024031906137,8,545420215228489683122,28015454094129995663,0⟩,⟨1413128,1419703,212916,1865909,33275,412047317230691726526609,8,548491284832432122909,14414049000589847163,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart1to1p1x1_block6 : CashPlan (RegionCard 9 7 6) 1 9 7 1 1419704 1462729 :=
+  cashProof thin7_9Chart1to1p1x1_roof (zs:=[⟨1419704,1424635,212916,1866830,33275,412556470052807441755882,8,550798474408865206783,4111910302803608740,0⟩,⟨1424636,1430183,212916,1867053,33177,413118489654723545801821,9,36359685732503934842,24235675686254921137,0⟩,⟨1430184,1436944,212916,1868311,33177,413802940294370209225865,9,39626455133482924585,25391139685369086488,0⟩,⟨1436945,1444550,212916,1869726,33177,414573699650561034133568,9,43306148772317372343,26492438713155547077,0⟩,⟨1444551,1453105,212916,1871318,33177,415441995931385943331056,9,47453218212180351176,27480775871312375230,0⟩,⟨1453106,1462728,212916,1873108,33177,416419706219063209211158,9,52124733087784949898,28272672837394586395,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart1to1p1x1_block12 : CashPlan (RegionCard 9 7 6) 1 9 7 1 1462729 1516708 :=
+  cashProof thin7_9Chart1to1p1x1_roof (zs:=[⟨1462729,1473553,202755,1875821,33259,417551687515395906054586,9,9018545759598899268,4519284159157524889,0⟩,⟨1473554,1483701,202755,1877714,33259,418587516250281168510683,9,13923691434970051331,6438294438514308060,0⟩,⟨1483702,1493214,202755,1879489,33259,419560300108601567011165,9,18532058774444657662,7896682850734776116,0⟩,⟨1493215,1502132,202755,1881152,33259,420473041252382005194278,9,22858148598214200355,8962447912288087346,0⟩,⟨1502133,1509655,202755,1882555,33259,421244087238327541018243,9,26513693153248487777,9634860700498978401,0⟩,⟨1509656,1516707,202755,1883151,33177,421962930879589738193772,9,74943951884633825185,25217937667051945059,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart1to1p1x1_block18 : CashPlan (RegionCard 9 7 6) 1 9 7 1 1516708 1540753 :=
+  cashProof thin7_9Chart1to1p1x1_roof (zs:=[⟨1516708,1522657,202755,1884258,33177,422573656418182652005488,9,77869324216969514770,24434863055281430494,0⟩,⟨1522658,1527676,202755,1885192,33177,423089385812770056985500,9,80340066077191115435,23671976866921393418,0⟩,⟨1527677,1531910,202755,1885980,33177,423524816277970937113533,9,82426499901080496659,22955433089364176708,0⟩,⟨1531911,1535481,202755,1886644,33177,423891954516511859816112,9,84185967587606363598,22298632276326934266,0⟩,⟨1535482,1538493,202755,1887205,33177,424202301599241581125930,9,85673297629271648209,21708211702076380496,0⟩,⟨1538494,1540752,202755,1887625,33177,424434745096072058964700,9,86787515101116768369,21242653346817231466,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart1to1p1x1_block24 : CashPlan (RegionCard 9 7 6) 1 9 7 1 1540753 1547890 :=
+  cashProof thin7_9Chart1to1p1x1_roof (zs:=[⟨1540753,1542657,202755,1887979,33177,424630726390781608696642,9,87727025581260333908,20835101645140408053,0⟩,⟨1542658,1544264,202755,1888278,33177,424796303890042859172910,9,88521014275378509460,20481020194359807417,0⟩,⟨1544265,1545469,202755,1888502,33177,424920376332388912496184,9,89115875978144760128,20209012906161390515,0⟩,⟨1545470,1546485,202755,1888691,33177,425025080393466725417254,9,89617726211816717985,19975484315043116182,0⟩,⟨1546486,1547247,202755,1888833,33177,425103757604739151969720,9,89994973988724532806,19797974223921795205,0⟩,⟨1547248,1547889,202755,1888953,33177,425170252093252960471409,9,90313818939101526231,19646935091553278871,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart1to1p1x1_block30 : CashPlan (RegionCard 9 7 6) 1 9 7 1 1547890 1549655 :=
+  cashProof thin7_9Chart1to1p1x1_roof (zs:=[⟨1547890,1548370,202755,1889042,33177,425219575009993513841313,9,90550495300486922228,19532273510976156251,0⟩,⟨1548371,1548731,202755,1889109,33177,425256707580693940086776,9,90728377630496471835,19445701206853653984,0⟩,⟨1548732,1549069,202755,1889172,33177,425291624966882638010269,9,90895988523054904610,19364426693142117529,0⟩,⟨1549070,1549322,202755,1889219,33177,425317675711462466907879,9,91020735598793361343,19303156947629234811,0⟩,⟨1549323,1549512,202755,1889255,33177,425337628962860082576433,9,91116423740355761002,19257409442560846643,0⟩,⟨1549513,1549654,202755,1889281,33177,425352041682973050223568,9,91185534094880601342,19222621861081282773,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart1to1p1x1_block36 : CashPlan (RegionCard 9 7 6) 1 9 7 1 1549655 1550092 :=
+  cashProof thin7_9Chart1to1p1x1_roof (zs:=[⟨1549655,1549760,202755,1889301,33177,425363127482950918245522,9,91238697194859569667,19196935968321511934,0⟩,⟨1549761,1549839,202755,1889316,33177,425371441918773277631261,9,91278743908766792144,19177854073574633067,0⟩,⟨1549840,1549905,202755,1889328,33177,425378094408708072957118,9,91310642809359155642,19161566816656709713,0⟩,⟨1549906,1549971,202755,1889340,33177,425384746966578928209144,9,91342542112751250959,19145263581791372237,0⟩,⟨1549972,1550037,202755,1889352,33177,425391399592385790282348,9,91374441818934778835,19128944368672644530,0⟩,⟨1550038,1550091,202755,1889362,33177,425396943150455155407483,9,91401025217672033228,19115681486354329001,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart1to1p1x1_block42 : CashPlan (RegionCard 9 7 6) 1 9 7 1 1550092 1550233 :=
+  cashProof thin7_9Chart1to1p1x1_roof (zs:=[⟨1550092,1550129,202755,1889369,33177,425400823601444148483380,9,91419460104229339675,19106284945413256960,0⟩,⟨1550130,1550161,202755,1889375,33177,425404149639035323850867,9,91435410396233802387,19098456940634848974,0⟩,⟨1550162,1550183,202755,1889380,33177,425406919859332199919583,9,91448876033060831784,19093594863576959633,0⟩,⟨1550184,1550204,202755,1889383,33177,425408584498344224386927,9,91456677605445366074,19087897282215602373,0⟩,⟨1550205,1550220,202755,1889386,33177,425410247672127899342050,9,91464826509665785027,19084015467730254279,0⟩,⟨1550221,1550232,201739,1889389,33177,425414806913440042921639,9,91130686716359477031,19010126008596045081,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart1to1p1x1_block48 : CashPlan (RegionCard 9 7 6) 1 9 7 1 1550233 1550273 :=
+  cashProof thin7_9Chart1to1p1x1_roof (zs:=[⟨1550233,1550242,201739,1889390,33177,425415363027549034995614,9,91133516206587581120,19007239780727269783,0⟩,⟨1550243,1550252,201739,1889392,33177,425416471510046520339475,9,91138833073473824025,19004872021211140123,0⟩,⟨1550253,1550258,201739,1889393,33177,425417025964282442127045,9,91141320455218726457,19003304647221928217,0⟩,⟨1550259,1550263,201739,1889394,33177,425417580342081911798313,9,91144149956634491259,19002156172103671458,0⟩,⟨1550264,1550268,201739,1889395,33177,425418134449567521087520,9,91146637343973557848,19000936270040386159,0⟩,⟨1550269,1550272,201401,1889396,33177,425419647073720852628580,9,91036276495229431060,18976540728780048488,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart1to1p1x1_block54 : CashPlan (RegionCard 9 7 6) 1 9 7 1 1550273 1550275 :=
+  cashProof thin7_9Chart1to1p1x1_roof (zs:=[⟨1550273,1550274,201401,1889396,33177,425419647768272522666647,9,91036276495229431060,18975846177110010421,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart1to1p1x1 : CashPlan (RegionCard 9 7 6) 1 9 7 1 1350055 1550275 :=
+  (((((((((thin7_9Chart1to1p1x1_block0.join thin7_9Chart1to1p1x1_block6).join thin7_9Chart1to1p1x1_block12).join thin7_9Chart1to1p1x1_block18).join thin7_9Chart1to1p1x1_block24).join thin7_9Chart1to1p1x1_block30).join thin7_9Chart1to1p1x1_block36).join thin7_9Chart1to1p1x1_block42).join thin7_9Chart1to1p1x1_block48).join thin7_9Chart1to1p1x1_block54)
+private def thin7_9Chart1to1p1x2_roof_nodes : List Node := unpackNodes 14493 1148404 17 27 11 7247 103238349 0xea5f26ba89f85cd3cee277411eb3c54edaa0c0b5376470ad7b2c629167622000006566538c6293e482608d8b1a4028054ed00000001c4f []
+private theorem thin7_9Chart1to1p1x2_roof : RegionCard 9 7 6 1296428 503137 8175417 19864 41857824383587365152725466 := by
+  have hp : pageMix 9 7 1296428 503137 8175417 19864 0 99610901 thin7_9Chart1to1p1x2_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart1to1p1x2_block0 : CashPlan (RegionCard 9 7 6) 1 9 7 1 1550275 1623162 :=
+  cashProof thin7_9Chart1to1p1x2_roof (zs:=[⟨1550275,1562038,133723,1134399,20112,58361996213153170620550,9,53059392641435577159,8678743887632273397,0⟩,⟨1562039,1575272,133723,1134382,19946,58548928526575515457251,9,74981062607911583555,8479074935718273097,0⟩,⟨1575273,1587678,133723,1135769,19946,58728035761717745127883,9,75987590422520897112,4996773085416470430,0⟩,⟨1587679,1598144,133723,1136940,19946,58879525785685811143165,9,76838667357771133175,1984983273875526862,0⟩,⟨1598145,1609917,133723,1137495,19864,59047339157864715386020,10,4912495050245223549,3248017805456744694,0⟩,⟨1609918,1623161,133723,1138970,19864,59235567280081261111766,10,6021440846130737449,3677010456877755432,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart1to1p1x2_block6 : CashPlan (RegionCard 9 7 6) 1 9 7 1 1623162 1633000 :=
+  cashProof thin7_9Chart1to1p1x2_roof (zs:=[⟨1623162,1632999,133723,1140066,19864,59375694588575356792699,10,6847347316328296272,3924378616914671173,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart1to1p1x2 : CashPlan (RegionCard 9 7 6) 1 9 7 1 1550275 1633000 :=
+  (thin7_9Chart1to1p1x2_block0.join thin7_9Chart1to1p1x2_block6)
+private def thin7_9Chart1to1p2x0_roof_nodes : List Node := unpackNodes 23295 2173654 18 28 11 11648 155186970 0xbaf9a88aa9f1ad37ced6bfe34400622220224ccb81f47d5b37d5a4f9fc481b844000052f65034f9fccf17534e37f162dc6b221fc00000002d80 []
+private theorem thin7_9Chart1to1p2x0_roof : FullCard 9 7 6 2210684 808685 16838827 35132 292652354560121277613079052 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 2210684 808685 16838827 35132 0 149346358 thin7_9Chart1to1p2x0_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart1to1p2x0_block0 : CashPlan (FullCard 9 7 6) 0 9 7 1 1179639 1223268 :=
+  cashProof thin7_9Chart1to1p2x0_roof (zs:=[⟨1179639,1221122,214976,1874774,35132,405479620859692357244137,0,0,0,0⟩,⟨1221123,1223067,214976,1875157,35132,405683873098895437296955,0,0,0,0⟩,⟨1223068,1223250,218345,1875194,35132,405695126486120122403234,0,0,0,0⟩,⟨1223251,1223267,218345,1875197,35132,405696726665773628103196,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart1to1p2x0 : CashPlan (FullCard 9 7 6) 0 9 7 1 1179639 1223268 :=
+  thin7_9Chart1to1p2x0_block0
+private def thin7_9Chart1to1p2x1_roof_nodes : List Node := unpackNodes 12163 1129942 17 27 11 6082 81169100 0xc3ab16d6458700dceebe0d3690d3847458f4294505525f3cf3aa64b12d3a6400005698ceaa64c3604bda76c817219f24745000000017c1 []
+private theorem thin7_9Chart1to1p2x1_roof : FullCard 9 7 6 1149309 422237 8841795 17790 21661137526994831180871180 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 1149309 422237 8841795 17790 0 78119580 thin7_9Chart1to1p2x1_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart1to1p2x1_block0 : CashPlan (FullCard 9 7 6) 0 9 7 1 1223268 1381589 :=
+  cashProof thin7_9Chart1to1p2x1_roof (zs:=[⟨1223268,1300092,111815,979735,17864,30454711997471071818809,0,0,0,0⟩,⟨1300093,1343306,101261,983487,17790,30788292195497675394672,0,0,0,0⟩,⟨1343307,1367613,101261,986261,17834,30975217503288217535672,0,0,0,0⟩,⟨1367614,1376728,101261,987173,17834,31045754348133130301336,0,0,0,0⟩,⟨1376729,1380146,101261,987515,17834,31072226860604544203666,0,0,0,0⟩,⟨1380147,1381588,101261,987659,17834,31083376638981413005922,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart1to1p2x1_block6 : CashPlan (FullCard 9 7 6) 0 9 7 1 1381589 1383123 :=
+  cashProof thin7_9Chart1to1p2x1_roof (zs:=[⟨1381589,1382399,106538,987387,17790,31087791018572633673476,0,0,0,0⟩,⟨1382400,1382778,106538,987425,17790,31090733151179009394914,0,0,0,0⟩,⟨1382779,1382920,106538,987439,17790,31091817130725054449608,0,0,0,0⟩,⟨1382921,1383026,106538,987450,17790,31092668842519029073911,0,0,0,0⟩,⟨1383027,1383090,106538,987456,17790,31093133417627031371415,0,0,0,0⟩,⟨1383091,1383122,105306,987460,17790,31093872111919706507732,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart1to1p2x1_block12 : CashPlan (FullCard 9 7 6) 0 9 7 1 1383123 1383162 :=
+  cashProof thin7_9Chart1to1p2x1_roof (zs:=[⟨1383123,1383141,105306,987461,17790,31093949547030597221230,0,0,0,0⟩,⟨1383142,1383151,105306,987462,17790,31094026982236100946907,0,0,0,0⟩,⟨1383152,1383161,105306,987463,17790,31094104417544534532460,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart1to1p2x1 : CashPlan (FullCard 9 7 6) 0 9 7 1 1223268 1383162 :=
+  ((thin7_9Chart1to1p2x1_block0.join thin7_9Chart1to1p2x1_block6).join thin7_9Chart1to1p2x1_block12)
+private def thin7_9Chart1to1p2x2_roof_nodes : List Node := unpackNodes 24545 2314877 18 28 11 12272 162785747 0xc5d4d00b3c59c43ddf57f84370b20623f46425d4660f546026b8d53e4c4bf59b400005781e9f53e4cdaa9650efb217717a323f4400000002ff1 []
+private theorem thin7_9Chart1to1p2x2_roof : FullCard 9 7 6 2267735 852058 17801717 34796 350416106215076163135257795 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 2267735 852058 17801717 34796 0 156631849 thin7_9Chart1to1p2x2_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart1to1p2x2_block0 : CashPlan (FullCard 9 7 6) 0 9 7 1 1383162 1485159 :=
+  cashProof thin7_9Chart1to1p2x2_roof (zs:=[⟨1383162,1392762,221254,1948295,34856,492796377974060761166765,0,0,0,0⟩,⟨1392763,1407163,220189,1950759,34813,494544515234225956026513,0,0,0,0⟩,⟨1407164,1423364,220189,1953922,34813,496522338615112110889310,0,0,0,0⟩,⟨1423365,1441590,220189,1957480,34813,498751953875393251458815,0,0,0,0⟩,⟨1441591,1462093,209539,1961483,34813,501298353354878727549792,0,0,0,0⟩,⟨1462094,1485158,198889,1966356,34856,504154756174350027048973,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart1to1p2x2_block6 : CashPlan (FullCard 9 7 6) 0 9 7 1 1485159 1560623 :=
+  cashProof thin7_9Chart1to1p2x2_roof (zs:=[⟨1485159,1504619,198889,1970160,34856,506558370116232111612067,0,0,0,0⟩,⟨1504620,1521039,198889,1973369,34856,508590505078355782753155,0,0,0,0⟩,⟨1521040,1534893,198889,1976077,34856,510308560633322915396363,0,0,0,0⟩,⟨1534894,1545283,198889,1978108,34856,511599012315607091306062,0,0,0,0⟩,⟨1545284,1554048,198889,1979822,34856,512689321891568250208323,0,0,0,0⟩,⟨1554049,1560622,198889,1981107,34856,513507499391515372238480,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart1to1p2x2_block12 : CashPlan (FullCard 9 7 6) 0 9 7 1 1560623 1576833 :=
+  cashProof thin7_9Chart1to1p2x2_roof (zs:=[⟨1560623,1565552,198889,1981528,34796,514119808418085509703937,0,0,0,0⟩,⟨1565553,1569249,198889,1982249,34796,514579439631570043103320,0,0,0,0⟩,⟨1569250,1572022,198889,1982790,34796,514924457112782039539067,0,0,0,0⟩,⟨1572023,1574102,198889,1983196,34796,515183455774115199182078,0,0,0,0⟩,⟨1574103,1575662,198889,1983500,34796,515377428456727024996092,0,0,0,0⟩,⟨1575663,1576832,198889,1983729,34796,515523570315112365362955,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart1to1p2x2_block18 : CashPlan (FullCard 9 7 6) 0 9 7 1 1576833 1580205 :=
+  cashProof thin7_9Chart1to1p2x2_roof (zs:=[⟨1576833,1577709,198889,1983900,34796,515632711303898903056342,0,0,0,0⟩,⟨1577710,1578449,198889,1984044,34796,515724628602559428510016,0,0,0,0⟩,⟨1578450,1579004,198889,1984153,34796,515794210501632405971694,0,0,0,0⟩,⟨1579005,1579523,209539,1984254,34796,515825594620369927771416,0,0,0,0⟩,⟨1579524,1579912,209539,1984330,34796,515874103473367164850417,0,0,0,0⟩,⟨1579913,1580204,209539,1984387,34796,515910486801820295740813,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart1to1p2x2_block24 : CashPlan (FullCard 9 7 6) 0 9 7 1 1580205 1580926 :=
+  cashProof thin7_9Chart1to1p2x2_roof (zs:=[⟨1580205,1580423,209539,1984429,34796,515937296249995342217642,0,0,0,0⟩,⟨1580424,1580587,209539,1984461,34796,515957722963810364622318,0,0,0,0⟩,⟨1580588,1580710,209539,1984485,34796,515973043264554792998235,0,0,0,0⟩,⟨1580711,1580802,209539,1984503,34796,515984533639386313092544,0,0,0,0⟩,⟨1580803,1580871,209539,1984517,34796,515993470686052367419855,0,0,0,0⟩,⟨1580872,1580925,209539,1984527,34796,515999854338197442043753,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart1to1p2x2_block30 : CashPlan (FullCard 9 7 6) 0 9 7 1 1580926 1581069 :=
+  cashProof thin7_9Chart1to1p2x2_roof (zs:=[⟨1580926,1580967,208474,1984536,34796,516009047646361041542782,0,0,0,0⟩,⟨1580968,1581002,208474,1984542,34796,516012877982603077993719,0,0,0,0⟩,⟨1581003,1581027,208474,1984547,34796,516016069751574130405595,0,0,0,0⟩,⟨1581028,1581043,208474,1984550,34796,516017985119710288572558,0,0,0,0⟩,⟨1581044,1581058,208474,1984553,34796,516019900113884744942650,0,0,0,0⟩,⟨1581059,1581068,208474,1984555,34796,516021176904477150920470,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart1to1p2x2_block36 : CashPlan (FullCard 9 7 6) 0 9 7 1 1581069 1581090 :=
+  cashProof thin7_9Chart1to1p2x2_roof (zs:=[⟨1581069,1581074,208474,1984556,34796,516021815489129005342277,0,0,0,0⟩,⟨1581075,1581079,208474,1984557,34796,516022453696654564854819,0,0,0,0⟩,⟨1581080,1581084,208474,1984558,34796,516023092282090773569513,0,0,0,0⟩,⟨1581085,1581089,208474,1984559,34796,516023730490406119395052,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart1to1p2x2 : CashPlan (FullCard 9 7 6) 0 9 7 1 1383162 1581090 :=
+  ((((((thin7_9Chart1to1p2x2_block0.join thin7_9Chart1to1p2x2_block6).join thin7_9Chart1to1p2x2_block12).join thin7_9Chart1to1p2x2_block18).join thin7_9Chart1to1p2x2_block24).join thin7_9Chart1to1p2x2_block30).join thin7_9Chart1to1p2x2_block36)
+private def thin7_9Chart1to1p2x3_roof_nodes : List Node := unpackNodes 20839 2152212 18 28 11 10420 132948830 0xa80852798a2580790d1459e2ea9b5a1e871ebf1601bfb951eba22473ac40539b800004afc25b473acbd0cf84cb8314776811e870000000028b4 []
+private theorem thin7_9Chart1to1p2x3_roof : FullCard 9 7 6 1857968 723428 14176262 28568 174029150130738965860036947 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 1857968 723428 14176262 28568 0 127718719 thin7_9Chart1to1p2x3_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart1to1p2x3_block0 : CashPlan (FullCard 9 7 6) 0 9 7 1 1581090 1633000 :=
+  cashProof thin7_9Chart1to1p2x3_roof (zs:=[⟨1581090,1597718,188408,1629168,28568,249941104009304133601731,0,0,0,0⟩,⟨1597719,1616425,188408,1632165,28568,251075223162721727581053,0,0,0,0⟩,⟨1616426,1632999,188408,1634820,28568,252082045543670722696323,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart1to1p2x3 : CashPlan (FullCard 9 7 6) 0 9 7 1 1581090 1633000 :=
+  thin7_9Chart1to1p2x3_block0
+private def thin7_9Chart2to2p1x0_roof_nodes : List Node := unpackNodes 12434 881791 17 27 11 6217 92540644 0xc86c2f96c42726a08ac24537e1af448d99168cbd0b1f601ba24a9fc133fd8c000055da712a9fc342d62e796b15c482648d900000001848 []
+private theorem thin7_9Chart2to2p1x0_roof : RegionCard 9 7 6 1175534 431616 7483785 18176 24275857467381179353054079 := by
+  have hp : pageMix 9 7 1175534 431616 7483785 18176 0 89431669 thin7_9Chart2to2p1x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart2to2p1x0_block0 : CashPlan (RegionCard 9 7 6) 1 9 7 2 1179639 1333192 :=
+  cashProof thin7_9Chart2to2p1x0_roof (zs:=[⟨1179639,1229382,120755,995786,18403,32705860065049679235495,7,27798380657684555205,2002716892627832449,0⟩,⟨1229383,1252699,118957,996537,18176,32898368180123744773495,8,1315660018338612615,872741956973863080,0⟩,⟨1252700,1281116,118957,999434,18176,33134168857837645173682,8,2209038218858329184,1225898910242592988,0⟩,⟨1281117,1305093,118957,1001878,18176,33333926322082966096886,8,2966791549726951051,1375054193497752478,0⟩,⟨1305094,1323076,113023,1003988,18212,33486685950389979653779,8,324372824483122937,128089055249004188,0⟩,⟨1323077,1333191,113023,1004742,18176,33571176475756211658301,8,3597450019801083416,1281758992383731812,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart2to2p1x0_block6 : CashPlan (RegionCard 9 7 6) 1 9 7 2 1333192 1345966 :=
+  cashProof thin7_9Chart2to2p1x0_roof (zs:=[⟨1333192,1338880,113023,1005322,18176,33618913697113718333533,8,3779927241766547606,1264743721885022825,0⟩,⟨1338881,1342346,113023,1005675,18176,33647988501912791156213,8,3891052136933140214,1250479043304707834,0⟩,⟨1342347,1344132,113023,1005857,18176,33662985089654352682644,8,3948389692598403212,1242005211073548617,0⟩,⟨1344133,1345136,113023,1005960,18176,33671473951494227128234,8,3980877535444284871,1236977998837088273,0⟩,⟨1345137,1345701,113023,1006017,18176,33676172360492044986844,8,3998812160120567112,1233932168748141457,0⟩,⟨1345702,1345965,113023,1006044,18176,33678398042052342986498,8,4007352486956392151,1232531772483188743,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart2to2p1x0_block12 : CashPlan (RegionCard 9 7 6) 1 9 7 2 1345966 1346372 :=
+  cashProof thin7_9Chart2to2p1x0_roof (zs:=[⟨1345966,1346163,114821,1006064,18176,33679393363298535847443,8,4090819468298526276,1255113674224022559,0⟩,⟨1346164,1346237,114821,1006072,18176,33680052755189912255700,8,4093341197329595823,1254731872220686616,0⟩,⟨1346238,1346302,114821,1006078,18176,33680547452793933589694,8,4095232517540954228,1254296183904126033,0⟩,⟨1346303,1346342,114821,1006082,18176,33680877201696101054290,8,4096493409784106236,1254057297268579580,0⟩,⟨1346343,1346361,114821,1006084,18176,33681042061283058039251,8,4097123860195437206,1253953340253220071,0⟩,⟨1346362,1346371,114821,1006085,18176,33681124477194291355618,8,4097407551156162736,1253883862157053111,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart2to2p1x0_block18 : CashPlan (RegionCard 9 7 6) 1 9 7 2 1346372 1346382 :=
+  cashProof thin7_9Chart2to2p1x0_roof (zs:=[⟨1346372,1346381,114821,1006086,18176,33681206937005479273036,8,4097754311269374801,1253833660359298027,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart2to2p1x0 : CashPlan (RegionCard 9 7 6) 1 9 7 2 1179639 1346382 :=
+  (((thin7_9Chart2to2p1x0_block0.join thin7_9Chart2to2p1x0_block6).join thin7_9Chart2to2p1x0_block12).join thin7_9Chart2to2p1x0_block18)
+private def thin7_9Chart2to2p1x1_roof_nodes : List Node := unpackNodes 9371 681899 17 27 11 4685 69050637 0x976fba71287563efd8926a2a1d39236e76dac8d6c95248885f4801d0e8343e000040e70cc801c278a5a05b821088c0636e80000000124d []
+private theorem thin7_9Chart2to2p1x1_roof : RegionCard 9 7 6 869941 325294 5572638 13279 7665522219981645795112454 := by
+  have hp : pageMix 9 7 869941 325294 5572638 13279 0 66707319 thin7_9Chart2to2p1x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart2to2p1x1_block0 : CashPlan (RegionCard 9 7 6) 1 9 7 2 1346382 1412607 :=
+  cashProof thin7_9Chart2to2p1x1_roof (zs:=[⟨1346382,1359674,88915,745492,13444,10487377130796137141729,8,9079165085886285099,2317655827397683815,0⟩,⟨1359675,1374628,87560,745598,13316,10526338720471491561747,8,13640949914401598046,2704003606231554568,0⟩,⟨1374629,1387244,87560,746541,13316,10559674139392150721644,8,13791201757437469577,2070069148069952212,0⟩,⟨1387245,1397888,87560,747335,13316,10587794907099372894209,8,13917918320134113143,1523971280903356871,0⟩,⟨1397889,1405871,87560,747932,13316,10608968505632764178779,8,14013324567266767195,1107674020226801616,0⟩,⟨1405872,1412606,87560,748435,13316,10626829307015142487343,8,14093759230840461943,751935259256495287,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart2to2p1x1_block6 : CashPlan (RegionCard 9 7 6) 1 9 7 2 1412607 1436121 :=
+  cashProof thin7_9Chart2to2p1x1_roof (zs:=[⟨1412607,1417657,87560,748812,13316,10640228581192704956285,8,14154115140158891405,482433390721586970,0⟩,⟨1417658,1421445,87560,749095,13316,10650293662057542860873,8,14199423047566161923,278794976905147687,0⟩,⟨1421446,1424286,87560,749307,13316,10657837681290964825419,8,14233388659693716604,125206734654440729,0⟩,⟨1424287,1427482,84849,749372,13295,10666670325350748397604,9,332250870949555328,224886325973752594,0⟩,⟨1427483,1431376,84849,749662,13295,10676810940266900962426,9,380021239907405060,251575034994243904,0⟩,⟨1431377,1436120,84849,750016,13295,10689198030476500608778,9,438386704901805843,282279671633168102,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart2to2p1x1_block12 : CashPlan (RegionCard 9 7 6) 1 9 7 2 1436121 1476261 :=
+  cashProof thin7_9Chart2to2p1x1_roof (zs:=[⟨1436121,1441456,84849,750414,13295,10703135999103094427677,9,504075741578136402,314316637872170167,0⟩,⟨1441457,1447458,84849,750861,13295,10718804156923604536240,9,577926552840426802,347134243610946363,0⟩,⟨1447459,1454209,84849,751365,13295,10736488217686263505236,9,661319440909885483,380193591999840208,0⟩,⟨1454210,1461803,82817,752083,13313,10756698665621836749660,9,88352359458724271,48234448315492273,0⟩,⟨1461804,1468921,82817,752615,13313,10775392689620290563886,9,176086939350867854,91350339191517920,0⟩,⟨1468922,1476260,82817,753163,13313,10794671121456492304001,9,266596571389937996,130841249423003627,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart2to2p1x1_block18 : CashPlan (RegionCard 9 7 6) 1 9 7 2 1476261 1511089 :=
+  cashProof thin7_9Chart2to2p1x1_roof (zs:=[⟨1476261,1483139,82817,753676,13313,10812738669292218132625,9,351462617210320057,163269283813557226,0⟩,⟨1483140,1489587,82817,754158,13313,10829732372438782403272,9,431299455313439220,189748134162306334,0⟩,⟨1489588,1495631,82817,754609,13313,10845648907941348530323,9,506086351434095197,210981929460430502,0⟩,⟨1495632,1501297,82817,755032,13313,10860591115673872388299,9,576337886314249652,227812024848923624,0⟩,⟨1501298,1506608,82817,755132,13279,10874495876310700179297,9,1841744879030219540,690682432432948389,0⟩,⟨1506609,1511088,82817,755466,13279,10886334080938595526314,9,1897980506471376602,679335460514817519,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart2to2p1x1_block24 : CashPlan (RegionCard 9 7 6) 1 9 7 2 1511089 1528254 :=
+  cashProof thin7_9Chart2to2p1x1_roof (zs:=[⟨1511089,1515287,82817,755778,13279,10897400202130812087991,9,1950557789972792821,666910339956174651,0⟩,⟨1515288,1518829,82817,756042,13279,10906769477714432707855,9,1995080780295289298,655176235707399634,0⟩,⟨1518830,1521816,82817,756265,13279,10914687722865608933095,9,2032702012717330946,644369267489662939,0⟩,⟨1521817,1524335,82817,756452,13279,10921330671063796360190,9,2064288996447227465,634546171656471391,0⟩,⟨1524336,1526460,82817,756610,13279,10926945455922938404475,9,2090979810141358125,625800750673104831,0⟩,⟨1526461,1528253,82817,756744,13279,10931708758763198804379,9,2113625180812784574,618121518084146514,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart2to2p1x1_block30 : CashPlan (RegionCard 9 7 6) 1 9 7 2 1528254 1533919 :=
+  cashProof thin7_9Chart2to2p1x1_roof (zs:=[⟨1528254,1529766,82817,756857,13279,10935726633351904042977,9,2132716130183617480,611395329220958151,0⟩,⟨1529767,1530901,82817,756941,13279,10938714075152261257125,9,2146920172203416146,606171785528701194,0⟩,⟨1530902,1531858,82817,757012,13279,10941239566307536000882,9,2158940292203402315,601684035750565209,0⟩,⟨1531859,1532665,82817,757073,13279,10943409537585905101010,9,2169247255441599331,597878583728450749,0⟩,⟨1532666,1533345,82817,757123,13279,10945188561600932528126,9,2177706540107966978,594561137321728914,0⟩,⟨1533346,1533918,82817,757166,13279,10946718571414665046087,9,2184994263280847602,591774836366323921,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart2to2p1x1_block36 : CashPlan (RegionCard 9 7 6) 1 9 7 2 1533919 1535494 :=
+  cashProof thin7_9Chart2to2p1x1_roof (zs:=[⟨1533919,1534348,82817,757198,13279,10947857305725091015270,9,2190409420298372486,589648483168089102,0⟩,⟨1534349,1534670,82817,757222,13279,10948711402784464155583,9,2194471091637926223,588046326840201436,0⟩,⟨1534671,1534971,82817,757244,13279,10949494412024582370594,9,2198194519358345324,586520063997342924,0⟩,⟨1534972,1535197,82817,757261,13279,10950099437448305798525,9,2201060028436792506,585387054910983034,0⟩,⟨1535198,1535366,82817,757274,13279,10950562080880948924798,9,2203272272080527952,584555002301028133,0⟩,⟨1535367,1535493,82817,757283,13279,10950882469291027693467,9,2204783842819773878,583887896423634193,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart2to2p1x1_block42 : CashPlan (RegionCard 9 7 6) 1 9 7 2 1535494 1536143 :=
+  cashProof thin7_9Chart2to2p1x1_roof (zs:=[⟨1535494,1535683,81462,757297,13279,10951605833883091591879,9,2184871754713035800,577031044746580534,0⟩,⟨1535684,1535825,81462,757308,13279,10951997346805084674460,9,2186722550166521771,576335326055737135,0⟩,⟨1535826,1535931,81462,757316,13279,10952282109738113402768,9,2188076809152081092,575807490079331642,0⟩,⟨1535932,1536010,81462,757322,13279,10952495680910024476333,9,2189092522771095997,575415074821720660,0⟩,⟨1536011,1536076,81462,757327,13279,10952673657378785346825,9,2189950225492348931,575089162913869096,0⟩,⟨1536077,1536142,81462,757332,13279,10952851641632267371075,9,2190785413819590538,574756912422288969,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart2to2p1x1_block48 : CashPlan (RegionCard 9 7 6) 1 9 7 2 1536143 1536371 :=
+  cashProof thin7_9Chart2to2p1x1_roof (zs:=[⟨1536143,1536208,81462,757336,13279,10952994138366409203391,9,2191462583047586567,574382824539312659,0⟩,⟨1536209,1536254,81462,757340,13279,10953136469119493687278,9,2192139759499814135,574175644557099297,0⟩,⟨1536255,1536289,81462,757342,13279,10953207735296427380703,9,2192478350849754947,573971602568687945,0⟩,⟨1536290,1536316,81462,757344,13279,10953278934874106743778,9,2192816943176165222,573834389884509789,0⟩,⟨1536317,1536343,81462,757346,13279,10953350134754211793941,9,2193155538138127276,573697108141883093,0⟩,⟨1536344,1536370,81462,757348,13279,10953421334933858532876,9,2193494134076531776,573559756906165874,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart2to2p1x1_block54 : CashPlan (RegionCard 9 7 6) 1 9 7 2 1536371 1536424 :=
+  cashProof thin7_9Chart2to2p1x1_roof (zs:=[⟨1536371,1536383,81462,757349,13279,10953456928009644890942,9,2193674696393650440,573498184081825430,0⟩,⟨1536384,1536396,81462,757350,13279,10953492527047123221810,9,2193832732650461034,573430705418432579,0⟩,⟨1536397,1536410,81462,757351,13279,10953528128642110663314,9,2194013295041015142,573360728416747220,0⟩,⟨1536411,1536423,81462,757352,13279,10953563727827445318810,9,2194171332200805713,573293216920584814,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart2to2p1x1 : CashPlan (RegionCard 9 7 6) 1 9 7 2 1346382 1536424 :=
+  (((((((((thin7_9Chart2to2p1x1_block0.join thin7_9Chart2to2p1x1_block6).join thin7_9Chart2to2p1x1_block12).join thin7_9Chart2to2p1x1_block18).join thin7_9Chart2to2p1x1_block24).join thin7_9Chart2to2p1x1_block30).join thin7_9Chart2to2p1x1_block36).join thin7_9Chart2to2p1x1_block42).join thin7_9Chart2to2p1x1_block48).join thin7_9Chart2to2p1x1_block54)
+private def thin7_9Chart2to2p1x2_roof_nodes : List Node := unpackNodes 12994 985618 17 27 11 6497 94207355 0xd236f597cb677f3614cb0b3a65a084c259846161173064cd34cb1ab1421e2e00005a72a82b1ab3751c867ee81737ece4c2400000001963 []
+private theorem thin7_9Chart2to2p1x2_roof : RegionCard 9 7 6 1169537 451104 7580219 17818 27337567931905249804168402 := by
+  have hp : pageMix 9 7 1169537 451104 7580219 17818 0 90956659 thin7_9Chart2to2p1x2_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart2to2p1x2_block0 : CashPlan (RegionCard 9 7 6) 1 9 7 2 1536424 1605811 :=
+  cashProof thin7_9Chart2to2p1x2_roof (zs:=[⟨1536424,1550338,117305,1019709,17868,38091655014569148311444,9,49853552034455335169,10379437114473355418,0⟩,⟨1550339,1563382,117305,1021016,17868,38213853763938886980229,9,50534977626867663648,8006743472115789573,0⟩,⟨1563383,1575610,117305,1022241,17868,38328618239170674410501,9,51174770236979553583,5721007601031962575,0⟩,⟨1575611,1587073,117305,1023390,17868,38436465249710340931357,9,51775968815427079863,3524164625448857826,0⟩,⟨1587074,1596744,117305,1024359,17868,38527571256767114865537,9,52283695704101496247,1629876561332387646,0⟩,⟨1596745,1605810,117305,1025268,17868,38612982366386217103630,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart2to2p1x2_block6 : CashPlan (RegionCard 9 7 6) 1 9 7 2 1605811 1633000 :=
+  cashProof thin7_9Chart2to2p1x2_roof (zs:=[⟨1605811,1616857,117305,1026375,17868,38715135016081484280771,0,0,0,0⟩,⟨1616858,1629971,117305,1027689,17868,38836643298224859293405,10,193061665589442532,112878297512925214,0⟩,⟨1629972,1632999,117305,1027992,17868,38864741983077501514138,10,355128827301414177,203532829828612393,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart2to2p1x2 : CashPlan (RegionCard 9 7 6) 1 9 7 2 1536424 1633000 :=
+  (thin7_9Chart2to2p1x2_block0.join thin7_9Chart2to2p1x2_block6)
+private def thin7_9Chart2to2p2x0_roof_nodes : List Node := unpackNodes 16998 1568307 17 28 11 8499 113763781 0x221c1f33e3f29c9705f099626214b931cc320abbfdb4b90a1b2a5d0c61a504de00003c764f2743192d85cda97f44082df0c73000000002132 []
+private theorem thin7_9Chart2to2p2x0_roof : FullCard 9 7 6 1610760 590058 12414498 25628 82912251658306496859240545 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 1610760 590058 12414498 25628 0 109502672 thin7_9Chart2to2p2x0_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart2to2p2x0_block0 : CashPlan (FullCard 9 7 6) 0 9 7 2 1179639 1221837 :=
+  cashProof thin7_9Chart2to2p2x0_roof (zs:=[⟨1179639,1220182,164141,1366086,25628,114554356410854301834050,0,0,0,0⟩,⟨1220183,1221726,164141,1366308,25628,114600268250779766094633,0,0,0,0⟩,⟨1221727,1221768,166599,1366314,25628,114599175620374829048825,0,0,0,0⟩,⟨1221769,1221833,166599,1366323,25628,114601036934809706032859,0,0,0,0⟩,⟨1221834,1221835,167336,1366323,25628,114600326993506608904619,0,0,0,0⟩,⟨1221836,1221836,167091,1366323,25628,114600563521278887193534,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart2to2p2x0 : CashPlan (FullCard 9 7 6) 0 9 7 2 1179639 1221837 :=
+  thin7_9Chart2to2p2x0_block0
+private def thin7_9Chart2to2p2x1_roof_nodes : List Node := unpackNodes 15644 1452131 17 27 11 7822 104453573 0xfbabe9fca56901f9bef472462ed545babb841a89501d7a7d724d5e41836e0a00006f5d93cd5e445765a898c81dbd6c05bab00000001e8f []
+private theorem thin7_9Chart2to2p2x1_roof : FullCard 9 7 6 1481938 543086 11371097 22884 59443556941798364630215832 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 1481938 543086 11371097 22884 0 100531657 thin7_9Chart2to2p2x1_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart2to2p2x1_block0 : CashPlan (FullCard 9 7 6) 0 9 7 2 1221837 1376862 :=
+  cashProof thin7_9Chart2to2p2x1_roof (zs:=[⟨1221837,1299603,133099,1262807,22979,83796105842866325945216,0,0,0,0⟩,⟨1299604,1343347,130837,1267921,22912,84712934679002487878147,0,0,0,0⟩,⟨1343348,1361801,130837,1270292,22912,85103385039348064205825,0,0,0,0⟩,⟨1361802,1372180,137173,1271865,22942,85319260169591127107347,0,0,0,0⟩,⟨1372181,1375584,137173,1272303,22942,85391569741487518777455,0,0,0,0⟩,⟨1375585,1376861,137173,1272467,22942,85418652635894294503465,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart2to2p2x1_block6 : CashPlan (FullCard 9 7 6) 0 9 7 2 1376862 1377597 :=
+  cashProof thin7_9Chart2to2p2x1_roof (zs:=[⟨1376862,1377340,138757,1272601,22951,85427836156890292833963,0,0,0,0⟩,⟨1377341,1377430,138757,1272612,22951,85429646062423964047777,0,0,0,0⟩,⟨1377431,1377497,138757,1272621,22951,85431127559499601557673,0,0,0,0⟩,⟨1377498,1377563,138757,1272629,22951,85432448820807257925449,0,0,0,0⟩,⟨1377564,1377588,138757,1272632,22951,85432944352153789424516,0,0,0,0⟩,⟨1377589,1377596,138757,1272633,22951,85433109455387326803847,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart2to2p2x1_block12 : CashPlan (FullCard 9 7 6) 0 9 7 2 1377597 1377604 :=
+  cashProof thin7_9Chart2to2p2x1_roof (zs:=[⟨1377597,1377603,138757,1272634,22951,85433274670099398747916,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart2to2p2x1 : CashPlan (FullCard 9 7 6) 0 9 7 2 1221837 1377604 :=
+  ((thin7_9Chart2to2p2x1_block0.join thin7_9Chart2to2p2x1_block6).join thin7_9Chart2to2p2x1_block12)
+private def thin7_9Chart2to2p2x2_roof_nodes : List Node := unpackNodes 24375 2262299 18 28 11 12187 162749671 0xc40f098b286dc11ab957cdb36acab923b4a3e28c720bad5f6c3e6535004b75204000056c147b534fcd871a98ee09172abf523b4800000002f9c []
+private theorem thin7_9Chart2to2p2x2_roof : FullCard 9 7 6 2256397 846155 17910472 35653 341991375001551883016452599 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 2256397 846155 17910472 35653 0 156639416 thin7_9Chart2to2p2x2_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart2to2p2x2_block0 : CashPlan (FullCard 9 7 6) 0 9 7 2 1377604 1388182 :=
+  cashProof thin7_9Chart2to2p2x2_roof (zs:=[⟨1377604,1384348,228484,1944715,35653,480279501939507485420361,0,0,0,0⟩,⟨1384349,1386878,228484,1945221,35653,480587491901601528105035,0,0,0,0⟩,⟨1386879,1387767,228484,1945399,35653,480695860198936525146825,0,0,0,0⟩,⟨1387768,1388017,228484,1945449,35653,480726302979042834576215,0,0,0,0⟩,⟨1388018,1388111,228484,1945467,35653,480737262621149215198433,0,0,0,0⟩,⟨1388112,1388181,228484,1945481,35653,480745786875530665061895,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart2to2p2x2_block6 : CashPlan (FullCard 9 7 6) 0 9 7 2 1388182 1388242 :=
+  cashProof thin7_9Chart2to2p2x2_roof (zs:=[⟨1388182,1388221,228484,1945489,35653,480750657912727052518395,0,0,0,0⟩,⟨1388222,1388236,228484,1945492,35653,480752484309685241667450,0,0,0,0⟩,⟨1388237,1388241,228484,1945493,35653,480753093440786344718739,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart2to2p2x2 : CashPlan (FullCard 9 7 6) 0 9 7 2 1377604 1388242 :=
+  (thin7_9Chart2to2p2x2_block0.join thin7_9Chart2to2p2x2_block6)
+private def thin7_9Chart2to2p2x3_roof_nodes : List Node := unpackNodes 15802 1501075 17 27 11 7901 104479034 0xfeb6a7bcef2919379af6e846dd7885c96ba34a59537f7bd6dc0d80a1872988000070c2ad0d80b467d7ae9a501e40f065c9700000001edd []
+private theorem thin7_9Chart2to2p2x3_roof : FullCard 9 7 6 1458320 548552 11393773 22393 60087318077448962863609384 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 1458320 548552 11393773 22393 0 100516706 thin7_9Chart2to2p2x3_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart2to2p2x3_block0 : CashPlan (FullCard 9 7 6) 0 9 7 2 1388242 1487147 :=
+  cashProof thin7_9Chart2to2p2x3_roof (zs:=[⟨1388242,1396211,148043,1253153,22393,84528585577461669546920,0,0,0,0⟩,⟨1396212,1408165,134331,1254875,22420,84788216004157380984832,0,0,0,0⟩,⟨1408166,1423853,134331,1256847,22420,85115498966736882169097,0,0,0,0⟩,⟨1423854,1444442,134331,1259436,22420,85546156312528241195025,0,0,0,0⟩,⟨1444443,1467604,133417,1262450,22432,86033685281202112530327,0,0,0,0⟩,⟨1467605,1487146,133417,1264908,22432,86446727865740889873697,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart2to2p2x3_block6 : CashPlan (FullCard 9 7 6) 0 9 7 2 1487147 1557265 :=
+  cashProof thin7_9Chart2to2p2x3_roof (zs:=[⟨1487147,1505465,133417,1267213,22432,86834967494429575107291,0,0,0,0⟩,⟨1505466,1520921,133417,1269157,22432,87163083854300296094070,0,0,0,0⟩,⟨1520922,1533961,133417,1270798,22432,87440543059269493229539,0,0,0,0⟩,⟨1533962,1543741,133417,1272028,22432,87648801051009341442827,0,0,0,0⟩,⟨1543742,1551076,133417,1272951,22432,87805242445243746403137,0,0,0,0⟩,⟨1551077,1557264,133417,1273729,22432,87937216075476008965377,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart2to2p2x3_block12 : CashPlan (FullCard 9 7 6) 0 9 7 2 1557265 1572525 :=
+  cashProof thin7_9Chart2to2p2x3_roof (zs:=[⟨1557265,1561905,135702,1274818,22488,88034761079418538770702,0,0,0,0⟩,⟨1561906,1565386,135017,1274398,22393,88109163828590011268517,0,0,0,0⟩,⟨1565387,1567997,135017,1274726,22393,88164884748940354381290,0,0,0,0⟩,⟨1567998,1569955,135017,1274972,22393,88206687007366848434105,0,0,0,0⟩,⟨1569956,1571423,135017,1275156,22393,88237960217734389684864,0,0,0,0⟩,⟨1571424,1572524,135017,1275294,22393,88261418764528729822325,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart2to2p2x3_block18 : CashPlan (FullCard 9 7 6) 0 9 7 2 1572525 1575473 :=
+  cashProof thin7_9Chart2to2p2x3_roof (zs:=[⟨1572525,1573350,135017,1275398,22393,88279099730201096441142,0,0,0,0⟩,⟨1573351,1574046,135017,1275486,22393,88294061930676176867325,0,0,0,0⟩,⟨1574047,1574568,135017,1275551,22393,88305114370221304490321,0,0,0,0⟩,⟨1574569,1574959,135017,1275600,22393,88313446666553212771162,0,0,0,0⟩,⟨1574960,1575252,135017,1275637,22393,88319738661002346136792,0,0,0,0⟩,⟨1575253,1575472,135017,1275665,22393,88324500319295685302710,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart2to2p2x3_block24 : CashPlan (FullCard 9 7 6) 0 9 7 2 1575473 1576021 :=
+  cashProof thin7_9Chart2to2p2x3_roof (zs:=[⟨1575473,1575637,135017,1275685,22393,88327901582372765201910,0,0,0,0⟩,⟨1575638,1575761,135017,1275701,22393,88330622639982648069664,0,0,0,0⟩,⟨1575762,1575854,135017,1275713,22393,88332663460692801305680,0,0,0,0⟩,⟨1575855,1575924,135017,1275721,22393,88334024020929308741349,0,0,0,0⟩,⟨1575925,1575980,135017,1275728,22393,88335214519728991719146,0,0,0,0⟩,⟨1575981,1576020,135017,1275733,22393,88336064880928493671460,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart2to2p2x3_block30 : CashPlan (FullCard 9 7 6) 0 9 7 2 1576021 1576124 :=
+  cashProof thin7_9Chart2to2p2x3_roof (zs:=[⟨1576021,1576051,135017,1275737,22393,88336745172833364825067,0,0,0,0⟩,⟨1576052,1576075,135017,1275740,22393,88337255393479174599257,0,0,0,0⟩,⟨1576076,1576091,135017,1275742,22393,88337595541393746967901,0,0,0,0⟩,⟨1576092,1576107,135017,1275744,22393,88337935689967679508244,0,0,0,0⟩,⟨1576108,1576115,135017,1275745,22393,88338105764500766149660,0,0,0,0⟩,⟨1576116,1576123,135017,1275746,22393,88338275839191856341585,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart2to2p2x3_block36 : CashPlan (FullCard 9 7 6) 0 9 7 2 1576124 1576140 :=
+  cashProof thin7_9Chart2to2p2x3_roof (zs:=[⟨1576124,1576131,135017,1275747,22393,88338445914054622044789,0,0,0,0⟩,⟨1576132,1576139,135702,1275748,22393,88338077211465641335263,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart2to2p2x3 : CashPlan (FullCard 9 7 6) 0 9 7 2 1388242 1576140 :=
+  ((((((thin7_9Chart2to2p2x3_block0.join thin7_9Chart2to2p2x3_block6).join thin7_9Chart2to2p2x3_block12).join thin7_9Chart2to2p2x3_block18).join thin7_9Chart2to2p2x3_block24).join thin7_9Chart2to2p2x3_block30).join thin7_9Chart2to2p2x3_block36)
+private def thin7_9Chart2to2p2x4_roof_nodes : List Node := unpackNodes 15806 1638756 17 27 11 7903 100653784 0xfede0d1cf0a91cb6bef6f546c66b85c9bba9111153907c474f4d8151864724000071c9388d81547bfa669a581f15a5a5c9c00000001edd []
+private theorem thin7_9Chart2to2p2x4_roof : FullCard 9 7 6 1413041 548668 10698649 21669 57726776830385456023617142 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 1413041 548668 10698649 21669 0 96686827 thin7_9Chart2to2p2x4_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart2to2p2x4_block0 : CashPlan (FullCard 9 7 6) 0 9 7 2 1576140 1633000 :=
+  cashProof thin7_9Chart2to2p2x4_roof (zs:=[⟨1576140,1591140,135704,1237755,21675,83054174946734981647128,0,0,0,0⟩,⟨1591141,1608016,135704,1239806,21675,83393718280611221187407,0,0,0,0⟩,⟨1608017,1626753,135704,1242084,21675,83771667512697370983527,0,0,0,0⟩,⟨1626754,1632999,135704,1242843,21675,83897782788867218738767,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart2to2p2x4 : CashPlan (FullCard 9 7 6) 0 9 7 2 1576140 1633000 :=
+  thin7_9Chart2to2p2x4_block0
+private def thin7_9Chart3to3p1x0_roof_nodes : List Node := unpackNodes 16530 1203375 17 28 11 8265 121782436 0x214d6bb3c88e9824243024825256a9306db05e3f6d8c90ffe7addc3fe1999a560000393ff1770ff917098ea85b43a57eecc1b600000002049 []
+private theorem thin7_9Chart3to3p1x0_roof : RegionCard 9 7 6 1560516 573828 9749262 24159 75532023875586550888391487 := by
+  have hp : pageMix 9 7 1560516 573828 9749262 24159 0 117648332 thin7_9Chart3to3p1x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart3to3p1x0_block0 : CashPlan (RegionCard 9 7 6) 1 9 7 3 1179639 1332963 :=
+  cashProof thin7_9Chart3to3p1x0_roof (zs:=[⟨1179639,1229922,170650,1322190,24460,101863308432710339437032,7,85925810124199774673,6013469362406040443,0⟩,⟨1229923,1258207,166523,1324006,24178,102592855367739317104524,8,39409802421150430,25314405749074612,0⟩,⟨1258208,1290027,160068,1328410,24190,103422449039549621964344,8,214990430796674911,112000153281203877,0⟩,⟨1290028,1310909,160068,1331243,24190,103965841795226791570245,8,2247242157930530421,991698129867086603,0⟩,⟨1310910,1324612,160068,1333102,24190,104323390579400950566597,8,3589720811894824228,1396483338916908930,0⟩,⟨1324613,1332962,160068,1333995,24159,104541098332472924958080,8,10375621949425396716,3705861980913924768,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p1x0_block6 : CashPlan (RegionCard 9 7 6) 1 9 7 3 1332963 1343232 :=
+  cashProof thin7_9Chart3to3p1x0_roof (zs:=[⟨1332963,1337658,160068,1334631,24159,104663869073430101964284,8,10841754017263958185,3678133208356295994,0⟩,⟨1337659,1340299,160068,1334989,24159,104733015788787918771625,8,11104536683160605932,3655409942626869841,0⟩,⟨1340300,1341785,160068,1335190,24159,104771851186036212485170,8,11252118969745102926,3640207113140765929,0⟩,⟨1341786,1342620,160068,1335303,24159,104793687952341657639006,8,11335262190534284693,3630999132780246560,0⟩,⟨1342621,1343011,160068,1335356,24159,104803930977869360269732,8,11374143146078013550,3626488717240701486,0⟩,⟨1343012,1343231,160068,1335386,24159,104809729124008965164602,8,11396202460519696590,3623957951779870710,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p1x0_block12 : CashPlan (RegionCard 9 7 6) 1 9 7 3 1343232 1343576 :=
+  cashProof thin7_9Chart3to3p1x0_roof (zs:=[⟨1343232,1343396,160068,1335408,24159,104813981386006699521081,8,11412380610611789278,3621919316407998736,0⟩,⟨1343397,1343458,160068,1335417,24159,104815720712537558086464,8,11419084711456994087,3621346238717139230,0⟩,⟨1343459,1343523,160068,1335425,24159,104817267250762806464719,8,11424968116824071202,3620379167543253977,0⟩,⟨1343524,1343553,160068,1335429,24159,104818040416390210755520,8,11427909874815788557,3620003540400803626,0⟩,⟨1343554,1343567,160068,1335431,24159,104818426956958710653615,8,11429380766039034885,3619859077836574063,0⟩,⟨1343568,1343575,160068,1335432,24159,104818620298234480007000,8,11430030771441271319,3619716127596817097,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p1x0_block18 : CashPlan (RegionCard 9 7 6) 1 9 7 3 1343576 1343583 :=
+  cashProof thin7_9Chart3to3p1x0_roof (zs:=[⟨1343576,1343582,160068,1335433,24159,104818813542022826184125,8,11430851669684998017,3619670856859404317,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p1x0 : CashPlan (RegionCard 9 7 6) 1 9 7 3 1179639 1343583 :=
+  (((thin7_9Chart3to3p1x0_block0.join thin7_9Chart3to3p1x0_block6).join thin7_9Chart3to3p1x0_block12).join thin7_9Chart3to3p1x0_block18)
+private def thin7_9Chart3to3p1x1_roof_nodes : List Node := unpackNodes 11856 853775 17 27 11 5928 87730178 0xbfa1eed5b5b6d1ddf6b9423549bc645798ab9140feba5bb8dfaa21a125bbca000052047cca21a31ea67473c914da38a457900000001729 []
+private theorem thin7_9Chart3to3p1x1_roof : RegionCard 9 7 6 1100008 411586 7113460 16795 19653200313277618886892468 := by
+  have hp : pageMix 9 7 1100008 411586 7113460 16795 0 84765432 thin7_9Chart3to3p1x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart3to3p1x1_block0 : CashPlan (RegionCard 9 7 6) 1 9 7 3 1343583 1406220 :=
+  cashProof thin7_9Chart3to3p1x1_roof (zs:=[⟨1343583,1355967,118774,942328,17004,26816653944311334110401,8,23139115685425644194,6233978444226021275,0⟩,⟨1355968,1369900,117060,942378,16843,26909672408346231036428,8,34743252030079331904,7513673569066076218,0⟩,⟨1369901,1381656,117060,943488,16843,26989040244989019189165,8,35101952854174128996,6017079747982668535,0⟩,⟨1381657,1391575,117060,944425,16843,27056152043519176635531,8,35405213724164972054,4729402042309130960,0⟩,⟨1391576,1399943,117060,945215,16843,27112817249819076366416,8,35661174264352128671,3625238925822143085,0⟩,⟨1399944,1406219,117060,945808,16843,27155400252893783000592,8,35853454822665462906,2786416759880689528,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p1x1_block6 : CashPlan (RegionCard 9 7 6) 1 9 7 3 1406220 1425351 :=
+  cashProof thin7_9Chart3to3p1x1_roof (zs:=[⟨1406220,1411514,117060,946308,16843,27191338032857707069816,8,36015728440050603781,2071552861858684554,0⟩,⟨1411515,1415485,117060,946683,16843,27218310911030376882973,8,36137538842219197434,1531141830141176704,0⟩,⟨1415486,1418835,117060,947000,16843,27241124131462064024087,8,36240495332021381707,1072378243600806647,0⟩,⟨1418836,1421347,117060,947237,16843,27258188928396100869065,8,36317556007142663772,726644825963833890,0⟩,⟨1421348,1423231,117060,947415,16843,27271009567225389114228,8,36375423686814108196,466376491590050573,0⟩,⟨1423232,1425350,113630,947500,16829,27286404036846884064768,8,37340826396170225640,176915383850263291,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p1x1_block12 : CashPlan (RegionCard 9 7 6) 1 9 7 3 1425351 1443860 :=
+  cashProof thin7_9Chart3to3p1x1_roof (zs:=[⟨1425351,1427137,113630,947668,16829,27298443382861105204405,0,0,0,0⟩,⟨1427138,1429481,113630,947889,16829,27314056310421838693891,9,12653021592428108,8467799541731358,0⟩,⟨1429482,1432336,113630,948159,16829,27333162325917405810204,9,101076617986827790,66542826584498367,0⟩,⟨1432337,1435547,113630,948462,16829,27354613949227178900666,9,200478318855810529,129527329964789480,0⟩,⟨1435548,1439459,113630,948831,16829,27380753066606300073885,9,321673774532824482,203030310489187394,0⟩,⟨1439460,1443859,113630,949246,16829,27410170280346862835020,9,458311255166650041,281578963559628126,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p1x1_block18 : CashPlan (RegionCard 9 7 6) 1 9 7 3 1443860 1477859 :=
+  cashProof thin7_9Chart3to3p1x1_roof (zs:=[⟨1443860,1448808,113630,949714,16829,27443369176750451763552,9,612717566584306248,364876227891322630,0⟩,⟨1448809,1454375,109514,950298,16836,27481991102773162174410,9,186327108457442714,107001759469192060,0⟩,⟨1454376,1460115,109514,950840,16836,27520501150088668960341,9,367590756227083202,203046833390952586,0⟩,⟨1460116,1466034,109514,951399,16836,27560256036433710120337,9,554794260061139937,293925996497387835,0⟩,⟨1466035,1472137,109514,951975,16836,27601259170401244456579,9,747903704687386761,378821968096490961,0⟩,⟨1472138,1477858,109514,952515,16836,27639735786965721219297,9,929165743404707691,450355304815350913,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p1x1_block24 : CashPlan (RegionCard 9 7 6) 1 9 7 3 1477859 1506245 :=
+  cashProof thin7_9Chart3to3p1x1_roof (zs:=[⟨1477859,1483221,109514,953021,16836,27675821585063478196747,9,1099209701521911736,510285662180744356,0⟩,⟨1483222,1488750,109514,953190,16795,27712929310359478978140,9,4198161091028324111,1860365224076829142,0⟩,⟨1488751,1493933,109514,953679,16795,27747920322858709909538,9,4364689553852880513,1847863543530480338,0⟩,⟨1493934,1498305,109514,954090,16795,27777352509046461712641,9,4504840465417960961,1832067668375679916,0⟩,⟨1498306,1502403,109514,954476,16795,27805012789127469557327,9,4636552771853393982,1813152062610652836,0⟩,⟨1502404,1506244,109514,954838,16795,27830969520852648050739,9,4760174276509726917,1791747727248259637,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p1x1_block30 : CashPlan (RegionCard 9 7 6) 1 9 7 3 1506245 1520607 :=
+  cashProof thin7_9Chart3to3p1x1_roof (zs:=[⟨1506245,1509485,109514,955143,16795,27852851460089893850069,9,4864377141649039160,1770829677599752258,0⟩,⟨1509486,1512523,109514,955429,16795,27873380434775424918156,9,4962175767127992607,1748925421341921314,0⟩,⟨1512524,1515085,109514,955671,16795,27890758632727754130795,9,5044974850694973142,1728802245379562882,0⟩,⟨1515086,1517246,109514,955874,16795,27905341896441236212058,9,5114490429949952908,1710462097143983350,0⟩,⟨1517247,1519069,109514,956046,16795,27917701871299481082226,9,5173390539210748938,1694183569410801559,0⟩,⟨1519070,1520606,109514,956191,16795,27928124368110083776579,9,5223034001034654207,1679817186840941223,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p1x1_block36 : CashPlan (RegionCard 9 7 6) 1 9 7 3 1520607 1526176 :=
+  cashProof thin7_9Chart3to3p1x1_roof (zs:=[⟨1520607,1521903,109514,956313,16795,27936895693124087953442,9,5264837812662029809,1667213368768741914,0⟩,⟨1521904,1523119,109514,956428,16795,27945165272100667421316,9,5304280282953420666,1655098778933490563,0⟩,⟨1523120,1524144,109514,956524,16795,27952069976968159785156,9,5337190663698871102,1644499070313588015,0⟩,⟨1524145,1524913,109514,956596,16795,27957249239761278443625,9,5361877828919376907,1636376617229602473,0⟩,⟨1524914,1525634,109514,956664,16795,27962141231122830251868,9,5385196931158326337,1628681881317498888,0⟩,⟨1525635,1526175,109514,956715,16795,27965810575838742342292,9,5402661088895921023,1622813937380804890,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p1x1_block42 : CashPlan (RegionCard 9 7 6) 1 9 7 3 1526176 1528287 :=
+  cashProof thin7_9Chart3to3p1x1_roof (zs:=[⟨1526176,1526631,109514,956758,16795,27968904612759044840549,9,5417437671233176757,1617828781480748147,0⟩,⟨1526632,1527143,106084,956807,16795,27973532257477756521992,9,5356382355055019624,1589133929823661961,0⟩,⟨1527144,1527527,106084,956843,16795,27976123272094871680009,9,5368732842647711759,1584933723295836507,0⟩,⟨1527528,1527815,106084,956870,16795,27978066653105990046872,9,5378021196945606940,1581767319891751253,0⟩,⟨1527816,1528084,106084,956895,16795,27979866172433686084960,9,5386574091141036327,1578755419046585476,0⟩,⟨1528085,1528286,106084,956914,16795,27981233838341484763413,9,5393118370067777827,1576517718117881068,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p1x1_block48 : CashPlan (RegionCard 9 7 6) 1 9 7 3 1528287 1529041 :=
+  cashProof thin7_9Chart3to3p1x1_roof (zs:=[⟨1528287,1528512,106084,956935,16795,27982745538983664785502,9,5400299459469917592,1573961181264265379,0⟩,⟨1528513,1528681,106084,956951,16795,27983897294262986380057,9,5405789930844068726,1572076398383703534,0⟩,⟨1528682,1528808,106084,956963,16795,27984761136081184090408,9,5409907905882761864,1570653041461659393,0⟩,⟨1528809,1528903,106084,956972,16795,27985409041309560045895,9,5413021328080107444,1569595299573338345,0⟩,⟨1528904,1528974,106084,956979,16795,27985912883256484143786,9,5415398701271639362,1568817932784922929,0⟩,⟨1528975,1529040,106084,956985,16795,27986344873847135939439,9,5417457796570832258,1568050490465577958,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p1x1_block54 : CashPlan (RegionCard 9 7 6) 1 9 7 3 1529041 1529379 :=
+  cashProof thin7_9Chart3to3p1x1_roof (zs:=[⟨1529041,1529106,106084,956991,16795,27986776868808453087099,9,5419516919311608731,1567282019245197517,0⟩,⟨1529107,1529172,106084,956998,16795,27987280658623659818402,9,5421944134535565996,1566618867974326747,0⟩,⟨1529173,1529237,105570,957004,16795,27987872255389093354810,9,5412523923906101889,1562554924153480090,0⟩,⟨1529238,1529298,105570,957009,16795,27988232373613047486002,9,5414215412347597743,1561783374980547508,0⟩,⟨1529299,1529340,105570,957013,16795,27988520343901183064493,9,5415588226903140890,1561311705919005492,0⟩,⟨1529341,1529378,105570,957017,16795,27988808233454173339089,9,5416961053028775570,1560922256560087772,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p1x1_block60 : CashPlan (RegionCard 9 7 6) 1 9 7 3 1529379 1529490 :=
+  cashProof thin7_9Chart3to3p1x1_roof (zs:=[⟨1529379,1529404,105570,957019,16795,27988952323601676617322,9,5417647469733745126,1560582716882837531,0⟩,⟨1529405,1529426,105227,957022,16795,27989273815377001541973,9,5411044853384645599,1558226684501674256,0⟩,⟨1529427,1529446,105227,957023,16795,27989346023357652405658,9,5411412339974575624,1557919652167820824,0⟩,⟨1529447,1529467,105227,957025,16795,27989490012920970885323,9,5412098766745562529,1557683715256446637,0⟩,⟨1529468,1529478,105227,957026,16795,27989562000919130259614,9,5412417705542498743,1557548396571025925,0⟩,⟨1529479,1529489,105227,957027,16795,27989634023614488150505,9,5412785195024855809,1557427020664748379,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p1x1_block66 : CashPlan (RegionCard 9 7 6) 1 9 7 3 1529490 1529521 :=
+  cashProof thin7_9Chart3to3p1x1_roof (zs:=[⟨1529490,1529499,105227,957028,16795,27989705991202630817602,9,5413104135267970899,1557312296178835148,0⟩,⟨1529500,1529510,105227,957029,16795,27989778014140984089495,9,5413471627580671784,1557190862843887849,0⟩,⟨1529511,1529520,105227,957030,16795,27989849981967396567607,9,5413790569270010026,1557076087038733199,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p1x1 : CashPlan (RegionCard 9 7 6) 1 9 7 3 1343583 1529521 :=
+  (((((((((((thin7_9Chart3to3p1x1_block0.join thin7_9Chart3to3p1x1_block6).join thin7_9Chart3to3p1x1_block12).join thin7_9Chart3to3p1x1_block18).join thin7_9Chart3to3p1x1_block24).join thin7_9Chart3to3p1x1_block30).join thin7_9Chart3to3p1x1_block36).join thin7_9Chart3to3p1x1_block42).join thin7_9Chart3to3p1x1_block48).join thin7_9Chart3to3p1x1_block54).join thin7_9Chart3to3p1x1_block60).join thin7_9Chart3to3p1x1_block66)
+private def thin7_9Chart3to3p1x2_roof_nodes : List Node := unpackNodes 20590 1631770 18 28 11 10295 146660360 0xa67a3f496ce97c25f0541b82e419861e299e324a61ba5d5009495466083fd217c0000480660946604b0f6298c91412a57f91e29400000002837 []
+private theorem thin7_9Chart3to3p1x2_roof : RegionCard 9 7 6 1856525 714771 11571261 28227 171919636400150418645475003 := by
+  have hp : pageMix 9 7 1856525 714771 11571261 28227 0 141507175 thin7_9Chart3to3p1x2_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart3to3p1x2_block0 : CashPlan (RegionCard 9 7 6) 1 9 7 3 1529521 1593225 :=
+  cashProof thin7_9Chart3to3p1x2_roof (zs:=[⟨1529521,1541770,191069,1616809,28306,240520040678388552069712,9,314333736733132088760,75717613753320155627,0⟩,⟨1541771,1553253,191069,1618632,28306,241198736374362521682678,9,318109243281098735069,62692557661557784842,0⟩,⟨1553254,1565093,191069,1620512,28306,241899957947020242489678,9,322009375209851625794,48917310138633427787,0⟩,⟨1565094,1575082,191069,1622097,28306,242492187077489147163459,9,325302646950371367211,37021938969106214025,0⟩,⟨1575083,1584446,191069,1623584,28306,243048647595959227569966,9,328396939298261483202,25643483533612871403,0⟩,⟨1584447,1593224,191069,1624977,28306,243570691909608684618110,9,331299154713826266451,14776419513374544934,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p1x2_block6 : CashPlan (RegionCard 9 7 6) 1 9 7 3 1593225 1633000 :=
+  cashProof thin7_9Chart3to3p1x2_roof (zs:=[⟨1593225,1600629,191069,1626153,28306,244011972733020723754412,9,333752242338062034824,5458053065884673855,0⟩,⟨1600630,1608959,191069,1627475,28306,244503475212408173873621,0,0,0,0⟩,⟨1608960,1618329,191069,1628962,28306,245050828876296592583535,10,193575508593971517,121775553503953692,0⟩,⟨1618330,1628869,191069,1630635,28306,245668760545907608534748,10,3746876562449495351,2206455542838634669,0⟩,⟨1628870,1632999,191069,1631291,28306,245911345994590185964458,10,5142244132049962465,2947143175671838419,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p1x2 : CashPlan (RegionCard 9 7 6) 1 9 7 3 1529521 1633000 :=
+  (thin7_9Chart3to3p1x2_block0.join thin7_9Chart3to3p1x2_block6)
+private def thin7_9Chart3to3p2x0_roof_nodes : List Node := unpackNodes 23522 2165205 18 28 11 11761 157583575 0xbcd0202ac469b1612516f8534c406f2274629f5919f9575c0cfa75065048d437c000053a59da50650d086b2ce5b3164d2092274400000002df0 []
+private theorem thin7_9Chart3to3p2x0_roof : FullCard 9 7 6 2228486 816528 17216446 35455 304030249981652601553137495 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 2228486 816528 17216446 35455 0 151687160 thin7_9Chart3to3p2x0_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart3to3p2x0_block0 : CashPlan (FullCard 9 7 6) 0 9 7 3 1179639 1221921 :=
+  cashProof thin7_9Chart3to3p2x0_roof (zs:=[⟨1179639,1221012,247841,1890135,35455,419932200857691769588568,0,0,0,0⟩,⟨1221013,1221860,247841,1890303,35455,420024239146561350370968,0,0,0,0⟩,⟨1221861,1221920,247586,1890315,35455,420031465694043221078964,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p2x0 : CashPlan (FullCard 9 7 6) 0 9 7 3 1179639 1221921 :=
+  thin7_9Chart3to3p2x0_block0
+private def thin7_9Chart3to3p2x1_roof_nodes : List Node := unpackNodes 20242 1905081 18 28 11 10121 134361439 0xa2ccec49441d74f68593c492d654311da6ddcf4845b2e34f49f91452fc3ea56b00000482724745300b4423e4c5ad13528bc1da6c00000002789 []
+private theorem thin7_9Chart3to3p2x1_roof : FullCard 9 7 6 1914777 702689 14544940 29598 166150090802661182627505190 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 1914777 702689 14544940 29598 0 129286074 thin7_9Chart3to3p2x1_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart3to3p2x1_block0 : CashPlan (FullCard 9 7 6) 0 9 7 3 1221921 1375161 :=
+  cashProof thin7_9Chart3to3p2x1_roof (zs:=[⟨1221921,1299869,184787,1631916,29721,234168628247437087991196,0,0,0,0⟩,⟨1299870,1343715,181860,1638553,29635,236739851313125121879923,0,0,0,0⟩,⟨1343716,1362212,181860,1641627,29635,237834682643572325402645,0,0,0,0⟩,⟨1362213,1370016,181860,1642924,29635,238297397587040668064085,0,0,0,0⟩,⟨1370017,1373308,181860,1643471,29635,238492682319447254043881,0,0,0,0⟩,⟨1373309,1375160,188886,1644098,29675,238592438081427040054932,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p2x1_block6 : CashPlan (FullCard 9 7 6) 0 9 7 3 1375161 1376126 :=
+  cashProof thin7_9Chart3to3p2x1_roof (zs:=[⟨1375161,1375768,188886,1644199,29675,238628507497082484555615,0,0,0,0⟩,⟨1375769,1375996,189178,1644285,29681,238641653067692014509753,0,0,0,0⟩,⟨1375997,1376081,189178,1644307,29682,238646653118247750255613,0,0,0,0⟩,⟨1376082,1376113,189178,1644312,29682,238648438863592788068322,0,0,0,0⟩,⟨1376114,1376119,189178,1644313,29682,238648796013485904647053,0,0,0,0⟩,⟨1376120,1376125,189178,1644314,29682,238649153163643882103524,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p2x1 : CashPlan (FullCard 9 7 6) 0 9 7 3 1221921 1376126 :=
+  (thin7_9Chart3to3p2x1_block0.join thin7_9Chart3to3p2x1_block6)
+private def thin7_9Chart3to3p2x2_roof_nodes : List Node := unpackNodes 21799 2013496 18 28 11 10900 145829432 0xaf59bc19fa9591a6835549d30e69921feee0170409d4575552dc24a824437da4c00004d8d2c04a824c16543cd4e214b0cd71feec00000002a93 []
+private theorem thin7_9Chart3to3p2x2_roof : FullCard 9 7 6 2019169 756741 16076649 31879 219005525151304271229794236 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 2019169 756741 16076649 31879 0 140364695 thin7_9Chart3to3p2x2_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart3to3p2x2_block0 : CashPlan (FullCard 9 7 6) 0 9 7 3 1376126 1384666 :=
+  cashProof thin7_9Chart3to3p2x2_roof (zs:=[⟨1376126,1381550,213712,1739550,31879,307417276345128442747797,0,0,0,0⟩,⟨1381551,1383585,213712,1739914,31879,307575833097560196859323,0,0,0,0⟩,⟨1383586,1384252,213712,1740034,31879,307628113716708121368453,0,0,0,0⟩,⟨1384253,1384502,213712,1740078,31879,307647284415303073139265,0,0,0,0⟩,⟨1384503,1384596,213712,1740095,31879,307654691439696263465288,0,0,0,0⟩,⟨1384597,1384665,213712,1740107,31879,307659919982391730410326,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p2x2_block6 : CashPlan (FullCard 9 7 6) 0 9 7 3 1384666 1384700 :=
+  cashProof thin7_9Chart3to3p2x2_roof (zs:=[⟨1384666,1384688,213712,1740111,31879,307661662840051636302104,0,0,0,0⟩,⟨1384689,1384694,213397,1740113,31879,307663206086777152455137,0,0,0,0⟩,⟨1384695,1384699,213397,1740113,31879,307663206086777152455137,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p2x2 : CashPlan (FullCard 9 7 6) 0 9 7 3 1376126 1384700 :=
+  (thin7_9Chart3to3p2x2_block0.join thin7_9Chart3to3p2x2_block6)
+private def thin7_9Chart3to3p2x3_roof_nodes : List Node := unpackNodes 24119 2251829 18 28 11 12060 160634896 0xc26e30cb0a89bc67b2178df361915923552383a72606335e72bfa527104aa863c000055e738e52710d671cf8eb8c16f7afb2355000000002f1c []
+private theorem thin7_9Chart3to3p2x3_roof : FullCard 9 7 6 2230423 837297 17637980 34181 327353881738218949339562876 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 2230423 837297 17637980 34181 0 154587931 thin7_9Chart3to3p2x3_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart3to3p2x3_block0 : CashPlan (FullCard 9 7 6) 0 9 7 3 1384700 1460031 :=
+  cashProof thin7_9Chart3to3p2x3_roof (zs:=[⟨1384700,1390132,224924,1914915,34181,460126119063848692133217,0,0,0,0⟩,⟨1390133,1398281,221084,1916591,34195,461058901861816210654575,0,0,0,0⟩,⟨1398282,1409740,221084,1918788,34195,462356882008288605827659,0,0,0,0⟩,⟨1409741,1423704,221084,1921466,34195,463948783520630896358183,0,0,0,0⟩,⟨1423705,1439413,221084,1924478,34195,465742572787229739248475,0,0,0,0⟩,⟨1439414,1460030,214106,1928787,34237,468106249039609432434712,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p2x3_block6 : CashPlan (FullCard 9 7 6) 0 9 7 3 1460031 1540252 :=
+  cashProof thin7_9Chart3to3p2x3_roof (zs:=[⟨1460031,1479358,214106,1932498,34237,470327097316269967673069,0,0,0,0⟩,⟨1479359,1495665,214106,1935629,34237,472204974383624014206286,0,0,0,0⟩,⟨1495666,1510952,214106,1938564,34237,473968723752220859394213,0,0,0,0⟩,⟨1510953,1522417,214106,1940765,34237,475293557701941376855280,0,0,0,0⟩,⟨1522418,1532090,214106,1942622,34237,476412776707573142369777,0,0,0,0⟩,⟨1532091,1540251,214106,1944189,34237,477358240325209265245196,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p2x3_block12 : CashPlan (FullCard 9 7 6) 0 9 7 3 1540252 1561555 :=
+  cashProof thin7_9Chart3to3p2x3_roof (zs:=[⟨1540252,1546372,214106,1945364,34237,478067804804951343471163,0,0,0,0⟩,⟨1546373,1550963,214106,1946246,34237,478600778273674595888400,0,0,0,0⟩,⟨1550964,1554836,214106,1946990,34237,479050592824532167041811,0,0,0,0⟩,⟨1554837,1557741,214106,1947547,34237,479387487552851709924027,0,0,0,0⟩,⟨1557742,1559920,210618,1947966,34237,479649999200271631180585,0,0,0,0⟩,⟨1559921,1561554,210618,1947774,34181,479838822846253631178034,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p2x3_block18 : CashPlan (FullCard 9 7 6) 0 9 7 3 1561555 1565818 :=
+  cashProof thin7_9Chart3to3p2x3_roof (zs:=[⟨1561555,1562779,210618,1948009,34181,479981070159242493750292,0,0,0,0⟩,⟨1562780,1563698,210618,1948185,34181,480087618286724134405894,0,0,0,0⟩,⟨1563699,1564473,210618,1948334,34181,480177830410838567902784,0,0,0,0⟩,⟨1564474,1565054,210618,1948445,34181,480245040590701962788829,0,0,0,0⟩,⟨1565055,1565490,210618,1948529,34181,480295905625271029175057,0,0,0,0⟩,⟨1565491,1565817,210618,1948591,34181,480333450594450505964471,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p2x3_block24 : CashPlan (FullCard 9 7 6) 0 9 7 3 1565818 1566631 :=
+  cashProof thin7_9Chart3to3p2x3_roof (zs:=[⟨1565818,1566062,210618,1948638,34181,480361913276694029659102,0,0,0,0⟩,⟨1566063,1566246,210618,1948674,34181,480383714901844234383034,0,0,0,0⟩,⟨1566247,1566384,210618,1948700,34181,480399460827956019993383,0,0,0,0⟩,⟨1566385,1566487,210618,1948720,34181,480411573254556614111213,0,0,0,0⟩,⟨1566488,1566564,210618,1948734,34181,480420052044103456749034,0,0,0,0⟩,⟨1566565,1566630,210618,1948747,34181,480427925078235128062602,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p2x3_block30 : CashPlan (FullCard 9 7 6) 0 9 7 3 1566631 1566888 :=
+  cashProof thin7_9Chart3to3p2x3_roof (zs:=[⟨1566631,1566696,210618,1948760,34181,480435798566222096376048,0,0,0,0⟩,⟨1566697,1566757,210618,1948771,34181,480442460439448812116831,0,0,0,0⟩,⟨1566758,1566804,210618,1948780,34181,480447911451283512740053,0,0,0,0⟩,⟨1566805,1566840,210618,1948787,34181,480452150802512186666417,0,0,0,0⟩,⟨1566841,1566866,210618,1948792,34181,480455179255672538666324,0,0,0,0⟩,⟨1566867,1566887,210618,1948796,34181,480457601869360826656155,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p2x3_block36 : CashPlan (FullCard 9 7 6) 0 9 7 3 1566888 1566940 :=
+  cashProof thin7_9Chart3to3p2x3_roof (zs:=[⟨1566888,1566903,210618,1948799,34181,480459418638992567841925,0,0,0,0⟩,⟨1566904,1566913,210618,1948801,34181,480460629950418399293263,0,0,0,0⟩,⟨1566914,1566919,209572,1948803,34181,480464502292495485634122,0,0,0,0⟩,⟨1566920,1566929,209572,1948804,34181,480465108152849755962633,0,0,0,0⟩,⟨1566930,1566934,209572,1948805,34181,480465713630068352663048,0,0,0,0⟩,⟨1566935,1566939,209572,1948806,34181,480466319491186696262584,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p2x3_block42 : CashPlan (FullCard 9 7 6) 0 9 7 3 1566940 1566945 :=
+  cashProof thin7_9Chart3to3p2x3_roof (zs:=[⟨1566940,1566944,209572,1948807,34181,480466924969163875851825,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p2x3 : CashPlan (FullCard 9 7 6) 0 9 7 3 1384700 1566945 :=
+  (((((((thin7_9Chart3to3p2x3_block0.join thin7_9Chart3to3p2x3_block6).join thin7_9Chart3to3p2x3_block12).join thin7_9Chart3to3p2x3_block18).join thin7_9Chart3to3p2x3_block24).join thin7_9Chart3to3p2x3_block30).join thin7_9Chart3to3p2x3_block36).join thin7_9Chart3to3p2x3_block42)
+private def thin7_9Chart3to3p2x4_roof_nodes : List Node := unpackNodes 25843 2623041 18 28 11 12921 166103181 0xd069ad3bd461dccc03993c839e207825daa61d7aba2b3365859bc5853c4fd1fe800005cd343758538e9a25bcfc5d193ec0125dac00000003278 []
+private theorem thin7_9Chart3to3p2x4_roof : FullCard 9 7 6 2320589 897094 17796131 35439 415252278985519188523545605 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 2320589 897094 17796131 35439 0 159618936 thin7_9Chart3to3p2x4_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart3to3p2x4_block0 : CashPlan (FullCard 9 7 6) 0 9 7 3 1566945 1633000 :=
+  cashProof thin7_9Chart3to3p2x4_roof (zs:=[⟨1566945,1576545,221972,2028777,35483,596978321132059063097629,0,0,0,0⟩,⟨1576546,1589146,221972,2031284,35483,598787984215500523059109,0,0,0,0⟩,⟨1589147,1604503,221972,2034340,35483,600997620649306517199187,0,0,0,0⟩,⟨1604504,1621779,221972,2037778,35483,603497882216745721351804,0,0,0,0⟩,⟨1621780,1632999,221972,2040011,35483,605127766119508719814180,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart3to3p2x4 : CashPlan (FullCard 9 7 6) 0 9 7 3 1566945 1633000 :=
+  thin7_9Chart3to3p2x4_block0
+private def thin7_9Chart4to4p1x0_roof_nodes : List Node := unpackNodes 22914 1706286 18 28 11 11457 167297776 0xb89f2efa7d21a5daad56605337cef82190618b9239ec4658c989d4e50c46fec5c00004f92c204e50cc258a30dfc2145c6962190800000002cbf []
+private theorem thin7_9Chart4to4p1x0_roof : RegionCard 9 7 6 2163582 795417 13264074 33489 278304723129848354950390628 := by
+  have hp : pageMix 9 7 2163582 795417 13264074 33489 0 161565831 thin7_9Chart4to4p1x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart4to4p1x0_block0 : CashPlan (RegionCard 9 7 6) 1 9 7 4 1179639 1332579 :=
+  cashProof thin7_9Chart4to4p1x0_roof (zs:=[⟨1179639,1234062,274321,1833901,33907,376586983966381812952350,7,314720458151181473806,17055201829893814151,0⟩,⟨1234063,1264675,264379,1836647,33489,379506675504926754044704,8,15484260925220147189,9564075760760767259,0⟩,⟨1264676,1290504,264379,1841498,33489,381977108591340826928948,8,24430082588835285816,12682499234578767303,0⟩,⟨1290505,1309876,264379,1845136,33489,383836420730848077907256,8,31144028107794475954,13866448915974960538,0⟩,⟨1309877,1324405,244495,1847864,33489,385283356683307913317115,8,31719002481226438628,12364462686725944839,0⟩,⟨1324406,1332578,234553,1849399,33489,386094014635657628623143,8,32643061671597906450,11706942748999044712,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p1x0_block6 : CashPlan (RegionCard 9 7 6) 1 9 7 4 1332579 1340922 :=
+  cashProof thin7_9Chart4to4p1x0_roof (zs:=[⟨1332579,1336792,234553,1850191,33489,386501229543245325353979,8,34138544996810726316,11694493639807141201,0⟩,⟨1336793,1338963,234553,1850598,33489,386710598226342482297526,8,34908039633700837589,11668993396993906772,0⟩,⟨1338964,1339980,234553,1850789,33489,386808876879210885873676,8,35269787913785065168,11653087123065002686,0⟩,⟨1339981,1340552,234553,1850897,33489,386864454496636186144175,8,35474284966248769705,11643247522339035588,0⟩,⟨1340553,1340820,234553,1850947,33489,386890187004666791710920,8,35568979537577329233,11637964297855692607,0⟩,⟨1340821,1340921,234553,1850966,33489,386899965366764796032281,8,35604730377125473585,11635943817667833127,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p1x0_block12 : CashPlan (RegionCard 9 7 6) 1 9 7 4 1340922 1341132 :=
+  cashProof thin7_9Chart4to4p1x0_roof (zs:=[⟨1340922,1340997,234553,1850980,33489,386907170906821242124480,8,35631248459633545896,11634280059441884464,0⟩,⟨1340998,1341063,234553,1850993,33489,386913861378724215867257,8,35656109759399672545,11633420607039240238,0⟩,⟨1341064,1341099,234553,1850999,33489,386916949993222043974374,8,35667475355171970050,11632230646284932081,0⟩,⟨1341100,1341115,234553,1851002,33489,386918493874873070240105,8,35672921742724965289,11631829573833091194,0⟩,⟨1341116,1341125,234553,1851004,33489,386919523146963590448127,8,35676710344887222485,11631703960595993973,0⟩,⟨1341126,1341131,234553,1851005,33489,386920038079136597351002,8,35678841147532388401,11631582043873845844,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p1x0_block18 : CashPlan (RegionCard 9 7 6) 1 9 7 4 1341132 1341180 :=
+  cashProof thin7_9Chart4to4p1x0_roof (zs:=[⟨1341132,1341157,237867,1851010,33489,386915293142904323060439,8,36258973442849043156,11817113479956848152,0⟩,⟨1341158,1341168,237867,1851012,33489,386916322495401658128152,8,36262736614729850739,11816818285280924871,0⟩,⟨1341169,1341173,237867,1851013,33489,386916837266116711344081,8,36264859977343845064,11816818521136222463,0⟩,⟨1341174,1341179,237867,1851014,33489,386917351849627072294593,8,36266499806089311503,11816522781133676007,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p1x0 : CashPlan (RegionCard 9 7 6) 1 9 7 4 1179639 1341180 :=
+  (((thin7_9Chart4to4p1x0_block0.join thin7_9Chart4to4p1x0_block6).join thin7_9Chart4to4p1x0_block12).join thin7_9Chart4to4p1x0_block18)
+private def thin7_9Chart4to4p1x1_roof_nodes : List Node := unpackNodes 20171 1441586 18 28 11 10085 149684865 0xa3053ff93bc1733f6593b2a2d543351d8c1d7e6dedb15a4dfd6b244f143e76104000045b41cb44f14a9913f8c4fa11b28ca1d8c000000002765 []
+private theorem thin7_9Chart4to4p1x1_roof : RegionCard 9 7 6 1872679 700211 12170535 28569 164866377712942108453150467 := by
+  have hp : pageMix 9 7 1872679 700211 12170535 28569 0 144641434 thin7_9Chart4to4p1x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart4to4p1x1_block0 : CashPlan (RegionCard 9 7 6) 1 9 7 4 1341180 1403121 :=
+  cashProof thin7_9Chart4to4p1x1_roof (zs:=[⟨1341180,1353204,215110,1603619,28926,224804838809208870179759,8,191182614279308810396,53522146975440654668,0⟩,⟨1353205,1366732,215110,1603911,28686,225558257040013664934124,8,276929119749137296874,63236149246915277827,0⟩,⟨1366733,1378146,215110,1605747,28686,226204224633594103896797,8,279748883103488526902,51699502528501911828,0⟩,⟨1378147,1387775,215110,1607296,28686,226750121495741634863089,8,282139582777629406328,41777847994534456884,0⟩,⟨1387776,1394997,215110,1608458,28686,227160176284501953880604,8,283940499280380860749,34222030924849065000,0⟩,⟨1394998,1403120,208691,1609179,28614,227627421954354849013958,8,310440368722945576434,27796387995395578651,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p1x1_block6 : CashPlan (RegionCard 9 7 6) 1 9 7 4 1403121 1423151 :=
+  cashProof thin7_9Chart4to4p1x1_roof (zs:=[⟨1403121,1409212,208691,1610156,28614,227973660390317411711201,8,312009865412421388252,20686078875991377745,0⟩,⟨1409213,1413781,205774,1611004,28628,228239850002079905258181,8,308220613700665165841,15062768105008016355,0⟩,⟨1413782,1417208,205774,1611554,28628,228434995258172831579097,8,309103937578243521755,11065030480324696381,0⟩,⟨1417209,1419778,205774,1611967,28628,228581596566835007590325,8,309767665034179267583,8051898458644476048,0⟩,⟨1419779,1421705,205774,1612276,28628,228691324503284955477301,8,310264077827514192538,5784074967739341197,0⟩,⟨1421706,1423150,205774,1612508,28628,228773728922077633126088,8,310637003844715338861,4078722256597557816,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p1x1_block12 : CashPlan (RegionCard 9 7 6) 1 9 7 4 1423151 1426843 :=
+  cashProof thin7_9Chart4to4p1x1_roof (zs:=[⟨1423151,1424234,205774,1612682,28628,228835544742932448502156,8,310916742476415219182,2796713557279156062,0⟩,⟨1424235,1425047,205774,1612813,28628,228882087629717017906301,8,311127556735560307765,1833694744706881238,0⟩,⟨1425048,1425657,204899,1612894,28626,228918024017448942278304,8,311936079345007713667,1112595497846917008,0⟩,⟨1425658,1426114,204899,1612968,28626,228944319394430241670534,8,312055120778735697363,569009200028364804,0⟩,⟨1426115,1426457,204899,1613023,28626,228963868275037276595137,8,312143422720246114066,160748909253056432,0⟩,⟨1426458,1426842,204899,1613085,28626,228985606901714989024250,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p1x1_block18 : CashPlan (RegionCard 9 7 6) 1 9 7 4 1426843 1432361 :=
+  cashProof thin7_9Chart4to4p1x1_roof (zs:=[⟨1426843,1427419,204608,1613161,28624,229018177305995024166098,9,202129489802668364,136861335950867563,0⟩,⟨1427420,1428122,204608,1613273,28624,229057219554857187159830,9,376159651086291512,253687932411765371,0⟩,⟨1428123,1428912,204608,1613400,28624,229101495780693875406473,9,573752906082489405,385218835762567387,0⟩,⟨1428913,1429873,204608,1613555,28624,229155541482027294941245,9,814624997737513534,543954481044645620,0⟩,⟨1429874,1431044,204608,1613743,28624,229221104669661428822171,9,1107160548022468502,734345317099619458,0⟩,⟨1431045,1432360,204608,1613954,28624,229294703291857777812957,9,1435879093980803837,945165836108976695,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p1x1_block24 : CashPlan (RegionCard 9 7 6) 1 9 7 4 1432361 1445512 :=
+  cashProof thin7_9Chart4to4p1x1_roof (zs:=[⟨1432361,1433963,204608,1614211,28624,229384368117259961368217,9,1836174940262915126,1197432001353325384,0⟩,⟨1433964,1435765,204608,1614500,28624,229485224402943172146005,9,2287099996907987555,1475773817356044780,0⟩,⟨1435766,1437791,204608,1614826,28624,229599027735782365363063,9,2796075672920725280,1782585704181198930,0⟩,⟨1437792,1440069,204608,1615191,28624,229726489308062476759115,9,3366422166773354696,2116945628837918096,0⟩,⟨1440070,1442630,204608,1615602,28624,229870069294719387651759,9,4009867160804646203,2482396324380275015,0⟩,⟨1442631,1445511,204608,1616065,28624,230031885144830678631323,9,4735415660509191726,2879520162061568096,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p1x1_block30 : CashPlan (RegionCard 9 7 6) 1 9 7 4 1445512 1469168 :=
+  cashProof thin7_9Chart4to4p1x1_roof (zs:=[⟨1445512,1448752,204608,1616585,28624,230213710411250844597105,9,5551855315716716516,3307342275709477684,0⟩,⟨1448753,1452398,195856,1617170,28624,230432172577728513128924,9,5522330869143719425,3212947309494254300,0⟩,⟨1452399,1456498,194981,1617921,28635,230663956449591197250949,9,2657125244265198410,1504383905423554296,0⟩,⟨1456499,1460725,194981,1618600,28635,230901793992008204927024,9,3755768679808071563,2065841833916494929,0⟩,⟨1460726,1465083,194981,1619300,28635,231147155251768236235022,9,4891534545980047413,2609245110199081306,0⟩,⟨1465084,1469167,194981,1619956,28635,231377248719167429112908,9,5958690816940971663,3085656431995086526,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p1x1_block36 : CashPlan (RegionCard 9 7 6) 1 9 7 4 1469168 1492132 :=
+  cashProof thin7_9Chart4to4p1x1_roof (zs:=[⟨1469168,1473378,194981,1620632,28635,231614514213993773703765,9,7061229370635555669,3543167072123183142,0⟩,⟨1473379,1477325,194981,1621266,28635,231837183135641919180130,9,8097921324683527448,3941428679419311335,0⟩,⟨1477326,1481394,194981,1621353,28569,232065610113229058825153,9,32345158625502153230,15241007552106006512,0⟩,⟨1481395,1485208,194981,1621964,28569,232280810594816184332869,9,33360056809935507745,15233862612166441959,0⟩,⟨1485209,1488782,194981,1622537,28569,232482745473752478210855,9,34314367482866393070,15201815617581198474,0⟩,⟨1488783,1492131,194981,1623074,28569,232672097916927166114156,9,35210402125913153153,15148945632061443246,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p1x1_block42 : CashPlan (RegionCard 9 7 6) 1 9 7 4 1492132 1507037 :=
+  cashProof thin7_9Chart4to4p1x1_roof (zs:=[⟨1492132,1495270,194981,1623576,28569,232849201517787352273407,9,36049927592811743899,15078469699254747282,0⟩,⟨1495271,1498212,194981,1624048,28569,233015800648504314930154,9,36840834519261908687,14995820642636576479,0⟩,⟨1498213,1500693,194981,1624445,28569,233155988895494351599571,9,37507395385168789170,14912159993089472632,0⟩,⟨1500694,1503019,194981,1624818,28569,233287752065077785527940,9,38134198690308889875,14822999740396137052,0⟩,⟨1503020,1505198,194981,1625167,28569,233411081381458996561578,9,38721271160804467409,14729338522388839268,0⟩,⟨1505199,1507036,194981,1625462,28569,233515360870599285084585,9,39217422292873098414,14643101860147166720,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p1x1_block48 : CashPlan (RegionCard 9 7 6) 1 9 7 4 1507037 1513984 :=
+  cashProof thin7_9Chart4to4p1x1_roof (zs:=[⟨1507037,1508586,194981,1625710,28569,233603050480867499741574,9,39634797196259771279,14564590507185759610,0⟩,⟨1508587,1510038,194981,1625943,28569,233685455117323352581274,9,40027200009156394952,14487078409075700531,0⟩,⟨1510039,1511263,194981,1626139,28569,233754789285725284584825,9,40357248464550430862,14417943536569753652,0⟩,⟨1511264,1512296,194981,1626304,28569,233813168045410329520902,9,40635003578606298479,14357048154642163715,0⟩,⟨1512297,1513167,194981,1626444,28569,233862708083221390932596,9,40870850511647387359,14304579405186218806,0⟩,⟨1513168,1513983,194981,1626575,28569,233909069688611733500193,9,41091727606257524865,14253975167922269853,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p1x1_block54 : CashPlan (RegionCard 9 7 6) 1 9 7 4 1513984 1516772 :=
+  cashProof thin7_9Chart4to4p1x1_roof (zs:=[⟨1513984,1514671,194981,1626685,28569,233948004386408381999176,9,41277095103938597194,14209943571681742491,0⟩,⟨1514672,1515251,194981,1626778,28569,233980924983676883723870,9,41433680295182403200,14172176146192665797,0⟩,⟨1515252,1515740,194981,1626856,28569,234008538490635805908304,9,41565153347206399478,14139610728799735564,0⟩,⟨1515741,1516107,194981,1626915,28569,234029426529765894224509,9,41664763840648767755,14115165755936341917,0⟩,⟨1516108,1516450,194981,1626970,28569,234048899763924502485033,9,41757329266034711144,14091888011356455826,0⟩,⟨1516451,1516771,194981,1627021,28569,234066958074490523704466,9,41843465976379352044,14069718584014732307,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p1x1_block60 : CashPlan (RegionCard 9 7 6) 1 9 7 4 1516772 1518120 :=
+  cashProof thin7_9Chart4to4p1x1_roof (zs:=[⟨1516772,1517012,194981,1627060,28569,234080767360583304262723,9,41909066374680340040,14053247721099474376,0⟩,⟨1517013,1517193,194981,1627089,28569,234091036343944888816681,9,41958117506240162631,14040725486755011697,0⟩,⟨1517194,1517464,186229,1627132,28569,234119453228381451501208,9,41590199178586212367,13874611276877294326,0⟩,⟨1517465,1517717,186229,1627173,28569,234133974144510549763966,9,41659470263423523575,13857513990403243378,0⟩,⟨1517718,1517907,186229,1627203,28569,234144600384302033493999,9,41710060197335907293,13844110976066589193,0⟩,⟨1517908,1518119,186229,1627237,28569,234156643305446650839997,9,41767397744837883487,13829364097819113819,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p1x1_block66 : CashPlan (RegionCard 9 7 6) 1 9 7 4 1518120 1518686 :=
+  cashProof thin7_9Chart4to4p1x1_roof (zs:=[⟨1518120,1518278,186229,1627263,28569,234165852372619726959163,9,41811245738534916213,13818522294216873439,0⟩,⟨1518279,1518397,186229,1627282,28569,234172582716423218071083,9,41843154844842006793,13810073524554769843,0⟩,⟨1518398,1518486,186229,1627296,28569,234177542175072678615178,9,41866766448291664705,13803652283194917985,0⟩,⟨1518487,1518553,186229,1627307,28569,234181438428455314839986,9,41885453272398039610,13799108127457091883,0⟩,⟨1518554,1518619,186229,1627317,28569,234184981367459254181848,9,41902319190001609097,13794114834364200058,0⟩,⟨1518620,1518685,186229,1627328,28569,234188877629970033622151,9,41920737377682564453,13789623660335331784,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p1x1_block72 : CashPlan (RegionCard 9 7 6) 1 9 7 4 1518686 1519039 :=
+  cashProof thin7_9Chart4to4p1x1_roof (zs:=[⟨1518686,1518751,186229,1627338,28569,234192420642674245224394,9,41937603736135765004,13784613136002114073,0⟩,⟨1518752,1518817,186229,1627349,28569,234196316896915000561548,9,41956291530111771965,13780192354015706842,0⟩,⟨1518818,1518883,186229,1627360,28569,234200213281335209538826,9,41974710456722381257,13775673922436510569,0⟩,⟨1518884,1518944,186229,1627369,28569,234203402304278219798906,9,41990025334270121620,13770929176475032409,0⟩,⟨1518945,1518994,186229,1627377,28569,234206236378229898738556,9,42003519091037668617,13767343015060953380,0⟩,⟨1518995,1519038,186229,1627384,28569,234208716295388735945695,9,42015191676644455006,13764116786220064189,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p1x1_block78 : CashPlan (RegionCard 9 7 6) 1 9 7 4 1519039 1519188 :=
+  cashProof thin7_9Chart4to4p1x1_roof (zs:=[⟨1519039,1519075,186229,1627390,28569,234210841799970362457596,9,42025312172711648803,13761500634070360736,0⟩,⟨1519076,1519106,186229,1627395,28569,234212613046028530627622,9,42033880532785038181,13759335664818893914,0⟩,⟨1519107,1519131,186229,1627399,28569,234214030116460171985276,9,42040627612680401348,13757534941687729757,0⟩,⟨1519132,1519150,186229,1627402,28569,234215093007062510662417,9,42045553387209036868,13756099440793496154,0⟩,⟨1519151,1519169,186229,1627405,28569,234216155812771312214777,9,42050748297662005858,13754751259916778626,0⟩,⟨1519170,1519187,187104,1627408,28569,234215954431274473754646,9,42100563623143246223,13768154979127683088,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p1x1_block84 : CashPlan (RegionCard 9 7 6) 1 9 7 4 1519188 1519239 :=
+  cashProof thin7_9Chart4to4p1x1_roof (zs:=[⟨1519188,1519200,187104,1627410,28569,234216663045862525474323,9,42103937211279402885,13767170265205479803,0⟩,⟨1519201,1519213,187104,1627412,28569,234217371661856541287515,9,42107310812187533162,13766185220859177225,0⟩,⟨1519214,1519219,187104,1627413,28569,234217725934673438740948,9,42108861149499246172,13765728278841540905,0⟩,⟨1519220,1519225,187104,1627414,28569,234218080118619869970689,9,42110684417115633944,13765360482738707688,0⟩,⟨1519226,1519231,187104,1627415,28569,234218434392121348590047,9,42112234758625410033,13764903393908761057,0⟩,⟨1519232,1519238,187104,1627416,28569,234218788737415806296689,9,42114058034815655530,13764374787547820032,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p1x1_block90 : CashPlan (RegionCard 9 7 6) 1 9 7 4 1519239 1519257 :=
+  cashProof thin7_9Chart4to4p1x1_roof (zs:=[⟨1519239,1519244,187104,1627417,28569,234219143011607780137699,9,42115608380523294389,13763917545990721423,0⟩,⟨1519245,1519250,187104,1627418,28569,234219497196955316113451,9,42117431656535594806,13763549424319375094,0⟩,⟨1519251,1519252,186741,1627419,28569,234220376700210367884089,9,42100568120279234132,13757717389891053438,0⟩,⟨1519253,1519256,186741,1627419,28569,234220377342614056242842,9,42100568120279234132,13757074986202694685,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p1x1 : CashPlan (RegionCard 9 7 6) 1 9 7 4 1341180 1519257 :=
+  (((((((((((((((thin7_9Chart4to4p1x1_block0.join thin7_9Chart4to4p1x1_block6).join thin7_9Chart4to4p1x1_block12).join thin7_9Chart4to4p1x1_block18).join thin7_9Chart4to4p1x1_block24).join thin7_9Chart4to4p1x1_block30).join thin7_9Chart4to4p1x1_block36).join thin7_9Chart4to4p1x1_block42).join thin7_9Chart4to4p1x1_block48).join thin7_9Chart4to4p1x1_block54).join thin7_9Chart4to4p1x1_block60).join thin7_9Chart4to4p1x1_block66).join thin7_9Chart4to4p1x1_block72).join thin7_9Chart4to4p1x1_block78).join thin7_9Chart4to4p1x1_block84).join thin7_9Chart4to4p1x1_block90)
+private def thin7_9Chart4to4p1x2_roof_nodes : List Node := unpackNodes 20534 1583083 18 28 11 10267 147882775 0xa60fe3c9664d7b1d19d40d72e228d81e141e175f61b9284fb52e7462f03fa38cc00004799762462f0af72584c88612705f01e1400000000281b []
+private theorem thin7_9Chart4to4p1x2_roof : RegionCard 9 7 6 1856191 712816 11791850 28146 170949603339324931505286256 := by
+  have hp : pageMix 9 7 1856191 712816 11791850 28146 0 142744943 thin7_9Chart4to4p1x2_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart4to4p1x2_block0 : CashPlan (RegionCard 9 7 6) 1 9 7 4 1519257 1577031 :=
+  cashProof thin7_9Chart4to4p1x2_roof (zs:=[⟨1519257,1529667,197918,1614245,28261,238471312504514479168358,9,297022485564451126373,85260944428403407319,0⟩,⟨1529668,1540402,197918,1615946,28261,239099693937385038740859,9,300490436460256760547,73951110907733934974,0⟩,⟨1540403,1550465,197918,1617541,28261,239689894708442365657494,9,303747713225343558129,63092677050907829603,0⟩,⟨1550466,1559898,197918,1619036,28261,240243955487903185788131,9,306804937756861898324,52687624694589267497,0⟩,⟨1559899,1568741,197918,1620437,28261,240763939623616923909414,9,309674162567883459947,42734004329273926405,0⟩,⟨1568742,1577030,197918,1621751,28261,241252293298979039121308,9,312368486630909184319,33228712532766470008,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p1x2_block6 : CashPlan (RegionCard 9 7 6) 1 9 7 4 1577031 1615084 :=
+  cashProof thin7_9Chart4to4p1x2_roof (zs:=[⟨1577031,1584801,197918,1622983,28261,241710755415320890887140,9,314897669528569568361,24162928095120151014,0⟩,⟨1584802,1591357,197918,1624022,28261,242097839584956281685146,9,317032725017595481317,16398035883001621746,0⟩,⟨1591358,1597503,197918,1624996,28261,242461073413608431232666,9,319036220862740124739,9021818181058855227,0⟩,⟨1597504,1602688,197918,1625818,28261,242767894790447424200045,9,320728450456617754273,2725917768926026750,0⟩,⟨1602689,1608521,197918,1625674,28146,243106235810995734337720,10,28948186147187697535,19293968717386197378,0⟩,⟨1608522,1615083,197918,1626710,28146,243487028287387086419986,10,31144990638884970958,19978516353084488149,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p1x2_block12 : CashPlan (RegionCard 9 7 6) 1 9 7 4 1615084 1633000 :=
+  cashProof thin7_9Chart4to4p1x2_roof (zs:=[⟨1615084,1622464,197918,1627875,28146,243915719290724355090926,10,33618726955956415763,20618760853083987048,0⟩,⟨1622465,1631023,197918,1629226,28146,244413494143977276935971,10,36492469112331572235,21189781840788936351,0⟩,⟨1631024,1632999,197918,1629538,28146,244528547941172719542380,10,37156812492079421972,21295458471765535112,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p1x2 : CashPlan (RegionCard 9 7 6) 1 9 7 4 1519257 1633000 :=
+  ((thin7_9Chart4to4p1x2_block0.join thin7_9Chart4to4p1x2_block6).join thin7_9Chart4to4p1x2_block12)
+private def thin7_9Chart4to4p2x0_roof_nodes : List Node := unpackNodes 22272 2064840 18 28 11 11136 148772277 0xb2c6f1ba31fd9a5c4cd5c0031f564920a020c9cb99de7f572fd514c20044f2ff800004f434e44c200c5baed4d97f15299f120a0000000002b80 []
+private theorem thin7_9Chart4to4p2x0_roof : FullCard 9 7 6 2111299 773154 16198081 33563 244383546117784584427256079 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 2111299 773154 16198081 33563 0 143188790 thin7_9Chart4to4p2x0_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart4to4p2x0_block0 : CashPlan (FullCard 9 7 6) 0 9 7 4 1179639 1224802 :=
+  cashProof thin7_9Chart4to4p2x0_roof (zs:=[⟨1179639,1222029,265966,1793370,33563,339251409284548774199815,0,0,0,0⟩,⟨1222030,1224513,265966,1791203,33563,338242075541069942513001,0,0,0,0⟩,⟨1224514,1224746,256302,1791247,33563,338284724310028541976417,0,0,0,0⟩,⟨1224747,1224791,256302,1791255,33563,338288448850695199616221,0,0,0,0⟩,⟨1224792,1224795,259523,1791256,33563,338281673331418482100115,0,0,0,0⟩,⟨1224796,1224801,258557,1791257,33563,338284325964075417060624,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p2x0_block6 : CashPlan (FullCard 9 7 6) 0 9 7 4 1224802 1224803 :=
+  cashProof thin7_9Chart4to4p2x0_roof (zs:=[⟨1224802,1224802,258235,1791257,33563,338285052052171036859928,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p2x0 : CashPlan (FullCard 9 7 6) 0 9 7 4 1179639 1224803 :=
+  (thin7_9Chart4to4p2x0_block0.join thin7_9Chart4to4p2x0_block6)
+private def thin7_9Chart4to4p2x1_roof_nodes : List Node := unpackNodes 22921 2137729 18 28 11 11460 152732108 0xb85d0c2a7e09a65081966233368d64219361bf72a1ec7059bf9194e57c46f30bc0000519f07a4e578cbbbc98dfd615d155e2193400000002cc5 []
+private theorem thin7_9Chart4to4p2x1_roof : FullCard 9 7 6 2165108 795680 16613472 33506 272976699870833504437128960 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 2165108 795680 16613472 33506 0 146985857 thin7_9Chart4to4p2x1_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart4to4p2x1_block0 : CashPlan (FullCard 9 7 6) 0 9 7 4 1224803 1374737 :=
+  cashProof thin7_9Chart4to4p2x1_roof (zs:=[⟨1224803,1306955,235787,1846893,33645,384468041767556070537058,0,0,0,0⟩,⟨1306956,1341613,235787,1852350,33506,387796134240778150400920,0,0,0,0⟩,⟨1341614,1362732,229156,1856642,33547,389855950124959321828450,0,0,0,0⟩,⟨1362733,1370652,229156,1858132,33547,390626413399397452825153,0,0,0,0⟩,⟨1370653,1373622,229156,1858691,33547,390915670016185416350319,0,0,0,0⟩,⟨1373623,1374736,229156,1858901,33547,391024363874592379143450,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p2x1_block6 : CashPlan (FullCard 9 7 6) 0 9 7 4 1374737 1375862 :=
+  cashProof thin7_9Chart4to4p2x1_roof (zs:=[⟨1374737,1375466,229156,1859365,33588,391094764441494842753487,0,0,0,0⟩,⟨1375467,1375740,229740,1859465,33594,391120441302062944804839,0,0,0,0⟩,⟨1375741,1375817,229740,1859479,33594,391127678289850101289430,0,0,0,0⟩,⟨1375818,1375850,229740,1859485,33594,391130784439006737351049,0,0,0,0⟩,⟨1375851,1375855,229740,1859486,33594,391131301892811234255628,0,0,0,0⟩,⟨1375856,1375861,229740,1859487,33594,391131819824899011666202,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p2x1 : CashPlan (FullCard 9 7 6) 0 9 7 4 1224803 1375862 :=
+  (thin7_9Chart4to4p2x1_block0.join thin7_9Chart4to4p2x1_block6)
+private def thin7_9Chart4to4p2x2_roof_nodes : List Node := unpackNodes 22156 2072981 18 28 11 11078 147419767 0xb233294a24519836df55a2d31b0bf92074209f8d09dbfd56c36c64bb9c449422800004eeca3c4bb9cc510394d85b151c66b2074000000002b45 []
+private theorem thin7_9Chart4to4p2x2_roof : FullCard 9 7 6 2053190 769106 16155067 32390 233524714674615260040947757 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 2053190 769106 16155067 32390 0 141865034 thin7_9Chart4to4p2x2_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart4to4p2x2_block0 : CashPlan (FullCard 9 7 6) 0 9 7 4 1375862 1382777 :=
+  cashProof thin7_9Chart4to4p2x2_roof (zs:=[⟨1375862,1380334,233933,1768430,32390,328243957192025986396370,0,0,0,0⟩,⟨1380335,1382012,233933,1768735,32390,328383493312709834747790,0,0,0,0⟩,⟨1382013,1382484,233933,1768820,32390,328422386224646053505049,0,0,0,0⟩,⟨1382485,1382661,233933,1768853,32390,328437486117809432899618,0,0,0,0⟩,⟨1382662,1382728,233933,1768865,32390,328442977169109709617692,0,0,0,0⟩,⟨1382729,1382776,230729,1768874,32390,328454310298280715633034,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p2x2_block6 : CashPlan (FullCard 9 7 6) 0 9 7 4 1382777 1382821 :=
+  cashProof thin7_9Chart4to4p2x2_roof (zs:=[⟨1382777,1382803,230729,1768878,32390,328456140860201788360642,0,0,0,0⟩,⟨1382804,1382809,230729,1768879,32390,328456598253926386607319,0,0,0,0⟩,⟨1382810,1382814,230729,1768880,32390,328457056143144780838852,0,0,0,0⟩,⟨1382815,1382820,231690,1768881,32390,328455365650969253825698,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p2x2 : CashPlan (FullCard 9 7 6) 0 9 7 4 1375862 1382821 :=
+  (thin7_9Chart4to4p2x2_block0.join thin7_9Chart4to4p2x2_block6)
+private def thin7_9Chart4to4p2x3_roof_nodes : List Node := unpackNodes 23100 2165994 18 28 11 11550 153569671 0xba33977a9301a99d54168ef33ce91521d66204039df0495a783034ef44477f3240000524e7c74ef44cd8d174e195160652921d6400000002d1e []
+private theorem thin7_9Chart4to4p2x3_roof : FullCard 9 7 6 2138263 801893 16822236 32733 275584063944215275403946200 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 2138263 801893 16822236 32733 0 147778153 thin7_9Chart4to4p2x3_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart4to4p2x3_block0 : CashPlan (FullCard 9 7 6) 0 9 7 4 1382821 1434139 :=
+  cashProof thin7_9Chart4to4p2x3_roof (zs:=[⟨1382821,1385909,241876,1834729,32733,387489642220756972911992,0,0,0,0⟩,⟨1385910,1390542,231853,1835580,32733,387955237316171725387891,0,0,0,0⟩,⟨1390543,1397491,224836,1836888,32737,388633659926052969438950,0,0,0,0⟩,⟨1397492,1405959,224836,1838442,32737,389443951925776364290556,0,0,0,0⟩,⟨1405960,1418660,224501,1840996,32764,390657613475672323134989,0,0,0,0⟩,⟨1418661,1434138,224501,1843840,32764,392140767773362126801736,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p2x3_block6 : CashPlan (FullCard 9 7 6) 0 9 7 4 1434139 1524575 :=
+  cashProof thin7_9Chart4to4p2x3_roof (zs:=[⟨1434139,1451549,221160,1847375,32804,393825663208768526883732,0,0,0,0⟩,⟨1451550,1471135,225837,1850953,32801,395699623756476549581964,0,0,0,0⟩,⟨1471136,1487660,225837,1853992,32801,397299545131115338820310,0,0,0,0⟩,⟨1487661,1503152,225837,1856842,32801,398804237319439435102821,0,0,0,0⟩,⟨1503153,1514771,225837,1858979,32801,399934398770515208095535,0,0,0,0⟩,⟨1514772,1524574,225837,1860783,32801,400889705718291104372415,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p2x3_block12 : CashPlan (FullCard 9 7 6) 0 9 7 4 1524575 1551764 :=
+  cashProof thin7_9Chart4to4p2x3_roof (zs:=[⟨1524575,1532844,225837,1862304,32801,401696040648647451284671,0,0,0,0⟩,⟨1532845,1539046,225837,1863445,32801,402301458706081456560982,0,0,0,0⟩,⟨1539047,1543697,225837,1864300,32801,402755424314308611228989,0,0,0,0⟩,⟨1543698,1547185,225837,1864942,32801,403096465607273831474562,0,0,0,0⟩,⟨1547186,1549801,225837,1865423,32801,403352075844843497858555,0,0,0,0⟩,⟨1549802,1551763,225837,1865784,32801,403543969750268587824176,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p2x3_block18 : CashPlan (FullCard 9 7 6) 0 9 7 4 1551764 1557800 :=
+  cashProof thin7_9Chart4to4p2x3_roof (zs:=[⟨1551764,1553234,225837,1866055,32801,403688053137579972136310,0,0,0,0⟩,⟨1553235,1554888,205791,1866727,32842,403894517695282422748323,0,0,0,0⟩,⟨1554889,1556049,205791,1866941,32842,404008374187914062892356,0,0,0,0⟩,⟨1556050,1556865,205791,1867091,32842,404088189721552143639306,0,0,0,0⟩,⟨1556866,1557399,205791,1867190,32842,404140872298965900020062,0,0,0,0⟩,⟨1557400,1557799,205791,1867263,32842,404179721250869739349496,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p2x3_block24 : CashPlan (FullCard 9 7 6) 0 9 7 4 1557800 1558627 :=
+  cashProof thin7_9Chart4to4p2x3_roof (zs:=[⟨1557800,1558099,206793,1867553,32868,404207459322763597962985,0,0,0,0⟩,⟨1558100,1558268,206793,1867584,32868,404223957749761286924970,0,0,0,0⟩,⟨1558269,1558395,206793,1867607,32868,404236198736055510765240,0,0,0,0⟩,⟨1558396,1558490,206793,1867625,32868,404245778767841090045302,0,0,0,0⟩,⟨1558491,1558561,206793,1867638,32868,404252697750386626426075,0,0,0,0⟩,⟨1558562,1558626,206793,1867280,32827,404258552320383494542653,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p2x3_block30 : CashPlan (FullCard 9 7 6) 0 9 7 4 1558627 1558782 :=
+  cashProof thin7_9Chart4to4p2x3_roof (zs:=[⟨1558627,1558672,206793,1866442,32733,404262810216139297520322,0,0,0,0⟩,⟨1558673,1558705,206793,1866448,32733,404266003652691587426753,0,0,0,0⟩,⟨1558706,1558732,206793,1866453,32733,404268664859470672258145,0,0,0,0⟩,⟨1558733,1558754,206793,1866457,32733,404270793831205878411325,0,0,0,0⟩,⟨1558755,1558770,206793,1866460,32733,404272390563687100182545,0,0,0,0⟩,⟨1558771,1558781,206793,1866462,32733,404273455053764787405017,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p2x3_block36 : CashPlan (FullCard 9 7 6) 0 9 7 4 1558782 1558814 :=
+  cashProof thin7_9Chart4to4p2x3_roof (zs:=[⟨1558782,1558792,206793,1866464,32733,404274519545245832462931,0,0,0,0⟩,⟨1558793,1558797,206793,1866465,32733,404275051791516622869886,0,0,0,0⟩,⟨1558798,1558803,206793,1866466,32733,404275584038130234018009,0,0,0,0⟩,⟨1558804,1558808,206793,1866467,32733,404276116285102701926120,0,0,0,0⟩,⟨1558809,1558813,206793,1866468,32733,404276648532417990111578,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p2x3 : CashPlan (FullCard 9 7 6) 0 9 7 4 1382821 1558814 :=
+  ((((((thin7_9Chart4to4p2x3_block0.join thin7_9Chart4to4p2x3_block6).join thin7_9Chart4to4p2x3_block12).join thin7_9Chart4to4p2x3_block18).join thin7_9Chart4to4p2x3_block24).join thin7_9Chart4to4p2x3_block30).join thin7_9Chart4to4p2x3_block36)
+private def thin7_9Chart4to4p2x4_roof_nodes : List Node := unpackNodes 25495 2518196 18 28 11 12748 165799470 0xcdae30dbabc1d6762358e5e39227a02559259576ca23c1640ed875724c4ecf7cc00005b54b425724ce540ea8f8fb18b2f0e2558c000000031cc []
+private theorem thin7_9Chart4to4p2x4_roof : FullCard 9 7 6 2295663 885056 17965593 34965 395480295744152506678303999 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 2295663 885056 17965593 34965 0 159403942 thin7_9Chart4to4p2x4_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart4to4p2x4_block0 : CashPlan (FullCard 9 7 6) 0 9 7 4 1558814 1613559 :=
+  cashProof thin7_9Chart4to4p2x4_roof (zs:=[⟨1558814,1563358,241987,2003153,34965,566937305576152123573133,0,0,0,0⟩,⟨1563359,1569323,241987,2004323,34965,567753919442722639918477,0,0,0,0⟩,⟨1569324,1576592,241987,2005748,34965,568749302704022868184900,0,0,0,0⟩,⟨1576593,1587495,235717,2008170,34996,570249323762957624887500,0,0,0,0⟩,⟨1587496,1599760,235717,2010577,34996,571931949702314758845581,0,0,0,0⟩,⟨1599761,1613558,235717,2013285,34996,573831309279874989570483,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p2x4_block6 : CashPlan (FullCard 9 7 6) 0 9 7 4 1613559 1633000 :=
+  cashProof thin7_9Chart4to4p2x4_roof (zs:=[⟨1613559,1628139,235717,2016147,34996,575842070134160674044275,0,0,0,0⟩,⟨1628140,1632999,235717,2017101,34996,576513096332944116828999,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart4to4p2x4 : CashPlan (FullCard 9 7 6) 0 9 7 4 1558814 1633000 :=
+  (thin7_9Chart4to4p2x4_block0.join thin7_9Chart4to4p2x4_block6)
+private def thin7_9Chart5to5p1x0_roof_nodes : List Node := unpackNodes 13503 1011317 17 27 11 6752 98373895 0xd99db6d8b9f7c4f882d2ff3cb03f84f219e2eaed221f68af11ab8a014eb62800005ddb12eb8a0395687a83e0180a7b84f2100000001a60 []
+private theorem thin7_9Chart5to5p1x0_roof : RegionCard 9 7 6 1269301 468773 7797516 19723 33395752117522981962583705 := by
+  have hp : pageMix 9 7 1269301 468773 7797516 19723 0 94995715 thin7_9Chart5to5p1x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart5to5p1x0_block0 : CashPlan (RegionCard 9 7 6) 1 9 7 5 1179639 1345203 :=
+  cashProof thin7_9Chart5to5p1x0_roof (zs:=[⟨1179639,1270722,181748,1079342,19806,45400061250186105101992,0,0,0,0⟩,⟨1270723,1304879,181748,1082506,19723,45789438103074342157853,8,3203582924111968342,1487417939920196543,0⟩,⟨1304880,1325693,175889,1084809,19723,46033005631037122887731,8,3853081894285371041,1483047905164717302,0⟩,⟨1325694,1337400,164171,1086103,19723,46174829689463899791712,8,3936419230565812725,1339329162645820497,0⟩,⟨1337401,1342887,164171,1086710,19723,46238385458976278835323,8,4159048460614571723,1328022580702753929,0⟩,⟨1342888,1345202,164171,1086966,19723,46265206257950495390310,8,4252906486049953067,1320434794996664734,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p1x0_block6 : CashPlan (RegionCard 9 7 6) 1 9 7 5 1345203 1348016 :=
+  cashProof thin7_9Chart5to5p1x0_roof (zs:=[⟨1345203,1346720,158312,1087134,19723,46285851771515493036762,8,4118116744752071557,1254738695666646802,0⟩,⟨1346721,1347431,158312,1087213,19723,46294134249998488024561,8,4147160365351044890,1252339789129463441,0⟩,⟨1347432,1347698,158312,1087242,19723,46297175011838044826695,8,4157718991114258381,1251293495502351000,0⟩,⟨1347699,1347898,156359,1087265,19723,46300560926263207424693,8,4100669054174340001,1230995371052534149,0⟩,⟨1347899,1347973,156359,1087273,19723,46301399882792935008323,8,4103602574448345450,1230701945497720607,0⟩,⟨1347974,1348015,155774,1087278,19723,46302212268477443623090,8,4085820880107758405,1224714459595593765,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p1x0_block12 : CashPlan (RegionCard 9 7 6) 1 9 7 5 1348016 1348060 :=
+  cashProof thin7_9Chart5to5p1x0_roof (zs:=[⟨1348016,1348041,155774,1087280,19723,46302422128141306535591,8,4086554258506266068,1224528974761679481,0⟩,⟨1348042,1348050,155774,1087281,19723,46302526973830937456917,8,4086994450963437429,1224520561857491693,0⟩,⟨1348051,1348058,155384,1087282,19723,46302822962785934033107,8,4074211243479738689,1220566199476004784,0⟩,⟨1348059,1348059,155384,1087282,19723,46302822978327816523188,8,4074211243479738689,1220550657593514703,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p1x0 : CashPlan (RegionCard 9 7 6) 1 9 7 5 1179639 1348060 :=
+  ((thin7_9Chart5to5p1x0_block0.join thin7_9Chart5to5p1x0_block6).join thin7_9Chart5to5p1x0_block12)
+private def thin7_9Chart5to5p1x1_roof_nodes : List Node := unpackNodes 12685 933440 17 27 11 6342 93059024 0xccfb011739b74c1478c63139015fe4a519481a5f1083623d152ad6a13a5dac000057f8cd4ad6a35a6c087bde1674e864a51000000018c6 []
+private theorem thin7_9Chart5to5p1x1_roof : RegionCard 9 7 6 1176111 440326 7479526 17962 25674504937842295837988970 := by
+  have hp : pageMix 9 7 1176111 440326 7479526 17962 0 89886593 thin7_9Chart5to5p1x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart5to5p1x1_block0 : CashPlan (RegionCard 9 7 6) 1 9 7 5 1348060 1409825 :=
+  cashProof thin7_9Chart5to5p1x1_roof (zs:=[⟨1348060,1360828,150619,1008062,18186,35123124187664419569263,8,29573856975363391406,7419186134825889863,0⟩,⟨1360829,1375193,146949,1007980,17992,35249063288637726697235,8,46561227286188935814,9129335484629917571,0⟩,⟨1375194,1387313,146949,1009203,17992,35356197575898501637194,8,47003827249845795724,7042935678660175362,0⟩,⟨1387314,1396403,146949,1010120,17992,35436659778415538313539,8,47337411320809283059,5451466027694364342,0⟩,⟨1396404,1404072,146949,1010894,17992,35504662571299725530650,8,47620274609239087558,4090914093780762679,0⟩,⟨1404073,1409824,146949,1011474,17992,35555674993420475160879,8,47833069801696591113,3059634835948365935,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p1x1_block6 : CashPlan (RegionCard 9 7 6) 1 9 7 5 1409825 1424006 :=
+  cashProof thin7_9Chart5to5p1x1_roof (zs:=[⟨1409825,1414138,146949,1011909,17992,35593964315942834916393,8,47993074698269999691,2280066498917597107,0⟩,⟨1414139,1417373,146949,1012236,17992,35622762805050544363866,8,48113741169413795761,1692049331057837612,0⟩,⟨1417374,1419799,146949,1012481,17992,35644349597109486309453,8,48204187006260509045,1249126595815763999,0⟩,⟨1419800,1421618,141445,1012681,17994,35663012093246700821658,8,48037968657612487599,911487030422075322,0⟩,⟨1421619,1422982,141445,1012818,17994,35675093812256322912822,8,48090386799083363374,662255463961375968,0⟩,⟨1422983,1424005,141445,1012921,17994,35684178391115557105168,8,48129722712826636669,474974032051401172,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p1x1_block12 : CashPlan (RegionCard 9 7 6) 1 9 7 5 1424006 1426525 :=
+  cashProof thin7_9Chart5to5p1x1_roof (zs:=[⟨1424006,1424772,140161,1012999,17994,35691608236814403409047,8,48154261620476401389,334322952839916421,0⟩,⟨1424773,1425347,140344,1013049,17993,35696646757549175849375,8,48263199677419951661,229216322320510253,0⟩,⟨1425348,1425778,140344,1013092,17993,35700441659396646349478,8,48279835127670251657,149916785407728518,0⟩,⟨1425779,1426101,140161,1013116,17992,35703344318304746875632,8,48377690212091856919,90612205101536185,0⟩,⟨1426102,1426343,140161,1013141,17992,35705549403585182510743,8,48387288039084376526,45961130988052405,0⟩,⟨1426344,1426524,140161,1013159,17992,35707138365865000532530,8,48394240739275726189,12553437691767690,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p1x1_block18 : CashPlan (RegionCard 9 7 6) 1 9 7 5 1426525 1428953 :=
+  cashProof thin7_9Chart5to5p1x1_roof (zs:=[⟨1426525,1426795,140116,1013178,17991,35709518498917279348661,9,46736561562542232,31756450966192569,0⟩,⟨1426796,1427099,140116,1013209,17991,35712201466076163539722,9,58309056139975251,39552083723609844,0⟩,⟨1427100,1427440,140116,1013243,17991,35715144212568890846808,9,70953871278801014,48036992107683138,0⟩,⟨1427441,1427887,140116,1013288,17991,35719039251872229038255,9,87646266478189647,59188579209775676,0⟩,⟨1427888,1428389,140116,1013339,17991,35723453992506185272652,9,106657406178755366,71822784196919054,0⟩,⟨1428390,1428952,140116,1013396,17991,35728388504972145240341,9,127813153096612044,85794501005143133,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p1x1_block24 : CashPlan (RegionCard 9 7 6) 1 9 7 5 1428953 1435273 :=
+  cashProof thin7_9Chart5to5p1x1_roof (zs:=[⟨1428953,1429636,140116,1013465,17991,35734362488526422722535,9,153519475846297011,102649283318858871,0⟩,⟨1429637,1430469,140116,1013549,17991,35741636024524686684254,9,184761598266344466,122951913958621952,0⟩,⟨1430470,1431406,140116,1013643,17991,35749776604327825819763,9,219723723906202814,145432523097859383,0⟩,⟨1431407,1432547,140116,1013758,17991,35759737447021044210899,9,262453764503389182,172572681174029121,0⟩,⟨1432548,1433830,140116,1013888,17991,35770999713827813836368,9,310808045003704822,202846165418639538,0⟩,⟨1433831,1435272,140116,1014033,17991,35783564223871584568271,9,364787250284873926,236068604611691102,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p1x1_block30 : CashPlan (RegionCard 9 7 6) 1 9 7 5 1435273 1448582 :=
+  cashProof thin7_9Chart5to5p1x1_roof (zs:=[⟨1435273,1436893,140116,1014197,17991,35797778546925513077744,9,425792107591696170,272914380240934622,0⟩,⟨1436894,1438716,140116,1014381,17991,35813730701343844530921,9,494239235095150418,313349002352958677,0⟩,⟨1438717,1440766,140116,1014588,17991,35831682381836728706181,9,571201387039266172,357676344614011925,0⟩,⟨1440767,1443071,140116,1014820,17991,35851809128187430009266,9,657512096636515540,405941182251498632,0⟩,⟨1443072,1445664,140116,1015082,17991,35874547281895044025754,9,754988965455356096,458654414088044620,0⟩,⟨1445665,1448581,134612,1015376,17991,35902328810951156550180,9,671795419103203892,400639102346417924,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p1x1_block36 : CashPlan (RegionCard 9 7 6) 1 9 7 5 1448582 1469514 :=
+  cashProof thin7_9Chart5to5p1x1_roof (zs:=[⟨1448582,1451862,134612,1015766,17998,35931094374184786425523,9,187232095305537838,109316334209036973,0⟩,⟨1451863,1455245,134612,1016108,17998,35960816443187605110368,9,315311895252079090,180027186104865758,0⟩,⟨1455246,1458733,134612,1016460,17998,35991424137756075341377,9,447438643030393170,249511425606201037,0⟩,⟨1458734,1462329,134612,1016823,17998,36023005899503663152867,9,583975680149382512,317639695379104630,0⟩,⟨1462330,1466037,134612,1017197,17998,36055563411024340431200,9,725041076530536406,384113234205186330,0⟩,⟨1466038,1469513,134612,1017548,17998,36086136006630097543105,9,857797906523988370,443071021793623341,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p1x1_block42 : CashPlan (RegionCard 9 7 6) 1 9 7 5 1469514 1488449 :=
+  cashProof thin7_9Chart5to5p1x1_roof (zs:=[⟨1469514,1473097,134612,1017603,17962,36117591557871168688239,9,4131539704380900820,2077543000380653248,0⟩,⟨1473098,1476456,134612,1017941,17962,36147104484553702502010,9,4261258386663816906,2088170060542426756,0⟩,⟨1476457,1479604,134612,1018258,17962,36174797910033916423194,9,4383232263517321354,2095304875968485158,0⟩,⟨1479605,1482555,134612,1018555,17962,36200756539197347725440,9,4497666762611603309,2099376688918756074,0⟩,⟨1482556,1485597,134612,1018862,17962,36227601752974414157829,9,4616289016484576212,2101177174216930957,0⟩,⟨1485598,1488448,134612,1019149,17962,36252709811578615078281,9,4727326934254121178,2100304845347248021,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p1x1_block48 : CashPlan (RegionCard 9 7 6) 1 9 7 5 1488449 1500432 :=
+  cashProof thin7_9Chart5to5p1x1_roof (zs:=[⟨1488449,1490853,134612,1019391,17962,36273889851801149984199,9,4821164062126942335,2097764726327459043,0⟩,⟨1490854,1493107,134612,1019618,17962,36293764346367128015023,9,4909373297406782524,2093933559454936779,0⟩,⟨1493108,1495219,134612,1019831,17962,36312419403214138627058,9,4992184665974497225,2089033818448655784,0⟩,⟨1495220,1497198,134612,1020030,17962,36329854074524489824694,9,5069750957468178068,2083219275041798420,0⟩,⟨1497199,1498867,134612,1020198,17962,36344576956838314960702,9,5135281694713127184,2077451661844758700,0⟩,⟨1498868,1500431,134612,1020356,17962,36358426890855889038166,9,5196983077036980256,2071406466690860298,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p1x1_block54 : CashPlan (RegionCard 9 7 6) 1 9 7 5 1500432 1506986 :=
+  cashProof thin7_9Chart5to5p1x1_roof (zs:=[⟨1500432,1501750,134612,1020489,17962,36370088050022124893359,9,5248930806449369043,2065701277077314783,0⟩,⟨1501751,1502862,134612,1020601,17962,36379909900182311378917,9,5292751964720602561,2060495410948167319,0⟩,⟨1502863,1504112,129108,1020727,17962,36393132486305864872552,9,5269057732245091977,2026146299900948530,0⟩,⟨1504113,1505166,129108,1020833,17962,36402433454831091557687,9,5312004572876543192,2021303009584179624,0⟩,⟨1505167,1506153,129108,1020932,17962,36411121690364027340997,9,5352187812628094984,2016441821817735843,0⟩,⟨1506154,1506985,129108,1021016,17962,36418494455658625115580,9,5386270297750342378,2012187334171252362,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p1x1_block60 : CashPlan (RegionCard 9 7 6) 1 9 7 5 1506986 1510203 :=
+  cashProof thin7_9Chart5to5p1x1_roof (zs:=[⟨1506986,1507764,129108,1021095,17962,36425429157050991183873,9,5418301472853718869,2008052157175767881,0⟩,⟨1507765,1508420,129108,1021161,17962,36431223495347354189024,9,5445111283218492519,2004361947576338402,0⟩,⟨1508421,1508973,129108,1021216,17962,36436052729580148088424,9,5467504995606253678,2001071288274577318,0⟩,⟨1508974,1509439,129108,1021263,17962,36440179675250003052286,9,5486570620477839851,1998295986676646100,0⟩,⟨1509440,1509875,129108,1021307,17962,36444043495274661713186,9,5504464801231679637,1995658261008682496,0⟩,⟨1509876,1510202,129108,1021340,17962,36446941562873956995822,9,5517931477315417495,1993657539148149309,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p1x1_block66 : CashPlan (RegionCard 9 7 6) 1 9 7 5 1510203 1511482 :=
+  cashProof thin7_9Chart5to5p1x1_roof (zs:=[⟨1510203,1510508,129108,1021371,17962,36449664049988628054632,9,5530503219869111837,1991744033742535058,0⟩,⟨1510509,1510794,129108,1021400,17962,36452211059757702551465,9,5542348191551565290,1989963136616578781,0⟩,⟨1510795,1511008,129108,1021421,17962,36454055618051292150013,9,5550854419877777514,1988485858390359233,0⟩,⟨1511009,1511168,129108,1021438,17962,36455548645214684993440,9,5557817788541303828,1987588127289467434,0⟩,⟨1511169,1511347,129108,1021456,17962,36457129715443780724353,9,5565147030654511238,1986409158749816749,0⟩,⟨1511348,1511481,129108,1021469,17962,36458271700545977331896,9,5570398748664578770,1985436275792979878,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p1x1_block72 : CashPlan (RegionCard 9 7 6) 1 9 7 5 1511482 1511921 :=
+  cashProof thin7_9Chart5to5p1x1_roof (zs:=[⟨1511482,1511581,129108,1021479,17962,36459150122131925273614,9,5574471369460295477,1984761372637087548,0⟩,⟨1511582,1511656,129108,1021487,17962,36459852762991668964942,9,5577729686090184147,1984325677966196340,0⟩,⟨1511657,1511722,129108,1021493,17962,36460379956920406809594,9,5580173551915870602,1983790184010496692,0⟩,⟨1511723,1511788,129108,1021500,17962,36460994815922187437856,9,5583067122154754115,1983413219268905415,0⟩,⟨1511789,1511854,129108,1021507,17962,36461609627138998467374,9,5585876333445862412,1983004849789195433,0⟩,⟨1511855,1511920,129108,1021513,17962,36462136837865863348590,9,5588320566111398947,1982465589012510896,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p1x1_block78 : CashPlan (RegionCard 9 7 6) 1 9 7 5 1511921 1512310 :=
+  cashProof thin7_9Chart5to5p1x1_roof (zs:=[⟨1511921,1511986,129108,1021520,17962,36462751716162241825465,9,5591214574409926630,1982084542846353461,0⟩,⟨1511987,1512052,129108,1021527,17962,36463366546597159829499,9,5594024203799606577,1981672148367487583,0⟩,⟨1512053,1512118,129108,1021533,17962,36463893774122868118337,9,5596468803475198642,1981129119968000349,0⟩,⟨1512119,1512183,127274,1021540,17962,36465200999111418580910,9,5593439397311107305,1978669798396495489,0⟩,⟨1512184,1512249,127274,1021546,17962,36465728275928978200921,9,5595910882571139854,1978135199566725985,0⟩,⟨1512250,1512309,127274,1021552,17962,36466255429726154732204,9,5598382480343168000,1977727532795485530,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p1x1_block84 : CashPlan (RegionCard 9 7 6) 1 9 7 5 1512310 1512518 :=
+  cashProof thin7_9Chart5to5p1x1_roof (zs:=[⟨1512310,1512359,127274,1021557,17962,36466694701614370310682,9,5600400860268215120,1977372369475727794,0⟩,⟨1512360,1512399,126817,1021562,17962,36467303620464985282443,9,5602117248521238933,1977123571325071191,0⟩,⟨1512400,1512438,126817,1021565,17962,36467567427238836679176,9,5603397646602314153,1976741819620089753,0⟩,⟨1512439,1512468,126817,1021568,17962,36467830989662962281824,9,5604595773838087438,1976523094557889966,0⟩,⟨1512469,1512498,126817,1021571,17962,36468094606618167893952,9,5605876231443786860,1976333120565688682,0⟩,⟨1512499,1512517,126817,1021573,17962,36468270312802727820924,9,5606702451536218934,1976218032148342488,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p1x1_block90 : CashPlan (RegionCard 9 7 6) 1 9 7 5 1512518 1512598 :=
+  cashProof thin7_9Chart5to5p1x1_roof (zs:=[⟨1512518,1512537,126817,1021575,17962,36468446040928340118860,9,5607528684202259551,1976081437369997158,0⟩,⟨1512538,1512557,126817,1021577,17962,36468621769610286430568,9,5608354929442447582,1975944720948696198,0⟩,⟨1512558,1512567,126817,1021578,17962,36468709607501484396275,9,5608726900816909137,1975861818555987327,0⟩,⟨1512568,1512577,126817,1021579,17962,36468797498848569171174,9,5609181187257384648,1975807882881773532,0⟩,⟨1512578,1512587,126817,1021580,17962,36468885337014158849791,9,5609553163935353411,1975724922458600025,0⟩,⟨1512588,1512597,126817,1021581,17962,36468973228643190715337,9,5610007457647609639,1975670923166540810,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p1x1_block96 : CashPlan (RegionCard 9 7 6) 1 9 7 5 1512598 1512628 :=
+  cashProof thin7_9Chart5to5p1x1_roof (zs:=[⟨1512598,1512607,126817,1021582,17962,36469061067083173142092,9,5610379439629449838,1975587904711741962,0⟩,⟨1512608,1512617,126817,1021583,17962,36469148958994153478526,9,5610833740613724196,1975533841800331609,0⟩,⟨1512618,1512627,126817,1021584,17962,36469236797708529692744,9,5611205727899610506,1975450765312679878,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p1x1 : CashPlan (RegionCard 9 7 6) 1 9 7 5 1348060 1512628 :=
+  ((((((((((((((((thin7_9Chart5to5p1x1_block0.join thin7_9Chart5to5p1x1_block6).join thin7_9Chart5to5p1x1_block12).join thin7_9Chart5to5p1x1_block18).join thin7_9Chart5to5p1x1_block24).join thin7_9Chart5to5p1x1_block30).join thin7_9Chart5to5p1x1_block36).join thin7_9Chart5to5p1x1_block42).join thin7_9Chart5to5p1x1_block48).join thin7_9Chart5to5p1x1_block54).join thin7_9Chart5to5p1x1_block60).join thin7_9Chart5to5p1x1_block66).join thin7_9Chart5to5p1x1_block72).join thin7_9Chart5to5p1x1_block78).join thin7_9Chart5to5p1x1_block84).join thin7_9Chart5to5p1x1_block90).join thin7_9Chart5to5p1x1_block96)
+private def thin7_9Chart5to5p1x2_roof_nodes : List Node := unpackNodes 25016 1914289 18 28 11 12508 180688010 0xca523efb7385cddc08586df383506624a4e4a6d8be19726111c44558084d86cbc000057274c85580cd568798f44a1669f8724a50000000030db []
+private theorem thin7_9Chart5to5p1x2_roof : RegionCard 9 7 6 2266645 868402 14436957 34291 377753852448315985063126040 := by
+  have hp : pageMix 9 7 2266645 868402 14436957 34291 0 174429142 thin7_9Chart5to5p1x2_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart5to5p1x2_block0 : CashPlan (RegionCard 9 7 6) 1 9 7 5 1512628 1567067 :=
+  cashProof thin7_9Chart5to5p1x2_roof (zs:=[⟨1512628,1521625,260894,1968944,34431,526823121638191092402472,9,647431015112368232979,205708224028489160511,0⟩,⟨1521626,1531746,260894,1970136,34345,528122404197139191133013,9,710893831725556335463,198425680798946216834,0⟩,⟨1531747,1541234,260894,1971964,34345,529349214298321601462388,9,717689804663246085753,174346626817950581485,0⟩,⟨1541235,1551017,260894,1973848,34345,530615562989057927552115,9,724704047221378609367,149005216374149649300,0⟩,⟨1551018,1560188,260894,1975614,34345,531804390369852006841192,9,731288214002902665874,124775158828437158352,0⟩,⟨1560189,1567066,250039,1978234,34488,532751404925392505375219,9,643079995658494720368,92851935713478184379,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p1x2_block6 : CashPlan (RegionCard 9 7 6) 1 9 7 5 1567067 1602100 :=
+  cashProof thin7_9Chart5to5p1x2_roof (zs:=[⟨1567067,1574802,242802,1978948,34402,533768078626731644914806,9,705453700393903193163,81039553579948428187,0⟩,⟨1574803,1581329,242802,1980207,34402,534617883006416258796344,9,710133796641113921923,63895896382804695420,0⟩,⟨1581330,1587447,242802,1981387,34402,535415163106524895088149,9,714524584729184837403,47615165598427314470,0⟩,⟨1587448,1593181,242802,1982493,34402,536163144032721050773100,9,718643590161922424602,32170419809532774554,0⟩,⟨1593182,1598018,242802,1983427,34402,536795315830667765380938,9,722124710064868093018,19001832008466568396,0⟩,⟨1598019,1602099,242802,1984214,34402,537328381674434594231294,9,725060144973826477596,7791497911038471936,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p1x2_block12 : CashPlan (RegionCard 9 7 6) 1 9 7 5 1602100 1633000 :=
+  cashProof thin7_9Chart5to5p1x2_roof (zs:=[⟨1602100,1606690,234117,1984960,34387,537945136866073371084498,0,0,0,0⟩,⟨1606691,1611854,234117,1985956,34387,538607249260509962254107,10,2575201796601759666,1683630123567158440,0⟩,⟨1611855,1617663,234117,1987076,34387,539352892942202131141881,10,6820897547488727246,4308257115251697506,0⟩,⟨1617664,1624198,234117,1988337,34387,540193244196321567860686,10,11607574829493503765,7042281784180854132,0⟩,⟨1624199,1631349,234117,1989716,34387,541113247602525983843923,10,16849143197249924456,9762699925893738844,0⟩,⟨1631350,1632999,234117,1990034,34387,541325552539082750420500,10,18059036398430819146,10350065946718767926,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p1x2 : CashPlan (RegionCard 9 7 6) 1 9 7 5 1512628 1633000 :=
+  ((thin7_9Chart5to5p1x2_block0.join thin7_9Chart5to5p1x2_block6).join thin7_9Chart5to5p1x2_block12)
+private def thin7_9Chart5to5p2x0_roof_nodes : List Node := unpackNodes 22533 2220385 18 28 11 11267 146697024 0xb4d016da50b19f2c1cd6018327fe512102a1375f1de421586ce664d05445a8664000050b38324d058ca85dbcdc0f15d06122102400000002c04 []
+private theorem thin7_9Chart5to5p2x0_roof : FullCard 9 7 6 2119717 782245 15593569 33920 252639551142989664577011380 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 2119717 782245 15593569 33920 0 141044234 thin7_9Chart5to5p2x0_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart5to5p2x0_block0 : CashPlan (FullCard 9 7 6) 0 9 7 5 1179639 1234265 :=
+  cashProof thin7_9Chart5to5p2x0_roof (zs:=[⟨1179639,1233230,323366,1801595,33920,349293947728227874331486,0,0,0,0⟩,⟨1233231,1234173,313588,1801774,33920,349408375740281200909793,0,0,0,0⟩,⟨1234174,1234203,313588,1801780,33920,349411243407660057253846,0,0,0,0⟩,⟨1234204,1234257,310329,1801790,33920,349425317868525403329862,0,0,0,0⟩,⟨1234258,1234263,309352,1801791,33920,349428549510507731503370,0,0,0,0⟩,⟨1234264,1234264,308375,1801791,33920,349431287742125174291914,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p2x0 : CashPlan (FullCard 9 7 6) 0 9 7 5 1179639 1234265 :=
+  thin7_9Chart5to5p2x0_block0
+private def thin7_9Chart5to5p2x1_roof_nodes : List Node := unpackNodes 15771 1519712 17 27 11 7885 103654214 0xfda4ffdce0991496fcf66b46b61065c68b9e438152d37ba9f1cd79d186417e000070b39a2d79e468cffc9a021e5312a5c6800000001ece []
+private theorem thin7_9Chart5to5p2x1_roof : FullCard 9 7 6 1480862 547472 11141264 23036 60623549806996787800074175 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 1480862 547472 11141264 23036 0 99699197 thin7_9Chart5to5p2x1_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart5to5p2x1_block0 : CashPlan (FullCard 9 7 6) 0 9 7 5 1234265 1380074 :=
+  cashProof thin7_9Chart5to5p2x1_roof (zs:=[⟨1234265,1311417,216607,1263978,23036,85136064356389387703912,0,0,0,0⟩,⟨1311418,1354816,189235,1269579,23036,86092532054141858298440,0,0,0,0⟩,⟨1354817,1371091,182392,1271681,23036,86449308167424542431981,0,0,0,0⟩,⟨1371092,1377194,175549,1272693,23064,86586490182397036906616,0,0,0,0⟩,⟨1377195,1379483,174865,1273134,23082,86636751251133893874900,0,0,0,0⟩,⟨1379484,1380073,174865,1273210,23082,86649484009225496005034,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p2x1_block6 : CashPlan (FullCard 9 7 6) 0 9 7 5 1380074 1380335 :=
+  cashProof thin7_9Chart5to5p2x1_roof (zs:=[⟨1380074,1380239,174865,1273231,23082,86653002442468161123141,0,0,0,0⟩,⟨1380240,1380301,174865,1273239,23082,86654342817482156397693,0,0,0,0⟩,⟨1380302,1380326,174865,1272874,23036,86654845460888325689946,0,0,0,0⟩,⟨1380327,1380334,174865,1272875,23036,86655013009021905210984,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p2x1 : CashPlan (FullCard 9 7 6) 0 9 7 5 1234265 1380335 :=
+  (thin7_9Chart5to5p2x1_block0.join thin7_9Chart5to5p2x1_block6)
+private def thin7_9Chart5to5p2x2_roof_nodes : List Node := unpackNodes 24616 2309289 18 28 11 12308 163622416 0xc663767b44bdc58ebfd80a23735543240f643fc21210de60693b7542384c30138000057b6e9d54238db10b10f065177954e240f400000003015 []
+private theorem thin7_9Chart5to5p2x2_roof : FullCard 9 7 6 2279238 854540 17917816 34973 355482591165596665076533825 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 2279238 854540 17917816 34973 0 157450786 thin7_9Chart5to5p2x2_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart5to5p2x2_block0 : CashPlan (FullCard 9 7 6) 0 9 7 5 1380335 1422448 :=
+  cashProof thin7_9Chart5to5p2x2_roof (zs:=[⟨1380335,1383233,281851,1955826,34973,499636264412074107398018,0,0,0,0⟩,⟨1383234,1387308,281851,1956625,34973,500137374678089128494623,0,0,0,0⟩,⟨1387309,1393037,281851,1957749,34973,500842756869374761873966,0,0,0,0⟩,⟨1393038,1400556,281851,1959223,34973,501768567877949088640033,0,0,0,0⟩,⟨1400557,1410423,281851,1961158,34973,502985275920021135502810,0,0,0,0⟩,⟨1410424,1422447,281851,1963517,34973,504470656391623950339266,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p2x2_block6 : CashPlan (FullCard 9 7 6) 0 9 7 5 1422448 1512657 :=
+  cashProof thin7_9Chart5to5p2x2_roof (zs:=[⟨1422448,1437100,281851,1966391,34973,506283380149005931128865,0,0,0,0⟩,⟨1437101,1453584,271170,1969623,34973,508361291853041543085985,0,0,0,0⟩,⟨1453585,1470582,271170,1972957,34973,510473414802799858724074,0,0,0,0⟩,⟨1470583,1486516,271170,1976082,34973,512457248628578663934691,0,0,0,0⟩,⟨1486517,1501453,271170,1979012,34973,514320855481537835216752,0,0,0,0⟩,⟨1501454,1512656,271170,1981209,34973,515724555883923211630853,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p2x2_block12 : CashPlan (FullCard 9 7 6) 0 9 7 5 1512657 1546353 :=
+  cashProof thin7_9Chart5to5p2x2_roof (zs:=[⟨1512657,1522108,271170,1983063,34973,516912284299459942058188,0,0,0,0⟩,⟨1522109,1529197,271170,1984453,34973,517803678701622493583713,0,0,0,0⟩,⟨1529198,1534514,271170,1985496,34973,518473062228571749829243,0,0,0,0⟩,⟨1534515,1538502,271170,1986278,34973,518975229704719544781287,0,0,0,0⟩,⟨1538503,1542988,240195,1987283,34987,519632409897645526378734,0,0,0,0⟩,⟨1542989,1546352,239127,1988095,35004,520059158845934280800722,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p2x2_block18 : CashPlan (FullCard 9 7 6) 0 9 7 5 1546353 1553125 :=
+  cashProof thin7_9Chart5to5p2x2_roof (zs:=[⟨1546353,1548559,239127,1988528,35004,520337799933882700511962,0,0,0,0⟩,⟨1548560,1550214,239127,1988853,35004,520546990263875438814467,0,0,0,0⟩,⟨1550215,1551300,239127,1989066,35004,520684113711144288252612,0,0,0,0⟩,⟨1551301,1552114,239127,1989226,35004,520787128925173295459552,0,0,0,0⟩,⟨1552115,1552724,236635,1989399,35010,520870249426535811652962,0,0,0,0⟩,⟨1552725,1553124,236635,1989478,35010,520921122369786063207992,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p2x2_block24 : CashPlan (FullCard 9 7 6) 0 9 7 5 1553125 1553948 :=
+  cashProof thin7_9Chart5to5p2x2_roof (zs:=[⟨1553125,1553424,236279,1989564,35013,520960032793924740299025,0,0,0,0⟩,⟨1553425,1553593,236279,1989597,35013,520981285271697781114387,0,0,0,0⟩,⟨1553594,1553720,236279,1989622,35013,520997385439683309386089,0,0,0,0⟩,⟨1553721,1553815,236279,1989641,35013,521009622217670533504701,0,0,0,0⟩,⟨1553816,1553886,236279,1989654,35013,521017994370054914649077,0,0,0,0⟩,⟨1553887,1553947,236279,1989666,35013,521025722824191971157995,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p2x2_block30 : CashPlan (FullCard 9 7 6) 0 9 7 5 1553948 1554061 :=
+  cashProof thin7_9Chart5to5p2x2_roof (zs:=[⟨1553948,1553987,236279,1989674,35013,521030875158842949491802,0,0,0,0⟩,⟨1553988,1554013,236279,1989679,35013,521034095655774251675082,0,0,0,0⟩,⟨1554014,1554033,236279,1989683,35013,521036671840640755744547,0,0,0,0⟩,⟨1554034,1554043,236279,1989685,35013,521037959935462465948750,0,0,0,0⟩,⟨1554044,1554054,236279,1989687,35013,521039248031885783816045,0,0,0,0⟩,⟨1554055,1554060,236190,1989698,35014,521040764324533136145532,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p2x2_block36 : CashPlan (FullCard 9 7 6) 0 9 7 5 1554061 1554075 :=
+  cashProof thin7_9Chart5to5p2x2_roof (zs:=[⟨1554061,1554069,236190,1989699,35014,521041408649266766775299,0,0,0,0⟩,⟨1554070,1554074,236190,1989700,35014,521042052425387415198541,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p2x2 : CashPlan (FullCard 9 7 6) 0 9 7 5 1380335 1554075 :=
+  ((((((thin7_9Chart5to5p2x2_block0.join thin7_9Chart5to5p2x2_block6).join thin7_9Chart5to5p2x2_block12).join thin7_9Chart5to5p2x2_block18).join thin7_9Chart5to5p2x2_block24).join thin7_9Chart5to5p2x2_block30).join thin7_9Chart5to5p2x2_block36)
+private def thin7_9Chart5to5p2x3_roof_nodes : List Node := unpackNodes 23732 2354163 18 28 11 11866 154058443 0xbf31694add2db540a9172d2352e27722c422fce669fde15d27750511e44959d940000550d3b9511e4d5947f8e7c4170548022c3c00000002e5b []
+private theorem thin7_9Chart5to5p2x3_roof : FullCard 9 7 6 2139747 823859 16651165 33607 297217228404888710137789280 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 2139747 823859 16651165 33607 0 148105122 thin7_9Chart5to5p2x3_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart5to5p2x3_block0 : CashPlan (FullCard 9 7 6) 0 9 7 5 1554075 1566388 :=
+  cashProof thin7_9Chart5to5p2x3_roof (zs:=[⟨1554075,1557979,239326,1875274,33607,426279611461933650526442,0,0,0,0⟩,⟨1557980,1560908,239326,1875826,33607,426588864861615542711769,0,0,0,0⟩,⟨1560909,1563105,239326,1876240,33607,426820878285610235097805,0,0,0,0⟩,⟨1563106,1564546,239326,1876511,33607,426972785571446381345635,0,0,0,0⟩,⟨1564547,1565627,239326,1876715,33607,427087154428959578221973,0,0,0,0⟩,⟨1565628,1566387,239326,1876858,33607,427167334140000589641920,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p2x3_block6 : CashPlan (FullCard 9 7 6) 0 9 7 5 1566388 1567902 :=
+  cashProof thin7_9Chart5to5p2x3_roof (zs:=[⟨1566388,1566885,239326,1876952,33607,427220043581276758288982,0,0,0,0⟩,⟨1566886,1567258,239326,1877022,33607,427259297397604140636246,0,0,0,0⟩,⟨1567259,1567538,239326,1877075,33607,427289019053799347890118,0,0,0,0⟩,⟨1567539,1567695,239326,1877105,33607,427305843250905028873776,0,0,0,0⟩,⟨1567696,1567813,239326,1877127,33607,427318181205174795413434,0,0,0,0⟩,⟨1567814,1567901,239326,1877143,33607,427327154374280630101260,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p2x3_block12 : CashPlan (FullCard 9 7 6) 0 9 7 5 1567902 1568156 :=
+  cashProof thin7_9Chart5to5p2x3_roof (zs:=[⟨1567902,1567967,239326,1877156,33607,427334445428869909005975,0,0,0,0⟩,⟨1567968,1568032,235894,1877168,33607,427350322024298331083094,0,0,0,0⟩,⟨1568033,1568081,235894,1877177,33607,427355369500176840337962,0,0,0,0⟩,⟨1568082,1568118,235894,1877184,33607,427359295821454843363980,0,0,0,0⟩,⟨1568119,1568139,235894,1877188,33607,427361539285408959943904,0,0,0,0⟩,⟨1568140,1568155,235894,1877191,33607,427363221613754242269933,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p2x3_block18 : CashPlan (FullCard 9 7 6) 0 9 7 5 1568156 1568188 :=
+  cashProof thin7_9Chart5to5p2x3_roof (zs:=[⟨1568156,1568166,235894,1877193,33607,427364343350127294946972,0,0,0,0⟩,⟨1568167,1568176,235894,1877195,33607,427365465087973790563372,0,0,0,0⟩,⟨1568177,1568182,235894,1877196,33607,427366026230915077853055,0,0,0,0⟩,⟨1568183,1568187,235894,1877197,33607,427366586827279815576532,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p2x3 : CashPlan (FullCard 9 7 6) 0 9 7 5 1554075 1568188 :=
+  (((thin7_9Chart5to5p2x3_block0.join thin7_9Chart5to5p2x3_block6).join thin7_9Chart5to5p2x3_block12).join thin7_9Chart5to5p2x3_block18)
+private def thin7_9Chart5to5p2x4_roof_nodes : List Node := unpackNodes 23987 2378706 18 28 11 11993 155725313 0xc17fd52afaedbaa0e5176ca35bfb022322e35cc66a03565e2637f51fc04a23e08000055f577551fc0d7dade8ea3e1743fdf2323000000002ed9 []
+private theorem thin7_9Chart5to5p2x4_roof : FullCard 9 7 6 2158910 832677 16846809 32885 309605594104036256965549727 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 2158910 832677 16846809 32885 0 149708311 thin7_9Chart5to5p2x4_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart5to5p2x4_block0 : CashPlan (FullCard 9 7 6) 0 9 7 5 1568188 1633000 :=
+  cashProof thin7_9Chart5to5p2x4_roof (zs:=[⟨1568188,1574264,234897,1886235,32926,444980048669853943160229,0,0,0,0⟩,⟨1574265,1582239,234897,1887708,32926,445832368076264299447871,0,0,0,0⟩,⟨1582240,1592705,234897,1889640,32926,446951507265312125123496,0,0,0,0⟩,⟨1592706,1605459,234897,1891995,32926,448317559616941254963189,0,0,0,0⟩,⟨1605460,1619806,234897,1894645,32926,449864716626739419663437,0,0,0,0⟩,⟨1619807,1632999,234897,1897081,32926,451290569451499429504184,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart5to5p2x4 : CashPlan (FullCard 9 7 6) 0 9 7 5 1568188 1633000 :=
+  thin7_9Chart5to5p2x4_block0
+private def thin7_9Chart6to6p1x0_roof_nodes : List Node := unpackNodes 13139 1063749 17 27 11 6570 92780288 0xd3a730f80ef7901b4acd4d3b06d244cfd9a3e1011a496640b82b3a3145d21600005c2644cb3a338b8414805017f4fa04cfd000000019a9 []
+private theorem thin7_9Chart6to6p1x0_roof : RegionCard 9 7 6 1219353 456115 7156599 19155 29317302928325152716356403 := by
+  have hp : pageMix 9 7 1219353 456115 7156599 19155 0 89490788 thin7_9Chart6to6p1x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart6to6p1x0_block0 : CashPlan (RegionCard 9 7 6) 1 9 7 6 1179639 1365464 :=
+  cashProof thin7_9Chart6to6p1x0_roof (zs:=[⟨1179639,1330872,228025,1044279,19155,40172860369485699458443,8,2693769279279686691,983610517168623390,0⟩,⟨1330873,1352140,210922,1046564,19155,40402619627625754511488,8,3331870546544237974,946290687299009726,0⟩,⟨1352141,1361112,193819,1047528,19155,40505843483905004259721,8,3483109548086073813,870033314547256901,0⟩,⟨1361113,1364477,182417,1047889,19155,40547038227077158002478,8,3459060620481785549,819624139561562001,0⟩,⟨1364478,1365108,182417,1047957,19155,40553519899454197762596,8,3481135841999772542,816475510061317500,0⟩,⟨1365109,1365463,176716,1047995,19155,40560289830152365496094,8,3414005247734605535,796107203631472403,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p1x0_block6 : CashPlan (RegionCard 9 7 6) 1 9 7 6 1365464 1365589 :=
+  cashProof thin7_9Chart6to6p1x0_roof (zs:=[⟨1365464,1365530,176716,1048002,19155,40560957292598536036070,8,3416208524155440274,795747851951520896,0⟩,⟨1365531,1365570,177286,1048007,19155,40561126972986087810694,8,3426125271108936699,797535004782140866,0⟩,⟨1365571,1365588,177286,1048008,19155,40561222383048218857377,8,3426374122010483566,797357661968717725,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p1x0 : CashPlan (RegionCard 9 7 6) 1 9 7 6 1179639 1365589 :=
+  (thin7_9Chart6to6p1x0_block0.join thin7_9Chart6to6p1x0_block6)
+private def thin7_9Chart6to6p1x1_roof_nodes : List Node := unpackNodes 12411 896437 17 27 11 6206 91707515 0xc89ebb76b9c7239852c1ec37c83ec48b9913b7070aa660083c2a9af13383a8000055e4532a9af344ace4793415da34848b90000000183d []
+private theorem thin7_9Chart6to6p1x1_roof : RegionCard 9 7 6 1142887 430844 7450863 17556 23405879172394995721436405 := by
+  have hp : pageMix 9 7 1142887 430844 7450863 17556 0 88603673 thin7_9Chart6to6p1x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart6to6p1x1_block0 : CashPlan (RegionCard 9 7 6) 1 9 7 6 1365589 1420633 :=
+  cashProof thin7_9Chart6to6p1x1_roof (zs:=[⟨1365589,1380897,169932,981805,17701,31881587211135429566184,8,32696140553237501111,5699348993607283070,0⟩,⟨1380898,1392379,169932,982944,17701,31973883878060869227807,8,33053757062861453076,4313919793669429375,0⟩,⟨1392380,1402066,164547,983313,17628,32053290749249714988566,8,39119279890011656251,3659971079187110447,0⟩,⟨1402067,1409331,164547,984031,17628,32111826428876248385207,8,39350561010091990254,2591056951885978102,0⟩,⟨1409332,1415461,159162,984456,17606,32163289520387642667353,8,41248211762156717626,1751456623552575774,0⟩,⟨1415462,1420632,157367,984786,17584,32205435896681186268408,8,43152176828244681017,981090446076729960,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p1x1_block6 : CashPlan (RegionCard 9 7 6) 1 9 7 6 1420633 1446655 :=
+  cashProof thin7_9Chart6to6p1x1_roof (zs:=[⟨1420633,1424510,157367,985168,17584,32236725914184280061285,8,43277330470609798465,343717201384771730,0⟩,⟨1424511,1427781,157367,985491,17584,32262999836117118843631,0,0,0,0⟩,⟨1427782,1431460,157367,985854,17584,32292153985454841711054,0,0,0,0⟩,⟨1431461,1435942,157367,986296,17584,32327671497358537654458,0,0,0,0⟩,⟨1435943,1440983,157367,986793,17584,32367632937360146582711,9,206532495269975,129156080425616,0⟩,⟨1440984,1446654,151982,987352,17584,32415012756877050604108,9,64463097249136493,38917765414592131,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p1x1_block12 : CashPlan (RegionCard 9 7 6) 1 9 7 6 1446655 1481160 :=
+  cashProof thin7_9Chart6to6p1x1_roof (zs:=[⟨1446655,1452501,151982,987929,17584,32461570004122265172521,9,261283825178414458,151914879663726957,0⟩,⟨1452502,1458530,151982,988523,17584,32509544264951348751665,9,463829021401657105,259010601527797611,0⟩,⟨1458531,1464747,151982,989136,17584,32559101222299434800333,9,672777957351763080,359735921875149838,0⟩,⟨1464748,1470575,151982,989711,17584,32605630492105651400962,9,868883150880167023,445276761521883079,0⟩,⟨1470576,1476038,151982,990250,17584,32649285734500152904538,9,1052577738923509268,517479377124725446,0⟩,⟨1476039,1481159,151982,990755,17584,32690221446096181671401,9,1224797360352228337,578221309376185311,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p1x1_block18 : CashPlan (RegionCard 9 7 6) 1 9 7 6 1481160 1503652 :=
+  cashProof thin7_9Chart6to6p1x1_roof (zs:=[⟨1481160,1485960,151982,990987,17556,32728457368434609592481,9,3655408297462585550,1658755300266110712,0⟩,⟨1485961,1490011,151982,991386,17556,32760883723670835441214,9,3792508190886538946,1662361731238623648,0⟩,⟨1490012,1493808,151982,991760,17556,32791297151730229344635,9,3921071633801601660,1661920269349778584,0⟩,⟨1493809,1497011,151982,992075,17556,32816926923504237804222,9,4029413583083479182,1658606997232905659,0⟩,⟨1497012,1500613,141212,992430,17556,32850295309687187448263,9,3899275260345285660,1551460676116158791,0⟩,⟨1500614,1503651,141212,992729,17556,32874660616861225718398,9,4002206210809338105,1546033523321562283,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p1x1_block24 : CashPlan (RegionCard 9 7 6) 1 9 7 6 1503652 1514591 :=
+  cashProof thin7_9Chart6to6p1x1_roof (zs:=[⟨1503652,1506213,141212,992981,17556,32895205037067474740099,9,4088907185104618716,1539563773694538807,0⟩,⟨1506214,1508374,141212,993194,17556,32912576382142038831556,9,4162130765448319467,1532823289329191810,0⟩,⟨1508375,1510400,141212,993394,17556,32928892825363356706605,9,4230939074823984692,1525464773544554661,0⟩,⟨1510401,1512108,141212,993562,17556,32942602772627597717316,9,4288737377249176909,1518360666304556314,0⟩,⟨1512109,1513389,141212,993688,17556,32952887651970929123126,9,4332085691395864923,1512538173966939273,0⟩,⟨1513390,1514590,141212,993806,17556,32962521419784439591462,9,4372697502213807352,1506684397067887736,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p1x1_block30 : CashPlan (RegionCard 9 7 6) 1 9 7 6 1514591 1518277 :=
+  cashProof thin7_9Chart6to6p1x1_roof (zs:=[⟨1514591,1515491,141212,993895,17556,32969788658967685607493,9,4403415346043170102,1502134007720605798,0⟩,⟨1515492,1516335,141212,993978,17556,32976566997851586393999,9,4431971128275381023,1497606027655645471,0⟩,⟨1516336,1516968,141212,994040,17556,32981630946077094302235,9,4453359764786938689,1494079912542273268,0⟩,⟨1516969,1517502,141212,994093,17556,32985960059464805219552,9,4471711764606589937,1491127823605806170,0⟩,⟨1517503,1517902,141212,994132,17556,32989146020270570384432,9,4485119834044144646,1488755101163929757,0⟩,⟨1517903,1518276,141212,994169,17556,32992168648967382479962,9,4497959022428304019,1486599615872147599,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p1x1_block36 : CashPlan (RegionCard 9 7 6) 1 9 7 6 1518277 1519547 :=
+  cashProof thin7_9Chart6to6p1x1_roof (zs:=[⟨1518277,1518556,141212,994197,17556,32994456124180130099999,9,4507633616109007285,1484982448910422779,0⟩,⟨1518557,1518818,141212,994222,17556,32996498824375344830469,9,4516215056499643680,1483295760858559881,0⟩,⟨1518819,1519014,141212,994242,17556,32998132793129281074270,9,4523128547830403745,1482184557021054620,0⟩,⟨1519015,1519161,141212,994256,17556,32999276771161843965486,9,4527968735996016423,1481231532880166581,0⟩,⟨1519162,1519381,135827,994278,17556,33003133626372561344827,9,4461939223275901085,1455886731959931180,0⟩,⟨1519382,1519546,135827,994294,17556,33004441292954934618068,9,4467741190230543505,1454967748298574443,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p1x1_block42 : CashPlan (RegionCard 9 7 6) 1 9 7 6 1519547 1520032 :=
+  cashProof thin7_9Chart6to6p1x1_roof (zs:=[⟨1519547,1519670,135827,994306,17556,33005422069249963327189,9,4472093222030148279,1454269633503654557,0⟩,⟨1519671,1519763,135827,994315,17556,33006157680865030738781,9,4475305352675961761,1453726488862671553,0⟩,⟨1519764,1519833,135827,994322,17556,33006729760590871951761,9,4477896673450396035,1453372507733078177,0⟩,⟨1519834,1519899,135827,994329,17556,33007301812246139356111,9,4480383745084667265,1453051700042202594,0⟩,⟨1519900,1519965,135827,994335,17556,33007792293970240644775,9,4482560396255929901,1452629044427251819,0⟩,⟨1519966,1520031,135827,994342,17556,33008364323609388133819,9,4485152181220222125,1452339717494501324,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p1x1_block48 : CashPlan (RegionCard 9 7 6) 1 9 7 6 1520032 1520333 :=
+  cashProof thin7_9Chart6to6p1x1_roof (zs:=[⟨1520032,1520097,135827,994348,17556,33008854815662527271262,9,4487329091069214325,1451914848996733435,0⟩,⟨1520098,1520162,137622,994355,17556,33008756949734816531305,9,4504594847359590142,1456384398243387996,0⟩,⟨1520163,1520220,137622,994360,17556,33009165744315070238660,9,4506327109929236618,1455947421655909059,0⟩,⟨1520221,1520264,137622,994365,17556,33009574266404261200226,9,4508168057696732767,1455785531693053520,0⟩,⟨1520265,1520302,137622,994368,17556,33009819608774771673121,9,4509185781556701818,1455460532076411314,0⟩,⟨1520303,1520332,137622,994371,17556,33010064779679708605042,9,4510312138469151382,1455307929688547899,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p1x1_block54 : CashPlan (RegionCard 9 7 6) 1 9 7 6 1520333 1520424 :=
+  cashProof thin7_9Chart6to6p1x1_roof (zs:=[⟨1520333,1520354,137622,994374,17556,33010309849128252726329,9,4511329921011061648,1455257723924779491,0⟩,⟨1520355,1520373,137622,994375,17556,33010391716625879246163,9,4511741591643194452,1455063512353098253,0⟩,⟨1520374,1520393,137622,994377,17556,33010555177277086704740,9,4512456338976745230,1454949749524427173,0⟩,⟨1520394,1520403,137622,994378,17556,33010636925307367029291,9,4512759413310795954,1454875321568051523,0⟩,⟨1520404,1520413,137622,994379,17556,33010718638449888597421,9,4513171096985327874,1454835881075100560,0⟩,⟨1520414,1520423,137622,994380,17556,33010800386735679242719,9,4513474180208483998,1454761405595227960,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p1x1_block60 : CashPlan (RegionCard 9 7 6) 1 9 7 6 1520424 1520455 :=
+  cashProof thin7_9Chart6to6p1x1_roof (zs:=[⟨1520424,1520434,137622,994381,17556,33010882117361868969274,9,4513885870404691907,1454704689420811392,0⟩,⟨1520435,1520444,137622,994382,17556,33010963865905853670947,9,4514188957782156776,1454630163733575237,0⟩,⟨1520445,1520454,137084,994383,17556,33011248160997728194373,9,4509271424596586080,1452873546845538534,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p1x1 : CashPlan (RegionCard 9 7 6) 1 9 7 6 1365589 1520455 :=
+  ((((((((((thin7_9Chart6to6p1x1_block0.join thin7_9Chart6to6p1x1_block6).join thin7_9Chart6to6p1x1_block12).join thin7_9Chart6to6p1x1_block18).join thin7_9Chart6to6p1x1_block24).join thin7_9Chart6to6p1x1_block30).join thin7_9Chart6to6p1x1_block36).join thin7_9Chart6to6p1x1_block42).join thin7_9Chart6to6p1x1_block48).join thin7_9Chart6to6p1x1_block54).join thin7_9Chart6to6p1x1_block60)
+private def thin7_9Chart6to6p1x2_roof_nodes : List Node := unpackNodes 23339 1773405 18 28 11 11670 169048242 0xbcc5d66aaf0daee4cd56cad3470eb422302230435df56d5a883ba4fc5c48536a00000513ee3b4fc5cc6cfbd0e3ec14dde872230400000002d95 []
+private theorem thin7_9Chart6to6p1x2_roof : RegionCard 9 7 6 2116498 810200 13541816 31997 286658476211336748737918781 := by
+  have hp : pageMix 9 7 2116498 810200 13541816 31997 0 163209075 thin7_9Chart6to6p1x2_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart6to6p1x2_block0 : CashPlan (RegionCard 9 7 6) 1 9 7 6 1520455 1572474 :=
+  cashProof thin7_9Chart6to6p1x2_roof (zs:=[⟨1520455,1529461,263432,1839733,32128,400616666772124890562147,9,483576072329860979565,139191560888861313679,0⟩,⟨1529462,1537904,263432,1841255,32128,401444914940205995640385,9,487798754292383380893,124696236124577312928,0⟩,⟨1537905,1547401,263432,1842250,32048,402370144434723450945103,9,535212548777390090887,117426871272779812154,0⟩,⟨1547402,1556304,263432,1843850,32048,403244855529653297312853,9,539764427981772620487,100093949787330362804,0⟩,⟨1556305,1564650,263432,1845350,32048,404066024198863719201161,9,544062554984779829487,83569423061436251121,0⟩,⟨1564651,1572473,263432,1846756,32048,404836726619501616754396,9,548118795178051642509,67835304534765355827,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p1x2_block6 : CashPlan (RegionCard 9 7 6) 1 9 7 6 1572474 1601591 :=
+  cashProof thin7_9Chart6to6p1x2_roof (zs:=[⟨1572474,1579073,253305,1847952,32049,405516266583985326852959,9,552664406500613778275,54483437565595099914,0⟩,⟨1579074,1584023,256680,1849701,32143,406007069983263242042249,9,504419858821233464057,40202499810608027513,0⟩,⟨1584024,1589590,253305,1849970,32063,406556733291519782556652,9,550914593999638795131,32208698530725342461,0⟩,⟨1589591,1594286,253305,1850815,32063,407021650411101246308892,9,553480139820454673561,22443748040357334823,0⟩,⟨1594287,1598248,243178,1851536,32064,407439789842075002734435,9,557084965481274215050,14170236777607484687,0⟩,⟨1598249,1601590,243178,1852146,32065,407770928116730441014296,9,558375090672104600486,7084486204435042958,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p1x2_block12 : CashPlan (RegionCard 9 7 6) 1 9 7 6 1601591 1626165 :=
+  cashProof thin7_9Chart6to6p1x2_roof (zs:=[⟨1601591,1604409,239803,1852783,32079,408060691642999954327297,9,553013999670080632963,1069557563143657230,0⟩,⟨1604410,1607579,239803,1853353,32079,408369327072111909051247,0,0,0,0⟩,⟨1607580,1611441,239803,1854048,32079,408744497084093555500584,0,0,0,0⟩,⟨1611442,1615784,239803,1854829,32079,409166294790154282716295,0,0,0,0⟩,⟨1615785,1620669,239803,1855708,32079,409642127413365325046667,10,2237426938160013015,1387560786299177077,0⟩,⟨1620670,1626164,239803,1856697,32079,410178096448416584303145,10,5163439225081774044,3093919295192507704,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p1x2_block18 : CashPlan (RegionCard 9 7 6) 1 9 7 6 1626165 1633000 :=
+  cashProof thin7_9Chart6to6p1x2_roof (zs:=[⟨1626165,1632144,239803,1857773,32079,410761751845759375197029,10,8363214772366063129,4820435711843195627,0⟩,⟨1632145,1632999,239803,1857926,32079,410844789619439746584730,10,8819844876834364085,5054864174425017145,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p1x2 : CashPlan (RegionCard 9 7 6) 1 9 7 6 1520455 1633000 :=
+  (((thin7_9Chart6to6p1x2_block0.join thin7_9Chart6to6p1x2_block6).join thin7_9Chart6to6p1x2_block12).join thin7_9Chart6to6p1x2_block18)
+private def thin7_9Chart6to6p2x0_roof_nodes : List Node := unpackNodes 15988 1702104 17 28 11 7994 100657967 0x200e9f4fa8c69341160f9cf23c6c272ed6af33b2ad5df0fba7eb5b52818a5dc8000039b29436d4a923cdd0270803f657c4bb5c00000001f39 []
+private theorem thin7_9Chart6to6p2x0_roof : FullCard 9 7 6 1476749 555001 10410065 23995 62383421301743253717855325 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 1476749 555001 10410065 23995 0 96643912 thin7_9Chart6to6p2x0_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart6to6p2x0_block0 : CashPlan (FullCard 9 7 6) 0 9 7 6 1179639 1261201 :=
+  cashProof thin7_9Chart6to6p2x0_roof (zs:=[⟨1179639,1260510,277491,1261406,23995,85678312065048086912282,0,0,0,0⟩,⟨1260511,1261161,277491,1261493,23995,85692872521146460724727,0,0,0,0⟩,⟨1261162,1261200,277496,1261499,23995,85693869652924934847226,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p2x0 : CashPlan (FullCard 9 7 6) 0 9 7 6 1179639 1261201 :=
+  thin7_9Chart6to6p2x0_block0
+private def thin7_9Chart6to6p2x1_roof_nodes : List Node := unpackNodes 5366 545421 16 26 11 2683 34462928 0xac8631a74c58b698453d630127107dc1fa7f2473465452041256c424b1800004d1b291256cc21906346514fa6e87dc00000000a7a []
+private theorem thin7_9Chart6to6p2x1_roof : FullCard 9 7 6 497348 186262 3635660 7822 797524647547805275130880 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 497348 186262 3635660 7822 0 33116398 thin7_9Chart6to6p2x1_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart6to6p2x1_block0 : CashPlan (FullCard 9 7 6) 0 9 7 6 1261201 1391961 :=
+  cashProof thin7_9Chart6to6p2x1_roof (zs:=[⟨1261201,1366693,88220,427582,7822,1124785678433608878310,0,0,0,0⟩,⟨1366694,1386473,77981,428570,7837,1130896245434586643082,0,0,0,0⟩,⟨1386474,1390182,73325,428612,7822,1132137705310550841374,0,0,0,0⟩,⟨1390183,1391573,70997,428673,7822,1132621631023933273240,0,0,0,0⟩,⟨1391574,1391899,68669,428687,7822,1132795315735381318088,0,0,0,0⟩,⟨1391900,1391960,68669,428690,7822,1132814842289800386632,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p2x1_block6 : CashPlan (FullCard 9 7 6) 0 9 7 6 1391961 1392062 :=
+  cashProof thin7_9Chart6to6p2x1_roof (zs:=[⟨1391961,1392025,69445,428693,7822,1132807329621873155560,0,0,0,0⟩,⟨1392026,1392061,69445,428694,7822,1132813841296738453534,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p2x1 : CashPlan (FullCard 9 7 6) 0 9 7 6 1261201 1392062 :=
+  (thin7_9Chart6to6p2x1_block0.join thin7_9Chart6to6p2x1_block6)
+private def thin7_9Chart6to6p2x2_roof_nodes : List Node := unpackNodes 11103 1063704 17 27 11 5551 73154700 0xb2f77b345486649230ad7c31c9a88410f82db00aee8a570b3a297cd112c89000004f4bac497cc319cb7e6c6e154f596410e000000015b0 []
+private theorem thin7_9Chart6to6p2x2_roof : FullCard 9 7 6 1023994 385433 7950392 15718 14624615334116075845011014 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 1023994 385433 7950392 15718 0 70370652 thin7_9Chart6to6p2x2_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart6to6p2x2_block0 : CashPlan (FullCard 9 7 6) 0 9 7 6 1392062 1499780 :=
+  cashProof thin7_9Chart6to6p2x2_roof (zs:=[⟨1392062,1406134,140063,880914,15737,20621478702836643930821,0,0,0,0⟩,⟨1406135,1424604,140063,882544,15737,20715206050440972618707,0,0,0,0⟩,⟨1424605,1445381,140063,884378,15737,20820927380819081051917,0,0,0,0⟩,⟨1445382,1464859,140063,886097,15737,20920658220777621141008,0,0,0,0⟩,⟨1464860,1481292,140063,887548,15737,21005059201943734363127,0,0,0,0⟩,⟨1481293,1499779,126575,889309,15752,21103847094259284983053,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p2x2_block6 : CashPlan (FullCard 9 7 6) 0 9 7 6 1499780 1545369 :=
+  cashProof thin7_9Chart6to6p2x2_roof (zs:=[⟨1499780,1513644,126575,890534,15752,21175463855032544837075,0,0,0,0⟩,⟨1513645,1524043,126575,891453,15752,21229272965990428010797,0,0,0,0⟩,⟨1524044,1531842,126575,892142,15752,21269661211683806456159,0,0,0,0⟩,⟨1531843,1537691,126575,892658,15752,21299934269749104936932,0,0,0,0⟩,⟨1537692,1542078,126575,893046,15752,21322712304573359709715,0,0,0,0⟩,⟨1542079,1545368,126575,893337,15752,21339804038671455231527,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p2x2_block12 : CashPlan (FullCard 9 7 6) 0 9 7 6 1545369 1554102 :=
+  cashProof thin7_9Chart6to6p2x2_roof (zs:=[⟨1545369,1547835,126575,893554,15752,21352553999924039554340,0,0,0,0⟩,⟨1547836,1549916,121758,893738,15752,21364713922287584615348,0,0,0,0⟩,⟨1549917,1551477,116941,893876,15752,21374096557477241018136,0,0,0,0⟩,⟨1551478,1552648,118546,894150,15771,21379741658004831531114,0,0,0,0⟩,⟨1552649,1553526,118546,894228,15771,21384330487285425366534,0,0,0,0⟩,⟨1553527,1554101,118546,894279,15771,21387331149636995855504,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p2x2_block18 : CashPlan (FullCard 9 7 6) 0 9 7 6 1554102 1555351 :=
+  cashProof thin7_9Chart6to6p2x2_roof (zs:=[⟨1554102,1554532,118546,894317,15771,21389567078106610489154,0,0,0,0⟩,⟨1554533,1554855,118546,894345,15771,21391214681302455267676,0,0,0,0⟩,⟨1554856,1555036,118546,894361,15771,21392156198158877998684,0,0,0,0⟩,⟨1555037,1555172,118546,894373,15771,21392862349792802584274,0,0,0,0⟩,⟨1555173,1555274,118546,894382,15771,21393391971386803177406,0,0,0,0⟩,⟨1555275,1555350,118546,894389,15771,21393803903960083303490,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p2x2_block24 : CashPlan (FullCard 9 7 6) 0 9 7 6 1555351 1555491 :=
+  cashProof thin7_9Chart6to6p2x2_roof (zs:=[⟨1555351,1555400,118546,894393,15771,21394039295833209171484,0,0,0,0⟩,⟨1555401,1555434,118546,894396,15771,21394215840610830547122,0,0,0,0⟩,⟨1555435,1555456,118546,894398,15771,21394333537546782049694,0,0,0,0⟩,⟨1555457,1555468,118546,894399,15771,21394392386141369685464,0,0,0,0⟩,⟨1555469,1555480,118867,894410,15772,21394425916789230517748,0,0,0,0⟩,⟨1555481,1555490,118867,894410,15772,21394425916789230517748,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p2x2_block30 : CashPlan (FullCard 9 7 6) 0 9 7 6 1555491 1555525 :=
+  cashProof thin7_9Chart6to6p2x2_roof (zs:=[⟨1555491,1555502,118867,894411,15772,21394484764548148688855,0,0,0,0⟩,⟨1555503,1555513,118867,894412,15772,21394543612386953307719,0,0,0,0⟩,⟨1555514,1555524,118867,894422,15773,21394602460312417108453,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p2x2 : CashPlan (FullCard 9 7 6) 0 9 7 6 1392062 1555525 :=
+  (((((thin7_9Chart6to6p2x2_block0.join thin7_9Chart6to6p2x2_block6).join thin7_9Chart6to6p2x2_block12).join thin7_9Chart6to6p2x2_block18).join thin7_9Chart6to6p2x2_block24).join thin7_9Chart6to6p2x2_block30)
+private def thin7_9Chart6to6p2x3_roof_nodes : List Node := unpackNodes 24377 2374936 18 28 11 12188 159456000 0xc46d634b289dc121d517ce236a389923b523eca4ee0bb65f9d761535144b61dd80000573313753514da96e58ee0d1783f7023b5000000002f9c []
+private theorem thin7_9Chart6to6p2x3_roof : FullCard 9 7 6 2200245 846213 17368155 34500 331728078772848377571931596 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 2200245 846213 17368155 34500 0 153342321 thin7_9Chart6to6p2x3_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart6to6p2x3_block0 : CashPlan (FullCard 9 7 6) 0 9 7 6 1555525 1563988 :=
+  cashProof thin7_9Chart6to6p2x3_roof (zs:=[⟨1555525,1558313,273713,1927844,34500,475560721910030764470486,0,0,0,0⟩,⟨1558314,1560405,273713,1928248,34500,475806318800805691254060,0,0,0,0⟩,⟨1560406,1561778,273713,1928514,34500,475968059298252944565197,0,0,0,0⟩,⟨1561779,1562808,273713,1928713,34500,476089079138317912241341,0,0,0,0⟩,⟨1562809,1563482,273713,1928844,34500,476168754103203469906986,0,0,0,0⟩,⟨1563483,1563987,273713,1928942,34500,476228362759537172854133,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p2x3_block6 : CashPlan (FullCard 9 7 6) 0 9 7 6 1563988 1564936 :=
+  cashProof thin7_9Chart6to6p2x3_roof (zs:=[⟨1563988,1564271,273713,1928996,34500,476261209985694669642006,0,0,0,0⟩,⟨1564272,1564537,273713,1929048,34500,476292841749243031233660,0,0,0,0⟩,⟨1564538,1564637,273713,1929067,34500,476304399778526466568760,0,0,0,0⟩,⟨1564638,1564786,273713,1929096,34500,476322041259264252840756,0,0,0,0⟩,⟨1564787,1564869,273713,1929112,34500,476331774633868075418652,0,0,0,0⟩,⟨1564870,1564935,273713,1929125,34500,476339683076049470456938,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p2x3_block12 : CashPlan (FullCard 9 7 6) 0 9 7 6 1564936 1565109 :=
+  cashProof thin7_9Chart6to6p2x3_roof (zs:=[⟨1564936,1565000,272656,1929137,34500,476350408338786370905265,0,0,0,0⟩,⟨1565001,1565041,272656,1929145,34500,476355275297224406280893,0,0,0,0⟩,⟨1565042,1565067,272656,1929150,34500,476358317159228436976474,0,0,0,0⟩,⟨1565068,1565087,272656,1929154,34500,476360750656032933567789,0,0,0,0⟩,⟨1565088,1565098,272656,1929156,34500,476361967406833198905446,0,0,0,0⟩,⟨1565099,1565108,272656,1929158,34500,476363184159232141554730,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p2x3_block18 : CashPlan (FullCard 9 7 6) 0 9 7 6 1565109 1565119 :=
+  cashProof thin7_9Chart6to6p2x3_roof (zs:=[⟨1565109,1565113,272656,1929159,34500,476363792536040137768852,0,0,0,0⟩,⟨1565114,1565118,272656,1929160,34500,476364400913229760978359,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p2x3 : CashPlan (FullCard 9 7 6) 0 9 7 6 1555525 1565119 :=
+  (((thin7_9Chart6to6p2x3_block0.join thin7_9Chart6to6p2x3_block6).join thin7_9Chart6to6p2x3_block12).join thin7_9Chart6to6p2x3_block18)
+private def thin7_9Chart6to6p2x4_roof_nodes : List Node := unpackNodes 21004 2041797 18 28 11 10502 137514193 0xa97961a99d5d83a0a85482f2f14a751ec45ef3de25c340526134447ca440f4d6800004b1e51f47ca0bc448f8cd1d143fea51ec4800000002905 []
+private theorem thin7_9Chart6to6p2x4_roof : FullCard 9 7 6 1893278 729129 15001571 28793 182628805946918695275186296 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 1893278 729129 15001571 28793 0 132246363 thin7_9Chart6to6p2x4_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart6to6p2x4_block0 : CashPlan (FullCard 9 7 6) 0 9 7 6 1565119 1610564 :=
+  cashProof thin7_9Chart6to6p2x4_roof (zs:=[⟨1565119,1569179,235043,1652589,28793,262076418711121096002563,0,0,0,0⟩,⟨1569180,1573747,235043,1653326,28793,262364488320549708723579,0,0,0,0⟩,⟨1573748,1580598,225624,1654652,28817,262812953105123675759394,0,0,0,0⟩,⟨1580599,1588946,225624,1656001,28817,263338500683526885239643,0,0,0,0⟩,⟨1588947,1599119,225624,1657645,28817,263980009587534005215659,0,0,0,0⟩,⟨1599120,1610563,225624,1659494,28817,264705904384581400880224,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p2x4_block6 : CashPlan (FullCard 9 7 6) 0 9 7 6 1610564 1633000 :=
+  cashProof thin7_9Chart6to6p2x4_roof (zs:=[⟨1610564,1623437,216510,1661575,28817,265541117056151558811114,0,0,0,0⟩,⟨1623438,1632999,216510,1663120,28817,266149582142681156862265,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart6to6p2x4 : CashPlan (FullCard 9 7 6) 0 9 7 6 1565119 1633000 :=
+  (thin7_9Chart6to6p2x4_block0.join thin7_9Chart6to6p2x4_block6)
+private def thin7_9Chart7to7p1x0_roof_nodes : List Node := unpackNodes 13174 1152571 17 27 11 6587 90150524 0xd41eb1581f8795ba26cdd93b24fea4d329af44111b0b66e39eeb41e1468b0400005d30ddab41f39ca1d080a81897ce84d31000000019bc []
+private theorem thin7_9Chart7to7p1x0_roof : RegionCard 9 7 6 1213660 457337 6747303 19172 29195560026541551781063590 := by
+  have hp : pageMix 9 7 1213660 457337 6747303 19172 0 86850022 thin7_9Chart7to7p1x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart7to7p1x0_block0 : CashPlan (RegionCard 9 7 6) 1 9 7 7 1179639 1398029 :=
+  cashProof thin7_9Chart7to7p1x0_roof (zs:=[⟨1179639,1380446,228517,1045556,19172,40490818802212714463686,8,2983036937475036362,525113000933544265,0⟩,⟨1380447,1396231,228517,1047253,19172,40652754009758171540488,8,3485631706510921595,403698975530159341,0⟩,⟨1396232,1397895,222801,1047432,19172,40674131123392518129093,8,3657421014105617694,400379222266345638,0⟩,⟨1397896,1397972,217085,1047441,19172,40679067594240608586492,8,3763618276320325513,410899181626463761,0⟩,⟨1397973,1397990,217085,1047442,19172,40679163347500741323265,8,3764055535553591070,410688462936034438,0⟩,⟨1397991,1398028,218990,1047447,19172,40678304458715349247149,8,3732639208608366972,406719613474614693,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart7to7p1x0_block6 : CashPlan (RegionCard 9 7 6) 1 9 7 7 1398029 1398037 :=
+  cashProof thin7_9Chart7to7p1x0_roof (zs:=[⟨1398029,1398036,219561,1047447,19172,40677899670602265231421,8,3722318777327723105,405481472035867542,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart7to7p1x0 : CashPlan (RegionCard 9 7 6) 1 9 7 7 1179639 1398037 :=
+  (thin7_9Chart7to7p1x0_block0.join thin7_9Chart7to7p1x0_block6)
+private def thin7_9Chart7to7p1x1_roof_nodes : List Node := unpackNodes 15674 1275815 17 27 11 7837 110441113 0xfd1e0b7cb2f9059b88f4e64668cf85bd6b80539750bc7a01d9ad649184adf200006dfd57ad64943bbd70990f1c9f8865bd600000001e9c []
+private theorem thin7_9Chart7to7p1x1_roof : RegionCard 9 7 6 1426638 544097 8576372 22127 58147474032226188938657362 := by
+  have hp : pageMix 9 7 1426638 544097 8576372 22127 0 106517187 thin7_9Chart7to7p1x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart7to7p1x1_block0 : CashPlan (RegionCard 9 7 6) 1 9 7 7 1398037 1495356 :=
+  cashProof thin7_9Chart7to7p1x1_roof (zs:=[⟨1398037,1419809,269426,1232912,22403,79861108815479295608110,8,65924869879649423663,1705812043738029635,0⟩,⟨1419810,1440221,269426,1233174,22127,80257243126094944313759,9,3227540960711837025,2027739938829177851,0⟩,⟨1440222,1455530,262625,1235074,22127,80570274950552559969347,9,4465820688312224498,2544903142334785342,0⟩,⟨1455531,1472752,235421,1237441,22154,80946134027642020169487,9,1344678244521988634,677940580402389930,0⟩,⟨1472753,1485668,235421,1239046,22154,81204369214821055030367,9,2404512353637840677,1093800694071217441,0⟩,⟨1485669,1495355,235421,1240249,22154,81398271356132524709762,9,3198551828106321620,1336809298855425655,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart7to7p1x1_block6 : CashPlan (RegionCard 9 7 6) 1 9 7 7 1495356 1525668 :=
+  cashProof thin7_9Chart7to7p1x1_roof (zs:=[⟨1495356,1502620,235421,1240917,22127,81543608410204378710819,9,8145433324443950037,3178578366688988925,0⟩,⟨1502621,1508750,228620,1241678,22127,81674161886852894194978,9,8571101209167768214,3144258571170149223,0⟩,⟨1508751,1513347,228620,1242248,22127,81766440571460518066662,9,8950659060379357224,3126536939620503851,0⟩,⟨1513348,1518518,215018,1242890,22127,81884459169300140954575,9,9177218572079318298,3024648018610034722,0⟩,⟨1518519,1522396,215018,1243371,22127,81962493771957103214040,9,9499609571301816849,2990370871825507836,0⟩,⟨1522397,1525667,208217,1243777,22127,82034905269758296711300,9,9651182194252769865,2917657996034003292,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart7to7p1x1_block12 : CashPlan (RegionCard 9 7 6) 1 9 7 7 1525668 1533913 :=
+  cashProof thin7_9Chart7to7p1x1_roof (zs:=[⟨1525668,1528120,208217,1244081,22127,82084289012366831853996,9,9855383509614483745,2887169006364265036,0⟩,⟨1528121,1529960,201416,1244310,22127,82127690452606670286823,9,9876962309725104228,2824163768340129518,0⟩,⟨1529961,1531340,201416,1244481,22127,82155493190445417557302,9,9992242857024801162,2804524461549594002,0⟩,⟨1531341,1532504,201416,1244625,22127,82178910713784765210268,9,10089209560233598680,2786940928175488844,0⟩,⟨1532505,1533268,201416,1244720,22127,82194361881322571142291,9,10153051648040186877,2774985673823483693,0⟩,⟨1533269,1533912,201416,1244800,22127,82207374939874126277436,9,10206917675414803187,2764633112431154958,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart7to7p1x1_block18 : CashPlan (RegionCard 9 7 6) 1 9 7 7 1533913 1535374 :=
+  cashProof thin7_9Chart7to7p1x1_roof (zs:=[⟨1533913,1534395,201416,1244860,22127,82217135602545506610396,9,10247316108224187732,2756694714615165493,0⟩,⟨1534396,1534757,199149,1244905,22127,82226453975756250160795,9,10231181044034900516,2738225673173693028,0⟩,⟨1534758,1535028,199149,1244939,22127,82231986062609055564518,9,10254092360433607576,2733757045310912957,0⟩,⟨1535029,1535231,199149,1244964,22127,82236054163234135923724,9,10271062712256926358,2730327625669952061,0⟩,⟨1535232,1535307,199149,1244973,22127,82237518701866601113822,9,10277003386289579349,2728927340378690066,0⟩,⟨1535308,1535373,199149,1244981,22127,82238820548086703864206,9,10282394173663280293,2727769996715795522,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart7to7p1x1_block24 : CashPlan (RegionCard 9 7 6) 1 9 7 7 1535374 1535712 :=
+  cashProof thin7_9Chart7to7p1x1_roof (zs:=[⟨1535374,1535439,199149,1244990,22127,82240284908342642954161,9,10288582797903107150,2726821392249733640,0⟩,⟨1535440,1535505,199149,1244998,22127,82241586782716552281425,9,10293973559283864390,2725658411878403896,0⟩,⟨1535506,1535571,199149,1245006,22127,82242888670401570448260,9,10299364304566024086,2724492712784312973,0⟩,⟨1535572,1535630,199149,1245013,22127,82244027790933173350503,9,10303957162189156229,2723388580091239465,0⟩,⟨1535631,1535679,199149,1245019,22127,82245004204498085825795,9,10308000193858906766,2722530400933109770,0⟩,⟨1535680,1535711,199149,1245023,22127,82245655124804365853950,9,10310695543273014031,2721983661927066558,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart7to7p1x1_block30 : CashPlan (RegionCard 9 7 6) 1 9 7 7 1535712 1535793 :=
+  cashProof thin7_9Chart7to7p1x1_roof (zs:=[⟨1535712,1535735,199149,1245026,22127,82246143408509640481672,9,10312841097327999506,2721605911080354056,0⟩,⟨1535736,1535751,199149,1245028,22127,82246468871152252786511,9,10314188771068578286,2721332040218193882,0⟩,⟨1535752,1535767,199149,1245030,22127,82246794334621660923325,9,10315536443802541350,2721058004579551436,0⟩,⟨1535768,1535775,199149,1245031,22127,82246956975338483752407,9,10316086230022471719,2720888206596312397,0⟩,⟨1535776,1535784,199149,1245032,22127,82247119838273654056831,9,10316884115529905294,2720744448374990130,0⟩,⟨1535785,1535792,199149,1245033,22127,82247282479396888461155,9,10317433899193248244,2720574572936378828,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart7to7p1x1 : CashPlan (RegionCard 9 7 6) 1 9 7 7 1398037 1535793 :=
+  (((((thin7_9Chart7to7p1x1_block0.join thin7_9Chart7to7p1x1_block6).join thin7_9Chart7to7p1x1_block12).join thin7_9Chart7to7p1x1_block18).join thin7_9Chart7to7p1x1_block24).join thin7_9Chart7to7p1x1_block30)
+private def thin7_9Chart7to7p1x2_roof_nodes : List Node := unpackNodes 10897 843237 17 27 11 5448 78361865 0xb03dd013f3c649bb5eaa4230f694a3fd87fc2a68ea1b549ccba94fa10e2e1600004c05a4e94f92e968986a6913979803fd900000001548 []
+private theorem thin7_9Chart7to7p1x2_roof : RegionCard 9 7 6 982004 378268 6247514 14920 13508741921807150867858712 := by
+  have hp : pageMix 9 7 982004 378268 6247514 14920 0 75635490 thin7_9Chart7to7p1x2_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart7to7p1x2_block0 : CashPlan (RegionCard 9 7 6) 1 9 7 7 1535793 1587168 :=
+  cashProof thin7_9Chart7to7p1x2_roof (zs:=[⟨1535793,1546113,144195,855659,14982,18861888846601294177467,9,22674304177510589325,5086201128197308288,0⟩,⟨1546114,1554821,144195,856391,14982,18902211247758124114150,9,22862549573554892238,4368970569180421167,0⟩,⟨1554822,1564617,138363,856834,14940,18949027212469015334643,9,25313778048327378345,3891448751714878158,0⟩,⟨1564618,1572882,138363,857526,14940,18987343686374159701624,9,25494511508860249054,3115429617595021126,0⟩,⟨1572883,1580630,138363,858176,14940,19023378295869501520505,9,25664211329308935482,2377628465055834988,0⟩,⟨1580631,1587167,133635,858723,14940,19055194559271376902145,9,25789637830063663149,1746140601523589924,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart7to7p1x2_block6 : CashPlan (RegionCard 9 7 6) 1 9 7 7 1587168 1609675 :=
+  cashProof thin7_9Chart7to7p1x2_roof (zs:=[⟨1587168,1592070,132059,859373,14966,19078842596770247112407,9,24501078663857696930,1200641084731735133,0⟩,⟨1592071,1596206,132059,859720,14966,19098117451626458536713,9,24596004532698344226,817227170867166817,0⟩,⟨1596207,1599695,132059,860013,14966,19114402191594217299719,9,24676403496493709010,491468439694189661,0⟩,⟨1599696,1602639,132059,860260,14966,19128137613558543179579,9,24744490009252792221,214932265285753661,0⟩,⟨1602640,1605950,132059,860112,14920,19143331568604431852736,10,1481127172902973601,1001697679458496817,0⟩,⟨1605951,1609674,132059,860423,14920,19160340880225993025612,10,1565796914726392218,1036716870504001585,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart7to7p1x2_block12 : CashPlan (RegionCard 9 7 6) 1 9 7 7 1609675 1633000 :=
+  cashProof thin7_9Chart7to7p1x2_roof (zs:=[⟨1609675,1613863,132059,860774,14920,19179550028748121927785,10,1661260063414489524,1073376639407943695,0⟩,⟨1613864,1618575,132059,861168,14920,19201127831590858782403,10,1768459545242117645,1110852779454396446,0⟩,⟨1618576,1623875,132059,861612,14920,19225463342598617641688,10,1889254312202976476,1148532918793591865,0⟩,⟨1623876,1629837,127331,862110,14920,19254164730527764566601,10,1958392278575579260,1146023753014868107,0⟩,⟨1629838,1632999,127331,862375,14920,19268716555845007759168,10,2030574117552049829,1163770622234869073,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart7to7p1x2 : CashPlan (RegionCard 9 7 6) 1 9 7 7 1535793 1633000 :=
+  ((thin7_9Chart7to7p1x2_block0.join thin7_9Chart7to7p1x2_block6).join thin7_9Chart7to7p1x2_block12)
+private def thin7_9Chart7to7p2x0_roof_nodes : List Node := unpackNodes 19718 2323130 18 28 11 9859 118687067 0x9dff6b69069d6b02a0934152c039471ce1dd26fb49a79c4dd6e63436483c7e938000047d420243648b776bfcc08c14291c51ce1c00000002682 []
+private theorem thin7_9Chart7to7p2x0_roof : FullCard 9 7 6 1823746 684473 11685936 29564 143265490907865866269562751 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 1823746 684473 11685936 29564 0 113730554 thin7_9Chart7to7p2x0_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart7to7p2x0_block0 : CashPlan (FullCard 9 7 6) 0 9 7 7 1179639 1297969 :=
+  cashProof thin7_9Chart7to7p2x0_roof (zs:=[⟨1179639,1293003,342202,1562682,29564,200549289547919906937630,0,0,0,0⟩,⟨1293004,1297652,342202,1563453,29564,200793219305162061837932,0,0,0,0⟩,⟨1297653,1297924,342202,1563498,29564,200807461726499465986632,0,0,0,0⟩,⟨1297925,1297964,342208,1563505,29564,200809663052103205294365,0,0,0,0⟩,⟨1297965,1297966,342208,1563505,29564,200809663052103205294365,0,0,0,0⟩,⟨1297967,1297968,342214,1563505,29564,200809649368996486721492,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart7to7p2x0_block6 : CashPlan (FullCard 9 7 6) 0 9 7 7 1297969 1297976 :=
+  cashProof thin7_9Chart7to7p2x0_roof (zs:=[⟨1297969,1297970,342220,1563506,29564,200809952637306402480539,0,0,0,0⟩,⟨1297971,1297972,342226,1563506,29564,200809938953260549729572,0,0,0,0⟩,⟨1297973,1297975,342232,1563507,29564,200810241308460743882662,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart7to7p2x0 : CashPlan (FullCard 9 7 6) 0 9 7 7 1179639 1297976 :=
+  (thin7_9Chart7to7p2x0_block0.join thin7_9Chart7to7p2x0_block6)
+private def thin7_9Chart7to7p2x1_roof_nodes : List Node := unpackNodes 23375 2530546 18 28 11 11687 146101334 0xbbc8df8ab331ae8c84d6d3a34497ec223d6283e10df6305c08ada4fe4848054a80000547d0cd4fe48d601114e4441749ea0223d400000002da7 []
+private theorem thin7_9Chart7to7p2x1_roof : FullCard 9 7 6 2163255 811430 14978571 34048 285200279578200962962747806 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 2163255 811430 14978571 34048 0 140231762 thin7_9Chart7to7p2x1_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart7to7p2x1_block0 : CashPlan (FullCard 9 7 6) 0 9 7 7 1297976 1414779 :=
+  cashProof thin7_9Chart7to7p2x1_roof (zs:=[⟨1297976,1411880,405307,1868626,34048,408404342435043737170210,0,0,0,0⟩,⟨1411881,1414550,374881,1869136,34048,408800102768948723877676,0,0,0,0⟩,⟨1414551,1414613,374881,1869148,34048,408806556706419678378874,0,0,0,0⟩,⟨1414614,1414678,364739,1869160,34048,408849831761533228148487,0,0,0,0⟩,⟨1414679,1414744,364739,1869173,34048,408856825979566355891087,0,0,0,0⟩,⟨1414745,1414778,364739,1869179,34048,408860054101092193457237,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart7to7p2x1_block6 : CashPlan (FullCard 9 7 6) 0 9 7 7 1414779 1414789 :=
+  cashProof thin7_9Chart7to7p2x1_roof (zs:=[⟨1414779,1414788,368119,1869181,34048,408849059714567485534597,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart7to7p2x1 : CashPlan (FullCard 9 7 6) 0 9 7 7 1297976 1414789 :=
+  (thin7_9Chart7to7p2x1_block0.join thin7_9Chart7to7p2x1_block6)
+private def thin7_9Chart7to7p2x2_roof_nodes : List Node := unpackNodes 16347 1611430 17 28 11 8173 106404956 0x20ee7f7fbdd4969788aff6c24a26be2fe4b0316fc57cd10098871befe194456c00003a8b84f6fbf125db2b27e903f4d5a0bf9000000001fee []
+private theorem thin7_9Chart7to7p2x2_roof : FullCard 9 7 6 1488625 567474 11481448 23087 67641224467848939655251594 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 1488625 567474 11481448 23087 0 102304681 thin7_9Chart7to7p2x2_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart7to7p2x2_block0 : CashPlan (FullCard 9 7 6) 0 9 7 7 1414789 1549084 :=
+  cashProof thin7_9Chart7to7p2x2_roof (zs:=[⟨1414789,1456509,272271,1289662,23183,95459875805329109251698,0,0,0,0⟩,⟨1456510,1487800,243900,1293145,23115,96232745838330394973950,0,0,0,0⟩,⟨1487801,1511268,236807,1296187,23115,96799427832923149966633,0,0,0,0⟩,⟨1511269,1528869,215528,1298716,23143,97242292345193322246117,0,0,0,0⟩,⟨1528870,1540420,215528,1300215,23143,97518817260397446203001,0,0,0,0⟩,⟨1540421,1549083,215528,1301339,23143,97726429607479231160403,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart7to7p2x2_block6 : CashPlan (FullCard 9 7 6) 0 9 7 7 1549084 1564918 :=
+  cashProof thin7_9Chart7to7p2x2_roof (zs:=[⟨1549084,1554362,215528,1302024,23143,97853066079282273108796,0,0,0,0⟩,⟨1554363,1558321,208435,1302538,23143,97955529344233876269304,0,0,0,0⟩,⟨1558322,1560733,208435,1302851,23143,98013468783590061035703,0,0,0,0⟩,⟨1560734,1562542,208435,1302581,23087,98056796150605653911173,0,0,0,0⟩,⟨1562543,1563899,201342,1302756,23087,98096229173977994407989,0,0,0,0⟩,⟨1563900,1564917,201342,1302888,23087,98120686098799932349795,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart7to7p2x2_block12 : CashPlan (FullCard 9 7 6) 0 9 7 7 1564918 1567038 :=
+  cashProof thin7_9Chart7to7p2x2_roof (zs:=[⟨1564918,1565680,198978,1302987,23087,98141289282643462740727,0,0,0,0⟩,⟨1565681,1566179,198978,1303051,23087,98153150615790513912183,0,0,0,0⟩,⟨1566180,1566553,198978,1303100,23087,98162232312664462725313,0,0,0,0⟩,⟨1566554,1566762,198978,1303127,23087,98167236907759312188857,0,0,0,0⟩,⟨1566763,1566919,198978,1303147,23087,98170943999723148561847,0,0,0,0⟩,⟨1566920,1567037,198978,1303163,23087,98173909725201182494871,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart7to7p2x2_block18 : CashPlan (FullCard 9 7 6) 0 9 7 7 1567038 1567378 :=
+  cashProof thin7_9Chart7to7p2x2_roof (zs:=[⟨1567038,1567125,198978,1303174,23087,98175948552849505811385,0,0,0,0⟩,⟨1567126,1567191,198978,1303182,23087,98177431448742446020322,0,0,0,0⟩,⟨1567192,1567257,198978,1303191,23087,98179099855810435802113,0,0,0,0⟩,⟨1567258,1567314,198978,1303198,23087,98180397275132662882424,0,0,0,0⟩,⟨1567315,1567353,198978,1303203,23087,98181324240755527947931,0,0,0,0⟩,⟨1567354,1567377,198269,1303207,23087,98182735741012871536637,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart7to7p2x2_block24 : CashPlan (FullCard 9 7 6) 0 9 7 7 1567378 1567439 :=
+  cashProof thin7_9Chart7to7p2x2_roof (zs:=[⟨1567378,1567399,198269,1303209,23087,98183106486583126004360,0,0,0,0⟩,⟨1567400,1567415,198269,1303211,23087,98183477232874415866758,0,0,0,0⟩,⟨1567416,1567422,198269,1303212,23087,98183662740943820811479,0,0,0,0⟩,⟨1567423,1567430,198269,1303213,23087,98183847979886740751285,0,0,0,0⟩,⟨1567431,1567438,198269,1303214,23087,98184033488318831762410,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart7to7p2x2 : CashPlan (FullCard 9 7 6) 0 9 7 7 1414789 1567439 :=
+  ((((thin7_9Chart7to7p2x2_block0.join thin7_9Chart7to7p2x2_block6).join thin7_9Chart7to7p2x2_block12).join thin7_9Chart7to7p2x2_block18).join thin7_9Chart7to7p2x2_block24)
+private def thin7_9Chart7to7p2x3_roof_nodes : List Node := unpackNodes 24803 2411298 18 28 11 12402 162391478 0xc821f03b5aa5c9c5b21838e3798f8b2455648d54fe14e361482a854c704cb44c4000058b541854c70de535b4f23917e988c2455400000003072 []
+private theorem thin7_9Chart7to7p2x3_roof : FullCard 9 7 6 2234845 861030 17718914 33988 355006968939607905021804129 := by
+  have hp : Affine.pageMix (Affine.lane 30) 9 7 2234845 861030 17718914 33988 0 156170607 thin7_9Chart7to7p2x3_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_9Chart7to7p2x3_block0 : CashPlan (FullCard 9 7 6) 0 9 7 7 1567439 1625530 :=
+  cashProof thin7_9Chart7to7p2x3_roof (zs:=[⟨1567439,1573107,308230,1951485,33988,509660369629315176796596,0,0,0,0⟩,⟨1573108,1579484,308230,1952701,33988,510442969465551725289300,0,0,0,0⟩,⟨1579485,1589049,302488,1954762,34014,511627270628979363206811,0,0,0,0⟩,⟨1589050,1599809,302488,1956815,34014,512947099812482416090671,0,0,0,0⟩,⟨1599810,1611913,302488,1959124,34014,514438752319562750237393,0,0,0,0⟩,⟨1611914,1625529,288139,1962115,34056,516162096887665143376920,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart7to7p2x3_block6 : CashPlan (FullCard 9 7 6) 0 9 7 7 1625530 1633000 :=
+  cashProof thin7_9Chart7to7p2x3_roof (zs:=[⟨1625530,1632999,288139,1963541,34056,517081789500745510983889,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_9Chart7to7p2x3 : CashPlan (FullCard 9 7 6) 0 9 7 7 1567439 1633000 :=
+  (thin7_9Chart7to7p2x3_block0.join thin7_9Chart7to7p2x3_block6)
+theorem thin_7_9 : WidePlan 9 7 6 1179639 1633000 := by
+  intro g h
+  interval_cases g
+  · exact .paired ((thin7_9Chart0to0p1x0.join thin7_9Chart0to0p1x1).join thin7_9Chart0to0p1x2) (((thin7_9Chart0to0p2x0.join thin7_9Chart0to0p2x1).join thin7_9Chart0to0p2x2).join thin7_9Chart0to0p2x3)
+  · exact .paired ((thin7_9Chart1to1p1x0.join thin7_9Chart1to1p1x1).join thin7_9Chart1to1p1x2) (((thin7_9Chart1to1p2x0.join thin7_9Chart1to1p2x1).join thin7_9Chart1to1p2x2).join thin7_9Chart1to1p2x3)
+  · exact .paired ((thin7_9Chart2to2p1x0.join thin7_9Chart2to2p1x1).join thin7_9Chart2to2p1x2) ((((thin7_9Chart2to2p2x0.join thin7_9Chart2to2p2x1).join thin7_9Chart2to2p2x2).join thin7_9Chart2to2p2x3).join thin7_9Chart2to2p2x4)
+  · exact .paired ((thin7_9Chart3to3p1x0.join thin7_9Chart3to3p1x1).join thin7_9Chart3to3p1x2) ((((thin7_9Chart3to3p2x0.join thin7_9Chart3to3p2x1).join thin7_9Chart3to3p2x2).join thin7_9Chart3to3p2x3).join thin7_9Chart3to3p2x4)
+  · exact .paired ((thin7_9Chart4to4p1x0.join thin7_9Chart4to4p1x1).join thin7_9Chart4to4p1x2) ((((thin7_9Chart4to4p2x0.join thin7_9Chart4to4p2x1).join thin7_9Chart4to4p2x2).join thin7_9Chart4to4p2x3).join thin7_9Chart4to4p2x4)
+  · exact .paired ((thin7_9Chart5to5p1x0.join thin7_9Chart5to5p1x1).join thin7_9Chart5to5p1x2) ((((thin7_9Chart5to5p2x0.join thin7_9Chart5to5p2x1).join thin7_9Chart5to5p2x2).join thin7_9Chart5to5p2x3).join thin7_9Chart5to5p2x4)
+  · exact .paired ((thin7_9Chart6to6p1x0.join thin7_9Chart6to6p1x1).join thin7_9Chart6to6p1x2) ((((thin7_9Chart6to6p2x0.join thin7_9Chart6to6p2x1).join thin7_9Chart6to6p2x2).join thin7_9Chart6to6p2x3).join thin7_9Chart6to6p2x4)
+  · exact .paired ((thin7_9Chart7to7p1x0.join thin7_9Chart7to7p1x1).join thin7_9Chart7to7p1x2) (((thin7_9Chart7to7p2x0.join thin7_9Chart7to7p2x1).join thin7_9Chart7to7p2x2).join thin7_9Chart7to7p2x3)
+end Aster71.Bevel
+end
+section
+set_option autoImplicit false
+set_option maxRecDepth 36000
+set_option maxHeartbeats 48000000
+set_option linter.all false
+namespace Aster71.Bevel
+open Swell
+private def thin7_9_narChart0to7p0x0_roof_nodes : List Node := unpackNodes 2344 428121 18 28 13 7030 144888587 0x8d4ef878ddf9ff26312009301d758b00001b95f571c0805f0e92564af4d404024e4d319834d51b758f5bc0cd24e62a872103b7ec5f6aee8b70f094bd142009000000004939 []
+private theorem thin7_9_narChart0to7p0x0_roof : NarrowFour 9 7 2001923 729074 11037520 21838 156695112637740563836071134 := by
+  have hp : pageMix 9 7 2001923 729074 11037520 21838 0 141390473 thin7_9_narChart0to7p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_9_narChart0to7p0x0_s0 : Bevel.Coverage 9 7 2001923 729074 729074 729074 7 7 11037520 21838 156695112637740563836071134 1179639 1573142 0 7 :=
+  agree (xs:=[⟨1714034,30864,1354350,279701942850262405270812,0⟩,⟨1722539,30864,1403488,283118788791562588398772,0⟩,⟨1722494,30094,1440341,285578749407784987030566,0⟩,⟨1728419,29969,1481800,288399226123295259811659,0⟩,⟨1734298,29969,1516780,290810102634615496131876,0⟩,⟨1738707,29969,1543015,292628704771178905374015,0⟩,⟨1741601,29969,1560230,293825507028560427003388,0⟩,⟨1740372,29595,1573141,294710828819652677044576,0⟩]) (by decide +kernel)
+private theorem thin7_9_narChart0to7p0x0_s8 : Bevel.Coverage 9 7 2001923 729074 729074 729074 7 7 11037520 21838 156695112637740563836071134 1573142 1633000 0 7 :=
+  agree (xs:=[⟨1739399,29226,1587665,295685103577090983407342,0⟩,⟨1742077,29226,1604004,296798272552735829983855,0⟩,⟨1744753,29190,1622384,298047770111518014217980,0⟩,⟨1746490,29190,1632999,298772426400408324924088,0⟩]) (by decide +kernel)
+private theorem thin7_9_narChart0to7p0x0_receipt : Bevel.Coverage 9 7 2001923 729074 729074 729074 7 7 11037520 21838 156695112637740563836071134 1179639 1633000 0 7 :=
+  (thin7_9_narChart0to7p0x0_s0.join thin7_9_narChart0to7p0x0_s8)
+private theorem thin7_9_narChart0to7p0x0_small : SizedCoverage (NarrowFour 9 7) 9 7 1179639 1633000 0 7 :=
+  SizedCoverage.of_card thin7_9_narChart0to7p0x0_roof thin7_9_narChart0to7p0x0_receipt
+theorem linear_band_7_9 : LinearBand 9 7 1633000 :=
+  thin7_9_narChart0to7p0x0_small
+end Aster71.Bevel
+end
+section
+set_option autoImplicit false
+set_option maxRecDepth 36000
+set_option maxHeartbeats 48000000
+set_option linter.all false
+namespace Aster71.Bevel
+open Swell
+private def thin7_17Chart0to0p0x0_roof_nodes : List Node := unpackNodes 16838 1030881 17 28 11 8419 132555030 0x22198b7bda9c9ed3a23071825d461a315530ffb015a7050226971cc6c19f968a00003912b34731a9119562a91c0384fdc0c552000000020e3 []
+private theorem thin7_17Chart0to0p0x0_roof : RegionCard 17 7 5 1343157 584523 7264586 20592 77576811613003759529416811 := by
+  have hp : pageMix 17 7 1343157 584523 7264586 20592 0 128356887 thin7_17Chart0to0p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_17Chart0to0p0x0_four : NarrowFour 17 7 1343157 584523 7264586 20592 77576811613003759529416811 := by
+  have hp : pageMix 17 7 1343157 584523 7264586 20592 0 128356887 thin7_17Chart0to0p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_17Chart0to0p0x0_s0 : Bevel.Coverage 17 7 1343157 584523 584523 584523 7 7 7264586 20592 77576811613003759529416811 2228207 2390000 0 0 :=
+  agree (xs:=[⟨1267454,20592,2379331,102097872893837120139238,195457⟩,⟨1268686,20592,2389999,102342218146566183049432,195457⟩]) (by decide +kernel)
+private theorem thin7_17Chart0to0p0x0_receipt : Bevel.Coverage 17 7 1343157 584523 584523 584523 7 7 7264586 20592 77576811613003759529416811 2228207 2390000 0 0 :=
+  thin7_17Chart0to0p0x0_s0
+private theorem thin7_17Chart0to0p0x0 : SizedCoverage (RegionCard 17 7 5) 17 7 2228207 2390000 0 0 :=
+  SizedCoverage.of_card thin7_17Chart0to0p0x0_roof thin7_17Chart0to0p0x0_receipt
+private theorem thin7_17Chart0to0p0x0_small : SizedCoverage (NarrowFour 17 7) 17 7 2228207 2390000 0 0 :=
+  SizedCoverage.of_card thin7_17Chart0to0p0x0_four thin7_17Chart0to0p0x0_receipt
+private def thin7_17Chart1to1p0x0_roof_nodes : List Node := unpackNodes 28768 1791044 18 28 11 14384 225045496 0xe904990d2b561e91099c18340a36e22a24a9e2010e6a146e605e86254c58cd7fc000061b94256254cea95fad18f2182d6ae2a24800000003831 []
+private theorem thin7_17Chart1to1p0x0_roof : RegionCard 17 7 5 2301507 998682 12243269 35196 661588055314364644054352216 := by
+  have hp : pageMix 17 7 2301507 998682 12243269 35196 0 217871774 thin7_17Chart1to1p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_17Chart1to1p0x0_four : NarrowFour 17 7 2301507 998682 12243269 35196 661588055314364644054352216 := by
+  have hp : pageMix 17 7 2301507 998682 12243269 35196 0 217871774 thin7_17Chart1to1p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_17Chart1to1p0x0_s0 : Bevel.Coverage 17 7 2301507 998682 998682 998682 7 7 12243269 35196 661588055314364644054352216 2228207 2390000 1 1 :=
+  agree (xs:=[⟨2169779,35196,2374855,874263111601083978843984,339213⟩,⟨2172768,35196,2389999,877229494533644977540549,339213⟩]) (by decide +kernel)
+private theorem thin7_17Chart1to1p0x0_receipt : Bevel.Coverage 17 7 2301507 998682 998682 998682 7 7 12243269 35196 661588055314364644054352216 2228207 2390000 1 1 :=
+  thin7_17Chart1to1p0x0_s0
+private theorem thin7_17Chart1to1p0x0 : SizedCoverage (RegionCard 17 7 5) 17 7 2228207 2390000 1 1 :=
+  SizedCoverage.of_card thin7_17Chart1to1p0x0_roof thin7_17Chart1to1p0x0_receipt
+private theorem thin7_17Chart1to1p0x0_small : SizedCoverage (NarrowFour 17 7) 17 7 2228207 2390000 1 1 :=
+  SizedCoverage.of_card thin7_17Chart1to1p0x0_four thin7_17Chart1to1p0x0_receipt
+private def thin7_17Chart2to2p0x0_roof_nodes : List Node := unpackNodes 22231 1321582 18 28 11 11115 176986161 0xb41e321a2d31a37abb15b5b31ef3ff2090a04fd38ddd9e550cc854bfc044838d000004b0f2914bfc0b3658b0d919126abb32090800000002b6c []
+private theorem thin7_17Chart2to2p0x0_roof : RegionCard 17 7 5 1784264 771730 9801444 27209 237777024461504078745808444 := by
+  have hp : pageMix 17 7 1784264 771730 9801444 27209 0 171445113 thin7_17Chart2to2p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_17Chart2to2p0x0_four : NarrowFour 17 7 1784264 771730 9801444 27209 237777024461504078745808444 := by
+  have hp : pageMix 17 7 1784264 771730 9801444 27209 0 171445113 thin7_17Chart2to2p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_17Chart2to2p0x0_s0 : Bevel.Coverage 17 7 1784264 771730 771730 771730 7 7 9801444 27209 237777024461504078745808444 2228207 2390000 2 2 :=
+  agree (xs:=[⟨1681894,27209,2380494,314174460936265575211610,256492⟩,⟨1683344,27209,2389999,314841560853727770733352,256492⟩]) (by decide +kernel)
+private theorem thin7_17Chart2to2p0x0_receipt : Bevel.Coverage 17 7 1784264 771730 771730 771730 7 7 9801444 27209 237777024461504078745808444 2228207 2390000 2 2 :=
+  thin7_17Chart2to2p0x0_s0
+private theorem thin7_17Chart2to2p0x0 : SizedCoverage (RegionCard 17 7 5) 17 7 2228207 2390000 2 2 :=
+  SizedCoverage.of_card thin7_17Chart2to2p0x0_roof thin7_17Chart2to2p0x0_receipt
+private theorem thin7_17Chart2to2p0x0_small : SizedCoverage (NarrowFour 17 7) 17 7 2228207 2390000 2 2 :=
+  SizedCoverage.of_card thin7_17Chart2to2p0x0_four thin7_17Chart2to2p0x0_receipt
+private def thin7_17Chart3to3p0x0_roof_nodes : List Node := unpackNodes 26267 1533673 18 28 11 13133 210540634 0xd4d7379c0625efbc4a19a6b3afe0e6267a2627298e345464606e559c7850e5af40000587957359c74d31ae71008315a3c46267a00000000334e []
+private theorem thin7_17Chart3to3p0x0_roof : RegionCard 17 7 5 2112228 911835 11738136 32153 465123172302557062842197591 := by
+  have hp : pageMix 17 7 2112228 911835 11738136 32153 0 203994619 thin7_17Chart3to3p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_17Chart3to3p0x0_four : NarrowFour 17 7 2112228 911835 11738136 32153 465123172302557062842197591 := by
+  have hp : pageMix 17 7 2112228 911835 11738136 32153 0 203994619 thin7_17Chart3to3p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_17Chart3to3p0x0_s0 : Bevel.Coverage 17 7 2112228 911835 911835 911835 7 7 11738136 32153 465123172302557062842197591 2228207 2386844 3 3 :=
+  agree (xs:=[⟨1986869,32153,2361678,612013688628475324918534,325345⟩,⟨1990699,32153,2382919,614991463727175880820283,313948⟩,⟨1991337,32153,2386459,615542941564377118379586,302551⟩,⟨1991387,32153,2386736,615580994368372419968971,302551⟩,⟨1991399,32153,2386800,615590127212049137981323,302551⟩,⟨1991402,32153,2386816,615607345467831719474265,299891⟩,⟨1991406,32153,2386838,615604018575734136276903,301030⟩,⟨1991406,32153,2386843,615604018575734136276903,301030⟩]) (by decide +kernel)
+private theorem thin7_17Chart3to3p0x0_receipt : Bevel.Coverage 17 7 2112228 911835 911835 911835 7 7 11738136 32153 465123172302557062842197591 2228207 2386844 3 3 :=
+  thin7_17Chart3to3p0x0_s0
+private theorem thin7_17Chart3to3p0x0 : SizedCoverage (RegionCard 17 7 5) 17 7 2228207 2386844 3 3 :=
+  SizedCoverage.of_card thin7_17Chart3to3p0x0_roof thin7_17Chart3to3p0x0_receipt
+private theorem thin7_17Chart3to3p0x0_small : SizedCoverage (NarrowFour 17 7) 17 7 2228207 2386844 3 3 :=
+  SizedCoverage.of_card thin7_17Chart3to3p0x0_four thin7_17Chart3to3p0x0_receipt
+private def thin7_17Chart3to3p0x1_roof_nodes : List Node := unpackNodes 29262 2068589 18 28 11 14631 217970095 0xeccc790d653e29cc599c93b421007f2addeac76d2e74b27117b60640505a9bfc8000064ffb6764050f5637291dc61992ce42addc00000003928 []
+private theorem thin7_17Chart3to3p0x1_roof : RegionCard 17 7 5 2284998 1015834 11321816 34411 683898978708025098918491467 := by
+  have hp : pageMix 17 7 2284998 1015834 11321816 34411 0 210664628 thin7_17Chart3to3p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_17Chart3to3p0x1_four : NarrowFour 17 7 2284998 1015834 11321816 34411 683898978708025098918491467 := by
+  have hp : pageMix 17 7 2284998 1015834 11321816 34411 0 210664628 thin7_17Chart3to3p0x1_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_17Chart3to3p0x1_s0 : Bevel.Coverage 17 7 2284998 1015834 1015834 1015834 7 7 11321816 34411 683898978708025098918491467 2386844 2390000 3 3 :=
+  agree (xs:=[⟨2149826,34411,2389999,895389585437033696491165,345700⟩]) (by decide +kernel)
+private theorem thin7_17Chart3to3p0x1_receipt : Bevel.Coverage 17 7 2284998 1015834 1015834 1015834 7 7 11321816 34411 683898978708025098918491467 2386844 2390000 3 3 :=
+  thin7_17Chart3to3p0x1_s0
+private theorem thin7_17Chart3to3p0x1 : SizedCoverage (RegionCard 17 7 5) 17 7 2386844 2390000 3 3 :=
+  SizedCoverage.of_card thin7_17Chart3to3p0x1_roof thin7_17Chart3to3p0x1_receipt
+private theorem thin7_17Chart3to3p0x1_small : SizedCoverage (NarrowFour 17 7) 17 7 2386844 2390000 3 3 :=
+  SizedCoverage.of_card thin7_17Chart3to3p0x1_four thin7_17Chart3to3p0x1_receipt
+private def thin7_17Chart4to4p0x0_roof_nodes : List Node := unpackNodes 23192 1328889 18 28 11 11596 187203538 0xbbf1ccea9dc9b5d66256a5f3413fe721f8e1a9c209f24358850674f44c475fc9000004debfd44f44cb999bb4e27b12fefb221f8c00000002d4c []
+private theorem thin7_17Chart4to4p0x0_roof : RegionCard 17 7 5 1867194 805086 10511610 28379 283549145212267235270598418 := by
+  have hp : pageMix 17 7 1867194 805086 10511610 28379 0 181424583 thin7_17Chart4to4p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_17Chart4to4p0x0_four : NarrowFour 17 7 1867194 805086 10511610 28379 283549145212267235270598418 := by
+  have hp : pageMix 17 7 1867194 805086 10511610 28379 0 181424583 thin7_17Chart4to4p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_17Chart4to4p0x0_s0 : Bevel.Coverage 17 7 1867194 805086 805086 805086 7 7 10511610 28379 283549145212267235270598418 2228207 2364785 4 4 :=
+  agree (xs:=[⟨1753530,28379,2347518,371650134573026047583071,304538⟩,⟨1756065,28379,2363449,373048964356958193633022,284412⟩,⟨1756273,28379,2364755,373192003210535683270501,274349⟩,⟨1756277,28379,2364784,373194097302955651000212,274349⟩]) (by decide +kernel)
+private theorem thin7_17Chart4to4p0x0_receipt : Bevel.Coverage 17 7 1867194 805086 805086 805086 7 7 10511610 28379 283549145212267235270598418 2228207 2364785 4 4 :=
+  thin7_17Chart4to4p0x0_s0
+private theorem thin7_17Chart4to4p0x0 : SizedCoverage (RegionCard 17 7 5) 17 7 2228207 2364785 4 4 :=
+  SizedCoverage.of_card thin7_17Chart4to4p0x0_roof thin7_17Chart4to4p0x0_receipt
+private theorem thin7_17Chart4to4p0x0_small : SizedCoverage (NarrowFour 17 7) 17 7 2228207 2364785 4 4 :=
+  SizedCoverage.of_card thin7_17Chart4to4p0x0_four thin7_17Chart4to4p0x0_receipt
+private def thin7_17Chart4to4p0x1_roof_nodes : List Node := unpackNodes 25799 1725224 18 28 11 12899 196365038 0xd0dabbfbcf4de897bad931b3a4243625caa5a627aa2a45636599e582dc4fcb9380000586f454582e0d5b90a4fbf01629e2c25ca800000003264 []
+private theorem thin7_17Chart4to4p0x1_roof : RegionCard 17 7 5 2029756 895587 10417840 30373 418374917820334537460528146 := by
+  have hp : pageMix 17 7 2029756 895587 10417840 30373 0 189927769 thin7_17Chart4to4p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_17Chart4to4p0x1_four : NarrowFour 17 7 2029756 895587 10417840 30373 418374917820334537460528146 := by
+  have hp : pageMix 17 7 2029756 895587 10417840 30373 0 189927769 thin7_17Chart4to4p0x1_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_17Chart4to4p0x1_s0 : Bevel.Coverage 17 7 2029756 895587 895587 895587 7 7 10417840 30373 418374917820334537460528146 2364785 2390000 4 4 :=
+  agree (xs:=[⟨1906771,30373,2388483,548814160384499746590826,319270⟩,⟨1907029,30373,2389999,548997595732337861882671,319270⟩]) (by decide +kernel)
+private theorem thin7_17Chart4to4p0x1_receipt : Bevel.Coverage 17 7 2029756 895587 895587 895587 7 7 10417840 30373 418374917820334537460528146 2364785 2390000 4 4 :=
+  thin7_17Chart4to4p0x1_s0
+private theorem thin7_17Chart4to4p0x1 : SizedCoverage (RegionCard 17 7 5) 17 7 2364785 2390000 4 4 :=
+  SizedCoverage.of_card thin7_17Chart4to4p0x1_roof thin7_17Chart4to4p0x1_receipt
+private theorem thin7_17Chart4to4p0x1_small : SizedCoverage (NarrowFour 17 7) 17 7 2364785 2390000 4 4 :=
+  SizedCoverage.of_card thin7_17Chart4to4p0x1_four thin7_17Chart4to4p0x1_receipt
+private def thin7_17Chart5to5p0x0_roof_nodes : List Node := unpackNodes 27163 1661333 18 28 11 13581 213932400 0xdc09a39c6f2a00a0f89a86c3d061f327ca27853d164794681a2a85cd7853cc73c00005c0e1db5cd78dc9c31d094416b3b7527ca00000000350e []
+private theorem thin7_17Chart5to5p0x0_roof : RegionCard 17 7 5 2184488 942942 11708300 33160 529290170935385384028382579 := by
+  have hp : pageMix 17 7 2184488 942942 11708300 33160 0 207160223 thin7_17Chart5to5p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_17Chart5to5p0x0_four : NarrowFour 17 7 2184488 942942 11708300 33160 529290170935385384028382579 := by
+  have hp : pageMix 17 7 2184488 942942 11708300 33160 0 207160223 thin7_17Chart5to5p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_17Chart5to5p0x0_s0 : Bevel.Coverage 17 7 2184488 942942 942942 942942 7 7 11708300 33160 529290170935385384028382579 2228207 2353376 5 5 :=
+  agree (xs:=[⟨2050240,33160,2343694,697265706534806724499473,385120⟩,⟨2051989,33160,2353100,698921806827054524957849,349762⟩,⟨2052030,33160,2353321,698975312936524706993094,345834⟩,⟨2052038,33160,2353364,698982028728110958056591,345834⟩,⟨2052040,33160,2353375,698989357047997414765450,344656⟩]) (by decide +kernel)
+private theorem thin7_17Chart5to5p0x0_receipt : Bevel.Coverage 17 7 2184488 942942 942942 942942 7 7 11708300 33160 529290170935385384028382579 2228207 2353376 5 5 :=
+  thin7_17Chart5to5p0x0_s0
+private theorem thin7_17Chart5to5p0x0 : SizedCoverage (RegionCard 17 7 5) 17 7 2228207 2353376 5 5 :=
+  SizedCoverage.of_card thin7_17Chart5to5p0x0_roof thin7_17Chart5to5p0x0_receipt
+private theorem thin7_17Chart5to5p0x0_small : SizedCoverage (NarrowFour 17 7) 17 7 2228207 2353376 5 5 :=
+  SizedCoverage.of_card thin7_17Chart5to5p0x0_four thin7_17Chart5to5p0x0_receipt
+private def thin7_17Chart5to5p0x1_roof_nodes : List Node := unpackNodes 13924 869306 17 27 11 6962 108802374 0xe18db1d97f083f5aa6d9913ef41f05197a230c752b286add6e4be5f157e30000005ea2390be5f38ced9687fb176cd8e519700000001b32 []
+private theorem thin7_17Chart5to5p0x1_roof : RegionCard 17 7 5 1099387 483371 5929894 16386 35873674253963167894661937 := by
+  have hp : pageMix 17 7 1099387 483371 5929894 16386 0 105330188 thin7_17Chart5to5p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_17Chart5to5p0x1_four : NarrowFour 17 7 1099387 483371 5929894 16386 35873674253963167894661937 := by
+  have hp : pageMix 17 7 1099387 483371 5929894 16386 0 105330188 thin7_17Chart5to5p0x1_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_17Chart5to5p0x1_s0 : Bevel.Coverage 17 7 1099387 483371 483371 483371 7 7 5929894 16386 35873674253963167894661937 2353376 2390000 5 5 :=
+  agree (xs:=[⟨1031646,16386,2385877,46867867598583005425181,185067⟩,⟨1032025,16386,2389999,46910399855456585417645,185067⟩]) (by decide +kernel)
+private theorem thin7_17Chart5to5p0x1_receipt : Bevel.Coverage 17 7 1099387 483371 483371 483371 7 7 5929894 16386 35873674253963167894661937 2353376 2390000 5 5 :=
+  thin7_17Chart5to5p0x1_s0
+private theorem thin7_17Chart5to5p0x1 : SizedCoverage (RegionCard 17 7 5) 17 7 2353376 2390000 5 5 :=
+  SizedCoverage.of_card thin7_17Chart5to5p0x1_roof thin7_17Chart5to5p0x1_receipt
+private theorem thin7_17Chart5to5p0x1_small : SizedCoverage (NarrowFour 17 7) 17 7 2353376 2390000 5 5 :=
+  SizedCoverage.of_card thin7_17Chart5to5p0x1_four thin7_17Chart5to5p0x1_receipt
+private def thin7_17Chart6to6p0x0_roof_nodes : List Node := unpackNodes 15920 954367 17 28 11 7960 126333010 0x203e9f33a4d0965fb60f8bf23c2f812ea42e4aeb1d5820f3c15d5b350188a3ea000035cfcf46cd39017091a6de034e56e8ba9000000001f18 []
+private theorem thin7_17Chart6to6p0x0_roof : RegionCard 17 7 5 1277120 552650 6973200 19365 62447621296647839827011394 := by
+  have hp : pageMix 17 7 1277120 552650 6973200 19365 0 122364483 thin7_17Chart6to6p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_17Chart6to6p0x0_four : NarrowFour 17 7 1277120 552650 6973200 19365 62447621296647839827011394 := by
+  have hp : pageMix 17 7 1277120 552650 6973200 19365 0 122364483 thin7_17Chart6to6p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_17Chart6to6p0x0_s0 : Bevel.Coverage 17 7 1277120 552650 552650 552650 7 7 6973200 19365 62447621296647839827011394 2228207 2360947 6 6 :=
+  agree (xs:=[⟨1199768,19365,2356766,82112054651218449230802,248460⟩,⟨1200219,19365,2360921,82207190452614894083518,230038⟩,⟨1200222,19365,2360942,82207022487840840487530,230728⟩,⟨1200222,19365,2360946,82207022487840840487530,230728⟩]) (by decide +kernel)
+private theorem thin7_17Chart6to6p0x0_receipt : Bevel.Coverage 17 7 1277120 552650 552650 552650 7 7 6973200 19365 62447621296647839827011394 2228207 2360947 6 6 :=
+  thin7_17Chart6to6p0x0_s0
+private theorem thin7_17Chart6to6p0x0 : SizedCoverage (RegionCard 17 7 5) 17 7 2228207 2360947 6 6 :=
+  SizedCoverage.of_card thin7_17Chart6to6p0x0_roof thin7_17Chart6to6p0x0_receipt
+private theorem thin7_17Chart6to6p0x0_small : SizedCoverage (NarrowFour 17 7) 17 7 2228207 2360947 6 6 :=
+  SizedCoverage.of_card thin7_17Chart6to6p0x0_four thin7_17Chart6to6p0x0_receipt
+private def thin7_17Chart6to6p0x1_roof_nodes : List Node := unpackNodes 28411 1866712 18 28 11 14205 217707080 0xe6067a4d015a1a2bc65bbea403a5df299de96fcfde62616d59901611b057d64340000612c55c611b0ea74d6515721846b1f299dc0000000377d []
+private theorem thin7_17Chart6to6p0x1_roof : RegionCard 17 7 5 2245162 986250 11621130 33377 618878776948641643444436586 := by
+  have hp : pageMix 17 7 2245162 986250 11621130 33377 0 210619181 thin7_17Chart6to6p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_17Chart6to6p0x1_four : NarrowFour 17 7 2245162 986250 11621130 33377 618878776948641643444436586 := by
+  have hp : pageMix 17 7 2245162 986250 11621130 33377 0 210619181 thin7_17Chart6to6p0x1_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_17Chart6to6p0x1_s0 : Bevel.Coverage 17 7 2245162 986250 986250 986250 7 7 11621130 33377 618878776948641643444436586 2360947 2390000 6 6 :=
+  agree (xs:=[⟨2106047,33377,2388044,813948075910316191980335,436649⟩,⟨2106413,33377,2389999,814297217182975123398418,436649⟩]) (by decide +kernel)
+private theorem thin7_17Chart6to6p0x1_receipt : Bevel.Coverage 17 7 2245162 986250 986250 986250 7 7 11621130 33377 618878776948641643444436586 2360947 2390000 6 6 :=
+  thin7_17Chart6to6p0x1_s0
+private theorem thin7_17Chart6to6p0x1 : SizedCoverage (RegionCard 17 7 5) 17 7 2360947 2390000 6 6 :=
+  SizedCoverage.of_card thin7_17Chart6to6p0x1_roof thin7_17Chart6to6p0x1_receipt
+private theorem thin7_17Chart6to6p0x1_small : SizedCoverage (NarrowFour 17 7) 17 7 2360947 2390000 6 6 :=
+  SizedCoverage.of_card thin7_17Chart6to6p0x1_four thin7_17Chart6to6p0x1_receipt
+private def thin7_17Chart7to7p0x0_roof_nodes : List Node := unpackNodes 8815 556274 17 27 11 4408 68610581 0x8ecc0a30247533fb1489c0279e55833a966b9530bd6843b38ac78880d9c64600003bff5b87889240ce8856180ee0fe233a800000001139 []
+private theorem thin7_17Chart7to7p0x0_roof : RegionCard 17 7 5 704043 306035 3714013 10700 5816496471851463819235188 := by
+  have hp : pageMix 17 7 704043 306035 3714013 10700 0 66411913 thin7_17Chart7to7p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_17Chart7to7p0x0_four : NarrowFour 17 7 704043 306035 3714013 10700 5816496471851463819235188 := by
+  have hp : pageMix 17 7 704043 306035 3714013 10700 0 66411913 thin7_17Chart7to7p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_17Chart7to7p0x0_s0 : Bevel.Coverage 17 7 704043 306035 306035 306035 7 7 3714013 10700 5816496471851463819235188 2228207 2382223 7 7 :=
+  agree (xs:=[⟨663111,10700,2379739,7693772144346141991582,153009⟩,⟨663256,10700,2382143,7697918495482141721702,153009⟩,⟨663260,10700,2382214,7698032891758679102259,153009⟩,⟨663260,10700,2382220,7698032891758679102259,153009⟩,⟨663260,10700,2382222,7698032325185062283779,153012⟩]) (by decide +kernel)
+private theorem thin7_17Chart7to7p0x0_receipt : Bevel.Coverage 17 7 704043 306035 306035 306035 7 7 3714013 10700 5816496471851463819235188 2228207 2382223 7 7 :=
+  thin7_17Chart7to7p0x0_s0
+private theorem thin7_17Chart7to7p0x0 : SizedCoverage (RegionCard 17 7 5) 17 7 2228207 2382223 7 7 :=
+  SizedCoverage.of_card thin7_17Chart7to7p0x0_roof thin7_17Chart7to7p0x0_receipt
+private theorem thin7_17Chart7to7p0x0_small : SizedCoverage (NarrowFour 17 7) 17 7 2228207 2382223 7 7 :=
+  SizedCoverage.of_card thin7_17Chart7to7p0x0_four thin7_17Chart7to7p0x0_receipt
+private def thin7_17Chart7to7p0x1_roof_nodes : List Node := unpackNodes 9461 640691 17 27 11 4730 71657662 0x9929eb7152b59920d293d22ad1156376f6e7e9aecb4148f3c5e81580ea2b26000040f634c8158274bcbc5c6310519cc376f0000000127a []
+private theorem thin7_17Chart7to7p0x1_roof : RegionCard 17 7 5 746127 328421 3780033 11078 7572247063834161603381074 := by
+  have hp : pageMix 17 7 746127 328421 3780033 11078 0 69296857 thin7_17Chart7to7p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_17Chart7to7p0x1_four : NarrowFour 17 7 746127 328421 3780033 11078 7572247063834161603381074 := by
+  have hp : pageMix 17 7 746127 328421 3780033 11078 0 69296857 thin7_17Chart7to7p0x1_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_17Chart7to7p0x1_s0 : Bevel.Coverage 17 7 746127 328421 328421 328421 7 7 3780033 11078 7572247063834161603381074 2382223 2390000 7 7 :=
+  agree (xs:=[⟨699870,11078,2389999,9974487323176545231693,164146⟩]) (by decide +kernel)
+private theorem thin7_17Chart7to7p0x1_receipt : Bevel.Coverage 17 7 746127 328421 328421 328421 7 7 3780033 11078 7572247063834161603381074 2382223 2390000 7 7 :=
+  thin7_17Chart7to7p0x1_s0
+private theorem thin7_17Chart7to7p0x1 : SizedCoverage (RegionCard 17 7 5) 17 7 2382223 2390000 7 7 :=
+  SizedCoverage.of_card thin7_17Chart7to7p0x1_roof thin7_17Chart7to7p0x1_receipt
+private theorem thin7_17Chart7to7p0x1_small : SizedCoverage (NarrowFour 17 7) 17 7 2382223 2390000 7 7 :=
+  SizedCoverage.of_card thin7_17Chart7to7p0x1_four thin7_17Chart7to7p0x1_receipt
+theorem thin_7_17 : RegionPlan 17 7 5 2228207 2390000 :=
+  (((((((thin7_17Chart0to0p0x0.stack thin7_17Chart1to1p0x0).stack thin7_17Chart2to2p0x0).stack (thin7_17Chart3to3p0x0.join thin7_17Chart3to3p0x1)).stack (thin7_17Chart4to4p0x0.join thin7_17Chart4to4p0x1)).stack (thin7_17Chart5to5p0x0.join thin7_17Chart5to5p0x1)).stack (thin7_17Chart6to6p0x0.join thin7_17Chart6to6p0x1)).stack (thin7_17Chart7to7p0x0.join thin7_17Chart7to7p0x1))
+theorem linear_band_7_17 : LinearBand 17 7 2390000 :=
+  (((((((thin7_17Chart0to0p0x0_small.stack thin7_17Chart1to1p0x0_small).stack thin7_17Chart2to2p0x0_small).stack (thin7_17Chart3to3p0x0_small.join thin7_17Chart3to3p0x1_small)).stack (thin7_17Chart4to4p0x0_small.join thin7_17Chart4to4p0x1_small)).stack (thin7_17Chart5to5p0x0_small.join thin7_17Chart5to5p0x1_small)).stack (thin7_17Chart6to6p0x0_small.join thin7_17Chart6to6p0x1_small)).stack (thin7_17Chart7to7p0x0_small.join thin7_17Chart7to7p0x1_small))
+end Aster71.Bevel
+end
+section
+set_option autoImplicit false
+set_option maxRecDepth 36000
+set_option maxHeartbeats 48000000
+set_option linter.all false
+namespace Aster71.Bevel
+open Swell
+private def thin7_16_narChart0to7p0x0_roof_nodes : List Node := unpackNodes 3164 475263 18 28 13 9491 216735937 0xbecab7dbf8b2b20569ab4070294a1b000025c9b5d65d868349c9887ef1191a4c934f021add4a2512d408e0158b71364ce095053076c623cf7270b5490f2b404000000062dc []
+private theorem thin7_16_narChart0to7p0x0_roof : NarrowFour 16 7 2365303 984319 13251218 24177 543514665805647925705902713 := by
+  have hp : pageMix 16 7 2365303 984319 13251218 24177 0 212028200 thin7_16_narChart0to7p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_16_narChart0to7p0x0_s0 : Bevel.Coverage 16 7 2365303 984319 984319 984319 7 7 13251218 24177 543514665805647925705902713 2097136 2316000 0 7 :=
+  agree (xs:=[⟨2187567,35186,2228448,867790609661790598136201,0⟩,⟨2204842,35186,2315999,884711234505033067462513,0⟩]) (by decide +kernel)
+private theorem thin7_16_narChart0to7p0x0_receipt : Bevel.Coverage 16 7 2365303 984319 984319 984319 7 7 13251218 24177 543514665805647925705902713 2097136 2316000 0 7 :=
+  thin7_16_narChart0to7p0x0_s0
+private theorem thin7_16_narChart0to7p0x0_small : SizedCoverage (NarrowFour 16 7) 16 7 2097136 2316000 0 7 :=
+  SizedCoverage.of_card thin7_16_narChart0to7p0x0_roof thin7_16_narChart0to7p0x0_receipt
+theorem linear_band_7_16 : LinearBand 16 7 2316000 :=
+  thin7_16_narChart0to7p0x0_small
+end Aster71.Bevel
+end
+section
+set_option autoImplicit false
+set_option maxRecDepth 36000
+set_option maxHeartbeats 48000000
+set_option linter.all false
+namespace Aster71.Bevel
+open Swell
+private def thin7_12Chart0to0p0x0_roof_nodes : List Node := unpackNodes 18669 1362318 18 28 11 9335 137376229 0x970df1c88bd958abe8123b629f4be11b595b513a55911a48457533fd0039d5114000040aea503fd009da6368b652107b40d1b59400000002477 []
+private theorem thin7_12Chart0to0p0x0_roof : RegionCard 12 7 4 1668380 648098 10272692 25593 104532018732490255916291525 := by
+  have hp : pageMix 12 7 1668380 648098 10272692 25593 0 132710221 thin7_12Chart0to0p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart0to0p0x0_four : NarrowFour 12 7 1668380 648098 10272692 25593 104532018732490255916291525 := by
+  have hp : pageMix 12 7 1668380 648098 10272692 25593 0 132710221 thin7_12Chart0to0p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart0to0p0x0_s0 : Bevel.Coverage 12 7 1668380 648098 648098 648098 7 7 10272692 25593 104532018732490255916291525 1572852 1794447 0 0 :=
+  agree (xs:=[⟨1474667,25806,1669096,164628104398610877621647,171466⟩,⟨1483950,25690,1741280,167463612576826471193729,173895⟩,⟨1487850,25690,1768349,168547764293511566226379,173895⟩,⟨1488865,25593,1782306,169100920315291262505561,173895⟩,⟨1489804,25593,1788848,169362906615434529374240,173895⟩,⟨1490244,25593,1791914,169485739114080158327245,173895⟩,⟨1490492,25593,1793638,169549942840698469173219,176595⟩,⟨1490608,25593,1794446,169582335822126229053725,176595⟩]) (by decide +kernel)
+private theorem thin7_12Chart0to0p0x0_s8 : Bevel.Coverage 12 7 1668380 648098 648098 648098 7 7 10272692 25593 104532018732490255916291525 1794447 1795162 0 0 :=
+  agree (xs:=[⟨1490662,25593,1794824,169597416372194010039858,176595⟩,⟨1490682,25593,1794966,169603001931787556078563,176595⟩,⟨1490698,25593,1795071,169605931372248617899505,177405⟩,⟨1490705,25593,1795126,169607886288011024707670,177405⟩,⟨1490708,25593,1795147,169608724112524315311514,177405⟩,⟨1490710,25593,1795155,169608767320600952533353,177675⟩,⟨1490710,25593,1795161,169608767320600952533353,177675⟩]) (by decide +kernel)
+private theorem thin7_12Chart0to0p0x0_receipt : Bevel.Coverage 12 7 1668380 648098 648098 648098 7 7 10272692 25593 104532018732490255916291525 1572852 1795162 0 0 :=
+  (thin7_12Chart0to0p0x0_s0.join thin7_12Chart0to0p0x0_s8)
+private theorem thin7_12Chart0to0p0x0 : SizedCoverage (RegionCard 12 7 4) 12 7 1572852 1795162 0 0 :=
+  SizedCoverage.of_card thin7_12Chart0to0p0x0_roof thin7_12Chart0to0p0x0_receipt
+private theorem thin7_12Chart0to0p0x0_small : SizedCoverage (NarrowFour 12 7) 12 7 1572852 1795162 0 0 :=
+  SizedCoverage.of_card thin7_12Chart0to0p0x0_four thin7_12Chart0to0p0x0_receipt
+private def thin7_12Chart0to0p0x1_roof_nodes : List Node := unpackNodes 19481 1640618 18 28 11 9741 135350245 0x9d6b87e8eaf5698837130652bbf4361c899c9df7dda28b4bf2ec4429603c6250c0000449ef8042964a9931f8be3f11f86cf1c8980000000260c []
+private theorem thin7_12Chart0to0p0x1_roof : RegionCard 12 7 4 1675293 676276 9647548 25771 117161857628552731534959486 := by
+  have hp : pageMix 12 7 1675293 676276 9647548 25771 0 130474672 thin7_12Chart0to0p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart0to0p0x1_four : NarrowFour 12 7 1675293 676276 9647548 25771 117161857628552731534959486 := by
+  have hp : pageMix 12 7 1675293 676276 9647548 25771 0 130474672 thin7_12Chart0to0p0x1_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart0to0p0x1_s0 : Bevel.Coverage 12 7 1675293 676276 676276 676276 7 7 9647548 25771 117161857628552731534959486 1795162 1980000 0 0 :=
+  agree (xs:=[⟨1507175,25814,1858024,188659427255379272775299,176845⟩,⟨1515707,25814,1916957,191299465425839725954328,176845⟩,⟨1522551,25814,1964238,193430163083239213300179,176845⟩,⟨1524833,25814,1979999,194143159868044887496788,176845⟩]) (by decide +kernel)
+private theorem thin7_12Chart0to0p0x1_receipt : Bevel.Coverage 12 7 1675293 676276 676276 676276 7 7 9647548 25771 117161857628552731534959486 1795162 1980000 0 0 :=
+  thin7_12Chart0to0p0x1_s0
+private theorem thin7_12Chart0to0p0x1 : SizedCoverage (RegionCard 12 7 4) 12 7 1795162 1980000 0 0 :=
+  SizedCoverage.of_card thin7_12Chart0to0p0x1_roof thin7_12Chart0to0p0x1_receipt
+private theorem thin7_12Chart0to0p0x1_small : SizedCoverage (NarrowFour 12 7) 12 7 1795162 1980000 0 0 :=
+  SizedCoverage.of_card thin7_12Chart0to0p0x1_four thin7_12Chart0to0p0x1_receipt
+private def thin7_12Chart1to1p0x0_roof_nodes : List Node := unpackNodes 22376 1635372 18 28 11 11188 164543425 0xb5090b7a3e199d118995d9d324888920c6a0bdc189e0b7569faea4c7a4455133800004d891b34c7a4bd01300da8113c322f20c6800000002bb3 []
+private theorem thin7_12Chart1to1p0x0_roof : RegionCard 12 7 4 2005590 776743 12283255 30684 216289977700891555840607902 := by
+  have hp : pageMix 12 7 2005590 776743 12283255 30684 0 158951100 thin7_12Chart1to1p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart1to1p0x0_four : NarrowFour 12 7 2005590 776743 12283255 30684 216289977700891555840607902 := by
+  have hp : pageMix 12 7 2005590 776743 12283255 30684 0 158951100 thin7_12Chart1to1p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart1to1p0x0_s0 : Bevel.Coverage 12 7 2005590 776743 776743 776743 7 7 12283255 30684 216289977700891555840607902 1572852 1782319 1 1 :=
+  agree (xs:=[⟨1767044,30684,1654984,340599955487450949355364,208225⟩,⟨1778900,30811,1716584,345686143877478680586540,198516⟩,⟨1784887,30811,1751233,348541365706340117924855,198516⟩,⟨1786401,30684,1767475,349875351437392982904391,198516⟩,⟨1787711,30684,1775088,350506030123192752937144,198516⟩,⟨1788447,30684,1779370,350834463233152702601359,208225⟩,⟨1788793,30684,1781377,351001167027004387189608,208225⟩,⟨1788955,30684,1782318,351079232750690492002013,208225⟩]) (by decide +kernel)
+private theorem thin7_12Chart1to1p0x0_s8 : Bevel.Coverage 12 7 2005590 776743 776743 776743 7 7 12283255 30684 216289977700891555840607902 1782319 1783410 1 1 :=
+  agree (xs:=[⟨1789046,30684,1782847,351104514127154329948437,214698⟩,⟨1789097,30684,1783145,351129087974293002035554,214698⟩,⟨1789116,30684,1783257,351138243440638824641131,214698⟩,⟨1789130,30684,1783340,351144989498474466485431,214698⟩,⟨1789137,30684,1783376,351151202305072786395072,213728⟩,⟨1789139,30684,1783392,351152166070957061554600,213728⟩,⟨1789141,30684,1783404,351153129838174518338164,213728⟩,⟨1789142,30684,1783409,351153611925673056167877,213728⟩]) (by decide +kernel)
+private theorem thin7_12Chart1to1p0x0_receipt : Bevel.Coverage 12 7 2005590 776743 776743 776743 7 7 12283255 30684 216289977700891555840607902 1572852 1783410 1 1 :=
+  (thin7_12Chart1to1p0x0_s0.join thin7_12Chart1to1p0x0_s8)
+private theorem thin7_12Chart1to1p0x0 : SizedCoverage (RegionCard 12 7 4) 12 7 1572852 1783410 1 1 :=
+  SizedCoverage.of_card thin7_12Chart1to1p0x0_roof thin7_12Chart1to1p0x0_receipt
+private theorem thin7_12Chart1to1p0x0_small : SizedCoverage (NarrowFour 12 7) 12 7 1572852 1783410 1 1 :=
+  SizedCoverage.of_card thin7_12Chart1to1p0x0_four thin7_12Chart1to1p0x0_receipt
+private def thin7_12Chart1to1p0x1_roof_nodes : List Node := unpackNodes 21186 1740148 18 28 11 10593 148708366 0xab3c3bc9b2b989335dd4b072f95b3a1f08df19dfa5c72a527f9da4869c41ac6bc00004a6a14d48698b77238ccee513646141f08800000002961 []
+private theorem thin7_12Chart1to1p0x1_roof : RegionCard 12 7 4 1829938 735453 10700033 28034 165100909157052022885244076 := by
+  have hp : pageMix 12 7 1829938 735453 10700033 28034 0 143407683 thin7_12Chart1to1p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart1to1p0x1_four : NarrowFour 12 7 1829938 735453 10700033 28034 165100909157052022885244076 := by
+  have hp : pageMix 12 7 1829938 735453 10700033 28034 0 143407683 thin7_12Chart1to1p0x1_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart1to1p0x1_s0 : Bevel.Coverage 12 7 1829938 735453 735453 735453 7 7 10700033 28034 165100909157052022885244076 1783410 1980000 1 1 :=
+  agree (xs:=[⟨1642267,28150,1835640,264882996673228893904435,194462⟩,⟨1651543,28150,1894399,268561041062970418733756,194462⟩,⟨1659144,28150,1942548,271604546564263253619284,194462⟩,⟨1663737,28034,1979999,273972064802055391177645,194462⟩]) (by decide +kernel)
+private theorem thin7_12Chart1to1p0x1_receipt : Bevel.Coverage 12 7 1829938 735453 735453 735453 7 7 10700033 28034 165100909157052022885244076 1783410 1980000 1 1 :=
+  thin7_12Chart1to1p0x1_s0
+private theorem thin7_12Chart1to1p0x1 : SizedCoverage (RegionCard 12 7 4) 12 7 1783410 1980000 1 1 :=
+  SizedCoverage.of_card thin7_12Chart1to1p0x1_roof thin7_12Chart1to1p0x1_receipt
+private theorem thin7_12Chart1to1p0x1_small : SizedCoverage (NarrowFour 12 7) 12 7 1783410 1980000 1 1 :=
+  SizedCoverage.of_card thin7_12Chart1to1p0x1_four thin7_12Chart1to1p0x1_receipt
+private def thin7_12Chart2to2p0x0_roof_nodes : List Node := unpackNodes 19981 1454275 18 28 11 9991 147170878 0xa1ab9b49258d70e542538352ce76771d451d3c06edad484d56a88444b83de52f800004534e6b444bca8a2e64c32111a043f1d45000000002706 []
+private theorem thin7_12Chart2to2p0x0_roof : RegionCard 12 7 4 1788361 693632 11010541 27388 137408602941085972438776910 := by
+  have hp : pageMix 12 7 1788361 693632 11010541 27388 0 142177078 thin7_12Chart2to2p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart2to2p0x0_four : NarrowFour 12 7 1788361 693632 11010541 27388 137408602941085972438776910 := by
+  have hp : pageMix 12 7 1788361 693632 11010541 27388 0 142177078 thin7_12Chart2to2p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart2to2p0x0_s0 : Bevel.Coverage 12 7 1788361 693632 693632 693632 7 7 11010541 27388 137408602941085972438776910 1572852 1776569 2 2 :=
+  agree (xs:=[⟨1579522,27468,1673448,216883885909534128452105,203501⟩,⟨1588238,27468,1730033,219831548065397047569682,203501⟩,⟨1591916,27468,1753905,221085419682545623350811,203501⟩,⟨1592826,27388,1765094,221669599993310833568940,203501⟩,⟨1593793,27388,1771387,222017361867397437193715,194831⟩,⟨1594246,27388,1774336,222172412945689847548296,194831⟩,⟨1594479,27388,1775856,222252184438657437437510,194831⟩,⟨1594588,27388,1776568,222289507367316458321357,194831⟩]) (by decide +kernel)
+private theorem thin7_12Chart2to2p0x0_s8 : Bevel.Coverage 12 7 1788361 693632 693632 693632 7 7 11010541 27388 137408602941085972438776910 1776569 1777169 2 2 :=
+  agree (xs:=[⟨1594639,27388,1776901,222306971468970700891570,194831⟩,⟨1594659,27388,1777026,222313820324215337136965,194831⟩,⟨1594669,27388,1777096,222317244791540936535299,194831⟩,⟨1594675,27388,1777135,222319299484641264850543,194831⟩,⟨1594678,27388,1777155,222320326834758758312898,194831⟩,⟨1594679,27388,1777161,222320669285335201804835,194831⟩,⟨1594680,27388,1777168,222319904371763515951276,195409⟩]) (by decide +kernel)
+private theorem thin7_12Chart2to2p0x0_receipt : Bevel.Coverage 12 7 1788361 693632 693632 693632 7 7 11010541 27388 137408602941085972438776910 1572852 1777169 2 2 :=
+  (thin7_12Chart2to2p0x0_s0.join thin7_12Chart2to2p0x0_s8)
+private theorem thin7_12Chart2to2p0x0 : SizedCoverage (RegionCard 12 7 4) 12 7 1572852 1777169 2 2 :=
+  SizedCoverage.of_card thin7_12Chart2to2p0x0_roof thin7_12Chart2to2p0x0_receipt
+private theorem thin7_12Chart2to2p0x0_small : SizedCoverage (NarrowFour 12 7) 12 7 1572852 1777169 2 2 :=
+  SizedCoverage.of_card thin7_12Chart2to2p0x0_four thin7_12Chart2to2p0x0_receipt
+private def thin7_12Chart2to2p0x1_roof_nodes : List Node := unpackNodes 9560 764357 17 27 11 4780 67836775 0x9a92e65181358b7d92955f2af3c9438047031392cd634a5b18082b30ed13c2000042f3ab282b32927cde5d5c115b4e03803000000012ac []
+private theorem thin7_12Chart2to2p0x1_roof : RegionCard 12 7 4 829424 331864 4930485 12656 6898088760217454976738244 := by
+  have hp : pageMix 12 7 829424 331864 4930485 12656 0 65445521 thin7_12Chart2to2p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart2to2p0x1_four : NarrowFour 12 7 829424 331864 4930485 12656 6898088760217454976738244 := by
+  have hp : pageMix 12 7 829424 331864 4930485 12656 0 65445521 thin7_12Chart2to2p0x1_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart2to2p0x1_s0 : Bevel.Coverage 12 7 829424 331864 331864 331864 7 7 4930485 12656 6898088760217454976738244 1777169 1980000 2 2 :=
+  agree (xs:=[⟨742267,12656,1821419,11043153094312136407048,97747⟩,⟨745798,12656,1871200,11174802872664040587877,89451⟩,⟨749111,12656,1917869,11297286045956262146753,89451⟩,⟨751867,12656,1956700,11399674512498882322918,89451⟩,⟨753521,12656,1979999,11461338756166750598696,89451⟩]) (by decide +kernel)
+private theorem thin7_12Chart2to2p0x1_receipt : Bevel.Coverage 12 7 829424 331864 331864 331864 7 7 4930485 12656 6898088760217454976738244 1777169 1980000 2 2 :=
+  thin7_12Chart2to2p0x1_s0
+private theorem thin7_12Chart2to2p0x1 : SizedCoverage (RegionCard 12 7 4) 12 7 1777169 1980000 2 2 :=
+  SizedCoverage.of_card thin7_12Chart2to2p0x1_roof thin7_12Chart2to2p0x1_receipt
+private theorem thin7_12Chart2to2p0x1_small : SizedCoverage (NarrowFour 12 7) 12 7 1777169 1980000 2 2 :=
+  SizedCoverage.of_card thin7_12Chart2to2p0x1_four thin7_12Chart2to2p0x1_receipt
+private def thin7_12Chart3to3p0x0_roof_nodes : List Node := unpackNodes 10011 730844 17 27 11 5006 73643675 0xa1ff62b254b5c6ad709c6c2cff19c3aa975308d2d7154d82cd088df0f81a620000455ffe288df2a4628061c311ae1a43aa90000000138d []
+private theorem thin7_12Chart3to3p0x0_roof : RegionCard 12 7 4 896612 347527 5500983 13718 8661081644150181507839683 := by
+  have hp : pageMix 12 7 896612 347527 5500983 13718 0 71141445 thin7_12Chart3to3p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart3to3p0x0_four : NarrowFour 12 7 896612 347527 5500983 13718 8661081644150181507839683 := by
+  have hp : pageMix 12 7 896612 347527 5500983 13718 0 71141445 thin7_12Chart3to3p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart3to3p0x0_s0 : Bevel.Coverage 12 7 896612 347527 347527 347527 7 7 5500983 13718 8661081644150181507839683 1572852 1768197 3 3 :=
+  agree (xs:=[⟨791303,13775,1665144,13660505719631913886202,100423⟩,⟨795647,13775,1721384,13844987806211297930328,100423⟩,⟨797480,13775,1745110,13923209975038161056470,100423⟩,⟨797849,13718,1757343,13963370784369232122471,100423⟩,⟨798290,13718,1763077,13982345873108324819818,100423⟩,⟨798517,13718,1766032,13992118172188722014226,100423⟩,⟨798634,13718,1767554,13997156302557726527825,100423⟩,⟨798684,13718,1768196,13999309636409798610024,100423⟩]) (by decide +kernel)
+private theorem thin7_12Chart3to3p0x0_s8 : Bevel.Coverage 12 7 896612 347527 347527 347527 7 7 5500983 13718 8661081644150181507839683 1768197 1768807 3 3 :=
+  agree (xs:=[⟨798707,13718,1768497,14000300246910394357211,100423⟩,⟨798715,13718,1768610,14000644807991966291916,100423⟩,⟨798722,13718,1768695,14000946281331420966964,100423⟩,⟨798726,13718,1768754,14001118565330224052171,100423⟩,⟨798728,13718,1768780,14001204707727993865301,100423⟩,⟨798729,13718,1768793,14001247800126401880321,100423⟩,⟨798730,13718,1768806,14001194907345724519604,100857⟩]) (by decide +kernel)
+private theorem thin7_12Chart3to3p0x0_receipt : Bevel.Coverage 12 7 896612 347527 347527 347527 7 7 5500983 13718 8661081644150181507839683 1572852 1768807 3 3 :=
+  (thin7_12Chart3to3p0x0_s0.join thin7_12Chart3to3p0x0_s8)
+private theorem thin7_12Chart3to3p0x0 : SizedCoverage (RegionCard 12 7 4) 12 7 1572852 1768807 3 3 :=
+  SizedCoverage.of_card thin7_12Chart3to3p0x0_roof thin7_12Chart3to3p0x0_receipt
+private theorem thin7_12Chart3to3p0x0_small : SizedCoverage (NarrowFour 12 7) 12 7 1572852 1768807 3 3 :=
+  SizedCoverage.of_card thin7_12Chart3to3p0x0_four thin7_12Chart3to3p0x0_receipt
+private def thin7_12Chart3to3p0x1_roof_nodes : List Node := unpackNodes 14184 1130039 17 27 11 7092 100792254 0xe558be59f8b83a20f8dda03fba9c6531ca67161130bb6e4ddf2c1ec15fbedc0000634c264c1ec3d03de08a8319b9ae8531c00000001bb4 []
+private theorem thin7_12Chart3to3p0x1_roof : RegionCard 12 7 4 1234594 492385 7328766 18779 33551406047373978287039893 := by
+  have hp : pageMix 12 7 1234594 492385 7328766 18779 0 97244501 thin7_12Chart3to3p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart3to3p0x1_four : NarrowFour 12 7 1234594 492385 7328766 18779 33551406047373978287039893 := by
+  have hp : pageMix 12 7 1234594 492385 7328766 18779 0 97244501 thin7_12Chart3to3p0x1_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart3to3p0x1_s0 : Bevel.Coverage 12 7 1234594 492385 492385 492385 7 7 7328766 18779 33551406047373978287039893 1768807 1980000 3 3 :=
+  agree (xs:=[⟨1102455,18779,1804513,53655889145088680144967,150579⟩,⟨1106685,18779,1844682,54164177810220309148149,150579⟩,⟨1111444,18779,1889872,54751696913096233947469,132117⟩,⟨1115459,18779,1928000,55239221053601052781290,132117⟩,⟨1118882,18779,1960499,55656529221365635831340,132117⟩,⟨1120936,18779,1979999,55907673293667545645686,132117⟩]) (by decide +kernel)
+private theorem thin7_12Chart3to3p0x1_receipt : Bevel.Coverage 12 7 1234594 492385 492385 492385 7 7 7328766 18779 33551406047373978287039893 1768807 1980000 3 3 :=
+  thin7_12Chart3to3p0x1_s0
+private theorem thin7_12Chart3to3p0x1 : SizedCoverage (RegionCard 12 7 4) 12 7 1768807 1980000 3 3 :=
+  SizedCoverage.of_card thin7_12Chart3to3p0x1_roof thin7_12Chart3to3p0x1_receipt
+private theorem thin7_12Chart3to3p0x1_small : SizedCoverage (NarrowFour 12 7) 12 7 1768807 1980000 3 3 :=
+  SizedCoverage.of_card thin7_12Chart3to3p0x1_four thin7_12Chart3to3p0x1_receipt
+private def thin7_12Chart4to4p0x0_roof_nodes : List Node := unpackNodes 16289 1196474 17 28 11 8145 119553939 0x20f2adefba7a9661dcefe87249b64a2fb9afae0c9577e8fc52dedbd6e193b62e0000387b5676f5b9137fd3a7c5439a3508bee600000001fd1 []
+private theorem thin7_12Chart4to4p0x0_roof : RegionCard 12 7 4 1460518 565484 8905165 22319 60738266622142855212981813 := by
+  have hp : pageMix 12 7 1460518 565484 8905165 22319 0 115482461 thin7_12Chart4to4p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart4to4p0x0_four : NarrowFour 12 7 1460518 565484 8905165 22319 60738266622142855212981813 := by
+  have hp : pageMix 12 7 1460518 565484 8905165 22319 0 115482461 thin7_12Chart4to4p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart4to4p0x0_s0 : Bevel.Coverage 12 7 1460518 565484 565484 565484 7 7 8905165 22319 60738266622142855212981813 1572852 1760746 4 4 :=
+  agree (xs:=[⟨1290294,22375,1680504,96312730861589421311342,187224⟩,⟨1295992,22375,1725920,97360511796340743384647,187224⟩,⟨1298396,22375,1745079,97805210761904779299840,187224⟩,⟨1298733,22319,1752264,97971404195927214868118,187224⟩,⟨1299323,22319,1756979,98087943475100250181089,180156⟩,⟨1299572,22319,1758967,98134143106121321781252,180156⟩,⟨1299723,22319,1760178,98168857951619580424520,173088⟩,⟨1299794,22319,1760745,98182038167908755027475,173088⟩]) (by decide +kernel)
+private theorem thin7_12Chart4to4p0x0_s8 : Bevel.Coverage 12 7 1460518 565484 565484 565484 7 7 8905165 22319 60738266622142855212981813 1760746 1761210 4 4 :=
+  agree (xs:=[⟨1299821,22319,1760958,98187050595993134264005,173088⟩,⟨1299831,22319,1761038,98188907083441197371114,173088⟩,⟨1299839,22319,1761104,98190392286088004875007,173088⟩,⟨1299846,22319,1761161,98191691847654902537301,173088⟩,⟨1299849,22319,1761185,98192248805256865181593,173088⟩,⟨1299851,22319,1761201,98192620111205341647704,173088⟩,⟨1299852,22319,1761209,98192159241286662817936,173794⟩]) (by decide +kernel)
+private theorem thin7_12Chart4to4p0x0_receipt : Bevel.Coverage 12 7 1460518 565484 565484 565484 7 7 8905165 22319 60738266622142855212981813 1572852 1761210 4 4 :=
+  (thin7_12Chart4to4p0x0_s0.join thin7_12Chart4to4p0x0_s8)
+private theorem thin7_12Chart4to4p0x0 : SizedCoverage (RegionCard 12 7 4) 12 7 1572852 1761210 4 4 :=
+  SizedCoverage.of_card thin7_12Chart4to4p0x0_roof thin7_12Chart4to4p0x0_receipt
+private theorem thin7_12Chart4to4p0x0_small : SizedCoverage (NarrowFour 12 7) 12 7 1572852 1761210 4 4 :=
+  SizedCoverage.of_card thin7_12Chart4to4p0x0_four thin7_12Chart4to4p0x0_receipt
+private def thin7_12Chart4to4p0x1_roof_nodes : List Node := unpackNodes 22572 1747444 18 28 11 11286 162250760 0xb6894c7a552da30164160b132b78762110e11574dde4f357a4fcd4d26c45f644400004ebff284d26cc1066acdc6e144a6462110c00000002c16 []
+private theorem thin7_12Chart4to4p0x1_roof : RegionCard 12 7 4 1970764 783577 11929929 29886 216606368833506301453408182 := by
+  have hp : pageMix 12 7 1970764 783577 11929929 29886 0 156606549 thin7_12Chart4to4p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart4to4p0x1_four : NarrowFour 12 7 1970764 783577 11929929 29886 216606368833506301453408182 := by
+  have hp : pageMix 12 7 1970764 783577 11929929 29886 0 156606549 thin7_12Chart4to4p0x1_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart4to4p0x1_s0 : Bevel.Coverage 12 7 1970764 783577 783577 783577 7 7 11929929 29886 216606368833506301453408182 1761210 1980000 4 4 :=
+  agree (xs:=[⟨1758462,29936,1798874,345854881407603586739419,244152⟩,⟨1765576,29936,1841247,349304792639261260171525,244152⟩,⟨1774523,30023,1888916,353264020289285534705192,224564⟩,⟨1780542,30023,1924668,356214145355552680882932,224564⟩,⟨1784083,29886,1954833,358701750260727027748768,224564⟩,⟨1788037,29886,1978425,360656138296319864053882,224564⟩,⟨1788301,29886,1979999,360786812641067754904096,224564⟩]) (by decide +kernel)
+private theorem thin7_12Chart4to4p0x1_receipt : Bevel.Coverage 12 7 1970764 783577 783577 783577 7 7 11929929 29886 216606368833506301453408182 1761210 1980000 4 4 :=
+  thin7_12Chart4to4p0x1_s0
+private theorem thin7_12Chart4to4p0x1 : SizedCoverage (RegionCard 12 7 4) 12 7 1761210 1980000 4 4 :=
+  SizedCoverage.of_card thin7_12Chart4to4p0x1_roof thin7_12Chart4to4p0x1_receipt
+private theorem thin7_12Chart4to4p0x1_small : SizedCoverage (NarrowFour 12 7) 12 7 1761210 1980000 4 4 :=
+  SizedCoverage.of_card thin7_12Chart4to4p0x1_four thin7_12Chart4to4p0x1_receipt
+private def thin7_12Chart5to5p0x0_roof_nodes : List Node := unpackNodes 26629 2008838 18 28 11 13314 193404814 0xd764e67c3095ebde499a0133bd64062701e70047663c1b67425e15b0445284f1400005c9eaa45b044e274fa9040c17bf1fb2701c00000003403 []
+private theorem thin7_12Chart5to5p0x0_roof : RegionCard 12 7 4 2367479 924403 14288837 36395 428667916925420000434334113 := by
+  have hp : pageMix 12 7 2367479 924403 14288837 36395 0 186747887 thin7_12Chart5to5p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart5to5p0x0_four : NarrowFour 12 7 2367479 924403 14288837 36395 428667916925420000434334113 := by
+  have hp : pageMix 12 7 2367479 924403 14288837 36395 0 186747887 thin7_12Chart5to5p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart5to5p0x0_s0 : Bevel.Coverage 12 7 2367479 924403 924403 924403 7 7 14288837 36395 428667916925420000434334113 1572852 1767239 5 5 :=
+  agree (xs:=[⟨2100020,36546,1708776,680357694238628147512317,370358⟩,⟨2107402,36501,1747004,686786974921032901518209,327991⟩,⟨2108712,36395,1758651,688688722050785547263708,327991⟩,⟨2109715,36395,1763564,689494360188574992423626,327991⟩,⟨2110091,36395,1765407,689796497924270238922042,327991⟩,⟨2110338,36395,1766615,690046573288876824899179,316436⟩,⟨2110430,36395,1767068,690120544453362696787156,316436⟩,⟨2110465,36395,1767238,690148687338674582702740,316436⟩]) (by decide +kernel)
+private theorem thin7_12Chart5to5p0x0_s8 : Bevel.Coverage 12 7 2367479 924403 924403 924403 7 7 14288837 36395 428667916925420000434334113 1767239 1767438 5 5 :=
+  agree (xs:=[⟨2110478,36395,1767302,690159139708665714514924,316436⟩,⟨2110491,36395,1767368,690169593399975030301362,316436⟩,⟨2110497,36395,1767394,690190985461354456616818,312585⟩,⟨2110502,36395,1767418,690190069523984304529428,313740⟩,⟨2110504,36395,1767432,690191677819239250327955,313740⟩,⟨2110505,36395,1767437,690192482579919190889496,313740⟩]) (by decide +kernel)
+private theorem thin7_12Chart5to5p0x0_receipt : Bevel.Coverage 12 7 2367479 924403 924403 924403 7 7 14288837 36395 428667916925420000434334113 1572852 1767438 5 5 :=
+  (thin7_12Chart5to5p0x0_s0.join thin7_12Chart5to5p0x0_s8)
+private theorem thin7_12Chart5to5p0x0 : SizedCoverage (RegionCard 12 7 4) 12 7 1572852 1767438 5 5 :=
+  SizedCoverage.of_card thin7_12Chart5to5p0x0_roof thin7_12Chart5to5p0x0_receipt
+private theorem thin7_12Chart5to5p0x0_small : SizedCoverage (NarrowFour 12 7) 12 7 1572852 1767438 5 5 :=
+  SizedCoverage.of_card thin7_12Chart5to5p0x0_four thin7_12Chart5to5p0x0_receipt
+private def thin7_12Chart5to5p0x1_roof_nodes : List Node := unpackNodes 17729 1378525 18 28 11 8864 127216054 0x8f5cb2981d914922559150227d509319f819fcdc297ce344d9f893c98436f3b8400003de1afe3c98497be958ad210ff51f919f84000000022a0 []
+private theorem thin7_12Chart5to5p0x1_roof : RegionCard 12 7 4 1544748 615435 9343312 23452 82216697309116231271258752 := by
+  have hp : pageMix 12 7 1544748 615435 9343312 23452 0 122782932 thin7_12Chart5to5p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart5to5p0x1_four : NarrowFour 12 7 1544748 615435 9343312 23452 82216697309116231271258752 := by
+  have hp : pageMix 12 7 1544748 615435 9343312 23452 0 122782932 thin7_12Chart5to5p0x1_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart5to5p0x1_s0 : Bevel.Coverage 12 7 1544748 615435 615435 615435 7 7 9343312 23452 82216697309116231271258752 1767438 1980000 5 5 :=
+  agree (xs:=[⟨1379782,23491,1807766,131332221435902976923396,214082⟩,⟨1386068,23520,1853136,132751625048205358808065,201262⟩,⟨1391678,23520,1895669,134077480292251317295746,201262⟩,⟨1395886,23520,1927569,135076814127061493346082,201262⟩,⟨1398672,23452,1954484,135918884924970158840317,201262⟩,⟨1401189,23452,1973620,136520183372931379485698,201262⟩,⟨1402028,23452,1979999,136720903212431092196987,201262⟩]) (by decide +kernel)
+private theorem thin7_12Chart5to5p0x1_receipt : Bevel.Coverage 12 7 1544748 615435 615435 615435 7 7 9343312 23452 82216697309116231271258752 1767438 1980000 5 5 :=
+  thin7_12Chart5to5p0x1_s0
+private theorem thin7_12Chart5to5p0x1 : SizedCoverage (RegionCard 12 7 4) 12 7 1767438 1980000 5 5 :=
+  SizedCoverage.of_card thin7_12Chart5to5p0x1_roof thin7_12Chart5to5p0x1_receipt
+private theorem thin7_12Chart5to5p0x1_small : SizedCoverage (NarrowFour 12 7) 12 7 1767438 1980000 5 5 :=
+  SizedCoverage.of_card thin7_12Chart5to5p0x1_four thin7_12Chart5to5p0x1_receipt
+private def thin7_12Chart6to6p0x0_roof_nodes : List Node := unpackNodes 12950 995882 17 27 11 6475 93334833 0xd176a437b6577a3d2aca593a31f604be197d134d163964882a2b10d141182c00005a4a7fcb10e374ae8a7e77173bfd04be10000000194b []
+private theorem thin7_12Chart6to6p0x0_roof : RegionCard 12 7 4 1146901 449552 6848562 17666 23827216081277166645447363 := by
+  have hp : pageMix 12 7 1146901 449552 6848562 17666 0 90096775 thin7_12Chart6to6p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart6to6p0x0_four : NarrowFour 12 7 1146901 449552 6848562 17666 23827216081277166645447363 := by
+  have hp : pageMix 12 7 1146901 449552 6848562 17666 0 90096775 thin7_12Chart6to6p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart6to6p0x0_s0 : Bevel.Coverage 12 7 1146901 449552 449552 449552 7 7 6848562 17666 23827216081277166645447363 1572852 1776765 6 6 :=
+  agree (xs:=[⟨1019161,17666,1731030,37932311832482570970115,224590⟩,⟨1022099,17666,1760689,38215316766445469636484,205860⟩,⟨1023201,17666,1771811,38329778587833108012147,185257⟩,⟨1023511,17666,1774939,38361535308600677306051,179638⟩,⟨1023642,17666,1776258,38376659969457624137025,174019⟩,⟨1023679,17666,1776629,38380070339292810546016,174019⟩,⟨1023685,17666,1776699,38380623386812932044581,174019⟩,⟨1023692,17666,1776764,38382252695078179889481,172146⟩]) (by decide +kernel)
+private theorem thin7_12Chart6to6p0x0_s8 : Bevel.Coverage 12 7 1146901 449552 449552 449552 7 7 6848562 17666 23827216081277166645447363 1776765 1776831 6 6 :=
+  agree (xs:=[⟨1023696,17666,1776810,38382621435434754028669,172146⟩,⟨1023697,17666,1776820,38382713620804056782934,172146⟩,⟨1023698,17666,1776830,38383000271736448898578,171772⟩]) (by decide +kernel)
+private theorem thin7_12Chart6to6p0x0_receipt : Bevel.Coverage 12 7 1146901 449552 449552 449552 7 7 6848562 17666 23827216081277166645447363 1572852 1776831 6 6 :=
+  (thin7_12Chart6to6p0x0_s0.join thin7_12Chart6to6p0x0_s8)
+private theorem thin7_12Chart6to6p0x0 : SizedCoverage (RegionCard 12 7 4) 12 7 1572852 1776831 6 6 :=
+  SizedCoverage.of_card thin7_12Chart6to6p0x0_roof thin7_12Chart6to6p0x0_receipt
+private theorem thin7_12Chart6to6p0x0_small : SizedCoverage (NarrowFour 12 7) 12 7 1572852 1776831 6 6 :=
+  SizedCoverage.of_card thin7_12Chart6to6p0x0_four thin7_12Chart6to6p0x0_receipt
+private def thin7_12Chart6to6p0x1_roof_nodes : List Node := unpackNodes 12483 1009408 17 27 11 6241 88175418 0xc9cef0f6db273dd4fcc30a3813ff649239288f070c2d6124086aaa813590d000005788572aaa835dd46c79e616bdd56492300000001861 []
+private theorem thin7_12Chart6to6p0x1_roof : RegionCard 12 7 4 1086223 433321 6371442 16499 20083842953077220498758048 := by
+  have hp : pageMix 12 7 1086223 433321 6371442 16499 0 85052916 thin7_12Chart6to6p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart6to6p0x1_four : NarrowFour 12 7 1086223 433321 6371442 16499 20083842953077220498758048 := by
+  have hp : pageMix 12 7 1086223 433321 6371442 16499 0 85052916 thin7_12Chart6to6p0x1_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart6to6p0x1_s0 : Bevel.Coverage 12 7 1086223 433321 433321 433321 7 7 6371442 16499 20083842953077220498758048 1776831 1980000 6 6 :=
+  agree (xs:=[⟨970935,16499,1817605,32261055187078345249337,170609⟩,⟨975908,16567,1863476,32615189139990515723403,159777⟩,⟨979903,16567,1906479,32942987393182981608163,159777⟩,⟨982712,16567,1936714,33175572351836296408282,159777⟩,⟨983958,16499,1958357,33341288790751933000322,159777⟩,⟨985460,16499,1974588,33469278992454238327658,154361⟩,⟨985961,16499,1979999,33511073713221894419704,154361⟩]) (by decide +kernel)
+private theorem thin7_12Chart6to6p0x1_receipt : Bevel.Coverage 12 7 1086223 433321 433321 433321 7 7 6371442 16499 20083842953077220498758048 1776831 1980000 6 6 :=
+  thin7_12Chart6to6p0x1_s0
+private theorem thin7_12Chart6to6p0x1 : SizedCoverage (RegionCard 12 7 4) 12 7 1776831 1980000 6 6 :=
+  SizedCoverage.of_card thin7_12Chart6to6p0x1_roof thin7_12Chart6to6p0x1_receipt
+private theorem thin7_12Chart6to6p0x1_small : SizedCoverage (NarrowFour 12 7) 12 7 1776831 1980000 6 6 :=
+  SizedCoverage.of_card thin7_12Chart6to6p0x1_four thin7_12Chart6to6p0x1_receipt
+private def thin7_12Chart7to7p0x0_roof_nodes : List Node := unpackNodes 13874 1257530 17 27 11 6937 93536344 0xe0125bb967d803149ed8cb3e4419a514da355bbf2a186c884f6bdb2157c34a0000628672ebdb23d4e3a487801a2d906514d00000001b1a []
+private theorem thin7_12Chart7to7p0x0_roof : RegionCard 12 7 4 1214720 481650 6416714 18877 30431670278796183493876369 := by
+  have hp : pageMix 12 7 1214720 481650 6416714 18877 0 90061470 thin7_12Chart7to7p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart7to7p0x0_four : NarrowFour 12 7 1214720 481650 6416714 18877 30431670278796183493876369 := by
+  have hp : pageMix 12 7 1214720 481650 6416714 18877 0 90061470 thin7_12Chart7to7p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart7to7p0x0_s0 : Bevel.Coverage 12 7 1214720 481650 481650 481650 7 7 6416714 18877 30431670278796183493876369 1572852 1799781 7 7 :=
+  agree (xs:=[⟨1086010,18877,1777545,49379014672525466166420,240796⟩,⟨1088019,18877,1796525,49603801375067558594193,240796⟩,⟨1088325,18877,1799416,49648216272836323745121,228756⟩,⟨1088361,18877,1799754,49656984860764510748831,222736⟩,⟨1088363,18877,1799780,49657209211453951059377,222736⟩]) (by decide +kernel)
+private theorem thin7_12Chart7to7p0x0_receipt : Bevel.Coverage 12 7 1214720 481650 481650 481650 7 7 6416714 18877 30431670278796183493876369 1572852 1799781 7 7 :=
+  thin7_12Chart7to7p0x0_s0
+private theorem thin7_12Chart7to7p0x0 : SizedCoverage (RegionCard 12 7 4) 12 7 1572852 1799781 7 7 :=
+  SizedCoverage.of_card thin7_12Chart7to7p0x0_roof thin7_12Chart7to7p0x0_receipt
+private theorem thin7_12Chart7to7p0x0_small : SizedCoverage (NarrowFour 12 7) 12 7 1572852 1799781 7 7 :=
+  SizedCoverage.of_card thin7_12Chart7to7p0x0_four thin7_12Chart7to7p0x0_receipt
+private def thin7_12Chart7to7p0x1_roof_nodes : List Node := unpackNodes 25638 2183146 18 28 11 12819 177336744 0xcf264adbbc79dc169f9909839915bd258ea5abd16626d1640097657a184f763d000005a6a6f357a14dfacaa0fa6017ba7c2258e400000003213 []
+private theorem thin7_12Chart7to7p0x1_roof : RegionCard 12 7 4 2205895 890009 12578313 33755 351182471653583309376522023 := by
+  have hp : pageMix 12 7 2205895 890009 12578313 33755 0 170919846 thin7_12Chart7to7p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart7to7p0x1_four : NarrowFour 12 7 2205895 890009 12578313 33755 351182471653583309376522023 := by
+  have hp : pageMix 12 7 2205895 890009 12578313 33755 0 170919846 thin7_12Chart7to7p0x1_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_12Chart7to7p0x1_s0 : Bevel.Coverage 12 7 2205895 890009 890009 890009 7 7 12578313 33755 351182471653583309376522023 1799781 1980000 7 7 :=
+  agree (xs:=[⟨1987202,33839,1880597,569055809824402155831487,444518⟩,⟨1994276,33839,1917873,574111734458233406091155,433393⟩,⟨1998642,33755,1945830,578081448454656279401356,396310⟩,⟨2001876,33755,1962915,580381486513795605088342,396310⟩,⟨2005110,33755,1979999,582863203322644627084264,362935⟩]) (by decide +kernel)
+private theorem thin7_12Chart7to7p0x1_receipt : Bevel.Coverage 12 7 2205895 890009 890009 890009 7 7 12578313 33755 351182471653583309376522023 1799781 1980000 7 7 :=
+  thin7_12Chart7to7p0x1_s0
+private theorem thin7_12Chart7to7p0x1 : SizedCoverage (RegionCard 12 7 4) 12 7 1799781 1980000 7 7 :=
+  SizedCoverage.of_card thin7_12Chart7to7p0x1_roof thin7_12Chart7to7p0x1_receipt
+private theorem thin7_12Chart7to7p0x1_small : SizedCoverage (NarrowFour 12 7) 12 7 1799781 1980000 7 7 :=
+  SizedCoverage.of_card thin7_12Chart7to7p0x1_four thin7_12Chart7to7p0x1_receipt
+theorem thin_7_12 : RegionPlan 12 7 4 1572852 1980000 :=
+  ((((((((thin7_12Chart0to0p0x0.join thin7_12Chart0to0p0x1).stack (thin7_12Chart1to1p0x0.join thin7_12Chart1to1p0x1)).stack (thin7_12Chart2to2p0x0.join thin7_12Chart2to2p0x1)).stack (thin7_12Chart3to3p0x0.join thin7_12Chart3to3p0x1)).stack (thin7_12Chart4to4p0x0.join thin7_12Chart4to4p0x1)).stack (thin7_12Chart5to5p0x0.join thin7_12Chart5to5p0x1)).stack (thin7_12Chart6to6p0x0.join thin7_12Chart6to6p0x1)).stack (thin7_12Chart7to7p0x0.join thin7_12Chart7to7p0x1))
+theorem linear_band_7_12 : LinearBand 12 7 1980000 :=
+  ((((((((thin7_12Chart0to0p0x0_small.join thin7_12Chart0to0p0x1_small).stack (thin7_12Chart1to1p0x0_small.join thin7_12Chart1to1p0x1_small)).stack (thin7_12Chart2to2p0x0_small.join thin7_12Chart2to2p0x1_small)).stack (thin7_12Chart3to3p0x0_small.join thin7_12Chart3to3p0x1_small)).stack (thin7_12Chart4to4p0x0_small.join thin7_12Chart4to4p0x1_small)).stack (thin7_12Chart5to5p0x0_small.join thin7_12Chart5to5p0x1_small)).stack (thin7_12Chart6to6p0x0_small.join thin7_12Chart6to6p0x1_small)).stack (thin7_12Chart7to7p0x0_small.join thin7_12Chart7to7p0x1_small))
+end Aster71.Bevel
+end
+section
+set_option autoImplicit false
+set_option maxRecDepth 36000
+set_option maxHeartbeats 48000000
+set_option linter.all false
+namespace Aster71.Bevel
+open Swell
+private def thin7_13Chart0to0p0x0_roof_nodes : List Node := unpackNodes 16839 1190899 17 28 11 8420 125421183 0x2211c9b3daaa9b75dc1071d25d7fbb3155313ba46da71d04501c1cc721a1200a00003a1f66c731c91a7a0d291c83ae48ecc556000000020e3 []
+private theorem thin7_13Chart0to0p0x0_roof : RegionCard 13 7 4 1476723 584557 9107807 23059 69449267214823713885361367 := by
+  have hp : pageMix 13 7 1476723 584557 9107807 23059 0 121214523 thin7_13Chart0to0p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_13Chart0to0p0x0_s0 : Bevel.Coverage 13 7 1476723 584557 584557 584557 7 7 9107807 23059 69449267214823713885361367 1703923 1754893 0 0 :=
+  agree (xs:=[⟨1318115,23059,1752294,106905211597374038451916,174396⟩,⟨1318408,23059,1754562,106963719727297772403897,174396⟩,⟨1318435,23059,1754775,106969112201932032956076,174396⟩,⟨1318440,23059,1754814,106973728033214205600765,171961⟩,⟨1318449,23059,1754880,106975525708817080818466,171961⟩,⟨1318449,23059,1754884,106975525708817080818466,171961⟩,⟨1318450,23059,1754892,106974647840980913552125,172691⟩]) (by decide +kernel)
+private theorem thin7_13Chart0to0p0x0_receipt : Bevel.Coverage 13 7 1476723 584557 584557 584557 7 7 9107807 23059 69449267214823713885361367 1703923 1754893 0 0 :=
+  thin7_13Chart0to0p0x0_s0
+private theorem thin7_13Chart0to0p0x0 : SizedCoverage (RegionCard 13 7 4) 13 7 1703923 1754893 0 0 :=
+  SizedCoverage.of_card thin7_13Chart0to0p0x0_roof thin7_13Chart0to0p0x0_receipt
+private def thin7_13Chart0to0p0x1_roof_nodes : List Node := unpackNodes 18823 1363987 18 28 11 9411 138880260 0x984c1de89dc15d7a305261a2a4cd8c1b925b8938cd946448d6353405583a4ddd00000412826b405589eb1ddcb7d010941721b924000000024c3 []
+private theorem thin7_13Chart0to0p0x1_roof : RegionCard 13 7 4 1636417 653411 10012411 24923 107172839759158166574991650 := by
+  have hp : pageMix 13 7 1636417 653411 10012411 24923 0 134177486 thin7_13Chart0to0p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_13Chart0to0p0x1_s0 : Bevel.Coverage 13 7 1636417 653411 653411 653411 7 7 10012411 24923 107172839759158166574991650 1754893 2030509 0 0 :=
+  agree (xs:=[⟨1465308,24973,1827277,166881458354191348030099,181289⟩,⟨1474812,24973,1895138,169557693708357985876486,181289⟩,⟨1481940,24973,1946034,171579057069512681828935,181289⟩,⟨1486383,24923,1981819,173002039418666437972672,181289⟩,⟨1489431,24923,2003625,173873557500569576334873,181289⟩,⟨1491431,24923,2017934,174446592119669860253623,181289⟩,⟨1492555,24923,2025982,174769044795614284979349,181289⟩,⟨1493188,24923,2030508,174950768464910110230388,181289⟩]) (by decide +kernel)
+private theorem thin7_13Chart0to0p0x1_s8 : Bevel.Coverage 13 7 1636417 653411 653411 653411 7 7 10012411 24923 107172839759158166574991650 2030509 2036801 0 0 :=
+  agree (xs:=[⟨1493573,24923,2033265,175061340895370990477555,181289⟩,⟨1493790,24923,2034815,175123678665000963111085,181289⟩,⟨1493912,24923,2035686,175158730494382006389512,181289⟩,⟨1493980,24923,2036176,175178269075349456142001,181289⟩,⟨1494019,24923,2036451,175189475509288437688362,181289⟩,⟨1494047,24923,2036657,175191220064427840480560,184011⟩,⟨1494058,24923,2036734,175194380551433069462035,184011⟩,⟨1494067,24923,2036800,175196966425290919059020,184011⟩]) (by decide +kernel)
+private theorem thin7_13Chart0to0p0x1_s16 : Bevel.Coverage 13 7 1636417 653411 653411 653411 7 7 10012411 24923 107172839759158166574991650 2036801 2036958 0 0 :=
+  agree (xs:=[⟨1494077,24923,2036866,175199839640449412456786,184011⟩,⟨1494082,24923,2036907,175201276256700809892418,184011⟩,⟨1494086,24923,2036936,175202425553876732750768,184011⟩,⟨1494088,24923,2036950,175203000203857985531022,184011⟩,⟨1494089,24923,2036957,175203287529199050468991,184011⟩]) (by decide +kernel)
+private theorem thin7_13Chart0to0p0x1_receipt : Bevel.Coverage 13 7 1636417 653411 653411 653411 7 7 10012411 24923 107172839759158166574991650 1754893 2036958 0 0 :=
+  ((thin7_13Chart0to0p0x1_s0.join thin7_13Chart0to0p0x1_s8).join thin7_13Chart0to0p0x1_s16)
+private theorem thin7_13Chart0to0p0x1 : SizedCoverage (RegionCard 13 7 4) 13 7 1754893 2036958 0 0 :=
+  SizedCoverage.of_card thin7_13Chart0to0p0x1_roof thin7_13Chart0to0p0x1_receipt
+private def thin7_13Chart0to0p0x2_roof_nodes : List Node := unpackNodes 13403 1305198 17 27 11 6701 87660557 0xd845cff88a67ce397ed1693c15bd24e879e04abf1ff0692569ab73c14b9b6400005fe383ab73c3c153d082e119d8d324e8700000001a2d []
+private theorem thin7_13Chart0to0p0x2_roof : RegionCard 13 7 4 1095102 465256 5665085 17035 25013217671609026682911165 := by
+  have hp : pageMix 13 7 1095102 465256 5665085 17035 0 84302012 thin7_13Chart0to0p0x2_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_13Chart0to0p0x2_s0 : Bevel.Coverage 13 7 1095102 465256 465256 465256 7 7 5665085 17035 25013217671609026682911165 2036958 2104000 0 0 :=
+  agree (xs:=[⟨1009783,17035,2097269,40307449435907597756429,140392⟩,⟨1010426,17035,2103999,40370668507944579494226,140392⟩]) (by decide +kernel)
+private theorem thin7_13Chart0to0p0x2_receipt : Bevel.Coverage 13 7 1095102 465256 465256 465256 7 7 5665085 17035 25013217671609026682911165 2036958 2104000 0 0 :=
+  thin7_13Chart0to0p0x2_s0
+private theorem thin7_13Chart0to0p0x2 : SizedCoverage (RegionCard 13 7 4) 13 7 2036958 2104000 0 0 :=
+  SizedCoverage.of_card thin7_13Chart0to0p0x2_roof thin7_13Chart0to0p0x2_receipt
+private def thin7_13Chart1to1p0x0_roof_nodes : List Node := unpackNodes 25945 1858902 18 28 11 12973 192271001 0xd1f3706be071df14eb595643a4f0ab2601a5f15d762d69645705458ae0505a4f4000059b179f58ae0da388e4fd5e16c661326018000000032ac []
+private theorem thin7_13Chart1to1p0x0_roof : RegionCard 13 7 4 2274361 900664 13889521 35520 390611169756605262235714054 := by
+  have hp : pageMix 13 7 2274361 900664 13889521 35520 0 185788856 thin7_13Chart1to1p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_13Chart1to1p0x0_s0 : Bevel.Coverage 13 7 2274361 900664 900664 900664 7 7 13889521 35520 390611169756605262235714054 1703923 1744988 1 1 :=
+  agree (xs:=[⟨2028176,35520,1742430,600601204945928163076071,271487⟩,⟨2028670,35520,1744912,600961588204985444059646,271487⟩,⟨2028683,35520,1744978,600971073460433916290838,271487⟩,⟨2028684,35520,1744982,600966217983940349931182,272612⟩,⟨2028685,35520,1744986,600966947591338222880539,272612⟩,⟨2028685,35520,1744987,600968812704114797801509,272237⟩]) (by decide +kernel)
+private theorem thin7_13Chart1to1p0x0_receipt : Bevel.Coverage 13 7 2274361 900664 900664 900664 7 7 13889521 35520 390611169756605262235714054 1703923 1744988 1 1 :=
+  thin7_13Chart1to1p0x0_s0
+private theorem thin7_13Chart1to1p0x0 : SizedCoverage (RegionCard 13 7 4) 13 7 1703923 1744988 1 1 :=
+  SizedCoverage.of_card thin7_13Chart1to1p0x0_roof thin7_13Chart1to1p0x0_receipt
+private def thin7_13Chart1to1p0x1_roof_nodes : List Node := unpackNodes 18969 1342653 18 28 11 9484 141261523 0x9982d4d8aeed602fa0928642aa150b1bc95bbb0129978a494f6f440d5c3abbfa00000417a02f40d5c9f1d8c4b93f10962f41bc940000000250d []
+private theorem thin7_13Chart1to1p0x1_roof : RegionCard 13 7 4 1657199 658494 10268718 25130 111406392040763593509517325 := by
+  have hp : pageMix 13 7 1657199 658494 10268718 25130 0 136523305 thin7_13Chart1to1p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_13Chart1to1p0x1_s0 : Bevel.Coverage 13 7 1657199 658494 658494 658494 7 7 10268718 25130 111406392040763593509517325 1744988 2012342 1 1 :=
+  agree (xs:=[⟨1477789,25236,1787996,172263134405886258272133,191893⟩,⟨1488060,25236,1860573,175209528781845184941253,191893⟩,⟨1495764,25236,1915006,177444221040258937864120,191893⟩,⟨1500819,25236,1950728,178921292003797636056634,191893⟩,⟨1503407,25130,1977519,180022133456131717861222,191893⟩,⟨1505885,25130,1995100,180750622188273742878397,191893⟩,⟨1507395,25130,2005813,181195247454177628126677,191893⟩,⟨1508315,25130,2012341,181466408893581681076392,191893⟩]) (by decide +kernel)
+private theorem thin7_13Chart1to1p0x1_s8 : Bevel.Coverage 13 7 1657199 658494 658494 658494 7 7 10268718 25130 111406392040763593509517325 2012342 2022400 1 1 :=
+  agree (xs:=[⟨1508875,25130,2016318,181631561467736861173962,191893⟩,⟨1509191,25130,2018555,181724787353724246401423,191893⟩,⟨1509427,25130,2020233,181811978783266774509344,183662⟩,⟨1509571,25130,2021254,181854492964102522276742,183662⟩,⟨1509652,25130,2021828,181878409468338727775141,183662⟩,⟨1509697,25130,2022150,181891696882735737667455,183662⟩,⟨1509723,25130,2022331,181899374347669203141389,183662⟩,⟨1509732,25130,2022399,181902032097879088276011,183662⟩]) (by decide +kernel)
+private theorem thin7_13Chart1to1p0x1_s16 : Bevel.Coverage 13 7 1657199 658494 658494 658494 7 7 10268718 25130 111406392040763593509517325 2022400 2022628 1 1 :=
+  agree (xs:=[⟨1509742,25130,2022465,181904985032655395297394,183662⟩,⟨1509751,25130,2022531,181907642565048648588932,183662⟩,⟨1509757,25130,2022578,181909414349959171468890,183662⟩,⟨1509760,25130,2022599,181910300374665407879309,183662⟩,⟨1509762,25130,2022613,181910890972934526233774,183662⟩,⟨1509763,25130,2022620,181911186143360525393774,183662⟩,⟨1509764,25130,2022627,181911481572150815103255,183662⟩]) (by decide +kernel)
+private theorem thin7_13Chart1to1p0x1_receipt : Bevel.Coverage 13 7 1657199 658494 658494 658494 7 7 10268718 25130 111406392040763593509517325 1744988 2022628 1 1 :=
+  ((thin7_13Chart1to1p0x1_s0.join thin7_13Chart1to1p0x1_s8).join thin7_13Chart1to1p0x1_s16)
+private theorem thin7_13Chart1to1p0x1 : SizedCoverage (RegionCard 13 7 4) 13 7 1744988 2022628 1 1 :=
+  SizedCoverage.of_card thin7_13Chart1to1p0x1_roof thin7_13Chart1to1p0x1_receipt
+private def thin7_13Chart1to1p0x2_roof_nodes : List Node := unpackNodes 24817 2333846 18 28 11 12409 164726078 0xc84fe98b5c49cea99ad83c637a8d17245aa48ca2ce153061373e254d344cd066c0000587602854d34dcf6ac0f25c17ad4e7245a800000003079 []
+private theorem thin7_13Chart1to1p0x2_roof : RegionCard 13 7 4 2042858 861516 10790233 31575 297422931151340864825067844 := by
+  have hp : pageMix 13 7 2042858 861516 10790233 31575 0 158509023 thin7_13Chart1to1p0x2_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_13Chart1to1p0x2_s0 : Bevel.Coverage 13 7 2042858 861516 861516 861516 7 7 10790233 31575 297422931151340864825067844 2022628 2104000 1 1 :=
+  agree (xs:=[⟨1880867,31575,2095068,480758894348675777808508,257178⟩,⟨1882448,31575,2103999,481754208761237876142209,257178⟩]) (by decide +kernel)
+private theorem thin7_13Chart1to1p0x2_receipt : Bevel.Coverage 13 7 2042858 861516 861516 861516 7 7 10790233 31575 297422931151340864825067844 2022628 2104000 1 1 :=
+  thin7_13Chart1to1p0x2_s0
+private theorem thin7_13Chart1to1p0x2 : SizedCoverage (RegionCard 13 7 4) 13 7 2022628 2104000 1 1 :=
+  SizedCoverage.of_card thin7_13Chart1to1p0x2_roof thin7_13Chart1to1p0x2_receipt
+private def thin7_13Chart2to2p0x0_roof_nodes : List Node := unpackNodes 21498 1534338 18 28 11 10749 159565498 0xadf816e9d7498cf51b94fe830503021f7d9f6f83f5cddf531f431497a842933d400004a48792497acb4a8848d1f012d90391f7dc000000029fd []
+private theorem thin7_13Chart2to2p0x0_roof : RegionCard 13 7 4 1888880 746285 11537716 29434 184638503059483087691629541 := by
+  have hp : pageMix 13 7 1888880 746285 11537716 29434 0 154194796 thin7_13Chart2to2p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_13Chart2to2p0x0_s0 : Bevel.Coverage 13 7 1888880 746285 746285 746285 7 7 11537716 29434 184638503059483087691629541 1703923 1735667 2 2 :=
+  agree (xs:=[⟨1684343,29434,1732022,284704925356036118028112,232983⟩,⟨1682587,29434,1735315,283974388667064782414795,232983⟩,⟨1682638,29434,1735624,283995592119400902990540,232983⟩,⟨1682641,29434,1735641,283996839685366180266148,232983⟩,⟨1682673,29437,1735653,283997671221907338242537,232983⟩,⟨1682705,29440,1735666,283998502759694438027405,232983⟩]) (by decide +kernel)
+private theorem thin7_13Chart2to2p0x0_receipt : Bevel.Coverage 13 7 1888880 746285 746285 746285 7 7 11537716 29434 184638503059483087691629541 1703923 1735667 2 2 :=
+  thin7_13Chart2to2p0x0_s0
+private theorem thin7_13Chart2to2p0x0 : SizedCoverage (RegionCard 13 7 4) 13 7 1703923 1735667 2 2 :=
+  SizedCoverage.of_card thin7_13Chart2to2p0x0_roof thin7_13Chart2to2p0x0_receipt
+private def thin7_13Chart2to2p0x1_roof_nodes : List Node := unpackNodes 11335 268960 17 27 21 3778 198034126 0xeee5973bac4b364a2b41be2c75edc2f3acc4ca2d7fba9d949df21461e17c4c14aaabf090b44b19b28611272d2374670236c65b14beb9f6773fbbcec2463c81d8ce9f21b59382f3a2d21896559a3a9b27a939726f9150761116634ac588e0a591963b09032a8f81d8400000000000 []
+private theorem thin7_13Chart2to2p0x1_roof : RegionCard 13 7 4 2362749 935930 14814937 36899 456137204560022970780319567 := by
+  have hp : pageMix 13 7 2362749 935930 14814937 36899 0 195603466 thin7_13Chart2to2p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_13Chart2to2p0x1_s0 : Bevel.Coverage 13 7 2362749 935930 935930 935930 7 7 14814937 36899 456137204560022970780319567 1735667 1738137 2 2 :=
+  agree (xs:=[⟨2106046,36899,1737907,699188872835600248412484,293820⟩,⟨2106090,36899,1738118,699224862818901998781782,293820⟩,⟨2106094,36899,1738136,699230155189676924902976,293431⟩]) (by decide +kernel)
+private theorem thin7_13Chart2to2p0x1_receipt : Bevel.Coverage 13 7 2362749 935930 935930 935930 7 7 14814937 36899 456137204560022970780319567 1735667 1738137 2 2 :=
+  thin7_13Chart2to2p0x1_s0
+private theorem thin7_13Chart2to2p0x1 : SizedCoverage (RegionCard 13 7 4) 13 7 1735667 1738137 2 2 :=
+  SizedCoverage.of_card thin7_13Chart2to2p0x1_roof thin7_13Chart2to2p0x1_receipt
+private def thin7_13Chart2to2p0x2_roof_nodes : List Node := unpackNodes 11356 271135 17 27 21 3786 197832333 0xef5a2d3bba0b3bbc47425e2c8b4142f53ce17c2b807a9dea43521d61e2735e14b4ac522bd45549b83d5b27c02389496237e65f15b8ba537790b4cec9a64135decf0721d0f782f532d486b655c53ad339293e02723948764e167da1c58ba0a662803b27032ecb01d9400000000000 []
+private theorem thin7_13Chart2to2p0x2_roof : RegionCard 13 7 4 2366188 937742 14758899 35788 459042861384449932856479985 := by
+  have hp : pageMix 13 7 2366188 937742 14758899 35788 0 195404185 thin7_13Chart2to2p0x2_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_13Chart2to2p0x2_s0 : Bevel.Coverage 13 7 2366188 937742 937742 937742 7 7 14758899 35788 459042861384449932856479985 1738137 1996578 2 2 :=
+  agree (xs:=[⟨2102959,36085,1750425,706006242379154157036322,294040⟩,⟨2110419,36085,1787290,712225827358316634256980,282319⟩,⟨2122805,35935,1856411,723825576339099035738434,270598⟩,⟨2133252,35935,1908252,732602804518223288890164,270598⟩,⟨2141892,36007,1947133,739316134604973025898548,256142⟩,⟨2144198,35788,1970826,743321957775267018953230,256142⟩,⟨2147319,35788,1986374,745979409748110768633986,256142⟩,⟨2149366,35788,1996577,747724916932123758663132,256142⟩]) (by decide +kernel)
+private theorem thin7_13Chart2to2p0x2_s8 : Bevel.Coverage 13 7 2366188 937742 937742 937742 7 7 14758899 35788 459042861384449932856479985 1996578 2012192 2 2 :=
+  agree (xs:=[⟨2150614,35788,2002793,748790090983293484603640,256142⟩,⟨2151374,35788,2006580,749439120371007323369785,256142⟩,⟨2151837,35788,2008886,749834651551269588332277,256142⟩,⟨2152119,35788,2010291,750075608547617603564986,256142⟩,⟨2152290,35788,2011146,750221739318678826262454,256142⟩,⟨2152387,35788,2011627,750304638436930039216469,256142⟩,⟨2152459,35788,2011988,750340247130394756048530,261221⟩,⟨2152500,35788,2012191,750375285377557689224591,261221⟩]) (by decide +kernel)
+private theorem thin7_13Chart2to2p0x2_s16 : Bevel.Coverage 13 7 2366188 937742 937742 937742 7 7 14758899 35788 459042861384449932856479985 2012192 2012473 2 2 :=
+  agree (xs:=[⟨2152515,35788,2012267,750388104449573735561579,261221⟩,⟨2152528,35788,2012333,750399214399157528011918,261221⟩,⟨2152541,35788,2012393,750408298148077031603407,261611⟩,⟨2152547,35788,2012427,750413425831782277812665,261611⟩,⟨2152551,35788,2012447,750416844297162564251348,261611⟩,⟨2152554,35788,2012462,750419408151236277606055,261611⟩,⟨2152555,35788,2012467,750420262770204266529610,261611⟩,⟨2152556,35788,2012472,750421117389672480466017,261611⟩]) (by decide +kernel)
+private theorem thin7_13Chart2to2p0x2_s24 : Bevel.Coverage 13 7 2366188 937742 937742 937742 7 7 14758899 35788 459042861384449932856479985 2012473 2012478 2 2 :=
+  agree (xs:=[⟨2152557,35788,2012477,750421972009598144314589,261611⟩]) (by decide +kernel)
+private theorem thin7_13Chart2to2p0x2_receipt : Bevel.Coverage 13 7 2366188 937742 937742 937742 7 7 14758899 35788 459042861384449932856479985 1738137 2012478 2 2 :=
+  (((thin7_13Chart2to2p0x2_s0.join thin7_13Chart2to2p0x2_s8).join thin7_13Chart2to2p0x2_s16).join thin7_13Chart2to2p0x2_s24)
+private theorem thin7_13Chart2to2p0x2 : SizedCoverage (RegionCard 13 7 4) 13 7 1738137 2012478 2 2 :=
+  SizedCoverage.of_card thin7_13Chart2to2p0x2_roof thin7_13Chart2to2p0x2_receipt
+private def thin7_13Chart2to2p0x3_roof_nodes : List Node := unpackNodes 12269 1121896 17 27 11 6134 82397457 0xc61b9d1676d7263aeabfb2370d21e47e2907534b079560016aaa7bb12ff5ac00005733dc0a7bb364e31e77cf173546647e2000000017f6 []
+private theorem thin7_13Chart2to2p0x3_roof : RegionCard 13 7 4 1015121 425893 5457257 15618 17912595487919347395253754 := by
+  have hp : pageMix 13 7 1015121 425893 5457257 15618 0 79325180 thin7_13Chart2to2p0x3_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_13Chart2to2p0x3_s0 : Bevel.Coverage 13 7 1015121 425893 425893 425893 7 7 5457257 15618 17912595487919347395253754 2012478 2104000 2 2 :=
+  agree (xs:=[⟨932248,15618,2077778,28898024328984237704192,127000⟩,⟨934544,15618,2103999,29073546752969674717754,127000⟩]) (by decide +kernel)
+private theorem thin7_13Chart2to2p0x3_receipt : Bevel.Coverage 13 7 1015121 425893 425893 425893 7 7 5457257 15618 17912595487919347395253754 2012478 2104000 2 2 :=
+  thin7_13Chart2to2p0x3_s0
+private theorem thin7_13Chart2to2p0x3 : SizedCoverage (RegionCard 13 7 4) 13 7 2012478 2104000 2 2 :=
+  SizedCoverage.of_card thin7_13Chart2to2p0x3_roof thin7_13Chart2to2p0x3_receipt
+private def thin7_13Chart3to3p1x0_roof_nodes : List Node := unpackNodes 15382 1111821 17 27 11 7691 113605219 0xf8eca35c2a58ecd03cf05845232a05a21b4028fd4a7a7707facd24d17d276800006a76888d24d40cf31896371b138bc5a2100000001e0b []
+private theorem thin7_13Chart3to3p1x0_roof : RegionCard 13 7 4 1346746 533976 8180458 20366 48149079917538530605690390 := by
+  have hp : pageMix 13 7 1346746 533976 8180458 20366 0 109761993 thin7_13Chart3to3p1x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_13Chart3to3p1x0_block0 : CashPlan (RegionCard 13 7 4) 1 13 7 3 1703923 1961183 :=
+  cashProof thin7_13Chart3to3p1x0_roof (zs:=[⟨1703923,1755686,175151,1198359,20620,74245303552366407001959,10,64887243812090399360,6820309127801280456,0⟩,⟨1755687,1794509,168477,1201102,20451,74934213275752701476237,0,0,0,0⟩,⟨1794510,1852743,168477,1207781,20451,75958680094189055762629,0,0,0,0⟩,⟨1852744,1901877,168477,1213417,20451,76831147670559611550141,11,3268452370988764174,744186846417260617,0⟩,⟨1901878,1938727,161803,1216696,20366,77493923303825668289488,11,19937863586198217889,1736911738273653800,0⟩,⟨1938728,1961182,161803,1219261,20366,77897289776989389276194,11,22257782157280787131,32434359680485766,0⟩]) (by decide +kernel)
+private theorem thin7_13Chart3to3p1x0_block6 : CashPlan (RegionCard 13 7 4) 1 13 7 3 1961183 2000229 :=
+  cashProof thin7_13Chart3to3p1x0_roof (zs:=[⟨1961183,1975918,161803,1220944,20366,78161426491596627344277,0,0,0,0⟩,⟨1975919,1985587,161803,1222048,20366,78334910920335921897631,0,0,0,0⟩,⟨1985588,1991478,161803,1222721,20366,78440760244752028645625,0,0,0,0⟩,⟨1991479,1995896,155129,1223226,20366,78526384672750376334595,0,0,0,0⟩,⟨1995897,1998588,155129,1223533,20366,78574729909023569130488,0,0,0,0⟩,⟨1998589,2000228,155129,1223720,20366,78604185289008761238254,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_13Chart3to3p1x0_block12 : CashPlan (RegionCard 13 7 4) 1 13 7 3 2000229 2002854 :=
+  cashProof thin7_13Chart3to3p1x0_roof (zs:=[⟨2000229,2001226,155129,1223834,20366,78622144663677421857103,0,0,0,0⟩,⟨2001227,2001974,150679,1223920,20366,78639567256462814517655,0,0,0,0⟩,⟨2001975,2002395,150679,1223968,20366,78647131592602312035549,0,0,0,0⟩,⟨2002396,2002631,150679,1223995,20366,78651386617728808265185,0,0,0,0⟩,⟨2002632,2002720,150679,1224005,20366,78652962608104184708854,0,0,0,0⟩,⟨2002721,2002853,150679,1224020,20366,78655326694069332363630,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_13Chart3to3p1x0_block18 : CashPlan (RegionCard 13 7 4) 1 13 7 3 2002854 2003039 :=
+  cashProof thin7_13Chart3to3p1x0_roof (zs:=[⟨2002854,2002927,150679,1224029,20366,78656745048393944243709,0,0,0,0⟩,⟨2002928,2002977,150679,1224034,20366,78657533139322343742227,0,0,0,0⟩,⟨2002978,2003003,150679,1224037,20366,78658005881711422818338,0,0,0,0⟩,⟨2003004,2003021,150679,1224039,20366,78658321091593075658915,0,0,0,0⟩,⟨2003022,2003030,150679,1224040,20366,78658478768040757878300,0,0,0,0⟩,⟨2003031,2003038,150679,1224041,20366,78658636302099045665617,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_13Chart3to3p1x0 : CashPlan (RegionCard 13 7 4) 1 13 7 3 1703923 2003039 :=
+  (((thin7_13Chart3to3p1x0_block0.join thin7_13Chart3to3p1x0_block6).join thin7_13Chart3to3p1x0_block12).join thin7_13Chart3to3p1x0_block18)
+private def thin7_13Chart3to3p1x1_roof_nodes : List Node := unpackNodes 28808 2566084 18 28 11 14404 195584468 0xe8a5e5fd2fe61c02b21c21f40a78212a32ea5ff11e6aea709745662768593fdf400006618ca06276cfdac05d19521b082ce2a33000000003843 []
+private theorem thin7_13Chart3to3p1x1_roof : RegionCard 13 7 4 2399282 1000038 13078314 35461 549749464801658256470204354 := by
+  have hp : pageMix 13 7 2399282 1000038 13078314 35461 0 188372028 thin7_13Chart3to3p1x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_13Chart3to3p1x1_block0 : CashPlan (RegionCard 13 7 4) 1 13 7 3 2003039 2104000 :=
+  cashProof thin7_13Chart3to3p1x1_roof (zs:=[⟨2003039,2063075,302794,2193711,36352,887047948670115786982197,12,442761507145554450561,129737242310987373393,0⟩,⟨2063076,2103999,302794,2202054,36352,895420899553213929069713,12,503071258407648814840,68873307773559983504,0⟩]) (by decide +kernel)
+private theorem thin7_13Chart3to3p1x1 : CashPlan (RegionCard 13 7 4) 1 13 7 3 2003039 2104000 :=
+  thin7_13Chart3to3p1x1_block0
+private def thin7_13Chart3to3p2x0_roof_nodes : List Node := unpackNodes 6377 531881 16 26 11 3188 44481164 0xce21f6aeb45d708d363a239489d0957657565a88ff63650ed5cb84f1158000059bebd55cb8dd8e9d3e451774b6095740000000c74 []
+private theorem thin7_13Chart3to3p2x0_roof : FullCard 13 7 4 560977 221362 3673777 8727 1404259823344018173885362 := by
+  have hp : Affine.pageMix (Affine.lane 30) 13 7 560977 221362 3673777 8727 0 42885833 thin7_13Chart3to3p2x0_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_13Chart3to3p2x0_block0 : CashPlan (FullCard 13 7 4) 0 13 7 3 1703923 1754472 :=
+  cashProof thin7_13Chart3to3p2x0_roof (zs:=[⟨1703923,1753318,73158,500446,8727,2213439174176182016973,0,0,0,0⟩,⟨1753319,1754330,73158,500496,8727,2213983739979398637473,0,0,0,0⟩,⟨1754331,1754377,72236,500498,8727,2214065678754433688255,0,0,0,0⟩,⟨1754378,1754443,72236,500501,8727,2214098358684651420495,0,0,0,0⟩,⟨1754444,1754471,72236,500502,8727,2214109252050052003891,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_13Chart3to3p2x0 : CashPlan (FullCard 13 7 4) 0 13 7 3 1703923 1754472 :=
+  thin7_13Chart3to3p2x0_block0
+private def thin7_13Chart3to3p2x1_roof_nodes : List Node := unpackNodes 19842 1629841 18 28 11 9921 139256240 0xa05e8f89152d7034bd136062c908d21d105d20c64daa484d43cdd43d143d82438000045b1ed343d14abcf38cc1c312298991d108000000026c0 []
+private theorem thin7_13Chart3to3p2x1_roof : FullCard 13 7 4 1735666 688785 11597408 26278 131134265124862266077007505 := by
+  have hp : Affine.pageMix (Affine.lane 30) 13 7 1735666 688785 11597408 26278 0 134292395 thin7_13Chart3to3p2x1_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_13Chart3to3p2x1_block0 : CashPlan (FullCard 13 7 4) 0 13 7 3 1754472 2003692 :=
+  cashProof thin7_13Chart3to3p2x1_roof (zs:=[⟨1754472,1826160,208597,1552967,26388,208642491469871892555755,0,0,0,0⟩,⟨1826161,1900089,208597,1563907,26388,212261593779985581967196,0,0,0,0⟩,⟨1900090,1945139,208597,1570574,26388,214493247638410704639036,0,0,0,0⟩,⟨1945140,1974702,208597,1573702,26278,215951514471673566391656,0,0,0,0⟩,⟨1974703,1992715,208597,1576356,26278,216846090646235453948858,0,0,0,0⟩,⟨1992716,2003691,208597,1577974,26278,217392359476130359649106,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_13Chart3to3p2x1_block6 : CashPlan (FullCard 13 7 4) 0 13 7 3 2003692 2020096 :=
+  cashProof thin7_13Chart3to3p2x1_roof (zs:=[⟨2003692,2010378,208597,1578959,26278,217725246520807993571059,0,0,0,0⟩,⟨2010379,2014139,208597,1579513,26278,217912584374695385988954,0,0,0,0⟩,⟨2014140,2016960,199988,1579929,26278,218070638785358626048895,0,0,0,0⟩,⟨2016961,2018678,191379,1580182,26278,218172366883428052716238,0,0,0,0⟩,⟨2018679,2019643,193388,1580324,26278,218216797942276575269664,0,0,0,0⟩,⟨2019644,2020095,193388,1580391,26278,218239483869703512655737,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_13Chart3to3p2x1_block12 : CashPlan (FullCard 13 7 4) 0 13 7 3 2020096 2020750 :=
+  cashProof thin7_13Chart3to3p2x1_roof (zs:=[⟨2020096,2020349,193388,1580428,26278,218252012649605369438723,0,0,0,0⟩,⟨2020350,2020539,193388,1580456,26278,218261494009264669534990,0,0,0,0⟩,⟨2020540,2020610,193388,1580467,26278,218265218733806226787204,0,0,0,0⟩,⟨2020611,2020676,193388,1580477,26278,218268605011106018536217,0,0,0,0⟩,⟨2020677,2020722,193388,1580483,26278,218270636789869070962414,0,0,0,0⟩,⟨2020723,2020749,193388,1580487,26278,218271991314207192749549,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_13Chart3to3p2x1_block18 : CashPlan (FullCard 13 7 4) 0 13 7 3 2020750 2020777 :=
+  cashProof thin7_13Chart3to3p2x1_roof (zs:=[⟨2020750,2020763,193388,1580489,26278,218272668577926946010440,0,0,0,0⟩,⟨2020764,2020769,193388,1580490,26278,218273007360847530931894,0,0,0,0⟩,⟨2020770,2020776,193388,1580491,26278,218273345842674259270537,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_13Chart3to3p2x1 : CashPlan (FullCard 13 7 4) 0 13 7 3 1754472 2020777 :=
+  (((thin7_13Chart3to3p2x1_block0.join thin7_13Chart3to3p2x1_block6).join thin7_13Chart3to3p2x1_block12).join thin7_13Chart3to3p2x1_block18)
+private def thin7_13Chart3to3p2x2_roof_nodes : List Node := unpackNodes 15638 1632215 17 27 11 7819 99273642 0xfc23a01ca2291881ecf45646049065ba0b89e2854ff67aff61cd5cb1821030000070a8e94d5cb471432e98b61eced605ba000000001e8a []
+private theorem thin7_13Chart3to3p2x2_roof : FullCard 13 7 4 1298953 542849 7546417 19926 46748508550690602336343931 := by
+  have hp : Affine.pageMix (Affine.lane 30) 13 7 1298953 542849 7546417 19926 0 95351527 thin7_13Chart3to3p2x2_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_13Chart3to3p2x2_block0 : CashPlan (FullCard 13 7 4) 0 13 7 3 2020777 2104000 :=
+  cashProof thin7_13Chart3to3p2x2_roof (zs:=[⟨2020777,2090537,162821,1193632,19926,77107582445176815982695,0,0,0,0⟩,⟨2090538,2103999,162821,1195136,19926,77346958935783373249327,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_13Chart3to3p2x2 : CashPlan (FullCard 13 7 4) 0 13 7 3 2020777 2104000 :=
+  thin7_13Chart3to3p2x2_block0
+private def thin7_13Chart4to4p1x0_roof_nodes : List Node := unpackNodes 6951 502287 16 26 11 3475 51352621 0xe0f7e2b2e8e0453656c9c3e7b7c8a2ea8ab63895556b922bd7c20561d70000060351ad7c20ea3e6c43e118769c4a2e80000000d94 []
+private theorem thin7_13Chart4to4p1x0_roof : RegionCard 13 7 4 607549 241295 3701037 9194 2004524205378828903815035 := by
+  have hp : pageMix 13 7 607549 241295 3701037 9194 0 49616171 thin7_13Chart4to4p1x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_13Chart4to4p1x0_block0 : CashPlan (RegionCard 13 7 4) 1 13 7 4 1703923 1964196 :=
+  cashProof thin7_13Chart4to4p1x0_roof (zs:=[⟨1703923,1761699,88693,540981,9308,3089248317229210319476,10,2715542340622848664,223142614591052181,0⟩,⟨1761700,1805032,82661,542454,9232,3121386833839967860737,0,0,0,0⟩,⟨1805033,1870031,76629,545819,9232,3169507286557259670718,0,0,0,0⟩,⟨1870032,1918780,73613,548465,9243,3205921006142337272937,11,39284224235033650,6411499975859373,0⟩,⟨1918781,1946201,73613,549338,9194,3226213120596107113073,11,858075881498535995,50287703580711397,0⟩,⟨1946202,1964195,73613,550266,9194,3239663311755443180370,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_13Chart4to4p1x0_block6 : CashPlan (RegionCard 13 7 4) 1 13 7 4 1964196 1994427 :=
+  cashProof thin7_13Chart4to4p1x0_roof (zs:=[⟨1964196,1976003,73613,550875,9194,3248471891870593447862,0,0,0,0⟩,⟨1976004,1983751,73613,551275,9194,3254263909598367263012,0,0,0,0⟩,⟨1983752,1988472,73613,551518,9194,3257785042166184560925,0,0,0,0⟩,⟨1988473,1991128,73613,551655,9194,3259771033986395705917,0,0,0,0⟩,⟨1991129,1993120,70597,551758,9194,3261489076369901197914,0,0,0,0⟩,⟨1993121,1994426,70597,551825,9194,3262460960850406886222,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_13Chart4to4p1x0_block12 : CashPlan (RegionCard 13 7 4) 1 13 7 4 1994427 1996401 :=
+  cashProof thin7_13Chart4to4p1x0_roof (zs:=[⟨1994427,1995221,70597,551866,9194,3263055766394296861059,0,0,0,0⟩,⟨1995222,1995741,70597,551893,9194,3263447496736309251347,0,0,0,0⟩,⟨1995742,1996033,70597,551908,9194,3263665134700939137342,0,0,0,0⟩,⟨1996034,1996252,69592,551919,9194,3263895794171120855942,0,0,0,0⟩,⟨1996253,1996334,69592,551923,9194,3263953837266896927037,0,0,0,0⟩,⟨1996335,1996400,69592,551927,9194,3264011880870358996573,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_13Chart4to4p1x0_block18 : CashPlan (RegionCard 13 7 4) 1 13 7 4 1996401 1996590 :=
+  cashProof thin7_13Chart4to4p1x0_roof (zs:=[⟨1996401,1996466,69592,551930,9194,3264055413905971098831,0,0,0,0⟩,⟨1996467,1996531,69592,551933,9194,3264098947227455942180,0,0,0,0⟩,⟨1996532,1996570,69592,551935,9194,3264127969600327604808,0,0,0,0⟩,⟨1996571,1996589,69592,551936,9194,3264142480833601327756,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_13Chart4to4p1x0 : CashPlan (RegionCard 13 7 4) 1 13 7 4 1703923 1996590 :=
+  (((thin7_13Chart4to4p1x0_block0.join thin7_13Chart4to4p1x0_block6).join thin7_13Chart4to4p1x0_block12).join thin7_13Chart4to4p1x0_block18)
+private def thin7_13Chart4to4p1x1_roof_nodes : List Node := unpackNodes 28413 2475935 18 28 11 14207 194659182 0xe582f9ad01aa14bd98dbbf43fc8da0299f29c5c4c6626f6ef1649611d8580c53000006475926611d8f91234115781a7ba91299f00000000377e []
+private theorem thin7_13Chart4to4p1x1_roof : RegionCard 13 7 4 2376614 986339 13125531 34997 523806985621837764725998824 := by
+  have hp : pageMix 13 7 2376614 986339 13125531 34997 0 187546996 thin7_13Chart4to4p1x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_13Chart4to4p1x1_block0 : CashPlan (RegionCard 13 7 4) 1 13 7 4 1996590 2104000 :=
+  cashProof thin7_13Chart4to4p1x1_roof (zs:=[⟨1996590,2049186,304463,2168623,35876,844057222399964159768466,12,404650855798071844410,140009467783343171812,0⟩,⟨2049187,2103999,304463,2179650,35876,854717521099610294553211,12,480982339221095712686,65849209489081970339,0⟩]) (by decide +kernel)
+private theorem thin7_13Chart4to4p1x1 : CashPlan (RegionCard 13 7 4) 1 13 7 4 1996590 2104000 :=
+  thin7_13Chart4to4p1x1_block0
+private def thin7_13Chart4to4p2x0_roof_nodes : List Node := unpackNodes 18099 1522843 18 28 11 9050 125798512 0x92423d08490d4e4ad911ace28a521f1a839a962f6d84db468f5b83ddd43819bec00003fbf3593ddd49d8331cb0c110b0a371a8380000000235a []
+private theorem thin7_13Chart4to4p2x0_roof : FullCard 13 7 4 1587714 628311 10359213 24746 90791131891919448804357514 := by
+  have hp : Affine.pageMix (Affine.lane 30) 13 7 1587714 628311 10359213 24746 0 121269325 thin7_13Chart4to4p2x0_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_13Chart4to4p2x0_block0 : CashPlan (FullCard 13 7 4) 0 13 7 4 1703923 1754232 :=
+  cashProof thin7_13Chart4to4p2x0_roof (zs:=[⟨1703923,1752084,228650,1416690,24746,142774235075526555884650,0,0,0,0⟩,⟨1752085,1753918,228650,1416944,24746,142837284249257989826248,0,0,0,0⟩,⟨1753919,1754090,220797,1416968,24746,142855012708711485893011,0,0,0,0⟩,⟨1754091,1754155,220797,1416977,24746,142857247981312355164008,0,0,0,0⟩,⟨1754156,1754165,220797,1416979,24746,142857744664676795322069,0,0,0,0⟩,⟨1754166,1754231,223414,1416988,24746,142856127406790131870987,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_13Chart4to4p2x0_block6 : CashPlan (FullCard 13 7 4) 0 13 7 4 1754232 1754257 :=
+  cashProof thin7_13Chart4to4p2x0_roof (zs:=[⟨1754232,1754255,223675,1416991,24746,142856484300623935381968,0,0,0,0⟩,⟨1754256,1754256,223806,1416991,24746,142856289050943290716703,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_13Chart4to4p2x0 : CashPlan (FullCard 13 7 4) 0 13 7 4 1703923 1754257 :=
+  (thin7_13Chart4to4p2x0_block0.join thin7_13Chart4to4p2x0_block6)
+private def thin7_13Chart4to4p2x1_roof_nodes : List Node := unpackNodes 25957 2134244 18 28 11 12979 182112526 0xd1cc94abe1e5e1bf87195963a4d5482606661b6f022dae6515a3058b8c5076d4800005b2ff3f58b90e0cfae4fd7e17c44b826060000000032b3 []
+private theorem thin7_13Chart4to4p2x1_roof : FullCard 13 7 4 2268953 901093 15164156 34353 383786042476407038496967383 := by
+  have hp : Affine.pageMix (Affine.lane 30) 13 7 2268953 901093 15164156 34353 0 175618597 thin7_13Chart4to4p2x1_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_13Chart4to4p2x1_block0 : CashPlan (FullCard 13 7 4) 0 13 7 4 1754257 1999700 :=
+  cashProof thin7_13Chart4to4p2x1_roof (zs:=[⟨1754257,1823953,298701,2029695,34496,609869810506639534028978,0,0,0,0⟩,⟨1823954,1902362,275049,2045016,34510,621194306284694783758306,0,0,0,0⟩,⟨1902363,1946467,275049,2053552,34510,627591281377006057159281,0,0,0,0⟩,⟨1946468,1973343,275049,2056974,34353,631465663915128975855045,0,0,0,0⟩,⟨1973344,1989720,275049,2060129,34353,633845464117640168747931,0,0,0,0⟩,⟨1989721,1999699,275049,2062051,34353,635297379411998228620363,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_13Chart4to4p2x1_block6 : CashPlan (FullCard 13 7 4) 0 13 7 4 1999700 2013774 :=
+  cashProof thin7_13Chart4to4p2x1_roof (zs:=[⟨1999700,2005311,275049,2063133,34353,636115461790344274430111,0,0,0,0⟩,⟨2005312,2008731,275049,2063791,34353,636613217891991188832263,0,0,0,0⟩,⟨2008732,2011135,263786,2064255,34353,637008574787277691990254,0,0,0,0⟩,⟨2011136,2012487,252523,2064515,34353,637246234627198248066151,0,0,0,0⟩,⟨2012488,2013310,252523,2064674,34353,637366639423414291276929,0,0,0,0⟩,⟨2013311,2013773,256277,2064763,34353,637420795353249192549791,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_13Chart4to4p2x1_block12 : CashPlan (FullCard 13 7 4) 0 13 7 4 2013774 2014327 :=
+  cashProof thin7_13Chart4to4p2x1_roof (zs:=[⟨2013774,2014033,256277,2064813,34353,637458660493937261795103,0,0,0,0⟩,⟨2014034,2014131,256277,2064832,34353,637473049537011988477137,0,0,0,0⟩,⟨2014132,2014204,256277,2064846,34353,637483652091882513896912,0,0,0,0⟩,⟨2014205,2014269,256277,2064858,34353,637492740064975307498245,0,0,0,0⟩,⟨2014270,2014306,256277,2064865,34353,637498041411996207621310,0,0,0,0⟩,⟨2014307,2014326,256277,2064869,34353,637501070762869958603134,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_13Chart4to4p2x1_block18 : CashPlan (FullCard 13 7 4) 0 13 7 4 2014327 2014353 :=
+  cashProof thin7_13Chart4to4p2x1_roof (zs:=[⟨2014327,2014337,256277,2064871,34353,637502585440957771774544,0,0,0,0⟩,⟨2014338,2014343,255151,2064873,34353,637508113613973325770366,0,0,0,0⟩,⟨2014344,2014347,255151,2064873,34353,637508113613973325770366,0,0,0,0⟩,⟨2014348,2014352,255151,2064874,34353,637508870968358904135899,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_13Chart4to4p2x1 : CashPlan (FullCard 13 7 4) 0 13 7 4 1754257 2014353 :=
+  (((thin7_13Chart4to4p2x1_block0.join thin7_13Chart4to4p2x1_block6).join thin7_13Chart4to4p2x1_block12).join thin7_13Chart4to4p2x1_block18)
+private def thin7_13Chart4to4p2x2_roof_nodes : List Node := unpackNodes 27959 2893331 18 28 11 13980 178165323 0xe16e8f0ccc8a0878535b4df3e9b09428f52941591258b36dece2a5f910564e51c000064a1c5a5f910fdbdb75110c1b780af28f500000000369c []
+private theorem thin7_13Chart4to4p2x2_roof : FullCard 13 7 4 2329622 970600 13585407 35631 479683366542088437707819927 := by
+  have hp : Affine.pageMix (Affine.lane 30) 13 7 2329622 970600 13585407 35631 0 171153450 thin7_13Chart4to4p2x2_roof_nodes=true := by decide +kernel
+  refine fullCard hp (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_13Chart4to4p2x2_block0 : CashPlan (FullCard 13 7 4) 0 13 7 4 2014353 2104000 :=
+  cashProof thin7_13Chart4to4p2x2_roof (zs:=[⟨2014353,2078281,293564,2137016,35631,790712805819601891961565,0,0,0,0⟩,⟨2078282,2103999,293564,2142155,35631,795402493794027788233622,0,0,0,0⟩]) (by decide +kernel)
+private theorem thin7_13Chart4to4p2x2 : CashPlan (FullCard 13 7 4) 0 13 7 4 2014353 2104000 :=
+  thin7_13Chart4to4p2x2_block0
+private def thin7_13Chart5to5p0x0_roof_nodes : List Node := unpackNodes 22221 1599053 18 28 11 11111 164390200 0xb3cf276a2c099a92a3d5b3431f075e208d2080433ddd6755f541d4bf3844d2fa800004cdc2924bf38bb1372cd9001388419208d000000002b66 []
+private theorem thin7_13Chart5to5p0x0_roof : RegionCard 13 7 4 1939953 771388 11869133 30307 209211855559886676842502878 := by
+  have hp : pageMix 13 7 1939953 771388 11869133 30307 0 158838232 thin7_13Chart5to5p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_13Chart5to5p0x0_s0 : Bevel.Coverage 13 7 1939953 771388 771388 771388 7 7 11869133 30307 209211855559886676842502878 1703923 1747375 5 5 :=
+  agree (xs:=[⟨1732244,30307,1742244,321343458916221912270220,338186⟩,⟨1730641,30307,1745837,320611963005207901456221,338186⟩,⟨1730870,30307,1747185,320747765335254820100581,328544⟩,⟨1730872,30307,1747192,320778527470352618462410,318902⟩,⟨1730883,30307,1747258,320783548475496891660017,318902⟩,⟨1730894,30307,1747323,320778782816775618584515,322116⟩,⟨1730902,30307,1747373,320782434106110788897823,322116⟩,⟨1730903,30307,1747374,320781904061151828342545,322437⟩]) (by decide +kernel)
+private theorem thin7_13Chart5to5p0x0_receipt : Bevel.Coverage 13 7 1939953 771388 771388 771388 7 7 11869133 30307 209211855559886676842502878 1703923 1747375 5 5 :=
+  thin7_13Chart5to5p0x0_s0
+private theorem thin7_13Chart5to5p0x0 : SizedCoverage (RegionCard 13 7 4) 13 7 1703923 1747375 5 5 :=
+  SizedCoverage.of_card thin7_13Chart5to5p0x0_roof thin7_13Chart5to5p0x0_receipt
+private def thin7_13Chart5to5p0x1_roof_nodes : List Node := unpackNodes 26638 1925369 18 28 11 13319 196728684 0xd7893e8c3199eebecbda0373bdd33a270526f756763c4b6710dec5b0bc52826e400005c2f49b5b0c0e077f4d042117721542705400000003406 []
+private theorem thin7_13Chart5to5p0x1_roof : RegionCard 13 7 4 2324062 924708 14181223 35203 431527248890405801040446107 := by
+  have hp : pageMix 13 7 2324062 924708 14181223 35203 0 190073152 thin7_13Chart5to5p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_13Chart5to5p0x1_s0 : Bevel.Coverage 13 7 2324062 924708 924708 924708 7 7 14181223 35203 431527248890405801040446107 1747375 1980456 5 5 :=
+  agree (xs:=[⟨2076194,35497,1801295,670047099821766580296720,375017⟩,⟨2087698,35350,1867011,680529948500557160558956,340343⟩,⟨2097953,35394,1916298,688475785905555040558800,321079⟩,⟨2102997,35394,1941711,692548506249724654468608,321079⟩,⟨2104159,35203,1958387,695193516644786680687401,321079⟩,⟨2106165,35203,1968548,696822112056687481780222,321079⟩,⟨2107669,35203,1976169,698098082365755738952055,309521⟩,⟨2108515,35203,1980455,698786216452333773167713,309521⟩]) (by decide +kernel)
+private theorem thin7_13Chart5to5p0x1_s8 : Bevel.Coverage 13 7 2324062 924708 924708 924708 7 7 14181223 35203 431527248890405801040446107 1980456 1989857 5 5 :=
+  agree (xs:=[⟨2109150,35203,1983669,699352693104574012026071,297963⟩,⟨2109626,35203,1986079,699786079462307964365013,286405⟩,⟨2109915,35203,1987547,700021452149217078626341,286405⟩,⟨2110092,35203,1988441,700165626174246108078221,286405⟩,⟨2110224,35203,1989111,700301667825542769369741,278699⟩,⟨2110298,35203,1989487,700361958748634658870621,278699⟩,⟨2110340,35203,1989698,700396179056518085126880,278699⟩,⟨2110371,35203,1989856,700425571038119289552298,277544⟩]) (by decide +kernel)
+private theorem thin7_13Chart5to5p0x1_s16 : Bevel.Coverage 13 7 2324062 924708 924708 924708 7 7 14181223 35203 431527248890405801040446107 1989857 1990080 5 5 :=
+  agree (xs:=[⟨2110389,35203,1989944,700440237597091775271699,277544⟩,⟨2110399,35203,1989998,700448385750647238960000,277544⟩,⟨2110406,35203,1990034,700454089931282190406548,277544⟩,⟨2110410,35203,1990054,700457349218804100395983,277544⟩,⟨2110412,35203,1990064,700458978865356423270785,277544⟩,⟨2110414,35203,1990070,700463344337279880559315,276774⟩,⟨2110414,35203,1990074,700463344337279880559315,276774⟩,⟨2110415,35203,1990079,700464158727875900511590,276774⟩]) (by decide +kernel)
+private theorem thin7_13Chart5to5p0x1_receipt : Bevel.Coverage 13 7 2324062 924708 924708 924708 7 7 14181223 35203 431527248890405801040446107 1747375 1990080 5 5 :=
+  ((thin7_13Chart5to5p0x1_s0.join thin7_13Chart5to5p0x1_s8).join thin7_13Chart5to5p0x1_s16)
+private theorem thin7_13Chart5to5p0x1 : SizedCoverage (RegionCard 13 7 4) 13 7 1747375 1990080 5 5 :=
+  SizedCoverage.of_card thin7_13Chart5to5p0x1_roof thin7_13Chart5to5p0x1_receipt
+private def thin7_13Chart5to5p0x2_roof_nodes : List Node := unpackNodes 16400 1402868 17 28 11 8200 113228912 0x21202ffbc0f698fb2bf004124d2dc4300cb03382558168ffee67dc072196a064000039ddedc701d11e6a72a80a43cca968c03000000002009 []
+private theorem thin7_13Chart5to5p0x2_roof : RegionCard 13 7 4 1378465 569325 7686479 20919 58553456087102036714399778 := by
+  have hp : pageMix 13 7 1378465 569325 7686479 20919 0 109124685 thin7_13Chart5to5p0x2_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_13Chart5to5p0x2_s0 : Bevel.Coverage 13 7 1378465 569325 569325 569325 7 7 7686479 20919 58553456087102036714399778 1990080 2104000 5 5 :=
+  agree (xs:=[⟨1258381,20919,2042820,94473318849475091911203,187313⟩,⟨1266704,21014,2103999,95830419983523108093881,163593⟩]) (by decide +kernel)
+private theorem thin7_13Chart5to5p0x2_receipt : Bevel.Coverage 13 7 1378465 569325 569325 569325 7 7 7686479 20919 58553456087102036714399778 1990080 2104000 5 5 :=
+  thin7_13Chart5to5p0x2_s0
+private theorem thin7_13Chart5to5p0x2 : SizedCoverage (RegionCard 13 7 4) 13 7 1990080 2104000 5 5 :=
+  SizedCoverage.of_card thin7_13Chart5to5p0x2_roof thin7_13Chart5to5p0x2_receipt
+private def thin7_13Chart6to6p0x0_roof_nodes : List Node := unpackNodes 27263 2087512 18 28 11 13631 196819488 0xdc7da6cc7ad5f7f72a9a9fa3d420bb27ef67f259be49b869cc68a5d2e8547f22400005efdd905d2e8e89618d0a3c186c22427ef80000000353f []
+private theorem thin7_13Chart6to6p0x0_roof : RegionCard 13 7 4 2368107 946401 13868784 37079 468095684440886570607304286 := by
+  have hp : pageMix 13 7 2368107 946401 13868784 37079 0 190004288 thin7_13Chart6to6p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_13Chart6to6p0x0_s0 : Bevel.Coverage 13 7 2368107 946401 946401 946401 7 7 13868784 37079 468095684440886570607304286 1703923 1784198 6 6 :=
+  agree (xs:=[⟨2121267,37079,1783500,725369751022380576807938,473042⟩,⟨2121400,37079,1784141,725481627781920533195839,473042⟩,⟨2121412,37079,1784197,725499651048138754258574,471859⟩]) (by decide +kernel)
+private theorem thin7_13Chart6to6p0x0_receipt : Bevel.Coverage 13 7 2368107 946401 946401 946401 7 7 13868784 37079 468095684440886570607304286 1703923 1784198 6 6 :=
+  thin7_13Chart6to6p0x0_s0
+private theorem thin7_13Chart6to6p0x0 : SizedCoverage (RegionCard 13 7 4) 13 7 1703923 1784198 6 6 :=
+  SizedCoverage.of_card thin7_13Chart6to6p0x0_roof thin7_13Chart6to6p0x0_receipt
+private def thin7_13Chart6to6p0x1_roof_nodes : List Node := unpackNodes 13046 1021622 17 27 11 6523 93332858 0xd2f828d7e307931a7acbd63a9e6044c6f99044351846655dbb6b25a143848200005b260aab25a37ea91c7f6517893d24c700000000197a []
+private theorem thin7_13Chart6to6p0x1_roof : RegionCard 13 7 4 1122768 452864 6532602 17166 24251760144035655143421582 := by
+  have hp : pageMix 13 7 1122768 452864 6532602 17166 0 90070811 thin7_13Chart6to6p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_13Chart6to6p0x1_s0 : Bevel.Coverage 13 7 1122768 452864 452864 452864 7 7 6532602 17166 24251760144035655143421582 1784198 1994617 6 6 :=
+  agree (xs:=[⟨1014052,17237,1905942,38397315307746134619438,225846⟩,⟨1017638,17237,1943036,38753231391490703247143,197546⟩,⟨1018854,17166,1963900,38948148033131469204396,186226⟩,⟨1019984,17166,1975635,39057970853539002491327,180566⟩,⟨1020831,17166,1984436,39144469486960586516234,169246⟩,⟨1021308,17166,1989387,39189433526760200186143,169246⟩,⟨1021620,17166,1992636,39222016517724008500187,163586⟩,⟨1021811,17166,1994616,39243001312501356215574,157926⟩]) (by decide +kernel)
+private theorem thin7_13Chart6to6p0x1_s8 : Bevel.Coverage 13 7 1122768 452864 452864 452864 7 7 6532602 17166 24251760144035655143421582 1994617 1997394 6 6 :=
+  agree (xs:=[⟨1021918,17166,1995730,39253101545416393240622,157926⟩,⟨1021979,17166,1996356,39258860192493597638697,157926⟩,⟨1022024,17166,1996825,39265818603060063480857,152266⟩,⟨1022049,17166,1997088,39268179161952302814766,152266⟩,⟨1022059,17166,1997187,39269123404986146497642,152266⟩,⟨1022066,17166,1997261,39269784381731288385492,152266⟩,⟨1022072,17166,1997327,39270350937568300601375,152266⟩,⟨1022078,17166,1997393,39270917497411956019287,152266⟩]) (by decide +kernel)
+private theorem thin7_13Chart6to6p0x1_s16 : Bevel.Coverage 13 7 1122768 452864 452864 452864 7 7 6532602 17166 24251760144035655143421582 1997394 1997530 6 6 :=
+  agree (xs:=[⟨1022084,17166,1997447,39272333474432848146313,150380⟩,⟨1022087,17166,1997488,39272616765958969712384,150380⟩,⟨1022089,17166,1997508,39272805627532383663647,150380⟩,⟨1022090,17166,1997519,39272900058485324854972,150380⟩,⟨1022091,17166,1997529,39272994489550973283868,150380⟩]) (by decide +kernel)
+private theorem thin7_13Chart6to6p0x1_receipt : Bevel.Coverage 13 7 1122768 452864 452864 452864 7 7 6532602 17166 24251760144035655143421582 1784198 1997530 6 6 :=
+  ((thin7_13Chart6to6p0x1_s0.join thin7_13Chart6to6p0x1_s8).join thin7_13Chart6to6p0x1_s16)
+private theorem thin7_13Chart6to6p0x1 : SizedCoverage (RegionCard 13 7 4) 13 7 1784198 1997530 6 6 :=
+  SizedCoverage.of_card thin7_13Chart6to6p0x1_roof thin7_13Chart6to6p0x1_receipt
+private def thin7_13Chart6to6p0x2_roof_nodes : List Node := unpackNodes 23912 2022856 18 28 11 11956 165831143 0xc136865af235be3c06575a135b22e723076321495e01bd5d3e61451bb44a1de8c0000544509351bb4d054058e9841615efd2307400000002eb4 []
+private theorem thin7_13Chart6to6p0x2_roof : RegionCard 13 7 4 2007806 830094 11314702 30466 264695581542527802943358038 := by
+  have hp : pageMix 13 7 2007806 830094 11314702 30466 0 159847671 thin7_13Chart6to6p0x2_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_13Chart6to6p0x2_s0 : Bevel.Coverage 13 7 2007806 830094 830094 830094 7 7 11314702 30466 264695581542527802943358038 1997530 2104000 6 6 :=
+  agree (xs:=[⟨1834002,30466,2049545,426724997306791434048425,298634⟩,⟨1844826,30592,2103999,432185546343937804789298,267506⟩]) (by decide +kernel)
+private theorem thin7_13Chart6to6p0x2_receipt : Bevel.Coverage 13 7 2007806 830094 830094 830094 7 7 11314702 30466 264695581542527802943358038 1997530 2104000 6 6 :=
+  thin7_13Chart6to6p0x2_s0
+private theorem thin7_13Chart6to6p0x2 : SizedCoverage (RegionCard 13 7 4) 13 7 1997530 2104000 6 6 :=
+  SizedCoverage.of_card thin7_13Chart6to6p0x2_roof thin7_13Chart6to6p0x2_receipt
+private def thin7_13Chart7to7p0x0_roof_nodes : List Node := unpackNodes 18431 1673018 18 28 11 9216 124157167 0x94d377186fe954ac1391ffc295b5131affdb1f888d8bfc48180c03eff43915d94000041742603eff4a2eec3cb3fe116564b1affc000000023ff []
+private theorem thin7_13Chart7to7p0x0_roof : RegionCard 13 7 4 1593157 639824 8138389 25027 95358762271251936375171163 := by
+  have hp : pageMix 13 7 1593157 639824 8138389 25027 0 119541298 thin7_13Chart7to7p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_13Chart7to7p0x0_s0 : Bevel.Coverage 13 7 1593157 639824 639824 639824 7 7 8138389 25027 95358762271251936375171163 1703923 1823453 7 7 :=
+  agree (xs:=[⟨1433203,25027,1821035,151444604192772622889139,319867⟩,⟨1433540,25027,1823437,151532285482783938050820,319867⟩,⟨1433541,25027,1823440,151532535315698526243354,319873⟩,⟨1433541,25027,1823442,151532535315698526243354,319873⟩,⟨1433542,25027,1823446,151532774759921385560673,319885⟩,⟨1433542,25027,1823448,151532764371123092917778,319891⟩,⟨1433542,25027,1823450,151532764371123092917778,319891⟩,⟨1433542,25027,1823452,151532753981984694406003,319897⟩]) (by decide +kernel)
+private theorem thin7_13Chart7to7p0x0_s8 : Bevel.Coverage 13 7 1593157 639824 639824 639824 7 7 8138389 25027 95358762271251936375171163 1823453 1823456 7 7 :=
+  agree (xs:=[⟨1433543,25027,1823455,151533003813260722763179,319903⟩]) (by decide +kernel)
+private theorem thin7_13Chart7to7p0x0_receipt : Bevel.Coverage 13 7 1593157 639824 639824 639824 7 7 8138389 25027 95358762271251936375171163 1703923 1823456 7 7 :=
+  (thin7_13Chart7to7p0x0_s0.join thin7_13Chart7to7p0x0_s8)
+private theorem thin7_13Chart7to7p0x0 : SizedCoverage (RegionCard 13 7 4) 13 7 1703923 1823456 7 7 :=
+  SizedCoverage.of_card thin7_13Chart7to7p0x0_roof thin7_13Chart7to7p0x0_receipt
+private def thin7_13Chart7to7p0x1_roof_nodes : List Node := unpackNodes 9992 830288 17 27 11 4996 69802747 0xa18143d24bd5ccd6529c202ce21c43a8d7562188d6ac4ddcf7c889d0f7c96c000046492b2889c2b5dae26195125b46e3a8c00000001384 []
+private theorem thin7_13Chart7to7p0x1_roof : RegionCard 13 7 4 859982 346869 4763144 13142 8288047133780562165471401 := by
+  have hp : pageMix 13 7 859982 346869 4763144 13142 0 67302832 thin7_13Chart7to7p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_13Chart7to7p0x1_s0 : Bevel.Coverage 13 7 859982 346869 346869 346869 7 7 4763144 13142 8288047133780562165471401 1823456 1997552 7 7 :=
+  agree (xs:=[⟨780422,13142,1965136,13404055606540138675129,173316⟩,⟨781690,13142,1982494,13461741615252416947759,160311⟩,⟨782169,13142,1989003,13483281845444823362915,155976⟩,⟨782529,13142,1993885,13502025837638598839465,142971⟩,⟨782681,13142,1995944,13508471461573636669776,142971⟩,⟨782759,13142,1997004,13512840755557753581318,138636⟩,⟨782788,13142,1997402,13514071236997278495524,138636⟩,⟨782799,13142,1997551,13514537920274857617948,138636⟩]) (by decide +kernel)
+private theorem thin7_13Chart7to7p0x1_s8 : Bevel.Coverage 13 7 859982 346869 346869 346869 7 7 4763144 13142 8288047133780562165471401 1997552 1997799 7 7 :=
+  agree (xs:=[⟨782808,13142,1997663,13514919845004626322509,138636⟩,⟨782811,13142,1997716,13515047090740050590354,138636⟩,⟨782813,13142,1997744,13515131953428798271485,138636⟩,⟨782815,13142,1997758,13515559359031618412320,137191⟩,⟨782816,13142,1997784,13515601747503778610974,137191⟩,⟨782817,13142,1997798,13515644230073124851375,137191⟩]) (by decide +kernel)
+private theorem thin7_13Chart7to7p0x1_receipt : Bevel.Coverage 13 7 859982 346869 346869 346869 7 7 4763144 13142 8288047133780562165471401 1823456 1997799 7 7 :=
+  (thin7_13Chart7to7p0x1_s0.join thin7_13Chart7to7p0x1_s8)
+private theorem thin7_13Chart7to7p0x1 : SizedCoverage (RegionCard 13 7 4) 13 7 1823456 1997799 7 7 :=
+  SizedCoverage.of_card thin7_13Chart7to7p0x1_roof thin7_13Chart7to7p0x1_receipt
+private def thin7_13Chart7to7p0x2_roof_nodes : List Node := unpackNodes 22280 1914583 18 28 11 11140 153534554 0xb400391a32fd9fcc8bd5c2232061b420a360bece99deaf56f11784c278450cce000004ea76104c278c2bd51cd99514ad36620a3400000002b85 []
+private theorem thin7_13Chart7to7p0x2_roof : RegionCard 13 7 4 1870767 773448 10404873 28348 199139127715704115499058558 := by
+  have hp : pageMix 13 7 1870767 773448 10404873 28348 0 147958550 thin7_13Chart7to7p0x2_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_13Chart7to7p0x2_s0 : Bevel.Coverage 13 7 1870767 773448 773448 773448 7 7 10404873 28348 199139127715704115499058558 1997799 2104000 7 7 :=
+  agree (xs:=[⟨1709727,28348,2058069,322178251267661697152437,325796⟩,⟨1717029,28348,2103999,325574271583591447658622,325796⟩]) (by decide +kernel)
+private theorem thin7_13Chart7to7p0x2_receipt : Bevel.Coverage 13 7 1870767 773448 773448 773448 7 7 10404873 28348 199139127715704115499058558 1997799 2104000 7 7 :=
+  thin7_13Chart7to7p0x2_s0
+private theorem thin7_13Chart7to7p0x2 : SizedCoverage (RegionCard 13 7 4) 13 7 1997799 2104000 7 7 :=
+  SizedCoverage.of_card thin7_13Chart7to7p0x2_roof thin7_13Chart7to7p0x2_receipt
+theorem thin_7_13 : WidePlan 13 7 4 1703923 2104000 := by
+  intro g h
+  interval_cases g
+  · exact .plain ((thin7_13Chart0to0p0x0.join thin7_13Chart0to0p0x1).join thin7_13Chart0to0p0x2)
+  · exact .plain ((thin7_13Chart1to1p0x0.join thin7_13Chart1to1p0x1).join thin7_13Chart1to1p0x2)
+  · exact .plain (((thin7_13Chart2to2p0x0.join thin7_13Chart2to2p0x1).join thin7_13Chart2to2p0x2).join thin7_13Chart2to2p0x3)
+  · exact .paired (thin7_13Chart3to3p1x0.join thin7_13Chart3to3p1x1) ((thin7_13Chart3to3p2x0.join thin7_13Chart3to3p2x1).join thin7_13Chart3to3p2x2)
+  · exact .paired (thin7_13Chart4to4p1x0.join thin7_13Chart4to4p1x1) ((thin7_13Chart4to4p2x0.join thin7_13Chart4to4p2x1).join thin7_13Chart4to4p2x2)
+  · exact .plain ((thin7_13Chart5to5p0x0.join thin7_13Chart5to5p0x1).join thin7_13Chart5to5p0x2)
+  · exact .plain ((thin7_13Chart6to6p0x0.join thin7_13Chart6to6p0x1).join thin7_13Chart6to6p0x2)
+  · exact .plain ((thin7_13Chart7to7p0x0.join thin7_13Chart7to7p0x1).join thin7_13Chart7to7p0x2)
+end Aster71.Bevel
+end
+section
+set_option autoImplicit false
+set_option maxRecDepth 36000
+set_option maxHeartbeats 48000000
+set_option linter.all false
+namespace Aster71.Bevel
+open Swell
+private def thin7_13_narChart0to0p0x0_roof_nodes : List Node := unpackNodes 1785 303070 17 27 13 5356 114220439 0xd75d0ffb06dc2beeb3869402d8d900000aaaddb355c290d054b32e25054f68ae5e269db2a53b25c9e91adf303faa224b557236791c8b7f0db2ec261a5000000037cd []
+private theorem thin7_13_narChart0to0p0x0_roof : NarrowFour 13 7 1400541 555543 8125547 15117 53044751447965221092381286 := by
+  have hp : pageMix 13 7 1400541 555543 8125547 15117 0 111559359 thin7_13_narChart0to0p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_13_narChart0to0p0x0_s0 : Bevel.Coverage 13 7 1400541 555543 555543 555543 7 7 8125547 15117 53044751447965221092381286 1703923 2104000 0 0 :=
+  agree (xs:=[⟨1255745,21635,1818194,88213144454455931112429,163985⟩,⟨1263189,21365,1903898,89970479779597053242453,163985⟩,⟨1270472,21328,1968176,91342433132510018531477,143155⟩,⟨1272097,20728,2040487,92805754131591351051495,138988⟩,⟨1279480,20728,2103999,94133126284079711517708,138988⟩]) (by decide +kernel)
+private theorem thin7_13_narChart0to0p0x0_receipt : Bevel.Coverage 13 7 1400541 555543 555543 555543 7 7 8125547 15117 53044751447965221092381286 1703923 2104000 0 0 :=
+  thin7_13_narChart0to0p0x0_s0
+private theorem thin7_13_narChart0to0p0x0_small : SizedCoverage (NarrowFour 13 7) 13 7 1703923 2104000 0 0 :=
+  SizedCoverage.of_card thin7_13_narChart0to0p0x0_roof thin7_13_narChart0to0p0x0_receipt
+private def thin7_13_narChart1to1p0x0_roof_nodes : List Node := unpackNodes 1463 248160 17 27 13 4389 93614171 0xb0788e962559f93bef400b02557c200008bdaca9180976abb90fb7641d25408ee01fa463644954be320ab6e1342999294981d015a0724d0b38f90500200000002db9 []
+private theorem thin7_13_narChart1to1p0x0_roof : NarrowFour 13 7 1147849 455217 6660732 12382 23920252817906582684472595 := by
+  have hp : pageMix 13 7 1147849 455217 6660732 12382 0 91433543 thin7_13_narChart1to1p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_13_narChart1to1p0x0_s0 : Bevel.Coverage 13 7 1147849 455217 455217 455217 7 7 6660732 12382 23920252817906582684472595 1703923 2104000 1 1 :=
+  agree (xs:=[⟨1029634,17721,1823886,39847340845073156850962,127265⟩,⟨1035903,17478,1913859,40680752693098650534595,123471⟩,⟨1041277,17478,1968685,41200324990057795291494,123471⟩,⟨1042278,17045,2030363,41762413118143817819308,123471⟩,⟨1047996,17045,2090191,42323713857084911638776,123471⟩,⟨1049316,17045,2103999,42453811401544150305471,123471⟩]) (by decide +kernel)
+private theorem thin7_13_narChart1to1p0x0_receipt : Bevel.Coverage 13 7 1147849 455217 455217 455217 7 7 6660732 12382 23920252817906582684472595 1703923 2104000 1 1 :=
+  thin7_13_narChart1to1p0x0_s0
+private theorem thin7_13_narChart1to1p0x0_small : SizedCoverage (NarrowFour 13 7) 13 7 1703923 2104000 1 1 :=
+  SizedCoverage.of_card thin7_13_narChart1to1p0x0_roof thin7_13_narChart1to1p0x0_receipt
+private def thin7_13_narChart2to2p0x0_roof_nodes : List Node := unpackNodes 2782 471358 18 28 13 8346 178022994 0xa7c5fd2a86f25ed909e6089023835f0000213d9f5a147870d31817788cfa4ee310fab1e14cac209992094ca55bbc319684a46a246e4b1ccd9550aab3af26088000000056ef []
+private theorem thin7_13_narChart2to2p0x0_roof : NarrowFour 13 7 2184279 865562 12664932 23541 312925001699835899818983650 := by
+  have hp : pageMix 13 7 2184279 865562 12664932 23541 0 173876372 thin7_13_narChart2to2p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_13_narChart2to2p0x0_s0 : Bevel.Coverage 13 7 2184279 865562 865562 865562 7 7 12664932 23541 312925001699835899818983650 1703923 2104000 2 2 :=
+  agree (xs:=[⟨1956808,33691,1812294,520190846724178542249155,272304⟩,⟨1967583,33270,1893573,530015419720402194403138,272304⟩,⟨1977867,33173,1954532,537682770633687837533559,232635⟩,⟨1981619,32759,2000251,543244685764099892437951,232635⟩,⟨1987809,32350,2060256,550443767274522388459940,232635⟩,⟨1995744,32350,2103999,555827682810200614152126,232635⟩]) (by decide +kernel)
+private theorem thin7_13_narChart2to2p0x0_receipt : Bevel.Coverage 13 7 2184279 865562 865562 865562 7 7 12664932 23541 312925001699835899818983650 1703923 2104000 2 2 :=
+  thin7_13_narChart2to2p0x0_s0
+private theorem thin7_13_narChart2to2p0x0_small : SizedCoverage (NarrowFour 13 7) 13 7 1703923 2104000 2 2 :=
+  SizedCoverage.of_card thin7_13_narChart2to2p0x0_roof thin7_13_narChart2to2p0x0_receipt
+private def thin7_13_narChart3to3p0x0_roof_nodes : List Node := unpackNodes 1621 270272 17 27 13 4861 104445928 0xc36dd018862b0b79cb6268029846e00009ae0727361b83552f1167748cc29e9e3722fc7944bf253d5238ca84398905aa48c1fef4987e920c56bd0589a000000032a0 []
+private theorem thin7_13_narChart3to3p0x0_roof : NarrowFour 13 7 1275734 504105 7480675 13712 36191947174428037906353380 := by
+  have hp : pageMix 13 7 1275734 504105 7480675 13712 0 102031101 thin7_13_narChart3to3p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_13_narChart3to3p0x0_s0 : Bevel.Coverage 13 7 1275734 504105 504105 504105 7 7 7480675 13712 36191947174428037906353380 1703923 2104000 3 3 :=
+  agree (xs:=[⟨1141547,19625,1805142,60093433054458673866968,166996⟩,⟨1147252,19380,1881057,61151904024644472677980,166996⟩,⟨1153440,19380,1937993,61966925358425786955147,160695⟩,⟨1153143,18896,1986032,62630469449442971697992,160695⟩,⟨1158870,18896,2040075,63408094928440065687154,141792⟩,⟨1163950,18896,2088017,64088629355844467088639,141792⟩,⟨1165644,18896,2103999,64316353729084870152418,141792⟩]) (by decide +kernel)
+private theorem thin7_13_narChart3to3p0x0_receipt : Bevel.Coverage 13 7 1275734 504105 504105 504105 7 7 7480675 13712 36191947174428037906353380 1703923 2104000 3 3 :=
+  thin7_13_narChart3to3p0x0_s0
+private theorem thin7_13_narChart3to3p0x0_small : SizedCoverage (NarrowFour 13 7) 13 7 1703923 2104000 3 3 :=
+  SizedCoverage.of_card thin7_13_narChart3to3p0x0_roof thin7_13_narChart3to3p0x0_receipt
+private def thin7_13_narChart4to4p0x0_roof_nodes : List Node := unpackNodes 2947 493409 18 28 13 8842 189819119 0xb1c3967b276282fbfa684c4025b555000023383c4a342b77814597ea6908ebad11fd81fd438b228a931205697070345cc6b4ad6c7448c9ce6460b3bd84284c400000005c1d []
+private theorem thin7_13_narChart4to4p0x0_roof : NarrowFour 13 7 2315052 917088 13591890 24917 395332056324954280437945979 := by
+  have hp : pageMix 13 7 2315052 917088 13591890 24917 0 185426573 thin7_13_narChart4to4p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_13_narChart4to4p0x0_s0 : Bevel.Coverage 13 7 2315052 917088 917088 917088 7 7 13591890 24917 395332056324954280437945979 1703923 2104000 4 4 :=
+  agree (xs:=[⟨2072986,35660,1809918,655589567577397729236213,331961⟩,⟨2084050,35215,1889415,667806228387494642279793,309035⟩,⟨2094353,35215,1941585,675908694134330740512323,309035⟩,⟨2093014,34335,1985602,682522729052822085323517,309035⟩,⟨2102549,34335,2035121,690201956407388310291270,297572⟩,⟨2110784,34192,2086779,698286757126168524011037,263183⟩,⟨2114086,34192,2103999,700969875037494359910197,263183⟩]) (by decide +kernel)
+private theorem thin7_13_narChart4to4p0x0_receipt : Bevel.Coverage 13 7 2315052 917088 917088 917088 7 7 13591890 24917 395332056324954280437945979 1703923 2104000 4 4 :=
+  thin7_13_narChart4to4p0x0_s0
+private theorem thin7_13_narChart4to4p0x0_small : SizedCoverage (NarrowFour 13 7) 13 7 1703923 2104000 4 4 :=
+  SizedCoverage.of_card thin7_13_narChart4to4p0x0_roof thin7_13_narChart4to4p0x0_receipt
+private def thin7_13_narChart5to5p0x0_roof_nodes : List Node := unpackNodes 2470 427037 18 28 13 7411 156592833 0x94fb1be9592e1ae021a1c6501f66b800001d848c8dd8d964585b96a260dea2b14f1401ac3dae1cf31010e30d34cd2c4163e3eb9462aa474c100098fe4d21c6800000004d33 []
+private theorem thin7_13_narChart5to5p0x0_roof : NarrowFour 13 7 1932125 768637 11044620 20837 193244169378002912298786706 := by
+  have hp : pageMix 13 7 1932125 768637 11044620 20837 0 152910143 thin7_13_narChart5to5p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_13_narChart5to5p0x0_s0 : Bevel.Coverage 13 7 1932125 768637 768637 768637 7 7 11044620 20837 193244169378002912298786706 1703923 2104000 5 5 :=
+  agree (xs:=[⟨1730320,29822,1807478,320410637899921318419644,338356⟩,⟨1739278,29450,1885145,326264925078989936707457,319142⟩,⟨1748898,29450,1943395,330817413076655146024924,280715⟩,⟨1747717,28714,1987082,334035764645986512756491,280715⟩,⟨1755631,28714,2036229,337744444965646499444706,280715⟩,⟨1762391,28595,2087056,341658098667892891988331,251894⟩,⟨1765108,28595,2103999,342952172170010762455648,251894⟩]) (by decide +kernel)
+private theorem thin7_13_narChart5to5p0x0_receipt : Bevel.Coverage 13 7 1932125 768637 768637 768637 7 7 11044620 20837 193244169378002912298786706 1703923 2104000 5 5 :=
+  thin7_13_narChart5to5p0x0_s0
+private theorem thin7_13_narChart5to5p0x0_small : SizedCoverage (NarrowFour 13 7) 13 7 1703923 2104000 5 5 :=
+  SizedCoverage.of_card thin7_13_narChart5to5p0x0_roof thin7_13_narChart5to5p0x0_receipt
+private def thin7_13_narChart6to6p0x0_roof_nodes : List Node := unpackNodes 1291 239695 17 27 13 3873 79198155 0x9baceef38a28cc62eb1a61020537c00007b60ea8f714693d178dddf3a78db87e0f1c275783c8343d8efca15c2f087c6831a1a6cf3c64d90a4fdca469900000002856 []
+private theorem thin7_13_narChart6to6p0x0_roof : NarrowFour 13 7 999067 401646 5417350 10844 14109778233475590889515025 := by
+  have hp : pageMix 13 7 999067 401646 5417350 10844 0 77272445 thin7_13_narChart6to6p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_13_narChart6to6p0x0_s0 : Bevel.Coverage 13 7 999067 401646 401646 401646 7 7 5417350 10844 14109778233475590889515025 1703923 2104000 6 6 :=
+  agree (xs:=[⟨904000,15326,1926902,24037395623923020957420,195762⟩,⟨903482,14944,1971177,24285695929664323477138,180702⟩,⟨907656,14944,2020985,24566037078970223762587,170662⟩,⟨911614,14882,2077018,24882786851232451740739,155602⟩,⟨913865,14882,2103999,25033897788516461166937,155602⟩]) (by decide +kernel)
+private theorem thin7_13_narChart6to6p0x0_receipt : Bevel.Coverage 13 7 999067 401646 401646 401646 7 7 5417350 10844 14109778233475590889515025 1703923 2104000 6 6 :=
+  thin7_13_narChart6to6p0x0_s0
+private theorem thin7_13_narChart6to6p0x0_small : SizedCoverage (NarrowFour 13 7) 13 7 1703923 2104000 6 6 :=
+  SizedCoverage.of_card thin7_13_narChart6to6p0x0_roof thin7_13_narChart6to6p0x0_receipt
+private def thin7_13_narChart7to7p0x0_roof_nodes : List Node := unpackNodes 2585 520042 18 28 13 7755 153505277 0x9bd982d9c85a33ba90e358001fc18600001ee13a55eecf69a5dd06f148eb543ecfc741c5a9f71e4b9125d4f943242fdc05a41a386c6daf0c9f70aa559d2357c000000050ca []
+private theorem thin7_13_narChart7to7p0x0_roof : NarrowFour 13 7 1998349 804345 10152631 21699 224364599861844375805671076 := by
+  have hp : pageMix 13 7 1998349 804345 10152631 21699 0 149647035 thin7_13_narChart7to7p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_13_narChart7to7p0x0_s0 : Bevel.Coverage 13 7 1998349 804345 804345 804345 7 7 10152631 21699 224364599861844375805671076 1703923 2104000 7 7 :=
+  agree (xs:=[⟨1815648,30662,1969827,389654282845739509134212,401649⟩,⟨1818231,29896,2036913,395543028231258909975917,381541⟩,⟨1826667,29896,2087227,400158279905878291627084,351379⟩,⟨1829478,29896,2103999,401663895750958031500029,351379⟩]) (by decide +kernel)
+private theorem thin7_13_narChart7to7p0x0_receipt : Bevel.Coverage 13 7 1998349 804345 804345 804345 7 7 10152631 21699 224364599861844375805671076 1703923 2104000 7 7 :=
+  thin7_13_narChart7to7p0x0_s0
+private theorem thin7_13_narChart7to7p0x0_small : SizedCoverage (NarrowFour 13 7) 13 7 1703923 2104000 7 7 :=
+  SizedCoverage.of_card thin7_13_narChart7to7p0x0_roof thin7_13_narChart7to7p0x0_receipt
+theorem linear_band_7_13 : LinearBand 13 7 2104000 :=
+  (((((((thin7_13_narChart0to0p0x0_small.stack thin7_13_narChart1to1p0x0_small).stack thin7_13_narChart2to2p0x0_small).stack thin7_13_narChart3to3p0x0_small).stack thin7_13_narChart4to4p0x0_small).stack thin7_13_narChart5to5p0x0_small).stack thin7_13_narChart6to6p0x0_small).stack thin7_13_narChart7to7p0x0_small)
+end Aster71.Bevel
+end
+section
+set_option autoImplicit false
+set_option maxRecDepth 36000
+set_option maxHeartbeats 48000000
+set_option linter.all false
+namespace Aster71.Bevel
+open Swell
+private def thin7_14Chart0to0p0x0_roof_nodes : List Node := unpackNodes 13625 959761 17 27 11 6813 101642914 0xdc8c49f8f327e867f6d4e73d3f42e4fd89f5560924be694c22aba4b1517d3600005e045d4ba4b3917660851117cbca84fd800000001a9d []
+private theorem thin7_14Chart0to0p0x0_roof : RegionCard 14 7 4 1168776 473008 6715797 18023 29704442972209092918344323 := by
+  have hp : pageMix 14 7 1168776 473008 6715797 18023 0 98239798 thin7_14Chart0to0p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart0to0p0x0_four : NarrowFour 14 7 1168776 473008 6715797 18023 29704442972209092918344323 := by
+  have hp : pageMix 14 7 1168776 473008 6715797 18023 0 98239798 thin7_14Chart0to0p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart0to0p0x0_s0 : Bevel.Coverage 14 7 1168776 473008 473008 473008 7 7 6715797 18023 29704442972209092918344323 1834994 1987005 0 0 :=
+  agree (xs:=[⟨1061800,18023,1958604,45992470319054901552674,139127⟩,⟨1064143,18023,1981781,46242403986447189245410,139127⟩,⟨1064527,18023,1985583,46283430792361148715458,139127⟩,⟨1064644,18023,1986741,46294176702332382766500,141097⟩,⟨1064666,18023,1986958,46296527691860760958999,141097⟩,⟨1064670,18023,1987004,46296955150910652277354,141097⟩]) (by decide +kernel)
+private theorem thin7_14Chart0to0p0x0_receipt : Bevel.Coverage 14 7 1168776 473008 473008 473008 7 7 6715797 18023 29704442972209092918344323 1834994 1987005 0 0 :=
+  thin7_14Chart0to0p0x0_s0
+private theorem thin7_14Chart0to0p0x0 : SizedCoverage (RegionCard 14 7 4) 14 7 1834994 1987005 0 0 :=
+  SizedCoverage.of_card thin7_14Chart0to0p0x0_roof thin7_14Chart0to0p0x0_receipt
+private theorem thin7_14Chart0to0p0x0_small : SizedCoverage (NarrowFour 14 7) 14 7 1834994 1987005 0 0 :=
+  SizedCoverage.of_card thin7_14Chart0to0p0x0_four thin7_14Chart0to0p0x0_receipt
+private def thin7_14Chart0to0p0x1_roof_nodes : List Node := unpackNodes 26671 2143280 18 28 11 13336 188837758 0xd79ba40c3585f1f77f1a0bd3bea4c12711e721d64e3d0367c0e2f5b29452ae57800005d743605b294e5e30c90476183fb102711c00000003417 []
+private theorem thin7_14Chart0to0p0x1_roof : RegionCard 14 7 4 2218499 925869 11908899 33986 416488158609412933904126296 := by
+  have hp : pageMix 14 7 2218499 925869 11908899 33986 0 182168027 thin7_14Chart0to0p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart0to0p0x1_four : NarrowFour 14 7 2218499 925869 11908899 33986 416488158609412933904126296 := by
+  have hp : pageMix 14 7 2218499 925869 11908899 33986 0 182168027 thin7_14Chart0to0p0x1_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart0to0p0x1_s0 : Bevel.Coverage 14 7 2218499 925869 925869 925869 7 7 11908899 33986 416488158609412933904126296 1987005 2154000 0 0 :=
+  agree (xs:=[⟨2037812,34127,2080373,652797630943071377816871,251168⟩,⟨2051902,34127,2153999,663929746993753333577923,251168⟩]) (by decide +kernel)
+private theorem thin7_14Chart0to0p0x1_receipt : Bevel.Coverage 14 7 2218499 925869 925869 925869 7 7 11908899 33986 416488158609412933904126296 1987005 2154000 0 0 :=
+  thin7_14Chart0to0p0x1_s0
+private theorem thin7_14Chart0to0p0x1 : SizedCoverage (RegionCard 14 7 4) 14 7 1987005 2154000 0 0 :=
+  SizedCoverage.of_card thin7_14Chart0to0p0x1_roof thin7_14Chart0to0p0x1_receipt
+private theorem thin7_14Chart0to0p0x1_small : SizedCoverage (NarrowFour 14 7) 14 7 1987005 2154000 0 0 :=
+  SizedCoverage.of_card thin7_14Chart0to0p0x1_four thin7_14Chart0to0p0x1_receipt
+private def thin7_14Chart1to1p0x0_roof_nodes : List Node := unpackNodes 26221 1907541 18 28 11 13110 193166288 0xd426f66c00c1e6f53f199b33aed4682668e65d1b523356657cfc9599f451396cc00005acf415599f0dd402650010171eea42668c00000003337 []
+private theorem thin7_14Chart1to1p0x0_roof : RegionCard 14 7 4 2247877 910237 12596937 34666 405525925276085827818078132 := by
+  have hp : pageMix 14 7 2247877 910237 12596937 34666 0 186615798 thin7_14Chart1to1p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart1to1p0x0_four : NarrowFour 14 7 2247877 910237 12596937 34666 405525925276085827818078132 := by
+  have hp : pageMix 14 7 2247877 910237 12596937 34666 0 186615798 thin7_14Chart1to1p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart1to1p0x0_s0 : Bevel.Coverage 14 7 2247877 910237 910237 910237 7 7 12596937 34666 405525925276085827818078132 1834994 1975477 1 1 :=
+  agree (xs:=[⟨2040440,34666,1949738,628669679197926378675652,284365⟩,⟨2044622,34666,1971253,631909721932410486616869,272988⟩,⟨2045308,34666,1974782,632431229588799066978041,272988⟩,⟨2045405,34666,1975278,632504987811393080946308,272988⟩,⟨2045423,34666,1975371,632518675376900933144228,272988⟩,⟨2045436,34666,1975440,632506609441554512917089,276780⟩,⟨2045441,34666,1975462,632517037751565898473734,275643⟩,⟨2045443,34666,1975476,632518558467921013763712,275643⟩]) (by decide +kernel)
+private theorem thin7_14Chart1to1p0x0_receipt : Bevel.Coverage 14 7 2247877 910237 910237 910237 7 7 12596937 34666 405525925276085827818078132 1834994 1975477 1 1 :=
+  thin7_14Chart1to1p0x0_s0
+private theorem thin7_14Chart1to1p0x0 : SizedCoverage (RegionCard 14 7 4) 14 7 1834994 1975477 1 1 :=
+  SizedCoverage.of_card thin7_14Chart1to1p0x0_roof thin7_14Chart1to1p0x0_receipt
+private theorem thin7_14Chart1to1p0x0_small : SizedCoverage (NarrowFour 14 7) 14 7 1834994 1975477 1 1 :=
+  SizedCoverage.of_card thin7_14Chart1to1p0x0_four thin7_14Chart1to1p0x0_receipt
+private def thin7_14Chart1to1p0x1_roof_nodes : List Node := unpackNodes 23359 1774305 18 28 11 11679 169162163 0xbceb7f3ab149b446bcd6cf9347cad522372237f251f5d65a9c9484fd644864bc00000514fee14fd64c6eea08e41b14df0a42237000000002d9f []
+private theorem thin7_14Chart1to1p0x1_roof : RegionCard 14 7 4 1955176 810866 10908038 29791 248205438765987629206566246 := by
+  have hp : pageMix 14 7 1955176 810866 10908038 29791 0 163324414 thin7_14Chart1to1p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart1to1p0x1_four : NarrowFour 14 7 1955176 810866 10908038 29791 248205438765987629206566246 := by
+  have hp : pageMix 14 7 1955176 810866 10908038 29791 0 163324414 thin7_14Chart1to1p0x1_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart1to1p0x1_s0 : Bevel.Coverage 14 7 1955176 810866 810866 810866 7 7 10908038 29791 248205438765987629206566246 1975477 2154000 1 1 :=
+  agree (xs:=[⟨1787983,29791,2053149,386341598135933844189555,252235⟩,⟨1800619,29791,2128786,393137831903958937835364,242100⟩,⟨1804832,29791,2153999,395401708257008315620164,242100⟩]) (by decide +kernel)
+private theorem thin7_14Chart1to1p0x1_receipt : Bevel.Coverage 14 7 1955176 810866 810866 810866 7 7 10908038 29791 248205438765987629206566246 1975477 2154000 1 1 :=
+  thin7_14Chart1to1p0x1_s0
+private theorem thin7_14Chart1to1p0x1 : SizedCoverage (RegionCard 14 7 4) 14 7 1975477 2154000 1 1 :=
+  SizedCoverage.of_card thin7_14Chart1to1p0x1_roof thin7_14Chart1to1p0x1_receipt
+private theorem thin7_14Chart1to1p0x1_small : SizedCoverage (NarrowFour 14 7) 14 7 1975477 2154000 1 1 :=
+  SizedCoverage.of_card thin7_14Chart1to1p0x1_four thin7_14Chart1to1p0x1_receipt
+private def thin7_14Chart2to2p0x0_roof_nodes : List Node := unpackNodes 16618 1180292 17 28 11 8309 123571977 0x219ec257cdb49a50c6b03a82558b6930af3097ce4d941d00f32c1c66419bad1c000039634597199916ffbaa89203a2fbf4c2be00000002075 []
+private theorem thin7_14Chart2to2p0x0_roof : RegionCard 14 7 4 1427327 576879 8134255 21975 65737343082996424040910671 := by
+  have hp : pageMix 14 7 1427327 576879 8134255 21975 0 119421274 thin7_14Chart2to2p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart2to2p0x0_four : NarrowFour 14 7 1427327 576879 8134255 21975 65737343082996424040910671 := by
+  have hp : pageMix 14 7 1427327 576879 8134255 21975 0 119421274 thin7_14Chart2to2p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart2to2p0x0_s0 : Bevel.Coverage 14 7 1427327 576879 576879 576879 7 7 8134255 21975 65737343082996424040910671 1834994 1961386 2 2 :=
+  agree (xs:=[⟨1295688,21975,1953700,101931520848084320768554,170558⟩,⟨1296460,21975,1959960,102081039552791404744827,170558⟩,⟨1296622,21975,1961280,102103217566586957634197,177768⟩,⟨1296630,21975,1961342,102104767247654664561447,177768⟩,⟨1296635,21975,1961385,102105735687258415433752,177768⟩]) (by decide +kernel)
+private theorem thin7_14Chart2to2p0x0_receipt : Bevel.Coverage 14 7 1427327 576879 576879 576879 7 7 8134255 21975 65737343082996424040910671 1834994 1961386 2 2 :=
+  thin7_14Chart2to2p0x0_s0
+private theorem thin7_14Chart2to2p0x0 : SizedCoverage (RegionCard 14 7 4) 14 7 1834994 1961386 2 2 :=
+  SizedCoverage.of_card thin7_14Chart2to2p0x0_roof thin7_14Chart2to2p0x0_receipt
+private theorem thin7_14Chart2to2p0x0_small : SizedCoverage (NarrowFour 14 7) 14 7 1834994 1961386 2 2 :=
+  SizedCoverage.of_card thin7_14Chart2to2p0x0_four thin7_14Chart2to2p0x0_receipt
+private def thin7_14Chart2to2p0x1_roof_nodes : List Node := unpackNodes 21576 1622411 18 28 11 10788 156877208 0xae856769e07593038255120307c1211f9b1f994cf1cf8d53a7c4b49bf042dcbd800004b051e449bf0b75d310d2b5133851b1f9b000000002a24 []
+private theorem thin7_14Chart2to2p0x1_roof : RegionCard 14 7 4 1813222 748998 10147041 27521 181614650410787751221855377 := by
+  have hp : pageMix 14 7 1813222 748998 10147041 27521 0 151485326 thin7_14Chart2to2p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart2to2p0x1_four : NarrowFour 14 7 1813222 748998 10147041 27521 181614650410787751221855377 := by
+  have hp : pageMix 14 7 1813222 748998 10147041 27521 0 151485326 thin7_14Chart2to2p0x1_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart2to2p0x1_s0 : Bevel.Coverage 14 7 1813222 748998 748998 748998 7 7 10147041 27521 181614650410787751221855377 1961386 2154000 2 2 :=
+  agree (xs:=[⟨1653193,27521,2029084,281973874253936424841836,236415⟩,⟨1667307,27635,2111590,287437986692740303122254,208329⟩,⟨1673879,27635,2153999,290233366776237871102928,208329⟩]) (by decide +kernel)
+private theorem thin7_14Chart2to2p0x1_receipt : Bevel.Coverage 14 7 1813222 748998 748998 748998 7 7 10147041 27521 181614650410787751221855377 1961386 2154000 2 2 :=
+  thin7_14Chart2to2p0x1_s0
+private theorem thin7_14Chart2to2p0x1 : SizedCoverage (RegionCard 14 7 4) 14 7 1961386 2154000 2 2 :=
+  SizedCoverage.of_card thin7_14Chart2to2p0x1_roof thin7_14Chart2to2p0x1_receipt
+private theorem thin7_14Chart2to2p0x1_small : SizedCoverage (NarrowFour 14 7) 14 7 1961386 2154000 2 2 :=
+  SizedCoverage.of_card thin7_14Chart2to2p0x1_four thin7_14Chart2to2p0x1_receipt
+private def thin7_14Chart3to3p0x0_roof_nodes : List Node := unpackNodes 20190 1410205 18 28 11 10095 151105956 0xa36805593df977057193b762d5fef81d931d80da4db1c24df968f4501c3e80da400004594c494501ca8e05d8c52a11955061d9300000000276e []
+private theorem thin7_14Chart3to3p0x0_roof : RegionCard 14 7 4 1733538 700868 10016090 26681 143473640661095885205737354 := by
+  have hp : pageMix 14 7 1733538 700868 10016090 26681 0 146063869 thin7_14Chart3to3p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart3to3p0x0_four : NarrowFour 14 7 1733538 700868 10016090 26681 143473640661095885205737354 := by
+  have hp : pageMix 14 7 1733538 700868 10016090 26681 0 146063869 thin7_14Chart3to3p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart3to3p0x0_s0 : Bevel.Coverage 14 7 1733538 700868 700868 700868 7 7 10016090 26681 143473640661095885205737354 1834994 1950577 3 3 :=
+  agree (xs:=[⟨1571558,26681,1940292,221206226761848033395057,235962⟩,⟨1573035,26681,1950164,221738026884622596903579,227202⟩,⟨1573078,26681,1950453,221752942933959432842697,227202⟩,⟨1573080,26681,1950466,221760023018571600297796,224282⟩,⟨1573090,26681,1950532,221763492316583252573031,224282⟩,⟨1573095,26681,1950570,221765226975756512316864,224282⟩,⟨1573096,26681,1950576,221765573908412605436940,224282⟩]) (by decide +kernel)
+private theorem thin7_14Chart3to3p0x0_receipt : Bevel.Coverage 14 7 1733538 700868 700868 700868 7 7 10016090 26681 143473640661095885205737354 1834994 1950577 3 3 :=
+  thin7_14Chart3to3p0x0_s0
+private theorem thin7_14Chart3to3p0x0 : SizedCoverage (RegionCard 14 7 4) 14 7 1834994 1950577 3 3 :=
+  SizedCoverage.of_card thin7_14Chart3to3p0x0_roof thin7_14Chart3to3p0x0_receipt
+private theorem thin7_14Chart3to3p0x0_small : SizedCoverage (NarrowFour 14 7) 14 7 1834994 1950577 3 3 :=
+  SizedCoverage.of_card thin7_14Chart3to3p0x0_four thin7_14Chart3to3p0x0_receipt
+private def thin7_14Chart3to3p0x1_roof_nodes : List Node := unpackNodes 23442 1679149 18 28 11 11721 173726281 0xbdaf379abb0db5f80996e4634ae88e225662482c85f7a05aa8602501f4489a0500000510954d501f4c5260fce4eb1492e392256800000002dc8 []
+private theorem thin7_14Chart3to3p0x1_roof : RegionCard 14 7 4 1982467 813756 11446075 29927 256122885764905586864819205 := by
+  have hp : pageMix 14 7 1982467 813756 11446075 29927 0 167870789 thin7_14Chart3to3p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart3to3p0x1_four : NarrowFour 14 7 1982467 813756 11446075 29927 256122885764905586864819205 := by
+  have hp : pageMix 14 7 1982467 813756 11446075 29927 0 167870789 thin7_14Chart3to3p0x1_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart3to3p0x1_s0 : Bevel.Coverage 14 7 1982467 813756 813756 813756 7 7 11446075 29927 256122885764905586864819205 1950577 2154000 3 3 :=
+  agree (xs:=[⟨1805365,30053,2018953,397024868207830961905644,253809⟩,⟨1818329,30053,2095877,404089910316126987213824,243638⟩,⟨1826570,29927,2153999,409475402999422315587094,233467⟩]) (by decide +kernel)
+private theorem thin7_14Chart3to3p0x1_receipt : Bevel.Coverage 14 7 1982467 813756 813756 813756 7 7 11446075 29927 256122885764905586864819205 1950577 2154000 3 3 :=
+  thin7_14Chart3to3p0x1_s0
+private theorem thin7_14Chart3to3p0x1 : SizedCoverage (RegionCard 14 7 4) 14 7 1950577 2154000 3 3 :=
+  SizedCoverage.of_card thin7_14Chart3to3p0x1_roof thin7_14Chart3to3p0x1_receipt
+private theorem thin7_14Chart3to3p0x1_small : SizedCoverage (NarrowFour 14 7) 14 7 1950577 2154000 3 3 :=
+  SizedCoverage.of_card thin7_14Chart3to3p0x1_four thin7_14Chart3to3p0x1_receipt
+private def thin7_14Chart4to4p0x0_roof_nodes : List Node := unpackNodes 26776 1818618 18 28 11 13388 202588696 0xd8c15dbc41c1f17127da25e3c2cdb52738e717db323f41673fd885b84852d857c00005bf615c5b848de98dd9057a171e8272738c0000000344b []
+private theorem thin7_14Chart4to4p0x0_roof : RegionCard 14 7 4 2298911 929495 13584384 35363 445356841876944055200641271 := by
+  have hp : pageMix 14 7 2298911 929495 13584384 35363 0 195903645 thin7_14Chart4to4p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart4to4p0x0_four : NarrowFour 14 7 2298911 929495 13584384 35363 445356841876944055200641271 := by
+  have hp : pageMix 14 7 2298911 929495 13584384 35363 0 195903645 thin7_14Chart4to4p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart4to4p0x0_s0 : Bevel.Coverage 14 7 2298911 929495 929495 929495 7 7 13584384 35363 445356841876944055200641271 1834994 1942006 4 4 :=
+  agree (xs:=[⟨2083978,35363,1940772,684315843255280136526779,330695⟩,⟨2084208,35363,1941933,684560012779524180322849,319077⟩,⟨2084220,35363,1941994,684569715292226403591943,319077⟩,⟨2084221,35363,1941998,684570524514828252661367,319077⟩,⟨2084222,35363,1942005,684576964859744940336352,317916⟩]) (by decide +kernel)
+private theorem thin7_14Chart4to4p0x0_receipt : Bevel.Coverage 14 7 2298911 929495 929495 929495 7 7 13584384 35363 445356841876944055200641271 1834994 1942006 4 4 :=
+  thin7_14Chart4to4p0x0_s0
+private theorem thin7_14Chart4to4p0x0 : SizedCoverage (RegionCard 14 7 4) 14 7 1834994 1942006 4 4 :=
+  SizedCoverage.of_card thin7_14Chart4to4p0x0_roof thin7_14Chart4to4p0x0_receipt
+private theorem thin7_14Chart4to4p0x0_small : SizedCoverage (NarrowFour 14 7) 14 7 1834994 1942006 4 4 :=
+  SizedCoverage.of_card thin7_14Chart4to4p0x0_four thin7_14Chart4to4p0x0_receipt
+private def thin7_14Chart4to4p0x1_roof_nodes : List Node := unpackNodes 27837 1953637 18 28 11 13919 207962988 0xe14a7d3cbe36082d3b9b2f63e9024d28c768af67ee56126b89d8b5f25c562ef4800005ffe7f25f260e91505d0fda184740928c700000000365f []
+private theorem thin7_14Chart4to4p0x1_roof : RegionCard 14 7 4 2362066 966356 13805356 35540 512298016853603528170230137 := by
+  have hp : pageMix 14 7 2362066 966356 13805356 35540 0 201010766 thin7_14Chart4to4p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart4to4p0x1_four : NarrowFour 14 7 2362066 966356 13805356 35540 512298016853603528170230137 := by
+  have hp : pageMix 14 7 2362066 966356 13805356 35540 0 201010766 thin7_14Chart4to4p0x1_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart4to4p0x1_s0 : Bevel.Coverage 14 7 2362066 966356 966356 966356 7 7 13805356 35540 512298016853603528170230137 1942006 2154000 4 4 :=
+  agree (xs:=[⟨2146285,35688,2002052,791765152548465075666444,323069⟩,⟨2159805,35688,2069604,804043312090275581161537,323069⟩,⟨2170362,35688,2122351,813745074123263465622478,323069⟩,⟨2176695,35688,2153999,819592173207734017595150,323069⟩]) (by decide +kernel)
+private theorem thin7_14Chart4to4p0x1_receipt : Bevel.Coverage 14 7 2362066 966356 966356 966356 7 7 13805356 35540 512298016853603528170230137 1942006 2154000 4 4 :=
+  thin7_14Chart4to4p0x1_s0
+private theorem thin7_14Chart4to4p0x1 : SizedCoverage (RegionCard 14 7 4) 14 7 1942006 2154000 4 4 :=
+  SizedCoverage.of_card thin7_14Chart4to4p0x1_roof thin7_14Chart4to4p0x1_receipt
+private theorem thin7_14Chart4to4p0x1_small : SizedCoverage (NarrowFour 14 7) 14 7 1942006 2154000 4 4 :=
+  SizedCoverage.of_card thin7_14Chart4to4p0x1_four thin7_14Chart4to4p0x1_receipt
+private def thin7_14Chart5to5p0x0_roof_nodes : List Node := unpackNodes 14616 1026944 17 27 11 7308 109144192 0xec94fc5ac3587d0506e46141b2d7655a5aae6c033a0570ef4b0c7d516a0404000064d1662c7d53d347228ebc198128c55a500000001c8c []
+private theorem thin7_14Chart5to5p0x0_roof : RegionCard 14 7 4 1251465 507390 7223160 19259 39272980374934542608130605 := by
+  have hp : pageMix 14 7 1251465 507390 7223160 19259 0 105493926 thin7_14Chart5to5p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart5to5p0x0_four : NarrowFour 14 7 1251465 507390 7223160 19259 39272980374934542608130605 := by
+  have hp : pageMix 14 7 1251465 507390 7223160 19259 0 105493926 thin7_14Chart5to5p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart5to5p0x0_s0 : Bevel.Coverage 14 7 1251465 507390 507390 507390 7 7 7223160 19259 39272980374934542608130605 1834994 1945298 5 5 :=
+  agree (xs:=[⟨1133928,19259,1925124,60320163295017731494575,219998⟩,⟨1134690,19259,1942024,60437445787599578510472,200972⟩,⟨1135032,19259,1945193,60487589943590726709351,194630⟩,⟨1135036,19259,1945230,60489824493582805593244,192516⟩,⟨1135043,19259,1945296,60490742798252176848076,192516⟩,⟨1135043,19259,1945297,60490742798252176848076,192516⟩]) (by decide +kernel)
+private theorem thin7_14Chart5to5p0x0_receipt : Bevel.Coverage 14 7 1251465 507390 507390 507390 7 7 7223160 19259 39272980374934542608130605 1834994 1945298 5 5 :=
+  thin7_14Chart5to5p0x0_s0
+private theorem thin7_14Chart5to5p0x0 : SizedCoverage (RegionCard 14 7 4) 14 7 1834994 1945298 5 5 :=
+  SizedCoverage.of_card thin7_14Chart5to5p0x0_roof thin7_14Chart5to5p0x0_receipt
+private theorem thin7_14Chart5to5p0x0_small : SizedCoverage (NarrowFour 14 7) 14 7 1834994 1945298 5 5 :=
+  SizedCoverage.of_card thin7_14Chart5to5p0x0_four thin7_14Chart5to5p0x0_receipt
+private def thin7_14Chart5to5p0x1_roof_nodes : List Node := unpackNodes 10792 768685 17 27 11 5396 80149597 0xaea7d353c2964d62b6a89f3081aee3f3b7e3cb7ae7da537228a938a10b5e9c00004a906a6938b2d53676696212e96ee3f3c00000001513 []
+private theorem thin7_14Chart5to5p0x1_roof : RegionCard 14 7 4 914751 374626 5289254 13763 11537742085663901429844739 := by
+  have hp : pageMix 14 7 914751 374626 5289254 13763 0 77454035 thin7_14Chart5to5p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart5to5p0x1_four : NarrowFour 14 7 914751 374626 5289254 13763 11537742085663901429844739 := by
+  have hp : pageMix 14 7 914751 374626 5289254 13763 0 77454035 thin7_14Chart5to5p0x1_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart5to5p0x1_s0 : Bevel.Coverage 14 7 914751 374626 374626 374626 7 7 5289254 13763 11537742085663901429844739 1945298 2154000 5 5 :=
+  agree (xs:=[⟨831418,13820,2005150,17856726111137416551431,140101⟩,⟨836637,13820,2072484,18132566930061919357393,140101⟩,⟨840585,13820,2123431,18343749176003729815057,140101⟩,⟨842955,13820,2153999,18471104858700986080041,140101⟩]) (by decide +kernel)
+private theorem thin7_14Chart5to5p0x1_receipt : Bevel.Coverage 14 7 914751 374626 374626 374626 7 7 5289254 13763 11537742085663901429844739 1945298 2154000 5 5 :=
+  thin7_14Chart5to5p0x1_s0
+private theorem thin7_14Chart5to5p0x1 : SizedCoverage (RegionCard 14 7 4) 14 7 1945298 2154000 5 5 :=
+  SizedCoverage.of_card thin7_14Chart5to5p0x1_roof thin7_14Chart5to5p0x1_receipt
+private theorem thin7_14Chart5to5p0x1_small : SizedCoverage (NarrowFour 14 7) 14 7 1945298 2154000 5 5 :=
+  SizedCoverage.of_card thin7_14Chart5to5p0x1_four thin7_14Chart5to5p0x1_receipt
+private def thin7_14Chart6to6p0x0_roof_nodes : List Node := unpackNodes 15487 1187806 17 27 11 7744 111724918 0xfa82727c5be8ffb8d4f1ff4599e5c5ac0b58f2214cbf7838a62d3c0180025000006bf42aad3c0421716497401bc30105ac000000001e40 []
+private theorem thin7_14Chart6to6p0x0_roof : RegionCard 14 7 4 1307270 537643 7157261 20302 48306272435977688021521539 := by
+  have hp : pageMix 14 7 1307270 537643 7157261 20302 0 107853651 thin7_14Chart6to6p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart6to6p0x0_four : NarrowFour 14 7 1307270 537643 7157261 20302 48306272435977688021521539 := by
+  have hp : pageMix 14 7 1307270 537643 7157261 20302 0 107853651 thin7_14Chart6to6p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart6to6p0x0_s0 : Bevel.Coverage 14 7 1307270 537643 537643 537643 7 7 7157261 20302 48306272435977688021521539 1834994 1965685 6 6 :=
+  agree (xs:=[⟨1188853,20302,1955292,74220374230935027841880,268700⟩,⟨1189896,20302,1964454,74405482758446749374044,248540⟩,⟨1190019,20302,1965527,74431984495572358722286,241820⟩,⟨1190025,20302,1965580,74435355528836844293328,239580⟩,⟨1190032,20302,1965646,74436433782610938224229,239580⟩,⟨1190035,20302,1965674,74436895584034491235672,239580⟩,⟨1190036,20302,1965684,74438500217252259902330,238236⟩]) (by decide +kernel)
+private theorem thin7_14Chart6to6p0x0_receipt : Bevel.Coverage 14 7 1307270 537643 537643 537643 7 7 7157261 20302 48306272435977688021521539 1834994 1965685 6 6 :=
+  thin7_14Chart6to6p0x0_s0
+private theorem thin7_14Chart6to6p0x0 : SizedCoverage (RegionCard 14 7 4) 14 7 1834994 1965685 6 6 :=
+  SizedCoverage.of_card thin7_14Chart6to6p0x0_roof thin7_14Chart6to6p0x0_receipt
+private theorem thin7_14Chart6to6p0x0_small : SizedCoverage (NarrowFour 14 7) 14 7 1834994 1965685 6 6 :=
+  SizedCoverage.of_card thin7_14Chart6to6p0x0_four thin7_14Chart6to6p0x0_receipt
+private def thin7_14Chart6to6p0x1_roof_nodes : List Node := unpackNodes 19034 1441150 18 28 11 9517 138017629 0x99f31ec8b68d63b9b9129692ac576f1be1dbe198c998ef49d34c6410ec3afd0c00000423c5ba410f0a1ff0fcb9e110fdcc51be1c0000000252d []
+private theorem thin7_14Chart6to6p0x1_roof : RegionCard 14 7 4 1599736 660754 8901131 24192 109915987821939428449317054 := by
+  have hp : pageMix 14 7 1599736 660754 8901131 24192 0 133260674 thin7_14Chart6to6p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart6to6p0x1_four : NarrowFour 14 7 1599736 660754 8901131 24192 109915987821939428449317054 := by
+  have hp : pageMix 14 7 1599736 660754 8901131 24192 0 133260674 thin7_14Chart6to6p0x1_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart6to6p0x1_s0 : Bevel.Coverage 14 7 1599736 660754 660754 660754 7 7 8901131 24192 109915987821939428449317054 1965685 2154000 6 6 :=
+  agree (xs:=[⟨1462369,24292,2056165,171804744114542704996682,305635⟩,⟨1469033,24292,2105082,173728380062462771981769,305635⟩,⟨1472804,24192,2141770,175217263088161264552034,289117⟩,⟨1474463,24192,2153999,175702222682247003737679,289117⟩]) (by decide +kernel)
+private theorem thin7_14Chart6to6p0x1_receipt : Bevel.Coverage 14 7 1599736 660754 660754 660754 7 7 8901131 24192 109915987821939428449317054 1965685 2154000 6 6 :=
+  thin7_14Chart6to6p0x1_s0
+private theorem thin7_14Chart6to6p0x1 : SizedCoverage (RegionCard 14 7 4) 14 7 1965685 2154000 6 6 :=
+  SizedCoverage.of_card thin7_14Chart6to6p0x1_roof thin7_14Chart6to6p0x1_receipt
+private theorem thin7_14Chart6to6p0x1_small : SizedCoverage (NarrowFour 14 7) 14 7 1965685 2154000 6 6 :=
+  SizedCoverage.of_card thin7_14Chart6to6p0x1_four thin7_14Chart6to6p0x1_receipt
+private def thin7_14Chart7to7p0x0_roof_nodes : List Node := unpackNodes 4733 385917 16 26 11 2366 33325523 0x99069e22aa55fbf5b49f42a85c006eedbc956265af49b151502d43aaf550000426fe9502d4a3a7412e3911488706eec000000093f []
+private theorem thin7_14Chart7to7p0x0_roof : RegionCard 14 7 4 404253 164301 2073511 6220 423082626432108066307833 := by
+  have hp : pageMix 14 7 404253 164301 2073511 6220 0 32142011 thin7_14Chart7to7p0x0_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart7to7p0x0_four : NarrowFour 14 7 404253 164301 2073511 6220 423082626432108066307833 := by
+  have hp : pageMix 14 7 404253 164301 2073511 6220 0 32142011 thin7_14Chart7to7p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart7to7p0x0_s0 : Bevel.Coverage 14 7 404253 164301 164301 164301 7 7 2073511 6220 423082626432108066307833 1834994 1998589 7 7 :=
+  agree (xs:=[⟨367979,6220,1983835,667604425577827959235,82146⟩,⟨368489,6220,1998458,669881782504445199218,82146⟩,⟨368492,6220,1998544,669895190353099331761,82146⟩,⟨368493,6220,1998588,669899659666634656654,82146⟩]) (by decide +kernel)
+private theorem thin7_14Chart7to7p0x0_receipt : Bevel.Coverage 14 7 404253 164301 164301 164301 7 7 2073511 6220 423082626432108066307833 1834994 1998589 7 7 :=
+  thin7_14Chart7to7p0x0_s0
+private theorem thin7_14Chart7to7p0x0 : SizedCoverage (RegionCard 14 7 4) 14 7 1834994 1998589 7 7 :=
+  SizedCoverage.of_card thin7_14Chart7to7p0x0_roof thin7_14Chart7to7p0x0_receipt
+private theorem thin7_14Chart7to7p0x0_small : SizedCoverage (NarrowFour 14 7) 14 7 1834994 1998589 7 7 :=
+  SizedCoverage.of_card thin7_14Chart7to7p0x0_four thin7_14Chart7to7p0x0_receipt
+private def thin7_14Chart7to7p0x1_roof_nodes : List Node := unpackNodes 18864 1508688 18 28 11 9432 133825478 0x9880c428a2a560895b926c02a60fde1ba25bac83399548495dc6e407a43a7a5c40000420fad3407a0a26dce8b839111ff111ba20000000024d8 []
+private theorem thin7_14Chart7to7p0x1_roof : RegionCard 14 7 4 1574910 654854 8448443 23901 104662828445322793407699166 := by
+  have hp : pageMix 14 7 1574910 654854 8448443 23901 0 129108467 thin7_14Chart7to7p0x1_roof_nodes=true := by decide +kernel
+  refine plainRegion hp (by decide) (by decide) (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  change 3≤q at hq
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart7to7p0x1_four : NarrowFour 14 7 1574910 654854 8448443 23901 104662828445322793407699166 := by
+  have hp : pageMix 14 7 1574910 654854 8448443 23901 0 129108467 thin7_14Chart7to7p0x1_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_14Chart7to7p0x1_s0 : Bevel.Coverage 14 7 1574910 654854 654854 654854 7 7 8448443 23901 104662828445322793407699166 1998589 2154000 7 7 :=
+  agree (xs:=[⟨1449295,23901,2129170,166303123651447586880491,327082⟩,⟨1452623,23901,2153999,167242574839727208573803,327082⟩]) (by decide +kernel)
+private theorem thin7_14Chart7to7p0x1_receipt : Bevel.Coverage 14 7 1574910 654854 654854 654854 7 7 8448443 23901 104662828445322793407699166 1998589 2154000 7 7 :=
+  thin7_14Chart7to7p0x1_s0
+private theorem thin7_14Chart7to7p0x1 : SizedCoverage (RegionCard 14 7 4) 14 7 1998589 2154000 7 7 :=
+  SizedCoverage.of_card thin7_14Chart7to7p0x1_roof thin7_14Chart7to7p0x1_receipt
+private theorem thin7_14Chart7to7p0x1_small : SizedCoverage (NarrowFour 14 7) 14 7 1998589 2154000 7 7 :=
+  SizedCoverage.of_card thin7_14Chart7to7p0x1_four thin7_14Chart7to7p0x1_receipt
+theorem thin_7_14 : RegionPlan 14 7 4 1834994 2154000 :=
+  ((((((((thin7_14Chart0to0p0x0.join thin7_14Chart0to0p0x1).stack (thin7_14Chart1to1p0x0.join thin7_14Chart1to1p0x1)).stack (thin7_14Chart2to2p0x0.join thin7_14Chart2to2p0x1)).stack (thin7_14Chart3to3p0x0.join thin7_14Chart3to3p0x1)).stack (thin7_14Chart4to4p0x0.join thin7_14Chart4to4p0x1)).stack (thin7_14Chart5to5p0x0.join thin7_14Chart5to5p0x1)).stack (thin7_14Chart6to6p0x0.join thin7_14Chart6to6p0x1)).stack (thin7_14Chart7to7p0x0.join thin7_14Chart7to7p0x1))
+theorem linear_band_7_14 : LinearBand 14 7 2154000 :=
+  ((((((((thin7_14Chart0to0p0x0_small.join thin7_14Chart0to0p0x1_small).stack (thin7_14Chart1to1p0x0_small.join thin7_14Chart1to1p0x1_small)).stack (thin7_14Chart2to2p0x0_small.join thin7_14Chart2to2p0x1_small)).stack (thin7_14Chart3to3p0x0_small.join thin7_14Chart3to3p0x1_small)).stack (thin7_14Chart4to4p0x0_small.join thin7_14Chart4to4p0x1_small)).stack (thin7_14Chart5to5p0x0_small.join thin7_14Chart5to5p0x1_small)).stack (thin7_14Chart6to6p0x0_small.join thin7_14Chart6to6p0x1_small)).stack (thin7_14Chart7to7p0x0_small.join thin7_14Chart7to7p0x1_small))
+end Aster71.Bevel
+end
+section
+set_option autoImplicit false
+set_option maxRecDepth 36000
+set_option maxHeartbeats 48000000
+set_option linter.all false
+namespace Aster71.Bevel
+open Swell
+private def thin7_15_narChart0to7p0x0_roof_nodes : List Node := unpackNodes 1699 270837 17 27 13 5097 112183793 0xccec2119b74b94ad1b73a202be1ba0000a260409452e8bd294923ff4c028cca5e8247dc544fa357332d4d45d3b8b468ac8b20dac7284ba0ca18d25ce800000003517 []
+private theorem thin7_15_narChart0to7p0x0_roof : NarrowFour 15 7 1295946 528600 7569864 13449 44554683425707755845942122 := by
+  have hp : pageMix 15 7 1295946 528600 7569864 13449 0 109653557 thin7_15_narChart0to7p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem thin7_15_narChart0to7p0x0_s0 : Bevel.Coverage 15 7 1295946 528600 528600 528600 7 7 7569864 13449 44554683425707755845942122 1966065 2235000 0 7 :=
+  agree (xs:=[⟨1184630,19492,2076018,72587582933081489146269,0⟩,⟨1191147,19492,2135636,73575116807283949650591,0⟩,⟨1193576,19009,2213883,74830799046410553847005,0⟩,⟨1195827,19009,2234999,75176259825547607112831,0⟩]) (by decide +kernel)
+private theorem thin7_15_narChart0to7p0x0_receipt : Bevel.Coverage 15 7 1295946 528600 528600 528600 7 7 7569864 13449 44554683425707755845942122 1966065 2235000 0 7 :=
+  thin7_15_narChart0to7p0x0_s0
+private theorem thin7_15_narChart0to7p0x0_small : SizedCoverage (NarrowFour 15 7) 15 7 1966065 2235000 0 7 :=
+  SizedCoverage.of_card thin7_15_narChart0to7p0x0_roof thin7_15_narChart0to7p0x0_receipt
+theorem linear_band_7_15 : LinearBand 15 7 2235000 :=
+  thin7_15_narChart0to7p0x0_small
+end Aster71.Bevel
+end
+section
+set_option autoImplicit false
+set_option maxRecDepth 36000
+set_option maxHeartbeats 48000000
+set_option linter.all false
+namespace Aster71.Bevel
+open Swell
+private def lin7_11_narChart0to7p0x0_roof_nodes : List Node := unpackNodes 1983 339597 17 27 13 5950 126256795 0xef37659e04fd851e83b1d403285ac0000bcd78417b99a0658db54de594c96cc1ac2aeff4c5cf7670a432f7e746e6fbac96b277b2549af00f4b6d86c7600000003df9 []
+private theorem lin7_11_narChart0to7p0x0_roof : NarrowFour 11 7 1637674 617061 10018366 17382 81536704169682012807087370 := by
+  have hp : pageMix 11 7 1637674 617061 10018366 17382 0 123299130 lin7_11_narChart0to7p0x0_roof_nodes=true := by decide +kernel
+  refine narrowFourCard hp (by decide) (by decide) (by decide) ?_
+  intro q hq ht
+  interval_cases q <;> decide +kernel
+private theorem lin7_11_narChart0to7p0x0_s0 : Bevel.Coverage 11 7 1637674 617061 617061 617061 7 7 10018366 17382 81536704169682012807087370 1441781 1747117 0 7 :=
+  agree (xs:=[⟨1431043,25192,1561890,140533626734536610473249,0⟩,⟨1427457,24537,1578781,141092573079203721050959,0⟩,⟨1431379,24537,1607283,142044564125021604798756,0⟩,⟨1436526,24537,1644690,143298820297887123803376,0⟩,⟨1441834,24537,1683265,144599358362379598494774,0⟩,⟨1445815,24537,1712196,145582649700390392164480,0⟩,⟨1449200,24577,1733894,146322148292915251251611,0⟩,⟨1451023,24577,1747116,146774642698388117763512,0⟩]) (by decide +kernel)
+private theorem lin7_11_narChart0to7p0x0_s8 : Bevel.Coverage 11 7 1637674 617061 617061 617061 7 7 10018366 17382 81536704169682012807087370 1747117 1906811 0 7 :=
+  agree (xs:=[⟨1445859,23866,1761989,147258468933209305741702,0⟩,⟨1448471,23866,1781509,147909124374679477481654,0⟩,⟨1451411,23866,1803468,148645738299790208403430,0⟩,⟨1455022,23895,1828171,149474546329981036341054,0⟩,⟨1458125,23895,1851329,150257757169234099001274,0⟩,⟨1461034,23895,1873038,150993870521958012856071,0⟩,⟨1463489,23895,1891355,151616472368038801562412,0⟩,⟨1465560,23895,1906810,152142664253619265849452,0⟩]) (by decide +kernel)
+private theorem lin7_11_narChart0to7p0x0_s16 : Bevel.Coverage 11 7 1637674 617061 617061 617061 7 7 10018366 17382 81536704169682012807087370 1906811 1928000 0 7 :=
+  agree (xs:=[⟨1467334,23895,1920053,152594103588376997322771,0⟩,⟨1468399,23895,1927999,152865433352126843623035,0⟩]) (by decide +kernel)
+private theorem lin7_11_narChart0to7p0x0_receipt : Bevel.Coverage 11 7 1637674 617061 617061 617061 7 7 10018366 17382 81536704169682012807087370 1441781 1928000 0 7 :=
+  ((lin7_11_narChart0to7p0x0_s0.join lin7_11_narChart0to7p0x0_s8).join lin7_11_narChart0to7p0x0_s16)
+private theorem lin7_11_narChart0to7p0x0_small : SizedCoverage (NarrowFour 11 7) 11 7 1441781 1928000 0 7 :=
+  SizedCoverage.of_card lin7_11_narChart0to7p0x0_roof lin7_11_narChart0to7p0x0_receipt
+theorem linear_band_7_11 : LinearBand 11 7 1928000 :=
+  lin7_11_narChart0to7p0x0_small
+end Aster71.Bevel
+end

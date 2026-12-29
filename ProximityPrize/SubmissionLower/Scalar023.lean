@@ -416,21 +416,21 @@ variable {W : Trial}
 def price (W : Trial) (u : ℕ) := W.c*u*100000000000
 def limit (W : Trial) (u : ℕ) := W.limits[u-3]?.getD 0
 def width (W : Trial) (u : ℕ) (hit : Bool) :=
-  if W.r=9 ∧ u=34 ∧ hit=false then 85 else 95-W.r
+  if W.r=9 ∧ u=35 ∧ hit=false then 85 else 95-W.r
 def spanV (_W : Trial) (u : ℕ) (hit : Bool) :=
-  if u=34 ∧ hit=true then 65 else 2*u-1
+  if u=35 ∧ hit=true then 67 else 2*u-1
 
 def Conditions (W : Trial) (b u : ℕ) :=
-  3 ≤ u ∧ u ≤ 3*b ∧ b+W.r ≤ 95 ∧ u+W.t ≤ 38
+  3 ≤ u ∧ u ≤ 3*b ∧ b+W.r ≤ 95 ∧ u+W.t ≤ 39
 
 structure Checked (W : Trial) : Prop where
   rate : 0 < W.c
-  project : ∀ u : ℕ,0 < u → u+W.t ≤ 38 →
+  project : ∀ u : ℕ,0 < u → u+W.t ≤ 39 →
     ∀ hit : Bool, W.spanV u hit < 2*(W.width u hit-1) ∧
     Scalar7109.Census.projectedCost (W.width u hit) u (↑(2*(W.width u hit-1):ℕ)) (W.spanV u hit) < W.price u
   localPrice : ∀ b u, W.Conditions b u → W.limit u < b →
     Afford b u W.r W.t W.z (W.price u)
-  foreign : ∀ b u,3 ≤ u → u ≤ 3*b → 2*b+W.r ≤ 95 → 2*u+W.t ≤ 38 →
+  foreign : ∀ b u,3 ≤ u → u ≤ 3*b → 2*b+W.r ≤ 95 → 2*u+W.t ≤ 39 →
     discard b u < W.price (2*u) ∨ Plain b u W.r W.t W.z (W.price (2*u))
 
 theorem price_mono (W : Trial) (hu : u ≤ v) : W.price u ≤ W.price v :=
@@ -448,8 +448,8 @@ theorem Checked.positive (h : Checked W) (hu : 0 < u) : 0 < W.price u := by
 theorem Checked.full (h : Checked W) (g : Concrete k f y)
     (hF : PolyBox k m H) (hm : m ≤ 1100000000)
     (hh : Incidence f y H b u T) (hu : 0 < u)
-    (hb : b+W.r ≤ 95) (hw : u+W.t ≤ 38) (hx : W.price u ≤ T.card)
-    (hc : W.r=9 → u=34 → b=86 → 3 ∉ H.vars → 2 ∈ H.vars) :
+    (hb : b+W.r ≤ 95) (hw : u+W.t ≤ 39) (hx : W.price u ≤ T.card)
+    (hc : W.r=9 → u=35 → b=86 → 3 ∉ H.vars → 2 ∈ H.vars) :
     Full f y H b u T := by
   refine ⟨hh,?_,by omega⟩
   by_contra hn
@@ -510,7 +510,7 @@ local notation "ρ" => MvPolynomial.map (σ:=Coord) (algebraMap E L)
 theorem descent (h : W.Checked) (g : Setup f y) (hh : Full f y H b u T)
     (hp : Prior D f.labels y 148213 63000 W.r W.t W.z)
     (hd : ∀ x ∈ T,eval (y x) D ≠ 0)
-    (hb : b+W.r ≤ 95) (hw : u+W.t ≤ 38) (hx : W.price u ≤ T.card) :
+    (hb : b+W.r ≤ 95) (hw : u+W.t ≤ 39) (hx : W.price u ≤ T.card) :
     Prime (ρ H) := by
   by_contra hn
   obtain ⟨P,hP,hp'⟩ := Scalar7109.Factors.first_factor (L:=L) hh.toTypeCap
@@ -530,10 +530,10 @@ theorem descent (h : W.Checked) (g : Setup f y) (hh : Full f y H b u T)
 theorem focus (h : W.Checked) (g : Concrete k f y) (hh : Incidence f y H b u T)
     (hp : Prior D f.labels y 148213 63000 W.r W.t W.z)
     (hd : ∀ x ∈ T,eval (y x) D ≠ 0)
-    (hu : 0 < u) (hb : b+W.r ≤ 95) (hw : u+W.t ≤ 38)
+    (hu : 0 < u) (hb : b+W.r ≤ 95) (hw : u+W.t ≤ 39)
     (hF : PolyBox k m H) (hm : m ≤ 1100000000)
     (hx : W.price u ≤ T.card)
-    (hc : W.r=9 → u=34 → b=86 → 3 ∉ H.vars → 2 ∈ H.vars) :
+    (hc : W.r=9 → u=35 → b=86 → 3 ∉ H.vars → 2 ∈ H.vars) :
     Full f y H b u T ∧ Accessible (Ideal.span {H}) ∧ b ≤ W.limit u := by
   have hf := h.full g hF hm hh hu hb hw hx hc
   let L := SeparableClosure E

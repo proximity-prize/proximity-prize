@@ -49,19 +49,19 @@ def checkProjection (W : Trial) :=
     let u := i+1
     let s := 2*(W.width-1)
     let v := 2*u-1
-    decide (v < s ∧ projectedI W.width u s v (W.price u))) (109-W.t)
+    decide (v < s ∧ projectedI W.width u s v (W.price u))) (111-W.t)
 
 theorem projection_sound (h : checkProjection W = true)
-    (hu : 0 < u) (hv : u+W.t ≤ 109) :
+    (hu : 0 < u) (hv : u+W.t ≤ 111) :
     2*u-1 < 2*(W.width-1) ∧
     projectedCost W.width u (↑(2*(W.width-1):ℕ)) (↑(2*u-1:ℕ)) < W.price u := by
   obtain ⟨i,rfl⟩ : ∃ i,u=i+1 := ⟨u-1,by omega⟩
-  have hh := checked h (show i < 109-W.t by omega)
+  have hh := checked h (show i < 111-W.t by omega)
   dsimp only at hh
   exact ⟨(of_decide_eq_true hh).1,projected_sound (of_decide_eq_true hh).2⟩
 
 def pairI (W V : Trial) (b u n a v : ℕ) :=
-  let burden := n+251+V.price (109-u-v)
+  let burden := n+256+V.price (111-u-v)
   let m := target-burden-1
   V.r ≤ b+a ∧ V.t ≤ u+v ∧ Ahead b u (primary.price u) V.z ∧
     Ahead a v (W.price v) V.z ∧ burden < target ∧
@@ -74,7 +74,7 @@ instance : Decidable (pairI W V b u n a v) := by
 
 theorem pair_sound (h : pairI W V b u n a v) : Pair W V b u n a v := by
   obtain ⟨hb,ht,h₁,h₂,h₃,h₄⟩ := h
-  refine ⟨hb,ht,h₁.sound,h₂.sound,target-(n+251+V.price (109-u-v))-1,by omega,?_⟩
+  refine ⟨hb,ht,h₁.sound,h₂.sound,target-(n+256+V.price (111-u-v))-1,by omega,?_⟩
   exact h₄.imp_left graph_sound
 
 end Aster71.Tests
@@ -115,7 +115,7 @@ def Complete := ∀ W ∈ trials,W.Checked
 
 def cascadeI (W V : Trial) (b u n : ℕ) :=
   W ∈ trials ∧ V ∈ trials ∧ W.r ≤ b ∧ W.t ≤ u ∧ Ahead b u (primary.price u) W.z ∧
-    n+251+W.price (109-u) < target ∧
+    n+256+W.price (111-u) < target ∧
     limits W (fun e v => decide (graphI e v (W.price v) true ∨ pairI W V b u n e v)) = true ∧
     limits V (fun e v => decide (graphI e v (V.price v) true)) = true
 
@@ -141,7 +141,7 @@ instance : Decidable (terminal b u) := by unfold terminal;infer_instance
 
 def terminalI (b u n : ℕ) :=
   terminal b u ∧ n = threshold u ∧
-  (u=5 → graphI b u n false) ∧ Below b u (251+b) (109+u) n
+  (u=5 → graphI b u n false) ∧ Below b u (256+b) (111+u) n
 
 instance : Decidable (terminalI b u n) := by unfold terminalI;infer_instance
 
@@ -184,7 +184,7 @@ open Layers Raw Census Finset
 variable {a b u v i j m n l r t z s y w d c : ℕ} {W V : Trial}
 
 theorem complete_projection (ht : trials.all checkProjection = true) (hw : W ∈ trials) :
-    ∀ u : ℕ, 0 < u → u+W.t ≤ 109 →
+    ∀ u : ℕ, 0 < u → u+W.t ≤ 111 →
       2*u-1 < 2*(W.width-1) ∧
       projectedCost W.width u (↑(2*(W.width-1):ℕ)) (↑(2*u-1:ℕ)) < W.price u :=
   fun _ hu hv => projection_sound (List.all_eq_true.mp ht W hw) hu hv

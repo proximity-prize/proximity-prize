@@ -76,7 +76,7 @@ theorem Seed.start_max (hr : Seed f y R) (g : Concrete k f y)
       rw [hm]
       exact le_max' counts _ (belongs hG (hd.trans hb) (hw.trans hu))
   obtain ⟨h₁,_⟩ := (show Excess f y R 1 H focusOnly from ⟨hH.toAtom,hH.joint,
-    (by change 2000 * index H * 1000000000000 ≤ 2360 * index H * 1000000000000; omega : focusOnly.price (index H) ≤ primary.price (index H)).trans_lt hH.large⟩).focus g hr
+    (by change 1983 * index H * 1000000000000 ≤ 2360 * index H * 1000000000000; omega : focusOnly.price (index H) ≤ primary.price (index H)).trans_lt hH.large⟩).focus g hr
     PassfocusOnly.valid (Reserve.one _ _ _ rfl rfl)
   exact ⟨H,⟨h₁.toAtom,h₁.full,by rw [← sites_one]; exact hH.large⟩,h₁.possible (W:=broad) hr hi.2,hi.1,hh⟩
 end Aster71.Raw
@@ -150,7 +150,7 @@ theorem advance {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 132078)
   rcases of_decide_eq_true ht with he|⟨hd₁,hd₂,hf₁,hf₂,fee,choice⟩
   · exact h'.reject q src.seed (graph_sound he)
   let V := next G.totalDegree (Raw.index G)
-  have hm : (hits fam jets G).card ≤ target-(n+251+V.price (109-Raw.index H-Raw.index G))-1 := by
+  have hm : (hits fam jets G).card ≤ target-(n+256+V.price (111-Raw.index H-Raw.index G))-1 := by
     rcases choice with he|⟨hl,hu',he⟩|⟨ha,hb'⟩|⟨ha,hb',hc⟩|⟨hu',hl,hh,hc⟩
     · exact h'.graph q src.seed (graph_sound he) (fun _ => rfl)
     · exact (early h' hl (by omega)).trans he
@@ -158,8 +158,8 @@ theorem advance {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 132078)
     · exact (pick.2 G h'.toAtom ha hb').trans (hn.trans hc)
     · exact (six h' hu' hl hh).trans hc
   have hp := hG.reserve q.toSetup h h' hd₁ hd₂ hf₁.sound hf₂.sound
-  have cut : n+(target-(n+251+V.price (109-Raw.index H-Raw.index G))-1)+251+
-        V.price (109-Raw.index H-Raw.index G) < target := by
+  have cut : n+(target-(n+256+V.price (111-Raw.index H-Raw.index G))-1)+256+
+        V.price (111-Raw.index H-Raw.index G) < target := by
     unfold V
     omega
   obtain ⟨Q,hQ⟩ := src.seed.retry_two q.toSetup hG h hn hm cut

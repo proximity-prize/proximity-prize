@@ -405,7 +405,7 @@ structure Gauge (B : Box Coord) (b u l : ℕ) (s : ℚ) : Prop extends Room B wh
   hor : (B.a:ℚ)*20 = l*s
   vert : B.b = l*vRate u
   low : 3 ≤ u
-  high : b ≤ 251
+  high : b ≤ 256
 
 namespace Gauge
 variable (h : Gauge B b u l s)
@@ -434,9 +434,9 @@ theorem mixed_eq (a w : ℕ) : charge B l b u a w = costM b u s a w := by
 
 end Gauge
 
-theorem gauge {j : ℕ} (hu : 3 ≤ u) (hb : b ≤ 251)
+theorem gauge {j : ℕ} (hu : 3 ≤ u) (hb : b ≤ 256)
     (hv : 33*(vRate u:ℚ) ≤ s) (hs : 40*((b-1:ℕ):ℚ) ≤ s)
-    (hl : 1 ≤ l) (hl' : l ≤ 251) (he : l*s = j) :
+    (hl : 1 ≤ l) (hl' : l ≤ 256) (he : l*s = j) :
     ∃ B : Box Coord,∃ l, Gauge B b u l s := by
   have h₁ : 33*(l*vRate u) ≤ j := by
     have hh := mul_le_mul_of_nonneg_left hv (Nat.cast_nonneg l)
@@ -518,12 +518,12 @@ theorem cube_bound (hl : 0 < l) (hf : 0 < f)
 theorem cube_error (hl : 0 < l) (hf : 0 < f)
     (hτ : 0 ≤ τ) (hy : 0 ≤ Y₀)
     (hs : S₀ ≤ (f/720)*M)
-    (hε : 117485*Y₀*τ*M ≤ ε^2*f) :
-    2*(117485/l*(τ/l))*(Y₀*l^2/(2*720))*S₀ ≤ ((f/720)*ε)^2 := by
+    (hε : 117540*Y₀*τ*M ≤ ε^2*f) :
+    2*(117540/l*(τ/l))*(Y₀*l^2/(2*720))*S₀ ≤ ((f/720)*ε)^2 := by
   calc
-    _ ≤ 2*(117485/l*(τ/l))*(Y₀*l^2/(2*720))*((f/720)*M) :=
+    _ ≤ 2*(117540/l*(τ/l))*(Y₀*l^2/(2*720))*((f/720)*M) :=
       mul_le_mul_of_nonneg_left hs (by positivity)
-    _ = f/720^2 * (117485*Y₀*τ*M) := by field_simp <;> ring
+    _ = f/720^2 * (117540*Y₀*τ*M) := by field_simp <;> ring
     _ ≤ f/720^2 * (ε^2*f) := mul_le_mul_of_nonneg_left hε (by positivity)
     _ = _ := by ring
 
@@ -567,7 +567,7 @@ structure Tested (B : Box Coord) (H : MvPolynomial Coord E) (b u l : ℕ)
   sep : pderiv 3 H ≠ 0
   scale : 0 < l
   price : 0 < f
-  scene : B.Scene H T y e (f/(l:ℚ)^2) (117485/(l:ℚ))
+  scene : B.Scene H T y e (f/(l:ℚ)^2) (117540/(l:ℚ))
   orders : ∀ x ∈ T,Exact (y x) H (e x)
   positive : ∀ x ∈ T,0 < e x
   top : charge B l b u b u ≤ κ
@@ -575,7 +575,7 @@ structure Tested (B : Box Coord) (H : MvPolynomial Coord E) (b u l : ℕ)
 structure Margin (B : Box Coord) (b u l a w : ℕ) (N : ℕ) (f κ ε : ℚ) : Prop where
   pos : 0 < ε
   window : ∃ τ : ℚ,0 ≤ τ ∧ ((a+3:ℕ):ℚ) ≤ (τ/l)*B.a ∧ ((w+3:ℕ):ℚ) ≤ (τ/l)*B.b ∧
-    117485*charge B l b u (a+3) (w+3)*τ*min ((720/f)*N+κ/2) (2*((720/f)*N)+κ/6) ≤ ε^2*f
+    117540*charge B l b u (a+3) (w+3)*τ*min ((720/f)*N+κ/2) (2*((720/f)*N)+κ/6) ≤ ε^2*f
 
 namespace Tested
 variable (h : Tested B H b u l T y e f κ)
@@ -616,7 +616,7 @@ theorem total_min : ((∑ x ∈ T,e x:ℕ):ℚ) ≤ (f/720) *
 
 theorem error (hm : Margin B b u l a w T.card f κ ε) :
     ∃ L : ℚ, 0 ≤ L ∧ ((a+3:ℕ):ℚ) ≤ L*B.a ∧ ((w+3:ℕ):ℚ) ≤ L*B.b ∧
-      2*(117485/l*L)*(charge B l b u (a+3) (w+3)*(l:ℚ)^2/(2*720))*((∑ x ∈ T,e x:ℕ):ℚ) ≤
+      2*(117540/l*L)*(charge B l b u (a+3) (w+3)*(l:ℚ)^2/(2*720))*((∑ x ∈ T,e x:ℕ):ℚ) ≤
       ((f/720)*ε)^2 := by
   obtain ⟨τ,hτ,h₁,h₂,hε⟩ := hm.window
   exact ⟨τ/l,div_nonneg hτ (Nat.cast_nonneg _),h₁,h₂,

@@ -131,19 +131,14 @@ theorem bill_full (h : a+w ≤ L₀) (z p m : ℕ) :
   omega
 
 
--- [ag1 esp_fastline_nat: checksFit]
-def checksFit (a w z p Y₀ m : ℕ) :=
-  Nat.ble (Nat.mul 2 w) a && Nat.ble (Nat.mul 2 Y₀) w &&
-  Nat.ble Y₀ (Nat.mul 2 z) && Nat.ble Y₀ p &&
-  Nat.ble (Nat.add m Y₀) a &&
-  Nat.ble (Nat.add (Nat.add m w) (Nat.mul 3 Y₀)) (Nat.add a (Nat.mul 4 p)) &&
-  Nat.ble (Nat.add (Nat.add m w) Y₀) (Nat.add a (Nat.mul 2 (Nat.add z p)))
+def checksFit (a w z p Y₀ m : ℕ) := decide (
+    2*w≤a ∧ 2*Y₀≤w ∧ Y₀≤2*z ∧ Y₀≤p ∧
+    m+Y₀≤a ∧ m+w+3*Y₀≤a+4*p ∧ m+w+Y₀≤a+2*(z+p))
 
 theorem fit_sound (h : checksFit a w z p Y₀ m=true) : Fits a w z p Y₀ m := by
-  unfold checksFit at h
-  simp only [Bool.and_eq_true, Nat.ble_eq] at h
-  obtain ⟨⟨⟨⟨⟨⟨h₁, h₂⟩, h₃⟩, h₄⟩, h₅⟩, h₆⟩, h₇⟩ := h
-  exact ⟨⟨h₁, h₂, h₃, h₄⟩, h₅, h₆, h₇⟩
+  simp only [checksFit,decide_eq_true_eq] at h
+  obtain ⟨h₁,h₂,h₃,h₄,h₅,h₆,h₇⟩ := h
+  exact ⟨⟨h₁,h₂,h₃,h₄⟩,h₅,h₆,h₇⟩
 
 theorem Fits.lower (h : Fits a w z p Y₀ m) (hn : n ≤ m) :
     Fits a w z p Y₀ n := by

@@ -7,13 +7,13 @@ set_option maxRecDepth 14000
 noncomputable section
 namespace Aster71.Trace
 
-theorem costs {r : Rate} {l : ℕ} (hc : r.c+1 ≤ 117485) (hm : r.surface ≤ 75122)
-    (hprod : 79000*r.surface + (r.c+1)*1380 ≤ 6067400000) :
+theorem costs {r : Rate} {l : ℕ} (hc : r.c+1 ≤ 117540) (hm : r.surface ≤ 75164)
+    (hprod : 79000*r.surface + (r.c+1)*1380 ≤ 6071000000) :
     ((r.c+1:ℚ)/l)*(50000/l) ≤ 6087100000/(l:ℚ)^2 ∧
     (79200/(l:ℚ))*(r.surface/l) + ((r.c+1:ℚ)/l)*(1380/l) ≤ 6087100000/(l:ℚ)^2 ∧
     6087100000/(l:ℚ)^2 + ((r.c+1:ℚ)/l)*(1/l) ≤ 6087300000/(l:ℚ)^2 := by
-  have hh : (r.c:ℚ)+1 ≤ 117485 := by exact_mod_cast hc
-  have hv : (r.surface:ℚ) ≤ 75122 := by exact_mod_cast hm
+  have hh : (r.c:ℚ)+1 ≤ 117540 := by exact_mod_cast hc
+  have hv : (r.surface:ℚ) ≤ 75164 := by exact_mod_cast hm
   rw [pow_two,div_mul_div_comm,div_mul_div_comm,div_mul_div_comm,div_mul_div_comm,←add_div,←add_div]
   refine ⟨div_le_div_of_nonneg_right ?_ (by positivity),
     div_le_div_of_nonneg_right ?_ (by positivity),div_le_div_of_nonneg_right ?_ (by positivity)⟩

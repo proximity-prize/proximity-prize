@@ -51,9 +51,9 @@ structure Info where
   parity : ℕ
 
 def Info.lane (k : Info) := if k.gap=2 then 30 else 31
-def Info.quick (k : Info) := decide (k.u=6 ∧ 8≤k.b ∧ k.b≤16)
+def Info.quick (k : Info) := decide (k.u=6 ∧ 8≤k.b ∧ k.b≤17)
 def Info.prefix (k : Info) (rapid m : Bool) : Affine.Scheme :=
-  ((10,k.r,if rapid=true ∧ k.r=2 then m else false),rapid)
+  ((if k.gap=2 then 20 else 10,k.r,if rapid=true ∧ k.r=2 then m else false),rapid)
 
 structure Sheet where
   a : ℕ
@@ -116,7 +116,7 @@ def Sheet.line (s : Sheet) (k : Info) (g : ℕ) :=
 
 def simpleGross (b u a w : ℕ) :=
   let v := u-2
-  let h := if u=5 then 88520 else rate b u
+  let h := if u=5 then 87915 else rate b u
   h^2*v*((6*u*a+6*w*b)*v+12*u*w*(b-1)-11*u*w*v)
 
 def simplePermit (b u a w z : ℕ) :=

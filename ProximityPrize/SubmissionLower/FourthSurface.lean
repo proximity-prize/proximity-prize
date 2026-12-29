@@ -59,14 +59,14 @@ theorem regular (h : Aligned d x 3) (hn : eval x G ≠ 0)
   simp only [engine,eval_mul,hv,mul_assoc]
 
 structure Bounds (F G : MvPolynomial Coord E) : Prop where
-  first : WeightCap (fun _ => 1) 198 F
-  next : WeightCap Fin.val 87 F
-  lead : WeightCap (fun _ => 1) 197 G
+  first : WeightCap (fun _ => 1) 201 F
+  next : WeightCap Fin.val 88 F
+  lead : WeightCap (fun _ => 1) 200 G
   endCap : WeightCap Fin.val 84 G
 
-theorem Bounds.one (h : Bounds F G) (d : Derivation ℤ E E) (hb : 394 ≤ s) :
+theorem Bounds.one (h : Bounds F G) (d : Derivation ℤ E E) (hb : 400 ≤ s) :
     (engine d F G).Small (fun _ => 1) s :=
-  small d (a:=197) (b:=197) h.lead h.first le_rfl hb (by omega) (after_one 3)
+  small d (a:=200) (b:=200) h.lead h.first le_rfl hb (by omega) (after_one 3)
 
 theorem Bounds.idx (h : Bounds F G) (d : Derivation ℤ E E) (hb : 169 ≤ v) :
     (engine d F G).Small Fin.val v :=
@@ -74,7 +74,7 @@ theorem Bounds.idx (h : Bounds F G) (d : Derivation ℤ E E) (hb : 169 ≤ v) :
     ((show (0:Coord).val ≤ 169 by decide).trans hb) (after_index 3)
 
 theorem Bounds.stream (h : Bounds F G) (hj : JetData f ι u d j T 3 n)
-    (hc : Speeds B l s v) (hs : 394 ≤ s) (hv : 169 ≤ v)
+    (hc : Speeds B l s v) (hs : 400 ≤ s) (hv : 169 ≤ v)
     (hn : ∀ z ∈ T, eval (j z) G ≠ 0)
     (he : ∀ z ∈ T, 24 * eval (j z) F = eval (j z) G * d (j z 3)) :
     OnCurve f ι u j T B l n (engine d F G).D ((engine d F G).flow d) :=
@@ -84,7 +84,7 @@ theorem Bounds.stream (h : Bounds F G) (hj : JetData f ι u d j T 3 n)
     hc.horizontal hc.vertical
 
 variable {basis : f.Basis} {r : Rate} {I₀ P : Ideal (MvPolynomial Coord E)}
-theorem Bounds.allowed (h : Bounds F G) (hc : Speeds B l s v) (hs : 394 ≤ s)
+theorem Bounds.allowed (h : Bounds F G) (hc : Speeds B l s v) (hs : 400 ≤ s)
     (hv : 169 ≤ v) : Allowed (B.chart E) G (1/(l:ℚ)) := by
   have hl := hc.pos
   refine ⟨l,1,hl,B.power (a:=s) (b:=v) ?_ ?_ hc.horizontal hc.vertical,?_⟩
@@ -96,7 +96,7 @@ theorem Bounds.allowed (h : Bounds F G) (hc : Speeds B l s v) (hs : 394 ≤ s)
 
 theorem Bounds.curves [CharP E 2130706433] (h : Bounds F G)
     (hj : JetData f ι u d j T 3 n) (hc : Speeds B l s v)
-    (hs : 394 ≤ s) (hv : 169 ≤ v) (hg : G ≠ 0)
+    (hs : 400 ≤ s) (hv : 169 ≤ v) (hg : G ≠ 0)
     (he : ∀ z ∈ T, 24 * eval (j z) F = eval (j z) G * d (j z 3))
     (hr : r.Valid basis.d) (hn : 2*r.beta ≤ n) (hl : l ≤ r.c) :
     RateCap (B.chart E) I₀ T j (fun _ => 1) 1 ((r.c+1:ℚ)/l) := by
@@ -105,9 +105,9 @@ theorem Bounds.curves [CharP E 2130706433] (h : Bounds F G)
   · have hh := has_variable hp.ne_top hG hg
     let i := G.vars.max' hh
     have hi : i ∈ G.vars := max'_mem _ _
-    have hlaw : Law G i 197 84 :=
+    have hlaw : Law G i 200 84 :=
       ⟨total_of_cap h.lead,h.endCap,fun _ ha => le_max' _ _ ha⟩
-    exact (hj.sub (Subset.refl _) (by omega : i ≤ 3)).curve hlaw hi (by decide : 197 < 2130706433)
+    exact (hj.sub (Subset.refl _) (by omega : i ≤ 3)).curve hlaw hi (by decide : 200 < 2130706433)
       hc (by omega) (by omega) hr hn hl P (Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hG)) hp hd
   rw [←load_incident,add_div]
   let S := incident P T j
@@ -137,7 +137,7 @@ theorem driver_mover (d : Derivation ℤ E E) (F G : MvPolynomial Coord E) :
   simp only [Pole.mover,Pole.vel,he,engine]
   rfl
 
-theorem Bounds.data (h : Bounds F G) (hs : 394 ≤ s) (hv : 169 ≤ v) :
+theorem Bounds.data (h : Bounds F G) (hs : 400 ≤ s) (hv : 169 ≤ v) :
     Pole.Data (driver F G) (s/2) ((v+1)/2) := by
   refine ⟨by omega,by omega,⟨h.lead.mono (by omega),h.endCap.mono (by omega)⟩,fun d => ?_⟩
   change WeightCap _ _ (-(24*F)) ∧ WeightCap _ _ (-(24*F))
@@ -177,7 +177,7 @@ variable {E F : Type} [Field E] [Field F] {d : Derivation ℤ E E} {δ : Derivat
   {s v l n y : ℕ} {a : ℚ} {P Q : Ideal (MvPolynomial Coord E)}
 
 theorem Heavy.graph_parallel (h : Heavy B P T j s v l a 34000) (hs : Speeds B l s v)
-    (hu : s ≤ 500) (hM : M.Small B.S s) (hN : N.Small B.S 500)
+    (hu : s ≤ 510) (hM : M.Small B.S s) (hN : N.Small B.S 510)
     (hm : ∀ z ∈ T, M.Regular d (j z)) (hn : ∀ z ∈ T, N.Regular d (j z)) :
     Parallel d P M N := by
   rw [hs.first] at hM hN
@@ -245,22 +245,22 @@ theorem Trace.graph_trim [CharP E 2130706433]
     (he : Speeds B₀ l s v₀) (hι : ι = (lifted E).comp κ₀) (hd' : NaturalDeriv k d)
     (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
     (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
-    (hmax : r.surface ≤ 75122) (hl : l ≤ 34000) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
-    (hs : 394 ≤ s) (hv : 169 ≤ v₀) (hs' : s ≤ 395)
+    (hmax : r.surface ≤ 75164) (hl : l ≤ 34000) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
+    (hs : 400 ≤ s) (hv : 169 ≤ v₀) (hs' : s ≤ 400)
     (graph : GraphCut B₀ j₀ l s v₀ d b ι (ν Polynomial.X) n r)
     (hh : Heavy B₀ G T j₀ s v₀ l ((r.c+1:ℚ)/l) 34000)
     (hU : Prime U) (hU' : U ∈ G) (hi : 3 ∈ U.vars)
-    (hu : Law U 3 b₀ w₀) (hb' : b₀ ≤ 251) (hw : w₀ ≤ 109)
+    (hu : Law U 3 b₀ w₀) (hb' : b₀ ≤ 256) (hw : w₀ ≤ 111)
     {A₀ : Pole.Driver E} (hdata : Pole.Data A₀ (s/2) ((v₀+1)/2))
     (h₁ : (Pole.mover d A₀).Small B₀.S s) (h₂ : (Pole.mover d A₀).Small B₀.T v₀)
     (hm : ∀ z ∈ T, (Pole.mover d A₀).Regular d (j₀ z))
     (hV : V ∉ Ideal.span {U}) (hVd : V.totalDegree ≤ 7652) (hVw : WeightCap Fin.val 3284 V)
     (hVz : ∀ z ∈ T, eval (j₀ z) V = 0)
     (hR : R ∈ G) (hR' : pderiv 3 R ∉ G) (hreg : ∀ z ∈ T, eval (j₀ z) (pderiv 3 R) ≠ 0)
-    {b₁ : ℕ} (hLaw : Law R 3 b₁ w₁) (hb₁ : b₁ ≤ 251) (ha₁ : w₁ ≤ 109)
+    {b₁ : ℕ} (hLaw : Law R 3 b₁ w₁) (hb₁ : b₁ ≤ 256) (ha₁ : w₁ ≤ 111)
     (hRk : ShortEq k R) (hUk : ShortEq k U) (hVk : ShortEq k V) :
-    Cap (load G T j₀ (fun _ => 1)) 2 ((4119000000/(l:ℚ)^2)*coeff (B₀.chart E) G 2) := by
-  have hc : r.c+1 ≤ 117500 := by have := hr.tight; omega
+    Cap (load G T j₀ (fun _ => 1)) 2 ((4075000000/(l:ℚ)^2)*coeff (B₀.chart E) G 2) := by
+  have hc : r.c+1 ≤ 117540 := by have := hr.tight; omega
   let M := Pole.mover d A₀
   have hM : Normal d M := Pole.mover_normal d A₀
   have h₀ : M.value = 0 := rfl
@@ -269,9 +269,9 @@ theorem Trace.graph_trim [CharP E 2130706433]
     apply (hm z hz).unit
     change eval _ (Pole.sep A₀ * Pole.sep A₀) = 0
     rw [map_mul,he',zero_mul]
-  have hs₁ : (scalarMotion d R).Small B₀.S 500 := by
+  have hs₁ : (scalarMotion d R).Small B₀.S 510 := by
     rw [he.first];exact hLaw.first (by decide) (by omega)
-  have hs₂ : (scalarMotion d R).Small B₀.T 213 := by
+  have hs₂ : (scalarMotion d R).Small B₀.T 217 := by
     rw [he.second];exact hLaw.second (by omega)
   have hreg' (z : K) (hz : z ∈ T) : (scalarMotion d R).Regular d (j₀ z) :=
     (hjet.aligned z hz).full_regular (by rw [←aeval_eq_eval];exact hh.sites z hz R hR) (hreg z hz)
@@ -308,10 +308,10 @@ theorem Trace.graph_trim [CharP E 2130706433]
       hjet.char b ι (ν Polynomial.X) (y:=r.x) (by omega) (by omega)).mp h')
   obtain ⟨L,hL,hcost,haux,hsep⟩ := Shadow.graph_separate hh.prime hh.dim_eq hR hR' hst he (by omega) hs' (by omega)
     hU hi hu hs hb' hw hv hV hVd hVw hU' hmem
-  have hgd : affineDegree G ≤ 1921000 := by
+  have hgd : affineDegree G ≤ 1958912 := by
     refine (joint_degree hh.dim_eq hU hU' hV hmem).trans ?_
-    exact_mod_cast (Nat.mul_le_mul hdeg hVd).trans (by decide : 251*7652 ≤ 1921000)
-  have hpd := active_partial (hdeg.trans_lt (by decide : 251 < 2130706433)) hi
+    exact_mod_cast (Nat.mul_le_mul hdeg hVd).trans (by decide : 256*7652 ≤ 1958912)
+  have hpd := active_partial (hdeg.trans_lt (by decide : 256 < 2130706433)) hi
   let Y₀ := T.filter (fun z => eval (j₀ z) L ≠ 0)
   have hy : Y₀ ⊆ T := filter_subset _ _
   have hj := hjet.sub hy (le_refl 3)
@@ -379,21 +379,21 @@ variable {X₀ Y₀ : MvPolynomial Coord E} {c : ℚ} {w₂ : ℕ}
 theorem Heavy.pick_fast [CharP E 2130706433]
     (hh : Heavy B₀ G T j₀ s v₀ l c 34000) (he : Speeds B₀ l s v₀)
     (hj : JetData f ι u d j₀ T 3 n)
-    (hs : 394 ≤ s) (hv : 169 ≤ v₀) (hd : NaturalDeriv k d)
-    (hu : Law U 3 b₀ w₀) (hi : 3 ∈ U.vars) (hb' : b₀ ≤ 251) (hw' : w₀ ≤ 109)
+    (hs : 400 ≤ s) (hv : 169 ≤ v₀) (hd : NaturalDeriv k d)
+    (hu : Law U 3 b₀ w₀) (hi : 3 ∈ U.vars) (hb' : b₀ ≤ 256) (hw' : w₀ ≤ 111)
     (hU : PolyBox k w₁ U) (hu' : w₁ ≤ 1100000000) (hUg : U ∈ G)
-    (mode : (b₀ ≤ 198 ∧ w₀ ≤ 87) ∨ ∃ X₀ Y₀ w₂, Bounds X₀ Y₀ ∧ Y₀ ≠ 0 ∧
+    (mode : (b₀ ≤ 201 ∧ w₀ ≤ 88 ∧ 2*(w₀-3)+1 ≤ v₀) ∨ ∃ X₀ Y₀ w₂, Bounds X₀ Y₀ ∧ Y₀ ≠ 0 ∧
       PolyBox k w₂ Y₀ ∧ w₂ ≤ 1100000000 ∧
       ∀ z ∈ T, 24 * eval (j₀ z) X₀ = eval (j₀ z) Y₀ * d (j₀ z 3)) :
-    ∃ (A₀ : Pole.Driver E), ∃ R L b₁ a, Law R 3 b₁ a ∧ b₁ ≤ 251 ∧ a ≤ 109 ∧
+    ∃ (A₀ : Pole.Driver E), ∃ R L b₁ a, Law R 3 b₁ a ∧ b₁ ≤ 256 ∧ a ≤ 111 ∧
       R ∈ G ∧ pderiv 3 R ∉ G ∧ ShortEq k R ∧
       Pole.Data A₀ (s/2) ((v₀+1)/2) ∧ (Pole.mover d A₀).Small B₀.S s ∧ (Pole.mover d A₀).Small B₀.T v₀ ∧
       L ∉ G ∧ Tariff B₀ s v₀ L 2 ∧
       ∀ z ∈ T, eval (j₀ z) L ≠ 0 → eval (j₀ z) (pderiv 3 R) ≠ 0 ∧ (Pole.mover d A₀).Regular d (j₀ z) := by
   have small (R : MvPolynomial Coord E) (b₁ a : ℕ) (hf : Law R 3 b₁ a)
-      (hb₁ : b₁ ≤ 198) (ha₁ : a ≤ 87) (hmem : R ∈ G) (hunk : pderiv 3 R ∉ G)
+      (hb₁ : b₁ ≤ 201) (ha₁ : a ≤ 88 ∧ 2*(a-3)+1 ≤ v₀) (hmem : R ∈ G) (hunk : pderiv 3 R ∉ G)
       (hRk : ShortEq k R) :
-      ∃ (A₀ : Pole.Driver E), ∃ R L b₁ a, Law R 3 b₁ a ∧ b₁ ≤ 251 ∧ a ≤ 109 ∧
+      ∃ (A₀ : Pole.Driver E), ∃ R L b₁ a, Law R 3 b₁ a ∧ b₁ ≤ 256 ∧ a ≤ 111 ∧
       R ∈ G ∧ pderiv 3 R ∉ G ∧ ShortEq k R ∧
       Pole.Data A₀ (s/2) ((v₀+1)/2) ∧ (Pole.mover d A₀).Small B₀.S s ∧ (Pole.mover d A₀).Small B₀.T v₀ ∧
       L ∉ G ∧ Tariff B₀ s v₀ L 2 ∧
@@ -415,12 +415,12 @@ theorem Heavy.pick_fast [CharP E 2130706433]
   · have hm := has_variable hh.prime.ne_top hY hy
     let i := Y₀.vars.max' hm
     have hi' : i ∈ Y₀.vars := max'_mem _ _
-    have hlaw : Law Y₀ i 197 84 :=
+    have hlaw : Law Y₀ i 200 84 :=
       ⟨total_of_cap hh₁.lead,hh₁.endCap,fun _ ha => le_max' _ _ ha⟩
     obtain ⟨F,k',t,hF,_,h₁,h₂,h₃,h₄⟩ :=
-      hlaw.trace hi' (Derived.base (d:=d) (H:=Y₀)) (by decide : 197 < 2130706433) hh.prime.ne_top hY
+      hlaw.trace hi' (Derived.base (d:=d) (H:=Y₀)) (by decide : 200 < 2130706433) hh.prime.ne_top hY
     obtain ⟨R,a,hf,hf',hder,hmem,hunk⟩ := hh.prolonged he hj.aligned (by decide) hF h₂ h₃ h₄
-    exact small R 197 a hf (by decide) (by omega) hmem hunk
+    exact small R 200 a hf (by decide) (by omega) hmem hunk
       (hder.graph_short hd hy' hy'' (hlaw.ordinary.trans (by decide)))
   obtain ⟨R,a,hf,hf',hder,hmem,hunk⟩ :=
     hh.full he hj.aligned (by omega) hu hi (by omega : b₀<2130706433) hUg
@@ -441,19 +441,19 @@ theorem JetData.graph_reduced [CharP E 2130706433]
     (he : Speeds B₀ l s v₀) (hι : ι = (lifted E).comp κ₀) (hd' : NaturalDeriv k d)
     (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
     (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
-    (hmax : r.surface ≤ 75122) (hl : l ≤ 34000) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
-    (hs : 394 ≤ s) (hv : 169 ≤ v₀) (hs' : s ≤ 395)
-    (hu : Law U 3 b₀ w₀) (mode : (b₀ ≤ 198 ∧ w₀ ≤ 87) ∨ ∃ X₀ Y₀ w₂, Bounds X₀ Y₀ ∧ Y₀ ≠ 0 ∧
+    (hmax : r.surface ≤ 75164) (hl : l ≤ 34000) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
+    (hs : 400 ≤ s) (hv : 169 ≤ v₀) (hs' : s ≤ 400)
+    (hu : Law U 3 b₀ w₀) (mode : (b₀ ≤ 201 ∧ w₀ ≤ 88 ∧ 2*(w₀-3)+1 ≤ v₀) ∨ ∃ X₀ Y₀ w₂, Bounds X₀ Y₀ ∧ Y₀ ≠ 0 ∧
       PolyBox k w₂ Y₀ ∧ w₂ ≤ 1100000000 ∧
       ∀ z ∈ T, 24 * eval (j₀ z) X₀ = eval (j₀ z) Y₀ * d (j₀ z 3))
-    (hi : 3 ∈ U.vars) (hb' : b₀ ≤ 251) (hw' : w₀ ≤ 109) (hq : Prime U)
+    (hi : 3 ∈ U.vars) (hb' : b₀ ≤ 256) (hw' : w₀ ≤ 111) (hq : Prime U)
     (hU : PolyBox k w₁ U) (hu' : w₁ ≤ 1100000000)
     (haux : ∃ V, V ∉ Ideal.span {U} ∧ V.totalDegree ≤ 7652 ∧ WeightCap Fin.val 3284 V ∧
       ShortEq k V ∧ ∀ z ∈ T, eval (j₀ z) V = 0) :
-    RateCap (B₀.chart E) (Ideal.span {U}) T j₀ (fun _ => 1) 2 (4120000000/(l:ℚ)^2) := by
+    RateCap (B₀.chart E) (Ideal.span {U}) T j₀ (fun _ => 1) 2 (4076000000/(l:ℚ)^2) := by
   obtain ⟨V,hV,hVd,hVw,hVk,hVz⟩ := haux
   have hc' := hr.bounds.2.2.2.1
-  have hc : r.c+1 ≤ 117500 := by have := hr.tight; omega
+  have hc : r.c+1 ≤ 117540 := by have := hr.tight; omega
   have hβ := hr.bounds.2.2.2.2.2.2.2.2.2.1
   obtain ⟨hcost,_,hend⟩ := Trace.graph_costs (l:=l) hc
   intro P hP hprime hdim
@@ -474,7 +474,7 @@ theorem JetData.graph_reduced [CharP E 2130706433]
       (fun z hz => hrel z (hW hz)) hr (by omega) (by omega)
   have hbase := hP (Ideal.mem_span_singleton_self U)
   rw [←load_incident]
-  have hdir : 4119000000/(l:ℚ)^2 ≤ 4120000000/(l:ℚ)^2 :=
+  have hdir : 4075000000/(l:ℚ)^2 ≤ 4076000000/(l:ℚ)^2 :=
     div_le_div_of_nonneg_right (by norm_num) (by positivity)
   by_cases hh : Cap (load P W₀ j₀ (fun _ => 1)) 2 (A₀*M₀)
   · exact cap_mono hh (fun _ => le_rfl) (mul_le_mul_of_nonneg_right (hcost.trans hdir) hm)

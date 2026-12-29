@@ -109,30 +109,30 @@ open ProximityPrize.Benchmark Koala73.Protocol
 variable {fam : Family} {ρ : K →+* k} {z : K}
 
 structure TwoSurpluses : Prop where
-  one : 262144*cost 7619 3284 3284 5645 + 41783517558049732789 ≤
-    columns 7619 3284 3284 131071 (5645*178334)
-  two : 3*columns 148213 20813 20813 131071 (110060*178334) +
-    3*columns 146311 18851 18851 131071 (110060*178334) +
-    3*columns 144293 16757 16757 131071 (110060*178334) +
-    3*columns 142131 14495 14495 131071 (110060*178334) +
-    3*columns 139780 12003 12003 131071 (110060*178334) +
-    3*columns 137166 9164 9164 131071 (110060*178334) +
-    3*columns 134148 5673 5673 131071 (110060*178334) +
-    262144*cost 148213 63000 63000 110060 + 113856069239357640381251044 ≤
-    columns 148213 63000 63000 131071 (110060*178334) + 3*columns 146311 20813 20813 131071 (110060*178334) +
-    3*columns 144293 18851 18851 131071 (110060*178334) +
-    3*columns 142131 16757 16757 131071 (110060*178334) +
-    3*columns 139780 14495 14495 131071 (110060*178334) +
-    3*columns 137166 12003 12003 131071 (110060*178334) +
-    3*columns 134148 9164 9164 131071 (110060*178334) +
-    3*columns 130356 5673 5673 131071 (110060*178334) +
+  one : 262144*cost 7619 3284 3284 5645 + 41442846052327206189 ≤
+    columns 7619 3284 3284 131071 (5645*178324)
+  two : 3*columns 148213 20813 20813 131071 (110060*178324) +
+    3*columns 146311 18851 18851 131071 (110060*178324) +
+    3*columns 144293 16757 16757 131071 (110060*178324) +
+    3*columns 142131 14495 14495 131071 (110060*178324) +
+    3*columns 139780 12003 12003 131071 (110060*178324) +
+    3*columns 137166 9164 9164 131071 (110060*178324) +
+    3*columns 134148 5673 5673 131071 (110060*178324) +
+    262144*cost 148213 63000 63000 110060 + 112948728605777584662682644 ≤
+    columns 148213 63000 63000 131071 (110060*178324) + 3*columns 146311 20813 20813 131071 (110060*178324) +
+    3*columns 144293 18851 18851 131071 (110060*178324) +
+    3*columns 142131 16757 16757 131071 (110060*178324) +
+    3*columns 139780 14495 14495 131071 (110060*178324) +
+    3*columns 137166 12003 12003 131071 (110060*178324) +
+    3*columns 134148 9164 9164 131071 (110060*178324) +
+    3*columns 130356 5673 5673 131071 (110060*178324) +
     262144*18698897990438665334
 
-theorem step_scalar {r a b n : ℕ} {s : ℚ} (he : 47263*s=(r:ℚ))
-    (hh : a+r ≤ b) (ht : b ≤ a+47263*n) : s ≤ (n:ℚ) := by
-  apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<47263)
+theorem step_scalar {r a b n : ℕ} {s : ℚ} (he : 47253*s=(r:ℚ))
+    (hh : a+r ≤ b) (ht : b ≤ a+47253*n) : s ≤ (n:ℚ) := by
+  apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<47253)
   rw [he]
-  have hx : r ≤ 47263*n := Nat.le_of_add_le_add_left (hh.trans ht)
+  have hx : r ≤ 47253*n := Nat.le_of_add_le_add_left (hh.trans ht)
   exact_mod_cast hx
 
 variable [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
@@ -143,18 +143,18 @@ def long_supply (h : TwoSurpluses) (ρ : K →+* k) (fam : Family) (hdeg : ∀ {
   proper := fun j _ => tier_stage ρ fam hdeg 110060 148213 63000 j
   rows := fun _ _ _ _ => Submodule.subset_span trivial
   lower := by
-    have hr := Aster71.Contact.ScalarLongCut.corner_bound (grid ρ) (word ρ fam) 131071 (110060*178334)
+    have hr := Aster71.Contact.ScalarLongCut.corner_bound (grid ρ) (word ρ fam) 131071 (110060*178324)
     rw [IRSProfile.card_index] at hr
-    have ht : finrank k (vault (grid ρ) (word ρ fam) 110060 148213 63000 63000 131071 (110060*178334)) ≤
-        47263*∑ j ∈ range 148213,finrank E (tier E ρ fam 110060 148213 63000 j) := by
+    have ht : finrank k (vault (grid ρ) (word ρ fam) 110060 148213 63000 63000 131071 (110060*178324)) ≤
+        47253*∑ j ∈ range 148213,finrank E (tier E ρ fam 110060 148213 63000 j) := by
       apply tally (fun n => finrank k (vault (grid ρ) (word ρ fam) 110060 148213 63000 63000 131071 n))
-        (fun j => finrank E (tier E ρ fam 110060 148213 63000 j)) (110060*178334) 47263 148213
+        (fun j => finrank E (tier E ρ fam 110060 148213 63000 j)) (110060*178324) 47253 148213
       · rw [vault_zero,finrank_bot]
       · exact fun j i hi => strata_step hi
       obtain ⟨z,hz,_⟩ := fam.pair
       rw [(tier_stage ρ fam hdeg 110060 148213 63000 148213).small (Nat.lt_succ_self _) ⟨z,hz⟩,finrank_bot]
     have hx := h.two
-    exact step_scalar (r:=113856069239357640381251044) (a:=0) (b:=finrank k (vault (grid ρ) (word ρ fam) 110060 148213 63000 63000 131071 (110060*178334))) (by unfold longSum;norm_num) (by omega) (by simpa using ht)
+    exact step_scalar (r:=112948728605777584662682644) (a:=0) (b:=finrank k (vault (grid ρ) (word ρ fam) 110060 148213 63000 63000 131071 (110060*178324))) (by unfold longSum;norm_num) (by omega) (by simpa using ht)
 
 def short_supply (h : TwoSurpluses) (ρ : K →+* k) (fam : Family) (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 131071) :
     Supply fam.labels (fieldJet E ρ fam) 7619 3284 7619

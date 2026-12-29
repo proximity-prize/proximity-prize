@@ -418,12 +418,28 @@ theorem weighed_singleton (P : MvPolynomial Coord E) :
   · exact Finset.sup_le_iff.mpr (WeightCap.of_total le_rfl)
   exact total_of_cap (Finset.sup_le_iff.mp le_rfl)
 
+theorem quad_active17 [CharP E 2130706433] (hw : WeightCap Fin.val 6 H) (hb : H.totalDegree ≤ 17) :
+    active (pd 3 (pd 3 H)) 0 ∧ active (middle H) 2 ∧ active (rootPart H) 2 := by
+  obtain ⟨h₁,h₂,h₃⟩ := quad_ranges hw (by decide)
+  obtain ⟨h₄,h₅,h₆⟩ := quad_ranges (WeightCap.of_total hb) (by decide)
+  have ha : active (pd 3 (pd 3 H)) 0 := active_of_cap h₁
+  have hb' : active (middle H) 2 := by
+    apply derivative_axis (lt_of_le_of_lt ((degreeOf_le_totalDegree _ _).trans (total_of_cap h₅)) (by decide))
+    rw [middle,map_sub,pderiv_mul,ha.silent (show (0:Coord)<3 by decide)]
+    simp
+  refine ⟨ha,hb',derivative_axis (lt_of_le_of_lt
+    ((degreeOf_le_totalDegree _ _).trans (total_of_cap h₆)) (by decide)) ?_⟩
+  simp only [rootPart,map_sub,map_add,pderiv_mul,hb'.silent (show (2:Coord)<3 by decide),
+    ha.silent (show (0:Coord)<3 by decide),pderiv_X_self]
+  unfold middle
+  ring
+
 theorem Flow.rapid [CharP Φ 2130706433] [CharP E 2130706433]
     (hp : Banner.principal φ H) (hφ : Fractions φ.toRingHom) (hH : φ (pd 3 H) ≠ 0)
     (hd : H.degreeOf 3 = 2) (ha₀ : pd 3 (pd 3 H) ≠ 0)
     (hf : Flow φ d₀ D₀) (hz : D₀ z=0) (ht : Transcendental (base φ 2) z)
     (hs : axis φ 2 ∈ IntermediateField.adjoin (base φ 2) {z})
-    (hw : WeightCap Fin.val 6 H) (hb : H.totalDegree ≤ b) (hbl : 8 ≤ b) (hbh : b ≤ 16) :
+    (hw : WeightCap Fin.val 6 H) (hb : H.totalDegree ≤ b) (hbl : 8 ≤ b) (hbh : b ≤ 17) :
     ∃ R V, Rapid d₀ H b R V := by
   let G := pd 3 H
   let A := pd 3 G
@@ -440,7 +456,7 @@ theorem Flow.rapid [CharP Φ 2130706433] [CharP E 2130706433]
     have hu := degreeOf_pderiv_le_sub_one 3 H
     unfold G;omega
   have hh' : G=A*TT+B := by unfold B A G middle;ring
-  obtain ⟨hA,hB,hC⟩ := quad_active hw (hb.trans (by omega))
+  obtain ⟨hA,hB,hC⟩ := quad_active17 hw (hb.trans (by omega))
   have hAn : φ A≠0 := low_ne hp hH (hA.weaken (by decide)) ha₀
   have hΔ : active Δ 2 := by
     rw [show Δ=B*B-A*C₀ by unfold Δ;ring]

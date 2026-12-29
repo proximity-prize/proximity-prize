@@ -221,7 +221,7 @@ def Block.passesC (b u a w z l d c i : ℕ) (x : Block) :=
   let j := x.top
   let δ := x.charge
   decide (d≤e ∧ (i=131071*b ∨ 132078*b≤ i) ∧ max i (132078*b)≤j ∧
-    e*(j+178334-131071)+j+131071*(a-b)≤m*178334) &&
+    e*(j+178324-131071)+j+131071*(a-b)≤m*178324) &&
     cornerC b u a w z l m e δ c i 0 && cornerC b u a w z l m e δ c (max i (132078*b)) 1007 &&
     cornerC b u a w z l m e δ c j 0 && cornerC b u a w z l m e δ c j 1007 &&
     meterTestC b u a w z m e δ
@@ -239,7 +239,7 @@ theorem Block.soundC {x : Block} (p : PageC b u a w z l d c)
   change L≤j at hr
   have ha : allowed 131071 j m e := ⟨by decide,(Nat.le_add_right ..).trans hk⟩
   have hw : L+131071*(a-b)≤limitAt (131071+h) L m e := by
-    have hv := Nat.mul_le_mul_left e (show L+178334-(131071+h)≤j+178334-131071 by omega)
+    have hv := Nat.mul_le_mul_left e (show L+178324-(131071+h)≤j+178324-131071 by omega)
     unfold limitAt
     omega
   exact ⟨m,e,δ,he,allowed_page ha hr hh,meter_soundC hm,p.large,p.residual,p.labels,hw,
@@ -248,7 +248,7 @@ theorem Block.soundC {x : Block} (p : PageC b u a w z l d c)
       (corner_soundC p.large p.residual h₃) hh hl hr hd⟩
 
 def PlanC (b u : ℕ) := ∃ a w z l d c,PageC b u a w z l d c ∧
-  ∀ h L,h≤1007 → (131071+h)*b≤L → L≤(b+u)*178334 → FundsC b u a w z l d c L h
+  ∀ h L,h≤1007 → (131071+h)*b≤L → L≤(b+u)*178324 → FundsC b u a w z l d c L h
 
 def CoverageC (b u a w z l d c i j : ℕ) :=
   ∀ h L,h≤1007 → (131071+h)*b≤L → i≤L → L<j → FundsC b u a w z l d c L h
@@ -279,7 +279,7 @@ theorem CoverageC.join (h₀ : CoverageC b u a w z l d c i j) (h₁ : CoverageC 
   exact h₁ h L hh hd he hr
 
 theorem assembleC (p : PageC b u a w z l d c)
-    (hg : CoverageC b u a w z l d c (131071*b) ((b+u)*178334+1)) : PlanC b u := by
+    (hg : CoverageC b u a w z l d c (131071*b) ((b+u)*178324+1)) : PlanC b u := by
   refine ⟨a,w,z,l,d,c,p,fun h L hh hd hr => hg h L hh hd ?_ (Nat.lt_succ_of_le hr)⟩
   exact (Nat.mul_le_mul_right b (Nat.le_add_right ..)).trans hd
 
@@ -340,7 +340,7 @@ theorem rejectC {z₀ : ℕ} (hh : Full family J H b u₁ I₀) (g : Concrete k�
     (page : PageC b u₁ a w z₀ l e c)
     (hs : Suitable b u₁ a w l e (Banner.width H) n r)
     (hd : d≤1007) (he : e≤m)
-    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47263*j+d*i≤r → hazard u₁*j≤m →
+    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47253*j+d*i≤r → hazard u₁*j≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
     False := by
   obtain ⟨k,y,hu,hy,ho⟩ := hs
@@ -353,7 +353,7 @@ theorem rejectC {z₀ : ℕ} (hh : Full family J H b u₁ I₀) (g : Concrete k�
   have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
   have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
   have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-  obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47263:ℕ)≤κ)
+  obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47253:ℕ)≤κ)
     h₂ hμ.le h₃ h₄ hij
   exact ht z hz i j h₅ h₆
 

@@ -162,24 +162,24 @@ theorem hybrid_reject (τ : Swell.Trace ρ fam D S) (hh : Rich fam jets R H n)
 
 structure Joined (b u n A U L h : ℕ) : Prop where
   witness : ∃ (a w l m e M r p q δ δ₀ x : ℕ) (o : Tiers),
-    0<r ∧ M≤186 ∧ w≤a ∧ w-u≤a-b ∧ a≤l ∧
+    0<r ∧ M≤190 ∧ w≤a ∧ w-u≤a-b ∧ a≤l ∧
     TwinMeter b u a w m e A U M r p q δ ∧
     Allows b u 0 0 n x ∧ o.test b u a w l e x (w/3) (2*w/3)=true ∧
     Biv.allowed (131071+h) L m e ∧ L+131071*(a-b)≤limitAt (131071+h) L m e ∧
     Good b u a w l m e δ₀ o.cap L h ∧
     0<p ∧ 262144*δ+q*(132078*degBox A U) ≤
-          p*(262144*δ₀)+q*((M*178334-r*(L+1007*b))*sizeBox A U)
+          p*(262144*δ₀)+q*((M*178324-r*(L+1007*b))*sizeBox A U)
 
 structure JointSeed (b u n A U : ℕ) : Prop where
-  reduced : A+b≤251 ∧ U+u≤109
-  tall : Below b u (251+b) (109+u) n
-  care : ∀ L h, h≤1007 → (131071+h)*b≤L → L≤(b+u)*178334 → Joined b u n A U L h
+  reduced : A+b≤256 ∧ U+u≤111
+  tall : Below b u (256+b) (111+u) n
+  care : ∀ L h, h≤1007 → (131071+h)*b≤L → L≤(b+u)*178324 → Joined b u n A U L h
 
 theorem JointSeed.seed (src : Source ρ fam R E) (h : Rich fam jets R H n)
     (fit : Fits fam 132078) (τ : Swell.Trace ρ fam D S)
     (s : JointSeed H.totalDegree (Raw.index H) n A U) :
     ∃ F : Form k, Seed fam jets (H*F) ∧ F.totalDegree ≤ A ∧ Raw.index F ≤ U := by
-  by_cases ht : (H.totalDegree+Raw.index H)*178334 ≤ altitude 132078 H
+  by_cases ht : (H.totalDegree+Raw.index H)*178324 ≤ altitude 132078 H
   · exact False.elim (s.tall.sound.not_ge (tall_cost h src ht le_rfl fit).le)
   let d := 131071+D.natDegree
   let L₀ := altitude d H
@@ -191,18 +191,18 @@ theorem JointSeed.seed (src : Source ρ fam R E) (h : Rich fam jets R H n)
   let cap := limitAt d L₀ m e+D.natDegree*a
   have hrank := hybrid_rank hm h.toAtom hμ IRSProfile.card_index d cap
   let v := ∑ i,shortCost A U (M-r*μ i)
-  have he : v < columns A U U 132078 (M*178334-r*altitude 132078 H) := by
+  have he : v < columns A U U 132078 (M*178324-r*altitude 132078 H) := by
     by_contra! hle
-    have hcol := (linear_lower A U 132078 (M*178334-r*altitude 132078 H)).trans
+    have hcol := (linear_lower A U 132078 (M*178324-r*altitude 132078 H)).trans
       (Nat.add_le_add_right hle _)
-    have hshift := Nat.sub_le_sub_left (Nat.mul_le_mul_left r (rise τ.wide H)) (M*178334)
+    have hshift := Nat.sub_le_sub_left (Nat.mul_le_mul_left r (rise τ.wide H)) (M*178324)
     have hv := Nat.mul_le_mul_left q ((Nat.mul_le_mul_right (sizeBox A U) hshift).trans hcol)
     rw [mul_add q] at hv
     have hb : ∑ i,leftRank H a w d cap (m-e*μ i) (grid ρ i) (word ρ fam i) ≤
         262144*δ₀ := by
       apply Nat.le_of_mul_le_mul_left _ hp
       unfold v at hv
-      change q*((M*178334-r*(L₀+1007*H.totalDegree))*sizeBox A U) ≤ q*(∑ i,shortCost A U (M-r*μ i))+q*(132078*degBox A U) at hv
+      change q*((M*178324-r*(L₀+1007*H.totalDegree))*sizeBox A U) ≤ q*(∑ i,shortCost A U (M-r*μ i))+q*(132078*degBox A U) at hv
       omega
     obtain ⟨g⟩ := src.table
     have hz := hybrid_reject (b:=cap) τ h g hm.degree hx htest hμ had rfl
@@ -221,10 +221,10 @@ theorem JointSeed.seed (src : Source ρ fam R E) (h : Rich fam jets R H n)
       rw [pow_succ',mul_assoc,altitude_mul hH (mul_ne_zero (pow_ne_zero _ hH) h0),
         ih, Nat.succ_mul]
       omega
-  have hf : altitude 132078 (H^r*F) < M*178334 := by
+  have hf : altitude 132078 (H^r*F) < M*178324 := by
     rw [hx]
     omega
-  have hk : altitude 132078 (H*F) < M*178334 := by
+  have hk : altitude 132078 (H*F) < M*178324 := by
     rw [altitude_mul hH h0]
     have := Nat.mul_le_mul_right (altitude 132078 H) (show 1≤r from hr)
     omega
@@ -244,7 +244,7 @@ theorem JointSeed.seed (src : Source ρ fam R E) (h : Rich fam jets R H n)
   intro z hz
   have hv : eval (jets z) (toE (H^r*F)) = 0 := by
     rw [←aeval_eq_eval,←thick_one]
-    exact sample_order (j:=0) (g:=46256) hz (fit z hz) (by decide)
+    exact sample_order (j:=0) (g:=46246) hz (fit z hz) (by decide)
       (by rw [mul_zero,add_zero];exact hf) had
   rw [map_mul,map_pow,eval_mul,eval_pow] at hv
   rw [map_mul,eval_mul]
@@ -311,12 +311,12 @@ theorem Good.trapezoidAffine {slope : ℕ} (hs : Biv.allowed 131071 j m e)
 def Bridge.test (b u n A U i : ℕ) (y : Bridge) :=
   let ⟨j,a,w,l,m,e,M,r,p,q,δ,δ₀,x,o⟩ := y
   let slope := (q*r*massFast A U + 262144*p - 1) / (262144*p)
-  decide (0<r ∧ M≤186 ∧ w≤a ∧ w-u≤a-b ∧ a≤l ∧ U≤A ∧
+  decide (0<r ∧ M≤190 ∧ w≤a ∧ w-u≤a-b ∧ a≤l ∧ U≤A ∧
     (i=131071*b ∨ 132078*b≤ i) ∧ max i (132078*b)≤j ∧
-    e*(j+178334-131071)+j+131071*(a-b)≤m*178334 ∧
+    e*(j+178324-131071)+j+131071*(a-b)≤m*178324 ∧
     Allows b u 0 0 n x ∧ 0<p ∧
     262144*δ+q*(132078*degFast A U)+q*r*(1007*b)*massFast A U ≤
-      p*(262144*δ₀)+q*(M*178334*massFast A U)) &&
+      p*(262144*δ₀)+q*(M*178324*massFast A U)) &&
     o.test b u a w l e x (w/3) (2*w/3) &&
     corner b u a w l m e (δ₀ + slope * i) o.cap i 0 &&
     corner b u a w l m e (δ₀ + slope * max i (132078*b)) o.cap (max i (132078*b)) 1007 &&
@@ -334,7 +334,7 @@ theorem Bridge.sound {y : Bridge} (hy : y.test b u n A U i=true) (hh : h≤1007)
   change L≤j at hr
   have had : Biv.allowed 131071 j m e := ⟨by decide,(Nat.le_add_right ..).trans hk⟩
   have hb : L+131071*(a-b)≤limitAt (131071+h) L m e := by
-    have hv := Nat.mul_le_mul_left e (show L+178334-(131071+h)≤j+178334-131071 by omega)
+    have hv := Nat.mul_le_mul_left e (show L+178324-(131071+h)≤j+178324-131071 by omega)
     unfold limitAt
     omega
   refine ⟨a,w,l,m,e,M,r,p,q,δ,δ₀ + slope * L,x,o,ht,hM,hw,hu,ha,twinMeterTest.sound hm,hx,ho,
@@ -351,11 +351,11 @@ theorem Bridge.sound {y : Bridge} (hy : y.test b u n A U i=true) (hh : h≤1007)
     have hmul := Nat.mul_le_mul_right L hdiv
     have h1 : p*(262144*slope)*L = p*(262144*(slope*L)) := by ring
     omega
-  have hsub : M*178334 ≤ (M*178334 - r*(L+1007*b)) + r*(L+1007*b) := by omega
+  have hsub : M*178324 ≤ (M*178324 - r*(L+1007*b)) + r*(L+1007*b) := by omega
   have hqsub := Nat.mul_le_mul_left q (Nat.mul_le_mul_right (massFast A U) hsub)
   have heq1 : p*(262144*(δ₀ + slope*L)) = p*(262144*δ₀) + p*(262144*(slope*L)) := by ring
-  have heq2 : q*(((M*178334 - r*(L+1007*b)) + r*(L+1007*b))*massFast A U) =
-      q*((M*178334 - r*(L+1007*b))*massFast A U) + q*r*massFast A U * L + q*r*(1007*b)*massFast A U := by ring
+  have heq2 : q*(((M*178324 - r*(L+1007*b)) + r*(L+1007*b))*massFast A U) =
+      q*((M*178324 - r*(L+1007*b))*massFast A U) + q*r*massFast A U * L + q*r*(1007*b)*massFast A U := by ring
   rw [deg_fast hU,mass_fast hU]
   omega
 
@@ -390,7 +390,7 @@ theorem Band.append (s : Band b u n A U i j) (t : Band b u n A U j l) :
   exact t _ _ hh hj hl hd
 
 theorem bridged (hy : Band b u n A U (131071*b) j)
-    (ht : (A+b≤251 ∧ U+u≤109) ∧ Tests.Below b u (251+b) (109+u) n ∧ (b+u)*178334<j) :
+    (ht : (A+b≤256 ∧ U+u≤111) ∧ Tests.Below b u (256+b) (111+u) n ∧ (b+u)*178324<j) :
     JointSeed b u n A U :=
   ⟨ht.1,ht.2.1,fun L h hh hd hl => hy L h hh
     ((Nat.mul_le_mul_right b (Nat.le_add_right ..)).trans hd) (hl.trans_lt ht.2.2) hd⟩

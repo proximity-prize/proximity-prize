@@ -51,7 +51,7 @@ def horizontal (b u : ℕ) :=
   if u=5 then b-1 else max (2*(b-1)) ((33*(2*u-5)+19)/20)
 def radius (u : ℕ) := if u=5 then 2 else 1
 def hazard (u : ℕ) := if u=5 then 1 else 2
-def rate (b u : ℕ) := if u=5 then 117485 else freshRate b (horizontal b u)
+def rate (b u : ℕ) := if u=5 then 117540 else freshRate b (horizontal b u)
 def floorCash (u : ℕ) : ℕ := if u=6 then 60000000000 else 90000000000
 
 theorem bounds (h : core b u₁) :
@@ -228,14 +228,14 @@ theorem simple_surface (hm : Model B₁ H b 5) (g : Concrete k₀ family J)
     (hx : Tile B₁ s 3) (hb : b-1≤s)
     (ht : I₀⊆family.labels) (hh : ∀ z∈I₀,eval (J z) H=0)
     (he : ∀ z∈I₀,eval (J z) (pderiv 3 H)≠0) :
-    RateCap (B₁.chart E) (Ideal.span {H}) I₀ J (fun _ => 1) 1 (117485/(6:ℚ)) ∧
-    RateCap (B₁.chart E) (Ideal.span {H}) I₀ J (fun _ => 1) 2 (117485^2/(6:ℚ)^2) := by
+    RateCap (B₁.chart E) (Ideal.span {H}) I₀ J (fun _ => 1) 1 (117540/(6:ℚ)) ∧
+    RateCap (B₁.chart E) (Ideal.span {H}) I₀ J (fun _ => 1) 2 (117540^2/(6:ℚ)^2) := by
   have h₁ := g.rates.bounds.2.2.2.1
   have h₂ := g.rates.bounds.2.2.2.2.2.2.2.2.2.1
   have hc := Coast.simple_curve (g.jets.sub ht (le_refl 3)) hm.law hx.speed hb hh he g.rates
     (by omega) (by omega)
-  have hy : (g.rate.c:ℚ)+1≤117485 := by exact_mod_cast g.rates.bounds.2.2.2.2.1
-  have hy' : (g.rate.c:ℚ)≤117485 := by linarith
+  have hy : (g.rate.c:ℚ)+1≤117540 := by exact_mod_cast g.rates.bounds.2.2.2.2.1
+  have hy' : (g.rate.c:ℚ)≤117540 := by linarith
   constructor
   · exact hc.mono (div_le_div_of_nonneg_right hy' (by positivity))
   refine (hc.surface (by omega) hx.speed.pos).mono ?_
@@ -248,7 +248,7 @@ theorem tile_rates (h : Full family J H b u₁ I₀) (g : Concrete k₀ family J
     (hp : core b u₁) (hx : Tile B₁ (horizontal b u₁) (vertical u₁))
     (ht₀ : 1 < I₀.card) (ht : 13700000000000*(vertical u₁)^2*b < I₀.card) (hr : ShortEq k₀ H)
     (he : ∀ z∈I₀,eval (J z) (pderiv 3 H)≠0) :
-    B₁.Scene H I₀ J (fun _ => 1) (((rate b u₁:ℚ)^2)/(6:ℚ)^2) (117485/(6:ℚ)) := by
+    B₁.Scene H I₀ J (fun _ => 1) (((rate b u₁:ℚ)^2)/(6:ℚ)^2) (117540/(6:ℚ)) := by
   obtain ⟨_,hb,_,_,_,hv,hs,_,hw,hg⟩ := bounds hp
   have hm := h.model hx.toRoom
   have h₁ : ∀ z∈I₀,H∈thick (J z) 1 := fun z hz => by
@@ -363,7 +363,7 @@ theorem regular (h : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     (hp : core b u₁) (hr : ShortEq k₀ H)
     (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom) :
     ∃ (B₁ : Box Coord) (v₀ : K → Scale Φ),Tile B₁ (horizontal b u₁) (vertical u₁) ∧
-      Setting B₁ H φ b u₁ 6 (clearSet H J I₀) J v₀ ((rate b u₁:ℚ)^2) (117485/6) := by
+      Setting B₁ H φ b u₁ 6 (clearSet H J I₀) J v₀ ((rate b u₁:ℚ)^2) (117540/6) := by
   have hs : clearSet H J I₀⊆I₀ := filter_subset _ _
   have ht' : 1000000*(cash b u₁+18) < (clearSet H J I₀).card := by
     exact_mod_cast (clear_price h g hn hx).1
@@ -619,7 +619,7 @@ structure Offer (b u a w l e : ℕ) (k y : ℚ) : Prop where
   above : 1007*k<y
   cap : y≤1007*l
   gain : Cut (cash b u) (1007*(both b u a w l+drift b u l)) (drift b u l)
-    (1007*both b u a w l*47263) y (y-1007*k) y (y/1007)
+    (1007*both b u a w l*47253) y (y-1007*k) y (y/1007)
   bend : Cut (cash b u) (1007*(both b u a w l+drift b u l)) (drift b u l)
     (1007*both b u a w l*hazard u) y (y-1007*k) e (y/1007)
 
@@ -670,7 +670,7 @@ def nodeTest (b u a w l e k y : ℕ) :=
   let m := both b u a w l
   let n := drift b u l
   decide (1007*k<y ∧ y≤1007*l) &&
-    cutTest (cash b u) (1007*(m+n)) n (1007*m*47263) y (y-1007*k) y y &&
+    cutTest (cash b u) (1007*(m+n)) n (1007*m*47253) y (y-1007*k) y y &&
     cutTest (cash b u) (1007*(m+n)) n (1007*m*hazard u) y (y-1007*k) e y
 
 theorem node_sound (he : 0<e) (h : nodeTest b u a w l e k j=true) :
@@ -687,9 +687,9 @@ def Slash (c m n k : ℕ) (μ τ : ℚ) :=
   ((m:ℚ)+n)/(τ*τ)+n/τ+m/(μ*τ*(τ-k))<c
 
 theorem slash (hp : 0<y) (he : 0<e)
-    (hc : Cut c (1007*(m+n)) n (1007*m*47263) y (y-1007*k) y (y/1007))
+    (hc : Cut c (1007*(m+n)) n (1007*m*47253) y (y-1007*k) y (y/1007))
     (hd : Cut c (1007*(m+n)) n (1007*m*t) y (y-1007*k) e (y/1007)) :
-    Slash c m n k (1007/max 47263 ((t:ℚ)*y/e)) (y/1007) := by
+    Slash c m n k (1007/max 47253 ((t:ℚ)*y/e)) (y/1007) := by
   unfold Cut at hc hd
   have hpay : (((1007*(m+n):ℕ):ℚ))/(y*(y/1007))=((m:ℚ)+n)/((y/1007)*(y/1007)) := by
     push_cast
@@ -718,9 +718,9 @@ theorem slash (hp : 0<y) (he : 0<e)
       field_simp
 
 theorem oldSlash (hp : 0<y) (he : 0<e)
-    (hc : Cut c (1007*(m+n)) n (1007*m*47263) y (y-1007*k) y (y/1007))
+    (hc : Cut c (1007*(m+n)) n (1007*m*47253) y (y-1007*k) y (y/1007))
     (hd : Cut c (1007*(m+n)) n (1007*m*t) y (y-1007*k) e (y/1007)) :
-    Slash c m n k (1007/max 47263 ((t:ℚ)*y/e)) (y/1007) := by
+    Slash c m n k (1007/max 47253 ((t:ℚ)*y/e)) (y/1007) := by
   unfold Cut at hc hd
   have hpay : (((1007*(m+n):ℕ):ℚ))/(y*(y/1007))=((m:ℚ)+n)/((y/1007)*(y/1007)) := by
     push_cast
@@ -749,14 +749,14 @@ theorem oldSlash (hp : 0<y) (he : 0<e)
       field_simp
 
 theorem Offer.slope (he : 0<e) (h : Offer b u a w l e k y) :
-    ∃ κ μ τ : ℚ,47263≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 1007=κ*μ ∧
+    ∃ κ μ τ : ℚ,47253≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 1007=κ*μ ∧
       κ*(μ*τ)=y ∧ hazard u*(μ*τ)≤e ∧
       Slash (cash b u) (both b u a w l) (drift b u l) k μ τ := by
   have h₀ := h.above
   have h₁ := h.cap
   have hy : 0<y := lt_of_le_of_lt (by positivity) h₀
-  let κ : ℚ := max 47263 ((hazard u:ℚ)*y/e)
-  have hk : 47263≤κ := le_max_left ..
+  let κ : ℚ := max 47253 ((hazard u:ℚ)*y/e)
+  have hk : 47253≤κ := le_max_left ..
   have hk' : 0<κ := lt_of_lt_of_le (by norm_num) hk
   refine ⟨κ,1007/κ,y/1007,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
     ?_,?_,?_,slash hy he h.gain h.bend⟩
@@ -1185,7 +1185,7 @@ theorem reject (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     (page : Page b u₁ a w l e c)
     (hs : Suitable b u₁ a w l e (Banner.width H) n r)
     (hd : d≤1007) (he : e≤m)
-    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47263*j+d*i≤r → hazard u₁*j≤m →
+    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47253*j+d*i≤r → hazard u₁*j≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
     False := by
   obtain ⟨k,y,hu,hy,ho⟩ := hs
@@ -1198,7 +1198,7 @@ theorem reject (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
   have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
   have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
   have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-  obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47263:ℕ)≤κ)
+  obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47253:ℕ)≤κ)
     h₂ hμ.le h₃ h₄ hij
   exact ht z hz i j h₅ h₆
 

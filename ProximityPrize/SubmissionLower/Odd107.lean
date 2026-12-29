@@ -175,7 +175,7 @@ theorem smallOdd (hi : Function.Injective pin) (hc : Fintype.card ι=262144)
     (hu : Raw.index H=6) (ht : Clipped.endWeight H≤1) (hd : 131071≤d)
     (v : Shape) (hq : ord v=6) (hv : v∈H.support) (hl : v.degree≤5) (hpv : v.degree%2=1)
     (hmax : ∀ y∈H.support, ord y=6 → y.degree≤v.degree) :
-    1757234 ≤ (∑ i,(10-μ i)) + altitude d H := by
+    1757224 ≤ (∑ i,(10-μ i)) + altitude d H := by
   have hn := cut_ne hv (by omega)
   have hcost := cut_cost hn d
   have hs := cut_flat hq hmax hu
@@ -267,7 +267,7 @@ theorem Trace.oddTen (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (ht : Clipped.endWeight H≤1) (hb : H.totalDegree≤13)
     (hp : ∀ i,Precision (grid ρ i) (word ρ fam i) H (μ i))
     (ho : summit H%2=1) :
-    1757234 ≤ (∑ i,(10-μ i)) + altitude (131071+D.natDegree) H + 6*(1007-D.natDegree) := by
+    1757224 ≤ (∑ i,(10-μ i)) + altitude (131071+D.natDegree) H + 6*(1007-D.natDegree) := by
   have hn : H ≠ 0 := by intro hz;rw [hz] at hu; simp [Raw.index,weightedTotalDegree] at hu
   obtain ⟨x,hx,he⟩ := H.support.exists_mem_eq_sup (support_nonempty.mpr hn) (fun y => ord y)
   have hs : (H.support.filter fun x => ord x=6).Nonempty :=

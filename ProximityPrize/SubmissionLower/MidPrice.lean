@@ -50,7 +50,7 @@ def midGateI (b u r t z n m L₀ s f κ ε p q j : ℕ) :=
   0 < b ∧ 0 < u ∧ z*b ≤ 144500 ∧ z*u ≤ 63000 ∧
     33*MidvRate u ≤ s ∧ 40*b ≤ s+40 ∧ k ≤ κ ∧
     0 < q ∧ 144503*20*q ≤ p*s ∧ 63003*q ≤ p*MidvRate u ∧
-    117485*y*p*min (6*(720*n)+3*κ*f) (12*(720*n)+κ*f) ≤ ε^2*f*(q*6*f) ∧
+    117540*y*p*min (6*(720*n)+3*κ*f) (12*(720*n)+κ*f) ≤ ε^2*f*(q*6*f) ∧
     startValidI (occI 144500 63000 b u r t z) (Midhv b u s) k c (y+ε+z*c) (720*n) f κ (depthBound 144500 r z L₀) m j
 
 instance : Decidable (midGateI b u r t z n m L₀ s f κ ε p q j) := by
@@ -97,10 +97,10 @@ theorem midWindowI.sound (h : midWindowI D u r t z n f) (hu : 3 ≤ u) (hl : D.l
 def midFee (b u : ℕ) :=
   ∃ n : ℕ, 0 < n ∧ n ≤ price7110 b u ∧
     (occupancy 7619 3284 b u 0 0 0 7619:ℚ) < tinySum ∧
-    MidLicensed 144500 63000 b u 0 0 0 n 4550000000 freshSum
+    MidLicensed 144500 63000 b u 0 0 0 n 4495000000 freshSum
 
 def midI (u : ℕ) (D : Window) :=
-  openingLight D.lo u 0 0 0 ∧ midWindowI D u 0 0 0 (price7110 D.lo u) 4550000000
+  openingLight D.lo u 0 0 0 ∧ midWindowI D u 0 0 0 (price7110 D.lo u) 4495000000
 
 instance : Decidable (midI u D) := by unfold midI;infer_instance
 
@@ -108,70 +108,11 @@ theorem midI.sound (h : midI u D) (hu : 3≤u) (hl : D.lo ≤ b) (hh : b ≤ D.h
     midFee b u := by
   refine ⟨_,?_,?_,h.1.sound hl,h.2.sound hu hl hh⟩
   · unfold price7110
-    have : 0 < max u (3*D.lo-644) := by omega
+    have : 0 < max u (3*D.lo-657) := by omega
     positivity
   unfold price7110
   apply Nat.mul_le_mul_right
   omega
 
-def midCover (u v : ℕ) : ℕ → List Window → Bool
-  | l,[] => decide (v<l)
-  | l,D::L => decide (D.lo≤l ∧ midI u D) && midCover u v (D.hi+1) L
-
-theorem midCover.sound {L : List Window} (hc : midCover u v l L=true)
-    (hu : 3≤u) (hl : l≤b) (hb : b≤v) : midFee b u := by
-  induction L generalizing l with
-  | nil =>
-    rw [midCover,decide_eq_true_eq] at hc
-    omega
-  | cons D L ih =>
-    rw [midCover,Bool.and_eq_true,decide_eq_true_eq] at hc
-    rcases le_or_gt b D.hi with he|he
-    · exact hc.1.2.sound hu (hc.1.1.trans hl) he
-    exact ih hc.2 he
-
-def midScan : ℕ → List (List Window) → Bool
-  | i,[] => decide (64 < i)
-  | i,L::M => midCover i 251 198 L && midScan (i+1) M
-
-theorem midScan.sound {M : List (List Window)} (hc : midScan i M=true)
-    (hi : i≤u) (hu : 42≤u) (hu' : u≤64) (hl : 198 ≤ b) (hb : b≤251) : midFee b u := by
-  induction M generalizing i with
-  | nil =>
-    rw [midScan,decide_eq_true_eq] at hc
-    omega
-  | cons L M ih =>
-    rw [midScan,Bool.and_eq_true] at hc
-    rcases eq_or_lt_of_le hi with rfl|he
-    · exact midCover.sound hc.1 (by omega) hl hb
-    exact ih hc.2 he
-
-def midRows : List (List Window) := [
-  [⟨198,240,7880,9560,184715562461,1,1⟩,⟨241,251,9600,10000,218342818167,1,1⟩],
-  [⟨198,241,7880,9600,189151034106,1,1⟩,⟨242,251,9640,10000,223489802884,1,1⟩],
-  [⟨198,243,7880,9680,194275969668,1,1⟩,⟨244,251,9720,10000,230536188630,1,1⟩],
-  [⟨198,245,7880,9760,199475446899,1,1⟩,⟨246,251,9800,10000,237542563036,1,1⟩],
-  [⟨198,246,7880,9800,204076724337,1,1⟩,⟨247,251,9840,10000,242676267061,1,1⟩],
-  [⟨198,248,7880,9880,209412246565,1,1⟩,⟨249,251,9920,10000,249641116432,1,1⟩],
-  [⟨198,249,7880,9920,214121026401,1,1⟩,⟨250,251,9960,10000,254777039025,1,1⟩],
-  [⟨198,250,7880,9960,218141119648,1,1⟩,⟨251,251,10000,10000,259921268561,1,1⟩],
-  [⟨198,251,7880,10000,222154673783,1,1⟩],
-  [⟨198,251,7880,10000,225653107231,1,1⟩],
-  [⟨198,251,7880,10000,229157779032,1,1⟩],
-  [⟨198,251,7880,10000,232668697790,1,1⟩],
-  [⟨198,251,7880,10000,236185871097,1,1⟩],
-  [⟨198,251,7880,10000,239709305615,1,1⟩],
-  [⟨198,251,7880,10000,243239007135,1,1⟩],
-  [⟨198,251,7880,10000,246774980637,1,1⟩],
-  [⟨198,251,7880,10000,251834446337,1,1⟩],
-  [⟨198,251,7880,10000,256942318212,1,1⟩],
-  [⟨198,251,7880,10000,262098985593,1,1⟩],
-  [⟨198,251,7880,10000,267304820524,1,1⟩],
-  [⟨198,251,7880,10000,272560178210,1,1⟩],
-  [⟨198,250,7880,9960,277168752812,1,1⟩,⟨251,251,10000,10000,327105003171,1,1⟩],
-  [⟨198,249,7880,9920,281791947264,1,1⟩,⟨250,251,9960,10000,332400730131,1,1⟩]
-]
-
-theorem midReady : midScan 42 midRows = true := by decide +kernel
 end Aster71.Tests
 end

@@ -50,19 +50,20 @@ theorem Means.standard (hh : PrimeCase fam jets R H) (he : f.gap=0) :
     if_neg (show (0:ℕ)≠2 by decide),show (31:ℕ)%2=1 by decide,if_true,
     show (30:ℕ)≤31 by decide] using hh.large
 
-theorem Trace.plain14 (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
-    (hh : PrimeCase fam jets R H) (hd : 705<D.natDegree)
+theorem Trace.plain14 {gap : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
+    (hh : PrimeCase fam jets R H)
     (hgate : floorCash (Raw.index H) ≤ cash H.totalDegree (Raw.index H))
     (hcase : (Raw.index H=5 ∧ H.totalDegree=15) ∨ (Raw.index H=7 ∧ 14≤H.totalDegree ∧ H.totalDegree≤17))
     (ht : Clipped.endWeight H≤1)
     (hw : (Banner.width (toE H)=5 ∧ (Raw.index H=5 ∨ H.totalDegree≤14)) ∨
       (Banner.width (toE H)=6 ∧ Raw.index H=7))
     (hs : topSlope H=H.totalDegree+j)
-    (hc : sheet.check (data14 H r 0 0 0) j x=true)
+    (hm : Means ρ fam E H (data14 H r 0 gap 0))
+    (hc : sheet.check (data14 H r 0 gap 0) j x=true)
     (hl : x.lower ≤ altitude (131071+D.natDegree) H)
     (hr : altitude (131071+D.natDegree) H ≤ x.upper) : False := by
   obtain ⟨htest,_,_,hwin⟩ := Aster71.Step14.Sheet.terms hc
-  let f := data14 H r 0 0 0
+  let f := data14 H r 0 gap 0
   change sheet.simple f=true at htest
   simp only [Aster71.Step14.Sheet.simple,Bool.and_eq_true,decide_eq_true_eq] at htest
   obtain ⟨⟨⟨⟨hf,hb,ha,hlt,he,hw₁,hw₂,hb₁,hu,hz,hp,hpermit⟩,hchain⟩,h5⟩,h6⟩ := htest
@@ -85,15 +86,14 @@ theorem Trace.plain14 (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     rw [hh']
     rw [if_pos h'] at h6
     exact h6
-  have hwin' : x.basic (f.fund j) H.totalDegree (Raw.index H) j sheet.a sheet.w sheet.z sheet.p
+  have hwin' : x.basic (f.fundFor j x) H.totalDegree (Raw.index H) j sheet.a sheet.w sheet.z sheet.p
       (sheet.tip f) (sheet.edge f) sheet.l sheet.d sheet.c=true := hwin
   rw [Aster71.Step14.Sheet.tip,Aster71.Step14.Sheet.edge,if_pos hz,if_pos hz] at hwin'
   obtain ⟨hguard,hstep,hallow,plan⟩ := Bevel.Window.basic_sound hwin' τ.tight hl hr
     (altitude_degree _ hh.prime.ne_zero)
   obtain ⟨L,hL',hAL,φ,hφ,hff⟩ := field hh.full.prime
   choose μ hμ using fun i => precision_exists hh.toAtom (grid ρ i) (word ρ fam i)
-  have hm : Means ρ fam E H f := Means.standard hh rfl
-  have hdue := τ.grant g hh hm hd rfl rfl hs (by intro h; cases h) (by intro h; cases h) (by intro h; cases h) (by intro h; cases h) hμ
+  have hdue := τ.grant g hh hm  rfl rfl hs (by intro h; cases h) (by intro h; cases h) (fun _ => ht) (by intro h; cases h) (by intro h; cases h) (by intro h; cases h) hμ x
   have hpay := Bevel.Window.licensed hguard hr hdue
   obtain ⟨n,hn,y,hy,hroof,h₀⟩ := Bevel.full_vault hh.toAtom τ.positive
     (Bevel.index_caps H).1 (by rw [hz]) (Bevel.index_caps H).2 (by rw [hp]) hs.le (Or.inl hs)

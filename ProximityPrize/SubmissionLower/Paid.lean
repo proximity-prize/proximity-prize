@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.Arc053
 import ProximityPrize.SubmissionLower.Funded5
 import ProximityPrize.SubmissionLower.Funded6
 import ProximityPrize.SubmissionLower.Funded7
@@ -76,7 +77,7 @@ theorem settle (src : Source ρ fam R E) (fit : Fits fam 132078)
     have hn : narrow G.totalDegree (Raw.index G) := by unfold narrow;omega
     have hmeta : ∃ n₀, ((Raw.index G=5 ∧ G.totalDegree≤14 ∨ n₀=income G.totalDegree (Raw.index G)) ∧
         (Raw.index G=5 → graphI G.totalDegree (Raw.index G) n₀ (decide (G.totalDegree≤14))) ∧
-        Below G.totalDegree (Raw.index G) (251+G.totalDegree) (109+Raw.index G) (income G.totalDegree (Raw.index G))) := by
+        Below G.totalDegree (Raw.index G) (256+G.totalDegree) (111+Raw.index G) (income G.totalDegree (Raw.index G))) := by
       rcases hcase with ⟨hu6,hlo,hhi⟩|⟨hu5,hlo,hhi⟩
       · rw [hu6]; obtain ⟨n₀,_,h₀⟩ := fund6 _ hlo (by omega); exact ⟨n₀,h₀⟩
       · rw [hu5]; obtain ⟨n₀,_,h₀⟩ := fund5 G.totalDegree (by omega) (by omega); exact ⟨n₀,h₀⟩
@@ -93,7 +94,7 @@ theorem settle (src : Source ρ fam R E) (fit : Fits fam 132078)
   have hmain : ∃ n, Rich fam jets R H n ∧
       (Raw.index H=5 ∧ H.totalDegree≤14 ∨ n=income H.totalDegree (Raw.index H)) ∧
       (Raw.index H=5 → graphI H.totalDegree (Raw.index H) n (decide (H.totalDegree≤14))) ∧
-      Below H.totalDegree (Raw.index H) (251+H.totalDegree) (109+Raw.index H) (income H.totalDegree (Raw.index H)) := by
+      Below H.totalDegree (Raw.index H) (256+H.totalDegree) (111+Raw.index H) (income H.totalDegree (Raw.index H)) := by
     obtain ⟨n,bill,rule,gr,ht⟩ := wide_funded hg
     exact ⟨n,climbRich src fit τ h.toRich pick (fun hx => g.early_bound40 hx) (fun hx => six hx) bill,rule,gr,ht⟩
   obtain ⟨n,hr,rule,gr,ht⟩ := hmain

@@ -316,9 +316,9 @@ set_option maxRecDepth 32000
 private theorem packedOK : allN 1024 (fun i => decide (cell fastR i = cell fourthR i ∧ fastZ i = twoThirds i)) = true := by
   decide +kernel
 
-theorem unpackClock {s v : ℕ} {xx : ℕ → ℕ}
-    (h : clockTable 1024 100000000 215000 s 5196000 170000 v 200 fastR fastZ xx = true) :
-    clockTable 1024 100000000 215000 s 5196000 170000 v 200 fourthR twoThirds xx = true := by
+theorem unpackClock {s δ v : ℕ} {xx : ℕ → ℕ}
+    (h : clockTable 1024 100000000 215000 s δ 170000 v 200 fastR fastZ xx = true) :
+    clockTable 1024 100000000 215000 s δ 170000 v 200 fourthR twoThirds xx = true := by
   unfold clockTable at h ⊢
   simp only [Bool.and_eq_true, allN_eq] at h ⊢
   refine ⟨h.1,h.2.1,fun i hi => ?_⟩
@@ -335,7 +335,7 @@ structure Bin where
   widths : ℕ → ℕ
 def Bin.check (r : Bin) : Bool :=
   decide (r.lo < r.hi ∧ 215000 < r.stop ∧ r.stop ≤ 5411000 ∧ 5196000 ≤ r.gap) &&
-  clockTable 1024 100000000 215000 r.gap 5196000 170000 r.hi 200 fastR fastZ r.widths
+  clockTable 1024 100000000 215000 r.gap (r.stop-215000) 170000 r.hi 200 fastR fastZ r.widths
 def Bin.follow (M : ℕ) (r t : Bin) : Bool :=
   r.check && decide (r.hi = t.lo ∧ r.gap ≤ t.gap ∧ r.stop ≤ t.stop ∧
     (r.gap = t.gap ∨ (0 < r.k ∧ r.k ≤ 1024 ∧
@@ -352,13 +352,15 @@ inductive Route (M : ℕ) : Bin → List Bin → Prop where
 variable {M P : ℕ} {L : Layers (value M)} {r t : Bin} {l : List Bin}
 
 def Witness (L : Layers (value M)) (r : Bin) : Prop :=
-  ClockPressure L (value 215000) (value r.gap) (value 5196000) (value 170000) (rat 200 r.hi)
+  ClockPressure L (value 215000) (value r.gap) (value (r.stop-215000)) (value 170000) (rat 200 r.hi)
 
 theorem Bin.pay (h : r.check = true) (hw : Witness L r) :
     PayTable L 1024 100000000 r.widths := by
   simp only [Bin.check, Bool.and_eq_true, decide_eq_true_eq] at h
-  obtain ⟨⟨h₀,_,_,h₁⟩,ht⟩ := h
-  exact clockTable.pay fourthRoots twoThirdsValid (by omega) (by decide) h₁
+  obtain ⟨⟨h₀,hstop,hmax,h₁⟩,ht⟩ := h
+  have hd : 0 < r.stop-215000 := by omega
+  have hg : r.stop-215000 ≤ r.gap := by omega
+  exact clockTable.pay fourthRoots twoThirdsValid (by omega) hd hg
     (by decide) (by decide) (by omega) (unpackClock ht) hw le_rfl
 
 def Reserve (L : Layers (value M)) (k f s : ℕ) : Prop :=

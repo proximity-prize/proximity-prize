@@ -1,15 +1,9 @@
-import ProximityPrize.SubmissionLower.QuinticPanel1N0
 import ProximityPrize.SubmissionLower.QuinticPanel1N1
-import ProximityPrize.SubmissionLower.QuinticPanel1N2
 import ProximityPrize.SubmissionLower.QuinticPanel1N3
 import ProximityPrize.SubmissionLower.QuinticPanel1N4
-import ProximityPrize.SubmissionLower.QuinticPanel2N0
 import ProximityPrize.SubmissionLower.QuinticPanel2N1
-import ProximityPrize.SubmissionLower.QuinticPanel2N2
 import ProximityPrize.SubmissionLower.QuinticPanel2N3
-import ProximityPrize.SubmissionLower.QuinticPanel3N0
 import ProximityPrize.SubmissionLower.QuinticPanel3N1
-import ProximityPrize.SubmissionLower.QuinticPanel3N2
 import ProximityPrize.SubmissionLower.QuinticPanel3N3
 import ProximityPrize.SubmissionLower.QuinticPanel3N4
 import ProximityPrize.SubmissionLower.QuinticPanel4N0
@@ -51,7 +45,7 @@ theorem schedule2 : WindowRows.Scheduled 2 12559854 Interval.bill2 (Settlement.l
   WindowRows.cons spot2_10 <|
   WindowRows.empty
 
-theorem schedule3 : WindowRows.Scheduled 3 12087628 Interval.bill3 (Settlement.lane 3) :=
+theorem schedule3 : WindowRows.Scheduled 3 12096628 Interval.bill3 (Settlement.lane 3) :=
   WindowRows.cons spot3_0 <|
   WindowRows.cons spot3_1 <|
   WindowRows.cons spot3_2 <|

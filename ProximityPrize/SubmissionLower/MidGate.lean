@@ -66,7 +66,7 @@ end MidGauge
 
 theorem Midgauge {j : ℕ} (hu : 3 ≤ u) (hb : b ≤ 251)
     (hv : 33*(MidvRate u:ℚ) ≤ s) (hs : 40*((b-1:ℕ):ℚ) ≤ s)
-    (hl : 1 ≤ l) (hl' : l ≤ 251) (he : l*s = j) :
+    (hl : 1 ≤ l) (hl' : l ≤ 256) (he : l*s = j) :
     ∃ B : Box Coord,∃ l, MidGauge B b u l s := by
   have h₁ : 33*(l*MidvRate u) ≤ j := by
     have hh := mul_le_mul_of_nonneg_left hv (Nat.cast_nonneg l)
@@ -156,7 +156,7 @@ structure MidGate (a w b u r t z n m L₀ : ℕ) (s f κ ε τ σ : ℚ) : Prop 
   cap : MidcostM b u s b u ≤ κ
   horizontal : ((a+3:ℕ):ℚ)*20 ≤ τ*s
   vertical : ((w+3:ℕ):ℚ) ≤ τ*MidvRate u
-  margin : 117485*MidcostM b u s (a+3) (w+3)*τ*min (density f n+κ/2) (2*density f n+κ/6) ≤ ε^2*f
+  margin : 117540*MidcostM b u s (a+3) (w+3)*τ*min (density f n+κ/2) (2*density f n+κ/6) ≤ ε^2*f
   valid : Valid (MidcostH b u s) (MidcostM b u s b u) (MidcostM b u s r t)
     (MidcostM b u s (a+3) (w+3) + ε + z*MidcostM b u s r t) (density f n)
     (depthBound a r z L₀) m (occupancy a w b u r t z a) κ σ
@@ -189,7 +189,7 @@ variable (h : MidGate a w b u r t z n m L₀ s f κ ε τ σ)
 include h
 
 theorem gauge_for {j : ℕ} (hu : 3 ≤ u) (hb : b ≤ 251)
-    (hl : 1 ≤ l) (hl' : l ≤ 251) (he : l*s = j) :
+    (hl : 1 ≤ l) (hl' : l ≤ 256) (he : l*s = j) :
     ∃ B : Box Coord,∃ l, MidGauge B b u l s := by
   apply Midgauge hu hb h.first _ hl hl' he
   rcases b with _|b
@@ -241,7 +241,7 @@ theorem MidLicensed.between {s₁ s₂ : ℕ} (hl₀ : 0 < l)
     (hε : 0 < ε) (hτ : 0 ≤ τ)
     (hu : 3 ≤ u) (hc : v ≤ 251) (hl : l ≤ b) (hv : b ≤ v) :
     MidLicensed a w b u r t z n f σ := by
-  obtain ⟨p,q,i,j,hp,hq,hs,hb,hi,hi',he⟩ := bracket (s₁:=s₁) (s₂:=s₂) hl hv hc
+  obtain ⟨p,q,i,j,hp,hq,hs,hb,hi,hi',he⟩ := bracket (s₁:=s₁) (s₂:=s₂) hl hv (hc.trans (by decide))
   have hh := MidGate.blend h₁ h₂ hp hq hs hb rfl
   obtain ⟨B,l,hg⟩ := hh.gauge_for hu (hv.trans hc) hi hi' he
   exact ⟨B,l,_,_,_,_,_,_,hv,hl₀,hl,hε,hτ,hg,hh⟩
@@ -291,7 +291,7 @@ theorem MidLicensed.deny (h : MidLicensed a w b u r t z n f σ)
     (hX : ∀ x ∈ S,eval (y x) H = 0)
     (hc : ∀ {B : Box Coord} {l : ℕ} {s : ℚ}, MidGauge B b u l s →
       ∀ e : J → ℕ, (∀ x ∈ S,H ∈ thick (y x) (e x)) → 0 < ∑ x ∈ S,e x →
-        B.Scene H S y e (f/(l:ℚ)^2) (117485/(l:ℚ))) : False := by
+        B.Scene H S y e (f/(l:ℚ)^2) (117540/(l:ℚ))) : False := by
   obtain ⟨B,l,m,L₀,s,κ,ε,τ,hm,hl₀,hb₀,hε,hτ,hg,ha'⟩ := h
   choose e he using fun x => Exact.of_ne (y x) hH.prime.ne_zero
   have hv (x) (hx : x ∈ S) : 0 < e x := (he x).vanishes.mp (hX x hx)

@@ -150,12 +150,13 @@ def cap0_9 (k : ℕ) : ℕ :=
   if i < 3072 then entry 1 0xffff800000000001fffffc00000000000fffffe000000000000003fffff80000000000003ffffffe0000000000001fffffff8000000000007ffffffe0000000061f0f8f01e03c7807f801f00fe01fc03f83e003f001f800000000000000fffffffe00000000000003fffffffc007f800fe003f801ff003ff801ffc0000000fff (i-2048) else
   entry 1 0x7ffffe0000000000001fffff0000000000000fffff80000000000003fff80000000000003ffffe0000000000007fffff800000000003fffffe00000000000ffffff800fc01f807e07f01fe03f87e00fe003f81f8007f0007f80000000000003ffffc00000000000007ffff80000000000000fffff000000000007f (i-3072) else
   entry 1 0x7f01bf81ff03fe1fe07ff80ffc1ffe03fff01fff80fffc0000000000007ffffe000000000007ffffff00000000000fffffff800000000003fffffff800000000007fffffff007fc03fc03fc01ff00ffc03ff00ffc00ffc0000000000007ffff00 (i-4096)
-abbrev rowMode0 : Sea.Mode := ⟨1055,0,45468,by decide,by decide,by decide⟩
-def note0 (k : ℕ) : Sea.Cue :=
+abbrev rowMode0 : Sea.Mode := ⟨1091,0,45468,by decide,by decide,by decide⟩
+def rawNote0 (k : ℕ) : Sea.Cue :=
   let j := prevIndex0 k
   ⟨cap0_0 j,cap0_1 j,cap0_2 j,cap0_3 j,cap0_4 j,cap0_5 j,cap0_6 j,cap0_7 j,cap0_8 j,false⟩
+def note0 (i : ℕ) : Sea.Cue := (rawNote0 i).reprice 3 102126
 def inspect0 (j : ℕ) : Bool :=
-  @Sea.verify rowMode0 true (desk0.book.row j) (note0 j) (decide (cap0_9 j = 1)) 1081
+  @Sea.verify rowMode0 true (desk0.book.row j) (note0 j) (decide (cap0_9 j = 1)) 1126
 private theorem extend0 (p n : ℕ)
     (u : allN p inspect0 = true) (v : allN n (fun j => inspect0 (p+j)) = true) :
     allN (p+n) inspect0 = true := by

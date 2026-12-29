@@ -17,24 +17,24 @@ variable {k : Type} [Field k] {a b c d e f h i j l m n p q r t u v w : ℕ}
 local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
 local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
 
-/-- Retain the exponents with n + b + c + d ≤ 247. Decreasing the first
+/-- Retain the exponents with n + b + c + d ≤ 250. Decreasing the first
 exponent preserves this inequality, as required by translation. -/
-def topCap (n : ℕ) := 247-n
+def topCap (n : ℕ) := 250-n
 
 theorem top_anti : Antitone topCap := by
   intro i j hij
   unfold topCap
   omega
 
-def offset (n : ℕ) := if n ≤ 163 then 0 else n-topCap n
+def offset (n : ℕ) := if n ≤ 166 then 0 else n-topCap n
 
-def headroom (n g : ℕ) : Prop := n ≤ 163 ∨ g ≤ topCap n
+def headroom (n g : ℕ) : Prop := n ≤ 166 ∨ g ≤ topCap n
 instance : Decidable (headroom n m) := by unfold headroom; infer_instance
 
-def tiles := (entries 197 84 23).filter
+def tiles := (entries 200 84 23).filter
   (fun x => x 2 + x 3 ≤ 37 ∧ headroom x.degree (x 1+x 2+x 3))
 
-theorem tile : x ∈ tiles ↔ x.degree ≤ 197 ∧ ord x ≤ 84 ∧
+theorem tile : x ∈ tiles ↔ x.degree ≤ 200 ∧ ord x ≤ 84 ∧
     x 3 ≤ 23 ∧ x 2 + x 3 ≤ 37 ∧ headroom x.degree (x 1+x 2+x 3) := by
   rw [tiles,mem_filter,entry]
   tauto
@@ -66,7 +66,7 @@ theorem key_mem (hx : x ∈ tiles) (hi : i < charge m x) (α : k) :
   Submodule.subset_span (Set.mem_range.mpr
     ⟨⟨⟨x,i⟩,mem_sigma.mpr ⟨hx,mem_range.mpr hi⟩⟩,rfl⟩)
 
-theorem raw_tile (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 197) (hw : b+2*c+3*d ≤ 84)
+theorem raw_tile (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 200) (hw : b+2*c+3*d ≤ 84)
     (hd : d ≤ 23) (hc : c+d ≤ 37) (htop : headroom (a+b+c+d) (b+c+d)) : project α m ((unitJet α).raw h a b c d) ∈ targets α m := by
 
   let q := a+b+c+d
@@ -111,13 +111,13 @@ theorem raw_tile (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 197) (hw : b+2*c+3*d ≤
       have heq : i+a+b+c+d = q := by omega
       refine key_mem (x:=vec (i+a) b c d) (tile.mpr ?_) ?_ α
       · have he' : headroom (i+a+b+c+d) (b+c+d) := by
-          have : q ≤ 163 ∨ i = q-topCap q := by unfold i offset;split <;> omega
+          have : q ≤ 166 ∨ i = q-topCap q := by unfold i offset;split <;> omega
           unfold headroom
           rw [heq]
           omega
-        have hq : q ≤ 197 := ha
+        have hq : q ≤ 200 := ha
         rw [deg_eq,ord_eq]
-        exact ⟨show i+a+b+c+d ≤ 197 by omega,hw,hd,hc,he'⟩
+        exact ⟨show i+a+b+c+d ≤ 200 by omega,hw,hd,hc,he'⟩
       rw [charge,deg_eq]
       change h < Tickets.Joint.fee 84 23 37 (m-offset (i+a+b+c+d)) (i+a-offset (i+a+b+c+d)) b c d
       rw [heq,show offset q = i by rfl,Nat.add_sub_cancel_left]
@@ -129,7 +129,7 @@ theorem raw_tile (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 197) (hw : b+2*c+3*d ≤
   rw [raw,Nat.add_sub_of_le hi] at hh
   rwa [homogeneousComponent_eq_self (raw_hom ..)] at hh
 
-theorem raw_times (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 197) (hw : b+2*c+3*d ≤ 84)
+theorem raw_times (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 200) (hw : b+2*c+3*d ≤ 84)
     (hd : d ≤ 23) (hc : c+d ≤ 37) (htop : headroom (a+b+c+d) (b+c+d)) (P : Polynomial k) :
     project α m (cc P*(unitJet α).raw h a b c d) ∈ targets α m := by
   induction P using Polynomial.induction_on generalizing h with
@@ -148,14 +148,14 @@ theorem raw_times (α : k) (h m : ℕ) (ha : a+b+c+d ≤ 197) (hw : b+2*c+3*d �
     rw [he,map_add,map_smul]
     exact Submodule.add_mem _ (ih _) (Submodule.smul_mem _ _ (ih _))
 
-theorem shifted_times (α β : k) (m : ℕ) (ha : a+b+c+d ≤ 197) (hw : b+2*c+3*d ≤ 84)
+theorem shifted_times (α β : k) (m : ℕ) (ha : a+b+c+d ≤ 200) (hw : b+2*c+3*d ≤ 84)
     (hd : d ≤ 23) (hc : c+d ≤ 37) (htop : headroom (a+b+c+d) (b+c+d)) (P : Polynomial k) :
     project α m (cc P*(cc (Polynomial.C β)+lead α)^a*(xx 0)^b*(-xx 1)^c*(xx 2)^d) ∈
       targets α m := by
   rw [add_comm _ (lead α),add_pow,mul_sum,sum_mul,sum_mul,sum_mul,map_sum]
   refine Submodule.sum_mem _ fun i hi => ?_
   have hi' : i ≤ a := Nat.le_of_lt_succ (mem_range.mp hi)
-  have ht := raw_times α 0 m (a:=i) (by omega : i+b+c+d ≤ 197) hw hd hc
+  have ht := raw_times α 0 m (a:=i) (by omega : i+b+c+d ≤ 200) hw hd hc
     (by
       rcases htop with hl|hg
       · exact Or.inl (by omega)
@@ -190,7 +190,7 @@ def collect (k : Type) [Field k] (d n : ℕ) :=
 def heightSum (d n : ℕ) := ∑ x ∈ tiles,(n-d*x.degree)
 instance collect_finite : Module.Finite k (collect k d n) := space_finite
 
-theorem collect_physical : collect k d n ≤ physical k 197 84 23 d n := by
+theorem collect_physical : collect k d n ≤ physical k 200 84 23 d n := by
   intro F hF
   apply series_mem.mpr
   intro x hx
@@ -222,10 +222,10 @@ def baseFee (m b c d : ℕ) :=
   let f := 37-(c+d)
   let r := min (23-d) f
   let u := min (Tickets.limit b c s r) (min (s+f+r) ((2*s+b+f+r)/2))
-  clippedRamp m (164-(b+c+d)) r f u
+  clippedRamp m (167-(b+c+d)) r f u
 
 theorem base_eq (m b c d : ℕ) :
-    baseFee m b c d = ∑ i ∈ range (164-(b+c+d)),Tickets.Joint.fee 84 23 37 m i b c d := by
+    baseFee m b c d = ∑ i ∈ range (167-(b+c+d)),Tickets.Joint.fee 84 23 37 m i b c d := by
   dsimp only [baseFee]
   rw [clipped_eq _ _ _ _ _ (min_le_right ..)]
   refine sum_congr rfl fun i _ => ?_
@@ -246,14 +246,14 @@ namespace Aster71.Contact.JointSeed.FourthRight
 open Finset Koala73.Geometry.Halyard71 Koala73.Geometry Koala73.Pivot7101
 open scoped Classical
 
-/-- Above degree 163 the edge n + b + c + d = 247 cuts each row once. -/
-def tailLen (g : ℕ) := min (197-163) (84-g)
+/-- Above degree 166 the edge n + b + c + d = 250 cuts each row once. -/
+def tailLen (g : ℕ) := min (200-166) (84-g)
 def clipped (row : ℕ → ℕ → ℕ → ℕ) (b c d : ℕ) :=
   if c+d ≤ 37 then row b c d else 0
 
 theorem count_rows (F : Shape → ℕ) (row : ℕ → ℕ → ℕ → ℕ)
     (hs : ∀ b c d, b+2*c+3*d ≤ 84 →
-      row b c d = ∑ i ∈ range (164-(b+c+d)+tailLen (b+c+d)), F (vec i b c d)) :
+      row b c d = ∑ i ∈ range (167-(b+c+d)+tailLen (b+c+d)), F (vec i b c d)) :
     rows 84 23 (clipped row) = ∑ x ∈ tiles,F x := by
   rw [tiles,sum_filter]
   refine rows_eq fun b c d hw _ => ?_
@@ -263,9 +263,9 @@ theorem count_rows (F : Shape → ℕ) (row : ℕ → ℕ → ℕ → ℕ)
   simp only [h0,h1,h2,clipped]
   by_cases hc : c+d ≤ 37
   · simp only [hc,true_and,ite_true,hs b c d hw]
-    let t := 164-(b+c+d)+tailLen (b+c+d)
-    have ht : t ≤ 197+1-(b+c+d) := by unfold t tailLen; omega
-    have eq (i : ℕ) (hi : i < 197+1-(b+c+d)) :
+    let t := 167-(b+c+d)+tailLen (b+c+d)
+    have ht : t ≤ 200+1-(b+c+d) := by unfold t tailLen; omega
+    have eq (i : ℕ) (hi : i < 200+1-(b+c+d)) :
         headroom (i+b+c+d) (b+c+d) ↔ i < t := by
       unfold t tailLen headroom topCap
       omega
@@ -277,7 +277,7 @@ theorem count_rows (F : Shape → ℕ) (row : ℕ → ℕ → ℕ → ℕ)
   simp only [hc,false_and,ite_false,sum_const_zero]
 
 def rowArea (p q b c d : ℕ) :=
-  ramp (q-(b+c+d)*p) p (164-(b+c+d)+tailLen (b+c+d))
+  ramp (q-(b+c+d)*p) p (167-(b+c+d)+tailLen (b+c+d))
 
 theorem col_rows {p : ℕ} (hp : 0 < p) (q : ℕ) :
     rows 84 23 (clipped (rowArea p q)) = heightSum p q := by
@@ -306,18 +306,18 @@ def edgeFee (m b c d : ℕ) :=
   let f := 37-(c+d)
   let r := min (23-d) f
   let u := min (Tickets.limit b c s r) (min (s+f+r) ((2*s+b+f+r)/2))
-  reverseRamp (m+2*g) 247 (84-g) r f u -
-    reverseRamp (m+2*g) 247 (84-g-tailLen g) r f u
+  reverseRamp (m+2*g) 250 (84-g) r f u -
+    reverseRamp (m+2*g) 250 (84-g-tailLen g) r f u
 
 theorem edge_eq (m b c d : ℕ) (hw : b+2*c+3*d ≤ 84) :
     edgeFee m b c d =
-      ∑ j ∈ range (tailLen (b+c+d)), charge m (vec (164-(b+c+d)+j) b c d) := by
+      ∑ j ∈ range (tailLen (b+c+d)), charge m (vec (167-(b+c+d)+j) b c d) := by
   let g := b+c+d
   let s := 84-(b+2*c+3*d)
   let f := 37-(c+d)
   let r := min (23-d) f
   let u := min (Tickets.limit b c s r) (min (s+f+r) ((2*s+b+f+r)/2))
-  change reverseRamp (m+2*g) 247 (84-g) r f u - reverseRamp (m+2*g) 247 (84-g-tailLen g) r f u = _
+  change reverseRamp (m+2*g) 250 (84-g) r f u - reverseRamp (m+2*g) 250 (84-g-tailLen g) r f u = _
   have hr : r ≤ f := min_le_right ..
   have hlen : tailLen g ≤ 84-g := min_le_right ..
   rw [reverse_eq _ _ _ _ _ _ hr, reverse_eq _ _ _ _ _ _ hr, endSum _ hlen]
@@ -325,21 +325,21 @@ theorem edge_eq (m b c d : ℕ) (hw : b+2*c+3*d ≤ 84) :
   have hj' : j < tailLen g := mem_range.mp hj
   have hg : g ≤ 84 := by unfold g;omega
   let i := 84-g-1-j
-  let a := 164-g+j
-  have he : a+b+c+d=164+j := by unfold a g; omega
-  have ho : offset (a+b+c+d) = 2*(164+j)-247 := by
+  let a := 167-g+j
+  have he : a+b+c+d=167+j := by unfold a g; omega
+  have ho : offset (a+b+c+d) = 2*(167+j)-250 := by
     rw [offset,he,ite_eq_right (by omega),topCap]
     omega
-  have hi : a - (2*(164+j)-247) = i := by unfold a i; omega
+  have hi : a - (2*(167+j)-250) = i := by unfold a i; omega
   have hg' : Tickets.pairedGain i b c s (23-d) f =
       min (min (3*i) (2*i+r)) (min (i+f+r) u) := by
     dsimp only [Tickets.pairedGain,Tickets.gain,r,u]
     simp only [min_assoc,min_comm,min_left_comm]
   rw [charge,deg_eq]
-  change m+2*g+i-(247+min (min (3*i) (2*i+r)) (min (i+f+r) u)) =
+  change m+2*g+i-(250+min (min (3*i) (2*i+r)) (min (i+f+r) u)) =
     Tickets.Joint.fee 84 23 37 (m-offset (a+b+c+d)) (a-offset (a+b+c+d)) b c d
   rw [ho,hi,Tickets.Joint.fee,Tickets.Joint.saved,← hg']
-  have hrel : 2*g+i+(2*(164+j)-247)+i=247 := by unfold i; omega
+  have hrel : 2*g+i+(2*(167+j)-250)+i=250 := by unfold i; omega
   generalize Tickets.pairedGain i b c s (23-d) f = v
   omega
 
@@ -359,7 +359,7 @@ theorem fee_rows (m : ℕ) : rows 84 23 (clipped (rowBill m)) = bill m := by
 def subtotal (g : ℕ → ℕ → ℕ → ℕ) (d : ℕ) :=
   if d ≤ 23 then
     loop (fun c => loop (fun b => g b c d) (84-3*d-2*c+1)) ((84-3*d)/2+1) else 0
-def capacity := clipped (rowArea 132078 (147*178334-132078))
+def capacity := clipped (rowArea 132078 (149*178324-132078))
 def demand (m : ℕ) := clipped (rowBill m)
 
 end Aster71.Contact.JointSeed.FourthRight
@@ -376,14 +376,14 @@ namespace Aster71.Contact.JointSeed.FourthRight
 open Finset
 open scoped Classical
 
-theorem sum0 : subtotal capacity 0 = 2960085086394 ∧ subtotal (demand 147) 0 = 10077496 ∧ subtotal (demand 143) 0 = 9402361 ∧ subtotal (demand 142) 0 = 9237844 := by decide +kernel
-theorem sum1 : subtotal capacity 1 = 2778371372166 ∧ subtotal (demand 147) 1 = 9611807 ∧ subtotal (demand 143) 1 = 8967915 ∧ subtotal (demand 142) 1 = 8810937 := by decide +kernel
-theorem sum2 : subtotal capacity 2 = 2600925791064 ∧ subtotal (demand 147) 2 = 9147603 ∧ subtotal (demand 143) 2 = 8535446 ∧ subtotal (demand 142) 2 = 8386138 := by decide +kernel
-theorem sum3 : subtotal capacity 3 = 2427858462750 ∧ subtotal (demand 147) 3 = 8684578 ∧ subtotal (demand 143) 3 = 8104544 ∧ subtotal (demand 142) 3 = 7963011 := by decide +kernel
-theorem sum4 : subtotal capacity 4 = 2259279506886 ∧ subtotal (demand 147) 4 = 8222546 ∧ subtotal (demand 143) 4 = 7674919 ∧ subtotal (demand 142) 4 = 7541240 := by decide +kernel
-theorem sum5 : subtotal capacity 5 = 2095299043134 ∧ subtotal (demand 147) 5 = 7761441 ∧ subtotal (demand 143) 5 = 7246401 ∧ subtotal (demand 142) 5 = 7120629 := by decide +kernel
-theorem sum6 : subtotal capacity 6 = 1936027191156 ∧ subtotal (demand 147) 6 = 7301317 ∧ subtotal (demand 143) 6 = 6818940 ∧ subtotal (demand 142) 6 = 6701102 := by decide +kernel
-theorem sum7 : subtotal capacity 7 = 1781574070614 ∧ subtotal (demand 147) 7 = 6842348 ∧ subtotal (demand 143) 7 = 6392606 ∧ subtotal (demand 142) 7 = 6282703 := by decide +kernel
+theorem sum0 : subtotal capacity 0 = 3062288382138 ∧ subtotal (demand 149) 0 = 10436573 ∧ subtotal (demand 145) 0 = 9746251 ∧ subtotal (demand 144) 0 = 9577814 := by decide +kernel
+theorem sum1 : subtotal capacity 1 = 2874013104540 ∧ subtotal (demand 149) 1 = 9952813 ∧ subtotal (demand 145) 1 = 9294777 ∧ subtotal (demand 144) 1 = 9134155 := by decide +kernel
+theorem sum2 : subtotal capacity 2 = 2690192955640 ∧ subtotal (demand 149) 2 = 9470513 ∧ subtotal (demand 145) 2 = 8845219 ∧ subtotal (demand 144) 2 = 8692533 := by decide +kernel
+theorem sum3 : subtotal capacity 3 = 2510939857720 ∧ subtotal (demand 149) 3 = 8989407 ∧ subtotal (demand 145) 3 = 8397207 ∧ subtotal (demand 144) 3 = 8252552 := by decide +kernel
+theorem sum4 : subtotal capacity 4 = 2336365733062 ∧ subtotal (demand 149) 4 = 8509349 ∧ subtotal (demand 145) 4 = 7950491 ∧ subtotal (demand 144) 4 = 7813936 := by decide +kernel
+theorem sum5 : subtotal capacity 5 = 2166582503948 ∧ subtotal (demand 149) 5 = 8030313 ∧ subtotal (demand 145) 5 = 7504941 ∧ subtotal (demand 144) 5 = 7376529 := by decide +kernel
+theorem sum6 : subtotal capacity 6 = 2001702092660 ∧ subtotal (demand 149) 6 = 7552393 ∧ subtotal (demand 145) 6 = 7060547 ∧ subtotal (demand 144) 6 = 6940295 := by decide +kernel
+theorem sum7 : subtotal capacity 7 = 1841836421480 ∧ subtotal (demand 149) 7 = 7075803 ∧ subtotal (demand 145) 7 = 6617419 ∧ subtotal (demand 144) 7 = 6505318 := by decide +kernel
 
 end Aster71.Contact.JointSeed.FourthRight
 end
@@ -398,14 +398,14 @@ namespace Aster71.Contact.JointSeed.FourthRight
 open Finset
 open scoped Classical
 
-theorem sum8 : subtotal capacity 8 = 1632049801170 ∧ subtotal (demand 147) 8 = 6384828 ∧ subtotal (demand 143) 8 = 5967589 ∧ subtotal (demand 142) 8 = 5865596 := by decide +kernel
-theorem sum9 : subtotal capacity 9 = 1487564502486 ∧ subtotal (demand 147) 9 = 5929171 ∧ subtotal (demand 143) 9 = 5544199 ∧ subtotal (demand 142) 9 = 5450065 := by decide +kernel
-theorem sum10 : subtotal capacity 10 = 1348228294224 ∧ subtotal (demand 147) 10 = 5475911 ∧ subtotal (demand 143) 10 = 5122866 ∧ subtotal (demand 142) 10 = 5036514 := by decide +kernel
-theorem sum11 : subtotal capacity 11 = 1214151296046 ∧ subtotal (demand 147) 11 = 5025702 ∧ subtotal (demand 143) 11 = 4704140 ∧ subtotal (demand 142) 11 = 4625467 := by decide +kernel
-theorem sum12 : subtotal capacity 12 = 1087176368760 ∧ subtotal (demand 147) 12 = 4587393 ∧ subtotal (demand 143) 12 = 4296276 ∧ subtotal (demand 142) 12 = 4225033 := by decide +kernel
-theorem sum13 : subtotal capacity 13 = 965702351172 ∧ subtotal (demand 147) 13 = 4154256 ∧ subtotal (demand 143) 13 = 3892916 ∧ subtotal (demand 142) 13 = 3828944 := by decide +kernel
-theorem sum14 : subtotal capacity 14 = 851593696458 ∧ subtotal (demand 147) 14 = 3735702 ∧ subtotal (demand 143) 14 = 3502865 ∧ subtotal (demand 142) 14 = 3445856 := by decide +kernel
-theorem sum15 : subtotal capacity 15 = 743228047290 ∧ subtotal (demand 147) 15 = 3324971 ∧ subtotal (demand 143) 15 = 3119745 ∧ subtotal (demand 142) 15 = 3069484 := by decide +kernel
+theorem sum8 : subtotal capacity 8 = 1687097412690 ∧ subtotal (demand 149) 8 = 6600877 ∧ subtotal (demand 145) 8 = 6175787 ∧ subtotal (demand 144) 8 = 6071802 := by decide +kernel
+theorem sum9 : subtotal capacity 9 = 1537596988572 ∧ subtotal (demand 149) 9 = 6128069 ∧ subtotal (demand 145) 9 = 5736001 ∧ subtotal (demand 144) 9 = 5640071 := by decide +kernel
+theorem sum10 : subtotal capacity 10 = 1393447071408 ∧ subtotal (demand 149) 10 = 5657953 ∧ subtotal (demand 145) 10 = 5298531 ∧ subtotal (demand 144) 10 = 5210569 := by decide +kernel
+theorem sum11 : subtotal capacity 11 = 1254759583480 ∧ subtotal (demand 149) 11 = 5191223 ∧ subtotal (demand 145) 11 = 4863967 ∧ subtotal (demand 144) 11 = 4783860 := by decide +kernel
+theorem sum12 : subtotal capacity 12 = 1123437191080 ∧ subtotal (demand 149) 12 = 4737019 ∧ subtotal (demand 145) 12 = 4440847 ∧ subtotal (demand 144) 12 = 4368334 := by decide +kernel
+theorem sum13 : subtotal capacity 13 = 997822887948 ∧ subtotal (demand 149) 13 = 4288410 ∧ subtotal (demand 145) 13 = 4022618 ∧ subtotal (demand 144) 13 = 3957530 := by decide +kernel
+theorem sum14 : subtotal capacity 14 = 879841287922 ∧ subtotal (demand 149) 14 = 3855104 ∧ subtotal (demand 145) 14 = 3618374 ∧ subtotal (demand 144) 14 = 3560391 := by decide +kernel
+theorem sum15 : subtotal capacity 15 = 767813833430 ∧ subtotal (demand 149) 15 = 3430132 ∧ subtotal (demand 145) 15 = 3221536 ∧ subtotal (demand 144) 15 = 3170433 := by decide +kernel
 
 end Aster71.Contact.JointSeed.FourthRight
 end
@@ -420,14 +420,14 @@ namespace Aster71.Contact.JointSeed.FourthRight
 open Finset
 open scoped Classical
 
-theorem sum16 : subtotal capacity 16 = 642491581290 ∧ subtotal (demand 147) 16 = 2932054 ∧ subtotal (demand 143) 16 = 2752929 ∧ subtotal (demand 142) 16 = 2709049 := by decide +kernel
-theorem sum17 : subtotal capacity 17 = 547740612918 ∧ subtotal (demand 147) 17 = 2550141 ∧ subtotal (demand 143) 17 = 2396001 ∧ subtotal (demand 142) 17 = 2358231 := by decide +kernel
-theorem sum18 : subtotal capacity 18 = 460883176320 ∧ subtotal (demand 147) 18 = 2189821 ∧ subtotal (demand 143) 18 = 2058921 ∧ subtotal (demand 142) 18 = 2026836 := by decide +kernel
-theorem sum19 : subtotal capacity 19 = 380254531440 ∧ subtotal (demand 147) 19 = 1844217 ∧ subtotal (demand 143) 19 = 1735229 ∧ subtotal (demand 142) 19 = 1708507 := by decide +kernel
-theorem sum20 : subtotal capacity 20 = 307786833354 ∧ subtotal (demand 147) 20 = 1524546 ∧ subtotal (demand 143) 20 = 1435516 ∧ subtotal (demand 142) 20 = 1413681 := by decide +kernel
-theorem sum21 : subtotal capacity 21 = 241797589440 ∧ subtotal (demand 147) 21 = 1223872 ∧ subtotal (demand 143) 21 = 1153280 ∧ subtotal (demand 142) 21 = 1135962 := by decide +kernel
-theorem sum22 : subtotal capacity 22 = 184245301950 ∧ subtotal (demand 147) 22 = 954078 ∧ subtotal (demand 143) 22 = 899766 ∧ subtotal (demand 142) 22 = 886438 := by decide +kernel
-theorem sum23 : subtotal capacity 23 = 133429980312 ∧ subtotal (demand 147) 23 = 708156 ∧ subtotal (demand 143) 23 = 668412 ∧ subtotal (demand 142) 23 = 658656 := by decide +kernel
+theorem sum16 : subtotal capacity 16 = 663687217934 ∧ subtotal (demand 149) 16 = 3023788 ∧ subtotal (demand 145) 16 = 2841772 ∧ subtotal (demand 144) 16 = 2797170 := by decide +kernel
+theorem sum17 : subtotal capacity 17 = 565761200472 ∧ subtotal (demand 149) 17 = 2629047 ∧ subtotal (demand 145) 17 = 2472459 ∧ subtotal (demand 144) 17 = 2434077 := by decide +kernel
+theorem sum18 : subtotal capacity 18 = 476004686208 ∧ subtotal (demand 149) 18 = 2256807 ∧ subtotal (demand 145) 18 = 2123859 ∧ subtotal (demand 144) 18 = 2091262 := by decide +kernel
+theorem sum19 : subtotal capacity 19 = 392696188710 ∧ subtotal (demand 149) 19 = 1899971 ∧ subtotal (demand 145) 19 = 1789303 ∧ subtotal (demand 144) 19 = 1762161 := by decide +kernel
+theorem sum20 : subtotal capacity 20 = 317829417698 ∧ subtotal (demand 149) 20 = 1570075 ∧ subtotal (demand 145) 20 = 1479693 ∧ subtotal (demand 144) 20 = 1457520 := by decide +kernel
+theorem sum21 : subtotal capacity 21 = 249664943220 ∧ subtotal (demand 149) 21 = 1259960 ∧ subtotal (demand 145) 21 = 1188312 ∧ subtotal (demand 144) 21 = 1170730 := by decide +kernel
+theorem sum22 : subtotal capacity 22 = 190223177350 ∧ subtotal (demand 149) 22 = 981834 ∧ subtotal (demand 145) 22 = 926722 ∧ subtotal (demand 144) 22 = 913194 := by decide +kernel
+theorem sum23 : subtotal capacity 23 = 137746837008 ∧ subtotal (demand 149) 23 = 728460 ∧ subtotal (demand 145) 23 = 688140 ∧ subtotal (demand 144) 23 = 678240 := by decide +kernel
 
 end Aster71.Contact.JointSeed.FourthRight
 end
@@ -442,11 +442,11 @@ namespace Aster71.Contact.JointSeed.FourthRight
 open Finset
 open scoped Classical
 
-theorem sum24 : subtotal capacity 24 = 0 ∧ subtotal (demand 147) 24 = 0 ∧ subtotal (demand 143) 24 = 0 ∧ subtotal (demand 142) 24 = 0 := by decide +kernel
-theorem sum25 : subtotal capacity 25 = 0 ∧ subtotal (demand 147) 25 = 0 ∧ subtotal (demand 143) 25 = 0 ∧ subtotal (demand 142) 25 = 0 := by decide +kernel
-theorem sum26 : subtotal capacity 26 = 0 ∧ subtotal (demand 147) 26 = 0 ∧ subtotal (demand 143) 26 = 0 ∧ subtotal (demand 142) 26 = 0 := by decide +kernel
-theorem sum27 : subtotal capacity 27 = 0 ∧ subtotal (demand 147) 27 = 0 ∧ subtotal (demand 143) 27 = 0 ∧ subtotal (demand 142) 27 = 0 := by decide +kernel
-theorem sum28 : subtotal capacity 28 = 0 ∧ subtotal (demand 147) 28 = 0 ∧ subtotal (demand 143) 28 = 0 ∧ subtotal (demand 142) 28 = 0 := by decide +kernel
+theorem sum24 : subtotal capacity 24 = 0 ∧ subtotal (demand 149) 24 = 0 ∧ subtotal (demand 145) 24 = 0 ∧ subtotal (demand 144) 24 = 0 := by decide +kernel
+theorem sum25 : subtotal capacity 25 = 0 ∧ subtotal (demand 149) 25 = 0 ∧ subtotal (demand 145) 25 = 0 ∧ subtotal (demand 144) 25 = 0 := by decide +kernel
+theorem sum26 : subtotal capacity 26 = 0 ∧ subtotal (demand 149) 26 = 0 ∧ subtotal (demand 145) 26 = 0 ∧ subtotal (demand 144) 26 = 0 := by decide +kernel
+theorem sum27 : subtotal capacity 27 = 0 ∧ subtotal (demand 149) 27 = 0 ∧ subtotal (demand 145) 27 = 0 ∧ subtotal (demand 144) 27 = 0 := by decide +kernel
+theorem sum28 : subtotal capacity 28 = 0 ∧ subtotal (demand 149) 28 = 0 ∧ subtotal (demand 145) 28 = 0 ∧ subtotal (demand 144) 28 = 0 := by decide +kernel
 
 end Aster71.Contact.JointSeed.FourthRight
 end
@@ -467,12 +467,12 @@ theorem table (g : ℕ → ℕ → ℕ → ℕ) (data : ℕ → ℕ) (h : ∀ i 
   rw [show 84/3+1=29 by decide,loop_eq,loop_eq]
   exact sum_congr rfl fun i hi => h i (mem_range.mp hi)
 
-def value0 (i : ℕ) := ([2960085086394, 2778371372166, 2600925791064, 2427858462750, 2259279506886, 2095299043134, 1936027191156, 1781574070614, 1632049801170, 1487564502486, 1348228294224, 1214151296046, 1087176368760, 965702351172, 851593696458, 743228047290, 642491581290, 547740612918, 460883176320, 380254531440, 307786833354, 241797589440, 184245301950, 133429980312, 0, 0, 0, 0, 0] : List ℕ)[i]?.getD 0
-def value1 (i : ℕ) := ([10077496, 9611807, 9147603, 8684578, 8222546, 7761441, 7301317, 6842348, 6384828, 5929171, 5475911, 5025702, 4587393, 4154256, 3735702, 3324971, 2932054, 2550141, 2189821, 1844217, 1524546, 1223872, 954078, 708156, 0, 0, 0, 0, 0] : List ℕ)[i]?.getD 0
-def value2 (i : ℕ) := ([9402361, 8967915, 8535446, 8104544, 7674919, 7246401, 6818940, 6392606, 5967589, 5544199, 5122866, 4704140, 4296276, 3892916, 3502865, 3119745, 2752929, 2396001, 2058921, 1735229, 1435516, 1153280, 899766, 668412, 0, 0, 0, 0, 0] : List ℕ)[i]?.getD 0
-def value3 (i : ℕ) := ([9237844, 8810937, 8386138, 7963011, 7541240, 7120629, 6701102, 6282703, 5865596, 5450065, 5036514, 4625467, 4225033, 3828944, 3445856, 3069484, 2709049, 2358231, 2026836, 1708507, 1413681, 1135962, 886438, 658656, 0, 0, 0, 0, 0] : List ℕ)[i]?.getD 0
+def value0 (i : ℕ) := ([3062288382138, 2874013104540, 2690192955640, 2510939857720, 2336365733062, 2166582503948, 2001702092660, 1841836421480, 1687097412690, 1537596988572, 1393447071408, 1254759583480, 1123437191080, 997822887948, 879841287922, 767813833430, 663687217934, 565761200472, 476004686208, 392696188710, 317829417698, 249664943220, 190223177350, 137746837008, 0, 0, 0, 0, 0] : List ℕ)[i]?.getD 0
+def value1 (i : ℕ) := ([10436573, 9952813, 9470513, 8989407, 8509349, 8030313, 7552393, 7075803, 6600877, 6128069, 5657953, 5191223, 4737019, 4288410, 3855104, 3430132, 3023788, 2629047, 2256807, 1899971, 1570075, 1259960, 981834, 728460, 0, 0, 0, 0, 0] : List ℕ)[i]?.getD 0
+def value2 (i : ℕ) := ([9746251, 9294777, 8845219, 8397207, 7950491, 7504941, 7060547, 6617419, 6175787, 5736001, 5298531, 4863967, 4440847, 4022618, 3618374, 3221536, 2841772, 2472459, 2123859, 1789303, 1479693, 1188312, 926722, 688140, 0, 0, 0, 0, 0] : List ℕ)[i]?.getD 0
+def value3 (i : ℕ) := ([9577814, 9134155, 8692533, 8252552, 7813936, 7376529, 6940295, 6505318, 6071802, 5640071, 5210569, 4783860, 4368334, 3957530, 3560391, 3170433, 2797170, 2434077, 2091262, 1762161, 1457520, 1170730, 913194, 678240, 0, 0, 0, 0, 0] : List ℕ)[i]?.getD 0
 theorem values (i : ℕ) (hi : i<29) :
-    subtotal capacity i = value0 i ∧ subtotal (demand 147) i = value1 i ∧ subtotal (demand 143) i = value2 i ∧ subtotal (demand 142) i = value3 i := by
+    subtotal capacity i = value0 i ∧ subtotal (demand 149) i = value1 i ∧ subtotal (demand 145) i = value2 i ∧ subtotal (demand 144) i = value3 i := by
   interval_cases i
   · exact sum0
   · exact sum1
@@ -503,21 +503,21 @@ theorem values (i : ℕ) (hi : i<29) :
   · exact sum26
   · exact sum27
   · exact sum28
-theorem calc0 : heightSum 132078 (147*178334-132078) = 31067744488794 := by
+theorem calc0 : heightSum 132078 (149*178324-132078) = 32119350976318 := by
   rw [← col_rows (show 0<132078 by decide) _]
   refine Eq.trans (table capacity value0 (fun i hi => (values i hi).1)) ?_
   decide +kernel
-theorem calc1 : bill 147 = 120193955 := by
-  rw [← fee_rows 147]
-  refine Eq.trans (table (demand 147) value1 (fun i hi => (values i hi).2.1)) ?_
+theorem calc1 : bill 149 = 124255893 := by
+  rw [← fee_rows 149]
+  refine Eq.trans (table (demand 149) value1 (fun i hi => (values i hi).2.1)) ?_
   decide +kernel
-theorem calc2 : bill 143 = 112393782 := by
-  rw [← fee_rows 143]
-  refine Eq.trans (table (demand 143) value2 (fun i hi => (values i hi).2.2.1)) ?_
+theorem calc2 : bill 145 = 116304773 := by
+  rw [← fee_rows 145]
+  refine Eq.trans (table (demand 145) value2 (fun i hi => (values i hi).2.2.1)) ?_
   decide +kernel
-theorem calc3 : bill 142 = 110487923 := by
-  rw [← fee_rows 142]
-  refine Eq.trans (table (demand 142) value3 (fun i hi => (values i hi).2.2.2)) ?_
+theorem calc3 : bill 144 = 114360476 := by
+  rw [← fee_rows 144]
+  refine Eq.trans (table (demand 144) value3 (fun i hi => (values i hi).2.2.2)) ?_
   decide +kernel
 
 end Aster71.Contact.JointSeed.FourthRight

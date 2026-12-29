@@ -33,7 +33,7 @@ namespace Family
 variable (f : Family) {z y : K}
 
 theorem fits (hz : z ∈ f.labels) :
-    Fit 132080 215890 (f.g z*f.missLoc z) (f.missLoc z) := by
+    Fit 132080 215900 (f.g z*f.missLoc z) (f.missLoc z) := by
   have h := f.miss_degree hz
   refine ⟨natDegree_mul_le.trans ?_, .inr (by omega)⟩
   have := f.degree hz
@@ -54,7 +54,7 @@ structure Basis extends Duo P1.node f.r univ 132080 where
   d : ℕ
   leftSize : a + d = 197112
   rightSize : b = 197112 + d
-  range : d ≤ 18778
+  range : d ≤ 18788
 
 theorem basis : Nonempty f.Basis := by
   obtain ⟨b,hle⟩ := Duo.ordered P1.node f.r univ 132080
@@ -94,8 +94,8 @@ variable {f : Family} (b : f.Basis) {z : K}
 structure Locator (z : K) where
   L : Polynomial K
   M : Polynomial K
-  smallL : Small b.a 215890 L
-  smallM : Small b.b 215890 M
+  smallL : Small b.a 215900 L
+  smallM : Small b.b 215900 M
   numerator : f.g z * f.missLoc z = L*b.P + M*b.R
   denominator : f.missLoc z = L*b.Q + M*b.S
 
@@ -197,14 +197,14 @@ theorem splitR : b.R - f.g z * b.S = f.hitLoc z * (-l.L) := by
   rw [← mul_assoc,f.cover,← b.det]
   linear_combination b.R * l.denominator - b.S * l.numerator
 
-theorem heightM : l.M.natDegree + b.d ≤ 18778 := by
+theorem heightM : l.M.natDegree + b.d ≤ 18788 := by
   have := b.rightSize
   rcases l.smallM with h|h
   · rw [h,natDegree_zero,zero_add]
     exact b.range
   omega
 
-theorem heightL : l.L.natDegree ≤ 18778 + b.d := by
+theorem heightL : l.L.natDegree ≤ 18788 + b.d := by
   have := b.leftSize
   rcases l.smallL with h|h
   · rw [h,natDegree_zero]

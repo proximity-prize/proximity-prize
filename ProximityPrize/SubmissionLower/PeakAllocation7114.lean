@@ -2,7 +2,7 @@ import ProximityPrize.SubmissionLower.PeakClaim7114
 import ProximityPrize.SubmissionLower.PeakCeiling7114
 import ProximityPrize.SubmissionLower.RevisedInvoice
 import ProximityPrize.SubmissionLower.PeakBid7114
-import ProximityPrize.SubmissionLower.RevisedPool
+import ProximityPrize.SubmissionLower.RevisedGates
 set_option Elab.async false
 set_option linter.all false
 section
@@ -29,24 +29,27 @@ open Settlement Auction
 variable {i j : Bin} {h e f k : ℕ} {L : Layers (value M)}
 
 
-structure PeakAllocation (N : Net Ω (Fin 5)) (C : ℕ) (L : Layers (value 11673472))
+structure PeakAllocation (N : Net Ω (Fin 5)) (C : ℕ) (L : Layers (value 11431922))
     (i : Bin) (Γ : Finset K) (cut : K → Ideal R) where
   kept : Finset K
   full : kept = keepOnly N C i Γ cut
   pick : Ideal R → Dual.Family
   z : Ideal R → ℚ
-  dirs : ActiveDirections Interval.billPeak (sponsors N C i kept cut) (registerRow N C i (15386/1000) kept cut pick)
-  fifth : Peak.Fifth L i (sponsors N C i kept cut) (registerRow N C i (15386/1000) kept cut pick) z
-  zbound : ∀ P ∈ sponsors N C i kept cut, z P ≤ 2*(registerRow N C i (15386/1000) kept cut pick P).H
+  dirs : ActiveDirections Interval.billPeak (sponsors N C i kept cut) (registerRow N C i (15480/1000) kept cut pick)
+  sites : ∀ P ∈ sponsors N C i kept cut,
+    (registerRow N C i (15480/1000) kept cut pick P).g ≠ 0 →
+      Weak.Site baseProjection Interval.billPeak.g P
+  fifth : Peak.Fifth L i (sponsors N C i kept cut) (registerRow N C i (15480/1000) kept cut pick) z
+  zbound : ∀ P ∈ sponsors N C i kept cut, z P ≤ 2*(registerRow N C i (15480/1000) kept cut pick P).H
   classified : ∀ P ∈ sponsors N C i kept cut, Peak.Classified (Peak.venue i)
-    (registerRow N C i (15386/1000) kept cut pick P) (z P)
+    (registerRow N C i (15480/1000) kept cut pick P) (z P)
 
 
-theorem PeakAllocation.report {tab : Layers (value 11673472)}
+theorem PeakAllocation.report {tab : Layers (value 11431922)}
     (r : PeakAllocation N C tab i Γ cut) (sel : Assignment N C (gateTime j) g w₀ Γ cut)
-    (s : Selection N G C (15386/1000) tab 6199157 (bp0::peakLane) i j)
-    (hs : (mkFrame 11673472 15386 i j).safe (peakCost i))
-    (u : Ruling.Tuned.Agreement g w₀ Γ h) (hh : Span72 h) (hu : h ≤ 1081) (hn : 250220000000000000 = Γ.card) :
+    (s : Selection N G C (15480/1000) tab 5135242 (bp0::peakLane) i j)
+    (hs : (mkFrame 11431922 15480 i j).safe (peakCost i))
+    (u : Ruling.Tuned.Agreement g w₀ Γ h) (hh : Span72 h) (hu : h ≤ 1126) (hn : 264940000000000000 = Γ.card) :
     Nonempty (PeakReport N C tab i Γ cut) := by
   have ht : median < value i.stop := lt_of_eq_of_lt
     (show median=mid by norm_num [median,mid,value,rat]) hs.2.2.1
@@ -57,13 +60,30 @@ theorem PeakAllocation.report {tab : Layers (value 11673472)}
   have inv := q.invoices u hn hh (d:=76142) (.inl ⟨by omega,rfl⟩) Interval.mgPeak
     (by norm_num [Interval.mgPeak])
     (by norm_num [Ruling.Tuned.trimRate,Dual.V,Interval.mgPeak,Settlement.scale])
-    (15386/1000) r.pick
-  have reg := q.register (15386/1000) r.pick s.located.gap
+    (15480/1000) r.pick
+  have reg := q.register (15480/1000) r.pick s.located.gap
+  have sg : baseProjection.Rebates Interval.billPeak.g (sponsors N C i r.kept cut) id
+      (fun P => (registerRow N C i (15480/1000) r.kept cut r.pick P).g) := by
+    apply Weak.rebates_g (ax:=isAxis)
+      (by norm_num [Interval.billPeak,Interval.mgPeak,topRate]) rfl
+      (by norm_num [Interval.billPeak,Interval.mgPeak,Dual.V])
+    intro P hp hw
+    have hn : P ≠ ⊥ := by
+      intro he
+      apply hw
+      rw [Dual.Entry.g,(reg.idle P hp he).1]
+      rfl
+    refine ⟨reg.parent P hp hn,?_,r.sites P hp hw⟩
+    unfold Dual.Entry.g at hw ⊢
+    split_ifs at hw ⊢
+    · exact reg.jet P hp hn
+    contradiction
   have src := reg.sources s.survey s.located
-    (show Screening Interval.billPeak _ _ from ⟨inv,r.dirs.base,r.dirs.projected⟩)
+    (show Screening Interval.billPeak _ _ from ⟨inv,r.dirs.base,r.dirs.projected⟩) sg
+    (firstProjection.lens.rebate_free (by norm_num [Interval.billPeak,Interval.mhPeak]))
   have paid := q.peak_net_total s peak_limits hs.2.1 r.pick
-  have debit : remain N C i Γ cut (∑ P ∈ sponsors N C i r.kept cut,
-      (registerRow N C i (15386/1000) r.kept cut r.pick P).N) := by
+  have debit : remain (965/1000) N C i Γ cut (∑ P ∈ sponsors N C i r.kept cut,
+      (registerRow N C i (15480/1000) r.kept cut r.pick P).N) := by
     unfold remain jobs
     rw [r.full] at paid ⊢
     exact paid
@@ -82,13 +102,13 @@ open Iris71.Certificate.Corridor.Section
 open Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 open scoped Classical
 def PeakAllocated : Prop :=
-  ∀ {g w t h m}, Ruling.Tuned.Agreement g w t h → 250220000000000000 = t.card →
-    1008 ≤ h → h ≤ 1081 → 883 ≤ m → m ≤ h →
+  ∀ {g w t h m}, Ruling.Tuned.Agreement g w t h → 264940000000000000 = t.card →
+    1004 ≤ h → h ≤ 1126 → 0 ≤ m → m ≤ h →
     Catalog.Tight5 g w t h m → Iris71.Geo.Radial.Sextic.Catalog.Price6 g w t h m →
-    (∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m → Atlas71.Lift.HasMixedLift g w t h τ C) →
-    ∀ {N : Net Ω (Fin 5)} {tab : Layers (value 11673472)} {i j : Bin},
-    Selection N (3*h*15386) (3*h*1000) (15386/1000) tab 6199157 (bp0::peakLane) i j →
-    (Settlement.mkFrame 11673472 15386 i j).safe (Settlement.peakCost i) →
+    (∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47255+h ≤ τ+2*m → Atlas71.Lift.HasMixedLift g w t h τ C) →
+    ∀ {N : Net Ω (Fin 5)} {tab : Layers (value 11431922)} {i j : Bin},
+    Selection N (3*h*15480) (3*h*1000) (15480/1000) tab 5135242 (bp0::peakLane) i j →
+    (Settlement.mkFrame 11431922 15480 i j).safe (Settlement.peakCost i) →
     (∀ z ∈ t, N.top (RingHom.ker (MvPolynomial.aeval (R:=Ω) (point g w z))) = 0) →
     ∀ cut, Assignment N (3*h*1000) (gateTime j) g w t cut → Nonempty (PeakAllocation N (3*h*1000) tab i t cut)
 
@@ -149,10 +169,12 @@ theorem Measured.minorPeak (h : Measured c.panel r) (a : c.panel.well = true)
 
 
 def FifthUse (P : Ideal R) (r : Entry) (z : ℚ) :=
-  z ≠ 0 → P ≠ ⊥ ∧ z = r.G ∧ baseProjection.Screen mZPeak P ∧ mZPeak.f*z ≤ r.N
+  z ≠ 0 → P ≠ ⊥ ∧ z = r.G ∧ baseProjection.Screen mZPeak P ∧ mZPeak.f*z ≤ r.N ∧
+    Weak.ZSite baseProjection mZPeak P
 
 structure ValueAt (c : Concert) (P : Ideal R) (r : Entry) (z : ℚ) : Prop where
   grade : AdmitGrade billPeak P r
+  site : r.g ≠ 0 → Weak.Site baseProjection billPeak.g P
   extra : FifthUse P r z
   bounded : z ≤ 2*r.H
   route : Peak.Classified c r z
@@ -165,12 +187,12 @@ theorem Measured.choosePeak (h : Measured c.panel r) (a : c.panel.well = true)
     (handle : OpenGroup c.panel r → ChoiceAt c P r) : ChoiceAt c P r := by
   let b := c.panel
   have base (hk : Peak.Classified c (WithGrade r .base) 0) : ChoiceAt c P r := by
-    refine ⟨.base,0,fun _ => rfl,?_,?_,?_,hk⟩
+    refine ⟨.base,0,fun _ => rfl,?_,fun h => (h rfl).elim,?_,?_,hk⟩
     · simp [AdmitGrade,WithGrade,Entry.g,Entry.h,Family.useG,Family.useH]
     · exact fun h₀ => (h₀ rfl).elim
     exact mul_nonneg (by norm_num) h.height
   have free (hh : val b.free.q*r.N ≤ r.Q) : ChoiceAt c P r := by
-    have hv : r.N ≤ Dual.val (251*Dual.unit) := by rw [val_whole];norm_num;exact h.ceiling
+    have hv : r.N ≤ Dual.val (265*Dual.unit) := by rw [val_whole];norm_num;exact h.ceiling
     have hz : val 0*r.N=0 := by simp
     have hh' : val 0*r.N ≤ val 0 := hz.le.trans val_zero.ge
     have ok : b.free.Covers (WithGrade r .base) :=
@@ -182,7 +204,7 @@ theorem Measured.choosePeak (h : Measured c.panel r) (a : c.panel.well = true)
   rcases le_or_gt (val b.free.q*r.N) r.Q with cost|cost
   · exact free cost
   rcases h.stop.eq_or_lt with he|he
-  · let z : Span := ⟨b.stop,b.stop,0,0,0,0,0⟩
+  · let z : Span := ⟨b.stop,b.stop,0,0,0,0,0,0⟩
     obtain ⟨_,_,hu,hc⟩ := QuotePanel.setup a
     have hv := h.plain.local (w:=z) (q:=0) hc h.count h.debit he.ge (fun _ => val_zero.le)
     rw [show z.r=b.stop-215000 from if_neg (not_le.mpr hu)] at hv
@@ -228,20 +250,27 @@ variable {i j : Bin} {h e f k : ℕ} {L : Layers (value M)}
 
 open Iris71.Certificate.Interval Iris71.Dual
 theorem accumulated {pool : Finset (Ideal R)} {active : Ideal R → Bool} {row : Ideal R → Entry}
-    {weights : Ideal R → ℚ} {tab : Layers (value 11673472)}
-    (s : Selection N G C (15386/1000) tab 6199157 (bp0::peakLane) i j)
-    (reg : Register N C (15386/1000) i pool active row)
+    {weights : Ideal R → ℚ} {tab : Layers (value 11431922)}
+    (s : Selection N G C (15480/1000) tab 5135242 (bp0::peakLane) i j)
+    (reg : Register N C (15480/1000) i pool active row)
     (inv : Lens.Invoices mgPeak pool id (fun P => (row P).N))
     (ok : ∀ P ∈ pool, FifthUse P (row P) (weights P)) :
     Peak.Fifth tab i pool row weights := by
   have ss := s.survey
   have thin := Lens.flight_thin
   have hy : baseProjection.coeff * 3 ≤ mZPeak.Y := by norm_num [baseProjection,mZPeak]
-  have hc : baseProjection.Compatible mZPeak (15386/1000) := by
+  have hc : baseProjection.Compatible mZPeak (15480/1000) := by
     constructor <;> norm_num [baseProjection,mZPeak,topRate,Dual.V]
   have hz : Lens.Invoices mZPeak pool id (fun P => (row P).N) := inv
+  have free : baseProjection.Rebates mZPeak pool id weights := by
+    apply Weak.rebates_z (ax:=active)
+      (by norm_num [mZPeak,topRate]) rfl (by norm_num [mZPeak,Dual.V])
+    intro P hp hw
+    obtain ⟨hn,he,_,_,site⟩ := ok P hp hw
+    exact ⟨reg.parent P hp hn,he.trans (reg.jet P hp hn),site⟩
   apply ss.tightBase s.located.lower (F:=mZPeak)
   apply baseProjection.source_tight (M:=id) (ax:=active) thin hy ss.weights ss.scale hc ss.inside _ _ _ _ _ hz
+    free
   · intro P hp
     by_cases hw : weights P = 0
     · exact hw.ge
@@ -254,17 +283,17 @@ theorem accumulated {pool : Finset (Ideal R)} {active : Ideal R → Bool} {row :
     by_cases hw : weights P = 0
     · rw [hw,mul_zero]
       exact reg.samples P hp
-    exact (ok P hp hw).2.2.2
+    exact (ok P hp hw).2.2.2.1
   · exact fun _ _ _ _ _ _ h => h
   intro P hp hw
   obtain ⟨hn,he,hs,_⟩ := ok P hp hw
   exact ⟨reg.parent P hp hn,he.trans (reg.jet P hp hn),hs,(reg.start P hp hn).1⟩
 
-theorem allocatePeak {tab : Layers (value 11673472)}
+theorem allocatePeak {tab : Layers (value 11431922)}
     (sel : Assignment N C (gateTime j) g w₀ Γ cut)
-    (s : Selection N G C (15386/1000) tab 6199157 (bp0::peakLane) i j)
-    (hs : (mkFrame 11673472 15386 i j).safe (peakCost i))
-    (u : Ruling.Tuned.Agreement g w₀ Γ h) (hl : 1008 ≤ h) (hu : h ≤ 1081) (hn : 250220000000000000 = Γ.card)
+    (s : Selection N G C (15480/1000) tab 5135242 (bp0::peakLane) i j)
+    (hs : (mkFrame 11431922 15480 i j).safe (peakCost i))
+    (u : Ruling.Tuned.Agreement g w₀ Γ h) (hl : 1004 ≤ h) (hu : h ≤ 1126) (hn : 264940000000000000 = Γ.card)
     (handle : ∀ P ∈ sponsors N C i (keepOnly N C i Γ cut) cut, P ≠ ⊥ →
       let a := postedRow N C i billPeak (keepOnly N C i Γ cut) cut P
       OpenGroup (Peak.venue i).panel a → ChoiceAt (Peak.venue i) P a) :
@@ -282,7 +311,7 @@ theorem allocatePeak {tab : Layers (value 11673472)}
   have pe := Peak.all_ready i s.located.row
   have stop : b.stop = i.stop := pe.stop
   have each (P : Ideal R) : ∃ v z, P ∈ pool →
-      ValueAt (Peak.venue i) P (registerRow N C i (15386/1000) keepers cut (fun _ => v) P) z := by
+      ValueAt (Peak.venue i) P (registerRow N C i (15480/1000) keepers cut (fun _ => v) P) z := by
     by_cases hp : P ∈ pool
     · have meas : Measured b (r P) := q.measured (D:=billPeak) s hn stop pe.high hp pay
       have real : (r P).t < val b.stop → P ≠ ⊥ := by
@@ -290,12 +319,12 @@ theorem allocatePeak {tab : Layers (value 11673472)}
         change closeTime i N C P < value b.stop at h
         rw [closeTime,if_pos he,stop] at h
         exact (lt_irrefl _ h).elim
-      have side : val b.sheet.law.tax.s ≤ Lines.V*(15386/1000) := tb.frame.2.2.1
+      have side : val b.sheet.law.tax.s ≤ Lines.V*(15480/1000) := tb.frame.2.2.1
       obtain ⟨v,z,hv,hz⟩ := meas.choosePeak (c:=Peak.venue i) (P:=P) tb.ok
         (fun h => q.control (D:=billPeak) s hp (real h) side)
         (fun o => handle P hp (real o.2.1) o)
       refine ⟨v,z,fun _ => ?_⟩
-      have eq : registerRow N C i (15386/1000) keepers cut (fun _ => v) P =
+      have eq : registerRow N C i (15480/1000) keepers cut (fun _ => v) P =
           WithGrade (r P) v := by
         by_cases he : P = ⊥
         · simp [WithGrade,r,postedRow,registerRow,he,hv he]
@@ -305,13 +334,14 @@ theorem allocatePeak {tab : Layers (value 11673472)}
     exact ⟨.base,0,fun h => (hp h).elim⟩
   choose pick weights spec using each
   have got (P) (hp : P ∈ pool) : ValueAt (Peak.venue i) P
-      (registerRow N C i (15386/1000) keepers cut pick P) (weights P) := spec P hp
-  have reg := q.register (15386/1000) pick s.located.gap
+      (registerRow N C i (15480/1000) keepers cut pick P) (weights P) := spec P hp
+  have reg := q.register (15480/1000) pick s.located.gap
   have inv := q.invoices u hn ⟨hl,by omega⟩ (d:=76142) (.inl ⟨by omega,rfl⟩) mgPeak
     (by norm_num [mgPeak])
     (by norm_num [Ruling.Tuned.trimRate,Dual.V,mgPeak,Settlement.scale])
-    (15386/1000) pick
+    (15480/1000) pick
   exact ⟨⟨keepers,rfl,pick,weights,⟨fun P hp => (got P hp).grade.1,fun P hp => (got P hp).grade.2⟩,
+    fun P hp => (got P hp).site,
     accumulated s reg inv (fun P hp => (got P hp).extra),
     fun P hp => (got P hp).bounded,fun P hp => (got P hp).route⟩⟩
 
@@ -326,13 +356,13 @@ open Iris71.Certificate.Corridor.Section
 open Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 open scoped Classical
 def PeakGroups : Prop :=
-  ∀ {g w t h m}, Ruling.Tuned.Agreement g w t h → 250220000000000000 = t.card →
-    1008 ≤ h → h ≤ 1081 → 883 ≤ m → m ≤ h →
+  ∀ {g w t h m}, Ruling.Tuned.Agreement g w t h → 264940000000000000 = t.card →
+    1004 ≤ h → h ≤ 1126 → 0 ≤ m → m ≤ h →
     Catalog.Tight5 g w t h m → Iris71.Geo.Radial.Sextic.Catalog.Price6 g w t h m →
-    (∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m → Atlas71.Lift.HasMixedLift g w t h τ C) →
-    ∀ {N : Net Ω (Fin 5)} {tab : Layers (value 11673472)} {i j : Bin},
-    Selection N (3*h*15386) (3*h*1000) (15386/1000) tab 6199157 (bp0::peakLane) i j →
-    (Settlement.mkFrame 11673472 15386 i j).safe (Settlement.peakCost i) →
+    (∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47255+h ≤ τ+2*m → Atlas71.Lift.HasMixedLift g w t h τ C) →
+    ∀ {N : Net Ω (Fin 5)} {tab : Layers (value 11431922)} {i j : Bin},
+    Selection N (3*h*15480) (3*h*1000) (15480/1000) tab 5135242 (bp0::peakLane) i j →
+    (Settlement.mkFrame 11431922 15480 i j).safe (Settlement.peakCost i) →
     (∀ z ∈ t, N.top (RingHom.ker (MvPolynomial.aeval (R:=Ω) (point g w z))) = 0) →
     ∀ cut, Assignment N (3*h*1000) (gateTime j) g w t cut → ∀ P ∈ sponsors N (3*h*1000) i (keepOnly N (3*h*1000) i t cut) cut, P ≠ ⊥ →
       let a := postedRow N (3*h*1000) i Iris71.Certificate.Interval.billPeak (keepOnly N (3*h*1000) i t cut) cut P
