@@ -10,372 +10,338 @@ set_option maxRecDepth 6500
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open ugh
 open ProximityPrize.SubmissionBinaryLower.ugQ
-private abbrev WD:=Proof.step
-private abbrev WS:=Proof.sum
-private abbrev JA:=(WD 22 (nI 0xc19c1682c) (nN 0x7d602b))
-private abbrev JB:=(jI 2233741 0x2a848621b4b46a1219d5cd301c9ce151eec1b770815cd33a1fc462c2a121bc57e308bb1bd)
-private abbrev JC:=(jI 2769550 0x7911392c205ae6843c8eb0c13e843c8c843c8c03e28cf682d8f3803c519ed3bfc21e4724d2463939fe566c9e077)
-private abbrev JD:=(jI 2098191 0x1a746d87f18c1f3cefedc6fedc12a1f12a1c6746c57f6c5c9ccc9a90d7f6dd2fa543cb738054f)
-private abbrev JE:=(jI 2233741 0x2a848621b4b46a1219d5cd301c9ce151eec1b770815cd33a1fc462c2a121bc57e308bb1bd)
-private abbrev JF:=(nW 0x19e0fcd09f)
-private abbrev JG:=(WD 23 (nI 0xc17c1482e) (nI 0xc1682a82e))
-private abbrev JH:=(jI 2421644 0x7078464f52886ee3278acad7861a7cf4f707e042643ee399656b32cd84077)
-private abbrev JI:=(nG 0x82ac2c)
-private abbrev JJ:=(nI 0xc2884682a)
-private abbrev JK:=(nH8 0x9ab923c4508543843b1f209fe02af)
-private abbrev JL:=(nG 0x84e830)
-private abbrev JM:=(nW 0x793f1c2023)
-private abbrev JN:=(nW 0x19defc90e5)
-private abbrev JO:=(jI 2958352 0x11b631540aa4e710437e26d16e78e55a71b2432f164865e0fd1fb1fa3f0bf47e1437e2666a6baef5858db95f6c6f5e09fdfa3f042f)
-private abbrev JP:=(nW 0x19defc90e5)
-private abbrev JQ:=(nG 0xc0082a)
-private abbrev JR:=(nKq 0x120cafb3adfe094a52a)
-private abbrev JS:=(nG 0x82ac10)
-private abbrev JT:=(nG 0xc0a82a)
-private abbrev JU:=(jI 2540815 0xf4c1f701f495a8ce71cdc1e670783c1e287dc7ba9ff2a3e9c6062de2cad619a6b3098c498f83c93e92b071f)
-private abbrev JV:=(jI 2290320 0xaf9cfa620a5f8a87e2a39cf802e383d3b8567dc73c13473bd23b856703ce8ac0d7ce7d206b21c1c087)
-private abbrev JW:=(nCQ 0x1e006fff17aa)
-private abbrev JX:=(nW 0x19defc90e5)
-private abbrev JY:=(nSJ 0x266ba32f03780e802d8a3399934fdc62980e1efb1b83bec6e108c9f8c2327e5c62e43badfcae76185bec6c32327f542327d758e1e7055f)
-private abbrev JZ:=(nCA 0x2432ed06ceb7f0940a9f)
 set_option maxRecDepth 22000
 set_option maxHeartbeats 125000000 in
 private theorem uDxr {i b v k r e w g a z u n D m t xx0 yn remG remU:ℤ}
- (q0:0 ≤ i)
- (q2:0 ≤ b)
- (q4:0 ≤ 1-i-v)
- (q6:0 ≤ 1-e)
- (q7:0 ≤ r)
- (q8:0 ≤ k+i)
- (q9:0 ≤ 2*k-w-4*v+3*i-b)
- (q10:0 ≤ a)
- (q19:u ≤ z+k-r+w∧z+k-r+w ≤ u)
- (q20:0 ≤ D+remU)
- (q22:0 ≤ 1-remU)
- (q24:0 ≤ 8-remG)
- (q26:g ≤ 0∧0 ≤ g)
- (q27:0 ≤ r+i-w)
- (q28:0 ≤ w∨0 ≤ k+w)
- (q29:0 ≤ -v∨0 ≤ r-2)
- (q31:0 ≤ -v∨0 ≤ w∨0 ≤ k+w-1)
- (q32:0 ≤ D+k-r+w∨0 ≤ D-k+r-w)
- (q33:0 ≤ D+u-z-a-2*g+w+r+e+1)
- (q34:0 ≤ -1-(92000*i-108053*v+30000*k+59300*r-29300*e-3400*w-55225*g+30000*D+2000*(g-remG)))
- (extra35:0 ≤ (-2)-(r-e)∨0 ≤ (r-e)-(0))
- (extra36:0 ≤ (0)-(remG)∨0 ≤ (remG)-(8))
- (extra37:0 ≤ (-16)-(g-remG)∨0 ≤ (g-remG)-(0))
- (extra38:0 ≤ (0)-(r-e)∨0 ≤ (r-e)-(2)):False:=by
- exact ugQ.sumFalse
+ (q0:0 <= i)
+ (q2:0 <= b)
+ (q4:0 <= 1-i-v)
+ (q6:0 <= 1-e)
+ (q7:0 <= r)
+ (q8:0 <= k+i)
+ (q9:0 <= 2*k-w-4*v+3*i-b)
+ (q10:0 <= a)
+ (q19:u <= z+k-r+w/\z+k-r+w <= u)
+ (q20:0 <= D+remU)
+ (q22:0 <= 1-remU)
+ (q24:0 <= 8-remG)
+ (q26:g <= 0/\0 <= g)
+ (q27:0 <= r+i-w)
+ (q28:0 <= w\/0 <= k+w)
+ (q29:0 <= -v\/0 <= r-2)
+ (q31:0 <= -v\/0 <= w\/0 <= k+w-1)
+ (q32:0 <= D+k-r+w\/0 <= D-k+r-w)
+ (q33:0 <= D+u-z-a-2*g+w+r+e+1)
+ (q34:0 <= -1-(92000*i-108053*v+30000*k+59300*r-29300*e-3400*w-55225*g+30000*D+2000*(g-remG)))
+ (extra35:0 <= (-2)-(r-e)\/0 <= (r-e)-(0))
+ (extra36:0 <= (0)-(remG)\/0 <= (remG)-(8))
+ (extra37:0 <= (-16)-(g-remG)\/0 <= (g-remG)-(0))
+ (extra38:0 <= (0)-(r-e)\/0 <= (r-e)-(2)):False:=by
+ exact ugQ.peelFalse
   (jYH i b v k r e w g a z u n D m t xx0 yn remG remU)
   jNI
-  (WD 20 (nN 0x3dd029) (WD 15 (WD 17 (WD 21 (jI 2233737 0x2a09de067f44e67e78dc9cf3d5f03e7c0727388ea5f0e9852f) (WD 22 (nI 0xc19c1682c) (nN 0x7d602b))) (WD 14 (WD 21 (jI 2233481 0x333fa2cea5fa1f3fe7abc0f9f03939c8ea5f1d30a40cfcfe) JA) (WD 21 (jI 2233481 0x333fa2c8277a3939e7abc0f9f03939c8ea5f1d30a40cfcfe) JA))) (WD 16 (jI 2101902 0x121f805eaea203e7c630f8c61f0487e090fc3187d09274c61e6963cf7fbfe939e8e03f) (WD 16 (WD 17 (jI 2499212 0x801b4df7500bb7c209df08277e104ef8abadc5d0bd0413bcb2e2d3dd85a9fac462e03f) (jI 2368140 0x180379fd1c07cfe0baab05d55cd30a67273eb4c290ab409eed77699742f489c9603f)) (WD 23 (nI 0x82ec0681e) (jI 2560908 0x1326fba80bb7857e3c2bf1e4827735d0bd082770b2e2d3d1eaeb6c5a9f0afc7807f))))))
+  (pC 22101 7 0x210423349515b127611e5ba8b5aa03fc3124796e238b749515b12761a05191e388420008cb4cf0b2531247800210423345676146a2b6a80ff1c4c50494c491e28042000cc9420e7614715b04880df2c4c07646c2570b158ec89661ec8d4ec00065338912d04f42785a8ec8d84ae162b1d912cc3d91a9d867000329225a09e84f0b5387646c2570b158ec89661ec8d4ec21000334b41c44f42785aa278a32104a6168)
   ⟨⟨⟨⟨q0,⟨q2,q4⟩⟩,⟨q6,⟨q7,q8⟩⟩⟩,⟨⟨q9,⟨q10,q19⟩⟩,⟨q20,⟨q22,q24⟩⟩⟩⟩,⟨⟨⟨q26,⟨q27,q28⟩⟩,⟨q29,⟨q31,q32⟩⟩⟩,⟨⟨q33,⟨q34,extra35⟩⟩,⟨extra36,⟨extra37,extra38⟩⟩⟩⟩⟩
   (by decide +kernel)
-
 set_option maxHeartbeats 125000000 in
 private theorem uDxs {i b v k r e w g a z u n D m t xx0 yn remG remU:ℤ}
- (q0:0 ≤ i)
- (q2:0 ≤ b)
- (q4:0 ≤ 1-i-v)
- (q6:0 ≤ 1-e)
- (q9:0 ≤ 2*k-w-4*v+3*i-b)
- (q10:0 ≤ a)
- (q19:u ≤ z+k-r+w∧z+k-r+w ≤ u)
- (q20:0 ≤ D+remU)
- (q22:0 ≤ 1-remU)
- (q24:0 ≤ 8-remG)
- (q26:0 ≤ g-8)
- (q29:0 ≤ r-g)
- (q30:0 ≤ w+r-2*g∨0 ≤ r+i-2*g)
- (q35:0 ≤ D+u-z-a-2*g+w+r+e+1)
- (q36:0 ≤ -1-(92000*i-108053*v+30000*k+59300*r-29300*e-3400*w-55225*g+30000*D+2000*(g-remG))):False:=by
- exact ugQ.sumFalse
+ (q0:0 <= i)
+ (q2:0 <= b)
+ (q4:0 <= 1-i-v)
+ (q6:0 <= 1-e)
+ (q9:0 <= 2*k-w-4*v+3*i-b)
+ (q10:0 <= a)
+ (q19:u <= z+k-r+w/\z+k-r+w <= u)
+ (q20:0 <= D+remU)
+ (q22:0 <= 1-remU)
+ (q24:0 <= 8-remG)
+ (q26:0 <= g-8)
+ (q29:0 <= r-g)
+ (q30:0 <= w+r-2*g\/0 <= r+i-2*g)
+ (q35:0 <= D+u-z-a-2*g+w+r+e+1)
+ (q36:0 <= -1-(92000*i-108053*v+30000*k+59300*r-29300*e-3400*w-55225*g+30000*D+2000*(g-remG))):False:=by
+ exact ugQ.peelFalse
   (jYH i b v k r e w g a z u n D m t xx0 yn remG remU)
   jNJ
-  (WD 12 (jI 2290316 0x974a7228500f9e3a978ea5e9d4b8e4e6177691d4b8b9a64f9eb53c033) (jI 2285966 0x121f002c8e7a1f3c3187c630f921f121f31871092737fd2c61c658c4f9dcf47019))
+  (pC 20804 2 0x250c73d0009822088d12c8529c65824406fdc4ca232c73d12cd8530008822345bb0b8)
   ⟨⟨⟨q0,⟨q2,q4⟩⟩,⟨⟨q6,q9⟩,⟨q10,q19⟩⟩⟩,⟨⟨⟨q20,q22⟩,⟨q24,q26⟩⟩,⟨⟨q29,q30⟩,⟨q35,q36⟩⟩⟩⟩
   (by decide +kernel)
-
 set_option maxHeartbeats 125000000 in
 private theorem uDxt {i b v k r e w g a z u n D m t xx0 yn remG remU:ℤ}
- (q0:0 ≤ i)
- (q1:0 ≤ i-b)
- (q2:0 ≤ b)
- (q3:0 ≤ v)
- (q4:0 ≤ 1-i-v)
- (q6:0 ≤ 1-e)
- (q7:0 ≤ r)
- (q9:0 ≤ 2*k-w-4*v+3*i-b)
- (q10:0 ≤ a)
- (q11:0 ≤ z)
- (q12:0 ≤ m+i)
- (q13:0 ≤ t+i)
- (q14:0 ≤ xx0)
- (q15:0 ≤ yn)
- (q16:0 ≤ 1-yn)
- (q17:r ≤ t+2*xx0∧t+2*xx0 ≤ r)
- (q18:a+m ≤ 2*t+yn∧2*t+yn ≤ a+m)
- (q19:u ≤ z+k-r+w∧z+k-r+w ≤ u)
- (q24:0 ≤ 8-remG)
- (q26:0 ≤ g-8)
- (q27:z ≤ 0∧0 ≤ z)
- (q29:k ≤ r-w∧r-w ≤ k)
- (q33:u ≤ 0∧0 ≤ u)
- (q34:0 ≤ -v∨0 ≤ r-2)
- (q35:0 ≤ D+u-z-a-2*g+w+r+e+1)
- (q36:0 ≤ -1-(92000*i-108053*v+30000*k+59300*r-29300*e-3400*w-55225*g+30000*D+2000*(g-remG)))
- (extra38:0 ≤ (0)-(r-e)∨0 ≤ (r-e)-(2))
- (extra39:0 ≤ (-2)-(m-w)∨0 ≤ (m-w)-(0))
- (extra40:0 ≤ (0)-(xx0)∨0 ≤ (xx0)-(1))
- (extra41:0 ≤ (-4)-(m-w)∨0 ≤ (m-w)-(-2))
- (extra42:0 ≤ (0)-(m)∨0 ≤ (m)-(1))
- (extra43:0 ≤ (-2)-(r-e)∨0 ≤ (r-e)-(0))
- (extra44:0 ≤ (0)-(t)∨0 ≤ (t)-(1))
- (extra45:0 ≤ (0)-(m-w)∨0 ≤ (m-w)-(2))
- (extra46:0 ≤ (0)-(w)∨0 ≤ (w)-(1))
- (extra47:0 ≤ (0)-(i)∨0 ≤ (i)-(1))
- (extra48:0 ≤ (0)-(2*k-w)∨0 ≤ (2*k-w)-(1))
- (extra49:0 ≤ (-1)-(k-w)∨0 ≤ (k-w)-(0))
- (extra50:0 ≤ (0)-(v)∨0 ≤ (v)-(1))
- (uiW:0 ≤ (2)-(r-e)∨0 ≤ (r-e)-(4)):False:=by
- exact ugQ.sumFalse
+ (q0:0 <= i)
+ (q1:0 <= i-b)
+ (q2:0 <= b)
+ (q3:0 <= v)
+ (q4:0 <= 1-i-v)
+ (q6:0 <= 1-e)
+ (q7:0 <= r)
+ (q9:0 <= 2*k-w-4*v+3*i-b)
+ (q10:0 <= a)
+ (q11:0 <= z)
+ (q12:0 <= m+i)
+ (q13:0 <= t+i)
+ (q14:0 <= xx0)
+ (q15:0 <= yn)
+ (q16:0 <= 1-yn)
+ (q17:r <= t+2*xx0/\t+2*xx0 <= r)
+ (q18:a+m <= 2*t+yn/\2*t+yn <= a+m)
+ (q19:u <= z+k-r+w/\z+k-r+w <= u)
+ (q24:0 <= 8-remG)
+ (q26:0 <= g-8)
+ (q27:z <= 0/\0 <= z)
+ (q29:k <= r-w/\r-w <= k)
+ (q33:u <= 0/\0 <= u)
+ (q34:0 <= -v\/0 <= r-2)
+ (q35:0 <= D+u-z-a-2*g+w+r+e+1)
+ (q36:0 <= -1-(92000*i-108053*v+30000*k+59300*r-29300*e-3400*w-55225*g+30000*D+2000*(g-remG)))
+ (extra38:0 <= (0)-(r-e)\/0 <= (r-e)-(2))
+ (extra39:0 <= (-2)-(m-w)\/0 <= (m-w)-(0))
+ (extra40:0 <= (0)-(xx0)\/0 <= (xx0)-(1))
+ (extra41:0 <= (-4)-(m-w)\/0 <= (m-w)-(-2))
+ (extra42:0 <= (0)-(m)\/0 <= (m)-(1))
+ (extra43:0 <= (-2)-(r-e)\/0 <= (r-e)-(0))
+ (extra44:0 <= (0)-(t)\/0 <= (t)-(1))
+ (extra45:0 <= (0)-(m-w)\/0 <= (m-w)-(2))
+ (extra46:0 <= (0)-(w)\/0 <= (w)-(1))
+ (extra47:0 <= (0)-(i)\/0 <= (i)-(1))
+ (extra48:0 <= (0)-(2*k-w)\/0 <= (2*k-w)-(1))
+ (extra49:0 <= (-1)-(k-w)\/0 <= (k-w)-(0))
+ (extra50:0 <= (0)-(v)\/0 <= (v)-(1))
+ (uiW:0 <= (2)-(r-e)\/0 <= (r-e)-(4)):False:=by
+ exact ugQ.peelBPEFalse
   (jYH i b v k r e w g a z u n D m t xx0 yn remG remU)
-  jNK
-  (WD 26 (WD 27 (WD 28 (jI 2560785 0x10d7e3d56cd7d93d9042ede35f8f0afc792bf1fbafc7805fb66b8a9c5b956dd721067168c40db35cf2fd7e3f9afc781b7) (WD 29 (jI 2687761 0x10283d5fae452b7dc5c28c9e283d5f3022c02045b5022c00fca003ed27f1a4e452ae0930e64640ce452af278ff7c49022dc1c7) (jI 2687759 0x2ea5e013c69d841f3c5d4bc7de9c13f312bde9d4c35d345b35f53f312469852f37fbd38cfcc4da0a9041a7))) (WD 30 (WD 31 (nN 0x3cb03f) (WD 23 (nQ9 0x3a97e069da00f9f0752f808e752fdb3afc59d7e787b9e8e1ef4f4f7a7bd30a40bf) (nI 0x83482ec0a))) (WD 32 (WD 28 (WD 33 (WD 31 (nN 0x3cb03f) (jI 2561041 0x106bf1e359d7f527b2042ede0b79791675fed675fc6bf1e1b3af9d56801b3af9e0fd3c9c2b3afe2adbae34f271d9d7f838f)) (WD 23 (jI 2425616 0x2ea5e6ea5e0ea5e2ea5e434ec20f9e7ef4e7ef4eab3afead9af7cf463cf4678ffde9c756af811ed30a4177) (nAg 0x81c210183c82e))) (nHt 0x48b1579be1e6834f)) (WD 33 (nF5 0x855f8f3b66bd44f64105dbc17a1f157e3d95f8f7b66bcd6cd73b66bc4106713462056cd7783eafc78d7e3f61161834f) (WD 34 (WD 23 (jI 2233359 0x2752f99d4be0752f89d4be41a76881f3e8e7a3b73d1ee752fab9e8f3675fbbbf7bd3cdcf47023fa61482ef) (nI 0x82e834c0a)) (WD 35 (jI 263690 0x2122aa01a1e08ef7f818f74) (jI 2421777 0x1ea5e3ea5e0ea5e1ea5e234ec10f9e33de9e0f7a7c8f7a79fbd3f75b35eaf7a7c5a614bc1fc35d267bd3f507ab834f))))))) (WD 36 (jI 2507405 0x58afc7fbde9fd27b2702edfcafc7f011d7e3f93c8fafbd3fd3c8faa01c29dbc89cf404ec79be06b) (WD 37 (jI 2368141 0x30ea5fee7a3e8d3b701f3f8ea5fc046ea5fc69852f3d1f9a614a55a04ed78f37c6e1aa093) (WD 38 (jI 2290828 0x3a978bde984d3b003e783a97a3a978bde992cebf3b3fa61487bd356bcf01af) (WD 39 (WD 34 (jI 2422028 0x3d4bc3ea5e0752f10d3b021f3d1ea5e0f52f1da6149f0d74bbbf9ef4f79cf47069f) (jI 398602 0x2450860e0a8c76bf83a75089f)) (jI 2368141 0x20afc7e7bd3e89ec90176f8afc7c046afc7c3de9ebde9f1139ebad37498b1a76731e6e09f))))))
+  jNK 0x84c0c4a080e00463c181434000224300c220016183a0c0e0c2a401a20211842102e343c082e3420000e184424290c2b24120c23102a381f100c080600003840401c0808201080013c3824221c26282c80000404140a30304424 0xa0590350000000010089c27
+  (pC 18278 8 0x10cb36450903902563ce21e7cace254223a449dc35c4c023a43b0e0508a0751a710af2ca32c3c49c46d090390271e275e81fc338998da00972082371a55b86b47c9a59c4ca92081c811b8d2989cfa3e4c26ce264030c3205a12a86586a21565b3ccb0ea191d906f8cca80ec3c6315d12c5030e943281d221fe21529e34cb0eba2284641be31080f75b0b9cb04e2b2e0d06f118b85884814b68620c3c346231f85063542550cb0d4802215294d79961d7021a2d508a0d50f757dc41be310bcacb0e40111fc2be84e2018ae896280b50cdf47faaa89499654670ab880223f857cf0188481684ac4955514db34cb0f8824814f63228482d00e6104feb2e045d0e8316e80507c62101ec38f7d6ddc72c209e565c1a0de2316e1b34)
   ⟨⟨⟨⟨⟨q0,q1⟩,⟨q2,⟨q3,q4⟩⟩⟩,⟨⟨q6,q7⟩,⟨q9,⟨q10,q11⟩⟩⟩⟩,⟨⟨⟨q12,q13⟩,⟨q14,⟨q15,q16⟩⟩⟩,⟨⟨q17,q18⟩,⟨q19,⟨q24,q26⟩⟩⟩⟩⟩,⟨⟨⟨⟨q27,q29⟩,⟨q33,⟨q34,q35⟩⟩⟩,⟨⟨q36,extra38⟩,⟨extra39,⟨extra40,extra41⟩⟩⟩⟩,⟨⟨⟨extra42,extra43⟩,⟨extra44,⟨extra45,extra46⟩⟩⟩,⟨⟨extra47,extra48⟩,⟨extra49,⟨extra50,uiW⟩⟩⟩⟩⟩⟩
   (by decide +kernel)
-
 set_option maxHeartbeats 125000000 in
 private theorem uDxu {i b v k r e w g a z u n D m t xx0 yn remG remU:ℤ}
- (q0:0 ≤ i)
- (q1:0 ≤ i-b)
- (q2:0 ≤ b)
- (q3:0 ≤ v)
- (q4:0 ≤ 1-i-v)
- (q5:0 ≤ e)
- (q6:0 ≤ 1-e)
- (q9:0 ≤ 2*k-w-4*v+3*i-b)
- (q10:0 ≤ a)
- (q11:0 ≤ z)
- (q14:0 ≤ xx0)
- (q15:0 ≤ yn)
- (q16:0 ≤ 1-yn)
- (q17:r ≤ t+2*xx0∧t+2*xx0 ≤ r)
- (q18:a+m ≤ 2*t+yn∧2*t+yn ≤ a+m)
- (q19:u ≤ z+k-r+w∧z+k-r+w ≤ u)
- (q20:0 ≤ D+remU)
- (q22:0 ≤ 1-remU)
- (q23:0 ≤ remG)
- (q24:0 ≤ 8-remG)
- (q25:0 ≤ 7-g∨0 ≤ g-9∨0 ≤ 5-r∨0 ≤ r-7∨0 ≤ 9-w∨0 ≤ w-11∨0 ≤ 4-k∨0 ≤ k-6∨0 ≤ i-1∨0 ≤ -i-1∨0 ≤ a-1∨0 ≤ -a-1∨0 ≤ e-1∨0 ≤ -e-1∨0 ≤ m-3)
- (q26:0 ≤ g-8)
- (q27:z ≤ 0∧0 ≤ z)
- (q28:0 ≤ -v∨0 ≤ e-1)
- (q29:w ≤ 2*g+a-r∧2*g+a-r ≤ w)
- (q30:0 ≤ 2*r+i-4*v-w)
- (q31:0 ≤ 4*g+4*r-2*e+5*i+2-5*w)
- (q32:0 ≤ -v∨0 ≤ a-1)
- (q35:0 ≤ -1-(92000*i-108053*v+30000*k+59300*r-29300*e-3400*w-55225*g+30000*D+2000*(g-remG)))
- (extra36:0 ≤ (0)-(g-remG)∨0 ≤ (g-remG)-(16))
- (extra37:0 ≤ (0)-(r-k)∨0 ≤ (r-k)-(1))
- (extra39:0 ≤ (-1)-(D)∨0 ≤ (D)-(0))
- (extra40:0 ≤ (0)-(v)∨0 ≤ (v)-(1))
- (extra44:0 ≤ (1)-(t)∨0 ≤ (t)-(2))
- (extra45:0 ≤ (8)-(u-remU)∨0 ≤ (u-remU)-(10))
- (extra49:0 ≤ (-6)-(m-w)∨0 ≤ (m-w)-(-4))
- (extra50:0 ≤ (1)-(xx0)∨0 ≤ (xx0)-(2))
- (uiW:0 ≤ (-2)-(m-w)∨0 ≤ (m-w)-(0))
- (ukR:0 ≤ (0)-(xx0)∨0 ≤ (xx0)-(1))
- (extra54:0 ≤ (0)-(a)∨0 ≤ (a)-(1))
- (extra55:0 ≤ (4)-(r-e)∨0 ≤ (r-e)-(6))
- (extra56:0 ≤ (0)-(2*k-w)∨0 ≤ (2*k-w)-(1))
- (extra57:0 ≤ (0)-(i)∨0 ≤ (i)-(1))
- (extra59:0 ≤ (0)-(e)∨0 ≤ (e)-(1))
- (uig:0 ≤ (-1)-(r-k)∨0 ≤ (r-k)-(0))
- (extra63:0 ≤ (-1)-(2*k-w)∨0 ≤ (2*k-w)-(0))
- (extra65:0 ≤ (-2)-(D+u-g)∨0 ≤ (D+u-g)-(-1))
- (extra66:0 ≤ (-1)-(D+u-g)∨0 ≤ (D+u-g)-(0))
- (extra67:0 ≤ (0)-(D+u-g)∨0 ≤ (D+u-g)-(1))
- (extra68:0 ≤ (1)-(r-k)∨0 ≤ (r-k)-(2))
- (uj4:0 ≤ (1)-(D+u-g)∨0 ≤ (D+u-g)-(2))
- (extra72:0 ≤ (-2)-(r-g)∨0 ≤ (r-g)-(-1))
- (extra73:0 ≤ (10)-(r-e)∨0 ≤ (r-e)-(12))
- (extra74:0 ≤ (0)-(remG)∨0 ≤ (remG)-(8))
- (extra75:0 ≤ (30)-(u-remU)∨0 ≤ (u-remU)-(32))
- (extra76:0 ≤ (16)-(g-remG)∨0 ≤ (g-remG)-(32))
- (extra77:0 ≤ (8)-(r-e)∨0 ≤ (r-e)-(10))
- (extra78:0 ≤ (14)-(r-e)∨0 ≤ (r-e)-(16))
- (extra79:0 ≤ (9)-(D+u-g)∨0 ≤ (D+u-g)-(10))
- (extra80:0 ≤ (32)-(g-remG)∨0 ≤ (g-remG)-(48))
- (extra81:0 ≤ (24)-(r-e)∨0 ≤ (r-e)-(26))
- (extra82:0 ≤ (5)-(D+u-g)∨0 ≤ (D+u-g)-(6)):False:=by
- exact ugQ.sumFalse
+ (q0:0 <= i)
+ (q1:0 <= i-b)
+ (q2:0 <= b)
+ (q3:0 <= v)
+ (q4:0 <= 1-i-v)
+ (q5:0 <= e)
+ (q6:0 <= 1-e)
+ (q9:0 <= 2*k-w-4*v+3*i-b)
+ (q10:0 <= a)
+ (q11:0 <= z)
+ (q14:0 <= xx0)
+ (q15:0 <= yn)
+ (q16:0 <= 1-yn)
+ (q17:r <= t+2*xx0/\t+2*xx0 <= r)
+ (q18:a+m <= 2*t+yn/\2*t+yn <= a+m)
+ (q19:u <= z+k-r+w/\z+k-r+w <= u)
+ (q20:0 <= D+remU)
+ (q22:0 <= 1-remU)
+ (q23:0 <= remG)
+ (q24:0 <= 8-remG)
+ (q25:0 <= 7-g\/0 <= g-9\/0 <= 5-r\/0 <= r-7\/0 <= 9-w\/0 <= w-11\/0 <= 4-k\/0 <= k-6\/0 <= i-1\/0 <= -i-1\/0 <= a-1\/0 <= -a-1\/0 <= e-1\/0 <= -e-1\/0 <= m-3)
+ (q26:0 <= g-8)
+ (q27:z <= 0/\0 <= z)
+ (q28:0 <= -v\/0 <= e-1)
+ (q29:w <= 2*g+a-r/\2*g+a-r <= w)
+ (q30:0 <= 2*r+i-4*v-w)
+ (q31:0 <= 4*g+4*r-2*e+5*i+2-5*w)
+ (q32:0 <= -v\/0 <= a-1)
+ (q35:0 <= -1-(92000*i-108053*v+30000*k+59300*r-29300*e-3400*w-55225*g+30000*D+2000*(g-remG)))
+ (extra36:0 <= (0)-(g-remG)\/0 <= (g-remG)-(16))
+ (extra37:0 <= (0)-(r-k)\/0 <= (r-k)-(1))
+ (extra39:0 <= (-1)-(D)\/0 <= (D)-(0))
+ (extra40:0 <= (0)-(v)\/0 <= (v)-(1))
+ (extra44:0 <= (1)-(t)\/0 <= (t)-(2))
+ (extra45:0 <= (8)-(u-remU)\/0 <= (u-remU)-(10))
+ (extra49:0 <= (-6)-(m-w)\/0 <= (m-w)-(-4))
+ (extra50:0 <= (1)-(xx0)\/0 <= (xx0)-(2))
+ (uiW:0 <= (-2)-(m-w)\/0 <= (m-w)-(0))
+ (ukR:0 <= (0)-(xx0)\/0 <= (xx0)-(1))
+ (extra54:0 <= (0)-(a)\/0 <= (a)-(1))
+ (extra55:0 <= (4)-(r-e)\/0 <= (r-e)-(6))
+ (extra56:0 <= (0)-(2*k-w)\/0 <= (2*k-w)-(1))
+ (extra57:0 <= (0)-(i)\/0 <= (i)-(1))
+ (extra59:0 <= (0)-(e)\/0 <= (e)-(1))
+ (uig:0 <= (-1)-(r-k)\/0 <= (r-k)-(0))
+ (extra63:0 <= (-1)-(2*k-w)\/0 <= (2*k-w)-(0))
+ (extra65:0 <= (-2)-(D+u-g)\/0 <= (D+u-g)-(-1))
+ (extra66:0 <= (-1)-(D+u-g)\/0 <= (D+u-g)-(0))
+ (extra67:0 <= (0)-(D+u-g)\/0 <= (D+u-g)-(1))
+ (extra68:0 <= (1)-(r-k)\/0 <= (r-k)-(2))
+ (uj4:0 <= (1)-(D+u-g)\/0 <= (D+u-g)-(2))
+ (extra72:0 <= (-2)-(r-g)\/0 <= (r-g)-(-1))
+ (extra73:0 <= (10)-(r-e)\/0 <= (r-e)-(12))
+ (extra74:0 <= (0)-(remG)\/0 <= (remG)-(8))
+ (extra75:0 <= (30)-(u-remU)\/0 <= (u-remU)-(32))
+ (extra76:0 <= (16)-(g-remG)\/0 <= (g-remG)-(32))
+ (extra77:0 <= (8)-(r-e)\/0 <= (r-e)-(10))
+ (extra78:0 <= (14)-(r-e)\/0 <= (r-e)-(16))
+ (extra79:0 <= (9)-(D+u-g)\/0 <= (D+u-g)-(10))
+ (extra80:0 <= (32)-(g-remG)\/0 <= (g-remG)-(48))
+ (extra81:0 <= (24)-(r-e)\/0 <= (r-e)-(26))
+ (extra82:0 <= (5)-(D+u-g)\/0 <= (D+u-g)-(6)):False:=by
+ exact ugQ.peelBPEFalse
   (jYH i b v k r e w g a z u n D m t xx0 yn remG remU)
-  jNL
-  (WD 29 (WD 30 (WD 45 (jI 2421516 0xab3afc6b6b60ddc61f3cfa978f52f00ffadacf939afeed5757ceeab81df2943c1e7) (WD 40 (jI 2364172 0x15675f8652bfa5976b01f3ec752f91d4be03fb295f7f71fefeed5757c3a97809fbde5c287) (WD 23 (jI 2233483 0x4054f6712c44ea5f03a97e9ca1f4ad0bcebfd48cf2752f836a22ba614817f) (WD 27 (nMw 0x202a799c4b109d4be03a97df5a179d7fd48ce93a97c0da88874c291b943f7) (WD 32 (nMw 0x202a799c4b109d4be03a97df5a179d7fd48ce7d30a42752f81b5112b943f7) (WD 34 (jI 2364431 0x65734ecf4df4c07cf9bbe9711d4be0b50df16a1ba8e4e7369852786ba470d74bbdf5a86eeefa5d55cd3836f) (jI 2101901 0x103518e3bb9d4bf72806752f8ea5f019f273ce4e79d8daf3e017752fa42c5b74c2077))))))) (WD 31 (WD 46 (WD 27 (jI 2098191 0xd3a36c3f8c60f9e77f6e37f6e0950f8950e33a362bfb62e4e6ebfb668f96e8fd2a1c12f9352036f) (jI 2097935 0x1a746f0fe3307cf77f6e6fedc254380ce950ed7f6cb939b26a46bfb6db9c1d1f4a8704be746c1b7)) (WD 20 (nG 0x828c2a) (WD 20 (nI 0xc2683a828) (WD 20 (WD 34 (nH8 0x9ab92384508543843bff206fe028f) (jI 2904717 0x990fddaa107cd19b09dfd05c0fe6c277e3613bf0118204733c7b613bf91e21f88f10fc806f7e0231467b6053)) (WD 20 (WD 27 (nRR 0x428b53f1459150a09df0209df00b53f3904ef02aeb71904ef0d5d6f3a3f16a7f08546a1ba17a6c462f4) (jI 2237453 0xcd70f4d1f3e67d4bf8f52fe047f4c291e4e7df4c29355a05e1fddda625db99dc3d3ab630828f)) (WD 20 (WD 27 (jI 2421772 0x32b9a74ea5e197bba61f3cfd4bdaae69cf939ad675fba3fea5e04bed30a75df4b828f) (jI 2422284 0x32b9a713a978197bba187cf0fd4bc8f27306d30a47c35d2e8ffea5e955cd39aefa5e8)) (WD 20 (WD 40 (WD 34 (jI 398347 0x11591831a8e88ecfeb80dfa828f) (jI 2904717 0x990fddaa107cd19b09dfd05c0fe6c277e3613bf0118c384f3bb8a33db00bb613bf91e21f88f10fc806f7e077)) (jI 2102412 0x207cf6e7588ba97c1d4bf0e28f31f0a838a3cecfb551e5b57e1bf1187787814f)) (WD 20 (WD 42 (jI 2552846 0xc5734e9d4bc297bba61f3cfd4bda5734e277d2e3c9ccb75c6a277d2ee9ffa979e1b41c15fbbe97828f) (WD 47 (jI 2503695 0x1cd43e12c5c89a60f9fe775c6a375c6a08b66b88b66a343e122d30a62e4e7eed30a6e97d16cd64ab40c15f8c138828f) (WD 49 (WD 34 (jI 132617 0x347043009d6ff74da8) (jI 2904717 0x990fddaa107cd19b09dfd05c0fe6c277e3613bf0118204733c7b613bf91e21f866418c806f7e0231467b6053)) JB))) (WD 20 (WD 27 (jI 2233227 0x80a9f9c4b12752f83a97c04f3691ed685e787b740e1b5113a614ea919c0a7) (jI 2368525 0xccb87a687cf99ba97f1752fe047da6148b939f769852655a05e1fc5b351176e66b87a74b630828f)) (WD 20 (WD 47 (jI 2097935 0x1a746f0fe3307cf77f6e6fedc254380ce950e6746cafed9727364d48d7f6dd2f4a8706bdb9c0147) (WD 49 (WD 34 (jI 2364686 0x195cd39a5eee8c07cf8ddf4b896a1bb16a1b855cd38c72738da614ba5fbbe9718ea5fcbbe97de1ae9051f) JC) JB)) (WD 20 (nG 0xc00828) (WD 20 (WD 48 (nRS 0x30d1392c6161da183e7f0e8af0834578402d8c2616c610da61482e4e7c76985219568173ff96c618cc138a71392e8) (WD 42 (jI 2233485 0x15424321b4b4d424375734c0e4e7289c9415cd33a3ea121aa8f7742bf186231602ec681df) (WD 50 (jI 2097935 0xd3a3787f1983e7bbfb737f6e12a1c0674a876bfb65c9cd935235fdb73fd2a1c07f6e70057e746c147) (jI 2634892 0x1c222725034c299421e448b212a708791816c799d3f843c8b9467b69269220934910289ca81df)))) (WD 20 (nG 0x828c10) (WD 20 (WD 42 (WD 51 (WD 40 (jI 525063 0x1265033d1b3b7e8e0287) (nDo 0x3bff52914)) (WD 27 (nRR 0x428b53f01f8e1082edf0a09df0209df00b53f3904ef02aeb71904ef0d5d6f399fc462e416a7f2ba17bb) (jI 2237965 0xc35c3d23161da187cfe1f52fe0f52fe8e98520f273e3e98521aad02e67f5b1869bbb4c5b87a76))) (WD 47 JD (WD 49 (WD 34 (jI 2364430 0x65734ed2f774c07cf9bbe9725a86f8b50dc55cd398e4e7369852e97ddf4b98ea5f9c35d203fddf4b844f) JC) JB))) (WD 20 (nG 0xc0a828) (WD 43 (WD 45 (WD 42 (nDP 0xf01d4e28157) (WD 48 (jI 2368527 0x669d1bec3f8dcc1f3f9dfdbf1bfb7e0950ff12a1f8ce8df1698532d30a5d1fa543f509a926e4e7c4ab40854f) (WD 40 (jI 2774028 0x2631fbb54507cd108f10fd124f7f16680fcc1387f7493dff63c43f75fe927bfcdff91eb6fc0d850f) (jI 2774155 0x9840c795041f344924f7f24a0efcd24f7f90858bcea7a49efeb1e21f8a4d24748a59f81df)))) (jI 2282765 0x21a8487353303bb7875f8f86bf1f7d090e1b3afceab4086cebf753f15d87575be6e94f079f)) (WD 42 (WD 51 (WD 40 (jI 525063 0x1265033d1b3b7e8e0287) (nDo 0x3bff3895d)) (WD 27 (nRR 0x428b53f01f8e1082edf0a09df0209df00b53f3904ef02aeb71904ef0d5d6f399fc462e416a7f2ba17bb) (jI 2237965 0xc35c3d23161da187cfe1f52fe0f52fe8e98520f273e3e98521aad02e67f5b1869bbb4c5b87a76))) (WD 47 JD (WD 33 (WD 49 (WD 34 (jI 2364430 0x65734ed2f774c07cf9bbe9725a86f8b50dc55cd398e4e7369852e97ddf4b98ea5f9c35d203fddf4b844f) (jI 2962065 0x265fbb5020f9a2519ed3011e6eabafef40479b2023cd9467b4d19ed005c811c8f1f011e6c28cf6eadf81b16fc0d9527ddc047467b4053)) JE) (WD 49 (WD 36 (WD 35 (WD 50 (jI 394256 0xb074281092664d4818e87d0a033fc4846f) (jI 2425872 0x339390c1ea823efc8ea5e527f03ba97823efc48fbfce3efda752e1a3da3a1f752f01bf8fbfe31f7eb202003af)) (WD 48 (jI 2364430 0xcae69d87fa2980f9f377d2e2efa5c16a1be2d43715734e63939cda614ba5f77d2e2b50def0d74854f) (WD 38 (WD 37 (WD 50 (jI 2695955 0x61c9c953e2ec73c5180f9e78b818e2e06150e98d3e2e4a7c5f74f8b9d43a66c5c0aa2ca3cc709d4b170273fea1d3017f4f8bf34f8b8257) (nCp 0x33939060f5408fbf11d4bc527f01dd4bc08fbf091f7f8e3efcd3a97068f68e87eea5ebc7dff0c7df9e4040075f)) (WD 34 JF (nR0 0x4d815680c816b96d5d40d8ed3aeb575025aba81240b5c840b5cd102d72e05ae7a41f3411e6a3403f20f9a1dcf205ae6b575035192c13107c998c62ac1d7))) (WD 34 JF (nDV 0x4cc0ab403205ae4daba8158ed3ad5aba8116aea044816b9040b5cc8816b9920f9a0479a8d720f9a1dbfc0b5cea40b5c8b57502a8c9608c41f26318c5583af))))) (jI 2421773 0x182a769c4b13ea5e1ea5e4548cfdb48c6d30a5d2ff52f6e0059ba919eaa919dcda8883af)) JE)))))))))))))))))))) (jI 2011916 0x14ae86b6beddc7f3c057eb6b9eeab3c9cf5e5d4f755bc5fd4be7cbdc1e7))) (WD 30 (WD 43 (WD 31 (WD 52 (jI 2905356 0x130c3f76a8483e6881b09dfb155b9f84927bf84927bfbdb09dfba7fc0479b8c24c0fc924f7f0abefbf075f) (WD 23 (WD 53 (jI 2102541 0x115d5220cfe8bba97e1ea5fbf3fa21752f9d76e61752f8fe79ae57e1f3f08a6663a0350adf) (WD 54 (jI 2233614 0xd5cd3bbbe9709d4be0b50dd96a1b86b9a77d9d7ee4ff6a1b87c3dd99c9cf9efa5c3e9beaf4c2905df) (WD 41 (WD 55 (jI 2638989 0x404517e60c88fb297c1f9656b44a5f07e12f83fba3b3a9cbfc671884be0fe85e87e255d6f955d6f81ff) (jI 2368781 0x214ba53814243a802a28d5f8f855f8fbd42438529439e9c20852943b95f82999baaeb718f2f70a5f)) (jI 2680334 0xe1484e2a019fd1c4a6642fcfe0cdff9609d4bfc1a664699fd1cf92774b93fe9992a7273f0c6ffcb1a713dee)))) (nG 0x82e856))) (jI 1971468 0xaf86e0d6d7500e0d75b5c2ea5e779750ba978fcbddd4ff939efd4be30ddd075f)) (WD 56 (nR6 0x260c3f76a8241f34406c277e62ab73f04927bf82493dfcf6c277e1c24c0f737fc0479bcc927bf82afbeffa) (WD 27 (WD 41 (WD 55 (WD 53 (jI 2905227 0x2610fddaa041f345c927bf8124f7f3aff87ce8c201bdf8c1703f9bfde5e2d84efebf3b7f81ef) (WD 57 (nR6 0x260c3f76a8241f34406c277e7124f7f04927bf9ed84efc384981ee67f808f363aab73fb4927bf82afbeffa) (jI 2905227 0x2610fddaa041f34560b81f8924f7f0249efe75bf0f9d18c037bfbbfde5e2d84efebf3b7f81ef))) (WD 31 (WD 58 (jI 394507 0xb00505013104b9bfa28d8ac079f) (WD 39 (WD 42 (WD 59 (WD 53 (jI 668812 0x8061a6ab9ce3f9052154020b3d01ff) (WD 60 (nR6 0x260c3f76a8241f34406c277e7124f7f04927bf9ed84efc384981ee4ff808f364abefbf0d55b9fda493dffc) (jI 2905483 0x26087eed50107cd12c1703f0924f7f0124f7f3a7fc3e7460806f7efbfde5e16c277eafcedffe))) (jI 2778125 0x56314e10445b0d90bd768e804d573a121fc68487f01ff7aed18bd29e62e73adbbd29e6e37c26227047e53859852f)) (jI 2131212 0x578b381adaeae00dd4be1752fbdadae3727394f2eae5fe0dddcf755eeea5f079f)) (jI 2778381 0x2b0c5384108b61b20bd768d4026ab8e8487f0d090ff17a53cc2e73ad9de94f372bf09889f6538598ef5da309df))) (jI 2774283 0x4c31fbb54283e68820a68b500464f5829a2c610239b9df822aafb55b4ce6927bf87d29e7079f))) (WD 44 (WD 55 (WD 53 (nMw 0x202a7a0ea5f01d4befad0bce3fea467036a221712c50752f81ca1f7e9853b) (WD 57 (jI 2905356 0x130c3f76a8483e6881b09dfb8927bf84927bfbdb09df8e12607b99fc0479b3aab73f8924f7feabefbf075f) (nMw 0x202a799c4b109d4be03a97df5a179c6fd48ce16d4454752f81ca1f7e9853b))) (jI 2262540 0xc50770977c72b8019d4be09d4be7aef8e1887ee5a78cee47f0377553a97e1d30a76)) (WD 53 (jI 2290956 0xdadaceea5e0f52f3f5b587c9ccbb3afdcafc07023f0dc5f166b86ee0f4c2906df) (WD 57 (jI 2905356 0x130c3f76a8483e6881f9dbfb8927bf84927bfbdf9dbf8eee1a7b99fdbbedb3bd06bfb8927bfbbe3f3f075f) (WD 55 (nMw 0x202a799c4b109d4be03a97df5a179c6fd48ce16d4456e50fb0ea5f169853b) (jI 2290956 0xdadaca01c01f52f07a979fadac3e4e65d9d7ee47e1bb95f86e2f8b36f4c2906df)))))) (WD 41 (jI 2774284 0x2618fddaa141f344105345a8023271a49efe1493dfe610239bb9faada675f4a79c208aab8e0a68b06df) (WD 32 (jI 2262284 0xc296712534eae00cea5f09d4bf32485d6ffdbbadf8ea5f1d30a4a06ee8d29a706df) (jI 1971213 0xaf86e1adaf403827d4be3d4be047dd4bc7939ddd4bcfcbdddffbcbaa86ee9eb6b836f)))))) (WD 53 (jI 2004493 0x2d7406b6b9dd4be0f52f9fadae0f75583c9ce2bcba83dd56e67f702df2f7043777a) (WD 49 (WD 61 (nRS 0x30d1392cea2bc20d15e100b630985b184189c960b4c2905c9cf8ed30a432ad02e17f2d8c278726db4c138822c3b7a) (WD 42 (jI 2151183 0x65d8dca6629f3cd818a5818a699801bd76365fe8a5c9cf561da5fe8ae27d330097de2005fcf7141e7) (WD 57 (nR6 0x260c3f76a8241f34406c277e7124f7f04927bf9ed84efc384981ee67f808f363aab73f1c927bfceafbeffa) (jI 2233612 0x22ba9e2067f4540f9f8dd4bf0ba97ef67f446d01a94bb73727f0a665eea5fb7c88d0a9f)))) (jI 2000397 0x75c0b664cae007d4be0f52f9fb3260f6a683c4562b48683da9ae87ff03b9c3777a)))))
+  jNL 0x80191058000e1078204e8011106800342844344a34463842183408321c6420281c60800a00281c5c80010002142e18521070800b286c4424101b3c4c201d3c48000840182030286080101c5e080e800580070c1f1032140a082e0c5a0c58183214344016101a2864800218281028084080248023802280210c288020801f801e0032801d801c446e801b0c52801a106680188017303e801680158014302080132412181f08088012107248220c0e800f800e443a800d800c0c1e103c242c0c628009103120368008105008061456000080060404083620101c2a1c311c3a0054800044268004183180030c3c140c 0x10088c5300000000060790630503e70ed82f940d00000101402a880f00000000142ea42d00000904d0089c2b0000000022139c3b00001208d810940d0000000008199c32000000000e3794570904711ad810a01100000000140f9c3b00000201c202800f0000000010089c2b000000002213a42d00000c0fe410c42709046c085209a011000000002411a8450000000000009835000000001810a01100000000182f940d00000000061e981f00000201c20280090000000008190c20000001014000880f000000002411c46b00000000181fc821000000001422a42d000000000e1d940d0000000002028001000000002213940d000000001209a01100000000001a883300001208e213b0210000000004038405000000002213b021000000002411b021
+  (pS 29 (pS 30 (pC 13926 7 0x9dbdd117e368ec2325293a915dac4aeac88d04aa4983445a8adab9a88fc7cb8848106129a2bd39cc2c024083094d160e730ad890ed094d1749ce615711d40126e50599438c3d0b7292c8800599438f7797eac5da) (pS 31 (pS 46 (pC 5653 2 0x3164449b312de1dc7fc737d5cd4a77231eca4d9896f0a66a53bedff1cdf563f6) (pS 20 (pC 4433 1 0x140a985) (pS 20 (pC 12625 1 0x7a73512785) (pS 20 (pC 5206 2 0x1a4661827a041ca7cc2aed0e09bd4e4cec3c4) (pS 20 (pC 5717 2 0x10461826008b509e30e4852e0e3e504082f3b5407f7e276) (pS 20 (pC 5653 2 0x154a511c500a94f9454e30eaa52db1402a538f29c61f6) (pS 20 (pC 5206 3 0x27714244f2c31fa0afac4b48c86849ea0c53e615756714013ea727761e250) (pS 20 (pC 18262 5 0x6d39b5b1257e4779cc4b48cc2a4959fc08414f9855da1a94c5cc51fc3c4c4ca55effa63cad3e5c7827287518bbcdaeb5392e61dc568f7cb9c0a38c3d4) (pC 18278 19 0xda736b624afc8ef1cc4a2a83b36d84345371a63aa2b38c3b4856258c8a67a71c023068fb00da5371c0b5d29ce62d15c4f3a118616234857e538c8a67a75c023068fb00da5371c0b5d29ce62d15c4f3a11861622b544bd1050cf74eb10e59a43b252e8084ee9c62d17544b6110da57d1966acfa9cab65c71f3c5a1d578b82478ec7e4953194b31d55e3944ed5cd447eff467f55e7e056a877a20a19ee9c621cb348764a5d0109dd38c5a2ea876c2b2d1be88ed1fe61c31e0a19b4cb2ac2771f92348c4da736b624afc8ef1cc4b48566dea9c6607a11810a29b9d19ee4f9d895da11d555026e5143573511ec7cb898a132816635bc29c7fc737aae6a53b88c7de208d1f4c0116a12e30eca52bee3e507882b9daa03f9f896d3a02fa351857500499c534c3d0cd51d454440179357857b595c62e741b21ed0971a65265a4a6e6155406c86c0212629428a6e30f419406ff4c54035a89a94ef6b4b8c5e0e5c970c3e16a5aadda1298550da736b624afc8ef1cc4956327ba995069c66c4e4c976ba33dd2e3e3576847555409b9450d5cd447b1f2e2626502cc6b78538ff8e6f55cd4a77118fbc411a3e98022d425c61d94a57dc7ca0f10573b5407f3f12da7554efa351857500499c534c3d0cd514582530aa14e30cd213d038cb4e589c9a3dac4b164bb30cc6b78738ff8e6f55cd4a77118fc8db92e41254cf30e0457e4778e626a3164bb2cc545c2d425c761dcfeabb631439fc7e051e094c2a86d39b5b1257e4778e624ab193dd4ca834e33627264bb5d19ee971f1abb423aaaa04ca35143573511ec7cb8989940b31d14601f0e71ff1cdeab9a94ee231f79410461524a6016a12e30e40da9254dc18e615b28))))))))) (pC 5649 1 0x1d4544f2a7101d6bc4fcbcb))) (pC 22374 14 0x2ac1a2a3af2c39d791da7964b012415dbb21d485c61e043524c3a8314dc61f932d92e412592bd721e28e3a669bcf62ea329fd71511a80b4fc9b9df56971db18a1cfe3fd6213cda46b2a6e123eaeb5e27b2f3f508defa44d657482838f848e9b1622015f1ab216f5074b437b4fc2474de7c011852591acaa0e5371c650de9b174ae52b946cae3c738f848e9b16489494d160c730bba043524d0a8314dc61f95ca5723595c78fc247d59c62f55857db31ace1c20e3e123a6e1fc3b8cc79225253787063985810d49370a0c537187e435b0c48e69bc3839cc2eadd62e49651ae2041ca6e38ca1bd362d1385d2472208d62226e9c214bb4f3561dd379f605748c6ca88e71f091d362ee7491c8823dbb0f1374e10a5da79ab0ee9bcf21fbe028d887b41ca6e61604fbb811b3090729b8c3f87144c15de2763abae42531d7a83de5a713abb549cca7e9c4aa2d95bb52c2c71fd1f12252443da0c53730b021a926120c537187e435b0c48e621ed0729b985d5ba9364516d0b0d1ccc2420a6e30fc2c0be91357101d20a4e3e123a6c58084be15146321e9f78c29276900af2e3a668ee7b1772f3231ac01315c75195d362da46321898521fc16651d68bf48f6b13ba90d631fec04aac203d3e53573511ec7cbd902028182fb765a41485c61f52e4516d0b800a0661212537187d0fab3c))
   ⟨⟨⟨⟨⟨q0,⟨q1,q2⟩⟩,⟨⟨q3,q4⟩,⟨q5,q6⟩⟩⟩,⟨⟨⟨q9,q10⟩,⟨q11,q14⟩⟩,⟨⟨q15,q16⟩,⟨q17,q18⟩⟩⟩⟩,⟨⟨⟨⟨q19,q20⟩,⟨q22,q23⟩⟩,⟨⟨q24,q25⟩,⟨q26,q27⟩⟩⟩,⟨⟨⟨q28,q29⟩,⟨q30,q31⟩⟩,⟨⟨q32,q35⟩,⟨extra36,extra37⟩⟩⟩⟩⟩,⟨⟨⟨⟨extra39,⟨extra40,extra44⟩⟩,⟨⟨extra45,extra49⟩,⟨extra50,uiW⟩⟩⟩,⟨⟨⟨ukR,extra54⟩,⟨extra55,extra56⟩⟩,⟨⟨extra57,extra59⟩,⟨uig,extra63⟩⟩⟩⟩,⟨⟨⟨⟨extra65,extra66⟩,⟨extra67,extra68⟩⟩,⟨⟨uj4,extra72⟩,⟨extra73,extra74⟩⟩⟩,⟨⟨⟨extra75,extra76⟩,⟨extra77,extra78⟩⟩,⟨⟨extra79,extra80⟩,⟨extra81,extra82⟩⟩⟩⟩⟩⟩
   (by decide +kernel)
-
 theorem uBRd {i b v k r e w g a z u n D m t xx0 yn:ℤ}
  (ft:Frame 3 0 i b v k r e w g a z u n D)
- (ml: -i≤m) (tl: -i≤t) (rt:t+2*xx0=r) (xx:0≤xx0)
- (yn₀:0≤yn) (yn₁:yn≤1) (factor:a+m=2*t+yn)
- (special:g=8 → r=6 → w=10 → k=5 → i=0 → a=0 → e=0 → 3≤m)
- (par:(m-w)%2=0) (pay:z+a+2*g-w-r-e-1≤D+u) :
- 0≤92000*i-108053*v+30000*k+59300*r-29300*e-3400*w-55225*g+30000*D+2000*(g-g%16):=by
+ (ml: -i<=m) (tl: -i<=t) (rt:t+2*xx0=r) (xx:0<=xx0)
+ (yn₀:0<=yn) (yn₁:yn<=1) (factor:a+m=2*t+yn)
+ (special:g=8 -> r=6 -> w=10 -> k=5 -> i=0 -> a=0 -> e=0 -> 3<=m)
+ (par:(m-w)%2=0) (pay:z+a+2*g-w-r-e-1<=D+u) :
+ 0<=92000*i-108053*v+30000*k+59300*r-29300*e-3400*w-55225*g+30000*D+2000*(g-g%16):=by
  obtain ⟨⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩,an,zn,gd,zd,ord,lo,cs⟩:=ft
  norm_num at gd zd ord cs
  by_contra! bd73
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,far|near|high⟩
- ·refine uDxr (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (m:=m) (t:=t) (xx0:=xx0) (yn:=yn) (remG:=(g%16)) (remU:=(u%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  ·clear * - ii; omega
-  ·clear * - bn; omega
-  ·clear * - iv; omega
-  ·clear * - eu; omega
-  ·clear * - rn; omega
-  ·clear * - ki; omega
-  ·clear * - so; omega
-  ·clear * - an; omega
-  ·clear * - ord; omega
-  ·clear * - lo; omega
-  ·clear * - ; omega
-  ·clear * - gd; omega
-  ·clear * - g0; omega
-  ·clear * - wi; omega
-  ·clear * - zero; omega
-  ·clear * - z3 vn iv ii; omega
-  ·clear * - z3 vn iv ii; omega
-  ·clear * - zl; omega
-  ·clear * - pay; omega
-  ·clear * - bd73; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
- ·refine uDxs (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (m:=m) (t:=t) (xx0:=xx0) (yn:=yn) (remG:=(g%16)) (remU:=(u%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  ·clear * - ii; omega
-  ·clear * - bn; omega
-  ·clear * - iv; omega
-  ·clear * - eu; omega
-  ·clear * - so; omega
-  ·clear * - an; omega
-  ·clear * - ord; omega
-  ·clear * - lo; omega
-  ·clear * - ; omega
-  ·clear * - gd; omega
-  ·clear * - ge gd; omega
-  ·clear * - far; omega
-  ·clear * - far; omega
-  ·clear * - pay; omega
-  ·clear * - bd73; omega
- ·refine uDxt (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (m:=m) (t:=t) (xx0:=xx0) (yn:=yn) (remG:=(g%16)) (remU:=(u%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  ·clear * - ii; omega
-  ·clear * - bi; omega
-  ·clear * - bn; omega
-  ·clear * - vn; omega
-  ·clear * - iv; omega
-  ·clear * - eu; omega
-  ·clear * - rn; omega
-  ·clear * - so; omega
-  ·clear * - an; omega
-  ·clear * - zn; omega
-  ·clear * - ml; omega
-  ·clear * - tl; omega
-  ·clear * - xx; omega
-  ·clear * - yn₀; omega
-  ·clear * - yn₁; omega
-  ·clear * - rt; omega
-  ·clear * - factor; omega
-  ·clear * - ord; omega
-  ·clear * - gd; omega
-  ·clear * - ge gd; omega
-  ·clear * - zz; omega
-  ·clear * - near; omega
-  ·clear * - near; omega
-  ·clear * - near iv ii; omega
-  ·clear * - pay; omega
-  ·clear * - bd73; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
- ·refine uDxu (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (m:=m) (t:=t) (xx0:=xx0) (yn:=yn) (remG:=(g%16)) (remU:=(u%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  ·clear * - ii; omega
-  ·clear * - bi; omega
-  ·clear * - bn; omega
-  ·clear * - vn; omega
-  ·clear * - iv; omega
-  ·clear * - en; omega
-  ·clear * - eu; omega
-  ·clear * - so; omega
-  ·clear * - an; omega
-  ·clear * - zn; omega
-  ·clear * - xx; omega
-  ·clear * - yn₀; omega
-  ·clear * - yn₁; omega
-  ·clear * - rt; omega
-  ·clear * - factor; omega
-  ·clear * - ord; omega
-  ·clear * - lo; omega
-  ·clear * - ; omega
-  ·clear * - gd; omega
-  ·clear * - gd; omega
-  ·clear * - special; by_contra! nope; have lim:=special (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega); omega
-  ·clear * - ge gd; omega
-  ·clear * - zz; omega
-  ·clear * - ve iv ii; omega
-  ·clear * - high; omega
-  ·clear * - high; omega
-  ·clear * - high; omega
-  ·clear * - high iv ii; omega
-  ·clear * - bd73; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-  ·clear * - er gd zd par; omega
-
+ .refine uDxr (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (m:=m) (t:=t) (xx0:=xx0) (yn:=yn) (remG:=(g%16)) (remU:=(u%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  .clear * - ii; omega
+  .clear * - bn; omega
+  .clear * - iv; omega
+  .clear * - eu; omega
+  .clear * - rn; omega
+  .clear * - ki; omega
+  .clear * - so; omega
+  .clear * - an; omega
+  .clear * - ord; omega
+  .clear * - lo; omega
+  .clear * - ; omega
+  .clear * - gd; omega
+  .clear * - g0; omega
+  .clear * - wi; omega
+  .clear * - zero; omega
+  .clear * - z3 vn iv ii; omega
+  .clear * - z3 vn iv ii; omega
+  .clear * - zl; omega
+  .clear * - pay; omega
+  .clear * - bd73; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+ .refine uDxs (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (m:=m) (t:=t) (xx0:=xx0) (yn:=yn) (remG:=(g%16)) (remU:=(u%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  .clear * - ii; omega
+  .clear * - bn; omega
+  .clear * - iv; omega
+  .clear * - eu; omega
+  .clear * - so; omega
+  .clear * - an; omega
+  .clear * - ord; omega
+  .clear * - lo; omega
+  .clear * - ; omega
+  .clear * - gd; omega
+  .clear * - ge gd; omega
+  .clear * - far; omega
+  .clear * - far; omega
+  .clear * - pay; omega
+  .clear * - bd73; omega
+ .refine uDxt (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (m:=m) (t:=t) (xx0:=xx0) (yn:=yn) (remG:=(g%16)) (remU:=(u%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  .clear * - ii; omega
+  .clear * - bi; omega
+  .clear * - bn; omega
+  .clear * - vn; omega
+  .clear * - iv; omega
+  .clear * - eu; omega
+  .clear * - rn; omega
+  .clear * - so; omega
+  .clear * - an; omega
+  .clear * - zn; omega
+  .clear * - ml; omega
+  .clear * - tl; omega
+  .clear * - xx; omega
+  .clear * - yn₀; omega
+  .clear * - yn₁; omega
+  .clear * - rt; omega
+  .clear * - factor; omega
+  .clear * - ord; omega
+  .clear * - gd; omega
+  .clear * - ge gd; omega
+  .clear * - zz; omega
+  .clear * - near; omega
+  .clear * - near; omega
+  .clear * - near iv ii; omega
+  .clear * - pay; omega
+  .clear * - bd73; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+ .refine uDxu (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (m:=m) (t:=t) (xx0:=xx0) (yn:=yn) (remG:=(g%16)) (remU:=(u%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  .clear * - ii; omega
+  .clear * - bi; omega
+  .clear * - bn; omega
+  .clear * - vn; omega
+  .clear * - iv; omega
+  .clear * - en; omega
+  .clear * - eu; omega
+  .clear * - so; omega
+  .clear * - an; omega
+  .clear * - zn; omega
+  .clear * - xx; omega
+  .clear * - yn₀; omega
+  .clear * - yn₁; omega
+  .clear * - rt; omega
+  .clear * - factor; omega
+  .clear * - ord; omega
+  .clear * - lo; omega
+  .clear * - ; omega
+  .clear * - gd; omega
+  .clear * - gd; omega
+  .clear * - special; by_contra! nope; have lim:=special (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega); omega
+  .clear * - ge gd; omega
+  .clear * - zz; omega
+  .clear * - ve iv ii; omega
+  .clear * - high; omega
+  .clear * - high; omega
+  .clear * - high; omega
+  .clear * - high iv ii; omega
+  .clear * - bd73; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
+  .clear * - er gd zd par; omega
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsF3PayNo73
-
 section ProofsF3PayNon73
 set_option maxHeartbeats 18500000
 set_option maxRecDepth 6500
@@ -385,388 +351,383 @@ open ProximityPrize.SubmissionBinaryLower.ugQ
 set_option maxRecDepth 22000
 set_option maxHeartbeats 125000000 in
 private theorem uDxv {i b v k r e w g a z u n D m t xx0 yn remG remU H oddM:ℤ}
- (q0:0 ≤ i)
- (q2:0 ≤ b)
- (q4:0 ≤ 1-i-v)
- (q6:0 ≤ 1-e)
- (q7:0 ≤ r)
- (q8:0 ≤ k+i)
- (q9:0 ≤ 2*k-w-4*v+3*i-b)
- (q12:0 ≤ m+i)
- (q20:0 ≤ D+remU)
- (q22:0 ≤ 1-remU)
- (q24:0 ≤ 8-remG)
- (q26:g ≤ 0∧0 ≤ g)
- (q27:0 ≤ r+i-w)
- (q28:0 ≤ w∨0 ≤ k+w)
- (q29:0 ≤ -v∨0 ≤ r-2)
- (q30:0 ≤ -v∨0 ≤ -w)
- (q32:0 ≤ D+k-r+w∨0 ≤ D-k+r-w)
- (q34:0 ≤ 1-oddM)
- (q35:0 ≤ H-m+oddM)
- (q37:0 ≤ -1-(159500*i-154033*v+45750*k+77950*r-32200*e-31350*w-45750*g+45750*D+4250*(g-remG)+3600*H))
- (extra38:0 ≤ (-2)-(r-e)∨0 ≤ (r-e)-(0))
- (extra39:0 ≤ (0)-(remG)∨0 ≤ (remG)-(8))
- (extra40:0 ≤ (-2)-(m-w-oddM)∨0 ≤ (m-w-oddM)-(0))
- (extra41:0 ≤ (-16)-(g-remG)∨0 ≤ (g-remG)-(0))
- (extra42:0 ≤ (0)-(r-e)∨0 ≤ (r-e)-(2)):False:=by
- exact ugQ.sumFalse
+ (q0:0 <= i)
+ (q2:0 <= b)
+ (q4:0 <= 1-i-v)
+ (q6:0 <= 1-e)
+ (q7:0 <= r)
+ (q8:0 <= k+i)
+ (q9:0 <= 2*k-w-4*v+3*i-b)
+ (q12:0 <= m+i)
+ (q20:0 <= D+remU)
+ (q22:0 <= 1-remU)
+ (q24:0 <= 8-remG)
+ (q26:g <= 0/\0 <= g)
+ (q27:0 <= r+i-w)
+ (q28:0 <= w\/0 <= k+w)
+ (q29:0 <= -v\/0 <= r-2)
+ (q30:0 <= -v\/0 <= -w)
+ (q32:0 <= D+k-r+w\/0 <= D-k+r-w)
+ (q34:0 <= 1-oddM)
+ (q35:0 <= H-m+oddM)
+ (q37:0 <= -1-(159500*i-154033*v+45750*k+77950*r-32200*e-31350*w-45750*g+45750*D+4250*(g-remG)+3600*H))
+ (extra38:0 <= (-2)-(r-e)\/0 <= (r-e)-(0))
+ (extra39:0 <= (0)-(remG)\/0 <= (remG)-(8))
+ (extra40:0 <= (-2)-(m-w-oddM)\/0 <= (m-w-oddM)-(0))
+ (extra41:0 <= (-16)-(g-remG)\/0 <= (g-remG)-(0))
+ (extra42:0 <= (0)-(r-e)\/0 <= (r-e)-(2)):False:=by
+ exact ugQ.peelFalse
   (jYG i b v k r e w g a z u n D m t xx0 yn remG remU H oddM)
   jNM
-  (WD 20 (nN 0x3dd029) (WD 16 (WD 14 (WD 21 (WD 22 (jI 2421644 0x7078464f4595ae0a21bb8c9ec61a7cf4f707e042643ee399656b32cd84077) (jI 2413451 0x383d51f1b82886f8464fb53fbe7a7b83c213203ee3d9656b32cd84077)) JG) (WD 15 (jI 2278031 0x383c7078026211a8a21b810998b2b58b2b59c1e0b2b58fb8f4b2b52679f3e1bd11243d8a03b) (jI 2544524 0x383c1c1ea2886e21324e0f30fb8f0966c265d564f7f1656b04b4ae0f199c077))) (WD 14 (WD 21 (WD 13 (WD 22 JH (jI 2413451 0x383d8a21bd595af1099f9e9ee0f084c80fb8f6595accb36102327c06f)) (WD 22 JH (jI 2413451 0x383d8a21bd47c6f14fef9e9ee0f084c80fb8f6595accb36102327c06f))) JG) (WD 24 (nI 0x83081cc06) (jI 2282639 0x383c0e0f2a886e109902728e09ca38383c064639b20820646387efc279fcfb8f7b08853947e)))))
+  (pC 22101 7 0x92588238001082119a9169e728a8eb2e1aac246f86248e2e0471703ae3712b858a875c4bb0f70003299adb4e51a9d64816827293c2d220034f3946a759ac329205a09cb4f0b619adb4e51a9d6000ca4816827293c2d220034f3946a759ac329205a09cb4f0b63553948800d3ce5151d667946470e0212d3c2d220034f39493153107591c661462784233393c2bc75c6e2570b150eb89761ee21000331b69ca353acb41c04e52785a440069e728d4eb3588c2d07013969e16ca9c80a32104a6168)
   ⟨⟨⟨⟨q0,⟨q2,q4⟩⟩,⟨q6,⟨q7,q8⟩⟩⟩,⟨⟨q9,⟨q12,q20⟩⟩,⟨q22,⟨q24,q26⟩⟩⟩⟩,⟨⟨⟨q27,⟨q28,q29⟩⟩,⟨q30,⟨q32,q34⟩⟩⟩,⟨⟨q35,⟨q37,extra38⟩⟩,⟨⟨extra39,extra40⟩,⟨extra41,extra42⟩⟩⟩⟩⟩
   (by decide +kernel)
-
 set_option maxHeartbeats 125000000 in
 private theorem uDxw {i b v k r e w g a z u n D m t xx0 yn remG remU H oddM:ℤ}
- (q0:0 ≤ i)
- (q2:0 ≤ b)
- (q4:0 ≤ 1-i-v)
- (q6:0 ≤ 1-e)
- (q9:0 ≤ 2*k-w-4*v+3*i-b)
- (q11:0 ≤ z)
- (q12:0 ≤ m+i)
- (q19:u ≤ z+k-r+w∧z+k-r+w ≤ u)
- (q20:0 ≤ D+remU)
- (q22:0 ≤ 1-remU)
- (q24:0 ≤ 8-remG)
- (q26:0 ≤ g-8)
- (q29:0 ≤ r-g)
- (q32:0 ≤ r+i-w∨0 ≤ w+r-2*g-a)
- (q34:0 ≤ 2*r+i-w)
- (q36:0 ≤ 1-oddM)
- (q37:0 ≤ H-m+oddM)
- (q38:0 ≤ -u∨0 ≤ r+i-2*g∨0 ≤ H-m-u+1∨0 ≤ 2*H-2*m-2*g+r+i+2∨0 ≤ H-2*r+e+a)
- (q39:0 ≤ -1-(159500*i-154033*v+45750*k+77950*r-32200*e-31350*w-45750*g+45750*D+4250*(g-remG)+3600*H))
- (extra40:0 ≤ (-2)-(r-k)∨0 ≤ (r-k)-(-1))
- (extra42:0 ≤ (6)-(r-e)∨0 ≤ (r-e)-(8)):False:=by
- exact ugQ.sumFalse
+ (q0:0 <= i)
+ (q2:0 <= b)
+ (q4:0 <= 1-i-v)
+ (q6:0 <= 1-e)
+ (q9:0 <= 2*k-w-4*v+3*i-b)
+ (q11:0 <= z)
+ (q12:0 <= m+i)
+ (q19:u <= z+k-r+w/\z+k-r+w <= u)
+ (q20:0 <= D+remU)
+ (q22:0 <= 1-remU)
+ (q24:0 <= 8-remG)
+ (q26:0 <= g-8)
+ (q29:0 <= r-g)
+ (q32:0 <= r+i-w\/0 <= w+r-2*g-a)
+ (q34:0 <= 2*r+i-w)
+ (q36:0 <= 1-oddM)
+ (q37:0 <= H-m+oddM)
+ (q38:0 <= -u\/0 <= r+i-2*g\/0 <= H-m-u+1\/0 <= 2*H-2*m-2*g+r+i+2\/0 <= H-2*r+e+a)
+ (q39:0 <= -1-(159500*i-154033*v+45750*k+77950*r-32200*e-31350*w-45750*g+45750*D+4250*(g-remG)+3600*H))
+ (extra40:0 <= (-2)-(r-k)\/0 <= (r-k)-(-1))
+ (extra42:0 <= (6)-(r-e)\/0 <= (r-e)-(8)):False:=by
+ exact ugQ.peelFalse
   (jYG i b v k r e w g a z u n D m t xx0 yn remG remU H oddM)
   jNN
-  (WD 17 (jI 2282257 0xdc1e2e0f58d35c9e13e61322b2b59595ac58449c1e361113231c9f71e59041264639fdf85eefb088117) (WD 17 (jI 2278031 0xf078e0f0211ad3a73810998b2b58b2b5bc1e4b2b50fb8f1e8890b2b5273993ddbb91e047) (WD 17 (jI 2408976 0x7f00800f4299e8d09741099a595ad2cad6707ae0f3c1e46062a3ee3d360928c0c560bf4bddf83c08b) (WD 17 (WD 19 (WD 20 (nBw 0xe7bbf4) (jI 2556557 0xf7a753281644264595a8b2b521c1e8aa4c259b0b0e4ba7af53331656a41c1c047)) (jI 2290318 0x17739fca666084c8595ac595ad1c1e7d3a8fb8e37ec0f4ea2b4d53d9c23521c1c047)) (WD 13 (jI 2421391 0x2383c0e0f487b14da8c084c82cad61656b47079b2b43ee383d112595a1140a4f968468037) (jI 2425742 0x32f2a1e03705a3b010990b2b50b2b53595a08bd70f4440595a08a0527bb870798707806f))))))
+  (pC 22101 7 0xeb230003390d28e719262a62042084646a585a3c0069a709262a620eb230cd28c4208464725856800698eb232719262a6207310821310a36a585001a628c943b2719262a620ce1cc42625853aca32306a61689a2000d31251d623067042042190a3e714928a8c40a33d261e2a3c0069a709262a620eb244ce28c420846472585895124a3ac460000840843228f34c9c124a2a31028cf49d848de7e2e2)
   ⟨⟨⟨⟨q0,q2⟩,⟨q4,⟨q6,q9⟩⟩⟩,⟨⟨q11,q12⟩,⟨q19,⟨q20,q22⟩⟩⟩⟩,⟨⟨⟨q24,q26⟩,⟨q29,⟨q32,q34⟩⟩⟩,⟨⟨q36,⟨q37,q38⟩⟩,⟨q39,⟨extra40,extra42⟩⟩⟩⟩⟩
   (by decide +kernel)
-
 set_option maxHeartbeats 125000000 in
 private theorem uDxx {i b v k r e w g a z u n D m t xx0 yn remG remU H oddM:ℤ}
- (q0:0 ≤ i)
- (q2:0 ≤ b)
- (q4:0 ≤ 1-i-v)
- (q6:0 ≤ 1-e)
- (q7:0 ≤ r)
- (q9:0 ≤ 2*k-w-4*v+3*i-b)
- (q11:0 ≤ z)
- (q12:0 ≤ m+i)
- (q19:u ≤ z+k-r+w∧z+k-r+w ≤ u)
- (q24:0 ≤ 8-remG)
- (q26:0 ≤ g-8)
- (q27:z ≤ 0∧0 ≤ z)
- (q28:0 ≤ -v∨0 ≤ e-1)
- (q29:k ≤ r-w∧r-w ≤ k)
- (q30:0 ≤ r+i+D-g)
- (q34:0 ≤ -v∨0 ≤ r-2)
- (q36:0 ≤ 1-oddM)
- (q37:0 ≤ H-m+oddM)
- (q39:0 ≤ -1-(159500*i-154033*v+45750*k+77950*r-32200*e-31350*w-45750*g+45750*D+4250*(g-remG)+3600*H))
- (extra40:0 ≤ (-2)-(r-e)∨0 ≤ (r-e)-(0))
- (extra41:0 ≤ (-2)-(m-w-oddM)∨0 ≤ (m-w-oddM)-(0))
- (extra42:0 ≤ (-1)-(2*k-w)∨0 ≤ (2*k-w)-(0))
- (extra43:0 ≤ (-1)-(D+u-g)∨0 ≤ (D+u-g)-(0))
- (extra45:0 ≤ (0)-(r-e)∨0 ≤ (r-e)-(2))
- (extra46:0 ≤ (-1)-(k-w)∨0 ≤ (k-w)-(0))
- (extra47:0 ≤ (0)-(H)∨0 ≤ (H)-(1))
- (uiW:0 ≤ (0)-(w)∨0 ≤ (w)-(1)):False:=by
- exact ugQ.sumFalse
+ (q0:0 <= i)
+ (q2:0 <= b)
+ (q4:0 <= 1-i-v)
+ (q6:0 <= 1-e)
+ (q7:0 <= r)
+ (q9:0 <= 2*k-w-4*v+3*i-b)
+ (q11:0 <= z)
+ (q12:0 <= m+i)
+ (q19:u <= z+k-r+w/\z+k-r+w <= u)
+ (q24:0 <= 8-remG)
+ (q26:0 <= g-8)
+ (q27:z <= 0/\0 <= z)
+ (q28:0 <= -v\/0 <= e-1)
+ (q29:k <= r-w/\r-w <= k)
+ (q30:0 <= r+i+D-g)
+ (q34:0 <= -v\/0 <= r-2)
+ (q36:0 <= 1-oddM)
+ (q37:0 <= H-m+oddM)
+ (q39:0 <= -1-(159500*i-154033*v+45750*k+77950*r-32200*e-31350*w-45750*g+45750*D+4250*(g-remG)+3600*H))
+ (extra40:0 <= (-2)-(r-e)\/0 <= (r-e)-(0))
+ (extra41:0 <= (-2)-(m-w-oddM)\/0 <= (m-w-oddM)-(0))
+ (extra42:0 <= (-1)-(2*k-w)\/0 <= (2*k-w)-(0))
+ (extra43:0 <= (-1)-(D+u-g)\/0 <= (D+u-g)-(0))
+ (extra45:0 <= (0)-(r-e)\/0 <= (r-e)-(2))
+ (extra46:0 <= (-1)-(k-w)\/0 <= (k-w)-(0))
+ (extra47:0 <= (0)-(H)\/0 <= (H)-(1))
+ (uiW:0 <= (0)-(w)\/0 <= (w)-(1)):False:=by
+ exact ugQ.peelFalse
   (jYG i b v k r e w g a z u n D m t xx0 yn remG remU H oddM)
   jNO
-  (WD 15 (WD 19 (nN 0x3df027) (WD 20 (WD 21 (jI 2421390 0x415178545e61821908d531cd0c734aa2f2d722d846a5ae459ebc8119a9b90c01f4fe803f) (jI 2368142 0x402a2f8fe715860862f2af831cd818e6d7f38aa256957957a895a4f5e5b03c74aca013b08fa03f)) (WD 22 (WD 24 (jI 2687885 0x343137ca717ce08a75aba1ac3a1ace0b03648a75a0ddd420b0367a3a34285e26f825b8c409f) (jI 2417678 0x270794d5dd808c9f64264284c823272464eb664b6f3fc8f8d9c64e3383c23ee3de59b081ef)) (jI 2151311 0x1c1e54c07196316588426421320cb125fb3b5fb38a9eb9e9ecb1170783ee3ded70407f)))) (WD 23 (nI 0x82e81ec06) (WD 20 (jI 2507406 0x481193f234285df6371b794e14c0705301d8d0a169a9156de531562eca6a453d397aa5cf6ec2053) (WD 12 (jI 2151565 0xe0f1595ac1962284c8213235fb38b2c42bf6709d399e8f71159383cfb5c1c) (WD 25 (jI 2561292 0x196958ab2b501656a3042641084c9a966c2382c0d79bf8f8d87307d165a567acad58) (WD 26 (jI 2544907 0x38b2b580595acd099061326a59b08e0b035e5fc9695c2e0f0c983eea2cad78) (jI 2552716 0x31ce2f98692275d0d43a1a9c160696922706ee820b034f3780bc1189bc53b180bf)))))))
+  (pC 22101 7 0x1b45192e3684202cf3149d4c72ab2f7766f84cf28a4750ac12e000c70da0db108a4987d2794526c4750ac12e000c70d40db108b4987c8a325c4c08400195b49c6293a98e5a65919dbe4b1481a85180e210423291b38c527531ccbd5323e00e5e4d04796e238b71d427842000ca46b1cab256da4e314966d4bcb233a3123c08d8003b8ab1263689c5148b309e5a4e1346fa3283ba38f28c931e021015b49c6293a98e508e453ae976fddd8eea6e165206a09e1080e32ce3149d446b1c51b2d8210f1658928c931d69013c21015a79c6293a98e61642363fb7c9aa828c841278599e)
   ⟨⟨⟨⟨q0,⟨q2,q4⟩⟩,⟨q6,⟨q7,q9⟩⟩⟩,⟨⟨q11,⟨q12,q19⟩⟩,⟨⟨q24,q26⟩,⟨q27,q28⟩⟩⟩⟩,⟨⟨⟨q29,⟨q30,q34⟩⟩,⟨⟨q36,q37⟩,⟨q39,extra40⟩⟩⟩,⟨⟨extra41,⟨extra42,extra43⟩⟩,⟨⟨extra45,extra46⟩,⟨extra47,uiW⟩⟩⟩⟩⟩
   (by decide +kernel)
-
 set_option maxHeartbeats 125000000 in
 private theorem uDxy {i b v k r e w g a z u n D m t xx0 yn remG remU H oddM:ℤ}
- (q0:0 ≤ i)
- (q1:0 ≤ i-b)
- (q2:0 ≤ b)
- (q3:0 ≤ v)
- (q4:0 ≤ 1-i-v)
- (q5:0 ≤ e)
- (q6:0 ≤ 1-e)
- (q9:0 ≤ 2*k-w-4*v+3*i-b)
- (q10:0 ≤ a)
- (q11:0 ≤ z)
- (q12:0 ≤ m+i)
- (q13:0 ≤ t+i)
- (q15:0 ≤ yn)
- (q16:0 ≤ 1-yn)
- (q17:r ≤ t+2*xx0∧t+2*xx0 ≤ r)
- (q18:a+m ≤ 2*t+yn∧2*t+yn ≤ a+m)
- (q19:u ≤ z+k-r+w∧z+k-r+w ≤ u)
- (q20:0 ≤ D+remU)
- (q22:0 ≤ 1-remU)
- (q23:0 ≤ remG)
- (q24:0 ≤ 8-remG)
- (q25:0 ≤ 7-g∨0 ≤ g-9∨0 ≤ 5-r∨0 ≤ r-7∨0 ≤ 9-w∨0 ≤ w-11∨0 ≤ 4-k∨0 ≤ k-6∨0 ≤ i-1∨0 ≤ -i-1∨0 ≤ a-1∨0 ≤ -a-1∨0 ≤ e-1∨0 ≤ -e-1∨0 ≤ m-3)
- (q26:0 ≤ g-8)
- (q27:z ≤ 0∧0 ≤ z)
- (q28:0 ≤ -v∨0 ≤ e-1)
- (q29:w ≤ 2*g+a-r∧2*g+a-r ≤ w)
- (q30:0 ≤ 2*r+i-4*v-w)
- (q31:0 ≤ 4*g+4*r-2*e+5*i+2-5*w)
- (q32:0 ≤ -v∨0 ≤ a-1)
- (q33:0 ≤ -v∨0 ≤ 1-a)
- (q34:0 ≤ oddM)
- (q35:0 ≤ 1-oddM)
- (q36:0 ≤ H-m+oddM)
- (q37:0 ≤ -u∨0 ≤ r+i-2*g∨0 ≤ H-m-u+1∨0 ≤ 2*H-2*m-2*g+r+i+2∨0 ≤ H-2*r+e+a)
- (q38:0 ≤ -1-(159500*i-154033*v+45750*k+77950*r-32200*e-31350*w-45750*g+45750*D+4250*(g-remG)+3600*H))
- (extra39:0 ≤ (0)-(g-remG)∨0 ≤ (g-remG)-(16))
- (extra40:0 ≤ (-2)-(r-g)∨0 ≤ (r-g)-(-1))
- (extra41:0 ≤ (-1)-(D)∨0 ≤ (D)-(0))
- (extra42:0 ≤ (-1)-(D+u-g)∨0 ≤ (D+u-g)-(0))
- (extra43:0 ≤ (0)-(e)∨0 ≤ (e)-(1))
- (extra44:0 ≤ (2)-(xx0)∨0 ≤ (xx0)-(3))
- (extra45:0 ≤ (8)-(u-remU)∨0 ≤ (u-remU)-(10))
- (extra46:0 ≤ (0)-(i)∨0 ≤ (i)-(1))
- (extra47:0 ≤ (0)-(a)∨0 ≤ (a)-(1))
- (extra48:0 ≤ (0)-(t)∨0 ≤ (t)-(1))
- (extra49:0 ≤ (0)-(r-k)∨0 ≤ (r-k)-(1))
- (extra50:0 ≤ (0)-(2*k-w)∨0 ≤ (2*k-w)-(1))
- (uiW:0 ≤ (4)-(r-e)∨0 ≤ (r-e)-(6))
- (ukR:0 ≤ (-1)-(r-k)∨0 ≤ (r-k)-(0))
- (uey:0 ≤ (0)-(v)∨0 ≤ (v)-(1))
- (extra54:0 ≤ (0)-(yn)∨0 ≤ (yn)-(1))
- (extra55:0 ≤ (0)-(D+u-g)∨0 ≤ (D+u-g)-(1))
- (extra56:0 ≤ (-2)-(k-g)∨0 ≤ (k-g)-(-1))
- (extra57:0 ≤ (-2)-(r-k)∨0 ≤ (r-k)-(-1))
- (extra58:0 ≤ (-1)-(m)∨0 ≤ (m)-(0))
- (extra59:0 ≤ (1)-(D+u-g)∨0 ≤ (D+u-g)-(2))
- (uig:0 ≤ (1)-(t)∨0 ≤ (t)-(2))
- (extra61:0 ≤ (1)-(xx0)∨0 ≤ (xx0)-(2))
- (extra62:0 ≤ (-1)-(k-g)∨0 ≤ (k-g)-(0))
- (extra63:0 ≤ (3)-(xx0)∨0 ≤ (xx0)-(4))
- (extra65:0 ≤ (8)-(r-e)∨0 ≤ (r-e)-(10))
- (extra66:0 ≤ (16)-(g-remG)∨0 ≤ (g-remG)-(32))
- (extra67:0 ≤ (0)-(remG)∨0 ≤ (remG)-(8))
- (extra68:0 ≤ (14)-(r-e)∨0 ≤ (r-e)-(16))
- (extra69:0 ≤ (1)-(w-g)∨0 ≤ (w-g)-(2))
- (uj4:0 ≤ (1)-(r-k)∨0 ≤ (r-k)-(2))
- (uju:0 ≤ (-1)-(2*k-w)∨0 ≤ (2*k-w)-(0))
- (extra72:0 ≤ (3)-(H)∨0 ≤ (H)-(4))
- (extra73:0 ≤ (0)-(m)∨0 ≤ (m)-(1))
- (extra74:0 ≤ (1)-(2*k-w)∨0 ≤ (2*k-w)-(2))
- (extra75:0 ≤ (1)-(a)∨0 ≤ (a)-(2))
- (extra77:0 ≤ (-6)-(m-w-oddM)∨0 ≤ (m-w-oddM)-(-4))
- (extra78:0 ≤ (10)-(r-e)∨0 ≤ (r-e)-(12))
- (extra79:0 ≤ (30)-(u-remU)∨0 ≤ (u-remU)-(32))
- (extra80:0 ≤ (26)-(r-e)∨0 ≤ (r-e)-(28))
- (extra81:0 ≤ (32)-(g-remG)∨0 ≤ (g-remG)-(48))
- (extra82:0 ≤ (24)-(r-e)∨0 ≤ (r-e)-(26))
- (extra83:0 ≤ (9)-(D+u-g)∨0 ≤ (D+u-g)-(10))
- (extra84:0 ≤ (30)-(r-e)∨0 ≤ (r-e)-(32))
- (extra85:0 ≤ (48)-(g-remG)∨0 ≤ (g-remG)-(64))
- (extra86:0 ≤ (17)-(D+u-g)∨0 ≤ (D+u-g)-(18))
- (extra87:0 ≤ (46)-(r-e)∨0 ≤ (r-e)-(48))
- (extra88:0 ≤ (64)-(g-remG)∨0 ≤ (g-remG)-(80))
- (extra89:0 ≤ (2)-(2*k-w)∨0 ≤ (2*k-w)-(3))
- (extra90:0 ≤ (5)-(xx0)∨0 ≤ (xx0)-(6))
- (extra91:0 ≤ (13)-(xx0)∨0 ≤ (xx0)-(14))
- (extra92:0 ≤ (4)-(2*k-w)∨0 ≤ (2*k-w)-(5))
- (extra93:0 ≤ (-7)-(k-g)∨0 ≤ (k-g)-(-6))
- (extra94:0 ≤ (2)-(D+u-g)∨0 ≤ (D+u-g)-(3))
- (extra95:0 ≤ (5)-(D+u-g)∨0 ≤ (D+u-g)-(6))
- (extra96:0 ≤ (8)-(xx0)∨0 ≤ (xx0)-(9))
- (extra97:0 ≤ (-2)-(m-w-oddM)∨0 ≤ (m-w-oddM)-(0))
- (extra98:0 ≤ (0)-(xx0)∨0 ≤ (xx0)-(1)):False:=by
- exact ugQ.sumFalse
+ (q0:0 <= i)
+ (q1:0 <= i-b)
+ (q2:0 <= b)
+ (q3:0 <= v)
+ (q4:0 <= 1-i-v)
+ (q5:0 <= e)
+ (q6:0 <= 1-e)
+ (q9:0 <= 2*k-w-4*v+3*i-b)
+ (q10:0 <= a)
+ (q11:0 <= z)
+ (q12:0 <= m+i)
+ (q13:0 <= t+i)
+ (q15:0 <= yn)
+ (q16:0 <= 1-yn)
+ (q17:r <= t+2*xx0/\t+2*xx0 <= r)
+ (q18:a+m <= 2*t+yn/\2*t+yn <= a+m)
+ (q19:u <= z+k-r+w/\z+k-r+w <= u)
+ (q20:0 <= D+remU)
+ (q22:0 <= 1-remU)
+ (q23:0 <= remG)
+ (q24:0 <= 8-remG)
+ (q25:0 <= 7-g\/0 <= g-9\/0 <= 5-r\/0 <= r-7\/0 <= 9-w\/0 <= w-11\/0 <= 4-k\/0 <= k-6\/0 <= i-1\/0 <= -i-1\/0 <= a-1\/0 <= -a-1\/0 <= e-1\/0 <= -e-1\/0 <= m-3)
+ (q26:0 <= g-8)
+ (q27:z <= 0/\0 <= z)
+ (q28:0 <= -v\/0 <= e-1)
+ (q29:w <= 2*g+a-r/\2*g+a-r <= w)
+ (q30:0 <= 2*r+i-4*v-w)
+ (q31:0 <= 4*g+4*r-2*e+5*i+2-5*w)
+ (q32:0 <= -v\/0 <= a-1)
+ (q33:0 <= -v\/0 <= 1-a)
+ (q34:0 <= oddM)
+ (q35:0 <= 1-oddM)
+ (q36:0 <= H-m+oddM)
+ (q37:0 <= -u\/0 <= r+i-2*g\/0 <= H-m-u+1\/0 <= 2*H-2*m-2*g+r+i+2\/0 <= H-2*r+e+a)
+ (q38:0 <= -1-(159500*i-154033*v+45750*k+77950*r-32200*e-31350*w-45750*g+45750*D+4250*(g-remG)+3600*H))
+ (extra39:0 <= (0)-(g-remG)\/0 <= (g-remG)-(16))
+ (extra40:0 <= (-2)-(r-g)\/0 <= (r-g)-(-1))
+ (extra41:0 <= (-1)-(D)\/0 <= (D)-(0))
+ (extra42:0 <= (-1)-(D+u-g)\/0 <= (D+u-g)-(0))
+ (extra43:0 <= (0)-(e)\/0 <= (e)-(1))
+ (extra44:0 <= (2)-(xx0)\/0 <= (xx0)-(3))
+ (extra45:0 <= (8)-(u-remU)\/0 <= (u-remU)-(10))
+ (extra46:0 <= (0)-(i)\/0 <= (i)-(1))
+ (extra47:0 <= (0)-(a)\/0 <= (a)-(1))
+ (extra48:0 <= (0)-(t)\/0 <= (t)-(1))
+ (extra49:0 <= (0)-(r-k)\/0 <= (r-k)-(1))
+ (extra50:0 <= (0)-(2*k-w)\/0 <= (2*k-w)-(1))
+ (uiW:0 <= (4)-(r-e)\/0 <= (r-e)-(6))
+ (ukR:0 <= (-1)-(r-k)\/0 <= (r-k)-(0))
+ (uey:0 <= (0)-(v)\/0 <= (v)-(1))
+ (extra54:0 <= (0)-(yn)\/0 <= (yn)-(1))
+ (extra55:0 <= (0)-(D+u-g)\/0 <= (D+u-g)-(1))
+ (extra56:0 <= (-2)-(k-g)\/0 <= (k-g)-(-1))
+ (extra57:0 <= (-2)-(r-k)\/0 <= (r-k)-(-1))
+ (extra58:0 <= (-1)-(m)\/0 <= (m)-(0))
+ (extra59:0 <= (1)-(D+u-g)\/0 <= (D+u-g)-(2))
+ (uig:0 <= (1)-(t)\/0 <= (t)-(2))
+ (extra61:0 <= (1)-(xx0)\/0 <= (xx0)-(2))
+ (extra62:0 <= (-1)-(k-g)\/0 <= (k-g)-(0))
+ (extra63:0 <= (3)-(xx0)\/0 <= (xx0)-(4))
+ (extra65:0 <= (8)-(r-e)\/0 <= (r-e)-(10))
+ (extra66:0 <= (16)-(g-remG)\/0 <= (g-remG)-(32))
+ (extra67:0 <= (0)-(remG)\/0 <= (remG)-(8))
+ (extra68:0 <= (14)-(r-e)\/0 <= (r-e)-(16))
+ (extra69:0 <= (1)-(w-g)\/0 <= (w-g)-(2))
+ (uj4:0 <= (1)-(r-k)\/0 <= (r-k)-(2))
+ (uju:0 <= (-1)-(2*k-w)\/0 <= (2*k-w)-(0))
+ (extra72:0 <= (3)-(H)\/0 <= (H)-(4))
+ (extra73:0 <= (0)-(m)\/0 <= (m)-(1))
+ (extra74:0 <= (1)-(2*k-w)\/0 <= (2*k-w)-(2))
+ (extra75:0 <= (1)-(a)\/0 <= (a)-(2))
+ (extra77:0 <= (-6)-(m-w-oddM)\/0 <= (m-w-oddM)-(-4))
+ (extra78:0 <= (10)-(r-e)\/0 <= (r-e)-(12))
+ (extra79:0 <= (30)-(u-remU)\/0 <= (u-remU)-(32))
+ (extra80:0 <= (26)-(r-e)\/0 <= (r-e)-(28))
+ (extra81:0 <= (32)-(g-remG)\/0 <= (g-remG)-(48))
+ (extra82:0 <= (24)-(r-e)\/0 <= (r-e)-(26))
+ (extra83:0 <= (9)-(D+u-g)\/0 <= (D+u-g)-(10))
+ (extra84:0 <= (30)-(r-e)\/0 <= (r-e)-(32))
+ (extra85:0 <= (48)-(g-remG)\/0 <= (g-remG)-(64))
+ (extra86:0 <= (17)-(D+u-g)\/0 <= (D+u-g)-(18))
+ (extra87:0 <= (46)-(r-e)\/0 <= (r-e)-(48))
+ (extra88:0 <= (64)-(g-remG)\/0 <= (g-remG)-(80))
+ (extra89:0 <= (2)-(2*k-w)\/0 <= (2*k-w)-(3))
+ (extra90:0 <= (5)-(xx0)\/0 <= (xx0)-(6))
+ (extra91:0 <= (13)-(xx0)\/0 <= (xx0)-(14))
+ (extra92:0 <= (4)-(2*k-w)\/0 <= (2*k-w)-(5))
+ (extra93:0 <= (-7)-(k-g)\/0 <= (k-g)-(-6))
+ (extra94:0 <= (2)-(D+u-g)\/0 <= (D+u-g)-(3))
+ (extra95:0 <= (5)-(D+u-g)\/0 <= (D+u-g)-(6))
+ (extra96:0 <= (8)-(xx0)\/0 <= (xx0)-(9))
+ (extra97:0 <= (-2)-(m-w-oddM)\/0 <= (m-w-oddM)-(0))
+ (extra98:0 <= (0)-(xx0)\/0 <= (xx0)-(1)):False:=by
+ exact ugQ.peelBPEFalse
   (jYG i b v k r e w g a z u n D m t xx0 yn remG remU H oddM)
-  jNP
-  (WD 33 (nAz 0xc383c4383eaa5cdac32cc4264ecad46cad421c270383c61c246a5cc6737c5f71d467386737ce296ddefc384842f) (WD 33 (nRZ 0xc6e0fc2e0fd27a22437ec1b2a6b9c2671d95af1b2b5fae0fc7bf602b2b5c5f71fbacad737d746ef7e6994842f) (WD 33 (WD 35 (WD 36 (WD 37 (WD 38 (jI 2548497 0x2010ee6dbf9d193c734e4be3cc97c78553ab019ea2f1553ab2e6dbe5307dc97957d4edb92983eeedfa7fa5b56797b5178217) (WD 21 JI (WD 21 JJ (WD 21 (WD 40 (WD 41 JK (jI 2544915 0xf4de170141df90595ac27868e384c8a3031611656b0383c2e0f86e0f1c99e7c61f71e5ec4fd767f1818b08383f95c1e3b83d784147055f)) (WD 41 JK (jI 2966545 0x4da4b5fc1bc0742efb1b9576233af87bb877d8dc4c061fd980c3f888c9f9d47684ee7fc3ddc380c3fd4464fc6b0b15cc464fc05fd3391582af))) (WD 21 (nBw 0x1eff81b5) (WD 21 (jI 1541 0x336f1ff76a) (WD 21 (WD 39 (WD 42 (WD 43 (nCq 0x49c33aff401b6d5) (WD 45 (WD 46 (WD 47 (jI 525319 0x9195e6fc3a0a2b04ef) (jI 525448 0x18f9ceafa82049231823f)) (WD 24 (WD 48 (nNf 0x20d127ccc47be6b9a2dcc395690cc90cb099219607e8f31fa3c17e8f1cccac94ed6cdcffcd8deb49ef9af37e8f46a4e71061f) (nEC 0x4810a679ae7b0f1cd0d0c10c2860860a8bcca8bc1a8bd1e45e773ff4b9c31a4f99948533ce5e55eba8bd1e1a25061f)) JL)) (jI 2147601 0x414436a10998ecad61b2b58383cce0f0783c3c9129f2a6a1c9128d708e97fa2bf1a886cefb8f5f07af73c055f))) (jI 2278672 0x7a44dab595ac6b2b585656b070799c1e0f078660629ed96d09818aebfeae9b94fb8f3a886e3e0f5d0a67055f)) (WD 40 (WD 41 (jI 2417428 0x21ce0f6b2e4d099378cce93e8d9383c9c1f3383d53e8db3e28647dc7b1eb66603b093e286ec7bc6673c1f99656b013ce0f017ed754c157) (WD 42 (WD 46 (jI 2814996 0x1b4d754f2707e4af833d7a89ef5b1453c6be0cf0707e2e0fe3707e912cd8644b36174febec78bfbd8aa3628a788383fe2b7e2f9cd773e7d028f9b83f042f) (WD 43 (nOO 0x4c967a3e604108edb15) (WD 48 (nNt 0x46da87502a939c41312099bf47e213433e72ad38d921978b2432f07e8fc2fd1f8bf47f1bf47eb31b1d77aa6a6dcffb637af9445f26a3f47ff5fa3f042f) (WD 49 (jI 2548754 0x2010f214cf6b9ec78e68cf6f8c50c10caa2f10545f9d45eb2f2afbe9a4773bfc344a2b6dc669e726a380de751784545ff6a2f042f) (jI 2540818 0xf4de170707950d87e31494b08b2b58b83c20383f1f07961f71eea7fd89fa50b2b54f07820e0fe773f130c25858f83d747fc1055f))))) (jI 2417683 0x4d10a6633258c2a2f2430435b38a6b2128c618218545e21517e7517acf423ad0b69763fcdb7c6425189517f5a8bc74e2dcea2f042f))) (WD 50 (jI 2688276 0x11217f7a5760be3b2b506cad400e0f0885fde042fefa08981e10e0f0d818817dc70f60903606239ff90bfbe70bfbf3fac482b8f2b18707ae417e9055f) (WD 51 (jI 2229776 0x1bea9187d52307aa4604c1f4c070783307d0de33209f71c339e883e08805e332e77f9136bfc4890c1c1ebe9e86a) (WD 41 (nW 0x19defc90e5) (WD 28 (WD 46 (jI 2692115 0x23fe9d71cc1f4a90ccb59f468660fa1f4eb8112b4e5e9d719dc8c3f7e739f71cebfc7dc699f46862569ea8bd71a3ae5cc1c1e9259b0838f) (WD 47 (jI 2680082 0xcf259b080510dea042678ca4a5e12cad78b83f05bc7fa67627e9442fde3a1ec0ba7ff07e2c13d0422cad74f07e0ef1fedbc1fae12219055f) JM)) (WD 47 (jI 3101715 0x9b44b5fc15e03a15bec6e5bb11995e1eee16fb1b870187e06030ff2c061f9724afe760c5ef75bead15576f0f770e030ffa8464fc76162b18464fd380c3f038f) JM))))))) (WD 21 (WD 42 (jI 2409745 0x41226d8f83c268afe30426632cad612cad60e0f3383c3489b6163b4e11f71e5f867a163b4eebff25bfe3c1ebcb9c3055f) (WD 51 (nF3 0x4152e71a1c2621be8c70990e575f0caebe04384d8e0f0d52e70a737e13ee3cb9ce0539bf73bf3c7ce28a5bc5c1e085f) (WD 39 (jI 2286736 0x769e848ee472b60436c082d8101dc8ea70789dc81db2da0ee40e77a14cf133cf91f71e6e7384e0f021f) (WD 40 (WD 41 JN (jI 2421524 0x7f491220707a21407a4b4aea302728501c0e0f2383e6383c027ee401fb8ebf83b4ee403b1e8c09cb83f5caba642fdd8e0f017e99e7c157)) (WD 41 JN (jI 3097363 0x5601bf758384ced4d6c9fc9ddac1f07b319d7664fe4eccd13481344d3a9a2695c0d2939a2693bdf319d765344d3cb06de9adb015ba66a1764d57e02fd5a2aac157)))))) (WD 21 (WD 24 (WD 48 (WD 52 (jI 2540560 0x1a0fb8e249a1e07d257447c6e62cad622cad61c1ece0f0f0784fa4ae520375cefb5a01bc1ac7819f21d033e0f042f) (WD 53 JO (jI 2414095 0x6d6b449274f0e1320cb2b582595ac07078c7078170785149ae5be92b72bf9976b058c7bcae0f232cd870))) (WD 43 (jI 2409744 0x446c65a58b818cb2b584b2b58383cce0f0783c51f71eb983eee7fec769d23632debd73c7c1e8cb3612c9f33055f) (WD 39 (jI 2409743 0x3415adb5096d8cb2b584b2b58383cce0f0783d17d256e7fe65dae22935ce7c69c7c1e8cb3612b18f7055f) (WD 42 (WD 47 (WS 14 7 0xc0cc12185e30da856a152c33) (nW 0x793f1c2023)) (nEC 0x19e966c2015031524c688d656bc2b2b5e0e0fcce0fc1e0fc53ee3f76bf150310f2a3eac68e142828023e0fd76062f055f))))) (WD 28 (WD 48 (WD 52 (jI 3085584 0x99a1ca8fa11780e90271bb7a88f6a8c637d8de11bec6f0464fcc8c9f83193f0538ddbdd3fdac2c6cf12541792142931c64fd10901bb061f) (WD 53 JO (nNB 0x1b5ad49274f384c8cb2b589656b0707b1c1e170794526bdbe92b72be65dac58c7b825f707a659b0838f))) (WD 43 (jI 2409744 0x446c65a58b818cb2b584b2b58383cce0f0783c51f71eb983eee7fec769d23632debd73c7c1e4cb3616c9f33055f) (WD 42 (WD 47 (WS 14 7 0xc0cc12185e30da854a15ac33) (nDo 0x3c9f50158)) (nEC 0x19e966c2015031524c688d656bc2b2b5e0e0fcce0fc1e0fc53ee3f76bf150310f2a3eac68e142828023e0fd76062f055f)))) (WD 42 (WD 47 (jI 394759 0x5260eb7f44c2e9f38) (nDo 0x3c9f50158)) (jI 2548752 0xc03fd2cd840540c6926344d656bc5656bc383f6707e1e0fca7dc7eedff951f6c68e14505004f83f48a818eb031782af)))) (WD 21 (WD 51 (jI 2283025 0x82a5ce30df461c2641caebe0caebe021c266383c0a1c260aa5ce0a737e09f71e2e7380a737ee77f3c7ce370797452dea) (WD 40 (WD 41 JP (jI 2417683 0x26885331992c61517921821ad9c5359094630c10c2a2f10a8bf3a8bd67a11d685b4bb3f909462545fd6a2f1d38b73a8bc05ff9b6f82af)) (WD 41 JP (jI 2831123 0x700ff2cd8465afe9d95af5780d5ee062f1b2b5e34d1b014d1b354d1b16d276187e6e37dc7e773f03178d346cf4383f9b9f36ec383f80bf490084157)))) (WD 21 JQ (WD 21 (WD 54 (WD 55 (jI 2229777 0x82a5cc61be88610990e575e0caebc0438498986b050e121a737c13ee38a19ce0539bee57f3c7c828a5ba41c1ebaa5cea) (jI 2962960 0x46367e160150a86205b42908b93abc522217e3ae4eaf2e78f558a3f47c0fb7c50e3f47ce57f64865e0cb2a2b97195b833f47e5eda14aa)) (WD 42 (WD 45 (WD 46 (WD 47 (jI 525064 0x49f1bcdea58ede053dc157) (jI 525448 0x18f9ceafa82049231823f)) (WD 24 (WD 39 (WD 48 (nNf 0x20d127ccc47be6b9a2dcc395690cc90cb099219607e8f39fa3c7332b254b2d3727f7e8f2cd8debebf47a35273894f7cd7055f) (nEC 0x4810a679ae7b0f1cd0d0c10c2860860a8bcea8bd1e9a47727fa8bcb4b9c31a4f99b4bcabd7517a3c344a5214cf055f)) (WD 47 JR (nW 0x793f1c2023))) (WD 47 JR (nDo 0x3c9f50158)))) (jI 263690 0x50c83e08ea7f458b811b2a)) (WD 55 (nF3 0x4152e730df46384c872baf86575f021c26e4384c69cdf84fb8f2e73814e6fdcafcf1f30b83d74c35e2e0f5d52e7055f) (jI 2962704 0x466cfc2c0542a1882da1488b93abca4442fceb93abe23f47c1f6f8a38fd1f395fb2432f09fa3f5e78f55b7195b867e8fd7b6852055f)))) (WD 21 JS (WD 21 (WD 42 (WD 47 (nCA 0x2432ed06ceb7f0940a9f) (nDo 0x3c9f501b5)) (WD 51 (nF3 0x4152e71a1c2621be8c70990e575f0caebe04384d8e0f0d52e70a737e13ee3cb9ce0539bf73bf3c7ce28a5bc5c1e085f) (WD 40 (WD 41 JP (jI 2417683 0x4d10a6633258c2a2f2430435b38a6b2128c618218545e21517e7517acf423ad0b69763fcdb7c6425189517f5a8bc74e2dcea2f042f)) (WD 41 JP (jI 2831123 0xe01fe59b08cb5fd3b2b5eaf01abdc0c5e3656bc69a36029a366a9a362da4ec30fcdc6fb8fcedfa48042703178d346cf4383f9b9f36ec383f8217))))) (WD 21 JT (WD 39 (WD 51 (nF3 0x4152e730df46384c872baf86575f021c26e4384c2a9738539bf3e73814e6fc6986bb99f9e3e773ee3d6e0f5dc1e055f) (WD 42 (WD 45 (WD 46 (WD 56 (WD 47 (nCA 0x2432ed1d8fe1285609df) (nNb 0x1140478e67b1000cba015f)) (WD 57 (WD 47 (nAU 0x6762774ff921609df) (jI 3085587 0x4cd0ec4fd08bc07482327e5294db38c6fb1bc237d8de08c9f83193f081193fc7193f16327e3c4f737b97f8464ffce002ecc29c6ede1ba8dcf9a801ab8e327e085f)) (jI 3085587 0x4cd0ec4fd08bc07482327e5294db38c6fb1bc237d8de08c9f83193f05ee9acc9193f16327e384f15db97ffba6b386002ece69c6ede1ba8dcf9a801ab8e327e085f))) (WD 24 (WD 48 (nEC 0x47a4f99808533cd73d878e686860861430430545e7545e090a67a518aa4b3f626e7fe9094712f2af5d45ebd45e055f) (nEC 0x4810a679ae7b0f1cd0d0c10c2860860a8bcea8bc1214cf7f4d23b9ffa5ce18d27ccda5e55eba8bd1e1a252d45e055f)) JL)) (jI 2548879 0x235b0233dbe3216c0f33dbe384f39335b42904f39339de86086b3258e440f0e44794e6210e63517aea2f015f)) (nF8 0x23d519880ee479a06b0f1cd0dedf185edf1c4ee47850c109e6994850c10b9dfd45e8daeaf2af2af5d45ebd45e055f))) (WD 42 (WD 47 (nCA 0x2432ed06ceb7f0940a9f) (nW 0x793f1c2023)) (WD 51 (nF3 0x4152e71a1c2621be8c70990e575f0caebe04384e0a9738539bf09f71e5ce7029cdfb9df9e3e714c35e2e0f5dc1e055f) (WD 41 JP (jI 2962704 0x119b4d1b01549ce209a652232432f2c899ef2b637af0b2432f7cd3290fa3a29dbfe8705585b1bd79cfd1f870fba7c67e8fd73f47e055f)))))))))))))))))))) (WD 45 (WD 21 JI (WD 21 JJ (WD 21 (jI 2544911 0x3d307dc07d256668e1f1c264670798e0f05c1e09f4958c3ee3cbca8faeafe30316f1656b3b83d79a6b3055f) (WD 21 (nBw 0x1eff81b5) (WD 21 (jI 1541 0x336f1ff76a) (WD 21 (WD 43 (jI 2540815 0xf4c1f70adec3a7381ecdc1e670783c1e287dc797951f5d5fc6062c6b7b0eb1656b1e5fa38f83d79a6b3055f) (WD 24 (nNP 0x11a2f2ae1665405077f35cf61e39a3545e6545e0d45e8b5a01ba5fa42518d41dfd6860867a8bd1d4d75061f) (WD 46 (jI 3220495 0x3b68abf5e448d057a07f9b336e86bc7f20b9b4bbf66977e1d2efced7cd61636330730733fcd99d94f153df4bbf011f0d8299830f) (WD 49 (jI 2548752 0x268bcab9283bfb5cf63c734d517b2a2f0d45ed6e72f16e72f73ffc344aacca850792cd41dfed0c10dea2f042f) (jI 2540559 0x3fd307dc0fa4ae8ce71db83d9c1e1e0f287dc7ba9fe547d71818b33e92bb1656b19a6b31318933e0f042f))))) (WD 21 (jI 3085583 0x13343951f422f01d204e376f324e4438e980e3464fcc8c9f83193f0538ddbca120376ebff125416f1bec6f3c64fd76b0b1b055f) (WD 21 (WD 28 (WD 48 (jI 2958351 0x236c62a81549ce2086fc4da2dcf1cab4e67e8fd8fd1f85fa3f0a1bf1333535d77ac2c6dcffb637af02bec90cbddfa3f042f) (jI 2409486 0xd056b7a84b6db83d9c1e1e0f28a4d7b7d256e7fccbb5815f2cad667c69cf83d32cd8758c7b82af)) (WD 49 (jI 2814992 0x86863b4e43fa8dd123a66dfa3d9fa3c3fa3ca14e5fbb67ade2d9eb7b9ffa939c40bf99219663f92f9fe8f48fea37a6c6f582af) JU)) (WD 21 (jI 2958607 0x233631540552738810df899a2dcf0e55a719fa3f31fa3f05fa3f050df898cd4d75bb1fb637af7b2432f3bf47ebeb0b1b055f) (WD 21 JQ (WD 21 (WD 24 (nNP 0x11a2f2ae1665405077f35cf61e39a3545e6545e0d45e8b5a01ba5fa4251bd0c10cf517a3a9aea55077f055f) (WD 46 (jI 3220751 0x3b3455faf2123415e80ff36666e86bc3f905c6d2efccd2efc1d2efced7e6b0b1b0cc1cc1de53c54f3e977e886c14cca7f9b33055f) (WD 49 (nRt 0x83425ce1115f06668b730e55a467e8f31fa3c17e8f1441e4b5be029ae77f52738946c6f5899219677e8f5caf833055f) (jI 2540815 0xf4c1f701f495a8ce71cdc1e670783c1e287dc7ba9ff2a3e9c6062de2cad619a6b3098c498f83d73e92b055f)))) (WD 21 JS (WD 21 (WD 46 (WD 47 (jI 2954255 0x9b472a3e89780e909c6eded27221ce980e68c9fb2327e18c9f8671bb79e2095f75bfac2c6ccf0f7780ff37d8def193f042f) (jI 3085582 0x266872a3e845e03a56aa7cce68c9f99193f06327e767f7f9b330a71bb786ea373de37d8de352a6571c64fd7889cef055f)) (WD 28 (WD 48 (nRt 0x41a24f9988f7cd7345b9872ad233f4798fd1e0bf47827be6bbd3b5b373ff3637aea648659dfa3c9a939c5a6656055f) (nNP 0x2408533cd73d878e68d5179951783517824299e32f2af5f22f3b9ffa5ce18d27cce2860867a8bc9e1a25071f)) (WD 49 (jI 2819087 0x8684b9c2457c19b45b98e55a4cfd1ec7e8f0bf479441e4bb7c0535cefd49ce2a3637a811f32432ddfa3d257c19838f) JU))) (WD 21 (nG 0x82ac0a) (WD 39 (nF8 0x23d2e70810a679ae7b0f1cd1aa2f3aa2f050a678521289e31548521288ebb37bb1faf2af1c30433d45ebd45e055f) (WD 46 (WD 47 (jI 2954511 0x99a3b13f425e03a4141a7bcd31ae1c74c071a327e7464fc1a0d3de3ca39beeb7fbbfe6c6787bbde6fb1bcf193f5e327e055f) (jI 3085326 0x4da1d89fa22f01d36ae00ced193f7464fcecfe08f8cc541a7bc6fbcb3ee3083bcc6fb1bcd51a15ce327e02ff193f02af)) (WD 28 (WD 48 (nRt 0x41a24f9988f7cd7345b9872ad233f479cfd1e09ef9aef52cb4dcffcd8deb8999586648659dfa3c9a939c5afd1e055f) (nNP 0x2408533cd73d878e68d5179d517824299e32f2af5f4d23b9ffa5ce18d27cce2860867a8bc9e1a256d45e055f)) (nRt 0xb3ce1a25010a67e6b9ef0f1cdc6a8bf3aa2fc52f2afd76277cba3f88c55212534ede860879ea2fc9214cfdb517e055f)))))))))))))))))) (nF8 0x2410a679ae7b0f1cd1aa2f32a2f06a2f050a67864f99857957963154864f998f4253a5fcb9c37c30433d45e085f))) (WD 28 (jI 2278416 0x693324da333084ccd656b1595ac383d9c1e1e0f19818a278f9b9818a733cfbb7f8c68d783d2d824838f) (WD 44 (WD 45 (WD 49 (nNB 0x1b5ad49274f384c8cb2b589656b0707b1c1e170794526bdbe92b73bf2cd85cc0c5811f631eeae0f042f) (WD 58 (WD 59 (nB8 0x347aa6391fed39255f38) (jI 2807059 0xdad69a8197f8c1656b082cad607078444e46811391b111391a522e2b42e0f140a4d718966c2e47f1391b84e2023c9f435f340472c6e0f2489c8d071f)) (jI 2553360 0x21e63b4e049a10c3bd061b1cd06860860a182180a8bc62a2f02a8bc297957863470a3e65e2b8bfd2128f1545e264d0b8))) (nE5 0x340a81898f9168c42678ecad786cad78383f3383f0783f0e59b085f71f9e59b08e76dcba5fb60938c62a92f07e495031071f)) (WD 45 (WD 37 (WD 49 (jI 2413587 0x370fa2707988b379c2646595ac4b2b58383c2e0f3383cae0f28999777d2562fa4adcffcb3617303163c1f00ff5ccaeae0f042f) (WD 51 (jI 2544914 0x2078cce61a9631c26436049f0b024f812ed4c2e0f19c1e2a5da9943ee3c6966c2799179733f49f335b105f8783eab83c93aa47071f) (WD 41 (nW 0x19defc90e5) (jI 2282640 0x769e848ee472595ac45b030595ac0ee4757078bb9003ee3cfb90199e7ce77db2dae8533aa886e2e0f021f)))) (jI 2552849 0xc03fd2cd840540c587c8b4e13399c1f85c1f99c1f95c1f94fb8fefb13f5d2fb03178f07f6acad78a3154ab83f4efd8038f)) (nNF 0x340a81898f9168e13387656bc3656bc0e0fc1707e3383f15c1f872cd842fb8fcf2cd847578e5d2fdb0498783f9f18aa4ae0fc9dfb0071f))))) (WD 45 (WD 39 (nHm 0x803fd2e708214cfa0d4470c10c618218545eca8bc3517850a678a425178c552290944e9107bb1f5e55ef73d8ea2f042f) (WD 46 (WD 60 (jI 2954512 0x133472a3e84bc0748271bb7b23983b84df63784df63782327e6464fc18c9f8338ddbc788257dc9ff5858df4f0f77ce4e4438e327e085f) (WD 61 (WD 62 (jI 3085583 0x4cd0e547d08bc074bc6fb1bc237d8de08c9f99193f06327e72bf553e670a9532b85fe6ccf69c6ede1ba8dcf5c44e77ae327e085f) (WD 63 (jI 2954256 0x4da3951f44bc07484e376fe37d8de26fb1bc2327ec8c9f86327e19c6ede788257dc6feb0b1b18e60ee087cf0f77813f93910e7193f042f) (jI 3085327 0x4da1ca8fa22f01d36aa7cce637d8de237d8de1193f6464fc3193f393f7f9b33352a65703be9c6ede3751b9f71139df7193f042f))) (jI 3220496 0x76d157ebc891a0af40ff3667421338ca78a9e253c54f0d2efd9a5df874bbf09fe6ccdcaff435e03be6b0b1b1983983d86c14cef4bbf042f))) (WD 28 (jI 2814992 0x21a12e70915f067427d466486589921961fa3d9fa3c3fa3c257c199883c976f80a6ba3f1b1bd40af822dce7fa3d352738838f) (nNf 0x59e70d12808533f506a38686087850c10f0545f99517e0d45f8a5e55faeafd79747f118aa424a69dcee7bc3a8bf248533f071f)))) (nE5 0x2410a67a83510e182186182182a2f32a2f06a2f050a67864f99857957963154864f998f4253a5fcb9c39dcf61d45e085f))) (WD 33 (WD 35 (WD 51 (WD 64 (WD 28 (jI 2233871 0x84a5d631d13a1842661acad60acad668383e1ca5d609656a09f71e39656a1d378adfffa5487d0383c97a2278) (jI 2422287 0x104a5d63744e06426419656b04b2b59a383c2d95a03f71c19e8890ecad039089edfff52a43e87071294baf8)) (WD 21 JI (WD 21 JJ (WD 21 (jI 398861 0x28704e3c0c0482820aa0e8239dfeee6a) (WD 21 (WD 49 (jI 2278542 0xcd3c65f90c5656b0595adb83c4595a81c2266595a8cb31e73bde889d5743c5c1d70ef9815f) (nNO 0x128a6f166206bf1cb3e78659f3c0a6f16c0545f2a59f384bcabce967cee0fee195f95378b1a5abcec68c8c60545f71c137055f)) (WD 21 (nI 0x82a880c2c) (WD 21 (jI 2229776 0x1494ba8dce1b0fb8560f70ac094ba980e0f15dc2a09f71c3382683cef405dc2ae77f94babfbd810c0e0ebe7456a) (WD 21 (WD 38 (nJ1 0x14233791a91ce25879c618e68f61090ec21205239d815178e33790cb3e615e55cb2d5e0659f376ff5239d20a8bdd52dd055f) (WD 65 (jI 132618 0xc107020081c6ff6ddaa) JV)) (WD 21 (WD 44 (WD 49 (jI 2409743 0x512975991f1b8ddc2b85dc2b812975b383c71f71eb967cedffe577ff294bac72cd8768740c6e0ebbb857055f) (jI 529169 0x9587184a75a952c707d2067ce20279c08f0237)) (jI 2549011 0xd0e0fc38db2f31ea7e8f9c37c3ce1be08db2f0f07e3707e4a59b084fb8fce966c23525f96fff94a61cc6d97b4383fe26a05a3707d750a1b055f)) (WD 21 (WD 38 (nF3 0x414a771a10e621918c70990e6ddf0cdbbe0421cd8e0f0d4a770a6dde13ee3cb42e0536ef76ff421cd27075d0f17055f) (WD 65 (jI 2545168 0x81dc2b8695a8610cda98709906c255e0b09578095a866383c19dc2b861f71e1a59b0b85fd84abdb4ad438ce0e5e59d26a) JV)) (WD 21 JQ (WD 21 (WD 44 (WD 66 (nRP 0x483df661b195a112d2a18639a1f499e0f499e03195a60545e2cb3e60af2ae2cb5780cb3e6dfff21e2dd632b630545d77becea) (WD 38 (nF3 0x414a771a10e621918c70990e6ddf0cdbbe0421cd8e0f1536ef09f71e5a17032303850f1776bf421cd27075d4a77055f) (WD 36 (jI 398603 0xa38c0e0c09ce7cedd909b5055f) (WD 49 (jI 2364304 0x474b4ae4b2b58336a641099b2cad612d2b94b4ae52cc784eceec7dc79d4f2cd8670e3fa595ace12af40383c10f) (nMv 0x1494ba98620a3ee1587b856094bab01c1e5770a84fb8e338268ddc2ae0ff9d15cca5d47cef4d881ac60707085f))))) (WD 66 (jI 2417939 0x241efb38d8cad8896958f1cd0fa4cf87a4cf818cad86a2f1aa2f2668038579579692fc866803b7ff92b37eb195b68a8bfaaa2ebb8b07055f) (WD 36 (jI 398603 0xa38c0e0c09ce7cedd909b5055f) (nRh 0xd0707e19e889886e7b47099c3966c30cb36180f444c2e0fc6707e4a59b084fb8fcf3b2b61525f9703f44045c9e889b783f9ea14365383e085f)))) (WD 21 JS (WD 21 (WD 42 (WD 47 (nCA 0x2432ed06ceb7f0940a9f) (WD 49 (jI 2278542 0xcd3c65f90c5656b0595adb83c4595aa1656a32cc79cef7a22461df3b5743c5c1d69e6f815f) (jI 2557200 0x2514de2cc40d7e3967cf0cb3e7814de2d8545e2a59f38662ec74b3e7707f70cafca9bc58d2d5e47c136be8c8862a2e085f))) (WD 38 (nRD 0x43d4a773421cc86463384c8e6ddf19b77c10873c7078d4a7714dbbc4fb8f5a170536ef75fe878bba10e72707042f) (WD 65 (jI 2544912 0x81dc2b8d2b50c4336a6384c86c255e1612af0256a1b1c1e19dc2b8c3ee3c6966c2e17ec255fb4ad438cb3a4c4e0e085f) JV))) (WD 21 JT (WD 66 (WD 42 JW (nF3 0x414a771a10e621918c70990e6ddf0cdbbe0421ce0a53b8536ef09f71e5a17029b77b9dfa10e714acde27075dc1e055f)) (WD 56 (WD 40 (jI 529676 0x28e11cf060444acae2fe4d29ab30a1f) (jI 2696468 0xd1af53427a22464e00c8d2cd8614b36181e8890abd4d015ea6e2af534b966c017dc7c7966c03a4bf0dffea2b61cbd112ad7a9bd293b4918383ebdeb1a055f)) (WD 39 (nRh 0xd0529df1a10e7886463c7099c39b77f0cdbbf810873c2e0fc6707e3a5caf852cd852966c23525f96f7f285c9f07f250873ee7dc7eb383e085f) (WD 47 (jI 398347 0xacef0c1742a72e1fc03bf3c85ef) (jI 2549011 0xd0e0fca3d4fd1cb3618659b0c07a2261e0fc6e0fc53d1131a59b0a52cd846a4bf2dffe8808af0e0ff49e8899d4286de237b673502d1b83e085f)))))))))))))))))))) (WD 21 JI (WD 21 JJ (WD 21 (WD 37 (WD 40 (WD 41 JX (jI 2544914 0x1e9a00e0275af20b2b584f0d1c709914595ac22cad6070785c1f0dc1e392cc78c3ee3cbd197aecfe2cad610707f69c1d782527055f)) (WD 41 JX (nNj 0xcf966c0196bf83b2b5c53a44acb656b83656b832d7f009691d8a5afe0c9663f0d267c3bee3e773fb2b5c19691dd27062d8c1c1f5c8a1a1055f))) (jI 2553102 0x794de2809663cc7160e3213298e0f0c9663c365681fb8e2c434686cad1dcfc595ace1c1d753e2f055f)) (WD 21 (WD 28 (jI 2278286 0x669e65f90cacad61656bdc1e4595a83844d9656a6598f3b9d5d0f2e0e8f444e877cc0af) (WD 44 (WD 49 (nRe 0x209695c4595ac92623cc595ac12cf9c52cf9c93401cc3ee3ce978b2b58a59b0a4b3e7c23bad880707a12cc7b30957815f) (WD 67 (nRe 0x104b4ae22cad60f5c0620426662cad604b4ae24b4ae5d37ae61f71e3fbcfe703f0957c07f8b2b58d958ea25a57d3105f821f) (WD 59 (nAg 0x83b216183882a) (jI 2831890 0x71f2cd840cb5fd07656bc2a5afee3d95af034d1b0029a36615346c0b4d1b03bee3f0e990908299090b7bfc383f8fa68d9cfb2b5e7d1ce57343f3738)))) (WD 37 (WD 29 (jI 2278286 0x334f32fc865656b0b2b5ee0f22cad41c226cb2b532cc79dceae87970737a22403f877cc0af) (WD 49 (jI 2413841 0x452d2b8cb2b5964c479cb2b581c1e3383cb1f71e79a00e19a00ee6fe595ac72cd853c1f463bad8ce0e3a76777e12af055f) (WD 41 JX (jI 2552850 0x803fd84abc7f158d0c10d57524d50c10c50c10c151799517acbcabde1759c61759dcffd184ccd45f2a1821dab87b9951738a85b83af)))) (jI 2552848 0xc03fc7a22437ec28d972e1c1f99c1fa4b2b5c4fb8fdcb2b5ce3dc35d3ff07f6acad799707d99c1f4b7986a4d7482af)))) (WD 21 (jI 2545166 0x81dc2b882cad60bd701870990e2cad65b83c19dc2b861f71e1a59b08f2ce92e67f1656b8ce0e5d84abea) (WD 21 (WD 37 (WD 47 (WD 40 (WD 41 JX (jI 2544658 0xff4d0070275af41656b13c347384c94595ac4595ac1c1e2e0f8dc1e72598f3920b75e8cbd74ff04a4f62cad620e0ffa707042f)) (WD 41 JX (nKI 0xc03fe59b00cb5fc3b2b5ca74895ad95ae1b2b5c32d7f012d23b296bf864b31f8d267c7323f85d6f9143437656b865a477938316cc1c1f042f))) (WD 44 (WD 54 (jI 2499726 0x19c7a2255494bc5656bc1656bda3dc348b2b5c46316c8b2b5ce5fc4346b2bd4dda502f881c1fd86fd8815f) (WD 42 (WD 45 (WD 24 (nJ6 0x10f4ea4666463656a0b2b50bd3a85e9d4eec6cd268039c9f888534ad431b2b507a75a188f788383a259b0818f) (jI 132490 0x92023adf182a2a095)) (jI 263309 0x5344550f00e5fb086337b015f)) (jI 2557070 0x33fa2215494bc5656bc1656be4b2b5c718b44595ae72fce0fccaf53691ee1ac940be2383eb6fd8015f))) (WD 66 (WD 45 (nSE 0x26d0e8cbd11780e908c9fa93e1f9cc6fb1bc46fb1bca327e68c9fb5f924bdc2fa575d7825f74d6f33b1c3cf10464ff023e99dfae68c9f042f) (nE5 0x12151794ccc8c70c10c30c10c55178d517933401c65eebc7497e433401dbffcce71825fc6e5f1a360308a8bf8acf871aa2e085f)) (WD 68 (WD 39 (WD 45 (WD 24 (jI 2831888 0x206a56a105d8c0c30371306255a41e486503921941763030dd8c0c68413b129f6f9b77ff7239adc90ca05d8c0f541fa391a939c70) JL) (nHm 0x4021e739fd925b1e39a38608630c10c8e73fb1ce7f995a86f26ba4656a19e84a6efe5e87c16fd2a431739ff2bcabed517042f)) (WD 29 (jI 2278417 0x1b2dc2e0f52b9066b2b58acad65c1e6e0f49656b2595a9cb31ee87deb5350e0fe5157f74ed3cdc1cef44483af) (nK 0x83a60fa221831058))) (WD 45 (WD 24 (WD 46 (jI 2540941 0xc1ecce6522eb08b2b580595ad710c5e703fc1ea3ca7780f6c6c1237469501b70b8390966c38) (WD 48 (nF6 0x6c3e8c834ec2595ac0595ad696b3c8f6c6cddfdc1e99656b02f46759ec0709c1c8966c38) (jI 2426253 0x6d25283656a0595a96d2ee24d007377f0e0f4d08d40e73f01e9d4a940b041c1c8966c38))) (WD 29 (nF6 0x6c3e8c834ec2595ac0595ae0f6c6cddfdc1ea2f46709656b49ec0709c1c3966c244b59f8) (nLZ 0x24f27cb944095))) (nRR 0x66d252f0d95af0595af4cb36124b3610d25f9377f0e0fe118c5b27dc7e1abade9940be10707eb34bbf5)))))) (WD 42 (WD 43 (nCq 0x49c33aff401b6d5) (WD 44 (WD 45 (WD 46 (WD 47 (jI 525064 0x93e379bd4b1d6e782a7) (jI 525448 0x18f9ceafa82049231823f)) (WD 49 (jI 2823181 0x21b4a901152b86c37131a55a404fcfd1e7eb72add697d73bf52738a8c90caa54ae1d992196e3f47042f) (jI 263051 0x338952763f336c06f80af))) (jI 2143502 0x20940b5084ce61c1f2e48942fb8f2e54d439225753fdf6f8d281612884d95acfc1d792c055f)) (WD 45 (WD 46 (WD 47 (jI 2954255 0x26d1d197a25e03a4268f17b48e7873a603a2327e68c9faf13cefbadfd7d83666fb1bc42327f8caebafb37d8dee8c9f042f) (jI 3085327 0x9b43a32f445e03a42327ea4f87e788c9f9a327ed7e492f757ee9ade6295d75e363879e208c9ffa37d8de699dfae68c9f042f)) (WD 49 (jI 2823183 0x436952022a570d86e2634ab4a0fd1e63f47afadcab799a75cefd49ce2a324329bf47c24cc51d992196e3f47042f) (jI 2233485 0x1ddc2b55252e41c1f33ee3ced7bb0b5eece7fd7a9a6b2b5bacad62940b881c1f6739f815f))) (jI 2147600 0x104a05a842668e0f1b83c9c91285f71e5ca9a8757761cca3a7fefb7c2383f09dfad7656b3b83ae92c055f)))) (jI 2233485 0x1d297555252e41c1f22cad40fb8f2af5340b2b53afeb927a2cad62940b881c1f6739f815f))) (WD 21 (WD 37 (WD 41 JX (jI 529803 0xa2c09008e0b803b1f873cf5)) (jI 2233614 0x1e5239810a0331d7de3084ce60e0f8d0a030ab4f613ee3cba42e855a7b773f595ace0707dd4f8b055f)) (WD 21 (WD 24 (WD 48 (WD 39 (WD 52 (nRg 0x1e967ce03befb519ce38c595ac22cad6de0f0cefbed3c387ae77f2dce67ad3df887dc79cc624c6e0e085f) (nE6 0x23cd1f5c1a448c314463c7343430430a1821b6a2f0f4893eb4f7dcbfd0c10f25e55eb545d10fac5061f)) (WD 52 (nRg 0x1e967ce03befb519ce38c595ac22cad6de0f0cefbec61f71e5e1c3d73bf96e733d69efe4c624c6e0e085f) (WD 53 (WD 58 (jI 3097614 0x26d70e1e0de03a012baebe8912c8cf7d8dc3bec6ed1193f1a575d7b9bf67f79b983e40b037e8913a721b313308c9f042f) (nCT 0x206b47d60be5750d279a83255a41992196099219668fd1e0fe5750692178767afbc167afbdc6fe64865e21fa391a939c70)) (jI 2413966 0x361f44210be184c82595ac0595acce0f0c4ccb8ddf7d81df7d9cbf98efb02f46791c1c8966c38)))) (WD 39 (WD 44 (nJ6 0x10f4ea4666463656a0b2b50bd3a85e9d45110a977df673fda3eb9fa7591f71c6c47bc41c1d12cd84a56a1815f) (WD 68 (WD 45 (jI 2819600 0x206895a8611d8c0e31b898395690664865826486584763038c76303869f6f9928276703fc36db769921960bb181ea9fa391a939c70) (jI 2413709 0x361f4c834ec4b2b581656b6707a5df7d9d2f31df6a2665ccf60389c1d12cd8497a33815f)) (WD 46 (jI 2557326 0x11a52e867386f09656b80b2b5d34594096f285459437bf1c1f554ac2d4dec0e10e0f21141ac552b875) (jI 2426253 0x1b494a0d95a81656a84d007377f0e0f4d297585e9d467dc70e502c107072259b08b9cfd5)))) (WD 47 (nBw 0x1d5f8335) (jI 2413709 0x361f4c834ec4b2b581656b6707a5df7d9d0f31df6e3d58ccf60389c1d12cd848b2b5815f)))) (WD 28 (WD 48 (WD 52 (nRg 0x1e967ce03befb519ce38c595ac22cad6de0f0cefbec61f71e5e1c3d73bf96e733d69efe4c624c6e0e085f) (WD 53 (WD 58 (jI 3098126 0x98d70e1e03780e8012baebca244b230f7d8dc0efb1b8d1193f0695d75ee6ff67f79b260f902e321b3130c2327c8a244eb0) (nGF 0x86b47d62f95d4d279a8c9569199219626486590fd1e61fa3c27e8f9766e51a485e763bb3c58eecf71be64865831f0fd1d352738838f)) (jI 2413454 0x361f50842f984c89656b0595af383cc4ccbb77df61df7d9cbe63bec2f467025ce0e92cd840e7))) (WD 47 (nBw 0x1d5f8335) (jI 2413709 0x361f4c834ec4b2b581656b6707a5df7d9d0f31df767b01c4e0e4966c263d58c8b2b5815f))) (WD 44 (WD 45 (WD 49 (WD 54 (jI 2819342 0x59b707c09c344a027462d58e6e1a1821e143043db239e19c8e9c373ff8c890e27f25fdd517c927462dadc4e055f) (WD 47 (jI 2954510 0x2668e8cbd09780e904d1e2f348e7871d301c337d8de137d8df5c4f3bee7ff193f375f60d8cdf637dd193e4cd1e2f071f) (nGB 0x83d3a9333221595a81656a14b3e714b3e724d0073b1e966c2295a862b2b504b3e7c623dc20707277df47d8d9018f))) (WD 67 (nRe 0x104b4ae22cad60f5c0620426662cad604b4ae24b4ae5d37ae61f71e3fbcfe703f0957c07f8b2b58d958ea25a57d3105f821f) (WD 59 (nB8 0x347aa6391fed39255f38) (nKF 0x33e59b0065afe0ecad7152d7f67b2b5c196bf805346c8a5afe0d41dfe196bf877dc7ce17e1c1f9f4d1b37d95ae6a4488628e72b08df)))) (jI 2647186 0xcf00096bfa2595af247dbd99656bc096bfa24b5fd22933e912cc7c07dc7e64b31f39de595af59cb6c825afee10ed5620383fb5184c815f)) (WD 49 (WD 45 (WD 69 (WD 47 (jI 2954256 0x9b47465e89780e909a3c5ed239e1ce980e337d8de26fb1bca327e68c9faf13cefbadfd7d83666fb1bc42327f815f464fa6575d7838f) (jI 3085840 0x131a1d197a08bc07481193f149f0fce18df6378237d8de1464fc3464fce37f4aebafadd35bcc3b1c3cf041193fd14cefd70d193e45f924bf0)) (WD 48 (nNf 0x20d12b50c47630398dc4c395690cc90cb099219627e8f19fa3d74fb7cdcefea4e7109921967fd1f54fd1c937239ce8276061f) (nE7 0x1101ce7f1925b078e68343043050c10c2a8bc3545e2cbcabcbe70176ebfa56a1cfc344a0a95218e1517eaaa2e245e87f8))) (jI 2413710 0x1b0fa641a762595ac0b2b5b383c62665cddf7d83befb39ff2cd84cc77dc9ec071383ad7a33815f)) (WD 37 (WD 41 JP (WD 29 (nG 0x83a862) (jI 2552975 0x11d84abc3f15850c10c97524c90c10c10c10d55178cbcabd60241ce77d184cba1821aab87b895171fe2b01df))) (jI 2417680 0x1007fa9521039cfec92d8f1cd4545e6a8bd28608457957bfaab11b251ee7fe4d74c8a8bfd86086ea8ba4bd0f838f)))))) (WD 21 (WD 37 (WD 47 (WD 40 (WD 41 JX (nJ4 0x3d7731804a0590b2b59509914b2b584b2b580e0f09c1f0ce0f1fbf50dbde5978316ba7fa803b59656b0f07e68e0eb9e1a3055f)) (WD 41 JX (nKI 0xc03fe59b00cb5fc3b2b5ca74895ad95ae1b2b5c32d7f012d23b296bf864b31f8d267c7323f85d6f9143437656b865a477938316cc1c1f042f))) (jI 2688144 0x1ce4b0c52dfb11222bec52d7f6096bfb0dfb12b83f8896bfa2318b7225afe9cefdfb11abd4decf02b62707eb9663f815f)) (nE4 0x23d4a9080e73f9925b0f1cd4ea2f0ce73f850c10857957964d74850c10bb9fc30433aa2ebd3e2f055f)) (WD 21 JQ (WD 21 (WD 44 (WD 37 (WD 39 (WD 54 (jI 2368783 0x23d4a9080e73f98125b8c31cd8e1821861821b6c947950c109e4d74850c10b97fd3e2feaf2af582a2fb9ce7f055f) (WD 66 (WD 42 (nCQ 0x1e006fff17aa) (nJ3 0x23d4a9080e73f9925b0f1cd0e1821861821cd0c109e4d74850c10b97fd45ebd928f2af2af5aa2eb9ce7f055f)) (WD 45 (WD 47 (jI 2954254 0x4da3a32f44bc07484d1e2f691cf0e74c0719bec6f137d8deed7e327edd7d83666fb1bef13cefda327c05fe68f1782af) (WD 24 (nJ6 0x10f4ea4666463656a0b2b50bd3a85e9d4eec6cd268039c9f888534ad431b2b507a75a188f788383a259b0818f) JL)) (jI 398221 0x22a86a231cae00bf25b21f29011f)))) (WD 65 (WD 55 (WD 54 (jI 2496016 0x20770ae30cda986042661b095782c255e0256a199306d20a56a18a1f71e1a59b0b85fd84abd34ad430659d26900e0f5cee15ea) (WD 42 (WD 45 (WD 49 (jI 2413840 0x83b857319b531c2643c255e1c255e095a86e95a8651f71eb9a00ee47f2b50c2e0f2659b09f0957dce0ebbb857055f) (WD 67 (jI 2696337 0x67966c012d7f06cad702faa1c442671d95ae096bf832d7f19f71f1c5c2208b8446f7e8c2679987b12b2b5cc96bfba5346c821f) (WD 59 (jI 2688527 0x1e4de17007d25631a387c3109907656a06cad42a77bccf7dc7385fc383c7cef79d37627e8f656a053bde768fa4aea) (jI 2831889 0x71f2cd840cb5fd07656bc2a5afee3d95af034d1b0029a36615346c1afb8fc5bb13f6de7f0e0fe3e9a367269a3605b2b5e7d1ce576c3f372a)))) (nH7 0x9483409343601cbe52b032a22011f)) (jI 2544912 0x81dc2b9866d4c70990d84abc2c255e04ad437256a1943ee3c6966c2e17ec255f34ad430b83d79836989c1d73b857055f))) (WD 45 (WD 66 (jI 3221006 0x763454a972091a0af403c65b98cb79783f905c194f153c129e2a79ba5df9c7fe67f79ba647690e5866ceccb6977cb9e32dcea) (WD 54 (nRx 0x2cf3868941ce7f8c24b786639b8686087850c10f6d74c7272f2afdc3fe4d745ea54b98f8b3ab8a8bebf39fe055f) (WD 47 (nKQ 0x266ba32f03780e802d8a3399934fdc62980e1efb1b83bec6eac62e43b87fb7d8dae2327e6cae761ec2327d75b1467055f) (jI 2499728 0x19d2cd8412d7f45656bca3edecd656bc12d7f452d7f49499f66598fce47acad7bd184c94b5fda3212c9c3b55881c1f821f)))) (WD 29 (jI 2544529 0x131675f947d8d9e79a3fddf7679e611f628fb2066573a5ecf3cc04f70caf11f742aacf2e195e4e690cd45cf868940ef) (jI 2765711 0x2312ce9253036f3e9fa2a534cf5fa7e8b408c9fabc0749ccfe9fa2809fb2214d37930cec8852542d39202327b4c0dbc0ef)))) (jI 2556815 0x263f153430435a44e6860874a8bc9260ac7d958911d3866a31093056703c982b80de8608603fd02c88a8b810f))) (WD 54 (jI 2778638 0x8c68935d20a259b203dc7a6303713e189569e9f351d62b2432e0b454d63b2432ee5ffd6d1ae1c90cbc707e8fd77b8f4ea) (WD 45 (WD 46 (WD 47 (jI 2954509 0x2668e8cbd09780e904d1e2f348e7871d301dbc4f3bee7ff193f375f60d8cdf637bcdf6379d193ebcd1e2f055f) (jI 3036300 0x9983a32f405e03a554fb39fa1382bce7781193fb3db7398268f1785b1467b8df6378a8aa6b8808c9f821f)) (WD 49 (jI 2823437 0x83695201152b8661b898695696fadca5bccd3ae4fe7e8f26a4e7128c90cb132432ce3f475ca95c3055f) (nE4 0x23d4a9080e73f9925b0f1cd4ea2f150c108579579fab28869f17b9ffc9ae9bc30433aa2eb9ce7f055f))) (nE4 0x240e73f9925b0f1cd4ea2f1656a1857957964d748656a18c9f53a5fd2a437c30433aa2eb9ce7f055f)))) (WD 45 (WD 46 (WD 47 (jI 2954512 0x13347465e84bc0748268f179a473c38e980e19bec6f09bec6f1464fc68c9f9789e77dd6ff5f60d8cdf637842327fd5193ebcaebaf055f) (nSE 0x4da1d197a22f01d21193f527c3f398df63788df6379464fcd193f6bf2497babf74d6f314aebaf1b1c3cf10464ff023e99dfae68c9f042f)) (WD 24 (WD 39 (WD 48 (WD 52 (nSJ 0x1335d19781bc074013478bd44b39463df637077d8dc21193f18464fcd4b91d3a1fb5f60d9e1f622ce464fe89182498c2327d74aebaf055f) (nHx 0x20d68fac2f95d4693cd43255a4332432c264865887e8f187e8f4dae90f0b5d21ee67e64865bcfd1f25242f2c3f4746a4e712ecdca055f)) (nEC 0x901ce7f324b61e39a1a1821850c10c55178d517afce02ee7fea548634ad4318545fa4bcabd6a8ba3c344a517a1f055f)) (WD 69 (WD 47 JY (nSE 0x4da1d197a22f01d21193f527c3f398df63788df6379464fcd193f38df4aebaf057ee9ade6763879e208c9ff2fc925ee99dfae68c9f042f)) (WD 48 (nGE 0x106895a8623b181cc6e261cab4866486584c90cb13f478cfd1e9a7dbe614fb7cdd0fcc90cb3fe8f92827659fa3a35273894dc8e7055f) (nE7 0x1101ce7f1925b078e68343043050c10c2a8bc3545e2cbcabcbe70176ebfa56a1d2a548638545faaa8b91e1a25145e87ea)))) (WD 49 (WD 69 (WD 47 JY (jI 3085840 0x131a1d197a08bc07481193f149f0fce18df6378237d8de1464fc3464fce37f4aebafadd35bcc3b1c3cf041193fd14cefd70d193e45f924bf0)) (WD 48 (nGE 0x106895a8623b181cc6e261cab4866486584c90cb13f478cfd1e9a7dbe614fb7cdcffea4e7109921967fd1f54fd1d1413b14dc8e7055f) (nE7 0x1101ce7f1925b078e68343043050c10c2a8bc3545e2cbcabcbe70176ebfa56a1cfc344a0a95218e1517eaaa2e5c5e87ea))) (WD 37 (WD 41 JX (WD 29 (nG 0x83a862) (jI 2552976 0x11d84abc3f15850c10c97524c90c10c10c10d55178cbcabce0241c20241ce7fd184cba1821aab87b895171fe2b01df))) (nEC 0x8f4ad4300e73f9925b0f1cd22a2f1aa2f2cbcabcf385a619c2d373ff49ae93a1821842a2fda860867545d717a1f055f))))) (WD 37 (WD 42 (WD 68 (WD 36 (nNY 0x1440c48f88defc05be8a75c2046f) (nHo 0x686fd818dcf68e13387656bc3656bc5bf606dfb04cb3610bee3f3cb3611d25f96eff6f3005bf7a226137ec6f935d25383e085f)) (WD 39 (jI 2290832 0x15ce7c4c4142fc540fc541ce7d0ee159d7a9a0ee159bdf1c1e021fce7cb9d159623d17dc71a06b08707021f) (WD 70 (nH6 0x9483402386c0377c812eac4a22011f) (WD 36 (jI 525320 0x4944e6fd01bfa28ac09046f) (jI 2422031 0x3437ec0c6e7b47099c3b2b5e1b2b5f3966c217dc7e7966c23a4bf2dcffbf603707e05bf7a2271935d25383e085f))))) (WD 65 (WD 39 (nE5 0x23d4a9080e73f9925b0f1cd0e18218618218aa2f1aa2f250c109e4d74850c10babf8a8bf1d928f2af2af5aa2eb97a1f055f) (WD 55 (jI 2544914 0x20770ae619b531c2643612af0b0957812b50c2e0f19c1e2a56a1943ee3c6966c2e17ec255f34ad43af07c39836989c1d739c37055f) (jI 2409745 0x3473868b83c46e47252761276e4720e0f1b83cf966c2e67edc8e668333420e0fc74008ca34a2c6833346467546e0e085f))) (nNR 0x11aa85a1151788860865d2271d0c10c0545e3151792833361d0fb0e4d0c1372d10a0ccdb81fc199bed0c10daa8be8d02c862a2e085f))) (nF8 0x240e73f9925b0f1cd22a2f1aa2f2656a1857957964d748656a18f4253a5fd2a4308a8bf6c30433aa2eb97a1f055f)))) (WD 21 JS (WD 21 (WD 66 (WD 42 JW (WD 37 (WD 40 (WD 41 JX (WD 45 (nRE 0x3fdae4502502d254c584c8d401d1595ac654c07078b83e37079c77eb33ee3d605b5757ea00eae438232a608e0ffa707042f) (nNi 0x3db7ac6863fe801c1fe47d514d68bd2f57d514c5f54530383fc4e0ff8ce0ff49c9b6a2f8b19ce4db5753f2cc7fbbea8a63c1ff948fd9339aa7bcc707f042f))) (WD 41 JX (jI 2831122 0xe01fe59b08cb5fd3b2b5eae912bdb2b5e3656bc68c26028c266a8c262d88cc30c49c6fb8fcedfa40fc26cad78d184ce027b8316ec1c1f8217))) (nE4 0x23d4a9080e73f9925b0f1cd4ea2f0ce73f850c10857957964d74850c10baffd3e2f4c30433aa2e085f))) (WD 47 (jI 2544910 0xf4b3e70238d899eed2c70990c595ac22cad6d707868e3623c82252f0e1eb81f8595a825fdc34aece0e085f) (WD 28 (jI 2278286 0x334f32fc865656b0b2b5ee0f22cad61656a6598f3a1e1df3017d5d0f2e0e8f444e4f37c0af) (WD 44 (WD 49 (nM9 0x212d2b12cad4a4c4732cad412d2b14b4ac93b3b74b31c12cc739be595a8cb360384ab94b4af11dd6880e0f745c7815f) (WD 67 (nRe 0x104b4ae22cad60f5c0620426662cad604b4ae24b4ae5d37ae61f71e3fbcfe703f0957c07f8b2b58d958ea25a57d3105f821f) (WD 59 (nGv 0x3a5fac2595) (jI 2831889 0x71f2cd840cb5fd07656bc2a5afee3d95af034d1b0029a36615346c0b4d1b03bee3f1699090b79fc383f8fa68d9cfb2b5e7d1ce57343f3738)))) (WD 37 (WD 29 (jI 2278542 0xcd3c65f90c5656b0595adb83c4595aa1656a32cc79d0f877ced5d0f17071bd112e9e6f815f) (WD 41 (nW 0x19defc90e5) (jI 2549010 0xcf4b3610a5afe8d656bcbd22565595af0acad78383f1b83f4fa32f43d197ae8ff4613250e0ff2acad7af8316c6e0f8ea4cfaf64259055f))) (jI 2552848 0xc03fc7a22437ec28d972e1c1f99c1fa4b2b5e4b2b5ce3dc35d0fa4d74af07f6acad799707d99c1f4b7986d65402af)))))) (WD 21 JT (WD 45 (WD 46 (WD 56 (WD 47 (jI 2544910 0x1e9a00e03db1b33470f8e13218b2b584595ae27b6363abe632f465eba7fce1698c595aee7075dc1e055f) (nNb 0x1140478e67b1000cba015f)) (WD 57 (WD 42 (WD 47 (nCA 0x2432ed06ceb7f0940a9f) (nGJ 0x4cd7465e06f01d001193f293e1f9c7bec6e0efb1b842327e11193f862327e6c15717b97fa327fa6f277e614aebaf0d8e1e7cd33bf5c61193e085f)) (nNQ 0x23d3960c040d7e695361b1cd0d0c10c2860862545e1545f0d5178e364be32f2af2abdf4b93f8a8bfdd0c10cb3152712a2e085f)) (jI 3097871 0x266ba32f03780e85a9f6738f7d8dc1df63711edb9ce49723a72fff6dce70bdb739cd3478bc36c519f35154d718464fae2327e055f))) (WD 24 (WD 48 (WD 39 (WD 52 (nRg 0x1e9a00e03db1b51aaf38c595ac22cad713db1b4f465eb9dfce1699eca0fe21f71e7334b31b83afc1e055f) (nE6 0x23cd1f5c1a448c314463c7343430430a1821c74893eca0fdcbfd0c10f25e55eb545d10fac52d45e055f)) (WD 52 (nKQ 0x1335d19781bc074013478bd44b39463df637077d8dd14d1e2f74ff6bec1b3c3ec45c52e474723049318464fae2327e055f) (WD 53 (WD 58 (nKQ 0x1335d19781bc074013478bd44b39463df637077d8dd14d1e2f737f6bec1b4c3ec45ed2e474723049318464fae2327e055f) (nCT 0x206b47d60be5750d279a83255a4199219609921968fcaea0d242f0ed748782d7487b8dfcc90cbc43f4723527388a3f47aa)) (nF6 0x361f44210be184c82595ac0595ad42665caf6c6ce57cc77d817a33c8e0e44b3611383d5)))) (WD 37 (WD 56 (WD 55 (jI 2413840 0x83b857319b531c2643c255e1c255e095a86e95a861770ae31f71eb9a00ee47f2b50e784abee7074659b095c1e055f) (jI 398477 0x8548350863a9ee0ad224289b015f)) (WD 55 (jI 2413842 0x20ee15cc66d4c70990f09578709578256a185c1e3383c595a8617386e31f71eb9a00ee3ffc1f0656a1cf0957dce0e8cb361061f) (WD 39 (jI 2422159 0x15ce7c2620a0bf1501f8a81ce7cf9a00e723fce7c66745613b8566fb8e1a06b04383912cd844383d5) (WD 47 (nNX 0x3206f8e757d3102e7) (jI 2425998 0xc78763b2b51716f8ecad5a9d6bc13ad79c9fb2b53f59d9f97ac7a48a1070744b36120e0f015f))))) (jI 2549005 0x240739fcc92d878e6ae39cfe32f2af5f380bb9ffa95218d2b50e2860867545d1e1a252d45e055f))) (WD 28 (WD 48 (WD 52 (nKQ 0x1335d19781bc074013478bd44b39463df637077d8dd14d1e2f74ff6bec1b3c3ec45e48c124c61193e8a5c8e8a2327e055f) (WD 53 (WD 58 (jI 3098126 0x98d7465e03780e8013478bca259ca30f7d8dc0efb1b914d1e2f737fb5f60d930fb1171918249861193e452e474288c9faa) (jI 2827790 0x206b47d60be5750d279a83255a4199219609921968fcaea0d242f16d7487b8bfcc90cbc43f4713527389a3f47aa)) (jI 2413966 0x361f44210be184c82595ac0595ad42665c6f6c6c0f6c6ce5fcc77d817a33c8e0e24b3613383d5))) (WD 47 (nNX 0x3206f8e757d3102e7) (nF6 0x6c3e8c834ec2595ac0595ae0f6c6ce87d7a3384b2b5a4f60384e0e24b3611a5acf1383d5))) (WD 49 (WD 47 (nKQ 0x266ba32f03780e802d8a3399934fdc62980e1efb1b83bec6eac62e43badfcae76185bec6d908c9f256c519da2327e055f) (nF6 0x6c3e8c834ec2595ac0595ae0f6c6ce77e59b0857a3384b2b5a4f60384e0e425acf1383d5)) (WD 37 (WD 40 (WD 41 JX (jI 2290964 0x7b483a01c1e26c9715110b1c61d05656b0ec970070784707c31c1e4a30e07ee38e8c3839663dcefef58d7ec9705c1f93dfac30e0e085f)) (jI 2561297 0x465a561acad454988f3acad41c25580c255e2c2559a7dc70d2cd84f306d2e67eb2b5570957d28eeb63038392577f372576055f)) (nE4 0x23d4a9080e73f9925b0f1cd650c108579579fd55886c947b9ffc9ae9bc30433aa2e49ce7f6d45e055f)))))) (WD 66 (WD 42 JW (WD 37 (WD 39 (nJ3 0x23d4a9080e73f9925b0f1cd0e1821861821c4e73f850c109e4d74850c10baffd928f2af2af5aa2ebd45e055f) (WD 56 (WD 41 JX (jI 3097746 0x4cce8cbc0bc07407b37a85afb06ca4622fc9afb06c1afb06c3d9bd43ecdea3a9e7b37af49fff566d7d83629723a14fffab18ef0af108c9f5908035815f)) (WD 57 (WD 41 JX (nNi 0x1edbd63431ff400e0ff23ea8a6b45e97abea8a62faa2981c1fe2707fc6707fa4e4db517c58ce726dab91fe0ffc05fe598ff77d514dc8fd9339aa7bcc707f042f)) (jI 2409744 0xd69e34bf218cb2b584b2b5910ef9b8595a8470898cf4448c595ab91fc3be70a1df3dc5e39695d0f1b83afc1e055f)))) (nE4 0x240e73f9925b0f1cd5ce73f8656a1857957964d748656a1ba9fd2a432e84a4c30433aa2ebd45e055f))) (WD 37 (WD 70 (jI 394378 0x22881a393e4c7258e84023f) (jI 2688527 0xb20739ff1925bc1e39b8386087830c10f4dc344a0af2afc770d1286f71ed6e7f9ce7fc724d74d34a90f5d517cbd45faa)) (jI 2561167 0x12ab5be249888eb5be84d0070bcab89497e413401cdff988f5d5adf2cd741baf5042614308545d62a2f015f))))))))))))))))))) (WD 45 (WD 39 (WD 37 (WD 46 (WD 72 (nNq 0x26d1c387a25e03a42575d7e43ac77137d8de26fb1bf41193f9caebaf6fff9fde6c1af9bec6fbbeccbef19121cc08c9f842f) (WD 61 (WD 62 (nSI 0x26670e1e05e03a1f7d8dc1bec6e61193f240ae579bcf78cb739522ae704f92d7e4aebaf0b1c3cfb08c9f021f) (WD 73 (nIB 0x11c8121c8096fbfd1567c0184dc6) (jI 2827407 0x106c5b4405b779935545652251d93554560d5515a8fd1e47066c2db570dcfb55457718fb3f70cae838657cc3f47021f))) (WD 62 (jI 2548750 0x401fe95a86039cffc86086286087b5178c739fe526ba565b9cdc1fbee21496c07fd0c10ecbcabed517042f) (WD 74 (nNq 0x1368e1c3d12f01d212baebf8df63789bec6fd0464fe72baebdbdfe7f79b02ff0eb1dc63224381ff37d8df77d997ec08c9f842f) (WD 75 (jI 3097485 0x4d9c38782f01d1548ab9cefb1b86fb1bb08c9fa40ae579b9e9f25ae1e32dcc0df4aebaf163879e02f8464f810f) (jI 2814991 0x1001fe3dfb280ad6ff579546648658992197bfa3c62b5bf8970d2af164be8970d2adb7db8981cf8a7c5fa46c07dbf47042f)))))) (WD 24 (WD 48 (nE6 0x47a56a180739fd4fb886860861430436d45e18e73fa526ba4b2dce6e7fe8608712f2af3a4b61aa2e085f) (nE6 0x480e73fa9f710d0c10c286086da8bc31ce7f7f0ddbb9ffa95218d2b50da5e55e7496c3545d1e1a25061f)) JL)) (jI 2413838 0x47a952101ce7f57dc530a8be339cfe1430427935d21430423a7c5eec7ebcabc70c10c725b0ea2e085f)) (WD 46 (WD 60 (nNr 0x133470e1e84bc07482575d7b21d63b84df63784df637b41193f8e575d78efb32fb93fe7f79be9bec6f9c64487181193f085f) (WD 61 (WD 62 (nSI 0x26670e1e05e03a1f7d8dc1bec6e61193f1cbf522ae704f92d7078cb73d4aebaf0b1c3cf5815caf508c9f021f) (WD 63 (nNq 0x1368e1c3d12f01d212baebf8df63789bec6fd0464fe72baebcefb32fb8dfcfef3630eb1dc10f9bec6f027f19121cc08c9f842f) (jI 3097485 0x9b3870f05e03a2a915739df6370df63761193f1caef196e653e4b5c0774aebaf163879f60572be8464f810f))) (WD 37 (WD 77 (jI 393739 0x406614a100ed25bae80fe00ee1816b) (WD 43 (WD 42 (WD 75 (WD 62 (jI 668812 0x4030d3564e6d7e84b0807fa130425025f) (WD 76 (nNr 0x99a3870f425e03a412baebdc6fb1bc26fb1bda08c9fc72baebc77d997db9ff3fbcdee1d63b863224381ff9bec6fb81193f085f) (nED 0x44e3f820738123813f))) (WD 78 (nNq 0x1368e1c3d12f01d212baebf21d63b89bec6f137d8dfa08c9fce575d79df665f6dff9fde6d63224383bf37d8de05fc08c9f842f) (WD 79 (WD 62 (nT 0x727f408f4f004103a7) (WD 80 (nB7 0x790a05c84b6ff5200cf803fe0605af) (jI 656012 0x221631401f137fc42820d104c4962097))) (WD 62 (jI 3094031 0x106348b25f419455c025443eceb84baf06e12ebcde807e0e5443ec191da4304f08d0c791da436cbfb27cf4359e5cf9ada35b2e807c10bf) (WD 81 (nIM 0x244480d9b4ff806a8553a54) (WD 82 (nED 0x44e0f4408b8123813f) (jI 3220494 0x1db454a97224682bd03c65b9d4e9ce329e2a7894f153f74bbf19e32dcdb5fade5e08fe67f79b191da43d866ceceda5df042f))))))) (nE6 0x23d2b50c039cfea7dc43430430a1821b6a2f0c739fc65e55e549ae9717f496c07fe86086596e738aa2e085f)) (jI 3220494 0x1db454a97224682bd03c65b9d4e9ce329e2a7894f153f74bbf399f5bcbc077ccfef36323b48733c65b9b866ceceda5df042f))) (WD 62 (jI 3093774 0x10669164be865157012a21f7ee807e1ca887d8647690c2784686791da4370ffacf2e0b27cf74d6d1ae370975e77403e085f) (WD 76 (jI 2905357 0x99a3870f425e03a412baebfc08c9fc72baebc77d997db9ff3fbcdee1d63b863224381ff9bec6f79bec6f381193f085f) (WD 75 (jI 3036044 0x26c1c387a05e03a6a91573809e0464fe6f7bc65b984f92d7039d2baebc58e1e7d815caf237d8dec0464fc10f) (jI 3220493 0x76d152a5c891a0af40f196e753a73809fe977e33c65b9b79f5bcbc0e7ccfef36323b487b0cd9d9994f153dda5df042f))))))) (WD 28 (WD 48 (WD 83 (WD 60 (nNr 0x133470e1e84bc07482575d7b21d63b84df63784df637b41193f8e575d78efb32fb93fe7f79bb9bec6fcc64487181193f085f) (WD 61 (WD 62 (nSI 0x1333870f02f01d0fbec6e0df637308c9f8db7a575d7814f522ae704f92d7078cb73bb1c3cf8815caf508c9f021f) (WD 63 (nNr 0x133470e1e84bc07482575d7b8df63784df637b41193f8e575d78efb32fb8dfe7f79b0c3ac77d9bec6fcc64487181193f085f) (nSI 0x1333870f02f01d0aa455ce3bec6e0df637308c9f8db7a575d7813f78cb7314f92d7cb1c3cf8815caf508c9f021f))) (WD 62 (jI 3220750 0x7668a952e424682bd01e32dcdc53c54f094f153dba5df8678cb736d3f33fbcd829fce9ce0ade5ecc8ed21e219b3b35b4bbe085f) (WD 76 (nNr 0x133470e1e84bc07482575d7b8df63784df637b41193f8e575d78efb32fb73fe7f79bdc3ac770c64487c9bec6fe81193f085f) (WD 75 (jI 3097485 0x4d9c38782f01d1548ab9cefb1b86fb1bb08c9f8db74aebafcf196e613e4b5c0d7b1c3cf011e0572be8464f810f) (jI 3220750 0x7668a952e424682bd01e32dcd53a738653c54f094f153dba5df8678cb736d3f33fbcdbd6f2f035fc8ed21e219b3b35b4bbe085f)))))) (WD 53 (jI 2815248 0x106895a8623b181d57954332432c2648658bf478dfa3c107e8fca6e473bd1f3b372bf32432f704ec76e261bf4726a4e71071f) (nE7 0x1101ce7f29f7106860860a18218551786a8bc08545f8a2f43e19795797b8eaed67f4ad43ed4a90e3496c1aa2e27868978))) (WD 69 (WD 84 (nNQ 0x12040d7ec319a0a1821850c10c4a8bc2a8be1aa2f1c6c97c65e55ebe70176aff1517f08ff59ac31a72c1d654d86545c9e1a25071f) (WD 61 (WD 62 (jI 2954767 0xa1b72b3223d6e8c11eb7462253fef1929ff7829aaf0e14117db1ff29ff7ddfd388d3377c60984ea77cba2b5ae4d5712ced4d78) (WD 63 (jI 3097614 0x136b870f06f01d00b1c3cfdbec6e1df637688c9f8d63879ce25241dc6fc8ed218afcc7381ff6fb1b015f6230f7308c9f042f) (jI 2540429 0x307863e50c6b22cad60595af7078e273befbaee65e53acdc07f8e363b0b25f5c1d12cd840e7))) (WD 62 (nE6 0x480e73fb90c10c286086da8bc31ce7f197957af86eddc1fdf710525b654a90c695a879545c9e1a25071f) (WD 85 (jI 2553361 0x881035f9c860860a182184a8bc1545f06a8bc38d92f865e55e5f380bb55fc545fed319a0654d9959ac30d3960d92a2e27868978) (nJ4 0x202502d484c86595ac2595ac47078249688707832a68bdfa863ee3cf215ac3215adabfd25b049f9ac831988f7c8e0e4cb361071f))))) (jI 2549262 0x22039cfe53ee20d0c10c14304336a2f0639cfe19795797c376edd7f4ad43a54a90d9496c1aa2e27868978))) (WD 44 (WD 49 (WD 62 (jI 2815246 0x41a14a9088a95c37192196132432dbfa3c70eb72d6eb4beb83fde5566a4e7128c90cb56e261bf4724a95c3071f) (WD 54 (jI 2815246 0x1679c344a01ce7fd5f71c343043c286087b6ba639397957ee7ff52a5cbc49ae908f1677392de1d45f24739ff071f) (WD 69 (WD 63 (nKQ 0x1335d19781bc074016c519ddbec6e0efb1bab18b90ee37f2b9d861623be7788c9f9edf636ab269fb8c2327c95b1467071f) (WD 61 (jI 2831248 0x600fd2cd8070e1e48576acacad70595ae3c38787870f17465e1c4fdf7dd718eb9306c6d80ff1c6c7870e1ee5b40f340e0f810f) (jI 2815246 0x41a14a9088a95c355e550cc90cb0992196dfd1e3875b96b75a5f5c2fdb89af527389464865cbf4724a95c3071f))) (jI 2815502 0x206852a421152b8655e55066486582648659bfa3c3875b965bad2fadd7f1921967a939c5b6e260dfa3892a570f8)))) (WD 62 (jI 2413839 0x47a952101ce7f7430430c304368545f2a18210af2af3a18211d3e2f707ffb8b326ba7725b0ea2e49ce7f071f) (WD 86 (WD 87 (WD 61 (nB8 0x143e359fd731791d6138) (jI 2815503 0x2078f7eca00ad6fe55e55066486582648659bfa3c2970d2a091b01e3970d2ad5ff14f8bf16e265e2c97d7dfa38915adff8)) (nGB 0xf2bcd04b894cb2b502cad432e250cb89453c3519f71c6bbe38d8c3befa02ff70bf625586a25c4bc6056420707021f)) (nNP 0x4794a9080739fd4fb886860861430435fa61986a2f1cbcabc678b3ad6fe4304214ffe98671496c3545c91ce7f071f)))) (WD 49 (WD 62 (jI 2815248 0x41a14a9088a95c37192196132432c5fa3c6fd1e5875b96b799a75c1fef2ab3527389464865183f47f16e261bf4724998a3071f) (WD 69 (WD 63 (jI 2954768 0x4c68e8cbd04bc074813478bce37d8de09bec6f0a327e1a327e2f13cefb8dff5f60d83193dde137d8de08464ff46473c3868c9f132baebf8) (WD 68 (jI 2561296 0x11a6b200b68a650c7343430430a18218b68a636d14cb43c5974819addff8a23243712df0d129618201b68a7d42a2e085f) (WD 61 (jI 2540429 0x307b33e522eb22cad60595ace5f3db1b1c1e8f29de5406dc05f4b3617237476218beb83810f) (jI 2815249 0x20d0a5484454ae1aaf2a866486584c90cb17e8f1bf47961d6e59de669d0bccd3ae1fedc4d7a939c4a324328c1fa3fabf4724998a3071f)))) (jI 2815504 0x81a14a908454ae19579541992196099219617e8f0dfa3c5875b965bccd3add7f1921967a939c4907e8fd16e260dfa38926628f8))) (WD 62 (nE5 0x23d4a9080e73fba18218618218aa2f1aa2f250c108579579fd55886c947b85fbee2cc9ae948a8bf8a4b61aa2e497a1f071f) (WD 86 (WD 87 (WD 61 (nB8 0x143e359fd731791d6138) (jI 2815505 0x81e3dfb2802b5bf9579541992196099219617e8f0dfa3c497b5ea091b01e397b5ead5ff164a3f16e265e41afd241fa3f55fa38911b97f8)) (jI 2549265 0xc7a36cb81c1f8e595af05656bc2e0fc3707e262e4027dc7e3c5c80f804a5a8febd0fe0ef30bc6913e30e0ff448a47c3707c10bf)) (nEC 0x4794a9080739fd4fb886860861430431545e3545e5979578cf1674ff4126d4fe4304214fe1517f1496c3545c917a1f071f)))))))) (WD 37 (WD 65 (WD 39 (nNB 0x2010f39cff5f711c3043186087a1517cce73f8cad437935d232b50cd3ea74bf4a90ed7957bc96c7517042f) (WD 46 (WD 88 (nDX 0x4c00a05008e4096bffab64a15011bf) (WD 62 (jI 2418193 0x440e09b884fa89838ae0c1c57049f517517833826e0cb3e70579578b2d5e41967ced4ff27d59c58686a5bba678483545c10bf) (WD 89 (nDX 0x4e40a011c812d77f57c143e15011bf) (WD 42 (WD 44 (WD 90 (jI 263054 0xc170f01a7f800d7008782681011f) (WD 61 (nN7 0x26901483046bff60c7e780ef8f054f) (jI 2417425 0x80439ce7f015df7138608661821aa8bdaa2f11517f4bd0f995a8657957d935d2656a1b89e92d80ffa54876039011ea8b8217))) (WD 43 (WD 61 (nCu 0x85080d200d801a8fad87c09022204bf) (nE5 0x240e73fa9f710e18218618218aa2f1aa2f1cbd0f8668038579579692fc866803b89fa4b6ea2c20d2a4308a8bfaaa2e085f)) (jI 2151187 0x8740d7c92dac264e81666816664b60e0f6707804fcda997dc7ddcf69cda9b51f25b057ff5f33c1f132c7907c808f3838217))) (WD 63 (nNq 0x26d1c387a25e03a42575d7f1bec6f137d8dfa08c9fce575d79df665f713e6fb1bcf3fbcd8c3ac7706bf19121cc08c9f842f) (WD 61 (jI 2544525 0x361f58834ec8b2b581656bce0f54b361385c595ac97a3391ec07025e1c97512d67d383810f) (nE6 0x23d2b50c039cfea7dc43430430a1821b6a2f0c739fc65e55e549ae9707f430433a4b604bf96e738aa2e085f))))))) (WD 28 (nE6 0x480e73fa9f710d0c10c286086da8bc31ce7f197957af86eddd1fd2b50c2a54873496c3545c9e1a25071f) (jI 2684175 0x1681ce7fd5f71c386087861821ed0a8bf95c344a15e55f9dc344a371036ba3f926ba434a90f9c96f0ea2f92739ff071f)))) (nNB 0x100879ce7fafb88e18218c3043d0a8be6739fc656a18af2af5935d232b50cd3ea6fbf4a90c1dfc96c7517042f)) (jI 2413838 0x240e73fabee298545f19ce7f0cad430af2af2c9ae90cad431a7d4e97f4a90df0c10c725b0ea2e085f)))) (WD 35 (WD 42 (WD 45 (WD 21 JI (WD 21 JJ (WD 21 (jI 263687 0x32d84eec7f29aa) (WD 21 (WD 28 (nNC 0x6ed3427079481e6c6595ac2595aea2a9dd6f342dd2fcb2b5ccf3338dc1e4cb3616b0817055f) (WD 49 (nNC 0x6ed3427079481e6c6595ac2595aea2a9dd6f342dcefe59b09cb2b5ccf3338dc1ebb0817055f) (WD 41 (nNO 0x1a0d27b66816d71842678ed27642b2b5e05b42972da148d2cd8428bd7e74b3611aaf1cba5f8f18a9d6d0a5e0e0fe96235b071f) (nJy 0x7b5d5201c1e2701b152d2b1c29905656b0f01b450a6028bd79d0a60733cfb9dfe235afe0365a17ee31c1e085f)))) (WD 21 (jI 2557197 0x103fea7335c8b8c42643b2b506cad513e2871c5eb86966c279917974bfb2b55c383d74f393055f) (WD 21 (WD 43 (nCq 0x49c33aff401b6d5) (WD 24 (WD 47 (nCV 0x48194fb3adff01d00a54) (nNC 0x6ed3427079481e6c6595ac2595aee9767d2f342dd0fd840b8cb2b5ccf3338dc1e8cb361061f)) (WD 46 (nFE 0x53d6fd41b0e0663b0) (WD 49 (WD 47 (jI 3097869 0x99aec4fc0de03a00b85b4e663f2f718a60387bec6e0efb1bab15350eeb7f24958616fb1b1567ec9e62327e085f) (nF7 0xdda6827078a40f3619656b04b2b5c2f342dceff2cd8436102e19656b4cf33386e0f229767f0)) (jI 2233614 0x1e9f46801c1f525a563595ac2b2b5ccb2b50a2f5e72cad46c3b3b9dfe235bb42fdc60e0fdce037055f))))) (WD 21 (nBZ 0x4832b6828baffe054a62a) (WD 21 (WD 48 (WD 47 (nCA 0x2432ed06ceb7f0940a9f) (jI 2499853 0x33d2cd8401bf62a3d64b1acad785656be20de625155694f627eb9ffacad7856d0a6e6a2f630707f085f)) (WD 28 (WD 39 (nF7 0xdda6827078a40f3619656b04b2b5c2f342dcffe68aad1154ee39e6670dc1e2659b09ac205ea) (WD 47 (nBw 0x1d5f8335) (nRU 0x3769a2707a903cd99656b12cad6087de685ba1f6102e6595aed2ecfb9e6673707a659b0838f))) (WD 49 (WD 39 (nF7 0xdda6827078a40f3619656b04b2b5c2f342dceff2cd8413455688aa771cf33386e0f2ec205ea) (WD 47 (nBw 0x1d5f8335) (nRU 0x3769a2707a903cd99656b12cad6087de685b9df966c26c205ccb2b5da5d9f73ccce6e0f042f))) (WD 41 (nNO 0x1a0d27b66816d71842678ed27642b2b5e05b42972da148d2cd8428bd7e7a119b0aaf1cba7f8f18a9d6d0a5e0e0fe96235b071f) (nMv 0xf1eb6001c1e4380d952d2a3214c85656a1380dc57668145eb9d7668e87f88d60ccf3da701b5a17ec60e0f085f))))) (WD 21 (nG 0x82a854) (WD 21 JQ (WD 21 (WD 24 (WD 47 (nKq 0x120cafb3adfe094a52a) (nNC 0x6ed3427079481e6c6595ac2595aee9767d2f342dd0fd840b8cb2b5ccf3338dc1e8cb361061f)) (WD 48 (WD 49 (jI 2819597 0x20689e7261204b2e345b983956906648658264865c298679b9dfea4e7104c90cb75fa3c8847d853ca1dea) (jI 2549005 0x47a79c9808533cd73d878e68686086143043a9a387ae69acdcefd6d0a4286087da8bd71c06f055f)) (WD 49 (WD 47 (nKq 0x120cafb3adfe094a52a) (nF7 0xdda6827078a40f3619656b04b2b5c2f342dceff2cd8436102e19656b4cf33386e0f229767f0)) (WD 41 (nNO 0x1a0d27b66816d71842678ed27642b2b5e05b42972da148d2cd8428bd7e7a119b0aaf1cba7f8f18a9d6d0a5e0e0ff76235b055f) (nMv 0xf1eb6001c1e4380d952d2a3214c85656a1380dc57668145eb9d7668e87f88d60ccf3da701b5a17ec60e0f085f))))) (WD 21 JS (WD 21 (WD 47 JZ (WD 28 (nF7 0xdda6827078a40f3619656b04b2b5c2f342dd0fec205c32cad699e6670dc1e2659b09a9767ea) (WD 49 (nF7 0xdda6827078a40f3619656b04b2b5c2f342dceff2cd8436102e19656b4cf33386e0f2e9767ea) (WD 41 (nNO 0x1a0d27b66816d71842678ed27642b2b5e05b42972da148d2cd8428bd7e74b3611aaf1cba5f8f18a9d6d0a5e0e0fe96235b071f) (nJy 0x7b5d5201c1e2701b152d2b1c29905656b0f01b450a6028bd79d0a60733cfb9dfe235afe0365a17ee31c1e085f))))) (WD 21 JT (WD 56 (WD 47 JZ (WD 24 (nJ6 0x43d3a91a7a18d95a82cad43110a188853bdbe349bc2e71fd110bc4f3931b2b54b2e0f10e0f44b36128885015f) (jI 2557072 0x21e9d4869e863656a0b2b50c4428622150966c27322f271fc8885e13ce4c6cad5265c1e21c1e83dbe328885015f))) (WD 57 (WD 47 JZ (WD 24 (nNC 0x6ed3427079481e6c6595ac2595aee9767d2f342dd0fd840b8cb2b5ccf3338dc1e8cb361061f) (WD 91 (WD 29 (nF7 0xdda6827078a40f3619656b04b2b5c2f342dd0fec205c32cad699e6670dc1e1e59b0929767f0) (WD 49 (nF6 0x6c3e8c8a56c2595ac0595ae0fa4ace77e59b0859d5b84b2b5a5041385c1e1b83c4509ff8) (WD 41 (jI 263695 0x28191d0904090c156b7f810ffd303476130) (jI 2233742 0x1dc06f0133ce1595ac54c9d89656b02cad6fc769ce77e4e5d0a2f5e5595acb3c03841c1f196c0fd)))) (WD 28 (nF7 0xdda6827078a40f3619656b04b2b5c2f342dd0fec205c32cad699e6670dc1e2659b08e9767f0) (WD 92 (WD 49 (nF6 0xb83c4ad68c84b6c2595ac0595ae10152cd27dc1e053f966c21631ee12cad693e34ea4e83f8) (WD 41 (jI 2552853 0x63707e1707ea693db6816d7384ce3b49d91595af05b4291707e2e0fe3707e55b42934b36113ee3f74b361355e3968fe383fe177c78c55d6d0a40cfb11ad838f) (jI 2282640 0xb83cadad89214ce4b2b588b6060b2b58214cf16c001f71e76c00d3fbe693dc1e053f6cb6ba14ceaa21b823f))) (WD 41 (jI 2499855 0xcf4b3610349ed9a05b5c61099e3b49d90acad7816d0a5cb6852545ebf5f627eba5fda4ec9d6d0a5e0e0fe96235b071f) (jI 2622483 0xee5267ce966c224457c6b2b5eb3b65aab2b5e2b2b5e25267c0a4cfa45267da19d457d89fad1fe933ec4a4cf82bf9c80e5acad7dcab2e98383f842f))))))) (WD 28 (WD 43 (jI 2557199 0x8bd3a9269e863b2b506cad444f393845eb969bc2ee37f3ce4e14f393ad95a87110a7997078c383c94b361071f) (WD 39 (jI 2413839 0x6ed3427079481e6c6595ac2595ac8c205f8f342dc6ff081785840bd4b2b5ac553b9cf3338dc1e4cb361071f) (WD 47 (nCV 0x48194fb3adff01d00a54) (nRU 0x3769a2707a903cd99656b12cad6087de685ba1f6102e6595aed2ecfb9e6673707a659b0838f)))) (WD 49 (WD 39 (nNB 0xdda689c1ea40f366595ac4b2b5a30817039ef342dc6fe102f16102fb2cd85cb2b5d8aa7773ccce6e0f042f) (WD 47 (nKq 0x120cafb3adfe0946d38) (nRU 0x3769a2707a903cd99656b12cad6087de685b9df966c26c205ccb2b5da5d9f73ccce6e0f042f))) (WD 40 (WD 71 (WD 41 (jI 263694 0x52363c140812182ce0ff338781d738) (nJy 0x7b5d5201c1e2701b152d2b1c29905656b0f01b450a6028bd79d0a60733cfb9dfe235afe0365a17ee31c1e085f)) (WD 41 (jI 2499855 0xcf4b3610349ed9a05b5c61099e3b49d90acad7816d0a5cb6852545ebf5f627eba5fda4ec9d6d0a5e0e0fe96235b071f) (jI 2831379 0x59ed2761f868904b6078d0c10f559c53d50c10f143043c6d27601693b32b49d8dd1c3ebb13be5b8fda4ec01bfb49d9c0ffa1821f6a716f98a8bf4b901c038f))) (jI 2499855 0xcf4b361006fd8a8f592c6b2b5e1595af22da14c117afd7d89fae3feb68535595af4db429a4d45ec60e0fe906f31071f)))))))))))))))))))) (WD 38 (jI 2229264 0x21eba5362020984264e89fe344ff04924f24924558862a27f145eba8c138544fe6878b767e924990707842f) (WD 39 (nE4 0x2410a679ae7b0f1cd0e1821861821c4e0378679c99eda148679c9ba9fdb6e32c0722b470f5d45e085f) (WD 47 (nCA 0x2432ed06ceb7f0940a9f) (nF8 0x34383f137981622be8e933e86933e877984659b0a659b08eaf1cba1fe235b1c404559c49b0ef302bc0ad1f07e085f))))) (WD 37 (WD 51 (nMv 0x105d299880823084c8e89fe1a27f812492e49248558861513f8517ae518270544fee77e92498a1e2e20e0f085f) (WD 41 JX (jI 2368526 0x4d10a6633258c02a2fa430435b38a6b0c10c61821813f4794eb42da5d8ff36df18608774e2dcc2a2f842f))) (jI 2368781 0x23d6db8810a67982e7b8c31cddce037850c1085a38796da14850c10baffd766f4c304338545f085f))) (WD 42 (WD 45 (WD 39 (jI 2368782 0x23d6db8810a67a803518e1821861821c4e037850c109eda14850c108ebb37bb1fb470f385cf718545f085f) (WD 60 (nIM 0x2418a5501b393ff08d06ac6) (WD 28 (WD 46 (WD 61 (WD 62 (jI 524936 0x77330c501ba1324e09f) (WD 63 (nIM 0x244480d9c6ff802a9d06ac6) (jI 3097613 0x136bb13f06f01d002327ea529b673df6370efb1b9d1fbdd3599a801ab81df4c04ef1b3f64fb8356efb1193f042f))) (jI 3093774 0x1066937b1e86353701530076a1242e1dc25d786e12ebe335ff761924ac30a125219e492b0dc4fffea7ba6c49d79e807e085f)) (jI 2831629 0x834b6dc057eaa4a013ea1e4865072432a35f064341e4a5bb0b3ae8fec90c95116e6187e8f26a4e71071f)) (jI 2958605 0x2336da1405527388123109a827d70d921978592197d4df635af4340dba5fb2432f9c5b9e1bf47e4a06d93071f)))) (nE4 0x2410a67a83510e1821861821c4e0378679c985a38796da148679c9ba9fdb6e32c0726dcf61d45e085f)) (jI 2368782 0x23d6db8810a67a803518e1821861821c4e037850c1085a38796da14850c10baffd766f685cf718545f085f)))))))
+  jNP 0x185c18211834286e381e143028661c6e806d083a80248028806c107e44261078806b806a8069806880678066341e8065800580648063381d284c4c868018806280618060805f805e805d805c3870002a0c68805b805a805980588057805680551032805480538052203a805180500c743c76804f804e804d804c804b804a242f80490016003480480c8480228047188080468045106a8044804380428014801b80418040803f80200c823c72803e1c662032803d803c801c803b803a8039803820338016800980370c0e80018036803580348033101d803280318030140a802f802e2820802d381c28520c21802c1c7a80111c33802b802a80291436800f1832105a34888027800b38581033103480128026104880250404080e401a8003802300140c5c8021801f0808801e182a0806801d800e0c2a48241836801a8019800d3c50102a4446201e800640182412302280178015304a8013083080100c600838342a00362056346c80040c20800c341f8008800018332038447c2821202a005434140c5a242e800a1c2c08624c428007144e08342010000080021c464428140c 0x62d88310000071eca27907f000000001a15a413000000001c38b42b030665034610883508852711ca18905f00000a19d2182011000000000a0688390000110a4e23940d000000000a278831000000000c1a0055000000000202800f000012095429a42f00000218c000903500000000062d9822000000000431800900000303c82d9c34000000000000883500000000063490610000060d0403803508852711ca27905f000000000e23901e00000000062e88630000040d00009437000000002214a05700000201c20280090000020d42028c0f000000000000880f0988720958119837000008044e23940d00000316cc2e80370281a417cc1a0037000000002214a03900000000081a0c5b0100e015481a9c3400000711c8249834000000000e23982b000012095429a413088520005a0a9c4700000000062da822000000000a15905f0000110a50089c47000010065e28b81d000000000202880f000000001209a0110682b310e214940d00000000062d8863000000000615906100001310e214b0230000031748309c34000012096214b02300000000062d98210000110a600db859000000000a27803700000503481a00010000040d06110405000000002214a011000000001433a42f0988710a5825940d00000000101c9c2d000000002621b04b00000711ca05905f0000000010159c2d00000317482d9c34000000002621b02300000000062d88350000110a600cb85900000201c20280550281a417cc1a00550000060cca068c21000000000c1a0037000000001825c82300000201c202800f000000001a0a9c470988720958118835000000001433a43004069310e412b023000000000a18905f000000001a0acc43000000005a0aa4130000120958119c2d000000000a27905f0000000004038055000000000000983705045310e214b04b00000000081a0c22098872095811940d00001310e214940d000010065c2cb420000000000a05905f0904ac12d4299c2d00000000062d985d000000000a06903400000000101a3420000000002214c01b00000000081a9c34000000001429a42f0000000002028003000000002412b0230000000010089c2d000000000a06905f0000000002028c0f0682b310e412b0230000000022149c470000000004038405000000001a0aa41300000000200cb859098872096214b023000000002621c42900001310e412b023
+  (pS 33 (pC 22289 1 0x150bb2e0cb98e8fbfa703a3605227ce79bf4b) (pS 33 (pC 22289 1 0x51f747a703a378242e2a09ad498987) (pS 33 (pS 35 (pS 36 (pS 37 (pS 38 (pC 5905 1 0x2771b5ef645453d55cd058987) (pS 21 (pC 4433 1 0x160ab85) (pS 21 (pC 12625 1 0x7af7512985) (pS 21 (pC 5910 3 0xdd7d79c8df3f0b669e8808d29638a7130ef1e1e454539ccc1d87a5bad2faf231a8845b34f5615014d0bd7044c3bc78791514e7330761e950) (pS 21 (pC 4449 1 0xdaf224985) (pS 21 (pC 5649 1 0x314bb236787) (pS 21 (pC 22374 9 0xa8c2930bbb92fa75e4623a58b669e897b1a52c794e261ef5461498591864efa75e46a2116d33a50cee5f36393130f7b740b7d7cfd02e34d806532d4d9f721dee6898bb8e1442cf0b4a44542011fcc24f2e4cb4a01d221ee44c3e6143277d26ce474a9de96cb7b5a3a12baf44c3e4d0d83e5dd66d245b968a54589c29a3fb6c5c889a5f49b231d2a48b63582937adc8987354ae459b2116d330510a2c4ee7c3bacc5e235b1c6cd90c068a126629a713a87552edb1782837edd3d8094de16b6e8a048eb9220e02cda4c99362627aeaa13edb1772a48b4be8b6cb4b399b6443c63b249a6c99c0f44c3d2a0025b4b43ca3a12623948987a9a5cecdbfd0931a866e52261dc13185354aea424d9998b13b9f0eeb3166b6a2cb51424c9a8ec4f32c3b8ac5e060dac5f08090de14d6c91e56436c3deb96a837ee7b60c86b0b5aa4e) (pS 21 (pC 22374 6 0x1ba05beab4b81a6e54c83de827263706df27e7713898b510b3c2d2d4aeaf28e72a5d844cd9126406e55e3fd44f2d442cf0b4a8237a60f94747350ec5c9e741bc45899d3bad996039ab99913e73cdfa5e601f407895cecc3bf484980b44c3d4) (pS 21 (pC 14182 7 0x4025a2305ca84aeb1298987d8c2930a2275f91f2b21b61ef54100969ac172a12bac4a6261f630a4c29a9d7e47cac86d87bd505526a452c03095d414a261eb54d815db571a126414a261d41dd4bd5c24cc3b4e2718aaa5db716e825d663f5347598afa6725a1382829c4c3e8c0e04025a6b05ca84aeb1298987a8c2930a6a75f91f2b21b61ef5415491ca5c6848ca6a5130f385526a452c03095d4d4a261eb54d815db571a1264d4a261d41dd4bd5c24cc3b4e2718aaa5db716e825d663f534759d565a1232099d130fa3030) (pC 18278 15 0xd180051b7dd3d16e5a2962da7139a6549f678b510b3c2d29dd6ccb01cd3d3cce89f39e6fd2f354614985c036236c3dea8a84e44f587cb34dc3a92c4e06c3bacc5b6b82336ff4f7439cb33ea2eb608eedf92e098c2a92bdec24d99a0e589dcf877598b550a2677b45093392589dcf877598bc0c04d2a9d974df0a4b2848c91672c694e261c4d2a9b1631938525942464e58d29c4c3e12360feb219e1ef7202f7324f853b28fc2e123cac66d87bdc2e5aa93be5af665cc67a69b9089f39e6fd2f34e22c2570aab7407c2d9a792faaf6f54ded6ccc4c3a8859e169686c1f2eeb36922dcb452a2c4e14d1fdb62d442cf0b4a84eeb66580e6ae6644f9cf37e9799b5b3124c2e01b11b61ef5454a095c2aa102903b0131d4d639cb3775b4e273f0b53edb173bf1b282996039a6279a513e73cdfa5ee102c17c08ca1d87d8c2930a41836236c3dea8c2930a41836236c3de054acc59424d99a10589dcf877598b20e8b31654509326a3b13ccb0ee2b17827306d62f840486f0a0a3dadee0242b6d2b3177ae5aa82310520777ba9ac73966eeb69c4e7e16a7db62e44c586df1b2829977b9a79ad13e73cdfa5eed8a9012b8555bb61f85b34f25f55edea9bdad998987510b3c2d2d0e86c3e5dd66d245b968a56589c29a3fb6c5a8859e169509df2d7b32ec3cd5cce89f39e6fd2f32a)))))))))) (pC 14182 20 0x56768b6cb614072c4ee7c3bacc5888f7bdc282d3304e2773e087598b5257bdc2ea683162773e1dd662f145ef68b0a826ccb0ef3bec4c5e071bda47c30a43961ca7130fbde012f715e429cb12538987bd71542899dec7615c82c4ee7c3bacc5ce22c2570aaa2382e8f596b764d8108987110eea6e61686ec4e5ce28f6dc5ba21d663f1292ba985d4ca589dcf877598bc5165a8b0a826ec4f32c3baac5e070dad9c665a124db0e538987c4565bc85618a7130f7ae2a504ae15508160ba3d65add93604a261c143ba9b985a1bb139738a3db716e887598fc40a3dfa6725b0ac3e4e27d0d825d662ee107d29b53c8504ce589e658ded316c15202570aa941dd865bc8561da7138c5552edb8b7412eb31eaa2382e8f596b764d810898788c9d24a0996ca849374576274e60478cc5e2154900a5c68493682944c3a83ba94585619a7138c5552edb8b7412eb31f81c2ac4afe8a916725b0ac494e261d550705d1eb2d6ec9b021130e6b686c94b61413a2332c6fb996262f11a8f7e99c96c2b0f9389f436097598bb86b6e94da9e4282682c4f32c6f698b6141bf73dd0bd65add93604a261eb2ac52ec8ccf0ea9b5e44930aab0f35596f2140744c3aaeaf75114c2aab04ae1555a)) (pC 14182 8 0x314448596db22add981a331b13130f8a2242cb6d915e4282d35a6261efbbcca746c44c2402517dc9378f89510b3c2d2f16550eeb3ed64f3456a513ea9223dc7a96487598fcd8b606c92c6a4b2b766a2d130f8a55aa928f6455bb30193426261ca3456f296c86126024b1393447f678b02e3b2487fb9188e96ca0bd8d0919ad7a261e3bed28e1cf71fd6633c3f6e953606cc6b766a21130f8ad58a9b036635047424c944c3b8)) (pC 22294 8 0x2b3b45b6ea5a12ba82c4f522ba8c5888f6eb5212bac384e27a9067518b51c6ea5b721232828ec4e5ce28f6dcfb19d463dc287b8fae819684e09f271384d07f518b1737199684e098a7130e1b25f27ea5adde09ca7130ff834437707199684e0a0a7130ff3d71725f07ea5adde09ca7130fe2e2a85132ea5a3a1232e51627a915d462e75a)) (pS 33 (pS 35 (pS 51 (pC 14455 20 0x9a6cb238691a4a067cb6514d936a5130f3be5af608bdc54533a130ebd3bade16d36590a0d37326aa179be134a262d380b7d3d238655a7681974c029b26d4a275ea725c7b1722fb65b0db5b839c54534a130ea0e13bad996039a7a799c89e85e6fd2ddb08c40f85548422c22b852a46f5399b720f1cfa6f6204c0d87708b13e301a94356ff3015ceb5244fdc2c47ecdaa439679f053b8dc06a32c0735734113d0bcdfa5a6236474dc33ac53a6076292a261dcb6ce53a0e948b0ac5806c436c3af2a152822b852ac5b387b2924a674c029e6ad28987f180c1543d91514dd5084c518b489d74c170b59d53ccf2b388784ca898b849115c7e6123a6e18ec21f20308987ed7cfd6d934f271bd38f4746116158bc6030550f6454537542131462d22771b80c170b25cd5cd044f42f37e96993ae982e17aab99a1e310f0995131708b054808ae14a91bd4e66dc83c73e9bd88130361dc22c4f8c06a50d5bfcec35ceb5244fdc2c47ecdaa439679f053b8dc06a32ec3cd5cd044f42f37e9698552215b091d370e5610f494480c9b5289879142ee3f3091d37170e7b14f4580ec3c8891e6123a6e1cac21f2051a44c3b12c15237a9ccdb9078e7d37b102606c3b845899dd6e564171528870f053b8dc06ae995d55cd0544e91d08f21c5a615488a84047f3091d3a51d843e4069130e556a5120614a91b23a6e1bc8a74c0ec40a2a261dcb795d8da0e988b0ac4553badbc8a8a739981d872ae57ba88530a55608ae14a91e28dc3e9302b475244c3a3d870fa4da98ea089873880) (pS 21 (pC 4433 1 0x160ab85) (pS 21 (pC 12625 1 0x7af7512985) (pS 21 (pC 5990 4 0x1879aafc598e99130e27d79c8df3eae592c302e3b5b13130ea216785a4d2faf231a886d55a670202962261d442cf0b4a84a) (pS 21 (pC 14183 7 0x2b112123ca09b1504d6a4c4c38a5b2509795646b81014acb13fc587f658b510b3c2a90572d9091e49645df47452261d89cb795d8decc74c8b0a7495898171d92f847db217655ed6bcc4c3c77daf231d8576c4d0bb8fd62edc643fa34a2c2c321623a591e6f645df474522c2b12c396f2bb1a823a6458538) (pS 21 (pC 5905 1 0x11ec52f49a65d80a6b548987) (pS 21 (pC 18535 10 0x403d5d2d0f293601d4a2c2e29a90d2e76005edb2cd044c38897aba5a729360e251614d4e35990956933f513a548a3cdbdc50ee598f620ac93e1493926d8729a261f14d486d15c84aa25a4a689875e5c5a01f1ad2e776d96672261d0b01f38bf73dd0e6b0a6a71fa4255a4cfd44e95228f36f7143b9663d89b58be10121bc29a8f6abdc048536d2598b5e5c5a58a0dfb9ed8321ac2ab2a0be5fb76ff5032b7f64d298b0a296dfb58c8670a2f922c6894f9d9a11614e85f249a06517fb4d422c28be49344a68a9a745856017c927198ca699161570c16b17e65b187f0e159123894919ecc75044c39d62fcc0ffced16d99c82a2725c379662dc13185c5f981ff459bbb37513dc50ee59c13c3f8563cc1693a202b24f8d09d275464e544c385649f1a13a49ce09ca689875a8411892602334b359d316150b31717ee7be04670f8542cc5fb58d3b28fc288c49344a4727b585c403eed88b0a60b4a823124ef466966b3a62c2b62c09f4ebc8df3eae592c302e20194b1c944c3a8859e1549a5f4eb18d4436aad33812959130ea21678552505e4a) (pS 21 (pC 14182 3 0xc74caeaf8b3322748e8fed317bb032b10f4204fa273587c4a8859e1694a) (pS 21 (pC 18535 8 0x2342599592ccdb3951392e1bcb316296c979d8b0c080a5258bfc587f6713d9858e14e9442cf0aa494225eae57f576368845851138ae8c1c3359418144951392e1bcb3162345ac991686ea2782787f7b8a1dcb3cf600ac8b1f1a2ba49ce0a0a68987c51121b456612ce5344c3af452d31216e2495fd00f46f7365a1cf33e07262d76d6271302e3bed7cfab2edc4abdad4944c3c77da51a0e7b8feb30cf0eed89a1771fac5db8a43fa34a2c2c321623a59163bd1900d6b4a2c29894715984b294d130ebc62221ddef0cc384d13b83f439b7b8a0fe558f6c625a5872d6394e5504a8b0a052c4bf0abc4beb576d59811a8294585c7492826d3c2dc84d21a0aba89c90c11e198b68e436ac57d33983105344c3ba3534759d570014898768603872d2394e5534a8b0a052c4bf0abc2f92296819fef33422c28be492bfd9169b81a37c65418b0ab8e5cafe8cba3534e8b0b8bf303ffa6f41337768ea27b8a1dcb382787f0ac7ad44396a5ca4727b585c403ccd48b0ab09c4beb576d59811a9a94585c7492827e34869a8ea272430478662da390dab1540e0c394d130ee8d4d1d6755c0052261da309a8e5f19d5da0a89e9147733c5b4759d5707148987684e6030) (pS 21 (pC 5990 5 0x2a86c399f1663a72c4e4b86f598b46c85db1761cd7627cc5efd921d0c489f4ebc8df3eae592c302e20194b1c98987510b3c2d2697d3ac63510d0d87f586699c094b5130ea216785a542f4a) (pS 21 (pC 4433 1 0x80ab85) (pS 21 (pS 44 (pC 18295 11 0x8386f57c5994b139f63382c1684b33e2ccdb3962725c37acc5829c663212ad267ec4e95228f6dee2877598f6211892719936c314d1614c4838ae425512ce5389875e5c5a31050eef642559ad0d389c9aea976dee2821d663db3439ccdb483ec7439e33e82efc58ee6fc912a93e3d4b689a07635aa6a2e606e14e671285aa93e3d22681f93b9766b2a2e3f0ce3f1274e5a472c9edf8f4e20194b16945853120e2b33b6c314e261d7815dbfd0ccc6f4c0624271392e07f598b6c0576ff43340fc66232713b79823d662e116bc59417c356ff331013ceb5489fb8588fd9b548759e7e4f698aae94344d3b7508d4811fc1fcdc4c0b8ecc417db217655f4769af3130f89c88a3bed6120d0e71502d6f5b1130eed89a166362edc49510fdad29458586f16505f0eeb3141e744a27ee1623f66d521d679ec4b4a9e2ca0be1ab7f998de9e75aa44fdc2c47ecdaa43acf3db1ba0b27b4c5574a1a269dbaa50ba047f9ae08c61446249a252393dac2e201f76c22c2981890691fa984b314e261d796816133133874c589c970deb316ed846207c2aa421882d0decc99c3a82c4e4b86f598b6c4e4a) (pC 18551 8 0xb9da2db592ccc544e4b86f2cc5e87399b6905f15265a1cf19ba8a89d42e3f9b62c4aa4f8f489808278a932ad669463fa7644c5f8b2f86adfe67dac809e75aa2279b548779c388f2ac7b702c26b2670e98a89c970de598b4e82f9b6ca0d119c541c64d4944c38a233c16e0128db0e90aba88dd4344dd4233860a707f36311bd0466dfe8e6a1fcc9ca81b0ee116253be6db28948856c303fc541c64da944c3857f303fe0be04660761d222151281684b32b259f0e544e4b86f2cc58a5b2509796c58604052b2a2ff161fcce27b3098e14e94426785524a0538ae8c1c3359418144951392e1bcb3160bd24a09ac991688ea2782787f7b8a1dcb3cf600ac8b1f1a2ba49ce0a0a68987c50521b4566b9620a689875e8a620538ae8c1c335941809a92a2725c379662c17a4941359322a6a209e1fd3bea27b8a1dcb31ec0159123e34574939c1414d130f8a0a4368acd72c414d130ebd140a95aca0d9998a89c970de598b20fa494135935769a8921823d3bea262c2b052125662a459ce0a4a6898768604e300ac93e14939c1314d130f8a0a4368acc259ca689875e5c5a)) (pS 21 (pC 4433 1 0xa0ab85) (pS 21 (pC 14183 8 0x56224246cd04d8acd694c4c38572d9091b3251ae04032962d3130ea2167855272db394fb31d2a2c29d2562605c768f08fb642ecabdad7989878efb5b318ec2bb62685dc7eb176e321fd1a516161844bd5b672c9ed2edc40329a3116158961cb6ce53411d2a2c29c6012f715a17afc676d289875e5427e2cc74a589c970deb31605be80f95edd3635c0ed6acc4c3a8859e154b760513c0db41366d264919c4e3fe94bb4fe2c88f198fbed83e5e336a210cd33029139539bd062d69442cf0aa4a094ed84620f855484) (pC 18551 11 0x255d3b7fa39a867bab202f0a21fc2a2c4c46776ff4333d4180c9a42689c9703f9662d57511ba8689ba990b860a79b1894a08edb3d2cca544e4b86f2cc58953dce9b015d8dad1d49130fbb0289e06da09b4aa631a4c963344e3fe94b9a7f164478663d44267855272dd02f738122269da072628a68bf66f6538fc4a884cf0aa4e0a84cf4ce1d3151392e1bcb3169c94ed846207c2aa4208d09664f4b336ce544e4b86f2cc5816fa7a23edd3689177d1d6ac8987beef329d113364491ac0a2271879dc3b16a2133c2a9282508f48b1a2535ace45853d28e2b35cb0c5344c3af3108f48b1a253e20a08b0b83ad17fb20cf0ebc7b6aedab25302350524585c5167a690d04dd44e48608f0cc588f54490dab15f4ce70545344c3ba3508f544acc57d339c1494d130ed0c070a4acf5059a698a89c970de598b11e91232597c7a8d294d591617075a2ff6419e1d791bd5ca30e39f867a89666a81b0ee116253bc597c3bacfb69b2c85079a6ac89e6d521cb3e70e23c431edd93b9aaebc345621d3b754977408ff37c57bf0eeb3d41e69a8227ee1623f66d521cb3cf6e704a3db576d5a0c08d4d4916171d24a099e9a434d47513921823c331623d512436ac5503c1494d130ee8d423d512b31540f0505344c3b461351ca7a6757682a27a451dccf1623d512b3aac65c82261da13980c04a9ee74df09167382829a261d509b4aa63190981c4951395387f2cc589a55362c63270a49ce0a8a68987c03621b61d7951c80bdcc93e14eca1f853dc0117b8ad0bd66e2489875e705c5a22c22b852a))))))))))))))) (pS 45 (pS 39 (pC 18551 8 0x61d0a266c555c3a892e1bd2a262dc118c298695a2199964b86f4a898b30e8513307229e4b86f4a898b603030ee756660e36e287796fa898b13cbe45a4af19c18729a2c2cb06a843724a7f58096829a261e503554289983b8892e1bdeb2a262df3745527e84322ee508739658afa8bedabd1ee4c886d49765512eb3973099e2e48344322d2478ce0c394d1615f1eb8b511c921fd6025a0a68987905c4a) (pS 46 (pC 18551 13 0x30c7b40ec55586b79823e5bc9a262c4f2fb92678cec5558829a2c2cb06a843024c7f5b15512d25344c3cc283bb9d139cd0db1554e4fa0977ae108e89ca2af4f9a63df2831ed03830b6f3047bd79344c598709c01c2c970def5951316618f681c185b79823e93c9a262e837a5dc947f094670b481aa79ee04a2f95986d87a2507773a2739a1b0464fa0979ee108e89ca2af4f9a63df04aaf3fd50fa75ca10e026aa6a13389f15ede83dd61a54b65cc2678fa00d3579fdc93bf098670af93dc5a9e5b81273fac04b414d130f3941bcbee499f84a33850d50860498feb012d05344c3cc2a9ab07cae67d4dfa290d4865e55d897c965456f15ede6bdd7c594f5973099e3e69285cdc670614a68b0a1b25f27eb012cc5344c3bf06886ee0e33830e5345857c7ae2e4be0fd602598a6898778) (pC 22647 9 0x223456ccacae8eb39e4b86f4a898b0dc520ebb9ab3e8cc7ca92baa4a261e231d67a60732b2ba7dc50eef5f51317118863aeffb71fd6619e1deabab0344684b32b2ba6da24b86f4a898b7c1138c4b23238af43ee28777a89d2a451e6d8f110ec944b233499f7143bbd7d44e95228f36c78be79be1a2f3919a208b0af58bf281fe719a9336e28defd9513d6427f36c7c406e28890901c9fa8c896a29a261dfa2844e30d5919a4cdb8a1ddea274a91479b63df1885da22f9d6ccc003ace992e1bd2a262c3727b5c483afcd5bcf74bd5d59172bce479ac4c463acf4c0e66003ee28777afa898b88c431d77fdb8feb30cf0ef55d581a23444cc003a892e1bd2a262df044e3140715e86dc50eef513a548a3cdb1e22718a149977143bbd7d44e95228f36c7a17cdf0d17a77a5dee0a128b0af41a622240727ea3372c514d130efd15118f6637abac349703fa1344c5b6089c61b0a4cbb8a1ddea274a91479b63df18960c31c5723070cd10d4cf25c37a544c5b4beab92b85ba884ab45fec3336a6c2261d495c5ebb4beab8c64285d4156338def9951317541aa4ad10d4cd25c37bd6544c5be0b9be1a2f398209c8b0a1b25f27eb0b961ca689877e0d7d4710cabe1a2b81f3820a81689dcad11e6d8b7c7a5256ead2fa8e3190a175054544f19c6f26c5d4451863a6ed5866d2870b7215d4154970de951316aa2c4d2e16e423236ae82982787f4ef7143bbd44c7b51863a6e460e19a07061ede608f96f26898b11e5f7126745353e730624a68b0b2c1aa10c0498feb045624a68987980d50e9b918386681c188b79823debc9a262df05cda29a9f39830e5345850d92f93f5822b0e5344c3bf06886ee0d14d4f9cc18929a2c2be3d71725f07eb04561ca6898778a66038))) (pC 18551 12 0x1a386f56c554062a273ec6705b47d2adeac0062a273ec6705c463da20064cd25c0fe84d1316618f6886a6592e1bd2a262ce0c384e0056cb25c37bd6544c58807dcdca6add69c8b0af41b25f27eb056d8729a261dfbc746af65e1bd5593cd1f44754c89c970de418f30c4386d675574d16237ae6544c5aae8d5ecf44c4119cf7099c1f1af4ac618476db4f0b7215d3c970def595131605fda701e16fe10cab56ffb4ed41ec3bd06fdafdaaa4ab3f483ba2611a81f0b68b0a9e2bdbd9756ff30d3173236133c7d94886b092ac3e950dead8816544e7d8ce418b7cf15edec3ab7f9f1662e646c2678fb05c68e1bd5838a544e7d8ce0b4e824a))) (pS 35 (pS 42 (pS 45 (pS 21 (pC 4433 1 0x160ab85) (pS 21 (pC 12625 1 0x7af7512985) (pS 21 (pC 5649 1 0x30f2c1fd646787) (pS 21 (pC 5910 4 0x2fbbcca745b4fb00d6844e14d3b8ec5bc651e1604cf46633f8c5a1ed69898ba5a1bcc4daad6544c3e2d0de626d7882644c3b8) (pS 21 (pC 5905 1 0xc528766e22b4e8987) (pS 21 (pC 5974 6 0x36d2de67d806474e8987d8e26d56b22261cd4eb35856e4e58829c4c3dec46a3dfa602436c3dc6d62e26d7bb2a261cd6c0d8cdb0f798506fdcf6c191ac2d6) (pS 21 (pC 5649 1 0xc4afe8a9160266d87) (pS 21 (pC 14182 6 0x17da2e41e981b69f601ad289fada77698b78ca3c2c09992e69fc62d0f6b4c4c5d2a8e26d56b22261c0a5897e16f36b94b89b5a19130f3b1547136bc412a261c0a5897e16f36b94b89b54132261e7385316620aa2da674c4c3e01b11b61ef60) (pC 22647 16 0xfb658880ab31057969a928987a1e702d5311d2c868ee55806b8129b4da1344ed8208f32c5bc651c3604ced332513b68552e438b52beef329d16d3ec035a089c29a770ec5bc76bacfba1f766db1dce38c3f8b528e50a8e26d56b21130e5183621b61d784a9d9647157136ab5a489874e62a8e26d788252261cd6c0d8c6d875e12a76591c55c4daf105444c3a72a7659a80ab31003e20a1644c3ab1c50f3816fb8ee2435b72acabdc6b8129b4d9944e22bf4b9979d46870cc7bc651c3604ced332513b68552e438b52beef329d16dbf341c4c240288bb609bc3e25e328f0ba1f7697dc718c86681c4c20d198dde316875ad2898b52d8e25b6fcd07f15acc458562b8d8e26d788252261ce052d92f32afe35c094a08b99e87f3389a1f7916954d6318c5b65badb6dec7db03f875296d63312256b3116158b6389b5e76652261cead9b58b89b5eeca44c398601b10db0ebce593b9b8ac662007c456a88b0b93b9b8b1662007dda12458530c03621b61d79c08b08ae14aafbbcca745b4fb00d682270a69dc3b16f1947858133d198cfe316875ad2898b526d6ce26d56b29130ec4dad9c4daf104c44c39c601b10db0ebc54a08ae14aafb453107a606da7d806b4913f5b4ee698b78c83c2c09992e69fc62d0eb5a51316a5b1c4daad642261c8306c436c3af3102d113203229ca89dcf8772cc590745991685ea271f86730c5b13036b17136bdd94898720c1b10db0ebc6054808ae14a80422b852a))))))))) (pC 5910 4 0x11b2637a48d133ee5a331a93130f806c46d87bd886f55c62c07477a996262e74ee36bd9973180d33a27c13cefa5cc)) (pC 5990 4 0x2a130484aa3a72c4ee7c3bacc5e86c1f29f635c0949cb1385347f6d8b510b3c2d29df2d7b32c0734069a113e09e77d2f34a)) (pC 22358 10 0x1509ba806474c589ea457518b50476dba8064c589ea457518b1138dd4644b2b4e276d0aa5db73ec1dd463d471ba8cdca09bb13b6dca3db73ec67518f507773a2739b1f5c651084789c6a6f4fb4e48610ea31e2e6f86d4e58629c4c386c97c9e56436c3fe0d10ddc1f08099bc2fcf571c71725f079590db0fe15428997570c8ea0b13d48aea3173ad54))))))
   ⟨⟨⟨⟨⟨⟨q0,q1⟩,⟨q2,⟨q3,q4⟩⟩⟩,⟨⟨q5,⟨q6,q9⟩⟩,⟨q10,⟨q11,q12⟩⟩⟩⟩,⟨⟨⟨q13,⟨q15,q16⟩⟩,⟨q17,⟨q18,q19⟩⟩⟩,⟨⟨q20,⟨q22,q23⟩⟩,⟨q24,⟨q25,q26⟩⟩⟩⟩⟩,⟨⟨⟨⟨q27,q28⟩,⟨q29,⟨q30,q31⟩⟩⟩,⟨⟨q32,⟨q33,q34⟩⟩,⟨q35,⟨q36,q37⟩⟩⟩⟩,⟨⟨⟨q38,⟨extra39,extra40⟩⟩,⟨extra41,⟨extra42,extra43⟩⟩⟩,⟨⟨extra44,⟨extra45,extra46⟩⟩,⟨extra47,⟨extra48,extra49⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨extra50,uiW⟩,⟨ukR,⟨uey,extra54⟩⟩⟩,⟨⟨extra55,⟨extra56,extra57⟩⟩,⟨extra58,⟨extra59,uig⟩⟩⟩⟩,⟨⟨⟨extra61,⟨extra62,extra63⟩⟩,⟨extra65,⟨extra66,extra67⟩⟩⟩,⟨⟨extra68,⟨extra69,uj4⟩⟩,⟨uju,⟨extra72,extra73⟩⟩⟩⟩⟩,⟨⟨⟨⟨extra74,⟨extra75,extra77⟩⟩,⟨extra78,⟨extra79,extra80⟩⟩⟩,⟨⟨extra81,⟨extra82,extra83⟩⟩,⟨extra84,⟨extra85,extra86⟩⟩⟩⟩,⟨⟨⟨extra87,⟨extra88,extra89⟩⟩,⟨extra90,⟨extra91,extra92⟩⟩⟩,⟨⟨extra93,⟨extra94,extra95⟩⟩,⟨extra96,⟨extra97,extra98⟩⟩⟩⟩⟩⟩⟩
   (by decide +kernel)
-
 theorem uBRe {i b v k r e w g a z u n D m t xx0 yn H:ℤ}
  (ft:Frame 3 0 i b v k r e w g a z u n D)
- (ml: -i≤m) (tl: -i≤t) (rt:t+2*xx0=r) (xx:0≤xx0)
- (yn₀:0≤yn) (yn₁:yn≤1) (factor:a+m=2*t+yn)
- (special:g=8 → r=6 → w=10 → k=5 → i=0 → a=0 → e=0 → 3≤m)
- (floor:m-(m-w)%2≤H)
- (fee:0<u → r+i<2*g → min (min (m+u-1) (m+g-(r+i)/2-1)) (2*r-e-a)≤H) :
- 0≤159500*i-154033*v+45750*k+77950*r-32200*e-31350*w-45750*g+45750*D+4250*(g-g%16)+3600*H:=by
+ (ml: -i<=m) (tl: -i<=t) (rt:t+2*xx0=r) (xx:0<=xx0)
+ (yn₀:0<=yn) (yn₁:yn<=1) (factor:a+m=2*t+yn)
+ (special:g=8 -> r=6 -> w=10 -> k=5 -> i=0 -> a=0 -> e=0 -> 3<=m)
+ (floor:m-(m-w)%2<=H)
+ (fee:0<u -> r+i<2*g -> min (min (m+u-1) (m+g-(r+i)/2-1)) (2*r-e-a)<=H) :
+ 0<=159500*i-154033*v+45750*k+77950*r-32200*e-31350*w-45750*g+45750*D+4250*(g-g%16)+3600*H:=by
  obtain ⟨⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩,an,zn,gd,zd,ord,lo,cs⟩:=ft
  norm_num at gd zd ord cs
  by_contra! bd73
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,far|near|high⟩
- ·refine uDxv (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (m:=m) (t:=t) (xx0:=xx0) (yn:=yn) (remG:=(g%16)) (remU:=(u%2)) (H:=H) (oddM:=((m-w)%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  ·clear * - ii; omega
-  ·clear * - bn; omega
-  ·clear * - iv; omega
-  ·clear * - eu; omega
-  ·clear * - rn; omega
-  ·clear * - ki; omega
-  ·clear * - so; omega
-  ·clear * - ml; omega
-  ·clear * - lo; omega
-  ·clear * - ; omega
-  ·clear * - gd; omega
-  ·clear * - g0; omega
-  ·clear * - wi; omega
-  ·clear * - zero; omega
-  ·clear * - z3 vn iv ii; omega
-  ·clear * - z3 vn iv ii; omega
-  ·clear * - zl; omega
-  ·clear * - ; omega
-  ·clear * - floor; omega
-  ·clear * - bd73; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
- ·refine uDxw (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (m:=m) (t:=t) (xx0:=xx0) (yn:=yn) (remG:=(g%16)) (remU:=(u%2)) (H:=H) (oddM:=((m-w)%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  ·clear * - ii; omega
-  ·clear * - bn; omega
-  ·clear * - iv; omega
-  ·clear * - eu; omega
-  ·clear * - so; omega
-  ·clear * - zn; omega
-  ·clear * - ml; omega
-  ·clear * - ord; omega
-  ·clear * - lo; omega
-  ·clear * - ; omega
-  ·clear * - gd; omega
-  ·clear * - ge gd; omega
-  ·clear * - far; omega
-  ·clear * - far; omega
-  ·clear * - far; omega
-  ·clear * - ; omega
-  ·clear * - floor; omega
-  ·clear * - fee; by_contra! nope; have lim:=fee (by omega) (by omega); omega
-  ·clear * - bd73; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
- ·refine uDxx (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (m:=m) (t:=t) (xx0:=xx0) (yn:=yn) (remG:=(g%16)) (remU:=(u%2)) (H:=H) (oddM:=((m-w)%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  ·clear * - ii; omega
-  ·clear * - bn; omega
-  ·clear * - iv; omega
-  ·clear * - eu; omega
-  ·clear * - rn; omega
-  ·clear * - so; omega
-  ·clear * - zn; omega
-  ·clear * - ml; omega
-  ·clear * - ord; omega
-  ·clear * - gd; omega
-  ·clear * - ge gd; omega
-  ·clear * - zz; omega
-  ·clear * - ve iv ii; omega
-  ·clear * - near; omega
-  ·clear * - near; omega
-  ·clear * - near iv ii; omega
-  ·clear * - ; omega
-  ·clear * - floor; omega
-  ·clear * - bd73; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
- ·refine uDxy (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (m:=m) (t:=t) (xx0:=xx0) (yn:=yn) (remG:=(g%16)) (remU:=(u%2)) (H:=H) (oddM:=((m-w)%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  ·clear * - ii; omega
-  ·clear * - bi; omega
-  ·clear * - bn; omega
-  ·clear * - vn; omega
-  ·clear * - iv; omega
-  ·clear * - en; omega
-  ·clear * - eu; omega
-  ·clear * - so; omega
-  ·clear * - an; omega
-  ·clear * - zn; omega
-  ·clear * - ml; omega
-  ·clear * - tl; omega
-  ·clear * - yn₀; omega
-  ·clear * - yn₁; omega
-  ·clear * - rt; omega
-  ·clear * - factor; omega
-  ·clear * - ord; omega
-  ·clear * - lo; omega
-  ·clear * - ; omega
-  ·clear * - gd; omega
-  ·clear * - gd; omega
-  ·clear * - special; by_contra! nope; have lim:=special (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega); omega
-  ·clear * - ge gd; omega
-  ·clear * - zz; omega
-  ·clear * - ve iv ii; omega
-  ·clear * - high; omega
-  ·clear * - high; omega
-  ·clear * - high; omega
-  ·clear * - high iv ii; omega
-  ·clear * - high iv ii; omega
-  ·clear * - ; omega
-  ·clear * - ; omega
-  ·clear * - floor; omega
-  ·clear * - fee; by_contra! nope; have lim:=fee (by omega) (by omega); omega
-  ·clear * - bd73; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-  ·clear * - er gd zd; omega
-
+ .refine uDxv (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (m:=m) (t:=t) (xx0:=xx0) (yn:=yn) (remG:=(g%16)) (remU:=(u%2)) (H:=H) (oddM:=((m-w)%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  .clear * - ii; omega
+  .clear * - bn; omega
+  .clear * - iv; omega
+  .clear * - eu; omega
+  .clear * - rn; omega
+  .clear * - ki; omega
+  .clear * - so; omega
+  .clear * - ml; omega
+  .clear * - lo; omega
+  .clear * - ; omega
+  .clear * - gd; omega
+  .clear * - g0; omega
+  .clear * - wi; omega
+  .clear * - zero; omega
+  .clear * - z3 vn iv ii; omega
+  .clear * - z3 vn iv ii; omega
+  .clear * - zl; omega
+  .clear * - ; omega
+  .clear * - floor; omega
+  .clear * - bd73; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+ .refine uDxw (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (m:=m) (t:=t) (xx0:=xx0) (yn:=yn) (remG:=(g%16)) (remU:=(u%2)) (H:=H) (oddM:=((m-w)%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  .clear * - ii; omega
+  .clear * - bn; omega
+  .clear * - iv; omega
+  .clear * - eu; omega
+  .clear * - so; omega
+  .clear * - zn; omega
+  .clear * - ml; omega
+  .clear * - ord; omega
+  .clear * - lo; omega
+  .clear * - ; omega
+  .clear * - gd; omega
+  .clear * - ge gd; omega
+  .clear * - far; omega
+  .clear * - far; omega
+  .clear * - far; omega
+  .clear * - ; omega
+  .clear * - floor; omega
+  .clear * - fee; by_contra! nope; have lim:=fee (by omega) (by omega); omega
+  .clear * - bd73; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+ .refine uDxx (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (m:=m) (t:=t) (xx0:=xx0) (yn:=yn) (remG:=(g%16)) (remU:=(u%2)) (H:=H) (oddM:=((m-w)%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  .clear * - ii; omega
+  .clear * - bn; omega
+  .clear * - iv; omega
+  .clear * - eu; omega
+  .clear * - rn; omega
+  .clear * - so; omega
+  .clear * - zn; omega
+  .clear * - ml; omega
+  .clear * - ord; omega
+  .clear * - gd; omega
+  .clear * - ge gd; omega
+  .clear * - zz; omega
+  .clear * - ve iv ii; omega
+  .clear * - near; omega
+  .clear * - near; omega
+  .clear * - near iv ii; omega
+  .clear * - ; omega
+  .clear * - floor; omega
+  .clear * - bd73; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+ .refine uDxy (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (m:=m) (t:=t) (xx0:=xx0) (yn:=yn) (remG:=(g%16)) (remU:=(u%2)) (H:=H) (oddM:=((m-w)%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  .clear * - ii; omega
+  .clear * - bi; omega
+  .clear * - bn; omega
+  .clear * - vn; omega
+  .clear * - iv; omega
+  .clear * - en; omega
+  .clear * - eu; omega
+  .clear * - so; omega
+  .clear * - an; omega
+  .clear * - zn; omega
+  .clear * - ml; omega
+  .clear * - tl; omega
+  .clear * - yn₀; omega
+  .clear * - yn₁; omega
+  .clear * - rt; omega
+  .clear * - factor; omega
+  .clear * - ord; omega
+  .clear * - lo; omega
+  .clear * - ; omega
+  .clear * - gd; omega
+  .clear * - gd; omega
+  .clear * - special; by_contra! nope; have lim:=special (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega); omega
+  .clear * - ge gd; omega
+  .clear * - zz; omega
+  .clear * - ve iv ii; omega
+  .clear * - high; omega
+  .clear * - high; omega
+  .clear * - high; omega
+  .clear * - high iv ii; omega
+  .clear * - high iv ii; omega
+  .clear * - ; omega
+  .clear * - ; omega
+  .clear * - floor; omega
+  .clear * - fee; by_contra! nope; have lim:=fee (by omega) (by omega); omega
+  .clear * - bd73; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
+  .clear * - er gd zd; omega
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsF3PayNon73

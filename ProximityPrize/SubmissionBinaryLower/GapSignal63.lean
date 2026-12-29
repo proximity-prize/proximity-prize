@@ -10,28 +10,20 @@ open scoped Classical
 set_option maxHeartbeats 1100000
 set_option maxRecDepth 4000
 local notation "I" => BinaryIRSProfile.Index
-
-/-- Upper bound on the number of missing agreements after removing the locations of order zero. -/
 noncomputable def u0P (D:ubN) :=
- min D.n0 ((317461 + 2*D.n3 - (D.W_F + 1 - 5*wY))/4)
-
-theorem uAe6 (D:ubN) : u0P D ≤ D.n0 := min_le_left _ _
-
+ min D.n0 ((318051 + 2*D.n3 - (D.W_F + 1 - 5*wY))/4)
+theorem uAe6 (D:ubN) : u0P D <= D.n0 := min_le_left _ _
 theorem uCHw (D:ubN) :
-  u0P D=0 ∨ 4*u0P D + (D.W_F + 1 - 5*wY) ≤ 317461 + 2*D.n3 := by
+  u0P D=0 \/ 4*u0P D + (D.W_F + 1 - 5*wY) <= 318051 + 2*D.n3 := by
  unfold u0P
  omega
-
-/-- Keep a witness to the original agreements, so the scalar argument
-can account for their orders even after the zero-order sites are removed. -/
 def uzw (D:ubN) (F:Finset I):Prop:=
- 1476820≤(F \ (Finset.univ.filter fun i=>D.k i=0)).card+u0P D ∧
- ∃A:Finset I,1476820≤A.card ∧ G_val D.W_F D.k A<81301 ∧
+ 1476740<=(F \ (Finset.univ.filter fun i=>D.k i=0)).card+u0P D /\
+ ∃A:Finset I,1476740<=A.card /\ G_val D.W_F D.k A<82131 /\
   ∀i∈A,D.k i≠0→i∈F
-
 theorem uAe8 (D:ubN) (A F:Finset I)
-  (many:1476820≤A.card)
-  (gap:G_val D.W_F D.k A<81301)
+  (many:1476740<=A.card)
+  (gap:G_val D.W_F D.k A<82131)
   (covers:∀i∈A,D.k i≠0→i∈F):
   uzw D F:=by
  refine ⟨?_,A,many,gap,covers⟩
@@ -40,15 +32,15 @@ theorem uAe8 (D:ubN) (A F:Finset I)
  let A₀:=A.filter fun i=>D.k i=0
  let A₁:=A.filter fun i=>D.k i=1
  let A₂:=A.filter fun i=>D.k i=2
- let A₃:=A.filter fun i=>3≤D.k i
- have a0:A₀.card≤D.n0:=by
+ let A₃:=A.filter fun i=>3<=D.k i
+ have a0:A₀.card<=D.n0:=by
   unfold n0 <;> apply Finset.card_le_card <;> intro i hi <;> exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hi).2⟩
- have a3:A₃.card≤D.n3:=by
+ have a3:A₃.card<=D.n3:=by
   unfold n3 <;> apply Finset.card_le_card <;> intro i hi <;> exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hi).2⟩
  have ss:A₁∪A₂∪A₃⊆F\Z₀:=by
   intro i hi
   simp only [A₁,A₂,A₃,Finset.mem_union,Finset.mem_filter] at hi
-  have g:i∈A∧D.k i≠0:=by rcases hi with (⟨m,k⟩|⟨m,k⟩)|⟨m,k⟩<;>exact ⟨m,by omega⟩
+  have g:i∈A/\D.k i≠0:=by rcases hi with (⟨m,k⟩|⟨m,k⟩)|⟨m,k⟩<;>exact ⟨m,by omega⟩
   exact Finset.mem_sdiff.mpr ⟨covers i g.1 g.2,fun h=>g.2 (Finset.mem_filter.mp h).2⟩
  have dj:Disjoint A₁ A₂:=by
   apply Finset.disjoint_left.mpr
@@ -66,497 +58,642 @@ theorem uAe8 (D:ubN) (A F:Finset I)
  have whole:A⊆A₀∪(F\Z₀):=by
   intro i hi
   by_cases h:D.k i=0
-  ·exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hi,h⟩)
+  .exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hi,h⟩)
   exact Finset.mem_union_right _ (Finset.mem_sdiff.mpr ⟨covers i hi h,fun g=>h (Finset.mem_filter.mp g).2⟩)
  have n:=many.trans ((Finset.card_le_card whole).trans (Finset.card_union_le _ _))
- change (D.W_F:ℤ)-((1048574:ℕ):ℤ)-((A₁.card+3*A₂.card+5*A₃.card:ℕ):ℤ)+(A₀.card:ℤ)<81301 at gap
- change 1476820≤(F\Z₀).card + min D.n0 ((317461 + 2*D.n3 - (D.W_F+1-5*1048575))/4)
- have hw:D.W_F+1≥5*1048575:=D.hWF_lo
+ change (D.W_F:ℤ)-((1048574:ℕ):ℤ)-((A₁.card+3*A₂.card+5*A₃.card:ℕ):ℤ)+(A₀.card:ℤ)<82131 at gap
+ change 1476740<=(F\Z₀).card + min D.n0 ((318051 + 2*D.n3 - (D.W_F+1-5*1048575))/4)
+ have hw:D.W_F+1>=5*1048575:=D.hWF_lo
  omega
 end ProximityPrize.SubmissionBinaryLower.ubQ.ub2
 end ProofsGapSignal63
-
 section ProofsUnitTickets72x0
 namespace ProximityPrize.SubmissionBinaryLower.ucD.uc3
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 6000
-private theorem uDza : ulC 458037 505127 12000000000000000 0:=by
- refine udZ 2097152 8000 459 432397 527394 4590000 673 41565 267458 (by decide +kernel) ?_
- refine udZ 2089151 16500 444 428147 550550 4383993 736 59563 263230 (by decide +kernel) ?_
+private theorem uDza : ulC 457695 505876 12000000000000000 0:=by
+ refine unroll77 8334 458 676 42382 ?_
+ refine unroll77 16500 443 742 61186 ?_
  exact unZ
-private theorem uDzb : ulC 459207 503037 12000000000000000 0:=by
- refine udZ 2097152 7957 460 432418 525188 4600000 669 40510 267484 (by decide +kernel) ?_
- refine udZ 2089194 16500 445 428147 548461 4394294 731 58218 263225 (by decide +kernel) ?_
+private theorem uDzb : ulC 458514 504476 12000000000000000 0:=by
+ refine unroll77 8143 459 673 41509 ?_
+ refine unroll77 16500 444 737 59741 ?_
  exact unZ
-private theorem uDzc : ulC 460422 500673 12000000000000000 0:=by
- refine udZ 2097152 7971 461 432411 522863 4610000 666 39647 267475 (by decide +kernel) ?_
- refine udZ 2089180 16500 447 428147 546099 4414196 722 55771 263227 (by decide +kernel) ?_
+private theorem uDzc : ulC 459522 502822 12000000000000000 0:=by
+ refine unroll77 8004 460 670 40615 ?_
+ refine unroll77 16500 446 727 57163 ?_
  exact unZ
-private theorem uDzcr : ulC 461602 498218 12000000000000000 0:=by
- refine udZ 2097152 8001 462 432396 520491 4620000 662 38594 267457 (by decide +kernel) ?_
- refine udZ 2089150 16500 448 428147 543645 4423986 718 54661 263230 (by decide +kernel) ?_
+private theorem uDzcr : ulC 460566 500785 12000000000000000 0:=by
+ refine unroll77 7946 461 666 39682 ?_
+ refine unroll77 16500 447 723 55914 ?_
  exact unZ
-theorem uDzV {l c:ℕ} (lo:0≤c) (hi:c≤118) (s:3*l≤c):uvC l c 12000000000000000:=by
+private theorem uDzcrx77 : ulC 461602 498676 12000000000000000 0:=by
+ refine unroll77 7900 462 663 38754 ?_
+ refine unroll77 16500 448 718 54695 ?_
+ exact unZ
+theorem uDzV {l c:ℕ} (lo:0<=c) (hi:c<=118) (s:3*l<=c):uvC l c 12000000000000000:=by
  refine ⟨⟨_,?_,_,uAmr,by unfold uxU;omega⟩,?_⟩
- ·decide
+ .decide
  intro cap
- refine ⟨(-3302),39,by omega,by omega,?_,?_,?_,?_⟩
- ·exact una (by exact_mod_cast lo) uDza
- ·exact una (by exact_mod_cast lo) uDzb
- ·exact una (by exact_mod_cast lo) uDzc
- ·exact una (by exact_mod_cast lo) uDzcr
-private theorem uDzd : ulC 454735 505077 8000000000000000 0:=by
- refine udZ 2097152 471 455 436161 506816 4550000 709 50639 272135 (by decide +kernel) ?_
- refine udZ 2096680 1115 454 435839 508571 4536696 713 51788 271794 (by decide +kernel) ?_
- refine udZ 2096036 1824 453 435485 510503 4522188 717 52976 271436 (by decide +kernel) ?_
- refine udZ 2095327 2555 452 435119 512494 4507225 721 54183 271072 (by decide +kernel) ?_
- refine udZ 2094596 3292 451 434751 514502 4492108 726 55600 270708 (by decide +kernel) ?_
- refine udZ 2093859 4475 449 434159 517725 4466949 733 57698 270066 (by decide +kernel) ?_
- refine udZ 2092676 5823 447 433485 521398 4438668 742 60311 269381 (by decide +kernel) ?_
- refine udZ 2091328 7226 445 432784 525221 4409232 752 63186 268683 (by decide +kernel) ?_
- refine udZ 2089925 9079 442 431857 530269 4369411 766 67204 267713 (by decide +kernel) ?_
- refine udZ 2088072 11092 439 430851 535753 4326440 782 71787 266704 (by decide +kernel) ?_
- refine udZ 2086059 13588 435 429603 542553 4272349 803 77813 265417 (by decide +kernel) ?_
- refine udZ 2083563 16256 431 428269 549822 4214877 827 84692 264087 (by decide +kernel) ?_
- refine udZ 2080895 16500 426 428147 550482 4146201 870 96751 264275 (by decide +kernel) ?_
+ refine ⟨(-3302),39,by omega,by omega,?_,?_,?_,?_,?_⟩
+ .exact una (by exact_mod_cast lo) uDza
+ .exact una (by exact_mod_cast lo) uDzb
+ .exact una (by exact_mod_cast lo) uDzc
+ .exact una (by exact_mod_cast lo) uDzcr
+ .exact una (by exact_mod_cast lo) uDzcrx77
+private theorem uDzd : ulC 454393 505826 8000000000000000 0:=by
+ refine unroll77 298 455 710 50828 ?_
+ refine unroll77 874 454 713 51816 ?_
+ refine unroll77 1556 453 717 53002 ?_
+ refine unroll77 2276 452 722 54280 ?_
+ refine unroll77 3009 451 726 55604 ?_
+ refine unroll77 4191 449 734 57825 ?_
+ refine unroll77 5539 447 743 60440 ?_
+ refine unroll77 6942 445 753 63273 ?_
+ refine unroll77 8796 442 766 67223 ?_
+ refine unroll77 10809 439 782 71746 ?_
+ refine unroll77 13305 435 803 77760 ?_
+ refine unroll77 15974 431 827 84672 ?_
+ refine unroll77 16500 426 869 96497 ?_
  exact unZ
-private theorem uDze : ulC 455905 502987 8000000000000000 0:=by
- refine udZ 2097152 493 456 436150 504787 4560000 705 49530 272121 (by decide +kernel) ?_
- refine udZ 2096658 690 456 436052 505324 4556542 706 49825 272063 (by decide +kernel) ?_
- refine udZ 2096461 1227 455 435783 506787 4545163 709 50718 271753 (by decide +kernel) ?_
- refine udZ 2095924 1896 454 435449 508610 4531404 713 51880 271406 (by decide +kernel) ?_
- refine udZ 2095255 2614 453 435090 510566 4516721 717 53073 271045 (by decide +kernel) ?_
- refine udZ 2094537 3348 452 434723 512566 4501695 722 54482 270681 (by decide +kernel) ?_
- refine udZ 2093803 4534 450 434130 515797 4476557 729 56571 270037 (by decide +kernel) ?_
- refine udZ 2092617 5887 448 433453 519483 4448255 738 59173 269348 (by decide +kernel) ?_
- refine udZ 2091264 7296 446 432749 523322 4418784 748 62037 268648 (by decide +kernel) ?_
- refine udZ 2089855 9155 443 431819 528387 4378921 761 65836 267675 (by decide +kernel) ?_
- refine udZ 2087996 11173 440 430810 533885 4335908 777 70400 266662 (by decide +kernel) ?_
- refine udZ 2085978 13674 436 429560 540699 4281782 797 76195 265374 (by decide +kernel) ?_
- refine udZ 2083477 16345 432 428224 547976 4224275 821 83043 264042 (by decide +kernel) ?_
- refine udZ 2080806 16500 427 428147 548393 4155578 864 95066 264286 (by decide +kernel) ?_
+private theorem uDze : ulC 455212 504426 8000000000000000 0:=by
+ refine unroll77 162 456 706 49822 ?_
+ refine unroll77 686 455 709 50709 ?_
+ refine unroll77 1350 454 713 51843 ?_
+ refine unroll77 2067 453 717 53087 ?_
+ refine unroll77 2801 452 722 54389 ?_
+ refine unroll77 3538 451 726 55728 ?_
+ refine unroll77 4722 449 734 57955 ?_
+ refine unroll77 6069 447 743 60577 ?_
+ refine unroll77 7472 445 753 63413 ?_
+ refine unroll77 9324 442 767 67371 ?_
+ refine unroll77 11336 439 782 71903 ?_
+ refine unroll77 13832 435 803 77927 ?_
+ refine unroll77 16500 431 828 84854 ?_
  exact unZ
-private theorem uDzf : ulC 457120 500623 8000000000000000 0:=by
- refine udZ 2097152 113 458 436340 501390 4580000 698 47573 272358 (by decide +kernel) ?_
- refine udZ 2097038 622 457 436086 502776 4569202 701 48442 272056 (by decide +kernel) ?_
- refine udZ 2096529 1286 456 435754 504585 4555639 705 49589 271708 (by decide +kernel) ?_
- refine udZ 2095865 2008 455 435393 506552 4540991 709 50771 271344 (by decide +kernel) ?_
- refine udZ 2095143 2750 454 435022 508574 4525937 713 51969 270975 (by decide +kernel) ?_
- refine udZ 2094401 3496 453 434649 510607 4510743 718 53377 270606 (by decide +kernel) ?_
- refine udZ 2093655 4690 451 434052 513859 4485521 725 55459 269959 (by decide +kernel) ?_
- refine udZ 2092461 6051 449 433371 517568 4457163 734 58052 269267 (by decide +kernel) ?_
- refine udZ 2091100 7466 447 432664 521423 4427636 743 60704 268563 (by decide +kernel) ?_
- refine udZ 2089685 9332 444 431731 526507 4387731 757 64690 267587 (by decide +kernel) ?_
- refine udZ 2087819 11356 441 430719 532021 4344669 772 69032 266572 (by decide +kernel) ?_
- refine udZ 2085795 13862 437 429466 538848 4290501 792 74803 265281 (by decide +kernel) ?_
- refine udZ 2083289 16500 433 428147 546035 4232959 816 81631 263971 (by decide +kernel) ?_
+private theorem uDzf : ulC 456220 502772 8000000000000000 0:=by
+ refine unroll77 82 457 703 48790 ?_
+ refine unroll77 116 457 703 48842 ?_
+ refine unroll77 129 457 703 48862 ?_
+ refine unroll77 594 456 705 49644 ?_
+ refine unroll77 780 456 706 49939 ?_
+ refine unroll77 1312 455 710 50842 ?_
+ refine unroll77 1979 454 713 51983 ?_
+ refine unroll77 2696 453 718 53234 ?_
+ refine unroll77 3430 452 722 54538 ?_
+ refine unroll77 4168 451 727 55878 ?_
+ refine unroll77 5350 449 735 58113 ?_
+ refine unroll77 6696 447 744 60739 ?_
+ refine unroll77 8097 445 753 63580 ?_
+ refine unroll77 9948 442 767 67545 ?_
+ refine unroll77 11959 439 783 72086 ?_
+ refine unroll77 14453 435 804 78126 ?_
+ refine unroll77 16500 431 831 85691 ?_
  exact unZ
-private theorem uDzfr : ulC 458300 498168 8000000000000000 0:=by
- refine udZ 2097152 211 459 436291 499203 4590000 694 46470 272297 (by decide +kernel) ?_
- refine udZ 2096940 761 458 436016 500701 4578516 697 47354 271981 (by decide +kernel) ?_
- refine udZ 2096390 1444 457 435675 502562 4564666 701 48504 271627 (by decide +kernel) ?_
- refine udZ 2095707 2178 456 435308 504562 4549885 705 49684 271258 (by decide +kernel) ?_
- refine udZ 2094973 2928 455 434933 506605 4534747 709 50879 270886 (by decide +kernel) ?_
- refine udZ 2094223 3680 454 434557 508654 4519497 714 52283 270515 (by decide +kernel) ?_
- refine udZ 2093471 4881 452 433956 511926 4494233 721 54357 269864 (by decide +kernel) ?_
- refine udZ 2092270 6248 450 433273 515651 4465826 730 56941 269169 (by decide +kernel) ?_
- refine udZ 2090903 7669 448 432562 519522 4436257 739 59582 268462 (by decide +kernel) ?_
- refine udZ 2089482 9542 445 431626 524625 4396310 752 63351 267483 (by decide +kernel) ?_
- refine udZ 2087609 11572 442 430611 530156 4353199 767 67675 266466 (by decide +kernel) ?_
- refine udZ 2085579 14084 438 429355 536999 4298989 787 73422 265171 (by decide +kernel) ?_
- refine udZ 2083067 16500 433 428147 543580 4231405 817 81910 263999 (by decide +kernel) ?_
+private theorem uDzfr : ulC 457264 500735 8000000000000000 0:=by
+ refine unroll77 87 458 699 47713 ?_
+ refine unroll77 122 458 699 47768 ?_
+ refine unroll77 137 458 699 47789 ?_
+ refine unroll77 143 458 699 47798 ?_
+ refine unroll77 146 458 699 47802 ?_
+ refine unroll77 609 457 702 48565 ?_
+ refine unroll77 794 457 703 48855 ?_
+ refine unroll77 1328 456 706 49744 ?_
+ refine unroll77 1999 455 709 50869 ?_
+ refine unroll77 2720 454 714 52103 ?_
+ refine unroll77 3459 453 718 53390 ?_
+ refine unroll77 4200 452 723 54713 ?_
+ refine unroll77 5388 450 730 56915 ?_
+ refine unroll77 6740 448 739 59506 ?_
+ refine unroll77 8148 446 749 62308 ?_
+ refine unroll77 10005 443 762 66216 ?_
+ refine unroll77 12022 440 778 70691 ?_
+ refine unroll77 14520 436 799 76640 ?_
+ refine unroll77 16500 432 825 84154 ?_
  exact unZ
-theorem uAnC {l c:ℕ} (lo:0≤c) (hi:c≤118) (s:8*l≤c):uvC l c 8000000000000000:=by
+private theorem uDzfrx77 : ulC 458300 498626 8000000000000000 0:=by
+ refine unroll77 106 459 695 46643 ?_
+ refine unroll77 149 459 695 46707 ?_
+ refine unroll77 166 459 695 46735 ?_
+ refine unroll77 638 458 698 47494 ?_
+ refine unroll77 828 458 699 47784 ?_
+ refine unroll77 1366 457 702 48664 ?_
+ refine unroll77 2042 456 705 49774 ?_
+ refine unroll77 2768 455 710 50992 ?_
+ refine unroll77 3511 454 714 52262 ?_
+ refine unroll77 4708 452 721 54395 ?_
+ refine unroll77 6074 450 730 56906 ?_
+ refine unroll77 7496 448 739 59625 ?_
+ refine unroll77 9369 445 752 63413 ?_
+ refine unroll77 11400 442 767 67749 ?_
+ refine unroll77 13912 438 788 73505 ?_
+ refine unroll77 16500 434 811 80198 ?_
+ exact unZ
+theorem uAnC {l c:ℕ} (lo:0<=c) (hi:c<=118) (s:8*l<=c):uvC l c 8000000000000000:=by
  refine ⟨⟨_,?_,_,uBPJ,by unfold uxU;omega⟩,?_⟩
- ·decide
+ .decide
  intro cap
- refine ⟨(0),14,by omega,by omega,?_,?_,?_,?_⟩
- ·exact una (by exact_mod_cast lo) uDzd
- ·exact una (by exact_mod_cast lo) uDze
- ·exact una (by exact_mod_cast lo) uDzf
- ·exact una (by exact_mod_cast lo) uDzfr
-private theorem uDzX : ulC 454735 505055 8000000000000000 0:=by
- refine udZ 2097152 476 455 436159 506808 4550000 709 50638 272132 (by decide +kernel) ?_
- refine udZ 2096675 1122 454 435836 508568 4536661 713 51789 271791 (by decide +kernel) ?_
- refine udZ 2096029 1832 453 435481 510503 4522139 717 52977 271432 (by decide +kernel) ?_
- refine udZ 2095319 2564 452 435115 512497 4507169 721 54184 271068 (by decide +kernel) ?_
- refine udZ 2094587 3300 451 434747 514502 4492045 726 55601 270704 (by decide +kernel) ?_
- refine udZ 2093851 4483 449 434155 517725 4466893 733 57699 270062 (by decide +kernel) ?_
- refine udZ 2092668 5831 447 433481 521398 4438612 743 60515 269377 (by decide +kernel) ?_
- refine udZ 2091320 7234 445 432780 525220 4409176 752 63187 268679 (by decide +kernel) ?_
- refine udZ 2089917 9087 442 431853 530269 4369355 766 67205 267709 (by decide +kernel) ?_
- refine udZ 2088064 11100 439 430847 535753 4326384 782 71788 266700 (by decide +kernel) ?_
- refine udZ 2086051 13596 435 429599 542553 4272293 803 77814 265413 (by decide +kernel) ?_
- refine udZ 2083555 16264 431 428265 549822 4214821 827 84693 264083 (by decide +kernel) ?_
- refine udZ 2080887 16500 426 428147 550460 4146145 870 96754 264276 (by decide +kernel) ?_
+ refine ⟨(0),14,by omega,by omega,?_,?_,?_,?_,?_⟩
+ .exact una (by exact_mod_cast lo) uDzd
+ .exact una (by exact_mod_cast lo) uDze
+ .exact una (by exact_mod_cast lo) uDzf
+ .exact una (by exact_mod_cast lo) uDzfr
+ .exact una (by exact_mod_cast lo) uDzfrx77
+private theorem uDzX : ulC 454393 505804 8000000000000000 0:=by
+ refine unroll77 304 455 710 50824 ?_
+ refine unroll77 881 454 713 51816 ?_
+ refine unroll77 1564 453 717 53003 ?_
+ refine unroll77 2285 452 722 54280 ?_
+ refine unroll77 3018 451 726 55607 ?_
+ refine unroll77 4200 449 734 57829 ?_
+ refine unroll77 5548 447 743 60444 ?_
+ refine unroll77 6951 445 753 63275 ?_
+ refine unroll77 8805 442 766 67224 ?_
+ refine unroll77 10818 439 782 71749 ?_
+ refine unroll77 13314 435 803 77763 ?_
+ refine unroll77 15983 431 827 84674 ?_
+ refine unroll77 16500 426 869 96510 ?_
  exact unZ
-private theorem uDzY : ulC 455905 502965 8000000000000000 0:=by
- refine udZ 2097152 498 456 436148 504779 4560000 705 49530 272118 (by decide +kernel) ?_
- refine udZ 2096653 697 456 436048 505322 4556507 706 49826 272058 (by decide +kernel) ?_
- refine udZ 2096454 1235 455 435779 506787 4545114 709 50718 271749 (by decide +kernel) ?_
- refine udZ 2095916 1904 454 435445 508610 4531348 713 51881 271402 (by decide +kernel) ?_
- refine udZ 2095247 2622 453 435086 510566 4516665 717 53074 271041 (by decide +kernel) ?_
- refine udZ 2094529 3356 452 434719 512566 4501639 722 54483 270677 (by decide +kernel) ?_
- refine udZ 2093795 4542 450 434126 515797 4476501 729 56572 270033 (by decide +kernel) ?_
- refine udZ 2092609 5895 448 433449 519483 4448199 738 59174 269344 (by decide +kernel) ?_
- refine udZ 2091256 7304 446 432745 523322 4418728 748 62038 268644 (by decide +kernel) ?_
- refine udZ 2089847 9163 443 431815 528387 4378865 761 65837 267671 (by decide +kernel) ?_
- refine udZ 2087988 11182 440 430806 533888 4335852 777 70401 266659 (by decide +kernel) ?_
- refine udZ 2085969 13682 436 429556 540699 4281719 797 76196 265370 (by decide +kernel) ?_
- refine udZ 2083469 16353 432 428220 547976 4224219 821 83045 264038 (by decide +kernel) ?_
- refine udZ 2080798 16500 427 428147 548371 4155522 864 95069 264287 (by decide +kernel) ?_
+private theorem uDzY : ulC 455212 504404 8000000000000000 0:=by
+ refine unroll77 167 456 706 49817 ?_
+ refine unroll77 692 455 709 50709 ?_
+ refine unroll77 1358 454 713 51843 ?_
+ refine unroll77 2075 453 717 53089 ?_
+ refine unroll77 2809 452 722 54391 ?_
+ refine unroll77 3547 451 726 55728 ?_
+ refine unroll77 4730 449 734 57958 ?_
+ refine unroll77 6078 447 743 60579 ?_
+ refine unroll77 7480 445 753 63416 ?_
+ refine unroll77 9333 442 767 67372 ?_
+ refine unroll77 11345 439 782 71904 ?_
+ refine unroll77 13840 435 803 77931 ?_
+ refine unroll77 16500 431 828 84865 ?_
  exact unZ
-private theorem uDzZ : ulC 457120 500601 8000000000000000 0:=by
- refine udZ 2097152 118 458 436338 501381 4580000 698 47573 272356 (by decide +kernel) ?_
- refine udZ 2097033 628 457 436083 502770 4569167 701 48443 272053 (by decide +kernel) ?_
- refine udZ 2096523 1292 456 435751 504579 4555597 705 49590 271705 (by decide +kernel) ?_
- refine udZ 2095859 2015 455 435389 506549 4540949 709 50772 271339 (by decide +kernel) ?_
- refine udZ 2095136 2758 454 435018 508574 4525888 713 51970 270971 (by decide +kernel) ?_
- refine udZ 2094393 3504 453 434645 510606 4510687 718 53378 270602 (by decide +kernel) ?_
- refine udZ 2093647 4699 451 434047 513862 4485465 725 55460 269954 (by decide +kernel) ?_
- refine udZ 2092452 6060 449 433367 517570 4457100 734 58054 269263 (by decide +kernel) ?_
- refine udZ 2091091 7474 447 432660 521423 4427573 743 60705 268560 (by decide +kernel) ?_
- refine udZ 2089677 9340 444 431727 526506 4387675 757 64691 267583 (by decide +kernel) ?_
- refine udZ 2087811 11364 441 430715 532021 4344613 772 69033 266569 (by decide +kernel) ?_
- refine udZ 2085787 13870 437 429462 538848 4290445 792 74804 265277 (by decide +kernel) ?_
- refine udZ 2083281 16500 433 428147 546013 4232903 816 81633 263972 (by decide +kernel) ?_
+private theorem uDzZ : ulC 456220 502750 8000000000000000 0:=by
+ refine unroll77 87 457 703 48786 ?_
+ refine unroll77 122 457 703 48841 ?_
+ refine unroll77 597 456 705 49635 ?_
+ refine unroll77 786 456 706 49937 ?_
+ refine unroll77 1320 455 710 50843 ?_
+ refine unroll77 1987 454 713 51985 ?_
+ refine unroll77 2704 453 718 53236 ?_
+ refine unroll77 3438 452 722 54540 ?_
+ refine unroll77 4176 451 727 55880 ?_
+ refine unroll77 5358 449 735 58115 ?_
+ refine unroll77 6704 447 744 60741 ?_
+ refine unroll77 8105 445 753 63582 ?_
+ refine unroll77 9956 442 767 67548 ?_
+ refine unroll77 11967 439 783 72088 ?_
+ refine unroll77 14461 435 804 78128 ?_
+ refine unroll77 16500 431 831 85702 ?_
  exact unZ
-private theorem uDzZr : ulC 458300 498146 8000000000000000 0:=by
- refine udZ 2097152 216 459 436289 499194 4590000 694 46470 272294 (by decide +kernel) ?_
- refine udZ 2096935 768 458 436013 500698 4578481 697 47355 271978 (by decide +kernel) ?_
- refine udZ 2096383 1452 457 435671 502562 4564617 701 48505 271623 (by decide +kernel) ?_
- refine udZ 2095699 2186 456 435304 504562 4549829 705 49685 271254 (by decide +kernel) ?_
- refine udZ 2094965 2936 455 434929 506605 4534691 709 50880 270882 (by decide +kernel) ?_
- refine udZ 2094215 3688 454 434553 508654 4519441 714 52284 270511 (by decide +kernel) ?_
- refine udZ 2093463 4889 452 433952 511926 4494177 721 54358 269860 (by decide +kernel) ?_
- refine udZ 2092262 6256 450 433269 515650 4465770 730 56942 269165 (by decide +kernel) ?_
- refine udZ 2090895 7677 448 432558 519522 4436201 739 59583 268458 (by decide +kernel) ?_
- refine udZ 2089474 9550 445 431622 524625 4396254 752 63352 267479 (by decide +kernel) ?_
- refine udZ 2087601 11580 442 430607 530156 4353143 767 67676 266462 (by decide +kernel) ?_
- refine udZ 2085571 14092 438 429351 536999 4298933 787 73423 265167 (by decide +kernel) ?_
- refine udZ 2083059 16500 433 428147 543558 4231349 817 81912 264000 (by decide +kernel) ?_
+private theorem uDzZr : ulC 457264 500713 8000000000000000 0:=by
+ refine unroll77 92 458 699 47711 ?_
+ refine unroll77 130 458 699 47767 ?_
+ refine unroll77 145 458 699 47790 ?_
+ refine unroll77 151 458 699 47800 ?_
+ refine unroll77 616 457 702 48564 ?_
+ refine unroll77 802 457 703 48856 ?_
+ refine unroll77 1337 456 706 49745 ?_
+ refine unroll77 2008 455 709 50871 ?_
+ refine unroll77 2729 454 714 52104 ?_
+ refine unroll77 3468 453 718 53392 ?_
+ refine unroll77 4209 452 723 54715 ?_
+ refine unroll77 5396 450 730 56918 ?_
+ refine unroll77 6749 448 739 59507 ?_
+ refine unroll77 8156 446 749 62311 ?_
+ refine unroll77 10013 443 762 66218 ?_
+ refine unroll77 12030 440 778 70693 ?_
+ refine unroll77 14528 436 799 76642 ?_
+ refine unroll77 16500 432 825 84165 ?_
  exact unZ
-theorem uDzW {l c:ℕ} (lo:0≤c) (hi:c≤118) (s:36*l≤c):uvC l c 8000000000000000:=by
+private theorem uDzZrx77 : ulC 458300 498604 8000000000000000 0:=by
+ refine unroll77 111 459 695 46639 ?_
+ refine unroll77 156 459 695 46708 ?_
+ refine unroll77 174 459 695 46735 ?_
+ refine unroll77 646 458 698 47496 ?_
+ refine unroll77 836 458 699 47785 ?_
+ refine unroll77 1374 457 702 48666 ?_
+ refine unroll77 2050 456 705 49776 ?_
+ refine unroll77 2776 455 710 50994 ?_
+ refine unroll77 3520 454 714 52265 ?_
+ refine unroll77 4717 452 721 54396 ?_
+ refine unroll77 6083 450 730 56907 ?_
+ refine unroll77 7504 448 739 59628 ?_
+ refine unroll77 9377 445 752 63415 ?_
+ refine unroll77 11408 442 767 67752 ?_
+ refine unroll77 13920 438 788 73508 ?_
+ refine unroll77 16500 434 811 80208 ?_
+ exact unZ
+theorem uDzW {l c:ℕ} (lo:0<=c) (hi:c<=118) (s:36*l<=c):uvC l c 8000000000000000:=by
  refine ⟨⟨_,?_,_,uBPJ,by unfold uxU;omega⟩,?_⟩
- ·decide
+ .decide
  intro cap
- refine ⟨(0),3,by omega,by omega,?_,?_,?_,?_⟩
- ·exact una (by exact_mod_cast lo) uDzX
- ·exact una (by exact_mod_cast lo) uDzY
- ·exact una (by exact_mod_cast lo) uDzZ
- ·exact una (by exact_mod_cast lo) uDzZr
-private theorem uDzl : ulC 459687 505167 12000000000000000 119:=by
- refine udZ 2097033 7540 460 432627 526182 4599167 671 40963 267758 (by decide +kernel) ?_
- refine udZ 2089611 16500 447 428147 550593 4417213 721 55463 263172 (by decide +kernel) ?_
+ refine ⟨(0),3,by omega,by omega,?_,?_,?_,?_,?_⟩
+ .exact una (by exact_mod_cast lo) uDzX
+ .exact una (by exact_mod_cast lo) uDzY
+ .exact una (by exact_mod_cast lo) uDzZ
+ .exact una (by exact_mod_cast lo) uDzZr
+ .exact una (by exact_mod_cast lo) uDzZrx77
+private theorem uDzl : ulC 459345 505916 12000000000000000 119:=by
+ refine unroll77 7376 460 672 41097 ?_
+ refine unroll77 16500 447 721 55358 ?_
  exact unZ
-private theorem uDzm : ulC 460857 503077 12000000000000000 119:=by
- refine udZ 2097033 7496 461 432649 523973 4609167 667 39910 267785 (by decide +kernel) ?_
- refine udZ 2089655 16500 448 428147 548504 4427521 716 54138 263167 (by decide +kernel) ?_
+private theorem uDzm : ulC 460164 504516 12000000000000000 119:=by
+ refine unroll77 7684 460 671 40908 ?_
+ refine unroll77 16500 447 722 55659 ?_
  exact unZ
-private theorem uDzn : ulC 462072 500713 12000000000000000 119:=by
- refine udZ 2097033 7508 462 432643 521642 4619167 664 39049 267778 (by decide +kernel) ?_
- refine udZ 2089643 16500 449 428147 546141 4437437 712 53031 263168 (by decide +kernel) ?_
+private theorem uDzn : ulC 461172 502862 12000000000000000 119:=by
+ refine unroll77 7543 461 668 40021 ?_
+ refine unroll77 16500 448 717 54352 ?_
  exact unZ
-private theorem uDznr : ulC 463252 498258 12000000000000000 119:=by
- refine udZ 2097033 7020 464 432887 517859 4639167 658 37384 268080 (by decide +kernel) ?_
- refine udZ 2090131 16403 451 428195 543424 4460853 703 50521 263166 (by decide +kernel) ?_
- refine udZ 2080748 16500 434 428147 543671 4225172 822 83295 264293 (by decide +kernel) ?_
+private theorem uDznr : ulC 462216 500825 12000000000000000 119:=by
+ refine unroll77 6973 463 662 38451 ?_
+ refine unroll77 16286 450 707 51682 ?_
+ refine unroll77 16500 433 828 84899 ?_
  exact unZ
-theorem uDzg {l c:ℕ} (lo:119≤c) (hi:c≤177) (s:3*l≤c):uvC l c 12000000000000000:=by
+private theorem uDznrx77 : ulC 463252 498716 12000000000000000 119:=by
+ refine unroll77 6921 464 659 37541 ?_
+ refine unroll77 16260 451 703 50537 ?_
+ refine unroll77 16500 434 822 83252 ?_
+ exact unZ
+theorem uDzg {l c:ℕ} (lo:119<=c) (hi:c<=177) (s:3*l<=c):uvC l c 12000000000000000:=by
  refine ⟨⟨_,?_,_,uAmr,by unfold uxU;omega⟩,?_⟩
- ·decide
+ .decide
  intro cap
- refine ⟨(-4952),59,by omega,by omega,?_,?_,?_,?_⟩
- ·exact una (by exact_mod_cast lo) uDzl
- ·exact una (by exact_mod_cast lo) uDzm
- ·exact una (by exact_mod_cast lo) uDzn
- ·exact una (by exact_mod_cast lo) uDznr
-private theorem uDzp : ulC 437842 505093 6300000000000000 119:=by
- refine udZ 2097033 2267 438 435263 511711 4379167 779 70366 271031 (by decide +kernel) ?_
- refine udZ 2094884 4744 434 434025 518460 4324124 800 76441 269767 (by decide +kernel) ?_
- refine udZ 2092407 7330 430 432732 525505 4266785 824 83336 268480 (by decide +kernel) ?_
- refine udZ 2089821 10371 425 431211 533790 4198683 855 92209 266926 (by decide +kernel) ?_
- refine udZ 2086780 13585 420 429604 542546 4127396 890 102267 265326 (by decide +kernel) ?_
- refine udZ 2083566 16500 414 428147 550486 4044898 940 116476 263936 (by decide +kernel) ?_
+ refine ⟨(-4952),59,by omega,by omega,?_,?_,?_,?_,?_⟩
+ .exact una (by exact_mod_cast lo) uDzl
+ .exact una (by exact_mod_cast lo) uDzm
+ .exact una (by exact_mod_cast lo) uDzn
+ .exact una (by exact_mod_cast lo) uDznr
+ .exact una (by exact_mod_cast lo) uDznrx77
+private theorem uDzp : ulC 437500 505842 6300000000000000 119:=by
+ refine unroll77 2089 438 780 70644 ?_
+ refine unroll77 4501 434 801 76586 ?_
+ refine unroll77 7063 430 824 83371 ?_
+ refine unroll77 10095 425 855 92123 ?_
+ refine unroll77 13306 420 890 102264 ?_
+ refine unroll77 16500 414 938 116001 ?_
  exact unZ
-private theorem uDzq : ulC 439012 503003 6300000000000000 119:=by
- refine udZ 2097033 2340 439 435227 509821 4389167 774 68959 270986 (by decide +kernel) ?_
- refine udZ 2094811 4848 435 433973 516654 4333613 795 75024 269712 (by decide +kernel) ?_
- refine udZ 2092303 7447 431 432673 523735 4276057 818 81687 268420 (by decide +kernel) ?_
- refine udZ 2089704 10492 426 431151 532031 4207864 849 90525 266866 (by decide +kernel) ?_
- refine udZ 2086659 13705 421 429544 540784 4136549 883 100326 265267 (by decide +kernel) ?_
- refine udZ 2083446 16500 415 428147 548397 4054058 933 114502 263951 (by decide +kernel) ?_
+private theorem uDzq : ulC 438319 504442 6300000000000000 119:=by
+ refine unroll77 1998 439 776 69343 ?_
+ refine unroll77 4380 435 796 75115 ?_
+ refine unroll77 6933 431 819 81760 ?_
+ refine unroll77 9962 426 848 90355 ?_
+ refine unroll77 13168 421 883 100313 ?_
+ refine unroll77 16500 415 930 113604 ?_
  exact unZ
-private theorem uDzr : ulC 440227 500639 6300000000000000 119:=by
- refine udZ 2097033 2052 441 435371 506674 4409167 765 66437 271165 (by decide +kernel) ?_
- refine udZ 2095099 4461 437 434166 513237 4355629 785 72181 269915 (by decide +kernel) ?_
- refine udZ 2092690 7029 433 432882 520234 4298766 807 78554 268630 (by decide +kernel) ?_
- refine udZ 2090122 10064 428 431365 528502 4230790 836 86888 267078 (by decide +kernel) ?_
- refine udZ 2087087 13270 423 429762 537237 4159545 870 96598 265482 (by decide +kernel) ?_
- refine udZ 2083881 16500 417 428147 546035 4077103 915 109450 263896 (by decide +kernel) ?_
+private theorem uDzr : ulC 439327 502788 6300000000000000 119:=by
+ refine unroll77 1966 440 771 68010 ?_
+ refine unroll77 4340 436 790 73665 ?_
+ refine unroll77 6893 432 813 80195 ?_
+ refine unroll77 9922 427 842 88646 ?_
+ refine unroll77 13126 422 877 98432 ?_
+ refine unroll77 16500 416 922 111421 ?_
  exact unZ
-private theorem uDzrr : ulC 441407 498184 6300000000000000 119:=by
- refine udZ 2097033 2208 442 435293 504646 4419167 760 65036 271068 (by decide +kernel) ?_
- refine udZ 2094943 4680 438 434057 511380 4364537 780 70789 269800 (by decide +kernel) ?_
- refine udZ 2092471 7694 433 432550 519591 4297233 806 78294 268246 (by decide +kernel) ?_
- refine udZ 2089457 10891 428 430951 528301 4226135 836 86943 266650 (by decide +kernel) ?_
- refine udZ 2086260 14576 422 429109 538341 4143756 875 98111 264781 (by decide +kernel) ?_
- refine udZ 2082575 16500 416 428147 543579 4057961 931 113921 264062 (by decide +kernel) ?_
+private theorem uDzrr : ulC 440371 500751 6300000000000000 119:=by
+ refine unroll77 2025 441 766 66620 ?_
+ refine unroll77 4424 437 785 72234 ?_
+ refine unroll77 6988 433 808 78683 ?_
+ refine unroll77 10022 428 837 87007 ?_
+ refine unroll77 13228 423 870 96634 ?_
+ refine unroll77 16500 417 915 109523 ?_
  exact unZ
-theorem uDzo {l c:ℕ} (lo:119≤c) (hi:c≤177) (s:8*l≤c):uvC l c 6300000000000000:=by
+private theorem uDzrrx77 : ulC 441407 498642 6300000000000000 119:=by
+ refine unroll77 2099 442 761 65240 ?_
+ refine unroll77 4530 438 780 70824 ?_
+ refine unroll77 7110 434 802 77197 ?_
+ refine unroll77 10150 429 831 85403 ?_
+ refine unroll77 13356 424 864 94880 ?_
+ refine unroll77 16500 418 909 107700 ?_
+ exact unZ
+theorem uDzo {l c:ℕ} (lo:119<=c) (hi:c<=177) (s:8*l<=c):uvC l c 6300000000000000:=by
  refine ⟨⟨_,?_,_,uDim,by unfold uxU;omega⟩,?_⟩
- ·decide
+ .decide
  intro cap
- refine ⟨(16893),22,by omega,by omega,?_,?_,?_,?_⟩
- ·exact una (by exact_mod_cast lo) uDzp
- ·exact una (by exact_mod_cast lo) uDzq
- ·exact una (by exact_mod_cast lo) uDzr
- ·exact una (by exact_mod_cast lo) uDzrr
-private theorem uDzi : ulC 428365 505057 5064000000000000 119:=by
- refine udZ 2097033 668 429 436063 507307 4289167 833 85426 272028 (by decide +kernel) ?_
- refine udZ 2096483 1271 428 435761 508950 4275317 839 87171 271722 (by decide +kernel) ?_
- refine udZ 2095880 1893 427 435450 510645 4261096 845 88938 271413 (by decide +kernel) ?_
- refine udZ 2095258 2929 425 434932 513467 4236742 856 92126 270848 (by decide +kernel) ?_
- refine udZ 2094222 3705 424 434544 515581 4219490 865 94675 270498 (by decide +kernel) ?_
- refine udZ 2093446 4797 422 433998 518556 4194058 877 98165 269919 (by decide +kernel) ?_
- refine udZ 2092354 6004 420 433395 521844 4166414 891 102206 269310 (by decide +kernel) ?_
- refine udZ 2091147 7256 418 432769 525255 4137965 906 106533 268688 (by decide +kernel) ?_
- refine udZ 2089895 8528 416 432133 528721 4109201 922 111132 268059 (by decide +kernel) ?_
- refine udZ 2088623 9812 414 431491 532219 4080297 939 116000 267426 (by decide +kernel) ?_
- refine udZ 2087339 11525 411 430634 536886 4041309 963 122860 266529 (by decide +kernel) ?_
- refine udZ 2085626 13410 408 429692 542021 3999318 990 130615 265582 (by decide +kernel) ?_
- refine udZ 2083741 15379 405 428707 547386 3956123 1020 139207 264605 (by decide +kernel) ?_
- refine udZ 2081772 16500 401 428147 550437 3902340 1068 152935 264163 (by decide +kernel) ?_
+ refine ⟨(16893),22,by omega,by omega,?_,?_,?_,?_,?_⟩
+ .exact una (by exact_mod_cast lo) uDzp
+ .exact una (by exact_mod_cast lo) uDzq
+ .exact una (by exact_mod_cast lo) uDzr
+ .exact una (by exact_mod_cast lo) uDzrr
+ .exact una (by exact_mod_cast lo) uDzrrx77
+private theorem uDzi : ulC 428023 505806 5064000000000000 119:=by
+ refine unroll77 895 428 838 86849 ?_
+ refine unroll77 1578 427 845 88880 ?_
+ refine unroll77 2228 426 852 90854 ?_
+ refine unroll77 2867 425 859 92832 ?_
+ refine unroll77 3910 423 870 96183 ?_
+ refine unroll77 5098 421 884 100106 ?_
+ refine unroll77 6340 419 899 104353 ?_
+ refine unroll77 7606 417 914 108841 ?_
+ refine unroll77 8886 415 931 113549 ?_
+ refine unroll77 10176 413 948 118481 ?_
+ refine unroll77 11896 410 972 125396 ?_
+ refine unroll77 13789 407 1000 133384 ?_
+ refine unroll77 15769 404 1031 142201 ?_
+ refine unroll77 16500 400 1082 157004 ?_
  exact unZ
-private theorem uDzj : ulC 429535 502967 5064000000000000 119:=by
- refine udZ 2097033 766 430 436014 505486 4299167 827 83732 271967 (by decide +kernel) ?_
- refine udZ 2096385 1404 429 435695 507224 4284631 833 85494 271653 (by decide +kernel) ?_
- refine udZ 2095747 2038 428 435378 508951 4270165 839 87262 271340 (by decide +kernel) ?_
- refine udZ 2095113 3078 426 434858 511784 4245727 850 90439 270774 (by decide +kernel) ?_
- refine udZ 2094073 4263 424 434265 515012 4218447 863 94179 270170 (by decide +kernel) ?_
- refine udZ 2092888 5501 422 433646 518385 4190152 877 98207 269553 (by decide +kernel) ?_
- refine udZ 2091650 6760 420 433017 521815 4161486 892 102504 268931 (by decide +kernel) ?_
- refine udZ 2090391 8030 418 432382 525275 4132673 907 106848 268304 (by decide +kernel) ?_
- refine udZ 2089121 9309 416 431742 528760 4103783 923 111454 267673 (by decide +kernel) ?_
- refine udZ 2087842 11012 413 430891 533399 4064830 946 118031 266782 (by decide +kernel) ?_
- refine udZ 2086139 12882 410 429956 538494 4022909 972 125492 265843 (by decide +kernel) ?_
- refine udZ 2084269 14831 407 428981 543804 3979819 1001 133779 264876 (by decide +kernel) ?_
- refine udZ 2082320 16500 403 428147 548349 3926176 1044 146050 264094 (by decide +kernel) ?_
+private theorem uDzj : ulC 428842 504406 5064000000000000 119:=by
+ refine unroll77 826 429 833 85291 ?_
+ refine unroll77 1484 428 839 87220 ?_
+ refine unroll77 2126 427 846 89135 ?_
+ refine unroll77 2762 426 853 91072 ?_
+ refine unroll77 3803 424 864 94360 ?_
+ refine unroll77 4990 422 877 98212 ?_
+ refine unroll77 6230 420 892 102384 ?_
+ refine unroll77 7494 418 907 106787 ?_
+ refine unroll77 8770 416 923 111407 ?_
+ refine unroll77 10056 414 940 116243 ?_
+ refine unroll77 11770 411 964 123020 ?_
+ refine unroll77 13655 408 991 130842 ?_
+ refine unroll77 15625 405 1021 139469 ?_
+ refine unroll77 16500 401 1071 153679 ?_
  exact unZ
-private theorem uDzk : ulC 430750 500603 5064000000000000 119:=by
- refine udZ 2097033 930 431 435932 503570 4309167 820 81824 271864 (by decide +kernel) ?_
- refine udZ 2096221 1626 430 435584 505466 4293483 827 83830 271536 (by decide +kernel) ?_
- refine udZ 2095525 2689 428 435052 508362 4268611 838 86994 270963 (by decide +kernel) ?_
- refine udZ 2094462 3882 426 434456 511612 4241170 850 90494 270358 (by decide +kernel) ?_
- refine udZ 2093269 5121 424 433836 514987 4212819 864 94488 269741 (by decide +kernel) ?_
- refine udZ 2092030 6378 422 433208 518412 4184146 878 98533 269119 (by decide +kernel) ?_
- refine udZ 2090773 7644 420 432575 521861 4155347 893 102837 268495 (by decide +kernel) ?_
- refine udZ 2089507 9328 417 431733 526449 4116485 914 108859 267613 (by decide +kernel) ?_
- refine udZ 2087823 11172 414 430811 531472 4074697 938 115742 266686 (by decide +kernel) ?_
- refine udZ 2085979 13088 411 429853 536692 4031789 964 123212 265736 (by decide +kernel) ?_
- refine udZ 2084063 15049 408 428872 542035 3988377 993 131478 264767 (by decide +kernel) ?_
- refine udZ 2082102 16500 404 428147 545986 3934650 1036 143771 264122 (by decide +kernel) ?_
+private theorem uDzk : ulC 429850 502752 5064000000000000 119:=by
+ refine unroll77 818 430 827 83696 ?_
+ refine unroll77 1475 429 833 85584 ?_
+ refine unroll77 2116 428 840 87468 ?_
+ refine unroll77 2750 427 847 89373 ?_
+ refine unroll77 3791 425 858 92603 ?_
+ refine unroll77 4569 424 866 95041 ?_
+ refine unroll77 5662 422 879 98626 ?_
+ refine unroll77 6870 420 893 102704 ?_
+ refine unroll77 8122 418 908 107084 ?_
+ refine unroll77 9394 416 924 111705 ?_
+ refine unroll77 11094 413 947 118197 ?_
+ refine unroll77 12962 410 973 125686 ?_
+ refine unroll77 14912 407 1002 133927 ?_
+ refine unroll77 16500 404 1035 143541 ?_
  exact unZ
-private theorem uDzkr : ulC 431930 498148 5064000000000000 119:=by
- refine udZ 2097033 1116 432 435839 501623 4319167 814 80131 271748 (by decide +kernel) ?_
- refine udZ 2096035 2286 430 435254 504810 4292181 826 83552 271148 (by decide +kernel) ?_
- refine udZ 2094865 3517 428 434638 508164 4263991 838 87048 270532 (by decide +kernel) ?_
- refine udZ 2093634 4769 426 434012 511575 4235374 851 90804 269912 (by decide +kernel) ?_
- refine udZ 2092382 6030 424 433382 515010 4206610 865 94816 269290 (by decide +kernel) ?_
- refine udZ 2091121 7294 422 432750 518454 4177783 879 98868 268667 (by decide +kernel) ?_
- refine udZ 2089857 8973 419 431910 523028 4138935 899 104620 267787 (by decide +kernel) ?_
- refine udZ 2088178 10809 416 430992 528030 4097182 922 111222 266865 (by decide +kernel) ?_
- refine udZ 2086342 12713 413 430040 533217 4054330 948 118622 265921 (by decide +kernel) ?_
- refine udZ 2084438 14658 410 429068 538516 4011002 975 126370 264962 (by decide +kernel) ?_
- refine udZ 2082493 16500 406 428147 543533 3957387 1014 137519 264072 (by decide +kernel) ?_
+private theorem uDzkr : ulC 430894 500715 5064000000000000 119:=by
+ refine unroll77 903 431 821 82037 ?_
+ refine unroll77 1590 430 828 83977 ?_
+ refine unroll77 2242 429 834 85858 ?_
+ refine unroll77 3288 427 845 88995 ?_
+ refine unroll77 4475 425 858 92651 ?_
+ refine unroll77 5712 423 871 96603 ?_
+ refine unroll77 6970 421 886 100769 ?_
+ refine unroll77 8238 419 901 105132 ?_
+ refine unroll77 9514 417 917 109691 ?_
+ refine unroll77 11212 414 939 116074 ?_
+ refine unroll77 13076 411 965 123423 ?_
+ refine unroll77 15018 408 993 131508 ?_
+ refine unroll77 16500 404 1036 143778 ?_
  exact unZ
-theorem uDzh {l c:ℕ} (lo:119≤c) (hi:c≤177) (s:36*l≤c):uvC l c 5064000000000000:=by
+private theorem uDzkrx77 : ulC 431930 498606 5064000000000000 119:=by
+ refine unroll77 1005 432 815 80388 ?_
+ refine unroll77 1729 431 822 82392 ?_
+ refine unroll77 2801 429 833 85487 ?_
+ refine unroll77 3997 427 845 89042 ?_
+ refine unroll77 5236 425 858 92864 ?_
+ refine unroll77 6493 423 872 96881 ?_
+ refine unroll77 7758 421 887 101085 ?_
+ refine unroll77 9440 418 907 106963 ?_
+ refine unroll77 11279 415 931 113713 ?_
+ refine unroll77 13189 412 957 121108 ?_
+ refine unroll77 15142 409 985 129107 ?_
+ refine unroll77 16500 405 1028 141349 ?_
+ exact unZ
+theorem uDzh {l c:ℕ} (lo:119<=c) (hi:c<=177) (s:36*l<=c):uvC l c 5064000000000000:=by
  refine ⟨⟨_,?_,_,uDio,by unfold uxU;omega⟩,?_⟩
- ·decide
+ .decide
  intro cap
- refine ⟨(26370),4,by omega,by omega,?_,?_,?_,?_⟩
- ·exact una (by exact_mod_cast lo) uDzi
- ·exact una (by exact_mod_cast lo) uDzj
- ·exact una (by exact_mod_cast lo) uDzk
- ·exact una (by exact_mod_cast lo) uDzkr
-private theorem uDzx : ulC 460918 505195 12000000000000000 178:=by
- refine udZ 2096974 7057 461 432868 524894 4608754 669 40351 268064 (by decide +kernel) ?_
- refine udZ 2090094 15818 449 428488 548764 4440594 713 53201 263531 (by decide +kernel) ?_
- refine udZ 2081333 16500 433 428147 550607 4219267 825 84137 264219 (by decide +kernel) ?_
+ refine ⟨(26370),4,by omega,by omega,?_,?_,?_,?_,?_⟩
+ .exact una (by exact_mod_cast lo) uDzi
+ .exact una (by exact_mod_cast lo) uDzj
+ .exact una (by exact_mod_cast lo) uDzk
+ .exact una (by exact_mod_cast lo) uDzkr
+ .exact una (by exact_mod_cast lo) uDzkrx77
+private theorem uDzx : ulC 460576 505944 12000000000000000 178:=by
+ refine unroll77 6892 461 670 40466 ?_
+ refine unroll77 15582 449 713 53240 ?_
+ refine unroll77 16500 433 825 83959 ?_
  exact unZ
-private theorem uDzy : ulC 462088 503105 12000000000000000 178:=by
- refine udZ 2096974 7009 462 432892 522674 4618754 665 39300 268093 (by decide +kernel) ?_
- refine udZ 2090142 15792 450 428501 546604 4450930 708 51889 263541 (by decide +kernel) ?_
- refine udZ 2081359 16500 434 428147 548518 4229449 819 82472 264216 (by decide +kernel) ?_
+private theorem uDzy : ulC 461395 504544 12000000000000000 178:=by
+ refine unroll77 6694 462 666 39620 ?_
+ refine unroll77 15339 450 709 52090 ?_
+ refine unroll77 16500 434 818 82044 ?_
  exact unZ
-private theorem uDzz : ulC 463303 500741 12000000000000000 178:=by
- refine udZ 2096974 7017 463 432888 520333 4628754 662 38443 268088 (by decide +kernel) ?_
- refine udZ 2090134 15847 451 428473 544391 4460874 704 50783 263507 (by decide +kernel) ?_
- refine udZ 2081304 16500 435 428147 546155 4239064 814 81049 264223 (by decide +kernel) ?_
+private theorem uDzz : ulC 462403 502890 12000000000000000 178:=by
+ refine unroll77 6548 463 663 38752 ?_
+ refine unroll77 15172 451 705 50951 ?_
+ refine unroll77 16500 436 806 78726 ?_
  exact unZ
-private theorem uDzzr : ulC 464483 498286 12000000000000000 178:=by
- refine udZ 2096974 6526 465 433134 516541 4648754 656 36781 268393 (by decide +kernel) ?_
- refine udZ 2090625 15232 453 428781 540262 4484311 696 48550 263824 (by decide +kernel) ?_
- refine udZ 2081919 16500 438 428147 543703 4273369 795 75753 264145 (by decide +kernel) ?_
+private theorem uDzzr : ulC 463447 500853 12000000000000000 178:=by
+ refine unroll77 6480 464 660 37848 ?_
+ refine unroll77 15120 452 701 49820 ?_
+ refine unroll77 16500 437 800 77149 ?_
  exact unZ
-theorem uDzs {l c:ℕ} (lo:178≤c) (hi:c≤221) (s:3*l≤c):uvC l c 12000000000000000:=by
+private theorem uDzzrx77 : ulC 464483 498744 12000000000000000 178:=by
+ refine unroll77 6426 465 657 36946 ?_
+ refine unroll77 15088 453 697 48703 ?_
+ refine unroll77 16500 438 795 75620 ?_
+ exact unZ
+theorem uDzs {l c:ℕ} (lo:178<=c) (hi:c<=221) (s:3*l<=c):uvC l c 12000000000000000:=by
  refine ⟨⟨_,?_,_,uAmr,by unfold uxU;omega⟩,?_⟩
- ·decide
+ .decide
  intro cap
- refine ⟨(-6183),73,by omega,by omega,?_,?_,?_,?_⟩
- ·exact una (by exact_mod_cast lo) uDzx
- ·exact una (by exact_mod_cast lo) uDzy
- ·exact una (by exact_mod_cast lo) uDzz
- ·exact una (by exact_mod_cast lo) uDzzr
-private theorem uDz1 : ulC 429475 505103 5250000000000000 178:=by
- refine udZ 2096974 1156 430 435819 508685 4298754 825 83255 271731 (by decide +kernel) ?_
- refine udZ 2095995 2324 428 435235 511867 4271901 837 86699 271130 (by decide +kernel) ?_
- refine udZ 2094827 3560 426 434617 515234 4243725 850 90437 270511 (by decide +kernel) ?_
- refine udZ 2093591 4820 424 433987 518667 4215073 863 94227 269887 (by decide +kernel) ?_
- refine udZ 2092331 6502 421 433146 523249 4176253 883 99920 269004 (by decide +kernel) ?_
- refine udZ 2090649 8340 418 432227 528256 4134479 904 106024 268079 (by decide +kernel) ?_
- refine udZ 2088811 10243 415 431275 533441 4091613 928 112913 267134 (by decide +kernel) ?_
- refine udZ 2086908 12184 412 430305 538729 4048292 954 120360 266176 (by decide +kernel) ?_
- refine udZ 2084967 14579 408 429107 545254 3994705 989 130332 264943 (by decide +kernel) ?_
- refine udZ 2082572 16500 404 428147 550486 3937940 1032 142651 264062 (by decide +kernel) ?_
+ refine ⟨(-6183),73,by omega,by omega,?_,?_,?_,?_,?_⟩
+ .exact una (by exact_mod_cast lo) uDzx
+ .exact una (by exact_mod_cast lo) uDzy
+ .exact una (by exact_mod_cast lo) uDzz
+ .exact una (by exact_mod_cast lo) uDzzr
+ .exact una (by exact_mod_cast lo) uDzzrx77
+private theorem uDz1 : ulC 429133 505852 5250000000000000 178:=by
+ refine unroll77 1384 429 831 84819 ?_
+ refine unroll77 2634 427 843 88477 ?_
+ refine unroll77 3899 425 857 92323 ?_
+ refine unroll77 5171 423 871 96338 ?_
+ refine unroll77 6858 420 890 101946 ?_
+ refine unroll77 8700 417 912 108375 ?_
+ refine unroll77 10609 414 937 115406 ?_
+ refine unroll77 12557 411 963 122991 ?_
+ refine unroll77 14963 407 998 133016 ?_
+ refine unroll77 16500 403 1045 146411 ?_
  exact unZ
-private theorem uDz2 : ulC 430645 503013 5250000000000000 178:=by
- refine udZ 2096974 1250 431 435772 506852 4308754 819 81572 271672 (by decide +kernel) ?_
- refine udZ 2095901 2452 429 435171 510127 4281243 831 85025 271062 (by decide +kernel) ?_
- refine udZ 2094699 3700 427 434547 513527 4252829 844 88755 270441 (by decide +kernel) ?_
- refine udZ 2093451 5374 424 433710 518087 4214093 862 93943 269560 (by decide +kernel) ?_
- refine udZ 2091777 7203 421 432795 523070 4172375 883 99960 268639 (by decide +kernel) ?_
- refine udZ 2089948 9094 418 431850 528222 4129572 905 106323 267701 (by decide +kernel) ?_
- refine udZ 2088057 11018 415 430888 533464 4086335 929 113230 266751 (by decide +kernel) ?_
- refine udZ 2086133 13386 411 429704 539915 4032867 962 122622 265532 (by decide +kernel) ?_
- refine udZ 2083765 15946 407 428424 546889 3976291 999 133217 264252 (by decide +kernel) ?_
- refine udZ 2081205 16500 402 428147 548394 3908371 1063 151477 264235 (by decide +kernel) ?_
+private theorem uDz2 : ulC 429952 504452 5250000000000000 178:=by
+ refine unroll77 1312 430 825 83294 ?_
+ refine unroll77 2537 428 838 86821 ?_
+ refine unroll77 3793 426 851 90577 ?_
+ refine unroll77 5060 424 864 94516 ?_
+ refine unroll77 6744 421 883 100018 ?_
+ refine unroll77 8583 418 905 106327 ?_
+ refine unroll77 10487 415 929 113224 ?_
+ refine unroll77 12428 412 955 120662 ?_
+ refine unroll77 14825 408 990 130478 ?_
+ refine unroll77 16500 404 1035 143348 ?_
  exact unZ
-private theorem uDz3 : ulC 431860 500649 5250000000000000 178:=by
- refine udZ 2096974 1410 432 435692 504925 4318754 813 79886 271573 (by decide +kernel) ?_
- refine udZ 2095741 2670 430 435062 508358 4290123 826 83574 270947 (by decide +kernel) ?_
- refine udZ 2094481 3939 428 434427 511815 4261303 838 87091 270319 (by decide +kernel) ?_
- refine udZ 2093212 5620 425 433587 516395 4222420 856 92262 269438 (by decide +kernel) ?_
- refine udZ 2091531 7450 422 432672 521380 4180653 876 98042 268518 (by decide +kernel) ?_
- refine udZ 2089701 9340 419 431727 526529 4137843 899 104591 267580 (by decide +kernel) ?_
- refine udZ 2087811 11260 416 430767 531760 4094613 922 111251 266633 (by decide +kernel) ?_
- refine udZ 2085891 13622 412 429586 538195 4041173 954 120384 265417 (by decide +kernel) ?_
- refine udZ 2083529 16173 408 428310 545145 3984639 991 130930 264142 (by decide +kernel) ?_
- refine udZ 2080978 16500 403 428147 546031 3916782 1055 149180 264264 (by decide +kernel) ?_
+private theorem uDz3 : ulC 430960 502798 5250000000000000 178:=by
+ refine unroll77 1302 431 820 81731 ?_
+ refine unroll77 2523 429 832 85193 ?_
+ refine unroll77 3778 427 845 88883 ?_
+ refine unroll77 5044 425 858 92754 ?_
+ refine unroll77 6726 422 877 98161 ?_
+ refine unroll77 8562 419 898 104359 ?_
+ refine unroll77 10462 416 922 111129 ?_
+ refine unroll77 12398 413 947 118423 ?_
+ refine unroll77 14786 409 981 128048 ?_
+ refine unroll77 16500 405 1025 140572 ?_
  exact unZ
-private theorem uDz3r : ulC 433040 498194 5250000000000000 178:=by
- refine udZ 2096974 1592 433 435601 502967 4328754 807 78205 271459 (by decide +kernel) ?_
- refine udZ 2095559 2918 431 434938 506580 4298849 820 81920 270816 (by decide +kernel) ?_
- refine udZ 2094233 4620 428 434087 511217 4259567 837 86826 269928 (by decide +kernel) ?_
- refine udZ 2092531 6456 425 433169 516219 4217653 856 92320 269007 (by decide +kernel) ?_
- refine udZ 2090695 8341 422 432226 521354 4174801 877 98355 268072 (by decide +kernel) ?_
- refine udZ 2088810 10250 419 431272 526555 4131606 900 104922 267131 (by decide +kernel) ?_
- refine udZ 2086901 12593 415 430100 532938 4078243 929 113278 265924 (by decide +kernel) ?_
- refine udZ 2084558 15115 411 428839 539809 4021842 964 123237 264664 (by decide +kernel) ?_
- refine udZ 2082036 16500 406 428147 543579 3954188 1018 138623 264130 (by decide +kernel) ?_
+private theorem uDz3r : ulC 432004 500761 5250000000000000 178:=by
+ refine unroll77 1383 432 814 80107 ?_
+ refine unroll77 2634 430 826 83589 ?_
+ refine unroll77 3900 428 839 87248 ?_
+ refine unroll77 5579 425 856 92361 ?_
+ refine unroll77 7409 422 877 98211 ?_
+ refine unroll77 9298 419 899 104591 ?_
+ refine unroll77 11218 416 923 111447 ?_
+ refine unroll77 13580 412 954 120473 ?_
+ refine unroll77 16130 408 991 130914 ?_
+ refine unroll77 16500 403 1055 149095 ?_
  exact unZ
-theorem uDz0 {l c:ℕ} (lo:178≤c) (hi:c≤221) (s:8*l≤c):uvC l c 5250000000000000:=by
+private theorem uDz3rx77 : ulC 433040 498652 5250000000000000 178:=by
+ refine unroll77 1482 433 808 78494 ?_
+ refine unroll77 2768 431 820 82012 ?_
+ refine unroll77 4047 429 833 85644 ?_
+ refine unroll77 5731 426 851 90688 ?_
+ refine unroll77 7561 423 871 96448 ?_
+ refine unroll77 9448 420 892 102722 ?_
+ refine unroll77 11364 417 916 109459 ?_
+ refine unroll77 13720 413 947 118322 ?_
+ refine unroll77 16262 409 983 128565 ?_
+ refine unroll77 16500 404 1046 146587 ?_
+ exact unZ
+theorem uDz0 {l c:ℕ} (lo:178<=c) (hi:c<=221) (s:8*l<=c):uvC l c 5250000000000000:=by
  refine ⟨⟨_,?_,_,uDin,by unfold uxU;omega⟩,?_⟩
- ·decide
+ .decide
  intro cap
- refine ⟨(25260),27,by omega,by omega,?_,?_,?_,?_⟩
- ·exact una (by exact_mod_cast lo) uDz1
- ·exact una (by exact_mod_cast lo) uDz2
- ·exact una (by exact_mod_cast lo) uDz3
- ·exact una (by exact_mod_cast lo) uDz3r
-private theorem uDzu : ulC 415221 505061 4020000000000000 178:=by
- refine udZ 2096974 614 415 436090 507150 4148754 923 111073 272069 (by decide +kernel) ?_
- refine udZ 2096537 766 415 436014 507565 4145695 925 111644 272031 (by decide +kernel) ?_
- refine udZ 2096385 1219 414 435787 508798 4134631 931 113391 271768 (by decide +kernel) ?_
- refine udZ 2095932 1377 414 435708 509229 4131460 933 113970 271728 (by decide +kernel) ?_
- refine udZ 2095774 1833 413 435480 510471 4120354 939 115728 271464 (by decide +kernel) ?_
- refine udZ 2095318 2395 412 435199 512002 4107162 947 118026 271173 (by decide +kernel) ?_
- refine udZ 2094756 2995 411 434899 513637 4093228 955 120368 270872 (by decide +kernel) ?_
- refine udZ 2094156 3610 410 434592 515312 4079028 964 122955 270567 (by decide +kernel) ?_
- refine udZ 2093541 4232 409 434281 517007 4064723 973 125559 270259 (by decide +kernel) ?_
- refine udZ 2092919 4859 408 433967 518715 4050369 982 128178 269949 (by decide +kernel) ?_
- refine udZ 2092292 5490 407 433652 520434 4035980 992 131034 269638 (by decide +kernel) ?_
- refine udZ 2091661 6124 406 433335 522162 4021563 1002 133905 269325 (by decide +kernel) ?_
- refine udZ 2091027 6762 405 433016 523900 4007125 1012 136791 269010 (by decide +kernel) ?_
- refine udZ 2090389 7404 404 432695 525649 3992659 1022 139693 268693 (by decide +kernel) ?_
- refine udZ 2089747 8466 402 432164 528542 3968165 1040 144859 268116 (by decide +kernel) ?_
- refine udZ 2088685 9691 400 431551 531879 3940731 1061 150901 267492 (by decide +kernel) ?_
- refine udZ 2087460 10988 398 430903 535413 3912156 1084 157515 266846 (by decide +kernel) ?_
- refine udZ 2086163 12326 396 430234 539058 3883077 1108 164449 266184 (by decide +kernel) ?_
- refine udZ 2084825 13697 394 429548 542794 3853711 1135 172155 265506 (by decide +kernel) ?_
- refine udZ 2083454 15543 391 428625 547823 3814114 1172 182779 264540 (by decide +kernel) ?_
- refine udZ 2081608 16500 388 428147 550428 3771192 1224 197756 264184 (by decide +kernel) ?_
+ refine ⟨(25260),27,by omega,by omega,?_,?_,?_,?_,?_⟩
+ .exact una (by exact_mod_cast lo) uDz1
+ .exact una (by exact_mod_cast lo) uDz2
+ .exact una (by exact_mod_cast lo) uDz3
+ .exact una (by exact_mod_cast lo) uDz3r
+ .exact una (by exact_mod_cast lo) uDz3rx77
+private theorem uDzu : ulC 414879 505810 4020000000000000 178:=by
+ refine unroll77 430 415 924 111335 ?_
+ refine unroll77 518 415 925 111657 ?_
+ refine unroll77 949 414 931 113348 ?_
+ refine unroll77 1100 414 933 113906 ?_
+ refine unroll77 1553 413 939 115716 ?_
+ refine unroll77 1712 413 941 116314 ?_
+ refine unroll77 2169 412 948 118174 ?_
+ refine unroll77 2732 411 956 120473 ?_
+ refine unroll77 3334 410 964 122965 ?_
+ refine unroll77 3952 409 973 125565 ?_
+ refine unroll77 4577 408 982 128245 ?_
+ refine unroll77 5206 407 992 131000 ?_
+ refine unroll77 5840 406 1002 133819 ?_
+ refine unroll77 6478 405 1012 136712 ?_
+ refine unroll77 7120 404 1022 139678 ?_
+ refine unroll77 7766 403 1033 142720 ?_
+ refine unroll77 8834 401 1051 147940 ?_
+ refine unroll77 10068 399 1072 154115 ?_
+ refine unroll77 11374 397 1096 160895 ?_
+ refine unroll77 12724 395 1121 168155 ?_
+ refine unroll77 14548 392 1157 178486 ?_
+ refine unroll77 16500 389 1200 190842 ?_
  exact unZ
-private theorem uDzv : ulC 416391 502971 4020000000000000 178:=by
- refine udZ 2096974 328 417 436233 504283 4168754 910 107348 272248 (by decide +kernel) ?_
- refine udZ 2096823 779 416 436007 505511 4157697 916 109079 271985 (by decide +kernel) ?_
- refine udZ 2096372 1336 415 435729 507028 4144540 923 111126 271697 (by decide +kernel) ?_
- refine udZ 2095815 1930 414 435432 508647 4130641 931 113434 271399 (by decide +kernel) ?_
- refine udZ 2095221 2538 413 435128 510303 4116483 939 115765 271097 (by decide +kernel) ?_
- refine udZ 2094613 3153 412 434820 511979 4102227 948 118330 270792 (by decide +kernel) ?_
- refine udZ 2093998 3772 411 434511 513665 4087922 956 120690 270486 (by decide +kernel) ?_
- refine udZ 2093379 4394 410 434200 515360 4073589 965 123284 270179 (by decide +kernel) ?_
- refine udZ 2092757 5019 409 433887 517062 4059235 975 126113 269870 (by decide +kernel) ?_
- refine udZ 2092132 5647 408 433573 518773 4044860 984 128734 269560 (by decide +kernel) ?_
- refine udZ 2091504 6278 407 433258 520492 4030464 994 131592 269249 (by decide +kernel) ?_
- refine udZ 2090873 6913 406 432940 522222 4016047 1003 134242 268935 (by decide +kernel) ?_
- refine udZ 2090238 7965 404 432414 525088 3991602 1020 139134 268364 (by decide +kernel) ?_
- refine udZ 2089186 8759 403 432017 527252 3974238 1033 142869 268006 (by decide +kernel) ?_
- refine udZ 2088392 9883 401 431455 530314 3948680 1052 148340 267411 (by decide +kernel) ?_
- refine udZ 2087268 11138 399 430828 533733 3920812 1074 154662 266778 (by decide +kernel) ?_
- refine udZ 2086013 12454 397 430170 537318 3892027 1098 161550 266124 (by decide +kernel) ?_
- refine udZ 2084697 14246 394 429274 542200 3852815 1132 171318 265183 (by decide +kernel) ?_
- refine udZ 2082905 16252 391 428271 547665 3810271 1173 183029 264173 (by decide +kernel) ?_
- refine udZ 2080899 16500 388 428147 548338 3766229 1232 200071 264274 (by decide +kernel) ?_
+private theorem uDzv : ulC 415698 504410 4020000000000000 178:=by
+ refine unroll77 374 416 917 109364 ?_
+ refine unroll77 443 416 918 109608 ?_
+ refine unroll77 866 415 924 111248 ?_
+ refine unroll77 1013 415 925 111785 ?_
+ refine unroll77 1464 414 932 113558 ?_
+ refine unroll77 1622 414 934 114142 ?_
+ refine unroll77 2078 413 940 115967 ?_
+ refine unroll77 2640 412 948 118220 ?_
+ refine unroll77 3240 411 956 120664 ?_
+ refine unroll77 3855 410 965 123212 ?_
+ refine unroll77 4477 409 974 125839 ?_
+ refine unroll77 5104 408 983 128533 ?_
+ refine unroll77 5735 407 993 131294 ?_
+ refine unroll77 6369 406 1003 134126 ?_
+ refine unroll77 7008 405 1013 137029 ?_
+ refine unroll77 7650 404 1023 140006 ?_
+ refine unroll77 8713 402 1041 145108 ?_
+ refine unroll77 9518 401 1054 149004 ?_
+ refine unroll77 10656 399 1075 154764 ?_
+ refine unroll77 11929 397 1098 161395 ?_
+ refine unroll77 13268 395 1123 168621 ?_
+ refine unroll77 15090 392 1159 178969 ?_
+ refine unroll77 16500 389 1206 192529 ?_
  exact unZ
-private theorem uDzw : ulC 417606 500607 4020000000000000 178:=by
- refine udZ 2096974 510 418 436142 502416 4178754 902 105092 272134 (by decide +kernel) ?_
- refine udZ 2096641 1024 417 435885 503816 4166423 909 107087 271857 (by decide +kernel) ?_
- refine udZ 2096127 1601 416 435596 505388 4152825 917 109361 271563 (by decide +kernel) ?_
- refine udZ 2095550 2201 415 435296 507022 4138786 924 111447 271264 (by decide +kernel) ?_
- refine udZ 2094950 2810 414 434992 508682 4124586 932 113770 270962 (by decide +kernel) ?_
- refine udZ 2094341 3424 413 434685 510354 4110323 941 116325 270659 (by decide +kernel) ?_
- refine udZ 2093727 4041 412 434376 512035 4096025 949 118674 270353 (by decide +kernel) ?_
- refine udZ 2093110 4661 411 434066 513724 4081706 958 121256 270047 (by decide +kernel) ?_
- refine udZ 2092490 5284 410 433755 515422 4067366 967 123852 269740 (by decide +kernel) ?_
- refine udZ 2091867 5910 409 433442 517127 4053005 976 126461 269431 (by decide +kernel) ?_
- refine udZ 2091241 6948 407 432923 519955 4028623 992 131062 268867 (by decide +kernel) ?_
- refine udZ 2090203 7728 406 432533 522080 4011357 1004 134517 268516 (by decide +kernel) ?_
- refine udZ 2089423 8832 404 431981 525088 3985897 1022 139685 267931 (by decide +kernel) ?_
- refine udZ 2088319 10063 402 431365 528441 3958169 1042 145463 267309 (by decide +kernel) ?_
- refine udZ 2087088 11351 400 430721 531950 3929552 1064 151795 266668 (by decide +kernel) ?_
- refine udZ 2085800 12674 398 430060 535555 3900536 1088 158665 266015 (by decide +kernel) ?_
- refine udZ 2084477 14460 395 429167 540420 3861275 1122 168394 265079 (by decide +kernel) ?_
- refine udZ 2082691 16452 392 428171 545848 3818773 1161 179593 264076 (by decide +kernel) ?_
- refine udZ 2080699 16500 388 428147 545974 3764829 1234 200666 264300 (by decide +kernel) ?_
+private theorem uDzw : ulC 416706 502756 4020000000000000 178:=by
+ refine unroll77 381 417 910 107351 ?_
+ refine unroll77 452 417 911 107602 ?_
+ refine unroll77 875 416 917 109213 ?_
+ refine unroll77 1022 416 918 109742 ?_
+ refine unroll77 1472 415 924 111484 ?_
+ refine unroll77 1630 415 926 112054 ?_
+ refine unroll77 2085 414 933 113846 ?_
+ refine unroll77 2644 413 940 116060 ?_
+ refine unroll77 3242 412 948 118456 ?_
+ refine unroll77 3856 411 957 120954 ?_
+ refine unroll77 4476 410 966 123530 ?_
+ refine unroll77 5100 409 975 126172 ?_
+ refine unroll77 5728 408 985 128878 ?_
+ refine unroll77 6360 407 994 131651 ?_
+ refine unroll77 6995 406 1004 134492 ?_
+ refine unroll77 7634 405 1014 137406 ?_
+ refine unroll77 8692 403 1032 142404 ?_
+ refine unroll77 9492 402 1045 146211 ?_
+ refine unroll77 10623 400 1064 151844 ?_
+ refine unroll77 11888 398 1087 158328 ?_
+ refine unroll77 13216 396 1111 165386 ?_
+ refine unroll77 15024 393 1147 175484 ?_
+ refine unroll77 16500 390 1192 188531 ?_
  exact unZ
-private theorem uDzwr : ulC 418786 498152 4020000000000000 178:=by
- refine udZ 2096974 715 419 436039 500521 4188754 895 103060 272005 (by decide +kernel) ?_
- refine udZ 2096436 1298 418 435748 502109 4174988 902 105106 271712 (by decide +kernel) ?_
- refine udZ 2095853 1899 417 435447 503746 4160907 909 107173 271412 (by decide +kernel) ?_
- refine udZ 2095252 2506 416 435144 505400 4146700 917 109475 271113 (by decide +kernel) ?_
- refine udZ 2094645 3118 415 434838 507067 4132451 925 111788 270810 (by decide +kernel) ?_
- refine udZ 2094033 3732 414 434531 508740 4118167 934 114334 270507 (by decide +kernel) ?_
- refine udZ 2093419 4348 413 434223 510418 4103869 942 116673 270203 (by decide +kernel) ?_
- refine udZ 2092803 5369 411 433712 513199 4079557 957 120967 269646 (by decide +kernel) ?_
- refine udZ 2091782 6133 410 433330 515281 4062410 967 123911 269303 (by decide +kernel) ?_
- refine udZ 2091018 7216 408 432789 518231 4037062 984 128758 268729 (by decide +kernel) ?_
- refine udZ 2089935 8420 406 432187 521511 4009481 1002 133978 268121 (by decide +kernel) ?_
- refine udZ 2088731 9677 404 431558 524936 3981053 1023 139960 267495 (by decide +kernel) ?_
- refine udZ 2087474 10964 402 430915 528442 3952254 1044 146019 266859 (by decide +kernel) ?_
- refine udZ 2086187 12274 400 430260 532011 3923245 1066 152375 266213 (by decide +kernel) ?_
- refine udZ 2084877 14035 397 429379 536809 3884075 1098 161555 265290 (by decide +kernel) ?_
- refine udZ 2083116 15996 394 428399 542152 3841748 1136 172413 264304 (by decide +kernel) ?_
- refine udZ 2081155 16500 390 428147 543521 3788021 1202 191413 264242 (by decide +kernel) ?_
+private theorem uDzwr : ulC 417750 500719 4020000000000000 178:=by
+ refine unroll77 482 418 903 105264 ?_
+ refine unroll77 986 417 909 107129 ?_
+ refine unroll77 1560 416 917 109273 ?_
+ refine unroll77 2159 415 924 111547 ?_
+ refine unroll77 2768 414 933 113904 ?_
+ refine unroll77 3382 413 941 116322 ?_
+ refine unroll77 4000 412 950 118799 ?_
+ refine unroll77 4620 411 958 121335 ?_
+ refine unroll77 5242 410 967 123930 ?_
+ refine unroll77 5868 409 977 126584 ?_
+ refine unroll77 6497 408 986 129303 ?_
+ refine unroll77 7129 407 996 132089 ?_
+ refine unroll77 8176 405 1012 136873 ?_
+ refine unroll77 8966 404 1025 140504 ?_
+ refine unroll77 10084 402 1044 145882 ?_
+ refine unroll77 11332 400 1065 152062 ?_
+ refine unroll77 12640 398 1088 158776 ?_
+ refine unroll77 14420 395 1122 168375 ?_
+ refine unroll77 16410 392 1161 179652 ?_
+ refine unroll77 16500 389 1220 196712 ?_
  exact unZ
-theorem uDzt {l c:ℕ} (lo:178≤c) (hi:c≤221) (s:36*l≤c):uvC l c 4020000000000000:=by
+private theorem uDzwrx77 : ulC 418786 498610 4020000000000000 178:=by
+ refine unroll77 602 419 895 103193 ?_
+ refine unroll77 1147 418 902 105165 ?_
+ refine unroll77 1734 417 910 107324 ?_
+ refine unroll77 2337 416 918 109576 ?_
+ refine unroll77 2946 415 926 111898 ?_
+ refine unroll77 3560 414 934 114274 ?_
+ refine unroll77 4175 413 942 116707 ?_
+ refine unroll77 4793 412 951 119195 ?_
+ refine unroll77 5414 411 960 121742 ?_
+ refine unroll77 6037 410 969 124348 ?_
+ refine unroll77 7070 408 984 128825 ?_
+ refine unroll77 7846 407 996 132211 ?_
+ refine unroll77 8946 405 1013 137225 ?_
+ refine unroll77 10170 403 1033 142980 ?_
+ refine unroll77 11451 401 1055 149208 ?_
+ refine unroll77 12766 399 1078 155846 ?_
+ refine unroll77 14539 396 1111 165261 ?_
+ refine unroll77 16500 393 1150 176323 ?_
+ exact unZ
+theorem uDzt {l c:ℕ} (lo:178<=c) (hi:c<=221) (s:36*l<=c):uvC l c 4020000000000000:=by
  refine ⟨⟨_,?_,_,uDip,by unfold uxU;omega⟩,?_⟩
- ·decide
+ .decide
  intro cap
- refine ⟨(39514),6,by omega,by omega,?_,?_,?_,?_⟩
- ·exact una (by exact_mod_cast lo) uDzu
- ·exact una (by exact_mod_cast lo) uDzv
- ·exact una (by exact_mod_cast lo) uDzw
- ·exact una (by exact_mod_cast lo) uDzwr
+ refine ⟨(39514),6,by omega,by omega,?_,?_,?_,?_,?_⟩
+ .exact una (by exact_mod_cast lo) uDzu
+ .exact una (by exact_mod_cast lo) uDzv
+ .exact una (by exact_mod_cast lo) uDzw
+ .exact una (by exact_mod_cast lo) uDzwr
+ .exact una (by exact_mod_cast lo) uDzwrx77
 end ProximityPrize.SubmissionBinaryLower.ucD.uc3
 end ProofsUnitTickets72x0

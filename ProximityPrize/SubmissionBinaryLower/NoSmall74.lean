@@ -17,20 +17,20 @@ private theorem low (U:F[X]) (i j:ℕ) (h:i<j):
  have pos:k≠0:=by intro z;rw[z,zero_mul] at e;exact (pow_ne_zero i (by decide:(2:ℕ)≠0)) e
  have gt:2^i<2^j:=Nat.pow_lt_pow_right (by decide) h
  exact (not_le.mpr gt) (e.symm ▸ (Nat.le_mul_of_pos_left _ (Nat.pos_of_ne_zero pos)))
-private theorem uAao (U:F[X]) (i j:ℕ) (h:j≤ i):
+private theorem uAao (U:F[X]) (i j:ℕ) (h:j<= i):
  (U^(2^j)).coeff (2^i)=(U.coeff (2^(i-j)))^(2^j):=by
- have eq:2^i=2^(i-j)*2^j:=by rw[←pow_add,Nat.sub_add_cancel h]
+ have eq:2^i=2^(i-j)*2^j:=by rw[<-pow_add,Nat.sub_add_cancel h]
  rw[eq,power]
 private def atU (U:F[X]) (j:ℕ):F:=U.coeff (2^j)
 private theorem recurrence (U:F[X]) (x y z:F)
  (eq:linear η row21=U+C x*U^64+C y*U^128+C z*U^256) (j:ℕ):
- atU U j=η (nt j)+x*(if 6≤j then atU U (j-6) else 0)^64+
- y*(if 7≤j then atU U (j-7) else 0)^128+z*(if 8≤j then atU U (j-8) else 0)^256:=by
+ atU U j=η (nt j)+x*(if 6<=j then atU U (j-6) else 0)^64+
+ y*(if 7<=j then atU U (j-7) else 0)^128+z*(if 8<=j then atU U (j-8) else 0)^256:=by
  have obs:=congrArg (fun p:F[X]=>p.coeff (2^j)) eq
  simp only[coeff_add,coeff_C_mul,uek] at obs
- have sh (i:ℕ):(U^(2^i)).coeff (2^j)=(if i≤j then atU U (j-i) else 0)^(2^i):=by
+ have sh (i:ℕ):(U^(2^i)).coeff (2^j)=(if i<=j then atU U (j-i) else 0)^(2^i):=by
   split
-  ·exact uAao U j i (by assumption)
+  .exact uAao U j i (by assumption)
   rw[low U j i (by omega),zero_pow (by positivity)]
  have a:=sh 6
  have b:=sh 7
@@ -41,14 +41,13 @@ private theorem recurrence (U:F[X]) (x y z:F)
  rw[obs]
  ring_nf
  simp [CharTwo.two_eq_zero]
-
 private def times (u:V) (n:ℕ):V:=u.map (fun x=>fpow x n)
 private def vp (u:List F) (n:ℕ):List F:=u.map (·^(2^n))
 private def seed (x y z:F):List F:=[1,x,y,z,x*x^64]
 private def coords (x y z:F):List F:=
  let w:=seed x y z
  w++(vp w 6).map (x*·)++(vp w 7).map (y*·)++(vp w 8).map (z*·)
-private def mix : V → List V → V
+private def mix : V -> List V -> V
  | a::as,p::ps => A73.plus (sc a p) (mix as ps)
  | _,_ => []
 private theorem mix_ok (us:List F) (ps:List V) (hs:∀p∈ps,val η us p=0) (a:V):
@@ -70,7 +69,6 @@ private theorem vcat (us ws:List F) (p q:V) (h:p.length=us.length):
   | cons a p=>
    simp only[List.length_cons,Nat.succ.injEq] at h
    simp only [List.cons_append,val,ih p h,add_assoc]
-
 private theorem four (x y z:F) (a b c d:V)
  (ha:a.length=5) (hb:b.length=5) (hc:c.length=5):
  val η (coords x y z) (a++b++c++d)=
@@ -80,7 +78,6 @@ private theorem four (x y z:F) (a b c d:V)
  dsimp only
  rw[vcat η _ _ _ _ (by simp[ha,hb,hc,seed,vp]),vcat η _ _ _ _ (by simp[ha,hb,seed,vp]),
    vcat η _ _ _ _ (by simp[ha,seed]),scale_vars,scale_vars,scale_vars]
-
 private def block (j:ℕ) (a b c:V):V:=[nt j,0,0,0,0]++times a 6++times b 7++times c 8
 private theorem block_eval (x y z:F) (j:ℕ) (a b c:V) (ha:a.length=5) (hb:b.length=5):
  val η (coords x y z) (block j a b c)=
@@ -91,7 +88,6 @@ private theorem block_eval (x y z:F) (j:ℕ) (a b c:V) (ha:a.length=5) (hb:b.len
  rw[vpow,vpow,vpow]
  simp only [seed,val,map_zero,zero_mul,mul_one,zero_add,add_zero]
  rfl
-
 private def nil5:V:=[0,0,0,0,0]
 private def pad (a:V):V:=a++nil5++nil5++nil5
 private theorem pad_eq (x y z:F) (a:V) (ha:a.length=5):
@@ -102,8 +98,8 @@ private theorem sumzero (u v:F) (h:u+v=0):u=v:=by
  calc
   u=(u+v)+v:=by rw[add_assoc,CharTwo.add_self_eq_zero,add_zero]
   _=v:=by rw[h,zero_add]
-private def initial (j:ℕ):V:=[nt j,if 6≤j then fpow (nt (j-6)) 6 else 0,
- if 7≤j then fpow (nt (j-7)) 7 else 0,if 8≤j then fpow (nt (j-8)) 8 else 0,0]
+private def initial (j:ℕ):V:=[nt j,if 6<=j then fpow (nt (j-6)) 6 else 0,
+ if 7<=j then fpow (nt (j-7)) 7 else 0,if 8<=j then fpow (nt (j-8)) 8 else 0,0]
 private theorem early (U:F[X]) (x y z:F)
  (eq:linear η row21=U+C x*U^64+C y*U^128+C z*U^256) (j:ℕ) (hj:j<12):
  atU U j=val η (seed x y z) (initial j):=by
@@ -167,14 +163,14 @@ private def Good (x y z:F) (w:List F) (a b c:V):Prop:=
 private theorem conseq (U:F[X]) (x y z:F)
  (eq:linear η row21=U+C x*U^64+C y*U^128+C z*U^256)
  (bound:U.natDegree<16384):
- Good η x y z (vp (seed x y z) 6) a0 b0 c0 ∧
- Good η x y z (vp (seed x y z) 6) a1 b1 c1 ∧
- Good η x y z (vp (seed x y z) 6) a2 b2 c2 ∧
- Good η x y z (vp (seed x y z) 6) a3 b3 c3 ∧
- Good η x y z (vp (seed x y z) 6) a4 b4 c4 ∧
- Good η x y z (vp (seed x y z) 6) a5 b5 c5 ∧
+ Good η x y z (vp (seed x y z) 6) a0 b0 c0 /\
+ Good η x y z (vp (seed x y z) 6) a1 b1 c1 /\
+ Good η x y z (vp (seed x y z) 6) a2 b2 c2 /\
+ Good η x y z (vp (seed x y z) 6) a3 b3 c3 /\
+ Good η x y z (vp (seed x y z) 6) a4 b4 c4 /\
+ Good η x y z (vp (seed x y z) 6) a5 b5 c5 /\
  Good η x y z (vp (seed x y z) 6) a6 b6 c6:=by
- have high (j:ℕ) (lo:14≤j):atU U j=0:=by
+ have high (j:ℕ) (lo:14<=j):atU U j=0:=by
   exact coeff_eq_zero_of_natDegree_lt (bound.trans_le (Nat.pow_le_pow_right (by decide:0<(2:ℕ)) lo))
  have zero:val η (seed x y z) nil5=0:=by simp [nil5,val,seed]
  have he0:val η (coords x y z) e0=0:=by
@@ -232,14 +228,14 @@ private theorem conseq (U:F[X]) (x y z:F)
  have pool18:∀p∈[f14,f15,f16,f17,e0,e1,e2,e3],val η (coords x y z) p=0:=by
   simp only[List.mem_cons,List.not_mem_nil,or_false]
   rintro p (rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl)
-  ·exact hf14
-  ·exact hf15
-  ·exact hf16
-  ·exact hf17
-  ·exact he0
-  ·exact he1
-  ·exact he2
-  ·exact he3
+  .exact hf14
+  .exact hf15
+  .exact hf16
+  .exact hf17
+  .exact he0
+  .exact he1
+  .exact he2
+  .exact he3
  have hf12:atU U 12=val η (coords x y z) f12:=by
   have h:=recurrence η U x y z eq 12
   rw[ite_eq_left (by decide),ite_eq_left (by decide),ite_eq_left (by decide)] at h
@@ -293,72 +289,71 @@ private theorem conseq (U:F[X]) (x y z:F)
  have pool22:∀p∈[f14,f15,f16,f17,f18,f19,f20,f21,e0,e1,e2,e3],val η (coords x y z) p=0:=by
   simp only[List.mem_cons,List.not_mem_nil,or_false]
   rintro p (rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl)
-  ·exact hf14
-  ·exact hf15
-  ·exact hf16
-  ·exact hf17
-  ·exact hf18
-  ·exact hf19
-  ·exact hf20
-  ·exact hf21
-  ·exact he0
-  ·exact he1
-  ·exact he2
-  ·exact he3
+  .exact hf14
+  .exact hf15
+  .exact hf16
+  .exact hf17
+  .exact hf18
+  .exact hf19
+  .exact hf20
+  .exact hf21
+  .exact he0
+  .exact he1
+  .exact he2
+  .exact he3
  have sc1:vp (vp (seed x y z) 6) 1=vp (seed x y z) 7:=by
-  simp only[vp,List.map_map,Function.comp_def,←pow_mul]
+  simp only[vp,List.map_map,Function.comp_def,<-pow_mul]
   rfl
  have sc2:vp (vp (seed x y z) 6) 2=vp (seed x y z) 8:=by
-  simp only[vp,List.map_map,Function.comp_def,←pow_mul]
+  simp only[vp,List.map_map,Function.comp_def,<-pow_mul]
   rfl
  refine ⟨?_,?_,?_,?_,?_,?_,?_⟩
- ·have h:=mix_ok η _ _ pool22 [(elt 9203019234380341763),(elt 17189283933030997047),(elt 7970504162176621278),(elt 8322059496582101536),(elt 10490167217970039698),(elt 12290259152000356495),(elt 9878720497959751131),(elt 12108281336936041205),0,0,0,0]
+ .have h:=mix_ok η _ _ pool22 [(elt 9203019234380341763),(elt 17189283933030997047),(elt 7970504162176621278),(elt 8322059496582101536),(elt 10490167217970039698),(elt 12290259152000356495),(elt 9878720497959751131),(elt 12108281336936041205),0,0,0,0]
   rw[show mix [(elt 9203019234380341763),(elt 17189283933030997047),(elt 7970504162176621278),(elt 8322059496582101536),(elt 10490167217970039698),(elt 12290259152000356495),(elt 9878720497959751131),(elt 12108281336936041205),0,0,0,0] [f14,f15,f16,f17,f18,f19,f20,f21,e0,e1,e2,e3]=nil5++a0++b0++c0 by decide +kernel, four η _ _ _ _ _ _ _ rfl rfl rfl,zero,zero_add] at h
   unfold Good
   rw[sc1,sc2]
   exact h
- ·have h:=mix_ok η _ _ pool22 [(elt 3811705789630936957),(elt 7433297637669522049),(elt 8043096713452785647),(elt 14589865613982706135),(elt 18160184328066100480),(elt 12161702707206166361),(elt 772881576784857557),(elt 4983423427871500124),0,0,0,0]
+ .have h:=mix_ok η _ _ pool22 [(elt 3811705789630936957),(elt 7433297637669522049),(elt 8043096713452785647),(elt 14589865613982706135),(elt 18160184328066100480),(elt 12161702707206166361),(elt 772881576784857557),(elt 4983423427871500124),0,0,0,0]
   rw[show mix [(elt 3811705789630936957),(elt 7433297637669522049),(elt 8043096713452785647),(elt 14589865613982706135),(elt 18160184328066100480),(elt 12161702707206166361),(elt 772881576784857557),(elt 4983423427871500124),0,0,0,0] [f14,f15,f16,f17,f18,f19,f20,f21,e0,e1,e2,e3]=nil5++a1++b1++c1 by decide +kernel, four η _ _ _ _ _ _ _ rfl rfl rfl,zero,zero_add] at h
   unfold Good
   rw[sc1,sc2]
   exact h
- ·have h:=mix_ok η _ _ pool22 [(elt 3357218893265176263),(elt 12404409442958824210),(elt 18326473564527696415),(elt 2540127231720399142),(elt 14331920902396366241),(elt 2607160891404923714),(elt 11523049362081832209),(elt 6513352035092089714),0,0,0,0]
+ .have h:=mix_ok η _ _ pool22 [(elt 3357218893265176263),(elt 12404409442958824210),(elt 18326473564527696415),(elt 2540127231720399142),(elt 14331920902396366241),(elt 2607160891404923714),(elt 11523049362081832209),(elt 6513352035092089714),0,0,0,0]
   rw[show mix [(elt 3357218893265176263),(elt 12404409442958824210),(elt 18326473564527696415),(elt 2540127231720399142),(elt 14331920902396366241),(elt 2607160891404923714),(elt 11523049362081832209),(elt 6513352035092089714),0,0,0,0] [f14,f15,f16,f17,f18,f19,f20,f21,e0,e1,e2,e3]=nil5++a2++b2++c2 by decide +kernel, four η _ _ _ _ _ _ _ rfl rfl rfl,zero,zero_add] at h
   unfold Good
   rw[sc1,sc2]
   exact h
- ·have h:=mix_ok η _ _ pool22 [(elt 291067680537300677),(elt 17552357377416554449),(elt 13940722854122910727),(elt 1733409572580627482),(elt 258721519268703907),(elt 18441251521884382206),(elt 7796762171719596579),(elt 16502016586730982524),0,0,0,0]
+ .have h:=mix_ok η _ _ pool22 [(elt 291067680537300677),(elt 17552357377416554449),(elt 13940722854122910727),(elt 1733409572580627482),(elt 258721519268703907),(elt 18441251521884382206),(elt 7796762171719596579),(elt 16502016586730982524),0,0,0,0]
   rw[show mix [(elt 291067680537300677),(elt 17552357377416554449),(elt 13940722854122910727),(elt 1733409572580627482),(elt 258721519268703907),(elt 18441251521884382206),(elt 7796762171719596579),(elt 16502016586730982524),0,0,0,0] [f14,f15,f16,f17,f18,f19,f20,f21,e0,e1,e2,e3]=nil5++a3++b3++c3 by decide +kernel, four η _ _ _ _ _ _ _ rfl rfl rfl,zero,zero_add] at h
   unfold Good
   rw[sc1,sc2]
   exact h
- ·have h:=mix_ok η _ _ pool22 [(elt 2750943484666710780),(elt 6972580555305157872),(elt 4456989867310308657),(elt 9589784518913727946),(elt 10540234511315504357),(elt 4629384645462654537),(elt 10923829607895256289),(elt 8816086746573381875),0,0,0,0]
+ .have h:=mix_ok η _ _ pool22 [(elt 2750943484666710780),(elt 6972580555305157872),(elt 4456989867310308657),(elt 9589784518913727946),(elt 10540234511315504357),(elt 4629384645462654537),(elt 10923829607895256289),(elt 8816086746573381875),0,0,0,0]
   rw[show mix [(elt 2750943484666710780),(elt 6972580555305157872),(elt 4456989867310308657),(elt 9589784518913727946),(elt 10540234511315504357),(elt 4629384645462654537),(elt 10923829607895256289),(elt 8816086746573381875),0,0,0,0] [f14,f15,f16,f17,f18,f19,f20,f21,e0,e1,e2,e3]=nil5++a4++b4++c4 by decide +kernel, four η _ _ _ _ _ _ _ rfl rfl rfl,zero,zero_add] at h
   unfold Good
   rw[sc1,sc2]
   exact h
- ·have h:=mix_ok η _ _ pool22 [(elt 254202989735271968),(elt 765616643564694391),(elt 16921763092461284770),(elt 15134132629928111011),(elt 3842763790502685126),(elt 4805019799766646251),(elt 15597286617123834433),(elt 17282441651706975579),0,0,0,0]
+ .have h:=mix_ok η _ _ pool22 [(elt 254202989735271968),(elt 765616643564694391),(elt 16921763092461284770),(elt 15134132629928111011),(elt 3842763790502685126),(elt 4805019799766646251),(elt 15597286617123834433),(elt 17282441651706975579),0,0,0,0]
   rw[show mix [(elt 254202989735271968),(elt 765616643564694391),(elt 16921763092461284770),(elt 15134132629928111011),(elt 3842763790502685126),(elt 4805019799766646251),(elt 15597286617123834433),(elt 17282441651706975579),0,0,0,0] [f14,f15,f16,f17,f18,f19,f20,f21,e0,e1,e2,e3]=nil5++a5++b5++c5 by decide +kernel, four η _ _ _ _ _ _ _ rfl rfl rfl,zero,zero_add] at h
   unfold Good
   rw[sc1,sc2]
   exact h
- ·have h:=mix_ok η _ _ pool22 [(elt 8286222226317028651),(elt 16240049712818961389),(elt 12642631031528236651),(elt 8875146020710794135),(elt 6355875309217628139),(elt 17633200510863453667),(elt 15234554746456419484),(elt 13506987681420939387),0,0,0,0]
+ .have h:=mix_ok η _ _ pool22 [(elt 8286222226317028651),(elt 16240049712818961389),(elt 12642631031528236651),(elt 8875146020710794135),(elt 6355875309217628139),(elt 17633200510863453667),(elt 15234554746456419484),(elt 13506987681420939387),0,0,0,0]
   rw[show mix [(elt 8286222226317028651),(elt 16240049712818961389),(elt 12642631031528236651),(elt 8875146020710794135),(elt 6355875309217628139),(elt 17633200510863453667),(elt 15234554746456419484),(elt 13506987681420939387),0,0,0,0] [f14,f15,f16,f17,f18,f19,f20,f21,e0,e1,e2,e3]=nil5++a6++b6++c6 by decide +kernel, four η _ _ _ _ _ _ _ rfl rfl rfl,zero,zero_add] at h
   unfold Good
   rw[sc1,sc2]
   exact h
-
 private abbrev Trip:= V × V × V
 private def see (v:List F) (q:F) (r:Trip):F:=
  val η v r.1+val η (vp v 1) r.2.1+q*val η (vp v 2) r.2.2
 private def shift (r:Trip) (j:ℕ):Trip:=(times r.1 j,times r.2.1 j,times r.2.2 j)
 private theorem iter (v:List F) (j k:ℕ):vp (vp v j) k=vp v (j+k):=by
- simp only [vp,List.map_map,Function.comp_def,←pow_mul,pow_add]
+ simp only [vp,List.map_map,Function.comp_def,<-pow_mul,pow_add]
 private theorem eval_shift (v:List F) (q:F) (r:Trip) (j:ℕ):
  see η (vp v j) (q^(2^j)) (shift r j)=(see η v q r)^(2^j):=by
  unfold see shift
  dsimp only
- rw[iter,iter,Nat.add_comm j 1,Nat.add_comm j 2,←iter,←iter]
+ rw[iter,iter,Nat.add_comm j 1,Nat.add_comm j 2,<-iter,<-iter]
  unfold vp times
  rw[vpow,vpow,vpow,add_pow_char_pow _ _ 2 j,add_pow_char_pow _ _ 2 j,mul_pow]
 private def triMix (rows:List Trip) (w:V):Trip:=
@@ -375,7 +370,7 @@ private theorem tri_ok (v:List F) (q:F) (rows:List Trip)
     have hi:=ih (fun t ht=>hs t (by simp [ht])) w
     simp only [see,triMix,List.map_cons,mix,vplus,vsc] at hv hi ⊢
     linear_combination η a * hv + hi
-private def evs (v:List F) (q:F) : List V → F
+private def evs (v:List F) (q:F) : List V -> F
  | [] => 0
  | r::rs => val η v r+q*evs v q rs
 private def poly (v:List F) (q b:F) (ps:List Trip):F:=
@@ -390,7 +385,7 @@ private theorem poly_ok (v:List F) (q b:F) (rows:List Trip)
   have h:=tri_ok η v b rows hs r
   simp only[poly,List.map_cons,evs,see] at ih h ⊢
   linear_combination h+q*ih
-private def pplus : List V → List V → List V
+private def pplus : List V -> List V -> List V
  | [], w=>w
  | a::as, []=>a::as
  | a::as,b::bs=>A73.plus a b::pplus as bs
@@ -407,7 +402,7 @@ private theorem evs_pad (v:List F) (q:F) (p:List V) (j:ℕ):
  induction j with
  | zero=>simp
  | succ j ih=>rw[List.replicate_succ,List.cons_append,evs,ih,pow_succ];cases v <;> simp [val] <;> ring
-private theorem evs_zero (v:List F) (q:F) (p:List V) (h:∀r∈p,r=nil5∨r=[]):
+private theorem evs_zero (v:List F) (q:F) (p:List V) (h:∀r∈p,r=nil5\/r=[]):
  evs η v q p=0:=by
  have hn:val η v nil5=0:=by
   unfold nil5
@@ -428,7 +423,7 @@ private theorem evs_zero (v:List F) (q:F) (p:List V) (h:∀r∈p,r=nil5∨r=[]):
  | cons a p ih=>
    rw[evs,ih (fun r hr=>h r (by simp [hr])),mul_zero,add_zero]
    rcases h a (by simp) with rfl|rfl
-   ·exact hn
+   .exact hn
    cases v <;> rfl
 private def col (p:List Trip) (i:ℕ):List V:=
  match i with
@@ -442,8 +437,8 @@ private theorem transport (v:List F) (q:F) (rows:List Trip) (h:∀r∈rows,see �
  have ht:∀t∈rows.map (fun r=>shift r j), see η (vp v j) (q^(2^j)) t=0:=by
   intro t h0
   obtain ⟨u,hu,eq⟩:=List.mem_map.mp h0
-  rw[←eq,eval_shift,h u hu,zero_pow (by positivity)]
- rw[hp,←iter,←iter]
+  rw[<-eq,eval_shift,h u hu,zero_pow (by positivity)]
+ rw[hp,<-iter,<-iter]
  exact poly_ok η (vp v j) q _ _ ht w
 private def jet0:List Trip:=[(a0,b0,c0),(a1,b1,c1),(a2,b2,c2),(a3,b3,c3),(a4,b4,c4),(a5,b5,c5),(a6,b6,c6)]
 private def uA0P:List V:=[[1,0,0,0,0,(elt 11048851186164908442),(elt 2791222080495295203)],[0,0,0,0,0,(elt 11621702788937799956),(elt 6148312771681333096)],[0,0,0,0,0,(elt 5877895936774104504),(elt 5168367512415977010)],[0,0,0,0,0,(elt 2446894565759749191),(elt 11784428237276616730)]]
@@ -785,7 +780,6 @@ private theorem close3 (v:List F) (h:∀r∈jet3,see η v 1 r=0):
   rw[show (col jet3x0 2)=[1,0,0,0,0]::List.replicate 0 nil5 by decide +kernel,evs,evs_zero η _ _ _ (by simp),mul_zero,add_zero]
  simp only [evs_plus,evs_pad,one_pow] at r0 r1 r2 h0
  linear_combination h0 - r0 - r1 - r2
-
 private theorem vp_scale (w:List F) (r:F) (j:ℕ):
  vp (w.map (r*·)) j=(vp w j).map ((r^(2^j))*·):=by
  simp [vp,List.map_map,Function.comp_def,mul_pow]
@@ -797,7 +791,7 @@ private theorem scale0 (x y z q r k:F) (w:List F) (a b c:V)
  (g:Good η x y z w a b c):see η (w.map (r*·)) q (a,b,c)=0:=by
  unfold Good at g
  have h:=congrArg (k*·) g
- simp only[mul_add,←mul_assoc,ha,hb,hc,mul_zero,zero_mul,zero_add,add_zero] at h
+ simp only[mul_add,<-mul_assoc,ha,hb,hc,mul_zero,zero_mul,zero_add,add_zero] at h
  simp only [see,vp_scale,scale_vars,uAX0,mul_zero,zero_add,add_zero]
  norm_num only[Nat.reducePow]
  linear_combination h
@@ -806,7 +800,7 @@ private theorem scale1 (x y z q r k:F) (w:List F) (a b c:V)
  (g:Good η x y z w a b c):see η (w.map (r*·)) q (a,nil5,c)=0:=by
  unfold Good at g
  have h:=congrArg (k*·) g
- simp only[mul_add,←mul_assoc,ha,hb,hc,mul_zero,zero_mul,zero_add,add_zero] at h
+ simp only[mul_add,<-mul_assoc,ha,hb,hc,mul_zero,zero_mul,zero_add,add_zero] at h
  simp only [see,vp_scale,scale_vars,uAX0,mul_zero,zero_add,add_zero]
  norm_num only[Nat.reducePow]
  linear_combination h
@@ -815,7 +809,7 @@ private theorem scale2 (x y z q r k:F) (w:List F) (a b c:V)
  (g:Good η x y z w a b c):see η (w.map (r*·)) q (nil5,b,c)=0:=by
  unfold Good at g
  have h:=congrArg (k*·) g
- simp only[mul_add,←mul_assoc,ha,hb,hc,mul_zero,zero_mul,zero_add,add_zero] at h
+ simp only[mul_add,<-mul_assoc,ha,hb,hc,mul_zero,zero_mul,zero_add,add_zero] at h
  simp only [see,vp_scale,scale_vars,uAX0,mul_zero,zero_add,add_zero]
  norm_num only[Nat.reducePow]
  linear_combination h
@@ -824,12 +818,12 @@ private theorem scale3 (x y z q r k:F) (w:List F) (a b c:V)
  (g:Good η x y z w a b c):see η (w.map (r*·)) q (nil5,nil5,c)=0:=by
  unfold Good at g
  have h:=congrArg (k*·) g
- simp only[mul_add,←mul_assoc,ha,hb,hc,mul_zero,zero_mul,zero_add,add_zero] at h
+ simp only[mul_add,<-mul_assoc,ha,hb,hc,mul_zero,zero_mul,zero_add,add_zero] at h
  simp only [see,vp_scale,scale_vars,uAX0,mul_zero,zero_add,add_zero]
  norm_num only[Nat.reducePow]
  linear_combination h
 private theorem kill [IsAlgClosed F] (w:List F) (x y z:F) (zn:z≠0)
- (head:∀ (r:F), r≠0 → ∀ j:ℕ,val η (vp (w.map (r*·)) j) [1,0,0,0,0]≠0)
+ (head:∀ (r:F), r≠0 -> ∀ j:ℕ,val η (vp (w.map (r*·)) j) [1,0,0,0,0]≠0)
  (g0:Good η x y z w a0 b0 c0)
  (g1:Good η x y z w a1 b1 c1)
  (g2:Good η x y z w a2 b2 c2)
@@ -838,8 +832,8 @@ private theorem kill [IsAlgClosed F] (w:List F) (x y z:F) (zn:z≠0)
  (g5:Good η x y z w a5 b5 c5)
  (g6:Good η x y z w a6 b6 c6):False:=by
  by_cases xn:x=0
- ·by_cases yn:y=0
-  ·let r:F:=1
+ .by_cases yn:y=0
+  .let r:F:=1
    have rn:r≠0:=one_ne_zero
    let k:F:=1/z
    let q:F:=1
@@ -850,13 +844,13 @@ private theorem kill [IsAlgClosed F] (w:List F) (x y z:F) (zn:z≠0)
    apply close3 η _
    simp only[jet3,List.mem_cons,List.not_mem_nil,or_false]
    rintro a (rfl|rfl|rfl|rfl|rfl|rfl|rfl)
-   ·exact scale3 η x y z q r k w a0 b0 c0 ha hb hc g0
-   ·exact scale3 η x y z q r k w a1 b1 c1 ha hb hc g1
-   ·exact scale3 η x y z q r k w a2 b2 c2 ha hb hc g2
-   ·exact scale3 η x y z q r k w a3 b3 c3 ha hb hc g3
-   ·exact scale3 η x y z q r k w a4 b4 c4 ha hb hc g4
-   ·exact scale3 η x y z q r k w a5 b5 c5 ha hb hc g5
-   ·exact scale3 η x y z q r k w a6 b6 c6 ha hb hc g6
+   .exact scale3 η x y z q r k w a0 b0 c0 ha hb hc g0
+   .exact scale3 η x y z q r k w a1 b1 c1 ha hb hc g1
+   .exact scale3 η x y z q r k w a2 b2 c2 ha hb hc g2
+   .exact scale3 η x y z q r k w a3 b3 c3 ha hb hc g3
+   .exact scale3 η x y z q r k w a4 b4 c4 ha hb hc g4
+   .exact scale3 η x y z q r k w a5 b5 c5 ha hb hc g5
+   .exact scale3 η x y z q r k w a6 b6 c6 ha hb hc g6
   obtain ⟨r,hr⟩:=IsAlgClosed.exists_pow_nat_eq (z/y) (show 0<2 by decide)
   have rn:r≠0:=by intro h;rw[h,zero_pow (by decide:2≠(0:ℕ))] at hr;exact div_ne_zero zn yn hr.symm
   let k:F:=r^2/y
@@ -868,15 +862,15 @@ private theorem kill [IsAlgClosed F] (w:List F) (x y z:F) (zn:z≠0)
   apply close2 η _
   simp only[jet2,List.mem_cons,List.not_mem_nil,or_false]
   rintro a (rfl|rfl|rfl|rfl|rfl|rfl|rfl)
-  ·exact scale2 η x y z q r k w a0 b0 c0 ha hb hc g0
-  ·exact scale2 η x y z q r k w a1 b1 c1 ha hb hc g1
-  ·exact scale2 η x y z q r k w a2 b2 c2 ha hb hc g2
-  ·exact scale2 η x y z q r k w a3 b3 c3 ha hb hc g3
-  ·exact scale2 η x y z q r k w a4 b4 c4 ha hb hc g4
-  ·exact scale2 η x y z q r k w a5 b5 c5 ha hb hc g5
-  ·exact scale2 η x y z q r k w a6 b6 c6 ha hb hc g6
+  .exact scale2 η x y z q r k w a0 b0 c0 ha hb hc g0
+  .exact scale2 η x y z q r k w a1 b1 c1 ha hb hc g1
+  .exact scale2 η x y z q r k w a2 b2 c2 ha hb hc g2
+  .exact scale2 η x y z q r k w a3 b3 c3 ha hb hc g3
+  .exact scale2 η x y z q r k w a4 b4 c4 ha hb hc g4
+  .exact scale2 η x y z q r k w a5 b5 c5 ha hb hc g5
+  .exact scale2 η x y z q r k w a6 b6 c6 ha hb hc g6
  by_cases yn:y=0
- ·obtain ⟨r,hr⟩:=IsAlgClosed.exists_pow_nat_eq (z/x) (show 0<3 by decide)
+ .obtain ⟨r,hr⟩:=IsAlgClosed.exists_pow_nat_eq (z/x) (show 0<3 by decide)
   have rn:r≠0:=by intro h;rw[h,zero_pow (by decide:3≠(0:ℕ))] at hr;exact div_ne_zero zn xn hr.symm
   let k:F:=r/x
   let q:F:=1
@@ -887,13 +881,13 @@ private theorem kill [IsAlgClosed F] (w:List F) (x y z:F) (zn:z≠0)
   apply close1 η _
   simp only[jet1,List.mem_cons,List.not_mem_nil,or_false]
   rintro a (rfl|rfl|rfl|rfl|rfl|rfl|rfl)
-  ·exact scale1 η x y z q r k w a0 b0 c0 ha hb hc g0
-  ·exact scale1 η x y z q r k w a1 b1 c1 ha hb hc g1
-  ·exact scale1 η x y z q r k w a2 b2 c2 ha hb hc g2
-  ·exact scale1 η x y z q r k w a3 b3 c3 ha hb hc g3
-  ·exact scale1 η x y z q r k w a4 b4 c4 ha hb hc g4
-  ·exact scale1 η x y z q r k w a5 b5 c5 ha hb hc g5
-  ·exact scale1 η x y z q r k w a6 b6 c6 ha hb hc g6
+  .exact scale1 η x y z q r k w a0 b0 c0 ha hb hc g0
+  .exact scale1 η x y z q r k w a1 b1 c1 ha hb hc g1
+  .exact scale1 η x y z q r k w a2 b2 c2 ha hb hc g2
+  .exact scale1 η x y z q r k w a3 b3 c3 ha hb hc g3
+  .exact scale1 η x y z q r k w a4 b4 c4 ha hb hc g4
+  .exact scale1 η x y z q r k w a5 b5 c5 ha hb hc g5
+  .exact scale1 η x y z q r k w a6 b6 c6 ha hb hc g6
  let r:=y/x
  have rn:r≠0:=div_ne_zero yn xn
  let k:F:=r/x
@@ -905,15 +899,13 @@ private theorem kill [IsAlgClosed F] (w:List F) (x y z:F) (zn:z≠0)
  apply close0 η _ q
  simp only[jet0,List.mem_cons,List.not_mem_nil,or_false]
  rintro a (rfl|rfl|rfl|rfl|rfl|rfl|rfl)
- ·exact scale0 η x y z q r k w a0 b0 c0 ha hb hc g0
- ·exact scale0 η x y z q r k w a1 b1 c1 ha hb hc g1
- ·exact scale0 η x y z q r k w a2 b2 c2 ha hb hc g2
- ·exact scale0 η x y z q r k w a3 b3 c3 ha hb hc g3
- ·exact scale0 η x y z q r k w a4 b4 c4 ha hb hc g4
- ·exact scale0 η x y z q r k w a5 b5 c5 ha hb hc g5
- ·exact scale0 η x y z q r k w a6 b6 c6 ha hb hc g6
-
-/-- The binary domain has no such quartic compressed additive right factor. -/
+ .exact scale0 η x y z q r k w a0 b0 c0 ha hb hc g0
+ .exact scale0 η x y z q r k w a1 b1 c1 ha hb hc g1
+ .exact scale0 η x y z q r k w a2 b2 c2 ha hb hc g2
+ .exact scale0 η x y z q r k w a3 b3 c3 ha hb hc g3
+ .exact scale0 η x y z q r k w a4 b4 c4 ha hb hc g4
+ .exact scale0 η x y z q r k w a5 b5 c5 ha hb hc g5
+ .exact scale0 η x y z q r k w a6 b6 c6 ha hb hc g6
 theorem uCbT [IsAlgClosed F] (U:F[X]) (x y z:F)
  (eq:linear η row21=U+C x*U^64+C y*U^128+C z*U^256)
  (bound:U.natDegree<16384):False:=by

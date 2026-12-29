@@ -6,11 +6,8 @@ set_option linter.all false
 open ProximityPrize.SubmissionBinaryLower.ue5
 open ProximityPrize.SubmissionBinaryLower.IntSum67.Hdr74
 open ProximityPrize.SubmissionBinaryLower.IntSum67.ubO
-
 private noncomputable abbrev jQA:=(lR (oF (gF (dE 2)) (oF (gF (sE (sE (dE 2) xV9) xV10)) (gF (sE (sE (dE 2) xV12) xV15)))))
-
 private noncomputable abbrev jQB:=(bR 22 (lR (gF (aE (aE xV0 (cE 3 7)) xV12))) (lR (gF (aE (aE (mE (-2) xV1) (cE 4 7)) (cE 3 17)))))
-
 private noncomputable abbrev jQC:=(bR 45 (lR (gF xV23)) (bR 46 (lR (gF (sE (kE 2) xV23))) (lR (gF (aE (sE (aE xV9 xV13) xV15) xV23)))))
 private noncomputable abbrev jQD:=(lR (oF (gF (aE (aE (sE (nE (kE 12)) xV10) xV12) (cE 2 22))) (gF (sE (sE (aE (kE 8) xV10) xV12) (cE 2 22)))))
 private noncomputable abbrev jQE:=(lR (oF (gF (sE (aE (aE (dE 10) xV12) xV19) xV26)) (gF (aE (sE (sE (aE (nE (kE 4)) xV10) xV12) xV19) xV26))))
@@ -33,7 +30,6 @@ private noncomputable abbrev jQU:=(bR 56 (lR (oF (gF (dE 16)) (gF (aE (nE (kE 1)
 private noncomputable abbrev jQV:=(bR 37 (lR (oF (gF (sE xV21 xV22)) (gF (aE (dE 20) xV21)))) (bR 38 (lR (gF (sE (aE (aE (kE 2) xV9) xV13) xV15))) (lR (gF (aE (kE 2) (cE 2 14))))))
 private noncomputable abbrev jQW:=(bR 7 (bR 6 (lR (gF (sE (sE (kE 1) xV7) xV11))) (lR (gF (aE (dE 11) xV16)))) (bR 8 (lR (gF xV3)) (bR 9 (lR (gF (sE xV3 xV6))) (lR (gF xV6)))))
 private noncomputable abbrev jQX:=(lR (oF (gF (aE (sE (sE (aE (mE (-4) xV9) (cE 4 15)) xV19) (cE 4 23)) xV26)) (gF (sE (aE (aE (sE (aE (nE (kE 4)) (cE 4 9)) (cE 4 15)) xV19) (cE 4 23)) xV26))))
-
 private noncomputable abbrev jQY:=(bR 32 (lR (gF (aE (sE (sE (aE (sE xV3 xV5) (cE 2 10)) xV12) (cE 2 15)) xV21))) (lR (gF (sE (aE (aE (sE (aE (dE 3) xV5) (cE 2 10)) xV12) (cE 2 15)) xV21))))
 private noncomputable abbrev jQZ:=(lR (oF (gF (aE (aE (sE (aE (sE (aE (nE (kE 16)) xV9) xV10) xV12) xV15) (cE 2 22)) xV23)) (gF (sE (sE (aE (sE (aE (sE (kE 12) xV9) xV10) xV12) xV15) (cE 2 22)) xV23))))
 private noncomputable abbrev jQa:=(lR (gF (aE (aE (aE (sE (aE (sE (sE (aE (aE (sE (cE 2 0) (cE 3 2)) (cE 2 3)) (cE 6 4)) (cE 2 5)) (cE 2 6)) (cE 13 7)) (cE 4 8)) (cE 2 9)) (cE 3 11)) xV13)))
@@ -59,7 +55,6 @@ private noncomputable abbrev jQt:=(bR 10 (bR 5 jQQ jQW) (bR 15 (bR 12 (bR 11 (lR
 private noncomputable abbrev jQu:=(bR 78 (bR 75 jQF jQH) (bR 81 (bR 79 jQI jQO) (bR 82 jQa (bR 83 (lR (oF (gF (dE 21)) (gF (sE xV21 (kE 4))))) jQn))))
 private noncomputable abbrev jQv:=(bR 36 (bR 33 jQY (bR 34 (lR (gF (aE (sE (aE (sE (sE xV3 xV5) xV9) xV10) xV15) xV22))) jQL)) (bR 39 jQV (bR 40 jQK (bR 41 jQd jQT))))
 private noncomputable abbrev jQw:=(bR 63 (bR 52 jQs (bR 57 (bR 54 jQM jQo) (bR 60 jQp (bR 61 jQX jQq)))) (bR 73 (bR 68 (bR 65 (bR 64 jQD jQc) (bR 66 jQZ jQk)) (bR 70 (bR 69 jQl jQh) jQr)) jQu))
-
 namespace ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
 set_option maxRecDepth 19000
 set_option maxHeartbeats 145000000

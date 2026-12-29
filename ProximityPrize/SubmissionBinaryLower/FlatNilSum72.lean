@@ -15,22 +15,22 @@ theorem uCEJ {kind:TerminalSiteKind} {s:TerminalPointNumbers} {db dp dt b u n D:
   (ft:Frame 5 0 kind.lowAllowance b kind.threeCredit s.determinantRoot
     (2*s.terminalDenominator+s.finalSource) s.finalSource (s.secondNumerator-s.firstDirection)
     s.secondNumerator s.leading s.secondDenominator u n D)
-  (_dbn:0≤db) (tw:(s.finalSource+u)%8≤1)
-  (nd:u=0 → 0<n → 0<s.secondNumerator → n-n%2≤D ∧ (D+s.finalSource≤0 ∨ 8∣D+2*s.finalSource))
+  (_dbn:0<=db) (tw:(s.finalSource+u)%8<=1)
+  (nd:u=0 -> 0<n -> 0<s.secondNumerator -> n-n%2<=D /\ (D+s.finalSource<=0 \/ 8∣D+2*s.finalSource))
   (ds:s.secondDenominator+s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
-    (2*s.terminalDenominator+s.finalSource)-s.finalSource-1≤D+u) :
+    (2*s.terminalDenominator+s.finalSource)-s.finalSource-1<=D+u) :
   let k:=s.determinantRoot
   let e:=s.finalSource
   let r:=2*s.terminalDenominator+e
   let g:=s.secondNumerator
   let w:=g-s.firstDirection
   let i:=kind.lowAllowance
-  404*db+316*dp-632*dt≤157*k+159*r-2*e+69*w-298*g+88*i+157*D:=by
+  404*db+316*dp-632*dt<=157*k+159*r-2*e+69*w-298*g+88*i+157*D:=by
  dsimp only
  have ok:=uCD9 ft tw nd ds
  rcases mv with ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,raw⟩|⟨rfl,rfl,_,_,_⟩
- ·simpa using ok
- ·obtain ⟨k,r,w,e⟩:=raw.paid pr
+ .simpa using ok
+ .obtain ⟨k,r,w,e⟩:=raw.paid pr
   have ou:=ft.ord
   have zd:=ft.zd
   norm_num at ou zd
@@ -58,8 +58,6 @@ local notation "ext" => extend (algebraMap K L)
 variable {D:ubN} {s:ubh D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
-
 open scoped Matrix
 set_option maxRecDepth 7500
 private theorem uAeg {v:K[X]} (vn:v≠0) (S:Finset L)
@@ -68,7 +66,6 @@ private theorem uAeg {v:K[X]} (vn:v≠0) (S:Finset L)
  have nz:planeMap v≠0:=fun he =>
   vn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using he))
  rw[ucW _ S hv,uec _ _ nz,spatialDegree_algebraMap]
-
 set_option maxHeartbeats 4700000 in
 theorem uCEI (data:A.TerminalData B r) (input:NativeInputs A r)
   (J e:K[X]) (Jn:J≠0) (en:e≠0)
@@ -108,7 +105,7 @@ theorem uCEI (data:A.TerminalData B r) (input:NativeInputs A r)
     let b:=uem D x
     let v:=udQ D x
     let d:=ord x (rationalDerivative f/f)
-    404*ord x (ext (planeMap cut))+316*ord x (ext (planeMap pole))-632*ord x (ext (planeMap root))≤157*k+159*r-2*e+69*w-298*g+88*i+157*d:=by
+    404*ord x (ext (planeMap cut))+316*ord x (ext (planeMap pole))-632*ord x (ext (planeMap root))<=157*k+159*r-2*e+69*w-298*g+88*i+157*d:=by
    obtain ⟨kind,site⟩:=ujT D input.cap x
    obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
      input.Tn input.norm input.width input.cap input.primitive x site
@@ -117,7 +114,7 @@ theorem uCEI (data:A.TerminalData B r) (input:NativeInputs A r)
    rw[ai,av] at ft
    dsimp only
    rw[ai]
-   have nn:0≤ord x (ext (planeMap cut)):=by
+   have nn:0<=ord x (ext (planeMap cut)):=by
     rw[ucj];exact Int.natCast_nonneg _
    have st:=sites x
    have parts:=uAu9 data x J e gPow dPow df hf pr dlog
@@ -127,6 +124,6 @@ theorem uCEI (data:A.TerminalData B r) (input:NativeInputs A r)
      (D:=ord x (rationalDerivative f/f)) pr pm ft nn st.1 st.2.1 eq
    exact cost
  have pay:=Finset.sum_le_sum (s:=S₀) (fun x _ => pt x)
- simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,←Finset.mul_sum,ts,cs,ps] at pay
+ simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,<-Finset.mul_sum,ts,cs,ps] at pay
  exact uCEH ac dn pay
 end ProximityPrize.SubmissionBinaryLower.T60

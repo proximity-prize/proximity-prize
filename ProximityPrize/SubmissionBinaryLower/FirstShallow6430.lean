@@ -31,13 +31,13 @@ theorem uCDr {D:ubN} {s:ubh D}
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Rn:R≠0) (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (cap:∀ i,D.k i≤3) (x:L) :
+  (cap:∀ i,D.k i<=3) (x:L) :
   let o:=ord x (ext A.layer.next)
   let a:=ord x (ext (planeMap (D.gj 2)))
   let k:=ord x (ext (udG p q r))-4*udQ D x
   let loss := -ord x (ext (ud5 s q r))
-  (o= -1 → a=0 → k= -2 → loss=2 → False) ∧
-   (ucY D x=0 → o=1 → a≤1 → k=0 → loss=0 → False):=by
+  (o= -1 -> a=0 -> k= -2 -> loss=2 -> False) /\
+   (ucY D x=0 -> o=1 -> a<=1 -> k=0 -> loss=0 -> False):=by
  let a:=ext (planeMap (D.gj 2))
  let f:=ext A.layer.next
  let k:=ext (udG p q r)
@@ -48,7 +48,7 @@ theorem uCDr {D:ubN} {s:ubh D}
  let t:=ext T
  let w:=ext R
  let c:=udQ D x
- have cnn:0 ≤ c:=by unfold c udQ; split<;>decide
+ have cnn:0 <= c:=by unfold c udQ; split<;>decide
  have an:a≠0:=(_root_.map_ne_zero ext).mpr (nz _ D.ucc)
  have fn:f≠0:=(_root_.map_ne_zero ext).mpr A.layer.next_ne
  have ln:l≠0:=(_root_.map_ne_zero ext).mpr (nz _ (C_ne_zero.mpr ue4.2.1))
@@ -63,13 +63,13 @@ theorem uCDr {D:ubN} {s:ubh D}
  have gn:ext (planeMap A.G)≠0:=fun z => qN (by rw[hq,z,zero_pow (by decide),mul_zero])
  have θ:=congrArg (ord x) hq
  rw[ord_mul x fn (pow_ne_zero _ gn),ord_pow x gn] at θ
- have q0:0≤ord x Q:=by unfold Q; rw[ucj]; positivity
- have qpos (h:ord x f= -1∨ord x f=1):1≤ ord x Q:=by clear * - h θ q0; omega
+ have q0:0<=ord x Q:=by unfold Q; rw[ucj]; positivity
+ have qpos (h:ord x f= -1\/ord x f=1):1<= ord x Q:=by clear * - h θ q0; omega
  have pol:k+Q*u=l*a^2*w^4:=by
   have eq:=utn s p q r p2 q2 r2 R T norm
   have rel:Q*u=k+l*a^2*w^4:=by
    simpa only [Q,u,k,l,a,w,map_add,map_mul,map_pow] using congrArg ext eq
-  rw[rel,←add_assoc,CharTwo.add_self_eq_zero,zero_add]
+  rw[rel,<-add_assoc,CharTwo.add_self_eq_zero,zero_add]
  have lc:ord x l=0:=uiZ x _
  have ordPol:ord x (k+Q*u)=2*ord x a+4*ord x w:=by
   rw[pol,ord_mul x (mul_ne_zero ln (pow_ne_zero _ an)) (pow_ne_zero _ wn),
@@ -77,12 +77,12 @@ theorem uCDr {D:ubN} {s:ubh D}
   simp
  have qord:=ord_mul x qN un
  constructor
- ·change ord x f= -1 → ord x a=0 → ord x k-4*c= -2 → -ord x u=2 → False
+ .change ord x f= -1 -> ord x a=0 -> ord x k-4*c= -2 -> -ord x u=2 -> False
   intro fo a0 k2 lu
   have ht:=qpos (Or.inl fo)
   have zc:c=0:=by
    have low:=(A.u15 bn x).1
-   change -ucY D x≤ ord x f at low
+   change -ucY D x<= ord x f at low
    by_contra cn
    have h3:x∈uil D:=by
     by_contra z
@@ -101,17 +101,17 @@ theorem uCDr {D:ubN} {s:ubh D}
   clear * - zc qord ht k2 lu kn qN un a0 ordPol
   have oo:=(uiJ x kn (mul_ne_zero qN un) (by omega)).2
   omega
- ·change ucY D x=0 → ord x f=1 → ord x a≤1 →
-   ord x k-4*c=0 → -ord x u=0 → False
+ .change ucY D x=0 -> ord x f=1 -> ord x a<=1 ->
+   ord x k-4*c=0 -> -ord x u=0 -> False
   intro ii fo aa kk lu
   have ht:=qpos (Or.inr fo)
   have nk:k+Q*u≠0:=by rw[pol]; exact mul_ne_zero (mul_ne_zero ln (pow_ne_zero 2 an)) (pow_ne_zero 4 wn)
   have oo:=uhn x nk
-   (Or.inr (show 0≤ ord x k by clear * - kk cnn; omega)) (Or.inr (show 0≤ ord x (Q*u) by clear * - qord lu ht; omega))
-  have rw0:0≤ ord x w:=by clear * - oo ordPol aa; omega
-  have tt:max 0 (-ord x t)+4*c≤ ord x k+3*ucY D x :=
+   (Or.inr (show 0<= ord x k by clear * - kk cnn; omega)) (Or.inr (show 0<= ord x (Q*u) by clear * - qord lu ht; omega))
+  have rw0:0<= ord x w:=by clear * - oo ordPol aa; omega
+  have tt:max 0 (-ord x t)+4*c<= ord x k+3*ucY D x :=
    u7t s p0 bn p q r qn p2 q2 r2 R T Tn norm cap x
-  have t0:0≤ ord x t:=by clear * - tt ii kk; omega
+  have t0:0<= ord x t:=by clear * - tt ii kk; omega
   have cmp:u=O*w^2+Q*t^2:=by
    have eq:ud5 s q r =
      rationalOdd (udN D)*R^2+planeMap q*T^2:=by
@@ -123,13 +123,13 @@ theorem uCDr {D:ubN} {s:ubh D}
    simpa only [O,f,map_mul,map_pow] using congrArg ext A.layer.odd_eq
   have dn:=(_root_.map_ne_zero ext).mpr (nz _ A.layer.den_ne)
   have onz:O≠0:=odd.symm ▸ mul_ne_zero fn (pow_ne_zero _ dn)
-  have oo1:1≤ ord x (O*w^2):=by
-   have d0:0≤ord x (ext (planeMap A.layer.den)):=by rw[ucj]; positivity
+  have oo1:1<= ord x (O*w^2):=by
+   have d0:0<=ord x (ext (planeMap A.layer.den)):=by rw[ucj]; positivity
    rw[ord_mul x onz (pow_ne_zero _ wn),ord_pow x wn,odd,ord_mul x fn (pow_ne_zero _ dn),ord_pow x dn]
    clear * - rw0 fo d0; omega
-  have oo2:1≤ ord x (Q*t^2):=by rw[ord_mul x qN (pow_ne_zero _ tn),ord_pow x tn]; clear * - ht t0; omega
+  have oo2:1<= ord x (Q*t^2):=by rw[ord_mul x qN (pow_ne_zero _ tn),ord_pow x tn]; clear * - ht t0; omega
   have final:=uhn x (cmp ▸ un) (Or.inr oo1) (Or.inr oo2)
-  rw[←cmp] at final
+  rw[<-cmp] at final
   clear * - lu final; omega
 theorem uAu4 {D:ubN} {s:ubh D}
   {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
@@ -138,12 +138,12 @@ theorem uAu4 {D:ubN} {s:ubh D}
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Rn:R≠0) (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (cap:∀ i,D.k i≤3) (x:L) :
+  (cap:∀ i,D.k i<=3) (x:L) :
   let o:=ord x (ext A.layer.next)
   let a:=ord x (ext (planeMap (D.gj 2)))
   let k:=ord x (ext (udG p q r))-4*udQ D x
   let loss := -ord x (ext (ud5 s q r))
-  uem D x=1 → o=1 → k= -2 → loss=2 → 2≤ a:=by
+  uem D x=1 -> o=1 -> k= -2 -> loss=2 -> 2<= a:=by
  let a:=ext (planeMap (D.gj 2))
  let f:=ext A.layer.next
  let k:=ext (udG p q r)
@@ -154,7 +154,7 @@ theorem uAu4 {D:ubN} {s:ubh D}
  let t:=ext T
  let w:=ext R
  let c:=udQ D x
- have cnn:0 ≤ c:=by unfold c udQ; split<;>decide
+ have cnn:0 <= c:=by unfold c udQ; split<;>decide
  have an:a≠0:=(_root_.map_ne_zero ext).mpr (nz _ D.ucc)
  have fn:f≠0:=(_root_.map_ne_zero ext).mpr A.layer.next_ne
  have ln:l≠0:=(_root_.map_ne_zero ext).mpr (nz _ (C_ne_zero.mpr ue4.2.1))
@@ -169,20 +169,20 @@ theorem uAu4 {D:ubN} {s:ubh D}
  have gn:ext (planeMap A.G)≠0:=fun z => qN (by rw[hq,z,zero_pow (by decide),mul_zero])
  have θ:=congrArg (ord x) hq
  rw[ord_mul x fn (pow_ne_zero _ gn),ord_pow x gn] at θ
- have q0:0≤ord x Q:=by unfold Q; rw[ucj]; positivity
- have qpos (h:ord x f= -1∨ord x f=1):1≤ ord x Q:=by clear * - h θ q0; omega
+ have q0:0<=ord x Q:=by unfold Q; rw[ucj]; positivity
+ have qpos (h:ord x f= -1\/ord x f=1):1<= ord x Q:=by clear * - h θ q0; omega
  have pol:k+Q*u=l*a^2*w^4:=by
   have eq:=utn s p q r p2 q2 r2 R T norm
   have rel:Q*u=k+l*a^2*w^4:=by
    simpa only [Q,u,k,l,a,w,map_add,map_mul,map_pow] using congrArg ext eq
-  rw[rel,←add_assoc,CharTwo.add_self_eq_zero,zero_add]
+  rw[rel,<-add_assoc,CharTwo.add_self_eq_zero,zero_add]
  have lc:ord x l=0:=uiZ x _
  have ordPol:ord x (k+Q*u)=2*ord x a+4*ord x w:=by
   rw[pol,ord_mul x (mul_ne_zero ln (pow_ne_zero _ an)) (pow_ne_zero _ wn),
    ord_mul x ln (pow_ne_zero _ an),ord_pow x an,ord_pow x wn,lc]
   simp
  have qord:=ord_mul x qN un
- change uem D x=1 → ord x f=1 → ord x k-4*c= -2 → -ord x u=2 → 2≤ ord x a
+ change uem D x=1 -> ord x f=1 -> ord x k-4*c= -2 -> -ord x u=2 -> 2<= ord x a
  intro b fo k2 lu
  have ht:=qpos (Or.inr fo)
  have zc:c=0:=by
@@ -193,10 +193,10 @@ theorem uAu4 {D:ubN} {s:ubh D}
   have ix:x=jK (BinaryIRSProfile.domain j):=hx.symm
   have one:D.k j=1:=(Finset.mem_filter.mp hj).2
   exact (upg D j x ix).trans (if_neg (by omega))
- have an0:0≤ ord x a:=by unfold a;rw[ucj]; positivity
+ have an0:0<= ord x a:=by unfold a;rw[ucj]; positivity
  have oo:=(uiJ x kn (mul_ne_zero qN un) (by clear * - zc qord ht k2 lu;omega)).2
  by_contra! low
  have eq:ord x a=1:=by clear * - k2 zc low oo ordPol an0;omega
- have wr:0≤ord x w:=uAVx A qn r p2 q2 r2 Rn x b eq k2
+ have wr:0<=ord x w:=uAVx A qn r p2 q2 r2 Rn x b eq k2
  clear * - k2 eq zc oo ordPol wr
  omega

@@ -30,7 +30,7 @@ theorem TerminalData.fourth_error_orders (data:TerminalData A B r) (z:L):
   let yd:=ord z (ext (planeMap A.layer.den))
   let y:=ord z (ext (A.terminalY B))
   let f:=ord z (ext B.next)
-  ord z (ext data.fourthErrA)=zd+a+2*(g-3*d)+2*sc-v ∧
+  ord z (ext data.fourthErrA)=zd+a+2*(g-3*d)+2*sc-v /\
    ord z (ext data.fourthErrB)=g-d+sc+y+yd+f+v:=by
  let D₀:=ext (A.terminalD B)
  let vVal:=ext (A.terminalV B)
@@ -64,11 +64,11 @@ theorem TerminalData.fourth_error_orders (data:TerminalData A B r) (z:L):
  have right:ext data.fourthErrB=(gVal/D₀)*sVal*yVal*ydVal*F₂*vVal:=by
   simp only[TerminalData.fourthErrB,gVal,D₀,sVal,yVal,ydVal,F₂,vVal,map_mul,map_div₀]
  change ord z (ext data.fourthErrA)=ord z zdVal+ord z a+
-   2*(ord z gVal-3*ord z D₀)+2*ord z sVal-ord z vVal ∧
+   2*(ord z gVal-3*ord z D₀)+2*ord z sVal-ord z vVal /\
   ord z (ext data.fourthErrB)=ord z gVal-ord z D₀+ord z sVal+ord z yVal+
    ord z ydVal+ord z F₂+ord z vVal
  constructor
- ·let part:=zdVal*(γ^2*a)
+ .let part:=zdVal*(γ^2*a)
   have pn:part≠0:=mul_ne_zero zdn (mul_ne_zero (pow_ne_zero 2 γn) an)
   have partOrd:ord z part=ord z zdVal+ord z a:=by
    unfold part
@@ -79,7 +79,7 @@ theorem TerminalData.fourth_error_orders (data:TerminalData A B r) (z:L):
    ord_mul z pn (pow_ne_zero 2 zn),ord_pow z zn,ord_pow z sn,Zord,partOrd]
   push_cast
   ring
- ·rw[right,ord_mul z (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero
+ .rw[right,ord_mul z (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero
    (div_ne_zero gn dn) sn) yn) ydn) fn) vn,
    ord_mul z (mul_ne_zero (mul_ne_zero (mul_ne_zero (div_ne_zero gn dn) sn) yn) ydn) fn,
    ord_mul z (mul_ne_zero (mul_ne_zero (div_ne_zero gn dn) sn) yn) ydn,

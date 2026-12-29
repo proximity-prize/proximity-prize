@@ -21,19 +21,19 @@ theorem uD05 (h:K[X]) (j i:ℕ)
  intro n _
  have ne:n*2^j≠i:=by
   by_cases z:n=0
-  ·simpa [z] using hi.ne
+  .simpa [z] using hi.ne
   have:=Nat.le_mul_of_pos_left (2^j) (Nat.pos_of_ne_zero z)
   omega
  rw[monomial_pow,coeff_monomial]
  simp[Ne.symm ne]
-private theorem low_degree (f low high:K[X]) (j:ℕ) (hj:j≤19)
+private theorem low_degree (f low high:K[X]) (j:ℕ) (hj:j<=19)
   (spec:allCoeffs f) (lin:IsLinearized f)
-  (small:0<low.natDegree∧low.natDegree<2^(j+2))
+  (small:0<low.natDegree/\low.natDegree<2^(j+2))
   (split:f=low+high^(2^(j+2))):low.natDegree=2^(j+1):=by
  have hc (i:ℕ) (hi:0 < i) (hlt:i<2^(j+2)):f.coeff i=low.coeff i:=by
   rw[split,coeff_add,uD05 _ _ _ hi hlt,add_zero]
  apply le_antisymm
- ·have nz:f.coeff low.natDegree≠0:=by
+ .have nz:f.coeff low.natDegree≠0:=by
    rw[hc _ small.1 small.2]
    exact leadingCoeff_ne_zero.mpr (fun z => small.1.ne' (by rw[z,natDegree_zero]))
   obtain ⟨n,hn⟩:=lin _ nz
@@ -41,11 +41,11 @@ private theorem low_degree (f low high:K[X]) (j:ℕ) (hj:j≤19)
   rw[hn] at ht ⊢
   have hle:=(Nat.pow_lt_pow_iff_right (by decide:1<(2:ℕ))).mp ht
   exact Nat.pow_le_pow_right (by decide) (by omega)
- ·have nz:=spec (j+1) (by omega)
+ .have nz:=spec (j+1) (by omega)
   rw[hc _ (by positivity) (Nat.pow_lt_pow_right (by decide) (by omega))] at nz
   exact le_natDegree_of_ne_zero nz
-theorem uABM (j:ℕ) (hj:j≤19):∃ low high:K[X],
-  low.natDegree=2^(j+1)∧high.derivative.natDegree≤0∧Ndom=low+high^(2^(j+2)):=by
+theorem uABM (j:ℕ) (hj:j<=19):∃ low high:K[X],
+  low.natDegree=2^(j+1)/\high.derivative.natDegree<=0/\Ndom=low+high^(2^(j+2)):=by
  obtain ⟨low,high,lo,hi,d,split⟩:=usP (j+2) (by omega)
  have lin:IsLinearized Ndom:=Eq.mp (congrArg IsLinearized upX)
   (uzT 21 le_rfl).1
@@ -59,7 +59,7 @@ private theorem uDcr (j:ℕ) (M low high a e source:K[X]) (en:e≠0)
  let v:=(a+high*e)^(2^(j+2))
  have lt:(2:ℕ)^(j+1)<2^(j+2):=Nat.pow_lt_pow_right (by decide) (by omega)
  have pos:0<(2:ℕ)^(j+1):=by positivity
- have ln:low≠0:=fun z => pos.ne (by rw[← ld,z,natDegree_zero])
+ have ln:low≠0:=fun z => pos.ne (by rw[<- ld,z,natDegree_zero])
  have du:u.natDegree=2^(j+1)+2^(j+2)*e.natDegree:=by
   unfold u
   rw[natDegree_mul ln (pow_ne_zero _ en),natDegree_pow,ld]
@@ -74,23 +74,23 @@ private theorem uDcr (j:ℕ) (M low high a e source:K[X]) (en:e≠0)
   have he:=congrArg (fun n:ℕ => n%(2^(j+2))) h
   rw[du,dv,Nat.add_mul_mod_self_left,Nat.mod_eq_of_lt lt,Nat.mul_mod_right] at he
   exact pos.ne' he
- rw[form,← du,← dv]
+ rw[form,<- du,<- dv]
  rcases lt_or_gt_of_ne diff with h|h
- ·rw[natDegree_add_eq_right_of_natDegree_lt h,max_eq_right h.le]
- ·rw[natDegree_add_eq_left_of_natDegree_lt h,max_eq_left h.le]
+ .rw[natDegree_add_eq_right_of_natDegree_lt h,max_eq_right h.le]
+ .rw[natDegree_add_eq_left_of_natDegree_lt h,max_eq_left h.le]
 namespace NativeAlphaData
 variable {D:ubN} {s:ubh D} {p q:K[X]} {R T:E}
 theorem uAA8 (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<527182)
+  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<529290)
   (j:ℕ) (a e:K[X]) (gd:A.secondG B=a ^ (2 ^ j)) (ed:B.den=e ^ (2 ^ j)) :
-  j≤19:=by
+  j<=19:=by
  have dg:=(A.uln B bn width).2
  rw[gd,ed,natDegree_pow,natDegree_pow] at dg
  have hf:2^j*(a.natDegree-e.natDegree)=524288:=by
   rw[Nat.mul_sub,dg]
   omega
- have bound:(2:ℕ)^j≤2^19 :=
+ have bound:(2:ℕ)^j<=2^19 :=
   Nat.le_of_dvd (by decide:0<524288) ⟨_,hf.symm⟩
  exact (Nat.pow_le_pow_iff_right (by decide:1<(2:ℕ))).mp bound
 theorem u0d (A:NativeAlphaData s p q R T)
@@ -114,7 +114,7 @@ theorem u0d (A:NativeAlphaData s p q R T)
   rfl
  have eq:source=Ndom*e ^ (2 ^ (j+2))+a ^ (2 ^ (j+2)):=by
   have loc:Ndom*B.den ^ 4=source+(A.secondG B) ^ 4:=B.locator
-  rw[gd,ed,← pow_mul,← pow_mul,← powEq] at loc
+  rw[gd,ed,<- pow_mul,<- pow_mul,<- powEq] at loc
   linear_combination -loc-(a ^ (2 ^ (j+2)))*CharTwo.two_eq_zero (R:=K[X])
  have deg:=uDcr j Ndom low high a e source en ld split eq
  have de:2^(j+1)+2^(j+2)*e.natDegree=2*2^j+4*B.den.natDegree:=by
@@ -149,14 +149,14 @@ local notation "EL" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => extend jK
 theorem uAjF {D:ubN} (x:L) :
-  uem D x ≤ ucY D x:=by
+  uem D x <= ucY D x:=by
  unfold uem ucY
  by_cases h:x∈ui8 D
- ·obtain ⟨i,hi,hx⟩:=Finset.mem_map.mp h
+ .obtain ⟨i,hi,hx⟩:=Finset.mem_map.mp h
   have hki:D.k i=1:=(Finset.mem_filter.mp hi).2
   rw[ite_eq_left h,ite_eq_left]
   exact Finset.mem_map.mpr ⟨i,Finset.mem_filter.mpr ⟨Finset.mem_univ _,by omega⟩,hx⟩
- ·rw[ite_eq_right h]
+ .rw[ite_eq_right h]
   split<;>decide
 theorem uAEx (x:L) (P:K[X]) (d:P.natDegree=0) :
   ord x (ext (planeMap P))=0:=by
@@ -185,8 +185,8 @@ section
 def Mass (G U:K[X]) (sites:Finset L):ℤ :=
  ∑ x∈sites,if 0<ord x (ext (planeMap G)) then ord x (ext (planeMap U)) else 0
 def Witness (S:Source K) (B:ℕ):Prop :=
- ∃ (r:ℕ),0< r∧∃ q:L[X],q≠0∧q.natDegree<(B+1)*r ∧
-  ∀ x:L,(S.J.map jK).eval x=0 → (S.U.map jK).eval x=0 → r≤ q.rootMultiplicity x
+ ∃ (r:ℕ),0< r/\∃ q:L[X],q≠0/\q.natDegree<(B+1)*r /\
+  ∀ x:L,(S.J.map jK).eval x=0 -> (S.U.map jK).eval x=0 -> r<= q.rootMultiplicity x
 variable {S:Source K} {P D:ℕ} {h l p:K[X]}
 theorem Frame.witness (f:Frame S P D h l p) {B:ℕ} (a:Cut S B) :
   Witness S B:=by
@@ -203,32 +203,32 @@ theorem Frame.witness (f:Frame S P D h l p) {B:ℕ} (a:Cut S B) :
 theorem Frame.single {xs ys:List BF64}
   (f:Frame S P D (linear emb xs) (linear emb ys) p)
   (dx:S.e.natDegree=0) (dp:p.natDegree=0)
-  (inj:∀ x:L,leval ((jK).comp emb) ys x=0 → leval ((jK).comp emb) xs x=0 → x=0) :
+  (inj:∀ x:L,leval ((jK).comp emb) ys x=0 -> leval ((jK).comp emb) xs x=0 -> x=0) :
   Witness S 1:=by
- let common (x:L):=(S.J.map jK).eval x=0∧(S.U.map jK).eval x=0
+ let common (x:L):=(S.J.map jK).eval x=0/\(S.U.map jK).eval x=0
  by_cases hn:∃ x:L,common x
- ·obtain ⟨x,hx⟩:=hn
+ .obtain ⟨x,hx⟩:=hn
   obtain ⟨q,dq,_,_,hv,hu⟩:=normalize f dx
   obtain ⟨b,hb⟩:=natDegree_eq_zero.mp (show q.natDegree=0 by omega)
-  rw[←hb] at hv hu
+  rw[<-hb] at hv hu
   have unit (y:L) (hy:common y):IsUnit (S.e.eval₂ jK y):=by
    obtain ⟨d,hd⟩:=natDegree_eq_zero.mp dx
-   have nd:d≠0:=by intro z;apply f.en; rw[←hd,z,map_zero]
-   rw[←hd,eval₂_C]
+   have nd:d≠0:=by intro z;apply f.en; rw[<-hd,z,map_zero]
+   rw[<-hd,eval₂_C]
    exact (isUnit_iff_ne_zero.mpr nd).map jK
   have value (y:L) (hy:common y) :
-    leval ((jK).comp emb) ys y= -jK b ^ P∧leval ((jK).comp emb) xs y= -jK b:=by
-   have jz:S.J.eval₂ jK y=0:=by rw[←eval_map];exact hy.1
-   have uz:S.U.eval₂ jK y=0:=by rw[←eval_map];exact hy.2
+    leval ((jK).comp emb) ys y= -jK b ^ P/\leval ((jK).comp emb) xs y= -jK b:=by
+   have jz:S.J.eval₂ jK y=0:=by rw[<-eval_map];exact hy.1
+   have uz:S.U.eval₂ jK y=0:=by rw[<-eval_map];exact hy.2
    have a:=hu L jK y 0 (by simp) jz uz (unit y hy)
    have c:=hv L jK y 0 (by simp) jz uz (unit y hy)
    simp only[add_zero,map_add,map_pow,eval₂RingHom] at a c
    constructor
-   ·apply eq_neg_of_add_eq_zero_left
-    rw[←u0T]
+   .apply eq_neg_of_add_eq_zero_left
+    rw[<-u0T]
     simpa using a
-   ·apply eq_neg_of_add_eq_zero_left
-    rw[←u0T]
+   .apply eq_neg_of_add_eq_zero_left
+    rw[<-u0T]
     simpa using c
   have pn:(Polynomial.X:L[X])-C x≠0:=X_sub_C_ne_zero _
   refine ⟨1,by decide,Polynomial.X-C x,pn,by rw[natDegree_X_sub_C];decide,?_⟩
@@ -237,7 +237,7 @@ theorem Frame.single {xs ys:List BF64}
   have b':=value y ⟨jy,uy⟩
   have zero:x+y=0:=by
    apply inj
-   ·rw[ladd,a.1,b'.1,CharTwo.add_self_eq_zero]
+   .rw[ladd,a.1,b'.1,CharTwo.add_self_eq_zero]
    rw[ladd,a.2,b'.2,CharTwo.add_self_eq_zero]
   have eq:y=x:=by
    have e:=eq_neg_of_add_eq_zero_left (by rw[add_comm];exact zero:y+x=0)
@@ -247,17 +247,17 @@ theorem Frame.single {xs ys:List BF64}
  exact fun x hx hy => (hn ⟨x,hx,hy⟩).elim
 theorem Frame.bound (f:Frame S P D h l p) (j:ℕ) (U:K[X])
   (ys:U.Separable) (γ:K) (eq:S.U=C γ*U) {B:ℕ} (w:Witness S B)
-  (sites:Finset L):Mass (S.J^(2^j)) U sites≤(B:ℤ):=by
+  (sites:Finset L):Mass (S.J^(2^j)) U sites<=(B:ℤ):=by
  obtain ⟨r,rp,q,qn,qd,cut⟩:=w
- have cap:(r:ℤ)*Mass (S.J^(2^j)) U sites≤(q.natDegree:ℤ):=by
+ have cap:(r:ℤ)*Mass (S.J^(2^j)) U sites<=(q.natDegree:ℤ):=by
   unfold Mass
   rw[Finset.mul_sum]
   apply le_trans (b := ∑ x∈sites,((q.rootMultiplicity x):ℤ))
-  ·apply Finset.sum_le_sum
+  .apply Finset.sum_le_sum
    intro x _
    rw[ucj,ucj]
    split
-   ·next pos =>
+   .next pos =>
      have pos':0<((S.J ^ (2^j)).map jK).rootMultiplicity x:=by omega
      have hr:(((S.J ^ (2^j)).map jK).eval x)=0 :=
       (rootMultiplicity_pos ((Polynomial.map_ne_zero_iff (jK).injective).mpr
@@ -267,7 +267,7 @@ theorem Frame.bound (f:Frame S P D h l p) (j:ℕ) (U:K[X])
       by_contra ne
       exact (pow_ne_zero _ ne) hr
      by_cases hy:0<(U.map jK).rootMultiplicity x
-     ·have yz:(U.map jK).eval x=0 :=
+     .have yz:(U.map jK).eval x=0 :=
        (rootMultiplicity_pos (ys.map (f:=jK)).ne_zero).mp hy
       have up:=cut x jz (by simp[eq,yz])
       have yp:=rootMultiplicity_le_one_of_separable (ys.map (f:=jK)) x
@@ -276,18 +276,18 @@ theorem Frame.bound (f:Frame S P D h l p) (j:ℕ) (U:K[X])
      rw[show (U.map jK).rootMultiplicity x=0 by omega]
      simp
    simp
-  ·exact_mod_cast sum_rootMultiplicity_le_natDegree (W:=q) sites
+  .exact_mod_cast sum_rootMultiplicity_le_natDegree (W:=q) sites
  have upper:(q.natDegree:ℤ)<((B:ℤ)+1)*r:=by exact_mod_cast qd
  by_contra! h
- have h1:(B:ℤ)+1≤Mass (S.J^(2^j)) U sites:=by omega
- linarith only[cap,upper,mul_le_mul_of_nonneg_left h1 (show 0≤(r:ℤ) by omega)]
+ have h1:(B:ℤ)+1<=Mass (S.J^(2^j)) U sites:=by omega
+ linarith only[cap,upper,mul_le_mul_of_nonneg_left h1 (show 0<=(r:ℤ) by omega)]
 end
 section
 variable {D:ubN} {s:ubh D} {p q:K[X]} {R T:E}
 private theorem uDKS {F:Type*} [Field F] {u:F[X]} {g:F}
    (h:u.Separable) (gn:g≠0) : (C g*u).Separable:=by
  apply Separable.of_mul_right (f:=C (g⁻¹))
- rw[←mul_assoc,←map_mul,inv_mul_cancel₀ gn,map_one,one_mul]
+ rw[<-mul_assoc,<-map_mul,inv_mul_cancel₀ gn,map_one,one_mul]
  exact h
 set_option maxHeartbeats 2600000 in
 theorem uAHP (A:NativeAlphaData s p q R T)
@@ -301,10 +301,10 @@ theorem uAHP (A:NativeAlphaData s p q R T)
   (split:Ndom=linear emb lo+(linear emb hi)^(2^(j+2))) :
   let U:=alphaY (C A.eta) B.num B.den
   ∃ (S:Source K) (a:K[X]),
-   Frame S (2^(j+2)) D0 (linear emb hi) (linear emb lo) a ∧
-   S.J=J ∧ S.U=C (A.gamma^4)*U ∧
-   S.U.natDegree=U.natDegree∧S.U.Separable∧B.den.natDegree=2^j*S.e.natDegree ∧
-   ∀ M:ℕ,Witness S M → Mass (A.secondG B) U sites≤(M:ℤ):=by
+   Frame S (2^(j+2)) D0 (linear emb hi) (linear emb lo) a /\
+   S.J=J /\ S.U=C (A.gamma^4)*U /\
+   S.U.natDegree=U.natDegree/\S.U.Separable/\B.den.natDegree=2^j*S.e.natDegree /\
+   ∀ M:ℕ,Witness S M -> Mass (A.secondG B) U sites<=(M:ℤ):=by
  intro U
  let a:=J+linear emb hi*e
  let g:=A.gamma^4
@@ -324,7 +324,7 @@ theorem uAHP (A:NativeAlphaData s p q R T)
   exact (IsCoprime.pow_iff (by positivity) (by positivity)).mp rr
  have loc:V=Ndom*e^(2^(j+2))+J^(2^(j+2)):=by
   have loc:Ndom*B.den ^ 4=(C A.gamma)^4*U+(A.secondG B)^4:=B.locator
-  rw[gd,ed,← pow_mul,← pow_mul,show (2:ℕ)^j*4=2^(j+2) by rw[pow_add];rfl] at loc
+  rw[gd,ed,<- pow_mul,<- pow_mul,show (2:ℕ)^j*4=2^(j+2) by rw[pow_add];rfl] at loc
   unfold V g
   rw[map_pow]
   linear_combination -loc-J ^ (2 ^ (j+2))*CharTwo.two_eq_zero (R:=K[X])
@@ -366,9 +366,9 @@ theorem urb (A:NativeAlphaData s p q R T)
   (split:Ndom=linear emb lo+(linear emb hi)^(2^(j+2))) :
   let U:=alphaY (C A.eta) B.num B.den
   ∃ (S:Source K) (a:K[X]),
-   Frame S (2^(j+2)) D0 (linear emb hi) (linear emb lo) a ∧
-   S.U.natDegree=U.natDegree∧S.U.Separable∧B.den.natDegree=2^j*S.e.natDegree ∧
-   ∀ M:ℕ,Witness S M → Mass (A.secondG B) U sites≤(M:ℤ):=by
+   Frame S (2^(j+2)) D0 (linear emb hi) (linear emb lo) a /\
+   S.U.natDegree=U.natDegree/\S.U.Separable/\B.den.natDegree=2^j*S.e.natDegree /\
+   ∀ M:ℕ,Witness S M -> Mass (A.secondG B) U sites<=(M:ℤ):=by
  intro U
  obtain ⟨S,a,f,_,_,dy,sep,de,bound⟩:=
    uAHP A B j J e jn en gd ed num sites lo hi D0 hD ld split
@@ -384,26 +384,26 @@ theorem prepare (A:NativeAlphaData s p q R T)
   (split:Ndom=linear emb lo+(linear emb hi)^(2^(j+2))) :
   let U:=alphaY (C A.eta) B.num B.den
   ∃ (S:Source K) (a:K[X]),
-   Frame S (2^(j+2)) D0 (linear emb hi) (linear emb lo) a ∧
-   S.U.natDegree=U.natDegree∧B.den.natDegree=2^j*S.e.natDegree ∧
-   ∀ M:ℕ,Witness S M → Mass (A.secondG B) U sites≤(M:ℤ):=by
+   Frame S (2^(j+2)) D0 (linear emb hi) (linear emb lo) a /\
+   S.U.natDegree=U.natDegree/\B.den.natDegree=2^j*S.e.natDegree /\
+   ∀ M:ℕ,Witness S M -> Mass (A.secondG B) U sites<=(M:ℤ):=by
  intro U
  obtain ⟨S,a,h,d,_,v,m⟩:=urb A B j J e jn en gd ed num sites lo hi D0 hD ld split
  exact ⟨S,a,h,d,v,m⟩
 end
 section
 structure Caps (H z y m:ℤ):Prop where
- level32:H=32→y≤15104→3*m≤17408+y
- level64:H=64→y≤7808→3*m≤8448+y
- level128:H=128→(y≤4096∧100*m≤43000+59*y)∨4352≤ y
- level256:H=256 →
-  (y=512∧z=0∧m≤1)∨(y=1024∧z=0∧m≤128) ∨
-  (y=1536∧z=256∧m≤480)∨(y=2048∧m≤880) ∨
-  (y=2560∧z=512∧m≤1600)∨3072≤ y
- level512:H=512 →
-  (y=1024∧z=0∧m≤1)∨(y=2048∧z=0∧m≤256)∨3072≤ y
- level1024:H=1024→(y=2048∧z=0∧m≤1)∨4096≤ y
- pow:1024< H→2048≤ H
+ level32:H=32->y<=15104->3*m<=17408+y
+ level64:H=64->y<=7808->3*m<=8448+y
+ level128:H=128->(y<=4096/\100*m<=43000+59*y)\/4352<= y
+ level256:H=256 ->
+  (y=512/\z=0/\m<=1)\/(y=1024/\z=0/\m<=128) \/
+  (y=1536/\z=256/\m<=480)\/(y=2048/\m<=880) \/
+  (y=2560/\z=512/\m<=1600)\/3072<= y
+ level512:H=512 ->
+  (y=1024/\z=0/\m<=1)\/(y=2048/\z=0/\m<=256)\/3072<= y
+ level1024:H=1024->(y=2048/\z=0/\m<=1)\/4096<= y
+ pow:1024< H->2048<= H
 variable {D:ubN} {s:ubh D} {p q:K[X]} {R T:E}
 private theorem pow_eq (j i:ℕ) (h:((2^j:ℕ):ℤ)=((2^i:ℕ):ℤ)):j=i:=by
  have x:(2:ℕ)^j=2^i:=by exact_mod_cast h
@@ -419,121 +419,121 @@ theorem caps (A:NativeAlphaData s p q R T)
    (Mass (A.secondG B) U sites):=by
  intro U
  constructor
- ·intro hh
+ .intro hh
   have h5:j=5:=pow_eq _ 5 hh
   subst j
   obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 5 J e jn en gd ed num sites low5 high5 16384
    (by decide) (udv emb low5 6 unQ.1 unQ.2) split5
   change S.U.natDegree=U.natDegree at dy
-  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
+  change ∀ M:ℕ,Witness S M->Mass (A.secondG B) U sites<=(M:ℤ) at bound
   have shape:=f.top
   intro h
   have:=bound _ (f.witness (f.cap32 (by omega)))
   omega
- ·intro hh
+ .intro hh
   have h6:j=6:=pow_eq _ 6 hh
   subst j
   obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 6 J e jn en gd ed num sites low6 high6 8192
    (by decide) (udv emb low6 7 ujt.1 ujt.2) split6
   change S.U.natDegree=U.natDegree at dy
-  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
+  change ∀ M:ℕ,Witness S M->Mass (A.secondG B) U sites<=(M:ℤ) at bound
   have shape:=f.top
   intro h
   have:=bound _ (f.witness (f.cap64 (by omega)))
   omega
- ·intro hh
+ .intro hh
   have h7:j=7:=pow_eq _ 7 hh
   subst j
   obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 7 J e jn en gd ed num sites low7 high7 4096
    (by decide) (udv emb low7 8 uqC.1 uqC.2) split7
   change S.U.natDegree=U.natDegree at dy
-  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
+  change ∀ M:ℕ,Witness S M->Mass (A.secondG B) U sites<=(M:ℤ) at bound
   have shape:=f.top
-  by_cases h:S.U.natDegree≤4096
-  ·have:=bound _ (f.witness (cap128 emb f h))
+  by_cases h:S.U.natDegree<=4096
+  .have:=bound _ (f.witness (cap128 emb f h))
    exact Or.inl (by omega)
   exact Or.inr (by omega)
- ·intro hh
+ .intro hh
   have h8:j=8:=pow_eq _ 8 hh
   subst j
   obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 8 J e jn en gd ed num sites low8 high8 2048
    (by decide) (udv emb low8 9 u4D.1 u4D.2) split8
   change S.U.natDegree=U.natDegree at dy
-  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
+  change ∀ M:ℕ,Witness S M->Mass (A.secondG B) U sites<=(M:ℤ) at bound
   have shape:=f.top
   by_cases h:S.U.natDegree=512
-  ·have:=bound _ (f.single (by omega) (by omega) (uA0A _))
+  .have:=bound _ (f.single (by omega) (by omega) (uA0A _))
    exact Or.inl (by omega)
   right
   by_cases h1:S.U.natDegree=1024
-  ·have:=bound _ (f.witness (rank81 emb f (by omega) (by omega)))
+  .have:=bound _ (f.witness (rank81 emb f (by omega) (by omega)))
    exact Or.inl (by omega)
   right
   by_cases h2:S.U.natDegree=1536
-  ·obtain ⟨de,cut⟩:=uBW3 emb f h2
+  .obtain ⟨de,cut⟩:=uBW3 emb f h2
    have:=bound _ (f.witness cut)
    exact Or.inl (by omega)
   right
   by_cases h3:S.U.natDegree=2048
-  ·have:=bound _ (f.witness (uBW4 emb f h3))
+  .have:=bound _ (f.witness (uBW4 emb f h3))
    exact Or.inl (by omega)
   right
   by_cases h4:S.U.natDegree=2560
-  ·obtain ⟨de,cut⟩:=uBW5 emb f h4
+  .obtain ⟨de,cut⟩:=uBW5 emb f h4
    have:=bound _ (f.witness cut)
    exact Or.inl (by omega)
   exact Or.inr (by omega)
- ·intro hh
+ .intro hh
   have h9:j=9:=pow_eq _ 9 hh
   subst j
   obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 9 J e jn en gd ed num sites low9 high9 1024
    (by decide) (udv emb low9 10 u4E.1 u4E.2) split9
   change S.U.natDegree=U.natDegree at dy
-  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
+  change ∀ M:ℕ,Witness S M->Mass (A.secondG B) U sites<=(M:ℤ) at bound
   have shape:=f.top
   by_cases h:S.U.natDegree=1024
-  ·have:=bound _ (f.single (by omega) (by omega) (uA0B _))
+  .have:=bound _ (f.single (by omega) (by omega) (uA0B _))
    exact Or.inl (by omega)
   right
   by_cases h1:S.U.natDegree=2048
-  ·have:=bound _ (f.witness (rank91 emb f (by omega) (by omega)))
+  .have:=bound _ (f.witness (rank91 emb f (by omega) (by omega)))
    exact Or.inl (by omega)
   exact Or.inr (by omega)
- ·intro hh
+ .intro hh
   have h10:j=10:=pow_eq _ 10 hh
   subst j
   obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 10 J e jn en gd ed num sites low10 high10 512
    (by decide) (udv emb low10 11 (by decide) (by decide +kernel)) uBOD
   change S.U.natDegree=U.natDegree at dy
-  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
+  change ∀ M:ℕ,Witness S M->Mass (A.secondG B) U sites<=(M:ℤ) at bound
   have shape:=f.top
   by_cases h:S.U.natDegree=2048
-  ·have:=bound _ (f.single (by omega) (by omega) (uCOS _))
+  .have:=bound _ (f.single (by omega) (by omega) (uCOS _))
    exact Or.inl (by omega)
   exact Or.inr (by omega)
- ·intro hi
-  have jj:11≤ j:=by
+ .intro hi
+  have jj:11<= j:=by
    by_contra! h
-   have up:(2:ℕ)^j≤1024:=Nat.pow_le_pow_right (by decide:0<(2:ℕ)) (show j≤10 by omega)
+   have up:(2:ℕ)^j<=1024:=Nat.pow_le_pow_right (by decide:0<(2:ℕ)) (show j<=10 by omega)
    omega
-  exact_mod_cast (show 2048≤(2:ℕ)^j from Nat.pow_le_pow_right (by decide:0<(2:ℕ)) jj)
+  exact_mod_cast (show 2048<=(2:ℕ)^j from Nat.pow_le_pow_right (by decide:0<(2:ℕ)) jj)
 end
 section
 section NewGrid
 variable {F:Type} [Field F] {S:Source F} {a b p:F[X]}
 private theorem u1B (f:Frame S 256 8192 a b p)
-  (dd:S.e.natDegree≤32) (dt:S.U.natDegree=256*S.e.natDegree+128):
+  (dd:S.e.natDegree<=32) (dt:S.U.natDegree=256*S.e.natDegree+128):
   Cut S ((8448+S.U.natDegree)/3):=by
  have t:=f.top
- have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤64:=by lia
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=64:=by lia
  obtain ⟨u,v⟩:=f.axes rfl dt cc
  apply grid u v (flat S) 3 31 0 127 51 _ (by decide)
   (by rw[f.len];decide)
- ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+ .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
   ext<;>dsimp only<;>lia
- ·lia
- ·decide
+ .lia
+ .decide
 private theorem long46 (f:Frame S 256 8192 a b p)
   (lt:7808< S.U.natDegree)
   (upper:8*S.U.natDegree<65536+64*S.e.natDegree)
@@ -541,101 +541,101 @@ private theorem long46 (f:Frame S 256 8192 a b p)
   Cut S ((8448+S.U.natDegree)/3):=by
  have t:=f.top
  let T:=S.U.natDegree-256*S.e.natDegree
- have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤63:=by omega
- have low:256≤ T:=by unfold T;omega
- have high:T≤7936:=by unfold T;omega
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=63:=by omega
+ have low:256<= T:=by unfold T;omega
+ have high:T<=7936:=by unfold T;omega
  have step:S.U.natDegree=256*S.e.natDegree+T:=by unfold T;omega
  obtain ⟨u,v⟩:=f.axes rfl step cc
  apply grid u v (flat S) 1 1 0 192 3 _ (by decide)
   (by rw[f.len];decide)
- ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+ .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  have hj:j.val=0∨j.val=1:=by omega
-  have hj':j'.val=0∨j'.val=1:=by omega
+  have hj:j.val=0\/j.val=1:=by omega
+  have hj':j'.val=0\/j'.val=1:=by omega
   rcases hj with hj|hj<;>rcases hj' with hj'|hj' <;>
    simp only[hj,hj',zero_mul,one_mul] at eq<;>ext<;>dsimp only<;>omega
- ·omega
- ·decide
+ .omega
+ .decide
 private theorem uAqB (f:Frame S 256 8192 a b p)
   (upper:8*S.U.natDegree<65536+64*S.e.natDegree):
-  S.U.natDegree≤8320∧Cut S ((8448+S.U.natDegree)/3):=by
+  S.U.natDegree<=8320/\Cut S ((8448+S.U.natDegree)/3):=by
  have t:=f.top
  refine ⟨by omega,?_⟩
- by_cases sm:S.U.natDegree≤7808
- ·exact f.cap64 sm
+ by_cases sm:S.U.natDegree<=7808
+ .exact f.cap64 sm
  by_cases dt:S.U.natDegree=256*S.e.natDegree+128
- ·exact u1B f (by omega) dt
+ .exact u1B f (by omega) dt
  exact long46 f (by omega) upper (by omega)
 private theorem uBW2 (f:Frame S 512 4096 a b p)
   (dt:S.U.natDegree=4352):Cut S (430+59*S.U.natDegree/100):=by
  have t:=f.top
- have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤16:=by lia
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=16:=by lia
  have step:S.U.natDegree=512*S.e.natDegree+256:=by lia
  obtain ⟨u,v⟩:=f.axes rfl step cc
  apply grid u v (flat S) 1 3 0 127 7 _ (by decide)
   (by rw[f.len];decide)
- ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+ .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
   ext<;>dsimp only<;>lia
- ·lia
- ·decide
-private theorem uBW6 (f:Frame S 128 16384 a b p) (y:S.U.natDegree≤15744):
+ .lia
+ .decide
+private theorem uBW6 (f:Frame S 128 16384 a b p) (y:S.U.natDegree<=15744):
   Cut S ((17408+S.U.natDegree)/3):=by
- by_cases sm:S.U.natDegree≤15104
- ·exact f.cap32 sm
+ by_cases sm:S.U.natDegree<=15104
+ .exact f.cap32 sm
  have t:=f.top
  have j:=f.jd
  exact f.smallSquare (S.e.natDegree+123) (3*(S.e.natDegree+123)) _
   (by lia) (by lia) (by lia) (by decide) (by lia) (by lia)
 private theorem uDLy (f:Frame S 256 8192 a b p)
-  (dd:S.e.natDegree≤33) (dt:S.U.natDegree=256*S.e.natDegree+128):
+  (dd:S.e.natDegree<=33) (dt:S.U.natDegree=256*S.e.natDegree+128):
   Cut S ((8448+S.U.natDegree)/3):=by
  have t:=f.top
- have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤66:=by lia
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=66:=by lia
  obtain ⟨u,v⟩:=f.axes rfl dt cc
  apply grid u v (flat S) 7 63 0 127 111 _ (by decide)
   (by rw[f.len];decide)
- ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+ .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
   ext<;>dsimp only<;>lia
- ·lia
- ·decide
+ .lia
+ .decide
 private theorem long50 (f:Frame S 256 8192 a b p)
-  (dt:S.U.natDegree=8448) (lo:2≤S.e.natDegree):
+  (dt:S.U.natDegree=8448) (lo:2<=S.e.natDegree):
   Cut S ((8448+S.U.natDegree)/3):=by
  have t:=f.top
  let T:=S.U.natDegree-256*S.e.natDegree
- have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤65:=by omega
- have low:256≤ T:=by unfold T;omega
- have high:T≤7936:=by unfold T;omega
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=65:=by omega
+ have low:256<= T:=by unfold T;omega
+ have high:T<=7936:=by unfold T;omega
  have step:S.U.natDegree=256*S.e.natDegree+T:=by unfold T;omega
  obtain ⟨u,v⟩:=f.axes rfl step cc
  apply grid u v (flat S) 1 1 0 198 3 _ (by decide)
   (by rw[f.len];decide)
- ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+ .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  have hj:j.val=0∨j.val=1:=by omega
-  have hj':j'.val=0∨j'.val=1:=by omega
+  have hj:j.val=0\/j.val=1:=by omega
+  have hj':j'.val=0\/j'.val=1:=by omega
   rcases hj with hj|hj<;>rcases hj' with hj'|hj' <;>
    simp only[hj,hj',zero_mul,one_mul] at eq<;>ext<;>dsimp only<;>omega
- ·omega
- ·decide
+ .omega
+ .decide
 private theorem uBW7 (f:Frame S 256 8192 a b p)
   (small:67*S.U.natDegree<548864+16*(64*S.e.natDegree)):
-  S.U.natDegree≤8576∧Cut S ((8448+S.U.natDegree)/3):=by
+  S.U.natDegree<=8576/\Cut S ((8448+S.U.natDegree)/3):=by
  have t:=f.top
  refine ⟨by lia,?_⟩
  by_cases upper:8*S.U.natDegree<65536+64*S.e.natDegree
- ·exact (uAqB f upper).2
+ .exact (uAqB f upper).2
  by_cases dt:S.U.natDegree=256*S.e.natDegree+128
- ·exact uDLy f (by lia) dt
+ .exact uDLy f (by lia) dt
  exact long50 f (by lia) (by lia)
 end NewGrid
 structure Caps46 (H z y m:ℤ):Prop extends Caps H z y m where
- level64_46:H=64→(y≤8320∧3*m≤8448+y)∨65536+z≤8*y
- level128_46:H=128→(y≤4352∧100*m≤43000+59*y)∨4608≤ y
- level32_50:H=32→(y≤15744∧3*m≤17408+y)∨15808≤ y
- level64_50:H=64→(y≤8576∧3*m≤8448+y)∨548864+16*z≤67*y
+ level64_46:H=64->(y<=8320/\3*m<=8448+y)\/65536+z<=8*y
+ level128_46:H=128->(y<=4352/\100*m<=43000+59*y)\/4608<= y
+ level32_50:H=32->(y<=15744/\3*m<=17408+y)\/15808<= y
+ level64_50:H=64->(y<=8576/\3*m<=8448+y)\/548864+16*z<=67*y
 variable {D:ubN} {s:ubh D} {p q:K[X]} {R T:E}
 private theorem uAWP (j i:ℕ) (h:((2^j:ℕ):ℤ)=((2^i:ℕ):ℤ)):j=i:=by
  have x:(2:ℕ)^j=2^i:=by exact_mod_cast h
@@ -651,55 +651,55 @@ theorem caps46 (A:NativeAlphaData s p q R T)
    (Mass (A.secondG B) U sites):=by
  intro U
  refine ⟨caps A B j J e jn en gd ed num sites,?_,?_,?_,?_⟩
- ·intro hh
+ .intro hh
   have h6:j=6:=uAWP _ 6 hh
   subst j
   obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 6 J e jn en gd ed num sites low6 high6 8192
    (by decide) (udv emb low6 7 ujt.1 ujt.2) split6
   change S.U.natDegree=U.natDegree at dy
-  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
-  by_cases large:65536+B.den.natDegree≤8*U.natDegree
-  ·exact .inr (by omega)
+  change ∀ M:ℕ,Witness S M->Mass (A.secondG B) U sites<=(M:ℤ) at bound
+  by_cases large:65536+B.den.natDegree<=8*U.natDegree
+  .exact .inr (by omega)
   obtain ⟨upper,cut⟩:=uAqB f (by omega)
   have:=bound _ (f.witness cut)
   exact .inl (by omega)
- ·intro hh
+ .intro hh
   have h7:j=7:=uAWP _ 7 hh
   subst j
   obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 7 J e jn en gd ed num sites low7 high7 4096
    (by decide) (udv emb low7 8 uqC.1 uqC.2) split7
   change S.U.natDegree=U.natDegree at dy
-  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
+  change ∀ M:ℕ,Witness S M->Mass (A.secondG B) U sites<=(M:ℤ) at bound
   have t:S.U.natDegree=max (512*S.e.natDegree+256) (512*a.natDegree):=f.top
-  by_cases h:S.U.natDegree≤4096
-  ·have:=bound _ (f.witness (cap128 emb f h))
+  by_cases h:S.U.natDegree<=4096
+  .have:=bound _ (f.witness (cap128 emb f h))
    exact .inl (by omega)
   by_cases h1:S.U.natDegree=4352
-  ·have:=bound _ (f.witness (uBW2 f h1))
+  .have:=bound _ (f.witness (uBW2 f h1))
    exact .inl (by omega)
   exact .inr (by omega)
- ·intro hh
+ .intro hh
   have h5:j=5:=uAWP _ 5 hh
   subst j
   obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 5 J e jn en gd ed num sites low5 high5 16384
    (by decide) (udv emb low5 6 unQ.1 unQ.2) split5
   change S.U.natDegree=U.natDegree at dy
-  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
+  change ∀ M:ℕ,Witness S M->Mass (A.secondG B) U sites<=(M:ℤ) at bound
   have t:S.U.natDegree=max (128*S.e.natDegree+64) (128*a.natDegree):=f.top
-  by_cases sm:S.U.natDegree≤15744
-  ·have:=bound _ (f.witness (uBW6 f sm))
+  by_cases sm:S.U.natDegree<=15744
+  .have:=bound _ (f.witness (uBW6 f sm))
    exact .inl (by omega)
   exact .inr (by omega)
- ·intro hh
+ .intro hh
   have h6:j=6:=uAWP _ 6 hh
   subst j
   obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 6 J e jn en gd ed num sites low6 high6 8192
    (by decide) (udv emb low6 7 ujt.1 ujt.2) split6
   change S.U.natDegree=U.natDegree at dy
   change B.den.natDegree=64*S.e.natDegree at dz
-  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
-  by_cases large:548864+16*B.den.natDegree≤67*U.natDegree
-  ·exact .inr (by omega)
+  change ∀ M:ℕ,Witness S M->Mass (A.secondG B) U sites<=(M:ℤ) at bound
+  by_cases large:548864+16*B.den.natDegree<=67*U.natDegree
+  .exact .inr (by omega)
   obtain ⟨upper,cut⟩:=uBW7 f (by omega)
   have:=bound _ (f.witness cut)
   exact .inl (by omega)
@@ -729,13 +729,12 @@ local notation "Lo" => (linear η low7)
 local notation "Hi" => (linear η high7)
 end NewGrid
 structure Caps48 (H z y m:ℤ):Prop extends Caps46 H z y m where
- level128_48:H=128→(y≤2048∧5*m≤4100+y)∨(2304≤ y∧5*m≤500+3*y) ∨
-  (3584≤ y∧100*m≤43000+59*y)∨4608≤ y
+ level128_48:H=128->(y<=2048/\5*m<=4100+y)\/(2304<= y/\5*m<=500+3*y) \/
+  (3584<= y/\100*m<=43000+59*y)\/4608<= y
 variable {D:ubN} {s:ubh D} {p q:K[X]} {R T:E}
 end
 end ProximityPrize.SubmissionBinaryLower.ucG
 end UnitJMass48
-
 section UnitJGrid53
 namespace ProximityPrize.SubmissionBinaryLower.ucG
 open Polynomial ubl ubY ucB ubQ ube
@@ -754,51 +753,51 @@ section
 variable {F:Type} [Field F] [CharP F 2] {S:Source F} {P D r:ℕ} {h l p:F[X]}
 def uxX (S:Source F) (P r:ℕ) (h:F[X]) (η:BF64 →+* F)
   (w:List BF64) (v:ℕ):Prop:=
- ∃ q g:F[X],Packed S 0 (r*S.ℓ) 0 q ∧
-  Pattern P (denom S r) (denom S r*h+q) g∧readVec η 5 w g=1 ∧
-  (denom S r*h+q).natDegree≤(denom S r).natDegree+v
+ ∃ q g:F[X],Packed S 0 (r*S.ℓ) 0 q /\
+  Pattern P (denom S r) (denom S r*h+q) g/\readVec η 5 w g=1 /\
+  (denom S r*h+q).natDegree<=(denom S r).natDegree+v
 variable {η:BF64 →+* F} {w:List BF64}
 theorem Frame.uDeA (f:Frame S P D h l p) (sh:Sparse h)
-  (hd:h.natDegree≤D) (id:readVec η 5 w h=1) (r:ℕ):uxX S P r h η w D:=by
+  (hd:h.natDegree<=D) (id:readVec η 5 w h=1) (r:ℕ):uxX S P r h η w D:=by
  have z:Packed S 0 (r*S.ℓ) 0 (0:F[X]):=by simpa using (f.denom_pack r).scale 0
  refine ⟨0,h,z,by simpa using f.pattern sh r,id,?_⟩
  rw[add_zero]
  exact natDegree_mul_le.trans (Nat.add_le_add_left hd _)
 theorem Frame.uAWj (f:Frame S P D h l p) (sl:Sparse l) {T v:ℕ}
-  (dt:S.U.natDegree=P*S.e.natDegree+T) (i:ℕ) (le:2^i≤ r)
+  (dt:S.U.natDegree=P*S.e.natDegree+T) (i:ℕ) (le:2^i<= r)
   (drop:readVec η 5 w (l^(2^i))=0)
   (u:ℕ) (off:uxX S P r h η w v) (eq:v=2^i*T) (pos:0< v)
-  (gap: ∀ m:ℕ,u < m→m<v → ¬P∣m∧¬∃ j,m=2^j):
+  (gap: ∀ m:ℕ,u < m→m<v -> ¬P∣m/\¬∃ j,m=2^j):
   uxX S P r h η w u:=by
  obtain ⟨q,g,z,pt,rd,d⟩:=off
  obtain ⟨a,da⟩:=pt.cancel (f.jet_pattern sl i r le) u v d (by rw[eq,f.jet_deg dt le]) pos gap
  let Q:=jet S r (2^i)
  refine ⟨q+C a*Q,g+C a*(l^(2^i)),z.add ((f.jet_pack le).scale a),?_,?_,?_⟩
- ·rw[←add_assoc]
+ .rw[<-add_assoc]
   exact pt.add ((f.jet_pattern sl i r le).scale a)
- ·rw[read_add,rd,read_scale,drop,mul_zero,add_zero]
- rw[←add_assoc]
+ .rw[read_add,rd,read_scale,drop,mul_zero,add_zero]
+ rw[<-add_assoc]
  exact da
 end
 section
 variable {F:Type} [Field F] [CharP F 2] {S:Source F} {P D r:ℕ} {h l p:F[X]} {η:BF64 →+* F} {w:List BF64}
 theorem Frame.uATQ (f:Frame S P D h l p) {d c v:ℕ}
-  (ed:S.e.natDegree=d) (cc:d+max d p.natDegree≤ c) (pd:p.natDegree<32)
-  (len:2^(5+w.length)≤ P) (off:uxX S P r h η w v):
-  ∃ T:ℕ,32≤ T∧T≤ v∧uxX S P r h η w T∧Axis S 1 (r*P) c (d+r*(P*d)) T:=by
+  (ed:S.e.natDegree=d) (cc:d+max d p.natDegree<= c) (pd:p.natDegree<32)
+  (len:2^(5+w.length)<= P) (off:uxX S P r h η w v):
+  ∃ T:ℕ,32<= T/\T<= v/\uxX S P r h η w T/\Axis S 1 (r*P) c (d+r*(P*d)) T:=by
  obtain ⟨q,g,z,pt,rd,dg⟩:=off
  let E:=denom S r
  let H:=E*h+q
  have en:E≠0:=denom_ne S r f.en
  have de:E.natDegree=r*(P*d):=by unfold E;rw[denom_deg,f.len,ed]
- have low:E.natDegree+32≤ H.natDegree:=by
+ have low:E.natDegree+32<= H.natDegree:=by
   by_contra! sm
   have eq:readVec η 5 w g=readVec η 5 w 0:=by
    apply read_agree
    intro i lo hi
    have m:(2:ℕ)^i<P:=(Nat.pow_lt_pow_right (by decide:1<(2:ℕ)) hi).trans_le len
    have np: ¬P∣2^i:=fun u=> (not_le_of_gt m) (Nat.le_of_dvd (by positivity) u)
-   have ll:32≤(2:ℕ)^i:=Nat.pow_le_pow_right (by decide:0<(2:ℕ)) lo
+   have ll:32<=(2:ℕ)^i:=Nat.pow_le_pow_right (by decide:0<(2:ℕ)) lo
    have top:H.coeff (E.natDegree+2^i)=0:=coeff_eq_zero_of_natDegree_lt (by omega)
    have c0:E.leadingCoeff*g.coeff (2^i)=0:=(pt.at_off _ np).symm.trans top
    rw[coeff_zero]
@@ -807,8 +806,8 @@ theorem Frame.uATQ (f:Frame S P D h l p) {d c v:ℕ}
   exact one_ne_zero eq
  let T:=H.natDegree-E.natDegree
  have hd:H.natDegree=E.natDegree+T:=by unfold T;omega
- have tlo:32≤ T:=by omega
- have thi:T≤ v:=by change H.natDegree≤ E.natDegree+v at dg;omega
+ have tlo:32<= T:=by omega
+ have thi:T<= v:=by change H.natDegree<= E.natDegree+v at dg;omega
  have hn:H≠0:=by intro z;rw[z,natDegree_zero] at low;omega
  obtain ⟨a,b,_,_⟩:=f.pack (c:=c) (by rwa [ed])
  have base:Packed S 1 (r*P) c (S.e*E):=by
@@ -825,7 +824,7 @@ theorem Frame.uATQ (f:Frame S P D h l p) {d c v:ℕ}
  have nz:S.J*E+S.e*q≠0:=by intro ht;rw[ht,natDegree_zero] at top;omega
  exact ⟨T,tlo,thi,⟨q,g,z,pt,rd,hd.le⟩,⟨_,mul_ne_zero f.en en,by rw[natDegree_mul f.en en,ed,de],base⟩,⟨_,nz,top,both⟩⟩
 theorem uxX.skip {u v:ℕ} (a:uxX S P r h η w u) (k:ℕ) (lt:u<v)
-  (gap: ∀ i:ℕ,k < i→i<v → ¬P∣i∧¬∃ j,i=2^j):
+  (gap: ∀ i:ℕ,k < i→i<v -> ¬P∣i/\¬∃ j,i=2^j):
   uxX S P r h η w k:=by
  obtain ⟨q,g,z,pt,rd,dg⟩:=a
  exact ⟨q,g,z,pt,rd,pt.skip k v (by omega) gap⟩
@@ -854,17 +853,17 @@ private theorem lo7_1:readVec η 5 vec7 ((linear η low7)^(2^1))=0:=by
 private theorem lo7_2:readVec η 5 vec7 ((linear η low7)^(2^2))=0:=by
  rw[ujc,ui0,show dot 5 vec7 (shift 2 low7)=0 by decide +kernel,map_zero]
 theorem step6 (f:Frame S 256 8192 (linear η high6) (linear η low6) p)
-  {d c:ℕ} (ed:S.e.natDegree=d) (cc:d+max d p.natDegree≤ c) (pd:p.natDegree<32)
+  {d c:ℕ} (ed:S.e.natDegree=d) (cc:d+max d p.natDegree<= c) (pd:p.natDegree<32)
   (dt:S.U.natDegree=256*S.e.natDegree+4096):
-  ∃ V:ℕ,32≤ V∧(V≤3840∨4352≤V∧V≤7936)∧Axis S 1 (2*256) c (d+2*(256*d)) V:=by
- have hd:(linear η high6).natDegree≤8192:=ujC η high6 13 (by decide)
+  ∃ V:ℕ,32<= V/\(V<=3840\/4352<=V/\V<=7936)/\Axis S 1 (2*256) c (d+2*(256*d)) V:=by
+ have hd:(linear η high6).natDegree<=8192:=ujC η high6 13 (by decide)
  have st:=f.uDeA (ueW η high6) hd (hi6 η) 2
  have st1:=f.uAWj (ueW η low6) dt 1 (by decide)
   (lo6_1 η) 7936 st (by decide) (by decide) (by
    intro m lo hi
    exact ⟨by lia,power_gap 12 m (by omega) hi⟩)
  by_cases sm:uxX S 256 2 (linear η high6) η vec6 4096
- ·have st0:=f.uAWj (ueW η low6) dt 0 (by decide)
+ .have st0:=f.uAWj (ueW η low6) dt 0 (by decide)
    (lo6_0 η) 3840 sm (by decide) (by decide) (by
     intro m lo hi
     exact ⟨by lia,power_gap 11 m (by omega) hi⟩)
@@ -877,27 +876,27 @@ theorem step6 (f:Frame S 256 8192 (linear η high6) (linear η low6) p)
   intro m lo hi
   exact ⟨by lia,power_gap 12 m lo (by omega)⟩))
 theorem uBOU (f:Frame S 256 8192 (linear η high6) (linear η low6) p)
-  {d c:ℕ} (ed:S.e.natDegree=d) (cc:d+max d p.natDegree≤ c) (pd:p.natDegree<64)
+  {d c:ℕ} (ed:S.e.natDegree=d) (cc:d+max d p.natDegree<= c) (pd:p.natDegree<64)
   (dt:S.U.natDegree=256*S.e.natDegree+8192):
-  ∃ V:ℕ,64≤ V∧V≤7936∧Axis S 1 256 c (d+256*d) V:=by
- have hd:(linear η high6).natDegree≤8192:=ujC η high6 13 (by decide)
+  ∃ V:ℕ,64<= V/\V<=7936/\Axis S 1 256 c (d+256*d) V:=by
+ have hd:(linear η high6).natDegree<=8192:=ujC η high6 13 (by decide)
  have st:=f.start (ueW η high6) hd (bigHi6 η) 1
  have st0:=f.reduce (ueW η low6) dt 0 (by decide)
   (uBVP η) 7936 st (by decide) (by decide) (by
    intro m lo hi
    exact ⟨by omega,power_gap 12 m (by omega) hi⟩)
- simpa using (show ∃ V:ℕ,64≤ V∧V≤7936∧Axis S 1 (1*256) c (d+1*(256*d)) V from by
+ simpa using (show ∃ V:ℕ,64<= V/\V<=7936/\Axis S 1 (1*256) c (d+1*(256*d)) V from by
   obtain ⟨V,l,u,_,a⟩:=f.finish ed cc pd (by decide) st0
   exact ⟨V,l,u,a⟩)
 private theorem uAdA {x y u v n:ℕ} (a:u<n) (b:v<n)
-  (eq:x*n+u=y*n+v):x=y∧u=v:=by
+  (eq:x*n+u=y*n+v):x=y/\u=v:=by
  have e:x=y:=by
   rcases lt_trichotomy x y with l|e|g
-  ·have h:=Nat.mul_le_mul_right n (show x+1≤y by omega)
+  .have h:=Nat.mul_le_mul_right n (show x+1<=y by omega)
    rw[Nat.add_mul,one_mul] at h
    omega
-  ·exact e
-  have h:=Nat.mul_le_mul_right n (show y+1≤x by omega)
+  .exact e
+  have h:=Nat.mul_le_mul_right n (show y+1<=x by omega)
   rw[Nat.add_mul,one_mul] at h
   omega
  rw[e] at eq
@@ -908,109 +907,109 @@ private theorem sep52 {m n l k D T V:ℕ}
    z.1.val*D+z.2.1.val*T+z.2.2.1.val*V+z.2.2.2.val):=by
  rintro ⟨i,j,a,x⟩ ⟨i',j',a',x'⟩ eq
  dsimp only at eq
- have ha:=Nat.mul_le_mul_right V (show a.val≤l by omega)
- have ha':=Nat.mul_le_mul_right V (show a'.val≤l by omega)
- have hj:=Nat.mul_le_mul_right T (show j.val≤n by omega)
- have hj':=Nat.mul_le_mul_right T (show j'.val≤n by omega)
+ have ha:=Nat.mul_le_mul_right V (show a.val<=l by omega)
+ have ha':=Nat.mul_le_mul_right V (show a'.val<=l by omega)
+ have hj:=Nat.mul_le_mul_right T (show j.val<=n by omega)
+ have hj':=Nat.mul_le_mul_right T (show j'.val<=n by omega)
  simp only[Nat.add_assoc] at eq
  obtain ⟨ei,ej⟩:=uAdA (by omega) (by omega) eq
  obtain ⟨ej,ea⟩:=uAdA (by omega) (by omega) ej
  obtain ⟨ea,ex⟩:=uAdA (by omega) (by omega) ea
  ext<;>dsimp only<;>omega
 theorem uC83 (f:Frame S 256 8192 (linear η high6) (linear η low6) p)
-  (limit:S.U.natDegree≤6528):Cut S ((3*S.U.natDegree+11880-64*S.e.natDegree)/6):=by
+  (limit:S.U.natDegree<=6528):Cut S ((3*S.U.natDegree+11880-64*S.e.natDegree)/6):=by
  have t:=f.top
- have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤50:=by omega
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=50:=by omega
  by_cases dt:S.U.natDegree=256*S.e.natDegree+128
- ·obtain ⟨u,v⟩:=f.axes rfl dt cc
+ .obtain ⟨u,v⟩:=f.axes rfl dt cc
   apply grid u v (flat S) 7 63 0 127 137 _ (by decide)
    (by rw[f.len];decide)
-  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
    ext<;>dsimp only<;>omega
-  ·omega
-  ·decide
+  .omega
+  .decide
  by_cases dt4:S.U.natDegree=256*S.e.natDegree+4096
- ·by_cases big:3≤S.e.natDegree
-  ·let c:=S.e.natDegree+p.natDegree
+ .by_cases big:3<=S.e.natDegree
+  .let c:=S.e.natDegree+p.natDegree
    apply f.smallSquare c (3*c) _ (by unfold c;omega) (by unfold c;omega)
     (by rw[f.jd];unfold c;omega) (by decide) (by rw[f.jd];unfold c;omega) (by omega)
-  have cc':S.e.natDegree+max S.e.natDegree p.natDegree≤20:=by omega
+  have cc':S.e.natDegree+max S.e.natDegree p.natDegree<=20:=by omega
   obtain ⟨u,v⟩:=f.axes rfl dt4 cc'
   obtain ⟨V,lV,uV,w⟩:=step6 η f rfl cc' (by omega) dt4
-  by_cases sm:V≤255
-  ·apply grid u v w 1 1 5 31 5 _ (by decide) (by rw[f.len];decide)
+  by_cases sm:V<=255
+  .apply grid u v w 1 1 5 31 5 _ (by decide) (by rw[f.len];decide)
     (sep52 (by omega) (by omega) (by omega)) (by omega) (by decide)
   apply grid u v w 1 1 1 255 6 _ (by decide)
    (by rw[f.len];decide)
-  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   have hk:k.val=0∨k.val=1:=by omega
-   have hk':k'.val=0∨k'.val=1:=by omega
+   have hk:k.val=0\/k.val=1:=by omega
+   have hk':k'.val=0\/k'.val=1:=by omega
    rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
     simp only[hk,hk'] at eq<;>ext<;>dsimp only<;>omega
-  ·omega
-  ·decide
+  .omega
+  .decide
  let t₀:=S.U.natDegree-256*S.e.natDegree
  have dt':S.U.natDegree=256*S.e.natDegree+t₀:=by unfold t₀;omega
- have lo:256≤t₀:=by omega
- have hi:2*t₀≤7680∨8704≤2*t₀:=by omega
+ have lo:256<=t₀:=by omega
+ have hi:2*t₀<=7680\/8704<=2*t₀:=by omega
  obtain ⟨u,v⟩:=f.axes rfl dt' cc
  apply grid u v (flat S) 1 2 0 255 5 _ (by decide)
   (by rw[f.len];decide)
- ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+ .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  have hj:j.val=0∨j.val=1∨j.val=2:=by omega
-  have hj':j'.val=0∨j'.val=1∨j'.val=2:=by omega
+  have hj:j.val=0\/j.val=1\/j.val=2:=by omega
+  have hj':j'.val=0\/j'.val=1\/j'.val=2:=by omega
   rcases hj with hj|hj|hj<;>rcases hj' with hj'|hj'|hj' <;>
    simp only[hj,hj'] at eq<;>ext<;>dsimp only<;>omega
- ·omega
- ·decide
+ .omega
+ .decide
 theorem uC82 (f:Frame S 256 8192 (linear η high6) (linear η low6) p)
-  (lo:8192≤S.U.natDegree) (hi:S.U.natDegree<9216):Cut S ((8900+S.U.natDegree)/3):=by
+  (lo:8192<=S.U.natDegree) (hi:S.U.natDegree<9216):Cut S ((8900+S.U.natDegree)/3):=by
  have t:=f.top
- have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤70:=by omega
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=70:=by omega
  by_cases dt:S.U.natDegree=256*S.e.natDegree+128
- ·obtain ⟨u,v⟩:=f.axes rfl dt cc
+ .obtain ⟨u,v⟩:=f.axes rfl dt cc
   apply grid u v (flat S) 7 63 0 127 106 _ (by decide)
    (by rw[f.len];decide)
-  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
    ext<;>dsimp only<;>omega
-  ·omega
-  ·decide
+  .omega
+  .decide
  by_cases dt8:S.U.natDegree=256*S.e.natDegree+8192
- ·have cc':S.e.natDegree+max S.e.natDegree p.natDegree≤38:=by omega
+ .have cc':S.e.natDegree+max S.e.natDegree p.natDegree<=38:=by omega
   obtain ⟨u,v⟩:=f.axes rfl dt8 cc'
   obtain ⟨V,lV,uV,w⟩:=uBOU η f rfl cc' (by omega) dt8
-  by_cases sm:V≤255
-  ·apply grid u v w 1 0 2 63 2 _ (by decide) (by rw[f.len];decide)
+  by_cases sm:V<=255
+  .apply grid u v w 1 0 2 63 2 _ (by decide) (by rw[f.len];decide)
     (sep52 (by omega) (by omega) (by omega)) (by omega) (by decide)
   apply grid u (flat S) w 1 0 1 255 3 _ (by decide)
    (by rw[f.len];decide)
-  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   have hk:k.val=0∨k.val=1:=by omega
-   have hk':k'.val=0∨k'.val=1:=by omega
+   have hk:k.val=0\/k.val=1:=by omega
+   have hk':k'.val=0\/k'.val=1:=by omega
    rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
     simp only[hk,hk'] at eq<;>ext<;>dsimp only<;>omega
-  ·omega
-  ·decide
+  .omega
+  .decide
  let t₀:=S.U.natDegree-256*S.e.natDegree
  have dt':S.U.natDegree=256*S.e.natDegree+t₀:=by unfold t₀;omega
- have ha:256≤t₀:=by omega
- have hb:t₀≤7936∨8448≤t₀:=by omega
+ have ha:256<=t₀:=by omega
+ have hb:t₀<=7936\/8448<=t₀:=by omega
  obtain ⟨u,v⟩:=f.axes rfl dt' cc
  apply grid u v (flat S) 1 1 0 210 3 _ (by decide)
   (by rw[f.len];decide)
- ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+ .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  have hj:j.val=0∨j.val=1:=by omega
-  have hj':j'.val=0∨j'.val=1:=by omega
+  have hj:j.val=0\/j.val=1:=by omega
+  have hj':j'.val=0\/j'.val=1:=by omega
   rcases hj with hj|hj<;>rcases hj' with hj'|hj' <;>
    simp only[hj,hj'] at eq<;>ext<;>dsimp only<;>omega
- ·omega
- ·decide
+ .omega
+ .decide
 local notation "Lo" => (linear η low7)
 local notation "Hi" => (linear η high7)
 private def w7:List BF64:=[elt 3749696054181710260,elt 7573532065838105382,elt 12873321131225831073]
@@ -1021,17 +1020,17 @@ private theorem wL7_0:readVec η 6 w7 (Lo^(2^0))=0:=by
 private theorem wL7_1:readVec η 6 w7 (Lo^(2^1))=0:=by
  rw[ujc,ui0,show dot 6 w7 (shift 1 low7)=0 by decide +kernel,map_zero]
 private theorem uDeK (f:Frame S 512 4096 Hi Lo p) {d c:ℕ}
-  (ed:S.e.natDegree=d) (cc:d+max d p.natDegree≤ c) (pd:p.natDegree<64)
+  (ed:S.e.natDegree=d) (cc:d+max d p.natDegree<= c) (pd:p.natDegree<64)
   (dt:S.U.natDegree=512*S.e.natDegree+2048):
-  ∃ V:ℕ,64≤ V∧(V≤1536∨2560≤ V∧V≤3584)∧Axis S 1 (2*512) c (d+2*(512*d)) V:=by
- have hd:(Hi).natDegree≤4096:=ujC η high7 12 (by decide)
+  ∃ V:ℕ,64<= V/\(V<=1536\/2560<= V/\V<=3584)/\Axis S 1 (2*512) c (d+2*(512*d)) V:=by
+ have hd:(Hi).natDegree<=4096:=ujC η high7 12 (by decide)
  have st:=f.start (ueW η high7) hd (wH7 η) 2
  have st1:=f.reduce (ueW η low7) dt 1 (by decide)
   (wL7_1 η) 3584 st (by decide) (by decide) (by
    intro m lo hi
    exact ⟨by omega,power_gap 11 m (by omega) hi⟩)
  by_cases sm:Offset S 512 2 Hi η w7 2048
- ·have st0:=f.reduce (ueW η low7) dt 0 (by decide)
+ .have st0:=f.reduce (ueW η low7) dt 0 (by decide)
     (wL7_0 η) 1536 sm (by decide) (by decide) (by
      intro m lo hi
      exact ⟨by omega,power_gap 10 m (by omega) hi⟩)
@@ -1044,10 +1043,10 @@ private theorem uDeK (f:Frame S 512 4096 Hi Lo p) {d c:ℕ}
   intro m lo hi
   exact ⟨by omega,power_gap 11 m lo (by omega)⟩))
 theorem uBOV (f:Frame S 512 4096 Hi Lo p) {d c:ℕ}
-  (ed:S.e.natDegree=d) (cc:d+max d p.natDegree≤ c) (pd:p.natDegree<64)
+  (ed:S.e.natDegree=d) (cc:d+max d p.natDegree<= c) (pd:p.natDegree<64)
   (dt:S.U.natDegree=512*S.e.natDegree+4096):
-  ∃ V:ℕ,64≤ V∧V≤3584∧Axis S 1 (1*512) c (d+1*(512*d)) V:=by
- have hd:(Hi).natDegree≤4096:=ujC η high7 12 (by decide)
+  ∃ V:ℕ,64<= V/\V<=3584/\Axis S 1 (1*512) c (d+1*(512*d)) V:=by
+ have hd:(Hi).natDegree<=4096:=ujC η high7 12 (by decide)
  have st:=f.start (ueW η high7) hd (wH7 η) 1
  have st0:=f.reduce (ueW η low7) dt 0 (by decide)
   (wL7_0 η) 3584 st (by decide) (by decide) (by
@@ -1058,14 +1057,14 @@ theorem uBOV (f:Frame S 512 4096 Hi Lo p) {d c:ℕ}
 private theorem uDd8 (f:Frame S 512 4096 Hi Lo p)
   (dt:S.U.natDegree=512*S.e.natDegree+1024):
   uxX S 512 4 Hi η vec7 2048:=by
- have hd:(Hi).natDegree≤4096:=ujC η high7 12 (by decide)
+ have hd:(Hi).natDegree<=4096:=ujC η high7 12 (by decide)
  have a:Pattern 2048 (denom S 4) (denom S 4*Hi) Hi:=by
-  rw[denom,f.len,←pow_mul]
+  rw[denom,f.len,<-pow_mul]
   exact uAjl S.e Hi 11 (ueW η high7)
  have b:Pattern 2048 (denom S 4) (jet S 4 (2^2)) (Lo^(2^2)):=by
   have e:jet S 4 (2^2)=denom S 4*Lo^(2^2)+p^(2^11):=by
    rw[jet,show 4-2^2=0 by decide,pow_zero,one_mul,f.eu,add_pow_char_pow _ _ 2,
-    mul_pow,denom,←pow_mul p,f.len,mul_comm (Lo^(2^2))]
+    mul_pow,denom,<-pow_mul p,f.len,mul_comm (Lo^(2^2))]
    rfl
   rw[e]
   have ev:Pattern 2048 (denom S 4) (p^(2^11)) 0:=by
@@ -1076,7 +1075,7 @@ private theorem uDd8 (f:Frame S 512 4096 Hi Lo p)
    rw[denom_deg,f.len]
    omega
   have al:Pattern 2048 (denom S 4) (denom S 4*Lo^(2^2)) (Lo^(2^2)):=by
-   rw[denom,f.len,←pow_mul]
+   rw[denom,f.len,<-pow_mul]
    exact uAjl S.e _ 11 ((ueW η low7).twist 2)
   simpa only [add_zero] using al.add ev
  obtain ⟨z,u⟩:=a.cancel b 2048 4096
@@ -1087,9 +1086,9 @@ private theorem uDd8 (f:Frame S 512 4096 Hi Lo p)
  rw[read_add,hi7,read_scale,lo7_2,mul_zero,add_zero]
 private theorem uDeJ (f:Frame S 512 4096 Hi Lo p)
   (ed:S.e.natDegree=0) (dt:S.U.natDegree=512*S.e.natDegree+1024):
-  ∃ V:ℕ,32≤V∧(V≤512∨V=1536)∧Axis S 1 (4*512) 2 (0+4*(512*0)) V:=by
+  ∃ V:ℕ,32<=V/\(V<=512\/V=1536)/\Axis S 1 (4*512) 2 (0+4*(512*0)) V:=by
  have t:=f.top
- have cc:0+max 0 p.natDegree≤2:=by omega
+ have cc:0+max 0 p.natDegree<=2:=by omega
  have pd:p.natDegree<32:=by omega
  have st:=uDd8 η f dt
  have st1:=f.uAWj (ueW η low7) dt 1 (by decide)
@@ -1097,7 +1096,7 @@ private theorem uDeJ (f:Frame S 512 4096 Hi Lo p)
    intro m lo hi
    exact ⟨by omega,power_gap 10 m (by omega) hi⟩)
  by_cases sm:uxX S 512 4 Hi η vec7 1024
- ·have st0:=f.uAWj (ueW η low7) dt 0 (by decide)
+ .have st0:=f.uAWj (ueW η low7) dt 0 (by decide)
     (lo7_0 η) 512 sm (by decide) (by decide) (by
      intro m lo hi
      exact ⟨by omega,power_gap 9 m lo hi⟩)
@@ -1110,167 +1109,167 @@ private theorem uDeJ (f:Frame S 512 4096 Hi Lo p)
   intro m lo hi
   exact ⟨by omega,power_gap 10 m lo (by omega)⟩))
 theorem unp (f:Frame S 512 4096 Hi Lo p) (M:ℕ)
-  (level:S.U.natDegree≤4352∧S.U.natDegree+680≤2*M+1 ∨
-    4608≤S.U.natDegree∧S.U.natDegree<5376∧S.U.natDegree+520≤2*M+1):Cut S M:=by
+  (level:S.U.natDegree<=4352/\S.U.natDegree+680<=2*M+1 \/
+    4608<=S.U.natDegree/\S.U.natDegree<5376/\S.U.natDegree+520<=2*M+1):Cut S M:=by
  have t:=f.top
  by_cases dt256:S.U.natDegree=512*S.e.natDegree+256
- ·have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤18:=by lia
+ .have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=18:=by lia
   obtain ⟨u,v⟩:=f.axes rfl dt256 cc
   apply grid u v (flat S) 2 15 0 255 42 _ (by decide)
    (by rw[f.len];decide)
-  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
    ext<;>dsimp only<;>lia
-  ·lia
-  ·decide
+  .lia
+  .decide
  by_cases dt512:S.U.natDegree=512*S.e.natDegree+512
- ·have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤19:=by lia
+ .have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=19:=by lia
   obtain ⟨u,v⟩:=f.axes rfl dt512 cc
   apply grid u v (flat S) 1 7 0 511 15 _ (by decide)
    (by rw[f.len];decide)
-  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
    ext<;>dsimp only<;>lia
-  ·lia
-  ·decide
+  .lia
+  .decide
  by_cases dt1024:S.U.natDegree=512*S.e.natDegree+1024
- ·by_cases zero:S.e.natDegree=0
-  ·have cc:0+max 0 p.natDegree≤2:=by lia
+ .by_cases zero:S.e.natDegree=0
+  .have cc:0+max 0 p.natDegree<=2:=by lia
    obtain ⟨u,v⟩:=f.axes zero (show S.U.natDegree=512*0+1024 by lia) cc
    obtain ⟨V,lV,uV,w⟩:=uDeJ η f zero dt1024
    apply grid u v w 2 3 1 31 20 _ (by decide)
     (by rw[f.len];decide)
-   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+   .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
     dsimp only at eq
-    have hk:k.val=0∨k.val=1:=by lia
-    have hk':k'.val=0∨k'.val=1:=by lia
+    have hk:k.val=0\/k.val=1:=by lia
+    have hk':k'.val=0\/k'.val=1:=by lia
     rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
      simp only[hk,hk'] at eq<;>ext<;>dsimp only<;>lia
-   ·lia
-   ·decide
+   .lia
+   .decide
   by_cases one:S.e.natDegree=1
-  ·have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤4:=by lia
+  .have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=4:=by lia
    obtain ⟨u,v⟩:=f.axes rfl dt1024 cc
    apply grid u v (flat S) 7 3 0 1023 31 _ (by decide)
     (by rw[f.len];decide)
-   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+   .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
     dsimp only at eq
     ext<;>dsimp only<;>lia
-   ·lia
-   ·decide
-  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤18:=by lia
+   .lia
+   .decide
+  have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=18:=by lia
   obtain ⟨u,v⟩:=f.axes rfl dt1024 cc
   apply grid u v (flat S) 3 3 0 1023 15 _ (by decide)
    (by rw[f.len];decide)
-  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
    ext<;>dsimp only<;>lia
-  ·lia
-  ·decide
+  .lia
+  .decide
  by_cases dt1536:S.U.natDegree=512*S.e.natDegree+1536
- ·have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤17:=by lia
+ .have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=17:=by lia
   obtain ⟨u,v⟩:=f.axes rfl dt1536 cc
   apply grid u v (flat S) 1 7 0 511 15 _ (by decide)
    (by rw[f.len];decide)
-  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
    ext<;>dsimp only<;>lia
-  ·lia
-  ·decide
+  .lia
+  .decide
  by_cases dt2048:S.U.natDegree=512*S.e.natDegree+2048
- ·by_cases big:4≤S.e.natDegree
-  ·have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤16:=by lia
+ .by_cases big:4<=S.e.natDegree
+  .have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=16:=by lia
    obtain ⟨u,v⟩:=f.axes rfl dt2048 cc
    apply grid u v (flat S) 7 1 0 2047 15 _ (by decide)
     (by rw[f.len];decide)
-   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+   .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
     dsimp only at eq
     ext<;>dsimp only<;>lia
-   ·lia
-   ·decide
-  have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤10:=by lia
+   .lia
+   .decide
+  have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=10:=by lia
   obtain ⟨u,v⟩:=f.axes rfl dt2048 cc
   obtain ⟨V,lV,uV,w⟩:=uDeK η f rfl cc (by lia) dt2048
-  by_cases sm:V≤511
-  ·apply grid u v w 1 1 3 63 9 _ (by decide) (by rw[f.len];decide)
+  by_cases sm:V<=511
+  .apply grid u v w 1 1 3 63 9 _ (by decide) (by rw[f.len];decide)
     (sep52 (by lia) (by lia) (by lia)) (by lia) (by decide)
   apply grid u v w 2 1 1 511 11 _ (by decide)
    (by rw[f.len];decide)
-  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   have hk:k.val=0∨k.val=1:=by lia
-   have hk':k'.val=0∨k'.val=1:=by lia
+   have hk:k.val=0\/k.val=1:=by lia
+   have hk':k'.val=0\/k'.val=1:=by lia
    rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
     simp only[hk,hk'] at eq<;>ext<;>dsimp only<;>lia
-  ·lia
-  ·decide
+  .lia
+  .decide
  by_cases dt2560:S.U.natDegree=512*S.e.natDegree+2560
- ·have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤15:=by lia
+ .have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=15:=by lia
   obtain ⟨u,v⟩:=f.axes rfl dt2560 cc
   apply grid u v (flat S) 1 7 0 511 15 _ (by decide)
    (by rw[f.len];decide)
-  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
    ext<;>dsimp only<;>lia
-  ·lia
-  ·decide
+  .lia
+  .decide
  by_cases dt3072:S.U.natDegree=512*S.e.natDegree+3072
- ·have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤14:=by lia
+ .have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=14:=by lia
   obtain ⟨u,v⟩:=f.axes rfl dt3072 cc
   apply grid u v (flat S) 2 3 0 1023 11 _ (by decide)
    (by rw[f.len];decide)
-  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
    ext<;>dsimp only<;>lia
-  ·lia
-  ·decide
+  .lia
+  .decide
  by_cases dt3584:S.U.natDegree=512*S.e.natDegree+3584
- ·have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤13:=by lia
+ .have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=13:=by lia
   obtain ⟨u,v⟩:=f.axes rfl dt3584 cc
   apply grid u v (flat S) 1 7 0 511 15 _ (by decide)
    (by rw[f.len];decide)
-  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
    ext<;>dsimp only<;>lia
-  ·lia
-  ·decide
+  .lia
+  .decide
  by_cases dt4096:S.U.natDegree=512*S.e.natDegree+4096
- ·have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤12:=by lia
+ .have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=12:=by lia
   obtain ⟨u,v⟩:=f.axes rfl dt4096 cc
   obtain ⟨V,lV,uV,w⟩:=uBOV η f rfl cc (by lia) dt4096
-  by_cases sm:V≤511
-  ·apply grid u v w 1 0 4 63 5 _ (by decide) (by rw[f.len];decide)
+  by_cases sm:V<=511
+  .apply grid u v w 1 0 4 63 5 _ (by decide) (by rw[f.len];decide)
     (sep52 (by lia) (by lia) (by lia)) (by lia) (by decide)
   apply grid u v w 3 0 1 511 7 _ (by decide)
    (by rw[f.len];decide)
-  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   have hk:k.val=0∨k.val=1:=by lia
-   have hk':k'.val=0∨k'.val=1:=by lia
+   have hk:k.val=0\/k.val=1:=by lia
+   have hk':k'.val=0\/k'.val=1:=by lia
    rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
     simp only[hk,hk'] at eq<;>ext<;>dsimp only<;>lia
-  ·lia
-  ·decide
+  .lia
+  .decide
  by_cases dt4608:S.U.natDegree=512*S.e.natDegree+4608
- ·have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤11:=by lia
+ .have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=11:=by lia
   obtain ⟨u,v⟩:=f.axes rfl dt4608 cc
   apply grid u v (flat S) 1 7 0 511 15 _ (by decide)
    (by rw[f.len];decide)
-  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+  .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
    ext<;>dsimp only<;>lia
-  ·lia
-  ·decide
+  .lia
+  .decide
  have dt5120:S.U.natDegree=512*S.e.natDegree+5120:=by lia
- have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤10:=by lia
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=10:=by lia
  obtain ⟨u,v⟩:=f.axes rfl dt5120 cc
  apply grid u v (flat S) 2 3 0 1023 11 _ (by decide)
   (by rw[f.len];decide)
- ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+ .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
   ext<;>dsimp only<;>lia
- ·lia
- ·decide
+ .lia
+ .decide
 end
 end
 end
@@ -1285,37 +1284,37 @@ section
 variable {F:Type} [Field F] [CharP F 2] {S:Source F} {P D r:ℕ} {h l p:F[X]}
 def ut6 (S:Source F) (P r:ℕ) (h:F[X]) (η:BF64 →+* F)
   (w:List BF64) (v:ℕ):Prop:=
- ∃ q g:F[X],Packed S 0 (r*S.ℓ) 0 q ∧
-  Pattern P (denom S r) (denom S r*h+q) g∧readVec η 4 w g=1 ∧
-  (denom S r*h+q).natDegree≤(denom S r).natDegree+v
+ ∃ q g:F[X],Packed S 0 (r*S.ℓ) 0 q /\
+  Pattern P (denom S r) (denom S r*h+q) g/\readVec η 4 w g=1 /\
+  (denom S r*h+q).natDegree<=(denom S r).natDegree+v
 variable {η:BF64 →+* F} {w:List BF64}
 theorem Frame.uDeB (f:Frame S P D h l p) (sh:Sparse h)
-  (hd:h.natDegree≤D) (id:readVec η 4 w h=1) (r:ℕ):ut6 S P r h η w D:=by
+  (hd:h.natDegree<=D) (id:readVec η 4 w h=1) (r:ℕ):ut6 S P r h η w D:=by
  have z:Packed S 0 (r*S.ℓ) 0 (0:F[X]):=by simpa using (f.denom_pack r).scale 0
  refine ⟨0,h,z,by simpa using f.pattern sh r,id,?_⟩
  rw[add_zero]
  exact natDegree_mul_le.trans (Nat.add_le_add_left hd _)
 theorem Frame.uAk7 (f:Frame S P D h l p) (sl:Sparse l) {T v:ℕ}
-  (dt:S.U.natDegree=P*S.e.natDegree+T) (i:ℕ) (le:2^i≤ r)
+  (dt:S.U.natDegree=P*S.e.natDegree+T) (i:ℕ) (le:2^i<= r)
   (drop:readVec η 4 w (l^(2^i))=0)
   (u:ℕ) (off:ut6 S P r h η w v) (eq:v=2^i*T) (pos:0< v)
-  (gap: ∀ m:ℕ,u < m→m<v → ¬P∣m∧¬∃ j,m=2^j):
+  (gap: ∀ m:ℕ,u < m→m<v -> ¬P∣m/\¬∃ j,m=2^j):
   ut6 S P r h η w u:=by
  obtain ⟨q,g,z,pt,rd,d⟩:=off
  obtain ⟨a,da⟩:=pt.cancel (f.jet_pattern sl i r le) u v d (by rw[eq,f.jet_deg dt le]) pos gap
  let Q:=jet S r (2^i)
  refine ⟨q+C a*Q,g+C a*(l^(2^i)),z.add ((f.jet_pack le).scale a),?_,?_,?_⟩
- ·rw[←add_assoc]
+ .rw[<-add_assoc]
   exact pt.add ((f.jet_pattern sl i r le).scale a)
- ·rw[read_add,rd,read_scale,drop,mul_zero,add_zero]
- rw[←add_assoc]
+ .rw[read_add,rd,read_scale,drop,mul_zero,add_zero]
+ rw[<-add_assoc]
  exact da
 end
 section
 variable {F:Type} [Field F] [CharP F 2] {S:Source F} {P D r:ℕ} {h l p:F[X]} {η:BF64 →+* F} {w:List BF64}
 theorem Frame.axis53 (f:Frame S P D h l p) {d c T:ℕ} {q:F[X]}
-  (ed:S.e.natDegree=d) (cc:d+max d p.natDegree≤ c) (pd:p.natDegree<16)
-  (tlo:16≤ T) (z:Packed S 0 (r*S.ℓ) 0 q)
+  (ed:S.e.natDegree=d) (cc:d+max d p.natDegree<= c) (pd:p.natDegree<16)
+  (tlo:16<= T) (z:Packed S 0 (r*S.ℓ) 0 q)
   (hd:(denom S r*h+q).natDegree=(denom S r).natDegree+T):
   Axis S 1 (r*P) c (d+r*(P*d)) T:=by
  let E:=denom S r
@@ -1323,7 +1322,7 @@ theorem Frame.axis53 (f:Frame S P D h l p) {d c T:ℕ} {q:F[X]}
  have en:E≠0:=denom_ne S r f.en
  have de:E.natDegree=r*(P*d):=by unfold E;rw[denom_deg,f.len,ed]
  change H.natDegree=E.natDegree+T at hd
- have low:E.natDegree+16≤ H.natDegree:=by omega
+ have low:E.natDegree+16<= H.natDegree:=by omega
  have hn:H≠0:=by intro z;rw[z,natDegree_zero] at low;omega
  obtain ⟨a,b,_,_⟩:=f.pack (c:=c) (by rwa [ed])
  have base:Packed S 1 (r*P) c (S.e*E):=by
@@ -1340,22 +1339,22 @@ theorem Frame.axis53 (f:Frame S P D h l p) {d c T:ℕ} {q:F[X]}
  have nz:S.J*E+S.e*q≠0:=by intro ht;rw[ht,natDegree_zero] at top;omega
  exact ⟨⟨_,mul_ne_zero f.en en,by rw[natDegree_mul f.en en,ed,de],base⟩,⟨_,nz,top,both⟩⟩
 theorem Frame.uATR (f:Frame S P D h l p) {d c v:ℕ}
-  (ed:S.e.natDegree=d) (cc:d+max d p.natDegree≤ c) (pd:p.natDegree<16)
-  (len:2^(4+w.length)≤ P) (off:ut6 S P r h η w v):
-  ∃ T:ℕ,16≤ T∧T≤ v∧ut6 S P r h η w T∧Axis S 1 (r*P) c (d+r*(P*d)) T:=by
+  (ed:S.e.natDegree=d) (cc:d+max d p.natDegree<= c) (pd:p.natDegree<16)
+  (len:2^(4+w.length)<= P) (off:ut6 S P r h η w v):
+  ∃ T:ℕ,16<= T/\T<= v/\ut6 S P r h η w T/\Axis S 1 (r*P) c (d+r*(P*d)) T:=by
  obtain ⟨q,g,z,pt,rd,dg⟩:=off
  let E:=denom S r
  let H:=E*h+q
  have en:E≠0:=denom_ne S r f.en
  have de:E.natDegree=r*(P*d):=by unfold E;rw[denom_deg,f.len,ed]
- have low:E.natDegree+16≤ H.natDegree:=by
+ have low:E.natDegree+16<= H.natDegree:=by
   by_contra! sm
   have eq:readVec η 4 w g=readVec η 4 w 0:=by
    apply read_agree
    intro i lo hi
    have m:(2:ℕ)^i<P:=(Nat.pow_lt_pow_right (by decide:1<(2:ℕ)) hi).trans_le len
    have np: ¬P∣2^i:=fun u=> (not_le_of_gt m) (Nat.le_of_dvd (by positivity) u)
-   have ll:16≤(2:ℕ)^i:=Nat.pow_le_pow_right (by decide:0<(2:ℕ)) lo
+   have ll:16<=(2:ℕ)^i:=Nat.pow_le_pow_right (by decide:0<(2:ℕ)) lo
    have top:H.coeff (E.natDegree+2^i)=0:=coeff_eq_zero_of_natDegree_lt (by omega)
    have c0:E.leadingCoeff*g.coeff (2^i)=0:=(pt.at_off _ np).symm.trans top
    rw[coeff_zero]
@@ -1364,11 +1363,11 @@ theorem Frame.uATR (f:Frame S P D h l p) {d c v:ℕ}
   exact one_ne_zero eq
  let T:=H.natDegree-E.natDegree
  have hd:H.natDegree=E.natDegree+T:=by unfold T;omega
- have tlo:16≤ T:=by omega
- have thi:T≤ v:=by change H.natDegree≤ E.natDegree+v at dg;omega
+ have tlo:16<= T:=by omega
+ have thi:T<= v:=by change H.natDegree<= E.natDegree+v at dg;omega
  exact ⟨T,tlo,thi,⟨q,g,z,pt,rd,hd.le⟩,f.axis53 ed cc pd tlo z hd⟩
 theorem ut6.skip {u v:ℕ} (a:ut6 S P r h η w u) (k:ℕ) (lt:u<v)
-  (gap: ∀ i:ℕ,k < i→i<v → ¬P∣i∧¬∃ j,i=2^j):
+  (gap: ∀ i:ℕ,k < i→i<v -> ¬P∣i/\¬∃ j,i=2^j):
   ut6 S P r h η w k:=by
  obtain ⟨q,g,z,pt,rd,dg⟩:=a
  exact ⟨q,g,z,pt,rd,pt.skip k v (by omega) gap⟩
@@ -1389,16 +1388,16 @@ private theorem lo53_2:readVec η 4 vec53 (Lo^(2^2))=0:=by
  rw[ujc,ui0,show dot 4 vec53 (shift 2 low6)=0 by decide +kernel,map_zero]
 private theorem uDdJ (f:Frame S 256 8192 Hi Lo p)
   (dt:S.U.natDegree=256*S.e.natDegree+2048):
-  ∃ w:F[X],jet S 4 3=(S.e*p^3)^256+w ∧
+  ∃ w:F[X],jet S 4 3=(S.e*p^3)^256+w /\
    w.natDegree=(denom S 4).natDegree+4224:=by
  let a:=S.e^S.ℓ
  let b:=p^S.ℓ
  let c:=a*b*(Lo*a)^2
  refine ⟨jet S 4 2*Lo+c,?_,?_⟩
- ·have uc:S.U^2=(Lo*a)^2+b^2:=by rw[f.eu,add_pow_char _ _ 2]
+ .have uc:S.U^2=(Lo*a)^2+b^2:=by rw[f.eu,add_pow_char _ _ 2]
   have pure:(S.e*p^3)^256=a*b^3:=by
    unfold a b
-   rw[f.len,mul_pow,←pow_mul,←pow_mul,show 3*256=256*3 by decide]
+   rw[f.len,mul_pow,<-pow_mul,<-pow_mul,show 3*256=256*3 by decide]
   rw[pure,jet,jet,show 4-3=1 by decide,pow_one,show 4-2=2 by decide,
    pow_succ S.U 2,uc,f.eu]
   change a*((((Lo*a)^2+b^2)*(Lo*a+b)))=a*b^3+(a^2*((Lo*a)^2+b^2)*Lo+c)
@@ -1415,17 +1414,17 @@ private theorem uDdJ (f:Frame S 256 8192 Hi Lo p)
   have t:=f.top
   have da:a.natDegree=256*S.e.natDegree:=by unfold a;rw[natDegree_pow,f.len]
   have db:b.natDegree=256*p.natDegree:=by unfold b;rw[natDegree_pow,f.len]
-  have ab:(a*b).natDegree≤a.natDegree+b.natDegree:=natDegree_mul_le
-  have la:(Lo*a).natDegree≤128+a.natDegree:=natDegree_mul_le.trans (by rw[ld])
+  have ab:(a*b).natDegree<=a.natDegree+b.natDegree:=natDegree_mul_le
+  have la:(Lo*a).natDegree<=128+a.natDegree:=natDegree_mul_le.trans (by rw[ld])
   unfold c
   apply natDegree_mul_le.trans_lt
   rw[natDegree_pow,denom_deg,f.len]
   omega
  rw[natDegree_add_eq_left_of_natDegree_lt (right.trans_eq left.symm),left]
 private theorem uCXf (f:Frame S 256 8192 Hi Lo p)
-  (dt:S.U.natDegree=256*S.e.natDegree+2048) (d:S.e.natDegree≤1)
+  (dt:S.U.natDegree=256*S.e.natDegree+2048) (d:S.e.natDegree<=1)
   (off:ut6 S 256 4 Hi η vec53 6144) (no:¬ut6 S 256 4 Hi η vec53 5888):
-  ∃ V:ℕ,4224≤V∧V≤5888∧Axis S 1 (4*256) 10 (S.e.natDegree+4*(256*S.e.natDegree)) V:=by
+  ∃ V:ℕ,4224<=V/\V<=5888/\Axis S 1 (4*256) 10 (S.e.natDegree+4*(256*S.e.natDegree)) V:=by
  obtain ⟨q,g,z,pt,rd,dg⟩:=off
  let E:=denom S 4
  let P:=(S.e*p^3)^256
@@ -1465,13 +1464,13 @@ private theorem uCXf (f:Frame S 256 8192 Hi Lo p)
   intro he
   exact power_gap 12 4224 (by decide) (by decide)
    ((pt.add (pt0.scale a)).degree 4224 he (by decide) (by decide))
- have low:E.natDegree+4224≤A.natDegree:=by
+ have low:E.natDegree+4224<=A.natDegree:=by
   rw[id]
   rcases lt_or_gt_of_ne ne with sm|lg
-  ·rw[natDegree_add_eq_right_of_natDegree_lt (sm.trans_eq mid.symm),mid]
+  .rw[natDegree_add_eq_right_of_natDegree_lt (sm.trans_eq mid.symm),mid]
   rw[natDegree_add_eq_left_of_natDegree_lt (mid.trans_lt lg)]
   exact lg.le
- have high:A.natDegree≤E.natDegree+5888:=by
+ have high:A.natDegree<=E.natDegree+5888:=by
   rw[id]
   exact (natDegree_add_le _ _).trans (max_le ad (by rw[mid];omega))
  have qpack:Packed S 0 (4*S.ℓ) 0 Q:=z.add ((f.jet_pack (by decide)).scale a)
@@ -1479,25 +1478,25 @@ private theorem uCXf (f:Frame S 256 8192 Hi Lo p)
  have hd:A.natDegree=E.natDegree+V:=by unfold V;omega
  exact ⟨V,by omega,by omega,f.axis53 rfl (by omega) (by omega) (by omega) qpack hd⟩
 private theorem step53 (f:Frame S 256 8192 Hi Lo p)
-  (dt:S.U.natDegree=256*S.e.natDegree+2048) (d:S.e.natDegree≤1):
-  ∃ V:ℕ,16≤V∧(V≤1792∨2304≤V∧V≤3840∨4224≤V∧V≤5888∨6400≤V∧V≤7936)∧
+  (dt:S.U.natDegree=256*S.e.natDegree+2048) (d:S.e.natDegree<=1):
+  ∃ V:ℕ,16<=V/\(V<=1792\/2304<=V/\V<=3840\/4224<=V/\V<=5888\/6400<=V/\V<=7936)/\
    Axis S 1 (4*256) 10 (S.e.natDegree+4*(256*S.e.natDegree)) V:=by
  have t:=f.top
- have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤10:=by lia
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=10:=by lia
  have pd:p.natDegree<16:=by lia
- have hd:(Hi).natDegree≤8192:=ujC η high6 13 (by decide)
+ have hd:(Hi).natDegree<=8192:=ujC η high6 13 (by decide)
  have st:=f.uDeB (ueW η high6) hd (hi53 η) 4
  have st2:=f.uAk7 (ueW η low6) dt 2 (by decide)
   (lo53_2 η) 7936 st (by decide) (by decide) (by
    intro m lo hi
    exact ⟨by lia,power_gap 12 m (by omega) hi⟩)
  by_cases mid:ut6 S 256 4 Hi η vec53 4096
- ·have st1:=f.uAk7 (ueW η low6) dt 1 (by decide)
+ .have st1:=f.uAk7 (ueW η low6) dt 1 (by decide)
    (lo53_1 η) 3840 mid (by decide) (by decide) (by
     intro m lo hi
     exact ⟨by lia,power_gap 11 m (by omega) hi⟩)
   by_cases sm:ut6 S 256 4 Hi η vec53 2048
-  ·have st0:=f.uAk7 (ueW η low6) dt 0 (by decide)
+  .have st0:=f.uAk7 (ueW η low6) dt 0 (by decide)
     (lo53_0 η) 1792 sm (by decide) (by decide) (by
      intro m lo hi
      exact ⟨by lia,power_gap 10 m (by omega) hi⟩)
@@ -1510,14 +1509,14 @@ private theorem step53 (f:Frame S 256 8192 Hi Lo p)
    intro m lo hi
    exact ⟨by lia,power_gap 11 m lo (by omega)⟩))
  by_cases upper:ut6 S 256 4 Hi η vec53 5888
- ·obtain ⟨V,l,u,off,a⟩:=f.uATR rfl cc pd (by decide) upper
+ .obtain ⟨V,l,u,off,a⟩:=f.uATR rfl cc pd (by decide) upper
   refine ⟨V,l,.inr (.inr (.inl ⟨?_,u⟩)),a⟩
   by_contra! hV
   exact mid (off.skip 4096 hV (by
    intro m lo hi
    exact ⟨by lia,power_gap 12 m lo (by omega)⟩))
  by_cases special:ut6 S 256 4 Hi η vec53 6144
- ·obtain ⟨V,l,u,a⟩:=uCXf η f dt d special upper
+ .obtain ⟨V,l,u,a⟩:=uCXf η f dt d special upper
   exact ⟨V,by lia,.inr (.inr (.inl ⟨l,u⟩)),a⟩
  obtain ⟨V,l,u,off,a⟩:=f.uATR rfl cc pd (by decide) st2
  refine ⟨V,l,.inr (.inr (.inr ⟨?_,u⟩)),a⟩

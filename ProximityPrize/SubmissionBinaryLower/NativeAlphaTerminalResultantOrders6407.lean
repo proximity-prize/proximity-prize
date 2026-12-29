@@ -52,33 +52,33 @@ theorem NativeAlphaData.TerminalData.resultant_order {D:ubN} {s:ubh D}
  simpa only [Nat.cast_ofNat,mul_zero,zero_add] using v
 theorem uAPz {D:ubN} (i:I) (x:L)
   (ix:x=jK (BinaryIRSProfile.domain i)):
-  ((ubN.u05 (D.k i):ℕ):ℤ)≤ ord x (ext (planeMap D.ResY)):=by
- rw[ix,ucj,←eq_rootMultiplicity_map (jK).injective]
+  ((ubN.u05 (D.k i):ℕ):ℤ)<= ord x (ext (planeMap D.ResY)):=by
+ rw[ix,ucj,<-eq_rootMultiplicity_map (jK).injective]
  exact_mod_cast (le_rootMultiplicity_iff D.ResY_ne_zero).mpr (D.uAkS i)
 theorem uDiB {D:ubN} (i:I) (three:D.k i=3)
-  (primitive:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 \/
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
   (x:L) (ix:x=jK (BinaryIRSProfile.domain i)):
   ord x (ext (planeMap (D.gj 2)))=1:=by
- rw[ix,ucj,←eq_rootMultiplicity_map (jK).injective]
+ rw[ix,ucj,<-eq_rootMultiplicity_map (jK).injective]
  exact_mod_cast (u2c i three primitive).2.2.2
 theorem uDiD {D:ubN} (i:I) (three:D.k i=3)
   (bn:D.gj 1≠0) (x:L) (ix:x=jK (BinaryIRSProfile.domain i)):
-  2≤ ord x (ext (planeMap (D.gj 1)))-1:=by
+  2<= ord x (ext (planeMap (D.gj 1)))-1:=by
  have h:=(le_rootMultiplicity_iff bn).mpr (ul2 (D:=D) i)
  rw[three] at h
- have e:3≤ ord x (ext (planeMap (D.gj 1))):=by
-  rw[ix,ucj,←eq_rootMultiplicity_map (jK).injective]
+ have e:3<= ord x (ext (planeMap (D.gj 1))):=by
+  rw[ix,ucj,<-eq_rootMultiplicity_map (jK).injective]
   exact_mod_cast h
  linarith only[e]
 theorem uBO9 {D:ubN} (i:I) (two:D.k i=2) (x:L)
   (ix:x=jK (BinaryIRSProfile.domain i)):
-  if terminalExceptional D i then 1≤ ord x (ext (planeMap (D.gj 2)))
+  if terminalExceptional D i then 1<= ord x (ext (planeMap (D.gj 2)))
   else ord x (ext (planeMap (D.gj 2)))=0:=by
- rw[ix,ucj,←eq_rootMultiplicity_map (jK).injective]
+ rw[ix,ucj,<-eq_rootMultiplicity_map (jK).injective]
  unfold terminalExceptional
  rw[two]
  by_cases h:(D.gj 2).eval (BinaryIRSProfile.domain i)=0
- ·rw[if_pos ⟨rfl,h⟩]
+ .rw[if_pos ⟨rfl,h⟩]
   exact_mod_cast (rootMultiplicity_pos D.ucc).mpr h
- ·rw[if_neg (fun e=> h e.2),rootMultiplicity_eq_zero h,Nat.cast_zero]
+ .rw[if_neg (fun e=> h e.2),rootMultiplicity_eq_zero h,Nat.cast_zero]

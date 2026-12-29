@@ -10,13 +10,11 @@ namespace ProximityPrize.SubmissionBinaryLower.T60
 open ucl ube ube.ubf
 set_option maxHeartbeats 38000000
 set_option maxRecDepth 6400
-
-/-- At level 32 the even branch can use the derivative mass independently of the moving cuts. -/
-theorem uDeG {x:ℕ→ℚ} {z back:ℚ} (b:Plain53 x z)
+theorem uDeG {x:ℕ->ℚ} {z back:ℚ} (b:Plain53 x z)
  (gate:StableGuard63 x z) (dr:DegreeRows x)
  (w:uAYk 32 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10) (uDegree x) (yDegree x)
    (x 4+x 5) (x 5) (x 6) (x 8-z) z (x 15) (x 16) (x 17) (x 19)):
- 195350≤z ∧ x 1+(x 4+x 5)≤106850+z ∧ 2*x 1+4*(x 4+x 5)<3*z+32500:=by
+ 195350<=z /\ x 1+(x 4+x 5)<=108829+z /\ 2*x 1+4*(x 4+x 5)<3*z+32500:=by
  simp only[uDegree,yDegree] at w
  obtain ⟨j,c,band,⟨flat,bill⟩,prices⟩:=w.1 rfl
  have pg0:=prices ⟨224498208,107239096,-115101627,56126839,36880999,-64544320,-54025440,1456666,15043643,75076288,0,5000000000,50,0,0,0,0⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_left rfl];exact ⟨rfl,rfl,uCns⟩⟩
@@ -31,48 +29,50 @@ theorem uDeG {x:ℕ→ℚ} {z back:ℚ} (b:Plain53 x z)
  norm_num[Line53.total,Line53.offset] at pg0 pg1 pd0 ps costuCnq costuCnr costuBDV costuCRE costuCrQ
  have cut:=(band.cut32x73 rfl).1
  cases flat
- ·have w0:=bill ⟨-41852423,-73778485,30609576,18914689,-9897803,-22842762,6800069,0,-10492696,10590105,10590105,-13776892⟩ (by unfold EvenLine74.eligible;rw[if_neg (by decide)];exact ⟨by decide,Or.inl rfl⟩)
+ .have w0:=bill ⟨-41852423,-73778485,30609576,18914689,-9897803,-22842762,6800069,0,-10492696,10590105,10590105,-13776892⟩ (by unfold EvenLine74.eligible;rw[if_neg (by decide)];exact ⟨by decide,Or.inl rfl⟩)
   have w1:=bill ⟨-54475607,-88502303,32246323,18460210,6443582,-19576194,6786479,0,-18236899,18306049,18306049,-24351248⟩ (by unfold EvenLine74.eligible;rw[if_neg (by decide)];exact ⟨by decide,Or.inr (Or.inl rfl)⟩)
   have w2:=bill ⟨-56564734,100000000,44693814,26816288,-24520084,-34081441,7161387,-1245188,-10197310,10404842,10404842,-20809684⟩ (by unfold EvenLine74.eligible;rw[if_neg (by decide)];exact ⟨by decide,Or.inr (Or.inr (Or.inl rfl))⟩)
   norm_num[EvenLine74.total] at w1 w2
   refine ⟨?_,?_,?_⟩
-  ·rcases band.price32x73 rfl with hprice32x730|hprice32x731|⟨hprice32x732a0,hprice32x732a10|hprice32x732a11⟩
-   ·rcases band.uAA3 rfl with huAA30|huAA31|⟨huAA32a0,huAA32a1⟩|huAA33
-    ·linarith only[b.n0,b.n1,b.n3,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.crossEven73,band.cc,band.cap,w1,costuCnq,huAA30]
-    ·linarith only[hprice32x730,huAA31]
-    ·linarith only[b.n0,b.n1,b.n3,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.crossEven73,band.cc,band.cap,pd0,w1,huAA32a0]
-    ·linarith only[b.n0,b.n1,b.n3,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.crossEven73,band.cc,w1,costuCnq,hprice32x730,huAA33]
-   ·linarith only[b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,gate.crossFour73,band.cc,band.cap,cut,costuCrQ,hprice32x731]
-   ·linarith only[b.n1,b.n3,b.p9,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.crossEven73,band.cc,pg0,pg1,w1,hprice32x732a0]
-   ·linarith only[b.n0,b.n1,b.n3,b.p9,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.crossEven73,band.cc,w1,costuCnq,hprice32x732a11]
-  ·rcases band.price32x73 rfl with hprice32x730|hprice32x731|⟨hprice32x732a0,hprice32x732a10|hprice32x732a11⟩
-   ·rcases band.uAA3 rfl with huAA30|huAA31|⟨huAA32a0,huAA32a1⟩|huAA33
-    ·rcases gate.crossEven75 with hcrossEven750|hcrossEven751
-     ·linarith only[b.n0,b.n1,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.crossEven73,band.cc,band.cap,w1,costuCnq,hcrossEven750,huAA30]
-     ·linarith only[b.n0,b.n1,b.n3,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,band.cc,band.cap,w1,costuCnq,hcrossEven751,huAA30]
-    ·linarith only[hprice32x730,huAA31]
-    ·rcases gate.crossEven75 with hcrossEven750|hcrossEven751
-     ·linarith only[b.n0,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.crossEven73,band.cc,band.cap,w1,costuCnr,costuCRE,hcrossEven750,huAA32a0]
-     ·linarith only[b.n0,b.n1,b.n3,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,band.cc,band.cap,w1,costuCnr,hcrossEven751,huAA32a0]
-    ·rcases gate.crossEven75 with hcrossEven750|hcrossEven751
-     ·linarith only[b.n0,b.p9,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.crossEven73,band.cc,w1,costuCnq,hcrossEven750,hprice32x730,huAA33]
-     ·linarith only[b.n0,b.n1,b.n3,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,band.cc,w1,costuCnq,hcrossEven751,hprice32x730,huAA33]
-   ·linarith only[b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,gate.crossFour73,band.cc,band.cap,cut,costuCrQ,hprice32x731]
-   ·rcases gate.crossEven75 with hcrossEven750|hcrossEven751
-    ·linarith only[b.n0,b.p9,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.cross3,gate.crossEven73,band.cc,w1,costuCnq,hcrossEven750,hprice32x732a0]
-    ·linarith only[b.n0,b.n1,b.n3,b.p9,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,band.cc,w1,costuCnq,hcrossEven751,hprice32x732a0]
-   ·rcases gate.crossEven75 with hcrossEven750|hcrossEven751
-    ·linarith only[b.n0,b.p9,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.cross3,gate.crossEven73,band.cc,w1,costuCnq,hcrossEven750,hprice32x732a11]
-    ·linarith only[b.n0,b.n1,b.n3,b.p9,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,band.cc,w1,costuCnq,hcrossEven751,hprice32x732a11]
-  ·rcases band.price32x73 rfl with hprice32x730|hprice32x731|⟨hprice32x732a0,hprice32x732a10|hprice32x732a11⟩
-   ·rcases band.uAA3 rfl with huAA30|huAA31|⟨huAA32a0,huAA32a1⟩|huAA33
-    ·linarith only[b.n0,b.n3,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.crossEven73,band.cc,band.cap,w1,costuCnq,costuBDV,huAA30]
-    ·linarith only[hprice32x730,huAA31]
-    ·linarith only[b.n0,b.n3,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.crossEven73,band.cc,band.cap,w1,costuCnr,costuBDV,huAA32a0]
-    ·linarith only[b.n0,b.n3,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.cross3,gate.crossEven73,band.cc,w1,costuCnq,hprice32x730,huAA33]
-   ·linarith only[b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r2,gate.crossFour73,band.cc,band.cap,cut,costuCrQ,hprice32x731]
-   ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.cross3,band.cc,w1,w2,costuCnq,hprice32x732a0]
-   ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.cross3,gate.crossEven73,band.cc,w1,costuCnq,hprice32x732a11]
+  .rcases band.price32x73 rfl with hprice32x730|hprice32x731|⟨hprice32x732a0,hprice32x732a10|hprice32x732a11⟩
+   .rcases band.uAA3 rfl with huAA30|huAA31|⟨huAA32a0,huAA32a1⟩|huAA33
+    .linarith only[gate.crossEven73x77,gate.crossRear9,b.n0,b.n1,b.n3,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.crossEven73,band.cc,band.cap,w1,costuCnq,huAA30]
+    .linarith only[hprice32x730,huAA31]
+    .linarith only[gate.crossEven73x77,gate.crossRear9,b.n0,b.n1,b.n3,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.crossEven73,band.cc,band.cap,pd0,w1,huAA32a0]
+    .linarith only[gate.crossEven73x77,gate.crossRear9,b.n0,b.n1,b.n3,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.crossEven73,band.cc,w1,costuCnq,hprice32x730,huAA33]
+   .linarith only[b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,gate.crossFour73,band.cc,band.cap,cut,costuCrQ,hprice32x731]
+   .linarith only[gate.crossEven73x77,gate.crossRear9,b.n1,b.n3,b.p9,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.crossEven73,band.cc,pg0,pg1,w1,hprice32x732a0]
+   .linarith only[gate.crossEven73x77,gate.crossRear9,b.n0,b.n1,b.n3,b.p9,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.crossEven73,band.cc,w1,costuCnq,hprice32x732a11]
+  .rcases band.price32x73 rfl with hprice32x730|hprice32x731|⟨hprice32x732a0,hprice32x732a10|hprice32x732a11⟩
+   .rcases band.uAA3 rfl with huAA30|huAA31|⟨huAA32a0,huAA32a1⟩|huAA33
+    .rcases gate.crossEven75 with hcrossEven750|hcrossEven751
+     .linarith only[b.n0,b.n1,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.crossEven73,band.cc,band.cap,w1,costuCnq,hcrossEven750,huAA30]
+     .linarith only[b.n0,b.n1,b.n3,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,band.cc,band.cap,w1,costuCnq,hcrossEven751,huAA30]
+    .linarith only[hprice32x730,huAA31]
+    .rcases gate.crossEven75 with hcrossEven750|hcrossEven751
+     .linarith only[b.n0,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.crossEven73,band.cc,band.cap,w1,costuCnr,costuCRE,hcrossEven750,huAA32a0]
+     .linarith only[b.n0,b.n1,b.n3,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,band.cc,band.cap,w1,costuCnr,hcrossEven751,huAA32a0]
+    .rcases gate.crossEven75 with hcrossEven750|hcrossEven751
+     .linarith only[b.n0,b.p9,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.crossEven73,band.cc,w1,costuCnq,hcrossEven750,hprice32x730,huAA33]
+     .linarith only[b.n0,b.n1,b.n3,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,band.cc,w1,costuCnq,hcrossEven751,hprice32x730,huAA33]
+   .linarith only[b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r3,gate.crossFour73,band.cc,band.cap,cut,costuCrQ,hprice32x731]
+   .rcases gate.crossEven75 with hcrossEven750|hcrossEven751
+    .linarith only[b.n0,b.p9,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.cross3,gate.crossEven73,band.cc,w1,costuCnq,hcrossEven750,hprice32x732a0]
+    .linarith only[b.n0,b.n1,b.n3,b.p9,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,band.cc,w1,costuCnq,hcrossEven751,hprice32x732a0]
+   .rcases gate.crossEven75 with hcrossEven750|hcrossEven751
+    .linarith only[b.n0,b.p9,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.cross3,gate.crossEven73,band.cc,w1,costuCnq,hcrossEven750,hprice32x732a11]
+    .linarith only[b.n0,b.n1,b.n3,b.p9,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,band.cc,w1,costuCnq,hcrossEven751,hprice32x732a11]
+  .rcases band.price32x73 rfl with hprice32x730|hprice32x731|⟨hprice32x732a0,hprice32x732a10|hprice32x732a11⟩
+   .rcases band.uAA3 rfl with huAA30|huAA31|⟨huAA32a0,huAA32a1⟩|huAA33
+    .linarith only[b.n0,b.n3,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.crossEven73,band.cc,band.cap,w1,costuCnq,costuBDV,huAA30]
+    .linarith only[hprice32x730,huAA31]
+    .linarith only[b.n0,b.n3,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.crossEven73,band.cc,band.cap,w1,costuCnr,costuBDV,huAA32a0]
+    .linarith only[b.n0,b.n3,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.cross3,gate.crossEven73,band.cc,w1,costuCnq,hprice32x730,huAA33]
+   .linarith only[b.n0,b.n1,b.n3,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r2,gate.crossFour73,band.cc,band.cap,cut,costuCrQ,hprice32x731]
+   .rcases band.stair32x77 rfl with lo|⟨hi,_⟩
+    .linarith only[b.n0,b.n1,b.n3,b.p9,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.cross3,band.cc,hprice32x732a0,w1,costuCnq,lo]
+    .linarith only[b.n0,b.n1,b.n3,b.p9,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.cross3,band.cc,hprice32x732a0,w1,pg0,hi]
+   .linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p12,b.p13,b.p14,b.p15,b.p16,b.p17,b.r0,gate.cross3,gate.crossEven73,band.cc,w1,costuCnq,hprice32x732a11]
  have wn:=bill ⟨-96000000,0,22000000,26000000,0,-26000000,4000000,0,0,0,-48000000,0⟩ (by unfold EvenLine74.eligible;rw[if_pos rfl])
  norm_num[EvenLine74.total] at wn
  exfalso

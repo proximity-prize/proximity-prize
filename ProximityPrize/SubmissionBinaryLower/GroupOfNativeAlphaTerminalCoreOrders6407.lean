@@ -15,26 +15,26 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 private noncomputable def geometricNode:I ↪ L:=
  ⟨fun i=> jK (BinaryIRSProfile.domain i),(jK).injective.comp BinaryIRSProfile.domain.injective⟩
-noncomputable def uwH (mark:I→ Prop):Finset L:=
+noncomputable def uwH (mark:I-> Prop):Finset L:=
  (Finset.univ.filter mark).map geometricNode
-noncomputable def u5m (mark:I→ Prop) (x:L):ℤ:=
+noncomputable def u5m (mark:I-> Prop) (x:L):ℤ:=
  if x∈uwH mark then 1 else 0
-theorem uAPw (mark:I→ Prop) (i:I) (x:L)
+theorem uAPw (mark:I-> Prop) (i:I) (x:L)
   (ix:x=jK (BinaryIRSProfile.domain i)):
   u5m mark x=(if mark i then 1 else 0):=by
  have e:x∈uwH mark↔mark i:=by
   unfold uwH
   rw[Finset.mem_map]
   constructor
-  ·rintro ⟨j,hj,hx⟩
+  .rintro ⟨j,hj,hx⟩
    have e:geometricNode j=geometricNode i:=hx.trans ix
    have eq:=geometricNode.injective e
    subst j
    exact (Finset.mem_filter.mp hj).2
-  ·intro h
+  .intro h
    exact ⟨i,Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩,ix.symm⟩
  simp only[u5m,e]
-theorem uDh8 (mark:I→ Prop) (x:L)
+theorem uDh8 (mark:I-> Prop) (x:L)
   (outside: ¬∃ i:I,x=jK (BinaryIRSProfile.domain i)):
   u5m mark x=0:=by
  unfold u5m
@@ -42,17 +42,17 @@ theorem uDh8 (mark:I→ Prop) (x:L)
  intro h
  obtain ⟨i,_,e⟩:=Finset.mem_map.mp h
  exact outside ⟨i,e.symm⟩
-theorem uBOn (mark:I→ Prop) (s:Finset L) (h:uwH mark⊆s):
+theorem uBOn (mark:I-> Prop) (s:Finset L) (h:uwH mark⊆s):
   (∑ x∈s,u5m mark x)=((Finset.univ.filter mark).card:ℤ):=by
  unfold u5m
- rw[←Finset.sum_filter]
+ rw[<-Finset.sum_filter]
  have eq:s.filter (·∈uwH mark)=uwH mark:=by
   ext x
   simp only[Finset.mem_filter]
   exact ⟨fun a=> a.2,fun a=> ⟨h a,a⟩⟩
  rw[eq,Finset.sum_const,nsmul_eq_mul,mul_one,uwH,Finset.card_map]
 def terminalExceptional (D:ubN) (i:I):Prop:=
- D.k i=2∧(D.gj 2).eval (BinaryIRSProfile.domain i)=0
+ D.k i=2/\(D.gj 2).eval (BinaryIRSProfile.domain i)=0
 end
 section
 open Polynomial ubl ubY ucB ucP
@@ -68,11 +68,11 @@ private theorem nz (x:K[X]) (h:x≠0):planeMap x≠0:=
  (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
 theorem uAml {F:Type*} [Field F]
   (x:F) {a b c:FractionRing F[X]} (an:a≠0) (bn:b≠0) (cn:c≠0) (e:a+b=c):
-  min (ord x a) (ord x b)≤ ord x c ∧
-  min (ord x a) (ord x c)≤ ord x b ∧
-  min (ord x b) (ord x c)≤ ord x a:=by
- have e₁:c+-a=b:=by rw[←e,add_comm a b,add_assoc,add_neg_cancel,add_zero]
- have e₂:c+-b=a:=by rw[←e,add_assoc,add_neg_cancel,add_zero]
+  min (ord x a) (ord x b)<= ord x c /\
+  min (ord x a) (ord x c)<= ord x b /\
+  min (ord x b) (ord x c)<= ord x a:=by
+ have e₁:c+-a=b:=by rw[<-e,add_comm a b,add_assoc,add_neg_cancel,add_zero]
+ have e₂:c+-b=a:=by rw[<-e,add_assoc,add_neg_cancel,add_zero]
  have a:=ulG x an bn (e.symm ▸ cn)
  have b:=ulG x cn (neg_ne_zero.mpr an) (e₁.symm ▸ bn)
  have c:=ulG x cn (neg_ne_zero.mpr bn) (e₂.symm ▸ an)
@@ -124,11 +124,11 @@ theorem TerminalData.order_rows (data:TerminalData A B r) (qn:q≠0)
   let θ:=ord x (ext (planeMap q))
   let zd:=ord x (ext (planeMap B.den))
   let yd:=ord x (ext (planeMap A.layer.den))
-  xx=e₂+wp∧v=κ-2*xx∧k=2*κ∧sc=k+ord x (ext R)-g₁∧j=a+2*ord x (ext R) ∧
-  f=w-o-g∧f=wp+ord x (ext R)-g₁∧θ=o+2*g∧l=-(o+2*f) ∧
-  (min κ j≤ w∧min κ w≤ j∧min j w≤κ) ∧
-  (min (g+zd) (g₁+yd)≤ wp∧min (g+zd) wp≤ g₁+yd∧min (g₁+yd) wp≤ g+zd) ∧
-  min (yd+ord x (ext R)) (g+ord x (ext T))≤ f ∧
+  xx=e₂+wp/\v=κ-2*xx/\k=2*κ/\sc=k+ord x (ext R)-g₁/\j=a+2*ord x (ext R) /\
+  f=w-o-g/\f=wp+ord x (ext R)-g₁/\θ=o+2*g/\l=-(o+2*f) /\
+  (min κ j<= w/\min κ w<= j/\min j w<=κ) /\
+  (min (g+zd) (g₁+yd)<= wp/\min (g+zd) wp<= g₁+yd/\min (g₁+yd) wp<= g+zd) /\
+  min (yd+ord x (ext R)) (g+ord x (ext T))<= f /\
   zd+ord x (ext R)=g₁+ord x (ext T):=by
  have en (u:E) (hn:u≠0):ext u≠0:=(_root_.map_ne_zero ext).mpr hn
  have f₁:=en _ A.layer.next_ne
@@ -186,27 +186,27 @@ theorem TerminalData.order_rows (data:TerminalData A B r) (qn:q≠0)
  rw[ord_mul x yd ρ,ord_mul x g tn] at phiOrd
  dsimp only
  refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,cOrd,phiOrd,?_⟩
- ·unfold terminalD
+ .unfold terminalD
   rw[map_mul,ord_mul x f₂ wc]
- ·unfold terminalV
+ .unfold terminalV
   rw[map_div₀,map_pow,ord_div x kap (pow_ne_zero 2 d),ord_pow x d]
   rfl
- ·have eq:=congrArg (ord x ∘ ext) data.det
+ .have eq:=congrArg (ord x ∘ ext) data.det
   simpa only [Function.comp_apply,map_pow,ord_pow x kap,Nat.cast_ofNat] using eq
- ·unfold TerminalData.S
+ .unfold TerminalData.S
   rw[map_mul,ord_mul x k u]
   linarith only[rw₁]
- ·unfold terminalPolar
+ .unfold terminalPolar
   rw[map_mul,map_mul,map_pow,map_pow,ord_mul x (mul_ne_zero (pow_ne_zero 2 gamma) a) (pow_ne_zero 2 ρ),
    ord_mul x (pow_ne_zero 2 gamma) a,ord_pow x gamma,ord_pow x ρ,gamma0,mul_zero,zero_add]
   rfl
- ·linarith only[wOrd]
- ·linarith only[rw₁,rw₃]
- ·exact qOrd
- ·have e:ord x (ext (planeMap q))+ord x (ext (ud5 s q r))=
+ .linarith only[wOrd]
+ .linarith only[rw₁,rw₃]
+ .exact qOrd
+ .have e:ord x (ext (planeMap q))+ord x (ext (ud5 s q r))=
     2*(ord x (ext A.layer.next)+ord x (ext (planeMap A.G))+ord x (ext A.phi)):=Eq
   have qr:ord x (ext (planeMap q))=ord x (ext A.layer.next)+2*ord x (ext (planeMap A.G)):=by
    simpa only [Nat.cast_ofNat] using qOrd
   linarith only[e,qr]
- ·exact tri
- ·linarith only[rw₁,rw₂]
+ .exact tri
+ .linarith only[rw₁,rw₂]

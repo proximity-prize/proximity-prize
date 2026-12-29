@@ -1,6 +1,21 @@
 import ProximityPrize.SubmissionBinaryLower.ExteriorLocator6407
 set_option Elab.async false
 set_option linter.all false
+private def _sL (a k:Nat):Nat:=Nat.shiftLeft a k
+private def _sR (a k:Nat):Nat:=Nat.shiftRight a k
+private def _x0 (a s d:Nat):Nat:=Nat.xor a (Nat.shiftLeft d s)
+private def _x2 (a s1 d1 s2 d2:Nat):Nat:=Nat.xor (Nat.xor a (Nat.shiftLeft d1 s1)) (Nat.shiftLeft d2 s2)
+private def _xR (a k s d:Nat):Nat:=Nat.xor (Nat.shiftRight a k) (Nat.shiftLeft d s)
+private def _h0:=0x100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100
+private def _h1:=0x3000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000
+private def _h2:=0xf000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f00000000
+private def _h3:=0xff000000000000000000000000000000ff000000000000000000000000000000ff000000000000000000000000000000ff000000000000000000000000000000ff000000000000000000000000000000ff000000000000000000000000000000ff000000000000000000000000000000ff0000000000000000
+private def _h4:=0xffff000000000000000000000000000000000000000000000000000000000000ffff000000000000000000000000000000000000000000000000000000000000ffff000000000000000000000000000000000000000000000000000000000000ffff00000000000000000000000000000000
+private def _h5:=0xffffffffffffffff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+private def _h6:=0x20002000200020002000200020002000200020002000200020002000200020002000200020002000200020002000200020002000200020002000200020002
+private def _h7:=0x3000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003
+private def _h8:=0xf000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f0
+private def _h9:=0xffff000000000000000000000000000000000000000000000000000000000000ffff0000
 section UnitGroupOfLocatorSpectrum6422
 section
 set_option maxHeartbeats 1500000
@@ -9,30 +24,29 @@ namespace ProximityPrize.SubmissionBinaryLower
 namespace FastBF64
 open Polynomial BinaryField BF64
 private abbrev mK0 : Nat := 0x101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101
-private abbrev mK1 : Nat := 0x100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100
-private abbrev mK2 : Nat := 0x1000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001
-private abbrev mK3 : Nat := 0x3000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000
-private abbrev mK4 : Nat := 0xf000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f00000000
-private abbrev mK5 : Nat := 0x300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003
-private abbrev mK6 : Nat := 0xff000000000000000000000000000000ff000000000000000000000000000000ff000000000000000000000000000000ff000000000000000000000000000000ff000000000000000000000000000000ff000000000000000000000000000000ff000000000000000000000000000000ff0000000000000000
-private abbrev mK7 : Nat := 0xf000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f
-private abbrev mK8 : Nat := 0xffff000000000000000000000000000000000000000000000000000000000000ffff000000000000000000000000000000000000000000000000000000000000ffff000000000000000000000000000000000000000000000000000000000000ffff00000000000000000000000000000000
-private abbrev mK9 : Nat := 0xff000000000000000000000000000000ff000000000000000000000000000000ff000000000000000000000000000000ff000000000000000000000000000000ff000000000000000000000000000000ff000000000000000000000000000000ff000000000000000000000000000000ff
-private abbrev mK10 : Nat := 0xffffffff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffff0000000000000000000000000000000000000000000000000000000000000000
-private abbrev mK11 : Nat := 0xffff000000000000000000000000000000000000000000000000000000000000ffff000000000000000000000000000000000000000000000000000000000000ffff000000000000000000000000000000000000000000000000000000000000ffff
-private abbrev mK12 : Nat := 0xffffffffffffffff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-private abbrev mK13 : Nat := 0xffffffff000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffff
-private abbrev mK14 : Nat := 0x20002000200020002000200020002000200020002000200020002000200020002000200020002000200020002000200020002000200020002000200020002
-private abbrev mK15 : Nat := 0x10001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001
-private abbrev mK16 : Nat := 0x3000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003000000030000000300000003
-private abbrev mK17 : Nat := 0xc0000000c0000000c0000000c0000000c0000000c0000000c0000000c0000000c0000000c0000000c0000000c0000000c0000000c0000000c0000000c
-private abbrev mK18 : Nat := 0xf000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f0
-private abbrev mK19 : Nat := 0xf000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f000000000000000f
-private abbrev mK20 : Nat := 0xff000000000000000000000000000000ff000000000000000000000000000000ff000000000000000000000000000000ff00
-private abbrev mK21 : Nat := 0xff000000000000000000000000000000ff000000000000000000000000000000ff000000000000000000000000000000ff
-private abbrev mK22 : Nat := 0xffff000000000000000000000000000000000000000000000000000000000000ffff0000
-private abbrev mK23 : Nat := 0xffff000000000000000000000000000000000000000000000000000000000000ffff
-
+private abbrev mK1 : Nat := _h0
+private abbrev mK2 : Nat := (_sR _h0 8)
+private abbrev mK3 : Nat := _h1
+private abbrev mK4 : Nat := _h2
+private abbrev mK5 : Nat := (_sR _h1 16)
+private abbrev mK6 : Nat := _h3
+private abbrev mK7 : Nat := (_sR _h2 32)
+private abbrev mK8 : Nat := _h4
+private abbrev mK9 : Nat := (_sR _h3 64)
+private abbrev mK10 : Nat := (_x0 (_x0 (_x0 (_xR _h4 112 768 0xffff) 528 0xffff) 256 0xffff) 16 0xffff)
+private abbrev mK11 : Nat := (_sR _h4 128)
+private abbrev mK12 : Nat := _h5
+private abbrev mK13 : Nat := (_x2 _h5 544 0xffffffff 0 0xffffffff)
+private abbrev mK14 : Nat := _h6
+private abbrev mK15 : Nat := (_sR _h6 1)
+private abbrev mK16 : Nat := _h7
+private abbrev mK17 : Nat := (_sL _h7 2)
+private abbrev mK18 : Nat := _h8
+private abbrev mK19 : Nat := (_sR _h8 4)
+private abbrev mK20 : Nat := (_x0 (_x0 (_x0 (_xR _h5 176 336 0xffffffffffffff) 264 0xff) 136 0xff) 8 0xff)
+private abbrev mK21 : Nat := (_x0 (_x0 (_x0 (_xR _h5 184 328 0xffffffffffffff) 256 0xff) 128 0xff) 0 0xff)
+private abbrev mK22 : Nat := _h9
+private abbrev mK23 : Nat := (_sR _h9 16)
 def spread64 (x : Nat) : Nat :=
   let x := (x &&& 0xFFFFFFFF) ||| ((x >>> 32) <<< 256)
   let x := (x &&& mK23) ||| ((x &&& mK22) <<< 112)
@@ -40,7 +54,6 @@ def spread64 (x : Nat) : Nat :=
   let x := (x &&& mK19) ||| ((x &&& mK18) <<< 28)
   let x := (x &&& mK16) ||| ((x &&& mK17) <<< 14)
   (x &&& mK15) ||| ((x &&& mK14) <<< 7)
-
 def unspread128 (x : Nat) : Nat :=
   let x := x &&& mK0
   let x := (x &&& mK2) ||| ((x &&& mK1) >>> 7)
@@ -50,42 +63,35 @@ def unspread128 (x : Nat) : Nat :=
   let x := (x &&& mK11) ||| ((x &&& mK8) >>> 112)
   let x := (x &&& mK13) ||| ((x &&& mK10) >>> 224)
   (x &&& 0xffffffffffffffff) ||| ((x &&& mK12) >>> 448)
-
 def foldNat (p : Nat) : Nat :=
   let h := p >>> 64
   let l := p &&& 0xFFFFFFFFFFFFFFFF
   l ^^^ h ^^^ (h <<< 1) ^^^ (h <<< 3) ^^^ (h <<< 4)
-
 def fastMul64 (a b : Nat) : Nat :=
   let p := unspread128 (spread64 a * spread64 b)
   foldNat (foldNat p)
-
 def fastMul (a b : BF64) : BF64 :=
   BF64.ofBitVec (BitVec.ofNat 64 (fastMul64 a.toBitVec.toNat b.toBitVec.toNat))
-
-private def checkBits (m : Nat) (p : Nat → Bool) : Nat → Bool
+private def checkBits (m : Nat) (p : Nat -> Bool) : Nat -> Bool
   | 0 => true
   | n + 1 => (m.testBit n == p n) && checkBits m p n
-
-private theorem checkBits_sound (m : Nat) (p : Nat → Bool) :
-    ∀ n, checkBits m p n = true → ∀ i < n, m.testBit i = p i
+private theorem checkBits_sound (m : Nat) (p : Nat -> Bool) :
+    ∀ n, checkBits m p n = true -> ∀ i < n, m.testBit i = p i
   | 0, _, _, hi => absurd hi (Nat.not_lt_zero _)
   | n + 1, h, i, hi => by
     simp only [checkBits, Bool.and_eq_true, beq_iff_eq] at h
     by_cases he : i = n
-    · exact he ▸ h.1
-    · exact checkBits_sound m p n h.2 i (by omega)
-
-private theorem testBit_eq_of_lt (m N : Nat) (p : Nat → Bool)
+    . exact he ▸ h.1
+    . exact checkBits_sound m p n h.2 i (by omega)
+private theorem testBit_eq_of_lt (m N : Nat) (p : Nat -> Bool)
     (hlt : m < 2 ^ N) (hf : checkBits m p N = true)
-    (hge : ∀ i, N ≤ i → p i = false) (i : Nat) :
+    (hge : ∀ i, N <= i -> p i = false) (i : Nat) :
     m.testBit i = p i := by
   by_cases hi : i < N
-  · exact checkBits_sound m p N hf i hi
-  · rw [Nat.testBit_lt_two_pow (lt_of_lt_of_le hlt (Nat.pow_le_pow_right (by omega) (by omega))),
+  . exact checkBits_sound m p N hf i hi
+  . rw [Nat.testBit_lt_two_pow (lt_of_lt_of_le hlt (Nat.pow_le_pow_right (by omega) (by omega))),
         hge i (by omega)]
-
-private theorem lt_two_pow_of_testBit (n k : Nat) (h : ∀ j, k ≤ j → n.testBit j = false) :
+private theorem lt_two_pow_of_testBit (n k : Nat) (h : ∀ j, k <= j -> n.testBit j = false) :
     n < 2 ^ k := by
   have hz : n / 2 ^ k = 0 := by
     apply Nat.eq_of_testBit_eq; intro j
@@ -93,110 +99,100 @@ private theorem lt_two_pow_of_testBit (n k : Nat) (h : ∀ j, k ≤ j → n.test
     rw [hd, Nat.testBit_shiftRight, Nat.zero_testBit]
     exact h (k + j) (by omega)
   exact (Nat.div_eq_zero_iff_lt (by positivity)).mp hz
-
--- Spread masks (512-bit)
 private theorem mk_s16l (i : Nat) : (mK23).testBit i = (decide (i < 512) && decide (i % 256 < 16)) :=
   testBit_eq_of_lt mK23 512 (fun j => decide (j < 512) && decide (j % 256 < 16)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 512 by omega]) i
-private theorem mk_s16h (i : Nat) : (mK22).testBit i = (decide (i < 512) && decide (16 ≤ i % 256 ∧ i % 256 < 32)) :=
-  testBit_eq_of_lt mK22 512 (fun j => decide (j < 512) && decide (16 ≤ j % 256 ∧ j % 256 < 32)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 512 by omega]) i
+private theorem mk_s16h (i : Nat) : (mK22).testBit i = (decide (i < 512) && decide (16 <= i % 256 /\ i % 256 < 32)) :=
+  testBit_eq_of_lt mK22 512 (fun j => decide (j < 512) && decide (16 <= j % 256 /\ j % 256 < 32)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 512 by omega]) i
 private theorem mk_s8l (i : Nat) : (mK21).testBit i = (decide (i < 512) && decide (i % 128 < 8)) :=
   testBit_eq_of_lt mK21 512 (fun j => decide (j < 512) && decide (j % 128 < 8)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 512 by omega]) i
-private theorem mk_s8h (i : Nat) : (mK20).testBit i = (decide (i < 512) && decide (8 ≤ i % 128 ∧ i % 128 < 16)) :=
-  testBit_eq_of_lt mK20 512 (fun j => decide (j < 512) && decide (8 ≤ j % 128 ∧ j % 128 < 16)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 512 by omega]) i
+private theorem mk_s8h (i : Nat) : (mK20).testBit i = (decide (i < 512) && decide (8 <= i % 128 /\ i % 128 < 16)) :=
+  testBit_eq_of_lt mK20 512 (fun j => decide (j < 512) && decide (8 <= j % 128 /\ j % 128 < 16)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 512 by omega]) i
 private theorem mk_s4l (i : Nat) : (mK19).testBit i = (decide (i < 512) && decide (i % 64 < 4)) :=
   testBit_eq_of_lt mK19 512 (fun j => decide (j < 512) && decide (j % 64 < 4)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 512 by omega]) i
-private theorem mk_s4h (i : Nat) : (mK18).testBit i = (decide (i < 512) && decide (4 ≤ i % 64 ∧ i % 64 < 8)) :=
-  testBit_eq_of_lt mK18 512 (fun j => decide (j < 512) && decide (4 ≤ j % 64 ∧ j % 64 < 8)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 512 by omega]) i
+private theorem mk_s4h (i : Nat) : (mK18).testBit i = (decide (i < 512) && decide (4 <= i % 64 /\ i % 64 < 8)) :=
+  testBit_eq_of_lt mK18 512 (fun j => decide (j < 512) && decide (4 <= j % 64 /\ j % 64 < 8)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 512 by omega]) i
 private theorem mk_s2l (i : Nat) : (mK16).testBit i = (decide (i < 512) && decide (i % 32 < 2)) :=
   testBit_eq_of_lt mK16 512 (fun j => decide (j < 512) && decide (j % 32 < 2)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 512 by omega]) i
-private theorem mk_s2h (i : Nat) : (mK17).testBit i = (decide (i < 512) && decide (2 ≤ i % 32 ∧ i % 32 < 4)) :=
-  testBit_eq_of_lt mK17 512 (fun j => decide (j < 512) && decide (2 ≤ j % 32 ∧ j % 32 < 4)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 512 by omega]) i
+private theorem mk_s2h (i : Nat) : (mK17).testBit i = (decide (i < 512) && decide (2 <= i % 32 /\ i % 32 < 4)) :=
+  testBit_eq_of_lt mK17 512 (fun j => decide (j < 512) && decide (2 <= j % 32 /\ j % 32 < 4)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 512 by omega]) i
 private theorem mk_s1l (i : Nat) : (mK15).testBit i = (decide (i < 512) && decide (i % 16 < 1)) :=
   testBit_eq_of_lt mK15 512 (fun j => decide (j < 512) && decide (j % 16 < 1)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 512 by omega]) i
-private theorem mk_s1h (i : Nat) : (mK14).testBit i = (decide (i < 512) && decide (1 ≤ i % 16 ∧ i % 16 < 2)) :=
-  testBit_eq_of_lt mK14 512 (fun j => decide (j < 512) && decide (1 ≤ j % 16 ∧ j % 16 < 2)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 512 by omega]) i
+private theorem mk_s1h (i : Nat) : (mK14).testBit i = (decide (i < 512) && decide (1 <= i % 16 /\ i % 16 < 2)) :=
+  testBit_eq_of_lt mK14 512 (fun j => decide (j < 512) && decide (1 <= j % 16 /\ j % 16 < 2)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 512 by omega]) i
 private theorem mk_32 (i : Nat) : (0xFFFFFFFF : Nat).testBit i = decide (i < 32) :=
   testBit_eq_of_lt 0xFFFFFFFF 32 (fun j => decide (j < 32)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 32 by omega]) i
-
--- Unspread masks (1024-bit)
 private theorem mk_u0 (i : Nat) : (mK0).testBit i = (decide (i < 1024) && decide (i % 8 < 1)) :=
   testBit_eq_of_lt mK0 1024 (fun j => decide (j < 1024) && decide (j % 8 < 1)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 1024 by omega]) i
 private theorem mk_u1l (i : Nat) : (mK2).testBit i = (decide (i < 1024) && decide (i % 16 < 1)) :=
   testBit_eq_of_lt mK2 1024 (fun j => decide (j < 1024) && decide (j % 16 < 1)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 1024 by omega]) i
-private theorem mk_u1h (i : Nat) : (mK1).testBit i = (decide (i < 1024) && decide (8 ≤ i % 16 ∧ i % 16 < 9)) :=
-  testBit_eq_of_lt mK1 1024 (fun j => decide (j < 1024) && decide (8 ≤ j % 16 ∧ j % 16 < 9)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 1024 by omega]) i
+private theorem mk_u1h (i : Nat) : (mK1).testBit i = (decide (i < 1024) && decide (8 <= i % 16 /\ i % 16 < 9)) :=
+  testBit_eq_of_lt mK1 1024 (fun j => decide (j < 1024) && decide (8 <= j % 16 /\ j % 16 < 9)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 1024 by omega]) i
 private theorem mk_u2l (i : Nat) : (mK5).testBit i = (decide (i < 1024) && decide (i % 32 < 2)) :=
   testBit_eq_of_lt mK5 1024 (fun j => decide (j < 1024) && decide (j % 32 < 2)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 1024 by omega]) i
-private theorem mk_u2h (i : Nat) : (mK3).testBit i = (decide (i < 1024) && decide (16 ≤ i % 32 ∧ i % 32 < 18)) :=
-  testBit_eq_of_lt mK3 1024 (fun j => decide (j < 1024) && decide (16 ≤ j % 32 ∧ j % 32 < 18)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 1024 by omega]) i
+private theorem mk_u2h (i : Nat) : (mK3).testBit i = (decide (i < 1024) && decide (16 <= i % 32 /\ i % 32 < 18)) :=
+  testBit_eq_of_lt mK3 1024 (fun j => decide (j < 1024) && decide (16 <= j % 32 /\ j % 32 < 18)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 1024 by omega]) i
 private theorem mk_u4l (i : Nat) : (mK7).testBit i = (decide (i < 1024) && decide (i % 64 < 4)) :=
   testBit_eq_of_lt mK7 1024 (fun j => decide (j < 1024) && decide (j % 64 < 4)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 1024 by omega]) i
-private theorem mk_u4h (i : Nat) : (mK4).testBit i = (decide (i < 1024) && decide (32 ≤ i % 64 ∧ i % 64 < 36)) :=
-  testBit_eq_of_lt mK4 1024 (fun j => decide (j < 1024) && decide (32 ≤ j % 64 ∧ j % 64 < 36)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 1024 by omega]) i
+private theorem mk_u4h (i : Nat) : (mK4).testBit i = (decide (i < 1024) && decide (32 <= i % 64 /\ i % 64 < 36)) :=
+  testBit_eq_of_lt mK4 1024 (fun j => decide (j < 1024) && decide (32 <= j % 64 /\ j % 64 < 36)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 1024 by omega]) i
 private theorem mk_u8l (i : Nat) : (mK9).testBit i = (decide (i < 1024) && decide (i % 128 < 8)) :=
   testBit_eq_of_lt mK9 1024 (fun j => decide (j < 1024) && decide (j % 128 < 8)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 1024 by omega]) i
-private theorem mk_u8h (i : Nat) : (mK6).testBit i = (decide (i < 1024) && decide (64 ≤ i % 128 ∧ i % 128 < 72)) :=
-  testBit_eq_of_lt mK6 1024 (fun j => decide (j < 1024) && decide (64 ≤ j % 128 ∧ j % 128 < 72)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 1024 by omega]) i
+private theorem mk_u8h (i : Nat) : (mK6).testBit i = (decide (i < 1024) && decide (64 <= i % 128 /\ i % 128 < 72)) :=
+  testBit_eq_of_lt mK6 1024 (fun j => decide (j < 1024) && decide (64 <= j % 128 /\ j % 128 < 72)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 1024 by omega]) i
 private theorem mk_u16l (i : Nat) : (mK11).testBit i = (decide (i < 1024) && decide (i % 256 < 16)) :=
   testBit_eq_of_lt mK11 1024 (fun j => decide (j < 1024) && decide (j % 256 < 16)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 1024 by omega]) i
-private theorem mk_u16h (i : Nat) : (mK8).testBit i = (decide (i < 1024) && decide (128 ≤ i % 256 ∧ i % 256 < 144)) :=
-  testBit_eq_of_lt mK8 1024 (fun j => decide (j < 1024) && decide (128 ≤ j % 256 ∧ j % 256 < 144)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 1024 by omega]) i
+private theorem mk_u16h (i : Nat) : (mK8).testBit i = (decide (i < 1024) && decide (128 <= i % 256 /\ i % 256 < 144)) :=
+  testBit_eq_of_lt mK8 1024 (fun j => decide (j < 1024) && decide (128 <= j % 256 /\ j % 256 < 144)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 1024 by omega]) i
 private theorem mk_u32l (i : Nat) : (mK13).testBit i = (decide (i < 1024) && decide (i % 512 < 32)) :=
   testBit_eq_of_lt mK13 1024 (fun j => decide (j < 1024) && decide (j % 512 < 32)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 1024 by omega]) i
-private theorem mk_u32h (i : Nat) : (mK10).testBit i = (decide (i < 1024) && decide (256 ≤ i % 512 ∧ i % 512 < 288)) :=
-  testBit_eq_of_lt mK10 1024 (fun j => decide (j < 1024) && decide (256 ≤ j % 512 ∧ j % 512 < 288)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 1024 by omega]) i
+private theorem mk_u32h (i : Nat) : (mK10).testBit i = (decide (i < 1024) && decide (256 <= i % 512 /\ i % 512 < 288)) :=
+  testBit_eq_of_lt mK10 1024 (fun j => decide (j < 1024) && decide (256 <= j % 512 /\ j % 512 < 288)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 1024 by omega]) i
 private theorem mk_u64l (i : Nat) : (0xffffffffffffffff).testBit i = (decide (i < 1024) && decide (i % 1024 < 64)) :=
   testBit_eq_of_lt 0xffffffffffffffff 1024 (fun j => decide (j < 1024) && decide (j % 1024 < 64)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 1024 by omega]) i
-private theorem mk_u64h (i : Nat) : (mK12).testBit i = (decide (i < 1024) && decide (512 ≤ i % 1024 ∧ i % 1024 < 576)) :=
-  testBit_eq_of_lt mK12 1024 (fun j => decide (j < 1024) && decide (512 ≤ j % 1024 ∧ j % 1024 < 576)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 1024 by omega]) i
-
+private theorem mk_u64h (i : Nat) : (mK12).testBit i = (decide (i < 1024) && decide (512 <= i % 1024 /\ i % 1024 < 576)) :=
+  testBit_eq_of_lt mK12 1024 (fun j => decide (j < 1024) && decide (512 <= j % 1024 /\ j % 1024 < 576)) (by decide +kernel) (by decide +kernel) (by intro j hj; simp [show ¬ j < 1024 by omega]) i
 private theorem sp0 (x i : Nat) (hx : x < 2 ^ 64) :
     (((x &&& 0xFFFFFFFF) ||| ((x >>> 32) <<< 256))).testBit i =
-      (decide (i < 512 ∧ i % 256 < 32) && x.testBit (i % 256 + 32 * (i / 256))) := by
+      (decide (i < 512 /\ i % 256 < 32) && x.testBit (i % 256 + 32 * (i / 256))) := by
   simp only [Nat.testBit_or, Nat.testBit_and, Nat.testBit_shiftLeft, Nat.testBit_shiftRight, mk_32]
   by_cases h1 : i < 32
-  · have h2 : ¬ 256 ≤ i := by omega
-    have hm : i < 512 ∧ i % 256 < 32 := by omega
+  . have h2 : ¬ 256 <= i := by omega
+    have hm : i < 512 /\ i % 256 < 32 := by omega
     have heq : i = i % 256 + 32 * (i / 256) := by omega
-    simp [h1, h2, hm, ← heq]
-  · by_cases h2 : 256 ≤ i ∧ i < 288
-    · have hm : i < 512 ∧ i % 256 < 32 := by omega
+    simp [h1, h2, hm, <- heq]
+  . by_cases h2 : 256 <= i /\ i < 288
+    . have hm : i < 512 /\ i % 256 < 32 := by omega
       have heq : 32 + (i - 256) = i % 256 + 32 * (i / 256) := by omega
       simp [h1, h2.1, hm, heq]
-    · have hnot : ¬ (i < 512 ∧ i % 256 < 32) := by omega
+    . have hnot : ¬ (i < 512 /\ i % 256 < 32) := by omega
       simp [h1, hnot]
       intro hge
       exact Nat.testBit_lt_two_pow (lt_of_lt_of_le hx (Nat.pow_le_pow_right (by omega) (by omega)))
-
--- Clean div/mod helpers for symbolic W > 0 (zero nonlinear omega!)
 private theorem div_8w_eq (i W : Nat) (hw : 0 < W) :
     i / (8 * W) = 2 * (i / (16 * W)) + (i % (16 * W)) / (8 * W) := by
   have h1 : i = (8 * W) * (2 * (i / (16 * W))) + i % (16 * W) := by
     have := Nat.div_add_mod i (16 * W); linarith
   conv_lhs => rw [h1]
   rw [Nat.mul_add_div (by omega : 0 < 8 * W)]
-
-private theorem mod_sub_7w_lt (i W : Nat) (hw : 0 < W) (hge : 7 * W ≤ i) (hr : i % (16 * W) < 7 * W) :
+private theorem mod_sub_7w_lt (i W : Nat) (hw : 0 < W) (hge : 7 * W <= i) (hr : i % (16 * W) < 7 * W) :
     (i - 7 * W) % (16 * W) = i % (16 * W) + 9 * W := by
   have hdm := Nat.div_add_mod i (16 * W)
-  have hge16 : 16 * W ≤ i := by
+  have hge16 : 16 * W <= i := by
     by_contra hlt; push Not at hlt
     rw [Nat.mod_eq_of_lt hlt] at hr; omega
-  have hqpos : 1 ≤ i / (16 * W) := Nat.div_pos hge16 (by omega)
+  have hqpos : 1 <= i / (16 * W) := Nat.div_pos hge16 (by omega)
   have hrew : i - 7 * W = 16 * W * (i / (16 * W) - 1) + (i % (16 * W) + 9 * W) := by
     have hstep : 16 * W * (i / (16 * W) - 1) + 16 * W = 16 * W * (i / (16 * W)) := by
-      rw [← Nat.mul_add_one, Nat.sub_add_cancel hqpos]
+      rw [<- Nat.mul_add_one, Nat.sub_add_cancel hqpos]
     omega
   rw [hrew, Nat.mul_add_mod, Nat.mod_eq_of_lt (by omega)]
-
-private theorem mod_sub_7w_ge (i W : Nat) (hw : 0 < W) (hr : 7 * W ≤ i % (16 * W)) :
+private theorem mod_sub_7w_ge (i W : Nat) (hw : 0 < W) (hr : 7 * W <= i % (16 * W)) :
     (i - 7 * W) % (16 * W) = i % (16 * W) - 7 * W := by
   have hdm := Nat.div_add_mod i (16 * W)
   have hmlt := Nat.mod_lt i (show 0 < 16 * W by omega)
   have hrew : i - 7 * W = 16 * W * (i / (16 * W)) + (i % (16 * W) - 7 * W) := by omega
   rw [hrew, Nat.mul_add_mod, Nat.mod_eq_of_lt (by omega)]
-
-private theorem div_sub_7w_ge (i W : Nat) (hw : 0 < W) (hr : 7 * W ≤ i % (16 * W)) :
+private theorem div_sub_7w_ge (i W : Nat) (hw : 0 < W) (hr : 7 * W <= i % (16 * W)) :
     (i - 7 * W) / (16 * W) = i / (16 * W) := by
   have hdm := Nat.div_add_mod i (16 * W)
   have hmlt := Nat.mod_lt i (show 0 < 16 * W by omega)
@@ -204,38 +200,37 @@ private theorem div_sub_7w_ge (i W : Nat) (hw : 0 < W) (hr : 7 * W ≤ i % (16 *
   conv_lhs => rw [hrew]
   have hz : (i % (16 * W) - 7 * W) / (16 * W) = 0 := Nat.div_eq_of_lt (by omega)
   rw [Nat.mul_add_div (by omega : 0 < 16 * W), hz, Nat.add_zero]
-
-private theorem sp_step (f : Nat → Bool) (x mlo mhi : Nat) (P W SH : Nat)
+private theorem sp_step (f : Nat -> Bool) (x mlo mhi : Nat) (P W SH : Nat)
     (hP : P = 16 * W) (hSH : SH = 7 * W) (hdiv : 512 % P = 0) (hw : 0 < W)
     (hmlo : ∀ i, mlo.testBit i = (decide (i < 512) && decide (i % P < W)))
-    (hmhi : ∀ i, mhi.testBit i = (decide (i < 512) && decide (W ≤ i % P ∧ i % P < 2 * W)))
-    (hx : ∀ i, x.testBit i = (decide (i < 512 ∧ i % P < 2 * W) && f (i % P + 2 * W * (i / P)))) :
+    (hmhi : ∀ i, mhi.testBit i = (decide (i < 512) && decide (W <= i % P /\ i % P < 2 * W)))
+    (hx : ∀ i, x.testBit i = (decide (i < 512 /\ i % P < 2 * W) && f (i % P + 2 * W * (i / P)))) :
     ∀ i, ((x &&& mlo) ||| ((x &&& mhi) <<< SH)).testBit i =
-      (decide (i < 512 ∧ i % (8 * W) < W) && f (i % (8 * W) + W * (i / (8 * W)))) := by
+      (decide (i < 512 /\ i % (8 * W) < W) && f (i % (8 * W) + W * (i / (8 * W)))) := by
   subst hP; subst hSH
   intro i
   simp only [Nat.testBit_or, Nat.testBit_and, Nat.testBit_shiftLeft, hmlo, hmhi, hx]
   by_cases hi : i < 512
-  · have hq := div_8w_eq i W hw
+  . have hq := div_8w_eq i W hw
     have hmod8 : i % (8 * W) = (i % (16 * W)) % (8 * W) := by
       rw [show 16 * W = 8 * W * 2 by ring, Nat.mod_mul_right_mod]
     by_cases c1 : i % (16 * W) < W
-    · have c1_2 : i % (16 * W) < 2 * W := by omega
+    . have c1_2 : i % (16 * W) < 2 * W := by omega
       have cm : i % (8 * W) = i % (16 * W) := by rw [hmod8, Nat.mod_eq_of_lt (by omega)]
       have cd : (i % (16 * W)) / (8 * W) = 0 := Nat.div_eq_of_lt (by omega)
       have harg : i % (16 * W) + 2 * W * (i / (16 * W)) = i % (8 * W) + W * (i / (8 * W)) := by
         rw [cm, hq, cd]; ring
-      have hright : (decide (7 * W ≤ i) && ((decide (i - 7 * W < 512 ∧ (i - 7 * W) % (16 * W) < 2 * W) &&
+      have hright : (decide (7 * W <= i) && ((decide (i - 7 * W < 512 /\ (i - 7 * W) % (16 * W) < 2 * W) &&
           f ((i - 7 * W) % (16 * W) + 2 * W * ((i - 7 * W) / (16 * W)))) &&
-          (decide (i - 7 * W < 512) && decide (W ≤ (i - 7 * W) % (16 * W) ∧ (i - 7 * W) % (16 * W) < 2 * W)))) = false := by
-        by_cases hge : 7 * W ≤ i
-        · have hm := mod_sub_7w_lt i W hw hge (by omega)
+          (decide (i - 7 * W < 512) && decide (W <= (i - 7 * W) % (16 * W) /\ (i - 7 * W) % (16 * W) < 2 * W)))) = false := by
+        by_cases hge : 7 * W <= i
+        . have hm := mod_sub_7w_lt i W hw hge (by omega)
           simp [hge, hm, show ¬ (i % (16 * W) + 9 * W < 2 * W) by omega]
-        · simp [hge]
+        . simp [hge]
       rw [hright, Bool.or_false]
       simp [hi, c1, c1_2, cm, harg]
-    · by_cases c2 : 8 * W ≤ i % (16 * W) ∧ i % (16 * W) < 9 * W
-      · have cm : i % (8 * W) = i % (16 * W) - 8 * W := by
+    . by_cases c2 : 8 * W <= i % (16 * W) /\ i % (16 * W) < 9 * W
+      . have cm : i % (8 * W) = i % (16 * W) - 8 * W := by
           rw [hmod8]
           have : i % (16 * W) = 8 * W * 1 + (i % (16 * W) - 8 * W) := by omega
           conv_lhs => rw [this]
@@ -244,7 +239,7 @@ private theorem sp_step (f : Nat → Bool) (x mlo mhi : Nat) (P W SH : Nat)
           have : i % (16 * W) = 8 * W * 1 + (i % (16 * W) - 8 * W) := by omega
           conv_lhs => rw [this]
           rw [Nat.mul_add_div (by omega), Nat.div_eq_of_lt (by omega), Nat.add_zero]
-        have hge : 7 * W ≤ i := by have := Nat.div_add_mod i (16 * W); omega
+        have hge : 7 * W <= i := by have := Nat.div_add_mod i (16 * W); omega
         have hlt2 : i - 7 * W < 512 := by omega
         have hm := mod_sub_7w_ge i W hw (by omega)
         have hd := div_sub_7w_ge i W hw (by omega)
@@ -253,44 +248,43 @@ private theorem sp_step (f : Nat → Bool) (x mlo mhi : Nat) (P W SH : Nat)
           have hmul : 2 * W * (i / (16 * W)) = W * (2 * (i / (16 * W))) := by ring
           have hmul2 : W * (2 * (i / (16 * W)) + 1) = W * (2 * (i / (16 * W))) + W := by ring
           omega
-        simp [hi, c1, hge, hlt2, hm, hd, harg, show W ≤ i % (16 * W) - 7 * W ∧ i % (16 * W) - 7 * W < 2 * W by omega,
+        simp [hi, c1, hge, hlt2, hm, hd, harg, show W <= i % (16 * W) - 7 * W /\ i % (16 * W) - 7 * W < 2 * W by omega,
               show i % (8 * W) < W by omega]
-      · have hnot8 : ¬ (i % (8 * W) < W) := by
+      . have hnot8 : ¬ (i % (8 * W) < W) := by
           rw [hmod8]
           have hmlt := Nat.mod_lt i (show 0 < 16 * W by omega)
           by_cases hlt8 : i % (16 * W) < 8 * W
-          · rw [Nat.mod_eq_of_lt hlt8]; omega
-          · have : i % (16 * W) = 8 * W * 1 + (i % (16 * W) - 8 * W) := by omega
+          . rw [Nat.mod_eq_of_lt hlt8]; omega
+          . have : i % (16 * W) = 8 * W * 1 + (i % (16 * W) - 8 * W) := by omega
             rw [this, Nat.mul_add_mod, Nat.mod_eq_of_lt (by omega)]; omega
-        have hbad : ∀ hge : 7 * W ≤ i, ¬ (W ≤ (i - 7 * W) % (16 * W) ∧ (i - 7 * W) % (16 * W) < 2 * W) := by
+        have hbad : ∀ hge : 7 * W <= i, ¬ (W <= (i - 7 * W) % (16 * W) /\ (i - 7 * W) % (16 * W) < 2 * W) := by
           intro hge ⟨hlo, hhi⟩
-          by_cases h7 : 7 * W ≤ i % (16 * W)
-          · rw [mod_sub_7w_ge i W hw h7] at hlo hhi; omega
-          · rw [mod_sub_7w_lt i W hw hge (by omega)] at hlo hhi; omega
-        by_cases hge : 7 * W ≤ i
-        · simp [hi, c1, hnot8, hge, hbad hge]
-        · simp [hi, c1, hnot8, hge]
-  · have hbad : ∀ hge : 7 * W ≤ i, i - 7 * W < 512 → ¬ (W ≤ (i - 7 * W) % (16 * W) ∧ (i - 7 * W) % (16 * W) < 2 * W) := by
+          by_cases h7 : 7 * W <= i % (16 * W)
+          . rw [mod_sub_7w_ge i W hw h7] at hlo hhi; omega
+          . rw [mod_sub_7w_lt i W hw hge (by omega)] at hlo hhi; omega
+        by_cases hge : 7 * W <= i
+        . simp [hi, c1, hnot8, hge, hbad hge]
+        . simp [hi, c1, hnot8, hge]
+  . have hbad : ∀ hge : 7 * W <= i, i - 7 * W < 512 -> ¬ (W <= (i - 7 * W) % (16 * W) /\ (i - 7 * W) % (16 * W) < 2 * W) := by
       intro hge hlt2 ⟨hlo, hhi⟩
       have hq512 : 512 = 16 * W * (512 / (16 * W)) := by have := Nat.div_add_mod 512 (16 * W); omega
-      have hle512 : 16 * W ≤ 512 := by
+      have hle512 : 16 * W <= 512 := by
         by_contra hlt; push Not at hlt
         rw [Nat.mod_eq_of_lt hlt] at hdiv; omega
-      have hqpos : 1 ≤ 512 / (16 * W) := Nat.div_pos hle512 (by omega)
+      have hqpos : 1 <= 512 / (16 * W) := Nat.div_pos hle512 (by omega)
       have hrew : i - 7 * W = 16 * W * (512 / (16 * W) - 1) + (9 * W + (i - 512)) := by
         have hstep : 16 * W * (512 / (16 * W) - 1) + 16 * W = 16 * W * (512 / (16 * W)) := by
-          rw [← Nat.mul_add_one, Nat.sub_add_cancel hqpos]
+          rw [<- Nat.mul_add_one, Nat.sub_add_cancel hqpos]
         omega
       rw [hrew, Nat.mul_add_mod, Nat.mod_eq_of_lt (by omega)] at hhi
       omega
-    by_cases hge : 7 * W ≤ i
-    · by_cases hlt2 : i - 7 * W < 512
-      · simp [hi, hge, hlt2, hbad hge hlt2]
-      · simp [hi, hge, hlt2]
-    · simp [hi, hge]
-
+    by_cases hge : 7 * W <= i
+    . by_cases hlt2 : i - 7 * W < 512
+      . simp [hi, hge, hlt2, hbad hge hlt2]
+      . simp [hi, hge, hlt2]
+    . simp [hi, hge]
 theorem spread64_testBit (x : Nat) (hx : x < 2 ^ 64) (i : Nat) :
-    (spread64 x).testBit i = (decide (i < 512 ∧ i % 8 = 0) && x.testBit (i / 8)) := by
+    (spread64 x).testBit i = (decide (i < 512 /\ i % 8 = 0) && x.testBit (i / 8)) := by
   unfold spread64
   have h0 := fun j => sp0 x j hx
   have h1 := sp_step (fun k => x.testBit k) _ _ _ 256 16 112 rfl rfl (by decide) (by omega) mk_s16l mk_s16h h0
@@ -299,39 +293,38 @@ theorem spread64_testBit (x : Nat) (hx : x < 2 ^ 64) (i : Nat) :
   have h4 := sp_step (fun k => x.testBit k) _ _ _ 32 2 14 rfl rfl (by decide) (by omega) mk_s2l mk_s2h h3
   have h5 := sp_step (fun k => x.testBit k) _ _ _ 16 1 7 rfl rfl (by decide) (by omega) mk_s1l mk_s1h h4 i
   rw [h5]
-  by_cases hc : i < 512 ∧ i % 8 = 0
-  · have hlt : i < 512 ∧ i % 8 < 1 := ⟨hc.1, by omega⟩
+  by_cases hc : i < 512 /\ i % 8 = 0
+  . have hlt : i < 512 /\ i % 8 < 1 := ⟨hc.1, by omega⟩
     have harg : i % 8 + 1 * (i / 8) = i / 8 := by omega
     simp [hc, hlt, harg]
-  · have hlt : ¬ (i < 512 ∧ i % 8 < 1) := by omega
+  . have hlt : ¬ (i < 512 /\ i % 8 < 1) := by omega
     simp [hc, hlt]
-
-private theorem unsp_step (f : Nat → Bool) (x mlo mhi : Nat) (P W SH : Nat)
+private theorem unsp_step (f : Nat -> Bool) (x mlo mhi : Nat) (P W SH : Nat)
     (hP : P = 16 * W) (hSH : SH = 7 * W) (hdiv : 1024 % P = 0) (hw : 0 < W)
     (hmlo : ∀ i, mlo.testBit i = (decide (i < 1024) && decide (i % P < W)))
-    (hmhi : ∀ i, mhi.testBit i = (decide (i < 1024) && decide (8 * W ≤ i % P ∧ i % P < 9 * W)))
-    (hx : ∀ i, x.testBit i = (decide (i < 1024 ∧ i % (8 * W) < W) && f (i % (8 * W) + W * (i / (8 * W))))) :
+    (hmhi : ∀ i, mhi.testBit i = (decide (i < 1024) && decide (8 * W <= i % P /\ i % P < 9 * W)))
+    (hx : ∀ i, x.testBit i = (decide (i < 1024 /\ i % (8 * W) < W) && f (i % (8 * W) + W * (i / (8 * W))))) :
     ∀ i, ((x &&& mlo) ||| ((x &&& mhi) >>> SH)).testBit i =
-      (decide (i < 1024 ∧ i % P < 2 * W) && f (i % P + 2 * W * (i / P))) := by
+      (decide (i < 1024 /\ i % P < 2 * W) && f (i % P + 2 * W * (i / P))) := by
   subst hP; subst hSH
   intro i
   simp only [Nat.testBit_or, Nat.testBit_and, Nat.testBit_shiftRight, hmlo, hmhi, hx]
   by_cases hi : i < 1024
-  · have hq := div_8w_eq i W hw
+  . have hq := div_8w_eq i W hw
     have hmod8 : i % (8 * W) = (i % (16 * W)) % (8 * W) := by
       rw [show 16 * W = 8 * W * 2 by ring, Nat.mod_mul_right_mod]
     by_cases c1 : i % (16 * W) < W
-    · have cm : i % (8 * W) = i % (16 * W) := by rw [hmod8, Nat.mod_eq_of_lt (by omega)]
+    . have cm : i % (8 * W) = i % (16 * W) := by rw [hmod8, Nat.mod_eq_of_lt (by omega)]
       have cd : (i % (16 * W)) / (8 * W) = 0 := Nat.div_eq_of_lt (by omega)
       have hsh_mod : (7 * W + i) % (16 * W) = i % (16 * W) + 7 * W := by
         have hdm := Nat.div_add_mod i (16 * W)
         have hrew : 7 * W + i = 16 * W * (i / (16 * W)) + (i % (16 * W) + 7 * W) := by omega
         rw [hrew, Nat.mul_add_mod, Nat.mod_eq_of_lt (by omega)]
       simp [hi, c1, cm, hq, cd, hsh_mod, show i % (16 * W) < 2 * W by omega,
-            show ¬ (8 * W ≤ i % (16 * W) + 7 * W) by omega,
+            show ¬ (8 * W <= i % (16 * W) + 7 * W) by omega,
             show i % (16 * W) + W * (2 * (i / (16 * W))) = i % (16 * W) + 2 * W * (i / (16 * W)) by ring]
-    · by_cases c2 : i % (16 * W) < 2 * W
-      · have hlt2 : 7 * W + i < 1024 := by
+    . by_cases c2 : i % (16 * W) < 2 * W
+      . have hlt2 : 7 * W + i < 1024 := by
           have hdm := Nat.div_add_mod i (16 * W)
           have hq1024 : 1024 = 16 * W * (1024 / (16 * W)) := by have := Nat.div_add_mod 1024 (16 * W); omega
           have hqlt : i / (16 * W) < 1024 / (16 * W) := Nat.div_lt_of_lt_mul (by omega)
@@ -356,38 +349,37 @@ private theorem unsp_step (f : Nat → Bool) (x mlo mhi : Nat) (P W SH : Nat)
           omega
         simp [hi, c1, c2, hlt2, hsh_mod, hsh_mod8, hsh_div8, harg,
               show i % (16 * W) - W < W by omega,
-              show 8 * W ≤ i % (16 * W) + 7 * W ∧ i % (16 * W) + 7 * W < 9 * W by omega]
-      · have hbad : ¬ (8 * W ≤ (7 * W + i) % (16 * W) ∧ (7 * W + i) % (16 * W) < 9 * W) := by
+              show 8 * W <= i % (16 * W) + 7 * W /\ i % (16 * W) + 7 * W < 9 * W by omega]
+      . have hbad : ¬ (8 * W <= (7 * W + i) % (16 * W) /\ (7 * W + i) % (16 * W) < 9 * W) := by
           rintro ⟨hlo, hhi⟩
           have hdm := Nat.div_add_mod i (16 * W)
           have hmlt := Nat.mod_lt i (show 0 < 16 * W by omega)
           by_cases h9 : i % (16 * W) < 9 * W
-          · have hrew : 7 * W + i = 16 * W * (i / (16 * W)) + (i % (16 * W) + 7 * W) := by omega
+          . have hrew : 7 * W + i = 16 * W * (i / (16 * W)) + (i % (16 * W) + 7 * W) := by omega
             have hm : (7 * W + i) % (16 * W) = i % (16 * W) + 7 * W := by rw [hrew, Nat.mul_add_mod, Nat.mod_eq_of_lt (by omega)]
             omega
-          · have hrew : 7 * W + i = 16 * W * (i / (16 * W) + 1) + (i % (16 * W) - 9 * W) := by
+          . have hrew : 7 * W + i = 16 * W * (i / (16 * W) + 1) + (i % (16 * W) - 9 * W) := by
               have hstep : 16 * W * (i / (16 * W) + 1) = 16 * W * (i / (16 * W)) + 16 * W := by ring
               omega
             have hm : (7 * W + i) % (16 * W) = i % (16 * W) - 9 * W := by rw [hrew, Nat.mul_add_mod, Nat.mod_eq_of_lt (by omega)]
             omega
         simp [hi, c1, c2, hbad]
-  · simp [hi, show ¬ (7 * W + i < 1024) by omega]
-
+  . simp [hi, show ¬ (7 * W + i < 1024) by omega]
 theorem unspread128_testBit (x : Nat) (i : Nat) :
     (unspread128 x).testBit i = (decide (i < 128) && x.testBit (8 * i)) := by
   unfold unspread128
   have h0 : ∀ j, (x &&& mK0).testBit j =
-      (decide (j < 1024 ∧ j % 8 < 1) && (fun k => x.testBit (8 * k)) (j % 8 + 1 * (j / 8))) := by
+      (decide (j < 1024 /\ j % 8 < 1) && (fun k => x.testBit (8 * k)) (j % 8 + 1 * (j / 8))) := by
     intro j
     simp only [Nat.testBit_and, mk_u0]
-    by_cases hj : j < 1024 ∧ j % 8 < 1
-    · have hm : j % 8 = 0 := by omega
+    by_cases hj : j < 1024 /\ j % 8 < 1
+    . have hm : j % 8 = 0 := by omega
       have heq : 8 * (j / 8) = j := by omega
       simp [hj.1, hj.2, hm, heq]
-    · by_cases h1 : j < 1024
-      · have h2 : ¬ j % 8 < 1 := by omega
+    . by_cases h1 : j < 1024
+      . have h2 : ¬ j % 8 < 1 := by omega
         simp [h1, h2]
-      · simp [h1]
+      . simp [h1]
   have h1 := unsp_step (fun k => x.testBit (8 * k)) _ _ _ 16 1 7 rfl rfl (by decide) (by omega) mk_u1l mk_u1h h0
   have h2 := unsp_step (fun k => x.testBit (8 * k)) _ _ _ 32 2 14 rfl rfl (by decide) (by omega) mk_u2l mk_u2h h1
   have h3 := unsp_step (fun k => x.testBit (8 * k)) _ _ _ 64 4 28 rfl rfl (by decide) (by omega) mk_u4l mk_u4h h2
@@ -397,26 +389,24 @@ theorem unspread128_testBit (x : Nat) (i : Nat) :
   have h7 := unsp_step (fun k => x.testBit (8 * k)) _ _ _ 1024 64 448 rfl rfl (by decide) (by omega) mk_u64l mk_u64h h6 i
   rw [h7]
   by_cases hi : i < 128
-  · have hcond : i < 1024 ∧ i % 1024 < 128 := ⟨by omega, by omega⟩
+  . have hcond : i < 1024 /\ i % 1024 < 128 := ⟨by omega, by omega⟩
     have harg : i % 1024 + 128 * (i / 1024) = i := by omega
     simp [hi, hcond, harg]
-  · have hcond : ¬ (i < 1024 ∧ i % 1024 < 128) := by omega
+  . have hcond : ¬ (i < 1024 /\ i % 1024 < 128) := by omega
     simp [hi, hcond]
-
-private theorem base256_sum_lt (m : Nat) (c : Nat → Nat) (hc : ∀ i < m, c i < 256) :
+private theorem base256_sum_lt (m : Nat) (c : Nat -> Nat) (hc : ∀ i < m, c i < 256) :
     (∑ i ∈ Finset.range m, c i * 256 ^ i) < 256 ^ m := by
   induction m with
   | zero => simp
   | succ m ih =>
     rw [Finset.sum_range_succ]
     have h1 := ih (fun i hi => hc i (by omega))
-    have h2 : c m ≤ 255 := Nat.lt_succ_iff.mp (hc m (by omega))
+    have h2 : c m <= 255 := Nat.lt_succ_iff.mp (hc m (by omega))
     calc (∑ i ∈ Finset.range m, c i * 256 ^ i) + c m * 256 ^ m
         < 256 ^ m + c m * 256 ^ m := Nat.add_lt_add_right h1 _
-      _ ≤ 256 ^ m + 255 * 256 ^ m := Nat.add_le_add_left (Nat.mul_le_mul_right _ h2) _
+      _ <= 256 ^ m + 255 * 256 ^ m := Nat.add_le_add_left (Nat.mul_le_mul_right _ h2) _
       _ = 256 ^ (m + 1) := by ring
-
-private theorem base256_sum_testBit (m : Nat) (c : Nat → Nat) (hc : ∀ i < m, c i < 256) (k : Nat) :
+private theorem base256_sum_testBit (m : Nat) (c : Nat -> Nat) (hc : ∀ i < m, c i < 256) (k : Nat) :
     (∑ i ∈ Finset.range m, c i * 256 ^ i).testBit k =
       (decide (k / 8 < m) && (c (k / 8)).testBit (k % 8)) := by
   induction m with
@@ -424,21 +414,20 @@ private theorem base256_sum_testBit (m : Nat) (c : Nat → Nat) (hc : ∀ i < m,
   | succ m ih =>
     rw [Finset.sum_range_succ]
     have hlt := base256_sum_lt m c (fun i hi => hc i (by omega))
-    have hpow : (256 : Nat) ^ m = 2 ^ (8 * m) := by rw [show (256 : Nat) = 2 ^ 8 by rfl, ← pow_mul]
+    have hpow : (256 : Nat) ^ m = 2 ^ (8 * m) := by rw [show (256 : Nat) = 2 ^ 8 by rfl, <- pow_mul]
     rw [hpow] at hlt ⊢
     rw [Nat.add_comm, Nat.mul_comm (c m), Nat.testBit_two_pow_mul_add _ hlt]
     by_cases hk : k / 8 < m
-    · have hlt8 : k < 8 * m := by omega
+    . have hlt8 : k < 8 * m := by omega
       simp [hk, hlt8, show k / 8 < m + 1 by omega, ih (fun i hi => hc i (by omega))]
-    · have hge8 : ¬ k < 8 * m := by omega
+    . have hge8 : ¬ k < 8 * m := by omega
       by_cases heq : k / 8 = m
-      · have hsub : k - 8 * m = k % 8 := by omega
+      . have hsub : k - 8 * m = k % 8 := by omega
         simp [hge8, heq, hsub]
-      · have hgt : 8 ≤ k - 8 * m := by omega
+      . have hgt : 8 <= k - 8 * m := by omega
         have hcm : c m < 2 ^ 8 := hc m (by omega)
         simp [hge8, show ¬ (k / 8 < m + 1) by omega]
         exact Nat.testBit_lt_two_pow (lt_of_lt_of_le hcm (Nat.pow_le_pow_right (by omega) hgt))
-
 private theorem spread64_eq_sum (x : Nat) (hx : x < 2 ^ 64) :
     spread64 x = ∑ i ∈ Finset.range 64, (if x.testBit i then 1 else 0) * 256 ^ i := by
   apply Nat.eq_of_testBit_eq
@@ -446,33 +435,30 @@ private theorem spread64_eq_sum (x : Nat) (hx : x < 2 ^ 64) :
   rw [spread64_testBit x hx k,
       base256_sum_testBit 64 (fun i => if x.testBit i then 1 else 0) (fun i _ => by split_ifs <;> omega) k]
   by_cases hk : k < 512
-  · have hq : k / 8 < 64 := by omega
+  . have hq : k / 8 < 64 := by omega
     by_cases hm : k % 8 = 0
-    · simp [hk, hq, hm]
+    . simp [hk, hq, hm]
       cases x.testBit (k / 8) <;> decide
-    · simp [hk, hq, hm]
+    . simp [hk, hq, hm]
       split_ifs
-      · exact Nat.testBit_lt_two_pow (lt_of_lt_of_le (show 1 < 2 ^ 1 by omega) (Nat.pow_le_pow_right (by omega) (by omega)))
-      · simp
-  · have hq : ¬ (k / 8 < 64) := by omega
+      . exact Nat.testBit_lt_two_pow (lt_of_lt_of_le (show 1 < 2 ^ 1 by omega) (Nat.pow_le_pow_right (by omega) (by omega)))
+      . simp
+  . have hq : ¬ (k / 8 < 64) := by omega
     simp [hk, hq]
-
 private def conv64 (a b : Nat) (k : Nat) : Nat :=
-  ∑ i ∈ Finset.range 64, if i ≤ k ∧ k - i < 64 ∧ a.testBit i ∧ b.testBit (k - i) then 1 else 0
-
+  ∑ i ∈ Finset.range 64, if i <= k /\ k - i < 64 /\ a.testBit i /\ b.testBit (k - i) then 1 else 0
 private theorem conv64_lt (a b k : Nat) : conv64 a b k < 256 := by
   unfold conv64
-  calc (∑ i ∈ Finset.range 64, if i ≤ k ∧ k - i < 64 ∧ a.testBit i ∧ b.testBit (k - i) then 1 else 0)
-      ≤ ∑ _i ∈ Finset.range 64, 1 := Finset.sum_le_sum (fun _ _ => by split_ifs <;> omega)
+  calc (∑ i ∈ Finset.range 64, if i <= k /\ k - i < 64 /\ a.testBit i /\ b.testBit (k - i) then 1 else 0)
+      <= ∑ _i ∈ Finset.range 64, 1 := Finset.sum_le_sum (fun _ _ => by split_ifs <;> omega)
     _ = 64 := by simp
     _ < 256 := by omega
-
 private theorem mul_spread64 (a b : Nat) (ha : a < 2 ^ 64) (hb : b < 2 ^ 64) :
     spread64 a * spread64 b = ∑ k ∈ Finset.range 128, conv64 a b k * 256 ^ k := by
   rw [spread64_eq_sum a ha, spread64_eq_sum b hb, Finset.sum_mul]
   simp_rw [Finset.mul_sum]
   have hterm : ∀ i j, ((if a.testBit i then 1 else 0) * 256 ^ i) * ((if b.testBit j then 1 else 0) * 256 ^ j) =
-      (if a.testBit i ∧ b.testBit j then 1 else 0) * 256 ^ (i + j) := by
+      (if a.testBit i /\ b.testBit j then 1 else 0) * 256 ^ (i + j) := by
     intro i j
     cases ha1 : a.testBit i <;> cases hb1 : b.testBit j <;> simp [pow_add] <;> ring
   simp_rw [hterm]
@@ -482,70 +468,67 @@ private theorem mul_spread64 (a b : Nat) (ha : a < 2 ^ 64) (hb : b < 2 ^ 64) :
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i hi => ?_
   rw [Finset.mem_range] at hi
-  have hite : ∀ k, (if i ≤ k ∧ k - i < 64 ∧ a.testBit i ∧ b.testBit (k - i) then 1 else 0) * 256 ^ k =
-      if i ≤ k ∧ k - i < 64 ∧ a.testBit i ∧ b.testBit (k - i) then 256 ^ k else 0 := fun k => by split_ifs <;> simp
+  have hite : ∀ k, (if i <= k /\ k - i < 64 /\ a.testBit i /\ b.testBit (k - i) then 1 else 0) * 256 ^ k =
+      if i <= k /\ k - i < 64 /\ a.testBit i /\ b.testBit (k - i) then 256 ^ k else 0 := fun k => by split_ifs <;> simp
   simp_rw [hite]
-  rw [← Finset.sum_filter]
-  have hfilt : (Finset.range 128).filter (fun k => i ≤ k ∧ k - i < 64 ∧ a.testBit i ∧ b.testBit (k - i)) =
-      ((Finset.range 64).filter (fun j => a.testBit i ∧ b.testBit j)).map (addLeftEmbedding i) := by
+  rw [<- Finset.sum_filter]
+  have hfilt : (Finset.range 128).filter (fun k => i <= k /\ k - i < 64 /\ a.testBit i /\ b.testBit (k - i)) =
+      ((Finset.range 64).filter (fun j => a.testBit i /\ b.testBit j)).map (addLeftEmbedding i) := by
     ext k
     simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_map, addLeftEmbedding_apply]
     constructor
-    · rintro ⟨_, hle, hlt, ha1, hb1⟩
+    . rintro ⟨_, hle, hlt, ha1, hb1⟩
       exact ⟨k - i, ⟨hlt, ha1, hb1⟩, by omega⟩
-    · rintro ⟨j, ⟨hj, ha1, hb1⟩, hkj⟩
+    . rintro ⟨j, ⟨hj, ha1, hb1⟩, hkj⟩
       subst hkj
       exact ⟨by omega, by omega, by omega, ha1, by simpa [Nat.add_sub_cancel_left] using hb1⟩
   rw [hfilt, Finset.sum_map]
   simp only [addLeftEmbedding_apply]
   rw [Finset.sum_filter]
   refine Finset.sum_congr rfl fun j _ => ?_
-  by_cases hc : a.testBit i = true ∧ b.testBit j = true <;> simp [hc]
-
+  by_cases hc : a.testBit i = true /\ b.testBit j = true <;> simp [hc]
 private theorem natCast_zmod2 (n : Nat) :
     (n : ZMod 2) = if n % 2 = 1 then 1 else 0 := by
   rcases Nat.mod_two_eq_zero_or_one n with h0 | h1
-  · simp only [h0, show ¬ (0 = 1) by omega, ite_false]
+  . simp only [h0, show ¬ (0 = 1) by omega, ite_false]
     exact (ZMod.natCast_eq_zero_iff _ _).mpr (Nat.dvd_of_mod_eq_zero h0)
-  · have hcast : (n : ZMod 2) = ((n % 2 : Nat) : ZMod 2) := by
-      conv_lhs => rw [← Nat.div_add_mod n 2]
+  . have hcast : (n : ZMod 2) = ((n % 2 : Nat) : ZMod 2) := by
+      conv_lhs => rw [<- Nat.div_add_mod n 2]
       push_cast; simp [show (2 : ZMod 2) = 0 by decide]
     simp only [h1, ite_true, hcast, Nat.cast_one]
-
 private theorem conv64_zmod2 (a b : BitVec 64) (k : Nat) (hk : k < 128) :
     ((conv64 a.toNat b.toNat k : Nat) : ZMod 2) = (toPoly a * toPoly b).coeff k := by
   rw [Polynomial.coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun i j => (toPoly a).coeff i * (toPoly b).coeff j) k]
   unfold conv64
   rw [Nat.cast_sum]
   have h64 : ∀ i, (toPoly a).coeff i * (toPoly b).coeff (k - i) =
-      if i < 64 ∧ k - i < 64 ∧ a.toNat.testBit i ∧ b.toNat.testBit (k - i) then (1 : ZMod 2) else 0 := by
+      if i < 64 /\ k - i < 64 /\ a.toNat.testBit i /\ b.toNat.testBit (k - i) then (1 : ZMod 2) else 0 := by
     intro i
     rw [toPoly_coeff, toPoly_coeff]
     by_cases h1 : i < 64 <;> by_cases h2 : k - i < 64
-    · simp only [h1, h2, dite_true, true_and, BitVec.getLsb_eq_getElem, Fin.getElem_fin, BitVec.getElem_eq_testBit_toNat]
+    . simp only [h1, h2, dite_true, true_and, BitVec.getLsb_eq_getElem, Fin.getElem_fin, BitVec.getElem_eq_testBit_toNat]
       by_cases ha1 : a.toNat.testBit i = true <;> by_cases hb1 : b.toNat.testBit (k - i) = true <;> simp [ha1, hb1]
-    · simp [h1, h2]
-    · simp [h1, h2]
-    · simp [h1, h2]
+    . simp [h1, h2]
+    . simp [h1, h2]
+    . simp [h1, h2]
   simp_rw [h64]
-  trans (∑ i ∈ Finset.range 128, if i ≤ k ∧ i < 64 ∧ k - i < 64 ∧ a.toNat.testBit i ∧ b.toNat.testBit (k - i) then (1 : ZMod 2) else 0)
-  · rw [← Finset.sum_subset (Finset.range_mono (show 64 ≤ 128 by omega))]
-    · refine Finset.sum_congr rfl fun i hi => ?_
+  trans (∑ i ∈ Finset.range 128, if i <= k /\ i < 64 /\ k - i < 64 /\ a.toNat.testBit i /\ b.toNat.testBit (k - i) then (1 : ZMod 2) else 0)
+  . rw [<- Finset.sum_subset (Finset.range_mono (show 64 <= 128 by omega))]
+    . refine Finset.sum_congr rfl fun i hi => ?_
       rw [Finset.mem_range] at hi
-      by_cases hle : i ≤ k <;> by_cases hlt : k - i < 64 <;> by_cases ha1 : a.toNat.testBit i <;> by_cases hb1 : b.toNat.testBit (k - i) <;>
+      by_cases hle : i <= k <;> by_cases hlt : k - i < 64 <;> by_cases ha1 : a.toNat.testBit i <;> by_cases hb1 : b.toNat.testBit (k - i) <;>
         simp [hi, hle, hlt, ha1, hb1]
-    · intro i _ hni
+    . intro i _ hni
       rw [Finset.mem_range] at hni
       simp [hni]
-  · symm
-    rw [← Finset.sum_subset (Finset.range_mono (show k + 1 ≤ 128 by omega))]
-    · refine Finset.sum_congr rfl fun i hi => ?_
+  . symm
+    rw [<- Finset.sum_subset (Finset.range_mono (show k + 1 <= 128 by omega))]
+    . refine Finset.sum_congr rfl fun i hi => ?_
       rw [Finset.mem_range] at hi
-      simp [show i ≤ k by omega]
-    · intro i _ hni
+      simp [show i <= k by omega]
+    . intro i _ hni
       rw [Finset.mem_range] at hni
-      simp [show ¬ i ≤ k by omega]
-
+      simp [show ¬ i <= k by omega]
 private theorem clmulFast_eq (a b : BitVec 64) :
     BitVec.ofNat 128 (unspread128 (spread64 a.toNat * spread64 b.toNat)) = carryLessMul (w := 128) a b := by
   apply BitVec.eq_of_getElem_eq
@@ -560,21 +543,20 @@ private theorem clmulFast_eq (a b : BitVec 64) :
   have hmod : 8 * k % 8 = 0 := by omega
   simp only [hk, decide_true, Bool.true_and, hdiv, hmod, Nat.testBit_zero]
   have hpoly := congrArg (fun P => P.coeff k) (toPoly_carryLessMul (w := 128) a b (by omega))
-  rw [toPoly_coeff, ← conv64_zmod2 a b k hk, natCast_zmod2] at hpoly
+  rw [toPoly_coeff, <- conv64_zmod2 a b k hk, natCast_zmod2] at hpoly
   simp only [hk, dite_true, BitVec.getLsb_eq_getElem] at hpoly
   have hgoal_eq : (if (carryLessMul (w := 128) a b)[k] = true then (1 : ZMod 2) else 0) =
       (if conv64 a.toNat b.toNat k % 2 = 1 then 1 else 0) := hpoly
   by_cases hbx : (carryLessMul (w := 128) a b)[k] = true
-  · rw [if_pos hbx] at hgoal_eq
+  . rw [if_pos hbx] at hgoal_eq
     rcases Nat.mod_two_eq_zero_or_one (conv64 a.toNat b.toNat k) with hm | hm
-    · rw [hm, if_neg (by omega)] at hgoal_eq; exact absurd hgoal_eq (by decide)
-    · rw [hbx, hm]; decide
-  · have hbf : (carryLessMul (w := 128) a b)[k] = false := Bool.eq_false_iff.mpr hbx
+    . rw [hm, if_neg (by omega)] at hgoal_eq; exact absurd hgoal_eq (by decide)
+    . rw [hbx, hm]; decide
+  . have hbf : (carryLessMul (w := 128) a b)[k] = false := Bool.eq_false_iff.mpr hbx
     rw [if_neg hbx] at hgoal_eq
     rcases Nat.mod_two_eq_zero_or_one (conv64 a.toNat b.toNat k) with hm | hm
-    · rw [hbf, hm]; decide
-    · rw [hm, if_pos rfl] at hgoal_eq; exact absurd hgoal_eq (by decide)
-
+    . rw [hbf, hm]; decide
+    . rw [hm, if_pos rfl] at hgoal_eq; exact absurd hgoal_eq (by decide)
 private theorem clmul_0x1B (h : BitVec 64) :
     carryLessMul (w := 128) h reductionConstant =
       zeroExtendTo h ^^^ (zeroExtendTo h <<< 1) ^^^ (zeroExtendTo h <<< 3) ^^^ (zeroExtendTo h <<< 4) := by
@@ -597,11 +579,10 @@ private theorem clmul_0x1B (h : BitVec 64) :
       (if (zeroExtendTo (w := 128) h ^^^ (zeroExtendTo h <<< 1) ^^^ (zeroExtendTo h <<< 3) ^^^ (zeroExtendTo h <<< 4))[k] = true then 1 else 0) := hc
   by_cases h1 : (carryLessMul (w := 128) h reductionConstant)[k] = true <;>
     by_cases h2 : (zeroExtendTo (w := 128) h ^^^ (zeroExtendTo h <<< 1) ^^^ (zeroExtendTo h <<< 3) ^^^ (zeroExtendTo h <<< 4))[k] = true
-  · rw [h1, h2]
-  · rw [if_pos h1, if_neg h2] at hc'; exact absurd hc' (by decide)
-  · rw [if_neg h1, if_pos h2] at hc'; exact absurd hc' (by decide)
-  · rw [Bool.eq_false_iff.mpr h1, Bool.eq_false_iff.mpr h2]
-
+  . rw [h1, h2]
+  . rw [if_pos h1, if_neg h2] at hc'; exact absurd hc' (by decide)
+  . rw [if_neg h1, if_pos h2] at hc'; exact absurd hc' (by decide)
+  . rw [Bool.eq_false_iff.mpr h1, Bool.eq_false_iff.mpr h2]
 private theorem foldNat_eq (x : BitVec 128) :
     BitVec.ofNat 128 (foldNat x.toNat) = foldStep x := by
   unfold foldNat foldStep
@@ -617,23 +598,23 @@ private theorem foldNat_eq (x : BitVec 128) :
     rw [BitVec.toNat_setWidth, show (0xFFFFFFFFFFFFFFFF : Nat) = 2 ^ 64 - 1 by decide, Nat.and_two_pow_sub_one_eq_mod]
   have hze : ∀ (v : BitVec 64), (zeroExtendTo (w := 128) v).toNat = v.toNat := fun v => toNat_zeroExtendTo v (by omega)
   apply BitVec.eq_of_toNat_eq
-  simp only [BitVec.toNat_ofNat, BitVec.toNat_xor, BitVec.toNat_shiftLeft, hze, ← hh, ← hl]
+  simp only [BitVec.toNat_ofNat, BitVec.toNat_xor, BitVec.toNat_shiftLeft, hze, <- hh, <- hl]
   have hlt_h : x.toNat >>> 64 < 2 ^ 64 := by rw [hh]; exact (highHalf x).isLt
   have hlt_l : x.toNat &&& 0xFFFFFFFFFFFFFFFF < 2 ^ 64 := by rw [hl]; exact (lowHalf x).isLt
   have hsh : ∀ s ≤ 4, ((x.toNat >>> 64) <<< s) < 2 ^ 128 := by
     intro s hs; rw [Nat.shiftLeft_eq]
     calc (x.toNat >>> 64) * 2 ^ s < 2 ^ 64 * 2 ^ s := Nat.mul_lt_mul_of_pos_right hlt_h (by positivity)
-      _ ≤ 2 ^ 64 * 2 ^ 4 := Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega) hs)
+      _ <= 2 ^ 64 * 2 ^ 4 := Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega) hs)
       _ < 2 ^ 128 := by decide
   rw [Nat.mod_eq_of_lt (hsh 1 (by omega)), Nat.mod_eq_of_lt (hsh 3 (by omega)), Nat.mod_eq_of_lt (hsh 4 (by omega))]
   have hbound : ((x.toNat &&& 0xFFFFFFFFFFFFFFFF) ^^^ (x.toNat >>> 64) ^^^ ((x.toNat >>> 64) <<< 1) ^^^
       ((x.toNat >>> 64) <<< 3) ^^^ ((x.toNat >>> 64) <<< 4)) < 2 ^ 128 := by
     repeat' apply Nat.xor_lt_two_pow
-    · exact lt_trans hlt_l (by decide)
-    · exact lt_trans hlt_h (by decide)
-    · exact hsh 1 (by omega)
-    · exact hsh 3 (by omega)
-    · exact hsh 4 (by omega)
+    . exact lt_trans hlt_l (by decide)
+    . exact lt_trans hlt_h (by decide)
+    . exact hsh 1 (by omega)
+    . exact hsh 3 (by omega)
+    . exact hsh 4 (by omega)
   rw [Nat.mod_eq_of_lt hbound]
   have hcomm : ∀ a b c d e : Nat, a ^^^ b ^^^ c ^^^ d ^^^ e = (b ^^^ c ^^^ d ^^^ e) ^^^ a := by
     intro a b c d e
@@ -641,7 +622,6 @@ private theorem foldNat_eq (x : BitVec 128) :
         = a ^^^ (b ^^^ c ^^^ d ^^^ e) := by simp only [Nat.xor_assoc]
       _ = (b ^^^ c ^^^ d ^^^ e) ^^^ a := Nat.xor_comm _ _
   exact hcomm _ _ _ _ _
-
 theorem fastMul_eq (a b : BF64) : fastMul a b = a * b := by
   unfold fastMul fastMul64
   apply BF64.toBitVec_injective
@@ -662,34 +642,28 @@ theorem fastMul_eq (a b : BF64) : fastMul a b = a * b := by
     have hlt_l : p &&& 0xFFFFFFFFFFFFFFFF < 2 ^ 64 := by
       rw [show (0xFFFFFFFFFFFFFFFF : Nat) = 2 ^ 64 - 1 by decide, Nat.and_two_pow_sub_one_eq_mod]; exact Nat.mod_lt _ (by positivity)
     repeat' apply Nat.xor_lt_two_pow
-    · exact lt_trans hlt_l (by decide)
-    · exact lt_trans hlt_h (by decide)
-    · rw [Nat.shiftLeft_eq]; exact lt_trans (Nat.mul_lt_mul_of_pos_right hlt_h (by decide)) (by decide)
-    · rw [Nat.shiftLeft_eq]; exact lt_trans (Nat.mul_lt_mul_of_pos_right hlt_h (by decide)) (by decide)
-    · rw [Nat.shiftLeft_eq]; exact lt_trans (Nat.mul_lt_mul_of_pos_right hlt_h (by decide)) (by decide)
+    . exact lt_trans hlt_l (by decide)
+    . exact lt_trans hlt_h (by decide)
+    . rw [Nat.shiftLeft_eq]; exact lt_trans (Nat.mul_lt_mul_of_pos_right hlt_h (by decide)) (by decide)
+    . rw [Nat.shiftLeft_eq]; exact lt_trans (Nat.mul_lt_mul_of_pos_right hlt_h (by decide)) (by decide)
+    . rw [Nat.shiftLeft_eq]; exact lt_trans (Nat.mul_lt_mul_of_pos_right hlt_h (by decide)) (by decide)
   have h3 : BitVec.ofNat 128 (foldNat (foldNat p)) = foldStep (foldStep (carryLessMul (w := 128) a.toBitVec b.toBitVec)) := by
     have := foldNat_eq (BitVec.ofNat 128 (foldNat p))
     rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt hf1_lt, h2] at this
     exact this
   apply BitVec.eq_of_toNat_eq
   unfold lowHalf
-  rw [← h3, BitVec.toNat_setWidth, BitVec.toNat_ofNat, BitVec.toNat_ofNat, Nat.mod_mod_of_dvd _ (by decide)]
-
-
+  rw [<- h3, BitVec.toNat_setWidth, BitVec.toNat_ofNat, BitVec.toNat_ofNat, Nat.mod_mod_of_dvd _ (by decide)]
 def fastSq (a : BF64) : BF64 := fastMul a a
-
 theorem fastSq_eq (a : BF64) : fastSq a = a ^ 2 := by
   rw [sq, fastSq, fastMul_eq]
-
-def fastPow2 : BF64 → Nat → BF64
+def fastPow2 : BF64 -> Nat -> BF64
   | a, 0 => a
   | a, k + 1 => fastPow2 (fastMul a a) k
-
 theorem fastPow2_eq (a : BF64) (k : Nat) : fastPow2 a k = a ^ (2 ^ k) := by
   induction k generalizing a with
   | zero => simp [fastPow2]
-  | succ k ih => rw [fastPow2, ih, fastMul_eq, ← _root_.sq, ← pow_mul, pow_succ']
-
+  | succ k ih => rw [fastPow2, ih, fastMul_eq, <- _root_.sq, <- pow_mul, pow_succ']
 theorem pow2_fast (a : BF64) : a ^ 2 = fastSq a := (fastSq_eq a).symm
 theorem pow3_fast (a : BF64) : a ^ 3 = fastMul a (fastSq a) := by
   rw [fastMul_eq, fastSq_eq]; ring
@@ -697,21 +671,20 @@ theorem pow4_fast (a : BF64) : a ^ 4 = fastSq (fastSq a) := by
   rw [fastSq_eq, fastSq_eq]; ring
 end FastBF64
 end ProximityPrize.SubmissionBinaryLower
-
 namespace ProximityPrize.SubmissionBinaryLower.ucw
 open Polynomial
 section
 abbrev elt (n:ℕ):BF64:=BF64.ofBitVec (BitVec.ofNat 64 n)
 variable {R:Type*} [CommRing R] [CharP R 2]
-def leval (ι:BF64 →+* R):List BF64 → R → R
+def leval (ι:BF64 →+* R):List BF64 -> R -> R
  | [],_ => 0
  | c::cs,x => ι c*x+leval ι cs (x^2)
-def plus:List BF64 → List BF64 → List BF64
+def plus:List BF64 -> List BF64 -> List BF64
  | [],ys => ys
  | xs,[] => xs
  | x::xs,y::ys => (x+y)::plus xs ys
 def scale (a:BF64) (xs:List BF64):List BF64:=xs.map (FastBF64.fastMul a ·)
-def levalFast : List BF64 → BF64 → BF64
+def levalFast : List BF64 -> BF64 -> BF64
  | [],_ => 0
  | c::cs,x => FastBF64.fastMul c x + levalFast cs (FastBF64.fastSq x)
 theorem levalFast_eq : ∀ (xs:List BF64) (x:BF64), levalFast xs x = leval (RingHom.id _) xs x
@@ -766,13 +739,13 @@ theorem lsucc (a:List BF64) (u:BF64) (x:R) :
   leval ι (succ a u) x=leval ι a x*leval ι a (x+ι u):=by
  rw[succ,levalFast_eq,lplus,lsq,lscale,lmap,ladd]
  ring
-def tower:ℕ → List BF64
+def tower:ℕ -> List BF64
  | 0 => [1]
  | k+1 => succ (tower k) (elt (2^k))
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary ubl
 variable {E:Type*} [CommRing E] [CharP E 2] (φ:Fld →+* E)
 local notation "emb" => (φ.comp (algebraMap BF64 Fld))
-theorem tower_eq (k:ℕ) (hk:k≤21) (x:E) :
+theorem tower_eq (k:ℕ) (hk:k<=21) (x:E) :
   leval emb (tower k) x=(subDomPoly k hk).eval₂ φ x:=by
  induction k generalizing x with
  | zero =>
@@ -802,7 +775,7 @@ theorem tower_eq (k:ℕ) (hk:k≤21) (x:E) :
 end
 section
 variable {R:Type*} [CommRing R] [CharP R 2]
-def shift:ℕ → List BF64 → List BF64
+def shift:ℕ -> List BF64 -> List BF64
  | 0,xs => xs
  | n+1,xs => sq (shift n xs)
 def combine (n:ℕ) (u v:BF64) (xs ys:List BF64):List BF64 :=
@@ -855,20 +828,20 @@ open scoped BigOperators
 noncomputable section
 variable {F R ι:Type} [Field F] [CommRing R] [Fintype ι]
 section
-theorem vanish (M:ι → F[X][X]) (c r:ℕ) (dc:∀ i,(M i).natDegree ≤ c)
+theorem vanish (M:ι -> F[X][X]) (c r:ℕ) (dc:∀ i,(M i).natDegree <= c)
   (dim:(c+1)*r<Fintype.card ι) :
-  ∃ w:ι → F,w≠0∧∀ j k:ℕ,k< r →
+  ∃ w:ι -> F,w≠0/\∀ j k:ℕ,k< r ->
    (((∑ i,C (C (w i))*M i:F[X][X]).coeff j).coeff k)=0:=by
- let T : (ι → F) →ₗ[F] (Fin (c+1) × Fin r → F) :=
+ let T : (ι -> F) →ₗ[F] (Fin (c+1) × Fin r -> F) :=
   {toFun:=fun w u => ∑ i,w i*((M i).coeff u.1.val).coeff u.2.val
    map_add':=by intro w v;ext u;simp only[Pi.add_apply,add_mul,Finset.sum_add_distrib]
    map_smul':=by intro a w;ext u;simp only[Pi.smul_apply,smul_eq_mul,RingHom.id_apply,
     mul_assoc,Finset.mul_sum] }
- have ne:∃ w:ι → F,w≠0∧T w=0:=by
+ have ne:∃ w:ι -> F,w≠0/\T w=0:=by
   by_contra h
   push Not at h
   have inj:Function.Injective T:=by
-   rw[← LinearMap.ker_eq_bot,Submodule.eq_bot_iff]
+   rw[<- LinearMap.ker_eq_bot,Submodule.eq_bot_iff]
    intro w hw
    by_contra hn
    exact h w hn hw
@@ -879,14 +852,14 @@ theorem vanish (M:ι → F[X][X]) (c r:ℕ) (dc:∀ i,(M i).natDegree ≤ c)
  refine ⟨w,hn,?_⟩
  intro j k hk
  by_cases hj:j< c+1
- ·have eq:=congrFun h (⟨j,hj⟩,⟨k,hk⟩)
+ .have eq:=congrFun h (⟨j,hj⟩,⟨k,hk⟩)
   simp only[finsetSum_coeff,coeff_C_mul]
   exact eq
- have top:(∑ i,C (C (w i))*M i:F[X][X]).natDegree ≤ c :=
+ have top:(∑ i,C (C (w i))*M i:F[X][X]).natDegree <= c :=
   natDegree_sum_le_of_forall_le _ _ fun i _ => (natDegree_C_mul_le _ _).trans (dc i)
  rw[coeff_eq_zero_of_natDegree_lt (lt_of_le_of_lt top (show c<j by omega)),coeff_zero]
-theorem visible (P:ι → F[X]) (hn:∀ i,P i≠0)
-  (distinct:Function.Injective (fun i => (P i).natDegree)) (w:ι → F) (hw:w≠0) :
+theorem visible (P:ι -> F[X]) (hn:∀ i,P i≠0)
+  (distinct:Function.Injective (fun i => (P i).natDegree)) (w:ι -> F) (hw:w≠0) :
   (∑ i,C (w i)*P i:F[X])≠0:=by
  classical
  have some:(Finset.univ.filter (fun i => w i≠0)).Nonempty:=by
@@ -900,20 +873,20 @@ theorem visible (P:ι → F[X]) (hn:∀ i,P i≠0)
  intro eq
  have h:=congrArg (fun p:F[X] => p.coeff (P i).natDegree) eq
  rw[finsetSum_coeff,coeff_zero,Finset.sum_eq_single i] at h
- ·rw[coeff_C_mul] at h
+ .rw[coeff_C_mul] at h
   exact mul_ne_zero wi (leadingCoeff_ne_zero.mpr (hn i)) h
- ·intro j _ nj
+ .intro j _ nj
   rw[coeff_C_mul]
   by_cases wj:w j=0
-  ·rw[wj,zero_mul]
+  .rw[wj,zero_mul]
   have b:=imax j (Finset.mem_filter.mpr ⟨Finset.mem_univ _,wj⟩)
   have lt:(P j).natDegree<(P i).natDegree:=lt_of_le_of_ne b (fun e => nj (distinct e))
   rw[coeff_eq_zero_of_natDegree_lt lt,mul_zero]
- ·simp
+ .simp
 def see (σ:F →+* R) (x y:R):F[X][X] →+* R :=
  eval₂RingHom (eval₂RingHom σ y) x
 theorem see_zero (σ:F →+* R) (x y:R) (r:ℕ) (z:y^r=0) (p:F[X][X])
-  (h:∀ i j:ℕ,j< r → (p.coeff i).coeff j=0):see σ x y p=0:=by
+  (h:∀ i j:ℕ,j< r -> (p.coeff i).coeff j=0):see σ x y p=0:=by
  have zero (i:ℕ):(eval₂RingHom σ y) (p.coeff i)=0:=by
   obtain ⟨v,hv⟩:=X_pow_dvd_iff.mpr (h i)
   rw[hv,map_mul,map_pow]
@@ -936,9 +909,9 @@ structure Source (F:Type) [Field F] where
  ℓ:ℕ
 variable (S:Source F)
 def Packed (a b c:ℕ) (p:F[X]):Prop :=
- ∃ W:F[X][X],W.natDegree ≤ c ∧
+ ∃ W:F[X][X],W.natDegree <= c /\
  ∀ (R:Type) [CommRing R] [CharP R 2] (σ:F →+* R) (x y:R),
-  y^S.ℓ=0 → S.J.eval₂ σ x=0 → S.U.eval₂ σ x=0 → IsUnit (S.e.eval₂ σ x) →
+  y^S.ℓ=0 -> S.J.eval₂ σ x=0 -> S.U.eval₂ σ x=0 -> IsUnit (S.e.eval₂ σ x) ->
   (S.e.eval₂ σ x)^a*(eval₂RingHom σ (x+y)) p =
   (S.e.eval₂ σ x)^b*see σ x y W
 variable {S} {a b c a' b' c':ℕ} {p q:F[X]}
@@ -968,10 +941,10 @@ theorem Packed.pow (h:Packed S a b c p) (n:ℕ) :
  refine ⟨W^n,by rw[natDegree_pow]; exact Nat.mul_le_mul_left n dW,?_⟩
  intro R _ _ σ x y nil hJ hU he
  rw[map_pow,map_pow,Nat.mul_comm n a,Nat.mul_comm n b,pow_mul,pow_mul,
-  ← mul_pow,← mul_pow,hW R σ x y nil hJ hU he]
+  <- mul_pow,<- mul_pow,hW R σ x y nil hJ hU he]
 theorem Packed.scale (h:Packed S a b c p) (z:F) :
   Packed S a b c (C z*p):=by simpa using (Packed.const S z).mul h
-theorem Packed.raise (h:Packed S a b c p) (d:c ≤ c') :
+theorem Packed.raise (h:Packed S a b c p) (d:c <= c') :
   Packed S a b c' p:=by
  obtain ⟨W,dW,hW⟩:=h
  exact ⟨W,dW.trans d,hW⟩
@@ -987,14 +960,14 @@ section
 variable (S:Source F)
 def Universal (r:ℕ) (p:F[X]):Prop :=
  ∀ (R:Type) [CommRing R] [CharP R 2] (σ:F →+* R) (x y:R),
-  y^r=0 → S.J.eval₂ σ x=0 → S.U.eval₂ σ x=0 → IsUnit (S.e.eval₂ σ x) →
+  y^r=0 -> S.J.eval₂ σ x=0 -> S.U.eval₂ σ x=0 -> IsUnit (S.e.eval₂ σ x) ->
   (eval₂RingHom σ (x+y)) p=0
-theorem interpolateWith (P:ι → F[X]) (a b c r M:ℕ)
+theorem interpolateWith (P:ι -> F[X]) (a b c r M:ℕ)
   (pack:∀ i,Packed S a b c (P i))
-  (deg:∀ i,(P i).natDegree≤M)
-  (ind:∀ (w:ι → F),w≠0 → (∑ i,C (w i)*P i:F[X])≠0)
-  (bound:r≤S.ℓ) (count:(c+1)*r<Fintype.card ι) :
-  ∃ p:F[X],p≠0∧p.natDegree≤M∧Universal S r p:=by
+  (deg:∀ i,(P i).natDegree<=M)
+  (ind:∀ (w:ι -> F),w≠0 -> (∑ i,C (w i)*P i:F[X])≠0)
+  (bound:r<=S.ℓ) (count:(c+1)*r<Fintype.card ι) :
+  ∃ p:F[X],p≠0/\p.natDegree<=M/\Universal S r p:=by
  classical
  unfold Packed at pack
  choose W hd hv using pack
@@ -1007,18 +980,18 @@ theorem interpolateWith (P:ι → F[X]) (a b c r M:ℕ)
  apply (he.pow a).mul_right_inj.mp
  rw[mul_zero,map_sum,Finset.mul_sum]
  trans (S.e.eval₂ σ x)^b*see σ x y (∑ i,C (C (w i))*W i)
- ·rw[map_sum,Finset.mul_sum]
+ .rw[map_sum,Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i _
   rw[map_mul,map_mul,see_scalar,show (eval₂RingHom σ (x+y)) (C (w i))=σ (w i) by simp,mul_left_comm,
    mul_left_comm ((S.e.eval₂ σ x)^b),hv i R σ x y nil' hJ hU he]
  rw[zs,mul_zero]
-theorem interpolate (P:ι → F[X]) (a b c r M:ℕ)
+theorem interpolate (P:ι -> F[X]) (a b c r M:ℕ)
   (pack:∀ i,Packed S a b c (P i))
-  (nz:∀ i,P i≠0) (deg:∀ i,(P i).natDegree≤M)
+  (nz:∀ i,P i≠0) (deg:∀ i,(P i).natDegree<=M)
   (inj:Function.Injective (fun i => (P i).natDegree))
-  (bound:r≤S.ℓ) (count:(c+1)*r<Fintype.card ι) :
-  ∃ p:F[X],p≠0∧p.natDegree≤M∧Universal S r p:=by
+  (bound:r<=S.ℓ) (count:(c+1)*r<Fintype.card ι) :
+  ∃ p:F[X],p≠0/\p.natDegree<=M/\Universal S r p:=by
  exact interpolateWith S P a b c r M pack deg (visible P nz inj) bound count
 theorem Universal.mul [CharP F 2] (r:ℕ) (p:F[X])
   (univ:Universal S r p) {L:Type} [Field L] (φ:F →+* L)
@@ -1028,16 +1001,16 @@ theorem Universal.mul [CharP F 2] (r:ℕ) (p:F[X])
  let A:=L[X] ⧸ I
  let q:L[X] →+* A:=Ideal.Quotient.mk I
  change _∣_
- rw[← Ideal.mem_span_singleton,← Ideal.Quotient.eq_zero_iff_mem]
+ rw[<- Ideal.mem_span_singleton,<- Ideal.Quotient.eq_zero_iff_mem]
  change q (p.map φ)=0
  rcases subsingleton_or_nontrivial A with hs|ht
- ·exact Subsingleton.elim _ _
+ .exact Subsingleton.elim _ _
  let:Nontrivial A:=ht
  let z:L →+* A:=q.comp C
  let σ:F →+* A:=z.comp φ
  have:CharP A 2:=charP_of_injective_ringHom σ.injective 2
  have nil:(q ((Polynomial.X:L[X])-C x))^r=0:=by
-  rw[← map_pow]
+  rw[<- map_pow]
   exact (Ideal.Quotient.eq_zero_iff_mem).mpr (Ideal.mem_span_singleton_self _)
  have ex (p:F[X]):p.eval₂ σ (z x)=z ((p.map φ).eval x):=by
   have e:eval₂RingHom σ (z x)=z.comp ((evalRingHom x).comp (mapRingHom φ)):=by
@@ -1053,10 +1026,10 @@ end
 section
 def here (p:F[X]):F[X][X]:=p.map C
 def step (p:F[X]):F[X][X]:=(here p).comp (Polynomial.X+C Polynomial.X)
-theorem here_deg (p:F[X]):(here p).natDegree≤p.natDegree:=natDegree_map_le
-theorem step_deg (p:F[X]):(step p).natDegree≤p.natDegree:=by
+theorem here_deg (p:F[X]):(here p).natDegree<=p.natDegree:=natDegree_map_le
+theorem step_deg (p:F[X]):(step p).natDegree<=p.natDegree:=by
  apply natDegree_comp_le.trans
- simpa using Nat.mul_le_mul (here_deg p) (show (Polynomial.X+C Polynomial.X:F[X][X]).natDegree≤1 from
+ simpa using Nat.mul_le_mul (here_deg p) (show (Polynomial.X+C Polynomial.X:F[X][X]).natDegree<=1 from
   (natDegree_add_le _ _).trans (max_le natDegree_X.le (by rw[natDegree_C];decide)))
 theorem see_here (σ:F →+* R) (x y:R) (p:F[X]) :
   see σ x y (here p)=p.eval₂ σ x:=by
@@ -1081,8 +1054,8 @@ theorem pack_J (h p:F[X]) (add:AddPoly h) (eq:S.J=h*S.e+p) :
   Packed S 1 0 (S.e.natDegree+max S.e.natDegree p.natDegree) S.J:=by
  let W:=(here S.e*step S.e)*C h+here S.e*step p-here p*step S.e
  refine ⟨W,?_,?_⟩
- ·have a:=natDegree_mul_le.trans (Nat.add_le_add (here_deg S.e) (step_deg S.e))
-  have b:((here S.e*step S.e)*C h).natDegree≤S.e.natDegree+S.e.natDegree:=by
+ .have a:=natDegree_mul_le.trans (Nat.add_le_add (here_deg S.e) (step_deg S.e))
+  have b:((here S.e*step S.e)*C h).natDegree<=S.e.natDegree+S.e.natDegree:=by
    apply natDegree_mul_le.trans
    simpa using Nat.add_le_add a (natDegree_C h).le
   exact (natDegree_sub_le _ _).trans (max_le ((natDegree_add_le _ _).trans
@@ -1129,9 +1102,9 @@ theorem pack_ep (j:ℕ) (pow:S.ℓ=2^j):Packed S 0 S.ℓ 0 (S.e^S.ℓ):=by
 end
 section
 def Offers (S:Source F) (a b c d:ℕ):Prop :=
- ∃ p:F[X],p≠0∧p.natDegree=d∧Packed S a b c p
+ ∃ p:F[X],p≠0/\p.natDegree=d/\Packed S a b c p
 def Cut (S:Source F) (B:ℕ):Prop :=
- ∃ r:ℕ,0< r∧∃ p:F[X],p≠0∧p.natDegree<(B+1)*r∧Universal S r p
+ ∃ r:ℕ,0< r/\∃ p:F[X],p≠0/\p.natDegree<(B+1)*r/\Universal S r p
 variable {S:Source F} {a b c d a' b' c' d':ℕ}
 theorem Offers.mul (h:Offers S a b c d) (g:Offers S a' b' c' d') :
   Offers S (a+a') (b+b') (c+c') (d+d'):=by
@@ -1143,23 +1116,23 @@ theorem Offers.pow (h:Offers S a b c d) (i:ℕ) :
  obtain ⟨p,hp,dp,cp⟩:=h
  exact ⟨_,pow_ne_zero i hp,by rw[natDegree_pow,dp],cp.pow i⟩
 theorem Offers.mix (h:Offers S a b c d) (g:Offers S a b c (d+d'))
-  (m i:ℕ) (le:i≤ m) :
+  (m i:ℕ) (le:i<= m) :
   Offers S (m*a) (m*b) (m*c) (m*d+i*d'):=by
  have t:=(h.pow (m-i)).mul (g.pow i)
- rw[Nat.mul_add i d d',← Nat.add_assoc,← Nat.add_mul,← Nat.add_mul,← Nat.add_mul,
-  ← Nat.add_mul,Nat.sub_add_cancel le] at t
+ rw[Nat.mul_add i d d',<- Nat.add_assoc,<- Nat.add_mul,<- Nat.add_mul,<- Nat.add_mul,
+  <- Nat.add_mul,Nat.sub_add_cancel le] at t
  exact t
 theorem Offers.shift (h:Offers S a b c d) (i:ℕ) :
   Offers S a b (c+i) (d+i):=by
  obtain ⟨p,hp,dp,cp⟩:=h
  exact ⟨_,mul_ne_zero hp (pow_ne_zero i X_ne_zero),
   by rw[natDegree_mul hp (pow_ne_zero _ X_ne_zero),dp,natDegree_X_pow],cp.shift i⟩
-theorem Offers.raise (h:Offers S a b c d) (le:c≤ c') :
+theorem Offers.raise (h:Offers S a b c d) (le:c<= c') :
   Offers S a b c' d:=by
  obtain ⟨p,hp,dp,cp⟩:=h
  exact ⟨p,hp,dp,cp.raise le⟩
-theorem schedule (T:ι → ℕ) (h:∀ i,Offers S a b c (T i))
-  (r B:ℕ) (pos:0< r) (low:r≤S.ℓ)
+theorem schedule (T:ι -> ℕ) (h:∀ i,Offers S a b c (T i))
+  (r B:ℕ) (pos:0< r) (low:r<=S.ℓ)
   (distinct:Function.Injective T) (high:∀ i,T i<(B+1)*r)
   (count:(c+1)*r<Fintype.card ι):Cut S B:=by
  unfold Offers at h
@@ -1168,19 +1141,19 @@ theorem schedule (T:ι → ℕ) (h:∀ i,Offers S a b c (T i))
   intro i j ij
   apply distinct
   exact (eq i).symm.trans (ij.trans (eq j))
- have top (i:ι):(P i).natDegree≤(B+1)*r-1:=by rw[eq]; exact Nat.le_sub_one_of_lt (high i)
+ have top (i:ι):(P i).natDegree<=(B+1)*r-1:=by rw[eq]; exact Nat.le_sub_one_of_lt (high i)
  obtain ⟨p,hp,dp,z⟩:=interpolate S P a b c r _ ok nz top inj low count
  have hh:0<(B+1)*r:=by positivity
  exact ⟨r,pos,p,hp,by omega,z⟩
 def Axis (S:Source F) (a b c d t:ℕ):Prop :=
- Offers S a b c d∧Offers S a b c (d+t)
+ Offers S a b c d/\Offers S a b c (d+t)
 theorem Axis.mix {t:ℕ} (u:Axis S a b c d t) (m:ℕ) (i:Fin (m+1)) :
   Offers S (m*a) (m*b) (m*c) (m*d+i.val*t):=u.1.mix u.2 m i.val (by omega)
 theorem flat (S:Source F):Axis S 0 0 0 0 0:=by
  have o:Offers S 0 0 0 0:=⟨1,one_ne_zero,natDegree_one,by simpa using Packed.const S 1⟩
  exact ⟨o,o⟩
 theorem grid {t t' A B C D T:ℕ} (u:Axis S a b c d t) (v:Axis S a' b' c' d' t')
-  (w:Axis S A B C D T) (m n l k r M:ℕ) (pos:0< r) (low:r≤ S.ℓ)
+  (w:Axis S A B C D T) (m n l k r M:ℕ) (pos:0< r) (low:r<= S.ℓ)
   (distinct:Function.Injective (fun z:Fin (m+1) × Fin (n+1) × Fin (l+1) × Fin (k+1) =>
    z.1.val*t+z.2.1.val*t'+z.2.2.1.val*T+z.2.2.2.val))
   (high:m*(d+t)+n*(d'+t')+l*(D+T)+k<(M+1)*r)
@@ -1190,25 +1163,25 @@ theorem grid {t t' A B C D T:ℕ} (u:Axis S a b c d t) (v:Axis S a' b' c' d' t')
  have supply (z):Offers S (m*a+n*a'+l*A) (m*b+n*b'+l*B) (m*c+n*c'+l*C+k) (T0 z) :=
   (((u.mix m z.1).mul (v.mix n z.2.1)).mul (w.mix l z.2.2.1) |>.shift z.2.2.2.val).raise (by omega)
  apply schedule T0 supply r M pos low
- ·intro x y eq
+ .intro x y eq
   unfold T0 at eq
   apply distinct
   dsimp only
   omega
- ·intro z
+ .intro z
   unfold T0
   rw[Nat.mul_add,Nat.mul_add,Nat.mul_add] at high
-  have:=Nat.mul_le_mul_right t (show z.1.val ≤ m by omega)
-  have:=Nat.mul_le_mul_right t' (show z.2.1.val≤n by omega)
-  have:=Nat.mul_le_mul_right T (show z.2.2.1.val≤l by omega)
+  have:=Nat.mul_le_mul_right t (show z.1.val <= m by omega)
+  have:=Nat.mul_le_mul_right t' (show z.2.1.val<=n by omega)
+  have:=Nat.mul_le_mul_right T (show z.2.2.1.val<=l by omega)
   omega
- ·simp only[Fintype.card_prod,Fintype.card_fin]
+ .simp only[Fintype.card_prod,Fintype.card_fin]
   simpa only [Nat.mul_assoc] using count
 end
 section
 def pick (p q:F[X]) (i:Bool):F[X]:=if i then p else q
 theorem pair_zero {p q:F[X]} (pn:p≠0) (cop:IsCoprime p q)
-  (f:Bool → F[X]) (df:(f false).natDegree<p.natDegree)
+  (f:Bool -> F[X]) (df:(f false).natDegree<p.natDegree)
   (zero:(∑ i,pick p q i*f i)=0):∀ i,f i=0:=by
  simp only[Fintype.sum_bool,pick,if_true,Bool.false_eq_true,if_false] at zero
  have dv:p∣f false:=cop.dvd_of_dvd_mul_left
@@ -1218,16 +1191,16 @@ theorem pair_zero {p q:F[X]} (pn:p≠0) (cop:IsCoprime p q)
   exact (not_le_of_gt df) (natDegree_le_of_dvd dv ne)
  rw[hz,mul_zero,add_zero] at zero
  rintro (_|_)
- ·exact hz
- ·exact (mul_eq_zero.mp zero).resolve_left pn
+ .exact hz
+ .exact (mul_eq_zero.mp zero).resolve_left pn
 def square (p q u v:F[X]) (k:ℕ) (i:Bool × Bool × Fin (k+1)):F[X] :=
  pick p q i.1*pick u v i.2.1*Polynomial.X^i.2.2.val
-def row {k:ℕ} (w:Fin (k+1) → F):F[X] := ∑ i,C (w i)*Polynomial.X^i.val
-theorem row_deg {k:ℕ} (w:Fin (k+1) → F):(row w).natDegree≤k:=by
+def row {k:ℕ} (w:Fin (k+1) -> F):F[X] := ∑ i,C (w i)*Polynomial.X^i.val
+theorem row_deg {k:ℕ} (w:Fin (k+1) -> F):(row w).natDegree<=k:=by
  apply natDegree_sum_le_of_forall_le
  intro i _
  exact (natDegree_C_mul_le _ _).trans (by rw[natDegree_X_pow];omega)
-theorem row_zero {k:ℕ} (w:Fin (k+1) → F) (z:row w=0) (i:Fin (k+1)):w i=0:=by
+theorem row_zero {k:ℕ} (w:Fin (k+1) -> F) (z:row w=0) (i:Fin (k+1)):w i=0:=by
  by_contra h
  have ne:w≠0:=fun eq => h (congrFun eq i)
  apply visible (fun j:Fin (k+1) => (Polynomial.X:F[X])^j.val)
@@ -1235,13 +1208,13 @@ theorem row_zero {k:ℕ} (w:Fin (k+1) → F) (z:row w=0) (i:Fin (k+1)):w i=0:=by
  intro l m eq
  simpa only [natDegree_X_pow,Fin.val_inj] using eq
 theorem uDdk {p q u v:F[X]} (k:ℕ) (pn:p≠0) (un:u≠0)
-  (pc:IsCoprime p q) (uc:IsCoprime u v) (dv:v.natDegree≤u.natDegree)
+  (pc:IsCoprime p q) (uc:IsCoprime u v) (dv:v.natDegree<=u.natDegree)
   (dk:k<u.natDegree) (du:u.natDegree+k<p.natDegree)
-  (w:Bool × Bool × Fin (k+1) → F) (hn:w≠0) :
+  (w:Bool × Bool × Fin (k+1) -> F) (hn:w≠0) :
   (∑ i,C (w i)*square p q u v k i)≠0:=by
  let r (i j:Bool):=row (fun t => w (i,j,t))
  let f (i:Bool) := ∑ j,pick u v j*r i j
- have df:(f false).natDegree≤u.natDegree+k:=by
+ have df:(f false).natDegree<=u.natDegree+k:=by
   apply natDegree_sum_le_of_forall_le
   intro j _
   apply natDegree_mul_le.trans
@@ -1272,23 +1245,23 @@ theorem square_cut (S:Source F) (c k M:ℕ)
   (pn:S.J≠0) (un:S.U≠0)
   (pj:Packed S 1 0 c S.J) (pe:Packed S 1 0 c S.e)
   (pu:Packed S 0 S.ℓ 0 S.U) (pv:Packed S 0 S.ℓ 0 (S.e^S.ℓ))
-  (de:S.e.natDegree≤S.J.natDegree) (dv:(S.e^S.ℓ).natDegree≤S.U.natDegree)
+  (de:S.e.natDegree<=S.J.natDegree) (dv:(S.e^S.ℓ).natDegree<=S.U.natDegree)
   (dk:k<S.U.natDegree) (du:S.U.natDegree+k<S.J.natDegree)
-  (low:3≤ S.ℓ) (high:S.J.natDegree+S.U.natDegree+k<(M+1)*3)
+  (low:3<= S.ℓ) (high:S.J.natDegree+S.U.natDegree+k<(M+1)*3)
   (count:(c+k+1)*3<4*(k+1)):Cut S M:=by
  let P:=square S.J S.e S.U (S.e^S.ℓ) k
  have pk (z):Packed S 1 S.ℓ (c+k) (P z):=by
   have a:Packed S 1 0 c (pick S.J S.e z.1):=by unfold pick;split;exact pj;exact pe
   have b:Packed S 0 S.ℓ 0 (pick S.U (S.e^S.ℓ) z.2.1):=by unfold pick;split;exact pu;exact pv
   simpa [P,square] using ((a.mul b).shift z.2.2.val).raise
-   (show c+0+z.2.2.val ≤ c+k by omega)
- have top (z):(P z).natDegree≤S.J.natDegree+S.U.natDegree+k:=by
+   (show c+0+z.2.2.val <= c+k by omega)
+ have top (z):(P z).natDegree<=S.J.natDegree+S.U.natDegree+k:=by
   apply natDegree_mul_le.trans
   apply Nat.add_le_add
-  ·apply natDegree_mul_le.trans
+  .apply natDegree_mul_le.trans
    exact Nat.add_le_add (by unfold pick;split;exact le_rfl;exact de)
     (by unfold pick;split;exact le_rfl;exact dv)
-  ·rw[natDegree_X_pow];omega
+  .rw[natDegree_X_pow];omega
  have count':(c+k+1)*3<Fintype.card (Bool × Bool × Fin (k+1)):=by
   simp only[Fintype.card_prod,Fintype.card_fin,Fintype.card_bool]
   omega
@@ -1313,50 +1286,50 @@ structure Frame (S:Source F) (P D:ℕ) (h l p:F[X]):Prop where
  top:S.U.natDegree=max (P*S.e.natDegree+P/2) (P*p.natDegree)
 variable {S:Source F} {P D:ℕ} {h l p:F[X]}
 theorem Frame.pack (f:Frame S P D h l p) {c:ℕ}
-  (bound:S.e.natDegree+max S.e.natDegree p.natDegree ≤ c) :
-  Packed S 1 0 c S.J∧Packed S 1 0 c S.e ∧
-  Packed S 0 S.ℓ 0 S.U∧Packed S 0 S.ℓ 0 (S.e^S.ℓ):=by
+  (bound:S.e.natDegree+max S.e.natDegree p.natDegree <= c) :
+  Packed S 1 0 c S.J/\Packed S 1 0 c S.e /\
+  Packed S 0 S.ℓ 0 S.U/\Packed S 0 S.ℓ 0 (S.e^S.ℓ):=by
  obtain ⟨j,hj⟩:=f.pow
  exact ⟨(pack_J S h p f.high f.ej).raise bound,(pack_e S).raise
   ((Nat.add_le_add_left (le_max_left S.e.natDegree p.natDegree) _).trans bound),
   pack_U S l p j (f.len.trans hj) f.low f.eu,pack_ep S j (f.len.trans hj)⟩
 theorem Frame.axes (f:Frame S P D h l p) {d c T:ℕ}
   (ed:S.e.natDegree=d) (yd:S.U.natDegree=P*d+T)
-  (bound:d+max d p.natDegree ≤ c) :
-  Axis S 1 0 c d D∧Axis S 0 P 0 (P*d) T:=by
+  (bound:d+max d p.natDegree <= c) :
+  Axis S 1 0 c d D/\Axis S 0 P 0 (P*d) T:=by
  obtain ⟨a,b,c0,e⟩:=f.pack (c:=c) (by rwa [ed])
  have le:=f.len
  rw[le] at c0 e
  exact ⟨⟨⟨S.e,f.en,ed,b⟩,⟨S.J,f.jn,by rw[f.jd,ed],a⟩⟩,
   ⟨⟨_,pow_ne_zero P f.en,by rw[natDegree_pow,ed],e⟩,⟨S.U,f.un,yd,c0⟩⟩⟩
 theorem Frame.smallSquare (f:Frame S P D h l p) (c k M:ℕ)
-  (bound:S.e.natDegree+max S.e.natDegree p.natDegree ≤ c)
+  (bound:S.e.natDegree+max S.e.natDegree p.natDegree <= c)
   (dk:k<S.U.natDegree) (du:S.U.natDegree+k<S.J.natDegree)
-  (low:3≤ P) (high:S.J.natDegree+S.U.natDegree+k<(M+1)*3)
+  (low:3<= P) (high:S.J.natDegree+S.U.natDegree+k<(M+1)*3)
   (count:(c+k+1)*3<4*(k+1)):Cut S M:=by
  obtain ⟨a,b,c0,e⟩:=f.pack bound
  exact square_cut S c k M f.red f.redU f.jn f.un a b c0 e
   (by rw[f.jd];omega) (by rw[natDegree_pow,f.len,f.top];omega) dk du
   (by rwa [f.len]) high count
-theorem Frame.direct (f:Frame S P D h l p) (M:ℕ) (b:S.U.natDegree≤M) :
+theorem Frame.direct (f:Frame S P D h l p) (M:ℕ) (b:S.U.natDegree<=M) :
   Cut S M:=by
  refine ⟨1,by decide,S.U,f.un,by omega,?_⟩
  intro R _ _ σ x y nil hJ hU he
  rw[pow_one] at nil
  rw[nil,add_zero]
  exact hU
-theorem Frame.cap32 (f:Frame S 128 16384 h l p) (y:S.U.natDegree≤15104) :
+theorem Frame.cap32 (f:Frame S 128 16384 h l p) (y:S.U.natDegree<=15104) :
   Cut S ((17408+S.U.natDegree)/3):=by
- by_cases sm:S.U.natDegree≤8704
- ·exact f.direct _ (by omega)
+ by_cases sm:S.U.natDegree<=8704
+ .exact f.direct _ (by omega)
  have:=f.top
  have:=f.jd
  exact f.smallSquare 236 768 _ (by omega) (by omega) (by omega) (by decide)
   (by omega) (by decide)
-theorem Frame.cap64 (f:Frame S 256 8192 h l p) (y:S.U.natDegree≤7808) :
+theorem Frame.cap64 (f:Frame S 256 8192 h l p) (y:S.U.natDegree<=7808) :
   Cut S ((8448+S.U.natDegree)/3):=by
- by_cases sm:S.U.natDegree≤4224
- ·exact f.direct _ (by omega)
+ by_cases sm:S.U.natDegree<=4224
+ .exact f.direct _ (by omega)
  have:=f.top
  have:=f.jd
  exact f.smallSquare 60 192 _ (by omega) (by omega) (by omega) (by decide)
@@ -1391,15 +1364,15 @@ theorem uek (xs:List BF64) (n:ℕ) :
    rw[ite_eq_right (by omega),mul_zero,zero_add,pow_succ,
     coeff_expand_mul (by decide:0<(2:ℕ)),ih]
    simp[atIndex]
-theorem ujC (xs:List BF64) (i:ℕ) (len:xs.length ≤ i+1) :
-  (linear η xs).natDegree≤2^i:=by
+theorem ujC (xs:List BF64) (i:ℕ) (len:xs.length <= i+1) :
+  (linear η xs).natDegree<=2^i:=by
  induction xs generalizing i with
  | nil => simp[linear,leval]
  | cons u xs ih =>
   rw[uAA7]
   apply (natDegree_add_le _ _).trans
   apply max_le
-  ·exact (natDegree_C_mul_le _ _).trans (by rw[natDegree_X];exact Nat.one_le_pow _ _ (by decide))
+  .exact (natDegree_C_mul_le _ _).trans (by rw[natDegree_X];exact Nat.one_le_pow _ _ (by decide))
   rw[natDegree_expand]
   cases i with
   | zero =>
@@ -1408,7 +1381,7 @@ theorem ujC (xs:List BF64) (i:ℕ) (len:xs.length ≤ i+1) :
   | succ i =>
    rw[pow_succ]
    exact Nat.mul_le_mul_right _ (ih _ (by simp only[List.length_cons] at len;omega))
-theorem udv (xs:List BF64) (i:ℕ) (len:xs.length ≤ i+1)
+theorem udv (xs:List BF64) (i:ℕ) (len:xs.length <= i+1)
   (nz:atIndex xs i≠0):(linear η xs).natDegree=2^i:=by
  refine le_antisymm (ujC η xs i len) (le_natDegree_of_ne_zero ?_)
  rw[uek]
@@ -1419,12 +1392,12 @@ theorem usv (xs:List BF64) (n:ℕ) (ne:(linear η xs).coeff n≠0) :
  | nil => simp[linear,leval] at ne
  | cons u xs ih =>
   by_cases h:n=1
-  ·exact ⟨0,h⟩
+  .exact ⟨0,h⟩
   rw[uAA7,coeff_add,coeff_C_mul,coeff_X,ite_eq_right (by omega),
    mul_zero,zero_add,coeff_expand (by decide:0<(2:ℕ))] at ne
   split at ne
-  ·obtain ⟨j,hj⟩:=ih _ ne
-   exact ⟨j+1,by rw[pow_succ,←hj];omega⟩
+  .obtain ⟨j,hj⟩:=ih _ ne
+   exact ⟨j+1,by rw[pow_succ,<-hj];omega⟩
   contradiction
 end
 section
@@ -1450,14 +1423,14 @@ theorem read_scale (i:ℕ) (w:List BF64) (z:F) (p:F[X]) :
  | nil => simp[readVec]
  | cons a w ih => rw[readVec,readVec,ih,coeff_C_mul];ring
 omit [Fintype ι] in
-theorem read_sum (i:ℕ) (w:List BF64) (p:ι → F[X]) (s:Finset ι) :
+theorem read_sum (i:ℕ) (w:List BF64) (p:ι -> F[X]) (s:Finset ι) :
   readVec η i w (∑ j∈s,p j) = ∑ j∈s,readVec η i w (p j):=by
  classical
  induction s using Finset.induction_on with
  | empty => simp[read_zero]
  | @insert a s ne ih => rw[Finset.sum_insert ne,Finset.sum_insert ne,read_add,ih]
 theorem read_agree (i:ℕ) (w:List BF64) (p q:F[X])
-  (same:∀ j,i≤ j → j < i+w.length → p.coeff (2^j)=q.coeff (2^j)) :
+  (same:∀ j,i<= j -> j < i+w.length -> p.coeff (2^j)=q.coeff (2^j)) :
   readVec η i w p=readVec η i w q:=by
  induction w generalizing i with
  | nil => rfl
@@ -1475,21 +1448,21 @@ theorem ujc (n:ℕ) (xs:List BF64) :
   (linear η xs)^(2^n)=linear η (shift n xs):=by
  unfold linear
  rw[lshift]
-theorem recover [DecidableEq ι] (n:ℕ) (w rows:ι → List BF64) (P:ι → F[X])
+theorem recover [DecidableEq ι] (n:ℕ) (w rows:ι -> List BF64) (P:ι -> F[X])
   (correct:∀ i j,dot n (w i) (rows j)=if i=j then 1 else 0)
-  (matchRows:∀ i j k,n≤ k → k< n+(w i).length → (P j).coeff (2^k) =
+  (matchRows:∀ i j k,n<= k -> k< n+(w i).length -> (P j).coeff (2^k) =
    (linear η (rows j)).coeff (2^k))
-  (v:ι → F) (ne:v≠0):(∑ j,C (v j)*P j)≠0:=by
+  (v:ι -> F) (ne:v≠0):(∑ j,C (v j)*P j)≠0:=by
  classical
  intro eq
  apply ne
  funext i
  have t:=congrArg (readVec η n (w i)) eq
  rw[read_zero,read_sum,Finset.sum_eq_single i] at t
- ·rw[read_scale,read_agree η n (w i) _ _ (matchRows i i),ui0,correct,
+ .rw[read_scale,read_agree η n (w i) _ _ (matchRows i i),ui0,correct,
    ite_eq_left rfl,map_one,mul_one] at t
   exact t
- ·intro j _ nj
+ .intro j _ nj
   rw[read_scale,read_agree η n (w i) _ _ (matchRows i j),ui0,correct,
    ite_eq_right (Ne.symm nj),map_zero,mul_zero]
  simp
@@ -1503,26 +1476,26 @@ noncomputable section
 variable {F R ι:Type} [Field F] [CommRing R] [Fintype ι]
 open ucw
 section
-def Sparse (p:F[X]):Prop := ∀ n:ℕ,0< n → p.coeff n≠0 → ∃ j,n=2^j
+def Sparse (p:F[X]):Prop := ∀ n:ℕ,0< n -> p.coeff n≠0 -> ∃ j,n=2^j
 variable [CharP F 2]
 theorem ueW (η:BF64 →+* F) (xs:List BF64):Sparse (linear η xs) :=
  fun i _ ne => usv η xs i ne
 omit [CharP F 2] in
-theorem u1C {p:F[X]} (d:p.natDegree≤2):Sparse p:=by
+theorem u1C {p:F[X]} (d:p.natDegree<=2):Sparse p:=by
  intro i hi ne
  have:=le_natDegree_of_ne_zero ne
  by_cases z:i=1
- ·exact ⟨0,z⟩
+ .exact ⟨0,z⟩
  exact ⟨1,by omega⟩
 omit [CharP F 2] in
 theorem Sparse.add {p q:F[X]} (a:Sparse p) (b:Sparse q):Sparse (p+q):=by
  intro i hi ne
  rw[coeff_add] at ne
  by_cases hn:p.coeff i=0
- ·exact b i hi (by simpa [hn] using ne)
+ .exact b i hi (by simpa [hn] using ne)
  exact a i hi hn
 theorem uiL (p:F[X]) (j i:ℕ) (nz:(p^(2^j)).coeff i≠0) :
-  ∃ r:ℕ,i=r*2^j∧p.coeff r≠0:=by
+  ∃ r:ℕ,i=r*2^j/\p.coeff r≠0:=by
  by_contra hn
  apply nz
  have eq:p=∑ n∈p.support,monomial n (p.coeff n):=p.sum_monomial_eq.symm
@@ -1537,7 +1510,7 @@ theorem Sparse.twist {p:F[X]} (a:Sparse p) (j:ℕ):Sparse (p^(2^j)):=by
  obtain ⟨s,hs⟩:=a r (Nat.pos_of_mul_pos_right hi) hr
  exact ⟨s+j,by rw[hs,pow_add]⟩
 omit [CharP F 2] in
-theorem sparse_sum (P:ι → F[X]) (v:ι → F) (sp:∀ i,Sparse (P i)) :
+theorem sparse_sum (P:ι -> F[X]) (v:ι -> F) (sp:∀ i,Sparse (P i)) :
   Sparse (∑ i,C (v i)*P i):=by
  intro k hk ne
  rw[finsetSum_coeff] at ne
@@ -1545,22 +1518,22 @@ theorem sparse_sum (P:ι → F[X]) (v:ι → F) (sp:∀ i,Sparse (P i)) :
  rw[coeff_C_mul] at nz
  exact sp i k hk (right_ne_zero_of_mul nz)
 omit [CharP F 2] in
-theorem sparse_cut (S:Source F) (P:ι → F[X]) (k m:ℕ)
+theorem sparse_cut (S:Source F) (P:ι -> F[X]) (k m:ℕ)
   (sp:∀ i,Sparse (P i))
-  (top:∀ i,(P i).natDegree≤2^(k+m))
+  (top:∀ i,(P i).natDegree<=2^(k+m))
   (univ:∀ i,Universal S 1 (P i))
-  (ind:∀ v:ι → F,v≠0 → (∑ i,C (v i)*P i)≠0)
+  (ind:∀ v:ι -> F,v≠0 -> (∑ i,C (v i)*P i)≠0)
   (dim:m<Fintype.card ι):Cut S (2^k):=by
- let T : (ι → F) →ₗ[F] (Fin m → F) :=
+ let T : (ι -> F) →ₗ[F] (Fin m -> F) :=
   {toFun:=fun w j => ∑ i,w i*(P i).coeff (2^(k+j.val+1))
    map_add':=by intro w v;ext u;simp only[Pi.add_apply,add_mul,Finset.sum_add_distrib]
    map_smul':=by intro a w;ext u;simp only[Pi.smul_apply,smul_eq_mul,RingHom.id_apply,
     mul_assoc,Finset.mul_sum] }
- have ne:∃ w:ι → F,w≠0∧T w=0:=by
+ have ne:∃ w:ι -> F,w≠0/\T w=0:=by
   by_contra h
   push Not at h
   have inj:Function.Injective T:=by
-   rw[← LinearMap.ker_eq_bot,Submodule.eq_bot_iff]
+   rw[<- LinearMap.ker_eq_bot,Submodule.eq_bot_iff]
    intro w hw
    by_contra hn
    exact h w hn hw
@@ -1570,8 +1543,8 @@ theorem sparse_cut (S:Source F) (P:ι → F[X]) (k m:ℕ)
  obtain ⟨w,hn,h⟩:=ne
  let p := ∑ i,C (w i)*P i
  have pn:p≠0:=ind _ hn
- have lo:p.natDegree≤2^k:=by
-  have high:p.natDegree≤2^(k+m) :=
+ have lo:p.natDegree<=2^k:=by
+  have high:p.natDegree<=2^(k+m) :=
    natDegree_sum_le_of_forall_le _ _ fun i _ => (natDegree_C_mul_le _ _).trans (top i)
   by_contra! lt
   have nc:p.coeff p.natDegree≠0:=leadingCoeff_ne_zero.mpr pn
@@ -1594,94 +1567,94 @@ section
 variable {S:Source F} {P D:ℕ} {h l p:F[X]} [CharP F 2]
 omit [CharP F 2] in
 theorem normalize (f:Frame S P D h l p) (e0:S.e.natDegree=0) :
-  ∃ q:F[X],q.natDegree≤ p.natDegree ∧
-   (h+q).natDegree=S.J.natDegree∧(l+q^P).natDegree=S.U.natDegree ∧
-   Universal S 1 (h+q)∧Universal S 1 (l+q^P):=by
+  ∃ q:F[X],q.natDegree<= p.natDegree /\
+   (h+q).natDegree=S.J.natDegree/\(l+q^P).natDegree=S.U.natDegree /\
+   Universal S 1 (h+q)/\Universal S 1 (l+q^P):=by
  obtain ⟨z,hz⟩:=natDegree_eq_zero.mp e0
- have zn:z≠0:=by intro hc;apply f.en;rw[←hz,hc,map_zero]
+ have zn:z≠0:=by intro hc;apply f.en;rw[<-hz,hc,map_zero]
  let q:=C z⁻¹*p
  have id:C z*q=p:=by
   unfold q
-  rw[←mul_assoc,←map_mul,mul_inv_cancel₀ zn,map_one,one_mul]
+  rw[<-mul_assoc,<-map_mul,mul_inv_cancel₀ zn,map_one,one_mul]
  have aa:C z*(h+q)=S.J:=by rw[mul_add,id,hz,mul_comm,f.ej]
  have bb:C (z^P)*(l+q^P)=S.U:=by
-  rw[map_pow,mul_add,←mul_pow,id,hz,mul_comm,f.eu,f.len]
+  rw[map_pow,mul_add,<-mul_pow,id,hz,mul_comm,f.eu,f.len]
  have zero {t:F} {a b:F[X]} (tn:t≠0) (eq:C t*a=b)
    (univ:Universal S 1 b):Universal S 1 a:=by
   intro R _ _ σ x y nil hJ hU he
   have z:=univ R σ x y nil hJ hU he
-  rw[←eq,map_mul] at z
+  rw[<-eq,map_mul] at z
   apply ((isUnit_iff_ne_zero.mpr tn).map ((eval₂RingHom σ (x+y)).comp C)).mul_right_inj.mp
   rw[mul_zero]
   exact z
- refine ⟨q,natDegree_C_mul_le _ _,by rw[←aa,natDegree_C_mul zn],
-  by rw[←bb,natDegree_C_mul (pow_ne_zero _ zn)],zero zn aa ?_,zero (pow_ne_zero _ zn) bb ?_⟩
- ·intro R _ _ σ x y nil hJ hU he
+ refine ⟨q,natDegree_C_mul_le _ _,by rw[<-aa,natDegree_C_mul zn],
+  by rw[<-bb,natDegree_C_mul (pow_ne_zero _ zn)],zero zn aa ?_,zero (pow_ne_zero _ zn) bb ?_⟩
+ .intro R _ _ σ x y nil hJ hU he
   rw[pow_one] at nil
   rw[nil,add_zero]
   exact hJ
- ·intro R _ _ σ x y nil hJ hU he
+ .intro R _ _ σ x y nil hJ hU he
   rw[pow_one] at nil
   rw[nil,add_zero]
   exact hU
-def orbit (a b:ℕ) (u v:F[X]):Fin (a+1) ⊕ Fin (b+1) → F[X]
+def orbit (a b:ℕ) (u v:F[X]):Fin (a+1) ⊕ Fin (b+1) -> F[X]
  | .inl i => u^(2^i.val)
  | .inr j => v^(2^j.val)
-def labels (a b:ℕ) (lo hi:List BF64):Fin (a+1) ⊕ Fin (b+1) → List BF64
+def labels (a b:ℕ) (lo hi:List BF64):Fin (a+1) ⊕ Fin (b+1) -> List BF64
  | .inl i => shift i.val lo
  | .inr j => shift j.val hi
 theorem u1d (η:BF64 →+* F) (lo hi:List BF64)
   (a b k m s j:ℕ) (f:Frame S (2^j) D (linear η hi) (linear η lo) p)
-  (e0:S.e.natDegree=0) (dp:p.natDegree≤2)
+  (e0:S.e.natDegree=0) (dp:p.natDegree<=2)
   (small:2^b*p.natDegree<2^s)
-  (top1:2^a*S.U.natDegree≤2^(k+m)) (top2:2^b*S.J.natDegree≤2^(k+m))
+  (top1:2^a*S.U.natDegree<=2^(k+m)) (top2:2^b*S.J.natDegree<=2^(k+m))
   (dim:m<(a+1)+(b+1))
-  (w:Fin (a+1) ⊕ Fin (b+1) → List BF64)
-  (len:∀ i,s+(w i).length≤j)
+  (w:Fin (a+1) ⊕ Fin (b+1) -> List BF64)
+  (len:∀ i,s+(w i).length<=j)
   (inv:∀ i t,dot s (w i) (labels a b lo hi t)=if i=t then 1 else 0) :
   Cut S (2^k):=by
  obtain ⟨q,dq,dv,du,zv,zu⟩:=normalize f e0
  let u:=linear η lo+q^(2^j)
  let v:=linear η hi+q
  apply sparse_cut S (orbit a b u v) k m
- ·rintro (i|i)
-  ·exact ((ueW η lo).add ((u1C (dq.trans dp)).twist j)).twist _
-  ·exact ((ueW η hi).add (u1C (dq.trans dp))).twist _
- ·rintro (i|i)
-  ·change (u^(2^i.val)).natDegree≤_
+ .rintro (i|i)
+  .exact ((ueW η lo).add ((u1C (dq.trans dp)).twist j)).twist _
+  .exact ((ueW η hi).add (u1C (dq.trans dp))).twist _
+ .rintro (i|i)
+  .change (u^(2^i.val)).natDegree<=_
    rw[natDegree_pow,show u.natDegree=S.U.natDegree from du]
    exact (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide:0<(2:ℕ))
-    (show i.val≤ a by omega))).trans top1
-  ·change (v^(2^i.val)).natDegree≤_
+    (show i.val<= a by omega))).trans top1
+  .change (v^(2^i.val)).natDegree<=_
    rw[natDegree_pow,show v.natDegree=S.J.natDegree from dv]
    exact (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide:0<(2:ℕ))
-    (show i.val≤ b by omega))).trans top2
- ·rintro (i|i) R _ _ σ x y nil hJ hU he
-  ·rw[orbit,map_pow,show eval₂RingHom σ (x+y) u=0 from zu R σ x y nil hJ hU he,
+    (show i.val<= b by omega))).trans top2
+ .rintro (i|i) R _ _ σ x y nil hJ hU he
+  .rw[orbit,map_pow,show eval₂RingHom σ (x+y) u=0 from zu R σ x y nil hJ hU he,
     zero_pow (by positivity)]
-  ·rw[orbit,map_pow,show eval₂RingHom σ (x+y) v=0 from zv R σ x y nil hJ hU he,
+  .rw[orbit,map_pow,show eval₂RingHom σ (x+y) v=0 from zv R σ x y nil hJ hU he,
     zero_pow (by positivity)]
- ·apply recover η s w _ _ inv
+ .apply recover η s w _ _ inv
   rintro i (t|t) n low high
-  ·have nj:n< j:=high.trans_le (len i)
-   rw[orbit,labels,←ujc]
+  .have nj:n< j:=high.trans_le (len i)
+   rw[orbit,labels,<-ujc]
    unfold u
    rw[add_pow_char_pow _ _ 2,coeff_add,add_eq_left]
    by_contra ne
-   rw[←pow_mul,Nat.mul_comm,pow_mul] at ne
+   rw[<-pow_mul,Nat.mul_comm,pow_mul] at ne
    obtain ⟨r,hr,_⟩:=uiL _ _ _ ne
    have rp:r≠0:=by intro rz;rw[rz,zero_mul] at hr;exact (by positivity:0<(2:ℕ)^n).ne' hr
    have ll:=Nat.le_mul_of_pos_left (2^j) (Nat.pos_of_ne_zero rp)
    have:=Nat.pow_lt_pow_right (by decide:1<(2:ℕ)) nj
    omega
-  ·rw[orbit,labels,←ujc]
+  .rw[orbit,labels,<-ujc]
    unfold v
    rw[add_pow_char_pow _ _ 2,coeff_add,add_eq_left]
    apply coeff_eq_zero_of_natDegree_lt
    rw[natDegree_pow]
    exact lt_of_le_of_lt (Nat.mul_le_mul (Nat.pow_le_pow_right (by decide:0<(2:ℕ))
-    (show t.val≤ b by omega)) dq) (small.trans_le (Nat.pow_le_pow_right (by decide) low))
- ·simpa only [Fintype.card_sum,Fintype.card_fin] using dim
+    (show t.val<= b by omega)) dq) (small.trans_le (Nat.pow_le_pow_right (by decide) low))
+ .simpa only [Fintype.card_sum,Fintype.card_fin] using dim
 end
 end
 end ProximityPrize.SubmissionBinaryLower.ucG
@@ -1706,7 +1679,7 @@ private theorem word_mod (i:ℕ) (small:i<64) :
 private theorem word_power (i:ℕ) (small:i<64):word 1 ^ i=word i:=by
  apply BF64.toQuot_injective
  rw[BF64.toQuot_npow,word_mod _ small,word_mod 1 (by decide),pow_one,map_pow]
-private theorem uBUw (k:ℕ) (h:0<k) (lo:k≤21) :
+private theorem uBUw (k:ℕ) (h:0<k) (lo:k<=21) :
   word 1 ^ (2^k)≠word 1:=by
  intro eq
  let ι:=AdjoinRoot.mk BF64.basePoly
@@ -1719,14 +1692,14 @@ private theorem uBUw (k:ℕ) (h:0<k) (lo:k≤21) :
   | add p q hp hq =>
    rw[map_add,add_pow_char_pow _ _ 2 k,hp,hq]
   | monomial n c =>
-   have zeroOrOne:c=0∨c=1:=by
+   have zeroOrOne:c=0\/c=1:=by
     have bound:=c.val_lt
-    have hv:c.val=0∨c.val=1:=by omega
+    have hv:c.val=0\/c.val=1:=by omega
     have e:=ZMod.natCast_zmod_val c
     rcases hv with hc|hc
-    ·left; simpa [hc] using e.symm
-    ·right; simpa [hc] using e.symm
-   rw[← C_mul_X_pow_eq_monomial,map_mul,map_pow,mul_pow,pow_right_comm (ι X),gen]
+    .left; simpa [hc] using e.symm
+    .right; simpa [hc] using e.symm
+   rw[<- C_mul_X_pow_eq_monomial,map_mul,map_pow,mul_pow,pow_right_comm (ι X),gen]
    rcases zeroOrOne with rfl|rfl<;>simp
  have allElements (a:BF64):a ^ (2^k)=a:=by
   apply BF64.toQuot_injective
@@ -1747,11 +1720,11 @@ private theorem uBUw (k:ℕ) (h:0<k) (lo:k≤21) :
  rw[dp] at cnt
  exact (Nat.not_lt_of_ge cnt) (Nat.pow_lt_pow_right (by decide) (by omega))
 private noncomputable def alpha:K:=algebraMap BF64 K (word 1)
-private theorem alpha_root (i:ℕ) (small:i≤20):Ndom.eval (alpha ^ i)=0:=by
+private theorem alpha_root (i:ℕ) (small:i<=20):Ndom.eval (alpha ^ i)=0:=by
  have h:2^i<2^21:=Nat.pow_lt_pow_right (by decide) (by omega)
  have ha:alpha ^ i=BinaryIRSProfile.domain ⟨2^i,h⟩:=by
   unfold alpha
-  rw[← map_pow,word_power i (by omega)]
+  rw[<- map_pow,word_power i (by omega)]
   rfl
  rw[ha]
  exact ujw _
@@ -1764,10 +1737,10 @@ private theorem alpha_top (i:ℕ) (h:i<21):alpha^(2^21)≠alpha^(2^i):=by
    rw[pow_succ,pow_mul,pow_mul] at e
    exact ih (frobenius_inj K 2 e)
  have r:(alpha ^ (2^(21-i))) ^ (2^i)=alpha ^ (2^i):=by
-  rw[← pow_mul,← pow_add,Nat.sub_add_cancel h.le,eq]
+  rw[<- pow_mul,<- pow_add,Nat.sub_add_cancel h.le,eq]
  have u:=cancel i _ _ r
  unfold alpha at u
- rw[← map_pow] at u
+ rw[<- map_pow] at u
  exact uBUw (21-i) (by omega) (by omega) ((algebraMap BF64 K).injective u)
 private theorem uCS9 (p:K[X]) (z:K) (n i:ℕ)
   (lin:IsLinearized p) (degree:p.natDegree=2^n) (root:p.eval (z^i)=0) :
@@ -1786,26 +1759,26 @@ private theorem uCS9 (p:K[X]) (z:K) (n i:ℕ)
  rw[eval_eq_sum] at root
  unfold Polynomial.sum at root
  rw[Finset.sum_subset incl,Finset.sum_image pm.injective.injOn] at root
- ·simpa only [pow_right_comm z i] using root
- ·intro n _ no
+ .simpa only [pow_right_comm z i] using root
+ .intro n _ no
   simp only[notMem_support_iff.mp no,zero_mul]
 private theorem uCTt (f:K[X]) (z:K) (lin:IsLinearized f)
-  (deg:f.natDegree=2^21) (hroot:∀ i:ℕ,i≤20 → f.eval (z^i)=0) (p:K[X]) (hp:p.natDegree≤20) :
+  (deg:f.natDegree=2^21) (hroot:∀ i:ℕ,i<=20 -> f.eval (z^i)=0) (p:K[X]) (hp:p.natDegree<=20) :
   ∑ j∈Finset.range (21+1),f.coeff (2^j)*p.eval (z^(2^j))=0:=by
  simp only[eval_eq_sum_range,Finset.mul_sum]
  rw[Finset.sum_comm]
  apply Finset.sum_eq_zero
  intro i hi
- have small:i≤20:=by have:=Finset.mem_range.mp hi; omega
+ have small:i<=20:=by have:=Finset.mem_range.mp hi; omega
  have e:=congrArg (fun z => p.coeff i*z) (uCS9 f z 21 i lin deg (hroot i small))
  simp only[Finset.mul_sum,mul_zero] at e
- rw[← e]
+ rw[<- e]
  apply Finset.sum_congr rfl
  intro j _
  ring
 private theorem spectrum (f:K[X]) (z:K) (lin:IsLinearized f)
-  (deg:f.natDegree=2^21) (hroot:∀ i:ℕ,i≤20 → f.eval (z^i)=0)
-  (htop:∀ i:ℕ,i<21 → z^(2^21)≠z^(2^i)) (j:ℕ) (hj:j≤21):f.coeff (2^j)≠0:=by
+  (deg:f.natDegree=2^21) (hroot:∀ i:ℕ,i<=20 -> f.eval (z^i)=0)
+  (htop:∀ i:ℕ,i<21 -> z^(2^21)≠z^(2^i)) (j:ℕ) (hj:j<=21):f.coeff (2^j)≠0:=by
  classical
  have top:f.coeff (2^21)≠0:=by
   have n:f≠0:=by
@@ -1816,29 +1789,29 @@ private theorem spectrum (f:K[X]) (z:K) (lin:IsLinearized f)
   rw[show (2:ℕ)^21=f.natDegree from deg.symm]
   exact leadingCoeff_ne_zero.mpr n
  by_cases eq:j=21
- ·exact eq ▸ top
+ .exact eq ▸ top
  have mem:j∈Finset.range 21:=Finset.mem_range.mpr (by omega)
  intro missing
  let s:=(Finset.range 21).erase j
  let q (k:ℕ):K[X]:=X-C (z^(2^k))
  let p := ∏ k∈s,q k
- have hp:p.natDegree≤20:=by
+ have hp:p.natDegree<=20:=by
   refine (natDegree_prod_le s q).trans ?_
   simp only[q,natDegree_X_sub_C,Finset.sum_const,smul_eq_mul,mul_one,s,
    Finset.card_erase_of_mem mem,Finset.card_range]
   decide
  have wt:=uCTt f z lin deg hroot p hp
  rw[Finset.sum_eq_single_of_mem 21 (by decide)] at wt
- ·apply (mul_ne_zero top _) wt
+ .apply (mul_ne_zero top _) wt
   unfold p
   rw[eval_prod]
   apply Finset.prod_ne_zero_iff.mpr
   intro k hk
   have kh:=Finset.mem_range.mp (Finset.mem_erase.mp hk).2
   simpa [q] using sub_ne_zero.mpr (htop k kh)
- ·intro k hk kt
+ .intro k hk kt
   by_cases ej:k=j
-  ·rw[ej,missing,zero_mul]
+  .rw[ej,missing,zero_mul]
   have m:k∈s:=Finset.mem_erase.mpr ⟨ej,Finset.mem_range.mpr (by
    have:=Finset.mem_range.mp hk
    omega)⟩
@@ -1847,9 +1820,9 @@ private theorem spectrum (f:K[X]) (z:K) (lin:IsLinearized f)
    rw[eval_prod]
    exact Finset.prod_eq_zero m (by simp[q])
   rw[val,mul_zero]
-def allCoeffs (f:K[X]):Prop := ∀ j:ℕ,j≤21 → f.coeff (2^j)≠0
+def allCoeffs (f:K[X]):Prop := ∀ j:ℕ,j<=21 -> f.coeff (2^j)≠0
 private theorem fullSpectrum (f:K[X]) (lin:IsLinearized f) (d:f.natDegree=2^21)
-  (r:∀ i:ℕ,i≤20 → f.eval (alpha^i)=0):allCoeffs f :=
+  (r:∀ i:ℕ,i<=20 -> f.eval (alpha^i)=0):allCoeffs f :=
  spectrum f alpha lin d r alpha_top
 theorem uCTp:allCoeffs Ndom :=
  fullSpectrum Ndom (Eq.mp (congrArg IsLinearized upX)
@@ -1857,7 +1830,6 @@ theorem uCTp:allCoeffs Ndom :=
 end ProximityPrize.SubmissionBinaryLower.uAnt
 end
 end UnitGroupOfLocatorSpectrum6422
-
 section UnitGroupOfTerminalJetRank9144
 section
 set_option maxHeartbeats 1500000
@@ -1881,7 +1853,7 @@ theorem Pattern.add (a:Pattern P E p f) (b:Pattern P E q g):
 theorem Pattern.scale (a:Pattern P E p f) (z:F):
   Pattern P E (C z*p) (C z*f):=by
  constructor
- ·intro i hi hn
+ .intro i hi hn
   rw[coeff_C_mul] at hn
   exact a.sparse i hi (right_ne_zero_of_mul hn)
  intro i hi
@@ -1894,18 +1866,18 @@ theorem Pattern.degree (a:Pattern P E p f) (i:ℕ) (di:p.natDegree=E.natDegree+i
  exact a.sparse i ip (right_ne_zero_of_mul hc)
 theorem Pattern.skip (a:Pattern P E p f) (u v:ℕ)
   (cap:p.natDegree<E.natDegree+v)
-  (gap: ∀ i:ℕ,u < i→i<v → ¬P∣i∧¬∃ j,i=2^j):
-  p.natDegree≤E.natDegree+u:=by
+  (gap: ∀ i:ℕ,u < i→i<v -> ¬P∣i/\¬∃ j,i=2^j):
+  p.natDegree<=E.natDegree+u:=by
  by_contra! h
  obtain ⟨np,nj⟩:=gap (p.natDegree-E.natDegree) (by omega) (by omega)
  exact nj (a.degree _ (by omega) (by omega) np)
 theorem Pattern.cancel (a:Pattern P E p f) (b:Pattern P E q g)
-  (u v:ℕ) (cap:p.natDegree≤E.natDegree+v) (dq:q.natDegree=E.natDegree+v)
-  (pos:0< v) (gap: ∀ i:ℕ,u < i→i<v → ¬P∣i∧¬∃ j,i=2^j):
-  ∃ z,(p+C z*q).natDegree≤E.natDegree+u:=by
+  (u v:ℕ) (cap:p.natDegree<=E.natDegree+v) (dq:q.natDegree=E.natDegree+v)
+  (pos:0< v) (gap: ∀ i:ℕ,u < i→i<v -> ¬P∣i/\¬∃ j,i=2^j):
+  ∃ z,(p+C z*q).natDegree<=E.natDegree+u:=by
  let z:= -p.coeff (E.natDegree+v)/q.leadingCoeff
  refine ⟨z,(a.add (b.scale z)).skip u v ?_ gap⟩
- have le:(p+C z*q).natDegree≤E.natDegree+v:=
+ have le:(p+C z*q).natDegree<=E.natDegree+v:=
   (natDegree_add_le _ _).trans (max_le cap ((natDegree_C_mul_le _ _).trans dq.le))
  by_contra! h
  have eq:(p+C z*q).natDegree=E.natDegree+v:=by omega
@@ -1913,7 +1885,7 @@ theorem Pattern.cancel (a:Pattern P E p f) (b:Pattern P E q g)
  have nz:(p+C z*q).coeff (p+C z*q).natDegree≠0:=leadingCoeff_ne_zero.mpr n
  apply nz
  have qn:q≠0:=by intro z;rw[z,natDegree_zero] at dq;omega
- rw[eq,coeff_add,coeff_C_mul,show q.coeff (E.natDegree+v)=q.leadingCoeff by rw[←dq];rfl,
+ rw[eq,coeff_add,coeff_C_mul,show q.coeff (E.natDegree+v)=q.leadingCoeff by rw[<-dq];rfl,
   div_mul_cancel₀ _ (leadingCoeff_ne_zero.mpr qn),add_neg_cancel]
 variable [CharP F 2]
 theorem pure_coeff (E:F[X]) (j i:ℕ) (ni: ¬ 2^j∣i):(E^(2^j)).coeff i=0:=by
@@ -1928,14 +1900,14 @@ theorem uAjl (e f:F[X]) (j:ℕ) (sf:Sparse f):
  intro i ni
  change (E*f).coeff (E.natDegree+i)=E.leadingCoeff*f.coeff i
  rw[coeff_mul,Finset.sum_eq_single (E.natDegree,i)]
- ·rfl
- ·rintro ⟨u,v⟩ mem ne
+ .rfl
+ .rintro ⟨u,v⟩ mem ne
   have eq:u+v=E.natDegree+i:=Finset.mem_antidiagonal.mp mem
   change E.coeff u*f.coeff v=0
   by_cases c:E.coeff u=0
-  ·rw[c,zero_mul]
+  .rw[c,zero_mul]
   by_cases d:f.coeff v=0
-  ·rw[d,mul_zero]
+  .rw[d,mul_zero]
   have vu:u<E.natDegree:=by
    have:=le_natDegree_of_ne_zero c
    by_contra! h
@@ -1946,12 +1918,12 @@ theorem uAjl (e f:F[X]) (j:ℕ) (sf:Sparse f):
   have dv:2^j∣E.natDegree-u:=Nat.dvd_sub pd ud
   have ll:=Nat.le_of_dvd (show 0< E.natDegree-u by omega) dv
   obtain ⟨k,hk⟩:=sf v (by omega) d
-  have le:j≤k:=(Nat.pow_le_pow_iff_right (by decide:1<(2:ℕ))).mp (by omega)
+  have le:j<=k:=(Nat.pow_le_pow_iff_right (by decide:1<(2:ℕ))).mp (by omega)
   have vd:2^j∣v:=by rw[hk];exact pow_dvd_pow _ le
   have m:=dvd_add ud vd
   rw[eq] at m
   exact False.elim (ni ((Nat.dvd_add_right pd).mp m))
- ·intro notMem
+ .intro notMem
   exact False.elim (notMem (Finset.mem_antidiagonal.mpr rfl))
 end
 section
@@ -1967,17 +1939,17 @@ theorem denom_ne (S:Source F) (r:ℕ) (en:S.e≠0):denom S r≠0:=
  pow_ne_zero _ (pow_ne_zero _ en)
 omit [CharP F 2] in
 theorem Frame.jet_deg (f:Frame S P D h l p) {T i r:ℕ}
-  (dt:S.U.natDegree=P*S.e.natDegree+T) (le:i≤ r):
+  (dt:S.U.natDegree=P*S.e.natDegree+T) (le:i<= r):
   (jet S r i).natDegree=(denom S r).natDegree+i*T:=by
  rw[jet,natDegree_mul (pow_ne_zero _ (pow_ne_zero _ f.en)) (pow_ne_zero _ f.un),natDegree_pow,
-  natDegree_pow,natDegree_pow,dt,denom_deg,f.len,Nat.mul_add,← Nat.add_assoc,← Nat.add_mul,
+  natDegree_pow,natDegree_pow,dt,denom_deg,f.len,Nat.mul_add,<- Nat.add_assoc,<- Nat.add_mul,
   Nat.sub_add_cancel le]
 omit [CharP F 2] in
-theorem Frame.jet_pack (f:Frame S P D h l p) {i r:ℕ} (le:i≤ r):
+theorem Frame.jet_pack (f:Frame S P D h l p) {i r:ℕ} (le:i<= r):
   Packed S 0 (r*S.ℓ) 0 (jet S r i):=by
  obtain ⟨_,_,u,e⟩:=f.pack le_rfl
  have t:=(e.pow (r-i)).mul (u.pow i)
- rw[Nat.mul_zero,Nat.mul_zero,zero_add,←Nat.add_mul,Nat.sub_add_cancel le] at t
+ rw[Nat.mul_zero,Nat.mul_zero,zero_add,<-Nat.add_mul,Nat.sub_add_cancel le] at t
  exact t
 omit [CharP F 2] in
 theorem Frame.denom_pack (f:Frame S P D h l p) (r:ℕ):
@@ -1988,17 +1960,17 @@ theorem Frame.pattern (f:Frame S P D h l p) {q:F[X]} (sq:Sparse q) (r:ℕ):
   Pattern P (denom S r) (denom S r*q) q:=by
  obtain ⟨j,hj⟩:=f.pow
  unfold denom
- rw[f.len,hj,←pow_mul,Nat.mul_comm,pow_mul]
+ rw[f.len,hj,<-pow_mul,Nat.mul_comm,pow_mul]
  exact uAjl _ _ _ sq
-theorem Frame.jet_pattern (f:Frame S P D h l p) (sl:Sparse l) (i r:ℕ) (le:2^i≤ r):
+theorem Frame.jet_pattern (f:Frame S P D h l p) (sl:Sparse l) (i r:ℕ) (le:2^i<= r):
   Pattern P (denom S r) (jet S r (2^i)) (l^(2^i)):=by
  let V:=(S.e^(r-2^i))*p^(2^i)
  have eq:jet S r (2^i)=denom S r*l^(2^i)+V^S.ℓ:=by
   unfold jet denom V
   rw[f.eu,add_pow_char_pow _ _ 2,mul_pow,mul_add,mul_pow]
   congr 1
-  ·rw[mul_left_comm _ (l^(2^i)),←pow_add,Nat.sub_add_cancel le,mul_comm]
-  ·rw[←pow_mul S.e,←pow_mul p,←pow_mul S.e,←pow_mul p,Nat.mul_comm S.ℓ,
+  .rw[mul_left_comm _ (l^(2^i)),<-pow_add,Nat.sub_add_cancel le,mul_comm]
+  .rw[<-pow_mul S.e,<-pow_mul p,<-pow_mul S.e,<-pow_mul p,Nat.mul_comm S.ℓ,
     Nat.mul_comm S.ℓ]
  rw[eq]
  have zero:Pattern P (denom S r) (V^S.ℓ) 0:=by
@@ -2008,57 +1980,57 @@ theorem Frame.jet_pattern (f:Frame S P D h l p) (sl:Sparse l) (i r:ℕ) (le:2^i�
   obtain ⟨j,hj⟩:=f.pow
   rw[f.len,hj]
   apply pure_coeff
-  rw[denom_deg,f.len,←hj]
+  rw[denom_deg,f.len,<-hj]
   have div:P∣r*(P*S.e.natDegree):=dvd_mul_of_dvd_right (dvd_mul_right _ _) _
   exact fun z=> nk ((Nat.dvd_add_right div).mp z)
  simpa only [add_zero] using (f.pattern (sl.twist i) r).add zero
 def Offset (S:Source F) (P r:ℕ) (h:F[X]) (η:BF64 →+* F)
   (w:List BF64) (v:ℕ):Prop:=
- ∃ q g:F[X],Packed S 0 (r*S.ℓ) 0 q ∧
-  Pattern P (denom S r) (denom S r*h+q) g∧readVec η 6 w g=1 ∧
-  (denom S r*h+q).natDegree≤(denom S r).natDegree+v
+ ∃ q g:F[X],Packed S 0 (r*S.ℓ) 0 q /\
+  Pattern P (denom S r) (denom S r*h+q) g/\readVec η 6 w g=1 /\
+  (denom S r*h+q).natDegree<=(denom S r).natDegree+v
 variable {η:BF64 →+* F} {w:List BF64}
 theorem Frame.start (f:Frame S P D h l p) (sh:Sparse h)
-  (hd:h.natDegree≤D) (id:readVec η 6 w h=1) (r:ℕ):Offset S P r h η w D:=by
+  (hd:h.natDegree<=D) (id:readVec η 6 w h=1) (r:ℕ):Offset S P r h η w D:=by
  have z:Packed S 0 (r*S.ℓ) 0 (0:F[X]):=by simpa using (f.denom_pack r).scale 0
  refine ⟨0,h,z,by simpa using f.pattern sh r,id,?_⟩
  rw[add_zero]
  exact natDegree_mul_le.trans (Nat.add_le_add_left hd _)
 theorem Frame.reduce (f:Frame S P D h l p) (sl:Sparse l) {T v:ℕ}
-  (dt:S.U.natDegree=P*S.e.natDegree+T) (i:ℕ) (le:2^i≤ r)
+  (dt:S.U.natDegree=P*S.e.natDegree+T) (i:ℕ) (le:2^i<= r)
   (drop:readVec η 6 w (l^(2^i))=0)
   (u:ℕ) (off:Offset S P r h η w v) (eq:v=2^i*T) (pos:0< v)
-  (gap: ∀ m:ℕ,u < m→m<v → ¬P∣m∧¬∃ j,m=2^j):
+  (gap: ∀ m:ℕ,u < m→m<v -> ¬P∣m/\¬∃ j,m=2^j):
   Offset S P r h η w u:=by
  obtain ⟨q,g,z,pt,rd,d⟩:=off
  obtain ⟨a,da⟩:=pt.cancel (f.jet_pattern sl i r le) u v d (by rw[eq,f.jet_deg dt le]) pos gap
  let Q:=jet S r (2^i)
  refine ⟨q+C a*Q,g+C a*(l^(2^i)),z.add ((f.jet_pack le).scale a),?_,?_,?_⟩
- ·rw[←add_assoc]
+ .rw[<-add_assoc]
   exact pt.add ((f.jet_pattern sl i r le).scale a)
- ·rw[read_add,rd,read_scale,drop,mul_zero,add_zero]
- rw[←add_assoc]
+ .rw[read_add,rd,read_scale,drop,mul_zero,add_zero]
+ rw[<-add_assoc]
  exact da
 end
 section
 variable {S:Source F} {P D r:ℕ} {h l p:F[X]} {η:BF64 →+* F} {w:List BF64}
 theorem Frame.finish (f:Frame S P D h l p) {d c v:ℕ}
-  (ed:S.e.natDegree=d) (cc:d+max d p.natDegree≤ c) (pd:p.natDegree<64)
-  (len:2^(6+w.length)≤ P) (off:Offset S P r h η w v):
-  ∃ T:ℕ,64≤ T∧T≤ v∧Offset S P r h η w T∧Axis S 1 (r*P) c (d+r*(P*d)) T:=by
+  (ed:S.e.natDegree=d) (cc:d+max d p.natDegree<= c) (pd:p.natDegree<64)
+  (len:2^(6+w.length)<= P) (off:Offset S P r h η w v):
+  ∃ T:ℕ,64<= T/\T<= v/\Offset S P r h η w T/\Axis S 1 (r*P) c (d+r*(P*d)) T:=by
  obtain ⟨q,g,z,pt,rd,dg⟩:=off
  let E:=denom S r
  let H:=E*h+q
  have en:E≠0:=denom_ne S r f.en
  have de:E.natDegree=r*(P*d):=by unfold E;rw[denom_deg,f.len,ed]
- have low:E.natDegree+64≤ H.natDegree:=by
+ have low:E.natDegree+64<= H.natDegree:=by
   by_contra! sm
   have eq:readVec η 6 w g=readVec η 6 w 0:=by
    apply read_agree
    intro i lo hi
    have m:(2:ℕ)^i<P:=(Nat.pow_lt_pow_right (by decide:1<(2:ℕ)) hi).trans_le len
    have np: ¬P∣2^i:=fun u=> (not_le_of_gt m) (Nat.le_of_dvd (by positivity) u)
-   have ll:64≤(2:ℕ)^i:=Nat.pow_le_pow_right (by decide:0<(2:ℕ)) lo
+   have ll:64<=(2:ℕ)^i:=Nat.pow_le_pow_right (by decide:0<(2:ℕ)) lo
    have top:H.coeff (E.natDegree+2^i)=0:=coeff_eq_zero_of_natDegree_lt (by omega)
    have c0:E.leadingCoeff*g.coeff (2^i)=0:=(pt.at_off _ np).symm.trans top
    rw[coeff_zero]
@@ -2067,8 +2039,8 @@ theorem Frame.finish (f:Frame S P D h l p) {d c v:ℕ}
   exact one_ne_zero eq
  let T:=H.natDegree-E.natDegree
  have hd:H.natDegree=E.natDegree+T:=by unfold T;omega
- have tlo:64≤ T:=by omega
- have thi:T≤ v:=by change H.natDegree≤ E.natDegree+v at dg;omega
+ have tlo:64<= T:=by omega
+ have thi:T<= v:=by change H.natDegree<= E.natDegree+v at dg;omega
  have hn:H≠0:=by intro z;rw[z,natDegree_zero] at low;omega
  obtain ⟨a,b,_,_⟩:=f.pack (c:=c) (by rwa [ed])
  have base:Packed S 1 (r*P) c (S.e*E):=by
@@ -2085,7 +2057,7 @@ theorem Frame.finish (f:Frame S P D h l p) {d c v:ℕ}
  have nz:S.J*E+S.e*q≠0:=by intro ht;rw[ht,natDegree_zero] at top;omega
  exact ⟨T,tlo,thi,⟨q,g,z,pt,rd,hd.le⟩,⟨_,mul_ne_zero f.en en,by rw[natDegree_mul f.en en,ed,de],base⟩,⟨_,nz,top,both⟩⟩
 theorem Offset.skip {u v:ℕ} (a:Offset S P r h η w u) (k:ℕ) (lt:u<v)
-  (gap: ∀ i:ℕ,k < i→i<v → ¬P∣i∧¬∃ j,i=2^j):
+  (gap: ∀ i:ℕ,k < i→i<v -> ¬P∣i/\¬∃ j,i=2^j):
   Offset S P r h η w k:=by
  obtain ⟨q,g,z,pt,rd,dg⟩:=a
  exact ⟨q,g,z,pt,rd,pt.skip k v (by omega) gap⟩
@@ -2172,9 +2144,9 @@ open Polynomial ubl
 local notation (priority := high) "X" => Polynomial.X
 local notation "emb" => (algebraMap BF64 Fld)
 def low7:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369,elt 2627256842609167987,elt 16505615542411941983]
-theorem uqC : low7.length ≤ 8+1 ∧ atIndex low7 8 ≠ 0 := by decide +kernel
+theorem uqC : low7.length <= 8+1 /\ atIndex low7 8 ≠ 0 := by decide +kernel
 def high7:List BF64:=[elt 7749400760350612682,elt 1996493105157908309,elt 17414174628332667191,elt 3175425424908977877,elt 15607252919758498888,elt 1556635814323292854,elt 14975067897373785197,elt 14708047315811519506,elt 42203700401925416,elt 11358436996113392820,elt 17277542053276244951,elt 1584895018686421264,1]
-theorem uAS0 : high7.length ≤ 12+1 ∧ atIndex high7 12 ≠ 0 := by decide +kernel
+theorem uAS0 : high7.length <= 12+1 /\ atIndex high7 12 ≠ 0 := by decide +kernel
 private theorem uDJt:row21=plus low7 (shift 9 high7):=by decide +kernel
 theorem split7:Ndom=linear emb low7+(linear emb high7)^(2^9):=by
  have t:=tower_eq (φ:=C) 21 le_rfl (X:Fld[X])
@@ -2196,17 +2168,17 @@ private theorem wL7_0:readVec η 6 w7 (Lo^(2^0))=0:=by
 private theorem wL7_1:readVec η 6 w7 (Lo^(2^1))=0:=by
  rw[ujc,ui0,show dot 6 w7 (shift 1 low7)=0 by decide +kernel,map_zero]
 theorem uCCS (f:Frame S 512 4096 Hi Lo p) {d c:ℕ}
-  (ed:S.e.natDegree=d) (cc:d+max d p.natDegree≤ c) (pd:p.natDegree<64)
+  (ed:S.e.natDegree=d) (cc:d+max d p.natDegree<= c) (pd:p.natDegree<64)
   (dt:S.U.natDegree=512*S.e.natDegree+2048):
-  ∃ V:ℕ,64≤ V∧(V≤1984∨2112≤ V∧V≤3584)∧Axis S 1 (2*512) c (d+2*(512*d)) V:=by
- have hd:(Hi).natDegree≤4096:=ujC η high7 12 (by decide)
+  ∃ V:ℕ,64<= V/\(V<=1984\/2112<= V/\V<=3584)/\Axis S 1 (2*512) c (d+2*(512*d)) V:=by
+ have hd:(Hi).natDegree<=4096:=ujC η high7 12 (by decide)
  have st:=f.start (ueW η high7) hd (wH7 η) 2
  have st1:=f.reduce (ueW η low7) dt 1 (by decide)
   (wL7_1 η) 3584 st (by decide) (by decide) (by
    intro m lo hi
    exact ⟨by omega,power_gap 11 m (by omega) hi⟩)
  by_cases sm:Offset S 512 2 Hi η w7 2048
- ·have st0:=f.reduce (ueW η low7) dt 0 (by decide)
+ .have st0:=f.reduce (ueW η low7) dt 0 (by decide)
     (wL7_0 η) 1984 sm (by decide) (by decide) (by
      intro m lo hi
      exact ⟨by omega,power_gap 10 m (by omega) hi⟩)
@@ -2219,10 +2191,10 @@ theorem uCCS (f:Frame S 512 4096 Hi Lo p) {d c:ℕ}
   intro m lo hi
   exact ⟨by omega,power_gap 11 m lo (by omega)⟩))
 theorem uCCT (f:Frame S 512 4096 Hi Lo p) {d c:ℕ}
-  (ed:S.e.natDegree=d) (cc:d+max d p.natDegree≤ c) (pd:p.natDegree<64)
+  (ed:S.e.natDegree=d) (cc:d+max d p.natDegree<= c) (pd:p.natDegree<64)
   (dt:S.U.natDegree=512*S.e.natDegree+4096):
-  ∃ V:ℕ,64≤ V∧V≤4032∧Axis S 1 (1*512) c (d+1*(512*d)) V:=by
- have hd:(Hi).natDegree≤4096:=ujC η high7 12 (by decide)
+  ∃ V:ℕ,64<= V/\V<=4032/\Axis S 1 (1*512) c (d+1*(512*d)) V:=by
+ have hd:(Hi).natDegree<=4096:=ujC η high7 12 (by decide)
  have st:=f.start (ueW η high7) hd (wH7 η) 1
  have st0:=f.reduce (ueW η low7) dt 0 (by decide)
   (wL7_0 η) 4032 st (by decide) (by decide) (by
@@ -2233,165 +2205,165 @@ theorem uCCT (f:Frame S 512 4096 Hi Lo p) {d c:ℕ}
 end
 section
 private theorem uBVm (f:Frame S 512 4096 Hi Lo p)
-  (lo:2≤ S.e.natDegree) (hi:S.e.natDegree≤7)
+  (lo:2<= S.e.natDegree) (hi:S.e.natDegree<=7)
   (dt:S.U.natDegree=512*S.e.natDegree+256):Cut S (430+59*S.U.natDegree/100):=by
  have t:=f.top
- have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤14:=by omega
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=14:=by omega
  obtain ⟨u,v⟩:=f.axes rfl dt cc
  apply grid u v (flat S) 1 3 0 255 7 _ (by decide)
   (by rw[f.len];decide)
- ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+ .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
   ext<;>dsimp only<;>omega
- ·omega
- ·decide
+ .omega
+ .decide
 private theorem uBVr (f:Frame S 512 4096 Hi Lo p)
-  (lo:2≤ S.e.natDegree) (hi:S.e.natDegree≤7)
+  (lo:2<= S.e.natDegree) (hi:S.e.natDegree<=7)
   (dt:S.U.natDegree=512*S.e.natDegree+512):Cut S (430+59*S.U.natDegree/100):=by
  have t:=f.top
- have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤15:=by omega
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=15:=by omega
  obtain ⟨u,v⟩:=f.axes rfl dt cc
  apply grid u v (flat S) 1 3 0 511 7 _ (by decide)
   (by rw[f.len];decide)
- ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+ .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
   ext<;>dsimp only<;>omega
- ·omega
- ·decide
+ .omega
+ .decide
 private theorem uBVi (f:Frame S 512 4096 Hi Lo p)
-  (lo:1≤ S.e.natDegree) (hi:S.e.natDegree≤6)
+  (lo:1<= S.e.natDegree) (hi:S.e.natDegree<=6)
   (dt:S.U.natDegree=512*S.e.natDegree+1024):Cut S (430+59*S.U.natDegree/100):=by
  have t:=f.top
- have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤14:=by omega
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=14:=by omega
  obtain ⟨u,v⟩:=f.axes rfl dt cc
  apply grid u v (flat S) 2 3 0 1023 11 _ (by decide)
   (by rw[f.len];decide)
- ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+ .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
   ext<;>dsimp only<;>omega
- ·omega
- ·decide
+ .omega
+ .decide
 private theorem uBVj (f:Frame S 512 4096 Hi Lo p)
-  (lo:0≤ S.e.natDegree) (hi:S.e.natDegree≤5)
+  (lo:0<= S.e.natDegree) (hi:S.e.natDegree<=5)
   (dt:S.U.natDegree=512*S.e.natDegree+1536):Cut S (430+59*S.U.natDegree/100):=by
  have t:=f.top
- have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤13:=by omega
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=13:=by omega
  obtain ⟨u,v⟩:=f.axes rfl dt cc
  apply grid u v (flat S) 1 3 0 511 7 _ (by decide)
   (by rw[f.len];decide)
- ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+ .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
   ext<;>dsimp only<;>omega
- ·omega
- ·decide
+ .omega
+ .decide
 private theorem uBVk (f:Frame S 512 4096 Hi Lo p)
-  (lo:0≤ S.e.natDegree) (hi:S.e.natDegree≤1)
+  (lo:0<= S.e.natDegree) (hi:S.e.natDegree<=1)
   (dt:S.U.natDegree=512*S.e.natDegree+2048):Cut S (430+59*S.U.natDegree/100):=by
  have t:=f.top
- have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤6:=by omega
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=6:=by omega
  obtain ⟨u,v⟩:=f.axes rfl dt cc
  obtain ⟨V,lV,uV,w⟩:=uCCS η f rfl cc (by omega) dt
  apply grid u v w 1 1 1 63 6 _ (by decide)
   (by rw[f.len];decide)
- ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+ .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  have hk:k.val=0∨k.val=1:=by omega
-  have hk':k'.val=0∨k'.val=1:=by omega
+  have hk:k.val=0\/k.val=1:=by omega
+  have hk':k'.val=0\/k'.val=1:=by omega
   rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
    simp only[hk,hk',zero_mul,one_mul] at eq<;>ext<;>dsimp only<;>omega
- ·omega
- ·decide
+ .omega
+ .decide
 private theorem uBVl (f:Frame S 512 4096 Hi Lo p)
-  (lo:2≤ S.e.natDegree) (hi:S.e.natDegree≤4)
+  (lo:2<= S.e.natDegree) (hi:S.e.natDegree<=4)
   (dt:S.U.natDegree=512*S.e.natDegree+2048):Cut S (430+59*S.U.natDegree/100):=by
  have t:=f.top
- have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤12:=by omega
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=12:=by omega
  obtain ⟨u,v⟩:=f.axes rfl dt cc
  apply grid u v (flat S) 8 1 0 2047 17 _ (by decide)
   (by rw[f.len];decide)
- ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+ .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
   ext<;>dsimp only<;>omega
- ·omega
- ·decide
+ .omega
+ .decide
 private theorem uBVn (f:Frame S 512 4096 Hi Lo p)
-  (lo:0≤ S.e.natDegree) (hi:S.e.natDegree≤3)
+  (lo:0<= S.e.natDegree) (hi:S.e.natDegree<=3)
   (dt:S.U.natDegree=512*S.e.natDegree+2560):Cut S (430+59*S.U.natDegree/100):=by
  have t:=f.top
- have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤11:=by omega
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=11:=by omega
  obtain ⟨u,v⟩:=f.axes rfl dt cc
  apply grid u v (flat S) 1 3 0 511 7 _ (by decide)
   (by rw[f.len];decide)
- ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+ .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
   ext<;>dsimp only<;>omega
- ·omega
- ·decide
+ .omega
+ .decide
 private theorem uBVo (f:Frame S 512 4096 Hi Lo p)
-  (lo:0≤ S.e.natDegree) (hi:S.e.natDegree≤2)
+  (lo:0<= S.e.natDegree) (hi:S.e.natDegree<=2)
   (dt:S.U.natDegree=512*S.e.natDegree+3072):Cut S (430+59*S.U.natDegree/100):=by
  have t:=f.top
- have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤10:=by omega
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=10:=by omega
  obtain ⟨u,v⟩:=f.axes rfl dt cc
  apply grid u v (flat S) 1 3 0 1023 7 _ (by decide)
   (by rw[f.len];decide)
- ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+ .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
   ext<;>dsimp only<;>omega
- ·omega
- ·decide
+ .omega
+ .decide
 private theorem uBVp (f:Frame S 512 4096 Hi Lo p)
-  (lo:0≤ S.e.natDegree) (hi:S.e.natDegree≤1)
+  (lo:0<= S.e.natDegree) (hi:S.e.natDegree<=1)
   (dt:S.U.natDegree=512*S.e.natDegree+3584):Cut S (430+59*S.U.natDegree/100):=by
  have t:=f.top
- have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤9:=by omega
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=9:=by omega
  obtain ⟨u,v⟩:=f.axes rfl dt cc
  apply grid u v (flat S) 1 2 0 511 5 _ (by decide)
   (by rw[f.len];decide)
- ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+ .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
   ext<;>dsimp only<;>omega
- ·omega
- ·decide
+ .omega
+ .decide
 private theorem uBVq (f:Frame S 512 4096 Hi Lo p)
-  (lo:0≤ S.e.natDegree) (hi:S.e.natDegree≤0)
+  (lo:0<= S.e.natDegree) (hi:S.e.natDegree<=0)
   (dt:S.U.natDegree=512*S.e.natDegree+4096):Cut S (430+59*S.U.natDegree/100):=by
  have t:=f.top
- have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤8:=by omega
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=8:=by omega
  obtain ⟨u,v⟩:=f.axes rfl dt cc
  obtain ⟨V,lV,uV,w⟩:=uCCT η f rfl cc (by omega) dt
  apply grid u v w 1 0 1 63 3 _ (by decide)
   (by rw[f.len];decide)
- ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+ .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  have hk:k.val=0∨k.val=1:=by omega
-  have hk':k'.val=0∨k'.val=1:=by omega
+  have hk:k.val=0\/k.val=1:=by omega
+  have hk':k'.val=0\/k'.val=1:=by omega
   rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
    simp only[hk,hk',zero_mul,one_mul] at eq<;>ext<;>dsimp only<;>omega
- ·omega
- ·decide
-theorem cap128 (f:Frame S 512 4096 Hi Lo p) (le:S.U.natDegree≤4096):
+ .omega
+ .decide
+theorem cap128 (f:Frame S 512 4096 Hi Lo p) (le:S.U.natDegree<=4096):
   Cut S (430+59*S.U.natDegree/100):=by
- by_cases sm:S.U.natDegree≤1024
- ·exact f.direct _ (by omega)
+ by_cases sm:S.U.natDegree<=1024
+ .exact f.direct _ (by omega)
  have:=f.top
- have options:S.U.natDegree=512*S.e.natDegree+256 ∨
-   S.U.natDegree=512*S.e.natDegree+512∨S.U.natDegree=512*S.e.natDegree+1024 ∨
-   S.U.natDegree=512*S.e.natDegree+1536∨S.U.natDegree=512*S.e.natDegree+2048 ∨
-   S.U.natDegree=512*S.e.natDegree+2560∨S.U.natDegree=512*S.e.natDegree+3072 ∨
-   S.U.natDegree=512*S.e.natDegree+3584∨S.U.natDegree=512*S.e.natDegree+4096:=by omega
+ have options:S.U.natDegree=512*S.e.natDegree+256 \/
+   S.U.natDegree=512*S.e.natDegree+512\/S.U.natDegree=512*S.e.natDegree+1024 \/
+   S.U.natDegree=512*S.e.natDegree+1536\/S.U.natDegree=512*S.e.natDegree+2048 \/
+   S.U.natDegree=512*S.e.natDegree+2560\/S.U.natDegree=512*S.e.natDegree+3072 \/
+   S.U.natDegree=512*S.e.natDegree+3584\/S.U.natDegree=512*S.e.natDegree+4096:=by omega
  rcases options with a|a|a|a|a|a|a|a|a
- ·exact uBVm η f (by omega) (by omega) a
- ·exact uBVr η f (by omega) (by omega) a
- ·exact uBVi η f (by omega) (by omega) a
- ·exact uBVj η f (by omega) (by omega) a
- ·by_cases s:S.e.natDegree≤1
-  ·exact uBVk η f (by omega) s a
+ .exact uBVm η f (by omega) (by omega) a
+ .exact uBVr η f (by omega) (by omega) a
+ .exact uBVi η f (by omega) (by omega) a
+ .exact uBVj η f (by omega) (by omega) a
+ .by_cases s:S.e.natDegree<=1
+  .exact uBVk η f (by omega) s a
   exact uBVl η f (by omega) (by omega) a
- ·exact uBVn η f (by omega) (by omega) a
- ·exact uBVo η f (by omega) (by omega) a
- ·exact uBVp η f (by omega) (by omega) a
- ·exact uBVq η f (by omega) (by omega) a
+ .exact uBVn η f (by omega) (by omega) a
+ .exact uBVo η f (by omega) (by omega) a
+ .exact uBVp η f (by omega) (by omega) a
+ .exact uBVq η f (by omega) (by omega) a
 end
 end ProximityPrize.SubmissionBinaryLower.ucG
 namespace ProximityPrize.SubmissionBinaryLower.ucw
@@ -2399,9 +2371,9 @@ open Polynomial ubl
 local notation (priority := high) "X" => Polynomial.X
 local notation "emb" => (algebraMap BF64 Fld)
 def low8:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369,elt 2627256842609167987,elt 16505615542411941983,elt 2605943247650469149]
-theorem u4D : low8.length ≤ 9+1 ∧ atIndex low8 9 ≠ 0 := by decide +kernel
+theorem u4D : low8.length <= 9+1 /\ atIndex low8 9 ≠ 0 := by decide +kernel
 def high8:List BF64:=[elt 1462363865569063631,elt 13441323501902239633,elt 2322049297448366215,elt 7356811269969866638,elt 495541006127658561,elt 7549703835726118081,elt 7048459002220392391,elt 17888673349677367955,elt 7210186885956321138,elt 6279147176467313812,elt 18061388202325500989,1]
-theorem uAS1 : high8.length ≤ 11+1 ∧ atIndex high8 11 ≠ 0 := by decide +kernel
+theorem uAS1 : high8.length <= 11+1 /\ atIndex high8 11 ≠ 0 := by decide +kernel
 private theorem uDJu:row21=plus low8 (shift 10 high8):=by decide +kernel
 theorem split8:Ndom=linear emb low8+(linear emb high8)^(2^10):=by
  have t:=tower_eq (φ:=C) 21 le_rfl (X:Fld[X])
@@ -2486,10 +2458,10 @@ private theorem wL8_1:readVec η 6 w8 (Lo^(2^1))=0:=by
 private theorem wL8_2:readVec η 6 w8 (Lo^(2^2))=0:=by
  rw[ujc,ui0,show dot 6 w8 (shift 2 low8)=0 by decide +kernel,map_zero]
 theorem uAum (f:Frame S 1024 2048 Hi Lo p) {d c:ℕ}
-  (ed:S.e.natDegree=d) (cc:d+max d p.natDegree≤ c) (pd:p.natDegree<64)
+  (ed:S.e.natDegree=d) (cc:d+max d p.natDegree<= c) (pd:p.natDegree<64)
   (dt:S.U.natDegree=1024*S.e.natDegree+512):
-  ∃ V:ℕ,64≤ V∧V≤448∧Axis S 1 (4*1024) c (d+4*(1024*d)) V:=by
- have hd:(Hi).natDegree≤2048:=ujC η high8 11 (by decide)
+  ∃ V:ℕ,64<= V/\V<=448/\Axis S 1 (4*1024) c (d+4*(1024*d)) V:=by
+ have hd:(Hi).natDegree<=2048:=ujC η high8 11 (by decide)
  have st:=f.start (ueW η high8) hd (wH8 η) 4
  have st2:=f.reduce (ueW η low8) dt 2 (by decide)
   (wL8_2 η) 1024 st (by decide) (by decide) (by
@@ -2506,10 +2478,10 @@ theorem uAum (f:Frame S 1024 2048 Hi Lo p) {d c:ℕ}
  obtain ⟨V,l,u,_,a⟩:=f.finish ed cc pd (by decide) st0
  exact ⟨V,l,by omega,a⟩
 theorem uCCU (f:Frame S 1024 2048 Hi Lo p) {d c:ℕ}
-  (ed:S.e.natDegree=d) (cc:d+max d p.natDegree≤ c) (pd:p.natDegree<64)
+  (ed:S.e.natDegree=d) (cc:d+max d p.natDegree<= c) (pd:p.natDegree<64)
   (dt:S.U.natDegree=1024*S.e.natDegree+1024):
-  ∃ V:ℕ,64≤ V∧V≤960∧Axis S 1 (2*1024) c (d+2*(1024*d)) V:=by
- have hd:(Hi).natDegree≤2048:=ujC η high8 11 (by decide)
+  ∃ V:ℕ,64<= V/\V<=960/\Axis S 1 (2*1024) c (d+2*(1024*d)) V:=by
+ have hd:(Hi).natDegree<=2048:=ujC η high8 11 (by decide)
  have st:=f.start (ueW η high8) hd (wH8 η) 2
  have st1:=f.reduce (ueW η low8) dt 1 (by decide)
   (wL8_1 η) 1024 st (by decide) (by decide) (by
@@ -2524,7 +2496,7 @@ theorem uCCU (f:Frame S 1024 2048 Hi Lo p) {d c:ℕ}
 end
 section
 local notation "Ix" => Fin 4 ⊕ Fin 3
-private def u4C:Ix→List BF64:=
+private def u4C:Ix->List BF64:=
  Sum.elim ![[elt 3588624828873588184,elt 5169134972333140334,elt 16971389588830080728,elt 11792631485743486955,elt 10386046512210650852,elt 14995553081382800438,elt 17800498664020636800],[elt 13767561714091501299,elt 14768566523668399931,elt 2893516192924277633,elt 6311834781500111559,elt 15623191972071181581,elt 17971181085661819073,elt 11520655424634289050],[elt 14872057499024389787,elt 1024833062310412998,elt 3140663442048161407,elt 10160225335214557839,elt 4734591189661903525,elt 5352982608075774690,elt 15020282345682843249],[elt 14218218244273931882,elt 14052713436980921650,elt 6817704813838100578,elt 17894702517007483437,elt 4119777309342711676,elt 9879751955386482975,elt 15704366526159270244]] ![[elt 7267308637626284011,elt 13260422829945667220,elt 8710237627475597,elt 5538646643823027305,elt 5305620909273797320,elt 16525301714034602818,elt 17362734454545539582],[elt 6449247061280614815,elt 5656250260250526002,elt 2728594588782144646,elt 6462756218582892302,elt 16559308753804588182,elt 1107523507961879035,elt 17352033092534914529],[elt 5468574900411099338,elt 8972921183576353376,elt 13778192495888343646,elt 10115447652774329872,elt 7962445016656765021,elt 17672100388916833072,elt 10032844236630593256]]
 private def uBf1:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369,elt 2627256842609167987,elt 16505615542411941983,elt 2605943247650469149]
 private theorem u6W:labels 3 2 low8 high8 (Sum.inl 0)=uBf1:=by
@@ -2550,94 +2522,94 @@ private theorem u6c:labels 3 2 low8 high8 (Sum.inr 2)=uBf7:=by
 private theorem uDI3: ∀ t:Ix,
   dot 3 (u4C (Sum.inl 0)) (labels 3 2 low8 high8 t)=if (Sum.inl 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[u6W];decide +kernel
- ·erw[u6X];decide +kernel
- ·erw[u6Y];decide +kernel
- ·erw[u6Z];decide +kernel
- ·erw[u6a];decide +kernel
- ·erw[u6b];decide +kernel
- ·erw[u6c];decide +kernel
+ .erw[u6W];decide +kernel
+ .erw[u6X];decide +kernel
+ .erw[u6Y];decide +kernel
+ .erw[u6Z];decide +kernel
+ .erw[u6a];decide +kernel
+ .erw[u6b];decide +kernel
+ .erw[u6c];decide +kernel
 private theorem uDI4: ∀ t:Ix,
   dot 3 (u4C (Sum.inl 1)) (labels 3 2 low8 high8 t)=if (Sum.inl 1)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[u6W];decide +kernel
- ·erw[u6X];decide +kernel
- ·erw[u6Y];decide +kernel
- ·erw[u6Z];decide +kernel
- ·erw[u6a];decide +kernel
- ·erw[u6b];decide +kernel
- ·erw[u6c];decide +kernel
+ .erw[u6W];decide +kernel
+ .erw[u6X];decide +kernel
+ .erw[u6Y];decide +kernel
+ .erw[u6Z];decide +kernel
+ .erw[u6a];decide +kernel
+ .erw[u6b];decide +kernel
+ .erw[u6c];decide +kernel
 private theorem uDI5: ∀ t:Ix,
   dot 3 (u4C (Sum.inl 2)) (labels 3 2 low8 high8 t)=if (Sum.inl 2)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[u6W];decide +kernel
- ·erw[u6X];decide +kernel
- ·erw[u6Y];decide +kernel
- ·erw[u6Z];decide +kernel
- ·erw[u6a];decide +kernel
- ·erw[u6b];decide +kernel
- ·erw[u6c];decide +kernel
+ .erw[u6W];decide +kernel
+ .erw[u6X];decide +kernel
+ .erw[u6Y];decide +kernel
+ .erw[u6Z];decide +kernel
+ .erw[u6a];decide +kernel
+ .erw[u6b];decide +kernel
+ .erw[u6c];decide +kernel
 private theorem uDI6: ∀ t:Ix,
   dot 3 (u4C (Sum.inl 3)) (labels 3 2 low8 high8 t)=if (Sum.inl 3)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[u6W];decide +kernel
- ·erw[u6X];decide +kernel
- ·erw[u6Y];decide +kernel
- ·erw[u6Z];decide +kernel
- ·erw[u6a];decide +kernel
- ·erw[u6b];decide +kernel
- ·erw[u6c];decide +kernel
+ .erw[u6W];decide +kernel
+ .erw[u6X];decide +kernel
+ .erw[u6Y];decide +kernel
+ .erw[u6Z];decide +kernel
+ .erw[u6a];decide +kernel
+ .erw[u6b];decide +kernel
+ .erw[u6c];decide +kernel
 private theorem uDI7: ∀ t:Ix,
   dot 3 (u4C (Sum.inr 0)) (labels 3 2 low8 high8 t)=if (Sum.inr 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[u6W];decide +kernel
- ·erw[u6X];decide +kernel
- ·erw[u6Y];decide +kernel
- ·erw[u6Z];decide +kernel
- ·erw[u6a];decide +kernel
- ·erw[u6b];decide +kernel
- ·erw[u6c];decide +kernel
+ .erw[u6W];decide +kernel
+ .erw[u6X];decide +kernel
+ .erw[u6Y];decide +kernel
+ .erw[u6Z];decide +kernel
+ .erw[u6a];decide +kernel
+ .erw[u6b];decide +kernel
+ .erw[u6c];decide +kernel
 private theorem uDI8: ∀ t:Ix,
   dot 3 (u4C (Sum.inr 1)) (labels 3 2 low8 high8 t)=if (Sum.inr 1)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[u6W];decide +kernel
- ·erw[u6X];decide +kernel
- ·erw[u6Y];decide +kernel
- ·erw[u6Z];decide +kernel
- ·erw[u6a];decide +kernel
- ·erw[u6b];decide +kernel
- ·erw[u6c];decide +kernel
+ .erw[u6W];decide +kernel
+ .erw[u6X];decide +kernel
+ .erw[u6Y];decide +kernel
+ .erw[u6Z];decide +kernel
+ .erw[u6a];decide +kernel
+ .erw[u6b];decide +kernel
+ .erw[u6c];decide +kernel
 private theorem uDI9: ∀ t:Ix,
   dot 3 (u4C (Sum.inr 2)) (labels 3 2 low8 high8 t)=if (Sum.inr 2)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[u6W];decide +kernel
- ·erw[u6X];decide +kernel
- ·erw[u6Y];decide +kernel
- ·erw[u6Z];decide +kernel
- ·erw[u6a];decide +kernel
- ·erw[u6b];decide +kernel
- ·erw[u6c];decide +kernel
+ .erw[u6W];decide +kernel
+ .erw[u6X];decide +kernel
+ .erw[u6Y];decide +kernel
+ .erw[u6Z];decide +kernel
+ .erw[u6a];decide +kernel
+ .erw[u6b];decide +kernel
+ .erw[u6c];decide +kernel
 variable {F:Type} [Field F] [CharP F 2] {S:Source F} {p:F[X]}
 theorem rank81 (η:BF64 →+* F)
   (f:Frame S 1024 2048 (linear η high8) (linear η low8) p)
-  (e0:S.e.natDegree=0) (dp:p.natDegree≤1):Cut S 128:=by
+  (e0:S.e.natDegree=0) (dp:p.natDegree<=1):Cut S 128:=by
  have t:=f.top
  have d:=f.jd
  apply u1d η low8 high8 3 2 7 6 3 10 f e0 (by omega)
   (by omega) (by omega) (by omega) (by decide) u4C
- ·rintro (i|i)<;>fin_cases i<;>decide
+ .rintro (i|i)<;>fin_cases i<;>decide
  rintro (i|i)<;>fin_cases i
- ·exact uDI3
- ·exact uDI4
- ·exact uDI5
- ·exact uDI6
- ·exact uDI7
- ·exact uDI8
- ·exact uDI9
+ .exact uDI3
+ .exact uDI4
+ .exact uDI5
+ .exact uDI6
+ .exact uDI7
+ .exact uDI8
+ .exact uDI9
 end
 section
 local notation "Ix" => Fin 2 ⊕ Fin 2
-private def uvg:Ix→List BF64:=
+private def uvg:Ix->List BF64:=
  Sum.elim ![[elt 17667960874858998651,elt 10222163192008529290,elt 566900593965011653,elt 12335971137544215713],[elt 7595817283527586272,elt 5305454126669465531,elt 14476824895346066785,elt 17300480422021242606]] ![[elt 8827010858862947841,elt 14673720135696365510,elt 221557620987993063,elt 17666297574205994482],[elt 4004104384764102944,elt 447037324403372686,elt 15623481589688944599,elt 11798349003050982099]]
 private def uAa1:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369,elt 2627256842609167987,elt 16505615542411941983,elt 2605943247650469149]
 private theorem uxy:labels 1 1 low8 high8 (Sum.inl 0)=uAa1:=by
@@ -2654,110 +2626,110 @@ private theorem ux2:labels 1 1 low8 high8 (Sum.inr 1)=uAa4:=by
 private theorem uDJA: ∀ t:Ix,
   dot 3 (uvg (Sum.inl 0)) (labels 1 1 low8 high8 t)=if (Sum.inl 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[uxy];decide +kernel
- ·erw[uxz];decide +kernel
- ·erw[ux1];decide +kernel
- ·erw[ux2];decide +kernel
+ .erw[uxy];decide +kernel
+ .erw[uxz];decide +kernel
+ .erw[ux1];decide +kernel
+ .erw[ux2];decide +kernel
 private theorem uDJB: ∀ t:Ix,
   dot 3 (uvg (Sum.inl 1)) (labels 1 1 low8 high8 t)=if (Sum.inl 1)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[uxy];decide +kernel
- ·erw[uxz];decide +kernel
- ·erw[ux1];decide +kernel
- ·erw[ux2];decide +kernel
+ .erw[uxy];decide +kernel
+ .erw[uxz];decide +kernel
+ .erw[ux1];decide +kernel
+ .erw[ux2];decide +kernel
 private theorem uDJC: ∀ t:Ix,
   dot 3 (uvg (Sum.inr 0)) (labels 1 1 low8 high8 t)=if (Sum.inr 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[uxy];decide +kernel
- ·erw[uxz];decide +kernel
- ·erw[ux1];decide +kernel
- ·erw[ux2];decide +kernel
+ .erw[uxy];decide +kernel
+ .erw[uxz];decide +kernel
+ .erw[ux1];decide +kernel
+ .erw[ux2];decide +kernel
 private theorem uDJD: ∀ t:Ix,
   dot 3 (uvg (Sum.inr 1)) (labels 1 1 low8 high8 t)=if (Sum.inr 1)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[uxy];decide +kernel
- ·erw[uxz];decide +kernel
- ·erw[ux1];decide +kernel
- ·erw[ux2];decide +kernel
+ .erw[uxy];decide +kernel
+ .erw[uxz];decide +kernel
+ .erw[ux1];decide +kernel
+ .erw[ux2];decide +kernel
 variable {F:Type} [Field F] [CharP F 2] {S:Source F} {p:F[X]}
 theorem rank82 (η:BF64 →+* F)
   (f:Frame S 1024 2048 (linear η high8) (linear η low8) p)
-  (e0:S.e.natDegree=0) (dp:p.natDegree≤2):Cut S 512:=by
+  (e0:S.e.natDegree=0) (dp:p.natDegree<=2):Cut S 512:=by
  have t:=f.top
  have d:=f.jd
  apply u1d η low8 high8 1 1 9 3 3 10 f e0 (by omega)
   (by omega) (by omega) (by omega) (by decide) uvg
- ·rintro (i|i)<;>fin_cases i<;>decide
+ .rintro (i|i)<;>fin_cases i<;>decide
  rintro (i|i)<;>fin_cases i
- ·exact uDJA
- ·exact uDJB
- ·exact uDJC
- ·exact uDJD
+ .exact uDJA
+ .exact uDJB
+ .exact uDJC
+ .exact uDJD
 end
 section
 variable {F:Type} [Field F] [CharP F 2] {S:Source F} {p:F[X]} (η:BF64 →+* F)
 local notation "Lo" => (linear η low8)
 local notation "Hi" => (linear η high8)
 private theorem uBVt (f:Frame S 1024 2048 Hi Lo p)
-  (lo:1≤ S.e.natDegree) (hi:S.e.natDegree≤1)
+  (lo:1<= S.e.natDegree) (hi:S.e.natDegree<=1)
   (dt:S.U.natDegree=1024*S.e.natDegree+512):Cut S 480:=by
  have t:=f.top
- have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤2:=by omega
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=2:=by omega
  obtain ⟨u,v⟩:=f.axes rfl dt cc
  obtain ⟨V,lV,uV,w⟩:=uAum η f rfl cc (by omega) dt
  apply grid u v w 8 3 1 63 56 _ (by decide)
   (by rw[f.len];decide)
- ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+ .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  have hk:k.val=0∨k.val=1:=by omega
-  have hk':k'.val=0∨k'.val=1:=by omega
+  have hk:k.val=0\/k.val=1:=by omega
+  have hk':k'.val=0\/k'.val=1:=by omega
   rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
    simp only[hk,hk',zero_mul,one_mul] at eq<;>ext<;>dsimp only<;>omega
- ·omega
- ·decide
+ .omega
+ .decide
 private theorem uBVs (f:Frame S 1024 2048 Hi Lo p)
-  (lo:1≤ S.e.natDegree) (hi:S.e.natDegree≤1)
+  (lo:1<= S.e.natDegree) (hi:S.e.natDegree<=1)
   (dt:S.U.natDegree=1024*S.e.natDegree+1024):Cut S 880:=by
  have t:=f.top
- have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤3:=by omega
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=3:=by omega
  obtain ⟨u,v⟩:=f.axes rfl dt cc
  obtain ⟨V,lV,uV,w⟩:=uCCU η f rfl cc (by omega) dt
  apply grid u v w 6 1 1 63 21 _ (by decide)
   (by rw[f.len];decide)
- ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+ .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  have hk:k.val=0∨k.val=1:=by omega
-  have hk':k'.val=0∨k'.val=1:=by omega
+  have hk:k.val=0\/k.val=1:=by omega
+  have hk':k'.val=0\/k'.val=1:=by omega
   rcases hk with hk|hk<;>rcases hk' with hk'|hk' <;>
    simp only[hk,hk',zero_mul,one_mul] at eq<;>ext<;>dsimp only<;>omega
- ·omega
- ·decide
+ .omega
+ .decide
 private theorem uBVu (f:Frame S 1024 2048 Hi Lo p)
-  (lo:2≤ S.e.natDegree) (hi:S.e.natDegree≤2)
+  (lo:2<= S.e.natDegree) (hi:S.e.natDegree<=2)
   (dt:S.U.natDegree=1024*S.e.natDegree+512):Cut S 1600:=by
  have t:=f.top
- have cc:S.e.natDegree+max S.e.natDegree p.natDegree≤4:=by omega
+ have cc:S.e.natDegree+max S.e.natDegree p.natDegree<=4:=by omega
  obtain ⟨u,v⟩:=f.axes rfl dt cc
  apply grid u v (flat S) 1 3 0 511 7 _ (by decide)
   (by rw[f.len];decide)
- ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+ .rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
   ext<;>dsimp only<;>omega
- ·omega
- ·decide
+ .omega
+ .decide
 theorem uBW3 (f:Frame S 1024 2048 Hi Lo p) (u:S.U.natDegree=1536):
-  S.e.natDegree=1∧Cut S 480:=by
+  S.e.natDegree=1/\Cut S 480:=by
  have:=f.top
  exact ⟨by omega,uBVt η f (by omega) (by omega) (by omega)⟩
 theorem uBW4 (f:Frame S 1024 2048 Hi Lo p) (u:S.U.natDegree=2048):
   Cut S 880:=by
  have:=f.top
  by_cases ed:S.e.natDegree=0
- ·obtain ⟨r,hr,q,hq,dq,uq⟩:=rank82 η f ed (by omega)
+ .obtain ⟨r,hr,q,hq,dq,uq⟩:=rank82 η f ed (by omega)
   exact ⟨r,hr,q,hq,by omega,uq⟩
  exact uBVs η f (by omega) (by omega) (by omega)
 theorem uBW5 (f:Frame S 1024 2048 Hi Lo p) (u:S.U.natDegree=2560):
-  S.e.natDegree=2∧Cut S 1600:=by
+  S.e.natDegree=2/\Cut S 1600:=by
  have:=f.top
  exact ⟨by omega,uBVu η f (by omega) (by omega) (by omega)⟩
 end
@@ -2767,9 +2739,9 @@ open Polynomial ubl
 local notation (priority := high) "X" => Polynomial.X
 local notation "emb" => (algebraMap BF64 Fld)
 def low9:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369,elt 2627256842609167987,elt 16505615542411941983,elt 2605943247650469149,elt 6281003321732852859]
-theorem u4E : low9.length ≤ 10+1 ∧ atIndex low9 10 ≠ 0 := by decide +kernel
+theorem u4E : low9.length <= 10+1 /\ atIndex low9 10 ≠ 0 := by decide +kernel
 def high9:List BF64:=[elt 12238678262416052052,elt 4434217453538490520,elt 14863800344385871798,elt 831718630394178969,elt 15588305590881227224,elt 14402229958428825785,elt 6916148002011163310,elt 13931752214822562026,elt 868989363384747198,elt 6105703808822424813,1]
-theorem uAsz : high9.length ≤ 10+1 ∧ atIndex high9 10 ≠ 0 := by decide +kernel
+theorem uAsz : high9.length <= 10+1 /\ atIndex high9 10 ≠ 0 := by decide +kernel
 private theorem uDJv:row21=plus low9 (shift 11 high9):=by decide +kernel
 theorem split9:Ndom=linear emb low9+(linear emb high9)^(2^11):=by
  have t:=tower_eq (φ:=C) 21 le_rfl (X:Fld[X])
@@ -2841,7 +2813,7 @@ end ProximityPrize.SubmissionBinaryLower.ucw
 namespace ProximityPrize.SubmissionBinaryLower.ucG
 open Polynomial ucw
 local notation "Ix" => Fin 2 ⊕ Fin 3
-private def utZ:Ix→List BF64:=
+private def utZ:Ix->List BF64:=
  Sum.elim ![[elt 14943414790241983043,elt 9678200114328713996,elt 12165346537347089041,elt 13517365985709969938,elt 7594455597225043027],[elt 8078993282897727215,elt 10304786536638588792,elt 4714285595706218962,elt 9281303366966958590,elt 12388728238473782000]] ![[elt 14925935544483551346,elt 17416631816040880364,elt 16526701197067976076,elt 298331657196516569,elt 11144918135274077190],[elt 14086827018131592007,elt 16607943474620175258,elt 13396899446897285682,elt 15871985637246531712,elt 1255416619765575848],[elt 15192246823412035097,elt 1517506637905838187,elt 3625338510154865795,elt 8633734311472575656,elt 18313121798313150136]]
 private def uAa5:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369,elt 2627256842609167987,elt 16505615542411941983,elt 2605943247650469149,elt 6281003321732852859]
 private theorem uvY:labels 1 2 low9 high9 (Sum.inl 0)=uAa5:=by
@@ -2861,58 +2833,58 @@ private theorem uvc:labels 1 2 low9 high9 (Sum.inr 2)=uAa9:=by
 private theorem uDJE: ∀ t:Ix,
   dot 3 (utZ (Sum.inl 0)) (labels 1 2 low9 high9 t)=if (Sum.inl 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[uvY];decide +kernel
- ·erw[uvZ];decide +kernel
- ·erw[uva];decide +kernel
- ·erw[uvb];decide +kernel
- ·erw[uvc];decide +kernel
+ .erw[uvY];decide +kernel
+ .erw[uvZ];decide +kernel
+ .erw[uva];decide +kernel
+ .erw[uvb];decide +kernel
+ .erw[uvc];decide +kernel
 private theorem uDJF: ∀ t:Ix,
   dot 3 (utZ (Sum.inl 1)) (labels 1 2 low9 high9 t)=if (Sum.inl 1)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[uvY];decide +kernel
- ·erw[uvZ];decide +kernel
- ·erw[uva];decide +kernel
- ·erw[uvb];decide +kernel
- ·erw[uvc];decide +kernel
+ .erw[uvY];decide +kernel
+ .erw[uvZ];decide +kernel
+ .erw[uva];decide +kernel
+ .erw[uvb];decide +kernel
+ .erw[uvc];decide +kernel
 private theorem uDJG: ∀ t:Ix,
   dot 3 (utZ (Sum.inr 0)) (labels 1 2 low9 high9 t)=if (Sum.inr 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[uvY];decide +kernel
- ·erw[uvZ];decide +kernel
- ·erw[uva];decide +kernel
- ·erw[uvb];decide +kernel
- ·erw[uvc];decide +kernel
+ .erw[uvY];decide +kernel
+ .erw[uvZ];decide +kernel
+ .erw[uva];decide +kernel
+ .erw[uvb];decide +kernel
+ .erw[uvc];decide +kernel
 private theorem uDJH: ∀ t:Ix,
   dot 3 (utZ (Sum.inr 1)) (labels 1 2 low9 high9 t)=if (Sum.inr 1)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[uvY];decide +kernel
- ·erw[uvZ];decide +kernel
- ·erw[uva];decide +kernel
- ·erw[uvb];decide +kernel
- ·erw[uvc];decide +kernel
+ .erw[uvY];decide +kernel
+ .erw[uvZ];decide +kernel
+ .erw[uva];decide +kernel
+ .erw[uvb];decide +kernel
+ .erw[uvc];decide +kernel
 private theorem uDJI: ∀ t:Ix,
   dot 3 (utZ (Sum.inr 2)) (labels 1 2 low9 high9 t)=if (Sum.inr 2)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[uvY];decide +kernel
- ·erw[uvZ];decide +kernel
- ·erw[uva];decide +kernel
- ·erw[uvb];decide +kernel
- ·erw[uvc];decide +kernel
+ .erw[uvY];decide +kernel
+ .erw[uvZ];decide +kernel
+ .erw[uva];decide +kernel
+ .erw[uvb];decide +kernel
+ .erw[uvc];decide +kernel
 variable {F:Type} [Field F] [CharP F 2] {S:Source F} {p:F[X]}
 theorem rank91 (η:BF64 →+* F)
   (f:Frame S 2048 1024 (linear η high9) (linear η low9) p)
-  (e0:S.e.natDegree=0) (dp:p.natDegree≤1):Cut S 256:=by
+  (e0:S.e.natDegree=0) (dp:p.natDegree<=1):Cut S 256:=by
  have t:=f.top
  have d:=f.jd
  apply u1d η low9 high9 1 2 8 4 3 11 f e0 (by omega)
   (by omega) (by omega) (by omega) (by decide) utZ
- ·rintro (i|i)<;>fin_cases i<;>decide
+ .rintro (i|i)<;>fin_cases i<;>decide
  rintro (i|i)<;>fin_cases i
- ·exact uDJE
- ·exact uDJF
- ·exact uDJG
- ·exact uDJH
- ·exact uDJI
+ .exact uDJE
+ .exact uDJF
+ .exact uDJG
+ .exact uDJH
+ .exact uDJI
 end ProximityPrize.SubmissionBinaryLower.ucG
 end
 end UnitGroupOfTerminalJetRank9144

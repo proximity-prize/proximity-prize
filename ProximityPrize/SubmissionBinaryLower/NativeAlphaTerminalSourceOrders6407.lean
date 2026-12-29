@@ -50,7 +50,7 @@ theorem NativeAlphaData.TerminalData.source_orders {D:ubN} {s:ubh D}
   let g:=ord x (ext (planeMap (A.secondG B)))
   let zd:=ord x (ext (planeMap B.den))
   let zz:=ord x (ext (planeMap (alphaY (C A.eta) B.num B.den)))
-  (g=0∨zd=0)∧(0< zd→ zz=0)∧(M=0→0< g→ zz=0):=by
+  (g=0\/zd=0)/\(0< zd-> zz=0)/\(M=0->0< g-> zz=0):=by
  let a:=(A.secondG B).map jK
  let b:=B.den.map jK
  let source:=(alphaY (C A.eta) B.num B.den).map jK
@@ -75,24 +75,24 @@ theorem NativeAlphaData.TerminalData.source_orders {D:ubN} {s:ubh D}
    eval_mul,eval_pow,eval_add,eval_C] using e
  dsimp only
  simp only[ucj]
- change ((a.rootMultiplicity x:ℤ)=0∨(b.rootMultiplicity x:ℤ)=0) ∧
-  (0<(b.rootMultiplicity x:ℤ)→(source.rootMultiplicity x:ℤ)=0) ∧
-  ((M.rootMultiplicity x:ℤ)=0→0<(a.rootMultiplicity x:ℤ)→(source.rootMultiplicity x:ℤ)=0)
+ change ((a.rootMultiplicity x:ℤ)=0\/(b.rootMultiplicity x:ℤ)=0) /\
+  (0<(b.rootMultiplicity x:ℤ)->(source.rootMultiplicity x:ℤ)=0) /\
+  ((M.rootMultiplicity x:ℤ)=0->0<(a.rootMultiplicity x:ℤ)->(source.rootMultiplicity x:ℤ)=0)
  have z (h:source.eval x≠0):(source.rootMultiplicity x:ℤ)=0:=by rw[rootMultiplicity_eq_zero h,Nat.cast_zero]
  constructor
- ·by_cases ar:a.eval x=0
-  ·right
+ .by_cases ar:a.eval x=0
+  .right
    rw[rootMultiplicity_eq_zero (no_common ar),Nat.cast_zero]
-  ·left
+  .left
    rw[rootMultiplicity_eq_zero ar,Nat.cast_zero]
  constructor
- ·intro b0
+ .intro b0
   have br:b.eval x=0:=(rootMultiplicity_pos bn).mp (by exact_mod_cast b0)
   apply z
   intro sr
   rw[br,sr,zero_pow (by decide:(4:ℕ)≠0),mul_zero,mul_zero,zero_add] at eq
   exact no_common (by by_contra nx;exact pow_ne_zero 4 nx eq.symm) br
- ·intro me g0
+ .intro me g0
   have me':M.eval x≠0:=by
    intro Mr
    have u:=(rootMultiplicity_pos Mn).mpr Mr

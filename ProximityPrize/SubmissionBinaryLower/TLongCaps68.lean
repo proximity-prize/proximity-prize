@@ -25,8 +25,8 @@ variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 open ucw
 local notation "emb" => (algebraMap BF64 K)
 theorem u26 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) :
- ord x (ext (planeMap (A.secondG B)))=0 →
- (ucY D x=1 ∨ udQ D x=1) →
+ ord x (ext (planeMap (A.secondG B)))=0 ->
+ (ucY D x=1 \/ udQ D x=1) ->
  ord x (ext (A.terminalY B))=0:=by
  obtain ⟨kind,atSite⟩:=ujT D input.cap x
  obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
@@ -43,7 +43,6 @@ theorem u26 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) :
 end
 end ProximityPrize.SubmissionBinaryLower.T60
 end UnitTSourceMin67
-
 section UnitTLongCaps68
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open ucl
@@ -69,7 +68,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.T60
 end UnitTLongCaps68
 end ProofsTLongCaps68
-
 section ProofsTSharp68
 section UnitTPolar67
 namespace ProximityPrize.SubmissionBinaryLower.T60
@@ -90,15 +88,13 @@ local notation "ext" => extend (algebraMap K L)
 variable {D:ubN} {s:ubh D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-/-- A positive difference away from the second numerator costs at least
-two orders of the leading coefficient at any site without a polar allowance. -/
 theorem uAkI {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  (p:TerminalPointRows kind n) (g:n.secondNumerator=0) :
- n.secondNumerator-n.firstDirection≤0 ∨ 1≤kind.lowAllowance ∨ 2≤n.leading:=by
- by_cases hi:1≤kind.lowAllowance
- ·exact .inr (.inl hi)
+ n.secondNumerator-n.firstDirection<=0 \/ 1<=kind.lowAllowance \/ 2<=n.leading:=by
+ by_cases hi:1<=kind.lowAllowance
+ .exact .inr (.inl hi)
  have h0:kind.lowAllowance=0:=by clear * - hi; cases kind <;>norm_num [TerminalSiteKind.lowAllowance] at *
- have wi: n.secondNumerator-n.firstDirection≤
+ have wi: n.secondNumerator-n.firstDirection<=
     2*n.terminalDenominator+n.finalSource+kind.lowAllowance:=(ul6 p g).2.2.2.1
  have pos:=p.uiX
  have gf:=p.first_numerator_nonneg
@@ -116,9 +112,9 @@ theorem uAkI {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  clear p
  omega
 theorem uBBw (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) :
- ord x (ext (planeMap (A.secondG B)))=0 →
- ord x (ext (planeMap (A.secondG B)))-ord x (ext R)≤0 ∨
-  1≤ucY D x ∨ 2≤ord x (ext (planeMap (D.gj 2))) :=by
+ ord x (ext (planeMap (A.secondG B)))=0 ->
+ ord x (ext (planeMap (A.secondG B)))-ord x (ext R)<=0 \/
+  1<=ucY D x \/ 2<=ord x (ext (planeMap (D.gj 2))) :=by
  obtain ⟨kind,atSite⟩:=ujT D input.cap x
  obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
   input.Tn input.norm input.width input.cap input.primitive x atSite
@@ -127,7 +123,6 @@ theorem uBBw (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) :
 end
 end ProximityPrize.SubmissionBinaryLower.T60
 end UnitTPolar67
-
 section UnitTSharp68
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open ucl
@@ -153,7 +148,7 @@ private theorem red68 (A:NativeAlphaData s p q R T) :
  let inv:=C A.gamma⁻¹
  have unit:inv*C A.gamma=1:=by
   unfold inv
-  rw[←C_mul,inv_mul_cancel₀ A.gamma_ne,map_one]
+  rw[<-C_mul,inv_mul_cancel₀ A.gamma_ne,map_one]
  refine ⟨u*inv,v-u*inv*A.nu,?_⟩
  unfold NativeAlphaData.G alphaG
  calc
@@ -161,8 +156,8 @@ private theorem red68 (A:NativeAlphaData s p q R T) :
   _=_:=by rw[unit,mul_one,h]
 local notation "jK" => (algebraMap K L)
 private theorem uCCD (A:NativeAlphaData s p q R T) (x:L) :
-  ord x (ext (planeMap Ndom))=0 →
-  0<ord x (ext (planeMap A.G)) →
+  ord x (ext (planeMap Ndom))=0 ->
+  0<ord x (ext (planeMap A.G)) ->
   ord x (ext (planeMap A.Y))=0:=by
  let a:=A.G.map jK
  let b:=A.layer.den.map jK
@@ -199,25 +194,23 @@ private theorem uCCD (A:NativeAlphaData s p q R T) (x:L) :
  intro se
  rw[ge,se,zero_pow (by decide:(4:ℕ)≠0),mul_zero,add_zero] at eq
  exact mul_ne_zero me (pow_ne_zero 4 (no_common ge)) eq
-/-- A simple pole at a unit of the middle coefficient would give a pole
-of the derivative of their product, which is a polynomial. -/
 private theorem uCXN (s:ubh D) (x:L) (y:K)
   (bn:D.gj 1≠0) (vn:ext (planeValue s+planeMap (C y))≠0)
   (vo:ord x (ext (planeValue s+planeMap (C y)))= -1) :
-  1≤ord x (ext (planeMap (D.gj 1))) :=by
+  1<=ord x (ext (planeMap (D.gj 1))) :=by
  have b:ext (planeMap (D.gj 1))≠0:=extend_ne (plane_ne bn)
- have b0:0≤ord x (ext (planeMap (D.gj 1))):=by rw[ucj];positivity
+ have b0:0<=ord x (ext (planeMap (D.gj 1))):=by rw[ucj];positivity
  apply uAVu x b vn b0 (by decide : (0:ℤ)<1) (by decide) vo
  right
- rw[←map_mul,uh8,mul_add,←map_mul,ufR,
-  us8,ufU,←map_add,ucj]
+ rw[<-map_mul,uh8,mul_add,<-map_mul,ufR,
+  us8,ufU,<-map_add,ucj]
  positivity
 private theorem uDbF {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  (p:TerminalPointRows kind n) (ho:kind.isNode=0)
- (outside:0<n.firstNumerator → n.initialSource=0)
+ (outside:0<n.firstNumerator -> n.initialSource=0)
  (kg:1<n.determinantRoot) (r:2*n.terminalDenominator+n.finalSource=1)
  (g:n.secondNumerator=0) (w:n.secondNumerator-n.firstDirection=1) :
- n.leading=2 ∧ n.middle=0 ∧ n.wronskianOrder=1:=by
+ n.leading=2 /\ n.middle=0 /\ n.wronskianOrder=1:=by
  have hi:kind.lowAllowance=0:=by
   clear * - ho
   cases kind<;>norm_num[TerminalSiteKind.lowAllowance,TerminalSiteKind.isNode] at *
@@ -244,19 +237,17 @@ private theorem uDbF {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  have low:=p.quartic_limit
  have lead:=p.quartic_first
  clear p
- obtain ⟨ha,hG⟩:n.leading=2∧n.firstNumerator=0:=by
+ obtain ⟨ha,hG⟩:n.leading=2/\n.firstNumerator=0:=by
   clear low lead pe m mn
   omega
  have hm:0<n.effectivePole:=by omega
  have he:=lead hm
  omega
-/-- A simple denominator contribution at a zero of the final source
-away from the numerator cannot give the unit charge at a large root. -/
 theorem uAB1 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) :
  let g:=ord x (ext (planeMap (A.secondG B)))
  let w:=g-ord x (ext R)
  let u:=2*ord x (ext (A.terminalD B))+ord x (ext (A.terminalY B))
- g=0 → u=1 → w=1 → ord x (ext A.terminalK)≤1:=by
+ g=0 -> u=1 -> w=1 -> ord x (ext A.terminalK)<=1:=by
  intro g w u hg hu hw
  by_contra! hk
  obtain ⟨kind,site⟩:=ujT D input.cap x
@@ -268,9 +259,9 @@ theorem uAB1 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) :
  change n.secondNumerator-n.firstDirection=1 at hw
  change 1<n.determinantRoot at hk
  have ho:kind.isNode=0:=by
-  have he:kind.isNode=0∨kind.isNode=1:=by cases kind<;>decide
+  have he:kind.isNode=0\/kind.isNode=1:=by cases kind<;>decide
   rcases he with h|h
-  ·exact h
+  .exact h
   have hz:=t.originY1 h
   change n.finalSource=(if 0<n.secondNumerator then 1 else 0) at hz
   rw[if_neg (by clear * - hg;omega)] at hz
@@ -287,7 +278,7 @@ theorem uAB1 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) :
   omega
  have ye:ord x (ext (planeMap (alphaY (C A.eta) B.num B.den)))=1:=by
   have e:=t.second_source_simple
-  change n.finalSource=0∨n.finalSource=1 at e
+  change n.finalSource=0\/n.finalSource=1 at e
   change n.finalSource=1
   clear * - hu e
   omega
@@ -295,7 +286,6 @@ theorem uAB1 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) :
   uAil A B input.p0 input.bn input.qn r input.p2 input.q2 input.r2
    data.R_ne input.Tn data input.norm input.width input.cap input.primitive x
  have iz:ucY D x=0:=by clear * - st me om;omega
-
  let a₀:=ext (planeMap (D.gj 2))
  let H:=ext ((D.f1.map planeMap).eval (planeValue s))
  let N:=ext (planeMap Ndom)
@@ -331,19 +321,18 @@ theorem uAB1 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) :
   omega
  change -(max (ord x a₀ + 3*ucY D x)
    (max (4*M+4*ucY D x-d)
-    (2*M+ord x a₀+2*ucY D x-(ord x (ext (planeMap (D.gj 1)))-d))))≤ord x W at wl
+    (2*M+ord x a₀+2*ucY D x-(ord x (ext (planeMap (D.gj 1)))-d))))<=ord x W at wl
  change ord x a₀=2 at a
  rw[v3,iz,a] at wl
  have hh:M=1:=by
-  change (M+1)/2>ord x (ext (planeMap q))-M →
+  change (M+1)/2>ord x (ext (planeMap q))-M ->
     ord x (ext (planeMap q))-M-ucY D x-ord x a₀=2*ord x (ext R) at polar
   clear * - wl b me om iz q1 mq mp polar a rr
   omega
  obtain ⟨vn,vo⟩:=pos (by rw[hh];decide)
- have bp:=uCXN s x y input.bn vn (by rw[vo,iz,hh,←me,om];decide)
+ have bp:=uCXN s x y input.bn vn (by rw[vo,iz,hh,<-me,om];decide)
  clear * - bp om b
  omega
-
 end
 end ProximityPrize.SubmissionBinaryLower.T60
 end UnitTSharp68

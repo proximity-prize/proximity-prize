@@ -29,8 +29,8 @@ theorem ukF {D:ubN} (S:ubh D)
   unfold udG
   rw[mul_comm ((planeMap Ndom)^2),div_mul_cancel₀ _ (pow_ne_zero _ mn)]
  have z:=u4q S (planeMap p) (planeMap q) (planeMap r) (planeMap Ndom)
-  (udG p q r) (by rw[←map_pow,p2]) (by rw[←map_pow,q2])
-  (by rw[←map_pow,r2]) e
+  (udG p q r) (by rw[<-map_pow,p2]) (by rw[<-map_pow,q2])
+  (by rw[<-map_pow,r2]) e
  intro h
  simp only[h,zero_pow (by decide:(2:ℕ)≠0),mul_zero] at z
  exact mul_ne_zero (pow_ne_zero 2 (nz _ (mt (uhb _).mp S.hp)))
@@ -49,13 +49,13 @@ private theorem uDGB {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
   q*v^2+r=M^2*(O*R^2+q*T^2):=by
  let H:=a*v^4+b*v^2+c
  have qf:q^2=lam*f+M*O^2:=by
-  rw[←qd,ab,ugO,Md,Mf]
+  rw[<-qd,ab,ugO,Md,Mf]
  have e₁:rationalDerivative (b*H)=(q*v^2+r)^2:=by
   have e:b*H=(a*b)*v^4+b^2*v^2+b*c:=by unfold H;ring
   rw[e,ufR,ufR,ugO (a*b) _,
    ugO (b^2) _,u5L,uhJ,
    uhJ,qd,rd,mul_zero,zero_mul,mul_zero,add_zero,zero_add,
-   add_pow_char _ _ 2,mul_pow,←pow_mul]<;>ring
+   add_pow_char _ _ 2,mul_pow,<-pow_mul]<;>ring
  have e₂:rationalDerivative (b*H)=(M^2*(O*R^2+q*T^2))^2:=by
   have e:b*H=M^4*f*R^4+M^5*f*T^4:=by
    unfold H
@@ -69,7 +69,7 @@ private theorem uDGB {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
     u5L,mul_zero,add_zero,qf]
    ring
   rw[e,ufR,first,second,mul_pow,add_pow_char _ _ 2,mul_pow,mul_pow,
-   ←pow_mul,←pow_mul,←pow_mul]
+   <-pow_mul,<-pow_mul,<-pow_mul]
   ring
  exact (sq_eq_sq_iff_eq_or_eq_neg.mp (e₁.symm.trans e₂)).elim id
   (fun h=> h.trans (CharTwo.neg_eq _))
@@ -84,8 +84,8 @@ theorem u4w {D:ubN} (S:ubh D)
   let O:=rationalOdd (udN D)
   let lam:=planeMap (C (Ndom.coeff 1))
   let k:=((planeMap p)^2+planeMap q*planeMap r)/M^2
-  planeMap q*v^2+planeMap r=M^2*(O*R^2+planeMap q*T^2) ∧
-  k=lam*a^2*R^4+planeMap q*O*R^2+(planeMap q)^2*T^2 ∧
+  planeMap q*v^2+planeMap r=M^2*(O*R^2+planeMap q*T^2) /\
+  k=lam*a^2*R^4+planeMap q*O*R^2+(planeMap q)^2*T^2 /\
   rationalDerivative k=rationalDerivative (planeMap q*O)*R^2:=by
  let v:=planeValue S
  let M:=planeMap Ndom
@@ -101,14 +101,14 @@ theorem u4w {D:ubN} (S:ubh D)
   rw[ufU,ue4.1]
  have ab:a*b=M*f:=by
   unfold a b M f udN
-  rw[←map_mul,mul_comm (planeMap Ndom),div_mul_cancel₀ _ mn]
+  rw[<-map_mul,mul_comm (planeMap Ndom),div_mul_cancel₀ _ mn]
  have fn:rationalDerivative f=O^2:=rfl
  have qf:rationalDerivative (a*b)=(planeMap q)^2:=by
   unfold a b
-  rw[←map_mul,ufU,←q2,map_pow]
+  rw[<-map_mul,ufU,<-q2,map_pow]
  have rf:rationalDerivative (b*c)=(planeMap r)^2:=by
   unfold b c
-  rw[←map_mul,ufU,←r2,map_pow]
+  rw[<-map_mul,ufU,<-r2,map_pow]
  have form:(a*v^4+b*v^2+c)/a=M^3*R^4+M^4*T^4:=by
   rw[(unF S).1] at norm
   simpa only [quartic,eval_add,eval_mul,eval_pow,eval_X,eval_C] using norm
@@ -116,11 +116,11 @@ theorem u4w {D:ubN} (S:ubh D)
   ((div_eq_iff (nz _ D.ucc)).mp form).trans (mul_comm _ _)
  have comp:=uDGB a b c M f O lam (planeMap q) (planeMap r) v R T ab fn Md qf rf H
  obtain ⟨gamma,gamma4,line⟩:=u0r S p q p2 q2 R T norm
- have g:(planeMap (C gamma))^4=lam:=by rw[←map_pow,←C_pow,gamma4]
+ have g:(planeMap (C gamma))^4=lam:=by rw[<-map_pow,<-C_pow,gamma4]
  have sq:(planeMap q*v+planeMap p)^2=lam*M^2*a^2*R^4:=by
   change (planeMap q*v+planeMap p)^2=_
   rw[show planeMap q*v+planeMap p=M*a*(planeMap (C gamma)*R)^2 from line,
-   mul_pow,mul_pow,←pow_mul,mul_pow,g]
+   mul_pow,mul_pow,<-pow_mul,mul_pow,g]
   ring
  have rhs:k=lam*a^2*R^4+planeMap q*O*R^2+(planeMap q)^2*T^2:=by
   unfold k
@@ -136,7 +136,7 @@ theorem u4w {D:ubN} (S:ubh D)
   rw[ugO,ugO,u5L,
    uhJ,ld,zero_mul,mul_zero,add_zero,zero_mul,mul_zero,add_zero]
  have h₂:rationalDerivative ((planeMap q)^2*T^2)=0:=by
-  rw[←mul_pow,uhJ]
+  rw[<-mul_pow,uhJ]
  rw[rhs,ufR,ufR,h₁,h₂,zero_add,add_zero,
   ugO,uhJ,mul_zero,add_zero]
 theorem utn {D:ubN} (S:ubh D)

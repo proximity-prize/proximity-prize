@@ -7,18 +7,18 @@ namespace ProximityPrize.SubmissionBinaryLower.T60
 open ugh ube ubQ
 theorem uCYo {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j:ℕ} {db dp dt b u n D:ℤ}
   (pr:TerminalPointRows kind s) (mv:ukf db dp dt kind s)
-  (fj:9≤j) (ft:Frame j 6 kind.lowAllowance b kind.threeCredit s.determinantRoot
+  (fj:9<=j) (ft:Frame j 6 kind.lowAllowance b kind.threeCredit s.determinantRoot
     (2*s.terminalDenominator+s.finalSource) s.finalSource (s.secondNumerator-s.firstDirection)
     s.secondNumerator s.leading s.secondDenominator u n D)
-  (node:s.secondNumerator=0 → (kind.lowAllowance=1 ∨ kind.threeCredit=1) → s.finalSource=0)
-  (sharp:s.secondNumerator=0 → 2*s.terminalDenominator+s.finalSource=1 →
-    s.secondNumerator-s.firstDirection=1 → s.determinantRoot≤1)
-  (near:0<s.secondNumerator → s.crossPolynomial<s.secondNumerator →
+  (node:s.secondNumerator=0 -> (kind.lowAllowance=1 \/ kind.threeCredit=1) -> s.finalSource=0)
+  (sharp:s.secondNumerator=0 -> 2*s.terminalDenominator+s.finalSource=1 ->
+    s.secondNumerator-s.firstDirection=1 -> s.determinantRoot<=1)
+  (near:0<s.secondNumerator -> s.crossPolynomial<s.secondNumerator ->
     0<s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
-      (2*s.terminalDenominator+s.finalSource) →
-    u=0 ∧ n-n%2≤D ∧ min (s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
-      (2*s.terminalDenominator+s.finalSource)) s.logSecond≤64*n) :
-  169*db+106*dp≤53*s.determinantRoot+53*(2*s.terminalDenominator+s.finalSource)-106*s.finalSource-
+      (2*s.terminalDenominator+s.finalSource) ->
+    u=0 /\ n-n%2<=D /\ min (s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
+      (2*s.terminalDenominator+s.finalSource)) s.logSecond<=64*n) :
+  169*db+106*dp<=53*s.determinantRoot+53*(2*s.terminalDenominator+s.finalSource)-106*s.finalSource-
     10*(s.secondNumerator-s.firstDirection)-53*s.secondNumerator+63*kind.lowAllowance-
     212*kind.threeCredit+53*(64*D)+142*(if 0<s.secondNumerator then s.finalSource else 0):=by
  have gd:(2:ℤ)^9∣s.secondNumerator:=(pow_dvd_pow _ fj).trans ft.gd
@@ -26,10 +26,10 @@ theorem uCYo {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j:ℕ} {db dp dt 
  have ord:64*u=s.secondDenominator+s.determinantRoot-(2*s.terminalDenominator+s.finalSource)+
     (s.secondNumerator-s.firstDirection):=ft.ord
  rcases mv with ⟨rfl,rfl,_⟩|⟨rfl,_,raw⟩|⟨rfl,rfl,B,m,raw⟩
- ·have p:=uAvy node sharp ft (by omega) (by decide) fj (by decide) rfl
+ .have p:=uAvy node sharp ft (by omega) (by decide) fj (by decide) rfl
   norm_num at p ⊢
   exact p
- ·obtain ⟨k,r,w,e⟩:=raw.paid pr
+ .obtain ⟨k,r,w,e⟩:=raw.paid pr
   have hu:u%2=0:=by clear * - ord k r w zd;omega
   have hd:=ft.lo
   rw[raw.noG,e,raw.three,raw.low]
@@ -37,11 +37,11 @@ theorem uCYo {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j:ℕ} {db dp dt 
   have :=raw.noG
   split_ifs <;> omega
  have ss:=raw.normalize pr
- have cop:0<s.secondNumerator → s.secondDenominator=0:=by
+ have cop:0<s.secondNumerator -> s.secondDenominator=0:=by
   intro h
   exact pr.coprime_second.resolve_left (by omega)
  have so:=raw.so pr 0 (by cases kind <;>decide) (by simp)
- have cc:0≤kind.lowAllowance:=by cases kind <;>decide
+ have cc:0<=kind.lowAllowance:=by cases kind <;>decide
  have hp:=uCYq (b:=0) (u:=u) (n:=n) ss ⟨le_rfl,cc⟩
    (by clear * - so raw; have :=raw.three; omega) gd zd
    pr.second_numerator_nonneg pr.second_denominator_nonneg cop pr.first_denominator_nonneg
@@ -58,19 +58,19 @@ theorem uCYo {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j:ℕ} {db dp dt 
  omega
 theorem uCYp {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j:ℕ} {db dp dt b u n D:ℤ}
   (pr:TerminalPointRows kind s) (mv:ukf db dp dt kind s)
-  {cash:ℤ} (posCash:0≤cash) (ticket:up7 kind s db dp cash)
-  (fj:9≤j) (ft:Frame j 6 kind.lowAllowance b kind.threeCredit s.determinantRoot
+  {cash:ℤ} (posCash:0<=cash) (ticket:up7 kind s db dp cash)
+  (fj:9<=j) (ft:Frame j 6 kind.lowAllowance b kind.threeCredit s.determinantRoot
     (2*s.terminalDenominator+s.finalSource) s.finalSource (s.secondNumerator-s.firstDirection)
     s.secondNumerator s.leading s.secondDenominator u n D)
-  (node:s.secondNumerator=0 → (kind.lowAllowance=1 ∨ kind.threeCredit=1) → s.finalSource=0)
-  (sharp:s.secondNumerator=0 → 2*s.terminalDenominator+s.finalSource=1 →
-    s.secondNumerator-s.firstDirection=1 → s.determinantRoot≤1)
-  (near:0<s.secondNumerator → s.crossPolynomial<s.secondNumerator →
+  (node:s.secondNumerator=0 -> (kind.lowAllowance=1 \/ kind.threeCredit=1) -> s.finalSource=0)
+  (sharp:s.secondNumerator=0 -> 2*s.terminalDenominator+s.finalSource=1 ->
+    s.secondNumerator-s.firstDirection=1 -> s.determinantRoot<=1)
+  (near:0<s.secondNumerator -> s.crossPolynomial<s.secondNumerator ->
     0<s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
-      (2*s.terminalDenominator+s.finalSource) →
-    u=0 ∧ n-n%2≤D ∧ min (s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
-      (2*s.terminalDenominator+s.finalSource)) s.logSecond≤64*n) :
-  166*db+104*dp≤52*s.determinantRoot+52*(2*s.terminalDenominator+s.finalSource)-104*s.finalSource-
+      (2*s.terminalDenominator+s.finalSource) ->
+    u=0 /\ n-n%2<=D /\ min (s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
+      (2*s.terminalDenominator+s.finalSource)) s.logSecond<=64*n) :
+  166*db+104*dp<=52*s.determinantRoot+52*(2*s.terminalDenominator+s.finalSource)-104*s.finalSource-
     10*(s.secondNumerator-s.firstDirection)-52*s.secondNumerator+92*kind.lowAllowance-
     208*kind.threeCredit+52*(64*D)+320*(if 0<s.secondNumerator then s.finalSource else 0)+cash:=by
  have gd:(2:ℤ)^9∣s.secondNumerator:=(pow_dvd_pow _ fj).trans ft.gd
@@ -78,10 +78,10 @@ theorem uCYp {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j:ℕ} {db dp dt 
  have ord:64*u=s.secondDenominator+s.determinantRoot-(2*s.terminalDenominator+s.finalSource)+
     (s.secondNumerator-s.firstDirection):=ft.ord
  rcases mv with ⟨rfl,rfl,_⟩|⟨rfl,_,raw⟩|⟨rfl,rfl,B,m,raw⟩
- ·have p:=uAvz node sharp ft (by omega) (by decide) fj (by decide) rfl posCash (up7.free pr ticket).floor
+ .have p:=uAvz node sharp ft (by omega) (by decide) fj (by decide) rfl posCash (up7.free pr ticket).floor
   norm_num at p ⊢
   exact p
- ·obtain ⟨k,r,w,e⟩:=raw.paid pr
+ .obtain ⟨k,r,w,e⟩:=raw.paid pr
   have hu:u%2=0:=by clear * - ord k r w zd;omega
   have hd:=ft.lo
   rw[raw.noG,e,raw.three,raw.low]
@@ -89,11 +89,11 @@ theorem uCYp {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j:ℕ} {db dp dt 
   have :=raw.noG
   split_ifs <;> omega
  have ss:=raw.normalize pr
- have cop:0<s.secondNumerator → s.secondDenominator=0:=by
+ have cop:0<s.secondNumerator -> s.secondDenominator=0:=by
   intro h
   exact pr.coprime_second.resolve_left (by omega)
  have so:=raw.so pr 0 (by cases kind <;>decide) (by simp)
- have cc:0≤kind.lowAllowance:=by cases kind <;>decide
+ have cc:0<=kind.lowAllowance:=by cases kind <;>decide
  have hp:=uCYr (b:=0) (u:=u) (n:=n) ss ⟨le_rfl,cc⟩
    (by clear * - so raw; have :=raw.three; omega) gd zd
    pr.second_numerator_nonneg pr.second_denominator_nonneg cop pr.first_denominator_nonneg
