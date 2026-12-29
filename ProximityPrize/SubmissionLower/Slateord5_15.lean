@@ -86,7 +86,7 @@ theorem linearRegular (h : Full family J H b u₁ I₀) (g : Concrete k₀ famil
     (hu : u₁=6) (htop : Clipped.endWeight H ≤ 1)
     (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom) :
     ∃ (B₁ : Box Coord) (v₀ : K → Scale Φ),Tile B₁ (linearSize b) 4 ∧
-      Setting B₁ H φ b u₁ 6 (clearSet H J I₀) J v₀ ((rate b u₁:ℚ)^2) (117445/6) := by
+      Setting B₁ H φ b u₁ 6 (clearSet H J I₀) J v₀ ((rate b u₁:ℚ)^2) (117485/6) := by
   subst u₁
   have hs : clearSet H J I₀⊆I₀ := filter_subset _ _
   have ht := (clear_price h g hn hx).2
@@ -106,7 +106,7 @@ theorem linearRegular (h : Full family J H b u₁ I₀) (g : Concrete k₀ famil
   have hcost : ((freshRate b (linearSize b):ℚ)^2/(6:ℚ)^2) ≤ (rate b 6:ℚ)^2/(6:ℚ)^2 := by
     gcongr
   have hT : B.Scene H (clearSet H J I₀) J (fun _ => 1) ((rate b 6:ℚ)^2/(6:ℚ)^2)
-      (117445/(6:ℚ)) :=
+      (117485/(6:ℚ)) :=
     ⟨hh.prime,hB.toStandard,(fun z hz => by rw [thick_one,aeval_eq_eval];exact hh.vanishes z hz),
       by simpa using card_pos.mpr hh.nonempty,hz.mono hcost,
       (linearSixSurface (hh.model hB.toRoom) htop g hB (le_max_right ..) hh.inside hh.vanishes he).1,

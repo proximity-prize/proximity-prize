@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.BevelPoint
 -- ArcCounting
 import ProximityPrize.SubmissionLower.Bentcrop6_15
 set_option linter.all false
@@ -36,43 +37,59 @@ variable {fam : Family} {ρ : K →+* k} {z : K}
 structure TwoSurpluses : Prop where
   one : ∀ {K₀ I : Type} [Field K₀] [Fintype I] (pin msg : I → K₀),
     Fintype.card I = 262144 →
-      15403838474448089580 ≤ finrank K₀ (vault pin msg 5684 7619 3284 3284 132078 (5684*178344))
-  two : 3*columns 144500 22367 22367 132078 (107530*178344) +
-      3*columns 140415 17885 17885 132078 (107530*178344) +
-      3*columns 135677 12414 12414 132078 (107530*178344) +
-        262144*cost 144500 63000 63000 107530 + 41004638838293609302647400 ≤
-    columns 144500 63000 63000 132078 (107530*178344) +
-        3*columns 140415 22367 22367 132078 (107530*178344) +
-      3*columns 135677 17885 17885 132078 (107530*178344) +
-      3*columns 129667 12414 12414 132078 (107530*178344) +
-        262144*28345171074405416078
+      15063311248120836020 ≤ finrank K₀ (vault pin msg 5684 7619 3284 3284 132078 (5684*178334))
+  two : 3*columns 144500 23527 23527 132078 (107530*178334) +
+      3*columns 142598 21536 21536 132078 (107530*178334) +
+      3*columns 140580 19412 19412 132078 (107530*178334) +
+      3*columns 138418 17118 17118 132078 (107530*178334) +
+      3*columns 136067 14592 14592 132078 (107530*178334) +
+      3*columns 133453 11720 11720 132078 (107530*178334) +
+      3*columns 130435 8225 8225 132078 (107530*178334) +
+        262144*cost 144500 63000 63000 107530 + 40220547294782546771683368 ≤
+    columns 144500 63000 63000 132078 (107530*178334) +
+        3*columns 142598 23527 23527 132078 (107530*178334) +
+      3*columns 140580 21536 21536 132078 (107530*178334) +
+      3*columns 138418 19412 19412 132078 (107530*178334) +
+      3*columns 136067 17118 17118 132078 (107530*178334) +
+      3*columns 133453 14592 14592 132078 (107530*178334) +
+      3*columns 130435 11720 11720 132078 (107530*178334) +
+      3*columns 126643 8225 8225 132078 (107530*178334) +
+        262144*29405339901726933349
 
-theorem step_scalar {r a b n : ℕ} {s : ℚ} (he : 46266*s≤(r:ℚ))
-    (hh : a+r ≤ b) (ht : b ≤ a+46266*n) : s ≤ (n:ℚ) := by
-  apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<46266)
+theorem step_scalar {r a b n : ℕ} {s : ℚ} (he : 46256*s≤(r:ℚ))
+    (hh : a+r ≤ b) (ht : b ≤ a+46256*n) : s ≤ (n:ℚ) := by
+  apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<46256)
   apply he.trans
-  have hx : r ≤ 46266*n := Nat.le_of_add_le_add_left (hh.trans ht)
+  have hx : r ≤ 46256*n := Nat.le_of_add_le_add_left (hh.trans ht)
   exact_mod_cast hx
 
 variable [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
 
 theorem long_bill (ρ : K →+* k) (fam : Family)
     (hdeg : ∀ {z}, z ∈ fam.labels → (fam.g z).natDegree ≤ 132078) :
-    columns 144500 63000 63000 132078 (107530*178344) +
-        3*columns 140415 22367 22367 132078 (107530*178344) +
-      3*columns 135677 17885 17885 132078 (107530*178344) +
-      3*columns 129667 12414 12414 132078 (107530*178344) +
-        262144*28345171074405416078 ≤
-      3*columns 144500 22367 22367 132078 (107530*178344) +
-      3*columns 140415 17885 17885 132078 (107530*178344) +
-      3*columns 135677 12414 12414 132078 (107530*178344) +
+    columns 144500 63000 63000 132078 (107530*178334) +
+        3*columns 142598 23527 23527 132078 (107530*178334) +
+      3*columns 140580 21536 21536 132078 (107530*178334) +
+      3*columns 138418 19412 19412 132078 (107530*178334) +
+      3*columns 136067 17118 17118 132078 (107530*178334) +
+      3*columns 133453 14592 14592 132078 (107530*178334) +
+      3*columns 130435 11720 11720 132078 (107530*178334) +
+      3*columns 126643 8225 8225 132078 (107530*178334) +
+        262144*29405339901726933349 ≤
+      3*columns 144500 23527 23527 132078 (107530*178334) +
+      3*columns 142598 21536 21536 132078 (107530*178334) +
+      3*columns 140580 19412 19412 132078 (107530*178334) +
+      3*columns 138418 17118 17118 132078 (107530*178334) +
+      3*columns 136067 14592 14592 132078 (107530*178334) +
+      3*columns 133453 11720 11720 132078 (107530*178334) +
+      3*columns 130435 8225 8225 132078 (107530*178334) +
         262144*cost 144500 63000 63000 107530 +
-        46266*∑ j ∈ range 144500,finrank E (tier E ρ fam 107530 144500 63000 j) := by
-  have h := UpperCut.corner_bound (grid ρ) (word ρ fam) 132078 (107530*178344)
+        46256*∑ j ∈ range 144500,finrank E (tier E ρ fam 107530 144500 63000 j) := by
+  have h := MidCut.corner_bound (grid ρ) (word ρ fam) 132078 (107530*178334)
   rw [IRSProfile.card_index] at h
   refine h.trans (Nat.add_le_add_left ?_ _)
   apply tally (fun n => finrank k (vault (grid ρ) (word ρ fam) 107530 144500 63000 63000 132078 n))
-    (fun j => finrank E (tier E ρ fam 107530 144500 63000 j)) (107530*178344) 46266 144500
+    (fun j => finrank E (tier E ρ fam 107530 144500 63000 j)) (107530*178334) 46256 144500
   · rw [vault_zero,finrank_bot]
   · exact fun j i hi => strata_step hi
   obtain ⟨z,hz,_⟩ := fam.pair
@@ -96,9 +113,9 @@ def short_supply (h : TwoSurpluses) (ρ : K →+* k) (fam : Family)
   lower := by
     have hr := (h.one (grid ρ) (word ρ fam) IRSProfile.card_index).trans
       (tier_bill (E:=E) ρ fam hdeg 5684 7619 3284)
-    apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<46266)
+    apply le_of_mul_le_mul_left _ (by decide : (0:ℚ)<46256)
     unfold shortSum
-    rw [mul_div_cancel₀ _ (by decide : (46266:ℚ) ≠ 0)]
+    rw [mul_div_cancel₀ _ (by decide : (46256:ℚ) ≠ 0)]
     exact_mod_cast hr
 
 theorem realized (h : TwoSurpluses) (ρ : K →+* k) (fam : Family)

@@ -49,7 +49,7 @@ variable {b₀ u₀ : ℕ} {w₀ : K → ℕ} {a₀ : ℚ}
   [CharP E 2130706433]
 
 def stripFee (s v : ℕ) : ℕ :=
-  if v ≤ s ∧ 25 ≤ v ∧ s ≤ 438 ∧ 77750 ≤ Trace.slim s v then Trace.slim s v * 75084 + 117445 else 7685000000
+  if v ≤ s ∧ 25 ≤ v ∧ s ≤ 438 ∧ 77750 ≤ Trace.slim s v then Trace.slim s v * 75216 + 117630 else 7707000000
 
 theorem stripFee_pos (s v : ℕ) : 0 < stripFee s v := by
   unfold stripFee
@@ -74,8 +74,8 @@ theorem plane_strip (hm : Model B₀ R b₀ u₀)
   let C₀ := (r.c+1:ℚ)/6
   have hpos : 0 < (Trace.slim s v₀:ℚ) := by
     exact_mod_cast (show 0 < Trace.slim s v₀ by have := (Trace.slim_base s v₀).1; omega)
-  let A : ℚ := if v₀ ≤ s ∧ 25 ≤ v₀ ∧ s ≤ 438 ∧ 77750 ≤ Trace.slim s v₀ then ((Trace.slim s v₀:ℚ)*75084)/6^2 else C₀*((r.surface:ℚ)/6)
-  have hc' : (r.c:ℚ)+1 ≤ 117445 := by exact_mod_cast (show r.c+1 ≤ 117445 by have := hr.tight;omega)
+  let A : ℚ := if v₀ ≤ s ∧ 25 ≤ v₀ ∧ s ≤ 438 ∧ 77750 ≤ Trace.slim s v₀ then ((Trace.slim s v₀:ℚ)*75216)/6^2 else C₀*((r.surface:ℚ)/6)
+  have hc' : (r.c:ℚ)+1 ≤ 117630 := by exact_mod_cast (show r.c+1 ≤ 117630 by have := hr.tight;omega)
   have ha' : C₀*(49584/6) ≤ A := by
     unfold A
     split
@@ -89,7 +89,7 @@ theorem plane_strip (hm : Model B₀ R b₀ u₀)
     unfold stripFee A
     split
     · unfold C₀;push_cast;linarith only [hc']
-    exact hr.scalar_end (l:=6)
+    exact (hr.scalar_end (l:=6)).trans (div_le_div_of_nonneg_right (by norm_num) (by positivity))
   have hdirect : A ≤ (stripFee s v₀:ℚ)/6^2 := le_trans (le_add_of_nonneg_right
     (by unfold C₀;positivity)) hent
   let M := coeff (B₀.chart E) P 2
@@ -169,9 +169,9 @@ theorem plane_strip (hm : Model B₀ R b₀ u₀)
         (by decide) hwidth hsp.1 hsp.2.1 hsp.2.2.1 hsp.2.2.2 hprime hdim h₃ htan h₁ h₂ hreg hbase hm.prime
         (hm.law.ordinary.trans hdeg) hR ha (fun z hz => (mem_filter.mp hz).2) hneq
       have hm' : ((Trace.slim s v₀:ℚ)/(6:ℚ))*(r.surface/6) ≤ A := by
-        rw [show A = ((Trace.slim s v₀:ℚ)*75084)/6^2 from if_pos hsp]
+        rw [show A = ((Trace.slim s v₀:ℚ)*75216)/6^2 from if_pos hsp]
         linarith only [mul_le_mul_of_nonneg_left
-          (show (r.surface:ℚ) ≤ 75084 by exact_mod_cast hr.ceiling) hpos.le]
+          (show (r.surface:ℚ) ≤ 75216 by exact_mod_cast hr.ceiling.trans (by decide)) hpos.le]
       have heavy : Heavy B₀ P S j₀ s v₀ 6 ((Trace.slim s v₀:ℚ)/(6:ℚ)) r.surface :=
         ⟨hprime,hdim,fun z hu => hv z (hS hu),hs.pos,hs.horizontal,hs.vertical,
           by positivity,hc₂,fun h₀ => h' (cap_mono h₀ (fun _ => le_rfl)
@@ -407,7 +407,7 @@ structure Gate (a w b u r t z n m : ℕ) (s f κ ε τ σ : ℚ) : Prop where
   cap : costM b u s b u ≤ κ
   horizontal : ((a+3:ℕ):ℚ)*20 ≤ τ*s
   vertical : ((w+3:ℕ):ℚ) ≤ τ*vRate u
-  margin : 117445*costM b u s (a+3) (w+3)*τ*(density f n + κ/2) ≤ ε^2*f
+  margin : 117630*costM b u s (a+3) (w+3)*τ*(density f n + κ/2) ≤ ε^2*f
   valid : Valid (costH b u s) (costM b u s b u) (costM b u s r t)
     (costM b u s (a+3) (w+3) + ε + z*costM b u s r t) (density f n)
     a m (occupancy a w b u r t z a) κ σ
@@ -450,7 +450,7 @@ theorem gauge_for {j : ℕ} (hu : 3 ≤ u) (hb : b ≤ 229)
   push_cast at hh
   linarith only [hh]
 
-theorem fit (hg : Gauge B b u l s) (ht : 0 ≤ τ) (hε : 0 < ε) :
+theorem fit (hg : Gauge B b u l s) (ht : 0 ≤ τ) (hε : 0 < ε) (hf : 0 < f) :
     Margin B b u l a w n f κ ε := by
   have hl : 0 < (l:ℚ) := Nat.cast_pos.mpr hg.speed.pos
   refine ⟨hε,τ,ht,?_,?_,?_⟩
@@ -460,11 +460,19 @@ theorem fit (hg : Gauge B b u l s) (ht : 0 ≤ τ) (hε : 0 < ε) :
     linarith only [h₁,h₂]
   · rw [hg.vert,Nat.cast_mul,←mul_assoc,div_mul_cancel₀ _ hl.ne']
     exact h.vertical
-  apply le_trans _ (show 117445*charge B l b u (a+3) (w+3)*τ*(density f n + κ/2) ≤ ε^2*f by
+  have hκ : 0 ≤ κ := le_trans (hg.mixed_eq b u ▸ charge_nonneg hg.toRoom l b u b u) h.cap
+  have hd : 0 ≤ density f n + κ / 2 := add_nonneg (mul_nonneg (div_nonneg (by norm_num) hf.le) (Nat.cast_nonneg n)) (by linarith only [hκ])
+  have hc := charge_nonneg hg.toRoom l b u (a+3) (w+3)
+  have hm : 117485*charge B l b u (a+3) (w+3)*τ*(density f n + κ/2) ≤
+      117630*charge B l b u (a+3) (w+3)*τ*(density f n + κ/2) := by
+    have h0 : 0 ≤ charge B l b u (a+3) (w+3)*τ*(density f n + κ/2) := mul_nonneg (mul_nonneg hc ht) hd
+    linarith only [h0]
+  have hm' : 117630*charge B l b u (a+3) (w+3)*τ*(density f n + κ/2) ≤ ε^2*f := by
     rw [hg.mixed_eq]
-    exact h.margin)
+    exact h.margin
+  refine le_trans ?_ (hm.trans hm')
   exact mul_le_mul_of_nonneg_left (min_le_left _ _)
-    (mul_nonneg (mul_nonneg (by norm_num) (charge_nonneg hg.toRoom ..)) ht)
+    (mul_nonneg (mul_nonneg (by norm_num) hc) ht)
 
 end Gate
 

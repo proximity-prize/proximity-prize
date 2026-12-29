@@ -1,7 +1,7 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.RevisedNorth050
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
@@ -133,11 +133,11 @@ open scoped Classical
 namespace Pressure
 abbrev d₀ : ℕ := 131071
 abbrev sites : ℕ := 262144
-abbrev target : ℕ := 178344
+abbrev target : ℕ := 178334
 abbrev misses : ℕ := 192
-abbrev slack : ℕ := 47081
+abbrev slack : ℕ := 47071
 abbrev cap : ℕ := 309234
-abbrev far : ℕ := 215063
+abbrev far : ℕ := 215073
 def cols (B w : ℕ) := ∑ l ∈ range (B+1), (min l w + 1)
 def weights (B w : ℕ) := ∑ l ∈ range (B+1), l * (min l w + 1)
 def area (B w m : ℕ) := ∑ l ∈ range (B+1),

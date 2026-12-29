@@ -3,9 +3,8 @@ import ProximityPrize.SubmissionLower.BendStrip
 import ProximityPrize.SubmissionLower.CroppedReserve
 import ProximityPrize.SubmissionLower.MixedTotal
 import ProximityPrize.SubmissionLower.Slateord7_9
-
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 
 section

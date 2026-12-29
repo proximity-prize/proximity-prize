@@ -1,4 +1,7 @@
 import ProximityPrize.SubmissionLower.RibbonSea
+set_option linter.all false
+
+set_option Elab.async false
 
 namespace SparseRibbonCues
 
@@ -140,16 +143,19 @@ def cap0_8 (i : ℕ) : ℕ :=
   if i < 3072 then (PackedSmallRibbonCues.atIndex 1024 16 11 3 4 0 0 0xd1d002700d1c034700d1c0026c0d1b0346c0d1b002680d1a034680d1a034680099002600d18034600d180025c0096034580d16034580d16002540d15034540d1500250001400050009300248009100240008f00238008d00230008b002280089002200d08034200d080342000870341c0d070341c0d070341c00860021400840020c0082034080081002000d00034000 0xd00ddddddddddddddddddd00ddddddddddddddddddd0000dddddddddddddd0000dddddddddddddddddddddddddddddd000ddddddddddddddd00dddddddddddddddddddddddddddd00dd00ddddddd00ddddddd0dddddd0dddddddddd0dddddddddd000dddd0ddddddddddddddd0dddddddddddddd00ddddddddddddd00ddddddddddddd00ddddddddddddd00dddddddd000dddddddddddddd00ddddddddddddddd00dddddddddddddddddddddddd00ddddd0dddddddddddddddddd0ddddddddddddddddd0ddddddddddddddddd0dddddddddddddddddd0dddd0dddddddddddddddddddd0ddddddddd) (i-2048) else
   (PackedSmallRibbonCues.atIndex 1024 16 11 3 4 0 0 0xd19034640d190026000970345c0d170345c0096034580d16034580d16002540d15034540d15002500d14034500d140024c0092034480d12034480091034440d110344400900023c0d0f0343c0d0f00238008d00230008b0022800890022000870021800850021000830340c0d030340c0d03002080d02034080d02034080081034040d01034040080034000d00034000 0xddddddddddddddd0000ddddddddddddddddddddd0000ddddd000ddddddddddddddddd0000dddddddddddddddddddddd0000dddddddddddddddddddddd0000dddddddddddddddddd0000dddddddddddddddddd00000000000dddddd0dddddddddddddd0ddddddddddddd0dddddddddddd0dddddddddddddd0ddddddddddddd0000dddddd0ddddddddddddddd0ddddddddddddddddd000ddddddddd00ddddddddddddddddd00ddddddddddddddddddd00ddddddd000dddddddd000dddddddddddddddddddddddd00d0) (i-3072) else
   (PackedSmallRibbonCues.atIndex 771 16 11 3 4 0 0 0x346400980025c0096002540d15002500093002480091002400d100023c0d0f0343c0d0f002380d0e034380d0e03438008d034340d0d03434008c0022c0d0b0342c0d0b002280d0a034280d0a034280089002200087002180085002100083002080d02002040d01034040d01002000 0xdddd0dddddddd0ddddddd0dddddddddddddd0dddddddddddddd0000dddddddd0d0dddddddddddddddd00000dddddddddddd00ddddddddddddddddddd00ddddddddddddddddddd00ddd0000000000ddddddddddddddd0dddddddd0dddddddddddddddddddddddd000000dddddddddddddddddddddd000000ddddd0ddddddddddddddddd0ddddddddddddddd0ddddddddddddddd0ddddddddddddddddd0ddddddddddddddddd0ddddddddddddddddd0ddddddddddddddddd0ddd000000dddddddddddddddd0000dddd) (i-4096)
-def cap0_9 (i : ℕ) : ℕ :=
+def cap0_9 (k : ℕ) : ℕ :=
+  let i := prevIndex0 k
   if i < 4096 then if i < 2048 then if i < 1024 then entry 1 0xffffffffff7fffffffffffffffffffeffffffffffffffffffffbfffffffffffffffffffdfffffffffffffffffffe7fffffffffffffffffffdfc003f8007f000fe001fc001fc001fc001fc001fc000ff8001ff0003fe0007fc000ff8001ff0003fffffffffffc0001fffffffffffe0000ffffffffffff00007fffffffffff8000 (i-0) else
   entry 1 0xfffffffffe00000001ffffffffffff00000000ffffffffffff80001ffffffffffffffe00003ffffffffffffffc00007ffffffffffffff8007fff01fffff80fffffc03fffff7fff7fff7fff7ffeffdfff7fbfff7ffeffff9ffff3fff3fff3fff9fffcfffe7ffe7fff9fffefffbfffdfffdffffffffffffffffffffbffffffffff (i-1024) else
   if i < 3072 then entry 1 0xffff800000000001fffffc00000000000fffffe000000000000003fffff80000000000003ffffffe0000000000001fffffff8000000000007ffffffe0000000061f0f8f01e03c7807f801f00fe01fc03f83e003f001f800000000000000fffffffe00000000000003fffffffc007f800fe003f801ff003ff801ffc0000000fff (i-2048) else
   entry 1 0x7ffffe0000000000001fffff0000000000000fffff80000000000003fff80000000000003ffffe0000000000007fffff800000000003fffffe00000000000ffffff800fc01f807e07f01fe03f87e00fe003f81f8007f0007f80000000000003ffffc00000000000007ffff80000000000000fffff000000000007f (i-3072) else
   entry 1 0x7f01bf81ff03fe1fe07ff80ffc1ffe03fff01fff80fffc0000000000007ffffe000000000007ffffff00000000000fffffff800000000003fffffff800000000007fffffff007fc03fc03fc01ff00ffc03ff00ffc00ffc0000000000007ffff00 (i-4096)
-abbrev rowMode0 : Sea.Mode := ⟨998,0,45468,by decide,by decide,by decide⟩
-def note0 (j : ℕ) : Sea.Cue := ⟨cap0_0 j,cap0_1 j,cap0_2 j,cap0_3 j,cap0_4 j,cap0_5 j,cap0_6 j,cap0_7 j,cap0_8 j,false⟩
+abbrev rowMode0 : Sea.Mode := ⟨1055,0,45468,by decide,by decide,by decide⟩
+def note0 (k : ℕ) : Sea.Cue :=
+  let j := prevIndex0 k
+  ⟨cap0_0 j,cap0_1 j,cap0_2 j,cap0_3 j,cap0_4 j,cap0_5 j,cap0_6 j,cap0_7 j,cap0_8 j,false⟩
 def inspect0 (j : ℕ) : Bool :=
-  @Sea.verify rowMode0 true (desk0.book.row j) (note0 j) (decide (cap0_9 j = 1)) 1038
+  @Sea.verify rowMode0 true (desk0.book.row j) (note0 j) (decide (cap0_9 j = 1)) 1081
 private theorem extend0 (p n : ℕ)
     (u : allN p inspect0 = true) (v : allN n (fun j => inspect0 (p+j)) = true) :
     allN (p+n) inspect0 = true := by
@@ -222,8 +228,8 @@ private theorem upto0_4480 : allN 4480 inspect0 = true :=
 private theorem batch0_4480 : allN 224 (fun i => inspect0 (4480+i)) = true := by decide +kernel
 private theorem upto0_4704 : allN 4704 inspect0 = true :=
   extend0 4480 224 upto0_4480 batch0_4480
-private theorem batch0_4704 : allN 167 (fun i => inspect0 (4704+i)) = true := by decide +kernel
-private theorem upto0_4871 : allN 4871 inspect0 = true :=
-  extend0 4704 167 upto0_4704 batch0_4704
-theorem paid0 : allN desk0.book.size inspect0 = true := upto0_4871
+private theorem batch0_4704 : allN 169 (fun i => inspect0 (4704+i)) = true := by decide +kernel
+private theorem upto0_4873 : allN 4873 inspect0 = true :=
+  extend0 4704 169 upto0_4704 batch0_4704
+theorem paid0 : allN desk0.book.size inspect0 = true := upto0_4873
 end Iris71.Certificate.Corridor.Auction.Port

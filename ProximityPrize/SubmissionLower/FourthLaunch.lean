@@ -85,10 +85,10 @@ open Contact.JointSeed.Fourth
 theorem price_fast (mini : Supply f.labels y 7619 3284 7619 (brief k f.labels y 7619) tinySum) (new : Supply f.labels y 144500 63000 144500 (fun _ _ => True) freshSum) (g : Concrete k f y) (hp : Prior D f.labels y 144500 63000 0 0 0)
     (hd : ∀ x ∈ T,eval (y x) D ≠ 0)
     (ha : Accessible (Ideal.span {H})) (hR : PolyBox k m H)
-    (hm : m ≤ 1100000000) (he : fastFee b u) (hu : u ≤ 106)
-    (mode : (b ≤ 195 ∧ u ≤ 85) ∨ ∃ F G q, Bounds F G ∧ G ≠ 0 ∧ PolyBox k q G ∧
+    (hm : m ≤ 1100000000) (he : fastFee b u) (hu : u ≤ 109)
+    (mode : (b ≤ 198 ∧ u ≤ 87) ∨ ∃ F G q, Bounds F G ∧ G ≠ 0 ∧ PolyBox k q G ∧
       q ≤ 1100000000 ∧ ∀ z ∈ f.labels, 24 * eval (y z) F = eval (y z) G * g.d (y z 3)) :
-    T.card ≤ price7110 (enlarged b u) := by
+    T.card ≤ price7110 b u := by
   obtain ⟨n,h₀,hnn,hs₀,he⟩ := he
   refine le_trans (le_of_lt ?_) hnn
   have hx := mini.auxiliary (hp.narrow (by decide) (by decide) le_rfl le_rfl le_rfl)
@@ -101,9 +101,9 @@ theorem price_fast (mini : Supply f.labels y 7619 3284 7619 (brief k f.labels y 
   intro B l s ht e ho hw
   have hj := g.jets_at (hS.trans h.inside)
   obtain ⟨V,hV,hdeg,hfw,hsf,hv⟩ := hx.subset (hS.trans h.inside)
-  have he : Speeds B l 388 165 := ht.speed
+  have he : Speeds B l 394 169 := ht.speed
   have ha := ht.scale
-  have hc : g.rate.c+1 ≤ 117445 := by have := g.rates.tight;omega
+  have hc : g.rate.c+1 ≤ 117485 := by have := g.rates.tight;omega
   have hn' := g.properties.length
   have hx' := g.rates.bounds.2.2.1
   have hβ := g.rates.bounds.2.2.2.2.2.2.2.2.2.1
@@ -156,23 +156,23 @@ variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
 open Tests
 
 theorem credit_add (hF : F ≠ 0) (hG : G ≠ 0) :
-    price7110 (enlarged F.totalDegree (index F)) + price7110 (enlarged G.totalDegree (index G)) ≤
-    price7110 (enlarged (F*G).totalDegree (index (F*G))) := by
+    price7110 F.totalDegree (index F) + price7110 G.totalDegree (index G) ≤
+    price7110 (F*G).totalDegree (index (F*G)) := by
   rw [totalDegree_mul_of_isDomain hF hG, index_mul hF hG]
   have h₀ := index_le_degree F
   have h₁ := index_le_degree G
-  unfold price7110 enlarged
+  unfold price7110
   omega
 
 theorem spread_fast (hr : R ≠ 0)
     (hj : Set.InjOn (fun z => y z 0) (T : Set K))
-    (h : ∀ H, Atom R H → (locus y T H).card ≤ price7110 (enlarged H.totalDegree (index H))) :
-    (locus y T R).card ≤ R.totalDegree + price7110 (enlarged R.totalDegree (index R)) := by
+    (h : ∀ H, Atom R H → (locus y T H).card ≤ price7110 H.totalDegree (index H)) :
+    (locus y T R).card ≤ R.totalDegree + price7110 R.totalDegree (index R) := by
   induction R using UniqueFactorizationMonoid.induction_on_prime with
   | h₁ => exact False.elim (hr rfl)
   | h₂ F hF => simp [locus_unit hF]
   | h₃ F H hF hp ih =>
-    have h₀ : (locus y T H).card ≤ H.totalDegree + price7110 (enlarged H.totalDegree (index H)) := by
+    have h₀ : (locus y T H).card ≤ H.totalDegree + price7110 H.totalDegree (index H) := by
       rcases Nat.eq_zero_or_pos (index H) with he|he
       · exact (locus_zero hp he hj).trans (Nat.le_add_right ..)
       exact (h H ⟨hp,dvd_mul_right ..,he⟩).trans (Nat.le_add_left ..)
@@ -223,7 +223,7 @@ def MotionData (g : Concrete k fam jets) : Prop :=
 
 set_option maxHeartbeats 3200000 in
 theorem fast_launch (ρ : K →+* k) (fam : Family) (fit : Fits fam 132078) (g : Concrete k fam (fieldJet E ρ fam)) :
-    ∃ F, Launch ρ fam F E ∧ ((F.totalDegree ≤ 195 ∧ Raw.index F ≤ 85) ∨ MotionData (ρ:=ρ) g) := by
+    ∃ F, Launch ρ fam F E ∧ ((F.totalDegree ≤ 198 ∧ Raw.index F ≤ 87) ∨ MotionData (ρ:=ρ) g) := by
   obtain ⟨A,Q,h⟩ := exists_equation ρ fam fit
   by_cases hQ : Q = 0
   · subst Q
@@ -239,21 +239,23 @@ theorem fast_launch (ρ : K →+* k) (fam : Family) (fit : Fits fam 132078) (g :
   obtain ⟨F,hF⟩ := launch (E:=E) ρ fam fit
   have hQ' : toE Q ≠ 0 := (map_ne_zero_iff _ (MvPolynomial.map_injective _
     (IsFractionRing.injective (Polynomial k) E))).mpr hQ
-  exact ⟨F,hF,Or.inr ⟨toE A,toE Q,145*178344-132078,h.bounds,hQ',
+  exact ⟨F,hF,Or.inr ⟨toE A,toE Q,147*178334-132078,h.bounds,hQ',
     polyBox_map (altitude_iff.mp h.gh.le),by decide,h.law g.properties.deriv⟩⟩
 
 theorem Launch.fast_first (h : Launch ρ fam F E) (hc : fam.labels.card = 250220000000000000)
     (fit : Fits fam 132078) (g : Concrete k fam jets)
-    (mode : (F.totalDegree ≤ 195 ∧ Raw.index F ≤ 85) ∨ MotionData g) :
+    (mode : (F.totalDegree ≤ 198 ∧ Raw.index F ≤ 87) ∨ MotionData g) :
     ∃ H, Atom F H ∧ ((Raw.index H ≤ 12 ∧ H.totalDegree ≤ broad.limit (Raw.index H)) ∨
       Edge H.totalDegree (Raw.index H)) ∧
-      primary.price (Raw.index H) < (hits fam jets H).card := by
+      price7110 H.totalDegree (Raw.index H) < (hits fam jets H).card := by
   by_contra! no
-  have cap (H) (hH : Atom F H) : (locus jets fam.labels H).card ≤ price7110 (enlarged H.totalDegree (Raw.index H)) := by
+  have cap (H) (hH : Atom F H) : (locus jets fam.labels H).card ≤ price7110 H.totalDegree (Raw.index H) := by
     by_contra! hn
-    have hl : primary.price (Raw.index H) < (hits fam jets H).card := by
-      have hle : primary.price (Raw.index H) ≤ price7110 (enlarged H.totalDegree (Raw.index H)) :=
-        Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (le_max_left ..))
+    have hl : focusOnly.price (Raw.index H) < (hits fam jets H).card := by
+      have hle : focusOnly.price (Raw.index H) ≤ price7110 H.totalDegree (Raw.index H) := by
+        have hd := index_le_degree H
+        change 2000 * Raw.index H * 1000000000000 ≤ (1980 * max (Raw.index H) (3 * H.totalDegree - 644) + 137 * H.totalDegree) * 1000000000000
+        omega
       exact hle.trans_lt hn
     have hg : Excess fam jets F 1 H focusOnly := by
       refine ⟨hH,by simpa using hH.divides,?_⟩
@@ -263,10 +265,10 @@ theorem Launch.fast_first (h : Launch ρ fam F E) (hc : fam.labels.card = 250220
     have hq := fun x hx => (site_mem.mp (show x ∈ sites fam jets 1 H from hx)).1.2
     have hx := (degree_factor h.ne hH.divides).trans h.low
     have hi := (index_factor h.ne hH.divides).trans h.thin
-    have hu : PolyBox k (183*178344) (toE H) :=
+    have hu : PolyBox k (186*178334) (toE H) :=
       polyBox_map (altitude_iff.mp ((altitude_factors _ h.ne hH.divides).trans h.head.le))
     obtain ⟨hf,ha,_⟩ := PassfocusOnly.valid.focus g hg.incidence hd.prior hq hg.positive
-      (by change H.totalDegree+0≤247;omega) (by change Raw.index H+0≤106;omega)
+      (by change H.totalDegree+0≤251;omega) (by change Raw.index H+0≤109;omega)
       hu (by decide) hg.large.le
     have low := hf.low
     have he : broad.limit (Raw.index H) < H.totalDegree := by
@@ -278,9 +280,9 @@ theorem Launch.fast_first (h : Launch ρ fam F E) (hc : fam.labels.card = 250220
           rw [List.getElem?_eq_none (by simp;omega)]
           rfl
         exact hH.degree_pos.not_ge (hh.trans hu.le)
-      exact (no H hH (Or.inl ⟨small,hh⟩)).not_gt hl
-    by_cases hover : 65 ≤ Raw.index H
-    · have htest := fastScan.sound fastReady hover hi (index_le_degree H) hx low
+      exact (no H hH (Or.inl ⟨small,hh⟩)).not_gt hn
+    by_cases hover : 65 ≤ Raw.index H ∧ top7110 (Raw.index H) < H.totalDegree
+    · have htest := fastScan.sound fastReady hover.1 hi (index_le_degree H) hover.2 hx low
       have hh := hf.price_fast (tiny_supply ρ fam (fun {_} hz => fit _ hz))
         (early_supply Biv.launch_surplus ρ fam (fun {_} hz => fit _ hz))
         g hd.prior hq ha hu (by decide) htest hi
@@ -288,17 +290,21 @@ theorem Launch.fast_first (h : Launch ρ fam F E) (hc : fam.labels.card = 250220
           (index_factor h.ne hH.divides).trans hsmall.2⟩))
       rw [sites_one] at hh
       exact hn.not_ge hh
-    by_cases hmid : 43 ≤ Raw.index H ∧ 198 ≤ H.totalDegree
+    by_cases hmid : 42 ≤ Raw.index H ∧ Raw.index H ≤ 64 ∧ 198 ≤ H.totalDegree
     · have hh := hf.price_mid (tiny_supply ρ fam (fun {_} hz => fit _ hz))
         (early_supply Biv.launch_surplus ρ fam (fun {_} hz => fit _ hz))
-        g hd.prior hq ha hu (by decide) hmid.1 (by omega) hmid.2 hx
+        g hd.prior hq ha hu (by decide) hmid.1 hmid.2.1 hmid.2.2 hx
       rw [sites_one] at hh
       exact hn.not_ge hh
     have clear : bottom7110 (Raw.index H) ≤ H.totalDegree ∧ H.totalDegree ≤ top7110 (Raw.index H) := by
       by_contra! hbad
-      have hw := low_window low (by omega)
-      split at hw <;> have hd := index_le_degree H
-      all_goals exact (no H hH (Or.inr ⟨low,by omega,hd,he,by omega⟩)).not_gt hl
+      have hw := low_window low hi
+      have hd := index_le_degree H
+      split at hw
+      · exact (no H hH (Or.inr ⟨low,by omega,hd,he,by omega⟩)).not_gt hn
+      · split at hw
+        · exact (no H hH (Or.inr ⟨low,by omega,hd,he,by omega⟩)).not_gt hn
+        · omega
     obtain ⟨n₀,hpos,hle,Hstart⟩ := screenScan.sound screened low low hi clear.1 clear.2
     have hh := hf.price_start (tiny_supply ρ fam (fun {_} hz => fit _ hz))
       (early_supply Biv.launch_surplus ρ fam (fun {_} hz => fit _ hz))
@@ -308,8 +314,7 @@ theorem Launch.fast_first (h : Launch ρ fam F E) (hc : fam.labels.card = 250220
   have ht := spread_fast h.ne g.jets.values cap
   have he : locus jets fam.labels F = fam.labels := filter_true_of_mem h.vanishes
   rw [he,hc] at ht
-  change 250220000000000000 ≤ F.totalDegree+2360*enlarged F.totalDegree (Raw.index F)*1000000000000 at ht
-  unfold enlarged at ht
+  change 250220000000000000 ≤ F.totalDegree+(1980*max (Raw.index F) (3*F.totalDegree-644)+137*F.totalDegree)*1000000000000 at ht
   have := h.low
   have := h.thin
   omega

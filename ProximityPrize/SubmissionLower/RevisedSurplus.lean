@@ -26,7 +26,7 @@ variable {h : ℕ} {D : Settlement.Frame}
 theorem still_static (hp : P.IsPrime) (hd : dim (jetIdeal P) = 2)
     (hz : On g w₀ P Γ) (hs : Γ ⊆ Δ) (hx : jetMass P < 11)
     (pk : Ruling.Tuned.Agreement g w₀ Δ h) (hn : 250220000000000000 = Δ.card) (ht : Span72 h) :
-    (Γ.card:ℚ) ≤ Ruling.Tuned.trimRate 84024 * jetMass P ^ 3 := by
+    (Γ.card:ℚ) ≤ Ruling.Tuned.trimRate 84044 * jetMass P ^ 3 := by
   obtain ⟨f,hf,he⟩ := prime_view hp jet_inj
     (show dim (jetIdeal P) + 1 = Fintype.card (Fin 3) by rw [hd,Fintype.card_fin])
   change Prime (fromJet f) at hf
@@ -60,7 +60,7 @@ theorem defective (hp : P.IsPrime) (hd : dim P = 2) (hm : ¬ TwoLight P)
   rw [←pow_succ] at hb
   have hr : 155/100000*(D.surfaces/Settlement.p)^2*Settlement.scale/Settlement.p ≤ D.rate :=
     le_max_right _ _
-  have hc : Ruling.Tuned.trimRate 84024 ≤ 155/100000*Settlement.scale := by
+  have hc : Ruling.Tuned.trimRate 84044 ≤ 155/100000*Settlement.scale := by
     norm_num [Ruling.Tuned.trimRate,Dual.V,Settlement.scale]
   calc
     _ ≤ _ := hv

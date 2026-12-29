@@ -1,6 +1,8 @@
 import ProximityPrize.SubmissionLower.Arc019
 set_option linter.all false
+
 set_option Elab.async false
+
 set_option autoImplicit false
 noncomputable section
 namespace Aster71
@@ -19,10 +21,10 @@ structure MidBound : Prop where
     (he : Speeds B₀ l s v₀) (hι : ι = (lifted E).comp κ₀) (hd' : NaturalDeriv k d)
     (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
     (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
-    (hmax : r.surface ≤ 75084) (hl : l ≤ 35000) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
-    (hs : 109 ≤ s) (hv : 109 ≤ v₀) (hs' : s ≤ 492)
+    (hmax : r.surface ≤ 75122) (hl : l ≤ 35000) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
+    (hs : 109 ≤ s) (hv : 109 ≤ v₀) (hs' : s ≤ 500)
     (hu : Law U 3 b₀ w₀) (hb : 2*(b₀-1) ≤ s) (hw : 2*(w₀-3)+1 ≤ v₀) (hws : 33*v₀ ≤ 20*s+19)
-    (hi : 3 ∈ U.vars) (hb' : b₀ ≤ 247) (hw' : w₀ ≤ 64) (hq : Prime U)
+    (hi : 3 ∈ U.vars) (hb' : b₀ ≤ 251) (hw' : w₀ ≤ 64) (hq : Prime U)
     (hU : PolyBox k w₁ U) (hu' : w₁ ≤ 1100000000)
     (haux : ∃ V, V ∉ Ideal.span {U} ∧ V.totalDegree ≤ 7619 ∧ WeightCap Fin.val 3284 V ∧
       ShortEq k V ∧ ∀ z ∈ T, eval (j₀ z) V = 0) :

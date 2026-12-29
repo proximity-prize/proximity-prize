@@ -38,13 +38,13 @@ theorem exact_eval (hx : ∀ i : Fin 5, i ≠ 0 → dX (x i) = 0) (hz : eval x N
   rw [chain hx F]
   simp only [turn,den,force,map_sub,map_mul,map_pow]
   linear_combination -eval x M*eval x (pderiv 0 F)*hz
-theorem succ_ne (h : i+1 ≤ 136544) : (↑(i+1:ℕ):BaseField) ≠ 0 := by
+theorem succ_ne (h : i+1 ≤ 136535) : (↑(i+1:ℕ):BaseField) ≠ 0 := by
   have hn := nat_ne (n:=i+1) (by omega) (h.trans_lt (by decide))
   intro he
   apply hn
   rw [←map_natCast (algebraMap BaseField Ω),he,map_zero]
 theorem correct (hx : ∀ i : Fin 5, i ≠ 0 → dX (x i) = 0) (hz : eval x N + eval x M * dX (x 0) = 0)
-    (hy : x 0 = ι y) (hb : eval x (den M) ≠ 0) (hi : i ≤ 136544) :
+    (hy : x 0 = ι y) (hb : eval x (den M) ≠ 0) (hi : i ≤ 136535) :
     eval x (num M N i) = eval x (den M) ^ i * ι (Polynomial.hasseDeriv i y) := by
   have hL : eval x (loss M N) = dX (eval x (den M)) := by
     apply mul_left_cancel₀ hb
@@ -168,7 +168,7 @@ theorem ladder (h : Bound M d 0 ![a,0]) (k : Bound N d 0 ![a,0]) (hd : 1 ≤ d) 
   exact descend_fit (fits_box (Nat.zero_le _) hU (den_tile h) (fun i _ => num_tile h k hd i))
 theorem senses (hz : ∀ z ∈ Γ, eval (short g s z) N + eval (short g s z) M * dX (short g s z 0) = 0)
     (hb : ∀ z ∈ Γ, eval (Still.pair g s z) (down (includeRaw (den M))) ≠ 0) :
-    Reads (Still.pair g s) g Γ (down (includeRaw (den M))) (fun i => down (includeRaw (num M N i))) 136544 := by
+    Reads (Still.pair g s) g Γ (down (includeRaw (den M))) (fun i => down (includeRaw (num M N i))) 136535 := by
   intro z hm i hi
   have he := hz z hm
   have hn := hb z hm
@@ -209,11 +209,11 @@ theorem panel_cost :
   refine (mixed_mono (hl.cons hc) hh hp hc (panel_le 5 325)).trans ?_
   rw [Radial.mixed_cube]
   norm_num
-theorem cost (pk : Agreement g s Γ h) (hh : h ≤ 5473) (hs : Δ ⊆ Γ)
+theorem cost (pk : Agreement g s Γ h) (hh : h ≤ 5464) (hs : Δ ⊆ Γ)
     (hm : Bound M 5 0 ![325,0]) (hn : Bound N 5 0 ![325,0])
     (hz : ∀ z ∈ Δ, eval (short g 0 z) N + eval (short g 0 z) M * dX (short g 0 z 0) = 0)
     (hb : ∀ z ∈ Δ, eval (short g 0 z) M ≠ 0) :
-    Δ.card ≤ 224600000000000 := by
+    Δ.card ≤ 224650000000000 := by
   have hd : ∀ z ∈ Δ, eval (Still.pair g 0 z) (down (includeRaw (den M))) ≠ 0 := by
     intro z he
     rw [short_eval,map_ne_zero_iff _ (algebraMap BaseField Ω).injective,den,map_pow]
@@ -221,8 +221,8 @@ theorem cost (pk : Agreement g s Γ h) (hh : h ≤ 5473) (hs : Δ ⊆ Γ)
   have h₁ := (ladder hm hn (by decide) (by decide)).total pk hh hs (senses hz hd)
     hd (Still.pair_inj g 0).injOn (J:=⊥) (by infer_instance) le_rfl (n:=2)
     (by simp) (fun z _ => by simp)
-  change (Δ.card:ℚ) ≤ 65720^2 * mixed ⊥ [panel 5 325,panel 5 325] at h₁
-  have hu : (Δ.card:ℚ) ≤ 224600000000000 := by linarith only [h₁,panel_cost]
+  change (Δ.card:ℚ) ≤ 65726^2 * mixed ⊥ [panel 5 325,panel 5 325] at h₁
+  have hu : (Δ.card:ℚ) ≤ 224650000000000 := by linarith only [h₁,panel_cost]
   exact_mod_cast hu
 end Iris71.Geo.Ruling.Tuned.Quill
 end
@@ -406,17 +406,17 @@ theorem scalar (q : Input r g Γ B₁ V₁ J a s) (hs : Δ ⊆ Γ) (hn : G ≠ 0
     omega
   have ht := q.value_small hs hn hu hv (ha.trans_lt (by decide)) he (by decide) (by decide) hc
   omega
-theorem active (q : Input r g Γ B₁ V₁ J a s) (pk : Agreement g s Γ h) (hh : h ≤ 5473)
+theorem active (q : Input r g Γ B₁ V₁ J a s) (pk : Agreement g s Γ h) (hh : h ≤ 5464)
     (hs : Δ ⊆ Γ) (hu : degreeOf 0 G ≤ 5) (hv : degreeOf 1 G = 1)
     (ha : degreeOf 2 G ≤ 325) (hb : degreeOf 3 G = 0) (hc : Counts g Δ G) :
-    Δ.card ≤ 225150000000000 := by
+    Δ.card ≤ 225200000000000 := by
   let A := Δ.filter (fun z => eval (Quartz72.point g z) (slopeQ G) = 0)
   let U := Δ.filter (fun z => ¬ eval (Quartz72.point g z) (slopeQ G) = 0)
   have hm : degreeOf 3 (slopeQ G) = 0 := Nat.eq_zero_of_le_zero ((slope_cap 3 G).trans hb.le)
   have ht : A.card ≤ 550000000000 :=
     scalar q ((filter_subset ..).trans hs) (slope_ne hv) ((slope_cap 0 G).trans hu) (slope_low hv.le)
       ((slope_cap 2 G).trans ha) (hm.le.trans (by decide)) (fun _ hz => (mem_filter.mp hz).2)
-  have hU : U.card ≤ 224600000000000 := by
+  have hU : U.card ≤ 224650000000000 := by
     refine cost pk hh ((filter_subset ..).trans hs)
       (bring_bound ((slope_cap 0 G).trans hu) (slope_low hv.le) ((slope_cap 2 G).trans ha) hm)
       (bring_bound ((bias_cap (by decide) G).trans hu) (bias_low hv.le) ((bias_cap (by decide) G).trans ha)

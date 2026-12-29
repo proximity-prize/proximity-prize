@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionLower.AffineCore
 import ProximityPrize.SubmissionLower.AffineLinear
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 section
 set_option maxHeartbeats 1500000
@@ -423,7 +423,7 @@ theorem Flow.rapid [CharP Φ 2130706433] [CharP E 2130706433]
     (hd : H.degreeOf 3 = 2) (ha₀ : pd 3 (pd 3 H) ≠ 0)
     (hf : Flow φ d₀ D₀) (hz : D₀ z=0) (ht : Transcendental (base φ 2) z)
     (hs : axis φ 2 ∈ IntermediateField.adjoin (base φ 2) {z})
-    (hw : WeightCap Fin.val 6 H) (hb : H.totalDegree ≤ b) (hbl : 8 ≤ b) (hbh : b ≤ 15) :
+    (hw : WeightCap Fin.val 6 H) (hb : H.totalDegree ≤ b) (hbl : 8 ≤ b) (hbh : b ≤ 16) :
     ∃ R V, Rapid d₀ H b R V := by
   let G := pd 3 H
   let A := pd 3 G

@@ -1,0 +1,1137 @@
+import ProximityPrize.SubmissionLower.PricePages7114
+-- Diagonal page audit form (packT101/DiagStamped) adapted from Meganpark's public 71.13 tree b4cd62dc0.
+set_option linter.all false
+set_option Elab.async false
+set_option maxHeartbeats 39000000
+set_option maxRecDepth 54000
+namespace Iris71.Geo.Radial.Quintic.Grid
+def plan6 : Page := ⟨88021,28892,571200,7,7,34240637,1081,46526,3024,29,3,372,305,17605⟩
+private theorem pq6_0 : plan6.DiagStamped 0 21800 372338175703273501630229220 :=
+  Page.DiagStamped.packT101 520 [
+    [(520,0xedb6db6d8140924924908908921124925044925125128a25848a4f3fbd7)],
+    [(1040,0x3b6db6db124908908221040a08221108941044a24a2514514522f37bd6)],
+    [(1560,0x76db6db6c4208208128124a04940a08224941141209128a2916f33bd4)],
+    [(2080,0xedb6db6d8a04a04924844921124925028925045128945228a4f2bbd3)],
+    [(2600,0x3b6db6db124924221108208208224240a0894494512914524f23bd1)],
+    [(3120,0x76db6db608841028140925024a05044925125128a28a2914f1bbd0)],
+    [(3640,0xedb6db6c8140924921124844924925109044945145148a4f13bce)],
+    [(4160,0x3b6db6d8924844208208205041124928241128a28a2c96f0bbcc)],
+    [(1200,0x76db6db60820502492502492494110c144a2512c948b2effbca),(4680,0x1db6db6c4924921121041108905124a24a4186194594effbca)],
+    [(1300,0xedb6db6c8124908908841108924928925128a28a4524ef7bc8),(5200,0x3b6db6d8844205024a04924908a0824494512c96516ef7bc8)],
+    [(1430,0x3b6db6d8921040a05024940a08224944a24b09228b2eebbc6),(5720,0xedb6db140924844844124928224a24a2896194594eebbc6)],
+    [(1450,0x76db6db028124921124224224a05125128a2586592edfbc4),(6240,0x1db6db6c484102812490510894112514512922924edfbc3)],
+    [(1450,0xedb6db624844208140940a0822494120912c32596ed7bc1),(6760,0x3b6db6d8124924844124925044944948948a2cb2ed3bc1)],
+    [(1450,0x3b6db6c1025024844908924925124a2832522ca4ec7bbe),(7280,0xedb6db121105024841041125048228a2914924ec7bbe)],
+    [(1450,0x76db6db121108205025028208928928a2912d14ebbbbc),(7800,0x1db6db640924908121124a0824114512924526ebbbbb)],
+    [(1450,0xedb6db60502492422422484814494512c32922eabbb9),(8320,0x3b6db6c4208140204941044944948325248b4eabbb8)],
+    [(1326,0x3b6db6c4844140a0492814104822514896532e9bbb5),(8840,0x76db6c0924844222bd108924a24a2896194924e9bbb5)],
+    [(1404,0x76db6d8124924221044221141128948a48b2e8bbb2),(9360,0xedb6db0281248e0e8924941125128a2914ca4e8bbb2)],
+    [(1200,0xedb6db644140924924924944928a29148b4e7bbae),(9880,0x3b6db6c4908208108144305144a2922cb2e77bae)],
+    [(1200,0x3b6db6c4921040a04a05108a0912914924e67baa),(10400,0xedb6d812492102110894120912924596e67baa)],
+    [(1200,0x76db6d8124924221041124a0c244b2926e53ba5),(10920,0x1db6db040940204224a08944a45245a4e4fba5)],
+    [(1200,0x1db6db105024921124228224a4514ca6e3bba0),(11440,0x76db6c4828104924944944a4522d24e37ba0)],
+    [(1200,0x3b6db6c8840924924940a2512916526e23b9b),(11960,0x76db6c48410c2e4924a08944a2c345a4e1fb9b)],
+    [(1200,0xedb6d8921025024928224a44b2926e07b95),(12480,0x1db6db008805024944928a29165a4e03b95)],
+    [(1200,0x1db6db021105024a05044a29148c2de7b8f),(13000,0x3b6db62487ce492494112894914996de7b8f)],
+    [(1200,0x3b6db624908140928144a25245a4dc7b88),(13520,0xedb6d8820844a0504824896926dc7b88)],
+    [(1200,0xedb6d884414092494430922934da3b80),(14040,0x3b6db004924224a09061965a4d9fb80)],
+    [(1200,0x1db6db124124924925128a45a6d7bb77),(14560,0x76db6c110820892514524926d77b77)],
+    [(5016,0x76db6c8124908224944b2926d4fb6e),(14333,0x5024928144a2524998d4bb6d)],
+    [(4652,0xedb6d812414092822522996d1bb63),(13813,0x92420884512594936d17b62)],
+    [(4652,0x3b6db12092422112896534cdfb56),(13293,0x24924228228a4934cdbb56)],
+    [(600,0xedb6db104824204a2532bfbb24),(12773,0xedb6c02049283ca28965b4c97b47)],
+    [(600,0x1db6db6db12010490522aa3ad8),(12253,0x1db6d89081221c94194934c4bb37)],
+    [(1200,0x76db6db62402092186a83ad0),(11733,0x1db6c420510c32618bf3b23)],
+    [(1450,0x76db6db6c427720929e814923a81),(11213,0x76db10884512d26b87b0c)],
+    [(10693,0xedb621028948b6b0baf1)],
+    [(1450,0x1),(10173,0x76d884114526a6facf)],
+    [(2100,0x1),(9653,0x3b021129189afaa4)],
+    [(3323,0x76db008e1538a2e3cb945),(9133,0x20925168b7a6e)],
+    [(8613,0xa04a476ba24)],
+    [(8093,0x21045939ba)],
+    [(7573,0x122b7914)]] (by decide +kernel)
+private theorem pq6_1 : plan6.DiagStamped 21800 22622 0 :=
+  Page.DiagStamped.packT101 822 [
+    [(7093,0x1)]] (by decide +kernel)
+theorem audit6 : plan6.Stamped 0 plan6.stop 372353825887528647277614816 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq6_0 pq6_1) (by decide +kernel)
+
+def plan7 : Page := ⟨88021,28892,568400,8,8,34237737,1081,46526,3024,29,3,446,366,17605⟩
+private theorem pq7_0 : plan7.DiagStamped 0 21769 387075378883343438662368480 :=
+  Page.DiagStamped.packT101 641 [
+    [(641,0x3b6db6db6c8841040a04940924940940a08924a08944945128a44b2f43bd8)],
+    [(1282,0xedb6db6d9025024921124224224844928144240a2824122522592f3bbd7)],
+    [(1923,0x3b6db6db621121108208140a05041044924a08a08a24a44a4522f33bd5)],
+    [(2564,0xedb6db6c1040a04924924924924940a0892512512894896194f2bbd3)],
+    [(3205,0x1db6db6db124921121044208208224240944944944a44b0c96f23bd1)],
+    [(3846,0x76db6db608840a04a0492492502504112504822894522914f17bcf)],
+    [(4487,0x1db6db6d9024921121044208844848141141144a4192ca2f0bbcd)],
+    [(1282,0x3b6db6db108208140924a04925028224a24a0c92c948b2effbca),(5128,0xedb6db6c0924924221108221025124a2506186194594effbca)],
+    [(1442,0xedb6db6c502422422104420884492884824122586524ef3bc7),(5769,0x3b6db6db208204928124205044305125209129228b4ef3bc7)],
+    [(1450,0x3b6db6d9108204940924924925044928929128a48a4ee7bc5),(6410,0xedb6db62490884104090892494430894830ca2994ee3bc4)],
+    [(1450,0xedb6db60484484104102820884504494512c328b4ed7bc1),(7051,0x1db6db6c0a049248449ff44a05044a09048948a4596ed7bc1)],
+    [(1450,0x1db6db6d902812484490892492504504894522924ec7bbe),(7692,0xedb6db121040940825028924a0c22896194916ec7bbe)],
+    [(1450,0x76db6db04420814092494094112512522524532eb3bba),(8333,0x1db6db6c8044840908221128225128a28b2924eb3bba)],
+    [(1346,0x1db6db6c4924221028205044925128a25248a6ea3bb6),(8974,0x3b6db6c812842f44904908a05125064a2914994e9fbb6)],
+    [(1442,0x76db6d8140921121108224928928948a48b2e8bbb2),(9615,0x1db6db641024821124a05125128a2914ca4e8bbb2)],
+    [(1200,0x1db6db620a04924844924928928948a4596e77bad),(10256,0x3b6db6c4908140904941124a4122914994e73bad)],
+    [(1200,0x3b6db6c4840940908924a05128948a2cb4e5bba7),(10897,0xedb6db124208104a0510c22522594926e5bba7)],
+    [(1200,0xedb6db04414092492494104894516596e3fba1),(11538,0x3b6db624841004928208a2512ca48b6e3fba1)],
+    [(1200,0x3b6db6c8840924924928224a4196524e1fb9b),(12179,0xedb6d892100484812894192916598e1fb9a)],
+    [(1200,0xedb6d8905024908924944948a45a4dfbb93),(12820,0x3b6db644104221128225148a4926dfbb93)],
+    [(1200,0x3b6db60502422104424112914932dd3b8b),(13461,0xedb6c090102820894496196598dd3b8a)],
+    [(1200,0xedb6d8121040940a0894896534da7b81),(14102,0x1db6d8830e4924925044a44b2d24da3b81)],
+    [(1200,0x1db6db041024844845048a2cb4d73b76),(14743,0x76db6c8204a05124a44b2d24d6fb76)],
+    [(4952,0x76db6c0908124940a2522cb4d37b69),(14150,0x908208224a29149a4d33b69)],
+    [(4652,0x1db6db124840940a24b2926cf3b5a),(13509,0x144208208a0c96926cefb5a)],
+    [(4503,0x76db6c0904a04928a2934ca3b49),(12868,0x414092512586928c9fb48)],
+    [(600,0x76db6db6d80e741eb92084114a73acd),(12227,0x1db6d8840220fd12522d26c3bb33)],
+    [(1200,0x76db6db6d8100904949d3aa9),(11586,0x3b6d8205044a2d26bc7b1a)],
+    [(1630,0x76db6db6c40008283fa4e),(10945,0x1db62104494ca6b37afb)],
+    [(1450,0x3b000),(10304,0x3b6d8924a25a4a7fad3)],
+    [(9663,0x3b64094518993a9e)],
+    [(9022,0x48418884fa56)],
+    [(8381,0x124246779ed)],
+    [(7740,0x84383942)]] (by decide +kernel)
+private theorem pq7_1 : plan7.DiagStamped 21769 22622 0 :=
+  Page.DiagStamped.packT101 853 [
+    [(7124,0x1)]] (by decide +kernel)
+theorem audit7 : plan7.Stamped 0 plan7.stop 387082009162670845279281312 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq7_0 pq7_1) (by decide +kernel)
+
+def plan82 : Page := ⟨52000,17068,350680,3,3,38945516,1081,46526,3024,13,2,292,239,10401⟩
+private theorem pq82_0 : plan82.DiagStamped 0 13070 26872599839010904270094712 :=
+  Page.DiagStamped.packT101 385 [
+    [(385,0x1db6db121105028128140a21141128a2524522d24f57bdf)],
+    [(770,0x3b6db640924924924224928209045129148b2ca6f53bde)],
+    [(1155,0x76db6c4921041040a08221141128948a2924924f4bbdd)],
+    [(1540,0xedb6d9040924924924940a21844a44a48b29a4f43bdb)],
+    [(1925,0x1db6db12112104104110892512520c96516932f3bbda)],
+    [(2310,0x3b6db620a04924924940a08944a2592ca6598f37bd8)],
+    [(2695,0xedb6c084484104104112504512914922d32f2bbd7)],
+    [(3080,0x1db6d9040924924924941128945229249a4f23bd5)],
+    [(3465,0x3b6db124841028141044944a2524594d26f1bbd3)],
+    [(3850,0x76db604a01124224848209128a4916934f0fbd1)],
+    [(4235,0xedb6c4840940924a0512512914924936f07bcf)],
+    [(693,0x1db6d8924221028208928309229249a6efbbcd),(4620,0x3b6db04092492420822520c34534942ef7bcd)],
+    [(750,0x3b6db20492484422494114522924d34eebbca),(5005,0xedb64420492414112832522cb30c4eebbca)],
+    [(808,0x76db621024924924a08945229265b6edfbc7),(5390,0x1db6c420810814422894522cb49a8edfbc7)],
+    [(866,0x1db6c490502494094494516524d36ecfbc4),(5775,0x1db6c484217a0504112892c32cb3128ecfbc4)],
+    [(924,0x3b6d8924140a04a0894514924d36ebfbc1),(6160,0x3b6db01fe8828208861129149969a8ebfbc1)],
+    [(600,0x76db124208140a08944a48b4d34eabbbe),(6545,0xedb640921108124a29145a69a8eabbbd)],
+    [(600,0xedb6c4908204a08241929969b4e97bba),(6930,0x1db6c1008840924948965a4a28e97bb9)],
+    [(600,0x3b6d884412502512514926944e7fbb5),(7315,0x3b6d89210447fa08245149269b6e7fbb5)],
+    [(600,0x76db12094022502912cb49b6e67bb0),(7700,0xedb624140124a2522cb4a28e67bb0)],
+    [(600,0xedb62092420892514924a28e4bbaa),(8085,0x1db6c8124108241245a4db6e47baa)],
+    [(3101,0xedb640b3a20a0494494924da8e2bba4),(8470,0x921121208a45a4db6e27ba4)],
+    [(3009,0x76db204841108a2924a36e03b9c),(8599,0x124924a08a2cb4a38e03b9c)],
+    [(2874,0xedb621021121848b3138ddbb94),(8214,0x20924941161a6a2add7b93)],
+    [(2740,0x3b6c420422114524d46da7b8a),(7829,0x281b74484506526a38da3b89)],
+    [(600,0x76db324121028a2da8d43b75),(7444,0xedb640928229269c8d67b7d)],
+    [(600,0x1db6db02012094544c27b3b),(7059,0x3b6c1024a253314ad1fb6e)],
+    [(600,0x1db6db605dc000949bbab7),(6674,0xedb041048a4dc8cc3b5c)],
+    [(6289,0x1db605028a4a3ac53b45)],
+    [(5904,0xed8908a49babbfb27)],
+    [(1450,0x1),(5519,0xe2424948af7afe)],
+    [(2100,0x1db6c1ab8de),(5134,0x4125b89dbac3)],
+    [(4749,0x1083681ba65)],
+    [(4364,0x844e39b4)]] (by decide +kernel)
+private theorem pq82_1 : plan82.DiagStamped 13070 13364 0 :=
+  Page.DiagStamped.packT101 294 [
+    [(3999,0x1)]] (by decide +kernel)
+theorem audit82 : plan82.Stamped 0 plan82.stop 26873370283700870167490736 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq82_0 pq82_1) (by decide +kernel)
+
+def plan431 : Page := ⟨75000,24618,472899,2,2,38948416,1512,48284,3000,24,8,500,410,15001⟩
+private theorem pq431_0 : plan431.DiagStamped 0 18597 183783340125902923888841152 :=
+  Page.DiagStamped.packT101 3400 [
+    [(3400,0x3b20bdd044c52303ecfbb73ee87bc8)],
+    [(6800,0x1d810898e2d0ec57b54ee33bbb)],
+    [(10200,0x7604932287eb67b26edafba7)],
+    [(13600,0x1c03a745a14e9ebadbecdbb85)],
+    [(11019,0x1d81f72ea4deb33b3f)],
+    [(2600,0x1),(7619,0x891e5d3a52)]] (by decide +kernel)
+private theorem pq431_1 : plan431.DiagStamped 18597 19275 0 :=
+  Page.DiagStamped.packT101 678 [
+    [(6022,0x1)]] (by decide +kernel)
+theorem audit431 : plan431.Stamped 0 plan431.stop 189626547788524775028400000 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq431_0 pq431_1) (by decide +kernel)
+
+def plan11 : Page := ⟨88021,28892,470000,12,12,34226137,1081,46526,3024,39,5,545,448,17605⟩
+private theorem pq11_0 : plan11.DiagStamped 0 20514 274831968965134221175290080 :=
+  Page.DiagStamped.packT101 760 [
+    [(760,0xedb6db220a0490892430512896516934eafbbc)],
+    [(1520,0x1db6db621104a04844a05128964b4928e9fbb8)],
+    [(2280,0x1db6db6408fa2102502492822894916934e87bb4)],
+    [(3040,0xedb6db121040925025125148a6926e73bb0)],
+    [(3800,0x1db6db62490502492820c245265a6e5bbab)],
+    [(4560,0x76db6c4908124925041929169a4e3fba6)],
+    [(5320,0xedb6d8908124844928948a65b4e23ba0)],
+    [(1200,0x3b6db608121108845129169a6e03b99),(6080,0x76db62102484090912cb2db4dffb99)],
+    [(1200,0x76db6c492414094120ca49a8de3b92),(6840,0xedb6d892420412830d16cc6ddfb92)],
+    [(1200,0x1db6d8905008924a25329b6dbbb8a),(7600,0x3b6db108120828a25a49b6db7b8a)],
+    [(1254,0x3b6db024905025128a4d36d8fb81),(8360,0x76db604200828a28b49b6d8bb81)],
+    [(1200,0x76db6c1024208228b29b6d5fb77),(9120,0xedb6409048274122532db6d5bb77)],
+    [(1200,0x1db6d8904908925249a8d2bb6c),(9880,0x1db6d8122a784114524d38d27b6c)],
+    [(1200,0x3b6db108108225165b6cefb60),(10640,0x3b6d9047e452f2512594db6ce7b5f)],
+    [(1200,0xedb62410814496936cabb52),(11400,0xedb620f782492914db6ca3b51)],
+    [(6080,0x1db6d8040924a45b6c5fb42),(12160,0x828144a6628c57b41)],
+    [(6460,0x76db101025065a8c07b2f),(12920,0x105028a4946bffb2f)],
+    [(5538,0xedb62082494928ba3b1a),(13680,0x20924b0db6b97b19)],
+    [(5538,0x1db640f7924228b6b2fb02),(14440,0x4828245b8b23b00)],
+    [(5058,0x76db10484526aa7ae5),(14453,0x12494936a97ae3)],
+    [(4792,0x1db60412518a07ac2),(13693,0x281299a9f7ac0)],
+    [(4526,0x1db6213392116947a99),(12933,0x4841a6933a97)],
+    [(4260,0xedb0209685fa66),(12173,0x808a6847a64)],
+    [(3994,0xedb00ddd0273fa28),(11413,0x2826723a24)],
+    [(10653,0xed8945b39d4)],
+    [(9893,0x3b003cf96a)],
+    [(9133,0x1c13f8d7)]] (by decide +kernel)
+private theorem pq11_1 : plan11.DiagStamped 20514 22622 0 :=
+  Page.DiagStamped.packT101 2108 [
+    [(8379,0x1)]] (by decide +kernel)
+theorem audit11 : plan11.Stamped 0 plan11.stop 274832354167744794961679200 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq11_0 pq11_1) (by decide +kernel)
+
+def plan111 : Page := ⟨37000,12145,249523,3,4,43119635,1081,46526,3024,9,1,327,269,7401⟩
+private theorem pq111_0 : plan111.DiagStamped 0 9276 4816212654089637017595648 :=
+  Page.DiagStamped.packT101 422 [
+    [(422,0xedb6db6d8924924924921124224924924a08924a08a08a2512912912f57bdd)],
+    [(844,0x3b6db6db644221040a08128140a0820890902822822512894894522f4fbdb)],
+    [(1266,0x1db6db6d9024924924224844908924a05044941141209128a2914f43bd8)],
+    [(1688,0x76db6db608841028140940928141044228208a0904514514522f37bd6)],
+    [(2110,0x3b6db6d892492112110822110892492884504512522522594f2bbd3)],
+    [(2532,0xedb6db605028124924924924940a08925125128948a2922f1bbd0)],
+    [(2954,0x76db6db108208205025025041044928228928a28a4522f0bbcd)],
+    [(3376,0x1db6db6c4844844208208208844941125144a28a4524efbbc9)],
+    [(3798,0xedb6db024924224208844224941125128a28a4532ee3bc4)],
+    [(2600,0x3b6db6c4a0490890884484492822512522524532ecbbbf),(4220,0x908208205041121205128244a4516524ecbbbf)],
+    [(4642,0x1db6db640924224221044924a08a2512c32986eb3bba)],
+    [(2532,0xedb6d902112104104104492824184912d22e8fbb3),(5064,0x140924928124a0892892912924532e8fbb3)],
+    [(2215,0x3b6db6c4841024a04928208a0c22916524e6bbab),(5486,0x4908844208924944945145248b4e6bbab)],
+    [(2215,0x1db6db14092110884422504512916526e3fba1),(5908,0x24a04908a04a08a24a4586924e3bba1)],
+    [(2100,0xedb6d8828124844924a0906194926e07b95),(6238,0x128124924a08928a29229a4e03b95)],
+    [(2015,0x76db6c0a0484484492830922996dc3b87),(5816,0x492492112504506522d24dbfb87)],
+    [(1800,0x3b6db624908128141144b2934d6bb74),(5394,0x25024928144a28b2998d6bb74)],
+    [(1740,0x1db6db124204940a2514934cfbb5c),(4972,0x124221124a28a4934cf7b5c)],
+    [(4550,0x1db6d80424f940a2522cb6c5bb3a)],
+    [(4128,0xedb124928948c4b6fb07)],
+    [(3706,0x908225989f3ab3)],
+    [(3284,0x121226ffa0c)]] (by decide +kernel)
+private theorem pq111_1 : plan111.DiagStamped 9276 9509 0 :=
+  Page.DiagStamped.packT101 233 [
+    [(2870,0x1)]] (by decide +kernel)
+theorem audit111 : plan111.Stamped 0 plan111.stop 4818495223961317022297199 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq111_0 pq111_1) (by decide +kernel)
+
+def plan112 : Page := ⟨37000,12145,244814,5,6,43113835,1081,46526,3024,11,2,284,233,7401⟩
+private theorem pq112_0 : plan112.DiagStamped 0 9147 4476391988772515635731126 :=
+  Page.DiagStamped.packT101 339 [
+    [(339,0x1db6d820492492492894522cb4da8f03bd0)],
+    [(678,0x3b6db108204924a08945229a4da8ef7bce)],
+    [(1017,0x76db621040a04a0894516534da8eebbcc)],
+    [(1356,0xedb6c4908204a08944b2934d46edbbc9)],
+    [(1695,0x1db6d892102814114194926d46ecbbc6)],
+    [(2034,0x3b6db108828128861868c2e28ebbbc3)],
+    [(2373,0x76db124825025048329989b8ea7bbf)],
+    [(2712,0xedb624824924a0912d26d48e93bbb)],
+    [(3051,0x3b6c102490892522934dc6e7bbb7)],
+    [(3390,0x76d9008828209068b5148e63bb2)],
+    [(3729,0xedb120924925145a6a38e47bad)],
+    [(4068,0x1db64084094114924e3ae2bba7)],
+    [(4407,0x3b6d8124208948b4e38e07ba1)],
+    [(2600,0x76db20484492ca6dc8ddfb99),(4746,0x924844a4536a56ddbb99)],
+    [(2542,0xedb60490822924dd6db3b91),(5085,0x124208948b6dd8dafb90)],
+    [(2600,0x3b6c484094524e3ad83b87),(5424,0x4925048b6dcad7fb87)],
+    [(2600,0x76d882422516dcad4bb7c),(5763,0x840a0cb4e4ad43b7b)],
+    [(2135,0xedb10490914e3ad07b6f),(6102,0x12812918a4acffb6e)],
+    [(2100,0xedb0424fa05169cacb7b5f),(6044,0x2420916dd8cafb5f)],
+    [(1996,0x3b601dd00514a3ac5bb4d),(5705,0x420896ddac53b4c)],
+    [(5366,0xedb004949c8bebb37)],
+    [(1750,0x1db6209294ab63b1b),(5027,0x505ce8a6a28beb57b1a)],
+    [(4688,0x76c004528aa3af6)],
+    [(4349,0x3b10cc89b7ac7)],
+    [(4010,0xec4aa873a84)],
+    [(3671,0x49868fa1f)],
+    [(3332,0x1235f973)]] (by decide +kernel)
+private theorem pq112_1 : plan112.DiagStamped 9147 9509 0 :=
+  Page.DiagStamped.packT101 362 [
+    [(2999,0x1)]] (by decide +kernel)
+theorem audit112 : plan112.Stamped 0 plan112.stop 4477315365302427172089744 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq112_0 pq112_1) (by decide +kernel)
+
+def plan57 : Page := ⟨75000,24618,400473,12,12,36103449,1081,46526,3024,33,4,598,491,15001⟩
+private theorem pq57_0 : plan57.DiagStamped 0 17403 120584862752626632741813120 :=
+  Page.DiagStamped.packT101 792 [
+    [(792,0x3b6db6d8208124844908941128964b2d24ea3bb9)],
+    [(1584,0xedb6db108124924844925061148b29a4e8bbb4)],
+    [(2376,0x3b6db6c1028044844224a24b0924996e73baf)],
+    [(3168,0xedb6db024924208221144961965b2e53ba9)],
+    [(3960,0x1db6db64084104094104514524934e33ba2)],
+    [(4752,0x76db6d8905024844941225329a6e0fb9a)],
+    [(5544,0x1db6db204908205044a28a4d26de7b92)],
+    [(6336,0x76db6c4204908924a25949b4db7b88)],
+    [(1069,0x1db6d892102490c148a4944d83b7d),(7128,0x1db6d802f44100a0894916944d7fb7d)],
+    [(1188,0x76db601040909044b2d28d4bb71),(7920,0x76db60432724928245249b4d43b71)],
+    [(1200,0xedb6d884084492524618d07b63),(8712,0x3b6db021108a0ca49b6cffb62)],
+    [(6177,0x3b6db104208128a45b6cb7b52),(9504,0x10492504522db4cafb52)],
+    [(5148,0xedb6c4121041229a6c5bb3f),(10296,0x4924a08a65b6c53b3e)],
+    [(5544,0x3b6d8824140a4544befb28),(11088,0x921109149b6be7b27)],
+    [(5940,0xedb60092106528b73b0d),(11880,0x24844a45b6b67b0c)],
+    [(4431,0x3b6d880814526adbaed),(12672,0x4204a2cb6acfaec)],
+    [(11947,0x76d804f40128a6a23ac5)],
+    [(11155,0x3b6c40251493fa94)],
+    [(10363,0x76db00424823a55)],
+    [(9571,0x1db6c4106a3a01)],
+    [(8779,0x1db1449f991)],
+    [(7987,0x1c1d38f2)]] (by decide +kernel)
+private theorem pq57_1 : plan57.DiagStamped 17403 19275 0 :=
+  Page.DiagStamped.packT101 1872 [
+    [(7216,0x1)]] (by decide +kernel)
+theorem audit57 : plan57.Stamped 0 plan57.stop 120587008440376025662921768 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq57_0 pq57_1) (by decide +kernel)
+
+def plan16 : Page := ⟨88021,28892,403200,17,17,34211637,1081,46526,3024,41,8,668,548,17605⟩
+private theorem pq16_0 : plan16.DiagStamped 0 19708 280419258733377422962711616 :=
+  Page.DiagStamped.packT101 896 [
+    [(896,0x3b6db024824925145a6dd6e87bbc)],
+    [(1792,0x76db60810812830cb6dcae6fbb7)],
+    [(2688,0xedb6c482420824536a4ae4fbb1)],
+    [(3584,0x3b6d8904828241b3248e2bbab)],
+    [(4480,0x76db104904a2534e4ae07ba4)],
+    [(5376,0x76db041cfa04861a4e4addbb9c)],
+    [(6272,0x1db6c0808144b4ddadabb93)],
+    [(1200,0x3b6c082420ca8e32bed73b88),(7168,0x76d8104143e8a8adad6bb88)],
+    [(1200,0x76db03be484116a5ad33b7c),(8064,0x76d80208870cb8d6cfad2bb7c)],
+    [(1200,0x1db6c012496a4acebb6f),(8960,0x76d81035f849b6af7afdece3b6e)],
+    [(1200,0xedb601106e8a6aae8ec9bb5f),(9856,0x1db6004bf053562e2ec8fb5e)],
+    [(1200,0x76d882114e2caec3bb4c),(10752,0x1db00a1c4e729369e7ac4ec2bb4b)],
+    [(7571,0x1db600145d8bc7b37),(11648,0x12126eaa0ebb7b35)],
+    [(6272,0x3b6c0109bab43b1d),(12544,0x2426aa77eb33b1b)],
+    [(6720,0x1db605bc8e1e93aaa7afe),(13440,0x845daa8fafc)],
+    [(7168,0xed808ae4ba9ebad8),(14336,0x128da9cfad6)],
+    [(5094,0x1db011dc2a907aaa),(14557,0x213a8e3aa7)],
+    [(13661,0x1db01de24ba47eba71)],
+    [(12765,0x3b602bc4bf468fa29)],
+    [(4154,0xec02789ce4cf9cc),(11869,0x1448f9c5)],
+    [(10973,0x76c233947)],
+    [(10077,0x3b09a)]] (by decide +kernel)
+private theorem pq16_1 : plan16.DiagStamped 19708 22622 0 :=
+  Page.DiagStamped.packT101 2914 [
+    [(9185,0x1)]] (by decide +kernel)
+theorem audit16 : plan16.Stamped 0 plan16.stop 280435830652709007979203072 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq16_0 pq16_1) (by decide +kernel)
+
+def plan113 : Page := ⟨37000,12145,240107,7,8,43108035,1081,46526,3024,12,2,341,280,7401⟩
+private theorem pq113_0 : plan113.DiagStamped 0 9051 4471104297325803206051744 :=
+  Page.DiagStamped.packT101 412 [
+    [(412,0x76db6c1040940924944945229349a6eefbcc)],
+    [(824,0x1db6d8908124924a0514514924da8edfbc8)],
+    [(1236,0x3b6db108124924925125868b4d36ecbbc5)],
+    [(1648,0xedb6c102484422494516525136eb3bc0)],
+    [(2060,0x1db6d8124208141128a2cb4d38e9fbbc)],
+    [(2472,0x76db108204924944a48b4db6e83bb7)],
+    [(2884,0xedb6c4924208225145a4db8e67bb1)],
+    [(3296,0x3b6d820492422830d189b6e43bab)],
+    [(3708,0x3b6d80574412492514534a38e1fba3)],
+    [(4120,0x1db6c4204924a2924dc6df3b9b)],
+    [(4532,0x3b6d8824921145269c8dc3b91)],
+    [(4944,0xedb024128145269c6d87b86)],
+    [(5356,0x1db6c4920a092314ad47b78)],
+    [(5768,0x76d9004a05249c8cf7b69)],
+    [(2163,0x1db64020516638c97b56),(6180,0x12420c34a48c8fb55)],
+    [(5966,0x3b6c0824949c8c23b3e)],
+    [(5554,0xedb104229b8b97b22)],
+    [(5142,0x1db00c7d04538ae3afd)],
+    [(4730,0x76d8104b89f3acb)],
+    [(4318,0x760528897a85)],
+    [(3906,0x38246a7a1d)],
+    [(3494,0x84be36f96d)]] (by decide +kernel)
+private theorem pq113_1 : plan113.DiagStamped 9051 9509 0 :=
+  Page.DiagStamped.packT101 458 [
+    [(3095,0x1)]] (by decide +kernel)
+theorem audit113 : plan113.Stamped 0 plan113.stop 4471220196948713914035240 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq113_0 pq113_1) (by decide +kernel)
+
+def plan458 : Page := ⟨75000,24618,381793,75,76,38733816,1512,48284,3000,112,8,255,616,5091⟩
+private theorem pq458_0 : plan458.DiagStamped 0 10297 201022276944479995799548848 :=
+  Page.DiagStamped.packT101 2575 [
+    [(2575,0x76db6db10484092092492494186befb16)],
+    [(5150,0x3b6db6d8104904205024a2a9faca)],
+    [(7725,0x1db6db6c412012104893a50)],
+    [(10297,0x1db6c42250b983)]] (by decide +kernel)
+private theorem pq458_1 : plan458.DiagStamped 10297 14855 0 :=
+  Page.DiagStamped.packT101 4558 [
+    [(14322,0x1)]] (by decide +kernel)
+private theorem pq458_2 : plan458.DiagStamped 14855 19275 0 :=
+  Page.DiagStamped.packT101 4420 [
+    []] (by decide +kernel)
+theorem audit458 : plan458.Stamped 0 plan458.stop 206451926483121618509933184 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq458_0 (Page.DiagStamped.append pq458_1 pq458_2)) (by decide +kernel)
+
+def plan486 : Page := ⟨52000,17068,231581,57,64,40645928,1512,48284,3000,67,8,204,427,4063⟩
+private theorem pq486_0 : plan486.DiagStamped 0 7314 28594985733180257444679216 :=
+  Page.DiagStamped.packT101 1829 [
+    [(1829,0x1db6c4100908144c2be3b25)],
+    [(3658,0xedb6c011abd008a4a8bada)],
+    [(5487,0xedb605fc02513a0873a65)],
+    [(7314,0xedb044a3992)]] (by decide +kernel)
+private theorem pq486_1 : plan486.DiagStamped 7314 10566 0 :=
+  Page.DiagStamped.packT101 3252 [
+    [(9755,0x1)]] (by decide +kernel)
+private theorem pq486_2 : plan486.DiagStamped 10566 13364 0 :=
+  Page.DiagStamped.packT101 2798 [
+    []] (by decide +kernel)
+theorem audit486 : plan486.Stamped 0 plan486.stop 29524836584768482655460672 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq486_0 (Page.DiagStamped.append pq486_1 pq486_2)) (by decide +kernel)
+
+def plan509 : Page := ⟨37000,12145,186087,73,80,44823479,1512,48284,3000,54,8,128,304,2550⟩
+private theorem pq509_0 : plan509.DiagStamped 0 4938 5692032463522904452167696 :=
+  Page.DiagStamped.packT101 1235 [
+    [(1235,0x3b6c02a720108a8b2fb07)],
+    [(2470,0x1db6000f3e4249bbab9)],
+    [(3705,0x3b6c077874e494f278fa41)],
+    [(4938,0x3b6039f970)]] (by decide +kernel)
+private theorem pq509_1 : plan509.DiagStamped 4938 7348 0 :=
+  Page.DiagStamped.packT101 2410 [
+    [(7208,0x1)]] (by decide +kernel)
+private theorem pq509_2 : plan509.DiagStamped 7348 9509 0 :=
+  Page.DiagStamped.packT101 2161 [
+    []] (by decide +kernel)
+theorem audit509 : plan509.Stamped 0 plan509.stop 5924062473313228993814528 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq509_0 (Page.DiagStamped.append pq509_1 pq509_2)) (by decide +kernel)
+
+def plan455 : Page := ⟨75000,24618,352544,65,68,38757016,1512,48284,3000,102,8,339,770,5424⟩
+private theorem pq455_0 : plan455.DiagStamped 0 10568 193203175403470631949082496 :=
+  Page.DiagStamped.packT101 2642 [
+    [(2642,0x1db6db620921008824940a0c94c27b26)],
+    [(5284,0x76db6db104824201124a4adfadb)],
+    [(7926,0x3b6db6c0104821048dba65)],
+    [(10568,0x1db6c48453f995)]] (by decide +kernel)
+private theorem pq455_1 : plan455.DiagStamped 10568 15021 0 :=
+  Page.DiagStamped.packT101 4453 [
+    [(14051,0x1)]] (by decide +kernel)
+private theorem pq455_2 : plan455.DiagStamped 15021 19275 0 :=
+  Page.DiagStamped.packT101 4254 [
+    []] (by decide +kernel)
+theorem audit455 : plan455.Stamped 0 plan455.stop 205678597613172011809145280 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq455_0 (Page.DiagStamped.append pq455_1 pq455_2)) (by decide +kernel)
+
+def plan418 : Page := ⟨88021,28892,436250,71,71,36636341,1512,48284,3000,127,8,385,903,6145⟩
+private theorem pq418_0 : plan418.DiagStamped 0 12371 473931306963694676224076160 :=
+  Page.DiagStamped.packT101 3400 [
+    [(3400,0xedb6db6d882492092490502814112514c33b23)],
+    [(6800,0x3b6db6db204124824921108a0ac3acf)],
+    [(10200,0x1db6db6c08210eae89d72c5c9484fa3f)],
+    [(12371,0x76c0223e7937)]] (by decide +kernel)
+private theorem pq418_1 : plan418.DiagStamped 12371 17519 0 :=
+  Page.DiagStamped.packT101 5148 [
+    [(16522,0x1)]] (by decide +kernel)
+private theorem pq418_2 : plan418.DiagStamped 17519 22622 0 :=
+  Page.DiagStamped.packT101 5103 [
+    []] (by decide +kernel)
+theorem audit418 : plan418.Stamped 0 plan418.stop 486867882349068545427224640 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq418_0 (Page.DiagStamped.append pq418_1 pq418_2)) (by decide +kernel)
+
+def plan478 : Page := ⟨52000,17068,212677,17,18,40779328,1512,48284,3000,34,8,521,427,10401⟩
+private theorem pq478_0 : plan478.DiagStamped 0 10824 16525536898047353635470336 :=
+  Page.DiagStamped.packT101 2500 [
+    [(2500,0xedb1011562d8ec8bb65)],
+    [(5000,0x76c002aa69eb27b23)],
+    [(7500,0x7605fc288cbab0)],
+    [(9569,0x3b063e45f9ce)],
+    [(7069,0x7000)]] (by decide +kernel)
+private theorem pq478_1 : plan478.DiagStamped 10824 13364 0 :=
+  Page.DiagStamped.packT101 2540 [
+    [(6245,0x1)]] (by decide +kernel)
+theorem audit478 : plan478.Stamped 0 plan478.stop 16741535019122858810530136 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq478_0 pq478_1) (by decide +kernel)
+
+def plan208 : Page := ⟨52000,17068,342646,1,1,40828628,1081,46614,2847,15,4,712,584,10401⟩
+private theorem pq208_0 : plan208.DiagStamped 0 12973 24636532396748007582363008 :=
+  Page.DiagStamped.packT101 1000 [
+    [(1000,0x3b621028229251b691e393eecfbce)],
+    [(2000,0x1db10502514d2aedaeb3bca)],
+    [(3000,0x1db204224b2db96b80ee97bc5)],
+    [(4000,0x1db04092526a362feb74ee73bbf)],
+    [(5000,0x3b620924b2e3603eb66ee4bbb8)],
+    [(6000,0x7624128a6dae6ec83b55ee17baf)],
+    [(7000,0x1d8824329c58deb3fedd7ba4)],
+    [(4000,0x3b60420dc8b8bb24ed87b96),(8000,0x82896e296eb7bb21ed7fb96)],
+    [(3150,0xec4048caadbb00ed17b83),(9000,0x20945caac3afded0fb82)],
+    [(2824,0xec42e725289e7acfec7fb68),(8069,0x8293a9c7acaec77b67)],
+    [(2474,0x3b020e496887a86eb9bb40),(7069,0x2446853a7eeb8bb3e)],
+    [(6069,0x762aa01ea03af7)],
+    [(5069,0xaa6cfa5d)]] (by decide +kernel)
+private theorem pq208_1 : plan208.DiagStamped 12973 13364 0 :=
+  Page.DiagStamped.packT101 391 [
+    [(4096,0x1)]] (by decide +kernel)
+theorem audit208 : plan208.Stamped 0 plan208.stop 24639513277607655657926656 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq208_0 pq208_1) (by decide +kernel)
+
+def plan136 : Page := ⟨88021,28892,505000,9,9,36816141,1081,46614,2847,40,8,1128,926,17605⟩
+private theorem pq136_0 : plan136.DiagStamped 0 20657 283106203287710171882589360 :=
+  Page.DiagStamped.packT101 1440 [
+    [(1440,0x76d890484430cb6e4ae3fbaf)],
+    [(2880,0xedb62420494598ddae13ba7)],
+    [(4320,0x1db6041281499a98f7addfb9d)],
+    [(5760,0x3b6c4824929a6d83fada3b92)],
+    [(7200,0xed8820944c52b24ed5fb85)],
+    [(8640,0x3b6c4824a4e5ad0bb76)],
+    [(10080,0x76c0825189547aca7b63)],
+    [(11520,0xed8020b322c5ec2fb4c)],
+    [(12960,0x1db050e486da97eb9bb2f)],
+    [(14400,0x3b6224b949a5eeadfb0b)],
+    [(14493,0x1d807be4ba9ebadb)],
+    [(13053,0x3b60b3c288a3a99)],
+    [(11613,0xec093846d7a3b)],
+    [(10173,0xe43d79a2)],
+    [(8733,0x898)]] (by decide +kernel)
+private theorem pq136_1 : plan136.DiagStamped 20657 22622 0 :=
+  Page.DiagStamped.packT101 1965 [
+    [(8236,0x1)]] (by decide +kernel)
+theorem audit136 : plan136.Stamped 0 plan136.stop 284656511391634432148638128 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq136_0 pq136_1) (by decide +kernel)
+
+def plan138 : Page := ⟨88021,28892,500000,11,11,36810341,1081,46614,2847,40,8,1211,994,17605⟩
+private theorem pq138_0 : plan138.DiagStamped 0 20514 310425991662747265779564528 :=
+  Page.DiagStamped.packT101 1710 [
+    [(1710,0x3b6c482420894926e4ae5bbb4)],
+    [(3420,0x3b6d882420520da72363ee27baa)],
+    [(5130,0x1db6c4821129251dade7b9f)],
+    [(6840,0x3b6c0124229275b36ed9bb90)],
+    [(8550,0x1db60092194e5ad3bb7f)],
+    [(10260,0x1db002e48091722f4ecc7b69)],
+    [(1200,0x1db0202465ac2fb4c),(11970,0xed808ce5192ac0ec23b4b)],
+    [(6840,0x1db1117c94a28aeb6fb27),(13680,0x805e896ea83eb5fb25)],
+    [(5324,0xed82c721b8a67af4),(15213,0x486a231ea53af2)],
+    [(13503,0x3b012e0368fbaab)],
+    [(11793,0xec0a7826dfa3d)],
+    [(10083,0xe232797d)]] (by decide +kernel)
+private theorem pq138_1 : plan138.DiagStamped 20514 22622 0 :=
+  Page.DiagStamped.packT101 2108 [
+    [(8379,0x1)]] (by decide +kernel)
+theorem audit138 : plan138.Stamped 0 plan138.stop 310499880165010144881304256 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq138_0 pq138_1) (by decide +kernel)
+
+def plan211 : Page := ⟨52000,17068,310153,4,4,40819928,1081,46614,2847,19,4,789,647,10401⟩
+private theorem pq211_0 : plan211.DiagStamped 0 12629 19690408618201832091275808 :=
+  Page.DiagStamped.packT101 1100 [
+    [(1100,0x3b6c08ba04925145b4ecae63bb6)],
+    [(2200,0x1db02102512998e5ae37bae)],
+    [(3300,0x1db620a04a2d295b56ee03ba5)],
+    [(4400,0x76c084106538eb42edc3b99)],
+    [(5500,0xed8108129372b29ed73b8a)],
+    [(6600,0x3b624048a8d667ad0fb78)],
+    [(7700,0xed8108a6eae2ec93b60)],
+    [(8800,0x3b0011522adebe7b40)],
+    [(8269,0xec0146a65eafbb12)],
+    [(7169,0x3b0051f9e997acc)],
+    [(6069,0x1c06ba8713a4f)],
+    [(4969,0x21e393e)]] (by decide +kernel)
+private theorem pq211_1 : plan211.DiagStamped 12629 13364 0 :=
+  Page.DiagStamped.packT101 735 [
+    [(4440,0x1)]] (by decide +kernel)
+theorem audit211 : plan211.Stamped 0 plan211.stop 19710434955561515284014240 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq211_0 pq211_1) (by decide +kernel)
+
+def plan20 : Page := ⟨88021,28892,320000,23,24,34191337,1081,46526,3024,61,10,953,990,13914⟩
+private theorem pq20_0 : plan20.DiagStamped 0 16812 206717915028068653433275440 :=
+  Page.DiagStamped.packT101 1401 [
+    [(1401,0x76db62090484834a38d6fb82)],
+    [(2802,0x1db6d802420522dc6d1bb72)],
+    [(4203,0x76db02082512dbacbbb5e)],
+    [(5604,0xedb62197924165bac43b46)],
+    [(7005,0x76d810084946bafb29)],
+    [(8406,0x76db022cb928baaffb04)],
+    [(9807,0x3b6d8004b6a1bad6)],
+    [(11208,0x76d886de0968ffa9b)],
+    [(12609,0x1db602939478fa4d)],
+    [(14010,0x76d83a705a39e4)],
+    [(14883,0x1db02be2ef94d)],
+    [(13482,0x3b077)]] (by decide +kernel)
+private theorem pq20_1 : plan20.DiagStamped 16812 21403 0 :=
+  Page.DiagStamped.packT101 4591 [
+    [(12081,0x1)]] (by decide +kernel)
+private theorem pq20_2 : plan20.DiagStamped 21403 22622 0 :=
+  Page.DiagStamped.packT101 1219 [
+    []] (by decide +kernel)
+theorem audit20 : plan20.Stamped 0 plan20.stop 206970432995716185696655040 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq20_0 (Page.DiagStamped.append pq20_1 pq20_2)) (by decide +kernel)
+
+def plan188 : Page := ⟨75000,24618,323786,15,16,38907816,1081,46614,2847,45,8,1036,849,15001⟩
+private theorem pq188_0 : plan188.DiagStamped 0 16076 80055347959375145443998720 :=
+  Page.DiagStamped.packT101 1440 [
+    [(1440,0x1db6c428740924b315ad4bb7d)],
+    [(2880,0xedb62090832e3acebb6b)],
+    [(4320,0x1db64157920a49cac77b54)],
+    [(5760,0xedb104229babebb39)],
+    [(7200,0x1db022a7a0948b3bb16)],
+    [(8640,0x76d8021aaa5fae9)],
+    [(10080,0xed8064e4a6943ab0)],
+    [(11520,0x3b6067c147cfa63)],
+    [(4536,0xed839705db9fa),(12960,0x885ab9f4)],
+    [(11659,0x3b030e32b966)],
+    [(10219,0x1db090)],
+    [(8779,0x800)]] (by decide +kernel)
+private theorem pq188_1 : plan188.DiagStamped 16076 19275 0 :=
+  Page.DiagStamped.packT101 3199 [
+    [(8543,0x1)]] (by decide +kernel)
+theorem audit188 : plan188.Stamped 0 plan188.stop 80063296830082593356504896 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq188_0 pq188_1) (by decide +kernel)
+
+def plan241 : Page := ⟨37000,12145,214381,7,8,45032279,1081,46614,2847,17,4,597,489,7401⟩
+private theorem pq241_0 : plan241.DiagStamped 0 8500 2992303301107129210280280 :=
+  Page.DiagStamped.packT101 850 [
+    [(850,0xed810494948bc7b2ced8bb92)],
+    [(1700,0x3b620128a96310ed37b83)],
+    [(2550,0x76c020938aa3af0eccfb71)],
+    [(3400,0x1db101236ac8ec53b5a)],
+    [(4250,0x3b010e486ea96ebb3b3c)],
+    [(5100,0xed810ea57eae7b16)],
+    [(5950,0x1d88a8e9a04e9dbae3)],
+    [(6196,0x3b007e227a8863a9a)],
+    [(5346,0x1d82c7464ba2f)],
+    [(4496,0xec29f976)]] (by decide +kernel)
+private theorem pq241_1 : plan241.DiagStamped 8500 9509 0 :=
+  Page.DiagStamped.packT101 1009 [
+    [(3646,0x1)]] (by decide +kernel)
+theorem audit241 : plan241.Stamped 0 plan241.stop 2995899550327856858122860 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq241_0 pq241_1) (by decide +kernel)
+
+def plan143 : Page := ⟨88021,28892,370000,16,16,36795841,1081,46614,2847,55,10,1335,1095,17605⟩
+private theorem pq143_0 : plan143.DiagStamped 0 18753 180232590808979442417976320 :=
+  Page.DiagStamped.packT101 1876 [
+    [(1876,0x76db004908a4dcad33b7a)],
+    [(3752,0x1db60410824dcacc3b64)],
+    [(5628,0x76d8024229d8c3bb4a)],
+    [(7504,0xedb034e4829bab8fb28)],
+    [(9380,0x3b6215790548ab3afc)],
+    [(11256,0xed807ee4b6993ac2)],
+    [(13132,0x3b602d396817a74)],
+    [(15008,0xed83d72607a06)],
+    [(13885,0x3b027e313965)],
+    [(12009,0x3b06c)]] (by decide +kernel)
+private theorem pq143_1 : plan143.DiagStamped 18753 22622 0 :=
+  Page.DiagStamped.packT101 3869 [
+    [(10140,0x1)]] (by decide +kernel)
+theorem audit143 : plan143.Stamped 0 plan143.stop 180313951071271236470080800 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq143_0 pq143_1) (by decide +kernel)
+
+def plan189 : Page := ⟨75000,24618,306745,17,18,38902016,1081,46614,2847,49,8,1157,950,15001⟩
+private theorem pq189_0 : plan189.DiagStamped 0 15705 74337965104246545497330632 :=
+  Page.DiagStamped.packT101 1571 [
+    [(1571,0x3b6d890102522e2ad0bb6e)],
+    [(3142,0xedb624105149c8c93b56)],
+    [(4713,0x3b6d810422d3ac03b39)],
+    [(6284,0x76d882367a25b8b4bb14)],
+    [(7855,0x3b6c01052aa63ae4)],
+    [(9426,0xedb0042692faa5)],
+    [(10997,0x1db607bc14797a4f)],
+    [(12568,0xed80dbe5639d7)],
+    [(12051,0x76c243928)],
+    [(10480,0x3b023)]] (by decide +kernel)
+private theorem pq189_1 : plan189.DiagStamped 15705 19275 0 :=
+  Page.DiagStamped.packT101 3570 [
+    [(8914,0x1)]] (by decide +kernel)
+theorem audit189 : plan189.Stamped 0 plan189.stop 75264200327103765833693240 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq189_0 pq189_1) (by decide +kernel)
+
+def plan243 : Page := ⟨37000,12145,210177,11,12,45020679,1081,46614,2847,17,4,684,560,7401⟩
+private theorem pq243_0 : plan243.DiagStamped 0 8385 3640878724275532387430720 :=
+  Page.DiagStamped.packT101 1000 [
+    [(1000,0x3b6c0825065c8c3fb44edd3b9f)],
+    [(2000,0x1db601025a76b23ed6fb8d)],
+    [(3000,0x3b60092546ad3afaecefb76)],
+    [(4000,0xed8021369cfac4ec43b57)],
+    [(5000,0x76c0131a7beb5fb2c)],
+    [(6000,0x1db009a17ea17aee)],
+    [(2100,0x76c1e798833a90),(6146,0x25975e80fa8c)],
+    [(5146,0x3b0a6e53b9f8)],
+    [(4146,0x70c6)]] (by decide +kernel)
+private theorem pq243_1 : plan243.DiagStamped 8385 9509 0 :=
+  Page.DiagStamped.packT101 1124 [
+    [(3761,0x1)]] (by decide +kernel)
+theorem audit243 : plan243.Stamped 0 plan243.stop 3641104849655720985376704 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq243_0 pq243_1) (by decide +kernel)
+
+def plan70 : Page := ⟨75000,24618,326172,61,64,35952649,1081,46526,3024,99,16,525,1157,5348⟩
+private theorem pq70_0 : plan70.DiagStamped 0 10747 148813619763261970763907584 :=
+  Page.DiagStamped.packT101 1100 [
+    [(1100,0x1db6214f900909a8befb34)],
+    [(2200,0x1db621139189c82528b73b1b)],
+    [(3300,0x76d81970481f2128adfafc)],
+    [(4400,0x1db6019f80116a2bad7)],
+    [(5500,0x1db600bc2af0014953aaa)],
+    [(6600,0xedb0125c0483ba6e)],
+    [(7700,0x3b6c10fb46b7a24)],
+    [(8800,0x3b145079c8)],
+    [(9900,0xe02d3950)],
+    [(10747,0x70ac)]] (by decide +kernel)
+private theorem pq70_1 : plan70.DiagStamped 10747 14983 0 :=
+  Page.DiagStamped.packT101 4236 [
+    [(13872,0x1)]] (by decide +kernel)
+private theorem pq70_2 : plan70.DiagStamped 14983 19275 0 :=
+  Page.DiagStamped.packT101 4292 [
+    []] (by decide +kernel)
+theorem audit70 : plan70.Stamped 0 plan70.stop 150191706993240823253726656 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq70_0 (Page.DiagStamped.append pq70_1 pq70_2)) (by decide +kernel)
+
+def plan101 : Page := ⟨52000,17068,214449,49,56,38791816,1081,46526,3024,64,12,431,807,4377⟩
+private theorem pq101_0 : plan101.DiagStamped 0 7469 19611457222584339138806808 :=
+  Page.DiagStamped.packT101 934 [
+    [(934,0x76d8207048ef41b8b8bb28)],
+    [(1868,0xedb10f5c91be8aaae7b07)],
+    [(2802,0x3b601a38bfe118a17add)],
+    [(3736,0xedb0167c24917aa9)],
+    [(700,0x1db0147c88f47d7a67),(4670,0x1db003e1cf8878fa5f)],
+    [(5604,0x3b6c1df8f7e5eba05)],
+    [(6538,0x76239398c)],
+    [(7469,0x1c06f8e2)]] (by decide +kernel)
+private theorem pq101_1 : plan101.DiagStamped 7469 10723 0 :=
+  Page.DiagStamped.packT101 3254 [
+    [(9600,0x1)]] (by decide +kernel)
+private theorem pq101_2 : plan101.DiagStamped 10723 13364 0 :=
+  Page.DiagStamped.packT101 2641 [
+    []] (by decide +kernel)
+theorem audit101 : plan101.Stamped 0 plan101.stop 19638687016847357011561500 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq101_0 (Page.DiagStamped.append pq101_1 pq101_2)) (by decide +kernel)
+
+def plan297 : Page := ⟨88021,28892,456154,78,78,36616041,1081,48254,2760,135,24,587,1448,5849⟩
+private theorem pq297_0 : plan297.DiagStamped 0 12180 404652595290970762328141568 :=
+  Page.DiagStamped.packT101 1523 [
+    [(1523,0x3b601938a6e4987251ab73b1f)],
+    [(3046,0x76c02b850e07170434acbafe)],
+    [(4569,0x76c04470016a03ad4)],
+    [(1600,0x1db01de1cf8cce49f9290baa1),(6092,0x1db039e2578f4e55b9c2e8c3a99)],
+    [(1600,0xed8287167c8d707bba5a),(7615,0x1db017e1fb86777a56)],
+    [(9138,0x1db085d39fe)],
+    [(10661,0x7623a798a)],
+    [(12180,0x20b38e9)]] (by decide +kernel)
+private theorem pq297_1 : plan297.DiagStamped 12180 17371 0 :=
+  Page.DiagStamped.packT101 5191 [
+    [(16713,0x1)]] (by decide +kernel)
+private theorem pq297_2 : plan297.DiagStamped 17371 22622 0 :=
+  Page.DiagStamped.packT101 5251 [
+    []] (by decide +kernel)
+theorem audit297 : plan297.Stamped 0 plan297.stop 405014768436221188043843328 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq297_0 (Page.DiagStamped.append pq297_1 pq297_2)) (by decide +kernel)
+
+def plan171 : Page := ⟨88021,28892,461538,80,80,36610241,1081,46614,2847,138,16,627,1566,5770⟩
+private theorem pq171_0 : plan171.DiagStamped 0 12091 385446298033489085662700032 :=
+  Page.DiagStamped.packT101 1512 [
+    [(1512,0x1db6c012010492526bb7b19)],
+    [(3024,0x3b6d8832e410092188b1baf7)],
+    [(4536,0x1db6d800082424a5bace)],
+    [(6048,0xedb6000042296ba99)],
+    [(7560,0x76db10cfc54f24cf92827a51)],
+    [(9072,0x1db6c43267b9f9)],
+    [(10584,0x1db14473985)],
+    [(12091,0x1c1ab8e6)]] (by decide +kernel)
+private theorem pq171_1 : plan171.DiagStamped 12091 17331 0 :=
+  Page.DiagStamped.packT101 5240 [
+    [(16802,0x1)]] (by decide +kernel)
+private theorem pq171_2 : plan171.DiagStamped 17331 22622 0 :=
+  Page.DiagStamped.packT101 5291 [
+    []] (by decide +kernel)
+theorem audit171 : plan171.Stamped 0 plan171.stop 385542996701374943122048128 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq171_0 (Page.DiagStamped.append pq171_1 pq171_2)) (by decide +kernel)
+
+def plan195 : Page := ⟨75000,24618,280473,41,48,38815016,1081,46614,2847,80,16,696,1251,6841⟩
+private theorem pq195_0 : plan195.DiagStamped 0 11218 122295129550881489005407408 :=
+  Page.DiagStamped.packT101 1403 [
+    [(1403,0x1db6037c8abe49ff4948bffb43)],
+    [(2806,0xedb0137c93de93ab63b24)],
+    [(4209,0x1db6065c8e1e128a9bafd)],
+    [(5612,0x3b6025c38f04dfb69a3acb)],
+    [(7015,0xedb054e30b94863a8a)],
+    [(8418,0x1db024e28b924e6a3a2e)],
+    [(9821,0x7644139b0)],
+    [(11218,0x1c0c38ff)]] (by decide +kernel)
+private theorem pq195_1 : plan195.DiagStamped 11218 15730 0 :=
+  Page.DiagStamped.packT101 4512 [
+    [(13401,0x1)]] (by decide +kernel)
+private theorem pq195_2 : plan195.DiagStamped 15730 19275 0 :=
+  Page.DiagStamped.packT101 3545 [
+    []] (by decide +kernel)
+theorem audit195 : plan195.Stamped 0 plan195.stop 122363049185788563368564400 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq195_0 (Page.DiagStamped.append pq195_1 pq195_2)) (by decide +kernel)
+
+def plan268 : Page := ⟨88021,28892,440000,13,13,36804541,1081,48254,2760,46,10,1926,1580,17605⟩
+private theorem pq268_0 : plan268.DiagStamped 0 19687 274117703536991353621023380 :=
+  Page.DiagStamped.packT101 2500 [
+    [(2500,0x3b6c090492cb71897adcfb9d)],
+    [(5000,0xedb020845272b21ed63b89)],
+    [(7500,0x3b6218b92126eaf2eccfb6e)],
+    [(10000,0xed8117dd06e2b3ec07b49)],
+    [(12500,0x76c002a25ceaebb13)],
+    [(15000,0x3b012e02a94fac3)],
+    [(13893,0x7600bc48f66cba42)],
+    [(11393,0xec27395c)]] (by decide +kernel)
+private theorem pq268_1 : plan268.DiagStamped 19687 22622 0 :=
+  Page.DiagStamped.packT101 2935 [
+    [(9206,0x1)]] (by decide +kernel)
+theorem audit268 : plan268.Stamped 0 plan268.stop 284619293429132768514603840 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq268_0 pq268_1) (by decide +kernel)
+
+def plan109 : Page := ⟨52000,17068,279599,91,100,45704135,1081,46526,3024,87,12,342,907,3073⟩
+private theorem pq109_0 : plan109.DiagStamped 0 6645 25432622949068351541307620 :=
+  Page.DiagStamped.packT101 831 [
+    [(831,0xedb60048f24a374124aebaf6)],
+    [(1662,0x76db03ee0020a4a43ad2)],
+    [(2493,0x1db60054f0414977aa6)],
+    [(3324,0xedb608fc49724bb84883a71)],
+    [(4155,0xedb011e1938bae44b96ce723a26)],
+    [(4986,0xed81457b9d0)],
+    [(5817,0x3b6237f961)],
+    [(6645,0x1c0df8cd)]] (by decide +kernel)
+private theorem pq109_1 : plan109.DiagStamped 6645 10071 0 :=
+  Page.DiagStamped.packT101 3426 [
+    [(10071,0x1)]] (by decide +kernel)
+private theorem pq109_2 : plan109.DiagStamped 10071 13364 0 :=
+  Page.DiagStamped.packT101 3293 [
+    []] (by decide +kernel)
+theorem audit109 : plan109.Stamped 0 plan109.stop 25854765162276205504686540 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq109_0 (Page.DiagStamped.append pq109_1 pq109_2)) (by decide +kernel)
+
+def plan205 : Page := ⟨75000,24618,393262,80,80,38722216,1081,46614,2847,118,16,570,1426,4916⟩
+private theorem pq205_0 : plan205.DiagStamped 0 10103 158484631326514969229405312 :=
+  Page.DiagStamped.packT101 1263 [
+    [(1263,0xedb6201213c924a8b5bb0c)],
+    [(2526,0x1db6017c8175c82498ab7ae9)],
+    [(3789,0x3b6c07f913fc12cfd149efabf)],
+    [(5052,0x76db038e0637256ba28fba8a)],
+    [(6315,0x1db6005c09fe4a2727bba44)],
+    [(7578,0x76d8a25f39e9)],
+    [(8841,0x3b603e7977)],
+    [(10103,0x1c12b8dc)]] (by decide +kernel)
+private theorem pq205_1 : plan205.DiagStamped 10103 14767 0 :=
+  Page.DiagStamped.packT101 4664 [
+    [(14516,0x1)]] (by decide +kernel)
+private theorem pq205_2 : plan205.DiagStamped 14767 19275 0 :=
+  Page.DiagStamped.packT101 4508 [
+    []] (by decide +kernel)
+theorem audit205 : plan205.Stamped 0 plan205.stop 163650512324967116605610752 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq205_0 (Page.DiagStamped.append pq205_1 pq205_2)) (by decide +kernel)
+
+def plan269 : Page := ⟨88021,28892,410000,14,14,36801641,1081,48254,2760,50,10,1978,1622,17605⟩
+private theorem pq269_0 : plan269.DiagStamped 0 19305 233680201380353447955699500 :=
+  Page.DiagStamped.packT101 2500 [
+    [(2500,0x1db6243b740928c52330ed87b8d)],
+    [(5000,0x1db620208a6d65f8d03b75)],
+    [(7500,0x3b6c44274098a2d2ec5bb54)],
+    [(10000,0x1db011bd04da8aeb6fb27)],
+    [(12500,0x76c0e3905a27ea27ae6)],
+    [(15000,0x3b6067c1683fa85)],
+    [(13893,0xec0a38bbe5479e9)],
+    [(11393,0xec02f8d3)]] (by decide +kernel)
+private theorem pq269_1 : plan269.DiagStamped 19305 22622 0 :=
+  Page.DiagStamped.packT101 3317 [
+    [(9588,0x1)]] (by decide +kernel)
+theorem audit269 : plan269.Stamped 0 plan269.stop 246290203652438199654058520 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq269_0 pq269_1) (by decide +kernel)
+
+def plan103 : Page := ⟨52000,17068,234653,65,68,38757016,1081,46526,3024,71,12,446,1009,3611⟩
+private theorem pq103_0 : plan103.DiagStamped 0 7246 24319105688160371856737376 :=
+  Page.DiagStamped.packT101 1000 [
+    [(1000,0x76db000124c6b8fb23)],
+    [(2000,0x76d80d702a3904a8adbafe)],
+    [(3000,0x1db6022b8dae4269f7acf)],
+    [(4000,0x76c033817dc848d3a92)],
+    [(5000,0x76c05b87de39f954e70fa3b)],
+    [(6000,0x3b145039cc)],
+    [(7000,0xec22b931)],
+    [(7246,0x84b)]] (by decide +kernel)
+private theorem pq103_1 : plan103.DiagStamped 7246 10340 0 :=
+  Page.DiagStamped.packT101 3094 [
+    [(9823,0x1)]] (by decide +kernel)
+private theorem pq103_2 : plan103.DiagStamped 10340 13364 0 :=
+  Page.DiagStamped.packT101 3024 [
+    []] (by decide +kernel)
+theorem audit103 : plan103.Stamped 0 plan103.stop 24841064482892959997942340 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq103_0 (Page.DiagStamped.append pq103_1 pq103_2)) (by decide +kernel)
+
+def plan154 : Page := ⟨88021,28892,350625,45,48,36703041,1081,46614,2847,101,24,920,1707,7792⟩
+private theorem pq154_0 : plan154.DiagStamped 0 13012 288897086332711655081004480 :=
+  Page.DiagStamped.packT101 1800 [
+    [(1800,0x76c027860e2e790da88eb8bb37)],
+    [(3600,0x3b60a9c5b705a4eeacfb13)],
+    [(5400,0xed8227163c2a9dfae5)],
+    [(7200,0x1db030e2af948abaaa)],
+    [(9000,0x7602fc517271ba5a)],
+    [(10800,0x7644779df)],
+    [(12600,0x1c14b93c)],
+    [(13012,0x842)]] (by decide +kernel)
+private theorem pq154_1 : plan154.DiagStamped 13012 18342 0 :=
+  Page.DiagStamped.packT101 5330 [
+    [(15881,0x1)]] (by decide +kernel)
+private theorem pq154_2 : plan154.DiagStamped 18342 22622 0 :=
+  Page.DiagStamped.packT101 4280 [
+    []] (by decide +kernel)
+theorem audit154 : plan154.Stamped 0 plan154.stop 295991039711802427243610112 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq154_0 (Page.DiagStamped.append pq154_1 pq154_2)) (by decide +kernel)
+
+def plan163 : Page := ⟨88021,28892,440000,72,72,36633441,1081,46614,2847,128,16,765,1807,6112⟩
+private theorem pq163_0 : plan163.DiagStamped 0 12355 384027486843095283176064000 :=
+  Page.DiagStamped.packT101 1800 [
+    [(1800,0x1db6c821f2082412924bd7b24)],
+    [(3600,0x76db006e4004124b4b1fafc)],
+    [(5400,0xedb6019791b7d155e506a37aca)],
+    [(7200,0xedb6004f70406907a87)],
+    [(9000,0x3b6c07786ce2f79472fa27)],
+    [(10800,0x1db044ef9a8)],
+    [(12355,0x1c1af8ef)]] (by decide +kernel)
+private theorem pq163_1 : plan163.DiagStamped 12355 17502 0 :=
+  Page.DiagStamped.packT101 5147 [
+    [(16538,0x1)]] (by decide +kernel)
+private theorem pq163_2 : plan163.DiagStamped 17502 22622 0 :=
+  Page.DiagStamped.packT101 5120 [
+    []] (by decide +kernel)
+theorem audit163 : plan163.Stamped 0 plan163.stop 389635012981615110133781760 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq163_0 (Page.DiagStamped.append pq163_1 pq163_2)) (by decide +kernel)
+
+def plan124 : Page := ⟨37000,12145,166965,65,72,42922435,1081,46526,3024,50,8,322,731,2569⟩
+private theorem pq124_0 : plan124.DiagStamped 0 5058 4087247789765603458008336 :=
+  Page.DiagStamped.packT101 633 [
+    [(633,0x76d800080ca8b73b1a)],
+    [(1266,0xedb002ef90518acfaf8)],
+    [(1899,0xedb012e45472418a07ace)],
+    [(2532,0x76d81ef000690fa9a)],
+    [(3165,0x3b6c05f873e347907d7a58)],
+    [(3798,0x76c01f865f79f9)],
+    [(4431,0x3b623d7985)],
+    [(5058,0x1c0f38e5)]] (by decide +kernel)
+private theorem pq124_1 : plan124.DiagStamped 5058 7357 0 :=
+  Page.DiagStamped.packT101 2299 [
+    [(7088,0x1)]] (by decide +kernel)
+private theorem pq124_2 : plan124.DiagStamped 7357 9509 0 :=
+  Page.DiagStamped.packT101 2152 [
+    []] (by decide +kernel)
+theorem audit124 : plan124.Stamped 0 plan124.stop 4344045409027467355723784 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq124_0 (Page.DiagStamped.append pq124_1 pq124_2)) (by decide +kernel)
+
+def plan521 : Page := ⟨88021,28892,502500,10,10,36813241,5464,48752,4404,40,8,3521,2890,17605⟩
+private theorem pq521_0 : plan521.DiagStamped 0 20587 578841411173413327243902608 :=
+  Page.DiagStamped.packT101 8000 [
+    [(8000,0xedb6408a4e35b90ae55f996f6b615078acae4bbb1)],
+    [(16000,0x1db008e490926d5e7acdfb6e)],
+    [(12893,0x3b6069c9885ba8c)]] (by decide +kernel)
+private theorem pq521_1 : plan521.DiagStamped 20587 22622 0 :=
+  Page.DiagStamped.packT101 2035 [
+    [(8306,0x1)]] (by decide +kernel)
+theorem audit521 : plan521.Stamped 0 plan521.stop 639855653053364789149710784 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq521_0 pq521_1) (by decide +kernel)
+
+def plan523 : Page := ⟨88021,28892,470000,12,12,36807441,5464,48752,4404,43,8,3521,2890,17605⟩
+private theorem pq523_0 : plan523.DiagStamped 0 19983 547475237858184749551917024 :=
+  Page.DiagStamped.packT101 8000 [
+    [(8000,0xedb60491adc83f277cbffb644dbd497523ae27ba9)],
+    [(16000,0x3b6c839f4114a5ac7fb58)],
+    [(12893,0xed806717a42)]] (by decide +kernel)
+private theorem pq523_1 : plan523.DiagStamped 19983 22622 0 :=
+  Page.DiagStamped.packT101 2639 [
+    [(8910,0x1)]] (by decide +kernel)
+theorem audit523 : plan523.Stamped 0 plan523.stop 604096518364687690917996288 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq523_0 pq523_1) (by decide +kernel)
+
+def plan563 : Page := ⟨75000,24618,438816,6,6,38936816,5464,48752,4404,32,8,3001,2462,15001⟩
+private theorem pq563_0 : plan563.DiagStamped 0 17854 215782823976703420127525312 :=
+  Page.DiagStamped.packT101 5952 [
+    [(5952,0x1db01ae213900e5779ace7a7c8e25f1db50ee07bab)],
+    [(11904,0x3b10b7c577207cb2738fea60ea8faf0ece3b79)],
+    [(12715,0x3b026a14ea2bafa)]] (by decide +kernel)
+private theorem pq563_1 : plan563.DiagStamped 17854 19275 0 :=
+  Page.DiagStamped.packT101 1421 [
+    [(6765,0x1)]] (by decide +kernel)
+theorem audit563 : plan563.Stamped 0 plan563.stop 249749146070311026314029376 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq563_0 pq563_1) (by decide +kernel)
+
+def plan287 : Page := ⟨88021,28892,413750,65,66,36650841,1081,48254,2760,120,16,920,2088,6366⟩
+private theorem pq287_0 : plan287.DiagStamped 0 12545 392391823024355214984320160 :=
+  Page.DiagStamped.packT101 2091 [
+    [(2091,0x3b6c41127c904144b6bf7b2d)],
+    [(4182,0xedb60442720124b4b1faff)],
+    [(6273,0x76db00e1c800a4a07ac3)],
+    [(8364,0x1db6015b804db94887a6f)],
+    [(10455,0x76d91260f9ee)],
+    [(12545,0xe22bf933)]] (by decide +kernel)
+private theorem pq287_1 : plan287.DiagStamped 12545 17629 0 :=
+  Page.DiagStamped.packT101 5084 [
+    [(16348,0x1)]] (by decide +kernel)
+private theorem pq287_2 : plan287.DiagStamped 17629 22622 0 :=
+  Page.DiagStamped.packT101 4993 [
+    []] (by decide +kernel)
+theorem audit287 : plan287.Stamped 0 plan287.stop 398490011212094396454726144 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq287_0 (Page.DiagStamped.append pq287_1 pq287_2)) (by decide +kernel)
+
+def plan353 : Page := ⟨52000,17068,189046,25,28,40750328,1081,48254,2760,43,10,960,1084,7562⟩
+private theorem pq353_0 : plan353.DiagStamped 0 9141 13954821563342767117229280 :=
+  Page.DiagStamped.packT101 1524 [
+    [(1524,0x76d821723bb94e2a5ebe3b46)],
+    [(3048,0x3b6007c0c5e1baae7b17)],
+    [(4572,0xed80f711fc2898bad4)],
+    [(6096,0x3b608bc66f679ba72)],
+    [(7620,0x1db07ee4ab9da)],
+    [(9141,0x1db0d7)]] (by decide +kernel)
+private theorem pq353_1 : plan353.DiagStamped 9141 12315 0 :=
+  Page.DiagStamped.packT101 3174 [
+    [(7928,0x1)]] (by decide +kernel)
+private theorem pq353_2 : plan353.DiagStamped 12315 13364 0 :=
+  Page.DiagStamped.packT101 1049 [
+    []] (by decide +kernel)
+theorem audit353 : plan353.Stamped 0 plan353.stop 14380282030634163466678400 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq353_0 (Page.DiagStamped.append pq353_1 pq353_2)) (by decide +kernel)
+
+def plan535 : Page := ⟨88021,28892,322500,33,36,36737841,5464,48752,4404,84,8,1955,2890,9773⟩
+private theorem pq535_0 : plan535.DiagStamped 0 14139 331624177961600872469594368 :=
+  Page.DiagStamped.packT101 5000 [
+    [(5000,0x76db6db021024844925148b4cabb49)],
+    [(10000,0xedb6db02fe812104516aa7ad7)],
+    [(14139,0x3b6db00479706279d7)]] (by decide +kernel)
+private theorem pq535_1 : plan535.DiagStamped 14139 19333 0 :=
+  Page.DiagStamped.packT101 5194 [
+    [(14754,0x1)]] (by decide +kernel)
+private theorem pq535_2 : plan535.DiagStamped 19333 22622 0 :=
+  Page.DiagStamped.packT101 3289 [
+    []] (by decide +kernel)
+theorem audit535 : plan535.Stamped 0 plan535.stop 466118325006282457080587360 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq535_0 (Page.DiagStamped.append pq535_1 pq535_2)) (by decide +kernel)
+
+def plan592 : Page := ⟨52000,17068,342646,1,1,40828628,5464,48752,4404,15,8,2081,1707,10401⟩
+private theorem pq592_0 : plan592.DiagStamped 0 12973 48310307057321517475701952 :=
+  Page.DiagStamped.packT101 5000 [
+    [(5000,0xec1278f2e60ba00e9b7cac6fb4dee4fbce)],
+    [(10000,0x1c1678dde59f9fbe9b7ae6ed57baf)],
+    [(7069,0x7015e3939b7ea17b40)]] (by decide +kernel)
+private theorem pq592_1 : plan592.DiagStamped 12973 13364 0 :=
+  Page.DiagStamped.packT101 391 [
+    [(4096,0x1)]] (by decide +kernel)
+theorem audit592 : plan592.Stamped 0 plan592.stop 48981388250883519515086864 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq592_0 pq592_1) (by decide +kernel)
+
+def plan583 : Page := ⟨75000,24618,352544,65,68,38757016,5464,48752,4404,102,8,1085,2462,5424⟩
+private theorem pq583_0 : plan583.DiagStamped 0 10568 314269304769573423832652800 :=
+  Page.DiagStamped.packT101 5000 [
+    [(5000,0x1db6db6d8924824921124a2524c23b25)],
+    [(10000,0x3b6db6c090102494917a74)],
+    [(10568,0x2063874)]] (by decide +kernel)
+private theorem pq583_1 : plan583.DiagStamped 10568 15021 0 :=
+  Page.DiagStamped.packT101 4453 [
+    [(14051,0x1)]] (by decide +kernel)
+private theorem pq583_2 : plan583.DiagStamped 15021 19275 0 :=
+  Page.DiagStamped.packT101 4254 [
+    []] (by decide +kernel)
+theorem audit583 : plan583.Stamped 0 plan583.stop 318941152229541263723076032 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq583_0 (Page.DiagStamped.append pq583_1 pq583_2)) (by decide +kernel)
+
+def plan572 : Page := ⟨75000,24618,323786,15,16,38907816,5464,48752,4404,45,8,3001,2462,15001⟩
+private theorem pq572_0 : plan572.DiagStamped 0 16076 148957176255898936458961776 :=
+  Page.DiagStamped.packT101 5359 [
+    [(5359,0x76db10458f1d7c9672fdce0f3f7e251bebad47b7d)],
+    [(10718,0x1db620908e55f9b4f526fab6bb20)],
+    [(13901,0x76c13b946f7a37)]] (by decide +kernel)
+private theorem pq572_1 : plan572.DiagStamped 16076 19275 0 :=
+  Page.DiagStamped.packT101 3199 [
+    [(8543,0x1)]] (by decide +kernel)
+theorem audit572 : plan572.Stamped 0 plan572.stop 198639381945083677260131344 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq572_0 pq572_1) (by decide +kernel)
+
+def plan540 : Page := ⟨88021,28892,388000,53,56,36679841,5464,48752,4404,112,8,1465,2890,7321⟩
+private theorem pq540_0 : plan540.DiagStamped 0 12690 473094900523428889291520000 :=
+  Page.DiagStamped.packT101 5000 [
+    [(5000,0x1db6db6db02482812484492506186c3fb29)],
+    [(10000,0x1db6db6d8904908141149ebaa1)],
+    [(12690,0x1db6c09249f96a)]] (by decide +kernel)
+private theorem pq540_1 : plan540.DiagStamped 12690 18107 0 :=
+  Page.DiagStamped.packT101 5417 [
+    [(16203,0x1)]] (by decide +kernel)
+private theorem pq540_2 : plan540.DiagStamped 18107 22622 0 :=
+  Page.DiagStamped.packT101 4515 [
+    []] (by decide +kernel)
+theorem audit540 : plan540.Stamped 0 plan540.stop 613557764739556700616272000 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq540_0 (Page.DiagStamped.append pq540_1 pq540_2)) (by decide +kernel)
+
+def plan552 : Page := ⟨88021,28892,453462,77,77,36618941,5464,48752,4404,134,8,1178,2890,5890⟩
+private theorem pq552_0 : plan552.DiagStamped 0 12200 674055345559781155126221600 :=
+  Page.DiagStamped.packT101 5000 [
+    [(5000,0x76db6db6db108124908204a04a08928a2c17b1c)],
+    [(10000,0x1db6db6db621021028124949a7a8b)],
+    [(12200,0x76c4923f7938)]] (by decide +kernel)
+private theorem pq552_1 : plan552.DiagStamped 12200 17391 0 :=
+  Page.DiagStamped.packT101 5191 [
+    [(16693,0x1)]] (by decide +kernel)
+private theorem pq552_2 : plan552.DiagStamped 17391 22622 0 :=
+  Page.DiagStamped.packT101 5231 [
+    []] (by decide +kernel)
+theorem audit552 : plan552.Stamped 0 plan552.stop 796062443142645858308364384 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq552_0 (Page.DiagStamped.append pq552_1 pq552_2)) (by decide +kernel)
+
+def plan575 : Page := ⟨75000,24618,272662,21,24,38884616,5464,48752,4404,55,8,2597,2462,12984⟩
+private theorem pq575_0 : plan575.DiagStamped 0 14413 135881387472239927557878016 :=
+  Page.DiagStamped.packT101 5000 [
+    [(5000,0xedb6c090812524948ce3b62)],
+    [(10000,0x76db026e482928aafaee)],
+    [(14413,0x3b6d836f054f9c8)]] (by decide +kernel)
+private theorem pq575_1 : plan575.DiagStamped 14413 18801 0 :=
+  Page.DiagStamped.packT101 4388 [
+    [(10206,0x1)]] (by decide +kernel)
+private theorem pq575_2 : plan575.DiagStamped 18801 19275 0 :=
+  Page.DiagStamped.packT101 474 [
+    []] (by decide +kernel)
+theorem audit575 : plan575.Stamped 0 plan575.stop 189187953290677267194957520 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq575_0 (Page.DiagStamped.append pq575_1 pq575_2)) (by decide +kernel)
+
+def plan172 : Page := ⟨88021,28892,464231,81,90,49018430,1081,46614,2847,139,24,926,2332,5732⟩
+private theorem pq172_0 : plan172.DiagStamped 0 11355 367726417354003035735804816 :=
+  Page.DiagStamped.packT101 2271 [
+    [(2271,0xedb10f3c12c3d18a87aee)],
+    [(4542,0x1db607dc49f1d5c86957aaf)],
+    [(6813,0xedb051e08e747bfa59)],
+    [(9084,0x76c0ef8b8e5139d3)],
+    [(11355,0xec19b916)]] (by decide +kernel)
+private theorem pq172_1 : plan172.DiagStamped 11355 17312 0 :=
+  Page.DiagStamped.packT101 5957 [
+    [(17312,0x1)]] (by decide +kernel)
+private theorem pq172_2 : plan172.DiagStamped 17312 22622 0 :=
+  Page.DiagStamped.packT101 5310 [
+    []] (by decide +kernel)
+theorem audit172 : plan172.Stamped 0 plan172.stop 384618721756288421158652544 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq172_0 (Page.DiagStamped.append pq172_1 pq172_2)) (by decide +kernel)
+
+def plan604 : Page := ⟨52000,17068,259938,13,14,40790928,5464,48752,4404,27,8,2081,1707,10401⟩
+private theorem pq604_0 : plan604.DiagStamped 0 11540 39394172123181145999782400 :=
+  Page.DiagStamped.packT101 5000 [
+    [(5000,0x1db00dbc61f27dcd57401d24f517db10ed5fb95)],
+    [(10000,0x3b00ea34eac3b24)],
+    [(7069,0x1c18b967)]] (by decide +kernel)
+private theorem pq604_1 : plan604.DiagStamped 11540 13364 0 :=
+  Page.DiagStamped.packT101 1824 [
+    [(5529,0x1)]] (by decide +kernel)
+theorem audit604 : plan604.Stamped 0 plan604.stop 39463410165030253625138400 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq604_0 pq604_1) (by decide +kernel)
+
+def plan605 : Page := ⟨52000,17068,224492,15,16,40785128,5464,48752,4404,31,8,2081,1707,10401⟩
+private theorem pq605_0 : plan605.DiagStamped 0 11096 24302978049113577093400992 :=
+  Page.DiagStamped.packT101 3699 [
+    [(3699,0x1db6085c4bf1ebcbb73abd12f0aa7ae9ecd3b77)],
+    [(7398,0x1db06be37f96be7bba55eab7b16)],
+    [(9671,0x1d807f65d7a28)]] (by decide +kernel)
+private theorem pq605_1 : plan605.DiagStamped 11096 13364 0 :=
+  Page.DiagStamped.packT101 2268 [
+    [(5973,0x1)]] (by decide +kernel)
+theorem audit605 : plan605.Stamped 0 plan605.stop 31593438226614991308910896 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq605_0 pq605_1) (by decide +kernel)
+
+def plan626 : Page := ⟨37000,12145,212279,9,10,45026479,5464,48752,4404,17,8,1481,1215,7401⟩
+private theorem pq626_0 : plan626.DiagStamped 0 8437 7540405298595005793827328 :=
+  Page.DiagStamped.packT101 3400 [
+    [(3400,0x1d81b7255ce4746fcae6ece3b99)],
+    [(6800,0x3b078e4ffa0fea8fb43)],
+    [(5346,0x1c39ba28)]] (by decide +kernel)
+private theorem pq626_1 : plan626.DiagStamped 8437 9509 0 :=
+  Page.DiagStamped.packT101 1072 [
+    [(3709,0x1)]] (by decide +kernel)
+theorem audit626 : plan626.Stamped 0 plan626.stop 7654408743894711066358984 :=
+  Page.Stamped.diag (Page.DiagStamped.append pq626_0 pq626_1) (by decide +kernel)
+
+end Iris71.Geo.Radial.Quintic.Grid

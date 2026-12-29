@@ -1,7 +1,7 @@
 -- ArcTables
 import ProximityPrize.SubmissionLower.Arc178
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

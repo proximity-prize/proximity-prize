@@ -1,7 +1,7 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.RevisedSky073
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
@@ -947,7 +947,7 @@ open Congruence Axis.Flank Germ Sheet
 open Axis
 namespace Stage
 variable (d : Stage)
-def motionJoint : Stage := ⟨⟨85,23,62,76,193,17,0,262144,1788,85696,1633,74612,34084,126964,30705,1127,1104,114103⟩,2,50,150,2495,2231,49,30600,24863,576⟩
+def motionJoint : Stage := ⟨⟨85,23,62,76,255,25,0,262144,1788,85696,1633,74612,34084,126964,30705,1127,1104,114103⟩,2,50,150,2495,2231,49,30600,24863,576⟩
 theorem motionJoint_safe : motionJoint.Safe := by
   exact ⟨by unfold Plate.Safe; decide +kernel,by decide,by decide,by decide,by decide,
     by decide,by decide,by decide,by decide⟩
@@ -955,14 +955,14 @@ theorem motionJoint_match : motionJoint.Match := by
   exact ⟨by unfold Plate.Match; decide +kernel,by decide +kernel,by decide +kernel,
     by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel⟩
 theorem motionJoint_extra : motionJoint.Extra := by unfold Extra; decide +kernel
-theorem joint_count {x m v n j a b : ℕ} (hb : a+998 ≤ b)
+theorem joint_count {x m v n j a b : ℕ} (hb : a+1008 ≤ b)
     (hm : m ≤ sites) (hn : n ≤ sites) (hj : j ≤ n) (hx : n+b ≤ x)
     (hi : 2*v+3*m+3*n+4*j ≤ 8*d₀+5*x+6*a+2*b) :
     2*sites+3*(m-(sites-v))+3*n+4*j ≤ 8*d₀+5*x+6*a+2*b := by
   unfold sites d₀ at *
   omega
 theorem motionJoint_valid {a b m n j t x h : ℕ} (ha : a ≤ 21100)
-    (hb : a+998 ≤ b) (hb' : b ≤ a+5473)
+    (hb : a+1008 ≤ b) (hb' : b ≤ a+5464)
     (hm : m ≤ sites) (hn : n ≤ sites) (hj : j ≤ n) (ht : t+j=n) (hx : n+b ≤ x)
     (ho : d₀+3*x < sites+j+n+n)
     (hi : 2*sites+3*m+3*n+4*j ≤ 8*d₀+5*x+6*a+2*b)
@@ -1018,12 +1018,12 @@ theorem joint_price (h : Input r g t B V F a w) (ho : Output B V F g f w t)
   have ha : a ≤ 21100 := by have := h.lower; have := h.cap; omega
   have hm := Miss.Stage.cap (cnt_le q 3) (cnt_le q 4) (cnt_le q 5) ht
   have hj : cnt q 5 ≤ cnt q 4 := by have := Miss.count_four q; omega
-  have hs := joint_count (show a+998 ≤ B.natDegree by have := h.lower; omega) (cnt_le q 3) (cnt_le q 4) hj hn hr
+  have hs := joint_count (show a+1008 ≤ B.natDegree by have := h.lower; omega) (cnt_le q 3) (cnt_le q 4) hj hn hr
   have hm' : offset q ≤ sites := (Nat.sub_le ..).trans (cnt_le q 3)
   have ht' := lt_of_lt_of_le ht (Nat.add_le_add_right (Nat.add_le_add_right
     (Nat.add_le_add_right (cnt_le q 3) (cnt q 5)) (cnt q 4)) (cnt q 4))
   exact motionJoint.extra_price motionJoint_safe motionJoint_match motionJoint_extra h ho hΓ hg hi hu hv hh hp he hE
-    hq (cnt_le q 5) hm (cnt_le q 4) (motionJoint_valid ha (show a+998 ≤ B.natDegree by have := h.lower; omega) h.upper hm' (cnt_le q 4) hj
+    hq (cnt_le q 5) hm (cnt_le q 4) (motionJoint_valid ha (show a+1008 ≤ B.natDegree by have := h.lower; omega) (by have := h.upper; omega) hm' (cnt_le q 4) hj
       (Miss.count_four q) hn ht' hs (motionJoint.lower_bound q a))
 theorem tangent_zero (h : Input r g t B V F a w)
     (hh : Exact (frame r B V F w) P q) (hg : GridData (frame r B V F w) (raw f) Γ)

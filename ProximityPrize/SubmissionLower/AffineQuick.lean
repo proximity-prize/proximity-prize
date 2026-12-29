@@ -2,8 +2,8 @@ import ProximityPrize.SubmissionLower.BevelUpper
 import ProximityPrize.SubmissionLower.DoubleSieve
 import ProximityPrize.SubmissionLower.AffineQuadratic
 import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 section
 set_option maxHeartbeats 1500000
@@ -230,7 +230,7 @@ theorem Flow.quick [CharP Φ 2130706433] [CharP E 2130706433]
     (hd : H.degreeOf 3 = 2) (ha₀ : pd 3 (pd 3 H) ≠ 0)
     (hf : Flow φ d₀ D₀) (hz : D₀ z=0) (ht : Transcendental (base φ 2) z)
     (hs : axis φ 2 ∈ IntermediateField.adjoin (base φ 2) {z})
-    (hw : WeightCap Fin.val 6 H) (hb : H.totalDegree ≤ b) (hbl : 8 ≤ b) (hbh : b ≤ 15)
+    (hw : WeightCap Fin.val 6 H) (hb : H.totalDegree ≤ b) (hbl : 8 ≤ b) (hbh : b ≤ 16)
     (hsmall : (middle H^2-pd 3 (pd 3 H)*rootPart H).degreeOf 2 ≤ 2) :
     ∃ R V s t, Quick d₀ H R V s t ∧ ((s=3*b-5 ∧ t=2) ∨ (s=2*b-5 ∧ t=3)) := by
   let G := pd 3 H
@@ -682,7 +682,7 @@ theorem Flow.cubic [CharP Φ 2130706433] [CharP E 2130706433]
     (hd : H.degreeOf 3 = 2) (ha₀ : pd 3 (pd 3 H) ≠ 0)
     (hf : Flow φ d₀ D₀) (hz : D₀ z=0) (ht : Transcendental (base φ 2) z)
     (hs : axis φ 2 ∈ IntermediateField.adjoin (base φ 2) {z})
-    (hw : WeightCap Fin.val 6 H) (hb : H.totalDegree ≤ b) (hbl : 8 ≤ b) (hbh : b ≤ 15)
+    (hw : WeightCap Fin.val 6 H) (hb : H.totalDegree ≤ b) (hbl : 8 ≤ b) (hbh : b ≤ 16)
     (h12 : 12≤b) (hpair : DoubleCut.topPair H=3) :
     ∃ R V, Quick d₀ H R V (3*b-10) 3 := by
   let G := pd 3 H
@@ -832,7 +832,7 @@ theorem Flow.cubicLow [CharP Φ 2130706433] [CharP E 2130706433]
     (hd : H.degreeOf 3 = 2) (ha₀ : pd 3 (pd 3 H) ≠ 0)
     (hf : Flow φ d₀ D₀) (hz : D₀ z=0) (ht : Transcendental (base φ 2) z)
     (hs : axis φ 2 ∈ IntermediateField.adjoin (base φ 2) {z})
-    (hw : WeightCap Fin.val 6 H) (hb : H.totalDegree ≤ b) (hbl : 8 ≤ b) (hbh : b ≤ 15)
+    (hw : WeightCap Fin.val 6 H) (hb : H.totalDegree ≤ b) (hbl : 8 ≤ b) (hbh : b ≤ 16)
     (h12 : 9≤b) (hpair : DoubleCut.topPair H=3) :
     ∃ R V, Quick d₀ H R V (3*b-9) 3 := by
   let G := pd 3 H
@@ -1425,7 +1425,7 @@ theorem Flow.edge [CharP Φ 2130706433] [CharP E 2130706433]
     (hd : H.degreeOf 3 = 2) (ha₀ : pd 3 (pd 3 H) ≠ 0)
     (hf : Flow φ d₀ D₀) (hz : D₀ z=0) (ht : Transcendental (base φ 2) z)
     (hs : axis φ 2 ∈ IntermediateField.adjoin (base φ 2) {z})
-    (hw : WeightCap Fin.val 6 H) (hb : H.totalDegree ≤ b) (hbl : 8 ≤ b) (hbh : b ≤ 15)
+    (hw : WeightCap Fin.val 6 H) (hb : H.totalDegree ≤ b) (hbl : 8 ≤ b) (hbh : b ≤ 16)
     (h12 : b=12) (hslope : WeightCap Bevel.slope 15 H)
     (hsmall : (middle H^2-pd 3 (pd 3 H)*rootPart H).degreeOf 2 ≤ 2) :
     ∃ R V s t, Quick d₀ H R V s t ∧ ((s=3*b-6 ∧ t=2) ∨ (s=2*b-6 ∧ t=3)) := by
