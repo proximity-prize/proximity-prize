@@ -199,12 +199,12 @@ theorem uASi (F:ContactPoly (Polynomial K)) (q H k j a:ℕ)
  ·simp[zero]
  ·have h:=(ujW q H F).mp height k j a zero
   exact (Nat.le_add_right _ _).trans h
-private theorem uCBU (t q:ℕ) (ht:t≤422515) :
+private theorem uCBU (t q:ℕ) (ht:t≤424556) :
   (2*t+3)*(106*q)≤100000000*q:=by
  rw[←Nat.mul_assoc]
  exact Nat.mul_le_mul_right q (by omega:(2*t+3)*106≤100000000)
 theorem uAmW {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
-  (weightHi:f.WF≤5665389) (height:mixed q f.F<106*q) :
+  (weightHi:f.WF≤5667430) (height:mixed q f.F<106*q) :
   ∃ (den:K[X][X]) (E:Finset K),IsReduced ((f.F.coeff 1).coeff 4) den ∧
    E.card≤100000000*q ∧
    ∀ z∉E,∀ (P:K[X]) (Az:Finset I),∀ d:NativeAt f z P Az,
@@ -219,7 +219,7 @@ theorem uAmW {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
  obtain ⟨g,d,gn,dn,_,ad,ae,prim⟩:=uAuf a an
  have red:IsReduced a d:=⟨dn,prim,g,gn,ad,ae⟩
  have part:=ue6 f.F q wY f.slope f.invariant (f.degree 0) f.quartic d red
- have ddeg:d.natDegree≤422515:=by
+ have ddeg:d.natDegree≤424556:=by
   have w:=part.2.1
   rw[f.fw] at w
   change d.natDegree+4*1048575+(1048575-1)≤ f.WF at w

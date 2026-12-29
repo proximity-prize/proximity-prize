@@ -38,696 +38,76 @@ import ProximityPrize.SubmissionBinaryLower.Rates85ScoreJoin60
 import ProximityPrize.SubmissionBinaryLower.Rates85ScoreSiteE64x60
 import ProximityPrize.SubmissionBinaryLower.Rates85Special
 import ProximityPrize.SubmissionBinaryLower.Rates85TLongArc69
+import ProximityPrize.SubmissionBinaryLower.PriceLift85y10
 set_option Elab.async false
 set_option linter.all false
+open ProximityPrize.SubmissionBinaryLower.ZCert76 ProximityPrize.SubmissionBinaryLower.ZCert76.ZTree
+private def zc0:=L 0x13882d660c7a62b61807a6356562c6ff5d819c0d37abb56032c3b7fd811d3b9f08707c033f97dd502798b8140430b11a6024c081f5833d30d6d6032c3b7fd81
+private def zc1:=L 0x168a7bc07005ef539180a638f2c471441a6886dc21fb6a00670c68be702c200b619c7867076cec5899c014088782e8045548c117290bb07058558761808df0ec9171a410c6140
+private def zc2:=L 0x423a268607cf633018519f5874608b87254183254557687004231b541c097971050044a53101c01d20f2107047c08121ace80606361d0140d07aa4461869f6a540
+private def zc3:=L 0x7c14959803e0a41f608f827b418a23f789460896c5035803000a5e299413975e15050b2740d821f04f68600f827b4181
+private def zc4:=L 0x18206a8610674b2c9813129a506156b2b694294bf4c50e5eb20d9801d417a460786fa59405df6a9c60590416ca1605047222c1402a79106604b3d8c41c67e950113d2500
+private def zc5:=L 0x127e1c146fd30c4172452cd4449fb9d50eaaa6902658f43507f8cecd4210107e9bad41fd304403244f8140
+private def zc6:=L 0x11fc30fdc3a104104f285047ddb414539e1e4097ccb1036126085004a9d21419515c400f08bf14140051618101124304006caca946125c1400a504c0
+private def zc7:=L 0x30264bb18f02b1559ff23f402eacbad9fe5936188b0a4531cb77a641101f89529946b01fae62b6d1828118ac0336938a0066f593729d32c070c366ab6b3fb01b3eb4225d716c58c1762504503c0bcd146ac065511539ea73b087cfecfda9dacb01584ea9b390ea00b040bd936672c2
+private def zc8:=L 0x4791a9d80f7125552bb520a941f70d06508c01b8169415ee1a0d40
+private def zc9:=L 0x76b3478f2053c85a617880c59bd5c4c6242319d3116049d7fa43e20125f445208800619e10161900d80480097d05d3a201f3f1e9300805fe0835717910600b37b123ee00daf6ad860169157809c1
+private def zc10:=L 0x40d20084002004400
+private def zc11:=L 0x59570a01c15fc26386164fc016986fd26c5461893c809441e2025407053fed10141eb4888705c1201ee1c1c001ee9221401f91c58601a36fde582b55f5f8600adfc5a01c31279010070058880
+private def zc12:=L 0xf5837b00718b3d11460202221d669d7065cecdc01c14085c5800800acc52f602024afad0007098d1f90d82c17ab500704bfadea38e003b6cb9a0081200408d30fc007109c8c0a81c0
+private def zc13:=L 0x2df98da61084744d1814fa4be8616495b2542f0f87650c51e23971c0288131c601f9ae51405ab4f2e60260e237981a2106bfecc1412e39985011309cbd8234fb52509b8f09940
+private def zc14:=L 0x220008944636050507afec61451b21e1508b27f29432114e99601e0f0a14017783e500b100f45801c3066260478412096d050623da100cbc3bb5091fc821431565027304100
+private def zc15:=L 0x4b9d9b80201810b8b000801598a5ec02056ac15f50860bd5a802042ff8ec9c0800d582be01c19589e2a008004008011a61f800808647663abe001d804877080939181501c0
+private def zc16:=L 0x16a332144427c285067548414512169650876ff7143160e68f60141185140fc37840075e84858012caeec604504115b9e05056d3c10087d7d25091fc82d5840401a1a2d00
+private def zc17:=L 0x2e4e159499496b65028f1032985f40ef550882e5c8183194f6f66702c151b2981f08999860052b01a81c11602045f98401816470805024322c55821f683050d4f020140
+private def zc18:=L 0x1b1fbc14717fa4be619f05227186201e4d2610a53d1d18126bfc405efb75718113bb3184705000374b885013274b1401318cd3609f8612d1801bc404c614bf3760180
+private def zc19:=L 0xf0a6051811a21640619acb2d21856e0387508511137982e921b6501138e44d8094697c361b6841ecd070500f8d0e140b8b22850866a477c9c050de313604d28f2943
+private def zc20:=L 0x95ac4506008f608940163a9fbe714a01f50d8243ae14860d0d85ed89c01849fb48708ab037ca1c12d8204c5b510181cfba205004cfb0f2dc29eff6250d3cb02940
+private def zc21:=L 0x2ece90500d08c0c18548218c50a9a634143814b245600ef2734181515902f601a4f4e418170105e6aa01411ff540500b6e3b7182ad1d540c64fbc540
+private def zc22:=L 0x44f42f461cb808e518d16cc2411c14a0e181d3f28407d71c2a1811eb8dd6c7050002639a8501b03931401c4157b6091ffdb41835b30800601f040
+private def zc23:=L 0x1004400
+private def zc24:=L 0x1c2031f181b31e1c127990d8610a2c42798239cb60287004d0f5061c028b109e07184b0812b46a80570364162943
+private def zc25:=L 0x1000400
+private def zc26:=L 0xa7f9e6260293e70a18831fa740042a3500e4fae05015e201ad838fe2e1060478411c7d99e611c9f5c146
+private def zc27:=L 0x803600880810054071000801
+private def zc28:=L 0x803600840810054091000801
+private def zc29:=L 0x803600840810054061000801
+private def zc30:=L 0x177304d4053fc4152c9e318d40a3122e508401548eab5013874103a3122e5054fe9f140
+private def zc31:=L 0x2005841dcc510612195461891702603f4c1100c5a00850840089edce51377a1b541
+private def zc32:=L 0x7d10cd900e9407b881a52b2a781d40d00c4004e8383515ee195541
+private def zc33:=L 0x4791a9d80f7125552bb520a941f70d06508c01b816940dee1a0d42
+private def zc34:=L 0x8aa66543b1c68f5007148ca7f4f8508401942f31a9fd3e140
+private def zc35:=L 0x329d5366004037309881ee198860580082259f50bb51d9142
+private def zc36:=L 0x904910b9e5660598e7d0e1005cefac143
+private def zc37:=L 0x904910b9e5660598e7d0e1005cefac141
+private def zc38:=L 0x904910b9e5660598e7d091004e77d6141
+private def zc39:=L 0x4008805200cc0120188053004c00
+private def zc40:=L 0x8032b10840310150071004400
+private def zc41:=L 0x803600900610054032014800
+private def zc42:=L 0x8036008808100540b1000801
+private def zc43:=L 0x8036008808100540a1000801
+private def zc44:=L 0x8036008807100540b1000801
+private def zc45:=L 0x803600880610054032014801
+private def zc46:=L 0x803600840710054091000801
+private def zc47:=B2 30 0 zc10 zc8
+private def zc48:=B2 30 0 zc10 zc5
 namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
 open Lean (RArray)
 open FQ RationalRows
 set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
 open ube.ubf
-private theorem _l0 {z:Site74} {r:R} {P:ℤ} (mR:ℕ) (d:Line53) (hc:Lift85.chk r mR d.n d.b d.v d.k d.r d.e d.w d.a d.c d.j d.p d.t d.g d.z d.l d.x d.s P 0 0 0 0 0 false false=true) (h:0≤d.total P z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):holds (coords z) r:=Lift85.lf0 hc h
-private theorem _lC {z:Site74} {r:R} {P:ℤ} (mR:ℕ) (d:Line53) (C:ℤ) (hc:Lift85.chk r mR d.n d.b d.v d.k d.r d.e d.w d.a d.c d.j d.p d.t d.g d.z d.l d.x d.s P C 0 0 0 0 false false=true) (h:0≤d.total P z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):holds (coords z) r:=Lift85.lfC hc h
-theorem uwy (z:Site74) (pay:∀ (d:Line53),ub6 .g 2048 d → 0≤d.total 2048 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F889 z:=
- let d:Line53:=⟨21875003000,5937503000,-24999997000,5541254825,6958745575,-12500000000,-3429088624,0,242732653,16411862820,0,200,-3669129847,10,345992010,0,253906890⟩
- _l0 1 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,(uA2k (P:=2048) (by decide))⟩)
-theorem uAga (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .skip 16 d C → 0≤d.total 16 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F890 z:=
- let d:Line53:=⟨29009684881,9504843941,-18409402256,5148463509,6732603666,-9398949219,-4356385431,0,1386122637,11775164454,0,50000006000,-2772239274,100,99008760,198017520,198017520⟩
- _lC 1 d 0 (by decide +kernel) (pay d 0 ⟨by decide,by decide,by decide,uB7y⟩)
-theorem uAgb (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .skip 2048 d C → 0≤d.total 2048 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F891 z:=
- let d:Line53:=⟨12000003000,3000,-11999997000,834826163,10839899882,-11674710046,-2677505692,0,1069097722,5000,408855821,951548378,-4483330195,100,140920659,352557883,318759991⟩
- _lC 1 d 0 (by decide +kernel) (pay d 0 ⟨by decide,by decide,by decide,(uBTo (P:=2048) (by decide))⟩)
-theorem uAyr (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 128 d C → 0≤d.total 128 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F892 z:=
- let d:Line53:=⟨30000003000,30000003000,-29999997000,7508089148,16151988220,-23660061368,-172718703,0,3273111490,30000005000,798963576,4605745889,-14250298934,2185075521,1156579993,1531915571,14393263⟩
- _lC 2 d 326579925 (by decide +kernel) (pay d 326579925 ⟨by decide,by decide,by decide,uCg6⟩)
-theorem uAgc (z:Site74) (pay:∀ (d:Line53),ub6 .a 512 d → 0≤d.total 512 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F893 z:=
- let d:Line53:=⟨27843561767,30000003000,-29999997000,6312647538,17390205442,-23702836980,782101259,0,3558134681,5000,908615435,1352544232,-15324306193,30000000100,1241315727,1691468797,352309526⟩
- _l0 2 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,uCgY⟩)
-theorem uCL4 (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .psi 1024 d C → 0≤d.total 1024 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F894 z:=
- let d:Line53:=⟨27946993183,26847897382,-29999997000,5015298822,19460820723,-24476103545,-4227591501,0,30000000000,30000005000,545261953,813912350,-10390019563,100,1008593595,0,458371876⟩
- _lC 2 d 371717383 (by decide +kernel) (pay d 371717383 ⟨by decide,by decide,by decide,uCg8⟩)
-theorem uAgd (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 512 d C → 0≤d.total 512 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F895 z:=
- let d:Line53:=⟨28483374605,24370909273,-39999997000,8705776228,15698283608,-24404059436,-648720163,0,40000000000,40000000120,598568751,1385242775,-14010769711,40000000010,1061478717,1133473909,54060014⟩
- _lC 2 d 391859546 (by decide +kernel) (pay d 391859546 ⟨by decide,by decide,by decide,uChP⟩)
-theorem uAys (z:Site74) (pay:∀ (d:Line53),ub6 .f 64 d → 0≤d.total 64 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F896 z:=
- let d:Line53:=⟨28091377886,26704594742,-30444914684,6402957724,18452356975,-24855314299,-2235014276,0,4885921767,40000000120,548192364,994008374,-12788673296,10,887551958,285720709,279376785⟩
- _l0 2 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,uCg4⟩)
-theorem uAge (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 128 d C → 0≤d.total 128 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F897 z:=
- let d:Line53:=⟨21293781504,3481619456,-55705911296,14748901168,13104054480,-25078588928,-3770513616,0,5534756257,15037795328,0,3279587072,-12010397648,2915577000,724568288,136729678,156999218⟩
- _lC 2 d 485929500 (by decide +kernel) (pay d 485929500 ⟨by decide,by decide,by decide,uBRy⟩)
-theorem uAyt (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 512 d C → 0≤d.total 512 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F898 z:=
- let d:Line53:=⟨30000003000,30000003000,-29766848874,9071073438,18263654589,-27334712027,-385746893,0,3728324814,5000,818312003,1624133669,-16110779707,30000000100,1293133774,1683118477,32145581⟩
- _lC 2 d 373305664 (by decide +kernel) (pay d 373305664 ⟨by decide,by decide,by decide,uCgj⟩)
-theorem uAgf (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .psi 256 d C → 0≤d.total 256 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F899 z:=
- let d:Line53:=⟨30000003000,30000003000,-29999997000,-1574756684,27771392263,-26196619579,-1574764684,0,919057829,30000005000,1296757304,1910228523,-14967156960,100,1483879326,0,334531139⟩
- _lC 2 d 1003477568 (by decide +kernel) (pay d 1003477568 ⟨by decide,by decide,by decide,uCgl⟩)
-theorem uAyu (z:Site74) (pay:∀ (d:Line53),ub6 .even 1024 d → 0≤d.total 1024 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F900 z:=
- let d:Line53:=⟨23297190208,18028088836,-19363625779,9355582271,6766611652,-2330668691,-9193523801,-712727192,2248605700,118732911,0,50000000000,10832220,0,0,0,0⟩
- _l0 1 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,⟨by decide,by decide,(uBGK (P:=1024) (by decide))⟩⟩)
-theorem uAgg (z:Site74) (pay:∀ (d:Line53),ub6 .even 512 d → 0≤d.total 512 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F900 z:=
- let d:Line53:=⟨23297190208,18028088836,-19363625779,9355582271,6766611652,-2330668691,-9193523801,-712727192,2248605700,118732911,0,50000000000,10832220,0,0,0,0⟩
- _l0 1 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,⟨by decide,by decide,(uBGK (P:=512) (by decide))⟩⟩)
-theorem uAgh (z:Site74) (pay:∀ (d:Line53),ub6 .p 2048 d → 0≤d.total 2048 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F901 z:=
- let d:Line53:=⟨30000003000,3000,-29547674549,1745606342,30000008000,-30000000000,-6229440588,0,3097632815,30000005000,1467349263,1994124966,-13601422574,30000000100,431147447,835403219,1561771521⟩
- _l0 2 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,(uChE (P:=2048) (by decide))⟩)
-theorem uAgi (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 1024 d C → 0≤d.total 1024 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F902 z:=
- let d:Line53:=⟨30000003000,3000,-29999997000,4629935420,30000008000,-30000000000,4629927420,0,7047605905,5000,1731496871,2597250556,-26601014847,4210821647,2001197222,1940062516,250324856⟩
- _lC 2 d 701803591 (by decide +kernel) (pay d 701803591 ⟨by decide,by decide,by decide,uCgh⟩)
-theorem uAyv (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 256 d C → 0≤d.total 256 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F903 z:=
- let d:Line53:=⟨30000003000,5065773702,-29999997000,-56999867,17589901218,-17532885351,-57007867,0,2651908758,30000005000,1394903185,2038113812,-11160738234,1660168856,542416359,1613552303,0⟩
- _lC 1 d 276694793 (by decide +kernel) (pay d 276694793 ⟨by decide,by decide,by decide,uCgi⟩)
-theorem uAgj (z:Site74) (pay:∀ (d:Line53),ub6 .f 128 d → 0≤d.total 128 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F904 z:=
- let d:Line53:=⟨40000003000,12558142535,-39999997000,9147287022,10852713378,-20000000000,-3410852713,0,3488372093,26976744306,0,40000000200,-7984495924,10,542635659,0,193798450⟩
- _l0 1 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,(uASI (P:=128) (by decide))⟩)
-theorem uAyw (z:Site74) (pay:∀ (d:Line53),ub6 .f 512 d → 0≤d.total 512 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F905 z:=
- let d:Line53:=⟨40000003000,12558142535,-39999997000,9147287022,10852713378,-20000000000,-3410852713,0,3488372093,26976744306,0,40000000200,-7984495924,10,542635659,0,193798450⟩
- _l0 1 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,(uASI (P:=512) (by decide))⟩)
-theorem uAyx (z:Site74) (pay:∀ (d:Line53),ub6 .f 1024 d → 0≤d.total 1024 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F906 z:=
- let d:Line53:=⟨40000003000,12558142535,-39999997000,9147287022,10852713378,-20000000000,-3410852713,0,3488372093,26976744306,0,40000000200,-7984495924,10,542635659,0,193798450⟩
- _l0 1 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,(uASI (P:=1024) (by decide))⟩)
-theorem uAT5 (z:Site74) (pay:∀ (d:Line53),ub6 .f 2048 d → 0≤d.total 2048 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F907 z:=
- let d:Line53:=⟨40000003000,12558142535,-39999997000,9147287022,10852713378,-20000000000,-3410852713,0,3488372093,26976744306,0,40000000200,-7984495924,10,542635659,0,193798450⟩
- _l0 1 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,(uASI (P:=2048) (by decide))⟩)
-theorem uAgk (z:Site74) (pay:∀ (d:Line53),ub6 .g 2048 d → 0≤d.total 2048 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F908 z:=
- let d:Line53:=⟨29479599510,3000,-39999997000,-2725490300,40000000200,-37274509500,-2725490500,0,1767988613,120,2155979515,3040556861,-20775635626,10,1888317331,1201708367,1068955042⟩
- _l0 2 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,(uChA (P:=2048) (by decide))⟩)
-theorem uAyy (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 512 d C → 0≤d.total 512 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F909 z:=
- let d:Line53:=⟨34952697272,13779730243,-39999997000,10306600117,12536744275,-22843343992,-1687653692,0,5599945365,120,155490301,2781210362,-11570208831,2905037592,715289234,60291698,140637788⟩
- _lC 1 d 484172930 (by decide +kernel) (pay d 484172930 ⟨by decide,by decide,by decide,uChQ⟩)
-theorem uCL5 (z:Site74) (pay:∀ (d:Line53),ub6 .f 512 d → 0≤d.total 512 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F910 z:=
- let d:Line53:=⟨13781938580,30000003000,-29999997000,-895016211,22850858073,-21955825862,-895024211,0,1454412008,5000,1323620457,1970308850,-12806621996,100,1090883315,1695586444,111877847⟩
- _l0 1 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,uCge⟩)
-theorem uAyz (z:Site74) (pay:∀ (d:Line53),ub6 .a 2048 d → 0≤d.total 2048 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F911 z:=
- let d:Line53:=⟨30000003000,3000,-29999997000,4154545576,18670232468,-22824762044,0,0,1608989591,30000005000,1054983481,1359852959,-13968809825,30000000100,1443237485,1838072189,178776621⟩
- _l0 1 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,(uCgu (P:=2048) (by decide))⟩)
-theorem uAgl (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 128 d C → 0≤d.total 128 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F912 z:=
- let d:Line53:=⟨30000003000,30000003000,-29999997000,3190796784,19386661036,-22577441820,3190788784,0,5398527700,5000,1128872591,2031975764,-17341589694,3085961213,1258625361,1000345077,176795138⟩
- _lC 1 d 514326852 (by decide +kernel) (pay d 514326852 ⟨by decide,by decide,by decide,uCg5⟩)
-theorem uAy0 (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .psi 512 d C → 0≤d.total 512 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F913 z:=
- let d:Line53:=⟨15720087338,15720087338,-29999997000,-1313537963,23995711741,-22682173378,-1313538163,0,693533151,120,1098117631,1634626723,-12926947363,10,1290930650,0,276697135⟩
- _lC 1 d 878825125 (by decide +kernel) (pay d 878825125 ⟨by decide,by decide,by decide,uCgm⟩)
-theorem uAgm (z:Site74) (pay:∀ (d:Line53),ub6 .a 32 d → 0≤d.total 32 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F914 z:=
- let d:Line53:=⟨30000003000,10600397611,-29999997000,7484816471,15992632671,-23477433142,769719451,0,8024429180,27255329671,854635224,2788799831,-15090665610,3911725813,1140340250,249998776,651954285⟩
- _l0 1 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,uCgX⟩)
-theorem uAy1 (z:Site74) (pay:∀ (d:Line53),ub6 .a 128 d → 0≤d.total 128 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F915 z:=
- let d:Line53:=⟨30000003000,30000003000,-29999997000,7310845539,16287322383,-23598151923,0,0,3527081509,30000005000,818171517,1465103235,-14404479650,2226559285,1157808507,1539098281,343730452⟩
- _l0 1 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,uCgt⟩)
-theorem uAy2 (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .psi 256 d C → 0≤d.total 256 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F916 z:=
- let d:Line53:=⟨28115209978,26841331826,-29999997000,5148042627,19327786522,-24475813149,-4328251586,0,710338232,30000005000,545394527,802532916,-10317850084,100,1000167895,0,472781020⟩
- _lC 1 d 343692553 (by decide +kernel) (pay d 343692553 ⟨by decide,by decide,by decide,uCg7⟩)
-theorem uAy3 (z:Site74) (pay:∀ (d:Line53),ub6 .a 64 d → 0≤d.total 64 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F917 z:=
- let d:Line53:=⟨28656829914,25235834608,-39999997000,8308083378,15830823148,-24138906126,30270926,0,7857908337,40000000120,547032887,1476703011,-14695770659,3888662032,878322637,486941752,648110337⟩
- _l0 1 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,uCgs⟩)
-theorem uCL6 (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .psi 256 d C → 0≤d.total 256 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F918 z:=
- let d:Line53:=⟨30000003000,30000003000,-29999997000,5415308308,19436078311,-24851370619,-4303867928,0,566291066,5000,581792947,2285275428,-10465281951,100,1055723594,0,23712042⟩
- _lC 1 d 1004830867 (by decide +kernel) (pay d 1004830867 ⟨by decide,by decide,by decide,uCg9⟩)
-theorem uAy4 (z:Site74) (pay:∀ (d:Line53),ub6 .a 512 d → 0≤d.total 512 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F919 z:=
- let d:Line53:=⟨31020188877,28671698368,-32674994521,9252307227,17420862983,-26673169809,0,0,7098620893,40000000120,589436765,1624199126,-15963209875,11146319472,1091229008,855541381,602111327⟩
- _l0 1 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,uCgv⟩)
-theorem uAT6 (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .psi 32 d C → 0≤d.total 32 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F920 z:=
- let d:Line53:=⟨30438450427,30438450427,-32104143378,7166552869,19053318788,-26219871258,-5273189846,0,1453037005,40000000120,689006442,990446953,-10741994980,10,1165195095,0,0⟩
- _lC 1 d 1013535800 (by decide +kernel) (pay d 1013535800 ⟨by decide,by decide,by decide,uChH⟩)
-theorem uAy5 (z:Site74) (pay:∀ (d:Line53),ub6 .f 128 d → 0≤d.total 128 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F921 z:=
- let d:Line53:=⟨27816122853,25134607682,-39999997000,8813678525,18666627913,-27480306037,-2552620654,0,5692320613,40000000120,391307413,1533139424,-13688785103,10,952501088,102151287,319077570⟩
- _l0 1 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,uCg0⟩)
-theorem uAy6 (z:Site74) (pay:∀ (d:Line53),ub6 .f 128 d → 0≤d.total 128 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F922 z:=
- let d:Line53:=⟨60000003000,39260529316,-59999997000,13823468743,16176531657,-30000000000,-5116928808,0,5294391556,52317880915,0,60000000200,-12058671158,10,808671358,0,294132864⟩
- _l0 1 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,uCDt⟩)
-theorem uAT7 (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .psi 32 d C → 0≤d.total 32 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F923 z:=
- let d:Line53:=⟨40000003000,28980354650,-39999997000,12708981370,19810349184,-32519330154,-7298116980,0,49389897,120,289459795,370338461,-10822990459,10,1160958962,0,29907432⟩
- _lC 1 d 984997987 (by decide +kernel) (pay d 984997987 ⟨by decide,by decide,by decide,uChI⟩)
-theorem uAy7 (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 64 d C → 0≤d.total 64 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F924 z:=
- let d:Line53:=⟨40000003000,40000003000,-34095855828,11492019193,19004005358,-30496024150,-1724049067,0,3884337939,35590172436,863997810,4293873037,-16695680471,2615101080,1270249949,1833483167,28010790⟩
- _lC 1 d 390808951 (by decide +kernel) (pay d 390808951 ⟨by decide,by decide,by decide,uChM⟩)
-theorem uAy8 (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .skip 32 d C → 0≤d.total 32 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F925 z:=
- let d:Line53:=⟨40000003000,40000003000,-30861891746,5084580538,24392237421,31073967591,-10885502214,798575016,4881713837,120,775158632,200,-7552515981,10,0,1122967437,464845986⟩
- _lC 1 d 0 (by decide +kernel) (pay d 0 ⟨by decide,by decide,by decide,uChK⟩)
-theorem uAgn (z:Site74) (pay:∀ (d:Line53),ub6 .even 256 d → 0≤d.total 256 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F926 z:=
- let d:Line53:=⟨27572021367,3000,-39999997000,9020773236,21091304418,-30112077254,-18551245331,2373682803,6990413408,40000000120,1009512274,200,200,0,0,0,0⟩
- _l0 1 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,⟨by decide,by decide,uCgx⟩⟩)
-theorem uAy9 (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .psi 64 d C → 0≤d.total 64 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F927 z:=
- let d:Line53:=⟨39714910632,36873116209,-39999997000,8284590393,24361047236,-32645637229,-6139042981,0,666541294,120,724176780,1538013656,-12866292612,10,1227671252,0,0⟩
- _lC 1 d 1325934634 (by decide +kernel) (pay d 1325934634 ⟨by decide,by decide,by decide,uChN⟩)
-theorem uAgo (z:Site74) (pay:∀ (d:Line53),ub6 .f 2048 d → 0≤d.total 2048 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F928 z:=
- let d:Line53:=⟨38232596897,40000003000,-39999997000,2093377763,29229907099,-31323284462,2093377563,0,12000000000,120,1131735298,1694568883,-21502191878,40000000010,1461993951,0,521807209⟩
- _l0 1 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,(uCg1 (P:=2048) (by decide))⟩)
-theorem uAzA (z:Site74) (pay:∀ (d:Line53),ub6 .even 256 d → 0≤d.total 256 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F929 z:=
- let d:Line53:=⟨40000003000,40000003000,-39999997000,14665598443,18249581226,-32915179269,-19454822929,602620952,5960015932,120,516898034,200,22967305,0,0,0,0⟩
- _l0 1 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,⟨by decide,by decide,uCgy⟩⟩)
-theorem uCL7 (z:Site74) (pay:∀ (d:Line53),ub6 .f 64 d → 0≤d.total 64 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F930 z:=
- let d:Line53:=⟨38717187836,36038145641,-39999997000,8026177800,24730493703,-32756671103,-1650618020,0,8087457806,30995242319,732259644,3265364244,-18007603139,10,1132126749,0,449303211⟩
- _l0 1 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,uCg3⟩)
-theorem uAgp (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 32 d C → 0≤d.total 32 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F931 z:=
- let d:Line53:=⟨40000003000,16341214572,-39999997000,9689104149,21744602718,31433706467,206204487,0,9476556034,120,1097540355,2195080901,-20094063849,4845650084,1531073502,0,206182762⟩
- _lC 1 d 807608346 (by decide +kernel) (pay d 807608346 ⟨by decide,by decide,by decide,uChJ⟩)
-theorem uAgq (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 16 d C → 0≤d.total 16 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F932 z:=
- let d:Line53:=⟨50000003000,50000003000,-47214168786,20573774918,18453357118,-39027116036,-5818416474,0,4707940323,5000,0,50000006000,-16147732412,2652531269,1562500000,541274433,182509688⟩
- _lC 1 d 442088528 (by decide +kernel) (pay d 442088528 ⟨by decide,by decide,by decide,uB7x⟩)
-theorem uAgr (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 512 d C → 0≤d.total 512 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F933 z:=
- let d:Line53:=⟨24182896868,30000003000,-25928612231,4731208599,30000008000,-30000000000,4731200599,0,7642082630,5000,1696473267,2660711447,-26726984124,30000000100,1988893509,1687315469,279887401⟩
- _lC 1 d 746032205 (by decide +kernel) (pay d 746032205 ⟨by decide,by decide,by decide,uCgg⟩)
-theorem uAzB (z:Site74) (pay:∀ (d:Line53),ub6 .g 2048 d → 0≤d.total 2048 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F934 z:=
- let d:Line53:=⟨40000003000,3000,-39999997000,88934313,40000000200,-40000000000,-6507722432,0,3026760675,120,2697374684,4038209600,-18266398565,10,1307830546,4346084727,0⟩
- _l0 1 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,(uChB (P:=2048) (by decide))⟩)
-theorem uAAw (z:Site74) (pay:∀ (d:Line53),ub6 .g 256 d → 0≤d.total 256 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F935 z:=
- let d:Line53:=⟨149575262208,149575262208,-419873515520,92387985840,117548771920,-209936757760,-57187276368,0,4073727925,144985747456,0,0,-62133052084,0,5909514496,117893546,4237923718⟩
- _l0 2 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,uBR7⟩)
-theorem uAzC (z:Site74) (pay:∀ (d:Line53),ub6 .even 512 d → 0≤d.total 512 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F936 z:=
- let d:Line53:=⟨404487143022,315840841210,-377297391341,142348376383,106352149241,-109509867761,-142035131730,0,35369747836,2000,0,6000,6000,0,0,0,0⟩
- _l0 1 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,⟨by decide,by decide,uChT⟩⟩)
-theorem uAzD (z:Site74) (pay:∀ (d:Line53),ub6 .even 128 d → 0≤d.total 128 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F937 z:=
- let d:Line53:=⟨404315577830,315755069231,-303812053970,142075992713,106556994035,-35518996678,-142075986713,0,35518996678,2000,0,6000,6000,0,0,0,0⟩
- _l0 1 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,⟨by decide,by decide,uChS⟩⟩)
-theorem uAT8 (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .psi 16 d C → 0≤d.total 16 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F938 z:=
- let d:Line53:=⟨1261226765088,1261226765088,-1186755644160,415232635932,567549738372,-982782374304,-260005554148,69611097696,10368723011,0,0,0,-286442990784,0,39413336409,0,0⟩
- _lC 2 d 21464940858 (by decide +kernel) (pay d 21464940858 ⟨by decide,by decide,by decide,uB7v⟩)
-theorem uAzE (z:Site74) (pay:∀ (d:Line53),ub6 .p 32 d → 0≤d.total 32 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F939 z:=
- let d:Line53:=⟨48595782181440,48595782181440,-81784100749184,13465480935724,27426569438868,-40892050374592,-12067777119508,0,4561084674908,81784100749184,743952391168,1096001290560,-13132816848238,0,855670904869,751417289778,1242646893238⟩
- _l0 2 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,uBSg⟩)
-theorem uAzF (z:Site74) (pay:∀ (d:Line53),ub6 .a 32 d → 0≤d.total 32 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F940 z:=
- let d:Line53:=⟨714409930403648,714409930403648,-1301995009454720,241962165294188,409035339433172,-650997504727360,-21449742927508,0,175427333388497,1301995009454720,14548323296192,35848894991328,-383120178704458,86946883270548,32870232494305,11424013516956,14491147211758⟩
- _l0 2 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,uBQf⟩)
-theorem uAgs (z:Site74) (pay:∀ (d:Line53),ub6 .a 32 d → 0≤d.total 32 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F941 z:=
- let d:Line53:=⟨1481648185170304,1481648185170304,-3745934364586432,1093734486230700,779232696062516,-1872967182293216,-387913698939604,0,140851345063102,2028185468637632,0,195659498561456,-686194123013740,107451698555506,58530224446663,78625447542046,14413125506730⟩
- _l0 2 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,uBQn⟩)
-theorem uAT9 (z:Site74) (pay:∀ (d:Line53),ub6 .a 512 d → 0≤d.total 512 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F942 z:=
- let d:Line53:=⟨5204537013636096,0,-17373441965995008,4363690714208268,4323030268789236,-8686720982997504,-840846299427828,0,2635898621782492,-23161715200,0,1741091984680704,-4101180009926755,1270110613619988,234017158117317,0,211685102269998⟩
- _l0 1 d (by decide +kernel) (pay d ⟨by decide,by decide,by decide,uBQl⟩)
-end ProximityPrize.SubmissionBinaryLower.uga.Frame
 
-section
-set_option maxHeartbeats 95000000
-set_option maxRecDepth 7600
-namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
-theorem cast75xu58k21:EvenRules53 32 ⟨17178748,12111429,-10545416,5620871,6458650,-11572386,-7364018,325971,2648636,18951426,285021,-167538,120,0,0,0,0⟩:=by
- constructor
- ·intro k r e w a H c b v i p T u h lev hb0 hz cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  rcases cost with Z0|Z0|Z0
-  ·rcases ubS h.q.hp (by decide) (3) with Z10|Z10
-   ·rcases ubS h.q.hp (by decide) (1) with Z20|Z20
-    ·rcases h.ucJ with ⟨Z30,Z31⟩|⟨Z30,Z31⟩|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33⟩
-     ·rcases ubS h.modT (by decide) (0) with Z40|Z40
-      ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (1) with Z50|Z50
-       ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.pay.pos,uk,ay,ez,ezr,az,Z0,Z30,Z40,Z50]
-       ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.bi,h.pay.pos,uk,ez,erz,Z20,Z30,Z40,Z50]
-      ·rcases ubS h.q.hp (by decide) (0) with Z50|Z50
-       ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.so,h.pay.pos,un,yn,ez,erz,Z0,Z40,Z50]
-       ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,un,ay,az,Z0,Z40,Z50]
-     ·rcases ubS h.q.hp (by decide) (0) with Z40|Z40
-      ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (0) with Z50|Z50
-       ·rcases step53 i (0) with Z60|Z60
-        ·linarith only[h.q.hc,h.q.hv.1,h.q.hr,h.bi,h.pay.pos,un,ut,yn,erz,Z0,Z40,Z60]
-        ·rcases step53 k (-1) with Z70|Z70
-         ·linarith only[h.q.hc,h.q.hv.1,h.q.hr,h.so,h.pay.pos,h.pay.pole.1,un,ay,ez,Z0,Z31,Z60,Z70]
-         ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.pay.pos,h.pay.pole.1,un,yn,ez,Z0,Z40,Z60,Z70]
-       ·rcases step53 i (0) with Z60|Z60
-        ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.pay.pos,h.limit,un,ut,ya,erz,Z0,Z40,Z50,Z60]
-        ·linarith only[h.q.hc,h.q.hv.1,h.q.hr,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ez,Z0,Z50,Z60]
-      ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (1) with Z50|Z50
-       ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.so,h.pay.pos,un,ut,ay,Z0,Z31,Z40,Z50]
-       ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.b0,h.bi,h.so,h.pay.pos,un,ut,erz,Z40,Z50]
-     ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (1) with Z40|Z40
-      ·rcases ubS h.q.hp (by decide) (0) with Z50|Z50
-       ·linarith only[h.q.he.2,Z0,Z31,Z32,Z50]
-       ·linarith only[h.q.hc,h.bi,h.so,h.pay.pos,un,ut,ay,ez,erz,az,Z0,Z40,Z50]
-      ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,un,ut,ya,Z0,Z31,Z40]
-     ·rcases ubS h.q.hp (by decide) (0) with Z40|Z40
-      ·linarith only[h.q.he.2,Z0,Z31,Z32,Z40]
-      ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (1) with Z50|Z50
-       ·linarith only[h.q.hc,h.b0,h.bi,h.so,h.pay.pos,un,ut,ay,ez,az,Z0,Z40,Z50]
-       ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.b0,h.bi,h.so,h.pay.pos,un,ut,erz,Z40,Z50]
-     ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (1) with Z40|Z40
-      ·rcases ubS h.q.hp (by decide) (0) with Z50|Z50
-       ·linarith only[h.q.he.2,Z0,Z31,Z32,Z50]
-       ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.pay.pos,un,ut,ay,ez,az,Z0,Z40,Z50]
-      ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.b0,h.bi,h.so,h.pay.pos,un,ut,ya,Z0,Z31,Z40]
-     ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (1) with Z40|Z40
-      ·rcases ubS h.q.hp (by decide) (0) with Z50|Z50
-       ·linarith only[h.q.he.2,Z0,Z31,Z32,Z50]
-       ·linarith only[h.q.hc,h.bi,h.so,h.pay.pos,un,ut,ay,az,Z0,Z31,Z33,Z40,Z50]
-      ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.bi,h.so,h.pay.pos,un,ut,ya,erz,az,Z31,Z40]
-     ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (1) with Z40|Z40
-      ·rcases ubS h.q.hp (by decide) (0) with Z50|Z50
-       ·linarith only[h.q.he.2,Z0,Z31,Z32,Z50]
-       ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.so,h.pay.pos,un,ut,ay,Z0,Z31,Z33,Z40,Z50]
-      ·rcases step53 p (4) with Z50|Z50
-       ·linarith only[h.q.hv.1,h.b0,h.so,ya,ez,Z0,Z20,Z31,Z33,Z40,Z50]
-       ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.bi,h.so,un,ut,ya,erz,az,Z31,Z40,Z50]
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ay,az,Z0,Z20]
-   ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ay,az,Z0,Z10]
-  ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (33) with Z10|Z10
-   ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ay,ez,erz,az,hz.hw,Z0]
-   ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (35) with Z20|Z20
-    ·rcases ubV hb0 (by decide) (1) with Z30|Z30
-     ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.so,h.pay.pole.1,h.pay.floor,h.limit,un,ya,ez,erz,Z10,Z30]
-     ·linarith only[h.q.hc,h.q.he.1,h.q.hv.1,h.bi,h.pay.pole.1,h.pay.floor,un,ay,ez,erz,az,Z20,Z30]
-    ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,h.pay.floor,h.limit,un,ya,ez,erz,Z20]
-  ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,yn,kwz,Z0]
- ·intro k r e w a H G c b v i p T u h lev hb0 hg ie hw
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  rcases h.cash67 with Z0|⟨Z0,Z1⟩
-  ·rcases ubV hb0 (by decide) (0) with Z10|Z10
-   ·rcases step53 i (0) with Z20|Z20
-    ·rcases step53 k (0) with Z30|Z30
-     ·rcases ubV hb0 (by decide) (-1) with Z40|Z40
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hK,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,yn,hg,ie,Z30,Z40]
-      ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (0) with Z50|Z50
-       ·linarith only[h.q.hc,h.q.he.1,h.q.hv.1,h.q.hr,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,yn,hg,Z20,Z30]
-       ·linarith only[h.q.hv.1,h.b0,h.so,h.limit,ya,Z20,Z30,Z40,Z50]
-     ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (1) with Z40|Z40
-      ·linarith only[h.q.hc,h.q.he.1,h.b0,h.bi,h.so,h.pay.pos,un,ut,yn,hg,ie,Z10,Z30]
-      ·rcases ubS h.q.hp (by decide) (0) with Z50|Z50
-       ·linarith only[h.q.he.2,h.limit,ya,Z20,Z40,Z50]
-       ·linarith only[h.q.hc,h.q.he.1,h.b0,h.bi,h.so,h.pay.pos,un,ut,hg,ie,Z10,Z30,Z40]
-    ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.so,h.pay.pos,re,un,ut,yn,hg,ie,Z10,Z20]
-   ·linarith only[h.q.hc,h.q.he.1,h.b0,h.bi,h.so,h.pay.pos,un,ut,yn,hg,ie,hw,Z10]
-  ·rcases ubV hb0 (by decide) (0) with Z10|Z10
-   ·rcases ubS h.modT (by decide) (0) with Z20|Z20
-    ·linarith only[h.q.hc,h.q.he.1,h.b0,h.bi,h.so,h.pay.pos,uv,av,uk,ay,hg,Z0,Z10,Z20]
-    ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.hr,h.bi,h.so,h.pay.pos,un,yn,hg,Z10,Z20]
-   ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.so,h.pay.pos,un,yn,hg,ie,hw,Z0,Z10]
- ·intro k r e w a H G c b v i p T u h lev hb0 high
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
-  rcases ubV hb0 (by decide) (2) with Z0|Z0
-  ·rcases ubS h.q.hp (by decide) (12) with Z10|Z10
-   ·linarith only[h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,yn,cm,hg,ie,high.eq,la,Z0,Z10]
-   ·rcases step53 e (0) with Z20|Z20
-    ·rcases step53 k (19) with Z30|Z30
-     ·rcases ubV hb0 (by decide) (1) with Z40|Z40
-      ·linarith only[h.q.hv.1,h.q.ha,h.b0,h.so,hg,ie,hw,high.eq,Z20,Z40]
-      ·linarith only[h.q.hv.1,h.b0,h.so,ie,Z10,Z20,Z30,Z40]
-     ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (1) with Z40|Z40
-      ·rcases h.bucket hg with Z50|⟨Z50,Z51⟩|⟨Z50,Z51⟩|⟨Z50,Z51⟩
-       ·rcases ubS h.q.hp (by decide) (13) with Z60|Z60
-        ·linarith only[h.q.hc,h.q.hi,h.bi,h.pay.pos,h.pay.pole.1,un,yn,hg,ie,Z0,Z20,Z30,Z60]
-        ·rcases ubV hb0 (by decide) (1) with Z70|Z70
-         ·linarith only[hw,Z30,Z70]
-         ·linarith only[h.q.hc,h.q.hi,h.q.hv.1,h.bi,h.pay.pos,h.pay.pole.1,un,ay,ie,high.eq,Z40,Z50,Z60,Z70]
-       ·linarith only[h.q.hv.1,h.q.ha,h.b0,h.so,ie,hw,high.eq,Z0,Z20,Z50]
-       ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hw,high.eq,Z0,Z50]
-       ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hw,high.eq,Z0,Z50]
-      ·rcases ubS h.q.hp (by decide) (14) with Z50|Z50
-       ·linarith only[h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ya,cm,hg,ie,high.eq,Z0,Z40]
-       ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (3) with Z60|Z60
-        ·linarith only[h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ay,cm,ie,high.eq,Z0,Z50,Z60]
-        ·linarith only[h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ya,cm,hg,ie,high.eq,Z0,Z60]
-    ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (1) with Z30|Z30
-     ·rcases step53 k (19) with Z40|Z40
-      ·rcases ubV hb0 (by decide) (1) with Z50|Z50
-       ·linarith only[h.q.hv.1,h.b0,h.so,h.pay.pos,un,ut,yn,cm,hg,hw,high.eq,la,Z20,Z50]
-       ·linarith only[h.q.hv.1,h.b0,h.so,h.pay.pos,un,ut,ay,cm,hg,high.eq,Z0,Z10,Z20,Z40]
-      ·rcases h.bucket hg with Z50|⟨Z50,Z51⟩|⟨Z50,Z51⟩|⟨Z50,Z51⟩
-       ·rcases ubS h.q.hp (by decide) (13) with Z60|Z60
-        ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (0) with Z70|Z70
-         ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ay,high.eq,Z10,Z20,Z40,Z50,Z70]
-         ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,hg,Z0,Z10,Z20,Z40,Z70]
-        ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ay,high.eq,Z20,Z30,Z40,Z50,Z60]
-       ·linarith only[h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,yn,hw,high.eq,la,Z0,Z20,Z50,Z51]
-       ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hw,high.eq,Z0,Z50]
-       ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hw,high.eq,Z0,Z50]
-     ·rcases ubS h.q.hp (by decide) (13) with Z40|Z40
-      ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.b0,h.so,ya,hg,high.eq,Z0,Z30,Z40]
-      ·rcases h.bucket hg with Z50|⟨Z50,Z51⟩|⟨Z50,Z51⟩|⟨Z50,Z51⟩
-       ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (2) with Z60|Z60
-        ·linarith only[h.q.hc,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ay,high.eq,Z20,Z40,Z50,Z60]
-        ·rcases ubS h.q.hp (by decide) (14) with Z70|Z70
-         ·linarith only[h.q.hc,h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,ya,hg,high.eq,Z0,Z20,Z60,Z70]
-         ·linarith only[h.q.hc,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ay,high.eq,Z0,Z20,Z50,Z70]
-       ·linarith only[h.q.hv.1,h.q.hv.2,h.b0,h.so,ya,hw,high.eq,Z0,Z30,Z50]
-       ·linarith only[h.q.hv.1,h.q.hv.2,h.b0,h.so,ya,hw,high.eq,Z0,Z30,Z50]
-       ·linarith only[h.q.hv.1,h.q.hv.2,h.b0,h.so,ya,hw,high.eq,Z0,Z30,Z50]
-  ·rcases h.bucket hg with Z10|⟨Z10,Z11⟩|⟨Z10,Z11⟩|⟨Z10,Z11⟩
-   ·rcases h.ubv high.toHigh53 with ⟨Z20,Z21⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23,Z24⟩|⟨Z20,Z21,Z22,Z23,Z24⟩
-    ·rcases h.cash67 with Z30|⟨Z30,Z31⟩
-     ·linarith only[Z20,Z30]
-     ·rcases ubS h.q.hp (by decide) (11) with Z40|Z40
-      ·rcases ubS h.modT (by decide) (0) with Z50|Z50
-       ·linarith only[h.q.hc,h.q.hv.1,h.bi,av,ay,ie,high.eq,lm,Z0,Z10,Z20,Z31,Z40,Z50]
-       ·rcases ubS h.q.hp (by decide) (10) with Z60|Z60
-        ·rcases ubS h.modT (by decide) (12) with Z70|Z70
-         ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.bi,un,yn,ie,high.eq,high.w2,Z0,Z10,Z31,Z60,Z70]
-         ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.bi,h.pay.pos,un,yn,hg,ie,high.w2,Z0,Z60,Z70]
-        ·rcases ubS h.modT (by decide) (10) with Z70|Z70
-         ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (0) with Z80|Z80
-          ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,un,ay,ie,high.eq,Z0,Z10,Z31,Z60,Z70,Z80]
-          ·linarith only[h.q.hc,h.bi,un,ya,ie,high.eq,high.w2,lm,Z0,Z10,Z31,Z40,Z70,Z80]
-         ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (0) with Z80|Z80
-          ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.pay.floor,un,ay,ie,high.eq,Z0,Z10,Z31,Z60,Z80]
-          ·rcases ubS h.modT (by decide) (11) with Z90|Z90
-           ·rcases step53 i (0) with Z100|Z100
-            ·rcases h.fix with Z110|⟨Z110,Z111,Z112⟩
-             ·linarith only[un,Z70,Z110]
-             ·linarith only[h.q.hc,h.bi,h.pay.floor,un,ya,high.eq,lm,Z0,Z10,Z40,Z70,Z80,Z100,Z111]
-            ·linarith only[h.q.hc,h.q.hv.1,h.bi,un,ay,ie,high.eq,lm,Z0,Z10,Z31,Z40,Z90,Z100]
-           ·rcases step53 i (0) with Z100|Z100
-            ·linarith only[h.q.hc,h.bi,h.pay.floor,un,ya,high.eq,high.w2,lm,Z0,Z10,Z40,Z80,Z90,Z100]
-            ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.pay.pos,un,ay,ie,high.eq,lm,Z0,Z10,Z40,Z90,Z100]
-      ·rcases ubS h.modT (by decide) (10) with Z50|Z50
-       ·rcases ubS h.modT (by decide) (0) with Z60|Z60
-        ·linarith only[h.q.hc,h.q.he.1,h.bi,uv,ay,ie,high.eq,high.w5,Z0,Z10,Z20,Z31,Z40,Z60]
-        ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (2) with Z70|Z70
-         ·rcases step53 p (342) with Z80|Z80
-          ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,un,ay,ie,high.eq,Z0,Z10,Z31,Z40,Z50,Z70]
-          ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,un,ay,ie,high.eq,Z0,Z10,Z40,Z60,Z70,Z80]
-         ·rcases ubV hb0 (by decide) (3) with Z80|Z80
-          ·rcases ubS h.q.hp (by decide) (12) with Z90|Z90
-           ·linarith only[h.q.hc,h.q.hv.1,h.bi,un,ya,ie,high.eq,high.w5,Z0,Z10,Z31,Z50,Z70,Z90]
-           ·rcases ubS h.modT (by decide) (1) with Z100|Z100
-            ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,un,ay,ie,high.eq,high.w5,Z0,Z10,Z31,Z90,Z100]
-            ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,un,ay,ie,high.eq,high.w5,Z0,Z10,Z31,Z50,Z90]
-          ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,un,ya,ie,high.eq,high.w5,Z10,Z31,Z50,Z70,Z80]
-       ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (2) with Z60|Z60
-        ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.pay.floor,un,ay,ie,high.eq,Z0,Z10,Z40,Z50,Z60]
-        ·rcases ubS h.q.hp (by decide) (12) with Z70|Z70
-         ·rcases step53 e (0) with Z80|Z80
-          ·linarith only[h.q.hv.1,ya,hg,ie,high.eq,high.w5,Z60,Z70,Z80]
-          ·linarith only[h.q.hc,h.q.hi,h.q.hv.2,h.bi,h.pay.floor,un,high.eq,high.w5,Z0,Z10,Z31,Z40,Z60,Z80]
-         ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (4) with Z80|Z80
-          ·linarith only[h.q.hc,h.q.he.1,h.q.hv.1,h.bi,h.pay.floor,un,ay,ie,high.eq,high.w5,Z0,Z10,Z50,Z70]
-          ·rcases ubS h.q.hp (by decide) (13) with Z90|Z90
-           ·rcases ubS h.modT (by decide) (11) with Z100|Z100
-            ·linarith only[h.q.hc,h.q.hv.1,h.bi,un,ya,ie,high.eq,high.w5,Z0,Z10,Z31,Z80,Z90,Z100]
-            ·linarith only[h.q.hc,h.bi,h.pay.pos,h.pay.floor,un,ya,ie,high.eq,high.w5,Z0,Z10,Z80,Z90,Z100]
-           ·linarith only[h.q.hc,h.q.he.1,h.q.hv.1,h.bi,h.pay.floor,un,ay,ie,high.eq,high.w5,Z0,Z10,Z50,Z90]
-    ·rcases ubS h.q.hp (by decide) (10) with Z30|Z30
-     ·rcases step53 b (0) with Z40|Z40
-      ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,un,ut,yn,ie,high.eq,high.w2,Z0,Z10,Z23,Z30,Z40]
-      ·rcases step53 p (53) with Z50|Z50
-       ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,high.eq,Z0,Z10,Z21,Z23,Z30,Z50]
-       ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.q.ha,h.bi,un,ut,yn,hg,high.w2,Z0,Z21,Z30,Z50]
-     ·rcases h.ueM high.toHigh53 with ⟨Z40,Z41⟩|Z40|⟨Z40,Z41,Z42,Z43⟩|⟨Z40,Z41,Z42,Z43⟩
-      ·linarith only[Z20,Z40]
-      ·rcases step53 p (79) with Z50|Z50
-       ·linarith only[h.q.hc,h.q.hv.1,h.bi,un,ut,yn,ie,high.eq,Z0,Z10,Z23,Z30,Z40,Z50]
-       ·linarith only[h.q.hc,h.q.hi,h.bi,un,ut,yn,ie,high.eq,Z0,Z10,Z21,Z30,Z40,Z50]
-      ·rcases ubS h.q.hp (by decide) (11) with Z50|Z50
-       ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (0) with Z60|Z60
-        ·linarith only[ay,Z41,Z60]
-        ·rcases step53 i (0) with Z70|Z70
-         ·linarith only[h.q.hc,h.q.hv.1,h.bi,un,ut,hg,high.eq,Z0,Z22,Z41,Z43,Z50,Z60,Z70]
-         ·linarith only[h.q.hc,h.q.hv.2,h.bi,un,ut,ie,high.eq,Z0,Z10,Z21,Z30,Z43,Z60,Z70]
-       ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (1) with Z60|Z60
-        ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,un,ut,ay,ie,high.eq,Z0,Z10,Z43,Z50,Z60]
-        ·linarith only[h.q.hc,h.q.hi,h.bi,un,ut,ie,high.eq,Z0,Z10,Z21,Z22,Z43,Z50,Z60]
-      ·rcases ubS h.q.hp (by decide) (11) with Z50|Z50
-       ·linarith only[h.q.hc,h.bi,un,ut,ay,ie,high.eq,Z0,Z10,Z21,Z22,Z41,Z43,Z50]
-       ·linarith only[h.q.hc,h.q.hi,h.bi,un,ut,ay,ie,high.eq,Z0,Z10,Z21,Z22,Z43,Z50]
-    ·rcases h.ueM high.toHigh53 with ⟨Z30,Z31⟩|Z30|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33⟩
-     ·linarith only[Z20,Z30]
-     ·rcases ubS h.q.hp (by decide) (10) with Z40|Z40
-      ·linarith only[h.q.he.2,h.q.ha,hg,high.eq,high.w2,lm,Z21,Z40]
-      ·linarith only[h.q.hi,high.eq,high.w2,Z10,Z21,Z22,Z30,Z40]
-     ·linarith only[h.q.hc,h.q.hi,h.bi,un,ut,ay,ie,high.eq,Z0,Z10,Z21,Z31,Z32,Z33]
-     ·rcases step53 p (54) with Z40|Z40
-      ·rcases high.step66 (2) h.q.hi h.q.he.1 h.pay.pole.1 with Z50|Z50|Z50
-       ·rcases ubS h.q.hp (by decide) (13) with Z60|Z60
-        ·rcases ubS h.q.hp (by decide) (12) with Z70|Z70
-         ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (2) with Z80|Z80
-          ·rcases ubS h.q.hp (by decide) (11) with Z90|Z90
-           ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (1) with Z100|Z100
-            ·rcases ubS h.q.hp (by decide) (10) with Z110|Z110
-             ·linarith only[h.q.he.2,h.q.hv.2,hg,lm,Z21,Z31,Z110]
-             ·rcases step53 i (0) with Z120|Z120
-              ·rcases h.vCases with Z130|⟨Z130,Z131,Z132,Z133,Z134,Z135⟩
-               ·linarith only[h.q.he.2,ay,high.eq,high.w5,Z0,Z10,Z33,Z40,Z100,Z120,Z130]
-               ·linarith only[Z31,Z131]
-              ·linarith only[h.q.he.2,h.q.hv.2,Z21,Z120]
-            ·linarith only[h.q.he.2,h.q.hv.2,ya,hg,lm,Z21,Z90,Z100]
-           ·linarith only[h.q.hi,ay,ie,high.eq,Z0,Z10,Z21,Z33,Z40,Z80,Z90]
-          ·rcases ubS h.q.hp (by decide) (11) with Z90|Z90
-           ·linarith only[h.q.he.2,h.q.hv.2,ya,hg,lm,Z21,Z80,Z90]
-           ·rcases step53 i (0) with Z100|Z100
-            ·rcases step53 e (0) with Z110|Z110
-             ·linarith only[h.q.hi,ie,Z21,Z110]
-             ·rcases step53 k (27) with Z120|Z120
-              ·linarith only[high.w5,Z0,Z10,Z90,Z100,Z110,Z120]
-              ·rcases h.vCases with Z130|⟨Z130,Z131,Z132,Z133,Z134,Z135⟩
-               ·linarith only[h.q.hc,h.q.he.2,h.bi,un,high.eq,Z10,Z20,Z33,Z50,Z70,Z80,Z100,Z120,Z130]
-               ·linarith only[ya,Z80,Z131]
-            ·linarith only[h.q.he.2,h.q.hv.2,Z21,Z100]
-         ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (4) with Z80|Z80
-          ·rcases h.vCases with Z90|⟨Z90,Z91,Z92,Z93,Z94,Z95⟩
-           ·linarith only[h.q.hc,h.q.hi,h.bi,un,ut,ay,high.eq,Z0,Z10,Z21,Z33,Z70,Z80,Z90]
-           ·linarith only[high.eq,high.w2,Z0,Z10,Z20,Z21,Z33,Z40,Z50,Z70,Z91]
-          ·rcases step53 i (0) with Z90|Z90
-           ·rcases step53 e (0) with Z100|Z100
-            ·linarith only[ya,hg,ie,high.eq,Z20,Z21,Z50,Z60,Z80,Z100]
-            ·rcases step53 k (27) with Z110|Z110
-             ·linarith only[high.w5,Z0,Z10,Z70,Z90,Z100,Z110]
-             ·rcases ubV hb0 (by decide) (3) with Z120|Z120
-              ·rcases h.vCases with Z130|⟨Z130,Z131,Z132,Z133,Z134,Z135⟩
-               ·linarith only[h.q.hc,h.b0,h.bi,h.pay.floor,un,ut,ya,hg,Z60,Z80,Z100,Z110,Z120,Z130]
-               ·linarith only[ya,Z80,Z131]
-              ·linarith only[h.q.he.2,h.q.hv.2,high.w5,lm,Z10,Z33,Z40,Z60,Z90,Z120]
-           ·linarith only[h.q.he.2,h.q.hv.2,Z21,Z90]
-        ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (6) with Z70|Z70
-         ·rcases step53 e (0) with Z80|Z80
-          ·linarith only[h.q.hi,ie,Z21,Z80]
-          ·linarith only[h.q.hc,h.q.hi,h.bi,h.pay.floor,un,ut,uv,ay,high.eq,Z0,Z10,Z60,Z70,Z80]
-         ·rcases ubS h.q.hp (by decide) (14) with Z80|Z80
-          ·rcases step53 i (0) with Z90|Z90
-           ·linarith only[h.q.he.2,ya,hg,high.eq,high.w5,Z70,Z80,Z90]
-           ·linarith only[h.q.he.2,h.q.hv.2,Z21,Z90]
-          ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (8) with Z90|Z90
-           ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (7) with Z100|Z100
-            ·linarith only[h.q.hc,h.q.hi,h.bi,h.pay.floor,un,ut,ay,ie,high.eq,Z0,Z10,Z21,Z80,Z100]
-            ·rcases step53 i (0) with Z110|Z110
-             ·rcases step53 e (0) with Z120|Z120
-              ·linarith only[h.q.hi,ie,Z21,Z120]
-              ·linarith only[h.q.hc,h.q.hv.2,h.b0,h.bi,h.pay.floor,un,ut,ay,high.eq,Z0,Z10,Z80,Z90,Z120]
-             ·linarith only[h.q.he.2,h.q.hv.2,Z21,Z110]
-           ·rcases h.vCases with Z100|⟨Z100,Z101,Z102,Z103,Z104,Z105⟩
-            ·linarith only[h.q.hc,h.bi,h.pay.pos,h.pay.floor,un,ut,ya,high.eq,high.w5,Z0,Z10,Z21,Z90,Z100]
-            ·linarith only[ya,Z90,Z101]
-       ·rcases high.step66 (0) h.q.hi h.q.he.1 h.pay.pole.1 with Z60|Z60|Z60
-        ·rcases ubS h.q.hp (by decide) (12) with Z70|Z70
-         ·rcases ubS h.q.hp (by decide) (11) with Z80|Z80
-          ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (0) with Z90|Z90
-           ·linarith only[ay,Z31,Z90]
-           ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (1) with Z100|Z100
-            ·rcases step53 i (0) with Z110|Z110
-             ·rcases h.vCases with Z120|⟨Z120,Z121,Z122,Z123,Z124,Z125⟩
-              ·linarith only[h.q.he.2,ay,high.eq,high.w5,Z0,Z10,Z33,Z40,Z100,Z110,Z120]
-              ·linarith only[Z31,Z121]
-             ·linarith only[h.q.he.2,h.q.hv.2,Z21,Z110]
-            ·linarith only[h.q.he.2,h.q.hv.2,ya,hg,lm,Z21,Z80,Z100]
-          ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (2) with Z90|Z90
-           ·linarith only[h.q.hi,ay,ie,high.eq,Z0,Z10,Z21,Z33,Z40,Z80,Z90]
-           ·rcases step53 e (0) with Z100|Z100
-            ·linarith only[h.q.hi,ie,Z21,Z100]
-            ·rcases step53 i (0) with Z110|Z110
-             ·rcases step53 k (27) with Z120|Z120
-              ·linarith only[high.w5,Z0,Z10,Z80,Z100,Z110,Z120]
-              ·rcases h.vCases with Z130|⟨Z130,Z131,Z132,Z133,Z134,Z135⟩
-               ·linarith only[h.q.hc,h.q.he.2,h.bi,un,high.eq,Z10,Z20,Z33,Z60,Z70,Z90,Z110,Z120,Z130]
-               ·linarith only[ya,Z90,Z131]
-             ·linarith only[h.q.he.2,h.q.hv.2,Z21,Z110]
-         ·linarith only[h.q.hi,ie,high.eq,Z0,Z10,Z21,Z33,Z40,Z50,Z70]
-        ·linarith only[Z31,Z60]
-        ·rcases ubS h.q.hp (by decide) (12) with Z70|Z70
-         ·rcases ubS h.q.hp (by decide) (11) with Z80|Z80
-          ·linarith only[h.q.he.2,h.q.hv.2,hg,lm,Z21,Z60,Z80]
-          ·rcases high.step66 (1) h.q.hi h.q.he.1 h.pay.pole.1 with Z90|Z90|Z90
-           ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (2) with Z100|Z100
-            ·linarith only[h.q.hi,ay,ie,high.eq,Z0,Z10,Z21,Z33,Z40,Z80,Z100]
-            ·rcases step53 i (0) with Z110|Z110
-             ·rcases step53 e (0) with Z120|Z120
-              ·linarith only[h.q.hi,ie,Z21,Z120]
-              ·rcases step53 k (27) with Z130|Z130
-               ·linarith only[high.w5,Z0,Z10,Z80,Z110,Z120,Z130]
-               ·rcases h.vCases with Z140|⟨Z140,Z141,Z142,Z143,Z144,Z145⟩
-                ·linarith only[h.q.hc,h.q.he.2,h.bi,un,high.eq,Z10,Z20,Z33,Z70,Z90,Z100,Z110,Z130,Z140]
-                ·linarith only[ya,Z100,Z141]
-             ·linarith only[h.q.he.2,h.q.hv.2,Z21,Z110]
-           ·linarith only[h.q.hi,ie,high.eq,Z0,Z10,Z21,Z33,Z40,Z80,Z90]
-           ·linarith only[h.q.he.2,h.q.hv.2,hg,high.eq,high.w5,Z21,Z70,Z90]
-         ·linarith only[h.q.hi,ie,high.eq,Z0,Z10,Z21,Z33,Z40,Z50,Z70]
-       ·rcases ubS h.q.hp (by decide) (13) with Z60|Z60
-        ·linarith only[h.q.he.2,h.q.hv.2,hg,high.eq,high.w5,Z21,Z50,Z60]
-        ·rcases high.step66 (3) h.q.hi h.q.he.1 h.pay.pole.1 with Z70|Z70|Z70
-         ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (6) with Z80|Z80
-          ·rcases h.vCases with Z90|⟨Z90,Z91,Z92,Z93,Z94,Z95⟩
-           ·linarith only[h.q.hc,h.q.hi,h.bi,h.pay.floor,un,ut,ay,high.eq,Z0,Z10,Z21,Z60,Z80,Z90]
-           ·linarith only[Z50,Z91]
-          ·rcases ubS h.q.hp (by decide) (14) with Z90|Z90
-           ·rcases step53 i (0) with Z100|Z100
-            ·linarith only[h.q.he.2,ya,hg,high.eq,high.w5,Z80,Z90,Z100]
-            ·linarith only[h.q.he.2,h.q.hv.2,Z21,Z100]
-           ·rcases h.vCases with Z100|⟨Z100,Z101,Z102,Z103,Z104,Z105⟩
-            ·linarith only[h.q.hc,h.bi,h.pay.pos,h.pay.floor,un,ut,ay,high.eq,high.w5,Z0,Z10,Z21,Z90,Z100]
-            ·linarith only[Z50,Z101]
-         ·linarith only[h.q.hc,h.q.hi,h.bi,h.pay.floor,un,ut,ay,ie,high.eq,Z0,Z10,Z21,Z60,Z70]
-         ·rcases ubS h.q.hp (by decide) (14) with Z80|Z80
-          ·linarith only[h.q.he.2,h.q.hv.2,hg,high.eq,high.w5,Z21,Z70,Z80]
-          ·rcases high.step66 (4) h.q.hi h.q.he.1 h.pay.pole.1 with Z90|Z90|Z90
-           ·rcases h.vCases with Z100|⟨Z100,Z101,Z102,Z103,Z104,Z105⟩
-            ·linarith only[h.q.hc,h.bi,h.pay.pos,h.pay.floor,un,ut,ay,high.eq,high.w5,Z0,Z10,Z21,Z80,Z100]
-            ·linarith only[Z70,Z101]
-           ·linarith only[h.q.hc,h.q.hi,h.bi,h.pay.floor,un,ut,ay,ie,high.eq,Z0,Z10,Z21,Z80,Z90]
-           ·rcases ubS h.q.hp (by decide) (15) with Z100|Z100
-            ·linarith only[h.q.he.2,h.q.hv.2,hg,high.eq,high.w5,Z21,Z90,Z100]
-            ·rcases h.vCases with Z110|⟨Z110,Z111,Z112,Z113,Z114,Z115⟩
-             ·linarith only[h.q.hc,h.bi,h.pay.pos,h.pay.floor,un,ut,ay,high.eq,high.w5,Z0,Z10,Z21,Z100,Z110]
-             ·linarith only[Z90,Z111]
-      ·rcases high.step66 (0) h.q.hi h.q.he.1 h.pay.pole.1 with Z50|Z50|Z50
-       ·rcases ubS h.q.hp (by decide) (11) with Z60|Z60
-        ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (0) with Z70|Z70
-         ·linarith only[ay,Z31,Z70]
-         ·rcases step53 i (0) with Z80|Z80
-          ·rcases step53 e (0) with Z90|Z90
-           ·linarith only[h.q.hi,hg,high.eq,high.w2,Z21,Z31,Z60,Z90]
-           ·rcases ubS h.q.hp (by decide) (10) with Z100|Z100
-            ·linarith only[h.q.he.2,hg,lm,Z31,Z80,Z100]
-            ·rcases h.vCases with Z110|⟨Z110,Z111,Z112,Z113,Z114,Z115⟩
-             ·linarith only[h.q.hc,h.bi,un,Z0,Z10,Z20,Z40,Z50,Z70,Z80,Z90,Z100,Z110]
-             ·linarith only[Z31,Z111]
-          ·linarith only[h.q.he.2,h.q.hv.2,Z21,Z80]
-        ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (2) with Z70|Z70
-         ·linarith only[h.q.hc,h.q.hi,h.bi,un,ut,ay,ie,high.eq,Z0,Z10,Z21,Z33,Z60,Z70]
-         ·rcases step53 e (0) with Z80|Z80
-          ·linarith only[h.q.hi,ie,Z21,Z80]
-          ·rcases h.vCases with Z90|⟨Z90,Z91,Z92,Z93,Z94,Z95⟩
-           ·linarith only[h.q.hc,h.bi,un,ut,ay,high.eq,high.w5,Z0,Z10,Z21,Z40,Z60,Z80,Z90]
-           ·linarith only[ya,Z70,Z91]
-       ·linarith only[Z31,Z50]
-       ·rcases ubS h.q.hp (by decide) (11) with Z60|Z60
-        ·linarith only[h.q.he.2,h.q.hv.2,hg,lm,Z21,Z50,Z60]
-        ·rcases high.step66 (1) h.q.hi h.q.he.1 h.pay.pole.1 with Z70|Z70|Z70
-         ·rcases h.vCases with Z80|⟨Z80,Z81,Z82,Z83,Z84,Z85⟩
-          ·linarith only[h.q.hc,h.q.hi,h.bi,un,ay,high.eq,Z0,Z10,Z20,Z21,Z40,Z60,Z70,Z80]
-          ·linarith only[Z50,Z81]
-         ·linarith only[h.q.hi,ie,high.eq,Z10,Z22,Z60,Z70]
-         ·rcases ubS h.q.hp (by decide) (12) with Z80|Z80
-          ·linarith only[h.q.he.2,h.q.hv.2,hg,high.eq,high.w5,Z21,Z70,Z80]
-          ·rcases h.vCases with Z90|⟨Z90,Z91,Z92,Z93,Z94,Z95⟩
-           ·linarith only[h.q.hc,h.q.hi,h.bi,un,ut,ay,high.eq,high.w5,Z0,Z10,Z21,Z40,Z80,Z90]
-           ·linarith only[Z70,Z91]
-    ·rcases ubS h.q.hp (by decide) (11) with Z30|Z30
-     ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (0) with Z40|Z40
-      ·linarith only[h.q.hv.1,ay,ie,high.eq,lm,Z21,Z40]
-      ·rcases step53 i (0) with Z50|Z50
-       ·linarith only[ya,hg,high.eq,lm,Z21,Z30,Z40,Z50]
-       ·linarith only[h.q.hc,h.q.hv.1,h.bi,un,ut,ay,ie,high.eq,high.w5,lm,Z0,Z10,Z23,Z50]
-     ·rcases high.step66 (1) h.q.hi h.q.he.1 h.pay.pole.1 with Z40|Z40|Z40
-      ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (1) with Z50|Z50
-       ·linarith only[h.q.he.1,ay,high.eq,Z10,Z21,Z30,Z50]
-       ·linarith only[h.q.hc,h.q.hv.1,h.bi,un,ay,ie,high.eq,high.w5,Z0,Z10,Z20,Z23,Z30,Z40]
-      ·linarith only[h.q.he.1,high.eq,Z10,Z21,Z30,Z40]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hv.1,h.bi,un,ut,ay,ie,high.eq,high.w5,Z0,Z10,Z23,Z40]
-    ·rcases high.step66 (0) h.q.hi h.q.he.1 h.pay.pole.1 with Z30|Z30|Z30
-     ·linarith only[h.q.hc,h.q.hv.1,h.bi,un,ay,ie,high.eq,high.w5,lm,Z0,Z10,Z20,Z23,Z30]
-     ·linarith only[h.q.hv.1,ie,high.eq,lm,Z21,Z30]
-     ·linarith only[h.q.hc,h.q.he.1,h.q.hv.1,h.bi,un,ut,ay,ie,high.eq,high.w5,Z0,Z10,Z23,Z30]
-   ·linarith only[h.q.he.1,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,yn,high.eq,lm,la,Z10,Z11]
-   ·rcases ubV hb0 (by decide) (7) with Z20|Z20
-    ·linarith only[h.q.he.1,h.q.hi,h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,yn,cm,high.eq,la,Z10,Z20]
-    ·rcases h.ueM high.toHigh53 with ⟨Z30,Z31⟩|Z30|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33⟩
-     ·rcases ubS h.modT (by decide) (0) with Z40|Z40
-      ·rcases ubV hb0 (by decide) (8) with Z50|Z50
-       ·linarith only[h.q.he.1,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,av,ay,cm,high.eq,Z10,Z30,Z40,Z50]
-       ·linarith only[h.q.he.1,h.q.hv.1,h.bi,um,ay,cm,ie,high.eq,high.w5,lm,Z10,Z31,Z40,Z50]
-      ·linarith only[h.q.he.1,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,un,yn,cm,high.eq,high.w2,lm,Z10,Z40]
-     ·rcases h.ubv high.toHigh53 with ⟨Z40,Z41⟩|⟨Z40,Z41,Z42,Z43⟩|⟨Z40,Z41,Z42,Z43⟩|⟨Z40,Z41,Z42,Z43,Z44⟩|⟨Z40,Z41,Z42,Z43,Z44⟩
-      ·rcases ubS h.modT (by decide) (0) with Z50|Z50
-       ·linarith only[h.q.hv.1,av,Z30,Z40,Z50]
-       ·linarith only[h.q.he.1,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,un,yn,cm,high.eq,lm,la,Z10,Z50]
-      ·rcases ubV hb0 (by decide) (8) with Z50|Z50
-       ·linarith only[h.q.he.1,h.q.hv.1,h.q.ha,h.b0,h.bi,h.so,h.pay.pos,un,ut,yn,cm,lm,Z10,Z50]
-       ·linarith only[h.q.hi,h.q.hv.1,h.q.ha,h.bi,un,ut,yn,cm,high.eq,high.w2,Z10,Z41,Z43,Z50]
-      ·rcases ubS h.q.hp (by decide) (31) with Z50|Z50
-       ·linarith only[h.q.he.2,h.q.ha,high.eq,high.w2,lm,Z10,Z41,Z50]
-       ·linarith only[h.q.hi,h.bi,h.so,h.pay.pos,un,ut,yn,cm,high.eq,high.w2,lm,Z10,Z41,Z50]
-      ·linarith only[h.q.hv.1,ie,high.eq,lm,Z30,Z41]
-      ·linarith only[h.q.hv.1,ie,high.eq,lm,Z30,Z41]
-     ·rcases high.step66 (0) h.q.hi h.q.he.1 h.pay.pole.1 with Z40|Z40|Z40
-      ·rcases h.ubv high.toHigh53 with ⟨Z50,Z51⟩|⟨Z50,Z51,Z52,Z53⟩|⟨Z50,Z51,Z52,Z53⟩|⟨Z50,Z51,Z52,Z53,Z54⟩|⟨Z50,Z51,Z52,Z53,Z54⟩
-       ·linarith only[Z30,Z50]
-       ·rcases ubS h.q.hp (by decide) (32) with Z60|Z60
-        ·linarith only[h.bi,h.pay.pos,un,ut,ay,cm,ie,high.eq,Z10,Z20,Z31,Z32,Z51,Z60]
-        ·linarith only[h.q.hi,h.bi,h.so,h.pay.pos,un,ut,ay,cm,ie,high.eq,Z10,Z20,Z51,Z60]
-       ·linarith only[h.b0,h.bi,h.so,h.pay.pos,un,ut,ay,cm,ie,high.eq,Z10,Z31,Z32,Z51]
-       ·rcases ubV hb0 (by decide) (8) with Z60|Z60
-        ·linarith only[h.q.he.1,h.q.hv.1,h.b0,h.so,h.pay.pos,un,ut,ay,cm,ie,high.eq,Z10,Z51,Z60]
-        ·linarith only[h.q.hv.1,h.bi,un,ay,cm,ie,high.eq,Z10,Z30,Z32,Z40,Z51,Z53,Z60]
-       ·rcases ubS h.q.hp (by decide) (33) with Z60|Z60
-        ·rcases ubV hb0 (by decide) (8) with Z70|Z70
-         ·linarith only[h.q.hv.1,h.b0,h.so,ie,high.eq,Z10,Z32,Z51,Z60,Z70]
-         ·linarith only[h.q.hv.1,h.bi,un,ay,cm,ie,high.eq,Z10,Z30,Z32,Z40,Z51,Z53,Z70]
-        ·linarith only[h.q.he.1,h.q.hv.1,h.bi,un,ut,ay,cm,ie,high.eq,Z10,Z20,Z32,Z53,Z60]
-      ·linarith only[Z31,Z40]
-      ·rcases ubV hb0 (by decide) (8) with Z50|Z50
-       ·rcases h.ubv high.toHigh53 with ⟨Z60,Z61⟩|⟨Z60,Z61,Z62,Z63⟩|⟨Z60,Z61,Z62,Z63⟩|⟨Z60,Z61,Z62,Z63,Z64⟩|⟨Z60,Z61,Z62,Z63,Z64⟩
-        ·linarith only[Z30,Z60]
-        ·rcases ubS h.q.hp (by decide) (33) with Z70|Z70
-         ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (1) with Z80|Z80
-          ·linarith only[ay,Z40,Z80]
-          ·linarith only[h.bi,h.pay.pos,un,ut,cm,ie,high.eq,Z10,Z20,Z32,Z40,Z61,Z70,Z80]
-         ·linarith only[h.b0,h.bi,h.pay.pos,un,ut,ay,cm,ie,high.eq,Z10,Z20,Z32,Z61,Z70]
-        ·linarith only[h.b0,h.bi,h.pay.pos,un,ut,ay,cm,ie,high.eq,Z10,Z20,Z32,Z40,Z61]
-        ·linarith only[h.q.he.1,h.q.hv.1,h.b0,h.so,h.pay.pos,un,ut,ay,cm,ie,high.eq,Z10,Z50,Z61]
-        ·rcases ubS h.q.hp (by decide) (33) with Z70|Z70
-         ·linarith only[h.q.hv.1,ie,high.eq,Z10,Z32,Z40,Z61,Z70]
-         ·linarith only[h.q.he.1,h.q.hv.1,h.bi,un,ut,ay,cm,ie,high.eq,Z10,Z20,Z32,Z63,Z70]
-       ·linarith only[h.q.he.1,h.q.hv.1,h.bi,un,ut,ay,cm,ie,high.eq,Z10,Z32,Z33,Z40,Z50]
-     ·rcases high.step66 (0) h.q.hi h.q.he.1 h.pay.pole.1 with Z40|Z40|Z40
-      ·rcases h.ubv high.toHigh53 with ⟨Z50,Z51⟩|⟨Z50,Z51,Z52,Z53⟩|⟨Z50,Z51,Z52,Z53⟩|⟨Z50,Z51,Z52,Z53,Z54⟩|⟨Z50,Z51,Z52,Z53,Z54⟩
-       ·linarith only[Z30,Z50]
-       ·rcases ubS h.q.hp (by decide) (32) with Z60|Z60
-        ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (0) with Z70|Z70
-         ·linarith only[ay,Z31,Z70]
-         ·linarith only[h.bi,h.pay.pos,un,ut,cm,ie,high.eq,Z10,Z20,Z31,Z51,Z52,Z60,Z70]
-        ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (1) with Z70|Z70
-         ·linarith only[h.q.hi,ay,ie,high.eq,Z10,Z32,Z60,Z70]
-         ·linarith only[h.b0,h.bi,h.so,h.pay.pos,un,ut,ya,cm,ie,high.eq,Z10,Z32,Z51,Z70]
-       ·linarith only[h.b0,h.bi,h.so,h.pay.pos,un,ay,cm,high.eq,high.w2,Z10,Z30,Z31,Z40,Z51]
-       ·rcases ubV hb0 (by decide) (8) with Z60|Z60
-        ·linarith only[h.q.hv.1,h.b0,h.so,h.pay.pos,un,ut,ay,cm,ie,high.eq,Z10,Z32,Z51,Z60]
-        ·linarith only[h.q.hv.1,h.bi,un,ay,cm,ie,high.eq,high.w5,lm,Z10,Z30,Z40,Z53,Z60]
-       ·rcases ubV hb0 (by decide) (8) with Z60|Z60
-        ·linarith only[h.q.hv.1,h.b0,h.so,h.pay.pos,un,ut,ay,cm,ie,high.eq,Z10,Z32,Z51,Z60]
-        ·linarith only[h.q.hv.1,h.bi,un,ay,cm,ie,high.eq,high.w5,lm,Z10,Z30,Z40,Z53,Z60]
-      ·linarith only[Z31,Z40]
-      ·linarith only[h.q.he.1,h.q.hv.1,h.b0,h.bi,h.so,h.pay.pos,un,ut,ay,cm,high.w5,lm,Z10,Z40]
-   ·rcases h.ubv high.toHigh53 with ⟨Z20,Z21⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23,Z24⟩|⟨Z20,Z21,Z22,Z23,Z24⟩
-    ·rcases ubV hb0 (by decide) (13) with Z30|Z30
-     ·linarith only[h.q.he.1,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,un,yn,high.eq,lm,la,Z11,Z20,Z30]
-     ·linarith only[h.q.he.1,h.q.hi,h.bi,h.so,h.pay.pos,un,yn,cm,ie,high.eq,lm,la,Z20,Z30]
-    ·rcases ubV hb0 (by decide) (13) with Z30|Z30
-     ·linarith only[h.q.he.1,h.q.hv.1,h.q.ha,h.b0,h.bi,h.so,h.pay.pos,un,ut,yn,high.eq,Z11,Z21,Z30]
-     ·linarith only[h.q.he.1,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,un,ut,yn,cm,high.eq,high.w2,Z21,Z30]
-    ·rcases ubV hb0 (by decide) (13) with Z30|Z30
-     ·linarith only[h.q.hv.1,h.b0,h.bi,h.so,h.pay.pos,un,ut,yn,high.eq,lm,la,Z11,Z21,Z30]
-     ·linarith only[h.b0,h.bi,h.so,h.pay.pos,un,ut,yn,cm,high.eq,high.w2,lm,la,Z21,Z30]
-    ·rcases high.step66 (0) h.q.hi h.q.he.1 h.pay.pole.1 with Z30|Z30|Z30
-     ·linarith only[h.q.hv.1,h.bi,h.so,h.pay.pos,un,ay,cm,ie,high.eq,lm,Z11,Z20,Z21,Z30]
-     ·linarith only[h.q.hv.1,ie,high.eq,lm,Z21,Z30]
-     ·linarith only[h.q.he.1,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,un,ut,ay,cm,high.w5,lm,Z11,Z30]
-    ·linarith only[h.q.he.1,h.q.hv.1,h.bi,h.so,h.pay.pos,un,ut,ay,cm,ie,high.eq,lm,Z11,Z21]
-end ProximityPrize.SubmissionBinaryLower.ube.ubf
-end
+private abbrev T0 (g:ℤ) (z:Site74) (d:Line53):=d.total g z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr
+end ProximityPrize.SubmissionBinaryLower.uga.Frame
 namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
 open Lean (RArray)
 open FQ RationalRows ube.ubf
 set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
-theorem LF5268 (z:Site74) (pay:∀ (d:Line53),ub6 .even 32 d → 0≤d.total 32 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F5268 z:=by
- have h:=pay ⟨17178748,12111429,-10545416,5620871,6458650,-11572386,-7364018,325971,2648636,18951426,285021,-167538,120,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨by decide,by decide,cast75xu58k21⟩⟩
- change (7721606709248+((-570042)*z.back+((-5297272)*z.cr+(50128820*z.db+(47177500*z.dt+(24159042*z.du+((-37902852)*z.joint+((-5620871)*z.x10+((-14728036)*z.x14+(10227472*z.x15+((-12917300)*z.x17+(7363898*z.x18+((-40736142)*z.x19+(651942*z.x27+((-34357496)*z.x4+((-24222858)*z.x5+(21090832*z.x6+(-651942)*z.x8)))))))))))))))))≤0
+theorem LF6046 (z:Site74) (pay:∀ (d:Line53),ub6 .p 256 d → 0≤T0 256 z d):F6046 z:=by
+ have h:=pay ⟨30514421,25004712,-31630763,6234493,19328653,-25563006,-6344924,0,2014231,30940506,638587,2163947,-9067071,0,336867,686033,943604⟩ ⟨by decide,by decide,by decide,cast76xa467k4⟩
+ dsimp only [F6046,holds,coords,R6046,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/1*h
 end ProximityPrize.SubmissionBinaryLower.uga.Frame
@@ -736,310 +116,7 @@ section
 set_option maxHeartbeats 95000000
 set_option maxRecDepth 7600
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
-theorem jet75d296k146:JRulesB72 .d .psi 256 ⟨2797466046,2727791061,-2226433684,410609680,1429818626,-1840428166,-277554577,0,4000000010,4000000010,46449991,576131994,-834384455,211338306,77777441,90590,24923133⟩ 49748594 101637:=by
- constructor
- ·intro k r e w a H c b v i p T u z L xT yT yW yJ h lev hb0 hz cost mix jet _ _ _
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  simp only[Zero,ubq,psiSpec] at mix
-  change Zero45 _ _ _ _ _ at cost
-  simp only[Zero,urn,dSpec] at jet
-  rcases cost with ⟨z0x0,z0x1,z0x2,z0x3⟩|⟨z0x0,z0x1⟩|⟨z0x0,z0x1⟩|⟨z0x0,z0x1⟩|⟨z0x0,z0x1⟩
-  ·have yj:0≤yJ:=by clear * - jet z0x0 h;have:=h.cz;omega
-   rcases uqn (mix) z0x0 (by decide) with ⟨Z10,Z11,Z12,Z13⟩|⟨Z10,Z11,Z12,Z13,Z14⟩
-   ·rcases ubS h.q.hp (by decide) (10) with Z20|Z20
-    ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (0) with Z30|Z30
-     ·rcases h.ucJ with ⟨Z40,Z41⟩|⟨Z40,Z41⟩|⟨Z40,Z41,Z42,Z43⟩|⟨Z40,Z41,Z42,Z43⟩|⟨Z40,Z41,Z42,Z43⟩|⟨Z40,Z41,Z42,Z43⟩|⟨Z40,Z41,Z42,Z43⟩
-      ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.he.1,h.q.hi,h.bi,h.cz,h.pay.pos,un,ue,ezr,erz,z0x0,z0x1,z0x2,z0x3,Z13,yj,Z40]
-      ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hi,h.q.hv.1,h.q.hs,h.bi,h.cz,h.pay.pos,un,ut,ezr,erz,z0x0,z0x1,z0x2,z0x3,Z13,yj]
-      ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hi,h.bi,h.cz,h.pay.pos,ut,ay,ez,erz,z0x0,z0x1,z0x2,z0x3,Z13,yj,Z30,Z40,Z41,Z42]
-      ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hi,h.bi,h.cz,h.pay.pos,ut,ay,ez,erz,z0x0,z0x1,z0x2,z0x3,Z13,yj,Z30,Z40,Z41,Z42]
-      ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hi,h.bi,h.cz,h.pay.pos,ut,ay,ez,erz,z0x0,z0x1,z0x2,z0x3,Z13,yj,Z30,Z40,Z41,Z42]
-      ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hi,h.bi,h.cz,ut,ay,ez,erz,z0x0,z0x1,z0x2,z0x3,Z13,yj,Z30,Z40,Z41,Z42,Z43]
-      ·rcases ubS h.q.hp (by decide) (0) with Z50|Z50
-       ·linarith only[le_max_right (T-2) 0,h.q.he.2,z0x0,Z41,Z42,Z50]
-       ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hi,h.bi,h.cz,un,ut,ay,ezr,kz,z0x0,z0x1,z0x2,z0x3,Z13,yj,Z30,Z41,Z43,Z50]
-     ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hi,h.q.hv.1,h.bi,h.cz,h.pay.pos,h.pay.pole.1,h.limit,un,ya,ezr,erz,z0x0,z0x1,z0x2,z0x3,Z13,yj,Z30]
-    ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hi,h.q.hv.2,h.b0,h.so,h.cz,h.pay.floor,ut,uv,ez,az,z0x0,z0x1,z0x2,z0x3,Z13,yj,Z20]
-   ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hi,h.q.hv.1,h.q.hs,h.bi,h.pay.pos,h.pay.pole.1,re,ezr,erz,z0x0,z0x1,z0x2,z0x3,Z13,Z14,yj]
-  ·have yj:-512≤yJ:=by clear * - jet z0x0 h;have:=h.cz;omega
-   rcases uhz (mix) z0x0 (by decide) with ⟨Z10,Z11⟩|⟨Z10,Z11,Z12⟩
-   ·rcases h.noGPay with Z20|⟨Z20,Z21⟩|Z20
-    ·linarith only[le_max_right (T-2) 0,h.q.he.1,h.q.hv.1,h.q.hv.2,h.b0,h.so,az,hz.hw,z0x0,Z20]
-    ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.hv.1,h.bi,h.cz,h.pay.floor,un,ez,ezr,erz,az,hz.hw,z0x0,z0x1,Z11,yj,Z21]
-    ·rcases h.ucJ with ⟨Z30,Z31⟩|⟨Z30,Z31⟩|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33⟩
-     ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.hv.1,h.bi,h.cz,un,ez,ezr,erz,az,hz.hw,z0x0,z0x1,Z11,yj,Z20,Z31]
-     ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.bi,h.cz,h.limit,un,ut,ez,ezr,z0x0,z0x1,Z11,yj,Z20,Z31]
-     ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,Z11,yj,Z30,Z33]
-     ·rcases h.zero67 with Z40|Z40|Z40|⟨Z40,Z41⟩|Z40|Z40|Z40
-      ·linarith only[le_max_right (T-2) 0,Z30,Z40]
-      ·linarith only[le_max_right (T-2) 0,Z31,Z40]
-      ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,Z11,yj,Z30,Z40]
-      ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.hi,h.q.hv.1,h.q.hr,h.bi,h.cz,h.limit,ut,erz,hz.hw,z0x0,z0x1,Z11,yj,Z30,Z41]
-      ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.hi,h.q.hv.1,h.q.hr,h.bi,h.cz,ut,yn,ya,erz,z0x0,z0x1,Z11,yj,Z30,Z33,Z40]
-      ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.bi,h.cz,h.limit,un,ut,ezr,erz,z0x0,z0x1,Z11,yj,Z40]
-      ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,Z11,yj,Z30,Z40]
-     ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.hi,h.q.hv.1,h.bi,h.cz,un,ut,yn,ya,ezr,erz,z0x0,z0x1,Z11,yj,Z32,Z33]
-     ·rcases h.zero67 with Z40|Z40|Z40|⟨Z40,Z41⟩|Z40|Z40|Z40
-      ·linarith only[le_max_right (T-2) 0,Z30,Z40]
-      ·linarith only[le_max_right (T-2) 0,Z31,Z40]
-      ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,Z11,yj,Z30,Z40]
-      ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.hi,h.q.hv.1,h.bi,h.cz,h.limit,un,ut,ezr,erz,hz.hw,z0x0,z0x1,Z11,yj,Z41]
-      ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.bi,h.cz,un,ut,ezr,erz,hz.hw,z0x0,z0x1,Z11,yj,Z33,Z40]
-      ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.bi,h.cz,h.limit,un,ut,ezr,erz,hz.hw,z0x0,z0x1,Z11,yj,Z40]
-      ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.bi,h.cz,h.limit,un,ut,ezr,erz,hz.hw,z0x0,z0x1,Z11,yj,Z40]
-     ·rcases h.zero67 with Z40|Z40|Z40|⟨Z40,Z41⟩|Z40|Z40|Z40
-      ·linarith only[le_max_right (T-2) 0,Z30,Z40]
-      ·linarith only[le_max_right (T-2) 0,Z31,Z40]
-      ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,Z11,yj,Z30,Z40]
-      ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.hi,h.q.hv.1,h.bi,h.cz,h.limit,un,ut,ezr,erz,hz.hw,z0x0,z0x1,Z11,yj,Z41]
-      ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.bi,h.cz,un,ut,ezr,erz,hz.hw,z0x0,z0x1,Z11,yj,Z33,Z40]
-      ·rcases step53 p (1238) with Z50|Z50
-       ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.bi,h.cz,h.limit,un,ut,ezr,erz,hz.hw,z0x0,z0x1,Z11,yj,Z40,Z50]
-       ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.hi,h.q.hv.1,h.bi,h.cz,un,ut,ezr,erz,hz.hw,z0x0,z0x1,Z11,yj,Z50]
-      ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.bi,h.cz,h.limit,un,ut,ezr,erz,hz.hw,z0x0,z0x1,Z11,yj,Z40]
-   ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.hv.1,h.bi,um,ut,rb,ez,ezr,erz,hz.hw,z0x0,z0x1,Z11,Z12,yj]
-  ·have yj:-512≤yJ:=by clear * - jet z0x0 h;have:=h.cz;omega
-   obtain ⟨Z10,Z11⟩:=ugc (mix) z0x0 (by decide)
-   rcases h.noGPay with Z20|⟨Z20,Z21⟩|Z20
-   ·linarith only[le_max_right (T-2) 0,h.q.he.1,h.q.hv.1,h.q.hv.2,h.b0,h.so,az,hz.hw,z0x0,Z20]
-   ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.hv.1,h.bi,h.cz,h.pay.floor,un,ez,ezr,erz,az,hz.hw,z0x0,z0x1,Z11,yj,Z21]
-   ·rcases h.ucJ with ⟨Z30,Z31⟩|⟨Z30,Z31⟩|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33⟩
-    ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.hv.1,h.bi,h.cz,un,ez,ezr,erz,az,hz.hw,z0x0,z0x1,Z11,yj,Z20,Z31]
-    ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.bi,h.cz,h.limit,un,ut,ez,ezr,z0x0,z0x1,Z11,yj,Z20,Z31]
-    ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,Z11,yj,Z30,Z33]
-    ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.cz,h.limit,un,ut,ezr,erz,z0x0,z0x1,Z11,yj,Z33]
-    ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.hi,h.q.hv.1,h.bi,h.cz,un,ut,yn,ya,ezr,erz,z0x0,z0x1,Z11,yj,Z32,Z33]
-    ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.bi,h.cz,h.limit,un,ut,ez,ezr,z0x0,z0x1,Z11,yj,Z20,Z33]
-    ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.bi,h.cz,h.limit,un,ut,ez,ezr,z0x0,z0x1,Z11,yj,Z20,Z33]
-  ·have yj:-512≤yJ:=by clear * - jet z0x0 h;have:=h.cz;omega
-   obtain ⟨Z10,Z11⟩:=ugT (mix) z0x0 (by decide)
-   linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.bi,h.cz,um,ut,rb,ezr,erz,z0x0,z0x1,Z11,yj]
-  ·have yj:-512≤yJ:=by clear * - jet z0x0 h;have:=h.cz;omega
-   rcases uqo (mix) z0x0 (by decide) with ⟨Z10,Z11,Z12⟩|⟨Z10,Z11,Z12⟩|⟨Z10,Z11⟩
-   ·rcases ubS h.q.hp (by decide) (31) with Z20|Z20
-    ·linarith only[le_max_right (T-2) 0,h.q.hv.1,ez,kwz,z0x0,Z20]
-    ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hi,h.bi,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,ez,kz,kwz,z0x1,Z11,Z12,yj,Z20]
-   ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.b0,h.so,h.pay.pos,ut,uk,ez,kwz,z0x0,z0x1,Z11,Z12,yj]
-   ·rcases ubS h.q.hp (by decide) (63) with Z20|Z20
-    ·linarith only[le_max_right (T-2) 0,h.q.hv.1,ez,kwz,Z10,Z20]
-    ·rcases ubV hb0 (by decide) (-3) with Z30|Z30
-     ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.bi,h.cz,h.pay.pos,ut,uk,ez,kz,kwz,z0x1,Z11,yj,Z30]
-     ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.hi,h.bi,h.cz,h.pay.pos,ut,uv,ez,kz,kwz,z0x1,Z11,yj,Z20,Z30]
- ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 hg ie hw hf hp cost mix jet
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
-  obtain ⟨cost,more⟩:=cost
-  simp only[ubq,psiSpec] at mix
-  have yj:-512≤yJ:=by norm_num[urn,dSpec] at jet;exact jet
-  rcases cost with ⟨z0x0,z0x1⟩|⟨z0x0,z0x1⟩|⟨z0x0,z0x1,z0x2⟩|⟨z0x0,z0x1,z0x2⟩|⟨z0x0,z0x1⟩
-  ·rcases ulh (ucN mix hp) z0x0 (by decide) with ⟨Z10,Z11⟩|⟨Z10,Z11,Z12⟩
-   ·rcases hf with Z20|Z20
-    ·linarith only[le_max_right (T-2) 0,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hK,h.bi,h.cz,h.pay.pole.1,h.pay.floor,av,uk,cm,hg,ie,lf,z0x1,Z11,yj,Z20]
-    ·linarith only[le_max_right (T-2) 0,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,yn,ya,cm,hg,z0x0,z0x1,Z11,yj,Z20]
-   ·rcases hf with Z20|Z20
-    ·linarith only[le_max_right (T-2) 0,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,um,ut,cm,hg,ie,z0x1,Z10,Z12,yj,Z20]
-    ·linarith only[le_max_right (T-2) 0,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,yn,ya,cm,hg,z0x0,z0x1,Z12,yj,Z20]
-  ·obtain ⟨Z10,Z11,Z12⟩:=uet (ucN mix hp) z0x0 (by decide)
-   rcases hf with Z20|Z20
-   ·linarith only[le_max_right (T-2) 0,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,um,ut,cm,hg,ie,z0x0,z0x1,Z12,yj,Z20]
-   ·rcases h.far1 hg more z0x0 with Z30|Z30
-    ·rcases ubS h.q.hp (by decide) (140) with Z40|Z40
-     ·linarith only[le_max_right (T-2) 0,h.q.hL,h.q.hv.1,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,yn,ya,cm,hg,ie,z0x0,z0x1,Z12,yj,Z20,Z30,Z40]
-     ·linarith only[le_max_right (T-2) 0,h.q.hL,h.q.he.1,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,ut,av,cm,hg,ie,z0x0,z0x1,Z12,yj,Z20,Z30,Z40]
-    ·linarith only[le_max_right (T-2) 0,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,yn,ya,cm,z0x0,z0x1,Z12,yj,Z20,Z30]
-  ·rcases umh (ucN mix hp) z0x0 (by decide) with ⟨Z10,Z11,Z12⟩|⟨Z10,Z11⟩
-   ·linarith only[le_max_right (T-2) 0,h.q.hX,h.q.he.1,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,um,ut,cm,hg,ie,gr,z0x0,z0x2,Z11,Z12,yj]
-   ·linarith only[le_max_right (T-2) 0,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.bi,h.cz,h.pay.pole.1,h.pay.floor,ut,av,cm,hg,ie,hw,gr,z0x2,Z10,Z11,yj]
-  ·obtain ⟨Z10,Z11⟩:=uqh (ucN mix hp) z0x0 (by decide)
-   linarith only[le_max_right (T-2) 0,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.bi,h.cz,h.pay.pole.1,h.pay.floor,ut,av,cm,hg,ie,hw,gr,z0x0,z0x2,Z11,yj]
-  ·obtain ⟨Z10,Z11⟩:=uqi (ucN mix hp) z0x0 (by decide)
-   linarith only[le_max_right (T-2) 0,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.bi,h.cz,h.pay.pole.1,h.pay.floor,ut,av,cm,hg,ie,hw,gr,z0x0,z0x1,Z11,yj]
- ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hg ie hk hs hv hL hX cost mix jet logs
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v≤r:=by have :=h.q.hv;have :=h.q.hr;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
-  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
-  obtain ⟨R,nu2,lmu2,xmu2,nuq2,rest2,eqn2⟩:=mix
-  obtain ⟨U67,nu,lmu,xmu,nuq,um67,ur67⟩:=uq7 nu lmu xmu nuq nu2 lmu2 xmu2 nuq2
-  obtain ⟨D,nu3,lmu3,xmu3,nuq3,rest3,eqn3⟩:=jet
-  rcases h.step hg with g0x0|g0x0
-  ·specialize eqn g0x0
-   simp only[Mode53.spec,ubL,ubM] at eqn
-   specialize eqn2 g0x0
-   simp only[ubq,psiSpec] at eqn2
-   specialize eqn3 g0x0
-   simp only[urn,dSpec] at eqn3
-   obtain ⟨U75,nu,lmu,xmu,nuq,lo,ud⟩:=uq7 nu lmu xmu nuq nu3 lmu3 xmu3 nuq3
-   rcases align75d1 eqn (lo.trans um67) eqn2 (lo.trans ur67) eqn3 ud (by decide) with ⟨⟨wx0,wx1⟩,⟨wx2,wx3⟩,yj⟩|⟨⟨wx0,wx1,wx2,wx3⟩,⟨wx4,wx5,wx6,wx7⟩,yj⟩|⟨⟨wx0,wx1,wx2,wx3⟩,⟨wx4,wx5,wx6,wx7⟩,yj⟩|⟨⟨wx0,wx1,wx2⟩,⟨wx3,wx4,wx5⟩,yj⟩
-   ·rcases nu with Z20|Z20
-    ·rcases ubS h.q.hp (by decide) (134) with Z30|Z30
-     ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hv.1,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,yn,ya,hg,ie,hs,hL,hX,wx0,wx1,wx3,yj,Z20,Z30]
-     ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.he.1,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,ut,av,ie,hs,hL,hX,g0x0,wx0,wx1,wx3,yj,Z20,Z30]
-    ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.he.1,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hs,hL,hX,wx0,wx1,wx3,yj,Z20]
-   ·rcases nu with Z20|Z20
-    ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,yn,ya,hg,hs,wx0,wx1,wx2,wx3,wx7,yj,Z20]
-    ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.he.1,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hs,wx0,wx1,wx2,wx3,wx7,yj,Z20]
-   ·rcases nu with Z20|Z20
-    ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,yn,ya,hg,hs,wx0,wx1,wx2,wx3,wx7,yj,Z20]
-    ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.he.1,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hs,wx0,wx1,wx2,wx3,wx7,yj,Z20]
-   ·rcases nu with Z20|Z20
-    ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.he.1,h.q.hi,h.q.hr,h.b0,h.so,h.cz,h.pay.pos,ut,ur,yn,ya,ie,hk,lmu,xmu,g0x0,wx2,wx5,yj,Z20]
-    ·rcases step53 k (2) with Z30|Z30
-     ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.he.1,h.q.hi,h.q.hr,h.b0,h.so,h.cz,h.pay.pos,ut,uk,ie,hk,g0x0,wx0,wx1,wx2,wx5,yj]
-     ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hi,h.bi,h.cz,h.pay.floor,ut,av,ur,rb,ie,hk,rv,g0x0,wx0,wx1,wx2,wx5,yj,Z30]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   have y2:=rest2 (by omega)
-   simp only[ubq,psiSpec] at y2
-   have y71:-768+3*U67≤yT:=by linarith only[y,um67]
-   have w71:-512+2*U67≤yW:=by linarith only[y2,ur67]
-   have yj:=rest3 (by omega)
-   norm_num[urn,dSpec] at yj
-   rcases nu with Z10|Z10
-   ·linarith only[le_max_right (T-2) 0,h.q.he.1,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,av,yn,ya,cm,hs,hL,hX,lmu,g0x0,y71,w71,yj,Z10]
-   ·linarith only[le_max_right (T-2) 0,h.q.he.1,h.q.hi,h.q.hr,h.b0,h.so,h.cz,h.pay.pos,ut,ur,cm,ie,hs,lmu,xmu,g0x0,y71,w71,yj,Z10]
- ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 high cost restY mainY jr jm logs ex
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high
-  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
-  rcases h.bucket hg with g0x0|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩
-  ·specialize one g0x0
-   simp only[Main,Mode53.spec,ubL,ubM] at one
-   have extra:=mainY g0x0
-   simp only[Main,ubq,psiSpec] at extra
-   specialize jm g0x0
-   simp only[Main,urn,dSpec] at jm
-   rcases one with ⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2,_⟩|⟨wax0,wax1⟩
-   ·have yj:512≤yJ:=by clear * - jm wax0;omega
-    obtain ⟨Z20,Z21,Z22,Z23⟩:=compatibleMain67x0 (extra) wax0 (by decide)
-    linarith only[le_max_right (T-2) 0,h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,hw,high.eq,wax0]
-   ·have yj:0≤yJ:=by clear * - jm wax0;omega
-    obtain ⟨Z20,Z21,Z22⟩:=compatibleMain67x1 (extra) wax0 (by decide)
-    linarith only[le_max_right (T-2) 0,h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,hw,high.eq,wax0]
-   ·have yj:-512≤yJ:=by clear * - jm wax0;omega
-    obtain ⟨Z20,Z21,Z22⟩:=uqj (extra) wax0 (by decide)
-    linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hX,h.q.hv.1,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,yn,ya,hg,ie,hw,high.eq,wax0,wax1,wax2,Z22,yj]
-   ·have yj:1024≤yJ:=by clear * - jm wax0;omega
-    have ineq:=ex rfl rfl g0x0 wax0
-    obtain ⟨Z20,Z21⟩:=uqk (extra) wax0 (by decide)
-    rcases ubS h.q.hp (by decide) (116) with Z30|Z30
-    ·rcases ubS h.q.hp (by decide) (115) with Z40|Z40
-     ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.hv.1,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,yn,ya,hg,ie,high.eq,wax0,wax1,yj,ineq,Z40]
-     ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,ut,av,ie,high.eq,g0x0,wax0,wax1,yj,ineq,Z40]
-    ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,um,ut,ie,g0x0,wax0,wax1,yj,ineq,Z30]
-   ·have yj:512≤yJ:=by clear * - jm wax0;omega
-    obtain ⟨Z20,Z21,Z22,Z23⟩:=uql (extra) wax0 (by decide)
-    rcases ubS h.q.hp (by decide) (102) with Z30|Z30
-    ·rcases step53 i (0) with Z40|Z40
-     ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hv.1,h.b0,h.cz,h.pay.pos,h.pay.pole.1,un,av,hg,high.eq,la,wax0,wax1,wax2,wax3,Z23,yj,Z30,Z40]
-     ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hv.1,h.b0,h.cz,h.pay.pos,ut,av,yn,ya,hg,ie,high.eq,la,wax0,wax1,wax2,wax3,Z23,yj,Z40]
-    ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.he.1,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,ut,av,ie,high.eq,g0x0,wax0,wax1,wax2,wax3,Z23,yj,Z30]
-   ·have yj:0≤yJ:=by clear * - jm wax0;omega
-    obtain ⟨Z20,Z21,Z22⟩:=uqm (extra) wax0 (by decide)
-    rcases ubS h.q.hp (by decide) (89) with Z30|Z30
-    ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hv.1,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,yn,ya,hg,ie,high.eq,wax0,wax1,wax2,Z22,yj,Z30]
-    ·rcases h.ueM high with ⟨Z40,Z41⟩|Z40|⟨Z40,Z41,Z42,Z43⟩|⟨Z40,Z41,Z42,Z43⟩
-     ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,av,ie,high.eq,g0x0,wax0,wax1,wax2,Z22,yj,Z30,Z40]
-     ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (0) with Z50|Z50
-      ·rcases step53 k (167) with Z60|Z60
-       ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.bi,h.cz,h.pay.pos,ut,av,ie,high.eq,g0x0,wax0,wax1,wax2,Z22,yj,Z30,Z40]
-       ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.bi,h.cz,h.pay.pos,h.pay.pole.1,av,ie,high.eq,g0x0,wax0,wax1,wax2,Z22,yj,Z30,Z60]
-      ·linarith only[le_max_right (T-2) 0,ya,Z40,Z50]
-     ·rcases ubS h.q.hp (by decide) (90) with Z50|Z50
-      ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hv.1,h.b0,h.so,h.cz,h.pay.pos,ut,hg,ie,high.eq,wax0,wax1,wax2,Z22,yj,Z40,Z41,Z50]
-      ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,ut,ie,g0x0,wax0,wax1,wax2,Z22,yj,Z40,Z50]
-     ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.he.2,h.q.hi,h.q.hv.1,h.b0,h.so,h.cz,h.pay.floor,ut,hg,high.eq,wax0,wax1,wax2,Z22,yj,Z40,Z42]
-   ·have yj:-512≤yJ:=by clear * - jm wax0;omega
-    obtain ⟨Z20,Z21,Z22,_⟩:=uiO (extra) wax0 (by decide)
-    rcases h.vCases with Z30|⟨Z30,Z31,Z32,Z33,Z34,Z35⟩
-    ·rcases h.ubv high with ⟨Z40,Z41⟩|⟨Z40,Z41,Z42,Z43⟩|⟨Z40,Z41,Z42,Z43⟩|⟨Z40,Z41,Z42,Z43,Z44⟩|⟨Z40,Z41,Z42,Z43,Z44⟩
-     ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hX,h.q.he.1,h.bi,h.cz,h.pay.floor,av,ie,high.eq,high.w2,lm,g0x0,wax0,wax1,wax2,Z22,yj,Z30,Z41]
-     ·rcases ubS h.q.hp (by decide) (85) with Z50|Z50
-      ·rcases step53 i (0) with Z60|Z60
-       ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hX,h.q.hv.1,h.bi,h.cz,ut,yn,ya,hg,high.eq,wax0,wax1,wax2,Z22,yj,Z40,Z42,Z43,Z50,Z60]
-       ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hX,h.q.hv.1,h.bi,h.cz,ut,ie,high.eq,high.w2,g0x0,wax0,wax1,wax2,Z22,yj,Z40,Z41,Z43,Z60]
-      ·rcases h.ueM high with ⟨Z60,Z61⟩|Z60|⟨Z60,Z61,Z62,Z63⟩|⟨Z60,Z61,Z62,Z63⟩
-       ·linarith only[le_max_right (T-2) 0,Z40,Z60]
-       ·rcases step53 p (839) with Z70|Z70
-        ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hX,h.q.hv.1,h.bi,h.cz,ut,ie,high.eq,g0x0,wax0,wax1,wax2,Z22,yj,Z40,Z43,Z50,Z60,Z70]
-        ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hX,h.q.he.1,h.q.hi,h.bi,h.cz,ut,high.eq,g0x0,wax0,wax1,wax2,Z22,yj,Z30,Z40,Z50,Z60,Z70]
-       ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (0) with Z70|Z70
-        ·linarith only[le_max_right (T-2) 0,ay,Z61,Z70]
-        ·rcases step53 p (829) with Z80|Z80
-         ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hX,h.bi,h.cz,ut,ie,high.eq,g0x0,wax0,wax1,wax2,Z22,yj,Z30,Z40,Z41,Z50,Z63,Z80]
-         ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hX,h.q.he.1,h.q.hi,h.bi,h.cz,ut,ya,high.eq,g0x0,wax0,wax1,wax2,Z22,yj,Z30,Z40,Z41,Z70,Z80]
-       ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hX,h.q.hi,h.bi,h.cz,ut,high.eq,g0x0,wax0,wax1,wax2,Z22,yj,Z30,Z40,Z41,Z50,Z62,Z63]
-     ·rcases ubS h.q.hp (by decide) (85) with Z50|Z50
-      ·rcases step53 i (0) with Z60|Z60
-       ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hX,h.bi,h.cz,ut,yn,ya,high.eq,lm,g0x0,wax0,wax1,wax2,Z22,yj,Z30,Z40,Z43,Z50,Z60]
-       ·linarith only[le_max_right (T-2) 0,h.q.he.2,Z30,Z41,Z60]
-      ·rcases h.ueM high with ⟨Z60,Z61⟩|Z60|⟨Z60,Z61,Z62,Z63⟩|⟨Z60,Z61,Z62,Z63⟩
-       ·linarith only[le_max_right (T-2) 0,Z40,Z60]
-       ·linarith only[le_max_right (T-2) 0,h.q.hi,high.eq,g0x0,Z30,Z41,Z42,Z50,Z60]
-       ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hX,h.q.hi,h.bi,h.cz,ut,high.eq,g0x0,wax0,wax1,wax2,Z22,yj,Z30,Z40,Z41,Z50,Z62,Z63]
-       ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hX,h.q.hi,h.bi,h.cz,ut,high.eq,high.w5,g0x0,wax0,wax1,wax2,Z22,yj,Z30,Z40,Z41,Z50,Z63]
-     ·rcases ubS h.q.hp (by decide) (86) with Z50|Z50
-      ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hX,h.q.he.1,h.q.hv.1,h.bi,h.cz,ut,ie,high.eq,lm,g0x0,wax0,wax1,wax2,Z22,yj,Z40,Z41,Z43]
-      ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hX,h.q.he.1,h.bi,h.cz,ut,ie,high.eq,high.w5,g0x0,wax0,wax1,wax2,Z22,yj,Z30,Z40,Z43,Z50]
-     ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hX,h.q.he.1,h.q.hv.1,h.bi,h.cz,ut,ie,high.eq,lm,g0x0,wax0,wax1,wax2,Z22,yj,Z40,Z41,Z43]
-    ·rcases h.ubv high with ⟨Z40,Z41⟩|⟨Z40,Z41,Z42,Z43⟩|⟨Z40,Z41,Z42,Z43⟩|⟨Z40,Z41,Z42,Z43,Z44⟩|⟨Z40,Z41,Z42,Z43,Z44⟩
-     ·linarith only[le_max_right (T-2) 0,Z34,Z40]
-     ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hX,h.q.hi,h.bi,h.cz,h.pay.pole.1,ie,high.eq,high.w2,g0x0,wax0,wax1,wax2,Z22,yj,Z30,Z31,Z35,Z43]
-     ·linarith only[le_max_right (T-2) 0,h.q.he.2,h.q.hi,high.w2,Z30,Z31,Z42]
-     ·linarith only[le_max_right (T-2) 0,ie,high.w2,Z30,Z31,Z41]
-     ·linarith only[le_max_right (T-2) 0,ie,high.w2,Z30,Z31,Z41]
-   ·have yj:-512≤yJ:=by clear * - jm wax0;omega
-    obtain ⟨Z20,Z21⟩:=ued (extra) wax0 (by decide)
-    rcases se g0x0 wax0 with ⟨Z30,Z31⟩|Z30
-    ·simp only at Z31
-     rcases h.ubv high with ⟨Z40,Z41⟩|⟨Z40,Z41,Z42,Z43⟩|⟨Z40,Z41,Z42,Z43⟩|⟨Z40,Z41,Z42,Z43,Z44⟩|⟨Z40,Z41,Z42,Z43,Z44⟩
-     ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.bi,h.cz,h.pay.floor,av,ie,high.eq,high.w2,lm,g0x0,wax0,Z21,Z31,yj,Z41]
-     ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.bi,h.cz,ut,high.eq,high.w2,g0x0,wax0,Z21,Z31,yj,Z40,Z41,Z43]
-     ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.hi,h.bi,h.cz,ut,ie,high.w2,high.w5,lm,g0x0,wax0,Z21,Z31,yj,Z40,Z41,Z43]
-     ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.bi,h.cz,ut,ie,high.eq,lm,g0x0,wax0,Z21,Z31,yj,Z40,Z41,Z43]
-     ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.bi,h.cz,ut,ie,high.eq,lm,g0x0,wax0,Z21,Z31,yj,Z40,Z41,Z43]
-    ·rcases h.ubv high with ⟨Z40,Z41⟩|⟨Z40,Z41,Z42,Z43⟩|⟨Z40,Z41,Z42,Z43⟩|⟨Z40,Z41,Z42,Z43,Z44⟩|⟨Z40,Z41,Z42,Z43,Z44⟩
-     ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.bi,h.cz,h.pay.floor,av,ie,high.eq,high.w2,lm,g0x0,wax1,Z21,Z30,yj,Z41]
-     ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.bi,h.cz,ut,high.eq,high.w2,g0x0,wax1,Z21,Z30,yj,Z40,Z41,Z43]
-     ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.hi,h.bi,h.cz,ut,ie,high.w2,high.w5,lm,g0x0,wax1,Z21,Z30,yj,Z40,Z41,Z43]
-     ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.bi,h.cz,ut,ie,high.eq,lm,g0x0,wax1,Z21,Z30,yj,Z40,Z41,Z43]
-     ·linarith only[le_max_right (T-2) 0,h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.bi,h.cz,ut,ie,high.eq,lm,g0x0,wax1,Z21,Z30,yj,Z40,Z41,Z43]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   have y2:=restY (by omega)
-   simp only[ubq,psiSpec] at y2
-   have yj:=jr (by omega)
-   norm_num[urn,dSpec] at yj
-   linarith only[le_max_right (T-2) 0,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,yn,ya,high.eq,high.w2,g0x0,g0x1,y,y2,yj]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   have y2:=restY (by omega)
-   simp only[ubq,psiSpec] at y2
-   have yj:=jr (by omega)
-   norm_num[urn,dSpec] at yj
-   linarith only[le_max_right (T-2) 0,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,yn,ya,cm,high.eq,high.w2,g0x0,y,y2,yj]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   have y2:=restY (by omega)
-   simp only[ubq,psiSpec] at y2
-   have yj:=jr (by omega)
-   norm_num[urn,dSpec] at yj
-   linarith only[le_max_right (T-2) 0,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,yn,ya,high.eq,high.w2,g0x0,g0x1,y,y2,yj]
+theorem jet76zb1009k0:JRulesB72 .z .psi 2048 ⟨23892072,15928215,-109759397,22541013,34836031,-41449189,-1350607,0,25571068,119353211,0,16742681,-32099744,44766,5181153,0,112549⟩ 0 0:=jC [L 0xe4a03b50cb647399813112096482dee292360adeb470181600e93779011da5946600975d05581,L 0x20fc86e497fc50cb647399813112096482dee292360adeb470181600e93779011da5946600975d05581,L 0x2a510c0287770050808a1db660020250edb3504694ed1b520379666060480224e91841a02a31bb9880805550839267b2460072898845e01,L 0x749e944600a00b701420228024580080940122d411a53b46d480de022918120089e92410680a8c6ee620201554208e8edb61809267b2460071a06045e01,L 0x278f188f320054aede8f080952ad5c00202a956ae5067827f91f203fe0cfda0c8010947b77c4a423d320cc9809047ff0c236edc16c7017316e8d1601,L 0x13c78a4bcc900bfddb43c2025a1540b27097f910d41ed18df47c80e3f9b68832006ae8ee9b12900a94335d3a015bcee6c980904bff0c25268116c7018e9138d1600,L 0x1f0a8de3c814f216985e203169b0e9318908c7d280581275fe90f880497d114822001867840580c9460120025f4174e8807cfc7a4c02017f8210b4d8ce3ee00daf6ad860169157809c1,zc9,zc9,L 0x34674c3170043d522266055d360c5074a768da9c11da5ccc7f800cb7f87156013ab3c5e12800ba6c1800201518ddcc40804aa8854933d92605a5f5b2edc0,L 0xd8e670c5c010d8238998157305e141d29da36a70476229f1fe00328872c55804ebb83f84a002e60bc000805463773102012aa2087476db1814933d92605a25112edc0,L 0x6e88cbb7702d3af063dc5441411506f676be99c116bb5a31980087b0ee8ce013cc4ca13e80088282200201496c32dc08049988341e75be600fd2d04f5c0] [L 0x2fe6ba80081ad91d4801c65fcd75505da594601c195dfb8f5700b7ad1c002023f8a88780808600822937780600b6473581c1,L 0x4d2c9e41c7177373497223d2bdf5854ca01cfd700a805db9811d1087438c51dc031cdb15022a8f16d80,L 0x2fe6ba80081ad91d4801c65fcd75505da594601c1bc46a5560cfe2a21e02021802085bd68e002002937780602286d3a81c0,L 0x2fe6ba80081ad91d4801c65fcd75505da594601c170085215700b7ad1c002023f8a88780808600832937780600975d9b81c1,L 0x5fcd750008185b23a900206bf9aea507b4b28c01c262d713215809fc5443c0202300209c0214855c0526ef006012ebb3701c1,L 0x2fe6ba80081ad91d4801c65fcd75505da594601c1427684b5700b7ad1c002023f8a88780808600822937780604b6473581c0,L 0x3bf1056b718bf9aea00206b64752007197f35d54176965180708a8b0daa56023f8a88780808600822937780604975d9b81c0,L 0x7304172b718bf9aea00206b64752007197f35d541769651807089aec16356023f8a88780808600822937780600975d9b81c0] [B2 45 0 (L 0xff7938187407d87f628423a5fd8253ceb8b602ec49a5425bd5e48609800d16fc750a93779006670b95085bd68e180) (L 0x7e858cc00240201608e8009145b23a90002463f42c6660ca1fa407360248ab1840009044baecdc002412deaf24000908c000c0c4ae12e3380949bbc001c0146dba7e339085bd68e000240),B2 45 0 (L 0xff7938187407d87f62baa67614253ceb8b602ec49a5425bd5e48609803a4dde407befdb94084c0605085bd68e180) (L 0xbd08dfc00240183fa1b0b09145b18448ae2465e846fe618e3f4e7c24a4112e955f992904f627f7387a422ffa30d49928889c1ed0efd6ba8007b14a5070e401f4991d8cc9047b14a5070e40),B2 45 0 (L 0x4fd5e181c714273a7b729da589998218b4c0e0700fe0c1d5821e67377670878433385565047696fe1811e4fa70605da5899980) (L 0xe3800400bdd3ea18516c8ea461871c83ed2ca35104baecdd81ddff05f608c03526ef408b1e195d809156308604ed2cbe980),L 0x249467a183a9820d7f332e1852d91d48631cc40dee285f604975d9b9846000769634d83a4dde40c956df6180,B2 45 0 (L 0xef81a481c73c75af717285497cde9c16a547a06011526c261c0cdfe1c760984062349c25a10a6a400940b7ad1c06005bd68e01c0) (L 0x925148928e468a52518008004e832ad00245b64752000818452928d83769651800808ae0462800241975d9b800807f27b28002021800308a4dde001c0163d3924a3901f942e000200)] [zc44,zc46,L 0x1fef270071c6e7600a9c8a75a5ea6107db61509c02deb4700708b7abc901c230101174911982526ef0504942879d83,L 0x9506b6061e9ed525d88452d04e61148af17d8010a4ed2c7084f39cf39c2e008602c194189d862501a026e6181,L 0x1fef270071c6e7600a9c8ca59a646107db61509c02deb4700708b7abc901c2301008b4bf3182526ef0508942879d83,L 0x154a1a061c7bff4c5889e1dc2513ca4802f6e9746090031109822008dbd29024c052e500868dea181,L 0x1fef270071c6e7600a9c8e1536ae6107db61509c02deb4700708b7abc901c230102f64e0942526ef0504942879d83,L 0x13d1bd21852e9218e071c996f65edc8159e1186709ab36c9413042be3f700fe9d2761c240e73756709184278371e505154b34983,L 0x25c841052541ad8071c80a378c9c8114b413870b68ac10124b71862700d5c9fc61c2359b0448708e042602c18500aeb623582,L 0x1a9ca081876b7be2960d7ae3254431694ca6114c9ca9d80abd61f16057ae32540abd504960a802112c72508694344181,L 0x1a9ca081876b7be2960d7ae3254431694ca6114c9ca9d80abd61f16057ae32540abd504960a802112c72504462cd8181,L 0x6a7282061dadef8a58831694ca6114c9ca9d80991042060462c5a6980b1c091260a802112c725034a1a2141] (by decide +kernel)
 end ProximityPrize.SubmissionBinaryLower.ube.ubf
 end
 namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
@@ -1047,252 +124,17 @@ open Lean (RArray)
 open FQ RationalRows ube.ubf
 set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
-theorem LF5200j (z:Site74) (J:ℚ) (b:J+512≤(2*(z.x18-z.x19)+(z.x15-2*z.x19))) (pay:∀ (d:Line53) (C E:ℤ),ule .d .psi 256 d C E → 0≤d.total 256 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*J):F5200 z:=by
- have h:=pay ⟨2797466046,2727791061,-2226433684,410609680,1429818626,-1840428166,-277554577,0,4000000010,4000000010,46449991,576131994,-834384455,211338306,77777441,90590,24923133⟩ (49748594) (101637) ⟨by decide,by decide,by decide,jet75d296k146⟩
- change (582996254272256+((-46449991)*z.back+((-46449991)*z.boost+((-4000000010)*z.cr+(2528592563*z.db+(3680856673*z.dt+(1840428306*z.du+((-4000000010)*z.joint+((-49748594)*z.mix+((-24923133)*z.sr+((-205304840)*z.x10+((-277554577)*z.x14+(410507903*z.x15+((-1429818626)*z.x17+(450097089*z.x18+((-2700931521)*z.x19+((-2797466046)*z.x4+((-2727791061)*z.x5+(2226433684*z.x6+(-90590)*z.xr)))))))))))))))))))≤0
+theorem LF6058 (z:Site74) (J:ℚ) (b:J≤0) (pay:∀ (d:Line53) (C E:ℤ),ule .z .psi 2048 d C E → 0≤d.total 2048 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*J):F6058 z:=by
+ have h:=pay ⟨23892072,15928215,-109759397,22541013,34836031,-41449189,-1350607,0,25571068,119353211,0,16742681,-32099744,44766,5181153,0,112549⟩ (0) (0) ⟨by decide,by decide,by decide,jet76zb1009k0⟩
+ dsimp only [F6058,holds,coords,R6058,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
- linear_combination (4:ℚ)/4*h + (406548:ℚ)/4*b
+ linear_combination (4:ℚ)/2*h + (0:ℚ)/2*b
 end ProximityPrize.SubmissionBinaryLower.uga.Frame
 
 section
 set_option maxHeartbeats 95000000
 set_option maxRecDepth 7600
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
-theorem cast75xh477k2:Rules53 .p 32 ⟨4579036,2124487,-3933928,1063709,2138923,-3202492,-1043789,93653,288898,1966984,85366,742693,-826113,0,0,37087,119162⟩:=by
- constructor
- ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  simp only[Mode53.zero,Zero,Mode53.spec] at cost
-  rcases cost with ⟨z0x0,z0x1,z0x2,z0x3⟩|⟨z0x0,z0x1,z0x2,z0x3,z0x4⟩|⟨z0x0,z0x1⟩|⟨z0x0,z0x1,z0x2⟩|⟨z0x0,z0x1⟩|⟨z0x0,z0x1,z0x2⟩|⟨z0x0,z0x1,z0x2⟩|⟨z0x0,z0x1⟩
-  ·rcases h.ucJ with ⟨Z10,Z11⟩|⟨Z10,Z11⟩|⟨Z10,Z11,Z12,Z13⟩|⟨Z10,Z11,Z12,Z13⟩|⟨Z10,Z11,Z12,Z13⟩|⟨Z10,Z11,Z12,Z13⟩|⟨Z10,Z11,Z12,Z13⟩
-   ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.so,h.pay.pos,re,ue,yn,ezr,erz,z0x0,z0x2,z0x3,Z10]
-   ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (0) with Z20|Z20
-    ·rcases h.neg hz with Z30|⟨Z30,Z31⟩
-     ·rcases step53 i (0) with Z40|Z40
-      ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.so,h.pay.pos,un,ut,yn,erz,z0x0,z0x2,z0x3,Z30,Z40]
-      ·rcases step53 k (-1) with Z50|Z50
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.hr,h.so,h.pay.pos,h.pay.pole.1,uk,yn,ez,z0x0,z0x2,z0x3,Z50]
-       ·linarith only[h.q.hc,h.q.hv.2,h.bi,h.pay.pos,un,ut,yn,ez,z0x0,z0x2,z0x3,Z30,Z40,Z50]
-     ·linarith only[h.q.hc,h.q.hi,h.bi,h.pay.pos,un,ut,ue,yn,ezr,kwz,z0x0,z0x2,z0x3,Z30]
-    ·rcases h.vCases with Z30|⟨Z30,Z31,Z32,Z33,Z34,Z35⟩
-     ·rcases step53 e (0) with Z40|Z40
-      ·rcases step53 k (-1) with Z50|Z50
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.hr,h.so,h.pay.pos,un,ut,z0x0,z0x2,z0x3,Z20,Z40,Z50]
-       ·linarith only[h.q.hc,h.bi,h.so,h.pay.pos,h.limit,un,ut,ya,z0x0,z0x2,z0x3,Z20,Z30,Z40,Z50]
-      ·linarith only[h.q.hc,h.q.hi,h.q.hv.1,h.bi,h.pay.pos,re,un,ut,erz,z0x0,z0x2,z0x3,Z20,Z40]
-     ·linarith only[ya,Z20,Z31]
-   ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.pay.pos,un,ut,ay,erz,z0x0,z0x2,z0x3,Z11,Z12]
-   ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.pay.pos,un,ut,ay,erz,z0x0,z0x2,z0x3,Z11,Z12]
-   ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.pay.pos,un,ut,ay,erz,z0x0,z0x2,z0x3,Z11,Z12]
-   ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.pay.pos,un,ut,ay,ez,erz,z0x0,z0x2,z0x3,Z11,Z12,Z13]
-   ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.so,un,ut,ay,ez,erz,z0x0,z0x2,z0x3,Z11,Z12,Z13]
-  ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (3) with Z10|Z10
-   ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (1) with Z20|Z20
-    ·rcases h.ucJ with ⟨Z30,Z31⟩|⟨Z30,Z31⟩|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33⟩
-     ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.so,h.pay.pos,re,ue,yn,ezr,erz,z0x0,z0x2,z0x4,Z30]
-     ·linarith only[h.q.hc,h.q.hv.1,h.q.hr,h.bi,h.pay.pos,re,un,ut,ue,yn,erz,z0x0,z0x2,z0x4]
-     ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.pay.pos,un,ut,ay,erz,z0x0,z0x2,z0x4,Z31,Z32]
-     ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.pay.pos,un,ut,ay,erz,z0x0,z0x2,z0x4,Z31,Z32]
-     ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.pay.pos,un,ut,ay,erz,z0x0,z0x2,z0x4,Z31,Z32]
-     ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.pay.pos,un,ut,ay,ez,erz,z0x0,z0x2,z0x4,Z31,Z32,Z33]
-     ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.so,un,ut,ay,ez,erz,z0x0,z0x2,z0x4,Z31,Z32,Z33]
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.bi,h.pay.pos,h.pay.pole.1,h.limit,ut,ya,ez,erz,z0x0,z0x2,z0x4,Z20]
-   ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.so,h.pay.pos,h.pay.pole.1,h.limit,ut,ya,ez,z0x0,z0x2,z0x4,Z10]
-  ·rcases h.noGPay with Z10|⟨Z10,Z11⟩|Z10
-   ·rcases h.ucJ with ⟨Z20,Z21⟩|⟨Z20,Z21⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩
-    ·linarith only[h.q.hc,h.q.hX,h.q.he.1,h.q.hr,h.q.ha,h.bi,h.pay.pos,av,yn,ez,erz,hz.hw,z0x0,z0x1,Z21]
-    ·linarith only[h.q.hc,h.q.hX,h.q.hv.1,h.q.hv.2,h.so,h.pay.pos,h.limit,un,ut,ay,ez,z0x0,z0x1,Z10,Z21]
-    ·linarith only[h.q.hc,h.q.hX,h.q.he.1,h.q.hv.1,h.bi,h.pay.pos,h.limit,un,ut,ay,ez,erz,z0x0,z0x1,Z23]
-    ·linarith only[h.q.hc,h.q.hX,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.limit,un,ut,ay,ez,erz,z0x0,z0x1,Z23]
-    ·linarith only[h.q.hc,h.q.hX,h.q.he.1,h.q.hv.1,h.bi,un,ut,ay,ez,erz,az,z0x0,z0x1,Z22,Z23]
-    ·linarith only[h.q.hc,h.q.hX,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.limit,un,ut,ay,ez,z0x0,z0x1,Z10,Z23]
-    ·rcases h.zero67 with Z30|Z30|Z30|⟨Z30,Z31⟩|Z30|Z30|Z30
-     ·linarith only[Z20,Z30]
-     ·linarith only[Z21,Z30]
-     ·linarith only[h.q.hc,h.q.hX,h.q.he.1,h.q.hv.1,h.bi,h.limit,un,ut,ay,ez,erz,z0x0,z0x1,Z23,Z30]
-     ·linarith only[h.q.hc,h.q.hX,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.limit,un,ut,ay,erz,hz.hw,z0x0,z0x1,Z31]
-     ·linarith only[h.q.hc,h.q.hX,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,un,ut,ay,erz,hz.hw,z0x0,z0x1,Z23,Z30]
-     ·linarith only[h.q.hc,h.q.hX,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.limit,un,ut,ay,erz,hz.hw,z0x0,z0x1,Z30]
-     ·linarith only[h.q.hc,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.limit,un,ut,ay,erz,z0x0,z0x1,Z30]
-   ·linarith only[h.q.hc,h.q.hX,h.q.he.1,h.q.hr,h.bi,h.pay.pos,av,yn,ez,erz,az,hz.hw,z0x0,z0x1,Z11]
-   ·rcases h.ucJ with ⟨Z20,Z21⟩|⟨Z20,Z21⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩
-    ·linarith only[h.q.hc,h.q.hX,h.q.he.1,h.q.hv.1,h.bi,yn,ay,ez,ezr,az,hz.hw,z0x0,z0x1,Z10,Z21]
-    ·linarith only[h.q.hc,h.q.hX,h.q.he.1,h.q.hr,h.bi,h.limit,un,ut,ay,ez,ezr,z0x0,z0x1,Z10,Z21]
-    ·linarith only[h.q.hc,h.q.hX,h.q.he.1,h.q.hv.1,h.bi,h.pay.pos,h.limit,un,ut,ay,ez,erz,z0x0,z0x1,Z23]
-    ·linarith only[h.q.hc,h.q.hX,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.limit,un,ut,ay,ez,erz,z0x0,z0x1,Z23]
-    ·linarith only[h.q.hc,h.q.hX,h.q.he.1,h.q.hv.1,h.bi,un,ut,ay,ez,erz,az,z0x0,z0x1,Z22,Z23]
-    ·linarith only[h.q.hc,h.q.hX,h.q.hv.2,h.bi,h.limit,un,ut,ay,ez,ezr,erz,z0x0,z0x1,Z10,Z23]
-    ·linarith only[h.q.hc,h.q.hX,h.q.hv.2,h.q.hr,h.bi,h.limit,un,ut,ay,ez,ezr,erz,z0x0,z0x1,Z23]
-  ·rcases h.noGPay with Z10|⟨Z10,Z11⟩|Z10
-   ·linarith only[h.q.hc,h.q.hX,h.q.hv.1,h.q.hr,h.q.ha,h.bi,h.pay.pos,h.pay.pole.1,re,ut,yn,erz,z0x0,z0x2,Z10]
-   ·linarith only[h.q.hc,h.q.hX,h.q.he.1,h.q.hr,h.bi,h.pay.pos,av,yn,ez,erz,az,hz.hw,z0x0,z0x2,Z11]
-   ·linarith only[h.q.hc,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.pay.pole.1,ut,yn,ez,erz,az,z0x0,z0x2,Z10]
-  ·rcases h.noGPay with Z10|⟨Z10,Z11⟩|Z10
-   ·linarith only[h.q.hc,h.q.hX,h.q.hv.1,h.q.hv.2,h.bi,h.pay.pos,h.pay.pole.1,ut,ay,ez,az,hz.hw,z0x0,z0x1,Z10]
-   ·linarith only[h.q.hc,h.q.hX,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.pay.floor,av,yn,ez,az,hz.hw,z0x0,z0x1,Z11]
-   ·linarith only[h.q.hc,h.q.hX,h.q.hv.1,h.q.hv.2,h.bi,h.pay.pole.1,ut,yn,ez,ezr,az,hz.hw,z0x0,z0x1,Z10]
-  ·rcases ubS h.q.hp (by decide) (3) with Z10|Z10
-   ·linarith only[h.q.hv.1,ez,kwz,z0x0,Z10]
-   ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.pay.pos,h.pay.pole.1,ut,yn,ay,ez,az,z0x0,z0x1,z0x2,Z10]
-  ·linarith only[h.q.hc,h.q.hX,h.q.he.2,h.q.hi,h.bi,h.so,h.pay.pos,h.pay.pole.1,ut,yn,ez,kwz,z0x0,z0x2]
-  ·rcases h.ucJ with ⟨Z10,Z11⟩|⟨Z10,Z11⟩|⟨Z10,Z11,Z12,Z13⟩|⟨Z10,Z11,Z12,Z13⟩|⟨Z10,Z11,Z12,Z13⟩|⟨Z10,Z11,Z12,Z13⟩|⟨Z10,Z11,Z12,Z13⟩
-   ·rcases h.uCases with Z20|⟨Z20,Z21,Z22,Z23,Z24⟩
-    ·linarith only[h.q.hc,h.q.hX,h.q.he.2,h.q.hi,h.bi,h.so,h.pay.pos,yn,ez,kwz,z0x0,z0x1,Z10,Z20]
-    ·linarith only[h.q.hc,h.q.hX,h.q.he.1,h.bi,h.pay.pos,uv,uk,ay,ez,kwz,z0x0,z0x1,Z11,Z20,Z22]
-   ·rcases ubS h.q.hp (by decide) (7) with Z20|Z20
-    ·linarith only[h.q.hv.1,ez,kwz,z0x0,Z20]
-    ·rcases ubV hb0 (by decide) (-3) with Z30|Z30
-     ·linarith only[h.q.hc,h.q.hX,h.q.he.2,h.q.hi,h.bi,h.so,h.pay.pos,un,ut,yn,ez,kwz,z0x1,Z30]
-     ·linarith only[h.q.hc,h.q.hX,h.b0,h.bi,h.so,h.pay.pos,un,ut,yn,ay,ez,z0x1,Z11,Z20,Z30]
-   ·linarith only[h.q.hc,h.q.hX,h.q.he.2,h.q.hi,h.bi,h.so,h.pay.pos,un,ut,ay,ez,z0x0,z0x1,Z11,Z12]
-   ·linarith only[h.q.hc,h.q.hX,h.q.he.2,h.q.hv.1,h.bi,h.so,un,ut,ay,ez,z0x0,z0x1,Z11,Z12,Z13]
-   ·linarith only[h.q.hc,h.q.hX,h.q.he.2,h.q.hi,h.bi,h.so,h.pay.pos,un,ut,ay,ez,z0x0,z0x1,Z11,Z12]
-   ·linarith only[h.q.hc,h.q.hX,h.q.he.2,h.q.hv.1,h.bi,h.so,un,ut,ay,ez,z0x0,z0x1,Z11,Z12,Z13]
-   ·linarith only[h.q.hc,h.q.hX,h.q.he.2,h.q.hv.1,h.bi,h.so,un,ut,ay,ez,z0x0,z0x1,Z11,Z12,Z13]
- ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 hg ie hw hf hp cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
-  simp only[Mode53.far,Mode53.spec] at cost
-  rcases ucN cost hp with ⟨z0x0,z0x1⟩|⟨z0x0,z0x1,z0x2⟩|⟨z0x0,z0x1,z0x2⟩|⟨z0x0,z0x1⟩
-  ·rcases hf with Z10|Z10
-   ·linarith only[h.q.hX,h.q.he.2,h.q.hi,h.q.hv.2,h.bi,h.so,h.pay.pos,h.pay.pole.1,ut,uk,yn,cm,hg,z0x1,Z10]
-   ·linarith only[h.q.hX,h.q.he.2,h.q.hv.1,h.q.ha,h.b0,h.bi,h.so,h.pay.pos,h.pay.pole.1,av,yn,cm,hg,z0x0,z0x1,Z10]
-  ·rcases hf with Z10|Z10
-   ·linarith only[h.q.hX,h.q.he.2,h.q.hi,h.q.hv.2,h.bi,h.so,h.pay.pos,h.pay.pole.1,ut,yn,cm,hg,z0x1,z0x2,Z10]
-   ·linarith only[h.q.hX,h.q.he.2,h.q.hv.1,h.q.ha,h.b0,h.bi,h.so,h.pay.pos,h.pay.pole.1,av,yn,cm,hg,z0x1,z0x2,Z10]
-  ·rcases hf with Z10|Z10
-   ·linarith only[h.q.hX,h.q.he.2,h.q.hi,h.q.hv.2,h.bi,h.so,h.pay.pos,h.pay.pole.1,ut,yn,cm,hg,z0x0,z0x2,Z10]
-   ·rcases h.vCases with Z20|⟨Z20,Z21,Z22,Z23,Z24,Z25⟩
-    ·linarith only[h.q.hX,h.q.hi,h.q.ha,h.bi,h.pay.pos,h.pay.pole.1,ut,yn,cm,hg,ef,her,z0x0,z0x2,Z10,Z20]
-    ·linarith only[h.q.hX,h.q.he.2,h.q.hi,h.bi,h.so,h.pay.pos,h.pay.pole.1,yn,cm,hg,z0x0,z0x2,Z10,Z20,Z21,Z25]
-  ·linarith only[h.q.hX,h.q.he.2,h.q.hi,h.bi,h.pay.pole.1,h.pay.floor,ut,av,yn,cm,ie,hw,gr,her,z0x0,z0x1]
- ·intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v≤r:=by have :=h.q.hv;have :=h.q.hr;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
-  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
-  rcases h.step hg with g0x0|g0x0
-  ·specialize eqn g0x0
-   simp only[Mode53.spec,ubL,ubM] at eqn
-   rcases eqn with ⟨Z10,Z11⟩|⟨Z10,Z11,Z12,Z13⟩|⟨Z10,Z11,Z12,Z13⟩|⟨Z10,Z11,Z12⟩
-   ·rcases nu with Z20|Z20
-    ·rcases ubS h.q.hp (by decide) (17) with Z30|Z30
-     ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.q.ha,h.b0,h.bi,h.so,h.pay.pos,h.pay.pole.1,ut,yn,hg,hk,hX,Z10,Z11,Z20]
-     ·linarith only[h.q.hc,h.q.hv.2,h.b0,h.bi,h.so,h.pay.pos,h.pay.pole.1,ut,yn,ie,hk,hX,g0x0,Z11,Z30]
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.2,h.bi,h.so,h.pay.pos,h.pay.pole.1,ut,yn,hg,hk,hX,Z10,Z11,Z20]
-   ·rcases nu with Z20|Z20
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.q.ha,h.b0,h.bi,h.so,h.pay.pos,h.pay.pole.1,ut,yn,hg,hk,Z10,Z12,Z13,Z20]
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.2,h.bi,h.so,h.pay.pos,h.pay.pole.1,ut,yn,hg,hk,Z10,Z12,Z13,Z20]
-   ·rcases nu with Z20|Z20
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.q.ha,h.b0,h.bi,h.so,h.pay.pos,h.pay.pole.1,ut,yn,hg,hk,Z10,Z12,Z13,Z20]
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.2,h.bi,h.so,h.pay.pos,h.pay.pole.1,ut,yn,hg,hk,Z10,Z12,Z13,Z20]
-   ·rcases nu with Z20|Z20
-    ·rcases h.cash67 with Z30|⟨Z30,Z31⟩
-     ·linarith only[h.q.hc,h.q.he.2,h.bi,h.so,h.pay.pos,re,un,ut,av,ue,yn,hs,rv,xmu,g0x0,Z12,Z20]
-     ·linarith only[h.q.hc,h.bi,h.so,h.pay.pos,re,av,ue,yn,ay,hk,rv,xmu,g0x0,Z12,Z20,Z30,Z31]
-    ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (0) with Z30|Z30
-     ·linarith only[h.q.hc,h.bi,h.so,h.pay.pos,h.pay.pole.1,re,ut,ur,ue,yn,hs,rv,g0x0,Z11,Z12]
-     ·rcases uca nuq with Z40|⟨Z40,Z41⟩
-      ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.2,h.bi,h.so,h.pay.pos,h.pay.pole.1,ut,hk,g0x0,Z11,Z12,Z20,Z30,Z40]
-      ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.pay.pos,h.pay.pole.1,h.limit,re,ut,ya,hk,rv,g0x0,Z11,Z12,Z30]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   rcases nu with Z10|Z10
-   ·linarith only[h.q.he.2,h.q.hv.1,h.q.ha,h.bi,h.so,h.pay.pos,h.pay.pole.1,av,yn,cm,hk,hs,hX,xmu,g0x0,y,Z10]
-   ·rcases uca nuq with Z20|⟨Z20,Z21⟩
-    ·linarith only[h.q.he.2,h.q.hv.2,h.bi,h.so,h.pay.pos,h.pay.pole.1,ut,yn,cm,hk,hs,xmu,g0x0,y,Z10,Z20]
-    ·linarith only[h.bi,h.so,h.pay.pos,h.pay.pole.1,re,ut,ue,yn,cm,hk,rv,xmu,g0x0,y,Z10,Z21]
- ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high
-  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
-  rcases h.bucket hg with g0x0|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩
-  ·specialize one g0x0
-   simp only[Main,Mode53.spec,ubL,ubM] at one
-   rcases one with ⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2,_⟩|⟨wax0,wax1⟩
-   ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,hw,high.eq,wax0]
-   ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,hw,high.eq,wax0]
-   ·linarith only[h.q.hc,h.q.hX,h.q.he.2,h.q.hv.1,h.q.hv.2,h.so,h.pay.pos,h.pay.pole.1,ut,yn,hg,hw,high.eq,la,wax0,wax2]
-   ·linarith only[h.q.hc,h.q.hX,h.q.he.2,h.q.hv.1,h.b0,h.bi,h.pay.pos,h.pay.pole.1,ut,av,yn,hg,high.eq,la,wax0,wax1]
-   ·rcases ubS h.q.hp (by decide) (12) with Z20|Z20
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.q.hv.2,h.so,h.pay.pos,h.pay.pole.1,av,yn,hg,high.eq,la,wax0,wax2,wax3,Z20]
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.so,h.pay.pos,h.pay.pole.1,av,yn,hg,high.eq,la,wax0,wax2,wax3,Z20]
-   ·rcases ubS h.q.hp (by decide) (11) with Z20|Z20
-    ·rcases h.cash67 with Z30|⟨Z30,Z31⟩
-     ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.q.ha,h.b0,h.bi,h.pay.pos,un,ut,yn,hg,high.eq,la,wax0,wax1,wax2]
-     ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.b0,h.bi,h.so,h.pay.pos,av,yn,hg,high.eq,la,wax0,wax1,wax2,Z30]
-    ·rcases h.cash67 with Z30|⟨Z30,Z31⟩
-     ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.pay.pos,un,ut,uv,ay,ie,high.eq,g0x0,wax0,wax1,wax2,Z20]
-     ·rcases step53 i (0) with Z40|Z40
-      ·linarith only[h.q.hc,h.b0,h.bi,h.so,h.pay.pos,uv,av,ay,ie,high.eq,g0x0,wax0,wax1,wax2,Z20,Z30]
-      ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.so,um,ay,ie,high.eq,g0x0,wax0,wax1,wax2,Z20,Z30,Z31,Z40]
-   ·rcases h.vCases with Z20|⟨Z20,Z21,Z22,Z23,Z24,Z25⟩
-    ·rcases h.ubv high with ⟨Z30,Z31⟩|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33,Z34⟩|⟨Z30,Z31,Z32,Z33,Z34⟩
-     ·rcases h.cash67 with Z40|⟨Z40,Z41⟩
-      ·linarith only[Z30,Z40]
-      ·linarith only[h.q.hc,h.q.hX,h.q.he.1,h.bi,av,yn,ay,ie,high.eq,lm,g0x0,wax0,wax2,Z20,Z30,Z41]
-     ·rcases step53 p (53) with Z40|Z40
-      ·linarith only[h.q.hc,h.q.hX,h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,un,ut,yn,high.eq,g0x0,wax0,wax2,Z31,Z33,Z40]
-      ·rcases h.ueM high with ⟨Z50,Z51⟩|Z50|⟨Z50,Z51,Z52,Z53⟩|⟨Z50,Z51,Z52,Z53⟩
-       ·linarith only[Z30,Z50]
-       ·linarith only[h.q.hc,h.q.hX,h.q.he.2,h.q.hv.1,h.q.ha,h.bi,un,ut,yn,high.eq,high.w2,g0x0,wax0,wax2,Z32,Z40]
-       ·linarith only[h.q.hc,h.q.hX,h.q.hv.2,h.bi,un,ut,ay,high.eq,g0x0,wax0,wax2,Z20,Z31,Z32,Z51,Z53]
-       ·linarith only[h.q.hc,h.q.hX,h.q.hv.2,h.bi,un,ut,ay,high.eq,g0x0,wax0,wax2,Z20,Z31,Z32,Z51,Z53]
-     ·linarith only[h.q.hc,h.q.hX,h.q.he.2,h.bi,un,ut,ay,high.eq,high.w5,lm,g0x0,wax0,wax2,Z20,Z31,Z33]
-     ·linarith only[h.q.hc,h.q.hX,h.q.hv.1,h.q.hv.2,h.bi,un,ut,ay,ie,high.eq,lm,g0x0,wax0,wax2,Z31,Z33]
-     ·linarith only[h.q.hc,h.q.hX,h.q.hv.1,h.q.hv.2,h.bi,un,ut,ay,ie,high.eq,lm,g0x0,wax0,wax2,Z31,Z33]
-    ·rcases h.ubv high with ⟨Z30,Z31⟩|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33,Z34⟩|⟨Z30,Z31,Z32,Z33,Z34⟩
-     ·linarith only[Z24,Z30]
-     ·linarith only[h.q.hc,h.q.hX,h.q.he.2,h.q.hv.2,h.bi,h.pay.pole.1,yn,high.eq,high.w2,g0x0,wax0,wax2,Z20,Z21,Z25,Z33]
-     ·linarith only[h.q.he.2,h.q.hi,high.w2,Z20,Z21,Z32]
-     ·linarith only[ie,high.w2,Z20,Z21,Z31]
-     ·linarith only[ie,high.w2,Z20,Z21,Z31]
-   ·rcases se g0x0 wax0 with ⟨Z20,Z21⟩|Z20
-    ·simp only at Z21
-     rcases h.ubv high with ⟨Z30,Z31⟩|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33,Z34⟩|⟨Z30,Z31,Z32,Z33,Z34⟩
-     ·linarith only[h.q.hc,h.q.hX,h.q.hv.1,h.q.hv.2,h.bi,h.pay.floor,av,yn,ie,high.eq,high.w2,lm,g0x0,wax0,wax1,Z31]
-     ·linarith only[h.q.hc,h.q.hX,h.q.he.2,h.q.hv.2,h.q.ha,h.bi,un,ut,yn,high.eq,high.w2,g0x0,wax0,wax1,Z31,Z33]
-     ·rcases h.vCases with Z40|⟨Z40,Z41,Z42,Z43,Z44,Z45⟩
-      ·linarith only[h.q.hc,h.q.hX,h.q.he.2,h.bi,un,ut,ay,high.eq,high.w5,lm,g0x0,wax0,wax1,Z31,Z33,Z40]
-      ·linarith only[h.q.he.2,h.q.hi,high.w2,Z32,Z40,Z41]
-     ·linarith only[h.q.hc,h.q.hX,h.q.hv.1,h.q.hv.2,h.bi,un,ut,ay,ie,high.eq,lm,g0x0,wax0,wax1,Z31,Z33]
-     ·linarith only[h.q.hc,h.q.hX,h.q.he.2,h.q.hv.1,h.bi,un,ut,ay,ie,high.eq,lm,g0x0,wax0,wax1,Z31,Z33]
-    ·linarith only[h.q.hc,h.q.hX,h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,h.pay.pole.1,h.pay.floor,av,yn,high.eq,high.w2,lm,g0x0,wax1,Z20]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   linarith only[h.q.hX,h.q.he.2,h.q.hv.2,h.bi,h.pay.pos,h.pay.pole.1,ut,av,yn,high.eq,high.w2,lm,la,g0x0,g0x1,y]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   rcases h.ubv high with ⟨Z10,Z11⟩|⟨Z10,Z11,Z12,Z13⟩|⟨Z10,Z11,Z12,Z13⟩|⟨Z10,Z11,Z12,Z13,Z14⟩|⟨Z10,Z11,Z12,Z13,Z14⟩
-   ·linarith only[h.q.hX,h.q.he.2,h.q.hv.2,h.bi,h.so,h.pay.pos,av,yn,cm,high.eq,high.w2,lm,la,g0x0,y,Z10]
-   ·linarith only[h.q.hX,h.q.he.2,h.q.hv.1,h.q.ha,h.bi,h.pay.pos,un,ut,yn,cm,high.w2,lm,la,g0x0,y,Z11]
-   ·rcases hb3 g0x0 with Z20|⟨Z20,Z21,Z22⟩|Z20
-    ·linarith only[h.q.hX,h.q.he.2,h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.floor,un,ut,ay,cm,high.eq,g0x0,y,Z12,Z20]
-    ·linarith only[h.q.he.2,h.q.hv.1,h.q.ha,h.b0,h.bi,h.pay.pos,un,ut,yn,cm,high.eq,la,g0x0,y,Z20,Z22]
-    ·linarith only[h.q.hX,h.q.he.2,h.bi,un,ut,ay,cm,ie,high.eq,high.w2,high.w5,lm,g0x0,y,Z13,Z20]
-   ·linarith only[h.q.hX,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.pay.pos,un,ut,ay,cm,ie,high.eq,lm,g0x0,y,Z11]
-   ·rcases hb3 g0x0 with Z20|⟨Z20,Z21,Z22⟩|Z20
-    ·linarith only[h.q.hX,h.q.he.2,h.q.hv.1,h.b0,h.so,un,ut,ay,cm,ie,high.eq,g0x0,y,Z11,Z13,Z20]
-    ·linarith only[h.q.he.2,h.q.hv.1,h.so,h.pay.pos,un,ut,ay,cm,ie,high.eq,lm,g0x0,y,Z11,Z20,Z22]
-    ·linarith only[h.q.hX,h.q.hv.1,h.q.hv.2,h.bi,un,ut,ay,cm,ie,high.eq,lm,g0x0,y,Z11,Z13,Z20]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   linarith only[h.q.hX,h.q.he.2,h.q.hv.2,h.bi,h.pay.pos,h.pay.pole.1,ut,av,yn,cm,high.eq,high.w2,lm,la,g0x1,y]
 end ProximityPrize.SubmissionBinaryLower.ube.ubf
 end
 namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
@@ -1300,9 +142,23 @@ open Lean (RArray)
 open FQ RationalRows ube.ubf
 set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
-theorem LF5146 (z:Site74) (pay:∀ (d:Line53),ub6 .p 32 d → 0≤d.total 32 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F5146 z:=by
- have h:=pay ⟨4579036,2124487,-3933928,1063709,2138923,-3202492,-1043789,93653,288898,1966984,85366,742693,-826113,0,0,37087,119162⟩ ⟨by decide,by decide,by decide,cast75xh477k2⟩
- change (1960734359552+((-170732)*z.back+((-577796)*z.cr+(10620260*z.db+(12030024*z.dt+(6405264*z.du+((-3933968)*z.joint+((-238324)*z.sr+((-1063709)*z.x10+((-2087578)*z.x14+(2127138*z.x15+((-4277846)*z.x17+(1869902*z.x18+((-10402024)*z.x19+(187306*z.x27+((-9158072)*z.x4+((-4248974)*z.x5+(7867856*z.x6+((-187306)*z.x8+(-74174)*z.xr)))))))))))))))))))≤0
+end ProximityPrize.SubmissionBinaryLower.uga.Frame
+
+section
+set_option maxHeartbeats 95000000
+set_option maxRecDepth 7600
+namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
+theorem cast76xt1075k0:Rules53 .g 256 ⟨32527387,500,-90196080,20024531,25073634,-12571138,-12502403,0,1777596,71969254,0,10842299,-13174447,4000000002,1255243,0,905954⟩:=rC [B2 42 0 (B7 0 (L 0x1f05256600f82907d823e09ed06288fde2518225b140d600c002978a6504e5d785414bfe335087c13da180) (B2 31 0 (B2 11 0 (L 0x7c14959803e0a41f6350bf1ff18225b140d600c002978a6504e5d785414bfe33510f827b4180) (B2 0 (-1) (L 0x2ff497d453e0a0c4600e2882641999c62c5fe9011811920d5e6008001ba5c4504993a594026315be619f04f68180) (L 0xfa1007c144b58dbfd35950b241abd40100374b890113274b506fb1225403e09dd66107c13da180))) (B2 0 (-1) (L 0x2ff497d453e0a0c4600e2882641999c62c5fe9011811920d5e6008001ba5c4504993a594026315be615f04f68180) (L 0xfa1007c144b58dbfd35950b241abd40100374b890113274b506fb1225403e09dd660c7c13da180))) zc3 zc3 zc3 zc3 zc3) (L 0x3e0a79a603648ef15827c13da062b23d5fd1827113c276024007c69f2506b1868d41e3fa995147c13da185),L 0xbe52ba4271515e0c03d8e2bfec808f637cf402023d8df3d6089807e351c336917b5b0809bf2b7241c018ee943448007f0801b6e78787025e52e7c5c1,L 0x7f61b316714707ea0a1c02770d73a48089dc2c6802022770b1a60865c0be71c321e2b3d10808828c92c1c010afce06c80055080125c14287015d8fb7edc1,L 0x23df77842816a2f6ade1c0af16df5ec80abc58d7c0202af1635f609ca7c9351c394bebb8b0809501ffe41c04b303ff448017f08052ba00787005d30b67c600,L 0x4304f649c5a2db0438700516d768b2021b4e036388088902a8d8212daadd4707795a1b01c24da84d30701bca9b321c1c5e29444703f041d9b967860053fae1ddc0] [B2 44 0 (L 0x8fddc7402061f0525600800f82907c020523f771d608e5d78401c122d5d201d80d880636c0201300200a5e29801c0696a65407044b6281a0200) (L 0x11fbb8e987f610ccd6004e12e7c5c8158c3466052a9c639831ec1f67270216101a18012103e34f914098eefb506cf5716d80),L 0x47eee3a1c73d843334701384b9f11c85630d186067409725837b07d9c870085840681c048100b3d5c5b1c03e34f9060236681bd80,L 0x8fddc7402061f0525600800f82907c020523f771d608e5d78401c120002821d80d880636c02013002004b6281a02002978a600700b56a7801c0,B2 44 0 (L 0x8fddc7402061f0525600800f82907c020523f771d608e5d78401c12405cacdd80d880636c0201300204a5e29801c112ff8cc07004b6281a0200) (L 0x5fe92f98758643eb60186ea3fd8872ebc25048ddaad43b0c7c1e6014ae4d818060054bc53141f8ceb95013c376f580),L 0x11fbb8e802063e0a4ac00801f0520f8020547eee3a609cbaf0801c26f684c6dd80b100c6d8020160020090172b3760052f14c0070497fc6601c0,L 0xa56004011e70ce9857c14958603e0a41f185a5620b975e1141752d5986025b140d1822173e9e0707000a5e298504696a65580,L 0x8fddc7402061f0525600800f82907c020523f771d608e5d78401c1153953c9d80096c5034020262018db00804c00802978a6007004bfe3301c1,L 0xbfd25f00718bcec8da1c01686ec8a6816ff497d4213274b00705fabc3969c0c906af0070162a0ebc9c1280e8979880440080dd2e2006021c6164d80] [B2 45 0 (L 0x29f604c98719108d4f700e173b45dca324724e60ea1470b58251b01d1d704a8402449914600cc1b1218011abdbfa7059537a5980) (L 0x47eee3a615ca533c980101a8ce272b975e11424794fb96025ff19942188ba06e707000a5e298500d4af38180776015c6050e2519180),B2 45 0 (L 0x5fe92f861f94a679180203519c47285e3015982366212c6011504e218229a13f80704604014bc5306054bbac940e253b750896c503580) (L 0x47eee3a615ca533c980101a8ce273561dd87d8097fc6650859bd4e89c1c002978a6141e5d784500ca9b7f98033d67c4604ca9b7f980),B2 45 0 (L 0x17fa4be187e5299e460080d46711ca1cbaf08608d9884b1804541388608a684fe01c11810052f14c1828f650550896c503580) (L 0x11fbb8e9857294cf2600406a3389cae5d78450995b40418097fc6650853427f01c1c002978a61421753c8960896c503580),L 0x65b701061c59ea9c89c523ce80ba701421301a9c8534210ade5d245c02f7edfe609421158f9c13c100cf5b3e18147d3060604a30883d1c0,B2 45 0 (L 0x17fa4be61ce5299e58080d4671631cbaf0941197c36360afc22d8d8160014bc531407c69f2503e34f9140) (L 0x1f788396714c8846a79c070b9da2e7294f427c18110bdaac600a812718dc0427e6ca60a59aa1969c154101224c8a18096c50346004b6281a1c0)] [zc27,zc29,L 0x77e37b661453f15cd804de3bdb6284130d37dc0bf918b50b83600f98225768235704504011479a86005fc4771812d63d0a603d9303f181,B2 30 115 (L 0x2ff497c61d7d2925186fbfe07d60b975e11418a79aa060c52438651c21d3866f8707000a5e298504ee5e485801fb572f4704461e9e01c0) (L 0xbfd25f1875ce7adc602276a821863f8bbf3607975e114146bda7860ddac8fd182149ac674707000a5e29850462210c580569f7b4605187a78180),L 0x29f604c9851c2ba4860288097718a15330e107006c00a718118aae9c600408c18f1c234861070704704018310b860486130d1813200a6760044256f11c1,B2 30 89 (L 0x2ff497c61d7ee225186c3c4ccb60b975e11418a428a060c526cde51c21d3f4af8707000a5e298508eecc885801fca1ef470446638601c0) (B4 1 (L 0x17fa4be61cdb6b7b18055bb6006189f9fcfd8172ebc25045b111fd832ebe93d60ad6910d98160014bc53142a2a5f9500486a981813810e2b604f82918980) (L 0x6c7ef051c5fe92f98530c98401ef8f01186cf0de656053274b1467b8239060455d3bd81c14000dd2e21411300687608489f8bb1c012729d34701ee08e4180) (B2 30 90 (L 0x5fe92f9853df1e60600f88a8f185915fd75093274b1453dc11c8609ef8d3c1814000dd2e2142be025d5012502351843dc11c860766eed140) (L 0x53ec0991c7317ddbc4701380296e1c6258810f370592392718111ae39a870c9aa4f031c2a1ec6cac7055040489322860a215f59d80b5c46ac618d32a9201c0)) (L 0x7963201e7150cf88fe1c05f1169d4718a1b4e325c1183dbaec707a3b0d721c3fca187187088c39e60420114420045fb9821c235679e1d703eb5a62d1c13962dd1c7044ed54541c2)),B2 33 0 (B5 0 (L 0x1457cd0614bfd25f1881743d9d471afcdd9044322dd060071e3711804c6d74060665cffd1811a430e14707000a5e298503975e1140394a67960846ab4c71c01025b0b0705f05231180) (B2 30 85 (L 0x1457cd0614bfd25f1881743d9d4716f9e0a29859bdd92506fc07b9983dc3a02c607000a5e298503975e1140394a6796096dd747183b53bd2260447b4c401c0) (L 0x6c7ef051c5fe92f9867c1489c6188079349862976070604a53d1d181b23a000605000374b885013274b1401318cd3609f8612d183294f474604bf3760180)) (L 0x6c7ef051c5fe92f9867c1489c618fef4905cafffa500f2925d983764a496605000374b885013274b1401318cd360978e6ed1801bc404c608b23a3e981) (B2 30 85 zc39 zc18) (B2 30 85 zc39 zc18)) (L 0x879eac18777e37b66189b19ac31c613eb1a51478ae6e180193041cc7050a2315181229dbb54704504011479a86005fc4771805f7c01f60875c82a11c54288c546006f646711c1),L 0x7630c7b220514e5ac236805248a8da620621b5e0df34915f0446858214dd6dd3a8069ae091d8072ecc17f700f8223420200e48cc7d9f80c8c63cf394a41116e303c3c67c71c152e3360478086635fe6dba40,L 0xbd64153220519b03dfb6806038f3f46206329b5d2134916bda85e182216f370ba80471572b81e00120202f3f8015ed42f00200156d71e7df90cdf03a3c34a411bee3006085f907200772cc744780491972a27ba40,L 0x3ef1072d852a4176c60087c1dcd1c8324724e60459b1d78dc05a80e51606ec0947d805744af06093b2462a1c12a10091264518046b68576053e47b1581,L 0x3ef1072d852a4176c60087c1dcd1c8324724e60459b1d78dc05a80e51606ec0947d805744af06093b2462a1c12a1009126451801618460600d42fcb981,L 0x7de20e59c55482ed86010f83b9a1c8648e49c604b363af19c0b501ca26045d8128f9c0ae895e060a7648c541c154101224c8a1803ddb1e960046db37180] (by decide +kernel)
+end ProximityPrize.SubmissionBinaryLower.ube.ubf
+end
+namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
+open Lean (RArray)
+open FQ RationalRows ube.ubf
+set_option maxRecDepth 25000
+set_option maxHeartbeats 240000000
+theorem LF6075 (z:Site74) (pay:∀ (d:Line53),ub6 .g 256 d → 0≤T0 256 z d):F6075 z:=by
+ have h:=pay ⟨32527387,500,-90196080,20024531,25073634,-12571138,-12502403,0,1777596,71969254,0,10842299,-13174447,4000000002,1255243,0,905954⟩ ⟨by decide,by decide,by decide,cast76xt1075k0⟩
+ dsimp only [F6075,holds,coords,R6075,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/1*h
 end ProximityPrize.SubmissionBinaryLower.uga.Frame
@@ -1311,197 +167,7 @@ section
 set_option maxHeartbeats 95000000
 set_option maxRecDepth 7600
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
-theorem cast75xj18k2:Rules53 .a 256 ⟨20779219,10848551,-13492296,2684998,9230708,-11915566,1334332,0,8072640,141,356855,4831837,-8564510,2699662,460459,0,449942⟩:=by
- constructor
- ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  simp only[Mode53.zero,Zero,Mode53.spec] at cost
-  rcases cost with ⟨z0x0,z0x1,z0x2,z0x3⟩|⟨z0x0,z0x1,z0x2,z0x3,z0x4⟩|⟨z0x0,z0x1⟩|⟨z0x0,z0x1,z0x2⟩|⟨z0x0,z0x1⟩|⟨z0x0,z0x1,z0x2⟩|⟨z0x0,z0x1,z0x2⟩|⟨z0x0,z0x1⟩
-  ·rcases h.ucJ with ⟨Z10,Z11⟩|⟨Z10,Z11⟩|⟨Z10,Z11,Z12,Z13⟩|⟨Z10,Z11,Z12,Z13⟩|⟨Z10,Z11,Z12,Z13⟩|⟨Z10,Z11,Z12,Z13⟩|⟨Z10,Z11,Z12,Z13⟩
-   ·rcases h.uCases with Z20|⟨Z20,Z21,Z22,Z23,Z24⟩
-    ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.cz,h.pay.pos,un,ue,ezr,erz,z0x0,z0x1,z0x3,Z10]
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.cz,h.pay.pos,uk,ezr,z0x0,z0x1,z0x3,Z10,Z20]
-   ·rcases ubS h.q.hp (by decide) (0) with Z20|Z20
-    ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,re,un,ut,ezr,erz,z0x0,z0x1,z0x3]
-    ·linarith only[h.q.hc,h.q.hi,h.bi,h.cz,h.pay.pos,un,ut,uv,ez,kz,z0x0,z0x1,z0x3,Z20]
-   ·rcases ubS h.q.hp (by decide) (0) with Z20|Z20
-    ·linarith only[h.q.he.2,z0x0,Z11,Z12,Z20]
-    ·linarith only[h.q.hc,h.q.hi,h.bi,h.cz,h.pay.pos,un,ut,uv,av,ez,erz,z0x1,z0x3,Z11,Z20]
-   ·linarith only[h.q.hc,h.q.hi,h.bi,h.cz,h.pay.pos,ut,ez,ezr,erz,z0x0,z0x1,z0x3,Z10,Z11,Z12]
-   ·linarith only[h.q.hc,h.q.hi,h.bi,h.cz,h.pay.pos,ut,ez,ezr,erz,z0x0,z0x1,z0x3,Z10,Z11,Z12]
-   ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.cz,ut,ez,erz,z0x0,z0x1,z0x3,Z10,Z11,Z12,Z13]
-   ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.bi,h.cz,ut,ez,erz,z0x0,z0x1,z0x3,Z10,Z11,Z12,Z13]
-  ·rcases h.noGPay with Z10|⟨Z10,Z11⟩|Z10
-   ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ue,ezr,erz,z0x0,z0x1,z0x3,z0x4]
-   ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.pay.pos,un,ue,ezr,erz,z0x0,z0x1,z0x3,z0x4,Z10]
-   ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ue,ezr,erz,z0x0,z0x1,z0x3,z0x4]
-  ·rcases h.noGPay with Z10|⟨Z10,Z11⟩|Z10
-   ·linarith only[h.q.he.1,h.q.hv.1,h.q.hv.2,h.b0,h.so,az,hz.hw,z0x0,Z10]
-   ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.cz,h.pay.floor,av,ez,ezr,erz,z0x0,z0x1,Z11]
-   ·rcases h.ucJ with ⟨Z20,Z21⟩|⟨Z20,Z21⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩
-    ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.cz,av,ez,ezr,erz,z0x0,z0x1,Z10,Z21]
-    ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.bi,h.cz,h.limit,un,ut,ez,ezr,z0x0,z0x1,Z10,Z21]
-    ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,Z20,Z23]
-    ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.1,h.bi,h.cz,h.limit,un,ut,ez,ezr,z0x0,z0x1,Z10,Z23]
-    ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hr,h.bi,h.cz,re,ut,ez,erz,z0x0,z0x1,Z20,Z22,Z23]
-    ·rcases h.zero67 with Z30|Z30|Z30|⟨Z30,Z31⟩|Z30|Z30|Z30
-     ·linarith only[Z20,Z30]
-     ·linarith only[Z21,Z30]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,Z20,Z30]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,un,ut,ezr,erz,z0x0,z0x1,Z31]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,ut,erz,z0x0,z0x1,Z20,Z23,Z30]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,un,ut,ezr,erz,z0x0,z0x1,Z30]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,Z20,Z30]
-    ·rcases h.zero67 with Z30|Z30|Z30|⟨Z30,Z31⟩|Z30|Z30|Z30
-     ·linarith only[Z20,Z30]
-     ·linarith only[Z21,Z30]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,Z20,Z30]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,un,ut,ezr,erz,z0x0,z0x1,Z31]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,ut,erz,z0x0,z0x1,Z20,Z23,Z30]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,un,ut,ezr,erz,z0x0,z0x1,Z30]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,Z20,Z30]
-  ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.bi,um,ut,rb,ez,ezr,hz.hw,z0x0,z0x1,z0x2]
-  ·rcases h.noGPay with Z10|⟨Z10,Z11⟩|Z10
-   ·linarith only[h.q.he.1,h.q.hv.1,h.q.hv.2,h.b0,h.so,az,hz.hw,z0x0,Z10]
-   ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.cz,h.pay.floor,av,ez,ezr,erz,z0x0,z0x1,Z11]
-   ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.cz,ut,av,yn,ya,ez,erz,z0x0,z0x1,Z10]
-  ·linarith only[h.q.hc,h.q.hL,h.q.hi,h.bi,h.cz,h.pay.pos,ut,uv,uk,ez,kz,kwz,z0x0,z0x2]
-  ·linarith only[h.q.hc,h.q.hL,h.q.hi,h.bi,h.pay.pos,ut,uv,uk,ez,kz,kwz,z0x0,z0x1,z0x2]
-  ·rcases h.ucJ with ⟨Z10,Z11⟩|⟨Z10,Z11⟩|⟨Z10,Z11,Z12,Z13⟩|⟨Z10,Z11,Z12,Z13⟩|⟨Z10,Z11,Z12,Z13⟩|⟨Z10,Z11,Z12,Z13⟩|⟨Z10,Z11,Z12,Z13⟩
-   ·linarith only[h.q.hc,h.q.hL,h.q.hi,h.bi,h.cz,h.pay.pos,av,uk,ez,kz,kwz,z0x0,z0x1,Z10,Z11]
-   ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,ut,ez,kwz,z0x0,z0x1,Z10]
-   ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hi,h.bi,h.so,h.cz,h.pay.floor,ut,ez,z0x0,z0x1,Z10,Z11,Z12]
-   ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hi,h.bi,h.so,h.cz,ut,ez,z0x0,z0x1,Z10,Z11,Z12,Z13]
-   ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hi,h.bi,h.so,h.cz,h.pay.floor,ut,ez,z0x0,z0x1,Z10,Z11,Z12]
-   ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.b0,h.bi,h.so,h.cz,ut,ez,z0x0,z0x1,Z10,Z11,Z12,Z13]
-   ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hi,h.bi,h.so,h.cz,ut,ez,z0x0,z0x1,Z10,Z11,Z12,Z13]
- ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 hg ie hw hf hp cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
-  simp only[Mode53.far,Mode53.spec] at cost
-  rcases ucN cost hp with ⟨z0x0,z0x1⟩|⟨z0x0,z0x1,z0x2⟩|⟨z0x0,z0x1,z0x2⟩|⟨z0x0,z0x1⟩
-  ·rcases hf with Z10|Z10
-   ·linarith only[h.q.hL,h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.hK,h.bi,h.cz,h.pay.pos,h.pay.pole.1,h.pay.floor,ut,av,cm,hg,z0x1,Z10]
-   ·linarith only[h.q.hL,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,yn,ya,cm,hg,z0x0,z0x1,Z10]
-  ·rcases hf with Z10|Z10
-   ·linarith only[h.q.hL,h.q.he.2,h.q.hi,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,uv,cm,hg,z0x0,z0x2,Z10]
-   ·linarith only[h.q.hL,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,yn,ya,cm,hg,z0x1,z0x2,Z10]
-  ·linarith only[h.q.he.2,h.q.hi,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,ut,uv,cm,gr,her,z0x0,z0x1,z0x2]
-  ·linarith only[h.q.hL,h.q.he.2,h.q.hi,h.q.hv.2,h.bi,h.cz,h.pay.pole.1,h.pay.floor,ut,av,cm,hw,gr,her,z0x0,z0x1]
- ·intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v≤r:=by have :=h.q.hv;have :=h.q.hr;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
-  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
-  rcases h.step hg with g0x0|g0x0
-  ·specialize eqn g0x0
-   simp only[Mode53.spec,ubL,ubM] at eqn
-   rcases eqn with ⟨Z10,Z11⟩|⟨Z10,Z11,Z12,Z13⟩|⟨Z10,Z11,Z12,Z13⟩|⟨Z10,Z11,Z12⟩
-   ·rcases nu with Z20|Z20
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,av,yn,ya,hg,hk,hL,Z10,Z11,Z20]
-    ·linarith only[h.q.hc,h.q.he.2,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,un,uv,hg,ie,hk,hL,Z10,Z11,Z20]
-   ·rcases nu with Z20|Z20
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,av,yn,ya,hg,hk,Z10,Z11,Z13,Z20]
-    ·linarith only[h.q.hc,h.q.he.2,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,un,uv,hg,ie,hk,Z10,Z11,Z13,Z20]
-   ·rcases nu with Z20|Z20
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,av,yn,ya,hg,hk,Z10,Z11,Z13,Z20]
-    ·linarith only[h.q.hc,h.q.he.2,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,un,uv,hg,ie,hk,Z10,Z11,Z13,Z20]
-   ·rcases nu with Z20|Z20
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,av,ue,hk,rv,lmu,g0x0,Z12,Z20]
-    ·rcases uca nuq with Z30|⟨Z30,Z31⟩
-     ·linarith only[h.q.hc,h.q.he.2,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,un,uv,ie,hk,g0x0,Z10,Z12,Z20,Z30]
-     ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,ue,hk,rv,g0x0,Z10,Z12]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   rcases nu with Z10|Z10
-   ·linarith only[h.q.he.2,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,un,av,ue,yn,ya,cm,hs,lmu,g0x0,y,Z10]
-   ·rcases uca nuq with Z20|⟨Z20,Z21⟩
-    ·linarith only[h.q.he.2,h.q.hi,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,ut,uv,cm,hk,lmu,g0x0,y,Z10,Z20]
-    ·rcases step53 k (0) with Z30|Z30
-     ·linarith only[h.q.hv.1,h.q.hr,h.bi,h.so,h.cz,h.pay.pos,re,ut,ur,cm,hk,g0x0,y,Z10,Z20,Z30]
-     ·linarith only[h.q.he.2,h.q.hi,h.bi,h.cz,h.pay.pos,h.pay.pole.1,ut,ue,cm,hk,rv,g0x0,y,Z20,Z21,Z30]
- ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high
-  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
-  rcases h.bucket hg with g0x0|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩
-  ·specialize one g0x0
-   simp only[Main,Mode53.spec,ubL,ubM] at one
-   rcases one with ⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2,_⟩|⟨wax0,wax1⟩
-   ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,hw,high.eq,wax0]
-   ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,hw,high.eq,wax0]
-   ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.b0,h.cz,h.pay.pos,h.pay.pole.1,ut,av,hg,hw,high.eq,la,wax0,wax1,wax2]
-   ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.cz,h.pay.pos,h.pay.pole.1,av,yn,ya,hg,high.eq,la,wax0,wax1]
-   ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.cz,h.pay.pos,h.pay.pole.1,av,yn,ya,hg,high.eq,la,wax0,wax1,wax3]
-   ·rcases ubS h.q.hp (by decide) (89) with Z20|Z20
-    ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.1,h.b0,h.cz,h.pay.pos,h.pay.pole.1,av,yn,ya,hg,high.eq,la,wax0,wax2,Z20]
-    ·rcases step53 e (0) with Z30|Z30
-     ·rcases h.ueM high with ⟨Z40,Z41⟩|Z40|⟨Z40,Z41,Z42,Z43⟩|⟨Z40,Z41,Z42,Z43⟩
-      ·linarith only[h.q.hc,h.q.hL,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,av,ie,high.eq,g0x0,wax0,wax2,Z20,Z30,Z40]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hi,h.bi,h.cz,h.pay.pos,ut,av,ie,high.eq,g0x0,wax0,wax2,Z20,Z30,Z40]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,ut,hg,ie,high.eq,wax0,wax2,Z30,Z40,Z41]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hi,h.q.hv.1,h.b0,h.so,h.cz,h.pay.floor,ut,hg,high.eq,wax0,wax2,Z30,Z40,Z42]
-     ·rcases h.cash67 with Z40|⟨Z40,Z41⟩
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,un,ut,uv,g0x0,wax0,wax2,Z20]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,uv,high.eq,g0x0,wax0,wax2,Z20,Z40,Z41]
-   ·rcases h.ubv high with ⟨Z20,Z21⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23,Z24⟩|⟨Z20,Z21,Z22,Z23,Z24⟩
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.bi,h.cz,h.pay.floor,av,ie,high.eq,high.w2,lm,g0x0,wax0,wax1,wax2,Z21]
-    ·rcases step53 p (834) with Z30|Z30
-     ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,h.cz,ut,yn,ya,high.eq,high.w2,g0x0,wax0,wax1,wax2,Z20,Z23]
-     ·linarith only[h.q.hc,h.q.he.2,h.bi,h.cz,un,ut,av,high.eq,high.w2,g0x0,wax0,wax1,wax2,Z22,Z23,Z30]
-    ·rcases ubS h.q.hp (by decide) (84) with Z30|Z30
-     ·linarith only[h.q.he.2,h.q.hv.2,h.q.ha,hg,lm,Z21,Z30]
-     ·linarith only[h.q.hc,h.q.he.2,h.q.hv.2,h.bi,h.cz,ut,high.eq,high.w2,high.w5,lm,g0x0,wax0,wax1,wax2,Z20,Z23]
-    ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.cz,ut,ie,high.eq,lm,g0x0,wax0,wax1,wax2,Z20,Z21,Z23]
-    ·rcases ubS h.q.hp (by decide) (85) with Z30|Z30
-     ·linarith only[h.q.hv.1,h.q.hv.2,hg,ie,high.eq,lm,Z21,Z30]
-     ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.cz,ut,ie,high.eq,high.w5,lm,g0x0,wax0,wax1,wax2,Z20,Z23,Z30]
-   ·rcases se g0x0 wax0 with ⟨Z20,Z21⟩|Z20
-    ·simp only at Z21
-     rcases h.cash67 with Z30|⟨Z30,Z31⟩
-     ·rcases h.ubv high with ⟨Z40,Z41⟩|⟨Z40,Z41,Z42,Z43⟩|⟨Z40,Z41,Z42,Z43⟩|⟨Z40,Z41,Z42,Z43,Z44⟩|⟨Z40,Z41,Z42,Z43,Z44⟩
-      ·linarith only[Z30,Z40]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,h.cz,ut,yn,ya,high.eq,high.w2,g0x0,wax0,wax1,Z30,Z43]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.2,h.bi,h.cz,ut,high.eq,high.w2,high.w5,lm,g0x0,wax0,wax1,Z30,Z43]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.bi,h.cz,ut,ie,high.eq,lm,g0x0,wax0,wax1,Z30,Z41,Z43]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.1,h.bi,h.cz,ut,ie,high.eq,lm,g0x0,wax0,wax1,Z30,Z41,Z43]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hi,h.bi,h.cz,uv,av,high.eq,high.w2,lm,g0x0,wax0,wax1,Z30,Z31]
-    ·rcases h.ubv high with ⟨Z30,Z31⟩|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33,Z34⟩|⟨Z30,Z31,Z32,Z33,Z34⟩
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.1,h.bi,h.cz,h.pay.floor,av,ie,high.eq,high.w2,lm,g0x0,wax1,Z20,Z31]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,h.cz,ut,yn,ya,high.eq,high.w2,g0x0,wax1,Z20,Z30,Z33]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.2,h.bi,h.cz,ut,high.eq,high.w2,high.w5,lm,g0x0,wax1,Z20,Z30,Z33]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.1,h.bi,h.cz,ut,ie,high.eq,lm,g0x0,wax1,Z20,Z30,Z31,Z33]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.1,h.bi,h.cz,ut,ie,high.eq,lm,g0x0,wax1,Z20,Z30,Z31,Z33]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   rcases hb2 g0x0 with Z10|⟨Z10,Z11⟩|Z10
-   ·linarith only[h.q.hL,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.cz,h.pay.pos,h.pay.pole.1,av,yn,ya,high.eq,la,g0x0,g0x1,y,Z10]
-   ·linarith only[h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.cz,h.pay.pos,h.pay.pole.1,av,yn,ya,high.eq,la,g0x0,g0x1,y,Z10,Z11]
-   ·linarith only[h.q.hL,h.q.he.2,h.q.hv.1,h.bi,h.cz,h.pay.pole.1,h.pay.floor,av,ie,high.eq,high.w2,lm,g0x0,g0x1,y,Z10]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   rcases hb3 g0x0 with Z10|⟨Z10,Z11,Z12⟩|Z10
-   ·linarith only[h.q.hL,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.cz,h.pay.pos,h.pay.pole.1,av,yn,ya,cm,high.eq,la,g0x0,y,Z10]
-   ·linarith only[h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.cz,h.pay.pos,h.pay.pole.1,un,av,cm,high.eq,la,g0x0,y,Z10,Z11]
-   ·linarith only[h.q.hL,h.q.he.2,h.q.hv.1,h.bi,h.cz,h.pay.pole.1,h.pay.floor,av,cm,ie,high.eq,high.w2,lm,g0x0,y,Z10]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   linarith only[h.q.hL,h.q.he.2,h.q.hi,h.bi,h.cz,h.pay.pos,h.pay.pole.1,un,av,high.eq,high.w2,lm,la,g0x0,g0x1,y]
+theorem jet76zb1013k0:JRulesB72 .z .skip 2048 ⟨32083660,21389273,-114929883,28749076,32901097,-61650032,-3334131,0,22621015,133802424,0,14783452,-32696440,4000000002,4686662,692000,277843⟩ 0 0:=jC [B2 42 0 (B7 0 (L 0x2a788617f1fd960cf4c66c9812e109e98c3f188ce6df2d60aec5cb4181600c65bfc9403f5ac05006b44e91802a1da5c60cf4c61f980) (B2 11 0 (L 0x7fb91f50e34401465d5962cf4c619d80306975a608f9743c181200e1ea9900151e405023c1a314036d590e610519673d80) (L 0x38c25dd43a32d2e5007148b57d20060d2eb58014659cf6047cba1e181100d0f54d00a8f204011e0d19407052b8510519673d80)) zc0 zc0 zc0 zc0 zc0) (L 0x17f1fd960cf4c66c9812e122a7882ce6df2d60aec5cb4181600c65bfc9403f5ac05006b44e91802a1cfbe60de98ee6988),L 0x153c00518bf8fec802037a63364008057000c2f4c61f8008047a630fd8619cdbe5a009085d8b96800241c002087a630fd8032dfe400701fad60001c035a27480080150ed2e00201,L 0x4db0c07690092270b3857d5d82ed1d8401eaff5018033f560dc70c58ec0f34a00de1d7be5701a6b582a5c116a7ce730806e8433148e4e6013eb999b1c1,L 0xb1614b00080d465b7600200a32f8f000814519673d80fd6b0000701ad13a4002031e98ef2000900913c60e00240a32ce7800804bb172d0002411800308a3049f73e0065bfc800701eed5e300201,L 0x63324d40d80d7329b046a00468d52ab280dcc22f718a011732896602a470f201c0479526d1880f4ea09833a001bd30dece59011a2e34e7a011f365321e09044010c243e6254c700fd85e721e01,L 0x45471cb170d9961f989c020ca62da70eaf9e7129c11996115022fa1a01803b38b5f870d897d3a99c0196ae79698008323aed9c119d2883608075042382c8bc6009e9657cdc0,L 0xcff4e8bd2055145e206880f25d219c220235737d96048e7785742013f9bd15308005ba41013c5bf9534803889d983e201f87ac7c40805fe08254248700704b6007e6560021c8ad687011aa093b1c1,L 0x7a6341c0081892556dd8135a27480081042a198380240124aadb8009045d8b96800241c00209fad60001c037b5a9937800925617a020032dfe4007007a633680201,L 0x7a6341c0081892556dd807eb58000700d689d20020410a8660e00900492ab6e002411762e5a000907000833fa101937800925617a020032dfe4007007a633680201,L 0x3d1d3541a20677ec9af603f45a1c01c06b21275d0804759eeef0e24044e90404563c7754d2403bf64d7800904bad8cff1024117f830c68e198f4e00659ddd68704e206fd35a00,L 0x7a6341c0081892556dd807eb58000700d689d20020410a8660e00900492ab6e002411762e5a000907000825e39cf337800925617a020032dfe4007007a633680201,L 0x65e8f201a246b51e285600698221c0200b2a46d5d08049e6aa7f0e24072e90404a2a98054d2405a8f1428009053792edf1024127f8308fa5579f4e00a9730d68700e206fd35a00] [B2 44 0 (L 0x54977e2002467a6341c00818a92efc5807eb58000700d689d2002016bcb5b3f180c79d669300242c00208cb7f9001c01e98cda00806ec5cb400200) (L 0x3864fec61d7180a19873f5ac05006b44e918135d087c60f9ef2c7982600865bfc9414adcf401762e5a180),L 0x331b86de71d5dedf4f5c7396a3e060061367329c5c2f19e9b7005a684f91c157109804e2959c0170d73560068ab9c89c0,L 0x54977e2002467a6341c00818a92efc5807eb58000700d689d2002012cd8925f180c79d669300242c0020aec5cb40020032dfe400700fbcb2380200,L 0x54977e2002467a6341c00818a92efc58135a2748008051b97617c6001762e5a00090879d669300242c00209fad60001c032dfe400700543b4b80201,L 0xa92efc400246f4c683800819525df8980fd6b0000701ad13a400202343193c5f1908f3acd260024218003095af2217c60065bfc800700a8769700201,L 0x54977e2002467a6341c00818a92efc5807eb58000700d689d2002013823babf18005d8b968002421e759a4c0090b0008232dfe4007047a633680200,L 0x5bbad483e061525df8800919e98d07002062a4bbf1601fad60001c035a27480080857cfe937c6421e759a4c0090b0008232dfe400704543b4b80200,L 0x9e71a383e061525df8800919e98d07002062a4bbf1601fad60001c035a27480080853a47c47c6421e759a4c0090b0008232dfe400700543b4b80200] [B2 45 0 (L 0x1c327f661ca480e79891fad60501256e7542228c71560143f695422ec5765608c008d2e3550b2dfe500520e3050aec5cb540) (L 0x12618f60009005a158b803e4516f0b2c6f9918930c7b18217c00d2a080cc81cbc149641fc9cd3ad2804915664cd064223fd3028367d38ba029892f40770042bbae796640288d99d4c80448abb1c3e640),B2 45 0 (L 0x1c327f661ca480e79891fad605014154f142228c71560143f695422ec5765608c03cb7f940618d259404b149150aec5cb540) (L 0x14987e2000902b5beef03e05f4a7eaaf9818a4c3f1182fd4b52a070c640313649641a861882d2804824013dd064217fd30d96cc401dc16b378062e803d2b3189660012606c4d4c90441205ed3e640),B2 45 0 (L 0x1c327f661ca480e79884a66a406ec5cb542228c71560143f695422ec5765608c03cb7f94007eb5814016cc3b50eec5cb540) (L 0x7460014053aebe2614f4c6839863a3208fd6b01401ad13a4610a8769718119b0a4ea709803196ff250951a5a1580111aa0d4705ccc13a580),L 0x817040a60ea78835496d44614f4c68398dce6de75604a8769718460006b448fd83196ff2500fd6b0140165204e69bb1980,B2 45 0 (L 0x54977e261ded82b698a1ea8eaf6017c208140990ec75016b899558012d4f7b60a5d0274d829008989fad4015e074860097419c180) (L 0x8153b300b8185ccc160020048fdfb600814f4c683802062e660b508fd6b0001c01ad13a40080a7d2357802012a1da5c008051c5c758020260020865bfc801c0546c1480b8008e2f8e80200)] [zc44,zc46,L 0xa92efc41c7385373ca71cbe10401809a3aa1a6109b77fde9c04628b0e070918a0c5e1c2481029e50659821313f58604ab9c60d83,L 0x31585ee987160c2f1e71f76f681405ddc4be61097353a9801c58d0b170887856875c215109641f3d412070ae6603f123e2981,L 0xa92efc41c7385373ca723b34d3318426ddff7a70118a2c381c246283178709204054fb6e46084c4fd61802f84100604ab9c60d83,L 0x1c327f661c92aa9cd88d689d250443dbdcd8216da301146f5dd82561279b608c02cb7f94007eb58141640b24500b2b061981,L 0,L 0xf83396b9c53dae76a271cbf833be5c7454b42060075535ed9c1986b959601de2f3818154ecfeee700e1630015c25848f631709a4421bd270b604411dec91c3,L 0x22b8ec9985c5617ba61f17db12587ddbda050177712f98181b6d350041cd0e981f962b246038440b958211a8313d70854425907cf500a39ec6d82,L 0x3864fec61d4901cf1832caa540cfd6b01401ad13a4610a73fc498068cfbf7604b2a950068cf159609802196ff25084f031f581,L 0x3864fec61d4901cf1832caa540cfd6b01401ad13a4610a73fc498068cfbf7604b2a950068cf159609802196ff25074acbf941,L 0x1c327f6187a480e7861dfad6014035a27486114e7f89180bb172d06045b869a180d1f77fc60b00232dfe45004f031f581] (by decide +kernel)
 end ProximityPrize.SubmissionBinaryLower.ube.ubf
 end
 namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
@@ -1509,9 +175,104 @@ open Lean (RArray)
 open FQ RationalRows ube.ubf
 set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
-theorem LF5255 (z:Site74) (pay:∀ (d:Line53),ub6 .a 256 d → 0≤d.total 256 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F5255 z:=by
- have h:=pay ⟨20779219,10848551,-13492296,2684998,9230708,-11915566,1334332,0,8072640,141,356855,4831837,-8564510,2699662,460459,0,449942⟩ ⟨by decide,by decide,by decide,cast75xj18k2⟩
- change (3790813440768+((-356855)*z.back+((-8072640)*z.cr+(13266372*z.db+(24732778*z.dt+(11915706*z.du+((-141)*z.joint+((-449942)*z.sr+((-1342499)*z.x10+(1334332*z.x14+(2684858*z.x15+((-9230708)*z.x17+(2265258*z.x18+((-16865682)*z.x19+((-20779219)*z.x4+((-10848551)*z.x5+13492296*z.x6))))))))))))))))≤0
+theorem LF6084 (z:Site74) (J:ℚ) (b:J≤0) (pay:∀ (d:Line53) (C E:ℤ),ule .z .skip 2048 d C E → 0≤d.total 2048 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*J):F6084 z:=by
+ have h:=pay ⟨32083660,21389273,-114929883,28749076,32901097,-61650032,-3334131,0,22621015,133802424,0,14783452,-32696440,4000000002,4686662,692000,277843⟩ (0) (0) ⟨by decide,by decide,by decide,jet76zb1013k0⟩
+ dsimp only [F6084,holds,coords,R6084,qval,coord]
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (4:ℚ)/2*h + (0:ℚ)/2*b
+end ProximityPrize.SubmissionBinaryLower.uga.Frame
+
+section
+set_option maxHeartbeats 95000000
+set_option maxRecDepth 7600
+namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
+theorem jet76z1041k2:JRulesB72 .z .psi 256 ⟨172902845,159375500,-249999980,54369441,70630674,-124999975,-5732136,0,64471170,212979704,0,32449238,-67518421,4000000002,10154886,763377,477677⟩ 0 0:=jC [L 0x1f4434610339a3ad4c39512f7600f7916cd824063fd5604403749ed402e97c5009af386500cf6705581,L 0x1493d4601cace693100704c6902401c4295060361d2300f4a0200295060300805018ff540201100208a54180d80749ed00602e97c401809af3860070368e86c01c1,L 0x110433110067348c587174be25004d79c318372a26ff601ef22c2d8280c7faa604803e93da40067b38e181,L 0x1104a3110067348c587174be25004d79c318372a26ff601ef22c2d8280c7faa604803e93da40067b38e181,L 0x3efd0c31647f0218800ee3412b1c32c8fcea00804b23f3a981177a79c47004e14b68620330afedadc8024c20bc7320281c98a95480481082eb101b4603bf31b055c1,L 0x5a88b2d5c23e803299cd26201c4ce68eb0070739a3ad415d2f88060135e70c01c394ec1b007009595d3c02021ec7dbdcb80600423a4f680600d0651f81c0,L 0xc12f38487198febcef1c314f64ede8808da33a11824b0df4e870a4112e8a1c18f3d5288700560e97742011f306eb2c805f0425a460bc605b4677e8dc0387cecc60063faededc1,L 0x98d8a1807184c6c3f5824d79c3007107bc8b660200131b0fd0080480c7faa02018010974be20180547e641d70098d8bd01c03a4f68060098d89b81c1,L 0x98d8a1807184c6c3f5815d2f88060135e70c01c41ef22d9808004c6c3f402012031fea8080600435a515c9d70098d8bd01c03a4f68060098d89b81c1,L 0x4c99092f20672c7979604452946f1c0e6017ae8704c36543cc2001ba1cf028804d6859d8220072c7979008057e51b00b20117c21088a866ddc0ad1bbcc605db30fc45c0,L 0x98d8a1807184c6c3f5815d2f88060135e70c01c41ef22d9808004c6c3f402012031fea8080600428087837d70098d8bd01c03a4f68060098d89b81c1,L 0x2abbc7251c6395d98e606695ae51808051aaf870452552f04200f6a70cb87048504f4f6200395d98e00804d54b3719201d410881987275c060938446009e65a96dc0] [L 0x3d6eb3718635000401eeb8f51854c6c50c618d40812e97c45009af38618113828a3c702f549e142287c65807090021d27b45004c6c4dd81,L 0x14a174e071c85e244d1c8ba5f105026bce1818553e76d10700db5435d8110108ac61dc31c0749ed05034b85da580,L 0x7c4485fd481899717a21a031557f052c80a4671d958117632de27004dc73cc3201b2e8a61e70ece94cd7020220220902918535600ea26dda6005aec6593e00,L 0x4259a73c02464cb8bd10c8184259a73dc226e39e618804c0bd91cf200102918535490860472d9a0242404208bb196f11c01d44dbb47036c51546dc1,L 0x40e4e91c02464cb8bd10c81840e4e91dc12ec65bc47009b8e798620136025cf3c80040a4614d5242186efaee80909010831d44dbb47036c51546dc1,L 0x45abadf802464cb8bd10c81845abadf9c12ec65bc47009b8e798620122e74983c80040a4614d5242173d49b780909010821d44dbb47044cb8ba0de00,L 0xf2003cc5c64e1768f008184c6c50c02064e1768f606e97c401809af38600708f26ff173e0253e76d10080840082749ed00604da3a1b01c0,L 0x6f4db4b1718f7917a80206131b1430080c40cc29402024e1768f606e97c401809af38600708e5bc8813e0253e76d10080840082749ed00600da3a1b01c0] [B2 45 0 (L 0x3de45ea071d371abc61ca22f1d306031e2cfc58252045f28702ef230818283476a70708c0401094f52f70857771c18097daddd6086095fbf9c0) (L 0xf7917a80206131b14300818f7917a983ba5f100600c27dad4230cd7428080768e86c01c127f8f100708400809ac2e695709d27b40180f5b964d57084063fd50200),B2 45 0 (L 0x1ef22f5071c9b8d5e31ca1178e986019181a498229022f9470177918418241a3b5387086043aeee3850610337f9804b52a5560b04afdfd80) (L 0xf7917a80206131b14300818f7917a983ba5f10060c9294fe05a01da3a1b007046b3fe17520210020dd27b401819af3860070055caea5d6001850694d480458b4669d600),B2 45 0 (L 0x3de45ea071d371abc61cb18257efe7004d64cd4152045f28702ef230818283476a70708c04315ddc7060086f0ff5804e82a2260c6095fbf9c0) (L 0x1337b904020612cea7df4819337b90583b77593c602621edfa1c2139e24075b44ca51c15297cf5bc80bf04372cc54c6087676fe846006014557288049f76c2cd600),L 0x7af810460fe8433de44f061498d8a198ea1fed606046d1d0d98420004d79a5583e93da4005d2f89407710573fa9940,B2 45 0 (L 0x740c316c71e47522135cb28e0e9ac7010615ae980d98b3706020f5c1669c01a64f619708441ea0f02025a108a3ff549801a549c2e700c2438689c0) (L 0x5e7a989fe06178edff00800ec69ec01c598d8a1807185e3b7fd835d2f88060135e70c01c21cb845880805b4743601c480108e93da0180efb8f3ff70178ee7c01c0)] [zc42,zc28,L 0x3d230d2617de45ea187cae5cd96222f1d314022df70e605b0d3bb5821564259470058f19a55c1e7fd4e560f000515733a6095ddc7145,L 0x120d464471de8b32e588a3132e5021e5455181139be21a709850c38d8025a9285e708e513f331c2e009982bd941247b3366004beb4c59c1,L 0xf48c34985f7917a861c4dc6af19c930b7d0a61055909651c0163c66957079ff539583c0010dfb4f98257771c5022f1d3145,B2 30 89 (L 0x3de45ea1871ffb6e3471891c40c2dc27436a486053ea63718343e527c470bdfca4a182c0095ddc71408bc74c506308b69580577f518c704d1a40601c0) (B4 1 (L 0x23bbd1055285d3861ddd07471874e2f6ad6049af38618580808306086287e021c24008749ed1402e97c4505f1c7b5426dd2464605ef22d6180) (L 0x2e1d0618717e0411735a2087164ab71009a3c370619732ffeadc17436a48618ab85b361c1b2abb0a870b00257771c5022f1d31409b440756095fc34651c084374b84700ab85b741c0) (L 0xf58dc4004239de01c01e507a1a714b086d7c1c768d20350706c19e1853cbf961c709a3852151c21410a471a1140e8f6d45057732f4d8029022f94710f2c0f501c1) (L 0x7e5cebdc20733749742681ca39d71581ed44e5307052a0728c1c2257c59466801349acfa820518820aca4cba18011d619087060d3ea625c037b44bf1880ca39d7140202)),L 0x14610466154a174e18743a1ef3620ba5f1140ea9486504904693d8272161dc601da5de1d814d546f760d0001813992608749ed145,L 0xee9a55ee2052595627208004357fb242061c62ee5f68199d97554118637098700511b782420452ce4f9a6800965589c8201a5fa179070c86082f42c8386073ca2252dc3,L 0x265c743871474730f81c058042506185c47cd99c81178e98603a1b52418439aef99670074730f81c1bce351060c6042aeee38501fa2c84d82,L 0x2942e9c002078743de60081e6aa37b9805d2f880070135e70c00201482349e0080b90b0ee00200ed2ef0e008066aa37b80203800208e93da001c05a7c00109804c6e7dd42601,L 0x14a174e18767b3942620ba5f114026bce18611c8587718076977876053551bdd834008749ed14012870ed60042b465181,L 0x28c208c616942e9c1878743de662174be21404d79c30605208d27982e42c3b8603b4bbc39819aa8dee60e0023a4f685008cd0a0581] (by decide +kernel)
+end ProximityPrize.SubmissionBinaryLower.ube.ubf
+end
+namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
+open Lean (RArray)
+open FQ RationalRows ube.ubf
+set_option maxRecDepth 25000
+set_option maxHeartbeats 240000000
+theorem LF6095 (z:Site74) (J:ℚ) (b:J≤0) (pay:∀ (d:Line53) (C E:ℤ),ule .z .psi 256 d C E → 0≤d.total 256 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*J):F6095 z:=by
+ have h:=pay ⟨172902845,159375500,-249999980,54369441,70630674,-124999975,-5732136,0,64471170,212979704,0,32449238,-67518421,4000000002,10154886,763377,477677⟩ (0) (0) ⟨by decide,by decide,by decide,jet76z1041k2⟩
+ dsimp only [F6095,holds,coords,R6095,qval,coord]
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (4:ℚ)/2*h + (0:ℚ)/2*b
+end ProximityPrize.SubmissionBinaryLower.uga.Frame
+
+section
+set_option maxHeartbeats 95000000
+set_option maxRecDepth 7600
+namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
+theorem jet76t907k0:uAos .skip 128 ⟨780141555,554246600,-645357827,250108235,289752644,-177537431,-155832517,-19822190,173254732,72570744,0,86782225,-156802602,37012467,25359722,0,0⟩ 0 18506232:=aC [L 0x51913a986b3d0fd7604973b37181ee8594b603015ac2d8c3ab483f6013ed98b98212b13c54700800234c3f0610c17ab5182,L 0x320d53058825cecdc607ba1652d80c056b0b630ead20fd804fb662e6084ac4f151c020008d30fc18146987e0608c17ab5182,L 0x167a228d8725cecdc6065cf8d001ae45073720c17ab51832664793d70a78dfce98012b13c54700800234c3f060ddbdcad181,L 0x59e88a361c973b371818dc83af6004845029dc8305ead460c54a80cb9c2a4c5e55004ac4f151c020008d30fc18146987e6604c17ab3981,L 0x167a228d8725cecdc605de39a5d801374ddbf720c17ab5183178593d57089d032198012b13c54700800234c3f0608edee56981,L 0x23f0655187716c694604776899e5c032ef268972244701f183379e88f5701f7e0255823813b4fc70180069e4bd0609dbdcad180,B2 30 15 (L 0x404400d00a1001000) (L 0xe40802cf4435070c4b9d9b81c158db98e8701fa4a2721c212e7fc7070c487ac18dc1182f56a0709e23f5921c49589e2a0700404011a61f8070c69b2218dc2ef05cda60124480631c0),zc15,zc15,L 0x177b71ca4201281315aa809006b4e786ca245d50cbed609e0acd9ac201efda4a07880b7d76dd3d2006a865f680804b9c14782c2404f82015ec5b2102027fd879eb58095115448d200,L 0x4b9d9b80201810b8b000801598a5ec02056ac15f50860bd5a802042ff8ec9c0800d582be01c19589e2a008004008011a61f80080450e4e25be001d804877080939181501c0,L 0xc8daa50c201156c6a938090395d78bae20544aadeb60900f6f8642013c61ecb28809dda35e1f20022556f580804634d907e42402a8200bb850eb020149ff9f2c7804705c6c2f200] [L 0xf5837b00718b3d114602024940693d7065cecdc01c14085c5800800acc52f602024afad0007098d1f90d82c17ab500704b5e52990e003b6cb9a0081200408d30fc0070c9c8c0a81c0,L 0xa07b1cd809640650c70b667ab798525a9ce297044e2d3827a008639cbd4720cd926051c1339cd5ce706b6d7511832210096040bc1c19ee280ca7052b272099c0,L 0xb3d11460202290faac1d8065cecdc01c14085c5800800acc52f602024afad0007098d1f90d82c17ab5007063f698d8dc58010234c3f001c1256278a80804548db1f8200,zc12,zc12,L 0x1053761c71897712018046fa66360c973b37181b3d110c603015ac2d854bb89408c17ab518117c7a45970097718e1803ab483f607bbe61698120008d30fc184,L 0xe777a9c471a10362bda2041bc3df190806014688da2008e2ea346e8092bed788620219e11d237088e161cec201651da063680334ac28fb2002de97d75280c5e08019ebfe44080dddf30b580,L 0x199668ac481b77d8549a2042eab45f9080768e8aa5a200ee59fb9ee809edf6eb062022b2e79fd708eed3776c201abde005b680055e57fb3b2404b43bf6d280c9e0802b921dc40809ddf30b580] [B2 45 0 (L 0x127857639c9013aed97ba7a42309a4b1d881dd21887ccee405df659b0fb90c4c4c7e28024126263f147105e85020c52432bfcac71c5913e8880113e6f86f09088c3339492003c7512b52c904674835a0e240) (L 0x21c51d13f20341cf20738810a8f4277220110a793c1ca9035b836592a0358970d8488044d3316fdc43609c58d8809380b02cfa0015dc8e7768108f080276f2e620809501d3e71600da243e49c806284454a7600),B2 45 0 (L 0x2e20f7940167a228c718a3217c18140155da6047742ca59c0180ad616728afc3499838ad444661100046987e060cd332209801ed41ef6092b13c5580) (L 0x1be74b1df20315d800a78810703df2d2201b107245aa8023b015c8aa0324fa5be88805d692e49873ec35b07e803a17f7e59c417c20068ca5b0820323e6449588012d438fe76004f4ae381c8052d438fe7600),B2 45 0 (L 0x3c289ab180a894031a7184c77b221c11467ba387077e74ed95c0b45145a572897c0d011c344ee03eb710784021177b1070dda239a181171f173470497c0d011c0) (L 0x11ebe17f1c33d8bcd1b8813787be321c157950c98a8011a7f5382a034508968c8804414a31d5c411c2c39d88096b9fcef9c072f6d7b6712f040cf5ff220710e6388171600bf724d79c8052d438fe7600),L 0x5d762da4708e0c55979c665f4ed8606f428131814a89be77700f06c5cddc84bacc4107c19dd3dc061d7869612800b07d3b060fc636d6182,B2 45 0 (L 0x6f9b4191c0a894031a7184c77b221c178b10806077e74ed95c0b45145a5728a7300221c138cc1e4605284c526dc41e100845dec41c235fd7b54700a7300221c0) (L 0x528a52f1c2b3d11466185190be18125cecdc607ba1652d80c056b0b628c17ab51826347e436004e460558420008d30fc182e0903b8600c17ab5180)] [L 0x803600880810054091000801,L 0x803600840810054081000801,L 0x17a1409870c95d8e651c748c08e8b72da88e5dcdc024cce81370504cc2b18038d459667105040160fa76070878ecb121c1ee8548860127bfdf41c1,L 0x8453d021c33472509c71df855cb1dc92a52d798706ca1f0d8dc093bffc360bb16c22f9c41c1007b8adc81c32ff42a08703dfd30fc1c1,L 0x12e766e18377e0b8461fd395f958b16cc6369701750fea582118789aa71100046987e060d82f56a181425045c60053f66541c1,B2 30 44 (L 0x12e766e1832583b90605ee2dfb98573cfd1061ac1ee1658260bd5a8604a4478cb1c33023f87471100046987e06124fc5b4d803ae57840704402ceac1c0) (B2 31 0 (L 0x255de7e07149219101b39a4b0614810e9631c01597e320718b47e543dc160bd5a8614921910218cca57870500046987e06104e5e5ed82402ceac07012e766e180) (L 0xaf42b0860d3041b3d10d46147b039771c07a080d06185d4de1ddc160bd5a8605ef444018312b13c5471100046987e061115a888d82210954307018e9454180)),L 0,L 0x26147c984090516d52d68204a616df6070282501f362053d47b7c2680088951a49ca451cf8115570964ba3db82015d64ff7fc800d97863cd2006eaf8e5908006686f10b2a453b0201045250a02038e8cc971380a9da9ff04200,L 0x14ab24e7b0241bc272bed880ef470c11bf6f2df849178e8544a1a003bca039872914b54fb941c2f0b72a30880477fe54d20a40deb583ad2802d53ee500200337d61ee289167d080afa97186080bbed44306e02,L 0x716c69460dc84110db993e716ff7bcf580355247d62244701f18120bb1ca47032779e8181cfa05876007e0b329846001a792f4182cd2e8f6606c9cb03981,L 0x716c69460dc84110db993e716ff7bcf580355247d62244701f18120bb1ca47032779e8181cfa05876007e0b329846001a792f418248d97ce601dbdcad181,L 0x1abbce8605c5b1a518372104436e64f9c5bfdef3d600d5491f588911c07c60482ec7291c0c9de7a06073e8161d801f82cca61180069e4bd06097fa150581] (by decide +kernel)
+end ProximityPrize.SubmissionBinaryLower.ube.ubf
+end
+namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
+open Lean (RArray)
+open FQ RationalRows ube.ubf
+set_option maxRecDepth 25000
+set_option maxHeartbeats 240000000
+theorem LF6103 (z:Site74) (J:ℚ) (b:4*J≤3*(2*(z.x18-z.x19)+(z.x15-2*z.x19))) (pay:∀ (d:Line53) (C E:ℤ),u9u .skip 128 d C E → 0≤T0 128 z d+C*z.mix+E*J):F6103 z:=by
+ have h:=pay ⟨780141555,554246600,-645357827,250108235,289752644,-177537431,-155832517,-19822190,173254732,72570744,0,86782225,-156802602,37012467,25359722,0,0⟩ (0) (18506232) ⟨by decide,by decide,by decide,jet76t907k0⟩
+ dsimp only [F6103,holds,coords,R6103,qval,coord]
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (4:ℚ)/2*h + (18506232:ℚ)/2*b
+end ProximityPrize.SubmissionBinaryLower.uga.Frame
+
+section
+set_option maxHeartbeats 95000000
+set_option maxRecDepth 7600
+namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
+theorem jet76e355k1:JRulesB72 .e .psi 512 ⟨100000500,97895237,-110504531,19951326,57241771,-77192957,-14337762,0,4000000010,174482899,1409826,21451974,-31558324,4000000002,3054433,0,1708873⟩ 0 990211:=jC [L 0x1dd4d45189feffad838c10100fb494c41669dc6009fefd7d823c315686048001e3806508d09a49415d36c2500983729181,L 0x363306201c3201faf00704f02f8001c4b63d195190a3dcc01c0212093f808005b1e8c802011e18ab40080440080f1c0300606d8f465401a134900704ba6d8401c2,B3 2 0 zc40 (L 0x719076f624504f359891d211ca6009759d5d8228526c64700d4b889d8212cf6b0870680097181e508413036980713456e605e452ad41) (B2 12 3769 (B7 0 (L 0x49a708a371443425669c64fc9f250861955319c02f305eba7087fcbd23da00498321be70bf03a68e1c186101fa2a64982da618366017c7b4ad1c1188ce806053569dc981) (L 0x86abd773b8905e1228ad1c2455b8c8292380aba0eb1924243bcbe8013bc4a013269f3b5e228020027e2268905c2c4fae7502813be90400e24d4beec24261a2d60710900aafb9ca854e811a90f132ec904854a7e5be3281) (L 0x1d795d9f3203537d44180810fdaaad3120113c37e2a881446adc029c21cac982d880cacf3c645e64218619347b8004a10b56f82419d820252eef621c2100add698801c228f214a01178a64a6059eb1c7a5c3) (L 0x471200379e492fe8520f2c905313d0e57a0317f3ff9d349058274b1c5c26eb6d9cc280cb6f7fee442404f6dba9a439091df96735a24126023008f91aa81a023df10fc928006d13703e1e41c00c3046633fa44203) (L 0x1ef593f39c2f21afa50d807b3689c54c51ce560a2dd3b0f9c011fb465e70a7353af8fa0035799b3e9809683741a62012fe200b4d743e9c24e05b46e70088af1f33e031fb6226170074c9db7f602) (B7 1 zc25 zc23 (L 0x108ff5b79c43415482f62904edca886920540ba2bca70959002b072034287a9bea09009667571b824237b226e9b09047670c01bf6168d4808c104c15f2001533c9bf7e90487095f18191e1de4370ea5bd2b7dc0) (L 0x68fb2ae908021ed29a980f700b162717fea32f582172abbf7480c41986a3b0a40a2b4f294a80bbd70c7e42017f4201e0ab1f71c2cf6160947016c20578e6072c550d7a700a4d99ee9c0) (L 0xa757e0c14800435d5a79c014e8333728144d8b7b25c21fdc374f080c5d1ebe7c5a40dfc308338808524b74430241af020295098341c211d32ee70801f41db3c6603386d04b670cf4e074e9c0) (L 0x7741ef90309027dc108a9c0f9d134d32817e4f0c4d5c2178e8092e490c462fd56b14a80a571a44dc290bcd8bfb8942418164301e8c11d0b202d2de7518480172158bca0643121cb9f9080edea15eb9c0) (L 0x1d3c7cfa709009f60e1f9c03ac6e9fbe814e6a2756dc258e3d7c0480d0f7dac8dda402704ba8cd2908e59a327342411e843007344b2e320231bb47fa4800574376bc1e43535a57dc70c51a026f9c0)) (B2 42 0 (B7 1 zc23 (L 0x1008400) (L 0xfbeeb6f43c90447404657324511fa7d09480867600215d243142ebee83a4a02d606fb112a4210b045d5790a0637d0c0860d459dc80b9d5e65a5200658f376410907a96ed198133bc216c6810a948aae1600) (L 0x68fb2ae908021ed29a980f700b162717fea32f582172abbf7480c41986a3b0a40a2b4f294a80bbd70c7e42017f4201e0ab1f71c2cf6160947016c20578e6082c550d7a700a4d99ee9c0) (L 0x7c114399c31420f2ce7157f4d79404a51ffa614d71f5542748472860e0bee9f01c2109bd65012cf6b081c12810097181e1824130368600720b7635c38112cc5104b4af7180) (L 0xc5b93dd9c35cfc41461047b51c01c0672036501e832e29856f258550ae9b610183b75fe45e7006a5c9659c27862ad0070500403c700c0609a134901802db74845721caed8140) (L 0x62f782d6a03bd11394c7111ed47001c03a4915a600f26b3299c5343645360974db0801c364926abf280116ea1169c23c3156800804800801e380600708d09a4801c016d847a5382072bb60180)) (L 0xb478fff6ce41270e8584c814ac963c59c238aa69af480de9f951602003868b265ce908925df8d642411374300497b3a972021fb3f28148037ba8a7c4a011430dec6073d638f49c5155da26da0916e0481f39602))) (L 0x22a08a793a0b315caf88a8197a9674b9601479e022d680d2d15b1f2c2401b1bafdabc908b8fca095e24118963005cdeac70a022811624c6802deb511a36016ac37bb4703426e4b41c0)),L 0xa764e9d8b403f5e52174db09434166b806009fefb4d823c315686048001e380650748269d4034269250260ddbd41,B3 2 0 (L 0x8032b10880310150061004400) (L 0x517b5ec624a09e6b1893a42394600f47172582478a7fd670042a49895c2259ed610704504012e303c60482606d180c5479126070e37d541) (B7 0 (L 0x9c9e7915e81919acec39c2e33b4c4c280072084cb8fa42fc675553b19016e320b042e413cdd7e217024af017b5a2414e0230126a9c881a017f2146492800c0eabf58f24115aad718080068e546c9a01) (L 0x97b155e9b2402b8a031d64914e5c27b81a027630a60b3090e052044eee628033e13973358a093148bb1570281289304009943636e4241421fc7aeb090064812a1b9ee8111ac7fa78090333d4d3ac9241) (L 0xc8d29b29c395e1a510f818a04e1bcaa051de9bbec708e894608da0035aada93c80922ab590e6240ff589913a80896301a93e24113f63004b6648f8a012087cf3268031750ecdb6016430a4f470101ab33a1c3) (L 0x7aef08efc8246b6a9639201279b10226814799c4a41c239765177a80cea14ab1bd2401561a85c07908946ca88b224113ba3004a83a4cba01202606e0a8030e213ce260162edf5f6700ff25d5a5c3) (L 0x1946451b729005457d1fb6a4523650fb768090d0c54e3d243489a44e2672a0076196bf502a822b6f3204d90a045c5d10015ce39045c904968673d85240e4df98fb3d9052d86aed6200874b99db080267506b003242) (L 0x2caa19190691ac2705daba0237a4f54f0c906636b0a4fa0589e867e470b77145bb8a03ba2ea3d3909012c0e823f5a40151b6d51349063cd4876fa2414c223011f94a719a017c1303bb2800bcd20c4bde4117bc086cc803e50fdc41c3) (L 0xe7704f0768186a31f709ba422d8376f90c9066af27753a0577249ac470b8200c674a03d125d042509016d4028e95a40b6d33cd470643e24f92a2414d12301231f37cda017d9a25022800befc5b64fe4118279816c803e50fdc41c3)),L 0x7fc7b0b572047c143ffb24278033b6d70cbbe9562ea0545c76f2570910a1e7e9a0078033b6d708d5cc5730c240ef9697edd8009b0f543552401d02239afe900b00d4dbee241176630058625b8ca012621f3e1680338a8f962600,L 0x7c429fa5880329277511c53a7c96ab881a09e8c3d821162f6af88084ee324762012f563d96c80222c708ea201b3a33e2608057e0805a2f31e870cff5eaf906009ba31bb87005d99ba26a01,L 0xeea6a01855733a0007195ccdf542174db0807127fbf5f01c0ae66fa00707c3156801c180101e3806018217c7b80d700fe98acc1c0d09a4806008643e501c1,L 0x125545b55cd4a6fdec00807ba9a801844cc460b608518fe9c02048f3523f8080266230580201ce175d52b805c008069c4150070cda93a958200b686ff00700757b6860201,L 0x1dde8047f20197a7dfce6c909dde8047f202a2681f3ef0918584ca901202236b3c7b0c9070b9b48b4524255e607ac90900712081692228116df2744270a070a30c1b7b7d97a48095d3f74494a4013d0dfddec90092aef296601,L 0xeea6a01855733a0007195ccdf542174db0807127fbf5f01c0ae66fa00707c3156801c180101e380601813958b14d700fe98acc1c0d09a4806008643e501c1,L 0xe84babf07045c2ba0eb2242e84babf070862e8f0d70246344fec3f70968d6f8fe201207c0d37b090bcc6cd1eb20049c5cba820904e902fdd982411ef830074fadf3a201d2759c3d7800c9e14f2e201] [B2 44 0 (L 0xb6a1e600200589d9d0e0090cb6a1e600202254d71e00091973473e7dc26eb106600804facb78167e4399c5c2c008089800c023e287200804f7b735802009f709ff008048ef52d700240) (L 0xbc87876f208ac443e61b8cef0a09220d80e39012c649f5b5dbfc90a825653d341a808f251a8948016ae395f73f4ac319eb9284c400b08dc831940340f3d50a52a05675ed0c29da805d0af0fc0f5a04cf64e4e78e72c0),L 0xaa219fb8726842f6ef6feb890901a6dcdb9ca863c4cbc1ff80a3af766f4ae4030bf2fb7a8012912514a3868316935c56600a08c402d002e466f6421904b859af06b7a804fdc2e642390196952a61c640,L 0xb6a1e600200589d9d0e0090cb6a1e600202254d71e00091973473e7dc26eb106600804db2d095a7e4399c5c2c008089800c023e2872008048ef52d7002403dedcd600801f9e6ebc0200,B2 44 0 (L 0xb6a1e600200589d9d0e0090cb6a1e600202254d71e00091973473e7dc26eb1066008050161aa227e4399c5c2c008089800c023e287200808f7b735802011a58c83008008ef52d700240) (B2 30 281 (L 0xa3aa72587498f85f618d67b829828bd22351a6b7be79813000b55025424e39db5045a0a425807a947dd600c36680180) (L 0x28ea9c961cc48ad7d8750b79766062f488d454eb27b4602148679413000b55025424e39db506930a2540314e0dd6012519c0180)),L 0x65119f20080321c2e5c0024021668140080994467c8020259ec19200091b7d839d89c2fa83296008013699f801c1ea9b176c319155800c05136902008052359fbd0c6408c27a8600804ee8206c0200,B3 3 0 (L 0x4101000400) (L 0xc227e52528005e112cdd8b2808fc63a4070b089f9494a02a603e54a8091868353375a036e4f16d67031eb92ce28a4012c911d3e08a167f28c096e51f75e804411a363a6a421d1747d98a900a79c399b6641) (L 0x3288cf90080190e172e0024010b340a00808ca233e402022cf60c9000919bec1cec5c27d4194b008009b4cfc01c03249177d31901438930f002452b00300a26d20402014613d430080ad1aceee0200),L 0x223d7000701366fa480203223d70007085bb57a0020654b376960974db0801c02ed9c006006aff165a6003c3156800802147b9801c160856c00708800801e380600704d09a4801c2,L 0xb4e178786800519d8a1679283b4e1787868245ae91a6de02198558f76e900a1fb80c9c093ff904b9690041eb9857162806be98fe3a0906678e863c02428c2e30211822b22a01e473b631e802fa4c4d0a600] [B2 45 0 (L 0x32bbef2802063f5c25731fda1ce75a6d6ab4686436199a1281336b812d97e42231ae87a70900a5f8bb2ccce85469bf4010ab73c84f64173128154779036b34680e52404f6c4fb7f4ca046a1ec7ae7ce80) (L 0x33d0cbe2ba00924a1b6e48004c4c9f4d57282cf432f8ae80b339a6f7b8a46e0c9b35f710bb7ddffeda4217e6ac29e68a005940eb6d5a4510176403cc857b18a011a39612ca6902cb451a8aa6401a278c5e684a0786c2fa897e40),B2 45 0 (L 0x35536ce0020636ee5aef63da1cd29f8fe60468646d2cc99881c45ccc9599c280188f3e42cf3a14f21fd0039296a3d7d9058a976e64de41b052a5dd1f9039f0c3c84ce4020551c9a4c9079f0c3c84ce40) (L 0x4f88f9c008059ab49a7d66424f88f9c008091c64545afa465481895c71df03276960e40777028fc28155888c05156aba66806317c456ca01fae6338e2800f7367689d2405531e9a5e8904f7367689d240),B2 45 0 (L 0xe4925b00718ea362f36024738356693809192f9260ddc4bbe25f0808084c680de0024019cf9f37809150200c03ce8ec180805a476f92020236c485ac080bca9b92d0200) (L 0x27af06600804cdb94c3b664227af066008088e452266fa462a29f6c6711f6927b78a023e32887803900ef3e9d30a052b22300a2ed8e59a01464b3d2b28085d2a9b7e4a402b71828de89047c93c335d240),L 0x3ff46be870caddffd65c1da003136800c2143ac4be71b9e887419e2583700bc967098522100806e199813768fb26058c28b8982,B2 45 0 (L 0x20554560081a4625dd2f0247884b8162c091aaf140239c61d5b5ed940900695bad5002404fac3552409168500c098464e3c080441b296ed0240227d3ffce7900c517c4c70240) (L 0x510d2c71f816f102bc01c1ca46f91e080af102bc01c295556a54081b2012e7d841f50652c080ba05473a8200ee8206c0716b0080a26d20407044613d4302005d010cc1f8014f7d1140200)] [zc43,zc28,L 0x23fe5a57c0b284820d29820090ba57e064695a868a2dfc1a2817d2c2108572418c03998e3a9004288c10518f2c5a8e644027dfe3a6cb24111341bc0684a007aff8b9ff92813237773ec7da0044ef82042e62c1,B2 30 230 (L 0x28ea9c961db96417d86d124b2c60a2f488d45e8f0fdd608b3c2105823000b55025414e39db504a39d4258017797f9e707a32480180) (L 0x167e91898527ddd404f4907898520c0a5f61e3023f51818bd2235149f77502b8fd7a0608c002d540950538e76d4121b20950a6cc300180),B2 30 204 (L 0xa3aa725874fb351f618fd90315888cffe1d614c002d540950538e76d418bd2235046651da580bfb5c1e6053e3270180) (B2 31 0 (B2 0 307 (L 0x80c2040801602040240018002002000) (L 0x28ea9c918816e213c618700370a1c39ad7c40ed2500e18244a89ed070b000b550245044e39db18122f488c605580e5558282722786048ecaf311c0)) (L 0x153690060e781e7d415a4976514550ddd5871536941c7c5c27d82a744e0508400f1c03404684d25412e9b6150578000d40201568a60854da40180)),B2 30 179 (B2 2 0 (L 0x2019c0860098081003001a0004040) (L 0xa3aa72461c9d4cbc1868ca0215088bd223181db0c9aa60c5fadc339c2437625860b000b550245044e39db182481b1b3600651184b1c1100ef96601383b2711c0)) (B2 31 0 (L 0xd28970a9c0c359f006104c481132df79a715898b5ed873070c9ca704aec6abd86c359dcf60528cf0f01c2f0038a90b541187214760458a240d8344ed5be07030d67c0180) (B2 31 1 (B2 0 333 (L 0x20308061024801601c40240018012002000) (L 0x4a2f00181ab4e14460fd041f57f94861645ff10017864386187601a255c122f488c616ad388e1824ee59b0070b000b550245044e39db18253b473560a53d23e180ab4e1446048c807d11c0)) (L 0xc359f01833d104f57f9498530fadbf61cd1cd389818bd223514c359ff582783c7c0608c002d540950538e76d42a383b9501d8bf79414a0db20604c359f0180))),B5 0 (L 0x468290d33e08b1738cf406a4f28714150bb2398a1afada9ad5a04893bb18ca2900c0dfcb15e4a80beb6a6b5600a00661af1da58cac6128be4500460e7824eb2811e39ad3d004a00d8192c8359280d6239e25821a0f8195be8c2241) (B2 30 170 (L 0x110b19081c51992a1da720f0eda09852d34818271603675d580afd2637600ac0653e1c61e10071521698130e428e6015d8d579801586156d70c50abbf981dc850256050f478719c0) (B2 31 0 (B2 12 1679 (L 0xf9b885861ca3aa72586403f5e518f2027c9885ec39786074b1529982200078e0194134269250174db09402256c1f60c9ee1e14145f04c8600f440661eefa60491aab140) (L 0x7d6331c61ca3aa72586403f5e519547c3598634dcc4048263b6981d1f1d766088001e3806504d09a49405d36c250260ddbd452098eda600f44072394a0604ac191140)) (L 0x5ab59551c16d849a9615eaff56d86c0be1a519aa68c66a1a9a76056c84a3981cfe57566098005aa81250671ced940117a446601138112583408966506813f8ed80b7105b6126a580))) (B2 33 0 (L 0x5ab59551c616e201eaff29186c0be1a519aa68c4d71f54500ec0a26d808f2ab6160e38f8a858260016aa049419c73b650045e91198044e044960d0225994180314ff605f90f55980) (L 0x80910404071000c01)) (L 0x46be90add7d23051c4d25adb034b04d00eb877d5d2c540a58894d68a19ca86487d7a4429d7c6170faa049001be60fcfac06bec898b746cb192785914045c4a60942ca05e19d3cec61280d73576df2e4a00d6d4dde648b6c32ad1ac2979ea0352dec42a6a43) (L 0x1f672ce1209b2c51256a5e36d62b07a3cb44ffd0a86420dda25d86a1498d9451b2a4545aa3e471eea005124a0adcedec0322ca3d2d3d5b18839969401f118da8b0ea04d677e7976aa805fd5c1bc61aa005f5dbc02e3fec31def33107a9005280e9096b283),B5 0 (L 0xaee235e96a08b1481e01c458cf2c734d792ab998a1875de414aae42879c084cf64a045140cadc28a807a3777f7b92a0075de414aac02c03ff80d635732b18ba3791402bf686c99aca052f7abd9881281213333576e21b0c8a882feb42281) (L 0x2f0939a3a3245d59394a8a804af5b6032ca465cc1181aa8152570cec1c2917cc72b2804f0b9e189c113d92674359013aae1ab96641766c595c8810c7c8c02f2a50dd68054595cd00a0123b7566f7a90c864def04a03) (L 0x6eed52ea7d286a946d5a26e90106d8b56cb242b6db21460fb05362e2a05e9a3c3c170855a1497f5a42106109910c901200ae664ae40afe4e4f8e9919d658c06f0a7c8c2806fe85ea71a01543aa8e46590d3ac375bb203) (L 0xe5480ae56d18b1468c7441411d2c1268355fe96c8b158d1600d5962865e2e91934d90ac5017b8c83281b730b6aa2e901ca930d5a3a401d2739761638b015aeadb8679dac63cd98c500e5d9ed7729281632adb76ceca04ae19e244995ec32394f0216b8a02a9977d6ca243) (L 0x4e2186dafc9b30533c6b41ded62b0472234683cd0ac6a6c12c3b586a15786e0ff3ae42f1efd54ee1aa0ae9399941fba8032b7af70ddb7b01efe96ef82756c6530e5a50139bb7440c3a81875b6e3c5aaa04ed505cf1c3fec381827487a800dba5b92eeb283),B5 0 (L 0xea6e00c5f608b14da542358b4f2c7895e8c8c798a18958388eaf242d931c579164a058a9c38628a40dd59261c392a00958388eaf002c064292ccb9832b192a3f914046696f89faca05e60ec63d012802c9c73e1b621b08ac593cbfc2281) (L 0x1ac207b55d8a1513d3a11272414647b50cf4914800aa3974a46c0a983b470862eff6b972423f53cb82c800bc677617da40ae7674921c91a1f70c0804c1a79480775a5046f2005177e33f619096d5473e7203) (L 0x6b78cd8d7022c53141d0c93c906a75ef07ce02823ef9bcc298926dec47a5720218d729c4a94a0623e15f855a40f1df67536e900e9b459ce7b280ea2a7c23a62a1a21c510080d90bc53c9077971f402d24051cdb6395aba08f0f250d42243) (L 0x5a7dc597098430545cb1bdf3600b04a8ac029c2fc2c52333bd6c7cf2b1a9a0c0085224214e90a4a8ee0b09cb6e4f3a702802ba8a06c49e4b0221e66ad48cdac672dae0501b1d91a4428281bb2e1bf09e0a011383651fc79ec246b0e9fa078a0342b189c34243) (L 0x6ae02f0971f0b1470577249d582c1147616ddfc0a15c6fec8ee9ba862310f9dfb89098b8ce0f3a828270fd4ffc7f8a0047443fbfb952c029c4ef5ba2b2b1887ca8140200ee4f57e0a04dd4cbc03e828014567200a769b0c58517a8e46283),L 0x7313d85500284211f751e009087164b0a70028623316c6fe809893f02700242aa332f220090450226db500280b42320400091487001001fdf165400904dc02b7f002408b4f1da77f90692861bfdfe41,L 0x1593b88ff00284635e5f5a00909542e11f5002866994454fa80849bbd075002821fe998d6600a04f067491f0028021c6960c000a1595001005f9d42fc00906940827d002407ea5e8fb7f9005250c37fbfa81,L 0x24422ad698002c48feeb8fc400a0a3906256bc002c6a85bdcbda49087ae3b0c30002c04bf73c0800904ce75818b7002c1635b655c0800b00dded59372002c5a8c0005027d6dbe90002811130365ec000b0066dd591e3da6c1] (by decide +kernel)
+end ProximityPrize.SubmissionBinaryLower.ube.ubf
+end
+namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
+open Lean (RArray)
+open FQ RationalRows ube.ubf
+set_option maxRecDepth 25000
+set_option maxHeartbeats 240000000
+theorem LF6110 (z:Site74) (J:ℚ) (b:J+2048≤2*(2*(z.x18-z.x19)+(z.x15-2*z.x19))) (pay:∀ (d:Line53) (C E:ℤ),ule .e .psi 512 d C E → 0≤d.total 512 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*J):F6110 z:=by
+ have h:=pay ⟨100000500,97895237,-110504531,19951326,57241771,-77192957,-14337762,0,4000000010,174482899,1409826,21451974,-31558324,4000000002,3054433,0,1708873⟩ (0) (990211) ⟨by decide,by decide,by decide,jet76e355k1⟩
+ dsimp only [F6110,holds,coords,R6110,qval,coord]
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (4:ℚ)/4*h + (3960844:ℚ)/4*b
+end ProximityPrize.SubmissionBinaryLower.uga.Frame
+
+section
+set_option maxHeartbeats 95000000
+set_option maxRecDepth 7600
+namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
+theorem jet76z361k1:JRulesB72 .z .skip 512 ⟨4000000500,4000000500,-3999999980,1993717177,4000000070,-3999999975,232927345,0,4000000010,4000000010,88039490,2116463676,-3866634354,4000000002,530812401,140819356,28811333⟩ 0 0:=jC [L 0x3788c32d866953632671445f7ae31c91f601c5c709dcd64fd9c2e67828727044031b7a045602192ee71801fa38df170045f7acb5c1,L 0x1985e2141c6111e0ba171445f7ae31c91f601c5c709dcd64fd9c2e67828727044031b7a045602192ee71801fa38df170045f7acb5c1,B3 2 0 zc40 (L 0x3220586f5c1a5e70c37709009c573063e1280fd41a1dc24909c681b59dd3a808c032c4e46aa006440b0de80280ae4f6d2853aa00472d7bfdb522c113c430c87c5ef4f5240445b94aaf71a04ca9ae7e35241) (B7 0 (L 0x3220586f5c1a5e70c37709009c573063e1280fd41a1dc24909c681b59dd3a808c032c4e46aa006440b0de80280ae4f6d2853aa00472d7bfdb522c113c430c87c5ef4f5240445b94aaf71a08ca9ae7e35241) (L 0x67490726b622c72a4d4427a79051f5886b09028010ec8cbd19f0b0cda192e9f7c12c0437acfd231c8b00b5b37ae5062817b47e6227ae0b0623c0c3eb294ae8b090076f90d89a35ec189b4da18bc900878f6a448232c1) (L 0x65e1bb99750a10546b35f40c28770d4f4097805b1d6a10f4240198d56e262ca0e275757d528a801970a400b0a736b24c280498da6dcadea02e8862aa846281cec20c58c32bee72402d19139dcd3a088711efece243) (L 0x10e10251fc4a0880a07307822873a49fa671804def3b75fc240d21a1a946490c5a3148c2e6280345b8d08f9ea006fab383542415fa75ec9508a05a9083b67644a348005cb589c4e168122fbef3470044dfced15a43) (L 0x99217191d50a3265067a33e01a3046bb9d0900999f22312b283cfa92eafb76a0098f290041eb49bbf10a03ad4202ff0a40117c25b18618b044db0c3215a5cbc1c9010ee0bb4462e8232a6b9f8d4900bdf139651b282) (B7 1 zc25 zc23 (L 0xb9da5020081f41ea68581a7dea8307009e31c5b52031b4cc2dfa80276c15dc9a002f70e8428800992aed7da0012016328e890450432258856470117bb899960222fbef3470c45f74d81c0) (L 0xfd41a1dc2428770d4f4097805b1d6a10f4240198d56e262ca0c659ace754ea8065e1bbb2e5aa007d0caca3424011265d4c8c6a02e8862aa846281cec20c58c32bee72402d19139dcd3a1c8711efece240) (L 0xae7cd78377f230732ff4468645a04b0c3ea44c4c2c0a693c74c9e94b0e9cfe6ba2d262c02982df4ec2e46c02f46ec2db8332c14bd6918515468c0550f510390a9c5bc824a004994088929f2702a1b19d4a472a0cebc5c51cd5280) (L 0xb2c9db6bbe32307363edaf4d00a04b35215229302c0a8fc3e0e4250b0e8955e02322e2c02a1c7ee727518c034acf0a9c3602c14cef3a58561a0c0555d410392c12328890a004aae5fc63ec430287a9b493b18a0faf1714735640) (L 0x2f78866ae809c307e2f56d14963a06f5aa7bee6b42c02c9ff4637e66cc0cb7a23fde013e300b1edc6622733ac00db3c9bde0439301145105255b8598d045a44b14326c11344a0dcb013b820a04ba37f02250e3f5d3666b0c75e2e28e6aa80)) (L 0x1ae3542d2f1a09c3fcbcb5f8287669c4c81c8054a7e5b1e824013771fd3c58a0c48d8c1404d9ccb0a4b4a00887249a79b2818dcaece2230a067608310e791a73890089ae4d8c25281243a300674fb63a0643)),L 0x3a87b21c74c864bb9c1c07e8e37c470c68f385482001db56d860808e6782872201400999618cedc06de8114601db56d6e5c1,L 0x5bdc137ee81abf2c7480209bac7cef27061043dfaa42401f1d16d5bfca02bf2c74802026e136974ce0a01eecaafadf1282e2a4a9c61b8a07ef0821b053dbdac9007a5b025dade81,L 0x4740b1168831417bfe5dc664b8cb507005eeaa9d32033093041d6800ebf2a2e5a02acda1e558807002149b833c70045088865200,L 0x226fe7bba0909646120dfa0920699ae0880852097181c2a61aa9314804ae315c58e242129b382cb89009bf87c47e2414b9f6d456890550422c10d8f308054a1d1d91e00904096a470603b18217600,L 0x22fbd71800910796c6de5c23f471be200913f13562dc02403cb636f200904733c1439002812002084325dce0024049f7038eb9900a3d2c025024036f408a008008af3158a0241,L 0x22fbd71800910796c6de5c110c9773800900fd1c6f880244fc4d58b700900f2d8dbc802411ccf050e400a04800835ac07ac6b9900a3d2c025024036f408a008008af3158a0241,L 0xe88a0cb44428a36546810c89108c09f258e016475a573209005eab62b71e28153ccf331048a090532b15fa72804604f92c600a06b19b89051c281bf820eb0782d502e40148dc639d89073355e4702240,L 0x22fbd71800910796c6de5c110c9773800900fd1c6f880244fc4d58b700900f2d8dbc802411ccf050e400a04800827d7d402939900a3d2c025024036f408a008008af3158a0241,L 0x3753ad3c75428a3b2661377e8a1358aa0725e012e150c04fa0a02b6d1cf2a96281233b4bbc8568b08917c7e33dc32c01ac550392e00b053c552c8378c2c157d83092ab253306de8096da66ad38901000ad7630a280] [B2 44 0 (L 0x91dc839802401ea9ad31c200b006b55d2720c02c2247720e60090b149db16a0028611c0bfc827904b475c19a00280aa0f1aef600a045d0a7a46d89ec6560030a4ebf5cb802405d5b5278b80a049ad8bb2c9802c0) (L 0x2a0ce41e881f71d27b49c17c91123b7190c977381c0fd1c6f887048a1110ca201582e208c712002dbd0228608e6782872200),L 0x7e26ac5b882441de39d2206c97196a0700bdd553a62014339e9f8b804e77a0f86a041810ab368795620029370678700914b8a7b600,L 0x91dc839802401ea9ad31c200b006b55d2720c02c2247720e60090b149db16a0028611c0bfc827904b475c19a00280aa0f1aef600a066f4f14eba9e8656003089ad8bb2c9802c093afd72e0090361588f81e0280,L 0x42bbd2560240f5bb282300900848af6de8428210aef4958090bfb15d9dc02461967bd1ff80aa83c6bbd8241d8bf1e03c790135b1765930285560208b475c19a024093afd72e080106a968806241,L 0x8577a4ac02401eb76504600a010915edbd08282215de92b009087f62bb3b8028632cf7a3fe80568eb833402401541e35dec0a0ab8216c6691e85ac02084cbe7fb431e801275fae5c09020d52d100c241,L 0x42bbd2560240f5bb282300900848af6de8428210aef4958090bfb15d9dc02461967bd1ff804b475c19a0240aa0f1aef60907567ab1603e404d6c5d964c0a155808293afd72e0805756d49e2e240,L 0x761d551a664510aef49580903d6eca08c02402122bdb7a10a0842bbd2560242fec5767700918659ef47fe012d1d706680902a83c6bbd82424b93e841e27a155808293afd72e080506a968806240,L 0x15c1077bf264510aef49580903d6eca08c02402122bdb7a10a0842bbd2560242fec5767700918659ef47fe012d1d706680902a83c6bbd824247fc1bb74f7a155808293afd72e080106a968806240] [B2 45 0 (L 0xa833907a207c4cffcea7062d0db3f5c84325dce070117d39dedc36fd2c274716000b727880d70b6f408a1805d5d641770b99e0a1c9c0) (L 0x200f1afa00904fdc89d52229ec2200f1afa009084897250644c2c622100ca9a80d0ef7faa1ae28317c63a9bfd4cb0462997d2424cac48122303fd678fd2c0a82ddc2260e2a9006af17502fed2c079fcc56488ca047be0f4ad19b2c0),B2 45 0 (L 0xa833907a207c4cffcea7062d0db3f5c84325dce0701230a49f1c36fd2c274716003dbd0228606d1677431c05a8fb91670b99e0a1c9c0) (L 0x3ee08c01f79e639788a162ea592c7424379289cdc7e908f2513bb1c3218224f8c890e2003306a5e41c3166214ee9062ee8c23fe20db6c474dda017e4ef0a81e900495efedbaa280183e4d026a4a0451bf8819dc280),B2 45 0 (L 0x1f89ab16e20724e6ff6be804687291bde0759b560260325c65a81c01e9f6e2b680c53de11d72051810ca4dc19e1c1107c315e080cacda1e55a00) (L 0x6468c23243689fe89177c15b0fba0173a2304f525f39802421ea4be7370cd608b00a200c9b2a8e068104de1dbe0e241df22099843af29db7e708a5211be83e40891a710388904e4ee5120f640),L 0x1e9bf55f2490c430486149e41ea00313a800c24a576393081be288768a30bf4c8059f5f400ca04221010cee3680a033a63492a70047583aae203,B2 45 0 (L 0x1d911065722471df2175fda9046b3858cc764924c14d08e8902f369f4d82007bcb29200804613a110eb2451682089a8e58422001be6d07fb0900afffe4b00240) (L 0x66dec3e68cda16b194ff4020153bf63edc20a0ab194ff402021a32c983600a1adcae4f35c35a3ae0cd0090055078d77b02821b5c39c2a00a048354b44030284ac020849d7eb9702404574ca9134da00796ec1d740280)] [zc42,zc28,L 0x4d87c4983c91c8108666bd2417b06bcc80819ef373cf42031e0986f388908b8a152f5f242d3a9dc98480bb040b4ad78a658086551efe720011dfef4fc7900e47211ea603,L 0x92d904a2832872620b8ebe82a0f8108edf0024270211dbe704ea7e39564240dcfa535f3c90876a812723e424491dd558a6a0876a816440e426fc20affa0d87b20161869f113a900afcd20a9d4281,L 0xe8974dc8b491d831933437241171143658091cf07fea8162425a1c94da9890a29e3f8e1d24227afd95c8c908b10801b6059ee2c9092ff5cfb5200173696db70906ad5635bee03,L 0xfc4d58b72074554a4ffa80c74b65500202e96caa5085eeaa9d32022e9330a051d2c23a02303730b002149b833c70192e32d41c1c62406d270156d20d84201,L 0,L 0x8aaeece17e42c520ca4d624890b1ce739735eb9a862a47e7131804d1719970b0280c55f4c786d0a04ae0f01d39d28010707df455c4b00a91f9c4c402808b594b2d172a198f40c2ab682ce7109061aaef409e9e83,L 0x3b54cab78f0a154fbeed63862871b3e02fd02ea186ebbf7c1c1860893e3209007e4ef0a81e2822c66f8488e0a006ebbf7c00240e5e533353691bfe0821b6c474dd8900401e44e41de82,L 0xb2b6c981a81d258f4290e011a6fa038381847583aae200433b8da02808d84ae8e56029bc3b804b8088976a30ca0222108e98d24a9c012da215b2804e3b4915e201,L 0x1f89ab16e20739de83e1a807e8388d25c6c97196a0700bdd553a62021e154caf4809b7ce43d120518108a4dc19e1c01020ed80c8006b27cbf0201,L 0x2a0ce41e82074bcab5d628045615ffc5e0610c977380800fd1c6f8820229ef08eb880a4a685a6c202577e8058708804236f408a07006b27cbf0201] (by decide +kernel)
+end ProximityPrize.SubmissionBinaryLower.ube.ubf
+end
+namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
+open Lean (RArray)
+open FQ RationalRows ube.ubf
+set_option maxRecDepth 25000
+set_option maxHeartbeats 240000000
+theorem LF6124 (z:Site74) (J:ℚ) (b:J≤0) (pay:∀ (d:Line53) (C E:ℤ),ule .z .skip 512 d C E → 0≤d.total 512 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*J):F6124 z:=by
+ have h:=pay ⟨4000000500,4000000500,-3999999980,1993717177,4000000070,-3999999975,232927345,0,4000000010,4000000010,88039490,2116463676,-3866634354,4000000002,530812401,140819356,28811333⟩ (0) (0) ⟨by decide,by decide,by decide,jet76z361k1⟩
+ dsimp only [F6124,holds,coords,R6124,qval,coord]
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (4:ℚ)/2*h + (0:ℚ)/2*b
+end ProximityPrize.SubmissionBinaryLower.uga.Frame
+
+section
+set_option maxHeartbeats 95000000
+set_option maxRecDepth 7600
+namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
+theorem cast76xc606k0:EvenRules53 2048 ⟨435633809,318496589,-424391092,201264874,150576394,-50876559,-201023417,-16672530,301815426,307683396,0,41681334,8261,0,0,0,0⟩:=evC (B3 0 0 (L 0xfe6712505bed7d1181c020c21423d8410047debf3980) (L 0x1fc8e8a3ba012ff5404a86901f7af9d8da05fbd60550c41832ffdc6417deb028008007debb7296a417ff203ef581540) (L 0xfe6712505bed7d1181c020c21423d841003ef5f9d40)) (B2 40 (-1) (L 0x7f3389181df6be8860440b1675882000ff4eb6180) (B2 40 0 (L 0x7f3389181df6be8860440b1675882004ff4eb6180) (L 0xfe67125057fe1dd580fbd7cf5197ef61118014d93e0604402))) (B2 40 2 (L 0x3f99c4862c8fd6a8b9c93e920afdd0ff98240410016005fbc62d1c04002fde316980) (B2 30 683 (L 0xd2ccba1607f99c494c6fb5f446153472af982261fcab600a65c0b5804d3aed360589e3bbd815fcf6686044005ff8775601ce33de580) (L 0x11efd1a830e413f6a112ca82e5b61d001bd88184ad9153eb3e2d82864c44004facf8b002413f687e47e809938af81322413fd2005fb057406a41))) (by decide +kernel)
+end ProximityPrize.SubmissionBinaryLower.ube.ubf
+end
+namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
+open Lean (RArray)
+open FQ RationalRows ube.ubf
+set_option maxRecDepth 25000
+set_option maxHeartbeats 240000000
+theorem LF6143 (z:Site74) (pay:∀ (d:Line53),ub6 .even 2048 d → 0≤T0 2048 z d):F6143 z:=by
+ have h:=pay ⟨435633809,318496589,-424391092,201264874,150576394,-50876559,-201023417,-16672530,301815426,307683396,0,41681334,8261,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨by decide,by decide,cast76xc606k0⟩⟩
+ dsimp only [F6143,holds,coords,R6143,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/2*h
 end ProximityPrize.SubmissionBinaryLower.uga.Frame
@@ -1520,172 +281,7 @@ section
 set_option maxHeartbeats 95000000
 set_option maxRecDepth 7600
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
-theorem cast75xp160k0:Rules53 .f 64 ⟨52694994,48852261,-47002319,18233823,20425186,-19472924,-8324720,3441145,6201091,38455643,0,-3676910,-13872373,0,1239811,586054,238502⟩:=by
- constructor
- ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  change udL _ _ _ _ _ at cost
-  rcases cost with ⟨z0x0,z0x1,z0x2,z0x3⟩|⟨z0x0,z0x1⟩|⟨tn71,z0x1⟩
-  ·rcases h.uCases with Z10|⟨Z10,Z11,Z12,Z13,Z14⟩
-   ·rcases h.ucJ with ⟨Z20,Z21⟩|⟨Z20,Z21⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩
-    ·linarith only[h.q.hc,h.q.hi,h.q.hs,h.bi,ue,yn,erz,kz,z0x0,z0x1,z0x2,z0x3,Z10,Z20]
-    ·linarith only[h.q.hc,h.q.hi,h.q.hs,h.bi,h.pay.pole.1,ue,yn,erz,kz,z0x0,z0x1,z0x2,z0x3,Z10]
-    ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.pay.pole.1,yn,ay,erz,z0x0,z0x1,z0x2,z0x3,Z10,Z21,Z22]
-    ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.pay.pole.1,yn,ay,erz,z0x0,z0x1,z0x2,z0x3,Z10,Z21,Z22]
-    ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.pay.pole.1,yn,ay,erz,z0x0,z0x1,z0x2,z0x3,Z10,Z21,Z22]
-    ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.pay.pole.1,yn,ay,erz,z0x0,z0x1,z0x2,z0x3,Z10,Z21,Z22]
-    ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.pay.pole.1,yn,ay,erz,z0x0,z0x1,z0x2,z0x3,Z10,Z21,Z22]
-   ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,uv,uk,ay,ezr,az,z0x0,z0x1,z0x2,z0x3,Z10,Z11]
-  ·rcases h.noGPay with Z10|⟨Z10,Z11⟩|Z10
-   ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.bi,um,ut,ay,erz,az,z0x0,z0x1,Z10]
-   ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.q.hr,h.bi,ur,yn,erz,z0x0,z0x1,Z10]
-   ·rcases h.ucJ with ⟨Z20,Z21⟩|⟨Z20,Z21⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩
-    ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hr,h.bi,ur,yn,erz,hz.hw,z0x0,z0x1,Z20]
-    ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.hi,h.bi,h.limit,un,ut,uv,ay,ez,ezr,z0x0,z0x1,Z21]
-    ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.q.hr,h.bi,ut,yn,erz,z0x0,z0x1,Z20]
-    ·rcases h.zero67 with Z30|Z30|Z30|⟨Z30,Z31⟩|Z30|Z30|Z30
-     ·linarith only[Z20,Z30]
-     ·linarith only[Z21,Z30]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.bi,un,ut,yn,ezr,erz,hz.hw,z0x0,z0x1]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.q.hr,h.bi,ut,yn,erz,z0x0,z0x1,Z20]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.q.hr,h.bi,ut,yn,erz,z0x0,z0x1,Z20]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.q.hr,h.bi,ut,yn,erz,z0x0,z0x1,Z20]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.q.hr,h.bi,ut,yn,erz,z0x0,z0x1,Z20]
-    ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.q.hr,h.bi,ut,yn,erz,z0x0,z0x1,Z20]
-    ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.q.hr,h.bi,ut,yn,erz,z0x0,z0x1,Z20]
-    ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.bi,un,ut,yn,ezr,erz,z0x0,z0x1]
-  ·have tf:4*(k-r+w)≤ -64:=by omega
-   rcases ubS h.q.hp (by decide) (7) with Z10|Z10
-   ·linarith only[h.q.hv.1,ez,kwz,tf,Z10]
-   ·rcases ubV hb0 (by decide) (-2) with Z20|Z20
-    ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.bi,ut,uk,yn,ez,kz,kwz,z0x1,Z20]
-    ·rcases h.cash67 with Z30|⟨Z30,Z31⟩
-     ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.hi,h.b0,h.so,ut,yn,ez,kz,z0x1,Z10,Z20,Z30]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.hi,h.bi,uv,av,uk,ay,ez,kz,z0x1,Z10,Z20,Z30]
- ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 hg ie hw hf hp cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
-  obtain ⟨cost,more⟩:=cost
-  rcases cost with ⟨z0x0,z0x1⟩|⟨z0x0,z0x1⟩
-  ·rcases hf with Z10|Z10
-   ·rcases more (by omega) with Z20|Z20
-    ·linarith only[h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.b0,h.so,h.pay.pole.1,av,yn,cm,hg,z0x1,Z10,Z20]
-    ·linarith only[h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.b0,h.so,um,ut,av,ay,cm,hg,ie,z0x0,z0x1,Z20]
-   ·linarith only[h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.b0,h.so,h.pay.pole.1,un,av,uk,yn,cm,hg,ie,z0x1,Z10]
-  ·linarith only[h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.b0,h.so,um,ut,av,ay,cm,hg,ie,gr,z0x0,z0x1]
- ·intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v≤r:=by have :=h.q.hv;have :=h.q.hr;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
-  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
-  rcases h.step hg with g0x0|g0x0
-  ·specialize eqn g0x0
-   simp only[Mode53.spec,ubL,ubM] at eqn
-   rcases eqn with ⟨Z10,Z11⟩|⟨Z10,Z11,Z12,Z13⟩|⟨Z10,Z11,Z12,Z13⟩|⟨Z10,Z11,Z12⟩
-   ·rcases nu with Z20|Z20
-    ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.b0,h.so,h.pay.pole.1,av,yn,hg,hk,hL,hX,Z10,Z11,Z20]
-    ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.b0,h.so,ut,uv,av,ay,hg,ie,hk,hL,hX,Z10,Z11,Z20]
-   ·rcases nu with Z20|Z20
-    ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.b0,h.so,h.pay.pole.1,av,yn,hg,hk,Z10,Z11,Z12,Z13,Z20]
-    ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.b0,h.so,ut,uv,av,ay,hg,ie,hk,Z10,Z11,Z12,Z13,Z20]
-   ·rcases nu with Z20|Z20
-    ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.b0,h.so,h.pay.pole.1,av,yn,hg,hk,Z10,Z11,Z12,Z13,Z20]
-    ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.b0,h.so,ut,uv,av,ay,hg,ie,hk,Z10,Z11,Z12,Z13,Z20]
-   ·rcases nu with Z20|Z20
-    ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.pay.pole.1,av,ur,yn,hg,ie,hk,lmu,xmu,Z12,Z20]
-    ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.so,h.pay.pole.1,ut,uk,yn,hk,rv,g0x0,Z10,Z11,Z12]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   rcases nu with Z10|Z10
-   ·linarith only[h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.b0,h.so,h.pay.pole.1,av,ur,yn,cm,hs,lmu,xmu,g0x0,y,Z10]
-   ·rcases uca nuq with Z20|⟨Z20,Z21⟩
-    ·linarith only[h.q.he.1,h.q.hi,h.bi,ut,uv,av,ay,cm,ie,hk,hs,lmu,xmu,g0x0,y,Z10,Z20]
-    ·linarith only[h.q.he.1,h.q.hi,h.so,ut,uk,ur,yn,cm,hk,hs,rv,xmu,g0x0,y,Z10,Z20]
- ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high
-  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
-  rcases h.bucket hg with g0x0|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩
-  ·specialize one g0x0
-   simp only[Main,Mode53.spec,ubL,ubM] at one
-   rcases one with ⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2,_⟩|⟨wax0,wax1⟩
-   ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,hw,high.eq,wax0]
-   ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,hw,high.eq,wax0]
-   ·linarith only[h.q.hc,h.q.hX,h.q.hv.1,h.q.ha,h.b0,h.so,h.pay.pole.1,av,yn,hg,ie,hw,high.eq,wax0,wax1,wax2]
-   ·rcases ubS h.q.hp (by decide) (28) with Z20|Z20
-    ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.hv.1,h.q.ha,h.b0,h.so,h.pay.pole.1,av,yn,hg,high.eq,la,wax0,wax1,Z20]
-    ·rcases h.cash67 with Z30|⟨Z30,Z31⟩
-     ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.b0,h.so,ut,yn,ie,g0x0,wax0,wax1,Z20,Z30]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.b0,h.so,av,yn,high.eq,g0x0,wax0,wax1,Z20,Z30]
-   ·rcases ubS h.q.hp (by decide) (25) with Z20|Z20
-    ·linarith only[h.q.hc,h.q.hv.1,h.q.ha,h.b0,h.so,h.pay.pole.1,av,yn,hg,high.eq,la,wax0,wax1,wax2,wax3,Z20]
-    ·rcases h.ueM high with ⟨Z30,Z31⟩|Z30|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33⟩
-     ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.b0,h.so,av,ay,ie,high.eq,g0x0,wax0,wax1,wax2,wax3,Z20,Z30]
-     ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,ut,av,yn,ie,high.eq,g0x0,wax0,wax1,wax2,wax3,Z20,Z30]
-     ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.b0,h.so,ut,ay,hg,high.eq,wax0,wax1,wax2,wax3,Z30,Z31]
-     ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.b0,h.so,ut,ay,hg,high.eq,wax0,wax1,wax2,wax3,Z30,Z32]
-   ·rcases ubS h.q.hp (by decide) (22) with Z20|Z20
-    ·rcases step53 i (0) with Z30|Z30
-     ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.ha,h.b0,h.pay.pole.1,av,yn,hg,high.eq,la,wax0,wax1,wax2,Z20,Z30]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.b0,h.so,ut,av,yn,hg,ie,high.eq,la,wax0,wax1,wax2,Z30]
-    ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (0) with Z30|Z30
-     ·rcases h.cash67 with Z40|⟨Z40,Z41⟩
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.bi,ut,ay,ie,high.eq,g0x0,wax0,wax1,wax2,Z20,Z30,Z40]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.bi,av,ay,ie,high.eq,g0x0,wax0,wax1,wax2,Z20,Z30,Z40]
-     ·rcases h.cash67 with Z40|⟨Z40,Z41⟩
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.q.hv.1,h.b0,h.so,ut,ya,hg,high.eq,wax0,wax1,wax2,Z30,Z40]
-      ·rcases h.uCases with Z50|⟨Z50,Z51,Z52,Z53,Z54⟩
-       ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.b0,h.so,ya,hg,high.eq,wax0,wax1,wax2,Z20,Z30,Z40,Z50]
-       ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.q.hv.1,h.b0,h.so,uv,ay,hg,high.eq,wax0,wax1,wax2,Z40,Z52]
-   ·rcases h.ubv high with ⟨Z20,Z21⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23,Z24⟩|⟨Z20,Z21,Z22,Z23,Z24⟩
-    ·rcases h.uCases with Z30|⟨Z30,Z31,Z32,Z33,Z34⟩
-     ·rcases ubS h.q.hp (by decide) (21) with Z40|Z40
-      ·linarith only[h.q.hc,h.q.hX,h.q.hi,h.bi,un,av,yn,high.eq,high.w2,lm,g0x0,wax0,wax1,wax2,Z20,Z40]
-      ·linarith only[h.q.hc,h.q.hX,h.q.hi,h.bi,ay,ie,high.eq,high.w5,lm,g0x0,wax0,wax1,wax2,Z20,Z30,Z40]
-     ·linarith only[h.q.hc,h.q.hX,h.q.he.1,h.q.hi,h.bi,uv,ay,high.eq,lm,g0x0,wax0,wax1,wax2,Z20,Z30,Z32]
-    ·rcases ubS h.q.hp (by decide) (21) with Z30|Z30
-     ·linarith only[h.q.hc,h.q.hX,h.bi,un,ut,av,yn,hg,high.eq,high.w2,lm,wax0,wax1,wax2,Z22,Z30]
-     ·rcases step53 p (199) with Z40|Z40
-      ·linarith only[h.q.hc,h.q.hX,h.q.hi,h.bi,ut,ay,ie,high.eq,g0x0,wax0,wax1,wax2,Z20,Z21,Z22,Z30]
-      ·linarith only[h.q.hc,h.q.hX,h.q.hi,h.bi,ut,ay,ie,high.eq,g0x0,wax0,wax1,wax2,Z20,Z21,Z22,Z30]
-    ·linarith only[h.q.hc,h.q.hX,h.q.hi,h.bi,ut,yn,ay,high.eq,high.w2,lm,g0x0,wax0,wax1,wax2,Z20,Z21]
-    ·rcases ubS h.q.hp (by decide) (21) with Z30|Z30
-     ·linarith only[h.q.hv.1,h.q.hv.2,hg,ie,high.eq,lm,Z21,Z30]
-     ·linarith only[h.q.hc,h.q.hX,h.q.hi,h.bi,ut,ay,ie,high.eq,lm,g0x0,wax0,wax1,wax2,Z20,Z22,Z30]
-    ·rcases ubS h.q.hp (by decide) (21) with Z30|Z30
-     ·linarith only[h.q.hv.1,h.q.hv.2,hg,ie,high.eq,lm,Z21,Z30]
-     ·linarith only[h.q.hc,h.q.hX,h.q.hi,h.bi,ut,ay,ie,high.eq,lm,g0x0,wax0,wax1,wax2,Z20,Z22,Z30]
-   ·rcases se g0x0 wax0 with ⟨Z20,Z21⟩|Z20
-    ·simp only at Z21
-     linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.bi,ut,av,yn,ie,high.eq,high.w2,lm,g0x0,wax0,Z21]
-    ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.bi,ut,av,yn,ie,high.eq,high.w2,lm,g0x0,wax1,Z20]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   rcases hb2 g0x0 with Z10|⟨Z10,Z11⟩|Z10
-   ·linarith only[h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.b0,h.so,h.pay.pole.1,av,yn,high.eq,g0x0,g0x1,y,Z10]
-   ·linarith only[h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.b0,h.so,h.pay.pole.1,av,yn,high.eq,g0x0,g0x1,y,Z10,Z11]
-   ·linarith only[h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.bi,ut,av,yn,ie,high.eq,high.w2,lm,g0x0,g0x1,y,Z10]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   linarith only[h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.b0,h.so,h.pay.pole.1,av,yn,cm,high.eq,high.w2,g0x0,y]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   linarith only[h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.b0,h.so,h.pay.pole.1,av,yn,high.eq,high.w2,g0x0,g0x1,y]
+theorem cast76xu629k67:EvenRules53 32 ⟨23945338,12294182,-40779024,12256247,8133390,-13278865,-11688638,0,2987760,21246234,0,4503811,120,0,0,0,0⟩:=evC (B3 0 0 (B2 42 0 (B7 0 (L 0x21813b14317607ee60054465898a153630a6045444939824012a2249d40) (B2 30 0 (B2 11 0 (B2 31 0 zc32 zc32) (B2 31 0 (B2 0 (-1) zc34 zc30) (B2 0 (-1) zc34 zc30))) (B2 31 3 (B2 31 2 zc33 zc33) (L 0x4791a9d80f7125552bb520a941f70d06508c01b816940dee1a0d41))) zc47 zc47 zc47 (B2 31 1 (B2 30 0 (L 0x40d20084002008400) (L 0x4791a9d80f7125552bb520a941f70d06508c01b8169419ee1a0d40)) (L 0x1ee1a0d4b23c8d4e6007b892a98a25616d76049a6823d8260064a2555437b8683505ee1a0d40)) zc47) (B2 31 0 (L 0x1770833b98ea360126f55358a3fa291e60075c56b9802a2249c60b00410c058860aa2249d46) (L 0x4271008400))) (L 0x57b27ae60c57f3c709c015119296716a2249d4416861a9070454449381c23e102a2249d40) (L 0x3ed057943240bfcc6007a7c8b185fb3e7410737e369804e1007d9f381826003ecf9d00)) (B2 40 0 (B2 33 0 (B2 0 (-1) (L 0x329d5366004037309881ee198860580082259f507b51d9140) (B2 0 0 (B2 11 0 (B2 31 0 zc35 zc35) (L 0x329d5366004037309881ee198860580082259f50bb51d9141)) (L 0x2dabd6a60053fd239882d96f36605800a9b18550144260942))) (B2 0 1 (L 0xfa55439801a4ed92614f00823cc9448600f008080035301c54350918251144260940) (B2 30 0 (B2 31 0 (L 0xb6af5a98014ff48e614b40822d96f36600b40806002a6c6154350af8250d44260943) (L 0x41e1010400)) (L 0x2240e0f9803efddaa6161c0828dcfd246021c080121007f4523d87a26d0450542be0940)))) (L 0x3f505c81869bba3e96026d9151d857ea0b9506b0dc04580d4c06fc603480801c101fa4e6540)) (B2 40 2 (B2 30 12 (L 0x3886941464be3fa50902ecb1438dc30a50b39eab14011b870460080067d18550194bfe140) (B2 31 0 (B2 33 0 (B2 0 19 (L 0x57dc9898041e46419508a908147b478603c0402000a863500f2f30250850e66f180) (L 0x5ed2c25014bd6494653878452288966d407810040029c3fe500a24c494150cc6d5014399bd40)) (L 0x2e95c3a60377e1e946194bfe504654fd29831953f4a60994fd2418032a83446028001a1e7a1613297fc145)) (L 0x14399bd4b10e8bf36015412d5465422a4154399bd42a5e79a5028737394020014e1ff1403fb53014399bd40))) (B4 0 (B2 33 0 (B3 1 1 (B2 30 11 (B2 11 0 (L 0xb65bc0538b1c85418520cb8c50f1ec9754023085350895c5c5d812c788c060500017607ee604e2bc1f9806f16b8060225c819402c8467500449d62180) (B2 31 1 (L 0x16cb7814e16390a861463be5033e88ec501b26c05401ba1306ee6b114120ae400604800bb03f75047513c31802d1279c60a9d5b8941) (L 0x1c7e5606057735894c6f1d348615f2b75031f4476500b6a8725808a2530ea51058981a000e9c4f4d819258b3c6036dfe2a982344b26a60177358940))) (B2 31 2 (L 0x4fc824060053221998d1371e930718b627f79833faa7d960853221998119a700e87047040a3a3782604722b1091c02a67acd8700f03a35580465aa3a600532219980) (B2 31 3 (B2 11 0 (L 0x16cb7806051a80654c58e42a06245e2acd4014416536119d695dd818000bb03f718175778146033f10c25801048135602567590046a0195045a0c61180) (L 0x16cb7806051a80654c58e42a06245e2acd401f82f15611f775bed818000bb03f71817577814602e50461580506873502567590046a0195045a0c61180)) (L 0x16cb7806054dd0bd4c58e42a06158ef9103a42b3006c63bf1815187ae509cc159ad818000bb03f71817513c30603106485580a756e25094dd0bd40)))) (B2 30 11 (B2 31 1 (B3 1 0 (B2 11 0 (B2 30 10 (L 0x500500310250063001800) (L 0xb65bc0538b1c85418520cb8c50f1ec9754023085350895c5c5d812c788c060500017607ee604e2bc1f9806f16b80604b2119d41897206500449d62181)) (L 0x16cb7814e16390a861463be5033e88ec501b26c05401ba1306ee6b114120ae400604800bb03f75047513c31802d1279c6129d5b8940)) (B2 30 10 (L 0x8a318781ce82f381ea714812c88a9c21e326df6047edbe419c058c2c2847045f8ac3adc16cf2a094707084044f959b870630522479c419c5d7ca700c1fe10a5c0) (L 0x2d96f014e2c72150628cdb865402ea23b4604728c28d81fce99950500017607ee604eaef029841ca30a36012b3ad00)) (L 0x4261000400)) (L 0x71f9580605979049d8c1bc74d20715aa241218321f6b0d602daa1c91802289440c88951dfdc128103a713d31811e0cc81c700fc2e82c5c19ce173e601979049d80)) (L 0x11189a06390aac7e1861f0b1f560c5bdbab1821630ee26062a16b798160008c42f95817724c046017b44e09801630ee2600bc0394180)) (B2 30 12 (L 0x5001c01601040150198025002400) (B3 1 2 (L 0xb65bc018eb1c8540618509391422a0c2d500cc8cbd984e5885ab60440405d81fb8607b0c543180188b4b55701f8921d4030eb0250057bf06980) (L 0x5b2de053858e42a1867ba01b50e05de994253672c50444097c9812002ec0fdd412517e20600f3150b981bbc69e5014d9cb140) (L 0x5b2de053858e42a18518ef940c5148c0964748504529bf9421787112604800bb03f75047513c3180364090e608538fd140)))) (L 0x5b2de053858e42a18518ef9410a22c15401495d6d6071aa391419ce43a504800bb03f75047513c3185c6a8e4503977f3941)) (B2 40 5 (L 0x8e6c05a9c01fed3e78714e4fae1421a6c8cb60233b66540393eb80603fab0ffd83233a1b907059841c386728604727d7142) (L 0x11b8d50afa003fb60c468815c9f5c018233b599a170044f2222dc0727d70007007f12242f603462b580b08072c881184fdaa6480c4c53a0180)) (B2 33 0 (L 0x8c42f95801f9a6136178708359696e5038700c0ec6f85504430f1298121f80b86058015b2de05012d082) (B2 40 7 zc26 zc26)) (B2 33 0 (B2 40 13 (L 0x187302a802003fc51dd808152384ab182da9d8640701237cb301c048e12ac07007c3267a02035b16ed5008044400c1276c81a1b80b06f1f301c0) (L 0x306f1f318d239b016a7007fb4f9e1c5393eb850869b232d808ced99500e4fae0180feac3ff60c8ce86e41c166104c55068583)) (L 0xe3eccf18da7f9e6260293e70a18831fa740042a3500e4fae05015e201ad838fe2e106047841e3eccf50dc9f5c145)))) (by decide +kernel)
 end ProximityPrize.SubmissionBinaryLower.ube.ubf
 end
 namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
@@ -1693,9 +289,9 @@ open Lean (RArray)
 open FQ RationalRows ube.ubf
 set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
-theorem LF5238 (z:Site74) (pay:∀ (d:Line53),ub6 .f 64 d → 0≤d.total 64 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F5238 z:=by
- have h:=pay ⟨52694994,48852261,-47002319,18233823,20425186,-19472924,-8324720,3441145,6201091,38455643,0,-3676910,-13872373,0,1239811,586054,238502⟩ ⟨by decide,by decide,by decide,cast75xp160k0⟩
- change (23275497685376+((-12402182)*z.cr+(130435104*z.db+(193544608*z.dt+(77318018*z.du+((-76911286)*z.joint+((-477004)*z.sr+((-18233823)*z.x10+((-16649440)*z.x14+((-1904524)*z.x15+((-40850372)*z.x17+(22197093*z.x18+((-59238417)*z.x19+(6882290*z.x27+((-105389988)*z.x4+((-97704522)*z.x5+(94004638*z.x6+((-6882290)*z.x8+(-1172108)*z.xr))))))))))))))))))≤0
+theorem LF6150 (z:Site74) (pay:∀ (d:Line53),ub6 .even 32 d → 0≤T0 32 z d):F6150 z:=by
+ have h:=pay ⟨23945338,12294182,-40779024,12256247,8133390,-13278865,-11688638,0,2987760,21246234,0,4503811,120,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨by decide,by decide,cast76xu629k67⟩⟩
+ dsimp only [F6150,holds,coords,R6150,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/1*h
 end ProximityPrize.SubmissionBinaryLower.uga.Frame
@@ -1704,146 +300,7 @@ section
 set_option maxHeartbeats 95000000
 set_option maxRecDepth 7600
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
-theorem cast75xi38k0:EvenRules53 1024 ⟨24113632,15434690,-9665706,5801005,8656752,-14457618,-8666921,10238,2865160,-16243102,395989,319859,16002,0,0,0,0⟩:=by
- constructor
- ·intro k r e w a H c b v i p T u h lev hb0 hz cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  rcases cost with Z0|Z0|Z0
-  ·rcases h.cash67 with Z10|⟨Z10,Z11⟩
-   ·rcases h.neg hz with Z20|⟨Z20,Z21⟩
-    ·rcases h.ucJ with ⟨Z30,Z31⟩|⟨Z30,Z31⟩|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33⟩
-     ·linarith only[Z10,Z30]
-     ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (0) with Z40|Z40
-      ·rcases ubS h.q.hp (by decide) (0) with Z50|Z50
-       ·linarith only[h.q.hc,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,un,ut,yn,erz,Z0,Z50]
-       ·linarith only[h.q.he.1,ay,Z0,Z20,Z31,Z40,Z50]
-      ·linarith only[h.q.hc,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,un,ut,ay,erz,Z0,Z31,Z40]
-     ·linarith only[h.q.hc,h.q.hi,h.q.hv.1,h.bi,h.pay.pos,un,ut,ay,erz,az,Z0,Z31,Z32]
-     ·linarith only[h.q.hc,h.q.hi,h.q.hv.1,h.bi,h.pay.pos,un,ut,ay,erz,az,Z0,Z31,Z32]
-     ·linarith only[h.q.hc,h.q.hi,h.q.hv.1,h.bi,h.pay.pos,un,ut,ay,erz,az,Z0,Z31,Z32]
-     ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.bi,h.pay.pos,un,ut,ay,ez,erz,az,Z31,Z33]
-     ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.so,un,ut,ay,ez,erz,Z0,Z31,Z32,Z33]
-    ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (0) with Z30|Z30
-     ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.pay.pos,un,ut,ue,yn,ezr,Z0,Z20]
-     ·linarith only[h.q.hc,h.q.hi,h.q.hv.1,h.bi,h.pay.pos,h.limit,un,ut,ya,ezr,Z0,Z20,Z30]
-   ·linarith only[h.q.hc,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,yn,ay,ezr,erz,az,Z0,Z10]
-  ·linarith only[h.q.hc,h.q.he.1,h.q.hv.1,h.bi,h.so,h.pay.pole.1,h.pay.floor,ut,ay,ez,az,hz.hw,Z0]
-  ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,uk,yn,kwz,Z0]
- ·intro k r e w a H G c b v i p T u h lev hb0 hg ie hw
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  rcases ubV hb0 (by decide) (0) with Z0|Z0
-  ·rcases step53 k (0) with Z10|Z10
-   ·rcases ubV hb0 (by decide) (-1) with Z20|Z20
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.q.hK,h.bi,h.so,h.pay.pos,h.pay.pole.1,av,yn,ay,hg,ie,Z20]
-    ·rcases step53 i (0) with Z30|Z30
-     ·linarith only[h.q.hc,h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,ue,yn,hg,Z10,Z20,Z30]
-     ·rcases step53 k (-1) with Z40|Z40
-      ·linarith only[h.q.hv.1,h.q.hv.2,h.b0,h.so,re,ie,Z20,Z40]
-      ·linarith only[h.q.hc,h.q.he.2,h.q.hv.2,h.bi,h.so,h.pay.pos,un,ut,yn,hg,Z0,Z30,Z40]
-   ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (0) with Z20|Z20
-    ·rcases h.vCases with Z30|⟨Z30,Z31,Z32,Z33,Z34,Z35⟩
-     ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.so,h.pay.pos,h.pay.pole.1,ut,yn,hg,Z0,Z10,Z30]
-     ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.so,h.pay.pos,h.pay.pole.1,yn,hg,Z0,Z30,Z32,Z35]
-    ·rcases h.vCases with Z30|⟨Z30,Z31,Z32,Z33,Z34,Z35⟩
-     ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.so,h.pay.pos,h.pay.pole.1,ut,hg,Z0,Z10,Z20,Z30]
-     ·linarith only[ya,Z20,Z31]
-  ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.so,h.pay.pos,h.pay.pole.1,av,yn,ay,hg,ie,hw,Z0]
- ·intro k r e w a H G c b v i p T u h lev hb0 high
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
-  rcases ubV hb0 (by decide) (2) with Z0|Z0
-  ·rcases ubS h.q.hp (by decide) (409) with Z10|Z10
-   ·rcases step53 i (0) with Z20|Z20
-    ·linarith only[h.q.he.2,h.q.hv.1,h.q.ha,h.b0,hg,high.eq,la,Z0,Z10,Z20]
-    ·rcases ubS h.q.hp (by decide) (408) with Z30|Z30
-     ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,high.eq,Z0,Z30]
-     ·rcases step53 b (0) with Z40|Z40
-      ·linarith only[h.q.he.2,h.q.hv.1,h.so,h.pay.pos,un,ut,yn,cm,hg,Z0,Z20,Z30,Z40]
-      ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.pay.pos,un,ut,yn,cm,hg,high.eq,la,Z0,Z10,Z40]
-   ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (0) with Z20|Z20
-    ·linarith only[h.q.he.2,h.q.hi,h.q.hv.1,h.b0,h.pay.pos,h.pay.pole.1,ut,ay,cm,high.eq,la,Z0,Z10,Z20]
-    ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (1) with Z30|Z30
-     ·linarith only[h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,ut,cm,hg,Z0,Z10,Z20]
-     ·linarith only[h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,ut,ya,cm,hg,high.eq,Z0,Z30]
-  ·rcases h.ubv high.toHigh53 with ⟨Z10,Z11⟩|⟨Z10,Z11,Z12,Z13⟩|⟨Z10,Z11,Z12,Z13⟩|⟨Z10,Z11,Z12,Z13,Z14⟩|⟨Z10,Z11,Z12,Z13,Z14⟩
-   ·rcases h.cash67 with Z20|⟨Z20,Z21⟩
-    ·linarith only[Z10,Z20]
-    ·rcases h.bucket hg with Z30|⟨Z30,Z31⟩|⟨Z30,Z31⟩|⟨Z30,Z31⟩
-     ·rcases ubS h.q.hp (by decide) (341) with Z40|Z40
-      ·rcases h.uCases with Z50|⟨Z50,Z51,Z52,Z53,Z54⟩
-       ·rcases ubS h.q.hp (by decide) (340) with Z60|Z60
-        ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,hg,lm,Z60]
-        ·rcases ubS h.modT (by decide) (344) with Z70|Z70
-         ·linarith only[h.q.hc,h.q.he.2,h.q.hv.2,h.bi,un,ay,high.eq,high.w2,lm,Z0,Z21,Z30,Z40,Z70]
-         ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (0) with Z80|Z80
-          ·linarith only[h.q.hc,h.q.he.2,h.bi,h.pay.floor,un,ay,high.eq,high.w2,lm,Z0,Z30,Z60,Z70,Z80]
-          ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,ya,hg,lm,Z40,Z80]
-       ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,hg,lm,Z40,Z52]
-      ·rcases ubS h.modT (by decide) (344) with Z50|Z50
-       ·linarith only[h.q.hc,h.q.he.2,h.bi,h.pay.floor,un,ay,ie,high.eq,high.w5,Z0,Z21,Z30,Z40,Z50]
-       ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.bi,h.pay.floor,un,ay,ie,high.eq,high.w5,Z0,Z30,Z40,Z50]
-     ·linarith only[h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,av,yn,high.eq,lm,la,Z10,Z30,Z31]
-     ·rcases h.uCases with Z40|⟨Z40,Z41,Z42,Z43,Z44⟩
-      ·linarith only[h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,yn,cm,high.eq,lm,la,Z10,Z30,Z40]
-      ·linarith only[h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,uv,ay,cm,high.w5,lm,Z10,Z30,Z42]
-     ·linarith only[h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,av,yn,cm,high.eq,lm,la,Z10,Z31]
-   ·rcases h.bucket hg with Z20|⟨Z20,Z21⟩|⟨Z20,Z21⟩|⟨Z20,Z21⟩
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.bi,un,ut,yn,ie,high.eq,high.w2,Z0,Z12,Z13,Z20]
-    ·linarith only[h.q.he.2,h.q.hv.1,h.q.ha,h.b0,h.bi,h.pay.pos,un,ut,yn,high.eq,la,Z12,Z20,Z21]
-    ·linarith only[h.q.he.2,h.q.hv.1,h.q.ha,h.b0,h.bi,h.pay.pos,un,ut,yn,cm,high.eq,la,Z12,Z20]
-    ·linarith only[h.q.he.2,h.q.hi,h.q.hv.1,h.q.ha,h.bi,h.pay.pos,un,ut,yn,cm,high.eq,la,Z12,Z21]
-   ·rcases h.bucket hg with Z20|⟨Z20,Z21⟩|⟨Z20,Z21⟩|⟨Z20,Z21⟩
-    ·rcases h.ueM high.toHigh53 with ⟨Z30,Z31⟩|Z30|⟨Z30,Z31,Z32,Z33⟩|⟨Z30,Z31,Z32,Z33⟩
-     ·linarith only[Z10,Z30]
-     ·linarith only[h.q.hc,h.q.he.2,h.bi,un,ut,yn,high.eq,high.w2,lm,Z0,Z11,Z13,Z20,Z30]
-     ·linarith only[h.q.hc,h.q.he.2,h.bi,un,ut,ay,ie,high.eq,Z0,Z11,Z20,Z31,Z32,Z33]
-     ·rcases ubS h.q.hp (by decide) (418) with Z40|Z40
-      ·rcases h.vCases with Z50|⟨Z50,Z51,Z52,Z53,Z54,Z55⟩
-       ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (138) with Z60|Z60
-        ·linarith only[h.q.hc,h.q.he.2,h.bi,un,ut,ay,high.eq,high.w5,Z0,Z11,Z20,Z33,Z50,Z60]
-        ·rcases step53 i (0) with Z70|Z70
-         ·linarith only[h.q.he.2,ya,hg,high.eq,high.w5,Z40,Z60,Z70]
-         ·linarith only[h.q.he.2,Z11,Z50,Z70]
-       ·linarith only[Z31,Z51]
-      ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (140) with Z50|Z50
-       ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.pay.floor,un,ut,ay,ie,high.eq,Z0,Z20,Z40,Z50]
-       ·rcases ubS h.q.hp (by decide) (419) with Z60|Z60
-        ·rcases h.vCases with Z70|⟨Z70,Z71,Z72,Z73,Z74,Z75⟩
-         ·linarith only[h.q.he.2,ya,hg,high.eq,high.w5,Z11,Z50,Z60,Z70]
-         ·linarith only[ya,Z50,Z71]
-        ·rcases h.vCases with Z70|⟨Z70,Z71,Z72,Z73,Z74,Z75⟩
-         ·linarith only[h.q.hc,h.q.he.2,h.bi,h.pay.floor,un,ut,ay,high.eq,high.w5,Z0,Z11,Z20,Z60,Z70]
-         ·linarith only[ya,Z50,Z71]
-    ·linarith only[h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,un,ut,yn,high.eq,lm,la,Z20,Z21]
-    ·rcases ubV hb0 (by decide) (7) with Z30|Z30
-     ·linarith only[h.q.he.2,h.q.hv.1,h.b0,h.so,h.pay.floor,un,ut,ay,cm,high.eq,Z11,Z12,Z20,Z30]
-     ·rcases h.vCases with Z40|⟨Z40,Z41,Z42,Z43,Z44,Z45⟩
-      ·linarith only[h.q.he.2,h.q.hi,h.bi,h.pay.pos,un,ut,yn,ay,cm,high.eq,lm,Z20,Z30,Z40]
-      ·linarith only[h.q.he.2,h.q.hi,high.w2,Z12,Z40,Z41]
-    ·linarith only[h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,un,ut,yn,cm,high.eq,lm,la,Z21]
-   ·rcases h.bucket hg with Z20|⟨Z20,Z21⟩|⟨Z20,Z21⟩|⟨Z20,Z21⟩
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,un,ut,ay,high.eq,high.w5,lm,Z0,Z13,Z20]
-    ·linarith only[h.q.he.2,h.q.hv.1,h.bi,h.so,h.pay.pos,un,ut,ay,ie,high.eq,lm,Z11,Z20,Z21]
-    ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.pay.pos,un,ut,ay,cm,high.eq,lm,Z11,Z20]
-    ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.pay.pos,un,ut,ay,cm,high.eq,lm,Z11,Z21]
-   ·rcases h.bucket hg with Z20|⟨Z20,Z21⟩|⟨Z20,Z21⟩|⟨Z20,Z21⟩
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,un,ut,ay,high.eq,high.w5,lm,Z0,Z13,Z20]
-    ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.pay.pos,un,ut,ay,high.eq,lm,Z11,Z20,Z21]
-    ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.pay.pos,un,ut,ay,cm,high.eq,lm,Z11,Z20]
-    ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.pay.pos,un,ut,ay,cm,high.eq,lm,Z11,Z21]
+theorem cast76xt671k0:Rules53 .f 1024 ⟨80976601,80976601,-129726083,29627771,35235395,-64863026,-11113593,0,18075837,140805835,0,12060870,-25869909,4000000002,1770387,0,626282⟩:=rC [L 0x26c411f222cc244e64dc01cc166557087b5b7a91c014102fc81214121c477c6008d469279c1,L 0x1bc4d3e12760726143136d4ee6702e022aa982c55f2396020004c735050360741d40,L 0x2c94ed49c81449eb75d92063688f27609b0393001c151344d3648018fe7927520116d4bf64703688f270020162af95400801000806f76db2770098e6a001c1] [L 0xa6c80f89c76647d53d7264b8dbd585dde3edaf700e3fb32cdc0571017e4af72dc033f660660399927140,L 0x8a06abc0081936d4fa002062281aaf60a8855c801c12840e6caf80c495c32d8024017c4064008018008055e5b3100800e559f001c1,L 0x8a06abc0081936d4fa002062281aaf60a8855c801c14004ed0af802501d7f8020212570cb6009058008039567c00700e1d91201c0] [B2 45 0 (L 0x5083e431c72515c31772d1ba58798211c5f3947030eff0258247cd94ca704a8401915d64601c3d02e1801b2b7cbe706df75b5980) (L 0x8a06abc0081936d4fa002062281aaf6128855c801c25d114ae3680787644801c16b4e359948058008039567c00700cccfe239600614dded94804f5553eb9600),B2 45 0 (L 0x2281aaf187fe4c15363b15aaec18044c8a71608646d9029c112102b00dd1411e640566010ddf025805fa7e4e6050ddf02580) (L 0x1140d5780091a6da9f400206450355e61e854f3ba8a011c3b22400804420e7e3af241c00201cab3e001c11442ae4008021c480b2be00f4394b6bc8061c480b2be00),B2 45 0 (L 0x3982c791871a7d423572cca9ace98217239d3c701a999bad8226c1527e704784011eb06c608de763e1806dfd39a605a9110c980) (L 0x8a06abc0081936d4fa002062281aaf6128855c801c22ee60aa270787644801c111f940a0bc9058008039567c007098115b6abe0011593b34bc905a99b132be00),L 0x8149d899c3e9720c5643f0fdc51848a38872494884436aaa9d7051a4f569831e10047ac1b18132a68e86077bf5f4180,B2 45 0 (L 0x2281aaf187fe4c15362d8b2351411837782603deb8d31803abb28560855595209c112102b00dd1402356ec6600efb686180) (L 0xced3454d181b8188d10020019d591a008166da9f40020638188d1610510ab90020213f465d00090470ec8900203c00201cab3e001c08727748d1800e062ef00200)] [zc27,zc29,L 0x7a35e812081e5b4db348a07e9d53250d298f8d0e202c6a571a0a80312672d562013a754c80080268487648201ff02026136e581c01ae88f6d0805d3aa6542,L 0xb808e5187256c6456268855c941536e2a4609cd480817063860b5378c19816000e559f141120b43c601bb659c981,L 0x2deb38236091cd44e135d9a471e5976c60c6fcdd7d2a242470b47061e901277ab86022417965db0008015a942ded82415fd0300e4e74308201a1c4674708007255480d603,B2 30 358 (L 0x17011ca1871729297871870a11ac5c21442ae4614a15e13e1c2b903a3c60700072acf8509921512d803e2e1df4704a1142c01c0) (L 0x113d0bd185628a8404b5b9a618533ef02861d9194115816c0e4c5158a2a10211ebf0c47050002639a850492759d421cf65106023cb980180),B5 0 (L 0xcedc8dc6157011ca18f4464641263bb5018013dd4850175091c18116ec8098704fee2d4f1c1c001cab3e1401442ae460153101c582d7fe470606281a52180) (B2 30 341 (L 0x25525531855c04728638445346e9c524b15ac604570946fdc5c001cab3e1401442ae460153101c585761a5b160466969001c0) (L 0x44f42f461cb808e518d2daf0c26190e38d81812bee238607829323181400098e6a1406c0e4c50071055ed827597ad0608afb88e1807c101119180180)) (L 0x113d0bd186f8100b808c618d16cc2416a4407140669574460e32c427181400098e6a1406c0e4c50071055ed8247ff6d0608e0a526181) zc22 zc22,L 0x1eba09deb891777ebfc14a00ce6d2c7428184fac324cf24631a9da9609001ae2a12042eb18f4ad090377ebfc14a017c5c234270897b0c016a649bb8805b21c56dee03,L 0x59aca9a3881488c116ca200222fe200080153cd8931c533068f7a281a22fe2142ad0ee5b871208148dd8a00223045b288119a0803d3857107004ef57acb602,L 0x5c0472800091e004152e0024715de6552704510ab90002412977b9680090aca7437400240857c2be8009055de655200242c000301cab3e0002003cad3e5d579047e5b59b55e41,L 0xb808e5061c54c40711c928855c8610594e86e9c010af857d706bbccaa582181039567c140322cebb600a8b41e181,L 0x1d1667f18517011ca071c801054b9c9510ab90606977b969822ca74374700857c2be9c115de6552708c0401cab3e06017167ccd81] (by decide +kernel)
 end ProximityPrize.SubmissionBinaryLower.ube.ubf
 end
 namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
@@ -1851,9 +308,9 @@ open Lean (RArray)
 open FQ RationalRows ube.ubf
 set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
-theorem LF5262 (z:Site74) (pay:∀ (d:Line53),ub6 .even 1024 d → 0≤d.total 1024 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F5262 z:=by
- have h:=pay ⟨24113632,15434690,-9665706,5801005,8656752,-14457618,-8666921,10238,2865160,-16243102,395989,319859,16002,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨by decide,by decide,cast75xi38k0⟩⟩
- change (9071146041344+((-791978)*z.back+((-5730320)*z.cr+(57851366*z.db+(56531254*z.dt+(28915514*z.du+(32486204*z.joint+((-5801005)*z.x10+((-17333842)*z.x14+(11601732*z.x15+((-17313504)*z.x17+(8650919*z.x18+((-49167887)*z.x19+(20476*z.x27+((-48227264)*z.x4+((-30869380)*z.x5+(19331412*z.x6+(-20476)*z.x8)))))))))))))))))≤0
+theorem LF6168 (z:Site74) (pay:∀ (d:Line53),ub6 .f 1024 d → 0≤T0 1024 z d):F6168 z:=by
+ have h:=pay ⟨80976601,80976601,-129726083,29627771,35235395,-64863026,-11113593,0,18075837,140805835,0,12060870,-25869909,4000000002,1770387,0,626282⟩ ⟨by decide,by decide,by decide,cast76xt671k0⟩
+ dsimp only [F6168,holds,coords,R6168,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/1*h
 end ProximityPrize.SubmissionBinaryLower.uga.Frame
@@ -1862,133 +319,7 @@ section
 set_option maxHeartbeats 95000000
 set_option maxRecDepth 7600
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
-theorem cast75xs735k7:RulesSp73 .f 256 ⟨4000000500,2445337798,-3999999980,984375045,1015625070,-1999999975,-384285600,163849157,283364811,10,0,151820549,-976562380,0,246093751,0,0⟩ 3735848108:=by
- constructor
- ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  change udL _ _ _ _ _ at cost
-  rcases cost with ⟨z0x0,z0x1,z0x2,z0x3⟩|⟨z0x0,z0x1⟩|⟨tn71,z0x1⟩
-  ·rcases h.vCases with Z10|⟨Z10,Z11,Z12,Z13,Z14,Z15⟩
-   ·rcases h.ucJ with ⟨Z20,Z21⟩|⟨Z20,Z21⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩
-    ·linarith only[h.q.hc,h.q.hi,h.q.hs,h.bi,ue,yn,ezr,erz,z0x0,z0x1,Z10,Z20]
-    ·rcases ubS h.q.hp (by decide) (0) with Z30|Z30
-     ·linarith only[h.q.hc,h.q.hi,h.q.hK,h.bi,re,ut,yn,erz,z0x0,z0x1,Z10,Z20]
-     ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.so,ut,ay,z0x0,z0x1,Z10,Z20,Z21,Z30]
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,ut,ay,erz,z0x0,z0x1,Z10,Z20,Z21,Z22]
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,ut,ay,erz,z0x0,z0x1,Z10,Z20,Z21,Z22]
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,ut,ay,erz,z0x0,z0x1,Z10,Z20,Z21,Z22]
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,ut,ay,erz,z0x0,z0x1,Z10,Z20,Z21,Z22]
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,ut,ay,erz,z0x0,z0x1,Z10,Z20,Z21,Z22]
-   ·linarith only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,un,yn,ez,ezr,kz,z0x0,z0x1,Z10]
-  ·rcases h.noGPay with Z10|⟨Z10,Z11⟩|Z10
-   ·linarith only[h.q.he.1,h.q.hv.1,h.q.hv.2,h.b0,h.so,az,hz.hw,z0x0,Z10]
-   ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.q.hr,h.bi,un,yn,ezr,erz,z0x0,Z10]
-   ·rcases h.ucJ with ⟨Z20,Z21⟩|⟨Z20,Z21⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩
-    ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.q.hr,h.bi,un,yn,ezr,erz,z0x0,Z20]
-    ·linarith only[h.q.hc,h.q.hL,h.q.hi,h.bi,h.limit,un,ut,uv,ay,ez,ezr,z0x0,Z21]
-    ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.q.hr,h.bi,un,ut,yn,ezr,erz,z0x0]
-    ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.q.hr,h.bi,un,ut,yn,ezr,erz,z0x0]
-    ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.q.hr,h.bi,un,ut,yn,ezr,erz,z0x0]
-    ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.bi,un,ut,ue,yn,ezr,erz,z0x0]
-    ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.bi,un,ut,ue,yn,ezr,erz,z0x0]
-  ·have tf:4*(k-r+w)≤ -256:=by omega
-   linarith only[h.q.hc,h.q.hL,h.q.hi,h.bi,h.so,ut,uk,yn,ez,kz,kwz,tf]
- ·intro k r e w a H G c b v i p T u z L xT yT sp sn sB h lev hb0 hg ie hw hf hp cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
-  obtain ⟨cost,more⟩:=cost
-  rcases cost with ⟨z0x0,z0x1⟩|⟨z0x0,z0x1⟩
-  ·linarith only[h.q.hL,h.q.hi,h.b0,h.so,h.pay.pole.1,un,uv,yn,cm,ie,gr,her,z0x0,sB]
-  ·linarith only[h.q.hL,h.q.hi,h.bi,h.pay.pole.1,un,uv,yn,cm,ie,hw,ef,gr,her,sB]
- ·intro k r e w a H G c b v i p T u z L xT yT sp sn sB h lev hg ie hk hs hv hL hX cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v≤r:=by have :=h.q.hv;have :=h.q.hr;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
-  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
-  rcases h.step hg with g0x0|g0x0
-  ·specialize eqn g0x0
-   simp only[Mode53.spec,ubL,ubM] at eqn
-   rcases eqn with ⟨Z10,Z11⟩|⟨Z10,Z11,Z12,Z13⟩|⟨Z10,Z11,Z12,Z13⟩|⟨Z10,Z11,Z12⟩
-   ·rcases nu with Z20|Z20
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.so,h.pay.pole.1,un,uv,av,yn,hg,hk,hs,hL,Z10,sB,Z20]
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.so,h.pay.pole.1,un,uv,yn,hg,hk,hs,hL,Z10,sB,Z20]
-   ·rcases nu with Z20|Z20
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.so,h.pay.pole.1,un,uv,av,yn,hg,hk,hs,Z10,Z11,sB,Z20]
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.so,h.pay.pole.1,un,uv,yn,hg,hk,hs,Z10,Z11,sB,Z20]
-   ·rcases nu with Z20|Z20
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.so,h.pay.pole.1,un,uv,av,yn,hg,hk,hs,Z10,Z11,sB,Z20]
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.so,h.pay.pole.1,un,uv,yn,hg,hk,hs,Z10,Z11,sB,Z20]
-   ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,h.so,h.pay.pole.1,ut,ue,yn,hk,rv,g0x0,Z10,sn]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   rcases nu with Z10|Z10
-   ·linarith only[h.q.he.2,h.q.hi,h.q.hv.2,h.bi,h.so,h.pay.pole.1,un,av,yn,cm,hk,lmu,g0x0,sn,sB,Z10]
-   ·linarith only[h.q.he.2,h.q.hi,h.q.hv.2,h.bi,h.so,ut,uv,yn,cm,hk,rv,lmu,g0x0,sn,Z10]
- ·intro k r e w a H G c b v i p T u z L xT yT sp sn sB h lev hb0 high cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high
-  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
-  rcases h.bucket hg with g0x0|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩
-  ·specialize one g0x0
-   simp only[Main,Mode53.spec,ubL,ubM] at one
-   rcases one with ⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2,_⟩|⟨wax0,wax1⟩
-   ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,hw,high.eq,wax0]
-   ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,hw,high.eq,wax0]
-   ·linarith only[h.q.hc,h.q.he.2,h.b0,h.so,h.pay.pole.1,un,av,yn,hg,hw,high.eq,la,wax0,wax1,sB]
-   ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hi,h.b0,h.so,h.pay.pole.1,un,uv,av,yn,hg,high.eq,wax0,sB]
-   ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.b0,h.so,h.pay.pole.1,un,uv,av,yn,hg,high.eq,wax0,wax1,sB]
-   ·rcases ubS h.q.hp (by decide) (89) with Z20|Z20
-    ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.b0,h.so,h.pay.pole.1,un,av,yn,hg,high.eq,la,wax0,sB,Z20]
-    ·rcases h.vCases with Z30|⟨Z30,Z31,Z32,Z33,Z34,Z35⟩
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.b0,h.so,ut,av,ay,hg,high.eq,wax0,sB,Z20,Z30]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hi,h.q.hv.2,h.bi,h.pay.pole.1,yn,ie,high.eq,g0x0,wax0,sB,Z20,Z31,Z35]
-   ·rcases h.ubv high with ⟨Z20,Z21⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23,Z24⟩|⟨Z20,Z21,Z22,Z23,Z24⟩
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,uv,av,ay,high.eq,high.w2,lm,g0x0,wax0,wax1,sn,Z20]
-    ·rcases ubS h.q.hp (by decide) (85) with Z30|Z30
-     ·linarith only[h.q.hc,h.bi,un,ut,av,yn,hg,high.eq,high.w2,lm,wax0,wax1,sB,Z22,Z30]
-     ·linarith only[h.q.hc,h.q.hi,h.bi,un,ut,uv,ay,ie,high.eq,g0x0,wax0,wax1,sB,Z22,Z30]
-    ·linarith only[h.q.hc,h.q.he.2,h.q.hi,h.bi,ut,ay,high.eq,high.w2,high.w5,lm,g0x0,wax0,wax1,sn,Z20]
-    ·linarith only[h.q.hc,h.q.hi,h.bi,ut,ay,ie,high.eq,lm,g0x0,wax0,wax1,sB,Z20,Z21,Z22]
-    ·rcases h.vCases with Z30|⟨Z30,Z31,Z32,Z33,Z34,Z35⟩
-     ·linarith only[h.q.hc,h.q.he.1,h.bi,ut,ay,ie,high.eq,lm,g0x0,wax0,wax1,sB,Z20,Z21,Z30]
-     ·linarith only[ie,high.w2,Z21,Z30,Z31]
-   ·rcases se g0x0 wax0 with ⟨Z20,Z21⟩|Z20
-    ·simp only at Z21
-     rcases h.vCases with Z30|⟨Z30,Z31,Z32,Z33,Z34,Z35⟩
-     ·linarith only[h.q.hc,h.q.hL,h.q.hi,h.q.ha,h.bi,h.pay.pole.1,av,yn,high.eq,lm,g0x0,wax0,sn,sB,Z30]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hi,h.bi,h.pay.pole.1,yn,high.eq,high.w2,g0x0,wax0,sn,Z30,Z31,Z35]
-    ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hi,h.bi,ut,uv,ay,high.eq,high.w2,high.w5,lm,g0x0,Z20,sn]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   linarith only[h.q.hL,h.q.he.2,h.q.hi,h.bi,h.so,h.pay.pole.1,un,uv,av,yn,high.eq,high.w2,g0x0,g0x1,sn]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   rcases hb3 g0x0 with Z10|⟨Z10,Z11,Z12⟩|Z10
-   ·linarith only[h.q.hL,h.q.he.2,h.q.hi,h.b0,h.so,h.pay.pole.1,un,uv,av,yn,cm,high.eq,g0x0,sB,Z10]
-   ·linarith only[h.q.he.2,h.q.hi,h.bi,h.so,ut,av,yn,cm,high.eq,high.w2,la,g0x0,sn,Z10,Z11]
-   ·linarith only[h.q.hL,h.q.he.2,h.q.hi,h.bi,ut,uv,ay,cm,high.eq,high.w2,high.w5,lm,g0x0,sn,Z10]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,ubL,ubM] at y
-   rcases h.vCases with Z10|⟨Z10,Z11,Z12,Z13,Z14,Z15⟩
-   ·rcases ubV hb0 (by decide) (26) with Z20|Z20
-    ·linarith only[h.q.hL,h.q.hi,h.q.ha,h.bi,ut,av,yn,high.eq,lm,la,g0x1,sn,sB,Z10,Z20]
-    ·linarith only[h.q.hL,h.q.hi,h.q.ha,h.bi,ut,av,yn,cm,high.eq,lm,la,sn,sB,Z10,Z20]
-   ·linarith only[h.q.hL,h.q.he.2,h.q.hi,h.q.hv.2,h.bi,h.so,h.pay.pole.1,yn,cm,high.eq,high.w2,g0x1,sn,Z11,Z15]
+theorem cast76xb402k2:Rules53 .p 1024 ⟨94201181,93831845,-89373113,22464742,50081425,-72546027,-19004234,0,5766353,-8,1305785,9332969,-23956276,0,948528,1930899,2402205⟩:=rC [L 0x2f002c461988c9c5438c102d13910c4f186bc60188c795422db1668600800494f3a500ebb499401cf260500ab642d181,L 0x2f002c461988c9c5438c102d13910c4f186bc60188c795422db1668600800494f3a504ebb499401cf260500ab642d181,B3 2 0 (L 0x8032b10840310150031004400) (L 0x14838b198a0330d0487d0814db558915c1ff32eb822801f573b8882001a8b1b67f99086933aaac61e806af0868736900b3ddaaebf240bb2cec3253903178ce661e2408a963004f5f535ffa40637a803ca3905121c6e7ae01) (B7 0 (L 0x34443e99ea00210241b67160d05f109c144fca50dde900878e35f78240a85942de69909f6e0c73cc6e801ce89603acaa047f24e5bf5c680357e8124f88a0095da90055d35dc2029006b768c96f928150c5d65008004a196e5c5641) (L 0x20eae3beb28a04a9ffaade024551d3c7d2d80778c20bc2c2406d25c80b0090c6185eb9286f2c06fc08a90ef8a01825368b6e241ac4a9145540a01e2a41001146c43ea50a015afa358a1f6812c5cc223f49012a0767019d281) (L 0x2e786054920317f8bfe34c913994f5dd9201dfa9e680714836ca719c149151ea108008f9a6840203a2cf1019419004ac4641e2011ae820d1d3900e2ae127f024027b03016baf09bc2001c8e1d13b69063cf17698017df3ce5180879371107200) (L 0x11ef7f29026495826d9b9669046de7d55c2032abcb580ba905691db735c18fa5bb7268011a426498203887af847589011d2e9a8586426f6344ee689013808c0b2b5b253a800e0e867789e41c74d34e600bd9d37b1203) (L 0x130810dfce024dd828a60d0e285481c58d797bc6045846426d200ad745b4070171f72f79c22b2d21f1de90195dec2dfe02111cd04330902ff0801b748bd8c80227960fc220274f5bb49701aba57527602) (L 0x3b411e2083a411ad0e3c7080c40f542d720194e0721d70630c758e1a0044de6586080e9ac6214e20051c4f845ba90374c08002ba416cb5dfece89013088c0ae6a0deda800dc7390b85e41dfae300bd9d37b1203) (L 0x33c1a08acda411b256c8f080cfff6c4d9b2417793eff570637af2355a0045b77f56080d25cc2199224052c6bd11ea901886cd30e7a416e0c926da89013448c0b08fe020a800deadfc187e4163ad97e600bd9d37b1203)),L 0x25ded91d821a91a9a8082968ae00184b44e400604b44e5011d7693007039e4c00183267dc0800800daed9201c2164137db98004008024a79d007054b837601c1,L 0x2a4aa5bedc813dff036680075c0876d8a4169079a5d70eb5015241c536df6972704e270cec6a001bcf191a0801a41e6975c23447583f5390041e7a72492403fc43929969010dd6399b0e402be59d68989007af8c0466d8cc8680046e0d878d640,L 0x1eea52ed1c5156c8e60081067620726201ab642d50873c98001c3ed2dae0070057a27ed3200110089768804b6c59a00200200203aca578b5c0494f3a00700ebb49801c2,L 0x1dd0988d8d1ffb2b807046b6e1c01c4318fed507aed26018073c980060ced2dae01c0768cd1c070318fed001c1af5173dd70200402c58e110700494f3a01c3,L 0x316b7fa35a02133f45a798149c9f9f23a0682a4d82607ab238da1c07355b680707da57606ba0320a9360800906d83b51982007f8201cbe998a9c012417ab1880116d4ace7200] [B2 44 0 (L 0x24bb17813b904d75888e002405438665008004edcf3bf1643543866500808ed4f2840024363f3698f3b902b6a95a8c02417652f2c5705f4dfc3002003d830c0008009ce5401804e60a402c59151000c09bc85b400804c231f3a00240) (L 0x14e7d20008087eafe7100243aa8f6dda3800ba0f0d002022ccaf0580091216832a3002413a1e325d7057f0577002002f09dc000804ef3cbc097641108a7f9c0090cd000c07720be40080494808d200240),L 0x1dac7d243691593e2e716a00518b3d9acc90076e54d48024264f8b9c5a8094bbad7daa244ded6dbbd4090606f2a41dc19efbb37628013864b5882018617345ff0901766c4c5d0a40a1538de1880d5958c0c5c9f0cbe8013f0dc056e01,L 0x2bfe689456b11300ecc956d836b1130869e11918355d1765015d983b58126364404ebb4994232f21e86008ac7319842001253ce9401cf2605049e1e7540,L 0x7eeee8425245723f9918780257228ffdae43723f99187808f63ea143141ad40a8290304f6adf0364197dee8aa706a811ef0f2005384d03c0800f83743d807826df69809019068f931f2404eb373e4a890d7150c0d38436b848017f438c16a00] [B2 45 0 (L 0xa5fb29c0a40a0991da9e487d2844aa1fbcf480aa85c8d812728439cc04d61398b07a6a9d0d2e031d09f51f94ca0390f52f5302438cd0c7003e0a13f14110024207c16f74a008459852051680fad9bb149b8a053190ac93d4680) (L 0x176f866c2aaa0a213f4f01600189831c7db4a0e213f4f0160214112614ce5a116f86b94e68a8121a51e8ec80cc557afe0c640183c47331090a98e68e4b964042312211df9106b2ad003d60b671df90395c7316e1a40257f7172f60a044bc0ffe1b1e80),B2 45 0 (L 0xeba3b7832932c2aa6b1868dcea1054938bd257a8226208df469a6b125f8363974612c13133cecb6490d6950b872dba8384be7d29966a00518e4837b71ac4310d9a501c181e7335ca812c5f70c56e0a00fdc7e7bf346806d8031ae0b0a066718a0320fe80) (L 0x631b96dd8e908833d5a15e00472025ad3c90c833d5a15e0247f445abf79104da5e438cda8170dc139b70ebd63fceee032bb96e33f7903ad081d3d6045f393036897253d60156231cbb0800b42e1094ca40580c441920904e0045063b640),B2 45 0 (L 0x5296c58fa00a0b37f9d33402441c6a6f3100908cba863c640284c697933aa00a0502f9bf82e03787ff33500900ecc68d400242eac5e51d0090066b5c183402844170040257a60c6c024272ef3b08080aeb8228d60240) (L 0x6188969102427156ae20701d98ab9a02037156ae2070b6f3f9008204347781e5409044aeb2fedc320ea783a080040ad8e80202ab15e6e20800b0a6059820411e0300a3cd05982023502852c080998618418200),L 0x57fcd15086ac2909833df4f40056936d45ab6473510a9fb2c581aaf331c40854558027879d51040024a79d50075da4d40e7930404456398d80,B2 45 0 (L 0x49a5afa0002828ae7640000910dab4060020210ec1ece000a11549c377a00281171a82046814b0c77200024015b5c8000090737a77e00024418000400dbedae0002404dcd2dd023901b7db5c000240) (L 0x4f5c8e5eaaaa085f543fa016402004cf7f5b4a0c5f543fa016422fd471cf0e5a12f656869668a81440fccbc880dccab71b0c6401794efded890483f87a50e24022da6ac4ee5a026a1093777e443e8ab4023d1ce4f77e401105d0bff60a006a538fb1b1e80)] [zc27,zc29,L 0x4f160ad4f2412c71993b6d92bb4ebfc4002413b4ebfc47064d523749a026ca8b52c1690048768741c28037defbe29114008c0b74aa5f3a801217efc982011b8bfd399890239e764a27241,L 0x3a1e61b4f2011e1411536d92a993117a002412993117a7059c8ac549a0032a9f72608052abeec505a40132aa19d0809567d54cf8a443802302013ce9cea011298359198901804011627241,B2 30 409 (L 0x2963bf141e1dccd5298f2954181500dc2510b2e2eb9833711aaa610800494f3a500ebb499401cf260506e98591404071eec605890c6140) (L 0x18420542bf2417b07373ff890b6075bb37602ee606aa101910ab7a7188e5a82157ef06238ca0dee39551c1e40b96078e60b3bc74539f244121fc400a61534ee3240215fdcabb4900419439ed024138e123c0309086bb93ac2cb280),L 0x7e65114f20147448e76d8285ef8644002415ef8644609cf99c981c1ae226141680079874142cdb5f33e28120088012586373a803afbe1499c12c2d5d9988039200ce27201,L 0x23c384bb6e0a14b9261708fc2811af1192f928a099e2b5e3c4a47158aab5eb8dcb06843f4663a01bf9c8340a09091eefefd4fa40ec432ad8b49009f1b0ccfd82807a8560a423ea15a038100ee618f29609017881882802402d88922d5d5a0b536d206c54280,B5 0 (L 0xc08d4af45df2c5480cd23a54a8b11697974ec6ce833154fa98f20a09f6c85db4bd02c01579ccaa979b4c076bf993fab241101e8a831df4b01fac6e067d028214157776c5b1b01ad44578cda8ec08916494a3f7db16303af141140dc5f1ad4cb0195dc43dfdb32c21f4c85173be7cc0115059469e7a81) (L 0x317e359185163a67547232b878142265175cb708bf7eb941424acac6008242b018335359056038269021812623f3c270c90415279214600683e08a9c2809d518470059a9409804b13b0c570048d65a181) (B2 33 0 (L 0x41fd9cc61475014398185f2c156190e8281433123c926707fd4e9011618ee4602b6b901421536973e7006e40e1423924455070f0011b7db5c6022bf5839822adf1b2c701de3159421b241296011dbe9959c0) (L 0x80910344071000c01)) zc7 zc7,L 0xa66a7a8b302853894fc91b10a046cf30282822827b026172ba9086be0c9175244192c2a6c6e1cb06f82c224a201dee6d09e40901b5fd579002417d54ba21680041d8399b8928030023637a98a02438a591a00a85790c04004553c4417028036cf21c749fa04405b7baeb042c0,L 0x2a3dc01e9c111278955480a16138d4777f7e09da80479139b181419a034e70080e75381c117fb3bb9a802840a3addc114d2965c280114762c31c423a2014674ce49c0c3e8e95a70691192219c1,B3 5 0 (L 0x22a57502dc0a010e3bedb58a28323a61d7f5e91c461c02a82d72c169f0012f3806a9f464b6224053c0105880905458c9bb529a8024499f24f28a044172174c21a804f15ca95909117256100d41a44e2f8902a6da700122402c0c89eba70a054fade2094e40) (L 0xa972ad39a7c2c42950ffc6588a085178be1acd2ac4e7eac9066ab8b0545681632024420696e00fdd8b00604161c40302c02d896d30c9ca006fff8eb983bac5449bb050274b418d2bc28068c20f82f98a09f95a8621842803e0fe136100a006f719392a1e81) (L 0x2a34ba5cbf0a10adb5a77822421383d2c49caa139d019ba16e28153388c5c7805f77e0c9042403dd55d41009047549c9f6d628016f01cbedc0a012b29323272401fa51230aeea15116c1009c98d48cf0901f533dd8642418e36b87010900f9160ec21e40),L 0x14502bfc00245387f1bf5800a10d2a982d802421c005e66e00a104d46204b9002c16a29160b4806a1f862a0024052c50a8000904b9b28384802802135b243c00a0074392f800240214e7222800a156e00100d19e89d8009039ee190d0b641] (by decide +kernel)
 end ProximityPrize.SubmissionBinaryLower.ube.ubf
 end
 namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
@@ -1996,9 +327,28 @@ open Lean (RArray)
 open FQ RationalRows ube.ubf
 set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
-theorem LF5189 (z:Site74) (pay:∀ (d:Line53) (E:ℤ),0≤d.n → 0≤d.p → 0≤d.l → RulesSp73 .f 256 d E → 0≤d.total 256 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+E*z.x23):F5189 z:=by
- have h:=pay ⟨4000000500,2445337798,-3999999980,984375045,1015625070,-1999999975,-384285600,163849157,283364811,10,0,151820549,-976562380,0,246093751,0,0⟩ (3735848108) (by decide) (by decide) (by decide) cast75xs735k7
- change (1427078531476992+((-566729622)*z.cr+(6737321520*z.db+(8655397204*z.dt+(4000000230*z.du+((-20)*z.joint+((-984375045)*z.x10+((-768571200)*z.x14+(1968749810*z.x15+((-2031250140)*z.x17+(1360847980*z.x18+((-7329597740)*z.x19+((-7471696216)*z.x23+(327698314*z.x27+((-8000001000)*z.x4+((-4890675596)*z.x5+(7999999960*z.x6+(-327698314)*z.x8)))))))))))))))))≤0
+theorem LF6176 (z:Site74) (pay:∀ (d:Line53),ub6 .p 1024 d → 0≤T0 1024 z d):F6176 z:=by
+ have h:=pay ⟨94201181,93831845,-89373113,22464742,50081425,-72546027,-19004234,0,5766353,-8,1305785,9332969,-23956276,0,948528,1930899,2402205⟩ ⟨by decide,by decide,by decide,cast76xb402k2⟩
+ dsimp only [F6176,holds,coords,R6176,qval,coord]
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)/2*h
+end ProximityPrize.SubmissionBinaryLower.uga.Frame
+
+section
+set_option maxHeartbeats 95000000
+set_option maxRecDepth 7600
+namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
+theorem jet76db324k9:JRulesB72 .d .psi 32 ⟨3428715,2913207,-618553,922902,1617753,-2540515,-498243,0,55524,1532151,42881,252986,-985279,111713,97483,0,18700⟩ 71192 0:=jC [L 0x445459464610d18407dd6e43056ba1d43f08bf404401116184052430c117ccb4038522901,L 0x181fa10629c2a2c140d329040f8522814170a4541a3ee0103f08bf05044041116180501c291500490c04045f32c142,B3 2 0 (B7 0 (L 0x1e8296a629173e761854018f40b4ce26940aa12165084aafe0e9c022a9d9a60a15b67c9804018f050238419a4150504a212a14034810b9608880e7941) (L 0x298ac78d82b07581e606c5e8b51851490d32608863e90d831cac9f1370302d780d802bb361260454cd555dc11692046209f61816701ec50265a1ab581d45610502f6eb8b981) zc13 (B7 1 zc25 zc23 (L 0x11a7808610674b2c9813129a506156b2b694294bf4c50dd1b660d8023ba644605e17a6c5805df6a9c60590416ca1605047222c1402a79106604b3d8c044f4940c719fa540) zc4 zc20 (L 0x2f5fa86470515c4e441c58b7e6fe60b486c07183ccc5a8ec7012d9c4c71c284b9362c706350819970be0604a1377c1803cb2327a70577dd914013888d860d1c8f0d40) (L 0x618d502a706574b01c1c51226a86e7087153aa11c31c19248bc8028abb3e11c211e5a95f48044c30c114b0d1207055bd424180824b4892705d97f29402e5896260d1c8f0d40)) (L 0xdc94f7cdc6c2607df871449731135c224c1c052700f4c0291822fb9495408026fa9237dc2173821fca80462d8c11ad7f510705c343a2180a3da9def704c86a71407a583bb601c38913c5c2) (B7 1 zc25 zc23 zc14 zc4 zc17 zc2 zc1) (B7 1 zc25 zc23 zc16 zc4 zc21 zc2 zc1)) (L 0x1e8296a629173e761854018f40b4ce26940aa12165084aafe0e9c022a9d9a60a15b67c9804018f050238419a4150504a212a14034810b9604880e7941) (B7 0 (L 0x65639f662bbbb8ee185341443508b4ba589802f9801a608fd9bdf69c07d7a756608722a6a69c11e620483fc641818aacc8502d8615d58110063c501a0e87941) (L 0x3ac7d128706e852a881c5112957e97088cc088e1c32858aa7a48032835a0e1c0302f64d870458e9b99620117a830466ca9f01c16c003e060271c60385c14407f74601ea3d23d1c1) zc13 (B7 1 zc25 zc23 (L 0x11fc30eeeff104104f285047ddb414539e1e4097ccb1034a85615005970d1414dd82b500f08bf14140051618101124304006caca942294130c4970500) zc6 zc20 (L 0xd652108104f285047ddb414539e1e4097ccb10359d5985007b439141a1334400f08bf14140051618101124304006caca942533830ca7dcc0) (L 0x1cfc4814812c34bc60485b8f41853d7ffe5099497b143685cc826007436f318126eaa400ff94af181441052779814113673050073777298287a1640c4970500)) (L 0xde002001c2321a9c50f0deead21c512795d0570893dd3379c03d32804608bffda1dfa009cc2fa5e7085d67d6a9a0118da3046bfc41c1c17175438602932cb04dc27b0e55e601c633a739c2) (B7 1 zc25 zc23 zc14 zc6 zc17 zc2 zc1) (B7 1 zc25 zc23 zc16 zc6 zc21 zc2 zc1)),B3 2 0 (B7 0 (L 0x14897a14a1aad43500b0784548d632340f9bc491401a255e50a1d3add41900671b6100f5769400a45b10025a5f25087b87501) (L 0x320c9c142d91a304c0b7ba18536cf4b50a4716d943a94a1ba600d1424d9825c1591e60588416a75305029c3489401bf698500743073d81351f86500d7e28141) (L 0x4a8b64c62c44171e21c510cfe33608ce03d39833dd5b7da700409dd6a1c22088ed567048a881259cff0600ec167a9809e13f8502869cd1d81d403a050054ce4143) (L 0x7cb5c481c221fdd76605c2159361c58690205608551c7f69c3188393856801e8b74169c2d70f1c3270793881f8a0b5060061890e39c0414e9a860110fe9b85c175cd6aa60143d3c143) (L 0x40ff45c62f84a90218327b0000605e2294d422a9432e60cc2ee7c69c0d3fe2806086b9696d9c11ca2047c61bc18030cb58a6020abde1407f46aa7608a9982143) (L 0xa5b380c1c2133d61d27057acc6421c574ded9f60847a18fb9c313acd8b628019b4fb5b9c2b4ff4b7670702881d13fcf060052165f29c036f6a78600e6a969cdc160f292e60143d3c143) (L 0x32205b0182533623260488eb0521c5286ff776099e42d79837448e8f270094ab8379c2416c0f26705168814ba2470601dabb8698013dde3860052ec0badc122d9bae6006bf14143)) (L 0x14897a14a1aad43500b0784548d632340f9bc491401a255e50a1d3add41900671b6100f5769400a45b10025a5f25047b87501) (L 0x67a1b14b2f32385147a7f5028ecc240e95c81940264b0c50968d1e9416005a124100a3a464006d921001b03495065b10c0),B3 2 0 (L 0x1ee1d106fbb684085e62f1425fcf4408be6590031ed540e5728900410c4f5012a4c11401e117e50480122c304024860c0d4835404c7b5500) (L 0x12c328501eb4e01481ac646502b406502220083060219c2914210e9d6e6044841138db050148b61005c9793504f70e901) (L 0x2e33d6318617896098714bd8bec182473676a602607c3f18245f698287038065979801cdaa2607037bfd879802cfc2b82704bf8813401bd06036a47a14010df669d706890d1140),L 0x7b880a461c6f0d41434dad51861475fe1542eb054a50fabd82b980169417860a51d9789819e106ae8b41402d156850098f1e1580,L 0x3ba394515ce9cc140a341040d5d2f214173a2d4085f32c1444d051c5023fe76141f08bf0504404211618050937f37540490c04030cc0101,L 0x3ba394515ce9cc140a341040d5d2f214173a2d4085f32c1444d051c5023fe76141f08bf0504404111618050937f37540490c04030cc0101,L 0xd8e40435ce9cc140a341040f3a4bc14173a2d4085f32c14488a8b050062cac141e2fdb05044041116180508fc4fe140490c04030cc0101,L 0x1c15e61422e52b8514c52b71402d199450e2fb3f1418639140847661141398b6050e02149141b468f4507001d092040cc4bc854036c90407a64e900,L 0xc4994a182144430861456430118013bb30c60ed347581815a68eb509f3ca7141588ce206153bb7ab181541056cff81408f2fd45016b291d4017f7f0504421c15980,L 0x1c15e61422e52b8514c52b71402d199450c58eedf181bc2cb40847661141a572a050c52779141b468f4507001d092040058d5454036c904007227a940] [B2 44 0 (L 0x2e33c1860cd015f418517162e0600595faa9857a0e2408446c7a18183ea1ca604b41df59837a0e20502e041c7e140500d20281401cc3fb960559c929180) (L 0x2ab4b7061d0545d31841730240606e604902b27f2850559c78e9815c3e26511e041825b4050088f6814056e1fb504e18331180),L 0x20bdbf861c7e5f8d984889180505112310288d8f4504f69d1958112486eb611704163f0a0500ace4949801a405050115426d40,L 0x1c15e650c5ca571451e15e4038cb6d088ecc2404f936f9411f1dff51180168490400b468f5401b6484019171100,B2 44 0 (L 0x2aa3a6860c9a0208185a2088050052c6629851d45b40b886221416643b4a604afa0359831d45b05026041a51e40504ad7c814066dc995051da62d180) (B2 30 17 (B2 11 0 (L 0x2012801b0270071001800a001800) (L 0x5b1b241eee27504d8a354105f32d011d8b7412fb0f50110044586101490c30495c2500d7a7e407628d500)) (L 0x199fa1061c804a49184a5a888508e0194b5816b191850e331079444810538db0141148b6050525ec554021d3adc600c8596e980)),L 0x348738145a244f8505d4b3cd182a244f850dddffa943416cf68604419dccd82170e4a8604c1de729801223261c701c9d19d9833957704603e04110d674060119327d18046c3a0500468082581,B3 3 0 (L 0x4101000400) (B2 44 0 (L 0x13fe74500a0aee1431229665184e3bb94a3bba3a504ad7ac94480062c301002486040af996100d53f3404f08bf140) (L 0x5b1b20522431790a9585f2505d33b89441010445860140490c04085f32c140b9f27405e117e140)) (L 0x5ee3c147ef27345193b4cd94342e668506921050229a63450779fbb94018d3bf460235b1e940297bd450a0c4371401c10479aa81407fd50408cf553540),L 0x85704601c257d591a2702bb4cf9981194761b2707ce304779c2194761b270c51b55949c52094a22f708ea46e481c1cb6ddffe7008ba713c82001214c392e80d6e329879c02760304ab17c401c0b3c3880604b220dd75c0,L 0x88d3d601c2592c06a2702d10c4998119f10cf2707e85790f9c219f10cf270c5388c949c52173c1a9708f03a1081c1d167d3be7008f330a88200128b5112e80d78e8f9f9c02860304af702401c0b854480600b6b19d75c0] [B2 45 0 (L 0x1fcb7d1070883a22961c735cc8e0c70193595118355c45620704ab88ac584b5d7f0c60c80e1e711c57a42061333d818022e1fb0602ee9573d8045dfd37c7045c5f536dc0) (L 0x3cb76c86104f48e9985295df0a601362439431dadbe0607b5b7d048bd28a50c465cc1455e105987341401ad26850081430e5804be44ea604a437b0d80),B2 45 0 (L 0x4a53adf070b14cf1e1872de0b1ac70157f5c918319ecdbc07073d9b79481208a5c4715a1081713f46060076fc8c1819b11aac603271866d802ee105c607271866d80) (L 0x315d8286121a8659451b48daa600cc8fb943a41d00505483a108b9a30414f8414359d050046c3a1415c392a50059ad60d801f6b7ca60459ad60d80),B2 45 0 (L 0xc643b90608808aae1877975ddc6038ea0d1434326ae0604864d5d4419a8adc60cbdc9bd1851142044af4781804ec0f0509e0570d405f970c50484a827d80) (L 0xf20589445952e95158a4e6940b8c3e40e6b9e194170bb8410534c694329eb04108d1ef540e007cd541003fea8409dc63d14015d35c66062fb03940),L 0xd8e430bd8bb100d915325c2a2d00d32932054452fe8314401116184012430c117cb64078bf6d00,B2 45 0 (L 0x25142101829b8cdc061ff5ee301801db1c4060c65662b01c1cacc56518d63230181981c60061490081271b600602916c01403cda4ab601b41f40180) (L 0x1aed1d1402554f40ce6911053149cd5017187d0a8de3240462d6d0114f58415c0179aa84007fd5100f08bf4007845f940)] [zc43,zc28,L 0x382bcc50515f0514516ab37510ec95b541102c313673cad43111faf7604e47fb543121044e36c140522d84006b19194138de4e500455620181,B2 36 0 (L 0x5348640651935053698311b3881013671308be6590117f7b850c74b0f94520008b0c102921830543275001c46fe5046376500) (L 0xd84be40778c3d05388e241042dfc9416ce23097ccb1012cd3be50ce961f1454001161810212430406864e900388dfc5086376500),L 0x4c21094116b2df52854830141a90631101b801406c2c8408fcb7a9456005a1241001b6484063b30901b175f400fcc9e941,B2 30 11 (B2 30 10 (L 0x200d800a005c08602c400c00a800) (B2 36 0 (B2 11 0 (B2 2 0 (L 0x2019c08602c400c0068026002800) (L 0x127a4405930c39451bc20c51d8a89bd4111d984505643359435a347a517001d0920400db2410210282f50e358bd940367056504b732f140)) (L 0x257288504b94ae14528485451d2b774d4111d9845050c12d940e42c4408f6bbc945c007424810036c9040ad9d0d03675b96505e76df140)) (L 0x3797fa5044c6a354552326251228e690262a26f50447661141229c8050d68d1e945c007424810036c9040840a0bd438d62f65046ce0ad40))) (L 0x27c9b08604c4df8e1851d8a85c611536ec14242495cb6044bdc711814f2999e6005c6e2318231a0b026173041dd9b20500e8d64142976d9b50962698d980),B5 0 (L 0x79275c185aa5c0ee620464d78c1c51119ff4615204da7180e8521626034d5089985294ddde6008f08126d5da06028cdb4140352d59460385e86a18247c2986c7027d8a8d41) (B2 30 10 (B2 12 53 (L 0xa610878494b124784296100c00141006441f001800) (L 0x12a398515f5153148ad0d78517c0c2614533fa625004e20d007e0629518584117e61050191c210020b97250135cfe5426d1556504563c3b982195ccfc6039945900)) (L 0x254730517ea2a614815a1af061a7dd46945108fb63600a4bf35418348b410b0412fcc2050323841004172e450049d54a9826a4904660382bb1018d8ae550448252bd80)) (L 0x28aac107667e845197991c142d8a830300ec214199f084168296c940db1b300c33ccd411baaeda613001d0920400db2410011d9845014605f9421a0719c600fb4190144e50400e0af3140) (L 0x1d7ccf78715b272bdd1c1865aeaac718447193b6205132528b87144daa6fe9c0b46a66b17007240cd1c60351b99ef87088b38c125cef7507027b97ea18033c5615a7037d08bfe5c2471c4c31680684a493983) (L 0x1cbee61462051a784b82e490482f99d82f24642b8c5acf8915456dd1962057de1a39ce800bfc550ea66405f48267bb190c58677a63a24287b764064db76dc420026b9a6f88803277f43a4a003709f4a9a59084628d212c7a80a5e7b4ac70077a6e502a03),B5 0 (L 0x1447d1c1851d0a9f8e720bc4b04c1c52c057a860a39b3b5182f35bedc6009fc01c09c014b31b86715055cdf9805fc205a00de81801b523d060490af73a1c2b7cf832c70060a86cd81) (L 0x5f648761c5a047d86c72375aa62e1c21df499d3708698af5ddc229deba2270dfc4379cdc71c263047a4f9e41c080827c8606c8d107a5c238b9a884e801fa45971809cd1e3d37021aac1611c1) (L 0x8687dbe8714e20a849d2084e10a0808808a9d2c92aa005a0894f38806ed1e0ca5c2ec31c22e7087365fc44a004b922e6b780355db2f9dc69eca306b1f8fbc1c02d4f0b78705011558ede02147ae6c362900bbb888c1c3) (L 0x4b3eb45c88147e6d91b592482ba9afdf68914e85546f8602841b5c896809bbddf544a001ebbf0f8c3900a2f56e272e43dd5c34df08096340901607a56430800655e0b8620122329ac95f90ab7c68e35ea40b1d0e3b470315766db9c3) (L 0x250056858817e2b9b0eb2081578924138914695e63a8e0240f68030280949ae44b5a0010be400c4990048dd77be464369c58bb90808aeb19012f71486908031d8cdd21c110bbb88e1d909545e401cba403b45a13c701ec5cac69c3),L 0x2b356c14548999d861174ef7d43644ab7060970b0e0d807d2f1f507695d414212f71c4608afd95498045481e061f3041dd9b20500e8d64140388ab20604468a52f1c0,B3 4 0 (L 0x38e7fa50488de8d4a3576e05046aedd0214d31a505f55d0140249ac850921bb8945e007cd541003fea8402f71e1015caaea5075874d00) (L 0x2767b966069284d54a2127a40604424f49443bfbe006007f80e61823c2ece51608418d3830500946061406e23c85044f07b1981c15f1650458c6d540) (B5 0 (L 0x10ce1486206a30fe1851663c1509414b4942a266a5500598f041804aa93e518d8413aa910503da221002dc018509835b77980131eb75602e52b901) (B2 30 20 (L 0x3001401801440e4019800) (L 0x4454585217991c1468d94640447661142661b175049073cd4112e2f35613001d0920400db24100a2ab04085b8c1498046b3b6500b61c90023bdd450ac314500)) (B2 30 20 (L 0x400800600510390041005800) (B2 11 0 (L 0x10f2ebd471be6fc4c1831d0aaca4707d4e709422f3a2d46086a903325c17e15ae5605261b247dc41fc20489f5e818090f3d05006b991c18244a455ae7035874c9980a3bc8650a527a2f1806f07d35037d6ca140) (L 0x1000c1b1008c00))) zc19 zc19),B3 5 0 (L 0x31b99f660473e59958a2e736206045ce6c54212091d6605aeb1b0180206f9f8608f05cb3985c21074af8c140375b18500db2661404a7bfee606c992d540) (L 0x509416022011add6d3472bc2cb1991c18d4ad10610633f280fa00efc452c270053c5b739c73bc030503a06801c0110c8d00702dfe00e18358e06140702f72a20581) (L 0x4fb7bc01ccd59b284606d1780542534c680604468b71f9c0dab9d626012641b3987380204f35500180ffaa00503f4280141e5a2e30600e04140580),L 0x560a33f608be54c92dc1a83c95d6288fbc3e41c1131429360baeaf8b58145b9666d7009c68cba1c011ca16861e79c81ac1c7a8600b4d575180863b9bc600c5aaa9d80] (by decide +kernel)
+end ProximityPrize.SubmissionBinaryLower.ube.ubf
+end
+namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
+open Lean (RArray)
+open FQ RationalRows ube.ubf
+set_option maxRecDepth 25000
+set_option maxHeartbeats 240000000
+theorem LF6193i (z:Site74) (pay:∀ (d:Line53) (C E:ℤ),ule .d .psi 32 d C E → 0≤d.total 32 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):F6193 z:=by
+ have h:=pay ⟨3428715,2913207,-618553,922902,1617753,-2540515,-498243,0,55524,1532151,42881,252986,-985279,111713,97483,0,18700⟩ (71192) (0) ⟨by decide,by decide,by decide,jet76db324k9⟩
+ dsimp only [F6193,holds,coords,R6193,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/1*h
 end ProximityPrize.SubmissionBinaryLower.uga.Frame
@@ -2007,65 +357,7 @@ section
 set_option maxHeartbeats 95000000
 set_option maxRecDepth 7600
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
-theorem cast75xj43k1:EvenRules53 128 ⟨500,500,1277715,-1302660,2906104,-1603304,-1302707,0,1023718,86763895,282432,1882665,120,0,0,0,0⟩:=by
- constructor
- ·intro k r e w a H c b v i p T u h lev hb0 hz cost
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  rcases cost with Z0|Z0|Z0
-  ·rcases h.neg hz with Z10|⟨Z10,Z11⟩
-   ·rcases h.cash67 with Z20|⟨Z20,Z21⟩
-    ·rcases ubS h.q.hp (by decide) (0) with Z30|Z30
-     ·linarith only[h.q.hc,h.q.hv.1,h.q.hr,h.pay.pos,re,un,ut,erz,Z0,Z10]
-     ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.b0,h.so,h.pay.pos,un,ut,Z0,Z30]
-    ·linarith only[h.q.hc,h.q.hv.1,h.q.hr,h.pay.pos,un,uk,ue,ezr,Z0,Z20]
-   ·linarith only[h.q.hc,h.q.hv.1,h.q.hr,h.pay.pos,h.pay.pole.1,re,ut,ue,Z0,Z10]
-  ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.pay.pole.1,h.pay.floor,ut,rb,ez,az,hz.hw,Z0]
-  ·rcases h.cash67 with Z10|⟨Z10,Z11⟩
-   ·rcases ubS h.q.hp (by decide) (31) with Z20|Z20
-    ·linarith only[h.q.hv.1,ez,kwz,Z0,Z20]
-    ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.hK,h.pay.pos,un,ut,Z0,Z20]
-   ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.pay.pos,av,uk,ez,kwz,Z0,Z10,Z11]
- ·intro k r e w a H G c b v i p T u h lev hb0 hg ie hw
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  rcases ubV hb0 (by decide) (0) with Z0|Z0
-  ·rcases ubV hb0 (by decide) (-1) with Z10|Z10
-   ·linarith only[h.q.hc,h.q.he.1,h.q.hv.1,h.q.hK,h.pay.pole.1,h.pay.floor,uk,yn,ya,rb,hg,ie,Z10]
-   ·linarith only[h.q.hc,h.q.he.1,h.q.hv.1,h.q.hr,h.pay.pos,h.pay.pole.1,ur,hg,ie,hw,Z0]
-  ·linarith only[h.q.hc,h.q.he.1,h.q.hv.1,h.pay.pole.1,h.pay.floor,ut,yn,ya,rb,hg,ie,hw,Z0]
- ·intro k r e w a H G c b v i p T u h lev hb0 high
-  norm_num[ubJ] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
-  rcases ubV hb0 (by decide) (2) with Z0|Z0
-  ·rcases ubS h.q.hp (by decide) (51) with Z10|Z10
-   ·rcases h.cash67 with Z20|⟨Z20,Z21⟩
-    ·linarith only[h.q.hv.1,h.q.ha,h.b0,h.so,h.pay.pos,un,ut,cm,hg,ie,high.eq,Z0,Z10]
-    ·linarith only[h.q.hv.1,h.b0,h.so,h.pay.pos,av,yn,ya,cm,hg,ie,high.eq,Z0,Z10,Z20]
-   ·rcases ubS (show (a-a%2)%2=0 by omega) (by decide) (0) with Z20|Z20
-    ·linarith only[h.q.he.1,h.q.hi,h.q.hv.1,h.pay.pos,h.pay.pole.1,ut,ay,cm,hg,high.eq,Z0,Z10,Z20]
-    ·linarith only[h.q.he.1,h.q.hi,h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,ut,cm,hg,Z0,Z10]
-  ·rcases h.bucket hg with Z10|⟨Z10,Z11⟩|⟨Z10,Z11⟩|⟨Z10,Z11⟩
-   ·rcases h.ubv high.toHigh53 with ⟨Z20,Z21⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23⟩|⟨Z20,Z21,Z22,Z23,Z24⟩|⟨Z20,Z21,Z22,Z23,Z24⟩
-    ·linarith only[h.q.hc,h.q.he.1,h.q.hv.1,h.pay.floor,um,av,ie,high.eq,lm,Z0,Z10,Z21]
-    ·linarith only[h.q.hc,h.q.he.1,h.q.hv.1,un,ut,ie,high.eq,high.w2,Z0,Z10,Z21,Z23]
-    ·linarith only[h.q.hc,h.q.hi,h.pay.floor,un,ut,ie,high.eq,high.w5,Z0,Z10,Z21,Z23]
-    ·linarith only[h.q.hc,h.q.he.1,h.q.hv.1,un,ut,ie,high.eq,high.w5,lm,Z0,Z10,Z23]
-    ·linarith only[h.q.hc,h.q.he.1,h.q.hv.1,un,ut,ie,high.eq,high.w5,lm,Z0,Z10,Z23]
-   ·linarith only[h.q.he.1,h.q.hv.1,h.pay.pos,h.pay.pole.1,h.pay.floor,av,yn,ya,ie,high.eq,lm,Z10,Z11]
-   ·linarith only[h.q.he.1,h.q.hv.1,h.pay.pos,h.pay.pole.1,h.pay.floor,av,yn,ya,cm,ie,high.eq,lm,Z10]
-   ·linarith only[h.q.he.1,h.q.hv.1,h.pay.pos,h.pay.pole.1,h.pay.floor,ut,yn,ya,cm,ie,high.eq,lm,Z11]
+theorem cast76xa55k0:EvenRules53 32 ⟨74195461,56656815,-54878766,29166712,15705198,25805064,-25961540,5128207,10256420,10,0,-10256407,120,0,0,0,0⟩:=evC (B3 0 0 (B3 2 0 zc37 (B2 32 0 zc36 zc36) zc37) (L 0x9049de863c500b460694dad9e08504401) (L 0x904910b9e5660598e7d0e1000e77d6140)) (B2 40 (-1) (L 0x904910b9e5660598e7d091000e77d6140) (B2 40 0 (B2 2 0 zc38 zc38) (L 0x9049de863c500b4606947ad9e08508402))) (B2 40 2 (B2 30 12 (L 0x604716292e361be5818142111a5750c4475bc983223ae5c6004009526fe500532020180) (B2 0 19 (B2 40 1 (L 0x7d5831ce27b8ecaa019329ee4a71fd77f67f9c051f57272702be15a218511bf6e2608014e481d806a850446fdb898200) (L 0x75383e4600ea716a984e8105504523c2184871b61a97d9873a9c4c2604d8d2c271c1c0048efe8f11c04781c4ca7029b453b580)) (B2 36 0 (B2 30 13 (B2 33 0 (L 0x241149cb2e940e4719c518593dc49881146df6601e0401002c9ef15412d3aa8e600744075531c500651054180) (L 0x1e0471e92fe0601a61929465320205045cec30983173b13a608b9d9f99802e764cc60140019d4276618a64040185)) (L 0x271b961404e37685189045fe531c50352ce906dc081851938dda14310007f3381421d103f9085940)) (B4 0 (B2 35 0 (L 0x1008400) (L 0x7552c7180eaa68a511204732fe300c8aa0118658edea861baa99094149d4336604c001dcc9c66063c14be18553217146005440)) (L 0x16da0c728bb980e6805808f29987b7c34452700f504d4f9c0843f6018718f3c81a2c427860c46fdb898203) zc45 zc41)))) (B4 0 (B2 33 0 (B2 36 0 (L 0xeac0361801d5805a61b6046645b604617ac301035f549246012f4cc04d833044ed56f19c1f3067366058005372568606faefa818046eafd2602b840) (B2 34 0 (L 0xeac0361801d5805a635916d81185eb0c040d7d52341804bfd30136b4c113b55aca707cc19cd98160014dc95a181bebbea06011babca9812a1006c080) (L 0x75601b180eac02d5112048322db02615d6181032fa0b966026348c29d8961a605e6201c1813000a6e4ad1815f5df506008de9749844c8d3005441))) (L 0x1d5806c603ab00b5466c118c8b6c098575860413aee92540332b2c7604838f001833000a6e4ad1815f5df506055c431237bd3600bea924981)) (L 0x1c2031f181b31e1c127990d8610a2c42798239cb60287004d0f5061c028b109e07184b08156f9d2cf704516213d81) (B2 36 0 (B2 40 7 zc24 (L 0x37fc841c628953fdfa4149f106a671145884f01c273128e232800996e5d7fa00516213c00818954cc1560c6cc9080e8b109e180)) zc24) (L 0xab689500714e100c718c0d98f08053cc86c184516213c609ce5b0141c02687a83070145884f01c6258204b07eb63dc1))) (by decide +kernel)
 end ProximityPrize.SubmissionBinaryLower.ube.ubf
 end
 namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
@@ -2073,9 +365,47 @@ open Lean (RArray)
 open FQ RationalRows ube.ubf
 set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
-theorem LF5037 (z:Site74) (pay:∀ (d:Line53),ub6 .even 128 d → 0≤d.total 128 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F5037 z:=by
- have h:=pay ⟨500,500,1277715,-1302660,2906104,-1603304,-1302707,0,1023718,86763895,282432,1882665,120,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨by decide,by decide,cast75xj43k1⟩⟩
- change (1365861466112+((-564864)*z.back+((-2047436)*z.cr+(3206982*z.db+(2089910*z.dt+(3206888*z.du+((-173527790)*z.joint+(1302660*z.x10+((-2605414)*z.x14+((-2605600)*z.x15+((-5812208)*z.x17+(1302587*z.x18+((-1903595)*z.x19+((-1000)*z.x4+((-1000)*z.x5+(-2555430)*z.x6)))))))))))))))≤0
+theorem LF6235 (z:Site74) (pay:∀ (d:Line53),ub6 .even 32 d → 0≤T0 32 z d):F6235 z:=by
+ have h:=pay ⟨74195461,56656815,-54878766,29166712,15705198,25805064,-25961540,5128207,10256420,10,0,-10256407,120,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨by decide,by decide,cast76xa55k0⟩⟩
+ dsimp only [F6235,holds,coords,R6235,qval,coord]
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)/2*h
+end ProximityPrize.SubmissionBinaryLower.uga.Frame
+
+section
+set_option maxHeartbeats 95000000
+set_option maxRecDepth 7600
+namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
+theorem cast76xa683k0:Rules53 .f 128 ⟨83097793,60977082,-217902358,36650963,72300341,-31239422,-29711218,-8367578,31226592,120274888,0,29662110,-31226462,4000000002,2758578,0,675254⟩:=rC [B2 42 0 (L 0x1feb76941151873f6007208c588200b701d39821dc7a5e600400a4db6404a85ec94173ceab5007fad9b980) (B2 31 0 (L 0x7d1048bcff4d8073d23b53056ddc4580742f65f608ee3d2f1802000526db141542f64537fd6cdd40) (L 0x42c1008400)),L 0x1feb7680705fedfc94053e289ce709feb66e01c2ff5b3750aa17b20183fba7a96a7018c7eeec9c2771e978070100402936d80602e151edd80,L 0x289718dc71077b2fc61c19d82013c704f31c29803687870869ee7fd829dd8db860bb5511a91c12e60ee807004d09f8b1c16facae08700f040b8547b76009a8daa181] [L 0x8380050615feb7681811cab691c724a85ec818554e92ca0702063af7580101005ae21c11c0a4db605010c5a78d80,L 0x1090e0a14811572339e1c1e2c81b7470c973fadb1c225dbbeb608711fae61c16f2647c070cfffc39de201ac10280446e51c06ec36486005d5a37edc0,L 0x2b8b486618400fa018010a60cf60ffd6ed141d3c8c2501cf48ed452007d40950bd9141443ffbb60040100d98015b771160440f27181c12000526db141] [B2 45 0 (L 0x53ca1711c3159300d271cb780f13dc09803ed7629b9f8cd182477200b47006e71751dc257157d0a704a8401b0bfdc601ab4c6a1801e7c9374707654537180) (L 0x24fc01680812fe131c01c11a36fde408015b76b101c549f802d610fc8e2c01c2203753ee28015b771101c253b8282bc80460080f74910060390a2c83dc01c279673c80448d30f43e00),B2 45 0 (L 0x3fd6ed143107000a61c8bcff4d8073d23b535084edf18012b5533608d183c49812000526db141542f6450226888940941c5450626888940) (L 0x18a800f00811feb76801c11179fe980800e7a47601c5315001e61c4f036ff8a0039e92d80708ed0b4acf201100202936d801812a17b2007033ff6cc3dc01637c6e3c8073ff6cc3dc0),B2 45 0 (L 0x3bd97e3183f69009661c8312f575c06c951756293bb1b71824012f51c70044746415c22e8d843e70478401351b54608b4035a1806204b1c605efb511180) (L 0x76819f007107bb06b31c143b8ba8d703819d49585ed033e5128c6f47182f5db890603819e41582149078cec804f84027ed2146091b1208d9c0d0735a8470543d8fd49c0),L 0xee3d2f186ffbe0050042a843d83ff5bb45048bcff4d8073d23b5147fdf1075b8124c601cf496d422fdaedc604800149b6c50550bd9142,B2 45 0 (L 0x2269dbc21c38b4c6de4701db31a018612d7867be800f9bd4f39c5ed98d4136c8388d811faf7dc570096bc92b52009ac0aeb270865cb5dfb201114202c6f20e1802833cc8070114f3dcedc0) (L 0x9b88d90f71b15001e01c43fd6ed007062f3fd301c01cf48ec071462a003d84150bd900708441a14c02001cf496c070bd54ebe01c18010149b6c018068842a0f700bb388001c0)] [zc27,zc29,L 0xf164b02870d81f0b6a1c01c865936481867445cc920630e1346611c22b3c31c2355686524800709aeb37201415bf06470364ef7cf1c11e42004debb061c04f94cc8870061c268d83,L 0x6fb81ec60dcc4011987d5daf776249352ef1818e541d660aea5b79d801711c4087089bc9e879c1e00240ffd14137c194460050535bb1c1,L 0x2289c738880f57e83e91c0429841200818e03cfda52068530824610467e2377202766798a5c8010623c4422023319bc664805150802c9857b8706d8ba39a1c0fa9cd176048b720ce1c1,B2 30 44 (L 0x1feb76860c83800518792157d4618a98ae5582a85ec8516e4669a182d6054f46050002936d8508985b05d80fb14b58604f69b7c180) (B2 31 0 (L 0x1db521218525098404c461ce985546e9e461eb5954cd81a85ec851494261021ed5bc307050002936d8509d0d47d42f69b7c06007fadda180) (L 0x144f70a18320e001461d8f0b02187c5493406a17b214121fe29c60e506fb6182107579b47050002936d85087fb1dfd80b119438608c54930180)),B2 33 0 (B5 0 (L 0x59570a01c15fc263860d8a800f188fd26c5461893c8094411cc278c7009f9e10062c7eb4604a4f940c1c1100030f87070007ba4885007e471618068dbf7960ad57d7e1806cfef1047064fbfbe180) (B2 30 42 (L 0x199799880805b6e59d61c313cff906069e9e1c69c612211c204816cf0f5ab9c56b97f3e60344fdea1802ca07afd681770408dac86860090b173e1c07826b65570865a5c7c1c35ac9e92e7044467704f200) (L 0x1dc7ae01811feb768614c54007986546241c6198d29959863e40bfc6053df53618117803f687050002936d8502a17b214022f3fd360a7be9ea180ce34500609bda310180761024f2020180)) (L 0x59570a01c15fc2638610b108093efef861bf49b1518624f2025107fadda1804d4366c6005d48dc81c32123dcce7070007ba4885007e471618068dbf7960ad57d7e1802b7f194470b842e13981) zc11 zc11) (L 0x1655c2807057f098e18593f005a61bf49b1518624f202518a73124d1c15aafe086044b2875e1c1c001ee9221401f91c58601a36fde582b55f5f860458883ba7244060078809501c1),L 0x973582240804ec67e5a4204b69c46f188190fef593ba005842176ea8145dab2e05c2137bf7e508084ecd4c8c20025d0a8b4703f3d49f2ea0348b37f538805da0804c4f8bf07047ae75e8de03,L 0xec3f4bd408057c0b7ae4204125904b298919bf6a26eba008b51edfaa81494df5461c21f52a1f508087eae7e4c2002172ecb470065e080ebea436733ec0b8806fa0807aad3ef0700c073eb0de02,L 0xbf84c70020313033b5c08016b994e3020653248c80081a4a8e74982fc8e2c0070456ddac40202ab56b0580801626f60b0201119484fc08008092e6e0201600200f7491001c0153b62d698044f14bfba601,L 0xbf84c70020313033b5c08016b994e3020653248c80081a4a8e74982fc8e2c0070456ddac40202ab56b0580801626f60b0201119484fc08008092e6e0201600200f7491001c0752296e37034b87fd19c1,L 0xbb197401c15fc26380080c9819dae0200b5cca718081a99246400206125473a47087e4716002012b6ed620080855ab582c0240b137b05808048ca427e0200404973700807000807ba488007005201258a601] (by decide +kernel)
+end ProximityPrize.SubmissionBinaryLower.ube.ubf
+end
+namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
+open Lean (RArray)
+open FQ RationalRows ube.ubf
+set_option maxRecDepth 25000
+set_option maxHeartbeats 240000000
+theorem LF6240 (z:Site74) (pay:∀ (d:Line53),ub6 .f 128 d → 0≤T0 128 z d):F6240 z:=by
+ have h:=pay ⟨83097793,60977082,-217902358,36650963,72300341,-31239422,-29711218,-8367578,31226592,120274888,0,29662110,-31226462,4000000002,2758578,0,675254⟩ ⟨by decide,by decide,by decide,cast76xa683k0⟩
+ dsimp only [F6240,holds,coords,R6240,qval,coord]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/1*h
+end ProximityPrize.SubmissionBinaryLower.uga.Frame
+
+section
+set_option maxHeartbeats 95000000
+set_option maxRecDepth 7600
+namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
+theorem cast76xt40k254:EvenRules53 128 ⟨53328075,52436730,-82683141,26356070,17759288,-41341555,-25380608,4847728,6645980,195489717,0,-9695448,120,0,0,0,0⟩:=evC (B3 0 0 (B2 36 0 (B7 0 zc23 (B2 11 0 (B2 30 0 (L 0x7e9861452a532b52d6af9d2d842000b3eb1d9831fa608506f9099540) (L 0x1bbd0da61900457268e056111840a498617c0847601fa6081406ddaf4660a0031bbd0da6099f5056580)) (B2 0 (-1) zc31 zc31)) zc48 zc48 (L 0x127e1c146fd30c4174c40d98fe41d528c2942276d2736104001482f5060c7e9bad4049f870503f4c1100) zc48 zc48) (B2 32 0 (B2 31 1 (B2 11 0 (L 0x6ef43698c7ef9815206ef436982d8c142d6004f36a158360021bc158982dde86d50377a0f542) (L 0x2107751441848755186245ba980fd30c40316802142100227b6f942800b77a1b540)) (L 0x6b756350462a1c54285f39d5184fc765d80fd30c40287b8cd42100162737142800527e1c140)) (B2 11 0 (B2 34 0 (B2 30 0 (L 0x1004c2a532b52100425abe6cb6108002cfac7660c40413f4c10502f9079540) (L 0xdde84d53096cf86584200ab850f77a1354272c64d500bde4314041777f9608c0418108a2ad53d80)) (B2 31 1 (L 0x127e1c06307c4036672551c49f76d18295cb965601fa419d43400167d63b18320106a531b94140c205fa22b941) (L 0x1425ff160527e5cd42191d9c7618ef562b5802f790c5007972f658230004275a11831811b77a54140))) (B2 32 8 (B2 34 0 (B2 0 (-1) (L 0x2107731441848855186245c0980fd304403167fa142100227b73943800377a13543) (B2 30 0 (L 0x2107731441848855186245c0980fd304403167fa142100227b73943800377a13544) (L 0xdde84d53096cf86584200ab850f77a1354272c64d500bde4314041777f9608c0418110a2ad53d80))) (L 0x93f0e0530420ee61841dec809618a2f6315801fa6085018d784142200236197543101024fbb694186553f5064fc38142)) (B2 0 (-1) (L 0x2107731441849855186245c0980fd304403167ba142100227b73944dde74d502001) (B2 34 0 (B2 30 0 (L 0x2107731441849855186245c0980fd304403167ba142100227b73944dde74d502003) (L 0xdde74d53096cf86584200eb850f779d354272c84d500bde4314041773f9608c0618108a2acd3d80)) (L 0x93f0e0530420ee61841dec909618a2f6715801fa6085018d7041422002361d754493ecda500404186543f5064fc38142))))))) (L 0x1cc60b41b8077b9e15b9c4e630485610dfe5d584e0096e1dde9701cc6090a020249420398c121580) (L 0x1cc60b2e58077653b249c4e630485610c30b57bb600a7baf317701cc6090a020246c20398c121580)) (B2 40 0 (B2 36 0 (L 0xb9ac9141b40031ad000c031570666185a08227279776005a0803002e8c93541) (L 0x2e6adc506d0c0c6b430300c55c199861682089c9e51d80168200c00ba324d5046040)) (L 0x1fa618061b23577b5863f4c3406ebbb265801aaa771c701e008010100fb50d00)) (B2 40 2 (B2 36 0 (B2 30 51 (B2 11 0 (B2 2 0 (L 0x4008403300d80110054004001000) (L 0x9e3e7851c40873ea1c763afc2504407c99183529b02a6092fd928d80a53675c603c0055b8b8f60cc75f8401c0)) (B2 30 50 (L 0x100cc005005006300d801100d400) (L 0x5ef24851e57fdd29873de91366157bc921421f3db4cf702f7a321409000938f3fd821fb94e1470122dc6c980))) (B4 0 (B2 40 1 (L 0x114ed52187631c7ff7728bde2901811cd7ee1b70098950a982153417d605a44310a3028c704428c0a31c0) (B2 31 0 (L 0x7ec31318073713506193c7cf1452bc0a3a61f02da6f98673713506076d040c58150053c7c5140ee4baf26071cc5ff1801315d45601714e48180) (B2 0 77 (L 0x3f4c31052dae5b261855e7ca989562f84b604401fd30440099a6ba98078106af3d654049f8705015ed02c180) (L 0x1303a94602b82b71462f79245172a80c02802d35194dc4f5186ae0adc507b17123d8130007b5ff09802f790c508af66f1412fde7450223f99d980)))) (L 0x26c1e664081ccbc24e28ae4aceb4ccc070060e438ac20014e0a7dfbf914eb20c04c4cad053805dd01171807981f9a538053132b414e01) (L 0x80360088061005403200c801) (L 0x80360090061005403200c800))) (B2 34 0 (B2 30 51 (B2 30 50 (L 0x100cc005005006300d8011011400) (B2 32 0 (L 0x4002008400) (B2 11 0 (B2 2 0 (L 0x1019006300d801100d4023001400) (L 0x278f8a1471021cf5871d8ebf0941101f2b460d4a6c0a9824bf64f360294d9d7180f00156e2e3d8578104c75f7c81c0)) (L 0x17bc8614795ff73a61cf7a45d9855ef2185087cf6ce7dc0bde86850240024e3cef61122dc80980481007ee53451c0)))) (B4 0 (B2 40 1 (L 0x114ed52187631c7ff7728bde2901811cd7ee1b70098950a982153417d605a44510a3028c704428c0a31c0) (B2 32 0 (L 0x4002010400) (B2 31 0 (L 0x195a371401716a3063230084947268aea66185c5a8c1812bd9cbd6044031fa608500bea2ea98127d6b0c600f44a8540800049dc70180) (B2 0 77 (L 0xb6b9649861579f0a62558bdfad81100c7e9821402669aca601e041abcf4950200049f8705015ed014180) (L 0x6568dc500e80e514c43a0303558c5061bd067c618e80e51414ec9685604400a47fe65087e982142e9dd4406000ff4dc400b6a87c980))))) (L 0x26c1e664081ccbc24e28ae4aceb4ccc070060e438ac20014e0a7dfbf914eb20c04c4cad05380ddd01171807981f9a538053132b414e01) zc45 zc41)) (B2 30 52 (B2 11 0 (L 0xdde9505107e982141181163be8cb98615f467ee718463a6161c3231d3218700c00694651561049336e81c21b8a6dda7004516fca5c0) (L 0x4558e9061278f8a14178114448f0831c763afc25154a6c0a9821f47e01970294d9d7180f00156e2e3d848e1009260c6e29b769c0)) (B4 0 (L 0x4c0ea5180dde95051040e1b1402e4904518b43806987286a46261b36c39141346ed37604c0075a201514604130f618a605ac973140) (L 0x8036024401500c8041014801) (L 0x803600880610054032024801) (L 0x803600900610054032024800))))) (B4 0 (B2 36 0 (B3 1 0 (B2 30 42 (L 0x82b92b9820036657940710d995e501c713eb8b1b700c8d64a35c545c58af7781078e5ef86200638d1cf078154a0803f8e72fdd80560de0c7020114a0301a63c021d200) (B2 31 0 (L 0x6568dc50398ecb146fd30c41b6674506130958f61b98ecb1414eda505604400c914b3504c99ab3180ef81e8501bf5dc9401c80302602710af140) (L 0x390afbc60379f881468e6b6c519e9a1654652ffb410a16d3b581de7e20504890fe5e5c19001c46e92d8111a9af207029347a39804df59b56046ecf74180))) (B2 30 42 (L 0x82b92b9820536655dc0704a500c51528076b700c3e458f5c545a9da08781078c64e4e2006379559978154a0803f7aab38d805605f72f020136655dc0701a5bd6c0d200) (L 0x2607528185fd304050700461466b98619be1e521826766609604754a4839c12caff78270c604012d9f0c8704d811dc01c11a49f5a770297fd80180)) (B2 30 43 (L 0x8383fd51c017fb8c50719485b39186468dec3615b338137dc3a6f6e696008084fdc9c05f4d33d870c6f5ec4fdc15310104c6d825c135e61de8701485a931803749d78b7028df326d1c0) (L 0x6568dc50127e1c146fd30c41b66745065506a350e51bd11422f44125053b694158110032452cd4124adbe0603f4c11001ab45e501fab28140))) (B2 34 0 (B2 30 42 (L 0x82b92b9820036655dc0710d9957701c129403144fae2c6dc03235928d71517162d3de041e397d1588018e347579e05528200fe39cbf7601583782c4080da63c042d200) (B2 32 0 (L 0x4002004400) (B2 31 0 (L 0x6568dc500717a6c18dd99d14188410fcd826fd79250cc55c199814eda505604400c914b350501864c1821fa608500c5e22618080005efc50180) (B2 30 43 (L 0x6568dc50542e210cd99d14154eb6b543108d3fa60cc55c199814eda505604400c914b35046889e41821fa6085060004f03f8501f9876140) (L 0x6568dc500ed9dd14dd99d14198e5dfd439201ca508ed9dd1414eda505604400c914b3504965b2f1821fa608506000e90fc4025217a940))))) (B2 30 43 (L 0x1f7e10521c05be29b2071346b17c18810e5119e7148fa0ed08a03571e6e667020b4dbd95c01468071bb80fe059bd69c113e203e71ed969c130db2da47105508c818a009f0204d7b61f4aa00) (L 0x45b8174600cb6b341841fc0c400558bb9187959bfb5194159d95836266d86608caec3118134ddec47706c008a3e3b16046a564411c558105dfa61d980)))) (L 0x135ed0b01c42f790c007049000c5388dd258081863cacf9843d0d2e207007da78f482011e0236c070d20081130fe9f9f8071e567d41) (B2 36 0 (L 0x38a00418bde4914525b3e19619c508361de62504415c705811292526604518be9d81300595a3714025c204bde43140) (B2 34 0 (B2 32 0 (L 0x4002000400) (L 0x38a6043096cf8658671420d8778094110572816044a49199811462ca7604c016568dc500970835ef2185006040)) (B2 40 8 (L 0x574f4726105ef2481871c46e92c71953c0c41e86981603ed3c6e581f0119650c90414c0ea506007140c530919bc60048082) (L 0xea12117a71233bd6e81c16ae03169e70b7e6a064ad2cca612d908a70dc05d8b36d31805748ad769c3d5c20470e5bcec201c19e84061d2369ee980)))) (B2 40 13 (L 0xdfc8f7002052f790c00080490001053e5f6f2180919dd01a7183fd304000700774069c020019984708809152000c113cae3878790574673260200) (L 0x981b85002009af685807117bc86001c14800315c46e92c020631e567c611e8697101c03ed3c7a40804f011b601c3900206638c6a7dc2)))) (by decide +kernel)
+end ProximityPrize.SubmissionBinaryLower.ube.ubf
+end
+namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
+open Lean (RArray)
+open FQ RationalRows ube.ubf
+set_option maxRecDepth 25000
+set_option maxHeartbeats 240000000
+theorem LF6260 (z:Site74) (pay:∀ (d:Line53),ub6 .even 128 d → 0≤T0 128 z d):F6260 z:=by
+ have h:=pay ⟨53328075,52436730,-82683141,26356070,17759288,-41341555,-25380608,4847728,6645980,195489717,0,-9695448,120,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨by decide,by decide,cast76xt40k254⟩⟩
+ dsimp only [F6260,holds,coords,R6260,qval,coord]
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)/2*h
 end ProximityPrize.SubmissionBinaryLower.uga.Frame

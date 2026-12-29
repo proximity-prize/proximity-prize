@@ -39,5 +39,6 @@ theorem rowBase (p:Rows) (bs:0≤ b∧b≤ i)
  clear p
  subst G j
  clear hj par rel hl
- grind (splits:=35) -ring
+ rcases (show (i=0∧e=0∧b=0)∨(i=0∧e=1∧b=0)∨(i=1∧e=1∧b=0)∨(i=1∧e=1∧b=1) by clear * - si bs; omega) with ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩ <;>
+  (rcases (show y=0∨y=1 by clear * - hy; omega) with rfl|rfl <;> grind (splits:=25) -ring)
 end

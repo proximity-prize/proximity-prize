@@ -1014,15 +1014,15 @@ lemma uAXg (mode dg dStarEff k rr:ℕ)
   (hk:dStarEff+3≤k):
   uja mode dg dStarEff k rr=2*dg*k+dStarEff*rr-dStarEff*dg:=by
  have hk0:(k == 0)=false:=by simp;omega
- have hdg_half_pos:0<dg/2:=by omega
- have h2km2:dStarEff+4≤2*k-2:=by omega
- have hvp_le: ∀ (rre:ℕ),
+ have hg:0<dg/2:=by omega
+ have hq:dStarEff+4≤2*k-2:=by omega
+ have hp: ∀ (rre:ℕ),
    ((List.range (dStarEff+1)).map (fun d0=>
     ug0 d0 (2*k-2) dg rre+(dStarEff-d0)*(rre-dg))).foldl Nat.min
      (ug0 0 (2*k-2) dg rre+dStarEff*(rre-dg)) ≤
    2*dg*k+dStarEff*rre-dStarEff*dg:=by
   intro rre
-  have hfold_le_mem: ∀ (l:List ℕ) (init x:ℕ),x∈l→l.foldl Nat.min init≤x:=by
+  have hf: ∀ (l:List ℕ) (init x:ℕ),x∈l→l.foldl Nat.min init≤x:=by
    intro l
    induction l with
    | nil=> intro _ _ hx;cases hx
@@ -1036,61 +1036,61 @@ lemma uAXg (mode dg dStarEff k rr:ℕ)
       | cons b bs ih'=> intro z;simp only[List.foldl_cons];exact (ih' _).trans (Nat.min_le_left _ _)
      exact (hle t _).trans (Nat.min_le_right _ _)
     ·exact ih _ x ht
-  have hmem:ug0 dStarEff (2*k-2) dg rre+(dStarEff-dStarEff)*(rre-dg) ∈
+  have hm:ug0 dStarEff (2*k-2) dg rre+(dStarEff-dStarEff)*(rre-dg) ∈
     (List.range (dStarEff+1)).map (fun d0=>
      ug0 d0 (2*k-2) dg rre+(dStarEff-d0)*(rre-dg)):=
    List.mem_map.mpr ⟨dStarEff,List.mem_range.mpr (Nat.lt_succ_self _),rfl⟩
-  refine (hfold_le_mem _ _ _ hmem).trans ?_
+  refine (hf _ _ _ hm).trans ?_
   simp only[Nat.sub_self,Nat.zero_mul,Nat.add_zero]
   unfold ug0
-  have hds0:dStarEff≠0:=Nat.ne_of_gt hds_pos
-  have hdg0:dg≠0:=Nat.ne_of_gt hdg_pos
+  have hds0:dStarEff≠0:=by omega
+  have hdg0:dg≠0:=by omega
   simp only[hds0,hdg0, ↓reduceIte]
   have h0:dStarEff-(2*k-2)=0:=by omega
   rw[h0,Nat.zero_mul,Nat.add_zero]
-  have h1:dStarEff*dg≤dg*(2*k-2)+dStarEff*rre:=by nlinarith
-  have h2:dStarEff*dg≤2*dg*k+dStarEff*rre:=by nlinarith
-  zify [h1,h2,show 2≤2*k by omega];nlinarith
- have hvk_std:uk7 dStarEff (4*k+4) (dg/2) rr 2-2*dg =
+  have h1:dStarEff*dg≤dg*(2*k-2)+dStarEff*rre:=by nlinarith only[hq]
+  have h2:dStarEff*dg≤2*dg*k+dStarEff*rre:=by nlinarith only[hk]
+  zify [h1,h2,show 2≤2*k by omega];linarith only[hdg_pos]
+ have hv:uk7 dStarEff (4*k+4) (dg/2) rr 2-2*dg =
    2*dg*k+dStarEff*rr-dStarEff*dg:=by
-  rw[uAlE dStarEff (4*k+4) (dg/2) rr hds_pos hdg_half_pos (by omega)]
-  have h1:2*dStarEff*(dg/2)≤(dg/2)*(4*k+4)+dStarEff*rr:=by nlinarith
+  rw[uAlE dStarEff (4*k+4) (dg/2) rr hds_pos hg (by omega)]
+  have h1:2*dStarEff*(dg/2)≤(dg/2)*(4*k+4)+dStarEff*rr:=by nlinarith only[hk,hg]
   have h2:2*dg≤(dg/2)*(4*k+4)+dStarEff*rr-2*dStarEff*(dg/2):=by
-   zify [h1];nlinarith
-  have h3:dStarEff*dg≤2*dg*k+dStarEff*rr:=by nlinarith
-  zify [h1,h2,h3];nlinarith
+   zify [h1];nlinarith only[hk,hdg_even]
+  have h3:dStarEff*dg≤2*dg*k+dStarEff*rr:=by nlinarith only[hk]
+  zify [h1,h2,h3];nlinarith only[hdg_even]
  unfold uja
  simp only[hk0,Bool.false_eq_true, ↓reduceIte,uABq]
  by_cases hm3:mode=3
  ·subst hm3
   simp only[beq_self_eq_true, ↓reduceIte]
-  have hds2:2*(dStarEff/2)=dStarEff:=hds_even rfl
-  have hds_half_pos:0<dStarEff/2:=by omega
-  have hvk_eq: ∀ rq≤rr,
+  have hd:2*(dStarEff/2)=dStarEff:=hds_even rfl
+  have hh:0<dStarEff/2:=by omega
+  have hw: ∀ rq≤rr,
     (2*uk7 (dStarEff/2) (2*k+2) (dg/2) (rr-rq) 2-2*dg)+dStarEff*rq =
     2*dg*k+dStarEff*rr-dStarEff*dg:=by
    intro rq hrq
    rw[uAlE (dStarEff/2) (2*k+2) (dg/2) (rr-rq)
-    hds_half_pos hdg_half_pos (by omega)]
-   have h1:2*(dStarEff/2)*(dg/2)≤(dg/2)*(2*k+2)+(dStarEff/2)*(rr-rq):=by nlinarith
+    hh hg (by omega)]
+   have h1:2*(dStarEff/2)*(dg/2)≤(dg/2)*(2*k+2)+(dStarEff/2)*(rr-rq):=by nlinarith only[hk,hd,hg]
    have h2:2*dg≤2*((dg/2)*(2*k+2)+(dStarEff/2)*(rr-rq)-2*(dStarEff/2)*(dg/2)):=by
-    zify [h1];nlinarith
-   have h3:dStarEff*dg≤2*dg*k+dStarEff*rr:=by nlinarith
-   zify [h1,h2,h3,hrq];nlinarith
-  have heval_eq: ∀ rq≤rr,
+    zify [h1];nlinarith only[hk,hd,hdg_even]
+   have h3:dStarEff*dg≤2*dg*k+dStarEff*rr:=by nlinarith only[hk]
+   zify [h1,h2,h3,hrq];nlinarith only[hd,hdg_even]
+  have he: ∀ rq≤rr,
     max ((2*uk7 (dStarEff/2) (2*k+2) (dg/2) (rr-rq) 2-2*dg)+dStarEff*rq)
      (((List.range (dStarEff+1)).map (fun d0=>
       ug0 d0 (2*k-2) dg (rr-rq)+(dStarEff-d0)*(rr-rq-dg))).foldl Nat.min
        (ug0 0 (2*k-2) dg (rr-rq)+dStarEff*(rr-rq-dg))+dStarEff*rq) =
     2*dg*k+dStarEff*rr-dStarEff*dg:=by
    intro rq hrq
-   rw[hvk_eq rq hrq]
+   rw[hw rq hrq]
    apply Nat.max_eq_left
-   have hvp:=hvp_le (rr-rq)
-   have h3:dStarEff*dg≤2*dg*k+dStarEff*(rr-rq):=by nlinarith
-   have h4:dStarEff*dg≤2*dg*k+dStarEff*rr:=by nlinarith
-   zify [h3,h4,hrq] at hvp ⊢;nlinarith
-  have hfold_const: ∀ (l:List ℕ) (f:ℕ→ℕ) (C:ℕ),
+   have hvp:=hp (rr-rq)
+   have h3:dStarEff*dg≤2*dg*k+dStarEff*(rr-rq):=by nlinarith only[hk]
+   have h4:dStarEff*dg≤2*dg*k+dStarEff*rr:=by nlinarith only[hk]
+   zify [h3,h4,hrq] at hvp ⊢;linarith only[hvp]
+  have hc: ∀ (l:List ℕ) (f:ℕ→ℕ) (C:ℕ),
     (∀ x∈l,f x=C)→l.foldl (fun acc x=> Nat.min acc (f x)) C=C:=by
    intro l f C hC
    induction l with
@@ -1107,15 +1107,15 @@ lemma uAXg (mode dg dStarEff k rr:ℕ)
      (((List.range (dStarEff+1)).map (fun d0=>
       ug0 d0 (2*k-2) dg (rr-rr)+(dStarEff-d0)*(rr-rr-dg))).foldl Nat.min
        (ug0 0 (2*k-2) dg (rr-rr)+dStarEff*(rr-rr-dg))+dStarEff*rr))=_
-  rw[heval_eq rr le_rfl]
-  apply hfold_const
+  rw[he rr le_rfl]
+  apply hc
   intro rq hrq
-  exact heval_eq rq (Nat.lt_succ_iff.mp (List.mem_range.mp (List.mem_filter.mp hrq).1))
- ·have hm3b:(mode == 3)=false:=beq_false_of_ne hm3
-  simp only[hm3b,Bool.false_eq_true, ↓reduceIte]
+  exact he rq (Nat.lt_succ_iff.mp (List.mem_range.mp (List.mem_filter.mp hrq).1))
+ ·have hb:(mode == 3)=false:=beq_false_of_ne hm3
+  simp only[hb,Bool.false_eq_true, ↓reduceIte]
   split_ifs
-  ·rw[hvk_std];exact Nat.max_eq_left (hvp_le rr)
-  ·exact hvk_std
+  ·rw[hv];exact Nat.max_eq_left (hp rr)
+  ·exact hv
 structure T3Cert where
  d2:ℕ
  dg:ℕ

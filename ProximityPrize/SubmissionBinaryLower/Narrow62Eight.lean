@@ -192,7 +192,9 @@ theorem uBhp (η : BF64 →+* F) :
     (∃x,u=x^256) ∧ (∃x,t=x^256) ∧
     L^2 = T + j*L + k ∧ T^2 = N + m*T+n*L+t ∧
     R= V + a*L+b*T+c ∧ R^2= W+h*V+d*L+g*T+u := by
-  obtain ⟨T,V,W,N,a,b,j,k,m,n,c,d,g,h,u,t,dt,dv,dw,dn,an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,ll,tt,rr,ss,_⟩ := uASq η
+  obtain ⟨T,V,W,N,a,b,j,k,m,n,c,d,g,h,u,t,dt,dv,dw,dn,Hq⟩:=uASq η
+  obtain ⟨an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,Hq⟩:=Hq
+  obtain ⟨ll,tt,rr,ss,_⟩:=Hq
   exact ⟨T,V,W,N,a,b,j,k,m,n,c,d,g,h,u,t,dt,dv,dw,dn,an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,ll,tt,rr,ss⟩
 end ProximityPrize.SubmissionBinaryLower.ucG.umz
 end UnitNarrow62Coord
@@ -449,9 +451,8 @@ theorem uAz7 [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (_cop:IsCop
          a₁^256*L*e^2+b₁^256*L*r*e+c₁^256*L*r^2+
          a₂^256*L^2*e^2+b₂^256*L^2*r*e+c₂^256*L^2*r^2=0):
     a₀=0∧b₀=0∧c₀=0∧a₁=0∧b₁=0∧c₁=0∧a₂=0∧b₂=0∧c₂=0:=by
-  obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,
-    dt,dv0,dw0,dn,an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,
-    ll,tt,rr,ss⟩:=uBhp η
+  obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,dt,dv0,dw0,dn,Hq⟩:=uBhp η
+  obtain ⟨an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,ll,tt,rr,ss⟩:=Hq
   let L:=linear η low6
   let R:=e*linear η high6+p
   have dl:L.natDegree=128:=udv η low6 7 ujt.1 ujt.2
@@ -503,9 +504,8 @@ theorem uAz7_75 [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (_cop:Is
          a₁^256*L*e^2+b₁^256*L*r*e+c₁^256*L*r^2+
          a₂^256*L^2*e^2+b₂^256*L^2*r*e+c₂^256*L^2*r^2=0):
     a₀=0∧b₀=0∧c₀=0∧a₁=0∧b₁=0∧c₁=0∧a₂=0∧b₂=0∧c₂=0:=by
-  obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,
-    dt,dv0,dw0,dn,an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,
-    ll,tt,rr,ss⟩:=uBhp η
+  obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,dt,dv0,dw0,dn,Hq⟩:=uBhp η
+  obtain ⟨an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,ll,tt,rr,ss⟩:=Hq
   let L:=linear η low6
   let R:=e*linear η high6+p
   have dl:L.natDegree=128:=udv η low6 7 ujt.1 ujt.2
@@ -738,6 +738,304 @@ theorem uBAw {E L T R V W N a b c d g h u j k m n t : F[X]} {v w:ℕ}
     eq_zero_of_pow_eq_zero x2,eq_zero_of_pow_eq_zero y2,eq_zero_of_pow_eq_zero z2⟩
 
 
+
+-- === 64.76 Director Overlay: H=64 3x4 grid (uBAw34, uAz7_76_34) ===
+private theorem uAz8_12 {x0 x1 x2 x3 y0 y1 y2 y3 z0 z1 z2 z3 : F[X]}
+    (p0 : udn x0) (p1 : udn x1) (p2 : udn x2) (p3 : udn x3)
+    (p4 : udn y0) (p5 : udn y1) (p6 : udn y2) (p7 : udn y3)
+    (p8 : udn z0) (p9 : udn z1) (p10 : udn z2) (p11 : udn z3)
+    (P : Fin 12 → F[X])
+    (nn : ∀ j, P j ≠ 0)
+    (sep : Function.Injective (fun j : Fin 12 => (P j).natDegree % 256))
+    (eq : x0 * P 0 + x1 * P 1 + x2 * P 2 + x3 * P 3 +
+          y0 * P 4 + y1 * P 5 + y2 * P 6 + y3 * P 7 +
+          z0 * P 8 + z1 * P 9 + z2 * P 10 + z3 * P 11 = 0) :
+    x0 = 0 ∧ x1 = 0 ∧ x2 = 0 ∧ x3 = 0 ∧
+    y0 = 0 ∧ y1 = 0 ∧ y2 = 0 ∧ y3 = 0 ∧
+    z0 = 0 ∧ z1 = 0 ∧ z2 = 0 ∧ z3 = 0 := by
+  obtain ⟨a0,rfl⟩ := p0; obtain ⟨a1, rfl⟩ := p1; obtain ⟨a2, rfl⟩ := p2; obtain ⟨a3, rfl⟩ := p3
+  obtain ⟨b0,rfl⟩ := p4; obtain ⟨b1, rfl⟩ := p5; obtain ⟨b2, rfl⟩ := p6; obtain ⟨b3, rfl⟩ := p7
+  obtain ⟨c0,rfl⟩ := p8; obtain ⟨c1, rfl⟩ := p9; obtain ⟨c2, rfl⟩ := p10; obtain ⟨c3, rfl⟩ := p11
+  let w : Fin 12 → F[X] := ![a0, a1, a2, a3, b0, b1, b2, b3, c0, c1, c2, c3]
+  have hsum : (∑ j : Fin 12, (w j) ^ 256 * P j) = 0 := by
+    rw [show (∑ j : Fin 12, (w j) ^ 256 * P j) =
+      a0 ^ 256 * P 0 + a1 ^ 256 * P 1 + a2 ^ 256 * P 2 + a3 ^ 256 * P 3 +
+      b0 ^ 256 * P 4 + b1 ^ 256 * P 5 + b2 ^ 256 * P 6 + b3 ^ 256 * P 7 +
+      c0 ^ 256 * P 8 + c1 ^ 256 * P 9 + c2 ^ 256 * P 10 + c3 ^ 256 * P 11 by
+      simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, add_zero, w,
+        Matrix.cons_val_zero, Matrix.cons_val_succ]
+      change a0 ^ 256 * P 0 + (a1 ^ 256 * P 1 + (a2 ^ 256 * P 2 + (a3 ^ 256 * P 3 +
+        (b0 ^ 256 * P 4 + (b1 ^ 256 * P 5 + (b2 ^ 256 * P 6 + (b3 ^ 256 * P 7 +
+        (c0 ^ 256 * P 8 + (c1 ^ 256 * P 9 + (c2 ^ 256 * P 10 + c3 ^ 256 * P 11)))))))))) = _
+      ring]
+    exact eq
+  have hz := uCOC w P nn sep hsum
+  have h0 : a0 = 0 := hz 0; have h1 : a1 = 0 := hz 1; have h2 : a2 = 0 := hz 2; have h3 : a3 = 0 := hz 3
+  have h4 : b0 = 0 := hz 4; have h5 : b1 = 0 := hz 5; have h6 : b2 = 0 := hz 6; have h7 : b3 = 0 := hz 7
+  have h8 : c0 = 0 := hz 8; have h9 : c1 = 0 := hz 9; have h10 : c2 = 0 := hz 10; have h11 : c3 = 0 := hz 11
+  simp [h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11]
+
+private theorem uBky34 (q v w : ℕ)
+    (vp : q < v + 32) (vl : v < q + 64) (wp : q < w + 32) (wl : w < q + 128)
+    (nw : w ≠ q + 64) (ne : w ≠ v) (lt : w < v + 64) (nl : v < w + 64)
+    (nv : v ≠ q) (nu : w ≠ q) :
+    Function.Injective (fun j : Fin 12 =>
+      ![q, q + 128, q + 64, q + 192, v, 128 + v, 64 + v, 192 + v,
+        w, 128 + w, 64 + w, 192 + w] j % 256) := by
+  intro i j h
+  fin_cases i <;> fin_cases j <;> simp at h ⊢ <;> omega
+
+private theorem grid62_34 {E L T V W N a b D G : F[X]} {v w : ℕ}
+    (en : E ≠ 0) (dl : L.natDegree = 128) (dt : T.natDegree = 64)
+    (dv : V.natDegree + E.natDegree = v) (dw : W.natDegree = w)
+    (dn : N.natDegree ≤ 32) (vn : V ≠ 0) (wn : W ≠ 0)
+    (vp : 2 * E.natDegree < v + 32) (vl : v < 2 * E.natDegree + 64)
+    (wp : 2 * E.natDegree < w + 32) (wl : w < 2 * E.natDegree + 128)
+    (nw : w ≠ 2 * E.natDegree + 64) (ne : w ≠ v) (lt : w < v + 64) (nl : v < w + 64)
+    (nv : v ≠ 2 * E.natDegree) (nu : w ≠ 2 * E.natDegree)
+    (da : a.natDegree = 0) (db : b.natDegree = 0) (dD : D.natDegree = 0) (dG : G.natDegree = 0)
+    {x0 x1 x2 x3 y0 y1 y2 y3 z0 z1 z2 z3 : F[X]}
+    (p0 : udn x0) (p1 : udn x1) (p2 : udn x2) (p3 : udn x3)
+    (p4 : udn y0) (p5 : udn y1) (p6 : udn y2) (p7 : udn y3)
+    (p8 : udn z0) (p9 : udn z1) (p10 : udn z2) (p11 : udn z3)
+    (eq : x0 * E ^ 2 + x1 * (L * E ^ 2) + x2 * (T * E ^ 2) + x3 * (L * T * E ^ 2) +
+          y0 * (V * E) + y1 * (L * (V * E)) +
+          y2 * (T * (V * E) + b * N * E ^ 2) +
+          y3 * (L * T * (V * E) + a * N * E ^ 2 + b * L * N * E ^ 2) +
+          z0 * W + z1 * (L * W) +
+          z2 * (T * W + G * N * E ^ 2) +
+          z3 * (L * T * W + D * N * E ^ 2 + G * L * N * E ^ 2) = 0) :
+    x0 = 0 ∧ x1 = 0 ∧ x2 = 0 ∧ x3 = 0 ∧
+    y0 = 0 ∧ y1 = 0 ∧ y2 = 0 ∧ y3 = 0 ∧
+    z0 = 0 ∧ z1 = 0 ∧ z2 = 0 ∧ z3 = 0 := by
+  have ln := ndne62 dl (by decide)
+  have tn := ndne62 dt (by decide)
+  have e2 := pow_ne_zero 2 en
+  have d0 : (E ^ 2).natDegree = 2 * E.natDegree := natDegree_pow E 2
+  have d1 : (L * E ^ 2).natDegree = 2 * E.natDegree + 128 := by rw [natDegree_mul ln e2, d0, dl]; omega
+  have d2 : (T * E ^ 2).natDegree = 2 * E.natDegree + 64 := by rw [natDegree_mul tn e2, d0, dt]; omega
+  have d3 : (L * T * E ^ 2).natDegree = 2 * E.natDegree + 192 := by
+    rw [natDegree_mul (mul_ne_zero ln tn) e2, natDegree_mul ln tn, d0, dl, dt]; omega
+  have d4 : (V * E).natDegree = v := by rw [natDegree_mul vn en]; omega
+  have d5 : (L * (V * E)).natDegree = 128 + v := by rw [natDegree_mul ln (mul_ne_zero vn en), dl, d4]
+  have nlow (c : F[X]) (hc : c.natDegree = 0) : (c * N * E ^ 2).natDegree ≤ 2 * E.natDegree + 32 :=
+    natDegree_mul_le.trans ((Nat.add_le_add natDegree_mul_le le_rfl).trans (by omega))
+  have lnlow (c : F[X]) (hc : c.natDegree = 0) : (c * L * N * E ^ 2).natDegree ≤ 2 * E.natDegree + 160 := by
+    have h1 : (c * L).natDegree ≤ 128 := natDegree_mul_le.trans (by omega)
+    have h2 : (c * L * N).natDegree ≤ 160 := natDegree_mul_le.trans (by omega)
+    exact natDegree_mul_le.trans (by rw [d0]; omega)
+  have d6 : (T * (V * E) + b * N * E ^ 2).natDegree = 64 + v := by
+    have h : (T * (V * E)).natDegree = 64 + v := by rw [natDegree_mul tn (mul_ne_zero vn en), dt, d4]
+    have := nlow b db
+    exact (natDegree_add_eq_left_of_natDegree_lt (by omega)).trans h
+  have d7 : (L * T * (V * E) + a * N * E ^ 2 + b * L * N * E ^ 2).natDegree = 192 + v := by
+    have h : (L * T * (V * E)).natDegree = 192 + v := by
+      rw [natDegree_mul (mul_ne_zero ln tn) (mul_ne_zero vn en), natDegree_mul ln tn, dl, dt, d4]
+    have h1 := nlow a da
+    have h2 := lnlow b db
+    have h3 : (L * T * (V * E) + a * N * E ^ 2).natDegree = 192 + v :=
+      (natDegree_add_eq_left_of_natDegree_lt (by omega)).trans h
+    exact (natDegree_add_eq_left_of_natDegree_lt (by omega)).trans h3
+  have d9 : (L * W).natDegree = 128 + w := by rw [natDegree_mul ln wn, dl, dw]
+  have d10 : (T * W + G * N * E ^ 2).natDegree = 64 + w := by
+    have h : (T * W).natDegree = 64 + w := by rw [natDegree_mul tn wn, dt, dw]
+    have := nlow G dG
+    exact (natDegree_add_eq_left_of_natDegree_lt (by omega)).trans h
+  have d11 : (L * T * W + D * N * E ^ 2 + G * L * N * E ^ 2).natDegree = 192 + w := by
+    have h : (L * T * W).natDegree = 192 + w := by
+      rw [natDegree_mul (mul_ne_zero ln tn) wn, natDegree_mul ln tn, dl, dt, dw]
+    have h1 := nlow D dD
+    have h2 := lnlow G dG
+    have h3 : (L * T * W + D * N * E ^ 2).natDegree = 192 + w :=
+      (natDegree_add_eq_left_of_natDegree_lt (by omega)).trans h
+    exact (natDegree_add_eq_left_of_natDegree_lt (by omega)).trans h3
+  let P : Fin 12 → F[X] := ![E ^ 2, L * E ^ 2, T * E ^ 2, L * T * E ^ 2,
+    V * E, L * (V * E), T * (V * E) + b * N * E ^ 2,
+    L * T * (V * E) + a * N * E ^ 2 + b * L * N * E ^ 2,
+    W, L * W, T * W + G * N * E ^ 2, L * T * W + D * N * E ^ 2 + G * L * N * E ^ 2]
+  have nn : ∀ j : Fin 12, P j ≠ 0 := by
+    intro j; fin_cases j
+    · exact e2
+    · exact mul_ne_zero ln e2
+    · exact mul_ne_zero tn e2
+    · exact mul_ne_zero (mul_ne_zero ln tn) e2
+    · exact mul_ne_zero vn en
+    · exact mul_ne_zero ln (mul_ne_zero vn en)
+    · exact ndne62 d6 (by omega)
+    · exact ndne62 d7 (by omega)
+    · exact wn
+    · exact mul_ne_zero ln wn
+    · exact ndne62 d10 (by omega)
+    · exact ndne62 d11 (by omega)
+  have degs : (fun j : Fin 12 => (P j).natDegree % 256) =
+      (fun j : Fin 12 => ![2 * E.natDegree, 2 * E.natDegree + 128, 2 * E.natDegree + 64,
+        2 * E.natDegree + 192, v, 128 + v, 64 + v, 192 + v,
+        w, 128 + w, 64 + w, 192 + w] j % 256) := by
+    funext j; fin_cases j <;> simp [P, d0, d1, d2, d3, d4, d5, d6, d7, dw, d9, d10, d11]
+  refine uAz8_12 p0 p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 P nn ?_ eq
+  rw [degs]
+  exact uBky34 (2 * E.natDegree) v w vp vl wp wl nw ne lt nl nv nu
+
+private theorem tri62_34 {E L T R V W N a b c d g h u j k m n t : F[X]} {v w : ℕ}
+    (en : E ≠ 0) (dl : L.natDegree = 128) (dt : T.natDegree = 64)
+    (dv : V.natDegree + E.natDegree = v) (dw : W.natDegree = w)
+    (dn : N.natDegree ≤ 32) (vn : V ≠ 0) (wn : W ≠ 0)
+    (vp : 2 * E.natDegree < v + 32) (vl : v < 2 * E.natDegree + 64)
+    (wp : 2 * E.natDegree < w + 32) (wl : w < 2 * E.natDegree + 128)
+    (nw : w ≠ 2 * E.natDegree + 64) (ne : w ≠ v) (lt : w < v + 64) (nl : v < w + 64)
+    (nv : v ≠ 2 * E.natDegree) (nu : w ≠ 2 * E.natDegree)
+    (da : a.natDegree = 0) (db : b.natDegree = 0) (dd : d.natDegree = 0) (dg : g.natDegree = 0)
+    (dh : h.natDegree = 0)
+    (pa : udn a) (pb : udn b) (pj : udn j) (pk : udn k) (pm : udn m)
+    (pn : udn n) (pc : udn c) (pd : udn d) (pg : udn g) (ph : udn h)
+    (pu : udn u) (pt : udn t)
+    (ll : L ^ 2 = T + j * L + k) (tt : T ^ 2 = N + m * T + n * L + t)
+    (rv : R = V + (a * L + b * T + c) * E)
+    (rw0 : R ^ 2 = W + h * (V * E) + (d * L + g * T + u) * E ^ 2)
+    {x0 x1 x2 x3 y0 y1 y2 y3 z0 z1 z2 z3 : F[X]}
+    (p0 : udn x0) (p1 : udn x1) (p2 : udn x2) (p3 : udn x3)
+    (p4 : udn y0) (p5 : udn y1) (p6 : udn y2) (p7 : udn y3)
+    (p8 : udn z0) (p9 : udn z1) (p10 : udn z2) (p11 : udn z3)
+    (eq : (x0 + x1 * L + x2 * T + x3 * L * T) * E ^ 2 +
+          (y0 + y1 * L + y2 * T + y3 * L * T) * R * E +
+          (z0 + z1 * L + z2 * T + z3 * L * T) * R ^ 2 = 0) :
+    x0 = 0 ∧ x1 = 0 ∧ x2 = 0 ∧ x3 = 0 ∧
+    y0 = 0 ∧ y1 = 0 ∧ y2 = 0 ∧ y3 = 0 ∧
+    z0 = 0 ∧ z1 = 0 ∧ z2 = 0 ∧ z3 = 0 := by
+  have dD : (d - a * h).natDegree = 0 := Nat.eq_zero_of_le_zero
+    ((natDegree_sub_le _ _).trans (max_le dd.le (natDegree_mul_le.trans (by omega))))
+  have dG : (g - b * h).natDegree = 0 := Nat.eq_zero_of_le_zero
+    ((natDegree_sub_le _ _).trans (max_le dg.le (natDegree_mul_le.trans (by omega))))
+  let B0 := a * y0 + d * z0; let C0 := b * y0 + g * z0
+  let B1 := a * y1 + d * z1; let C1 := b * y1 + g * z1
+  let B2 := a * y2 + d * z2; let C2 := b * y2 + g * z2
+  let B3 := a * y3 + d * z3; let C3 := b * y3 + g * z3
+  have pB0 : udn B0 := (pa.mul p4).add (pd.mul p8)
+  have pC0 : udn C0 := (pb.mul p4).add (pg.mul p8)
+  have pB1 : udn B1 := (pa.mul p5).add (pd.mul p9)
+  have pC1 : udn C1 := (pb.mul p5).add (pg.mul p9)
+  have pB2 : udn B2 := (pa.mul p6).add (pd.mul p10)
+  have pC2 : udn C2 := (pb.mul p6).add (pg.mul p10)
+  have pB3 : udn B3 := (pa.mul p7).add (pd.mul p11)
+  have pC3 : udn C3 := (pb.mul p7).add (pg.mul p11)
+  have A0 : udn (x0 + c * y0 + u * z0 + B1 * k + C2 * t + B3 * t + C3 * (n * k)) :=
+    (((((p0.add (pc.mul p4)).add (pu.mul p8)).add (pB1.mul pk)).add (pC2.mul pt)).add (pB3.mul pt)).add (pC3.mul (pn.mul pk))
+  have A1 : udn (x1 + c * y1 + u * z1 + B0 + B1 * j + C2 * n + B3 * n + C3 * (n * j + t)) :=
+    ((((((p1.add (pc.mul p5)).add (pu.mul p9)).add pB0).add (pB1.mul pj)).add (pC2.mul pn)).add (pB3.mul pn)).add (pC3.mul ((pn.mul pj).add pt))
+  have A2 : udn (x2 + c * y2 + u * z2 + C0 + B1 + C2 * m + B3 * (m + k) + C3 * n) :=
+    ((((((p2.add (pc.mul p6)).add (pu.mul p10)).add pC0).add pB1).add (pC2.mul pm)).add (pB3.mul (pm.add pk))).add (pC3.mul pn)
+  have A3 : udn (x3 + c * y3 + u * z3 + C1 + B2 + B3 * j + C3 * m) :=
+    (((((p3.add (pc.mul p7)).add (pu.mul p11)).add pC1).add pB2).add (pB3.mul pj)).add (pC3.mul pm)
+  have q := grid62_34 en dl dt dv dw dn vn wn vp vl wp wl nw ne lt nl nv nu da db dD dG
+    A0 A1 A2 A3 (p4.add (ph.mul p8)) (p5.add (ph.mul p9)) (p6.add (ph.mul p10)) (p7.add (ph.mul p11))
+    p8 p9 p10 p11 (by
+      rw [rw0, rv] at eq
+      unfold B0 C0 B1 C1 B2 C2 B3 C3
+      linear_combination eq - (B1 + C3 * n + B3 * T) * E ^ 2 * ll - (C2 + B3 + C3 * L) * E ^ 2 * tt)
+  obtain ⟨r0,r1,r2,r3,r4,r5,r6,r7,rfl,rfl,rfl,rfl⟩ := q
+  simp only [mul_zero, add_zero] at r4 r5 r6 r7
+  simp only [B0, C0, B1, C1, B2, C2, B3, C3, r4, r5, r6, r7, mul_zero, zero_mul, add_zero] at r0 r1 r2 r3
+  exact ⟨r0, r1, r2, r3, r4, r5, r6, r7, rfl, rfl, rfl, rfl⟩
+
+theorem uBAw34 {E L T R V W N a b c d g h u j k m n t : F[X]} {v w : ℕ}
+    (en : E ≠ 0) (dl : L.natDegree = 128) (dt : T.natDegree = 64)
+    (dv : V.natDegree + E.natDegree = v) (dw : W.natDegree = w)
+    (dn : N.natDegree ≤ 32) (vn : V ≠ 0) (wn : W ≠ 0)
+    (vp : 2 * E.natDegree < v + 32) (vl : v < 2 * E.natDegree + 64)
+    (wp : 2 * E.natDegree < w + 32) (wl : w < 2 * E.natDegree + 128)
+    (nw : w ≠ 2 * E.natDegree + 64) (ne : w ≠ v) (lt : w < v + 64) (nl : v < w + 64)
+    (nv : v ≠ 2 * E.natDegree) (nu : w ≠ 2 * E.natDegree)
+    (da : a.natDegree = 0) (db : b.natDegree = 0) (dd : d.natDegree = 0) (dg : g.natDegree = 0)
+    (dh : h.natDegree = 0)
+    (pa : udn a) (pb : udn b) (pj : udn j) (pk : udn k) (pm : udn m)
+    (pn : udn n) (pc : udn c) (pd : udn d) (pg : udn g) (ph : udn h)
+    (pu : udn u) (pt : udn t)
+    (ll : L ^ 2 = T + j * L + k) (tt : T ^ 2 = N + m * T + n * L + t)
+    (rv : R = V + (a * L + b * T + c) * E)
+    (rw0 : R ^ 2 = W + h * (V * E) + (d * L + g * T + u) * E ^ 2)
+    (x0 y0 z0 x1 y1 z1 x2 y2 z2 x3 y3 z3 : F[X])
+    (rel : x0 ^ 256 * E ^ 2 + y0 ^ 256 * R * E + z0 ^ 256 * R ^ 2 +
+           x1 ^ 256 * L * E ^ 2 + y1 ^ 256 * L * R * E + z1 ^ 256 * L * R ^ 2 +
+           x2 ^ 256 * L ^ 2 * E ^ 2 + y2 ^ 256 * L ^ 2 * R * E + z2 ^ 256 * L ^ 2 * R ^ 2 +
+           x3 ^ 256 * L ^ 3 * E ^ 2 + y3 ^ 256 * L ^ 3 * R * E + z3 ^ 256 * L ^ 3 * R ^ 2 = 0) :
+    x0 = 0 ∧ y0 = 0 ∧ z0 = 0 ∧ x1 = 0 ∧ y1 = 0 ∧ z1 = 0 ∧
+    x2 = 0 ∧ y2 = 0 ∧ z2 = 0 ∧ x3 = 0 ∧ y3 = 0 ∧ z3 = 0 := by
+  have pw := udn.pow (F := F)
+  have l3 : L ^ 3 = L * T + j * T + (j * j + k) * L + j * k := by
+    linear_combination (L + j) * ll
+  have pjjk : udn (j * j + k) := (pj.mul pj).add pk
+  have pjk : udn (j * k) := pj.mul pk
+  have q := tri62_34 en dl dt dv dw dn vn wn vp vl wp wl nw ne lt nl nv nu da db dd dg dh
+    pa pb pj pk pm pn pc pd pg ph pu pt ll tt rv rw0
+    (((pw x0).add (pk.mul (pw x2))).add (pjk.mul (pw x3)))
+    (((pw x1).add (pj.mul (pw x2))).add (pjjk.mul (pw x3)))
+    ((pw x2).add (pj.mul (pw x3))) (pw x3)
+    (((pw y0).add (pk.mul (pw y2))).add (pjk.mul (pw y3)))
+    (((pw y1).add (pj.mul (pw y2))).add (pjjk.mul (pw y3)))
+    ((pw y2).add (pj.mul (pw y3))) (pw y3)
+    (((pw z0).add (pk.mul (pw z2))).add (pjk.mul (pw z3)))
+    (((pw z1).add (pj.mul (pw z2))).add (pjjk.mul (pw z3)))
+    ((pw z2).add (pj.mul (pw z3))) (pw z3) (by
+      rw [l3, ll] at rel
+      linear_combination rel)
+  obtain ⟨hx0,hx1,hx2,hx3,hy0,hy1,hy2,hy3,hz0,hz1,hz2,hz3⟩ := q
+  simp only [hx3, hy3, hz3, mul_zero, add_zero] at hx2 hy2 hz2 hx1 hy1 hz1 hx0 hy0 hz0
+  simp only [hx2, hy2, hz2, mul_zero, add_zero] at hx1 hy1 hz1 hx0 hy0 hz0
+  exact ⟨eq_zero_of_pow_eq_zero hx0, eq_zero_of_pow_eq_zero hy0, eq_zero_of_pow_eq_zero hz0,
+    eq_zero_of_pow_eq_zero hx1, eq_zero_of_pow_eq_zero hy1, eq_zero_of_pow_eq_zero hz1,
+    eq_zero_of_pow_eq_zero hx2, eq_zero_of_pow_eq_zero hy2, eq_zero_of_pow_eq_zero hz2,
+    eq_zero_of_pow_eq_zero hx3, eq_zero_of_pow_eq_zero hy3, eq_zero_of_pow_eq_zero hz3⟩
+
+theorem uAz7_76_34 [IsAlgClosed F] (η : BF64 →+* F) {e p : F[X]} (en : e ≠ 0)
+    (hi : p.natDegree < e.natDegree + 64)
+    (bad8 : p.natDegree ≠ e.natDegree + 8) (bad16 : p.natDegree ≠ e.natDegree + 16)
+    (bad32 : p.natDegree ≠ e.natDegree + 32)
+    (a0 b0 c0 a1 b1 c1 a2 b2 c2 a3 b3 c3 : F[X])
+    (rel : let L := linear η low6; let r := e * linear η high6 + p
+      a0 ^ 256 * e ^ 2 + b0 ^ 256 * r * e + c0 ^ 256 * r ^ 2 +
+      a1 ^ 256 * L * e ^ 2 + b1 ^ 256 * L * r * e + c1 ^ 256 * L * r ^ 2 +
+      a2 ^ 256 * L ^ 2 * e ^ 2 + b2 ^ 256 * L ^ 2 * r * e + c2 ^ 256 * L ^ 2 * r ^ 2 +
+      a3 ^ 256 * L ^ 3 * e ^ 2 + b3 ^ 256 * L ^ 3 * r * e + c3 ^ 256 * L ^ 3 * r ^ 2 = 0) :
+    a0 = 0 ∧ b0 = 0 ∧ c0 = 0 ∧ a1 = 0 ∧ b1 = 0 ∧ c1 = 0 ∧
+    a2 = 0 ∧ b2 = 0 ∧ c2 = 0 ∧ a3 = 0 ∧ b3 = 0 ∧ c3 = 0 := by
+  obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,dt,dv0,dw0,dn,Hq⟩:=uBhp η
+  obtain ⟨an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,ll,tt,rr,ss⟩:=Hq
+  let L := linear η low6; let R := e * linear η high6 + p
+  have dl : L.natDegree = 128 := udv η low6 7 ujt.1 ujt.2
+  let V := e * V₀ + p; let W := e ^ 2 * W₀ + p ^ 2 - h * p * e
+  let v := max 32 (p.natDegree - e.natDegree)
+  let w := max 16 (2 * p.natDegree - 2 * e.natDegree)
+  have dv : V.natDegree = e.natDegree + v := by
+    have j := natDegree_mul en (ndne62 dv0 (by decide))
+    unfold V v
+    by_cases a : p.natDegree < e.natDegree + 32
+    · rw [natDegree_add_eq_left_of_natDegree_lt (by omega)]; omega
+    · rw [natDegree_add_eq_right_of_natDegree_lt (by omega)]; omega
+  have dw : W.natDegree = 2 * e.natDegree + w := by
+    have j := natDegree_mul (pow_ne_zero 2 en) (ndne62 dw0 (by decide))
+    rw [natDegree_pow] at j
+    have d0 := natDegree_pow p 2
+    have low := (natDegree_mul_le (p := h * p) (q := e)).trans (Nat.add_le_add natDegree_mul_le le_rfl)
+    have x : (e ^ 2 * W₀ + p ^ 2).natDegree = 2 * e.natDegree + w := by
+      unfold w
+      by_cases a : p.natDegree < e.natDegree + 8
+      · rw [natDegree_add_eq_left_of_natDegree_lt (by omega)]; omega
+      · rw [natDegree_add_eq_right_of_natDegree_lt (by omega)]; omega
+    unfold W; unfold w at *
+    rw [natDegree_sub_eq_left_of_natDegree_lt (by omega)]; omega
+  have vn := ndne62 dv (by unfold v; omega)
+  have wn := ndne62 dw (by unfold w; omega)
+  have rv : R = V + (a * L + b * T + c) * e := by unfold R V L; rw [rr]; ring
+  have rw0 : R ^ 2 = W + h * (V * e) + (d * L + g * T + u) * e ^ 2 := by
+    unfold R W V L; rw [add_pow_char _ _ 2, mul_pow, ss]; ring
+  exact uBAw34 en dl dt (V := V) (W := W) (v := 2 * e.natDegree + v) (w := 2 * e.natDegree + w)
+    (by omega) dw dn vn wn
+    (by unfold v; omega) (by unfold v; omega) (by unfold w; omega) (by unfold w; omega)
+    (by unfold w; omega) (by unfold v w; omega) (by unfold v w; omega) (by unfold v w; omega)
+    (by unfold v; omega) (by unfold w; omega)
+    da db dd dg dh pa pb pj pk pm pn pc pd pg ph pu pt ll tt rv rw0
+    a0 b0 c0 a1 b1 c1 a2 b2 c2 a3 b3 c3 rel
+
 end
 end ProximityPrize.SubmissionBinaryLower.ucG.umz
 end UnitNarrow62Grid
@@ -847,9 +1145,9 @@ theorem uAuI [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (_cop:IsCop
          a₁^256*L*e^2+b₁^256*L*r*e+c₁^256*L*r^2+
          a₂^256*L^2*e^2+b₂^256*L^2*r*e+c₂^256*L^2*r^2=0):
     a₀=0∧b₀=0∧c₀=0∧a₁=0∧b₁=0∧c₁=0∧a₂=0∧b₂=0∧c₂=0:=by
-  obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,
-    dt,dv0,dw0,dn,an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,
-    ll,tt,rr,ss,_,_,w₀,_,_,_,_,_,_,_,_,_,_,h₀,_⟩:=uASq η
+  obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,dt,dv0,dw0,dn,Hq⟩:=uASq η
+  obtain ⟨an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,Hq⟩:=Hq
+  obtain ⟨ll,tt,rr,ss,_,_,w₀,_,_,_,_,_,_,_,_,_,_,h₀,_⟩:=Hq
   let L:=linear η low6
   let R:=e*linear η high6+p
   have dl:L.natDegree=128:=udv η low6 7 ujt.1 ujt.2
@@ -895,9 +1193,9 @@ theorem uAuI75 [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (_cop:IsC
          a₁^256*L*e^2+b₁^256*L*r*e+c₁^256*L*r^2+
          a₂^256*L^2*e^2+b₂^256*L^2*r*e+c₂^256*L^2*r^2=0):
     a₀=0∧b₀=0∧c₀=0∧a₁=0∧b₁=0∧c₁=0∧a₂=0∧b₂=0∧c₂=0:=by
-  obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,
-    dt,dv0,dw0,dn,an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,
-    ll,tt,rr,ss,_,_,w₀,_,_,_,_,_,_,_,_,_,_,h₀,_⟩:=uASq η
+  obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,dt,dv0,dw0,dn,Hq⟩:=uASq η
+  obtain ⟨an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,Hq⟩:=Hq
+  obtain ⟨ll,tt,rr,ss,_,_,w₀,_,_,_,_,_,_,_,_,_,_,h₀,_⟩:=Hq
   let L:=linear η low6
   let R:=e*linear η high6+p
   have dl:L.natDegree=128:=udv η low6 7 ujt.1 ujt.2
@@ -932,6 +1230,106 @@ theorem uAuI75 [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (_cop:IsC
     (by unfold w;omega) (by unfold w;omega) (by unfold w;omega) (by unfold w;omega)
     (by unfold w;omega) an bn Dn da db dd dg dh pa pb pj pk pm pn pc pd pg ph pu pt
     ll tt rv rw0 a₀ b₀ c₀ a₁ b₁ c₁ a₂ b₂ c₂ rel
+
+
+theorem uAuI76_34 [IsAlgClosed F] (η : BF64 →+* F) {e p : F[X]} (en : e ≠ 0)
+    (he : 0 < e.natDegree) (gap : p.natDegree = e.natDegree + 8)
+    (a0 b0 c0 a1 b1 c1 a2 b2 c2 a3 b3 c3 : F[X])
+    (rel : let L := linear η low6; let r := e * linear η high6 + p
+      a0 ^ 256 * e ^ 2 + b0 ^ 256 * r * e + c0 ^ 256 * r ^ 2 +
+      a1 ^ 256 * L * e ^ 2 + b1 ^ 256 * L * r * e + c1 ^ 256 * L * r ^ 2 +
+      a2 ^ 256 * L ^ 2 * e ^ 2 + b2 ^ 256 * L ^ 2 * r * e + c2 ^ 256 * L ^ 2 * r ^ 2 +
+      a3 ^ 256 * L ^ 3 * e ^ 2 + b3 ^ 256 * L ^ 3 * r * e + c3 ^ 256 * L ^ 3 * r ^ 2 = 0) :
+    a0 = 0 ∧ b0 = 0 ∧ c0 = 0 ∧ a1 = 0 ∧ b1 = 0 ∧ c1 = 0 ∧
+    a2 = 0 ∧ b2 = 0 ∧ c2 = 0 ∧ a3 = 0 ∧ b3 = 0 ∧ c3 = 0 := by
+  obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,dt,dv0,dw0,dn,Hq⟩:=uASq η
+  obtain ⟨an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,Hq⟩:=Hq
+  obtain ⟨ll,tt,rr,ss,_,_,w₀,_,_,_,_,_,_,_,_,_,_,h₀,_⟩:=Hq
+  let L := linear η low6; let R := e * linear η high6 + p
+  have dl : L.natDegree = 128 := udv η low6 7 ujt.1 ujt.2
+  let V := e * V₀ + p; let W := e ^ 2 * W₀ + p ^ 2 - h * p * e
+  have nz : V₀ ≠ 0 := by intro z; rw [z, natDegree_zero] at dv0; omega
+  have dv : V.natDegree = e.natDegree + 32 := by
+    have k := natDegree_mul en nz; unfold V
+    rw [natDegree_add_eq_left_of_natDegree_lt (by omega)]; omega
+  have low : 2 * e.natDegree < W.natDegree := by
+    unfold W; rw [w₀, h₀]; exact uBko η he gap.le
+  have high : W.natDegree ≤ 2 * e.natDegree + 16 := by
+    apply (natDegree_sub_le _ _).trans
+    refine max_le ((natDegree_add_le _ _).trans (max_le
+      (natDegree_mul_le.trans (by rw [natDegree_pow]; omega)) (by rw [natDegree_pow]; omega))) ?_
+    exact natDegree_mul_le.trans ((Nat.add_le_add natDegree_mul_le le_rfl).trans (by omega))
+  have vn : V ≠ 0 := by intro z; rw [z, natDegree_zero] at dv; omega
+  have wn : W ≠ 0 := by intro z; rw [z, natDegree_zero] at low; omega
+  have rv : R = V + (a * L + b * T + c) * e := by unfold R V L; rw [rr]; ring
+  have rw0 : R ^ 2 = W + h * (V * e) + (d * L + g * T + u) * e ^ 2 := by
+    unfold R W V L; rw [add_pow_char _ _ 2, mul_pow, ss]; ring
+  exact uBAw34 en dl dt (V := V) (W := W) (v := 2 * e.natDegree + 32) (w := W.natDegree)
+    (by omega) rfl dn vn wn
+    (by omega) (by omega) (by omega) (by omega)
+    (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
+    da db dd dg dh pa pb pj pk pm pn pc pd pg ph pu pt ll tt rv rw0
+    a0 b0 c0 a1 b1 c1 a2 b2 c2 a3 b3 c3 rel
+
+
+private theorem uBko0 (η : BF64 →+* F) {e p : F[X]} (en : e ≠ 0) (de : e.natDegree = 0)
+    (dp : p.natDegree ≤ 8) :
+    0 < (e ^ 2 * linear η coW62 + p ^ 2 - C (η coh62) * p * e).natDegree := by
+  set c : F := e.coeff 0
+  have he : e = C c := eq_C_of_natDegree_eq_zero de
+  have hc : c ≠ 0 := by
+    intro z; apply en; rw [he, z, map_zero]
+  let A : F[X] := C c⁻¹ * p
+  have ef : e * A = p := by
+    dsimp only [A]; rw [he, ← mul_assoc, ← map_mul, mul_inv_cancel₀ hc, map_one, one_mul]
+  have da : A.natDegree ≤ 8 := (natDegree_C_mul_le _ _).trans dp
+  have o := uCb4 η A da
+  have nz : linear η coW62 + A ^ 2 - C (η coh62) * A ≠ 0 := by
+    intro z; rw [z, natDegree_zero] at o; omega
+  have h := natDegree_mul (pow_ne_zero 2 en) nz
+  have eq : e ^ 2 * linear η coW62 + p ^ 2 - C (η coh62) * p * e =
+      e ^ 2 * (linear η coW62 + A ^ 2 - C (η coh62) * A) := by
+    rw [← ef]; ring
+  rw [eq, h]; omega
+
+theorem uAuI76_34_z0 [IsAlgClosed F] (η : BF64 →+* F) {e p : F[X]} (en : e ≠ 0)
+    (de : e.natDegree = 0) (gap : p.natDegree = 8)
+    (a0 b0 c0 a1 b1 c1 a2 b2 c2 a3 b3 c3 : F[X])
+    (rel : let L := linear η low6; let r := e * linear η high6 + p
+      a0 ^ 256 * e ^ 2 + b0 ^ 256 * r * e + c0 ^ 256 * r ^ 2 +
+      a1 ^ 256 * L * e ^ 2 + b1 ^ 256 * L * r * e + c1 ^ 256 * L * r ^ 2 +
+      a2 ^ 256 * L ^ 2 * e ^ 2 + b2 ^ 256 * L ^ 2 * r * e + c2 ^ 256 * L ^ 2 * r ^ 2 +
+      a3 ^ 256 * L ^ 3 * e ^ 2 + b3 ^ 256 * L ^ 3 * r * e + c3 ^ 256 * L ^ 3 * r ^ 2 = 0) :
+    a0 = 0 ∧ b0 = 0 ∧ c0 = 0 ∧ a1 = 0 ∧ b1 = 0 ∧ c1 = 0 ∧
+    a2 = 0 ∧ b2 = 0 ∧ c2 = 0 ∧ a3 = 0 ∧ b3 = 0 ∧ c3 = 0 := by
+  obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,dt,dv0,dw0,dn,Hq⟩:=uASq η
+  obtain ⟨an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,Hq⟩:=Hq
+  obtain ⟨ll,tt,rr,ss,_,_,w₀,_,_,_,_,_,_,_,_,_,_,h₀,_⟩:=Hq
+  let L := linear η low6; let R := e * linear η high6 + p
+  have dl : L.natDegree = 128 := udv η low6 7 ujt.1 ujt.2
+  let V := e * V₀ + p; let W := e ^ 2 * W₀ + p ^ 2 - h * p * e
+  have nz : V₀ ≠ 0 := by intro z; rw [z, natDegree_zero] at dv0; omega
+  have dv : V.natDegree = 32 := by
+    have k := natDegree_mul en nz; unfold V
+    rw [natDegree_add_eq_left_of_natDegree_lt (by omega)]; omega
+  have low : 0 < W.natDegree := by
+    unfold W; rw [w₀, h₀]; exact uBko0 η en de gap.le
+  have high : W.natDegree ≤ 16 := by
+    apply (natDegree_sub_le _ _).trans
+    refine max_le ((natDegree_add_le _ _).trans (max_le
+      (natDegree_mul_le.trans (by rw [natDegree_pow]; omega)) (by rw [natDegree_pow]; omega))) ?_
+    exact natDegree_mul_le.trans ((Nat.add_le_add natDegree_mul_le le_rfl).trans (by omega))
+  have vn : V ≠ 0 := by intro z; rw [z, natDegree_zero] at dv; omega
+  have wn : W ≠ 0 := by intro z; rw [z, natDegree_zero] at low; omega
+  have rv : R = V + (a * L + b * T + c) * e := by unfold R V L; rw [rr]; ring
+  have rw0 : R ^ 2 = W + h * (V * e) + (d * L + g * T + u) * e ^ 2 := by
+    unfold R W V L; rw [add_pow_char _ _ 2, mul_pow, ss]; ring
+  exact uBAw34 en dl dt (V := V) (W := W) (v := 32) (w := W.natDegree)
+    (by omega) rfl dn vn wn
+    (by omega) (by omega) (by omega) (by omega)
+    (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
+    da db dd dg dh pa pb pj pk pm pn pc pd pg ph pu pt ll tt rv rw0
+    a0 b0 c0 a1 b1 c1 a2 b2 c2 a3 b3 c3 rel
 
 end
 end ProximityPrize.SubmissionBinaryLower.ucG.umz
@@ -991,20 +1389,20 @@ variable {F : Type} [Field F] [CharP F 2]
 def udn128 (a : F[X]) := ∃ z : F[X], a = z ^ 128
 
 private theorem udn128.add {a b : F[X]} (u : udn128 a) (v : udn128 b) : udn128 (a + b) := by
-  obtain ⟨x, rfl⟩ := u; obtain ⟨y, rfl⟩ := v
+  obtain ⟨x,rfl⟩ := u; obtain ⟨y, rfl⟩ := v
   exact ⟨x + y, by rw [show (128 : ℕ) = 2 ^ 7 by decide, add_pow_char_pow _ _ 2]⟩
 
 private theorem udn128.sub {a b : F[X]} (u : udn128 a) (v : udn128 b) : udn128 (a - b) := by
   rw [sub_eq_add_neg, CharTwo.neg_eq]; exact u.add v
 
 private theorem udn128.mul {a b : F[X]} (u : udn128 a) (v : udn128 b) : udn128 (a * b) := by
-  obtain ⟨x, rfl⟩ := u; obtain ⟨y, rfl⟩ := v
+  obtain ⟨x,rfl⟩ := u; obtain ⟨y, rfl⟩ := v
   exact ⟨x * y, by rw [mul_pow]⟩
 
 private theorem udn128.pow (a : F[X]) : udn128 (a ^ 128) := ⟨a, rfl⟩
 
 private theorem u34_128 [IsAlgClosed F] (z : F) : udn128 (C z) := by
-  obtain ⟨q, e⟩ := IsAlgClosed.exists_pow_nat_eq z (n := 128) (by decide)
+  obtain ⟨q,e⟩ := IsAlgClosed.exists_pow_nat_eq z (n := 128) (by decide)
   exact ⟨C q, by rw [← map_pow, e]⟩
 
 private theorem u6g_128 [IsAlgClosed F] {a : F[X]} (d : a.natDegree = 0) : udn128 a := by
@@ -1021,7 +1419,7 @@ theorem uCOC_128 {ι : Type} [Fintype ι] (w P : ι → F[X])
   let deg := fun i => ((w i) ^ 128 * P i).natDegree
   have md (i : ι) (h : w i ≠ 0) : deg i % 128 = (P i).natDegree % 128 := by
     unfold deg; rw [natDegree_mul (pow_ne_zero _ h) (nn i), natDegree_pow]; omega
-  obtain ⟨i, hi, top⟩ := Finset.exists_max_image _ deg ne
+  obtain ⟨i,hi,top⟩ := Finset.exists_max_image _ deg ne
   have wi := (Finset.mem_filter.mp hi).2
   have e := congrArg (fun f : F[X] => f.coeff (deg i)) eq
   rw [finsetSum_coeff, coeff_zero, Finset.sum_eq_single i] at e
@@ -1068,10 +1466,10 @@ private theorem uAz8_128 {a b c d e f g h i : F[X]}
         H.natDegree, J.natDegree, K.natDegree] j % 128))
     (eq : a * A + b * B + c * C + d * D + e * E + f * G + g * H + h * J + i * K = 0) :
     a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 0 ∧ e = 0 ∧ f = 0 ∧ g = 0 ∧ h = 0 ∧ i = 0 := by
-  obtain ⟨a, rfl⟩ := pa; obtain ⟨b, rfl⟩ := pb; obtain ⟨c, rfl⟩ := pc
-  obtain ⟨d, rfl⟩ := pd; obtain ⟨e, rfl⟩ := pe; obtain ⟨f, rfl⟩ := pf
-  obtain ⟨g, rfl⟩ := pg; obtain ⟨h, rfl⟩ := ph; obtain ⟨i, rfl⟩ := pi
-  obtain ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ :=
+  obtain ⟨a,rfl⟩ := pa; obtain ⟨b, rfl⟩ := pb; obtain ⟨c, rfl⟩ := pc
+  obtain ⟨d,rfl⟩ := pd; obtain ⟨e, rfl⟩ := pe; obtain ⟨f, rfl⟩ := pf
+  obtain ⟨g,rfl⟩ := pg; obtain ⟨h, rfl⟩ := ph; obtain ⟨i, rfl⟩ := pi
+  obtain ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩ :=
     indep9_128 a b c d e f g h i A B C D E G H J K nn sep eq
   simp
 
@@ -1251,7 +1649,7 @@ private theorem tri32 {E L T R V W N a b c d g h u j k m n t : F[X]} {v w : ℕ}
       unfold help32 G
       rw [rw0, rv] at eq
       linear_combination a * (eq - (a * y₁ + d * z₁) * E ^ 2 * ll - (b * y₂ + g * z₂) * E ^ 2 * tt))
-  obtain ⟨r0, r1, r2, r3, r4, r5, r6, r7, r8⟩ := q
+  obtain ⟨r0,r1,r2,r3,r4,r5,r6,r7,r8⟩ := q
   simp only [an, mul_eq_zero, false_or] at r0 r1 r2 r3 r4
   simp only [r7, r8, mul_zero, zero_mul, add_zero, sub_zero, zero_add] at r5 r6
   simp only [r4, r6, r7, r8, mul_zero, zero_mul, add_zero, zero_add] at r3
@@ -1286,7 +1684,7 @@ theorem uBAX_128 {E L T R V W N a b c d g h u j k m n t : F[X]} {v w : ℕ}
     ((pw y₀).add (pk.mul (pw y₂))) ((pw y₁).add (pj.mul (pw y₂))) (pw y₂)
     ((pw z₀).add (pk.mul (pw z₂))) ((pw z₁).add (pj.mul (pw z₂))) (pw z₂) (by
       rw [ll] at rel; linear_combination rel)
-  obtain ⟨x0, x1, x2, y0, y1, y2, z0, z1, z2⟩ := q
+  obtain ⟨x0,x1,x2,y0,y1,y2,z0,z1,z2⟩ := q
   simp only [x2, y2, z2, mul_zero, add_zero] at x0 x1 y0 y1 z0 z1
   exact ⟨eq_zero_of_pow_eq_zero x0, eq_zero_of_pow_eq_zero y0, eq_zero_of_pow_eq_zero z0,
     eq_zero_of_pow_eq_zero x1, eq_zero_of_pow_eq_zero y1, eq_zero_of_pow_eq_zero z1,
@@ -1441,7 +1839,7 @@ theorem uBAw_128 {E L T R V W N a b c d g h u j k m n t : F[X]} {v w : ℕ}
       rw [rw0, rv] at rel
       linear_combination a * (rel - (a * (y₁ ^ 128 + j * y₂ ^ 128) + d * (z₁ ^ 128 + j * z₂ ^ 128)) * E ^ 2 * ll -
         (b * y₂ ^ 128 + g * z₂ ^ 128) * E ^ 2 * tt))
-  obtain ⟨r0, r1, r2, r3, r4, r5, r6, r7, r8⟩ := q
+  obtain ⟨r0,r1,r2,r3,r4,r5,r6,r7,r8⟩ := q
   simp only [an, mul_eq_zero, false_or] at r0 r1 r2 r3 r4
   simp only [r7, r8, mul_zero, zero_mul, add_zero, sub_zero, zero_add] at r5 r6
   simp only [r4, r6, r7, r8, mul_zero, zero_mul, add_zero, zero_add] at r3
@@ -1567,7 +1965,7 @@ theorem uBAX_hi_128 {E L T R V W a b c d g h u j k : F[X]} {s : ℕ}
       unfold Q1 Q2 TR X0 X1 X2 Y0 Y1 Y2 Z0 Z1 Z2
       rw [ll] at rel; rw [rw0, rv] at rel
       linear_combination rel - a * (y₁ ^ 128 + j * y₂ ^ 128) * E ^ 2 * ll)
-  obtain ⟨r0, r1, r2, r3, r4, r5, r6, r7, r8⟩ := q
+  obtain ⟨r0,r1,r2,r3,r4,r5,r6,r7,r8⟩ := q
   simp only [r3, r4, r5, r6, r7, r8, mul_zero, zero_mul, add_zero] at r0 r1 r2
   dsimp only [X0, X1, X2, Y0, Y1, Y2, Z0, Z1, Z2] at r0 r1 r2 r3 r4 r5 r6 r7 r8
   simp only [r2, r7, r8, mul_zero, add_zero] at r0 r1 r3 r4 r5 r6
@@ -1676,7 +2074,7 @@ theorem uBAw_b0_128 {E L T R V W N a c d g h u j k m n t : F[X]} {v w : ℕ}
       rw [ll] at rel; rw [rw0, rv] at rel
       linear_combination a * (rel - (a * (y₁ ^ 128 + j * y₂ ^ 128) + d * (z₁ ^ 128 + j * z₂ ^ 128)) * E ^ 2 * ll -
         g * z₂ ^ 128 * E ^ 2 * tt))
-  obtain ⟨r0, r1, r2, r3, r4, r5, r6, r7, r8⟩ := q
+  obtain ⟨r0,r1,r2,r3,r4,r5,r6,r7,r8⟩ := q
   simp only [an, mul_eq_zero, false_or] at r0 r1 r2 r3 r4 r6
   simp only [r7, r8, mul_zero, zero_mul, add_zero] at r5
   simp only [an, mul_eq_zero, false_or] at r5
@@ -1788,7 +2186,7 @@ theorem uBAw_a0_128 {E L T R V W N b c d g h u j k m n t : F[X]} {v w : ℕ}
       rw [ll] at rel; rw [rw0, rv] at rel
       linear_combination b * (rel - d * (z₁ ^ 128 + j * z₂ ^ 128) * E ^ 2 * ll -
         (b * y₂ ^ 128 + g * z₂ ^ 128) * E ^ 2 * tt))
-  obtain ⟨r0, r1, r2, r3, r4, r5, r6, r7, r8⟩ := q
+  obtain ⟨r0,r1,r2,r3,r4,r5,r6,r7,r8⟩ := q
   simp only [bn, mul_eq_zero, false_or] at r0 r1 r2 r3 r5 r6
   simp only [r7, r8, mul_zero, zero_mul, add_zero] at r4
   simp only [bn, mul_eq_zero, false_or] at r4
@@ -1812,9 +2210,9 @@ theorem uAz7_128 [IsAlgClosed F] (η : BF64 →+* F) {e p : F[X]} (en : e ≠ 0)
       a₁ ^ 128 * L * e ^ 2 + b₁ ^ 128 * L * r * e + c₁ ^ 128 * L * r ^ 2 +
       a₂ ^ 128 * L ^ 2 * e ^ 2 + b₂ ^ 128 * L ^ 2 * r * e + c₂ ^ 128 * L ^ 2 * r ^ 2 = 0) :
     a₀ = 0 ∧ b₀ = 0 ∧ c₀ = 0 ∧ a₁ = 0 ∧ b₁ = 0 ∧ c₁ = 0 ∧ a₂ = 0 ∧ b₂ = 0 ∧ c₂ = 0 := by
-  obtain ⟨T, V₀, W₀, N, a, b, j, k, m, n, c, d, g, h, u, t,
-    dt, dv0, dw0, dn, an, bn, Dn, da, db, dd, dg, dh, pa, pb, pj, pk, pm, pn, pc, pd, pg, ph, pu, pt,
-    ll, tt, rr, ss, _⟩ := uASq_128 η
+  obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,dt,dv0,dw0,dn,Hq⟩:=uASq_128 η
+  obtain ⟨an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,Hq⟩:=Hq
+  obtain ⟨ll,tt,rr,ss,_⟩:=Hq
   let L := linear η low5; let R := e * linear η high5 + p
   have dl : L.natDegree = 64 := udv η low5 6 unQ.1 unQ.2
   let V := e * V₀ + p; let W := e ^ 2 * W₀ + p ^ 2 - h * p * e
@@ -1879,7 +2277,7 @@ private theorem uCb4_128 (η : BF64 →+* F) (A : F[X]) (da : A.natDegree ≤ 4)
 private theorem uBko_128 (η : BF64 →+* F) {e p : F[X]} (he : 0 < e.natDegree)
     (dp : p.natDegree ≤ e.natDegree + 4) :
     2 * e.natDegree < (e ^ 2 * linear η coW32 + p ^ 2 - C (η coh32) * p * e).natDegree := by
-  obtain ⟨A, B, bl, ef⟩ := uASy e p he
+  obtain ⟨A,B,bl,ef⟩ := uASy e p he
   have en : e ≠ 0 := by intro z; rw [z, natDegree_zero] at he; omega
   have da := uBCZ A B e p _ en dp bl.le ef
   have o := uCb4_128 η A da
@@ -1906,9 +2304,9 @@ theorem uAuI_128 [IsAlgClosed F] (η : BF64 →+* F) {e p : F[X]} (en : e ≠ 0)
       a₁ ^ 128 * L * e ^ 2 + b₁ ^ 128 * L * r * e + c₁ ^ 128 * L * r ^ 2 +
       a₂ ^ 128 * L ^ 2 * e ^ 2 + b₂ ^ 128 * L ^ 2 * r * e + c₂ ^ 128 * L ^ 2 * r ^ 2 = 0) :
     a₀ = 0 ∧ b₀ = 0 ∧ c₀ = 0 ∧ a₁ = 0 ∧ b₁ = 0 ∧ c₁ = 0 ∧ a₂ = 0 ∧ b₂ = 0 ∧ c₂ = 0 := by
-  obtain ⟨T, V₀, W₀, N, a, b, j, k, m, n, c, d, g, h, u, t,
-    dt, dv0, dw0, dn, an, bn, Dn, da, db, dd, dg, dh, pa, pb, pj, pk, pm, pn, pc, pd, pg, ph, pu, pt,
-    ll, tt, rr, ss, _, _, w₀, _, _, _, _, _, _, _, _, _, _, h₀, _⟩ := uASq_128 η
+  obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,dt,dv0,dw0,dn,Hq⟩:=uASq_128 η
+  obtain ⟨an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,Hq⟩:=Hq
+  obtain ⟨ll,tt,rr,ss,_,_,w₀,_,_,_,_,_,_,_,_,_,_,h₀,_⟩:=Hq
   let L := linear η low5; let R := e * linear η high5 + p
   have dl : L.natDegree = 64 := udv η low5 6 unQ.1 unQ.2
   let V := e * V₀ + p; let W := e ^ 2 * W₀ + p ^ 2 - h * p * e
@@ -1945,9 +2343,9 @@ theorem uAz7_hi_128 [IsAlgClosed F] (η : BF64 →+* F) {e p : F[X]} (en : e ≠
       a₁ ^ 128 * L * e ^ 2 + b₁ ^ 128 * L * r * e + c₁ ^ 128 * L * r ^ 2 +
       a₂ ^ 128 * L ^ 2 * e ^ 2 + b₂ ^ 128 * L ^ 2 * r * e + c₂ ^ 128 * L ^ 2 * r ^ 2 = 0) :
     a₀ = 0 ∧ b₀ = 0 ∧ c₀ = 0 ∧ a₁ = 0 ∧ b₁ = 0 ∧ c₁ = 0 ∧ a₂ = 0 ∧ b₂ = 0 ∧ c₂ = 0 := by
-  obtain ⟨T, V₀, W₀, N, a, b, j, k, m, n, c, d, g, h, u, t,
-    dt, dv0, dw0, dn, an, bn, Dn, da, db, dd, dg, dh, pa, pb, pj, pk, pm, pn, pc, pd, pg, ph, pu, pt,
-    ll, tt, rr, ss, _⟩ := uASq_128 η
+  obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,dt,dv0,dw0,dn,Hq⟩:=uASq_128 η
+  obtain ⟨an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,Hq⟩:=Hq
+  obtain ⟨ll,tt,rr,ss,_⟩:=Hq
   let L := linear η low5; let R := e * linear η high5 + p
   have dl : L.natDegree = 64 := udv η low5 6 unQ.1 unQ.2
   let V := e * V₀ + p; let W := e ^ 2 * W₀ + p ^ 2 - h * p * e
@@ -1978,9 +2376,9 @@ theorem uAz7_64_128 [IsAlgClosed F] (η : BF64 →+* F) {e p p1 : F[X]} (α : F)
       a₁ ^ 128 * L * e ^ 2 + b₁ ^ 128 * L * r * e + c₁ ^ 128 * L * r ^ 2 +
       a₂ ^ 128 * L ^ 2 * e ^ 2 + b₂ ^ 128 * L ^ 2 * r * e + c₂ ^ 128 * L ^ 2 * r ^ 2 = 0) :
     a₀ = 0 ∧ b₀ = 0 ∧ c₀ = 0 ∧ a₁ = 0 ∧ b₁ = 0 ∧ c₁ = 0 ∧ a₂ = 0 ∧ b₂ = 0 ∧ c₂ = 0 := by
-  obtain ⟨T, V₀, W₀, N, a, b, j, k, m, n, c, d, g, h, u, t,
-    dt, dv0, dw0, dn, an, bn, Dn, da, db, dd, dg, dh, pa, pb, pj, pk, pm, pn, pc, pd, pg, ph, pu, pt,
-    ll, tt, rr, ss, _, _, _, _, _, _, ej, _⟩ := uASq_128 η
+  obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,dt,dv0,dw0,dn,Hq⟩:=uASq_128 η
+  obtain ⟨an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,Hq⟩:=Hq
+  obtain ⟨ll,tt,rr,ss,_,_,_,_,_,_,ej,_⟩:=Hq
   let L := linear η low5; let R := e * linear η high5 + p
   have dl : L.natDegree = 64 := udv η low5 6 unQ.1 unQ.2
   let a' := a + C α; let d' := d + (C α) ^ 2 * j; let g' := g + (C α) ^ 2; let u' := u + (C α) ^ 2 * k
@@ -2030,7 +2428,7 @@ theorem indep128_shift [IsAlgClosed F] {e r1 L : F[X]} (α : F)
       a₁ ^ 128 * L * e ^ 2 + b₁ ^ 128 * L * r * e + c₁ ^ 128 * L * r ^ 2 +
       a₂ ^ 128 * L ^ 2 * e ^ 2 + b₂ ^ 128 * L ^ 2 * r * e + c₂ ^ 128 * L ^ 2 * r ^ 2 = 0 →
       a₀ = 0 ∧ b₀ = 0 ∧ c₀ = 0 ∧ a₁ = 0 ∧ b₁ = 0 ∧ c₁ = 0 ∧ a₂ = 0 ∧ b₂ = 0 ∧ c₂ = 0 := by
-  obtain ⟨β, hβ⟩ := IsAlgClosed.exists_pow_nat_eq α (n := 128) (by decide)
+  obtain ⟨β,hβ⟩ := IsAlgClosed.exists_pow_nat_eq α (n := 128) (by decide)
   let t : F[X] := C β * Polynomial.X
   have ht : t ^ 128 = C α * Polynomial.X ^ 128 := by
     unfold t; rw [mul_pow, ← map_pow, hβ]
@@ -2047,7 +2445,7 @@ theorem indep128_shift [IsAlgClosed F] {e r1 L : F[X]} (α : F)
     have rr2 : r ^ 2 = r1 ^ 2 + (C α * Polynomial.X ^ 128) ^ 2 * e ^ 2 := by
       rw [rr, add_pow_char _ _ 2, mul_pow]
     rw [rr, rr2] at rel; linear_combination rel
-  obtain ⟨h0, rfl, rfl, h1, rfl, rfl, h2, rfl, rfl⟩ := ind _ _ _ _ _ _ _ _ _ rel'
+  obtain ⟨h0,rfl,rfl,h1,rfl,rfl,h2,rfl,rfl⟩ := ind _ _ _ _ _ _ _ _ _ rel'
   simp only [zero_mul, add_zero] at h0 h1 h2
   exact ⟨h0, rfl, rfl, h1, rfl, rfl, h2, rfl, rfl⟩
 
@@ -2055,9 +2453,6 @@ private theorem ab_nondeg_32 : coa32 * cor132 + cob32 * cor032 ≠ 0 := by decid
 private theorem Va4_nz_32 : atIndex coV32 4 * cor032 + coa32 * atIndex coR032 4 ≠ 0 := by decide +kernel
 private theorem Vb4_nz_32 : atIndex coV32 4 * cor132 + cob32 * atIndex coR032 4 ≠ 0 := by decide +kernel
 private theorem dpp_a0_nz_32 : cod32 * cor032 ^ 2 + coa32 ^ 2 * cord32 ≠ 0 := by decide +kernel
-private theorem Vv3_nz_32 : atIndex coV32 3 * atIndex coR032 4 + atIndex coV32 4 * atIndex coR032 3 ≠ 0 := by decide +kernel
-
--- Case 9e & 9f: p = C α * linear η coc32 * e + Q with Q = e + s', (33 ≤ s' ≤ 63 ∧ ¬16∣s') ∨ (9 ≤ s' ≤ 31 ∧ ¬4∣s')
 theorem uAz7_128_Q [IsAlgClosed F] (η : BF64 →+* F) {e p Q : F[X]} (α : F) (en : e ≠ 0)
     (hp : p = C α * linear η coc32 * e + Q)
     {s' : ℕ} (dq : Q.natDegree = e.natDegree + s')
@@ -2068,9 +2463,9 @@ theorem uAz7_128_Q [IsAlgClosed F] (η : BF64 →+* F) {e p Q : F[X]} (α : F) (
       a₁ ^ 128 * L * e ^ 2 + b₁ ^ 128 * L * r * e + c₁ ^ 128 * L * r ^ 2 +
       a₂ ^ 128 * L ^ 2 * e ^ 2 + b₂ ^ 128 * L ^ 2 * r * e + c₂ ^ 128 * L ^ 2 * r ^ 2 = 0) :
     a₀ = 0 ∧ b₀ = 0 ∧ c₀ = 0 ∧ a₁ = 0 ∧ b₁ = 0 ∧ c₁ = 0 ∧ a₂ = 0 ∧ b₂ = 0 ∧ c₂ = 0 := by
-  obtain ⟨T, V₀, W₀, N, a, b, j, k, m, n, c, d, g, h, u, t,
-    dt, dv0, dw0, dn, an, bn, Dn, da, db, dd, dg, dh, pa, pb, pj, pk, pm, pn, pc, pd, pg, ph, pu, pt,
-    ll, tt, rr, ss, eT, eV, eW, eN, ea, eb, ej, ek, em, en0, ec, ed, eg, eh, eu, et⟩ := uASq_128 η
+  obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,dt,dv0,dw0,dn,Hq⟩:=uASq_128 η
+  obtain ⟨an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,Hq⟩:=Hq
+  obtain ⟨ll,tt,rr,ss,eT,eV,eW,eN,ea,eb,ej,ek,em,en0,ec,ed,eg,eh,eu,et⟩:=Hq
   let L := linear η low5; let R := e * linear η high5 + p
   have dl : L.natDegree = 64 := udv η low5 6 unQ.1 unQ.2
   have top_id : linear η coc32 = linear η coR032 + C (η cor032) * L + C (η cor132) * T + Polynomial.X ^ 128 := by
@@ -2283,8 +2678,8 @@ private theorem baseFree128 {p q r s u v w z : F[X]} {k t : ℕ}
     (dw : w.natDegree = k + 32 + t) (dz : z.natDegree = k + 96 + t)
     (tp : 0 < t) (tl : t < 32) : Free128 p q r s u v w z := by
   intro a b c d e f g h pa pb pc pd pe pf pg ph he
-  obtain ⟨a, rfl⟩ := pa; obtain ⟨b, rfl⟩ := pb; obtain ⟨c, rfl⟩ := pc; obtain ⟨d, rfl⟩ := pd
-  obtain ⟨e, rfl⟩ := pe; obtain ⟨f, rfl⟩ := pf; obtain ⟨g, rfl⟩ := pg; obtain ⟨h, rfl⟩ := ph
+  obtain ⟨a,rfl⟩ := pa; obtain ⟨b, rfl⟩ := pb; obtain ⟨c, rfl⟩ := pc; obtain ⟨d, rfl⟩ := pd
+  obtain ⟨e,rfl⟩ := pe; obtain ⟨f, rfl⟩ := pf; obtain ⟨g, rfl⟩ := pg; obtain ⟨h, rfl⟩ := ph
   let m := if t = 1 then 2 else 1
   have mm : m ≠ t ∧ 0 < m ∧ m < 32 := by unfold m; split <;> omega
   have nz {A : F[X]} {n : ℕ} (bd : A.natDegree = n) (pos : 0 < n) : A ≠ 0 := by
@@ -2300,7 +2695,7 @@ private theorem baseFree128 {p q r s u v w z : F[X]} {k t : ℕ}
         fun j => k + T j := by funext j; fin_cases j <;> simp [T, add_assoc]
     intro i j h; rw [eq] at h; change (k + T i) % 128 = (k + T j) % 128 at h
     have := bd i; have := bd j; apply ih; omega
-  obtain ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, _⟩ :=
+  obtain ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,_⟩ :=
     indep9_128 a b c d e f g h 0 p q r s u v w z _
       ⟨pn, nz dq (by omega), nz dr (by omega), nz ds (by omega),
         nz du (by omega), nz dv (by omega), nz dw (by omega), nz dz (by omega),
@@ -2384,7 +2779,7 @@ private theorem uCbu_128 {A M E L T a D j k : F[X]} {v : ℕ} (en : E ≠ 0)
     p₃ q₃ (by
       linear_combination he - ((a * y₁ + D * y₂ + a * D * x₃ + a * D * j * y₃) * E ^ 3 +
         y₃ * (a * M * E + D * A * E ^ 2 + a * D * L * E ^ 3)) * ll)
-  obtain ⟨z0, z1, z2, z3, z4, z5, rfl, rfl⟩ := ans
+  obtain ⟨z0,z1,z2,z3,z4,z5,rfl,rfl⟩ := ans
   simp only [mul_zero, zero_mul, add_zero] at z2 z3 z4 z5
   simp only [z2, z3, z4, z5, mul_zero, zero_mul, add_zero, zero_add] at z0 z1
   exact ⟨z0, z2, z3, rfl, z1, z4, z5, rfl⟩
@@ -2422,7 +2817,7 @@ private theorem uDjW_128 {E L P Q R b c g u : F[X]}
     change (a₀ ^ 128 + b₀ ^ 128 * L) * E ^ 3 + (a₁ ^ 128 + b₁ ^ 128 * L) * R * E ^ 2 +
       (x₂ + y₂ * L) * R ^ 2 * E + (x₃ + y₃ * L) * R ^ 3 = 0 at src
     linear_combination b * b * src)
-  obtain ⟨A0, A1, A2, A3, B0, B1, B2, B3⟩ := resp
+  obtain ⟨A0,A1,A2,A3,B0,B1,B2,B3⟩ := resp
   simp only [x₂, x₃, y₂, y₃, bn, mul_eq_zero, or_false, false_or, pow_eq_zero_iff (by decide : 128 ≠ 0)] at A3 B3
   simp only [x₂, x₃, y₂, y₃, A3, B3, zero_pow (by decide : 128 ≠ 0), mul_zero, add_zero, bn,
     mul_eq_zero, false_or, pow_eq_zero_iff (by decide : 128 ≠ 0)] at A2 B2
@@ -2519,7 +2914,7 @@ private theorem uBkm_128 (η : BF64 →+* F) {e p : F[X]} (he : 0 < e.natDegree)
     (dp : p.natDegree ≤ e.natDegree + 8) {H : F[X]} (eq : C (η cob32) * H = C (η cog32)) :
     2 * e.natDegree < (e ^ 2 * linear η coW32 + p ^ 2 - C (η coh32) * p * e -
       (H - C (η coh32)) * (e * linear η coV32 + p) * e).natDegree := by
-  obtain ⟨A, B, bl, ef⟩ := uASy e p he
+  obtain ⟨A,B,bl,ef⟩ := uASy e p he
   have en : e ≠ 0 := by intro z; rw [z, natDegree_zero] at he; omega
   have da := uBCZ A B e p _ en dp bl.le ef
   have o := uCb3_128 η A da eq
@@ -2551,7 +2946,7 @@ private theorem low8_128 (η : BF64 →+* F) {e p B J : F[X]}
     (w : W = e ^ 2 * linear η coW32 + p ^ 2 - C (η coh32) * p * e - B * (V * e) - J * e ^ 2) :
     e.natDegree ≤ W.natDegree := by
   by_contra! low
-  obtain ⟨U, R, rl, eq⟩ := uASy e p he
+  obtain ⟨U,R,rl,eq⟩ := uASy e p he
   have en : e ≠ 0 := by intro z; rw [z, natDegree_zero] at he; omega
   have rn : R ≠ 0 := by
     intro z
@@ -2614,12 +3009,12 @@ private theorem uAt5_32 (A B D : F[X]) (hb : 0 < B.natDegree) (hd : 0 < D.natDeg
     ∃ K J : F[X], K.natDegree = 0 ∧ J.natDegree = 0 ∧ (A - K * B - J * D).natDegree ≤ A.natDegree ∧
       (A - K * B - J * D).natDegree ≠ B.natDegree ∧ (A - K * B - J * D).natDegree ≠ D.natDegree := by
   by_cases lt : D.natDegree < B.natDegree
-  · obtain ⟨K, k, kl, kn, _⟩ := drop32 A B hb
-    obtain ⟨J, j, jl, jn, t⟩ := drop32 (A - K * B) D hd
+  · obtain ⟨K,k,kl,kn,_⟩ := drop32 A B hb
+    obtain ⟨J,j,jl,jn,t⟩ := drop32 (A - K * B) D hd
     refine ⟨K, J, k, j, jl.trans kl, ?_, jn⟩
     rcases t with t | t; rw [t]; exact kn; omega
-  · obtain ⟨J, j, jl, jn, _⟩ := drop32 A D hd
-    obtain ⟨K, k, kl, kn, t⟩ := drop32 (A - J * D) B hb
+  · obtain ⟨J,j,jl,jn,_⟩ := drop32 A D hd
+    obtain ⟨K,k,kl,kn,t⟩ := drop32 (A - J * D) B hb
     have sw : A - K * B - J * D = A - J * D - K * B := by ring
     refine ⟨K, J, k, j, ?_, ?_, ?_⟩
     · rw [sw]; exact kl.trans jl
@@ -2640,9 +3035,9 @@ theorem uDPm_128 [IsAlgClosed F] (η : BF64 →+* F) {e p : F[X]} (en : e ≠ 0)
       a₀ ^ 128 * e ^ 3 + a₁ ^ 128 * r * e ^ 2 + a₂ ^ 128 * r ^ 2 * e + a₃ ^ 128 * r ^ 3 +
         b₀ ^ 128 * L * e ^ 3 + b₁ ^ 128 * L * r * e ^ 2 + b₂ ^ 128 * L * r ^ 2 * e + b₃ ^ 128 * L * r ^ 3 = 0 →
       a₀ = 0 ∧ a₁ = 0 ∧ a₂ = 0 ∧ a₃ = 0 ∧ b₀ = 0 ∧ b₁ = 0 ∧ b₂ = 0 ∧ b₃ = 0) := by
-  obtain ⟨T, V₀, W₀, N, a, b, j, k, m, n, c, d, g, h, u, t,
-    dt, dv0, dw0, dn, an, bn, Dn, da, db, dd, dg, dh, pa, pb, pj, pk, pm, pn, pc, pd, pg, ph, pu, pt,
-    ll, tt, rr, ss, eT, eV, eW, eN, ea, eb, ej, ek, em, en0, ec, ed, eg, eh, eu, et⟩ := uASq_128 η
+  obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,dt,dv0,dw0,dn,Hq⟩:=uASq_128 η
+  obtain ⟨an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,Hq⟩:=Hq
+  obtain ⟨ll,tt,rr,ss,eT,eV,eW,eN,ea,eb,ej,ek,em,en0,ec,ed,eg,eh,eu,et⟩:=Hq
   let L := linear η low5; let R := e * linear η high5 + p
   have dl : L.natDegree = 64 := udv η low5 6 unQ.1 unQ.2
   have he : 0 < e.natDegree := by omega
@@ -2661,7 +3056,7 @@ theorem uDPm_128 [IsAlgClosed F] (η : BF64 →+* F) {e p : F[X]} (en : e ≠ 0)
     unfold W₁; exact (natDegree_sub_le _ _).trans (max_le ((natDegree_add_le _ _).trans (max_le a1 a2)) a3)
   have dve : (V * e).natDegree = 2 * e.natDegree + 16 := by rw [natDegree_mul vn en, dv]; omega
   have de2 : (e ^ 2).natDegree = 2 * e.natDegree := natDegree_pow e 2
-  obtain ⟨B, J, dB, dJ, wle, wnv, wne⟩ := uAt5_32 W₁ (V * e) (e ^ 2) (by omega) (by omega) (by omega)
+  obtain ⟨B,J,dB,dJ,wle,wnv,wne⟩ := uAt5_32 W₁ (V * e) (e ^ 2) (by omega) (by omega) (by omega)
   let W := W₁ - B * (V * e) - J * e ^ 2
   have wle' : W.natDegree ≤ W₁.natDegree := wle
   have wnv' : W.natDegree ≠ (V * e).natDegree := wnv
@@ -2682,6 +3077,442 @@ theorem uDPm_128 [IsAlgClosed F] (η : BF64 →+* F) {e p : F[X]} (en : e ≠ 0)
     exact uBAw_128 en dl dt (V := V) (W := W) rfl rfl dn vn wn (by omega) (by omega) big
       (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
       an bn da db dd dg dh' pa pb pj pk pm pn pc pd pg ph' pu' pt ll tt rv rw0
+  · right
+    have D : b * (h + B) - g ≠ 0 := by
+      intro z
+      have eq := sub_eq_zero.mp z
+      rw [eb, eg] at eq
+      have big' := uBkm_128 η he gap.le eq
+      have eq' : e ^ 2 * linear η coW32 + p ^ 2 - C (η coh32) * p * e -
+          ((h + B) - C (η coh32)) * (e * linear η coV32 + p) * e = W + J * e ^ 2 := by
+        rw [← eh, pw, pv, ← eh]; ring
+      rw [eq'] at big'
+      have t0 : (W + J * e ^ 2).natDegree ≤ 2 * e.natDegree :=
+        (natDegree_add_le _ _).trans (max_le (by omega) (natDegree_mul_le.trans (by omega)))
+      omega
+    exact uAz6_128 en dl dt dv (W := W) (by omega) (by decide) (by decide)
+      bn D da db dd dg dh' dj pa pb pj pk pc pd pg ph' pu' ll rv rw0
+
+
+-- === 64.76 Director Overlay: H=32 3x4 grid (uBAw34_128, uAz7_76_34_128, uAuI76_34_128, uDPm76_34_128) ===
+private theorem uCOC_128_gen {ι : Type} [Fintype ι] (w P : ι → F[X])
+    (nn : ∀ j, P j ≠ 0)
+    (sep : Function.Injective (fun j => (P j).natDegree % 128))
+    (eq : (∑ j, (w j) ^ 128 * P j) = 0) : ∀ j, w j = 0 := by
+  classical
+  intro k; by_contra n
+  have ne : (Finset.univ.filter (fun i => w i ≠ 0)).Nonempty :=
+    ⟨k, Finset.mem_filter.mpr ⟨Finset.mem_univ _, n⟩⟩
+  let deg := fun i => ((w i) ^ 128 * P i).natDegree
+  have md (i : ι) (h : w i ≠ 0) : deg i % 128 = (P i).natDegree % 128 := by
+    unfold deg; rw [natDegree_mul (pow_ne_zero _ h) (nn i), natDegree_pow]; omega
+  obtain ⟨i,hi,top⟩ := Finset.exists_max_image _ deg ne
+  have wi := (Finset.mem_filter.mp hi).2
+  have e := congrArg (fun f : F[X] => f.coeff (deg i)) eq
+  rw [finsetSum_coeff, coeff_zero, Finset.sum_eq_single i] at e
+  · exact (leadingCoeff_ne_zero.mpr (mul_ne_zero (pow_ne_zero 128 wi) (nn i))) e
+  · intro j _ hji
+    by_cases wj : w j = 0
+    · simp [wj]
+    apply coeff_eq_zero_of_natDegree_lt
+    have le := top j (Finset.mem_filter.mpr ⟨Finset.mem_univ _, wj⟩)
+    apply lt_of_le_of_ne le
+    intro same
+    exact hji (sep (by dsimp only; rw [← md j wj, ← md i wi, same]))
+  · simp
+
+private theorem uAz8_12_128 {x0 x1 x2 x3 y0 y1 y2 y3 z0 z1 z2 z3 : F[X]}
+    (p0 : udn128 x0) (p1 : udn128 x1) (p2 : udn128 x2) (p3 : udn128 x3)
+    (p4 : udn128 y0) (p5 : udn128 y1) (p6 : udn128 y2) (p7 : udn128 y3)
+    (p8 : udn128 z0) (p9 : udn128 z1) (p10 : udn128 z2) (p11 : udn128 z3)
+    (P : Fin 12 → F[X])
+    (nn : ∀ j, P j ≠ 0)
+    (sep : Function.Injective (fun j : Fin 12 => (P j).natDegree % 128))
+    (eq : x0 * P 0 + x1 * P 1 + x2 * P 2 + x3 * P 3 +
+          y0 * P 4 + y1 * P 5 + y2 * P 6 + y3 * P 7 +
+          z0 * P 8 + z1 * P 9 + z2 * P 10 + z3 * P 11 = 0) :
+    x0 = 0 ∧ x1 = 0 ∧ x2 = 0 ∧ x3 = 0 ∧
+    y0 = 0 ∧ y1 = 0 ∧ y2 = 0 ∧ y3 = 0 ∧
+    z0 = 0 ∧ z1 = 0 ∧ z2 = 0 ∧ z3 = 0 := by
+  obtain ⟨a0,rfl⟩ := p0; obtain ⟨a1, rfl⟩ := p1; obtain ⟨a2, rfl⟩ := p2; obtain ⟨a3, rfl⟩ := p3
+  obtain ⟨b0,rfl⟩ := p4; obtain ⟨b1, rfl⟩ := p5; obtain ⟨b2, rfl⟩ := p6; obtain ⟨b3, rfl⟩ := p7
+  obtain ⟨c0,rfl⟩ := p8; obtain ⟨c1, rfl⟩ := p9; obtain ⟨c2, rfl⟩ := p10; obtain ⟨c3, rfl⟩ := p11
+  let w : Fin 12 → F[X] := ![a0, a1, a2, a3, b0, b1, b2, b3, c0, c1, c2, c3]
+  have hsum : (∑ j : Fin 12, (w j) ^ 128 * P j) = 0 := by
+    rw [show (∑ j : Fin 12, (w j) ^ 128 * P j) =
+      a0 ^ 128 * P 0 + a1 ^ 128 * P 1 + a2 ^ 128 * P 2 + a3 ^ 128 * P 3 +
+      b0 ^ 128 * P 4 + b1 ^ 128 * P 5 + b2 ^ 128 * P 6 + b3 ^ 128 * P 7 +
+      c0 ^ 128 * P 8 + c1 ^ 128 * P 9 + c2 ^ 128 * P 10 + c3 ^ 128 * P 11 by
+      simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, add_zero, w,
+        Matrix.cons_val_zero, Matrix.cons_val_succ]
+      change a0 ^ 128 * P 0 + (a1 ^ 128 * P 1 + (a2 ^ 128 * P 2 + (a3 ^ 128 * P 3 +
+        (b0 ^ 128 * P 4 + (b1 ^ 128 * P 5 + (b2 ^ 128 * P 6 + (b3 ^ 128 * P 7 +
+        (c0 ^ 128 * P 8 + (c1 ^ 128 * P 9 + (c2 ^ 128 * P 10 + c3 ^ 128 * P 11)))))))))) = _
+      ring]
+    exact eq
+  have hz := uCOC_128_gen w P nn sep hsum
+  have h0 : a0 = 0 := hz 0; have h1 : a1 = 0 := hz 1; have h2 : a2 = 0 := hz 2; have h3 : a3 = 0 := hz 3
+  have h4 : b0 = 0 := hz 4; have h5 : b1 = 0 := hz 5; have h6 : b2 = 0 := hz 6; have h7 : b3 = 0 := hz 7
+  have h8 : c0 = 0 := hz 8; have h9 : c1 = 0 := hz 9; have h10 : c2 = 0 := hz 10; have h11 : c3 = 0 := hz 11
+  simp [h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11]
+
+private theorem uBky34_128 (q v w : ℕ)
+    (vp : q < v + 16) (vl : v < q + 32) (wp : q < w + 16) (wl : w < q + 64)
+    (nw : w ≠ q + 32) (ne : w ≠ v) (lt : w < v + 32) (nl : v < w + 32)
+    (nv : v ≠ q) (nu : w ≠ q) :
+    Function.Injective (fun j : Fin 12 =>
+      ![q, q + 64, q + 32, q + 96, v, 64 + v, 32 + v, 96 + v,
+        w, 64 + w, 32 + w, 96 + w] j % 128) := by
+  intro i j h
+  fin_cases i <;> fin_cases j <;> simp at h ⊢ <;> omega
+
+private theorem grid32_34 {E L T V W N a b D G : F[X]} {v w : ℕ}
+    (en : E ≠ 0) (dl : L.natDegree = 64) (dt : T.natDegree = 32)
+    (dv : V.natDegree + E.natDegree = v) (dw : W.natDegree = w)
+    (dn : N.natDegree ≤ 16) (vn : V ≠ 0) (wn : W ≠ 0)
+    (vp : 2 * E.natDegree < v + 16) (vl : v < 2 * E.natDegree + 32)
+    (wp : 2 * E.natDegree < w + 16) (wl : w < 2 * E.natDegree + 64)
+    (nw : w ≠ 2 * E.natDegree + 32) (ne : w ≠ v) (lt : w < v + 32) (nl : v < w + 32)
+    (nv : v ≠ 2 * E.natDegree) (nu : w ≠ 2 * E.natDegree)
+    (da : a.natDegree = 0) (db : b.natDegree = 0) (dD : D.natDegree = 0) (dG : G.natDegree = 0)
+    {x0 x1 x2 x3 y0 y1 y2 y3 z0 z1 z2 z3 : F[X]}
+    (p0 : udn128 x0) (p1 : udn128 x1) (p2 : udn128 x2) (p3 : udn128 x3)
+    (p4 : udn128 y0) (p5 : udn128 y1) (p6 : udn128 y2) (p7 : udn128 y3)
+    (p8 : udn128 z0) (p9 : udn128 z1) (p10 : udn128 z2) (p11 : udn128 z3)
+    (eq : x0 * E ^ 2 + x1 * (L * E ^ 2) + x2 * (T * E ^ 2) + x3 * (L * T * E ^ 2) +
+          y0 * (V * E) + y1 * (L * (V * E)) +
+          y2 * (T * (V * E) + b * N * E ^ 2) +
+          y3 * (L * T * (V * E) + a * N * E ^ 2 + b * L * N * E ^ 2) +
+          z0 * W + z1 * (L * W) +
+          z2 * (T * W + G * N * E ^ 2) +
+          z3 * (L * T * W + D * N * E ^ 2 + G * L * N * E ^ 2) = 0) :
+    x0 = 0 ∧ x1 = 0 ∧ x2 = 0 ∧ x3 = 0 ∧
+    y0 = 0 ∧ y1 = 0 ∧ y2 = 0 ∧ y3 = 0 ∧
+    z0 = 0 ∧ z1 = 0 ∧ z2 = 0 ∧ z3 = 0 := by
+  have ln := ndne32 dl (by decide)
+  have tn := ndne32 dt (by decide)
+  have e2 := pow_ne_zero 2 en
+  have d0 : (E ^ 2).natDegree = 2 * E.natDegree := natDegree_pow E 2
+  have d1 : (L * E ^ 2).natDegree = 2 * E.natDegree + 64 := by rw [natDegree_mul ln e2, d0, dl]; omega
+  have d2 : (T * E ^ 2).natDegree = 2 * E.natDegree + 32 := by rw [natDegree_mul tn e2, d0, dt]; omega
+  have d3 : (L * T * E ^ 2).natDegree = 2 * E.natDegree + 96 := by
+    rw [natDegree_mul (mul_ne_zero ln tn) e2, natDegree_mul ln tn, d0, dl, dt]; omega
+  have d4 : (V * E).natDegree = v := by rw [natDegree_mul vn en]; omega
+  have d5 : (L * (V * E)).natDegree = 64 + v := by rw [natDegree_mul ln (mul_ne_zero vn en), dl, d4]
+  have nlow (c : F[X]) (hc : c.natDegree = 0) : (c * N * E ^ 2).natDegree ≤ 2 * E.natDegree + 16 :=
+    natDegree_mul_le.trans ((Nat.add_le_add natDegree_mul_le le_rfl).trans (by omega))
+  have lnlow (c : F[X]) (hc : c.natDegree = 0) : (c * L * N * E ^ 2).natDegree ≤ 2 * E.natDegree + 80 := by
+    have h1 : (c * L).natDegree ≤ 64 := natDegree_mul_le.trans (by omega)
+    have h2 : (c * L * N).natDegree ≤ 80 := natDegree_mul_le.trans (by omega)
+    exact natDegree_mul_le.trans (by rw [d0]; omega)
+  have d6 : (T * (V * E) + b * N * E ^ 2).natDegree = 32 + v := by
+    have h : (T * (V * E)).natDegree = 32 + v := by rw [natDegree_mul tn (mul_ne_zero vn en), dt, d4]
+    have := nlow b db
+    exact (natDegree_add_eq_left_of_natDegree_lt (by omega)).trans h
+  have d7 : (L * T * (V * E) + a * N * E ^ 2 + b * L * N * E ^ 2).natDegree = 96 + v := by
+    have h : (L * T * (V * E)).natDegree = 96 + v := by
+      rw [natDegree_mul (mul_ne_zero ln tn) (mul_ne_zero vn en), natDegree_mul ln tn, dl, dt, d4]
+    have h1 := nlow a da
+    have h2 := lnlow b db
+    have h3 : (L * T * (V * E) + a * N * E ^ 2).natDegree = 96 + v :=
+      (natDegree_add_eq_left_of_natDegree_lt (by omega)).trans h
+    exact (natDegree_add_eq_left_of_natDegree_lt (by omega)).trans h3
+  have d9 : (L * W).natDegree = 64 + w := by rw [natDegree_mul ln wn, dl, dw]
+  have d10 : (T * W + G * N * E ^ 2).natDegree = 32 + w := by
+    have h : (T * W).natDegree = 32 + w := by rw [natDegree_mul tn wn, dt, dw]
+    have := nlow G dG
+    exact (natDegree_add_eq_left_of_natDegree_lt (by omega)).trans h
+  have d11 : (L * T * W + D * N * E ^ 2 + G * L * N * E ^ 2).natDegree = 96 + w := by
+    have h : (L * T * W).natDegree = 96 + w := by
+      rw [natDegree_mul (mul_ne_zero ln tn) wn, natDegree_mul ln tn, dl, dt, dw]
+    have h1 := nlow D dD
+    have h2 := lnlow G dG
+    have h3 : (L * T * W + D * N * E ^ 2).natDegree = 96 + w :=
+      (natDegree_add_eq_left_of_natDegree_lt (by omega)).trans h
+    exact (natDegree_add_eq_left_of_natDegree_lt (by omega)).trans h3
+  let P : Fin 12 → F[X] := ![E ^ 2, L * E ^ 2, T * E ^ 2, L * T * E ^ 2,
+    V * E, L * (V * E), T * (V * E) + b * N * E ^ 2,
+    L * T * (V * E) + a * N * E ^ 2 + b * L * N * E ^ 2,
+    W, L * W, T * W + G * N * E ^ 2, L * T * W + D * N * E ^ 2 + G * L * N * E ^ 2]
+  have nn : ∀ j : Fin 12, P j ≠ 0 := by
+    intro j; fin_cases j
+    · exact e2
+    · exact mul_ne_zero ln e2
+    · exact mul_ne_zero tn e2
+    · exact mul_ne_zero (mul_ne_zero ln tn) e2
+    · exact mul_ne_zero vn en
+    · exact mul_ne_zero ln (mul_ne_zero vn en)
+    · exact ndne32 d6 (by omega)
+    · exact ndne32 d7 (by omega)
+    · exact wn
+    · exact mul_ne_zero ln wn
+    · exact ndne32 d10 (by omega)
+    · exact ndne32 d11 (by omega)
+  have degs : (fun j : Fin 12 => (P j).natDegree % 128) =
+      (fun j : Fin 12 => ![2 * E.natDegree, 2 * E.natDegree + 64, 2 * E.natDegree + 32,
+        2 * E.natDegree + 96, v, 64 + v, 32 + v, 96 + v,
+        w, 64 + w, 32 + w, 96 + w] j % 128) := by
+    funext j; fin_cases j <;> simp [P, d0, d1, d2, d3, d4, d5, d6, d7, dw, d9, d10, d11]
+  refine uAz8_12_128 p0 p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 P nn ?_ eq
+  rw [degs]
+  exact uBky34_128 (2 * E.natDegree) v w vp vl wp wl nw ne lt nl nv nu
+
+private theorem tri32_34 {E L T R V W N a b c d g h u j k m n t : F[X]} {v w : ℕ}
+    (en : E ≠ 0) (dl : L.natDegree = 64) (dt : T.natDegree = 32)
+    (dv : V.natDegree + E.natDegree = v) (dw : W.natDegree = w)
+    (dn : N.natDegree ≤ 16) (vn : V ≠ 0) (wn : W ≠ 0)
+    (vp : 2 * E.natDegree < v + 16) (vl : v < 2 * E.natDegree + 32)
+    (wp : 2 * E.natDegree < w + 16) (wl : w < 2 * E.natDegree + 64)
+    (nw : w ≠ 2 * E.natDegree + 32) (ne : w ≠ v) (lt : w < v + 32) (nl : v < w + 32)
+    (nv : v ≠ 2 * E.natDegree) (nu : w ≠ 2 * E.natDegree)
+    (da : a.natDegree = 0) (db : b.natDegree = 0) (dd : d.natDegree = 0) (dg : g.natDegree = 0)
+    (dh : h.natDegree = 0)
+    (pa : udn128 a) (pb : udn128 b) (pj : udn128 j) (pk : udn128 k) (pm : udn128 m)
+    (pn : udn128 n) (pc : udn128 c) (pd : udn128 d) (pg : udn128 g) (ph : udn128 h)
+    (pu : udn128 u) (pt : udn128 t)
+    (ll : L ^ 2 = T + j * L + k) (tt : T ^ 2 = N + m * T + n * L + t)
+    (rv : R = V + (a * L + b * T + c) * E)
+    (rw0 : R ^ 2 = W + h * (V * E) + (d * L + g * T + u) * E ^ 2)
+    {x0 x1 x2 x3 y0 y1 y2 y3 z0 z1 z2 z3 : F[X]}
+    (p0 : udn128 x0) (p1 : udn128 x1) (p2 : udn128 x2) (p3 : udn128 x3)
+    (p4 : udn128 y0) (p5 : udn128 y1) (p6 : udn128 y2) (p7 : udn128 y3)
+    (p8 : udn128 z0) (p9 : udn128 z1) (p10 : udn128 z2) (p11 : udn128 z3)
+    (eq : (x0 + x1 * L + x2 * T + x3 * L * T) * E ^ 2 +
+          (y0 + y1 * L + y2 * T + y3 * L * T) * R * E +
+          (z0 + z1 * L + z2 * T + z3 * L * T) * R ^ 2 = 0) :
+    x0 = 0 ∧ x1 = 0 ∧ x2 = 0 ∧ x3 = 0 ∧
+    y0 = 0 ∧ y1 = 0 ∧ y2 = 0 ∧ y3 = 0 ∧
+    z0 = 0 ∧ z1 = 0 ∧ z2 = 0 ∧ z3 = 0 := by
+  have dD : (d - a * h).natDegree = 0 := Nat.eq_zero_of_le_zero
+    ((natDegree_sub_le _ _).trans (max_le dd.le (natDegree_mul_le.trans (by omega))))
+  have dG : (g - b * h).natDegree = 0 := Nat.eq_zero_of_le_zero
+    ((natDegree_sub_le _ _).trans (max_le dg.le (natDegree_mul_le.trans (by omega))))
+  let B0 := a * y0 + d * z0; let C0 := b * y0 + g * z0
+  let B1 := a * y1 + d * z1; let C1 := b * y1 + g * z1
+  let B2 := a * y2 + d * z2; let C2 := b * y2 + g * z2
+  let B3 := a * y3 + d * z3; let C3 := b * y3 + g * z3
+  have pB0 : udn128 B0 := (pa.mul p4).add (pd.mul p8)
+  have pC0 : udn128 C0 := (pb.mul p4).add (pg.mul p8)
+  have pB1 : udn128 B1 := (pa.mul p5).add (pd.mul p9)
+  have pC1 : udn128 C1 := (pb.mul p5).add (pg.mul p9)
+  have pB2 : udn128 B2 := (pa.mul p6).add (pd.mul p10)
+  have pC2 : udn128 C2 := (pb.mul p6).add (pg.mul p10)
+  have pB3 : udn128 B3 := (pa.mul p7).add (pd.mul p11)
+  have pC3 : udn128 C3 := (pb.mul p7).add (pg.mul p11)
+  have A0 : udn128 (x0 + c * y0 + u * z0 + B1 * k + C2 * t + B3 * t + C3 * (n * k)) :=
+    (((((p0.add (pc.mul p4)).add (pu.mul p8)).add (pB1.mul pk)).add (pC2.mul pt)).add (pB3.mul pt)).add (pC3.mul (pn.mul pk))
+  have A1 : udn128 (x1 + c * y1 + u * z1 + B0 + B1 * j + C2 * n + B3 * n + C3 * (n * j + t)) :=
+    ((((((p1.add (pc.mul p5)).add (pu.mul p9)).add pB0).add (pB1.mul pj)).add (pC2.mul pn)).add (pB3.mul pn)).add (pC3.mul ((pn.mul pj).add pt))
+  have A2 : udn128 (x2 + c * y2 + u * z2 + C0 + B1 + C2 * m + B3 * (m + k) + C3 * n) :=
+    ((((((p2.add (pc.mul p6)).add (pu.mul p10)).add pC0).add pB1).add (pC2.mul pm)).add (pB3.mul (pm.add pk))).add (pC3.mul pn)
+  have A3 : udn128 (x3 + c * y3 + u * z3 + C1 + B2 + B3 * j + C3 * m) :=
+    (((((p3.add (pc.mul p7)).add (pu.mul p11)).add pC1).add pB2).add (pB3.mul pj)).add (pC3.mul pm)
+  have q := grid32_34 en dl dt dv dw dn vn wn vp vl wp wl nw ne lt nl nv nu da db dD dG
+    A0 A1 A2 A3 (p4.add (ph.mul p8)) (p5.add (ph.mul p9)) (p6.add (ph.mul p10)) (p7.add (ph.mul p11))
+    p8 p9 p10 p11 (by
+      rw [rw0, rv] at eq
+      unfold B0 C0 B1 C1 B2 C2 B3 C3
+      linear_combination eq - (B1 + C3 * n + B3 * T) * E ^ 2 * ll - (C2 + B3 + C3 * L) * E ^ 2 * tt)
+  obtain ⟨r0,r1,r2,r3,r4,r5,r6,r7,rfl,rfl,rfl,rfl⟩ := q
+  simp only [mul_zero, add_zero] at r4 r5 r6 r7
+  simp only [B0, C0, B1, C1, B2, C2, B3, C3, r4, r5, r6, r7, mul_zero, zero_mul, add_zero] at r0 r1 r2 r3
+  exact ⟨r0, r1, r2, r3, r4, r5, r6, r7, rfl, rfl, rfl, rfl⟩
+
+theorem uBAw34_128 {E L T R V W N a b c d g h u j k m n t : F[X]} {v w : ℕ}
+    (en : E ≠ 0) (dl : L.natDegree = 64) (dt : T.natDegree = 32)
+    (dv : V.natDegree + E.natDegree = v) (dw : W.natDegree = w)
+    (dn : N.natDegree ≤ 16) (vn : V ≠ 0) (wn : W ≠ 0)
+    (vp : 2 * E.natDegree < v + 16) (vl : v < 2 * E.natDegree + 32)
+    (wp : 2 * E.natDegree < w + 16) (wl : w < 2 * E.natDegree + 64)
+    (nw : w ≠ 2 * E.natDegree + 32) (ne : w ≠ v) (lt : w < v + 32) (nl : v < w + 32)
+    (nv : v ≠ 2 * E.natDegree) (nu : w ≠ 2 * E.natDegree)
+    (da : a.natDegree = 0) (db : b.natDegree = 0) (dd : d.natDegree = 0) (dg : g.natDegree = 0)
+    (dh : h.natDegree = 0)
+    (pa : udn128 a) (pb : udn128 b) (pj : udn128 j) (pk : udn128 k) (pm : udn128 m)
+    (pn : udn128 n) (pc : udn128 c) (pd : udn128 d) (pg : udn128 g) (ph : udn128 h)
+    (pu : udn128 u) (pt : udn128 t)
+    (ll : L ^ 2 = T + j * L + k) (tt : T ^ 2 = N + m * T + n * L + t)
+    (rv : R = V + (a * L + b * T + c) * E)
+    (rw0 : R ^ 2 = W + h * (V * E) + (d * L + g * T + u) * E ^ 2)
+    (x0 y0 z0 x1 y1 z1 x2 y2 z2 x3 y3 z3 : F[X])
+    (rel : x0 ^ 128 * E ^ 2 + y0 ^ 128 * R * E + z0 ^ 128 * R ^ 2 +
+           x1 ^ 128 * L * E ^ 2 + y1 ^ 128 * L * R * E + z1 ^ 128 * L * R ^ 2 +
+           x2 ^ 128 * L ^ 2 * E ^ 2 + y2 ^ 128 * L ^ 2 * R * E + z2 ^ 128 * L ^ 2 * R ^ 2 +
+           x3 ^ 128 * L ^ 3 * E ^ 2 + y3 ^ 128 * L ^ 3 * R * E + z3 ^ 128 * L ^ 3 * R ^ 2 = 0) :
+    x0 = 0 ∧ y0 = 0 ∧ z0 = 0 ∧ x1 = 0 ∧ y1 = 0 ∧ z1 = 0 ∧
+    x2 = 0 ∧ y2 = 0 ∧ z2 = 0 ∧ x3 = 0 ∧ y3 = 0 ∧ z3 = 0 := by
+  have pw := udn128.pow (F := F)
+  have l3 : L ^ 3 = L * T + j * T + (j * j + k) * L + j * k := by
+    linear_combination (L + j) * ll
+  have pjjk : udn128 (j * j + k) := (pj.mul pj).add pk
+  have pjk : udn128 (j * k) := pj.mul pk
+  have q := tri32_34 en dl dt dv dw dn vn wn vp vl wp wl nw ne lt nl nv nu da db dd dg dh
+    pa pb pj pk pm pn pc pd pg ph pu pt ll tt rv rw0
+    (((pw x0).add (pk.mul (pw x2))).add (pjk.mul (pw x3)))
+    (((pw x1).add (pj.mul (pw x2))).add (pjjk.mul (pw x3)))
+    ((pw x2).add (pj.mul (pw x3))) (pw x3)
+    (((pw y0).add (pk.mul (pw y2))).add (pjk.mul (pw y3)))
+    (((pw y1).add (pj.mul (pw y2))).add (pjjk.mul (pw y3)))
+    ((pw y2).add (pj.mul (pw y3))) (pw y3)
+    (((pw z0).add (pk.mul (pw z2))).add (pjk.mul (pw z3)))
+    (((pw z1).add (pj.mul (pw z2))).add (pjjk.mul (pw z3)))
+    ((pw z2).add (pj.mul (pw z3))) (pw z3) (by
+      rw [l3, ll] at rel
+      linear_combination rel)
+  obtain ⟨hx0,hx1,hx2,hx3,hy0,hy1,hy2,hy3,hz0,hz1,hz2,hz3⟩ := q
+  simp only [hx3, hy3, hz3, mul_zero, add_zero] at hx2 hy2 hz2 hx1 hy1 hz1 hx0 hy0 hz0
+  simp only [hx2, hy2, hz2, mul_zero, add_zero] at hx1 hy1 hz1 hx0 hy0 hz0
+  exact ⟨eq_zero_of_pow_eq_zero hx0, eq_zero_of_pow_eq_zero hy0, eq_zero_of_pow_eq_zero hz0,
+    eq_zero_of_pow_eq_zero hx1, eq_zero_of_pow_eq_zero hy1, eq_zero_of_pow_eq_zero hz1,
+    eq_zero_of_pow_eq_zero hx2, eq_zero_of_pow_eq_zero hy2, eq_zero_of_pow_eq_zero hz2,
+    eq_zero_of_pow_eq_zero hx3, eq_zero_of_pow_eq_zero hy3, eq_zero_of_pow_eq_zero hz3⟩
+
+theorem uAz7_76_34_128 [IsAlgClosed F] (η : BF64 →+* F) {e p : F[X]} (en : e ≠ 0)
+    (hi : p.natDegree < e.natDegree + 32)
+    (bad4 : p.natDegree ≠ e.natDegree + 4) (bad8 : p.natDegree ≠ e.natDegree + 8)
+    (bad16 : p.natDegree ≠ e.natDegree + 16)
+    (a0 b0 c0 a1 b1 c1 a2 b2 c2 a3 b3 c3 : F[X])
+    (rel : let L := linear η low5; let r := e * linear η high5 + p
+      a0 ^ 128 * e ^ 2 + b0 ^ 128 * r * e + c0 ^ 128 * r ^ 2 +
+      a1 ^ 128 * L * e ^ 2 + b1 ^ 128 * L * r * e + c1 ^ 128 * L * r ^ 2 +
+      a2 ^ 128 * L ^ 2 * e ^ 2 + b2 ^ 128 * L ^ 2 * r * e + c2 ^ 128 * L ^ 2 * r ^ 2 +
+      a3 ^ 128 * L ^ 3 * e ^ 2 + b3 ^ 128 * L ^ 3 * r * e + c3 ^ 128 * L ^ 3 * r ^ 2 = 0) :
+    a0 = 0 ∧ b0 = 0 ∧ c0 = 0 ∧ a1 = 0 ∧ b1 = 0 ∧ c1 = 0 ∧
+    a2 = 0 ∧ b2 = 0 ∧ c2 = 0 ∧ a3 = 0 ∧ b3 = 0 ∧ c3 = 0 := by
+  obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,dt,dv0,dw0,dn,Hq⟩:=uASq_128 η
+  obtain ⟨an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,Hq⟩:=Hq
+  obtain ⟨ll,tt,rr,ss,_⟩:=Hq
+  let L := linear η low5; let R := e * linear η high5 + p
+  have dl : L.natDegree = 64 := udv η low5 6 unQ.1 unQ.2
+  let V := e * V₀ + p; let W := e ^ 2 * W₀ + p ^ 2 - h * p * e
+  let v := max 16 (p.natDegree - e.natDegree)
+  let w := max 8 (2 * p.natDegree - 2 * e.natDegree)
+  have dv : V.natDegree = e.natDegree + v := by
+    have j := natDegree_mul en (ndne32 dv0 (by decide))
+    unfold V v
+    by_cases a : p.natDegree < e.natDegree + 16
+    · rw [natDegree_add_eq_left_of_natDegree_lt (by omega)]; omega
+    · rw [natDegree_add_eq_right_of_natDegree_lt (by omega)]; omega
+  have dw : W.natDegree = 2 * e.natDegree + w := by
+    have j := natDegree_mul (pow_ne_zero 2 en) (ndne32 dw0 (by decide))
+    rw [natDegree_pow] at j
+    have d0 := natDegree_pow p 2
+    have low := (natDegree_mul_le (p := h * p) (q := e)).trans (Nat.add_le_add natDegree_mul_le le_rfl)
+    have x : (e ^ 2 * W₀ + p ^ 2).natDegree = 2 * e.natDegree + w := by
+      unfold w
+      by_cases a : p.natDegree < e.natDegree + 4
+      · rw [natDegree_add_eq_left_of_natDegree_lt (by omega)]; omega
+      · rw [natDegree_add_eq_right_of_natDegree_lt (by omega)]; omega
+    unfold W; unfold w at *
+    rw [natDegree_sub_eq_left_of_natDegree_lt (by omega)]; omega
+  have vn := ndne32 dv (by unfold v; omega)
+  have wn := ndne32 dw (by unfold w; omega)
+  have rv : R = V + (a * L + b * T + c) * e := by unfold R V L; rw [rr]; ring
+  have rw0 : R ^ 2 = W + h * (V * e) + (d * L + g * T + u) * e ^ 2 := by
+    unfold R W V L; rw [add_pow_char _ _ 2, mul_pow, ss]; ring
+  exact uBAw34_128 en dl dt (V := V) (W := W) (v := 2 * e.natDegree + v) (w := 2 * e.natDegree + w)
+    (by omega) dw dn vn wn
+    (by unfold v; omega) (by unfold v; omega) (by unfold w; omega) (by unfold w; omega)
+    (by unfold w; omega) (by unfold v w; omega) (by unfold v w; omega) (by unfold v w; omega)
+    (by unfold v; omega) (by unfold w; omega)
+    da db dd dg dh pa pb pj pk pm pn pc pd pg ph pu pt ll tt rv rw0
+    a0 b0 c0 a1 b1 c1 a2 b2 c2 a3 b3 c3 rel
+
+theorem uAuI76_34_128 [IsAlgClosed F] (η : BF64 →+* F) {e p : F[X]} (en : e ≠ 0)
+    (he : 0 < e.natDegree) (gap : p.natDegree = e.natDegree + 4)
+    (a0 b0 c0 a1 b1 c1 a2 b2 c2 a3 b3 c3 : F[X])
+    (rel : let L := linear η low5; let r := e * linear η high5 + p
+      a0 ^ 128 * e ^ 2 + b0 ^ 128 * r * e + c0 ^ 128 * r ^ 2 +
+      a1 ^ 128 * L * e ^ 2 + b1 ^ 128 * L * r * e + c1 ^ 128 * L * r ^ 2 +
+      a2 ^ 128 * L ^ 2 * e ^ 2 + b2 ^ 128 * L ^ 2 * r * e + c2 ^ 128 * L ^ 2 * r ^ 2 +
+      a3 ^ 128 * L ^ 3 * e ^ 2 + b3 ^ 128 * L ^ 3 * r * e + c3 ^ 128 * L ^ 3 * r ^ 2 = 0) :
+    a0 = 0 ∧ b0 = 0 ∧ c0 = 0 ∧ a1 = 0 ∧ b1 = 0 ∧ c1 = 0 ∧
+    a2 = 0 ∧ b2 = 0 ∧ c2 = 0 ∧ a3 = 0 ∧ b3 = 0 ∧ c3 = 0 := by
+  obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,dt,dv0,dw0,dn,Hq⟩:=uASq_128 η
+  obtain ⟨an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,Hq⟩:=Hq
+  obtain ⟨ll,tt,rr,ss,_,_,w₀,_,_,_,_,_,_,_,_,_,_,h₀,_⟩:=Hq
+  let L := linear η low5; let R := e * linear η high5 + p
+  have dl : L.natDegree = 64 := udv η low5 6 unQ.1 unQ.2
+  let V := e * V₀ + p; let W := e ^ 2 * W₀ + p ^ 2 - h * p * e
+  have nz : V₀ ≠ 0 := by intro z; rw [z, natDegree_zero] at dv0; omega
+  have dv : V.natDegree = e.natDegree + 16 := by
+    have k := natDegree_mul en nz; unfold V
+    rw [natDegree_add_eq_left_of_natDegree_lt (by omega)]; omega
+  have wlo : 2 * e.natDegree < W.natDegree := by
+    unfold W; rw [w₀, h₀]; exact uBko_128 η he gap.le
+  have whi : W.natDegree ≤ 2 * e.natDegree + 8 := by
+    apply (natDegree_sub_le _ _).trans
+    refine max_le ((natDegree_add_le _ _).trans (max_le
+      (natDegree_mul_le.trans (by rw [natDegree_pow]; omega)) (by rw [natDegree_pow]; omega))) ?_
+    exact natDegree_mul_le.trans ((Nat.add_le_add natDegree_mul_le le_rfl).trans (by omega))
+  have vn := ndne32 dv (by omega)
+  have wn := ndne32 (rfl : W.natDegree = W.natDegree) (by omega)
+  have rv : R = V + (a * L + b * T + c) * e := by unfold R V L; rw [rr]; ring
+  have rw0 : R ^ 2 = W + h * (V * e) + (d * L + g * T + u) * e ^ 2 := by
+    unfold R W V L; rw [add_pow_char _ _ 2, mul_pow, ss]; ring
+  exact uBAw34_128 en dl dt (V := V) (W := W) (v := 2 * e.natDegree + 16) (w := W.natDegree)
+    (by omega) rfl dn vn wn
+    (by omega) (by omega) (by omega) (by omega)
+    (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
+    da db dd dg dh pa pb pj pk pm pn pc pd pg ph pu pt ll tt rv rw0
+    a0 b0 c0 a1 b1 c1 a2 b2 c2 a3 b3 c3 rel
+
+theorem uDPm76_34_128 [IsAlgClosed F] (η : BF64 →+* F) {e p : F[X]} (en : e ≠ 0) (cop : IsCoprime p e)
+    (he : 0 < e.natDegree) (gap : p.natDegree = e.natDegree + 8) :
+    (∀ a0 b0 c0 a1 b1 c1 a2 b2 c2 a3 b3 c3 : F[X],
+      let L := linear η low5; let r := e * linear η high5 + p
+      a0 ^ 128 * e ^ 2 + b0 ^ 128 * r * e + c0 ^ 128 * r ^ 2 +
+      a1 ^ 128 * L * e ^ 2 + b1 ^ 128 * L * r * e + c1 ^ 128 * L * r ^ 2 +
+      a2 ^ 128 * L ^ 2 * e ^ 2 + b2 ^ 128 * L ^ 2 * r * e + c2 ^ 128 * L ^ 2 * r ^ 2 +
+      a3 ^ 128 * L ^ 3 * e ^ 2 + b3 ^ 128 * L ^ 3 * r * e + c3 ^ 128 * L ^ 3 * r ^ 2 = 0 →
+      a0 = 0 ∧ b0 = 0 ∧ c0 = 0 ∧ a1 = 0 ∧ b1 = 0 ∧ c1 = 0 ∧
+      a2 = 0 ∧ b2 = 0 ∧ c2 = 0 ∧ a3 = 0 ∧ b3 = 0 ∧ c3 = 0) ∨
+    (∀ a₀ a₁ a₂ a₃ b₀ b₁ b₂ b₃ : F[X],
+      let L := linear η low5; let r := e * linear η high5 + p
+      a₀ ^ 128 * e ^ 3 + a₁ ^ 128 * r * e ^ 2 + a₂ ^ 128 * r ^ 2 * e + a₃ ^ 128 * r ^ 3 +
+        b₀ ^ 128 * L * e ^ 3 + b₁ ^ 128 * L * r * e ^ 2 + b₂ ^ 128 * L * r ^ 2 * e + b₃ ^ 128 * L * r ^ 3 = 0 →
+      a₀ = 0 ∧ a₁ = 0 ∧ a₂ = 0 ∧ a₃ = 0 ∧ b₀ = 0 ∧ b₁ = 0 ∧ b₂ = 0 ∧ b₃ = 0) := by
+  obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,dt,dv0,dw0,dn,Hq⟩:=uASq_128 η
+  obtain ⟨an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,Hq⟩:=Hq
+  obtain ⟨ll,tt,rr,ss,eT,eV,eW,eN,ea,eb,ej,ek,em,en0,ec,ed,eg,eh,eu,et⟩:=Hq
+  let L := linear η low5; let R := e * linear η high5 + p
+  have dl : L.natDegree = 64 := udv η low5 6 unQ.1 unQ.2
+  have dj : j.natDegree = 0 := by rw [ej]; exact natDegree_C _
+  let V := e * V₀ + p
+  have dv : V.natDegree = e.natDegree + 16 := by
+    have z := natDegree_mul en (ndne32 dv0 (by decide))
+    unfold V; rw [natDegree_add_eq_left_of_natDegree_lt (by omega)]; omega
+  have vn := ndne32 dv (by omega)
+  let W₁ := e ^ 2 * W₀ + p ^ 2 - h * p * e
+  have dw1 : W₁.natDegree ≤ 2 * e.natDegree + 16 := by
+    have a1 : (e ^ 2 * W₀).natDegree ≤ 2 * e.natDegree + 16 := natDegree_mul_le.trans (by rw [natDegree_pow]; omega)
+    have a2 : (p ^ 2).natDegree ≤ 2 * e.natDegree + 16 := by rw [natDegree_pow]; omega
+    have a3 : (h * p * e).natDegree ≤ 2 * e.natDegree + 16 :=
+      natDegree_mul_le.trans ((Nat.add_le_add natDegree_mul_le le_rfl).trans (by omega))
+    unfold W₁; exact (natDegree_sub_le _ _).trans (max_le ((natDegree_add_le _ _).trans (max_le a1 a2)) a3)
+  have dve : (V * e).natDegree = 2 * e.natDegree + 16 := by rw [natDegree_mul vn en, dv]; omega
+  have de2 : (e ^ 2).natDegree = 2 * e.natDegree := natDegree_pow e 2
+  obtain ⟨B,J,dB,dJ,wle,wnv,wne⟩ := uAt5_32 W₁ (V * e) (e ^ 2) (by omega) (by omega) (by omega)
+  let W := W₁ - B * (V * e) - J * e ^ 2
+  have wle' : W.natDegree ≤ W₁.natDegree := wle
+  have wnv' : W.natDegree ≠ (V * e).natDegree := wnv
+  have wne' : W.natDegree ≠ (e ^ 2).natDegree := wne
+  have pv : V = e * linear η coV32 + p := by unfold V; rw [eV]
+  have pw : W = e ^ 2 * linear η coW32 + p ^ 2 - C (η coh32) * p * e - B * (V * e) - J * e ^ 2 := by
+    unfold W W₁; rw [eW, eh]
+  have low := low8_128 η he cop dB dJ V W pv pw
+  have wn : W ≠ 0 := by intro wz; rw [wz, natDegree_zero] at low; omega
+  have rv : R = V + (a * L + b * T + c) * e := by unfold V L R; rw [rr]; ring
+  have rw0 : R ^ 2 = W + (h + B) * (V * e) + (d * L + g * T + (u + J)) * e ^ 2 := by
+    unfold W W₁ V L R; rw [add_pow_char _ _ 2, mul_pow, ss]; ring
+  have ph' : udn128 (h + B) := ph.add (u6g_128 dB)
+  have pu' : udn128 (u + J) := pu.add (u6g_128 dJ)
+  have dh' : (h + B).natDegree = 0 := Nat.eq_zero_of_le_zero ((natDegree_add_le _ _).trans (max_le dh.le dB.le))
+  by_cases big : 2 * e.natDegree < W.natDegree + 16
+  · left
+    exact uBAw34_128 en dl dt (V := V) (W := W) rfl rfl dn vn wn (by omega) (by omega) big
+      (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
+      da db dd dg dh' pa pb pj pk pm pn pc pd pg ph' pu' pt ll tt rv rw0
   · right
     have D : b * (h + B) - g ≠ 0 := by
       intro z

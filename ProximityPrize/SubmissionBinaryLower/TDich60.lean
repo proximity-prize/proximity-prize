@@ -1676,12 +1676,12 @@ lemma unb {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  intro r w δ
  obtain ⟨hr,_,hK_lo,_,_,_,hδ01,_,_,_⟩:=uod pr
  have hz0:n.secondDenominator=0:=by
-  rcases pr.coprime_second with h | h<;>omega
+  rcases pr.coprime_second with h | h<;>lia
  have huf:=pr.cross_upper_first
  have hyd:=pr.first_denominator_nonneg
- have huG:n.secondNumerator≤n.firstNumerator:=by omega
+ have huG:n.secondNumerator≤n.firstNumerator:=by lia
  have ho:=pr.uiX
- have hr2G:2*n.secondNumerator-δ≤r:=by dsimp only[δ];omega
+ have hr2G:2*n.secondNumerator-δ≤r:=by dsimp only[δ];lia
  have hw_le:w≤r:=by
   by_contra hgt
   push Not at hgt
@@ -1693,12 +1693,12 @@ lemma unb {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   have hm:=pr.middle_lower
   have htri_p:=pr.polar_triangle
   have hpol':n.polarOrder=n.leading+2*n.secondNumerator-2*w:=by
-   rw[hpol];dsimp only[w];omega
+   rw[hpol];dsimp only[w];lia
   have hsh:n.shiftedRoot=n.firstCoefficient+n.firstNumerator+n.crossPolynomial-w:=by
-   dsimp only[w];omega
+   dsimp only[w];lia
   have:min n.determinantRoot n.shiftedRoot≤n.polarOrder:=htri_p
   dsimp only[δ] at hδ01 hK_lo hr2G ⊢
-  omega
+  lia
  exact ⟨huG,hr2G,hw_le⟩
 lemma ukb {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (pr:TerminalPointRows kind n) (hG:0<n.secondNumerator)
@@ -1746,54 +1746,54 @@ lemma uwK {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    0<n.leading+2*n.secondNumerator-w-r ∧
    0<n.secondNumerator+n.firstDenominator-n.crossPolynomial)):=by
  intro r w δ v
- have hG:0<n.secondNumerator:=by omega
+ have hG:0<n.secondNumerator:=by lia
  have hC:n.crossPolynomial<n.secondNumerator:=by
   by_contra hge
   push Not at hge
   have hwle:=(unb pr hG hge).2.2
-  omega
+  lia
  obtain ⟨huC,hθr,hr0,hLS,_⟩:=ukb pr hG hC
  obtain ⟨hr,_,hK_lo,_,_,_,hδ01,hv01,hv1,_⟩:=uod pr
  have hpol:=pr.polar_eq
  have hw_eq:=pr.w_eq
  have hphi:=pr.phi_eq
  have hpol':n.polarOrder=n.leading+2*n.secondNumerator-2*w:=by
-  rw[hpol];dsimp only[w];omega
- have hsh:n.shiftedRoot=r-w:=by dsimp only[w];omega
+  rw[hpol];dsimp only[w];lia
+ have hsh:n.shiftedRoot=r-w:=by dsimp only[w];lia
  have htri_p:=pr.polar_triangle
  have htri_s:=pr.shift_triangle
  refine ⟨hC,huC,hθr,hr0, ?_⟩
  by_cases hmain:w=2*n.secondNumerator+n.leading-r
  ·left
   have ha0:=pr.leading_nonneg
-  have hw9:9≤w:=by omega
+  have hw9:9≤w:=by lia
   have hloss:n.shiftedLoss=2*w-r:=by
-   have h1:=pr.loss;dsimp only[w];omega
+   have h1:=pr.loss;dsimp only[w];lia
   have hm_ge:w-δ≤n.effectivePole:=by
    have hsc:=pr.shift_cap
    rw[hloss,hθr] at hsc
    dsimp only[δ] at hδ01 ⊢
-   omega
+   lia
   have hhp_gt:n.halfPole>n.wronskianOrder-n.effectivePole:=by
    unfold TerminalPointNumbers.halfPole
    dsimp only[δ] at hδ01 hm_ge ⊢
-   omega
+   lia
   have hpe:=pr.polar_exact hhp_gt
   have hm_eq:n.effectivePole=w-δ:=by
    dsimp only[w,δ] at hmain hm_ge hδ01 ⊢
-   omega
+   lia
   have hw_2r:w≤2*r+δ-4*v:=by
    have hcap:=pr.effective_pole_cap
    rcases hv01 with hv0 | hv1'
-   ·omega
+   ·lia
    ·have ⟨hδ0,_,_,_,h3cap⟩:=hv1 hv1'
-    omega
+    lia
   have h2K:w-3*δ≤2*n.determinantRoot:=by
    have hdl:=pr.determinant_lower
    have hdet:=pr.det_eq
    unfold TerminalPointNumbers.halfPole at hdl
    dsimp only[δ] at hm_eq ⊢
-   omega
+   lia
   have h2K_odd:δ=0→w % 2=1→w+1≤2*n.determinantRoot:=by
    intro hδ0 hodd
    have hdl:=pr.determinant_lower
@@ -1801,7 +1801,7 @@ lemma uwK {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    unfold TerminalPointNumbers.halfPole at hdl
    dsimp only[δ] at hδ0 hm_eq
    rw[hδ0,hm_eq] at hdl
-   omega
+   lia
   have h5w:5*w≤4*n.secondNumerator+4*r-2*n.finalSource+5*δ+2:=by
    have hmp:=pr.middle_plane
    have hcf:=pr.umD
@@ -1812,31 +1812,31 @@ lemma uwK {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    have h4pb:4*n.middlePayment δ≤2*r-n.effectivePole+2:=by
     unfold TerminalPointNumbers.middlePayment TerminalPointNumbers.halfPole
     dsimp only[δ] at hml ⊢
-    omega
+    lia
    dsimp only[w,r,δ] at hmp h4pb hm_eq ⊢
-   omega
+   lia
   exact ⟨hmain,hm_eq,hw_2r,h2K,h5w,h2K_odd⟩
  ·right
   have hK_eq_sh:n.determinantRoot=r-w:=by
    have:min n.determinantRoot n.shiftedRoot≤n.polarOrder:=htri_p
    have:min n.determinantRoot n.polarOrder≤n.shiftedRoot:=htri_s
-   omega
-  have hδ1:δ=1:=by omega
-  have hw_r1:w=r+1:=by omega
-  have hK_m1:n.determinantRoot = -1:=by omega
+   lia
+  have hδ1:δ=1:=by lia
+  have hw_r1:w=r+1:=by lia
+  have hK_m1:n.determinantRoot = -1:=by lia
   have hv0:v=0:=by
    rcases hv01 with h | h
    ·exact h
-   ·have:=(hv1 h).1;omega
+   ·have:=(hv1 h).1;lia
   have hLF_pos:0<n.leading+2*n.secondNumerator-w-r:=by
    have:min n.determinantRoot n.shiftedRoot≤n.polarOrder:=htri_p
-   omega
+   lia
   have hr_le1:r≤1:=by
    have hkind_oz:kind = .one∨kind = .zero:=by
     cases kind<;>simp_all [δ,TerminalSiteKind.lowAllowance]
    have hres:0≤11+n.leading+n.finalSource+4*n.resultantDirection:=by
     rcases hkind_oz with hk | hk
-    ·have:=pr.one_resultant hk;omega
+    ·have:=pr.one_resultant hk;lia
     ·exact pr.zero_resultant hk
    have hS:=pr.S_eq
    have hdet:=pr.det_eq
@@ -1846,7 +1846,7 @@ lemma uwK {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    have he:=pr.second_source_simple
    have hC0:=pr.cross_polynomial_nonneg
    dsimp only[δ] at hδ1
-   omega
+   lia
   exact ⟨hδ1,hv0,hw_r1,hK_m1,hr_le1,hLF_pos,hLS⟩
 section GlobalBridge
 local notation "K" => BinaryIRSProfile.Field
@@ -1994,7 +1994,7 @@ lemma uAX3
 lemma utx (data:A.TerminalData B r)
   (bn:D.gj 1≠0) (qn:q≠0)
   (q2:q^2=(D.gj 2*D.gj 1).derivative)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<525072):
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<527182):
   spatialDegree (ext (planeMap (A.secondG B)))=524288+(B.den.natDegree:ℤ) ∧
   2*spatialDegree (ext A.terminalK)=spatialDegree (udG p q r) ∧
   spatialDegree (ext (A.terminalY B))=((alphaY (C A.eta) B.num B.den).natDegree:ℤ) ∧
@@ -2079,54 +2079,54 @@ lemma uAnQ {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    0<n.leading+2*n.secondNumerator-w-r ∧
    0<n.secondNumerator+n.firstDenominator-n.crossPolynomial)):=by
  intro r w δ v
- have hG:0<n.secondNumerator:=by omega
+ have hG:0<n.secondNumerator:=by lia
  have hC:n.crossPolynomial<n.secondNumerator:=by
   by_contra hge
   push Not at hge
   have hwle:=(unb pr hG hge).2.2
-  omega
+  lia
  obtain ⟨huC,hθr,hr0,hLS,_⟩:=ukb pr hG hC
  obtain ⟨hr,_,hK_lo,_,_,_,hδ01,hv01,hv1,_⟩:=uod pr
  have hpol:=pr.polar_eq
  have hw_eq:=pr.w_eq
  have hphi:=pr.phi_eq
  have hpol':n.polarOrder=n.leading+2*n.secondNumerator-2*w:=by
-  rw[hpol];dsimp only[w];omega
- have hsh:n.shiftedRoot=r-w:=by dsimp only[w];omega
+  rw[hpol];dsimp only[w];lia
+ have hsh:n.shiftedRoot=r-w:=by dsimp only[w];lia
  have htri_p:=pr.polar_triangle
  have htri_s:=pr.shift_triangle
  refine ⟨hC,huC,hθr,hr0, ?_⟩
  by_cases hmain:w=2*n.secondNumerator+n.leading-r
  ·left
   have ha0:=pr.leading_nonneg
-  have hw9:5≤w:=by omega
+  have hw9:5≤w:=by lia
   have hloss:n.shiftedLoss=2*w-r:=by
-   have h1:=pr.loss;dsimp only[w];omega
+   have h1:=pr.loss;dsimp only[w];lia
   have hm_ge:w-δ≤n.effectivePole:=by
    have hsc:=pr.shift_cap
    rw[hloss,hθr] at hsc
    dsimp only[δ] at hδ01 ⊢
-   omega
+   lia
   have hhp_gt:n.halfPole>n.wronskianOrder-n.effectivePole:=by
    unfold TerminalPointNumbers.halfPole
    dsimp only[δ] at hδ01 hm_ge ⊢
-   omega
+   lia
   have hpe:=pr.polar_exact hhp_gt
   have hm_eq:n.effectivePole=w-δ:=by
    dsimp only[w,δ] at hmain hm_ge hδ01 ⊢
-   omega
+   lia
   have hw_2r:w≤2*r+δ-4*v:=by
    have hcap:=pr.effective_pole_cap
    rcases hv01 with hv0 | hv1'
-   ·omega
+   ·lia
    ·have ⟨hδ0,_,_,_,h3cap⟩:=hv1 hv1'
-    omega
+    lia
   have h2K:w-3*δ≤2*n.determinantRoot:=by
    have hdl:=pr.determinant_lower
    have hdet:=pr.det_eq
    unfold TerminalPointNumbers.halfPole at hdl
    dsimp only[δ] at hm_eq ⊢
-   omega
+   lia
   have h2K_odd:δ=0→w % 2=1→w+1≤2*n.determinantRoot:=by
    intro hδ0 hodd
    have hdl:=pr.determinant_lower
@@ -2134,7 +2134,7 @@ lemma uAnQ {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    unfold TerminalPointNumbers.halfPole at hdl
    dsimp only[δ] at hδ0 hm_eq
    rw[hδ0,hm_eq] at hdl
-   omega
+   lia
   have h5w:5*w≤4*n.secondNumerator+4*r-2*n.finalSource+5*δ+2:=by
    have hmp:=pr.middle_plane
    have hcf:=pr.umD
@@ -2145,31 +2145,31 @@ lemma uAnQ {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    have h4pb:4*n.middlePayment δ≤2*r-n.effectivePole+2:=by
     unfold TerminalPointNumbers.middlePayment TerminalPointNumbers.halfPole
     dsimp only[δ] at hml ⊢
-    omega
+    lia
    dsimp only[w,r,δ] at hmp h4pb hm_eq ⊢
-   omega
+   lia
   exact ⟨hmain,hm_eq,hw_2r,h2K,h5w,h2K_odd⟩
  ·right
   have hK_eq_sh:n.determinantRoot=r-w:=by
    have:min n.determinantRoot n.shiftedRoot≤n.polarOrder:=htri_p
    have:min n.determinantRoot n.polarOrder≤n.shiftedRoot:=htri_s
-   omega
-  have hδ1:δ=1:=by omega
-  have hw_r1:w=r+1:=by omega
-  have hK_m1:n.determinantRoot = -1:=by omega
+   lia
+  have hδ1:δ=1:=by lia
+  have hw_r1:w=r+1:=by lia
+  have hK_m1:n.determinantRoot = -1:=by lia
   have hv0:v=0:=by
    rcases hv01 with h | h
    ·exact h
-   ·have:=(hv1 h).1;omega
+   ·have:=(hv1 h).1;lia
   have hLF_pos:0<n.leading+2*n.secondNumerator-w-r:=by
    have:min n.determinantRoot n.shiftedRoot≤n.polarOrder:=htri_p
-   omega
+   lia
   have hr_le1:r≤1:=by
    have hkind_oz:kind = .one∨kind = .zero:=by
     cases kind<;>simp_all [δ,TerminalSiteKind.lowAllowance]
    have hres:0≤11+n.leading+n.finalSource+4*n.resultantDirection:=by
     rcases hkind_oz with hk | hk
-    ·have:=pr.one_resultant hk;omega
+    ·have:=pr.one_resultant hk;lia
     ·exact pr.zero_resultant hk
    have hS:=pr.S_eq
    have hdet:=pr.det_eq
@@ -2179,7 +2179,7 @@ lemma uAnQ {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    have he:=pr.second_source_simple
    have hC0:=pr.cross_polynomial_nonneg
    dsimp only[δ] at hδ1
-   omega
+   lia
   exact ⟨hδ1,hv0,hw_r1,hK_m1,hr_le1,hLF_pos,hLS⟩
 end
 end ProximityPrize.SubmissionBinaryLower.ube

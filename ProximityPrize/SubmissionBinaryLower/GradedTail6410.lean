@@ -34,45 +34,45 @@ open uAnl (sum6)
 open scoped BigOperators
 set_option maxRecDepth 6200
 set_option maxHeartbeats 2000000
-abbrev mG:ℕ:=15742
-abbrev sG:ℕ:=2350
-abbrev dG:ℕ:=22797
-abbrev WG:ℕ:=23905101449
-abbrev seedG (q:ℕ):ℕ:=238429084*q
+abbrev mG:ℕ:=15672
+abbrev sG:ℕ:=2342
+abbrev dG:ℕ:=22703
+abbrev WG:ℕ:=23806347407
+abbrev seedG (q:ℕ):ℕ:=236266584*q
 def ordinaryG (q k:ℕ):ℕ:=
  ∑ j∈Finset.range k,(k-j)*(seedG q+1-q*j)
 def colsG (q:ℕ):ℕ:=
  ∑ j∈Finset.range (dG+1),(WG+1-1048575*j)*(seedG q+1-q*j)
 def tailFeeG (q:ℕ):ℕ:=
- 2762425*(2*(seedG q-q*mG+1))+6505510875*(40*q)
+ 2743653*(2*(seedG q-q*mG+1))+6439353591*(40*q)
 theorem select {I:Type*} [DecidableEq I] (E₀ F₀ B₀:Finset I)
-  (big:558078≤2*E₀.card+F₀.card+6*B₀.card):
+  (big:565008≤2*E₀.card+F₀.card+6*B₀.card):
   ∃ (E F B:Finset I) (half:ℕ),E⊆E₀∧F⊆F₀∧B⊆B₀ ∧
    F.card=2*half ∧
-   ((E.card+half+3*B.card=279039)∨(E.card=0∧half=0∧B.card=93013)):=by
- by_cases hB:93013≤B₀.card
+   ((E.card+half+3*B.card=282504)∨(E.card=0∧half=0∧B.card=94168)):=by
+ by_cases hB:94168≤B₀.card
  ·obtain ⟨B,bs,bc⟩:=Finset.exists_subset_card_eq hB
   exact ⟨∅, ∅,B,0,Finset.empty_subset _,Finset.empty_subset _,bs,rfl,Or.inr ⟨rfl,rfl,bc⟩⟩
  ·let b:=B₀.card
-  let e:=min E₀.card (279039-3*b)
-  let h:=279039-3*b-e
+  let e:=min E₀.card (282504-3*b)
+  let h:=282504-3*b-e
   have f:2*h≤ F₀.card:=by
    unfold h e b
    omega
-  obtain ⟨E,es,ec⟩:=Finset.exists_subset_card_eq (min_le_left E₀.card (279039-3*b))
+  obtain ⟨E,es,ec⟩:=Finset.exists_subset_card_eq (min_le_left E₀.card (282504-3*b))
   obtain ⟨F,fs,fc⟩:=Finset.exists_subset_card_eq f
   refine ⟨E,F,B₀,h,es,fs,subset_rfl,fc,Or.inl ?_⟩
   rw[ec]
   unfold h e b
   omega
 def tailDepth {I:Type*} [DecidableEq I] (E:Finset I) (i:I):ℕ:=
- if i∈E then 2350 else 1175
+ if i∈E then 2342 else 1171
 def degreeCap {I:Type*} [DecidableEq I] (E:Finset I) (i:I):ℕ:=
  if i∈E then 2 else 4
 def primary {I:Type*} [DecidableEq I] (E F B:Finset I) (i:I):ℕ:=
- mG+(if i∈E∪F then tailDepth E i else 0)+(if i∈B then 7050 else 0)
-private theorem full_sum:(∑ l:Fin 2350,(2350-l.val))=2762425:=by decide +kernel
-private theorem half_sum:(∑ l:Fin 1175,(1175-l.val))=690900:=by decide +kernel
+ mG+(if i∈E∪F then tailDepth E i else 0)+(if i∈B then 7026 else 0)
+private theorem full_sum:(∑ l:Fin 2342,(2342-l.val))=2743653:=by decide +kernel
+private theorem half_sum:(∑ l:Fin 1171,(1171-l.val))=686206:=by decide +kernel
 private theorem ord_exact (q k:ℕ) (hq:q=1∨q=2) (hk:k≤40000) (val:ℤ)
   (hval:6*val=6*(k:ℤ)*(k:ℤ)*((seedG q+1:ℕ):ℤ) -
     3*(k:ℤ)*((k:ℤ)-1)*((k:ℤ)*(q:ℤ)+((seedG q+1:ℕ):ℤ)) +
@@ -88,7 +88,7 @@ private theorem ord_exact (q k:ℕ) (hq:q=1∨q=2) (hk:k≤40000) (val:ℤ)
   ring
  omega
 private theorem cols_exact (q:ℕ) (hq:q=1∨q=2):
-  (colsG q:ℤ)=64970487848559873964650*(q:ℤ)-272502654486375*(q-1):=by
+  (colsG q:ℤ)=63850391066716991549472*(q:ℤ)-270255890101032*(q-1):=by
  have w (j:ℕ) (h:j< dG+1):1048575*j≤ WG+1:=by unfold dG WG at *;omega
  have fit (j:ℕ) (h:j< dG+1):q*j≤ seedG q+1:=by unfold dG seedG at *;rcases hq with rfl|rfl<;>omega
  have a:=sum6 (dG+1) (WG+1) 1048575 (seedG q+1) q w fit
@@ -96,27 +96,27 @@ private theorem cols_exact (q:ℕ) (hq:q=1∨q=2):
  generalize (colsG q:ℤ)=v at a ⊢
  rcases hq with rfl|rfl<;>norm_num[dG,WG,seedG] at a ⊢<;>omega
 private theorem base_order (q:ℕ) (hq:q=1∨q=2):
-  (ordinaryG q mG:ℤ)=29543849516941214*(q:ℤ)-123913153*(q-1):=
+  (ordinaryG q mG:ℤ)=29016114941565584*(q:ℤ)-122813628*(q-1):=
  ord_exact q mG hq (by decide) _ (by rcases hq with rfl|rfl<;>norm_num[mG,seedG])
 private theorem uCXT (q:ℕ) (hq:q=1∨q=2):
-  (ordinaryG q 16917:ℤ)=34118610466672039*(q:ℤ)-143100903*(q-1):=
- ord_exact q 16917 hq (by decide) _ (by rcases hq with rfl|rfl<;>norm_num[seedG])
+  (ordinaryG q 16843:ℤ)=33514031248005366*(q:ℤ)-141851746*(q-1):=
+ ord_exact q 16843 hq (by decide) _ (by rcases hq with rfl|rfl<;>norm_num[seedG])
 private theorem exc_order (q:ℕ) (hq:q=1∨q=2):
-  (ordinaryG q (mG+sG):ℤ)=39022529215847864*(q:ℤ)-163669278*(q-1):=
+  (ordinaryG q (mG+sG):ℤ)=38335902886914970*(q:ℤ)-162261105*(q-1):=
  ord_exact q (mG+sG) hq (by decide) _ (by rcases hq with rfl|rfl<;>norm_num[mG,sG,seedG])
 private theorem uCEb (q:ℕ) (hq:q=1∨q=2):
-  (ordinaryG q (mG+3*sG):ℤ)=61929749762313664*(q:ℤ)-259749028*(q-1):=
+  (ordinaryG q (mG+3*sG):ℤ)=60862910652787386*(q:ℤ)-257610951*(q-1):=
  ord_exact q (mG+3*sG) hq (by decide) _ (by rcases hq with rfl|rfl<;>norm_num[mG,sG,seedG])
 private theorem uCHQ:
- (∑ l:Fin 2350,(2350-l.val)*(dG-mG-(2+1)*(2350-l.val)+1))=6505510875:=by decide +kernel
+ (∑ l:Fin 2342,(2342-l.val)*(dG-mG-(2+1)*(2342-l.val)+1))=6439353591:=by decide +kernel
 private theorem uCNQ:
- (∑ l:Fin 1175,(1175-l.val)*(dG-mG-(4+1)*(1175-l.val)+1))=2167813900:=by decide +kernel
+ (∑ l:Fin 1171,(1171-l.val)*(dG-mG-(4+1)*(1171-l.val)+1))=2145766162:=by decide +kernel
 private theorem uCdL (q:ℕ):
-  tailCost (seedG q-q*mG) (dG-mG) (40*q) 2 2350=tailFeeG q:=by
+  tailCost (seedG q-q*mG) (dG-mG) (40*q) 2 2342=tailFeeG q:=by
  unfold tailCost tailFeeG
  rw[full_sum,uCHQ]
 theorem uCeo (q:ℕ) (hq:q=1∨q=2):
-  2*(ordinaryG q 16917+tailCost (seedG q-q*mG) (dG-mG) (40*q) 4 1175) ≤
+  2*(ordinaryG q 16843+tailCost (seedG q-q*mG) (dG-mG) (40*q) 4 1171) ≤
    ordinaryG q (mG+sG)+tailFeeG q+ordinaryG q mG:=by
  have base:=base_order q hq
  have exception:=exc_order q hq
@@ -128,7 +128,7 @@ theorem uCeo (q:ℕ) (hq:q=1∨q=2):
  rw[half_sum,uCNQ]
  rcases hq with rfl|rfl<;>norm_num[seedG,mG,dG,tailFeeG]
 theorem surplusG (q e b:ℕ) (hq:q=1∨q=2) (both:e+b≤2097152)
-  (charge:e+3*b=279039∨(e=0∧b=93013)):
+  (charge:e+3*b=282504∨(e=0∧b=94168)):
   (2097152-e-b)*ordinaryG q mG+e*(ordinaryG q (mG+sG)+tailFeeG q)+b*ordinaryG q (mG+3*sG)<colsG q:=by
  apply Int.ofNat_lt.mp
  have hsub:((2097152-e-b:ℕ):ℤ)=(2097152:ℤ)-(e:ℤ)-(b:ℤ):=by omega
@@ -138,7 +138,7 @@ theorem surplusG (q e b:ℕ) (hq:q=1∨q=2) (both:e+b≤2097152)
  rw[hsub,base_order q hq,exc_order q hq,uCEb q hq,cols_exact q hq]
  unfold tailFeeG
  rcases charge with hch | ⟨rfl,rfl⟩
- ·have hchZ:(e:ℤ)+3*(b:ℤ)=279039:=by exact_mod_cast hch
+ ·have hchZ:(e:ℤ)+3*(b:ℤ)=282504:=by exact_mod_cast hch
   rcases hq with rfl|rfl<;>norm_num[seedG,mG,dG]<;>linarith only[hchZ,hb0,he0]
  ·rcases hq with rfl|rfl<;>norm_num[seedG,mG,dG]
 theorem uDct (q:ℕ):
@@ -146,11 +146,11 @@ theorem uDct (q:ℕ):
  rw[utQ.uAr7,colsG]
  apply Finset.sum_congr rfl
  intro j hj
- have jcap:j≤22797:=Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
- have a:1048575*j≤ WG:=by change 1048575*j≤23905101449;omega
+ have jcap:j≤22703:=Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
+ have a:1048575*j≤ WG:=by change 1048575*j≤23806347407;omega
  have b:q*j≤ seedG q:=by
   unfold seedG
-  rw[Nat.mul_comm 238429084 q]
+  rw[Nat.mul_comm 236266584 q]
   exact Nat.mul_le_mul_left q (by omega)
  rw[show WG-1048575*j+1=WG+1-1048575*j by omega,
   show seedG q-q*j+1=seedG q+1-q*j by omega]
@@ -158,7 +158,7 @@ private theorem uC95 {I:Type*} [DecidableEq I] [Fintype I] (domain:Fintype.card 
   (q:ℕ) (E F B:Finset I) (ef:Disjoint E F) (eb:Disjoint E B) (fb:Disjoint F B):
   Fintype.card (OrdRows (primary E F B) q (seedG q))=
    (2097152-E.card-F.card-B.card)*ordinaryG q mG+E.card*ordinaryG q (mG+sG)+
-    F.card*ordinaryG q 16917+B.card*ordinaryG q (mG+3*sG):=by
+    F.card*ordinaryG q 16843+B.card*ordinaryG q (mG+3*sG):=by
  have te:Disjoint (E∪F) B:=Finset.disjoint_union_left.mpr ⟨eb,fb⟩
  rw[uBAR]
  have row (i:I):
@@ -170,7 +170,7 @@ private theorem uC95 {I:Type*} [DecidableEq I] [Fintype I] (domain:Fintype.card 
   have jr:=Finset.mem_range.mp hj
   have b:q*j≤ seedG q:=by
    unfold seedG
-   rw[Nat.mul_comm 238429084 q]
+   rw[Nat.mul_comm 236266584 q]
    apply Nat.mul_le_mul_left
    unfold primary tailDepth mG at jr
    split_ifs at jr<;>omega
@@ -199,8 +199,8 @@ private theorem uC95 {I:Type*} [DecidableEq I] [Fintype I] (domain:Fintype.card 
   intro i hi
   have nb:i∉B:=fun hb=> Finset.disjoint_left.mp eb hi hb
   simp[primary,tailDepth,hi,nb,sG]
- have af:(∑ i∈F,ordinaryG q (primary E F B i))=F.card*ordinaryG q 16917:=by
-  rw[show F.card*ordinaryG q 16917=∑ _i∈F,ordinaryG q 16917 by simp[nsmul_eq_mul]]
+ have af:(∑ i∈F,ordinaryG q (primary E F B i))=F.card*ordinaryG q 16843:=by
+  rw[show F.card*ordinaryG q 16843=∑ _i∈F,ordinaryG q 16843 by simp[nsmul_eq_mul]]
   apply Finset.sum_congr rfl
   intro i hi
   have ne:i∉E:=fun he=> Finset.disjoint_left.mp ef he hi
@@ -218,7 +218,7 @@ theorem dimension {I:Type*} [DecidableEq I] [Fintype I] (domain:Fintype.card I=2
   (q:ℕ) (hq:q=1∨q=2) (E F B:Finset I)
   (ef:Disjoint E F) (eb:Disjoint E B) (fb:Disjoint F B)
   (half:ℕ) (halves:F.card=2*half)
-  (charge:(E.card+half+3*B.card=279039)∨(E.card=0∧half=0∧B.card=93013)):
+  (charge:(E.card+half+3*B.card=282504)∨(E.card=0∧half=0∧B.card=94168)):
   Fintype.card (OrdRows (primary E F B) q (seedG q))+
    (∑ i∈E∪F,tailCost (seedG q-q*mG) (dG-mG) (40*q) (degreeCap E i) (tailDepth E i)) <
     Fintype.card (utQ.Columns 1048575 q WG (seedG q) dG):=by
@@ -230,9 +230,9 @@ theorem dimension {I:Type*} [DecidableEq I] [Fintype I] (domain:Fintype.card I=2
   intro i hi
   simpa [degreeCap,tailDepth,hi] using uCdL q
  have af:(∑ i∈F,tailCost (seedG q-q*mG) (dG-mG) (40*q) (degreeCap E i) (tailDepth E i))=
-   F.card*tailCost (seedG q-q*mG) (dG-mG) (40*q) 4 1175:=by
-  rw[show F.card*tailCost (seedG q-q*mG) (dG-mG) (40*q) 4 1175=
-   ∑ _i∈F,tailCost (seedG q-q*mG) (dG-mG) (40*q) 4 1175 by simp[nsmul_eq_mul]]
+   F.card*tailCost (seedG q-q*mG) (dG-mG) (40*q) 4 1171:=by
+  rw[show F.card*tailCost (seedG q-q*mG) (dG-mG) (40*q) 4 1171=
+   ∑ _i∈F,tailCost (seedG q-q*mG) (dG-mG) (40*q) 4 1171 by simp[nsmul_eq_mul]]
   apply Finset.sum_congr rfl
   intro i hi
   have ne:i∉E:=fun he=> Finset.disjoint_left.mp ef he hi
@@ -271,12 +271,12 @@ noncomputable def twiceCharge {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):�
   6*(uc1.forced f).card
 abbrev ticketPrice (q:ℕ):ℕ:=6130900000000000000*q
 private def witnessGT (q:ℕ):udo.CapWitness:=
- ⟨true,2497,9502573460,161,64,428261,25707787000,(if q=1 then 35208263308 else 57563727286),0,0⟩
+ ⟨true,2518,9290281060,164,64,428181,25943086033,(if q=1 then 35231269941 else 57492090848),0,0⟩
 private theorem priced (q:ℕ) (hq:q=1∨q=2):
-  uhe.allowance 7871 dG WG 655741649 q (seedG q) (ticketPrice q) (witnessGT q)=true:=by
+  uhe.allowance 7836 dG WG 661624367 q (seedG q) (ticketPrice q) (witnessGT q)=true:=by
  rcases hq with rfl|rfl<;>decide +kernel
 theorem uCRz {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
-  (f:Model u₀ u₁ q) (height:mixed q f.F≤40*q) (big:558078≤ twiceCharge f)
+  (f:Model u₀ u₁ q) (height:mixed q f.F≤40*q) (big:565008≤ twiceCharge f)
   (S:Finset K) (P:K→ K[X]) (Az:K→ Finset I)
   (deg: ∀ z∈S,(P z).natDegree≤ wY)
   (van: ∀ z∈S,evalContact (ubu f.F z) (P z)=0)
@@ -320,7 +320,7 @@ theorem uCRz {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
   ·simpa [degreeCap,e,two i e] using tdegree ⟨i,hi⟩
   ·have ff:i∈F:=(Finset.mem_union.mp hi).resolve_left e
    simpa [degreeCap,e,(one i ff).1] using tdegree ⟨i,hi⟩
- have seedRoom:q*dG≤ seedG q:=Nat.mul_le_mul_left q (by decide:dG≤238429084) |>.trans_eq (Nat.mul_comm q 238429084)
+ have seedRoom:q*dG≤ seedG q:=Nat.mul_le_mul_left q (by decide:dG≤236266584) |>.trans_eq (Nat.mul_comm q 236266584)
  have width (i:I) (_:i∈tails):mG+(degreeCap E i+1)*tailDepth E i≤ dG:=by
   unfold degreeCap tailDepth
   split_ifs<;>decide
@@ -336,12 +336,12 @@ theorem uCRz {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
  let sites:=tails∪B
  let Sbad:=sites.biUnion fun i=> S.filter fun z=> (leading f i).eval z=0
  let good:=S\Sbad
- have Sbad_count:Sbad.card≤558078*(40*q):=by
+ have Sbad_count:Sbad.card≤565008*(40*q):=by
   have site (i:I) (hi:i∈sites):exceptional f i:=
    (Finset.mem_union.mp hi).elim (tex i) (bex i)
   have bound:=uBFo f height sites site S
   have c:=(Finset.card_union_le tails B).trans (Nat.add_le_add_right (Finset.card_union_le E F) _)
-  have d:sites.card≤558078:=c.trans (by rcases charge with h | ⟨he,hh,hb⟩<;>omega)
+  have d:sites.card≤565008:=c.trans (by rcases charge with h | ⟨he,hh,hb⟩<;>omega)
   exact bound.trans (Nat.mul_le_mul_right _ d)
  have back {z:K} (h:z∈good):z∈S:=(Finset.mem_sdiff.mp h).1
  have safe (z:K) (h:z∈good) (i:I) (hi:i∈sites):(leading f i).eval z≠0:=by
@@ -351,14 +351,14 @@ theorem uCRz {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
    i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=(linePow u₀ u₁ q i).eval z:=by
   rw[udz]
   exact agree z hz i
- have tailLoad:2350*279039≤(∑ i∈tails,tailDepth E i)+7050*B.card:=by
-  change 2350*279039≤(∑ i∈E∪F,tailDepth E i)+7050*B.card
+ have tailLoad:2342*282504≤(∑ i∈tails,tailDepth E i)+7026*B.card:=by
+  change 2342*282504≤(∑ i∈E∪F,tailDepth E i)+7026*B.card
   rw[Finset.sum_union ef]
-  have ee:(∑ i∈E,tailDepth E i)=2350*E.card:=by
-   rw[show 2350*E.card=∑ _i∈E,2350 by simp[nsmul_eq_mul,Nat.mul_comm]]
+  have ee:(∑ i∈E,tailDepth E i)=2342*E.card:=by
+   rw[show 2342*E.card=∑ _i∈E,2342 by simp[nsmul_eq_mul,Nat.mul_comm]]
    exact Finset.sum_congr rfl fun i h=> by simp[tailDepth,h]
-  have ff:(∑ i∈F,tailDepth E i)=1175*F.card:=by
-   rw[show 1175*F.card=∑ _i∈F,1175 by simp[nsmul_eq_mul,Nat.mul_comm]]
+  have ff:(∑ i∈F,tailDepth E i)=1171*F.card:=by
+   rw[show 1171*F.card=∑ _i∈F,1171 by simp[nsmul_eq_mul,Nat.mul_comm]]
    apply Finset.sum_congr rfl
    intro i hi
    have n:i∉E:=fun h=> Finset.disjoint_left.mp ef h hi
@@ -379,34 +379,34 @@ theorem uCRz {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
    rcases (twitness ⟨i,hi⟩ z (safe z hz i (Finset.mem_union_left _ hi))).2 (P z) (van z (back hz)) with matchFit|bad
    ·exact False.elim (no ((fit z (back hz) i).mpr (by rw[udz];exact matchFit)))
    ·exact bad
-  have load:WG< mG*(Az z).card+(∑ i∈tails,tailDepth E i)+7050*B.card:=by
+  have load:WG< mG*(Az z).card+(∑ i∈tails,tailDepth E i)+7026*B.card:=by
    have n:A≤(Az z).card:=many z (back hz)
    rw[add_assoc]
-   exact (by decide:WG< mG*A+2350*279039).trans_le
+   exact (by decide:WG< mG*A+2342*282504).trans_le
     (Nat.add_le_add (Nat.mul_le_mul_left mG n) tailLoad)
   exact capture BinaryIRSProfile.domain (linePow u₀ u₁ q) G z (P z)
-   mG 7050 WG (Az z) tails B bfit Tfun (tailDepth E)
+   mG 7026 WG (Az z) tails B bfit Tfun (tailDepth E)
    (fun i hi=> (fit z (back hz) i).mp hi) Gord Gjet miss (Gspace z (P z) (deg z (back hz))) load
  have deficit (z:K) (hz:z∈good):
    (ucT.Weighted.ubm G wY:ℤ)-
     (∑ i∈Az z,(ucV.lineOrd G (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ))+
-    2*(7871:ℤ)*((Az z).card-1476900)≤655741649:=by
-  have lo_each (i:I) (_:i∈Az z):(15742:ℤ)≤(ucV.lineOrd G (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ):=by
+    2*(7836:ℤ)*((Az z).card-1476820)≤661624367:=by
+  have lo_each (i:I) (_:i∈Az z):(15672:ℤ)≤(ucV.lineOrd G (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ):=by
    have h1:mG≤ primary E F B i:=by unfold primary;omega
    have h2:=(ucV.ordGE_iff Gn (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) (primary E F B i)).mp (Gord i)
    exact_mod_cast h1.trans h2
-  have hsum:(Az z).card*(15742:ℤ)≤∑ i∈Az z,(ucV.lineOrd G (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ):=by
+  have hsum:(Az z).card*(15672:ℤ)≤∑ i∈Az z,(ucV.lineOrd G (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ):=by
    calc
-    (Az z).card*(15742:ℤ)=∑ _i∈Az z,(15742:ℤ):=by simp
+    (Az z).card*(15672:ℤ)=∑ _i∈Az z,(15672:ℤ):=by simp
     _≤_:=Finset.sum_le_sum lo_each
-  have hwt:(ucT.Weighted.ubm G wY:ℤ)≤(23905101449:ℤ):=by exact_mod_cast Gwt
+  have hwt:(ucT.Weighted.ubm G wY:ℤ)≤(23806347407:ℤ):=by exact_mod_cast Gwt
   linarith only[hsum,hwt]
  have covered:S⊆good∪Sbad:=by
   intro z hz
   by_cases hb:z∈Sbad
   ·exact Finset.mem_union_right _ hb
   ·exact Finset.mem_union_left _ (Finset.mem_sdiff.mpr ⟨hz,hb⟩)
- have pay:=uAQR.uBCG u₀ u₁ 7871 dG (seedG q) WG 655741649 q
+ have pay:=uAQR.uBCG u₀ u₁ 7836 dG (seedG q) WG 661624367 q
   (ticketPrice q) (witnessGT q) hq (priced q hq) G Gn Gwt Gd Gz good P Az
   (fun z hz=> deg z (back hz)) roots (fun z hz=> many z (back hz))
   (fun z hz=> agree z (back hz)) (fun z hz=> bad z (back hz)) deficit
@@ -423,7 +423,7 @@ theorem uCR0 {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
   (many: ∀ z∈S,A≤(Az z).card)
   (agree: ∀ z∈S,∀ i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
   (bad: ∀ z∈S,ufs u₀ u₁ (Az z)):
-  S.card≤6140000000000000000*q∨twiceCharge f≤558077:=by
- by_cases large:558078≤ twiceCharge f
+  S.card≤6140000000000000000*q∨twiceCharge f≤565007:=by
+ by_cases large:565008≤ twiceCharge f
  ·exact Or.inl (uCRz hq f height large S P Az deg van many agree bad)
  ·exact Or.inr (by omega)

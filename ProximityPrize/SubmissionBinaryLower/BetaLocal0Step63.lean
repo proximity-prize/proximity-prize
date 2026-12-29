@@ -769,7 +769,7 @@ private theorem uDJP {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  by_contra! bad64
  have bad : 0 ≤ -1-(286776*((8*a+20*ρ-8*τ))+1742940*(H)-37148*(a)-32624*(y)-1703462*(τ)+2129330*((ucQ 4 τ))+56791*(i)+224671*(m)-1003588*((a%2))+6291243) := by clear * - bad64;omega
  obtain f19|f19:=f19
- ·try (have := hp (by omega)); unfold ucQ at bad64; split_ifs at bad64 <;> omega
+ ·unfold ucQ at bad64; split_ifs at bad64 <;> lia
  ·obtain hh1|hh1:=lt_or_ge (τ/2) 1
   ·linarith only[f11,f19,hh1]
   ·obtain hh2|hh2:=lt_or_ge (τ/4) 1
@@ -783,7 +783,7 @@ private theorem uDJP {l:ℕ} {a H ρ τ y t φ i m:ℤ}
        ·linarith only[bad,f10,f12,f14,f16,f17,f18,f20,f4,f9,hh3]
        ·linarith only[bad,f10,f12,f13,f16,f17,f18,f20,f4,f9,hh3]
        ·linarith only[bad,f10,f12,f13,f16,f17,f18,f20,f4,f9,hh3]
-      ·try (have := hp (by omega)); unfold ucQ at bad64; split_ifs at bad64 <;> omega
+      ·unfold ucQ at bad64; split_ifs at bad64 <;> lia
      ·obtain hh5|hh5:=lt_or_ge H 3
       ·obtain hh6|hh6:=lt_or_ge a 1
        ·linarith only[bad,f10,f15,f18,f24,f27,f5,f6,f9,hh2,hh4,hh5,hh6]
@@ -803,7 +803,7 @@ private theorem uDJP {l:ℕ} {a H ρ τ y t φ i m:ℤ}
               ·linarith only[bad,f10,f13,f16,f17,f18,f20,f27,f4,f6,f9,hh4]
               ·linarith only[bad,f10,f13,f16,f17,f18,f20,f27,f4,f6,f9,hh4]
               ·linarith only[bad,f10,f13,f16,f17,f18,f20,f27,f4,f6,f9,hh4]
-             ·try (have := hp (by omega)); unfold ucQ at bad64; split_ifs at bad64 <;> omega
+             ·unfold ucQ at bad64; split_ifs at bad64 <;> lia
          ·obtain hh9|hh9:=lt_or_ge ((a+y+ρ-2*τ+t)/4) 0
           ·linarith only[f25,f26,f27,hh7,hh8,hh9]
           ·obtain hh10|hh10:=lt_or_ge ρ 1
@@ -817,7 +817,7 @@ private theorem uDJP {l:ℕ} {a H ρ τ y t φ i m:ℤ}
             ·linarith only[bad,f10,f13,f15,f18,f19,f20,f4,f9,hh10]
             ·linarith only[bad,f10,f13,f15,f18,f20,f24,f27,f4,f6,f9,hh2,hh9]
            ·linarith only[bad,f10,f13,f16,f18,f25,f26,f4,f6,f9,hh10,hh7,hh8]
-      ·try (have := hp (by omega)); unfold ucQ at bad64; split_ifs at bad64 <;> omega
+      ·unfold ucQ at bad64; split_ifs at bad64 <;> lia
     ·obtain hh4|hh4:=lt_or_ge ((a+y+ρ-2*τ)/2) (-2)
      ·obtain hh5|hh5:=lt_or_ge τ 5
       ·linarith only[f12,f19,f25,f7,hh3,hh4,hh5]
@@ -962,9 +962,9 @@ private theorem uDJQ {l:ℕ} {a H ρ τ y t φ i m:ℤ}
               ·linarith only[bad,f10,f13,f15,f19,f31,f32,f4,f6,f8,f9,hh11,hh13]
               ·obtain hh14|hh14:=lt_or_ge (2*a+5*ρ-2*τ) 0
                ·linarith only[f19,f21,f32,f6,hh13,hh14,hh9]
-               ·try (have := hp (by omega)); unfold ucQ at bad64; split_ifs at bad64 <;> omega
+               ·unfold ucQ at bad64; split_ifs at bad64 <;> lia
              ·linarith only[bad,f10,f12,f13,f15,f19,f31,f4,f8,f9,hh11,hh12]
-          ·try (have := hp (by omega)); unfold ucQ at bad64; split_ifs at bad64 <;> omega
+          ·unfold ucQ at bad64; split_ifs at bad64 <;> lia
      ·linarith only[f12,hh3,hh4]
     ·linarith only[bad,f10,f13,f15,f19,f4,f7,f9,hh3]
    ·linarith only[f19,f25]
@@ -1043,7 +1043,7 @@ private theorem uDJQ {l:ℕ} {a H ρ τ y t φ i m:ℤ}
                       ·linarith only[bad,f10,f11,f13,f16,f18,f5,f7,f9,hh18,hh21]
                       ·obtain hh22|hh22:=lt_or_ge (τ/4) 6
                        ·linarith only[f11,f30,hh21,hh22]
-                       ·try (have := hp (by omega)); unfold ucQ at bad64; split_ifs at bad64 <;> omega
+                       ·unfold ucQ at bad64; split_ifs at bad64 <;> lia
                  ·linarith only[bad,f10,f12,f13,f16,f18,f31,f33,f4,f6,f9,hh14,hh15,hh16]
                 ·obtain hh16|hh16:=lt_or_ge a 1
                  ·linarith only[bad,f10,f13,f16,f18,f30,f31,f5,f9,hh13,hh15,hh16]
@@ -1053,7 +1053,7 @@ private theorem uDJQ {l:ℕ} {a H ρ τ y t φ i m:ℤ}
                    ·linarith only[f32,hh17,hh18]
                    ·linarith only[bad,f10,f12,f13,f16,f18,f31,f32,f4,f6,f9,hh14,hh15,hh18]
             ·linarith only[bad,f10,f13,f16,f18,f33,f4,f5,f6,f9,hh10,hh11]
-        ·try (have := hp (by omega)); unfold ucQ at bad64; split_ifs at bad64 <;> omega
+        ·unfold ucQ at bad64; split_ifs at bad64 <;> lia
      ·obtain hh5|hh5:=lt_or_ge ρ 2
       ·obtain hh6|hh6:=lt_or_ge a 1
        ·linarith only[f25,f30,hh3,hh5,hh6]
@@ -1092,7 +1092,7 @@ private theorem uDJQ {l:ℕ} {a H ρ τ y t φ i m:ℤ}
                  ·linarith only[f13,f30,f31,f32,f6,hh10,hh14,hh16,hh3]
                  ·obtain hh17|hh17:=lt_or_ge ρ 0
                   ·linarith only[bad,f10,f15,f18,f20,f24,f30,f4,f9,hh17,hh3]
-                  ·try (have := hp (by omega)); unfold ucQ at bad64; split_ifs at bad64 <;> omega
+                  ·unfold ucQ at bad64; split_ifs at bad64 <;> lia
                 ·linarith only[bad,f10,f13,f15,f18,f20,f3,f30,f4,f9,hh11,hh3]
                 ·linarith only[bad,f10,f13,f15,f18,f20,f30,f4,f9,hh14,hh3]
                ·linarith only[bad,f10,f13,f16,f18,f3,f31,f4,f9,hh10,hh11,hh14]
@@ -1106,7 +1106,7 @@ private theorem uDJQ {l:ℕ} {a H ρ τ y t φ i m:ℤ}
                   ·linarith only[bad,f10,f15,f16,f18,f32,f4,f6,f9,hh13,hh16,hh17]
                   ·obtain f20|f20|f20|f20:=f20
                    ·linarith only[f19,f20]
-                   ·try (have := hp (by omega)); unfold ucQ at bad64; split_ifs at bad64 <;> omega
+                   ·unfold ucQ at bad64; split_ifs at bad64 <;> lia
                    ·linarith only[bad,f10,f13,f15,f18,f20,f30,f4,f9,hh17,hh3]
                    ·linarith only[bad,f10,f13,f15,f18,f20,f30,f4,f9,hh17,hh3]
              ·linarith only[f12,hh12,hh5]
@@ -1123,7 +1123,7 @@ private theorem uDJQ {l:ℕ} {a H ρ τ y t φ i m:ℤ}
                ·linarith only[bad,f10,f16,f17,f18,f20,f24,f33,f4,f6,hh4,hh5]
                ·linarith only[f13,f17,f19,f20,f33,f6,hh10,hh5]
                ·linarith only[f13,f17,f19,f20,f33,f6,hh10,hh5]
-              ·try (have := hp (by omega)); unfold ucQ at bad64; split_ifs at bad64 <;> omega
+              ·unfold ucQ at bad64; split_ifs at bad64 <;> lia
            ·obtain f36|f36|f36|f36|f36|f36|f36|f36|f36:=f36
             ·obtain hh12|hh12:=lt_or_ge (τ/2) 3
              ·linarith only[f11,f36,hh12]
@@ -1136,7 +1136,7 @@ private theorem uDJQ {l:ℕ} {a H ρ τ y t φ i m:ℤ}
                 ·linarith only[bad,f10,f13,f16,f17,f18,f20,f24,f33,f4,f6,hh10]
                 ·linarith only[bad,f10,f13,f16,f17,f18,f20,f24,f33,f4,f6,hh10]
                 ·linarith only[bad,f10,f13,f16,f17,f18,f20,f24,f33,f4,f6,hh10]
-               ·try (have := hp (by omega)); unfold ucQ at bad64; split_ifs at bad64 <;> omega
+               ·unfold ucQ at bad64; split_ifs at bad64 <;> lia
             ·linarith only[f30,f36,hh3]
             ·obtain hh12|hh12:=lt_or_ge (a/2) 2
              ·linarith only[f3,f36,f4,hh12]
@@ -1164,7 +1164,7 @@ private theorem uDJQ {l:ℕ} {a H ρ τ y t φ i m:ℤ}
                    ·linarith only[bad,f10,f15,f18,f20,f24,f25,f3,f4,hh16,hh18]
                    ·obtain hh19|hh19:=lt_or_ge (t/2) 2
                     ·linarith only[f32,hh15,hh19]
-                    ·try (have := hp (by omega)); unfold ucQ at bad64; split_ifs at bad64 <;> omega
+                    ·unfold ucQ at bad64; split_ifs at bad64 <;> lia
                   ·linarith only[f13,f20,f30,f36,hh14,hh3]
                   ·linarith only[bad,f10,f13,f15,f18,f20,f24,f3,f30,hh14,hh16,hh3]
                ·obtain hh15|hh15:=lt_or_ge t 3
@@ -1172,7 +1172,7 @@ private theorem uDJQ {l:ℕ} {a H ρ τ y t φ i m:ℤ}
                 ·obtain hh16|hh16:=lt_or_ge (a/2) 3
                  ·linarith only[bad,f10,f15,f16,f18,f24,f3,f4,f6,hh14,hh15,hh16]
                  ·obtain hh17|hh17:=lt_or_ge t 4
-                  ·try (have := hp (by omega)); unfold ucQ at bad64; split_ifs at bad64 <;> omega
+                  ·unfold ucQ at bad64; split_ifs at bad64 <;> lia
                   ·obtain f20|f20|f20|f20:=f20
                    ·linarith only[f19,f20]
                    ·obtain hh19|hh19:=lt_or_ge a 8
@@ -1196,7 +1196,7 @@ private theorem uDJQ {l:ℕ} {a H ρ τ y t φ i m:ℤ}
              ·linarith only[bad,f10,f15,f18,f20,f24,f25,f30,f36,f4,hh3]
              ·linarith only[bad,f10,f13,f15,f18,f20,f24,f30,f36,f4,hh3]
              ·linarith only[bad,f10,f13,f15,f18,f20,f24,f30,f36,f4,hh3]
-            ·try (have := hp (by omega)); unfold ucQ at bad64; split_ifs at bad64 <;> omega
+            ·unfold ucQ at bad64; split_ifs at bad64 <;> lia
             ·obtain hh12|hh12:=lt_or_ge (2*a+5*ρ-2*τ) 5
              ·obtain hh13|hh13:=lt_or_ge t 3
               ·linarith only[f13,f18,f30,f33,f6,hh10,hh12,hh13,hh3]
@@ -1218,7 +1218,7 @@ private theorem uDJQ {l:ℕ} {a H ρ τ y t φ i m:ℤ}
                   ·linarith only[f31,f32,f33,hh14,hh16,hh17]
                   ·obtain f20|f20|f20|f20:=f20
                    ·linarith only[f19,f20]
-                   ·try (have := hp (by omega)); unfold ucQ at bad64; split_ifs at bad64 <;> omega
+                   ·unfold ucQ at bad64; split_ifs at bad64 <;> lia
                    ·linarith only[f13,f18,f20,f30,f32,f6,hh12,hh14,hh3]
                    ·linarith only[f20,f30,hh12,hh3,hh6]
              ·obtain hh13|hh13:=lt_or_ge (a/2) 2
@@ -1255,7 +1255,7 @@ private theorem uDJQ {l:ℕ} {a H ρ τ y t φ i m:ℤ}
                      ·linarith only[f11,hh19,hh20]
                      ·obtain f20|f20|f20|f20:=f20
                       ·linarith only[f19,f20]
-                      ·try (have := hp (by omega)); unfold ucQ at bad64; split_ifs at bad64 <;> omega
+                      ·unfold ucQ at bad64; split_ifs at bad64 <;> lia
                       ·linarith only[bad,f11,f13,f16,f18,f20,f24,f36,f4,hh20,hh5]
                       ·linarith only[bad,f11,f13,f16,f18,f20,f24,f36,f4,hh20,hh5]
                    ·obtain hh19|hh19:=lt_or_ge ((a+y+ρ-2*τ+t)/4) 1
@@ -1280,7 +1280,7 @@ private theorem uDJQ {l:ℕ} {a H ρ τ y t φ i m:ℤ}
                      ·linarith only[bad,f13,f15,f18,f20,f24,f30,f32,f36,f4,f6,hh19,hh3]
                      ·linarith only[bad,f13,f15,f18,f20,f24,f30,f32,f36,f4,f6,hh19,hh3]
                  ·linarith only[f12,hh16,hh5]
-              ·try (have := hp (by omega)); unfold ucQ at bad64; split_ifs at bad64 <;> omega
+              ·unfold ucQ at bad64; split_ifs at bad64 <;> lia
       ·obtain hh6|hh6:=lt_or_ge (ρ/2) 1
        ·linarith only[f12,hh5,hh6]
        ·obtain hh7|hh7:=lt_or_ge (t/2) 1
@@ -1316,7 +1316,7 @@ private theorem uDJQ {l:ℕ} {a H ρ τ y t φ i m:ℤ}
          ·linarith only[bad,f10,f15,f18,f24,f30,f31,f33,f36,f4,f6,hh4,hh5,hh6]
          ·linarith only[bad,f10,f15,f18,f24,f25,f30,f33,f36,f4,f6,hh5,hh6]
          ·linarith only[bad,f10,f14,f15,f18,f24,f25,f30,f36,f4,hh6]
-         ·try (have := hp (by omega)); unfold ucQ at bad64; split_ifs at bad64 <;> omega
+         ·unfold ucQ at bad64; split_ifs at bad64 <;> lia
          ·linarith only[bad,f10,f15,f18,f24,f25,f30,f33,f36,f4,f6,hh5,hh6]
          ·linarith only[bad,f14,f15,f18,f24,f25,f30,f33,f36,f4,f6,hh5,hh6]
     ·obtain hh4|hh4:=lt_or_ge (τ/4) 2
@@ -1430,7 +1430,7 @@ private theorem uDJR {l:ℕ} {a H ρ τ y t φ i m:ℤ}
      ·linarith only[f36,hh2,hh4]
      ·obtain hh5|hh5:=lt_or_ge (a+y+ρ-2*τ) 3
       ·linarith only[bad,f10,f15,f18,f19,f21,f26,f36,f4,f6,f9,hh4,hh5]
-      ·try (have := hp (by omega)); unfold ucQ at bad64; split_ifs at bad64 <;> omega
+      ·unfold ucQ at bad64; split_ifs at bad64 <;> lia
   ·obtain f20|f20|f20|f20:=f20
    ·linarith only[f19,f20]
    ·obtain hh3|hh3:=lt_or_ge (τ/2) 1
@@ -1738,7 +1738,7 @@ private theorem uDJT {l:ℕ} {a H ρ τ y t φ i m:ℤ}
         ·linarith only[bad,f10,f13,f15,f3,f30,f33,f4,f9,hh0,hh6,hh7]
      ·obtain hh5|hh5:=lt_or_ge (t/2) 1
       ·linarith only[f34,hh3,hh5]
-      ·unfold ucQ at bad64; split_ifs at bad64 <;> (rcases ext0 with h1|h1|h1 <;> omega)
+      ·unfold ucQ at bad64; split_ifs at bad64 <;> (rcases ext0 with h1|h1|h1 <;> first|lia|omega)
      ·linarith only[bad,f10,f13,f15,f30,f4,f6,f8,f9,hh0,hh3]
   ·obtain hh2|hh2:=lt_or_ge (a+y+ρ-2*τ) 0
    ·obtain hh3|hh3:=lt_or_ge ((a+y+ρ-2*τ)/2) 0
@@ -1867,9 +1867,9 @@ private theorem uDJT {l:ℕ} {a H ρ τ y t φ i m:ℤ}
        ·linarith only[bad,f10,f13,f15,f30,f33,f4,f9,hh0,hh5,hh6]
        ·obtain hh7|hh7:=lt_or_ge (t/2) 2
         ·linarith only[bad,f10,f13,f15,f18,f33,f34,f4,f6,f8,f9,hh6,hh7]
-        ·unfold ucQ at bad64; split_ifs at bad64 <;> (rcases ext0 with h1|h1|h1 <;> omega)
+        ·unfold ucQ at bad64; split_ifs at bad64 <;> (rcases ext0 with h1|h1|h1 <;> first|lia|omega)
      ·linarith only[bad,f10,f12,f13,f15,f18,f30,f34,f4,f6,f9,hh2,hh4]
-    ·unfold ucQ at bad64; split_ifs at bad64 <;> (rcases ext0 with h1|h1|h1 <;> omega)
+    ·unfold ucQ at bad64; split_ifs at bad64 <;> lia
 
 theorem cert0 {h:ℤ} {l:ℕ} (level:h=4) (jl:3≤l∧l≤4):
  uik ⟨286776,1742940,-37148,-32624,-1703462,2129330,0⟩ ulU h l:=by

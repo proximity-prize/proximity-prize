@@ -345,16 +345,6 @@ theorem run_bnd : ∀ (rs : List R) (ws : List Int), bnd (run env rs ws).2.1 (co
     rw [uAHt, combL]
     exact bnd_addL (run_bnd rs ws) (bnd_scaleL w (bnd_nfL r))
 
-theorem uDJz (env' : List Int) : ∀ (rs : List R) (ws : List Int),
-    (run env rs ws).2 = (run env' rs ws).2
-  | [], ws => rfl
-  | r :: rs, [] => rfl
-  | r :: rs, w :: ws => by
-    rw [uAHt, uAHt]
-    have := uDJz env' rs ws
-    simp only [Prod.ext_iff] at this
-    simp [this.1, this.2]
-
 theorem All_cons (r : R) (rs : List R) : All env (r :: rs) = (rden env r ∧ All env rs) := rfl
 
 theorem run_nonneg (envB : List Int) : ∀ (rs : List R) (ws : List Int), All env rs →
@@ -937,6 +927,44 @@ theorem refuteC (env : List Int) (n : Nat) (cs : List C) (h : allOk n cs = true)
     intro hs hc
     exact runNZ_sound rs ws 0 0 0 hs ⟨fun _ => 0, .done le_rfl, le_rfl⟩ hc
 
+
+def shW (k : Nat) : Nat :=
+  match k with
+  | 0 => 56
+  | 1 => 120
+  | 2 => 192
+  | 3 => 280
+  | _ => 400
+
+noncomputable def okCW (k : Nat) (c : C) : Bool :=
+  let sh := shW k
+  @C.casesOn (fun _ => Bool) c (fun rs ws => runNZ sh (Nat.sub (Nat.shiftLeft 1 sh) 1) rs ws 0 0 0)
+
+noncomputable def allOkW (k : Nat) (cs : List C) : Bool :=
+  @List.rec C (fun _ => Bool) true (fun c _ ih => okCW k c && ih) cs
+
+theorem okCW_dflt (k : Nat) : okCW k dflt = true := by
+  unfold okCW shW dflt
+  rcases k with _ | _ | _ | _ | _ <;> rfl
+
+theorem okCW_getC (k : Nat) : ∀ (cs : List C) (i : Nat), allOkW k cs = true → okCW k (getC cs i) = true
+  | [], _, _ => okCW_dflt k
+  | c :: cs, i, h => by
+    have h' : (okCW k c && allOkW k cs) = true := h
+    rw [Bool.and_eq_true] at h'
+    cases i with
+    | zero => exact h'.1
+    | succ j => exact okCW_getC k cs j h'.2
+
+theorem refuteCW (env : List Int) (k : Nat) (cs : List C) (h : allOkW k cs = true) (i : Nat)
+    (hs : All env (getC cs i).rs) : False := by
+  have hc := okCW_getC k cs i h
+  revert hs hc
+  cases getC cs i with
+  | mk rs ws =>
+    intro hs hc
+    exact runNZ_sound rs ws 0 0 0 hs ⟨fun _ => 0, .done le_rfl, le_rfl⟩ hc
+
 end FastOKC
 
 /-- Continuation form of a list of certified hypotheses.
@@ -955,6 +983,10 @@ theorem curryRows (env : List Int) (rs : List R) (notAll : All env rs → False)
 theorem applyC (env : List Int) (n : Nat) (cs : List C) (h : allOk n cs = true) (i : Nat)
     (hlen : env.length = n) : ApplyRows env (getC cs i).rs :=
   curryRows env _ (fun hs => refuteC env n cs h i hs hlen)
+
+theorem applyCW (env : List Int) (k : Nat) (cs : List C) (h : allOkW k cs = true) (i : Nat) :
+    ApplyRows env (getC cs i).rs :=
+  curryRows env _ (fun hs => refuteCW env k cs h i hs)
 
 theorem f1 {x0 : Int} {cs : List C} (h : allOk 1 cs = true) (i : Nat) :
     ApplyRows [x0] (getC cs i).rs :=

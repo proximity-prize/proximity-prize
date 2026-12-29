@@ -12,8 +12,8 @@ set_option maxRecDepth 8000
 section
 theorem uB73 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
   (hz:z≤x 8)
-  (short39:1000*x 1+1300*(2*x 4+x 5)≤317102000+1197*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)≤320561000+1145*x 6)
+  (short39:1000*x 1+1300*(2*x 4+x 5)≤317720000+1197*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)≤321267000+1145*x 6)
   (extra65:StableGuard63 x z)
   (ri:ufj x) (cor:url x) (le:lossE x)
   (ar:DirectCaps70 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19)
@@ -49,7 +49,7 @@ theorem uB73 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
    first
    | (rename_i b0 auxrow credit
       unfold u7d at credit
-      rcases credit with ⟨high,pay⟩ | ⟨joint,jle,cap,band74,pay⟩
+      rcases credit with ⟨high,pay⟩ | ⟨joint,jle,cap,band74,pay,tiny⟩
       ·linarith only[high,pay,b0,guardA,short39,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17]
       ·rcases band74 with fee74|fee74|fee74 <;> linarith)
    | linarith
@@ -59,7 +59,7 @@ theorem uB73 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
    first
    | (rename_i b0 auxrow credit
       unfold u7d at credit
-      rcases credit with ⟨high,pay⟩ | ⟨joint,jle,cap,band74,pay⟩
+      rcases credit with ⟨high,pay⟩ | ⟨joint,jle,cap,band74,pay,tiny⟩
       ·linarith only[high,pay,b0,guardA,short39,n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,c,p,bb]
       ·rcases band74 with fee74|fee74|fee74 <;> linarith)
    | linarith

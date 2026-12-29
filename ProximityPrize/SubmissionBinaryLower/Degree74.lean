@@ -967,9 +967,8 @@ theorem uBgq (η:BF64 →+* F) (no:NoSmall η) {t a b c d g:F[X]}
  apply no U ((w^64)^64) ((v^64)^64) ((u^64)^64)
  ·rw[uAPg,high67,join74 low high,←ue,←ve,←we]
   change l+(t+(C w)^64*U+(C v)^64*U^2+(C u)^64*U^4)^64=_
-  simp only[plus64,mul_pow,map_pow]
-  change _=l+t^64+_+_+_
-  ring
+  simp only[plus64,mul_pow,map_pow,<-pow_mul]
+  rw[<-add_assoc,<-add_assoc,<-add_assoc]
  apply lt_of_le_of_lt (natDegree_add_le _ _)
  have dl:l.natDegree=32:=(unt η).dl
  rw[natDegree_pow,dl,dt];decide

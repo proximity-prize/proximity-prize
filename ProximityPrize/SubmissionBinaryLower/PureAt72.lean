@@ -284,144 +284,144 @@ theorem uCST (ft:Frame 5 0 i b v k r e w g a z u n D)
     ·rcases p17 with u2p0|⟨u2p0,u2p1⟩
      ·have u3p : e≤0 ∨ 1≤e := by clear * - i v k r w D e a g n y;omega
       rcases u3p with u3p0|u3p0
-      ·linarith only[ii,rn,p8,bad,g0,wi,p23,u0p0,u1p0,u2p0,u3p0]
+      ·clear*-ii rn p8 bad g0 wi p23 u0p0 u1p0 u2p0 u3p0;lia
       ·have u4p : i≤0 ∨ 1≤ i := by clear * - i v k r w D e a g n y;omega
        rcases u4p with u4p0|u4p0
        ·obtain u5p0|u5p0|u5p0|u5p0:=p20
         ·have u6p : ((r-e)/2)≤-1 ∨ 0≤((r-e)/2) := by clear * - i v k r w D e a g n y;omega
          rcases u6p with u6p0|u6p0
-         ·linarith only[eu,p5,rn,u3p0,u6p0]
-         ·linarith only[ii,p5,rn,p8,bad,g0,wi,p23,u0p0,u1p0,u2p0,u3p0,u6p0]
-        ·linarith only[ii,eu,p8,bad,g0,wi,p23,u0p0,u1p0,u2p0,u3p0,u5p0]
+         ·clear*-eu p5 rn u3p0 u6p0;lia
+         ·clear*-ii p5 rn p8 bad g0 wi p23 u0p0 u1p0 u2p0 u3p0 u6p0;lia
+        ·clear*-ii eu p8 bad g0 wi p23 u0p0 u1p0 u2p0 u3p0 u5p0;lia
         ·have u6p : ((r-e)/2)≤-1 ∨ 0≤((r-e)/2) := by clear * - i v k r w D e a g n y;omega
          rcases u6p with u6p0|u6p0
-         ·linarith only[eu,p5,rn,u3p0,u6p0]
-         ·linarith only[ii,p5,rn,p8,bad,g0,wi,p23,u0p0,u1p0,u2p0,u3p0,u6p0]
-        ·linarith only[ii,eu,p8,bad,g0,wi,p23,u0p0,u1p0,u2p0,u3p0,u5p0]
-       ·linarith only[eu,rn,p8,bad,g0,wi,p23,u0p0,u1p0,u2p0,u3p0,u4p0]
-     ·linarith only[ii,eu,p8,bad,g0,p23,u0p0,u0p1,u1p0,u2p0]
+         ·clear*-eu p5 rn u3p0 u6p0;lia
+         ·clear*-ii p5 rn p8 bad g0 wi p23 u0p0 u1p0 u2p0 u3p0 u6p0;lia
+        ·clear*-ii eu p8 bad g0 wi p23 u0p0 u1p0 u2p0 u3p0 u5p0;lia
+       ·clear*-eu rn p8 bad g0 wi p23 u0p0 u1p0 u2p0 u3p0 u4p0;lia
+     ·clear*-ii eu p8 bad g0 p23 u0p0 u0p1 u1p0 u2p0;lia
     ·obtain u2p0|u2p0:=p16
      ·have u3p : e≤0 ∨ 1≤e := by clear * - i v k r w D e a g n y;omega
       rcases u3p with u3p0|u3p0
-      ·linarith only[ii,rn,ki,p8,bad,g0,p23,u0p0,u1p0,u2p0,u3p0]
+      ·clear*-ii rn ki p8 bad g0 p23 u0p0 u1p0 u2p0 u3p0;lia
       ·rcases p17 with u4p0|⟨u4p0,u4p1⟩
        ·have u5p : i≤0 ∨ 1≤ i := by clear * - i v k r w D e a g n y;omega
         rcases u5p with u5p0|u5p0
         ·obtain u6p0|u6p0|u6p0|u6p0:=p20
          ·have u7p : ((r-e)/2)≤-1 ∨ 0≤((r-e)/2) := by clear * - i v k r w D e a g n y;omega
           rcases u7p with u7p0|u7p0
-          ·linarith only[eu,p5,rn,u3p0,u7p0]
-          ·linarith only[ii,p5,ki,p8,bad,g0,p23,u0p0,u1p0,u2p0,u3p0,u6p0,u7p0]
-         ·linarith only[ii,eu,ki,p8,bad,g0,p23,u0p0,u1p0,u2p0,u3p0,u6p0]
+          ·clear*-eu p5 rn u3p0 u7p0;lia
+          ·clear*-ii p5 ki p8 bad g0 p23 u0p0 u1p0 u2p0 u3p0 u6p0 u7p0;lia
+         ·clear*-ii eu ki p8 bad g0 p23 u0p0 u1p0 u2p0 u3p0 u6p0;lia
          ·have u7p : ((r-e)/2)≤-1 ∨ 0≤((r-e)/2) := by clear * - i v k r w D e a g n y;omega
           rcases u7p with u7p0|u7p0
-          ·linarith only[eu,p5,rn,u3p0,u7p0]
-          ·linarith only[ii,eu,p5,ki,p8,bad,g0,p23,u0p0,u1p0,u2p0,u3p0,u7p0]
-         ·linarith only[ii,vn,eu,p8,bad,g0,wi,p23,u0p0,u1p0,u3p0,u6p0]
-        ·linarith only[eu,rn,ki,bad,g0,p23,u0p0,u1p0,u2p0,u3p0,u4p0,u5p0]
-       ·linarith only[ii,eu,ki,p8,bad,g0,p23,u0p0,u1p0,u2p0,u3p0,u4p0]
+          ·clear*-eu p5 rn u3p0 u7p0;lia
+          ·clear*-ii eu p5 ki p8 bad g0 p23 u0p0 u1p0 u2p0 u3p0 u7p0;lia
+         ·clear*-ii vn eu p8 bad g0 wi p23 u0p0 u1p0 u3p0 u6p0;lia
+        ·clear*-eu rn ki bad g0 p23 u0p0 u1p0 u2p0 u3p0 u4p0 u5p0;lia
+       ·clear*-ii eu ki p8 bad g0 p23 u0p0 u1p0 u2p0 u3p0 u4p0;lia
      ·have u3p : e≤0 ∨ 1≤e := by clear * - i v k r w D e a g n y;omega
       rcases u3p with u3p0|u3p0
-      ·linarith only[ii,rn,p8,bad,g0,p23,u0p0,u1p0,u2p0,u3p0]
+      ·clear*-ii rn p8 bad g0 p23 u0p0 u1p0 u2p0 u3p0;lia
       ·have u4p : i≤0 ∨ 1≤ i := by clear * - i v k r w D e a g n y;omega
        rcases u4p with u4p0|u4p0
        ·obtain u5p0|u5p0|u5p0|u5p0:=p20
         ·rcases p17 with u6p0|⟨u6p0,u6p1⟩
          ·have u7p : ((r-e)/2)≤-1 ∨ 0≤((r-e)/2) := by clear * - i v k r w D e a g n y;omega
           rcases u7p with u7p0|u7p0
-          ·linarith only[eu,p5,rn,u3p0,u7p0]
-          ·linarith only[ii,p5,p8,bad,g0,p23,u0p0,u1p0,u2p0,u3p0,u5p0,u7p0]
-         ·linarith only[eu,u3p0,u5p0,u6p0]
-        ·linarith only[ii,eu,p8,bad,g0,p23,u0p0,u1p0,u2p0,u3p0,u5p0]
+          ·clear*-eu p5 rn u3p0 u7p0;lia
+          ·clear*-ii p5 p8 bad g0 p23 u0p0 u1p0 u2p0 u3p0 u5p0 u7p0;lia
+         ·clear*-eu u3p0 u5p0 u6p0;lia
+        ·clear*-ii eu p8 bad g0 p23 u0p0 u1p0 u2p0 u3p0 u5p0;lia
         ·rcases p17 with u6p0|⟨u6p0,u6p1⟩
          ·have u7p : ((r-e)/2)≤-1 ∨ 0≤((r-e)/2) := by clear * - i v k r w D e a g n y;omega
           rcases u7p with u7p0|u7p0
-          ·linarith only[eu,p5,rn,u3p0,u7p0]
-          ·linarith only[ii,eu,p5,p8,bad,g0,p23,u0p0,u1p0,u2p0,u3p0,u7p0]
-         ·linarith only[ii,eu,p8,bad,g0,p23,u0p0,u1p0,u2p0,u3p0,u6p0]
-        ·linarith only[ii,vn,eu,p8,bad,g0,wi,p23,u0p0,u1p0,u3p0,u5p0]
-       ·linarith only[eu,rn,p8,bad,g0,p23,u0p0,u1p0,u2p0,u3p0,u4p0]
+          ·clear*-eu p5 rn u3p0 u7p0;lia
+          ·clear*-ii eu p5 p8 bad g0 p23 u0p0 u1p0 u2p0 u3p0 u7p0;lia
+         ·clear*-ii eu p8 bad g0 p23 u0p0 u1p0 u2p0 u3p0 u6p0;lia
+        ·clear*-ii vn eu p8 bad g0 wi p23 u0p0 u1p0 u3p0 u5p0;lia
+       ·clear*-eu rn p8 bad g0 p23 u0p0 u1p0 u2p0 u3p0 u4p0;lia
    ·rcases p17 with u1p0|⟨u1p0,u1p1⟩
     ·have u2p : i≤0 ∨ 1≤ i := by clear * - i v k r w D e a g n y;omega
      rcases u2p with u2p0|u2p0
      ·have u3p : ((k-r+w+e)/8)≤-1 ∨ 0≤((k-r+w+e)/8) := by clear * - i v k r w D e a g n y;omega
       rcases u3p with u3p0|u3p0
       ·obtain u4p0|u4p0:=p16
-       ·linarith only[ii,en,ki,dl,bad,g0,p23,u0p0,u1p0,u3p0,u4p0]
-       ·linarith only[ii,en,ki,dl,bad,g0,p23,u0p0,u1p0,u3p0,u4p0]
+       ·clear*-ii en ki dl bad g0 p23 u0p0 u1p0 u3p0 u4p0;lia
+       ·clear*-ii en ki dl bad g0 p23 u0p0 u1p0 u3p0 u4p0;lia
       ·obtain u4p0|u4p0|u4p0|u4p0:=p20
        ·have u5p : e≤0 ∨ 1≤e := by clear * - i v k r w D e a g n y;omega
         rcases u5p with u5p0|u5p0
-        ·linarith only[ii,rn,dl,bad,g0,wi,p23,u0p0,u1p0,u3p0,u5p0]
+        ·clear*-ii rn dl bad g0 wi p23 u0p0 u1p0 u3p0 u5p0;lia
         ·have u6p : ((r-e)/2)≤-1 ∨ 0≤((r-e)/2) := by clear * - i v k r w D e a g n y;omega
          rcases u6p with u6p0|u6p0
-         ·linarith only[eu,p5,rn,u0p0,u5p0,u6p0]
-         ·linarith only[ii,p5,dl,bad,g0,wi,p23,u0p0,u1p0,u3p0,u4p0,u5p0,u6p0]
-       ·linarith only[ii,eu,p8,bad,g0,p23,u0p0,u0p1,u3p0,u4p0]
+         ·clear*-eu p5 rn u0p0 u5p0 u6p0;lia
+         ·clear*-ii p5 dl bad g0 wi p23 u0p0 u1p0 u3p0 u4p0 u5p0 u6p0;lia
+       ·clear*-ii eu p8 bad g0 p23 u0p0 u0p1 u3p0 u4p0;lia
        ·have u5p : e≤0 ∨ 1≤e := by clear * - i v k r w D e a g n y;omega
         rcases u5p with u5p0|u5p0
-        ·linarith only[ii,rn,dl,bad,g0,wi,p23,u0p0,u1p0,u3p0,u5p0]
+        ·clear*-ii rn dl bad g0 wi p23 u0p0 u1p0 u3p0 u5p0;lia
         ·have u6p : ((r-e)/2)≤-1 ∨ 0≤((r-e)/2) := by clear * - i v k r w D e a g n y;omega
          rcases u6p with u6p0|u6p0
-         ·linarith only[eu,p5,rn,u0p0,u5p0,u6p0]
-         ·linarith only[ii,en,p5,bad,g0,p23,u0p0,u0p1,u1p0,u3p0,u4p0,u5p0,u6p0]
-       ·linarith only[ii,vn,p8,bad,g0,wi,p23,u0p0,u0p1,u3p0,u4p0]
-     ·linarith only[rn,ki,p8,dl,bad,g0,p23,u0p0,u0p1,u1p0,u2p0]
+         ·clear*-eu p5 rn u0p0 u5p0 u6p0;lia
+         ·clear*-ii en p5 bad g0 p23 u0p0 u0p1 u1p0 u3p0 u4p0 u5p0 u6p0;lia
+       ·clear*-ii vn p8 bad g0 wi p23 u0p0 u0p1 u3p0 u4p0;lia
+     ·clear*-rn ki p8 dl bad g0 p23 u0p0 u0p1 u1p0 u2p0;lia
     ·obtain u2p0|u2p0:=p16
-     ·linarith only[ii,ki,p8,dl,bad,g0,p23,u0p0,u0p1,u1p0,u2p0]
-     ·linarith only[ii,p8,dl,bad,g0,p23,u0p0,u0p1,u1p0,u2p0]
+     ·clear*-ii ki p8 dl bad g0 p23 u0p0 u0p1 u1p0 u2p0;lia
+     ·clear*-ii p8 dl bad g0 p23 u0p0 u0p1 u1p0 u2p0;lia
    ·rcases p17 with u1p0|⟨u1p0,u1p1⟩
     ·have u2p : ((k-r+w+e)/8)≤-1 ∨ 0≤((k-r+w+e)/8) := by clear * - i v k r w D e a g n y;omega
      rcases u2p with u2p0|u2p0
      ·obtain u3p0|u3p0:=p16
-      ·linarith only[ii,ki,yl1,bad,g0,p22,u0p0,u0p1,u1p0,u2p0,u3p0]
-      ·linarith only[ii,ki,yl1,bad,g0,p22,u0p0,u0p1,u1p0,u2p0,u3p0]
+      ·clear*-ii ki yl1 bad g0 p22 u0p0 u0p1 u1p0 u2p0 u3p0;lia
+      ·clear*-ii ki yl1 bad g0 p22 u0p0 u0p1 u1p0 u2p0 u3p0;lia
      ·have u3p : ((r-e)/2)≤-1 ∨ 0≤((r-e)/2) := by clear * - i v k r w D e a g n y;omega
       rcases u3p with u3p0|u3p0
-      ·linarith only[eu,p5,rn,p22,u0p0,u3p0]
-      ·linarith only[ii,eu,p5,bad,g0,wi,p23,u0p0,u0p1,u1p0,u2p0,u3p0]
+      ·clear*-eu p5 rn p22 u0p0 u3p0;lia
+      ·clear*-ii eu p5 bad g0 wi p23 u0p0 u0p1 u1p0 u2p0 u3p0;lia
     ·obtain u2p0|u2p0|u2p0:=p19
      ·have u3p : i≤0 ∨ 1≤ i := by clear * - i v k r w D e a g n y;omega
       rcases u3p with u3p0|u3p0
       ·have u4p : ((k-r+w+e)/8)≤-1 ∨ 0≤((k-r+w+e)/8) := by clear * - i v k r w D e a g n y;omega
        rcases u4p with u4p0|u4p0
        ·obtain u5p0|u5p0:=p16
-        ·linarith only[ii,ki,yl1,bad,g0,p22,u0p0,u0p1,u2p0,u4p0,u5p0]
-        ·linarith only[ii,ki,yl1,bad,g0,p22,u0p0,u0p1,u2p0,u4p0,u5p0]
-       ·linarith only[ii,eu,dl,yl1,bad,g0,p22,u0p0,u1p0,u1p1,u2p0,u4p0]
-      ·linarith only[eu,ki,yl1,bad,g0,p22,u0p0,u0p1,u1p0,u1p1,u2p0,u3p0]
+        ·clear*-ii ki yl1 bad g0 p22 u0p0 u0p1 u2p0 u4p0 u5p0;lia
+        ·clear*-ii ki yl1 bad g0 p22 u0p0 u0p1 u2p0 u4p0 u5p0;lia
+       ·clear*-ii eu dl yl1 bad g0 p22 u0p0 u1p0 u1p1 u2p0 u4p0;lia
+      ·clear*-eu ki yl1 bad g0 p22 u0p0 u0p1 u1p0 u1p1 u2p0 u3p0;lia
      ·have u3p : i≤0 ∨ 1≤ i := by clear * - i v k r w D e a g n y;omega
       rcases u3p with u3p0|u3p0
       ·have u4p : v≤0 ∨ 1≤v := by clear * - i v k r w D e a g n y;omega
        rcases u4p with u4p0|u4p0
        ·have u5p : e≤0 ∨ 1≤e := by clear * - i v k r w D e a g n y;omega
         rcases u5p with u5p0|u5p0
-        ·linarith only[ii,yl1,bad,g0,p22,u0p0,u0p1,u1p0,u1p1,u2p0,u4p0,u5p0]
+        ·clear*-ii yl1 bad g0 p22 u0p0 u0p1 u1p0 u1p1 u2p0 u4p0 u5p0;lia
         ·have u6p : ((r-e)/2)≤0 ∨ 1≤((r-e)/2) := by clear * - i v k r w D e a g n y;omega
          rcases u6p with u6p0|u6p0
-         ·linarith only[eu,p5,p22,u0p0,u1p0,u2p0,u5p0,u6p0]
-         ·linarith only[ii,eu,p5,dl,yl1,bad,g0,p22,u0p0,u1p1,u2p0,u4p0,u5p0,u6p0]
+         ·clear*-eu p5 p22 u0p0 u1p0 u2p0 u5p0 u6p0;lia
+         ·clear*-ii eu p5 dl yl1 bad g0 p22 u0p0 u1p1 u2p0 u4p0 u5p0 u6p0;lia
        ·have u5p : ((r-e)/2)≤1 ∨ 2≤((r-e)/2) := by clear * - i v k r w D e a g n y;omega
         rcases u5p with u5p0|u5p0
         ·have u6p : ((k-r+w+e)/8)≤-1 ∨ 0≤((k-r+w+e)/8) := by clear * - i v k r w D e a g n y;omega
          rcases u6p with u6p0|u6p0
-         ·linarith only[ii,iv,p5,p8,p22,u0p0,u2p0,u4p0,u5p0,u6p0]
-         ·linarith only[ii,iv,eu,rn,dl,bad,g0,p23,u0p0,u1p0,u2p0,u4p0,u6p0]
-        ·linarith only[ii,iv,p5,p8,yl1,bad,g0,p22,u0p0,u0p1,u2p0,u4p0,u5p0]
-      ·linarith only[iv,eu,yl1,bad,g0,p22,u0p0,u0p1,u1p0,u1p1,u2p0,u3p0]
+         ·clear*-ii iv p5 p8 p22 u0p0 u2p0 u4p0 u5p0 u6p0;lia
+         ·clear*-ii iv eu rn dl bad g0 p23 u0p0 u1p0 u2p0 u4p0 u6p0;lia
+        ·clear*-ii iv p5 p8 yl1 bad g0 p22 u0p0 u0p1 u2p0 u4p0 u5p0;lia
+      ·clear*-iv eu yl1 bad g0 p22 u0p0 u0p1 u1p0 u1p1 u2p0 u3p0;lia
      ·have u3p : i≤0 ∨ 1≤ i := by clear * - i v k r w D e a g n y;omega
       rcases u3p with u3p0|u3p0
       ·have u4p : v≤0 ∨ 1≤v := by clear * - i v k r w D e a g n y;omega
        rcases u4p with u4p0|u4p0
-       ·linarith only[ii,eu,yl1,bad,g0,p22,u0p0,u0p1,u1p0,u1p1,u2p0,u4p0]
+       ·clear*-ii eu yl1 bad g0 p22 u0p0 u0p1 u1p0 u1p1 u2p0 u4p0;lia
        ·have u5p : ((r-e)/2)≤1 ∨ 2≤((r-e)/2) := by clear * - i v k r w D e a g n y;omega
         rcases u5p with u5p0|u5p0
         ·have u6p : ((k-r+w+e)/8)≤-1 ∨ 0≤((k-r+w+e)/8) := by clear * - i v k r w D e a g n y;omega
          rcases u6p with u6p0|u6p0
-         ·linarith only[ii,iv,p5,p22,u0p0,u1p0,u2p0,u4p0,u5p0,u6p0]
-         ·linarith only[ii,iv,eu,dl,yl1,bad,g0,p22,u0p0,u1p0,u1p1,u4p0,u6p0]
-        ·linarith only[ii,iv,en,p5,yl1,bad,g0,p22,u0p0,u0p1,u1p1,u2p0,u4p0,u5p0]
-      ·linarith only[iv,eu,yl1,bad,g0,p22,u0p0,u0p1,u1p0,u1p1,u2p0,u3p0]
+         ·clear*-ii iv p5 p22 u0p0 u1p0 u2p0 u4p0 u5p0 u6p0;lia
+         ·clear*-ii iv eu dl yl1 bad g0 p22 u0p0 u1p0 u1p1 u4p0 u6p0;lia
+        ·clear*-ii iv en p5 yl1 bad g0 p22 u0p0 u0p1 u1p1 u2p0 u4p0 u5p0;lia
+      ·clear*-iv eu yl1 bad g0 p22 u0p0 u0p1 u1p0 u1p1 u2p0 u3p0;lia
   have gp:32≤g:=by clear * - gd ge;omega
   specialize no (by omega)
   rcases cs with ⟨gr,g1,g2,g3,g4⟩|⟨kr,gd1,vr,hu,hn,alt⟩|⟨wr,wl,ww,va⟩
@@ -430,11 +430,11 @@ theorem uCST (ft:Frame 5 0 i b v k r e w g a z u n D)
    have p18 : 2*g≤w+r ∨ 2*g-i≤r := by clear * - g1;omega
    obtain u0p0|u0p0:=p16
    ·obtain u1p0|u1p0:=p18
-    ·linarith only[ii,vn,eu,p8,dl,yl1,bad,gp,gr,u1p0]
-    ·linarith only[ii,eu,ki,p8,dl,yl1,bad,gp,u0p0,u1p0]
+    ·clear*-ii vn eu p8 dl yl1 bad gp gr u1p0;lia
+    ·clear*-ii eu ki p8 dl yl1 bad gp u0p0 u1p0;lia
    ·obtain u1p0|u1p0:=p18
-    ·linarith only[ii,vn,eu,p8,dl,yl1,bad,gp,gr,u0p0,u1p0]
-    ·linarith only[ii,iv,eu,ki,p8,dl,yl1,bad,gp,u0p0,u1p0]
+    ·clear*-ii vn eu p8 dl yl1 bad gp gr u0p0 u1p0;lia
+    ·clear*-ii iv eu ki p8 dl yl1 bad gp u0p0 u1p0;lia
   ·obtain ⟨nd,ne,ng⟩:=ny hu hn (by omega)
    have p8 : 4*v-3*i≤2*k-w := by clear * - so bn;omega
    have p16 : v=0 ∨ e=1 := by clear * - ve vn iv ii;omega
@@ -445,19 +445,19 @@ theorem uCST (ft:Frame 5 0 i b v k r e w g a z u n D)
    have p27 : -e≤y := by clear * - yl hu en eu;omega
    obtain u0p0|u0p0:=p16
    ·obtain u1p0|u1p0:=p21
-    ·linarith only[ii,vn,eu,p8,an,bad,gp,kr,p23,p24,ne,p27,u1p0]
+    ·clear*-ii vn eu p8 an bad gp kr p23 p24 ne p27 u1p0;lia
     ·rcases ng with u2p0|u2p0
-     ·linarith only[ii,eu,rn,p8,bad,gp,kr,gd1,u2p0]
-     ·linarith only[ii,en,p8,bad,gp,kr,gd1,p23,p24,u1p0,u2p0]
+     ·clear*-ii eu rn p8 bad gp kr gd1 u2p0;lia
+     ·clear*-ii en p8 bad gp kr gd1 p23 p24 u1p0 u2p0;lia
    ·obtain u1p0|u1p0:=p21
-    ·linarith only[ii,vn,eu,p8,an,bad,gp,kr,p23,p24,ne,p27,u0p0,u1p0]
+    ·clear*-ii vn eu p8 an bad gp kr p23 p24 ne p27 u0p0 u1p0;lia
     ·obtain u2p0|u2p0:=p19
      ·rcases ng with u3p0|u3p0
-      ·linarith only[ii,eu,rn,ki,p8,bad,gp,gd1,u0p0,u2p0,u3p0]
-      ·linarith only[ii,en,p8,bad,gp,kr,gd1,p23,p24,u0p0,u1p0,u3p0]
+      ·clear*-ii eu rn ki p8 bad gp gd1 u0p0 u2p0 u3p0;lia
+      ·clear*-ii en p8 bad gp kr gd1 p23 p24 u0p0 u1p0 u3p0;lia
      ·rcases ng with u3p0|u3p0
-      ·linarith only[ii,eu,rn,p8,bad,gp,kr,gd1,u0p0,u2p0,u3p0]
-      ·linarith only[ii,p8,bad,no,gp,kr,gd1,p23,p24,u0p0,u1p0,u3p0]
+      ·clear*-ii eu rn p8 bad gp kr gd1 u0p0 u2p0 u3p0;lia
+      ·clear*-ii p8 bad no gp kr gd1 p23 p24 u0p0 u1p0 u3p0;lia
   ·have p5 : r-e=2*((r-e)/2) := by clear * - er;omega
    have p8 : 4*v-3*i≤2*k-w := by clear * - so bn;omega
    have p10 : g=32*(g/32) := by clear * - gd;omega
@@ -471,91 +471,91 @@ theorem uCST (ft:Frame 5 0 i b v k r e w g a z u n D)
    ·have u1p : i≤0 ∨ 1≤ i := by clear * - i v k r w D e a g n y;omega
     rcases u1p with u1p0|u1p0
     ·rcases p24 with ⟨u2p0,u2p1⟩|⟨u2p0,u2p1⟩|⟨u2p0,u2p1⟩
-     ·linarith only[ii,vn,eu,p8,an,bad,gp,wr,wl,p23,u2p0,u2p1]
-     ·linarith only[ii,vn,p8,an,dl,bad,gp,wr,wl,p23,u2p0,u2p1]
+     ·clear*-ii vn eu p8 an bad gp wr wl p23 u2p0 u2p1;lia
+     ·clear*-ii vn p8 an dl bad gp wr wl p23 u2p0 u2p1;lia
      ·obtain u3p0|u3p0:=p16
       ·have u4p : ((r-e)/2)≤10 ∨ 11≤((r-e)/2) := by clear * - i v k r w D e a g n y;omega
        rcases u4p with u4p0|u4p0
-       ·linarith only[vn,eu,p5,an,gp,wr,wl,p22,u1p0,u2p0,u4p0]
+       ·clear*-vn eu p5 an gp wr wl p22 u1p0 u2p0 u4p0;lia
        ·have u5p : ((k-r+w+e)/8)≤4 ∨ 5≤((k-r+w+e)/8) := by clear * - i v k r w D e a g n y;omega
         rcases u5p with u5p0|u5p0
-        ·linarith only[vn,eu,p5,p8,an,gp,wr,p22,u0p0,u1p0,u2p0,u4p0,u5p0]
+        ·clear*-vn eu p5 p8 an gp wr p22 u0p0 u1p0 u2p0 u4p0 u5p0;lia
         ·have u6p : e≤0 ∨ 1≤e := by clear * - i v k r w D e a g n y;omega
          rcases u6p with u6p0|u6p0
          ·have u7p : (g/32)≤1 ∨ 2≤(g/32) := by clear * - i v k r w D e a g n y;omega
           rcases u7p with u7p0|u7p0
-          ·linarith only[ii,p5,p10,yl1,bad,gp,ww,p22,u0p0,u2p0,u2p1,u3p0,u4p0,u5p0,u6p0,u7p0]
-          ·linarith only[vn,p5,an,p10,wr,wl,p22,u0p0,u1p0,u2p0,u4p0,u6p0,u7p0]
+          ·clear*-ii p5 p10 yl1 bad gp ww p22 u0p0 u2p0 u2p1 u3p0 u4p0 u5p0 u6p0 u7p0;lia
+          ·clear*-vn p5 an p10 wr wl p22 u0p0 u1p0 u2p0 u4p0 u6p0 u7p0;lia
          ·have u7p : (g/32)≤1 ∨ 2≤(g/32) := by clear * - i v k r w D e a g n y;omega
           rcases u7p with u7p0|u7p0
-          ·linarith only[ii,eu,p5,p8,p10,dl,yl1,bad,gp,p22,u2p0,u4p0,u5p0,u6p0,u7p0]
-          ·linarith only[eu,p5,an,p10,wr,ww,p22,u0p0,u1p0,u2p0,u4p0,u6p0,u7p0]
+          ·clear*-ii eu p5 p8 p10 dl yl1 bad gp p22 u2p0 u4p0 u5p0 u6p0 u7p0;lia
+          ·clear*-eu p5 an p10 wr ww p22 u0p0 u1p0 u2p0 u4p0 u6p0 u7p0;lia
       ·obtain u4p0|u4p0:=p20
        ·have u5p : ((r-e)/2)≤10 ∨ 11≤((r-e)/2) := by clear * - i v k r w D e a g n y;omega
         rcases u5p with u5p0|u5p0
-        ·linarith only[vn,eu,p5,an,gp,wr,wl,p22,u1p0,u2p0,u3p0,u5p0]
+        ·clear*-vn eu p5 an gp wr wl p22 u1p0 u2p0 u3p0 u5p0;lia
         ·have u6p : (g/32)≤1 ∨ 2≤(g/32) := by clear * - i v k r w D e a g n y;omega
          rcases u6p with u6p0|u6p0
          ·have u7p : ((k-r+w+e)/8)≤4 ∨ 5≤((k-r+w+e)/8) := by clear * - i v k r w D e a g n y;omega
           rcases u7p with u7p0|u7p0
-          ·linarith only[vn,eu,p5,p8,an,gp,wr,p22,u0p0,u1p0,u2p0,u3p0,u5p0,u7p0]
-          ·linarith only[ii,eu,p5,p8,p10,dl,yl1,bad,gp,p22,u2p0,u3p0,u5p0,u6p0,u7p0]
-         ·linarith only[eu,p5,an,p10,wr,ww,p22,u0p0,u1p0,u2p0,u3p0,u5p0,u6p0]
+          ·clear*-vn eu p5 p8 an gp wr p22 u0p0 u1p0 u2p0 u3p0 u5p0 u7p0;lia
+          ·clear*-ii eu p5 p8 p10 dl yl1 bad gp p22 u2p0 u3p0 u5p0 u6p0 u7p0;lia
+         ·clear*-eu p5 an p10 wr ww p22 u0p0 u1p0 u2p0 u3p0 u5p0 u6p0;lia
        ·have u5p : v≤0 ∨ 1≤v := by clear * - i v k r w D e a g n y;omega
         rcases u5p with u5p0|u5p0
         ·have u6p : ((r-e)/2)≤10 ∨ 11≤((r-e)/2) := by clear * - i v k r w D e a g n y;omega
          rcases u6p with u6p0|u6p0
-         ·linarith only[eu,p5,gp,wr,ww,p22,u1p0,u2p0,u3p0,u4p0,u6p0]
+         ·clear*-eu p5 gp wr ww p22 u1p0 u2p0 u3p0 u4p0 u6p0;lia
          ·have u7p : (g/32)≤1 ∨ 2≤(g/32) := by clear * - i v k r w D e a g n y;omega
           rcases u7p with u7p0|u7p0
           ·have u8p : ((k-r+w+e)/8)≤4 ∨ 5≤((k-r+w+e)/8) := by clear * - i v k r w D e a g n y;omega
            rcases u8p with u8p0|u8p0
-           ·linarith only[vn,eu,p5,p8,gp,wr,p22,u0p0,u1p0,u2p0,u3p0,u4p0,u6p0,u8p0]
-           ·linarith only[ii,eu,p5,p10,dl,yl1,bad,gp,wr,p22,u0p0,u2p0,u3p0,u4p0,u5p0,u6p0,u7p0,u8p0]
-          ·linarith only[eu,p5,p10,wr,ww,p22,u0p0,u1p0,u2p0,u3p0,u4p0,u6p0,u7p0]
+           ·clear*-vn eu p5 p8 gp wr p22 u0p0 u1p0 u2p0 u3p0 u4p0 u6p0 u8p0;lia
+           ·clear*-ii eu p5 p10 dl yl1 bad gp wr p22 u0p0 u2p0 u3p0 u4p0 u5p0 u6p0 u7p0 u8p0;lia
+          ·clear*-eu p5 p10 wr ww p22 u0p0 u1p0 u2p0 u3p0 u4p0 u6p0 u7p0;lia
         ·have u6p : ((k-r+w+e)/8)≤4 ∨ 5≤((k-r+w+e)/8) := by clear * - i v k r w D e a g n y;omega
          rcases u6p with u6p0|u6p0
-         ·linarith only[ii,eu,p5,p8,dl,yl1,bad,gp,wr,p22,u0p0,u2p0,u3p0,u4p0,u5p0,u6p0]
-         ·linarith only[ii,iv,eu,p5,dl,yl1,bad,wr,wl,p22,u0p0,u2p0,u3p0,u4p0,u5p0,u6p0]
+         ·clear*-ii eu p5 p8 dl yl1 bad gp wr p22 u0p0 u2p0 u3p0 u4p0 u5p0 u6p0;lia
+         ·clear*-ii iv eu p5 dl yl1 bad wr wl p22 u0p0 u2p0 u3p0 u4p0 u5p0 u6p0;lia
     ·have u2p : ((k-r+w+e)/8)≤4 ∨ 5≤((k-r+w+e)/8) := by clear * - i v k r w D e a g n y;omega
      rcases u2p with u2p0|u2p0
-     ·linarith only[vn,eu,p5,p8,an,dl,yl1,bad,gp,wr,p22,u0p0,u1p0,u2p0]
+     ·clear*-vn eu p5 p8 an dl yl1 bad gp wr p22 u0p0 u1p0 u2p0;lia
      ·have u3p : ((r-e)/2)≤10 ∨ 11≤((r-e)/2) := by clear * - i v k r w D e a g n y;omega
       rcases u3p with u3p0|u3p0
-      ·linarith only[vn,iv,eu,p5,p8,an,dl,bad,gp,wr,wl,p23,u1p0,u2p0,u3p0]
+      ·clear*-vn iv eu p5 p8 an dl bad gp wr wl p23 u1p0 u2p0 u3p0;lia
       ·have u4p : (g/32)≤1 ∨ 2≤(g/32) := by clear * - i v k r w D e a g n y;omega
        rcases u4p with u4p0|u4p0
-       ·linarith only[p5,p8,p10,dl,yl1,bad,no,gp,wl,ww,p23,u0p0,u1p0,u2p0,u3p0,u4p0]
-       ·linarith only[vn,iv,eu,p5,an,p10,wr,wl,u0p0,u1p0,u3p0,u4p0]
+       ·clear*-p5 p8 p10 dl yl1 bad no gp wl ww p23 u0p0 u1p0 u2p0 u3p0 u4p0;lia
+       ·clear*-vn iv eu p5 an p10 wr wl u0p0 u1p0 u3p0 u4p0;lia
    ·rcases p24 with ⟨u1p0,u1p1⟩|⟨u1p0,u1p1⟩|⟨u1p0,u1p1⟩
-    ·linarith only[ii,vn,eu,p5,p8,an,bad,gp,wr,wl,p23,u0p0,u1p0,u1p1]
-    ·linarith only[ii,vn,p5,p8,an,dl,bad,gp,wr,wl,p23,u0p0,u1p0,u1p1]
+    ·clear*-ii vn eu p5 p8 an bad gp wr wl p23 u0p0 u1p0 u1p1;lia
+    ·clear*-ii vn p5 p8 an dl bad gp wr wl p23 u0p0 u1p0 u1p1;lia
     ·obtain u2p0|u2p0:=p16
      ·have u3p : (g/32)≤1 ∨ 2≤(g/32) := by clear * - i v k r w D e a g n y;omega
       rcases u3p with u3p0|u3p0
       ·have u4p : e≤0 ∨ 1≤e := by clear * - i v k r w D e a g n y;omega
        rcases u4p with u4p0|u4p0
-       ·linarith only[ii,vn,p5,p8,an,p10,yl1,bad,gp,wr,p22,u0p0,u1p0,u1p1,u3p0,u4p0]
+       ·clear*-ii vn p5 p8 an p10 yl1 bad gp wr p22 u0p0 u1p0 u1p1 u3p0 u4p0;lia
        ·have u5p : ((k-r+w+e)/8)≤3 ∨ 4≤((k-r+w+e)/8) := by clear * - i v k r w D e a g n y;omega
         rcases u5p with u5p0|u5p0
-        ·linarith only[ii,vn,eu,p5,p8,an,yl1,bad,gp,wr,p22,u0p0,u1p0,u1p1,u4p0,u5p0]
-        ·linarith only[ii,eu,p5,p8,p10,dl,yl1,bad,gp,p22,u0p0,u1p0,u3p0,u4p0,u5p0]
+        ·clear*-ii vn eu p5 p8 an yl1 bad gp wr p22 u0p0 u1p0 u1p1 u4p0 u5p0;lia
+        ·clear*-ii eu p5 p8 p10 dl yl1 bad gp p22 u0p0 u1p0 u3p0 u4p0 u5p0;lia
       ·have u4p : ((r-e)/2)≤20 ∨ 21≤((r-e)/2) := by clear * - i v k r w D e a g n y;omega
        rcases u4p with u4p0|u4p0
-       ·linarith only[vn,eu,p5,p8,an,p10,dl,yl1,bad,wr,wl,p22,u1p0,u3p0,u4p0]
+       ·clear*-vn eu p5 p8 an p10 dl yl1 bad wr wl p22 u1p0 u3p0 u4p0;lia
        ·have u5p : i≤0 ∨ 1≤ i := by clear * - i v k r w D e a g n y;omega
         rcases u5p with u5p0|u5p0
         ·have u6p : ((r-e)/2)≤21 ∨ 22≤((r-e)/2) := by clear * - i v k r w D e a g n y;omega
          rcases u6p with u6p0|u6p0
          ·have u7p : ((k-r+w+e)/8)≤10 ∨ 11≤((k-r+w+e)/8) := by clear * - i v k r w D e a g n y;omega
           rcases u7p with u7p0|u7p0
-          ·linarith only[vn,eu,p5,p8,an,p10,wr,p22,u1p0,u3p0,u4p0,u5p0,u6p0,u7p0]
-          ·linarith only[ii,vn,eu,p5,an,yl1,bad,wr,wl,p22,u1p0,u1p1,u4p0,u6p0,u7p0]
+          ·clear*-vn eu p5 p8 an p10 wr p22 u1p0 u3p0 u4p0 u5p0 u6p0 u7p0;lia
+          ·clear*-ii vn eu p5 an yl1 bad wr wl p22 u1p0 u1p1 u4p0 u6p0 u7p0;lia
          ·have u7p : (g/32)≤2 ∨ 3≤(g/32) := by clear * - i v k r w D e a g n y;omega
           rcases u7p with u7p0|u7p0
-          ·linarith only[ii,vn,eu,p5,p8,an,p10,yl1,bad,wr,p22,u1p0,u1p1,u3p0,u6p0,u7p0]
-          ·linarith only[ii,vn,eu,p8,an,p10,yl1,bad,wr,wl,p22,u1p0,u1p1,u7p0]
-        ·linarith only[vn,eu,p5,p8,an,yl1,bad,wr,wl,p22,u1p0,u1p1,u4p0,u5p0]
+          ·clear*-ii vn eu p5 p8 an p10 yl1 bad wr p22 u1p0 u1p1 u3p0 u6p0 u7p0;lia
+          ·clear*-ii vn eu p8 an p10 yl1 bad wr wl p22 u1p0 u1p1 u7p0;lia
+        ·clear*-vn eu p5 p8 an yl1 bad wr wl p22 u1p0 u1p1 u4p0 u5p0;lia
      ·obtain u3p0|u3p0:=p20
       ·have u4p : i≤0 ∨ 1≤ i := by clear * - i v k r w D e a g n y;omega
        rcases u4p with u4p0|u4p0
@@ -563,38 +563,38 @@ theorem uCST (ft:Frame 5 0 i b v k r e w g a z u n D)
         rcases u5p with u5p0|u5p0
         ·have u6p : ((k-r+w+e)/8)≤3 ∨ 4≤((k-r+w+e)/8) := by clear * - i v k r w D e a g n y;omega
          rcases u6p with u6p0|u6p0
-         ·linarith only[ii,vn,eu,p5,p8,an,yl1,bad,gp,wr,p22,u0p0,u1p0,u1p1,u2p0,u6p0]
-         ·linarith only[ii,eu,p5,p8,p10,dl,yl1,bad,gp,p22,u0p0,u1p0,u2p0,u5p0,u6p0]
+         ·clear*-ii vn eu p5 p8 an yl1 bad gp wr p22 u0p0 u1p0 u1p1 u2p0 u6p0;lia
+         ·clear*-ii eu p5 p8 p10 dl yl1 bad gp p22 u0p0 u1p0 u2p0 u5p0 u6p0;lia
         ·have u6p : ((r-e)/2)≤20 ∨ 21≤((r-e)/2) := by clear * - i v k r w D e a g n y;omega
          rcases u6p with u6p0|u6p0
-         ·linarith only[eu,p5,an,p10,wr,ww,p22,u1p0,u2p0,u4p0,u5p0,u6p0]
+         ·clear*-eu p5 an p10 wr ww p22 u1p0 u2p0 u4p0 u5p0 u6p0;lia
          ·have u7p : (g/32)≤2 ∨ 3≤(g/32) := by clear * - i v k r w D e a g n y;omega
           rcases u7p with u7p0|u7p0
           ·have u8p : ((k-r+w+e)/8)≤10 ∨ 11≤((k-r+w+e)/8) := by clear * - i v k r w D e a g n y;omega
            rcases u8p with u8p0|u8p0
            ·have u9p : ((r-e)/2)≤21 ∨ 22≤((r-e)/2) := by clear * - i v k r w D e a g n y;omega
             rcases u9p with u9p0|u9p0
-            ·linarith only[vn,eu,p5,p8,an,p10,wr,p22,u1p0,u2p0,u4p0,u5p0,u6p0,u8p0,u9p0]
-            ·linarith only[ii,vn,eu,p5,p8,an,p10,yl1,bad,wr,p22,u1p0,u1p1,u2p0,u5p0,u7p0,u9p0]
-           ·linarith only[ii,eu,p5,p10,dl,yl1,bad,ww,p22,u1p0,u2p0,u3p0,u5p0,u6p0,u7p0,u8p0]
-          ·linarith only[ii,vn,eu,p8,an,p10,dl,yl1,bad,wr,wl,p22,u1p0,u2p0,u7p0]
+            ·clear*-vn eu p5 p8 an p10 wr p22 u1p0 u2p0 u4p0 u5p0 u6p0 u8p0 u9p0;lia
+            ·clear*-ii vn eu p5 p8 an p10 yl1 bad wr p22 u1p0 u1p1 u2p0 u5p0 u7p0 u9p0;lia
+           ·clear*-ii eu p5 p10 dl yl1 bad ww p22 u1p0 u2p0 u3p0 u5p0 u6p0 u7p0 u8p0;lia
+          ·clear*-ii vn eu p8 an p10 dl yl1 bad wr wl p22 u1p0 u2p0 u7p0;lia
        ·have u5p : (g/32)≤1 ∨ 2≤(g/32) := by clear * - i v k r w D e a g n y;omega
         rcases u5p with u5p0|u5p0
-        ·linarith only[vn,eu,p5,p8,an,p10,dl,yl1,bad,gp,wr,p22,u0p0,u1p0,u2p0,u4p0,u5p0]
-        ·linarith only[vn,eu,p8,an,p10,dl,yl1,bad,wr,wl,p22,u1p0,u2p0,u4p0,u5p0]
+        ·clear*-vn eu p5 p8 an p10 dl yl1 bad gp wr p22 u0p0 u1p0 u2p0 u4p0 u5p0;lia
+        ·clear*-vn eu p8 an p10 dl yl1 bad wr wl p22 u1p0 u2p0 u4p0 u5p0;lia
       ·have u4p : i≤0 ∨ 1≤ i := by clear * - i v k r w D e a g n y;omega
        rcases u4p with u4p0|u4p0
        ·have u5p : v≤0 ∨ 1≤v := by clear * - i v k r w D e a g n y;omega
         rcases u5p with u5p0|u5p0
         ·have u6p : (g/32)≤1 ∨ 2≤(g/32) := by clear * - i v k r w D e a g n y;omega
          rcases u6p with u6p0|u6p0
-         ·linarith only[ii,vn,eu,p5,p8,p10,dl,yl1,bad,gp,wr,p22,u0p0,u1p0,u2p0,u3p0,u6p0]
-         ·linarith only[ii,vn,eu,p8,p10,dl,yl1,bad,wr,ww,p22,u1p0,u2p0,u3p0,u6p0]
+         ·clear*-ii vn eu p5 p8 p10 dl yl1 bad gp wr p22 u0p0 u1p0 u2p0 u3p0 u6p0;lia
+         ·clear*-ii vn eu p8 p10 dl yl1 bad wr ww p22 u1p0 u2p0 u3p0 u6p0;lia
         ·have u6p : (g/32)≤1 ∨ 2≤(g/32) := by clear * - i v k r w D e a g n y;omega
          rcases u6p with u6p0|u6p0
-         ·linarith only[ii,iv,eu,p5,p8,p10,dl,yl1,bad,gp,wr,p22,u0p0,u1p0,u2p0,u3p0,u5p0,u6p0]
-         ·linarith only[ii,iv,eu,p8,p10,dl,yl1,bad,wr,wl,p22,u1p0,u2p0,u3p0,u5p0,u6p0]
-       ·linarith only[vn,eu,p5,p8,dl,yl1,bad,wr,ww,p22,u0p0,u1p0,u2p0,u3p0,u4p0]
+         ·clear*-ii iv eu p5 p8 p10 dl yl1 bad gp wr p22 u0p0 u1p0 u2p0 u3p0 u5p0 u6p0;lia
+         ·clear*-ii iv eu p8 p10 dl yl1 bad wr wl p22 u1p0 u2p0 u3p0 u5p0 u6p0;lia
+       ·clear*-vn eu p5 p8 dl yl1 bad wr ww p22 u0p0 u1p0 u2p0 u3p0 u4p0;lia
  exact le_of_not_gt bad'
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsLightExact72
@@ -632,7 +632,7 @@ theorem uCG3 (ft:Frame j l i b v k r e w g a z u n D) (hj:4≤j) (hl:1≤l) (lj:
  have h25: 0≤ k-r+w-2 ∨ 0≤ -2-k+r-w ∨ 0≤ D := by omega
  by_contra! bad64
  have bad: 0≤ -1-((7)*k+(8)*r+(-4)*e+(-2)*w+(-7)*g+(20)*i+(-1)*b+(-19)*v+(7)*(2*D)) := by omega
- obtain hh1|hh1:=lt_or_ge ((r-e)/2) 0;linarith only[h11,h6,h7,hh1];obtain h23|h23:=h23;obtain h21|h21:=h21;linarith only[bad,h0,h1,h11,h18,h19,h21,h23,h7,hh1];linarith only[bad,h0,h1,h18,h21,h23,h4,h6];obtain hh3|hh3:=lt_or_ge i 1;obtain h20|h20:=h20;obtain hh6|hh6:=lt_or_ge e 1;linarith only[bad,h0,h18,h19,h2,h20,h23,h8,h9,hh6];obtain h24|h24|h24:=h24;linarith only[bad,h0,h11,h18,h2,h20,h23,h24,h9,hh1,hh6];obtain hh8|hh8:=lt_or_ge r 3;obtain h25|h25|h25:=h25;linarith only[h24,h25];obtain hh10|hh10:=lt_or_ge ((r-e)/2) 1;linarith only[h11,h20,h25,h6,h8,hh10,hh3];linarith only[h11,hh10,hh6,hh8];linarith only[bad,h0,h11,h18,h2,h20,h24,h25,h8,h9,hh1];linarith only[bad,h0,h17,h18,h2,h20,h23,h6,h9,hh8];linarith only[bad,h0,h11,h18,h2,h20,h23,h24,h9,hh1,hh6];obtain h25|h25|h25:=h25;linarith only[bad,h0,h11,h18,h2,h23,h25,h4,h7,h9,hh1];obtain hh7|hh7:=lt_or_ge ((r-e)/2) 1;linarith only[h11,h20,h25,h6,hh7];obtain h22|h22|h22:=h22;linarith only[bad,h0,h11,h17,h18,h2,h20,h22,h23,h9,hh7];linarith only[bad,h0,h11,h17,h18,h2,h20,h22,h23,h9,hh7];linarith only[bad,h0,h18,h2,h22,h23,h25,h4,h6,h9];obtain h21|h21:=h21;linarith only[bad,h0,h11,h18,h2,h20,h21,h23,h25,h9,hh1];linarith only[bad,h0,h18,h2,h20,h21,h25,h4,h6,h9];linarith only[bad,h1,h11,h17,h18,h23,h4,h7,h8,hh1,hh3]
+ obtain hh1|hh1:=lt_or_ge ((r-e)/2) 0;clear*-h11 h6 h7 hh1;lia;obtain h23|h23:=h23;obtain h21|h21:=h21;clear*-bad h0 h1 h11 h18 h19 h21 h23 h7 hh1;lia;clear*-bad h0 h1 h18 h21 h23 h4 h6;lia;obtain hh3|hh3:=lt_or_ge i 1;obtain h20|h20:=h20;obtain hh6|hh6:=lt_or_ge e 1;clear*-bad h0 h18 h19 h2 h20 h23 h8 h9 hh6;lia;obtain h24|h24|h24:=h24;clear*-bad h0 h11 h18 h2 h20 h23 h24 h9 hh1 hh6;lia;obtain hh8|hh8:=lt_or_ge r 3;obtain h25|h25|h25:=h25;clear*-h24 h25;lia;obtain hh10|hh10:=lt_or_ge ((r-e)/2) 1;clear*-h11 h20 h25 h6 h8 hh10 hh3;lia;clear*-h11 hh10 hh6 hh8;lia;clear*-bad h0 h11 h18 h2 h20 h24 h25 h8 h9 hh1;lia;clear*-bad h0 h17 h18 h2 h20 h23 h6 h9 hh8;lia;clear*-bad h0 h11 h18 h2 h20 h23 h24 h9 hh1 hh6;lia;obtain h25|h25|h25:=h25;clear*-bad h0 h11 h18 h2 h23 h25 h4 h7 h9 hh1;lia;obtain hh7|hh7:=lt_or_ge ((r-e)/2) 1;clear*-h11 h20 h25 h6 hh7;lia;obtain h22|h22|h22:=h22;clear*-bad h0 h11 h17 h18 h2 h20 h22 h23 h9 hh7;lia;clear*-bad h0 h11 h17 h18 h2 h20 h22 h23 h9 hh7;lia;clear*-bad h0 h18 h2 h22 h23 h25 h4 h6 h9;lia;obtain h21|h21:=h21;clear*-bad h0 h11 h18 h2 h20 h21 h23 h25 h9 hh1;lia;clear*-bad h0 h18 h2 h20 h21 h25 h4 h6 h9;lia;clear*-bad h1 h11 h17 h18 h23 h4 h7 h8 hh1 hh3;lia
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
  have h0: 0≤ i := by omega
  have h2: 0≤ b := by omega
@@ -646,7 +646,7 @@ theorem uCG3 (ft:Frame j l i b v k r e w g a z u n D) (hj:4≤j) (hl:1≤l) (lj:
  have h24: 0≤ w+r-2*g ∨ 0≤ r+i-2*g := by omega
  by_contra! bad64
  have bad: 0≤ -1-((7)*k+(8)*r+(-4)*e+(-2)*w+(-7)*g+(20)*i+(-1)*b+(-19)*v+(7)*(2*D)) := by omega
- obtain h24|h24:=h24;linarith only[bad,h0,h19,h2,h20,h23,h24,h4,h6,h9];linarith only[bad,h0,h19,h2,h20,h24,h4,h6,h8,h9]
+ obtain h24|h24:=h24;clear*-bad h0 h19 h2 h20 h23 h24 h4 h6 h9;lia;clear*-bad h0 h19 h2 h20 h24 h4 h6 h8 h9;lia
  have h0: 0≤ i := by omega
  have h2: 0≤ b := by omega
  have h4: 0≤ 1-i-v := by omega
@@ -661,7 +661,7 @@ theorem uCG3 (ft:Frame j l i b v k r e w g a z u n D) (hj:4≤j) (hl:1≤l) (lj:
  have h31: 0≤ 3*k-r+3*i-b-4*v := by omega
  by_contra! bad64
  have bad: 0≤ -1-((7)*k+(8)*r+(-4)*e+(-2)*w+(-7)*g+(20)*i+(-1)*b+(-19)*v+(7)*(2*D)) := by omega
- obtain hh0|hh0:=lt_or_ge ((r-e)/2) 0;linarith only[h12,h6,h7,hh0];obtain h30|h30:=h30;obtain h22|h22:=h22;linarith only[bad,h2,h22,h28,h30,h31,h7,h9];linarith only[bad,h12,h2,h22,h28,h30,h31,h4,h9,hh0];obtain h26|h26:=h26;linarith only[bad,h0,h12,h2,h26,h30,h31,h6,h9,hh0];linarith only[bad,h0,h2,h26,h30,h31,h4,h6,h9]
+ obtain hh0|hh0:=lt_or_ge ((r-e)/2) 0;clear*-h12 h6 h7 hh0;lia;obtain h30|h30:=h30;obtain h22|h22:=h22;clear*-bad h2 h22 h28 h30 h31 h7 h9;lia;clear*-bad h12 h2 h22 h28 h30 h31 h4 h9 hh0;lia;obtain h26|h26:=h26;clear*-bad h0 h12 h2 h26 h30 h31 h6 h9 hh0;lia;clear*-bad h0 h2 h26 h30 h31 h4 h6 h9;lia
  have h0: 0≤ i := by omega
  have h1: 0≤ i-b := by omega
  have h2: 0≤ b := by omega
@@ -688,8 +688,8 @@ theorem uCG3 (ft:Frame j l i b v k r e w g a z u n D) (hj:4≤j) (hl:1≤l) (lj:
  have h26: 0≤ -v ∨ 0≤ a-1 ∧ 0≤ 1-a := by omega
  by_contra! bad64
  have bad: 0≤ -1-((7)*k+(8)*r+(-4)*e+(-2)*w+(-7)*g+(20)*i+(-1)*b+(-19)*v+(7)*(2*D)) := by omega
- obtain hh0|hh0:=lt_or_ge r 11;linarith only[h10,h20,h23,h24,h3,h4,hh0];obtain hh1|hh1:=lt_or_ge ((r-e)/2) 6;obtain hh2|hh2:=lt_or_ge (u/2) 5;linarith only[bad,h10,h11,h12,h16,h18,h19,h2,h20,h23,h3,h6,h9,hh1,hh2];obtain hh3|hh3:=lt_or_ge (g/16) 2;obtain hh4|hh4:=lt_or_ge (a/2) 1;obtain hh5|hh5:=lt_or_ge k 12;obtain hh6|hh6:=lt_or_ge D 0;obtain hh7|hh7:=lt_or_ge i 1;linarith only[h12,h13,h16,h17,h21,h25,hh0,hh1,hh2,hh3,hh5,hh6,hh7];linarith only[bad,h13,h14,h16,h17,h19,h21,h23,h4,h6,h9,hh0,hh2,hh3,hh4,hh7];linarith only[bad,h0,h10,h2,h23,h24,h25,h6,h9,hh0,hh6];obtain h26|h26:=h26;obtain hh7|hh7:=lt_or_ge w 22;linarith only[bad,h0,h1,h10,h19,h23,h26,h6,hh0,hh5,hh7];linarith only[bad,h1,h12,h13,h19,h25,h26,h6,hh1,hh3,hh5,hh7];linarith only[bad,h1,h12,h19,h20,h23,h24,h25,h26,h6,hh1,hh5];linarith only[bad,h12,h14,h16,h17,h19,h20,h21,h23,h24,h25,h6,h9,hh1,hh2,hh4];linarith only[h10,h12,h13,h23,h25,h3,h4,h6,hh1,hh3];obtain hh2|hh2:=lt_or_ge k 11;linarith only[bad,h0,h10,h12,h19,h2,h23,h3,h5,h9,hh1,hh2];obtain hh3|hh3:=lt_or_ge w 22;obtain h22|h22:=h22;linarith only[bad,h0,h1,h10,h12,h19,h22,h23,h5,hh1,hh2,hh3];obtain h26|h26:=h26;linarith only[bad,h0,h1,h10,h12,h19,h22,h23,h26,hh1,hh2,hh3];obtain hh6|hh6:=lt_or_ge (u/2) 5;linarith only[bad,h0,h11,h12,h16,h18,h19,h2,h20,h23,h26,h6,h9,hh1,hh6]
- linarith only[bad,h0,h1,h12,h16,h17,h21,h22,h23,h26,h4,hh1,hh3,hh6];obtain hh4|hh4:=lt_or_ge (g/16) 2;linarith only[bad,h0,h12,h13,h19,h2,h24,h5,h9,hh1,hh3,hh4];obtain hh5|hh5:=lt_or_ge k 21;linarith only[bad,h10,h13,h19,h2,h23,h24,h3,h6,h9,hh4,hh5];obtain hh6|hh6:=lt_or_ge i 1;obtain hh7|hh7:=lt_or_ge r 22;linarith only[h10,h13,h23,h24,h3,hh4,hh6,hh7];obtain hh8|hh8:=lt_or_ge ((r-e)/2) 11;linarith only[h12,h6,hh7,hh8];obtain hh9|hh9:=lt_or_ge k 22;linarith only[bad,h0,h10,h12,h19,h2,h23,h3,h9,hh7,hh8,hh9];obtain hh10|hh10:=lt_or_ge (u/2) 11;obtain h26|h26:=h26;linarith only[bad,h0,h10,h11,h16,h18,h19,h23,h26,h6,h9,hh10,hh9];linarith only[bad,h0,h11,h12,h16,h18,h19,h2,h23,h24,h26,h6,h9,hh10,hh8];obtain hh12|hh12:=lt_or_ge w 46;linarith only[bad,h0,h1,h10,h12,h16,h17,h21,h23,h24,h6,hh10,hh12,hh8];obtain hh13|hh13:=lt_or_ge g 35;linarith only[bad,h0,h19,h2,h24,h25,h6,h9,hh12,hh13];obtain hh14|hh14:=lt_or_ge (g/16) 3;linarith only[h13,hh13,hh14];obtain hh15|hh15:=lt_or_ge ((r-e)/2) 16;linarith only[h10,h12,h13,h23,h25,h6,hh14,hh15,hh6];obtain hh16|hh16:=lt_or_ge w 66;linarith only[bad,h0,h10,h12,h19,h2,h23,h24,h6,h9,hh15,hh16];obtain hh17|hh17:=lt_or_ge (g/16) 4;linarith only[bad,h0,h13,h19,h2,h24,h25,h6,h9,hh16,hh17];linarith only[bad,h0,h10,h13,h19,h2,h23,h24,h25,h6,h9,hh17]
- linarith only[bad,h10,h19,h2,h23,h24,h3,h6,h9,hh5,hh6]
+ obtain hh0|hh0:=lt_or_ge r 11;clear*-h10 h20 h23 h24 h3 h4 hh0;lia;obtain hh1|hh1:=lt_or_ge ((r-e)/2) 6;obtain hh2|hh2:=lt_or_ge (u/2) 5;clear*-bad h10 h11 h12 h16 h18 h19 h2 h20 h23 h3 h6 h9 hh1 hh2;lia;obtain hh3|hh3:=lt_or_ge (g/16) 2;obtain hh4|hh4:=lt_or_ge (a/2) 1;obtain hh5|hh5:=lt_or_ge k 12;obtain hh6|hh6:=lt_or_ge D 0;obtain hh7|hh7:=lt_or_ge i 1;clear*-h12 h13 h16 h17 h21 h25 hh0 hh1 hh2 hh3 hh5 hh6 hh7;lia;clear*-bad h13 h14 h16 h17 h19 h21 h23 h4 h6 h9 hh0 hh2 hh3 hh4 hh7;lia;clear*-bad h0 h10 h2 h23 h24 h25 h6 h9 hh0 hh6;lia;obtain h26|h26:=h26;obtain hh7|hh7:=lt_or_ge w 22;clear*-bad h0 h1 h10 h19 h23 h26 h6 hh0 hh5 hh7;lia;clear*-bad h1 h12 h13 h19 h25 h26 h6 hh1 hh3 hh5 hh7;lia;clear*-bad h1 h12 h19 h20 h23 h24 h25 h26 h6 hh1 hh5;lia;clear*-bad h12 h14 h16 h17 h19 h20 h21 h23 h24 h25 h6 h9 hh1 hh2 hh4;lia;clear*-h10 h12 h13 h23 h25 h3 h4 h6 hh1 hh3;lia;obtain hh2|hh2:=lt_or_ge k 11;clear*-bad h0 h10 h12 h19 h2 h23 h3 h5 h9 hh1 hh2;lia;obtain hh3|hh3:=lt_or_ge w 22;obtain h22|h22:=h22;clear*-bad h0 h1 h10 h12 h19 h22 h23 h5 hh1 hh2 hh3;lia;obtain h26|h26:=h26;clear*-bad h0 h1 h10 h12 h19 h22 h23 h26 hh1 hh2 hh3;lia;obtain hh6|hh6:=lt_or_ge (u/2) 5;clear*-bad h0 h11 h12 h16 h18 h19 h2 h20 h23 h26 h6 h9 hh1 hh6;lia
+ clear*-bad h0 h1 h12 h16 h17 h21 h22 h23 h26 h4 hh1 hh3 hh6;lia;obtain hh4|hh4:=lt_or_ge (g/16) 2;clear*-bad h0 h12 h13 h19 h2 h24 h5 h9 hh1 hh3 hh4;lia;obtain hh5|hh5:=lt_or_ge k 21;clear*-bad h10 h13 h19 h2 h23 h24 h3 h6 h9 hh4 hh5;lia;obtain hh6|hh6:=lt_or_ge i 1;obtain hh7|hh7:=lt_or_ge r 22;clear*-h10 h13 h23 h24 h3 hh4 hh6 hh7;lia;obtain hh8|hh8:=lt_or_ge ((r-e)/2) 11;clear*-h12 h6 hh7 hh8;lia;obtain hh9|hh9:=lt_or_ge k 22;clear*-bad h0 h10 h12 h19 h2 h23 h3 h9 hh7 hh8 hh9;lia;obtain hh10|hh10:=lt_or_ge (u/2) 11;obtain h26|h26:=h26;clear*-bad h0 h10 h11 h16 h18 h19 h23 h26 h6 h9 hh10 hh9;lia;clear*-bad h0 h11 h12 h16 h18 h19 h2 h23 h24 h26 h6 h9 hh10 hh8;lia;obtain hh12|hh12:=lt_or_ge w 46;clear*-bad h0 h1 h10 h12 h16 h17 h21 h23 h24 h6 hh10 hh12 hh8;lia;obtain hh13|hh13:=lt_or_ge g 35;clear*-bad h0 h19 h2 h24 h25 h6 h9 hh12 hh13;lia;obtain hh14|hh14:=lt_or_ge (g/16) 3;clear*-h13 hh13 hh14;lia;obtain hh15|hh15:=lt_or_ge ((r-e)/2) 16;clear*-h10 h12 h13 h23 h25 h6 hh14 hh15 hh6;lia;obtain hh16|hh16:=lt_or_ge w 66;clear*-bad h0 h10 h12 h19 h2 h23 h24 h6 h9 hh15 hh16;lia;obtain hh17|hh17:=lt_or_ge (g/16) 4;clear*-bad h0 h13 h19 h2 h24 h25 h6 h9 hh16 hh17;lia;clear*-bad h0 h10 h13 h19 h2 h23 h24 h25 h6 h9 hh17;lia
+ clear*-bad h10 h19 h2 h23 h24 h3 h6 h9 hh5 hh6;lia
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsTLocalLong64

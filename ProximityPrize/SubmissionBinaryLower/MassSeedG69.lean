@@ -137,7 +137,7 @@ private theorem single {x y a r:F[X]} (cp:IsCoprime y x)
  have z:a=0:=by
   by_contra ne
   exact (not_le.mpr dy) ((natDegree_le_of_dvd wa ne).trans da)
- have ny:y≠0:=by intro q;rw[q,natDegree_zero] at dy;omega
+ have ny:y≠0:=by intro q;rw[q,natDegree_zero] at dy;lia
  rw[z,zero_mul,zero_add] at e
  exact ⟨z,(mul_eq_zero.mp e).resolve_right ny⟩
 
@@ -563,41 +563,41 @@ private theorem sizes6 {a b c d g h i u v:F[X]} {s:ℕ} (hs:286<s) (un:u≠0) (v
  ·by_cases z:a=0
   ·left;rw[z,zero_mul]
   right;refine ⟨_,da,?_⟩
-  rw[natDegree_mul z (pow_ne_zero _ un),natDegree_pow];omega
+  rw[natDegree_mul z (pow_ne_zero _ un),natDegree_pow];lia
  apply top (n:=4) hs
  ·by_cases z:b=0
   ·left;rw[z,zero_mul,zero_mul]
   right;refine ⟨_,db,?_⟩
-  rw[natDegree_mul (mul_ne_zero z (pow_ne_zero _ un)) vn,natDegree_mul z (pow_ne_zero _ un),natDegree_pow];omega
+  rw[natDegree_mul (mul_ne_zero z (pow_ne_zero _ un)) vn,natDegree_mul z (pow_ne_zero _ un),natDegree_pow];lia
  apply top (n:=3) hs
  ·by_cases z:c=0
   ·left;rw[z,zero_mul,zero_mul]
   right;refine ⟨_,dc,?_⟩
-  rw[natDegree_mul (mul_ne_zero z (pow_ne_zero _ un)) (pow_ne_zero _ vn),natDegree_mul z (pow_ne_zero _ un),natDegree_pow,natDegree_pow];omega
+  rw[natDegree_mul (mul_ne_zero z (pow_ne_zero _ un)) (pow_ne_zero _ vn),natDegree_mul z (pow_ne_zero _ un),natDegree_pow,natDegree_pow];lia
  apply top (n:=2) hs
  ·by_cases z:d=0
   ·left;rw[z,zero_mul,zero_mul]
   right;refine ⟨_,dd,?_⟩
-  rw[natDegree_mul (mul_ne_zero z (pow_ne_zero _ un)) (pow_ne_zero _ vn),natDegree_mul z (pow_ne_zero _ un),natDegree_pow,natDegree_pow];omega
+  rw[natDegree_mul (mul_ne_zero z (pow_ne_zero _ un)) (pow_ne_zero _ vn),natDegree_mul z (pow_ne_zero _ un),natDegree_pow,natDegree_pow];lia
  apply top (n:=1) hs
  ·by_cases z:g=0
   ·left;rw[z,zero_mul,zero_mul]
   right;refine ⟨_,dg,?_⟩
-  rw[natDegree_mul (mul_ne_zero z (pow_ne_zero _ un)) (pow_ne_zero _ vn),natDegree_mul z (pow_ne_zero _ un),natDegree_pow,natDegree_pow];omega
+  rw[natDegree_mul (mul_ne_zero z (pow_ne_zero _ un)) (pow_ne_zero _ vn),natDegree_mul z (pow_ne_zero _ un),natDegree_pow,natDegree_pow];lia
  apply top (n:=0) hs
  ·by_cases z:h=0
   ·left;rw[z,zero_mul,zero_mul]
   right;refine ⟨_,dh,?_⟩
-  rw[natDegree_mul (mul_ne_zero z un) (pow_ne_zero _ vn),natDegree_mul z un,natDegree_pow];omega
+  rw[natDegree_mul (mul_ne_zero z un) (pow_ne_zero _ vn),natDegree_mul z un,natDegree_pow];lia
  by_cases z:i=0
  ·left;rw[z,zero_mul]
  right;refine ⟨0,_,le_rfl,di,?_⟩
- rw[natDegree_mul z (pow_ne_zero _ vn),natDegree_pow];omega
+ rw[natDegree_mul z (pow_ne_zero _ vn),natDegree_pow];lia
 
 private theorem clash6 {i m n d a b:ℕ} (hi:1 ≤ i) (ui:i≤6) (hm:m≤6) (hn:n≤6)
  (ha:a≤286) (hb:b≤286)
  (eq:16384+(d+m*(512*i)+a)=d+n*(512*i)+b):False:=by
- interval_cases i <;>omega
+ interval_cases i <;>lia
 
 theorem avoid6 {a b c d g h i A B C D E F₁ G u v H:F[X]}
  (un:u≠0) (vn:v≠0) (cp:IsCoprime u v) (dh0:H.natDegree=16384)
@@ -1846,8 +1846,8 @@ private theorem uCMv (u:Axis S 0 512 0 (512*0) 2048) (v:Axis S 0 0 8 0 3072)
  apply grid u v w 127 1 1 510 489 _ (by decide) lim
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  have eq1:4*i.val+6*j.val+11*k.val=4*i'.val+6*j'.val+11*k'.val:=by omega
-  ext<;>dsimp only<;>omega
+  have eq1:4*i.val+6*j.val+11*k.val=4*i'.val+6*j'.val+11*k'.val:=by lia
+  ext<;>dsimp only<;>lia
  ·decide
  ·decide
 private theorem powerWindow (j:ℕ) (le:j≤4096) (lo:512<j) (e:∃ k,j=2^k):
@@ -1988,9 +1988,9 @@ private theorem uCM2 (u:Axis S 0 512 0 (512*0) 1536) (v:Axis S 0 0 3 0 4096)
  apply grid u v w 93 2 1 255 504 _ (by decide) lim
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  have heads:6*i.val+16*j.val+33*k.val=6*i'.val+16*j'.val+33*k'.val:=by omega
+  have heads:6*i.val+16*j.val+33*k.val=6*i'.val+16*j'.val+33*k'.val:=by lia
   have kk:k.val=k'.val:=by omega
-  ext<;>dsimp only<;>omega
+  ext<;>dsimp only<;>lia
  ·decide
  ·decide
 
@@ -2349,17 +2349,17 @@ theorem uAHQ (f:Frame S 256 8192 (linear η high6) (linear η low6) p)
   Cut S ((8319+164*S.U.natDegree)/256):=by
  by_cases ep:0<S.e.natDegree
  ·exact uk4.uAZf η f ep hi
- have e:S.e.natDegree=0:=by omega
+ have e:S.e.natDegree=0:=by lia
  have t:=f.top
  by_cases a:S.U.natDegree=4096
  ·exact relax (uDc2 η f e a) (by omega)
  by_cases b:S.U.natDegree=8192
  ·exact relax (uDc3 η f e b) (by omega)
- have cc:0+max 0 p.natDegree≤37:=by omega
+ have cc:0+max 0 p.natDegree≤37:=by lia
  obtain ⟨u,v⟩:=f.axes e (T:=S.U.natDegree) (by omega) cc
  apply grid u v (flat S) 1 16 0 255 29 _ (by decide) (by rw[f.len];decide)
  ·exact uAHw _ (by omega) (by omega) a b
- ·omega
+ ·lia
  ·decide
 theorem uBCC (f:Frame S 256 8192 (linear η high6) (linear η low6) p)
   (lo:9472≤S.U.natDegree) (hi:S.U.natDegree≤10880):
@@ -2411,7 +2411,7 @@ theorem uC86 (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
   Cut S ((S.U.natDegree-160)/2):=by
  by_cases ep:0<S.e.natDegree
  ·exact relax (uk4.uARl η f ep (by omega)) (by omega)
- have e:S.e.natDegree=0:=by omega
+ have e:S.e.natDegree=0:=by lia
  have t:=f.top
  by_cases dp:p.natDegree≤2
  ·exact relax (utN.rank72 η f e dp) (by omega)
@@ -2424,41 +2424,41 @@ theorem uC86 (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
   apply grid u v (flat S) 6 7 0 255 52 _ (by decide) (by rw[f.len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   ext<;>dsimp only<;>omega
-  ·omega
+   ext<;>dsimp only<;>lia
+  ·lia
   ·decide
  by_cases d5:p.natDegree=5
  ·obtain ⟨u,v⟩:=f.axes e (T:=2560) (c:=5) (by omega) (by omega)
   apply grid u v (flat S) 2 6 0 255 20 _ (by decide) (by rw[f.len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   ext<;>dsimp only<;>omega
-  ·omega
+   ext<;>dsimp only<;>lia
+  ·lia
   ·decide
  by_cases d6:p.natDegree=6
  ·obtain ⟨u,v⟩:=f.axes e (T:=3072) (c:=6) (by omega) (by omega)
   apply grid u v (flat S) 2 5 0 255 17 _ (by decide) (by rw[f.len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   ext<;>dsimp only<;>omega
-  ·omega
+   ext<;>dsimp only<;>lia
+  ·lia
   ·decide
  by_cases d7:p.natDegree=7
  ·obtain ⟨u,v⟩:=f.axes e (T:=3584) (c:=7) (by omega) (by omega)
   apply grid u v (flat S) 2 4 0 255 14 _ (by decide) (by rw[f.len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   ext<;>dsimp only<;>omega
-  ·omega
+   ext<;>dsimp only<;>lia
+  ·lia
   ·decide
- omega
+ lia
 theorem uC87 (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
   (lo:4096≤S.U.natDegree) (hi:S.U.natDegree≤6144):
   Cut S ((S.U.natDegree+120-128*S.e.natDegree)/2):=by
  have t:=f.top
  by_cases ep:0<S.e.natDegree
  ·exact relax (uk4.uARl η f ep (by omega)) (by omega)
- have e:S.e.natDegree=0:=by omega
+ have e:S.e.natDegree=0:=by lia
  by_cases a:S.U.natDegree=4096
  ·exact relax (uDc4 η f e a) (by omega)
  by_cases d9:p.natDegree=9
@@ -2466,34 +2466,34 @@ theorem uC87 (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
   apply grid u v (flat S) 2 2 0 255 8 _ (by decide) (by rw[f.len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   ext<;>dsimp only<;>omega
-  ·omega
+   ext<;>dsimp only<;>lia
+  ·lia
   ·decide
  by_cases d10:p.natDegree=10
  ·obtain ⟨u,v⟩:=f.axes e (T:=5120) (c:=10) (by omega) (by omega)
   apply grid u v (flat S) 2 2 0 255 8 _ (by decide) (by rw[f.len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   ext<;>dsimp only<;>omega
-  ·omega
+   ext<;>dsimp only<;>lia
+  ·lia
   ·decide
  by_cases d11:p.natDegree=11
  ·obtain ⟨u,v⟩:=f.axes e (T:=5632) (c:=11) (by omega) (by omega)
   apply grid u v (flat S) 2 1 0 127 5 _ (by decide) (by rw[f.len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   ext<;>dsimp only<;>omega
-  ·omega
+   ext<;>dsimp only<;>lia
+  ·lia
   ·decide
  by_cases d12:p.natDegree=12
  ·obtain ⟨u,v⟩:=f.axes e (T:=6144) (c:=12) (by omega) (by omega)
   apply grid u v (flat S) 2 2 0 255 8 _ (by decide) (by rw[f.len];decide)
   ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
    dsimp only at eq
-   ext<;>dsimp only<;>omega
-  ·omega
+   ext<;>dsimp only<;>lia
+  ·lia
   ·decide
- omega
+ lia
 theorem uC87_4608 (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
   (e:S.e.natDegree=0) (dp:p.natDegree=9):Cut S 642:=by
  have t:=f.top
@@ -2511,8 +2511,8 @@ theorem uC87_5120 (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
  apply grid u v (flat S) 4 105 0 1023 509 1090 (by decide) (by rw[f.len];decide)
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  ext<;>dsimp only<;>omega
- ·omega
+  ext<;>dsimp only<;>lia
+ ·lia
  ·decide
 theorem uC87_5632 (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
   (e:S.e.natDegree=0) (dp:p.natDegree=11):Cut S 694:=by
@@ -2521,8 +2521,8 @@ theorem uC87_5632 (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
  apply grid u v (flat S) 10 55 0 511 506 694 (by decide) (by rw[f.len];decide)
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  ext<;>dsimp only<;>omega
- ·omega
+  ext<;>dsimp only<;>lia
+ ·lia
  ·decide
 theorem uC87_6144 (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
   (e:S.e.natDegree=0) (dp:p.natDegree=12):Cut S 2080:=by
@@ -2531,8 +2531,8 @@ theorem uC87_6144 (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
  apply grid u v (flat S) 2 170 0 2047 507 2080 (by decide) (by rw[f.len];decide)
  ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
   dsimp only at eq
-  ext<;>dsimp only<;>omega
- ·omega
+  ext<;>dsimp only<;>lia
+ ·lia
  ·decide
 end unL
 end

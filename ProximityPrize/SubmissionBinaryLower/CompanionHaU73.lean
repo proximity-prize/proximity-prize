@@ -280,7 +280,7 @@ theorem r73haU (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  subst zd
  have det73:=det0
  obtain ⟨x₀,y₀,u₀,z₀,hx,hy,hu,hz,det⟩:=det0
- rw[show x₀=xr by omega,show y₀=yr by omega,show u₀=uu by omega,show z₀=zz by omega] at det
+ rw[show x₀=xr by lia,show y₀=yr by omega,show u₀=uu by lia,show z₀=zz by lia] at det
  simp only[ujk,Bool.false_eq_true,if_false,if_true] at det
  obtain ⟨a₀,a₁,a₂⟩:=det
  have _m0 : (xr) % 2 = 0 := by clear * - red r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂; omega
@@ -385,8 +385,8 @@ theorem r73haU (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - r26;omega
  ·clear * - r29 r44 r18 r0;omega
  ·clear * - r23 r6;omega
- ·omega
- ·omega
+ ·lia
+ ·lia
  ·clear * - red;omega
  ·clear * - r3;omega
  ·clear * - r3;omega
@@ -399,11 +399,11 @@ theorem r73haU (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - r19 r42 r43;omega
  ·clear * - r23 r7 r44 r18;omega
  ·clear * - op;omega
- ·omega
+ ·lia
  ·clear * - na nb nc nd ne nf;omega
- ·omega
+ ·lia
  ·clear * - na nb nc nd ne nf;omega
- ·omega
+ ·lia
  ·clear * - na nb nc nd ne nf;omega
  ·omega
  ·clear * - na nb nc nd ne nf;omega

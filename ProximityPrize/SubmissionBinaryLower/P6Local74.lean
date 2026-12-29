@@ -4,296 +4,203 @@ set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.ubP.Gap74
 open Lean (RArray)
 open Int.Internal.Linear
-noncomputable def pay (g : Store) (d b : Nat) : Nat → Nat → Nat → Code :=
- Nat.rec (motive := fun _ => Nat → Nat → Code) (fun _ _ => atom 0)
+structure Channels where
+ pos : Nat
+ neg : Nat
+ rad : Nat
+def Channels.read (u : Channels) : Code :=
+ ⟨(u.pos:ℤ) - u.neg, Int.ofNat u.rad⟩
+
+def enough (u : Channels) : Bool :=
+ Nat.ble (Nat.succ u.neg) u.pos &&
+ Nat.ble (Nat.succ (Nat.add u.rad u.pos)) (Nat.add u.neg 1208925819614629174706176)
+theorem excessive {c : Context} {u : Channels} (p : Can c u.read) (b : enough u) : False := by
+ apply excess p
+ simp only [enough, Bool.and_eq_true, Nat.ble_eq] at b
+ change u.neg.succ ≤ u.pos ∧ (u.rad+u.pos).succ ≤ u.neg+1208925819614629174706176 at b
+ simp only [uzV, Channels.read, Bool.and_eq_true, decide_eq_true_eq, base67]
+ constructor
+ ·apply decide_eq_true;omega
+ ·apply decide_eq_true
+  change (u.rad:ℤ) + (↑u.pos - ↑u.neg) < 1208925819614629174706176
+  omega
+
+def Channels.zero : Channels := ⟨0,0,0⟩
+
+def Channels.plus (u v : Channels) : Channels :=
+ ⟨Nat.add u.pos v.pos, Nat.add u.neg v.neg, Nat.add u.rad v.rad⟩
+def Channels.minus (u v : Channels) : Channels :=
+ ⟨Nat.add u.pos v.neg, Nat.add u.neg v.pos, Nat.add u.rad v.rad⟩
+def Channels.times (c : Nat) (u : Channels) : Channels :=
+ ⟨Nat.mul c u.pos, Nat.mul c u.neg, Nat.mul c u.rad⟩
+def Channels.scale : Int → Channels → Channels
+ | .ofNat n, u => u.times n
+ | .negSucc n, u => (Channels.mk u.neg u.pos u.rad).times (Nat.succ n)
+def Channels.constant (x : Int) : Channels :=
+ ⟨x.toNat, (Int.neg x).toNat, x.natAbs⟩
+def Channels.variableAt (i : Nat) : Channels :=
+ ⟨Nat.shiftLeft 1 (Nat.mul 80 (Nat.succ i)), 0, 1⟩
+theorem Channels.plus_ok (u v : Channels) :
+ (u.plus v).read = inc u.read v.read := by
+ change Code.mk ((↑(u.pos+v.pos):ℤ)-↑(u.neg+v.neg)) ↑(u.rad+v.rad) = _
+ simp [inc,read]
+ ring
+theorem Channels.minus_ok (u v : Channels) :
+ (u.minus v).read = diff u.read v.read := by
+ change Code.mk ((↑(u.pos+v.neg):ℤ)-↑(u.neg+v.pos)) ↑(u.rad+v.rad) = _
+ simp [diff,read]
+ ring
+theorem Channels.times_ok (u : Channels) (n : Nat) :
+ (u.times n).read = mul (n:ℤ) u.read := by
+ change Code.mk ((↑(n*u.pos):ℤ)-↑(n*u.neg)) ↑(n*u.rad) = _
+ simp [mul,read,mul_sub]
+theorem Channels.scale_ok (u : Channels) (n : Int) :
+ (scale n u).read = mul n u.read := by
+ cases n with
+ | ofNat m => exact times_ok u m
+ | negSucc m =>
+   rw [scale,times_ok,Int.negSucc_eq]
+   simp only [mul,read,abs_neg,Code.mk.injEq]
+   exact ⟨by simp only [Nat.succ_eq_add_one,Nat.cast_add,Nat.cast_one]; ring,rfl⟩
+theorem Channels.constant_ok (x : Int) : (constant x).read = atom x := by
+ have b : (x.toNat:ℤ) - (-x).toNat = x := by omega
+ change Code.mk ((x.toNat:ℤ) - (-x).toNat) (x.natAbs:ℤ) = _
+ rw [b,Int.natCast_natAbs]
+ rfl
+theorem Channels.var_ok (i : Nat) : (variableAt i).read = coeff (i+1) := by
+ unfold coeff
+ unfold variableAt read
+ rw [Nat.cast_zero,sub_zero]
+ change Code.mk ((1 <<< (80 * (i+1)) : ℕ) : ℤ) 1 = _
+ rw [Nat.shiftLeft_eq,one_mul,pow_mul,Nat.cast_pow]
+ rfl
+noncomputable def encN : Expr → Channels :=
+ Expr.rec (motive := fun _ => Channels) Channels.constant Channels.variableAt
+  (fun _ _ x y => x.plus y) (fun _ _ x y => x.minus y) (fun _ x => Channels.scale (-1) x)
+  (fun k _ x => Channels.scale k x) (fun _ k x => Channels.scale k x)
+theorem encN_ok (a : Expr) : (encN a).read = encode a := by
+ induction a with
+ | num k => exact Channels.constant_ok k
+ | var i => exact Channels.var_ok i
+ | add a b h k => exact (Channels.plus_ok (encN a) (encN b)).trans (congrArg₂ inc h k)
+ | sub a b h k => exact (Channels.minus_ok (encN a) (encN b)).trans (congrArg₂ diff h k)
+ | neg a h => exact (Channels.scale_ok (encN a) (-1)).trans (congrArg (mul (-1)) h)
+ | mulL n a h | mulR a n h => exact (Channels.scale_ok (encN a) n).trans (congrArg (mul n) h)
+noncomputable def rowN : Formula → Channels
+ | .le a b => (encN a).minus (encN b)
+ | .lt a b => ((encN a).plus (Channels.constant 1)).minus (encN b)
+ | _ => Channels.zero
+theorem rowN_ok (a : Formula) : (rowN a).read = row a := by
+ cases a <;> simp only [rowN,row,Channels.plus_ok,Channels.minus_ok,Channels.constant_ok,encN_ok] <;> rfl
+theorem extractN {c : Context} {x : Formula} (h : seen c x) (b : Bool) :
+ Can c (rowN (project b x)).read := by rw [rowN_ok]; exact extract h b
+def accu (m : Nat) (x y : Channels) : Channels := (x.times m).plus y
+theorem accu_ok {c : Context} {x y : Channels} (m : Nat) (p : Can c x.read)
+    (q : Can c y.read) : Can c (accu m x y).read := by
+ rw [accu,Channels.plus_ok,Channels.times_ok]
+ exact combine m p q
+
+noncomputable def atIndex (g : Store) (i : Nat) : Channels :=
+ Nat.casesOn (motive := fun _ => Channels) i (rowN (project false (g 0)))
+  (fun j => rowN (project false (g (Nat.succ j))))
+theorem atIndex_ok {c : Context} {g : Store} (h : known c g) (i : Nat) :
+    Can c (atIndex g i).read := by
+ cases i <;> exact extractN (h _) false
+
+noncomputable def pay (g : Store) (d b : Nat) : Nat → Nat → Nat → Channels :=
+ Nat.rec (motive := fun _ => Nat → Nat → Channels) (fun _ _ => Channels.zero)
   (fun _ rest pos k =>
-   let atRow := pos + k % (1 <<< d)
-   let w := (k % (1 <<< b)) >>> d
-   inc (mul (Int.ofNat w) (row (project false (g atRow)))) (rest (atRow+1) (k >>> b)))
+   let atRow := Nat.add pos (Nat.mod k (Nat.shiftLeft 1 d))
+   let w := Nat.shiftRight (Nat.mod k (Nat.shiftLeft 1 b)) d
+   accu w (atIndex g atRow) (rest (Nat.succ atRow) (Nat.shiftRight k b)))
 
 theorem pay_ok {c : Context} {g : Store} (h : known c g) (d b n pos k : Nat) :
-    Can c (pay g d b n pos k) := by
+    Can c (pay g d b n pos k).read := by
  induction n generalizing pos k with
  | zero => exact zero_ok _
  | succ n ih =>
-   let idx := pos + k % (1 <<< d)
-   let w := (k % (1 <<< b)) >>> d
-   exact combine w (extract (h idx) false) (ih (idx+1) (k >>> b))
+   let idx := Nat.add pos (Nat.mod k (Nat.shiftLeft 1 d))
+   let w := Nat.shiftRight (Nat.mod k (Nat.shiftLeft 1 b)) d
+   exact accu_ok w (atIndex_ok h idx) (ih (idx+1) (Nat.shiftRight k b))
 
 inductive Tree where
  | s (d b n k : Nat)
  | d (i : Nat) (p q : Tree)
- | c (h k : Nat)
-
-noncomputable def payGapStore (g : Store) (d md b mb : Nat) :
-    Nat → Nat → Nat → Nat → Nat → Nat → Bool :=
-  @Nat.rec (fun _ => Nat → Nat → Nat → Nat → Nat → Bool)
-    (fun _ _ p neg r => overNat p neg r)
-    (fun _ ih pos k p neg r =>
-      let atRow := Nat.add pos (Nat.land k md)
-      let wt := Nat.shiftRight (Nat.land k mb) d
-      let pos' := Nat.add atRow 1
-      let k' := Nat.shiftRight k b
-      @NCode.casesOn (fun _ => Bool) (projEnc false (encFormula (g atRow))) fun vn vm vr =>
-        @Bool.casesOn (fun _ => Bool) vn
-          (ih pos' k' (Nat.add p (Nat.mul wt vm)) neg (Nat.add r (Nat.mul wt vr)))
-          (ih pos' k' p (Nat.add neg (Nat.mul wt vm)) (Nat.add r (Nat.mul wt vr))))
-
-theorem payGapStore_sound {c : Context} {g : Store} (h : known c g) (d md b mb : Nat) :
-    ∀ (n pos k p neg r : Nat), Can c ⟨(p : Int) - neg, r⟩ →
-      payGapStore g d md b mb n pos k p neg r = true → False
-  | 0, _, _, p, neg, r, hc, hok => overNat_sound hc hok
-  | n + 1, pos, k, p, neg, r, hc, hok => by
-    change (let atRow := Nat.add pos (Nat.land k md)
-      let wt := Nat.shiftRight (Nat.land k mb) d
-      let pos' := Nat.add atRow 1
-      let k' := Nat.shiftRight k b
-      @NCode.casesOn (fun _ => Bool) (projEnc false (encFormula (g atRow))) fun vn vm vr =>
-        @Bool.casesOn (fun _ => Bool) vn
-          (payGapStore g d md b mb n pos' k' (Nat.add p (Nat.mul wt vm)) neg (Nat.add r (Nat.mul wt vr)))
-          (payGapStore g d md b mb n pos' k' p (Nat.add neg (Nat.mul wt vm)) (Nat.add r (Nat.mul wt vr)))) = true at hok
-    dsimp only at hok
-    set atRow := Nat.add pos (Nat.land k md)
-    set wt := Nat.shiftRight (Nat.land k mb) d
-    have hp := projEnc_sound (encFormula_sound (h atRow)) false
-    have hcomb := @combine_ncode c p neg r wt (projEnc false (encFormula (g atRow))) hc hp
-    cases hv : projEnc false (encFormula (g atRow)) with
-    | mk vn vm vr =>
-      rw [hv] at hok hcomb
-      cases vn with
-      | false => exact payGapStore_sound h d md b mb n _ _ _ _ _ (hcomb.1 rfl) hok
-      | true => exact payGapStore_sound h d md b mb n _ _ _ _ _ (hcomb.2 rfl) hok
-
-noncomputable def payGapEnc (cur : RArray EncF) (d md b mb : Nat) :
-    Nat → Nat → Nat → Nat → Nat → Nat → Bool :=
-  @Nat.rec (fun _ => Nat → Nat → Nat → Nat → Nat → Bool)
-    (fun _ _ p neg r => overNat p neg r)
-    (fun _ ih pos k p neg r =>
-      let atRow := Nat.add pos (Nat.land k md)
-      let wt := Nat.shiftRight (Nat.land k mb) d
-      let pos' := Nat.add atRow 1
-      let k' := Nat.shiftRight k b
-      @NCode.casesOn (fun _ => Bool) (projEnc false (rgetC cur atRow)) fun vn vm vr =>
-        @Bool.casesOn (fun _ => Bool) vn
-          (ih pos' k' (Nat.add p (Nat.mul wt vm)) neg (Nat.add r (Nat.mul wt vr)))
-          (ih pos' k' p (Nat.add neg (Nat.mul wt vm)) (Nat.add r (Nat.mul wt vr))))
-
-theorem payGapEnc_sound {c : Context} {cur : RArray EncF} (h : presentEnc c cur) (d md b mb : Nat) :
-    ∀ (n pos k p neg r : Nat), Can c ⟨(p : Int) - neg, r⟩ →
-      payGapEnc cur d md b mb n pos k p neg r = true → False
-  | 0, _, _, p, neg, r, hc, hok => overNat_sound hc hok
-  | n + 1, pos, k, p, neg, r, hc, hok => by
-    change (let atRow := Nat.add pos (Nat.land k md)
-      let wt := Nat.shiftRight (Nat.land k mb) d
-      let pos' := Nat.add atRow 1
-      let k' := Nat.shiftRight k b
-      @NCode.casesOn (fun _ => Bool) (projEnc false (rgetC cur atRow)) fun vn vm vr =>
-        @Bool.casesOn (fun _ => Bool) vn
-          (payGapEnc cur d md b mb n pos' k' (Nat.add p (Nat.mul wt vm)) neg (Nat.add r (Nat.mul wt vr)))
-          (payGapEnc cur d md b mb n pos' k' p (Nat.add neg (Nat.mul wt vm)) (Nat.add r (Nat.mul wt vr)))) = true at hok
-    dsimp only at hok
-    set atRow := Nat.add pos (Nat.land k md)
-    set wt := Nat.shiftRight (Nat.land k mb) d
-    have hp := projEnc_sound (rgetC_present h atRow) false
-    have hcomb := @combine_ncode c p neg r wt (projEnc false (rgetC cur atRow)) hc hp
-    cases hv : projEnc false (rgetC cur atRow) with
-    | mk vn vm vr =>
-      rw [hv] at hok hcomb
-      cases vn with
-      | false => exact payGapEnc_sound h d md b mb n _ _ _ _ _ (hcomb.1 rfl) hok
-      | true => exact payGapEnc_sound h d md b mb n _ _ _ _ _ (hcomb.2 rfl) hok
-
-noncomputable def payGapStoreCOO (g : Store) (d md w mw q mq t mt mt1 td : Nat) (q0 : Bool) :
-    Nat → Nat → Nat → Nat → Nat → Nat → Bool :=
-  @Nat.rec (fun _ => Nat → Nat → Nat → Nat → Nat → Bool)
-    (fun _ _ p neg r => overNat p neg r)
-    (fun _ ih pos k p neg r =>
-      let gv := Nat.land k mt
-      let large := Nat.beq (Nat.add gv 1) mt1
-      let gap := @Bool.casesOn (fun _ => Nat) large gv (Nat.land (Nat.shiftRight k t) md)
-      let rem := Nat.shiftRight k (@Bool.casesOn (fun _ => Nat) large t td)
-      let wid := @Bool.casesOn (fun _ => Nat) q0
-        (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land rem 1) 0) w q) w
-      let wmask := @Bool.casesOn (fun _ => Nat) q0
-        (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land rem 1) 0) mw mq) mw
-      let u := @Bool.casesOn (fun _ => Nat) q0 (Nat.shiftRight rem 1) rem
-      let atRow := Nat.add pos gap
-      let wt := Nat.add (Nat.land u wmask) 1
-      let pos' := Nat.add atRow 1
-      let k' := Nat.shiftRight u wid
-      @NCode.casesOn (fun _ => Bool) (projEnc false (encFormula (g atRow))) fun vn vm vr =>
-        @Bool.casesOn (fun _ => Bool) vn
-          (ih pos' k' (Nat.add p (Nat.mul wt vm)) neg (Nat.add r (Nat.mul wt vr)))
-          (ih pos' k' p (Nat.add neg (Nat.mul wt vm)) (Nat.add r (Nat.mul wt vr))))
-
-theorem payGapStoreCOO_sound {c : Context} {g : Store} (h : known c g)
-    (d md w mw q mq t mt mt1 td : Nat) (q0 : Bool) :
-    ∀ (n pos k p neg r : Nat), Can c ⟨(p : Int) - neg, r⟩ →
-      payGapStoreCOO g d md w mw q mq t mt mt1 td q0 n pos k p neg r = true → False
-  | 0, _, _, p, neg, r, hc, hok => overNat_sound hc hok
-  | n + 1, pos, k, p, neg, r, hc, hok => by
-    change (let gv := Nat.land k mt
-      let large := Nat.beq (Nat.add gv 1) mt1
-      let gap := @Bool.casesOn (fun _ => Nat) large gv (Nat.land (Nat.shiftRight k t) md)
-      let rem := Nat.shiftRight k (@Bool.casesOn (fun _ => Nat) large t td)
-      let wid := @Bool.casesOn (fun _ => Nat) q0
-        (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land rem 1) 0) w q) w
-      let wmask := @Bool.casesOn (fun _ => Nat) q0
-        (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land rem 1) 0) mw mq) mw
-      let u := @Bool.casesOn (fun _ => Nat) q0 (Nat.shiftRight rem 1) rem
-      let atRow := Nat.add pos gap
-      let wt := Nat.add (Nat.land u wmask) 1
-      let pos' := Nat.add atRow 1
-      let k' := Nat.shiftRight u wid
-      @NCode.casesOn (fun _ => Bool) (projEnc false (encFormula (g atRow))) fun vn vm vr =>
-        @Bool.casesOn (fun _ => Bool) vn
-          (payGapStoreCOO g d md w mw q mq t mt mt1 td q0 n pos' k' (Nat.add p (Nat.mul wt vm)) neg (Nat.add r (Nat.mul wt vr)))
-          (payGapStoreCOO g d md w mw q mq t mt mt1 td q0 n pos' k' p (Nat.add neg (Nat.mul wt vm)) (Nat.add r (Nat.mul wt vr)))) = true at hok
-    dsimp only at hok
-    set gv := Nat.land k mt
-    set large := Nat.beq (Nat.add gv 1) mt1
-    set gap := @Bool.casesOn (fun _ => Nat) large gv (Nat.land (Nat.shiftRight k t) md)
-    set rem := Nat.shiftRight k (@Bool.casesOn (fun _ => Nat) large t td)
-    set wid := @Bool.casesOn (fun _ => Nat) q0 (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land rem 1) 0) w q) w
-    set wmask := @Bool.casesOn (fun _ => Nat) q0 (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land rem 1) 0) mw mq) mw
-    set u := @Bool.casesOn (fun _ => Nat) q0 (Nat.shiftRight rem 1) rem
-    set atRow := Nat.add pos gap
-    set wt := Nat.add (Nat.land u wmask) 1
-    have hp := projEnc_sound (encFormula_sound (h atRow)) false
-    have hcomb := @combine_ncode c p neg r wt (projEnc false (encFormula (g atRow))) hc hp
-    cases hv : projEnc false (encFormula (g atRow)) with
-    | mk vn vm vr =>
-      rw [hv] at hok hcomb
-      cases vn with
-      | false => exact payGapStoreCOO_sound h d md w mw q mq t mt mt1 td q0 n _ _ _ _ _ (hcomb.1 rfl) hok
-      | true => exact payGapStoreCOO_sound h d md w mw q mq t mt mt1 td q0 n _ _ _ _ _ (hcomb.2 rfl) hok
-
-noncomputable def payGapEncCOO (cur : RArray EncF) (d md w mw q mq t mt mt1 td : Nat) (q0 : Bool) :
-    Nat → Nat → Nat → Nat → Nat → Nat → Bool :=
-  @Nat.rec (fun _ => Nat → Nat → Nat → Nat → Nat → Bool)
-    (fun _ _ p neg r => overNat p neg r)
-    (fun _ ih pos k p neg r =>
-      let gv := Nat.land k mt
-      let large := Nat.beq (Nat.add gv 1) mt1
-      let gap := @Bool.casesOn (fun _ => Nat) large gv (Nat.land (Nat.shiftRight k t) md)
-      let rem := Nat.shiftRight k (@Bool.casesOn (fun _ => Nat) large t td)
-      let wid := @Bool.casesOn (fun _ => Nat) q0
-        (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land rem 1) 0) w q) w
-      let wmask := @Bool.casesOn (fun _ => Nat) q0
-        (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land rem 1) 0) mw mq) mw
-      let u := @Bool.casesOn (fun _ => Nat) q0 (Nat.shiftRight rem 1) rem
-      let atRow := Nat.add pos gap
-      let wt := Nat.add (Nat.land u wmask) 1
-      let pos' := Nat.add atRow 1
-      let k' := Nat.shiftRight u wid
-      @NCode.casesOn (fun _ => Bool) (projEnc false (rgetC cur atRow)) fun vn vm vr =>
-        @Bool.casesOn (fun _ => Bool) vn
-          (ih pos' k' (Nat.add p (Nat.mul wt vm)) neg (Nat.add r (Nat.mul wt vr)))
-          (ih pos' k' p (Nat.add neg (Nat.mul wt vm)) (Nat.add r (Nat.mul wt vr))))
-
-theorem payGapEncCOO_sound {c : Context} {cur : RArray EncF} (h : presentEnc c cur)
-    (d md w mw q mq t mt mt1 td : Nat) (q0 : Bool) :
-    ∀ (n pos k p neg r : Nat), Can c ⟨(p : Int) - neg, r⟩ →
-      payGapEncCOO cur d md w mw q mq t mt mt1 td q0 n pos k p neg r = true → False
-  | 0, _, _, p, neg, r, hc, hok => overNat_sound hc hok
-  | n + 1, pos, k, p, neg, r, hc, hok => by
-    change (let gv := Nat.land k mt
-      let large := Nat.beq (Nat.add gv 1) mt1
-      let gap := @Bool.casesOn (fun _ => Nat) large gv (Nat.land (Nat.shiftRight k t) md)
-      let rem := Nat.shiftRight k (@Bool.casesOn (fun _ => Nat) large t td)
-      let wid := @Bool.casesOn (fun _ => Nat) q0
-        (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land rem 1) 0) w q) w
-      let wmask := @Bool.casesOn (fun _ => Nat) q0
-        (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land rem 1) 0) mw mq) mw
-      let u := @Bool.casesOn (fun _ => Nat) q0 (Nat.shiftRight rem 1) rem
-      let atRow := Nat.add pos gap
-      let wt := Nat.add (Nat.land u wmask) 1
-      let pos' := Nat.add atRow 1
-      let k' := Nat.shiftRight u wid
-      @NCode.casesOn (fun _ => Bool) (projEnc false (rgetC cur atRow)) fun vn vm vr =>
-        @Bool.casesOn (fun _ => Bool) vn
-          (payGapEncCOO cur d md w mw q mq t mt mt1 td q0 n pos' k' (Nat.add p (Nat.mul wt vm)) neg (Nat.add r (Nat.mul wt vr)))
-          (payGapEncCOO cur d md w mw q mq t mt mt1 td q0 n pos' k' p (Nat.add neg (Nat.mul wt vm)) (Nat.add r (Nat.mul wt vr)))) = true at hok
-    dsimp only at hok
-    set gv := Nat.land k mt
-    set large := Nat.beq (Nat.add gv 1) mt1
-    set gap := @Bool.casesOn (fun _ => Nat) large gv (Nat.land (Nat.shiftRight k t) md)
-    set rem := Nat.shiftRight k (@Bool.casesOn (fun _ => Nat) large t td)
-    set wid := @Bool.casesOn (fun _ => Nat) q0 (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land rem 1) 0) w q) w
-    set wmask := @Bool.casesOn (fun _ => Nat) q0 (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land rem 1) 0) mw mq) mw
-    set u := @Bool.casesOn (fun _ => Nat) q0 (Nat.shiftRight rem 1) rem
-    set atRow := Nat.add pos gap
-    set wt := Nat.add (Nat.land u wmask) 1
-    have hp := projEnc_sound (rgetC_present h atRow) false
-    have hcomb := @combine_ncode c p neg r wt (projEnc false (rgetC cur atRow)) hc hp
-    cases hv : projEnc false (rgetC cur atRow) with
-    | mk vn vm vr =>
-      rw [hv] at hok hcomb
-      cases vn with
-      | false => exact payGapEncCOO_sound h d md w mw q mq t mt mt1 td q0 n _ _ _ _ _ (hcomb.1 rfl) hok
-      | true => exact payGapEncCOO_sound h d md w mw q mq t mt mt1 td q0 n _ _ _ _ _ (hcomb.2 rfl) hok
-
 noncomputable def accepts (g : Store) : Tree → Bool
- | .s d b n k => payGapStore g d (Nat.sub (Nat.shiftLeft 1 d) 1) b (Nat.sub (Nat.shiftLeft 1 b) 1) n 0 k 0 0 0
- | .c h k =>
-   let d := Nat.land (Nat.shiftRight h 7) 15
-   let w := Nat.shiftRight h 20
-   let q := Nat.land (Nat.shiftRight h 15) 31
-   let t := Nat.land (Nat.shiftRight h 11) 15
-   let n := Nat.land h 127
-   let mt1 := Nat.shiftLeft 1 t
-   payGapStoreCOO g d (Nat.sub (Nat.shiftLeft 1 d) 1) w (Nat.sub (Nat.shiftLeft 1 w) 1)
-     q (Nat.sub (Nat.shiftLeft 1 q) 1) t (Nat.sub mt1 1) mt1 (Nat.add t d) (Nat.beq q 0) n 0 k 0 0 0
+ | .s d b n k => enough (pay g d b n 0 k)
  | .d i p q => accepts (follow g i false) p && accepts (follow g i true) q
 
 theorem udp {c : Context} {g : Store} (p : Tree) (a : known c g) (h : accepts g p) : False := by
  induction p generalizing g with
- | s d b n k => exact payGapStore_sound a _ _ _ _ _ 0 k 0 0 0 (zero_ok c) h
- | c h0 k =>
-   unfold accepts at h
-   exact payGapStoreCOO_sound a (Nat.land (Nat.shiftRight h0 7) 15) _ _ _ _ _ _ _ _ _ _ _ 0 k 0 0 0 (zero_ok c) h
+ | s d b n k => exact excessive (pay_ok a d b n 0 k) h
  | d i p q l r =>
    rw [accepts, Bool.and_eq_true] at h
    exact (choose a i).elim (fun u => l u h.1) (fun v => r v h.2)
-
-noncomputable def acceptsEnc (p : Tree) (cur : RArray EncF) : Bool :=
-  @Tree.rec (fun _ => RArray EncF → Bool)
-    (fun d b n k cur => payGapEnc cur d (Nat.sub (Nat.shiftLeft 1 d) 1) b (Nat.sub (Nat.shiftLeft 1 b) 1) n 0 k 0 0 0)
-    (fun i _ _ ihl ihr cur =>
-      let ef := rgetC cur i
-      ihl (rset cur i (pickEnc false ef)) && ihr (rset cur i (pickEnc true ef)))
-    (fun h k cur =>
-      let d := Nat.land (Nat.shiftRight h 7) 15
-      let w := Nat.shiftRight h 20
-      let q := Nat.land (Nat.shiftRight h 15) 31
-      let t := Nat.land (Nat.shiftRight h 11) 15
-      let n := Nat.land h 127
-      let mt1 := Nat.shiftLeft 1 t
-      payGapEncCOO cur d (Nat.sub (Nat.shiftLeft 1 d) 1) w (Nat.sub (Nat.shiftLeft 1 w) 1)
-        q (Nat.sub (Nat.shiftLeft 1 q) 1) t (Nat.sub mt1 1) mt1 (Nat.add t d) (Nat.beq q 0) n 0 k 0 0 0)
-    p cur
-
-noncomputable def acceptsFast (t : RArray Formula) (p : Tree) : Bool :=
-  acceptsEnc p (encTree t)
-
-theorem acceptsEnc_sound {c : Context} :
-    ∀ (p : Tree) (cur : RArray EncF), presentEnc c cur → acceptsEnc p cur = true → False
-  | .s d b n k, cur, h1, hok =>
-    payGapEnc_sound h1 d (Nat.sub (Nat.shiftLeft 1 d) 1) b (Nat.sub (Nat.shiftLeft 1 b) 1) n 0 k 0 0 0 (zero_ok c) hok
-  | .d i l r, cur, h1, hok => by
-    change (acceptsEnc l (rset cur i (pickEnc false (rgetC cur i))) &&
-      acceptsEnc r (rset cur i (pickEnc true (rgetC cur i)))) = true at hok
-    rw [Bool.and_eq_true] at hok
-    have hold : seenEnc c (rgetC cur i) := by rw [rgetC_eq]; exact rget_present h1 i
-    rcases pickEnc_sound hold with hl | hr
-    · exact acceptsEnc_sound l _ (rset_present h1 i hl) hok.1
-    · exact acceptsEnc_sound r _ (rset_present h1 i hr) hok.2
-  | .c h k, cur, h1, hok => by
-    unfold acceptsEnc at hok
-    exact payGapEncCOO_sound h1 (Nat.land (Nat.shiftRight h 7) 15) _ _ _ _ _ _ _ _ _ _ _ 0 k 0 0 0 (zero_ok c) hok
-
-theorem uci (c : Context) (t : RArray Formula) (p : Tree) (h : present c t) (cert : acceptsFast t p) : False :=
- acceptsEnc_sound p (encTree t) (encTree_present h) cert
+theorem uci (c : Context) (t : RArray Formula) (p : Tree) (h : present c t) (cert : accepts t.get p) : False :=
+ udp p (load h) cert
+noncomputable def fc {α:Type} (x:Nat) (f:Nat→α):α:=Nat.rec (f 0) (fun n _ => f (Nat.succ n)) x
+theorem fce {α:Type} (x:Nat) (f:Nat→α):fc x f = f x:=by cases x<;>rfl
+noncomputable def rk (f:Formula) (c:Channels→Bool):Bool :=
+ Formula.casesOn (motive:=fun _ => Bool) f (fun a b => c ((encN a).minus (encN b)))
+  (fun a b => c (((encN a).plus (Channels.constant 1)).minus (encN b))) (fun _ _ => c Channels.zero) (fun p _ => c (rowN p))
+theorem rke (f:Formula) (c:Channels→Bool):rk f c = c (rowN (project false f)):=by cases f<;>rfl
+noncomputable def pZ (g:Store) (d b:Nat):Nat→Nat→Nat→(Nat→Nat→Nat→Bool)→Bool :=
+ Nat.rec (motive:=fun _ => Nat→Nat→(Nat→Nat→Nat→Bool)→Bool) (fun _ _ c => c 0 0 0)
+  (fun _ rest pos k c => fc (Nat.add pos (Nat.mod k (Nat.shiftLeft 1 d))) fun r => rk (g r) fun u =>
+   Channels.rec (motive:=fun _ => Bool) (fun p n q => rest (Nat.succ r) (Nat.shiftRight k b) fun P N R =>
+    c (Nat.add (Nat.mul (Nat.shiftRight (Nat.mod k (Nat.shiftLeft 1 b)) d) p) P) (Nat.add (Nat.mul (Nat.shiftRight (Nat.mod k (Nat.shiftLeft 1 b)) d) n) N) (Nat.add (Nat.mul (Nat.shiftRight (Nat.mod k (Nat.shiftLeft 1 b)) d) q) R)) u)
+theorem pZe (g:Store) (d b n:Nat):∀ pos k c,pZ g d b n pos k c =
+   c (pay g d b n pos k).pos (pay g d b n pos k).neg (pay g d b n pos k).rad:=by
+ induction n with
+ | zero => exact fun _ _ _ => rfl
+ | succ n x =>
+   intro pos k c
+   change (fc (Nat.add pos (Nat.mod k (Nat.shiftLeft 1 d))) fun r => rk (g r) fun u =>
+    Channels.rec (motive:=fun _ => Bool) (fun p n' q => pZ g d b n (Nat.succ r) (Nat.shiftRight k b) fun P N R =>
+     c (Nat.add (Nat.mul (Nat.shiftRight (Nat.mod k (Nat.shiftLeft 1 b)) d) p) P) (Nat.add (Nat.mul (Nat.shiftRight (Nat.mod k (Nat.shiftLeft 1 b)) d) n') N) (Nat.add (Nat.mul (Nat.shiftRight (Nat.mod k (Nat.shiftLeft 1 b)) d) q) R)) u) = _
+   have e:∀ r,rowN (project false (g r)) = atIndex g r:=fun r => by cases r<;>rfl
+   simp only [fce,rke,x,e]; rfl
+def nb (m r:Nat):Bool:=Nat.beq (Nat.land 1 (Nat.shiftRight m r)) 0
+theorem nbt (m r:Nat):nb m r = true↔m.testBit r = false:=by
+ unfold nb Nat.testBit
+ change (Nat.beq (1 &&& m >>> r) 0 = true)↔_
+ simp
+theorem nbl {m i r:Nat} (c:nb (Nat.lor m (Nat.shiftLeft 1 i)) r = true):r ≠ i ∧ nb m r = true:=by
+ rw [nbt] at c ⊢
+ change (m ||| 1 <<< i).testBit r = false at c
+ rw [Nat.testBit_or,Bool.or_eq_false_iff] at c
+ refine ⟨?_,c.1⟩
+ rintro rfl
+ simp [Nat.one_shiftLeft] at c
+noncomputable def aM (g:Store):Tree→Store→Nat→Bool :=
+ Tree.rec (fun d b n k G m => fc d fun d => fc b fun b => fc k fun k =>
+   pZ (fun r => @Bool.rec (fun _ => Formula) (G r) (g r) (nb m r)) d b n 0 k fun P N R => enough ⟨P,N,R⟩)
+  (fun i _ _ x y G m => fc i fun i => fc (Nat.lor m (Nat.shiftLeft 1 i)) fun m => x (follow G i false) m && y (follow G i true) m)
+theorem aMe (g:Store) (p:Tree):∀ G m,(∀ r,nb m r = true→G r = g r)→aM g p G m = accepts G p:=by
+ induction p with
+ | s d b n k =>
+   intro G m H
+   change (fc d fun d => fc b fun b => fc k fun k =>
+     pZ (fun r => @Bool.rec (fun _ => Formula) (G r) (g r) (nb m r)) d b n 0 k fun P N R => enough ⟨P,N,R⟩) = _
+   have e:(fun r => @Bool.rec (fun _ => Formula) (G r) (g r) (nb m r)) = G:=by
+    funext r
+    cases c:nb m r
+    · rfl
+    · exact (H r c).symm
+   rw [fce,fce,fce,pZe,e]; rfl
+ | d i p q x y =>
+   intro G m H
+   have K (s:Bool):∀ r,nb (Nat.lor m (Nat.shiftLeft 1 i)) r = true→follow G i s r = g r:=by
+    intro r c
+    obtain ⟨u,v⟩:=nbl c
+    unfold follow
+    cases e:Nat.beq r i
+    · exact H r v
+    · exact (u (Nat.eq_of_beq_eq_true e)).elim
+   change (fc i fun i => fc (Nat.lor m (Nat.shiftLeft 1 i)) fun m => aM g p (follow G i false) m && aM g q (follow G i true) m) = _
+   rw [fce,fce,x _ _ (K false),y _ _ (K true)]; rfl
+noncomputable instance {g:Store} {p:Tree}:Decidable (accepts g p = true) :=
+ if h:aM g p g 0 = true then isTrue (aMe g p g 0 (fun _ _ => rfl)▸h) else instDecidableEqBool _ _
 end ProximityPrize.SubmissionBinaryLower.ubP.Gap74
 namespace ProximityPrize.SubmissionBinaryLower.uhf
 def uev (e i b H:ℤ):Prop:=(e=0∧i=0∧b=0∧H=0)∨(e=1∧i=0∧b=0∧H=0)∨(e=1∧i=0∧b=0∧H=1)∨(e=1∧i=1∧b=0∧H=0)∨(e=1∧i=1∧b=1∧H=0)
@@ -3964,18 +3871,26 @@ abbrev jV5y:=(a (a (a jVHq jVf) (v 5)) jVB9)
 end ProximityPrize.SubmissionBinaryLower.uhf
 
 namespace ProximityPrize.SubmissionBinaryLower.ubP
+section
+local infixl:75 " >>>ₙ " => Nat.shiftRight
+local infixl:75 " <<<ₙ " => Nat.shiftLeft
+local infixl:70 " %ₙ " => Nat.mod
+local infixl:65 " +ₙ " => Nat.add
 def uCON (d w q t : Nat) : Nat → Nat → Nat :=
  Nat.rec (motive := fun _ => Nat → Nat) (fun _ => 0)
   (fun _ rest k =>
-    let g := k % (1 <<< t)
-    let large := Nat.beq (g+1) (1 <<< t)
-    let gap := bif large then (k >>> t) % (1 <<< d) else g
-    let rem := k >>> (bif large then t+d else t)
-    let wid := bif Nat.beq q 0 then w else bif Nat.beq (rem % 2) 0 then q else w
-    let u := bif Nat.beq q 0 then rem else rem >>> 1
-    gap + (((u % (1 <<< wid)) + 1) <<< d) + (rest (u >>> wid) <<< (d+w)))
+    let g := k %ₙ (1 <<<ₙ t)
+    let large := Nat.beq (g+ₙ1) (1 <<<ₙ t)
+    let gap := bif large then (k >>>ₙ t) %ₙ (1 <<<ₙ d) else g
+    let rem := k >>>ₙ (bif large then t+ₙd else t)
+    let wid := bif Nat.beq q 0 then w else bif Nat.beq (rem %ₙ 2) 0 then q else w
+    let u := bif Nat.beq q 0 then rem else rem >>>ₙ 1
+    gap +ₙ (((u %ₙ (1 <<<ₙ wid)) +ₙ 1) <<<ₙ d) +ₙ (rest (u >>>ₙ wid) <<<ₙ (d+ₙw)))
 abbrev jU (h k : Nat) : Gap74.Tree :=
- Gap74.Tree.c h k
+ let d := (h >>>ₙ 7) %ₙ 16
+ let w := h >>>ₙ 20
+ Gap74.Tree.s d (d+ₙw) (h%ₙ128) (uCON d w ((h >>>ₙ 15)%ₙ32) ((h >>>ₙ 11)%ₙ16) (h%ₙ128) k)
+end
 end ProximityPrize.SubmissionBinaryLower.ubP
 
 namespace ProximityPrize.SubmissionBinaryLower.uhf

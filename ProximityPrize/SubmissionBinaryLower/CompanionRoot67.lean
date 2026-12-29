@@ -44,38 +44,6 @@ private theorem root67 (u:G) (un:u≠0) (e:∀x:L,ord x u%2=0) :
  rw[ujp _ _ Finset.subset_union_left Finset.subset_union_right] at nonneg
  exact (not_lt.mpr nonneg) neg
 
-private theorem uDH8 {R T ν h:G} {b:ℤ}
-  (tn:T≠0) (eq:R/T=h^4)
-  (td:4*deg T≤b-2097152)
-  (rd:R+ν*T=0∨4*deg (R+ν*T)≤b-2097152)
-  (low:∃ a:G,deg (ν+a^8)<8) (dn:∂ h≠0) :
-  4*deg ((∂ h)^4)≤b-2097152-4*deg T:=by
- obtain ⟨a,ha⟩:=low
- let v:=h+a^2
- have dv:∂ v=∂ h:=by unfold v;rw[ufR,uhJ,add_zero]
- have vn:v≠0:=by
-  intro z;apply dn;rw[←dv,z]
-  exact (uh9 _).mpr ⟨0,by simp⟩
- have cap:deg (v^4)≤max 7 ((b-2097152-4*deg T)/4):=by
-  have form:v^4=(R/T+ν)+(ν+a^8):=by
-   unfold v
-   rw[show (h+a^2)^4=h^4+(a^2)^4 from add_pow_char_pow _ _ 2 2,
-    ←pow_mul,eq,add_assoc,←add_assoc ν,CharTwo.add_self_eq_zero,zero_add]
-  have nz:=pow_ne_zero 4 vn
-  rw[form] at nz ⊢
-  refine cap_add ?_ (fun _=>le_max_of_le_left (by omega)) nz
-  rw[show R/T+ν=(R+ν*T)/T by rw[add_div,mul_div_cancel_right₀ _ tn]]
-  intro n
-  have rt:R+ν*T≠0:=by intro y;apply n;rw[y,zero_div]
-  rw[ufz rt tn]
-  have z:=rd.resolve_left rt
-  omega
- have bound:=ujh v (dv ▸ dn)
- rw[dv] at bound
- rw[udA vn] at cap
- rw[udA dn]
- omega
-
 private theorem uBE2 {R T ν h:G} {b:ℤ}
   (tn:T≠0) (eq:R/T=h^2)
   (td:4*deg T≤b-2097152)

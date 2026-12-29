@@ -74,9 +74,9 @@ theorem un5 (W WF q T H:ℕ) (hW:WF≤W) (hT:H≤T)
  have cs:=ulF 1048575 (W-WF) 4351 q (T-H) 25366 2 (by decide) (by decide) h r
  dsimp only at cs;rw[uov] at cs;dsimp only at cs;zify [hW,hT] at cs;linear_combination cs
 def priceWitness (q:ℕ):CapWitness:=
- ⟨true,3044,10839808603,272,70,428255,31372825590,(if q=1 then 42210537041 else 68735797733),0,0⟩
+ ⟨true,3054,10801331444,273,70,428175,31515103551,(if q=1 then 42314337843 else 68872260366),0,0⟩
 theorem priced (q:ℕ) (hq:q=1∨q=2):
-  uhe.allowance 8514 42779 46069351048 800336000 q (189113053*q)
+  uhe.allowance 8514 42779 46074470928 803817600 q (188258956*q)
    (5936200000000000000*q) (priceWitness q)=true:=by
  rcases hq with rfl | rfl<;>decide +kernel
 theorem uA8D:rankKerD 8514 4352=248633975459∧localMoment 8514 4352=1805826076138242:=
@@ -130,22 +130,22 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
 def affineWeight (n₀ n₁ n₃ E N:ℤ):ℤ:=
- 26734100111-756*(n₀+n₁)+3236*n₃-756*E+7296*N
+ 26732737871-756*(n₀+n₁)+3236*n₃-756*E+7296*N
 def localCost (q T H m k:ℕ):ℤ:=
  (rankKerD m 4352:ℤ)*(T+1)-q*(localMoment m 4352) -
   ((rankKerD (m-k) 4351:ℤ)*((T:ℤ)-H+1)-q*(localMoment (m-k) 4351))
 def sourcePart (q h:ℕ) (W tau:ℤ):ℤ:=
- let T:ℤ:=188930269*q
+ let T:ℤ:=188076172*q
  (W+1)*((T+1)*100961678-q*1387147428022-h*0) -
   (T+1)*1454527901542034634+q*24814607220199201409524+h*0 -
   tau*((T+1)*0-q*0-h*0)
 def cofactorPart (q H h:ℕ) (W WF tau:ℤ):ℤ:=
- let T:ℤ:=188930269*q
+ let T:ℤ:=188076172*q
  (W-WF+2)*((T-H+1)*100918900-q*1386283071100-h*0) -
   (T-H+1)*1453621558621347192+q*24794244569910333500836+h*0 -
   tau*((T-H+1)*0-q*0-h*0)
 def groupedDebt (q H:ℕ) (n₀ n₁ n₃ nᵣ E N M zc:ℤ):ℤ:=
- let T:ℕ:=188930269*q
+ let T:ℕ:=188076172*q
  n₀*localCost q T H 8514 0 +
  (n₁-M)*localCost q T H 8514 1 +
  M*localCost q T H 12162 1 +
@@ -170,9 +170,9 @@ def udx (q:ℕ) (t n₀ n₁ n₃ E tau N M zc de:ℤ):Prop:=
 attribute [local irreducible] rankKerD localMoment in
 theorem cross_pass (q:ℕ) (hq:q=1∨q=2) (t n₀ n₁ n₃ E tau N M zc de:ℤ)
   (hn0:0≤n₀) (hn1:0≤n₁) (hv:0≤n₃) (he:0≤E) (hz:0≤tau) (ht:0≤t)
-  (ec:E+3*n₃≤279038) (mn:0≤M) (small:0≤N) (nt:N≤51000) (zn:0≤zc) (dn:0≤de) (mm:M≤51000) (dd:de≤422515) (mix73:7296*(N+M)+320*de≤450000000)
-  (room:0≤(-80248942:ℤ)-t-0*tau+7296*(N+M)+320*de-756*n₀-756*n₁+5504*n₃)
-  (row:317021*1000000≤1000000*t+2561511*n₀+1280670*n₁-1201544*n₃+0*tau+258500*N+182000*M+330000*zc+60000*de):
+  (ec:E+3*n₃≤282503) (mn:0≤M) (small:0≤N) (nt:N≤51000) (zn:0≤zc) (dn:0≤de) (mm:M≤51000) (dd:de≤424556) (mix73:7296*(N+M)+320*de≤450000000)
+  (room:0≤(-84230722:ℤ)-t-0*tau+7296*(N+M)+320*de-756*n₀-756*n₁+5504*n₃)
+  (row:317603*1000000≤1000000*t+2561511*n₀+1280670*n₁-1201544*n₃+0*tau+258500*N+182000*M+330000*zc+60000*de):
   udx q t n₀ n₁ n₃ E tau N M zc de:=by
  refine ⟨?_,?_,?_,?_,?_⟩
  ·unfold affineWeight;linarith only[mn,dn,room,ec,ht]
@@ -221,9 +221,9 @@ def udx75 (q:ℕ) (t n₀ n₁ n₃ E tau N M zc de:ℤ):Prop:=
 attribute [local irreducible] rankKerD localMoment in
 theorem cross_pass75 (q:ℕ) (hq:q=1∨q=2) (t n₀ n₁ n₃ E tau N M zc de:ℤ)
   (hn0:0≤n₀) (hn1:0≤n₁) (hv:0≤n₃) (he:0≤E) (hz:0≤tau) (ht:0≤t)
-  (ec:E+3*n₃≤279038) (mn:0≤M) (small:0≤N) (nt:N≤51000) (zn:0≤zc) (dn:0≤de) (mm:M≤51000) (dd:de≤422515) (mix73:7296*(N+M)+600*de≤450000000)
-  (room:0≤(-80248942:ℤ)-t-0*tau+7296*(N+M)+600*de-756*n₀-756*n₁+5504*n₃)
-  (row:317619*1000000≤1000000*t+2561511*n₀+1280670*n₁-1201552*n₃+0*tau+257821*N+181824*M+332584*zc+106288*de):
+  (ec:E+3*n₃≤282503) (mn:0≤M) (small:0≤N) (nt:N≤51000) (zn:0≤zc) (dn:0≤de) (mm:M≤51000) (dd:de≤424556) (mix73:7296*(N+M)+600*de≤450000000)
+  (room:0≤(-84230722:ℤ)-t-0*tau+7296*(N+M)+600*de-756*n₀-756*n₁+5504*n₃)
+  (row:318487*1000000≤1000000*t+2561511*n₀+1280670*n₁-1201552*n₃+0*tau+257821*N+181824*M+332584*zc+106288*de):
   udx75 q t n₀ n₁ n₃ E tau N M zc de:=by
  refine ⟨?_,?_,?_,?_,?_⟩
  ·unfold affineWeight;linarith only[mn,dn,room,ec,ht]

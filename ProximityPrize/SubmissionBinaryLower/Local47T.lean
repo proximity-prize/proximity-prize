@@ -124,4 +124,11 @@ theorem row47T (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   clear * - near u hi hy ha hz ho hθ dd small
   omega
  clear * - near sm cases u n slack tlo zt loss mid high tight small hi hy fee dd ha hm g0 hθ ho hq bo pc ft hl even ye flat go hz pl base heavy rl angle nt rel
- interval_cases m<;>grind (liaSteps:=15800) (splits:=50) -ring
+ have hm2 : m % 2 = 0 := by clear * - cases; omega
+ have hg2 : g = 0 ∨ g = 1 ∨ g = 2 := by clear * - cases sm g0 u n; omega
+ subst heavy
+ rcases (show m=0∨m=2∨m=4∨m=6 by clear * - hm sm hm2; omega) with rfl|rfl|rfl|rfl <;>
+  rcases hg2 with rfl|rfl|rfl <;>
+  first | omega |
+   (rcases (show (i=0∧e=0)∨(i=0∧e=1)∨(i=1∧e=1) by clear * - hi; omega) with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;>
+    (have hk : k = _ := eq_sub_of_add_eq tight.1; subst hk; first | omega | grind (liaSteps:=4500) (splits:=25) -ring))

@@ -46,7 +46,7 @@ private theorem uBA8 {i a h o y g G e C m k w r v b p T u:ℤ}
   (main:16≤G → r<w → a+2*G-w-r≤0 → v=1 → w≤2*r+i-4*v)
   (pay:Reserve53 k r w e v i a G p T u): Place53 k r w a e G C v i b p T u:=by
  have lo:=s.low
- refine ⟨s.basic gn,s.lead,s.src,s.parity,⟨by omega,vl⟩,three,so,?_,?_,s.atFar,?_,?_,pay⟩
+ refine ⟨s.basic gn,s.lead,s.src,s.parity,⟨by lia,vl⟩,three,so,?_,?_,s.atFar,?_,?_,pay⟩
  ·intro eq
   obtain ⟨l,gg,n⟩:=s.atZero eq
   exact ⟨s.zero eq,l,gg,n,z eq⟩
@@ -58,18 +58,18 @@ private theorem uBA8 {i a h o y g G e C m k w r v b p T u:ℤ}
   have ev:=pos gp
   clear * - vl cc f ep ei ev lo
   by_cases h:i=1
-  ·have :=ei h;omega
+  ·have :=ei h;lia
   by_cases h:v=1
-  ·have :=ev h;omega
-  omega
+  ·have :=ev h;lia
+  lia
  ·intro gp ce kw
   refine ⟨?_,nr gp ce⟩
   have t:=s.atNear gp ce kw
   by_cases y:v=1
-  ·have :=three y;omega
-  omega
+  ·have :=three y;lia
+  lia
  intro hg hw cut
- have gp:0<G:=by omega
+ have gp:0<G:=by lia
  have pg:C<G:=by
   by_contra! ge
   exact (not_le.mpr hw) (s.atFar gp ge).2
@@ -81,12 +81,12 @@ private theorem uBA8 {i a h o y g G e C m k w r v b p T u:ℤ}
   have gg:=(s.cross gp).1 pg
   have tri:=s.triS
   clear * - hk up eq gg tri
-  omega
+  lia
  obtain ⟨eq,h2,h5⟩:=s.atMain hg pg lf hw
  refine ⟨eq,?_,h5⟩
  by_cases u:v=1
  ·exact main hg hw lf u
- omega
+ lia
 theorem free53 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {b p:ℤ}
   (pr:TerminalPointRows kind n)
   (so:4*kind.threeCredit-3*kind.lowAllowance+b≤n.resultantDirection)
@@ -99,8 +99,8 @@ theorem free53 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {b p:ℤ}
   cases kind<;>simp[TerminalSiteKind.threeCredit,TerminalSiteKind.isNode] at v ⊢
  apply uBA8 (uABY pr) pr.second_numerator_nonneg _ _ _ _ _ _ _ (ticket.free pr)
  ·by_cases v:kind.threeCredit=1
-  ·have :=(hv1 v).1;omega
-  omega
+  ·have :=(hv1 v).1;lia
+  lia
  ·exact fun h=>⟨(hv1 h).2.1,(hv1 h).2.2.1,(hv1 h).2.2.2.1⟩
  ·linarith only[so,pr.det_eq,pr.S_eq]
  ·intro eq v
@@ -138,34 +138,34 @@ theorem ukf.u2f {db dt d b p:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumber
   have :=pr.middle_lower
   have :=pr.cross_polynomial_nonneg
   have :=pr.first_source_simple
-  omega
+  lia
  rcases mv with ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,raw⟩|⟨rfl,rfl,B,m,raw⟩
- ·refine ⟨n.leading,?_,by omega,by omega,by omega,by intro;constructor<;>omega⟩
+ ·refine ⟨n.leading,?_,by lia,by lia,by lia,by intro;constructor<;>lia⟩
   simpa using free53 pr so ticket
  ·obtain ⟨dk,dr,dw,de⟩:=raw.paid pr
   have z:=raw.noG
-  have bn:b=0:=by have :=raw.low;omega
-  refine ⟨0,?_,by have :=pr.leading_nonneg;omega,by omega,by omega,by intro g;omega⟩
+  have bn:b=0:=by have :=raw.low;lia
+  refine ⟨0,?_,by have :=pr.leading_nonneg;lia,by lia,by lia,by intro g;lia⟩
   rw[dk,dr,dw,de,z,raw.low,raw.three,bn]
   simp only[sub_self,Int.zero_emod,add_zero,mul_zero]
   refine ⟨by decide,by decide,by decide,by decide,by decide,by decide,by decide,
    fun _=>⟨by decide,by decide,by decide,by decide,by decide⟩,?_,?_,?_,?_,Reserve53.raw pn⟩
-  all_goals intro z;omega
- ·refine ⟨n.leading-4*d+2*(d%2),?_,by omega,by have :=raw.pos;omega,by
+  all_goals intro z;lia
+ ·refine ⟨n.leading-4*d+2*(d%2),?_,by lia,by have :=raw.pos;lia,by
    have :=raw.b
    have :=pr.first_factor
    have :=pr.second_factor
    have :=pr.D_eq
    have :=pr.cross_polynomial_nonneg
    have :=pr.first_source_simple
-   omega,by intro;constructor<;>omega⟩
+   lia,by intro;constructor<;>lia⟩
   rw[mul_zero,sub_zero,sub_zero,add_zero,show
    2*n.terminalDenominator+n.finalSource-2*d-d=2*n.terminalDenominator+n.finalSource-3*d by ring]
   have h:=raw.three
   have lo:=raw.normalize pr |>.low
   apply uBA8 (raw.normalize pr) pr.second_numerator_nonneg (by omega) _
    (raw.so pr b bi bcz) _ _ _ _ (ticket.fixed pr raw)
-  all_goals intros;omega
+  all_goals intros;lia
 end ProximityPrize.SubmissionBinaryLower.ube
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
 open ubQ
@@ -1356,14 +1356,14 @@ private theorem edge66 {a h o y g G p m K w r:ℤ}
  have me:=s.factor
  have yo:=s.org
  have gn:=s.num
- have bound:w≤m:=by omega
+ have bound:w≤m:=by lia
  have zero:h=0:=by
   by_contra ne
-  have tight:4*((max 0 (o+2*g-(m+1)/2-h-0)+1)/2)≤2*r-w:=by omega
-  omega
- have gp0:0<g:=by omega
+  have tight:4*((max 0 (o+2*g-(m+1)/2-h-0)+1)/2)≤2*r-w:=by lia
+  lia
+ have gp0:0<g:=by lia
  have zy:=src gp0
- omega
+ lia
 theorem ukf.even53 {db dt δ bc cash:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (mv:ukf db dt δ kind n) (pr:TerminalPointRows kind n)
   (bc0:0≤bc) (bci:bc≤kind.lowAllowance) (bcz:kind=.zero → bc=0)
@@ -1405,45 +1405,51 @@ theorem ukf.even53 {db dt δ bc cash:ℤ} {kind:TerminalSiteKind} {n:TerminalPoi
   change k-r+w=0∨H≤2*(k-r+w)∨2*(k-r+w)≤ -H
   obtain ⟨s,hs⟩:=hd
   rcases (show s=0∨1≤s∨s≤ -1 by omega) with hr|hr|hr
-  ·left;rw[hr,mul_zero] at hs;omega
+  ·left;rw[hr,mul_zero] at hs;lia
   ·right;left;nlinarith only[hs,hr,hH]
   right;right;nlinarith only[hs,hr,hH]
- have hg:H≤G:=by clear * - ge hH;omega
- have gp:0<G:=by omega
+ have hg:H≤G:=by clear * - ge hH;lia
+ have gp:0<G:=by lia
  have ie: i+v≤e:=(pl.pos gp).1
  rw[ite_eq_left gp]
  by_cases up:w≤r+i
  ·exact valid.small fr lev hd hg ie up
- have hw:r<w:=by have t:0≤ i:=pl.low.1;clear * - up t;omega
+ have hw:r<w:=by have t:0≤ i:=pl.low.1;clear * - up t;lia
  obtain ⟨wq,w2,w5⟩:=pl.peak (hH.trans hg) hw (.inr (lt_of_not_ge up))
  have edge:i=0 → e=0 → 2*δ=0 → 4*G+4*r<5*w → a%4=0:=by
   intro il yl tl hi
-  have d0:δ=0:=by omega
+  have d0:δ=0:=by lia
   have free:db=0∧dt=0:=by
    rcases mv with mv|⟨_,_,raw⟩|⟨_,_,_,_,raw⟩
    ·exact ⟨mv.1,mv.2.1⟩
    ·exact (absurd raw.noG (ne_of_gt gp))
-   ·have :=raw.pos;omega
+   ·have :=raw.pos;lia
   have aa:=(eq gp).2
   have vn:0≤v:=pl.low.2.1
-  have up0:w≤2*r:=by clear * - w2 vn il;omega
+  have up0:w≤2*r:=by clear * - w2 vn il;lia
   have hh:=uABY pr
   change kind.lowAllowance=0 at il
   change n.finalSource=0 at yl
   rw[il,yl] at hh
-  have a0:a=n.leading:=by clear * - aa free d0;omega
+  have a0:a=n.leading:=by clear * - aa free d0;lia
   rw[a0]
   apply edge66 hh (src gp yl) gp
   all_goals
    clear * - free d0 yl a0 hi hw up0 wq
    dsimp only[G,w,r] at *
-   omega
+   lia
  exact valid.main fr lev hd ⟨⟨hg,ie,hw,wq,w2,w5⟩,edge⟩
 end ProximityPrize.SubmissionBinaryLower.ube
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6000
 structure Band53 (P:ℤ) (z y j c x:ℚ):Prop where
+ joint76x64k0 :P=64→4*z+16384≤y∨1408*j≤2097152+395*y∨((y=4*z+4096∨y=4*z+8192)∧12288≤y∧1792*j≤6291456+277*y)∨(16128<y∧y=4*z+8192)
+ joint76x32k0 :P=32→4*z+4096≤y∨704*j≤2097152+203*y∨(y=4*z+1024∧(32768<y∨896*j≤6291456+149*y))∨y=4*z+2048∨(z=0∧(y=512∨y=1024))
+ joint76x256k0 :P=256→(z=0∨1536<y∨j≤148)
+ joint76x256k1 :P=256→(z=0∨2560<y∨1023*j≤30783+93*y)
+ joint76x256k2 :P=256→(z=0∨3584<y∨1023*j≤30783+108*y)
+ joint76x256k3 :P=256→(z=0∨4608<y∨1023*j≤30783+123*y)
  zn:0≤z
  fine2048:2048≤P→2048*j≤524288+z
  fine512:512≤P→512*j≤524288+z
@@ -1514,7 +1520,7 @@ structure Band53 (P:ℤ) (z y j c x:ℚ):Prop where
  point128x73:P=128→y=1024→c≤256
  eleven73:P=2048→(y=4096∧z=0∧c≤0∧j≤1) ∨ (8192≤y∧c≤0) ∨ 10240≤y
  tight32x74:P=32→y≤20928 ∨ 32768≤y ∨ (7552*j≤2097152+3771*y ∧ (25088≤y ∨ 640*j≤4194304+138*y))
- upper16x74:P=16→34368≤y ∨ 320*j≤2097152+133*y ∧ (y≤17248 ∨ 576*j≤2097152+265*y)
+ joint76x16k0:P=16→36000≤y ∨ 320*j≤2097152+133*y ∧ (y≤17248 ∨ 576*j≤2097152+265*y)
  narrow64x74:P=64→(y≤9856 ∨ 17280≤y ∨ (5*j≤17054+y ∧ 1280*j≤4194304+266*y)) ∧
   (y≤12416 ∨ 14976≤y ∨ 8*j≤17312+2*y ∨ ((y=4*z+2048 ∨ y=4*z+4096) ∧ 7*j≤25794+y) ∨ y=4*z+8192)
  triple64x73:P=64→3*j≤4550+y
@@ -1540,6 +1546,9 @@ structure Band53 (P:ℤ) (z y j c x:ℚ):Prop where
  cut75v7:P=128→z=0∨6656≤y∨512*j≤28735+148*y
  cut75v8:P=64→y≤8192∨4*z+16384≤y∨128*j≤262144+33*y∨((y=4*z+4096∨y=4*z+8192)∧1792*j≤6291456+277*y)∨(16256≤y∧y=4*z+8192)
  cut75v10:P=32→y≤16384∨32768≤y∨4*z+32768≤y∨(y≤21119∧1408*j≤10373120+183*y)∨(21120≤y∧100*j≤245000+37*y)∨(y=4*z+16384∧j≤y-15360)∨(y=4*z+1024∧896*j≤6291456+149*y)
+theorem Band53.upper16x74 {P:ℤ} {z y j c x:ℚ} (band:Band53 P z y j c x)
+ (h:P=16):34368≤y ∨ 320*j≤2097152+133*y ∧ (y≤17248 ∨ 576*j≤2097152+265*y):=
+ (band.joint76x16k0 h).imp_left fun h=>le_trans (by norm_num : (34368:ℚ)≤36000) h
 theorem Band53.uBOe {P:ℤ} {z y j c x:ℚ} (band:Band53 P z y j c x)
  (h:P=128):y≤512 ∨ (y=768∧z=128∧j≤161) ∨ (y=1024∧z≤128∧j≤210) ∨ (y=1280∧z=256∧j≤249) ∨ (y=1536∧z≤256∧j≤316) ∨ (y=1792∧z=384∧j≤350) ∨ (y=2048∧z≤384∧j≤550) ∨ (2304≤y∧2*j+1370≤y∧(y≤3840∨2*j+1460≤y)) ∨ 7936≤y:=by
  rcases band.unp h with a|a|a|a|a|a|⟨r,t,w,_⟩|a|a
@@ -1576,37 +1585,8 @@ theorem Band53.ujm {P:ℤ} {z y j c x:ℚ} (band:Band53 P z y j c x)
  ·exact .inl a
  ·exact .inr (.inl a)
  ·exact .inr (.inr a.1)
-theorem Band53.uD2a {P:ℤ} {z y j c x:ℚ} (band:Band53 P z y j c x)
- (hh:P=32):y≤18624 ∨ 32768≤y ∨ 128*j≤23082+66*y:=by
- rcases band.u8E hh with a|a|⟨_,a|a⟩
- ·exact .inl (by linarith only[a])
- ·exact .inr (.inl a)
- ·exact .inl (by linarith only[a])
- ·exact .inr (.inr a)
-theorem Band53.uD2W {P:ℤ} {z y j c x:ℚ} (band:Band53 P z y j c x)
- (hh:P=32):y≤15744 ∨ 32768≤y ∨ 128*j≤23082+66*y:=by
- rcases band.u8E hh with a|a|⟨_,a|a⟩
- ·exact .inl (by linarith only[a])
- ·exact .inr (.inl a)
- ·exact .inl (by linarith only[a])
- ·exact .inr (.inr a)
 def uwV (P:ℤ):Prop:=P=32∨P=64∨P=128∨P=256∨P=512∨P=1024∨P=2048
 
-theorem Band53.uCdY {P:ℤ} {z y j c x:ℚ}
- (band:Band53 P z y j c x) (level:uwV P) (big:256≤P):
- 2*j≤y ∨ 4096≤y:=by
- have zn:=band.zn
- have mn:=band.mn;unfold uwV at level;rcases level with hp|hp|hp|hp|hp|hp|hp;omega;omega;omega;rcases band.p256 hp with ⟨a,b,_⟩|⟨a,b,_⟩|⟨a,b⟩|⟨a,_,b⟩|⟨a,_,b⟩|⟨a,_⟩|a;left;linarith only[a,b];left;linarith only[a,b];left;linarith only[a,b];left;linarith only[a,b];left;linarith only[a,b];exact Or.inr a;right;linarith only[a];rcases band.p512 hp with ⟨a,b,_⟩|⟨a,b,_⟩|⟨a,b⟩|⟨a,_⟩|a;left;linarith only[a,b];left;linarith only[a,b];left;linarith only[a,b];right;linarith only[a];right;linarith only[a];rcases band.p1024 hp with ⟨a,b,_⟩|a;left;linarith only[a,b];exact Or.inr a;rw[hp] at mn;norm_num at mn;right;linarith only[zn,mn]
-theorem Band53.uD2h {P:ℤ} {z y j c x:ℚ}
- (band:Band53 P z y j c x) (level:uwV P) (hp:128≤P):
- 2*j≤y+300 ∨ 6400≤y:=by
- have zn:=band.zn
- have mn:=band.mn
- have rg:P=128 ∨ 256≤P:=by unfold uwV at level;omega
- rcases rg with h128|big;rcases band.p128 h128 with ⟨a,b,_⟩|⟨a,b,_⟩|⟨a,b⟩|⟨_,_,b⟩|⟨_,_,b,_⟩|a;left;linarith only[a,b];left;linarith only[a,b];left;linarith only[a,b];left;linarith only[b];left;linarith only[b,zn];exact Or.inr a
- have f:=band.fine256 big
- have pp:256≤(P:ℚ):=by exact_mod_cast big
- left;rcases band.uCdY level big with h|h;linarith only[h];linarith only[h,pp,mn,f]
 theorem Band53.cut32 {z y j c x:ℚ} (band:Band53 32 z y j c x):
  y≤5504 ∨ (5568≤y ∧ 640*j≤2097152+261*y) ∨ 20*j≤11*y ∨ 32768≤y:=by
  rcases band.band66 rfl with h|h|h
@@ -1637,9 +1617,21 @@ theorem band53 {H z y j c x:ℤ} (caps:ucG.Joint53 H z y j) (extra:H=32→y=2048
   (dz:H∣z) (dy:2*H∣y) (dc:2*H∣c) (dx:H∣x) :
   Band53 (min H 2048) z y j c x:=by
  have hle:=min_le_left H 2048
- have mb:4*z+2*min H 2048≤y:=by omega
- refine ⟨by exact_mod_cast zn,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,by exact_mod_cast mb,by exact_mod_cast caps.direct,
+ have mb:4*z+2*min H 2048≤y:=by lia
+ refine ⟨?_,?_,?_,?_,?_,?_,by exact_mod_cast zn,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,by exact_mod_cast mb,by exact_mod_cast caps.direct,
   by exact_mod_cast cc,by exact_mod_cast xx,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
+ ·intro hh
+  exact_mod_cast (caps.joint64_76 (by omega))
+ ·intro hh
+  exact_mod_cast (caps.joint32_76 (by omega))
+ ·intro hh
+  exact_mod_cast (caps.joint256_76 (by omega)).1
+ ·intro hh
+  exact_mod_cast (caps.joint256_76 (by omega)).2.1
+ ·intro hh
+  exact_mod_cast (caps.joint256_76 (by omega)).2.2.1
+ ·intro hh
+  exact_mod_cast (caps.joint256_76 (by omega)).2.2.2
  ·intro hp
   exact_mod_cast caps.fine2048 (by omega)
  ·intro hp
@@ -1660,10 +1652,10 @@ theorem band53 {H z y j c x:ℤ} (caps:ucG.Joint53 H z y j) (extra:H=32→y=2048
  ·intro hp
   exact_mod_cast caps.ujm (by omega)
  ·intro hp lo
-  have eq:H=32:=by omega
+  have eq:H=32:=by lia
   exact_mod_cast caps.rev32 eq (by exact_mod_cast lo)
  ·intro hp
-  have eq:H=32:=by omega
+  have eq:H=32:=by lia
   have h:=caps.p32 eq
   clear * - h eq mn cc xx dz dy dc dx zn
   subst H
@@ -1677,7 +1669,7 @@ theorem band53 {H z y j c x:ℤ} (caps:ucG.Joint53 H z y j) (extra:H=32→y=2048
    rcases h with h|h|h|h|h|h<;>omega
   exact_mod_cast utj
  ·intro hp
-  have eq:H=64:=by omega
+  have eq:H=64:=by lia
   have h:=caps.p64 eq
   clear * - h eq mn cc xx dz dy dc dx zn
   subst H
@@ -1688,10 +1680,10 @@ theorem band53 {H z y j c x:ℤ} (caps:ucG.Joint53 H z y j) (extra:H=32→y=2048
     (3200≤y∧y≤9344∧256*j≤8319+164*y) ∨
     (9472≤y∧y≤10880∧3*j≤8319+y) ∨
     (11008≤y):=by
-   rcases h with h|h|h|h<;>omega
+   rcases h with h|h|h|h<;>lia
   exact_mod_cast utj
  ·intro hp
-  have eq:H=128:=by omega
+  have eq:H=128:=by lia
   have h:=caps.p128 eq
   clear * - h eq mn cc xx dz dy dc dx zn
   subst H
@@ -1702,10 +1694,10 @@ theorem band53 {H z y j c x:ℤ} (caps:ucG.Joint53 H z y j) (extra:H=32→y=2048
     (1024≤y∧y≤3840∧2*j+160≤y) ∨
     (4096≤y∧y≤6144∧2*j+z≤y+120∧z≤1408) ∨
     (6400≤y):=by
-   rcases h with h|h|h|h<;>omega
+   rcases h with h|h|h|h<;>lia
   exact_mod_cast utj
  ·intro hp
-  have eq:H=256:=by omega
+  have eq:H=256:=by lia
   have h:=caps.p256 eq
   clear * - h eq mn cc xx dz dy dc dx zn
   subst H
@@ -1717,10 +1709,10 @@ theorem band53 {H z y j c x:ℤ} (caps:ucG.Joint53 H z y j) (extra:H=32→y=2048
     (3072≤y∧y≤3584∧j≤698) ∨
     (4096≤y∧y≤4608∧j≤698) ∨
     (5120≤y):=by
-   rcases h with h|h|h|h|h|h|h<;>omega
+   rcases h with h|h|h|h|h|h|h<;>lia
   exact_mod_cast utj
  ·intro hp
-  have eq:H=512:=by omega
+  have eq:H=512:=by lia
   have h:=caps.p512 eq
   clear * - h eq mn cc xx dz dy dc dx zn
   subst H
@@ -1730,37 +1722,37 @@ theorem band53 {H z y j c x:ℤ} (caps:ucG.Joint53 H z y j) (extra:H=32→y=2048
     (y=3072∧j≤205) ∨
     (y=4096∧2*j+z≤2048∧z≤512) ∨
     (5120≤y):=by
-   rcases h with h|h|h|h|h<;>omega
+   rcases h with h|h|h|h|h<;>lia
   exact_mod_cast utj
  ·intro hp
-  have eq:H=1024:=by omega
+  have eq:H=1024:=by lia
   have h:=caps.p1024 eq
   clear * - h eq mn cc xx dz dy dc dx zn
   subst H
   have utj:
     (y=2048∧j≤1∧z=0∧c≤0∧x≤0) ∨
     (4096≤y):=by
-   rcases h with h|h<;>omega
+   rcases h with h|h<;>lia
   exact_mod_cast utj
  ·intro hp
   exact_mod_cast caps.pair1671 (by omega)
  ·intro hp
   exact_mod_cast caps.joint16 (by omega)
  ·intro hp
-  have e:H=32:=by omega
+  have e:H=32:=by lia
   exact_mod_cast extra e
  ·intro hp
   exact_mod_cast caps.uAA3 (by omega)
  ·intro hp
   exact_mod_cast caps.medium68 (by omega)
  ·intro hp
-  have h:2048≤H:=by omega
+  have h:2048≤H:=by lia
   have local69:c≤0 ∨ 10240≤y:=by
    obtain le|pos:=le_or_gt c 0
    ·exact .inl le
    have c0:=Int.le_of_dvd pos dc
    right
-   omega
+   lia
   exact_mod_cast local69
  ·intro hp
   exact_mod_cast caps.envelope64 (by omega)
@@ -1771,7 +1763,7 @@ theorem band53 {H z y j c x:ℤ} (caps:ucG.Joint53 H z y j) (extra:H=32→y=2048
  ·intro hp
   exact_mod_cast caps.envelope128 (by omega)
  ·intro hp
-  have heq:H=64:=by omega
+  have heq:H=64:=by lia
   subst H
   have both:2*c+128≤y ∧ 4*x+384≤3*y:=by
    clear * - mn cc xx dz dy dc dx
@@ -1779,10 +1771,10 @@ theorem band53 {H z y j c x:ℤ} (caps:ucG.Joint53 H z y j) (extra:H=32→y=2048
    obtain ⟨ay,ay0⟩:=dy
    obtain ⟨ac,ac0⟩:=dc
    obtain ⟨ax,ax0⟩:=dx
-   omega
+   lia
   exact_mod_cast both
  ·intro hp
-  have heq:H=32:=by omega
+  have heq:H=32:=by lia
   subst H
   have both:2*c+64≤y ∧ 4*x+192≤3*y:=by
    clear * - mn cc xx dz dy dc dx
@@ -1790,7 +1782,7 @@ theorem band53 {H z y j c x:ℤ} (caps:ucG.Joint53 H z y j) (extra:H=32→y=2048
    obtain ⟨ay,ay0⟩:=dy
    obtain ⟨ac,ac0⟩:=dc
    obtain ⟨ax,ax0⟩:=dx
-   omega
+   lia
   exact_mod_cast both
  ·intro hp
   have hd73:2*H∣y-2*c:=dvd_sub dy (dvd_mul_of_dvd_right dc _)
@@ -1800,20 +1792,20 @@ theorem band53 {H z y j c x:ℤ} (caps:ucG.Joint53 H z y j) (extra:H=32→y=2048
   have l:y≤5120:=by exact_mod_cast lim73
   exact_mod_cast caps.pole256x73 (by omega) l
  ·intro hp hpY
-  have hm:H=128:=by omega
+  have hm:H=128:=by lia
   have hl:y=1024:=by exact_mod_cast hpY
   rw[hm] at dc
   obtain ⟨u,hu⟩:=dc
   exact_mod_cast (show c≤256 by omega)
  ·intro hp
-  have hs:2048≤H:=by omega
+  have hs:2048≤H:=by lia
   have pos:c≤0 ∨ 10240≤y:=by
    obtain h|h:=le_or_gt c 0
    ·exact .inl h
    have low:=Int.le_of_dvd h dc
-   right;omega
+   right;lia
   have f:=caps.eleven73 hs
-  have proof:(y=4096∧z=0∧c≤0∧j≤1) ∨ (8192≤y∧c≤0) ∨ 10240≤y:=by omega
+  have proof:(y=4096∧z=0∧c≤0∧j≤1) ∨ (8192≤y∧c≤0) ∨ 10240≤y:=by lia
   exact_mod_cast proof
  ·intro hp
   exact_mod_cast caps.tight32x74 (by omega)
@@ -1828,188 +1820,188 @@ theorem band53 {H z y j c x:ℤ} (caps:ucG.Joint53 H z y j) (extra:H=32→y=2048
  ·intro hp
   exact_mod_cast caps.shape73 (by omega)
  ·intro hp
-  have eq:H=64:=by omega
+  have eq:H=64:=by lia
   have h:=(caps.joint64 eq).1
   have w:y≤3072∨9472≤y∨65280*j≤2097152+32868*y:=by
    clear * - h dy eq
    subst H
    obtain ⟨d,dd⟩:=dy
-   omega
+   lia
   exact_mod_cast w
  ·intro hp
-  have eq:H=64:=by omega
+  have eq:H=64:=by lia
   have h:=(caps.joint64 eq).2.1
   have w:y≤8192∨9984≤y∨4*j≤8496+y:=by
    clear * - h dy eq
    subst H
    obtain ⟨d,dd⟩:=dy
-   omega
+   lia
   exact_mod_cast w
  ·intro hp
-  have eq:H=64:=by omega
+  have eq:H=64:=by lia
   have h:=(caps.joint64 eq).2.2.1
   have w:y≤8192∨12288≤y∨4*j≤8656+y:=by
    clear * - h dy eq
    subst H
    obtain ⟨d,dd⟩:=dy
-   omega
+   lia
   exact_mod_cast w
  ·intro hp
-  have eq:H=64:=by omega
+  have eq:H=64:=by lia
   have h:=(caps.joint64 eq).2.2.2
   have w:y≤12160∨15104≤y∨4*j≤8656+y∨((y=4*z+4096∨y=4*z+8192)∧7*j≤25731+y)∨(14208≤y∧(y=4*z+2048∨y=4*z+4096)∧7*j≤25794+y)∨(14208≤y∧y=4*z+8192):=by
    clear * - h dy eq
    subst H
    obtain ⟨d,dd⟩:=dy
-   omega
+   lia
   exact_mod_cast w
  ·intro hp
-  have eq:H=32:=by omega
+  have eq:H=32:=by lia
   have h:=(caps.joint32 eq).1
   have w:y≤8832∨15808≤y∨128*j≤18946+67*y:=by
    clear * - h dy eq
    subst H
    obtain ⟨d,dd⟩:=dy
-   omega
+   lia
   exact_mod_cast w
  ·intro hp
-  have eq:H=32:=by omega
+  have eq:H=32:=by lia
   have h:=(caps.joint32 eq).2.1
   have w:y≤9472∨32768≤y∨7552*j≤2097152+3771*y:=by
    clear * - h dy eq
    subst H
    obtain ⟨d,dd⟩:=dy
-   omega
+   lia
   exact_mod_cast w
  ·intro hp
-  have eq:H=32:=by omega
+  have eq:H=32:=by lia
   have h:=(caps.joint32 eq).2.2
   have w:y≤20544∨25472≤y∨640*j≤4194304+138*y:=by
    clear * - h dy eq
    subst H
    obtain ⟨d,dd⟩:=dy
-   omega
+   lia
   exact_mod_cast w
  ·intro hp
-  have eq:H=64:=by omega
+  have eq:H=64:=by lia
   have h:=(caps.joint64v2 eq).1
   have w:y≤8192∨12288≤y∨128*j≤262144+33*y:=by
    clear * - h dy eq
    subst H
    obtain ⟨d,dd⟩:=dy
-   omega
+   lia
   exact_mod_cast w
  ·intro hp
-  have eq:H=64:=by omega
+  have eq:H=64:=by lia
   have h:=(caps.joint64v2 eq).2
   have w:y≤8192∨4*z+16384≤y∨128*j≤262144+33*y∨(y≤14080∧(y=4*z+4096∨y=4*z+8192)∧7*j≤25731+y)∨(14208≤y∧y≤14976∧(y=4*z+2048∨y=4*z+4096)∧7*j≤25794+y)∨(14208≤y∧(y=4*z+2048∨y=4*z+4096∨y=4*z+8192)):=by
    clear * - h dy eq
    subst H
    obtain ⟨d,dd⟩:=dy
-   omega
+   lia
   exact_mod_cast w
  ·intro hp
-  have eq:H=32:=by omega
+  have eq:H=32:=by lia
   have h:=(caps.joint32v2 eq)
   have w:y≤20544∨26240≤y∨640*j≤4194304+138*y:=by
    clear * - h dy eq
    subst H
    obtain ⟨d,dd⟩:=dy
-   omega
+   lia
   exact_mod_cast w
 
  ·intro hp
-  have eq:H=512:=by omega
+  have eq:H=512:=by lia
   have h:=(caps.joint512v3 eq).1
   have w:y≤3072∨5120≤y∨j≤267:=by
    clear * - h dy dz eq
    subst H
    obtain ⟨d,dd⟩:=dy
    obtain ⟨b,db⟩:=dz
-   omega
+   lia
   exact_mod_cast w
  ·intro hp
-  have eq:H=512:=by omega
+  have eq:H=512:=by lia
   have h:=(caps.joint512v3 eq).2
   have w:y≤3072∨5120≤y∨512≤z∨j≤256:=by
    clear * - h dy dz eq
    subst H
    obtain ⟨d,dd⟩:=dy
    obtain ⟨b,db⟩:=dz
-   omega
+   lia
   exact_mod_cast w
  ·intro hp
-  have eq:H=128:=by omega
+  have eq:H=128:=by lia
   have h:=(caps.joint128v3 eq).1
   have w:z=0∨4864≤y∨512*j≤28735+127*y:=by
    clear * - h dy dz eq
    subst H
    obtain ⟨d,dd⟩:=dy
    obtain ⟨b,db⟩:=dz
-   omega
+   lia
   exact_mod_cast w
  ·intro hp
-  have eq:H=128:=by omega
+  have eq:H=128:=by lia
   have h:=(caps.joint128v3 eq).2.1
   have w:y≤4096∨4864≤y∨512*j≤28735+127*y:=by
    clear * - h dy dz eq
    subst H
    obtain ⟨d,dd⟩:=dy
    obtain ⟨b,db⟩:=dz
-   omega
+   lia
   exact_mod_cast w
  ·intro hp
-  have eq:H=128:=by omega
+  have eq:H=128:=by lia
   have h:=(caps.joint128v3 eq).2.2.1
   have w:y≤4096∨5376≤y∨512*j≤28735+134*y:=by
    clear * - h dy dz eq
    subst H
    obtain ⟨d,dd⟩:=dy
    obtain ⟨b,db⟩:=dz
-   omega
+   lia
   exact_mod_cast w
  ·intro hp
-  have eq:H=128:=by omega
+  have eq:H=128:=by lia
   have h:=(caps.joint128v3 eq).2.2.2.1
   have w:y≤4096∨5888≤y∨512*j≤28735+141*y:=by
    clear * - h dy dz eq
    subst H
    obtain ⟨d,dd⟩:=dy
    obtain ⟨b,db⟩:=dz
-   omega
+   lia
   exact_mod_cast w
  ·intro hp
-  have eq:H=128:=by omega
+  have eq:H=128:=by lia
   have h:=(caps.joint128v3 eq).2.2.2.2.1
   have w:y≤4096∨6400≤y∨j≤2080:=by
    clear * - h dy dz eq
    subst H
    obtain ⟨d,dd⟩:=dy
    obtain ⟨b,db⟩:=dz
-   omega
+   lia
   exact_mod_cast w
  ·intro hp
-  have eq:H=128:=by omega
+  have eq:H=128:=by lia
   have h:=(caps.joint128v3 eq).2.2.2.2.2
   have w:z=0∨6656≤y∨512*j≤28735+148*y:=by
    clear * - h dy dz eq
    subst H
    obtain ⟨d,dd⟩:=dy
    obtain ⟨b,db⟩:=dz
-   omega
+   lia
   exact_mod_cast w
  ·intro hp
-  have eq:H=64:=by omega
+  have eq:H=64:=by lia
   have h:=(caps.joint64v3 eq)
   have w:y≤8192∨4*z+16384≤y∨128*j≤262144+33*y∨((y=4*z+4096∨y=4*z+8192)∧1792*j≤6291456+277*y)∨(16256≤y∧y=4*z+8192):=by
    clear * - h dy dz eq
    subst H
    obtain ⟨d,dd⟩:=dy
    obtain ⟨b,db⟩:=dz
-   omega
+   lia
   exact_mod_cast w
  ·intro hp
-  have eq:H=32:=by omega
+  have eq:H=32:=by lia
   have h:=caps.joint32v4 eq
   have w:y≤16384∨32768≤y∨4*z+32768≤y∨(y≤21119∧1408*j≤10373120+183*y)∨(21120≤y∧100*j≤245000+37*y)∨(y=4*z+16384∧j≤y-15360)∨(y=4*z+1024∧896*j≤6291456+149*y):=by
    clear * - h dy dz eq
@@ -2030,7 +2022,7 @@ local notation "E" => FractionRing K[X]
 variable {D:ubN} {s:ubh D} {p q:K[X]} {R T:E}
 theorem uAXL (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<525072)
+  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<527182)
   (j:ℕ) (J e:K[X]) (gd:A.secondG B=J^(2^j)) (ed:B.den=e^(2^j)) (sites:Finset L):
   let H:=((2^j:ℕ):ℤ)
   let z:ℤ:=B.den.natDegree
@@ -2388,11 +2380,3 @@ def uAYs (P:ℤ) (db dt back δ degR zDen degK degU degY nLow nOne nThree:ℚ):P
   819739617974784+340692436*zDen+2447370217*degY+4557541784*db+2630532372*dt+884334496*δ+3308613096*nThree+1123731568*nOne≤568298260*degK+1614476876*degU+669871868*degR+4000002048*nLow+15067628*back) ∧
   (0≤8*zDen+2*degK-4*degU-4*degR →
   819739617974784-987934508*zDen+2447370217*degY+4557541784*db+2630532372*dt+884334496*δ+3308613096*nThree+1123731568*nOne≤900454996*degK+950163404*degU+5558396*degR+4000002048*nLow+15067628*back)))
-def uBRb (db dt back δ degR zDen degK degU degY nLow nOne nThree a:ℚ) (boost:ℚ:=0):Prop:=
- (uAYj db dt back δ degR zDen degK degU degY nLow nOne nThree ∧
-  uADP 16 db dt back δ degR zDen degK degU degY nLow nOne nThree a boost) ∨
-  (∃ (m:Mode53) (P:ℤ),m≠.even∧uwV P ∧
-  (m=.g → uAYs P db dt back δ degR zDen degK degU degY nLow nOne nThree ∧
-   uADP P db dt back δ degR zDen degK degU degY nLow nOne nThree a boost) ∧
-  upH m P db dt back δ degR zDen degK degU degY nLow nOne nThree a ∧
-  (m≠.g → uARa m P db dt back δ degR zDen degK degU degY nLow nOne nThree a boost))

@@ -94,6 +94,7 @@ theorem over_E {s:ubh D} (f:Twin s)
   rw[f.oe,map_mul,map_pow] at e
   rw[map_mul]
   exact dvd_mul_of_dvd_left ((cp.pow_left.pow_right).dvd_of_dvd_mul_left e) _
+def Survey.lowSet (D:ubN):Finset L:=(Finset.univ.filter (fun j=>D.k j=1)).image point
 end ugi
 end
 end ubr
@@ -449,7 +450,6 @@ local notation "h₀" => (D.f1.map μ)
 open ube uhr LinearJet.Pencil.Reduced.uez
 variable {s:ubh D} {r U:K[X]}
 local notation "ordK("x","P")" => rootMultiplicity x (μ P)
-def lowSet (D:ubN):Finset L:=(Finset.univ.filter (fun j=>D.k j=1)).image point
 end
 section
 variable {ix b:ℕ} {a A:BiPoly L} (t:Survey D T ix b dL a A)

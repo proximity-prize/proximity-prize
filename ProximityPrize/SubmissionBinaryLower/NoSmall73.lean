@@ -12,51 +12,12 @@ open BinaryField
 def bitProd (a b:ℕ) : ℕ → ℕ
  | 0 => 0
  | n+1 => if a.testBit n then (bitProd a b n) ^^^ (b <<< n) else bitProd a b n
-theorem bitProof (a b:BitVec 64) (n:ℕ):
- BitVec.ofNat 128 (bitProd a.toNat b.toNat n) =
- Fin.foldl n (fun (acc:BitVec 128) (i:Fin n) => if a.getLsbD i then acc ^^^ (zeroExtendTo b <<< (i:ℕ)) else acc) 0:=by
- induction n with
- | zero=>rfl
- | succ n ih=>
-  rw[Fin.foldl_succ_last,bitProd]
-  change BitVec.ofNat 128 (if a.toNat.testBit n then _ else _) =
-    if a.toNat.testBit n then _ else _
-  split
-  ·rw[BitVec.ofNat_xor,ih]
-   congr 1
-  exact ih
-theorem uBdY (a b:BitVec 64) :
- carryLessMul (w:=128) a b=carryLessMul b a:=by
- apply BitVec.xor_eq_zero_iff.mp
- by_contra h
- have k := (toPoly_ne_zero_iff_ne_zero _).mpr h
- rw [toPoly_xor,toPoly_carryLessMul _ _ (by decide),toPoly_carryLessMul _ _ (by decide),mul_comm] at k
- exact k (CharTwo.add_self_eq_zero _)
-
 def uAmu (t:ℕ):ℕ:= (((t <<< 0) ^^^ (t <<< 1)) ^^^ (t <<< 3)) ^^^ (t <<< 4)
 theorem t27 (t:ℕ):uAmu t=bitProd 27 t 64:=by
  unfold uAmu
  change _=bitProd 27 t 5
  simp [bitProd,Nat.testBit]
 
-def speedFold (x:BitVec 128) : BitVec 128 :=
- (BitVec.ofNat 128 (uAmu (BF64.highHalf x).toNat)) ^^^ zeroExtendTo (BF64.lowHalf x)
-theorem uBOB (x:BitVec 128) : speedFold x = BF64.foldStep x:=by
- unfold speedFold
- rw[t27,show (27:ℕ)=BF64.reductionConstant.toNat by rfl,bitProof]
- unfold BF64.foldStep
- rw[uBdY (BF64.highHalf x)]
- rfl
-
-def fastBits (a b:ℕ):ℕ:=
- ((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((0 ^^^ (if a.testBit 0 then b <<< 0 else 0)) ^^^ (if a.testBit 1 then b <<< 1 else 0)) ^^^ (if a.testBit 2 then b <<< 2 else 0)) ^^^ (if a.testBit 3 then b <<< 3 else 0)) ^^^ (if a.testBit 4 then b <<< 4 else 0)) ^^^ (if a.testBit 5 then b <<< 5 else 0)) ^^^ (if a.testBit 6 then b <<< 6 else 0)) ^^^ (if a.testBit 7 then b <<< 7 else 0)) ^^^ (if a.testBit 8 then b <<< 8 else 0)) ^^^ (if a.testBit 9 then b <<< 9 else 0)) ^^^ (if a.testBit 10 then b <<< 10 else 0)) ^^^ (if a.testBit 11 then b <<< 11 else 0)) ^^^ (if a.testBit 12 then b <<< 12 else 0)) ^^^ (if a.testBit 13 then b <<< 13 else 0)) ^^^ (if a.testBit 14 then b <<< 14 else 0)) ^^^ (if a.testBit 15 then b <<< 15 else 0)) ^^^ (if a.testBit 16 then b <<< 16 else 0)) ^^^ (if a.testBit 17 then b <<< 17 else 0)) ^^^ (if a.testBit 18 then b <<< 18 else 0)) ^^^ (if a.testBit 19 then b <<< 19 else 0)) ^^^ (if a.testBit 20 then b <<< 20 else 0)) ^^^ (if a.testBit 21 then b <<< 21 else 0)) ^^^ (if a.testBit 22 then b <<< 22 else 0)) ^^^ (if a.testBit 23 then b <<< 23 else 0)) ^^^ (if a.testBit 24 then b <<< 24 else 0)) ^^^ (if a.testBit 25 then b <<< 25 else 0)) ^^^ (if a.testBit 26 then b <<< 26 else 0)) ^^^ (if a.testBit 27 then b <<< 27 else 0)) ^^^ (if a.testBit 28 then b <<< 28 else 0)) ^^^ (if a.testBit 29 then b <<< 29 else 0)) ^^^ (if a.testBit 30 then b <<< 30 else 0)) ^^^ (if a.testBit 31 then b <<< 31 else 0)) ^^^ (if a.testBit 32 then b <<< 32 else 0)) ^^^ (if a.testBit 33 then b <<< 33 else 0)) ^^^ (if a.testBit 34 then b <<< 34 else 0)) ^^^ (if a.testBit 35 then b <<< 35 else 0)) ^^^ (if a.testBit 36 then b <<< 36 else 0)) ^^^ (if a.testBit 37 then b <<< 37 else 0)) ^^^ (if a.testBit 38 then b <<< 38 else 0)) ^^^ (if a.testBit 39 then b <<< 39 else 0)) ^^^ (if a.testBit 40 then b <<< 40 else 0)) ^^^ (if a.testBit 41 then b <<< 41 else 0)) ^^^ (if a.testBit 42 then b <<< 42 else 0)) ^^^ (if a.testBit 43 then b <<< 43 else 0)) ^^^ (if a.testBit 44 then b <<< 44 else 0)) ^^^ (if a.testBit 45 then b <<< 45 else 0)) ^^^ (if a.testBit 46 then b <<< 46 else 0)) ^^^ (if a.testBit 47 then b <<< 47 else 0)) ^^^ (if a.testBit 48 then b <<< 48 else 0)) ^^^ (if a.testBit 49 then b <<< 49 else 0)) ^^^ (if a.testBit 50 then b <<< 50 else 0)) ^^^ (if a.testBit 51 then b <<< 51 else 0)) ^^^ (if a.testBit 52 then b <<< 52 else 0)) ^^^ (if a.testBit 53 then b <<< 53 else 0)) ^^^ (if a.testBit 54 then b <<< 54 else 0)) ^^^ (if a.testBit 55 then b <<< 55 else 0)) ^^^ (if a.testBit 56 then b <<< 56 else 0)) ^^^ (if a.testBit 57 then b <<< 57 else 0)) ^^^ (if a.testBit 58 then b <<< 58 else 0)) ^^^ (if a.testBit 59 then b <<< 59 else 0)) ^^^ (if a.testBit 60 then b <<< 60 else 0)) ^^^ (if a.testBit 61 then b <<< 61 else 0)) ^^^ (if a.testBit 62 then b <<< 62 else 0)) ^^^ (if a.testBit 63 then b <<< 63 else 0))
-theorem uBVe (a b n:ℕ) :
- bitProd a b (n+1) = bitProd a b n ^^^ (if a.testBit n then b <<< n else 0) := by
- rw[bitProd]
- split <;> simp
-theorem fastEq (a b:ℕ):fastBits a b=bitProd a b 64:=by
- unfold fastBits
- simp only [uBVe,show bitProd a b 0=0 by rfl]
 def fm (a b:BF64):BF64:=FastBF64.fastMul a b
 theorem fm_eq (a b:BF64):fm a b=a*b:=FastBF64.fastMul_eq a b
 

@@ -196,14 +196,11 @@ private theorem uDib {f:BiPoly L} (x:L) (fd:f.natDegree≤5)
  simpa only [comp_assoc,add_comp,C_comp,X_comp,add_sub_cancel,add_sub_cancel_left,comp_X,zero_comp,
    show C x+(X-C x)=X by ring] using h
 include NL in
-theorem uAl3 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)≠0)
-  {s:ubh D} (f:Twin s) (j:I) (hj:2≤ D.k j):
-  t.uk6 (some (point j))≤
-   tag60 t.tier.e*(if j∈tags47 D then (1:ℝ) else 0)+
-   unit60 t.tier.e*(((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j):ℝ)-
-    11*(if 3≤ D.k j then 1 else 0))+
-    (if t.tier.e=14 then 182/5 else 37)*(if 3≤ D.k j then 1 else 0)+
-   uig D j ((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)) t.tier.e:=by
+private theorem uAl3Price76 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)≠0)
+  (j:I) (hj:2≤ D.k j):
+  ∃d:ℕ,(∀k,(X-C (BinaryIRSProfile.domain j))^d∣D.gj k) ∧
+   t.uk6 (some (point j))≤(if 0<d then tag60 t.tier.e else 0)+
+    (if utl D j then debt60 t.tier.e d (3≤D.k j) (uAcr D j d) else 0):=by
   letI:Nonempty (↥t.labels):=Finset.card_pos.mp (lt_of_lt_of_le (by decide:0<70000000) t.n) |>.to_subtype
   let x:=some (point j)
   have b:=t.uAZz NL clear j hj
@@ -241,7 +238,18 @@ theorem uAl3 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)≠0)
   simp only[uBPU] at q
   simp only[uAm0,uxO] at q
   rw[t.uAlZ j hj]
-  exact q.trans (f.uCWZ t.ct j hj (t.cap j) d t.tier.e t.tier.low t.tier.high (uAXr j fac))
+  exact ⟨d,uAXr j fac,q⟩
+include NL in
+theorem uAl3 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)≠0)
+  {s:ubh D} (f:Twin s) (j:I) (hj:2≤ D.k j):
+  t.uk6 (some (point j))≤
+   tag60 t.tier.e*(if j∈tags47 D then (1:ℝ) else 0)+
+   unit60 t.tier.e*(((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j):ℝ)-
+    11*(if 3≤ D.k j then 1 else 0))+
+    (if t.tier.e=14 then 182/5 else 37)*(if 3≤ D.k j then 1 else 0)+
+   uig D j ((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)) t.tier.e:=by
+  obtain ⟨d,div,fee⟩:=t.uAl3Price76 NL clear j hj
+  exact fee.trans (f.uCWZ t.ct j hj (t.cap j) d t.tier.e t.tier.low t.tier.high div)
 end Survey
 end ugi
 end
@@ -636,6 +644,29 @@ local notation "h₀" => (D.f1.map μ)
 open Twin (unit60 uig)
 set_option maxHeartbeats 1800000
 include NL in
+private theorem uBGJSmall76 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)≠0)
+  {s:ubh D} (f:Twin s) (j:I) (hj:2≤ D.k j)
+  (small:utl D j∧(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)≤2):
+  t.uk6 (some (point j))≤6:=by
+  obtain ⟨m,one⟩:=small
+  letI:Nonempty (↥t.labels):=Finset.card_pos.mp (lt_of_lt_of_le (by decide:0<70000000) t.n) |>.to_subtype
+  let x:=some (point j)
+  have b:=t.uAZz NL clear j hj
+  obtain ⟨d,u,fac,pr⟩:=primitiveFactor b.hn
+  have dz:d=0:=by
+   by_contra nz
+   have hh:=f.uAiN j hj m ((dvd_pow_self _ nz).trans (uAXr j fac 2))
+   omega
+  subst d
+  rw[pow_zero,map_one,one_mul] at fac
+  rw[←fac] at pr
+  obtain ⟨rk,y,ye,sl,recov⟩:=t.frame.uAFl (point j) (f:=D.f0.map μ) NL t.eq
+  obtain ⟨b0,h0⟩:=(uBPU (D:=D) (ix:=ix) j).mpr m
+  have q:=b.five60 NL t.tier.high pr (uCbQ (ix:=ix) f j hj m one) (u5q j)
+    b0 h0 (natDegree_map_le.trans t.ct.fc) rk y ye sl recov
+  rwa [t.uAlZ j hj]
+
+include NL in
 theorem uBGJ (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)≠0)
   {s:ubh D} (f:Twin s) (j:I) (hj:2≤ D.k j):
   t.uk6 (some (point j))≤
@@ -655,21 +686,7 @@ theorem uBGJ (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)≠0)
     ((pow_dvd_pow_of_dvd (loc_factor j (uhr.peaks D) (Finset.mem_filter.mpr
      ⟨Finset.mem_univ j,bad⟩)) _).trans (uhr.peaks_both f))
    omega
-  letI:Nonempty (↥t.labels):=Finset.card_pos.mp (lt_of_lt_of_le (by decide:0<70000000) t.n) |>.to_subtype
-  let x:=some (point j)
-  have b:=t.uAZz NL clear j hj
-  obtain ⟨d,u,fac,pr⟩:=primitiveFactor b.hn
-  have dz:d=0:=by
-   by_contra nz
-   have hh:=f.uAiN j hj m ((dvd_pow_self _ nz).trans (uAXr j fac 2))
-   omega
-  subst d
-  rw[pow_zero,map_one,one_mul] at fac
-  rw[←fac] at pr
-  obtain ⟨rk,y,ye,sl,recov⟩:=t.frame.uAFl (point j) (f:=D.f0.map μ) NL t.eq
-  obtain ⟨b0,h0⟩:=(uBPU (D:=D) (ix:=ix) j).mpr m
-  have q:=b.five60 NL t.tier.high pr (uCbQ (ix:=ix) f j hj m one) (u5q j)
-    b0 h0 (natDegree_map_le.trans t.ct.fc) rk y ye sl recov
+  have q:=t.uBGJSmall76 NL clear f j hj ⟨m,one⟩
   have mn:1≤(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j):=by
    refine f.paid51 j 1 ?_
    rw[pow_one]
@@ -681,7 +698,7 @@ theorem uBGJ (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)≠0)
     exact os (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hj,nf⟩),hj⟩,by omega,m⟩
    exact (loc_factor _ _ inc).trans f.uAZy
   have mn':(1:ℝ)≤(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j):=by exact_mod_cast mn
-  rw[t.uAlZ j hj,if_neg nonpeak]
+  rw[if_neg nonpeak]
   refine q.trans ?_
   have nn:=u80 t.tier.high
   have cn:0≤tag60 t.tier.e*(if j∈tags47 D then (1:ℝ) else 0):=mul_nonneg nn (by split<;>norm_num)
@@ -689,6 +706,140 @@ theorem uBGJ (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)≠0)
   apply le_trans _ (le_add_of_nonneg_left cn)
   unfold unit60
   split_ifs<;>linarith only[mn']
+
+include NL in
+theorem uBGJ76 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)≠0)
+  {s:ubh D} (f:Twin s) (j:I) (hj:2≤ D.k j) (e:t.tier.e=14):
+  let k:ℕ:=(D.gj 2).rootMultiplicity (BinaryIRSProfile.domain j)
+  let q:ℕ:=(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)
+  t.uk6 (some (point j))≤(156:ℝ)/25*((q:ℝ)-11*(if 3≤D.k j then 1 else 0))+
+    (182:ℝ)/5*(if 3≤D.k j then 1 else 0)+(189:ℝ)/200*((k-k%2:ℕ):ℝ):=by
+  intro k q
+  have kc:0≤((k-k%2:ℕ):ℝ):=Nat.cast_nonneg _
+  by_cases pk:3≤D.k j
+  ·have first:=t.uBGJ NL clear f j hj
+   have m:11≤q:=f.paid51 j 11
+    ((pow_dvd_pow_of_dvd (loc_factor j (uhr.peaks D) (Finset.mem_filter.mpr
+     ⟨Finset.mem_univ _,pk⟩)) _).trans (uhr.peaks_both f))
+   have mr:(11:ℝ)≤q:=by exact_mod_cast m
+   obtain ⟨d,div,fee⟩:=t.uAl3Price76 NL clear j hj
+   have one:d≤1:=by
+    rw[←uBAv t.ct j (by have:=t.cap j;omega)]
+    exact (le_rootMultiplicity_iff D.ucc).mpr (div 2)
+   rcases show d=0∨d=1 by omega with rfl|rfl <;>
+    rw[if_pos pk] <;> norm_num[e,pk,debt60,tag60] at fee ⊢ <;>
+    split_ifs at fee <;> linarith only[fee,mr,kc]
+  rw[if_neg pk]
+  norm_num only[Nat.cast_zero,mul_zero,sub_zero,add_zero]
+  by_cases small:utl D j∧q≤2
+  ·have fee:=t.uBGJSmall76 NL clear f j hj small
+   have mn:1≤q:=by
+    refine f.paid51 j 1 ?_
+    rw[pow_one]
+    by_cases os:j∈off s
+    ·exact dvd_mul_of_dvd_left ((loc_factor _ _ os).trans (Twin.Cool.Link.Root.u1a.off_dvd f)) _
+    have inc:j∈uASB s:=Finset.mem_filter.mpr
+     ⟨Finset.mem_filter.mpr ⟨by
+     by_contra nf
+     exact os (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hj,nf⟩),hj⟩,by omega,small.1⟩
+    exact (loc_factor _ _ inc).trans f.uAZy
+   have mr:(1:ℝ)≤q:=by exact_mod_cast mn
+   linarith only[fee,mr,kc]
+  obtain ⟨d,div,fee⟩:=t.uAl3Price76 NL clear j hj
+  have nn:0≤(q:ℝ):=Nat.cast_nonneg _
+  by_cases marks:utl D j
+  case neg=>
+   norm_num[e,tag60,marks] at fee
+   linarith only[fee,nn,kc]
+  have three:3≤q:=by by_contra! lt;exact small ⟨marks,by omega⟩
+  have qr:(3:ℝ)≤q:=by exact_mod_cast three
+  by_cases dz:d=0
+  ·subst d
+   norm_num[e,tag60,marks,debt60] at fee
+   linarith only[fee,qr,kc]
+  have kd:d≤k:=(le_rootMultiplicity_iff D.ucc).mpr (div 2)
+  have qd:3*d≤q:=f.m4Max75 j hj marks d div
+  have qdr:3*(d:ℝ)≤q:=by exact_mod_cast qd
+  rcases eq_or_lt_of_le (Nat.one_le_of_lt (Nat.pos_of_ne_zero dz)) with de|de
+  ·subst d
+   norm_num [e,tag60,marks,pk,debt60] at fee
+   norm_num at qdr
+   linarith only[fee,qr,kc]
+  have kk:2*d≤3*(k-k%2):=by omega
+  have kr:2*(d:ℝ)≤3*((k-k%2:ℕ):ℝ):=by exact_mod_cast kk
+  have db:(2:ℝ)≤d:=by exact_mod_cast (by omega:2≤d)
+  have out:t.uk6 (some (point j))≤(387:ℝ)/20*d:=by
+   norm_num[e,tag60,marks,pk,debt60,dz,show d≠1 by omega] at fee
+   split_ifs at fee <;> linarith only[fee,db]
+  linarith only[out,qdr,kr]
+
+include NL in
+theorem uBGJ13Unit76 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)≠0)
+  {s:ubh D} (f:Twin s) (j:I) (hj:2≤ D.k j) (e:t.tier.e=13):
+  let q:ℕ:=(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)
+  t.uk6 (some (point j))≤6*((q:ℝ)-11*(if 3≤D.k j then 1 else 0))+
+    37*(if 3≤D.k j then 1 else 0):=by
+  intro q
+  obtain ⟨d,div,fee⟩:=t.uAl3Price76 NL clear j hj
+  have hd:0≤(d:ℝ):=Nat.cast_nonneg _
+  by_cases pk:3≤D.k j
+  ·have m:11≤q:=f.paid51 j 11
+    ((pow_dvd_pow_of_dvd (loc_factor j (uhr.peaks D) (Finset.mem_filter.mpr
+     ⟨Finset.mem_univ _,pk⟩)) _).trans (uhr.peaks_both f))
+   have mr:(11:ℝ)≤q:=by exact_mod_cast m
+   have one:d≤1:=by
+    rw[←uBAv t.ct j (by have:=t.cap j;omega)]
+    exact (le_rootMultiplicity_iff D.ucc).mpr (div 2)
+   rcases show d=0∨d=1 by omega with rfl|rfl <;>
+    rw[if_pos pk] <;> norm_num[e,pk,debt60,tag60] at fee ⊢ <;>
+    split_ifs at fee <;> linarith only[fee,mr]
+  rw[if_neg pk]
+  norm_num only[Nat.cast_zero,mul_zero,sub_zero,add_zero]
+  have nonneg:0≤(q:ℝ):=Nat.cast_nonneg _
+  by_cases mt:utl D j
+  case neg=>
+   simp only[if_neg mt,add_zero] at fee
+   have nonpos:(if 0<d then tag60 t.tier.e else 0)=0:=by simp[e,tag60]
+   rw[nonpos] at fee
+   linarith only[fee,nonneg]
+  by_cases dz:d=0
+  ·subst d
+   by_cases qs:q≤2
+   ·have pay:=t.uBGJSmall76 NL clear f j hj ⟨mt,qs⟩
+    have mn:1≤q:=by
+     refine f.paid51 j 1 ?_
+     rw[pow_one]
+     by_cases os:j∈off s
+     ·exact dvd_mul_of_dvd_left ((loc_factor _ _ os).trans (Twin.Cool.Link.Root.u1a.off_dvd f)) _
+     have inc:j∈uASB s:=Finset.mem_filter.mpr
+      ⟨Finset.mem_filter.mpr ⟨by
+      by_contra nf
+      exact os (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hj,nf⟩),hj⟩,by omega,mt⟩
+     exact (loc_factor _ _ inc).trans f.uAZy
+    have mr:(1:ℝ)≤q:=by exact_mod_cast mn
+    linarith only[pay,mr]
+   have mr:(3:ℝ)≤q:=by exact_mod_cast (by omega:3≤q)
+   norm_num[e,mt,debt60] at fee
+   linarith only[fee,mr]
+  have lo:3*d≤q:=f.m4Max75 j hj mt d div
+  have lr:3*(d:ℝ)≤q:=by exact_mod_cast lo
+  have pos:(0:ℝ)<d:=by exact_mod_cast Nat.pos_of_ne_zero dz
+  by_cases one:d=1
+  ·subst d
+   norm_num[e,mt,pk,debt60,tag60] at fee
+   have lower:(3:ℝ)≤q:=by exact_mod_cast (by omega:3≤q)
+   linarith only[fee,lower]
+  by_cases deep:uAcr D j d
+  ·norm_num[e,mt,pk,debt60,tag60,dz,one,deep,Nat.pos_of_ne_zero dz] at fee
+   linarith only[fee,lr]
+  by_cases two:d=2
+  ·subst d
+   norm_num[e,mt,pk,debt60,tag60,deep] at fee
+   have lower:(6:ℝ)≤q:=by exact_mod_cast (by omega:6≤q)
+   linarith only[fee,lower]
+  norm_num[e,mt,pk,debt60,tag60,dz,one,two,deep,Nat.pos_of_ne_zero dz] at fee
+  linarith only[fee,lr]
+
 end Survey
 end ugi
 end
@@ -835,7 +986,7 @@ theorem Bench.uCWB [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   (recov:∀i,V(y i) B=φ r*(V(y i) h^3*d.d2 (y i)))
   (reward:ℝ) (r14:e=14→ reward=0) (paid:reward=0∨reward=1∧A₄.eval 0=0∧(B.coeff e).eval 0=0∧∀i,(Q i).eval 0≠0):
   uqx h B e P Q a p g+reward≤uiI e+(0:ℝ)+
-   (if e=13 then (19:ℝ) else if e=14 then 387/20 else 27)*d₀:=by
+   (if e=13 then (18:ℝ) else if e=14 then 387/20 else 27)*d₀:=by
  obtain ⟨v',eq,_⟩:=v.toWall.reduce fac
  have unique:=uCEa N src ex fe v.pq ye slo v.hit
  have kh(i:I):X^(a i)∣form h 4 (P i) (Q i):=by
@@ -850,9 +1001,9 @@ theorem Bench.uCWB [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   exact pp
  have nn:(0:ℝ)≤0:=le_rfl
  have lift (fee:uqx h B e P Q a p g≤unT e+(0:ℝ)+
-      (if e=13 then (19:ℝ) else if e=14 then 387/20 else 27)*d₀):
+      (if e=13 then (18:ℝ) else if e=14 then 387/20 else 27)*d₀):
     uqx h B e P Q a p g+reward≤uiI e+(0:ℝ)+
-      (if e=13 then (19:ℝ) else if e=14 then 387/20 else 27)*d₀:=by
+      (if e=13 then (18:ℝ) else if e=14 then 387/20 else 27)*d₀:=by
    have r1:reward≤1:=by rcases paid with u|⟨u,_⟩<;>rw[u]<;>norm_num
    have rz:reward≤(if e=14 then (0:ℝ) else 1):=by split;exact (r14 ‹_›).le;exact r1
    unfold uiI unT at *
@@ -883,7 +1034,7 @@ theorem Bench.uCWB [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
  subst d₀
  have same:h=H:=by simpa using fac
  subst H
- have base:unT e≤unT e+(0:ℝ)+ (if e=13 then (19:ℝ) else if e=14 then 387/20 else 27)*(0:ℕ):=by
+ have base:unT e≤unT e+(0:ℝ)+ (if e=13 then (18:ℝ) else if e=14 then 387/20 else 27)*(0:ℕ):=by
   rw[Nat.cast_zero,mul_zero,add_zero]
   exact le_add_of_le_of_nonneg le_rfl nn
  by_cases two:X^2∣h.eval (C x)
@@ -1057,7 +1208,7 @@ theorem uCWD (j:I) (hj:D.k j=1)
   (reward:ℝ) (paid:reward=0∨reward=1∧(μ (D.gj 2)).eval (point j)=0∧t.tier.e=13∧μ (D.gj 2)∣A.coeff 13):
   ∃d:ℕ,(C (X^d):BiPoly L)∣Push.chart W₀ H₀ h₀ (some (point j))∧
    t.uk6 (some (point j))+reward≤uiI t.tier.e+
-    (if t.tier.e=13 then (19:ℝ) else if t.tier.e=14 then 387/20 else 27)*d:=by
+    (if t.tier.e=13 then (18:ℝ) else if t.tier.e=14 then 387/20 else 27)*d:=by
   letI:Nonempty (↥t.labels):=Finset.card_pos.mp
    (lt_of_lt_of_le (by decide:0<70000000) t.n) |>.to_subtype
   let x:=some (point j)

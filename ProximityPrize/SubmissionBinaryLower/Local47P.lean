@@ -183,7 +183,12 @@ theorem uBFH (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   grind (liaSteps:=2600) -ring
  clear * - ms bad top narrow price tlo zz alt bound ru hi hy fee hm bs g0 even pe eq pay bt sharp ho hθ hq po pl base heavy tight gf
  obtain ⟨nm,am,dl,dh⟩:=narrow
- interval_cases a<;>grind (liaSteps:=4600) (splits:=40) -ring
+ have hm0 : 0 ≤ m := hm
+ have hm2 : m % 2 = 0 := by clear * - top tight; omega
+ subst heavy
+ rcases (show m=0∨m=2∨m=4∨m=6∨m=8∨m=10∨m=12∨m=14 by clear * - hm0 ms hm2; omega) with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;>
+  (rcases (show (i=0∧e=0)∨(i=0∧e=1)∨(i=1∧e=1) by clear * - hi; omega) with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;>
+   (have hk : k = _ := eq_sub_of_add_eq top; subst hk; grind (liaSteps:=3500) (splits:=30) -ring))
 end
 section
 theorem row47P (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
@@ -280,8 +285,8 @@ theorem row47P (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   clear * - tight alt g0 tlo;omega
  clear * - bad top narrow price tlo zz alt bound ru hi hy fee hm bs g0 even pay bt ho hθ hq pl base heavy tight gf gr pc hz tp ro sharp bo
  obtain ⟨nm,am⟩:=narrow
- by_cases ea:a=3
- ·subst a
-  have hm':=tight.2.1
-  interval_cases m<;>grind (liaSteps:=3800) (splits:=40) -ring
- interval_cases a<;>grind (liaSteps:=16500) (splits:=40) -ring
+ have hm0 : 0 ≤ m := hm
+ have hm' : m ≤ 10 := tight.2.1
+ have hm2 : m % 2 = 0 := by clear * - top tight; omega
+ rcases (show m=0∨m=2∨m=4∨m=6∨m=8∨m=10 by clear * - hm0 hm' hm2; omega) with rfl|rfl|rfl|rfl|rfl|rfl <;>
+  (rcases (show i=0∨i=1 by clear * - hi; omega) with rfl|rfl <;> grind (liaSteps:=3500) (splits:=20) -ring)

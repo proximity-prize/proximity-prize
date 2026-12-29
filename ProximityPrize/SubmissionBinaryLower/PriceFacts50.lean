@@ -522,20 +522,20 @@ theorem Point6435.zero (q:Point6435 K r w e v i a H 0 c L X) (z:ℤ)
  rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
  rcases hcost with h|h<;>by_cases h3:v=1
  ·obtain ⟨h1,h2,_⟩:=hv3 h3
-  omega
+  lia
  ·by_cases h0:i=0
   ·have:=he1 h0
-   omega
+   lia
   omega
  ·obtain ⟨h1,h2,h3n⟩:=hv3 h3
   have:=hv1 h3
   by_cases hw0:w<0
   ·have:=h3n hw0
-   omega
+   lia
   omega
  ·by_cases hw0:w<0
   ·have:=hn hw0
-   omega
+   lia
   omega
 theorem Point6435.far (q:Point6435 K r w e v i a H G c L X)
   (hG:H≤G) (hw:w ≤ r)
@@ -545,8 +545,8 @@ theorem Point6435.far (q:Point6435 K r w e v i a H G c L X)
  rcases q with ⟨hH,hc,hL,hX,he,hi,hv,hr,ha,hK,hs,hv1,he1,hp⟩
  by_cases h3:v=1
  ·have:=hv1 h3
-  rcases hcase with h|h<;>omega
- rcases hcase with h|h<;>omega
+  rcases hcase with h|h<;>lia
+ rcases hcase with h|h<;>lia
 theorem Point6435.near (q:Point6435 K r w e v i a H G c L X)
   (hH2:H%2=0) (hG:G=H∨(2*H≤G∧2*G≤3*c)) (hkw:K=r-w)
   (hs3:3*w≤2*r+3*i-4*v) (hv3:v=1 → 2 ≤ r)
@@ -560,23 +560,33 @@ theorem Point6435.near (q:Point6435 K r w e v i a H G c L X)
  obtain ⟨M,hM,hML,hMX,high2,high3⟩:=hN
  rcases hG with h|h
  ·by_cases big:3*H≤4*r
-  ·omega
+  ·subst G;obtain ⟨he0,he2⟩:=he;obtain ⟨hv0,hiv⟩:=hv
+   clear hM hML hMX high2 high3 hv3 hv1 he1 hp
+   by_cases h16:H=16
+   ·subst H
+    by_cases hr12:r=12
+    ·subst r;have hw8:w≤8+i-2*v:=by clear * - hs3 hv0 hiv hi;omega
+     linarith
+    ·have hr13:13≤r:=by clear * - big hr12;omega
+     linarith
+   ·have h18:18≤H:=by clear * - hH hH2 h16;omega
+    linarith
   by_cases mid:H-2≤2*r
-  ·have:=high2 (by omega)
-   omega
+  ·have:=high2 (by lia)
+   lia
   have hm:2*r≤H-3:=by omega
-  have:=high3 (by omega)
+  have:=high3 (by lia)
   by_cases h3:v=1
   ·have:=hv3 h3
-   omega
+   lia
   by_cases h0:i=0
   ·have:=he1 h0
-   omega
+   lia
   omega
  ·by_cases big:3*G≤5*r
-  ·omega
-  have low:4*G-2*(r+i)≤M:=by omega
-  omega
+  ·lia
+  have low:4*G-2*(r+i)≤M:=by lia
+  lia
 theorem Point6435.main (q:Point6435 K r w e v i a H G c L X)
   (hmc:G=H∨(G=2*H∧c=G)∨(3*H≤G∧2*G≤3*c))
   (hw:r<w) (hwr:w=2*G+a-r) (h2r:w≤2*r+i-4*v)
@@ -597,12 +607,12 @@ theorem Point6435.main (q:Point6435 K r w e v i a H G c L X)
   unfold s
   by_cases hv':v=1
   ·have:=hv1 hv'
-   omega
+   lia
   omega
  have hsmall:38*e≤72*s+55*a+44*i+28*v:=by
   have hpar:(s-e-a-i)%2=0:=by unfold s; omega
   clear * - hS ha hi hv hpar he
-  omega
+  lia
  have hz1:a-i+4*v≤z:=by unfold z; linarith only[h2r,hwr]
  have hz2:5*a+2*e-5*i-2≤3*z:=by unfold z; linarith only[h5,hwr]
  have hz3:161*a+38*e-260*i+260*v≤120*z:=by
@@ -611,13 +621,13 @@ theorem Point6435.main (q:Point6435 K r w e v i a H G c L X)
   clear * - hz1 hz2 hz4 ha hi hv he va
   by_cases h3:v=1
   ·have:=va h3
-   omega
+   lia
   by_cases h3:3≤a
   ·linarith only[h3,hz2,hi,he.1,show v=0 by omega]
   have av:a=0∨a=1∨a=2:=by omega
-  have ev:e=0∨e=1:=by omega
+  have ev:e=0∨e=1:=by lia
   have iv:i=0∨i=1:=by omega
-  rcases av with av|av|av<;>rcases ev with ev|ev<;>rcases iv with iv|iv<;>omega
+  rcases av with av|av|av<;>rcases ev with ev|ev<;>rcases iv with iv|iv<;>lia
  have hrel:104*K+95*r-57*w-54*G-38*e+15*c+6*L+10*X+260*i-260*v =
    72*s+56*G-40*(K-r+w)+55*a+44*i+28*v-38*e+15*c+6*L+10*X:=by
   unfold s
@@ -866,16 +876,16 @@ theorem zeroCost (t:ℤ) (hH:16≤ H) (hz:0≤ z) (hd:H∣z) (hb:H*b=4*(z+t))
   rcases hz' with h0|h1
   ·have he:b=0:=by have:=hz0 h0; unfold u at hu'; omega
    have:0≤ H*y:=mul_nonneg (by omega) (p.plain rfl he)
-   omega
+   lia
   have:=m1 h1 (by unfold u at hu'; omega)
-  omega
+  lia
  ·rw[hu',mul_one] at hu
   rcases hz' with h0|h1
   ·have he:b=1:=by have:=hz0 h0; unfold u at hu'; omega
    have:d.one*H≤ H*y:=by nlinarith only[p.right rfl he,hH]
-   omega
+   lia
   have:=m1 h1 (by unfold u at hu'; omega)
-  omega
+  lia
  ·have:=m0 (by unfold u at hu'; omega)
   have:2*H≤4*t:=by nlinarith only[hu,hu',hH]
   omega
@@ -2038,8 +2048,8 @@ theorem uy9 (he:0≤ e∧e≤1) (hi:0≤ i) (hv:0≤ v∧i+v≤1) (b0:0≤ b) (b
  (v=0∧e=1∧i=1∧b=0)∨(v=0∧e=1∧i=0∧b=0)∨(v=0∧e=0∧i=0∧b=0):=by
  by_cases vv:v=1
  ·have:=va vv
-  omega
- omega
+  lia
+ lia
 theorem numA4 (ha:0≤ a):a=0∨a=1∨a=2∨a=3∨4≤ a:=by omega
 theorem numA7 (ha:0≤ a):a=0∨a=1∨a=2∨a=3∨a=4∨a=5∨a=6∨7≤ a:=by omega
 theorem u7u (q:Point6435 K r w e v i a H G c L X)
@@ -2063,7 +2073,7 @@ theorem u0t (q:Point6435 K r w e v i a H G c L X)
    omega
   have residual:e≤2*K-w+4*i-4*v-b+r-w:=by
    clear * - hw he so hp hi b0 bi
-   by_cases iv:i=0<;>omega
+   by_cases iv:i=0<;>lia
   have rG:G≤ r:=by clear * - hw hcase ha hG hH hi hv; omega
   have re:H+e≤ r:=by
    clear * - evenH hp he hG rG
@@ -2096,11 +2106,11 @@ theorem u0u (q:Point6435 K r w e v i a H G c L X)
    by_cases h:i=1
    ·have:=src h
     have av:a=0∨a=1∨a=2∨a=3∨4≤ a:=by omega
-    rcases av with av|av|av|av|av<;>omega
+    rcases av with av|av|av|av|av<;>lia
    have iz:i=0:=by omega
    omega
   have ext:e+b ≤ s+a+i:=by
-   have par:(s-e-a-i-b)%2=0:=by unfold s; clear * - hwr hp; omega
+   have par:(s-e-a-i-b)%2=0:=by unfold s; clear * - hwr hp; lia
    clear * - par hs0 ha hi hv he b0 bi
    clear_value s
    omega

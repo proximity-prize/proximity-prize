@@ -28,7 +28,7 @@ local notation "V("y")" => eval₂RingHom φ y
 private def uzQ (j:Fin 3) (k:Fin 2):ℕ:=
  if j=0 then 8 else if j=1 then (if k=0 then 4 else 3) else 0
 private def u7R (j:Fin 3) (k:Fin 2):ℕ:=
- if j=2 then (if k=0 then 7 else 4) else if j=1 then (if k=0 then 35 else 33) else 42
+ if j=2 then (if k=0 then 7 else 4) else if j=1 then (if k=0 then 35 else 33) else 60
 
 /-- Extend the summation by zero coefficients before using the existing
     clearing lemma. The extra orders in the denominator pay for these
@@ -36,12 +36,12 @@ private def u7R (j:Fin 3) (k:Fin 2):ℕ:=
 def u3f (q:Layout) (t:K[X]) (a:q.space K):Prop:=
  ∀(j:Fin 3) (k:Fin 2),
  q.n j k+uzQ j k+3*k.val+8*(4*j.val)≤q.M ∧
- ∀l≤q.n j k,t^(2*(50-(q.n j k+uzQ j k-l)))∣(q.base j k a).coeff (2*l)
+ ∀l≤q.n j k,t^(2*(68-(q.n j k+uzQ j k-l)))∣(q.base j k a).coeff (2*l)
 
 theorem pad68 (q:Layout) {t:K[X]} (tn:t≠0)
    (mm:q.M=70) (ce:q.ceiling≤124) (mc:q.col 1≤69) (pc:q.col 2≤14):
-   Budget K (4367*t.natDegree) (q.u3f t):=by
- let cost (j:Fin 3) (k:Fin 2) (l:ℕ):=50-(l+uzQ j k)
+   Budget K (7643*t.natDegree) (q.u3f t):=by
+ let cost (j:Fin 3) (k:Fin 2) (l:ℕ):=68-(l+uzQ j k)
  let test (j:Fin 3) (k:Fin 2) (l:ℕ) (a:q.space K):Prop:=
     t^(2*cost j k l)∣(q.base j k a).coeff (2*(q.n j k-l))
  have coltest (j:Fin 3) (k:Fin 2) (l:ℕ):Budget K (cost j k l*t.natDegree) (test j k l):=by
@@ -63,14 +63,14 @@ theorem pad68 (q:Layout) {t:K[X]} (tn:t≠0)
    (p:=fun j a=>∀k∈(Finset.univ:Finset (Fin 2)),∀l∈Finset.range (u7R j k),test j k l a)
    Finset.univ fun j _=>Budget.all _ fun k _=>per j k
  simp only [←Finset.sum_mul] at all
- have total:(∑j:Fin 3,∑k:Fin 2,bill j k)=4367:=by
+ have total:(∑j:Fin 3,∑k:Fin 2,bill j k)=7643:=by
    simp only[Fin.sum_univ_succ,Finset.sum_empty,Finset.univ_eq_empty,add_zero]
    decide
  rw[total] at all
  refine all.map ?_
  intro a ha j k
  have tail:q.n j k+uzQ j k+3*k.val+8*(4*j.val)≤q.M ∧
-    (q.n j k<u7R j k ∨ 50≤u7R j k+uzQ j k):=by
+    (q.n j k<u7R j k ∨ 68≤u7R j k+uzQ j k):=by
    have den:=q.den j k
    unfold ceiling col at ce
    unfold col at mc pc
@@ -82,7 +82,7 @@ theorem pad68 (q:Layout) {t:K[X]} (tn:t≠0)
   unfold test cost at e
   rw[Nat.sub_sub_self hl,show q.n j k-l+uzQ j k=q.n j k+uzQ j k-l by omega] at e
   exact e
- rw[Nat.sub_eq_zero_of_le (show 50≤q.n j k+uzQ j k-l by omega),mul_zero,pow_zero]
+ rw[Nat.sub_eq_zero_of_le (show 68≤q.n j k+uzQ j k-l by omega),mul_zero,pow_zero]
  exact one_dvd _
 
 variable {q:Layout} {r b t:K[X]} {i:ℕ}
@@ -141,18 +141,18 @@ theorem uBhL [IsAlgClosed K] (tt:Travel51 d h f r m b y q.D q.ws q.R q.W)
   (c₀:IsCoprime T₀ (r*t)) (c₁:IsCoprime T₁ (r*t))
   (a:q.space K) (pd:q.u3f t a)
   (hig:q.impact h f r m T₀ T₁ y (uiC h f d y) a):
-  q.constraints h f r m b (T₀*t^50) (T₁*t^50) y (uiC h f d y) a:=by
+  q.constraints h f r m b (T₀*t^68) (T₁*t^68) y (uiC h f d y) a:=by
   have combine {T G:K[X]} {mr mb:ℕ} {v:E} (tn:T≠0) (cop:IsCoprime T (r*t))
-    (eq:φ G*φ r^(2*mr)=φ b^(2*mb)*v) (g:t^(2*50)∣G) (hh:highAt T v):
-    Contact r b (T*t^50) mr mb v:=by
+    (eq:φ G*φ r^(2*mr)=φ b^(2*mb)*v) (g:t^(2*68)∣G) (hh:highAt T v):
+    Contact r b (T*t^68) mr mb v:=by
    obtain ⟨F,dF,eF⟩:=uAsN tn cop.of_mul_right_left eq hh
    have gr:φ F*φ r^(2*mr)=φ G*φ r^(2*mr):=eF.trans eq.symm
    have e:F=G:=IsFractionRing.injective K[X] E (mul_right_cancel₀
     (pow_ne_zero _ ((_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr rn)) gr)
    subst F
    refine ⟨G,?_,eq⟩
-   rw[mul_pow,←pow_mul,show 50*2=2*50 by decide]
-   exact (show IsCoprime (T^2) (t^(2*50)) from cop.of_mul_right_right.pow).mul_dvd dF g
+   rw[mul_pow,←pow_mul,show 68*2=2*68 by decide]
+   exact (show IsCoprime (T^2) (t^(2*68)) from cop.of_mul_right_right.pow).mul_dvd dF g
   obtain ⟨G,gd,eg⟩:=q.out68 tt a tb pd
   obtain ⟨J,jd,ej⟩:=q.four68 tt a tb pd
   exact ⟨combine n₀ c₀ eg gd hig.1,combine n₁ c₁ ej jd hig.2⟩
@@ -417,8 +417,8 @@ theorem clipTall {T₀ T₁:K[X]} {c S T k:ℕ} (kp:0< k)
   (dy:u7E h f y dL)
   (n₀:T₀≠0) (n₁:T₁≠0)
   (c₀:IsCoprime T₀ (r*t)) (c₁:IsCoprime T₁ (r*t))
-  (p₀:tilt44 q z<2*T₀.natDegree+cut44 q c S T 0+100*z)
-  (p₁:tilt44 q z<2*(k+T₁.natDegree)+cut44 q c S T 1+100*z)
+  (p₀:tilt44 q z<2*T₀.natDegree+cut44 q c S T 0+136*z)
+  (p₁:tilt44 q z<2*(k+T₁.natDegree)+cut44 q c S T 1+136*z)
   (U:Submodule L (q.space L))
   (pad:∀u∈U,q.u3f (μ t) u)
   (ok:∀a∈U,q.impact (h.map μ) (f.map μ) (μ r) (μ m) (μ T₀) (μ T₁)
@@ -429,7 +429,7 @@ theorem clipTall {T₀ T₁:K[X]} {c S T k:ℕ} (kp:0< k)
   let V:=q.projSub (K:=K) U
   (∀a:V,F.out y z a.val=0)∧paid k (fun a:V=>F.four y a.val):=by
   have sub: ∀u∈q.projSub U,q.tallConstraints (tilt44 q z) (cut44 q c S T)
-    h f r m B (T₀*t^50) (T₁*t^50) y (uiC h f d y) u:=by
+    h f r m B (T₀*t^68) (T₁*t^68) y (uiC h f d y) u:=by
    apply Layout.uDAN _ _ _ _ _ _ _ _ _ _ _ _ rn U
    obtain ⟨tl⟩:=tt.uCB7 N NL
    intro u hu
@@ -445,7 +445,7 @@ theorem clipTall {T₀ T₁:K[X]} {c S T k:ℕ} (kp:0< k)
    exact Layout.uBhL tl t₀ r₀ (Polynomial.map_ne_zero n₀) (Polynomial.map_ne_zero n₁)
     (by rw[←map_mul];exact c₀.map μ) (by rw[←map_mul];exact c₁.map μ)
     u (pad u hu) (ok u hu)
-  have n:=pow_ne_zero 50 tn
+  have n:=pow_ne_zero 68 tn
   refine ⟨fun u=>(sub _ u.property).1.vanish bn ?_,
     Tall.pay rn bn (mul_ne_zero n₁ n) kp ?_ (fun u=>(sub _ u.property).2)⟩
   ·rw[natDegree_mul n₀ n,natDegree_pow,tz];omega

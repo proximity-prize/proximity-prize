@@ -86,6 +86,7 @@ theorem uBOC (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) :
     input.Tn input.norm input.width input.cap input.primitive x h
   obtain ⟨_,ai,av⟩:=h.site_values
   rw[ai]
-  exact uDdF p
+  have hres := uDdF p
+  exact hres
 end
 end ProximityPrize.SubmissionBinaryLower.T60

@@ -20,23 +20,6 @@ theorem uuq (hh:0<H) (he:4*t=H) (x:Zero d H t z L X Y)
  ·exact h
  exact ⟨a,(mul_le_mul_of_nonneg_right hd hh.le).trans y⟩
 
-/-- On the negative side the two costs can be witnessed in the same cell.
-When only one gives a bound on X, keep that bound and lower the other price. -/
-theorem uD2s (hh:0<H) (he:4*t≤ -H) (x:Zero d H t z L X Y)
- (v:Zero f H t z L X V) (hd:d.minus≤d.zero) (hf:f.minus≤f.zero):
- ((4*t= -H ∧ -H≤X ∧ d.minus*H≤Y) ∧ (4*t= -H ∧ -H≤X ∧ f.minus*H≤V)) ∨
- ((4*t= -H ∧ H≤z ∧ d.zero*H≤Y) ∧ (4*t= -H ∧ H≤z ∧ f.zero*H≤V)) ∨
- ((4*t≤ -2*H ∧ d.low*H+d.penalty*(4*t)≤Y) ∧ (4*t≤ -2*H ∧ f.low*H+f.penalty*(4*t)≤V)):=by
- rcases ums hh he x with a|b|c <;> rcases ums hh he v with u|w|q
- ·exact .inl ⟨a,u⟩
- ·exact .inl ⟨a,w.1,a.2.1,(mul_le_mul_of_nonneg_right hf hh.le).trans w.2.2⟩
- ·have:=a.1; have:=q.1; omega
- ·exact .inl ⟨⟨b.1,u.2.1,(mul_le_mul_of_nonneg_right hd hh.le).trans b.2.2⟩,u⟩
- ·exact .inr (.inl ⟨b,w⟩)
- ·have:=b.1; have:=q.1; omega
- ·have:=c.1; have:=u.1; omega
- ·have:=c.1; have:=w.1; omega
- ·exact .inr (.inr ⟨c,q⟩)
 end ProximityPrize.SubmissionBinaryLower.ube.ubf
 
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf

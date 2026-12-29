@@ -531,74 +531,24 @@ theorem uBAl {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
 /-- The last pair of columns has degree at most seven. The padding
     test for those two columns therefore uses only the first eight
     entries of the triangular budget. -/
-theorem pad54 (q:Layout) {t:K[X]} (tn:t≠0)
-   (pc:max (2*q.n 2 0) (5+2*q.n 2 1)≤14):
-  Budget K (5844*t.natDegree) (q.Padded t):=by
- let n (l:ℕ):=(50-l)*t.natDegree
- let test (j:Fin 3) (k:Fin 2) (l:ℕ) (a:q.space K):Prop:=
-   t^(2*(50-l))∣(q.base j k a).coeff (2*(q.n j k-l))
- have col (j:Fin 3) (k:Fin 2) (l:ℕ):Budget K (n l) (test j k l):=by
-  let A:q.space K→ₗ[K] K[X]:={
-   toFun:=fun a=>(q.base j k a).coeff (2*(q.n j k-l))
-   map_add':=by intros;rw[map_add,coeff_add]
-   map_smul':=by intros;rw[map_smul,AddMonoidAlgebra.coeff_smul_apply];rfl}
-  refine uBAl A ?_ tn (50-l)
-  intro u
-  change ((q.base j k u).coeff _).derivative=0
-  rw[←coeff_dXBi,q.base_dx,coeff_zero]
- let v (j:Fin 3) (k:Fin 2) (a:q.space K):Prop:=∀l∈Finset.range 50,test j k l a
- have each (j:Fin 3) (k:Fin 2):Budget K (1275*t.natDegree) (v j k):=by
-  have p:=Budget.all (n:=n) (p:=test j k) (Finset.range 50) fun l _=>col j k l
-  unfold n at p
-  rw[← Finset.sum_mul,triEq,show tri 50=1275 by decide] at p
-  exact p
- have row (j:Fin 3):Budget K (2550*t.natDegree)
-   (fun a=>∀k∈Finset.univ,v j k a):=by
-  have e:=Budget.all (n:=fun _=>1275*t.natDegree) (p:=v j) Finset.univ fun k _=>each j k
-  simp only[Finset.sum_const,Finset.card_univ,Fintype.card_fin,smul_eq_mul,←mul_assoc] at e
-  exact e
- have last (k:Fin 2):Budget K (372*t.natDegree)
-    (fun a=>∀l∈Finset.range 8,test 2 k l a):=by
-  have p:=Budget.all (n:=n) (p:=test 2 k) (Finset.range 8) fun l _=>col 2 k l
-  unfold n at p
-  rw[← Finset.sum_mul,show (∑ l∈Finset.range 8,(50-l:ℕ))=372 by decide] at p
-  exact p
- have H:=((row 0).add (row 1)).add ((last 0).add (last 1))
- simp only[← Nat.add_mul] at H
- refine H.map ?_
- intro a ha j k l hl
- by_cases sm:q.n j k-l<50
- ·have e:test j k (q.n j k-l) a:=by
-   fin_cases j
-   ·exact ha.1.1 k (Finset.mem_univ k) _ (Finset.mem_range.mpr sm)
-   ·exact ha.1.2 k (Finset.mem_univ k) _ (Finset.mem_range.mpr sm)
-   ·have top:∀k:Fin 2,q.n 2 k≤7:=by intro u;fin_cases u<;>norm_num<;>omega
-    have lim:q.n 2 k-l<8:=by have:=top k;omega
-    fin_cases k
-    ·exact ha.2.1 _ (Finset.mem_range.mpr lim)
-    ·exact ha.2.2 _ (Finset.mem_range.mpr lim)
-  unfold test at e
-  rwa [Nat.sub_sub_self hl] at e
- rw[Nat.sub_eq_zero_of_le (le_of_not_gt sm),mul_zero,pow_zero]
- exact one_dvd _
 theorem constrain [IsAlgClosed K] (tt:Travel51 d h f r m b y q.D q.ws q.R q.W)
   {t:K[X]} (tb:t∣b) (rn:r≠0)
   (n₀:T₀≠0) (n₁:T₁≠0)
   (c₀:IsCoprime T₀ (r*t)) (c₁:IsCoprime T₁ (r*t))
   (a:q.space K) (pd:q.Padded t a)
   (hig:q.impact h f r m T₀ T₁ y (uiC h f d y) a):
-  q.constraints h f r m b (T₀*t^50) (T₁*t^50) y (uiC h f d y) a:=by
+  q.constraints h f r m b (T₀*t^68) (T₁*t^68) y (uiC h f d y) a:=by
   have combine {T G:K[X]} {mr mb:ℕ} {v:E} (tn:T≠0) (cop:IsCoprime T (r*t))
-    (eq:φ G*φ r^(2*mr)=φ b^(2*mb)*v) (g:t^(2*50)∣G) (hh:highAt T v):
-    Contact r b (T*t^50) mr mb v:=by
+    (eq:φ G*φ r^(2*mr)=φ b^(2*mb)*v) (g:t^(2*68)∣G) (hh:highAt T v):
+    Contact r b (T*t^68) mr mb v:=by
    obtain ⟨F,dF,eF⟩:=uAsN tn cop.of_mul_right_left eq hh
    have gr:φ F*φ r^(2*mr)=φ G*φ r^(2*mr):=eF.trans eq.symm
    have e:F=G:=IsFractionRing.injective K[X] E (mul_right_cancel₀
     (pow_ne_zero _ ((_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr rn)) gr)
    subst F
    refine ⟨G,?_,eq⟩
-   rw[mul_pow,←pow_mul,show 50*2=2*50 by decide]
-   exact (show IsCoprime (T^2) (t^(2*50)) from cop.of_mul_right_right.pow).mul_dvd dF g
+   rw[mul_pow,←pow_mul,show 68*2=2*68 by decide]
+   exact (show IsCoprime (T^2) (t^(2*68)) from cop.of_mul_right_right.pow).mul_dvd dF g
   obtain ⟨G,gd,eg⟩:=q.out tt a tb pd
   obtain ⟨J,jd,ej⟩:=q.four tt a tb pd
   exact ⟨combine n₀ c₀ eg gd hig.1,combine n₁ c₁ ej jd hig.2⟩

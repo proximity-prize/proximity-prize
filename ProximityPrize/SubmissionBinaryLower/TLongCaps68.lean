@@ -40,56 +40,6 @@ theorem u26 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) :
  change (data.pointNumbers x m).secondNumerator=0 at g0
  rw[g0,if_neg (by decide)] at hh
  exact hh
-/-- Even at a deeper level, truncate the two powers at level 9.
-The two summands in the locator have distinct top degrees modulo 2048. -/
-theorem uD2v (input:NativeInputs A r) (j:ℕ) (hj:9≤j)
-  (J e:K[X]) (Jn:J≠0) (en:e≠0)
-  (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j)) :
-  1024≤yDegree (terminalCoordinates A B r):=by
- let JJ:=J^(2^(j-9))
- let ee:=e^(2^(j-9))
- have jj:JJ≠0:=pow_ne_zero _ Jn
- have ne:ee≠0:=pow_ne_zero _ en
- have gd:A.secondG B=JJ^(2^9):=by
-  dsimp only[JJ]; rw[←pow_mul,←pow_add,Nat.sub_add_cancel hj];exact gPow
- have ed:B.den=ee^(2^9):=by
-  dsimp only[ee]; rw[←pow_mul,←pow_add,Nat.sub_add_cancel hj];exact dPow
- have num:2^9*JJ.natDegree=524288+B.den.natDegree:=by
-  have d:=(A.uln B input.bn input.width).2
-  rw[gd,natDegree_pow] at d
-  exact d
- obtain ⟨S,a,f,dy,_,_⟩:=ucG.prepare A B 9 JJ ee jj ne gd ed num ∅ low9 high9 1024
-  (by decide) (udv emb low9 10 u4E.1 u4E.2) split9
- change S.U.natDegree=(alphaY (C A.eta) B.num B.den).natDegree at dy
- have top:S.U.natDegree=max (2048*S.e.natDegree+1024) (2048*a.natDegree):=f.top
- have low:1024≤(alphaY (C A.eta) B.num B.den).natDegree:=by omega
- rw[←umx (A:=A) (B:=B) (r:=r)]
- exact_mod_cast low
-/-- Even at a deeper level, truncate the two powers at level 10.
-The two summands in the locator have distinct top degrees modulo 4096. -/
-theorem uD2u (input:NativeInputs A r) (j:ℕ) (hj:10≤j)
-  (J e:K[X]) (Jn:J≠0) (en:e≠0)
-  (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j)) :
-  2048≤yDegree (terminalCoordinates A B r):=by
- let JJ:=J^(2^(j-10))
- let ee:=e^(2^(j-10))
- have jj:JJ≠0:=pow_ne_zero _ Jn
- have ne:ee≠0:=pow_ne_zero _ en
- have gd:A.secondG B=JJ^(2^10):=by
-  dsimp only[JJ]; rw[←pow_mul,←pow_add,Nat.sub_add_cancel hj];exact gPow
- have ed:B.den=ee^(2^10):=by
-  dsimp only[ee]; rw[←pow_mul,←pow_add,Nat.sub_add_cancel hj];exact dPow
- have num:2^10*JJ.natDegree=524288+B.den.natDegree:=by
-  have d:=(A.uln B input.bn input.width).2
-  rw[gd,natDegree_pow] at d
-  exact d
- obtain ⟨S,a,f,dy,_,_⟩:=ucG.prepare A B 10 JJ ee jj ne gd ed num ∅ low10 high10 512
-  (by decide) (udv emb low10 11 (by decide) (by decide +kernel)) uBOD
- change S.U.natDegree=(alphaY (C A.eta) B.num B.den).natDegree at dy
- have top:S.U.natDegree=max (4096*S.e.natDegree+2048) (4096*a.natDegree):=f.top
- have low:2048≤(alphaY (C A.eta) B.num B.den).natDegree:=by omega
- rw[←umx (A:=A) (B:=B) (r:=r)]
- exact_mod_cast low
 end
 end ProximityPrize.SubmissionBinaryLower.T60
 end UnitTSourceMin67

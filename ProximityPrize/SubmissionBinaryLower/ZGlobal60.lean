@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.Narrow62Eight
 import ProximityPrize.SubmissionBinaryLower.NarrowShift62
+import ProximityPrize.SubmissionBinaryLower.CompanionNs73
 set_option Elab.async false
 set_option linter.all false
 section UnitNarrow62LowSlope
@@ -13,8 +14,10 @@ variable {F : Type} [Field F] [CharP F 2]
 
 private theorem wlin :
     atIndex coW62 0 + coh62 * atIndex coV62 0 =
-    (cod62 + cog62 * coj62) * atIndex low6 0 := by decide +kernel
-private theorem tlin : atIndex coT62 0 = coj62 * atIndex low6 0 := by decide +kernel
+    (cod62 + cog62 * coj62) * atIndex low6 0 := by
+  simp only [← FastBF64.fastMul_eq]; decide +kernel
+private theorem tlin : atIndex coT62 0 = coj62 * atIndex low6 0 := by
+  simp only [← FastBF64.fastMul_eq]; decide +kernel
 
 theorem uBNv (η : BF64 →+* F) (g:F[X]) (dg:g.natDegree=0)
     (nz:C (η cod62)-(C (η cog62)+g)*C (η coj62)≠0) :
@@ -146,8 +149,22 @@ private theorem baseFree {p q r s u v w z : F[X]} {k t:ℕ}
    rw [dp,dq,dr,ds,du,dv,dw,dz,natDegree_X_pow]
    let T : Fin 9 → ℕ := ![0,128,64,t,192,128+t,64+t,192+t,m]
    have ih : Function.Injective T := by
-    intro x y
-    fin_cases x <;> fin_cases y <;> simp [T] <;> omega
+    clear * - tp tl mm
+    let q : Fin 9 → ℕ := ![0,2,1,0,3,2,1,3,0]
+    let r : Fin 9 → ℕ := ![0,0,0,t,0,t,t,t,m]
+    let g : Fin 9 → Fin 3 := ![0,0,0,1,0,1,1,1,2]
+    have hqr : ∀ a : Fin 9, T a = 64 * q a + r a ∧ r a < 64 := by
+     intro a; fin_cases a <;> dsimp [T, q, r] <;> omega
+    have hgi : ∀ a : Fin 9, r a = match g a with | 0 => 0 | 1 => t | 2 => m := by
+     intro a; fin_cases a <;> rfl
+    have hrm : ∀ a b : Fin 3, (match a with | 0 => 0 | 1 => t | 2 => m) = (match b with | 0 => 0 | 1 => t | 2 => m) → a = b := by
+     intro a b hab; fin_cases a <;> fin_cases b <;> dsimp at hab <;> first | rfl | omega
+    have hpair : Function.Injective (fun a : Fin 9 => (g a, q a)) := by decide
+    intro x y h
+    have hx := hqr x; have hy := hqr y
+    have hq : q x = q y := by omega
+    have hrr : r x = r y := by omega
+    exact hpair (Prod.ext (hrm (g x) (g y) (by rw [← hgi x, ← hgi y, hrr])) hq)
    have bd (x:Fin 9):T x < 256 := by fin_cases x <;> simp [T] <;> omega
    have eq : ![k,k+128,k+64,k+t,k+192,k+128+t,k+64+t,k+192+t,k+m]=
     fun j => k+T j := by funext j;fin_cases j <;> simp [T,add_assoc]
@@ -527,9 +544,9 @@ theorem uDih75 [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (cop:IsCo
     (hi:e.natDegree ≤ 31) (gap:p.natDegree=e.natDegree+32) :
     uvA.Independent e (e*linear η high6+p) (linear η low6) ∨
       (12288≤256*p.natDegree ∧ uvA.u56 e (e*linear η high6+p) (linear η low6)):=by
-  obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,
-    dt,dv0,dw0,dn,an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,
-    ll,tt,rr,ss,eT,eV,eW,eN,ea,eb,ej,ek,em,en0,ec,ed,eg,eh,eu,et⟩:=uASq η
+  obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,dt,dv0,dw0,dn,Hq⟩:=uASq η
+  obtain ⟨an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,Hq⟩:=Hq
+  obtain ⟨ll,tt,rr,ss,eT,eV,eW,eN,ea,eb,ej,ek,em,en0,ec,ed,eg,eh,eu,et⟩:=Hq
   let L:=linear η low6
   let R:=e*linear η high6+p
   have dl:L.natDegree=128:=udv η low6 7 ujt.1 ujt.2
@@ -615,6 +632,84 @@ theorem uDih [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (cop:IsCopr
       (12288≤256*p.natDegree ∧ uvA.u56 e (e*linear η high6+p) (linear η low6)):=
   uDih75 η en cop lo (by omega) gap
 
+
+theorem uDih76_34 [IsAlgClosed F] (η : BF64 →+* F) {e p : F[X]} (en : e ≠ 0) (cop : IsCoprime p e)
+    (he : 0 < e.natDegree) (hi : e.natDegree ≤ 31) (gap : p.natDegree = e.natDegree + 32) :
+    uvA.Independent34 e (e * linear η high6 + p) (linear η low6) ∨
+      (12288 ≤ 256 * p.natDegree ∧ uvA.u56 e (e * linear η high6 + p) (linear η low6)) := by
+  obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,dt,dv0,dw0,dn,Hq⟩:=uASq η
+  obtain ⟨an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,Hq⟩:=Hq
+  obtain ⟨ll,tt,rr,ss,eT,eV,eW,eN,ea,eb,ej,ek,em,en0,ec,ed,eg,eh,eu,et⟩:=Hq
+  let L := linear η low6; let R := e * linear η high6 + p
+  have dl : L.natDegree = 128 := udv η low6 7 ujt.1 ujt.2
+  have dj : j.natDegree = 0 := by rw [ej, natDegree_C]
+  have wt := pow_ne_zero 2 en
+  have e2 := natDegree_pow e 2
+  obtain ⟨K,dK,dv,nv,_⟩ := drop62 (e * V₀ + p) e he
+  let V := e * V₀ + p - K * e
+  change V.natDegree ≠ e.natDegree at nv
+  have dv1 : V.natDegree ≤ e.natDegree + 32 :=
+    dv.trans ((natDegree_add_le _ _).trans (max_le (natDegree_mul_le.trans (by omega)) gap.le))
+  have vn : V ≠ 0 := by
+    intro vz
+    have nd : e ∣ p := ⟨K - V₀, by unfold V at vz; linear_combination vz⟩
+    have uni := cop.isUnit_of_dvd' nd (dvd_refl e)
+    have := natDegree_eq_zero_of_isUnit uni
+    omega
+  have t0 : T ≠ 0 := by intro z; rw [z, natDegree_zero] at dt; omega
+  have td := natDegree_mul t0 wt
+  let W₁ := e ^ 2 * W₀ + p ^ 2 - h * p * e
+  have ds : W₁.natDegree ≤ 2 * e.natDegree + 64 := by
+    unfold W₁
+    have := natDegree_pow p 2
+    apply (natDegree_sub_le _ _).trans
+    exact max_le ((natDegree_add_le _ _).trans (max_le
+      (natDegree_mul_le.trans (by omega)) (by omega)))
+      (natDegree_mul_le.trans ((Nat.add_le_add natDegree_mul_le le_rfl).trans (by omega)))
+  obtain ⟨A,dA,la,na,_⟩ := drop62 W₁ (T * e ^ 2) (by omega)
+  have dw1 : (W₁ - A * (T * e ^ 2)).natDegree < 2 * e.natDegree + 64 := by omega
+  have dve := natDegree_mul vn en
+  obtain ⟨B,J,dB,dJ,lw,ne,nu⟩ := uAt5 (W₁ - A * (T * e ^ 2)) (V * e) (e ^ 2)
+    (by omega) (by omega) (by omega)
+  let W := W₁ - A * (T * e ^ 2) - B * (V * e) - J * e ^ 2
+  have nw : W.natDegree < 2 * e.natDegree + 64 := lw.trans_lt dw1
+  change W.natDegree ≠ (V * e).natDegree at ne
+  change W.natDegree ≠ (e ^ 2).natDegree at nu
+  have wn : W ≠ 0 := by
+    intro wz
+    have nd : e ∣ p ^ 2 := ⟨-e * W₀ + h * p + A * T * e + B * V + J * e, by unfold W W₁ at wz; linear_combination wz⟩
+    have uni := cop.pow_left (m := 2)
+    have := natDegree_eq_zero_of_isUnit (uni.isUnit_of_dvd' nd (dvd_refl e))
+    omega
+  have pv : V = e * linear η coV62 + p - K * e := by rw [← eV]
+  have pw : W = e ^ 2 * linear η coW62 + p ^ 2 - C (η coh62) * p * e - A * (linear η coT62 * e ^ 2) - B * (V * e) - J * e ^ 2 := by
+    rw [← eW, ← eh, ← eT]
+  have rv : R = V + (a * L + b * T + (c + K)) * e := by unfold V L R; rw [rr]; ring
+  have rw0 : R ^ 2 = W + (h + B) * (V * e) + (d * L + (g + A) * T + (u + J + h * K)) * e ^ 2 := by
+    unfold W W₁ V L R; rw [add_pow_char _ _ 2, mul_pow, ss]; ring
+  have ph' : udn (h + B) := u2Q ph (u6g dB)
+  have pg' : udn (g + A) := u2Q pg (u6g dA)
+  have pc' : udn (c + K) := u2Q pc (u6g dK)
+  have pu' : udn (u + J + h * K) := u2Q (u2Q pu (u6g dJ)) (uAiU ph (u6g dK))
+  have dh' : (h + B).natDegree = 0 := Nat.eq_zero_of_le_zero ((natDegree_add_le _ _).trans (max_le dh.le dB.le))
+  have dg' : (g + A).natDegree = 0 := Nat.eq_zero_of_le_zero ((natDegree_add_le _ _).trans (max_le dg.le dA.le))
+  by_cases big : 2 * e.natDegree < W.natDegree + 32
+  · left
+    have lt : W.natDegree < V.natDegree + e.natDegree + 64 := by
+      by_cases q : V.natDegree ≤ e.natDegree
+      · have := uAp5 η en gap dK dA dB dJ V W pv pw nw q; omega
+      · omega
+    exact uBAw34 en dl dt (V := V) (W := W) rfl rfl dn vn wn (by omega) (by omega) big
+      (by omega) (by omega) (by omega) lt (by omega) (by omega) (by omega)
+      da db dd dg' dh' pa pb pj pk pm pn pc' pd pg' ph' pu' pt ll tt rv rw0
+  · right
+    obtain ⟨hz,gn,q⟩ := low32 η he cop dK dA dB dJ V W pv pw (by omega)
+    rw [← eh] at hz; rw [← eg] at gn
+    have D : b * (h + B) - (g + A) ≠ 0 := by rw [hz, mul_zero, zero_sub]; exact neg_ne_zero.mpr gn
+    refine ⟨by omega, ?_⟩
+    exact uAz6 (v := V.natDegree - e.natDegree) en dl dt (V := V) (W := W) (by omega)
+      (by omega) (by omega) (by omega) bn D da db dd dg' dh' dj pa pb pj pk pc' pd pg' ph' pu' ll rv rw0
+
 end
 end ProximityPrize.SubmissionBinaryLower.ucG.umz
 end UnitNarrow62Tall
@@ -636,8 +731,27 @@ private def uAVq {K : Type} [Field K] (h w₀ w₁ w₂ w₃ w₄ w₅ : K) :=
 private def at16 (i:ℕ) :=
  cob62^2 * atIndex coW62 i + cob62*(cog62+cob62*coh62)*atIndex coV62 i
 
+private def at16Fast (i : ℕ) : BF64 :=
+  FastBF64.fastMul (FastBF64.fastSq cob62) (atIndex coW62 i) +
+  FastBF64.fastMul (FastBF64.fastMul cob62 (cog62 + FastBF64.fastMul cob62 coh62)) (atIndex coV62 i)
+private theorem at16Fast_eq (i : ℕ) : at16Fast i = at16 i := by
+  simp only [at16Fast, at16, FastBF64.fastMul_eq, FastBF64.fastSq_eq]
+private def uAVqFast (h w₀ w₁ w₂ w₃ w₄ w₅ : BF64) : BF64 :=
+  let h2 := FastBF64.fastSq h; let h4 := FastBF64.fastSq h2; let h6 := FastBF64.fastMul h4 h2
+  let h8 := FastBF64.fastSq h4; let h14 := FastBF64.fastMul h8 h6; let h16 := FastBF64.fastSq h8
+  let h30 := FastBF64.fastMul h16 h14; let h32 := FastBF64.fastSq h16; let h62 := FastBF64.fastMul h32 h30
+  let t1 := FastBF64.fastSq w₀ + FastBF64.fastMul h2 w₁
+  let t2 := FastBF64.fastSq t1 + FastBF64.fastMul h6 w₂
+  let t3 := FastBF64.fastSq t2 + FastBF64.fastMul h14 w₃
+  let t4 := FastBF64.fastSq t3 + FastBF64.fastMul h30 w₄
+  FastBF64.fastSq t4 + FastBF64.fastMul h62 w₅
+private theorem uAVqFast_eq (h w₀ w₁ w₂ w₃ w₄ w₅ : BF64) :
+    uAVqFast h w₀ w₁ w₂ w₃ w₄ w₅ = uAVq h w₀ w₁ w₂ w₃ w₄ w₅ := by
+  simp only [uAVqFast, uAVq, FastBF64.fastMul_eq, FastBF64.fastSq_eq]; ring
 private theorem uBUb :
- uAVq cog62 (at16 0) (at16 1) (at16 2) (at16 3) (at16 4) (at16 5) ≠ 0 := by decide +kernel
+ uAVq cog62 (at16 0) (at16 1) (at16 2) (at16 3) (at16 4) (at16 5) ≠ 0 := by
+ rw [← uAVqFast_eq, ← at16Fast_eq 0, ← at16Fast_eq 1, ← at16Fast_eq 2, ← at16Fast_eq 3, ← at16Fast_eq 4, ← at16Fast_eq 5]
+ decide +kernel
 
 private theorem uD0t (h x₀ x₁ x₂ x₃ x₄ : F) :
  uAVq h (h*x₀) (x₀^2+h*x₁) (x₁^2+h*x₂) (x₂^2+h*x₃) (x₃^2+h*x₄) (x₄^2)=0 := by
@@ -777,9 +891,9 @@ theorem uDPm75 [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (cop:IsCo
     (gap:p.natDegree=e.natDegree+16) :
     uvA.Independent e (e*linear η high6+p) (linear η low6) ∨
       (12288≤256*p.natDegree ∧ uvA.u56 e (e*linear η high6+p) (linear η low6)):=by
-  obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,
-    dt,dv0,dw0,dn,an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,
-    ll,tt,rr,ss,eT,eV,eW,eN,ea,eb,ej,ek,em,en0,ec,ed,eg,eh,eu,et⟩:=uASq η
+  obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,dt,dv0,dw0,dn,Hq⟩:=uASq η
+  obtain ⟨an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,Hq⟩:=Hq
+  obtain ⟨ll,tt,rr,ss,eT,eV,eW,eN,ea,eb,ej,ek,em,en0,ec,ed,eg,eh,eu,et⟩:=Hq
   let L:=linear η low6
   let R:=e*linear η high6+p
   have dl:L.natDegree=128:=udv η low6 7 ujt.1 ujt.2
@@ -856,9 +970,744 @@ theorem uDPm [IsAlgClosed F] (η:BF64 →+* F) {e p:F[X]} (en:e≠0) (cop:IsCopr
       (12288≤256*p.natDegree ∧ uvA.u56 e (e*linear η high6+p) (linear η low6)):=
   uDPm75 η en cop lo gap
 
+
+theorem uDPm76_34 [IsAlgClosed F] (η : BF64 →+* F) {e p : F[X]} (en : e ≠ 0) (cop : IsCoprime p e)
+    (he : 0 < e.natDegree) (gap : p.natDegree = e.natDegree + 16) :
+    uvA.Independent34 e (e * linear η high6 + p) (linear η low6) ∨
+      (12288 ≤ 256 * p.natDegree ∧ uvA.u56 e (e * linear η high6 + p) (linear η low6)) := by
+  obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,dt,dv0,dw0,dn,Hq⟩:=uASq η
+  obtain ⟨an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,Hq⟩:=Hq
+  obtain ⟨ll,tt,rr,ss,eT,eV,eW,eN,ea,eb,ej,ek,em,en0,ec,ed,eg,eh,eu,et⟩:=Hq
+  let L := linear η low6; let R := e * linear η high6 + p
+  have dl : L.natDegree = 128 := udv η low6 7 ujt.1 ujt.2
+  have dj : j.natDegree = 0 := by rw [ej, natDegree_C]
+  have wt := pow_ne_zero 2 en
+  have e2 := natDegree_pow e 2
+  let V := e * V₀ + p
+  have nz : V₀ ≠ 0 := by intro z; rw [z, natDegree_zero] at dv0; omega
+  have dv : V.natDegree = e.natDegree + 32 := by
+    have k := natDegree_mul en nz; unfold V
+    rw [natDegree_add_eq_left_of_natDegree_lt (by omega)]; omega
+  have vn : V ≠ 0 := by intro z; rw [z, natDegree_zero] at dv; omega
+  let W₁ := e ^ 2 * W₀ + p ^ 2 - h * p * e
+  have ds : W₁.natDegree ≤ 2 * e.natDegree + 32 := by
+    unfold W₁; have := natDegree_pow p 2
+    apply (natDegree_sub_le _ _).trans
+    exact max_le ((natDegree_add_le _ _).trans (max_le
+      (natDegree_mul_le.trans (by omega)) (by omega)))
+      (natDegree_mul_le.trans ((Nat.add_le_add natDegree_mul_le le_rfl).trans (by omega)))
+  have dve := natDegree_mul vn en
+  obtain ⟨B,J,dB,dJ,lw,ne,nu⟩ := uAt5 W₁ (V * e) (e ^ 2) (by omega) (by omega) (by omega)
+  let W := W₁ - B * (V * e) - J * e ^ 2
+  have nw : W.natDegree ≤ 2 * e.natDegree + 32 := lw.trans ds
+  change W.natDegree ≠ (V * e).natDegree at ne
+  change W.natDegree ≠ (e ^ 2).natDegree at nu
+  have pv : V = e * linear η coV62 + p := by rw [← eV]
+  have pw : W = e ^ 2 * linear η coW62 + p ^ 2 - C (η coh62) * p * e - B * (V * e) - J * e ^ 2 := by
+    rw [← eW, ← eh]
+  have low := low16 η he cop dB dJ V W pv pw
+  have wn : W ≠ 0 := by intro wz; rw [wz, natDegree_zero] at low; omega
+  have rv : R = V + (a * L + b * T + c) * e := by unfold V L R; rw [rr]; ring
+  have rw0 : R ^ 2 = W + (h + B) * (V * e) + (d * L + g * T + (u + J)) * e ^ 2 := by
+    unfold W W₁ V L R; rw [add_pow_char _ _ 2, mul_pow, ss]; ring
+  have ph' : udn (h + B) := u2Q ph (u6g dB)
+  have pu' : udn (u + J) := u2Q pu (u6g dJ)
+  have dh' : (h + B).natDegree = 0 := Nat.eq_zero_of_le_zero ((natDegree_add_le _ _).trans (max_le dh.le dB.le))
+  by_cases big : 2 * e.natDegree < W.natDegree + 32
+  · left
+    exact uBAw34 en dl dt (V := V) (W := W) rfl rfl dn vn wn (by omega) (by omega) big
+      (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
+      da db dd dg dh' pa pb pj pk pm pn pc pd pg ph' pu' pt ll tt rv rw0
+  · right
+    have D : b * (h + B) - g ≠ 0 := by
+      intro z
+      have eq := sub_eq_zero.mp z
+      rw [eb, eg] at eq
+      have big' := uBkm η he gap.le eq
+      have eq' : e ^ 2 * linear η coW62 + p ^ 2 - C (η coh62) * p * e -
+          ((h + B) - C (η coh62)) * (e * linear η coV62 + p) * e = W + J * e ^ 2 := by
+        rw [← eh, pw, pv, ← eh]; ring
+      rw [eq'] at big'
+      have t : (W + J * e ^ 2).natDegree ≤ 2 * e.natDegree :=
+        (natDegree_add_le _ _).trans (max_le (by omega) (natDegree_mul_le.trans (by omega)))
+      omega
+    refine ⟨by omega, ?_⟩
+    exact uAz6 en dl dt dv (W := W) (by omega) (by decide) (by decide)
+      bn D da db dd dg dh' dj pa pb pj pk pc pd pg ph' pu' ll rv rw0
+
 end
 end ProximityPrize.SubmissionBinaryLower.ucG.umz
 end UnitNarrow62Sixteen
+
+
+section UnitNarrow62Zero
+set_option autoImplicit false
+set_option maxHeartbeats 2800000
+set_option maxRecDepth 6000
+namespace ProximityPrize.SubmissionBinaryLower.ucG.umz
+open Polynomial ucw uoI
+open scoped BigOperators Classical
+noncomputable section
+
+private def z0Ar : BF64 := elt 1573480684086444296
+private def z0Dr : BF64 := elt 1571485209040464849
+private def z0Jr : BF64 := elt 16789778488153925753
+private def z0T6inv : BF64 := elt 5149165486786560771
+
+private theorem z0Ar_pow : z0Ar ^ 256 = coa62 := by decide +kernel
+private theorem z0Dr_pow : z0Dr ^ 256 = cod62 := by decide +kernel
+private theorem z0Jr_pow : z0Jr ^ 256 = coj62 := by decide +kernel
+private theorem z0T6_mul : z0T6inv * atIndex coT62 6 = 1 := by decide +kernel
+
+private abbrev P3 := List (ℕ × ℕ × ℕ × BF64)
+
+private def p3Eval {F : Type} [Field F] [CharP F 2] (η : BF64 →+* F) (vx vy vz : F) (p : P3) : F :=
+  (p.map fun t => η t.2.2.2 * vx ^ t.1 * vy ^ t.2.1 * vz ^ t.2.2.1).sum
+
+private def p3Mul (p q : P3) : P3 :=
+  p.flatMap fun a => q.map fun b => (a.1 + b.1, a.2.1 + b.2.1, a.2.2.1 + b.2.2.1, a.2.2.2 * b.2.2.2)
+
+private def p3Coeff (p : P3) (i j k : ℕ) : BF64 :=
+  (p.filter fun t => t.1 == i && t.2.1 == j && t.2.2.1 == k).foldl (fun acc t => acc + t.2.2.2) 0
+
+private def p3AllMonoms : List (ℕ × ℕ × ℕ) :=
+  (List.range 5).flatMap fun i =>
+    (List.range (5 - i)).flatMap fun j =>
+      (List.range (5 - i - j)).map fun k => (i, j, k)
+
+private def p3Norm (p : P3) : List BF64 :=
+  p3AllMonoms.map fun m => p3Coeff p m.1 m.2.1 m.2.2
+
+private theorem p3Eval_append {F : Type} [Field F] [CharP F 2] (η : BF64 →+* F) (vx vy vz : F) (p q : P3) :
+    p3Eval η vx vy vz (p ++ q) = p3Eval η vx vy vz p + p3Eval η vx vy vz q := by
+  simp [p3Eval]
+
+private theorem p3Eval_map_mul {F : Type} [Field F] [CharP F 2] (η : BF64 →+* F) (vx vy vz : F)
+    (a : ℕ × ℕ × ℕ × BF64) (q : P3) :
+    p3Eval η vx vy vz (q.map fun b => (a.1 + b.1, a.2.1 + b.2.1, a.2.2.1 + b.2.2.1, a.2.2.2 * b.2.2.2)) =
+    (η a.2.2.2 * vx ^ a.1 * vy ^ a.2.1 * vz ^ a.2.2.1) * p3Eval η vx vy vz q := by
+  induction q with
+  | nil => simp [p3Eval]
+  | cons b qs ihq =>
+    simp only [p3Eval, List.map_cons, List.sum_cons, mul_add] at ihq ⊢
+    rw [ihq]; congr 1
+    rw [map_mul, pow_add, pow_add, pow_add]; ring
+
+private theorem p3Eval_mul {F : Type} [Field F] [CharP F 2] (η : BF64 →+* F) (vx vy vz : F) (p q : P3) :
+    p3Eval η vx vy vz (p3Mul p q) = p3Eval η vx vy vz p * p3Eval η vx vy vz q := by
+  induction p with
+  | nil => simp [p3Mul, p3Eval]
+  | cons a ps ih =>
+    change p3Eval η vx vy vz ((q.map fun b => (a.1 + b.1, a.2.1 + b.2.1, a.2.2.1 + b.2.2.1, a.2.2.2 * b.2.2.2)) ++ p3Mul ps q) = _
+    rw [p3Eval_append, p3Eval_map_mul, ih]
+    simp only [p3Eval, List.map_cons, List.sum_cons, add_mul]
+
+private theorem foldl_add_map {F : Type} [Field F] (η : BF64 →+* F) (l : P3) (acc : BF64) :
+    η (l.foldl (fun a t => a + t.2.2.2) acc) = η acc + (l.map fun t => η t.2.2.2).sum := by
+  induction l generalizing acc with
+  | nil => simp
+  | cons t ts ih =>
+    simp only [List.foldl_cons, List.map_cons, List.sum_cons, ih, map_add]; ring
+
+private theorem p3Eval_eq_norm_sum {F : Type} [Field F] [CharP F 2] (η : BF64 →+* F) (vx vy vz : F)
+    (p : P3) (hdeg : ∀ t ∈ p, t.1 + t.2.1 + t.2.2.1 ≤ 4) :
+    p3Eval η vx vy vz p = (p3AllMonoms.map fun m => η (p3Coeff p m.1 m.2.1 m.2.2) * vx ^ m.1 * vy ^ m.2.1 * vz ^ m.2.2).sum := by
+  have hnodup : p3AllMonoms.Nodup := by decide +kernel
+  have hmap_add : ∀ (l : List (ℕ × ℕ × ℕ)) (f g : ℕ × ℕ × ℕ → F),
+      (l.map fun m => f m + g m).sum = (l.map f).sum + (l.map g).sum := by
+    intro l f g; induction l with
+    | nil => simp
+    | cons a as ih => simp only [List.map_cons, List.sum_cons, ih]; ring
+  have hzero : ∀ l : List (ℕ × ℕ × ℕ), (l.map fun _ => (0 : F)).sum = 0 := by
+    intro l; induction l with | nil => rfl | cons _ _ ih => simp [ih]
+  induction p with
+  | nil =>
+    have hz : ∀ m ∈ p3AllMonoms, η (p3Coeff [] m.1 m.2.1 m.2.2) * vx ^ m.1 * vy ^ m.2.1 * vz ^ m.2.2 = 0 := by
+      intro m _; simp [p3Coeff]
+    rw [p3Eval, List.map_nil, List.sum_nil, List.map_congr_left hz, hzero]
+  | cons t ts ih =>
+    have ht := hdeg t (List.mem_cons_self ..)
+    have hts : ∀ u ∈ ts, u.1 + u.2.1 + u.2.2.1 ≤ 4 := fun u hu => hdeg u (List.mem_cons_of_mem _ hu)
+    rw [p3Eval, List.map_cons, List.sum_cons, ← p3Eval, ih hts]
+    have hcoeff (m : ℕ × ℕ × ℕ) :
+        η (p3Coeff (t :: ts) m.1 m.2.1 m.2.2) * vx ^ m.1 * vy ^ m.2.1 * vz ^ m.2.2 =
+        (if t.1 == m.1 && t.2.1 == m.2.1 && t.2.2.1 == m.2.2 then η t.2.2.2 * vx ^ t.1 * vy ^ t.2.1 * vz ^ t.2.2.1 else 0) +
+        η (p3Coeff ts m.1 m.2.1 m.2.2) * vx ^ m.1 * vy ^ m.2.1 * vz ^ m.2.2 := by
+      unfold p3Coeff
+      rw [List.filter_cons]
+      split_ifs with hc
+      · rw [List.foldl_cons, zero_add, foldl_add_map, foldl_add_map, map_zero, zero_add]
+        simp only [Bool.and_eq_true, beq_iff_eq] at hc
+        rcases hc with ⟨⟨h1, h2⟩, h3⟩; rw [h1, h2, h3]; ring
+      · rw [zero_add]
+    rw [List.map_congr_left (fun m _ => hcoeff m), hmap_add]; congr 1
+    let f : ℕ × ℕ × ℕ → F := fun m => if t.1 == m.1 && t.2.1 == m.2.1 && t.2.2.1 == m.2.2 then η t.2.2.2 * vx ^ t.1 * vy ^ t.2.1 * vz ^ t.2.2.1 else 0
+    have hmem : (t.1, t.2.1, t.2.2.1) ∈ p3AllMonoms := by
+      simp only [p3AllMonoms, List.mem_flatMap, List.mem_map, List.mem_range]
+      exact ⟨t.1, by omega, t.2.1, by omega, t.2.2.1, by omega, rfl⟩
+    have hsum_one : ∀ l : List (ℕ × ℕ × ℕ), l.Nodup → (t.1, t.2.1, t.2.2.1) ∈ l →
+        (l.map f).sum = η t.2.2.2 * vx ^ t.1 * vy ^ t.2.1 * vz ^ t.2.2.1 := by
+      intro l hl hm
+      induction l with
+      | nil => cases hm
+      | cons a as iha =>
+        rw [List.nodup_cons] at hl
+        simp only [List.map_cons, List.sum_cons]
+        rcases List.mem_cons.mp hm with rfl | hma
+        · have hz : ∀ b ∈ as, f b = 0 := fun b hb => by
+            simp only [f]; split_ifs with hc
+            · simp only [Bool.and_eq_true, beq_iff_eq] at hc
+              exfalso; apply hl.1; rcases b with ⟨b1, b2, b3⟩; rcases hc with ⟨⟨rfl, rfl⟩, rfl⟩; exact hb
+            · rfl
+          have h0 : (as.map f).sum = 0 := by rw [List.map_congr_left hz, hzero]
+          rw [h0, add_zero]; simp [f]
+        · have ha0 : f a = 0 := by
+            simp only [f]; split_ifs with hc
+            · simp only [Bool.and_eq_true, beq_iff_eq] at hc
+              exfalso; apply hl.1; rcases a with ⟨a1, a2, a3⟩; rcases hc with ⟨⟨rfl, rfl⟩, rfl⟩; exact hma
+            · rfl
+          rw [ha0, zero_add, iha hl.2 hma]
+    exact (hsum_one p3AllMonoms hnodup hmem).symm
+
+private theorem p3Eval_eq_of_norm {F : Type} [Field F] [CharP F 2] (η : BF64 →+* F) (vx vy vz : F)
+    (p q : P3) (hp : ∀ t ∈ p, t.1 + t.2.1 + t.2.2.1 ≤ 4) (hq : ∀ t ∈ q, t.1 + t.2.1 + t.2.2.1 ≤ 4)
+    (heq : p3Norm p = p3Norm q) : p3Eval η vx vy vz p = p3Eval η vx vy vz q := by
+  rw [p3Eval_eq_norm_sum η vx vy vz p hp, p3Eval_eq_norm_sum η vx vy vz q hq]
+  have h1 : ∀ (l : List (ℕ × ℕ × ℕ)) (f1 f2 : ℕ × ℕ × ℕ → BF64), l.map f1 = l.map f2 →
+      (l.map fun m => η (f1 m) * vx ^ m.1 * vy ^ m.2.1 * vz ^ m.2.2).sum =
+      (l.map fun m => η (f2 m) * vx ^ m.1 * vy ^ m.2.1 * vz ^ m.2.2).sum := by
+    intro l f1 f2 h
+    induction l with
+    | nil => rfl
+    | cons a as iha =>
+      simp only [List.map_cons, List.cons.injEq] at h
+      simp only [List.map_cons, List.sum_cons, h.1, iha h.2]
+  exact h1 p3AllMonoms _ _ heq
+
+private def z0BetaP : P3 := [(0, 0, 0, z0Dr), (1, 0, 0, z0Jr), (0, 0, 1, z0Ar)]
+private def z0DP : P3 := [(0, 0, 0, z0Dr), (1, 0, 0, z0Jr), (0, 1, 0, 1), (0, 0, 1, z0Ar)]
+private def z0RP (k : ℕ) : P3 :=
+  [(0, 0, 0, atIndex cou62 k + z0T6inv * atIndex coT62 k),
+   (1, 0, 0, atIndex coW62 k + coh62 * atIndex coV62 k + (if k = 0 then atIndex cok62 0 else 0)),
+   (0, 1, 0, atIndex coV62 k),
+   (0, 0, 1, atIndex coc62 k)]
+private def z0L0P : P3 := [(0, 0, 0, atIndex cou62 0), (1, 0, 0, atIndex cok62 0), (0, 0, 1, atIndex coc62 0)]
+private def z0Eq0P : P3 := p3Mul z0BetaP (z0RP 0) ++ p3Mul z0L0P z0DP
+private def z0Eq6P : P3 := p3Mul [(1, 0, 0, 1)] (p3Mul (z0RP 5) (z0RP 5)) ++ p3Mul z0DP z0DP
+private def z0EqKP (k : ℕ) : P3 :=
+  p3Mul [(1, 0, 0, 1)] (p3Mul (z0RP (k - 1)) (z0RP (k - 1))) ++
+  p3Mul (p3Mul z0BetaP z0DP) (z0RP k) ++
+  p3Mul (p3Mul z0DP z0DP) [(0, 0, 0, atIndex cou62 k), (0, 0, 1, atIndex coc62 k)]
+
+private def z0C1_1 : BF64 := elt 4163467190438919555
+private def z0C1_2 : BF64 := elt 7613873537013759930
+private def z0C1_3 : BF64 := elt 12787135731975987201
+private def z0C1_4 : BF64 := elt 3235591356829872608
+
+private def z0Case1LHS : P3 :=
+  p3Mul [(0, 0, 0, z0C1_1)] (z0RP 1) ++ p3Mul [(0, 0, 0, z0C1_2)] (z0RP 2) ++
+  p3Mul [(0, 0, 0, z0C1_3)] (z0RP 3) ++ p3Mul [(0, 0, 0, z0C1_4)] (z0RP 4)
+
+private theorem z0Case1_norm : p3Norm z0Case1LHS = p3Norm [(0, 0, 0, 1)] := by decide +kernel
+private theorem z0Case1_deg : ∀ t ∈ z0Case1LHS, t.1 + t.2.1 + t.2.2.1 ≤ 4 := by decide +kernel
+
+private def z0M0 : P3 := [(0, 0, 0, elt 2607624979621687966), (0, 0, 1, elt 1140925175238862720), (0, 0, 2, elt 15073656095985154832), (0, 1, 0, elt 3622096491848151307), (0, 1, 1, elt 15446037846443086288), (0, 2, 0, elt 6292068590344156880), (1, 0, 0, elt 6902713936683157022), (1, 0, 1, elt 5841362322244739192), (1, 1, 0, elt 6370001434552454044), (2, 0, 0, elt 14072511198059944264)]
+private def z0M1 : P3 := [(0, 0, 0, elt 12474583548156879576), (0, 0, 1, elt 4360980399977300597), (0, 1, 0, elt 11805841332202997992), (1, 0, 0, elt 15075640373175516038)]
+private def z0M2 : P3 := [(0, 0, 0, elt 15782128446185318338), (0, 0, 1, elt 18134095125036481317), (0, 1, 0, elt 12670709456136793959), (1, 0, 0, elt 17394300980274758385)]
+private def z0M3 : P3 := [(0, 0, 0, elt 4814410452517160344), (0, 0, 1, elt 14359691561874629582), (0, 1, 0, elt 6963051665973648447), (1, 0, 0, elt 8796426618673613602)]
+private def z0M4 : P3 := [(0, 0, 0, elt 11116435017362711844), (0, 0, 1, elt 11758026698615422546), (0, 1, 0, elt 8109387488564351069), (1, 0, 0, elt 15043852488850650444)]
+private def z0M6 : P3 := [(0, 0, 0, elt 18212719902146690237), (0, 0, 1, elt 17713030468971406655), (0, 1, 0, elt 13175489336775146021), (1, 0, 0, elt 4875632719607165730)]
+
+private def z0Case2LHS : P3 :=
+  p3Mul z0M0 z0Eq0P ++ p3Mul z0M1 (z0EqKP 1) ++ p3Mul z0M2 (z0EqKP 2) ++
+  p3Mul z0M3 (z0EqKP 3) ++ p3Mul z0M4 (z0EqKP 4) ++ p3Mul z0M6 z0Eq6P
+
+private theorem z0Case2_norm : p3Norm z0Case2LHS = p3Norm (p3Mul z0DP z0DP) := by decide +kernel
+private theorem z0Case2_deg : ∀ t ∈ z0Case2LHS, t.1 + t.2.1 + t.2.2.1 ≤ 4 := by decide +kernel
+private theorem z0Dsq_deg : ∀ t ∈ p3Mul z0DP z0DP, t.1 + t.2.1 + t.2.2.1 ≤ 4 := by decide +kernel
+
+private theorem z0_no_WQ {F : Type} [Field F] [CharP F 2] (η : BF64 →+* F)
+    (A γ a_r g_r : F) (q : F[X]) (dq : q.natDegree = 32)
+    (ha_r : a_r ^ 256 = η cog62 + A + γ * η cob62)
+    (hg_r : g_r ^ 256 = γ)
+    (hw : ∀ k, k ≤ 6 → (q ^ 2 + C γ * q + linear η coW62 + C (γ + η coh62) * linear η coV62 + C A * linear η coT62).coeff (2 ^ k) = 0)
+    (hq : ∀ k, k ≤ 6 → (C a_r * q ^ 2 + C (η z0Dr + g_r * η z0Ar + a_r * η z0Jr) * q +
+      linear η cou62 + C g_r * linear η coc62 + C a_r * linear η cok62).coeff (2 ^ k) = 0) : False := by
+  let b_r := η z0Dr + g_r * η z0Ar + a_r * η z0Jr
+  let vx := a_r
+  let vy := a_r * γ
+  let vz := g_r
+  let D := vy + b_r
+  have hlin (xs : List BF64) (k : ℕ) : (linear η xs).coeff (2 ^ k) = η (atIndex xs k) := uek η xs k
+  have hsq (k : ℕ) : (q ^ 2).coeff (2 ^ (k + 1)) = (q.coeff (2 ^ k)) ^ 2 := by
+    rw [uAry, if_pos ⟨2 ^ k, by ring⟩, show 2 ^ (k + 1) / 2 = 2 ^ k by rw [pow_succ]; omega]
+  have hsq0 : (q ^ 2).coeff (2 ^ 0) = 0 := by rw [uAry]; simp
+  have hq6 : q.coeff (2 ^ 6) = 0 := coeff_eq_zero_of_natDegree_lt (by omega)
+  have ht6 : η z0T6inv * η (atIndex coT62 6) = 1 := by rw [← map_mul, z0T6_mul, map_one]
+  have hk6_w := hw 6 (by decide)
+  have hk6_q := hq 6 (by decide)
+  simp only [coeff_add, coeff_C_mul, hlin, hsq, hq6, mul_zero, add_zero] at hk6_w hk6_q
+  have hw60 : atIndex coW62 6 = 0 := by decide +kernel
+  have hv60 : atIndex coV62 6 = 0 := by decide +kernel
+  have hu61 : atIndex cou62 6 = 1 := by decide +kernel
+  have hc60 : atIndex coc62 6 = 0 := by decide +kernel
+  have hk60 : atIndex cok62 6 = 0 := by decide +kernel
+  simp only [hw60, hv60, map_zero, mul_zero, add_zero, zero_add] at hk6_w
+  simp only [hu61, hc60, hk60, map_one, map_zero, mul_zero, add_zero, zero_add] at hk6_q
+  have haA : a_r * A = η z0T6inv := by
+    have h1 : a_r * (q.coeff (2 ^ 5)) ^ 2 = 1 := by
+      have := CharTwo.add_eq_zero.mp hk6_q; exact this
+    have h2 : (q.coeff (2 ^ 5)) ^ 2 = A * η (atIndex coT62 6) := CharTwo.add_eq_zero.mp hk6_w
+    rw [h2] at h1
+    calc a_r * A = a_r * A * (η z0T6inv * η (atIndex coT62 6)) := by rw [ht6, mul_one]
+      _ = (a_r * (A * η (atIndex coT62 6))) * η z0T6inv := by ring
+      _ = 1 * η z0T6inv := by rw [h1]
+      _ = η z0T6inv := one_mul _
+  have hR (k : ℕ) (hk : k ≤ 5) : D * q.coeff (2 ^ k) = p3Eval η vx vy vz (z0RP k) := by
+    have w_k := hw k (by omega)
+    have q_k := hq k (by omega)
+    have hkok : (if k = 0 then atIndex cok62 0 else 0) = atIndex cok62 k := by
+      interval_cases k <;> decide +kernel
+    simp only [z0RP, p3Eval, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+      pow_zero, pow_one, mul_one, add_zero, map_add, map_mul, hkok]
+    change (a_r * γ + b_r) * q.coeff (2 ^ k) = _
+    have comb : a_r * (q ^ 2 + C γ * q + linear η coW62 + C (γ + η coh62) * linear η coV62 + C A * linear η coT62).coeff (2 ^ k) +
+        (C a_r * q ^ 2 + C b_r * q + linear η cou62 + C g_r * linear η coc62 + C a_r * linear η cok62).coeff (2 ^ k) = 0 := by
+      rw [w_k, q_k, mul_zero, add_zero]
+    simp only [coeff_add, coeff_C_mul, hlin] at comb
+    have hcomb2 : (a_r * γ + b_r) * q.coeff (2 ^ k) +
+        ((η (atIndex cou62 k) + η z0T6inv * η (atIndex coT62 k)) +
+         (η (atIndex coW62 k) + η coh62 * η (atIndex coV62 k) + η (atIndex cok62 k)) * vx +
+         η (atIndex coV62 k) * vy + η (atIndex coc62 k) * vz) = 0 := by
+      dsimp only [vx, vy, vz]
+      have h2 : (2 : F) = 0 := CharTwo.two_eq_zero
+      linear_combination comb - a_r * (q ^ 2).coeff (2 ^ k) * h2 - η (atIndex coT62 k) * haA
+    have hcomb3 : (a_r * γ + b_r) * q.coeff (2 ^ k) =
+        ((η (atIndex cou62 k) + η z0T6inv * η (atIndex coT62 k)) +
+         (η (atIndex coW62 k) + η coh62 * η (atIndex coV62 k) + η (atIndex cok62 k)) * vx +
+         η (atIndex coV62 k) * vy + η (atIndex coc62 k) * vz) := CharTwo.add_eq_zero.mp hcomb2
+    rw [hcomb3]; ring
+  by_cases hD : D = 0
+  · have hr1 : p3Eval η vx vy vz (z0RP 1) = 0 := by rw [← hR 1 (by decide), hD, zero_mul]
+    have hr2 : p3Eval η vx vy vz (z0RP 2) = 0 := by rw [← hR 2 (by decide), hD, zero_mul]
+    have hr3 : p3Eval η vx vy vz (z0RP 3) = 0 := by rw [← hR 3 (by decide), hD, zero_mul]
+    have hr4 : p3Eval η vx vy vz (z0RP 4) = 0 := by rw [← hR 4 (by decide), hD, zero_mul]
+    have hev := p3Eval_eq_of_norm η vx vy vz z0Case1LHS [(0, 0, 0, 1)] z0Case1_deg (by decide) z0Case1_norm
+    simp only [z0Case1LHS, p3Eval_append, p3Eval_mul, hr1, hr2, hr3, hr4, mul_zero, add_zero] at hev
+    simp only [p3Eval, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+      pow_zero, mul_one, add_zero, map_one] at hev
+    exact zero_ne_one hev
+  · have hbp : p3Eval η vx vy vz z0BetaP = b_r := by
+      simp only [z0BetaP, p3Eval, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+        pow_zero, pow_one, mul_one, add_zero, b_r, vx, vz]; ring
+    have hdp : p3Eval η vx vy vz z0DP = D := by
+      simp only [z0DP, p3Eval, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+        pow_zero, pow_one, mul_one, add_zero, map_one, D, b_r, vx, vy, vz]; ring
+    have heq0 : p3Eval η vx vy vz z0Eq0P = 0 := by
+      rw [z0Eq0P, p3Eval_append, p3Eval_mul, p3Eval_mul, hbp, hdp, ← hR 0 (by decide)]
+      have q0 := hq 0 (by decide)
+      simp only [coeff_add, coeff_C_mul, hlin, hsq0, mul_zero, zero_add] at q0
+      simp only [z0L0P, p3Eval, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+        pow_zero, pow_one, mul_one, add_zero, vx, vz]
+      linear_combination D * q0
+    have heq6 : p3Eval η vx vy vz z0Eq6P = 0 := by
+      rw [z0Eq6P, p3Eval_append, p3Eval_mul, p3Eval_mul, p3Eval_mul, hdp, ← hR 5 (by decide)]
+      simp only [p3Eval, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+        pow_zero, pow_one, mul_one, add_zero, map_one, one_mul, vx]
+      linear_combination D ^ 2 * hk6_q
+    have heqk (k : ℕ) (hk1 : 1 ≤ k) (hk4 : k ≤ 4) : p3Eval η vx vy vz (z0EqKP k) = 0 := by
+      rw [z0EqKP, p3Eval_append, p3Eval_append, p3Eval_mul, p3Eval_mul, p3Eval_mul,
+        p3Eval_mul, p3Eval_mul, p3Eval_mul, hbp, hdp, ← hR (k - 1) (by omega), ← hR k (by omega)]
+      have qk := hq k (by omega)
+      have hk_kok : atIndex cok62 k = 0 := by interval_cases k <;> decide +kernel
+      have hsqk : (q ^ 2).coeff (2 ^ k) = (q.coeff (2 ^ (k - 1))) ^ 2 := by
+        have : k = (k - 1) + 1 := by omega
+        conv_lhs => rw [this]
+        exact hsq (k - 1)
+      simp only [coeff_add, coeff_C_mul, hlin, hsqk, hk_kok, map_zero, mul_zero, add_zero] at qk
+      simp only [p3Eval, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+        pow_zero, pow_one, mul_one, add_zero, map_one, one_mul, vx, vz]
+      linear_combination D ^ 2 * qk
+    have hev := p3Eval_eq_of_norm η vx vy vz z0Case2LHS (p3Mul z0DP z0DP) z0Case2_deg z0Dsq_deg z0Case2_norm
+    simp only [z0Case2LHS, p3Eval_append, p3Eval_mul, heq0, heq6,
+      heqk 1 (by decide) (by decide), heqk 2 (by decide) (by decide),
+      heqk 3 (by decide) (by decide), heqk 4 (by decide) (by decide),
+      mul_zero, add_zero, hdp] at hev
+    exact hD (mul_self_eq_zero.mp hev.symm)
+
+theorem uDPm76_34_z0 {F : Type} [Field F] [CharP F 2] [IsAlgClosed F] (η : BF64 →+* F) {e p : F[X]} (en : e ≠ 0)
+    (de : e.natDegree = 0) (gap : p.natDegree = 16) :
+    uvA.Independent34 e (e * linear η high6 + p) (linear η low6) ∨
+      ∃ Q : F[X], Q ≠ 0 ∧ Q.natDegree ≤ 64 ∧
+        ∀ x : F, (e * linear η high6 + p).eval x = 0 → (e ^ 256 * linear η low6 + p ^ 256).eval x = 0 → Q.eval x = 0 := by
+  obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,dt,dv0,dw0,dn,Hq⟩:=uASq η
+  obtain ⟨an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,Hq⟩:=Hq
+  obtain ⟨ll,tt,rr,ss,eT,eV,eW,eN,ea,eb,ej,ek,em,en0,ec,ed,eg,eh,eu,et⟩:=Hq
+  let L := linear η low6; let R := e * linear η high6 + p
+  have dl : L.natDegree = 128 := udv η low6 7 ujt.1 ujt.2
+  have wt := pow_ne_zero 2 en
+  have e2 := natDegree_pow e 2
+  set c0 : F := e.coeff 0
+  have he0 : e = C c0 := eq_C_of_natDegree_eq_zero de
+  have hc : c0 ≠ 0 := by intro z; apply en; rw [he0, z, map_zero]
+  let V := e * V₀ + p
+  have nz : V₀ ≠ 0 := by intro z; rw [z, natDegree_zero] at dv0; omega
+  have dv : V.natDegree = 32 := by
+    have kv := natDegree_mul en nz; unfold V
+    rw [natDegree_add_eq_left_of_natDegree_lt (by omega)]; omega
+  have vn : V ≠ 0 := by intro z; rw [z, natDegree_zero] at dv; omega
+  let W₁ := e ^ 2 * W₀ + p ^ 2 - h * p * e
+  have ds : W₁.natDegree ≤ 32 := by
+    unfold W₁; have := natDegree_pow p 2
+    apply (natDegree_sub_le _ _).trans
+    exact max_le ((natDegree_add_le _ _).trans (max_le
+      (natDegree_mul_le.trans (by omega)) (by omega)))
+      (natDegree_mul_le.trans ((Nat.add_le_add natDegree_mul_le le_rfl).trans (by omega)))
+  have dve := natDegree_mul vn en
+  obtain ⟨B,dB,lw1,ne1,_⟩ := drop62 W₁ (V * e) (by omega)
+  let W2 := W₁ - B * (V * e)
+  let J : F[X] := C (W2.coeff 0 * (c0 ^ 2)⁻¹)
+  have dJ : J.natDegree = 0 := natDegree_C _
+  let W := W2 - J * e ^ 2
+  have dJe2 : (J * e ^ 2).natDegree = 0 :=
+    Nat.eq_zero_of_le_zero (natDegree_mul_le.trans (by omega))
+  have lw : W.natDegree ≤ W₁.natDegree := (natDegree_sub_le _ _).trans (max_le lw1 (by omega))
+  have nw : W.natDegree ≤ 32 := lw.trans ds
+  have hW0 : W.coeff 0 = 0 := by
+    unfold W J; rw [coeff_sub, he0, ← C_pow, coeff_C_mul, coeff_C_zero,
+      mul_assoc, inv_mul_cancel₀ (pow_ne_zero 2 hc), mul_one, sub_self]
+  have ne : W.natDegree ≠ (V * e).natDegree := by
+    change W2.natDegree ≠ (V * e).natDegree at ne1
+    by_cases h20 : W2.natDegree = 0
+    · have : W.natDegree ≤ 0 := (natDegree_sub_le _ _).trans (max_le (by omega) (by omega))
+      omega
+    · have hlt : (J * e ^ 2).natDegree < W2.natDegree := by omega
+      have hweq : W.natDegree = W2.natDegree := by
+        unfold W; rw [sub_eq_add_neg, natDegree_add_eq_left_of_natDegree_lt (by rw [natDegree_neg]; exact hlt)]
+      omega
+  have rv : R = V + (a * L + b * T + c) * e := by unfold V L R; rw [rr]; ring
+  have rw0 : R ^ 2 = W + (h + B) * (V * e) + (d * L + g * T + (u + J)) * e ^ 2 := by
+    unfold W W2 W₁ V L R; rw [add_pow_char _ _ 2, mul_pow, ss]; ring
+  by_cases wn : W ≠ 0
+  · left
+    have ph' : udn (h + B) := u2Q ph (u6g dB)
+    have pu' : udn (u + J) := u2Q pu (u6g dJ)
+    have dh' : (h + B).natDegree = 0 := Nat.eq_zero_of_le_zero ((natDegree_add_le _ _).trans (max_le dh.le dB.le))
+    have hwp : 0 < W.natDegree := by
+      by_contra h0; apply wn; have hv0 : W.natDegree = 0 := by omega
+      rw [eq_C_of_natDegree_eq_zero hv0, hW0, map_zero]
+    exact uBAw34 en dl dt (V := V) (W := W) rfl rfl dn vn wn (by omega) (by omega) (by omega)
+      (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
+      da db dd dg dh' pa pb pj pk pm pn pc pd pg ph' pu' pt ll tt rv rw0
+  · push Not at wn
+    right
+    let q := C c0⁻¹ * p
+    have dq : q.natDegree = 16 := by
+      unfold q; rw [natDegree_C_mul (inv_ne_zero hc), gap]
+    have hpe : p = C c0 * q := by
+      unfold q; rw [← mul_assoc, ← map_mul, mul_inv_cancel₀ hc, map_one, one_mul]
+    let α := g + (h + B) * b
+    let β := d + (h + B) * a + α * j
+    let P256 := α * q ^ 512 + β * q ^ 256 + (u + J + (h + B) * c + α * k)
+    have pα : udn α := u2Q pg (uAiU (u2Q ph (u6g dB)) pb)
+    have pβ : udn β := u2Q (u2Q pd (uAiU (u2Q ph (u6g dB)) pa)) (uAiU pα pj)
+    have pP : udn P256 := u2Q (u2Q (uAiU pα ⟨q ^ 2, by ring⟩) (uAiU pβ ⟨q, rfl⟩))
+      (u2Q (u2Q (u2Q pu (u6g dJ)) (uAiU (u2Q ph (u6g dB)) pc)) (uAiU pα pk))
+    obtain ⟨Q,hQ⟩ := pP
+    have du_deg : u.natDegree = 16384 := by
+      rw [eu, natDegree_pow, udv η cou62 6 (by decide) (by decide +kernel)]; norm_num
+    have dhB : (h + B).natDegree = 0 := Nat.eq_zero_of_le_zero ((natDegree_add_le _ _).trans (max_le dh.le dB.le))
+    have dα : α.natDegree = 0 := Nat.eq_zero_of_le_zero ((natDegree_add_le _ _).trans (max_le dg.le (natDegree_mul_le.trans (by omega))))
+    have dβ : β.natDegree = 0 := by
+      have dj0 : j.natDegree = 0 := by rw [ej, natDegree_C]
+      exact Nat.eq_zero_of_le_zero ((natDegree_add_le _ _).trans (max_le
+        ((natDegree_add_le _ _).trans (max_le dd.le (natDegree_mul_le.trans (by omega))))
+        (natDegree_mul_le.trans (by omega))))
+    have dc_deg : c.natDegree = 8192 := by
+      rw [ec, natDegree_pow, udv η coc62 5 (by decide) (by decide +kernel)]; norm_num
+    have dk_deg : k.natDegree = 256 := by
+      rw [ek, natDegree_pow, udv η cok62 0 (by decide) (by decide +kernel)]; norm_num
+    have drest : (α * q ^ 512 + β * q ^ 256 + (J + (h + B) * c + α * k)).natDegree < 16384 := by
+      refine (natDegree_add_le _ _).trans_lt (max_lt ((natDegree_add_le _ _).trans_lt (max_lt ?_ ?_))
+        ((natDegree_add_le _ _).trans_lt (max_lt ((natDegree_add_le _ _).trans_lt (max_lt (by omega) ?_)) ?_)))
+      · have h := natDegree_mul_le (p := α) (q := q ^ 512); rw [dα, natDegree_pow, dq] at h; omega
+      · have h := natDegree_mul_le (p := β) (q := q ^ 256); rw [dβ, natDegree_pow, dq] at h; omega
+      · have h := natDegree_mul_le (p := h + B) (q := c); rw [dhB, dc_deg] at h; omega
+      · have h := natDegree_mul_le (p := α) (q := k); rw [dα, dk_deg] at h; omega
+    have dP : P256.natDegree = 16384 := by
+      have heq : P256 = u + (α * q ^ 512 + β * q ^ 256 + (J + (h + B) * c + α * k)) := by
+        unfold P256; ring
+      rw [heq, natDegree_add_eq_left_of_natDegree_lt (by rw [du_deg]; exact drest), du_deg]
+    have qn : Q ≠ 0 := by intro z; rw [z, zero_pow (by decide)] at hQ; rw [hQ, natDegree_zero] at dP; omega
+    have qd : Q.natDegree ≤ 64 := by rw [hQ, natDegree_pow] at dP; omega
+    refine ⟨Q, qn, qd, fun x hRx hUx => ?_⟩
+    have hLx : L.eval x = (q.eval x) ^ 256 := by
+      have h1 : (e.eval x) ^ 256 * L.eval x + (p.eval x) ^ 256 = 0 := by
+        simpa [L, eval_add, eval_mul, eval_pow] using hUx
+      rw [he0, eval_C, hpe, eval_mul, eval_C, mul_pow] at h1
+      exact mul_left_cancel₀ (pow_ne_zero 256 hc) (CharTwo.add_eq_zero.mp h1)
+    have hkey : R ^ 2 + (h + B) * (R * e) = (α * L ^ 2 + β * L + (u + J + (h + B) * c + α * k)) * e ^ 2 := by
+      have hV : V = R + (a * L + b * T + c) * e := by
+        rw [rv, add_assoc, CharTwo.add_self_eq_zero, add_zero]
+      have hT : T = L ^ 2 + j * L + k := by
+        change L ^ 2 = T + j * L + k at ll
+        have h2 : (2 : F[X]) = 0 := CharTwo.two_eq_zero; linear_combination -ll - (j * L + k) * h2
+      have h2 : (2 : F[X]) = 0 := CharTwo.two_eq_zero
+      dsimp only [α, β]
+      linear_combination rw0 + wn + (h + B) * e * hV + (g + (h + B) * b) * e ^ 2 * hT +
+        (h + B) * (R * e) * h2
+    have hev := congrArg (eval x) hkey
+    have hRx' : R.eval x = 0 := hRx
+    simp only [eval_add, eval_mul, eval_pow, hRx', zero_pow (by decide : 2 ≠ 0), zero_mul, mul_zero, add_zero] at hev
+    have hex : e.eval x ≠ 0 := by rw [he0, eval_C]; exact hc
+    have h0 := (mul_eq_zero.mp hev.symm).resolve_right (pow_ne_zero 2 hex)
+    have hQ0 : (Q.eval x) ^ 256 = 0 := by
+      rw [← eval_pow, ← hQ]
+      simp only [P256, eval_add, eval_mul, eval_pow]
+      rw [show (q.eval x) ^ 512 = ((q.eval x) ^ 256) ^ 2 by ring, ← hLx]
+      exact h0
+    exact eq_zero_of_pow_eq_zero hQ0
+
+theorem uDih76_34_z0 {F : Type} [Field F] [CharP F 2] [IsAlgClosed F] (η : BF64 →+* F) {e p : F[X]} (en : e ≠ 0)
+    (de : e.natDegree = 0) (gap : p.natDegree = 32) :
+    uvA.Independent34 e (e * linear η high6 + p) (linear η low6) ∨
+      ∃ Q : F[X], Q ≠ 0 ∧ Q.natDegree ≤ 64 ∧
+        ∀ x : F, (e * linear η high6 + p).eval x = 0 → (e ^ 256 * linear η low6 + p ^ 256).eval x = 0 → Q.eval x = 0 := by
+  obtain ⟨T,V₀,W₀,N,a,b,j,k,m,n,c,d,g,h,u,t,dt,dv0,dw0,dn,Hq⟩:=uASq η
+  obtain ⟨an,bn,Dn,da,db,dd,dg,dh,pa,pb,pj,pk,pm,pn,pc,pd,pg,ph,pu,pt,Hq⟩:=Hq
+  obtain ⟨ll,tt,rr,ss,eT,eV,eW,eN,ea,eb,ej,ek,em,en0,ec,ed,eg,eh,eu,et⟩:=Hq
+  let L := linear η low6; let R := e * linear η high6 + p
+  have dl : L.natDegree = 128 := udv η low6 7 ujt.1 ujt.2
+  set c0 : F := e.coeff 0
+  have he0 : e = C c0 := eq_C_of_natDegree_eq_zero de
+  have hc : c0 ≠ 0 := by intro z; apply en; rw [he0, z, map_zero]
+  let q := C c0⁻¹ * p
+  have dq : q.natDegree = 32 := by unfold q; rw [natDegree_C_mul (inv_ne_zero hc), gap]
+  have hpe : p = C c0 * q := by
+    unfold q; rw [← mul_assoc, ← map_mul, mul_inv_cancel₀ hc, map_one, one_mul]
+  let K := C ((e * V₀ + p).coeff 0 * c0⁻¹)
+  have dK : K.natDegree = 0 := natDegree_C _
+  let V := e * V₀ + p - K * e
+  have hV0 : V.coeff 0 = 0 := by
+    unfold V K; rw [coeff_sub, he0, coeff_C_mul, coeff_C_zero,
+      mul_assoc, inv_mul_cancel₀ hc, mul_one, sub_self]
+  have dv1 : V.natDegree ≤ 32 :=
+    (natDegree_sub_le _ _).trans (max_le ((natDegree_add_le _ _).trans
+      (max_le (natDegree_mul_le.trans (by omega)) gap.le)) (natDegree_mul_le.trans (by omega)))
+  have rv : R = V + (a * L + b * T + (c + K)) * e := by unfold V L R; rw [rr]; ring
+  by_cases vn : V = 0
+  · right
+    let P256 := b * q ^ 512 + (a + b * j) * q ^ 256 + (c + K + b * k)
+    have pP : udn P256 := u2Q (u2Q (uAiU pb ⟨q ^ 2, by ring⟩) (uAiU (u2Q pa (uAiU pb pj)) ⟨q, rfl⟩))
+      (u2Q (u2Q pc (u6g dK)) (uAiU pb pk))
+    obtain ⟨Q,hQ⟩ := pP
+    have dbq : (b * q ^ 512).natDegree = 16384 := by
+      have qn0 : q ≠ 0 := by intro z; rw [z, natDegree_zero] at dq; omega
+      rw [natDegree_mul bn (pow_ne_zero 512 qn0), db, natDegree_pow, dq]
+    have drest : ((a + b * j) * q ^ 256 + (c + K + b * k)).natDegree < 16384 := by
+      have dj0 : j.natDegree = 0 := by rw [ej, natDegree_C]
+      have dc_deg : c.natDegree = 8192 := by rw [ec, natDegree_pow, udv η coc62 5 (by decide) (by decide +kernel)]; norm_num
+      have dk_deg : k.natDegree = 256 := by rw [ek, natDegree_pow, udv η cok62 0 (by decide) (by decide +kernel)]; norm_num
+      have dabj : (a + b * j).natDegree = 0 := Nat.eq_zero_of_le_zero ((natDegree_add_le _ _).trans (max_le da.le (natDegree_mul_le.trans (by omega))))
+      refine (natDegree_add_le _ _).trans_lt (max_lt ?_ ((natDegree_add_le _ _).trans_lt (max_lt
+        ((natDegree_add_le _ _).trans_lt (max_lt (by omega) (by omega))) ?_)))
+      · have h := natDegree_mul_le (p := a + b * j) (q := q ^ 256); rw [dabj, natDegree_pow, dq] at h; omega
+      · have h := natDegree_mul_le (p := b) (q := k); rw [db, dk_deg] at h; omega
+    have dP : P256.natDegree = 16384 := by
+      unfold P256; rw [add_assoc, natDegree_add_eq_left_of_natDegree_lt (by rw [dbq]; exact drest), dbq]
+    have qn : Q ≠ 0 := by intro z; rw [z, zero_pow (by decide)] at hQ; rw [hQ, natDegree_zero] at dP; omega
+    have qd : Q.natDegree ≤ 64 := by rw [hQ, natDegree_pow] at dP; omega
+    refine ⟨Q, qn, qd, fun x hRx hUx => ?_⟩
+    have hLx : L.eval x = (q.eval x) ^ 256 := by
+      have h1 : (e.eval x) ^ 256 * L.eval x + (p.eval x) ^ 256 = 0 := by
+        simpa [L, eval_add, eval_mul, eval_pow] using hUx
+      rw [he0, eval_C, hpe, eval_mul, eval_C, mul_pow] at h1
+      exact mul_left_cancel₀ (pow_ne_zero 256 hc) (CharTwo.add_eq_zero.mp h1)
+    have hkey : R = (b * L ^ 2 + (a + b * j) * L + (c + K + b * k)) * e := by
+      have hT : T = L ^ 2 + j * L + k := by
+        change L ^ 2 = T + j * L + k at ll
+        have h2 : (2 : F[X]) = 0 := CharTwo.two_eq_zero; linear_combination -ll - (j * L + k) * h2
+      rw [rv, vn, zero_add, hT]; ring
+    have hev := congrArg (eval x) hkey
+    have hRx' : R.eval x = 0 := hRx
+    simp only [eval_add, eval_mul, eval_pow, hRx'] at hev
+    have hex : e.eval x ≠ 0 := by rw [he0, eval_C]; exact hc
+    have h0 := (mul_eq_zero.mp hev.symm).resolve_right hex
+    have hQ0 : (Q.eval x) ^ 256 = 0 := by
+      rw [← eval_pow, ← hQ]
+      simp only [P256, eval_add, eval_mul, eval_pow]
+      rw [show (q.eval x) ^ 512 = ((q.eval x) ^ 256) ^ 2 by ring, ← hLx]
+      exact h0
+    exact eq_zero_of_pow_eq_zero hQ0
+  · have hvp : 0 < V.natDegree := by
+      by_contra h0; apply vn
+      have hv0 : V.natDegree = 0 := by omega
+      rw [eq_C_of_natDegree_eq_zero hv0, hV0, map_zero]
+    have wt := pow_ne_zero 2 en
+    have e2 := natDegree_pow e 2
+    have t0 : T ≠ 0 := by intro z; rw [z, natDegree_zero] at dt; omega
+    have td := natDegree_mul t0 wt
+    let W₁ := e ^ 2 * W₀ + p ^ 2 - h * p * e + h * K * e ^ 2
+    have ds : W₁.natDegree ≤ 64 := by
+      unfold W₁; have := natDegree_pow p 2
+      apply (natDegree_add_le _ _).trans (max_le ?_ (natDegree_mul_le.trans ((Nat.add_le_add natDegree_mul_le le_rfl).trans (by omega))))
+      apply (natDegree_sub_le _ _).trans
+      exact max_le ((natDegree_add_le _ _).trans (max_le
+        (natDegree_mul_le.trans (by omega)) (by omega)))
+        (natDegree_mul_le.trans ((Nat.add_le_add natDegree_mul_le le_rfl).trans (by omega)))
+    obtain ⟨A,dA,la,na,_⟩ := drop62 W₁ (T * e ^ 2) (by omega)
+    have dw1 : (W₁ - A * (T * e ^ 2)).natDegree < 64 := by omega
+    have dve := natDegree_mul vn en
+    obtain ⟨B,dB,lw1,ne1,_⟩ := drop62 (W₁ - A * (T * e ^ 2)) (V * e) (by omega)
+    let W2 := W₁ - A * (T * e ^ 2) - B * (V * e)
+    let J : F[X] := C (W2.coeff 0 * (c0 ^ 2)⁻¹)
+    have dJ : J.natDegree = 0 := natDegree_C _
+    let W := W2 - J * e ^ 2
+    have dJe2 : (J * e ^ 2).natDegree = 0 :=
+      Nat.eq_zero_of_le_zero (natDegree_mul_le.trans (by omega))
+    have lw : W.natDegree ≤ (W₁ - A * (T * e ^ 2)).natDegree :=
+      (natDegree_sub_le _ _).trans (max_le lw1 (by omega))
+    have nw : W.natDegree < 64 := lw.trans_lt dw1
+    have hW0 : W.coeff 0 = 0 := by
+      unfold W J; rw [coeff_sub, he0, ← C_pow, coeff_C_mul, coeff_C_zero,
+        mul_assoc, inv_mul_cancel₀ (pow_ne_zero 2 hc), mul_one, sub_self]
+    have ne : W.natDegree ≠ (V * e).natDegree := by
+      change W2.natDegree ≠ (V * e).natDegree at ne1
+      by_cases h20 : W2.natDegree = 0
+      · have : W.natDegree ≤ 0 := (natDegree_sub_le _ _).trans (max_le (by omega) (by omega))
+        omega
+      · have hlt : (J * e ^ 2).natDegree < W2.natDegree := by omega
+        have hweq : W.natDegree = W2.natDegree := by
+          unfold W; rw [sub_eq_add_neg, natDegree_add_eq_left_of_natDegree_lt (by rw [natDegree_neg]; exact hlt)]
+        omega
+    have rw0 : R ^ 2 = W + (h + B) * (V * e) + (d * L + (g + A) * T + (u + J)) * e ^ 2 := by
+      unfold W W2 W₁ V L R; rw [add_pow_char _ _ 2, mul_pow, ss]; ring
+    by_cases wn : W ≠ 0
+    · left
+      have ph' : udn (h + B) := u2Q ph (u6g dB)
+      have pg' : udn (g + A) := u2Q pg (u6g dA)
+      have pc' : udn (c + K) := u2Q pc (u6g dK)
+      have pu' : udn (u + J) := u2Q pu (u6g dJ)
+      have dh' : (h + B).natDegree = 0 := Nat.eq_zero_of_le_zero ((natDegree_add_le _ _).trans (max_le dh.le dB.le))
+      have dg' : (g + A).natDegree = 0 := Nat.eq_zero_of_le_zero ((natDegree_add_le _ _).trans (max_le dg.le dA.le))
+      have hwp : 0 < W.natDegree := by
+        by_contra h0; apply wn; have hv0 : W.natDegree = 0 := by omega
+        rw [eq_C_of_natDegree_eq_zero hv0, hW0, map_zero]
+      exact uBAw34 en dl dt (V := V) (W := W) rfl rfl dn vn wn (by omega) (by omega) (by omega)
+        (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
+        da db dd dg' dh' pa pb pj pk pm pn pc' pd pg' ph' pu' pt ll tt rv rw0
+    · push Not at wn
+      right
+      let α := (g + A) + (h + B) * b
+      let β := d + (h + B) * a + α * j
+      let P256 := α * q ^ 512 + β * q ^ 256 + (u + J + (h + B) * (c + K) + α * k)
+      have pα : udn α := u2Q (u2Q pg (u6g dA)) (uAiU (u2Q ph (u6g dB)) pb)
+      have pβ : udn β := u2Q (u2Q pd (uAiU (u2Q ph (u6g dB)) pa)) (uAiU pα pj)
+      have pP : udn P256 := u2Q (u2Q (uAiU pα ⟨q ^ 2, by ring⟩) (uAiU pβ ⟨q, rfl⟩))
+        (u2Q (u2Q (u2Q pu (u6g dJ)) (uAiU (u2Q ph (u6g dB)) (u2Q pc (u6g dK)))) (uAiU pα pk))
+      obtain ⟨Q,hQ⟩ := pP
+      by_cases hPz : P256 = 0
+      · exfalso
+        have dA0 : A = C (A.coeff 0) := eq_C_of_natDegree_eq_zero dA
+        have dB0 : B = C (B.coeff 0) := eq_C_of_natDegree_eq_zero dB
+        have dJ0 : J = C (J.coeff 0) := eq_C_of_natDegree_eq_zero dJ
+        have dK0 : K = C (K.coeff 0) := eq_C_of_natDegree_eq_zero dK
+        let As := A.coeff 0
+        let γ := η coh62 + B.coeff 0
+        let αs := η cog62 + As + γ * η cob62
+        let βs := η cod62 + γ * η coa62 + αs * η coj62
+        obtain ⟨a_r,ha_r⟩ := IsAlgClosed.exists_pow_nat_eq αs (n := 256) (by decide)
+        obtain ⟨g_r,hg_r⟩ := IsAlgClosed.exists_pow_nat_eq γ (n := 256) (by decide)
+        obtain ⟨j_r,hj_r⟩ := IsAlgClosed.exists_pow_nat_eq (J.coeff 0 + γ * K.coeff 0) (n := 256) (by decide)
+        have hQroot : (C a_r * q ^ 2 + C (η z0Dr + g_r * η z0Ar + a_r * η z0Jr) * q +
+            linear η cou62 + C g_r * linear η coc62 + C a_r * linear η cok62 + C j_r) ^ 256 = P256 := by
+          rw [show (256 : ℕ) = 2 ^ 8 by decide]
+          simp only [add_pow_char_pow _ _ 2, mul_pow, ← C_pow]
+          rw [show (2 ^ 8 : ℕ) = 256 by decide, ← map_pow, ← map_pow, ← map_pow,
+            z0Dr_pow, z0Ar_pow, z0Jr_pow, ha_r, hg_r, hj_r, show (q ^ 2) ^ 256 = q ^ 512 by ring]
+          dsimp only [P256, β, α]
+          rw [ea, eb, ej, ek, ec, ed, eg, eh, eu, dA0, dB0, dJ0, dK0]
+          simp only [αs, γ, As, map_add, map_mul, coeff_C_zero]
+          ring
+        have hQeq0 : C a_r * q ^ 2 + C (η z0Dr + g_r * η z0Ar + a_r * η z0Jr) * q +
+            linear η cou62 + C g_r * linear η coc62 + C a_r * linear η cok62 + C j_r = 0 :=
+          eq_zero_of_pow_eq_zero (hQroot.trans hPz)
+        have hw_id : e ^ 2 * (q ^ 2 + C γ * q + linear η coW62 + C (γ + η coh62) * linear η coV62 +
+            C As * linear η coT62 + C (γ * K.coeff 0 + J.coeff 0)) = 0 := by
+          have heq : W = e ^ 2 * (q ^ 2 + C γ * q + linear η coW62 + C (γ + η coh62) * linear η coV62 +
+              C As * linear η coT62 + C (γ * K.coeff 0 + J.coeff 0)) := by
+            have h2 : (2 : F[X]) = 0 := CharTwo.two_eq_zero
+            unfold W W2 W₁ V
+            rw [eW, eV, eT, eh, dA0, dB0, dJ0, dK0, hpe, he0]
+            simp only [γ, As, map_add, map_mul, CharTwo.sub_eq_add, coeff_C_zero]
+            linear_combination -(C c0 ^ 2 * C (η coh62) * linear η coV62) * h2
+          rw [← heq, wn]
+        have hw_poly := (mul_eq_zero.mp hw_id).resolve_left (pow_ne_zero 2 en)
+        refine z0_no_WQ η As γ a_r g_r q dq ha_r hg_r ?_ ?_
+        · intro k hk
+          have h1 := congrArg (fun f : F[X] => f.coeff (2 ^ k)) hw_poly
+          rw [coeff_add, coeff_C, if_neg (by positivity), add_zero, coeff_zero] at h1
+          exact h1
+        · intro k hk
+          have h1 := congrArg (fun f : F[X] => f.coeff (2 ^ k)) hQeq0
+          rw [coeff_add, coeff_C, if_neg (by positivity), add_zero, coeff_zero] at h1
+          exact h1
+      · have dhB : (h + B).natDegree = 0 := Nat.eq_zero_of_le_zero ((natDegree_add_le _ _).trans (max_le dh.le dB.le))
+        have dgA : (g + A).natDegree = 0 := Nat.eq_zero_of_le_zero ((natDegree_add_le _ _).trans (max_le dg.le dA.le))
+        have dα : α.natDegree = 0 := Nat.eq_zero_of_le_zero ((natDegree_add_le _ _).trans (max_le dgA.le (natDegree_mul_le.trans (by omega))))
+        have dβ : β.natDegree = 0 := by
+          have dj0 : j.natDegree = 0 := by rw [ej, natDegree_C]
+          exact Nat.eq_zero_of_le_zero ((natDegree_add_le _ _).trans (max_le
+            ((natDegree_add_le _ _).trans (max_le dd.le (natDegree_mul_le.trans (by omega))))
+            (natDegree_mul_le.trans (by omega))))
+        have du_deg : u.natDegree = 16384 := by rw [eu, natDegree_pow, udv η cou62 6 (by decide) (by decide +kernel)]; norm_num
+        have dc_deg : c.natDegree = 8192 := by rw [ec, natDegree_pow, udv η coc62 5 (by decide) (by decide +kernel)]; norm_num
+        have dk_deg : k.natDegree = 256 := by rw [ek, natDegree_pow, udv η cok62 0 (by decide) (by decide +kernel)]; norm_num
+        have dcK : (c + K).natDegree ≤ 8192 := (natDegree_add_le _ _).trans (max_le (by omega) (by omega))
+        have dhK : (h * K).natDegree = 0 := Nat.eq_zero_of_le_zero (natDegree_mul_le.trans (by omega))
+        have dP : P256.natDegree ≤ 16384 := by
+          unfold P256
+          refine (natDegree_add_le _ _).trans (max_le ((natDegree_add_le _ _).trans (max_le
+            (by have h := natDegree_mul_le (p := α) (q := q ^ 512); rw [dα, natDegree_pow, dq] at h; omega)
+            (by have h := natDegree_mul_le (p := β) (q := q ^ 256); rw [dβ, natDegree_pow, dq] at h; omega)))
+            ((natDegree_add_le _ _).trans (max_le ((natDegree_add_le _ _).trans (max_le
+              ((natDegree_add_le _ _).trans (max_le (by omega) (by omega)))
+              (natDegree_mul_le.trans (by rw [dhB]; omega))))
+              (by have h := natDegree_mul_le (p := α) (q := k); rw [dα, dk_deg] at h; omega))))
+        have qn : Q ≠ 0 := by intro z; apply hPz; rw [hQ, z, zero_pow (by decide)]
+        have qd : Q.natDegree ≤ 64 := by rw [hQ, natDegree_pow] at dP; omega
+        refine ⟨Q, qn, qd, fun x hRx hUx => ?_⟩
+        have hLx : L.eval x = (q.eval x) ^ 256 := by
+          have h1 : (e.eval x) ^ 256 * L.eval x + (p.eval x) ^ 256 = 0 := by
+            simpa [L, eval_add, eval_mul, eval_pow] using hUx
+          rw [he0, eval_C, hpe, eval_mul, eval_C, mul_pow] at h1
+          exact mul_left_cancel₀ (pow_ne_zero 256 hc) (CharTwo.add_eq_zero.mp h1)
+        have hkey : R ^ 2 + (h + B) * (R * e) =
+            (α * L ^ 2 + β * L + (u + J + (h + B) * (c + K) + α * k)) * e ^ 2 := by
+          have hV : V = R + (a * L + b * T + (c + K)) * e := by
+            rw [rv, add_assoc, CharTwo.add_self_eq_zero, add_zero]
+          have hT : T = L ^ 2 + j * L + k := by
+            change L ^ 2 = T + j * L + k at ll
+            have h2 : (2 : F[X]) = 0 := CharTwo.two_eq_zero; linear_combination -ll - (j * L + k) * h2
+          have h2 : (2 : F[X]) = 0 := CharTwo.two_eq_zero
+          dsimp only [α, β]
+          linear_combination rw0 + wn + (h + B) * e * hV + ((g + A) + (h + B) * b) * e ^ 2 * hT +
+            (h + B) * (R * e) * h2
+        have hev := congrArg (eval x) hkey
+        have hRx' : R.eval x = 0 := hRx
+        simp only [eval_add, eval_mul, eval_pow, hRx', zero_pow (by decide : 2 ≠ 0), zero_mul, mul_zero, add_zero] at hev
+        have hex : e.eval x ≠ 0 := by rw [he0, eval_C]; exact hc
+        have h0 := (mul_eq_zero.mp hev.symm).resolve_right (pow_ne_zero 2 hex)
+        have hQ0 : (Q.eval x) ^ 256 = 0 := by
+          rw [← eval_pow, ← hQ]
+          simp only [P256, eval_add, eval_mul, eval_pow]
+          rw [show (q.eval x) ^ 512 = ((q.eval x) ^ 256) ^ 2 by ring, ← hLx]
+          exact h0
+        exact eq_zero_of_pow_eq_zero hQ0
+
+end
+end ProximityPrize.SubmissionBinaryLower.ucG.umz
+end UnitNarrow62Zero
 
 section UnitNarrow62
 set_option autoImplicit false
@@ -890,7 +1739,7 @@ theorem uAds (f : Frame S 256 8192 Hi Lo p)
       S.U ∣ A1 * Hi + A0 → A1 = 0 ∧ A0 = 0) : Cut S M := by
   have dh : (Hi).natDegree = 8192 := udv η high6 13 unA.1 unA.2
   obtain ⟨e0,e1⟩:=f.u4e dh (by decide) c cc
-  obtain ⟨_, _, pu, pv⟩ := f.pack (le_refl _)
+  obtain ⟨_,_,pu,pv⟩ := f.pack (le_refl _)
   have dv : (S.e ^ S.ℓ).natDegree ≤ S.U.natDegree := by rw [natDegree_pow, f.len, f.top]; omega
   let u := S.e ^ S.ℓ
   let B (z : Fin (n + 1) × Fin 2 × Fin (k + 1)) : F[X] :=
@@ -929,7 +1778,7 @@ theorem uAds (f : Frame S 256 8192 Hi Lo p)
     have hW (j : Fin (n + 1)) (hd : S.U ∣ W j) : rA j 1 = 0 ∧ rA j 0 = 0 :=
       pass (rA j 1) (rA j 0) (row_deg _) (row_deg _) hd
     have hpass (j : Fin (n + 1)) (hd : S.U ∣ W j) : W j = 0 := by
-      obtain ⟨h1, h0⟩ := hW j hd
+      obtain ⟨h1,h0⟩ := hW j hd
       simp [W, h1, h0]
     intro zero
     have hsum : (∑ j : Fin (n + 1), W j * u ^ j.val * S.U ^ (n - j.val)) = 0 := by
@@ -950,13 +1799,13 @@ theorem uAds (f : Frame S 256 8192 Hi Lo p)
     have z := uk4.layers f.un f.redU n W hpass hsum
     apply ne
     funext ⟨j, b, t⟩
-    obtain ⟨h1, h0⟩ := hW j (by rw [z j]; exact dvd_zero _)
+    obtain ⟨h1,h0⟩ := hW j (by rw [z j]; exact dvd_zero _)
     fin_cases b
     · exact row_zero _ h0 t
     · exact row_zero _ h1 t
   have nc : (c + k + 1) * r < Fintype.card (Fin (n + 1) × Fin 2 × Fin (k + 1)) := by
     simpa only [Fintype.card_prod, Fintype.card_fin] using count
-  obtain ⟨g, gn, dg, w⟩ := interpolateWith S B 1 (n * S.ℓ) (c + k) r _ pk top inj (by rw [f.len]; exact low) nc
+  obtain ⟨g,gn,dg,w⟩ := interpolateWith S B 1 (n * S.ℓ) (c + k) r _ pk top inj (by rw [f.len]; exact low) nc
   exact ⟨r, pos, g, gn, dg.trans_lt high, w⟩
 
 private theorem uDKt (y : ℕ) (lo : 2151 ≤ y) (dy : 256 ∣ y) (a : y ≠ 4096) (b : y ≠ 8192) :
@@ -965,7 +1814,7 @@ private theorem uDKt (y : ℕ) (lo : 2151 ≤ y) (dy : 256 ∣ y) (a : y ≠ 409
   have aux (i j i' j' x x' : ℕ) (li : i ≤ 1) (lxx : x ≤ 255) (lx : x' ≤ 255)
       (h : i * 8192 + j * y + x = i' * 8192 + j' * y + x') (li' : i' ≤ 1) : j ≤ j' := by
     by_contra! ne
-    obtain ⟨v, hv⟩ := Nat.exists_eq_add_of_le ne.le
+    obtain ⟨v,hv⟩ := Nat.exists_eq_add_of_le ne.le
     rw [hv, add_mul] at h
     have sm : v ≤ 3 := by
       by_contra! bad
@@ -1031,7 +1880,7 @@ theorem pass62 [IsAlgClosed F] (f : Frame S 256 8192 Hi Lo p)
         IsAlgClosed.card_roots_eq_natDegree]
     have good : ujy.Joint S (T \ A.roots.toFinset) := by
       intro x hx
-      obtain ⟨xT, xA⟩ := Finset.mem_sdiff.mp hx
+      obtain ⟨xT,xA⟩ := Finset.mem_sdiff.mp hx
       have vx : S.U.eval x=0 := (mem_roots f.un).mp (Multiset.mem_toFinset.mp xT)
       have ax : A.eval x≠0 := fun h=>xA (Multiset.mem_toFinset.mpr ((mem_roots an).mpr h))
       have a := u x vx
@@ -1396,166 +2245,8 @@ private theorem uCc7 {F:Type*} [Field F] [CharP F 2] {J D:F[X]} {x:F}
   linear_combination e
  have div:4∣D.rootMultiplicity x:=u7w x D U dn hu 1 (by omega) z
  omega
-theorem uCWK (a j h d r n m v u w p:ℕ)
-  (nn:n≤1) (mm:m≤1) (vv:v≤1) (tr:v=1→16≤h) (trJ:v=1→16≤j)
-  (grad:2*a+10*u+j=5*w+12*n+8*m) (even:j%2=0) (dev:d%2=0)
-  (clean:m=1→h=0→0<a) (other:m=0→h=0→uACo a j)
-  (slim:n=0→m=0→h=1→0<j→a=0)
-  (der:h+m≤d+1)
-  (unit:m=0→h≤1→0<j→d=0)
-  (hi:p≤4∨p=8∨p=16) (div:d=0→(p=8→8∣j)∧(p=16→16∣j)) (extra:p=16→d≠2)
-  (direct:h+m<d→j=h+m) (loss:j+d≤r+p):
-  20*j+1380*v≤60*a+160*n+260*m+80*h+25*r:=by
- have ph:p≤16:=by clear * - hi;omega
- by_cases hv:v=1
- ·have ht:=tr hv
-  have hj:=trJ hv
-  clear * - ht hj hv grad dev der loss ph
-  by_cases eq:a+n+m=0
-  ·have j5:5∣j:=⟨w-2*u,by omega⟩
-   omega
-  omega
- have vz:v=0:=by clear * - vv hv;omega
- by_cases met:m=1
- ·have paid:=clean met
-  clear * - ph loss met paid vz
-  by_cases hh:h=0
-  ·specialize paid hh;omega
-  omega
- have m0:m=0:=by clear * - met mm;omega
- by_cases jp:j=0
- ·clear * - vz jp;omega
- have pos:0<j:=by clear * - jp;omega
- by_cases h0:h=0
- ·have hd:=unit m0 (by omega) pos
-  obtain ⟨d8,d16⟩:=div hd
-  rcases other m0 h0 with ne|⟨dv,q,eq⟩
-  ·clear * - vz ne;omega
-  clear * - vz hi dv eq d8 d16 loss
-  rcases hi with hp|hp|hp
-  ·omega
-  ·have h8:=d8 hp;omega
-  ·have h16:=d16 hp;omega
- by_cases h1:h=1
- ·have hd:=unit m0 (by omega) pos
-  obtain ⟨d8,d16⟩:=div hd
-  have a0:=fun e=>slim e m0 h1 pos
-  clear * - vz grad nn h1 m0 hi a0 d8 d16 loss
-  rcases hi with hp|hp|hp
-  ·omega
-  ·have h8:=d8 hp
-   by_cases hn:n=0
-   ·have:=a0 hn;omega
-   omega
-  ·have h16:=d16 hp
-   by_cases hn:n=0
-   ·have:=a0 hn;omega
-   by_cases ha:a≤1
-   ·interval_cases a <;> omega
-   omega
- by_cases dt:h+m<d
- ·have hd:=direct dt;clear * - hd m0 vz;omega
- clear * - dt m0 vz h0 h1 hi extra loss der dev
- by_cases hp:p=16
- ·have:=extra hp;omega
- omega
 private theorem uDz8 (P:F[X]) (x:F) (pn:P≠0) (zero:P.rootMultiplicity x=0):P.eval x≠0:=
  fun t=>Nat.ne_of_gt ((rootMultiplicity_pos pn).mpr t) zero
-theorem uDbK [IsAlgClosed F] (a M J B H W:F[X]) (μ:F) (s₀ s tr:Finset F)
-  (hn:H≠0) (bn:B≠0) (jn:J≠0) (dn:B.derivative≠0) (mn:μ≠0)
-  (eq:J=M*B.derivative+C μ*B) (jd:J.derivative=0) (bo:B=H*uhp s)
-  (grad:∀ x,2*a.rootMultiplicity x+10*M.rootMultiplicity x+J.rootMultiplicity x=
-    5*W.rootMultiplicity x+(if x∈s₀ then 12 else 0)+(if x∈s then 8 else 0))
-  (four:∀ x,4∣J.rootMultiplicity x)
-  (hit:∀ x∈tr,16≤ H.rootMultiplicity x) (domain:∀ x∈tr,M.eval x=0)
-  (clean:∀ x∈s,H.rootMultiplicity x=0→0<a.rootMultiplicity x)
-  (other:∀ x∉s,H.rootMultiplicity x=0→uACo (a.rootMultiplicity x) (J.rootMultiplicity x))
-  (slim:∀ x∉s₀,x∉s→H.rootMultiplicity x=1→0<J.rootMultiplicity x→a.rootMultiplicity x=0)
-  (k:ℕ) (low:k<5) (nz:hasseD (2^k) J B.derivative≠0)
-  (van:∀ i,i<k→hasseD (2^i) J B.derivative=0):
-  20*J.natDegree+1380*tr.card≤60*a.natDegree+160*s₀.card+260*s.card+80*H.natDegree+
-    25*(hasseD (2^k) J B.derivative).natDegree:=by
- let roots:=J.roots.toFinset ∪ tr
- let num (S:Finset F) (x:F):ℕ:=if x∈S then 1 else 0
- have numle (S:Finset F) (x:F):num S x≤1:=by unfold num;split<;>decide
- have pt (x:F) (_:x∈roots):20*J.rootMultiplicity x+1380*num tr x≤
-    60*a.rootMultiplicity x+160*num s₀ x+260*num s x+80*H.rootMultiplicity x+
-    25*(hasseD (2^k) J B.derivative).rootMultiplicity x:=by
-  have bv:B.rootMultiplicity x=H.rootMultiplicity x+num s x:=by
-   rw[bo,rootMultiplicity_mul (mul_ne_zero hn (ulM _)),uqa]
-  have d:=u6n B x dn
-  have o:2^k≤4∨2^k=8∨2^k=16:=by interval_cases k<;>decide
-  refine uCWK _ _ _ (B.derivative.rootMultiplicity x) _ (num s₀ x) (num s x) (num tr x)
-    (M.rootMultiplicity x) (W.rootMultiplicity x) (2^k) (numle _ x) (numle _ x) (numle _ x)
-    ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ o ?_ ?_ ?_ (both60 x _ _ _ nz)
-  ·intro hx;exact hit x (by simpa [num] using hx)
-  ·intro hx
-   have mem:x∈tr:=by simpa [num] using hx
-   have hh:=hit x mem
-   have lowB:16≤B.rootMultiplicity x:=by omega
-   have lowD:15≤B.derivative.rootMultiplicity x:=by omega
-   rw[le_rootMultiplicity_iff jn,eq]
-   apply dvd_add
-   ·rw[show (16:ℕ)=1+15 by decide,pow_add,pow_one]
-    exact mul_dvd_mul (dvd_iff_isRoot.mpr (domain x mem)) ((le_rootMultiplicity_iff dn).mp lowD)
-   exact dvd_mul_of_dvd_right ((le_rootMultiplicity_iff bn).mp lowB) _
-  ·have e:=grad x
-   unfold num
-   split_ifs at *<;>exact e
-  ·by_contra odd
-   exact (uAcz J x jn (by omega)).1 jd
-  ·by_contra odd
-   exact (uAcz B.derivative x dn (by omega)).1 (uAP5 B)
-  ·intro hx;exact clean x (by simpa [num] using hx)
-  ·intro hx;exact other x (by simpa [num] using hx)
-  ·intro h₀ h₁
-   exact slim x (by simpa [num] using h₀) (by simpa [num] using h₁)
-  ·omega
-  ·intro hm h0 hp
-   by_contra hh
-   have dz:B.derivative.eval x=0:=(rootMultiplicity_pos dn).mp (Nat.pos_of_ne_zero hh)
-   have z:J.eval x=0:=(rootMultiplicity_pos jn).mp hp
-   rw[eq,eval_add,eval_mul,eval_mul,dz,mul_zero,zero_add,eval_C] at z
-   have be:B.IsRoot x:=(mul_eq_zero.mp z).resolve_left mn
-   have pr:=(rootMultiplicity_pos bn).mpr be
-   exact uAQH B x bn (by omega) dz
-  ·intro dz
-   have v:=uAV1 x J B.derivative jn (uDz8 _ x dn dz) k van
-   exact ⟨fun e=>e ▸ v,fun e=>e ▸ v⟩
-  ·intro hp he
-   have kk:1<k:=by by_contra! h;interval_cases k<;>norm_num at hp
-   exact uCc7 jn dn (four x) (van 1 kk) he
-  ·intro hd
-   let N:=B.rootMultiplicity x
-   have un:=mul_ne_zero (C_ne_zero.mpr mn) bn
-   have ev:(C μ*B).rootMultiplicity x=N:=by
-    rw[rootMultiplicity_mul un,rootMultiplicity_C,zero_add]
-   have d0:(X-C x)^(N+1)∣M*B.derivative:=dvd_mul_of_dvd_right
-     ((le_rootMultiplicity_iff dn).mp (by unfold N;omega)) _
-   have le:N≤J.rootMultiplicity x:=by
-    rw[le_rootMultiplicity_iff jn,eq]
-    exact dvd_add ((pow_dvd_pow _ (by omega:N≤N+1)).trans d0)
-      ((le_rootMultiplicity_iff un).mp ev.ge)
-   by_contra ne
-   have high:(X-C x)^(N+1)∣J:=(le_rootMultiplicity_iff jn).mp (by unfold N at *;omega)
-   rw[eq] at high
-   have late:=dvd_sub high d0
-   rw[add_sub_cancel_left] at late
-   have:= (le_rootMultiplicity_iff un).mpr late
-   omega
- have h:=Finset.sum_le_sum pt
- simp only[Finset.sum_add_distrib,←Finset.mul_sum] at h
- have count (S:Finset F):(∑ x∈roots,num S x)=(roots ∩ S).card:=by
-  unfold num
-  rw[←Finset.sum_filter,Finset.filter_mem_eq_inter,Finset.sum_const,smul_eq_mul,mul_one]
- rw[count,count,count,Finset.inter_eq_right.mpr (show tr⊆roots from Finset.subset_union_right),
-  ujo J roots Finset.subset_union_left] at h
- have a1:=uj9 a roots
- have a2:=uj9 H roots
- have a3:=uj9 (hasseD (2^k) J B.derivative) roots
- have a4:=Finset.card_le_card (show roots ∩ s₀⊆s₀ from Finset.inter_subset_right)
- have a5:=Finset.card_le_card (show roots ∩ s⊆s from Finset.inter_subset_right)
- omega
 end
 end ProximityPrize.SubmissionBinaryLower.ujy
 end
@@ -2381,22 +3072,22 @@ theorem uDL5 {D:ubN} (S:ubh D)
  have r:=uACl D hn eq i
  have nz:n.rootMultiplicity (ufu i)=0:=by
   unfold n
-  rw[uxS,ite_eq_right (by omega)]
+  rw[uxS,ite_eq_right (by clear * - case1;omega)]
  have bz:H.rootMultiplicity (ufu i)+m.rootMultiplicity (ufu i)=1:=by
-  unfold m;rw[uxS];split<;>omega
+  unfold m;rw[uxS];clear * - case1;split<;>omega
  have kt:2*D.k i-1+2*m.rootMultiplicity (ufu i)=3:=by
-  unfold m;rw[uxS];split<;>omega
+  unfold m;rw[uxS];clear * - case1;split<;>omega
  have pp:(D.ResY.map ι).rootMultiplicity (ufu i)=a.rootMultiplicity (ufu i)+4*(2*D.k i-1):=by
-  unfold a;split_ifs at r<;>omega
+  unfold a;clear * - r hord case1;split_ifs at r<;>omega
  have aa:=uDMD a c W M (D.ResY.map ι) (a*l+c*u) u l n m H (d.map ι) (v.map ι) (ι μ)
   (ufu i) m0 (hmap_ne d dn) (z43_an D) hCne (hmap_ne _ wn) (z43_fn D) z43_mn nn mm hn
   md ff rr gg eq rfl du dl _ hits bz0 space hM nz bz _ kt hCge
-  ((pow_dvd_pow _ (Nat.sub_le _ _)).trans hL) (by unfold a W;omega) pp
+  ((pow_dvd_pow _ (Nat.sub_le _ _)).trans hL) (by unfold a W;clear * - hmod hm_ge h1 hform hord hCge r pp case1;omega) pp
  refine ⟨aa,?_⟩
  intro hk
  unfold a at aa pp
  rw[hk] at hord pp hCge
- omega
+ clear * - hord pp hCge hmod hm_ge h1 hform r hk aa case1;omega
 end ProximityPrize.SubmissionBinaryLower.umy
 section
 set_option maxHeartbeats 1600000
@@ -2410,117 +3101,6 @@ open umy
 private theorem bad60 (j k:ℕ) (lo:5≤k) (hi:k<8) (dj:2^k∣j) (cl:uACn 1 j):2^k+64≤j:=by
  obtain ⟨_,w,_,e,g,_⟩:=cl
  interval_cases k<;>norm_num at dj ⊢<;>omega
-theorem jet60 [IsAlgClosed F] (price:uAQy F)
-  (M a H W:F[X]) (μ:F) (s₀ s:Finset F) (t h:ℕ)
-  (mn:M≠0) (hn:H≠0) (nn:μ≠0)
-  (lin: ∀ i,M.coeff i≠0 → ∃ k:ℕ,i=2^k)
-  (md:M.derivative=C μ)
-  (hd:H.natDegree≤ h) (ad:a.natDegree≤ t)
-  (η:BF64 →+* F) (R:Finset F) (ex v off:ℕ)
-  (dirty:hasseD 2 (M*(H*uhp s)).derivative (H*uhp s).derivative=0 →
-    ∀ x∈s,x∉R→4≤(H*uhp s).rootMultiplicity x)
-  (split:M=linear η low6+(linear η high6)^(2^8))
-  (deg:M.natDegree=2097152) (small:s.card+h≤424000)
-  (room:60*t+160*s₀.card+290*s.card+110*h<20*M.natDegree+1380*v)
-  (exc:Finset F) (eCount:exc.card=ex)
-  (two:2*s.card+2*ex+16*v+4*off≤2*(s.filter fun x=>H.rootMultiplicity x=0).card+h)
-  (strong:hasseD 2 (M*(H*uhp s)).derivative (H*uhp s).derivative=0→
-   3*s.card+2*ex+16*v+4*off≤3*(s.filter fun x=>H.rootMultiplicity x=0).card+h)
-  (triples:Finset F) (cnt:triples.card=v) (dis:Disjoint s triples)
-  (hit3: ∀ x∈triples,16≤ H.rootMultiplicity x)
-  (outside:Finset F) (count:outside.card=off) (away:Disjoint ((s ∪ exc) ∪ triples) outside)
-  (hit4:∀ x∈outside,4≤H.rootMultiplicity x)
-  (grad:∀ x,2*a.rootMultiplicity x+10*M.rootMultiplicity x+(M*(H*uhp s)).derivative.rootMultiplicity x=
-    5*W.rootMultiplicity x+(if x∈s₀ then 12 else 0)+(if x∈s then 8 else 0))
-  (four:∀ x,4∣(M*(H*uhp s)).derivative.rootMultiplicity x)
-  (ones:∀ x∈s,H.rootMultiplicity x=0→a.rootMultiplicity x=1)
-  (slim:∀ x∉s₀,x∉s→H.rootMultiplicity x=1→0<(M*(H*uhp s)).derivative.rootMultiplicity x→a.rootMultiplicity x=0)
-  (hit: ∀ x∈R,M.eval x=0∧(H*uhp s).eval x=0∧(H*uhp s).derivative.eval x≠0)
-  (sepExc:Disjoint s exc) (sepTriple:Disjoint exc triples)
-  (support:∀ x,(H*uhp s).eval x=0→(H*uhp s).derivative.eval x≠0→M.eval x=0)
-  (domain:∀ x∈(s ∪ exc) ∪ triples,M.eval x=0)
-  (first: ∀ x∈s ∪ exc,x∉R→(H*uhp s).eval x=0∧(H*uhp s).derivative.eval x=0)
-  (jn:(M*(H*uhp s)).derivative≠0)
-  (one: ∀ x∈s,H.rootMultiplicity x=0 →
-   uACn (a.rootMultiplicity x) ((M*(H*uhp s)).derivative.rootMultiplicity x))
-  (other: ∀ x ∉ s,H.rootMultiplicity x=0 →
-   uACo (a.rootMultiplicity x) ((M*(H*uhp s)).derivative.rootMultiplicity x)):
-  2*s.card+2*ex+16*v+4*off≤h ∨ (s.card+2*ex+16*v+2*off≤512+h ∧ 2*s.card+2*ex+16*v+2*off≤1024+h ∧ 3*s.card+2*ex+16*v+2*off≤1536+h)∨93*s.card+32*(2*ex+16*v+4*off)≤35*h:=by
- let clean:=s.filter fun x=> H.rootMultiplicity x=0
- let B:=H*uhp s
- let J:=(M*B).derivative
- have bn:B≠0:=mul_ne_zero hn (ulM s)
- have bd:B.natDegree≤ s.card+h:=by
-  unfold B
-  rw[natDegree_mul hn (ulM _),urI]
-  omega
- have eq:J=M*B.derivative+C μ*B:=by rw[←md,add_comm];exact derivative_mul
- have sd:(C μ*B).natDegree≤ s.card+h:=by
-  rw[natDegree_mul (C_ne_zero.mpr nn) bn,natDegree_C,zero_add];exact bd
- have cap (i:ℕ):=uCcw M J B.derivative (C μ*B) i lin eq (s.card+h)
-  ((natDegree_derivative_le B).trans ((Nat.sub_le _ _).trans bd)) sd
- have good: ∀ x∈clean,uACn (a.rootMultiplicity x) (J.rootMultiplicity x) ∧
-    B.derivative.eval x≠0:=by
-  intro x hx
-  obtain ⟨hs,hx⟩:=Finset.mem_filter.mp hx
-  refine ⟨one x hs hx,uAQH B x bn ?_⟩
-  rw[rootMultiplicity_mul bn,hx,uqa,ite_eq_left hs]
- have dep:=(natDegree_derivative_le B).trans ((Nat.sub_le _ _).trans bd)
- change 2*s.card+2*ex+16*v+4*off≤2*clean.card+h at two
- by_cases emp:clean.card=0
- ·left;clear * - emp two;omega
- right
- obtain ⟨x,hx⟩:=Finset.card_pos.mp (Nat.pos_of_ne_zero emp)
- have db:B.derivative≠0:=fun z=> (good x hx).2 (by rw[z,eval_zero])
- have jl:M.natDegree+B.derivative.natDegree≤ J.natDegree:=by
-  rw[eq,natDegree_add_eq_left_of_natDegree_lt (by rw[natDegree_mul mn db];linarith only[sd,deg,small,Nat.zero_le B.derivative.natDegree]),
-   natDegree_mul mn db]
- have pay3 (x:F) (hx:x∈triples):16≤ B.rootMultiplicity x:=by
-  unfold B
-  rw[rootMultiplicity_mul bn]
-  exact (hit3 x hx).trans (Nat.le_add_right _ _)
- have pay4 (x:F) (hx:x∈outside):4≤B.rootMultiplicity x:=by
-  unfold B
-  rw[rootMultiplicity_mul bn]
-  exact (hit4 x hx).trans (Nat.le_add_right _ _)
- by_cases some:∃ k:ℕ,k<8∧hasseD (2^k) J B.derivative≠0
- ·let k:=Nat.find some
-  obtain ⟨hi,nz⟩:k<8∧hasseD (2^k) J B.derivative≠0:=Nat.find_spec some
-  have van (i:ℕ) (lt:i<k):hasseD (2^i) J B.derivative=0:=by
-   by_contra ne
-   exact Nat.find_min some lt ⟨by omega,ne⟩
-  by_cases low:k<5
-  ·have cut:=uDbK a M J B H W μ s₀ s triples hn bn jn db nn eq (uAP5 _) rfl
-    grad four hit3 (fun y hy=>domain y (Finset.mem_union_right _ hy)) (fun y hy hh=>(one y hy hh).1) other slim k low nz van
-   have d:=cap (2^k)
-   clear * - room cut jl d dep ad hd cnt
-   omega
-  right
-  have pay (y:F) (hy:y∈clean):64≤(hasseD (2^k) J B.derivative).rootMultiplicity y:=by
-   have dv:=uAV1 y J B.derivative jn (good y hy).2 k van
-   have cl:=(good y hy).1
-   obtain ⟨m,o⟩:=Finset.mem_filter.mp hy
-   rw[ones y m o] at cl
-   have c:=bad60 _ k (by omega) hi dv cl
-   have r:=uCcv y J B.derivative _ nz
-   clear * - c r;omega
-  have mass:=(Finset.sum_le_sum pay).trans ((ubQ.uj9 _ clean).trans (cap _))
-  rw[Finset.sum_const,smul_eq_mul] at mass
-  have gold:=strong (van 1 (by omega))
-  change 3*s.card+2*ex+16*v+4*off≤3*clean.card+h at gold
-  clear * - gold dep mass
-  omega
- push Not at some
- have disAll:Disjoint (s ∪ exc) triples:=Finset.disjoint_union_left.mpr ⟨dis,sepTriple⟩
- have paid:=uCDL price η M B J B.derivative μ split deg jn mn nn h s R triples exc sepExc disAll
-  outside away pay4 bn rfl pay3 bd small (uAP5 B) eq some hit (dirty (some 1 (by decide))) support domain first
- rcases paid with none|paid
- ·have nx:x∈R:=by
-   by_contra hh
-   exact (good x hx).2 (first x (Finset.mem_union_left _ (Finset.mem_filter.mp hx).1) hh).2
-  exact False.elim ((Nat.ne_of_gt (Finset.card_pos.mpr ⟨x,nx⟩)) none)
- left
- rwa [count,eCount,cnt] at paid
 end
 end ProximityPrize.SubmissionBinaryLower.ujy
 end
@@ -2769,209 +3349,6 @@ theorem uAXS:Ndom.map ι =
   rw[e] at h
   simpa using h
  rw[split6,Polynomial.map_add,Polynomial.map_pow,map,map]
-theorem uD19 (price:uAQy L) {D:ubN} (S:ubh D)
-  (mid:D.gj 1=0) (cap: ∀ i,D.k i≤3)
-  (R T:E)
-  (normal:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2) =
-   (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (outside:Finset L) (common: ∀ x∈outside,(∀ i:I,ι (BinaryIRSProfile.domain i)≠x) ∧
-   ((D.gj 2).map ι).eval x=0∧((D.gj 0).map ι).eval x=0)
-  (h:ℕ) (upper:8*(D.W_F-5242874)+12*D.n0+7*D.n1≤ h+2097176)
-  (low:D.n1+h≤424000)
-  (ad:((D.gj 2).map ι).natDegree≤D.n0+D.n1+h)
-  (room:110*D.n0+175*D.n1+85*h<20971520+690*D.n3)
-  (space:12*(D.W_F-5242874)+20*D.n0+21*(D.n1+h)<4*2097152+160*D.n3):
-  2*D.n1+2*nativeExceptional D+16*D.n3+4*outside.card≤h ∨ (D.n1+2*nativeExceptional D+16*D.n3+2*outside.card≤512+h ∧ 2*D.n1+2*nativeExceptional D+16*D.n3+2*outside.card≤1024+h ∧ 3*D.n1+2*nativeExceptional D+16*D.n3+2*outside.card≤1536+h) ∨
-   93*D.n1+32*(2*nativeExceptional D+16*D.n3+4*outside.card)≤35*h:=by
- obtain ⟨H,hn,eq⟩:=uBQT S mid cap R T normal
- have deg:H.natDegree≤ h:=by
-  have d:=u5z D hn eq
-  omega
- obtain ⟨loss,pay4⟩:=uD2A S mid R T normal hn eq outside common
- have jn:=(uzj S mid eq).1
- obtain ⟨md,nn,_⟩:=ucP.ue4
- have nn':ι (Ndom.coeff 1)≠0:=fun z=> nn (ι.injective (z.trans (map_zero ι).symm))
- have md':(Ndom.map ι).derivative=C (ι (Ndom.coeff 1)):=by
-  rw[derivative_map,md,Polynomial.map_C]
- let B:=H*uhp (ufV D 1)
- have bn:B≠0:=mul_ne_zero hn (ulM _)
- have hit: ∀ x∈uAXG D H,
-   (Ndom.map ι).eval x=0∧B.eval x=0∧B.derivative.eval x≠0:=by
-  intro x hx
-  obtain ⟨mem,h⟩:=Finset.mem_filter.mp hx
-  obtain ⟨i,_,rfl⟩:=Finset.mem_map.mp mem
-  refine ⟨?_,h⟩
-  exact (rootMultiplicity_pos z43_mn).mp (by change 0<(Ndom.map ι).rootMultiplicity (ι (BinaryIRSProfile.domain i));rw[uup i];decide)
- have doubled:=uAt3 S mid cap R T normal hn eq 2 (by decide) (by omega) outside.card loss
- have triples:(ufV D 3).card=D.n3:=by
-  rw[ufV,Finset.card_map]
-  unfold ubN.n3
-  apply congrArg Finset.card
-  ext i
-  simp only[Finset.mem_filter,Finset.mem_univ,true_and]
-  have:=cap i
-  omega
- have sep:Disjoint (ufV D 1) (ufV D 3):=by
-  refine Finset.disjoint_left.mpr ?_
-  intro x h hx
-  obtain ⟨i,hi,rfl⟩:=Finset.mem_map.mp hx
-  have:=(utL D 1 i).mp h
-  have:=(Finset.mem_filter.mp hi).2
-  omega
- have ht (x:L) (hx:x∈ufV D 3):16≤ H.rootMultiplicity x:=by
-  obtain ⟨i,hi,rfl⟩:=Finset.mem_map.mp hx
-  have h3:=(Finset.mem_filter.mp hi).2
-  have hl:=(uACm S mid cap R T normal i).1
-  have hh:=uACl D hn eq i
-  simp[u1M,h3] at hl hh
-  omega
- let exc:=(Finset.univ.filter fun i:I=> D.k i=2 ∧
-  D.f1.map (evalRingHom (BinaryIRSProfile.domain i))=0).map ufu
- have count:exc.card=nativeExceptional D:=Finset.card_map _
- have hx (x:L) (hx:x∈exc):0<((D.gj 2).map ι).rootMultiplicity x ∧
-   0<H.rootMultiplicity x:=by
-  obtain ⟨i,hi,rfl⟩:=Finset.mem_map.mp hx
-  have mem:=(Finset.mem_filter.mp hi).2
-  constructor
-  ·apply (rootMultiplicity_pos (z43_an D)).mpr
-   change ((D.gj 2).map ι).eval (ι (BinaryIRSProfile.domain i))=0
-   rw[eval_map_apply,uAnh D mid i mem.2,map_zero]
-  ·have hl:=(uACm S mid cap R T normal i).1
-   have hh:=uACl D hn eq i
-   have hb:1≤ u1M D i:=by rw[u1M,ite_eq_left mem];omega
-   omega
- have sepExc:Disjoint (ufV D 1) exc:=by
-  refine Finset.disjoint_left.mpr ?_
-  intro x h1 h2
-  obtain ⟨i,hi,rfl⟩:=Finset.mem_map.mp h2
-  have h1':=(utL D 1 i).mp h1
-  have h2':=(Finset.mem_filter.mp hi).2.1
-  omega
- have weighted:2*D.n1+(∑ x∈exc,H.rootMultiplicity x)+16*D.n3+4*outside.card≤
-   2*((ufV D 1).filter fun x=>H.rootMultiplicity x=0).card+h:=
-  doubled.trans (Nat.add_le_add_left deg _)
- have sepTriple:Disjoint exc (ufV D 3):=by
-  refine Finset.disjoint_left.mpr ?_
-  intro x h2 h3
-  obtain ⟨i,hi,rfl⟩:=Finset.mem_map.mp h2
-  have h3':=(utL D 3 i).mp h3
-  have h2':=(Finset.mem_filter.mp hi).2.1
-  omega
- have first: ∀ x∈ufV D 1 ∪ exc,x∉uAXG D H→B.eval x=0∧B.derivative.eval x=0:=by
-  intro x hy miss
-  have mem:x∈Finset.univ.map ufu:=by
-   rcases Finset.mem_union.mp hy with h1|h2
-   ·obtain ⟨i,_,rfl⟩:=Finset.mem_map.mp h1
-    exact Finset.mem_map.mpr ⟨i,Finset.mem_univ _,rfl⟩
-   ·obtain ⟨i,_,rfl⟩:=Finset.mem_map.mp h2
-    exact Finset.mem_map.mpr ⟨i,Finset.mem_univ _,rfl⟩
-  have xr:B.eval x=0:=by
-   apply (rootMultiplicity_pos bn).mp
-   unfold B
-   rw[rootMultiplicity_mul bn,uqa]
-   rcases Finset.mem_union.mp hy with h1|h2
-   ·rw[ite_eq_left h1]; omega
-   ·exact (hx x h2).2.trans_le (Nat.le_add_right _ _)
-  refine ⟨xr,?_⟩
-  by_contra n
-  exact miss (Finset.mem_filter.mpr ⟨mem,xr,n⟩)
- have dirty (hz:hasseD 2 (z43J D H) B.derivative=0) (x:L)
-   (hx:x∈ufV D 1) (miss:x∉uAXG D H):4≤B.rootMultiplicity x:=by
-  obtain ⟨i,hi,rfl⟩:=Finset.mem_map.mp hx
-  have hk:=(Finset.mem_filter.mp hi).2
-  have no:=uA93 S mid cap R T normal hn eq i hk
-  have no2:=uA92 S mid R T normal hn eq hz i hk
-  have zero:=(first _ (Finset.mem_union_left _ ((utL D 1 i).mpr hk)) miss).2
-  have small:B.rootMultiplicity (ufu i)≠1:=fun h=>uAQH B _ bn h zero
-  unfold B at small ⊢
-  rw[rootMultiplicity_mul bn,uxS,hk] at small ⊢
-  simp only[↓reduceIte] at small ⊢
-  omega
- have top:=uDL5 S mid R T normal hn eq h upper low space triples ht
- have payExc:2*nativeExceptional D≤∑ x∈exc,H.rootMultiplicity x:=by
-  have pt (x:L) (hh:x∈exc):2≤H.rootMultiplicity x:=by
-   obtain ⟨a,b⟩:=hx x hh
-   obtain ⟨i,hi,rfl⟩:=Finset.mem_map.mp hh
-   have ki:=(Finset.mem_filter.mp hi).2.1
-   by_contra! small
-   have z:=(top i (.inr ⟨ki,by omega⟩)).2 ki
-   exact (Nat.ne_of_gt a) z
-  simpa only [Finset.sum_const,smul_eq_mul,count,mul_comm] using Finset.sum_le_sum pt
- have ones (x:L) (h1:x∈ufV D 1) (hz:H.rootMultiplicity x=0):
-   ((D.gj 2).map ι).rootMultiplicity x=1:=by
-  have hp:=(uBQU S mid cap R T normal hn eq x h1 hz).1
-  obtain ⟨i,hi,rfl⟩:=Finset.mem_map.mp h1
-  have ki:=(Finset.mem_filter.mp hi).2
-  exact Nat.le_antisymm (top i (.inl ⟨ki,hz⟩)).1 hp
- have slim (x:L) (h0:x∉ufV D 0) (h1:x∉ufV D 1)
-   (hh:H.rootMultiplicity x=1) (hj:0<(z43J D H).rootMultiplicity x):
-   ((D.gj 2).map ι).rootMultiplicity x=0:=by
-  have o:B.rootMultiplicity x=1:=by
-   unfold B;rw[rootMultiplicity_mul bn,uqa,ite_eq_right h1,add_zero,hh]
-  have z:(z43J D H).eval x=0:=(rootMultiplicity_pos jn).mp hj
-  have bz:B.eval x=0:=(rootMultiplicity_pos bn).mp (by rw[o];decide)
-  change (Ndom.map ι*B).derivative.eval x=0 at z
-  rw[derivative_mul,eval_add,eval_mul,bz,mul_zero,zero_add,eval_mul] at z
-  have nz:=(mul_eq_zero.mp z).resolve_right (uAQH B x bn o)
-  have pos:=(rootMultiplicity_pos z43_mn).mpr nz
-  obtain ⟨i,rfl⟩:∃i,ufu i=x:=by
-   by_contra! none
-   have m:=u5P x none
-   exact (Nat.ne_of_gt pos) m
-  have k0:D.k i≠0:=fun v=>h0 ((utL D 0 i).mpr v)
-  have k1:D.k i≠1:=fun v=>h1 ((utL D 1 i).mpr v)
-  have k3:D.k i≠3:=by
-   intro v
-   have c:=ht _ ((utL D 3 i).mpr v)
-   clear * - c hh;omega
-  have k2:D.k i=2:=by have u:=cap i;clear * - k0 k1 k3 u;omega
-  exact (top i (.inr ⟨k2,hh⟩)).2 k2
- have away:Disjoint ((ufV D 1 ∪ exc) ∪ ufV D 3) outside:=by
-  refine Finset.disjoint_left.mpr ?_
-  intro x mem out
-  have none:=(common x out).1
-  rcases Finset.mem_union.mp mem with mem|mem
-  ·rcases Finset.mem_union.mp mem with mem|mem
-   ·exact u5y none D 1 mem
-   obtain ⟨i,_,e⟩:=Finset.mem_map.mp mem
-   exact none i e
-  exact u5y none D 3 mem
- have domain:∀ x∈(ufV D 1 ∪ exc) ∪ ufV D 3,(Ndom.map ι).eval x=0:=by
-  intro x hx
-  have mem:x∈Finset.univ.map ufu:=by
-   rcases Finset.mem_union.mp hx with h|h
-   ·rcases Finset.mem_union.mp h with h|h
-    ·obtain ⟨i,_,rfl⟩:=Finset.mem_map.mp h
-     exact Finset.mem_map.mpr ⟨i,Finset.mem_univ _,rfl⟩
-    obtain ⟨i,_,rfl⟩:=Finset.mem_map.mp h
-    exact Finset.mem_map.mpr ⟨i,Finset.mem_univ _,rfl⟩
-   obtain ⟨i,_,rfl⟩:=Finset.mem_map.mp h
-   exact Finset.mem_map.mpr ⟨i,Finset.mem_univ _,rfl⟩
-  obtain ⟨i,_,rfl⟩:=Finset.mem_map.mp mem
-  apply (rootMultiplicity_pos z43_mn).mp
-  change 0<(Ndom.map ι).rootMultiplicity (ι (BinaryIRSProfile.domain i))
-  rw[uup]
-  decide
- have bd:=jet60 price (Ndom.map ι) ((D.gj 2).map ι) H (z43W D) (ι (Ndom.coeff 1))
-  (ufV D 0) (ufV D 1) (D.n0+D.n1+h) h z43_mn hn nn' uBQW md' deg ad
-  _ (uAXG D H) (nativeExceptional D) D.n3 outside.card dirty uAXS z43_M
-  (by rw[utz];exact low) (by rw[u3S,utz,z43_M];clear * - room;omega)
-  exc count (by rw[utz];clear * - payExc weighted;omega) (by
-   intro hz
-   rw[utz]
-   have r:=(uAt3 S mid cap R T normal hn eq 3 (by decide) (fun _=>hz) outside.card loss).trans
-    (Nat.add_le_add_left deg _)
-   unfold exc at payExc;clear * - payExc r;omega)
-  (ufV D 3) triples sep ht outside rfl away pay4 (uzj S mid eq).2 (by
-   intro x
-   have g:=(uzj S mid eq).2 x
-   have c:=(u1L S mid R T normal 0 x).1
-   simp only[z43W,z43J] at g
-   clear * - g c
-   split_ifs at g <;> omega) ones slim
-  hit sepExc sepTriple (uCan S mid R T normal hn eq h upper low space triples ht) domain first jn (uBQU S mid cap R T normal hn eq) (uD17 S mid R T normal hn eq)
- simp only[utz] at bd
- exact bd
 end
 end ProximityPrize.SubmissionBinaryLower.ujy
 end

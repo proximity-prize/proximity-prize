@@ -779,133 +779,133 @@ theorem r73haX (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  have prev67:=r67haX r pr det0
  have det73:=det0
  obtain ⟨x₀,y₀,u₀,z₀,hx,hy,hu,hz,det⟩:=det0
- rw[show x₀=xr by omega,show y₀=yr by omega,show u₀=uu by omega,show z₀=zz by omega] at det
+ rw[show x₀=xr by lia,show y₀=yr by lia,show u₀=uu by lia,show z₀=zz by lia] at det
  simp only[ujk,Bool.false_eq_true,if_false,if_true] at det
  obtain ⟨a₀,a₁,a₂,a₃⟩:=det
  refine uDxp (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (v:=v) (w:=w) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (rA:=((-yy+g)%4)) (rB:=((xr+uu)%4)) (rD:=((R-T+xr+uu)%4)) (rE:=((xr)%4)) (rF:=((yr)%4)) (fee:=fee) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
- ·clear * - r0;omega
- ·clear * - r3;omega
- ·clear * - r0;omega
- ·clear * - r0;omega
- ·clear * - r34;omega
- ·clear * - r35;omega
- ·clear * - r5;omega
- ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - r9;omega
- ·clear * - r10 r8;omega
- ·clear * - r11;omega
- ·clear * - r15 r18;omega
- ·clear * - r15 r18;omega
- ·clear * - r18 r44 r6 r7;omega
- ·clear * - r27;omega
- ·clear * - r17;omega
- ·clear * - r45;omega
- ·clear * - r38;omega
- ·clear * - r10 r12 r8 r9;omega
- ·clear * - r20 r8;omega
- ·clear * - r18 r25 r43;omega
- ·clear * - r18 r19 r41 r43 r8;omega
- ·clear * - ex;omega
- ·clear * - ex;omega
- ·clear * - ey;omega
- ·clear * - ey;omega
- ·clear * - ez;omega
- ·clear * - ez;omega
- ·clear * - ty;omega
- ·clear * - ex ey je op we;omega
- ·clear * - previous;omega
- ·clear * - pa;omega
- ·clear * - pc;omega
- ·clear * - pe;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - ex ey je op we;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - nd;omega
- ·clear * - ;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
- ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - ;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - ;omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - ex ey je na nb nc nd ne nf op we;omega
- ·clear * - ex ey je na nb nc nd ne nf op we;omega
- ·clear * - ex ey je na nb nc nd ne nf op we;omega
- ·clear * - ex ey je na nb nc nd ne nf op we;omega
- ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
- ·clear * - ex ey je na nb nc nd ne nf op we;omega
- ·clear * - r26 r32 r0 r11;omega
- ·clear * - r26;omega
- ·clear * - r26;omega
- ·clear * - r29 r44 r18 r0;omega
- ·clear * - ;omega
- ·clear * - r0;omega
- ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂ a₃;omega
- ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂ a₃;omega
- ·clear * - ;omega
- ·clear * - prev67;omega
- ·clear * - r31;omega
- ·clear * - r39;omega
- ·clear * - r24;omega
- ·clear * - r10 r21 r8 r9;omega
- ·clear * - eu;omega
- ·clear * - tz;omega
- ·clear * - tu;omega
- ·clear * - r26;omega
- ·clear * - r23 r6;omega
- ·clear * - r32 r30 r18 na nb nc nd ne nf ng nh ni op we je ex ey;omega
- ·clear * - r32 r30 r18 na nb nc nd ne nf ng nh ni op we je ex ey;omega
- ·clear * - red;omega
- ·clear * - r3;omega
- ·clear * - r3;omega
- ·clear * - ;omega
- ·clear * - eu;omega
- ·clear * - ez;omega
- ·clear * - tx ty tz;omega
- ·clear * - tu tv tw;omega
- ·clear * - r47;omega
- ·clear * - r8 r12;omega
- ·clear * - r18 r25;omega
- ·clear * - hh;omega
- ·clear * - r23 r7 r44 r18;omega
+ ·clear * - r0;lia
+ ·clear * - r3;lia
+ ·clear * - r0;lia
+ ·clear * - r0;lia
+ ·clear * - r34;lia
+ ·clear * - r35;lia
+ ·clear * - r5;lia
+ ·clear * - r5;lia
+ ·clear * - ;lia
+ ·clear * - ;lia
+ ·clear * - r9;lia
+ ·clear * - r10 r8;lia
+ ·clear * - r11;lia
+ ·clear * - r15 r18;lia
+ ·clear * - r15 r18;lia
+ ·clear * - r18 r44 r6 r7;lia
+ ·clear * - r27;lia
+ ·clear * - r17;lia
+ ·clear * - r45;lia
+ ·clear * - r38;lia
+ ·clear * - r10 r12 r8 r9;lia
+ ·clear * - r20 r8;lia
+ ·clear * - r18 r25 r43;lia
+ ·clear * - r18 r19 r41 r43 r8;lia
+ ·clear * - ex;lia
+ ·clear * - ex;lia
+ ·clear * - ey;lia
+ ·clear * - ey;lia
+ ·clear * - ez;lia
+ ·clear * - ez;lia
+ ·clear * - ty;lia
+ ·clear * - ex ey je op we;lia
+ ·clear * - previous;lia
+ ·clear * - pa;lia
+ ·clear * - pc;lia
+ ·clear * - pe;lia
+ ·clear * - na nb nc nd ne nf;lia
+ ·clear * - ex ey je op we;lia
+ ·clear * - na nb nc nd ne nf;lia
+ ·clear * - na nb nc nd ne nf;lia
+ ·clear * - nd;lia
+ ·clear * - ;lia
+ ·clear * - na nb nc nd ne nf;lia
+ ·clear * - eu ex ey ez je na nb nc nd ne nf op we;lia
+ ·clear * - eu ex ey ez je na nb nc nd ne nf op we;lia
+ ·clear * - na nb nc nd ne nf;lia
+ ·clear * - na nb nc nd ne nf;lia
+ ·clear * - ;lia
+ ·clear * - na nb nc nd ne nf;lia
+ ·clear * - ;lia
+ ·clear * - na nb nc nd ne nf;lia
+ ·clear * - ex ey je na nb nc nd ne nf op we;lia
+ ·clear * - ex ey je na nb nc nd ne nf op we;lia
+ ·clear * - ex ey je na nb nc nd ne nf op we;lia
+ ·clear * - ex ey je na nb nc nd ne nf op we;lia
+ ·clear * - eu ex ey ez je na nb nc nd ne nf op we;lia
+ ·clear * - ex ey je na nb nc nd ne nf op we;lia
+ ·clear * - r26 r32 r0 r11;lia
+ ·clear * - r26;lia
+ ·clear * - r26;lia
+ ·clear * - r29 r44 r18 r0;lia
+ ·clear * - ;lia
+ ·clear * - r0;lia
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂ a₃;lia
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂ a₃;lia
+ ·clear * - ;lia
+ ·clear * - prev67;lia
+ ·clear * - r31;lia
+ ·clear * - r39;lia
+ ·clear * - r24;lia
+ ·clear * - r10 r21 r8 r9;lia
+ ·clear * - eu;lia
+ ·clear * - tz;lia
+ ·clear * - tu;lia
+ ·clear * - r26;lia
+ ·clear * - r23 r6;lia
+ ·clear * - r32 r30 r18 na nb nc nd ne nf ng nh ni op we je ex ey;lia
+ ·clear * - r32 r30 r18 na nb nc nd ne nf ng nh ni op we je ex ey;lia
+ ·clear * - red;lia
+ ·clear * - r3;lia
+ ·clear * - r3;lia
+ ·clear * - ;lia
+ ·clear * - eu;lia
+ ·clear * - ez;lia
+ ·clear * - tx ty tz;lia
+ ·clear * - tu tv tw;lia
+ ·clear * - r47;lia
+ ·clear * - r8 r12;lia
+ ·clear * - r18 r25;lia
+ ·clear * - hh;lia
+ ·clear * - r23 r7 r44 r18;lia
  ·exact uDBu r pr det73
  ·exact r71haX r pr det73
- ·clear * - op;omega
- ·omega
- ·clear * - na nb nc nd ne nf;omega
- ·omega
- ·clear * - na nb nc nd ne nf;omega
- ·omega
- ·clear * - na nb nc nd ne nf;omega
- ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
- ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
- ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
- ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
- ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
- ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
- ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
- ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
- ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
- ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
- ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
- ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
- ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
- ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
- ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
- ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
- ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
- ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
- ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
- ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
- ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
- ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
- ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
- ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - op;lia
+ ·lia
+ ·clear * - na nb nc nd ne nf;lia
+ ·lia
+ ·clear * - na nb nc nd ne nf;lia
+ ·lia
+ ·clear * - na nb nc nd ne nf;lia
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;lia
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;lia
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;lia
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;lia
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;lia
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;lia
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;lia
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;lia
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;lia
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;lia
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;lia
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;lia
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;lia
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;lia
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;lia
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;lia
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;lia
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;lia
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;lia
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;lia
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;lia
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;lia
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;lia
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;lia
 end ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
 end ProofsCompanionHaX73

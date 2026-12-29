@@ -30,39 +30,5 @@ local notation "E" => FractionRing K[X]
 local notation "emb" => (algebraMap BF64 K)
 attribute [local irreducible] Ndom
 variable {D:ubN} {s:ubh D} {p q:K[X]} {R T:E}
-/-- In the middle degree interval at height sixteen, the first cut leaves
-    space for a second interpolation on the same set of common roots. -/
-theorem uD2d (A:NativeAlphaData s p q R T)
-  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  (J e:K[X]) (jn:J≠0) (en:e≠0)
-  (gd:A.secondG B=J^(2^4)) (ed:B.den=e^(2^4))
-  (num:2^4*J.natDegree=524288+B.den.natDegree)
-  (sites:Finset L):
-  let U:=alphaY (C A.eta) B.num B.den
-  (U.natDegree:ℤ)≤18560 ∨ 27000≤(U.natDegree:ℤ) ∨
-   4*Mass (A.secondG B) U sites≤3*(U.natDegree:ℤ):=by
- intro U
- obtain ⟨S,a,f,dy,sep,_,bound⟩:=urb A B 4 J e jn en gd ed num sites low4 high4 32768
-   (by decide) (udv emb low4 5 (by decide) (by decide +kernel)) ucw.split4
- change S.U.natDegree=U.natDegree at dy
- change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
- by_cases small:S.U.natDegree≤18560
- ·left;omega
- right
- by_cases large:27000≤S.U.natDegree
- ·left;omega
- right
- have top:S.U.natDegree=max (64*S.e.natDegree+32) (64*a.natDegree):=f.top
- have hd:(linear emb high4).natDegree=32768:=udv emb high4 15 (by decide) (by decide +kernel)
- let M:=(34034+S.U.natDegree)/3
- have first:=f.u1E hd 1 422 1266 3 M (by omega) (.inl ⟨by omega,by omega⟩)
-    (by decide) (by decide) (by unfold M;omega) (by decide)
- let B0:=(33768+45*S.U.natDegree)/64
- have second:=f.ujm sep hd (f.witness first) 422 1000 45 64 B0 (by omega)
-    (by unfold M;omega) (by unfold B0;omega) (by decide) (by decide)
-    (by unfold B0;omega) (by decide)
- have pay:=bound B0 second
- unfold B0 at pay
- omega
 end
 end ProximityPrize.SubmissionBinaryLower.ucG

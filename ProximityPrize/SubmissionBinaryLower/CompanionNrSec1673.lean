@@ -377,8 +377,6 @@ private abbrev JEx:=(jI 534412 0x822008cc1b202c13c52c4ccbdff53e1479f)
 private abbrev JEy:=(jI 1070738 0x78478079028b1022fe4718be1dc0dc0c0097c22f8a507317bfe2ed7939de411c)
 set_option maxRecDepth 19000
 private def bKC:=tree85 WD (fun i=>[JA,JB,JC,JD,JE,JF,JI,JJ,JK,JL,JM,JN,JO,JP,JR,JS,JT,JU,JV,JW,JX,JY,JZ,Ja,Jb,Jd,Jf,Jg,Ji,Jj,Jl,Jm,Jn,Jo,Jp,Jr,Js,Jw,Jx,Jy,Jz,J0,J1,J3,J4,J5,J9,JAA,JAB,JAC,JAG,Jq,JAE,JAH,JAL,JAM,JAP,JAQ,JAR,JAS,JAT,JAU,JAV,JAI,JAW,JAY,JAZ,JAa,JAb,J8,JAK,JAc,JAd,JAe,JAf,JAJ,JAg,JAh,JAi,JAO,JAj,JAk,JAl,JAm,JAn,JAo,JAp,JAq,JAr,JAs,JAu,JAw,JAx,JAy,JAz,JA0,JA1,JA2,JA3,JA4,JA5,JAF,JA6,JA7,JA8,JA9,JBA,JBG,JBK,JBL,JBM,JBH,JBN,JBO,JBP,JBQ,JBJ,JBR,JBS,JBT,JBU,JBV,JBW,JBX,JBY,JBa,JBb,JBc,JBd,JBe,JBi,JBj,JBk,JBm,JBn,JBo,JBp,JQ,JBq,JBr,JBs,JBt,JBv,JBw,JBx,JBy,JBz,JB0,JB1,JB2,Ju,Jh,JB3,JB4,JB5,JB6,JB7,JB8,JB9,JCA,JCB,JCC,JCD,JCE,JCF,JCG,JCH,JCI,JCJ,JCK,JCL,JCM,JCN,JCO,JCP,JCQ,JCR,JCS,JCT,JCU,JCV,JCX,JCY,JCZ,JBl,JCa,JAt,JCb,JCc,JCW,JBh,JCd,JCe,JCf,JCg,JCh,JCi,JCj,JCk,JCl,JCn,JCm,JCo,JCp,JAv,JBu,JCq,JCr,JCs,JCt,JCu,JCv,JCw,JG,JH,JCx,JCy,JCz,JC0,JC1,JC2,JC3,JC4,JC7,JC9,JDA,JDB,JDC,JDD,JDE,JDF,JDG,JDH,JC8,JDI,JDJ,JDK,JDL,JDP,JDQ,JDM,JDR,JDS,JDT,JDU,JDV,JDW,JDX,JDY,JDZ,JDb,JDc,JDd,JDe,JC5,JDf,JDg,JDh,JDi,JDj,JDk,JDl,JDm,JDn,JDo,JDp,JDq,JDr,JDt,JDu,JDv,JDs,JDw,JDy,JDx,JDz,JD0,JD1,JD2,JD3,JD4,JD7,JD5,JD8,JD9,JEA,JEB,JEC,JED,JEE,JEF,JEG,JEH,JEI,JEJ,J7,JEK,JEL,JEO,JEM,JEP,JEQ,JER,JES,JET,JEU,JEV,JEW,JEX,JEY,JEZ,JEa,JEb,JEc,JEd,JEe,JEf,JEh,JEi,JEk,JEl,JEm,JEn,JEj,JBI,JEo,JEg,JEp,JEq,JEr,JEs,JBZ,JBf,JBg,JEt,JEu,JEv,JEw,JEx,JEy].getD i JA) (fun i=>[((fun t=>jI (t%268435456) (t >>> 28))),(mAF),(mCT),(mAH),(mS),(mCJ),(mAB),(mA2),(mA9),(mBS),(mAT),(mAy),(mAW),(mCA),(mCE),(mAV),(mA),(mAp),(WS 13 5),(mA4),(mBz),(mA6),(mCF),(mBy),(mQ),(mBv),(mA8),(mA7),(mCI),(mF),(mCK),(mAD),(mCC),(mCP),(mA1)].getD i ((fun t=>jI (t%268435456) (t >>> 28)))) ((fun t=>jI (t%268435456) (t >>> 28))) 8 9 6
-private theorem _c1_42f3 (c1 c2 x : ℤ) (h : c1 + 1 = c2) : 0 ≤ c1 - x ∨ 0 ≤ x - c2 := by omega
-
 set_option maxHeartbeats 280000000 in
 private theorem uDxf {k l s a d o z i b yy R H T v g e m π₀ xr yr uu zz y g₁ zd P rA rB rC mc Pay deepRem:ℤ}
  (M:0 ≤  i)
@@ -534,6 +532,8 @@ private theorem uDxf {k l s a d o z i b yy R H T v g e m π₀ xr yr uu zz y g�
 
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w fee:ℤ}
 set_option maxHeartbeats 21000000 in
+private theorem _c1_42f3 (c1 c2 x : ℤ) (h : c1 + 1 = c2) : 0 ≤ c1 - x ∨ 0 ≤ x - c2 := by omega
+
 theorem uDB0 (r:Cell .nr o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .nr k l s a d o i b yy P R H T v)
  (red72:g₁=0∨zd=0) (sec72:(g₁-zd)%2=0 ∧ g₁%2=0)
  (rootLoc:(R-T)%32=0)

@@ -674,6 +674,36 @@ theorem uCjf {x0 x1 x2 x3 x4 x5:ℤ}
   jVrF
   (s 0 1 3 0x7)
   ⟨r0,⟨r1,r2⟩⟩ (by decide +kernel)
+private theorem om275 {a0 a1:ℤ} :bZAN (((a0-a1)/4)):=by omega
+private theorem om380 {a0 a1:ℤ} :bZDg (((a0-a1)/4)):=by omega
+private theorem om450 {a0 a1:ℤ} :bZBK (((a0-a1)/8)):=by omega
+private theorem om552 {a0 a1:ℤ} :bZDA (((a0-a1)/4)):=by omega
+private theorem om553 {a0 a1:ℤ} :bZDA (((a0-a1)/8)):=by omega
+private theorem om554 {a0 a1:ℤ} :bZEq (((a0-a1)/8)):=by omega
+private theorem om650 {a0:ℤ} :bZGD (((a0)/4)):=by omega
+private theorem om653 {a0 a1 a2 a3 a4:ℤ} (h:(((((((2*a0)-a1)+a2)+a3)+(6*0))+a4)≥0)):0≤2*a0+(-1)*a1+a2+a3+a4:=by omega
+private theorem om654 {a0 a1 a2:ℤ} (h:((((((3*a0)+(2*a1))-(4*(a1%2)))+(12*0))+(2*a2))≥0)):0≤3*a0+(-2)*a1+8*(((a1)/2))+2*a2:=by omega
+private theorem om655 {a0 a1 a2 a3:ℤ} (h:(((((((4*a0)-(1*a1))+(2*a2))-(1*(a2%2)))+(13*0))+(2*a3))≥0)):0≤4*a0+(-1)*a1+a2+2*(((a2)/2))+2*a3:=by omega
+private theorem om656 {a0 a1 a2:ℤ} (h:(((a0+a1)-((a0-a1)%8))≤a2)):0≤(-2)*a1+(-8)*(((a0-a1)/8))+a2:=by omega
+private theorem om658 {a0:ℤ} :bZO4 a0:=by omega
+private theorem om660 {a0:ℤ} :bZG7 (((1+a0)/2)):=by omega
+private theorem om662 {a0:ℤ} :bZP8 a0:=by omega
+private theorem om663 {a0:ℤ} :bZO5 a0:=by omega
+private theorem om664 {a0:ℤ} :bZQA a0:=by omega
+private theorem om665 {a0 a1:ℤ} :bZMz a0 a1 (((a0-a1)/8)):=by omega
+private theorem om667 {a0 a1:ℤ} :bZGs (((a0-a1)/4)):=by omega
+private theorem om668 {a0:ℤ} :bZQJ a0:=by omega
+private theorem om669 {a0:ℤ} :(0≤72+(-1)*a0∨0≤-73+a0):=by omega
+private theorem om670 {a0:ℤ} :bZPk a0:=by omega
+private theorem om671 {a0 a1:ℤ} :bZFf (((a0-a1)/8)):=by omega
+private theorem om672 {a0 a1:ℤ} :bZOo a0 a1 (((a0-a1)/8)):=by omega
+private theorem om673 {a0 a1:ℤ} :bZFQ (((a0-a1)/8)):=by omega
+private theorem om674 {a0:ℤ} :(0≤229+(-1)*a0∨0≤-230+a0):=by omega
+private theorem om675 {a0:ℤ} :bZQK a0:=by omega
+private theorem om676 {a0 a1:ℤ} :bZGd (((a0-a1)/4)):=by omega
+private theorem om677 {a0 a1:ℤ} :bZFb (((a0-a1)/8)):=by omega
+private theorem om679 {a0:ℤ} :bZQM a0:=by omega
+private theorem om680 {a0:ℤ} :(0≤99+(-1)*a0∨0≤-100+a0):=by omega
 theorem uBcK {zF zH zQ zR zT zU zX zY zZz za zb zd ze zg zg1 zh zi zk zl zm zo zs zth zv zy zyy zzd:ℤ} (st:uev ze zi zb zH)
  (r4:(((zm>0)∧(((za+ze)-zi)<zm))→(((((za+ze)-zi)-zm)%2)=0)))
  (r5:(za≥0))

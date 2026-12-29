@@ -151,7 +151,7 @@ theorem uBc1 (c:T3Cert) (hchk:uAD6 c=true)
   have hde:dStarEff=c.dStar-1:=by dsimp[dStarEff];simp[hm3]
   clear * - hmod hde;omega
  simp only[Bool.and_eq_true] at hchk
- rcases hchk with ⟨⟨⟨⟨hslopeA,hslopeB⟩,hpt⟩,⟨⟨⟨hep0,hep1⟩,hep2⟩,hep3⟩⟩,hcap⟩
+ rcases hchk with ⟨⟨⟨⟨hslopeA,hslopeB⟩,hpt⟩,⟨hepLoPair,hepHiPair⟩⟩,hcap⟩
  have hrk_eq: ∀ k0:ℕ,(c.vx:ℚ)*((ujd 2 c.m c.s k0:ℚ)/(mDen:ℚ)) =
    (c.vx:ℚ)*rankDiffQ 2 c.m c.s k0:=by as_aux_lemma =>
   intro k0
@@ -204,38 +204,8 @@ theorem uBc1 (c:T3Cert) (hchk:uAD6 c=true)
     ·by_cases hv:c.vh11=0<;>simp[hp,hv]
     ·simp[hp]
    rw[hrh_eq,hh11_eq]; ac_rfl
-  have hNat:c.vx*rkN+h1*mDenNat≤c.unNum.toNat+subTot*mDenNat:=by
-   have hk_ok:=(uARf _ _).mp hpt k0 (by clear * - hk0;omega)
-   set h1U:ℕ:=c.ua-max (min c.vg c.vh1*(2*k0-1)) (min c.vg (c.vh1+c.vh2)*(2*k0-2))
-   by_cases hU:Nat.ble (c.vx*rkN+h1U*mDenNat) c.unNum.toNat=true
-   ·have hleU:c.vx*rkN+h1U*mDenNat≤c.unNum.toNat:=Nat.ble_eq.mp hU
-    have hh1_le:h1≤h1U:=uCNK c.ua c.vg c.vh1 c.vh2 k0 rr0 hrr0
-    have hm:=Nat.mul_le_mul_right mDenNat hh1_le
-    clear * - hleU hm;omega
-   ·rw[if_neg hU] at hk_ok
-    have hrr_ok:=(uARf _ _).mp hk_ok rr0 (by clear * - hrr0;omega)
-    by_cases hB:Nat.ble (c.vx*rkN+h1*mDenNat) (c.unNum.toNat+baseSub*mDenNat)=true
-    ·have hleB:c.vx*rkN+h1*mDenNat≤c.unNum.toNat+baseSub*mDenNat:=Nat.ble_eq.mp hB
-     have hsub_le:baseSub≤subTot:=by clear * - hbase_eq;omega
-     have hm:=Nat.mul_le_mul_right mDenNat hsub_le
-     clear * - hleB hm;omega
-    ·simp only[← Bool.and_eq_true] at hrr_ok
-     rw[if_neg hB] at hrr_ok
-     by_cases hRf:(c.hasDStar && (c.vrf0 != 0))=true
-     ·rw[if_pos hRf] at hrr_ok
-      have hds:c.hasDStar=true:=by simp at hRf;exact hRf.1
-      have hrf0_eq:(if Nat.ble (dStarEff+3) k0 then 2*c.dg*k0+dStarEff*rr0-dStarEff*c.dg
-        else uja c.mode c.dg dStarEff k0 rr0)=uja c.mode c.dg dStarEff k0 rr0:=by
-       by_cases hge:Nat.ble (dStarEff+3) k0=true
-       ·rw[if_pos hge]
-        exact (uAXg c.mode c.dg dStarEff k0 rr0 hdg_pos (hds_pos hds) hdg_even hds_even (Nat.ble_eq.mp hge)).symm
-       ·rw[if_neg hge]
-      rw[hrf0_eq] at hrr_ok
-      have hleR:=Nat.ble_eq.mp hrr_ok
-      have htot_eq:baseSub+c.vrf0*uja c.mode c.dg dStarEff k0 rr0=subTot:=by
-       rw[← hbase_eq,if_pos hds]
-      rwa [htot_eq] at hleR
-     ·rw[if_neg hRf] at hrr_ok;cases hrr_ok
+  have hNat:c.vx*rkN+h1*mDenNat≤c.unNum.toNat+subTot*mDenNat:=
+   ptOkFast_sound c hdg_pos hds_pos hdg_even hpt k0 hk0 rr0 hrr0
   have hZ:((c.vx:ℤ)*ujd 2 c.m c.s k0 +
     (max (0:ℤ) ((c.ua:ℤ)-(c.vg:ℤ)*(rr0:ℤ) -
       (c.vh1:ℤ)*((2*k0-1-rr0:ℕ):ℤ)-(c.vh2:ℤ)*((2*k0-2-rr0:ℕ):ℤ)) -
@@ -777,6 +747,12 @@ theorem uBc1 (c:T3Cert) (hchk:uAD6 c=true)
    rw[h2,le_div_iff₀ (by positivity)];linarith only[hQ]
  have hprLo:=hcgPair_eq c.cLoNum c.cLoDen hcLoD
  have hprHi:=hcgPair_eq c.cHiNum c.cHiDen hcHiD
+ have hδD_or:c.m=0∨0<c.δDen:=by
+  by_cases hm0:c.m=0
+  ·exact Or.inl hm0
+  ·refine Or.inr ?_;by_contra h;simp[hm0,show c.δDen=0 by omega] at h6
+ have ⟨hep0,hep1⟩:=uAAAPair_sound c c.cLoNum c.cLoDen _ _ hcLoD hprLo.1 hδD_or hepLoPair
+ have ⟨hep2,hep3⟩:=uAAAPair_sound c c.cHiNum c.cHiDen _ _ hcHiD hprHi.1 hδD_or hepHiPair
  have hC0:=hL_corner c.cLoNum c.cLoDen c.dg 1 hcLoD (by norm_num) hep0
  have hC1:=hL_corner c.cLoNum c.cLoDen _ _ hcLoD hprLo.1 hep1
  have hC2:=hL_corner c.cHiNum c.cHiDen c.dg 1 hcHiD (by norm_num) hep2

@@ -28,16 +28,16 @@ variable {S:Finset K} {q:ℕ} {f:ubr S q}
 theorem Hard.uBUs (hard:f.Hard) (wide:f.Wider) (hs:S.Nonempty)
   (stable:∃den:ℕ,∀z∈S,(denominator (f.a z)).natDegree=den) :
   (∃k den:ℕ,∃p:f.Bands k den 0,
-   k≤368796∧182970≤den∧(4*k+p.r.l.natDegree≤1048577+den∨16*k+p.r.l.natDegree≤3411574+7*den)∧
-    4*k+p.r.l.natDegree≤1108604+den∧k+p.r.l.natDegree≤387639)∧∀ z∈S,f.b z≠0:=by
+   k≤371107∧179091≤den∧(4*k+p.r.l.natDegree≤1048577+den∨16*k+p.r.l.natDegree≤3436485+7*den)∧
+    4*k+p.r.l.natDegree≤1115650+den∧k+p.r.l.natDegree≤390619)∧∀ z∈S,f.b z≠0:=by
  obtain ⟨den,st⟩:=stable
  obtain ⟨_,_,r,w⟩:=hard
- let k:=min (min 368796 ((1108604+den-r.l.natDegree)/4))
-    (min (max ((1048577+den-r.l.natDegree)/4) ((3411574+7*den-r.l.natDegree)/16)) (387639-r.l.natDegree))
+ let k:=min (min 371107 ((1115650+den-r.l.natDegree)/4))
+    (min (max ((1048577+den-r.l.natDegree)/4) ((3436485+7*den-r.l.natDegree)/16)) (390619-r.l.natDegree))
  have ln:r.l≠0:=right_ne_zero_of_mul (show f.H*r.l≠0 by rw[r.hl];exact ndomN)
  have hn:=congrArg natDegree r.hl
  rw[natDegree_mul f.hn ln,udu] at hn
- have wd:182970≤den:=by
+ have wd:179091≤den:=by
   obtain ⟨z,hz⟩:=hs
   rw[←st z hz]
   exact wide z hz
@@ -60,8 +60,8 @@ theorem Hard.uBUs (hard:f.Hard) (wide:f.Wider) (hs:S.Nonempty)
  refine ⟨⟨k,den,⟨r,fun z hz=>(costs z hz).1,fun z hz=>(costs z hz).2.1,
    fun z hz=>(costs z hz).2.2,fun z hz=>le_of_eq (st z hz).symm,
    fun z _=>Nat.zero_le _,fun _=>r.ld⟩,?_⟩,fun z h=>(w z h).1⟩
- change _∧_∧(4*k+r.l.natDegree≤1048577+den∨16*k+r.l.natDegree≤3411574+7*den)∧
-    4*k+r.l.natDegree≤1108604+den∧k+r.l.natDegree≤387639
+ change _∧_∧(4*k+r.l.natDegree≤1048577+den∨16*k+r.l.natDegree≤3436485+7*den)∧
+    4*k+r.l.natDegree≤1115650+den∧k+r.l.natDegree≤390619
  have:=r.ld
  unfold k
  omega
@@ -781,9 +781,9 @@ theorem uBj0 (κ P t V e n:K[X]) (kd:κ.natDegree≤0)
  omega
 theorem msg_bound (t B H N y h zz:K[X])
   (m1:H^2∣zz+(H*B*y).derivative) (e:N=t*y+H*h)
-  (td:t.natDegree+2*(2097152-H.natDegree)≤676306) (bd:B.natDegree≤368796)
-  (hd:1995105≤ H.natDegree) (hu:H.natDegree≤2097152)
-  (nd:N.natDegree+2*(2097152-H.natDegree)≤1724880) (zd:zz.natDegree+(2097152-H.natDegree)≤3514520)
+  (td:t.natDegree+2*(2097152-H.natDegree)≤676306) (bd:B.natDegree≤371107)
+  (hd:1991711≤ H.natDegree) (hu:H.natDegree≤2097152)
+  (nd:N.natDegree+2*(2097152-H.natDegree)≤1724880) (zd:zz.natDegree+(2097152-H.natDegree)≤3516831)
   (zflat:zz.derivative=0) :
   ∃R:K[X],R.derivative=0∧H^2*R=t^2*zz+(H*B*t*N).derivative∧t∣R+t.derivative*B*h ∧
    (R≠0 → R.natDegree+(2097152-H.natDegree)+147≤ t.natDegree):=by

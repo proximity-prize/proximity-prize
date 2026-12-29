@@ -232,16 +232,16 @@ theorem uCWH [Infinite L] {r:L[X]} (E:ChartEvents r 0) (y:L) (k m:ℕ)
    intro mm q
    have vu:V=U:=by simp[V,mm]
    rw[vu] at q ⊢
-   refine ⟨by simp[a,b,mm,show ¬ U.card≤1 by omega],?_⟩
+   refine ⟨by simp[a,b,mm,show ¬ U.card≤1 by lia],?_⟩
    intro z hz
    obtain ⟨P,py,pz,pr⟩:=rich mm q z hz
-   exact ⟨P,py,pz,by rw[(rwds P).1];omega⟩
+   exact ⟨P,py,pz,by rw[(rwds P).1];lia⟩
   refine (Deck.tip_spend E y m first second d c keys wts a V b ha hb hx).trans ?_
   apply Nat.add_le_add_left
-  have choices:(k=0∧m=0)∨(k=1∧m=1)∨(k=1∧m=2):=by omega
+  have choices:(k=0∧m=0)∨(k=1∧m=1)∨(k=1∧m=2):=by lia
   by_cases unn:[y]∈d.keys <;>
    rcases choices with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;>
-   norm_num[V,a,b,unn] <;> (try split_ifs) <;> omega
+   norm_num[V,a,b,unn] <;> (try split_ifs) <;> lia
  ·intro h1
   have big:10000<Tip52.weight d [y]:=by exact lt_of_not_ge (fun h=>sm ⟨h1,h⟩)
   have unn:[y]∈d.keys:=by
@@ -251,7 +251,7 @@ theorem uCWH [Infinite L] {r:L[X]} (E:ChartEvents r 0) (y:L) (k m:ℕ)
   have hu0:d.wt [y]=10000*u:=wts _ hu
   simp only[Tip52.weight,if_pos unn] at big
   simp only[Deck.overlay,Deck.tip,Finset.mem_insert,true_or,↓reduceIte,if_pos unn]
-  unfold a;split_ifs<;>omega
+  unfold a;split_ifs<;>lia
  ·intro P sl
   have z:=Deck.tip_earn y a V b ha hb P
   obtain ⟨earn,count⟩:=rwds P
@@ -264,7 +264,7 @@ theorem uCWH [Infinite L] {r:L[X]} (E:ChartEvents r 0) (y:L) (k m:ℕ)
    ·have mem:P.coeff 1∈V:=by simpa [V,j] using sl j h
     simp only[h,mem,true_and,if_true]
     unfold a b
-    split_ifs<;>omega
+    split_ifs<;>lia
   ·simp[h]
 end
 section
@@ -668,8 +668,8 @@ private theorem sep47 (p:Q) (ip:Irreducible p):∃ k j,¬p∣(g.F.coeff k).coeff
  have l:=natDegree_mul_le (p:=(C (C p):CP)) (q:=r)
  rw[ht,natDegree_C,natDegree_eq_zero_of_isUnit ur] at l
  exact (by omega)
-theorem uAp6 (cap:g.WF≤5665389) (k j:ℕ) :
-  ((g.F.coeff k).coeff j).natDegree≤5665389∧seedDegree ((g.F.coeff k).coeff j)≤1811:=by
+theorem uAp6 (cap:g.WF≤5667430) (k j:ℕ) :
+  ((g.F.coeff k).coeff j).natDegree≤5667430∧seedDegree ((g.F.coeff k).coeff j)≤1811:=by
  let r:=(g.F.coeff k).coeff j
  constructor
  ·by_cases eq:r=0
@@ -693,7 +693,7 @@ noncomputable def spec47 (z:K):K[X] →+* L:=ι.comp (evalRingHom z)
 noncomputable def bad47 (z:K) (v:L):Prop :=
  ∀ k j:ℕ,(((g.F.coeff k).coeff j).map (spec47 z)).eval v=0
 private def Guard (p:Q):Prop := ∃b:K[X],b≠0 ∧
- b.natDegree≤5665389*seedDegree p+p.natDegree*1811 ∧
+ b.natDegree≤5667430*seedDegree p+p.natDegree*1811 ∧
  ∀ (z:K) (v:L),(p.map (spec47 z))≠0 → (p.map (spec47 z)).eval v=0 → bad47 g z v → b.eval z=0
 private theorem uAZs (p:Q) (dp:p.natDegree=0):Guard g p:=by
  refine ⟨1,one_ne_zero,by simp,?_⟩
@@ -702,7 +702,7 @@ private theorem uAZs (p:Q) (dp:p.natDegree=0):Guard g p:=by
  have he:=eq_C_of_natDegree_eq_zero (Nat.eq_zero_of_le_zero (de.trans dp.le))
  rw[he,eval_C] at ev
  exact (nz (he.trans (by rw[ev,C_0]))).elim
-private theorem uBUX (cap:g.WF≤5665389) (p:Q) (ip:Irreducible p):Guard g p:=by
+private theorem uBUX (cap:g.WF≤5667430) (p:Q) (ip:Irreducible p):Guard g p:=by
  by_cases dz:p.natDegree=0
  ·exact uAZs g p dz
  obtain ⟨k,j,nd⟩:=sep47 g p ip
@@ -720,7 +720,7 @@ private theorem uBUX (cap:g.WF≤5665389) (p:Q) (ip:Irreducible p):Guard g p:=by
    (by omega) ev (all k j)
   rw[resultant_map_map] at h
   exact ι.injective (h.trans (map_zero ι).symm)
-private theorem uBUW (cap:g.WF≤5665389) (p:Q):Guard g p:=by
+private theorem uBUW (cap:g.WF≤5667430) (p:Q):Guard g p:=by
  induction p using WfDvdMonoid.induction_on_irreducible with
  | zero => exact uAZs g 0 natDegree_zero
  | unit u hu => exact uAZs g u (natDegree_eq_zero_of_isUnit hu)
@@ -738,7 +738,7 @@ private theorem uBUW (cap:g.WF≤5665389) (p:Q):Guard g p:=by
     (fun e => mul_eq_zero_of_right _ (az z v nz.2 e all))
 def Clean (z:K):Prop :=
  (∀v:L,¬bad47 g z v)∧wdeg wY (ubu g.F z)=g.WF
-theorem uAak (l:5242874≤ g.WF) (cap:g.WF≤5665389) :
+theorem uAak (l:5242874≤ g.WF) (cap:g.WF≤5667430) :
   ∃A:Finset K,A.card≤21000000000∧∀z:K,z∉A→ Clean g z:=by
  classical
  have hw:=(ug4 _ _ _).mp g.fw.le
@@ -1199,8 +1199,8 @@ def Tier (s:ℤ) (B:ℕ):Prop:=
  (s=452∧93000000000000000≤ B) ∨
  (s=397∧66000000000000000≤ B)
 theorem high {budget:ℕ} (f:I→ J→ℤ)
-  (top:∀i∈S,uc3.gram Q f i i≤(budget:ℤ)*1000000000000-1000000000000)
-  (pair:∀i∈S,∀j∈S,i≠j→ uc3.gram Q f i j≤-1000000000000):
+  (top:∀i∈S,uc3.gram Q f i i≤(budget:ℤ)*10000000000000000-10000000000000000)
+  (pair:∀i∈S,∀j∈S,i≠j→ uc3.gram Q f i j≤-10000000000000000):
   S.card≤budget:=by
  let G:=uc3.gram Q f
  have pos:0≤∑i∈S,∑j∈S,G i j:=by
@@ -1212,9 +1212,9 @@ theorem high {budget:ℕ} (f:I→ J→ℤ)
     rw[Finset.sum_comm]
     exact Finset.sum_congr rfl fun _ _=>Finset.sum_comm
  have ub (i:I) (hi:i∈S):
-   (∑j∈S,G i j)≤(budget:ℤ)*1000000000000-(S.card:ℤ)*1000000000000:=by
+   (∑j∈S,G i j)≤(budget:ℤ)*10000000000000000-(S.card:ℤ)*10000000000000000:=by
   calc
-   _ ≤ ∑j∈S,((if i=j then (budget:ℤ)*1000000000000 else 0)-1000000000000:ℤ):=by
+   _ ≤ ∑j∈S,((if i=j then (budget:ℤ)*10000000000000000 else 0)-10000000000000000:ℤ):=by
     refine Finset.sum_le_sum fun j hj=>?_
     split_ifs with h
     ·subst j
@@ -1298,12 +1298,12 @@ noncomputable abbrev err (D:ubN) := ∑i,exceptional D i
 def uBSW (D:ubN):Prop:=
  ((∃s:ubh D,ubQ.uqd s) ∨
   2097163+11*(D.n3:ℤ)≤7*((D.W_F:ℤ)-5242874)+8*((D.n0:ℤ)+D.n1)) ∧
- 1000*(H D+4*(D.n0+D.n1))+1000*D.n0≤4515000000+2680*(D.n0+D.n1+D.n3)
+ 1000*(H D+4*(D.n0+D.n1))+1000*D.n0≤4514840000+2680*(D.n0+D.n1+D.n3)
 structure Area (D:ubN):Prop where
- low:D.n0+D.n1≤102047
- high:D.n3≤44037
- exc:D.n0+D.n1+D.n3≤102047
- cap:H D≤4563096
+ low:D.n0+D.n1≤105441
+ high:D.n3≤45508
+ exc:D.n0+D.n1+D.n3≤105441
+ cap:H D≤4565407
  ok:uBSW D
 theorem flag_sum (p:I→ Prop) [DecidablePred p]:(∑i,flag (p i))=(Finset.univ.filter p).card:=by
  rw[Finset.card_filter]
@@ -1835,13 +1835,13 @@ theorem size (f:I→J→ℝ) (T:Finset J) (sub:T⊆Q) (count:T.card≤N)
  linarith only[hd,mul_le_mul_of_nonneg_left hu (Nat.cast_nonneg (α:=ℝ) N),c]
 /- Rescaling follows Light47.scale in gunjoh001’s PR844, with variable upper diagonal. -/
 theorem scale (f:I→ J→ℤ) (T:Finset J) (sub:T⊆Q) (count:T.card≤N)
-  (D s M:ℤ) (B:ℕ) {a b p:ℝ} (hl:level B ((D:ℝ)/10000000000) ((s:ℝ)/10000000000) ((M:ℝ)/10000000000) a b p N)
+  (D s M:ℤ) (B:ℕ) {a b p:ℝ} (hl:level B ((D:ℝ)/100000000000000) ((s:ℝ)/100000000000000) ((M:ℝ)/100000000000000) a b p N)
   (diag:∀i∈S,D≤ uc3.gram T f i i)
   (top:∀i∈S,uc3.gram Q f i i≤M)
   (pair:∀i∈S,∀j∈S,i≠j→ uc3.gram Q f i j≤ s) :
   S.card≤ B:=by
  let c (i:I):=Real.sqrt ((D:ℝ)/(uc3.gram T f i i:ℝ))
- let p (i:I) (j:J):=c i*(f i j:ℝ)/100000
+ let p (i:I) (j:J):=c i*(f i j:ℝ)/10000000
  have pos (i:I) (hi:i∈S):0<(uc3.gram T f i i:ℝ):=by
   have d:0<(D:ℝ):=by linarith only[hl.1]
   have b:(D:ℝ)≤(uc3.gram T f i i:ℝ):=by exact_mod_cast diag i hi
@@ -1852,14 +1852,14 @@ theorem scale (f:I→ J→ℤ) (T:Finset J) (sub:T⊆Q) (count:T.card≤N)
   exact_mod_cast diag i hi
  have nonneg (i:I):0≤ c i:=Real.sqrt_nonneg _
  have eq (R:Finset J) (i j:I) :
-   dot R p i j=c i*c j*(uc3.gram R f i j:ℝ)/10000000000:=by
+   dot R p i j=c i*c j*(uc3.gram R f i j:ℝ)/100000000000000:=by
   unfold dot p uc3.gram
   push_cast
   rw[Finset.mul_sum,Finset.sum_div]
   exact Finset.sum_congr rfl fun k _=>by ring
  have scaled (x m:ℝ) (i j:I) (hi:i∈S) (hj:j∈S) (mn:0≤ m)
-   (xm:x≤ m*10000000000):c i*c j*x/10000000000≤ m:=by
-  rw[div_le_iff₀ (by norm_num:(0:ℝ)<10000000000)]
+   (xm:x≤ m*100000000000000):c i*c j*x/100000000000000≤ m:=by
+  rw[div_le_iff₀ (by norm_num:(0:ℝ)<100000000000000)]
   exact (mul_le_mul_of_nonneg_left xm (mul_nonneg (nonneg i) (nonneg j))).trans
    (mul_le_of_le_one_left (by positivity)
     ((mul_le_of_le_one_left (nonneg j) (le i hi)).trans (le j hj)))
@@ -1873,12 +1873,12 @@ theorem scale (f:I→ J→ℤ) (T:Finset J) (sub:T⊆Q) (count:T.card≤N)
  ·intro i hi
   rw[eq]
   apply scaled _ _ _ _ hi hi hl.2.2.1
-  rw[div_mul_cancel₀ _ (by norm_num:(10000000000:ℝ)≠0)]
+  rw[div_mul_cancel₀ _ (by norm_num:(100000000000000:ℝ)≠0)]
   exact_mod_cast top i hi
  ·intro i hi j hj ne
   rw[eq]
   apply scaled _ _ _ _ hi hj hl.2.1
-  rw[div_mul_cancel₀ _ (by norm_num:(10000000000:ℝ)≠0)]
+  rw[div_mul_cancel₀ _ (by norm_num:(100000000000000:ℝ)≠0)]
   exact_mod_cast pair i hi j hj ne
 end
 end umd
@@ -1887,17 +1887,17 @@ namespace ProximityPrize.SubmissionBinaryLower.ucD.uc3
 set_option maxHeartbeats 1950000
 set_option maxRecDepth 5500
 def uAQm (a:ℤ) (B:ℕ) (lo:ℤ):Prop:=
- ∀z:ℤ,lo≤z → z≤102047 →
-  ∃ (N:ℕ),2097152≤(N:ℤ)+z ∧ ∃ (s d m e:ℤ) (x y p:ℝ),m≤790000∧s≤516∧2*d+z≤871000 ∧
+ ∀z:ℤ,lo≤z → z≤105441 →
+  ∃ (N:ℕ),2097152≤(N:ℤ)+z ∧ ∃ (s d m e:ℤ) (x y p:ℝ),m≤800000∧s≤516∧2*d+z≤871000 ∧
    512625000+1000*s+2680*z≤m*1000∧10000*s≤10000*e+7*z ∧
    ((if z≤7707 ∧ 4*a≤132000 then 440000 else 430000):ℤ)-a-z≤1000*s ∧
-   umd.level (B-7901) d e m x y p N
+   umd.level (B-8001) d e m x y p N
 def u1b (a:ℤ) (B:ℕ):Prop:=
- 59000000000≤B∧∀z:ℤ,0≤z → 4*a≤1000*z → z≤102047 →
-  ∃ (N:ℕ),2097152≤(N:ℤ)+z ∧ ∃ (s d m e:ℤ) (x y p:ℝ),m≤790000∧s≤516∧2*d+z≤871000 ∧
+ 59000000000≤B∧∀z:ℤ,0≤z → 4*a≤1000*z → z≤105441 →
+  ∃ (N:ℕ),2097152≤(N:ℤ)+z ∧ ∃ (s d m e:ℤ) (x y p:ℝ),m≤800000∧s≤516∧2*d+z≤871000 ∧
    512625000+1000*s+2680*z≤m*1000∧10000*s≤10000*e+7*z ∧
    ((if z≤7707 ∧ 4*a≤132000 then 440000 else 430000):ℤ)-a-z≤1000*s ∧
-   umd.level (B-7901) d e m x y p N
+   umd.level (B-8001) d e m x y p N
 def uxU (a:ℤ) (l c:ℕ):Prop:=
  4*l≤c+300∧2*l≤c∧4*a≤1000*(c:ℤ) ∧
  8100000*(l:ℤ)+10000*a≤2420250*(c:ℤ) ∧
@@ -1907,7 +1907,7 @@ def uBRB (l c B:ℕ):Prop:=
 private theorem uACG {a:ℤ} {B:ℕ} (lo:ℤ) (b:59000000000≤B)
   (h:lo=0∨1000*(lo-1)<4*a) (t:uAQm a B lo):u1b a B:=
  ⟨b,fun z zn za zu=>t z (by omega) zu⟩
-private theorem end54 {a:ℤ} {B:ℕ}:uAQm a B 102048:=by
+private theorem end54 {a:ℤ} {B:ℕ}:uAQm a B 105442:=by
  intro z l u
  omega
 private def uArh (N:ℕ) (a:ℤ) (B:ℕ) (lo hi s d m e x y p:ℤ):Bool :=
@@ -1915,12 +1915,12 @@ private def uArh (N:ℕ) (a:ℤ) (B:ℕ) (lo hi s d m e x y p:ℤ):Bool :=
  let c3:=x^2+2*y-2*x*e+p
  let c2:=2*x*y-e*(x^2+2*y)+p*c4
  let c1:=y^2-2*x*y*e+p*c3
- decide (2097152≤(N:ℤ)+lo∧m≤790000∧s≤516∧2*d+hi≤871000 ∧
+ decide (2097152≤(N:ℤ)+lo∧m≤800000∧s≤516∧2*d+hi≤871000 ∧
   512625000+1000*s+2680*hi≤m*1000∧10000*s≤10000*e+7*lo ∧
   ((if lo≤7707 ∧ 4*a≤132000 then 440000 else 430000):ℤ)-a-lo≤1000*s ∧
   0<d∧0≤e∧0≤m∧0≤x∧0≤y∧((N:ℤ)+2)*p≤3*d^2 ∧
   0≤c4∧0≤c3∧0≤c2∧0≤c1 ∧
-  (N:ℤ)*(m*(m^2+x*m+y)^2)<((B-7901:ℕ):ℤ)*(c2*d^2-(N:ℤ)*e*y^2))
+  (N:ℤ)*(m*(m^2+x*m+y)^2)<((B-8001:ℕ):ℤ)*(c2*d^2-(N:ℤ)*e*y^2))
 private theorem step54 {a:ℤ} {B:ℕ} {lo:ℤ} (N:ℕ) (hi s d m e x y p:ℤ)
   (v:uArh N a B lo hi s d m e x y p=true) (t:uAQm a B (hi+1)):uAQm a B lo:=by
  intro z hz zu
@@ -1973,7 +1973,8 @@ theorem uAmr:u1b (-23779) 12000000000000000:=by
  refine step54 2021612 79202 379 395899 725266 327 1721 330510 232590 (by decide +kernel) ?_
  refine step54 2017949 84624 375 393188 739793 320 1897 377547 229832 (by decide +kernel) ?_
  refine step54 2012527 92322 370 389339 760418 311 2183 453376 225961 (by decide +kernel) ?_
- refine step54 2004829 102047 362 384476 786473 298 2907 645533 221198 (by decide +kernel) ?_
+ refine step54 2004829 105119 362 382940 794706 298 2775 607986 219434 (by decide +kernel) ?_
+ refine step54 1992032 105441 349 382779 795556 276 15429 4038214 220658 (by decide +kernel) ?_
  exact end54
 theorem uBPJ:u1b (0) 8000000000000000:=by
  refine uACG 0 (by decide) (by decide) ?_
@@ -1995,7 +1996,7 @@ theorem uBPJ:u1b (0) 8000000000000000:=by
  refine step54 2035215 67216 369 401892 693133 326 1918 387555 238083 (by decide +kernel) ?_
  refine step54 2029935 75384 363 397808 715018 316 2243 475400 233876 (by decide +kernel) ?_
  refine step54 2021767 87887 355 391556 748518 303 2866 641449 227497 (by decide +kernel) ?_
- refine step54 2009264 102047 343 384476 786454 282 6938 1736463 220710 (by decide +kernel) ?_
+ refine step54 2009264 105441 343 382779 795550 282 6200 1530329 218766 (by decide +kernel) ?_
  exact end54
 theorem uDim:u1b (16329) 6300000000000000:=by
  refine uACG 66 (by decide) (by decide) ?_
@@ -2011,7 +2012,7 @@ theorem uDim:u1b (16329) 6300000000000000:=by
  refine step54 2045483 58998 363 406001 671103 327 1995 411061 241757 (by decide +kernel) ?_
  refine step54 2038153 69902 355 400549 700318 314 2479 542753 236154 (by decide +kernel) ?_
  refine step54 2027249 88896 344 391052 751211 296 3649 854483 226299 (by decide +kernel) ?_
- refine step54 2008255 102047 325 384476 786436 263 100000000000000000000 27987484391780543755910 220821 (by decide +kernel) ?_
+ refine step54 2008255 105441 325 382779 795532 263 100000000000000000000 27740967339660855562694 218876 (by decide +kernel) ?_
  exact end54
 theorem uDio:u1b (25644) 5064000000000000:=by
  refine uACG 103 (by decide) (by decide) ?_
@@ -2029,7 +2030,7 @@ theorem uDio:u1b (25644) 5064000000000000:=by
  refine step54 2049813 54205 358 408397 658253 325 2174 462918 244102 (by decide +kernel) ?_
  refine step54 2042946 63778 351 403611 683902 314 2646 592199 239215 (by decide +kernel) ?_
  refine step54 2033373 82004 341 394498 732737 297 3876 922311 229611 (by decide +kernel) ?_
- refine step54 2015147 102047 323 384476 786434 266 100000000000000000000 27577195674312282406415 220065 (by decide +kernel) ?_
+ refine step54 2015147 105441 323 382779 795530 266 100000000000000000000 27334292493147625331882 218127 (by decide +kernel) ?_
  exact end54
 theorem uDin:u1b (25057) 5250000000000000:=by
  refine uACG 101 (by decide) (by decide) ?_
@@ -2045,7 +2046,7 @@ theorem uDin:u1b (25057) 5250000000000000:=by
  refine step54 2050891 53590 359 408705 656606 327 2084 437624 244342 (by decide +kernel) ?_
  refine step54 2043561 63775 352 403612 683894 315 2565 569393 239145 (by decide +kernel) ?_
  refine step54 2033376 81678 342 394661 731865 298 3723 880389 229800 (by decide +kernel) ?_
- refine step54 2015473 102047 324 384476 786435 267 100000000000000000000 27469466431470313075104 220030 (by decide +kernel) ?_
+ refine step54 2015473 105441 324 382779 795531 267 100000000000000000000 27227512142191794251480 218092 (by decide +kernel) ?_
  exact end54
 theorem uDip:u1b (39514) 3743000000000000:=by
  refine uACG 159 (by decide) (by decide) ?_
@@ -2061,7 +2062,7 @@ theorem uDip:u1b (39514) 3743000000000000:=by
  refine step54 2058569 45500 352 412750 634917 325 2344 514116 248273 (by decide +kernel) ?_
  refine step54 2051651 55319 345 407840 661225 314 2894 666140 243218 (by decide +kernel) ?_
  refine step54 2041832 73098 336 398951 708864 298 4256 1035329 233851 (by decide +kernel) ?_
- refine step54 2024053 102047 318 384476 786429 267 100000000000000000000 27353022811502310098675 219097 (by decide +kernel) ?_
+ refine step54 2024053 105441 318 382779 795525 267 100000000000000000000 27112094170740228347152 217167 (by decide +kernel) ?_
  exact end54
 theorem ticket54_33222:u1b (33222) 4400000000000000:=by
  refine uACG 133 (by decide) (by decide) ?_
@@ -2076,7 +2077,7 @@ theorem ticket54_33222:u1b (33222) 4400000000000000:=by
  refine step54 2054671 49304 355 410848 645115 326 2213 475525 246456 (by decide +kernel) ?_
  refine step54 2047847 59729 348 405635 673047 314 2755 624613 241042 (by decide +kernel) ?_
  refine step54 2037422 78375 338 396312 723008 297 4096 986066 231267 (by decide +kernel) ?_
- refine step54 2018776 102047 319 384476 786430 265 100000000000000000000 27631500060850884155112 219670 (by decide +kernel) ?_
+ refine step54 2018776 105441 319 382779 795526 265 100000000000000000000 27388118560040429007663 217735 (by decide +kernel) ?_
  exact end54
 theorem ticket72_52257:u1b (52257) 2627000000000000:=by
  refine uACG 210 (by decide) (by decide) ?_
@@ -2105,7 +2106,7 @@ theorem ticket72_52257:u1b (52257) 2627000000000000:=by
  refine step54 2060360 44030 341 413485 630967 316 3093 729230 248941 (by decide +kernel) ?_
  refine step54 2053121 57028 334 406986 665795 304 4153 1021453 242027 (by decide +kernel) ?_
  refine step54 2040123 90062 321 390469 754313 282 8700 2230881 224201 (by decide +kernel) ?_
- refine step54 2007089 102047 288 384476 786399 225 100000000000000000000 32733264522414413551390 220949 (by decide +kernel) ?_
+ refine step54 2007089 105441 288 382779 795495 225 100000000000000000000 32444946079137944291124 219003 (by decide +kernel) ?_
  exact end54
 theorem ticket54_46455:u1b (46455) 3400000000000000:=by
  refine uACG 186 (by decide) (by decide) ?_
@@ -2119,7 +2120,7 @@ theorem ticket54_46455:u1b (46455) 3400000000000000:=by
  refine step54 2059188 46984 346 412008 638889 320 2633 595855 247306 (by decide +kernel) ?_
  refine step54 2050167 62046 337 404477 679246 305 3662 878313 239397 (by decide +kernel) ?_
  refine step54 2035105 99988 322 385506 780915 279 8374 2118790 219076 (by decide +kernel) ?_
- refine step54 1997163 102047 284 384476 786395 215 100000000000000000000 34425994718294465378378 222047 (by decide +kernel) ?_
+ refine step54 1997163 105441 284 382779 795491 215 100000000000000000000 34122766509207215373631 220091 (by decide +kernel) ?_
  exact end54
 theorem ticket72_72578:u1b (72578) 1819000000000000:=by
  refine uACG 291 (by decide) (by decide) ?_
@@ -2132,7 +2133,7 @@ theorem ticket72_72578:u1b (72578) 1819000000000000:=by
  refine step54 2076999 26725 338 422137 584586 324 2886 678429 257389 (by decide +kernel) ?_
  refine step54 2070426 37374 331 416813 613119 313 3716 912305 251735 (by decide +kernel) ?_
  refine step54 2059777 60426 321 405287 674888 295 6404 1651403 239235 (by decide +kernel) ?_
- refine step54 2036725 102047 297 384476 786408 255 100000000000000000000 28462031415445264080651 217734 (by decide +kernel) ?_
+ refine step54 2036725 105441 297 382779 795504 255 100000000000000000000 28211334494304411877319 215816 (by decide +kernel) ?_
  exact end54
 theorem ticket54_67008:u1b (67008) 2400000000000000:=by
  refine uACG 269 (by decide) (by decide) ?_
@@ -2142,19 +2143,19 @@ theorem ticket54_67008:u1b (67008) 2400000000000000:=by
  refine step54 2074989 32025 341 419487 598793 326 2565 582448 254414 (by decide +kernel) ?_
  refine step54 2065126 48266 331 411367 642309 309 3720 904555 245829 (by decide +kernel) ?_
  refine step54 2048885 87476 315 391762 747376 282 9044 2327453 224723 (by decide +kernel) ?_
- refine step54 2009675 102047 276 384476 786387 215 100000000000000000000 34211662491521608498717 220665 (by decide +kernel) ?_
+ refine step54 2009675 105441 276 382779 795483 215 100000000000000000000 33910322144740053217812 218721 (by decide +kernel) ?_
  exact end54
 theorem ticket54_104493:u1b (104493) 900000000000000:=by
  refine uACG 418 (by decide) (by decide) ?_
  refine step54 2096734 7120 326 431940 532033 326 3335 821311 266946 (by decide +kernel) ?_
  refine step54 2090031 18170 319 426415 561640 315 4449 1141752 260995 (by decide +kernel) ?_
  refine step54 2078981 44576 308 413212 632397 296 8742 2343443 246386 (by decide +kernel) ?_
- refine step54 2052575 102047 281 384476 786392 250 100000000000000000000 28807092196895710687583 216052 (by decide +kernel) ?_
+ refine step54 2052575 105441 281 382779 795488 250 100000000000000000000 28553355935308780138450 214149 (by decide +kernel) ?_
  exact end54
 theorem ticket54_186596:u1b (186596) 90000010000:=by
  refine uACG 747 (by decide) (by decide) ?_
- refine step54 2096405 84277 243 393361 738731 243 100000000000000000000 30371444194865479645757 221425 (by decide +kernel) ?_
- refine step54 2012874 102047 160 384476 786271 102 100000000000000000000 71991470908968228948154 220314 (by decide +kernel) ?_
+ refine step54 2096405 84277 243 393361 738731 243 100000000000000000000 30371444194862705943525 221425 (by decide +kernel) ?_
+ refine step54 2012874 105441 160 382779 795367 102 100000000000000000000 71357145469514437749173 218373 (by decide +kernel) ?_
  exact end54
 end ProximityPrize.SubmissionBinaryLower.ucD.uc3
 end UnitSphere54Tickets
@@ -2199,7 +2200,7 @@ set_option maxHeartbeats 1950000
 theorem uCHk (unpaid:uqd s)
   (tail:1000000*((D.W_F:ℤ)-5242874)+2416768*(D.n0:ℤ)+1208279*(D.n1:ℤ)-
    1107703*(D.n3:ℤ)-74453*((denominator (D.gj 2)).natDegree:ℤ)+
-   33295*(ucu.nativeExceptional D:ℤ)<294126000000):
+   33295*(ucu.nativeExceptional D:ℤ)<294803000000):
   D.n0+D.n1+D.n3≤24100 ∧
   ((D.W_F:ℤ)-5242874+6*((D.n0:ℤ)+D.n1)≤522700):=by
  obtain ⟨p,q,r,R,T,A,B,input,On,gate,short39,tight42,bad,zero,_,fit,_⟩:=unpaid
@@ -2248,15 +2249,15 @@ theorem err_le (D:ubN):err D≤(tags47 D).card:=by
 theorem Area.g47 {s:ubh D} (unpaid:uqd s)
   (tail:1000000*((D.W_F:ℤ)-5242874)+2416768*(D.n0:ℤ)+1208279*(D.n1:ℤ)-
    1107703*(D.n3:ℤ)-74453*((uby.denominator (D.gj 2)).natDegree:ℤ)+
-   33295*(ucu.nativeExceptional D:ℤ)<294126000000):Area D:=by
+   33295*(ucu.nativeExceptional D:ℤ)<294803000000):Area D:=by
  obtain ⟨u,l,r,_⟩:=unpaid.bound
  obtain ⟨en,db⟩:=ucl.uCHk unpaid tail
- refine ⟨by omega,by omega,by omega,by unfold H;omega,⟨Or.inl ⟨s,unpaid⟩,?_⟩⟩
+ refine ⟨by lia,by lia,by lia,by unfold H;lia,⟨Or.inl ⟨s,unpaid⟩,?_⟩⟩
  obtain ⟨_,_,_,_,_,_,_,_,_,_,short,_,_⟩:=unpaid
  have lo:=D.hWF_lo
  norm_num[wY] at lo
  unfold H
- omega
+ lia
 theorem Area.ab47 {s:ubh D} (unpaid:ui1 s):Area D:=by
  obtain ⟨u,l,r,_⟩:=unpaid.narrow
  have en:=unpaid.all60.2.1
@@ -2269,7 +2270,7 @@ theorem Area.ab47 {s:ubh D} (unpaid:ui1 s):Area D:=by
  have deg:=Twin.unP _ D.ucc
  have adeg:=(degABC D).1
  have low63:1000000*((D.W_F:ℤ)-5242874)+2446384*(D.n0:ℤ)+1223102*(D.n1:ℤ)-
-   1143624*(D.n3:ℤ)-74742*((uby.denominator (D.gj 2)).natDegree:ℤ)<294286000000:=by
+   1143624*(D.n3:ℤ)-74742*((uby.denominator (D.gj 2)).natDegree:ℤ)<294870000000:=by
   by_contra paid
   apply bad
   unfold ujH
@@ -2278,13 +2279,13 @@ theorem Area.ab47 {s:ubh D} (unpaid:ui1 s):Area D:=by
   iterate 7 right
   left
   have ex:=Int.natCast_nonneg (ucu.nativeExceptional D)
-  omega
+  lia
  unfold cost at adeg
  norm_num[wY] at adeg
  have lo:=D.hWF_lo
  unfold cost at high short wt
  norm_num[wY] at high lo short wt
- exact ⟨l,by omega,en,by unfold H;omega,⟨Or.inr (by omega),by unfold H;omega⟩⟩
+ exact ⟨l,by lia,en,by unfold H;lia,⟨Or.inr (by lia),by unfold H;lia⟩⟩
 end
 section
 end
