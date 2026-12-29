@@ -1,7 +1,7 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.RevisedSky079
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
@@ -1091,7 +1091,7 @@ structure Profile where
   once : ℕ
 namespace Profile
 variable (v : Profile)
-def Condition := v.a+1008 ≤ v.b ∧ v.b ≤ v.a+5473 ∧ v.b ≤ 21100 ∧
+def Condition := v.a+1008 ≤ v.b ∧ v.b ≤ v.a+5464 ∧ v.b ≤ 21100 ∧
   v.m + v.low = sites ∧ v.n + v.third = v.m ∧ v.j + v.M + v.R + v.once = v.n ∧
   d₀+3*v.x ≤ v.m+2*v.n+v.j ∧ v.n+3*v.b ≤ v.x ∧
   2*v.m+v.n+3*v.j+6*v.b ≤ 3*d₀+3*v.x ∧ 3*v.m+v.n+4*v.j+8*v.b ≤ 4*d₀+5*v.x ∧
@@ -1301,7 +1301,7 @@ theorem ceiling : ht C₀.P-4*d₀ ≤ 243346 := by
 theorem condition : (C₀.facts R).Condition := by
   obtain ⟨h₁,h₂,h₃⟩ := totals (a := a) R B.natDegree
   simp only [Profile.Condition,facts,profile] at h₁ h₂ h₃ ⊢
-  refine ⟨by have := h.lower; omega,h.upper,h.cap,h₁,h₂,h₃,?_,C₀.triple_height,C₀.moment_paid,C₀.flow_paid,
+  refine ⟨by have := h.lower; omega,by have := h.upper; omega,h.cap,h₁,h₂,h₃,?_,C₀.triple_height,C₀.moment_paid,C₀.flow_paid,
     C₀.cost.le,?_,?_,C₀.high.le,C₀.height.le⟩
   · have := C₀.ordered
     omega

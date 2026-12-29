@@ -55,7 +55,7 @@ theorem service (pk : Packet72 g w t h) (tune : Tuning72 p.sheet.law.phase h)
   intro c J hj hd Γ hg hon e r hr hh
   unfold Children.samples Children.loss
   rw [if_pos hd]
-  exact Sheets.surfacePay s c hj hd hm hM hr hh pk tune frame hg hon
+  exact Sheets.surfacePay s c hj hd (hm.trans (by decide)) hM hr hh pk tune frame hg hon
 
 theorem Batch.paid (u : Batch c g w t E e) (q : Service g w t N C i j E p)
     {d : ℚ → ℚ} (hx : ∀ J ∈ u.nodes, c.dim J = 1 → ∀ r, OpenAt e r →
@@ -111,16 +111,17 @@ variable {e : Entry} {c : Children N C i j}
 def Qualified (p : QuotePanel) (E : ℚ) (height : ℕ) : Prop :=
   let P := p.sheet.law.phase
   Sheets.GoodFrame P E ∧ p.sheet.law.hi ≤ 8100 ∧
-  (max (9911+height) (9950+height-(1467-height))) ≤ P.L₀ ∧ 88024*(max (9911+height) (9950+height-(1467-height)))+122920*28896 ≤ 88024*P.L ∧
+  (jetCeiling71 height) ≤ P.L₀ ∧ 88024*(jetCeiling71 height)+122840*28896 ≤ 88024*P.L ∧
   2*(131071+height) ≤ P.L₂
 instance (p : QuotePanel) (E : ℚ) (height : ℕ) : Decidable (Qualified p E height) := by
   unfold Qualified;dsimp only;infer_instance
 
 theorem Qualified.service (u : Qualified p E height) (lo : 1008 ≤ h)
-    (hi : h ≤ 5473) (hh : h ≤ height) (pk : Packet72 g w t h)
+    (hi : h ≤ 5464) (hh : h ≤ height) (pk : Packet72 g w t h)
     (s : Selection N G C E L f (Settlement.lane laneNo) i j) (fit : Fitted p i base E)
     (hM : 5411000 ≤ M) : Service g w t N C i j E p := by
   obtain ⟨hf,hm,ha,hb,hc⟩ := u
+  have hjc := jetCeiling71_mono hh
   have ht : Tuning72 p.sheet.law.phase h := ⟨lo,hi,by omega,by omega,by omega⟩
   exact Auction.service pk ht (Sheets.frame hf) hM (fit.1.symm.trans_le hm) s fit
 

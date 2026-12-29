@@ -1,5 +1,7 @@
--- TriplePeak
 import ProximityPrize.SubmissionLower.Slateord9_24
+set_option Elab.async false
+set_option linter.all false
+-- TriplePeak
 set_option linter.all false
 set_option Elab.async false
 set_option autoImplicit false

@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionLower.Sky049
 import ProximityPrize.SubmissionLower.RevisedRuling
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 /- IrisRulingBox -/
 section
@@ -22,7 +22,7 @@ variable {x : K → σ → Ω} {t u : Finset K} {s : K} {g : Decoders}
 def Coverage (P : Ideal A) (E : (Fin 3 ⊕ ι) ≃ σ) (d w : ℕ) (a : ι → ℕ) : Prop :=
   ∀ i : σ, MvPolynomial.X i ∈ tile E d w a 2 ∨ ∃ c : Ω, MvPolynomial.X i - C c ∈ P
 theorem Coverage.ladder (q : Coverage P E d w a) (hw : w ≤ d)
-    (hB : B ∈ tile E d w a 1) (hG : ∀ l ≤ 136544, G l ∈ tile E d w a (5+l)) :
+    (hB : B ∈ tile E d w a 1) (hG : ∀ l ≤ 136535, G l ∈ tile E d w a (5+l)) :
     Ladder P (tile E d w a 2) B G := by
   refine ⟨box_good ..,?_⟩
   intro J hp hj hd
@@ -44,12 +44,12 @@ theorem Coverage.ladder (q : Coverage P E d w a) (hw : w ≤ d)
   exact hd.ne' ((finite_zeroLocus_iff_natDegree_affineHilbertPolynomial_eq_zero J).mp
     ((Set.finite_singleton _).subset hf))
 theorem Coverage.price (q : Coverage P E d w a) (hw : w ≤ d)
-    (hB : B ∈ tile E d w a 1) (hG : ∀ l ≤ 136544, G l ∈ tile E d w a (5+l))
-    (hg : Agreement g s t h) (hd : h ≤ 5473) (hs : u ⊆ t)
-    (hc : Reads x g u B G 136544) (hb : ∀ z ∈ u, eval (x z) B ≠ 0)
+    (hB : B ∈ tile E d w a 1) (hG : ∀ l ≤ 136535, G l ∈ tile E d w a (5+l))
+    (hg : Agreement g s t h) (hd : h ≤ 5464) (hs : u ⊆ t)
+    (hc : Reads x g u B G 136535) (hb : ∀ z ∈ u, eval (x z) B ≠ 0)
     (hi : Set.InjOn x ↑u) (hp : J.IsPrime) (hle : P ≤ J) (hdim : dim J = n)
     (hon : ∀ z ∈ u, x z ∈ zeroLocus Ω J) :
-    (u.card:ℚ) ≤ 65720^n * mixed J (List.replicate n (tile E d w a 2)) :=
+    (u.card:ℚ) ≤ 65726^n * mixed J (List.replicate n (tile E d w a 2)) :=
   (q.ladder hw hB hG).total hg hd hs hc hb hi hp hle hdim hon
 theorem Coverage.of_coordinates (hw : 1 ≤ w) (hd : 1 ≤ d)
     (ha : ∀ i, 0 < a i ∨ ∃ c : Ω, MvPolynomial.X (seedSlot E i) - C c ∈ P) :
@@ -97,13 +97,13 @@ local notation "v" => MvPolynomial.X
 local notation "ι" => algebraMap (Polynomial L) BaseField
 namespace Motor
 variable {M : Motor} {i : ℕ} {y : Polynomial L}
-theorem succ_ne72 (h : i+1 ≤ 136544) : (↑(i+1:ℕ):BaseField) ≠ 0 := by
+theorem succ_ne72 (h : i+1 ≤ 136535) : (↑(i+1:ℕ):BaseField) ≠ 0 := by
   have hn := nat_ne (n:=i+1) (by omega) (h.trans_lt (by decide))
   intro he
   apply hn
   rw [←map_natCast (algebraMap BaseField Ω),he,map_zero]
 theorem correct72 {x : Fin 5 → BaseField} (hx : x 0 = ι y) (hM : M.Regular)
-    (he : M.Exact x) (hb : eval x M.B ≠ 0) (hi : i ≤ 136544) :
+    (he : M.Exact x) (hb : eval x M.B ≠ 0) (hi : i ≤ 136535) :
     eval x (M.num i) = eval x M.B ^ i * ι (Polynomial.hasseDeriv i y) := by
   have hL : eval x M.loss = dX (eval x M.B) := by
     apply mul_left_cancel₀ hb
@@ -140,7 +140,7 @@ local notation "ι" => algebraMap (Polynomial L) BaseField
 variable {g : Decoders} {s z : K} {Γ : Finset K} {H : Raw}
 theorem Motor.sample72 (M : Motor) (hm : M.Regular)
     (he : M.Exact (physicalPoint g s z))
-    (hb : eval (point g s z) (includeRaw M.B) ≠ 0) {i : ℕ} (hi : i ≤ 136544) :
+    (hb : eval (point g s z) (includeRaw M.B) ≠ 0) {i : ℕ} (hi : i ≤ 136535) :
     eval (point g s z) (includeRaw (M.num i)) = eval (point g s z) (includeRaw M.B) ^ i *
       embed (Polynomial.hasseDeriv i (g z)) := by
   rw [←aeval_eq_eval,raw_eval] at hb
@@ -152,7 +152,7 @@ theorem Motor.sample72 (M : Motor) (hm : M.Regular)
 theorem implicit_reads72 (hz : ∀ z ∈ Γ, aeval (point g s z) (includeRaw H) = 0)
     (hb : ∀ z ∈ Γ, eval (point g s z) (includeRaw (implicitMotor H).B) ≠ 0) :
     Tuned.Reads (point g s) g Γ (includeRaw (implicitMotor H).B)
-      (fun i => includeRaw ((implicitMotor H).num i)) 136544 := by
+      (fun i => includeRaw ((implicitMotor H).num i)) 136535 := by
   intro z hm i hi
   refine Motor.sample72 _ (implicit_regular _) ?_ (hb z hm) hi
   apply implicit_exact (y:=liftPoly (g z)) (c:=algebraMap K L (z-s)) (n:=p7000)
@@ -183,11 +183,11 @@ theorem jets_inj (hg : Agreement g s t h) (hs : Γ ⊆ t) : Set.InjOn (jets g s)
   apply q.inj (hs hx) (hs hy)
   exact embed_injective (congrFun he 0)
 theorem jet_price (q : Speed M d w ![0,0]) (hp : J.IsPrime) (hn : dim J = n)
-    (hg : Agreement g s t h) (hh : h ≤ 5473) (hs : Γ ⊆ t)
+    (hg : Agreement g s t h) (hh : h ≤ 5464) (hs : Γ ⊆ t)
     (hon : ∀ z ∈ Γ, jets g s z ∈ zeroLocus Ω J)
-    (hc : Reads (point g s) g Γ (includeRaw M.B) (fun i => includeRaw (M.num i)) 136544)
+    (hc : Reads (point g s) g Γ (includeRaw M.B) (fun i => includeRaw (M.num i)) 136535)
     (hb : ∀ z ∈ Γ, eval (point g s z) (includeRaw M.B) ≠ 0) :
-    (Γ.card:ℚ) ≤ 65720^n * mixed J (List.replicate n (tile threeSlots d w (fun _ => 0) 2)) := by
+    (Γ.card:ℚ) ≤ 65726^n * mixed J (List.replicate n (tile threeSlots d w (fun _ => 0) 2)) := by
   obtain ⟨A,hA,ha⟩ := pull_jet q.tile_B
   choose G hG hg' using fun i => pull_jet (q.tile_G i)
   have he : Coverage J threeSlots d w (fun _ => 0) :=
@@ -200,11 +200,11 @@ theorem jet_price (q : Speed M d w ![0,0]) (hp : J.IsPrime) (hn : dim J = n)
   rw [jets_eval,ha];exact hb z hz
 theorem static_price (hw : 1 ≤ w) (hd : w ≤ d)
     (hF : includeRaw H ∈ boxSpace slots Ω d w ![0,0]) (hp : J.IsPrime) (hn : dim J = n)
-    (hg : Agreement g s t h) (hh : h ≤ 5473) (hs : Γ ⊆ t)
+    (hg : Agreement g s t h) (hh : h ≤ 5464) (hs : Γ ⊆ t)
     (hon : ∀ z ∈ Γ, jets g s z ∈ zeroLocus Ω J)
     (hz : ∀ z ∈ Γ, aeval (point g s z) (includeRaw H) = 0)
     (hb : ∀ z ∈ Γ, aeval (point g s z) (pderiv 2 (includeRaw H)) ≠ 0) :
-    (Γ.card:ℚ) ≤ 65720^n *
+    (Γ.card:ℚ) ≤ 65726^n *
       mixed J (List.replicate n (tile threeSlots (2*d) (2*w) (fun _ => 0) 2)) := by
   have he : ∀ z ∈ Γ, eval (point g s z) (includeRaw (implicitMotor H).B) ≠ 0 :=
     fun z hz => (implicit_sep _).mpr (hb z hz)
@@ -214,10 +214,10 @@ theorem static_price (hw : 1 ≤ w) (hd : w ≤ d)
   rw [h₂] at hq
   exact jet_price hq hp hn hg hh hs hon (implicit_reads72 hz he) he
 theorem jet_mass (hw : 1 ≤ w) (hd : w ≤ d) (hF : Bound H d w ![0,0])
-    (hp : J.IsPrime) (hn : dim J = 1) (hg : Agreement g s t h) (hh : h ≤ 5473) (hs : Γ ⊆ t)
+    (hp : J.IsPrime) (hn : dim J = 1) (hg : Agreement g s t h) (hh : h ≤ 5464) (hs : Γ ⊆ t)
     (hz : ∀ z ∈ Γ, aeval (point g s z) (includeRaw H) = 0)
     (hb : ∀ z ∈ Γ, aeval (point g s z) (pderiv 2 (includeRaw H)) ≠ 0) :
-    mass (jets g s) Γ 1 J ≤ 65720 * mixed J [stage d w] := by
+    mass (jets g s) Γ 1 J ≤ 65726 * mixed J [stage d w] := by
   have he : ∀ z ∈ Γ, eval (point g s z) (includeRaw (implicitMotor H).B) ≠ 0 :=
     fun z hz => (implicit_sep _).mpr (hb z hz)
   have hc := implicit_reads72 hz he
@@ -230,7 +230,7 @@ theorem jet_mass (hw : 1 ≤ w) (hd : w ≤ d) (hF : Bound H d w ![0,0])
   have hh' : Coverage J threeSlots (2*d) (2*w) (fun _ => 0) :=
     Coverage.of_coordinates hq.positive (hq.positive.trans hq.range) (fun i => Fin.elim0 i)
   have hu := hh'.ladder hq.range hA (fun i _ => hG i)
-  rw [←pow_one (65720:ℚ)]
+  rw [←pow_one (65726:ℚ)]
   refine hu.mass_bound hg hh hs ?_ ?_ (jets_inj hg hs) hp le_rfl hn
   · intro z hz i hi
     rw [jets_eval,jets_eval,hg',ha];exact hc z hz i hi
@@ -262,9 +262,9 @@ theorem first_partial (hf : f ∈ J) {y : Fin 3 → Ω} (hy : y ∈ zeroLocus Ω
   exact hi (hy _ (he i))
 theorem visible_curve (hw : 1 ≤ w) (hd : w ≤ d) (hf : includeRaw H = fromJet f)
     (hq : Bound H d w ![0,0]) (hp : J.IsPrime) (hn : dim J = 1) (hm : f ∈ J)
-    (hg : Agreement g s t h) (hh : h ≤ 5473) (hs : Γ ⊆ t)
+    (hg : Agreement g s t h) (hh : h ≤ 5464) (hs : Γ ⊆ t)
     (hv : ∀ z ∈ Γ, visible f (jets g s z)) :
-    mass (jets g s) Γ 1 J ≤ 65721 * mixed J [stage d w] := by
+    mass (jets g s) Γ 1 J ≤ 65727 * mixed J [stage d w] := by
   let U := Γ.filter fun z => jets g s z ∈ zeroLocus Ω J
   have hu : U ⊆ Γ := filter_subset _ _
   have hu' (z : K) (hz : z ∈ U) : jets g s z ∈ zeroLocus Ω J := (mem_filter.mp hz).2
@@ -284,7 +284,7 @@ theorem visible_curve (hw : 1 ≤ w) (hd : w ≤ d) (hf : includeRaw H = fromJet
     mass_curve hp hn (jets_inj hg (h₀.trans (hu.trans hs))) (stage_good d w)
       (partials_mem hf hq (i+1)) hi' (fun _ hz => (mem_filter.mp hz).2)
   obtain ⟨F,hF,hb⟩ := partials_raw hf hq i
-  have h₃ : mass (jets g s) W 1 J ≤ 65720 * mixed J [stage d w] := by
+  have h₃ : mass (jets g s) W 1 J ≤ 65726 * mixed J [stage d w] := by
     refine jet_mass hw hd hb hp hn hg hh (h₁.trans (hu.trans hs)) ?_ ?_
     · intro z hz
       rw [hF,partials_eval];exact hu' z (h₁ hz) _ hi
@@ -295,14 +295,14 @@ theorem visible_curve (hw : 1 ≤ w) (hd : w ≤ d) (hf : includeRaw H = fromJet
   linarith only [h₂,h₃]
 theorem visible_singular (hw : 1 ≤ w) (hd : w ≤ d) (hf : includeRaw H = fromJet f)
     (hq : Bound H d w ![0,0]) (hp : J.IsPrime) (hn : dim J = 2) (hm : f ∈ J)
-    (hu : pderiv 2 f ∉ J) (hg : Agreement g s t h) (hh : h ≤ 5473) (hs : Γ ⊆ t)
+    (hu : pderiv 2 f ∉ J) (hg : Agreement g s t h) (hh : h ≤ 5464) (hs : Γ ⊆ t)
     (hz : ∀ z ∈ Γ, jets g s z ∈ zeroLocus Ω J)
     (hv : ∀ z ∈ Γ, visible f (jets g s z))
     (he : ∀ z ∈ Γ, aeval (jets g s z) (pderiv 2 f) = 0) :
-    (Γ.card:ℚ) ≤ 65721 / 4 * mixed J [stage d w,stage d w] := by
+    (Γ.card:ℚ) ≤ 65727 / 4 * mixed J [stage d w,stage d w] := by
   obtain ⟨L,hL⟩ := proper_cut (n:=1) hp hu hn
   have hl : ProperList [stage d w] := by simpa [ProperList] using stage_good d w
-  have hc : ∀ I ∈ L, mass (jets g s) Γ 1 I ≤ 65721 * mixed I [stage d w] := by
+  have hc : ∀ I ∈ L, mass (jets g s) Γ 1 I ≤ 65727 * mixed I [stage d w] := by
     intro I hi
     obtain ⟨hi',hj,_,hd'⟩ := hL.has I hi
     exact visible_curve hw hd hf hq hi' hd' (hj hm) hg hh hs hv
@@ -389,10 +389,10 @@ variable {J : Ideal JetRing} {d w h : ℕ}
 theorem singular_price (hw : 1 ≤ w) (hd : w ≤ d) (hf : includeRaw H = fromJet f)
     (hq : Bound H d w ![0,0]) (hp : J.IsPrime) (hn : dim J = 2)
     (he : J = Ideal.span {f}) (hu : pderiv 2 f ∉ J) (hc : f.totalDegree < p7000)
-    (hg : Agreement g s t h) (hh : h ≤ 5473) (hs : Γ ⊆ t)
+    (hg : Agreement g s t h) (hh : h ≤ 5464) (hs : Γ ⊆ t)
     (hz : ∀ z ∈ Γ, jets g s z ∈ zeroLocus Ω J)
     (h₀ : ∀ z ∈ Γ, aeval (point g s z) (pderiv 2 (includeRaw H)) = 0) :
-    (Γ.card:ℚ) ≤ 65721 / 4 * mixed J [stage d w,stage d w] + (f.totalDegree:ℚ)^2 := by
+    (Γ.card:ℚ) ≤ 65727 / 4 * mixed J [stage d w,stage d w] + (f.totalDegree:ℚ)^2 := by
   let p z := visible f (jets g s z)
   let U := Γ.filter p
   let W := Γ.filter fun z => ¬p z

@@ -1,8 +1,8 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.RevisedOverlapBasis
 import ProximityPrize.SubmissionLower.RevisedSkyQuartz
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
@@ -538,14 +538,14 @@ theorem short_frame {h : ℕ}
     (hd : ∀ γ ∈ Γ_C, (liftPoly (F.scalar γ)).natDegree ≤ 131071+h)
     (he : ∀ (γ : K) (hγ : γ ∈ Γ_C),
       let S : Finset (Fin (2^18)) := (F.mark γ (hs hγ)).bad.support
-      178344 ≤ S.card ∧ ∀ i ∈ S, (liftPoly (F.scalar γ)).eval (nodeL i) = wordL i) :
+      178334 ≤ S.card ∧ ∀ i ∈ S, (liftPoly (F.scalar γ)).eval (nodeL i) = wordL i) :
     ∃ Q : Finset Poly4, ShortFrame L0 Q ∧
       ∀ γ ∈ Γ_C, ∃ g : L[X], ∀ p ∈ Q, ∃ q : L[X],
-        q.natDegree ≤ lamMode1 178344 (131071+h) L0 ∧
+        q.natDegree ≤ lamMode1 178334 (131071+h) L0 ∧
         MvPolynomial.aeval (selectedJet keep M F γ) p = algebraMap L[X] BaseField (g*q) := by
   let A (γ : K) : Finset (Fin 262144) :=
     if hγ : γ ∈ Γ_C then (F.mark γ (hs hγ)).bad.support else ∅
-  have ha (γ : K) (hγ : γ ∈ Γ_C) : 178344 ≤ (A γ).card := by
+  have ha (γ : K) (hγ : γ ∈ Γ_C) : 178334 ≤ (A γ).card := by
     rw [show A γ = _ from dif_pos hγ]
     exact (he γ hγ).1
   have hv : Set.InjOn (fun γ => liftPoly (F.scalar γ)) Γ_C := by

@@ -1,7 +1,7 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.RevisedNorth052
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
@@ -951,10 +951,10 @@ theorem find_slope (hv : degreeOf 1 P = 1) :
 def WeakPrices (f : K → Polynomial L) (Γ : Finset K) (E : ℕ) : Prop :=
   ∀ {Δ : Finset K}, Δ ⊆ Γ → ∀ {P : Panel}, P ≠ 0 → degreeOf 1 P = 1 →
     jdeg P ≤ 3 → degreeOf 0 (slope P) ≤ 1 → degreeOf 3 P + 3 ≤ E →
-    Solves f Δ P → Δ.card ≤ 9639*E+41
+    Solves f Δ P → Δ.card ≤ 9639*E+357*(47000000000-E)+41
 theorem GridData.full (h : GridData A f Γ) (hE : 42614129160 ≤ E)
     (hw : WeakPrices f Γ E) (hn : P ≠ 0) (hv : degreeOf 1 P ≤ 1) (hu : jdeg P ≤ 3)
-    (he : degreeOf 3 P + 3 ≤ E) (hf : Solves f Γ P) : Γ.card ≤ 9650*E := by
+    (he : degreeOf 3 P + 3 ≤ E) (hf : Solves f Γ P) : Γ.card ≤ 9650*E+357*(47000000000-E) := by
   by_cases hz : degreeOf 1 P = 0
   · have hc := ValuePrices.cubic h.values hE hn hz hu (by omega) hf
     omega

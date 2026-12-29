@@ -46,32 +46,16 @@ set_option maxHeartbeats 1900000
 set_option autoImplicit false
 namespace Iris71.Certificate
 open Finset
--- [ag1 esp_quinticrows_nat: outerRate]
-private theorem or_add (a b : ℕ) : Nat.add a b = a + b := rfl
-private theorem or_mul (a b : ℕ) : Nat.mul a b = a * b := rfl
-private theorem or_sub (a b : ℕ) : Nat.sub a b = a - b := rfl
-
 def outerRate (C : DualRate) (S T₀ s W z T k : ℕ) : Bool :=
-  let v := Nat.sub z T₀
-  let t2 := Nat.mul T T
-  Nat.ble T₀ z && Nat.ble (Nat.add v 1) s && Nat.ble 1 T &&
-  Nat.ble (Nat.add t2 (Nat.mul k v)) (Nat.mul k s) &&
-  Nat.ble (Nat.mul C.second (Nat.mul (Nat.mul S S) S)) (Nat.mul (Nat.mul t2 W) C.d)
+  let v := z-T₀
+  decide (T₀ ≤ z ∧ v < s ∧ 0 < T ∧ T^2+k*v ≤ k*s ∧ C.second*S^3 ≤ T^2*W*C.d)
 variable {n S T₀ s W z T k : ℕ} {C : DualRate} {F : Motion}
 theorem outerRate.sound (hS : 0 < S) {cut : ℚ} (HC : C.Valid F S cut)
     (h : outerRate C S T₀ s W z T k = true) :
     T₀ ≤ z ∧ CoarseFit (rat S s) (rat S (z-T₀)) (rat S T) (rat S k) ∧
     F.E*F.V ≤ rat S T ^ 2 * rat S W := by
-  unfold outerRate at h; dsimp only at h
-  simp only [Bool.and_eq_true, Nat.ble_eq, or_add, or_mul, or_sub] at h
-  obtain ⟨⟨⟨⟨hz, hv0⟩, hT0⟩, hb0⟩, hs0⟩ := h
-  have hv : z - T₀ < s := by omega
-  have hT : 0 < T := by omega
-  have hb : T ^ 2 + k * (z - T₀) ≤ k * s := by simpa only [sq] using hb0
-  have hs : C.second * S ^ 3 ≤ T ^ 2 * W * C.d := by
-    have h1 : S * S * S = S ^ 3 := by ring
-    have h2 : T * T * W * C.d = T ^ 2 * W * C.d := by ring
-    rw [h1, h2] at hs0; exact hs0
+  simp only [outerRate,decide_eq_true_eq] at h
+  obtain ⟨hz,hv,hT,hb,hs⟩ := h
   have hS' : 0 < (S : ℚ) := by exact_mod_cast hS
   have hd : 0 < (C.d : ℚ) := by exact_mod_cast HC.den
   refine ⟨hz,⟨rat_nonneg _ _,rat_lt hS hv,rat_pos hS hT,rat_nonneg _ _,?_⟩,
@@ -122,24 +106,13 @@ variable {N : Net Ω (Fin 5)} {C M : ℕ} {E : ℚ} {L : Layers (value M)} {i : 
 variable {pool : Finset (Ideal R)} {row : Ideal R → Dual.Entry} {b : Ideal R → Bool}
 variable {tariff : Interval.Terms E} {J : Rows} {a : Lot}
 
--- [ag1 esp_quinticrows_nat: lotAffords]
 def Lot.affords (a : Lot) (J : Rows) : Bool :=
-  allN (Nat.add J.last 1) fun j =>
-    let zj := J.z j
-    match Nat.ble a.stop zj with
-    | true => true
-    | false => Nat.ble (Nat.mul (J.w j) (Nat.sub a.stop zj)) a.denom
+  allN (J.last+1) fun j => decide (J.w j * (a.stop - J.z j) ≤ a.denom)
 
 theorem Lot.cost (ok : a.affords J = true) (j : ℕ) (hj : j ≤ J.last) :
     value (J.w j)*max 0 (value a.stop-value (J.z j)) ≤ budget a.denom := by
   have check := allN_eq.mp ok j (Nat.lt_succ_of_le hj)
-  have hx : J.w j * (a.stop - J.z j) ≤ a.denom := by
-    dsimp only at check
-    cases hle : Nat.ble a.stop (J.z j)
-    · rw [hle] at check; exact Nat.ble_eq.mp check
-    · have h1 : a.stop ≤ J.z j := Nat.ble_eq.mp hle
-      have h2 : a.stop - J.z j = 0 := Nat.sub_eq_zero_of_le h1
-      rw [h2, mul_zero]; exact Nat.zero_le _
+  have hx : J.w j * (a.stop - J.z j) ≤ a.denom := of_decide_eq_true check
   unfold value
   rcases le_total a.stop (J.z j) with h|h
   · rw [max_eq_left (sub_nonpos.mpr ((rat_le (by decide : 0 < 100000000)).mpr h)),mul_zero]

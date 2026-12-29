@@ -52,15 +52,15 @@ theorem nonzero : D≠0 := fun he => τ.positive.ne' (by rw [he,Polynomial.natDe
 theorem hit (hz : z∈fam.labels) (hμ : ∀ i,Precision (grid ρ i) (word ρ fam i) H (μ i))
     (hv : eval (state ((fam.g z).map ρ)) H=0)
     (hr : eval (state ((fam.g z).map ρ)) (pderiv 3 H)≠0) :
-    ∃ J : Finset I,∃ δ : ℕ,J.card=178344 ∧
+    ∃ J : Finset I,∃ δ : ℕ,J.card=178334 ∧
       Sprig.Hit (grid ρ) (word ρ fam) J μ H ((fam.g z).map ρ) (locator (grid ρ) J*D)
-        (131071+D.natDegree) (178344-(131071+D.natDegree)) δ 47273 := by
+        (131071+D.natDegree) (178334-(131071+D.natDegree)) δ 47263 := by
   obtain ⟨J,hJ,hits⟩ := chosen ρ fam hz
   have hp : ((fam.g z).map ρ).natDegree ≤ 131071+D.natDegree := (Polynomial.natDegree_map_le ..).trans (τ.fits z hz)
   have hs := regular_sum (grid_inj ρ) hp hits hμ hr
   change (∑ i ∈ J,μ i)+(131071+D.natDegree) ≤ altitude (131071+D.natDegree) H+J.card at hs
   have hn := τ.short
-  have hh : (∑ i ∈ J,μ i)≤altitude (131071+D.natDegree) H+(178344-(131071+D.natDegree)) := by
+  have hh : (∑ i ∈ J,μ i)≤altitude (131071+D.natDegree) H+(178334-(131071+D.natDegree)) := by
     omega
   obtain ⟨δ,he⟩ := Nat.exists_eq_add_of_le hh
   refine ⟨J,δ,hJ,grid_inj ρ,by omega,hp,?_,hits,?_,hμ,he.symm,hv,hr⟩
@@ -71,9 +71,9 @@ theorem hit (hz : z∈fam.labels) (hμ : ∀ i,Precision (grid ρ i) (word ρ fa
     rw [Polynomial.eval_mul,(locator_eval _ _ (grid_inj ρ) i).mpr hi,zero_mul]
 
 theorem cost_eq (ha : Biv.allowed (131071+D.natDegree)
-    (altitude (131071+D.natDegree) H) m e) (hc : J.card=178344) (a : ℕ) :
+    (altitude (131071+D.natDegree) H) m e) (hc : J.card=178334) (a : ℕ) :
     limitAt (131071+D.natDegree) (altitude (131071+D.natDegree) H) m e + D.natDegree*a +
-      e*(altitude (131071+D.natDegree) H+(178344-(131071+D.natDegree))) =
+      e*(altitude (131071+D.natDegree) H+(178334-(131071+D.natDegree))) =
       m*J.card+D.natDegree*a := by
   rw [hc,←Nat.add_sub_assoc ha.1]
   unfold limitAt
@@ -156,7 +156,7 @@ theorem Good.linear (hp : 0<p+q)
 
 theorem allowed_down (ha : allowed 131071 j m e) (hl : L≤j) (hh : h≤1007) :
     allowed (131071+h) L m e := by
-  have hx := Nat.mul_le_mul_left e (show L+178344-(131071+h)≤j+178344-131071 by omega)
+  have hx := Nat.mul_le_mul_left e (show L+178334-(131071+h)≤j+178334-131071 by omega)
   exact ⟨by omega,(Nat.add_le_add hx hl).trans ha.2⟩
 
 theorem lower_line (hh : h≤1007) (hline : OnLine p q 0 h 1007) (hi : i=131071*b ∨ 132078*b≤ i) :
@@ -171,7 +171,7 @@ theorem lower_line (hh : h≤1007) (hline : OnLine p q 0 h 1007) (hi : i=131071*
 
 theorem allowed_page (ha : allowed 131071 j m e) (hl : L≤j) (hh : h≤1007) :
     allowed (131071+h) L m e := by
-  have hx := Nat.mul_le_mul_left e (show L+178344-(131071+h)≤j+178344-131071 by omega)
+  have hx := Nat.mul_le_mul_left e (show L+178334-(131071+h)≤j+178334-131071 by omega)
   exact ⟨by omega,(Nat.add_le_add hx hl).trans ha.2⟩
 
 theorem page_line (hh : h≤1007) (hline : OnLine p q 0 h 1007) (hi : i=131071*b ∨ 132078*b≤ i) :
@@ -268,7 +268,7 @@ def Block.passes (b u a w l d c i : ℕ) (x : Block) :=
   let j := x.top
   let δ := x.charge
   decide (d≤e ∧ (i=131071*b ∨ 132078*b≤ i) ∧ max i (132078*b)≤j ∧
-    e*(j+178344-131071)+j+131071*(a-b)≤m*178344) &&
+    e*(j+178334-131071)+j+131071*(a-b)≤m*178334) &&
     corner b u a w l m e δ c i 0 && corner b u a w l m e δ c (max i (132078*b)) 1007 &&
     corner b u a w l m e δ c j 0 && corner b u a w l m e δ c j 1007 &&
     meterTest b u a w m e δ
@@ -286,7 +286,7 @@ theorem Block.sound {x : Block} (p : Page b u a w l d c)
   change L≤j at hr
   have ha : allowed 131071 j m e := ⟨by decide,(Nat.le_add_right ..).trans hk⟩
   have hw : L+131071*(a-b)≤limitAt (131071+h) L m e := by
-    have hv := Nat.mul_le_mul_left e (show L+178344-(131071+h)≤j+178344-131071 by omega)
+    have hv := Nat.mul_le_mul_left e (show L+178334-(131071+h)≤j+178334-131071 by omega)
     unfold limitAt
     omega
   exact ⟨m,e,δ,he,allowed_down ha hr hh,meter_sound hm,p.large,p.residual,p.labels,hw,
@@ -295,11 +295,11 @@ theorem Block.sound {x : Block} (p : Page b u a w l d c)
       (corner_sound p.large p.residual h₃) hh hl hr hd⟩
 
 def finance (b u a w l d c : ℕ) : ℕ → List Block → Bool
-  | i,[] => decide ((b+u)*178344< i)
+  | i,[] => decide ((b+u)*178334< i)
   | i,x::xs => x.passes b u a w l d c i && finance b u a w l d c (x.top+1) xs
 
 def Plan (b u : ℕ) := ∃ a w l d c,Page b u a w l d c ∧
-  ∀ h L,h≤1007 → (131071+h)*b≤L → L≤(b+u)*178344 → Funds b u a w l d c L h
+  ∀ h L,h≤1007 → (131071+h)*b≤L → L≤(b+u)*178334 → Funds b u a w l d c L h
 
 end Aster71.Swell
 end
@@ -509,7 +509,7 @@ theorem Coverage.join (h₀ : Coverage b u a w l d c i j) (h₁ : Coverage b u a
   exact h₁ h L hh hd he hr
 
 theorem assemble (p : Page b u a w l d c)
-    (hg : Coverage b u a w l d c (131071*b) ((b+u)*178344+1)) : Plan b u := by
+    (hg : Coverage b u a w l d c (131071*b) ((b+u)*178334+1)) : Plan b u := by
   refine ⟨a,w,l,d,c,p,fun h L hh hd hr => hg h L hh hd ?_ (Nat.lt_succ_of_le hr)⟩
   exact (Nat.mul_le_mul_right b (Nat.le_add_right ..)).trans hd
 

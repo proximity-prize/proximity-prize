@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionLower.Tiny7101
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 /- GoalPacket7101 -/
 section GateDefinitions
 namespace GoalPacket7101
@@ -10,13 +10,13 @@ def ExcludeAt (budget lower upper : ℕ) : Prop :=
     {F : Decoders} {a : ℕ} {w : K},
     Chord r g t B V F a w →
     budget = t.card →
-    (∀ z ∈ t, 178344 ≤ (marks r (g z)).card) →
+    (∀ z ∈ t, 178334 ≤ (marks r (g z)).card) →
     a + lower ≤ B.natDegree →
     B.natDegree ≤ a + upper → False
 
 abbrev Exclude (lower upper : ℕ) := ExcludeAt 245700000000000000 lower upper
 
 def Low : Prop := ExcludeAt 245700000000000000 1 969
-def High : Prop := ExcludeAt 250220000000000000 970 5473
+def High : Prop := ExcludeAt 250220000000000000 970 5464
 end GoalPacket7101
 end GateDefinitions

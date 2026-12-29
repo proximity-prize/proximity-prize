@@ -33,8 +33,8 @@ include h
 theorem price_mid (mini : Supply f.labels y 7619 3284 7619 (brief k f.labels y 7619) tinySum) (new : Supply f.labels y 144500 63000 144500 (fun _ _ => True) freshSum) (g : Concrete k f y) (hp : Prior D f.labels y 144500 63000 0 0 0)
     (hd : ∀ x ∈ T,eval (y x) D ≠ 0)
     (ha : Accessible (Ideal.span {H})) (hR : PolyBox k m H)
-    (hm : m ≤ 1100000000) (hu : 43 ≤ u) (hu' : u ≤ 64) (hb' : 198 ≤ b) (hb'' : b ≤ 247) :
-    T.card ≤ price7110 (max u (3*b-635)) := by
+    (hm : m ≤ 1100000000) (hu : 42 ≤ u) (hu' : u ≤ 64) (hb' : 198 ≤ b) (hb'' : b ≤ 251) :
+    T.card ≤ price7110 b u := by
   obtain ⟨n,h₀,hnn,hs₀,he⟩ := midScan.sound midReady hu hu hu' hb' hb''
   refine le_trans (le_of_lt ?_) hnn
   have hx := mini.auxiliary (hp.narrow (by decide) (by decide) le_rfl le_rfl le_rfl)

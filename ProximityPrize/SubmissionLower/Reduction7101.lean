@@ -1,8 +1,8 @@
 import ProximityPrize.SubmissionLower.Slateord8_12
 import ProximityPrize.SubmissionLower.Slateord9_3
 import ProximityPrize.SubmissionLower.Slateord9_24
-
 import ProximityPrize.SubmissionLower.Slateord9_25
+set_option Elab.async false
 set_option linter.all false
 section
 set_option linter.all false

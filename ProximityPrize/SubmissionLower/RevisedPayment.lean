@@ -163,7 +163,7 @@ theorem tight0 : testWindow 0 11912438 15959 = true := by decide +kernel
 theorem tight1 : testWindow 1 12176043 16374 = true := by decide +kernel
 theorem tight2 : testWindow 2 12559854 17484 = true := by decide +kernel
 theorem tight3 : testWindow 3 12087628 16095 = true := by decide +kernel
-theorem tight4 : testWindow 4 13747660 11070 = true := by decide +kernel
+theorem tight4 : testWindow 4 13706000 10751 = true := by decide +kernel
 
 end Iris71.Certificate.Corridor.Auction
 end
@@ -250,18 +250,18 @@ def Accounted72 : Prop :=
 
 theorem exclude_accounted (hcol : Accounted72) (c : Chord r g t B V f a w)
     (hn : 250220000000000000 = t.card)
-    (agree : ∀ z ∈ t, 178344 ≤ (marks r (g z)).card)
-    (lo : a + 1008 ≤ B.natDegree) (hi : B.natDegree ≤ a + 5473) : False := by
+    (agree : ∀ z ∈ t, 178334 ≤ (marks r (g z)).card)
+    (lo : a + 1082 ≤ B.natDegree) (hi : B.natDegree ≤ a + 5464) : False := by
   let h := B.natDegree-a
-  have hl : 1008 ≤ h := by unfold h;omega
-  have hu : h ≤ 5473 := by unfold h;omega
+  have hl : 1082 ≤ h := by unfold h;omega
+  have hu : h ≤ 5464 := by unfold h;omega
   have he : a+h=B.natDegree := by unfold h;omega
   obtain ⟨m,hm,pr,hd⟩ := passage hl hu c agree he
   obtain ⟨hk,N,L,i,j,hw,hf,hz⟩ := open_five hd
   have scene : Scene g w t h m N L i j :=
     ⟨⟨r,B,V,f,a,c,agree,he⟩,hn,by omega,hu,hm,pr,hw,hz⟩
   obtain ⟨ledger⟩ := hcol scene
-  exact (ledger.bound hk hw hf (adjusted h m hl)).not_ge hn.le
+  exact (ledger.bound hk hw hf (adjusted h m (by omega))).not_ge hn.le
 end Atlas71.Physical.Mixed.Numeric
 end
 end

@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionLower.LBudget
+set_option Elab.async false
 set_option linter.all false
 section SlopeRows
 set_option autoImplicit false

@@ -1,12 +1,12 @@
--- Scalar list estimates adapted from the Koala 71.00, 71.01 and 71.08 proofs.
 import ProximityPrize.SubmissionLower.PlaneCurve
 import Mathlib.RingTheory.MvPolynomial.Localization
 import Mathlib.RingTheory.Localization.Ideal
 import ProximityPrize.SubmissionLower.Scalar021
-
 import ProximityPrize.SubmissionLower.ScalarJointRows
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
+-- Scalar list estimates adapted from the Koala 71.00, 71.01 and 71.08 proofs.
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
@@ -43,7 +43,7 @@ theorem Gate.deny (h : Gate a w b u r t z n m s f κ ε τ σ)
     (hD : ∀ x ∈ S,eval (y x) D ≠ 0) : False := by
   subst n
   have h₀ : 0 < strength B l b u := hg.volume_eq.symm ▸ h.pos
-  have h₁ := hh.account ht hp hS hD (h.fit hg hτ he) h₀
+  have h₁ := hh.account ht hp hS hD (h.fit hg hτ he ht.price) h₀
   have h₂ := h.valid S e hS' (fun x hx =>
     ⟨ht.positive x hx,(ht.orders x hx).upper.trans (le_trans (by
       have hd := ht.model.degree
@@ -61,7 +61,7 @@ theorem Licensed.deny (h : Licensed a w b u r t z n f σ)
     (hX : ∀ x ∈ S,eval (y x) H = 0)
     (hc : ∀ {B : Box Coord} {l : ℕ}, Band B H b u (sRate b u) (vRate u) l →
       ∀ e : J → ℕ, (∀ x ∈ S,H ∈ thick (y x) (e x)) → 0 < ∑ x ∈ S,e x →
-        B.Scene H S y e (f/(l:ℚ)^2) (117445/(l:ℚ))) : False := by
+        B.Scene H S y e (f/(l:ℚ)^2) (117485/(l:ℚ))) : False := by
   obtain ⟨B,l,m,s,κ,ε,τ,hm,hε,hτ,hg,ha'⟩ := h
   choose e he using fun x => Exact.of_ne (y x) hH.prime.ne_zero
   have hv (x) (hx : x ∈ S) : 0 < e x := (he x).vanishes.mp (hX x hx)
@@ -264,17 +264,18 @@ theorem TypeCap.lower_count
     (ht : T.Nonempty) (he : ∀ z ∈ T,eval (j₀ z) R = 0)
     (hu : 0 < u₀) (h3 : 3 ∉ R.vars)
     (hb : b₀ ≤ y) (hdeg : y ≤ 229) (hs : 2*(y-1) ≤ s)
-    (hv : 2*u₀-1 ≤ v₀) (hw : v₀ < s) :
+    (hv : ∀ i : Coord, i ∈ R.vars → active R i → 0 < i.val → 2*(u₀-i.val)+1 ≤ v₀) (hw : v₀ < s) :
     (T.card:ℚ) ≤ projectedCost y u₀ s v₀ := by
   obtain ⟨i,hi,ha⟩ := hc.active_last
   have hi' := hc.variable_pos hu ha
   have hne : i ≠ 3 := by rintro rfl;exact h3 hi
   have h₃ : i < 3 := by fin_cases i <;> first | decide | contradiction
+  have hpos := hv i hi ha hi'
   let B₀ := scalarBox (6*s) v₀ (by omega) (by omega)
   have hR : Room B₀ := ⟨standard _ _,show 6*v₀ < 6*s by omega,dvd_mul_right _ _⟩
   have hsp : Speeds B₀ 6 s v₀ :=
     ⟨hR.first,hR.second,by decide,by omega,by omega,le_rfl,le_rfl⟩
-  have hl := (hc.model hR).narrowIndex hj hr hd h₀ hi ha h₃ ht he hsp (by omega) (by omega) (by omega)
+  have hl := (hc.model hR).narrowIndex hj hr hd h₀ hi ha h₃ ht he hsp (by omega) (hv i hi ha hi') (by omega)
   refine hl.trans ?_
   change ((stripFee s v₀:ℚ)/(6:ℚ)^2) * mixed (↑(6*s:ℕ)) (↑(6*v₀:ℕ)) b₀ u₀ 1 3 ≤ _
   unfold mixed projectedCost
@@ -306,8 +307,8 @@ variable {E : Type} [Field E] [Infinite E] [CharP E 2130706433]
 
 local notation "ν" => algebraMap (Polynomial k) E
 
-def longSum : ℚ := 114763409872937696099840102/47273
-def shortSum : ℚ := 42124189063772259389/47273
+def longSum : ℚ := 113856069239357640381251044/47263
+def shortSum : ℚ := 41783517558049732789/47263
 
 structure Setup (f : Family) (y : K → Coord → E) where
   basis : f.Basis
@@ -346,11 +347,12 @@ theorem Concrete.jets_at (g : Concrete k f y) (hS : S ⊆ f.labels) :
 theorem Incidence.projected (h : Incidence f y H b u T) (g : Concrete k f y)
     (hpoly : PolyBox k q H) (hq : q ≤ 1100000000)
     (hu : 0 < u) (h₀ : 3 ∉ H.vars) (hb : b ≤ m) (hm : m ≤ 229)
-    (hw : 2*u-1 < 2*(m-1)) :
-    (T.card:ℚ) ≤ projectedCost m u (↑(2*(m-1):ℕ)) (↑(2*u-1:ℕ)) :=
+    (hw : v < 2*(m-1))
+    (hv : ∀ i : Coord, i ∈ H.vars → active H i → 0 < i.val → 2*(u-i.val)+1 ≤ v) :
+    (T.card:ℚ) ≤ Scalar7109.Census.projectedCost m u (↑(2*(m-1):ℕ)) v :=
   Scalar7109.Census.TypeCap.lower_count h.toTypeCap (g.jets_at h.inside) g.rates g.properties
-    (hpoly.short hq (h.degree.le.trans (hb.trans (hm.trans (by decide)))))
-    h.nonempty h.vanishes hu h₀ hb hm le_rfl le_rfl hw
+    (hpoly.short hq (h.degree.le.trans (hb.trans (hm.trans (by decide : 229 ≤ 251)))))
+    h.nonempty h.vanishes hu h₀ hb hm le_rfl hv hw
 
 namespace Full
 variable (h : Full f y H b u T)
@@ -362,9 +364,13 @@ theorem derivative : pderiv 3 H ≠ 0 :=
   active_partial (h.degree.le.trans_lt (h.small.trans_lt (by decide : 229 < 2130706433))) h.active
 
 theorem unit (g : Setup f y) (hg : Gauge B b u l s) :
-    B.Scene H T y (fun _ => 1) (117445^2/(l:ℚ)^2) (117445/(l:ℚ)) :=
-  (hg.band h.toTypeCap h.active).unit g.rates (by decide)
-    (g.jets.sub h.inside le_rfl) h.vanishes h.nonempty
+    B.Scene H T y (fun _ => 1) (117630^2/(l:ℚ)^2) (117485/(l:ℚ)) :=
+  let hb := hg.band h.toTypeCap h.active
+  let hj := g.jets.sub h.inside le_rfl
+  hb.scene g.rates (by decide) hj
+    (fun z hz => by rw [thick_one, aeval_eq_eval]; exact h.vanishes z hz)
+    (by simpa using card_pos.mpr h.nonempty) (by positivity)
+    ((hb.ordinary g.rates (by decide) hj).mono (div_le_div_of_nonneg_right (by norm_num) (sq_nonneg _)))
 
 end Full
 end Scalar7109.Layers
@@ -391,12 +397,12 @@ variable {E : Type} [Field E] [Infinite E] [CharP E 2130706433]
 local notation "ν" => algebraMap (Polynomial k) E
 
 def slice (b u a w : ℕ) : ℚ :=
-  (117445^2/720)*costM b u (originRate b u) a w
+  (117630^2/720)*costM b u (originRate b u) a w
 
 def discard (b u : ℕ) : ℚ := slice b u b u
 
 theorem Gauge.convert (h : Gauge B b u l (originRate b u)) (a w : ℕ) :
-    (117445^2/(l:ℚ)^2)*mixed B.a B.b b u a w = slice b u a w := by
+    (117630^2/(l:ℚ)^2)*mixed B.a B.b b u a w = slice b u a w := by
   rw [slice,←h.mixed_eq,←renormalize h.speed.pos]
   ring
 
@@ -432,7 +438,7 @@ theorem graph_count (g : Concrete k f y) (hF : ShortEq k H) (hu : u = v+2)
     (hs : m ≤ 17) (hv : 0 < v) (hv' : v ≤ 3) (hy : b ≤ m+1) (hw : v ≤ m)
     (h₁ : firstCost m v ≤ A)
     (h₂ : pderiv 2 (pderiv 3 H) ≠ 0 → 3 ≤ v → secondCost m v ≤ A) :
-    (T.card:ℚ) ≤ 518600000000000*A + discard b u := by
+    (T.card:ℚ) ≤ 518700000000000*A + discard b u := by
   subst u
   obtain ⟨B,l,hg⟩ := origin_gauge h.low h.small
 
@@ -496,12 +502,12 @@ variable {E : Type} [Field E] [Infinite E] [CharP E 2130706433]
 local notation "ν" => algebraMap (Polynomial k) E
 
 def Plain (b u r t z n : ℕ) :=
-  Licensed 148213 63000 b u r t z n (117445^2) longSum
+  Licensed 148213 63000 b u r t z n (117630^2) longSum
 
 def Afford (b u r t z n : ℕ) :=
   Plain b u r t z n ∨
     ((occupancy 7619 3284 b u r t z 7619:ℚ) < shortSum ∧
-      Licensed 148213 63000 b u r t z n 7685000000 longSum)
+      Licensed 148213 63000 b u r t z n 7707000000 longSum)
 
 theorem Incidence.coprime (h : Incidence f y H b u T)
     (hd : ∀ z ∈ T,eval (y z) D ≠ 0) : IsRelPrime D H := by
@@ -527,7 +533,7 @@ theorem plain (g : Setup f y) (hp : Prior D f.labels y 148213 63000 r t z)
   intro B l hb e ho hw
   have hj := g.jets.sub (hS.trans h.inside) (le_refl (3 : Coord))
   exact hb.scene g.rates (by decide) hj ho hw (by positivity)
-    (hb.ordinary g.rates (by decide) hj)
+    ((hb.ordinary g.rates (by decide) hj).mono (div_le_div_of_nonneg_right (by norm_num) (sq_nonneg _)))
 
 theorem afford (g : Concrete k f y) (hp : Prior D f.labels y 148213 63000 r t z)
     (hd : ∀ x ∈ T,eval (y x) D ≠ 0)

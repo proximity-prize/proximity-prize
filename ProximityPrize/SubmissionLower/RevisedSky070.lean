@@ -1,7 +1,7 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.RevisedSky069
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
@@ -346,21 +346,6 @@ open Soft.Twist (p σ)
 open scoped Classical
 namespace Pressure
 namespace Wide
-theorem sharp_bound {q : I → ℕ} {E e H : ℕ} (hE : 2130706434 ≤ E) (he : e ≤ E)
-    (hq : ∀ i, q i ≤ 5) (hh : 4*d₀ ≤ H)
-    (hc : cnt q 3*1476+cnt q 4*1452+cnt q 5*1428 ≤
-      205248*1476 + 2052*min (H-4*d₀) 268700) :
-    (198*E-e)*layers (plan.B-4) (plan.w-1) (depth-H) + (198*E+plan.B)*plan.fullFee <
-      198*E*layers plan.B plan.w depth + (198*E-e-plan.B)*plan.subFee q := by
-  let x := min (H-4*d₀) 268700
-  have hd := depth_linear (x := x) (min_le_right ..)
-  have ht : layers 96 23 (depth-H) ≤ layers 96 23 (depth-(4*d₀+x)) :=
-    layers_mono (Nat.sub_le_sub_left (by unfold x; omega) _)
-  have ht' := sharp_fee hq
-  change _ ≤ 205248*1476 + 2052*x at hc
-  rw [total_fee,show plan.B = 100 by rfl,show plan.w = 24 by rfl,depth_large,
-    show 100-4=96 by decide,show 24-1=23 by decide]
-  exact comparison hE he (ht.trans (by omega)) (by omega)
 end Wide
 theorem GridData.wide_sharp {A : I → Frame} {f : K → Polynomial L} {Γ : Finset K}
     {E : ℕ} {P : Panel} {q : I → ℕ}
@@ -371,11 +356,7 @@ theorem GridData.wide_sharp {A : I → Frame} {f : K → Polynomial L} {Γ : Fin
     (hc : cnt q 3*1476+cnt q 4*1452+cnt q 5*1428 ≤
       205248*1476 + 2052*min (ht P-4*d₀) 268700) :
     Γ.card ≤ 338085*E := by
-  have h := hg.reach hi hu hv hh hz he (p := Wide.plan) (by exact ⟨by decide,by decide⟩)
-    (by decide) (fun z hz => Wide.floor (hg.hits z hz))
-    (Wide.sharp_bound hE he hq (quartic_ht hu) hc)
-  change 10000*Γ.card ≤ 10000*172+10000*(198*E+24*E+172)+89000*171*(198*E+24*E+172) at h
-  omega
+  exact hg.wide hi hu hv hh hz hE he hq hc
 end Pressure
 end Quartz72
 end
@@ -1135,7 +1116,7 @@ namespace Pressure
 namespace Axis
 namespace Forced
 open Plate
-def rack : Plate := ⟨129,30,93,66,122,180,5903,262144,3565,255440,3345,232190,101711,209684,94550,2295,2265,192950⟩
+def rack : Plate := ⟨129,30,93,66,132,165,5903,262144,3565,255440,3345,232190,101711,209684,94550,2295,2265,192950⟩
 def extra (d : Plate) :=
   area (d.B-4) (d.w-1) (d.m+d.u-4) + d.v + d.y = d.F+d.p+d.c ∧
     d.f+d.e+d.F+d.p+d.c ≤ 10000000

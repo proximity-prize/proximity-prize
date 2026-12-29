@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.PeakLots7114
 import ProximityPrize.SubmissionLower.RevisedMaps
 import ProximityPrize.SubmissionLower.RevisedCredit
 import ProximityPrize.SubmissionLower.RevisedToll
@@ -29,9 +30,10 @@ variable {i j : Bin} {h e f k : ℕ} {L : Layers (value M)}
 def remain (N : Net Ω (Fin 5)) (C : ℕ) (i : Bin) (Γ : Finset K) (cut : K → Ideal R) (count : ℚ) : Prop :=
   ((keepOnly N C i Γ cut).card:ℚ) ≤ count*scale + (jobs N C i Γ cut + 945/1000*scale)
 
+variable {ls : List Bin} {limit : ℕ}
 theorem Assignment.balance (sel : Assignment N C (gateTime j) g w₀ Γ cut)
-    (s : Selection N G C ((e:ℚ)/1000) L f (lane k) i j)
-    (hs : (mkFrame M e i j).safe (price k i)) (ok : check k M e = true)
+    (s : Selection N G C ((e:ℚ)/1000) L f ls i j)
+    (hs : (mkFrame M e i j).safe limit) (ok : checkList ls M e = true)
     (u : Ruling.Tuned.Agreement g w₀ Γ h) (hh : Span72 h) (hn : 250220000000000000 = Γ.card)
     {count : ℚ} (short : remain N C i Γ cut count) :
     (Γ.card:ℚ)/scale ≤ count + spill Γ cut (e/1000) + (mkFrame M e i j).bill ∨
@@ -119,13 +121,55 @@ def Reported72 : Prop :=
     ∀ cut, Assignment N ((panel h m).cost h*1000) (gateTime j) g w t cut →
     Nonempty (Report N ((panel h m).cost h*1000) (panel h m).slope (band h m) i j t cut)
 
+theorem exclude_reported_at (hcol : Reported72) (c : Chord r g t B V f a w)
+    (hn : 250220000000000000 = t.card)
+    (agree : ∀ z ∈ t, 178334 ≤ (marks r (g z)).card)
+    (hl : 1008 ≤ h) (hu : h ≤ 5464) (he : a+h=B.natDegree)
+    (hm : m ≤ h) (pr : Catalog.Price5 g w t h m ∧ CommonLift g w t h m) : False := by
+  have hd := passage_at hl hu c agree he hm pr.2
+  obtain ⟨hk,N,L,i,j,hw,hf,hz⟩ := open_five hd
+  have scene : Scene g w t h m N L i j :=
+    ⟨⟨r,B,V,f,a,c,agree,he⟩,hn,by omega,hu,hm,pr,hw,hz⟩
+  obtain ⟨cut,sel⟩ := scene.assignment
+  obtain ⟨ledger⟩ := hcol scene cut sel
+  exact ledger.bound sel hw hf (certified h m) hk (adjusted h m hl) scene.data ⟨by omega,hu⟩ hn
+
+/-- The part of the upper interval left after the four non-peak panels.
+The same index supplies both price bounds and the mixed layer estimate. -/
+def Peak7114 : Prop :=
+  ∃ (g : Decoders) (w : K) (t : Finset K) (h m : ℕ),
+    Iris71.Geo.Ruling.Tuned.Agreement g w t h ∧ 250220000000000000 = t.card ∧
+    1008 ≤ h ∧ h ≤ 1081 ∧ 883 ≤ m ∧ m ≤ h ∧
+    Catalog.Tight5 g w t h m ∧ Iris71.Geo.Radial.Sextic.Catalog.Price6 g w t h m ∧
+    (∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m → Atlas71.Lift.HasMixedLift g w t h τ C) ∧
+    View.PeakPicked g w t h peak7114
+
+theorem reduce_peak (hcol : Reported72) (c : Chord r g t B V f a w)
+    (hn : 250220000000000000 = t.card)
+    (agree : ∀ z ∈ t, 178334 ≤ (marks r (g z)).card)
+    (lo : a + 1008 ≤ B.natDegree) (hi : B.natDegree ≤ a + 5464) : Peak7114 := by
+  let h := B.natDegree-a
+  have hl : 1008 ≤ h := by unfold h; omega
+  have hu : h ≤ 5464 := by unfold h; omega
+  have he : a+h=B.natDegree := by unfold h; omega
+  obtain ⟨m,hm,h5,h6,lift⟩ := joint_prices hl hu c agree he
+  by_cases clear : 1082 ≤ h ∨ m < 883
+  · exact (exclude_reported_at hcol c hn agree hl hu he hm ⟨h5.relax,clear,lift⟩).elim
+  have ht : h ≤ 1081 := by omega
+  have hs : 883 ≤ m := by omega
+  have ok : peak7114.matches h m := by simp [Panel.matches,peak7114]; omega
+  obtain ⟨U,u⟩ := Panel.obtain_layer peak_valid ok hm c agree he lift
+  have view : View peak7114 h m := ⟨peak_valid,ok,Donor.hi u⟩
+  exact ⟨g,w,t,h,m,⟨r,B,V,f,a,c,agree,he⟩,hn,hl,ht,hs,hm,h5,h6 (by omega) hs,lift,
+    view.selectPeak u⟩
+
 theorem exclude_reported (hcol : Reported72) (c : Chord r g t B V f a w)
     (hn : 250220000000000000 = t.card)
-    (agree : ∀ z ∈ t, 178344 ≤ (marks r (g z)).card)
-    (lo : a + 1008 ≤ B.natDegree) (hi : B.natDegree ≤ a + 5473) : False := by
+    (agree : ∀ z ∈ t, 178334 ≤ (marks r (g z)).card)
+    (lo : a + 1082 ≤ B.natDegree) (hi : B.natDegree ≤ a + 5464) : False := by
   let h := B.natDegree-a
-  have hl : 1008 ≤ h := by unfold h;omega
-  have hu : h ≤ 5473 := by unfold h;omega
+  have hl : 1082 ≤ h := by unfold h;omega
+  have hu : h ≤ 5464 := by unfold h;omega
   have he : a+h=B.natDegree := by unfold h;omega
   obtain ⟨m,hm,pr,hd⟩ := passage hl hu c agree he
   obtain ⟨hk,N,L,i,j,hw,hf,hz⟩ := open_five hd
@@ -133,7 +177,7 @@ theorem exclude_reported (hcol : Reported72) (c : Chord r g t B V f a w)
     ⟨⟨r,B,V,f,a,c,agree,he⟩,hn,by omega,hu,hm,pr,hw,hz⟩
   obtain ⟨cut,sel⟩ := scene.assignment
   obtain ⟨ledger⟩ := hcol scene cut sel
-  exact ledger.bound sel hw hf (certified h m) hk (adjusted h m hl) scene.data ⟨by omega,hu⟩ hn
+  exact ledger.bound sel hw hf (certified h m) hk (adjusted h m (by omega)) scene.data ⟨by omega,hu⟩ hn
 end Atlas71.Physical.Mixed.Numeric
 end
 end

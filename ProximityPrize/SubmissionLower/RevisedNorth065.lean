@@ -1,7 +1,7 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.RevisedNorth055
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
@@ -518,7 +518,7 @@ theorem strength₄_sum (A : I → Frame) (f : Polynomial L) (z : L) (q : I → 
 theorem tip_cap₅ (hh : Exact A P q) (ha : Function.Injective fun i => (A i).α)
     (hf : f.natDegree ≤ d₀) (hn : sample f z (tip P) ≠ 0)
     (hv : degreeOf 1 P ≤ 1) (hs : target ≤ score A f z) (hl : lost₄ A f z q ≤ μ) :
-    cnt q 3 + cnt q 5 ≤ 214871 + μ + (ht P - 4*d₀) := by
+    cnt q 3 + cnt q 5 ≤ 214881 + μ + (ht P - 4*d₀) := by
   have hu : ∑ i, strength₄ A f z q i ≤ ht (tip P) := by
     apply degree_floor ha hf hn
     intro i
@@ -792,15 +792,15 @@ open Soft.Twist (p σ)
 open scoped Classical
 namespace Pressure
 namespace Wide
-def depth : ℕ := 75*target
-theorem area_large : area 100 24 75 = 53650 := by decide +kernel
-theorem area₂ : area 96 23 73 = 49000 := by decide +kernel
-theorem area₃ : area 96 23 72 = 47524 := by decide +kernel
-theorem area₄ : area 96 23 71 = 46072 := by decide +kernel
-theorem area₅ : area 96 23 70 = 44644 := by decide +kernel
-theorem depth_large : layers 100 24 depth = 13514904550 := by decide +kernel
-theorem depth_small : layers 96 23 (depth-4*d₀) = 11990200712 := by decide +kernel
-theorem cols_small : cols 96 23 = 2052 := by decide +kernel
+def depth : ℕ := 76*target
+theorem area_large : area 103 25 76 = 56901 := by decide +kernel
+theorem area₂ : area 99 24 74 = 52075 := by decide +kernel
+theorem area₃ : area 99 24 73 = 50525 := by decide +kernel
+theorem area₄ : area 99 24 72 = 49000 := by decide +kernel
+theorem area₅ : area 99 24 71 = 47500 := by decide +kernel
+theorem depth_large : layers 103 25 depth = 14331861960 := by decide +kernel
+theorem depth_small : layers 99 24 (depth-4*d₀) = 12745447050 := by decide +kernel
+theorem cols_small : cols 97 24 = 2150 := by decide +kernel
 end Wide
 end Pressure
 end Quartz72
@@ -821,7 +821,7 @@ open Soft.Twist (p σ)
 open scoped Classical
 namespace Pressure
 namespace Wide
-def plan : Scheme := ⟨100,24,fun _ => 75⟩
+def plan : Scheme := ⟨103,25,fun _ => 76⟩
 theorem slide {B w L x : ℕ} (h : x + d₀*B ≤ L) :
     layers B w (L-x) + cols B w*x = layers B w L := by
   rw [layers,layers,cols,sum_mul,← sum_add_distrib]
@@ -831,11 +831,19 @@ theorem slide {B w L x : ℕ} (h : x + d₀*B ≤ L) :
   have hd := Nat.mul_le_mul_left d₀ hu
   exact congrArg (fun r => (min i w + 1)*r) (by omega : L-x-d₀*i+x = L-d₀*i)
 theorem depth_linear {x : ℕ} (hx : x ≤ 268700) :
-    layers 96 23 (depth-(4*d₀+x)) + 2052*x = 11990200712 := by
-  have he := slide (B := 96) (w := 23) (L := depth-4*d₀)
-    (x := x) (by unfold depth target d₀; omega)
-  rw [cols_small,depth_small,Nat.sub_sub] at he
-  exact he
+    layers 99 24 (depth-(4*d₀+x)) + 2156*x ≤ 12745447050 := by
+  have he := slide (B := 97) (w := 24) (L := depth-4*d₀)
+    (x := x) (by unfold depth target d₀;omega)
+  rw [cols_small,Nat.sub_sub] at he
+  rw [← depth_small]
+  have cut (y : ℕ) : layers 99 24 y = layers 97 24 y +
+      25*(y-d₀*98) + 25*(y-d₀*99) := by
+    unfold layers
+    rw [sum_range_succ,sum_range_succ]
+    rfl
+  rw [cut,cut (depth-4*d₀)]
+  unfold depth target d₀ at *
+  omega
 end Wide
 end Pressure
 end Quartz72

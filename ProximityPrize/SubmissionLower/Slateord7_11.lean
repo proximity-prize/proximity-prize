@@ -1,6 +1,8 @@
--- SpotCarry
 import ProximityPrize.SubmissionLower.Slateord7_17
 import ProximityPrize.SubmissionLower.BevelInterpolation
+set_option Elab.async false
+set_option linter.all false
+-- SpotCarry
 set_option linter.all false
 set_option Elab.async false
 set_option autoImplicit false

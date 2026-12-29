@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionLower.MidGraphLocal
 import ProximityPrize.SubmissionLower.Arc015
 set_option linter.all false
+
 set_option Elab.async false
 
 /-! Filtered rank on the derivative graph. A layer with W exponent k
@@ -111,7 +112,7 @@ theorem level_one (B : Box J) (l : ℕ) (Q : Ideal (Ext E)) (n : ℕ) :
 theorem level_pow (hl : 0 < l) (hx : x ∈ level B l Q i) (n : ℕ) :
     x^n ∈ level B l Q (n*i) := by
   induction n with
-  | zero => rw [pow_zero];exact level_one .. 
+  | zero => rw [pow_zero];exact level_one ..
   | succ n ih => rw [pow_succ,Nat.succ_mul];exact level_mul hl ih hx
 
 theorem level_of_cap (hs : Speeds B l s v) (ho : WeightCap (fun _ => 1) a F)
@@ -503,7 +504,7 @@ theorem H_diff (hl : 0 < l) (hd : dim (base Q) = 2) (B : Box J) :
   obtain ⟨d,h⟩ := difference hm hp.le (eventually_eval_affineHilbertPolynomial P)
   refine ⟨d,fun t => ?_⟩
   let n := t/(500*l)
-  have h₁ : n*(500*l) ≤ t := Nat.div_mul_le_self .. 
+  have h₁ : n*(500*l) ≤ t := Nat.div_mul_le_self ..
   have h₂ : t < (n+1)*(500*l) := by
     rw [mul_comm]
     exact Nat.lt_mul_div_succ _ (by omega)

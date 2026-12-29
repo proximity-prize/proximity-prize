@@ -1,4 +1,7 @@
 import ProximityPrize.SubmissionLower.Sky036
+set_option linter.all false
+
+set_option Elab.async false
 
 namespace PackedQuinticSky037
 

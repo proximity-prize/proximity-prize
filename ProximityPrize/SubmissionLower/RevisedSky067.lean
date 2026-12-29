@@ -1,7 +1,7 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.RevisedSky066
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
@@ -360,23 +360,23 @@ theorem bill_le (B C D h m v : ℕ) :
   rw [sum_mul,sum_mul,← sum_add_distrib,← Fin.sum_univ_eq_sum_range]
   exact sum_le_sum fun j _ => cost_estimate (A.base.width B j) (C+1)
     (A.charge m v j) (A.base.power m v j) e
-theorem finrank_lower98 (C D h : ℕ) :
-    (C+1) * (99*h) ≤ finrank L (Series 98 C D h) + (C+1) * (D*4851) := by
+theorem finrank_lower115 (C D h : ℕ) :
+    (C+1) * (116*h) ≤ finrank L (Series 115 C D h) + (C+1) * (D*6670) := by
   rw [dimension,← Nat.mul_add]
   apply Nat.mul_le_mul_left
-  have hs : (∑ j : Fin (98+1), (j:ℕ)) = 4851 := by
+  have hs : (∑ j : Fin (115+1), (j:ℕ)) = 6670 := by
     rw [Fin.sum_univ_eq_sum_range (fun j => j)]
     decide
-  have h₀ := sum_le_sum (s := (univ : Finset (Fin (98+1))))
+  have h₀ := sum_le_sum (s := (univ : Finset (Fin (115+1))))
     (fun j _ => (show h ≤ h-D*(j:ℕ)+D*(j:ℕ) by omega))
   rw [sum_add_distrib,← mul_sum,hs,sum_const,card_univ,Fintype.card_fin,smul_eq_mul] at h₀
   exact h₀
-theorem size98 (C w n : ℕ) :
-    Pole.size 98 C w n = (C+1)*4851*n + w*318549*n := by
-  have h₁ : (∑ i ∈ range 99, (98-i)) = 4851 := by decide
-  have h₂ : (∑ i ∈ range 99, (98-i)^2) = 318549 := by decide
+theorem size115 (C w n : ℕ) :
+    Pole.size 115 C w n = (C+1)*6670*n + w*513590*n := by
+  have h₁ : (∑ i ∈ range 116, (115-i)) = 6670 := by decide
+  have h₂ : (∑ i ∈ range 116, (115-i)^2) = 513590 := by decide
   calc
-    _ = ∑ i ∈ range 99, ((C+1)*(98-i)*n + w*(98-i)^2*n) := by
+    _ = ∑ i ∈ range 116, ((C+1)*(115-i)*n + w*(115-i)^2*n) := by
       refine sum_congr rfl fun i _ => ?_
       ring
     _ = _ := by rw [sum_add_distrib,← sum_mul,← sum_mul,← mul_sum,← mul_sum,h₁,h₂]
@@ -403,46 +403,46 @@ variable {B C D h m v e : ℕ}
 namespace Relay
 open Station (orders extra width power)
 theorem flex_bill (A : Relay e) (D h : ℕ) :
-    A.bill 98 (257*e) D h 55 12 ≤
-      1045*(257*e+1) + 3249*e + (if A.base.slope ≠ true then 365657*e+1431 else 0) := by
+    A.bill 115 (218*e) D h 65 14 ≤
+      1452*(218*e+1) + 5313*e + (if A.base.slope ≠ true then 426797*e+1974 else 0) := by
   refine (A.bill_le ..).trans ?_
   cases hs : A.base.slope
-  · have h₀ : A.fee₀ 98 55 12 = 2476 := by
+  · have h₀ : A.fee₀ 115 65 14 = 3426 := by
       simp only [fee₀,orders,extra,width,charge,hs,Bool.false_eq_true,ite_false]
       decide
-    have h₁ : A.fee₁ 98 55 12 = 1139 := by
+    have h₁ : A.fee₁ 115 65 14 = 1778 := by
       simp only [fee₁,orders,extra,width,charge,power,hs,Bool.false_eq_true,ite_false]
       decide
     rw [h₀,h₁,ite_eq_left (by decide)]
     omega
-  · have h₀ : A.fee₀ 98 55 12 = 1045 := by
+  · have h₀ : A.fee₀ 115 65 14 = 1452 := by
       simp only [fee₀,orders,extra,width,charge,hs,ite_true]
       decide
-    have h₁ : A.fee₁ 98 55 12 = 3249 := by
+    have h₁ : A.fee₁ 115 65 14 = 5313 := by
       simp only [fee₁,orders,extra,width,charge,power,hs,ite_true]
       decide
     rw [h₀,h₁,ite_eq_right (by decide),add_zero]
-theorem flex_slack {e b D f : ℕ} (he : 2130706434 ≤ e) (hb : 998 ≤ b)
+theorem flex_slack {e b D f : ℕ} (he : 2130706434 ≤ e) (hb : 1008 ≤ b)
     (hd : D ≤ 131071 + b) (hf : f ≤ 262144) :
-    262144*(1045*(257*e+1)+3249*e) + f*(365657*e+1431) +
-      (Pole.size 98 (257*e) 1 b + Pole.size 98 (257*e) p b) + (257*e+1)*(D*4851) <
-      (257*e+1)*(99*(98*b+98*b+(178344*55+f*12))) := by
-  rw [size98,size98]
+    262144*(1452*(218*e+1)+5313*e) + f*(426797*e+1974) +
+      (Pole.size 115 (218*e) 1 b + Pole.size 115 (218*e) p b) + (218*e+1)*(D*6670) <
+      (218*e+1)*(116*(115*b+115*b+(178334*65+f*14))) := by
+  rw [size115,size115]
   unfold Soft.Twist.p
   have hde := Nat.mul_le_mul_right e hd
   have hfe := Nat.mul_le_mul_right e hf
-  have hbe := Nat.mul_le_mul_left (b-998) he
+  have hbe := Nat.mul_le_mul_left (b-1008) he
   rw [Nat.mul_sub_right_distrib,Nat.mul_sub_right_distrib] at hbe
   have hm₁ := Nat.mul_le_mul_right 2130706434 hb
   have hm₂ := Nat.mul_le_mul_right e hb
-  have hprod : b*2130706434 + 998*e ≤ b*e + 998*2130706434 := by omega
+  have hprod : b*2130706434 + 1008*e ≤ b*e + 1008*2130706434 := by omega
   linarith only [hd,hde,hf,hfe,hprod,he,hb]
-def budgetHeight (b f : ℕ) := 98*b+98*b+(178344*55+f*12)
+def budgetHeight (b f : ℕ) := 115*b+115*b+(178334*65+f*14)
 theorem flex_budget (A : I → Relay e) {b D : ℕ} (he : 2130706434 ≤ e)
-    (hb : 998 ≤ b) (hd : D ≤ 131071 + b) :
-    (∑ i, (A i).bill 98 (257*e) D (budgetHeight b (residue (grid A))) 55 12) +
-      (Pole.size 98 (257*e) 1 b + Pole.size 98 (257*e) p b) <
-      finrank L (Series 98 (257*e) D (budgetHeight b (residue (grid A)))) := by
+    (hb : 1008 ≤ b) (hd : D ≤ 131071 + b) :
+    (∑ i, (A i).bill 115 (218*e) D (budgetHeight b (residue (grid A))) 65 14) +
+      (Pole.size 115 (218*e) 1 b + Pole.size 115 (218*e) p b) <
+      finrank L (Series 115 (218*e) D (budgetHeight b (residue (grid A)))) := by
   have hw : residue (grid A) ≤ 262144 := by
     unfold residue
     exact (card_filter_le _ _).trans (by rw [card_univ,IRSProfile.card_index])
@@ -450,7 +450,7 @@ theorem flex_budget (A : I → Relay e) {b D : ℕ} (he : 2130706434 ≤ e)
     flex_bill (A i) _ _) _) ?_
   rw [sum_add_distrib,sum_const,card_univ,IRSProfile.card_index,smul_eq_mul,
     ← sum_filter,sum_const,smul_eq_mul]
-  exact Nat.lt_of_add_lt_add_right ((flex_slack he hb hd hw).trans_le (finrank_lower98 ..))
+  exact Nat.lt_of_add_lt_add_right ((flex_slack he hb hd hw).trans_le (finrank_lower115 ..))
 end Relay
 end Sheet
 variable {r : I → K} {g F : Decoders} {t Γ : Finset K} {B V : Polynomial K} {a : ℕ} {w : K}
@@ -463,7 +463,7 @@ theorem Input.flex_station (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     Γ.card ≤ 222130*e+96 := by
   have hinj : Function.Injective (fun i => (A i).base.x) := by
     exact (fun i j hij => anch_injective ((hx i).symm.trans (hij.trans (hx j))))
-  have hb : 998 ≤ B.natDegree := by
+  have hb : 1008 ≤ B.natDegree := by
     have := h.lower
     omega
   obtain ⟨P,R,hP,hR,hpr,hu,hv,hz⟩ := posts h
@@ -471,8 +471,8 @@ theorem Input.flex_station (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
   have hr : avoids R (Relay.grid A) := fun i => by rw [hx]; exact hv i
   let D := 131071 + B.natDegree - a
   let L₀ := Relay.budgetHeight B.natDegree (residue (Relay.grid A))
-  obtain ⟨H,hn,h₀,h₁,h₂,h₃,hh⟩ := Relay.interpolation_poles P R A hinj hp hr hpr 98 (257*e) D 55 12
-    178344 L₀ (by rw [hP,hR]; exact le_rfl)
+  obtain ⟨H,hn,h₀,h₁,h₂,h₃,hh⟩ := Relay.interpolation_poles P R A hinj hp hr hpr 115 (218*e) D 65 14
+    178334 L₀ (by rw [hP,hR]; exact le_rfl)
     (by rw [hP,hR]; exact Relay.flex_budget A he hb (Nat.sub_le ..))
   have he' : ∀ z ∈ Γ, eval (Curve.scalarPoint g z) H = 0 := by
     intro z hz'
@@ -1090,9 +1090,9 @@ structure Fits (d : ℕ) : Prop where
   span : A.span = spanAt d
   power : A.seedCost = powerAt d
 theorem local_bill (d : ℕ) (hf : A.Fits d) (D h : ℕ) :
-    A.bill 74 (330*e) D h 42 ≤
-      903*(330*e+1) + (if 3 ≤ d then 585*(330*e+1)+660*e else 0) +
-        (if 4 ≤ d then 831*(330*e+1)+5620*e else 0) := by
+    A.bill 74 (400*e) D h 42 ≤
+      903*(400*e+1) + (if 3 ≤ d then 585*(400*e+1)+660*e else 0) +
+        (if 4 ≤ d then 831*(400*e+1)+5620*e else 0) := by
   refine (A.bill_le ..).trans ?_
   have hf₀ : A.fee₀ 74 42 = if 4 ≤ d then 2319 else if 3 ≤ d then 1488 else 903 := by
     simp only [fee₀,orders,Station.width,A.plain,Bool.false_eq_true,ite_false,

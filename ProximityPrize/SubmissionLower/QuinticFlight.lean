@@ -530,7 +530,7 @@ def bill3 : Terms (16095/1000) where
     convert okh3 using 1
     norm_num [Lens.cutoff,Projection.lens,topRate,mh3]
 
-def bill4 : Terms (11070/1000) where
+def bill4 : Terms (10751/1000) where
   g := mg4
   h := mh4
   gl := dg4

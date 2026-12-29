@@ -1,6 +1,8 @@
 import ProximityPrize.SubmissionLower.Arc118
 set_option linter.all false
+
 set_option Elab.async false
+
 namespace Aster71.Swell
 
 /-- The two coordinates of successive nodes use fixed-width unsigned increments.

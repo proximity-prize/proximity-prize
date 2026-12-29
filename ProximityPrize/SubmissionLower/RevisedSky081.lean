@@ -1,7 +1,7 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.RevisedSky080
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
@@ -533,7 +533,7 @@ namespace Round
 variable (v : Profile)
 structure Base : Prop where
   h0 : Row.Holds ⟨1,-1,0,0,0,0,0,0,1008⟩ v
-  h1 : Row.Holds ⟨-1,1,0,0,0,0,0,0,-5473⟩ v
+  h1 : Row.Holds ⟨-1,1,0,0,0,0,0,0,-5464⟩ v
   h2 : Row.Holds ⟨0,1,0,0,0,0,0,0,-21100⟩ v
   h3 : Row.Holds ⟨0,0,1,0,0,0,0,0,-262144⟩ v
   h4 : Row.Holds ⟨0,0,-1,1,0,0,0,0,0⟩ v

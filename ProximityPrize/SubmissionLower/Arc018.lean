@@ -262,13 +262,13 @@ open MvPolynomial
 variable {b₀ w₀ : ℕ}
 
 theorem Rate.Valid.pole_bound (h : r.Valid b.d) :
-    ((r.c+1:ℚ)/l)*((↑(r.surface+1190:ℕ):ℚ)/l) ≤ (89000:ℚ)^2/(l:ℚ)^2 := by
+    ((r.c+1:ℚ)/l)*((↑(r.surface+1240:ℕ):ℚ)/l) ≤ (89000:ℚ)^2/(l:ℚ)^2 := by
   rw [div_mul_div_comm,pow_two (l:ℚ)]
   apply div_le_div_of_nonneg_right _ (by positivity)
   exact_mod_cast h.pole_product
 
 theorem Rate.Valid.pole_check (h : r.Valid b.d) :
-    r.wt b.d + 21000000 ≤ (r.x-18768)*(r.surface+1190) := by
+    r.wt b.d + 21000000 ≤ (r.x-18778)*(r.surface+1240) := by
   exact h.fresh_cost
 
 theorem Rate.Valid.pole_deg (h : r.Valid b.d) (hs : s ≤ 38) :
@@ -277,7 +277,7 @@ theorem Rate.Valid.pole_deg (h : r.Valid b.d) (hs : s ≤ 38) :
   exact Nat.mul_le_mul ((Nat.sub_le _ _).trans
     (Nat.add_le_add (Nat.mul_le_mul hx hx) (Nat.mul_le_mul_left _ hx))) hs
 
-theorem Heavy.weaker {c : ℚ} (h : Heavy B₀ D T j₀ s v₀ l c (r.surface+1190)) :
+theorem Heavy.weaker {c : ℚ} (h : Heavy B₀ D T j₀ s v₀ l c (r.surface+1240)) :
     Heavy B₀ D T j₀ s v₀ l c r.surface := by
   refine ⟨h.prime,h.dim_eq,h.sites,h.scale,h.left,h.right,h.pos,h.curves,?_⟩
   intro h'
@@ -287,7 +287,7 @@ theorem Heavy.weaker {c : ℚ} (h : Heavy B₀ D T j₀ s v₀ l c (r.surface+11
       (Nat.le_add_right _ _)) (by positivity)) h.pos) (coeff_nonneg h.dim_eq.le))
 
 theorem Heavy.pole [CharP E 2130706433]
-    (h : Heavy B₀ D T j₀ s v₀ l ((r.c+1:ℚ)/l) (r.surface+1190))
+    (h : Heavy B₀ D T j₀ s v₀ l ((r.c+1:ℚ)/l) (r.surface+1240))
     (hr : r.Valid b.d) (hn : 2*r.x ≤ n)
     (hJ : JetData f ι u d j₀ T 3 n)
     (hm : ∀ z ∈ T,(scalarMotion d R).Regular d (j₀ z))
@@ -304,9 +304,9 @@ theorem Heavy.pole [CharP E 2130706433]
   have h' : b.d ≤ r.x := by omega
   have hfee : Tariff B₀ s v₀ Q (r.wt b.d) :=
     ⟨h₁.check _ _ _ _ h' hn,h₂.check _ _ _ _ h' hn⟩
-  have hw : 18768 < r.x := by omega
+  have hw : 18778 < r.x := by omega
   have he := hr.pole_check
-  generalize hδ : (18768:ℕ) = δ₁ at hw he
+  generalize hδ : (18778:ℕ) = δ₁ at hw he
   have hc := Motion.controlled h₁ h₂ hm
   have hQ : Still (M₀.differential d) D 21000000 Q := h.still hfee
     (t:=r.x-δ₁) (by omega) he (hJ.check hm rfl b hδ hw.le hn)
@@ -522,7 +522,7 @@ theorem JetData.pole_surface [CharP E 2130706433]
   have hreg (z : K) (hz : z ∈ U) : (scalarMotion d R).Regular d (j₀ z) :=
     (h.aligned z (hu hz)).full_regular (hv z (hu hz)) (ha z (hu hz))
   by_contra hh
-  have hH : Heavy B₀ D U j₀ s v₀ l ((r.c+1:ℚ)/l) (r.surface+1190) :=
+  have hH : Heavy B₀ D U j₀ s v₀ l ((r.c+1:ℚ)/l) (r.surface+1240) :=
     ⟨hp,hd,hsites,hs.pos,hs.horizontal,hs.vertical,by positivity,
       (hcurve.restrict hD).sub hu,hh⟩
   have hD' := hD (Ideal.mem_span_singleton_self R)
@@ -586,7 +586,7 @@ variable {b₀ u₀ : ℕ} {w₀ : K → ℕ} {a₀ : ℚ}
 structure Band (B : Box Coord) (R : MvPolynomial Coord E) (b u s v l : ℕ) : Prop extends
     Model B R b u where
   active : 3 ∈ R.vars
-  small : b ≤ 247
+  small : b ≤ 251
   speed : Speeds B l s v
   scale : l ≤ 49584
   multiple : 3 ∣ l
@@ -603,7 +603,7 @@ theorem derivative : pderiv 3 R ≠ 0 :=
 
 theorem curve (hr : r.Valid b.d) (hn : 1074472 ≤ n)
     (hj : JetData f ι u d j₀ T 3 n) :
-    RateCap (B₀.chart E) (Ideal.span {R}) T j₀ (fun _ => 1) 1 (117445/(l:ℚ)) := by
+    RateCap (B₀.chart E) (Ideal.span {R}) T j₀ (fun _ => 1) 1 (117485/(l:ℚ)) := by
   have hβ := hr.bounds.2.2.2.2.2.2.2.2.2.1
   have hc := hr.bounds.2.2.2.1
   have hb := h.small
@@ -617,12 +617,12 @@ theorem scene (hr : r.Valid b.d) (hn : 1074472 ≤ n)
     (ho : ∀ z ∈ T,R ∈ thick (j₀ z) (w₀ z)) (hw : 0 < ∑ z ∈ T,w₀ z)
     (ha : 0 ≤ a₀)
     (hh : RateCap (B₀.chart E) (Ideal.span {R}) T j₀ (fun _ => 1) 2 (a₀/(l:ℚ)^2)) :
-    B₀.Scene R T j₀ w₀ (a₀/(l:ℚ)^2) (117445/(l:ℚ)) :=
+    B₀.Scene R T j₀ w₀ (a₀/(l:ℚ)^2) (117485/(l:ℚ)) :=
   ⟨h.prime,h.room.toStandard,ho,hw,hh,h.curve hr hn hj,by positivity,by positivity⟩
 
 theorem ordinary (hr : r.Valid b.d) (hn : 1074472 ≤ n)
     (hj : JetData f ι u d j₀ T 3 n) :
-    RateCap (B₀.chart E) (Ideal.span {R}) T j₀ (fun _ => 1) 2 (117445^2/(l:ℚ)^2) := by
+    RateCap (B₀.chart E) (Ideal.span {R}) T j₀ (fun _ => 1) 2 (117485^2/(l:ℚ)^2) := by
   have hβ := hr.bounds.2.2.2.2.2.2.2.2.2.1
   have hc := hr.bounds.2.2.2.1
   have hb := h.small
@@ -708,15 +708,15 @@ theorem Model.projected
     (hvar : i₀ ∈ R.vars) (ha : active R i₀) (hi : i₀ < 3)
     (ht : T.Nonempty) (he : ∀ z ∈ T,eval (j₀ z) R = 0)
     (hs : Speeds B₀ 6 s v₀) (hb : 2*(b₀-1) ≤ s) (hw : 2*(u₀-i₀.val)+1 ≤ v₀)
-    (hdeg : b₀ ≤ 247) :
-    (T.card:ℚ) ≤ (117445/6)^2 * mixed B₀.a B₀.b b₀ u₀ 1 3 := by
+    (hdeg : b₀ ≤ 251) :
+    (T.card:ℚ) ≤ (117485/6)^2 * mixed B₀.a B₀.b b₀ u₀ 1 3 := by
   have h₀ := frozen hj i₀
   have hl : Law R i₀ b₀ u₀ := ⟨hm.law.ordinary,hm.law.index,ha⟩
   have hc := hr.bounds.2.2.2.1
   have hβ := hr.bounds.2.2.2.2.2.2.2.2.2.1
   have hchar : b₀ < 2130706433 := by omega
   have hscene : B₀.Scene R T (freeze i₀ ∘ j₀) (fun _ => 1)
-      ((117445/6)^2) ((r.c+1:ℚ)/6) := by
+      ((117485/6)^2) ((r.c+1:ℚ)/6) := by
     refine ⟨hm.prime,hm.room.toStandard,?_,?_,?_,?_,by norm_num,by positivity⟩
     · intro z hz
       rw [thick_one,aeval_eq_eval,Function.comp_apply,kept_value (kept_iff.mpr ha),he _ hz]
@@ -1173,7 +1173,7 @@ theorem solid (hr : r.Valid b.d)
     (hR : PolyBox k m R) (hm : m ≤ 1100000000)
     (haux : ∃ F, F ∉ Ideal.span {R} ∧ F.totalDegree ≤ 7652 ∧ ShortEq k F ∧
       ∀ z ∈ T, eval (j₀ z) F = 0) :
-    RateCap (B₀.chart E) (Ideal.span {R}) T j₀ (fun _ => 1) 2 (7685000000/(l:ℚ)^2) := by
+    RateCap (B₀.chart E) (Ideal.span {R}) T j₀ (fun _ => 1) 2 (7687000000/(l:ℚ)^2) := by
   obtain ⟨κ₀,hι⟩ := hp.inclusion
   have hn := hp.length
   have hx := hr.bounds.2.2.1
@@ -1195,7 +1195,7 @@ theorem pole (hr : r.Valid b.d)
 theorem unit (hr : r.Valid b.d) (hn : 1074472 ≤ n)
     (hj : JetData f ι u d j₀ T 3 n)
     (hv : ∀ z ∈ T,eval (j₀ z) R = 0) (ht : T.Nonempty) :
-    B₀.Scene R T j₀ (fun _ => 1) (117445^2/(l:ℚ)^2) (117445/(l:ℚ)) := by
+    B₀.Scene R T j₀ (fun _ => 1) (117485^2/(l:ℚ)^2) (117485/(l:ℚ)) := by
   apply h.scene hr hn hj _ _ (by norm_num) (h.ordinary hr hn hj)
   · intro z hz
     rw [thick_one,aeval_eq_eval]

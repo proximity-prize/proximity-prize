@@ -20,8 +20,8 @@ variable {i j : Bin} {A : Ideal R} {E : ℚ}
 open Iris71.Dual
 variable {b : QuotePanel} {r : Entry} {D : Certificate.Interval.Terms E} {P : Ideal R}
 
-theorem Regular.measured (q : Regular N C i j g w Γ Δ cut)
-    (s : Selection N G C E L f (lane k) i j)
+theorem Regular.measured {lanes : List Bin} (q : Regular N C i j g w Γ Δ cut)
+    (s : Selection N G C E L f lanes i j)
     (hn : 250220000000000000 = Γ.card) (hb : b.stop = i.stop)
     (hi : b.sheet.law.hi = i.hi) (hp : P ∈ sponsors N C i Δ cut)
     (srv : Service g w Γ N C i j E b) :
@@ -52,7 +52,7 @@ theorem Regular.measured (q : Regular N C i j g w Γ Δ cut)
     have hc' := (Nat.cast_le (α:=ℚ)).mpr hc
     exact (div_le_div_of_nonneg_right hc' Frame.scale_pos.le).trans (by norm_num [Settlement.scale])
   rw [hi]
-  exact (single_le_sum hq hp).trans ((q.credit_total E pick).le.trans (max_lt_iff.mp (q.children.both s)).1.le)
+  exact (single_le_sum hq hp).trans ((q.credit_total E pick).le.trans (max_lt_iff.mp (q.children.bothList s)).1.le)
 
 theorem Regular.negotiate (q : Regular N C i j g w Γ Δ cut)
     (s : Selection N G C E L f (lane k) i j)
@@ -119,7 +119,7 @@ def Groups72 : Prop :=
       let r := postedRow N C i plan.terms Δ cut P
       P ≠ ⊥ → OpenGroup (venue (band h m) i) r → Offer (venue (band h m) i) plan.terms P r
 
-theorem fee_ratios (h m : ℕ) (hi : h ≤ 5473) :
+theorem fee_ratios (h m : ℕ) (hi : h ≤ 5464) :
     (pricing72 h m hi).terms.g.f = 3/100 ∧ (pricing72 h m hi).terms.h.f = 303/10000 := by
   exact (pricing72 h m hi).ratios
 

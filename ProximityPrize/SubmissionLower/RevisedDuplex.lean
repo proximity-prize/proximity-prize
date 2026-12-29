@@ -21,10 +21,11 @@ local notation "unitC" => Atlas71.Physical.factor
 local notation "whole" => AlgHom.id Ω R
 
 variable {τ : ℚ} {z₀ : K} {J : Ideal R}
+variable {ls : List Bin} {limit : ℕ}
 variable {i j : Bin} {k f : ℕ} {p₁ : Projection} {L : Layers (value M)}
 local instance : Infinite (Generic 1) := Infinite.of_injective _ (algebraMap Ω (Generic 1)).injective
 
-theorem clock_control (s : Selection N G C E L f (Settlement.lane k) i j)
+theorem clock_control (s : Selection N G C E L f ls i j)
     (hp : p₁ = firstProjection ∨ p₁ = secondProjection)
     (hF : Focus N p₁.π fourSlots (rest p₁.o Atlas71.Physical.Revised.limits) (unitC C) 4 L)
     (I₀ : Finset (Ideal R)) (u ℓ : Ideal R → ℚ)
@@ -60,7 +61,7 @@ theorem span_stop (ht : median < value i.stop) : median-beginAt ≤ value (i.sto
   unfold beginAt value rat
   rw [Nat.cast_sub hc,sub_div]
 
-theorem side_receipt (s : Selection N G C E L f (Settlement.lane k) i j)
+theorem side_receipt (s : Selection N G C E L f ls i j)
     (ht : median < value i.stop) (hp : p₁ = firstProjection ∨ p₁ = secondProjection)
     (hF : Focus N p₁.π fourSlots (rest p₁.o Atlas71.Physical.Revised.limits) (unitC C) 4 L)
     (hs : ∀ a ∈ A₀, Side N C j p₁ a) :
@@ -76,7 +77,7 @@ theorem side_receipt (s : Selection N G C E L f (Settlement.lane k) i j)
   rw [he a ha]
   rfl
 
-theorem side_total (s : Selection N G C E L f (Settlement.lane k) i j)
+theorem side_total (s : Selection N G C E L f ls i j)
     (ht : median < value i.stop) (hp : p₁ = firstProjection ∨ p₁ = secondProjection)
     (hF : Focus N p₁.π fourSlots (rest p₁.o Atlas71.Physical.Revised.limits) (unitC C) 4 L)
     (hs : ∀ a ∈ A₀, Side N C j p₁ a) :
@@ -88,7 +89,7 @@ theorem side_total (s : Selection N G C E L f (Settlement.lane k) i j)
   rw [mul_comm] at hu
   exact (le_div_iff₀ (sub_pos.mpr begin_lt)).mpr hu
 
-theorem Regular.joined (reg : Regular N C i j g w₀ Γ Δ cut) (s : Selection N G C E L f (Settlement.lane k) i j)
+theorem Regular.joined (reg : Regular N C i j g w₀ Γ Δ cut) (s : Selection N G C E L f ls i j)
     (hs : ∀ a ∈ A₀, Side N C j firstProjection a) (hn : ∀ a ∈ A₀, ¬ Surface a) :
     reg.children.due firstProjection E + (∑ a ∈ A₀, sideRent firstProjection E a) < rat 200 i.hi := by
   let J₀ := kids Δ cut
