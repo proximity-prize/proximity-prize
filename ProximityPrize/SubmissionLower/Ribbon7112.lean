@@ -7,6 +7,187 @@ set_option Elab.async false
 set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 3500000
+section
+set_option maxHeartbeats 1100000
+namespace Iris71.SectionLine
+variable {d : ℕ} {a₀ T₀ c₀ D₀ a₁ T₁ c₁ D₁ t : ℚ}
+
+private theorem weighted_pos (ht : 0 ≤ t) (hu : t ≤ 1) (h₀ : 0 < c₀) (h₁ : 0 < c₁) :
+    0 < (1-t)*c₀+t*c₁ := by
+  rcases hu.eq_or_lt with rfl|hlt
+  · simpa using h₁
+  exact add_pos_of_pos_of_nonneg (mul_pos (sub_pos.mpr hlt) h₀) (mul_nonneg ht h₁.le)
+
+private theorem weighted_power {n : ℕ} {m A B u v : ℚ}
+    (hu : 0 ≤ u) (hv : 0 ≤ v) (hc : 0 < c₀) (hc' : 0 < c₁)
+    (ha : 0 ≤ A) (hp : c₀^n*m ≤ A^n) (h : A*c₁ ≤ B*c₀) :
+    (u*c₀+v*c₁)^n*m ≤ (u*A+v*B)^n := by
+  have hq := mul_le_mul_of_nonneg_left h hv
+  have hle : (u*c₀+v*c₁)*A ≤ c₀*(u*A+v*B) := by linarith only [hq]
+  apply le_of_mul_le_mul_left _ (pow_pos hc n)
+  calc
+    _ = (u*c₀+v*c₁)^n*(c₀^n*m) := by ring
+    _ ≤ (u*c₀+v*c₁)^n*A^n := mul_le_mul_of_nonneg_left hp (by positivity)
+    _ = ((u*c₀+v*c₁)*A)^n := (mul_pow ..).symm
+    _ ≤ (c₀*(u*A+v*B))^n := pow_le_pow_left₀ (by positivity) hle _
+    _ = _ := mul_pow ..
+
+theorem mix (hd : GoodDim d) (ht : 0 ≤ t) (hu : t ≤ 1)
+    (h₀ : SectionLine d a₀ T₀ c₀) (h₁ : SectionLine d a₁ T₁ c₁) :
+    SectionLine d ((1-t)*a₀+t*a₁) ((1-t)*T₀+t*T₁) ((1-t)*c₀+t*c₁) := by
+  refine ⟨weighted_pos ht hu h₀.1 h₁.1,?_⟩
+  intro x y g hx hy hg hsq
+  obtain ⟨hp,ha⟩ := h₀.2 x y g hx hy hg hsq
+  obtain ⟨hq,hb⟩ := h₁.2 x y g hx hy hg hsq
+  have hw : 0 ≤ 1-t := sub_nonneg.mpr hu
+  rw [show ((1-t)*a₀+t*a₁)*x-((1-t)*T₀+t*T₁)*g =
+    (1-t)*(a₀*x-T₀*g)+t*(a₁*x-T₁*g) by ring]
+  refine ⟨?_,add_nonneg (mul_nonneg hw ha) (mul_nonneg ht hb)⟩
+  rcases le_total ((a₀*x-T₀*g)*c₁) ((a₁*x-T₁*g)*c₀) with h|h
+  · exact weighted_power hw ht h₀.1 h₁.1 ha hp h
+  rw [add_comm ((1-t)*c₀),add_comm ((1-t)*(a₀*x-T₀*g))]
+  exact weighted_power ht hw h₁.1 h₀.1 hb hq h
+
+private theorem weighted_agm {η a c D C B : ℚ} (hd : GoodDim d)
+    (hη : 0 < η) (ha : 0 < a) (hc : 0 < c) (hC : 0 < C) (hB : 0 ≤ B)
+    (hf : η*D^d ≤ a*c^(d-1)) :
+    (d:ℚ)*η*C*B^(d-1)*D ≤ a*C^d + ((d:ℚ)-1)*η*B^d*c := by
+  have h := mul_le_mul_of_nonneg_left hf
+    (show 0 ≤ (η*B^d)^(d-1)*C^d by positivity)
+  have hpow : (η*C*B^(d-1)*D)^d ≤ a*C^d * (η*B^d*c)^(d-1) := by
+    rcases hd with rfl|rfl <;> norm_num at h ⊢ <;> linarith only [h]
+  have q := hd.agm (by positivity) (by positivity) hpow
+  linarith only [q]
+
+theorem fit (hd : GoodDim d) (ht : 0 ≤ t) (hu : t ≤ 1)
+    (h₀ : SectionLine d a₀ T₀ c₀) (h₁ : SectionLine d a₁ T₁ c₁)
+    (ha₀ : 0 < a₀) (ha₁ : 0 < a₁) (hD₀ : 0 ≤ D₀) (hD₁ : 0 ≤ D₁)
+    (hf₀ : (672*103/69200:ℚ)*D₀^d ≤ a₀*c₀^(d-1))
+    (hf₁ : (672*103/69200:ℚ)*D₁^d ≤ a₁*c₁^(d-1)) :
+    (672*103/69200:ℚ)*((1-t)*D₀+t*D₁)^d ≤
+      ((1-t)*a₀+t*a₁)*((1-t)*c₀+t*c₁)^(d-1) := by
+  let C := (1-t)*c₀+t*c₁
+  let B := (1-t)*D₀+t*D₁
+  have hC : 0 < C := weighted_pos ht hu h₀.1 h₁.1
+  have hw : 0 ≤ 1-t := sub_nonneg.mpr hu
+  have hB : 0 ≤ B := add_nonneg (mul_nonneg hw hD₀) (mul_nonneg ht hD₁)
+  have p := mul_le_mul_of_nonneg_left (weighted_agm hd (by norm_num) ha₀ h₀.1 hC hB hf₀) hw
+  have q := mul_le_mul_of_nonneg_left (weighted_agm hd (by norm_num) ha₁ h₁.1 hC hB hf₁) ht
+  apply le_of_mul_le_mul_left _ hC
+  have hdB : B^(d-1)*B = B^d := by
+    rw [←pow_succ,Nat.sub_add_cancel (by rcases hd with rfl|rfl <;> decide)]
+  have hdC : C^(d-1)*C = C^d := by
+    rw [←pow_succ,Nat.sub_add_cancel (by rcases hd with rfl|rfl <;> decide)]
+  have htB := congrArg (fun b => (d:ℚ)*(672*103/69200:ℚ)*C*b) hdB
+  have htC := congrArg (fun c => ((1-t)*a₀+t*a₁)*c) hdC
+  dsimp only [B,C] at p q htB htC ⊢
+  linarith only [p,q,htB,htC]
+
+end Iris71.SectionLine
+end
+section
+set_option maxHeartbeats 1000000
+namespace Iris71.SectionAt
+variable {d : ℕ} {a T c D R v z r : ℚ}
+
+private theorem power_midpoint (hd : GoodDim d) {w h : ℚ} (hw : 0 ≤ w) (hh : 0 ≤ h) :
+    (max 0 (w-h))^d + (d:ℚ)*(2*h)*w^(d-1) ≤ (w+h)^d := by
+  rcases le_total h w with hle|hle
+  · rw [max_eq_right (sub_nonneg.mpr hle)]
+    rcases hd with rfl|rfl
+    · norm_num
+      linarith only [show 0 ≤ h^3 by positivity]
+    · norm_num
+      linarith only [show 0 ≤ w*h^3 by positivity]
+  rw [max_eq_left (sub_nonpos.mpr hle)]
+  rcases hd with rfl|rfl
+  · norm_num
+    linarith only [show 0 ≤ w^3 by positivity,show 0 ≤ h^3 by positivity,
+      show 0 ≤ (h-w)*h*w from mul_nonneg (mul_nonneg (sub_nonneg.mpr hle) hh) hw]
+  · norm_num
+    linarith only [show 0 ≤ (h-w)^4 by positivity,show 0 ≤ h^3*w by positivity]
+
+private theorem line_midpoint (hc : SectionLine d a T c) (hT : 0 < T) {x y t : ℚ}
+    (hx : 0 < x) (hy : 0 ≤ y)
+    (hp : (max 0 (v-z-a*(t-x)))^2 ≤ T^2*x*(x-y)) :
+    0 ≤ a*t-(v-z) ∧ c^(d-1)*(x*y^(d-2)) ≤ (a*t-(v-z))^(d-1) := by
+  let g := (max 0 (v-z-a*(t-x)))/T
+  have hg : 0 ≤ g := div_nonneg (le_max_left ..) hT.le
+  have hsq : g^2 ≤ x*(x-y) := by
+    rw [show g=max 0 (v-z-a*(t-x))/T from rfl,div_pow]
+    apply (div_le_iff₀ (sq_pos_of_pos hT)).mpr
+    linarith only [hp]
+  obtain ⟨hb,hn⟩ := hc.2 x y g hx hy hg hsq
+  have hu : a*x-T*g ≤ a*t-(v-z) := by
+    rw [show T*g=max 0 (v-z-a*(t-x)) from mul_div_cancel₀ _ hT.ne']
+    linarith only [le_max_right (0:ℚ) (v-z-a*(t-x))]
+  exact ⟨hn.trans hu,hb.trans (pow_le_pow_left₀ hn hu _)⟩
+
+private theorem area_midpoint (h : SectionAt d R v z a T) (hd : GoodDim d)
+    (ha : 0 < a) (hT : 0 < T) (hc : SectionLine d a T c) :
+    a*c^(d-1)*R ≤ (672*103/69200:ℚ)*(max 0 ((1345/1344)*a-(v-z)))^d := by
+  obtain ⟨L,h₀,h₁,hstep⟩ := h
+  let t (i : ℕ) : ℚ := 1-(i:ℚ)/672
+  let u (i : ℕ) := max 0 (a*t i-(v-z)+a/1344)
+  have hpos : 0 < a*c^(d-1) := mul_pos ha (pow_pos hc.1 _)
+  have next (i : ℕ) : u (i+1) = max 0 (a*t i-(v-z)-a/1344) := by
+    unfold u t
+    congr 1
+    push_cast
+    ring
+  have bound (i : ℕ) (hi : i ≤ 672) :
+      a*c^(d-1)*L i ≤ (672*103/69200:ℚ)*(u i)^d := by
+    induction hi using Nat.decreasingInduction with
+    | self =>
+      rw [h₁,mul_zero]
+      exact mul_nonneg (by norm_num) (pow_nonneg (le_max_left ..) _)
+    | of_succ i hi ih =>
+      rw [next] at ih
+      rcases hstep i hi with hl|⟨x,y,hx,_,hy,hl,hp⟩
+      · refine (mul_le_mul_of_nonneg_left hl hpos.le).trans (ih.trans ?_)
+        apply mul_le_mul_of_nonneg_left _ (by norm_num)
+        exact pow_le_pow_left₀ (le_max_left ..)
+          (max_le_max le_rfl (by linarith only [ha])) _
+      obtain ⟨hw,hb⟩ := line_midpoint (t:=t i) hc hT hx hy hp
+      unfold u
+      rw [max_eq_right (add_nonneg hw (show 0 ≤ a/1344 by positivity))]
+      have h₁ := mul_le_mul_of_nonneg_left hl hpos.le
+      have h₂ := mul_le_mul_of_nonneg_left hb (show 0 ≤ a*(d:ℚ) by positivity)
+      have h₃ := power_midpoint hd hw (show 0 ≤ a/1344 by positivity)
+      linarith only [ih,h₁,h₂,h₃]
+  have hu : u 0 = max 0 ((1345/1344)*a-(v-z)) := by
+    unfold u t
+    congr 1
+    push_cast
+    ring
+  have hfin := bound 0 (by decide)
+  rwa [h₀,hu] at hfin
+
+theorem midpoint_le (h : SectionAt d R v z a T) (hd : GoodDim d)
+    (ha : 0 < a) (hT : 0 < T) (hD : 0 ≤ D) (hc : SectionLine d a T c)
+    (fit : (672*103/69200:ℚ)*D^d ≤ a*c^(d-1)) (hr : 0 ≤ r)
+    (ht : r^d ≤ R) (hR : 0 < R) : v ≤ z + (1345/1344)*a - D*r := by
+  have n : d ≠ 0 := by rcases hd with rfl|rfl <;> decide
+  have b := area_midpoint h hd ha hT hc
+  have hu : 0 < (1345/1344)*a-(v-z) := by
+    by_contra! h'
+    rw [max_eq_left h',zero_pow n,mul_zero] at b
+    exact (not_lt_of_ge b) (mul_pos (mul_pos ha (pow_pos hc.1 _)) hR)
+  rw [max_eq_right hu.le] at b
+  have hv : D*r ≤ (1345/1344)*a-(v-z) := by
+    apply le_of_pow_le_pow_left₀ n hu.le
+    apply le_of_mul_le_mul_left _ (show (0:ℚ) < 672*103/69200 by norm_num)
+    rw [mul_pow,←mul_assoc]
+    exact (mul_le_mul fit ht (pow_nonneg hr _) (mul_pos ha (pow_pos hc.1 _)).le).trans b
+  linarith only [hv]
+
+theorem midpoint (h : SectionAt d R v z a T) (hd : GoodDim d)
+    (ha : 0 < a) (hT : 0 < T) (hD : 0 ≤ D) (hc : SectionLine d a T c)
+    (fit : (672*103/69200:ℚ)*D^d ≤ a*c^(d-1)) (hr : 0 ≤ r)
+    (ht : r^d < R) : v ≤ z + (1345/1344)*a - D*r :=
+  h.midpoint_le hd ha hT hD hc fit hr ht.le ((pow_nonneg hr _).trans_lt ht)
+end Iris71.SectionAt
+end
 namespace Iris71.Certificate.Ribbon
 open Tangent Motion
 
@@ -919,59 +1100,231 @@ structure Window where
   D : ℕ
   cut : ℕ
 
+
+section
+variable {a T c u D : ℚ}
+
+private theorem quadratic_line (ha : 0 < a) (hT : 0 < T) (hc : 0 < c)
+    (h : c^2 + T^2 ≤ a^2) : SectionLine 3 a T c := by
+  refine ⟨hc,?_⟩
+  intro x y g hx hy hg hw
+  have he : 0 ≤ a^2-T^2 := by linarith only [h,sq_nonneg c]
+  have ht : T ≤ a := by nlinarith only [he,ha,hT]
+  have hl : g ≤ x := by nlinarith only [hw,mul_nonneg hx.le hy,hx,hg]
+  have hb := mul_le_mul ht hl hg ha.le
+  refine ⟨?_,sub_nonneg.mpr hb⟩
+  change c^2*(x*y^1) ≤ (a*x-T*g)^2
+  rw [pow_one]
+  have hc' := mul_le_mul_of_nonneg_right h (mul_nonneg hx.le hy)
+  have hw' := mul_le_mul_of_nonneg_left hw he
+  linarith only [hc',hw',sq_nonneg (a*g-T*x)]
+
+private theorem cubic_line (hT : 0 < T) (hD : 0 < D)
+    (h : AffineFit 3 a T u c D) : SectionLine 4 a T D := by
+  refine ⟨hD,?_⟩
+  intro x y g hx hy hg hw
+  have hu := h.pos
+  have hu' : 0 ≤ 1-u^2 := by nlinarith only [hu,h.small]
+  have hl : T*(3+u^2) ≤ 4*u*a := by
+    have h' := h.line
+    norm_num at h'
+    linarith only [h']
+  have hp : 4*u*D ≤ 3*T*c := by
+    have h' := h.slope
+    norm_num at h'
+    linarith only [h']
+  let x₀ := (1-u^2)*x
+  have hX : 0 ≤ x₀ := mul_nonneg hu' hx.le
+  have hline : T*(x₀+2*y) ≤ 4*u*(a*x-T*g) := by
+    have h₁ := mul_le_mul_of_nonneg_right hl hx.le
+    have h₂ : 2*u*g ≤ x+x*u^2-y := by
+      apply le_of_mul_le_mul_left _ hx
+      linarith only [hw,sq_nonneg (g-x*u)]
+    unfold x₀
+    linarith only [h₁,mul_le_mul_of_nonneg_left h₂ hT.le]
+  have hpos : 0 ≤ T*(x₀+2*y) := by positivity
+  refine ⟨?_,nonneg_of_mul_nonneg_right (hpos.trans hline) (by positivity)⟩
+  change D^3*(x*y^2) ≤ (a*x-T*g)^3
+  apply le_of_mul_le_mul_left _ (show 0 < (4*u)^3 by positivity)
+  calc
+    _ = (4*u*D)^3 * (x*y^2) := by ring
+    _ ≤ (3*T*c)^3 * (x*y^2) :=
+      mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) hp _) (by positivity)
+    _ = (3*T)^3 * (c^3*x*y^2) := by ring
+    _ ≤ (3*T)^3 * (x₀*y^2) :=
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_right h.power hx.le) (sq_nonneg _)) (by positivity)
+    _ ≤ (T*(x₀+2*y))^3 := by
+      have hc : 27*x₀*y^2 ≤ (x₀+2*y)^3 := by
+        linarith only [mul_nonneg (sq_nonneg (x₀-y)) (show 0 ≤ x₀+8*y by positivity)]
+      linarith only [mul_le_mul_of_nonneg_left hc (show 0 ≤ T^3 by positivity)]
+    _ ≤ (4*u*(a*x-T*g))^3 := pow_le_pow_left₀ hpos hline _
+    _ = _ := by ring
+
+private theorem section_mono {d : ℕ} {R v z z' a' T' : ℚ} (h : SectionAt d R v z a T)
+    (hz : z ≤ z') (ha : a ≤ a') (hT : 0 < T) (ht : T ≤ T') :
+    SectionAt d R v z' a' T' := by
+  obtain ⟨L,h₀,h₁,hs⟩ := h
+  refine ⟨L,h₀,h₁,?_⟩
+  intro i hi
+  rcases hs i hi with he|⟨x,y,hx,hx',hy,hl,hw⟩
+  · exact Or.inl he
+  refine Or.inr ⟨x,y,hx,hx',hy,hl,?_⟩
+  have hr := nonneg_of_mul_nonneg_right ((sq_nonneg _).trans hw)
+    (show 0 < T^2*x by positivity)
+  have hx₀ := sub_nonneg.mpr hx'
+  calc
+    _ ≤ (max 0 (v-z-a*((1-(i:ℚ)/672)-x)))^2 := by gcongr
+    _ ≤ T^2*x*(x-y) := hw
+    _ ≤ _ := by gcongr
+
+end
+
+def Window.lineC (f : Window) (d : ℕ) := if d=3 then f.c else f.u/10000000000
+
+def Window.sampled (f : Window) (d : ℕ) (r : Ray) :=
+  let C := f.lineC d
+  decide (0 < C ∧ C ≤ r.a ∧ f.D ≤ r.a ∧ 672*103*f.D^d ≤ 69200*r.a*C^(d-1)) &&
+  (if d=3 then decide (C^2+r.T^2 ≤ r.a^2)
+   else affineOK 3 S r.a r.T (f.u%10000000000) f.c C)
+
+theorem Window.sampled_sound {f : Window} {ray : Ray} {d : ℕ} (hd : GoodDim d)
+    (ht : 0 < ray.T) (hf : f.sampled d ray = true) :
+    0 < val ray.a ∧ val f.D ≤ val ray.a ∧
+    SectionLine d (val ray.a) (val ray.T) (val (f.lineC d)) ∧
+    (672*103/69200:ℚ)*(val f.D)^d ≤ val ray.a*(val (f.lineC d))^(d-1) := by
+  simp only [sampled,Bool.and_eq_true,decide_eq_true_eq] at hf
+  obtain ⟨⟨hc,hb,hh,hh'⟩,hl⟩ := hf
+  have ha := val_pos (hc.trans_le hb)
+  refine ⟨ha,val_mono hh,?_,?_⟩
+  · rcases hd with rfl|rfl
+    · simp only [if_true,decide_eq_true_eq] at hl
+      apply quadratic_line ha (val_pos ht) (val_pos hc)
+      unfold val
+      rw [div_pow,div_pow,div_pow,← add_div]
+      apply div_le_div_of_nonneg_right _ (sq_nonneg _)
+      exact_mod_cast hl
+    · simp only [show ¬(4:ℕ)=3 by decide,if_false] at hl
+      exact cubic_line (val_pos ht) (val_pos hc) (affineOK.sound (.inl rfl) sn hl)
+  have h₁ : 1 ≤ d := by rcases hd with rfl|rfl <;> decide
+  have hS := sp
+  unfold val
+  rw [div_pow,div_pow,div_mul_div_comm,div_mul_div_comm,← pow_succ' (S:ℚ),
+      Nat.sub_add_cancel h₁,← div_div]
+  apply div_le_div_of_nonneg_right _ (pow_nonneg hS.le _)
+  rw [div_le_iff₀ (by norm_num),mul_comm _ (69200:ℚ),← mul_assoc]
+  exact_mod_cast hh'
+
+def raised (a : ℕ) := up (1345*a) 1344
+
+theorem raised_le (a : ℕ) : (1345/1344:ℚ)*val a ≤ val (raised a) := by
+  have he := bound_up (a:=1345*a) (b:=1344) (by decide)
+  push_cast at he
+  unfold raised val
+  rw [← mul_div_assoc]
+  apply div_le_div_of_nonneg_right _ sp.le
+  linarith only [he]
+
+/-- Codes through N keep the original affine and endpoint bounds. -/
+def Window.stop (f : Window) := if N < f.cut then f.cut-(N+1) else f.cut
+def Window.sliced (f : Window) := if N < f.cut then f.stop else 0
+def Window.billed (f : Window) (r : Ray) := if N < f.cut then raised r.a else r.a
+
 def Window.audit (f : Window) (d : ℕ) (r : Ray) (P : ℕ → ℕ) :=
-  decide (0 < r.T ∧ f.cut ≤ N) && affineOK d S r.a r.T f.u f.c f.D &&
-  (decide (f.cut=N) || endOK d S r.a r.T (cell P f.cut))
+  decide (0 < r.T ∧ f.stop ≤ N) &&
+  (if N < f.cut then f.sampled d r else affineOK d S r.a r.T f.u f.c f.D) &&
+  (decide (f.stop=N) || endOK d S r.a r.T (cell P f.stop))
 
 def Window.bill (f : Window) (r : Ray) (R P : ℕ → ℕ) (l h : ℕ) :=
-  let m := min h (max l f.cut)
-  affineCost S r.z r.a f.D (diff R l m) l m + endCost S r.z r.T (diff P m h) m h
+  let m := min h (max l f.stop)
+  affineCost S r.z (f.billed r) f.D (diff R l m) l m + endCost S r.z r.T (diff P m h) m h
 
 def Window.width (f : Window) (r : Ray) (R P : ℕ → ℕ) (i : ℕ) :=
-  if i < f.cut then val r.z + val r.a - val f.D * val (cell R i)
+  if i < f.stop then val r.z + val (f.billed r) - val f.D * val (cell R i)
   else val r.z + val r.T * val (cell P i)
+
+def SectionMajor (d : ℕ) (r : Ray) (ρ w : ℚ) : Prop :=
+  ∃ c D : ℚ, 0 < val r.a ∧ 0 ≤ D ∧ SectionLine d (val r.a) (val r.T) c ∧
+    (672*103/69200:ℚ)*D^d ≤ val r.a*c^(d-1) ∧
+    val r.z+(1345/1344)*val r.a-D*ρ ≤ w
 
 variable {l h : ℕ} {R P : ℕ → ℕ} {ray : Ray} {f : Window}
 
 theorem Window.valid (hd : GoodDim d) (hr : Roots N S d R P)
     (hf : f.audit d ray P = true) (i : ℕ) (hi : i < N) :
-    Major d ray i (f.width ray R P i) := by
+    0 ≤ f.width ray R P i ∧
+    (if i < f.sliced then SectionMajor d ray (val (cell R i)) (f.width ray R P i)
+      else Major d ray i (f.width ray R P i)) := by
   simp only [audit,Bool.and_eq_true,Bool.or_eq_true,decide_eq_true_eq] at hf
   obtain ⟨⟨⟨ht,hm⟩,ha⟩,he⟩ := hf
-  unfold width
   have ht' := val_pos ht
-  split
-  · have fit := affineOK.sound hd sn ha
+  by_cases hs : i < f.stop
+  · rw [width,if_pos hs]
+    by_cases hn : N < f.cut
+    · rw [if_pos hn] at ha
+      rw [billed,if_pos hn,sliced,if_pos hn,if_pos hs]
+      obtain ⟨h₁,h₂,h₃,h₄⟩ := sampled_sound hd ht ha
+      have hh := (mul_le_of_le_one_right (val_nn f.D) (hr.rle hi)).trans h₂
+      have hq := raised_le ray.a
+      refine ⟨?_,val (f.lineC d),val f.D,h₁,val_nn _,h₃,h₄,?_⟩
+      · change val f.D * val (cell R i) ≤ val ray.a at hh
+        linarith only [val_nn ray.z,h₁,hh,hq]
+      exact sub_le_sub (add_le_add le_rfl hq) le_rfl
+    rw [if_neg hn] at ha
+    rw [billed,if_neg hn,sliced,if_neg hn,if_neg (Nat.not_lt_zero i)]
+    have fit := affineOK.sound hd sn ha
     have h₁ := fit.tangent (rat_nonneg _ _) (hr.root i hi).2
     have h₂ := (mul_le_of_le_one_right fit.nonneg (hr.rle hi)).trans fit.bound
+    have hz := add_nonneg (val_nn ray.z) (sub_nonneg.mpr h₂)
     rw [add_sub_assoc]
-    exact ⟨add_nonneg (val_nn _) (sub_nonneg.mpr h₂),
-      fun hR m => m.height hd ht' hR h₁⟩
-  rename_i h
-  have hl := le_of_not_gt h
+    exact ⟨hz,hz,fun hR m => m.height hd ht' hR h₁⟩
+  have hl := le_of_not_gt hs
   have hc := hl.trans_lt hi
+  have hw : f.sliced ≤ i := by unfold sliced;split <;> omega
+  rw [width,if_neg hs,if_neg (not_lt.mpr hw)]
   have hf := endOK.sound hd sn (he.resolve_left (ne_of_lt hc))
   have hg := hf.mono hd ht' (hr.ppos hc) (hr.ple hc) (hr.ppos hi) (hr.antiP hl hi)
   have h₁ := hg.tangent hd (hr.ppos hi) (hr.ple hi) (hr.endpoint i hi).2.2
-  exact ⟨add_nonneg (val_nn _) (mul_nonneg ht'.le (val_nn _)),
-    fun hR m => m.height hd ht' hR h₁⟩
+  have hz := add_nonneg (val_nn ray.z) (mul_nonneg ht'.le (val_nn (cell P i)))
+  exact ⟨hz,hz,fun hR m => m.height hd ht' hR h₁⟩
+
+private theorem section_pair {R v z a T ρ : ℚ} {r : Bool → Ray} {y : Bool → ℚ}
+    (hd : GoodDim d) (hT : 0 < T) (h : SectionAt d R v z a T) (t : Blend)
+    (hz : z ≤ t.side (front r)) (ha : a ≤ t.side (price r)) (ht : T ≤ t.side (speed r))
+    (hr : 0 ≤ ρ) (hp : ρ^d < R) (hy : ∀ b, SectionMajor d (r b) ρ (y b)) :
+    v ≤ t.side y := by
+  obtain ⟨c₀,D₀,ha₀,hd₀,hl₀,hf₀,hw₀⟩ := hy false
+  obtain ⟨c₁,D₁,ha₁,hd₁,hl₁,hf₁,hw₁⟩ := hy true
+  have pos : 0 < t.side (price r) := by
+    have hs := t.mono (min_le_left (val (r false).a) (val (r true).a)) (min_le_right (val (r false).a) (val (r true).a))
+    rw [t.const] at hs
+    exact (lt_min ha₀ ha₁).trans_le hs
+  have hn := t.mono hd₀ hd₁
+  rw [t.const] at hn
+  have h₁ := SectionLine.mix hd t.lo t.hi hl₀ hl₁
+  have h₂ := SectionLine.fit hd t.lo t.hi hl₀ hl₁ ha₀ ha₁ hd₀ hd₁ hf₀ hf₁
+  have ub := (section_mono h hz ha hT ht).midpoint hd pos (hT.trans_le ht) hn h₁ h₂ hr hp
+  apply ub.trans
+  apply le_trans _ (t.mono hw₀ hw₁)
+  simp only [front,price,Blend.side,Blend.atQ]
+  exact le_of_eq (by ring)
 
 theorem Window.integral (hr : Roots N S d R P) (f : Window) (r : Ray)
     (hl : l ≤ h) (hh : h ≤ N) :
     segment l h (f.width r R P) ≤ val (f.bill r R P l h) := by
-  let m := min h (max l f.cut)
+  let m := min h (max l f.stop)
   have h₁ : l ≤ m := le_min hl (le_max_left ..)
   have h₂ : m ≤ h := min_le_left ..
   have hL : segment l m (f.width r R P) ≤
-      val (affineCost S r.z r.a f.D (diff R l m) l m) := by
-    rw [segment_eq (g:=fun i => (val r.z+val r.a) - val f.D*rat S (cell R i)) h₁
-       (fun i hi hi' => by rw [Window.width,if_pos (show i < f.cut by unfold m at hi'; omega)];rfl)]
+      val (affineCost S r.z (f.billed r) f.D (diff R l m) l m) := by
+    rw [segment_eq (g:=fun i => (val r.z+val (f.billed r)) - val f.D*rat S (cell R i)) h₁
+       (fun i hi hi' => by rw [Window.width,if_pos (show i < f.stop by unfold m at hi'; omega)];rfl)]
     rw [segment_sub,segment_const,segment_mul,segment_cells S hr.rp h₁ (h₂.trans hh)]
     exact affineCost.sound sn h₁
   have hR : segment m h (f.width r R P) ≤
       val (endCost S r.z r.T (diff P m h) m h) := by
     rw [segment_eq (g:=fun i => val r.z + val r.T*rat S (cell P i)) h₂
-       (fun i hi hi' => by rw [Window.width,if_neg (show ¬i < f.cut by unfold m at hi; omega)];rfl)]
+       (fun i hi hi' => by rw [Window.width,if_neg (show ¬i < f.stop by unfold m at hi; omega)];rfl)]
     rw [segment_add,segment_const,segment_mul,segment_cells S hr.pp h₂ hh]
     exact endCost.sound sn h₂
   unfold bill
@@ -1017,19 +1370,37 @@ theorem moving_free {m z a T : ℚ} {L : Layers m} {r : Bool → Ray} {u : Bool 
     (hd : GoodDim d) (hT : 0 < T) (h : Moving L d z a T) (t : Blend)
     (hz : z ≤ t.side (front r)) (ha : a ≤ t.side (price r)) (ht : T ≤ t.side (speed r))
     (hr : Roots N S d R P)
+    (sections : ∀ k < L.n, 0 < L.R k → SectionAt d (L.R k) (L.level k) z a T)
+    (joint : (u false).sliced = (u true).sliced)
     (hu : ∀ b, (u b).audit d (r b) P = true) (hl : l ≤ j) (hj : j ≤ N) :
     segment l j (L.density N) ≤ t.side fun b => val ((u b).bill (r b) R P l j) := by
   let w := fun b i => (u b).width (r b) R P i
   have hc : segment l j (L.density N) ≤ segment l j (fun i => t.atQ (w false i) (w true i)) := by
     apply segment_le hl
     intro i _ hi
-    have hy (b) : Major d (r b) i (w b i) := Window.valid hd hr (hu b) i (hi.trans_le hj)
+    have hy (b : Bool) := Window.valid hd hr (hu b) i (hi.trans_le hj)
     apply L.density_le
     have hn := t.mono (hy false).1 (hy true).1
     rw [t.const] at hn
     refine ⟨hn,fun k hk hR => ?_⟩
-    exact moving_pair (y:=fun b => w b i) hd hT (h k hk ((strip_nonneg N i).trans_lt hR))
-      t hz ha ht hR hy
+    have shared (b : Bool) : (u b).sliced = (u false).sliced := by
+      cases b
+      · rfl
+      exact joint.symm
+    by_cases hs : i < (u false).sliced
+    · apply section_pair (r:=r) (y:=fun b => w b i) hd hT
+        (sections k hk ((strip_nonneg N i).trans_lt hR)) t hz ha ht
+        (val_nn (cell R i)) (((hr.root i (hi.trans_le hj)).2).trans_lt hR)
+      intro b
+      have h₁ := (hy b).2
+      rw [shared b,if_pos hs] at h₁
+      exact h₁
+    apply moving_pair (r:=r) (y:=fun b => w b i) hd hT
+      (h k hk ((strip_nonneg N i).trans_lt hR)) t hz ha ht hR
+    intro b
+    have h₁ := (hy b).2
+    rw [shared b,if_neg hs] at h₁
+    exact h₁
   refine hc.trans ?_
   simp only [Blend.atQ,segment_add,segment_mul]
   exact t.mono (Window.integral hr _ _ hl hj) (Window.integral hr _ _ hl hj)
@@ -1052,7 +1423,7 @@ def Card.overhead (c : Card) (R P A : ℕ → ℕ) (b : Bool) : ℕ :=
 def Card.cert (c : Card) (m : Env) (M : ℕ) (R P A : ℕ → ℕ) : Bool :=
   let cost := cascade m c.rays c.h c.l c.tape
   decide (c.o ≤ c.l ∧ c.l ≤ c.h ∧ c.h ≤ c.e ∧ c.e ≤ c.f ∧ c.f ≤ N ∧
-    (0 < m.v ∨ c.l=c.h)) &&
+    (0 < m.v ∨ c.l=c.h) ∧ (c.fans false).sliced = (c.fans true).sliced) &&
     forBoth (fun b => (c.fans b).audit (m.d+1) (c.rays b) P) &&
     cost.accept && decide (2*c.overhead R P A false+cost.left < 2*N*M ∧
       2*c.overhead R P A true+cost.right < 2*N*M)
@@ -1077,9 +1448,10 @@ theorem Card.bound {m : Env} {M : ℕ} {z a T : ℚ}
     (t : Blend) (hz : z ≤ t.side (front c.rays)) (ha : a ≤ t.side (price c.rays))
     (ht : T ≤ t.side (speed c.rays)) (hT : 0 < T)
     (H : Moving L (m.d+1) z a T)
+    (sections : ∀ k < L.n, 0 < L.R k → SectionAt (m.d+1) (L.R k) (L.level k) z a T)
     (hi : 0 < m.v → ∀ i < N, ∀ w, Admits m m.d z a T (rank i) w → L.density N i ≤ w) : False := by
   simp only [cert,Bool.and_eq_true,forBoth_iff,decide_eq_true_eq] at ok
-  obtain ⟨⟨⟨⟨ho,hl,hh,he,hf,hv⟩,hok⟩,hc⟩,hA,hB⟩ := ok
+  obtain ⟨⟨⟨⟨ho,hl,hh,he,hf,hv,joint⟩,hok⟩,hc⟩,hA,hB⟩ := ok
   let J := cascade m c.rays c.h c.l c.tape
   have hj : 2*segment c.l c.h (L.density N) ≤ J.cost t := by
     rcases hv with hv|hv
@@ -1090,10 +1462,10 @@ theorem Card.bound {m : Env} {M : ℕ} {z a T : ℚ}
     simpa only [segment,sub_self,mul_zero,Output.cost] using hu
   have hdim : GoodDim (m.d+1) := by unfold GoodDim;omega
   have h₁ := hx.segment (Nat.zero_le c.o) (by omega)
-  have h₂ := moving_free hdim hT H t hz ha ht hr hok ho (by omega)
-  have h₃ := moving_free hdim hT H t hz ha ht hr hok hh (by omega)
+  have h₂ := moving_free hdim hT H t hz ha ht hr sections joint hok ho (by omega)
+  have h₃ := moving_free hdim hT H t hz ha ht hr sections joint hok hh (by omega)
   have h₄ := hx.segment he hf
-  have h₅ := moving_free hdim hT H t hz ha ht hr hok hf le_rfl
+  have h₅ := moving_free hdim hT H t hz ha ht hr sections joint hok hf le_rfl
   have hw : t.atQ (2*val (c.overhead R P A false)+val J.left)
       (2*val (c.overhead R P A true)+val J.right) < 2*(N:ℚ)*val M :=
     Blend_strict t (bill_bound hA) (bill_bound hB)
@@ -1438,6 +1810,9 @@ theorem pay {c : Cards}
   apply Card.bound hs hc hn hr hx cert (slice y.rays z₀ hz) (slice.bound y.rays z₀ hz)
     (amount.bound y.rays z₀ hz Ray.a) (amount.bound y.rays z₀ hz Ray.T)
     rate.scale (traverse h rate hJ hw hd hz'.le)
+  · intro k hk hr₀
+    rw [hd]
+    exact section_mono (h.sectionAt rate hJ hw k hk hr₀) hz'.le le_rfl rate.scale le_rfl
   intro hq i hi v hh
   exact L.density_le (width_of_admits h rate hJ hw hd hz'.le hs hc hδ hq (strip_nonneg _ _) hh)
 end
@@ -1477,14 +1852,14 @@ namespace Iris71.Certificate.Interval
 open Iris71.Geo
 def mG0 : Motion :=
   ⟨3,(15959/1000),(179983597752/1332089297027),(88024/21672),(359044779565521/166511162128375),11,(1270500968659183/1000000000000000000),(3/100),Or.inl rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dG0 : DualRate := ⟨1000000000000000000000,4061646363971945367294,2156280545857391139494,2300426581411732414946,23168789,10328497009004204,22587668,5981749139843208,1069589422407794015310,196025504168853739954,424589783367142790636⟩
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dG0 : DualRate := ⟨1000000000000000000000,4061646363971945367294,2156280545857391139494,2300426581411732414946,23168789,10328497009004204,22587668,5981749139843208,1069589422407794015310,196025504168853739954,424589783367142790636,1000⟩
 theorem okG0 : dG0.Valid mG0 100000000 (109/100) := by
   constructor <;> norm_num [dG0,mG0,rat]
 def mH0 : Motion :=
   ⟨4,(15959/1000),(179983597752/1332089297027),(88024/28896),(478726372754028/166511162128375),11,(1270500968659183/1000000000000000000),(303/10000),Or.inr rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dH0 : DualRate := ⟨1000000000000000000000,3046234772978959025470,2156280545857391139494,2300426581411732414946,30891719,7746372756753153,30116891,4486311854882406,1069589422407794015310,261367338891804986606,996470338668761958221⟩
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dH0 : DualRate := ⟨1000000000000000000000,3046234772978959025470,2156280545857391139494,2300426581411732414946,30891719,7746372756753153,30116891,4486311854882406,1069589422407794015310,261367338891804986606,996470338668761958221,1000⟩
 theorem okH0 : dH0.Valid mH0 100000000 (109/100) := by
   constructor <;> norm_num [dH0,mH0,rat]
 def highBill0 : Terms (15959/1000) where
@@ -1506,14 +1881,14 @@ def highBill0 : Terms (15959/1000) where
     norm_num [Lens.cutoff,Projection.lens,topRate,mH0]
 def mG1 : Motion :=
   ⟨3,(8187/500),(179983597752/1332089297027),(88024/21672),(368381428698906/166511162128375),11,(1270500968659183/1000000000000000000),(3/100),Or.inl rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dG1 : DualRate := ⟨1000000000000000000000,4061646363971945367294,2212352757558050160917,2356254979332347686669,23203466,10343955949762820,22587668,5981749139843208,1065044880967867828802,201122977959822741902,458581862446623207292⟩
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dG1 : DualRate := ⟨1000000000000000000000,4061646363971945367294,2212352757558050160917,2356254979332347686669,23203466,10343955949762820,22587668,5981749139843208,1065044880967867828802,201122977959822741902,458581862446623207292,1000⟩
 theorem okG1 : dG1.Valid mG1 100000000 (109/100) := by
   constructor <;> norm_num [dG1,mG1,rat]
 def mH1 : Motion :=
   ⟨4,(8187/500),(179983597752/1332089297027),(88024/28896),(491175238265208/166511162128375),11,(1270500968659183/1000000000000000000),(303/10000),Or.inr rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dH1 : DualRate := ⟨1000000000000000000000,3046234772978959025470,2212352757558050160917,2356254979332347686669,30937955,7757966962322115,30116891,4486311854882406,1065044880967867828802,268163970613096989202,1076246395180927219166⟩
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dH1 : DualRate := ⟨1000000000000000000000,3046234772978959025470,2212352757558050160917,2356254979332347686669,30937955,7757966962322115,30116891,4486311854882406,1065044880967867828802,268163970613096989202,1076246395180927219166,1000⟩
 theorem okH1 : dH1.Valid mH1 100000000 (109/100) := by
   constructor <;> norm_num [dH1,mH1,rat]
 def highBill1 : Terms (16374/1000) where
@@ -1534,18 +1909,18 @@ def highBill1 : Terms (16374/1000) where
     convert okH1 using 1
     norm_num [Lens.cutoff,Projection.lens,topRate,mH1]
 def mG2 : Motion :=
-  ⟨3,(4371/250),(179983597752/1332089297027),(88024/21672),(393354152886996/166511162128375),11,(1270500968659183/1000000000000000000),(3/100),Or.inl rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dG2 : DualRate := ⟨1000000000000000000000,4061646363971945367294,2362329034636921278458,2505639458965780856137,23288566,10381892592554001,22587668,5981749139843208,1060664887163309876244,214757184966992843497,558309360331308065293⟩
+  ⟨3,(3511/200),(179983597752/1332089297027),(88024/21672),(78990301463409/33302232425675),11,(1270500968659183/1000000000000000000),(3/100),Or.inl rfl,
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dG2 : DualRate := ⟨1000000000000000000000,4061646363971945367294,2371922111819443665256,2515197382844478015316,23293662,10384164722280897,22587668,5981749139843208,1060404711567502265177,215629282892676696842,565138659345063893521,1000⟩
 theorem okG2 : dG2.Valid mG2 100000000 (109/100) := by
   constructor <;> norm_num [dG2,mG2,rat]
 def mH2 : Motion :=
-  ⟨4,(4371/250),(179983597752/1332089297027),(88024/28896),(524472203849328/166511162128375),11,(1270500968659183/1000000000000000000),(303/10000),Or.inr rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dH2 : DualRate := ⟨1000000000000000000000,3046234772978959025470,2362329034636921278458,2505639458965780856137,31051421,7786419444415501,30116891,4486311854882406,1060664887163309876244,286342913289323791329,1310296995276997292949⟩
+  ⟨4,(3511/200),(179983597752/1332089297027),(88024/28896),(105320401951212/33302232425675),11,(1270500968659183/1000000000000000000),(303/10000),Or.inr rfl,
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dH2 : DualRate := ⟨1000000000000000000000,3046234772978959025470,2371922111819443665256,2515197382844478015316,31058216,7788123541710673,30116891,4486311854882406,1060404711567502265177,287505710523568929122,1326324686398389775773,1000⟩
 theorem okH2 : dH2.Valid mH2 100000000 (109/100) := by
   constructor <;> norm_num [dH2,mH2,rat]
-def highBill2 : Terms (17484/1000) where
+def highBill2 : Terms (17555/1000) where
   g := mG2
   h := mH2
   gl := dG2
@@ -1563,15 +1938,15 @@ def highBill2 : Terms (17484/1000) where
     convert okH2 using 1
     norm_num [Lens.cutoff,Projection.lens,topRate,mH2]
 def mG3 : Motion :=
-  ⟨3,(3219/200),(179983597752/1332089297027),(88024/21672),(72420900145461/33302232425675),11,(1270500968659183/1000000000000000000),(3/100),Or.inl rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dG3 : DualRate := ⟨1000000000000000000000,4061646363971945367294,2174656017643631204346,2318720675983719392775,23180339,10333645752503031,22587668,5981749139843208,1066247101689301093078,197696001603966473123,435537404482674506908⟩
+  ⟨3,(3219/200),(179983597752/1332089297027),(88024/21672),(72420900145461/33302232425675),11,(1280599063616191/1000000000000000000),(3/100),Or.inl rfl,
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dG3 : DualRate := ⟨1000000000000000000000,4061646363971945367294,2174656017643631204346,2318720675983719392775,23180339,10333645752503031,22587668,5981749139843208,1066247101689301093078,197696001603966473123,438999108311547900270,1000⟩
 theorem okG3 : dG3.Valid mG3 100000000 (109/100) := by
   constructor <;> norm_num [dG3,mG3,rat]
 def mH3 : Motion :=
-  ⟨4,(3219/200),(179983597752/1332089297027),(88024/28896),(96561200193948/33302232425675),11,(1270500968659183/1000000000000000000),(303/10000),Or.inr rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dH3 : DualRate := ⟨1000000000000000000000,3046234772978959025470,2174656017643631204346,2318720675983719392775,30907118,7750234314377273,30116891,4486311854882406,1066247101689301093078,263594668805288630830,1022163325518561365680⟩
+  ⟨4,(3219/200),(179983597752/1332089297027),(88024/28896),(96561200193948/33302232425675),11,(1280599063616191/1000000000000000000),(303/10000),Or.inr rfl,
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dH3 : DualRate := ⟨1000000000000000000000,3046234772978959025470,2174656017643631204346,2318720675983719392775,30907118,7750234314377273,30116891,4486311854882406,1066247101689301093078,263594668805288630830,1030287602931392211854,1000⟩
 theorem okH3 : dH3.Valid mH3 100000000 (109/100) := by
   constructor <;> norm_num [dH3,mH3,rat]
 def highBill3 : Terms (16095/1000) where
@@ -1592,15 +1967,15 @@ def highBill3 : Terms (16095/1000) where
     convert okH3 using 1
     norm_num [Lens.cutoff,Projection.lens,topRate,mH3]
 def mG4 : Motion :=
-  ⟨3,(10751/1000),(179983597752/1332089297027),(88024/21672),(241875457428969/166511162128375),11,(387/250000),(3/100),Or.inl rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dG4 : DualRate := ⟨1000000000000000000000,4061646363971945367294,1452608067454903950166,1601578231279630024432,22525370,10041665008007021,22587668,5981749139843208,1102553584247769459543,132055278859536722743,158159417586212758456⟩
+  ⟨3,(10751/1000),(179983597752/1332089297027),(88024/21672),(241875457428969/166511162128375),11,(1553570959901679/1000000000000000000),(3/100),Or.inl rfl,
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dG4 : DualRate := ⟨1000000000000000000000,4061646363971945367294,1452608067454903950166,1601578231279630024432,22525370,10041665008007021,22587668,5981749139843208,1102553584247769459543,132055278859536722743,158728603486371476629,1000⟩
 theorem okG4 : dG4.Valid mG4 100000000 (109/100) := by
   constructor <;> norm_num [dG4,mG4,rat]
 def mH4 : Motion :=
-  ⟨4,(10751/1000),(179983597752/1332089297027),(88024/28896),(322500609905292/166511162128375),11,(387/250000),(303/10000),Or.inr rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dH4 : DualRate := ⟨1000000000000000000000,3046234772978959025470,1452608067454903950166,1601578231279630024432,30033827,7531248756005266,30116891,4486311854882406,1102553584247769459543,176073705146048963657,371184551724151688345⟩
+  ⟨4,(10751/1000),(179983597752/1332089297027),(88024/28896),(322500609905292/166511162128375),11,(1553570959901679/1000000000000000000),(303/10000),Or.inr rfl,
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dH4 : DualRate := ⟨1000000000000000000000,3046234772978959025470,1452608067454903950166,1601578231279630024432,30033827,7531248756005266,30116891,4486311854882406,1102553584247769459543,176073705146048963657,372520374885506949184,1000⟩
 theorem okH4 : dH4.Valid mH4 100000000 (109/100) := by
   constructor <;> norm_num [dH4,mH4,rat]
 def highBill4 : Terms (10751/1000) where

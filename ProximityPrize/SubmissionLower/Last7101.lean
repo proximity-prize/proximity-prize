@@ -50,7 +50,7 @@ theorem restrict {n : ℕ} (h : Chord r g t B V F a w)
 theorem exclude_large {n l u : ℕ} (proof : ExcludeAt n l u)
     (hn : 132973481616967378 ≤ n)
     (h : Chord r g t B V F a w) (ht : n ≤ t.card)
-    (mass : ∀ z ∈ t, 178334 ≤ (marks r (g z)).card)
+    (mass : ∀ z ∈ t, 178315 ≤ (marks r (g z)).card)
     (lo : a + l ≤ B.natDegree) (hi : B.natDegree ≤ a + u) : False := by
   obtain ⟨s, hs, eq, small⟩ := restrict h hn ht
   exact proof small eq (fun z hz => mass z (hs hz)) lo hi
@@ -62,21 +62,21 @@ open ProximityPrize.Benchmark Koala73.Slices.Orbit.Hemlock7101
 
 /-- Restrict each part of the argument independently, keeping the anchor. -/
 theorem join_at (h₀ : ℕ)
-    (hl : CJ0.ScalarList 178334 24719999999999999)
-    (lower : GoalPacket7101.ExcludeAt 250220000000000000 1 h₀)
-    (upper : GoalPacket7101.ExcludeAt 250220000000000000 (h₀+1) 5464) :
-    ProtocolClaim 7114 133 416 := by
+    (hl : CJ0.ScalarList 178315 9999999999999999)
+    (lower : GoalPacket7101.ExcludeAt 264940000000000000 1 h₀)
+    (upper : GoalPacket7101.ExcludeAt 264940000000000000 (h₀+1) 5505) :
+    ProtocolClaim 7116 417 1304 := by
   apply reduction hl
   intro r g t B V F a w h ht hm lo hi
   have hb := pole_bound h (by omega) hm hi
   by_cases cut : B.natDegree ≤ a + h₀
-  · exact GoalPacket7101.exclude_large lower (by decide) h ht hm (by omega) cut
+  · exact GoalPacket7101.exclude_large lower (by decide) h (by omega) hm (by omega) cut
   exact GoalPacket7101.exclude_large upper (by decide) h (by omega) hm (by omega) (by omega)
 
 theorem join_above_1054
-    (hl : CJ0.ScalarList 178334 24719999999999999)
-    (lower : GoalPacket7101.ExcludeAt 250220000000000000 1 1054)
-    (upper : GoalPacket7101.ExcludeAt 250220000000000000 1055 5464) :
-    ProtocolClaim 7114 133 416 :=
+    (hl : CJ0.ScalarList 178315 9999999999999999)
+    (lower : GoalPacket7101.ExcludeAt 264940000000000000 1 1054)
+    (upper : GoalPacket7101.ExcludeAt 264940000000000000 1055 5505) :
+    ProtocolClaim 7116 417 1304 :=
   join_at 1054 hl lower upper
 end Koala7101

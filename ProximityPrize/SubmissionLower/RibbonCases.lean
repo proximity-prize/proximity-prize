@@ -166,20 +166,20 @@ theorem bills2 : Bundle72.Lane 2 12559854 Interval.bill2 Interval.highBill2 (Set
   Bundle72.cons (k:=2) (M:=12559854) (D:=Interval.bill2) (D':=Interval.highBill2) (i:=b2_9) paid2_9 <|
   Bundle72.cons (k:=2) (M:=12559854) (D:=Interval.bill2) (D':=Interval.highBill2) (i:=b2_10) paid2_10 <|
   fun u hu => by simp at hu
-theorem bills3 : Bundle72.Lane 3 12087628 Interval.bill3 Interval.highBill3 (Settlement.lane 3) :=
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_0) paid3_0 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_1) paid3_1 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_2) paid3_2 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_3) paid3_3 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_4) paid3_4 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_5) paid3_5 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_6) paid3_6 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_7) paid3_7 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_8) paid3_8 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_9) paid3_9 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_10) paid3_10 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_11) paid3_11 <|
-  Bundle72.cons (k:=3) (M:=12087628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_12) paid3_12 <|
+theorem bills3 : Bundle72.Lane 3 12096628 Interval.bill3 Interval.highBill3 (Settlement.lane 3) :=
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_0) paid3_0 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_1) paid3_1 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_2) paid3_2 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_3) paid3_3 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_4) paid3_4 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_5) paid3_5 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_6) paid3_6 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_7) paid3_7 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_8) paid3_8 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_9) paid3_9 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_10) paid3_10 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_11) paid3_11 <|
+  Bundle72.cons (k:=3) (M:=12096628) (D:=Interval.bill3) (D':=Interval.highBill3) (i:=b3_12) paid3_12 <|
   fun u hu => by simp at hu
 theorem bills4 : Bundle72.Lane 4 13706000 Interval.bill4 Interval.highBill4 (Settlement.lane 4) :=
   Bundle72.cons (k:=4) (M:=13706000) (D:=Interval.bill4) (D':=Interval.highBill4) (i:=b4_0) paid4_0 <|

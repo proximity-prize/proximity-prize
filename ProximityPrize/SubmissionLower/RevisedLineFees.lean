@@ -13,12 +13,12 @@ def A : ℚ := 3120000/88024
 def B : ℚ := 276800/88024
 def V : ℚ := 92151602049024/682029720077824
 def gap : ℚ := 17/10000
-def v : ℚ := 2507/100000
+def v : ℚ := 25063/1000000
 def c : ℚ := 89/10*v
 def rev (p : Tariff) (E : ℚ) := rat 200 p.hi * 4*A*V*E^2/(gap*field)
 def forward (E : ℚ) := gap*scale/(4*B*V*field*E^2)
-def rect (a : ℚ) := 8900*11/1000000*a
-def off (a : ℚ) := c*(v+1/1000)*a
+def rect (a : ℚ) := 89/10*11/1158*a
+def off (a : ℚ) := c*(v+1/1158)*a
 def unitFee (a u : ℚ) := max (rect a/u) (c+off a/u)
 def tax (u n n' H : ℚ) := 35*n' + n + 710000000*gap*u*H
 def bill (a u n n' H : ℚ) := unitFee a u*field*n + tax u n n' H
@@ -115,22 +115,22 @@ structure Caps (a u n n' H : ℚ) : Prop where
 variable {a u n n' H N m j δ : ℚ}
 
 theorem Caps.live (h : Caps a u n n' H) : 0 < u := by linarith only [h.time]
-theorem Caps.loss (h : Caps a u n n' H) : 8900*H ≤ 710000000*gap*u*H := by
+theorem Caps.loss (h : Caps a u n n' H) : (51531/5)*H ≤ 710000000*gap*u*H := by
   apply mul_le_mul_of_nonneg_right _ h.height
   unfold gap
   linarith only [h.time]
 theorem Caps.main (h : Caps a u n n' H) : 0 ≤ unitFee a u*field*n :=
   mul_nonneg (mul_nonneg (c_pos.le.trans (baseFee _ _ h.pos h.live)) field_pos.le) h.degree.le
-theorem Caps.value (h : Caps a u n n' H) : 8900*H ≤ bill a u n n' H := by
+theorem Caps.value (h : Caps a u n n' H) : (51531/5)*H ≤ bill a u n n' H := by
   unfold bill tax
   linarith only [h.main,h.loss,h.reverse,h.degree]
-theorem Caps.seed (h : Caps a u n n' H) : field*3*n/1000+n' ≤ bill a u n n' H := by
-  have hf : 3/1000 ≤ unitFee a u := le_trans (by norm_num [c,v]) (baseFee _ _ h.pos h.live)
+theorem Caps.seed (h : Caps a u n n' H) : field*3*n/1158+n' ≤ bill a u n n' H := by
+  have hf : 3/1158 ≤ unitFee a u := le_trans (by norm_num [c,v]) (baseFee _ _ h.pos h.live)
   have hg := mul_le_mul_of_nonneg_right hf (mul_nonneg field_pos.le h.degree.le)
   unfold bill tax
   linarith only [hg,h.reverse,h.degree,h.loss,h.height]
 
-theorem Caps.small (h : Caps a u n n' H) (he : field*n ≤ n') : n ≤ 1000 := by
+theorem Caps.small (h : Caps a u n n' H) (he : field*n ≤ n') : n ≤ 1158 := by
   have hr := (mul_le_mul_of_nonneg_left he h.live.le).trans
     (h.cap.trans (mul_le_mul_of_nonneg_right h.low field_pos.le))
   have hx := mul_le_mul_of_nonneg_right h.time (mul_nonneg field_pos.le h.degree.le)
@@ -138,8 +138,8 @@ theorem Caps.small (h : Caps a u n n' H) (he : field*n ≤ n') : n ≤ 1000 := b
   linarith only [hr,hx]
 
 theorem Caps.rectangle (h : Caps a u n n' H) :
-    8900/1000*(11*n*n'/1000+1000*H) ≤ bill a u n n' H := by
-  have h₀ : 8900/1000*11*n'/1000 ≤ unitFee a u * field := by
+    89/10*(11*n*n'/1158+1158*H) ≤ bill a u n n' H := by
+  have h₀ : 89/10*11*n'/1158 ≤ unitFee a u * field := by
     apply le_trans _ (mul_le_mul_of_nonneg_right (le_max_left _ _) field_pos.le)
     rw [div_mul_eq_mul_div _ u field]
     apply (le_div_iff₀ h.live).mpr
@@ -149,14 +149,14 @@ theorem Caps.rectangle (h : Caps a u n n' H) :
   linarith only [mul_le_mul_of_nonneg_right h₀ h.degree.le,h.loss,h.reverse,h.height,h.degree]
 
 theorem Caps.relation_height (h : Caps a u n n' H) (ha : 1 ≤ m) (hj : 1 ≤ j)
-    (hn : Rect.Narrow 11 v 1000 n m j)
+    (hn : Rect.Narrow 11 v 1158 n m j)
     (hd : δ*n ≤ (m*j+m+j)*(m*n'+j*H)) :
-    j*δ ≤ (v+1/1000)*v*n*n' + v*(1000/11)*n' + (5/2)*v*(1000/11)^2*H := by
+    j*δ ≤ (v+1/1158)*v*n*n' + v*(1158/11)*n' + (5/2)*v*(1158/11)^2*H := by
   have hv := test.pos
   have h₀ : 0 ≤ m := by linarith only [ha]
   have h₁ : 0 ≤ j := by linarith only [hj]
-  have h₂ : m*j+m ≤ (v+1/1000)*n := by linarith only [hn.area,hn.horizontal]
-  have h₃ : j ≤ 1000/11 := by linarith only [hn.vertical]
+  have h₂ : m*j+m ≤ (v+1/1158)*n := by linarith only [hn.area,hn.horizontal]
+  have h₃ : j ≤ 1158/11 := by linarith only [hn.vertical]
   have h₄ : m*j+m+j ≤ (5/2)*v*n := by
     have hx := hn.horizontal
     have hu := hn.area
@@ -172,15 +172,15 @@ theorem Caps.relation_height (h : Caps a u n n' H) (ha : 1 ≤ m) (hj : 1 ≤ j)
     mul_le_mul_of_nonneg_right h₆ h.reverse,mul_le_mul_of_nonneg_right h₇ h.height]
 
 theorem Caps.relation (h : Caps a u n n' H) (ha : 1 ≤ m) (hj : 1 ≤ j)
-    (hn : Rect.Narrow 11 v 1000 n m j)
+    (hn : Rect.Narrow 11 v 1158 n m j)
     (hd : δ*n ≤ (m*j+m+j)*(m*n'+j*H)) :
     89/10*j*(field*m+δ)+j ≤ bill a u n n' H := by
   have h₀ := h.relation_height ha hj hn hd
   have h₁ := mul_le_mul_of_nonneg_left hn.area field_pos.le
-  have h₂ : off a/u*field ≥ c*(v+1/1000)*n' := by
+  have h₂ : off a/u*field ≥ c*(v+1/1158)*n' := by
     rw [ge_iff_le,div_mul_eq_mul_div]
     apply (le_div_iff₀ h.live).mpr
-    have hx : 0 ≤ c*(v+1/1000) := by norm_num [c,v]
+    have hx : 0 ≤ c*(v+1/1158) := by norm_num [c,v]
     unfold off
     linarith only [mul_le_mul_of_nonneg_left h.cap hx]
   have h₃ : j ≤ n := by
@@ -250,16 +250,16 @@ open scoped Polynomial.Bivariate
 variable (k : Type*) {E : Type*} [Field k] [Field E] [Algebra k E] [FiniteDimensional k E]
 structure Receipt (α β : E) (n' H N : ℚ) : Prop where
   generate : Algebra.adjoin k ({α,β} : Set E) = ⊤
-  small : finrank k E ≤ 1000 → N ≤ 8900*H
+  small : finrank k E ≤ 1158 → N ≤ (51531/5)*H
   value : ∀ F : k[X][Y], Prime F → aevalAeval α β F = 0 → horizontal F = 0 →
-    0 < F.natDegree → F.natDegree ≤ 1000 → N ≤ 8900*H
-  span : let A := breadth 11 (finrank k E) 1000
-    support k α β A 1000 = ⊤ → N ≤ 8900/1000*(A*n'+1000*H)
+    0 < F.natDegree → F.natDegree ≤ 1158 → N ≤ (51531/5)*H
+  span : let A := breadth 11 (finrank k E) 1158
+    support k α β A 1158 = ⊤ → N ≤ 89/10*(A*n'+1158*H)
   seed : ∀ F : k[X][Y], Prime F → aevalAeval α β F = 0 → F.natDegree = 0 →
     N ≤ field*horizontal F+n' ∨ n' = field*finrank k E
   relation : ∀ F : k[X][Y], Prime F → aevalAeval α β F = 0 →
     0 < F.natDegree → 0 < horizontal F →
-    Narrow 11 v 1000 (finrank k E) (horizontal F) F.natDegree →
+    Narrow 11 v 1158 (finrank k E) (horizontal F) F.natDegree →
     finrank k (evalGrid k α β (horizontal F) F.natDegree).range =
       horizontal F*F.natDegree+horizontal F+F.natDegree →
     ∃ δ : ℚ, δ*finrank k E ≤
@@ -269,10 +269,10 @@ structure Receipt (α β : E) (n' H N : ℚ) : Prop where
 variable {k} {α β : E} {n' H N u a : ℚ}
 theorem Receipt.bound (h : Receipt k α β n' H N)
     (hc : Caps a u (finrank k E) n' H) : N ≤ bill a u (finrank k E) n' H := by
-  rcases test.alternative (by decide : (0:ℕ) < 1000) h.generate with h₀|⟨F,hp,hf,h₀⟩
+  rcases test.alternative (by decide : (0:ℕ) < 1158) h.generate with h₀|⟨F,hp,hf,h₀⟩
   · apply le_trans _ hc.rectangle
     have hh := h.span h₀
-    have hl : (breadth 11 (finrank k E) 1000 : ℚ) ≤ 11*finrank k E/1000 := by
+    have hl : (breadth 11 (finrank k E) 1158 : ℚ) ≤ 11*finrank k E/1158 := by
       unfold breadth
       push_cast
       exact Nat.floor_le (by positivity)
@@ -287,7 +287,7 @@ theorem Receipt.bound (h : Receipt k α β n' H N)
   rcases Nat.eq_zero_or_pos (horizontal F) with hz|ha
   · apply le_trans _ hc.value
     apply h.value F hp hf hz hj
-    have hh : (F.natDegree : ℚ) ≤ 1000 := by
+    have hh : (F.natDegree : ℚ) ≤ 1158 := by
       have hv := hn.vertical
       push_cast at hv
       linarith only [hv]

@@ -35,11 +35,11 @@ variable {A : α → Bucket72} {s Γ : Finset α} {x : α} {m : ℕ}
 theorem shared_comm72 (A : α → Bucket72) (x y : α) : shared72 A x y = shared72 A y x := by
   rw [shared72,shared72,inter_comm]
 
-theorem energy_insert72 (hx : x ∉ s) (h : (A x).card = 178334) :
-    energy72 A (insert x s) = 178334+2*load72 A s x+energy72 A s := by
+theorem energy_insert72 (hx : x ∉ s) (h : (A x).card = 178315) :
+    energy72 A (insert x s) = 178315+2*load72 A s x+energy72 A s := by
   unfold energy72 load72
   rw [sum_insert hx,sum_insert hx]
-  have hs : shared72 A x x = 178334 := by simp [shared72,h]
+  have hs : shared72 A x x = 178315 := by simp [shared72,h]
   simp_rw [sum_insert hx]
   rw [sum_add_distrib,hs]
   have hsym : ∑ y ∈ s, shared72 A y x = ∑ y ∈ s, shared72 A x y :=
@@ -47,14 +47,14 @@ theorem energy_insert72 (hx : x ∉ s) (h : (A x).card = 178334) :
   rw [hsym]
   ring
 
-theorem energy_lower72 (h : ∀ i ∈ s, (A i).card = 178334) :
-    s.card*(s.card*121318) ≤ energy72 A s := by
+theorem energy_lower72 (h : ∀ i ∈ s, (A i).card = 178315) :
+    s.card*(s.card*121293) ≤ energy72 A s := by
   let f (i : α) (j : Fin 262144) := if j ∈ A i then (1:ℕ) else 0
   let g (j : Fin 262144) := ∑ i ∈ s, f i j
-  have ha : ∑ j, g j = s.card*178334 := by
+  have ha : ∑ j, g j = s.card*178315 := by
     unfold g
     rw [sum_comm]
-    have he (i) (hi : i ∈ s) : ∑ j, f i j = 178334 := by simp [f,h i hi]
+    have he (i) (hi : i ∈ s) : ∑ j, f i j = 178315 := by simp [f,h i hi]
     rw [sum_congr rfl he,sum_const,smul_eq_mul]
   have hb : ∑ j, g j ^ 2 = energy72 A s := by
     simp only [sq,g,sum_mul,mul_sum]
@@ -72,14 +72,14 @@ theorem energy_lower72 (h : ∀ i ∈ s, (A i).card = 178334) :
   nlinarith only [hc,sq_nonneg s.card]
 
 /-- At minimum energy72 no exchange reduces the overlap. -/
-theorem balanced_family72 (A : α → Bucket72) (h : ∀ i ∈ Γ, (A i).card = 178334)
+theorem balanced_family72 (A : α → Bucket72) (h : ∀ i ∈ Γ, (A i).card = 178315)
     (hs : m+1 ≤ Γ.card) :
     ∃ s ⊆ Γ, s.card = m+1 ∧ ∀ z ∈ Γ, z ∉ s →
-      s.card*121318 ≤ 178334 + load72 A s z := by
+      s.card*121293 ≤ 178315 + load72 A s z := by
   obtain ⟨s,hs,hmin⟩ := exists_min_image _ (energy72 A) (powersetCard_nonempty.mpr hs)
   obtain ⟨hsub,hc⟩ := mem_powersetCard.mp hs
   refine ⟨s,hsub,hc,fun z hz hzs => ?_⟩
-  have hle (i) (hi : i ∈ s) : load72 A s i ≤ 178334 + load72 A s z := by
+  have hle (i) (hi : i ∈ s) : load72 A s i ≤ 178315 + load72 A s z := by
     have hn : z ∉ s.erase i := fun e => hzs (mem_of_mem_erase e)
     have h₀ := hmin (insert z (s.erase i)) (mem_powersetCard.mpr
       ⟨insert_subset hz ((erase_subset i s).trans hsub),by
@@ -89,7 +89,7 @@ theorem balanced_family72 (A : α → Bucket72) (h : ∀ i ∈ Γ, (A i).card = 
     rw [h₁,energy_insert72 hn (h z hz)] at h₀
     have e (x) : load72 A (s.erase i) x + shared72 A x i = load72 A s x :=
       sum_erase_add _ _ hi
-    have e' : shared72 A i i = 178334 := by simp [shared72,h i (hsub hi)]
+    have e' : shared72 A i i = 178315 := by simp [shared72,h i (hsub hi)]
     have := e i
     have := e z
     omega
@@ -145,16 +145,16 @@ theorem cards_span72 {v : α → F} (hv : Set.InjOn v s) (hc : s.card = m+1) :
 
 variable {k : ℕ}
 
-theorem clear_common72 {D W : L[X]} (hd : D ≠ 0) (hw : W ≠ 0) (h : D.natDegree = 178334)
-    (hh : (m+1)*121318 ≤ 178334 + W.natDegree) :
+theorem clear_common72 {D W : L[X]} (hd : D ≠ 0) (hw : W ≠ 0) (h : D.natDegree = 178315)
+    (hh : (m+1)*121293 ≤ 178315 + W.natDegree) :
     ∃ g : L[X], ∀ p : L[X], W ∣ D*p → p.natDegree ≤ m*k →
-      ∃ q, p = g*q ∧ q.natDegree ≤ (k-121318)*m + 235362 := by
+      ∃ q, p = g*q ∧ q.natDegree ≤ (k-121293)*m + 235362 := by
   let c := GCDMonoid.gcd W D
   obtain ⟨g,hg⟩ : c ∣ W := gcd_dvd_left W D
   have hn : c ≠ 0 := left_ne_zero_of_mul (hg ▸ hw)
   have hn' : g ≠ 0 := right_ne_zero_of_mul (hg ▸ hw)
   have hcg : W.natDegree = c.natDegree + g.natDegree := by rw [hg,natDegree_mul hn hn']
-  have hc : c.natDegree ≤ 178334 := (natDegree_le_of_dvd (gcd_dvd_right W D) hd).trans h.le
+  have hc : c.natDegree ≤ 178315 := (natDegree_le_of_dvd (gcd_dvd_right W D) hd).trans h.le
   refine ⟨g,fun p hp he => ?_⟩
   have hq : W ∣ c*p := dvd_gcd_mul_iff_dvd_mul.mpr hp
   rw [hg] at hq
@@ -163,7 +163,7 @@ theorem clear_common72 {D W : L[X]} (hd : D ≠ 0) (hw : W ≠ 0) (h : D.natDegr
   by_cases hq' : q=0
   · simp [hq']
   rw [hq,natDegree_mul hn' hq'] at he
-  have hr : m*k ≤ (k-121318)*m + 121318*m := by
+  have hr : m*k ≤ (k-121293)*m + 121293*m := by
     rw [←add_mul,mul_comm m]
     exact Nat.mul_le_mul_right m (by omega)
   omega
@@ -185,14 +185,14 @@ theorem point_factor72 (v : α → L[X]) {i : α} (hi : i ∈ s) (z : F) :
 
 variable {v : α → L[X]} {node word : Fin 262144 → L}
 
-theorem shared_factor72 (hn : Function.Injective node) (hA : ∀ i ∈ Γ, (A i).card = 178334)
+theorem shared_factor72 (hn : Function.Injective node) (hA : ∀ i ∈ Γ, (A i).card = 178315)
     (he : ∀ i ∈ Γ, ∀ j ∈ A i, (v i).eval (node j) = word j)
     (hk : ∀ i ∈ Γ, (v i).natDegree ≤ k)
     (hs : s ⊆ Γ) (hc : s.card = m+1) {i : α} (hi : i ∈ Γ)
-    (hu : s.card*121318 ≤ 178334 + load72 A s i) (z : F) :
+    (hu : s.card*121293 ≤ 178315 + load72 A s i) (z : F) :
     ∃ g : L[X], ∀ j ∈ s, ∃ q : L[X],
       jet (v i) z (cardPoly72 (fun i => ι (v i)) s j) = ι (g*q) ∧
-        q.natDegree ≤ (k-121318)*m+235362 := by
+        q.natDegree ≤ (k-121293)*m+235362 := by
   let D := subVanishPoly node (A i)
   let f (j : α) := subVanishPoly node (A i ∩ A j)
   let W := ∏ j ∈ s, f j
@@ -201,7 +201,7 @@ theorem shared_factor72 (hn : Function.Injective node) (hA : ∀ i ∈ Γ, (A i)
     unfold W
     rw [natDegree_prod s f hf]
     simp only [f,subVanishPoly_natDegree,load72,shared72]
-  have dd : D.natDegree = 178334 := by simp only [D,subVanishPoly_natDegree,hA i hi]
+  have dd : D.natDegree = 178315 := by simp only [D,subVanishPoly_natDegree,hA i hi]
   obtain ⟨g,hg⟩ := clear_common72 (k:=k) (m:=m) (show D ≠ 0 from subVanishPoly_ne_zero _ _)
     (show W ≠ 0 from prod_ne_zero_iff.mpr hf) dd (by rwa [dw,←hc])
   have hd (j) (hj : j ∈ s) : f j ∣ v i - v j := by
@@ -227,12 +227,12 @@ theorem shared_factor72 (hn : Function.Injective node) (hA : ∀ i ∈ Γ, (A i)
 /-- Each basis element omits one of the selected polynomials. On an outside
 label all products share the overlap factors, up to one copy of its locator.
 At a selected label only one of the products can be nonzero. -/
-theorem balanced_powers72 (m : ℕ) (hn : Function.Injective node) (hA : ∀ i ∈ Γ, (A i).card = 178334)
+theorem balanced_powers72 (m : ℕ) (hn : Function.Injective node) (hA : ∀ i ∈ Γ, (A i).card = 178315)
     (he : ∀ i ∈ Γ, ∀ j ∈ A i, (v i).eval (node j) = word j)
     (hv : Set.InjOn v Γ) (hk : ∀ i ∈ Γ, (v i).natDegree ≤ k) :
     ∃ B : Finset U, (Submodule.span F (B : Set U) = Submodule.span F (powers L m)) ∧
       ∀ i ∈ Γ, ∀ z : F, ∃ g : L[X], ∀ p ∈ B, ∃ q : L[X], jet (v i) z p = ι (g*q) ∧
-        q.natDegree ≤ (k-121318)*m+235362 := by
+        q.natDegree ≤ (k-121293)*m+235362 := by
   have ht := IsFractionRing.injective L[X] F
   by_cases h : m+1 ≤ Γ.card
   · obtain ⟨s,hs,hc,hgood⟩ := balanced_family72 A hA h
@@ -260,13 +260,13 @@ theorem balanced_powers72 (m : ℕ) (hn : Function.Injective node) (hA : ∀ i �
   exact ⟨q,hq,le_trans hl (Nat.zero_le _)⟩
 
 theorem balanced72 {d t u w : ℕ} (htd : t ≤ d)
-    (hn : Function.Injective node) (hA : ∀ i ∈ Γ, 178334 ≤ (A i).card)
+    (hn : Function.Injective node) (hA : ∀ i ∈ Γ, 178315 ≤ (A i).card)
     (he : ∀ i ∈ Γ, ∀ j ∈ A i, (v i).eval (node j) = word j)
     (hv : Set.InjOn v Γ) (hk : ∀ i ∈ Γ, (v i).natDegree ≤ k) :
     ∃ B : Finset U, (Submodule.span F (B : Set U) =
       Submodule.span F ((fun m => MvPolynomial.monomial m (1 : F)) '' Support4Cap d t u w 0)) ∧
       ∀ i ∈ Γ, ∀ z : F, ∃ g : L[X], ∀ p ∈ B, ∃ q : L[X], jet (v i) z p = ι (g*q) ∧
-        q.natDegree ≤ (k-121318)*(d-t)+235362+k*t := by
+        q.natDegree ≤ (k-121293)*(d-t)+235362+k*t := by
   choose! A' hs hc using fun i hi => exists_subset_card_eq (hA i hi)
   obtain ⟨B,hB,huse⟩ := balanced_powers72 (d-t) hn hc
     (fun i hi j hj => he i hi j (hs i hi hj)) hv hk
@@ -292,7 +292,7 @@ open K1 (K)
 open Koala7000.IsolatedJet22J (p7000 BaseField Poly4 RatZ Poly3Z toPoly3Z)
 open Koala7014.Bezout4Cap (Cap4 Chamber4 Support4Cap Support4Cap3 deg4Cap)
 def lamMode172 (_T k : ℕ) (L0 : Cap4) : ℕ :=
-  (k-121318)*(L0.1-L0.2.1)+235362 + k*L0.2.1
+  (k-121293)*(L0.1-L0.2.1)+235362 + k*L0.2.1
 def Kcost172 (T k : ℕ) (L0 : Cap4) : ℕ :=
   let lam : ℕ := lamMode172 T k L0
   let D : ℕ := 129 * p7000
@@ -363,7 +363,7 @@ open Koala7014.Bezout4Cap (Cap4)
 open Koala7014.ShiftedBasis (shiftedGen)
 structure Agrees72 where
   support : Finset I
-  agreement : 178334 ≤ support.card
+  agreement : 178315 ≤ support.card
 structure Mark72 (M : Model) (S : Polynomial K) where
   bad : Agrees72
   scalar_degree : S = 0 ∨ (S.natDegree : ℤ) ≤ (131072 : ℤ) - 1 + M.overhead
@@ -412,11 +412,11 @@ open Koala7014.Bezout4Cap (Cap4 Support4Cap Support4Cap_finite)
 open Koala7014.IsolatedJet22J (IsolatedCurve22J_7014)
 lemma double_count_lt_seven_mul_701472 {ι : Type*} (Γ_C : Finset ι) (s_of : ι → L[X])
     (hs_inj : Set.InjOn s_of Γ_C)
-    (hs_deg : ∀ γ ∈ Γ_C, (s_of γ).natDegree ≤ 136544)
+    (hs_deg : ∀ γ ∈ Γ_C, (s_of γ).natDegree ≤ 136576)
     (nodeL : P1.I → L) (hnode_inj : Function.Injective nodeL)
     (wordL : P1.I → L)
     (hagree : ∀ γ ∈ Γ_C,
-      178334 ≤ (Finset.univ.filter fun i : P1.I => (s_of γ).eval (nodeL i) = wordL i).card)
+      178315 ≤ (Finset.univ.filter fun i : P1.I => (s_of γ).eval (nodeL i) = wordL i).card)
     (a : ℕ) (ha_pos : 1 ≤ a)
     (hdich : ∀ i : P1.I,
       (Γ_C.filter fun γ => (s_of γ).eval (nodeL i) = wordL i).card ≤ a ∨
@@ -428,13 +428,13 @@ lemma double_count_lt_seven_mul_701472 {ι : Type*} (Γ_C : Finset ι) (s_of : �
     Finset.univ.filter fun i : P1.I => (s_of γ).eval (nodeL i) = wordL i
   let S : P1.I → Finset ι := fun i =>
     Γ_C.filter fun γ => (s_of γ).eval (nodeL i) = wordL i
-  have hdiff_ge : ∀ γ₁ ∈ Γ_C, ∀ γ₂ ∈ Γ_C, γ₁ ≠ γ₂ → 41790 ≤ (A γ₁ \ A γ₂).card := by
+  have hdiff_ge : ∀ γ₁ ∈ Γ_C, ∀ γ₂ ∈ Γ_C, γ₁ ≠ γ₂ → 41739 ≤ (A γ₁ \ A γ₂).card := by
     intro γ₁ hγ₁ γ₂ hγ₂ hne
     let dPoly : L[X] := s_of γ₁ - s_of γ₂
     have hd_ne : dPoly ≠ 0 := sub_ne_zero.mpr fun h => hne (hs_inj hγ₁ hγ₂ h)
-    have hd_deg : dPoly.natDegree ≤ 136544 :=
+    have hd_deg : dPoly.natDegree ≤ 136576 :=
       (Polynomial.natDegree_sub_le _ _).trans (max_le (hs_deg γ₁ hγ₁) (hs_deg γ₂ hγ₂))
-    have hinter_le : (A γ₁ ∩ A γ₂).card ≤ 136544 := by
+    have hinter_le : (A γ₁ ∩ A γ₂).card ≤ 136576 := by
       have hroots_sub : (A γ₁ ∩ A γ₂).image nodeL ⊆ dPoly.roots.toFinset := by
         intro x hx
         obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hx
@@ -448,10 +448,10 @@ lemma double_count_lt_seven_mul_701472 {ι : Type*} (Γ_C : Finset ι) (s_of : �
         _ ≤ dPoly.roots.toFinset.card := Finset.card_le_card hroots_sub
         _ ≤ dPoly.roots.card := Multiset.toFinset_card_le _
         _ ≤ dPoly.natDegree := Polynomial.card_roots' dPoly
-        _ ≤ 136544 := hd_deg
+        _ ≤ 136576 := hd_deg
     have hsplit : (A γ₁ \ A γ₂).card + (A γ₁ ∩ A γ₂).card = (A γ₁).card :=
       Finset.card_sdiff_add_card_inter (A γ₁) (A γ₂)
-    have hA1 : 178334 ≤ (A γ₁).card := hagree γ₁ hγ₁
+    have hA1 : 178315 ≤ (A γ₁).card := hagree γ₁ hγ₁
     omega
   have hdouble : ∑ γ₁ ∈ Γ_C, ∑ γ₂ ∈ Γ_C.erase γ₁, (A γ₁ \ A γ₂).card =
       ∑ i : P1.I, (S i).card * (Γ_C.filter fun γ => (s_of γ).eval (nodeL i) ≠ wordL i).card := by
@@ -493,11 +493,11 @@ lemma double_count_lt_seven_mul_701472 {ι : Type*} (Γ_C : Finset ι) (s_of : �
             · simp only [h1, false_and, ↓reduceIte, Finset.sum_const_zero]
           rw [Finset.sum_congr rfl hinner, Finset.sum_ite, Finset.sum_const_zero, add_zero,
             Finset.sum_const, smul_eq_mul]
-  have hlo : 41790 * (N * (N - 1)) ≤
+  have hlo : 41739 * (N * (N - 1)) ≤
       ∑ γ₁ ∈ Γ_C, ∑ γ₂ ∈ Γ_C.erase γ₁, (A γ₁ \ A γ₂).card := by
-    calc 41790 * (N * (N - 1))
-        = ∑ γ₁ ∈ Γ_C, ∑ _γ₂ ∈ Γ_C.erase γ₁, 41790 := by
-          have h1 : ∀ γ₁ ∈ Γ_C, ∑ _γ₂ ∈ Γ_C.erase γ₁, 41790 = (N - 1) * 41790 := fun γ₁ hγ₁ => by
+    calc 41739 * (N * (N - 1))
+        = ∑ γ₁ ∈ Γ_C, ∑ _γ₂ ∈ Γ_C.erase γ₁, 41739 := by
+          have h1 : ∀ γ₁ ∈ Γ_C, ∑ _γ₂ ∈ Γ_C.erase γ₁, 41739 = (N - 1) * 41739 := fun γ₁ hγ₁ => by
             rw [Finset.sum_const, Finset.card_erase_of_mem hγ₁, smul_eq_mul]
           rw [Finset.sum_congr rfl h1, Finset.sum_const, smul_eq_mul]; ring
       _ ≤ ∑ γ₁ ∈ Γ_C, ∑ γ₂ ∈ Γ_C.erase γ₁, (A γ₁ \ A γ₂).card :=
@@ -532,17 +532,17 @@ lemma double_count_lt_seven_mul_701472 {ι : Type*} (Γ_C : Finset ι) (s_of : �
   have hpos_prod : 1 ≤ a * (N - a) := by
     have : 1 ≤ N - a := by omega
     nlinarith
-  have hfinal : 41790 * (7 * a * (N - a)) ≤ 262144 * (a * (N - a)) :=
-    (Nat.mul_le_mul_left 41790 hcmp).trans (hlo.trans (hdouble.le.trans hhi))
-  have hrew : 41790 * (7 * a * (N - a)) = 292530 * (a * (N - a)) := by ring
+  have hfinal : 41739 * (7 * a * (N - a)) ≤ 262144 * (a * (N - a)) :=
+    (Nat.mul_le_mul_left 41739 hcmp).trans (hlo.trans (hdouble.le.trans hhi))
+  have hrew : 41739 * (7 * a * (N - a)) = 292173 * (a * (N - a)) := by ring
   rw [hrew] at hfinal
   nlinarith
 theorem card_le_mode1_mul_deg_poleDiv4Cap_of_G_eq_zero72
     (M : Model) {Γ : Finset K}
     (F : Family72 M Γ)
-    (hoh_lo : 0 ≤ M.overhead) (hoh_hi : M.overhead ≤ 5464)
+    (hoh_lo : 0 ≤ M.overhead) (hoh_hi : M.overhead ≤ 5505)
     {L0 : Cap4} {C : Ideal Poly4}
-    (hC : IsolatedCurve22J_7014 178334 0 L0 C)
+    (hC : IsolatedCurve22J_7014 178315 0 L0 C)
     (hG0 : Divisor.deg (RatFunc L) (FiberZ L (CurveK4 C hC))
       (diffDiv (RatFunc L) (FiberZ L (CurveK4 C hC))) = 0)
     (Γ_C : Finset K) (hΓ_sub : Γ_C ⊆ Γ)
@@ -595,7 +595,7 @@ theorem card_le_mode1_mul_deg_poleDiv4Cap_of_G_eq_zero72
   have hs_inj : Set.InjOn s_of Γ_C := fun γ₁ hγ₁ γ₂ hγ₂ h =>
     F.distinct (hΓ_sub hγ₁) (hΓ_sub hγ₂)
       (Polynomial.map_injective (algebraMap K L) (algebraMap K L).injective h)
-  have hs_deg : ∀ γ ∈ Γ_C, (s_of γ).natDegree ≤ 136544 := fun γ hγ => by
+  have hs_deg : ∀ γ ∈ Γ_C, (s_of γ).natDegree ≤ 136576 := fun γ hγ => by
     dsimp only [s_of, liftPoly]
     rw [Polynomial.natDegree_map_eq_of_injective (algebraMap K L).injective]
     rcases (F.mark γ (hΓ_sub hγ)).scalar_degree with h0 | hle
@@ -607,7 +607,7 @@ theorem card_le_mode1_mul_deg_poleDiv4Cap_of_G_eq_zero72
     (algebraMap K L).injective.comp P1.node.injective
   let wordL : P1.I → L := fun i => algebraMap K L (M.word i)
   have hagree : ∀ γ ∈ Γ_C,
-      178334 ≤ (Finset.univ.filter fun i : P1.I => (s_of γ).eval (nodeL i) = wordL i).card := by
+      178315 ≤ (Finset.univ.filter fun i : P1.I => (s_of γ).eval (nodeL i) = wordL i).card := by
     intro γ hγ
     let B := (F.mark γ (hΓ_sub hγ)).bad
     have hsub : B.support ⊆
@@ -816,14 +816,14 @@ theorem short_frame72 {h : ℕ}
     (hd : ∀ γ ∈ Γ_C, (liftPoly (F.scalar γ)).natDegree ≤ 131071+h)
     (he : ∀ (γ : K) (hγ : γ ∈ Γ_C),
       let S : Finset (Fin (2^18)) := (F.mark γ (hs hγ)).bad.support
-      178334 ≤ S.card ∧ ∀ i ∈ S, (liftPoly (F.scalar γ)).eval (nodeL i) = wordL i) :
+      178315 ≤ S.card ∧ ∀ i ∈ S, (liftPoly (F.scalar γ)).eval (nodeL i) = wordL i) :
     ∃ Q : Finset Poly4, ShortFrame L0 Q ∧
       ∀ γ ∈ Γ_C, ∃ g : L[X], ∀ p ∈ Q, ∃ q : L[X],
-        q.natDegree ≤ lamMode172 178334 (131071+h) L0 ∧
+        q.natDegree ≤ lamMode172 178315 (131071+h) L0 ∧
         MvPolynomial.aeval (selectedJet72 keep M F γ) p = algebraMap L[X] BaseField (g*q) := by
   let A (γ : K) : Finset (Fin 262144) :=
     if hγ : γ ∈ Γ_C then (F.mark γ (hs hγ)).bad.support else ∅
-  have ha (γ : K) (hγ : γ ∈ Γ_C) : 178334 ≤ (A γ).card := by
+  have ha (γ : K) (hγ : γ ∈ Γ_C) : 178315 ≤ (A γ).card := by
     rw [show A γ = _ from dif_pos hγ]
     exact (he γ hγ).1
   have hv : Set.InjOn (fun γ => liftPoly (F.scalar γ)) Γ_C := by
@@ -871,10 +871,10 @@ open BranchContactCore7000 MobileSystem7000 CoreMode0Hodge7000 CoreMode1Hodge701
 open Koala7014.IsolatedJet22J (IsolatedCurve22J_7014 lamMode172 Kcost172 scaled_max_le_Kcost172)
 lemma positive_different72 (keep : Keep)
     (M : Model) {Γ : Finset K} (F : Family72 M Γ)
-    (hoh_lo : 0 ≤ M.overhead) (hoh_hi : M.overhead ≤ 5464)
+    (hoh_lo : 0 ≤ M.overhead) (hoh_hi : M.overhead ≤ 5505)
     {L0 : Cap4} {C : Ideal Poly4}
-    (hC : IsolatedCurve22J_7014 178334 0 L0 C)
-    (hepsilon : 1000 * lamMode172 178334 (131071 + M.overhead.toNat) L0 < 129 * p7000)
+    (hC : IsolatedCurve22J_7014 178315 0 L0 C)
+    (hepsilon : 1000 * lamMode172 178315 (131071 + M.overhead.toNat) L0 < 129 * p7000)
     (hkeep : Admissible keep L0)
     (hG_pos : 0 < Divisor.deg (RatFunc L) (FiberZ L (CurveK4 C hC))
       (diffDiv (RatFunc L) (FiberZ L (CurveK4 C hC))))
@@ -889,12 +889,12 @@ lemma positive_different72 (keep : Keep)
       (evalFX hC p - algebraMap (RatFunc L) (FiberX L (CurveK4 C hC))
         (baseFieldEquivRatFunc (MvPolynomial.aeval (selectedJet72 keep M F γ) p))) < 1) :
     let k_deg : ℕ := 131071 + M.overhead.toNat
-    let ε : ℚ := 1 - (1000 * (lamMode172 178334 k_deg L0 : ℚ)) / (129 * (p7000 : ℚ))
+    let ε : ℚ := 1 - (1000 * (lamMode172 178315 k_deg L0 : ℚ)) / (129 * (p7000 : ℚ))
     (Γ_C.card : ℚ) ≤ max (89 / 10 : ℚ) (4 * (1 + ε) / ε ^ 2) *
       (Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (poleDiv4Cap hC) : ℚ) := by
   dsimp only
   let k_deg : ℕ := 131071 + M.overhead.toNat
-  let ε : ℚ := 1 - (1000 * (lamMode172 178334 k_deg L0 : ℚ)) / (129 * (p7000 : ℚ))
+  let ε : ℚ := 1 - (1000 * (lamMode172 178315 k_deg L0 : ℚ)) / (129 * (p7000 : ℚ))
   have ha_pos_z : 1 ≤ Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (poleDiv4Cap hC) :=
     one_le_deg_poleDiv4Cap hC
   let a : ℕ := (Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (poleDiv4Cap hC)).toNat
@@ -914,7 +914,7 @@ lemma positive_different72 (keep : Keep)
       omega
   have hsL_match : ∀ (γ : K) (hγ : γ ∈ Γ_C),
       let S_γ : Finset (Fin (2 ^ 18)) := (F.mark γ (hΓ_sub hγ)).bad.support
-      178334 ≤ S_γ.card ∧ ∀ i ∈ S_γ, (liftPoly (F.scalar γ)).eval (nodeL i) = wordL i := by
+      178315 ≤ S_γ.card ∧ ∀ i ∈ S_γ, (liftPoly (F.scalar γ)).eval (nodeL i) = wordL i := by
     intro γ hγ
     refine ⟨(F.mark γ (hΓ_sub hγ)).bad.agreement, fun i hi => ?_⟩
     dsimp only [liftPoly, nodeL, wordL]
@@ -1011,7 +1011,7 @@ lemma positive_different72 (keep : Keep)
     have hpoly_lift : ∀ γ ∈ Γ_rat, ∃ g : L[X],
         (∃ m₀ ∈ S_fin, ∃ hm₀ : m₀ ∈ (C_i γ).1, IsLocalRing.residue (C_i γ).1 ⟨m₀, hm₀⟩ ≠ 0) ∧
         (∀ m ∈ S_fin, ∃ (q : L[X]) (hmC : m ∈ (C_i γ).1) (hXC : Xk L (CurveK4 C hC) ∈ (C_i γ).1),
-          q.natDegree ≤ lamMode172 178334 k_deg L0 ∧
+          q.natDegree ≤ lamMode172 178315 k_deg L0 ∧
           IsLocalRing.residue (C_i γ).1 ⟨m, hmC⟩ =
             Polynomial.aeval (IsLocalRing.residue (C_i γ).1 ⟨Xk L (CurveK4 C hC), hXC⟩)
               (g * q)) := by
@@ -1073,10 +1073,10 @@ lemma positive_different72 (keep : Keep)
           residue_eq_aeval_of_place_val_lt S hnoX (C_pair γ) _ (g * q) hx_le hx_lt
         exact ⟨q, hmC, hXC, hq_deg, hres⟩
     have hp_pos : 0 < ringChar L := by rw [ringChar_L]; decide
-    have heps_char : 1000 * lamMode172 178334 k_deg L0 < 129 * ringChar L := by
+    have heps_char : 1000 * lamMode172 178315 k_deg L0 < 129 * ringChar L := by
       rw [ringChar_L]; exact hepsilon
     have hcore := core_mode1_surface_bound hnoX hnoZ (CurveK4.tame_K0 C hC) hnef hAA hBB hAB_pos
-      hG_S_pos hp_pos S_fin hne_S h0_S a b_0 hDA_le hDB_eq hG_S_le (lamMode172 178334 k_deg L0)
+      hG_S_pos hp_pos S_fin hne_S h0_S a b_0 hDA_le hDB_eq hG_S_le (lamMode172 178315 k_deg L0)
       heps_char Γ_rat z_of C_i hz_inj hG_lift hpoly_lift Γ_miss.card hmiss_S
     rw [hcard_split, ringChar_L] at hcore
     rw [← ha_cast]
@@ -1085,16 +1085,16 @@ lemma positive_different72 (keep : Keep)
 theorem selected_jet72 (keep : Keep) :
   ∀ (M : Model) {Γ : Finset K}
     (F : Family72 M Γ),
-    0 ≤ M.overhead → M.overhead ≤ 5464 →
+    0 ≤ M.overhead → M.overhead ≤ 5505 →
     ∀ (L0 : Cap4) (C : Ideal Poly4),
       (Admissible keep L0) →
-      IsolatedCurve22J_7014 178334 0 L0 C →
-      1000 * lamMode172 178334 (131071 + M.overhead.toNat) L0 < 129 * p7000 →
+      IsolatedCurve22J_7014 178315 0 L0 C →
+      1000 * lamMode172 178315 (131071 + M.overhead.toNat) L0 < 129 * p7000 →
       ∀ (Γ_C : Finset K),
         Γ_C ⊆ Γ →
         (∀ γ ∈ Γ_C, ∀ f ∈ C, MvPolynomial.aeval (selectedJet72 keep M F γ) f = 0) →
         ((10000 * Γ_C.card : ℕ) : ℚ) ≤
-          (Kcost172 178334 (131071 + M.overhead.toNat) L0 : ℚ) * deg4Cap C L0 := by
+          (Kcost172 178315 (131071 + M.overhead.toNat) L0 : ℚ) * deg4Cap C L0 := by
   intro M Γ F hoh_lo hoh_hi L0 C hkeep hC hepsilon Γ_C hΓ_sub hΓ_vanish
   by_cases hΓ_empty : Γ_C = ∅
   · rw [hΓ_empty, Finset.card_empty, mul_zero, Nat.cast_zero]
@@ -1129,7 +1129,7 @@ theorem selected_jet72 (keep : Keep) :
         (baseFieldEquivRatFunc (MvPolynomial.aeval (selectedJet72 keep M F γ) p))) < 1 :=
     fun γ hγ => by dsimp only [v_of]; rw [dite_eq_left hγ]; exact (hex_place γ hγ).choose_spec.2.2
   let k_deg : ℕ := 131071 + M.overhead.toNat
-  let ε : ℚ := 1 - (1000 * (lamMode172 178334 k_deg L0 : ℚ)) / (129 * (p7000 : ℚ))
+  let ε : ℚ := 1 - (1000 * (lamMode172 178315 k_deg L0 : ℚ)) / (129 * (p7000 : ℚ))
   have hdeg_nn : (0 : ℚ) ≤
       (Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (poleDiv4Cap hC) : ℚ) := by
     have := one_le_deg_poleDiv4Cap hC
@@ -1176,7 +1176,7 @@ theorem selected_jet72 (keep : Keep) :
     · exact positive_different72 keep M F hoh_lo hoh_hi hC hepsilon hkeep
         (lt_of_le_of_ne hG_nn (Ne.symm hG0)) Γ_C hΓ_sub hΓ_vanish v_of hv_under hv_le hv_lt
   rw [deg4Cap_eq_poleDiv4Cap_deg hC]
-  have hK := scaled_max_le_Kcost172 178334 k_deg L0 hepsilon
+  have hK := scaled_max_le_Kcost172 178315 k_deg L0 hepsilon
   calc ((10000 * Γ_C.card : ℕ) : ℚ)
       = (10000 : ℚ) * (Γ_C.card : ℚ) := by push_cast; ring
     _ ≤ (10000 : ℚ) * (max (89 / 10 : ℚ) (4 * (1 + ε) / ε ^ 2) *
@@ -1185,7 +1185,7 @@ theorem selected_jet72 (keep : Keep) :
     _ = ((10000 : ℚ) * max (89 / 10 : ℚ) (4 * (1 + ε) / ε ^ 2)) *
           (Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (poleDiv4Cap hC) : ℚ) :=
         (mul_assoc _ _ _).symm
-    _ ≤ (Kcost172 178334 k_deg L0 : ℚ) *
+    _ ≤ (Kcost172 178315 k_deg L0 : ℚ) *
           (Divisor.deg (RatFunc L) (FiberX L (CurveK4 C hC)) (poleDiv4Cap hC) : ℚ) :=
         mul_le_mul_of_nonneg_right hK hdeg_nn
 end
@@ -1224,13 +1224,13 @@ lemma selY_inj72 (keep : Keep) (M : Model) {Γ : Finset K} (F : Family72 M Γ) :
     IsFractionRing.injective (Polynomial L) BaseField he
   exact Polynomial.map_injective (algebraMap K L) (algebraMap K L).injective hL
 theorem curve_count72 (keep : Keep) (hk₂ : keep.second = false) (M : Model) {Γ : Finset K}
-    (F : Family72 M Γ) (hlo : 0 ≤ M.overhead) (hhi : M.overhead ≤ 5464)
+    (F : Family72 M Γ) (hlo : 0 ≤ M.overhead) (hhi : M.overhead ≤ 5505)
     {f g : Poly4} (hf : Irreducible f) (hp : onPlane f = f) (hg : onPlane g = g) (hnd : ¬f ∣ g)
     {x y : Class4} (hx : Chamber4 x.1) (hy : Chamber4 y.1)
     (hfx : HasCap4 f x) (hgy : HasCap4 g y)
     {l : Cap4} (hkeep : Admissible keep l) (hch : Chamber4 l) (hpos : 1 ≤ l.1)
-    {R : ℕ} (heps : 1000 * lamMode172 178334 (131071 + M.overhead.toNat) l < 129 * p7000)
-    (hk : Kcost172 178334 (131071 + M.overhead.toNat) l ≤ R)
+    {R : ℕ} (heps : 1000 * lamMode172 178315 (131071 + M.overhead.toNat) l < 129 * p7000)
+    (hk : Kcost172 178315 (131071 + M.overhead.toNat) l ≤ R)
     (h1 : x.1.1 + y.1.1 ≤ l.1 + 2)
     (h2 : x.1.2.1 + y.1.2.1 ≤ l.2.1 + 1)
     (h3 : x.1.2.2.1 + y.1.2.2.1 = 0)
@@ -1312,13 +1312,13 @@ theorem curve_count72 (keep : Keep) (hk₂ : keep.second = false) (M : Model) {�
       (by change 1 + _ + _ ≤ l.2.2.1 + 1;omega)
       (by change 2 + _ + _ ≤ l.2.2.2 + 3;omega)
       hasCap4_X_2 hfx hgy hc
-    have hi' := selected_jet72 keep M F hlo hhi l C hkeep (retune (T' := 178334) (k' := 0) hi (by change 1000 * (0 * (l.1 - l.2.1) + 235368 + 0 * l.2.1) < 274861129857; simp)) heps
+    have hi' := selected_jet72 keep M F hlo hhi l C hkeep (retune (T' := 178315) (k' := 0) hi (by change 1000 * (0 * (l.1 - l.2.1) + 235368 + 0 * l.2.1) < 274861129857; simp)) heps
       (pts C) hsub (fun γ hγ f hf => by
         have h0 : C ≤ pointKer4 (Q γ) := (Finset.mem_filter.mp hγ).2
         exact RingHom.mem_ker.mp (h0 hf))
     rw [deg4Cap_eq_curveDeg4 hc1 hch] at hi'
     push_cast at hi'
-    have hkk : (Kcost172 178334 k l : ℚ) ≤ (R : ℚ) := by exact_mod_cast hk
+    have hkk : (Kcost172 178315 k l : ℚ) ≤ (R : ℚ) := by exact_mod_cast hk
     have hll := mul_le_mul_of_nonneg_right hkk hL
     unfold k at hll
     linarith
@@ -1353,11 +1353,11 @@ open Bezoutian3Cap7000 (baseFieldEquivRatFunc baseFieldEquivRatFunc_algebraMap)
 namespace Curve
 variable {d e l R : ℕ} {P : Poly4}
 theorem value_plane72 (M : Model) (G : Family72 M t) (hlo : 0 ≤ M.overhead)
-    (hhi : M.overhead ≤ 5464) (hΓ : Γ ⊆ t) (hp : P ≠ 0)
+    (hhi : M.overhead ≤ 5505) (hΓ : Γ ⊆ t) (hp : P ≠ 0)
     (h₁ : P.degreeOf 1 = 0) (h₂ : P.degreeOf 2 = 0) (hd : P.degreeOf 0 ≤ d)
     (he : P.degreeOf 3 ≤ e) (hp0 : 1 ≤ l) (hl : d ≤ l + 1) (hdp : d < p7000)
-    (heps : 1000 * lamMode172 178334 (131071 + M.overhead.toNat) (l,0,0,0) < 129 * p7000)
-    (hk : Kcost172 178334 (131071 + M.overhead.toNat) (l,0,0,0) ≤ R)
+    (heps : 1000 * lamMode172 178315 (131071 + M.overhead.toNat) (l,0,0,0) < 129 * p7000)
+    (hk : Kcost172 178315 (131071 + M.overhead.toNat) (l,0,0,0) ≤ R)
     (hv : ∀ z ∈ Γ, eval (selectedJet72 value M G z) P = 0) :
     10000 * Γ.card ≤ 10000 * d + 10000 * e + R * l * e := by
   have hir : Irreducible (MvPolynomial.X 1 : Poly4) := prime_X.irreducible
@@ -1413,15 +1413,15 @@ namespace Koala7014.IsolatedJet22J
 open Koala7014.Bezout4Cap (Cap4)
 
 /-- Absorb rounding at large degrees. At small degrees the fixed charge suffices. -/
-theorem lam_upper72 {s : Cap4} (hs : s.2.1 ≤ s.1) {h : ℕ} (hl : 970 ≤ h) (hh : h ≤ 5464) :
-    lamMode172 178334 (131071+h) s ≤ max 18720360 ((9950+quoteHeight71 h)*s.1 + 123200*s.2.1) := by
-  have hx : (131071+h-121318)*(s.1-s.2.1)+235362+(131071+h)*s.2.1 =
-      (9753+h)*s.1+121318*s.2.1+235362 := by
-    rw [show 131071+h-121318=9753+h by omega]
-    nlinarith only [congrArg (fun x => (9753+h)*x) (Nat.sub_add_cancel hs)]
+theorem lam_upper72 {s : Cap4} (hs : s.2.1 ≤ s.1) {h : ℕ} (hl : 970 ≤ h) (hh : h ≤ 5505) :
+    lamMode172 178315 (131071+h) s ≤ max 18720360 ((9961+quoteHeight71 h)*s.1 + 123200*s.2.1) := by
+  have hx : (131071+h-121293)*(s.1-s.2.1)+235362+(131071+h)*s.2.1 =
+      (9778+h)*s.1+121293*s.2.1+235362 := by
+    rw [show 131071+h-121293=9778+h by omega]
+    nlinarith only [congrArg (fun x => (9778+h)*x) (Nat.sub_add_cancel hs)]
   unfold lamMode172
   rw [hx]
-  rcases le_or_gt ((9753+h)*s.1+121318*s.2.1+235362) 18720360 with he|he
+  rcases le_or_gt ((9778+h)*s.1+121293*s.2.1+235362) 18720360 with he|he
   · exact le_max_of_le_left he
   exact le_max_of_le_right (quotePrice71 hh he)
 end Koala7014.IsolatedJet22J
@@ -1444,22 +1444,22 @@ variable {g : Decoders} {w : K}
 variable {a b u v r c : ℚ}
 variable {μ : ℚ}
 open Koala7014.IsolatedJet22J (Kcost172 lamMode172 n7014)
-def weight72 (h : ℕ) : ℚ := (9950+quoteHeight71 h)/((129/1000)*p7000:ℚ)
+def weight72 (h : ℕ) : ℚ := (9961+quoteHeight71 h)/((129/1000)*p7000:ℚ)
 theorem weight_nn72 (h : ℕ) : 0 ≤ weight72 h := by unfold weight72; positivity
-theorem lam_d72 (lo : 970 ≤ h) (hi : h ≤ 5464) (d : ℕ) :
-    lamMode172 178334 (131071+h) (d,0,0,0) ≤ max 18720360 ((9950+quoteHeight71 h)*d) := by
+theorem lam_d72 (lo : 970 ≤ h) (hi : h ≤ 5505) (d : ℕ) :
+    lamMode172 178315 (131071+h) (d,0,0,0) ≤ max 18720360 ((9961+quoteHeight71 h)*d) := by
   simpa using Koala7014.IsolatedJet22J.lam_upper72 (s:=(d,0,0,0)) (Nat.zero_le d) lo hi
 theorem weight_eps72 (hl : weight72 h*d < 1) :
-    1000*((9950+quoteHeight71 h)*d) < 129 * p7000 := by
+    1000*((9961+quoteHeight71 h)*d) < 129 * p7000 := by
   rw [weight72,div_mul_eq_mul_div] at hl
   have hp : (0:ℚ) < p7000 := by norm_num [p7000]
-  have hr : (1000:ℚ)*((9950+quoteHeight71 h)*d) < 129*p7000 := by
+  have hr : (1000:ℚ)*((9961+quoteHeight71 h)*d) < 129*p7000 := by
     have hv := (div_lt_iff₀ (by positivity)).mp hl
     norm_num [p7000] at hv ⊢
     linarith
   exact_mod_cast hr
-theorem eps72 (lo : 970 ≤ h) (hi : h ≤ 5464) (hl : weight72 h*d < 1) :
-    1000 * lamMode172 178334 (131071+h) (d,0,0,0) < 129 * p7000 := by
+theorem eps72 (lo : 970 ≤ h) (hi : h ≤ 5505) (hl : weight72 h*d < 1) :
+    1000 * lamMode172 178315 (131071+h) (d,0,0,0) < 129 * p7000 := by
   have ha := lam_d72 lo hi d
   have hb := weight_eps72 hl
   unfold p7000 at *
@@ -1467,8 +1467,8 @@ theorem eps72 (lo : 970 ≤ h) (hi : h ≤ 5464) (hl : weight72 h*d < 1) :
 theorem below_p72 (hl : weight72 h*d < 1) : d < p7000 := by
   have hx := weight_eps72 hl
   nlinarith
-theorem val_price72 (lo : 970 ≤ h) (hi : h ≤ 5464) (hl : weight72 h*d < 1) :
-    (Kcost172 178334 (131071+h) (d,0,0,0):ℚ) ≤ 10000*cost (weight72 h*d) := by
+theorem val_price72 (lo : 970 ≤ h) (hi : h ≤ 5505) (hl : weight72 h*d < 1) :
+    (Kcost172 178315 (131071+h) (d,0,0,0):ℚ) ≤ 10000*cost (weight72 h*d) := by
   have hx := eps72 lo hi hl
   have hm := cost_lower (mul_nonneg (weight_nn72 h) (Nat.cast_nonneg d)) hl
   have hr := lam_d72 lo hi d
@@ -1509,17 +1509,17 @@ variable {a b u v r c : ℚ}
 variable {μ : ℚ}
 open Quartz71.Curve (Model Family72 selectedJet72 value)
 open Koala7014.IsolatedJet22J (Kcost172 lamMode172)
-theorem num_bound72 (lo : 970 ≤ h) (hi : h ≤ 5464) (hl : weight72 h*d < 1)
-    (h₀ : 10000 * Δ.card ≤ 10000*d + 10000*e + Kcost172 178334 (131071+h) (d,0,0,0)*d*e) :
+theorem num_bound72 (lo : 970 ≤ h) (hi : h ≤ 5505) (hl : weight72 h*d < 1)
+    (h₀ : 10000 * Δ.card ≤ 10000*d + 10000*e + Kcost172 178315 (131071+h) (d,0,0,0)*d*e) :
     (Δ.card:ℚ) ≤ cost (weight72 h*d)*(e*(d:ℚ)) + (e+(d:ℚ)) := by
   have hn : 10000 * (Δ.card:ℚ) ≤ 10000*d + 10000*e +
-      (Kcost172 178334 (131071+h) (d,0,0,0):ℚ)*d*e := by exact_mod_cast h₀
+      (Kcost172 178315 (131071+h) (d,0,0,0):ℚ)*d*e := by exact_mod_cast h₀
   have hd := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (val_price72 lo hi hl)
     (Nat.cast_nonneg d)) (Nat.cast_nonneg e)
   linarith only [hd,hn]
 theorem simple_bound72 {r : I → K} {B V : Polynomial K} {G₀ : Decoders} {a : ℕ}
-    (q : Chord r g Γ B V G₀ a w) (hits : ∀ z ∈ Γ, 178334 ≤ (marks r (g z)).card)
-    (heq : a+h=B.natDegree) (lo : 970 ≤ h) (hi : h ≤ 5464)
+    (q : Chord r g Γ B V G₀ a w) (hits : ∀ z ∈ Γ, 178315 ≤ (marks r (g z)).card)
+    (heq : (a+1004 ≤ B.natDegree ∧ 1004 ≤ B.natDegree+a) ∧ h ≤ B.natDegree+a ∧ B.natDegree ≤ a+h) (lo : 970 ≤ h) (hi : h ≤ 5505)
     (hs : Δ ⊆ Γ) (hf : f ≠ 0) (hl : weight72 h*depth f < 1)
     (hv : ∀ z ∈ Δ, aeval (pair g w z) f = 0) :
     (Δ.card:ℚ) ≤ cost (weight72 h*depth f)*area f + (length f+depth f) := by
@@ -1540,14 +1540,14 @@ theorem simple_bound72 {r : I → K} {B V : Polynomial K} {G₀ : Decoders} {a :
     funext i
     fin_cases i <;> rfl
   refine num_bound72 (d:=degreeOf 1 f) (e:=degreeOf 0 f) lo hi hl ?_
-  have hp : 1000 * lamMode172 178334 (131071 + M.overhead.toNat) (degreeOf 1 f,0,0,0) < 129*p7000 := by
+  have hp : 1000 * lamMode172 178315 (131071 + M.overhead.toNat) (degreeOf 1 f,0,0,0) < 129*p7000 := by
     simpa only [M,Int.toNat_natCast] using eps72 (d:=degreeOf 1 f) lo hi hl
   have ht := Quartz71.Curve.value_plane72 M G (by simp [M]) (by simp [M]; omega) hs hn h₁ h₂ hd ha
     he (Nat.le_succ _) (below_p72 hl) hp le_rfl (fun z hz => hf _ (by rw [hy];exact hv z hz))
   simpa only [M,Int.toNat_natCast] using ht
 theorem samples72 {r : I → K} {B V : Polynomial K} {G₀ : Decoders} {a : ℕ}
-    (q : Chord r g Γ B V G₀ a w) (hits : ∀ z ∈ Γ, 178334 ≤ (marks r (g z)).card)
-    (heq : a+h=B.natDegree) (lo : 970 ≤ h) (hi : h ≤ 5464)
+    (q : Chord r g Γ B V G₀ a w) (hits : ∀ z ∈ Γ, 178315 ≤ (marks r (g z)).card)
+    (heq : (a+1004 ≤ B.natDegree ∧ 1004 ≤ B.natDegree+a) ∧ h ≤ B.natDegree+a ∧ B.natDegree ≤ a+h) (lo : 970 ≤ h) (hi : h ≤ 5505)
     (hs : Δ ⊆ Γ) : PointPrice (pair g w) Δ (weight72 h) := by
   intro f hf hl
   rw [←sum_filter,sum_const,nsmul_eq_mul,mul_one]

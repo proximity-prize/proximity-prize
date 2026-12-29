@@ -20,12 +20,12 @@ def Concert.panel (c : Concert) : QuotePanel := ⟨c.core.sheet,c.stop,c.scripts
 
 structure TermsChecked (b : QuotePanel) : Prop where
   ok : b.well = true
-  lines : Lines.Ready b.sheet.law (15386/1000)
-  frame : Sheets.GoodFrame b.sheet.law.phase (15386/1000)
+  lines : Lines.Ready b.sheet.law (15480/1000)
+  frame : Sheets.GoodFrame b.sheet.law.phase (15480/1000)
   upper : b.sheet.law.hi ≤ 8420
-  initial : 10973 ≤ b.sheet.law.phase.L₀
-  side : 88024*10973+122840*28896 ≤ 88024*b.sheet.law.phase.L
-  base : 2*(131071+1081) ≤ b.sheet.law.phase.L₂
+  initial : 11026 ≤ b.sheet.law.phase.L₀
+  side : 30932 ≤ b.sheet.law.phase.L
+  base : 2*(59868+11026) ≤ b.sheet.law.phase.L₂
 
 private theorem add_panel {i : Bin} {l : List Bin}
     (h : TermsChecked (venue i).panel) (t : ∀ j ∈ l, TermsChecked (venue j).panel) :
@@ -94,26 +94,24 @@ theorem all_terms : ∀ i ∈ bp0 :: peakLane, TermsChecked (venue i).panel := b
     add_panel (i:=bp54) (by constructor <;> decide +kernel) <|
     add_panel (i:=bp55) (by constructor <;> decide +kernel) <|
     add_panel (i:=bp56) (by constructor <;> decide +kernel) <|
-    add_panel (i:=bp57) (by constructor <;> decide +kernel) <|
-    add_panel (i:=bp58) (by constructor <;> decide +kernel) <|
     fun _ h => by simp at h
 
-variable {N : Net Ω (Fin 5)} {G C h : ℕ} {L : Layers (value 11673472)}
+variable {N : Net Ω (Fin 5)} {G C h : ℕ} {L : Layers (value 11431922)}
 variable {g : Decoders} {w : K} {t : Finset K} {i j : Bin}
 
-theorem service (pk : Packet72 g w t h) (lo : 1008 ≤ h) (hi : h ≤ 1081)
-    (s : Selection N G C (15386/1000) L 6199157 (bp0::peakLane) i j) :
-    Service g w t N C i j (15386/1000) (venue i).panel := by
+theorem service (pk : Packet72 g w t h) (lo : 1031 ≤ h) (hi : h ≤ 1165)
+    (s : Selection N G C (15480/1000) L 5135242 (bp0::peakLane) i j) :
+    Service g w t N C i j (15480/1000) (venue i).panel := by
   let p := (venue i).panel
   have u : TermsChecked p := all_terms i s.located.row
   have hh : p.sheet.law.hi = i.hi := (all_ready i s.located.row).high
-  have hj : jetCeiling71 h = 10973 := by simp [jetCeiling71,hi]
+  have hj : jetCeiling71 h = 11026 := by simp [jetCeiling71,hi]
   have tune : Tuning72 p.sheet.law.phase h := by
     have := u.base
-    refine ⟨lo,by omega,?_,?_,by omega⟩
+    refine ⟨by omega,by omega,?_,?_,by omega⟩
     · rw [hj];exact u.initial
-    rw [hj];exact u.side
-  refine ⟨Lines.pricedList pk lo (by omega) s hh u.lines,?_⟩
+    simpa only [jetFrame72,if_pos hi] using u.side
+  refine ⟨Lines.pricedList pk (by omega) (by omega) s hh u.lines,?_⟩
   intro c J hj hd Γ hg hon e r hr he
   unfold Children.samples Children.loss
   rw [if_pos hd]
@@ -130,8 +128,8 @@ set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace Iris71.Certificate.Corridor.Auction.Peak
 open Iris71.Geo Iris71.Census Iris71.Link Iris71.Dual
-theorem balancePeak : 2*max (122896+((10988:ℕ):ℚ)) (((10988:ℕ):ℚ)/θ) ≤ ((267816:ℕ):ℚ) := by norm_num [θ]
-theorem weightPeak : ((51340:ℕ):ℚ) ≤ ((267816:ℕ):ℚ)*Plane.a θ := by norm_num [Plane.a,θ]
+theorem balancePeak : 2*max (59868+((11026:ℕ):ℚ)) ((510+((11026:ℕ):ℚ))/θ) ≤ ((267816:ℕ):ℚ) := by norm_num [θ]
+theorem weightPeak : ((30932:ℕ):ℚ) ≤ ((267816:ℕ):ℚ)*Plane.a θ := by norm_num [Plane.a,θ]
 def Specs (i : Bin) := Numbers72 (venue i).core.sheet.law ∧ Ends72 (venue i).panel
 private theorem add_specs {i : Bin} {l : List Bin}
     (h : Specs i) (t : ∀ j ∈ l, Specs j) : ∀ j ∈ i::l, Specs j := by
@@ -199,17 +197,15 @@ theorem specs : ∀ i ∈ bp0 :: peakLane, Specs i := by
     add_specs (i:=bp54) ⟨⟨balancePeak,rfl,rfl,by decide +kernel,by decide +kernel,rfl,rfl,rfl,by decide +kernel,weightPeak⟩,by decide +kernel⟩ <|
     add_specs (i:=bp55) ⟨⟨balancePeak,rfl,rfl,by decide +kernel,by decide +kernel,rfl,rfl,rfl,by decide +kernel,weightPeak⟩,by decide +kernel⟩ <|
     add_specs (i:=bp56) ⟨⟨balancePeak,rfl,rfl,by decide +kernel,by decide +kernel,rfl,rfl,rfl,by decide +kernel,weightPeak⟩,by decide +kernel⟩ <|
-    add_specs (i:=bp57) ⟨⟨balancePeak,rfl,rfl,by decide +kernel,by decide +kernel,rfl,rfl,rfl,by decide +kernel,weightPeak⟩,by decide +kernel⟩ <|
-    add_specs (i:=bp58) ⟨⟨balancePeak,rfl,rfl,by decide +kernel,by decide +kernel,rfl,rfl,rfl,by decide +kernel,weightPeak⟩,by decide +kernel⟩ <|
     fun _ h => by simp at h
 
 theorem TermsChecked.tuning {p : QuotePanel} {h : ℕ} (u : TermsChecked p)
-    (lo : 1008 ≤ h) (hi : h ≤ 1081) : Tuning72 p.sheet.law.phase h := by
-  have hj : jetCeiling71 h = 10973 := by simp [jetCeiling71,hi]
+    (lo : 1031 ≤ h) (hi : h ≤ 1165) : Tuning72 p.sheet.law.phase h := by
+  have hj : jetCeiling71 h = 11026 := by simp [jetCeiling71,hi]
   have := u.base
-  refine ⟨lo,by omega,?_,?_,by omega⟩
+  refine ⟨by omega,by omega,?_,?_,by omega⟩
   · rw [hj];exact u.initial
-  rw [hj];exact u.side
+  simpa only [jetFrame72,if_pos hi] using u.side
 end Iris71.Certificate.Corridor.Auction.Peak
 end
 
@@ -264,7 +260,7 @@ theorem Regular.limitsPeak (q : Regular N C i j g w Γ Δ cut)
     (s : Selection N G C E L f (bp0::peakLane) i j)
     (z : PeakLimits M D) (hp : P ∈ sponsors N C i Δ cut) :
     let e := postedRow N C i D Δ cut P
-    e.H ≤ 1460 ∧ e.J ≤ 1460 ∧ e.G ≤ 2920 := by
+    e.H ≤ 1532 ∧ e.J ≤ 1532 ∧ e.G ≤ 3064 := by
   let pick := choose N C i D Δ cut
   let r := postedRow N C i D Δ cut
   have reg := q.register E pick s.located.gap
@@ -272,7 +268,7 @@ theorem Regular.limitsPeak (q : Regular N C i j g w Γ Δ cut)
     reg.first (fun P hp he => (reg.idle P hp he).2.1)
   have a := reg.outer s.survey s.located.valid secondProjection Dual.Entry.J s.survey.right
     reg.second (fun P hp he => (reg.idle P hp he).2.2)
-  have small : (r P).H ≤ 1460 :=
+  have small : (r P).H ≤ 1532 :=
     (single_le_sum h.nonneg hp).trans (z.bound s.located.row h reg.stop)
   refine ⟨small,(single_le_sum a.nonneg hp).trans (z.bound s.located.row a reg.stop),?_⟩
   have hh : (r P).G/2 ≤ (r P).H := by
@@ -280,7 +276,7 @@ theorem Regular.limitsPeak (q : Regular N C i j g w Γ Δ cut)
     · simp [r,postedRow,registerRow,he]
     simp only [r,postedRow,registerRow,ite_eq_right he]
     exact first_half P _ s.survey.scale.large (reg.parent P hp he)
-  change (r P).G ≤ 2920
+  change (r P).G ≤ 3064
   linarith only [hh,small]
 
 theorem Regular.peakItem (q : Regular N C i j g w Γ Δ cut)
@@ -288,6 +284,7 @@ theorem Regular.peakItem (q : Regular N C i j g w Γ Δ cut)
     (frame : Sheets.Frame p.sheet.law.phase E) (tune : Tuning72 p.sheet.law.phase h)
     (pk : Packet72 g w Γ h) (limit : i.hi ≤ 8420) (hM : 5411000 ≤ M)
     (srv : Service g w Γ N C i j E p) (cz : PeakLimits M D)
+    (boundJ : (postedRow N C i D Δ cut P).J ≤ 1460)
     (a : ParentCase p (WithGrade (postedRow N C i D Δ cut P) v) P) :
     Item p (WithGrade (postedRow N C i D Δ cut P) v) := by
   cases a with
@@ -320,7 +317,7 @@ theorem Regular.peakItem (q : Regular N C i j g w Γ Δ cut)
       rw [max_eq_right u.le] at ht
       linarith only [ht]
     have hw : Widths P e := by
-      refine ⟨b.view,?_,?_,((q.limitsPeak s cz hp).2.1.trans (by norm_num))⟩
+      refine ⟨b.view,?_,?_,(boundJ.trans (by norm_num))⟩
       · simp only [e,WithGrade,postedRow,registerRow,ite_eq_right hn,b.ordinary]
         change degreeI P ≤ 4*Lines.B*(1*(degreeG P/2 + degreeI P/(4*Lines.B)))
         rw [one_mul,mul_add,mul_div_cancel₀ _ (show 4*Lines.B ≠ 0 by norm_num [Lines.B])]
@@ -396,9 +393,10 @@ theorem Regular.livePeak (q : Regular N C i j g w t Δ cut)
     (ha : Tuned.Agreement g w t h) (hs : Span72 h) (he : 10751/1000 ≤ E)
     (hp : P ∈ sponsors N C i Δ cut) (hn : P ≠ ⊥)
     (o : OpenGroup b (postedRow N C i D Δ cut P)) :
+    ((postedRow N C i D Δ cut P).H ≤ 1460 ∧ (postedRow N C i D Δ cut P).J ≤ 1460) →
     Live72 g w t (fiber Δ (home N C i cut) P) h P (postedRow N C i D Δ cut P) := by
   have p := (q.sponsor hp hn).1
-  have hl := q.limitsPeak s d hp
+  intro hl
   have h₀ := s.survey.scale.large
   have h₁ := degreeG_nn p
   have hm : 1 ≤ multiplier (isAxis P) E := by unfold multiplier;split <;> first | exact le_rfl | linarith only [he]
@@ -409,7 +407,7 @@ theorem Regular.livePeak (q : Regular N C i j g w t Δ cut)
     change 0 ≤ secondProjection.I P
     exact div_nonneg (mixed_nonneg ((repeat_pair jet_good secondProjection.gu).cons jet_good) p.size.le) (by norm_num)
   refine ⟨p,q.sponsors_on,fun z hz => q.sub (fiber_mem.mp hz).1,ha,hs,?_,q.allowancePeak s hp hn o,?_,?_,?_,?_,?_,?_,
-    hl.1,hl.2.1,o.2.2.1,o.2.2.2,?_⟩
+    hl.1,hl.2,o.2.2.1,o.2.2.2,?_⟩
   · exact (le_div_iff₀ Settlement.Frame.scale_pos).mp (netSamples_le _ _)
   · simp only [postedRow,registerRow,ite_eq_right hn]
     exact le_mul_of_one_le_left h₁ hm

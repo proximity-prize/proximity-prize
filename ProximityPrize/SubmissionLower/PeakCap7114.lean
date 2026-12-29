@@ -1,8 +1,6 @@
+import ProximityPrize.SubmissionLower.PeakJet7114
 import ProximityPrize.SubmissionLower.PeakLedger7114
 import ProximityPrize.SubmissionLower.RevisedPayment
-import ProximityPrize.SubmissionLower.PeakWinds0
-import ProximityPrize.SubmissionLower.PeakWinds1
-import ProximityPrize.SubmissionLower.PeakWinds2
 import ProximityPrize.SubmissionLower.PeakLots7114
 set_option Elab.async false
 set_option linter.all false
@@ -118,119 +116,9 @@ structure Plan where
   root : ℕ → ℕ
   table : Rows
   quota : ℕ → ℕ
-  proof : PeakComplete range 11673472 root table
-def drop2602 (u : ℕ) :=
-  if u = 4950000 then 18934425189154881 else
-  if u = 5100000 then 20708424399213719 else
-  if u = 5200000 then 21950608272268152 else
-  if u = 5250000 then 22589906780894775 else
-  0
-def plan2602 : Plan := ⟨pR2602,pRoot2602,pTable2602,drop2602,pReady2602⟩
-def drop4072 (u : ℕ) :=
-  if u = 5000000 then 18186842935508578 else
-  if u = 5050000 then 18737922463297423 else
-  if u = 5200000 then 20457724891807921 else
-  if u = 5250000 then 21053544053218118 else
-  0
-def plan4072 : Plan := ⟨pR4072,pRoot4072,pTable4072,drop4072,pReady4072⟩
-def drop5067 (u : ℕ) :=
-  if u = 5050000 then 18417042679472312 else
-  if u = 5100000 then 16998745387954574 else
-  if u = 5150000 then 19532932411025264 else
-  if u = 5200000 then 19318066146569117 else
-  if u = 5250000 then 18543181572067789 else
-  if u = 5300000 then 19078048541831673 else
-  if u = 5350000 then 19623103148766345 else
-  if u = 5400000 then 21633903957835681 else
-  if u = 5450000 then 20744159713286580 else
-  0
-def plan5067 : Plan := ⟨pR5067,pRoot5067,pTable5067,drop5067,pReady5067⟩
-def drop5408 (u : ℕ) :=
-  if u = 5100000 then 17651551268986227 else
-  if u = 5150000 then 17757734676787321 else
-  if u = 5200000 then 17946573423391423 else
-  if u = 5250000 then 18469256780600584 else
-  if u = 5300000 then 18739499613206785 else
-  if u = 5350000 then 19274881970235227 else
-  if u = 5400000 then 19820365584301088 else
-  if u = 5500000 then 21816003242620170 else
-  0
-def plan5408 : Plan := ⟨pR5408,pRoot5408,pTable5408,drop5408,pReady5408⟩
-def drop5788 (u : ℕ) :=
-  if u = 5150000 then 18288142890564438 else
-  if u = 5200000 then 17041605392911162 else
-  if u = 5250000 then 18399036607572095 else
-  if u = 5300000 then 18043803240785980 else
-  if u = 5350000 then 18559309743531723 else
-  if u = 5400000 then 20021584885431689 else
-  if u = 5500000 then 20164550361612387 else
-  0
-def plan5788 : Plan := ⟨pR5788,pRoot5788,pTable5788,drop5788,pReady5788⟩
-def drop6137 (u : ℕ) :=
-  if u = 5050000 then 15024636498795197 else
-  if u = 5100000 then 14846036329933879 else
-  if u = 5150000 then 15286979311030126 else
-  if u = 5300000 then 16589040230732382 else
-  if u = 5350000 then 17062984553840661 else
-  if u = 5400000 then 17545870959866492 else
-  if u = 5450000 then 18037783019678262 else
-  if u = 5600000 then 20487733688484567 else
-  0
-def plan6137 : Plan := ⟨pR6137,pRoot6137,pTable6137,drop6137,pReady6137⟩
-def drop6313 (u : ℕ) :=
-  if u = 5100000 then 14446617732520986 else
-  if u = 5150000 then 14840603071222797 else
-  if u = 5200000 then 15640819289216871 else
-  if u = 5250000 then 16077470585226031 else
-  if u = 5300000 then 16175490957462835 else
-  if u = 5350000 then 16637620291417700 else
-  if u = 5400000 then 17108468790517862 else
-  if u = 5450000 then 17985781798522562 else
-  0
-def plan6313 : Plan := ⟨pR6313,pRoot6313,pTable6313,drop6313,pReady6313⟩
-def drop6883 (u : ℕ) :=
-  if u = 5200000 then 13833467534281363 else
-  if u = 5250000 then 14355175982012657 else
-  if u = 5300000 then 14646998364966478 else
-  if u = 5350000 then 15065459085363781 else
-  if u = 5400000 then 15491815059015707 else
-  if u = 5450000 then 15926140073335851 else
-  0
-def plan6883 : Plan := ⟨pR6883,pRoot6883,pTable6883,drop6883,pReady6883⟩
-def drop7240 (u : ℕ) :=
-  if u = 5250000 then 14144153729902987 else
-  if u = 5300000 then 13026130596235738 else
-  if u = 5350000 then 15168443537466823 else
-  if u = 5400000 then 13777458090945305 else
-  if u = 5450000 then 14163719782028597 else
-  if u = 5500000 then 14557134264854348 else
-  0
-def plan7240 : Plan := ⟨pR7240,pRoot7240,pTable7240,drop7240,pReady7240⟩
-def drop7443 (u : ℕ) :=
-  if u = 5150000 then 12590940751115896 else
-  if u = 5200000 then 12485628851747042 else
-  if u = 5300000 then 14173157796317697 else
-  if u = 5350000 then 12941335500559052 else
-  if u = 5400000 then 13307578285888940 else
-  if u = 5450000 then 14374405658149892 else
-  if u = 5500000 then 15084225773299148 else
-  if u = 5550000 then 14447632949998553 else
-  if u = 5600000 then 16718722701009079 else
-  if u = 5650000 then 16625772619293633 else
-  0
-def plan7443 : Plan := ⟨pR7443,pRoot7443,pTable7443,drop7443,pReady7443⟩
-def selectPlan (i : Bin) : Option Plan :=
-  if 2602 ≤ i.lo ∧ i.lo ≤ 2602 then some plan2602 else
-  if 4072 ≤ i.lo ∧ i.lo ≤ 4832 then some plan4072 else
-  if 5067 ≤ i.lo ∧ i.lo ≤ 5294 then some plan5067 else
-  if 5408 ≤ i.lo ∧ i.lo ≤ 5738 then some plan5408 else
-  if 5788 ≤ i.lo ∧ i.lo ≤ 6066 then some plan5788 else
-  if 6137 ≤ i.lo ∧ i.lo ≤ 6297 then some plan6137 else
-  if 6313 ≤ i.lo ∧ i.lo ≤ 6554 then some plan6313 else
-  if 6883 ≤ i.lo ∧ i.lo ≤ 7115 then some plan6883 else
-  if 7240 ≤ i.lo ∧ i.lo ≤ 7411 then some plan7240 else
-  if 7443 ≤ i.lo ∧ i.lo ≤ 7537 then some plan7443 else
-  none
+  proof : PeakComplete range 11431922 root table
+/-- Each window pays the full price of its lots in both regimes. -/
+def selectPlan (_ : Bin) : Option Plan := none
 def tax : Option Plan → ℕ → ℕ
   | some p => p.quota
   | none => fun _ => 0
@@ -245,7 +133,7 @@ def ready (i j : Bin) : Option Plan → Bool
           pulse p.table a.stop (p.quota a.stop) else true)
 def totalDue (i : Bin) := (sale i).main * i.hi * 500000 +
   ((sale i).lots.map (reduced (tax (selectPlan i)))).sum
-def ceilingOk (i j : Bin) := budget (totalDue i) + wide (mkFrame 11673472 15386 i j) < 25022/100
+def ceilingOk (i j : Bin) := budget (totalDue i) + wide (mkFrame 11431922 15480 i j) < 26494/100
 instance (i j : Bin) : Decidable (ceilingOk i j) := by unfold ceilingOk;infer_instance
 def approved (i j : Bin) :=
   ready i j (selectPlan i) && decide (100000000 ≤ (sale i).main ∧ ceilingOk i j)
@@ -262,11 +150,11 @@ theorem lookup (hi : i ∈ bp0::peakLane) (hj : j ∈ bp0::peakLane)
   simpa only [ite_eq_left he,approved,Bool.and_eq_true,decide_eq_true_eq] using h
 
 open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Module Iris71.Geo
-variable {N : Net Ω (Fin 5)} {G C : ℕ} {L : Layers (value 11673472)}
+variable {N : Net Ω (Fin 5)} {G C : ℕ} {L : Layers (value 11431922)}
 variable {pool : Finset (Ideal R)} {r : Ideal R → Entry} {b : Ideal R → Bool}
 variable {fees : ℕ → ℕ → Prop}
-theorem shadow (reg : Register N C (15386/1000) i pool b r)
-    (sv : WindowSurvey N G C (15386/1000) L)
+theorem shadow (reg : Register N C (15480/1000) i pool b r)
+    (sv : WindowSurvey N G C (15480/1000) L)
     (loc : Located N C L fees (bp0::peakLane) i j)
     (src : FourSources Interval.billPeak N C L i pool r)
     (t : TagShadow N C (value (j.gap+215100)) (304/100)) :
@@ -308,14 +196,14 @@ variable {ι : Type} {I : Finset ι} {r : ι → Dual.Entry} {z : ι → ℚ}
 
 theorem weighted {i j : Bin} {card : ℕ} {x : ℚ}
     (hi : i ∈ bp0::peakLane) (hj : j ∈ bp0::peakLane) (hadj : i=j ∨ i.hi=j.lo)
-    (hs : (mkFrame 11673472 15386 i j).safe (peakCost i))
+    (hs : (mkFrame 11431922 15480 i j).safe (peakCost i))
     (hgrid : ∀ a ∈ (sale i).lots, a.Full I (fun v => row (r v) (z v) a.slot))
     (hrow : ∀ a ∈ I, ∃ x : Quote, Applies x (r a) (z a) ∧ 10000000000000000 ≤ score x (sale i))
     (hx : 0 ≤ x) (hq : (∑ a ∈ I, (r a).Q)+x ≤ rat 200 i.hi)
-    (loss : (card:ℚ)/scale ≤ (∑ a ∈ I, (r a).N) + x + (mkFrame 11673472 15386 i j).bill ∨
-      ((card:ℚ)/scale ≤ (∑ a ∈ I, (r a).N) + x + wide (mkFrame 11673472 15386 i j)) ∧
+    (loss : (card:ℚ)/scale ≤ (∑ a ∈ I, (r a).N) + x + (mkFrame 11431922 15480 i j).bill ∨
+      ((card:ℚ)/scale ≤ (∑ a ∈ I, (r a).N) + x + wide (mkFrame 11431922 15480 i j)) ∧
       (∀ b ∈ (sale i).lots, Trim (tax (selectPlan i)) b I r)) :
-    card < 250220000000000000 := by
+    card < 264940000000000000 := by
   have hv := List.all_eq_true.mp auctionOk i hi
   change legal (sale i) i.hi (peakCost i) = true at hv
   simp only [legal,Scheme.valid,Bool.and_eq_true,decide_eq_true_eq,List.all_eq_true] at hv

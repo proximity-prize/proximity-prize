@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.FullRebate
 import ProximityPrize.SubmissionLower.PeakSupport7114
 import ProximityPrize.SubmissionLower.PeakAllocation7114
 import ProximityPrize.SubmissionLower.RibbonJoint
@@ -34,14 +35,23 @@ theorem peak_gates : Gates72 billPeak := ⟨rfl,rfl⟩
 
 theorem peak_book {m : Peak.Manifest} {p : Auction.Sheet}
     (ok : Peak.Stamped m i p) (hi : i.check = true) :
-    TickBook 11673472 i p billPeak strongPeak m.widths := by
+    TickBook 11431922 i p billPeak strongPeak m.widths := by
+  have hz : dJPeak.Valid (backMotion strongPeak.h) 100000000
+      (secondProjection.lens.cutoff (backMotion strongPeak.h)) := by
+    have eq : backMotion strongPeak.h = mJPeak := rfl
+    rw [eq]
+    have hc : secondProjection.lens.cutoff mJPeak = 109/100 := by
+      norm_num [Lens.cutoff,Projection.lens,topRate,mJPeak]
+    rw [hc]
+    exact okJPeak
   refine ⟨rfl,rfl,rfl,rfl,rfl,rfl,
     Trail.atTick (mode:=3) (d:=2) hi rfl Ribbon.Store.cubic strongPeak.gv ok.strong,
     Trail.atTick (mode:=5) (d:=3) hi rfl Ribbon.Store.quartic strongPeak.hv ok.high,
+    Trail.atTick (mode:=5) (d:=3) hi rfl Ribbon.Store.quartic hz ok.reverse,
     Trail.atTick (mode:=3) (d:=2) hi rfl Ribbon.Store.cubic billPeak.gv ok.base,
     Trail.atTick (mode:=5) (d:=3) hi rfl Ribbon.Store.quartic billPeak.hv ok.front,?_⟩
   intro tab pool w t hx source n hn
-  exact ok.boundary hx source (allN_eq.mp ok.ticks n (Nat.lt_succ_of_le hn))
+  exact ok.boundary hx source (Bool.and_eq_true_iff.mp (Iris71.Certificate.allN_eq.mp ok.ticks n (Nat.lt_succ_of_le hn))).1
 
 theorem admitPeak (hv : Admissible72 v P) (o : OpenGroup c.panel R₀)
     (h : Measured c.panel R₀) : AdmitGrade billPeak P (WithGrade R₀ v) := by
@@ -67,18 +77,37 @@ theorem admitPeak (hv : Admissible72 v P) (o : OpenGroup c.panel R₀)
   exact fun h₀ => (h₀ rfl).elim
 
 theorem fifthScreen (hv : Admissible72 v P) (h : v.useG = true) :
-    baseProjection.Screen mZPeak P := by
+    baseProjection.Screen mZPeak P ∧ Weak.ZSite baseProjection mZPeak P := by
   obtain ⟨F,d,p,y⟩ := (hv.directions peak_gates).1 h
-  exact ⟨F,d,p,le_trans (show mZPeak.Y ≤ billPeak.g.Y by norm_num [mZPeak,billPeak,mgPeak]) y⟩
+  exact ⟨⟨F,d,p,le_trans (show mZPeak.Y ≤ billPeak.g.Y by norm_num [mZPeak,billPeak,mgPeak]) y⟩,
+    Weak.ZSite.of_screen ⟨F,d,p,le_trans (show mZPeak.gain*mZPeak.Y ≤ billPeak.g.Y by
+      norm_num [mZPeak,billPeak,mgPeak]) y⟩⟩
 
-theorem chooseFrom (hp : P ≠ ⊥) (o : OpenGroup c.panel R₀)
-    (h : Measured c.panel R₀) (hv : Admissible72 v P) {z : ℚ}
-    (values : z ≠ 0 → z = R₀.G ∧ baseProjection.Screen mZPeak P)
+theorem baseSite (hv : Admissible72 v P)
+    (hg : v = .weak → Weak.Site baseProjection billPeak.g P)
+    (hr : (WithGrade R₀ v).g ≠ 0) : Weak.Site baseProjection billPeak.g P := by
+  have h : v.useG = true := by
+    by_contra hn
+    exact hr (by simp [WithGrade,Entry.g,hn])
+  cases v with
+  | full =>
+    change Iris71.Geo.Classified .full P at hv
+    rcases hv with h|⟨F,d,p,hy⟩
+    · contradiction
+    exact Weak.Site.of_screen ⟨F,d,p,le_trans (show billPeak.g.gain*billPeak.g.Y ≤ topRate by
+      norm_num [billPeak,mgPeak,topRate]) hy⟩
+  | weak => exact hg rfl
+  | _ => contradiction
+
+theorem chooseRaw (hp : P ≠ ⊥) (o : OpenGroup c.panel R₀)
+    (h : Measured c.panel R₀) (ha : AdmitGrade billPeak P (WithGrade R₀ v))
+    (hg : (WithGrade R₀ v).g ≠ 0 → Weak.Site baseProjection billPeak.g P) {z : ℚ}
+    (values : z ≠ 0 → z = R₀.G ∧ baseProjection.Screen mZPeak P ∧ Weak.ZSite baseProjection mZPeak P)
     (u : Peak.Classified c (WithGrade R₀ v) z) : ChoiceAt c P R₀ := by
-  refine ⟨v,z,fun he => (hp he).elim,admitPeak hv o h,?_,?_,u⟩
+  refine ⟨v,z,fun he => (hp he).elim,ha,hg,?_,?_,u⟩
   · intro hz
-    obtain ⟨he,hs⟩ := values hz
-    refine ⟨hp,he,hs,?_⟩
+    obtain ⟨he,hs,hzsite⟩ := values hz
+    refine ⟨hp,he,hs,?_,hzsite⟩
     change 3/100*z ≤ R₀.N
     have hf := o.2.2.1
     norm_num [Dual.val,Dual.unit,rat] at hf
@@ -87,6 +116,13 @@ theorem chooseFrom (hp : P ≠ ⊥) (o : OpenGroup c.panel R₀)
   by_cases hz : z = 0
   · rw [hz];exact mul_nonneg (by norm_num) h.height
   linarith only [h.low,(values hz).1]
+
+theorem chooseFrom (hp : P ≠ ⊥) (o : OpenGroup c.panel R₀)
+    (h : Measured c.panel R₀) (hv : Admissible72 v P)
+    (hg : v = .weak → Weak.Site baseProjection billPeak.g P) {z : ℚ}
+    (values : z ≠ 0 → z = R₀.G ∧ baseProjection.Screen mZPeak P ∧ Weak.ZSite baseProjection mZPeak P)
+    (u : Peak.Classified c (WithGrade R₀ v) z) : ChoiceAt c P R₀ :=
+  chooseRaw hp o h (admitPeak hv o h) (baseSite hv hg) values u
 
 def ordinaryPanel (c : Peak.Concert) : QuotePanel :=
   {c.panel with sheet := {c.core.sheet with book := fun x => {c.core.sheet.book x with fee := 0}}}
@@ -98,9 +134,33 @@ theorem noAxisCase (hp : P ≠ ⊥) (o : OpenGroup c.panel R₀)
     ChoiceAt c P R₀ := by
   cases it with
   | free ht => exact (o.2.1.ne ht).elim
-  | small hs => exact chooseFrom hp o h hv (fun h => (h rfl).elim) (Peak.small obs ok hs)
+  | small hs =>
+    have hn : v ≠ .weak := by
+      intro he
+      subst v
+      cases hs with
+      | front hf _ => contradiction
+      | back hf _ => contradiction
+      | proper hf _ => rcases hf with hf|hf <;> contradiction
+    exact chooseFrom hp o h hv (fun he => (hn he).elim) (fun h => (h rfl).elim) (Peak.small obs ok hs)
   | @curve k hk =>
-    apply chooseFrom hp o h hv _ (Peak.profile obs ok hk)
+    have route := Peak.profile obs ok hk
+    by_cases he : k = 10
+    · subst k
+      have hv' : v = .weak := hk.kind.trans (show face 10 = .weak from rfl)
+      subst v
+      have hg : AdmitGrade billPeak P (WithGrade R₀ .front) := by
+        exact ⟨fun h => (h rfl).elim,(admitPeak hv o h).2⟩
+      change Peak.Classified c (WithGrade R₀ .front) R₀.G at route
+      exact chooseRaw hp o h hg (fun h => (h rfl).elim)
+        (fun _ => ⟨rfl,fifthScreen hv rfl⟩) route
+    rw [Peak.ordinaryGrade.other he] at route
+    have hn : v ≠ .weak := by
+      have hk' : v = face k := hk.kind
+      rw [hk']
+      simp [face,he]
+      split_ifs <;> simp
+    apply chooseFrom hp o h hv (fun h => (hn h).elim) _ route
     intro hz
     split at hz
     · next hu =>
@@ -154,10 +214,10 @@ theorem fullObservation {c : Peak.Concert} {v : Family} {u : Entry}
   ⟨meas.start,meas.stop,meas.count,meas.ceiling,meas.debit,meas.pay,side,meas.degree,
     meas.height,meas.other,meas.low,meas.half,meas.plain,caps v hv.1 hv.2⟩
 
-theorem ordinaryPeak {tab : Layers (value 11673472)}
-    (s : Selection N G C (15386/1000) tab 6199157 (bp0::peakLane) i j)
+theorem ordinaryPeak {tab : Layers (value 11431922)}
+    (s : Selection N G C (15480/1000) tab 5135242 (bp0::peakLane) i j)
     (q : Regular N C i j g w₀ Γ Δ cut) (u : Ruling.Tuned.Agreement g w₀ Γ h)
-    (hl : 1008 ≤ h) (hu : h ≤ 1081) (hn : 250220000000000000 = Γ.card)
+    (hl : 1031 ≤ h) (hu : h ≤ 1165) (hn : 264940000000000000 = Γ.card)
     (hp : P ∈ sponsors N C i Δ cut) (hne : P ≠ ⊥) (axis : isAxis P = false)
     (o : OpenGroup (Peak.venue i).panel (postedRow N C i billPeak Δ cut P))
     (meas : Measured (Peak.venue i).panel (postedRow N C i billPeak Δ cut P))
@@ -170,10 +230,10 @@ theorem ordinaryPeak {tab : Layers (value 11673472)}
   have tune := terms.tuning hl hu
   obtain ⟨v,hv,hb,cert⟩ := live.ordinaryRoute (b:=panel) axis hn (lids prices.2 o caps) prices.1 tune
   have pay := Peak.service (g:=g) (w:=w₀) (t:=Γ) (h:=h) u hl hu s
-  have paid : Service g w₀ Γ N C i j (15386/1000) panel := ⟨pay.lines,pay.face⟩
+  have paid : Service g w₀ Γ N C i j (15480/1000) panel := ⟨pay.lines,pay.face⟩
   have hi := (Peak.all_ready i s.located.row).high.symm.trans_le terms.upper
   have it := q.peakItem (p:=panel) (D:=billPeak) (v:=v) s hp hne
-    (Sheets.frame terms.frame) tune u hi (by decide) paid peak_limits cert
+    (Sheets.frame terms.frame) tune u hi (by decide) paid peak_limits live.right cert
   have ctr := q.control (D:=billPeak) s hp hne terms.frame.2.2.1
   exact noAxisCase hne o meas hv terms.ok (fullObservation meas ctr caps ⟨hv,hb⟩) it
 
@@ -181,6 +241,81 @@ end Iris71.Certificate.Corridor.Section
 end
 
 noncomputable section
+namespace Iris71.Certificate.Corridor.Auction.Peak
+open Iris71.Dual
+def Last (i : Bin) : Prop :=
+  let b := (venue i).core.sheet
+  (b.row b.n).C ≤ 1200*unit ∧ (b.row b.n).G ≤ 620*unit
+
+private theorem added {i : Bin} {l : List Bin}
+    (h : Last i) (t : ∀ j ∈ l, Last j) : ∀ j ∈ i::l, Last j := by
+  intro j hj
+  rcases List.mem_cons.mp hj with hj|hj
+  · exact hj.symm ▸ h
+  exact t j hj
+
+theorem last : ∀ i ∈ bp0 :: peakLane, Last i := by
+  exact
+    added (i:=bp0) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp1) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp2) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp3) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp4) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp5) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp6) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp7) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp8) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp9) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp10) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp11) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp12) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp13) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp14) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp15) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp16) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp17) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp18) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp19) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp20) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp21) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp22) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp23) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp24) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp25) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp26) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp27) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp28) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp29) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp30) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp31) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp32) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp33) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp34) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp35) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp36) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp37) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp38) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp39) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp40) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp41) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp42) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp43) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp44) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp45) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp46) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp47) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp48) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp49) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp50) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp51) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp52) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp53) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp54) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp55) (by unfold Last;dsimp only;decide +kernel) <|
+    added (i:=bp56) (by unfold Last;dsimp only;decide +kernel) <|
+    fun _ h => by simp at h
+end Iris71.Certificate.Corridor.Auction.Peak
+
 namespace Atlas71.Physical.Mixed.Numeric
 open Atlas71.Multi Iris71 Iris71.Geo Iris71.Geo.Radial.Quintic
 open Iris71.Certificate.Corridor Iris71.Certificate.Corridor.Auction
@@ -189,19 +324,19 @@ open Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 open scoped Classical
 open Iris71.Certificate.Corridor.Section.Live72
 def PeakAxes : Prop :=
-  ∀ {g w t h m}, Ruling.Tuned.Agreement g w t h → 250220000000000000 = t.card →
-    1008 ≤ h → h ≤ 1081 → 883 ≤ m → m ≤ h →
+  ∀ {g w t h m}, Ruling.Tuned.Agreement g w t h → 264940000000000000 = t.card →
+    1031 ≤ h → h ≤ 1165 → 719 ≤ m → m ≤ h →
     Catalog.Tight5 g w t h m → Iris71.Geo.Radial.Sextic.Catalog.Price6 g w t h m →
-    (∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m → Atlas71.Lift.HasMixedLift g w t h τ C) →
-    ∀ {N : Net Ω (Fin 5)} {tab : Layers (value 11673472)} {i j : Bin},
-    Selection N (3*h*15386) (3*h*1000) (15386/1000) tab 6199157 (bp0::peakLane) i j →
-    (Settlement.mkFrame 11673472 15386 i j).safe (Settlement.peakCost i) →
+    (∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47246+h ≤ τ+2*m → Atlas71.Lift.HasMixedLift g w t h τ C) →
+    ∀ {c : ℕ} {N : Net Ω (Fin 5)} {tab : Layers (value 11431922)} {i j : Bin},
+    Selection N (c*15480) (c*1000) (15480/1000) tab 5135242 (bp0::peakLane) i j →
+    (Settlement.mkFrame 11431922 15480 i j).safe (Settlement.peakCost i) →
     (∀ z ∈ t, N.top (RingHom.ker (MvPolynomial.aeval (R:=Ω) (point g w z))) = 0) →
-    ∀ cut, Assignment N (3*h*1000) (gateTime j) g w t cut → ∀ P ∈ sponsors N (3*h*1000) i (keepOnly N (3*h*1000) i t cut) cut, P ≠ ⊥ →
-      let a := postedRow N (3*h*1000) i Iris71.Certificate.Interval.billPeak (keepOnly N (3*h*1000) i t cut) cut P
+    ∀ cut, Assignment N (c*1000) (gateTime j) g w t cut → ∀ P ∈ sponsors N (c*1000) i (keepOnly N (c*1000) i t cut) cut, P ≠ ⊥ →
+      let a := postedRow N (c*1000) i Iris71.Certificate.Interval.billPeak (keepOnly N (c*1000) i t cut) cut P
       OpenGroup (Peak.venue i).panel a → isAxis P = true →
       Measured (Peak.venue i).panel a →
-      Live72 g w t (fiber (keepOnly N (3*h*1000) i t cut) (home N (3*h*1000) i cut) P) h P a →
+      Live72 g w t (fiber (keepOnly N (c*1000) i t cut) (home N (c*1000) i cut) P) h P a →
       AllGrades72 (Peak.venue i).panel P a → ChoiceAt (Peak.venue i) P a
 
 
@@ -209,8 +344,8 @@ def PeakAxes : Prop :=
 
 open Iris71.Certificate.Interval
 theorem groups_of_axes (f : PeakAxes) : PeakGroups := by
-  intro g w t h m u hn hl hu hs hm h5 h6 lift N tab i j s safe hits cut chosen P hp hne r o
-  let C := 3*h*1000
+  intro g w t h m u hn hl hu hs hm h5 h6 lift c N tab i j s safe hits cut chosen P hp hne r o
+  let C := c*1000
   let Δ := keepOnly N C i t cut
   let pick := choose N C i billPeak Δ cut
   have ht : median < value i.stop := lt_of_eq_of_lt
@@ -218,22 +353,45 @@ theorem groups_of_axes (f : PeakAxes) : PeakGroups := by
   have keep := chosen.keep ht
   have q : Regular N C i j g w t Δ cut := ⟨chosen,ht,keep.sub,keep.ok⟩
   have ready := Peak.all_ready i s.located.row
-  have reg := q.register (15386/1000) pick s.located.gap
-  have inv := q.invoices u hn ⟨hl,by omega⟩ (d:=76142) (.inl ⟨by omega,rfl⟩) mgPeak
+  have reg := q.register (15480/1000) pick s.located.gap
+  have inv := q.invoices u hn ⟨by omega,by omega⟩ (d:=76142) (.inl ⟨by omega,rfl⟩) mgPeak
     (by norm_num [mgPeak])
     (by norm_num [Ruling.Tuned.trimRate,Iris71.Dual.V,mgPeak,Settlement.scale])
-    (15386/1000) pick
-  have pay := Peak.service (g:=g) (w:=w) (t:=t) (h:=h) u hl hu s
+    (15480/1000) pick
+  have pay := Peak.service (g:=g) (w:=w) (t:=t) (h:=h) u (by omega) hu s
   have meas : Measured (Peak.venue i).panel r := q.measured (D:=billPeak) s hn ready.stop ready.high hp pay
-  have live := q.livePeak s peak_limits u ⟨hl,by omega⟩ (by norm_num) hp hne o
   obtain ⟨d,ok⟩ := Peak.enrolled i s.located.row
   have tc := peak_book ok s.located.valid
   have coins := Peak.expandedPeak s.survey s.located ok.clock
   have caps : AllGrades72 (Peak.venue i).panel P r := by
     intro v hv hb
+    have sH : v = .full → firstProjection.lens.Rebates strongPeak.h {P} id
+        (fun J => (registerRow N C i (15480/1000) Δ cut pick J).H) := by
+      intro heq
+      have hhigh := o.2.2.1
+      norm_num [Dual.val,Dual.unit,Iris71.Certificate.rat] at hhigh
+      apply q.full_rebate u (by omega) rfl (by norm_num [strongPeak,mHPeak])
+        (by norm_num [strongPeak,mHPeak]) strongPeak.hc.volume (15480/1000) pick _ hp
+      · change 303/10000 * r.H ≤ r.N
+        linarith only [hhigh,meas.height]
+      · subst v
+        exact hv
     exact reg.tick hp hne s tc coins inv peak_gates rfl rfl ⟨hv,hb⟩ o meas.low
+      (fun _ => baseProjection.rebate_free (by norm_num [strongPeak,mGPeak])) sH
+      (fun _ => .inr (fun n hn => of_decide_eq_true
+        (Bool.and_eq_true_iff.mp (Iris71.Certificate.allN_eq.mp ok.ticks n (Nat.lt_succ_of_le hn))).2))
+      (fun _ => firstProjection.lens.rebate_free (by norm_num [billPeak,mhPeak]))
+  have lastCap : r.H ≤ 1460 ∧ r.J ≤ 1460 := by
+    have ht' := o.2.1.le.trans (Iris71.Dual.val_le.mpr (Peak.specs i s.located.row).2.1)
+    obtain ⟨hc,_⟩ := Peak.last i s.located.row
+    have v := caps .base trivial (by simp) _ le_rfl ht'
+    have lim := (Iris71.Dual.val_le.mpr hc).trans
+      (show Iris71.Dual.val (1200*Iris71.Dual.unit) ≤ 1460 by
+        norm_num [Iris71.Dual.val,Iris71.Dual.unit,Iris71.Certificate.rat])
+    exact ⟨v.2.2.2.2.2.1.trans lim,v.2.2.2.2.2.2.trans lim⟩
+  have live := q.livePeak s peak_limits u ⟨by omega,by omega⟩ (by norm_num) hp hne o lastCap
   cases he : isAxis P with
-  | false => exact ordinaryPeak s q u hl hu hn hp hne he o meas live caps
+  | false => exact ordinaryPeak s q u (by omega) hu hn hp hne he o meas live caps
   | true => exact f u hn hl hu hs hm h5 h6 lift s safe hits cut chosen P hp hne o he meas live caps
 end Atlas71.Physical.Mixed.Numeric
 end
@@ -259,8 +417,8 @@ structure PeakFence (r : Entry) (P : Ideal R) (E : ℚ) : Prop where
   back : E*degreeJ P = 4*Lines.A*(r.J-r.G/2)
   left : r.H ≤ 1200
   right : r.J ≤ 1200
-  wide : 15386/1000 ≤ E
-  full : Iris71.Geo.Classified .full P → r.G ≤ 350
+  wide : 15480/1000 ≤ E
+  full : Iris71.Geo.Classified .full P → r.G ≤ 620
   first : Iris71.Geo.Classified .front P → r.H ≤ 640
   second : Iris71.Geo.Classified .back P → r.J ≤ 640
 
@@ -340,7 +498,7 @@ theorem proper (a : PeakFence r P E) (hv : dim (planeIdeal P) = 3) (p : PlaneLaw
   have hm : 10751/2000*degreeG P ≤ r.H := by linarith only [hf,hg,h₁,h₂,b.front]
   have he : degreeI P ≤ 1171/1000*(r.H-10751/2000*degreeG P) := by
     linarith only [hf,hg,h₁,h₂,b.front]
-  have room' (h : 15386/1000 ≤ E) : AxisRoom (degreeG P) (degreeI P) r.H := by
+  have room' (h : 15480/1000 ≤ E) : AxisRoom (degreeG P) (degreeI P) r.H := by
     have hs := mul_le_mul_of_nonneg_right h h₀
     have hu := mul_le_mul_of_nonneg_right h b.front
     refine ⟨b.one,b.front,?_,?_⟩ <;> linarith only [hf,hg,hs,hu,h₀,b.front]
@@ -348,14 +506,18 @@ theorem proper (a : PeakFence r P E) (hv : dim (planeIdeal P) = 3) (p : PlaneLaw
 
   by_cases h : 2 ≤ planeY F ∨ 6 ≤ planeX F
   · have hc := p.full (h.imp_right fun u => Or.inl ⟨hy,u⟩)
-    have hv' : degreeG P ≤ 23 := by
+    have hv' : degreeG P ≤ 42 := by
       linarith only [mul_le_mul_of_nonneg_right a.wide h₀,a.full hc,hg]
     have hfc := p.fee_le a.par.size
     have hy' := (Dual.slope.le_fee (by exact_mod_cast p.xy)).trans hfc
     have hx' : θ*(planeX F:ℚ) ≤ degreeG P+1 := by
       unfold Plane.fee at hfc
       linarith only [hfc,mul_nonneg (sub_nonneg.mpr Dual.slope.lt.le) (Nat.cast_nonneg (α:=ℚ) (planeY F))]
-    have hk : (degreeG P+1)/θ ≤ 90 := by rw [θ];linarith only [hv']
+    have hk : (degreeG P+1)/θ ≤ 90 ∨ (degreeG P+1)/θ ≤ 135 ∧ 20 ≤ degreeG P ∧ degreeG P ≤ 42 := by
+      rw [θ]
+      rcases le_total (degreeG P) 20 with ht|ht
+      · left;linarith
+      exact Or.inr ⟨by linarith only [hv'],ht,hv'⟩
     have hs := cnt.trans (axis_sum a.par pk tc pr sub hon p hy hn b rd (axis_rate_full b.one (hv'.trans (by norm_num))) hx' (add_le_add hy' le_rfl) hk)
     exact .inr ⟨.inl hc,fun _ h => (room' a.wide).large b.seedB hs h⟩
   have hx' : θ*(planeX F:ℚ) ≤ 2 := by
@@ -365,13 +527,13 @@ theorem proper (a : PeakFence r P E) (hv : dim (planeIdeal P) = 3) (p : PlaneLaw
   have hk : 2/θ ≤ 90 := by norm_num [θ]
   by_cases hb : planeB F ≤ 18
   · exact .inl (axis_base b.one hm he (by exact_mod_cast hb)
-      (cnt.trans (axis_sum a.par pk tc pr sub hon p hy hn b rd (axis_rate_tall b.one ht) hx' hy' hk)))
+      (cnt.trans (axis_sum a.par pk tc pr sub hon p hy hn b rd (axis_rate_tall b.one ht) hx' hy' (Or.inl hk))))
   have hc := p.front hy (.inl ⟨hy.trans p.xy,by omega⟩)
   have hv' : degreeG P ≤ 82 := by
     have li : (18:ℚ) ≤ planeB F := by exact_mod_cast (show 18 ≤ planeB F by omega)
     linarith only [a.first hc,mul_le_mul_of_nonneg_right a.wide h₀,
       mul_le_mul_of_nonneg_right a.wide b.front,hg,hf,b.seedB,li]
-  have hs := cnt.trans (axis_sum a.par pk tc pr sub hon p hy hn b rd (axis_rate_full b.one hv') hx' hy' hk)
+  have hs := cnt.trans (axis_sum a.par pk tc pr sub hon p hy hn b rd (axis_rate_full b.one hv') hx' hy' (Or.inl hk))
   exact .inr ⟨.inr hc,fun _ h => (room' a.wide).medium b.seedB hs h⟩
 end Iris71.Certificate.Corridor.Section.PeakFence
 end
@@ -412,82 +574,6 @@ theorem PeakFence.floors (a : PeakFence r P E) (hv : dim (planeIdeal P) = 3) (p 
 end Iris71.Certificate.Corridor.Section
 end
 
-namespace Iris71.Certificate.Corridor.Auction.Peak
-open Iris71.Dual
-def Last (i : Bin) : Prop :=
-  let b := (venue i).core.sheet
-  (b.row b.n).C ≤ 1200*unit ∧ (b.row b.n).G ≤ 350*unit
-
-private theorem added {i : Bin} {l : List Bin}
-    (h : Last i) (t : ∀ j ∈ l, Last j) : ∀ j ∈ i::l, Last j := by
-  intro j hj
-  rcases List.mem_cons.mp hj with hj|hj
-  · exact hj.symm ▸ h
-  exact t j hj
-
-theorem last : ∀ i ∈ bp0 :: peakLane, Last i := by
-  exact
-    added (i:=bp0) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp1) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp2) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp3) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp4) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp5) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp6) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp7) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp8) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp9) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp10) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp11) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp12) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp13) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp14) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp15) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp16) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp17) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp18) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp19) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp20) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp21) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp22) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp23) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp24) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp25) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp26) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp27) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp28) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp29) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp30) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp31) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp32) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp33) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp34) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp35) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp36) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp37) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp38) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp39) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp40) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp41) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp42) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp43) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp44) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp45) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp46) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp47) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp48) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp49) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp50) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp51) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp52) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp53) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp54) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp55) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp56) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp57) (by unfold Last;dsimp only;decide +kernel) <|
-    added (i:=bp58) (by unfold Last;dsimp only;decide +kernel) <|
-    fun _ h => by simp at h
-end Iris71.Certificate.Corridor.Auction.Peak
 end
 section
 set_option autoImplicit false
@@ -606,8 +692,6 @@ theorem physical : ∀ i ∈ bp0 :: peakLane, Edge72.Pass 0 (venue i).panel := b
     more (i:=bp54) (by decide +kernel) <|
     more (i:=bp55) (by decide +kernel) <|
     more (i:=bp56) (by decide +kernel) <|
-    more (i:=bp57) (by decide +kernel) <|
-    more (i:=bp58) (by decide +kernel) <|
     fun _ h => by simp at h
 end Peak
 end Iris71.Certificate.Corridor.Auction

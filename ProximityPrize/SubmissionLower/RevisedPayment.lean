@@ -143,7 +143,7 @@ def wide (d : Frame) := d.bill - d.trim +
   max d.trim (max (Frame.four 6-2435/1000*d.pay) (Frame.four 7-2499/1000*d.pay))
 
 def adjust (k M E : ℕ) (i j : Bin) :=
-  budget ((fees k i).thin (group k i) i.hi) + wide (mkFrame M E i j) < 25022/100
+  budget ((fees k i).thin (group k i) i.hi) + wide (mkFrame M E i j) < 26494/100
 instance (k M E : ℕ) (i j : Bin) : Decidable (adjust k M E i j) := by unfold adjust;infer_instance
 
 def testWindow (k M E : ℕ) := (lane k).all fun i => (lane k).all fun j =>
@@ -161,8 +161,8 @@ set_option maxRecDepth 36000
 set_option maxHeartbeats 4000000
 theorem tight0 : testWindow 0 11912438 15959 = true := by decide +kernel
 theorem tight1 : testWindow 1 12176043 16374 = true := by decide +kernel
-theorem tight2 : testWindow 2 12559854 17484 = true := by decide +kernel
-theorem tight3 : testWindow 3 12087628 16095 = true := by decide +kernel
+theorem tight2 : testWindow 2 12559854 17555 = true := by decide +kernel
+theorem tight3 : testWindow 3 12096628 16095 = true := by decide +kernel
 theorem tight4 : testWindow 4 13706000 10751 = true := by decide +kernel
 
 end Iris71.Certificate.Corridor.Auction
@@ -194,7 +194,7 @@ structure Statement (N : Net Ω (Fin 5)) (C M slope k : ℕ) (E : ℚ) (i j : Bi
 theorem Statement.bound {slope card : ℕ} (a : Statement N C M slope k E i j card) (hk : k ≤ 4)
     (s : Selection N G C E L f (Settlement.lane k) i j)
     (hf : (Settlement.mkFrame M slope i j).safe (Settlement.price k i)) :
-    (ok : testWindow k M slope = true) → card < 250220000000000000 := by
+    (ok : testWindow k M slope = true) → card < 264940000000000000 := by
   intro ok
   have hq := (max_lt_iff.mp (a.children.both s)).1
   have hv := verified k hk i s.located.row
@@ -234,7 +234,7 @@ open scoped Classical
 variable {g f : Decoders} {w : K} {t : Finset K} {r : I → K}
 variable {B V : Polynomial K} {a h m : ℕ}
 
-theorem adjusted (h m : ℕ) (hl : 1008 ≤ h) :
+theorem adjusted (h m : ℕ) (hl : 1004 ≤ h) :
     testWindow (band h m) (panel h m).mass (panel h m).slope = true := by
   unfold band panel
   split_ifs
@@ -249,13 +249,13 @@ def Accounted72 : Prop :=
       ((panel h m).slope/1000) i j t.card)
 
 theorem exclude_accounted (hcol : Accounted72) (c : Chord r g t B V f a w)
-    (hn : 250220000000000000 = t.card)
-    (agree : ∀ z ∈ t, 178334 ≤ (marks r (g z)).card)
-    (lo : a + 1082 ≤ B.natDegree) (hi : B.natDegree ≤ a + 5464) : False := by
+    (hn : 264940000000000000 = t.card)
+    (agree : ∀ z ∈ t, 178315 ≤ (marks r (g z)).card)
+    (lo : a + 1166 ≤ B.natDegree) (hi : B.natDegree ≤ a + 5505) : False := by
   let h := B.natDegree-a
-  have hl : 1082 ≤ h := by unfold h;omega
-  have hu : h ≤ 5464 := by unfold h;omega
-  have he : a+h=B.natDegree := by unfold h;omega
+  have hl : 1166 ≤ h := by unfold h;omega
+  have hu : h ≤ 5505 := by unfold h;omega
+  have he : (a+1004 ≤ B.natDegree ∧ 1004 ≤ B.natDegree+a) ∧ h ≤ B.natDegree+a ∧ B.natDegree ≤ a+h := by unfold h;omega
   obtain ⟨m,hm,pr,hd⟩ := passage hl hu c agree he
   obtain ⟨hk,N,L,i,j,hw,hf,hz⟩ := open_five hd
   have scene : Scene g w t h m N L i j :=

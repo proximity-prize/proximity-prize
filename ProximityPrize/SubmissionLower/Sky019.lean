@@ -609,7 +609,7 @@ structure Charged (P : Phase) (z : Entry) : Prop extends z.Basic where
   inside : val P.s * z.Q ≤ z.H
   front : z.G/2 ≤ z.H
   reverseHalf : z.G/2 ≤ z.J
-  limit : z.N ≤ 251
+  limit : z.N ≤ 265
 structure Price (z : Entry) (u ρ top : ℚ) : Prop where
   cost : z.G/2+u*z.N ≤ z.H
   side : z.G/2+ρ*u*z.N ≤ z.J
@@ -1054,15 +1054,15 @@ def Phase.Sleeping (P : Phase) (z : Entry) : Prop :=
     ∀ y ≥ 0, (x^2*h/reciprocal (P.L₂*x))^3 ≤ y^4 →
       z.N ≤ val 649064*x*h + val 167182*y
 inductive LowCase : Family → ℕ → ℕ → Prop where
-  | medium : LowCase .weak (251*unit) 0
-  | front : LowCase .front (251*unit) 0
+  | medium : LowCase .weak (265*unit) 0
+  | front : LowCase .front (265*unit) 0
   | cheap : LowCase .base 364898893 0
 inductive Linked (P : Phase) (z : Entry) : Prop where
   | proper (hf : z.family = .full)
-      (hb : ∀ x ≥ z.G, Price z (P.properRate x) 0 251)
+      (hb : ∀ x ≥ z.G, Price z (P.properRate x) 0 265)
       (hq : ∀ x ≥ z.G, P.Projected z (fun _ => jetDegree x))
   | graph (hf : z.family = .full)
-      (hb : ∀ x ≥ z.G, ∀ h ≥ z.H-z.G/2, Price z (1/graphCost x h) 0 251)
+      (hb : ∀ x ≥ z.G, ∀ h ≥ z.H-z.G/2, Price z (1/graphCost x h) 0 265)
       (hq : P.LargePaid z)
   | dormant (hf : z.family = .full) (hb : P.Sleeping z) (hq : P.LargePaid z)
   | low {top ρ : ℕ} (hf : LowCase z.family top ρ)

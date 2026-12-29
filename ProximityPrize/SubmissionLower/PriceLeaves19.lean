@@ -150,24 +150,24 @@ def ledger3_0 : Bundle72 := ⟨⟨[
 ⟨(both ⟨4631911,33915168,9170823⟩ ⟨4876911,33915168,7275704⟩),(both ⟨18329822,99149248,33071068,7394⟩ ⟨14451106,99473774,33388066,7690⟩),0,8192,8192,8192,8192,[]⟩,
 ⟨(both ⟨4928160,33915168,6833930⟩ ⟨5124160,33915168,4665846⟩),(both ⟨13556825,99537330,33450858,7749⟩ ⟨9210505,99787238,33700062,7986⟩),0,8192,8192,8192,8192,[]⟩],(entry 4 0x8888877777766666666666555555555554444444444443333333333322222222222111111111110000000000000),(fun _ => 0)⟩,((fun j : ℕ => (fun i : Nat => if i < 93 then ((PackedSmallPriceLeaves25.atIndex 93 16 11 5 25 19 11 0x45ba558a2c746080006cf2aeb505a92f0842dde06496e34b4809a5a872d6b98a14680beb3927c7972024880005f613bf1f8c8800 0x1633900001731953b6e8d08d5bd03dab9516e82bbcf5e1a2e2df6330000085f3b2e39d0c9756f45a63b7ae5b71e46f868b6703c1c9261e56122f2ab4fb84000042f04651cbe8f8f160b3334385b86405400013c7f21366a33a46d6b72cd67d5566c2f1c0d2000dc759989b2b32ca1d2a5abe9c9f22b0cb30046db13d000487674750a58f13a66240e95afec7a470d3bebe627b32ea7a357578e6fb080000) i)+(((PackedSmallPriceLeaves25.atIndex 93 16 9 3 14 6 0 0xbbab2b408b834ce08365c8a073498670633226404b1f4800 0x18312728c4100000aa581c61440045b656504562b97543210000001248800004a72e200000293977dba9765443221109) i) <<< 42)+(((PackedSmallPriceLeaves25.atIndex 93 16 9 3 14 6 0 0xbbab2b408b834ce08365c8a073498670633226404b1f4800 0x18312728c4100000aa581c61440045b656504562b97543210000001248800004a72e200000293977dba9765443221109) i) <<< 56)+(((PackedSmallPriceLeaves25.atIndex 93 128 0 5 36 27 0 0xb81687775f822399c 0x37964710990c555bcb2382dc5a1c000000051fa7e42434fc8762f5ab4869d8f1a643736c5eb573e9913b909391e62ce10234c86e68702eca58fd4aeab37c917d324754f6ca59a1a723d73a1820459be0397965e769d0bcb3bcb3af8e05b93600017631fa75983f4f3d562f5212829d057a642e94c5eacc1e990b0709389442ce07894c865b6702e3f38fd4238b37c075d321ebaf2c9ce81671b25361796a59bf7a779655d49d0d419bcb3256e05b09c0000ed91fa8d06434eb4b62f6988869e7c5a6445fac9ec437e9922750d3a0ba2cdfee74c87d2c702db698fd59a6b37b7ebd323618f6cb456167129b36190d859bef057966d4a9d0cb87bcb49c4e05a7fa00026371fa847c43502b962f60e6869df2ba645d68c9ebba5e9939db09398182ce16554c8749a702f2d78fd5104b37cf49d322d86f2cabc416709f9361883659be67379644a) i) <<< 70)+(((135+PackedSmallPriceLeaves25.read 5 0x4211084318c84214a6318e739d08425294a94a5ad6c6318d6b5ce73def842118c65294a739d294ad6b6b5ad7bdf18c6739ceb5adef7be739c i)) <<< 106)+(((116+PackedSmallPriceLeaves25.read 5 0x4211084318c64210a5298c6318e73a108421294a94a52d6b6318c6b5ad739cf7bdf0842118c63294a739ce94a52b5ad6d6b5af7bdf18c6339 i)) <<< 115)+(((96+PackedSmallPriceLeaves25.read 5 0x4211084218c6321084294a6318c631ce73a108425294a94a52d6b5ad8c631ad6b5ce739ef7be10842318c63294a539ce74a5294ad6b5b5ad6 i)) <<< 124)+((PackedSmallPriceLeaves25.read 2 0x2aaff0055aabfc00156aaff00556abfc0055aabfc0155aa i) <<< 133) else 0) j + (entry 36 0xc00100012c00100013c00100014c00100015c00100016c00100017000000000 (entry 3 0x6db6db6b6db6db6db6db249249249249246db6db6db6db692492492492491249249249 j) <<< 135)))⟩
 
-private theorem partpaid3_0_0 : ledger3_0.component 3 12087628 b3_0 sheet73 Interval.bill3 Interval.highBill3 record3_0 0 = true := by decide +kernel
-private theorem partpaid3_0_1 : ledger3_0.component 3 12087628 b3_0 sheet73 Interval.bill3 Interval.highBill3 record3_0 1 = true := by decide +kernel
-private theorem partpaid3_0_2 : ledger3_0.component 3 12087628 b3_0 sheet73 Interval.bill3 Interval.highBill3 record3_0 2 = true := by decide +kernel
-private theorem partpaid3_0_3 : ledger3_0.component 3 12087628 b3_0 sheet73 Interval.bill3 Interval.highBill3 record3_0 3 = true := by decide +kernel
-private theorem partpaid3_0_4_0 : ledger3_0.sliceRows 12087628 b3_0 sheet73 Interval.bill3.hl (record3_0.parcel.cap b3_0) 0 = true := by decide +kernel
-private theorem partpaid3_0_4_1 : ledger3_0.sliceRows 12087628 b3_0 sheet73 Interval.bill3.hl (record3_0.parcel.cap b3_0) 1 = true := by decide +kernel
-private theorem partpaid3_0_4_2 : ledger3_0.sliceRows 12087628 b3_0 sheet73 Interval.bill3.hl (record3_0.parcel.cap b3_0) 2 = true := by decide +kernel
-private theorem partpaid3_0_4_3 : ledger3_0.sliceRows 12087628 b3_0 sheet73 Interval.bill3.hl (record3_0.parcel.cap b3_0) 3 = true := by decide +kernel
-private theorem partpaid3_0_4_4 : ledger3_0.sliceRows 12087628 b3_0 sheet73 Interval.bill3.hl (record3_0.parcel.cap b3_0) 4 = true := by decide +kernel
-private theorem partpaid3_0_4_5 : ledger3_0.sliceRows 12087628 b3_0 sheet73 Interval.bill3.hl (record3_0.parcel.cap b3_0) 5 = true := by decide +kernel
-private theorem partpaid3_0_4_6 : ledger3_0.sliceRows 12087628 b3_0 sheet73 Interval.bill3.hl (record3_0.parcel.cap b3_0) 6 = true := by decide +kernel
-private theorem partpaid3_0_4_7 : ledger3_0.sliceRows 12087628 b3_0 sheet73 Interval.bill3.hl (record3_0.parcel.cap b3_0) 7 = true := by decide +kernel
-private theorem partpaid3_0_4 : ledger3_0.component 3 12087628 b3_0 sheet73 Interval.bill3 Interval.highBill3 record3_0 4 = true :=
-  ledger3_0.rows 12087628 b3_0 sheet73 Interval.bill3.hl (record3_0.parcel.cap b3_0) partpaid3_0_4_0 partpaid3_0_4_1 partpaid3_0_4_2 partpaid3_0_4_3 partpaid3_0_4_4 partpaid3_0_4_5 partpaid3_0_4_6 partpaid3_0_4_7
-private theorem partpaid3_0_5 : ledger3_0.component 3 12087628 b3_0 sheet73 Interval.bill3 Interval.highBill3 record3_0 5 = true := by decide +kernel
-private theorem partpaid3_0_6 : ledger3_0.component 3 12087628 b3_0 sheet73 Interval.bill3 Interval.highBill3 record3_0 6 = true := by decide +kernel
-theorem paid3_0 : Stamped 3 12087628 b3_0 sheet73 Interval.bill3 Interval.highBill3 record3_0 :=
-  ⟨ledger3_0, ledger3_0.combine 3 12087628 b3_0 sheet73 Interval.bill3 Interval.highBill3 record3_0 partpaid3_0_0 partpaid3_0_1 partpaid3_0_2 partpaid3_0_3 partpaid3_0_4 partpaid3_0_5 partpaid3_0_6⟩
+private theorem partpaid3_0_0 : ledger3_0.component 3 12096628 b3_0 sheet73 Interval.bill3 Interval.highBill3 record3_0 0 = true := by decide +kernel
+private theorem partpaid3_0_1 : ledger3_0.component 3 12096628 b3_0 sheet73 Interval.bill3 Interval.highBill3 record3_0 1 = true := by decide +kernel
+private theorem partpaid3_0_2 : ledger3_0.component 3 12096628 b3_0 sheet73 Interval.bill3 Interval.highBill3 record3_0 2 = true := by decide +kernel
+private theorem partpaid3_0_3 : ledger3_0.component 3 12096628 b3_0 sheet73 Interval.bill3 Interval.highBill3 record3_0 3 = true := by decide +kernel
+private theorem partpaid3_0_4_0 : ledger3_0.sliceRows 12096628 b3_0 sheet73 Interval.bill3.hl (record3_0.parcel.cap b3_0) 0 = true := by decide +kernel
+private theorem partpaid3_0_4_1 : ledger3_0.sliceRows 12096628 b3_0 sheet73 Interval.bill3.hl (record3_0.parcel.cap b3_0) 1 = true := by decide +kernel
+private theorem partpaid3_0_4_2 : ledger3_0.sliceRows 12096628 b3_0 sheet73 Interval.bill3.hl (record3_0.parcel.cap b3_0) 2 = true := by decide +kernel
+private theorem partpaid3_0_4_3 : ledger3_0.sliceRows 12096628 b3_0 sheet73 Interval.bill3.hl (record3_0.parcel.cap b3_0) 3 = true := by decide +kernel
+private theorem partpaid3_0_4_4 : ledger3_0.sliceRows 12096628 b3_0 sheet73 Interval.bill3.hl (record3_0.parcel.cap b3_0) 4 = true := by decide +kernel
+private theorem partpaid3_0_4_5 : ledger3_0.sliceRows 12096628 b3_0 sheet73 Interval.bill3.hl (record3_0.parcel.cap b3_0) 5 = true := by decide +kernel
+private theorem partpaid3_0_4_6 : ledger3_0.sliceRows 12096628 b3_0 sheet73 Interval.bill3.hl (record3_0.parcel.cap b3_0) 6 = true := by decide +kernel
+private theorem partpaid3_0_4_7 : ledger3_0.sliceRows 12096628 b3_0 sheet73 Interval.bill3.hl (record3_0.parcel.cap b3_0) 7 = true := by decide +kernel
+private theorem partpaid3_0_4 : ledger3_0.component 3 12096628 b3_0 sheet73 Interval.bill3 Interval.highBill3 record3_0 4 = true :=
+  ledger3_0.rows 12096628 b3_0 sheet73 Interval.bill3.hl (record3_0.parcel.cap b3_0) partpaid3_0_4_0 partpaid3_0_4_1 partpaid3_0_4_2 partpaid3_0_4_3 partpaid3_0_4_4 partpaid3_0_4_5 partpaid3_0_4_6 partpaid3_0_4_7
+private theorem partpaid3_0_5 : ledger3_0.component 3 12096628 b3_0 sheet73 Interval.bill3 Interval.highBill3 record3_0 5 = true := by decide +kernel
+private theorem partpaid3_0_6 : ledger3_0.component 3 12096628 b3_0 sheet73 Interval.bill3 Interval.highBill3 record3_0 6 = true := by decide +kernel
+theorem paid3_0 : Stamped 3 12096628 b3_0 sheet73 Interval.bill3 Interval.highBill3 record3_0 :=
+  ⟨ledger3_0, ledger3_0.combine 3 12096628 b3_0 sheet73 Interval.bill3 Interval.highBill3 record3_0 partpaid3_0_0 partpaid3_0_1 partpaid3_0_2 partpaid3_0_3 partpaid3_0_4 partpaid3_0_5 partpaid3_0_6⟩
 end Iris71.Certificate.Corridor.Auction
 end
 section

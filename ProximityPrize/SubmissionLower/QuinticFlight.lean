@@ -248,10 +248,11 @@ theorem tight (reg : Register N C E i pool b r) (ss : WindowSurvey N G C E rows)
     (thin : l₀.Thin) (minY : l₀.coeff * 3 ≤ F.Y) (hc : l₀.Compatible F E)
     (hz : Lens.Invoices F pool id (fun P => (r P).N))
     (w : Entry → ℚ)
+    (reb : l₀.Rebates F pool id (fun P => w (r P)))
     (ha : ∀ P ∈ pool, w (r P) ≠ 0 → P ≠ ⊥ ∧ w (r P) = l₀.bill E (b P) P ∧
       l₀.Screen F P ∧ F.f * w (r P) ≤ (r P).N) :
     l₀.TightSource N C F rows pool (fun P => w (r P)) (fun P => (r P).t) (fun P => (r P).N) := by
-  apply l₀.source_tight (M:=id) (ax:=b) thin minY ss.weights ss.scale hc ss.inside _ _ _ _ _ hz
+  apply l₀.source_tight (M:=id) (ax:=b) thin minY ss.weights ss.scale hc ss.inside _ _ _ _ _ hz reb
   · intro P hp
     by_cases hw : w (r P) = 0
     · exact hw.ge
@@ -311,6 +312,10 @@ structure Timed (F : Motion) (cut : ℚ) (mode : ℕ) {m : ℚ}
       Alignment P mode U ∧
       F.SharpLayer ℕ cut U.r₁ U.r₂ J w t n (L.R i) (L.level i)
 
+  sectionAt : ∀ {W a T : ℚ} {J : Finset ι}, SharpRate F cut W a T →
+    J ⊆ I → W ≤ (∑ i ∈ J, w i) → ∀ i < L.n, 0 < L.R i →
+      SectionAt ((if mode = 3 then 2 else 3)+1) (L.R i) (L.level i) (mean J w t) a T
+
 end Motion
 end Iris71
 noncomputable section
@@ -326,11 +331,23 @@ local instance tightBothInf : Infinite (Generic 1) := Infinite.of_injective _ (a
 
 variable {z s c b Q : ℚ} {κ : Type} {I : Finset κ} {w t n : κ → ℚ} {F : Motion}
 
+theorem WindowSurvey.massWitness (ss : WindowSurvey N G C E tab) :
+    ∀ i < tab.n, 0 < tab.R i → ∃ j : ℕ, j ≤ N.T ∧ (j:ℚ)/unitC C = tab.level i ∧
+      tab.R i ≤ Lens.localMass (N.V j) := by
+  intro i hi hR
+  obtain ⟨j,he,hr⟩ := ss.raw i hi
+  obtain ⟨k,d,hk,hk',_⟩ := ss.base.layer i hi hR
+  have heq := he.trans hk'.symm
+  rw [div_eq_div_iff ss.scale.fac.ne' ss.scale.fac.ne'] at heq
+  have hjk : j = k := Nat.cast_injective (R:=ℚ) (mul_right_cancel₀ ss.scale.fac.ne' heq)
+  exact ⟨j,hjk.symm ▸ hk,he,hr⟩
+
 theorem WindowSurvey.tightBase (ss : WindowSurvey N G C E tab)
     (hp : EitherPane N C tab z s c b Q)
     (h : baseProjection.TightSource N C F tab I w t n) :
     F.Timed (baseProjection.cutoff F) 3 tab I w t n z s c b Q := by
-  refine ⟨h.nonneg,h.time,h.price,?_⟩
+  refine ⟨h.nonneg,h.time,h.price,?_,h.sectioned
+    ⟨orderBoth,alignBoth,rfl⟩ ss.box ss.massWitness⟩
   intro J hJ hpos i hi hR
   rcases hp with hp | hp
   · obtain ⟨j,d,f,hj,he,q,u,hc⟩ := ss.synchronized hi hR
@@ -344,7 +361,8 @@ theorem WindowSurvey.tightLeft (ss : WindowSurvey N G C E tab)
     (hp : EitherPane N C tab z s c b Q)
     (h : firstProjection.lens.TightSource N C F tab I w t n) :
     F.Timed (firstProjection.lens.cutoff F) 5 tab I w t n z s c b Q := by
-  refine ⟨h.nonneg,h.time,h.price,?_⟩
+  refine ⟨h.nonneg,h.time,h.price,?_,h.sectioned
+    ⟨orderS,alignS,rfl⟩ ss.box ss.massWitness⟩
   intro J hJ hpos i hi hR
   rcases hp with hp | hp
   · obtain ⟨j,d,hj,he,u⟩ := ss.left.layer i hi hR
@@ -494,7 +512,7 @@ def bill1 : Terms (16374/1000) where
     convert okh1 using 1
     norm_num [Lens.cutoff,Projection.lens,topRate,mh1]
 
-def bill2 : Terms (17484/1000) where
+def bill2 : Terms (17555/1000) where
   g := mg2
   h := mh2
   gl := dg2
@@ -592,9 +610,11 @@ structure FourSources {E : ℚ} (a : Certificate.Interval.Terms E) (N : Net Ω (
     (value 215000) (value i.gap) (value (i.stop-215000)) (value 170000) (rat 200 i.lo)
 
 theorem Register.sources (reg : Register N C E i pool b r) (ss : WindowSurvey N G C E rows)
-    (loc : Located N C rows fees l i j) (bill : Screening a pool r) :
+    (loc : Located N C rows fees l i j) (bill : Screening a pool r)
+    (sg : baseProjection.Rebates a.g pool id (fun P => (r P).g))
+    (sh : firstProjection.lens.Rebates a.h pool id (fun P => (r P).h)) :
     FourSources a N C rows i pool r := by
-  have hg := reg.tight ss Lens.flight_thin a.gm a.gc bill.invoices Entry.g (by
+  have hg := reg.tight ss Lens.flight_thin a.gm a.gc bill.invoices Entry.g sg (by
     intro P hp hw
     have hn : P ≠ ⊥ := by
       intro he
@@ -611,7 +631,7 @@ theorem Register.sources (reg : Register N C E i pool b r) (ss : WindowSurvey N 
     rw [a.amount]
     rw [a.limits] at hcost
     exact bill.invoices F hf hu hs hcost I hI hi
-  have hh := reg.tight ss (Lens.project_thin firstProjection) a.hm a.hc inv Entry.h (by
+  have hh := reg.tight ss (Lens.project_thin firstProjection) a.hm a.hc inv Entry.h sh (by
     intro P hp hw
     have hn : P ≠ ⊥ := by
       intro he
@@ -865,7 +885,7 @@ lemma atClock.restrict (hP : P.atClock u s d b Q) (hd : 0 < d) (hdD : d ≤ D)
     (hD : D ≤ h) (hs : h ≤ s) (hb : 0 < b) (hq : 0 < q) (hQ : q ≤ Q)
     (hρ : 0 ≤ ρ) (hR : ρ < R) (hz : z^3 ≤ ρ^2) (hz₁ : z ≤ 1) (hz₂ : ρ ≤ z)
     (hx : 0 ≤ x) (hu : x < u)
-    (hpre : x < s → preUpper (b/(x+b)) z ρ ≤ q*x^2*min x D/D) :
+    (hpre : x < s → earlyUpper (clockBand D b x) (b/(x+b)) z ρ ≤ q*x^2*min x D/D) :
     P.atClock u h D b Q := by
   have h₀ := hd.trans_le hdD
   have h₁ := h₀.trans_le hD
@@ -876,12 +896,8 @@ lemma atClock.restrict (hP : P.atClock u s d b Q) (hd : 0 < d) (hdD : d ≤ D)
   · exact clock_short hd' h₀ hs hD hb hh
   unfold atClock at hd'
   rw [min_eq_left hh,ite_eq_left hh] at hd'
-  have hub : 0 < u+b := by positivity
-  have hy : 0 ≤ b/(u+b) := by positivity
-  have hy' : b/(u+b) ≤ 1 := (div_le_one hub).mpr (by linarith)
-  have hyy : b/(u+b) ≤ b/(x+b) := by gcongr
-  have hP' := (hd'.trans (P.pre_le hρ hR hz hz₁ hy hy')).trans
-      ((preUpper_mono hz₂ hyy).trans (hpre (hu.trans_le hh)))
+  have hP' := (hd'.trans (P.early_cap hρ hR hz hz₁ hz₂ hx hu h₀ hb)).trans
+    (hpre (hu.trans_le hh))
   exfalso
   apply hP'.not_gt
   apply (div_lt_div_iff_of_pos_right h₀).mpr
@@ -953,7 +969,8 @@ lemma cap (h : Valid r s d Q z) (hZ : rankTest r.n 100000000 root = true)
     (hc : before r w (root i) i) :
     P.atClock (l-value 215000) (value r.first) (value (r.top-215000)) (value 170000) Q ∧
     (value (w.x-215000) < value r.first →
-      preUpper (value 170000 / (value (w.x-215000)+value 170000)) (value (root i)) (strip r.n i) ≤
+      earlyUpper (clockBand (value (r.top-215000)) (value 170000) (value (w.x-215000)))
+        (value 170000 / (value (w.x-215000)+value 170000)) (value (root i)) (strip r.n i) ≤
       rat 200 r.q * value (w.x-215000)^2 * min (value (w.x-215000)) (value (r.top-215000)) /
         value (r.top-215000)) := by
   have hS : 0 < (100000000:ℕ) := by decide
@@ -962,7 +979,8 @@ lemma cap (h : Valid r s d Q z) (hZ : rankTest r.n 100000000 root = true)
   have hg := (rat_le hS).mpr h.good
   obtain ⟨hz,hz₁,hz₂⟩ := rankTest.sound h.count hS hZ hi
   have pre : value (w.x-215000) < s →
-      preUpper (value 170000 / (value (w.x-215000)+value 170000)) (value (root i)) (strip r.n i) ≤
+      earlyUpper (clockBand (value (r.top-215000)) (value 170000) (value (w.x-215000)))
+        (value 170000 / (value (w.x-215000)+value 170000)) (value (root i)) (strip r.n i) ≤
       rat 200 r.q * value (w.x-215000)^2 * min (value (w.x-215000)) (value (r.top-215000)) /
         value (r.top-215000) := by
     intro hlt

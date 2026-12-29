@@ -87,7 +87,7 @@ def offer2 (i : ℕ) : Ticket :=
     ⟨5,3,1,11000,248,253,22732835633⟩
   else
     let j := prevIndex2 i
-    ⟨c2_0 j,c2_1 j,c2_2 j,c2_3 j,c2_4 j,c2_5 j,c2_6 j⟩
+    ⟨c2_0 j,c2_1 j,c2_2 j,c2_3 j,c2_4 j,c2_5 j,(let a := c2_6 j; if a = 25100000000 then 26500000000 else a)⟩
 def select2 (i : ℕ) : ℕ :=
   if 2366 ≤ i ∧ i < 2374 then
     if i = 2366 then 5639 else
@@ -127,7 +127,7 @@ private theorem link2_4032 : CheckedSpan link2 4032 4224 := spanCheck (by decide
 private theorem link2_4224 : CheckedSpan link2 4224 4416 := spanCheck (by decide +kernel)
 private theorem link2_4416 : CheckedSpan link2 4416 4581 := spanCheck (by decide +kernel)
 private theorem link2_full : CheckedSpan link2 0 4581 := (((((((((((((((((((((((link2_0.join link2_192).join link2_384).join link2_576).join link2_768).join link2_960).join link2_1152).join link2_1344).join link2_1536).join link2_1728).join link2_1920).join link2_2112).join link2_2304).join link2_2496).join link2_2688).join link2_2880).join link2_3072).join link2_3264).join link2_3456).join link2_3648).join link2_3840).join link2_4032).join link2_4224).join link2_4416)
-private def ballot2 : ℕ → Bool := fun i => accepts forest2 17484 (desk2.book.row i) (desk2.select i)
+private def ballot2 : ℕ → Bool := fun i => accepts forest2 17555 (desk2.book.row i) (desk2.select i)
 private theorem ballot2_0 : CheckedSpan ballot2 0 192 := spanCheck (by decide +kernel)
 private theorem ballot2_192 : CheckedSpan ballot2 192 384 := spanCheck (by decide +kernel)
 private theorem ballot2_384 : CheckedSpan ballot2 384 576 := spanCheck (by decide +kernel)
@@ -153,7 +153,7 @@ private theorem ballot2_4032 : CheckedSpan ballot2 4032 4224 := spanCheck (by de
 private theorem ballot2_4224 : CheckedSpan ballot2 4224 4416 := spanCheck (by decide +kernel)
 private theorem ballot2_4416 : CheckedSpan ballot2 4416 4582 := spanCheck (by decide +kernel)
 private theorem ballot2_full : CheckedSpan ballot2 0 4582 := (((((((((((((((((((((((ballot2_0.join ballot2_192).join ballot2_384).join ballot2_576).join ballot2_768).join ballot2_960).join ballot2_1152).join ballot2_1344).join ballot2_1536).join ballot2_1728).join ballot2_1920).join ballot2_2112).join ballot2_2304).join ballot2_2496).join ballot2_2688).join ballot2_2880).join ballot2_3072).join ballot2_3264).join ballot2_3456).join ballot2_3648).join ballot2_3840).join ballot2_4032).join ballot2_4224).join ballot2_4416)
-theorem voted2 : desk2.ok forest2 17484 = true := by
+theorem voted2 : desk2.ok forest2 17555 = true := by
   simp only [Panel.ok, Bool.and_eq_true]
   refine ⟨⟨?_, by decide +kernel⟩, ?_⟩
   · simp only [Book.linked, Bool.and_eq_true]

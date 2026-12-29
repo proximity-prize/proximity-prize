@@ -14,11 +14,89 @@ set_option backward.isDefEq.respectTransparency false
 namespace Iris71
 namespace Residual4
 
+/-- At the second step the child floor is bounded by c, even before time s. -/
+def clockBand (c b u : ℚ) := (min u c + b)/(u+b)
+
+def early {R : ℚ} (P : Residual4 R) (d y : ℚ) :=
+  P.r₁ - P.r₂ + d * (P.r₂ - P.r₃ + y * (P.r₃ - P.r₄))
+
+def earlyUpper (d y z ρ : ℚ) :=
+  1 - (2*z-ρ) + d * (z-ρ + y * (z-ρ))
+
+theorem band_mono {u c b x : ℚ} (hx : 0 ≤ x) (hu : x < u) (hc : 0 < c) (hb : 0 < b) :
+    clockBand c b u ≤ clockBand c b x := by
+  have hxb := add_pos_of_nonneg_of_pos hx hb
+  have hub := add_pos (hx.trans_lt hu) hb
+  unfold clockBand
+  rcases le_total x c with h|h
+  · rw [min_eq_left h,div_self hxb.ne']
+    exact (div_le_one hub).mpr (by gcongr; exact min_le_left _ _)
+  rw [min_eq_right (h.trans hu.le), min_eq_right h]
+  gcongr
+
+/-- A lower bound for the cube root using the stored cube root of ρ². -/
+theorem early_root {ρ z : ℚ} (hρ : 0 ≤ ρ) (hz : z^3 ≤ ρ^2) (hz₀ : ρ ≤ z) : (2*z-ρ)^3 ≤ ρ := by
+  have h₀ := hρ.trans hz₀
+  have h₁ : 0 ≤ 2*z-ρ := by linarith
+  rcases hρ.eq_or_lt with h|h
+  · subst ρ
+    have he : z ≤ 0 := le_of_pow_le_pow_left₀ (by decide : 3 ≠ (0:ℕ)) le_rfl
+      (by simpa using hz)
+    rw [le_antisymm he h₀]
+    norm_num
+  apply le_of_mul_le_mul_right _ (pow_pos h 3)
+  calc
+    _ = ((2*z-ρ)*ρ)^3 := by ring
+    _ ≤ (z^2)^3 := pow_le_pow_left₀ (mul_nonneg h₁ hρ) (by linarith only [sq_nonneg (z-ρ)]) _
+    _ = (z^3)^2 := by ring
+    _ ≤ (ρ^2)^2 := pow_le_pow_left₀ (by positivity) hz _
+    _ = _ := by ring
+
+theorem early_le {R ρ z d y : ℚ} (P : Residual4 R) (hρ : 0 ≤ ρ) (hR : ρ < R)
+    (hz : z^3 ≤ ρ^2) (hz' : z ≤ 1) (hz₀ : ρ ≤ z)
+    (hd : 0 ≤ d) (hd' : d ≤ 1) (hy : 0 ≤ y) (hy' : y ≤ 1) :
+    P.early d y ≤ earlyUpper d y z ρ := by
+  have hw := early_root hρ hz hz₀
+  have hw' : 2*z-ρ ≤ 1 := by
+    apply le_of_pow_le_pow_left₀ (by decide : 3 ≠ (0:ℕ)) zero_le_one
+    simpa using hw.trans (hz₀.trans hz')
+  have hbase : P.r₁ - P.r₂ ≤ 1 - (2*z-ρ) := by
+    linarith only [P.pre₂ hρ hR hw,
+      mul_le_mul_of_nonneg_right P.bound (sub_nonneg.mpr hw')]
+  have h₁ := mul_le_mul_of_nonneg_left hbase (sub_nonneg.mpr hd')
+  have h₂ := mul_le_mul_of_nonneg_left (P.pre_le hρ hR hz hz' hy hy') hd
+  unfold pre preUpper at h₂
+  unfold early earlyUpper
+  linarith only [h₁,h₂]
+
+theorem earlyUpper_mono {ρ z d d' y y' : ℚ} (hz : ρ ≤ z) (hy : 0 ≤ y)
+    (hd : 0 ≤ d) (hdd : d ≤ d') (hyy : y ≤ y') :
+    earlyUpper d y z ρ ≤ earlyUpper d' y' z ρ := by
+  have := sub_nonneg.mpr hz
+  have hd' := hd.trans hdd
+  unfold earlyUpper
+  gcongr
+
+theorem early_cap {R ρ z c b u x : ℚ} (P : Residual4 R)
+    (hρ : 0 ≤ ρ) (hR : ρ < R) (hz : z^3 ≤ ρ^2) (hz' : z ≤ 1) (hz₀ : ρ ≤ z)
+    (hx : 0 ≤ x) (hu : x < u) (hc : 0 < c) (hb : 0 < b) :
+    P.early (clockBand c b u) (b/(u+b)) ≤ earlyUpper (clockBand c b x) (b/(x+b)) z ρ := by
+  have h := hx.trans_lt hu
+  have hub := add_pos h hb
+  have hm := lt_min h hc
+  have hd : 0 ≤ clockBand c b u := by unfold clockBand; positivity
+  have hd' : clockBand c b u ≤ 1 :=
+    (div_le_one hub).mpr (by gcongr; exact min_le_left _ _)
+  have hy : 0 ≤ b/(u+b) := by positivity
+  have hy' : b/(u+b) ≤ 1 := (div_le_one hub).mpr (by linarith)
+  exact (P.early_le hρ hR hz hz' hz₀ hd hd' hy hy').trans
+    (earlyUpper_mono hz₀ hy hd (band_mono hx hu hc hb) (by gcongr))
+
 /-- Child payments use the clock selected for the window. A projection may
     be taken on either side, but its residual must be retained. -/
 def atClock {R : ℚ} (P : Residual4 R) (u s c b Q : ℚ) : Prop :=
   Q * u * min u s * min u c / c ≤
-    if u ≤ s then P.pre (b/(u+b)) else P.post ((s+b)/(u+b)) ((c+b)/(u+b)) (b/(u+b))
+    if u ≤ s then P.early (clockBand c b u) (b/(u+b)) else P.post ((s+b)/(u+b)) ((c+b)/(u+b)) (b/(u+b))
 
 end Residual4
 
@@ -39,7 +117,8 @@ theorem atClock.empty (P : Residual4 R) (hu : 0 < u) (hs : 0 < s)
   have h₂ := sub_nonneg.mpr P.step₂
   have h₃ := sub_nonneg.mpr P.step₃
   have h₄ := sub_nonneg.mpr P.step₄
-  unfold atClock pre post
+  have hm := lt_min hu hc
+  unfold atClock early clockBand post
   simp only [zero_mul,zero_div]
   split <;> positivity
 
@@ -59,7 +138,10 @@ theorem atClock.widen (q : P.atClock u s c b x) (hu : 0 < u) (hs : 0 < s)
   · rw [div_le_div_iff₀ hc' hc,mul_assoc (x*u*min u s) _ c,mul_assoc (x*u*min u s) _ c']
     exact mul_le_mul_of_nonneg_left hm (mul_nonneg (mul_nonneg hx hu.le) hp.le)
   split
-  · exact le_rfl
+  · have h₃ := sub_nonneg.mpr P.step₃
+    have h₄ := sub_nonneg.mpr P.step₄
+    unfold early clockBand
+    gcongr
   · have h₃ := sub_nonneg.mpr P.step₃
     have h₄ := sub_nonneg.mpr P.step₄
     unfold post
@@ -81,7 +163,7 @@ structure ClockCheck (q s δ b ρ x w z : ℚ) : Prop where
   hi₄ : w ≤ 1
   lo₃ : ρ ≤ z
   hi₃ : z ≤ 1
-  pre : x < s → preUpper (b / (x + b)) z ρ ≤ q * x ^ 2 * min x (δ) / δ
+  pre : x < s → earlyUpper (clockBand δ b x) (b / (x + b)) z ρ ≤ q * x ^ 2 * min x (δ) / δ
   post : postUpper ((s + b) / (max x s + b)) ((δ + b) / (max x s + b)) (b / (max x s + b)) w ≤
     q * max x s * s
 variable {R u s δ b Q q x T₀ w z ρ : ℚ}
@@ -99,10 +181,8 @@ theorem clock_le (h : ∃ P : Residual4 R, P.atClock u s δ b Q) (hu : 0 < u) (h
   have hcs := hδs
   by_cases h : u ≤ s
   · rw [min_eq_left h, ite_eq_left h] at hP
-    have hxb := add_pos_of_nonneg_of_pos hcheck.pos hb
-    have hyy : b/(u+b) ≤ b/(x+b) := by gcongr
-    have hP' := (hP.trans (P.pre_le hρ hR hcheck.root₃ hcheck.hi₃ hy hy')).trans
-      ((preUpper_mono hcheck.lo₃ hyy).trans (hcheck.pre (hxu.trans_le h)))
+    have hP' := (hP.trans (P.early_cap hρ hR hcheck.root₃ hcheck.hi₃ hcheck.lo₃
+      hcheck.pos hxu hc hb)).trans (hcheck.pre (hxu.trans_le h))
     apply hP'.not_gt
     apply (div_lt_div_iff_of_pos_right hc).mpr
     have hx := hcheck.pos
@@ -156,7 +236,8 @@ namespace Iris71.Certificate
 open Residual4
 variable {n S i s δ b v r u w z : ℕ}
 def clockPre (n S s b v r u z i : ℕ) : Prop :=
-  r*s*S*(u*n*(S-z)+b*S*(n-i)) ≤ v*u^2*min u (s)*(u+b)*n
+  r*s*S*(u*n*(S-z)+b*S*(n-i))*(u+b) + r*s*S*(u-min u s)*(u+2*b)*(S*i) ≤
+    v*u^2*min u s*(u+b)^2*n + r*s*S*(u-min u s)*(u+2*b)*(z*n)
 def clockPost (S s δ b v r u w : ℕ) : Prop :=
   let D := u+b
   let f := w*(s+b)
@@ -166,7 +247,7 @@ instance : Decidable (clockPre n S s b v r u z i) := by unfold clockPre; infer_i
 instance : Decidable (clockPost S s δ b v r u w) := by unfold clockPost; infer_instance
 theorem clockPre.sound (hS : 0 < S) (hn : 0 < n) (hr : 0 < r) (hs : 0 < s)
     (hb : 0 < b) (hi : i < n) (hz : z ≤ S) (h : clockPre n S s b v r u z i) :
-    preUpper (rat S b / (rat S u + rat S b)) (rat S z) (strip n i) ≤
+    earlyUpper (clockBand (rat S s) (rat S b) (rat S u)) (rat S b / (rat S u + rat S b)) (rat S z) (strip n i) ≤
       rat r v * rat S u ^ 2 * rat S (min u (s)) / rat S (s) := by
   have hS' : 0 < (S : ℚ) := by exact_mod_cast hS
   have hr' : 0 < (r : ℚ) := by exact_mod_cast hr
@@ -174,12 +255,15 @@ theorem clockPre.sound (hS : 0 < S) (hn : 0 < n) (hr : 0 < r) (hs : 0 < s)
   have hn' : 0 < (n : ℚ) := by exact_mod_cast hn
   have hb' : 0 < (b : ℚ) := by exact_mod_cast hb
   unfold clockPre at h
-  have ht : (r : ℚ)*s*S*((u : ℚ)*n*(S-(z : ℚ))+b*S*((n : ℚ)-i)) ≤
-      v*(u : ℚ)^2*↑(min u (s))*(u+b)*n := by
-    rw [← Nat.cast_sub hi.le, ← Nat.cast_sub hz]
+  have ht : (r : ℚ)*s*S*((u : ℚ)*n*(S-(z : ℚ))+b*S*((n : ℚ)-i))*(u+b) +
+      r*s*S*((u : ℚ)-↑(min u s))*(u+2*b)*(S*i) ≤
+      v*(u : ℚ)^2*↑(min u s)*(u+b)^2*n + r*s*S*((u : ℚ)-↑(min u s))*(u+2*b)*(z*n) := by
+    rw [← Nat.cast_sub hi.le, ← Nat.cast_sub hz, ← Nat.cast_sub (Nat.min_le_left u s)]
     exact_mod_cast h
-  unfold preUpper rat strip
-  rw [← add_div]
+  unfold earlyUpper clockBand
+  rw [← rat_min_cap hS]
+  unfold rat strip
+  simp only [← add_div]
   field_simp
   linarith only [ht]
 theorem clockPost.sound (hS : 0 < S) (hr : 0 < r) (hb : 0 < b) (hw : w ≤ S)
@@ -316,9 +400,9 @@ set_option maxRecDepth 32000
 private theorem packedOK : allN 1024 (fun i => decide (cell fastR i = cell fourthR i ∧ fastZ i = twoThirds i)) = true := by
   decide +kernel
 
-theorem unpackClock {s v : ℕ} {xx : ℕ → ℕ}
-    (h : clockTable 1024 100000000 215000 s 5196000 170000 v 200 fastR fastZ xx = true) :
-    clockTable 1024 100000000 215000 s 5196000 170000 v 200 fourthR twoThirds xx = true := by
+theorem unpackClock {s δ v : ℕ} {xx : ℕ → ℕ}
+    (h : clockTable 1024 100000000 215000 s δ 170000 v 200 fastR fastZ xx = true) :
+    clockTable 1024 100000000 215000 s δ 170000 v 200 fourthR twoThirds xx = true := by
   unfold clockTable at h ⊢
   simp only [Bool.and_eq_true, allN_eq] at h ⊢
   refine ⟨h.1,h.2.1,fun i hi => ?_⟩
@@ -335,7 +419,7 @@ structure Bin where
   widths : ℕ → ℕ
 def Bin.check (r : Bin) : Bool :=
   decide (r.lo < r.hi ∧ 215000 < r.stop ∧ r.stop ≤ 5411000 ∧ 5196000 ≤ r.gap) &&
-  clockTable 1024 100000000 215000 r.gap 5196000 170000 r.hi 200 fastR fastZ r.widths
+  clockTable 1024 100000000 215000 r.gap (r.stop-215000) 170000 r.hi 200 fastR fastZ r.widths
 def Bin.follow (M : ℕ) (r t : Bin) : Bool :=
   r.check && decide (r.hi = t.lo ∧ r.gap ≤ t.gap ∧ r.stop ≤ t.stop ∧
     (r.gap = t.gap ∨ (0 < r.k ∧ r.k ≤ 1024 ∧
@@ -352,13 +436,15 @@ inductive Route (M : ℕ) : Bin → List Bin → Prop where
 variable {M P : ℕ} {L : Layers (value M)} {r t : Bin} {l : List Bin}
 
 def Witness (L : Layers (value M)) (r : Bin) : Prop :=
-  ClockPressure L (value 215000) (value r.gap) (value 5196000) (value 170000) (rat 200 r.hi)
+  ClockPressure L (value 215000) (value r.gap) (value (r.stop-215000)) (value 170000) (rat 200 r.hi)
 
 theorem Bin.pay (h : r.check = true) (hw : Witness L r) :
     PayTable L 1024 100000000 r.widths := by
   simp only [Bin.check, Bool.and_eq_true, decide_eq_true_eq] at h
-  obtain ⟨⟨h₀,_,_,h₁⟩,ht⟩ := h
-  exact clockTable.pay fourthRoots twoThirdsValid (by omega) (by decide) h₁
+  obtain ⟨⟨h₀,hstop,hmax,h₁⟩,ht⟩ := h
+  have hd : 0 < r.stop-215000 := by omega
+  have hg : r.stop-215000 ≤ r.gap := by omega
+  exact clockTable.pay fourthRoots twoThirdsValid (by omega) hd hg
     (by decide) (by decide) (by omega) (unpackClock ht) hw le_rfl
 
 def Reserve (L : Layers (value M)) (k f s : ℕ) : Prop :=

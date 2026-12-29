@@ -538,14 +538,14 @@ theorem short_frame {h : ℕ}
     (hd : ∀ γ ∈ Γ_C, (liftPoly (F.scalar γ)).natDegree ≤ 131071+h)
     (he : ∀ (γ : K) (hγ : γ ∈ Γ_C),
       let S : Finset (Fin (2^18)) := (F.mark γ (hs hγ)).bad.support
-      178334 ≤ S.card ∧ ∀ i ∈ S, (liftPoly (F.scalar γ)).eval (nodeL i) = wordL i) :
+      178315 ≤ S.card ∧ ∀ i ∈ S, (liftPoly (F.scalar γ)).eval (nodeL i) = wordL i) :
     ∃ Q : Finset Poly4, ShortFrame L0 Q ∧
       ∀ γ ∈ Γ_C, ∃ g : L[X], ∀ p ∈ Q, ∃ q : L[X],
-        q.natDegree ≤ lamMode1 178334 (131071+h) L0 ∧
+        q.natDegree ≤ lamMode1 178315 (131071+h) L0 ∧
         MvPolynomial.aeval (selectedJet keep M F γ) p = algebraMap L[X] BaseField (g*q) := by
   let A (γ : K) : Finset (Fin 262144) :=
     if hγ : γ ∈ Γ_C then (F.mark γ (hs hγ)).bad.support else ∅
-  have ha (γ : K) (hγ : γ ∈ Γ_C) : 178334 ≤ (A γ).card := by
+  have ha (γ : K) (hγ : γ ∈ Γ_C) : 178315 ≤ (A γ).card := by
     rw [show A γ = _ from dif_pos hγ]
     exact (he γ hγ).1
   have hv : Set.InjOn (fun γ => liftPoly (F.scalar γ)) Γ_C := by
