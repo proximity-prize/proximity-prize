@@ -2317,7 +2317,7 @@ theorem approved3 {L : Layers (value 12087628)} {s : ℕ}
     Ticketed L (available fees3) s :=
   from_prices (by decide +kernel) (by decide +kernel) h
 
-theorem approved4 {L : Layers (value 13747660)} {s : ℕ}
+theorem approved4 {L : Layers (value 13706000)} {s : ℕ}
     (h : Ticketed L (Iris71.Geo.Prices 6199157 (b4_0::lane4)) s) :
     Ticketed L (available fees4) s :=
   from_prices (by decide +kernel) (by decide +kernel) h
@@ -2601,7 +2601,7 @@ theorem charges4 : Rates 34 fees4 := ⟨
   certified4_10,certified4_11,certified4_12,certified4_13,certified4_14,
   certified4_15,certified4_16,certified4_17,certified4_18,certified4_19,
   certified4_20,certified4_21⟩
-theorem bounds4 {L : Layers (value 13747660)}
+theorem bounds4 {L : Layers (value 13706000)}
     (m : Meter N h b₀ L) (hd : G ≤ b₀*(34*h)) (q : Weigh N G (3*h*b₀))
     (hL : Focus N firstProjection.π fourSlots (rest firstProjection.o Atlas71.Physical.Revised.limits) (unitC (3*h*b₀)) 4 L)
     (hR : Focus N secondProjection.π fourSlots (rest secondProjection.o Atlas71.Physical.Revised.limits) (unitC (3*h*b₀)) 4 L) :
@@ -2673,15 +2673,19 @@ theorem clockCheck.sound
           ((rat_le hR.scale).mpr (Nat.le_add_right ..)) hz.le hc
       _ = _ := by rw [segment_const,rat,rat,Nat.cast_mul,Nat.cast_sub hlr.le,mul_div_assoc]
   rw [ite_eq_right hk] at ht ⊢
-  -- [ag1 esp_quinticrows_nat: twoPaneMove]
   unfold moveTest at ht
   unfold moveCost
-  rcases k with _ | _ | k
-  · exact hX.segment hlr.le hbound
-  · exact (end_segment hR hm F.good hRate.scale (rat_nonneg _ _) hlr hbound
+  by_cases ht₀ : k = 0
+  · rw [ite_eq_left ht₀]
+    exact hX.segment hlr.le hbound
+  rw [ite_eq_right ht₀] at ht ⊢
+  by_cases ht₁ : k = 1
+  · rw [ite_eq_left ht₁] at ht ⊢
+    exact (end_segment hR hm F.good hRate.scale (rat_nonneg _ _) hlr hbound
       (endOK.sound F.good hR.scale ht)).trans (endCost.sound hR.scale hlr.le)
-  · exact (affine_segment hR hm F.good hRate.scale (rat_nonneg _ _) hlr hbound
-      (affineOK.sound F.good hR.scale ht)).trans (affineCost.sound hR.scale hlr.le)
+  rw [ite_eq_right ht₁] at ht ⊢
+  exact (affine_segment hR hm F.good hRate.scale (rat_nonneg _ _) hlr hbound
+    (affineOK.sound F.good hR.scale ht)).trans (affineCost.sound hR.scale hlr.le)
 
 end JointPlan
 

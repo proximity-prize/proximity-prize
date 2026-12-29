@@ -46,8 +46,7 @@ variable {p q : ℕ}
 
 variable {D : Polynomial k} {S : Banner.Axis k}
 
-
-theorem wide_funded {b u : ℕ} (hg : wideGarden b u) : Funded b u := by
+private theorem wide_funded {b u : ℕ} (hg : wideGarden b u) : Funded b u := by
   unfold wideGarden narrow at hg
   have hl : 5 ≤ u := by omega
   have hu : u ≤ 12 := by omega
@@ -75,7 +74,13 @@ theorem settle (src : Source ρ fam R E) (fit : Fits fam 132078)
     intro G n he hcase
     by_contra! hi
     have hn : narrow G.totalDegree (Raw.index G) := by unfold narrow;omega
-    obtain ⟨n₀,_,rule₀,gr₀,hp⟩ := wide_funded (Or.inl hn)
+    have hmeta : ∃ n₀, ((Raw.index G=5 ∧ G.totalDegree≤14 ∨ n₀=income G.totalDegree (Raw.index G)) ∧
+        (Raw.index G=5 → graphI G.totalDegree (Raw.index G) n₀ (decide (G.totalDegree≤14))) ∧
+        Below G.totalDegree (Raw.index G) (251+G.totalDegree) (109+Raw.index G) (income G.totalDegree (Raw.index G))) := by
+      rcases hcase with ⟨hu6,hlo,hhi⟩|⟨hu5,hlo,hhi⟩
+      · rw [hu6]; obtain ⟨n₀,_,h₀⟩ := fund6 _ hlo (by omega); exact ⟨n₀,h₀⟩
+      · rw [hu5]; obtain ⟨n₀,_,h₀⟩ := fund5 G.totalDegree (by omega) (by omega); exact ⟨n₀,h₀⟩
+    obtain ⟨n₀,rule₀,gr₀,hp⟩ := hmeta
     have hh : Rich fam jets R G (income G.totalDegree (Raw.index G)) := ⟨he.toAtom,he.full,hi⟩
     refine halt ⟨G,hh,⟨Or.inl hn,by omega⟩,?_,hp.sound⟩
     intro hfive
@@ -85,9 +90,13 @@ theorem settle (src : Source ρ fam R E) (fit : Fits fam 132078)
     rw [decide_eq_false (by omega : ¬G.totalDegree ≤ 14),heq] at hgr
     obtain ⟨q⟩ := src.table
     exact hi.not_ge (hh.graph q src.seed (graph_sound hgr) (fun h => (hm h).elim))
-  obtain ⟨n,bill,rule,gr,ht⟩ := wide_funded hg
-  have hr := climbRich src fit τ h.toRich pick
-    (fun hx => g.early_bound40 hx) (fun hx => six hx) bill
+  have hmain : ∃ n, Rich fam jets R H n ∧
+      (Raw.index H=5 ∧ H.totalDegree≤14 ∨ n=income H.totalDegree (Raw.index H)) ∧
+      (Raw.index H=5 → graphI H.totalDegree (Raw.index H) n (decide (H.totalDegree≤14))) ∧
+      Below H.totalDegree (Raw.index H) (251+H.totalDegree) (109+Raw.index H) (income H.totalDegree (Raw.index H)) := by
+    obtain ⟨n,bill,rule,gr,ht⟩ := wide_funded hg
+    exact ⟨n,climbRich src fit τ h.toRich pick (fun hx => g.early_bound40 hx) (fun hx => six hx) bill,rule,gr,ht⟩
+  obtain ⟨n,hr,rule,gr,ht⟩ := hmain
   obtain ⟨q⟩ := src.table
   have htall : Raw.index H = 5 → 15 ≤ H.totalDegree := by
     intro hu

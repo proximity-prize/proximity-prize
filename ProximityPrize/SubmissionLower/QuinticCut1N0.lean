@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionLower.QuinticSpectrum
 import ProximityPrize.SubmissionLower.QuinticPanel1N0
 import ProximityPrize.SubmissionLower.QuinticPanel1N1
+set_option Elab.async false
 
 namespace PackedSmallQuinticCut1N0
 

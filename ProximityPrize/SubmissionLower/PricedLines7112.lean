@@ -25,7 +25,7 @@ structure Marked72 (J : Ideal R) (G : Decoders) (w : K) (Γ : Finset K) : Prop w
   reverse : Nonconstant J 4
   small : lineN J < p7000
   samples : On G w J Γ
-  input : ∃ t h, Packet72 G w t h ∧ 1008 ≤ h ∧ h ≤ 5473 ∧ Γ ⊆ t
+  input : ∃ t h, Packet72 G w t h ∧ 1008 ≤ h ∧ h ≤ 5464 ∧ Γ ⊆ t
 theorem Marked72.nonnegative (h : Marked72 J G w Γ) :
     0 ≤ lineH J ∧ 0 ≤ lineR J := by
   constructor
@@ -221,6 +221,15 @@ variable {g : Decoders} {w : K} {t Γ : Finset K} {h : ℕ} {E : ℚ}
 variable {M G C f : ℕ} {N : Net Ω (Fin 5)} {L : Layers (value M)}
 variable {laneNo : ℕ} {i j : Bin} {p : QuotePanel} {base : Scheme}
 variable {J : Ideal R} {τ r : ℚ}
+theorem Children.bothList {ls : List Bin} (c : Children N C i j)
+    (s : Selection N G C E L f ls i j) :
+    max (c.due firstProjection E) (c.due secondProjection E) < rat 200 i.hi := by
+  apply max_lt
+  · exact s.located.payment (Or.inl rfl) s.survey.left s.survey.weights s.survey.scale
+      c.separate c.valid c.later c.nonneg c.stop
+  exact s.located.payment (Or.inr rfl) s.survey.right s.survey.weights s.survey.scale
+    c.separate c.valid c.later c.nonneg c.stop
+
 namespace Lines
 def due (P : Projection) (E τ : ℚ) (J : Ideal R) :=
   P.payment E (value 170000) τ J 0
@@ -229,7 +238,7 @@ def adjusted (J : Ideal R) (τ : ℚ) (Γ : Finset K) :=
   max 0 (((Γ.card:ℚ)-charge J τ)/scale)
 theorem value_eq : value 170000 = gap := by norm_num [value,rat,gap]
 theorem regular (hr : Ready p.sheet.law E) (hp : Packet72 g w t h)
-    (lo : 1008 ≤ h) (hi : h ≤ 5473) (hg : Γ ⊆ t)
+    (lo : 1008 ≤ h) (hi : h ≤ 5464) (hg : Γ ⊆ t)
     (hl : Line J) (hon : On g w J Γ) (ht : value 900000 ≤ τ+value 215000)
     (hf : due firstProjection E τ J ≤ rat 200 p.sheet.law.hi)
     (hb : due secondProjection E τ J ≤ rat 200 p.sheet.law.hi)
@@ -269,10 +278,9 @@ def LinePaid (g : Decoders) (w : K) (t : Finset K) (N : Net Ω (Fin 5)) (C : ℕ
     ∀ r, 0 < r → r ≤ c.hours J →
     p.sheet.law.limit r * adjusted J (c.hours J) Γ ≤ due firstProjection E (c.hours J) J
 
-theorem priced (hp : Packet72 g w t h) (lo : 1008 ≤ h) (hi : h ≤ 5473)
-    (s : Selection N G C E L f (Settlement.lane laneNo) i j) (fit : Fitted p i base E) :
+theorem pricedList {ls : List Bin} (hp : Packet72 g w t h) (lo : 1008 ≤ h) (hi : h ≤ 5464)
+    (s : Selection N G C E L f ls i j) (hh : p.sheet.law.hi = i.hi) (hr : Ready p.sheet.law E) :
     LinePaid g w t N C i j E p := by
-  obtain ⟨hh,_,_,_,_,_,hr,_⟩ := fit
   intro c J hj hd Γ hg hon ht r hr₀ hr₁
   have hc := c.valid J hj
   rw [hd] at hc
@@ -288,8 +296,14 @@ theorem priced (hp : Packet72 g w t h) (lo : 1008 ≤ h) (hi : h ≤ 5473)
     have hy := single_le_sum hnn hj
     rw [hd] at hy
     exact hy
-  obtain ⟨hf,hb⟩ := max_lt_iff.mp (c.both s)
+  obtain ⟨hf,hb⟩ := max_lt_iff.mp (c.bothList s)
   exact regular hr hp lo hi hg hl hon ht (bound _ hf) (bound _ hb) hr₀ hr₁
+
+theorem priced (hp : Packet72 g w t h) (lo : 1008 ≤ h) (hi : h ≤ 5464)
+    (s : Selection N G C E L f (Settlement.lane laneNo) i j) (fit : Fitted p i base E) :
+    LinePaid g w t N C i j E p := by
+  obtain ⟨hh,_,_,_,_,_,hr,_⟩ := fit
+  exact pricedList hp lo hi s hh hr
 end Lines
 end Iris71.Certificate.Corridor.Auction
 end

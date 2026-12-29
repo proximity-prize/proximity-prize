@@ -3,8 +3,8 @@ import ProximityPrize.SubmissionLower.RevisedCatalog
 import ProximityPrize.SubmissionLower.RibbonAxis
 import ProximityPrize.SubmissionLower.RibbonParents
 import ProximityPrize.SubmissionLower.RibbonPort
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
 
@@ -26,7 +26,7 @@ variable {P : Ideal R} {F : R} {d : ℕ} {E : ℚ} {g : Decoders} {w : K} {t : F
 variable {e : Entry} {c : Children N C i j} {a : Bounds}
 
 theorem Batch.payPlane (u : Batch c g w t E e) (s : Selection N G C E L f (Settlement.lane laneNo) i j)
-    (ok : Qualified p E height) (hh : h ≤ height) (lo : 1008 ≤ h) (hi : h ≤ 5473)
+    (ok : Qualified p E height) (hh : h ≤ height) (lo : 1008 ≤ h) (hi : h ≤ 5464)
     (pk : Packet72 g w t h) (fit : Fitted p i base E) (hM : 5411000 ≤ M)
     (hc : Edge72.Checks p.sheet.law.tax) (he : 0 ≤ e.N)
     (through : ∀ J ∈ u.nodes, P ≤ J) (pl : PlaneLaw P F d) (hy : 1 ≤ planeY F)
@@ -40,9 +40,10 @@ theorem Batch.payPlane (u : Batch c g w t E e) (s : Selection N G C E L f (Settl
   rw [hd] at hvalid
   have hp : Surface J := (hvalid.resolve_left (by simp)).2
   obtain ⟨hf,hm₀,h₁,h₂,h₃⟩ := ok
+  have hjc := jetCeiling71_mono hh
   have tune : Tuning72 p.sheet.law.phase h := ⟨lo,hi,by omega,by omega,by omega⟩
   have frame := Sheets.frame hf
-  have ht := fit.1.symm.trans_le hm₀
+  have ht : i.hi ≤ 8420 := fit.1.symm.trans_le (hm₀.trans (by decide))
   have cart := Sheets.cartesian (p:=p) s c (u.some hj) hd hp ht hM hr.1 (u.time J hj) pk tune frame
     (u.subset J hj) (u.onCurve J hj)
   have h₀ := π.reads pl.prime (through J hj pl.mem) pl.free hy
@@ -874,7 +875,7 @@ variable {P : Ideal R} {F : R} {r : Entry} {d : ℕ} {E : ℚ}
 
 structure Fence72 (r : Entry) (P : Ideal R) (E : ℚ) : Prop where
   par : Parent P true
-  size : 11 ≤ E
+  size : 10751/1000 ≤ E
   degree : r.G = E*degreeG P
   front : E*degreeI P = 4*Lines.B*(r.H-r.G/2)
   back : E*degreeJ P = 4*Lines.A*(r.J-r.G/2)
@@ -971,19 +972,19 @@ theorem AxisRoom.low (q : AxisRoom v i y) : 7 ≤ y :=
 theorem AxisRoom.prod (q : AxisRoom v i y) : v*i ≤ 29/1000*y^2 := by
   have hv : 0 ≤ v := by linarith only [q.one]
   linarith only [mul_le_mul_of_nonneg_left q.price hv,sq_nonneg (y-149/10*v),sq_nonneg y]
-theorem axis_base (hv : 1 ≤ v) (hy : 11/2*v ≤ y)
-    (hi : i ≤ 115/100*(y-11/2*v)) (hb : b ≤ 18)
+theorem axis_base (hv : 1 ≤ v) (hy : 10751/2000*v ≤ y)
+    (hi : i ≤ 1171/1000*(y-10751/2000*v)) (hb : b ≤ 18)
     (h : u*Census.scale ≤ 40*v*Census.p*(2/θ*i+b*v)+3500000000000) :
     u ≤ val 8400*(y+35)*y := by
   have hv' : 0 ≤ v := by linarith only [hv]
   have hy' : 0 ≤ y := by linarith only [hv,hy]
-  have hm : 2/θ*i+b*v ≤ 71/10*y-20*v := by
+  have hm : 2/θ*i+b*v ≤ 714/100*y-203/10*v := by
     rw [θ];linarith only [mul_le_mul_of_nonneg_right hb hv',hy,hi,hv']
   have hp := mul_le_mul_of_nonneg_left hm hv'
   norm_num [val,Certificate.rat,unit,Census.p,Census.scale] at h ⊢
-  linarith only [h,hp,sq_nonneg (71*y-400*v),hy,hv,(show (50:ℚ) ≤ 2*y^2 by nlinarith only [hv,hy])]
-theorem axis_short (hv : 1 ≤ v) (hv' : v ≤ 12) (hy : 11/2*v ≤ y)
-    (hi : i ≤ 115/100*(y-11/2*v)) (hn : 0 ≤ i) (hb : b ≤ 183/100*i) (hk : k ≤ 25)
+  linarith only [h,hp,sq_nonneg (714*y-4060*v),hy,hv,(show (50:ℚ) ≤ 2*y^2 by nlinarith only [hv,hy])]
+theorem axis_short (hv : 1 ≤ v) (hv' : v ≤ 12) (hy : 10751/2000*v ≤ y)
+    (hi : i ≤ 1171/1000*(y-10751/2000*v)) (hn : 0 ≤ i) (hb : b ≤ 183/100*i) (hk : k ≤ 25)
     (h : u*Census.scale ≤ 34*v*Census.p*(k*i+b*v)+3500000000000) :
     u ≤ val 6000000*y := by
   have hv₀ : 0 ≤ v := by linarith only [hv]
@@ -1075,8 +1076,8 @@ theorem proper (a : Fence72 r P E) (hv : dim (planeIdeal P) = 3) (p : PlaneLaw P
   have h₀ : 0 ≤ degreeG P := by linarith only [b.one]
   have h₁ := mul_le_mul_of_nonneg_right a.size h₀
   have h₂ := mul_le_mul_of_nonneg_right a.size b.front
-  have hm : 11/2*degreeG P ≤ r.H := by linarith only [hf,hg,h₁,h₂,b.front]
-  have he : degreeI P ≤ 115/100*(r.H-11/2*degreeG P) := by
+  have hm : 10751/2000*degreeG P ≤ r.H := by linarith only [hf,hg,h₁,h₂,b.front]
+  have he : degreeI P ≤ 1171/1000*(r.H-10751/2000*degreeG P) := by
     linarith only [hf,hg,h₁,h₂,b.front]
   have room' (h : 1595/100 ≤ E) : AxisRoom (degreeG P) (degreeI P) r.H := by
     have hs := mul_le_mul_of_nonneg_right h h₀
@@ -1252,7 +1253,6 @@ theorem Trail.atTick {M d h : ℕ} {i : Bin} {p : Sheet}
 theorem Bundle72.onOuter {E : ℚ} {a : Interval.Terms E} {i : Bin} {p : Sheet}
     {M : ℕ} {xx : ℕ → ℕ} {v : Bundle72} (h : v.outer M i p a.hl xx = true) :
     OuterTick M i p E xx := by
-  have h := Bundle72.outer_sound h
   intro L I w t hx H j hj
   have hit := allN_eq.mp h j (Nat.lt_succ_of_le hj)
   simp only [Bool.and_eq_true] at hit
@@ -1322,8 +1322,8 @@ theorem Register.single (reg : Register N C E i I ax row) (hp : P ∈ I) :
     fun P h => reg.parent P (hsub h),fun P h => reg.start P (hsub h),
     fun P h => reg.jet P (hsub h),fun P h => reg.first P (hsub h),fun P h => reg.second P (hsub h)⟩
 
-theorem Register.tick (reg : Register N C E i I ax row) (hp : P ∈ I) (hn : P ≠ ⊥)
-    (s : Selection N G C E L f (Settlement.lane k) i j)
+theorem Register.tick {lanes : List Iris71.Certificate.Corridor.Bin} (reg : Register N C E i I ax row) (hp : P ∈ I) (hn : P ≠ ⊥)
+    (s : Selection N G C E L f lanes i j)
     (hc : TickBook M i p.sheet a b xx) (hx : PayTable L 8192 100000000 (maxClock i xx))
     (inv : Lens.Invoices a.g I id (fun J => (row J).N))
     (hg : Gates72 a) (fg : a.g.f = 3/100) (fh : a.h.f = 303/10000)
@@ -1552,69 +1552,7 @@ theorem nextEdge {k : ℕ} {l : List Bin} {i : Bin}
   · exact h
   exact next j u
 theorem edgeBand0 : ∀ i ∈ Settlement.lane 0, Aligned 0 (venue 0 i) :=
-  nextEdge (i:=b0_0) (show Aligned 0 panel0 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_1) (show Aligned 0 panel26 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_2) (show Aligned 0 panel52 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_3) (show Aligned 0 panel78 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_4) (show Aligned 0 panel1 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_5) (show Aligned 0 panel27 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_6) (show Aligned 0 panel53 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_7) (show Aligned 0 panel79 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_8) (show Aligned 0 panel2 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_9) (show Aligned 0 panel28 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_10) (show Aligned 0 panel54 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_11) (show Aligned 0 panel80 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_12) (show Aligned 0 panel3 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_13) (show Aligned 0 panel29 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_14) (show Aligned 0 panel55 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_15) (show Aligned 0 panel81 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_16) (show Aligned 0 panel4 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_17) (show Aligned 0 panel30 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_18) (show Aligned 0 panel56 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_19) (show Aligned 0 panel82 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_20) (show Aligned 0 panel5 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_21) (show Aligned 0 panel31 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_22) (show Aligned 0 panel57 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_23) (show Aligned 0 panel83 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_24) (show Aligned 0 panel6 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_25) (show Aligned 0 panel32 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_26) (show Aligned 0 panel58 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_27) (show Aligned 0 panel84 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_28) (show Aligned 0 panel7 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_29) (show Aligned 0 panel33 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_30) (show Aligned 0 panel59 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_31) (show Aligned 0 panel85 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_32) (show Aligned 0 panel8 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_33) (show Aligned 0 panel34 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_34) (show Aligned 0 panel60 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_35) (show Aligned 0 panel86 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_36) (show Aligned 0 panel9 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_37) (show Aligned 0 panel35 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_38) (show Aligned 0 panel61 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_39) (show Aligned 0 panel87 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_40) (show Aligned 0 panel10 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_41) (show Aligned 0 panel36 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_42) (show Aligned 0 panel62 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_43) (show Aligned 0 panel88 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_44) (show Aligned 0 panel11 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_45) (show Aligned 0 panel37 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_46) (show Aligned 0 panel63 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_47) (show Aligned 0 panel89 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_48) (show Aligned 0 panel12 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_49) (show Aligned 0 panel38 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_50) (show Aligned 0 panel64 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_51) (show Aligned 0 panel90 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_52) (show Aligned 0 panel13 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_53) (show Aligned 0 panel39 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_54) (show Aligned 0 panel65 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_55) (show Aligned 0 panel91 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_56) (show Aligned 0 panel14 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_57) (show Aligned 0 panel40 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_58) (show Aligned 0 panel66 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_59) (show Aligned 0 panel92 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_60) (show Aligned 0 panel15 from ⟨rfl,by decide +kernel⟩) <|
-  nextEdge (i:=b0_61) (show Aligned 0 panel41 from ⟨rfl,by decide +kernel⟩) <|
-  (by simp)
+  fun _ h => by simp [Settlement.lane] at h
 theorem edgeBand1 : ∀ i ∈ Settlement.lane 1, Aligned 1 (venue 1 i) :=
   nextEdge (i:=b1_0) (show Aligned 1 panel67 from ⟨rfl,by decide +kernel⟩) <|
   nextEdge (i:=b1_1) (show Aligned 1 panel93 from ⟨rfl,by decide +kernel⟩) <|
@@ -1742,7 +1680,7 @@ def factor72 : ℕ → ℕ
   | 1 => 16374
   | 2 => 17484
   | 3 => 16095
-  | _ => 11070
+  | _ => 10751
 
 theorem prices {k : ℕ} (hk : k ≤ 4) {i : Bin} (hi : i ∈ Settlement.lane k) :
     (desk k).ok (venue k i).sheet.book (factor72 k) = true := by

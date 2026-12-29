@@ -1,4 +1,3 @@
--- Scalar list estimates adapted from the Koala 71.00, 71.01 and 71.08 proofs.
 import Mathlib.RingTheory.MvPolynomial.Localization
 import Mathlib.RingTheory.Localization.Ideal
 import ProximityPrize.SubmissionLower.Arc024
@@ -6,8 +5,9 @@ import Mathlib.Algebra.Polynomial.Homogenize
 import Mathlib.FieldTheory.RatFunc.IntermediateField
 import Mathlib.Algebra.Polynomial.Degree.SmallDegree
 import ProximityPrize.SubmissionLower.Scalar023
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
+-- Scalar list estimates adapted from the Koala 71.00, 71.01 and 71.08 proofs.
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
@@ -202,12 +202,61 @@ theorem index_factor (hr : R ≠ 0) (h : H ∣ R) : index H ≤ index R := by
   rw [index_mul (left_ne_zero_of_mul hr) (right_ne_zero_of_mul hr)]
   exact Nat.le_add_right ..
 
+def band (i : Coord) : ℕ := if i.val < 2 then 3 else 2
+
+theorem band_eq (x : Coord →₀ ℕ) :
+    Finsupp.weight band x + x 2 + x 3 = 3*x.degree := by
+  rw [Aster71.Contact.deg_eq]
+  simp [Finsupp.weight_eq_sum,Fin.sum_univ_succ,smul_eq_mul,band]
+  <;> omega
+
+def bandMax (H : MvPolynomial Coord (Polynomial k)) := weightedTotalDegree band H
+
+theorem band_mul (hf : F ≠ 0) (hg : G ≠ 0) : bandMax (F*G) = bandMax F + bandMax G := by
+  let L := FractionRing (Polynomial k)
+  let φ := MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) L)
+  have he (T : MvPolynomial Coord (Polynomial k)) : weightedTotalDegree band (φ T) = bandMax T := by
+    unfold bandMax weightedTotalDegree φ
+    rw [base_support]
+  rw [←he,map_mul,weight_mul _ (base_ne hf) (base_ne hg)]
+  exact congrArg₂ Nat.add (he F) (he G)
+
+theorem band_restrict (hr : R ≠ 0) (hb : bandMax R ≤ 282) (h : D*H ∣ R)
+    (hd : 9 ≤ D.totalDegree) (hw : index D ≤ 4) (hu : H.totalDegree=86)
+    (h3 : 3 ∉ (toE H).vars) : 2 ∈ (toE H).vars := by
+  by_contra h2
+  obtain ⟨Q,rfl⟩ := h
+  have hm := left_ne_zero_of_mul hr
+  have hn := left_ne_zero_of_mul hm
+  have hp := right_ne_zero_of_mul hm
+  rw [band_mul hm (right_ne_zero_of_mul hr),band_mul hn hp] at hb
+  obtain ⟨x,hx,hxd⟩ := D.support.exists_mem_eq_sup (support_nonempty.mpr hn) Finsupp.degree
+  obtain ⟨y,hy,hyd⟩ := H.support.exists_mem_eq_sup (support_nonempty.mpr hp) Finsupp.degree
+  change D.totalDegree = x.degree at hxd
+  change H.totalDegree = y.degree at hyd
+  have hi : Aster71.Contact.ord x ≤ 4 :=
+    (show Aster71.Contact.ord x ≤ index D from
+      Finset.le_sup (f:=Finsupp.weight Fin.val) hx).trans hw
+  rw [Aster71.Contact.ord_eq] at hi
+  have hy' : y ∈ (toE H).support := by rw [base_support];exact hy
+  have ht (j : Coord) (hj : j ∉ (toE H).vars) : y j = 0 := by
+    by_contra hh
+    exact hj ((mem_vars_iff_mem_support j).mpr ⟨y,hy',Finsupp.mem_support_iff.mpr hh⟩)
+  have hx' : Finsupp.weight band x ≤ bandMax D := Finset.le_sup (f:=Finsupp.weight band) hx
+  have hy'' : Finsupp.weight band y ≤ bandMax H := Finset.le_sup (f:=Finsupp.weight band) hy
+  have := band_eq x
+  have hb' := band_eq y
+  have hn2 := ht 2 h2
+  have hn3 := ht 3 h3
+  omega
+
 structure Seed (f : Family) (y : K → Coord → E)
     (R : MvPolynomial Coord (Polynomial k)) : Prop where
   ne : R ≠ 0
-  degree : R.totalDegree ≤ 92
-  order : index R ≤ 39
-  height : altitude 131071 R < 68*178344
+  degree : R.totalDegree ≤ 95
+  banded : bandMax R ≤ 282
+  order : index R ≤ 38
+  height : altitude 131071 R < 70*178334
   vanishes : ∀ z ∈ f.labels,eval (y z) (toE R) = 0
   count : 24720000000000000 = f.labels.card
 
@@ -228,16 +277,16 @@ theorem degree_pos : 0 < H.totalDegree := by
 theorem typeCap : TypeCap (toE H) H.totalDegree (index H) :=
   ⟨local_prime h.prime h.degree_pos,base_degree _,base_index _⟩
 
-theorem short_height (hr : Seed f y R) : altitude 131071 H < 68*178344 :=
+theorem short_height (hr : Seed f y R) : altitude 131071 H < 70*178334 :=
   (altitude_factors _ hr.ne h.divides).trans_lt hr.height
 
-theorem box (hr : Seed f y R) : PolyBox k (68*178344) (toE H) :=
+theorem box (hr : Seed f y R) : PolyBox k (70*178334) (toE H) :=
   polyBox_map (altitude_iff.mp (h.short_height hr).le)
 
-theorem degree (hr : Seed f y R) : H.totalDegree ≤ 92 :=
+theorem degree (hr : Seed f y R) : H.totalDegree ≤ 95 :=
   (degree_factor hr.ne h.divides).trans hr.degree
 
-theorem bound (hr : Seed f y R) : index H ≤ 39 :=
+theorem bound (hr : Seed f y R) : index H ≤ 38 :=
   (index_factor hr.ne h.divides).trans hr.order
 
 theorem short (hr : Seed f y R) : ShortEq k (toE H) :=
@@ -441,7 +490,7 @@ structure Excess (f : Family) (y : K → Coord → E)
   large : W.price (index H) < (sites f y D H).card
 
 theorem Seed.search (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
-    (hl : 92 + W.price (39-index D) < (rest f y D).card) :
+    (hl : 95 + W.price (38-index D) < (rest f y D).card) :
     ∃ H, Excess f y R D H W := by
   obtain ⟨F,rfl⟩ := hd
   have hn := h.ne
@@ -455,7 +504,7 @@ theorem Seed.search (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
   have hb := (degree_factor hn (dvd_mul_left F D)).trans h.degree
   have hi := h.order
   rw [index_mul (left_ne_zero_of_mul hn) ht] at hi
-  have hu := W.price_mono (show index F ≤ 39-index D by omega)
+  have hu := W.price_mono (show index F ≤ 38-index D by omega)
   by_contra! hh
   have ht' : ∀ H,Atom F H → (locus y (rest f y D) H).card ≤ W.price (index H) := by
     intro H hH
@@ -525,9 +574,12 @@ theorem focus (g : Concrete k f y) (hr : Seed f y R) (hw : W.Checked)
   have hu := hd.prior.index
   rw [base_degree] at hb
   rw [base_index] at hu
+  have guard : W.r=9 → index H=34 → H.totalDegree=86 → 3 ∉ (toE H).vars → 2 ∈ (toE H).vars := by
+    intro hr₀ hu₀ he h3
+    exact band_restrict hr.ne hr.banded h.joint (by omega) (by omega) he h3
   obtain ⟨hf,_,hl⟩ := hw.focus g h.incidence hd.prior
     (fun _ hx => (site_mem.mp hx).1.2) h.positive (by omega) (by omega)
-    (h.toAtom.box hr) (by decide) h.large.le
+    (h.toAtom.box hr) (by decide) h.large.le guard
   have he := sites_subset f y D H
   exact ⟨⟨h.toAtom,⟨⟨h.typeCap,filter_subset _ _,hf.nonempty.mono he,
     fun _ hz => (mem_filter.mp hz).2⟩,hf.active,hf.small⟩,
@@ -579,7 +631,7 @@ variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
 def target : ℕ := 24720000000000000
 
 theorem Seed.retry (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
-    (hl : (hits f y D).card + 92 + W.price (39-index D) < target) :
+    (hl : (hits f y D).card + 95 + W.price (38-index D) < target) :
     ∃ H, Excess f y R D H W := by
   apply h.search g hd
   have he := sum_rest f y D
@@ -609,7 +661,7 @@ theorem Seed.retry_two {V : Trial}
     (hr : Seed f y R) (g : Setup f y)
     (h : Excess f y R D H W) (hD : Rich f y R D n)
     (hl : (hits f y D).card ≤ i) (hh : (hits f y H).card ≤ j)
-    (he : i+j+92+V.price (39-index D-index H) < target) :
+    (he : i+j+95+V.price (38-index D-index H) < target) :
     ∃ G,Excess f y R (D*H) G V := by
   apply hr.retry g h.joint
   rw [hits,locus_mul,index_mul hD.prime.ne_zero h.prime.ne_zero,←Nat.sub_sub]

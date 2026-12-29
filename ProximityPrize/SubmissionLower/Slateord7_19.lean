@@ -49,7 +49,7 @@ theorem Trace.wide_trim [CharP E 2130706433]
     (he : Speeds B₀ l s v₀) (hι : ι = (lifted E).comp κ₀) (hd' : NaturalDeriv k d)
     (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
     (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
-    (hmax : r.surface ≤ 75084) (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
+    (hmax : r.surface ≤ 75122) (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
     (hs : v₀ ≤ s) (hv : 25 ≤ v₀) (hs' : s ≤ 456)
     (hh : Heavy B₀ G T j₀ s v₀ l ((r.c+1:ℚ)/l) 49000)
     (hU : Prime U) (hU' : U ∈ G) (hi : 3 ∈ U.vars)
@@ -61,7 +61,7 @@ theorem Trace.wide_trim [CharP E 2130706433]
     (hLaw : Law R 3 b₀ w₁) (hw' : 2*(w₁-3)+1 ≤ v₀)
     (hRk : ShortEq k R) (hUk : ShortEq k U) (hVk : ShortEq k V) :
     Cap (load G T j₀ (fun _ => 1)) 2 (((Trace.cash v₀ cut)/(l:ℚ)^2)*coeff (B₀.chart E) G 2) := by
-  have hc : r.c+1 ≤ 117445 := by have := hr.tight;omega
+  have hc : r.c+1 ≤ 117485 := by have := hr.tight;omega
   have h₁ : (scalarMotion d R).Small B₀.S s := by
     rw [he.first];exact hLaw.first he.ordinary hb
   have h₂ : (scalarMotion d R).Small B₀.T v₀ := by

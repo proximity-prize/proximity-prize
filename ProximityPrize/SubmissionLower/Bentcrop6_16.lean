@@ -1,7 +1,7 @@
 -- ArcTables
 import ProximityPrize.SubmissionLower.Arc178
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -295,10 +295,9 @@ theorem read_left (A B : Polynomial R) (v : Fin k → R) (h : A.natDegree+k ≤ 
     have hh : v = 0 := Subsingleton.elim _ _
     simp [hh,leftPoly]
   unfold leftPoly
-  have hE : (shifts A B a b k *ᵥ v) ∘ Sum.inl = toFn a (A*Polynomial.ofFn k v) := by
-    funext i
-    exact row_sum A i v
-  rw [hE]
+  change Polynomial.ofFn a ((Matrix.of fun i : Fin a => fun j : Fin k =>
+    (A * Polynomial.X^(j:ℕ)).coeff i) *ᵥ v) = _
+  rw [shifted_product]
   apply ofFn_comp_toFn_eq_id_of_natDegree_lt
   exact natDegree_mul_le.trans_lt (lt_of_lt_of_le
     (Nat.add_lt_add_left (ofFn_natDegree_lt (by omega) v) _) h)
@@ -310,10 +309,9 @@ theorem read_right (A B : Polynomial R) (v : Fin k → R) (h : B.natDegree+k ≤
     have hh : v = 0 := Subsingleton.elim _ _
     simp [hh,rightPoly]
   unfold rightPoly
-  have hE : (shifts A B a b k *ᵥ v) ∘ Sum.inr = toFn b (B*Polynomial.ofFn k v) := by
-    funext i
-    exact row_sum B i v
-  rw [hE]
+  change Polynomial.ofFn b ((Matrix.of fun i : Fin b => fun j : Fin k =>
+    (B * Polynomial.X^(j:ℕ)).coeff i) *ᵥ v) = _
+  rw [shifted_product]
   apply ofFn_comp_toFn_eq_id_of_natDegree_lt
   exact natDegree_mul_le.trans_lt (lt_of_lt_of_le
     (Nat.add_lt_add_left (ofFn_natDegree_lt (by omega) v) _) h)

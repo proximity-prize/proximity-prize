@@ -4,6 +4,7 @@ import ProximityPrize.SubmissionLower.DoubleRowThree
 import ProximityPrize.SubmissionLower.DoubleStrip
 import ProximityPrize.SubmissionLower.Slateord7_9
 set_option Elab.async false
+set_option linter.all false
 
 
 set_option autoImplicit false

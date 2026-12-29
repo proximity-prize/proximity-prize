@@ -31,8 +31,8 @@ theorem Regular.loss_eq (q : Regular N C i j g w Γ Δ cut) (J : Ideal R) :
   rw [Lines.charge,clock_eq]
   rfl
 
-def Regular.batch (q : Regular N C i j g w Γ Δ cut)
-    (s : Selection N G C E L f (lane k) i j) (hp : P ∈ sponsors N C i Δ cut) :
+def Regular.batch {lanes : List Bin} (q : Regular N C i j g w Γ Δ cut)
+    (s : Selection N G C E L f lanes i j) (hp : P ∈ sponsors N C i Δ cut) :
     Batch q.children g w Γ E (postedRow N C i D Δ cut P) where
   nodes := mine (kids Δ cut) (seating N C i) P
   some := fun _ hx => (mem_filter.mp hx).1

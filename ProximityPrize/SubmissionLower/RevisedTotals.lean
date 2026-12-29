@@ -25,8 +25,8 @@ open Ruling.Tuned
 variable {h : ℕ}
 
 theorem fixed_rate (x y : ℚ) (hx : 0 ≤ x) (hl : x < 93/10) (hy : 95/100 ≤ y) :
-    trimRate 84024 * x^3 ≤ y * (1/20 * (444/100*x)) * Settlement.scale := by
-  have h : 0 ≤ trimRate 84024 := by norm_num [trimRate,Dual.V]
+    trimRate 84044 * x^3 ≤ y * (1/20 * (444/100*x)) * Settlement.scale := by
+  have h : 0 ≤ trimRate 84044 := by norm_num [trimRate,Dual.V]
   have h₁ := mul_le_mul_of_nonneg_left
     (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hx hl.le 2) hx) h
   have h₂ := mul_le_mul_of_nonneg_right hy hx

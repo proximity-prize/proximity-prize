@@ -39,9 +39,9 @@ variable {T : Finset K} {j₀ : K → Coord → E} {B₀ : Box Coord} {v₀ : �
 variable {U V : MvPolynomial Coord E}
 
 namespace Trace
-def pulse (v : ℕ) := if 181 ≤ v then 77742 else if 175 ≤ v then 77824 else if 165 ≤ v then 78066 else if 97 ≤ v then 80130 else if 55 ≤ v then 83839 else 91459
+def pulse (v : ℕ) := if 181 ≤ v then 77826 else if 175 ≤ v then 77908 else if 165 ≤ v then 78150 else if 97 ≤ v then 80214 else if 55 ≤ v then 83923 else 91543
 def bound (v : ℕ) := if 181 ≤ v then 13180 else if 175 ≤ v then 12780 else if 165 ≤ v then 11720 else if 97 ≤ v then 6870 else if 55 ≤ v then 3940 else 2100
-theorem base_pulse (v : ℕ) : 77250 ≤ pulse v ∧ pulse v ≤ 91459 := by
+theorem base_pulse (v : ℕ) : 77250 ≤ pulse v ∧ pulse v ≤ 91543 := by
   unfold pulse
   split_ifs <;> omega
 
@@ -85,13 +85,13 @@ theorem use_pulse {v : ℕ} {a b : ℚ} (hv : 25 ≤ v) (he : b ≤ (bound v:ℚ
   exact Or.inr (Or.inr ⟨hv,by decide,by simpa using he⟩)
 
 theorem degree_budget {v : ℕ} :
-    75084*456 ≤ (pulse v-75084)*bound v := by
+    75122*456 ≤ (pulse v-75122)*bound v := by
   unfold pulse bound
   split_ifs <;> decide
 /-- The residual plane after fixing the degree-nine factor has slope at most 164.
 The determinant charge can use this smaller degree. -/
-def slim (s v : ℕ) := if s ≤ 164 ∧ 55 ≤ v ∧ v < 97 then 78270 else pulse v
-theorem slim_base (s v : ℕ) : 77250 ≤ slim s v ∧ slim s v ≤ 91459 := by
+def slim (s v : ℕ) := if s ≤ 170 ∧ 55 ≤ v ∧ v < 97 then 78420 else pulse v
+theorem slim_base (s v : ℕ) : 77250 ≤ slim s v ∧ slim s v ≤ 91543 := by
   unfold slim
   split
   · decide
@@ -105,7 +105,7 @@ theorem slim_span {s v : ℕ} {a b : ℚ} (hv : 25 ≤ v) (he : b ≤ (bound v:�
     rw [hu] at he
     exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨h.2.1,by decide,by simpa using he⟩))))
   exact use_pulse hv he
-theorem slim_budget {s v : ℕ} (hs : s ≤ 456) : 75084*s ≤ (slim s v-75084)*bound v := by
+theorem slim_budget {s v : ℕ} (hs : s ≤ 456) : 75122*s ≤ (slim s v-75122)*bound v := by
   unfold slim
   split
   · have hu : bound v = 3940 := by unfold bound;split_ifs <;> omega
@@ -119,9 +119,9 @@ theorem Trace.long_fit [CharP E 2130706433] {c₀ : ℕ} (h : Trace B₀ D T j�
     {i : Coord} (hjet : JetData f ι u d j₀ T i n) (h₀ : M.value = 0)
     (hreg : ∀ z ∈ T, M.Regular d (j₀ z))
     (h₁ : M.Small B₀.S s) (h₂ : M.Small B₀.T v₀)
-    (hr : r.Valid b.d) (hn : 2*r.x ≤ n) (hmax : r.surface ≤ 75084)
-    (hs : v₀ ≤ s) (hv : 25 ≤ v₀) (hq : 77250 ≤ c₀ ∧ c₀ ≤ 91459)
-    (hs' : 75084*s ≤ (c₀-75084)*bound v₀)
+    (hr : r.Valid b.d) (hn : 2*r.x ≤ n) (hmax : r.surface ≤ 75122)
+    (hs : v₀ ≤ s) (hv : 25 ≤ v₀) (hq : 77250 ≤ c₀ ∧ c₀ ≤ 91543)
+    (hs' : 75122*s ≤ (c₀-75122)*bound v₀)
     (hspan : ∀ a b : ℚ, b ≤ (bound v₀:ℚ)*a → SpanFits v₀ c₀ a b) (hl : l ≤ 49584)
     (hp : G.IsPrime) (hd : dim G = 2) (hgd : affineDegree G ≤ 1982000) (hle : G ≤ D)
     (ht : Tangent (M.differential d) G)
@@ -137,23 +137,23 @@ theorem Trace.long_fit [CharP E 2130706433] {c₀ : ℕ} (h : Trace B₀ D T j�
     ⟨h₁.check _ _ _ _ h' hn,h₂.check _ _ _ _ h' hn⟩
   have hc := Motion.controlled h₁ h₂ hreg
   have hc' := hr.charges.1
-  generalize hδ : (18768:ℕ) = δ at hc' hb
+  generalize hδ : (18778:ℕ) = δ at hc' hb
   let t := r.x-δ
   have ht' : 0 < t := by unfold t;omega
 
-  have hlen : (c₀-75084)*t < 2130706433 := by
+  have hlen : (c₀-75122)*t < 2130706433 := by
     have ht₀ : t ≤ 37236 := by unfold t;omega
-    exact lt_of_le_of_lt (Nat.mul_le_mul (show c₀-75084 ≤ 17000 by omega) ht₀) (by decide)
-  have hw : r.wt b.d ≤ 75084*t :=
+    exact lt_of_le_of_lt (Nat.mul_le_mul (show c₀-75122 ≤ 17000 by omega) ht₀) (by decide)
+  have hw : r.wt b.d ≤ 75122*t :=
     hc'.le.trans (Nat.mul_le_mul_right t hmax)
-  have hstill : Still (M.differential d) D ((c₀-75084)*t) H :=
+  have hstill : Still (M.differential d) D ((c₀-75122)*t) H :=
     h.still hfee ht' (by
-      have he : 75084*t+(c₀-75084)*t=t*c₀ := by
-        rw [← Nat.add_mul,Nat.add_sub_of_le (show 75084 ≤ c₀ by omega),Nat.mul_comm]
+      have he : 75122*t+(c₀-75122)*t=t*c₀ := by
+        rw [← Nat.add_mul,Nat.add_sub_of_le (show 75122 ≤ c₀ by omega),Nat.mul_comm]
       rw [←he]
       exact Nat.add_le_add_right hw _) (hjet.check hreg h₀ b hδ (by omega) hn)
       (fun z hz => Tangent.thickened (hreg z hz).velocity _) hc.deriv
-  have htotal : 0 < (c₀-75084)*t := Nat.mul_pos (by omega) ht'
+  have htotal : 0 < (c₀-75122)*t := Nat.mul_pos (by omega) ht'
   refine ⟨by simpa using hstill 0 htotal,?_⟩
   by_cases hz : affineDegree D ≤ 40000
   · exact h.tangent_lower hc hz (hv.trans hs) hv (by omega) (by omega) hjet.values
@@ -161,17 +161,17 @@ theorem Trace.long_fit [CharP E 2130706433] {c₀ : ℕ} (h : Trace B₀ D T j�
   · exact h.tangent_wide hc hp hd hle ht hU hU' hU'' hdeg hR hR' hgd
       (le_of_not_ge hz) (hspan _ _ hmid) hs
   refine trace_tangent hp hd hle h.prime h.dim_eq ht hcheck hstill hlen ?_
-  have hcost : H.totalDegree ≤ (c₀-75084)*t*bound v₀ := by
+  have hcost : H.totalDegree ≤ (c₀-75122)*t*bound v₀ := by
     have hh := hfee.first
     rw [h.speeds.first] at hh
     exact (total_of_cap hh).trans ((Nat.mul_le_mul_right s hw).trans (by
       have hbudget := Nat.mul_le_mul_right t hs'
-      rw [Nat.mul_right_comm 75084 s, Nat.mul_right_comm (c₀-75084) (bound v₀)] at hbudget
+      rw [Nat.mul_right_comm 75122 s, Nat.mul_right_comm (c₀-75122) (bound v₀)] at hbudget
       exact hbudget))
   calc
-    _ ≤ (((c₀-75084)*t*bound v₀:ℕ):ℚ)*affineDegree G :=
+    _ ≤ (((c₀-75122)*t*bound v₀:ℕ):ℚ)*affineDegree G :=
       mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hcost) (affineDegree_nonneg _)
-    _ = (((c₀-75084)*t:ℕ):ℚ)*((bound v₀:ℚ)*affineDegree G) := by push_cast;ring
+    _ = (((c₀-75122)*t:ℕ):ℚ)*((bound v₀:ℚ)*affineDegree G) := by push_cast;ring
     _ < _ := mul_lt_mul_of_pos_left (lt_of_not_ge hmid) (by exact_mod_cast htotal)
 
 open Trace in
@@ -179,7 +179,7 @@ theorem Trace.wide_long [CharP E 2130706433] (h : Trace B₀ D T j₀ l s v₀ (
     {i : Coord} (hjet : JetData f ι u d j₀ T i n) (h₀ : M.value = 0)
     (hreg : ∀ z ∈ T, M.Regular d (j₀ z))
     (h₁ : M.Small B₀.S s) (h₂ : M.Small B₀.T v₀)
-    (hr : r.Valid b.d) (hn : 2*r.x ≤ n) (hmax : r.surface ≤ 75084)
+    (hr : r.Valid b.d) (hn : 2*r.x ≤ n) (hmax : r.surface ≤ 75122)
     (hs : v₀ ≤ s) (hv : 25 ≤ v₀) (hs' : s ≤ 456) (hl : l ≤ 49584)
     (hp : G.IsPrime) (hd : dim G = 2) (hgd : affineDegree G ≤ 1982000) (hle : G ≤ D)
     (ht : Tangent (M.differential d) G)
@@ -197,7 +197,7 @@ theorem Trace.slim_long [CharP E 2130706433] (h : Trace B₀ D T j₀ l s v₀ (
     {i : Coord} (hjet : JetData f ι u d j₀ T i n) (h₀ : M.value = 0)
     (hreg : ∀ z ∈ T, M.Regular d (j₀ z))
     (h₁ : M.Small B₀.S s) (h₂ : M.Small B₀.T v₀)
-    (hr : r.Valid b.d) (hn : 2*r.x ≤ n) (hmax : r.surface ≤ 75084)
+    (hr : r.Valid b.d) (hn : 2*r.x ≤ n) (hmax : r.surface ≤ 75122)
     (hs : v₀ ≤ s) (hv : 25 ≤ v₀) (hs' : s ≤ 456) (hl : l ≤ 49584)
     (hp : G.IsPrime) (hd : dim G = 2) (hgd : affineDegree G ≤ 1982000) (hle : G ≤ D)
     (ht : Tangent (M.differential d) G)

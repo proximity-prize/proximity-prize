@@ -1,7 +1,7 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.RevisedSky070
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
@@ -26,7 +26,7 @@ variable {A : I → Frame} {P : Panel} {q : I → ℕ}
 def Sparse (A : I → Frame) (f : K → Polynomial L) (Γ : Finset K) (q : I → ℕ) (E : ℕ) :=
   ∀ i, 4 ≤ q i → (Γ.filter fun z => ¬(A i).hit (f z) (label z)).card ≤ 2*E
 theorem discard (h : Sparse A f Γ q E) :
-    (bad₄ rack.μ A (bump q) f Γ).card ≤ 3000*E := by
+    (bad₄ rack.μ A (bump q) f Γ).card ≤ 3200*E := by
   let R (z : K) (i : I) := 5 ≤ bump q i ∧ ¬(A i).hit (f z) (label z)
   have hb (i : I) : (Γ.filter fun z => R z i).card ≤
       if 5 ≤ bump q i then 2*E else 0 := by
@@ -39,7 +39,7 @@ theorem discard (h : Sparse A f Γ q E) :
   have hd := hc.trans (Nat.mul_le_mul_right _ (cnt_le ..))
   simp only [rack,sites] at hd ⊢
   omega
-theorem result_safe : (10000+89000*(rack.jet-1))*(rack.s+rack.w)+10000*3500 ≤
+theorem result_safe : (10000+89000*(rack.jet-1))*(rack.s+rack.w)+10000*3700 ≤
     10000*391970 := by decide
 theorem price (hg : GridData A f Γ) (hh : Exact A P q) (hi : Irreducible P)
     (hu : jdeg P = 4) (hv : degreeOf 1 P = 1) (he : degreeOf 3 P ≤ E)
@@ -55,7 +55,7 @@ theorem price (hg : GridData A f Γ) (hh : Exact A P q) (hi : Irreducible P)
     card_filter_add_card_filter_not _
   have hm' := budget rack rack_safe rack_match rack_extra rack_fits hq hl
     (cnt_le ..) hE he (quartic_ht hu) ha hb
-  have hδ : D + (bad₄ rack.μ A (bump q) f Γ).card ≤ 3500*E :=
+  have hδ : D + (bad₄ rack.μ A (bump q) f Γ).card ≤ 3700*E :=
     (Nat.add_le_add hd (discard hm)).trans (by omega)
   rw [← hs,← add_assoc]
   have hr := rate (R := Δ.card) hE rack_safe.2.2.2.2.2.1 result_safe hδ

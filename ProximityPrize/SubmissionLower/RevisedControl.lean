@@ -85,8 +85,8 @@ variable {i j : Bin} {A P : Ideal R} {E : ℚ} {D : Certificate.Interval.Terms E
 
 open Iris71.Dual
 /-- Each nonempty group of children is paid by the height of its common parent. -/
-theorem Regular.control (q : Regular N C i j g w Γ Δ cut)
-    (s : Selection N G C E L f (lane k) i j)
+theorem Regular.control {lanes : List Bin} (q : Regular N C i j g w Γ Δ cut)
+    (s : Selection N G C E L f lanes i j)
     (hp : P ∈ sponsors N C i Δ cut) (hne : P ≠ ⊥) {price : ℚ}
     (side : price ≤ Lines.V*E) :
     price * (postedRow N C i D Δ cut P).Q ≤ (postedRow N C i D Δ cut P).H := by

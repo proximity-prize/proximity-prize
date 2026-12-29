@@ -14,9 +14,9 @@ class Mode where
   tip : ℕ
   low : 910 ≤ start
   long : 40000 ≤ tip
-  small : shift ≤ 50
+  small : shift ≤ 72
 variable [band : Mode]
-def principal (l : ℕ) := 779906530890254092*l-238583992507167396988
+def principal (l : ℕ) := 779906530890254092*l-248462289280723160188
 def opening := band.start+band.shift
 def baseCost := opening*15246162770275635472368
 noncomputable def density (_h a b : ℕ) : ℚ :=
@@ -46,16 +46,16 @@ open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orb
 
 
 def Site (g : Decoders) (w : K) (t : Finset K) (h : ℕ) : Prop :=
-  Packet72 g w t (h+band.shift) ∧ 970 ≤ h+band.shift ∧ h+band.shift ≤ 5473 ∧
+  Packet72 g w t (h+band.shift) ∧ 1008 ≤ h+band.shift ∧ h+band.shift ≤ 5464 ∧
     band.start ≤ h ∧ 2*(h+band.shift) ≤ 3*h ∧
     Atlas71.Lift.HasMixedLift g w t (h+band.shift) (band.tip+h) (3*h)
 def liftSpace (g : Decoders) (w : K) (t : Finset K) (h A B i : ℕ) : System :=
   Atlas71.Physical.Mixed.bundle g w t A B 88021 28892 (band.tip+h) (3*h) (3*h) i
-def rayRadius (h d m : ℕ) : ℚ := (9950+band.shift+h)*d / ((129/1000)*p7000*m:ℚ)
+def rayRadius (h d m : ℕ) : ℚ := (9950+quoteHeight71 (h+band.shift))*d / ((129/1000)*p7000*m:ℚ)
 def WideValue : Prop :=
   ∀ {g : Decoders} {w : K} {t Γ : Finset K} {h d e m : ℕ}
     {f : MvPolynomial (Fin 2) Ω},
-  Site g w t h → 910 ≤ h → h ≤ 5473 → Γ ⊆ t →
+  Site g w t h → 910 ≤ h → h ≤ 5464 → Γ ⊆ t →
   0 < m → rayRadius h d m < 1 → f ≠ 0 → degreeOf 0 f ≤ e → degreeOf 1 f ≤ d →
   (∀ z ∈ Γ, f ∈ thick ![point g w z 3,point g w z 0] m) →
   (Γ.card:ℚ)*m^2 ≤ cost (rayRadius h d m)*d*e + (e+(d:ℚ))*m
@@ -75,7 +75,7 @@ structure Fits (r : Tangent) (q : Tray) (h : ℕ) : Prop where
   first : q.a*(q.y*q.A+28892+(2*q.y-1)*14446) < p7000
   second : q.b*q.B < p7000
   Lpos : 0 < r.L
-  Lbound : (9950+band.shift+h:ℚ) ≤ r.L*((129/1000)*p7000)
+  Lbound : (9950+quoteHeight71 (h+band.shift):ℚ) ≤ r.L*((129/1000)*p7000)
   ebound : (band.tip+h:ℚ) ≤ r.e*(3*h)
   α : 0 ≤ r.α
   β : 0 < r.β
@@ -97,7 +97,7 @@ def envelope (r : Tangent) (q : Tray) (i j τ : ℕ) : ℚ :=
 def OrderPrice : Prop :=
   ∀ {g : Decoders} {s : K} {t Γ : Finset K} {h n i A B d : ℕ}
     {P : Ideal R} {F Q : R} {G : Root F} {H : Raw} {r : Tangent},
-    Site g s t h → 910 ≤ h → h ≤ 5473 → Γ ⊆ t →
+    Site g s t h → 910 ≤ h → h ≤ 5464 → Γ ⊆ t →
     PlaneLaw P F d → InGraph P F H → Law F (jetH H) (topH H) (botH H) G →
     Fits r (tray F A B) h →
     (∀ z ∈ Γ, Regular F (jetH H) (botH H) (point g s z)) →
@@ -107,10 +107,10 @@ def OrderPrice : Prop :=
 def BadPrice : Prop :=
   ∀ {g : Decoders} {s : K} {t Γ : Finset K} {h d : ℕ}
     {P : Ideal R} {F : R} {G : Root F} {H : Raw} {L : ℚ},
-    Site g s t h → 910 ≤ h → h ≤ 5473 → Γ ⊆ t →
+    Site g s t h → 910 ≤ h → h ≤ 5464 → Γ ⊆ t →
     PlaneLaw P F d → InGraph P F H → Law F (jetH H) (topH H) (botH H) G →
     TwoLight P → On g s P Γ → (∀ z ∈ Γ, ¬Regular F (jetH H) (botH H) (point g s z)) →
-    6*planeY F*planeA F < p7000 → (9950+band.shift+h:ℚ) ≤ L*((129/1000)*p7000) →
+    6*planeY F*planeA F < p7000 → (9950+quoteHeight71 (h+band.shift):ℚ) ≤ L*((129/1000)*p7000) →
     L*badDegree (planeX F) (planeY F) < 1 →
     let m : ℚ := badDegree (planeX F) (planeY F)
     let k : ℚ := badHeight (planeY F) (planeA F) (planeB F)
@@ -205,7 +205,7 @@ open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orb
 variable {g : Decoders} {s : K} {t Γ : Finset K} {h m : ℕ}
 variable {H : Raw} {r : Tangent}
 theorem radius_cap {u : ℚ} (hp : 0 < m)
-    (hu : (9950+band.shift+h:ℚ) ≤ u*((129/1000)*p7000)) :
+    (hu : (9950+quoteHeight71 (h+band.shift):ℚ) ≤ u*((129/1000)*p7000)) :
     rayRadius h d m ≤ u*d/m := by
   have h₀ : 0 < (129/1000:ℚ)*p7000 := by unfold p7000;norm_num
   have h₁ : 0 < (m:ℚ) := by positivity
@@ -243,7 +243,7 @@ open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry MvPolynomial
 open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 def SupplyPrice7101 : Prop :=
   ∀ {g : Decoders} {w : K} {t : Finset K} {h A B : ℕ},
-  Site g w t h → 910 ≤ h → h ≤ 5473 → 0 < A → A < p7000 → 0 < B → B < p7000 →
+  Site g w t h → 910 ≤ h → h ≤ 5464 → 0 < A → A < p7000 → 0 < B → B < p7000 →
   density h A B * (h*88021) * (A*B*15356474362984) ≤
    ∑ i ∈ Finset.range (Atlas71.Physical.Mixed.altitude 64485 88021 28892 (h+band.shift)), (Module.finrank Ω (liftSpace g w t h A B i) : ℚ)
 end Iris71.Geo.Radial.Sea
@@ -321,7 +321,7 @@ variable {g : Decoders} {s : K} {t Γ : Finset K} {h m : ℕ}
 variable {H : Raw} {r : Tangent}
 variable {f : MvPolynomial (Fin 2) Ω} {E b : ℕ} {v : ℚ}
 theorem Fits.measure (p : Fits r q h) (v₀ : WideValue)
-    (pk : Site g s t h) (hl : 910 ≤ h) (hh : h ≤ 5473) (hs : Γ ⊆ t)
+    (pk : Site g s t h) (hl : 910 ≤ h) (hh : h ≤ 5464) (hs : Γ ⊆ t)
     (hp : 0 < m) (hf : f ≠ 0) (he : degreeOf 0 f ≤ E) (hd : degreeOf 1 f ≤ d)
     (hc : ∀ z ∈ Γ, f ∈ thick ![point g s z 3,point g s z 0] m)
     (hb : 0 < b) (ht : r.μ*p7000*b < (Γ.card:ℚ)) (hk : (E:ℚ) ≤ p7000*b*v) :
@@ -657,7 +657,7 @@ namespace Radial
 variable [band : Sea.Mode]
 def smallCost (lo x y b : ℕ) : ℕ :=
   Quartz72.Pressure.Tiny.whole x y
-    (2130706433*(min b (if lo = 1468 then 120 else 2000))+11010+2000000*y)
+    (2130706433*(min b (if lo = 1513 then 120 else 2000))+11010+2000000*y)
 
 theorem small_mono {b B : ℕ} (lo x y : ℕ) (hb : b ≤ B) :
     smallCost lo x y b ≤ smallCost lo x y B := by
@@ -703,7 +703,8 @@ structure Cue where
   num : ℕ
   alt : Bool := false
 def scale12 : ℕ := 1000000000000
-def capL (hi : ℕ) := (9950+band.shift+hi)*1000*scale12/(129*p7000)+1
+def finalQuote71 (l : ℕ) := if l = 5464 then 5473 else quoteHeight71 l
+def capL (hi : ℕ) := (9950+finalQuote71 (hi+band.shift))*1000*scale12/(129*p7000)+1
 def Cue.slope (_u : Cue) (hi : ℕ) := capL hi
 def capE (lo : ℕ) := (band.tip+lo)*scale12/(3*lo)+1
 def Cue.tangent (u : Cue) (lo hi : ℕ) : Tangent :=
@@ -711,7 +712,7 @@ def Cue.tangent (u : Cue) (lo hi : ℕ) : Tangent :=
     rat scale12 u.c,rat scale12 u.t,rat scale12 (capE lo)⟩
 def Cue.box (u : Cue) (r : Ticket) (a b : ℕ) : Tray := ⟨r.x,r.y,a,b,u.A,u.B⟩
 def Cue.basic (u : Cue) (r : Ticket) (lo hi : ℕ) : Bool :=
-  decide (910 ≤ lo ∧ hi ≤ 5473 ∧ 0 < r.y ∧ r.y ≤ r.x ∧ 0 < r.al ∧ 0 < r.bl ∧
+  decide (910 ≤ lo ∧ hi ≤ 5464 ∧ 0 < r.y ∧ r.y ≤ r.x ∧ 0 < r.al ∧ 0 < r.bl ∧
     0 < u.A ∧ 0 < u.B ∧ 0 < u.β ∧ 6*r.y*r.ah < p7000 ∧
     r.ah * (r.y*u.A+28892+(2*r.y-1)*14446) < p7000 ∧ r.bh*u.B < p7000)
 def Cue.cubic (u : Cue) (hi : ℕ) : Bool :=
@@ -734,7 +735,7 @@ def Cue.pre (u : Cue) (r : Ticket) (lo hi : ℕ) : Bool :=
   u.basic r lo hi && u.cubic hi && u.fees r hi
 def Covered (r : Ticket) (a b : ℕ) : Prop := r.al ≤ a ∧ a ≤ r.ah ∧ r.bl ≤ b ∧ b ≤ r.bh
 def Coherent (u : Cue) (r : Ticket) (lo hi : ℕ) : Prop :=
-  910 ≤ lo ∧ hi ≤ 5473 ∧ 0 < r.y ∧ r.y ≤ r.x ∧ 0 < r.al ∧ 0 < r.bl ∧ 0 < u.A ∧ 0 < u.B ∧
+  910 ≤ lo ∧ hi ≤ 5464 ∧ 0 < r.y ∧ r.y ≤ r.x ∧ 0 < r.al ∧ 0 < r.bl ∧ 0 < u.A ∧ 0 < u.B ∧
   ∀ a b h, Covered r a b → lo ≤ h → h ≤ hi →
     Fits (u.tangent lo hi) (u.box r a b) h ∧ a*u.A < p7000 ∧ 6*r.y*a < p7000 ∧
     (let d : ℚ := badDegree r.x r.y
@@ -1971,7 +1972,7 @@ theorem layer_bin (ha : 0 < q.a*q.A) (hb : 0 < q.b*q.B) (n : ℕ) :
   exact ⟨hx,hy,by omega,by omega⟩
 def layerRank (g : Decoders) (s : K) (t : Finset K) (h : ℕ) (q : Tray) :=
   ∑ n ∈ range (Atlas71.Physical.Mixed.altitude 64485 88021 28892 (h+band.shift)), (finrank Ω (liftSpace g s t h (q.a*q.A) (q.b*q.B) n):ℚ)
-theorem layer_lower (sp : SupplyPrice7101) (pk : Site g s t h) (hl : 910 ≤ h) (hh : h ≤ 5473)
+theorem layer_lower (sp : SupplyPrice7101) (pk : Site g s t h) (hl : 910 ≤ h) (hh : h ≤ 5464)
     (ha : 0 < q.a*q.A) (ha' : q.a*q.A < p7000)
     (hb : 0 < q.b*q.B) (hb' : q.b*q.B < p7000) :
     density h (q.a*q.A) (q.b*q.B)*h*88021*wall q*q.a*q.b ≤ 6*layerRank g s t h q := by
@@ -2087,10 +2088,16 @@ theorem scale_pos : 0 < (scale12:ℚ) := by norm_num [scale12]
 theorem capL_pos (hi : ℕ) : 0 < rat scale12 (capL hi) :=
   div_pos (by unfold capL; positivity) scale_pos
 theorem capL_bound (hh : h ≤ hi) :
-    (9950+band.shift+h:ℚ) ≤ rat scale12 (capL hi) * ((129/1000)*p7000) := by
+    (9950+quoteHeight71 (h+band.shift):ℚ) ≤ rat scale12 (capL hi) * ((129/1000)*p7000) := by
   have hp : 0 < 129*p7000 := by decide
-  have hn : (9950+band.shift+h)*1000*scale12 ≤ (129*p7000)*capL hi :=
-    (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.add_le_add_left hh _))).trans
+  have hm : quoteHeight71 (h+band.shift) ≤ finalQuote71 (hi+band.shift) := by
+    apply (quoteMono71 (Nat.add_le_add_right hh band.shift)).trans
+    unfold finalQuote71
+    split
+    · exact (quoteLe71 _).trans (by omega)
+    exact le_rfl
+  have hn : (9950+quoteHeight71 (h+band.shift))*1000*scale12 ≤ (129*p7000)*capL hi :=
+    (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.add_le_add_left hm _))).trans
       (Nat.lt_mul_div_succ _ hp).le
   have ht := Nat.cast_le (α:=ℚ) |>.mpr hn
   push_cast at ht
@@ -2957,7 +2964,7 @@ theorem LayerCaps.finish_clip (a : LayerCaps q i j d w A B τ) (p : Fits r q h)
 def TrimPrice : Prop :=
   ∀ {g : Decoders} {s : K} {t Γ : Finset K} {h n i A B d : ℕ}
     {P : Ideal R} {F Q : R} {G : Root F} {H : Raw} {r : Tangent},
-    Site g s t h → 910 ≤ h → h ≤ 5473 → Γ ⊆ t →
+    Site g s t h → 910 ≤ h → h ≤ 5464 → Γ ⊆ t →
     PlaneLaw P F d → InGraph P F H → Law F (jetH H) (topH H) (botH H) G →
     Fits r (tray F A B) h →
     (∀ z ∈ Γ, Regular F (jetH H) (botH H) (point g s z)) →
@@ -3141,7 +3148,7 @@ theorem Cue.short (hy : 0 < r.y) (hx : r.y ≤ r.x)
 
 theorem Cue.beam_excludes {P : Ideal R} {F : R} {G : Root F} {H : Raw}
     {g : Decoders} {s : K} {t Γ : Finset K} {d n : ℕ}
-    (tp : TrimPrice) (pk : Site g s t h) (hl : 910 ≤ h) (hh : h ≤ 5473)
+    (tp : TrimPrice) (pk : Site g s t h) (hl : 910 ≤ h) (hh : h ≤ 5464)
     (ht : Γ ⊆ t) (l : PlaneLaw P F d) (gr : InGraph P F H)
     (p : Law F (jetH H) (topH H) (botH H) G)
     (fit : Fits (u.tangent lo hi) (tray F u.A u.B) h)
@@ -3474,12 +3481,12 @@ variable {r : I → K} {g F : Decoders} {t : Finset K} {B V : Polynomial K}
 variable {a h τ C : ℕ} {w : K}
 
 def credit (A B h : ℕ) : ℤ :=
-  36*((A:ℤ)*B*(779906530890254092*h-238583992507167396988) -
+  36*((A:ℤ)*B*(779906530890254092*h-248462289280723160188) -
     ((A:ℤ)+B)*h*15246162770275635472368)
 
 theorem full_credit (A B h : ℕ) (ha : 0 < A) (hb : 0 < B) (hh : 2*h ≤ 131071+h) :
-    credit A B h ≤ 36*balance h 64485 178344 (131071+h) 88021 28892 28892 (28892/2) 0 0 (A-1) (B-1) +
-      (((A-1:ℕ):ℤ)+1)*(((B-1:ℕ):ℤ)+1)*rebate 64485 88021 28892 4836 (131071+h-2*h) (64485*178344) 0 := by
+    credit A B h ≤ 36*balance h 64485 178334 (131071+h) 88021 28892 28892 (28892/2) 0 0 (A-1) (B-1) +
+      (((A-1:ℕ):ℤ)+1)*(((B-1:ℕ):ℤ)+1)*rebate 64485 88021 28892 4836 (131071+h-2*h) (64485*178334) 0 := by
   have hc : Fintype.card I = 262144 := Fintype.card_fin _
   have hx := valid88021_64485
   obtain ⟨ct,cd,ci,cg,cr,_⟩ := hx
@@ -3493,9 +3500,9 @@ theorem full_credit (A B h : ℕ) (ha : 0 < A) (hb : 0 < B) (hh : 2*h ≤ 131071
   linarith only [hl,show 0 ≤ (A:ℤ)*B by positivity]
 
 theorem obtain_full (A₀ B₀ : ℕ) (ha : 0 < A₀) (hb : 0 < B₀) (c : Chord r g t B V F a w)
-    (agree : ∀ z ∈ t, 178344 ≤ (marks r (g z)).card)
+    (agree : ∀ z ∈ t, 178334 ≤ (marks r (g z)).card)
     (he : a+h = B.natDegree) (hlift : HasMixedLift g w t h τ C)
-    (hlo : 970 ≤ h) (hhi : h ≤ 5473) :
+    (hlo : 1008 ≤ h) (hhi : h ≤ 5464) :
     ∃ U, Donor 88021 28892 (altitude 64485 88021 28892 h) (A₀-1) (B₀-1) g w t h τ C C
       (credit A₀ B₀ h) U := by
   obtain ⟨low,hcap,Dpole,⟨Crt⟩,hnode,hres,q,hsize,hsplit⟩ := hlift
@@ -3508,7 +3515,7 @@ theorem obtain_full (A₀ B₀ : ℕ) (ha : 0 < A₀) (hb : 0 < B₀) (c : Chord
     omega
   refine ⟨impose Crt word 64485 88021 28892 0 0,low,le_rfl,hcap,hi,?_,?_⟩
   · have hp : h < K1.p := by change h < 2130706433; omega
-    have hr := Diag.physical_rank_up (by omega : 0 < h) hp Dpole Crt word 64485 178344
+    have hr := Diag.physical_rank_up (by omega : 0 < h) hp Dpole Crt word 64485 178334
       (131071+h) 88021 28892 0 0 (A₀-1) (B₀-1) 4836 (by decide) (by decide) (by decide)
       (by omega) (by omega)
     exact (full_credit A₀ B₀ h ha hb (by omega)).trans hr
@@ -3536,13 +3543,13 @@ theorem cover_price {h A B : ℕ} (hh : band.start ≤ h) (ha : 0 < A) (hb : 0 <
     36*(density h A B * (h*88021) * (A*B*15356474362984)) ≤ (credit A B (h+band.shift):ℚ) := by
   have h0 := band.low
   have hd := band.small
-  have hp : 238583992507167396988 ≤ 779906530890254092*opening := by unfold opening;omega
+  have hp : 248462289280723160188 ≤ 779906530890254092*opening := by unfold opening;omega
   have hi : (band.start:ℚ) ≤ h := by exact_mod_cast hh
   have ha' : (0:ℚ) < A := by exact_mod_cast ha
   have hb' : (0:ℚ) < B := by exact_mod_cast hb
   have hl' : (0:ℚ) < band.start := by exact_mod_cast (show 0 < band.start by omega)
-  have hc : 0 ≤ 238583992507167396988 - 779906530890254092*(band.shift:ℚ) := by
-    have : (band.shift:ℚ) ≤ 50 := by exact_mod_cast hd
+  have hc : 0 ≤ 248462289280723160188 - 779906530890254092*(band.shift:ℚ) := by
+    have : (band.shift:ℚ) ≤ 72 := by exact_mod_cast hd
     linarith
   unfold density baseCost principal credit
   push_cast [Nat.cast_sub hp]

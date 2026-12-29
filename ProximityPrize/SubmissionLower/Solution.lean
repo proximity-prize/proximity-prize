@@ -1,439 +1,456 @@
-import ProximityPrize.Benchmark.TargetLower
-import ProximityPrize.SubmissionLower.Last7101
-import ProximityPrize.SubmissionLower.AffineLower
-import ProximityPrize.SubmissionLower.RibbonJoint
-import ProximityPrize.SubmissionLower.RibbonCues
-import ProximityPrize.SubmissionLower.RibbonCues1
-import ProximityPrize.SubmissionLower.RibbonCues2
-import ProximityPrize.SubmissionLower.RibbonCues3
-import ProximityPrize.SubmissionLower.RibbonCues4
+import ProximityPrize.SubmissionLower.Plan107
+import ProximityPrize.SubmissionLower.Structural107
+import ProximityPrize.SubmissionLower.Switch107
+import ProximityPrize.SubmissionLower.Quad107
+import ProximityPrize.SubmissionLower.FourthPay107
+import ProximityPrize.SubmissionLower.Linear107
+import ProximityPrize.SubmissionLower.Plain107
+import ProximityPrize.SubmissionLower.Reserve107
+import ProximityPrize.SubmissionLower.SimpleGuard107
+import ProximityPrize.SubmissionLower.Simple107
+import ProximityPrize.SubmissionLower.SmoothSeven107
+import ProximityPrize.SubmissionLower.SmoothFive107
+import ProximityPrize.SubmissionLower.Steady107
+import ProximityPrize.SubmissionLower.Odd107
+import ProximityPrize.SubmissionLower.Slateord7_10
+import ProximityPrize.SubmissionLower.LowRows107
+import ProximityPrize.SubmissionLower.Cover14N51
+import ProximityPrize.SubmissionLower.Cover14N50
+import ProximityPrize.SubmissionLower.Cover14N49
+import ProximityPrize.SubmissionLower.Cover14N48
+import ProximityPrize.SubmissionLower.Cover14N47
+import ProximityPrize.SubmissionLower.Cover14N46
+import ProximityPrize.SubmissionLower.Cover14N45
+import ProximityPrize.SubmissionLower.Cover14N44
+import ProximityPrize.SubmissionLower.Cover14N43
+import ProximityPrize.SubmissionLower.Cover14N42
+import ProximityPrize.SubmissionLower.Cover14N41
+import ProximityPrize.SubmissionLower.Cover14N40
+import ProximityPrize.SubmissionLower.Cover14N39
+import ProximityPrize.SubmissionLower.Cover14N38
+import ProximityPrize.SubmissionLower.Cover14N37
+import ProximityPrize.SubmissionLower.Cover14N36
+import ProximityPrize.SubmissionLower.Cover14N35
+import ProximityPrize.SubmissionLower.Cover14N34
+import ProximityPrize.SubmissionLower.Cover14N33
+import ProximityPrize.SubmissionLower.Cover14N32
+import ProximityPrize.SubmissionLower.Cover14N31
+import ProximityPrize.SubmissionLower.Cover14N30
+import ProximityPrize.SubmissionLower.Cover14N29
+import ProximityPrize.SubmissionLower.Cover14N28
+import ProximityPrize.SubmissionLower.Cover14N27
+import ProximityPrize.SubmissionLower.Cover14N26
+import ProximityPrize.SubmissionLower.Cover14N25
+import ProximityPrize.SubmissionLower.Cover14N24
+import ProximityPrize.SubmissionLower.Cover14N23
+import ProximityPrize.SubmissionLower.Cover14N22
+import ProximityPrize.SubmissionLower.Cover14N21
+import ProximityPrize.SubmissionLower.Cover14N20
+import ProximityPrize.SubmissionLower.Cover14N19
+import ProximityPrize.SubmissionLower.Cover14N18
+import ProximityPrize.SubmissionLower.Cover14N17
+import ProximityPrize.SubmissionLower.Cover14N16
+import ProximityPrize.SubmissionLower.Cover14N15
+import ProximityPrize.SubmissionLower.Cover14N14
+import ProximityPrize.SubmissionLower.Cover14N13
+import ProximityPrize.SubmissionLower.Cover14N12
+import ProximityPrize.SubmissionLower.Cover14N11
+import ProximityPrize.SubmissionLower.Cover14N10
+import ProximityPrize.SubmissionLower.Cover14N9
+import ProximityPrize.SubmissionLower.Cover14N8
+import ProximityPrize.SubmissionLower.Cover14N7
+import ProximityPrize.SubmissionLower.Cover14N6
+import ProximityPrize.SubmissionLower.Cover14N5
+import ProximityPrize.SubmissionLower.Cover14N4
+import ProximityPrize.SubmissionLower.Cover14N3
+import ProximityPrize.SubmissionLower.Cover14N2
+import ProximityPrize.SubmissionLower.Cover14N1
+import ProximityPrize.SubmissionLower.Cover14N0
+import ProximityPrize.SubmissionLower.Band107
+import ProximityPrize.SubmissionLower.Price107
+import ProximityPrize.SubmissionLower.Guard107
+import ProximityPrize.SubmissionLower.LinearMotion107
+import ProximityPrize.SubmissionLower.PairOrder107
+import ProximityPrize.SubmissionLower.Windows107
+import ProximityPrize.SubmissionLower.VaultFees107
+import ProximityPrize.SubmissionLower.TiltCost7113
+import ProximityPrize.SubmissionLower.FourthVault107
+import ProximityPrize.SubmissionLower.Vault107
+import ProximityPrize.SubmissionLower.FourthMotion107
+import ProximityPrize.SubmissionLower.FastTilt107
+import ProximityPrize.SubmissionLower.Newton107
+import ProximityPrize.SubmissionLower.HaltTwelveCore
+import ProximityPrize.SubmissionLower.WideRows
+import ProximityPrize.SubmissionLower.FlexibleHalt
+import ProximityPrize.SubmissionLower.TiltRank7113
+import ProximityPrize.SubmissionLower.PeakLinearBand7114
+import ProximityPrize.SubmissionLower.PeakRemainder7114
+import ProximityPrize.SubmissionLower.PeakLightBase7114
+import ProximityPrize.SubmissionLower.PeakLow7114
+import ProximityPrize.SubmissionLower.PeakLegacy7114
 set_option Elab.async false
 set_option linter.all false
 set_option autoImplicit false
-set_option synthInstance.maxHeartbeats 100000
-section
-set_option maxHeartbeats 9000000
-set_option maxRecDepth 38000
-set_option backward.isDefEq.respectTransparency false
+set_option maxRecDepth 36000
+set_option maxHeartbeats 36000000
 noncomputable section
-namespace Iris71.Certificate.Corridor.Auction.Port
-open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
-open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
-open Iris71.Geo Iris71.Geo.Ruling Iris71.Geo.Flow Iris71.Dual Iris71.Geo.Radial
+namespace Aster71.Tests
+open Layers Raw Census
+theorem priceSeventeen :
+    565000000000000*firstCost 16 4 + discard 17 6 ≤ (income 17 6 : ℚ) := by
+  have h : 565000000000000*180*(6*16*4^2)+fee 17 6 17 6 ≤
+      720*income 17 6+565000000000000*180*(3*4^3) := by decide +kernel
+  have hh := graph_cleared h
+  push_cast at hh
+  unfold firstCost
+  norm_num at hh ⊢
+  exact hh
+end Aster71.Tests
+
+namespace Aster71.Contact
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom
+open Layers Raw Census Tests Koala73.Protocol
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+variable {k E : Type} [Field k] [Field E] [Algebra (Polynomial k) E]
+  [IsFractionRing (Polynomial k) E] [CharP E 2130706433] [Infinite E]
+  {fam : Family} {y : K → Coord → E} {R H : Form k}
+local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
+
+theorem PrimeCase.close_seventeen (hh : PrimeCase fam y R H)
+    (table : Concrete k fam y) (seed : Seed fam y R)
+    (hi : Raw.index H = 6) (hb : H.totalDegree = 17)
+    (ht : Clipped.endWeight (toE H) ≤ 1)
+    (hd : pderiv 2 (pderiv 3 (toE H)) = 0) : False := by
+
+  obtain hf := hh.full.graph_countC table (hh.toAtom.short seed)
+    (show Raw.index H = 4+2 from hi) (show 16≤17 by decide)
+    (by decide) (by decide) ht hd (by omega) (by decide)
+    (show firstCost 16 4 ≤ firstCost 16 4 from le_rfl)
+  rw [hi,hb] at hf
+  apply hh.large.not_ge
+  rw [hb,hi]
+  exact (Nat.cast_le (α:=ℚ)).mp (hf.trans (by simpa only [Nat.cast_ofNat] using priceSeventeen))
+
+end Aster71.Contact
+
+namespace Peak7114Low
+open ProximityPrize.Benchmark Aster71 Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open Aster71.Raw Aster71.Tests Aster71.Contact Aster71.Layers
 open scoped Classical
-variable {P : Ideal R} {F : R} {r : Ticket} {d : ℕ} {N : ℚ}
-variable {g : Decoders} {w : K} {t Γ : Finset K} {h m : ℕ} {H : Raw}
+local notation "baseK" => AlgebraicClosure K
+local notation "extK" => FractionRing (Polynomial baseK)
+local notation "embedK" => algebraMap K baseK
+local notation "sitesK" => fieldJet extK embedK
 
-abbrev currents : ℕ → Sea.Mode
-  | 0 => rowMode0
-  | 1 => rowMode1
-  | 2 => rowMode2
-  | 3 => rowMode3
-  | _ => rowMode4
 
-def finish : ℕ → ℕ
-  | 0 => 1038
-  | 1 => 1017
-  | 2 => 988
-  | 3 => 1467
-  | _ => 5473
+open Aster71.Swell Aster71.Bevel
 
-def Received (k : ℕ) (j : ℕ) :=
-  ∃ u tilt, @Sea.verify (currents k) (decide (k = 0)) ((desk k).book.row j) u tilt (finish k) = true
+theorem lift_plan {b u h : ℕ} (hp : Pending b u h) (hd : h ≤ 705) :
+    LocalAt 705 b u h := by
+  have hlt := hp.2.1.trans_le hd
+  rcases hp.2.2 with ⟨rfl,rfl⟩ | ⟨rfl,hl,hr⟩ | ⟨rfl,hl,hr⟩
+  · exact False.elim ((by decide +kernel : ¬ cutoff 15 5 < 705) hlt)
+  · interval_cases b
+    · exact False.elim ((by decide +kernel : ¬ cutoff 2 6 < 705) hlt)
+    · exact False.elim ((by decide +kernel : ¬ cutoff 3 6 < 705) hlt)
+    · exact False.elim ((by decide +kernel : ¬ cutoff 4 6 < 705) hlt)
+    · exact False.elim ((by decide +kernel : ¬ cutoff 5 6 < 705) hlt)
+    · exact False.elim ((by decide +kernel : ¬ cutoff 6 6 < 705) hlt)
+    · exact False.elim ((by decide +kernel : ¬ cutoff 7 6 < 705) hlt)
+    · exact False.elim ((by decide +kernel : ¬ cutoff 8 6 < 705) hlt)
+    · exact False.elim ((by decide +kernel : ¬ cutoff 9 6 < 705) hlt)
+    · exact lifted_6_10.apply (by decide) hd
+    · exact False.elim ((by decide +kernel : ¬ cutoff 11 6 < 705) hlt)
+    · exact False.elim ((by decide +kernel : ¬ cutoff 12 6 < 705) hlt)
+    · exact False.elim ((by decide +kernel : ¬ cutoff 13 6 < 705) hlt)
+    · exact False.elim ((by decide +kernel : ¬ cutoff 14 6 < 705) hlt)
+    · exact False.elim ((by decide +kernel : ¬ cutoff 15 6 < 705) hlt)
+    · exact False.elim ((by decide +kernel : ¬ cutoff 16 6 < 705) hlt)
+    · exact False.elim ((by decide +kernel : ¬ cutoff 17 6 < 705) hlt)
+  · interval_cases b
+    · exact False.elim ((by decide +kernel : ¬ cutoff 9 7 < 705) hlt)
+    · exact False.elim ((by decide +kernel : ¬ cutoff 10 7 < 705) hlt)
+    · exact False.elim ((by decide +kernel : ¬ cutoff 11 7 < 705) hlt)
+    · exact False.elim ((by decide +kernel : ¬ cutoff 12 7 < 705) hlt)
+    · exact False.elim ((by decide +kernel : ¬ cutoff 13 7 < 705) hlt)
+    · exact False.elim ((by decide +kernel : ¬ cutoff 14 7 < 705) hlt)
+    · exact False.elim ((by decide +kernel : ¬ cutoff 15 7 < 705) hlt)
+    · exact False.elim ((by decide +kernel : ¬ cutoff 16 7 < 705) hlt)
+    · exact False.elim ((by decide +kernel : ¬ cutoff 17 7 < 705) hlt)
 
-theorem receipts {k j : ℕ} (hk : k ≤ 4) (hj : j < (desk k).book.size) : Received k j := by
-  interval_cases k
-  · exact ⟨note0 j,decide (cap0_9 j = 1),allN_eq.mp paid0 j hj⟩
-  · exact ⟨note1 j,decide (cap1_9 j = 1),allN_eq.mp paid1 j hj⟩
-  · exact ⟨note2 j,decide (cap2_9 j = 1),allN_eq.mp paid2 j hj⟩
-  · exact ⟨note3 j,decide (cap3_9 j = 1),allN_eq.mp paid3 j hj⟩
-  · exact ⟨note4 j,decide (cap4_9 j = 1),allN_eq.mp paid4 j hj⟩
+theorem short_lifted : PrimeBelow 705 := by
+  intro f D S R H hd τ g hh
+  let _ : CharP baseK 2130706433 := charP_of_injective_ringHom (algebraMap K baseK).injective 2130706433
+  let _ : CharP extK 2130706433 :=
+    charP_of_injective_ringHom (lifted extK (F:=baseK)).injective 2130706433
+  let _ : Infinite extK := Infinite.of_injective (algebraMap (Polynomial baseK) extK)
+    (IsFractionRing.injective ..)
+  have hu := (Swell.bounds hh.band).2.2.2.1
+  exact τ.haltLocal (by decide : 705 ≤ 1007) hd g hh hu
+    (lift_plan (pending_of_trace τ g hh) hd)
 
-theorem rate_five {a b A B : ℕ} (peak : Bool) (ha : a ≤ A) (hb : b ≤ B) :
-    Quintic.Catalog.charge peak a b ≤ Quintic.Catalog.charge peak A B := by
-  cases peak <;> unfold Quintic.Catalog.charge <;> split_ifs <;> omega
+theorem height_gt_705 {f : Family} {D : Polynomial baseK} {S : Banner.Axis baseK}
+    {R H : Form baseK} (τ : Swell.Trace embedK f D S) (g : Inlet embedK f R extK)
+    (hh : PrimeCase f (sitesK f) R H) : 705 < D.natDegree :=
+  Nat.lt_of_not_ge (fun hd => short_lifted hd τ g hh)
 
-theorem fee {k j : ℕ} (hk : k ≤ 4) (hj : j < (desk k).book.size)
-    (site : @Sea.Site (currents k) g w t (h-(currents k).shift))
-    (hi : h-(currents k).shift ≤ finish k)
-    (main : Quintic.Catalog.mainBand h m = decide (k = 0))
-    (pr : Quintic.Catalog.Price5 g w t h m)
-    (sub : Γ ⊆ t) (hon : On g w P Γ)
-    (p : PlaneLaw P F 1) (v : InGraph P F H) (lt : TwoLight P)
-    (cov : ((desk k).book.row j).covers (planeX F) (planeY F) (planeA F) (planeB F))
-    (hn : 0 ≤ N) (hu : N ≤ 251) (hc : N*Census.scale ≤ Γ.card)
-    (q₄ : planeX F = 4 → planeY F = 1 → planeB F ≤ 30 →
-       Γ.card ≤ 392000*(2130706433*planeB F+30100))
-    (q₃ : 3 ≤ planeY F → 0 < tinyFee (planeX F) (planeY F) →
-       Γ.card ≤ smallCost (currents k).start (planeX F) (planeY F) (planeB F)) :
-    N ≤ val ((desk k).book.row j).rate := by
-  letI : Sea.Mode := currents k
-  obtain ⟨u,tilt,ok⟩ := receipts hk hj
-  obtain ⟨hx,hy,ha,ha',hb,hb'⟩ := cov
-  have use (c : ((desk k).book.row j).validSea (currents k).start (finish k)) :
-      N ≤ val ((desk k).book.row j).rate :=
-    c site site.2.2.2.1 hi sub hon p v lt hx hy ha ha' hb hb' hn hu hc q₄ q₃
-  simp only [Sea.verify,Bool.or_eq_true] at ok
-  rcases ok with (ok|ok)|ok
-  · exact use (Sea.easy_valid ok)
-  · obtain ⟨h₁,h₂,h₃,h₄,h₅,h₆,h₇⟩ := of_decide_eq_true ok
-    have c := pr sub (hx.trans h₁) (hy.trans h₂) (h₃.trans_le ha) (ha'.trans h₄)
-      (h₅.trans_le hb) (hb'.trans h₆) hon p v lt
-    rw [main] at c
-    have hr := (Nat.mul_le_mul_right 10000000 (rate_five (decide (k = 0)) ha' hb')).trans h₇
-    apply Sea.easy_scale hc
-    exact c.le.trans (by rw [show 100000000000000 = 10000000*10000000 by decide,← mul_assoc]
-                         exact Nat.mul_le_mul_right _ hr)
-  split at ok
-  · exact use (Sea.Cue.tilt_valid (Sea.trim_price Sea.wide_price)
-      (Sea.bad_price Sea.wide_price) Sea.donor_price ok)
-  exact use (Sea.Cue.valid (Sea.order_price Sea.wide_price)
-    (Sea.bad_price Sea.wide_price) Sea.donor_price ok)
+def MiddleResidual : Prop :=
+  ∀ {f : Family} {D : Polynomial baseK} {S : Banner.Axis baseK} {R H : Form baseK},
+    Swell.Trace embedK f D S → Inlet embedK f R extK → PrimeCase f (sitesK f) R H →
+      705 < D.natDegree → Restricted H D.natDegree → False
 
-open Atlas71.Physical.Mixed.Numeric
+theorem residual_of_middle (done : MiddleResidual) : Residual := by
+  intro f D S R H τ g hh ht
+  exact done τ g hh (height_gt_705 τ g hh) ht
 
-theorem sailing (pk : Packet72 g w t h) (hl : 1008 ≤ h) (hu : h ≤ 5473)
-    (hm : m ≤ h) (lf : CommonLift g w t h m) :
-    let k := Atlas71.Physical.Mixed.Numeric.band h m
-    let z := currents k
-    @Sea.Site z g w t (h-z.shift) ∧ h-z.shift ≤ finish k ∧
-    Quintic.Catalog.mainBand h m = decide (k = 0) ∧
-    (z.start = 1468 → ((factor72 k:ℚ)/1000) < 1595/100) := by
-  let k := Atlas71.Physical.Mixed.Numeric.band h m
-  let z := currents k
-  have ht : z.shift ≤ h := z.small.trans (by omega)
-  have hh := Nat.sub_add_cancel ht
-  have a : z.start ≤ h-z.shift ∧ h-z.shift ≤ finish k ∧
-      2*h+m ≤ 3*(h-z.shift) ∧ 3*(h-z.shift) ≤ z.tip+(h-z.shift) ∧
-      47284+h ≤ z.tip+(h-z.shift)+2*m ∧
-      Quintic.Catalog.mainBand h m = decide (k = 0) ∧ (z.start = 1468 → k = 4) := by
-    have hk : k ≤ 4 := by unfold k Atlas71.Physical.Mixed.Numeric.band;split_ifs <;> decide
-    have hw : k = Atlas71.Physical.Mixed.Numeric.band h m := rfl
-    unfold z
-    generalize k = n at hk hw ⊢
-    unfold Atlas71.Physical.Mixed.Numeric.band at hw
-    unfold Quintic.Catalog.mainBand
-    interval_cases n
-    · change 998 ≤ h-0 ∧ h-0 ≤ 1038 ∧ 2*h+m ≤ 3*(h-0) ∧
-        3*(h-0) ≤ 45468+(h-0) ∧ 47284+h ≤ 45468+(h-0)+2*m ∧
-        decide (h ≤ 1038 ∧ 908 ≤ m) = decide (0 = 0) ∧ (998 = 1468 → 0 = 4)
-      split_ifs at hw <;> norm_num at hw <;> norm_num <;> omega
-    · change 977 ≤ h-21 ∧ h-21 ≤ 1017 ∧ 2*h+m ≤ 3*(h-21) ∧
-        3*(h-21) ≤ 45665+(h-21) ∧ 47284+h ≤ 45665+(h-21)+2*m ∧
-        decide (h ≤ 1038 ∧ 908 ≤ m) = decide (1 = 0) ∧ (977 = 1468 → 1 = 4)
-      split_ifs at hw <;> norm_num at hw <;> norm_num <;> omega
-    · change 948 ≤ h-50 ∧ h-50 ≤ 988 ∧ 2*h+m ≤ 3*(h-50) ∧
-        3*(h-50) ≤ 47334+(h-50) ∧ 47284+h ≤ 47334+(h-50)+2*m ∧
-        decide (h ≤ 1038 ∧ 908 ≤ m) = decide (2 = 0) ∧ (948 = 1468 → 2 = 4)
-      split_ifs at hw <;> norm_num at hw <;> norm_num <;> omega
-    · change 1039 ≤ h-0 ∧ h-0 ≤ 1467 ∧ 2*h+m ≤ 3*(h-0) ∧
-        3*(h-0) ≤ 47284+(h-0) ∧ 47284+h ≤ 47284+(h-0)+2*m ∧
-        decide (h ≤ 1038 ∧ 908 ≤ m) = decide (3 = 0) ∧ (1039 = 1468 → 3 = 4)
-      split_ifs at hw <;> norm_num at hw <;> norm_num <;> omega
-    · change 1468 ≤ h-0 ∧ h-0 ≤ 5473 ∧ 2*h+m ≤ 3*(h-0) ∧
-        3*(h-0) ≤ 47284+(h-0) ∧ 47284+h ≤ 47284+(h-0)+2*m ∧
-        decide (h ≤ 1038 ∧ 908 ≤ m) = decide (4 = 0) ∧ (1468 = 1468 → 4 = 4)
-      split_ifs at hw <;> norm_num at hw <;> norm_num <;> omega
-  obtain ⟨ha,hb,hc,hd,he,hf,hg⟩ := a
-  refine ⟨⟨hh.symm ▸ pk,by omega,by omega,ha,by have := z.small;omega,?_⟩,hb,hf,?_⟩
-  · rw [hh]
-    exact lf _ _ hc hd he
-  intro hs
-  change (factor72 k:ℚ)/1000 < _
-  rw [hg hs]
-  norm_num [factor72]
 
-end Iris71.Certificate.Corridor.Auction.Port
+/-- The quadratic case has only two pair weights. In the linear case,
+the index and total degree determine whether the mixed derivative vanishes. -/
+def FormCases (H : Form baseK) : Prop :=
+  (Clipped.endWeight H = 2 ∧ 6 ≤ Raw.index H ∧
+    (DoubleCut.topPair H = 2 ∨ DoubleCut.topPair H = 3)) ∨
+  (Clipped.endWeight H ≤ 1 ∧ (Raw.index H = 6 → H.totalDegree ≤ 16) ∧
+    (Raw.mixedLead extK H ↔ Raw.index H = 5 ∨ (Raw.index H = 6 ∧ H.totalDegree ≤ 16)))
+
+theorem form_cases {f : Family} {D : Polynomial baseK}
+    {R H : Form baseK} (g : Inlet embedK f R extK) (hh : PrimeCase f (sitesK f) R H)
+    (hi : Restricted H D.natDegree) : FormCases H := by
+  let _ : CharP baseK 2130706433 := charP_of_injective_ringHom (algebraMap K baseK).injective 2130706433
+  let _ : CharP extK 2130706433 :=
+    charP_of_injective_ringHom (lifted extK (F:=baseK)).injective 2130706433
+  let _ : Infinite extK := Infinite.of_injective (algebraMap (Polynomial baseK) extK)
+    (IsFractionRing.injective ..)
+  have hp := hi.1.1.2.2
+  have hu : Raw.index H ≤ 7 := by omega
+  have ht : 3 * Clipped.endWeight H ≤ Raw.index H := by
+    have he : Clipped.endWeight H ≤ Raw.index H / 3 := by
+      refine Finset.sup_le fun x hx => ?_
+      have hx' : Contact.ord x ≤ Raw.index H := Finset.le_sup (f:=Finsupp.weight Fin.val) hx
+      rw [Clipped.tag_eq]
+      rw [Contact.ord_eq] at hx'
+      omega
+    omega
+  by_cases h : Clipped.endWeight H = 2
+  · have hl : 2 ≤ DoubleCut.topPair H := by
+      refine h.ge.trans ?_
+      refine Finset.sup_le fun x hx => ?_
+      have hx' : Finsupp.weight DoubleCut.tag x ≤ DoubleCut.topPair H :=
+        Finset.le_sup (f:=Finsupp.weight DoubleCut.tag) hx
+      rw [Clipped.tag_eq]
+      rw [DoubleCut.tag_eq] at hx'
+      omega
+    have hr : DoubleCut.topPair H ≤ 3 := by
+      refine Finset.sup_le fun x hx => ?_
+      have hx' : Contact.ord x ≤ Raw.index H := Finset.le_sup (f:=Finsupp.weight Fin.val) hx
+      rw [DoubleCut.tag_eq]
+      rw [Contact.ord_eq] at hx'
+      omega
+    exact .inl ⟨h,by omega,by omega⟩
+  have h₀ : Clipped.endWeight H ≤ 1 := by omega
+  have ht' : Clipped.endWeight (MvPolynomial.map (algebraMap (Polynomial baseK) extK) H) ≤ 1 := by
+    rw [Clipped.base_top]
+    exact h₀
+  refine .inr ⟨h₀,?_,?_,?_⟩
+  · intro h₆
+    by_contra! hb
+    have he : H.totalDegree = 17 := by omega
+    obtain ⟨table⟩ := g.table
+    refine hh.close_seventeen table g.seed h₆ he ht' ?_
+    by_contra hm
+    exact hi.2.2.2 (.inl ⟨h₆,he⟩) ⟨ht',hm⟩
+  · intro hm
+    have hlin : ¬linearCase H.totalDegree (Raw.index H) :=
+      fun he => hi.2.2.2 he ⟨ht',hm⟩
+    unfold linearCase at hlin
+    omega
+  · rintro (h₅ | ⟨h₆,hb⟩)
+    · exact hh.mixed h₅
+    intro he
+    obtain ⟨table⟩ := g.table
+    exact hh.close_sixteen table g.seed h₆ (by omega) hb ht' he
+
+def SplitResidual : Prop :=
+  ∀ {f : Family} {D : Polynomial baseK} {S : Banner.Axis baseK} {R H : Form baseK},
+    Swell.Trace embedK f D S → Inlet embedK f R extK → PrimeCase f (sitesK f) R H →
+      705 < D.natDegree → Restricted H D.natDegree → FormCases H → False
+
+theorem middle_of_split (done : SplitResidual) : MiddleResidual := by
+  intro f D S R H τ g hh ht hi
+  exact done τ g hh ht hi (form_cases g hh hi)
+
+end Peak7114Low
 end
-end
-section
-set_option maxHeartbeats 7000000
-set_option maxRecDepth 38000
-set_option backward.isDefEq.respectTransparency false
+
+
 noncomputable section
-namespace Iris71.Certificate.Corridor.Section
-open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
-open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
-open Iris71.Geo Iris71.Geo.Ruling Iris71.Geo.Flow Auction Iris71.Dual Iris71.Geo.Radial
+namespace Peak7114Low
+open ProximityPrize.Benchmark Aster71 Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open Aster71.Raw Aster71.Tests Aster71.Contact Aster71.Layers
+open Aster71.Swell Aster71.Bevel MvPolynomial
 open scoped Classical
-variable {P : Ideal R} {F : R} {r : Entry} {d : ℕ} {E : ℚ} {b : QuotePanel}
-variable {g : Decoders} {w : K} {t Γ : Finset K} {h : ℕ} {H : Raw}
+local notation "baseK" => AlgebraicClosure K
+local notation "extK" => FractionRing (Polynomial baseK)
+local notation "embedK" => algebraMap K baseK
+local notation "sitesK" => fieldJet extK embedK
 
-namespace Live72
-variable (q : Live72 g w t Γ h P r)
-include q
+theorem sevenFloor14 {b : ℕ} (hl : 14≤b) (hr : b≤17) :
+    (b=14 ∧ newFloor b 7=4) ∨ (15≤b ∧ newFloor b 7=5) := by
+  interval_cases b <;> decide +kernel
 
-theorem tiny72 (p : PlaneLaw P F d) (v : InGraph P F H)
-    (ha : planeA F ≤ 11000) (hb : 1 ≤ planeB F)
-    (hp : 0 < tinyFee (planeX F) (planeY F)) :
-    Γ.card ≤ Quartz72.Pressure.Tiny.whole (planeX F) (planeY F)
-      (2130706433*planeB F+11010+2000000*planeY F) := by
-  obtain ⟨G,l⟩ := Slope.represent v.lift v.proportional p q.cover
-  obtain ⟨_,_,_,_,_,u⟩ := q.input72
-  have hs : Quartz72.Pressure.Tiny.Small (Quartz72.jetDegree G) (MvPolynomial.degreeOf 1 G) := by
-    change Quartz72.Pressure.Tiny.Small (Quartz71.jetDegree G) _
-    rw [l.width,l.slope]
-    unfold Quartz72.Pressure.Tiny.Small
-    unfold tinyFee at hp
-    split at hp <;> omega
-  have hc := Quartz72.Pressure.Tiny.direct Iris71.Line.line_law u q.subset l.irred hs
-    (l.first.trans_le ha) hb l.second.le l.samples
-  have he : Quartz72.jetDegree G = planeX F := l.width
-  rw [he,l.slope] at hc
-  exact hc
-
-theorem quartic72 (p : PlaneLaw P F d) (v : InGraph P F H) (ha : planeA F ≤ 11000)
-    (hb : 1 ≤ planeB F) (hx : planeX F = 4) (hy : planeY F = 1) :
-    Γ.card ≤ 392000*(2130706433*planeB F+30100) := by
-  obtain ⟨G,l⟩ := Slope.represent v.lift v.proportional p q.cover
-  obtain ⟨_,_,_,_,_,u⟩ := q.input72
-  exact u.quartic q.subset l.irred (l.width.trans_le hx.le) (l.slope.trans hy)
-    (l.first.trans_le (ha.trans (by decide))) (l.second.symm ▸ hb) l.second.le l.samples
-
-theorem more72 (hv : dim (planeIdeal P) = 3) (p : PlaneLaw P F d) (v : InGraph P F H)
-    (a : Fence72 r P E) (ha : planeA F ≤ 11000) (hb : 1 ≤ planeB F)
-    (hy : planeY F = 2) : 4 ≤ planeX F := by
-  by_contra! hx
-  have ht := p.xy
-  have hs : 0 < tinyFee (planeX F) (planeY F) := by
-    rw [hy]
-    rcases (show planeX F = 2 ∨ planeX F = 3 by omega) with H|H <;> rw [H] <;> decide
-  have hc := q.tiny72 p v ha hb hs
-  rw [hy] at hc
-  have h₀ : Γ.card ≤ 14356*(2130706433*planeB F+11010+2000000*2)+1024 := hc
-  have he := q.count.trans (Nat.cast_le (α:=ℚ) |>.mpr h₀)
-  have hh := q.high
-  norm_num [Settlement.scale,Dual.val,Dual.unit,rat] at he hh
-  obtain ⟨hg,hb',_⟩ := a.floors hv p
-  have hf : 2 ≤ Plane.fee θ (planeX F) (planeY F) :=
-    (show (2:ℚ) ≤ planeY F by exact_mod_cast hy.ge).trans (Dual.slope.le_fee (by exact_mod_cast ht))
-  have hf' := mul_le_mul_of_nonneg_left hf (show 0 ≤ E by linarith only [a.size])
-  have hm := (Nat.cast_nonneg (α:=ℚ) (planeB F))
-  have h₁ := mul_le_mul_of_nonneg_right a.size hm
-  unfold Port.height floorG at hb'
-  norm_num [Plane.a,θ,Lines.B] at hb'
-  unfold θ at hf'
-  rcases a.wide with hw|hw
-  · have h₂ := mul_le_mul_of_nonneg_right hw hm
-    linarith only [hh,he,hb',hf',h₂,hw,hm]
-  by_cases h : 18 ≤ planeB F
-  · have h₂ := hw.2.2.2 (p.front (by omega) (.inl ⟨by omega,h⟩))
-    linarith only [hh,he,hb',hf',h₁,h₂,a.size]
-  have h₂ : (planeB F:ℚ) < 18 := by exact_mod_cast Nat.lt_of_not_ge h
-  linarith only [hh,he,hb',hf',h₁,h₂,a.size,hm]
-
-theorem budget72 (tot : 250220000000000000 = t.card) : 0 ≤ r.N ∧ r.N ≤ 251 := by
-  have h₁ := (mul_nonneg (val_nn _) q.degrees.2.2.1).trans q.high.le
-  have h₂ := q.count.trans (Nat.cast_le (α:=ℚ) |>.mpr (Finset.card_le_card q.subset))
-  rw [← tot] at h₂
-  norm_num [Settlement.scale] at h₂
-  exact ⟨h₁,by linarith only [h₂]⟩
-end Live72
-theorem Fence72.byProbe {k : ℕ} (f : Fence72 r P E) (q : Live72 g w t Γ h P r)
-    (hv : dim (planeIdeal P) = 3) (p : PlaneLaw P F d)
-    (hy : 1 ≤ planeY F) (hx : planeY F = 1 → 4 ≤ planeX F) (hn : ParentProbe P F)
-    (cfg : Edge72.Pass k b) (tune : Tuning72 b.sheet.law.phase h) :
-    Live72.Outlet72 b P r := by
-  have hc : b.sheet.law.phase.L ≤ 72936 := cfg.1.1.trans (by decide)
-  have hh := q.degrees.2.2.1
-  rcases f.proper hv p hy hx hn q.data tune hc q.subset q.cover q.count q.high with ha|⟨hv,hb⟩
-  · refine ⟨.base,trivial,by simp,.small (.front rfl ?_)⟩
-    intro x h
-    change r.H ≤ x at h
-    have h₁ : val 8400*(r.H+35) ≤ val b.sheet.law.phase.proper*(x+35) :=
-      mul_le_mul (val_le.mpr cfg.2.1) (by linarith only [h]) (by linarith only [hh]) (val_nn _)
-    exact ha.trans (mul_le_mul_of_nonneg_right (h₁.trans (le_max_right ..)) hh)
-  have hl (x : ℚ) (h : r.H ≤ x) :
-      r.N ≤ b.sheet.law.phase.curveFee x*r.H := by
-    exact (hb x h).trans (mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_right (val_le.mpr cfg.2.2.1) (sq_nonneg _)) hh)
-  rcases hv with hv|hv
-  · exact ⟨.full,hv,by simp,.small (.proper (.inr rfl) (fun x _ hx => hl x hx))⟩
-  exact ⟨.front,hv,by simp,.small (.proper (.inl rfl) (fun x _ hx => hl x hx))⟩
-
-theorem Fence72.last {k : ℕ} (cfg : Edge72.Pass k b) (last : Ends72 b)
-    (o : OpenGroup b r) (cap : Live72.AllGrades72 b P r)
-    (hk : k = 4) :
-    r.H ≤ 207 ∧ r.J ≤ 207 ∧ (Iris71.Geo.Classified .full P → r.G ≤ 75) ∧
-      (Iris71.Geo.Classified .front P → r.H ≤ 64) := by
-  have ht := o.2.1.le.trans (val_le.mpr last.1)
-  obtain ⟨hc,hg,hh⟩ := cfg.2.2.2 hk
-  have u := cap .base trivial (by simp) _ le_rfl ht
-  have c := (val_le.mpr hc).trans (show Dual.val (207*unit) ≤ 207 by norm_num [Dual.val,unit,rat])
-  refine ⟨u.2.2.2.2.2.1.trans c,u.2.2.2.2.2.2.trans c,fun h => ?_,fun h => ?_⟩
-  · exact (cap .full h (by simp) _ le_rfl ht).1.trans
-      ((val_le.mpr hg).trans (by norm_num [Dual.val,unit,rat]))
-  exact (cap .front h (by simp) _ le_rfl ht).2.1.trans
-    ((val_le.mpr hh).trans (by norm_num [Dual.val,unit,rat]))
-
-theorem Fence72.cutoff (f : Fence72 r P E) (hv : dim (planeIdeal P) = 3) (p : PlaneLaw P F d)
-    (hy : 3 ≤ planeY F) (hs : E < 1595/100) : planeB F ≤ 120 := by
-  by_contra! hb
-  have hx := p.xy
-  have h₀ := (f.wide.resolve_left hs.not_ge).2.2.2 (p.front (by omega) (.inl ⟨by omega,by omega⟩))
-  have h₁ := (f.floors hv p).2.1
-  have h₂ := Dual.slope.le_fee (x:=(planeX F:ℚ)) (y:=planeY F) (by exact_mod_cast hx)
-  have h₃ := mul_le_mul_of_nonneg_left
-    ((show (3:ℚ) ≤ planeY F by exact_mod_cast hy).trans h₂) (show 0 ≤ E by linarith only [f.size])
-  have h₄ := mul_le_mul_of_nonneg_left (show (120:ℚ) < planeB F by exact_mod_cast hb).le
-    (show 0 ≤ E by linarith only [f.size])
-  unfold Port.height floorG at h₁
-  norm_num [Plane.a,θ,Lines.B] at h₁
-  unfold θ at h₃
-  linarith only [h₀,h₁,h₃,h₄,f.size]
-end Iris71.Certificate.Corridor.Section
-end
-end
-section
-set_option maxHeartbeats 6000000
-set_option maxRecDepth 38000
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace Iris71.Certificate.Corridor.Section
-open Atlas71 Atlas71.Multi Atlas71.Physical Koala73.Geometry Finset Module
-open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
-open Iris71.Geo Iris71.Geo.Ruling Iris71.Geo.Flow Auction Iris71.Dual Iris71.Geo.Radial
-open Atlas71.Physical.Mixed.Numeric
-open scoped Classical
-variable {P : Ideal R} {F : R} {r : Entry} {i : Bin}
-variable {g : Decoders} {w : K} {t Γ : Finset K} {h m : ℕ} {H : Raw}
-
-theorem Live72.lastGraph (q : Live72 g w t Γ h P r)
-    (f : Fence72 r P ((Port.factor72 (Atlas71.Physical.Mixed.Numeric.band h m):ℚ)/1000))
-    (hk : Atlas71.Physical.Mixed.Numeric.band h m ≤ 4) (hi : i ∈ Settlement.lane (Atlas71.Physical.Mixed.Numeric.band h m))
-    (hm : m ≤ h) (tot : 250220000000000000 = t.card)
-    (pr : Quintic.Catalog.Price5 g w t h m) (lf : CommonLift g w t h m)
-    (pay : Physical72 (venue (Atlas71.Physical.Mixed.Numeric.band h m) i) P r)
-    (hv : dim (planeIdeal P) = 3) (p : PlaneLaw P F 1)
-    (hy : 1 ≤ planeY F) (hx : planeY F = 1 → 4 ≤ planeX F) (v : InGraph P F H) :
-    Live72.Outlet72 (venue (Atlas71.Physical.Mixed.Numeric.band h m) i) P r := by
-  have lt : TwoLight P := f.par.light
-  obtain ⟨ha,hb⟩ := Radial.seed_positive p v lt hy
-  obtain ⟨_,ha',hb',_⟩ := f.bound hv p hy
-  have hx' (ht : planeY F ≤ 2) : 4 ≤ planeX F := by
-    by_cases h : planeY F = 1
-    · exact hx h
-    exact q.more72 hv p v f ha' hb (by omega)
-  obtain ⟨hl,hu⟩ := q.budget72 tot
-  apply f.voted hv p hy hx' hb pay
-  apply Port.Panel.locate (Port.prices hk hi) hy p.xy hx' ha ha' hb hb' hu
-  intro j hj cov
-  obtain ⟨site,top,main,hs⟩ := Port.sailing q.data q.span.low q.span.high hm lf
-  refine Port.fee hk hj site top main pr q.subset q.cover p v lt cov hl hu q.count
-    (fun hl hh _ => q.quartic72 p v ha' hb hl hh) ?_
-  intro hl hf
-  unfold smallCost
-  rw [min_eq_left (by split
-                      next h => exact f.cutoff hv p hl (hs h)
-                      exact hb')]
-  exact q.tiny72 p v ha' hb hf
-
-theorem Live72.axisRoute (q : Live72 g w t Γ h P r)
-    (axis : isAxis P = true)
-    (f : Fence72 r P ((Port.factor72 (Atlas71.Physical.Mixed.Numeric.band h m):ℚ)/1000))
-    (hk : Atlas71.Physical.Mixed.Numeric.band h m ≤ 4) (hi : i ∈ Settlement.lane (Atlas71.Physical.Mixed.Numeric.band h m))
-    (hm : m ≤ h) (tot : 250220000000000000 = t.card)
-    (pr : Quintic.Catalog.Price5 g w t h m) (lf : CommonLift g w t h m)
-    (pay : Physical72 (venue (Atlas71.Physical.Mixed.Numeric.band h m) i) P r)
-    (tune : Tuning72 (venue (Atlas71.Physical.Mixed.Numeric.band h m) i).sheet.law.phase h) :
-    Live72.Outlet72 (venue (Atlas71.Physical.Mixed.Numeric.band h m) i) P r := by
-  obtain ⟨hv,F,d,p⟩ := q.plane
-  have hc := q.cuts hv p
-  obtain ⟨hy,hx⟩ := hc.2.2.2.2.2.1 axis
-  have hx₀ : planeX F < p7000 := by
-    exact_mod_cast (hc.1.trans (mul_le_mul_of_nonneg_left q.degrees.2.1 (by norm_num))).trans_lt
-      (show (4:ℚ)*2920 < p7000 by norm_num [p7000])
-  rcases p.branch f.par.prime (p.xy.trans_lt hx₀) with hn|⟨H,v⟩
-  · exact f.byProbe q hv p hy hx hn (Edge72.edgeAt hk hi).2 tune
-  have he := p.degree_one f.par.prime f.par.size ((v.lift.fits p.free).polar p.xy hy) v.graph.law v.graph.live
-  subst d
-  exact q.lastGraph f hk hi hm tot pr lf pay hv p hy hx v
-
-end Iris71.Certificate.Corridor.Section
-end
-end
-section
-set_option maxHeartbeats 11000000
-set_option maxRecDepth 40000
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace Atlas71.Physical.Mixed.Numeric
-open Iris71.Geo Iris71.Certificate
-open Atlas71.Multi Iris71 Iris71.Geo Iris71.Dual
-open Iris71.Certificate.Corridor Iris71.Certificate.Corridor.Section Iris71.Certificate.Corridor.Auction
-open Iris71.Certificate.Corridor.Section.Live72
-open scoped Classical
-
-theorem axisGrades : AxisGrades72 := by
-  intro g w t h m N rows i j s cut sel
-  let C := (panel h m).cost h*1000
-  let Δ := keepOnly N C i t cut
-  let plan := pricing72 h m s.high
-  let E : ℚ := (panel h m).slope/1000
-  have ht : median < value i.stop := lt_of_eq_of_lt
-    (show median=Settlement.mid by norm_num [median,Settlement.mid,value,Iris71.Certificate.rat]) s.safe.2.2.1
-  have keep := sel.keep ht
-  have q : Regular N C i j g w t Δ cut := ⟨sel,ht,keep.sub,keep.ok⟩
-  obtain ⟨hm,c,hc,ready⟩ := bandService h m s.high
-  have hk : band h m ≤ 4 := by unfold Atlas71.Physical.Mixed.Numeric.band;split_ifs <;> decide
-  have eq : ((Port.factor72 (band h m):ℚ)/1000) = E := by
-    unfold E Atlas71.Physical.Mixed.Numeric.panel Atlas71.Physical.Mixed.Numeric.band
-    split_ifs <;> rfl
-  have he : 11 ≤ E := by
-    rw [← eq]
-    generalize band h m = k at hk ⊢
-    interval_cases k <;> norm_num [Port.factor72]
-  have hw (hn : band h m ≠ 4) : 1595/100 ≤ E := by
-    rw [← eq]
-    generalize band h m = k at hk hn ⊢
-    interval_cases k <;> norm_num [Port.factor72]
-    exact (hn rfl).elim
-  have loc := s.sel.located.row
-  have hq := quoted_at hk loc
-  have a := audited hk loc
-  have u := ready i loc
-  have cfg := (Edge72.edgeAt hk loc).2
-  have last := endsAt hk loc
-  intro _ _ _ P hp _ hn ho live cap axis
-  let r := postedRow N C i plan.terms Δ cut P
-  have lid := lids last ho cap
-  have f : Fence72 r P E := by
-    refine ⟨?_,he,?_,?_,?_,live.left,live.right,?_,fun h => (lid.full h).1,lid.front,lid.back⟩
-    · simpa only [axis] using live.parent
-    · simp only [r,postedRow,registerRow,ite_eq_right hn,axis]
-      rfl
-    · simp only [r,postedRow,registerRow,ite_eq_right hn,axis]
-      change E*degreeI P = 4*Lines.B*(E*(degreeG P/2+degreeI P/(4*Lines.B))-E*degreeG P/2)
-      norm_num [Lines.B];ring
-    · simp only [r,postedRow,registerRow,ite_eq_right hn,axis]
-      change E*degreeJ P = 4*Lines.A*(E*(degreeG P/2+degreeJ P/(4*Lines.A))-E*degreeG P/2)
-      norm_num [Lines.A];ring
-    by_cases hd : band h m = 4
-    · exact .inr (Fence72.last cfg last ho cap hd)
-    exact .inl (hw hd)
-  have pay : Physical72 (venue (band h m) i) P r := by
-    intro F d p hy b hx hz
-    have hi := (live.budget72 s.count).1
-    apply (q.batch (D:=plan.terms) s.sel hp).payPlane s.sel u.1 hc (by have := s.low; omega) s.high s.data
-      ⟨hq.ceiling,hq.sheet,hq.stop,a.1,a.2.1,a.2.2,u.2,hq.verified⟩ hm cfg.1 hi _ p hy hx hz
-    intro J hj
-    exact ((Finset.mem_filter.mp hj).2 : seating N C i J = P) ▸ (seated N C i J).cover
-  obtain ⟨_,_,h₁,h₂,h₃⟩ := u.1
-  exact live.axisRoute axis (eq.symm ▸ f) hk loc s.simple s.count s.five.1 s.five.2 pay
-    ⟨by have := s.low; omega,s.high,by omega,by omega,by omega⟩
-
-theorem finalShape : Shape72 := shapeByGrades motion72 axisGrades
-end Atlas71.Physical.Mixed.Numeric
-end
+theorem close14 : SplitResidual := by
+  intro f D S R H τ g hh hd hi hc
+  let _ : CharP baseK 2130706433 := charP_of_injective_ringHom (algebraMap K baseK).injective 2130706433
+  let _ : CharP extK 2130706433 :=
+    charP_of_injective_ringHom (lifted extK (F:=baseK)).injective 2130706433
+  let _ : Infinite extK := Infinite.of_injective (algebraMap (Polynomial baseK) extK)
+    (IsFractionRing.injective ..)
+  let P := MvPolynomial.map (algebraMap (Polynomial baseK) extK) H
+  obtain ⟨⟨hp,hl,hr,_⟩,hs,hwidth,_⟩ := hi
+  have hcases := hp.2.2
+  have hu : Raw.index H≤7 := by clear * - hcases;omega
+  have hgate := priceGate14 hcases
+  let v := topSlope H-H.totalDegree
+  have hdg : topSlope H=H.totalDegree+v := (Nat.add_sub_of_le (slope_range H).1).symm
+  have hv : v≤Raw.index H := by have := (slope_range H).2; omega
+  have hdegree := pairDegree14 H
+  have hmax := pairHigh14 hu
+  rcases hc with ⟨ht,hu',hp'⟩|⟨ht,hb,hm⟩
+  · have hmin : 2≤Bevel.topPair H := by
+      change 2≤DoubleCut.topPair H
+      omega
+    have card : Flight14 H.totalDegree (Raw.index H) (Bevel.topPair H) 2 := by
+      rcases hcases with ⟨he,_⟩|⟨he,h₁,h₂⟩|⟨he,h₁,h₂⟩
+      · omega
+      · rw [he]
+        exact plan_quad6 h₁ h₂ hmin hmax hdegree
+      rw [he]
+      exact plan_quad7 h₁ h₂ hmin hmax hdegree
+    exact τ.routeQuad14 g hh hd hgate hu ht hdg hl hr (card v hv hs)
+  change newFloor H.totalDegree (Raw.index H) < Banner.width P at hwidth
+  have hw : Banner.width P ≤ Raw.index H := (Banner.width_bound P).trans hh.full.index.le
+  rcases hcases with ⟨he,hb'⟩|⟨he,h₁,h₂⟩|⟨he,h₁,h₂⟩
+  · have low : 5≤Banner.width P := Plane.mixed_width (hh.mixed he)
+    have card : Plain14 H.totalDegree (Raw.index H) := by rw [he,hb'];exact route_five5_15_3
+    exact τ.routePlain14 g hh hd hgate (Or.inl ⟨he,hb'⟩) ht
+      (Or.inl ⟨le_antisymm (hw.trans he.le) low,Or.inl he⟩) hdg hl hr (card v hv hs)
+  · have hi₆ := hb he
+    have hmix : pderiv 2 (pderiv 3 P)≠0 := hm.mpr (Or.inr ⟨he,hi₆⟩)
+    have hmin := (mixedIndex14 hmix).2
+    change 2≤Bevel.topPair (MvPolynomial.map (algebraMap (Polynomial baseK) extK) H) at hmin
+    rw [SlopeTrim.base_pair] at hmin
+    have card : Flight14 H.totalDegree (Raw.index H) (Bevel.topPair H) 1 := by
+      rw [he]
+      exact plan_lin6 h₁ hi₆ hmin hmax hdegree
+    exact τ.routeLin14 g hh hd hgate he ht hmix hdg hl hr (card v hv hs)
+  have hnomix : pderiv 2 (pderiv 3 P)=0 := by
+    by_contra hn
+    have := hm.mp hn
+    omega
+  by_cases hh₁ : H.totalDegree≤13
+  · exact smallSeven14 g hh he h₁ hh₁ ht hnomix
+  have h₃ : 14≤H.totalDegree := by omega
+  have top : Clipped.endWeight P≤1 := (Clipped.base_top _).le.trans ht
+  have w₆ : Banner.width P≤6 := noMixed14 (hh.full.index.trans he) top hnomix
+  have card : Plain14 H.totalDegree (Raw.index H) := by rw [he];exact plan_seven h₃ h₂
+  rw [he] at hwidth
+  have w := sevenFloor14 h₃ h₂
+  have hh' : (Banner.width P=5 ∧ (Raw.index H=5 ∨ H.totalDegree≤14)) ∨
+      (Banner.width P=6 ∧ Raw.index H=7) := by
+    clear * - he w hwidth w₆
+    omega
+  exact τ.routePlain14 g hh hd hgate (Or.inr ⟨he,h₃,h₂⟩) ht hh' hdg hl hr (card v hv hs)
+end Peak7114Low
 end
 
 namespace ProximityPrize.Benchmark
 open Atlas71.Physical.Mixed.Numeric
 
-theorem candidate : ProtocolClaim 7113 827 2587 := by
+theorem upper_of_no_peak (closed : ¬ Peak7114) :
+    GoalPacket7101.ExcludeAt 250220000000000000 1008 5464 := by
   have col : Reported72 := reported (group_allocated (classified_groups (shaped finalShape)))
-  apply Koala7101.join_intervals Aster71.through1007
   intro r g t B V F a w c n u lo hi
-  exact exclude_reported col c n u lo hi
+  exact closed (reduce_peak col c n u lo hi)
+
+theorem candidate_of_split
+    (lower : GoalPacket7101.ExcludeAt 250220000000000000 1 1007)
+    (closed : ¬ Peak7114) : ProtocolClaim 7114 133 416 :=
+  Koala7101.join_at 1007 Koala7101.Protocol.scalar_list lower (upper_of_no_peak closed)
+
+theorem candidate_of_report
+    (lower : GoalPacket7101.ExcludeAt 250220000000000000 1 1007)
+    (report : PeakReported) : ProtocolClaim 7114 133 416 :=
+  candidate_of_split lower (no_peak report)
+
+theorem candidate_of_allocation
+    (lower : GoalPacket7101.ExcludeAt 250220000000000000 1 1007)
+    (alloc : PeakAllocated) : ProtocolClaim 7114 133 416 :=
+  candidate_of_report lower (peak_report alloc)
+
+theorem candidate_of_axes
+    (lower : GoalPacket7101.ExcludeAt 250220000000000000 1 1007)
+    (axes : PeakAxes) : ProtocolClaim 7114 133 416 :=
+  candidate_of_allocation lower (peak_of_groups (groups_of_axes axes))
+
+theorem upper7114 :
+    GoalPacket7101.ExcludeAt 250220000000000000 1008 5464 :=
+  upper_of_no_peak (no_peak (peak_report (peak_of_groups (groups_of_axes peakAxes))))
+
+theorem candidate_of_lower
+    (lower : GoalPacket7101.ExcludeAt 250220000000000000 1 1007) :
+    ProtocolClaim 7114 133 416 :=
+  Koala7101.join_at 1007 Koala7101.Protocol.scalar_list lower upper7114
+
+open Koala73.Protocol Aster71 Aster71.Raw Aster71.Tests Aster71.Contact Aster71.Layers in
+theorem transfer7114 : Peak7114Low.Transfer := by
+  let k := AlgebraicClosure Koala73.Protocol.K
+  let E := FractionRing (Polynomial k)
+  let _ : CharP k 2130706433 := charP_of_injective_ringHom (algebraMap Koala73.Protocol.K k).injective 2130706433
+  let _ : CharP E 2130706433 :=
+    charP_of_injective_ringHom (lifted E (F:=k)).injective 2130706433
+  let _ : Infinite E := Infinite.of_injective (algebraMap (Polynomial k) E)
+    (IsFractionRing.injective ..)
+  intro f R H D S τ src fit rich band bound
+  exact Aster71.Contact.relayTransfer (ρ:=algebraMap Koala73.Protocol.K k) (E:=E) Aster71.Contact.relayCards τ src fit rich band bound
+
+theorem candidate_of_prime (close : Peak7114Low.PrimeExclusion) :
+    ProtocolClaim 7114 133 416 :=
+  candidate_of_lower (Peak7114Low.lower transfer7114 close)
+
+theorem lower7114 :
+    GoalPacket7101.ExcludeAt 250220000000000000 1 705 :=
+  Peak7114Low.lowerBelow (by decide) transfer7114 Peak7114Low.short_lifted
+
+theorem candidate_of_remaining (close : Peak7114Low.Remaining) :
+    ProtocolClaim 7114 133 416 :=
+  candidate_of_prime (Peak7114Low.finish close)
+
+theorem candidate_of_middle
+    (middle : GoalPacket7101.ExcludeAt 250220000000000000 706 1007) :
+    ProtocolClaim 7114 133 416 := by
+  apply candidate_of_lower
+  intro r g t B V F a w h ht hm lo hi
+  by_cases hs : B.natDegree ≤ a + 705
+  · exact lower7114 h ht hm lo hs
+  exact middle h ht hm (by omega) hi
+
+theorem candidate_of_interior (done : Peak7114Low.Interior) :
+    ProtocolClaim 7114 133 416 :=
+  candidate_of_remaining (Peak7114Low.remaining_of_interior done)
+
+theorem candidate_of_residual (done : Peak7114Low.Residual) :
+    ProtocolClaim 7114 133 416 :=
+  candidate_of_interior (Peak7114Low.interior_of_residual done)
+
+theorem candidate_of_middle_residual (done : Peak7114Low.MiddleResidual) :
+    ProtocolClaim 7114 133 416 :=
+  candidate_of_residual (Peak7114Low.residual_of_middle done)
+
+theorem candidate_of_split_residual (done : Peak7114Low.SplitResidual) :
+    ProtocolClaim 7114 133 416 :=
+  candidate_of_middle_residual (Peak7114Low.middle_of_split done)
+
+theorem candidate : ProtocolClaim 7114 133 416 :=
+  candidate_of_split_residual Peak7114Low.close14
 
 end ProximityPrize.Benchmark

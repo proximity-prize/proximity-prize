@@ -411,9 +411,6 @@ end
 /- IrisDualDegree -/
 section
 namespace Iris71.Dual
-def lowDegreeN (g : ℕ) := max (10*unit) (timesUp 610000000 g)
-def jetDegreeN (g : ℕ) := timesUp 364500000 g
-def areaCostN (g : ℕ) := max (timesUp 3720000000 g) (timesUp 1330000000 (timesUp g g)+2*unit)
 def graphCostN (g h : ℕ) :=
   timesUp 216123 (timesUp g g)+timesUp 4387 (timesUp h h)+timesUp 359 (timesUp g h)
 def invDegreeN (g r v : ℕ) :=

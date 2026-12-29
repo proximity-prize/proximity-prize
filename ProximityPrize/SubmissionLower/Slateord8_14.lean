@@ -1,5 +1,7 @@
--- TiltMoving
 import ProximityPrize.SubmissionLower.Slateord7_13
+set_option Elab.async false
+set_option linter.all false
+-- TiltMoving
 set_option linter.all false
 set_option Elab.async false
 set_option linter.unusedSectionVars false
@@ -28,7 +30,7 @@ open Banner
 variable {k i' h' k' : ℕ}
 theorem tilt_down (ha : allowed 131071 j m e) (hl : L≤j) (hh : h≤1007) :
     allowed (131071+h) L m e := by
-  have hx := Nat.mul_le_mul_left e (show L+178344-(131071+h)≤j+178344-131071 by omega)
+  have hx := Nat.mul_le_mul_left e (show L+178334-(131071+h)≤j+178334-131071 by omega)
   exact ⟨by omega,(Nat.add_le_add hx hl).trans ha.2⟩
 
 theorem tilt_line (hh : h≤1007) (hline : OnLine p q 0 h 1007) (hi : i=131071*b ∨ 132078*b≤ i) :

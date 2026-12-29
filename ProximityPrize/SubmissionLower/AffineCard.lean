@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionLower.Slateord5_16
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 noncomputable section
 namespace Aster71.Swell.Affine
@@ -17,13 +17,16 @@ def verticalFast (r : ℕ) (m : Bool) := if r=2 ∧ m=false then 2 else 3
 def horizontalFast (χ r : ℕ) (m : Bool) (b : ℕ) := max 3 (if r=2 ∧ (χ=14 ∨ χ=15) ∧ b=12 then (if m=true then 18 else 30) else if r=2 ∧ m=true then 2*b-5 else if r=3 ∧ 12≤b then 3*b-10 else if r=3 ∧ 9≤b then 3*b-9 else 3*b-5)
 def height (σ : Scheme) (u : ℕ) := if σ.2 then verticalFast σ.1.2.1 σ.1.2.2 else vertical u
 def lengthX (σ : Scheme) (b u : ℕ) := if σ.2 then horizontalFast σ.1.1 σ.1.2.1 σ.1.2.2 b else horizontal b u
-def fastWage (n : ℕ) := 87665+(74*n+72)/73
+def fastWage (n : ℕ) := 87676+(74*n+72)/73
 
-theorem fastWage_bound (n : ℕ) (_hn : n≤600) :
-    7685000000*(43200+n) ≤ fastWage n ^ 2 * 43200 := by
+theorem fastWage_bound (n : ℕ) (_hn : n≤688) :
+    7687000000*(43200+n) ≤ fastWage n ^ 2 * 43200 := by
   have hh : 74*n ≤ 73*((74*n+72)/73) := by omega
   unfold fastWage
-  nlinarith only [hh,_hn,Nat.zero_le n,Nat.zero_le (((74*n+72)/73)^2)]
+  have ht (k : ℕ) : 180*k ≤ k^2+8100 := by
+    zify
+    nlinarith only [sq_nonneg ((k:ℤ)-90)]
+  nlinarith only [hh,Nat.zero_le n,ht ((74*n+72)/73)]
 
 theorem fastWage_pos (n : ℕ) : 0<fastWage n := by
   unfold fastWage
@@ -113,7 +116,7 @@ structure Offer (σ : Scheme) (b u a w l e : ℕ) (k y : ℚ) : Prop where
   above : 1007*k<y
   cap : y≤1007*l
   gain : Cut (fuel σ b u) (1007*(both σ b u a w l+drift σ b u l)) (drift σ b u l)
-    (1007*both σ b u a w l*47273) y (y-1007*k) y (y/1007)
+    (1007*both σ b u a w l*47263) y (y-1007*k) y (y/1007)
   bend : Cut (fuel σ b u) (1007*(both σ b u a w l+drift σ b u l)) (drift σ b u l)
     (1007*both σ b u a w l*hazard u) y (y-1007*k) e (y/1007)
 
@@ -165,7 +168,7 @@ def nodeTest (σ : Scheme) (b u a w l e k y : ℕ) :=
   let m := both σ b u a w l
   let n := drift σ b u l
   decide (1007*k<y ∧ y≤1007*l) &&
-    cutTest (fuel σ b u) (1007*(m+n)) n (1007*m*47273) y (y-1007*k) y y &&
+    cutTest (fuel σ b u) (1007*(m+n)) n (1007*m*47263) y (y-1007*k) y y &&
     cutTest (fuel σ b u) (1007*(m+n)) n (1007*m*hazard u) y (y-1007*k) e y
 
 theorem node_sound (he : 0<e) (h : nodeTest σ b u a w l e k j=true) :
@@ -182,9 +185,9 @@ def Slash (c m n k : ℕ) (μ τ : ℚ) :=
   ((m:ℚ)+n)/(τ*τ)+n/τ+m/(μ*τ*(τ-k))<c
 
 theorem slash (hp : 0<y) (he : 0<e)
-    (hc : Cut c (1007*(m+n)) n (1007*m*47273) y (y-1007*k) y (y/1007))
+    (hc : Cut c (1007*(m+n)) n (1007*m*47263) y (y-1007*k) y (y/1007))
     (hd : Cut c (1007*(m+n)) n (1007*m*t) y (y-1007*k) e (y/1007)) :
-    Slash c m n k (1007/max 47273 ((t:ℚ)*y/e)) (y/1007) := by
+    Slash c m n k (1007/max 47263 ((t:ℚ)*y/e)) (y/1007) := by
   unfold Cut at hc hd
   have hpay : (((1007*(m+n):ℕ):ℚ))/(y*(y/1007))=((m:ℚ)+n)/((y/1007)*(y/1007)) := by
     push_cast
@@ -213,14 +216,14 @@ theorem slash (hp : 0<y) (he : 0<e)
       field_simp
 
 theorem Offer.slope (he : 0<e) (h : Offer σ b u a w l e k y) :
-    ∃ κ μ τ : ℚ,47273≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 1007=κ*μ ∧
+    ∃ κ μ τ : ℚ,47263≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 1007=κ*μ ∧
       κ*(μ*τ)=y ∧ hazard u*(μ*τ)≤e ∧
       Slash (fuel σ b u) (both σ b u a w l) (drift σ b u l) k μ τ := by
   have h₀ := h.above
   have h₁ := h.cap
   have hy : 0<y := lt_of_le_of_lt (by positivity) h₀
-  let κ : ℚ := max 47273 ((hazard u:ℚ)*y/e)
-  have hk : 47273≤κ := le_max_left ..
+  let κ : ℚ := max 47263 ((hazard u:ℚ)*y/e)
+  have hk : 47263≤κ := le_max_left ..
   have hk' : 0<κ := lt_of_lt_of_le (by norm_num) hk
   refine ⟨κ,1007/κ,y/1007,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
     ?_,?_,?_,slash hy he h.gain h.bend⟩
@@ -392,7 +395,7 @@ structure OfferF (σ : Scheme) (b u a w l e : ℕ) (k y : ℚ) : Prop where
   above : 1007*k<y
   cap : y≤1007*l
   gain : Cut (fuel σ b u) (1007*(both σ b u a w l+drift σ b u l)) (drift σ b u l)
-    (39*1007*both σ b u a w l*47273) y (y-1007*k) (38*y+40*1007*k) (y/1007)
+    (39*1007*both σ b u a w l*47263) y (y-1007*k) (38*y+40*1007*k) (y/1007)
   bend : Turn (fuel σ b u) (both σ b u a w l) (drift σ b u l)
     (both σ b u a w l*hazard u) k (y-1007*k) e (y/1007)
 
@@ -429,7 +432,7 @@ def nodeTestF (σ : Scheme) (b u a w l e k y : ℕ) :=
   let m := both σ b u a w l
   let n := drift σ b u l
   decide (0<k ∧ 1007*k<y ∧ y≤1007*l) &&
-    cutTest (fuel σ b u) (1007*(m+n)) n (39*1007*m*47273) y (y-1007*k) (38*y+40*1007*k) y &&
+    cutTest (fuel σ b u) (1007*(m+n)) n (39*1007*m*47263) y (y-1007*k) (38*y+40*1007*k) y &&
     cutTest (fuel σ b u) (1007*(m+n)) n (39*1007*(m*hazard u)*y) y (y-1007*k) ((38*y+40*1007*k)*e) y
 
 theorem node_soundF (he : 0<e) (h : nodeTestF σ b u a w l e k j=true) :
@@ -446,9 +449,9 @@ def SlashF (c m n k : ℕ) (μ τ : ℚ) :=
   ((m:ℚ)+n)/(τ*τ)+n/τ+m/(μ*Gauge.shiftWidth μ τ k*(τ-k))<c
 
 theorem slashF (hk : (0:ℚ)<k) (hp : 1007*k<y) (he : 0<e)
-    (hc : Cut c (1007*(m+n)) n (39*1007*m*47273) y (y-1007*k) (38*y+40*1007*k) (y/1007))
+    (hc : Cut c (1007*(m+n)) n (39*1007*m*47263) y (y-1007*k) (38*y+40*1007*k) (y/1007))
     (hd : Turn c m n (m*t) (k:ℚ) (y-1007*k) e (y/1007)) :
-    SlashF c m n k (1007/max 47273 ((t:ℚ)*y/e)) (y/1007) := by
+    SlashF c m n k (1007/max 47263 ((t:ℚ)*y/e)) (y/1007) := by
   unfold Cut at hc
   have hpay : (((1007*(m+n):ℕ):ℚ))/(y*(y/1007))=((m:ℚ)+n)/((y/1007)*(y/1007)) := by
     push_cast
@@ -460,8 +463,8 @@ theorem slashF (hk : (0:ℚ)<k) (hp : 1007*k<y) (he : 0<e)
   have hf := sub_pos.mpr hp
   have he' : (0:ℚ)<e := by exact_mod_cast he
   have hR : y/1007-k=(y-1007*k)/1007 := by ring
-  have hsmall : (1007:ℚ)/max 47273 ((t:ℚ)*y/e) ≤ 1/46 := by
-    have hm : (47273:ℚ) ≤ max 47273 ((t:ℚ)*y/e) := le_max_left ..
+  have hsmall : (1007:ℚ)/max 47263 ((t:ℚ)*y/e) ≤ 1/46 := by
+    have hm : (47263:ℚ) ≤ max 47263 ((t:ℚ)*y/e) := le_max_left ..
     rw [div_le_iff₀ (lt_of_lt_of_le (by norm_num) hm)]
     linarith only [hm]
   rw [show (38:ℚ)*(y-1007*k)+78*1007*k=38*y+40*1007*k by ring] at hd
@@ -483,14 +486,14 @@ theorem slashF (hk : (0:ℚ)<k) (hp : 1007*k<y) (he : 0<e)
     <;> ring
 
 theorem OfferF.slope (he : 0<e) (h : OfferF σ b u a w l e k y) :
-    ∃ κ μ τ : ℚ,47273≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 1007=κ*μ ∧
+    ∃ κ μ τ : ℚ,47263≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 1007=κ*μ ∧
       κ*(μ*τ)=y ∧ hazard u*(μ*τ)≤e ∧
       SlashF (fuel σ b u) (both σ b u a w l) (drift σ b u l) k μ τ := by
   have h₀ := h.above
   have h₁ := h.cap
   have hy : 0<y := lt_of_le_of_lt (by positivity) h₀
-  let κ : ℚ := max 47273 ((hazard u:ℚ)*y/e)
-  have hk : 47273≤κ := le_max_left ..
+  let κ : ℚ := max 47263 ((hazard u:ℚ)*y/e)
+  have hk : 47263≤κ := le_max_left ..
   have hk' : 0<κ := lt_of_lt_of_le (by norm_num) hk
   refine ⟨κ,1007/κ,y/1007,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
     ?_,?_,?_,slashF h.step h.above he h.gain h.bend⟩
@@ -743,23 +746,6 @@ theorem stretch (hd : 0<d) (hs : chainMix σ b u a w l e i x xs=true) :
       omega
     exact ih hh
 
--- [ag1 esp_rowplan_nat: affineCardD]
-theorem cardD (h : pageMix σ b 6 a w l e i x xs=true)
-    (hf₁ : fitD a w z p=true) (hf₂ : fitD (a-b) (w-6) (z-2) (p-r)=true)
-    (hr : r=2 ∨ r=3) (hs : Aster71.Swell.cardDCheckFast b a w z p r c cuts (stride σ) i x xs=true) :
-    CardD σ b 6 a w z p r l e c := by
-  obtain ⟨ha,hc⟩ := page_basic h
-  refine ⟨ha,hr,fun ho => ⟨fun t => march (6*t/(6*stride σ)) i x xs,?_,
-    fun t ht => bdr_mix ha.positive le_rfl ht hc⟩⟩
-  obtain ⟨c₀,hc₀,hcost⟩ := Aster71.Swell.cardDCheckFast_sound (fitD_sound hf₁) hr (fitD_sound hf₂) ho hs
-  apply le_trans _ ((bankD (fitD_sound hf₁) hr (fitD_sound hf₂) hc₀ ho).trans hcost)
-  apply sum_le_sum
-  intro t _
-  apply Nat.mul_le_mul_left
-  dsimp only [bdr]
-  rw [show 6*t/(6*radius 6)=t by unfold radius;norm_num,
-      Nat.mul_div_mul_left _ _ (by decide : 0<6)]
-  exact stretch (by unfold stride;split_ifs <;> decide) hc
 end Aster71.Swell.Affine
 end
 end TiltCard

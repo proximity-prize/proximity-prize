@@ -7,12 +7,7 @@ set_option linter.unusedSectionVars false
 /- IrisDualScale -/
 section
 namespace Iris71.Dual
-def unit : ℕ := 100000000
 def val (x : ℕ) : ℚ := Certificate.rat unit x
-def times (x y : ℕ) := x*y/unit
-def «over» (x y : ℕ) := x*unit/y
-def timesUp (x y : ℕ) := times x y+1
-def overUp (x y : ℕ) := «over» x y+1
 theorem unit_pos : 0 < unit := by decide
 theorem unit_q : 0 < (unit : ℚ) := by exact_mod_cast unit_pos
 theorem val_nn (x : ℕ) : 0 ≤ val x := Certificate.rat_nonneg _ _
@@ -206,77 +201,43 @@ def blocks (p : ℕ) : ℕ := p % 16
 def stop (p i : ℕ) : ℕ := if i = 0 then 0 else (p >>> (4 + (i-1)*13)) % 2048
 def tag (p i : ℕ) : ℕ := (p >>> (15 + i*13)) % 4
 def arg (p i : ℕ) : ℕ := (p >>> (4 + blocks p * 13 + i*35)) % (1 <<< 35)
--- [ag1 esp_quinticrows_nat: runCheck]
-private def runCheckLoop (n lim : ℕ) (test : ℕ → ℕ → ℕ → ℕ → Bool)
-    (cost : ℕ → ℕ → ℕ → ℕ → ℕ) : ℕ → ℕ → ℕ → ℕ → ℕ → Bool
-  | 0, l, _, _, acc => Nat.beq l n && Nat.ble (Nat.add acc 1) lim
-  | rem + 1, l, hdr, args, acc =>
-    let r := Nat.land hdr 2047
-    let t := Nat.land (Nat.shiftRight hdr 11) 3
-    let q := Nat.land args 34359738367
-    Nat.ble (Nat.add l 1) r && Nat.ble r n && test l r t q &&
-    runCheckLoop n lim test cost rem r (Nat.shiftRight hdr 13) (Nat.shiftRight args 35)
-      (Nat.add acc (cost l r t q))
-
 def runCheck (n m p : ℕ) (test : ℕ → ℕ → ℕ → ℕ → Bool)
     (cost : ℕ → ℕ → ℕ → ℕ → ℕ) : Bool :=
-  let bl := Nat.land p 15
-  runCheckLoop n (Nat.mul n m) test cost bl 0
-    (Nat.shiftRight p 4) (Nat.shiftRight p (Nat.add 4 (Nat.mul bl 13))) 0
-
+  decide (stop p (blocks p) = n) &&
+  allN (blocks p) (fun i =>
+    let l := stop p i
+    let r := stop p (i+1)
+    decide (l < r ∧ r ≤ n) && test l r (tag p i) (arg p i)) &&
+  decide (sumN (blocks p)
+    (fun i => cost (stop p i) (stop p (i+1)) (tag p i) (arg p i)) < n*m)
 theorem segments_telescope (p n : ℕ) (f : ℕ → ℚ) :
     (∑ i ∈ range n, segment (stop p i) (stop p (i+1)) f) =
       ∑ j ∈ range (stop p n), f j := by
   induction n with
   | zero => simp [stop]
   | succ n ih => rw [sum_range_succ,ih,segment]; ring
-
-private theorem runCheckLoop_sound {n lim s : ℕ} {test : ℕ → ℕ → ℕ → ℕ → Bool}
-    {cost : ℕ → ℕ → ℕ → ℕ → ℕ} {f : ℕ → ℚ} (hs : 0 < s)
-    (hblock : ∀ l r t q, l < r → r ≤ n → test l r t q = true →
-      segment l r f ≤ rat s (cost l r t q))
-    (rem l hdr args acc : ℕ)
-    (h : runCheckLoop n lim test cost rem l hdr args acc = true) :
-    (∑ j ∈ range n, f j) - (∑ j ∈ range l, f j) + rat s acc < rat s lim := by
-  induction rem generalizing l hdr args acc with
-  | zero =>
-    unfold runCheckLoop at h
-    rw [Bool.and_eq_true, Nat.beq_eq, Nat.ble_eq] at h
-    rcases h with ⟨rfl, hacc⟩
-    rw [sub_self, zero_add]
-    have hs' : 0 < (s : ℚ) := by exact_mod_cast hs
-    rw [rat, rat, div_lt_div_iff_of_pos_right hs']
-    have hlt : acc < lim := by change acc + 1 ≤ lim at hacc; omega
-    exact_mod_cast hlt
-  | succ rem ih =>
-    unfold runCheckLoop at h
-    dsimp only at h
-    rw [Bool.and_eq_true, Bool.and_eq_true, Bool.and_eq_true, Nat.ble_eq, Nat.ble_eq] at h
-    rcases h with ⟨⟨⟨hlr, hrn⟩, htest⟩, hrec⟩
-    have hlt : l < Nat.land hdr 2047 := by change l + 1 ≤ _ at hlr; omega
-    have hih := ih _ _ _ _ hrec
-    have hseg := hblock _ _ _ _ hlt hrn htest
-    unfold segment at hseg
-    have hadd : rat s (Nat.add acc (cost l (Nat.land hdr 2047) (Nat.land (Nat.shiftRight hdr 11) 3) (Nat.land args 34359738367))) =
-        rat s acc + rat s (cost l (Nat.land hdr 2047) (Nat.land (Nat.shiftRight hdr 11) 3) (Nat.land args 34359738367)) :=
-      rat_add s acc _
-    rw [hadd] at hih
-    linarith only [hih, hseg]
-
 theorem runCheck.sound {n m p s : ℕ} {test : ℕ → ℕ → ℕ → ℕ → Bool}
     {cost : ℕ → ℕ → ℕ → ℕ → ℕ} {f : ℕ → ℚ} (hs : 0 < s)
     (hblock : ∀ l r t q, l < r → r ≤ n → test l r t q = true →
       segment l r f ≤ rat s (cost l r t q))
     (h : runCheck n m p test cost = true) :
     ∑ j ∈ range n, f j < (n : ℚ) * rat s m := by
-  unfold runCheck at h
-  dsimp only at h
-  have hres := runCheckLoop_sound hs hblock _ 0 _ _ 0 h
-  simp only [Finset.range_zero, Finset.sum_empty, sub_zero, rat, Nat.cast_zero, zero_div, add_zero] at hres ⊢
-  have hm : ((Nat.mul n m : ℕ) : ℚ) / (s : ℚ) = (n : ℚ) * ((m : ℚ) / (s : ℚ)) := by
-    change ((n * m : ℕ) : ℚ) / (s : ℚ) = _
-    rw [Nat.cast_mul, mul_div_assoc]
-  rwa [hm] at hres
+  simp only [runCheck,Bool.and_eq_true,decide_eq_true_eq,allN_eq] at h
+  obtain ⟨⟨hend,hblocks⟩,hsum⟩ := h
+  let C := fun i => cost (stop p i) (stop p (i+1)) (tag p i) (arg p i)
+  have hc : sumN (blocks p) C < n*m := hsum
+  have hrat : rat s (sumN (blocks p) C) < (n : ℚ) * rat s m := by
+    have hs' : 0 < (s : ℚ) := by exact_mod_cast hs
+    rw [rat, rat, ← mul_div_assoc,div_lt_div_iff_of_pos_right hs']
+    exact_mod_cast hc
+  rw [rat_sum] at hrat
+  have heq := segments_telescope p (blocks p) f
+  rw [hend] at heq
+  rw [← heq]
+  apply lt_of_le_of_lt _ hrat
+  refine sum_le_sum fun i hi => ?_
+  obtain ⟨⟨hlr,hr⟩,h₀⟩ := hblocks i (mem_range.mp hi)
+  exact hblock _ _ _ _ hlr hr h₀
 def ceiling (a b : ℕ) : ℕ := (a+b-1)/b
 theorem ceiling_le {a b : ℕ} (hb : 0 < b) : (a : ℚ) ≤ (ceiling a b : ℚ)*b := by
   have h : a+b-1 < (ceiling a b+1)*b :=
@@ -638,50 +599,23 @@ section
 set_option maxHeartbeats 500000
 namespace Iris71.Certificate
 variable {d n S l r a T u c D z y : ℕ} {R P «X» : ℕ → ℕ}
--- [ag1 esp_quinticrows_nat: moveCheck]
-private theorem qr_add (a b : ℕ) : Nat.add a b = a + b := rfl
-private theorem qr_mul (a b : ℕ) : Nat.mul a b = a * b := rfl
-private theorem qr_sub (a b : ℕ) : Nat.sub a b = a - b := rfl
-private theorem qr_div (a b : ℕ) : Nat.div a b = a / b := rfl
-
 def endOK (d S a T u : ℕ) : Bool :=
-  Nat.ble (Nat.mul (Nat.mul (Nat.mul (Nat.mul 2 (Nat.sub d 1)) u) a) S)
-    (Nat.mul T (Nat.add (Nat.mul d (Nat.mul S S)) (Nat.mul (Nat.sub d 2) (Nat.mul u u))))
-
+  decide (2*(d-1)*u*a*S ≤ T*(d*S^2+(d-2)*u^2))
 def affineOK (d S a T u c D : ℕ) : Bool :=
-  let s2 := Nat.mul S S
-  let u2 := Nat.mul u u
-  let cd := match d with
-    | 3 => Nat.mul (Nat.mul c c) c
-    | 4 => let c2 := Nat.mul c c; Nat.mul c2 c2
-    | _ => Nat.pow c d
-  let sd2 := match d with
-    | 3 => S
-    | 4 => s2
-    | _ => Nat.pow S (Nat.sub d 2)
-  let d1u2 := Nat.mul (Nat.mul 2 (Nat.sub d 1)) u
-  Nat.ble 1 u && Nat.ble u S && Nat.ble cd (Nat.mul (Nat.sub s2 u2) sd2) && Nat.ble D a &&
-  Nat.ble (Nat.mul T (Nat.add (Nat.mul d s2) (Nat.mul (Nat.sub d 2) u2))) (Nat.mul (Nat.mul d1u2 a) S) &&
-  Nat.ble (Nat.mul d1u2 D) (Nat.mul (Nat.mul d T) c)
-
+  decide (0 < u ∧ u ≤ S ∧ c^d ≤ (S^2-u^2)*S^(d-2) ∧ D ≤ a ∧
+    T*(d*S^2+(d-2)*u^2) ≤ 2*(d-1)*u*a*S ∧ 2*(d-1)*u*D ≤ d*T*c)
 theorem endOK.sound (hd : GoodDim d) (hS : 0 < S)
     (h : endOK d S a T u = true) :
     EndFit d (rat S a) (rat S T) (rat S u) := by
   have hS' : 0 < (S : ℚ) := by exact_mod_cast hS
   have h₁ : 1 ≤ d := by rcases hd with rfl|rfl <;> decide
   have h₂ : 2 ≤ d := by rcases hd with rfl|rfl <;> decide
-  unfold endOK at h
-  rw [Nat.ble_eq] at h
-  simp only [qr_add, qr_mul, qr_sub] at h
-  have h' : 2 * (d - 1) * u * a * S ≤ T * (d * S ^ 2 + (d - 2) * u ^ 2) := by
-    simpa only [sq] using h
-  have hh := Nat.cast_le (α := ℚ) |>.mpr h'
+  have hh := Nat.cast_le (α := ℚ) |>.mpr (of_decide_eq_true h)
   simp only [Nat.cast_mul, Nat.cast_add, Nat.cast_pow, Nat.cast_sub h₁,
     Nat.cast_sub h₂, Nat.cast_one, Nat.cast_ofNat] at hh
   unfold EndFit rat
   field_simp
   linarith only [hh]
-
 theorem affineOK.sound (hd : GoodDim d) (hS : 0 < S)
     (h : affineOK d S a T u c D = true) :
     AffineFit d (rat S a) (rat S T) (rat S u) (rat S c) (rat S D) := by
@@ -689,25 +623,7 @@ theorem affineOK.sound (hd : GoodDim d) (hS : 0 < S)
   have h₁ : 1 ≤ d := by rcases hd with rfl|rfl <;> decide
   have h₂ : 2 ≤ d := by rcases hd with rfl|rfl <;> decide
   unfold affineOK at h
-  dsimp only at h
-  simp only [Bool.and_eq_true, Nat.ble_eq] at h
-  obtain ⟨⟨⟨⟨⟨hu1, hu'⟩, hc0⟩, hD⟩, hl0⟩, hs0⟩ := h
-  have hu : 0 < u := by omega
-  have hc : c ^ d ≤ (S ^ 2 - u ^ 2) * S ^ (d - 2) := by
-    rcases hd with rfl | rfl
-    · change c * c * c ≤ (S * S - u * u) * S at hc0
-      have h1 : c * c * c = c ^ 3 := by ring
-      have h2 : S * S = S ^ 2 := by ring
-      have h3 : u * u = u ^ 2 := by ring
-      rw [h1, h2, h3] at hc0; simpa using hc0
-    · change c * c * (c * c) ≤ (S * S - u * u) * (S * S) at hc0
-      have h1 : c * c * (c * c) = c ^ 4 := by ring
-      have h2 : S * S = S ^ 2 := by ring
-      have h3 : u * u = u ^ 2 := by ring
-      rw [h1, h2, h3] at hc0; simpa using hc0
-  simp only [qr_add, qr_mul, qr_sub] at hl0 hs0
-  have hl : T * (d * S ^ 2 + (d - 2) * u ^ 2) ≤ 2 * (d - 1) * u * a * S := by simpa only [sq] using hl0
-  have hs : 2 * (d - 1) * u * D ≤ d * T * c := hs0
+  obtain ⟨hu,hu',hc,hD,hl,hs⟩ := of_decide_eq_true h
   refine ⟨rat_pos hS hu, rat_one hS hu', rat_nonneg _ _, ?_, rat_nonneg _ _,
     (rat_le hS).mpr hD, ?_, ?_⟩
   · rw [rat_complement hS hu']
@@ -728,32 +644,20 @@ theorem affineOK.sound (hd : GoodDim d) (hS : 0 < S)
     unfold rat
     field_simp
     linarith only [hh]
-
-def endCost (S z T y l r : ℕ) : ℕ :=
-  Nat.div (Nat.add (Nat.add (Nat.mul (Nat.mul (Nat.sub r l) z) S) (Nat.mul T y)) (Nat.sub S 1)) S
-
-def affineCost (S z a D y l r : ℕ) : ℕ :=
-  Nat.div (Nat.add (Nat.sub (Nat.mul (Nat.mul (Nat.sub r l) (Nat.add z a)) S) (Nat.mul D y)) (Nat.sub S 1)) S
-
+def endCost (S z T y l r : ℕ) : ℕ := ceiling ((r-l)*z*S + T*y) S
+def affineCost (S z a D y l r : ℕ) : ℕ := ceiling ((r-l)*(z+a)*S - D*y) S
 theorem endCost.sound (hS : 0 < S) (hlr : l ≤ r) :
     ((r : ℚ)-l)*rat S z + rat S T * rat S y ≤ rat S (endCost S z T y l r) := by
   have hS' : 0 < (S : ℚ) := by exact_mod_cast hS
-  have heq : endCost S z T y l r = ceiling ((r - l) * z * S + T * y) S := by
-    unfold endCost ceiling; simp only [qr_add, qr_mul, qr_sub, qr_div]; congr 1; omega
-  rw [heq]
   apply le_trans _ (rat_ceil hS)
   unfold rat
   rw [Nat.cast_add,Nat.cast_mul,Nat.cast_mul,Nat.cast_sub hlr,Nat.cast_mul]
   field_simp
   exact le_rfl
-
 theorem affineCost.sound (hS : 0 < S) (hlr : l ≤ r) :
     ((r : ℚ)-l)*(rat S z + rat S a) - rat S D * rat S y ≤
       rat S (affineCost S z a D y l r) := by
   have hS' : 0 < (S : ℚ) := by exact_mod_cast hS
-  have heq : affineCost S z a D y l r = ceiling ((r - l) * (z + a) * S - D * y) S := by
-    unfold affineCost ceiling; simp only [qr_add, qr_mul, qr_sub, qr_div]; congr 1; omega
-  rw [heq]
   apply le_trans _ (rat_ceil hS)
   have h : ((r-l)*(z+a)*S : ℕ) ≤ ((r-l)*(z+a)*S-D*y)+D*y := by omega
   have hh := Nat.cast_le (α := ℚ) |>.mpr h
@@ -761,22 +665,15 @@ theorem affineCost.sound (hS : 0 < S) (hlr : l ≤ r) :
   unfold rat
   field_simp
   linarith only [hh]
-
 def moveTest (d S a T u c D : ℕ) (P : ℕ → ℕ) (l _r t _q : ℕ) : Bool :=
-  match t with
-  | 0 => true
-  | 1 => endOK d S a T (Nat.sub (P (Nat.add l 1)) (P l))
-  | _ => affineOK d S a T u c D
-
+  if t = 0 then true else if t = 1 then endOK d S a T (cell P l)
+  else affineOK d S a T u c D
 def moveCost (S z a T D : ℕ) (R P «X» : ℕ → ℕ) (l r t _q : ℕ) : ℕ :=
-  match t with
-  | 0 => Nat.sub («X» r) («X» l)
-  | 1 => endCost S z T (Nat.sub (P r) (P l)) l r
-  | _ => affineCost S z a D (Nat.sub (R r) (R l)) l r
-
+  if t = 0 then diff «X» l r
+  else if t = 1 then endCost S z T (diff P l r) l r
+  else affineCost S z a D (diff R l r) l r
 def moveCheck (n S M d z a T u c D p : ℕ) (R P «X» : ℕ → ℕ) : Bool :=
   runCheck n M p (moveTest d S a T u c D P) (moveCost S z a T D R P «X»)
-
 theorem moveCheck.sound {M p : ℕ} {L : Layers (rat S M)} {b : ℚ}
     (H : Roots n S d R P) (hX : PayTable L n S «X») (hd : GoodDim d)
     (hT : 0 < rat S T) (hM : Moving L d b (rat S a) (rat S T))
@@ -789,12 +686,17 @@ theorem moveCheck.sound {M p : ℕ} {L : Layers (rat S M)} {b : ℚ}
   intro l r t q hlr hr ht
   unfold moveTest at ht
   unfold moveCost
-  rcases t with _ | _ | t
-  · exact hX.segment hlr.le hr
-  · exact (end_segment H hm hd hT (rat_nonneg _ _) hlr hr
+  by_cases ht₀ : t = 0
+  · rw [ite_eq_left ht₀]
+    exact hX.segment hlr.le hr
+  rw [ite_eq_right ht₀] at ht ⊢
+  by_cases ht₁ : t = 1
+  · rw [ite_eq_left ht₁] at ht ⊢
+    exact (end_segment H hm hd hT (rat_nonneg _ _) hlr hr
       (endOK.sound hd H.scale ht)).trans (endCost.sound H.scale hlr.le)
-  · exact (affine_segment H hm hd hT (rat_nonneg _ _) hlr hr
-      (affineOK.sound hd H.scale ht)).trans (affineCost.sound H.scale hlr.le)
+  rw [ite_eq_right ht₁] at ht ⊢
+  exact (affine_segment H hm hd hT (rat_nonneg _ _) hlr hr
+    (affineOK.sound hd H.scale ht)).trans (affineCost.sound H.scale hlr.le)
 end Iris71.Certificate
 end
 
@@ -902,9 +804,8 @@ structure Rows where
   last : ℕ
   w : ℕ → ℕ
   z : ℕ → ℕ
--- [ag1 esp_quinticrows_nat: rowsCheck]
 def Rows.check (J : Rows) (T₀ TE : ℕ) (test : ℕ → Bool) : Bool :=
-  Nat.ble (J.z 0) T₀ && Nat.ble (Nat.add TE 1) (J.z (Nat.add J.last 1)) && allN (Nat.add J.last 1) test
+  decide (J.z 0 ≤ T₀ ∧ TE < J.z (J.last+1)) && allN (J.last+1) test
 def Rows.momentCheck (J : Rows) (S U C : ℕ) : Bool :=
   allN (J.last+1) fun i => decide (J.w i * (U-J.z i) ≤ C*S)
 def Rows.prefixCheck (J : Rows) (n : ℕ) (right cap pick : ℕ → ℕ) : Bool :=
@@ -924,9 +825,8 @@ theorem Rows.ready {test : ℕ → Bool} (hS : 0 < S) (h : J.check T₀ TE test 
     (H : ∀ j ≤ J.last, test j = true →
       AtMass I weight t (rat S (J.w j)) (rat S (J.z (j+1)))) :
     J.Ready S T₀ TE I weight t := by
-  simp only [check,Bool.and_eq_true,Nat.ble_eq,allN_eq] at h
-  have hte : TE + 1 ≤ J.z (J.last + 1) := h.1.2
-  exact ⟨(rat_le hS).mpr h.1.1,rat_lt hS (by omega),
+  simp only [check,Bool.and_eq_true,decide_eq_true_eq,allN_eq] at h
+  exact ⟨(rat_le hS).mpr h.1.1,rat_lt hS h.1.2,
     fun j hj => H j hj (h.2 j (Nat.lt_succ_of_le hj))⟩
 theorem Rows.Ready.moment (H : J.Ready S T₀ TE I weight t) (hS : 0 < S)
     (hM : Mass I weight t (rat S T₀) (rat S TE)) (h : J.momentCheck S U C = true) :
@@ -1419,9 +1319,6 @@ namespace Iris71.Dual
 def reciprocal (z : ℚ) : ℚ :=
   let e := max 0 (1-z/274860000)
   min (10/89) (e^2/(4001/1000*(1+e)))
-def reciprocalN (z : ℕ) : ℕ :=
-  let e := unit - (z/274860000+1)
-  min 11235955 (1000*e*e / (4001*(unit+e)))
 theorem reciprocal_nn (z : ℚ) : 0 ≤ reciprocal z := by
   unfold reciprocal
   dsimp only

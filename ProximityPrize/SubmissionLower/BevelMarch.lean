@@ -1,8 +1,9 @@
--- ListGraph03
--- Scalar list estimates adapted from the Koala 71.00, 71.01 and 71.08 proofs.
 import ProximityPrize.SubmissionLower.BevelLoss
 set_option linter.all false
 set_option Elab.async false
+section
+-- ListGraph03
+-- Scalar list estimates adapted from the Koala 71.00, 71.01 and 71.08 proofs.
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
@@ -44,15 +45,15 @@ theorem singular (h₁ : r.alpha ≤ y) (h₂ : y ≤ r.beta) :
     φ (square P Q (y+b.d) (y-b.d)).det = 0 := by
   by_contra hne
   obtain ⟨hd,_,_,_,_,_,_,ha,_,hbeta,_,_⟩ := C.valid.bounds
-  have hy : 18266 ≤ y := ha.le.trans h₁
+  have hy : 18276 ≤ y := ha.le.trans h₁
   have hn : 2*y ≤ n := (Nat.mul_le_mul_left _ h₂).trans C.enough
-  generalize hδ : (18266:ℕ) = δ at hd hy
+  generalize hδ : (18276:ℕ) = δ at hd hy
   have hs (z : K) (hz : z ∈ C.p.support) :=
     ListFamily.Basis.Sample.square (C.samples z hz) (C.p.inside hz) hδ hy hn
   have hk := C.cut _ _ (fun _ => y-δ) hne (square_cost (hd.trans hy) hn)
     (fun _ _ => by omega) (fun z hz => Ideal.mem_sup_right (hs z hz))
   rw [←hδ,←sum_mul,C.p.total,one_mul] at hk
-  have hx : r.c*(y-18266) ≤ y*y-b.d*b.d+2*y := by exact_mod_cast hk
+  have hx : r.c*(y-18276) ≤ y*y-b.d*b.d+2*y := by exact_mod_cast hk
   have hdy := Nat.mul_le_mul (hd.trans hy) (hd.trans hy)
   have he := C.valid.determinant h₁ h₂
   omega
@@ -534,7 +535,7 @@ theorem Motion.Small.check_list {W : Coord → ℕ} (h : M.Small W s) (d : Deriv
 
 theorem ListJetData.check_list (h : ListJetData f ι u d j T i n)
     (hm : ∀ z ∈ T, M.Regular d (j z)) (h₀ : M.value = 0)
-    (basis : f.Basis) {y δ : ℕ} (hδ : 18266=δ) (hy : δ ≤ y) (hn : 2*y ≤ n) :
+    (basis : f.Basis) {y δ : ℕ} (hδ : 18276=δ) (hy : δ ≤ y) (hn : 2*y ≤ n) :
     ∀ z ∈ T, M.check_list d basis ι u n y ∈ thick (j z) (y-δ) := by
   intro z hz
   have hc : ∀ a ∈ T, j a M.value = (translate ι u (f.g a)).coeff 0 :=
@@ -553,13 +554,14 @@ theorem Heavy.singular_graph_list (h : Heavy B P T j s v l c r.graph)
   have hfee : Tariff B s v (M.check_list d basis ι u n r.x) (r.wt basis.d) :=
     ⟨hs.check_list _ _ _ _ h' hn,hv.check_list _ _ _ _ h' hn⟩
   have ht := hr.charges.2.1
-  have hw : 18266 < r.x := by omega
-  generalize hδ : (18266:ℕ) = δ at hw ht
+  have hw : 18276 < r.x := by omega
+  generalize hδ : (18276:ℕ) = δ at hw ht
   exact h.still hfee (t:=r.x-δ) (by omega)
     (by rw [mul_comm _ r.graph];omega)
     (hJ.check_list hm h₀ basis hδ hw.le hn)
     (fun z hz => Tangent.thickened (hm z hz).velocity _) (Motion.controlled hs hv hm).deriv
 
 end Aster71
+end
 end
 end
