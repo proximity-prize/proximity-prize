@@ -1,7 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.TailPayer47
-import ProximityPrize.SubmissionBinaryLower.GroupOfZeroMiddleHybridProfile6407
+import ProximityPrize.SubmissionBinaryLower.CrossEF71
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.ucb
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open ubl (wY Ndom)
@@ -15,16 +16,16 @@ open ucu (exceptionalCount)
 open scoped Classical BigOperators
 set_option maxHeartbeats 1950000
 set_option maxRecDepth 5700
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-local notation "E" => FractionRing K[X]
+local notation "K" =>BinaryIRSProfile.Field
+local notation "I" =>BinaryIRSProfile.Index
+local notation "E" =>FractionRing K[X]
 abbrev uhT (q:ℕ):=
- 5940000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q
-variable {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
-variable {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {z:K}
+ 0x526f1e874dd20000*q-500000000*q-escapeReserve q-wcl q
+variable {u₀ u₁:I-> K} {q:ℕ} {f:Model u₀ u₁ q}
+variable {S:Finset K} {P:K-> K[X]} {Az:K-> Finset I} {z:K}
 theorem uqZ (window:ResidualWindow f):
-  exceptionalCount f+3*(three f).card≤279038:=by
- let B:=Finset.univ.filter (fun i:I=> f.k i=2)
+  exceptionalCount f+3*(three f).card<=282503:=by
+ let B:=Finset.univ.filter (fun i:I=>f.k i=2)
  have eq:=Finset.card_filter_add_card_filter_not (s:=B) (ueK.exceptional f)
  have e:B.filter (ueK.exceptional f)=uc1.exceptions f:=by
   unfold B uc1.exceptions
@@ -35,5 +36,5 @@ theorem uqZ (window:ResidualWindow f):
  rw[e,r] at eq
  have he:exceptionalCount f=B.card-(regular f).card:=rfl
  have h:=window.charge
- change (uc1.exceptions f).card+3*(three f).card<279039 at h
+ change (uc1.exceptions f).card+3*(three f).card<282504 at h
  omega

@@ -3,6 +3,7 @@ import ProximityPrize.SubmissionBinaryLower.Extra53
 import ProximityPrize.SubmissionBinaryLower.AffineZero68
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 set_option autoImplicit false
 namespace ProximityPrize.SubmissionBinaryLower.ujz
 theorem zero0 {H t:ℤ} {P0 P1 P2 P3 P4 P5 P6 P7:Prop}

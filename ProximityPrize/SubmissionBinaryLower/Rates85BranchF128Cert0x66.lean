@@ -5,6 +5,7 @@ import ProximityPrize.SubmissionBinaryLower.Rates85EdgePrice70
 import ProximityPrize.SubmissionBinaryLower.Rates85TMoveShape69
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 open ProximityPrize.SubmissionBinaryLower.uiD
 section ProofsPrice73fix73F128r4x0
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf

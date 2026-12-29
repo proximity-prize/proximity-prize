@@ -4,8 +4,9 @@ import Mathlib.FieldTheory.Minpoly.Field
 import ProximityPrize.SubmissionBinaryLower.ProfileSecant
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Data.Rat.Defs
-set_option Elab.async false
 set_option linter.all false
+set_option Elab.async false
+noncomputable section
 section UnitGroupOfTerminalNativeResultant6407
 namespace ProximityPrize.SubmissionBinaryLower.uACs
 structure Plan where
@@ -96,8 +97,6 @@ open scoped BigOperators
 set_option maxHeartbeats 2000000
 end ProximityPrize.SubmissionBinaryLower.BinaryWeightedMultiplicity
 section
-/-! Apply the retuned ArkLib or P64 certificate to original labels. The two
-branch implications are adapted from the published 6401 integer verifier. -/
 namespace ProximityPrize.SubmissionBinaryLower
 namespace uAQR
 open ubl ubi umb usf ubx udo
@@ -105,25 +104,25 @@ open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary BCHKSSubstitutionV
 open scoped BigOperators
 set_option maxHeartbeats 1600000
 private lemma uBcu
-  (u₀ u₁:Idx→Fld) (d m B H W_Phi DeltaMax q₀:ℕ) (w:CapWitness)
-  (hq₀:q₀=1∨q₀=2)
+  (u₀ u₁:Idx->Fld) (d m B H W_Phi DeltaMax q₀:ℕ) (w:CapWitness)
+  (hq₀:q₀=1\/q₀=2)
   (hside_b:uASY d m B W_Phi DeltaMax q₀ w=true)
   (Φ:Polynomial (Polynomial (Polynomial Fld)))
   (hΦ:Φ≠0)
-  (hWΦ:ucT.Weighted.ubm Φ wY≤W_Phi)
-  (hB:Φ.natDegree≤B)
-  (hH: ∀ j a,((Φ.coeff j).coeff a).natDegree≤H)
-  (S:Finset Fld) (P:Fld→Polynomial Fld) (Az:Fld→Finset Idx)
-  (hP: ∀ z∈S,(P z).natDegree≤wY)
+  (hWΦ:ucT.Weighted.ubm Φ wY<=W_Phi)
+  (hB:Φ.natDegree<=B)
+  (hH: ∀ j a,((Φ.coeff j).coeff a).natDegree<=H)
+  (S:Finset Fld) (P:Fld->Polynomial Fld) (Az:Fld->Finset Idx)
+  (hP: ∀ z∈S,(P z).natDegree<=wY)
   (hcurve: ∀ z∈S,triEval Φ z (P z)=0)
-  (hcard: ∀ z∈S,ubx.A≤(Az z).card)
+  (hcard: ∀ z∈S,ubx.A<=(Az z).card)
   (hmatch: ∀ z∈S,∀ i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q₀*u₁ i)
   (hbad: ∀ z∈S,ufs u₀ u₁ (Az z))
   (hΦgap: ∀ z∈S,
    (ucT.Weighted.ubm Φ wY:ℤ) -
     (∑ i∈Az z,(ucV.lineOrd Φ (BinaryIRSProfile.domain i) (linePow u₀ u₁ q₀ i):ℤ)) +
-    (2*m:ℤ)*((Az z).card-(ubx.A:ℤ))≤(DeltaMax:ℤ)):
-  (S.card:ℚ) ≤
+    (2*m:ℤ)*((Az z).card-(ubx.A:ℤ))<=(DeltaMax:ℤ)):
+  (S.card:ℚ) <=
    (((w.Cd+max ((4*W_Phi)/wY) (4*B)+B+1:ℕ):ℚ)/(1:ℕ))*(H:ℚ) +
    ((((w.Cd+max ((4*W_Phi)/wY) (4*B)+B)*q₀*B+w.Ch*B:ℕ):ℚ)/(1:ℕ)):=by
  unfold uASY at hside_b
@@ -145,11 +144,11 @@ private lemma uBcu
  have hFaux':(4*W_Phi/wY+B)*(4*W_Phi)<Fintype.card Fld:=by
   rw[hFld];exact lt_trans hFaux (by norm_num)
  have hP0Z:8*(wY:ℤ)*w.slack*(w.h0+1:ℤ)^2 +
-   16*(wY:ℤ)*((ubx.A:ℤ)-wY+10000)*(w.h0+1:ℤ)+((wY:ℤ)+2)^2 ≤
+   16*(wY:ℤ)*((ubx.A:ℤ)-wY+10000)*(w.h0+1:ℤ)+((wY:ℤ)+2)^2 <=
    64*(wY:ℤ)*w.P0*(w.h0+1:ℤ)^2:=by
   have hsub:((ubx.A-wY:ℕ):ℤ)=(ubx.A:ℤ)-wY:=by norm_num[ubx.A,wY]
   have hZ:((8*wY*w.slack*(w.h0+1)^2 +
-    16*wY*(ubx.A-wY+10000)*(w.h0+1)+(wY+2)^2:ℕ):ℤ) ≤
+    16*wY*(ubx.A-wY+10000)*(w.h0+1)+(wY+2)^2:ℕ):ℤ) <=
     ((64*wY*w.P0*(w.h0+1)^2:ℕ):ℤ):=by exact_mod_cast hP0
   push_cast [hsub] at hZ;exact hZ
  have hM0Z:(w.M0:ℤ)+w.P0=(ubx.A:ℤ)-wY:=by
@@ -159,87 +158,87 @@ private lemma uBcu
  have hNeffZ:(N_eff:ℤ)=(ubx.A:ℤ)-wY+DeltaMax:=by
   dsimp only[N_eff];push_cast [show ((ubx.A-wY:ℕ):ℤ)=(ubx.A:ℤ)-wY by norm_num[ubx.A,wY]];rfl
  have hCd_arkQ:(2*(w.h0:ℚ)-1)+(((N-wY:ℕ):ℚ)/((ubx.A-wY:ℕ):ℚ)) *
-   (1+(2*(wY:ℚ)-1)*(2*(w.h0:ℚ)-1)+2*((w.h0-(2*wY+1):ℕ):ℚ))≤(w.Cd:ℚ):=by
-  have h2h:1≤2*w.h0:=by linarith
-  have h2w:1≤2*wY:=by norm_num[wY]
-  have hQ:(((2*w.h0-1)*tDen+tNum*(1+(2*wY-1)*(2*w.h0-1)+2*(w.h0-(2*wY+1))):ℕ):ℚ) ≤
+   (1+(2*(wY:ℚ)-1)*(2*(w.h0:ℚ)-1)+2*((w.h0-(2*wY+1):ℕ):ℚ))<=(w.Cd:ℚ):=by
+  have h2h:1<=2*w.h0:=by clear * - hh0; omega
+  have h2w:1<=2*wY:=by norm_num[wY]
+  have hQ:(((2*w.h0-1)*tDen+tNum*(1+(2*wY-1)*(2*w.h0-1)+2*(w.h0-(2*wY+1))):ℕ):ℚ) <=
     (w.Cd:ℚ)*(tDen:ℚ):=by exact_mod_cast hCd_ark
   push_cast [Nat.cast_sub h2h,Nat.cast_sub h2w] at hQ
-  change (2*(w.h0:ℚ)-1)+((tNum:ℚ)/(tDen:ℚ))*_≤(w.Cd:ℚ)
+  change (2*(w.h0:ℚ)-1)+((tNum:ℚ)/(tDen:ℚ))*_<=(w.Cd:ℚ)
   have hne:(tDen:ℚ)≠0:=htDenQ.ne'
   rw[show (2*(w.h0:ℚ)-1)+((tNum:ℚ)/(tDen:ℚ)) *
      (1+(2*(wY:ℚ)-1)*(2*(w.h0:ℚ)-1)+2*((w.h0-(2*wY+1):ℕ):ℚ)) =
     ((2*(w.h0:ℚ)-1)*(tDen:ℚ)+(tNum:ℚ) *
      (1+(2*(wY:ℚ)-1)*(2*(w.h0:ℚ)-1)+2*((w.h0-(2*wY+1):ℕ):ℚ)))/(tDen:ℚ) by
    rw[add_div,mul_div_cancel_right₀ _ hne,mul_div_right_comm]]
-  rw[div_le_iff₀ htDenQ];linarith
- have hCd_c7Q:((2*N_eff*N*4:ℕ):ℚ)/(w.M0:ℚ)+(N:ℚ)≤(w.Cd:ℚ):=by
-  have hQ:((2*N_eff*N*4+N*w.M0:ℕ):ℚ)≤(w.Cd:ℚ)*(w.M0:ℚ):=by exact_mod_cast hCd_c7
+  rw[div_le_iff₀ htDenQ];linarith only[hQ]
+ have hCd_c7Q:((2*N_eff*N*4:ℕ):ℚ)/(w.M0:ℚ)+(N:ℚ)<=(w.Cd:ℚ):=by
+  have hQ:((2*N_eff*N*4+N*w.M0:ℕ):ℚ)<=(w.Cd:ℚ)*(w.M0:ℚ):=by exact_mod_cast hCd_c7
   rw[show ((2*N_eff*N*4:ℕ):ℚ)/(w.M0:ℚ)+(N:ℚ) =
     (((2*N_eff*N*4:ℕ):ℚ)+(N:ℚ)*(w.M0:ℚ))/(w.M0:ℚ) by
    rw[add_div,mul_div_cancel_right₀ _ hM0Q.ne']]
-  rw[div_le_iff₀ hM0Q];push_cast at hQ ⊢;linarith
- have hCd_c6Q:((16*N_eff*N:ℕ):ℚ)/(10000^2:ℚ)+(N:ℚ)≤(w.Cd:ℚ):=by
-  have hQ:((16*N_eff*N+N*10000^2:ℕ):ℚ)≤(w.Cd:ℚ)*(10000^2:ℚ):=by exact_mod_cast hCd_c6
+  rw[div_le_iff₀ hM0Q];push_cast at hQ ⊢;linarith only[hQ]
+ have hCd_c6Q:((16*N_eff*N:ℕ):ℚ)/(10000^2:ℚ)+(N:ℚ)<=(w.Cd:ℚ):=by
+  have hQ:((16*N_eff*N+N*10000^2:ℕ):ℚ)<=(w.Cd:ℚ)*(10000^2:ℚ):=by exact_mod_cast hCd_c6
   rw[show ((16*N_eff*N:ℕ):ℚ)/(10000^2:ℚ)+(N:ℚ) =
     (((16*N_eff*N:ℕ):ℚ)+(N:ℚ)*(10000^2:ℚ))/(10000^2:ℚ) by ring]
-  rw[div_le_iff₀ (by norm_num)];push_cast at hQ ⊢;linarith
- have hCh_arkQ:(q₀:ℚ)*((((N-wY:ℕ):ℚ)/((ubx.A-wY:ℕ):ℚ))+((N-wY-1:ℕ):ℚ))≤(w.Ch:ℚ):=by
-  have hQ:((q₀*(tNum+(N-wY-1)*tDen):ℕ):ℚ)≤(w.Ch:ℚ)*(tDen:ℚ):=by exact_mod_cast hCh_ark
-  change (q₀:ℚ)*(((tNum:ℚ)/(tDen:ℚ))+((N-wY-1:ℕ):ℚ))≤(w.Ch:ℚ)
+  rw[div_le_iff₀ (by norm_num)];push_cast at hQ ⊢;linarith only[hQ]
+ have hCh_arkQ:(q₀:ℚ)*((((N-wY:ℕ):ℚ)/((ubx.A-wY:ℕ):ℚ))+((N-wY-1:ℕ):ℚ))<=(w.Ch:ℚ):=by
+  have hQ:((q₀*(tNum+(N-wY-1)*tDen):ℕ):ℚ)<=(w.Ch:ℚ)*(tDen:ℚ):=by exact_mod_cast hCh_ark
+  change (q₀:ℚ)*(((tNum:ℚ)/(tDen:ℚ))+((N-wY-1:ℕ):ℚ))<=(w.Ch:ℚ)
   rw[show (q₀:ℚ)*(((tNum:ℚ)/(tDen:ℚ))+((N-wY-1:ℕ):ℚ)) =
     ((q₀:ℚ)*((tNum:ℚ)+((N-wY-1:ℕ):ℚ)*(tDen:ℚ)))/(tDen:ℚ) by field_simp[htDenQ.ne']]
-  rw[div_le_iff₀ htDenQ];push_cast at hQ;linarith
- have hCh_c7Q:((2*N_eff*N*(2*q₀+2):ℕ):ℚ)/(w.M0:ℚ)≤(w.Ch:ℚ):=by
+  rw[div_le_iff₀ htDenQ];push_cast at hQ;linarith only[hQ]
+ have hCh_c7Q:((2*N_eff*N*(2*q₀+2):ℕ):ℚ)/(w.M0:ℚ)<=(w.Ch:ℚ):=by
   rw[div_le_iff₀ hM0Q];exact_mod_cast hCh_c7
- have hCh_c6Q:((2*N_eff*(4*q₀+1):ℕ):ℚ)/(10000:ℚ)≤(w.Ch:ℚ):=by
+ have hCh_c6Q:((2*N_eff*(4*q₀+1):ℕ):ℚ)/(10000:ℚ)<=(w.Ch:ℚ):=by
   rw[div_le_iff₀ (by norm_num)];exact_mod_cast hCh_c6
- have hMhQ : 2 * N_eff ≤ w.M0 * (w.h0 + 1) ∨
-   (2 * (ubx.A - wY) ≤ w.M0 * (w.h0 + 1) ∧
+ have hMhQ : 2 * N_eff <= w.M0 * (w.h0 + 1) \/
+   (2 * (ubx.A - wY) <= w.M0 * (w.h0 + 1) /\
     (2 * (w.h0 : ℚ) - 1) + (((N - wY : ℕ) : ℚ) / ((ubx.A - wY : ℕ) : ℚ)) *
      (1 + (2 * (wY : ℚ) - 1) * (2 * (w.h0 : ℚ) - 1) + 2 * ((w.h0 - (2 * wY + 1) : ℕ) : ℚ)) +
-     ((max (4 * W_Phi / wY) (4 * B) : ℕ) : ℚ) ≤ (w.Cd : ℚ) ∧
-    (1 : ℚ) + ((max (4 * W_Phi / wY) (4 * B) : ℕ) : ℚ) ≤ (w.Cd : ℚ) ∧
+     ((max (4 * W_Phi / wY) (4 * B) : ℕ) : ℚ) <= (w.Cd : ℚ) /\
+    (1 : ℚ) + ((max (4 * W_Phi / wY) (4 * B) : ℕ) : ℚ) <= (w.Cd : ℚ) /\
     ((2 * N_eff * N * 4 : ℕ) : ℚ) / (w.M0 : ℚ) + (N : ℚ) +
-     ((max (4 * W_Phi / wY) (4 * B) : ℕ) : ℚ) ≤ (w.Cd : ℚ) ∧
+     ((max (4 * W_Phi / wY) (4 * B) : ℕ) : ℚ) <= (w.Cd : ℚ) /\
     (q₀ : ℚ) * ((((N - wY : ℕ) : ℚ) / ((ubx.A - wY : ℕ) : ℚ)) + ((N - wY - 1 : ℕ) : ℚ)) +
-     (q₀ : ℚ) * ((w.q_aux : ℚ) + (4 * W_Phi / wY : ℕ)) ≤ (w.Ch : ℚ) ∧
+     (q₀ : ℚ) * ((w.q_aux : ℚ) + (4 * W_Phi / wY : ℕ)) <= (w.Ch : ℚ) /\
     ((2 * N_eff * N * (2 * q₀ + 2) : ℕ) : ℚ) / (w.M0 : ℚ) +
-     (q₀ : ℚ) * ((w.q_aux : ℚ) + (4 * W_Phi / wY : ℕ)) ≤ (w.Ch : ℚ)) := by
+     (q₀ : ℚ) * ((w.q_aux : ℚ) + (4 * W_Phi / wY : ℕ)) <= (w.Ch : ℚ)) := by
   rcases hMh with h1 | ⟨⟨⟨⟨⟨hA, hCa⟩, hC1⟩, hC7⟩, hHa⟩, hH7⟩
   · exact Or.inl h1
   · right
     refine ⟨hA, ?_, ?_, ?_, ?_, ?_⟩
-    · have h2h : 1 ≤ 2 * w.h0 := by linarith
-      have h2w : 1 ≤ 2 * wY := by norm_num [wY]
+    · have h2h : 1 <= 2 * w.h0 := by clear * - hh0; omega
+      have h2w : 1 <= 2 * wY := by norm_num [wY]
       have hQ : (((2 * w.h0 - 1) * tDen + tNum * (1 + (2 * wY - 1) * (2 * w.h0 - 1) + 2 * (w.h0 - (2 * wY + 1))) +
-        M_B * tDen : ℕ) : ℚ) ≤ (w.Cd : ℚ) * (tDen : ℚ) := by exact_mod_cast hCa
+        M_B * tDen : ℕ) : ℚ) <= (w.Cd : ℚ) * (tDen : ℚ) := by exact_mod_cast hCa
       push_cast [Nat.cast_sub h2h, Nat.cast_sub h2w] at hQ
-      change (2 * (w.h0 : ℚ) - 1) + ((tNum : ℚ) / (tDen : ℚ)) * _ + (M_B : ℚ) ≤ (w.Cd : ℚ)
+      change (2 * (w.h0 : ℚ) - 1) + ((tNum : ℚ) / (tDen : ℚ)) * _ + (M_B : ℚ) <= (w.Cd : ℚ)
       apply le_of_mul_le_mul_right _ htDenQ
       rw [add_mul, add_mul, mul_right_comm ((tNum : ℚ) / (tDen : ℚ)), div_mul_cancel₀ _ htDenQ.ne']
-      linarith
+      linarith only[hQ]
     · exact_mod_cast hC1
-    · have hQ : ((2 * N_eff * N * 4 + (N + M_B) * w.M0 : ℕ) : ℚ) ≤ (w.Cd : ℚ) * (w.M0 : ℚ) := by
+    · have hQ : ((2 * N_eff * N * 4 + (N + M_B) * w.M0 : ℕ) : ℚ) <= (w.Cd : ℚ) * (w.M0 : ℚ) := by
        exact_mod_cast hC7
-      change ((2 * N_eff * N * 4 : ℕ) : ℚ) / (w.M0 : ℚ) + (N : ℚ) + (M_B : ℚ) ≤ (w.Cd : ℚ)
+      change ((2 * N_eff * N * 4 : ℕ) : ℚ) / (w.M0 : ℚ) + (N : ℚ) + (M_B : ℚ) <= (w.Cd : ℚ)
       apply le_of_mul_le_mul_right _ hM0Q
       rw [add_mul, add_mul, div_mul_cancel₀ _ hM0Q.ne']
-      push_cast at hQ ⊢; linarith
-    · have hQ : ((q₀ * (tNum + (N - wY - 1) * tDen) + q₀ * (w.q_aux + M_W) * tDen : ℕ) : ℚ) ≤
+      push_cast at hQ ⊢; linarith only[hQ]
+    · have hQ : ((q₀ * (tNum + (N - wY - 1) * tDen) + q₀ * (w.q_aux + M_W) * tDen : ℕ) : ℚ) <=
         (w.Ch : ℚ) * (tDen : ℚ) := by exact_mod_cast hHa
       change (q₀ : ℚ) * (((tNum : ℚ) / (tDen : ℚ)) + ((N - wY - 1 : ℕ) : ℚ)) +
-        (q₀ : ℚ) * ((w.q_aux : ℚ) + (M_W : ℚ)) ≤ (w.Ch : ℚ)
+        (q₀ : ℚ) * ((w.q_aux : ℚ) + (M_W : ℚ)) <= (w.Ch : ℚ)
       apply le_of_mul_le_mul_right _ htDenQ
       rw [add_mul, mul_assoc, add_mul, div_mul_cancel₀ _ htDenQ.ne']
-      push_cast at hQ; linarith
-    · have hQ : ((2 * N_eff * N * (2 * q₀ + 2) + q₀ * (w.q_aux + M_W) * w.M0 : ℕ) : ℚ) ≤
+      push_cast at hQ; linarith only[hQ]
+    · have hQ : ((2 * N_eff * N * (2 * q₀ + 2) + q₀ * (w.q_aux + M_W) * w.M0 : ℕ) : ℚ) <=
         (w.Ch : ℚ) * (w.M0 : ℚ) := by exact_mod_cast hH7
       change ((2 * N_eff * N * (2 * q₀ + 2) : ℕ) : ℚ) / (w.M0 : ℚ) +
-        (q₀ : ℚ) * ((w.q_aux : ℚ) + (M_W : ℚ)) ≤ (w.Ch : ℚ)
+        (q₀ : ℚ) * ((w.q_aux : ℚ) + (M_W : ℚ)) <= (w.Ch : ℚ)
       apply le_of_mul_le_mul_right _ hM0Q
       rw [add_mul, div_mul_cancel₀ _ hM0Q.ne']
-      push_cast at hQ ⊢; linarith
+      push_cast at hQ ⊢; linarith only[hQ]
  have hp64:=uAz3 u₀ u₁ q₀ hq₀ Φ B H W_Phi m DeltaMax hΦ hB hH hWΦ hFΦ' hFaux'
   S P Az hP hcurve hcard hmatch hbad hΦgap
   w.h0 w.q_aux w.slack w.P0 w.M0 N_eff hh0 hqaux hM0pos hBmul hC0h h4Bq hslack hP0Z hM0Z hNeffZ
@@ -260,7 +259,7 @@ private lemma arklib_alg (B H q₀ tNum tDen psi c0:ℚ) (htDen:tDen≠0):
   ((tNum*q₀*B+q₀*c0*B*tDen)/tDen):=by
  field_simp[htDen];ring
 private lemma uBT1 (wY_ N_ A_ B H q₀:ℕ)
-  (hB1:1≤B) (h2wY1:1≤2*wY_) (htDen:0<A_-wY_):
+  (hB1:1<=B) (h2wY1:1<=2*wY_) (htDen:0<A_-wY_):
   let tNum:ℕ:=N_-wY_
   let tDen:ℕ:=A_-wY_
   let psi:ℕ:=1+(2*wY_-1)*(2*B-1)+2*(B-(2*wY_+1))
@@ -273,7 +272,7 @@ private lemma uBT1 (wY_ N_ A_ B H q₀:ℕ)
   (((kHNum:ℕ):ℚ)/(tDen:ℚ))*(H:ℚ)+(((k0Num:ℕ):ℚ)/(tDen:ℚ)):=by
  intro tNum tDen psi kHNum k0Num
  have htDenQ:(0:ℚ)<(tDen:ℚ):=by exact_mod_cast htDen
- have h2B1:1≤2*B:=by omega
+ have h2B1:1<=2*B:=by omega
  have hpsiQ:1+(2*(wY_:ℚ)-1)*(2*(B:ℚ)-1)+2*((B-(2*wY_+1):ℕ):ℚ)=(psi:ℚ):=by
   dsimp only[psi]
   push_cast [Nat.cast_sub h2wY1,Nat.cast_sub h2B1]
@@ -288,34 +287,34 @@ private lemma uBT1 (wY_ N_ A_ B H q₀:ℕ)
  rw[hpsiQ,hkH_cast,hk0_cast]
  exact arklib_alg (B:ℚ) (H:ℚ) (q₀:ℚ) (tNum:ℚ) (tDen:ℚ) (psi:ℚ) ((N_-wY_-1:ℕ):ℚ) htDenQ.ne'
 private lemma uBT0 (wY_ N_ A_ B H q₀:ℕ)
-  (hB1:1≤B) (htDen:0<A_-wY_):
+  (hB1:1<=B) (htDen:0<A_-wY_):
   let tNum:ℕ:=N_-wY_
   let tDen:ℕ:=A_-wY_
   let psi:ℕ:=1+(2*wY_-1)*(2*B-1)+2*(B-(2*wY_+1))
   let kHNum:ℕ:=(2*B-1)*tDen+tNum*psi
   let k0Num:ℕ:=tNum*q₀*B+q₀*(N_-wY_-1)*B*tDen
-  (H:ℚ)≤(((kHNum:ℕ):ℚ)/(tDen:ℚ))*(H:ℚ)+(((k0Num:ℕ):ℚ)/(tDen:ℚ)):=by
+  (H:ℚ)<=(((kHNum:ℕ):ℚ)/(tDen:ℚ))*(H:ℚ)+(((k0Num:ℕ):ℚ)/(tDen:ℚ)):=by
  intro tNum tDen psi kHNum k0Num
  have htDenQ:(0:ℚ)<(tDen:ℚ):=by exact_mod_cast htDen
- have h1:(1:ℚ)≤((kHNum:ℕ):ℚ)/(tDen:ℚ):=by
+ have h1:(1:ℚ)<=((kHNum:ℕ):ℚ)/(tDen:ℚ):=by
   rw[le_div_iff₀ htDenQ,one_mul]
-  have h2B_ge:1≤2*B-1:=by omega
-  have:tDen≤kHNum:=Nat.le_trans (Nat.le_mul_of_pos_left tDen h2B_ge) (Nat.le_add_right _ _)
+  have h2B_ge:1<=2*B-1:=by omega
+  have:tDen<=kHNum:=Nat.le_trans (Nat.le_mul_of_pos_left tDen h2B_ge) (Nat.le_add_right _ _)
   exact_mod_cast this
- have h2:(0:ℚ)≤((k0Num:ℕ):ℚ)/(tDen:ℚ):=by positivity
- have hH0:(0:ℚ)≤(H:ℚ):=by positivity
+ have h2:(0:ℚ)<=((k0Num:ℕ):ℚ)/(tDen:ℚ):=by positivity
+ have hH0:(0:ℚ)<=(H:ℚ):=by positivity
  calc
   (H:ℚ)=1*(H:ℚ)+0:=by ring
-  _≤(((kHNum:ℕ):ℚ)/(tDen:ℚ))*(H:ℚ)+(((k0Num:ℕ):ℚ)/(tDen:ℚ)):=
+  _<=(((kHNum:ℕ):ℚ)/(tDen:ℚ))*(H:ℚ)+(((k0Num:ℕ):ℚ)/(tDen:ℚ)):=
    add_le_add (mul_le_mul_of_nonneg_right h1 hH0) h2
 private lemma uBcq
-  (u₀ u₁:Idx→Fld) (B H q₀:ℕ) (hq₀pos:1≤q₀) (hB1:1≤B)
+  (u₀ u₁:Idx->Fld) (B H q₀:ℕ) (hq₀pos:1<=q₀) (hB1:1<=B)
   (Φ:Polynomial (Polynomial (Polynomial Fld)))
-  (hΦ:Φ≠0) (hB:Φ.natDegree≤B) (hH: ∀ j a,((Φ.coeff j).coeff a).natDegree≤H)
-  (S:Finset Fld) (P:Fld→Polynomial Fld) (Az:Fld→Finset Idx)
-  (hP: ∀ z∈S,(P z).natDegree≤wY)
+  (hΦ:Φ≠0) (hB:Φ.natDegree<=B) (hH: ∀ j a,((Φ.coeff j).coeff a).natDegree<=H)
+  (S:Finset Fld) (P:Fld->Polynomial Fld) (Az:Fld->Finset Idx)
+  (hP: ∀ z∈S,(P z).natDegree<=wY)
   (hcurve: ∀ z∈S,triEval Φ z (P z)=0)
-  (hcard: ∀ z∈S,ubx.A≤(Az z).card)
+  (hcard: ∀ z∈S,ubx.A<=(Az z).card)
   (hmatch: ∀ z∈S,∀ i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q₀*u₁ i)
   (hbad: ∀ z∈S,ufs u₀ u₁ (Az z)):
   let tNum:ℕ:=N-wY
@@ -323,34 +322,34 @@ private lemma uBcq
   let psi:ℕ:=1+(2*wY-1)*(2*B-1)+2*(B-(2*wY+1))
   let kHNum:ℕ:=(2*B-1)*tDen+tNum*psi
   let k0Num:ℕ:=tNum*q₀*B+q₀*(N-wY-1)*B*tDen
-  (S.card:ℚ)≤(((kHNum:ℕ):ℚ)/(tDen:ℚ))*(H:ℚ)+(((k0Num:ℕ):ℚ)/(tDen:ℚ)):=by
+  (S.card:ℚ)<=(((kHNum:ℕ):ℚ)/(tDen:ℚ))*(H:ℚ)+(((k0Num:ℕ):ℚ)/(tDen:ℚ)):=by
  have hark:=un4 u₀ u₁ q₀ hq₀pos Φ B H hΦ hB hH S P Az
   hP hcurve hcard (fun z hz i hi=> (hmatch z hz i).mp hi) hbad
  have htDen:0<ubx.A-wY:=by norm_num[ubx.A,wY]
- have h2wY1:1≤2*wY:=by norm_num[wY]
+ have h2wY1:1<=2*wY:=by norm_num[wY]
  have hark_eq:uhQ q₀ B H=_:=uBT1 wY N ubx.A B H q₀ hB1 h2wY1 htDen
  rw[hark_eq] at hark
  exact hark.trans (max_le (uBT0 wY N ubx.A B H q₀ hB1 htDen) le_rfl)
 theorem uBCG
-  (u₀ u₁:Idx→Fld) (m B H W_Phi DeltaMax q₀ cap:ℕ) (w:CapWitness)
-  (hq₀:q₀=1∨q₀=2)
+  (u₀ u₁:Idx->Fld) (m B H W_Phi DeltaMax q₀ cap:ℕ) (w:CapWitness)
+  (hq₀:q₀=1\/q₀=2)
   (checked:uhe.allowance m B W_Phi DeltaMax q₀ H cap w=true)
   (Φ:Polynomial (Polynomial (Polynomial Fld)))
   (hΦ:Φ≠0)
-  (hWΦ:ucT.Weighted.ubm Φ wY≤W_Phi)
-  (hB:Φ.natDegree≤B)
-  (hH: ∀ j a,((Φ.coeff j).coeff a).natDegree≤H)
-  (S:Finset Fld) (P:Fld→Polynomial Fld) (Az:Fld→Finset Idx)
-  (hP: ∀ z∈S,(P z).natDegree≤wY)
+  (hWΦ:ucT.Weighted.ubm Φ wY<=W_Phi)
+  (hB:Φ.natDegree<=B)
+  (hH: ∀ j a,((Φ.coeff j).coeff a).natDegree<=H)
+  (S:Finset Fld) (P:Fld->Polynomial Fld) (Az:Fld->Finset Idx)
+  (hP: ∀ z∈S,(P z).natDegree<=wY)
   (hcurve: ∀ z∈S,triEval Φ z (P z)=0)
-  (hcard: ∀ z∈S,ubx.A≤(Az z).card)
+  (hcard: ∀ z∈S,ubx.A<=(Az z).card)
   (hmatch: ∀ z∈S,∀ i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q₀*u₁ i)
   (hbad: ∀ z∈S,ufs u₀ u₁ (Az z))
   (hΦgap: ∀ z∈S,
    (ucT.Weighted.ubm Φ wY:ℤ) -
     (∑ i∈Az z,(ucV.lineOrd Φ (BinaryIRSProfile.domain i) (linePow u₀ u₁ q₀ i):ℤ)) +
-    (2*m:ℤ)*((Az z).card-(ubx.A:ℤ))≤(DeltaMax:ℤ)):
-  (S.card:ℚ)≤(cap:ℚ):=by
+    (2*m:ℤ)*((Az z).card-(ubx.A:ℤ))<=(DeltaMax:ℤ)):
+  (S.card:ℚ)<=(cap:ℚ):=by
  by_cases hh:w.useP64=true
  ·simp only[uhe.allowance,hh,if_true,Bool.and_eq_true,decide_eq_true_eq] at checked
   have hside:=uBcu u₀ u₁ 1 m B H W_Phi DeltaMax q₀ w hq₀ checked.1 Φ hΦ hWΦ hB hH S P Az hP hcurve hcard hmatch hbad hΦgap
@@ -360,7 +359,7 @@ theorem uBCG
   rw[Nat.add_assoc] at hbudget
   exact_mod_cast hbudget
  ·simp only[uhe.allowance,if_neg hh,decide_eq_true_eq] at checked
-  have hq:1≤ q₀:=by omega
+  have hq:1<= q₀:=by omega
   have hark:=uBcq u₀ u₁ B H q₀ hq checked.1 Φ hΦ hB hH S P Az hP hcurve hcard hmatch hbad
   apply hark.trans
   let den:=ubx.A-wY
@@ -368,10 +367,10 @@ theorem uBCG
   let psi:=1+(2*wY-1)*(2*B-1)+2*(B-(2*wY+1))
   let k:=(2*B-1)*den+num*psi
   let c:=num*q₀*B+q₀*(N-wY-1)*B*den
-  change ((k:ℚ)/(den:ℚ))*(H:ℚ)+(c:ℚ)/(den:ℚ)≤(cap:ℚ)
-  rw[div_mul_eq_mul_div,←add_div]
+  change ((k:ℚ)/(den:ℚ))*(H:ℚ)+(c:ℚ)/(den:ℚ)<=(cap:ℚ)
+  rw[div_mul_eq_mul_div,<-add_div]
   apply (div_le_iff₀ (by decide:(0:ℚ)<(den:ℚ))).mpr
-  have hprice:k*H+c≤ cap*den:=by
+  have hprice:k*H+c<= cap*den:=by
    simpa only [k,c,den,num,psi,N,wY,ubx.A,Nat.add_assoc] using checked.2
   exact_mod_cast hprice
 end uAQR
@@ -394,14 +393,14 @@ structure Ticket where
  B:ℕ
  D:ℕ
  witness:udo.CapWitness
-def slotBudget (q:ℕ):=q*2100000000000000000
+def slotBudget (q:ℕ):=q*0x1d24b2dfac520000
 def uDbT (gapLo gapHi budget:ℕ) (t:Ticket) (q:ℕ):Bool:=
  let p:=t.plan
  let h:=1902+q
- decide (p.q=q∧0< p.m∧t.d≤ p.m∧1≤ p.s∧p.lo< p.hi∧p.hi*wY≤ p.WFhi ∧
-  p.WFhi≤ p.W∧p.s*h+h+q*max (p.W/(wY-1)) (p.s+2*(p.m+2*t.d))≤ p.cap ∧
-  (p.W:ℤ)<(2*(p.m:ℤ)+3*t.d)*A-t.d*((p.WFhi:ℤ)-(wY-1:ℕ)-(gapLo:ℤ)) ∧
-  p.W+p.s*(p.WFhi-(wY-1))≤ t.WP∧t.WP/wY≤ t.B∧p.s*gapHi≤ t.D) &&
+ decide (p.q=q/\0< p.m/\t.d<= p.m/\1<= p.s/\p.lo< p.hi/\p.hi*wY<= p.WFhi /\
+  p.WFhi<= p.W/\p.s*h+h+q*max (p.W/(wY-1)) (p.s+2*(p.m+2*t.d))<= p.cap /\
+  (p.W:ℤ)<(2*(p.m:ℤ)+3*t.d)*A-t.d*((p.WFhi:ℤ)-(wY-1:ℕ)-(gapLo:ℤ)) /\
+  p.W+p.s*(p.WFhi-(wY-1))<= t.WP/\t.WP/wY<= t.B/\p.s*gapHi<= t.D) &&
  uhe.allowance (p.m-t.d) t.B t.WP t.D q p.cap budget t.witness
 def uDbU (gapHi:ℕ) (t:Ticket) (q:ℕ):Bool:=
  uDbT 20972 gapHi (slotBudget q) t q
@@ -432,16 +431,16 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 2000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-def fittedCount (k:I→ℕ) (S:Finset I) (j:ℕ):ℕ:=
+def fittedCount (k:I->ℕ) (S:Finset I) (j:ℕ):ℕ:=
  (S.filter fun i=> min (k i) 3=j).card
 theorem index_card:Fintype.card I=N:=by
  rw[BinaryIRSProfile.card_index]
  rfl
-def profileOf (sites fitted:ℕ→ℕ) (W:ℕ) (j:Fin 23):ℚ:=
+def profileOf (sites fitted:ℕ->ℕ) (W:ℕ) (j:Fin 23):ℚ:=
  if j.val<4 then (sites j.val:ℚ)/N
- else if 5≤j.val∧j.val≤8 then (fitted (j.val-5):ℚ)/N
+ else if 5<=j.val/\j.val<=8 then (fitted (j.val-5):ℚ)/N
  else if j.val=22 then (W:ℚ)/wY else 0
-noncomputable def profile (k:I→ℕ) (S:Finset I) (W:ℕ):Fin 23→ℚ:=
+noncomputable def profile (k:I->ℕ) (S:Finset I) (W:ℕ):Fin 23->ℚ:=
  profileOf (count k) (fittedCount k S) W
 end ProximityPrize.SubmissionBinaryLower.BinaryLargeGap
 end
@@ -456,12 +455,12 @@ open scoped BigOperators
 set_option maxRecDepth 2500
 set_option maxHeartbeats 800000
 local notation "I" => BinaryIRSProfile.Index
-noncomputable def density (k:I→ℕ) (U:Finset I):ℤ:=
+noncomputable def density (k:I->ℕ) (U:Finset I):ℤ:=
  (fittedCount k U 1:ℤ)+2*fittedCount k U 2+4*fittedCount k U 3+count k 2+2*count k 3
 structure Suitable (q:ℕ) (t:Ticket):Prop where
  sound:uDbU 20971 t q=true
  uniform:t.d=0
- degree:t.B≤1314
+ degree:t.B<=1314
  fieldRoom:t.plan.cap<2^192
  lo:t.plan.lo=5242874/1048575
  hi:t.plan.hi=28/5
@@ -476,19 +475,19 @@ set_option maxHeartbeats 1200000
 set_option maxRecDepth 4000
 local notation (priority := high) "X" => Polynomial.X
 theorem uCec {R:Type*} [CommRing R] (h g:R[X]) (p:R) (hd:h.natDegree=4)
-  (gd:g.natDegree≤5):
+  (gd:g.natDegree<=5):
   (taylor p h).resultant (taylor p g) 4 5=h.resultant g 4 5:=by
  obtain ⟨k,e⟩:=Nat.exists_eq_add_of_le gd
  have th:(taylor p h).natDegree=4:=(natDegree_taylor _ _).trans hd
  have tg:(taylor p g).natDegree=g.natDegree:=natDegree_taylor _ _
- conv_lhs=> arg 4;rw[e,←tg]
+ conv_lhs=> arg 4;rw[e,<-tg]
  conv_rhs=> arg 4;rw[e]
  rw[resultant_add_right_deg _ _ _ _ k le_rfl,resultant_add_right_deg _ _ _ _ k le_rfl]
  have e1:(taylor p h).coeff 4=h.coeff 4:=by
   calc
-   _=(taylor p h).leadingCoeff:=by rw[←th,coeff_natDegree]
+   _=(taylor p h).leadingCoeff:=by rw[<-th,coeff_natDegree]
    _=h.leadingCoeff:=leadingCoeff_taylor _ _
-   _=_:=by rw[←coeff_natDegree,hd]
+   _=_:=by rw[<-coeff_natDegree,hd]
  rw[e1]
  have commute:=resultant_taylor h g p
  rw[natDegree_taylor,natDegree_taylor,hd] at commute
@@ -519,7 +518,7 @@ local notation (priority := high) "X" => Polynomial.X
 section Ring
 variable {R:Type*} [CommRing R]
 noncomputable def quartic (a b c:R):R[X]:=C a*X^4+C b*X^2+C c
-theorem u8H (a b c:R):(quartic a b c).natDegree≤4:=by
+theorem u8H (a b c:R):(quartic a b c).natDegree<=4:=by
  unfold quartic
  apply (natDegree_add_le _ _).trans
  apply max_le
@@ -528,21 +527,47 @@ theorem u8H (a b c:R):(quartic a b c).natDegree≤4:=by
  ·simp
 private def block (a b c A B D:R):Matrix (Fin 4) (Fin 4) R:=
  Matrix.of ![![D,0,c,0],![B,D,b,c],![A,B,a,b],![0,A,0,a]]
-private def order8:Fin 4 ⊕ Fin 4 ≃ Fin 8 where
+private noncomputable def order8:Fin 4 ⊕ Fin 4 ≃ Fin 8 where
  toFun:=Sum.elim (fun i=> ⟨2*i.val,by omega⟩) (fun i=> ⟨2*i.val+1,by omega⟩)
  invFun i:=if i.val % 2=0 then Sum.inl ⟨i.val/2,by omega⟩
   else Sum.inr ⟨i.val/2,by omega⟩
  left_inv:=by rintro (i|i)<;>fin_cases i<;>decide
  right_inv:=by intro i;fin_cases i<;>decide
+private lemma quartic_coeff (a b c:R) (k:ℕ):
+  (quartic a b c).coeff k = if k=4 then a else if k=2 then b else if k=0 then c else 0 := by
+ unfold quartic; simp only[coeff_add,coeff_C_mul_X_pow,coeff_C]
+ rcases k with _|_|_|_|_|k <;> simp
+private lemma quartic_coeff_odd (a b c:R) (k:ℕ) (hk:k % 2 = 1): (quartic a b c).coeff k = 0 := by
+ rw[quartic_coeff]; split_ifs <;> first | rfl | omega
+private lemma sylv4_apply (p q:R[X]) (i j:Fin 8):
+  Polynomial.sylvester p q 4 4 i j =
+   if j.val < 4 then
+    if j.val <= i.val /\ i.val <= j.val + 4 then q.coeff (i.val - j.val) else 0
+   else
+    if j.val - 4 <= i.val /\ i.val <= j.val then p.coeff (i.val - (j.val - 4)) else 0 := by
+ simp only[Polynomial.sylvester,Matrix.of_apply,Fin.addCases]
+ by_cases h : j.val < 4
+ ·simp only[h,↓reduceDIte,↓reduceIte,Fin.castLT,Set.mem_Icc]
+ ·have hj4 : j.val - 4 + 4 = j.val := by omega
+  simp only[h,↓reduceDIte,↓reduceIte,Fin.subNat,Fin.val_cast,Set.mem_Icc,hj4,eqRec_eq_cast,cast_eq]
 private theorem uBVv (a b c A B D:R):
   Matrix.reindex order8.symm order8.symm
    (Polynomial.sylvester (quartic a b c) (quartic A B D) 4 4)=
    Matrix.fromBlocks (block a b c A B D) 0 0 (block a b c A B D):=by
  ext i j
- rcases i with i|i<;>rcases j with j|j<;>fin_cases i<;>fin_cases j <;>
-  norm_num[Matrix.reindex_apply,Matrix.submatrix_apply,Matrix.fromBlocks,order8,
-   Polynomial.sylvester,Fin.addCases,block,quartic,Matrix.of_apply,coeff_C_mul_X_pow,
-   coeff_add,coeff_C,Set.mem_Icc]
+ rcases i with i|i <;> rcases j with j|j
+ ·simp only[Matrix.reindex_apply,Matrix.submatrix_apply,Matrix.fromBlocks_apply₁₁,
+   Equiv.symm_symm,order8,Equiv.coe_fn_mk,Sum.elim_inl,sylv4_apply]
+  fin_cases i <;> fin_cases j <;> (dsimp only; simp only[block,Matrix.of_apply,Fin.isValue,Fin.val_zero,Fin.val_one,Fin.val_two,Fin.val_mk,show (3:Fin 4).val=3 from rfl,quartic_coeff]; split_ifs <;> first | rfl | contradiction | omega)
+ ·simp only[Matrix.reindex_apply,Matrix.submatrix_apply,Matrix.fromBlocks_apply₁₂,
+   Matrix.zero_apply,Equiv.symm_symm,order8,Equiv.coe_fn_mk,Sum.elim_inl,Sum.elim_inr,sylv4_apply]
+  split_ifs <;> first | rfl | exact quartic_coeff_odd _ _ _ _ (by omega)
+ ·simp only[Matrix.reindex_apply,Matrix.submatrix_apply,Matrix.fromBlocks_apply₂₁,
+   Matrix.zero_apply,Equiv.symm_symm,order8,Equiv.coe_fn_mk,Sum.elim_inl,Sum.elim_inr,sylv4_apply]
+  split_ifs <;> first | rfl | exact quartic_coeff_odd _ _ _ _ (by omega)
+ ·simp only[Matrix.reindex_apply,Matrix.submatrix_apply,Matrix.fromBlocks_apply₂₂,
+   Equiv.symm_symm,order8,Equiv.coe_fn_mk,Sum.elim_inr,sylv4_apply]
+  fin_cases i <;> fin_cases j <;> (dsimp only; simp only[block,Matrix.of_apply,Fin.isValue,Fin.val_zero,Fin.val_one,Fin.val_two,Fin.val_mk,show (3:Fin 4).val=3 from rfl,quartic_coeff]; split_ifs <;> first | rfl | contradiction | omega)
 variable [CharP R 2]
 private theorem block_det (a b c A B D:R):
   (block a b c A B D).det=(a*D+c*A)^2+(a*B+b*A)*(b*D+c*B):=by
@@ -554,15 +579,15 @@ private theorem block_det (a b c A B D:R):
 theorem uCBJ (a b c A B D:R):
   resultant (quartic a b c) (quartic A B D) 4 4=
    ((a*D+c*A)^2+(a*B+b*A)*(b*D+c*B))^2:=by
- rw[resultant,←Matrix.det_reindex_self order8.symm,uBVv,
+ rw[resultant,<-Matrix.det_reindex_self order8.symm,uBVv,
   Matrix.det_fromBlocks_zero₂₁,block_det]
  ring
 end Ring
 theorem uDA7 {R:Type*} [CommRing R] [Nontrivial R] (h v:R[X])
-  (hd:h.natDegree≤4) (vd:v.natDegree≤4):
+  (hd:h.natDegree<=4) (vd:v.natDegree<=4):
   h.resultant (X*v) 4 5=(h.coeff 0)*(h.resultant v 4 4):=by
  obtain ⟨l,e⟩:=Nat.exists_eq_add_of_le vd
- have dx:(X*v).natDegree≤1+v.natDegree:=natDegree_mul_le.trans (by simp)
+ have dx:(X*v).natDegree<=1+v.natDegree:=natDegree_mul_le.trans (by simp)
  have hg:=resultant_mul_right h (Polynomial.X:R[X]) v 4 hd
  simp only[natDegree_X] at hg
  have hx:h.resultant Polynomial.X 4 1=h.coeff 0:=by
@@ -588,11 +613,11 @@ omit [IsDomain R] in
 private theorem uAW7 (a b c v:R):
   taylor v (quartic a b c)=quartic a b (c+b*v^2+a*v^4):=by
  have f4:(X+C v:R[X])^4=X^4+(C v)^4:=by
-  rw[show (4:ℕ)=2*2 by decide,pow_mul,add_pow_char _ _ 2,add_pow_char _ _ 2,←pow_mul,←pow_mul]
+  rw[show (4:ℕ)=2*2 by decide,pow_mul,add_pow_char _ _ 2,add_pow_char _ _ 2,<-pow_mul,<-pow_mul]
  unfold quartic
  simp only[map_add,taylor_mul,taylor_C,taylor_X_pow]
  rw[f4,add_pow_char _ _ 2]
- simp only[←map_pow,map_mul]
+ simp only[<-map_pow,map_mul]
  ring
 omit [IsDomain R] [CharP R 2] in
 private theorem uDBA (a b c:R) (an:a≠0):(quartic a b c).natDegree=4:=by
@@ -613,7 +638,7 @@ theorem uBhl (a b c A B D v w p q r M k:R)
  let f:=(X+C v)*g+C w*h
  change h.resultant f 4 5=_
  have hD:h.natDegree=4:=uDBA _ _ _ an
- have fd:f.natDegree≤5:=by
+ have fd:f.natDegree<=5:=by
   apply (natDegree_add_le _ _).trans
   apply max_le
   ·exact natDegree_mul_le.trans (Nat.add_le_add (natDegree_X_add_C v).le (u8H _ _ _))
@@ -631,7 +656,7 @@ theorem uBhl (a b c A B D v w p q r M k:R)
   rw[mul_comm (C w) h1]
   exact resultant_add_mul_right h1 _ (C w) 4 5 (by rw[natDegree_C];decide) (u8H _ _ _)
  have transform:h.resultant f 4 5=h1.resultant (X*g1) 4 5:=by
-  rw[←uAYQ.uCec h f v hD fd,f1]
+  rw[<-uAYQ.uCec h f v hD fd,f1]
   change (taylor v (quartic a b c)).resultant _ _ _=_
   rw[uAW7]
   exact clean
@@ -679,7 +704,7 @@ private theorem uDBN {F:Type*} [Field F] (d r rp a ap p:F)
  field_simp
  linear_combination -line
 theorem unF {D:ubN} (S:ubh D):
-  D.f1.map planeMap=quartic (planeMap (D.gj 2)) (planeMap (D.gj 1)) (planeMap (D.gj 0)) ∧
+  D.f1.map planeMap=quartic (planeMap (D.gj 2)) (planeMap (D.gj 1)) (planeMap (D.gj 0)) /\
   D.f0.map planeMap=(X+C (planeValue S))*
     quartic (planeMap (D.gj 2).derivative) (planeMap (D.gj 1).derivative)
      (planeMap (D.gj 0).derivative)+C (planeDerivative S)*(D.f1.map planeMap):=by
@@ -698,7 +723,7 @@ theorem unF {D:ubN} (S:ubh D):
  refine ⟨form,?_⟩
  rw[form,D.uwq,Fin.sum_univ_three]
  simp only[Fin.val_zero,Fin.val_one,Fin.val_two,Polynomial.map_add,Polynomial.map_mul,
-  Polynomial.map_pow,Polynomial.map_C,Polynomial.map_X,pj,←ulj,quartic,
+  Polynomial.map_pow,Polynomial.map_C,Polynomial.map_X,pj,<-ulj,quartic,
   map_add,map_mul]
  norm_num
  ring
@@ -732,7 +757,7 @@ theorem uAVK {D:ubN} (S:ubh D)
   (planeMap (D.gj 2).derivative) (planeMap (D.gj 1).derivative) (planeMap (D.gj 0).derivative)
   (planeValue S) (planeDerivative S) p q r M k h f an pa qb rc keq
  unfold ubN.ResY
- rw[←resultant_map_map]
+ rw[<-resultant_map_map]
  exact e
 theorem uCWm {D:ubN} (S:ubh D)
   (p q r M k lam U T₁:E)
@@ -748,7 +773,6 @@ end ProximityPrize.SubmissionBinaryLower.ucB
 end
 end
 end UnitGroupOfTerminalNativeResultant6407
-
 section UnitHasseEliminantRoot6407
 section
 section
@@ -825,7 +849,7 @@ section Field
 variable {F:Type*} [Field F] [CharP F 2]
 private theorem uAtI (p:F[X]) (x:F) (pn:p≠0)
   (odd:p.rootMultiplicity x%2=1):
-  p.derivative≠0∧p.derivative.rootMultiplicity x+1=p.rootMultiplicity x:=by
+  p.derivative≠0/\p.derivative.rootMultiplicity x+1=p.rootMultiplicity x:=by
  let m:=p.rootMultiplicity x
  let ell:=X-C x
  obtain ⟨g,e,gd⟩:=p.exists_eq_pow_rootMultiplicity_mul_and_not_dvd pn x
@@ -844,7 +868,7 @@ private theorem uAtI (p:F[X]) (x:F) (pn:p≠0)
  have h:p.derivative=ell^(m-1)*H:=by
   rw[e,derivative_mul,derivative_X_sub_C_pow]
   change C (m:F)*ell^(m-1)*g+ell^m*g.derivative=_
-  conv_lhs=> arg 2;arg 1;rw[←mp,pow_succ]
+  conv_lhs=> arg 2;arg 1;rw[<-mp,pow_succ]
   unfold H
   ring
  have en:p.derivative≠0:=by
@@ -859,7 +883,7 @@ theorem uCXC (a c δ U f:F[X]) (x:F)
   (ax:a.eval x≠0) (cn:c≠0) (cx:c.rootMultiplicity x=1) (dn:δ≠0)
   (origin:f.eval x=0) (linear:δ∣(a*U).derivative)
   (constant:(c*U).derivative=δ*f):
-  U=0∨δ.rootMultiplicity x< U.rootMultiplicity x:=by
+  U=0\/δ.rootMultiplicity x< U.rootMultiplicity x:=by
  by_cases un:U=0
  ·exact Or.inl un
  right
@@ -897,7 +921,7 @@ theorem uCaE {D:ubN} (S:ubh D) (y:K):
  change ((D.f1.eval (C y))*U).derivative=δ*(D.f0.eval (C y))
  rw[D.umE,D.uwq,Fin.sum_univ_three,Fin.sum_univ_three]
  simp only[Fin.val_zero,Fin.val_one,Fin.val_two,eval_add,eval_mul,eval_C,eval_pow,eval_X,
-  ←ulj]
+  <-ulj]
  norm_num only [Nat.reduceMul,Nat.reduceAdd,pow_zero,pow_one,mul_one]
  have de0:=each 0
  have de1:=each 1
@@ -914,7 +938,7 @@ theorem uCaH {D:ubN} (S:ubh D)
   (simple:(D.f1.eval (C (D.y i))).rootMultiplicity (BinaryIRSProfile.domain i)=1):
   let δ:=S.p.comp (X^2)
   let U:=S.R+δ*C (D.y i)
-  U=0∨δ.rootMultiplicity (BinaryIRSProfile.domain i)< U.rootMultiplicity (BinaryIRSProfile.domain i):=by
+  U=0\/δ.rootMultiplicity (BinaryIRSProfile.domain i)< U.rootMultiplicity (BinaryIRSProfile.domain i):=by
  dsimp only
  let x:=BinaryIRSProfile.domain i
  let y:=D.y i
@@ -923,7 +947,7 @@ theorem uCaH {D:ubN} (S:ubh D)
  let U:=S.R+δ*C y
  have v:(D.f0.eval (C y)).eval x=0:=by
   have e:=(D.unm i).1 0 0 (by rw[one];decide)
-  rw[←uBGA,coeff_zero_eq_eval_zero,eval_comp,eval_add,eval_C,eval_X,add_zero] at e
+  rw[<-uBGA,coeff_zero_eq_eval_zero,eval_comp,eval_add,eval_C,eval_X,add_zero] at e
   exact e
  have dn:δ≠0:=fun z=> S.hp ((uhb _).mp z)
  have d:δ∣(a*U).derivative:=by
@@ -942,7 +966,7 @@ theorem uCaG {D:ubN} (S:ubh D)
   (simple:(D.f1.eval (C (D.y i))).rootMultiplicity (BinaryIRSProfile.domain i)=1):
   let δ:=S.p.comp (X^2)
   let U:=S.R+δ*C (D.y i)
-  U=0∨δ.rootMultiplicity (BinaryIRSProfile.domain i)< U.rootMultiplicity (BinaryIRSProfile.domain i):=
+  U=0\/δ.rootMultiplicity (BinaryIRSProfile.domain i)< U.rootMultiplicity (BinaryIRSProfile.domain i):=
  uCaH S i one 2 reg cn simple
 section NormalForm
 variable {F:Type*} [Field F] [CharP F 2]
@@ -954,7 +978,7 @@ private theorem root_pow (p:F[X]) (pn:p≠0) (x:F) (n:ℕ):
   rw[pow_succ,rootMultiplicity_mul (mul_ne_zero (pow_ne_zero _ pn) pn),ih,Nat.succ_mul]
 private theorem uAmc (p q:F[X]) (x:F) (pn:p≠0)
   (d:(X-C x)^(p.rootMultiplicity x+1)∣q):
-  p+q≠0∧(p+q).rootMultiplicity x=p.rootMultiplicity x:=by
+  p+q≠0/\(p+q).rootMultiplicity x=p.rootMultiplicity x:=by
  have sub (u:ℕ) (e:(X-C x)^u∣p+q) (f:(X-C x)^u∣q):(X-C x)^u∣p:=by
   simpa using dvd_sub e f
  have h:=pow_rootMultiplicity_not_dvd pn x
@@ -965,7 +989,7 @@ private theorem uAmc (p q:F[X]) (x:F) (pn:p≠0)
 private theorem uCbr (M A B:F[X]) (x:F)
   (M1:M.rootMultiplicity x=1) (Mn:M≠0)
   (nz:M^3*A^4+M^4*B^4≠0):
-  (M^3*A^4+M^4*B^4).rootMultiplicity x%4=0 ∨
+  (M^3*A^4+M^4*B^4).rootMultiplicity x%4=0 \/
    (M^3*A^4+M^4*B^4).rootMultiplicity x%4=3:=by
  by_cases na:A=0
  ·have nb:B≠0:=fun z=> nz (by simp[na,z])
@@ -1003,32 +1027,32 @@ private theorem uCbr (M A B:F[X]) (x:F)
   omega
 theorem uCXB (a b c δ U:F[X]) (x:F)
   (cn:c≠0) (dn:δ≠0)
-  (matched:U=0∨δ.rootMultiplicity x< U.rootMultiplicity x)
+  (matched:U=0\/δ.rootMultiplicity x< U.rootMultiplicity x)
   (simple:c.rootMultiplicity x=1):
   let h:=δ^4*c+b*δ^2*U^2+a*U^4
-  h≠0∧h.rootMultiplicity x=4*δ.rootMultiplicity x+1:=by
+  h≠0/\h.rootMultiplicity x=4*δ.rootMultiplicity x+1:=by
  let p:=δ^4*c
  let h:=δ^4*c+b*δ^2*U^2+a*U^4
  have pn:p≠0:=mul_ne_zero (pow_ne_zero _ dn) cn
  have pm:p.rootMultiplicity x=4*δ.rootMultiplicity x+1:=by
   unfold p
   rw[rootMultiplicity_mul pn,root_pow δ dn,simple]
- have hd:h≠0∧h.rootMultiplicity x=p.rootMultiplicity x:=by
+ have hd:h≠0/\h.rootMultiplicity x=p.rootMultiplicity x:=by
   rcases matched with z|lt
-  ·simpa [h,p,z] using (show p≠0∧p.rootMultiplicity x=p.rootMultiplicity x from ⟨pn,rfl⟩)
+  ·simpa [h,p,z] using (show p≠0/\p.rootMultiplicity x=p.rootMultiplicity x from ⟨pn,rfl⟩)
   let n:=p.rootMultiplicity x+1
   have hU:(X-C x)^(δ.rootMultiplicity x+1)∣U:=
    (pow_dvd_pow _ (Nat.succ_le_of_lt lt)).trans (pow_rootMultiplicity_dvd _ _)
   have hd:(X-C x)^δ.rootMultiplicity x∣δ:=pow_rootMultiplicity_dvd _ _
   have d1:(X-C x)^n∣b*δ^2*U^2:=by
    have e:=mul_dvd_mul (pow_dvd_pow_of_dvd hd 2) (pow_dvd_pow_of_dvd hU 2)
-   rw[←pow_mul,←pow_mul,←pow_add] at e
-   have en:n≤δ.rootMultiplicity x*2+(δ.rootMultiplicity x+1)*2:=by unfold n;omega
+   rw[<-pow_mul,<-pow_mul,<-pow_add] at e
+   have en:n<=δ.rootMultiplicity x*2+(δ.rootMultiplicity x+1)*2:=by unfold n;omega
    have q:=(pow_dvd_pow _ en).trans e
    simpa only [mul_assoc] using (dvd_mul_of_dvd_right q b)
   have d2:(X-C x)^n∣a*U^4:=by
    have e:=pow_dvd_pow_of_dvd hU 4
-   rw[←pow_mul] at e
+   rw[<-pow_mul] at e
    exact dvd_mul_of_dvd_right ((pow_dvd_pow _ (by unfold n;omega)).trans e) _
   have h₁:=uAmc p (b*δ^2*U^2+a*U^4) x pn (dvd_add d1 d2)
   simpa only [p,h,add_assoc] using h₁
@@ -1036,7 +1060,7 @@ theorem uCXB (a b c δ U:F[X]) (x:F)
 theorem uCbq
   (a b c δ U M A B Q:F[X]) (x:F) (ax:a.eval x≠0)
   (cn:c≠0) (dn:δ≠0) (Qn:Q≠0) (Mn:M≠0) (M1:M.rootMultiplicity x=1)
-  (matched:U=0∨δ.rootMultiplicity x< U.rootMultiplicity x)
+  (matched:U=0\/δ.rootMultiplicity x< U.rootMultiplicity x)
   (simple:c.rootMultiplicity x=1)
   (form:Q^4*(δ^4*c+b*δ^2*U^2+a*U^4)=a*δ^4*(M^3*A^4+M^4*B^4)):False:=by
  let h:=δ^4*c+b*δ^2*U^2+a*U^4
@@ -1057,7 +1081,7 @@ theorem uCbq
 end NormalForm
 open ubl
 private theorem uCaF (i:I):
-  Ndom≠0∧Ndom.rootMultiplicity (BinaryIRSProfile.domain i)=1:=by
+  Ndom≠0/\Ndom.rootMultiplicity (BinaryIRSProfile.domain i)=1:=by
  let x:=BinaryIRSProfile.domain i
  obtain ⟨line,mu,_⟩:=ue4
  have dn:Ndom.derivative≠0:=by rw[line];exact C_ne_zero.mpr mu
@@ -1092,10 +1116,10 @@ theorem uCdB {D:ubN} (S:ubh D)
  by_contra h
  have root:c.eval x=0:=by
   have e:=(D.unm i).2 0 0 (by rw[one];decide)
-  rw[←uBGA,coeff_zero_eq_eval_zero,eval_comp,eval_add,eval_C,eval_X,add_zero] at e
+  rw[<-uBGA,coeff_zero_eq_eval_zero,eval_comp,eval_add,eval_C,eval_X,add_zero] at e
   exact e
  have lo:0< c.rootMultiplicity x:=(rootMultiplicity_pos cn).mpr root
- have hi: ¬2≤ c.rootMultiplicity x:=fun e=> h ((le_rootMultiplicity_iff cn).mp e)
+ have hi: ¬2<= c.rootMultiplicity x:=fun e=> h ((le_rootMultiplicity_iff cn).mp e)
  have simple:c.rootMultiplicity x=1:=by omega
  obtain ⟨Mn,M1⟩:=uCaF i
  have dn:δ≠0:=fun z=> S.hp ((uhb _).mp z)
@@ -1109,7 +1133,7 @@ private theorem uDGA {F:Type*} [Field F] [CharP F 2] (d r a b c y M A B Q:F)
   Q^4*(d^4*(a*y^4+b*y^2+c)+b*d^2*(r+d*y)^2+a*(r+d*y)^4)=
    a*d^4*(M^3*A^4+M^4*B^4):=by
  have eq (u v:F):(u+v)^4=u^4+v^4:=by
-  rw[show (4:ℕ)=2*2 by decide,pow_mul,add_pow_char _ _ 2,add_pow_char _ _ 2,←pow_mul,←pow_mul]
+  rw[show (4:ℕ)=2*2 by decide,pow_mul,add_pow_char _ _ 2,add_pow_char _ _ 2,<-pow_mul,<-pow_mul]
  rw[eq,add_pow_char _ _ 2]
  have rest:d^4*(a*y^4+b*y^2+c)+b*d^2*(r^2+(d*y)^2)+a*(r^4+(d*y)^4)=
    a*r^4+b*d^2*r^2+d^4*c:=by
@@ -1140,11 +1164,11 @@ theorem uCdC {D:ubN} (S:ubh D)
  have q1:=nz Q₁ (nonZeroDivisors.ne_zero Q₁n)
  have q2:=nz Q₂ (nonZeroDivisors.ne_zero Q₂n)
  have R':planeMap (A*Q₂)/planeMap Q=R:=by
-  rw[←r]
+  rw[<-r]
   simp only[Q,map_mul]
   field_simp
  have T':planeMap (B*Q₁)/planeMap Q=T:=by
-  rw[←t]
+  rw[<-t]
   simp only[Q,map_mul]
   field_simp
  have form1:=(unF S).1
@@ -1154,7 +1178,7 @@ theorem uCdC {D:ubN} (S:ubh D)
   ring
  have dn:planeMap δ≠0:=nz δ (fun z=> S.hp ((uhb _).mp z))
  have an:planeMap a≠0:=nz a D.ucc
- rw[form1,←R',←T'] at normal
+ rw[form1,<-R',<-T'] at normal
  simp only[quartic,eval_add,eval_mul,eval_pow,eval_X,eval_C] at normal
  apply uCdB S i one reg (A*Q₂) (B*Q₁) Q Qn
  dsimp only
@@ -1180,13 +1204,13 @@ local notation (priority := high) "X" => Polynomial.X
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 theorem u2c {D:ubN} (i:I) (three:D.k i=3)
-  (primitive:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 \/
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0):
   let x:=BinaryIRSProfile.domain i
   let y:=D.y i
-  D.f1.map (evalRingHom x)=0 ∧
-  taylor y (D.f0.map (evalRingHom x))=monomial 5 ((D.gj 2).derivative.eval x) ∧
-  (D.gj 2).derivative.eval x≠0∧(D.gj 2).rootMultiplicity x=1:=by
+  D.f1.map (evalRingHom x)=0 /\
+  taylor y (D.f0.map (evalRingHom x))=monomial 5 ((D.gj 2).derivative.eval x) /\
+  (D.gj 2).derivative.eval x≠0/\(D.gj 2).rootMultiplicity x=1:=by
  dsimp only
  let x:=BinaryIRSProfile.domain i
  let y:=D.y i
@@ -1197,15 +1221,15 @@ theorem u2c {D:ubN} (i:I) (three:D.k i=3)
   raw.2 0 j (by rw[three];simpa using lo)
  have f0 (j:ℕ) (lo:j<5):(sf.coeff j).coeff 0=0:=
   raw.1 0 j (by rw[three];simpa using lo)
- have hc:sh.natDegree≤4:=(uo8 _ _ _).le.trans D.uhq.le
- have fc:sf.natDegree≤5:=(uo8 _ _ _).le.trans D.uj0
+ have hc:sh.natDegree<=4:=(uo8 _ _ _).le.trans D.uhq.le
+ have fc:sf.natDegree<=5:=(uo8 _ _ _).le.trans D.uj0
  have zero:residue sh=0:=by
   apply Polynomial.ext_iff.mpr
   intro j
   rw[residue,coeff_map,coeff_zero]
   change (sh.coeff j).eval 0=0
   by_cases ht:j<5
-  ·rw[←coeff_zero_eq_eval_zero,h0 _ ht]
+  ·rw[<-coeff_zero_eq_eval_zero,h0 _ ht]
   ·rw[coeff_eq_zero_of_natDegree_lt (by omega),eval_zero]
  have zr:D.f1.map (evalRingHom x)=0:=by
   change residue (shiftBi x y D.f1)=0 at zero
@@ -1226,7 +1250,7 @@ theorem u2c {D:ubN} (i:I) (three:D.k i=3)
    rw[residue,coeff_map]
    change (sf.coeff j).eval 0=0
    by_cases ht:j<5
-   ·rw[←coeff_zero_eq_eval_zero,f0 _ ht]
+   ·rw[<-coeff_zero_eq_eval_zero,f0 _ ht]
    ·rw[coeff_eq_zero_of_natDegree_lt (by omega),eval_zero]
  have dn:(D.gj 2).derivative.eval x≠0:=by
   intro z
@@ -1273,7 +1297,7 @@ private theorem uAz1 (D:ubN) (x y:K) (j n:ℕ):
  split_ifs<;>simp only[coeff_add,coeff_zero,zero_add,add_zero] <;>
   first | exact uvd _ n | rw[uvd,uvd,add_zero]
 private theorem uAjM {D:ubN}
-  (i:I) (three:D.k i=3) (j:ℕ) (j₀:j=0∨j=2∨j=4):
+  (i:I) (three:D.k i=3) (j:ℕ) (j₀:j=0\/j=2\/j=4):
   (X-C (BinaryIRSProfile.domain i))^(6-j)∣(taylor (C (D.y i)) D.f0).coeff j:=by
  apply uum
  intro n hn
@@ -1284,7 +1308,7 @@ private theorem uAjM {D:ubN}
   rw[e]
   exact uAz1 D _ _ j (n/2)
 theorem u7s {D:ubN} (i:I) (j:ℕ)
-  (hj:j=0∨j=2∨j=4):
+  (hj:j=0\/j=2\/j=4):
   (X-C (BinaryIRSProfile.domain i))^(2*D.k i-j)∣(taylor (C (D.y i)) D.f0).coeff j:=by
  apply uum
  intro n hn
@@ -1306,7 +1330,7 @@ private theorem uBO7 {R:Type*} [CommRing R] (P:R[X])
  have e':=dvd_add (divides.trans e) h
  simpa only [sub_add_cancel] using e'
 theorem uCZ5 {D:ubN} (i:I) (j:ℕ)
-  (hj:j=0∨j=2∨j=4) (small:D.k i≤4) (liftY:K[X])
+  (hj:j=0\/j=2\/j=4) (small:D.k i<=4) (liftY:K[X])
   (lift:(X-C (BinaryIRSProfile.domain i))^8∣liftY-C (D.y i)):
   (X-C (BinaryIRSProfile.domain i))^(2*D.k i-j)∣(taylor liftY D.f0).coeff j:=by
  exact uBO7 D.f0 liftY (C (D.y i)) _ j
@@ -1314,20 +1338,20 @@ theorem uCZ5 {D:ubN} (i:I) (j:ℕ)
 theorem uCdF {D:ubN} (i:I) (three:D.k i=3):
   let x:=BinaryIRSProfile.domain i
   let y:=D.y i
-  (X-C x)^5∣D.f1.eval (C y) ∧
-  (X-C x)^6∣D.f0.eval (C y) ∧
-  (X-C x)^4∣(taylor (C y) D.f0).coeff 2 ∧
+  (X-C x)^5∣D.f1.eval (C y) /\
+  (X-C x)^6∣D.f0.eval (C y) /\
+  (X-C x)^4∣(taylor (C y) D.f0).coeff 2 /\
   (X-C x)^2∣(taylor (C y) D.f0).coeff 4:=by
  dsimp only
  have eq (f:BiPoly K):(taylor (C (D.y i)) f).coeff 0=f.eval (C (D.y i)):=by
   rw[coeff_zero_eq_eval_zero,taylor_eval,zero_add]
  refine ⟨?_,?_,?_,?_⟩
- ·rw[←eq]
+ ·rw[<-eq]
   apply uum
   intro n hn
   rw[u1D]
   exact (D.unm i).2 n 0 (by rw[three];simpa using hn)
- ·rw[←eq]
+ ·rw[<-eq]
   exact uAjM i three 0 (Or.inl rfl)
  ·exact uAjM i three 2 (Or.inr (Or.inl rfl))
  ·exact uAjM i three 4 (Or.inr (Or.inr rfl))
@@ -1337,17 +1361,17 @@ theorem ul2 {D:ubN} (i:I):
  have sq:(X+C (C y):BiPoly K)^2=X^2+C ((C y)^2):=by
   rw[add_pow_char _ _ 2,map_pow]
  have fourth:(X+C (C y):BiPoly K)^4=X^4+C ((C y)^4):=by
-  rw[show (4:ℕ)=2*2 by decide,pow_mul,sq,add_pow_char _ _ 2,← pow_mul,← map_pow,
-   ← pow_mul]
+  rw[show (4:ℕ)=2*2 by decide,pow_mul,sq,add_pow_char _ _ 2,<- pow_mul,<- map_pow,
+   <- pow_mul]
  have mid:(taylor (C y) D.f1).coeff 2=D.gj 1:=by
   have constCoeff (n:ℕ):(((C (C y):BiPoly K)^n).coeff 2)=0:=by
-   rw[← map_pow (C:K[X] →+* BiPoly K),coeff_C]
+   rw[<- map_pow (C:K[X] →+* BiPoly K),coeff_C]
    rfl
   rw[taylor_apply,D.umE,Fin.sum_univ_three]
   simp only[add_comp,mul_comp,pow_comp,C_comp,X_comp,Fin.val_zero,Fin.val_one,Fin.val_two]
   norm_num[sq,fourth,mul_add,coeff_add,coeff_C_mul_X_pow]
   rw[constCoeff,constCoeff,mul_zero,mul_zero,add_zero,add_zero]
- rw[← mid]
+ rw[<- mid]
  apply uum
  intro n hn
  rw[u1D]
@@ -1358,17 +1382,17 @@ theorem uBAT {D:ubN} (i:I) (three:D.k i=3):
  rw[three] at h
  exact h
 theorem uAGh {D:ubN} (i:I)
-  (small:D.k i≤4) (liftY:K[X])
+  (small:D.k i<=4) (liftY:K[X])
   (lift:(X-C (BinaryIRSProfile.domain i))^8∣liftY-C (D.y i)):
   (X-C (BinaryIRSProfile.domain i))^(2*D.k i-1)∣D.f1.eval liftY:=by
- rw[← taylor_coeff_zero]
+ rw[<- taylor_coeff_zero]
  apply uBO7 D.f1 liftY (C (D.y i)) _ 0 ((pow_dvd_pow _ (by omega)).trans lift)
  apply uum
  intro n hn
  rw[u1D]
  exact (D.unm i).2 n 0 (by omega)
 private theorem u5W (D:ubN) (y:K):
-  (taylor (C y) D.f0).coeff 2=(D.Pj 1).comp (X^2)+(D.gj 1).derivative*C y ∧
+  (taylor (C y) D.f0).coeff 2=(D.Pj 1).comp (X^2)+(D.gj 1).derivative*C y /\
   (taylor (C y) D.f0).coeff 4=(D.Pj 2).comp (X^2)+(D.gj 2).derivative*C y:=by
  have noShift (j:ℕ):(taylor (C y) D.f0).coeff j=(shiftBi 0 y D.f0).coeff j:=by
   have e:=u1D D.f0 0 y j
@@ -1378,13 +1402,13 @@ private theorem u5W (D:ubN) (y:K):
   simp only[Fin.val_zero,Fin.val_one,Fin.val_two,coeff_add,coeff_C_mul_X_pow] <;>
   norm_num[ulj,ubN.A0sh,ubN.Bsh,add_comp,mul_comp,C_comp]<;>ring
 theorem u0q {D:ubN} (S:ubh D)
-  (i:I) (small:D.k i≤4) (liftY:K[X]) (flat:liftY.derivative=0)
+  (i:I) (small:D.k i<=4) (liftY:K[X]) (flat:liftY.derivative=0)
   (lift:(X-C (BinaryIRSProfile.domain i))^8∣liftY-C (D.y i)):
   let z:=X-C (BinaryIRSProfile.domain i)
   let δ:=S.p.comp (X^2)
   let U:=S.R+δ*liftY
-  (z^(2*D.k i)*δ∣((D.f1.eval liftY)*U).derivative) ∧
-  (z^(2*D.k i-2)*δ∣(D.gj 1*U).derivative) ∧
+  (z^(2*D.k i)*δ∣((D.f1.eval liftY)*U).derivative) /\
+  (z^(2*D.k i-2)*δ∣(D.gj 1*U).derivative) /\
   (z^(2*D.k i-4)*δ∣(D.gj 2*U).derivative):=by
  dsimp only
  let z:=X-C (BinaryIRSProfile.domain i)
@@ -1400,7 +1424,7 @@ theorem u0q {D:ubN} (S:ubh D)
  have main:((D.f1.eval liftY)*U).derivative=δ*(D.f0.eval liftY):=by
   rw[D.umE,D.uwq,Fin.sum_univ_three,Fin.sum_univ_three]
   simp only[Fin.val_zero,Fin.val_one,Fin.val_two,eval_add,eval_mul,eval_C,eval_pow,
-   eval_X,← ulj]
+   eval_X,<- ulj]
   norm_num only [Nat.reduceMul,Nat.reduceAdd,pow_zero,pow_one,mul_one]
   have eq:(D.gj 0+D.gj 1*liftY^2+D.gj 2*liftY^4)*U =
     D.gj 0*U+(D.gj 1*U)*liftY^2+(D.gj 2*U)*liftY^4:=by ring
@@ -1411,7 +1435,7 @@ theorem u0q {D:ubN} (S:ubh D)
  have dc:=uCZ5 i 0 (Or.inl rfl) small liftY lift
  rw[taylor_coeff_zero,Nat.sub_zero] at dc
  obtain ⟨h1,h2⟩:=u5W D (D.y i)
- have dm (j:Fin 3) (n:ℕ) (nle:n≤8)
+ have dm (j:Fin 3) (n:ℕ) (nle:n<=8)
    (h:z^n∣(D.Pj j).comp (X^2)+(D.gj j).derivative*C (D.y i)):
    z^n∣(D.Pj j).comp (X^2)+(D.gj j).derivative*liftY:=by
   have d:z^n∣(D.gj j).derivative*(liftY-C (D.y i)):=
@@ -1423,12 +1447,12 @@ theorem u0q {D:ubN} (S:ubh D)
  ·rw[each 1,mul_comm (z^(2*D.k i-2)) δ]
   apply mul_dvd_mul_left δ
   apply dm 1 _ (by omega)
-  rw[← h1]
+  rw[<- h1]
   exact u7s i 2 (Or.inr (Or.inl rfl))
  ·rw[each 2,mul_comm (z^(2*D.k i-4)) δ]
   apply mul_dvd_mul_left δ
   apply dm 2 _ (by omega)
-  rw[← h2]
+  rw[<- h2]
   exact u7s i 4 (Or.inr (Or.inr rfl))
 section Chart
 variable {F:Type*} [Field F] [CharP F 2]

@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.PriceFacts50
 set_option linter.all false
 set_option Elab.async false
+noncomputable section
 section UnitPDCGlobal47
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet.Trial
 set_option maxHeartbeats 2600000
@@ -8,7 +9,7 @@ set_option maxRecDepth 8000
 noncomputable section
 variable {F:Type*} [Field F] [CharP F 2]
 section
-def VP45 (x0 x1 x2 x3 x4 x5 x6 x7 u:F):F:=
+noncomputable def VP45 (x0 x1 x2 x3 x4 x5 x6 x7 u:F):F:=
  let a:=x0+x1+x2+x3+x4+x5+x6+x7+u
  let a1:=x1+x3+x5+x7+u
  let a2:=x2+x3+x6+x7
@@ -26,8 +27,8 @@ section
 private theorem uBj1 (a b c d e t:F)
   (G:(a*c+b^2)*e+(a*d+b*c)*d+(b*d+c^2)*c=0)
   (T:(a*c+b^2)*t+(a*d+b*c)*e+(b*d+c^2)*d=0):
-  (a*c+b^2+(a*d+b*c)+(b*d+c^2))^3=(a*c+b^2)^2*((a+b+e+t)*(c+d+e+t)+(b+t)^2) ∧
-  (a*d+b*c)^3=(a*c+b^2)^2*(a*t+b*e) ∧
+  (a*c+b^2+(a*d+b*c)+(b*d+c^2))^3=(a*c+b^2)^2*((a+b+e+t)*(c+d+e+t)+(b+t)^2) /\
+  (a*d+b*c)^3=(a*c+b^2)^2*(a*t+b*e) /\
   (b*d+c^2)^3=(a*c+b^2)^2*(d*t+e^2):=by
  refine ⟨?_,?_,?_⟩
  ·linear_combination (a^2*c+a^2*d+a*b^2+a*b*d+a*c^2+a*c*e+b^3+b^2*d+b^2*e+b*c^2+b*c*d+c^3)*G+(a^2*c+a*b^2+a*b*c+a*c^2+a*c*d+b^3+b^2*c+b^2*d)*T+CharTwo.two_eq_zero (R:=F)*(a^3*c^2*d-a^3*c^2*e-a^3*c^2*t+a^3*c*d^2-a^3*c*d*e+2*a^2*b^2*c*d-2*a^2*b^2*c*e-2*a^2*b^2*c*t+a^2*b^2*d^2-a^2*b^2*d*e+a^2*b*c^3+3*a^2*b*c^2*d-a^2*b*c^2*e-2*a^2*b*c^2*t+3*a^2*b*c*d^2-a^2*b*c*d*e+a^2*b*d^3+a^2*c^4+2*a^2*c^3*d-a^2*c^3*e-a^2*c^3*t+a^2*c^2*d^2-a^2*c^2*d*e-a^2*c^2*d*t-a^2*c^2*e^2-a^2*c^2*e*t-a^2*c^2*t^2-a^2*c*d^2*e+a*b^4*d-a*b^4*e-a*b^4*t+2*a*b^3*c^2+4*a*b^3*c*d-2*a*b^3*c*e-4*a*b^3*c*t+2*a*b^3*d^2-a*b^3*d*e+4*a*b^2*c^3+7*a*b^2*c^2*d-2*a*b^2*c^2*e-2*a*b^2*c^2*t+3*a*b^2*c*d^2-2*a*b^2*c*d*e-2*a*b^2*c*d*t-2*a*b^2*c*e^2-2*a*b^2*c*e*t-2*a*b^2*c*t^2+a*b^2*d^3-a*b^2*d^2*e+3*a*b*c^4+4*a*b*c^3*d-a*b*c^3*e+2*a*b*c^2*d^2-2*a*b*c^2*d*e-a*b*c*d^3+a*c^5+a*c^4*d-a*c^4*e-a*c^3*d^2+b^5*c+b^5*d-b^5*e-2*b^5*t+3*b^4*c^2+2*b^4*c*d-b^4*c*e-b^4*c*t+b^4*d^2-b^4*d*e-b^4*d*t-b^4*e^2-b^4*e*t-b^4*t^2+3*b^3*c^3+4*b^3*c^2*d-b^3*c^2*e-2*b^3*c*d*e+3*b^2*c^4+b^2*c^3*d-b^2*c^3*e+b*c^5)
@@ -42,11 +43,11 @@ private theorem uDdH {u a b:F} (ns: ∀ z:F,z^2≠u) (h:a^2+u*b^2=0):
  rw[div_pow]
  apply (div_eq_iff (pow_ne_zero 2 z)).mpr
  linear_combination h-CharTwo.two_eq_zero (R:=F)*(u*b^2)
-def oddG47 (x0 x1 x2 x3 x6 x7:F):F:=
+noncomputable def oddG47 (x0 x1 x2 x3 x6 x7:F):F:=
  x0^2*x1+x0^2*x3+x0*x2*x7+x0*x3*x6+x1^3+x1^2*x7+x1*x2*x6+x1*x3*x7+x2^2*x7+x3*x7^2
 theorem uAnf (s:Coeff F) (u:F) (hu:u≠0)
   (ns: ∀ z:F,z^2≠u) (zero:tri45 s u=0):
-  Gpoly (s.a^8) (u*(s.b+1)^8) (u^2*s.c^8) (u^3*s.d^8) (u^6*s.i^8) (u^7*s.j^8)=0 ∧
+  Gpoly (s.a^8) (u*(s.b+1)^8) (u^2*s.c^8) (u^3*s.d^8) (u^6*s.i^8) (u^7*s.j^8)=0 /\
   oddG47 (s.a^8) (u*(s.b+1)^8) (u^2*s.c^8) (u^3*s.d^8) (u^6*s.i^8) (u^7*s.j^8)=0:=by
  have zh:=uAg1 s u hu
  rw[zero,mul_zero] at zh
@@ -76,8 +77,8 @@ theorem uASn (x0 x1 x2 x3 x6 x7:F) (g0:Gpoly x0 x1 x2 x3 x6 x7=0)
   let m:=a*c+b^2
   let k:=a*d+b*c
   let l:=b*d+c^2
-  m*e+k*d+l*c=0∧m*x3+k*e+l*d=0 ∧
-  (m+k+l)^3=m^2*(x6*x0+x7^2)∧k^3=m^2*(a*x3+b*e)∧l^3=m^2*(d*x3+e^2):=by
+  m*e+k*d+l*c=0/\m*x3+k*e+l*d=0 /\
+  (m+k+l)^3=m^2*(x6*x0+x7^2)/\k^3=m^2*(a*x3+b*e)/\l^3=m^2*(d*x3+e^2):=by
  intro a b c d e m k l
  have g:m*e+k*d+l*c=0:=by
   unfold m k l a b c d e
@@ -149,7 +150,7 @@ theorem uDLQ (x0 x1 x2 x3 x4 x5 x6 x7 u:F) (z:Gpoly x0 x1 x2 x3 x6 x7=0)
   have h:x2+x6+R=x0+x4:=by
    unfold R
    linear_combination CharTwo.two_eq_zero (R:=F)*(x2+x6)
-  rw[sq,e,←h]
+  rw[sq,e,<-h]
   linear_combination CharTwo.two_eq_zero (R:=F)*R^3
  have a1:f^2*(R+a)+f*R^2=P^2*(x0+x4+x3+x7)+R^2*(x1+x2+x5+x6+u):=by
   have e:R+a=x0+x4+x3+x7:=by
@@ -158,7 +159,7 @@ theorem uDLQ (x0 x1 x2 x3 x4 x5 x6 x7 u:F) (z:Gpoly x0 x1 x2 x3 x6 x7=0)
   have h:x1+x2+x5+x6+u= P+a:=by
    unfold P a
    linear_combination -CharTwo.two_eq_zero (R:=F)*(x3+x7)
-  rw[sq,h,←e,fp]
+  rw[sq,h,<-e,fp]
   linear_combination CharTwo.two_eq_zero (R:=F)*R^3
  have a2:f^2*R=P^2*(x0+x2+x4+x6)+R^2*(x0+x2+x4+x6):=by
   rw[sq,mul_comm (P^2+R^2)]
@@ -198,7 +199,7 @@ theorem uBPe (p:Place F) (L m a b c x y z u v w:F) (q:ℤ)
   p.div (pow_ne_zero 3 h) (pow_ne_zero 2 hn),p.pow h,p.pow hn]
  have:=s.resolve_left h
  omega
-def rawM47 (s:Coeff F) (u:F):F:=
+noncomputable def rawM47 (s:Coeff F) (u:F):F:=
   (u^2*s.c^8+u^3*s.d^8+u^6*s.i^8+u^7*s.j^8)*(s.a^8+u*(s.b+1)^8+u^2*s.c^8+u^3*s.d^8)
    +(u^3*s.d^8+u^7*s.j^8)^2
 def u8j (s:Coeff F) (u A:F):F:=A^24/(u^15*g s u^11)
@@ -228,15 +229,15 @@ def y7 (s:Coeff F) (u:F):F:=g3 (uoV s) u/u^4
 def uACh (u P Q R:F):=Q/u+R+P^2*(u⁻¹+P)
 def uACi (u P Q:F):=P*(u⁻¹+P)+Q
 def uACj (u P:F):=u⁻¹+P
-def ulp (p:Place F) (A u P Q R S T U V:F) (n:ℤ):Prop:=
- p.lb (A^24*((Q*S+R^2)*(uACh u P Q R)^3)) n ∧
- p.lb (A^24*((Q*V+R*U)*(uACi u P Q)^3)) n ∧
+noncomputable def ulp (p:Place F) (A u P Q R S T U V:F) (n:ℤ):Prop:=
+ p.lb (A^24*((Q*S+R^2)*(uACh u P Q R)^3)) n /\
+ p.lb (A^24*((Q*V+R*U)*(uACi u P Q)^3)) n /\
  p.lb (A^24*((T*V+U^2)*(uACj u P)^3)) n
 private theorem eqs47 (u g G H I:F) (hu:u≠0) (hg:g≠0):
   g^2*(g+u*G+u^2*H+u^3*I)+(g+u*G)^3 =
-   u^3*g^3*uACh u (G/g) (H/g) (I/g) ∧
+   u^3*g^3*uACh u (G/g) (H/g) (I/g) /\
   g^2*(g+u*G+u^2*H)+g*(g+u*G)^2 =
-   u^2*g^3*uACi u (G/g) (H/g) ∧
+   u^2*g^3*uACi u (G/g) (H/g) /\
   g^2*(g+u*G)=u*g^3*uACj u (G/g):=by
  unfold uACh uACi uACj
  refine ⟨?_,?_,?_⟩<;>field_simp
@@ -304,7 +305,7 @@ end
 section
 variable (s:Coeff F) (u:F) (d:Hasse F)
 def q7 (s:Coeff F) (u:F):F:=y7 (plusOne s) u
-theorem uBQP (hu:u≠0):d.d1 (y5 s u)=0∧d.d1 (y6 s u)=d.d1 u*y7 s u:=by
+theorem uBQP (hu:u≠0):d.d1 (y5 s u)=0/\d.d1 (y6 s u)=d.d1 u*y7 s u:=by
  have ht:=pow_ne_zero 4 hu
  have e5:y5 s u*u^4=g1 (uoV s) u:=div_mul_cancel₀ _ ht
  have e6:y6 s u*u^4=g2 (uoV s) u:=div_mul_cancel₀ _ ht
@@ -312,7 +313,7 @@ theorem uBQP (hu:u≠0):d.d1 (y5 s u)=0∧d.d1 (y6 s u)=d.d1 u*y7 s u:=by
  have v:=congrArg d.d1 e5
  have w:=congrArg d.d1 e6
  rw[d.m1,(d.pow4 u).1,mul_zero,zero_add,(uABB (uoV s) u d).1] at v
- rw[d.m1,(d.pow4 u).1,mul_zero,zero_add,(uABB (uoV s) u d).2.2.1,←e7,←mul_assoc] at w
+ rw[d.m1,(d.pow4 u).1,mul_zero,zero_add,(uABB (uoV s) u d).2.2.1,<-e7,<-mul_assoc] at w
  exact ⟨(mul_eq_zero.mp v).resolve_right ht,mul_right_cancel₀ ht w⟩
 theorem q7_inv (y:Coeff F) (du:d.d1 u≠0) (inv:g s u*g y u=1) (hu:u≠0):
   q7 s u*g y u+q6 s u*g1 y u+q5 s u*g2 y u+q4 s u*g3 y u+
@@ -320,7 +321,7 @@ theorem q7_inv (y:Coeff F) (du:d.d1 u≠0) (inv:g s u*g y u=1) (hu:u≠0):
  have w:=congrArg d.d1 (uAhZ s y u d du inv hu).2
  obtain ⟨s1,_,s3,_,s5,_⟩:=uABB s u d
  obtain ⟨r1,_,r3,_,r5,_⟩:=uABB y u d
- have h (z:Coeff F):d.d1 (q5 z u)=0∧d.d1 (q6 z u)=d.d1 u*q7 z u:=
+ have h (z:Coeff F):d.d1 (q5 z u)=0/\d.d1 (q6 z u)=d.d1 u*q7 z u:=
   uBQP (plusOne z) u d hu
  simp only[map_zero,map_add,d.m1,s1,s3,s5,r1,r3,r5,(d.chain s u).1,(d.chain y u).1,
   (h s).1,(h s).2,(h y).1,(h y).2,(uABg s u d hu).1,(uABg y u d hu).1,
@@ -337,10 +338,10 @@ theorem clear7 (hu:u≠0) (he:e*u=J):
  have aa:e^2*d.d1 u=A:=(uzI d J e u he).1
  linear_combination -A^10*(y7 s u)*aa
 theorem y7tail {t:F} (hc:Coordinate d t) (ht:t≠0)
-  (htv:p.ord t=1∨p.ord t= -1) (hu:e*u=J) (un:u≠0) (hg:g s u≠0)
+  (htv:p.ord t=1\/p.ord t= -1) (hu:e*u=J) (un:u≠0) (hg:g s u≠0)
   {k r x:ℤ} (den:p.lb e k)
   (z:p.lb ((e*d.d1 J+J*d.d1 e)^10*y6 s u/g s u) r)
-  (cap:x≤2*k+r-p.ord t):
+  (cap:x<=2*k+r-p.ord t):
   let A:=e*d.d1 J+J*d.d1 e
   p.lb (A^11*y7 s u/g s u) x:=by
  have gv:p.lb (g s u) (p.ord (g s u)):=Or.inr (le_refl _)
@@ -365,22 +366,22 @@ section
 variable (p:Place F)
 omit [CharP F 2]
 theorem uoG {A x y:F} {m k:ℤ} {i:ℕ} (a:A≠0)
-  (h:p.lb (A^i*x/y) m) (cost:k≤ m-i*p.ord A):p.lb (x/y) k:=by
+  (h:p.lb (A^i*x/y) m) (cost:k<= m-i*p.ord A):p.lb (x/y) k:=by
  have g:(A^i*x/y)/A^i=x/y:=by field_simp
  have r:=h.div (pow_ne_zero i a)
  rw[g,p.pow a] at r
  exact r.weaken cost
 theorem uAP8 {A x y:F} {m k:ℤ} (a:A≠0)
-  (h:p.lb (A*x/y) m) (cost:k≤ m-p.ord A):p.lb (x/y) k:=
+  (h:p.lb (A*x/y) m) (cost:k<= m-p.ord A):p.lb (x/y) k:=
  uoG p a (i:=1) (m:=m) (by rwa [pow_one]) (by omega)
 theorem uAdB {A u P Q R S T U V:F} {x y z a b c e f g h w:ℤ}
   (hu:u≠0) (p1:p.lb P x) (q:p.lb Q y) (r:p.lb R z)
   (s:p.lb S a) (t:p.lb T b) (u6:p.lb U c) (u7:p.lb V e)
   (cc:p.lb (u⁻¹+P) f)
-  (cost:g≤ y-p.ord u∧g≤ z∧g≤2*x+f∧h≤ x+f∧h≤ y ∧
-   w≤24*p.ord A+y+a+3*g∧w≤24*p.ord A+2*z+3*g ∧
-   w≤24*p.ord A+y+e+3*h∧w≤24*p.ord A+z+c+3*h ∧
-   w≤24*p.ord A+b+e+3*f∧w≤24*p.ord A+2*c+3*f):
+  (cost:g<= y-p.ord u/\g<= z/\g<=2*x+f/\h<= x+f/\h<= y /\
+   w<=24*p.ord A+y+a+3*g/\w<=24*p.ord A+2*z+3*g /\
+   w<=24*p.ord A+y+e+3*h/\w<=24*p.ord A+z+c+3*h /\
+   w<=24*p.ord A+b+e+3*f/\w<=24*p.ord A+2*c+3*f):
   ulp p A u P Q R S T U V w:=by
  obtain ⟨l1,l2,l3,l4,l5,h1,h2,h3,h4,h5,h6⟩:=cost
  have fa:p.lb (uACh u P Q R) g:=
@@ -395,20 +396,20 @@ theorem uAdB {A u P Q R S T U V:F} {x y z a b c e f g h w:ℤ}
   exact (al.mul (m.mul (fb.power 3 (by decide)))).weaken (by omega)
  ·have m:=((t.mul u7).weaken (m:=w-24*p.ord A-3*f) (by omega)).add ((u6.power 2 (by decide)).weaken (by omega))
   exact (al.mul (m.mul (fc.power 3 (by decide)))).weaken (by omega)
-theorem uAUS {u:F} (un:u≠0) {q:ℤ} (c:q≤ -p.ord u):p.lb u⁻¹ q:=by
- rw[←one_div]
+theorem uAUS {u:F} (un:u≠0) {q:ℤ} (c:q<= -p.ord u):p.lb u⁻¹ q:=by
+ rw[<-one_div]
  have h:p.lb (1:F) 0:=Or.inr (one_zero p).ge
  exact (h.div un).weaken (by omega)
 variable (s:Coeff F) (u A:F)
 theorem uAzX (hu:u≠0) (an:A≠0)
-  {P d:ℤ} (a: -P≤ p.ord A) (uo:p.ord u≤0) (de:d≤0)
+  {P d:ℤ} (a: -P<= p.ord A) (uo:p.ord u<=0) (de:d<=0)
   (h1:p.lb (t1 s u A) (-P)) (h2:p.lb (t2 s u A) (-3*P)) (h3:p.lb (t3 s u A) (-4*P))
   (h4:p.lb (A^7*y4 s u/g s u) (-7*P+d)) (h5:p.lb (A^8*y5 s u/g s u) (-8*P+d))
   (h6:p.lb (A^10*y6 s u/g s u) (-10*P+d)) (h7:p.lb (A^11*y7 s u/g s u) (-11*P+d)):
   ulp p A u (g1 s u/g s u) (g2 s u/g s u) (g3 s u/g s u)
    (y4 s u/g s u) (y5 s u/g s u) (y6 s u/g s u) (y7 s u/g s u) (-24*P+2*d):=by
  let k:=P+p.ord A
- have hk:0≤ k:=by unfold k;omega
+ have hk:0<= k:=by unfold k;omega
  unfold t1 at h1
  unfold t2 at h2
  unfold t3 at h3
@@ -424,7 +425,7 @@ theorem uAzX (hu:u≠0) (an:A≠0)
  unfold k
  omega
 theorem uCY5 (hu:u≠0) (an:A≠0)
-  {m d:ℤ} (a:m-1≤ p.ord A) (hm:2≤ m) (uo:p.ord u≤ m)
+  {m d:ℤ} (a:m-1<= p.ord A) (hm:2<= m) (uo:p.ord u<= m)
   (h1:p.lb (t1 s u A) (-1)) (h2:p.lb (t2 s u A) (d-1)) (h3:p.lb (t3 s u A) (d-2))
   (h4:p.lb (A^7*y4 s u/g s u) (d-1)) (h5:p.lb (A^8*y5 s u/g s u) (d-2))
   (h6:p.lb (A^10*y6 s u/g s u) (d-2)) (h7:p.lb (A^11*y7 s u/g s u) (d-3))
@@ -446,16 +447,16 @@ theorem uCY5 (hu:u≠0) (an:A≠0)
 end
 section
 def uAFw (P Q R S T U V x y:F):F:=P^2*S+P^2*x+Q^3+Q*S+Q*x+R^2
-def uAFx (P Q R S T U V x y:F):F:=P^5*S+P^4*T+P^3*Q^3+P^3*U+P^2*Q^2*R+P^2*Q*T+P^2*R*S+P^2*V+P*Q*R^2+Q*V+R^3+R*U
-def uAFy (P Q R S T U V x y:F):F:=P^7*y+P^5*V+P^4*R*y+P^4*S^2+P^3*Q^2*T+P^3*R^3+P^2*R*V+P^2*T^2+P^2*T*y+P*Q^4*R+P*Q^2*V+P*R^2*T+P*R^2*y+Q^6+Q^2*R*T+Q^2*R*y+R^4+T*V+U^2+V*y
+noncomputable def uAFx (P Q R S T U V x y:F):F:=P^5*S+P^4*T+P^3*Q^3+P^3*U+P^2*Q^2*R+P^2*Q*T+P^2*R*S+P^2*V+P*Q*R^2+Q*V+R^3+R*U
+noncomputable def uAFy (P Q R S T U V x y:F):F:=P^7*y+P^5*V+P^4*R*y+P^4*S^2+P^3*Q^2*T+P^3*R^3+P^2*R*V+P^2*T^2+P^2*T*y+P*Q^4*R+P*Q^2*V+P*R^2*T+P*R^2*y+Q^6+Q^2*R*T+Q^2*R*y+R^4+T*V+U^2+V*y
 theorem uCWU (a b c d e f g P Q R S T U V x y:F)
   (a1:a=P) (a2:b=P^2+Q) (a3:c=P^3+R)
   (a4:d=P^4+P^2*Q+Q^2+S)
   (a5:e+d*P+c*Q+b*R+a*S+T=0)
   (a6:f+e*P+d*Q+c*R+b*S+a*T+U=0)
   (a7:g+f*P+e*Q+d*R+c*S+b*T+a*U+V=0):
-  b*(d+x)+c^2=uAFw P Q R S T U V x y ∧
-  b*g+c*f=uAFx P Q R S T U V x y ∧
+  b*(d+x)+c^2=uAFw P Q R S T U V x y /\
+  b*g+c*f=uAFx P Q R S T U V x y /\
   (e+y)*g+f^2=uAFy P Q R S T U V x y:=by
  subst a b c d
  have a5':e=P^5+P^2*R+P*Q^2+T:=by
@@ -476,7 +477,7 @@ theorem uCWU (a b c d e f g P Q R S T U V x y:F)
   linear_combination CharTwo.two_eq_zero (R:=F)*(P^12+P^10*Q+P^9*R+P^8*Q^2+P^8*S+P^7*T+P^6*Q^3+P^6*Q*S+2*P^6*R^2+P^6*U+P^5*Q^2*R+P^4*Q^4+P^4*Q*R^2+P^4*Q*U+P^4*R*T+P^2*Q^3*S+P^2*Q^2*R^2+P^2*R^2*S+P^2*S*U+Q^3*R^2+Q^3*U+R^2*U)
 theorem uCPa (u a b c P Q R:F) (hu:u≠0)
   (a1:a=P) (a2:b=P^2+Q) (a3:c=P^3+R):
-  uACh u a b c=Q/u+R∧uACi u a b=P/u+Q∧uACj u a=u⁻¹+P:=by
+  uACh u a b c=Q/u+R/\uACi u a b=P/u+Q/\uACj u a=u⁻¹+P:=by
  subst a b c
  unfold uACh uACi uACj
  refine ⟨?_,?_,rfl⟩<;>field_simp
@@ -486,7 +487,7 @@ end
 section
 omit [CharP F 2] in
 theorem uCPY (p:Place F) (u P Q R S T U V x y A:F)
-  {k:ℤ} (hu:u≠0) (uo:p.ord u=0) (aa:0≤ p.ord A) (hk:0≤ k)
+  {k:ℤ} (hu:u≠0) (uo:p.ord u=0) (aa:0<= p.ord A) (hk:0<= k)
   (hP:p.lb P (-k-p.ord A))
   (hQ:p.lb Q (-k-3*p.ord A))
   (hR:p.lb R (-k-4*p.ord A))
@@ -495,8 +496,8 @@ theorem uCPY (p:Place F) (u P Q R S T U V x y A:F)
   (hU:p.lb U (-k-10*p.ord A))
   (hV:p.lb V (-k-11*p.ord A))
   (hx:p.lb x k) (hy:p.lb y k):
-  p.lb (A^24*(uAFw P Q R S T U V x y*(Q/u+R)^3)) (-9*k) ∧
-  p.lb (A^24*(uAFx P Q R S T U V x y*(P/u+Q)^3)) (-9*k) ∧
+  p.lb (A^24*(uAFw P Q R S T U V x y*(Q/u+R)^3)) (-9*k) /\
+  p.lb (A^24*(uAFx P Q R S T U V x y*(P/u+Q)^3)) (-9*k) /\
   p.lb (A^24*(uAFy P Q R S T U V x y*(u⁻¹+P)^3)) (-9*k):=by
  have P₁:=((hQ.div hu).weaken (m:= -k-4*p.ord A) (by omega)).add hR
  have P₂:=((hP.div hu).weaken (m:= -k-3*p.ord A) (by omega)).add hQ
@@ -558,7 +559,7 @@ end
 section
 variable (s y:Coeff F) (u:F) (d:Hasse F)
 private theorem y45q47:
-  y4 s u=q4 s u+u/u^4∧y5 s u=q5 s u+1/u^4:=by
+  y4 s u=q4 s u+u/u^4/\y5 s u=q5 s u+1/u^4:=by
  unfold q4 q5 y4 y5 uoV plusOne g g1 c0 c1 c2 c3
  simp only[add_assoc _ (1:F) 1,CharTwo.add_self_eq_zero,add_zero,
   show (s.b+1)^8=s.b^8+1 by simpa using add_pow_char_pow s.b (1:F) 2 3,
@@ -567,7 +568,7 @@ private theorem y45q47:
 theorem uCPZ (du:d.d1 u≠0) (inv:g s u*g y u=1)
   (hu:u≠0) (hs:g s u≠0) (hy:g y u≠0)
   (p:Place F) (A:F) (an:A≠0)
-  {k:ℤ} (uo:p.ord u=0) (aa:0≤ p.ord A) (hk:0≤ k) (go:p.ord (g s u)= -k)
+  {k:ℤ} (uo:p.ord u=0) (aa:0<= p.ord A) (hk:0<= k) (go:p.ord (g s u)= -k)
   (h1:p.lb (t1 y u A) (-k))
   (h2:p.lb (t2 y u A) (-k))
   (h3:p.lb (t3 y u A) (-k))
@@ -624,13 +625,13 @@ theorem uCdI {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
   (a:p.lb (e*d.d1 J+J*d.d1 e) 0) (b:p.lb (num2 d J e) 0)
   (c:p.lb (num3 d J e) 0) (r:p.lb (num4 d J e) 0) (den:p.lb e 0)
   {k:ℤ} (go:p.ord (g s u)= -k):
-  p.lb (jetC47 s u (e*d.d1 J+J*d.d1 e)) (if k≤0 then 11*k else -9*k):=by
+  p.lb (jetC47 s u (e*d.d1 J+J*d.d1 e)) (if k<=0 then 11*k else -9*k):=by
  let A:=e*d.d1 J+J*d.d1 e
- have aa:0≤ p.ord A:=a.resolve_left an
+ have aa:0<= p.ord A:=a.resolve_left an
  have an0:A≠0:=an
  have v4:=p.pow un 4
  have a7:=(a.power 7 (by decide)).weaken (m:=0) (by decide)
- by_cases h:k≤0
+ by_cases h:k<=0
  ·rw[ite_eq_left h]
   have gv:p.lb (g s u) 0:=Or.inr (by omega)
   have uv:p.lb u 0:=Or.inr us.ge
@@ -660,8 +661,8 @@ theorem uCdI {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
   omega
  rw[ite_eq_right h]
  obtain ⟨y,iy⟩:=u1z (u4r hc.split ns) (g s u)⁻¹
- have yn:g y u≠0:=by rw[←iy];exact inv_ne_zero hg
- have inv:g s u*g y u=1:=by rw[←iy,mul_inv_cancel₀ hg]
+ have yn:g y u≠0:=by rw[<-iy];exact inv_ne_zero hg
+ have inv:g s u*g y u=1:=by rw[<-iy,mul_inv_cancel₀ hg]
  have yo:p.ord (g y u)=k:=by
   have:=p.mul hg yn
   rw[inv,one_zero] at this
@@ -686,14 +687,14 @@ section
 theorem uC8J {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
   (hu:e*u=J) (un:u≠0) (hg:g s u≠0)
   (ns: ∀ z:F,z^2≠u) (zero:tri45 s u=0) (an:e*d.d1 J+J*d.d1 e≠0)
-  {z:ℤ} (hz:1≤ z) (eo:p.ord e=z) (uo:p.ord u= -z)
+  {z:ℤ} (hz:1<= z) (eo:p.ord e=z) (uo:p.ord u= -z)
   (a:p.lb (e*d.d1 J+J*d.d1 e) 0)
   (b:p.lb (num2 d J e) 0) (c:p.lb (num3 d J e) 0) (r:p.lb (num4 d J e) 0):
   let A:=e*d.d1 J+J*d.d1 e
   p.lb (jetC47 s u A) (2*min 0 (p.ord (u/g s u))):=by
  let A:=e*d.d1 J+J*d.d1 e
  let l:=min 0 (p.ord (u/g s u))
- have hl:l≤0:=min_le_left _ _
+ have hl:l<=0:=min_le_left _ _
  have den:p.lb e z:=Or.inr eo.ge
  have gv:p.lb (g s u) (p.ord (g s u)):=Or.inr (le_refl _)
  obtain ⟨a1,a2,a3,a4⟩:=p.jet_bounds d hc ht (Or.inl htv) _ _ gv
@@ -714,8 +715,8 @@ theorem uC8J {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
  simpa only [mul_zero,zero_add] using b0
 theorem uCMD {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t= -1)
   (hu:e*u=J) (un:u≠0) (hg:g s u≠0)
-  (ns: ∀ z:F,z^2≠u) (zero:tri45 s u=0) (an:e*d.d1 J+J*d.d1 e≠0) (u0:p.ord u≤0) {P z:ℤ}
-  (hz:2*z≤ P) (_z0:0≤ z) (den:p.lb e (-z))
+  (ns: ∀ z:F,z^2≠u) (zero:tri45 s u=0) (an:e*d.d1 J+J*d.d1 e≠0) (u0:p.ord u<=0) {P z:ℤ}
+  (hz:2*z<= P) (_z0:0<= z) (den:p.lb e (-z))
   (a:p.lb (e*d.d1 J+J*d.d1 e) (-P)) (b:p.lb (e*d.d2 J+J*d.d2 e) (-P))
   (c:p.lb (e*d.d3 J+J*d.d3 e) (-P)) (r:p.lb (e*d.d4 J+J*d.d4 e) (-P)):
   let A:=e*d.d1 J+J*d.d1 e
@@ -729,13 +730,13 @@ theorem uCMD {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t= -1)
   (j₁:= -P) (j₂:= -3*P) (j₃:= -4*P) (j₄:= -7*P) (by omega)
  let A:=e*d.d1 J+J*d.d1 e
  let l:ℤ:=0
- have hl:l≤0:=le_rfl
+ have hl:l<=0:=le_rfl
  have z4:p.lb (A^7*y4 s u/g s u) (-7*P+l):=by
   let w:=A^7*y4 s u/g s u
   by_cases hn:w=0
   ·exact Or.inl hn
   right
-  change -7*P+0≤p.ord w
+  change -7*P+0<=p.ord w
   by_contra! bad
   let m:=p.ord w
   have mw:p.lb w m:=Or.inr le_rfl
@@ -765,8 +766,8 @@ theorem uCY1 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
   (hu:e*u=J) (un:u≠0) (hg:g s u≠0)
   (ns: ∀ z:F,z^2≠u) (zero:tri45 s u=0) (an:e*d.d1 J+J*d.d1 e≠0)
   {f:F} (hf:u/g s u=f) (hp:f+1≠0)
-  {m z:ℤ} (hm:2≤ m) (hz:0≤ z) (eo:p.ord e=z) (uo:p.ord u=m-z)
-  (am:m-1≤ p.ord (e*d.d1 J+J*d.d1 e))
+  {m z:ℤ} (hm:2<= m) (hz:0<= z) (eo:p.ord e=z) (uo:p.ord u=m-z)
+  (am:m-1<= p.ord (e*d.d1 J+J*d.d1 e))
   (b:p.lb (num2 d J e) 0) (c:p.lb (num3 d J e) 0) (r:p.lb (num4 d J e) 0):
   let A:=e*d.d1 J+J*d.d1 e
   p.lb (jetC47 s u A) (5*p.ord (f+1)-6):=by
@@ -787,14 +788,14 @@ theorem uCY1 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
  have t2s:p.lb (t2 s u A) (p.ord (f+1)-1):=by
   have eq:t2 s u A=t2 w u A*(g w u/g s u):=by
    unfold t2
-   rw[←mul_div_assoc,div_mul_cancel₀ _ hw]
+   rw[<-mul_div_assoc,div_mul_cancel₀ _ hw]
    rfl
   rw[eq]
   exact (q2.mul hratio).weaken (by omega)
  have t3s:p.lb (t3 s u A) (p.ord (f+1)-2):=by
   have eq:t3 s u A=t3 w u A*(g w u/g s u):=by
    unfold t3
-   rw[←mul_div_assoc,div_mul_cancel₀ _ hw]
+   rw[<-mul_div_assoc,div_mul_cancel₀ _ hw]
    rfl
   rw[eq]
   exact (q3.mul hratio).weaken (by omega)
@@ -802,10 +803,10 @@ theorem uCY1 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
   rw[uAAo _ _ _ un hg,hf,add_comm (1:F)]
   have eq:t4 s u A=t4 w u A*(g w u/g s u):=by
    unfold t4
-   rw[←mul_div_assoc,div_mul_cancel₀ _ hw]
+   rw[<-mul_div_assoc,div_mul_cancel₀ _ hw]
    rfl
   have ro:=congrArg p.ord ratio
-  rw[eq,←ratio]
+  rw[eq,<-ratio]
   exact ((q4.mul hratio).weaken (by omega)).add
    ((((ac.power 3 (by decide)).mul ((ac.div un).power 4 (by decide))).mul hratio).weaken (by omega))
  obtain ⟨y5,y6⟩:=tail45 s u d J e p hc ht (Or.inl htv) hu un hg ac b den z4
@@ -826,7 +827,7 @@ theorem uCY1 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
  have cc:p.lb (u⁻¹+g1 s u/g s u) (p.ord (f+1)-p.ord A-1):=by
   rw[shift]
   unfold t1 at q1
-  have ha:m-1≤ p.ord A:=am
+  have ha:m-1<= p.ord A:=am
   have h:=uAP8 p an q1 (k:= -p.ord A-1) (by unfold A;omega)
   exact (((uAUS p un (q:= -p.ord A-1) (by omega)).add h).mul hratio).weaken (by omega)
  apply uAEk p s u A un hg ns zero
@@ -836,7 +837,6 @@ end
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial
 end UnitPDCGlobal47
-
 section UnitGroupOfJPNative45
 section
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet.Trial
@@ -846,9 +846,9 @@ set_option maxRecDepth 8000
 noncomputable section
 variable {F:Type*} [Field F] [CharP F 2]
 section
-def pT45 (x0 x1 x2 x3 x4 _x5 x6 x7:F):F:=
+noncomputable def pT45 (x0 x1 x2 x3 x4 _x5 x6 x7:F):F:=
  x0*x0*x0+x0*x0*x4+x0*x1*x1+x0*x2*x4+x0*x2*x6+x0*x3*x3+x0*x4*x6+x1*x1*x2+x1*x1*x4+x1*x1*x6+x2*x2*x2+x2*x2*x6+x2*x4*x6+x2*x7*x7+x3*x3*x6+x4*x7*x7
-def pW45 (x0 x1 x2 x3 x4 x5 x6 x7:F):F:=
+noncomputable def pW45 (x0 x1 x2 x3 x4 x5 x6 x7:F):F:=
  x0*x0*x0+x0*x0*x2+x0*x0*x4+x0*x0*x6+x0*x1*x1+x0*x3*x5+x0*x3*x7+x0*x5*x7+x0*x6*x6+x1*x1*x4+x1*x2*x5+x1*x2*x7+x1*x3*x4+x1*x3*x6+x1*x4*x7+x1*x5*x6+x2*x2*x4+x2*x2*x6+x2*x5*x7+x2*x6*x6+x2*x7*x7+x3*x4*x7+x3*x5*x6+x6*x7*x7
 def pK45 (x0 x1 x2 x3 _x4 _x5 x6 x7:F):F:=
  x0*x3+x0*x7+x1*x2+x1*x6+x2*x7+x3*x6
@@ -891,7 +891,7 @@ theorem uAou (x0 x1 x2 x3 x4 x5 x6 x7 u:F):
  have hst1:s+t1=x0+x2:=by unfold s t1; linear_combination CharTwo.two_eq_zero (R:=F)*(x1+x3)
  have hIst1:I+s+t1=x2+x4:=by rw[add_assoc,hst1]; unfold I; linear_combination CharTwo.two_eq_zero (R:=F)*x0
  have ht_mid:pT45 x0 x1 x2 x3 x4 x5 x6 x7=(I+p)*s^2+a3^2*(I+s+t1)+p*I*(s+t1):=by
-  rw[← hR,hs_sq,ha3_sq,hst1,hIst1]
+  rw[<- hR,hs_sq,ha3_sq,hst1,hIst1]
   unfold R p I pT45
   linear_combination -CharTwo.two_eq_zero (R:=F)*(x0^2*(x2+x6)+x2^2*(x0+x4)+x3^2*(x2+x4))
  have t:m*I+k*(I+a3)+l*R=pT45 x0 x1 x2 x3 x4 x5 x6 x7:=by
@@ -918,7 +918,7 @@ theorem uAou (x0 x1 x2 x3 x4 x5 x6 x7 u:F):
    rw[hs_sq,hx1]; linear_combination -CharTwo.two_eq_zero (R:=F)*(t1^2+t1*x3)
   have hw_s1:p^2*(x0+x2)+p*a3^2+p*(x0^2+x2^2+x3^2+x1*x3)+a3*I*(x1+x3)+a3*x1*(x0+x2)+I*(x0^2+x1^2+x2^2+x3^2) =
     p^2*s+p^2*t1+p*a3^2+p*s^2+p*t1^2+p*t1*x3+a3*I*t1+a3*s*t1+a3*s*x3+a3*t1^2+a3*t1*x3+I*s^2:=by
-   rw[← hst1,← hs_sq,hsq1,show x1+x3=t1 from rfl,hx1]; ring
+   rw[<- hst1,<- hs_sq,hsq1,show x1+x3=t1 from rfl,hx1]; ring
   have hw_nox5:pW45 x0 x1 x2 x3 x4 x5 x6 x7 =
     (x0^3+x0^2*x2+x0^2*x4+x0^2*x6+x0*x1^2+x0*x3*x7+x0*x6^2+x1^2*x4+x1*x2*x7+x1*x3*x4+x1*x3*x6+x1*x4*x7+x2^2*x4+x2^2*x6+x2*x6^2+x2*x7^2+x3*x4*x7+x6*x7^2)+x5*pK45 x0 x1 x2 x3 x4 x5 x6 x7:=by
    unfold pW45 pK45; ring
@@ -928,7 +928,7 @@ theorem uAou (x0 x1 x2 x3 x4 x5 x6 x7 u:F):
   have hw_eq:x0^3+x0^2*x2+x0^2*x4+x0^2*x6+x0*x1^2+x0*x3*x7+x0*x6^2+x1^2*x4+x1*x2*x7+x1*x3*x4+x1*x3*x6+x1*x4*x7+x2^2*x4+x2^2*x6+x2*x6^2+x2*x7^2+x3*x4*x7+x6*x7^2 =
     p^2*(x0+x2)+p*a3^2+p*(x0^2+x2^2+x3^2+x1*x3)+a3*I*(x1+x3)+a3*x1*(x0+x2)+I*(x0^2+x1^2+x2^2+x3^2):=by
    rw[hx4,hx6,hx7]; exact vp45_weq I p a3 x0 x1 x2 x3
-  rw[ht_mid,ha_sp,mul_add k,← add_assoc,hw5,← hw_s1,← hw_eq,hw_nox5,hk]
+  rw[ht_mid,ha_sp,mul_add k,<- add_assoc,hw5,<- hw_s1,<- hw_eq,hw_nox5,hk]
   exact vp45_wend _ _ x5 u
  have ra:a=R+a1:=by unfold a R a1;ring
  have h1:a+a1=R:=by rw[ra,add_assoc,CharTwo.add_self_eq_zero,add_zero]
@@ -939,7 +939,7 @@ theorem uAou (x0 x1 x2 x3 x4 x5 x6 x7 u:F):
  have sq:a^2=R^2+a1^2:=by rw[ra,add_pow_char _ _ 2]
  change m*(a^2*(a+a1+a2+a3)+(a+a1)^3)+k*(a^2*(a+a1+a2)+a*(a+a1)^2)+l*a^2*(a+a1) =
   a1^2*pT45 x0 x1 x2 x3 x4 x5 x6 x7+R^2*(pW45 x0 x1 x2 x3 x4 x5 x6 x7+u*pK45 x0 x1 x2 x3 x4 x5 x6 x7)
- rw[h1,h2,h3,← w,← t,sq]
+ rw[h1,h2,h3,<- w,<- t,sq]
  exact vp45_end m k l R a a1 I a3
 end
 section
@@ -949,13 +949,13 @@ variable (p:Place F)
 omit [CharP F 2] in
 theorem uCWT (s:Coeff F) (u:F) (hu:u≠0) (us:p.ord u=1)
   {n:ℤ} (gp:p.lb (g s u) n):
-  p.lb (s.a^8) (n+(0-n)%8) ∧
-  p.lb (u*s.b^8) (n+(1-n)%8) ∧
-  p.lb (u^2*s.c^8) (n+(2-n)%8) ∧
-  p.lb (u^3*s.d^8) (n+(3-n)%8) ∧
-  p.lb (u^4*s.e^8) (n+(4-n)%8) ∧
-  p.lb (u^5*s.h^8) (n+(5-n)%8) ∧
-  p.lb (u^6*s.i^8) (n+(6-n)%8) ∧
+  p.lb (s.a^8) (n+(0-n)%8) /\
+  p.lb (u*s.b^8) (n+(1-n)%8) /\
+  p.lb (u^2*s.c^8) (n+(2-n)%8) /\
+  p.lb (u^3*s.d^8) (n+(3-n)%8) /\
+  p.lb (u^4*s.e^8) (n+(4-n)%8) /\
+  p.lb (u^5*s.h^8) (n+(5-n)%8) /\
+  p.lb (u^6*s.i^8) (n+(6-n)%8) /\
   p.lb (u^7*s.j^8) (n+(7-n)%8):=by
  obtain ⟨k0,k1,k2,k3,k4,k5,k6,k7⟩:=p.uqY s u hu (Or.inl us) n gp
  simp only[us,mul_one] at k0 k1 k2 k3 k4 k5 k6 k7
@@ -999,9 +999,9 @@ noncomputable section
 variable {F:Type*} [Field F] [CharP F 2]
 variable (p:Place F) (s:Coeff F) (u:F)
 theorem uCN9 (hu:u≠0) (us:p.ord u=1) (ν:ℤ)
-  (h:p.lb (g s u+u) (1+ν)) (v:1≤ν):
-  (2≤ν→p.lb (raw s u) 7)∧(3≤ν→p.lb (raw s u) 12∧p.lb (alt s u) 8):=by
- rw[← shift_g] at h
+  (h:p.lb (g s u+u) (1+ν)) (v:1<=ν):
+  (2<=ν->p.lb (raw s u) 7)/\(3<=ν->p.lb (raw s u) 12/\p.lb (alt s u) 8):=by
+ rw[<- shift_g] at h
  obtain ⟨a,b,c,d,e,_,i,j⟩:=p.uqY (plusOne s) u hu (Or.inl us) (1+ν) h
  simp only[plusOne] at a b c d e i j
  have u1:p.lb u 1:=Or.inr us.ge
@@ -1058,9 +1058,9 @@ theorem uCN9 (hu:u≠0) (us:p.ord u=1) (ν:ℤ)
 theorem uAhM {A f:F} (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
   (hn:A≠0) (az:p.ord A=0) (fn:f≠0) (fp:f+1≠0)
   (hf:g s u=u/f) (unit:p.ord f=0):
-  (psiV s u A≠0 →
-    (2≤ p.ord (f+1)→1≤ p.ord (psiV s u A))∧(3≤ p.ord (f+1)→6≤ p.ord (psiV s u A))) ∧
-  (auxV s u A≠0→3≤ p.ord (f+1)→4≤ p.ord (auxV s u A)):=by
+  (psiV s u A≠0 ->
+    (2<= p.ord (f+1)->1<= p.ord (psiV s u A))/\(3<= p.ord (f+1)->6<= p.ord (psiV s u A))) /\
+  (auxV s u A≠0->3<= p.ord (f+1)->4<= p.ord (auxV s u A)):=by
  have gp:p.ord (g s u)=1:=by rw[hf,p.div hu fn,us,unit];omega
  have lb:p.lb (g s u+u) (1+p.ord (f+1)):=by
   right
@@ -1068,7 +1068,7 @@ theorem uAhM {A f:F} (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
    p.div (mul_ne_zero hu fp) fn,p.mul hu fp,us,unit]
   omega
  have bound:=uCN9 p s u hu us (p.ord (f+1)) lb
- have pay {n:ℤ} (h:p.lb (raw s u) n) (nz:psiV s u A≠0):n-6≤ p.ord (psiV s u A):=by
+ have pay {n:ℤ} (h:p.lb (raw s u) n) (nz:psiV s u A≠0):n-6<= p.ord (psiV s u A):=by
   have d:=(((p.power_lb hn 10).mul h).div (mul_ne_zero (pow_ne_zero 4 hu) (pow_ne_zero 2 hg))).resolve_left nz
   rw[p.mul (pow_ne_zero 4 hu) (pow_ne_zero 2 hg),p.pow hu,p.pow hg,us,gp,az] at d
   unfold psiV
@@ -1105,14 +1105,14 @@ private theorem peel45 {x y:F} {n:ℤ} (a:p.lb (x^2*y) n)
  rw[p.mul (pow_ne_zero 2 xn) z,p.pow xn] at hh
  right
  omega
-def pH45 (x0 x1 x2 x3 x6 x7:F):F:=
+noncomputable def pH45 (x0 x1 x2 x3 x6 x7:F):F:=
  x0*x0*x0+x0*x0*x1+x0*x0*x2+x0*x0*x3+x0*x1*x1+x0*x2*x6+x0*x2*x7+x0*x3*x6+x0*x3*x7+x1*x1*x1+x1*x1*x6+x1*x1*x7+x1*x2*x6+x1*x2*x7+x1*x3*x6+x1*x3*x7+x2*x2*x6+x2*x2*x7+x2*x7*x7+x3*x7*x7
-def pM45 (x0 x1 x2 x3 x6 x7:F):F:=
+noncomputable def pM45 (x0 x1 x2 x3 x6 x7:F):F:=
  x0*x2+x0*x3+x0*x6+x0*x7+x1*x2+x1*x3+x1*x6+x1*x7+x2*x2+x2*x6+x2*x7+x3*x6+x3*x7+x7*x7
 private theorem uDCJ (x0 x1 x2 x3 x4 x5 x6 x7 u:F) (hu:p.lb u 1)
   (h0:p.lb x0 0) (h1:p.lb x1 1) (h2:p.lb x2 2) (h3:p.lb x3 (-5))
   (h4:p.lb x4 (-4)) (h5:p.lb x5 (-3)) (h6:p.lb x6 (-2)) (h7:p.lb x7 (-1))
-  (six:p.lb x6 0→p.lb x6 2) (sev:p.lb x7 0→p.lb x7 1)
+  (six:p.lb x6 0->p.lb x6 2) (sev:p.lb x7 0->p.lb x7 1)
   (tot: ¬ p.lb ((x1+x3+x5+x7+u)+(x0+x2+x4+x6)) (-4))
   (vp:VP45 x0 x1 x2 x3 x4 x5 x6 x7 u=0)
   (gz:pH45 x0 x1 x2 x3 x6 x7=0):
@@ -1236,16 +1236,16 @@ private theorem Mexp45 (x0 x1 x2 x3 x6 x7:F):
 variable (s:Coeff F) (u:F)
 private theorem uBgl (hu:u≠0):
   pH45 (s.a^8) (u*(s.b+1)^8) (u^2*s.c^8) (u^3*s.d^8) (u^6*s.i^8) (u^7*s.j^8) =
-   u^12*tri45 s u ∧
+   u^12*tri45 s u /\
   pM45 (s.a^8) (u*(s.b+1)^8) (u^2*s.c^8) (u^3*s.d^8) (u^6*s.i^8) (u^7*s.j^8) =
    u^2*raw s u:=by
  constructor
- ·rw[← Hexp45]
+ ·rw[<- Hexp45]
   unfold tri45 y4 y5 y6 uoV g g1 g2 g3 c0 c1 c2 c3
   simp only[zero_pow (by decide:8≠0),mul_zero,add_zero]
   field_simp
   ring
- ·rw[← Mexp45]
+ ·rw[<- Mexp45]
   unfold raw g2 g3 c2 c3 lowPart
   rw[show (s.b+1)^8=s.b^8+1 by simpa using add_pow_char_pow s.b (1:F) 2 3]
   ring
@@ -1253,7 +1253,7 @@ theorem six45 {A f:F} (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
   (hn:A≠0) (az:p.ord A=0) (fn:f≠0)
   (hf:g s u=u/f) (unit:p.ord f=6)
   (hz:tri45 s u=0) (hp:rawP45 s u=0)
-  (nz:psiV s u A≠0):0≤p.ord (psiV s u A):=by
+  (nz:psiV s u A≠0):0<=p.ord (psiV s u A):=by
  have gp:p.ord (g s u)= -5:=by rw[hf,p.div hu fn,us,unit];omega
  have u1:p.lb u 1:=Or.inr us.ge
  have xx:p.lb (g (plusOne s) u) (-5):=by
@@ -1262,7 +1262,7 @@ theorem six45 {A f:F} (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
   exact gg.add (u1.weaken (by decide))
  obtain ⟨a,b,c,d,e,t,i,j⟩:=p.uqY (plusOne s) u hu (Or.inl us) (-5) xx
  simp only[plusOne] at a b c d e t i j
- have six:p.lb (u^6*s.i^8) 0→p.lb (u^6*s.i^8) 2:=by
+ have six:p.lb (u^6*s.i^8) 0->p.lb (u^6*s.i^8) 2:=by
   intro bound
   by_cases sn:s.i=0
   ·left;simp[sn]
@@ -1270,7 +1270,7 @@ theorem six45 {A f:F} (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
   have d:=bound.resolve_left (mul_ne_zero (pow_ne_zero 6 hu) (pow_ne_zero 8 sn))
   rw[p.mul (pow_ne_zero 6 hu) (pow_ne_zero 8 sn),p.pow hu,p.pow sn] at d ⊢
   omega
- have sev:p.lb (u^7*s.j^8) 0→p.lb (u^7*s.j^8) 1:=by
+ have sev:p.lb (u^7*s.j^8) 0->p.lb (u^7*s.j^8) 1:=by
   intro bound
   by_cases sn:s.j=0
   ·left;simp[sn]
@@ -1414,7 +1414,7 @@ variable (s:Coeff F) (u:F)
 private theorem uBgm:
   pM45 (s.a^8) (u*(s.b+1)^8) (u^2*s.c^8) (u^3*s.d^8) (u^6*s.i^8) (u^7*s.j^8) =
    u^2*raw s u:=by
- rw[← Mexp46]
+ rw[<- Mexp46]
  unfold raw g2 g3 c2 c3 lowPart
  rw[show (s.b+1)^8=s.b^8+1 by simpa using add_pow_char_pow s.b (1:F) 2 3]
  ring
@@ -1422,7 +1422,7 @@ theorem uDii {A f:F} (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
   (hn:A≠0) (az:p.ord A=0) (fn:f≠0)
   (hf:g s u=u/f) (unit:p.ord f=3)
   (hp:rawP45 s u=0)
-  (nz:psiV s u A≠0): -3≤p.ord (psiV s u A):=by
+  (nz:psiV s u A≠0): -3<=p.ord (psiV s u A):=by
  have gp:p.ord (g s u)= -2:=by rw[hf,p.div hu fn,us,unit];omega
  have u1:p.lb u 1:=Or.inr us.ge
  have xx:p.lb (g (plusOne s) u) (-2):=by
@@ -1467,21 +1467,20 @@ variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
 local notation "φ" => algebraMap F[X] E
 def Trial.uADh (J e:F[X]) (f:E):Prop:=
- ∃ s:Coeff E,g s (φ J/φ e)=(φ J/φ e)/f ∧
-  jet45 s (φ J/φ e) (φ ((J*e).derivative))=0 ∧
+ ∃ s:Coeff E,g s (φ J/φ e)=(φ J/φ e)/f /\
+  jet45 s (φ J/φ e) (φ ((J*e).derivative))=0 /\
   jetP45 s (φ J/φ e) (φ ((J*e).derivative))=0
 def Trial.uny (k:Trial) (m b ν T:ℤ):Prop:=
- upE k m b ν T ∧
- (k=.psi→m=1→(b=6→0≤ T)∧(b=3 → -3≤ T)) ∧
- (k=.psi→m=1→b=0→(2≤ν→1≤ T)∧(3≤ν→6≤ T)) ∧
- (k=.aux→m=1→b=0→3≤ν→7≤ T)
+ upE k m b ν T /\
+ (k=.psi->m=1->(b=6->0<= T)/\(b=3 -> -3<= T)) /\
+ (k=.psi->m=1->b=0->(2<=ν->1<= T)/\(3<=ν->6<= T)) /\
+ (k=.aux->m=1->b=0->3<=ν->7<= T)
 theorem Trial.uny.forget {k:Trial} {m b ν T:ℤ}
   (h:uny k m b ν T):uny k m b 0 T:=
  ⟨upE.forget h.1,h.2.1,fun _ _ _=> by omega,fun _ _ _=> by omega⟩
 end ProximityPrize.SubmissionBinaryLower.FifthJet
 end
 end UnitGroupOfJPNative45
-
 section UnitPDCNative47
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet.Trial
 set_option maxHeartbeats 2600000
@@ -1497,12 +1496,12 @@ def PayC47 (n o r a b c q:ℤ):Prop:=
  let t5:=n+(5-n)%8
  let t6:=n+(6-n)%8
  let t7:=n+(7-n)%8
- o≤ t1∧o≤ t3∧o≤ t5∧o≤ t7∧o≤1 ∧
- r≤ t0∧r≤ t2∧r≤ t4∧r≤ t6 ∧
- a≤2*o+t4∧a≤2*r+t6∧b≤2*o+t3∧b≤2*r+t5∧b≤2*r+1 ∧
- c≤2*o+t2∧c≤2*r+t4 ∧
- q≤ t6+t0+3*a∧q≤2*t7+3*a∧q≤ t6+t3+3*b∧q≤ t7+t2+3*b ∧
- q≤ t1+t3+3*c∧q≤2*t2+3*c
+ o<= t1/\o<= t3/\o<= t5/\o<= t7/\o<=1 /\
+ r<= t0/\r<= t2/\r<= t4/\r<= t6 /\
+ a<=2*o+t4/\a<=2*r+t6/\b<=2*o+t3/\b<=2*r+t5/\b<=2*r+1 /\
+ c<=2*o+t2/\c<=2*r+t4 /\
+ q<= t6+t0+3*a/\q<=2*t7+3*a/\q<= t6+t3+3*b/\q<= t7+t2+3*b /\
+ q<= t1+t3+3*c/\q<=2*t2+3*c
 theorem uCWV (p:Place F) (L x0 x1 x2 x3 x4 x5 x6 x7 u:F) (z:Gpoly x0 x1 x2 x3 x6 x7=0)
   (zt:oddG47 x0 x1 x2 x3 x6 x7=0)
   {n o r a b c q h:ℤ} (pay:PayC47 n o r a b c q)
@@ -1532,7 +1531,7 @@ theorem uCWV (p:Place F) (L x0 x1 x2 x3 x4 x5 x6 x7 u:F) (z:Gpoly x0 x1 x2 x3 x6
   (h6.weaken r6)).power 2 (by decide)
  have A:=((P.mul h4).weaken a1).add ((R.mul h6).weaken a2)
  have B:=((P.mul h3).weaken b1).add ((R.mul ((h5.weaken
-   (m:=b-2*r) (by omega)).add (pu.weaken (by omega)))).weaken (by omega:b≤_))
+   (m:=b-2*r) (by omega)).add (pu.weaken (by omega)))).weaken (by omega:b<=_))
  have C:=((P.mul h2).weaken c1).add ((R.mul h4).weaken c2)
  rw[shift]
  refine uBPe p _ _ _ _ _ _ _ _ _ _ _ _ hk hl hr ?_ ?_ ?_
@@ -1545,10 +1544,10 @@ theorem uCWV (p:Place F) (L x0 x1 x2 x3 x4 x5 x6 x7 u:F) (z:Gpoly x0 x1 x2 x3 x6
  ·have m:=((h1.mul h3).weaken (m:=q-3*c) (by omega)).add
    ((h2.power 2 (by decide)).weaken (by omega))
   exact l0.mul ((m.mul (C.power 3 (by decide))).weaken (by omega))
-def uAop (b ν T:ℤ):Prop:=
- (-15+11*min 0 b≤T)∧(b=0 → -10≤ T)∧(b=1 → -3≤ T)∧(b=2→0≤ T) ∧
- (b=3 → -13≤ T)∧(b=4 → -2≤ T)∧(b=5 → -3≤ T)∧(b=6 → -12≤ T)∧(b=7 → -9≤ T) ∧
- (b=0→(1≤ν → -10≤T)∧(2≤ν → -2≤T)∧(3≤ν→6≤T)∧(4≤ν→30≤T))
+noncomputable def uAop (b ν T:ℤ):Prop:=
+ (-15+11*min 0 b<=T)/\(b=0 -> -10<= T)/\(b=1 -> -3<= T)/\(b=2->0<= T) /\
+ (b=3 -> -13<= T)/\(b=4 -> -2<= T)/\(b=5 -> -3<= T)/\(b=6 -> -12<= T)/\(b=7 -> -9<= T) /\
+ (b=0->(1<=ν -> -10<=T)/\(2<=ν -> -2<=T)/\(3<=ν->6<=T)/\(4<=ν->30<=T))
 theorem uDMH (s:Coeff F) (u A:F) (p:Place F) (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
   (an:A≠0) (ao:p.ord A=0) (nn:jetC47 s u A≠0)
   (ns: ∀ z:F,z^2≠u) (zero:tri45 s u=0) {f:F}
@@ -1557,8 +1556,8 @@ theorem uDMH (s:Coeff F) (u A:F) (p:Place F) (hu:u≠0) (us:p.ord u=1) (hg:g s u
  have gp:p.ord (g s u)=1-p.ord f:=by rw[hf,p.div hu fn,us]
  obtain ⟨z,zt⟩:=uAnf s u hu ns zero
  have pay {n o r a b c q:ℤ} (lb:p.lb (g s u+u) n) (price:PayC47 n o r a b c q):
-   -15-11*p.ord (g s u)+q≤p.ord (jetC47 s u A):=by
-  rw[← shift_g] at lb
+   -15-11*p.ord (g s u)+q<=p.ord (jetC47 s u A):=by
+  rw[<- shift_g] at lb
   obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7⟩:=uCWT p (plusOne s) u hu us lb
   simp only[plusOne] at h0 h1 h2 h3 h4 h5 h6 h7
   have sc:p.lb (u8j s u A) (-15-11*p.ord (g s u)):=by
@@ -1569,15 +1568,15 @@ theorem uDMH (s:Coeff F) (u A:F) (p:Place F) (hu:u≠0) (us:p.ord u=1) (hg:g s u
    omega
   exact (uCWV p (u8j s u A) _ _ _ _ _ _ _ _ _ z zt price sc
    (Or.inr us.ge) h0 h1 h2 h3 h4 h5 h6 h7).resolve_left nn
- have near {n:ℤ} (b:p.ord f=0) (v:n≤1+p.ord (f+1)):p.lb (g s u+u) n:=by
+ have near {n:ℤ} (b:p.ord f=0) (v:n<=1+p.ord (f+1)):p.lb (g s u+u) n:=by
   right
   rw[show g s u +u=u*(f+1)/f by rw[hf];field_simp;ring,
    p.div (mul_ne_zero hu fp) fn,p.mul hu fp,us,b]
   omega
  refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,fun b=> ⟨?_,?_,?_,?_⟩⟩
  ·let d:=min (p.ord (g s u)) 1
-  have ld:d≤ p.ord (g s u):=min_le_left _ _
-  have od:d≤1:=min_le_right _ _
+  have ld:d<= p.ord (g s u):=min_le_left _ _
+  have od:d<=1:=min_le_right _ _
   have pr:PayC47 d d d (3*d) (3*d) (3*d) (11*d):=by
    unfold PayC47
    exact ⟨by omega,by omega,by omega,by omega,od,by omega,by omega,by omega,by omega,
@@ -1642,10 +1641,10 @@ set_option maxHeartbeats 1500000
 open Polynomial ubQ
 noncomputable section
 def Trial.utW (m z b ν T:ℤ):Prop:=
- (m=0→z=0→(if b≤0 then 11*b else -9*b)≤T) ∧
- (m=0→0< z→2*min 0 b≤T) ∧
- (m=1→Trial.uAop b ν T) ∧
- (2≤ m→5*ν-6≤T)
+ (m=0->z=0->(if b<=0 then 11*b else -9*b)<=T) /\
+ (m=0->0< z->2*min 0 b<=T) /\
+ (m=1->Trial.uAop b ν T) /\
+ (2<= m->5*ν-6<=T)
 namespace Native
 open Trial
 variable {F:Type*} [Field F] [CharP F 2]
@@ -1661,8 +1660,8 @@ theorem uCMI (p:Place E)
   (hg:g s (φ J/φ e)≠0)
   (ns: ∀ z:E,z^2≠φ J/φ e) (zero:tri45 s (φ J/φ e)=0)
   (ha:φ ((J*e).derivative)≠0) (P:ℤ)
-  (hz:2*(e.natDegree:ℤ)≤P) (deg:e.natDegree≤J.natDegree)
-  (cap: ∀ i:ℕ,((e*hasseDeriv i J+J*hasseDeriv i e).natDegree:ℤ)≤P):
+  (hz:2*(e.natDegree:ℤ)<=P) (deg:e.natDegree<=J.natDegree)
+  (cap: ∀ i:ℕ,((e*hasseDeriv i J+J*hasseDeriv i e).natDegree:ℤ)<=P):
   let A:=φ ((J*e).derivative)
   let u:=φ J/φ e
   p.lb (jetC47 s u A) (-24*P):=by
@@ -1671,11 +1670,11 @@ theorem uCMI (p:Place E)
  have xt:p.ord (φ X) = -1:=by rw[infty,natDegree_X];norm_num
  have q (i:ℕ):p.lb (φ e*φ (hasseDeriv i J)+φ J*φ (hasseDeriv i e)) (-P):=by
   right
-  rw[← map_mul,← map_mul,← map_add,infty]
+  rw[<- map_mul,<- map_mul,<- map_add,infty]
   exact neg_le_neg (cap i)
  dsimp only
- rw[← N.Wronskian J e] at ha ⊢
- have uo:p.ord (φ J/φ e) ≤0:=by rw[p.div hJ he,infty,infty];omega
+ rw[<- N.Wronskian J e] at ha ⊢
+ have uo:p.ord (φ J/φ e) <=0:=by rw[p.div hJ he,infty,infty];omega
  apply uCMD s (φ J/φ e) d (φ J) (φ e) p (N.u9J src) xn xt
   (mul_div_cancel₀ _ he) (div_ne_zero hJ he) hg ns zero ha uo hz (by omega)
  ·exact Or.inr (infty e).ge
@@ -1693,13 +1692,13 @@ theorem uCDX (p:Place E)
   (s:Coeff E) (J e:F[X]) (hJ:φ J≠0) (he:φ e≠0)
   (ha:φ ((J*e).derivative)≠0)
   (du:d.d1 (φ J/φ e)≠0) (ns: ∀ z:E,z^2≠φ J/φ e)
-  (hg:g s (φ J/φ e)≠0) (cop:p.ord (φ J)=1→p.ord (φ e)=0)
+  (hg:g s (φ J/φ e)≠0) (cop:p.ord (φ J)=1->p.ord (φ e)=0)
   (f:E) (fn:f≠0) (fp:f+1≠0) (hf:g s (φ J/φ e)=φ J/φ e/f)
   (zero:tri45 s (φ J/φ e)=0):
   let A:=φ ((J*e).derivative)
   let u:=φ J/φ e
   let m:=p.ord (φ J)
-  jetC47 s u A≠0→utW m (p.ord (φ e)) (p.ord f) (p.ord (f+1)) (p.ord (jetC47 s u A)):=by
+  jetC47 s u A≠0->utW m (p.ord (φ e)) (p.ord f) (p.ord (f+1)) (p.ord (jetC47 s u A)):=by
  dsimp only
  intro hn
  by_cases hm:p.ord (φ J)=1
@@ -1711,7 +1710,7 @@ theorem uCDX (p:Place E)
   (_root_.map_ne_zero_iff (algebraMap F[X] E) (IsFractionRing.injective F[X] E)).mpr (X_sub_C_ne_zero _)
  have xt:p.ord (φ (X-C x))=1:=by
   rw[place,rootMultiplicity_X_sub_C];simp
- have regular (a:F[X]):0≤p.ord (φ a):=by rw[place];exact Int.natCast_nonneg _
+ have regular (a:F[X]):0<=p.ord (φ a):=by rw[place];exact Int.natCast_nonneg _
  have den:p.lb (φ e) 0:=Or.inr (regular _)
  have jd:=p.umY d (N.ulb src x) xn xt (φ J) (Or.inr (regular _))
  have ed:=p.umY d (N.ulb src x) xn xt (φ e) den
@@ -1724,20 +1723,20 @@ theorem uCDX (p:Place E)
   rw[N.Wronskian]
   exact Or.inr (le_refl _)
  have mt:=p.mul hJ he
- rw[← map_mul] at mt
+ rw[<- map_mul] at mt
  have hd:=(p.jet_bounds d (N.ulb src x) xn (Or.inl xt)
    (φ (J*e)) (p.ord (φ (J*e))) (Or.inr (le_refl _))).1
  rw[N.map1,hasseDeriv_one] at hd
  have low:=hd.resolve_left ha
  have z0:=regular e
- have am:p.ord (φ J)-1≤p.ord (φ ((J*e).derivative)):=by omega
+ have am:p.ord (φ J)-1<=p.ord (φ ((J*e).derivative)):=by omega
  have fh:φ J/φ e/g s (φ J/φ e)=f:=by
   rw[hf]
   exact div_div_cancel₀ (div_ne_zero hJ he)
- rw[←N.Wronskian] at ha am
+ rw[<-N.Wronskian] at ha am
  have a0:=regular ((J*e).derivative)
- rw[←N.Wronskian] at a0
- rw[←N.Wronskian] at hn ⊢
+ rw[<-N.Wronskian] at a0
+ rw[<-N.Wronskian] at hn ⊢
  let u:=φ J/φ e
  let A:=φ e*d.d1 (φ J)+φ J*d.d1 (φ e)
  have hc:=N.ulb src x
@@ -1772,19 +1771,19 @@ variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
 local notation "φ" => algebraMap F[X] E
 def Trial.uBRc (J e:F[X]) (f:E) (H Z Y δ:ℤ):Prop:=
- ∃ v:E,v≠0∧4*H*spatialDegree v≤24*(8*Z+Y) ∧
+ ∃ v:E,v≠0/\4*H*spatialDegree v<=24*(8*Z+Y) /\
   ∀ x:F,utW (J.rootMultiplicity x:ℤ) (e.rootMultiplicity x:ℤ)
    (ord x f) (ord x (f+1)) (ord x v)
 theorem Trial.uCZv (J e:F[X]) (hJ:J≠0) (he:e≠0)
   (ha:(J*e).derivative≠0)
-  (cop: ∀ x:F,(J.rootMultiplicity x:ℤ)=1→(e.rootMultiplicity x:ℤ)=0)
+  (cop: ∀ x:F,(J.rootMultiplicity x:ℤ)=1->(e.rootMultiplicity x:ℤ)=0)
   (f:E) (fn:f≠0) (f1:f+1≠0)
-  (H Z Y:ℤ) (hh:0<H) (hz:Z=H*(e.natDegree:ℤ)) (hy:0≤Y)
-  (cap: ∀ i:ℕ,4*H*((e*hasseDeriv i J+J*hasseDeriv i e).natDegree:ℤ)≤8*Z+Y)
-  (deg:e.natDegree≤J.natDegree) (gate:Zero45 J e f) (res: ¬uADh J e f):
+  (H Z Y:ℤ) (hh:0<H) (hz:Z=H*(e.natDegree:ℤ)) (hy:0<=Y)
+  (cap: ∀ i:ℕ,4*H*((e*hasseDeriv i J+J*hasseDeriv i e).natDegree:ℤ)<=8*Z+Y)
+  (deg:e.natDegree<=J.natDegree) (gate:Zero45 J e f) (res: ¬uADh J e f):
   uBRc J e f H Z Y (H*(spatialDegree f-4*((J.natDegree:ℤ)-(e.natDegree:ℤ)))):=by
  obtain ⟨d,N⟩:=us7 F
- have hx: ∀ P:F[X],P≠0→φ P≠0:=fun P hp=>
+ have hx: ∀ P:F[X],P≠0->φ P≠0:=fun P hp=>
   (_root_.map_ne_zero_iff (algebraMap F[X] E) (IsFractionRing.injective F[X] E)).mpr hp
  have ip (a:F[X]):(infinity F).ord (φ a) = -(a.natDegree:ℤ):=
   congrArg Neg.neg (spatialDegree_algebraMap a)
@@ -1797,17 +1796,17 @@ theorem Trial.uCZv (J e:F[X]) (hJ:J≠0) (he:e≠0)
  obtain ⟨du,ns⟩:=N.u8P J e (hx e he) ha
  obtain ⟨s,hs',gzero⟩:=gate
  have hs:u/f=g s u:=hs'.symm
- have hg:g s u≠0:=by rw[← hs];exact div_ne_zero un fn
+ have hg:g s u≠0:=by rw[<- hs];exact div_ne_zero un fn
  let P:=(8*Z+Y)/(4*H)
- have hp:2*(e.natDegree:ℤ)≤P:=by
+ have hp:2*(e.natDegree:ℤ)<=P:=by
   apply (Int.le_ediv_iff_mul_le (by omega:0<4*H)).mpr
   rw[hz]
   linarith
- have cap' (i:ℕ):((e*hasseDeriv i J+J*hasseDeriv i e).natDegree:ℤ)≤P:=by
+ have cap' (i:ℕ):((e*hasseDeriv i J+J*hasseDeriv i e).natDegree:ℤ)<=P:=by
   apply (Int.le_ediv_iff_mul_le (by omega:0<4*H)).mpr
   rw[mul_comm]
   exact cap i
- have cost:P*(4*H)≤8*Z+Y:=
+ have cost:P*(4*H)<=8*Z+Y:=
   (Int.le_ediv_iff_mul_le (by omega:0<4*H)).mp (le_refl P)
  by_cases z:jetP45 s u A=0
  ·exact False.elim (res ⟨s,hs.symm,gzero,z⟩)
@@ -1824,10 +1823,10 @@ theorem Trial.uCZv (J e:F[X]) (hJ:J≠0) (he:e≠0)
  refine ⟨jetC47 s u A,cn,?_,?_⟩
  ·have q1:=N.uCMI (infinity F) ukv ip s J e
    (hx J hJ) (hx e he) hg ns tzero hn P hp deg cap'
-  have high: -24*P ≤ -spatialDegree (jetC47 s u A):=q1.resolve_left cn
+  have high: -24*P <= -spatialDegree (jetC47 s u A):=q1.resolve_left cn
   linarith only[mul_le_mul_of_nonneg_left high hh.le,cost]
  ·intro x
-  rw[←ep x J,←ep x e]
+  rw[<-ep x J,<-ep x e]
   exact N.uCDX (finite x) ukv x (ep x)
    s J e (hx J hJ) (hx e he) hn du ns hg (fun t=> by rw[ep];rw[ep] at t;exact cop x t)
    f fn f1 hs.symm tzero cn

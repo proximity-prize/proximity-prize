@@ -1,13 +1,14 @@
 import ProximityPrize.SubmissionBinaryLower.FarkasCore
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 8000
 namespace ProximityPrize.SubmissionBinaryLower.ucx
 open ProximityPrize.SubmissionBinaryLower.FQ
 /- Jet price rows can have much larger coefficients than the initial family.
    The same no-carry test checks every chunk at this larger base. -/
-def u2n (_n : Nat) : Int := 127314748520905380391777855525586135065716774604121015664758778084648831235208544136462336
+noncomputable def u2n (_n : Nat) : Int := 127314748520905380391777855525586135065716774604121015664758778084648831235208544136462336
 
 noncomputable def okay73 (n : Nat) (c : C) : Bool :=
   @C.casesOn (fun _ => Bool) c (fun rs ws =>

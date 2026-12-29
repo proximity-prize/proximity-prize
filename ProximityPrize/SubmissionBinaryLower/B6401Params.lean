@@ -3,26 +3,15 @@ import Mathlib.Algebra.Polynomial.Expand
 import Mathlib.Tactic
 set_option Elab.async false
 set_option linter.all false
-/-!
-# Concrete 64.01-bit parameters and linearized domain vanishing polynomial
-Defines the 64.01-bit challenge parameters:
-- `radius := 78633206 / 268435456` (`δ ≈ 0.292931535...`),
-- `A := 1482831` (`⌈2^21 · (1 - δ)⌉ = 1482831`),
-- `D := 1048575` (`baseDimension - 1`),
-- `N := 2097152` (`2^21`),
-- `score := 6401` (`(1 - δ)^128 ≤ 2^(-64.01)`),
-and proves that the domain vanishing polynomial `N_dom = ∏ i, (X - C (domain i))`
-is `𝔽₂`-linearized with nonzero linear coefficient `c₀ ≠ 0`, so every term above `X^2`
-has exponent divisible by `4`.
--/
+noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower
 namespace ubl
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped NNReal BigOperators
-abbrev Fld:=BinaryIRSProfile.Field
-abbrev Idx:=BinaryIRSProfile.Index
-def N:ℕ:=2097152
-def wY:ℕ:=1048575
+noncomputable abbrev Fld:=BinaryIRSProfile.Field
+noncomputable abbrev Idx:=BinaryIRSProfile.Index
+noncomputable def N:ℕ:=2097152
+noncomputable def wY:ℕ:=1048575
 lemma uBUv {a b:ℕ} (ha:a<2^21) (hb:b<2^21):
   BinaryIRSProfile.baseDomain ⟨a ^^^ b,Nat.xor_lt_two_pow ha hb⟩ =
    BinaryIRSProfile.baseDomain ⟨a,ha⟩+BinaryIRSProfile.baseDomain ⟨b,hb⟩:=by
@@ -42,7 +31,7 @@ lemma domain_xor {a b:ℕ} (ha:a<2^21) (hb:b<2^21):
    CompPoly.Extension.Ext.ofBase (BinaryIRSProfile.baseDomain ⟨b,hb⟩)
  rw[uBUv ha hb]
  exact (CompPoly.Extension.Ext.ofBaseRingHom _).map_add _ _
-noncomputable def subDomPoly (k:ℕ) (hk:k≤21):Fld[X]:=
+noncomputable def subDomPoly (k:ℕ) (hk:k<=21):Fld[X]:=
  ∏ i:Fin (2^k),((Polynomial.X:Fld[X])-C (BinaryIRSProfile.domain ⟨i.val,
   lt_of_lt_of_le i.isLt (Nat.pow_le_pow_right (by norm_num) hk)⟩))
 noncomputable def Ndom:Fld[X]:=
@@ -52,31 +41,31 @@ lemma upX:subDomPoly 21 le_rfl=Ndom:=by
  apply Finset.prod_congr rfl
  intro i _
  rfl
-lemma uBOf (k:ℕ) (hk:k+1≤21):
+lemma uBOf (k:ℕ) (hk:k+1<=21):
   let vk:Fld:=BinaryIRSProfile.domain ⟨2^k,
    lt_of_lt_of_le (Nat.pow_lt_pow_right (by norm_num) (by omega:k<21)) le_rfl⟩
   subDomPoly (k+1) hk =
    subDomPoly k (by omega)*(subDomPoly k (by omega)).comp ((Polynomial.X:Fld[X])+C vk):=by
  intro vk
- have hk21:k≤21:=by omega
+ have hk21:k<=21:=by omega
  unfold subDomPoly
- let f1:ℕ→Fld[X]:=fun m=>
+ let f1:ℕ->Fld[X]:=fun m=>
   if hm:m<2^(k+1) then
    (Polynomial.X:Fld[X])-C (BinaryIRSProfile.domain ⟨m,lt_of_lt_of_le hm (Nat.pow_le_pow_right (by norm_num) hk)⟩)
   else 1
- let f0:ℕ→Fld[X]:=fun m=>
+ let f0:ℕ->Fld[X]:=fun m=>
   if hm:m<2^k then
    (Polynomial.X:Fld[X])-C (BinaryIRSProfile.domain ⟨m,lt_of_lt_of_le hm (Nat.pow_le_pow_right (by norm_num) hk21)⟩)
   else 1
  have hL:(∏ i:Fin (2^(k+1)),((Polynomial.X:Fld[X])-C (BinaryIRSProfile.domain ⟨i.val,
    lt_of_lt_of_le i.isLt (Nat.pow_le_pow_right (by norm_num) hk)⟩))) =
    ∏ m∈Finset.range (2^(k+1)),f1 m:=by
-  rw[← Fin.prod_univ_eq_prod_range f1]
+  rw[<- Fin.prod_univ_eq_prod_range f1]
   apply Finset.prod_congr rfl;intro i _;simp[f1,i.isLt]
  have hR:(∏ i:Fin (2^k),((Polynomial.X:Fld[X])-C (BinaryIRSProfile.domain ⟨i.val,
    lt_of_lt_of_le i.isLt (Nat.pow_le_pow_right (by norm_num) hk21)⟩))) =
    ∏ m∈Finset.range (2^k),f0 m:=by
-  rw[← Fin.prod_univ_eq_prod_range f0]
+  rw[<- Fin.prod_univ_eq_prod_range f0]
   apply Finset.prod_congr rfl;intro i _;simp[f0,i.isLt]
  rw[hL,hR,pow_succ,mul_two,Finset.prod_range_add]
  congr 1
@@ -117,16 +106,16 @@ lemma uBOf (k:ℕ) (hk:k+1≤21):
   simp only[sub_eq_add_neg,hneg]
   ring
 def IsLinearized (p:Fld[X]):Prop:=
- ∀ n,p.coeff n≠0 → ∃ j:ℕ,n=2^j
+ ∀ n,p.coeff n≠0 -> ∃ j:ℕ,n=2^j
 lemma uCTF (p:Fld[X]) (hp:IsLinearized p) (a:Fld):
   p.comp ((Polynomial.X:Fld[X])+C a)=p+C (p.eval a):=by
  have:Fact (Nat.Prime 2):=⟨Nat.prime_two⟩
- have hlin: ∀ n,n∈p.support→(C (p.coeff n)*(Polynomial.X:Fld[X])^n).comp ((Polynomial.X:Fld[X])+C a) =
+ have hlin: ∀ n,n∈p.support->(C (p.coeff n)*(Polynomial.X:Fld[X])^n).comp ((Polynomial.X:Fld[X])+C a) =
    C (p.coeff n)*(Polynomial.X:Fld[X])^n+C (p.coeff n*a^n):=by
   intro n hn
   obtain ⟨j,rfl⟩:=hp n (mem_support_iff.mp hn)
   simp only[mul_comp,C_comp,pow_comp,X_comp,map_mul]
-  rw[add_pow_char_pow (R:=Fld[X]) (Polynomial.X:Fld[X]) (C a) 2 j,← C_pow,mul_add]
+  rw[add_pow_char_pow (R:=Fld[X]) (Polynomial.X:Fld[X]) (C a) 2 j,<- C_pow,mul_add]
  calc
   p.comp ((Polynomial.X:Fld[X])+C a)
    = (∑ n∈p.support,C (p.coeff n)*(Polynomial.X:Fld[X])^n).comp ((Polynomial.X:Fld[X])+C a):=by
@@ -138,11 +127,11 @@ lemma uCTF (p:Fld[X]) (hp:IsLinearized p) (a:Fld):
   _=(∑ n∈p.support,C (p.coeff n)*(Polynomial.X:Fld[X])^n) + ∑ n∈p.support,C (p.coeff n*a^n):=
      Finset.sum_add_distrib
   _=p+C (p.eval a):=by
-     rw[← as_sum_support_C_mul_X_pow,← map_sum,Polynomial.eval_eq_sum]
+     rw[<- as_sum_support_C_mul_X_pow,<- map_sum,Polynomial.eval_eq_sum]
      rfl
 lemma uCTG (p:Fld[X]) (hp:IsLinearized p):IsLinearized (p^2):=by
  intro n hn
- have hfr: ∀ s:Finset ℕ,∀ f:ℕ→Fld[X],
+ have hfr: ∀ s:Finset ℕ,∀ f:ℕ->Fld[X],
    (∑ k∈s,f k)^2 = ∑ k∈s,(f k)^2:=fun s f=> by
   have h:=map_sum (frobenius Fld[X] 2) f s
   simp only[frobenius_def] at h
@@ -152,8 +141,8 @@ lemma uCTG (p:Fld[X]) (hp:IsLinearized p):IsLinearized (p^2):=by
   rw[hfr]
   apply Finset.sum_congr rfl
   intro k _
-  rw[mul_pow,← C_pow,← pow_mul,mul_comm k 2]
- have hcoeff_sum: ∀ (s:Finset ℕ) (f:ℕ→Fld[X]) (m:ℕ),
+  rw[mul_pow,<- C_pow,<- pow_mul,mul_comm k 2]
+ have hcoeff_sum: ∀ (s:Finset ℕ) (f:ℕ->Fld[X]) (m:ℕ),
    (∑ k∈s,f k).coeff m = ∑ k∈s,(f k).coeff m:=fun s f m=> by
   simp
  rw[hsq,hcoeff_sum] at hn
@@ -175,8 +164,8 @@ lemma uCTD {p:Fld[X]} (hp:IsLinearized p) (c:Fld):
  intro n hn
  rw[Polynomial.coeff_C_mul] at hn
  exact hp n (right_ne_zero_of_mul hn)
-theorem uzT (k:ℕ) (hk:k≤21):
-  IsLinearized (subDomPoly k hk)∧(subDomPoly k hk).coeff 1≠0:=by
+theorem uzT (k:ℕ) (hk:k<=21):
+  IsLinearized (subDomPoly k hk)/\(subDomPoly k hk).coeff 1≠0:=by
  induction k with
  | zero=>
    have h0:subDomPoly 0 hk=(Polynomial.X:Fld[X]):=by
@@ -238,8 +227,8 @@ theorem uzT (k:ℕ) (hk:k≤21):
     rw[hsq1,zero_add]
     exact mul_ne_zero hvk_ne hc1
 private lemma uCTH (P:Fld[X]) (hlin:IsLinearized P) (hc1:P.coeff 1≠0):
-  ∃ c0 c1:Fld,c0≠0 ∧
-   ∀ n,(P-C c0*(Polynomial.X:Fld[X])-C c1*(Polynomial.X:Fld[X])^2).coeff n≠0→4∣n:=by
+  ∃ c0 c1:Fld,c0≠0 /\
+   ∀ n,(P-C c0*(Polynomial.X:Fld[X])-C c1*(Polynomial.X:Fld[X])^2).coeff n≠0->4∣n:=by
  refine ⟨P.coeff 1,P.coeff 2,hc1,fun n hn=> ?_⟩
  have h1:n≠1:=by
   intro h;subst h
@@ -259,17 +248,17 @@ private lemma uCTH (P:Fld[X]) (hlin:IsLinearized P) (hc1:P.coeff 1≠0):
   simp only[coeff_sub,coeff_C_mul,coeff_X,coeff_X_pow,Ne.symm h1,h2,h0,
    ↓reduceIte,mul_zero,sub_zero]
  obtain ⟨j,rfl⟩:=hlin n hN
- have hj:2≤j:=by
+ have hj:2<=j:=by
   by_contra hjlt
-  have hjle:j=0∨j=1:=by omega
+  have hjle:j=0\/j=1:=by omega
   rcases hjle with rfl | rfl
   ·exact h1 rfl
   ·exact h2 rfl
  refine ⟨2^(j-2), ?_⟩
- rw[show (4:ℕ)=2^2 from rfl,← pow_add,Nat.add_sub_of_le hj]
+ rw[show (4:ℕ)=2^2 from rfl,<- pow_add,Nat.add_sub_of_le hj]
 theorem Ndom_structure:
-  ∃ c0 c1:Fld,c0≠0 ∧
-   ∀ n,(Ndom-C c0*(Polynomial.X:Fld[X])-C c1*(Polynomial.X:Fld[X])^2).coeff n≠0→4∣n:=by
+  ∃ c0 c1:Fld,c0≠0 /\
+   ∀ n,(Ndom-C c0*(Polynomial.X:Fld[X])-C c1*(Polynomial.X:Fld[X])^2).coeff n≠0->4∣n:=by
  have ⟨hlin,hc1⟩:=uzT 21 le_rfl
  rw[upX] at hlin hc1
  exact uCTH Ndom hlin hc1

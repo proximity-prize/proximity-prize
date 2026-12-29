@@ -2,6 +2,7 @@ import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralDegree6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceGeneralTPoleLocal6407
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.ubQ
 open Polynomial
 local notation (priority := high) "X" => Polynomial.X
@@ -140,7 +141,7 @@ theorem uBTh {c l ν M:F[X]} {f q:E}
   (ab:a*b=ι M*f) (qn:q≠0)
   (line:v=v₀+(ι l)^2*ι M*a*R^2/q):
   let G:=ι (alphaG l ν A.num A.den)
-  rationalOdd (b*v)=rationalOdd (b*v₀)+ι l*ι M*R/G*rationalOdd (A.next*ι (alphaY c A.num A.den)) ∧
+  rationalOdd (b*v)=rationalOdd (b*v₀)+ι l*ι M*R/G*rationalOdd (A.next*ι (alphaY c A.num A.den)) /\
   rationalOdd (a*v)=rationalOdd (a*v₀)+ι l*a*R/(A.next*G)*rationalOdd (ι M*A.next):=by
  let G:=ι (alphaG l ν A.num A.den)
  have qeq:q=A.next*G^2:=A.wronskian
@@ -248,14 +249,14 @@ theorem uCZ7 {D:ubN} (s:ubh D) (p q:K[X])
  obtain ⟨c0,c1,ν,c0n,mform,_,_,mn,md,_,_,_⟩:=Ndom_decomp
  have c0eq:Ndom.coeff 1=c0:=uBeH Ndom c0 md
  have g4:=gamma4.trans c0eq
- have gn:gamma≠0:=fun h=> c0n (by rw[←g4,h,zero_pow (by decide)])
+ have gn:gamma≠0:=fun h=> c0n (by rw[<-g4,h,zero_pow (by decide)])
  let η:=(frobeniusEquiv K 2).symm (c1/c0)
  have η2:η^2=c1/c0:=frobeniusEquiv_symm_pow_p _ _ _
  have cx:gamma^4*η^2=c1:=by rw[g4,η2,mul_comm,div_mul_cancel₀ _ c0n]
  have loc:Ndom=ν^4+(C gamma)^4*(X+(C η)^2*X^2):=by
   have cross:C (gamma^4)*(C (η^2)*(X:K[X])^2)=C c1*X^2:=by
-   rw[←mul_assoc,←C_mul,cx]
-  rw[mform,←C_pow,←C_pow,mul_add,cross,g4]
+   rw[<-mul_assoc,<-C_mul,cx]
+  rw[mform,<-C_pow,<-C_pow,mul_add,cross,g4]
   ring
  have ab:planeMap Ndom*udN D=planeMap (D.gj 2*D.gj 1):=by
   unfold udN
@@ -263,7 +264,7 @@ theorem uCZ7 {D:ubN} (s:ubh D) (p q:K[X])
  have wr:planeMap q=rationalOdd (planeMap Ndom*udN D):=by
   apply nsq_inj
   change (planeMap q)^2=rationalDerivative (planeMap Ndom*udN D)
-  rw[ab,ufU,←q2,map_pow]
+  rw[ab,ufU,<-q2,map_pow]
  have qform:=wr.trans (uADl loc (udN D))
  obtain ⟨L⟩:=uAo5 (udN D) (planeMap q) (C_ne_zero.mpr gn) loc on qform flat
  have qn:planeMap q≠0:=nz _ (fun h=> qd (by rw[h,derivative_zero]))
@@ -272,7 +273,7 @@ theorem uCZ7 {D:ubN} (s:ubh D) (p q:K[X])
   exact nz _ qd
  have line:planeValue s=planeMap p/planeMap q+
    (planeMap (C gamma))^2*planeMap Ndom*planeMap (D.gj 2)*R^2/planeMap q:=by
-  rw[←add_div]
+  rw[<-add_div]
   apply (eq_div_iff qn).mpr
   linear_combination polar-(planeMap p)*CharTwo.two_eq_zero (R:=E)
  exact ⟨⟨gamma,η,ν,gn,gamma4,loc,L,line,uBTd L qdn⟩⟩
@@ -298,7 +299,7 @@ theorem uAHD (A:NativeAlphaData s p q R T) (qn:q≠0):
   let b:=planeMap (D.gj 1)
   let v:=planeValue s
   let v₀:=planeMap p/planeMap q
-  rationalOdd (b*v)=rationalOdd (b*v₀)+planeMap (C A.gamma)*planeMap Ndom*R/planeMap A.G*A.P ∧
+  rationalOdd (b*v)=rationalOdd (b*v₀)+planeMap (C A.gamma)*planeMap Ndom*R/planeMap A.G*A.P /\
   rationalOdd (a*v)=rationalOdd (a*v₀)+planeMap (C A.gamma)*a*R/(A.layer.next*planeMap A.G)*A.Q:=by
  have Mne:Ndom≠0:=by
   obtain ⟨_,_,_,_,_,_,_,hn,_,_,_,_⟩:=Ndom_decomp
@@ -323,7 +324,7 @@ theorem shifted_eq (A:NativeAlphaData s p q R T) (r:K[X])
  linear_combination R^2*A.layer.odd_eq+T^2*qeq
 theorem uDKd (A:NativeAlphaData s p q R T) (flat:A.discriminant=0):
   ∃ B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q,
-   A.P=B.next*(planeMap (A.layer.num*B.den+B.num*A.layer.den))^2 ∧
+   A.P=B.next*(planeMap (A.layer.num*B.den+B.num*A.layer.den))^2 /\
    Squarefree (alphaY (C A.eta) B.num B.den):=by
  obtain ⟨B⟩:=uBTj A.layer (C_ne_zero.mpr A.gamma_ne) A.loc A.nextOdd_ne flat
  exact ⟨B,uAo8 A.layer B,uAo4 B.coprime⟩
@@ -336,15 +337,15 @@ theorem uCZe {D:ubN} (s:ubh D) (p q:K[X])
   (R T:E) (normal:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4):
   ∃ A:NativeAlphaData s p q R T,
-   Squarefree A.Y ∧
-   ((A.discriminant≠0∧A.P≠0) ∨
+   Squarefree A.Y /\
+   ((A.discriminant≠0/\A.P≠0) \/
     ∃ B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q,
-     A.discriminant=0 ∧
+     A.discriminant=0 /\
      (let W:=A.layer.num*B.den+B.num*A.layer.den
       let gg:=alphaG (C A.gamma) A.nu B.num B.den
       let Y₁:=alphaY (C A.eta) B.num B.den
       let Φz:=planeMap B.den*R+planeMap gg*T
-      A.P=B.next*(planeMap W)^2∧Squarefree Y₁ ∧
+      A.P=B.next*(planeMap W)^2/\Squarefree Y₁ /\
        Φz^4+(planeMap (C A.gamma))^4*planeMap Y₁*T^4=
         (planeMap B.den)^4*(R^4+planeMap Ndom*T^4))):=by
  obtain ⟨A⟩:=uCZ7 s p q p2 q2 on flat qd R T normal
@@ -365,24 +366,24 @@ local notation "ι" => (algebraMap F[X] E)
 theorem uwc {u:E} (h:rationalDerivative u=0):rationalOdd u=0:=by
  by_contra z
  exact pow_ne_zero 2 z h
-theorem uADm (x:F) (u:E) (n:ℤ) (h:n≤ ord x u)
-  (hn:rationalOdd u≠0):n/2≤ ord x (rationalOdd u):=by
+theorem uADm (x:F) (u:E) (n:ℤ) (h:n<= ord x u)
+  (hn:rationalOdd u≠0):n/2<= ord x (rationalOdd u):=by
  have dn:rationalDerivative u≠0:=pow_ne_zero _ hn
  have un:u≠0:=fun z=> dn (by rw[z,umm])
  have e:=usS x un dn n h
- change n-n%2≤ ord x ((rationalOdd u)^2) at e
+ change n-n%2<= ord x ((rationalOdd u)^2) at e
  rw[ord_pow x hn] at e
- change n-n%2≤2*ord x (rationalOdd u) at e
+ change n-n%2<=2*ord x (rationalOdd u) at e
  omega
-theorem uAo6 (x:F) (u:E) (n:ℤ) (h:u=0∨n≤ ord x u):
-  rationalOdd u=0∨n/2≤ ord x (rationalOdd u):=by
+theorem uAo6 (x:F) (u:E) (n:ℤ) (h:u=0\/n<= ord x u):
+  rationalOdd u=0\/n/2<= ord x (rationalOdd u):=by
  by_cases zn:rationalOdd u=0
  ·exact Or.inl zn
  have un:u≠0:=fun z=> zn (uwc (by rw[z,umm]))
  exact Or.inr (uADm x u n (h.resolve_left un) zn)
 private theorem uARg (x:F) (u v:E) (n:ℤ)
-  (h:n≤ ord x u) (v0:0≤ ord x v):
-  u*v^2=0∨n≤ ord x (u*v^2):=by
+  (h:n<= ord x u) (v0:0<= ord x v):
+  u*v^2=0\/n<= ord x (u*v^2):=by
  by_cases un:u=0
  ·exact Or.inl (by rw[un,zero_mul])
  by_cases vn:v=0
@@ -391,16 +392,16 @@ private theorem uARg (x:F) (u v:E) (n:ℤ)
  exact Or.inr (by omega)
 theorem uBTg (x:F) {f V P Q C yn yd nu gamma eta:E}
   (fN:f≠0) (Cn:C≠0) (gn:gamma≠0)
-  (g0:ord x gamma=0) (eta0:0≤ ord x eta)
-  (ny:0≤ ord x yn) (dy:0≤ ord x yd) (vnu:0≤ ord x nu)
-  (ynYd:(yd≠0∧ord x yd=0)∨(yn≠0∧ord x yn=0))
+  (g0:ord x gamma=0) (eta0:0<= ord x eta)
+  (ny:0<= ord x yn) (dy:0<= ord x yd) (vnu:0<= ord x nu)
+  (ynYd:(yd≠0/\ord x yd=0)\/(yn≠0/\ord x yn=0))
   (Veq:V=rationalEven f+eta*ι (Polynomial.X:F[X])*rationalOdd f)
   (Peq:P=rationalOdd f*yn^2+V*yd^2) (Qeq:Q=gamma^2*V+nu^2*rationalOdd f)
   (Ceq:C=rationalOdd (V*rationalOdd f)):
-  P≠0∧Q≠0 ∧
+  P≠0/\Q≠0 /\
   let d:=ord x f/2
-  d≤ ord x P∧d≤ ord x Q ∧
-  d+(ord x P-d)/2≤ ord x C∧d+(ord x Q-d)/2≤ ord x C:=by
+  d<= ord x P/\d<= ord x Q /\
+  d+(ord x P-d)/2<= ord x C/\d+(ord x Q-d)/2<= ord x C:=by
  let U:=rationalOdd f
  let ev:=rationalEven f
  let d:=ord x f/2
@@ -408,41 +409,41 @@ theorem uBTg (x:F) {f V P Q C yn yd nu gamma eta:E}
   rw[Ceq,show rationalOdd f=0 from z,mul_zero]
   exact uwc umm)
  have vn:V≠0:=fun z=> Cn (by rw[Ceq,z,zero_mul];exact uwc umm)
- have hu:d≤ ord x U:=uADm x f (ord x f) le_rfl un
- have xx:0≤ ord x (ι (Polynomial.X:F[X])):=by rw[ord_algebraMap];positivity
+ have hu:d<= ord x U:=uADm x f (ord x f) le_rfl un
+ have xx:0<= ord x (ι (Polynomial.X:F[X])):=by rw[ord_algebraMap];positivity
  have exn:ι (Polynomial.X:F[X])≠0:=fun e=> X_ne_zero
   ((IsFractionRing.injective F[X] E) (by simpa using e))
- have vex:ev=0∨d≤ ord x ev:=by
+ have vex:ev=0\/d<= ord x ev:=by
   by_cases en:ev=0
   ·exact Or.inl en
   have decomp:f=ev^2+ι (Polynomial.X:F[X])*U^2:=utC f
   have t:ev^2=f+ι (Polynomial.X:F[X])*U^2:=by
    rw[decomp,add_assoc,CharTwo.add_self_eq_zero,add_zero]
-  have k:2*d≤ ord x f:=by unfold d;omega
-  have n:2*d≤ ord x (ι (Polynomial.X:F[X])*U^2):=by
+  have k:2*d<= ord x f:=by unfold d;omega
+  have n:2*d<= ord x (ι (Polynomial.X:F[X])*U^2):=by
    rw[ord_mul x exn (pow_ne_zero _ un),ord_pow x un]
    omega
   have l:=uhn x (t ▸ pow_ne_zero 2 en) (Or.inr k) (Or.inr n)
-  rw[min_self,←t,ord_pow x en] at l
+  rw[min_self,<-t,ord_pow x en] at l
   exact Or.inr (by omega)
- have hv:d≤ ord x V:=by
-  have h:eta*ι (Polynomial.X:F[X])*U=0∨d≤ ord x (eta*ι (Polynomial.X:F[X])*U):=by
+ have hv:d<= ord x V:=by
+  have h:eta*ι (Polynomial.X:F[X])*U=0\/d<= ord x (eta*ι (Polynomial.X:F[X])*U):=by
    by_cases etan:eta=0
    ·exact Or.inl (by rw[etan,zero_mul,zero_mul])
    rw[ord_mul x (mul_ne_zero etan exn) un,ord_mul x etan exn]
    exact Or.inr (by omega)
   change V=ev+eta*ι (Polynomial.X:F[X])*U at Veq
   have l:=uhn x (Veq ▸ vn) vex h
-  rwa [min_self,←Veq] at l
+  rwa [min_self,<-Veq] at l
  have pU:rationalOdd (U*P)=yd*C:=by
   rw[Peq,show U*(rationalOdd f*yn^2+V*yd^2)=(U*yn)^2+yd^2*(V*U) by dsimp only[U];ring,
-   odd_add,uABR,uwc (uhJ _),zero_add,←Ceq]
+   odd_add,uABR,uwc (uhJ _),zero_add,<-Ceq]
  have pV:rationalOdd (V*P)=yn*C:=by
   rw[Peq,show V*(rationalOdd f*yn^2+V*yd^2)=yn^2*(V*U)+(V*yd)^2 by dsimp only[U];ring,
-   odd_add,uABR,uwc (uhJ _),add_zero,←Ceq]
+   odd_add,uABR,uwc (uhJ _),add_zero,<-Ceq]
  have qU:rationalOdd (U*Q)=gamma*C:=by
   rw[Qeq,show U*(gamma^2*V+nu^2*rationalOdd f)=gamma^2*(V*U)+(nu*U)^2 by dsimp only[U];ring,
-   odd_add,uABR,uwc (uhJ _),add_zero,←Ceq]
+   odd_add,uABR,uwc (uhJ _),add_zero,<-Ceq]
  have odd0:rationalOdd (0:E)=0:=uwc umm
  have pn:P≠0:=by
   intro z
@@ -455,18 +456,18 @@ theorem uBTg (x:F) {f V P Q C yn yd nu gamma eta:E}
   intro z
   rw[z,mul_zero,odd0] at qU
   exact mul_ne_zero gn Cn qU.symm
- have pBound:d≤ ord x P:=by
+ have pBound:d<= ord x P:=by
   change P=U*yn^2+V*yd^2 at Peq
   have a:=uhn x (Peq ▸ pn)
    (uARg x U yn d hu ny) (uARg x V yd d hv dy)
-  rwa [min_self,←Peq] at a
- have qBound:d≤ ord x Q:=by
+  rwa [min_self,<-Peq] at a
+ have qBound:d<= ord x Q:=by
   have eq:Q=V*gamma^2+U*nu^2:=by rw[Qeq];dsimp only[U];ring
   have a:=uhn x (eq ▸ qn)
    (uARg x V gamma d hv (by omega))
    (uARg x U nu d hu vnu)
-  rwa [min_self,←eq] at a
- have cP:d+(ord x P-d)/2≤ ord x C:=by
+  rwa [min_self,<-eq] at a
+ have cP:d+(ord x P-d)/2<= ord x C:=by
   rcases ynYd with ⟨yn,yo⟩|⟨yn,yo⟩
   ·have cN:rationalOdd (U*P)≠0:=pU.symm ▸ mul_ne_zero yn Cn
    have c:=uADm x (U*P) (d+ord x P) (by rw[ord_mul x un pn];omega) cN
@@ -476,7 +477,7 @@ theorem uBTg (x:F) {f V P Q C yn yd nu gamma eta:E}
    have c:=uADm x (V*P) (d+ord x P) (by rw[ord_mul x vn pn];omega) cN
    rw[pV,ord_mul x yn Cn,yo,zero_add] at c
    omega
- have cQ:d+(ord x Q-d)/2≤ ord x C:=by
+ have cQ:d+(ord x Q-d)/2<= ord x C:=by
   have cN:rationalOdd (U*Q)≠0:=qU.symm ▸ mul_ne_zero gn Cn
   have c:=uADm x (U*Q) (d+ord x Q) (by rw[ord_mul x un qn];omega) cN
   rw[qU,ord_mul x gn Cn,g0,zero_add] at c
