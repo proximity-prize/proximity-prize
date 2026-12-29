@@ -6,6 +6,92 @@ set_option Elab.async false
 set_option linter.all false
 set_option autoImplicit false
 section
+set_option maxRecDepth 16000
+noncomputable section
+namespace Atlas71.Lift.Mixed7112
+open Polynomial Finset K1_14 K1_14_1
+open Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open Koala6971.Order2 (hasse2 hasse2_mul)
+open scoped Classical
+
+open Paired7101
+open Koala73.Slices.Soft.Twist (σ)
+
+variable {r : I → K} {g F : Decoders} {t : Finset K} {B V : Polynomial K} {a h : ℕ} {w : K}
+
+set_option maxHeartbeats 2200000 in
+theorem simultaneous_tight (c : Chord r g t B V F a w)
+    (lo : 951 ≤ h) (hi : h ≤ B.natDegree+a ∧ B.natDegree ≤ a+h ∧ a ≤ B.natDegree) (cap : h ≤ 5505) :
+    ∃ m ≤ h, ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47246+h ≤ τ+2*m →
+      HasMixedLift g w t h τ C := by
+  let nh := min h B.natDegree
+  have hd : nh ≤ h := min_le_left _ _
+  have hh : h ≤ 2*nh := by unfold nh; omega
+  obtain ⟨D,hc,hn,hr,m,hm,b⟩ := lift_charts c (show nh ≤ B.natDegree from min_le_right _ _)
+  have hdeg : ∀ z ∈ t, (g z).natDegree ≤ 131071+(2*nh-h) := by
+    intro z hz
+    have hg := c.degree z hz
+    unfold nh
+    omega
+  refine ⟨m,hm.trans hd,fun C τ hl hu ht =>
+    ⟨by omega,hu,nh,hd,hh,by omega,hdeg,D,hc,hn,hr,nh-m,by omega,?_⟩⟩
+  intro i
+  obtain ⟨R,M,S,h₀,h₁,h₂,h₃,h₄,h₅⟩ := b i
+  exact ⟨R,M,S,h₀,h₁,h₂.trans (by omega),h₃,h₄,h₅⟩
+
+end Atlas71.Lift.Mixed7112
+end
+end
+
+section
+set_option maxHeartbeats 4500000
+set_option maxRecDepth 16000
+noncomputable section
+namespace Iris71.Geo.Radial.Quintic
+open Gauss MvPolynomial Koala73.Geometry Atlas71.Multi Atlas71.Physical Module Finset Flow Ruling
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open Atlas71.Lift Catalog Atlas71.Physical.Mixed
+open scoped Classical
+variable {g : Decoders} {s : K} {U₀ : Finset K} {h : ℕ}
+variable {r : I → K} {B₀ V : Polynomial K} {f : Decoders} {a : ℕ}
+
+
+theorem joint_peak (ht : h ≤ 1165) (hl : 1024 ≤ h) (hu : h ≤ 5505)
+    (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178315 ≤ (marks r (g z)).card)
+    (he : (a+1024 ≤ B₀.natDegree ∧ 1024 ≤ B₀.natDegree+a) ∧ h ≤ B₀.natDegree+a ∧ B₀.natDegree ≤ a+h) :
+    ∃ m ≤ h, Tight5 g s U₀ h m ∧
+      (h ≤ 1165 → 0 ≤ m → Sextic.Catalog.Price6 g s U₀ h m) ∧
+      ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47246+h ≤ τ+2*m → HasMixedLift g s U₀ h τ C := by
+  have hl0 : 1004 ≤ h := by omega
+  have he0 : (a+1004 ≤ B₀.natDegree ∧ 1004 ≤ B₀.natDegree+a) ∧ h ≤ B₀.natDegree+a ∧ B₀.natDegree ≤ a+h := by omega
+  obtain ⟨m,hm,sharp⟩ := Mixed7112.simultaneous_tight ch (show 951 ≤ h by omega) (by omega) hu
+  have lif : ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47275+h ≤ τ+2*m → HasMixedLift g s U₀ h τ C :=
+    fun C τ h₁ h₂ h₃ => sharp C τ h₁ h₂ (by omega)
+  refine ⟨m,hm,?_,fun _ _ => Sextic.Uniform.Catalog.schedule.components hl ht hm ch agree he0 lif,sharp⟩
+  intro P F H Γ d hs hx hy ha ha' hb hb' on₀ law graph light
+  have hp := samples72 ch agree he0 (show 970 ≤ h by omega) hu hs
+  rw [show tightBand h m = true by unfold tightBand;exact decide_eq_true ⟨ht,Nat.zero_le _⟩]
+  by_cases b : 17 ≤ planeB F
+  · exact Uniform.Catalog.schedule.price hl ht hm hx hy ha ha' b hb' on₀ hp
+      (weight_nn72 h) (weight_ceiling hu) hs ch agree he0 lif law graph light (weight_rate h).le
+  have upper : planeB F ≤ 16 := by omega
+  by_cases small : m ≤ 820
+  · exact Uniform.Catalog.small_price hl ht hm small hx hy ha ha' hb upper on₀ hp
+      (weight_nn72 h) (weight_ceiling hu) hs ch agree he0 lif law graph light (weight_rate h).le
+  by_cases hor : Wide.Orthogonal F H
+  · exact Wide.Catalog.Lane.price hor Wide.Catalog.schedule hl hl0 ht (by omega) hm (by omega)
+      hx hy ha ha' hb upper on₀ hp (weight_nn72 h) (weight_ceiling hu)
+      hs ch agree he0 lif law graph light (weight_rate h).le
+  have narrow := Wide.Catalog.small_price hor hl ht hx hy ha' (by omega) on₀ hs ch agree he law graph light
+  refine lt_of_lt_of_le narrow (Nat.mul_le_mul_right _ ?_)
+  unfold Catalog.charge
+  split_ifs <;> omega
+
+end Iris71.Geo.Radial.Quintic
+end
+end
+
+section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 18000
 set_option backward.isDefEq.respectTransparency false
@@ -27,15 +113,16 @@ variable {τ : ℚ} {z₀ : K} {J : Ideal R}
 open Settlement Auction
 variable {i j : Bin} {h e f k : ℕ} {L : Layers (value M)}
 
-def remain (N : Net Ω (Fin 5)) (C : ℕ) (i : Bin) (Γ : Finset K) (cut : K → Ideal R) (count : ℚ) : Prop :=
-  ((keepOnly N C i Γ cut).card:ℚ) ≤ count*scale + (jobs N C i Γ cut + 945/1000*scale)
+def remain (price : ℚ) (N : Net Ω (Fin 5)) (C : ℕ) (i : Bin) (Γ : Finset K) (cut : K → Ideal R) (count : ℚ) : Prop :=
+  ((keepOnly N C i Γ cut).card:ℚ) ≤ count*scale + (jobs N C i Γ cut + price*scale)
 
 variable {ls : List Bin} {limit : ℕ}
 theorem Assignment.balance (sel : Assignment N C (gateTime j) g w₀ Γ cut)
     (s : Selection N G C ((e:ℚ)/1000) L f ls i j)
     (hs : (mkFrame M e i j).safe limit) (ok : checkList ls M e = true)
-    (u : Ruling.Tuned.Agreement g w₀ Γ h) (hh : Span72 h) (hn : 250220000000000000 = Γ.card)
-    {count : ℚ} (short : remain N C i Γ cut count) :
+    (u : Ruling.Tuned.Agreement g w₀ Γ h) (hh : Span72 h) (hn : 264940000000000000 = Γ.card)
+    {count price : ℚ} (short : remain price N C i Γ cut count)
+    (hp : price ≤ (mkFrame M e i j).fixedCharge) :
     (Γ.card:ℚ)/scale ≤ count + spill Γ cut (e/1000) + (mkFrame M e i j).bill ∨
       (TagShadow N C (gateTime j) (304/100) ∧
         (Γ.card:ℚ)/scale ≤ count + spill Γ cut (e/1000) + Auction.wide (mkFrame M e i j)) := by
@@ -53,7 +140,8 @@ theorem Assignment.balance (sel : Assignment N C (gateTime j) g w₀ Γ cut)
     unfold paid at charge
     unfold Frame.bill
     change _ ≤ (spill Γ cut (e/1000) + d.irregular)*scale at h₂
-    linarith only [charge,short,cover,h₁,h₂]
+    have hx : price*scale ≤ d.fixedCharge*scale := mul_le_mul_of_nonneg_right hp Frame.scale_pos.le
+    linarith only [charge,short,cover,h₁,h₂,hx]
   by_cases h₀ : TagShadow N C (gateTime j) (304/100)
   · exact Or.inr ⟨h₀,summary _ (le_max_left _ _) (fun _ => le_rfl)⟩
   have hl := summary d.trim le_rfl (fun ht => (h₀ ht).elim)
@@ -64,7 +152,7 @@ structure Report (N : Net Ω (Fin 5)) (C e k : ℕ) (i j : Bin) (Γ : Finset K) 
   kept : Finset K
   sub : kept ⊆ keepOnly N C i Γ cut
   pick : Ideal R → Dual.Family
-  debit : remain N C i Γ cut (∑ P ∈ sponsors N C i kept cut, (registerRow N C i (e/1000) kept cut pick P).N)
+  debit : remain (940/1000) N C i Γ cut (∑ P ∈ sponsors N C i kept cut, (registerRow N C i (e/1000) kept cut pick P).N)
   grid : ∀ a ∈ (fees k i).lots, GridBound (sponsors N C i kept cut) (registerRow N C i (e/1000) kept cut pick) a
   quotes : ∀ P ∈ sponsors N C i kept cut, ∃ x : Quote,
     x.Applies (registerRow N C i (e/1000) kept cut pick P) ∧ 10000000000000000 ≤ x.score (fees k i)
@@ -75,7 +163,7 @@ theorem Report.bound (r : Report N C e k i j Γ cut) (sel : Assignment N C (gate
     (s : Selection N G C ((e:ℚ)/1000) L f (lane k) i j)
     (hs : (mkFrame M e i j).safe (price k i)) (ok : check k M e = true)
     (hk : k ≤ 4) (hw : testWindow k M e = true)
-    (u : Ruling.Tuned.Agreement g w₀ Γ h) (hh : Span72 h) (hn : 250220000000000000 = Γ.card) : False := by
+    (u : Ruling.Tuned.Agreement g w₀ Γ h) (hh : Span72 h) (hn : 264940000000000000 = Γ.card) : False := by
   have ht : median < value i.stop := lt_of_eq_of_lt
     (show median=mid by norm_num [median,mid,value,rat]) hs.2.2.1
   have keep := sel.keep ht
@@ -94,7 +182,8 @@ theorem Report.bound (r : Report N C e k i j Γ cut) (sel : Assignment N C (gate
   rw [←reg.credit_total _ r.pick] at hq
   apply hn.le.not_gt
   apply weighted hk s.located.row s.located.chosen s.located.adjacent hs hw cover hx hq.le
-  rcases sel.balance s hs ok u hh hn r.debit with h|⟨tag,h⟩
+  rcases sel.balance s hs ok u hh hn r.debit
+    (by unfold Frame.fixedCharge; split <;> norm_num) with h|⟨tag,h⟩
   · exact Or.inl h
   exact Or.inr ⟨h,r.trim tag⟩
 end Iris71.Certificate.Corridor.Section
@@ -122,55 +211,80 @@ def Reported72 : Prop :=
     Nonempty (Report N ((panel h m).cost h*1000) (panel h m).slope (band h m) i j t cut)
 
 theorem exclude_reported_at (hcol : Reported72) (c : Chord r g t B V f a w)
-    (hn : 250220000000000000 = t.card)
-    (agree : ∀ z ∈ t, 178334 ≤ (marks r (g z)).card)
-    (hl : 1008 ≤ h) (hu : h ≤ 5464) (he : a+h=B.natDegree)
+    (hn : 264940000000000000 = t.card)
+    (agree : ∀ z ∈ t, 178315 ≤ (marks r (g z)).card)
+    (hl : 1004 ≤ h) (hu : h ≤ 5505) (he : (a+1004 ≤ B.natDegree ∧ 1004 ≤ B.natDegree+a) ∧ h ≤ B.natDegree+a ∧ B.natDegree ≤ a+h)
     (hm : m ≤ h) (pr : Catalog.Price5 g w t h m ∧ CommonLift g w t h m) : False := by
-  have hd := passage_at hl hu c agree he hm pr.2
+  have hd := passage_at (by omega) hu c agree he hm pr.2
   obtain ⟨hk,N,L,i,j,hw,hf,hz⟩ := open_five hd
   have scene : Scene g w t h m N L i j :=
     ⟨⟨r,B,V,f,a,c,agree,he⟩,hn,by omega,hu,hm,pr,hw,hz⟩
   obtain ⟨cut,sel⟩ := scene.assignment
   obtain ⟨ledger⟩ := hcol scene cut sel
-  exact ledger.bound sel hw hf (certified h m) hk (adjusted h m hl) scene.data ⟨by omega,hu⟩ hn
+  exact ledger.bound sel hw hf (certified h m) hk (adjusted h m (by omega)) scene.data ⟨by omega,hu⟩ hn
 
 /-- The part of the upper interval left after the four non-peak panels.
 The same index supplies both price bounds and the mixed layer estimate. -/
 def Peak7114 : Prop :=
   ∃ (g : Decoders) (w : K) (t : Finset K) (h m : ℕ),
-    Iris71.Geo.Ruling.Tuned.Agreement g w t h ∧ 250220000000000000 = t.card ∧
-    1008 ≤ h ∧ h ≤ 1081 ∧ 883 ≤ m ∧ m ≤ h ∧
+    Iris71.Geo.Ruling.Tuned.Agreement g w t h ∧ 264940000000000000 = t.card ∧
+    1031 ≤ h ∧ h ≤ 1165 ∧ 719 ≤ m ∧ m ≤ h ∧
     Catalog.Tight5 g w t h m ∧ Iris71.Geo.Radial.Sextic.Catalog.Price6 g w t h m ∧
-    (∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m → Atlas71.Lift.HasMixedLift g w t h τ C) ∧
-    View.PeakPicked g w t h peak7114
+    (∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47246+h ≤ τ+2*m → Atlas71.Lift.HasMixedLift g w t h τ C) ∧
+    (∃ c : ℕ, View.PeakPicked g w t c)
+
+def Corner7116 : Prop :=
+  ∃ (g : Decoders) (w : K) (t : Finset K) (h m : ℕ),
+    Iris71.Geo.Ruling.Tuned.Agreement g w t h ∧ 264940000000000000 = t.card ∧
+    1031 ≤ h ∧ h ≤ 1042 ∧ h - 35 ≤ m ∧ m ≤ h ∧
+    Catalog.Tight5 g w t h m ∧ Iris71.Geo.Radial.Sextic.Catalog.Price6 g w t h m ∧
+    (∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47246+h ≤ τ+2*m → Atlas71.Lift.HasMixedLift g w t h τ C)
 
 theorem reduce_peak (hcol : Reported72) (c : Chord r g t B V f a w)
-    (hn : 250220000000000000 = t.card)
-    (agree : ∀ z ∈ t, 178334 ≤ (marks r (g z)).card)
-    (lo : a + 1008 ≤ B.natDegree) (hi : B.natDegree ≤ a + 5464) : Peak7114 := by
-  let h := B.natDegree-a
-  have hl : 1008 ≤ h := by unfold h; omega
-  have hu : h ≤ 5464 := by unfold h; omega
-  have he : a+h=B.natDegree := by unfold h; omega
-  obtain ⟨m,hm,h5,h6,lift⟩ := joint_prices hl hu c agree he
-  by_cases clear : 1082 ≤ h ∨ m < 883
-  · exact (exclude_reported_at hcol c hn agree hl hu he hm ⟨h5.relax,clear,lift⟩).elim
-  have ht : h ≤ 1081 := by omega
-  have hs : 883 ≤ m := by omega
-  have ok : peak7114.matches h m := by simp [Panel.matches,peak7114]; omega
-  obtain ⟨U,u⟩ := Panel.obtain_layer peak_valid ok hm c agree he lift
-  have view : View peak7114 h m := ⟨peak_valid,ok,Donor.hi u⟩
-  exact ⟨g,w,t,h,m,⟨r,B,V,f,a,c,agree,he⟩,hn,hl,ht,hs,hm,h5,h6 (by omega) hs,lift,
-    view.selectPeak u⟩
+    (hn : 264940000000000000 = t.card)
+    (agree : ∀ z ∈ t, 178315 ≤ (marks r (g z)).card)
+    (lo : a + 1031 ≤ B.natDegree) (liftable : 1031 ≤ B.natDegree+a) (hi : B.natDegree ≤ a + 5505) :
+    Peak7114 ∨ Corner7116 := by
+  let h := max 1031 (B.natDegree-a)
+  have strongBase : 1031 ≤ h := by unfold h; omega
+  have base : 1024 ≤ h := by unfold h; omega
+  have hl : 1004 ≤ h := by unfold h; omega
+  have hu : h ≤ 5505 := by unfold h; omega
+  have he : (a+1004 ≤ B.natDegree ∧ 1004 ≤ B.natDegree+a) ∧ h ≤ B.natDegree+a ∧ B.natDegree ≤ a+h := by unfold h; omega
+  have he24 : (a+1024 ≤ B.natDegree ∧ 1024 ≤ B.natDegree+a) ∧ h ≤ B.natDegree+a ∧ B.natDegree ≤ a+h := by unfold h; omega
+  by_cases clear : 1166 ≤ h
+  · obtain ⟨m,hm,h5,h6,lift⟩ := joint_prices clear hu c agree he
+    exact (exclude_reported_at hcol c hn agree hl hu he hm ⟨h5.relax,.inl clear,lift⟩).elim
+  have ht : h ≤ 1165 := by omega
+  obtain ⟨m,hm,h5,h6,lift⟩ := Iris71.Geo.Radial.Quintic.joint_peak ht base hu c agree he24
+  by_cases small : m < 719
+  · exact (exclude_reported_at hcol c hn agree hl hu he hm
+      ⟨h5.relax,.inr ⟨base,small⟩,fun C τ ha hb hc => lift C τ ha hb (by omega)⟩).elim
+  have hs : 0 ≤ m := Nat.zero_le m
+  by_cases hi1043 : 1043 ≤ h
+  · have ok : peak7114.matches h m := by simp [Panel.matches,peak7114]; omega
+    obtain ⟨nh,U,u⟩ := Panel.obtain_layer peak_valid ok hm c agree he
+      (fun C τ ha hb hc => lift C τ (by omega) hb (by omega))
+    have view : View peak7114 h m nh := ⟨peak_valid,ok,Donor.hi u⟩
+    exact Or.inl ⟨g,w,t,h,m,⟨r,B,V,f,a,c,agree,he⟩,hn,strongBase,ht,by omega,hm,h5,h6 (by omega) hs,lift,
+      ⟨peak7114.cost h, view.selectPeak u⟩⟩
+  by_cases shift12 : 36 + m ≤ h
+  · have ok : peakShift16.matches h m := by simp [Panel.matches,peakShift16]; omega
+    obtain ⟨nh,U,u⟩ := Panel.obtain_layer peak_shift_valid ok hm c agree he
+      (fun C τ ha hb hc => lift C τ (by omega) hb (by omega))
+    have view : View peakShift16 h m nh := ⟨peak_shift_valid,ok,Donor.hi u⟩
+    exact Or.inl ⟨g,w,t,h,m,⟨r,B,V,f,a,c,agree,he⟩,hn,strongBase,ht,by omega,hm,h5,h6 (by omega) hs,lift,
+      ⟨peakShift16.cost h, view.selectPeakShift16 u⟩⟩
+  exact Or.inr ⟨g,w,t,h,m,⟨r,B,V,f,a,c,agree,he⟩,hn,strongBase,by omega,by omega,hm,h5,h6 (by omega) hs,lift⟩
 
 theorem exclude_reported (hcol : Reported72) (c : Chord r g t B V f a w)
-    (hn : 250220000000000000 = t.card)
-    (agree : ∀ z ∈ t, 178334 ≤ (marks r (g z)).card)
-    (lo : a + 1082 ≤ B.natDegree) (hi : B.natDegree ≤ a + 5464) : False := by
+    (hn : 264940000000000000 = t.card)
+    (agree : ∀ z ∈ t, 178315 ≤ (marks r (g z)).card)
+    (lo : a + 1166 ≤ B.natDegree) (hi : B.natDegree ≤ a + 5505) : False := by
   let h := B.natDegree-a
-  have hl : 1082 ≤ h := by unfold h;omega
-  have hu : h ≤ 5464 := by unfold h;omega
-  have he : a+h=B.natDegree := by unfold h;omega
+  have hl : 1166 ≤ h := by unfold h;omega
+  have hu : h ≤ 5505 := by unfold h;omega
+  have he : (a+1004 ≤ B.natDegree ∧ 1004 ≤ B.natDegree+a) ∧ h ≤ B.natDegree+a ∧ B.natDegree ≤ a+h := by unfold h;omega
   obtain ⟨m,hm,pr,hd⟩ := passage hl hu c agree he
   obtain ⟨hk,N,L,i,j,hw,hf,hz⟩ := open_five hd
   have scene : Scene g w t h m N L i j :=

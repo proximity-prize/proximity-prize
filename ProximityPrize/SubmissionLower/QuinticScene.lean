@@ -782,63 +782,6 @@ theorem clockLine.sound (hn : n=2 ∨ n=3) (hN : 0 < N) (hS : S=100000000)
 end Iris71.Certificate.Tangent
 end
 section
-set_option maxRecDepth 18000
-set_option maxHeartbeats 2200000
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace Atlas71.Physical.Mixed
-open Atlas71.Physical
-open Atlas71.Lift
-open Koala6971.Order2 (Source2)
-open K1_14 (L liftPoly)
-open K1_14_1 (PoleData CRTLift nodeL)
-open K1_13 (OrderAt)
-open Koala7054.Contact (specialize mixed)
-open Module Finset
-open Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
-variable {r : I → K} {g F : Decoders} {t : Finset K} {B V : Polynomial K}
-variable {a h τ C : ℕ} {w : K} {U : Submodule L Source2}
-variable {A₀ B₀ : ℕ}
-open Atlas71.Crop Atlas71.Crop.Diag Koala7000.Plucker
-def principal (S D w P A B h : ℕ) : ℤ :=
-  36 * balance h S 178334 (131071+h) D w w (w/2) 0 0 A B +
-    ((A:ℤ)+1)*(B+1)*rebate S D w P (131071+h-2*h) (S*178334) 0
-theorem obtain_uniform (A₀ B₀ : ℕ) (c : Chord r g t B V F a w)
-    (agree : ∀ z ∈ t, 178334 ≤ (marks r (g z)).card)
-    (he : a+h = B.natDegree) (hlift : HasMixedLift g w t h τ C)
-    {S D W P : ℕ} (fit : Fits S D W P h) (hsplitC : 2*h ≤ C) :
-    ∃ U, Donor D W (altitude S D W h) A₀ B₀ g w t h τ C C (principal S D W P A₀ B₀ h) U := by
-  obtain ⟨_,hcap,Dpole,⟨Crt⟩,hnode,hres,q,hsize,hsplit⟩ := hlift
-  obtain ⟨m₀⟩ := (hsplit 0).motion
-  obtain ⟨m₁⟩ := (hsplit 1).motion
-  let word : I → L := fun i => algebraMap K L (r i)
-  have low := fit.low
-  have hi := fit.high
-  refine ⟨impose Crt word S D W 0 0,low.trans hsplitC,le_rfl,hcap,hi,?_,?_⟩
-  · have hk := fit.stop
-    have hp : h < K1.p := by change h < 2130706433; omega
-    exact Diag.physical_rank_up (by omega : 0 < h) hp Dpole Crt word S 178334 (131071+h)
-      D W 0 0 A₀ B₀ P fit.width fit.diameter fit.size fit.start fit.stop
-  intro i ih P hP z hz u v m hm
-  have hdeg : (liftPoly (g z)).natDegree ≤ 131071+h := by
-    rw [liftPoly,Polynomial.natDegree_map]
-    have hh := c.degree z hz
-    omega
-  have hit : ∀ j ∈ marks r (g z), (liftPoly (g z)).eval (nodeL j) = word j := by
-    intro j hj
-    have hj' := (Finset.mem_filter.mp hj).2
-    dsimp only [liftPoly,nodeL,word]
-    rw [Polynomial.eval_map_apply,hj']
-  obtain ⟨ha,⟨hp,h₀⟩,h₁⟩ := hP
-  exact order_motion m₀ m₁ ha (by omega) (by omega) hp hdeg (marks r (g z)) (agree z hz)
-    hit (hres z hz) hnode h₀ h₁ hsize (low.trans hsplitC) hcap (ih.trans_le hi)
-    (Nat.sub_add_cancel ih.le).le (by rw [mul_add,← add_assoc]; exact hm)
-
-
-end Atlas71.Physical.Mixed
-end
-end
-section
 set_option autoImplicit false
 set_option maxHeartbeats 1900000
 set_option maxRecDepth 17000
@@ -847,19 +790,6 @@ namespace Atlas71.Physical.Mixed.Numeric
 open Koala7054.Columns Koala7000.TriNodeRank Koala7000.Plucker
 open Atlas71.Crop
 open K1 (I)
-
-def gross (x : Stock) (J A B : ℕ) (h : ℤ) :=
-  x.bank J A B h + 36*B*h*((A:ℤ)+x.D)*x.z
-
-theorem gross_le {x : Stock} (hx : x.Verified) (J A B h : ℕ) (ha : 0 < A) (hb : 0 < B)
-    (hh : 2*h ≤ 131071+h) :
-    gross x J A B h ≤ Mixed.principal x.S x.D x.W J (A-1) (B-1) h := by
-  have hc : Fintype.card I = 262144 := Fintype.card_fin _
-  unfold gross Stock.bank Mixed.principal balance rebate locBase ambBase
-  rw [units,hx.count,hx.degree,hx.index,hx.rank,hc]
-  push_cast [Nat.cast_sub hh,Nat.cast_sub ha,Nat.cast_sub hb]
-  have hl := mul_le_mul_of_nonneg_left hx.loss (show 0 ≤ 36*((A:ℤ)+B)*h by positivity)
-  linarith only [hl]
 
 /-- The layer weights and the denominator in the pressure table are both normalized by six. -/
 def denominator : ℕ := 3120000*276800*92151602049024
@@ -881,11 +811,11 @@ def profit (p : Panel) (h : ℤ) :=
 def cost (p : Panel) (h : ℕ) := 3*(h-p.save)
 def Conditions (p : Panel) : Prop :=
   p.x.D = 88021 ∧ p.x.W = 28892 ∧
-  970 ≤ p.lo ∧ p.lo < p.top ∧ p.top ≤ 5464 ∧
+  970 ≤ p.lo ∧ p.lo < p.top ∧ p.top ≤ 5505 ∧
   2*p.J ≤ p.x.W ∧ p.x.W+2*p.J ≤ p.x.D ∧ 2*p.x.S+8*p.J ≤ p.x.W+2*p.x.D ∧
-  p.x.D*(131071+p.lo-2*p.lo) ≤ p.x.S*178334+p.x.W ∧
+  p.x.D*(131071+p.lo-2*p.lo) ≤ p.x.S*178315+p.x.W ∧
   altitude p.x.S p.x.D p.x.W p.top ≤ 6*K1.p ∧
-  1000 ≤ p.slope ∧ 1000*(47284+p.lo-2*p.simple) ≤ p.slope*p.cost p.lo ∧
+  1000 ≤ p.slope ∧ 1000*(47275+p.lo-2*p.simple) ≤ p.slope*p.cost p.lo ∧
   p.simple ≤ p.lo ∧ 3*p.save ≤ p.lo ∧ 0 ≤ p.profit p.lo ∧ 0 ≤ p.profit p.top
 
 instance (p : Panel) : Decidable p.Conditions := by unfold Conditions;infer_instance
@@ -927,10 +857,10 @@ theorem earn (ok : p.Ready) (lo : p.lo ≤ h) (hi : h ≤ p.top) :
   linarith only [hpr]
 
 theorem covers (ok : p.Ready) (lo : p.lo ≤ h) (hm : p.simple ≤ m) :
-    1000*(47284+h-2*m) ≤ p.slope*p.cost h := by
+    1000*(47275+h-2*m) ≤ p.slope*p.cost h := by
   obtain ⟨_,_,_,_,_,_,_,_,_,_,hs,hc,ht,hk,_⟩ := ok.data
   have he : p.cost h = p.cost p.lo + 3*(h-p.lo) := by unfold cost; omega
-  have hτ : 47284+h-2*m ≤ (47284+p.lo-2*p.simple)+(h-p.lo) := by omega
+  have hτ : 47275+h-2*m ≤ (47275+p.lo-2*p.simple)+(h-p.lo) := by omega
   rw [he,Nat.mul_add]
   have hw := Nat.mul_le_mul_right (h-p.lo) hs
   linarith only [Nat.mul_le_mul_left 1000 hτ,hc,hw,Nat.zero_le (h-p.lo)]
@@ -980,14 +910,15 @@ namespace Panel
 
 def height (p : Panel) (h : ℕ) := altitude p.x.S 88021 28892 h
 
-def Works (p : Panel) (g : Decoders) (w : K) (t : Finset K) (h τ : ℕ) (U : Submodule L Source2) :=
-  Donor 88021 28892 (p.height h) 3119999 276799 g w t h τ (p.cost h) (p.cost h)
+def Works (p : Panel) (g : Decoders) (w : K) (t : Finset K) (h τ nh : ℕ) (U : Submodule L Source2) :=
+  Donor 88021 28892 (p.height nh) 3119999 276799 g w t (2*nh-h) τ (p.cost h) (p.cost h)
     (principal p.x.S 88021 28892 p.J 3119999 276799 h) U
 
+variable {nh : ℕ}
 theorem funded (ok : p.Ready) (lo : p.lo ≤ h) (hi : h ≤ p.top)
-    (u : p.Works g w t h τ U) :
+    (u : p.Works g w t h τ nh U) :
     p.mass * denominator * (p.cost h * 88024) ≤
-    100000000 * 6 * finrank L (Mixed.layer 88021 28892 (p.height h) 3119999 276799 U h 0) := by
+    100000000 * 6 * finrank L (Mixed.layer 88021 28892 (p.height nh) 3119999 276799 U (2*nh-h) 0) := by
   have he := earn ok lo hi
   rw [ok.data.1,ok.data.2.1] at he
   apply Int.ofNat_le.mp
@@ -995,10 +926,10 @@ theorem funded (ok : p.Ready) (lo : p.lo ≤ h) (hi : h ≤ p.top)
   linarith only [he,u.rank]
 
 def layers (ok : p.Ready) (lo : p.lo ≤ h) (hi : h ≤ p.top)
-    (u : p.Works g w t h τ U) : Iris71.Layers (p.mass/100000000 : ℚ) where
-  n := p.height h
+    (u : p.Works g w t h τ nh U) : Iris71.Layers (p.mass/100000000 : ℚ) where
+  n := p.height nh
   scale := (p.cost h * 88024 : ℕ)
-  R := levelRank (p.height h) U h
+  R := levelRank (p.height nh) U (2*nh-h)
   pos := by
     exact_mod_cast (show 0 < p.cost h*88024 by have := u.lo; omega)
   lower := fun i _ => by unfold levelRank; positivity
@@ -1007,7 +938,7 @@ def layers (ok : p.Ready) (lo : p.lo ≤ h) (hi : h ≤ p.top)
     have hd : 0 < (denominator : ℚ) := by exact_mod_cast (show 0 < denominator by decide)
     apply (div_le_iff₀ hd).mpr
     rw [one_mul]
-    exact_mod_cast drop_cap (U:=U) hi
+    exact_mod_cast drop_cap (U:=U) (h:=2*nh-h) hi
   total := by
     have hd : 0 < (denominator : ℚ) := by exact_mod_cast (show 0 < denominator by decide)
     unfold levelRank
@@ -1029,18 +960,20 @@ namespace Atlas71.Physical.Mixed.Numeric
 open Koala73.Geometry Koala6971.Order2 Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 open K1_14 Atlas71.Lift Iris71.Geo.Radial.Quintic
 
-def panel0 : Panel := ⟨x88021_64486,4817,1055,1081,908,0,11912438,15959⟩
-theorem valid0 : panel0.Ready := ⟨valid88021_64486,by decide +kernel⟩
-def peak7114 : Panel := ⟨x88021_64486,4817,1008,1081,883,0,11673472,15386⟩
-theorem peak_valid : peak7114.Ready := ⟨valid88021_64486,by decide +kernel⟩
-def panel1 : Panel := ⟨x88021_64486,4817,1008,1081,793,42,12176043,16374⟩
-theorem valid1 : panel1.Ready := ⟨valid88021_64486,by decide +kernel⟩
-def panel2 : Panel := ⟨x88021_64486,4817,1008,1081,0,72,12559854,17484⟩
-theorem valid2 : panel2.Ready := ⟨valid88021_64486,by decide +kernel⟩
-def panel3 : Panel := ⟨x88021_64487,4786,1082,1512,0,0,12087628,16095⟩
-theorem valid3 : panel3.Ready := ⟨valid88021_64487,by decide +kernel⟩
-def panel4 : Panel := ⟨x88021_64504,4309,1513,5464,0,0,13706000,10751⟩
-theorem valid4 : panel4.Ready := ⟨valid88021_64504,by decide +kernel⟩
+def panel0 : Panel := ⟨x88021_64474,4704,1129,1165,908,0,11912438,15959⟩
+theorem valid0 : panel0.Ready := ⟨valid88021_64474,by decide +kernel⟩
+def peak7114 : Panel := ⟨x88021_64474,4790,1043,1165,719,0,11431922,15480⟩
+theorem peak_valid : peak7114.Ready := ⟨valid88021_64474,by decide +kernel⟩
+def peakShift16 : Panel := ⟨x88021_64474,4809,1024,1042,719,12,11431922,15480⟩
+theorem peak_shift_valid : peakShift16.Ready := ⟨valid88021_64474,by decide +kernel⟩
+def panel1 : Panel := ⟨x88021_64474,4744,1088,1165,793,43,12176043,16374⟩
+theorem valid1 : panel1.Ready := ⟨valid88021_64474,by decide +kernel⟩
+def panel2 : Panel := ⟨x88021_64474,4807,1024,1165,0,102,12559854,17555⟩
+theorem valid2 : panel2.Ready := ⟨valid88021_64474,by decide +kernel⟩
+def panel3 : Panel := ⟨x88021_64474,4667,1166,1626,0,0,12096628,16095⟩
+theorem valid3 : panel3.Ready := ⟨valid88021_64474,by decide +kernel⟩
+def panel4 : Panel := ⟨x88021_64474,4213,1627,5505,0,0,13706000,10751⟩
+theorem valid4 : panel4.Ready := ⟨valid88021_64474,by decide +kernel⟩
 
 variable {r : I → K} {g f : Decoders} {t : Finset K} {w : K} {B V : Polynomial K}
 variable {h a m : ℕ} {p : Panel}
@@ -1048,13 +981,13 @@ variable {h a m : ℕ} {p : Panel}
 def Panel.matches (p : Panel) (h m : ℕ) : Prop :=
   p.lo ≤ h ∧ h ≤ p.top ∧ p.simple ≤ m ∧ 3*p.save+m ≤ h
 
-def bill (h m : ℕ) := 47284+h-2*m
+def bill (h m : ℕ) := 47275+h-2*m
 
-def panel (h m : ℕ) := if h ≤ 1081 then
+def panel (h m : ℕ) := if h ≤ 1165 then
   if 908 ≤ m then panel0 else if 793 ≤ m then panel1 else panel2
-  else if h ≤ 1512 then panel3 else panel4
+  else if h ≤ 1626 then panel3 else panel4
 
-theorem selection (hl : 1008 ≤ h) (hu : h ≤ 5464) (hm : m ≤ h) (clear : 1082 ≤ h ∨ m < 883) :
+theorem selection (hl : 1004 ≤ h) (hu : h ≤ 5505) (hm : m ≤ h) (clear : 1166 ≤ h ∨ 1024 ≤ h ∧ m < 719) :
     (panel h m).Ready ∧ (panel h m).matches h m := by
   unfold panel
   split_ifs
@@ -1065,10 +998,10 @@ theorem selection (hl : 1008 ≤ h) (hu : h ≤ 5464) (hm : m ≤ h) (clear : 10
   · exact ⟨valid4,by simp [Panel.matches,panel4];omega⟩
 
 theorem Panel.obtain_layer (ok : p.Ready) (hh : p.matches h m) (hm : m ≤ h)
-    (ch : Chord r g t B V f a w) (agree : ∀ z ∈ t, 178334 ≤ (marks r (g z)).card)
-    (he : a+h = B.natDegree)
-    (lif : ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m → HasMixedLift g w t h τ C) :
-    ∃ U, p.Works g w t h (bill h m) U := by
+    (ch : Chord r g t B V f a w) (agree : ∀ z ∈ t, 178315 ≤ (marks r (g z)).card)
+    (he : (a+1004 ≤ B.natDegree ∧ 1004 ≤ B.natDegree+a) ∧ h ≤ B.natDegree+a ∧ B.natDegree ≤ a+h)
+    (lif : ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47275+h ≤ τ+2*m → HasMixedLift g w t h τ C) :
+    ∃ nh U, p.Works g w t h (bill h m) nh U := by
   obtain ⟨hl,hu,_,hk⟩ := hh
   have fit := Panel.fits ok hl hu
   have stop := ok.data.2.2.2.2.1
@@ -1079,14 +1012,14 @@ theorem Panel.obtain_layer (ok : p.Ready) (hh : p.matches h m) (hm : m ≤ h)
   exact obtain_uniform 3119999 276799 ch agree he hx fit (by omega)
 
 def CommonLift (g : Decoders) (w : K) (t : Finset K) (h m : ℕ) : Prop :=
-  (1082 ≤ h ∨ m < 883) ∧
-  ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m → Atlas71.Lift.HasMixedLift g w t h τ C
+  (1166 ≤ h ∨ 1024 ≤ h ∧ m < 719) ∧
+  ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47275+h ≤ τ+2*m → Atlas71.Lift.HasMixedLift g w t h τ C
 
-theorem supply72 (hl : 1082 ≤ h) (hu : h ≤ 5464)
-    (ch : Chord r g t B V f a w) (agree : ∀ z ∈ t, 178334 ≤ (marks r (g z)).card)
-    (he : a+h = B.natDegree) :
+theorem supply72 (hl : 1166 ≤ h) (hu : h ≤ 5505)
+    (ch : Chord r g t B V f a w) (agree : ∀ z ∈ t, 178315 ≤ (marks r (g z)).card)
+    (he : (a+1004 ≤ B.natDegree ∧ 1004 ≤ B.natDegree+a) ∧ h ≤ B.natDegree+a ∧ B.natDegree ≤ a+h) :
     ∃ m ≤ h, (Catalog.Price5 g w t h m ∧ CommonLift g w t h m) ∧ (panel h m).Ready ∧ (panel h m).matches h m ∧
-      ∃ U, (panel h m).Works g w t h (bill h m) U := by
+      ∃ nh U, (panel h m).Works g w t h (bill h m) nh U := by
   obtain ⟨m,hm,pr,lf⟩ := quintic_prices (by omega) hu ch agree he
   obtain ⟨ok,hh⟩ := selection (by omega) hu hm (.inl hl)
   exact ⟨m,hm,⟨pr,.inl hl,lf⟩,ok,hh,Panel.obtain_layer ok hh hm ch agree he lf⟩
@@ -1108,54 +1041,54 @@ open K1 (K)
 open Iris71.Geo (physicalPoint slots point Ω slotsT slotsS System R Generic)
 open Koala73.Slices Koala73.Slices.Orbit
 open scoped Classical
-variable {h i m : ℕ} {U : Submodule L Source2} {p : Panel}
+variable {h i m nh : ℕ} {U : Submodule L Source2} {p : Panel}
 variable {g : Decoders} {t : Finset K} {w z : K}
 open Module
 def limits : Fin 2 → ℕ := ![3119999,276799]
 def weights (p : Panel) (h : ℕ) := loadWeights (p.cost h*p.slope) (p.cost h*1000)
-structure View (p : Panel) (h m : ℕ) : Prop where
+structure View (p : Panel) (h m nh : ℕ) : Prop where
   ok : p.Ready
   place : p.matches h m
-  cap : p.height h ≤ 6*K1.p
+  cap : p.height nh ≤ 6*K1.p
 namespace View
-theorem dominates (s : View p h m) (j : Fin 5) :
+theorem dominates (s : View p h m nh) (j : Fin 5) :
     1000 * windowWeights (bill h m) (p.cost h) (p.cost h) j ≤ weights p h j := by
   have hc := Panel.covers s.ok s.place.1 s.place.2.2.1
   rw [mul_comm p.slope] at hc
   fin_cases j <;> simp [weights,windowWeights,loadWeights,bill] <;> first | exact hc | exact (mul_comm _ _).le
-theorem le (s : View p h m) (j : Fin 5) : p.cost h*1000 ≤ weights p h j := by
+theorem le (s : View p h m nh) (j : Fin 5) : p.cost h*1000 ≤ weights p h j := by
   obtain ⟨_,_,_,_,_,_,_,_,_,_,hf,_⟩ := s.ok.data
   fin_cases j <;> simp [weights,loadWeights] <;> exact Nat.mul_le_mul_left _ hf
-theorem low (s : View p h m) : 6 ≤ p.cost h := by
+theorem low (s : View p h m nh) : 6 ≤ p.cost h := by
   have := s.place.1
   have := s.place.2.2.2
   have := s.ok.data.2.2.1
   unfold Panel.cost
   omega
-theorem positive (s : View p h m) (j : Fin 5) : 0 < weights p h j := by
+theorem positive (s : View p h m nh) (j : Fin 5) : 0 < weights p h j := by
   have := s.low
   exact lt_of_lt_of_le (by omega) (s.le j)
-def net (s : View p h m) (g : Decoders) (w : K) (t : Finset K) : Net Ω (Fin 5) :=
-  filtration slots limits (marks5 g w t) (1000*p.height h) s.positive
-theorem valid (s : View p h m) : (s.net g w t).Valid p7000 := by
+def net (s : View p h m nh) (g : Decoders) (w : K) (t : Finset K) : Net Ω (Fin 5) :=
+  filtration slots limits (marks5 g w t) (1000*p.height nh) s.positive
+theorem valid (s : View p h m nh) : (s.net g w t).Valid p7000 := by
   intro j
-  have hq : p.height h ≤ p7000*p.cost h := by
+  have hq : p.height nh ≤ p7000*p.cost h := by
     have := s.cap
     rw [mul_comm 6] at this
     exact this.trans (Nat.mul_le_mul_left K1.p s.low)
   refine le_trans ?_ (Nat.mul_le_mul_left p7000 (s.le j))
-  change 1000*p.height h ≤ _
+  change 1000*p.height nh ≤ _
   rw [mul_comm 1000,mul_assoc p7000 _ 1000 |>.symm]
   exact Nat.mul_le_mul_right 1000 hq
-theorem sample (s : View p h m) (hz : z ∈ t) :
+theorem sample (s : View p h m nh) (hz : z ∈ t) :
     (s.net g w t).top (RingHom.ker (aeval (R:=Ω) (point g w z))) = 0 :=
-  sample_top slots limits (marks5 g w t) ⟨z,hz,rfl⟩ (1000*p.height h) s.positive
-theorem rank_at (r : View p h m) (s : p.Works g w t h (bill h m) U)
-    (hi : i < p.height h) :
-    Mixed.drop 88021 28892 (p.height h) 3119999 276799 U h i ≤
+  sample_top slots limits (marks5 g w t) ⟨z,hz,rfl⟩ (1000*p.height nh) s.positive
+theorem rank_at (r : View p h m nh) (s : p.Works g w t h (bill h m) nh U)
+    (hi : i < p.height nh) :
+    Mixed.drop 88021 28892 (p.height nh) 3119999 276799 U (2*nh-h) i ≤
       finrank Ω ((r.net g w t).V (1000*(i+1))) := by
   obtain ⟨f,hf,li⟩ := Mixed.choose_layer (U:=U) (D₀:=88021) (W₀:=28892)
-    (A₀:=3119999) (B₀:=276799) (h:=h) hi
+    (A₀:=3119999) (B₀:=276799) (h:=2*nh-h) hi
   refine sections_rank slots limits (marks5 g w t) MonomialOrder.lex _ (entry ∘ f)
     (entry_independent li) (fun j => Mixed.entry_box (hf j)) ?_
   rintro j _ ⟨z,hz,rfl⟩
@@ -1179,42 +1112,42 @@ open K1 (K)
 open Iris71.Geo (physicalPoint slots point Ω slotsT slotsS System R Generic)
 open Koala73.Slices Koala73.Slices.Orbit
 open scoped Classical
-variable {h i m : ℕ} {U : Submodule L Source2} {p : Panel}
+variable {h i m nh : ℕ} {U : Submodule L Source2} {p : Panel}
 variable {g : Decoders} {t : Finset K} {w z : K}
 open Module
 namespace View
-abbrev full (r : View p h m) (g : Decoders) (w : K) (t : Finset K) (i : ℕ) :=
+abbrev full (r : View p h m nh) (g : Decoders) (w : K) (t : Finset K) (i : ℕ) :=
   sections slots limits (marks5 g w t) (weights p h) (1000*(i+1))
-theorem bound_at (r : View p h m) (s : p.Works g w t h (bill h m) U) (hi : i < p.height h) :
-    levelRank (p.height h) U h i ≤ 6 * (finrank Ω (full r g w t i):ℚ) /
+theorem bound_at (r : View p h m nh) (s : p.Works g w t h (bill h m) nh U) (hi : i < p.height nh) :
+    levelRank (p.height nh) U (2*nh-h) i ≤ 6 * (finrank Ω (full r g w t i):ℚ) /
       (92151602049024 * ∏ j, ((limits j:ℚ)+1)) := by
   have hx : (92151602049024 * ∏ j, ((limits j:ℚ)+1)) = (denominator:ℚ) := by
     norm_num [limits,Fin.prod_univ_two,denominator]
   rw [hx,levelRank]
   apply div_le_div_of_nonneg_right _ (by positivity)
   exact mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (r.rank_at s hi)) (by norm_num)
-theorem five (r : View p h m) (s : p.Works g w t h (bill h m) U) (hi : i < p.height h)
-    (hr : 0 < levelRank (p.height h) U h i) :
-    ∃ d, LayerData slots limits (full r g w t i) 5 (levelRank (p.height h) U h i) d := by
+theorem five (r : View p h m nh) (s : p.Works g w t h (bill h m) nh U) (hi : i < p.height nh)
+    (hr : 0 < levelRank (p.height nh) U (2*nh-h) i) :
+    ∃ d, LayerData slots limits (full r g w t i) 5 (levelRank (p.height nh) U (2*nh-h) i) d := by
   have hv := r.bound_at s hi
   refine data_exists MonomialOrder.lex (by simp) (sections_le _ _ _ _ _) ?_ hv
   intro hz
   rw [hz,finrank_bot,Nat.cast_zero,mul_zero,zero_div] at hv
   exact not_lt_of_ge hv hr
-theorem three (r : View p h m) (s : p.Works g w t h (bill h m) U) (hi : i < p.height h)
-    (hr : 0 < levelRank (p.height h) U h i) :
+theorem three (r : View p h m nh) (s : p.Works g w t h (bill h m) nh U) (hi : i < p.height nh)
+    (hr : 0 < levelRank (p.height nh) U (2*nh-h) i) :
     ∃ d, LayerData threeSlots (rest orderBoth limits)
-      (liftSystem (Generic 2) (generic slots Ω) (full r g w t i)) 3 (levelRank (p.height h) U h i) d :=
+      (liftSystem (Generic 2) (generic slots Ω) (full r g w t i)) 3 (levelRank (p.height nh) U (2*nh-h) i) d :=
   alignBoth.data MonomialOrder.lex (by simp) (sections_le _ _ _ _ _) hr (r.bound_at s hi)
-theorem fourS (r : View p h m) (s : p.Works g w t h (bill h m) U) (hi : i < p.height h)
-    (hr : 0 < levelRank (p.height h) U h i) :
+theorem fourS (r : View p h m nh) (s : p.Works g w t h (bill h m) nh U) (hi : i < p.height nh)
+    (hr : 0 < levelRank (p.height nh) U (2*nh-h) i) :
     ∃ d, LayerData fourSlots (rest orderS limits)
-      (liftSystem (Generic 1) (generic slotsS Ω) (full r g w t i)) 4 (levelRank (p.height h) U h i) d :=
+      (liftSystem (Generic 1) (generic slotsS Ω) (full r g w t i)) 4 (levelRank (p.height nh) U (2*nh-h) i) d :=
   alignS.data MonomialOrder.lex (by simp) (sections_le _ _ _ _ _) hr (r.bound_at s hi)
-theorem fourT (r : View p h m) (s : p.Works g w t h (bill h m) U) (hi : i < p.height h)
-    (hr : 0 < levelRank (p.height h) U h i) :
+theorem fourT (r : View p h m nh) (s : p.Works g w t h (bill h m) nh U) (hi : i < p.height nh)
+    (hr : 0 < levelRank (p.height nh) U (2*nh-h) i) :
     ∃ d, LayerData fourSlots (rest orderT limits)
-      (liftSystem (Generic 1) (generic slotsT Ω) (full r g w t i)) 4 (levelRank (p.height h) U h i) d :=
+      (liftSystem (Generic 1) (generic slotsT Ω) (full r g w t i)) 4 (levelRank (p.height nh) U (2*nh-h) i) d :=
   alignT.data MonomialOrder.lex (by simp) (sections_le _ _ _ _ _) hr (r.bound_at s hi)
 
 end View
@@ -1236,42 +1169,42 @@ open K1 (K)
 open Iris71.Geo (physicalPoint slots point Ω slotsT slotsS System R Generic)
 open Koala73.Slices Koala73.Slices.Orbit
 open scoped Classical
-variable {h i m : ℕ} {U : Submodule L Source2} {p : Panel}
+variable {h i m nh : ℕ} {U : Submodule L Source2} {p : Panel}
 variable {g : Decoders} {t : Finset K} {w z : K}
 open Module
 namespace View
 
 variable {μ : ℚ} {rows : Iris71.Layers μ}
-structure Pattern (p : Panel) (U : Submodule L Source2) (h : ℕ) {μ : ℚ} (rows : Iris71.Layers μ) : Prop where
-  num : rows.n = p.height h
+structure Pattern (p : Panel) (U : Submodule L Source2) (h nh : ℕ) {μ : ℚ} (rows : Iris71.Layers μ) : Prop where
+  num : rows.n = p.height nh
   weight : rows.scale = (p.cost h*88024:ℕ)
-  rank : rows.R = levelRank (p.height h) U h
+  rank : rows.R = levelRank (p.height nh) U (2*nh-h)
 
-def rowsOf (r : View p h m) (u : p.Works g w t h (bill h m) U) :=
+def rowsOf (r : View p h m nh) (u : p.Works g w t h (bill h m) nh U) :=
   Panel.layers r.ok r.place.1 r.place.2.1 u
 
-theorem pattern (r : View p h m) (u : p.Works g w t h (bill h m) U) :
-    Pattern p U h (r.rowsOf u) := ⟨rfl,rfl,rfl⟩
+theorem pattern (r : View p h m nh) (u : p.Works g w t h (bill h m) nh U) :
+    Pattern p U h nh (r.rowsOf u) := ⟨rfl,rfl,rfl⟩
 
-theorem factor_pos (r : View p h m) : 0 < factor (p.cost h*1000) := by
+theorem factor_pos (r : View p h m nh) : 0 < factor (p.cost h*1000) := by
   have hh : 0 < p.cost h := by have := r.low;omega
   unfold factor; positivity
-theorem level (r : View p h m) (link : Pattern p U h rows) (i : ℕ) :
+theorem level (r : View p h m nh) (link : Pattern p U h nh rows) (i : ℕ) :
     ((1000*(i+1):ℕ):ℚ)/factor (p.cost h*1000) = rows.level i := by
   rw [Iris71.Layers.level,link.weight,factor]
   have hh : 0 < p.cost h := by have := r.low;omega
   push_cast
   field_simp
   <;> ring
-theorem box (r : View p h m) (g w t j) :
+theorem box (r : View p h m nh) (g w t j) :
     (r.net g w t).V j ≤ boxSpace slots Ω 88021 28892 limits := sections_le _ _ _ _ _
 variable {τ κ F : Type} [Fintype τ] [Fintype κ] [Field F] [Algebra Ω F]
 variable {E : (Fin 3 ⊕ κ) ≃ τ} {lim : κ → ℕ} {n : ℕ}
 variable {π : R →ₐ[Ω] MvPolynomial τ F}
-theorem focus (r : View p h m) (link : Pattern p U h rows)
+theorem focus (r : View p h m nh) (link : Pattern p U h nh rows)
     (hc : ∀ j, liftSystem F π ((r.net g w t).V j) ≤ boxSpace E F 88021 28892 lim)
-    (hd : ∀ i < p.height h, 0 < levelRank (p.height h) U h i →
-      ∃ d, LayerData E lim (liftSystem F π (full r g w t i)) n (levelRank (p.height h) U h i) d) :
+    (hd : ∀ i < p.height nh, 0 < levelRank (p.height nh) U (2*nh-h) i →
+      ∃ d, LayerData E lim (liftSystem F π (full r g w t i)) n (levelRank (p.height nh) U (2*nh-h) i) d) :
     Focus (r.net g w t) π E lim (factor (p.cost h*1000)) n rows := by
   refine ⟨⟨r.factor_pos,fun j _ => box_enlarge E (hc j) (by decide) (by decide) (fun _ => le_rfl)⟩,?_⟩
   intro i hi hr
@@ -1279,16 +1212,16 @@ theorem focus (r : View p h m) (link : Pattern p U h rows)
   rw [link.rank] at hr ⊢
   obtain ⟨d,hd'⟩ := hd _ hi hr
   exact ⟨1000*(i+1),d,Nat.mul_le_mul_left 1000 hi,r.level link i,hd'⟩
-theorem eyesS (r : View p h m) (s : p.Works g w t h (bill h m) U) (link : Pattern p U h rows) :
+theorem eyesS (r : View p h m nh) (s : p.Works g w t h (bill h m) nh U) (link : Pattern p U h nh rows) :
     Focus (r.net g w t) (generic slotsS Ω) fourSlots (rest orderS limits) (factor (p.cost h*1000)) 4 rows :=
   r.focus link (fun j => alignS.box_le (r.box g w t j)) (fun _ hi => r.fourS s hi)
-theorem eyesT (r : View p h m) (s : p.Works g w t h (bill h m) U) (link : Pattern p U h rows) :
+theorem eyesT (r : View p h m nh) (s : p.Works g w t h (bill h m) nh U) (link : Pattern p U h nh rows) :
     Focus (r.net g w t) (generic slotsT Ω) fourSlots (rest orderT limits) (factor (p.cost h*1000)) 4 rows :=
   r.focus link (fun j => alignT.box_le (r.box g w t j)) (fun _ hi => r.fourT s hi)
-theorem eyesBoth (r : View p h m) (s : p.Works g w t h (bill h m) U) (link : Pattern p U h rows) :
+theorem eyesBoth (r : View p h m nh) (s : p.Works g w t h (bill h m) nh U) (link : Pattern p U h nh rows) :
     Focus (r.net g w t) (generic slots Ω) threeSlots (rest orderBoth limits) (factor (p.cost h*1000)) 3 rows :=
   r.focus link (fun j => alignBoth.box_le (r.box g w t j)) (fun _ hi => r.three s hi)
-theorem eyesAll (r : View p h m) (s : p.Works g w t h (bill h m) U) (link : Pattern p U h rows) :
+theorem eyesAll (r : View p h m nh) (s : p.Works g w t h (bill h m) nh U) (link : Pattern p U h nh rows) :
     Focus (r.net g w t) (AlgHom.id Ω R) slots limits (factor (p.cost h*1000)) 5 rows :=
   r.focus link (fun j => by rw [sameSystem];exact r.box g w t j) (fun _ hi => by rw [sameSystem];exact r.five s hi)
 
@@ -1309,18 +1242,18 @@ open K1 (K)
 open Iris71 Iris71.Geo Iris71.Certificate.Corridor
 open Koala73.Slices Koala73.Slices.Orbit
 open scoped Classical
-variable {h i m : ℕ} {U : Submodule L Source2} {p : Panel}
+variable {h i m nh : ℕ} {U : Submodule L Source2} {p : Panel}
 variable {g : Decoders} {t : Finset K} {w z : K}
 open Module
 namespace View
-theorem weigh (r : View p h m) (g w t) : Weigh (r.net g w t) (p.cost h*p.slope) (p.cost h*1000) := by
+theorem weigh (r : View p h m nh) (g w t) : Weigh (r.net g w t) (p.cost h*p.slope) (p.cost h*1000) := by
   refine ⟨r.valid,?_,r.le,?_,rfl,rfl⟩
   · intro i
     change weights p h i ≤ _
     obtain ⟨_,_,_,_,_,_,_,_,_,_,hf,_⟩ := r.ok.data
     fin_cases i <;> simp [weights,loadWeights] <;> exact Nat.mul_le_mul_left _ hf
   · intro i;fin_cases i <;> rfl
-theorem read (r : View p h m) (u : p.Works g w t h (bill h m) U) :
+theorem read (r : View p h m nh) (u : p.Works g w t h (bill h m) nh U) :
     WindowSurvey (r.net g w t) (p.cost h*p.slope) (p.cost h*1000)
       (p.slope/1000) (M:=p.mass) (r.rowsOf u) := by
   have hh : 0 < p.cost h := by have := r.low;omega
@@ -1333,7 +1266,7 @@ theorem read (r : View p h m) (u : p.Works g w t h (bill h m) U) :
   intro i hi
   exact ⟨1000*(i+1),r.level (r.pattern u) i,r.bound_at u hi⟩
 
-theorem meter (r : View p h m) (u : p.Works g w t h (bill h m) U) :
+theorem meter (r : View p h m nh) (u : p.Works g w t h (bill h m) nh U) :
     Meter (r.net g w t) (h-p.save) 1000 (M:=p.mass) (r.rowsOf u) := by
   have hh := r.low
   unfold Panel.cost at hh
@@ -1348,25 +1281,25 @@ def Picked (g : Decoders) (w : K) (t : Finset K) (h : ℕ) (p : Panel) (f k : �
     (Settlement.mkFrame p.mass p.slope i j).safe (Settlement.price k i) ∧
     ∀ z ∈ t, N.top (RingHom.ker (MvPolynomial.aeval (R:=Ω) (point g w z))) = 0
 
-theorem select1 (r : View panel1 h m) (u : panel1.Works g w t h (bill h m) U) :
+theorem select1 (r : View panel1 h m nh) (u : panel1.Works g w t h (bill h m) nh U) :
     Picked g w t h panel1 6292167 1 := by
   have hx := r.read u
   obtain ⟨i,j,hl,hb⟩ := bounds1 (r.meter u) (G:=(panel1.cost h*panel1.slope))
-    (by change 3*(h-42)*16374 ≤ 1000*(52*(h-42));omega)
+    (by change 3*(h-43)*16374 ≤ 1000*(52*(h-43));omega)
     hx.weights hx.left hx.right
   exact ⟨_,_,i,j,⟨hx,hl,hb⟩,
     Settlement.audit.safe Settlement.audited1 hl.row hl.chosen hl.adjacent,fun _ hz => r.sample hz⟩
 
-theorem select2 (r : View panel2 h m) (u : panel2.Works g w t h (bill h m) U) :
+theorem select2 (r : View panel2 h m nh) (u : panel2.Works g w t h (bill h m) nh U) :
     Picked g w t h panel2 6413170 2 := by
   have hx := r.read u
   obtain ⟨i,j,hl,hb⟩ := bounds2 (r.meter u) (G:=(panel2.cost h*panel2.slope))
-    (by change 3*(h-72)*17484 ≤ 1000*(53*(h-72));omega)
+    (by change 3*(h-102)*17555 ≤ 1000*(53*(h-102));omega)
     hx.weights hx.left hx.right
   exact ⟨_,_,i,j,⟨hx,hl,hb⟩,
     Settlement.audit.safe Settlement.audited2 hl.row hl.chosen hl.adjacent,fun _ hz => r.sample hz⟩
 
-theorem select3 (r : View panel3 h m) (u : panel3.Works g w t h (bill h m) U) :
+theorem select3 (r : View panel3 h m nh) (u : panel3.Works g w t h (bill h m) nh U) :
     Picked g w t h panel3 6199157 3 := by
   have hx := r.read u
   obtain ⟨i,j,hl,hb⟩ := bounds3 (r.meter u) (G:=(panel3.cost h*panel3.slope))
@@ -1375,7 +1308,7 @@ theorem select3 (r : View panel3 h m) (u : panel3.Works g w t h (bill h m) U) :
   exact ⟨_,_,i,j,⟨hx,hl,hb⟩,
     Settlement.audit.safe Settlement.audited3 hl.row hl.chosen hl.adjacent,fun _ hz => r.sample hz⟩
 
-theorem select4 (r : View panel4 h m) (u : panel4.Works g w t h (bill h m) U) :
+theorem select4 (r : View panel4 h m nh) (u : panel4.Works g w t h (bill h m) nh U) :
     Picked g w t h panel4 6199157 4 := by
   have hx := r.read u
   obtain ⟨i,j,hl,hb⟩ := bounds4 (r.meter u) (G:=(panel4.cost h*panel4.slope))
@@ -1387,24 +1320,24 @@ theorem select4 (r : View panel4 h m) (u : panel4.Works g w t h (bill h m) U) :
 end View
 open View
 def Five (g : Decoders) (w : K) (t : Finset K) (h m : ℕ) :=
-  if h ≤ 1081 then
+  if h ≤ 1165 then
     if 908 ≤ m then Picked g w t h panel0 6199157 0 else
     if 793 ≤ m then Picked g w t h panel1 6292167 1 else
     Picked g w t h panel2 6413170 2
-  else if h ≤ 1512 then Picked g w t h panel3 6199157 3 else
+  else if h ≤ 1626 then Picked g w t h panel3 6199157 3 else
     Picked g w t h panel4 6199157 4
 
 open Iris71.Geo.Radial.Quintic
 variable {r : Koala73.Protocol.I → K1.K} {f : Decoders} {B V : Polynomial K1.K} {a : ℕ}
 
 /-- One lift determines both the divisor prices and the pressure window. -/
-theorem passage_at (hl : 1008 ≤ h) (hu : h ≤ 5464)
-    (ch : Chord r g t B V f a w) (agree : ∀ z ∈ t, 178334 ≤ (marks r (g z)).card)
-    (he : a+h = B.natDegree) (hm : m ≤ h)
+theorem passage_at (hl : 1004 ≤ h) (hu : h ≤ 5505)
+    (ch : Chord r g t B V f a w) (agree : ∀ z ∈ t, 178315 ≤ (marks r (g z)).card)
+    (he : (a+1004 ≤ B.natDegree ∧ 1004 ≤ B.natDegree+a) ∧ h ≤ B.natDegree+a ∧ B.natDegree ≤ a+h) (hm : m ≤ h)
     (lift : CommonLift g w t h m) : Five g w t h m := by
   obtain ⟨ok,hh⟩ := selection hl hu hm lift.1
-  obtain ⟨U,u⟩ := Panel.obtain_layer ok hh hm ch agree he lift.2
-  have v : View (panel h m) h m := ⟨ok,hh,Donor.hi u⟩
+  obtain ⟨nh,U,u⟩ := Panel.obtain_layer ok hh hm ch agree he lift.2
+  have v : View (panel h m) h m nh := ⟨ok,hh,Donor.hi u⟩
   clear ok hh
   unfold Five
   unfold panel at v u
@@ -1415,13 +1348,13 @@ theorem passage_at (hl : 1008 ≤ h) (hu : h ≤ 5464)
   · exact v.select3 u
   · exact v.select4 u
 
-theorem passage (hl : 1082 ≤ h) (hu : h ≤ 5464)
-    (ch : Chord r g t B V f a w) (agree : ∀ z ∈ t, 178334 ≤ (marks r (g z)).card)
-    (he : a+h = B.natDegree) :
+theorem passage (hl : 1166 ≤ h) (hu : h ≤ 5505)
+    (ch : Chord r g t B V f a w) (agree : ∀ z ∈ t, 178315 ≤ (marks r (g z)).card)
+    (he : (a+1004 ≤ B.natDegree ∧ 1004 ≤ B.natDegree+a) ∧ h ≤ B.natDegree+a ∧ B.natDegree ≤ a+h) :
     ∃ m ≤ h, (Catalog.Price5 g w t h m ∧ CommonLift g w t h m) ∧ Five g w t h m := by
-  obtain ⟨m,hm,pr,ok,hh,U,u⟩ := supply72 hl hu ch agree he
+  obtain ⟨m,hm,pr,ok,hh,nh,U,u⟩ := supply72 hl hu ch agree he
   refine ⟨m,hm,pr,?_⟩
-  have v : View (panel h m) h m := ⟨ok,hh,Donor.hi u⟩
+  have v : View (panel h m) h m nh := ⟨ok,hh,Donor.hi u⟩
   clear ok hh
   unfold Five
   unfold panel at v u
@@ -1446,9 +1379,9 @@ open Iris71.Certificate.Corridor Iris71.Certificate.Corridor.Auction
 open Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 open scoped Classical
 
-def band (h m : ℕ) := if h ≤ 1081 then
+def band (h m : ℕ) := if h ≤ 1165 then
     if 908 ≤ m then 0 else if 793 ≤ m then 1 else 2
-  else if h ≤ 1512 then 3 else 4
+  else if h ≤ 1626 then 3 else 4
 
 def advance (k : ℕ) := if k = 1 then 6292167 else if k = 2 then 6413170 else 6199157
 
@@ -1466,10 +1399,10 @@ theorem open_five (d : Five g w t h m) :
 structure Scene (g : Decoders) (w : K) (t : Finset K) (h m : ℕ)
     (N : Net Ω (Fin 5)) (rows : Layers (Dual.val (panel h m).mass)) (i j : Bin) : Prop where
   data : ∃ (r : I → K) (B V : Polynomial K) (f : Decoders) (a : ℕ),
-    Chord r g t B V f a w ∧ (∀ z ∈ t, 178334 ≤ (marks r (g z)).card) ∧ a+h=B.natDegree
-  count : 250220000000000000 = t.card
-  low : 1008 ≤ h
-  high : h ≤ 5464
+    Chord r g t B V f a w ∧ (∀ z ∈ t, 178315 ≤ (marks r (g z)).card) ∧ (a+1004 ≤ B.natDegree ∧ 1004 ≤ B.natDegree+a) ∧ h ≤ B.natDegree+a ∧ B.natDegree ≤ a+h
+  count : 264940000000000000 = t.card
+  low : 1004 ≤ h
+  high : h ≤ 5505
   simple : m ≤ h
   five : Catalog.Price5 g w t h m ∧ CommonLift g w t h m
   sel : Selection N ((panel h m).cost h*(panel h m).slope) ((panel h m).cost h*1000)
@@ -1482,13 +1415,13 @@ def Collected : Prop :=
       ((panel h m).slope/1000) i j t.card)
 
 theorem exclude72 (hcol : Collected) (c : Chord r g t B V f a w)
-    (hn : 250220000000000000 = t.card)
-    (agree : ∀ z ∈ t, 178334 ≤ (marks r (g z)).card)
-    (lo : a + 1082 ≤ B.natDegree) (hi : B.natDegree ≤ a + 5464) : False := by
+    (hn : 264940000000000000 = t.card)
+    (agree : ∀ z ∈ t, 178315 ≤ (marks r (g z)).card)
+    (lo : a + 1166 ≤ B.natDegree) (hi : B.natDegree ≤ a + 5505) : False := by
   let h := B.natDegree-a
-  have hl : 1082 ≤ h := by unfold h;omega
-  have hu : h ≤ 5464 := by unfold h;omega
-  have he : a+h=B.natDegree := by unfold h;omega
+  have hl : 1166 ≤ h := by unfold h;omega
+  have hu : h ≤ 5505 := by unfold h;omega
+  have he : (a+1004 ≤ B.natDegree ∧ 1004 ≤ B.natDegree+a) ∧ h ≤ B.natDegree+a ∧ B.natDegree ≤ a+h := by unfold h;omega
   obtain ⟨m,hm,pr,hd⟩ := passage hl hu c agree he
   obtain ⟨hk,N,L,i,j,hw,hf,hz⟩ := open_five hd
   have scene : Scene g w t h m N L i j :=

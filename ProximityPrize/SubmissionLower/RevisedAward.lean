@@ -20,7 +20,7 @@ structure Pressure72 : Prop where
   first : AllRows 0 11912438
   second : AllRows 1 12176043
   third : AllRows 2 12559854
-  fourth : AllRows 3 12087628
+  fourth : AllRows 3 12096628
   last : AllRows 4 13706000
 
 theorem Pressure72.applies (u : Pressure72) (h m : ℕ) :

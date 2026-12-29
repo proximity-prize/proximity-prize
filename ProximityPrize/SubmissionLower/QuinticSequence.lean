@@ -91,20 +91,20 @@ theorem ordered2 : ∀ i ∈ Settlement.lane 2, (book72 2 i).ok 2 12559854 i Int
   Docket.push (k:=2) (M:=12559854) (D:=Interval.bill2) (y:=book72 2) (i:=b2_9) aligned2_9 <|
   Docket.push (k:=2) (M:=12559854) (D:=Interval.bill2) (y:=book72 2) (i:=b2_10) aligned2_10 <|
   (by simp)
-theorem ordered3 : ∀ i ∈ Settlement.lane 3, (book72 3 i).ok 3 12087628 i Interval.bill3 = true :=
-  Docket.push (k:=3) (M:=12087628) (D:=Interval.bill3) (y:=book72 3) (i:=b3_0) aligned3_0 <|
-  Docket.push (k:=3) (M:=12087628) (D:=Interval.bill3) (y:=book72 3) (i:=b3_1) aligned3_1 <|
-  Docket.push (k:=3) (M:=12087628) (D:=Interval.bill3) (y:=book72 3) (i:=b3_2) aligned3_2 <|
-  Docket.push (k:=3) (M:=12087628) (D:=Interval.bill3) (y:=book72 3) (i:=b3_3) aligned3_3 <|
-  Docket.push (k:=3) (M:=12087628) (D:=Interval.bill3) (y:=book72 3) (i:=b3_4) aligned3_4 <|
-  Docket.push (k:=3) (M:=12087628) (D:=Interval.bill3) (y:=book72 3) (i:=b3_5) aligned3_5 <|
-  Docket.push (k:=3) (M:=12087628) (D:=Interval.bill3) (y:=book72 3) (i:=b3_6) aligned3_6 <|
-  Docket.push (k:=3) (M:=12087628) (D:=Interval.bill3) (y:=book72 3) (i:=b3_7) aligned3_7 <|
-  Docket.push (k:=3) (M:=12087628) (D:=Interval.bill3) (y:=book72 3) (i:=b3_8) aligned3_8 <|
-  Docket.push (k:=3) (M:=12087628) (D:=Interval.bill3) (y:=book72 3) (i:=b3_9) aligned3_9 <|
-  Docket.push (k:=3) (M:=12087628) (D:=Interval.bill3) (y:=book72 3) (i:=b3_10) aligned3_10 <|
-  Docket.push (k:=3) (M:=12087628) (D:=Interval.bill3) (y:=book72 3) (i:=b3_11) aligned3_11 <|
-  Docket.push (k:=3) (M:=12087628) (D:=Interval.bill3) (y:=book72 3) (i:=b3_12) aligned3_12 <|
+theorem ordered3 : ∀ i ∈ Settlement.lane 3, (book72 3 i).ok 3 12096628 i Interval.bill3 = true :=
+  Docket.push (k:=3) (M:=12096628) (D:=Interval.bill3) (y:=book72 3) (i:=b3_0) aligned3_0 <|
+  Docket.push (k:=3) (M:=12096628) (D:=Interval.bill3) (y:=book72 3) (i:=b3_1) aligned3_1 <|
+  Docket.push (k:=3) (M:=12096628) (D:=Interval.bill3) (y:=book72 3) (i:=b3_2) aligned3_2 <|
+  Docket.push (k:=3) (M:=12096628) (D:=Interval.bill3) (y:=book72 3) (i:=b3_3) aligned3_3 <|
+  Docket.push (k:=3) (M:=12096628) (D:=Interval.bill3) (y:=book72 3) (i:=b3_4) aligned3_4 <|
+  Docket.push (k:=3) (M:=12096628) (D:=Interval.bill3) (y:=book72 3) (i:=b3_5) aligned3_5 <|
+  Docket.push (k:=3) (M:=12096628) (D:=Interval.bill3) (y:=book72 3) (i:=b3_6) aligned3_6 <|
+  Docket.push (k:=3) (M:=12096628) (D:=Interval.bill3) (y:=book72 3) (i:=b3_7) aligned3_7 <|
+  Docket.push (k:=3) (M:=12096628) (D:=Interval.bill3) (y:=book72 3) (i:=b3_8) aligned3_8 <|
+  Docket.push (k:=3) (M:=12096628) (D:=Interval.bill3) (y:=book72 3) (i:=b3_9) aligned3_9 <|
+  Docket.push (k:=3) (M:=12096628) (D:=Interval.bill3) (y:=book72 3) (i:=b3_10) aligned3_10 <|
+  Docket.push (k:=3) (M:=12096628) (D:=Interval.bill3) (y:=book72 3) (i:=b3_11) aligned3_11 <|
+  Docket.push (k:=3) (M:=12096628) (D:=Interval.bill3) (y:=book72 3) (i:=b3_12) aligned3_12 <|
   (by simp)
 theorem ordered4 : ∀ i ∈ Settlement.lane 4, (book72 4 i).ok 4 13706000 i Interval.bill4 = true :=
   Docket.push (k:=4) (M:=13706000) (D:=Interval.bill4) (y:=book72 4) (i:=b4_0) aligned4_0 <|

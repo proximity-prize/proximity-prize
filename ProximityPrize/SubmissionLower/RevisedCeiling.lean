@@ -131,17 +131,17 @@ theorem limits1 : Limits 12176043 1 Interval.bill1 := by
   have h : (Settlement.lane 1).all (fun i => limitTest 12176043 i Interval.bill1 (atEnd1 i)) = true := by decide +kernel
   exact fun i hi => ⟨atEnd1 i, List.all_eq_true.mp h i hi⟩
 def atEnd2 (i : Bin) : CoarseRows :=
-  if i.lo = 0 then lastBand i 4022479 21996617 14598917438159826 else
-  if i.lo = 2500 then lastBand i 4022479 18670195 13627271281752642 else
-  if i.lo = 3700 then lastBand i 4022479 16750838 13079517996366050 else
-  if i.lo = 4500 then lastBand i 4022479 15292935 12671207266695042 else
-  if i.lo = 5000 then lastBand i 4022479 14251573 12387411933902402 else
-  if i.lo = 5400 then lastBand i 4022479 13320483 12141529351173346 else
-  if i.lo = 5700 then lastBand i 4022479 12523191 11935127181570946 else
-  if i.lo = 6000 then lastBand i 4022479 11666457 11720036293128642 else
-  if i.lo = 6300 then lastBand i 4022479 10641424 11481825595731730 else
-  if i.lo = 6600 then lastBand i 4022479 9250723 11194225995655714 else
-  if i.lo = 6900 then lastBand i 4022479 6293591 10837348573091442 else
+  if i.lo = 0 then lastBand i 4030638 22085941 14629803621727186 else
+  if i.lo = 2500 then lastBand i 4030638 18746011 13654717196515906 else
+  if i.lo = 3700 then lastBand i 4030638 16818860 13105032249587938 else
+  if i.lo = 4500 then lastBand i 4030638 15355037 12695287000840066 else
+  if i.lo = 5000 then lastBand i 4030638 14309446 12410494161892930 else
+  if i.lo = 5400 then lastBand i 4030638 13374575 12159313737004274 else
+  if i.lo = 5700 then lastBand i 4030638 12574045 11952336041784210 else
+  if i.lo = 6000 then lastBand i 4030638 11713833 11740774542717378 else
+  if i.lo = 6300 then lastBand i 4030638 10684637 11497784620461858 else
+  if i.lo = 6600 then lastBand i 4030638 9288289 11209402262596146 else
+  if i.lo = 6900 then lastBand i 4030638 6319148 10848107466167954 else
   lastBand i 0 0 0
 
 theorem limits2 : Limits 12559854 2 Interval.bill2 := by
@@ -163,8 +163,8 @@ def atEnd3 (i : Bin) : CoarseRows :=
   if i.lo = 7500 then lastBand i 3859392 8572332 10927038227654834 else
   lastBand i 0 0 0
 
-theorem limits3 : Limits 12087628 3 Interval.bill3 := by
-  have h : (Settlement.lane 3).all (fun i => limitTest 12087628 i Interval.bill3 (atEnd3 i)) = true := by decide +kernel
+theorem limits3 : Limits 12096628 3 Interval.bill3 := by
+  have h : (Settlement.lane 3).all (fun i => limitTest 12096628 i Interval.bill3 (atEnd3 i)) = true := by decide +kernel
   exact fun i hi => ⟨atEnd3 i, List.all_eq_true.mp h i hi⟩
 def atEnd4 (i : Bin) : CoarseRows :=
   lastBand i 3154263 4428357 0x21f275d8018f92

@@ -86,7 +86,7 @@ def offer0 (i : ℕ) : Ticket :=
     ⟨5,3,1,11000,243,248,22283575116⟩
   else
     let j := prevIndex0 i
-    ⟨c0_0 j,c0_1 j,c0_2 j,c0_3 j,c0_4 j,c0_5 j,c0_6 j⟩
+    ⟨c0_0 j,c0_1 j,c0_2 j,c0_3 j,c0_4 j,c0_5 j,(let a := c0_6 j; if a = 25100000000 then 26500000000 else a)⟩
 def select0 (i : ℕ) : ℕ :=
   if 2586 ≤ i ∧ i < 2594 then
     if i = 2586 then 10503 else

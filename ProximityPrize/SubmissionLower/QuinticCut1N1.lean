@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionLower.QuinticSpectrum
-import ProximityPrize.SubmissionLower.QuinticPanel1N2
 import ProximityPrize.SubmissionLower.QuinticPanel1N3
 set_option linter.all false
 

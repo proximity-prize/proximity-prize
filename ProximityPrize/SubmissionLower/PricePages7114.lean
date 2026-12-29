@@ -28,7 +28,7 @@ namespace Page
 def reject : ℕ := 1000000000000000000000000000000000000000000
 def divUp (x y : ℕ) := (x+y-1)/y
 def stampTest (a : Page) (D T m l : ℕ) : Bool :=
-  let q := divUp ((9950+quoteHeight71 a.top)*1000*D*(1024^2-l^2)*10000) (129*2130706433*m*1024^2)
+  let q := divUp ((9961+quoteHeight71 a.top)*1000*D*(1024^2-l^2)*10000) (129*2130706433*m*1024^2)
   let y := 10000-q
   let K := max 8900 (divUp (10000*(4000*10000+4001*y)) (y^2))
   let target := a.M*m*m*1000*1024^2
@@ -113,7 +113,7 @@ namespace Page
 def reject : ℕ := 1000000000000000000000000000000000000000000
 def divUp (x y : ℕ) := (x+y-1)/y
 def stampTest (a : Page) (D T m l : ℕ) : Bool :=
-  let q := divUp ((9950+quoteHeight71 a.top)*1000*D*(1024^2-l^2)*10000) (129*2130706433*m*1024^2)
+  let q := divUp ((9961+quoteHeight71 a.top)*1000*D*(1024^2-l^2)*10000) (129*2130706433*m*1024^2)
   let y := 10000-q
   let K := max 8900 (divUp (10000*(4000*10000+4001*y)) (y^2))
   let target := a.M*m*m*1000*1024^2
