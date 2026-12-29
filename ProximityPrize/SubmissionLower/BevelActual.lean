@@ -457,14 +457,14 @@ namespace Aster71.Contact.BriefTrim
 open Aster71.Biv
 
 theorem brief_178382 :
-    3*columns 7619 1137 1137 132078 (5684*178344) +
-      3*columns 7434 931 931 132078 (5684*178344) +
-      3*columns 7224 683 683 132078 (5684*178344) +
-        262144*cost 7619 3284 3284 5684 + 15403838474448089580 ≤
-    columns 7619 3284 3284 132078 (5684*178344) +
-        3*columns 7434 1137 1137 132078 (5684*178344) +
-      3*columns 7224 931 931 132078 (5684*178344) +
-      3*columns 6972 683 683 132078 (5684*178344) +
+    3*columns 7619 1137 1137 132078 (5684*178334) +
+      3*columns 7434 931 931 132078 (5684*178334) +
+      3*columns 7224 683 683 132078 (5684*178334) +
+        262144*cost 7619 3284 3284 5684 + 15063311248120836020 ≤
+    columns 7619 3284 3284 132078 (5684*178334) +
+        3*columns 7434 1137 1137 132078 (5684*178334) +
+      3*columns 7224 931 931 132078 (5684*178334) +
+      3*columns 6972 683 683 132078 (5684*178334) +
         262144*8812806547418 := by
   rewrite [primary_cost,linear_fast (by decide) (by decide),
     linear_fast (by decide) (by decide),
@@ -475,14 +475,14 @@ theorem brief_178382 :
   decide +kernel
 
 theorem brief_178373 :
-    3*columns 7619 1137 1137 132078 (5684*178344) +
-      3*columns 7434 931 931 132078 (5684*178344) +
-      3*columns 7224 683 683 132078 (5684*178344) +
-        262144*cost 7619 3284 3284 5684 + 15403838474448089580 ≤
-    columns 7619 3284 3284 132078 (5684*178344) +
-        3*columns 7434 1137 1137 132078 (5684*178344) +
-      3*columns 7224 931 931 132078 (5684*178344) +
-      3*columns 6972 683 683 132078 (5684*178344) +
+    3*columns 7619 1137 1137 132078 (5684*178334) +
+      3*columns 7434 931 931 132078 (5684*178334) +
+      3*columns 7224 683 683 132078 (5684*178334) +
+        262144*cost 7619 3284 3284 5684 + 15063311248120836020 ≤
+    columns 7619 3284 3284 132078 (5684*178334) +
+        3*columns 7434 1137 1137 132078 (5684*178334) +
+      3*columns 7224 931 931 132078 (5684*178334) +
+      3*columns 6972 683 683 132078 (5684*178334) +
         262144*8812806547418 := by
   rewrite [primary_cost,linear_fast (by decide) (by decide),
     linear_fast (by decide) (by decide),
@@ -508,15 +508,15 @@ private theorem subtract_common {x y u v p q : ℕ}
 
 theorem rank178382 {k ι : Type} [Field k] [Fintype ι]
     (pin msg : ι → k) (hc : Fintype.card ι = 262144) :
-    15403838474448089580 ≤ finrank k (vault pin msg 5684 7619 3284 3284 132078 (5684*178344)) := by
-  have h := corner_bound pin msg 132078 (5684*178344)
+    15063311248120836020 ≤ finrank k (vault pin msg 5684 7619 3284 3284 132078 (5684*178334)) := by
+  have h := corner_bound pin msg 132078 (5684*178334)
   rw [hc] at h
   exact subtract_common brief_178382 h
 
 theorem rank178373 {k ι : Type} [Field k] [Fintype ι]
     (pin msg : ι → k) (hc : Fintype.card ι = 262144) :
-    15403838474448089580 ≤ finrank k (vault pin msg 5684 7619 3284 3284 132078 (5684*178344)) := by
-  have h := corner_bound pin msg 132078 (5684*178344)
+    15063311248120836020 ≤ finrank k (vault pin msg 5684 7619 3284 3284 132078 (5684*178334)) := by
+  have h := corner_bound pin msg 132078 (5684*178334)
   rw [hc] at h
   exact subtract_common brief_178373 h
 end Aster71.Contact.BriefTrim

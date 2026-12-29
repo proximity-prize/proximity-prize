@@ -1,7 +1,7 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.RevisedNorth051
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
@@ -567,7 +567,7 @@ theorem checked.margin (hc : p.checked x) (hp : p.regular)
     linarith only [h₀,hh]
 def first : Plan := ⟨36,7,26,17,11⟩
 def second : Plan := ⟨32,5,22,15,16⟩
-def third : Plan := ⟨28,4,19,13,21⟩
+def third : Plan := ⟨31,5,21,15,17⟩
 def middle170 : Plan := ⟨31,4,21,14,19⟩
 theorem middle170_ok : middle170.regular := by decide
 def fourth : Plan := ⟨25,3,17,11,26⟩
@@ -595,35 +595,28 @@ open Soft.Twist (p σ)
 open scoped Classical
 namespace Pressure
 namespace Plan
-def middle146 : Plan := ⟨31,6,21,16,15⟩
-theorem middle146_ok : middle146.regular := by decide
-theorem middle146_lo : middle146.checked 145000 := by decide +kernel
-theorem middle146_hi : middle146.checked 148000 := by decide +kernel
 theorem first_0 : first.checked 0 := by decide +kernel
 theorem first_slack : first.checked slack := by decide +kernel
-theorem first_115 : first.checked 113330 := by decide +kernel
-theorem second_115 : second.checked 113330 := by decide +kernel
-theorem second_155 : second.checked 145000 := by decide +kernel
-theorem third_155 : third.checked 148000 := by decide +kernel
-theorem third_180 : third.checked 172000 := by decide +kernel
-theorem mid_low : middle170.checked 172000 := by decide +kernel
+theorem first_115 : first.checked 113440 := by decide +kernel
+theorem second_115 : second.checked 113440 := by decide +kernel
+theorem second_155 : second.checked 143780 := by decide +kernel
+theorem third_155 : third.checked 143780 := by decide +kernel
+theorem third_180 : third.checked 168610 := by decide +kernel
+theorem mid_low : middle170.checked 168610 := by decide +kernel
 theorem mid_high : middle170.checked 180000 := by decide +kernel
 theorem fourth_180 : fourth.checked 180000 := by decide +kernel
 theorem fourth_cap : fourth.checked cap := by decide +kernel
 theorem choose {x : ℤ} (hx : 0 ≤ x) (hc : x ≤ cap) : ∃ p : Plan, p.regular ∧ p.checked x := by
   by_cases h₀ : x ≤ slack
   · exact ⟨first,first_ok,checked_pass first_ok hx h₀ (.inl le_rfl) first_0 first_slack⟩
-  by_cases h₁ : x ≤ 113330
+  by_cases h₁ : x ≤ 113440
   · exact ⟨first,first_ok,checked_pass first_ok (le_of_not_ge h₀) h₁
       (.inr le_rfl) first_slack first_115⟩
-  by_cases h₂ : x ≤ 145000
+  by_cases h₂ : x ≤ 143780
   · exact ⟨second,second_ok,checked_pass second_ok (le_of_not_ge h₁) h₂
       (.inr (by decide)) second_115 second_155⟩
-  by_cases hm : x ≤ 148000
-  · exact ⟨middle146,middle146_ok,checked_pass middle146_ok (le_of_not_ge h₂) hm
-      (.inr (by decide)) middle146_lo middle146_hi⟩
-  by_cases h₃ : x ≤ 172000
-  · exact ⟨third,third_ok,checked_pass third_ok (le_of_not_ge hm) h₃
+  by_cases h₃ : x ≤ 168610
+  · exact ⟨third,third_ok,checked_pass third_ok (le_of_not_ge h₂) h₃
       (.inr (by decide)) third_155 third_180⟩
   by_cases h₄ : x ≤ 180000
   · exact ⟨middle170,middle170_ok,checked_pass middle170_ok (le_of_not_ge h₃) h₄

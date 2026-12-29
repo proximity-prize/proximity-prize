@@ -2,8 +2,8 @@
 import ProximityPrize.SubmissionLower.Frost091
 import ProximityPrize.SubmissionLower.Arc006
 import ProximityPrize.SubmissionLower.Sky049
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
@@ -472,7 +472,7 @@ theorem Trial.aux [CharP E 2130706433] [Infinite E] (h : Trial B d R v P T j a)
     (by have := hq.budget;omega) hu
 theorem Trial.large [CharP E 2130706433] (h : Trial B d R v P T j a)
     (he : 33000*v*R.totalDegree < (affineHilbertPolynomial P).leadingCoeff)
-    (hg : Tariff B B.a B.b G s) (hx : G ∉ Ideal.span {R}) (hs : s ≤ 1764256008)
+    (hg : Tariff B B.a B.b G s) (hx : G ∉ Ideal.span {R}) (hs : s ≤ 1761564840)
     (ht : Still ((scalarMotion d R).differential d) P 330000 G) :
     Tangent ((scalarMotion d R).differential d) P := by
   have q := h.duty
@@ -489,7 +489,7 @@ theorem Trial.large [CharP E 2130706433] (h : Trial B d R v P T j a)
   refine (coeff_allowed hi q.dim_eq hx (lift_allowed hg.lifts)).trans_lt ?_
   have h₄ := q.grow h.dimension
   have h₅ := mul_lt_mul_of_pos_right he (by exact_mod_cast q.pos : (0:ℚ) < v)
-  have h₆ := mul_le_mul (by exact_mod_cast hs : (s:ℚ) ≤ 1764256008) q.area
+  have h₆ := mul_le_mul (by exact_mod_cast hs : (s:ℚ) ≤ 1761564840) q.area
     (mul_nonneg (by norm_num) (coeff_nonneg q.dim_eq.le)) (by norm_num)
   push_cast
   norm_num only [pow_one] at h₄
@@ -515,26 +515,27 @@ variable {n m i l s v a w b e y : ℕ} {c : ℚ}
 variable {f : Family} {ι : K →+* E} {u : E} {d : Derivation ℤ E E} {j : K → Fin 3 → E}
 variable {T S : Finset K} {B : Box (Fin 3)} {r : Rate} {basis : f.Basis}
 variable {φ : MvPolynomial (Fin 3) E →+* F}
-def width (f : Family) : Rate := ⟨2*f.gap⟩
+def width (f : Family) : Rate := ⟨min (2*f.gap) 41970⟩
 def precision : ℕ := 1100000
 def Window (f : Family) (a : ℕ) :=
-  (f.gap = 19021 ∧ a = 76106) ∨ (f.gap = 21001 ∧ a = 84024)
+  (f.gap = 19030 ∧ a = 76142) ∨ (f.gap = 21006 ∧ a = 84044)
 theorem Window.allow (q : Window f a) : 75184 ≤ a := by rcases q with h|h <;> omega
 theorem width_order (b : f.Basis) : b.d < (width f).x := by
   have := b.range
   have := f.low
+  have hi := f.high
   simp only [width]
   omega
 theorem Window.slack (q : Window f a) (b : f.Basis) :
     (width f).wt b.d + 330000 ≤ a*((width f).x-f.gap) := by
-  rcases q with ⟨h,rfl⟩|⟨h,rfl⟩ <;> simp only [Rate.wt,width,h] <;> omega
-theorem width_max (b : f.Basis) : (width f).wt b.d ≤ 1764256008 := by
-  have hx : (width f).x ≤ 42002 := by have := f.high; simp only [width];omega
+  rcases q with ⟨h,rfl⟩|⟨h,rfl⟩ <;> norm_num [Rate.wt,width,h] <;> omega
+theorem width_max (b : f.Basis) : (width f).wt b.d ≤ 1761564840 := by
+  have hx : (width f).x ≤ 41970 := by have := f.high; simp only [width];omega
   have hh := Nat.mul_le_mul hx hx
   unfold Rate.wt
   omega
 theorem width_valid (b : f.Basis) : (width f).Valid b.d := by
-  have hx : (width f).x ≤ 42002 := by have := f.high; simp only [width];omega
+  have hx : (width f).x ≤ 41970 := by have := f.high; simp only [width];omega
   have hd := b.range.trans f.high
   exact ⟨hd,hx,by have := width_max b;omega⟩
 theorem width_length (f : Family) : 2*(width f).x + 1000000 ≤ precision := by
@@ -552,7 +553,7 @@ theorem witness_order (b : f.Basis) (hj : JetData f ι u d j T 2 precision)
     (hr : ∀ z ∈ T,(scalarMotion d R).Regular d (j z)) :
     ∀ z ∈ T, testDet b d R ι u ∈ thick (j z) ((width f).x-f.gap) := by
   apply hj.check hr rfl b rfl
-  · simp only [width];omega
+  · have := f.high; simp only [width];omega
   have := width_length f;omega
 theorem Trial.invariant [CharP E 2130706433] [Infinite E]
     (h : Trial B d R v P T j a) (w : Window f a) (b : f.Basis)
@@ -616,7 +617,7 @@ theorem RegularPacket.rank (p : RegularPacket k f j ι d R T) (q : Duty B d R v)
     exact fun he => Nat.not_dvd_of_pos_of_lt (by omega) hi ((CharP.cast_eq_zero_iff _ _ _).mp he)
   have hw := q.speed
   rw [q.index,q.height] at hw
-  exact h.closed p.jets p.regular ht hs (width_order b) hι p.natural hh (width_valid b) (show (width f).x ≤ 2*f.gap from le_rfl)
+  exact h.closed p.jets p.regular ht hs (width_order b) hι p.natural hh (width_valid b) (show (width f).x ≤ 2*f.gap from min_le_left ..)
     (width_length f) (by decide) q.pos hw hm p.short hc
 theorem RegularPacket.transverse (p : RegularPacket k f j ι d R T)
     (w : Window f a) (b : f.Basis)

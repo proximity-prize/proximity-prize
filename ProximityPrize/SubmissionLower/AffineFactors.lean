@@ -1,8 +1,8 @@
 import ProximityPrize.SubmissionLower.Arc029
 import Mathlib.RingTheory.Valuation.LocalSubring
 import Mathlib.FieldTheory.RatFunc.AsPolynomial
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 set_option maxHeartbeats 1300000
 set_option maxRecDepth 11000

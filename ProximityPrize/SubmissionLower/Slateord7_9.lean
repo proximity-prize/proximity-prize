@@ -1,6 +1,8 @@
--- TiltCarry
 import ProximityPrize.SubmissionLower.Slateord8_17
 import ProximityPrize.SubmissionLower.BevelInterpolation
+set_option Elab.async false
+set_option linter.all false
+-- TiltCarry
 set_option linter.all false
 set_option Elab.async false
 set_option autoImplicit false

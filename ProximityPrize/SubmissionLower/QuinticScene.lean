@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.JointPrices7114
 import ProximityPrize.SubmissionLower.QuinticBase
 import ProximityPrize.SubmissionLower.QuinticFlight
 import ProximityPrize.SubmissionLower.LiftGate
@@ -6,44 +7,8 @@ import ProximityPrize.Benchmark.TargetLower
 import ProximityPrize.SubmissionLower.TwoPane7112
 import ProximityPrize.SubmissionLower.JointSources
 import ProximityPrize.SubmissionLower.JointAlign
-import ProximityPrize.SubmissionLower.QuinticBooks0
-import ProximityPrize.SubmissionLower.QuinticBooks1
-import ProximityPrize.SubmissionLower.QuinticBooks2
-import ProximityPrize.SubmissionLower.QuinticBooks3
 set_option linter.all false
 set_option Elab.async false
-namespace Iris71.Geo.Radial.Quintic.Catalog
-theorem schedule : Schedule :=
-  ⟨⟨col0_0,col1_0,col2_0,col3_0⟩,
-   ⟨col0_1,col1_1,col2_1,col3_1⟩,
-   ⟨col0_2,col1_2,col2_2,col3_2⟩,
-   ⟨col0_3,col1_3,col2_3,col3_3⟩,
-   ⟨col0_4,col1_4,col2_4,col3_4⟩⟩
-end Iris71.Geo.Radial.Quintic.Catalog
-
-section
-set_option maxHeartbeats 1500000
-set_option maxRecDepth 16000
-noncomputable section
-namespace Iris71.Geo.Radial.Quintic
-open Gauss MvPolynomial Koala73.Geometry Atlas71.Multi Atlas71.Physical Module Finset Flow Ruling
-open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
-open Atlas71.Lift Catalog
-open scoped Classical
-variable {g : Decoders} {s : K} {U₀ : Finset K} {h : ℕ}
-variable {r : I → K} {B₀ V : Polynomial K} {f : Decoders} {a : ℕ}
-
-/-- Price every light quintic in one chord, with the same motion index and price schedule. -/
-theorem quintic_prices (hl : 1008 ≤ h) (hu : h ≤ 5473)
-    (ch : Chord r g U₀ B₀ V f a s) (agree : ∀ z ∈ U₀, 178344 ≤ (marks r (g z)).card)
-    (he : a+h = B₀.natDegree) :
-    ∃ m ≤ h, Price5 g s U₀ h m ∧
-      ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m → HasMixedLift g s U₀ h τ C :=
-  schedule.chord (by omega) hu ch agree he
-end Iris71.Geo.Radial.Quintic
-end
-end
-
 section
 set_option maxHeartbeats 2600000
 set_option maxRecDepth 22000
@@ -836,10 +801,10 @@ variable {a h τ C : ℕ} {w : K} {U : Submodule L Source2}
 variable {A₀ B₀ : ℕ}
 open Atlas71.Crop Atlas71.Crop.Diag Koala7000.Plucker
 def principal (S D w P A B h : ℕ) : ℤ :=
-  36 * balance h S 178344 (131071+h) D w w (w/2) 0 0 A B +
-    ((A:ℤ)+1)*(B+1)*rebate S D w P (131071+h-2*h) (S*178344) 0
+  36 * balance h S 178334 (131071+h) D w w (w/2) 0 0 A B +
+    ((A:ℤ)+1)*(B+1)*rebate S D w P (131071+h-2*h) (S*178334) 0
 theorem obtain_uniform (A₀ B₀ : ℕ) (c : Chord r g t B V F a w)
-    (agree : ∀ z ∈ t, 178344 ≤ (marks r (g z)).card)
+    (agree : ∀ z ∈ t, 178334 ≤ (marks r (g z)).card)
     (he : a+h = B.natDegree) (hlift : HasMixedLift g w t h τ C)
     {S D W P : ℕ} (fit : Fits S D W P h) (hsplitC : 2*h ≤ C) :
     ∃ U, Donor D W (altitude S D W h) A₀ B₀ g w t h τ C C (principal S D W P A₀ B₀ h) U := by
@@ -852,7 +817,7 @@ theorem obtain_uniform (A₀ B₀ : ℕ) (c : Chord r g t B V F a w)
   refine ⟨impose Crt word S D W 0 0,low.trans hsplitC,le_rfl,hcap,hi,?_,?_⟩
   · have hk := fit.stop
     have hp : h < K1.p := by change h < 2130706433; omega
-    exact Diag.physical_rank_up (by omega : 0 < h) hp Dpole Crt word S 178344 (131071+h)
+    exact Diag.physical_rank_up (by omega : 0 < h) hp Dpole Crt word S 178334 (131071+h)
       D W 0 0 A₀ B₀ P fit.width fit.diameter fit.size fit.start fit.stop
   intro i ih P hP z hz u v m hm
   have hdeg : (liftPoly (g z)).natDegree ≤ 131071+h := by
@@ -916,9 +881,9 @@ def profit (p : Panel) (h : ℤ) :=
 def cost (p : Panel) (h : ℕ) := 3*(h-p.save)
 def Conditions (p : Panel) : Prop :=
   p.x.D = 88021 ∧ p.x.W = 28892 ∧
-  970 ≤ p.lo ∧ p.lo < p.top ∧ p.top ≤ 5473 ∧
+  970 ≤ p.lo ∧ p.lo < p.top ∧ p.top ≤ 5464 ∧
   2*p.J ≤ p.x.W ∧ p.x.W+2*p.J ≤ p.x.D ∧ 2*p.x.S+8*p.J ≤ p.x.W+2*p.x.D ∧
-  p.x.D*(131071+p.lo-2*p.lo) ≤ p.x.S*178344+p.x.W ∧
+  p.x.D*(131071+p.lo-2*p.lo) ≤ p.x.S*178334+p.x.W ∧
   altitude p.x.S p.x.D p.x.W p.top ≤ 6*K1.p ∧
   1000 ≤ p.slope ∧ 1000*(47284+p.lo-2*p.simple) ≤ p.slope*p.cost p.lo ∧
   p.simple ≤ p.lo ∧ 3*p.save ≤ p.lo ∧ 0 ≤ p.profit p.lo ∧ 0 ≤ p.profit p.top
@@ -1064,15 +1029,17 @@ namespace Atlas71.Physical.Mixed.Numeric
 open Koala73.Geometry Koala6971.Order2 Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 open K1_14 Atlas71.Lift Iris71.Geo.Radial.Quintic
 
-def panel0 : Panel := ⟨x88021_64486,4817,1008,1038,908,0,11912438,15959⟩
+def panel0 : Panel := ⟨x88021_64486,4817,1055,1081,908,0,11912438,15959⟩
 theorem valid0 : panel0.Ready := ⟨valid88021_64486,by decide +kernel⟩
-def panel1 : Panel := ⟨x88021_64486,4817,1008,1038,820,22,12176043,16374⟩
+def peak7114 : Panel := ⟨x88021_64486,4817,1008,1081,883,0,11673472,15386⟩
+theorem peak_valid : peak7114.Ready := ⟨valid88021_64486,by decide +kernel⟩
+def panel1 : Panel := ⟨x88021_64486,4817,1008,1081,793,42,12176043,16374⟩
 theorem valid1 : panel1.Ready := ⟨valid88021_64486,by decide +kernel⟩
-def panel2 : Panel := ⟨x88021_64486,4817,1008,1038,0,52,12559854,17484⟩
+def panel2 : Panel := ⟨x88021_64486,4817,1008,1081,0,72,12559854,17484⟩
 theorem valid2 : panel2.Ready := ⟨valid88021_64486,by decide +kernel⟩
-def panel3 : Panel := ⟨x88021_64487,4786,1039,1467,0,0,12087628,16095⟩
+def panel3 : Panel := ⟨x88021_64487,4786,1082,1512,0,0,12087628,16095⟩
 theorem valid3 : panel3.Ready := ⟨valid88021_64487,by decide +kernel⟩
-def panel4 : Panel := ⟨x88021_64504,4309,1468,5473,0,0,13747660,11070⟩
+def panel4 : Panel := ⟨x88021_64504,4309,1513,5464,0,0,13706000,10751⟩
 theorem valid4 : panel4.Ready := ⟨valid88021_64504,by decide +kernel⟩
 
 variable {r : I → K} {g f : Decoders} {t : Finset K} {w : K} {B V : Polynomial K}
@@ -1083,11 +1050,11 @@ def Panel.matches (p : Panel) (h m : ℕ) : Prop :=
 
 def bill (h m : ℕ) := 47284+h-2*m
 
-def panel (h m : ℕ) := if h ≤ 1038 then
-  if 908 ≤ m then panel0 else if 820 ≤ m then panel1 else panel2
-  else if h ≤ 1467 then panel3 else panel4
+def panel (h m : ℕ) := if h ≤ 1081 then
+  if 908 ≤ m then panel0 else if 793 ≤ m then panel1 else panel2
+  else if h ≤ 1512 then panel3 else panel4
 
-theorem selection (hl : 1008 ≤ h) (hu : h ≤ 5473) (hm : m ≤ h) :
+theorem selection (hl : 1008 ≤ h) (hu : h ≤ 5464) (hm : m ≤ h) (clear : 1082 ≤ h ∨ m < 883) :
     (panel h m).Ready ∧ (panel h m).matches h m := by
   unfold panel
   split_ifs
@@ -1098,7 +1065,7 @@ theorem selection (hl : 1008 ≤ h) (hu : h ≤ 5473) (hm : m ≤ h) :
   · exact ⟨valid4,by simp [Panel.matches,panel4];omega⟩
 
 theorem Panel.obtain_layer (ok : p.Ready) (hh : p.matches h m) (hm : m ≤ h)
-    (ch : Chord r g t B V f a w) (agree : ∀ z ∈ t, 178344 ≤ (marks r (g z)).card)
+    (ch : Chord r g t B V f a w) (agree : ∀ z ∈ t, 178334 ≤ (marks r (g z)).card)
     (he : a+h = B.natDegree)
     (lif : ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m → HasMixedLift g w t h τ C) :
     ∃ U, p.Works g w t h (bill h m) U := by
@@ -1112,16 +1079,17 @@ theorem Panel.obtain_layer (ok : p.Ready) (hh : p.matches h m) (hm : m ≤ h)
   exact obtain_uniform 3119999 276799 ch agree he hx fit (by omega)
 
 def CommonLift (g : Decoders) (w : K) (t : Finset K) (h m : ℕ) : Prop :=
+  (1082 ≤ h ∨ m < 883) ∧
   ∀ C τ : ℕ, 2*h+m ≤ C → C ≤ τ → 47284+h ≤ τ+2*m → Atlas71.Lift.HasMixedLift g w t h τ C
 
-theorem supply72 (hl : 1008 ≤ h) (hu : h ≤ 5473)
-    (ch : Chord r g t B V f a w) (agree : ∀ z ∈ t, 178344 ≤ (marks r (g z)).card)
+theorem supply72 (hl : 1082 ≤ h) (hu : h ≤ 5464)
+    (ch : Chord r g t B V f a w) (agree : ∀ z ∈ t, 178334 ≤ (marks r (g z)).card)
     (he : a+h = B.natDegree) :
     ∃ m ≤ h, (Catalog.Price5 g w t h m ∧ CommonLift g w t h m) ∧ (panel h m).Ready ∧ (panel h m).matches h m ∧
       ∃ U, (panel h m).Works g w t h (bill h m) U := by
   obtain ⟨m,hm,pr,lf⟩ := quintic_prices (by omega) hu ch agree he
-  obtain ⟨ok,hh⟩ := selection hl hu hm
-  exact ⟨m,hm,⟨pr,lf⟩,ok,hh,Panel.obtain_layer ok hh hm ch agree he lf⟩
+  obtain ⟨ok,hh⟩ := selection (by omega) hu hm (.inl hl)
+  exact ⟨m,hm,⟨pr,.inl hl,lf⟩,ok,hh,Panel.obtain_layer ok hh hm ch agree he lf⟩
 end Atlas71.Physical.Mixed.Numeric
 end
 end
@@ -1380,20 +1348,11 @@ def Picked (g : Decoders) (w : K) (t : Finset K) (h : ℕ) (p : Panel) (f k : �
     (Settlement.mkFrame p.mass p.slope i j).safe (Settlement.price k i) ∧
     ∀ z ∈ t, N.top (RingHom.ker (MvPolynomial.aeval (R:=Ω) (point g w z))) = 0
 
-theorem select0 (r : View panel0 h m) (u : panel0.Works g w t h (bill h m) U) :
-    Picked g w t h panel0 6199157 0 := by
-  have hx := r.read u
-  obtain ⟨i,j,hl,hb⟩ := bounds0 (r.meter u) (G:=(panel0.cost h*panel0.slope))
-    (by change 3*(h-0)*15959 ≤ 1000*(48*(h-0));omega)
-    hx.weights hx.left hx.right
-  exact ⟨_,_,i,j,⟨hx,hl,hb⟩,
-    Settlement.audit.safe Settlement.audited0 hl.row hl.chosen hl.adjacent,fun _ hz => r.sample hz⟩
-
 theorem select1 (r : View panel1 h m) (u : panel1.Works g w t h (bill h m) U) :
     Picked g w t h panel1 6292167 1 := by
   have hx := r.read u
   obtain ⟨i,j,hl,hb⟩ := bounds1 (r.meter u) (G:=(panel1.cost h*panel1.slope))
-    (by change 3*(h-22)*16374 ≤ 1000*(52*(h-22));omega)
+    (by change 3*(h-42)*16374 ≤ 1000*(52*(h-42));omega)
     hx.weights hx.left hx.right
   exact ⟨_,_,i,j,⟨hx,hl,hb⟩,
     Settlement.audit.safe Settlement.audited1 hl.row hl.chosen hl.adjacent,fun _ hz => r.sample hz⟩
@@ -1402,7 +1361,7 @@ theorem select2 (r : View panel2 h m) (u : panel2.Works g w t h (bill h m) U) :
     Picked g w t h panel2 6413170 2 := by
   have hx := r.read u
   obtain ⟨i,j,hl,hb⟩ := bounds2 (r.meter u) (G:=(panel2.cost h*panel2.slope))
-    (by change 3*(h-52)*17484 ≤ 1000*(53*(h-52));omega)
+    (by change 3*(h-72)*17484 ≤ 1000*(53*(h-72));omega)
     hx.weights hx.left hx.right
   exact ⟨_,_,i,j,⟨hx,hl,hb⟩,
     Settlement.audit.safe Settlement.audited2 hl.row hl.chosen hl.adjacent,fun _ hz => r.sample hz⟩
@@ -1420,7 +1379,7 @@ theorem select4 (r : View panel4 h m) (u : panel4.Works g w t h (bill h m) U) :
     Picked g w t h panel4 6199157 4 := by
   have hx := r.read u
   obtain ⟨i,j,hl,hb⟩ := bounds4 (r.meter u) (G:=(panel4.cost h*panel4.slope))
-    (by change 3*(h-0)*11070 ≤ 1000*(34*(h-0));omega)
+    (by change 3*(h-0)*10751 ≤ 1000*(34*(h-0));omega)
     hx.weights hx.left hx.right
   exact ⟨_,_,i,j,⟨hx,hl,hb⟩,
     Settlement.audit.safe Settlement.audited4 hl.row hl.chosen hl.adjacent,fun _ hz => r.sample hz⟩
@@ -1428,19 +1387,36 @@ theorem select4 (r : View panel4 h m) (u : panel4.Works g w t h (bill h m) U) :
 end View
 open View
 def Five (g : Decoders) (w : K) (t : Finset K) (h m : ℕ) :=
-  if h ≤ 1038 then
+  if h ≤ 1081 then
     if 908 ≤ m then Picked g w t h panel0 6199157 0 else
-    if 820 ≤ m then Picked g w t h panel1 6292167 1 else
+    if 793 ≤ m then Picked g w t h panel1 6292167 1 else
     Picked g w t h panel2 6413170 2
-  else if h ≤ 1467 then Picked g w t h panel3 6199157 3 else
+  else if h ≤ 1512 then Picked g w t h panel3 6199157 3 else
     Picked g w t h panel4 6199157 4
 
 open Iris71.Geo.Radial.Quintic
 variable {r : Koala73.Protocol.I → K1.K} {f : Decoders} {B V : Polynomial K1.K} {a : ℕ}
 
 /-- One lift determines both the divisor prices and the pressure window. -/
-theorem passage (hl : 1008 ≤ h) (hu : h ≤ 5473)
-    (ch : Chord r g t B V f a w) (agree : ∀ z ∈ t, 178344 ≤ (marks r (g z)).card)
+theorem passage_at (hl : 1008 ≤ h) (hu : h ≤ 5464)
+    (ch : Chord r g t B V f a w) (agree : ∀ z ∈ t, 178334 ≤ (marks r (g z)).card)
+    (he : a+h = B.natDegree) (hm : m ≤ h)
+    (lift : CommonLift g w t h m) : Five g w t h m := by
+  obtain ⟨ok,hh⟩ := selection hl hu hm lift.1
+  obtain ⟨U,u⟩ := Panel.obtain_layer ok hh hm ch agree he lift.2
+  have v : View (panel h m) h m := ⟨ok,hh,Donor.hi u⟩
+  clear ok hh
+  unfold Five
+  unfold panel at v u
+  split_ifs at v u ⊢
+  · have := lift.1; omega
+  · exact v.select1 u
+  · exact v.select2 u
+  · exact v.select3 u
+  · exact v.select4 u
+
+theorem passage (hl : 1082 ≤ h) (hu : h ≤ 5464)
+    (ch : Chord r g t B V f a w) (agree : ∀ z ∈ t, 178334 ≤ (marks r (g z)).card)
     (he : a+h = B.natDegree) :
     ∃ m ≤ h, (Catalog.Price5 g w t h m ∧ CommonLift g w t h m) ∧ Five g w t h m := by
   obtain ⟨m,hm,pr,ok,hh,U,u⟩ := supply72 hl hu ch agree he
@@ -1450,7 +1426,7 @@ theorem passage (hl : 1008 ≤ h) (hu : h ≤ 5473)
   unfold Five
   unfold panel at v u
   split_ifs at v u ⊢
-  · exact v.select0 u
+  · omega
   · exact v.select1 u
   · exact v.select2 u
   · exact v.select3 u
@@ -1470,9 +1446,9 @@ open Iris71.Certificate.Corridor Iris71.Certificate.Corridor.Auction
 open Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 open scoped Classical
 
-def band (h m : ℕ) := if h ≤ 1038 then
-    if 908 ≤ m then 0 else if 820 ≤ m then 1 else 2
-  else if h ≤ 1467 then 3 else 4
+def band (h m : ℕ) := if h ≤ 1081 then
+    if 908 ≤ m then 0 else if 793 ≤ m then 1 else 2
+  else if h ≤ 1512 then 3 else 4
 
 def advance (k : ℕ) := if k = 1 then 6292167 else if k = 2 then 6413170 else 6199157
 
@@ -1490,10 +1466,10 @@ theorem open_five (d : Five g w t h m) :
 structure Scene (g : Decoders) (w : K) (t : Finset K) (h m : ℕ)
     (N : Net Ω (Fin 5)) (rows : Layers (Dual.val (panel h m).mass)) (i j : Bin) : Prop where
   data : ∃ (r : I → K) (B V : Polynomial K) (f : Decoders) (a : ℕ),
-    Chord r g t B V f a w ∧ (∀ z ∈ t, 178344 ≤ (marks r (g z)).card) ∧ a+h=B.natDegree
+    Chord r g t B V f a w ∧ (∀ z ∈ t, 178334 ≤ (marks r (g z)).card) ∧ a+h=B.natDegree
   count : 250220000000000000 = t.card
   low : 1008 ≤ h
-  high : h ≤ 5473
+  high : h ≤ 5464
   simple : m ≤ h
   five : Catalog.Price5 g w t h m ∧ CommonLift g w t h m
   sel : Selection N ((panel h m).cost h*(panel h m).slope) ((panel h m).cost h*1000)
@@ -1507,11 +1483,11 @@ def Collected : Prop :=
 
 theorem exclude72 (hcol : Collected) (c : Chord r g t B V f a w)
     (hn : 250220000000000000 = t.card)
-    (agree : ∀ z ∈ t, 178344 ≤ (marks r (g z)).card)
-    (lo : a + 1008 ≤ B.natDegree) (hi : B.natDegree ≤ a + 5473) : False := by
+    (agree : ∀ z ∈ t, 178334 ≤ (marks r (g z)).card)
+    (lo : a + 1082 ≤ B.natDegree) (hi : B.natDegree ≤ a + 5464) : False := by
   let h := B.natDegree-a
-  have hl : 1008 ≤ h := by unfold h;omega
-  have hu : h ≤ 5473 := by unfold h;omega
+  have hl : 1082 ≤ h := by unfold h;omega
+  have hu : h ≤ 5464 := by unfold h;omega
   have he : a+h=B.natDegree := by unfold h;omega
   obtain ⟨m,hm,pr,hd⟩ := passage hl hu c agree he
   obtain ⟨hk,N,L,i,j,hw,hf,hz⟩ := open_five hd

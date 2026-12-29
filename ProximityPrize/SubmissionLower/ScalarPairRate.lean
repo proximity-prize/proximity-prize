@@ -1,8 +1,8 @@
 import ProximityPrize.SubmissionLower.BevelBill
 import ProximityPrize.SubmissionLower.BevelCouple
 import ProximityPrize.SubmissionLower.ScalarGrid
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 4000000
@@ -157,10 +157,30 @@ instance (w t j : ℕ) : Decidable (bare w t j) := by unfold bare; infer_instanc
 def testOne (a w z p y l r t j δ : ℕ) :=
   if bare w t j then Flat.testOrder 10 4 a w y l t j δ else clipped a w z p y l r t j δ
 
-def meter (a w z p y l r m e U f : ℕ) :=
+def extra (_a _w _z _p _y _l _r _t _j : ℕ) := (0:ℕ)
+
+def coupon (rare : Bool) (j : ℕ) : ℕ := if rare then (if j < 7 then 1 else 0) else 8-j
+
+def credit (rare : Bool) (l r i : ℕ) : ℕ :=
+  if rare then 16325 else if 13 ≤ l then 1441783-i else
+    if l≤12 ∧ r=1 ∧ i ≤ 1389339 then 118100-3*(i-1310710)/2 else 0
+
+theorem credit_mono {rare : Bool} {i j : ℕ} (h : i ≤ j) (l r : ℕ) :
+    credit rare l r j ≤ credit rare l r i := by
+  unfold credit
+  split_ifs <;> omega
+
+variable {rare : Bool}
+
+def checkAt (rare : Bool) (a w z p y l r m e U f j : ℕ) :=
   decide (10≤a ∧ 4≤w ∧ 1≤z ∧ r≤p ∧ l≤a+w-y ∧ 8*f≤U) &&
   Flat.hotTest (a-10) (w-4) m && hotTest (a-10) (w-4) (z-1) (p-r) m &&
-  Flat.check (fun j => testOne a w z p y l r (m-e*j) j (U-(8-j)*f)) 15
+  testOne a w z p y l r (m-e*j) j (U-coupon rare j*f)
+
+def meter (rare : Bool) (a w z p y l r m e U f : ℕ) :=
+  Flat.check (fun j =>
+    let x := extra a w z p y l r (m-e*j) j
+    checkAt rare (a+x) w z p (y+x) l r m e U f j) 15
 
 def height (a w z p y r t j : ℕ) :=
   if bare w t j then Flat.localCap 10 4 a w y t else a+w-trim a w z p y r t j
@@ -170,15 +190,14 @@ def column (w z t j : ℕ) := if bare w t j then w-4 else z
 def localRank [CharP k 2130706433] (H : Form k) (α β : k) (a w z p y d N t g h l : ℕ) :=
   finrank k ((stock k a w z p (a+w-y) d N).map (modTestC H α β (a-10) (w-4) g h l t))
 
-theorem local_fee [CharP k 2130706433] (hH : H ∈ frame k 10 4 1 r l)
-    (hu : Raw.index H=4) (h : meter a w z p Y₀ l r m e n f=true)
+theorem local_fee_at [CharP k 2130706433] (hH : H ∈ frame k 10 4 1 r l)
+    (hu : Raw.index H=4) (h : checkAt rare a w z p Y₀ l r m e n f j=true)
     (hp : Precision α β H j) (hj : j≤14) (d N : ℕ) :
-    localRank H α β a w z p Y₀ d N (m-e*j) (column w (z-1) (m-e*j) j) (column w (p-r) (m-e*j) j) (height a w z p Y₀ r (m-e*j) j-l) + (8-j)*f ≤ n := by
-  simp only [meter,Bool.and_eq_true,decide_eq_true_eq] at h
-  obtain ⟨⟨⟨⟨hb,hw,hz,hr,hl,hn⟩,ht⟩,hc⟩,hs⟩ := h
-  have he := Flat.checked hs (by omega : j < 15)
-  have hpay := Nat.mul_le_mul_right f (show 8-j≤8 by omega)
-  suffices hh : localRank H α β a w z p Y₀ d N (m-e*j) (column w (z-1) (m-e*j) j) (column w (p-r) (m-e*j) j) (height a w z p Y₀ r (m-e*j) j-l) ≤ n-(8-j)*f by omega
+    localRank H α β a w z p Y₀ d N (m-e*j) (column w (z-1) (m-e*j) j) (column w (p-r) (m-e*j) j) (height a w z p Y₀ r (m-e*j) j-l) + coupon rare j*f ≤ n := by
+  simp only [checkAt,Bool.and_eq_true,decide_eq_true_eq] at h
+  obtain ⟨⟨⟨⟨hb,hw,hz,hr,hl,hn⟩,ht⟩,hc⟩,he⟩ := h
+  have hpay := Nat.mul_le_mul_right f (show coupon rare j≤8 by unfold coupon; split_ifs <;> omega)
+  suffices hh : localRank H α β a w z p Y₀ d N (m-e*j) (column w (z-1) (m-e*j) j) (column w (p-r) (m-e*j) j) (height a w z p Y₀ r (m-e*j) j-l) ≤ n-coupon rare j*f by omega
   unfold testOne at he
   unfold column height
   by_cases h0 : bare w (m-e*j) j
@@ -224,6 +243,27 @@ theorem local_fee [CharP k 2130706433] (hH : H ∈ frame k 10 4 1 r l)
   rw [show a+w-trim a w z p Y₀ r (m-e*j) j-l =
     a-10+(w-4)-(trim a w z p Y₀ r (m-e*j) j+l-14) by omega]
   exact rebate_sound hs (fit_sound hi) (fit_sound hv) he
+
+theorem local_fee [CharP k 2130706433] (hH : H ∈ frame k 10 4 1 r l)
+    (hu : Raw.index H=4) (h : meter rare a w z p Y₀ l r m e n f=true)
+    (hp : Precision α β H j) (hj : j≤14) (d N : ℕ) :
+    let x := extra a w z p Y₀ l r (m-e*j) j
+    finrank k ((stock k a w z p (a+w-Y₀) d N).map
+      (modTestC H α β (a+x-10) (w-4) (column w (z-1) (m-e*j) j)
+        (column w (p-r) (m-e*j) j) (height (a+x) w z p (Y₀+x) r (m-e*j) j-l) (m-e*j))) +
+        coupon rare j*f ≤ n := by
+  let x := extra a w z p Y₀ l r (m-e*j) j
+  have hc : checkAt rare (a+x) w z p (Y₀+x) l r m e n f j=true :=
+    by unfold meter at h; have h₀ := Flat.checked h (by omega : j<15); exact h₀
+  have he := local_fee_at hH hu hc hp hj d N
+  have hi : stock k a w z p (a+w-Y₀) d N ≤ stock k (a+x) w z p (a+x+w-(Y₀+x)) d N := by
+    intro F hF
+    refine stock_mem.mpr fun u hu => ?_
+    obtain ⟨ht,hh⟩ := stock_mem.mp hF u hu
+    obtain ⟨h₀,h₁,h₂,h₃,h₄⟩ := tile.mp ht
+    exact ⟨tile.mpr ⟨h₀.trans (Nat.le_add_right ..),h₁,h₂,h₃,by omega⟩,hh⟩
+  unfold localRank at he
+  exact le_trans (Nat.add_le_add_right (Submodule.finrank_mono (Submodule.map_mono hi)) _) he
 
 variable {ι : Type} [Fintype ι] {pin msg : ι → k} {μ : ι → ℕ} [CharP k 2130706433]
 
@@ -277,34 +317,30 @@ def advantage (a w z p y l r N i δ : ℕ) :=
   262144*δ + volume (a-10) (w-4) (z-1) (p-r) (a+w-y-l) 131071 (N-i) <
     volume a w z p (a+w-y) 131071 N
 
-def ticket (a w z p y l r m e U f i δ : ℕ) :=
-  meter a w z p y l r m e U f && decide (
-    262144*U ≤ 262144*δ + (if 13≤l then 1441783-i else 0)*f)
+def ticket (rare : Bool) (a w z p y l r m e U f i δ : ℕ) :=
+  meter rare a w z p y l r m e U f && decide (
+    262144*U ≤ 262144*δ + credit rare l r i*f)
 
 theorem separate (hh : Raw.Atom R H) (hi : Function.Injective pin)
     (hp : ∀ i,Precision (pin i) (msg i) H (μ i)) (hc : Fintype.card ι=262144)
     (hb : H.totalDegree=10) (hu : Raw.index H=4) (ht : Clipped.endWeight H=1)
     (hr : DoubleCut.topPair H=r) (hs : topSlope H=l)
-    (hm : ticket a w z p Y₀ l r m e n f (altitude 131071 H) δ=true)
+    (hP : credit rare l r (altitude 131071 H) ≤ ∑ i,coupon rare (μ i))
+    (hm : ticket rare a w z p Y₀ l r m e n f (altitude 131071 H) δ=true)
     (hg : advantage a w z p Y₀ l r q (altitude 131071 H) δ) :
     ∃ F ∈ physical k a w w 131071 q,¬H ∣ F ∧ congruent pin msg (fun i => m-e*μ i) H F := by
   have hf : H ∈ frame k 10 4 1 r l :=
     joint_box.mpr ⟨hb.le,hu.le,ht.le,hr.le,hs.le⟩
   rw [ticket,Bool.and_eq_true,decide_eq_true_eq] at hm
-  have hP : (if 13≤l then 1441783-altitude 131071 H else 0) ≤ ∑ i,(8-μ i) := by
-    split
-    next h =>
-      have := slope_credit hi hc hp hb hu (h.trans_eq hs.symm) 131071
-      omega
-    exact Nat.zero_le _
   have h₀ : volume a w z p (a+w-Y₀) 131071 q ≤ 262144*δ +
       finrank k (reserveC pin msg (fun i => m-e*μ i) H a w z p (a+w-Y₀) 131071 q) := by
     let col₁ i := column w (z-1) (m-e*μ i) (μ i)
     let col₂ i := column w (p-r) (m-e*μ i) (μ i)
-    let col₃ i := height a w z p Y₀ r (m-e*μ i) (μ i)-l
-    let g (i : ι) := modTestC H (pin i) (msg i) (a-10) (w-4) (col₁ i) (col₂ i) (col₃ i) (m-e*μ i)
+    let dx i := extra a w z p Y₀ l r (m-e*μ i) (μ i)
+    let col₃ i := height (a+dx i) w z p (Y₀+dx i) r (m-e*μ i) (μ i)-l
+    let g (i : ι) := modTestC H (pin i) (msg i) (a+dx i-10) (w-4) (col₁ i) (col₂ i) (col₃ i) (m-e*μ i)
     let T (i : ι) := Image (pin i) (m-e*μ i) ⧸ shadowC H (pin i) (msg i)
-      (a-10) (w-4) (col₁ i) (col₂ i) (col₃ i) (m-e*μ i)
+      (a+dx i-10) (w-4) (col₁ i) (col₂ i) (col₃ i) (m-e*μ i)
     let _ : ∀ i,AddCommGroup (T i) := fun i => by unfold T;infer_instance
     let _ : ∀ i,Module k (T i) := fun i => by unfold T;infer_instance
     let S := stock k a w z p (a+w-Y₀) 131071 q
@@ -316,7 +352,7 @@ theorem separate (hh : Raw.Atom R H) (hi : Function.Injective pin)
         exact ⟨G,hg⟩)
     rw [stock_dim] at ha
     refine ha.trans (Nat.add_le_add_right ?_ _)
-    have hlocal : (∑ i,finrank k (S.map (g i))) + (∑ i,(8-μ i))*f ≤ 262144*n := by
+    have hlocal : (∑ i,finrank k (S.map (g i))) + (∑ i,coupon rare (μ i))*f ≤ 262144*n := by
       rw [sum_mul,←sum_add_distrib,←hc,←card_univ,←smul_eq_mul,←sum_const]
       refine sum_le_sum fun i _ => local_fee hf hu hm.1 (hp i) ?_ 131071 q
       have := contact_bound hh (hp i).divides

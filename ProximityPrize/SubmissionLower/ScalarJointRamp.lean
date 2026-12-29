@@ -1,7 +1,7 @@
 -- Scalar list estimates adapted from the Koala 71.00, 71.01 and 71.08 proofs.
 import ProximityPrize.SubmissionLower.ScalarJointBridge
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
@@ -147,7 +147,7 @@ theorem at_regular_list (hM : M.Regular d x) (hd : π M.D ≠ 0)
   refine ⟨hq,?_,by omega,?_,rawError_zero hw,hc.enough,fun i hi =>
     cleared_convolution hd w i hi (h i hi)⟩
   · have h' : (w.map (MvPolynomial.C (σ:=σ))).natDegree ≤ 131075 := (natDegree_map_le ..).trans hw'
-    exact (natDegree_sub_le ..).trans_lt (max_lt (hp.trans_lt hn)
+    exact (natDegree_sub_le ..).trans_lt (max_lt (hp.trans_lt (show 233408 < n by omega))
       ((natDegree_mul_le ..).trans_lt (by omega)))
   · rw [map_pow]
     exact pow_ne_zero _ hM.unit

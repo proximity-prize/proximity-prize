@@ -1,7 +1,7 @@
 -- Scalar list estimates adapted from the Koala 71.00, 71.01 and 71.08 proofs.
 import ProximityPrize.SubmissionLower.ScalarJointRamp
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
@@ -235,11 +235,19 @@ variable {T : Finset K} {j₀ : K → Coord → E} {B₀ : Box Coord} {v₀ : �
 namespace Graph
 open MvPolynomial
 
-def singlePrice (r : ListRate) (m : ℕ) := ((r.c+1:ℚ)/2)*((r.graph:ℚ)/2)^m
+def singlePrice (r : ListRate) (m : ℕ) :=
+  if m = 2 then ((r.c+1:ℚ)/2)*((r.graph:ℚ)/2)*((↑(max 64000 r.surface : ℕ):ℚ)/2)
+  else ((r.c+1:ℚ)/2)*((r.graph:ℚ)/2)^m
 
 theorem price_ge_list (hr : r.Valid b.d) (m : ℕ) : 95000/2*(64000/2:ℚ)^m ≤ singlePrice r m := by
   have hc : (95000:ℚ) ≤ r.c := by exact_mod_cast hr.bounds.2.2.2.1
   have hg : (64000:ℚ) ≤ r.graph := by exact_mod_cast hr.bounds.2.2.2.2.2.2.1
+  unfold singlePrice
+  split
+  · rename_i he
+    rw [he,pow_two,←mul_assoc]
+    have hs : (64000:ℚ) ≤ ↑(max 64000 r.surface : ℕ) := by exact_mod_cast le_max_left _ _
+    gcongr <;> first | assumption | linarith
   exact mul_le_mul (by linarith) (pow_le_pow_left₀ (by norm_num) (by linarith) _)
     (by positivity) (by positivity)
 
@@ -350,9 +358,10 @@ section
 namespace Aster71.Graph
 
 theorem price_max_list {d : ℕ} {r : ListRate} (hr : r.Valid d) :
-    ((r.c+1:ℚ)/2)*((r.graph:ℚ)/2)^2 ≤ 518600000000000/8 := by
-  have hh : (r.c+1:ℚ)*r.graph*r.graph ≤ 518600000000000 := by
+    singlePrice r 2 ≤ 518700000000000/8 := by
+  have hh : (r.c+1:ℚ)*r.graph*↑(max 64000 r.surface : ℕ) ≤ 518700000000000 := by
     exact_mod_cast hr.charges.2.2.2.1
+  simp only [singlePrice,if_true]
   linarith only [hh]
 
 end Aster71.Graph
@@ -423,12 +432,12 @@ theorem volume [CharP E 2130706433] :
   have h' : b.d ≤ r.x := hd.trans (le_trans (by decide) hx)
   have hfee : Tariff B₀ s v₀ ((G.motion d).check_list d b ι (ν Polynomial.X) n r.x) (r.wt b.d) :=
     ⟨h.first.check_list _ _ _ _ h' h.length,h.second.check_list _ _ _ _ h' h.length⟩
-  have hw : 18266 < r.x := by omega
-  have hc := h.rate.charges.2.1
-  generalize hδ : (18266:ℕ) = δ₁ at hw hc
+  have hw : 18276 < r.x := by omega
+  have hc := h.rate.charges.1.le.trans (Nat.mul_le_mul_right _ (le_max_right 64000 r.surface))
+  generalize hδ : (18276:ℕ) = δ₁ at hw hc
   have hcheck := h.jet.check_list h.regular rfl b hδ hw.le h.length
   have hs : singlePrice r 1 * ((r.wt b.d:ℚ)/2) ≤ ↑(r.x-δ₁:ℕ)*singlePrice r 2 := by
-    have h₀ : singlePrice r 2 = singlePrice r 1 * ((r.graph:ℚ)/2) := by unfold singlePrice;ring
+    have h₀ : singlePrice r 2 = singlePrice r 1 * ((↑(max 64000 r.surface : ℕ):ℚ)/2) := by norm_num [singlePrice]
     rw [h₀,mul_left_comm (↑(r.x-δ₁:ℕ):ℚ)]
     apply mul_le_mul_of_nonneg_left _ (le_trans zero_le_one (one_le_price_list h.rate 1))
     rw [←mul_div_assoc,←Nat.cast_mul]
@@ -439,7 +448,7 @@ theorem volume [CharP E 2130706433] :
     (fun z hz => Ideal.mem_sup_right (hcheck _ hz)) (by omega) hs
 
 theorem count [CharP E 2130706433] :
-    (T.card:ℚ) ≤ 518600000000000/8 * coeff (B₀.chart E) (Ideal.span {R}) 3 * 6 := by
+    (T.card:ℚ) ≤ 518700000000000/8 * coeff (B₀.chart E) (Ideal.span {R}) 3 * 6 := by
   apply le_trans (cap_points (d:=3) (by simp) h.sites h.volume)
   rw [show Nat.factorial 3 = 6 by decide,Nat.cast_ofNat]
   exact mul_le_mul_of_nonneg_right
@@ -497,7 +506,7 @@ theorem regular_count_list [CharP E 2130706433]
     (hshort : ListShortEq k G.law)
     (h₁ : firstCost s v₀ ≤ e)
     (h₂ : G.a ≠ 0 → 3 ≤ v₀ → secondCost s v₀ ≤ e) :
-    (T.card:ℚ) ≤ 518600000000000*e := by
+    (T.card:ℚ) ≤ 518700000000000*e := by
   rcases T.eq_empty_or_nonempty with ht|⟨z,hz⟩
   · have h₀ : (v₀:ℚ) ≤ s := by exact_mod_cast hb.wide
     have hn : 0 ≤ e := le_trans (by

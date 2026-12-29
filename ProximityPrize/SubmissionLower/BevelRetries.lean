@@ -46,10 +46,10 @@ variable {δ : ℕ}
 local notation "jets" => fieldJet E ρ fam
 open Tests
 theorem tall_cost (h : Rich fam jets R H n) (g : Inlet ρ fam R E)
-    (hh : (H.totalDegree+Raw.index H)*178344 ≤ altitude d H)
+    (hh : (H.totalDegree+Raw.index H)*178334 ≤ altitude d H)
     (hd : d ≤ 132078) (ht : Fits fam d) :
     (n:ℚ) < Layers.slice H.totalDegree (Raw.index H)
-      (247+H.totalDegree) (106+Raw.index H) := by
+      (251+H.totalDegree) (109+Raw.index H) := by
   obtain ⟨P₀,hs,h₀⟩ := new_seed (E:=E) ρ fam (fun {_} hz => g.small _ hz) g.seed.count
   obtain ⟨G,hb,hn,t,hg,ha⟩ := remove_tall h.toAtom hh hs.ne
     ((altitude_mono hd P₀).trans_lt hs.height) h₀
@@ -85,7 +85,7 @@ theorem grid_cost (h : Rich fam jets R H n) (g : Inlet ρ fam R E)
 theorem grid_reject (g : Inlet ρ fam R E) (h : Rich fam jets R H n)
     (hh : GridCertificate d H.totalDegree (Raw.index H) n)
     (hd : d ≤ 132078) (hf : Fits fam d) : False := by
-  by_cases he : (H.totalDegree+Raw.index H)*178344 ≤ altitude d H
+  by_cases he : (H.totalDegree+Raw.index H)*178334 ≤ altitude d H
   · exact hh.tall.sound.not_ge (tall_cost h g he hd hf).le
   have hs := Aster71.Bevel.slope_range H
   rcases hh.supply (altitude d H) (altitude_degree d h.prime.ne_zero) (le_of_not_ge he)
@@ -130,7 +130,10 @@ theorem lowGrid_bound (src : Inlet ρ fam R E) (h : Rich fam jets R H n)
 
 theorem beyond_four (src : Source ρ fam R E) (fit : Fits fam 132078)
     (h : Rich fam jets R H (primary.price (Raw.index H)))
-    (pick : ShortPick fam jets R H) (hg : garden H.totalDegree (Raw.index H)) :
+    (pick : ShortPick fam jets R H)
+    (noHigh : ∀ {S₀ Q : Form k}, Seed fam jets S₀ → Rich fam jets S₀ Q (primary.price (Raw.index Q)) →
+      5 ≤ Raw.index Q → Raw.index Q ≤ 12 → Q.totalDegree ≤ broad.limit (Raw.index Q) → False)
+    (hg : garden H.totalDegree (Raw.index H)) :
     5 ≤ Raw.index H := by
   by_contra! hs
   have hb := hg
@@ -140,8 +143,8 @@ theorem beyond_four (src : Source ρ fam R E) (fit : Fits fam 132078)
   · apply reject_gardenDirect src fit h pick
     rw [hu]
     exact garden_three (by omega) (by omega)
-  · refine reject_gardenFour src fit h pick (fun hG hg' =>
-      lowGrid_bound ⟨src.seed,fit,src.table⟩ hG hg') ?_
+  · refine reject_gardenFour src fit h pick (fun hr0 hG hg' =>
+      lowGrid_bound ⟨hr0,fit,src.table⟩ hG hg') noHigh ?_
     rw [hu]
     exact garden_four (by omega) (by omega)
 

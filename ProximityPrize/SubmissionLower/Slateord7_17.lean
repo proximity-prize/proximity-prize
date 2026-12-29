@@ -1,6 +1,8 @@
--- SpotReserve
 import ProximityPrize.SubmissionLower.BevelShadow
 import ProximityPrize.SubmissionLower.Arc024
+set_option Elab.async false
+set_option linter.all false
+-- SpotReserve
 set_option linter.all false
 set_option Elab.async false
 set_option autoImplicit false
@@ -31,8 +33,8 @@ variable {μ : ι → ℕ}
 def quota (b _s M : ℕ) : ℕ :=
   if b≤7 then
     let v := M-(if M≤7 then 1 else 2)
-    v*178344+(v-(b-2))*83800+2*131071
-  else if M≤7 then (M-1)*178344+2*131071
+    v*178334+(v-(b-2))*83810+2*131071
+  else if M≤7 then (M-1)*178334+2*131071
   else if M=8 ∧ b≤10 then 1441783
   else 0
 

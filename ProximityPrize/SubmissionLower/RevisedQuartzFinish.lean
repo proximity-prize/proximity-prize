@@ -1,9 +1,7 @@
 import ProximityPrize.SubmissionLower.RevisedSky083
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
-set_option backward.isDefEq.respectTransparency false
-
 /- QuartzQuartic -/
 section
 set_option maxHeartbeats 1250000

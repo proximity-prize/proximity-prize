@@ -22,8 +22,8 @@ variable {E J : Type} [Field E]
 
 variable {s : ℚ} {l : ℕ}
 
-def FastvRate (_ : ℕ) := 165
-def FastsRate (_ _ : ℕ) := 388
+def FastvRate (_ : ℕ) := 169
+def FastsRate (_ _ : ℕ) := 394
 
 def FastcostH (b u : ℕ) (s : ℚ) : ℚ :=
   let v : ℚ := FastvRate u
@@ -40,7 +40,7 @@ structure FastGauge (B : Box Coord) (b u l : ℕ) (s : ℚ) : Prop extends Room 
   hor : (B.a:ℚ)*20 = l*s
   vert : B.b = l*FastvRate u
   low : 3 ≤ u
-  high : b ≤ 247
+  high : b ≤ 251
 
 namespace FastGauge
 variable (h : FastGauge B b u l s)
@@ -64,16 +64,16 @@ theorem mixed_eq (a w : ℕ) : charge B l b u a w = FastcostM b u s a w := by
 
 end FastGauge
 
-theorem Fastgauge {j : ℕ} (hu : 3 ≤ u) (hb : b ≤ 247)
-    (hv : 33*(FastvRate u:ℚ) ≤ s) (hs : 7760 ≤ s)
-    (hl : 1 ≤ l) (hl' : l ≤ 247) (he : l*s = j) :
+theorem Fastgauge {j : ℕ} (hu : 3 ≤ u) (hb : b ≤ 251)
+    (hv : 33*(FastvRate u:ℚ) ≤ s) (hs : 7880 ≤ s)
+    (hl : 1 ≤ l) (hl' : l ≤ 251) (he : l*s = j) :
     ∃ B : Box Coord,∃ l, FastGauge B b u l s := by
   have h₁ : 33*(l*FastvRate u) ≤ j := by
     have hh := mul_le_mul_of_nonneg_left hv (Nat.cast_nonneg l)
     exact_mod_cast (show 33*((l:ℚ)*FastvRate u) ≤ (j:ℚ) by linarith only [hh,he])
-  have h₂ : 7760*l ≤ j := by
+  have h₂ : 7880*l ≤ j := by
     have hh := mul_le_mul_of_nonneg_left hs (Nat.cast_nonneg l)
-    exact_mod_cast (show 7760*(l:ℚ) ≤ (j:ℚ) by linarith only [hh,he])
+    exact_mod_cast (show 7880*(l:ℚ) ≤ (j:ℚ) by linarith only [hh,he])
   have hv' : 0 < FastvRate u := by unfold FastvRate;omega
   have hp : 0 < l*FastvRate u := by positivity
   have hm : 120*l*FastvRate u < 6*j := by rw [mul_assoc];omega
@@ -143,12 +143,12 @@ variable {L₀ : ℕ}
 
 structure FastGate (a w b u r t z n m L₀ : ℕ) (s f κ ε τ σ : ℚ) : Prop where
   first : 33*(FastvRate u:ℚ) ≤ s
-  second : 7760 ≤ s
+  second : 7880 ≤ s
   pos : 0 < FastcostH b u s
   cap : FastcostM b u s b u ≤ κ
   horizontal : ((a+3:ℕ):ℚ)*20 ≤ τ*s
   vertical : ((w+3:ℕ):ℚ) ≤ τ*FastvRate u
-  margin : 117445*FastcostM b u s (a+3) (w+3)*τ*min (density f n+κ/2) (2*density f n+κ/6) ≤ ε^2*f
+  margin : 117485*FastcostM b u s (a+3) (w+3)*τ*min (density f n+κ/2) (2*density f n+κ/6) ≤ ε^2*f
   valid : Valid (FastcostH b u s) (FastcostM b u s b u) (FastcostM b u s r t)
     (FastcostM b u s (a+3) (w+3) + ε + z*FastcostM b u s r t) (density f n)
     (depthBound a r z L₀) m (occupancy a w b u r t z a) κ σ
@@ -178,8 +178,8 @@ theorem blend (h₁ : FastGate a w l u r t z n m L₀ s₁ f κ ε τ σ)
 variable (h : FastGate a w b u r t z n m L₀ s f κ ε τ σ)
 include h
 
-theorem gauge_for {j : ℕ} (hu : 3 ≤ u) (hb : b ≤ 247)
-    (hl : 1 ≤ l) (hl' : l ≤ 247) (he : l*s = j) :
+theorem gauge_for {j : ℕ} (hu : 3 ≤ u) (hb : b ≤ 251)
+    (hl : 1 ≤ l) (hl' : l ≤ 251) (he : l*s = j) :
     ∃ B : Box Coord,∃ l, FastGauge B b u l s := by
   exact Fastgauge hu hb h.first h.second hl hl' he
 
@@ -222,7 +222,7 @@ theorem FastLicensed.between {s₁ s₂ : ℕ} (hl₀ : 0 < l)
     (h₁ : FastGate a w l u r t z n v l (s₁:ℚ) f κ ε τ σ)
     (h₂ : FastGate a w v u r t z n v l (s₂:ℚ) f κ ε τ σ)
     (hε : 0 < ε) (hτ : 0 ≤ τ)
-    (hu : 3 ≤ u) (hc : v ≤ 247) (hl : l ≤ b) (hv : b ≤ v) :
+    (hu : 3 ≤ u) (hc : v ≤ 251) (hl : l ≤ b) (hv : b ≤ v) :
     FastLicensed a w b u r t z n f σ := by
   obtain ⟨p,q,i,j,hp,hq,hs,hb,hi,hi',he⟩ := bracket (s₁:=s₁) (s₂:=s₂) hl hv hc
   have hh := FastGate.blend h₁ h₂ hp hq hs hb rfl
@@ -274,7 +274,7 @@ theorem FastLicensed.deny (h : FastLicensed a w b u r t z n f σ)
     (hX : ∀ x ∈ S,eval (y x) H = 0)
     (hc : ∀ {B : Box Coord} {l : ℕ} {s : ℚ}, FastGauge B b u l s →
       ∀ e : J → ℕ, (∀ x ∈ S,H ∈ thick (y x) (e x)) → 0 < ∑ x ∈ S,e x →
-        B.Scene H S y e (f/(l:ℚ)^2) (117445/(l:ℚ))) : False := by
+        B.Scene H S y e (f/(l:ℚ)^2) (117485/(l:ℚ))) : False := by
   obtain ⟨B,l,m,L₀,s,κ,ε,τ,hm,hl₀,hb₀,hε,hτ,hg,ha'⟩ := h
   choose e he using fun x => Exact.of_ne (y x) hH.prime.ne_zero
   have hv (x) (hx : x ∈ S) : 0 < e x := (he x).vanishes.mp (hX x hx)

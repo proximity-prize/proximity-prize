@@ -1,7 +1,7 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.RevisedNorth054
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
@@ -211,8 +211,8 @@ theorem size41 (C w n : ℕ) :
       ring
     _ = _ := by rw [sum_add_distrib,← sum_mul,← sum_mul,← mul_sum,← mul_sum,h₁,h₂]
 theorem Station.cubic_bill (A : Station 2 2 e) (D h : ℕ) :
-    A.bill 41 (27*e) D h 23 6 ≤
-      192*(27*e+1) + 252*e + (if A.slope ≠ true then 7569*e+285 else 0) := by
+    A.bill 41 (27*e+(47000000000-e)) D h 23 6 ≤
+      192*(27*e+(47000000000-e)+1) + 252*e + (if A.slope ≠ true then 7569*e+285*(47000000000-e)+285 else 0) := by
   refine (A.bill_le ..).trans ?_
   cases hs : A.slope
   · have h₀ : A.fee₀ 41 23 6 = 477 := by
@@ -230,27 +230,31 @@ theorem Station.cubic_bill (A : Station 2 2 e) (D h : ℕ) :
       simp only [fee₁,orders,extra,width,charge,power,hs,ite_true]
       decide
     rw [h₀,h₁,ite_eq_right (by decide),add_zero]
-theorem cubic_slack {e b D f : ℕ} (he : 42614129160 ≤ e) (hb : 953 ≤ b)
+theorem cubic_slack {e b D f : ℕ} (he : 32000000000 ≤ e) (hb : 1008 ≤ b)
     (hd : D ≤ 131071 + b) (hf : f ≤ 262144) :
-    262144*(192*(27*e+1)+252*e) + f*(7569*e+285) +
-      (Pole.size 41 (27*e) 1 b + Pole.size 41 (27*e) p b) + (27*e+1)*(D*861) <
-      (27*e+1)*(42*(41*b+41*b+(178344*23+f*6))) := by
+    262144*(192*(27*e+(47000000000-e)+1)+252*e) + f*(7569*e+285*(47000000000-e)+285) +
+      (Pole.size 41 (27*e+(47000000000-e)) 1 b + Pole.size 41 (27*e+(47000000000-e)) p b) + (27*e+(47000000000-e)+1)*(D*861) <
+      (27*e+(47000000000-e)+1)*(42*(41*b+41*b+(178334*23+f*6))) := by
   rw [size41,size41]
   unfold Soft.Twist.p
   have hde := Nat.mul_le_mul_right e hd
   have hfe := Nat.mul_le_mul_right e hf
-  have hbe := Nat.mul_le_mul_left (b-953) he
+  have hbe := Nat.mul_le_mul_left (b-1008) he
   rw [Nat.mul_sub_right_distrib,Nat.mul_sub_right_distrib] at hbe
-  have hm₁ := Nat.mul_le_mul_right 42614129160 hb
+  have hm₁ := Nat.mul_le_mul_right 32000000000 hb
   have hm₂ := Nat.mul_le_mul_right e hb
-  have hprod : b*42614129160 + 953*e ≤ b*e + 953*42614129160 := by omega
-  linarith only [hd,hde,hf,hfe,hprod,he,hb]
-def budgetHeight (b f : ℕ) := 41*b+41*b+(178344*23+f*6)
-theorem cubic_budget (A : I → Station 2 2 e) {b D : ℕ} (he : 42614129160 ≤ e)
-    (hb : 953 ≤ b) (hd : D ≤ 131071 + b) :
-    (∑ i, (A i).bill 41 (27*e) D (budgetHeight b (residue A)) 23 6) +
-      (Pole.size 41 (27*e) 1 b + Pole.size 41 (27*e) p b) <
-      finrank L (Series 41 (27*e) D (budgetHeight b (residue A))) := by
+  have hprod : b*32000000000 + 1008*e ≤ b*e + 1008*32000000000 := by omega
+  have ht : 47000000000 ≤ e+(47000000000-e) := by omega
+  have hdt := Nat.mul_le_mul_right (47000000000-e) hd
+  have hft := Nat.mul_le_mul_right (47000000000-e) hf
+  have hbt := Nat.mul_le_mul_right (47000000000-e) hb
+  linarith only [hd,hde,hf,hfe,hprod,he,hb,ht,hdt,hft,hbt,Nat.zero_le (47000000000-e)]
+def budgetHeight (b f : ℕ) := 41*b+41*b+(178334*23+f*6)
+theorem cubic_budget (A : I → Station 2 2 e) {b D : ℕ} (he : 32000000000 ≤ e)
+    (hb : 1008 ≤ b) (hd : D ≤ 131071 + b) :
+    (∑ i, (A i).bill 41 (27*e+(47000000000-e)) D (budgetHeight b (residue A)) 23 6) +
+      (Pole.size 41 (27*e+(47000000000-e)) 1 b + Pole.size 41 (27*e+(47000000000-e)) p b) <
+      finrank L (Series 41 (27*e+(47000000000-e)) D (budgetHeight b (residue A))) := by
   have hw : residue A ≤ 262144 := by
     unfold residue
     exact (card_filter_le _ _).trans (by rw [card_univ,IRSProfile.card_index])
@@ -280,13 +284,13 @@ variable {r : I → K} {g F : Decoders} {t Γ : Finset K} {B V : Polynomial K} {
 open Sheet
 variable {e : ℕ}
 theorem Input.cubic_station (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
-    (A : I → Station 2 2 e) (he : 42614129160 ≤ e)
+    (A : I → Station 2 2 e) (he : 32000000000 ≤ e)
     (hx : ∀ i, (A i).x = anchor i) (hy : ∀ i, (A i).y = symbol r i)
     (hw : ∀ z ∈ Γ, ∀ i, (A i).covers (liftPoly (g z)) (algebraMap K L z)) :
-    Γ.card ≤ 9639*e+41 := by
+    Γ.card ≤ 9639*e+357*(47000000000-e)+41 := by
   have hinj : Function.Injective (fun i => (A i).x) := by
     exact (fun i j hij => anch_injective ((hx i).symm.trans (hij.trans (hx j))))
-  have hb : 953 ≤ B.natDegree := by
+  have hb : 1008 ≤ B.natDegree := by
     have := h.lower
     omega
   obtain ⟨P,R,hP,hR,hpr,hu,hv,hz⟩ := posts h
@@ -294,8 +298,8 @@ theorem Input.cubic_station (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
   have hr : avoids R A := fun i => by rw [hx]; exact hv i
   let D := 131071 + B.natDegree - a
   let L₀ := budgetHeight B.natDegree (residue A)
-  obtain ⟨H,hn,h₀,h₁,h₂,h₃,hh⟩ := interpolation_poles P R A hinj hp hr hpr 41 (27*e) D 23 6
-    178344 L₀ (by rw [hP,hR]; exact le_rfl)
+  obtain ⟨H,hn,h₀,h₁,h₂,h₃,hh⟩ := interpolation_poles P R A hinj hp hr hpr 41 (27*e+(47000000000-e)) D 23 6
+    178334 L₀ (by rw [hP,hR]; exact le_rfl)
     (by rw [hP,hR]; exact cubic_budget A he hb (Nat.sub_le ..))
   have he' : ∀ z ∈ Γ, eval (Curve.scalarPoint g z) H = 0 := by
     intro z hz'
@@ -439,8 +443,8 @@ theorem entries_low_ne (hn : H ≠ 0) (hm : degreeOf 3 H = 0) (he : seedDegree H
 theorem weak_law (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (hn : H ≠ 0) (hv : degreeOf 1 H ≤ 1) (hm : degreeOf 3 H = 0)
     (hx : jetDegree H ≤ 3) (hl : degreeOf 0 (pderiv 1 H) ≤ 1)
-    (he : seedDegree H ≤ E) (hE : 42614129160 ≤ E)
-    (hc : Counts g Γ H) : Γ.card ≤ 9639*E+41 := by
+    (he : seedDegree H ≤ E) (hE : 32000000000 ≤ E)
+    (hc : Counts g Γ H) : Γ.card ≤ 9639*E+357*(47000000000-E)+41 := by
   let f (z : Γ) := liftPoly (g z)
   let l (z : Γ) := algebraMap K L z
   have ht (i : I) : Six.Allowed f l (anchor i) (symbol r i) E := by
@@ -451,8 +455,8 @@ theorem weak_law (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
   exact h.cubic_station hΓ A hE hx hy fun z hz i => hw i ⟨z,hz⟩
 theorem raw_weak (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (hn : P ≠ 0) (hv : degreeOf 1 P ≤ 1) (hx : jdeg P ≤ 3) (ht : Thin P)
-    (he : degreeOf 3 P ≤ E) (hE : 42614129160 ≤ E)
-    (hf : Solves (raw g) Γ P) : Γ.card ≤ 9639*E+41 :=
+    (he : degreeOf 3 P ≤ E) (hE : 32000000000 ≤ E)
+    (hf : Solves (raw g) Γ P) : Γ.card ≤ 9639*E+357*(47000000000-E)+41 :=
   weak_law h hΓ (place_ne hn) ((place_deg₁ P).trans hv) (place_deg₃ P)
     ((place_jdeg P).trans hx) (place_slope ht) ((place_seed P).trans he) hE (place_count hf)
 end Pressure
@@ -536,7 +540,7 @@ theorem Transfer.weakPrices (ht : Transfer J f g t) (h : Input r g t B V F a w)
     (hb.out_seed ht.degreeB ht.degreeF ht.degreeG _ P).trans
       ((Nat.add_le_add_left hu _).trans he)
   exact raw_weak h hs (hb.lift_ne hn le_rfl) ((hc.slope _ P).trans hv.le)
-    ((hc.jet _ P).trans hu) (hc.thin _ (thin_of hv.le hl)) hd hE (ht.back hs hf)
+    ((hc.jet _ P).trans hu) (hc.thin _ (thin_of hv.le hl)) hd (by omega) (ht.back hs hf)
 end Pressure
 end Quartz72
 end
@@ -711,7 +715,7 @@ theorem bank_transfer (h : Input r g t B V F a w) (ho : Output B V F g f w t) :
 theorem cubic_bound (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (hE : 42614129160 ≤ E) (hn : H ≠ 0) (hm : degreeOf 2 H < p)
     (hx : jetDegree H ≤ 3) (hv : degreeOf 1 H ≤ 1) (he : seedDegree H + 7 ≤ E)
-    (hc : Counts g Γ H) : Γ.card ≤ 9650*E := by
+    (hc : Counts g Γ H) : Γ.card ≤ 9650*E+357*(47000000000-E) := by
   obtain ⟨f,hf⟩ := output_exists h
   have ht := bank_transfer h hf
   obtain ⟨P,hp,hu,hv,hz,hP⟩ := raw_law hn hm hx hv le_rfl hc
@@ -741,12 +745,12 @@ variable {r : I → K} {g F : Decoders} {t Γ : Finset K} {B V : Polynomial K} {
 theorem Input.general_cubic (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     {H : Law} {E : ℕ} (hE : 42614129160 ≤ E) (hn : H ≠ 0) (hm : degreeOf 2 H < p)
     (hx : jetDegree H ≤ 3) (hv : degreeOf 1 H ≤ 1) (he : seedDegree H + 7 ≤ E)
-    (hc : Counts g Γ H) : Γ.card ≤ 9650*E :=
+    (hc : Counts g Γ H) : Γ.card ≤ 9650*E+357*(47000000000-E) :=
   Pressure.cubic_bound h hΓ hE hn hm hx hv he hc
 theorem Input.general_cubic20 (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     {H : Law} (hn : H ≠ 0) (hx : jetDegree H ≤ 3) (hv : degreeOf 1 H ≤ 1)
     (ha : degreeOf 2 H ≤ 30000) (hb : degreeOf 3 H ≤ 20)
-    (hc : Counts g Γ H) : Γ.card ≤ 412*10^12 := by
+    (hc : Counts g Γ H) : Γ.card ≤ 413*10^12 := by
   refine (h.general_cubic hΓ (E := 42614158667) (by decide) hn
     (ha.trans_lt (by decide)) hx hv ?_ hc).trans (by decide)
   unfold seedDegree Soft.Twist.p

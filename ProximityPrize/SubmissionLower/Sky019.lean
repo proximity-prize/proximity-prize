@@ -647,8 +647,6 @@ theorem Price.pressure (h : Price z (val u) (val ρ) (val top))
     ((over_le _ _).trans (times_le _ _)).trans (mul_le_mul_of_nonneg_right hl (val_nn _))
   apply le_of_mul_le_mul_right _ (val_pos hy)
   linarith only [mul_le_mul_of_nonneg_right hr hz.samples,mul_le_mul_of_nonneg_left hu hz.degree]
-def perDegree (l u b top : ℕ) : ℕ :=
-  max («over» l top) («over» (times l u) (b-l/2))
 def Score.direct (s : Score) (P : Phase) (f : Family) (l u b top ρ q : ℕ) : Bool :=
   let g := perDegree l u b top
   s.pass f g (max (g/2+u) (times P.s q)) (g/2+times ρ u) q
