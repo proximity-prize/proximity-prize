@@ -1,3 +1,4 @@
+-- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.LegacyPart030
 import Mathlib.Algebra.Polynomial.HasseDeriv
 import Mathlib.Algebra.Polynomial.Div
@@ -6,11 +7,8 @@ import Mathlib.Algebra.MvPolynomial.Eval
 import Mathlib.RingTheory.Localization.FractionRing
 import Mathlib.LinearAlgebra.Span.Basic
 import Mathlib.RingTheory.Valuation.Basic
-
 set_option linter.all false
 set_option Elab.async false
-
--- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 section
 set_option autoImplicit false
 namespace Koala7014.ShiftedBasis

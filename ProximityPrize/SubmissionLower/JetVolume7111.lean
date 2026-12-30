@@ -23,7 +23,6 @@ import Mathlib.RingTheory.Localization.FractionRing
 
 set_option linter.all false
 set_option Elab.async false
-
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 10000
@@ -355,47 +354,23 @@ namespace Third
 variable {s x y : ℚ}
 
 /-- The coefficient obtained with a one-third truncation penalty. -/
-def factor (s : ℚ) : ℚ := (1-s)*(89/10-26/5*s-21/10*s^2+43/10*s^3-6/5*s^4)
-/-- The variable pivot lowers the common price across all intermediate angles. -/
-theorem factor_nonneg (hs : 0 ≤ s) (ht : s ≤ 1) : 0 ≤ factor s := by
-  have he : factor s = 89/10*s^0*(1-s)^5 + 152/5*s^1*(1-s)^4 +
-      357/10*s^2*(1-s)^3 + 201/10*s^3*(1-s)^2 +
-      47/10*s^4*(1-s)^1 := by
-    unfold factor
-    ring
-  rw [he]
-  have hw := sub_nonneg.mpr ht
-  positivity
-private def pivot (s : ℚ) := s+(120+200*s+30*s^2-49*s^3)/1000*s*(1-s)
+def factor (s : ℚ) : ℚ := (1-s)*(89/10-26/5*s+s^2)
+private def pivot (s : ℚ) := s+3/10*s*(1-s)
 private def far (x s : ℚ) := 89/10*(1-x)^2 + 5*x*(1-x) + 2*(x^2-s^2)
 private def near (x s : ℚ) := 2640*s*(89/10)*(1-x)^2 + (20000-7920*s)*(x^2-s^2)
 private def scale (s : ℚ) := 2640*s-1089*s^2
 
 private theorem pivot_bounds (hs : 0 ≤ s) (ht : s ≤ 1) :
     s ≤ pivot s ∧ pivot s ≤ 1 := by
-  have hw := sub_nonneg.mpr ht
-  have hp : 0 ≤ (120+200*s+30*s^2-49*s^3)/1000 := by
-    rw [show (120+200*s+30*s^2-49*s^3)/1000 = 3/25*s^0*(1-s)^3 + 14/25*s^1*(1-s)^2 +
-      79/100*s^2*(1-s)^1 + 301/1000*s^3*(1-s)^0 by ring]
-    positivity
-  have hp' : 0 ≤ 1-(120+200*s+30*s^2-49*s^3)/1000 := by
-    rw [show 1-(120+200*s+30*s^2-49*s^3)/1000 = 22/25*s^0*(1-s)^3 + 61/25*s^1*(1-s)^2 +
-      221/100*s^2*(1-s)^1 + 699/1000*s^3*(1-s)^0 by ring]
-    positivity
   unfold pivot
   constructor
-  · exact le_add_of_nonneg_right (by positivity)
-  · have hu := mul_le_mul (sub_nonneg.mp hp') ht hs (show (0:ℚ) ≤ 1 by norm_num)
-    linarith only [mul_le_mul_of_nonneg_right hu hw]
+  · exact le_add_of_nonneg_right (by have := sub_nonneg.mpr ht; positivity)
+  · nlinarith only [ht, sq_nonneg (1-s)]
 
 private theorem far_pivot (hs : 0 ≤ s) (ht : s ≤ 1) :
     far (pivot s) s ≤ factor s := by
   have h : factor s - far (pivot s) s =
-      59/250*s^1*(1-s)^9 + 2647/3125*s^2*(1-s)^8 +
-      4522/3125*s^3*(1-s)^7 + 12087/6250*s^4*(1-s)^6 +
-      30401/15625*s^5*(1-s)^5 + 532801/500000*s^6*(1-s)^4 +
-      121639/500000*s^7*(1-s)^3 + 122541/10000000*s^8*(1-s)^2 +
-      1/1000*s^9*(1-s)^1 := by
+      127/50*s*(1-s)^3 + 2009/1000*s^2*(1-s)^2 := by
     unfold factor far pivot
     ring
   apply sub_nonneg.mp
@@ -406,12 +381,7 @@ private theorem far_pivot (hs : 0 ≤ s) (ht : s ≤ 1) :
 private theorem near_pivot (hs : 0 ≤ s) (ht : s ≤ 1) :
     near (pivot s) s ≤ scale s * factor s := by
   have h : scale s * factor s - near (pivot s) s =
-      31347/50*s^2*(1-s)^12 + 4723757/1250*s^3*(1-s)^11 +
-      6512039/625*s^4*(1-s)^10 + 23733753/1250*s^5*(1-s)^9 +
-      85426693/3125*s^6*(1-s)^8 + 193579251/6250*s^7*(1-s)^7 +
-      153278809/6250*s^8*(1-s)^6 + 1476569173/125000*s^9*(1-s)^5 +
-      350727939/125000*s^10*(1-s)^4 + 18655799/125000*s^11*(1-s)^3 +
-      606353/125000*s^12*(1-s)^2 + 877/50*s^13*(1-s)^1 := by
+      747/2*s^2*(1-s)^3 + 2559/25*s^3*(1-s)^2 + 417/10*s^4*(1-s) := by
     unfold scale factor near pivot
     ring
   apply sub_nonneg.mp
@@ -422,9 +392,7 @@ private theorem near_pivot (hs : 0 ≤ s) (ht : s ≤ 1) :
 private theorem near_left (hs : 0 ≤ s) (ht : s ≤ 1) :
     near s s ≤ scale s * factor s := by
   have h : scale s * factor s - near s s =
-      759/10*s^2*(1-s)^5 + 2112/5*s^3*(1-s)^4 +
-      144507/10*s^4*(1-s)^3 + 200871/10*s^5*(1-s)^2 +
-      72897/10*s^6*(1-s)^1 := by
+      759/10*s^2*(1-s)^3 + 42273/5*s^3*(1-s)^2 + 72897/10*s^4*(1-s) := by
     unfold scale factor near
     ring
   apply sub_nonneg.mp
