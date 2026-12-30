@@ -909,9 +909,9 @@ noncomputable def primaryDepth {u₀ u₁:I->K} {q:ℕ} (f:Model u₀ u₁ q) (i
 noncomputable def missDepth {u₀ u₁:I->K} {q:ℕ} (f:Model u₀ u₁ q) (i:I):ℕ:=
  (if i∈regular f then 378 else 0)+(if i∈extra f then 3648 else 0)
 theorem uf1 (nr n₀ n₁ n₃ E N:ℕ) (part:n₀+n₁+n₃+nr+E=2097152):
-  ((2*(8514*1476740+378*nr+1996*n₃+3648*N)-1:ℕ):ℤ) =
+  ((2*(8514*1476660+378*nr+1996*n₃+3648*N)-1:ℕ):ℤ) =
    affineWeight n₀ n₁ n₃ E N:=by
- have po:1<=2*(8514*1476740+378*nr+1996*n₃+3648*N):=by omega
+ have po:1<=2*(8514*1476660+378*nr+1996*n₃+3648*N):=by omega
  zify [po];unfold affineWeight;omega
 theorem ugs {u₀ u₁:I->K} {q:ℕ} (f:Model u₀ u₁ q)
   (Az:Finset I) (many:A<=Az.card) (forced:three f ⊆ Az):
@@ -932,40 +932,40 @@ theorem ugs {u₀ u₁:I->K} {q:ℕ} (f:Model u₀ u₁ q)
  have hsum (S:Finset I) (c:ℕ):(∑ i:I,if i∈S then c else 0)=S.card*c:=by
   rw[Finset.sum_ite_mem,Finset.univ_inter,Finset.sum_const,smul_eq_mul]
  simp only[split,Finset.sum_add_distrib,hsum]
- unfold weight;have hA:A=1476740:=rfl;rw[hA] at many ⊢
- exact (fun a r t e (ha:1476740<=a)=>
-  (by omega:2*(8514*1476740+378*r+1996*t+3648*e)-1 <
+ unfold weight;have hA:A=1476660:=rfl;rw[hA] at many ⊢
+ exact (fun a r t e (ha:1476660<=a)=>
+  (by omega:2*(8514*1476660+378*r+1996*t+3648*e)-1 <
    a*(2*8514)+r*(2*378)+t*(2*1996)+e*(2*3648)))
   Az.card (regular f).card (three f).card (extra f).card many
 theorem order_at (k r t e l:ℕ) (hk:k<=3)
   (eq:resultantOrder (8514+r+t+e) k 4352<=l+2*r):
   (2*8514:ℤ)+2*(t:ℤ)+2*(e:ℤ)+4352*(2*(k:ℤ)-1)<=(l:ℤ):=by
  interval_cases k<;>simp[resultantOrder] at eq<;>omega
-theorem ugl (w wf nr nt ne u73:ℕ) (h1:wf<=5669469) (h2:7296*ne+u73<=450000000 /\ nt<=95315)
-  (h3:w+2*378*nr<=2*(8514*1476740+378*nr+1996*nt+3648*ne)-1+u73+4352*(wf-1048574)):
-  w<=46086561240:=by
- have up : wf-1048574<=4620895 := Nat.sub_le_sub_right h1 1048574
- have top : w+2*378*nr<=2*(8514*1476740+378*nr+1996*nt+3648*ne)+u73+4352*4620895 :=
+theorem ugl (w wf nr nt ne u73:ℕ) (h1:wf<=5671510) (h2:7296*ne+u73<=450000000 /\ nt<=96471)
+  (h3:w+2*378*nr<=2*(8514*1476660+378*nr+1996*nt+3648*ne)-1+u73+4352*(wf-1048574)):
+  w<=46098696184:=by
+ have up : wf-1048574<=4622936 := Nat.sub_le_sub_right h1 1048574
+ have top : w+2*378*nr<=2*(8514*1476660+378*nr+1996*nt+3648*ne)+u73+4352*4622936 :=
   h3.trans (Nat.add_le_add (Nat.add_le_add_right (Nat.sub_le _ _) _) (Nat.mul_le_mul_left 4352 up))
  linarith only [top,h2.1,h2.2]
 theorem ufw {u₀ u₁:I->K} {q:ℕ} {f:Model u₀ u₁ q} {Q:BiPoly (Polynomial K)}
-  {u73:ℕ} (hi:f.WF<=5669469) (charge:7296*(extra f).card+u73<=450000000 /\ (three f).card<=95315)
+  {u73:ℕ} (hi:f.WF<=5671510) (charge:7296*(extra f).card+u73<=450000000 /\ (three f).card<=96471)
   (wt:ubm Q wY+2*378*(regular f).card<=weight f+u73+4352*(f.WF-(wY-1))):
-  ubm Q wY<=46086561240:=by
+  ubm Q wY<=46098696184:=by
  have hw:(wY-1:ℕ)=1048574:=by decide
  rw[hw] at wt
  unfold weight at wt
- have hA:A=1476740:=rfl
+ have hA:A=1476660:=rfl
  rw[hA] at wt
  exact ugl _ _ _ _ _ _ hi charge wt
 theorem ufv {u₀ u₁:I->K} {q:ℕ} {f:Model u₀ u₁ q} {Q:BiPoly (Polynomial K)}
   {Az:Finset I} (kcap: ∀ i,f.k i<=3) (forced:three f ⊆ Az) {u73:ℕ} (hexc:7296*(extra f).card+u73<=450000000)
   (wt:ubm Q wY+2*378*(regular f).card<=weight f+u73+4352*(f.WF-(wY-1)))
   (ordQ: ∀ i,resultantOrder (primaryDepth f i) (f.k i) 4352<=lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)+(if i∈regular f then 756 else 0))
-  (gapHi:G_val f.WF f.k Az<82131):
+  (gapHi:G_val f.WF f.k Az<83301):
   (ubm Q wY:ℤ) -
    (∑ i∈Az,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
-   2*(8514:ℤ)*((Az.card:ℤ)-(A:ℤ))<=807429760:=by
+   2*(8514:ℤ)*((Az.card:ℤ)-(A:ℤ))<=812521600:=by
  classical
  have site (i:I):
    (17028:ℤ)+(if i∈three f then (3992:ℤ) else 0)+(if i∈extra f then (7296:ℤ) else 0)+4352*(2*(f.k i:ℤ)-1) <=
@@ -988,17 +988,17 @@ theorem ufv {u₀ u₁:I->K} {q:ℕ} {f:Model u₀ u₁ q} {Q:BiPoly (Polynomial
  have hw:(wY-1:ℕ)=1048574:=by decide
  rw[hw] at cg
  have wI:(ubm Q wY:ℤ)+756*((regular f).card:ℤ) <=
-   2*(8514*1476740+378*((regular f).card:ℤ)+1996*((three f).card:ℤ)+3648*((extra f).card:ℤ))-1+u73+4352*((f.WF:ℤ)-1048574):=by
+   2*(8514*1476660+378*((regular f).card:ℤ)+1996*((three f).card:ℤ)+3648*((extra f).card:ℤ))-1+u73+4352*((f.WF:ℤ)-1048574):=by
   have h:=Int.ofNat_le.mpr wt;have hwf:=f.lower;rw[hw] at h hwf
-  have hpos:1<=2*(8514*1476740+378*(regular f).card+1996*(three f).card+3648*(extra f).card):=
-   (fun r t e=> (by omega:1<=2*(8514*1476740+378*r+1996*t+3648*e))) _ _ _
-  have hW:(weight f:ℤ)=2*(8514*1476740+378*((regular f).card:ℤ)+1996*((three f).card:ℤ)+3648*((extra f).card:ℤ))-1:=by
-   unfold weight;have hA:A=1476740:=rfl;rw[hA];zify [hpos]
+  have hpos:1<=2*(8514*1476660+378*(regular f).card+1996*(three f).card+3648*(extra f).card):=
+   (fun r t e=> (by omega:1<=2*(8514*1476660+378*r+1996*t+3648*e))) _ _ _
+  have hW:(weight f:ℤ)=2*(8514*1476660+378*((regular f).card:ℤ)+1996*((three f).card:ℤ)+3648*((extra f).card:ℤ))-1:=by
+   unfold weight;have hA:A=1476660:=rfl;rw[hA];zify [hpos]
   push_cast [Nat.cast_sub hwf] at h;linarith only[h,hW]
- have hG:(f.WF:ℤ)-1048574-(∑ i∈Az,(2*(f.k i:ℤ)-1))<=82130:=by omega
+ have hG:(f.WF:ℤ)-1048574-(∑ i∈Az,(2*(f.k i:ℤ)-1))<=83300:=by omega
  have hEC:7296*((extra f).card:ℤ)+u73<=450000000:=by exact_mod_cast hexc
  have hFitExc:(0:ℤ)<=((Az ∩ extra f).card:ℤ):=by positivity
- change _-_+2*(8514:ℤ)*((Az.card:ℤ)-(1476740:ℕ))<=(807429760:ℕ)
+ change _-_+2*(8514:ℤ)*((Az.card:ℤ)-(1476660:ℕ))<=(812521600:ℕ)
  push_cast at sumL hG ⊢;linarith only[wI,sumL,hG,hEC,hFitExc]
 theorem ugm {u₀ u₁:I->K} {q:ℕ}
   (f:Model u₀ u₁ q) (T H:ℕ) (kcap: ∀ i,f.k i<=3):
@@ -1107,26 +1107,26 @@ theorem ugn {u₀ u₁:I->K} {q:ℕ} (f:Model u₀ u₁ q) (kcap: ∀ i,f.k i<=3
 theorem three_mem {u₀ u₁:I->K} {q:ℕ} (f:Model u₀ u₁ q) {i:I} (hi:i∈three f):
   f.k i=3:=(Finset.mem_filter.mp hi).2
 attribute [local irreducible] excTwo regular three count exceptionalCount
-theorem hT_aux {q H:ℕ} (hq:q=1\/q=2) (hH:H<=42*q):H<=195987542*q:=by
+theorem hT_aux {q H:ℕ} (hq:q=1\/q=2) (hH:H<=42*q):H<=194744136*q:=by
  rcases hq with rfl | rfl<;>omega
-theorem ugy {wf r t e:ℕ} (h:wf<=5669469):
-  wf<=2*(8514*1476740+378*r+1996*t+3648*e)-1:=by omega
+theorem ugy {wf r t e:ℕ} (h:wf<=5671510):
+  wf<=2*(8514*1476660+378*r+1996*t+3648*e)-1:=by omega
 theorem ugw {q H h:ℕ} (hq:q=1\/q=2) (hH:H<=42*q) (hseed:h+5*q<=H):
-  q*(25371+4352)+h*4352<=195987542*q+1:=by
+  q*(25371+4352)+h*4352<=194744136*q+1:=by
  rcases hq with rfl | rfl<;>omega
 theorem ugv {q H h:ℕ} (hq:q=1\/q=2) (hH:H<=42*q) (hseed:h+5*q<=H):
-  q*(25371+4352-5)+h*4351<=195987542*q-H+1:=by
+  q*(25371+4352-5)+h*4351<=194744136*q-H+1:=by
  rcases hq with rfl | rfl<;>omega
 theorem nr_eq_aux {a b d r e:ℕ} (h:a+b+d+r+e=2097152):
   (r:ℤ)=2097152-(a:ℤ)-(b:ℤ)-(d:ℤ)-(e:ℤ):=by omega
 theorem ugp {q pd:ℕ} (hq:q=1\/q=2) (hd:pd<=14536):
-  q*(4352+2*pd)<=195987542*q+1:=by
+  q*(4352+2*pd)<=194744136*q+1:=by
  rcases hq with rfl | rfl<;>omega
 theorem ugq {q H pd k:ℕ} (hq:q=1\/q=2) (hH:H<=42*q) (hd:pd<=14536):
-  q*(4351+2*(pd-k))<=195987542*q-H+1:=by
+  q*(4351+2*(pd-k))<=194744136*q-H+1:=by
  rcases hq with rfl | rfl<;>omega
 theorem ugt {q H d:ℕ} (hq:q=1\/q=2) (hH:H<=42*q)
-  (h1:d<=195987542*q+4352*H):d<=196170326*q:=by
+  (h1:d<=194744136*q+4352*H):d<=194926920*q:=by
  rcases hq with rfl | rfl<;>omega
 theorem ugk {W₁ W₂:ℕ} (h:W₁=W₂) (w s q T J d h₀:ℕ):
   Fintype.card (TotalSlots w W₁ s q T J) =
@@ -1137,31 +1137,31 @@ theorem ugx {n b:ℕ} (a:Fin n->ℕ) (s v J q T:ℕ)
   n*Fintype.card (ubo.TightTests b s v J q T):=by
  simp only[same,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Nat.cast_id,Fintype.card_fin]
 namespace LowCost77
-theorem ugl (w wf nr nt ne u73:ℕ) (h1:wf<=5669469) (h2:7296*ne+u73<=170000000 /\ nt<=95315)
-  (h3:w+2*378*nr<=2*(8514*1476740+378*nr+1996*nt+3648*ne)-1+u73+4352*(wf-1048574)):
-  w<=45806561240:=by
- have up : wf-1048574<=4620895 := Nat.sub_le_sub_right h1 1048574
- have top : w+2*378*nr<=2*(8514*1476740+378*nr+1996*nt+3648*ne)+u73+4352*4620895 :=
+theorem ugl (w wf nr nt ne u73:ℕ) (h1:wf<=5671510) (h2:7296*ne+u73<=170000000 /\ nt<=96471)
+  (h3:w+2*378*nr<=2*(8514*1476660+378*nr+1996*nt+3648*ne)-1+u73+4352*(wf-1048574)):
+  w<=45818696184:=by
+ have up : wf-1048574<=4622936 := Nat.sub_le_sub_right h1 1048574
+ have top : w+2*378*nr<=2*(8514*1476660+378*nr+1996*nt+3648*ne)+u73+4352*4622936 :=
   h3.trans (Nat.add_le_add (Nat.add_le_add_right (Nat.sub_le _ _) _) (Nat.mul_le_mul_left 4352 up))
  linarith only [top,h2.1,h2.2]
 theorem ufw {u₀ u₁:I->K} {q:ℕ} {f:Model u₀ u₁ q} {Q:BiPoly (Polynomial K)}
-  {u73:ℕ} (hi:f.WF<=5669469) (charge:7296*(extra f).card+u73<=170000000 /\ (three f).card<=95315)
+  {u73:ℕ} (hi:f.WF<=5671510) (charge:7296*(extra f).card+u73<=170000000 /\ (three f).card<=96471)
   (wt:ubm Q wY+2*378*(regular f).card<=weight f+u73+4352*(f.WF-(wY-1))):
-  ubm Q wY<=45806561240:=by
+  ubm Q wY<=45818696184:=by
  have hw:(wY-1:ℕ)=1048574:=by decide
  rw[hw] at wt
  unfold weight at wt
- have hA:A=1476740:=rfl
+ have hA:A=1476660:=rfl
  rw[hA] at wt
  exact ugl _ _ _ _ _ _ hi charge wt
 theorem ufv {u₀ u₁:I->K} {q:ℕ} {f:Model u₀ u₁ q} {Q:BiPoly (Polynomial K)}
   {Az:Finset I} (kcap: ∀ i,f.k i<=3) (forced:three f ⊆ Az) {u73:ℕ} (hexc:7296*(extra f).card+u73<=170000000)
   (wt:ubm Q wY+2*378*(regular f).card<=weight f+u73+4352*(f.WF-(wY-1)))
   (ordQ: ∀ i,resultantOrder (primaryDepth f i) (f.k i) 4352<=lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)+(if i∈regular f then 756 else 0))
-  (gapHi:G_val f.WF f.k Az<82131):
+  (gapHi:G_val f.WF f.k Az<83301):
   (ubm Q wY:ℤ) -
    (∑ i∈Az,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
-   2*(8514:ℤ)*((Az.card:ℤ)-(A:ℤ))<=527429760:=by
+   2*(8514:ℤ)*((Az.card:ℤ)-(A:ℤ))<=532521600:=by
  classical
  have site (i:I):
    (17028:ℤ)+(if i∈three f then (3992:ℤ) else 0)+(if i∈extra f then (7296:ℤ) else 0)+4352*(2*(f.k i:ℤ)-1) <=
@@ -1184,38 +1184,38 @@ theorem ufv {u₀ u₁:I->K} {q:ℕ} {f:Model u₀ u₁ q} {Q:BiPoly (Polynomial
  have hw:(wY-1:ℕ)=1048574:=by decide
  rw[hw] at cg
  have wI:(ubm Q wY:ℤ)+756*((regular f).card:ℤ) <=
-   2*(8514*1476740+378*((regular f).card:ℤ)+1996*((three f).card:ℤ)+3648*((extra f).card:ℤ))-1+u73+4352*((f.WF:ℤ)-1048574):=by
+   2*(8514*1476660+378*((regular f).card:ℤ)+1996*((three f).card:ℤ)+3648*((extra f).card:ℤ))-1+u73+4352*((f.WF:ℤ)-1048574):=by
   have h:=Int.ofNat_le.mpr wt;have hwf:=f.lower;rw[hw] at h hwf
-  have hpos:1<=2*(8514*1476740+378*(regular f).card+1996*(three f).card+3648*(extra f).card):=
-   (fun r t e=> (by omega:1<=2*(8514*1476740+378*r+1996*t+3648*e))) _ _ _
-  have hW:(weight f:ℤ)=2*(8514*1476740+378*((regular f).card:ℤ)+1996*((three f).card:ℤ)+3648*((extra f).card:ℤ))-1:=by
-   unfold weight;have hA:A=1476740:=rfl;rw[hA];zify [hpos]
+  have hpos:1<=2*(8514*1476660+378*(regular f).card+1996*(three f).card+3648*(extra f).card):=
+   (fun r t e=> (by omega:1<=2*(8514*1476660+378*r+1996*t+3648*e))) _ _ _
+  have hW:(weight f:ℤ)=2*(8514*1476660+378*((regular f).card:ℤ)+1996*((three f).card:ℤ)+3648*((extra f).card:ℤ))-1:=by
+   unfold weight;have hA:A=1476660:=rfl;rw[hA];zify [hpos]
   push_cast [Nat.cast_sub hwf] at h;linarith only[h,hW]
- have hG:(f.WF:ℤ)-1048574-(∑ i∈Az,(2*(f.k i:ℤ)-1))<=82130:=by omega
+ have hG:(f.WF:ℤ)-1048574-(∑ i∈Az,(2*(f.k i:ℤ)-1))<=83300:=by omega
  have hEC:7296*((extra f).card:ℤ)+u73<=170000000:=by exact_mod_cast hexc
  have hFitExc:(0:ℤ)<=((Az ∩ extra f).card:ℤ):=by positivity
- change _-_+2*(8514:ℤ)*((Az.card:ℤ)-(1476740:ℕ))<=(527429760:ℕ)
+ change _-_+2*(8514:ℤ)*((Az.card:ℤ)-(1476660:ℕ))<=(532521600:ℕ)
  push_cast at sumL hG ⊢;linarith only[wI,sumL,hG,hEC,hFitExc]
-theorem hT_aux {q H:ℕ} (hq:q=1\/q=2) (hH:H<=42*q):H<=300077693*q:=by
+theorem hT_aux {q H:ℕ} (hq:q=1\/q=2) (hH:H<=42*q):H<=297173307*q:=by
  rcases hq with rfl | rfl<;>omega
-theorem ugy {wf r t e:ℕ} (h:wf<=5669469):
-  wf<=2*(8514*1476740+378*r+1996*t+3648*e)-1:=by omega
+theorem ugy {wf r t e:ℕ} (h:wf<=5671510):
+  wf<=2*(8514*1476660+378*r+1996*t+3648*e)-1:=by omega
 theorem ugw {q H h:ℕ} (hq:q=1\/q=2) (hH:H<=42*q) (hseed:h+5*q<=H):
-  q*(25371+4352)+h*4352<=300077693*q+1:=by
+  q*(25371+4352)+h*4352<=297173307*q+1:=by
  rcases hq with rfl | rfl<;>omega
 theorem ugv {q H h:ℕ} (hq:q=1\/q=2) (hH:H<=42*q) (hseed:h+5*q<=H):
-  q*(25371+4352-5)+h*4351<=300077693*q-H+1:=by
+  q*(25371+4352-5)+h*4351<=297173307*q-H+1:=by
  rcases hq with rfl | rfl<;>omega
 theorem nr_eq_aux {a b d r e:ℕ} (h:a+b+d+r+e=2097152):
   (r:ℤ)=2097152-(a:ℤ)-(b:ℤ)-(d:ℤ)-(e:ℤ):=by omega
 theorem ugp {q pd:ℕ} (hq:q=1\/q=2) (hd:pd<=14536):
-  q*(4352+2*pd)<=300077693*q+1:=by
+  q*(4352+2*pd)<=297173307*q+1:=by
  rcases hq with rfl | rfl<;>omega
 theorem ugq {q H pd k:ℕ} (hq:q=1\/q=2) (hH:H<=42*q) (hd:pd<=14536):
-  q*(4351+2*(pd-k))<=300077693*q-H+1:=by
+  q*(4351+2*(pd-k))<=297173307*q-H+1:=by
  rcases hq with rfl | rfl<;>omega
 theorem ugt {q H d:ℕ} (hq:q=1\/q=2) (hH:H<=42*q)
-  (h1:d<=300077693*q+4352*H):d<=300260477*q:=by
+  (h1:d<=297173307*q+4352*H):d<=297356091*q:=by
  rcases hq with rfl | rfl<;>omega
 end LowCost77
 end ProximityPrize.SubmissionBinaryLower.une

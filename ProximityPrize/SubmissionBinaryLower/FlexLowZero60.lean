@@ -18,7 +18,7 @@ def uqx (h B:L[X][X]) (e:ℕ) (P Q:I-> L[X]) (a p:I->ℕ) (g:ℕ):ℝ:=
  ((resultant h B 4 e).rootMultiplicity 0:ℝ)-
  3*z^2*(∑i,∑j,kernel P Q (capW a p g 0) i j)
 theorem uCV4 (e:ℕ) (u:13<=e) (v:e<=15):
- 6*ueJ e-(e:ℝ)-(if e=13 then (11:ℝ) else if e=14 then 107/5 else 123/10)<=(if e=13 then (18:ℝ) else if e=14 then 18 else 27):=by
+ 6*ueJ e-(e:ℝ)-(if e=13 then (12:ℝ) else if e=14 then 112/5 else 123/10)<=(if e=13 then (17:ℝ) else if e=14 then 17 else 27):=by
  interval_cases e<;>norm_num[ueJ]
 private theorem uAzs {S R T A U ρ F:ℝ} (he:13<=e) (hi:e<=15) (hd:0<d) (rn:0<=R)
  (nn:0<=F) (ar:A<=R) (aw:A<=w) (ut:U<=T) (uo:U<=ρ)
@@ -26,7 +26,7 @@ private theorem uAzs {S R T A U ρ F:ℝ} (he:13<=e) (hi:e<=15) (hd:0<d) (rn:0<=
  (vol:3*R+(2*(g:ℝ)+3*d)*T<=(if g=0 then (15:ℝ) else e))
  (bd:∀l:ℝ,S<=3*(ue3 e)^2*ρ+6*ue3 e*A+uhc e*g-
      (2*(g:ℝ)+3*d)*R+6*l*(R-ueJ e+ue3 e*U)+3*l^2*T):
- S+(if e=13 then (11:ℝ) else if e=14 then 107/5 else 123/10)*d<=unT e+F:=by
+ S+(if e=13 then (12:ℝ) else if e=14 then 112/5 else 123/10)*d<=unT e+F:=by
  have ev:(if g=0 then (15:ℝ) else e)<=15:=by split<;>norm_cast<;>omega
  have vn:0<=2*(g:ℝ)+3*d:=by positivity
  have box:=vol.trans ev
@@ -43,7 +43,7 @@ private theorem uAzs {S R T A U ρ F:ℝ} (he:13<=e) (hi:e<=15) (hd:0<d) (rn:0<=
   have bx:=mul_le_mul_of_nonneg_left vol vn
   have box:=vol
   interval_cases e<;>norm_num[unT,uhc,ueJ,ue3] at b bx box ⊢<;>
-    linarith only[b,ar,bx,box,vu,ru,nn,h,gd]
+    linarith only[b,ar,aw,bx,box,vu,ru,nn,h,gd,show A<=4 by rcases kind with ⟨rfl,_⟩|⟨rfl,_⟩<;>norm_num at aw<;>linarith]
  have gh:(g:ℝ)<=3:=by exact_mod_cast (by omega:g<=3)
  rcases kind with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
  .by_cases edge:e=14/\g≠0
@@ -84,7 +84,7 @@ theorem Bench.uAGP (v:Bench h B e P Q a p x g)
   (fp:0<d→f.map (evalRingHom 0)≠0)
   (fa:0<d\/w=4->∀i,X^(a i)∣form f 5 (P i) (Q i))
   (via:w=4->Trial f 5 P Q p 2):
-  uqx h B e P Q a p g<=unT e+F+(if e=13 then (18:ℝ) else if e=14 then 18 else 27)*d:=by
+  uqx h B e P Q a p g<=unT e+F+(if e=13 then (17:ℝ) else if e=14 then 17 else 27)*d:=by
  obtain ⟨u,eq,rc⟩:=v.toWall.reduce fac
  let M:=capW a p g 0
  let V:=2*g+3*d
@@ -121,8 +121,8 @@ theorem Bench.uAGP (v:Bench h B e P Q a p x g)
    ((resultant H B 4 e).rootMultiplicity 0:ℝ)-3*z^2*∑i,∑j,kernel P Q M i j+uhc e*g
  have n:(Fintype.card I:ℝ)≠0:=by positivity
  have zn:z*Fintype.card I=ueJ e:=div_mul_cancel₀ _ n
- have transfer (r:S+(if e=13 then (11:ℝ) else if e=14 then 107/5 else 123/10)*d<=unT e+F):uqx h B e P Q a p g<=
-    unT e+F+(if e=13 then (18:ℝ) else if e=14 then 18 else 27)*d:=by
+ have transfer (r:S+(if e=13 then (12:ℝ) else if e=14 then 112/5 else 123/10)*d<=unT e+F):uqx h B e P Q a p g<=
+    unT e+F+(if e=13 then (17:ℝ) else if e=14 then 17 else 27)*d:=by
   have ss:(∑i,(a i:ℝ))=∑i,((shade a d i:ℝ)+(d:ℝ)):=by
    apply Finset.sum_congr rfl
    intro i _
@@ -154,7 +154,7 @@ theorem Bench.uAGP (v:Bench h B e P Q a p x g)
    rw[zn] at b
    unfold S
    linarith only[b]
-  have flat:(if e=13 then (11:ℝ) else if e=14 then 107/5 else 123/10)*d=0:=by
+  have flat:(if e=13 then (12:ℝ) else if e=14 then 112/5 else 123/10)*d=0:=by
    rw[show d=0 by omega]
    simp
   rw[flat,add_zero]

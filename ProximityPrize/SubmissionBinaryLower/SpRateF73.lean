@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.SpDefs78
 import ProximityPrize.SubmissionBinaryLower.AffineZero68
 import ProximityPrize.SubmissionBinaryLower.Extra53
 import ProximityPrize.SubmissionBinaryLower.Rates85LocalPay72PriceProofF12863x330
@@ -10,28 +11,6 @@ set_option maxHeartbeats 49000000
 set_option maxRecDepth 7200
 set_option linter.unusedVariables false
 set_option linter.unusedSimpArgs false
-structure RulesSp73 (m:Mode53) (P:ℤ) (d:Line53) (u73:ℤ):Prop where
- zero:∀ {k r e w a H c b v i p T u z L xT yT:ℤ},
-  uba k r e w a H 0 c b v i p T u z L xT -> ubJ P H -> H∣4*(k-r+w) ->
-  Zero53 k r e w v i -> m.zero H (k-r+w) z L xT yT ->
-  0<=d.price k r e w a 0 c b v i p T u z L xT yT 0
- far:∀ {k r e w a H G c b v i p T u z L xT yT sp:ℤ},
-  0<=sp -> 2*r-w+2*i-4*v-u<=sp ->
-  uba k r e w a H G c b v i p T u z L xT -> ubJ P H -> H∣4*(k-r+w) ->
-  H<=G -> i+v<=e -> w<=r -> (2*G-i<=r\/2*G+a<=w+r) ->
-  (4*(k-r+w)<=H\/(4*(k-r+w)=2*H/\0<=L)\/3*H<=4*(k-r+w)) ->
-  m.far H (k-r+w) G a k r w i xT yT ->
-  0<=d.price k r e w a G c b v i p T u z L xT yT e+u73*sp
- near:∀ {k r e w a H G c b v i p T u z L xT yT sp:ℤ},
-  0<=sp -> 2*r-w+2*i-4*v-u<=sp ->
-  uba k r e w a H G c b v i p T u z L xT -> ubJ P H ->
-  H<=G -> i+v<=e -> k=r-w -> 3*w<=2*r+3*i-4*v -> (v=1 -> 2<=r) -> 0<=L -> -H<=xT ->
-  Near m.spec G H a r w i L xT yT -> 0<=d.price k r e w a G c b v i p T u z L xT yT e+u73*sp
- main:∀ {k r e w a H G c b v i p T u z L xT yT sp:ℤ},
-  0<=sp -> 2*r-w+2*i-4*v-u<=sp ->
-  uba k r e w a H G c b v i p T u z L xT -> ubJ P H -> H∣4*(k-r+w) ->
-  High53 k r e w a H G b v i -> m.main H (k-r+w) G L xT yT ->
-  0<=d.price k r e w a G c b v i p T u z L xT yT e+u73*sp
 end ProximityPrize.SubmissionBinaryLower.ube.ubf
 end ProofsSpRateF73
 section ProofsScoreGUpper70
@@ -998,8 +977,17 @@ def r_T0   : ZRow := mkRow [(14, 1)]
 def r_u0   : ZRow := mkRow [(15, 1)]
 def r_e0   : ZRow := mkRow [(3, 1)]
 def r_r2   : ZRow := mkRow [(0, 2), (2, -1)]
+def r_w78 : ZRow := mkRow [(0, 1), (4, 1)]
+def r_v78 : ZRow := mkRow [(0, 5), (1, -2), (4, 1)]
 def r_w0   : ZRow := mkRow [(4, 1)]
 def r_u1   : ZRow := mkRow [(0, 1), (15, -1)]
+def r_z78_0 : ZRow := mkRow [(0, 2), (14, -1)]
+def r_z78_1 : ZRow := mkRow [(0, -2), (2, 1)]
+def r_z78_2 : ZRow := mkRow [(0, 4), (2, -1)]
+def r_z78_3 : ZRow := mkRow [(0, -1), (4, 1)]
+def r_z78_4 : ZRow := mkRow [(0, 5), (5, -1)]
+def r_z78_5 : ZRow := mkRow [(0, 1), (1, -1)]
+def r_z78_6 : ZRow := mkRow [(0, -60), (1, 40), (5, 5), (13, -1)]
 def r_T2   : ZRow := mkRow [(0, 2), (14, -1)]
 def r_a3   : ZRow := mkRow [(0, 3), (5, -1)]
 def r_ri2  : ZRow := mkRow [(0, 2), (2, -1), (12, -1)]
@@ -1170,6 +1158,9 @@ def checkEvenTree (fld : EvenField) (ctx : List ZRow) : ZTree -> Bool
     else if op == 48 && fld != .zero then
       checkEvenTree fld (mkRow [(7, -t), (8, 1)] :: ctx) a &&
       checkEvenTree fld (mkRow [(7, t + 1), (8, -1)] :: ctx) b
+    else if op == 49 && fld == .zero then
+      checkEvenTree fld (r_v0 :: ctx) a &&
+      checkEvenTree fld (pushRows [r_w78, r_e0, r_v78, r_r2, r_a1p, r_a1m] ctx) b
     else false
   | .B3 op t a b c =>
     if op == 0 && fld == .zero then
@@ -1209,6 +1200,12 @@ def checkEvenTree (fld : EvenField) (ctx : List ZRow) : ZTree -> Bool
       checkEvenTree fld (pushRows [r_T0, r_ubv_d, r_ubv_e, r_ubv_f] ctx) c &&
       checkEvenTree fld (pushRows [r_T0, r_ubv_g, r_ubv_h, r_ubv_i, r_ubv_c] ctx) d &&
       checkEvenTree fld (pushRows [r_T0, r_ubv_g, r_ubv_h, r_ubv_i, r_ubv_f] ctx) e
+    else if op == 1 && fld == .zero then
+      checkEvenTree fld (r_z78_0 :: ctx) a &&
+      checkEvenTree fld (r_z78_1 :: ctx) b &&
+      checkEvenTree fld (r_z78_2 :: ctx) c &&
+      checkEvenTree fld (r_z78_3 :: ctx) d &&
+      checkEvenTree fld (pushRows [r_z78_4,r_z78_5,r_z78_6] ctx) e
     else false
   | .B7 op a b c d e f g =>
     if op == 0 && fld == .zero then
@@ -1448,6 +1445,18 @@ private theorem checkEvenTree_sound {k r e w a H G c b v i p T u : Int} {fld : E
       . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; linarith), hctx⟩
       . apply ihb _ _ hok.2; exact ⟨_mv (by simp [termsVal, evalAt]; linarith), hctx⟩
     simp only [h48, Bool.false_eq_true, ↓reduceIte] at hok
+    by_cases hn : ((op == 49) && (fld == .zero)) = true
+    . simp only [hn, ↓reduceIte, Bool.and_eq_true] at hok
+      have hfz : fld = .zero := by simp at hn; exact hn.2
+      subst hfz
+      rcases hfld with ⟨hGe, _, _⟩
+      rcases h.pay.three78 hGe with h1|⟨h1,h2,h3,h4,h5,h6⟩
+      . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+    simp only [hn, Bool.false_eq_true, ↓reduceIte] at hok
   | B3 op t ta tb tc iha ihb ihc =>
     intro ctx hctx hok
     unfold checkEvenTree at hok
@@ -1575,6 +1584,32 @@ private theorem checkEvenTree_sound {k r e w a H G c b v i p T u : Int} {fld : E
           _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
           _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
     simp only [h0, Bool.false_eq_true, ↓reduceIte] at hok
+    by_cases hn : ((op == 1) && (fld == .zero)) = true
+    . simp only [hn, ↓reduceIte, Bool.and_eq_true] at hok
+      have hfz : fld = .zero := by simp at hn; exact hn.2
+      subst hfz
+      rcases hfld with ⟨hGe, _, _⟩
+      subst hGe
+      have alt : 2 ≤ T ∨ r ≤ 2 ∨ 4 ≤ r ∨ w ≤ 1 ∨ (5 ≤ a ∧ 1 ≤ k ∧ 40*k+5*a-60 ≤ p) := by
+        have hh := h.pay.zero78 rfl
+        have := h.pay.pole.1
+        obtain ⟨_, par, _⟩ := h.pay.pole
+        by_cases t : T = 0
+        · by_cases r3 : r = 3
+          · by_cases w2 : 2 ≤ w
+            · exact .inr (.inr (.inr (.inr (hh t r3 w2))))
+            omega
+          omega
+        omega
+      rcases alt with h1 | h1 | h1 | h1 | ⟨h1,h2,h3⟩
+      . apply iha _ _ hok.1.1.1.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.1.1.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihc _ _ hok.1.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihd _ _ hok.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihe _ _ hok.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+    simp only [hn, Bool.false_eq_true, ↓reduceIte] at hok
   | B7 op ta tb tc td te tf tg iha ihb ihc ihd ihe ihf ihg =>
     intro ctx hctx hok
     unfold checkEvenTree at hok
@@ -1877,6 +1912,9 @@ def checkTree24 (fld : FullField) (ctx : List ZRow) : ZTree -> Bool
     else if op == 48 && !ffIsZero fld then
       checkTree24 fld (mkRow [(7, -t), (8, 1)] :: ctx) a &&
       checkTree24 fld (mkRow [(7, t + 1), (8, -1)] :: ctx) b
+    else if op == 49 && ffIsZero fld then
+      checkTree24 fld (r_v0 :: ctx) a &&
+      checkTree24 fld (pushRows [r_w78, r_e0, r_v78, r_r2, r_a1p, r_a1m] ctx) b
     else false
   | .B3 op _ a b c =>
     if op == 2 && ffIsZero fld then
@@ -1920,6 +1958,12 @@ def checkTree24 (fld : FullField) (ctx : List ZRow) : ZTree -> Bool
       checkTree24 fld (pushRows [r_T0, r_ubv_d, r_ubv_e, r_ubv_f] ctx) c &&
       checkTree24 fld (pushRows [r_T0, r_ubv_g, r_ubv_h, r_ubv_i, r_ubv_c] ctx) d &&
       checkTree24 fld (pushRows [r_T0, r_ubv_g, r_ubv_h, r_ubv_i, r_ubv_f] ctx) e
+    else if op == 1 && ffIsZero fld then
+      checkTree24 fld (r_z78_0 :: ctx) a &&
+      checkTree24 fld (r_z78_1 :: ctx) b &&
+      checkTree24 fld (r_z78_2 :: ctx) c &&
+      checkTree24 fld (r_z78_3 :: ctx) d &&
+      checkTree24 fld (pushRows [r_z78_4,r_z78_5,r_z78_6] ctx) e
     else false
   | .B7 op a b c d e f g =>
     if op == 0 && ffIsZero fld then
@@ -2193,6 +2237,16 @@ private theorem checkTree24_sound {k r e w a H G c b v i p T u z L xT yT yW yJ m
       . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; linarith), hctx⟩
       . apply ihb _ _ hok.2; exact ⟨_mv (by simp [termsVal, evalAt]; linarith), hctx⟩
     simp only [h48, Bool.false_eq_true, ↓reduceIte] at hok
+    by_cases hn : ((op == 49) && (ffIsZero fld)) = true
+    . simp only [hn, ↓reduceIte, Bool.and_eq_true] at hok
+      obtain ⟨hGe, _⟩ := fw.hZero ((Bool.and_eq_true _ _).mp hn |>.2)
+      rcases h.pay.three78 hGe with h1|⟨h1,h2,h3,h4,h5,h6⟩
+      . apply iha _ _ hok.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+    simp only [hn, Bool.false_eq_true, ↓reduceIte] at hok
   | B3 op _ ta tb tc iha ihb ihc =>
     intro ctx hctx hok
     unfold checkTree24 at hok
@@ -2321,6 +2375,30 @@ private theorem checkTree24_sound {k r e w a H G c b v i p T u z L xT yT yW yJ m
           _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega),
           _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
     simp only [h0, Bool.false_eq_true, ↓reduceIte] at hok
+    by_cases hn : ((op == 1) && ffIsZero fld) = true
+    . simp only [hn, ↓reduceIte, Bool.and_eq_true] at hok
+      obtain ⟨hGe, _⟩ := fw.hZero ((Bool.and_eq_true _ _).mp hn |>.2)
+      subst hGe
+      have alt : 2 ≤ T ∨ r ≤ 2 ∨ 4 ≤ r ∨ w ≤ 1 ∨ (5 ≤ a ∧ 1 ≤ k ∧ 40*k+5*a-60 ≤ p) := by
+        have hh := h.pay.zero78 rfl
+        have := h.pay.pole.1
+        obtain ⟨_, par, _⟩ := h.pay.pole
+        by_cases t : T = 0
+        · by_cases r3 : r = 3
+          · by_cases w2 : 2 ≤ w
+            · exact .inr (.inr (.inr (.inr (hh t r3 w2))))
+            omega
+          omega
+        omega
+      rcases alt with h1 | h1 | h1 | h1 | ⟨h1,h2,h3⟩
+      . apply iha _ _ hok.1.1.1.1; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihb _ _ hok.1.1.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihc _ _ hok.1.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihd _ _ hok.1.2; exact ⟨_mv (by simp [termsVal, evalAt]; omega), hctx⟩
+      . apply ihe _ _ hok.2
+        exact AllZ_push ⟨_mv (by simp [termsVal, evalAt]; omega),
+          _mv (by simp [termsVal, evalAt]; omega), _mv (by simp [termsVal, evalAt]; omega), trivial⟩ hctx
+    simp only [hn, Bool.false_eq_true, ↓reduceIte] at hok
   | B7 op ta tb tc td te tf tg iha ihb ihc ihd ihe ihf ihg =>
     intro ctx hctx hok
     unfold checkTree24 at hok

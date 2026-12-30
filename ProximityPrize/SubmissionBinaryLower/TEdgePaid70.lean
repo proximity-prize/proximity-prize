@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.EdgeWind78
 import ProximityPrize.SubmissionBinaryLower.TEdgePart0x70
 import ProximityPrize.SubmissionBinaryLower.WallMass12869
 import ProximityPrize.SubmissionBinaryLower.TLongCaps68
@@ -12,24 +13,24 @@ set_option maxRecDepth 7600
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open ucl
 theorem uB9I {x:ℕ->ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) {τ:ℕ} (po:PoleLedger9 x h H y m db dp fund τ) (rg:uAn2 H y m):up6 x db dp fund τ:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) {τ:ℕ} (po:PoleLedger9 x h H y m db dp fund τ) (rg:uAn2 H y m) (o:WindLedger78 x h m db dp fund):up6 x db dp fund τ:=by
  rcases rg with row|row|row|row|row|row|row|row|row|row|row|row|row|row|row|row
- .exact uB8j ac row
- .exact uB8q ac row
- .exact uB8r ac row
- .exact uB8s ac row
- .exact uB8t ac row
- .exact uB8u ac row
- .exact uB8v ac row
- .exact uB8w ac row
- .exact uB8x ac po row
- .exact uB8y ac po row
- .exact uB8k ac row
- .exact uB8l ac row
- .exact uB8m ac row
- .exact uB8n ac row
- .exact uB8o ac row
- .exact uB8p ac row
+ .exact uB8j ac row (wind4 ac o (by have :=ac.hh; omega))
+ .exact uB8q ac row (wind8 ac o (by have :=ac.hh; omega))
+ .exact uB8r ac row (wind8 ac o (by have :=ac.hh; omega))
+ .exact uB8s ac row (wind15 ac o (by have :=ac.hh; omega) ((ac.extra75 row.1).1 row.2))
+ .exact uB8t ac row (wind17 ac o (by have :=ac.hh; omega) row.2.2.2)
+ .exact uB8u ac row (wind16 ac o (by have :=ac.hh; omega) (ac.extra75 row.1).2)
+ .exact uB8v ac row (wind16 ac o (by have :=ac.hh; omega) (ac.extra75 row.1).2)
+ .exact uB8w ac row (wind16 ac o (by have :=ac.hh; omega) (ac.extra75 row.1).2)
+ .exact uB8x ac po row (wind32 ac o (by have :=ac.hh; omega))
+ .exact uB8y ac po row (wind33 ac o (by have :=ac.hh; omega))
+ .exact uB8k ac row (wind64 ac o (by have :=ac.hh; omega))
+ .exact uB8l ac row (wind64 ac o (by have :=ac.hh; omega))
+ .exact uB8m ac row (wind128 ac o (by have :=ac.hh; omega))
+ .exact uB8n ac row (wind64 ac o (by have :=ac.hh; omega))
+ .exact uB8o ac row (wind64 ac o (by have :=ac.hh; omega))
+ .exact uB8p ac row (wind64 ac o (by have :=ac.hh; omega))
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsTEdgePaid70
 section ProofsTEdgeBonus70

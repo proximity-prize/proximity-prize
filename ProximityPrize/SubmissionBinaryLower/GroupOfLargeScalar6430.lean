@@ -56,13 +56,13 @@ private theorem u2v {u:I->K} {F₀:ContactPoly K} (f:Model u (fun _=> 0) 1)
 theorem uzN {u:I->K} {F₀:ContactPoly K}
   (f:Model u (fun _=> 0) 1) (lift:f.F=cLiftZ F₀)
   (lo:5242874<= f.WF) (hi:f.WF<5872020)
-  (charge:uc1.charge f<285945)
+  (charge:uc1.charge f<289413)
   (S:Finset (K[X]))
   (deg: ∀ P∈S,P.natDegree<= wY)
   (many: ∀ P∈S,A<=(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0)
   (hl:5242874<= f.WF) (hu:ul9.shortBand f.WF f.k)
-  (gap: ∀ P∈S,82131<= G_val f.WF f.k (fits u P)):
+  (gap: ∀ P∈S,83301<= G_val f.WF f.k (fits u P)):
   S.card<=16899:=by
  by_cases nonempty:S.Nonempty
  .obtain ⟨P₀,hP₀⟩:=nonempty
@@ -79,7 +79,7 @@ theorem uzN {u:I->K} {F₀:ContactPoly K}
     exact roots P hP
    exact cert.roots z hz P (fits u P) (deg P hP) onF
     (fun i=> by rw[udz];simp[fits]) (many P hP) (forced P hP) (gap P hP)
-  have room:E.card+36007068*1<Fintype.card K:=by
+  have room:E.card+35131956*1<Fintype.card K:=by
    rw[BF64.card_ext3]
    have he:=cert.exceptions
    norm_num at he ⊢
@@ -148,8 +148,8 @@ theorem uzN {u:I->K} {F₀:ContactPoly K}
   (deg: ∀ P∈S,P.natDegree<= wY)
   (many: ∀ P∈S,A<=(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0)
-  (hl:5242874<= f.WF) (hu:f.WF<5569574)
-  (gap: ∀ P∈S,91911<= G_val f.WF f.k (fits u P)):
+  (hl:5242874<= f.WF) (hu:f.WF<5570974)
+  (gap: ∀ P∈S,92501<= G_val f.WF f.k (fits u P)):
   S.card<=15980:=by
  by_cases nonempty:S.Nonempty
  .obtain ⟨P₀,hP₀⟩:=nonempty
@@ -166,7 +166,7 @@ theorem uzN {u:I->K} {F₀:ContactPoly K}
     exact roots P hP
    exact cert.roots z P (fits u P) (deg P hP) onF
     (fun i=> by rw[udz];simp[fits]) (many P hP) (forced P hP) (gap P hP)
-  have room:(∅ :Finset K).card+23547681*1<Fintype.card K:=by
+  have room:(∅ :Finset K).card+23229325*1<Fintype.card K:=by
    rw[BF64.card_ext3]
    norm_num
   exact (uzo.count Q cert.nonzero _ cert.seed ∅ room S vanish).trans cert.degree
@@ -234,8 +234,8 @@ theorem uzN {u:I->K} {F₀:ContactPoly K}
   (deg: ∀ P∈S,P.natDegree<= wY)
   (many: ∀ P∈S,A<=(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0)
-  (hl:5569574<= f.WF) (hu:f.WF<5872020)
-  (gap: ∀ P∈S,91911<= G_val f.WF f.k (fits u P)):
+  (hl:5570974<= f.WF) (hu:f.WF<5872020)
+  (gap: ∀ P∈S,92501<= G_val f.WF f.k (fits u P)):
   S.card<=13123:=by
  by_cases nonempty:S.Nonempty
  .obtain ⟨P₀,hP₀⟩:=nonempty
@@ -252,7 +252,7 @@ theorem uzN {u:I->K} {F₀:ContactPoly K}
     exact roots P hP
    exact cert.roots z P (fits u P) (deg P hP) onF
     (fun i=> by rw[udz];simp[fits]) (many P hP) (forced P hP) (gap P hP)
-  have room:(∅ :Finset K).card+20992023*1<Fintype.card K:=by
+  have room:(∅ :Finset K).card+20781198*1<Fintype.card K:=by
    rw[BF64.card_ext3]
    norm_num
   exact (uzo.count Q cert.nonzero _ cert.seed ∅ room S vanish).trans (cert.degree.trans (by decide))
@@ -278,15 +278,15 @@ local notation (priority := high) "X" => Polynomial.X
 theorem uzN {u:I->K} {F₀:ContactPoly K}
   (f:Model u (fun _=> 0) 1) (lift:f.F=cLiftZ F₀)
   (lo:5242874<= f.WF) (hi:f.WF<5872020)
-  (charge:uc1.charge f<285945)
+  (charge:uc1.charge f<289413)
   (S:Finset (K[X]))
   (deg: ∀ P∈S,P.natDegree<= wY)
   (many: ∀ P∈S,A<=(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0)
-  (gap: ∀ P∈S,(if ul9.shortBand f.WF f.k then 82131 else 91911)<= G_val f.WF f.k (fits u P)):
+  (gap: ∀ P∈S,(if ul9.shortBand f.WF f.k then 83301 else 92501)<= G_val f.WF f.k (fits u P)):
   S.card<=16899:=by
  by_cases h0:ul9.shortBand f.WF f.k
  .exact (ul9.uzN f lift lo hi charge S deg many roots lo h0 (by simpa only [if_pos h0] using gap)).trans (by decide)
- by_cases h1:f.WF<5569574
+ by_cases h1:f.WF<5570974
  .exact (uwQ.uzN f lift lo hi S deg many roots (by omega) (by omega) (by simpa only [if_neg h0] using gap)).trans (by decide)
  exact (u53.uzN f lift lo hi S deg many roots (by omega) (by omega) (by simpa only [if_neg h0] using gap)).trans (by decide)

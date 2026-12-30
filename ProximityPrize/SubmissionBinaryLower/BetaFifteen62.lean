@@ -7,9 +7,34 @@ namespace ProximityPrize.SubmissionBinaryLower.ufn.J60
 open ubQ.Jet60
 set_option maxRecDepth 7000
 set_option maxHeartbeats 4300000
+def SlopeGuard78 (k:ℕ) (a H ρ τ y:ℤ):Prop:=
+  8<=τ→a<4*(2*τ-ρ-y)→a-H-y<2*(2*τ-ρ-y)->8*a+20*ρ-8*τ+12*y<4*a->
+  let j:=min a (-a-4*ρ-2+(if k=4 then 0 else ubQ.ufX k))-1
+  4*j<=8*a+20*ρ-8*τ+12*y/\(1<=j->8<=8*a+20*ρ-8*τ+12*y)
+private theorem slopeCases78 {k:ℕ} {a H ρ τ y D B:ℤ} (de:D=8*a+20*ρ-8*τ)
+ (ht:8<=τ) (g:SlopeGuard78 k a H ρ τ y)
+ (hb:B=if D+12*y<8 then 4 else D+12*y+4) :
+ 4*a<=B \/ 3*a<=D+20*y-32*τ \/ 32*τ<=2*a+D+10*y-10*H \/
+   12*a<=32*τ+4*D+40+5*B:=by
+ by_cases h₁:a<4*(2*τ-ρ-y)
+ .by_cases h₂:a-H-y<2*(2*τ-ρ-y)
+  .by_cases h₃:D+12*y<4*a
+   .have z:0<=(if k=4 then 0 else ubQ.ufX k):=by unfold ubQ.ufX;split_ifs <;> decide
+    have h:=g ht h₁ h₂ (de ▸ h₃)
+    rw[<-de] at h
+    have hh:4*min a (-a-4*ρ-2+(if k=4 then 0 else ubQ.ufX k))<=B:=by
+     rcases h with ⟨lo,hi⟩
+     split_ifs at hb <;> lia
+    clear * - z hh de
+    by_cases hg:a<=-a-4*ρ-2+(if k=4 then 0 else ubQ.ufX k)
+    .rw[min_eq_left hg] at hh;lia
+    .rw[min_eq_right (by lia)] at hh;lia
+   .split_ifs at hb <;> lia
+  .lia
+ .lia
 theorem uBYC {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 0 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3) (pole:Pole72 a H ρ τ):
- 771437*(a%2)<=512308*(8*a+20*ρ-8*τ)+152344*H-250808*a-105768*y-21069*τ+67000*max 0 (τ-32)+12071*φ+7322290+155522*i+942187*m+1578291*y:=by
+ (s:Site 0 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3) (pole:Pole72 a H ρ τ) (slope:SlopeGuard78 0 a H ρ τ y):
+ 771437*(a%2)<=514459*(8*a+20*ρ-8*τ)+130836*H-246508*a-108512*y-9220*τ+60282*max 0 (τ-32)+10000*φ+7322290+155522*i+942187*m+1599799*y:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  obtain ⟨d,pol⟩:=s.z rfl
@@ -37,17 +62,18 @@ theorem uBYC {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  rw [ite_eq_left (by clear * - big;lia:0<τ)] at hy
  have pol68:a<=8*a+20*ρ-8*τ\/4*a<=8*a+20*ρ-8*τ+4*H+16:=by clear * - pol hy big;lia
  have cc68:=clip72 s (by clear * - jl;omega) (by clear * - dv big;omega) rfl (by clear * - hy;omega) (by clear * - hy;omega) pol68 pole (by clear * - d;omega)
+ have sl:=slopeCases78 (D:=8*a+20*ρ-8*τ) (B:=if 8*a+20*ρ-8*τ+12*y<8 then 4 else 8*a+20*ρ-8*τ+12*y+4) rfl (by clear * - big;omega) slope rfl
  rw [max_eq_right (by clear * - big;lia:0<=τ-32)]
  by_cases lo:8*a+20*ρ-8*τ= -12
  . have par:a%2=0:=by clear * - az hy dv lo;lia
-   clear * - par lo mh pol hy big weak hn mn cc68
+   clear * - sl par lo mh pol hy big weak hn mn cc68
    omega
  have more:-8<=8*a+20*ρ-8*τ:=by clear * - d lo;lia
- clear * - more mh pol hy big weak hn mn cc68
- lia
+ clear * - sl more mh pol hy big weak hn mn cc68
+ rcases cc68 with c|c|c|c|c <;> lia
 theorem uBYD {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 1 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3) (pole:Pole72 a H ρ τ):
- 771437*(a%2)<=512308*(8*a+20*ρ-8*τ)+152344*H-250808*a-105768*y-21069*τ+67000*max 0 (τ-32)+12071*φ+3640208+155522*i+942187*m+1578291*y:=by
+ (s:Site 1 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3) (pole:Pole72 a H ρ τ) (slope:SlopeGuard78 1 a H ρ τ y):
+ 771437*(a%2)<=514459*(8*a+20*ρ-8*τ)+130836*H-246508*a-108512*y-9220*τ+60282*max 0 (τ-32)+10000*φ+3640208+155522*i+942187*m+1599799*y:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  obtain ⟨d,pol,pos,first,tr⟩:=s.o rfl
@@ -70,6 +96,7 @@ theorem uBYD {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  rw [ite_eq_left (by clear * - big;lia:0<τ)] at hy
  have pol68:a<=8*a+20*ρ-8*τ\/4*a<=8*a+20*ρ-8*τ+4*H+16:=by clear * - pol hy big;lia
  have cc68:=clip72 s (by clear * - jl;omega) (by clear * - dv big;omega) rfl (by clear * - hy;omega) (by clear * - hy;omega) pol68 pole (by clear * - d;omega)
+ have sl:=slopeCases78 (D:=8*a+20*ρ-8*τ) (B:=if 8*a+20*ρ-8*τ+12*y<8 then 4 else 8*a+20*ρ-8*τ+12*y+4) rfl (by clear * - big;omega) slope rfl
  by_cases low:8*a+20*ρ-8*τ= -8
  . have hard:=s.hard (by clear * - jl;omega) big (by clear * - low;omega)
    have hh:=(pos low).2
@@ -100,10 +127,10 @@ theorem uBYD {l:ℕ} {a H ρ τ y t φ i m:ℤ}
      rcases hard.plus (by omega) aa (by clear * - tt aa large hy; omega) q with lo|⟨_,hm⟩ <;> omega
     have gap:13<=H-a:=by clear * - uAjZ large;omega
     have small:a<=11\/64<=τ\/21<=a:=by clear * - pattern70;omega
-    clear * - no low weak hy hn mn up cc68 small gap jet
+    clear * - sl no low weak hy hn mn up cc68 small gap jet
     rcases cc68 with c|c|c|c|c <;> omega
    have ab:a<=H-a+5:=by
-    clear * - low hh hi ha hy up cc68
+    clear * - sl low hh hi ha hy up cc68
     rcases cc68 with c|c|c|c|c <;> lia
    have ts:τ=32\/τ=64\/τ=96:=by clear * - no low weak hy hn mn hh up dv ab;lia
    have odd:=hard.odd (by clear * - jl;omega)
@@ -123,18 +150,18 @@ theorem uBYD {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have up:32<=τ:=by clear * - big dv;lia
  have more: -4<=8*a+20*ρ-8*τ:=by clear * - d low;lia
  have tied72:8*a+20*ρ-8*τ= -4→a<=H+1:=by clear * - tt hy pol up ha;lia
- clear * - up more ha mh pol weak hn mn hy cc68 tied72
+ clear * - sl up more ha mh pol weak hn mn hy cc68 tied72
  by_cases near72:8*a+20*ρ-8*τ= -4
  . have h72:=tied72 near72
    have cut:a<=5\/6<=a:=by lia
-   clear * - cut h72 near72 up weak hn mn hy cc68
+   clear * - sl cut h72 near72 up weak hn mn hy cc68
    rcases cut with h|h <;> rcases cc68 with c|c|c|c|c <;> lia
  have ge72:0<=8*a+20*ρ-8*τ:=by lia
- clear * - up ge72 ha mh pol weak hn mn hy cc68
+ clear * - sl up ge72 ha mh pol weak hn mn hy cc68
  rcases cc68 with c|c|c|c|c <;> lia
 theorem uBYE {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 2 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3) (pole:Pole72 a H ρ τ):
- 771437*(a%2)+(if 1<=a then 39378 else 0)<=512308*(8*a+20*ρ-8*τ)+152344*H-250808*a-105768*y-21069*τ+67000*max 0 (τ-32)+12071*φ+155522*i+942187*m+1578291*y:=by
+ (s:Site 2 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3) (pole:Pole72 a H ρ τ) (slope:SlopeGuard78 2 a H ρ τ y):
+ 771437*(a%2)+(if 1<=a then 39378 else 0)<=514459*(8*a+20*ρ-8*τ)+130836*H-246508*a-108512*y-9220*τ+60282*max 0 (τ-32)+10000*φ+155522*i+942187*m+1599799*y:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  obtain ⟨d,pol,pos,tr1,tr2,tr3⟩:=s.d rfl
@@ -149,6 +176,7 @@ theorem uBYE {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  rw [ite_eq_left (by clear * - big;lia:0<τ)] at hy
  have pol68:a<=8*a+20*ρ-8*τ\/4*a<=8*a+20*ρ-8*τ+4*H+16:=by clear * - pol hy big;lia
  have cc68:=clip72 s (by clear * - jl;omega) (by clear * - dv big;omega) rfl (by clear * - hy;omega) (by clear * - hy;omega) pol68 pole (by clear * - d;omega)
+ have sl:=slopeCases78 (D:=8*a+20*ρ-8*τ) (B:=if 8*a+20*ρ-8*τ+12*y<8 then 4 else 8*a+20*ρ-8*τ+12*y+4) rfl (by clear * - big;omega) slope rfl
  by_cases low:8*a+20*ρ-8*τ= 0
  . have hard:=s.hard (by clear * - jl;omega) big (by clear * - low;omega)
    have hh:=(pos low).1 (by clear * - big;omega)
@@ -173,10 +201,10 @@ theorem uBYE {l:ℕ} {a H ρ τ y t φ i m:ℤ}
       clear * - low hy tt aa bb large
       omega
      rcases hard.plus (by omega) aa (by clear * - tt aa large hy; omega) q with lo|⟨hh,_⟩ <;> omega
-    clear * - no low weak hy ip mn up cc68 tt hh ha large jet
+    clear * - sl no low weak hy ip mn up cc68 tt hh ha large jet
     rcases jet with jet|jet <;> rcases cc68 with c|c|c|c|c <;> lia
    have ab:a<=H-a+9:=by
-    clear * - low hh hi ha hy up cc68
+    clear * - sl low hh hi ha hy up cc68
     rcases cc68 with c|c|c|c|c <;> lia
    have ts:τ=32\/τ=64:=by clear * - no low weak hy ip mn hh up dv ab;lia
    rcases ts with rfl|rfl
@@ -188,16 +216,16 @@ theorem uBYE {l:ℕ} {a H ρ τ y t φ i m:ℤ}
      lia
  have up:32<=τ:=by clear * - big dv;lia
  have more: 4<=8*a+20*ρ-8*τ:=by clear * - d low;lia
- clear * - up more ha mh pol weak hn mn hy cc68
+ clear * - sl up more ha mh pol weak hn mn hy cc68
  by_cases near72:8*a+20*ρ-8*τ=4
  . have cut:a<=3 \/ a=4 \/ 5<=a:=by lia
    rcases cut with h|h|h <;> rcases cc68 with c|c|c|c|c <;> omega
  have ge72:8<=8*a+20*ρ-8*τ:=by lia
- clear * - up ge72 ha mh pol weak hn mn hy cc68
+ clear * - sl up ge72 ha mh pol weak hn mn hy cc68
  rcases cc68 with c|c|c|c|c <;> lia
 theorem uBYF {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 3 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3) (pole:Pole72 a H ρ τ):
- 771437*(a%2)<=512308*(8*a+20*ρ-8*τ)+152344*H-250808*a-105768*y-21069*τ+67000*max 0 (τ-32)+12071*φ-3965147+1578291*y:=by
+ (s:Site 3 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3) (pole:Pole72 a H ρ τ) (slope:SlopeGuard78 3 a H ρ τ y):
+ 771437*(a%2)<=514459*(8*a+20*ρ-8*τ)+130836*H-246508*a-108512*y-9220*τ+60282*max 0 (τ-32)+10000*φ-3965147+1599799*y:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  obtain ⟨d,sim,tr⟩:=s.tri rfl
@@ -207,8 +235,8 @@ theorem uBYF {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have weak:-1<=φ:=by clear * - pl;omega
  grind -ring (liaSteps:=2500)
 theorem uBYG {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 4 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3) (pole:Pole72 a H ρ τ):
- 771437*(a%2)<=512308*(8*a+20*ρ-8*τ)+152344*H-250808*a-105768*y-21069*τ+67000*max 0 (τ-32)+12071*φ:=by
+ (s:Site 4 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3) (pole:Pole72 a H ρ τ) (slope:SlopeGuard78 4 a H ρ τ y):
+ 771437*(a%2)<=514459*(8*a+20*ρ-8*τ)+130836*H-246508*a-108512*y-9220*τ+60282*max 0 (τ-32)+10000*φ:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
@@ -248,13 +276,14 @@ theorem uBYG {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have sy:=yu (by clear * - big;omega)
  have pol68:a<=8*a+20*ρ-8*τ\/4*a<=8*a+20*ρ-8*τ+4*H+16:=by clear * - pol sy big;omega
  have cc68:=clip72 s (by clear * - jl;omega) (by clear * - dv big;omega) rfl yl yh pol68 pole (by clear * - d;omega)
+ have sl:=slopeCases78 (D:=8*a+20*ρ-8*τ) (B:=if 8*a+20*ρ-8*τ+12*y<8 then 4 else 8*a+20*ρ-8*τ+12*y+4) rfl (by clear * - big;omega) slope rfl
  have law:=s.law64 (by clear * - jl;omega) (by clear * - big;omega)
  rw[max_eq_right (by clear * - big;omega:0<=τ-32)]
  have hrz:(a+y+ρ-2*τ+t)%4=0:=by clear * - az sz rz;omega
  by_contra! no
  have dd:8*a+20*ρ-8*τ=0\/8*a+20*ρ-8*τ=4:=by
   have even72:a%2=1->1<=H:=by clear * - tt sy mh;omega
-  clear * - no d weak big pol sy mh cc68 even72
+  clear * - sl no d weak big pol sy mh cc68 even72
   by_cases e:8*a+20*ρ-8*τ=8
   . have cut:a<=7 \/ a=8 \/ 9<=a:=by omega
     rcases cut with h|h|h <;> rcases cc68 with c|c|c|c|c <;> lia
@@ -277,7 +306,7 @@ theorem uBYG {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    .unfold root1
     clear * - tt aa sy dd bb large
     omega
-  clear * - dd big no weak cc68 sy phase70 ha large jet
+  clear * - sl dd big no weak cc68 sy phase70 ha large jet
   rcases jet with jet|jet <;> rcases cc68 with c|c|c|c|c <;> lia
  have lo: -4<=H-a:=by clear * - dd pol sy mh;omega
  have ab:4*a<=8*a+20*ρ-8*τ \/ 2*a<=2*(H-a)+(8*a+20*ρ-8*τ)+4:=by
@@ -296,7 +325,7 @@ theorem uBYG {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    have ts:τ=32\/τ=64\/τ=96:=by clear * - low dv big;omega
    rcases ts with rfl|rfl|rfl
    . have rest:a=2/\ρ=12/\(t=2\/t=6):=by
-      have small:a<=12:=by clear * - pat ha no weak de ab sy hH;omega
+      have small:a<=12:=by clear * - pat ha no weak de ab hi sy hH;omega
       have vals:a=2\/a=12:=by clear * - pat ha small;omega
       clear * - vals hH no weak de ab sy hrz tt sz
       rcases vals with rfl|rfl <;> lia
@@ -317,30 +346,30 @@ theorem uBYG {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    have ts:τ=32\/τ=64:=by clear * - de big dv lo no weak ab pol sy mh;omega
    clear * - de ts pat ha tt sy pol hrz no weak ab
    rcases ts with rfl|rfl <;> lia
-def mix15:Mix:=⟨512308,152344,-250808,-105768,-21069,67000,12071⟩
+def mix15:Mix:=⟨514459,130836,-246508,-108512,-9220,60282,10000⟩
 theorem node15 {k l:ℕ} {a H ρ τ y t φ i m h:ℤ}
- (row:Site k l a H ρ τ y t φ i m) (cap:k<=3) (level:h=32) (dv:h∣τ) (jl:l=3) (pole:Pole72 a H ρ τ):
+ (row:Site k l a H ρ τ y t φ i m) (cap:k<=3) (level:h=32) (dv:h∣τ) (jl:l=3) (pole:Pole72 a H ρ τ) (slope:SlopeGuard78 k a H ρ τ y):
  uka.den*(a%2)+uka.pen k a <=
- mix15.eval (8*a+20*ρ-8*τ) H a y τ (max 0 (τ-h)) φ+uka.node k+(uka.i*i+uka.m*m)+1578291*y:=by
+ mix15.eval (8*a+20*ρ-8*τ) H a y τ (max 0 (τ-h)) φ+uka.node k+(uka.i*i+uka.m*m)+1599799*y:=by
  subst h
  interval_cases k
- .have c:=uBYC row dv jl pole;simp[uka,mix15,Rate.pen,Rate.node,Mix.eval];lia
- .have c:=uBYD row dv jl pole;simp[uka,mix15,Rate.pen,Rate.node,Mix.eval];lia
- .have c:=uBYE row dv jl pole;simp[uka,mix15,Rate.pen,Rate.node,Mix.eval];lia
- .have hi:=row.nn;have hm:=row.mn;have c:=uBYF row dv jl pole;simp[uka,mix15,Rate.pen,Rate.node,Mix.eval];lia
+ .have c:=uBYC row dv jl pole slope;simp[uka,mix15,Rate.pen,Rate.node,Mix.eval];lia
+ .have c:=uBYD row dv jl pole slope;simp[uka,mix15,Rate.pen,Rate.node,Mix.eval];lia
+ .have c:=uBYE row dv jl pole slope;simp[uka,mix15,Rate.pen,Rate.node,Mix.eval];lia
+ .have hi:=row.nn;have hm:=row.mn;have c:=uBYF row dv jl pole slope;simp[uka,mix15,Rate.pen,Rate.node,Mix.eval];lia
 theorem uCdT {l:ℕ} {a H ρ τ y t φ i m h:ℤ}
- (s:Site 4 l a H ρ τ y t φ i m) (level:h=32) (dv:h∣τ) (jl:l=3) (pole:Pole72 a H ρ τ):
+ (s:Site 4 l a H ρ τ y t φ i m) (level:h=32) (dv:h∣τ) (jl:l=3) (pole:Pole72 a H ρ τ) (slope:SlopeGuard78 4 a H ρ τ y):
  uka.den*(a%2) <= mix15.eval (8*a+20*ρ-8*τ) H a y τ (max 0 (τ-h)) φ:=by
  subst h
- have c:=uBYG s dv jl pole
+ have c:=uBYG s dv jl pole slope
  simp only[uka,mix15,Mix.eval]
  omega
 theorem cost15 {W A R H Y₀ S U C B n0 n1 v den E i m Yn:ℤ}
  (b:Bounds W A R H Y₀ S U C B) (narrow:3*Yn<=S+4550) (source:8*U+128<=S)
  (data:uka.den*den+uka.e*E <=
  mix15.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B+
- (uka.z*n0+uka.o*n1-uka.v*v)+(uka.i*i+uka.m*m)+1578291*Yn):
- Rate.paid uka 4110398 W n0 n1 v den E i m:=by
+ (uka.z*n0+uka.o*n1-uka.v*v)+(uka.i*i+uka.m*m)+1599799*Yn):
+ Rate.paid uka 4115638 W n0 n1 v den E i m:=by
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid
  simp only [mix15,Mix.eval] at data
@@ -354,7 +383,7 @@ set_option maxRecDepth 7000
 set_option maxHeartbeats 6000000
 theorem uBdJ {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=4) (pole:Pole72 a H ρ τ):
- 771437*(a%2)<=510406*(8*a+20*ρ-8*τ)+138100*H-221348*a+198543*y-27155*τ+110000*max 0 (τ-32)+7322290+155522*i+942187*m:=by
+ 771437*(a%2)<=510878*(8*a+20*ρ-8*τ)+136212*H-223236*a+198543*y-28612*τ+110000*max 0 (τ-32)+7322290+155522*i+942187*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  have f:=s.fl (by clear * - jl;omega)
@@ -412,7 +441,7 @@ theorem uBdJ {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  lia
 theorem uBdK {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=4) (pole:Pole72 a H ρ τ):
- 771437*(a%2)<=510406*(8*a+20*ρ-8*τ)+138100*H-221348*a+198543*y-27155*τ+110000*max 0 (τ-32)+3640208+155522*i+942187*m:=by
+ 771437*(a%2)<=510878*(8*a+20*ρ-8*τ)+136212*H-223236*a+198543*y-28612*τ+110000*max 0 (τ-32)+3640208+155522*i+942187*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  have f:=s.fl (by clear * - jl;omega)
@@ -491,7 +520,7 @@ theorem uBdK {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    have branches:τ=32\/τ=64\/τ=96\/τ=128\/τ=160:=by clear * - big dv top;lia
    rcases branches with rfl|rfl|rfl|rfl|rfl
    . have pick64:a=1:=by clear * - ha compact64 pattern64;lia
-     rcases pick64 with rfl; lia
+     rcases pick64 with rfl; omega
    . have pick64:a=3\/a=13:=by clear * - ha compact64 pattern64;lia
      rcases pick64 with rfl|rfl <;> lia
    . have pick64:a=5\/a=15\/a=25:=by clear * - ha compact64 pattern64;lia
@@ -515,7 +544,7 @@ theorem uBdK {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  lia
 theorem uBdL {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=4) (pole:Pole72 a H ρ τ):
- 771437*(a%2)+(if 1<=a then 39378 else 0)<=510406*(8*a+20*ρ-8*τ)+138100*H-221348*a+198543*y-27155*τ+110000*max 0 (τ-32)+155522*i+942187*m:=by
+ 771437*(a%2)+(if 1<=a then 39378 else 0)<=510878*(8*a+20*ρ-8*τ)+136212*H-223236*a+198543*y-28612*τ+110000*max 0 (τ-32)+155522*i+942187*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl (by clear * - jl;omega)
@@ -596,7 +625,7 @@ theorem uBdL {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  lia
 theorem uBdM {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=4) (pole:Pole72 a H ρ τ):
- 771437*(a%2)<=510406*(8*a+20*ρ-8*τ)+138100*H-221348*a+198543*y-27155*τ+110000*max 0 (τ-32)-3965147:=by
+ 771437*(a%2)<=510878*(8*a+20*ρ-8*τ)+136212*H-223236*a+198543*y-28612*τ+110000*max 0 (τ-32)-3965147:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl (by clear * - jl;omega)
@@ -612,7 +641,7 @@ theorem uBdM {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  lia
 theorem uBdN {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=4) (pole:Pole72 a H ρ τ):
- 771437*(a%2)<=510406*(8*a+20*ρ-8*τ)+138100*H-221348*a+198543*y-27155*τ+110000*max 0 (τ-32):=by
+ 771437*(a%2)<=510878*(8*a+20*ρ-8*τ)+136212*H-223236*a+198543*y-28612*τ+110000*max 0 (τ-32):=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl (by clear * - jl;omega)
@@ -713,7 +742,7 @@ theorem uBdN {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - ha hn mn mh ge24 big hy pol cc68
  lia
 theorem uBZ9 {h:ℤ} {l:ℕ} (level:h=32) (jl:l=4):
- u9R ⟨510406,138100,-221348,198543,-27155,110000,0⟩ uka h l:=by
+ u9R ⟨510878,136212,-223236,198543,-28612,110000,0⟩ uka h l:=by
  intro k a H ρ τ y t φ i m row dv pole
  have hi:=row.nn;have hm:=row.mn;have cap:=row.kind
  subst h;have dw:=dv
@@ -729,7 +758,7 @@ theorem uChq {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),u9R p r h l->
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=32) (jl:l=4):
- Rate.paid uka 4110398 W n0 n1 v den E i m:=by
+ Rate.paid uka 4115638 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (uBZ9 level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data
@@ -749,8 +778,8 @@ private theorem uAH2 {a ρ τ y t φ r:ℤ} (big:8<=τ)
  unfold fee64 at ff
  lia
 theorem uBjn {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 0 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3) (pole:Pole72 a H ρ τ):
- 771437*(a%2)<=512118*(8*a+20*ρ-8*τ)+154246*H-251190*a+428361*y-13737*τ+138337*φ+7322290+155522*i+942187*m:=by
+ (s:Site 0 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3) (pole:Pole72 a H ρ τ) (slope:SlopeGuard78 0 a H ρ τ y):
+ 771437*(a%2)<=514200*(8*a+20*ρ-8*τ)+133426*H-247026*a+430000*y-2038*τ+138337*φ+7322290+155522*i+942187*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  obtain ⟨d,pol⟩:=s.z rfl
@@ -785,15 +814,16 @@ theorem uBjn {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have paid : -(a+y+ρ-2*τ)-3*t-4<=4*φ \/ t-(a+y+ρ-2*τ)-8<=8*φ:=by
   clear * - paid;omega
  have hh:=clip72 s (by clear * - jl;omega) (by clear * - dv big;omega) rfl py yy (by clear * - pol hy big d;omega) pole (by clear * - d;omega)
+ have sl:=slopeCases78 (D:=8*a+20*ρ-8*τ) (B:=if 8*a+20*ρ-8*τ+12*y<8 then 4 else 8*a+20*ρ-8*τ+12*y+4) rfl (by clear * - big;omega) slope rfl
  by_contra! no
  have ab:4*a<=8*a+20*ρ-8*τ+12*y \/ 2*a<=2*(H-a)+8*a+20*ρ-8*τ+4+14*y:=by
-  clear * - ha tt mh hn mn hy weak no hh big d pol paid
+  clear * - sl ha tt mh hn mn hy weak no hh big d pol paid
   rcases hh with h|h|h|h|h <;> lia
  clear * - ha tt mh hn mn hy weak no big d pol ab paid
  lia
 theorem uBjo {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 1 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3) (pole:Pole72 a H ρ τ):
- 771437*(a%2)<=512118*(8*a+20*ρ-8*τ)+154246*H-251190*a+428361*y-13737*τ+138337*φ+3640208+155522*i+942187*m:=by
+ (s:Site 1 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3) (pole:Pole72 a H ρ τ) (slope:SlopeGuard78 1 a H ρ τ y):
+ 771437*(a%2)<=514200*(8*a+20*ρ-8*τ)+133426*H-247026*a+430000*y-2038*τ+138337*φ+3640208+155522*i+942187*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  obtain ⟨d,pol,pos,first,tr⟩:=s.o rfl
@@ -835,6 +865,7 @@ theorem uBjo {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have paid : -(a+y+ρ-2*τ)-3*t-4<=4*φ \/ t-(a+y+ρ-2*τ)-8<=8*φ:=by
   clear * - paid;lia
  have hh:=clip72 s (by clear * - jl;omega) (by clear * - dv big;omega) rfl py yy (by clear * - pol hy big d;omega) pole (by clear * - d;omega)
+ have sl:=slopeCases78 (D:=8*a+20*ρ-8*τ) (B:=if 8*a+20*ρ-8*τ+12*y<8 then 4 else 8*a+20*ρ-8*τ+12*y+4) rfl (by clear * - big;omega) slope rfl
  by_contra! no
  by_cases de:8*a+20*ρ-8*τ= -8
  . have hH:=(pos de).2
@@ -853,7 +884,7 @@ theorem uBjo {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    have odd:=hard.odd (by clear * - jl;omega)
    unfold root1 at odd
    have ab:4*a<=8*a+20*ρ-8*τ+12*y \/ 2*a<=2*(H-a)+8*a+20*ρ-8*τ+4+14*y:=by
-    clear * - ha tt mh hn mn hy weak no hh big d pol paid st de
+    clear * - sl ha tt mh hn mn hy weak no hh big d pol paid st de
     by_cases aa:2<=a
     . by_cases th:3<=t
       . have hst:=st aa th; rcases hh with h|h|h|h|h <;> lia
@@ -904,11 +935,11 @@ theorem uBjo {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    . clear * - left right pat;lia
    . clear * - left right pat;lia
  have ge8: -4<=8*a+20*ρ-8*τ:=by clear * - d de;lia
- clear * - ha tt mh hn mn hy weak no hh big ge8 pol paid
+ clear * - sl ha tt mh hn mn hy weak no hh big ge8 pol paid
  rcases hh with h|h|h|h|h <;> lia
 theorem uBjp {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 2 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3) (pole:Pole72 a H ρ τ):
- 771437*(a%2)+(if 1<=a then 39378 else 0)<=512118*(8*a+20*ρ-8*τ)+154246*H-251190*a+428361*y-13737*τ+138337*φ+155522*i+942187*m:=by
+ (s:Site 2 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3) (pole:Pole72 a H ρ τ) (slope:SlopeGuard78 2 a H ρ τ y):
+ 771437*(a%2)+(if 1<=a then 39378 else 0)<=514200*(8*a+20*ρ-8*τ)+133426*H-247026*a+430000*y-2038*τ+138337*φ+155522*i+942187*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  obtain ⟨d,pol,pos,tr1,tr2,tr3⟩:=s.d rfl
@@ -936,6 +967,7 @@ theorem uBjp {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have paid : -(a+y+ρ-2*τ)-3*t-4<=4*φ \/ t-(a+y+ρ-2*τ)-8<=8*φ:=by
   clear * - paid;lia
  have hh:=clip72 s (by clear * - jl;omega) (by clear * - dv big;omega) rfl py yy (by clear * - pol hy big d;omega) pole (by clear * - d;omega)
+ have sl:=slopeCases78 (D:=8*a+20*ρ-8*τ) (B:=if 8*a+20*ρ-8*τ+12*y<8 then 4 else 8*a+20*ρ-8*τ+12*y+4) rfl (by clear * - big;omega) slope rfl
  by_contra! no
  by_cases de:8*a+20*ρ-8*τ= 0
  . have hH:=(pos de).1 (by clear * - big;omega)
@@ -956,7 +988,7 @@ theorem uBjp {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    have odd:=hard.odd (by clear * - jl;omega)
    unfold root1 at odd
    have ab:4*a<=8*a+20*ρ-8*τ+12*y \/ 2*a<=2*(H-a)+8*a+20*ρ-8*τ+4+14*y:=by
-    clear * - ha tt mh hn mn hy weak no hh big d pol paid st de
+    clear * - sl ha tt mh hn mn hy weak no hh big d pol paid st de
     by_cases aa:2<=a
     . by_cases th:3<=t
       . have hst:=st aa th; rcases hh with h|h|h|h|h <;> lia
@@ -968,7 +1000,7 @@ theorem uBjp {l:ℕ} {a H ρ τ y t φ i m:ℤ}
     clear * - ha tt hn mn hy no lowt paid de big hH weak dv pat71 charge az sz rz
     by_contra! fail
     have lim71:τ<=319:=by
-     have cost:154246*H-251190*a+428361*y-13737*τ+138337*φ<810815:=by
+     have cost:133426*H-247026*a+430000*y-2038*τ+138337*φ<810815:=by
       clear * - no de hn mn
       split at no <;> omega
      rcases paid with h|h <;> linarith only [cost,h,lowt,tt,hy,de,fail,ha]
@@ -990,7 +1022,7 @@ theorem uBjp {l:ℕ} {a H ρ τ y t φ i m:ℤ}
      subst a;lia
    . have span:a=81:=by clear * - left right pat;lia
      clear * - span tt hn mn hy weak no lowt paid hH de st sz pl odd he pay rz claim
-     subst a;lia
+     subst a;omega
    . clear * - left right pat;lia
    . have span:a=119:=by clear * - left right pat;lia
      clear * - span tt hn mn hy weak no lowt paid hH de st sz pl odd he pay rz claim
@@ -1009,11 +1041,11 @@ theorem uBjp {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    . clear * - left right pat;lia
    . clear * - left right pat;lia
  have ge16: 4<=8*a+20*ρ-8*τ:=by clear * - d de;lia
- clear * - ha tt mh hn mn hy weak no hh big ge16 pol paid
+ clear * - sl ha tt mh hn mn hy weak no hh big ge16 pol paid
  rcases hh with h|h|h|h|h <;> lia
 theorem uBjq {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 3 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3) (pole:Pole72 a H ρ τ):
- 771437*(a%2)<=512118*(8*a+20*ρ-8*τ)+154246*H-251190*a+428361*y-13737*τ+138337*φ-3965147:=by
+ (s:Site 3 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3) (pole:Pole72 a H ρ τ) (slope:SlopeGuard78 3 a H ρ τ y):
+ 771437*(a%2)<=514200*(8*a+20*ρ-8*τ)+133426*H-247026*a+430000*y-2038*τ+138337*φ-3965147:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  obtain ⟨d,sim,tr⟩:=s.tri rfl
@@ -1036,15 +1068,16 @@ theorem uBjq {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have paid : -(a+y+ρ-2*τ)-3*t-4<=4*φ \/ t-(a+y+ρ-2*τ)-8<=8*φ:=by
   clear * - paid;omega
  have hh:=clip72 s (by clear * - jl;omega) (by clear * - dv big;omega) rfl py yy (by clear * - pol hy big d;omega) pole (by clear * - d;omega)
+ have sl:=slopeCases78 (D:=8*a+20*ρ-8*τ) (B:=if 8*a+20*ρ-8*τ+12*y<8 then 4 else 8*a+20*ρ-8*τ+12*y+4) rfl (by clear * - big;omega) slope rfl
  by_contra! no
  have ab:4*a<=8*a+20*ρ-8*τ+12*y \/ 2*a<=2*(H-a)+8*a+20*ρ-8*τ+4+14*y:=by
-  clear * - ha tt mh hn mn hy weak no hh big d pol paid
+  clear * - sl ha tt mh hn mn hy weak no hh big d pol paid
   rcases hh with h|h|h|h|h <;> lia
  clear * - ha tt mh hn mn hy weak no big d pol ab paid
  lia
 theorem uBjr {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 4 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3) (pole:Pole72 a H ρ τ):
- 771437*(a%2)<=512118*(8*a+20*ρ-8*τ)+154246*H-251190*a+428361*y-13737*τ+138337*φ:=by
+ (s:Site 4 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=3) (pole:Pole72 a H ρ τ) (slope:SlopeGuard78 4 a H ρ τ y):
+ 771437*(a%2)<=514200*(8*a+20*ρ-8*τ)+133426*H-247026*a+430000*y-2038*τ+138337*φ:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
@@ -1097,6 +1130,7 @@ theorem uBjr {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have paid : -(a+y+ρ-2*τ)-3*t-4<=4*φ \/ t-(a+y+ρ-2*τ)-8<=8*φ:=by
   clear * - paid;lia
  have hh:=clip72 s (by clear * - jl;omega) (by clear * - dv big;omega) rfl py yy (by clear * - pol hy big d;omega) pole (by clear * - d;omega)
+ have sl:=slopeCases78 (D:=8*a+20*ρ-8*τ) (B:=if 8*a+20*ρ-8*τ+12*y<8 then 4 else 8*a+20*ρ-8*τ+12*y+4) rfl (by clear * - big;omega) slope rfl
  by_contra! no
  by_cases de:8*a+20*ρ-8*τ= 0
  . have hH:=(pos (by clear * - big;omega) de).1
@@ -1110,7 +1144,7 @@ theorem uBjr {l:ℕ} {a H ρ τ y t φ i m:ℤ}
     lia
    have par:a%2=0:=by clear * - de az hy dv;lia
    have ab:4*a<=8*a+20*ρ-8*τ+12*y \/ 2*a<=2*(H-a)+8*a+20*ρ-8*τ+4+14*y:=by
-    clear * - ha tt mh hn mn hy weak no hh big d pol paid st de
+    clear * - sl ha tt mh hn mn hy weak no hh big d pol paid st de
     by_cases aa:2<=a
     . by_cases th:3<=t
       . have hst:=st aa th; rcases hh with h|h|h|h|h <;> lia
@@ -1130,25 +1164,29 @@ theorem uBjr {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    . clear * - left right pat;lia
    . clear * - left right pat;lia
  have ge16: 4<=8*a+20*ρ-8*τ:=by clear * - d de;lia
- clear * - ha tt mh hn mn hy weak no hh big ge16 pol paid
- rcases hh with h|h|h|h|h <;> lia
+ clear * - sl ha tt mh hn mn hy weak no hh big ge16 pol paid
+ rcases hh with h|h|h|h|h <;> rcases sl with u|u|u|u <;> lia
+def u9RSlope78 (p:Mix) (r:Rate) (h:ℤ) (l:ℕ) : Prop :=
+ ∀ {k:ℕ} {a H ρ τ y t φ i m:ℤ}, Site k l a H ρ τ y t φ i m -> h∣τ ->
+  Pole72 a H ρ τ -> SlopeGuard78 k a H ρ τ y ->
+  r.den*(a%2)+r.pen k a<=p.eval (8*a+20*ρ-8*τ) H a y τ (ucQ h τ) φ+r.node k+(r.i*i+r.m*m)
 theorem uBbo {h:ℤ} {l:ℕ} (level:64∣h) (jl:l=3):
- u9R ⟨512118,154246,-251190,428361,-13737,0,138337⟩ uka h l:=by
- intro k a H ρ τ y t φ i m row dv pole
+ u9RSlope78 ⟨514200,133426,-247026,430000,-2038,0,138337⟩ uka h l:=by
+ intro k a H ρ τ y t φ i m row dv pole slope
  have hi:=row.nn;have hm:=row.mn;have cap:=row.kind
  have dw:=dvd_trans level dv
  interval_cases k
- .have c:=uBjn row dw jl pole;simp [uka,Rate.pen,Rate.node,Mix.eval];lia
- .have c:=uBjo row dw jl pole;simp [uka,Rate.pen,Rate.node,Mix.eval];lia
- .have c:=uBjp row dw jl pole;simp [uka,Rate.pen,Rate.node,Mix.eval];lia
- .have c:=uBjq row dw jl pole;simp [uka,Rate.pen,Rate.node,Mix.eval];lia
- .have c:=uBjr row dw jl pole;simp [uka,Rate.pen,Rate.node,Mix.eval];lia
+ .have c:=uBjn row dw jl pole slope;simp [uka,Rate.pen,Rate.node,Mix.eval];lia
+ .have c:=uBjo row dw jl pole slope;simp [uka,Rate.pen,Rate.node,Mix.eval];lia
+ .have c:=uBjp row dw jl pole slope;simp [uka,Rate.pen,Rate.node,Mix.eval];lia
+ .have c:=uBjq row dw jl pole slope;simp [uka,Rate.pen,Rate.node,Mix.eval];lia
+ .have c:=uBjr row dw jl pole slope;simp [uka,Rate.pen,Rate.node,Mix.eval];lia
 theorem uCiI {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (b:Bounds W A R H Y₀ S U C B)
- (invoice:∀ (p:Mix) (r:Rate),u9R p r h l->
+ (invoice:∀ (p:Mix) (r:Rate),u9RSlope78 p r h l->
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:64∣h) (jl:l=3):
- Rate.paid uka 4110398 W n0 n1 v den E i m:=by
+ Rate.paid uka 4115638 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (uBbo level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data

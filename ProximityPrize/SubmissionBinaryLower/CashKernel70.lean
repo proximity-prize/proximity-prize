@@ -21,9 +21,9 @@ open ucb ucZ ucK ubw
 open ucD
 open ProximityPrize.SubmissionBinaryLower.ucH
 open FifthJet uco Twin.Cool.Link.Root
-noncomputable def uc2 (e:ℕ):ℝ:=if e=13 then 68/3 else if e=14 then 40 else 32
+noncomputable def uc2 (e:ℕ):ℝ:=if e=13 then 128/5 else if e=14 then 44 else 32
 theorem uAp2 (e:ℕ):0<uc2 e:=by unfold uc2;split_ifs<;>norm_num
-noncomputable def zeroCost70 (e:ℕ):ℝ:=if e=14 then 183/100 else uc2 e*7/160
+noncomputable def zeroCost70 (e:ℕ):ℝ:=if e=14 then 41/20 else uc2 e*7/160
 namespace ubr
 noncomputable section
 local notation "φ" => algebraMap K[X] RatK
@@ -69,7 +69,7 @@ private theorem earn70 {ι₀:Type} [Fintype ι₀] {P Q:ι₀-> L[X]} {w:ℕ} (
  have p:= (rootMultiplicity_pos c).mpr (show (R i*S j-S i*R j).IsRoot 0 from eq)
  simp[mi,mj,min_eq_left (show 1<=(R i*S j-S i*R j).rootMultiplicity 0 from p)]
 private theorem uCBR (N M src dst g z u cost:ℝ)
- (hz:(z=7 /\ u=68/3 /\ cost=119/120) \/ (z=89/10 /\ u=40 /\ cost=183/100))
+ (hz:(z=7 /\ u=128/5 /\ cost=28/25) \/ (z=89/10 /\ u=44 /\ cost=41/20))
  (pos:0<N) (le:M<=N) (gn:0<=g)
  (paid:src+M^2<=dst \/ src<=dst /\ u/N*M<=g):
  3*(z/N)^2*src+u/N*M<=3*(z/N)^2*dst+cost+g:=by
@@ -80,9 +80,9 @@ private theorem uCBR (N M src dst g z u cost:ℝ)
   have w:u/N*M<=3*(z/N)^2*M^2+cost:=by
    rcases hz with ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,rfl⟩
    .field_simp
-    nlinarith only [sq_nonneg (7*N-80*M),sq_nonneg M]
+    nlinarith only [sq_nonneg (64*N-735*M),sq_nonneg M]
    .field_simp
-    nlinarith only [sq_nonneg (7*N-80*M),sq_nonneg M,sq_nonneg N]
+    nlinarith only [sq_nonneg (2200*N-23763*M),sq_nonneg M,sq_nonneg N]
   linarith only[v,w,gn]
  have h:=mul_le_mul_of_nonneg_left k (by positivity:0<=3*(z/N)^2)
  linarith only[h,b,cp]
@@ -101,7 +101,7 @@ theorem uD0F (x:Option L) (hx:¬token D x=1)
   (ee:t.tier.e=13\/t.tier.e=14) (tt:tord (μ T) x=0) (pv:0<varG W₀ t.tier.G a x)
   (u:L) (eq:x=some u) (one:idle70 D u=1):
   ∃c:ℕ,(C (X^c):BiPoly L)∣chart W₀ H₀ h₀ x/\t.net68 x+
-   (if t.tier.e=13 then 68/3 else (40:ℝ))/(Fintype.card (↥t.labels):ℝ)*(∑i,(wage t.P t.Q (target D) (idle70 D) x i:ℝ))<=(if t.tier.e=13 then 18 else if t.tier.e=14 then 18 else 27)*(c:ℝ)+19*tord (μ T) x:=by
+   (if t.tier.e=13 then 128/5 else (44:ℝ))/(Fintype.card (↥t.labels):ℝ)*(∑i,(wage t.P t.Q (target D) (idle70 D) x i:ℝ))<=(if t.tier.e=13 then 17 else if t.tier.e=14 then 17 else 27)*(c:ℝ)+19*tord (μ T) x:=by
   have tx:token D x=0:=by have:=token_le D x;omega
   let p:=wage t.P t.Q (target D) (marksLow D T)
   have px:p x=fun _=>0:=by
@@ -134,7 +134,7 @@ def Safe70:Prop:=T=1/\∀j:I,D.k j=0->∀i:↥t.labels,
  pZ (some (point j)) i=1->valueG W₀ H₀ 4 h₀ t.P t.Q (some (point j)) i=0
 def Gift70 (ℓ:ℕ) (gift:ℝ):Prop:=gift=0 \/
  t.Safe70 /\ ∃q:ℕ,gift<=8*((ℓ:ℝ)-q)-(D.n0:ℝ)*7/20 /\
-  ∀i:↥t.labels,(1476740:ℝ)-q<=∑j:I,((p₀ (some (point j)) i:ℝ)+(pZ (some (point j)) i:ℝ))
+  ∀i:↥t.labels,(1476660:ℝ)-q<=∑j:I,((p₀ (some (point j)) i:ℝ)+(pZ (some (point j)) i:ℝ))
 theorem uDhp (he:t.tier.e=13\/t.tier.e=14) (safe:t.Safe70) (x:Option L):
  3*(ueJ t.tier.e/n₀)^2*(∑i,∑j,kt (token D) x i j)+uc2 t.tier.e/n₀*(∑i,(pZ x i:ℝ))<=
  3*(ueJ t.tier.e/n₀)^2*(∑i,∑j,kt (fun u=>token D u+zero70 D u) x i j)+zeroCost70 t.tier.e*(zero70 D x:ℝ)+t.home70 x:=by

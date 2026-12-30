@@ -373,7 +373,7 @@ theorem uCA6 (data:A.TerminalData B r) (input:NativeInputs A r)
    push_cast at fees ⊢
    exact fees
   .intro hp
-   have hH:H=64 \/ H=128:=by omega
+   have hH:H=64 \/ H=128 \/ H=256 \/ H=512:=by omega
    have hj:5<=j:=by
     by_contra! h
     have small:(2:ℕ)^j<=2^4:=Nat.pow_le_pow_right (by decide) (by omega)
@@ -1273,6 +1273,1840 @@ theorem pay77_122_1 {i b v k r e w a g c D db ds H:ℤ}
        .rcases posV with q8z0|q8z1
         .linarith only[hf,dt,ii,bn,a1,c1,eqL,s0,so2,zlo,q3z1x1,q4z1x0,q4z1x1,q4z1x2,q7z1,q8z0]
         .linarith only[hf,dt,bn,iv,a0,c1,eqL,s0,so2,zlo,q3z1x1,q4z1x0,q4z1x1,q4z1x2,q7z1,q8z1]
+set_option maxHeartbeats 160000000 in
+theorem hotPay78 {i b v k r e w a g c D db ds H:ℤ}
+ (h:Paid75 i b v k r e w a g c D db ds H)
+ (m:Moving77 i b v k r e w a g ds)
+ (hs:0<g -> r+i<w -> ds=0 -> 2*r-w+e-a<0 -> 3*e+v-2*i<=1 -> 5*(8*k-4*w+a+e)+35*e-25-21*i<=H):
+  0<=148715*i-43068*b-118363*v+59555*k+37036*r+44888*e-43855*w+3969*(a-a%2)+14078*c-15305*g+122444*D+1534*H-200000*db-53941*ds:=by
+ obtain ⟨h,hp,dt,d0,bp,raw,one,two⟩:=h
+ obtain ⟨⟨⟨ii,bi,bn,vn,iv,en,eu,er,rn,kn,so⟩,an,av,cn,km,gd,cs⟩,gn,hc,fr⟩:=h
+ obtain ⟨src,pos⟩:=m
+ simp only[if_true] at fr
+ obtain ⟨z,u,n,_,_,zn,_,zd,ord,loU,parts⟩:=fr
+ norm_num at parts zd ord
+ let N:=D/2
+ have nlo:2*N<=D:=by clear * - ii; dsimp only[N];omega
+ have nhi:D<=2*N+1:=by clear * - ii; dsimp only[N];omega
+ let A:=a/2
+ let G:=g/16
+ let C:=c/32
+ let Lq:=(k-r+w)/8
+ let B:=Lq/2
+ let R:=(r-e)/2
+ let S:=ds/2
+ let Zh:=if 0<g then e else 0
+ have eqA:a-a%2=2*A:=by clear * - ii; dsimp only[A];omega
+ have a0:2*A<=a:=by clear * - ii; dsimp only[A];omega
+ have a1:a<=2*A+1:=by clear * - ii; dsimp only[A];omega
+ have eqG:g=16*G:=by clear * - gd;dsimp only[G];omega
+ have eqC:c=32*C:=by clear * - hc gd G;dsimp only[C,G];omega
+ have c0:c<=g:=by clear * - hc;clear * - hc;omega
+ have c1:g<=c+16:=by clear * - hc;clear * - hc;omega
+ have eqL:k-r+w=8*Lq:=by clear * - km;dsimp only[Lq];omega
+ have b0:2*B<=Lq:=by clear * - ii; dsimp only[B];omega
+ have b1:Lq<=2*B+1:=by clear * - ii; dsimp only[B];omega
+ have er0:r-e=2*R:=by clear * - er;dsimp only[R];omega
+ have s0:2*S<=ds:=by clear * - ii; dsimp only[S];omega
+ have s1:ds<=2*S+1:=by clear * - ii; dsimp only[S];omega
+ have dlow:2*B-Lq<=D:=by
+  clear * - loU zd ord
+  dsimp only[B,Lq]
+  omega
+ have af:5*ds-2*S<=a:=by
+  clear * - pos an
+  by_cases dp:0<ds
+  .have ht:=(pos dp).2.1;dsimp only[S];omega
+  .dsimp only[S];omega
+ have det:3*ds-2*S<=k+i:=by
+  clear * - pos kn
+  by_cases dp:0<ds
+  .have ht:=(pos dp).2.2.1;dsimp only[S];omega
+  .dsimp only[S];omega
+ have so2:4*v-3*i+b<=2*k-w-4*ds+2*S:=by
+  clear * - pos so
+  by_cases dp:0<ds
+  .have ht:=(pos dp).2.2.2.1;dsimp only[S];omega
+  .dsimp only[S];omega
+ have posV:ds=0\/v=0:=by
+  clear * - pos d0
+  by_cases dp:0<ds
+  .exact Or.inr (pos dp).1
+  .exact Or.inl (by omega)
+ have posY:ds=0\/g=0\/e=i:=by
+  clear * - pos gn d0
+  by_cases dp:0<ds
+  .by_cases gp:0<g
+   .exact Or.inr (Or.inr ((pos dp).2.2.2.2.1 gp))
+   .exact Or.inr (Or.inl (by omega))
+  .exact Or.inl (by omega)
+ have sh:ds=0\/w<=r+i\/2*g-i<=r\/w<=2*r-7*ds+4*S+i:=by
+  clear * - pos d0
+  by_cases dp:0<ds
+  .have t:=(pos dp).2.2.2.2.2;dsimp only[S];omega
+  .exact Or.inl (by omega)
+ have src1:g=0\/i=0\/e=1:=by clear * - src ii iv vn gn;omega
+ have av1:v=0\/a=1:=by clear * - av vn iv ii;omega
+ have high:w<=r+i\/(w=2*g+a-r/\w<=2*r+i-4*v/\5*w<=4*g+4*r-2*e+5*i+2):=cs.imp_right (fun d=>⟨d.1,d.2.1,d.2.2.1⟩)
+ have gl:g=0\/16<=g:=by clear * - gn gd;clear * - gn gd;omega
+ have size:g=0\/(g=16\/(32<=g/\2*g<=3*c)):=by
+  clear * - gn gd hc
+  omega
+ have vz:v=0\/g=0\/e=1:=by
+  clear * - parts ii iv vn
+  rcases parts with ⟨gz,_⟩|⟨_,_,ve,_⟩
+  .omega
+  .omega
+ have zlo:0<=Zh:=by clear * - en;dsimp only[Zh];split<;>omega
+ have zhi:Zh<=e:=by clear * - en;dsimp only[Zh];split<;>omega
+ have matchZ:(g=0/\Zh=0)\/(16<=g/\Zh=e):=by clear * - gl;dsimp only[Zh];split<;>omega
+ have zz:g>=16\/(w<=r+i/\(0<=w\/ -w<=k)/\(v=0\/(2<=r/\w<=0/\(0<=w\/1-w<=k)))/\(-Lq<=D\/Lq<=D)):=by
+  clear * - parts ii iv vn eqL gl
+  rcases parts with ⟨gz,hw,neg,three,away⟩|⟨gp,_⟩
+  .refine .inr ⟨hw,by omega,?_,by omega⟩
+   rcases eq_or_ne v 1 with hv|hv
+   .obtain ⟨vr,vl,vn⟩:=three hv;omega
+   .omega
+  .omega
+ have gp:g=0\/(g<=r/\(2*g<=w+r\/2*g-i<=r)/\(5*g<=4*r\/2*g<=w+r)/\w<=2*r+i)\/
+   (k=r-w/\0<=D/\(v=0\/2<=r)/\(a+2*g-w-r<=16*N+8\/2*g-r-i<=32*N+16))\/
+   (w=2*g+a-r/\w<=2*r+i-4*v/\5*w<=4*g+4*r-2*e+5*i+2):=by
+  clear * - parts ii iv vn
+  rcases parts with ⟨gz,_⟩|⟨_,_,_,⟨q,s,t,_,u⟩|⟨q,nd,vr,_,hn,alt⟩|⟨q,s,t,_⟩⟩
+  .exact .inl gz
+  .exact .inr (.inl ⟨q,by omega,t,u⟩)
+  .dsimp only[N];exact .inr (.inr (.inl ⟨q,by omega,by omega,by omega⟩))
+  .exact .inr (.inr (.inr ⟨q,s,t⟩))
+ have ax1:1 <= i \/ k<=13\/15<=k\/r<=10\/12<=r\/w<=20\/22<=w\/1<=a\/g<=15\/17<=g\/40<=H:=by clear * - ii an one;omega
+ have ax2:1 <= i \/ k<=13\/15<=k\/r<=11\/13<=r\/w<=21\/23<=w\/a<=1\/3<=a\/g<=15\/17<=g\/30<=H:=by clear * - ii two;omega
+ have ax3:g=0 \/ w<=r+i \/ 1<=ds \/ 0<=2*r-w+e-a \/ 2<=3*e+v-2*i \/ 5*(8*k-4*w+a+e)+35*e-25-21*i<=H:=by
+  clear * - hs d0 gn
+  omega
+ rw[eqA] at dt ⊢
+ change 0<=148715*i-43068*b-118363*v+59555*k+37036*r+44888*e-43855*w+3969*(2*A)+14078*c-15305*g+122444*D+1534*H-200000*db-53941*ds
+ by_contra! hn
+ have hf:148715*i-43068*b-118363*v+59555*k+37036*r+44888*e-43855*w+3969*(2*A)+14078*c-15305*g+122444*D+1534*H-200000*db-53941*ds<= -1:=by clear * - hn;omega
+ rcases raw with q0z0|⟨q0z1x0,q0z1x1,q0z1x2,q0z1x3,q0z1x4,q0z1x5,q0z1x6⟩
+ .rcases zz with q1z0|⟨q1z1x0,q1z1x1,q1z1x2,q1z1x3⟩
+  .rcases gp with q2z0|⟨q2z1x0,q2z1x1,q2z1x2,q2z1x3⟩|⟨q2z2x0,q2z2x1,q2z2x2,q2z2x3⟩|⟨q2z3x0,q2z3x1,q2z3x2⟩
+   .linarith only[q1z0,q2z0]
+   .rcases high with q3z0|⟨q3z1x0,q3z1x1,q3z1x2⟩
+    .linarith only[hf,ii,bi,vn,en,c1,b1,s0,dlow,hp,dt,d0,so2,q0z0,q1z0,q2z1x0,q3z0]
+    .rcases ax3 with q4z0|q4z1|q4z2|q4z3|q4z4|q4z5
+     .linarith only[q1z0,q4z0]
+     .linarith only[hf,bi,bn,vn,en,c1,b1,s0,dlow,hp,dt,d0,so2,q0z0,q1z0,q2z1x0,q4z1]
+     .rcases ugX B (1) with q5z0|q5z1
+      .rcases ugX S (0) with q6z0|q6z1
+       .rcases sh with q7z0|q7z1|q7z2|q7z3
+        .linarith only[q4z2,q7z0]
+        .linarith only[hf,bi,bn,vn,en,c1,a1,b1,dlow,hp,af,so2,q0z0,q1z0,q3z1x0,q4z2,q6z0,q7z1]
+        .linarith only[hf,bi,bn,vn,en,eqL,c1,a1,b1,dlow,hp,so2,q0z0,q1z0,q3z1x0,q4z2,q5z0,q6z0,q7z2]
+        .rcases ugX Lq (2) with q8z0|q8z1
+         .linarith only[hf,bi,bn,vn,en,eqL,c1,b1,dlow,hp,dt,af,so2,q0z0,q1z0,q3z1x0,q4z2,q6z0,q8z0]
+         .rcases av1 with q9z0|q9z1
+          .rcases size with q10z0|q10z1|⟨q10z2x0,q10z2x1⟩
+           .linarith only[q1z0,q10z0]
+           .rcases ugX k (14) with q11z0|q11z1
+            .linarith only[hf,en,cn,eqL,a1,b1,dlow,hp,so2,q0z0,q2z1x0,q3z1x0,q4z2,q6z0,q7z3,q8z1,q9z0,q10z1,q11z0]
+            .linarith only[hf,ii,bi,en,cn,eqL,a1,b1,s1,dlow,hp,q0z0,q3z1x0,q5z0,q6z0,q7z3,q9z0,q10z1,q11z1]
+           .linarith only[hf,ii,bi,en,eqL,a1,b1,dlow,hp,af,so2,q0z0,q3z1x0,q4z2,q5z0,q6z0,q9z0,q10z2x0,q10z2x1]
+          .linarith only[dt,a0,q4z2,q9z1]
+       .rcases sh with q7z0|q7z1|q7z2|q7z3
+        .linarith only[q4z2,q7z0]
+        .linarith only[hf,ii,bi,vn,en,c1,a0,b1,s0,dlow,hp,dt,so2,q0z0,q1z0,q3z1x0,q6z1,q7z1]
+        .linarith only[hf,ii,bi,vn,en,eqL,c1,a1,b1,s0,dlow,hp,so2,q0z0,q1z0,q3z1x0,q5z0,q6z1,q7z2]
+        .linarith only[hf,ii,bi,vn,en,c1,a0,b1,s0,dlow,hp,dt,so2,q0z0,q1z0,q3z1x0,q6z1,q7z3]
+      .linarith only[hf,ii,bi,iv,en,eqL,c1,a1,b1,s0,dlow,hp,so2,q0z0,q2z1x0,q3z1x0,q3z1x2,q4z2,q5z1]
+     .rcases ugX B (0) with q5z0|q5z1
+      .linarith only[hf,ii,bi,vn,en,an,eqL,c1,b1,s0,dlow,hp,dt,d0,so2,q0z0,q1z0,q3z1x0,q5z0]
+      .rcases av1 with q6z0|q6z1
+       .rcases size with q7z0|q7z1|⟨q7z2x0,q7z2x1⟩
+        .linarith only[q7z0,q1z0]
+        .rcases ugX D (-1) with q8z0|q8z1
+         .linarith only[hf,ii,bi,eu,cn,eqL,s0,dlow,hp,dt,af,q0z0,q2z1x0,q3z1x0,q4z3,q5z1,q6z0,q7z1,q8z0]
+         .linarith only[hf,ii,bi,en,so,cn,a1,s0,hp,so2,q0z0,q2z1x0,q3z1x0,q4z3,q6z0,q7z1,q8z1]
+        .linarith only[hf,ii,bi,en,so,a1,b1,s0,dlow,hp,so2,q0z0,q2z1x0,q3z1x0,q4z3,q6z0,q7z2x0,q7z2x1]
+       .linarith only[hf,ii,bi,iv,en,eqL,c1,b0,s0,dlow,hp,dt,af,so2,q0z0,q2z1x0,q3z1x0,q5z1,q6z1]
+     .rcases av1 with q5z0|q5z1
+      .rcases ugX e (0) with q6z0|q6z1
+       .linarith only[q4z4,ii,q5z0,q6z0]
+       .rcases ugX B (0) with q7z0|q7z1
+        .linarith only[hf,ii,bi,eqL,c1,b1,s0,dlow,hp,dt,d0,so2,q0z0,q1z0,q2z1x0,q5z0,q6z1,q7z0]
+        .rcases size with q8z0|q8z1|⟨q8z2x0,q8z2x1⟩
+         .linarith only[q1z0,q8z0]
+         .rcases ugX R (7) with q9z0|q9z1
+          .linarith only[q2z1x0,q1z0,eu,er0,q9z0]
+          .rcases ugX k (13) with q10z0|q10z1
+           .linarith only[hf,bn,er0,cn,eqL,a1,s0,dlow,hp,d0,so2,q0z0,q3z1x0,q3z1x2,q5z0,q6z1,q7z1,q8z1,q9z1,q10z0]
+           .linarith only[hf,ii,bi,er0,cn,eqL,a1,s0,dlow,hp,so2,q0z0,q3z1x0,q3z1x2,q5z0,q6z1,q7z1,q8z1,q9z1,q10z1]
+         .linarith only[hf,ii,bi,a1,b1,s0,dlow,hp,d0,so2,q0z0,q2z1x0,q3z1x0,q3z1x2,q5z0,q6z1,q8z2x0,q8z2x1]
+      .linarith only[hf,ii,bi,iv,cn,a1,b1,s0,dlow,hp,d0,so2,q0z0,q1z0,q2z1x0,q3z1x0,q4z4,q5z1]
+     .rcases src1 with q5z0|q5z1|q5z2
+      .linarith only[q1z0,q5z0]
+      .rcases ugX B (0) with q6z0|q6z1
+       .linarith only[hf,bi,vn,en,eqL,c1,b1,s0,dlow,hp,dt,d0,so2,q0z0,q1z0,q2z1x0,q5z1,q6z0]
+       .rcases size with q7z0|q7z1|⟨q7z2x0,q7z2x1⟩
+        .linarith only[q1z0,q7z0]
+        .rcases ugX D (-1) with q8z0|q8z1
+         .rcases av1 with q9z0|q9z1
+          .linarith only[hf,bi,en,cn,eqL,a1,s0,dlow,so2,q0z0,q2z1x0,q3z1x0,q3z1x2,q4z5,q5z1,q6z1,q7z1,q8z0,q9z0]
+          .linarith only[hf,bi,iv,en,cn,eqL,s0,dlow,dt,af,q0z0,q2z1x0,q3z1x0,q4z5,q5z1,q6z1,q7z1,q8z0,q9z1]
+         .linarith only[hf,bn,vn,en,so,cn,a1,s0,so2,q0z0,q2z1x0,q3z1x0,q3z1x2,q4z5,q5z1,q7z1,q8z1]
+        .linarith only[hf,bn,vn,en,so,a1,b1,s0,dlow,so2,q0z0,q2z1x0,q3z1x0,q3z1x2,q4z5,q5z1,q7z2x0,q7z2x1]
+      .rcases ugX Lq (2) with q6z0|q6z1
+       .linarith only[hf,bn,vn,so,eqL,c1,a1,b1,s0,dlow,hp,so2,q0z0,q1z0,q2z1x0,q3z1x0,q4z5,q5z2,q6z0]
+       .linarith only[hf,vn,iv,so,eqL,c1,a1,b1,s0,dlow,hp,so2,q0z0,q2z1x0,q3z1x0,q3z1x2,q4z5,q5z2,q6z1]
+   .rcases q2z2x3 with q3z0|q3z1
+    .linarith only[hf,ii,bi,vn,en,rn,so,an,c1,nlo,s0,hp,dt,so2,q0z0,q1z0,q2z2x0,q3z0]
+    .rcases ugX N (0) with q4z0|q4z1
+     .linarith only[hf,ii,bi,vn,en,so,c1,nlo,s0,hp,dt,so2,q0z0,q1z0,q2z2x0,q3z1,q4z0]
+     .rcases size with q5z0|q5z1|⟨q5z2x0,q5z2x1⟩
+      .linarith only[q1z0,q5z0]
+      .linarith only[hf,ii,bi,en,rn,kn,so,cn,nlo,s0,hp,dt,so2,q0z0,q2z2x0,q4z1,q5z1]
+      .linarith only[hf,ii,bi,en,rn,kn,so,nlo,s0,hp,dt,so2,q0z0,q2z2x0,q3z1,q5z2x0,q5z2x1]
+   .rcases ugX B (0) with q3z0|q3z1
+    .linarith only[hf,ii,bi,vn,en,so,an,eqL,c1,b1,s0,dlow,hp,dt,so2,q0z0,q1z0,q2z3x0,q3z0]
+    .rcases size with q4z0|q4z1|⟨q4z2x0,q4z2x1⟩
+     .linarith only[q1z0,q4z0]
+     .rcases ugX Lq (2) with q5z0|q5z1
+      .rcases ugX r (12) with q6z0|q6z1
+       .linarith only[q6z0,vn,an,so,q2z3x0,q1z0,eqL,iv,bn,q5z0]
+       .rcases ugX R (6) with q7z0|q7z1
+        .linarith only[hf,ii,bi,vn,er0,cn,eqL,s0,dlow,hp,dt,d0,so2,q0z0,q3z1,q4z1,q5z0,q6z1,q7z0]
+        .rcases ugX A (0) with q8z0|q8z1
+         .linarith only[hf,ii,bi,en,er0,cn,eqL,a1,s0,dlow,hp,d0,so2,q0z0,q2z3x0,q3z1,q4z1,q5z0,q7z1,q8z0]
+         .linarith only[hf,ii,bi,vn,en,er0,cn,eqL,s0,dlow,hp,d0,so2,q0z0,q3z1,q4z1,q5z0,q7z1,q8z1]
+      .rcases vz with q6z0|q6z1|q6z2
+       .rcases src1 with q7z0|q7z1|q7z2
+        .linarith only[q1z0,q7z0]
+        .rcases sh with q8z0|q8z1|q8z2|q8z3
+         .rcases ax3 with q9z0|q9z1|q9z2|q9z3|q9z4|q9z5
+          .linarith only[q1z0,q9z0]
+          .linarith only[hf,bi,en,cn,eqL,a1,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q9z1]
+          .linarith only[q8z0,q9z2]
+          .rcases ax1 with q10z0|q10z1|q10z2|q10z3|q10z4|q10z5|q10z6|q10z7|q10z8|q10z9|q10z10
+           .linarith only[q7z1,q10z0]
+           .linarith only[q9z3,q10z1,q4z1,vn,q2z3x0,q2z3x2,q5z1,q2z3x1,eqL,q7z1]
+           .rcases ugX w (21) with q11z0|q11z1
+            .linarith only[hf,bi,en,an,cn,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q6z0,q7z1,q8z0,q10z2,q11z0]
+            .linarith only[hf,bi,en,cn,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q6z0,q7z1,q8z0,q9z3,q10z2,q11z1]
+           .linarith only[an,q10z3,q7z1,q1z0,vn,q2z3x1,q2z3x0]
+           .rcases ax2 with q11z0|q11z1|q11z2|q11z3|q11z4|q11z5|q11z6|q11z7|q11z8|q11z9|q11z10|q11z11
+            .linarith only[q7z1,q11z0]
+            .linarith only[q4z1,q5z1,q10z4,q2z3x2,q7z1,eqL,q11z1,en]
+            .linarith only[hf,bi,en,cn,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q6z0,q7z1,q8z0,q9z3,q10z4,q11z2]
+            .linarith only[q11z3,q10z4]
+            .rcases ugX A (1) with q12z0|q12z1
+             .linarith only[hf,bi,en,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q11z4,q12z0]
+             .linarith only[hf,bi,eu,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q9z3,q11z4,q12z1]
+            .linarith only[hf,bi,en,cn,eqL,b1,dlow,hp,dt,q0z0,q4z1,q5z1,q6z0,q7z1,q8z0,q10z4,q11z5]
+            .rcases ugX A (1) with q12z0|q12z1
+             .linarith only[en,a1,q7z1,q2z3x2,q4z1,q2z3x0,q11z6,q12z0]
+             .linarith only[hf,bi,eu,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q9z3,q11z6,q12z1]
+            .linarith only[hf,bi,en,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q10z4,q11z7]
+            .rcases ugX w (22) with q12z0|q12z1
+             .linarith only[hf,bi,en,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q11z8,q12z0]
+             .rcases ugX A (1) with q13z0|q13z1
+              .linarith only[a1,q2z3x2,q7z1,q4z1,q2z3x0,q12z1,en,q13z0]
+              .linarith only[hf,bi,eu,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q9z3,q12z1,q13z1]
+            .linarith only[q1z0,q11z9]
+            .linarith only[q4z1,q11z10]
+            .rcases ugX k (13) with q12z0|q12z1
+             .linarith only[eqL,q7z1,q2z3x2,q10z4,en,q4z1,q5z1,q12z0]
+             .rcases ugX A (0) with q13z0|q13z1
+              .linarith only[hf,bi,en,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q10z4,q11z11,q13z0]
+              .linarith only[hf,bi,cn,eqL,b1,dlow,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q9z3,q10z4,q11z11,q12z1,q13z1]
+           .linarith only[hf,bi,en,an,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q10z5]
+           .rcases ax2 with q11z0|q11z1|q11z2|q11z3|q11z4|q11z5|q11z6|q11z7|q11z8|q11z9|q11z10|q11z11
+            .linarith only[q11z0,q7z1]
+            .linarith only[q4z1,q7z1,q2z3x2,q5z1,q9z3,q2z3x0,q10z6,eqL,q11z1]
+            .linarith only[hf,bi,en,cn,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q6z0,q7z1,q8z0,q9z3,q10z6,q11z2]
+            .linarith only[q10z6,q11z3,q2z3x0,q4z1,q7z1,q2z3x2,q9z3]
+            .rcases ugX A (1) with q12z0|q12z1
+             .linarith only[hf,bi,en,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q11z4,q12z0]
+             .linarith only[hf,bi,eu,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q9z3,q11z4,q12z1]
+            .linarith only[q11z5,q10z6]
+            .rcases ugX A (1) with q12z0|q12z1
+             .linarith only[q12z0,en,q2z3x2,q4z1,q7z1,q11z6,q2z3x0,a1]
+             .linarith only[hf,bi,eu,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q9z3,q11z6,q12z1]
+            .linarith only[q10z6,q4z1,q2z3x0,q7z1,q11z7,q9z3,q2z3x2]
+            .rcases ugX w (22) with q12z0|q12z1
+             .linarith only[hf,bi,en,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q11z8,q12z0]
+             .rcases ugX A (1) with q13z0|q13z1
+              .linarith only[q13z0,q2z3x2,q4z1,q7z1,q2z3x0,q12z1,a1,en]
+              .linarith only[hf,bi,eu,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q9z3,q12z1,q13z1]
+            .linarith only[q1z0,q11z9]
+            .linarith only[q4z1,q11z10]
+            .rcases ugX k (13) with q12z0|q12z1
+             .linarith only[q9z3,q10z6,q5z1,q2z3x0,q12z0,q4z1,q2z3x2,eqL,q7z1]
+             .rcases ugX A (0) with q13z0|q13z1
+              .linarith only[q4z1,q13z0,q2z3x2,q2z3x0,q10z6,q9z3,a1,q7z1]
+              .linarith only[hf,bi,cn,eqL,b1,dlow,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q9z3,q10z6,q11z11,q12z1,q13z1]
+           .rcases ugX R (5) with q11z0|q11z1
+            .linarith only[q11z0,q1z0,er0,q2z3x2,q7z1,q10z7,eu,q2z3x0]
+            .rcases ax2 with q12z0|q12z1|q12z2|q12z3|q12z4|q12z5|q12z6|q12z7|q12z8|q12z9|q12z10|q12z11
+             .linarith only[q7z1,q12z0]
+             .linarith only[en,q12z1,q7z1,er0,q4z1,q2z3x2,eqL,q5z1,q11z1]
+             .linarith only[hf,bi,en,er0,cn,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q6z0,q7z1,q8z0,q9z3,q11z1,q12z2]
+             .linarith only[q10z7,q2z3x0,q12z3,q1z0,q9z3,q2z3x2,q7z1]
+             .rcases ugX A (1) with q13z0|q13z1
+              .linarith only[hf,bi,en,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q12z4,q13z0]
+              .linarith only[hf,bi,eu,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q9z3,q12z4,q13z1]
+             .linarith only[hf,bi,en,er0,cn,eqL,b1,dlow,hp,dt,q0z0,q4z1,q5z1,q6z0,q7z1,q8z0,q11z1,q12z5]
+             .rcases ugX A (1) with q13z0|q13z1
+              .linarith only[q13z0,q4z1,en,q2z3x2,q2z3x0,q12z6,q7z1,a1]
+              .linarith only[hf,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q9z3,q11z1,q12z6,q13z1]
+             .linarith only[hf,bi,en,er0,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q11z1,q12z7]
+             .rcases ugX r (12) with q13z0|q13z1
+              .linarith only[q2z3x0,q7z1,q13z0,q2z3x2,q1z0,q12z8,en]
+              .rcases ugX A (1) with q14z0|q14z1
+               .linarith only[hf,bi,en,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q13z1,q14z0]
+               .linarith only[hf,bi,eu,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q9z3,q13z1,q14z1]
+             .linarith only[q12z9,q1z0]
+             .linarith only[q12z10,q4z1]
+             .rcases ugX A (0) with q13z0|q13z1
+              .linarith only[hf,bi,en,er0,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q11z1,q12z11,q13z0]
+              .linarith only[hf,bi,en,er0,cn,eqL,b1,dlow,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q9z3,q11z1,q12z11,q13z1]
+           .linarith only[q10z8,q1z0]
+           .linarith only[q10z9,q4z1]
+           .rcases ugX k (13) with q11z0|q11z1
+            .linarith only[q5z1,q2z3x0,vn,q7z1,eqL,q2z3x2,q2z3x1,q4z1,q9z3,q11z0]
+            .rcases ugX w (21) with q12z0|q12z1
+             .linarith only[hf,bi,en,an,cn,b1,dlow,dt,q0z0,q2z3x0,q4z1,q6z0,q7z1,q8z0,q10z10,q11z1,q12z0]
+             .linarith only[hf,bi,en,cn,a1,b1,dlow,q0z0,q2z3x0,q4z1,q6z0,q7z1,q8z0,q9z3,q10z10,q11z1,q12z1]
+          .rcases ax1 with q10z0|q10z1|q10z2|q10z3|q10z4|q10z5|q10z6|q10z7|q10z8|q10z9|q10z10
+           .linarith only[q7z1,q10z0]
+           .linarith only[q2z3x2,vn,q5z1,q10z1,q4z1,eqL,q9z4,q2z3x1,q7z1]
+           .linarith only[hf,bi,cn,b1,dlow,hp,dt,q0z0,q2z3x1,q2z3x2,q4z1,q6z0,q7z1,q8z0,q9z4,q10z2]
+           .linarith only[q2z3x1,vn,an,q1z0,q7z1,q2z3x0,q10z3]
+           .rcases ax2 with q11z0|q11z1|q11z2|q11z3|q11z4|q11z5|q11z6|q11z7|q11z8|q11z9|q11z10|q11z11
+            .linarith only[q11z0,q7z1]
+            .linarith only[q10z4,q5z1,q4z1,q6z0,q11z1,q2z3x2,q9z4,q7z1,eqL]
+            .linarith only[hf,bi,cn,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z1,q8z0,q9z4,q10z4,q11z2]
+            .linarith only[q10z4,q11z3]
+            .rcases ugX e (0) with q12z0|q12z1
+             .linarith only[q9z4,q6z0,ii,q12z0]
+             .rcases ugX k (13) with q13z0|q13z1
+              .linarith only[q11z4,q4z1,q12z1,q7z1,q2z3x2,q5z1,eqL,q13z0]
+              .rcases ugX Lq (3) with q14z0|q14z1
+               .rcases ugX A (1) with q15z0|q15z1
+                .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q11z4,q12z1,q15z0]
+                .rcases ugX R (6) with q16z0|q16z1
+                 .linarith only[hf,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z0,q7z1,q8z0,q12z1,q13z1,q14z0,q15z1,q16z0]
+                 .linarith only[hf,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z1,q8z0,q12z1,q16z1]
+               .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z1,q8z0,q11z4,q12z1,q14z1]
+            .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q9z4,q10z4,q11z5]
+            .rcases ugX e (0) with q12z0|q12z1
+             .linarith only[q6z0,q12z0,q9z4,ii]
+             .rcases ugX k (13) with q13z0|q13z1
+              .linarith only[q12z1,eqL,q11z6,q7z1,q5z1,q2z3x2,q4z1,q13z0]
+              .rcases ugX Lq (3) with q14z0|q14z1
+               .rcases ugX A (1) with q15z0|q15z1
+                .linarith only[q7z1,q4z1,a1,q11z6,q12z1,q2z3x0,q2z3x2,q15z0]
+                .rcases ugX R (6) with q16z0|q16z1
+                 .linarith only[hf,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z0,q7z1,q8z0,q12z1,q13z1,q14z0,q15z1,q16z0]
+                 .linarith only[hf,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z1,q8z0,q12z1,q16z1]
+               .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z1,q8z0,q11z6,q12z1,q14z1]
+            .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q9z4,q10z4,q11z7]
+            .rcases ugX e (0) with q12z0|q12z1
+             .linarith only[q12z0,q6z0,q9z4,ii]
+             .rcases ugX k (13) with q13z0|q13z1
+              .linarith only[eqL,q2z3x0,q2z3x2,q12z1,q13z0,q5z1,q7z1,q4z1,q11z8]
+              .rcases ugX Lq (3) with q14z0|q14z1
+               .rcases ugX r (12) with q15z0|q15z1
+                .linarith only[q2z3x0,q2z3x2,q11z8,q15z0,q1z0,q12z1,q7z1]
+                .rcases ugX A (1) with q16z0|q16z1
+                 .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q12z1,q15z1,q16z0]
+                 .rcases ugX R (6) with q17z0|q17z1
+                  .linarith only[hf,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z0,q7z1,q8z0,q12z1,q13z1,q14z0,q16z1,q17z0]
+                  .linarith only[hf,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z1,q8z0,q12z1,q17z1]
+               .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z1,q8z0,q11z8,q12z1,q14z1]
+            .linarith only[q11z9,q1z0]
+            .linarith only[q11z10,q4z1]
+            .rcases ugX k (13) with q12z0|q12z1
+             .linarith only[q6z0,eqL,q12z0,q4z1,q9z4,q2z3x2,q7z1,q5z1,q10z4]
+             .linarith only[hf,bi,cn,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z1,q8z0,q9z4,q10z4,q11z11,q12z1]
+           .linarith only[hf,bi,an,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q9z4,q10z5]
+           .rcases ax2 with q11z0|q11z1|q11z2|q11z3|q11z4|q11z5|q11z6|q11z7|q11z8|q11z9|q11z10|q11z11
+            .linarith only[q11z0,q7z1]
+            .linarith only[q9z4,q11z1,q10z6,q6z0,q2z3x2,q5z1,eqL,q7z1,q4z1]
+            .linarith only[hf,bi,cn,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z1,q8z0,q9z4,q10z6,q11z2]
+            .linarith only[q11z3,q2z3x2,q7z1,q9z4,q4z1,q10z6,q6z0]
+            .rcases ugX e (0) with q12z0|q12z1
+             .linarith only[q6z0,q9z4,q12z0,ii]
+             .rcases ugX k (13) with q13z0|q13z1
+              .linarith only[eqL,q12z1,q13z0,q7z1,q11z4,q5z1,q4z1,q2z3x2]
+              .rcases ugX Lq (3) with q14z0|q14z1
+               .rcases ugX A (1) with q15z0|q15z1
+                .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q11z4,q12z1,q15z0]
+                .rcases ugX R (6) with q16z0|q16z1
+                 .linarith only[hf,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z0,q7z1,q8z0,q12z1,q13z1,q14z0,q15z1,q16z0]
+                 .linarith only[hf,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z1,q8z0,q12z1,q16z1]
+               .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z1,q8z0,q11z4,q12z1,q14z1]
+            .linarith only[q11z5,q10z6]
+            .rcases ugX e (0) with q12z0|q12z1
+             .linarith only[ii,q6z0,q9z4,q12z0]
+             .rcases ugX k (13) with q13z0|q13z1
+              .linarith only[q2z3x2,q5z1,q13z0,q11z6,q7z1,q12z1,q4z1,eqL]
+              .rcases ugX Lq (3) with q14z0|q14z1
+               .rcases ugX A (1) with q15z0|q15z1
+                .linarith only[q2z3x2,q7z1,q12z1,q2z3x0,q11z6,q15z0,a1,q4z1]
+                .rcases ugX R (6) with q16z0|q16z1
+                 .linarith only[hf,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z0,q7z1,q8z0,q12z1,q13z1,q14z0,q15z1,q16z0]
+                 .linarith only[hf,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z1,q8z0,q12z1,q16z1]
+               .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z1,q8z0,q11z6,q12z1,q14z1]
+            .linarith only[q6z0,q7z1,q9z4,q11z7,q2z3x2,q2z3x0,q10z6,q4z1]
+            .rcases ugX e (0) with q12z0|q12z1
+             .linarith only[q9z4,q6z0,q12z0,ii]
+             .rcases ugX k (13) with q13z0|q13z1
+              .linarith only[q7z1,q13z0,q4z1,q2z3x2,eqL,q5z1,q12z1,q2z3x0,q11z8]
+              .rcases ugX Lq (3) with q14z0|q14z1
+               .rcases ugX r (12) with q15z0|q15z1
+                .linarith only[q2z3x0,q1z0,q7z1,q2z3x2,q15z0,q12z1,q11z8]
+                .rcases ugX A (1) with q16z0|q16z1
+                 .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q12z1,q15z1,q16z0]
+                 .rcases ugX R (6) with q17z0|q17z1
+                  .linarith only[hf,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z0,q7z1,q8z0,q12z1,q13z1,q14z0,q16z1,q17z0]
+                  .linarith only[hf,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z1,q8z0,q12z1,q17z1]
+               .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z1,q8z0,q11z8,q12z1,q14z1]
+            .linarith only[q11z9,q1z0]
+            .linarith only[q11z10,q4z1]
+            .rcases ugX k (13) with q12z0|q12z1
+             .linarith only[q10z6,q4z1,eqL,q6z0,q7z1,q12z0,q9z4,q5z1,q2z3x2]
+             .rcases ugX r (11) with q13z0|q13z1
+              .linarith only[q9z4,q4z1,q7z1,q13z0,q10z6,q6z0,q2z3x2]
+              .linarith only[hf,bi,cn,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z1,q8z0,q9z4,q11z11,q12z1,q13z1]
+           .rcases ugX k (13) with q11z0|q11z1
+            .linarith only[q11z0,q2z3x0,q9z4,q4z1,q7z1,eqL,q5z1,q2z3x2,q6z0,q10z7]
+            .rcases ugX B (1) with q12z0|q12z1
+             .rcases ugX e (0) with q13z0|q13z1
+              .linarith only[q6z0,q13z0,q9z4,ii]
+              .rcases ugX R (5) with q14z0|q14z1
+               .linarith only[q10z7,eqL,eu,q11z1,q12z0,q14z0,er0,q2z3x0,b1,q1z0]
+               .rcases ugX A (1) with q15z0|q15z1
+                .linarith only[hf,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z0,q13z1,q14z1,q15z0]
+                .rcases ugX R (6) with q16z0|q16z1
+                 .linarith only[hf,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z0,q7z1,q8z0,q11z1,q12z0,q13z1,q15z1,q16z0]
+                 .linarith only[hf,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z1,q8z0,q13z1,q16z1]
+             .linarith only[hf,bi,cn,eqL,a1,b0,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z1,q8z0,q9z4,q10z7,q12z1]
+           .linarith only[q1z0,q10z8]
+           .linarith only[q10z9,q4z1]
+           .rcases ugX k (13) with q11z0|q11z1
+            .linarith only[q7z1,q2z3x1,q11z0,q5z1,eqL,vn,q9z4,q2z3x2,q4z1]
+            .linarith only[hf,bi,cn,b1,dlow,dt,q0z0,q2z3x1,q2z3x2,q4z1,q6z0,q7z1,q8z0,q9z4,q10z10,q11z1]
+          .rcases ugX R (5) with q10z0|q10z1
+           .linarith only[hf,bi,er0,cn,eqL,b1,dlow,dt,q0z0,q2z3x0,q2z3x1,q2z3x2,q4z1,q5z1,q6z0,q7z1,q8z0,q9z5,q10z0]
+           .rcases ugX k (13) with q11z0|q11z1
+            .linarith only[q10z1,en,q2z3x2,eqL,q5z1,q4z1,er0,q7z1,q11z0]
+            .linarith only[hf,bi,en,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z1,q8z0,q9z5,q11z1]
+         .linarith only[hf,bi,en,cn,eqL,b1,s0,dlow,hp,dt,af,so2,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z1]
+         .linarith only[hf,bi,en,so,cn,a1,b1,s0,dlow,hp,so2,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z1,q8z2]
+         .rcases ax3 with q9z0|q9z1|q9z2|q9z3|q9z4|q9z5
+          .linarith only[q1z0,q9z0]
+          .linarith only[hf,bi,en,cn,eqL,a1,b1,s0,dlow,hp,so2,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q9z1]
+          .rcases ugX S (0) with q10z0|q10z1
+           .rcases ugX r (16) with q11z0|q11z1
+            .linarith only[hf,bi,en,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q9z2,q10z0,q11z0]
+            .rcases ugX k (15) with q12z0|q12z1
+             .linarith only[hf,bi,en,cn,a1,b1,dlow,hp,so2,q0z0,q2z3x0,q4z1,q6z0,q7z1,q9z2,q10z0,q11z1,q12z0]
+             .linarith only[hf,bi,en,cn,a1,b1,s1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z1,q10z0,q11z1,q12z1]
+           .linarith only[hf,bi,en,cn,eqL,a1,b1,s0,dlow,hp,so2,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q10z1]
+          .rcases ax1 with q10z0|q10z1|q10z2|q10z3|q10z4|q10z5|q10z6|q10z7|q10z8|q10z9|q10z10
+           .linarith only[q7z1,q10z0]
+           .linarith only[q9z3,q2z3x2,q5z1,q10z1,vn,q2z3x1,eqL,q4z1,q2z3x0,q7z1]
+           .rcases ugX B (1) with q11z0|q11z1
+            .rcases ugX S (0) with q12z0|q12z1
+             .linarith only[hf,bi,en,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q6z0,q7z1,q8z3,q9z3,q10z2,q11z0,q12z0]
+             .linarith only[hf,bi,en,cn,eqL,a1,b1,s0,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q9z3,q12z1]
+            .linarith only[hf,bi,an,cn,eqL,b0,s0,dlow,hp,dt,q0z0,q2z3x0,q2z3x1,q4z1,q6z0,q7z1,q8z3,q9z3,q11z1]
+           .linarith only[q2z3x1,q1z0,an,q2z3x0,vn,q10z3,q7z1]
+           .rcases posY with q11z0|q11z1|q11z2
+            .rcases ax2 with q12z0|q12z1|q12z2|q12z3|q12z4|q12z5|q12z6|q12z7|q12z8|q12z9|q12z10|q12z11
+             .linarith only[q12z0,q7z1]
+             .linarith only[q2z3x2,q10z4,eqL,q12z1,en,q5z1,q7z1,q4z1]
+             .linarith only[hf,bi,en,cn,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q6z0,q7z1,q9z3,q10z4,q11z0,q12z2]
+             .linarith only[q12z3,q10z4]
+             .rcases ugX A (1) with q13z0|q13z1
+              .linarith only[hf,bi,en,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q11z0,q12z4,q13z0]
+              .linarith only[hf,bi,eu,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q9z3,q11z0,q12z4,q13z1]
+             .linarith only[hf,bi,en,cn,eqL,b1,dlow,hp,dt,q0z0,q4z1,q5z1,q6z0,q7z1,q10z4,q11z0,q12z5]
+             .rcases ugX A (1) with q13z0|q13z1
+              .linarith only[a1,q2z3x2,q2z3x0,q12z6,q7z1,q13z0,q4z1,en]
+              .linarith only[hf,bi,eu,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q9z3,q11z0,q12z6,q13z1]
+             .linarith only[hf,bi,en,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q10z4,q11z0,q12z7]
+             .rcases ugX w (22) with q13z0|q13z1
+              .linarith only[hf,bi,en,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q11z0,q12z8,q13z0]
+              .rcases ugX A (1) with q14z0|q14z1
+               .linarith only[q7z1,q14z0,q2z3x2,en,q2z3x0,q13z1,a1,q4z1]
+               .linarith only[hf,bi,eu,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q9z3,q11z0,q13z1,q14z1]
+             .linarith only[q1z0,q12z9]
+             .linarith only[q12z10,q4z1]
+             .rcases ugX k (13) with q13z0|q13z1
+              .linarith only[q5z1,en,q2z3x2,q7z1,eqL,q4z1,q10z4,q13z0]
+              .rcases ugX A (0) with q14z0|q14z1
+               .linarith only[hf,bi,en,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q10z4,q11z0,q12z11,q14z0]
+               .linarith only[hf,bi,cn,eqL,b1,dlow,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q9z3,q10z4,q11z0,q12z11,q13z1,q14z1]
+            .linarith only[q1z0,q11z1]
+            .rcases ax2 with q12z0|q12z1|q12z2|q12z3|q12z4|q12z5|q12z6|q12z7|q12z8|q12z9|q12z10|q12z11
+             .linarith only[q7z1,q12z0]
+             .linarith only[en,q7z1,q4z1,q10z4,q2z3x2,q5z1,q12z1,eqL]
+             .rcases ugX Lq (3) with q13z0|q13z1
+              .rcases ugX S (0) with q14z0|q14z1
+               .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q6z0,q7z1,q8z3,q9z3,q11z2,q12z2,q13z0,q14z0]
+               .linarith only[hf,bi,cn,eqL,a1,b1,s0,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q9z3,q11z2,q14z1]
+              .linarith only[hf,bi,cn,eqL,b1,s0,dlow,hp,dt,q0z0,q2z3x0,q4z1,q6z0,q7z1,q8z3,q9z3,q10z4,q11z2,q13z1]
+             .linarith only[q12z3,q10z4]
+             .rcases ugX ds (0) with q13z0|q13z1
+              .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q9z3,q11z2,q12z4,q13z0]
+              .rcases ugX S (0) with q14z0|q14z1
+               .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q9z3,q11z2,q13z1,q14z0]
+               .linarith only[hf,bi,cn,eqL,a1,b1,s0,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q9z3,q11z2,q14z1]
+             .linarith only[hf,bi,cn,eqL,b1,s0,dlow,hp,dt,af,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q10z4,q11z2,q12z5]
+             .rcases ugX S (0) with q13z0|q13z1
+              .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q9z3,q11z2,q12z6,q13z0]
+              .linarith only[hf,bi,cn,eqL,a1,b1,s0,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q9z3,q11z2,q13z1]
+             .linarith only[hf,bi,cn,eqL,b1,s0,dlow,hp,dt,af,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q10z4,q11z2,q12z7]
+             .rcases ugX w (22) with q13z0|q13z1
+              .linarith only[hf,bi,cn,eqL,b1,s0,dlow,hp,dt,af,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q11z2,q12z8,q13z0]
+              .rcases ugX S (0) with q14z0|q14z1
+               .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q9z3,q11z2,q13z1,q14z0]
+               .linarith only[hf,bi,cn,eqL,a1,b1,s0,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q9z3,q11z2,q14z1]
+             .linarith only[q12z9,q1z0]
+             .linarith only[q12z10,q4z1]
+             .rcases ugX ds (0) with q13z0|q13z1
+              .rcases ugX A (0) with q14z0|q14z1
+               .linarith only[hf,bi,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q10z4,q11z2,q12z11,q13z0,q14z0]
+               .linarith only[hf,bi,cn,eqL,b1,dlow,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q9z3,q10z4,q11z2,q12z11,q13z0,q14z1]
+              .linarith only[hf,bi,cn,eqL,b1,s0,dlow,dt,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q9z3,q11z2,q12z11,q13z1]
+           .linarith only[hf,bi,en,cn,eqL,b1,s0,dlow,hp,dt,d0,af,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q10z5]
+           .rcases posY with q11z0|q11z1|q11z2
+            .rcases ax2 with q12z0|q12z1|q12z2|q12z3|q12z4|q12z5|q12z6|q12z7|q12z8|q12z9|q12z10|q12z11
+             .linarith only[q12z0,q7z1]
+             .linarith only[eqL,q12z1,q7z1,q2z3x2,q5z1,q2z3x0,q10z6,q9z3,q4z1]
+             .linarith only[hf,bi,en,cn,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q6z0,q7z1,q9z3,q10z6,q11z0,q12z2]
+             .linarith only[q9z3,q10z6,q2z3x0,q12z3,q7z1,q4z1,q2z3x2]
+             .rcases ugX A (1) with q13z0|q13z1
+              .linarith only[hf,bi,en,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q11z0,q12z4,q13z0]
+              .linarith only[hf,bi,eu,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q9z3,q11z0,q12z4,q13z1]
+             .linarith only[q12z5,q10z6]
+             .rcases ugX A (1) with q13z0|q13z1
+              .linarith only[q12z6,q13z0,a1,en,q2z3x2,q4z1,q7z1,q2z3x0]
+              .linarith only[hf,bi,eu,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q9z3,q11z0,q12z6,q13z1]
+             .linarith only[q4z1,q9z3,q2z3x2,q10z6,q2z3x0,q7z1,q12z7]
+             .rcases ugX w (22) with q13z0|q13z1
+              .linarith only[hf,bi,en,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q11z0,q12z8,q13z0]
+              .rcases ugX A (1) with q14z0|q14z1
+               .linarith only[q14z0,a1,q2z3x0,q4z1,en,q2z3x2,q7z1,q13z1]
+               .linarith only[hf,bi,eu,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q9z3,q11z0,q13z1,q14z1]
+             .linarith only[q1z0,q12z9]
+             .linarith only[q4z1,q12z10]
+             .rcases ugX k (13) with q13z0|q13z1
+              .linarith only[q10z6,q5z1,q9z3,q2z3x0,q4z1,q7z1,q2z3x2,eqL,q13z0]
+              .rcases ugX A (0) with q14z0|q14z1
+               .linarith only[q2z3x2,q10z6,q7z1,a1,q4z1,q9z3,q2z3x0,q14z0]
+               .linarith only[hf,bi,cn,eqL,b1,dlow,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q9z3,q10z6,q11z0,q12z11,q13z1,q14z1]
+            .linarith only[q1z0,q11z1]
+            .rcases ax2 with q12z0|q12z1|q12z2|q12z3|q12z4|q12z5|q12z6|q12z7|q12z8|q12z9|q12z10|q12z11
+             .linarith only[q12z0,q7z1]
+             .linarith only[q2z3x0,q7z1,q5z1,eqL,q4z1,q2z3x2,q9z3,q10z6,q12z1]
+             .rcases ugX ds (0) with q13z0|q13z1
+              .linarith only[hf,bi,cn,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q6z0,q7z1,q9z3,q10z6,q11z2,q12z2,q13z0]
+              .rcases ugX S (0) with q14z0|q14z1
+               .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q9z3,q11z2,q13z1,q14z0]
+               .linarith only[hf,bi,cn,eqL,a1,b1,s0,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q9z3,q11z2,q14z1]
+             .linarith only[q12z3,q2z3x0,q4z1,q7z1,q9z3,q10z6,q2z3x2]
+             .rcases ugX ds (0) with q13z0|q13z1
+              .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q9z3,q11z2,q12z4,q13z0]
+              .rcases ugX S (0) with q14z0|q14z1
+               .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q9z3,q11z2,q13z1,q14z0]
+               .linarith only[hf,bi,cn,eqL,a1,b1,s0,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q9z3,q11z2,q14z1]
+             .linarith only[q10z6,q12z5]
+             .rcases ugX S (0) with q13z0|q13z1
+              .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q9z3,q11z2,q12z6,q13z0]
+              .linarith only[hf,bi,cn,eqL,a1,b1,s0,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q9z3,q11z2,q13z1]
+             .linarith only[q10z6,q2z3x0,q4z1,q12z7,q2z3x2,q7z1,q9z3]
+             .rcases ugX w (22) with q13z0|q13z1
+              .linarith only[hf,bi,cn,eqL,b1,s0,dlow,hp,dt,af,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q11z2,q12z8,q13z0]
+              .rcases ugX S (0) with q14z0|q14z1
+               .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q9z3,q11z2,q13z1,q14z0]
+               .linarith only[hf,bi,cn,eqL,a1,b1,s0,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q9z3,q11z2,q14z1]
+             .linarith only[q12z9,q1z0]
+             .linarith only[q12z10,q4z1]
+             .rcases ugX ds (0) with q13z0|q13z1
+              .rcases ugX A (0) with q14z0|q14z1
+               .linarith only[a1,q7z1,q14z0,q10z6,q9z3,q2z3x2,q2z3x0,q4z1]
+               .linarith only[hf,bi,cn,eqL,b1,dlow,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q9z3,q10z6,q11z2,q12z11,q13z0,q14z1]
+              .linarith only[hf,bi,cn,eqL,b1,s0,dlow,dt,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q9z3,q11z2,q12z11,q13z1]
+           .rcases posY with q11z0|q11z1|q11z2
+            .rcases ugX R (5) with q12z0|q12z1
+             .linarith only[q2z3x0,eu,q1z0,q12z0,q2z3x2,er0,q7z1,q10z7]
+             .rcases ax2 with q13z0|q13z1|q13z2|q13z3|q13z4|q13z5|q13z6|q13z7|q13z8|q13z9|q13z10|q13z11
+              .linarith only[q13z0,q7z1]
+              .linarith only[q2z3x2,q5z1,q4z1,en,eqL,q7z1,q13z1,q12z1,er0]
+              .linarith only[hf,bi,en,er0,cn,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q6z0,q7z1,q9z3,q11z0,q12z1,q13z2]
+              .linarith only[q2z3x2,q13z3,q10z7,q1z0,q2z3x0,q7z1,q9z3]
+              .rcases ugX A (1) with q14z0|q14z1
+               .linarith only[hf,bi,en,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q11z0,q13z4,q14z0]
+               .linarith only[hf,bi,eu,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q9z3,q11z0,q13z4,q14z1]
+              .linarith only[hf,bi,en,er0,cn,eqL,b1,dlow,hp,dt,q0z0,q4z1,q5z1,q6z0,q7z1,q11z0,q12z1,q13z5]
+              .rcases ugX A (1) with q14z0|q14z1
+               .linarith only[q4z1,en,q14z0,q7z1,a1,q2z3x0,q13z6,q2z3x2]
+               .linarith only[hf,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q9z3,q11z0,q12z1,q13z6,q14z1]
+              .linarith only[hf,bi,en,er0,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q11z0,q12z1,q13z7]
+              .rcases ugX r (12) with q14z0|q14z1
+               .linarith only[q2z3x0,en,q13z8,q14z0,q7z1,q2z3x2,q1z0]
+               .rcases ugX A (1) with q15z0|q15z1
+                .linarith only[hf,bi,en,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q11z0,q14z1,q15z0]
+                .linarith only[hf,bi,eu,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q9z3,q11z0,q14z1,q15z1]
+              .linarith only[q1z0,q13z9]
+              .linarith only[q4z1,q13z10]
+              .rcases ugX A (0) with q14z0|q14z1
+               .linarith only[hf,bi,en,er0,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q11z0,q12z1,q13z11,q14z0]
+               .linarith only[hf,bi,en,er0,cn,eqL,b1,dlow,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q9z3,q11z0,q12z1,q13z11,q14z1]
+            .linarith only[q11z1,q1z0]
+            .rcases ugX w (21) with q12z0|q12z1
+             .linarith only[hf,bi,cn,eqL,b1,s0,dlow,hp,dt,af,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q10z7,q11z2,q12z0]
+             .rcases ax2 with q13z0|q13z1|q13z2|q13z3|q13z4|q13z5|q13z6|q13z7|q13z8|q13z9|q13z10|q13z11
+              .linarith only[q13z0,q7z1]
+              .linarith only[q12z1,q4z1,q5z1,eqL,q2z3x2,q2z3x0,q7z1,q9z3,q13z1]
+              .rcases ugX ds (0) with q14z0|q14z1
+               .linarith only[hf,bi,cn,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q6z0,q7z1,q9z3,q11z2,q12z1,q13z2,q14z0]
+               .rcases ugX S (0) with q15z0|q15z1
+                .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q9z3,q11z2,q14z1,q15z0]
+                .linarith only[hf,bi,cn,eqL,a1,b1,s0,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q9z3,q11z2,q15z1]
+              .linarith only[q4z1,q9z3,q2z3x0,q13z3,q2z3x2,q12z1,q7z1]
+              .rcases ugX ds (0) with q14z0|q14z1
+               .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q9z3,q11z2,q13z4,q14z0]
+               .rcases ugX S (0) with q15z0|q15z1
+                .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q9z3,q11z2,q14z1,q15z0]
+                .linarith only[hf,bi,cn,eqL,a1,b1,s0,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q9z3,q11z2,q15z1]
+              .linarith only[q13z5,q12z1]
+              .rcases ugX S (0) with q14z0|q14z1
+               .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q9z3,q11z2,q13z6,q14z0]
+               .linarith only[hf,bi,cn,eqL,a1,b1,s0,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q9z3,q11z2,q14z1]
+              .linarith only[q13z7,q2z3x2,q4z1,q9z3,q2z3x0,q12z1,q7z1]
+              .rcases ugX w (22) with q14z0|q14z1
+               .linarith only[hf,bi,cn,eqL,b1,s0,dlow,hp,dt,af,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q11z2,q13z8,q14z0]
+               .rcases ugX S (0) with q15z0|q15z1
+                .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q9z3,q11z2,q14z1,q15z0]
+                .linarith only[hf,bi,cn,eqL,a1,b1,s0,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q9z3,q11z2,q15z1]
+              .linarith only[q13z9,q1z0]
+              .linarith only[q13z10,q4z1]
+              .rcases ugX ds (0) with q14z0|q14z1
+               .rcases ugX A (0) with q15z0|q15z1
+                .linarith only[q7z1,q12z1,a1,q2z3x2,q2z3x0,q4z1,q9z3,q15z0]
+                .linarith only[hf,bi,cn,eqL,b1,dlow,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q9z3,q11z2,q12z1,q13z11,q14z0,q15z1]
+               .linarith only[hf,bi,cn,eqL,b1,s0,dlow,dt,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q9z3,q11z2,q13z11,q14z1]
+           .linarith only[q10z8,q1z0]
+           .linarith only[q10z9,q4z1]
+           .rcases ugX k (13) with q11z0|q11z1
+            .linarith only[q4z1,q2z3x0,q2z3x1,q11z0,vn,eqL,q7z1,q5z1,q2z3x2,q9z3]
+            .rcases ugX B (1) with q12z0|q12z1
+             .rcases ugX ds (0) with q13z0|q13z1
+              .linarith only[hf,bi,en,cn,eqL,a1,b1,dlow,dt,q0z0,q2z3x0,q4z1,q6z0,q7z1,q10z10,q11z1,q12z0,q13z0]
+              .linarith only[hf,bi,en,cn,eqL,a1,b1,s0,dlow,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q8z3,q9z3,q10z10,q13z1]
+             .linarith only[hf,bi,an,cn,eqL,b0,s0,dlow,dt,q0z0,q2z3x0,q2z3x1,q4z1,q6z0,q7z1,q8z3,q9z3,q10z10,q12z1]
+          .rcases ax1 with q10z0|q10z1|q10z2|q10z3|q10z4|q10z5|q10z6|q10z7|q10z8|q10z9|q10z10
+           .linarith only[q7z1,q10z0]
+           .linarith only[q9z4,vn,q2z3x2,q4z1,q10z1,q2z3x1,eqL,q5z1,q7z1]
+           .rcases posY with q11z0|q11z1|q11z2
+            .linarith only[hf,bi,cn,b1,s0,dlow,hp,dt,q0z0,q2z3x2,q4z1,q6z0,q7z1,q8z3,q9z4,q10z2,q11z0]
+            .linarith only[q11z1,q1z0]
+            .linarith only[q11z2,q6z0,q7z1,q9z4]
+           .linarith only[q1z0,an,q2z3x0,q2z3x1,q10z3,vn,q7z1]
+           .rcases posY with q11z0|q11z1|q11z2
+            .rcases ax2 with q12z0|q12z1|q12z2|q12z3|q12z4|q12z5|q12z6|q12z7|q12z8|q12z9|q12z10|q12z11
+             .linarith only[q7z1,q12z0]
+             .linarith only[eqL,q5z1,q12z1,q9z4,q6z0,q2z3x2,q4z1,q7z1,q10z4]
+             .linarith only[hf,bi,cn,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z1,q9z4,q10z4,q11z0,q12z2]
+             .linarith only[q12z3,q10z4]
+             .rcases ugX e (0) with q13z0|q13z1
+              .linarith only[q13z0,q6z0,ii,q9z4]
+              .rcases ugX k (13) with q14z0|q14z1
+               .linarith only[q7z1,q13z1,q12z4,q4z1,q14z0,eqL,q2z3x2,q5z1]
+               .rcases ugX Lq (3) with q15z0|q15z1
+                .rcases ugX A (1) with q16z0|q16z1
+                 .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q11z0,q12z4,q13z1,q16z0]
+                 .rcases ugX R (6) with q17z0|q17z1
+                  .linarith only[hf,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z0,q7z1,q11z0,q13z1,q14z1,q15z0,q16z1,q17z0]
+                  .linarith only[hf,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z1,q11z0,q13z1,q17z1]
+                .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z1,q11z0,q12z4,q13z1,q15z1]
+             .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q9z4,q10z4,q11z0,q12z5]
+             .rcases ugX e (0) with q13z0|q13z1
+              .linarith only[q13z0,q6z0,q9z4,ii]
+              .rcases ugX k (13) with q14z0|q14z1
+               .linarith only[q14z0,q5z1,q2z3x2,q7z1,q12z6,eqL,q4z1,q13z1]
+               .rcases ugX Lq (3) with q15z0|q15z1
+                .rcases ugX A (1) with q16z0|q16z1
+                 .linarith only[q12z6,q4z1,q2z3x0,q13z1,q7z1,a1,q2z3x2,q16z0]
+                 .rcases ugX R (6) with q17z0|q17z1
+                  .linarith only[hf,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z0,q7z1,q11z0,q13z1,q14z1,q15z0,q16z1,q17z0]
+                  .linarith only[hf,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z1,q11z0,q13z1,q17z1]
+                .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z1,q11z0,q12z6,q13z1,q15z1]
+             .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q9z4,q10z4,q11z0,q12z7]
+             .rcases ugX e (0) with q13z0|q13z1
+              .linarith only[q9z4,q6z0,q13z0,ii]
+              .rcases ugX k (13) with q14z0|q14z1
+               .linarith only[q2z3x2,q5z1,eqL,q4z1,q7z1,q2z3x0,q12z8,q13z1,q14z0]
+               .rcases ugX Lq (3) with q15z0|q15z1
+                .rcases ugX r (12) with q16z0|q16z1
+                 .linarith only[q12z8,q13z1,q7z1,q2z3x0,q1z0,q2z3x2,q16z0]
+                 .rcases ugX A (1) with q17z0|q17z1
+                  .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q11z0,q13z1,q16z1,q17z0]
+                  .rcases ugX R (6) with q18z0|q18z1
+                   .linarith only[hf,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z0,q7z1,q11z0,q13z1,q14z1,q15z0,q17z1,q18z0]
+                   .linarith only[hf,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z1,q11z0,q13z1,q18z1]
+                .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z1,q11z0,q12z8,q13z1,q15z1]
+             .linarith only[q12z9,q1z0]
+             .linarith only[q4z1,q12z10]
+             .rcases ugX k (13) with q13z0|q13z1
+              .linarith only[q13z0,q4z1,q10z4,q7z1,eqL,q9z4,q2z3x2,q5z1,q6z0]
+              .linarith only[hf,bi,cn,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z1,q9z4,q10z4,q11z0,q12z11,q13z1]
+            .linarith only[q1z0,q11z1]
+            .linarith only[q11z2,q9z4,q7z1,q6z0]
+           .linarith only[hf,bi,an,cn,eqL,b1,s0,dlow,hp,dt,af,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q9z4,q10z5]
+           .rcases posY with q11z0|q11z1|q11z2
+            .rcases ax2 with q12z0|q12z1|q12z2|q12z3|q12z4|q12z5|q12z6|q12z7|q12z8|q12z9|q12z10|q12z11
+             .linarith only[q12z0,q7z1]
+             .linarith only[q6z0,q4z1,q7z1,q5z1,q2z3x2,q9z4,q10z6,q12z1,eqL]
+             .linarith only[hf,bi,cn,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z1,q9z4,q10z6,q11z0,q12z2]
+             .linarith only[q10z6,q7z1,q12z3,q6z0,q2z3x2,q9z4,q4z1]
+             .rcases ugX e (0) with q13z0|q13z1
+              .linarith only[q6z0,q13z0,q9z4,ii]
+              .rcases ugX k (13) with q14z0|q14z1
+               .linarith only[q14z0,q12z4,q2z3x2,q4z1,q5z1,q13z1,eqL,q7z1]
+               .rcases ugX Lq (3) with q15z0|q15z1
+                .rcases ugX A (1) with q16z0|q16z1
+                 .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q11z0,q12z4,q13z1,q16z0]
+                 .rcases ugX R (6) with q17z0|q17z1
+                  .linarith only[hf,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z0,q7z1,q11z0,q13z1,q14z1,q15z0,q16z1,q17z0]
+                  .linarith only[hf,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z1,q11z0,q13z1,q17z1]
+                .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z1,q11z0,q12z4,q13z1,q15z1]
+             .linarith only[q12z5,q10z6]
+             .rcases ugX e (0) with q13z0|q13z1
+              .linarith only[q13z0,q6z0,ii,q9z4]
+              .rcases ugX k (13) with q14z0|q14z1
+               .linarith only[q12z6,q13z1,q2z3x2,q4z1,q14z0,q7z1,q5z1,eqL]
+               .rcases ugX Lq (3) with q15z0|q15z1
+                .rcases ugX A (1) with q16z0|q16z1
+                 .linarith only[a1,q13z1,q2z3x0,q7z1,q16z0,q12z6,q4z1,q2z3x2]
+                 .rcases ugX R (6) with q17z0|q17z1
+                  .linarith only[hf,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z0,q7z1,q11z0,q13z1,q14z1,q15z0,q16z1,q17z0]
+                  .linarith only[hf,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z1,q11z0,q13z1,q17z1]
+                .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z1,q11z0,q12z6,q13z1,q15z1]
+             .linarith only[q9z4,q12z7,q7z1,q2z3x0,q10z6,q4z1,q6z0,q2z3x2]
+             .rcases ugX e (0) with q13z0|q13z1
+              .linarith only[q13z0,q9z4,q6z0,ii]
+              .rcases ugX k (13) with q14z0|q14z1
+               .linarith only[q2z3x0,q14z0,q5z1,q4z1,q12z8,q7z1,q2z3x2,q13z1,eqL]
+               .rcases ugX Lq (3) with q15z0|q15z1
+                .rcases ugX r (12) with q16z0|q16z1
+                 .linarith only[q1z0,q16z0,q12z8,q2z3x2,q13z1,q7z1,q2z3x0]
+                 .rcases ugX A (1) with q17z0|q17z1
+                  .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q11z0,q13z1,q16z1,q17z0]
+                  .rcases ugX R (6) with q18z0|q18z1
+                   .linarith only[hf,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z0,q7z1,q11z0,q13z1,q14z1,q15z0,q17z1,q18z0]
+                   .linarith only[hf,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z1,q11z0,q13z1,q18z1]
+                .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z1,q11z0,q12z8,q13z1,q15z1]
+             .linarith only[q1z0,q12z9]
+             .linarith only[q12z10,q4z1]
+             .rcases ugX k (13) with q13z0|q13z1
+              .linarith only[q9z4,q5z1,q7z1,q4z1,q2z3x2,q10z6,eqL,q13z0,q6z0]
+              .rcases ugX r (11) with q14z0|q14z1
+               .linarith only[q14z0,q7z1,q4z1,q6z0,q9z4,q2z3x2,q10z6]
+               .linarith only[hf,bi,cn,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z1,q9z4,q11z0,q12z11,q13z1,q14z1]
+            .linarith only[q1z0,q11z1]
+            .linarith only[q7z1,q6z0,q11z2,q9z4]
+           .rcases posY with q11z0|q11z1|q11z2
+            .rcases ugX k (13) with q12z0|q12z1
+             .linarith only[q6z0,q5z1,q2z3x0,q10z7,q9z4,q12z0,q4z1,eqL,q2z3x2,q7z1]
+             .rcases ugX B (1) with q13z0|q13z1
+              .rcases ugX e (0) with q14z0|q14z1
+               .linarith only[q6z0,q9z4,ii,q14z0]
+               .rcases ugX R (5) with q15z0|q15z1
+                .linarith only[q2z3x0,q1z0,q12z1,q13z0,eqL,q15z0,er0,q10z7,eu,b1]
+                .rcases ugX A (1) with q16z0|q16z1
+                 .linarith only[hf,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z1,q11z0,q14z1,q15z1,q16z0]
+                 .rcases ugX R (6) with q17z0|q17z1
+                  .linarith only[hf,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z0,q7z1,q11z0,q12z1,q13z0,q14z1,q16z1,q17z0]
+                  .linarith only[hf,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z1,q11z0,q14z1,q17z1]
+              .linarith only[hf,bi,cn,eqL,a1,b0,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z1,q9z4,q10z7,q11z0,q13z1]
+            .linarith only[q1z0,q11z1]
+            .linarith only[q11z2,q7z1,q6z0,q9z4]
+           .linarith only[q10z8,q1z0]
+           .linarith only[q4z1,q10z9]
+           .rcases ugX k (13) with q11z0|q11z1
+            .linarith only[eqL,vn,q4z1,q2z3x2,q9z4,q2z3x1,q5z1,q11z0,q7z1]
+            .rcases posY with q12z0|q12z1|q12z2
+             .linarith only[hf,bi,cn,b1,s0,dlow,dt,q0z0,q2z3x2,q4z1,q6z0,q7z1,q8z3,q9z4,q10z10,q11z1,q12z0]
+             .linarith only[q12z1,q1z0]
+             .linarith only[q6z0,q7z1,q12z2,q9z4]
+          .rcases ugX R (5) with q10z0|q10z1
+           .linarith only[hf,bi,er0,cn,eqL,b1,s0,dlow,dt,q0z0,q2z3x0,q2z3x1,q2z3x2,q4z1,q5z1,q6z0,q7z1,q8z3,q9z5,q10z0]
+           .rcases ugX k (13) with q11z0|q11z1
+            .linarith only[eqL,q7z1,q11z0,q10z1,q4z1,q2z3x2,en,q5z1,er0]
+            .linarith only[hf,bi,en,cn,a1,b1,s0,dlow,so2,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z1,q8z3,q9z5,q11z1]
+        .rcases sh with q8z0|q8z1|q8z2|q8z3
+         .rcases ax1 with q9z0|q9z1|q9z2|q9z3|q9z4|q9z5|q9z6|q9z7|q9z8|q9z9|q9z10
+          .rcases ax3 with q10z0|q10z1|q10z2|q10z3|q10z4|q10z5
+           .linarith only[q1z0,q10z0]
+           .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q9z0,q10z1]
+           .linarith only[q10z2,q8z0]
+           .rcases ugX r (10) with q11z0|q11z1
+            .linarith only[an,q2z3x1,q11z0,vn,q1z0,q2z3x0,iv]
+            .linarith only[hf,bi,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q9z0,q10z3,q11z1]
+           .linarith only[eu,q6z0,q10z4,q9z0]
+           .linarith only[hf,bi,iv,cn,eqL,b1,dlow,dt,q0z0,q2z3x0,q2z3x1,q2z3x2,q4z1,q5z1,q6z0,q7z2,q8z0,q10z5]
+          .rcases ugX r (10) with q10z0|q10z1
+           .linarith only[q2z3x0,an,vn,q1z0,q10z0,iv,q2z3x1]
+           .rcases ugX i (0) with q11z0|q11z1
+            .linarith only[q4z1,q7z2,q11z0,q2z3x2,q5z1,q10z1,eqL,q9z1]
+            .rcases ax3 with q12z0|q12z1|q12z2|q12z3|q12z4|q12z5
+             .linarith only[q12z0,q1z0]
+             .linarith only[q5z1,eqL,q12z1,iv,q9z1,vn]
+             .linarith only[q12z2,q8z0]
+             .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q10z1,q11z1,q12z3]
+             .linarith only[q6z0,eu,q12z4,q11z1]
+             .linarith only[hf,bi,iv,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q8z0,q10z1,q12z5]
+          .linarith only[hf,ii,bi,an,cn,b1,dlow,hp,dt,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z2,q8z0,q9z2]
+          .linarith only[vn,q9z3,an,q2z3x1,q2z3x0,iv,q1z0]
+          .rcases ax2 with q10z0|q10z1|q10z2|q10z3|q10z4|q10z5|q10z6|q10z7|q10z8|q10z9|q10z10|q10z11
+           .rcases ax3 with q11z0|q11z1|q11z2|q11z3|q11z4|q11z5
+            .linarith only[q1z0,q11z0]
+            .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q10z0,q11z1]
+            .linarith only[q11z2,q8z0]
+            .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q9z4,q10z0,q11z3]
+            .linarith only[q11z4,q6z0,eu,q10z0]
+            .linarith only[hf,bi,iv,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q8z0,q9z4,q11z5]
+           .rcases ax3 with q11z0|q11z1|q11z2|q11z3|q11z4|q11z5
+            .linarith only[q11z0,q1z0]
+            .linarith only[q5z1,vn,iv,q10z1,eqL,q11z1]
+            .linarith only[q8z0,q11z2]
+            .linarith only[eu,q4z1,q11z3,q5z1,q2z3x0,eqL,q10z1,q9z4]
+            .linarith only[q2z3x2,eu,q9z4,q4z1,q6z0,q11z4,eqL,q5z1,q10z1]
+            .linarith only[hf,bi,iv,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q8z0,q9z4,q11z5]
+           .linarith only[hf,ii,bi,cn,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z2,q8z0,q9z4,q10z2]
+           .linarith only[q9z4,q10z3]
+           .rcases ugX A (1) with q11z0|q11z1
+            .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q10z4,q11z0]
+            .rcases ugX w (23) with q12z0|q12z1
+             .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,q0z0,q4z1,q5z1,q6z0,q7z2,q8z0,q10z4,q11z1,q12z0]
+             .rcases ax3 with q13z0|q13z1|q13z2|q13z3|q13z4|q13z5
+              .linarith only[q13z0,q1z0]
+              .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q12z1,q13z1]
+              .linarith only[q8z0,q13z2]
+              .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q12z1,q13z3]
+              .rcases ugX R (6) with q14z0|q14z1
+               .linarith only[q6z0,q2z3x2,q13z4,eu,q12z1,er0,q4z1,q14z0]
+               .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q8z0,q14z1]
+              .linarith only[hf,bi,iv,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q8z0,q10z4,q13z5]
+           .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q9z4,q10z5]
+           .rcases ax3 with q11z0|q11z1|q11z2|q11z3|q11z4|q11z5
+            .linarith only[q11z0,q1z0]
+            .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q10z6,q11z1]
+            .linarith only[q11z2,q8z0]
+            .rcases ugX A (1) with q12z0|q12z1
+             .linarith only[a1,q2z3x0,q10z6,eu,q11z3,q4z1,q12z0]
+             .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q10z6,q11z3,q12z1]
+            .rcases ugX k (13) with q12z0|q12z1
+             .linarith only[q2z3x2,q4z1,q5z1,eqL,q6z0,q10z6,q12z0,eu,q11z4]
+             .rcases ugX B (1) with q13z0|q13z1
+              .rcases ugX A (1) with q14z0|q14z1
+               .linarith only[q6z0,eu,q10z6,q11z4,a1,q14z0,q2z3x2,q2z3x0,q4z1]
+               .rcases ugX R (6) with q15z0|q15z1
+                .linarith only[hf,ii,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z0,q7z2,q8z0,q12z1,q13z0,q14z1,q15z0]
+                .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q8z0,q15z1]
+              .linarith only[hf,bi,cn,eqL,a1,b0,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z2,q8z0,q10z6,q11z4,q13z1]
+            .linarith only[hf,bi,iv,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q8z0,q9z4,q11z5]
+           .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q9z4,q10z7]
+           .rcases ax3 with q11z0|q11z1|q11z2|q11z3|q11z4|q11z5
+            .linarith only[q1z0,q11z0]
+            .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q10z8,q11z1]
+            .linarith only[q8z0,q11z2]
+            .rcases ugX w (22) with q12z0|q12z1
+             .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q10z8,q12z0]
+             .rcases ugX A (1) with q13z0|q13z1
+              .linarith only[q11z3,q13z0,q2z3x0,q4z1,a1,q12z1,eu]
+              .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q11z3,q12z1,q13z1]
+            .rcases ugX k (13) with q12z0|q12z1
+             .linarith only[q5z1,q6z0,eu,eqL,q2z3x0,q2z3x2,q10z8,q4z1,q11z4,q12z0]
+             .rcases ugX Lq (3) with q13z0|q13z1
+              .rcases ugX r (12) with q14z0|q14z1
+               .linarith only[q14z0,eu,q6z0,q1z0,q2z3x2,q10z8,q2z3x0,q11z4]
+               .rcases ugX A (1) with q15z0|q15z1
+                .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q14z1,q15z0]
+                .rcases ugX R (6) with q16z0|q16z1
+                 .linarith only[hf,ii,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z0,q7z2,q8z0,q12z1,q13z0,q15z1,q16z0]
+                 .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q8z0,q16z1]
+              .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z2,q8z0,q10z8,q11z4,q13z1]
+            .linarith only[hf,bi,iv,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q8z0,q9z4,q11z5]
+           .linarith only[q1z0,q10z9]
+           .linarith only[q4z1,q10z10]
+           .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q8z0,q9z4,q10z11]
+          .linarith only[hf,ii,bi,an,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q9z5]
+          .rcases ax3 with q10z0|q10z1|q10z2|q10z3|q10z4|q10z5
+           .linarith only[q1z0,q10z0]
+           .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q9z6,q10z1]
+           .linarith only[q8z0,q10z2]
+           .rcases ugX i (0) with q11z0|q11z1
+            .rcases ax2 with q12z0|q12z1|q12z2|q12z3|q12z4|q12z5|q12z6|q12z7|q12z8|q12z9|q12z10|q12z11
+             .linarith only[q12z0,q11z0]
+             .linarith only[q9z6,q5z1,q12z1,q11z0,eqL,q7z2,q2z3x2,q4z1]
+             .linarith only[hf,ii,bi,cn,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z2,q8z0,q9z6,q12z2]
+             .linarith only[q2z3x2,q12z3,q7z2,q4z1,q9z6,q11z0]
+             .rcases ugX A (1) with q13z0|q13z1
+              .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q12z4,q13z0]
+              .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q10z3,q12z4,q13z1]
+             .linarith only[q12z5,q9z6]
+             .rcases ugX A (1) with q13z0|q13z1
+              .linarith only[a1,q4z1,q11z0,q2z3x0,q13z0,q12z6,q7z2,q2z3x2]
+              .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q10z3,q12z6,q13z1]
+             .linarith only[q12z7,q7z2,q2z3x0,q4z1,q2z3x2,q11z0,q9z6]
+             .rcases ugX w (22) with q13z0|q13z1
+              .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q12z8,q13z0]
+              .rcases ugX A (1) with q14z0|q14z1
+               .linarith only[q13z1,q2z3x2,q14z0,q11z0,q4z1,q2z3x0,q7z2,a1]
+               .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q10z3,q13z1,q14z1]
+             .linarith only[q1z0,q12z9]
+             .linarith only[q12z10,q4z1]
+             .rcases ugX k (13) with q13z0|q13z1
+              .linarith only[q2z3x2,q5z1,q11z0,q4z1,q7z2,eqL,q13z0,q9z6]
+              .linarith only[hf,ii,bi,cn,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z2,q8z0,q9z6,q12z11,q13z1]
+            .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q9z6,q10z3,q11z1]
+           .rcases ugX i (0) with q11z0|q11z1
+            .rcases ax2 with q12z0|q12z1|q12z2|q12z3|q12z4|q12z5|q12z6|q12z7|q12z8|q12z9|q12z10|q12z11
+             .linarith only[q12z0,q11z0]
+             .linarith only[q5z1,q4z1,q2z3x2,q7z2,q9z6,eqL,q11z0,q12z1]
+             .linarith only[hf,ii,bi,cn,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z2,q8z0,q9z6,q12z2]
+             .linarith only[q4z1,q11z0,q7z2,q9z6,q12z3,q2z3x2]
+             .rcases ugX k (13) with q13z0|q13z1
+              .linarith only[q7z2,q2z3x2,q4z1,eqL,q13z0,q12z4,q5z1,q11z0]
+              .rcases ugX Lq (3) with q14z0|q14z1
+               .rcases ugX A (1) with q15z0|q15z1
+                .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q12z4,q15z0]
+                .rcases ugX R (6) with q16z0|q16z1
+                 .linarith only[hf,ii,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z0,q7z2,q8z0,q13z1,q14z0,q15z1,q16z0]
+                 .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q8z0,q16z1]
+               .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z2,q8z0,q12z4,q14z1]
+             .linarith only[q12z5,q9z6]
+             .rcases ugX k (13) with q13z0|q13z1
+              .linarith only[q13z0,q5z1,q7z2,eqL,q11z0,q12z6,q2z3x2,q4z1]
+              .rcases ugX Lq (3) with q14z0|q14z1
+               .rcases ugX A (1) with q15z0|q15z1
+                .linarith only[q15z0,q2z3x2,q11z0,q2z3x0,q12z6,a1,q7z2,q4z1]
+                .rcases ugX R (6) with q16z0|q16z1
+                 .linarith only[hf,ii,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z0,q7z2,q8z0,q13z1,q14z0,q15z1,q16z0]
+                 .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q8z0,q16z1]
+               .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z2,q8z0,q11z0,q12z6,q14z1]
+             .linarith only[q2z3x2,q11z0,q2z3x0,q9z6,q12z7,q7z2,q4z1]
+             .rcases ugX k (13) with q13z0|q13z1
+              .linarith only[q7z2,q11z0,q2z3x2,q12z8,q4z1,eqL,q13z0,q5z1,q2z3x0]
+              .rcases ugX Lq (3) with q14z0|q14z1
+               .rcases ugX r (12) with q15z0|q15z1
+                .linarith only[q1z0,q7z2,q12z8,q2z3x2,q2z3x0,q15z0,q11z0]
+                .rcases ugX A (1) with q16z0|q16z1
+                 .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q15z1,q16z0]
+                 .rcases ugX R (6) with q17z0|q17z1
+                  .linarith only[hf,ii,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z0,q7z2,q8z0,q13z1,q14z0,q16z1,q17z0]
+                  .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q8z0,q17z1]
+               .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z2,q8z0,q11z0,q12z8,q14z1]
+             .linarith only[q1z0,q12z9]
+             .linarith only[q12z10,q4z1]
+             .rcases ugX k (13) with q13z0|q13z1
+              .linarith only[q5z1,eqL,q2z3x2,q4z1,q9z6,q11z0,q7z2,q13z0]
+              .linarith only[hf,ii,bi,cn,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z2,q8z0,q9z6,q12z11,q13z1]
+            .linarith only[q6z0,eu,q10z4,q11z1]
+           .linarith only[hf,bi,iv,cn,eqL,b1,dlow,dt,q0z0,q2z3x0,q2z3x1,q2z3x2,q4z1,q5z1,q6z0,q7z2,q8z0,q10z5]
+          .rcases ax3 with q10z0|q10z1|q10z2|q10z3|q10z4|q10z5
+           .linarith only[q10z0,q1z0]
+           .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q10z1]
+           .linarith only[q10z2,q8z0]
+           .rcases ugX i (0) with q11z0|q11z1
+            .rcases ugX R (5) with q12z0|q12z1
+             .linarith only[eu,q2z3x2,er0,q9z7,q12z0,q1z0,q11z0,q2z3x0]
+             .rcases ugX A (1) with q13z0|q13z1
+              .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q12z1,q13z0]
+              .linarith only[hf,ii,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q10z3,q12z1,q13z1]
+            .linarith only[hf,bi,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q9z7,q10z3,q11z1]
+           .rcases ugX i (0) with q11z0|q11z1
+            .rcases ugX R (5) with q12z0|q12z1
+             .linarith only[er0,eu,q2z3x2,q2z3x0,q11z0,q1z0,q9z7,q12z0]
+             .rcases ugX k (13) with q13z0|q13z1
+              .linarith only[q11z0,er0,q5z1,eqL,q4z1,q7z2,q13z0,q2z3x2,q12z1]
+              .rcases ugX B (1) with q14z0|q14z1
+               .rcases ugX A (1) with q15z0|q15z1
+                .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q12z1,q15z0]
+                .rcases ugX R (6) with q16z0|q16z1
+                 .linarith only[hf,ii,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z0,q7z2,q8z0,q13z1,q14z0,q15z1,q16z0]
+                 .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q8z0,q16z1]
+               .linarith only[hf,ii,bi,er0,cn,eqL,a1,b0,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z2,q8z0,q12z1,q14z1]
+            .linarith only[q6z0,eu,q10z4,q11z1]
+           .linarith only[hf,bi,iv,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q8z0,q9z7,q10z5]
+          .linarith only[q1z0,q9z8]
+          .linarith only[q4z1,q9z9]
+          .rcases ugX r (10) with q10z0|q10z1
+           .linarith only[q10z0,an,iv,q1z0,vn,q2z3x0,q2z3x1]
+           .rcases ugX a (0) with q11z0|q11z1
+            .linarith only[hf,ii,bi,cn,eqL,b1,dlow,dt,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z0,q9z10,q10z1,q11z0]
+            .rcases ugX i (0) with q12z0|q12z1
+             .linarith only[hf,bi,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q8z0,q9z10,q11z1,q12z0]
+             .linarith only[hf,bi,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q8z0,q9z10,q10z1,q12z1]
+         .linarith only[hf,ii,bi,cn,eqL,b1,s0,dlow,hp,dt,af,so2,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z1]
+         .linarith only[hf,ii,bi,so,cn,a1,b1,s0,dlow,hp,so2,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z2,q8z2]
+         .rcases ax1 with q9z0|q9z1|q9z2|q9z3|q9z4|q9z5|q9z6|q9z7|q9z8|q9z9|q9z10
+          .rcases ax3 with q10z0|q10z1|q10z2|q10z3|q10z4|q10z5
+           .linarith only[q1z0,q10z0]
+           .linarith only[hf,bi,cn,eqL,a1,b1,s0,dlow,hp,so2,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z3,q9z0,q10z1]
+           .rcases ugX k (13) with q11z0|q11z1
+            .linarith only[q11z0,eqL,q4z1,q2z3x2,q5z1,q7z2,s0,iv,q10z2,vn,q8z3]
+            .linarith only[hf,bi,cn,a1,b1,s0,dlow,hp,so2,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z2,q8z3,q9z0,q11z1]
+           .rcases ugX r (10) with q11z0|q11z1
+            .linarith only[q2z3x0,q1z0,an,iv,vn,q2z3x1,q11z0]
+            .rcases ugX ds (0) with q12z0|q12z1
+             .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q9z0,q10z3,q11z1,q12z0]
+             .linarith only[hf,bi,cn,eqL,a1,b1,s0,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z3,q9z0,q10z3,q12z1]
+           .linarith only[eu,q9z0,q10z4,q6z0]
+           .linarith only[hf,bi,iv,cn,eqL,a1,b1,s0,dlow,d0,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q8z3,q10z5]
+          .rcases ugX r (10) with q10z0|q10z1
+           .linarith only[an,q1z0,q2z3x1,q10z0,vn,iv,q2z3x0]
+           .rcases posY with q11z0|q11z1|q11z2
+            .rcases ugX i (0) with q12z0|q12z1
+             .linarith only[q7z2,q2z3x2,eqL,q4z1,q10z1,q12z0,q9z1,q5z1]
+             .rcases ax3 with q13z0|q13z1|q13z2|q13z3|q13z4|q13z5
+              .linarith only[q1z0,q13z0]
+              .linarith only[eqL,q13z1,iv,vn,q9z1,q5z1]
+              .linarith only[q11z0,q13z2]
+              .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q10z1,q11z0,q12z1,q13z3]
+              .linarith only[q13z4,q12z1,q6z0,eu]
+              .linarith only[hf,bi,iv,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q10z1,q11z0,q13z5]
+            .linarith only[q11z1,q1z0]
+            .rcases ax3 with q12z0|q12z1|q12z2|q12z3|q12z4|q12z5
+             .linarith only[q12z0,q1z0]
+             .linarith only[eqL,q9z1,q5z1,q12z1,q11z2,eu]
+             .linarith only[q12z2,iv,s0,q7z2,eqL,q4z1,vn,q9z1,q2z3x2,q8z3,q5z1]
+             .rcases ugX ds (0) with q13z0|q13z1
+              .linarith only[hf,bi,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q10z1,q11z2,q12z3,q13z0]
+              .linarith only[s0,q9z1,vn,q4z1,iv,q2z3x2,q8z3,q13z1,eqL,q5z1,q7z2]
+             .linarith only[q12z4,q11z2,eu,q6z0]
+             .linarith only[hf,bi,cn,eqL,a1,b1,s0,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q8z3,q10z1,q11z2,q12z5]
+          .linarith only[hf,ii,bi,cn,a1,b1,s0,dlow,hp,so2,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z2,q8z3,q9z2]
+          .linarith only[q1z0,q2z3x0,vn,q2z3x1,q9z3,an,iv]
+          .rcases posY with q10z0|q10z1|q10z2
+           .rcases ax2 with q11z0|q11z1|q11z2|q11z3|q11z4|q11z5|q11z6|q11z7|q11z8|q11z9|q11z10|q11z11
+            .rcases ax3 with q12z0|q12z1|q12z2|q12z3|q12z4|q12z5
+             .linarith only[q12z0,q1z0]
+             .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q10z0,q11z0,q12z1]
+             .linarith only[q10z0,q12z2]
+             .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q9z4,q10z0,q11z0,q12z3]
+             .linarith only[q11z0,q6z0,eu,q12z4]
+             .linarith only[hf,bi,iv,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q9z4,q10z0,q12z5]
+            .rcases ax3 with q12z0|q12z1|q12z2|q12z3|q12z4|q12z5
+             .linarith only[q12z0,q1z0]
+             .linarith only[q11z1,vn,iv,q5z1,q12z1,eqL]
+             .linarith only[q12z2,q10z0]
+             .linarith only[q5z1,q9z4,q12z3,eqL,eu,q4z1,q2z3x0,q11z1]
+             .linarith only[q12z4,q9z4,q11z1,q2z3x2,q5z1,eqL,q6z0,q4z1,eu]
+             .linarith only[hf,bi,iv,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q9z4,q10z0,q12z5]
+            .linarith only[hf,ii,bi,cn,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z2,q9z4,q10z0,q11z2]
+            .linarith only[q9z4,q11z3]
+            .rcases ugX A (1) with q12z0|q12z1
+             .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q10z0,q11z4,q12z0]
+             .rcases ugX w (23) with q13z0|q13z1
+              .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,q0z0,q4z1,q5z1,q6z0,q7z2,q10z0,q11z4,q12z1,q13z0]
+              .rcases ax3 with q14z0|q14z1|q14z2|q14z3|q14z4|q14z5
+               .linarith only[q1z0,q14z0]
+               .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q10z0,q13z1,q14z1]
+               .linarith only[q14z2,q10z0]
+               .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q10z0,q13z1,q14z3]
+               .rcases ugX R (6) with q15z0|q15z1
+                .linarith only[eu,q2z3x2,er0,q4z1,q13z1,q6z0,q14z4,q15z0]
+                .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q10z0,q15z1]
+               .linarith only[hf,bi,iv,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q10z0,q11z4,q14z5]
+            .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q9z4,q10z0,q11z5]
+            .rcases ax3 with q12z0|q12z1|q12z2|q12z3|q12z4|q12z5
+             .linarith only[q1z0,q12z0]
+             .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q10z0,q11z6,q12z1]
+             .linarith only[q12z2,q10z0]
+             .rcases ugX A (1) with q13z0|q13z1
+              .linarith only[q4z1,eu,q12z3,q11z6,a1,q13z0,q2z3x0]
+              .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q10z0,q11z6,q12z3,q13z1]
+             .rcases ugX k (13) with q13z0|q13z1
+              .linarith only[q2z3x2,eu,eqL,q13z0,q5z1,q4z1,q12z4,q6z0,q11z6]
+              .rcases ugX B (1) with q14z0|q14z1
+               .rcases ugX A (1) with q15z0|q15z1
+                .linarith only[q2z3x0,q4z1,q15z0,q12z4,q11z6,eu,q6z0,q2z3x2,a1]
+                .rcases ugX R (6) with q16z0|q16z1
+                 .linarith only[hf,ii,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z0,q7z2,q10z0,q13z1,q14z0,q15z1,q16z0]
+                 .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q10z0,q16z1]
+               .linarith only[hf,bi,cn,eqL,a1,b0,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z2,q10z0,q11z6,q12z4,q14z1]
+             .linarith only[hf,bi,iv,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q9z4,q10z0,q12z5]
+            .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q9z4,q10z0,q11z7]
+            .rcases ax3 with q12z0|q12z1|q12z2|q12z3|q12z4|q12z5
+             .linarith only[q1z0,q12z0]
+             .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q10z0,q11z8,q12z1]
+             .linarith only[q12z2,q10z0]
+             .rcases ugX w (22) with q13z0|q13z1
+              .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q10z0,q11z8,q13z0]
+              .rcases ugX A (1) with q14z0|q14z1
+               .linarith only[a1,eu,q2z3x0,q12z3,q13z1,q4z1,q14z0]
+               .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q10z0,q12z3,q13z1,q14z1]
+             .rcases ugX k (13) with q13z0|q13z1
+              .linarith only[q11z8,q12z4,q2z3x0,eu,q6z0,eqL,q13z0,q2z3x2,q5z1,q4z1]
+              .rcases ugX Lq (3) with q14z0|q14z1
+               .rcases ugX r (12) with q15z0|q15z1
+                .linarith only[eu,q12z4,q1z0,q6z0,q15z0,q2z3x2,q11z8,q2z3x0]
+                .rcases ugX A (1) with q16z0|q16z1
+                 .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q10z0,q15z1,q16z0]
+                 .rcases ugX R (6) with q17z0|q17z1
+                  .linarith only[hf,ii,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z0,q7z2,q10z0,q13z1,q14z0,q16z1,q17z0]
+                  .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q10z0,q17z1]
+               .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z2,q10z0,q11z8,q12z4,q14z1]
+             .linarith only[hf,bi,iv,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q9z4,q10z0,q12z5]
+            .linarith only[q11z9,q1z0]
+            .linarith only[q11z10,q4z1]
+            .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q9z4,q10z0,q11z11]
+           .linarith only[q1z0,q10z1]
+           .rcases ax3 with q11z0|q11z1|q11z2|q11z3|q11z4|q11z5
+            .linarith only[q11z0,q1z0]
+            .linarith only[hf,bi,cn,eqL,a1,b1,s0,dlow,hp,so2,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z3,q10z2,q11z1]
+            .rcases ugX k (13) with q12z0|q12z1
+             .linarith only[iv,q4z1,q5z1,q12z0,q11z2,s0,q8z3,eqL,q2z3x2,q7z2,vn]
+             .linarith only[hf,bi,cn,a1,b1,s0,dlow,hp,so2,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z2,q8z3,q10z2,q12z1]
+            .linarith only[hf,bi,cn,eqL,b1,s0,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z3,q9z4,q10z2,q11z3]
+            .linarith only[eu,q10z2,q11z4,q6z0]
+            .linarith only[hf,bi,cn,eqL,a1,b1,s0,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q8z3,q9z4,q10z2,q11z5]
+          .linarith only[hf,ii,bi,an,cn,eqL,b1,s0,dlow,hp,dt,af,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q9z5]
+          .rcases ax3 with q10z0|q10z1|q10z2|q10z3|q10z4|q10z5
+           .linarith only[q1z0,q10z0]
+           .linarith only[hf,ii,bi,cn,eqL,a1,b1,s0,dlow,hp,so2,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z3,q10z1]
+           .rcases posY with q11z0|q11z1|q11z2
+            .linarith only[q11z0,q10z2]
+            .linarith only[q11z1,q1z0]
+            .rcases ugX k (13) with q12z0|q12z1
+             .linarith only[q2z3x2,q5z1,q10z2,q12z0,iv,s0,q8z3,q4z1,eqL,q7z2,vn]
+             .linarith only[hf,bi,cn,a1,b1,s0,dlow,hp,so2,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z2,q8z3,q11z2,q12z1]
+           .rcases posY with q11z0|q11z1|q11z2
+            .rcases ugX i (0) with q12z0|q12z1
+             .rcases ax2 with q13z0|q13z1|q13z2|q13z3|q13z4|q13z5|q13z6|q13z7|q13z8|q13z9|q13z10|q13z11
+              .linarith only[q13z0,q12z0]
+              .linarith only[q5z1,q7z2,q4z1,q12z0,q13z1,eqL,q2z3x2,q9z6]
+              .linarith only[hf,ii,bi,cn,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z2,q9z6,q11z0,q13z2]
+              .linarith only[q9z6,q13z3,q2z3x2,q12z0,q7z2,q4z1]
+              .rcases ugX A (1) with q14z0|q14z1
+               .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q11z0,q13z4,q14z0]
+               .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q10z3,q11z0,q13z4,q14z1]
+              .linarith only[q9z6,q13z5]
+              .rcases ugX A (1) with q14z0|q14z1
+               .linarith only[q4z1,a1,q14z0,q13z6,q2z3x2,q7z2,q12z0,q2z3x0]
+               .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q10z3,q11z0,q13z6,q14z1]
+              .linarith only[q12z0,q9z6,q4z1,q2z3x0,q7z2,q2z3x2,q13z7]
+              .rcases ugX w (22) with q14z0|q14z1
+               .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q11z0,q13z8,q14z0]
+               .rcases ugX A (1) with q15z0|q15z1
+                .linarith only[q12z0,q15z0,a1,q7z2,q2z3x0,q14z1,q4z1,q2z3x2]
+                .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q10z3,q11z0,q14z1,q15z1]
+              .linarith only[q1z0,q13z9]
+              .linarith only[q13z10,q4z1]
+              .rcases ugX k (13) with q14z0|q14z1
+               .linarith only[q7z2,q12z0,q5z1,eqL,q14z0,q2z3x2,q4z1,q9z6]
+               .linarith only[hf,ii,bi,cn,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z2,q9z6,q11z0,q13z11,q14z1]
+             .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q9z6,q10z3,q11z0,q12z1]
+            .linarith only[q1z0,q11z1]
+            .rcases ugX ds (0) with q12z0|q12z1
+             .linarith only[hf,bi,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q9z6,q10z3,q11z2,q12z0]
+             .linarith only[hf,bi,cn,eqL,b1,s0,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z3,q10z3,q11z2,q12z1]
+           .rcases posY with q11z0|q11z1|q11z2
+            .rcases ugX i (0) with q12z0|q12z1
+             .rcases ax2 with q13z0|q13z1|q13z2|q13z3|q13z4|q13z5|q13z6|q13z7|q13z8|q13z9|q13z10|q13z11
+              .linarith only[q12z0,q13z0]
+              .linarith only[q4z1,eqL,q13z1,q12z0,q9z6,q5z1,q7z2,q2z3x2]
+              .linarith only[hf,ii,bi,cn,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z2,q9z6,q11z0,q13z2]
+              .linarith only[q12z0,q4z1,q7z2,q2z3x2,q13z3,q9z6]
+              .rcases ugX k (13) with q14z0|q14z1
+               .linarith only[eqL,q7z2,q12z0,q4z1,q14z0,q13z4,q2z3x2,q5z1]
+               .rcases ugX Lq (3) with q15z0|q15z1
+                .rcases ugX A (1) with q16z0|q16z1
+                 .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q11z0,q13z4,q16z0]
+                 .rcases ugX R (6) with q17z0|q17z1
+                  .linarith only[hf,ii,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z0,q7z2,q11z0,q14z1,q15z0,q16z1,q17z0]
+                  .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q11z0,q17z1]
+                .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z2,q11z0,q13z4,q15z1]
+              .linarith only[q9z6,q13z5]
+              .rcases ugX k (13) with q14z0|q14z1
+               .linarith only[q13z6,eqL,q4z1,q7z2,q5z1,q2z3x2,q12z0,q14z0]
+               .rcases ugX Lq (3) with q15z0|q15z1
+                .rcases ugX A (1) with q16z0|q16z1
+                 .linarith only[q4z1,a1,q13z6,q2z3x0,q7z2,q12z0,q2z3x2,q16z0]
+                 .rcases ugX R (6) with q17z0|q17z1
+                  .linarith only[hf,ii,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z0,q7z2,q11z0,q14z1,q15z0,q16z1,q17z0]
+                  .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q11z0,q17z1]
+                .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z2,q11z0,q12z0,q13z6,q15z1]
+              .linarith only[q13z7,q9z6,q7z2,q2z3x0,q4z1,q12z0,q2z3x2]
+              .rcases ugX k (13) with q14z0|q14z1
+               .linarith only[q5z1,q2z3x0,q2z3x2,q14z0,eqL,q12z0,q7z2,q4z1,q13z8]
+               .rcases ugX Lq (3) with q15z0|q15z1
+                .rcases ugX r (12) with q16z0|q16z1
+                 .linarith only[q13z8,q2z3x0,q16z0,q12z0,q7z2,q1z0,q2z3x2]
+                 .rcases ugX A (1) with q17z0|q17z1
+                  .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q11z0,q16z1,q17z0]
+                  .rcases ugX R (6) with q18z0|q18z1
+                   .linarith only[hf,ii,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z0,q7z2,q11z0,q14z1,q15z0,q17z1,q18z0]
+                   .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q11z0,q18z1]
+                .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z2,q11z0,q12z0,q13z8,q15z1]
+              .linarith only[q13z9,q1z0]
+              .linarith only[q13z10,q4z1]
+              .rcases ugX k (13) with q14z0|q14z1
+               .linarith only[q7z2,q12z0,q2z3x2,q14z0,q9z6,eqL,q5z1,q4z1]
+               .linarith only[hf,ii,bi,cn,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z2,q9z6,q11z0,q13z11,q14z1]
+             .linarith only[q10z4,q6z0,q12z1,eu]
+            .linarith only[q1z0,q11z1]
+            .linarith only[q6z0,eu,q10z4,q11z2]
+           .linarith only[hf,bi,iv,cn,eqL,a1,b1,s0,dlow,q0z0,q2z3x0,q2z3x1,q2z3x2,q4z1,q5z1,q6z0,q7z2,q8z3,q10z5]
+          .rcases ax3 with q10z0|q10z1|q10z2|q10z3|q10z4|q10z5
+           .linarith only[q10z0,q1z0]
+           .linarith only[hf,ii,bi,cn,eqL,a1,b1,s0,dlow,hp,so2,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z3,q10z1]
+           .rcases posY with q11z0|q11z1|q11z2
+            .linarith only[q11z0,q10z2]
+            .linarith only[q11z1,q1z0]
+            .rcases ugX k (13) with q12z0|q12z1
+             .linarith only[vn,s0,q5z1,q12z0,eqL,q8z3,q2z3x2,iv,q10z2,q7z2,q4z1]
+             .linarith only[hf,bi,cn,a1,b1,s0,dlow,hp,so2,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z2,q8z3,q11z2,q12z1]
+           .rcases posY with q11z0|q11z1|q11z2
+            .rcases ugX i (0) with q12z0|q12z1
+             .rcases ugX R (5) with q13z0|q13z1
+              .linarith only[er0,q2z3x0,q12z0,q1z0,q2z3x2,q13z0,eu,q9z7]
+              .rcases ugX A (1) with q14z0|q14z1
+               .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q11z0,q13z1,q14z0]
+               .linarith only[hf,ii,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q10z3,q11z0,q13z1,q14z1]
+             .linarith only[hf,bi,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q9z7,q10z3,q11z0,q12z1]
+            .linarith only[q1z0,q11z1]
+            .rcases ugX ds (0) with q12z0|q12z1
+             .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q9z7,q10z3,q11z2,q12z0]
+             .linarith only[hf,bi,cn,eqL,a1,b1,s0,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z3,q10z3,q11z2,q12z1]
+           .rcases posY with q11z0|q11z1|q11z2
+            .rcases ugX i (0) with q12z0|q12z1
+             .rcases ugX R (5) with q13z0|q13z1
+              .linarith only[q9z7,q2z3x2,q13z0,q12z0,er0,eu,q2z3x0,q1z0]
+              .rcases ugX k (13) with q14z0|q14z1
+               .linarith only[q5z1,q14z0,eqL,q12z0,q13z1,q4z1,er0,q7z2,q2z3x2]
+               .rcases ugX B (1) with q15z0|q15z1
+                .rcases ugX A (1) with q16z0|q16z1
+                 .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q11z0,q13z1,q16z0]
+                 .rcases ugX R (6) with q17z0|q17z1
+                  .linarith only[hf,ii,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z0,q7z2,q11z0,q14z1,q15z0,q16z1,q17z0]
+                  .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q11z0,q17z1]
+                .linarith only[hf,ii,bi,er0,cn,eqL,a1,b0,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z0,q7z2,q11z0,q13z1,q15z1]
+             .linarith only[q12z1,eu,q6z0,q10z4]
+            .linarith only[q11z1,q1z0]
+            .linarith only[eu,q6z0,q11z2,q10z4]
+           .linarith only[hf,bi,iv,cn,eqL,b1,s0,dlow,dt,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q8z3,q9z7,q10z5]
+          .linarith only[q1z0,q9z8]
+          .linarith only[q4z1,q9z9]
+          .rcases ugX r (10) with q10z0|q10z1
+           .linarith only[vn,iv,q1z0,an,q2z3x1,q10z0,q2z3x0]
+           .rcases posY with q11z0|q11z1|q11z2
+            .rcases ugX a (0) with q12z0|q12z1
+             .linarith only[hf,ii,bi,cn,eqL,b1,dlow,dt,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q9z10,q10z1,q11z0,q12z0]
+             .rcases ugX i (0) with q13z0|q13z1
+              .linarith only[hf,bi,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q9z10,q11z0,q12z1,q13z0]
+              .linarith only[hf,bi,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q9z10,q10z1,q11z0,q13z1]
+            .linarith only[q11z1,q1z0]
+            .rcases ax3 with q12z0|q12z1|q12z2|q12z3|q12z4|q12z5
+             .linarith only[q12z0,q1z0]
+             .linarith only[hf,bi,cn,eqL,a1,b1,s0,dlow,so2,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z3,q9z10,q11z2,q12z1]
+             .linarith only[hf,bi,cn,eqL,a1,b1,s0,dlow,so2,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z3,q9z10,q11z2,q12z2]
+             .linarith only[hf,bi,cn,eqL,b1,s0,dlow,dt,q0z0,q2z3x0,q4z1,q5z1,q6z0,q7z2,q8z3,q9z10,q10z1,q11z2,q12z3]
+             .linarith only[q6z0,eu,q11z2,q12z4]
+             .linarith only[hf,bi,cn,eqL,a1,b1,s0,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z0,q7z2,q8z3,q10z1,q11z2,q12z5]
+       .linarith only[q1z0,q6z1]
+       .rcases av1 with q7z0|q7z1
+        .rcases sh with q8z0|q8z1|q8z2|q8z3
+         .rcases ax1 with q9z0|q9z1|q9z2|q9z3|q9z4|q9z5|q9z6|q9z7|q9z8|q9z9|q9z10
+          .rcases ax3 with q10z0|q10z1|q10z2|q10z3|q10z4|q10z5
+           .linarith only[q10z0,q1z0]
+           .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q9z0,q10z1]
+           .linarith only[q8z0,q10z2]
+           .rcases ugX r (10) with q11z0|q11z1
+            .linarith only[vn,q2z3x0,q2z3x1,q1z0,q11z0,an,iv]
+            .linarith only[hf,bi,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q9z0,q10z3,q11z1]
+           .linarith only[eu,q10z4,q7z0,q9z0]
+           .linarith only[hf,bi,iv,cn,eqL,b1,dlow,dt,q0z0,q2z3x0,q2z3x1,q2z3x2,q4z1,q5z1,q6z2,q7z0,q8z0,q10z5]
+          .rcases ugX r (10) with q10z0|q10z1
+           .linarith only[q2z3x1,iv,q10z0,q2z3x0,vn,q1z0,an]
+           .rcases ugX i (0) with q11z0|q11z1
+            .linarith only[q6z2,q11z0,q5z1,q4z1,q10z1,eqL,q2z3x2,q9z1]
+            .rcases ax3 with q12z0|q12z1|q12z2|q12z3|q12z4|q12z5
+             .linarith only[q12z0,q1z0]
+             .linarith only[vn,q5z1,iv,q12z1,eqL,q9z1]
+             .linarith only[q8z0,q12z2]
+             .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q10z1,q11z1,q12z3]
+             .linarith only[q12z4,q11z1,eu,q7z0]
+             .linarith only[hf,bi,iv,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q8z0,q10z1,q12z5]
+          .linarith only[hf,ii,bi,an,cn,b1,dlow,hp,dt,q0z0,q2z3x0,q2z3x2,q4z1,q6z2,q7z0,q8z0,q9z2]
+          .linarith only[iv,q9z3,an,q2z3x1,vn,q1z0,q2z3x0]
+          .rcases ax2 with q10z0|q10z1|q10z2|q10z3|q10z4|q10z5|q10z6|q10z7|q10z8|q10z9|q10z10|q10z11
+           .rcases ax3 with q11z0|q11z1|q11z2|q11z3|q11z4|q11z5
+            .linarith only[q11z0,q1z0]
+            .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q10z0,q11z1]
+            .linarith only[q8z0,q11z2]
+            .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q9z4,q10z0,q11z3]
+            .linarith only[eu,q7z0,q11z4,q10z0]
+            .linarith only[hf,bi,iv,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q8z0,q9z4,q11z5]
+           .rcases ax3 with q11z0|q11z1|q11z2|q11z3|q11z4|q11z5
+            .linarith only[q11z0,q1z0]
+            .linarith only[eqL,q5z1,iv,q10z1,vn,q11z1]
+            .linarith only[q8z0,q11z2]
+            .linarith only[q5z1,q2z3x0,q11z3,eqL,q9z4,eu,q4z1,q10z1]
+            .linarith only[q7z0,q2z3x2,q9z4,q5z1,eqL,eu,q4z1,q10z1,q11z4]
+            .linarith only[hf,bi,iv,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q8z0,q9z4,q11z5]
+           .linarith only[hf,ii,bi,cn,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z2,q7z0,q8z0,q9z4,q10z2]
+           .linarith only[q9z4,q10z3]
+           .rcases ugX A (1) with q11z0|q11z1
+            .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q10z4,q11z0]
+            .rcases ugX w (23) with q12z0|q12z1
+             .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,q0z0,q4z1,q5z1,q6z2,q7z0,q8z0,q10z4,q11z1,q12z0]
+             .rcases ax3 with q13z0|q13z1|q13z2|q13z3|q13z4|q13z5
+              .linarith only[q1z0,q13z0]
+              .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q12z1,q13z1]
+              .linarith only[q13z2,q8z0]
+              .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q12z1,q13z3]
+              .rcases ugX R (6) with q14z0|q14z1
+               .linarith only[q12z1,er0,eu,q2z3x2,q13z4,q7z0,q4z1,q14z0]
+               .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q8z0,q14z1]
+              .linarith only[hf,bi,iv,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q8z0,q10z4,q13z5]
+           .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q9z4,q10z5]
+           .rcases ax3 with q11z0|q11z1|q11z2|q11z3|q11z4|q11z5
+            .linarith only[q1z0,q11z0]
+            .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q10z6,q11z1]
+            .linarith only[q8z0,q11z2]
+            .rcases ugX A (1) with q12z0|q12z1
+             .linarith only[a1,q2z3x0,q12z0,q4z1,eu,q11z3,q10z6]
+             .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q10z6,q11z3,q12z1]
+            .rcases ugX k (13) with q12z0|q12z1
+             .linarith only[eu,q2z3x2,q11z4,q5z1,eqL,q4z1,q10z6,q12z0,q7z0]
+             .rcases ugX B (1) with q13z0|q13z1
+              .rcases ugX A (1) with q14z0|q14z1
+               .linarith only[q4z1,q10z6,a1,q11z4,q2z3x0,eu,q2z3x2,q7z0,q14z0]
+               .rcases ugX R (6) with q15z0|q15z1
+                .linarith only[hf,ii,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z2,q7z0,q8z0,q12z1,q13z0,q14z1,q15z0]
+                .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q8z0,q15z1]
+              .linarith only[hf,bi,cn,eqL,a1,b0,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z2,q7z0,q8z0,q10z6,q11z4,q13z1]
+            .linarith only[hf,bi,iv,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q8z0,q9z4,q11z5]
+           .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q9z4,q10z7]
+           .rcases ax3 with q11z0|q11z1|q11z2|q11z3|q11z4|q11z5
+            .linarith only[q11z0,q1z0]
+            .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q10z8,q11z1]
+            .linarith only[q8z0,q11z2]
+            .rcases ugX w (22) with q12z0|q12z1
+             .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q10z8,q12z0]
+             .rcases ugX A (1) with q13z0|q13z1
+              .linarith only[q2z3x0,a1,q12z1,q4z1,eu,q11z3,q13z0]
+              .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q11z3,q12z1,q13z1]
+            .rcases ugX k (13) with q12z0|q12z1
+             .linarith only[eu,eqL,q4z1,q11z4,q2z3x2,q7z0,q2z3x0,q12z0,q5z1,q10z8]
+             .rcases ugX Lq (3) with q13z0|q13z1
+              .rcases ugX r (12) with q14z0|q14z1
+               .linarith only[q1z0,q11z4,q10z8,q14z0,q2z3x2,q2z3x0,q7z0,eu]
+               .rcases ugX A (1) with q15z0|q15z1
+                .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q14z1,q15z0]
+                .rcases ugX R (6) with q16z0|q16z1
+                 .linarith only[hf,ii,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z2,q7z0,q8z0,q12z1,q13z0,q15z1,q16z0]
+                 .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q8z0,q16z1]
+              .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z2,q7z0,q8z0,q10z8,q11z4,q13z1]
+            .linarith only[hf,bi,iv,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q8z0,q9z4,q11z5]
+           .linarith only[q1z0,q10z9]
+           .linarith only[q10z10,q4z1]
+           .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q8z0,q9z4,q10z11]
+          .linarith only[hf,ii,bi,an,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q9z5]
+          .rcases ax3 with q10z0|q10z1|q10z2|q10z3|q10z4|q10z5
+           .linarith only[q10z0,q1z0]
+           .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q9z6,q10z1]
+           .linarith only[q8z0,q10z2]
+           .rcases ugX i (0) with q11z0|q11z1
+            .rcases ax2 with q12z0|q12z1|q12z2|q12z3|q12z4|q12z5|q12z6|q12z7|q12z8|q12z9|q12z10|q12z11
+             .linarith only[q12z0,q11z0]
+             .linarith only[q5z1,q11z0,q12z1,eqL,q4z1,q6z2,q9z6,q2z3x2]
+             .linarith only[hf,ii,bi,cn,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z2,q7z0,q8z0,q9z6,q12z2]
+             .linarith only[q4z1,q2z3x2,q6z2,q11z0,q12z3,q9z6]
+             .rcases ugX A (1) with q13z0|q13z1
+              .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q12z4,q13z0]
+              .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q10z3,q12z4,q13z1]
+             .linarith only[q9z6,q12z5]
+             .rcases ugX A (1) with q13z0|q13z1
+              .linarith only[q13z0,q11z0,q4z1,q2z3x2,q6z2,q2z3x0,q12z6,a1]
+              .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q10z3,q12z6,q13z1]
+             .linarith only[q11z0,q12z7,q6z2,q2z3x0,q2z3x2,q4z1,q9z6]
+             .rcases ugX w (22) with q13z0|q13z1
+              .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q12z8,q13z0]
+              .rcases ugX A (1) with q14z0|q14z1
+               .linarith only[q6z2,q14z0,q13z1,q2z3x2,q4z1,a1,q2z3x0,q11z0]
+               .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q10z3,q13z1,q14z1]
+             .linarith only[q12z9,q1z0]
+             .linarith only[q12z10,q4z1]
+             .rcases ugX k (13) with q13z0|q13z1
+              .linarith only[q2z3x2,q11z0,q9z6,q13z0,q6z2,q4z1,eqL,q5z1]
+              .linarith only[hf,ii,bi,cn,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q6z2,q7z0,q8z0,q9z6,q12z11,q13z1]
+            .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q9z6,q10z3,q11z1]
+           .rcases ugX i (0) with q11z0|q11z1
+            .rcases ax2 with q12z0|q12z1|q12z2|q12z3|q12z4|q12z5|q12z6|q12z7|q12z8|q12z9|q12z10|q12z11
+             .linarith only[q11z0,q12z0]
+             .linarith only[q9z6,q2z3x2,q6z2,q5z1,eqL,q11z0,q12z1,q4z1]
+             .linarith only[hf,ii,bi,cn,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z2,q7z0,q8z0,q9z6,q12z2]
+             .linarith only[q9z6,q4z1,q11z0,q2z3x2,q6z2,q12z3]
+             .rcases ugX k (13) with q13z0|q13z1
+              .linarith only[q12z4,q6z2,q2z3x2,q11z0,q5z1,q13z0,eqL,q4z1]
+              .rcases ugX Lq (3) with q14z0|q14z1
+               .rcases ugX A (1) with q15z0|q15z1
+                .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q12z4,q15z0]
+                .rcases ugX R (6) with q16z0|q16z1
+                 .linarith only[hf,ii,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z2,q7z0,q8z0,q13z1,q14z0,q15z1,q16z0]
+                 .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q8z0,q16z1]
+               .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z2,q7z0,q8z0,q12z4,q14z1]
+             .linarith only[q9z6,q12z5]
+             .rcases ugX k (13) with q13z0|q13z1
+              .linarith only[q13z0,q5z1,q6z2,eqL,q12z6,q11z0,q2z3x2,q4z1]
+              .rcases ugX Lq (3) with q14z0|q14z1
+               .rcases ugX A (1) with q15z0|q15z1
+                .linarith only[q2z3x0,a1,q12z6,q6z2,q11z0,q4z1,q15z0,q2z3x2]
+                .rcases ugX R (6) with q16z0|q16z1
+                 .linarith only[hf,ii,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z2,q7z0,q8z0,q13z1,q14z0,q15z1,q16z0]
+                 .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q8z0,q16z1]
+               .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z2,q7z0,q8z0,q11z0,q12z6,q14z1]
+             .linarith only[q2z3x0,q11z0,q9z6,q2z3x2,q12z7,q4z1,q6z2]
+             .rcases ugX k (13) with q13z0|q13z1
+              .linarith only[q2z3x2,q6z2,q4z1,q5z1,eqL,q13z0,q11z0,q2z3x0,q12z8]
+              .rcases ugX Lq (3) with q14z0|q14z1
+               .rcases ugX r (12) with q15z0|q15z1
+                .linarith only[q15z0,q6z2,q12z8,q2z3x0,q2z3x2,q11z0,q1z0]
+                .rcases ugX A (1) with q16z0|q16z1
+                 .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q15z1,q16z0]
+                 .rcases ugX R (6) with q17z0|q17z1
+                  .linarith only[hf,ii,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z2,q7z0,q8z0,q13z1,q14z0,q16z1,q17z0]
+                  .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q8z0,q17z1]
+               .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z2,q7z0,q8z0,q11z0,q12z8,q14z1]
+             .linarith only[q1z0,q12z9]
+             .linarith only[q4z1,q12z10]
+             .rcases ugX k (13) with q13z0|q13z1
+              .linarith only[q4z1,eqL,q9z6,q13z0,q2z3x2,q5z1,q6z2,q11z0]
+              .linarith only[hf,ii,bi,cn,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q6z2,q7z0,q8z0,q9z6,q12z11,q13z1]
+            .linarith only[eu,q11z1,q7z0,q10z4]
+           .linarith only[hf,bi,iv,cn,eqL,b1,dlow,dt,q0z0,q2z3x0,q2z3x1,q2z3x2,q4z1,q5z1,q6z2,q7z0,q8z0,q10z5]
+          .rcases ax3 with q10z0|q10z1|q10z2|q10z3|q10z4|q10z5
+           .linarith only[q1z0,q10z0]
+           .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q10z1]
+           .linarith only[q8z0,q10z2]
+           .rcases ugX i (0) with q11z0|q11z1
+            .rcases ugX R (5) with q12z0|q12z1
+             .linarith only[q12z0,q2z3x2,eu,q11z0,q1z0,er0,q9z7,q2z3x0]
+             .rcases ugX A (1) with q13z0|q13z1
+              .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q12z1,q13z0]
+              .linarith only[hf,ii,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q10z3,q12z1,q13z1]
+            .linarith only[hf,bi,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q9z7,q10z3,q11z1]
+           .rcases ugX i (0) with q11z0|q11z1
+            .rcases ugX R (5) with q12z0|q12z1
+             .linarith only[q2z3x0,eu,er0,q9z7,q2z3x2,q1z0,q11z0,q12z0]
+             .rcases ugX k (13) with q13z0|q13z1
+              .linarith only[q11z0,q5z1,er0,eqL,q6z2,q12z1,q4z1,q2z3x2,q13z0]
+              .rcases ugX B (1) with q14z0|q14z1
+               .rcases ugX A (1) with q15z0|q15z1
+                .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q12z1,q15z0]
+                .rcases ugX R (6) with q16z0|q16z1
+                 .linarith only[hf,ii,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z2,q7z0,q8z0,q13z1,q14z0,q15z1,q16z0]
+                 .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q8z0,q16z1]
+               .linarith only[hf,ii,bi,er0,cn,eqL,a1,b0,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z2,q7z0,q8z0,q12z1,q14z1]
+            .linarith only[q7z0,q10z4,eu,q11z1]
+           .linarith only[hf,bi,iv,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q8z0,q9z7,q10z5]
+          .linarith only[q1z0,q9z8]
+          .linarith only[q4z1,q9z9]
+          .rcases ugX r (10) with q10z0|q10z1
+           .linarith only[iv,vn,an,q1z0,q10z0,q2z3x1,q2z3x0]
+           .rcases ugX a (0) with q11z0|q11z1
+            .linarith only[hf,ii,bi,cn,eqL,b1,dlow,dt,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z0,q9z10,q10z1,q11z0]
+            .rcases ugX i (0) with q12z0|q12z1
+             .linarith only[hf,bi,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q8z0,q9z10,q11z1,q12z0]
+             .linarith only[hf,bi,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q8z0,q9z10,q10z1,q12z1]
+         .linarith only[hf,ii,bi,cn,eqL,b1,s0,dlow,hp,dt,af,so2,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z1]
+         .linarith only[hf,ii,bi,so,cn,a1,b1,s0,dlow,hp,so2,q0z0,q2z3x0,q2z3x2,q4z1,q6z2,q7z0,q8z2]
+         .rcases ax1 with q9z0|q9z1|q9z2|q9z3|q9z4|q9z5|q9z6|q9z7|q9z8|q9z9|q9z10
+          .rcases ax3 with q10z0|q10z1|q10z2|q10z3|q10z4|q10z5
+           .linarith only[q10z0,q1z0]
+           .linarith only[hf,bi,cn,eqL,a1,b1,s0,dlow,hp,so2,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z3,q9z0,q10z1]
+           .rcases ugX k (13) with q11z0|q11z1
+            .linarith only[q11z0,q4z1,q6z2,q5z1,vn,q8z3,s0,q10z2,eqL,iv,q2z3x2]
+            .linarith only[hf,bi,cn,a1,b1,s0,dlow,hp,so2,q0z0,q2z3x0,q2z3x2,q4z1,q6z2,q7z0,q8z3,q9z0,q11z1]
+           .rcases ugX r (10) with q11z0|q11z1
+            .linarith only[q2z3x0,q1z0,q2z3x1,vn,q11z0,an,iv]
+            .rcases ugX ds (0) with q12z0|q12z1
+             .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q9z0,q10z3,q11z1,q12z0]
+             .linarith only[hf,bi,cn,eqL,a1,b1,s0,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z3,q9z0,q10z3,q12z1]
+           .linarith only[eu,q7z0,q10z4,q9z0]
+           .linarith only[hf,bi,iv,cn,eqL,a1,b1,s0,dlow,d0,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q8z3,q10z5]
+          .rcases ugX r (10) with q10z0|q10z1
+           .linarith only[iv,vn,q2z3x1,q10z0,an,q2z3x0,q1z0]
+           .rcases posY with q11z0|q11z1|q11z2
+            .rcases ugX i (0) with q12z0|q12z1
+             .linarith only[q12z0,q4z1,q2z3x2,eqL,q6z2,q9z1,q10z1,q5z1]
+             .rcases ax3 with q13z0|q13z1|q13z2|q13z3|q13z4|q13z5
+              .linarith only[q13z0,q1z0]
+              .linarith only[q9z1,eqL,q5z1,iv,vn,q13z1]
+              .linarith only[q11z0,q13z2]
+              .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q10z1,q11z0,q12z1,q13z3]
+              .linarith only[eu,q7z0,q12z1,q13z4]
+              .linarith only[hf,bi,iv,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q10z1,q11z0,q13z5]
+            .linarith only[q11z1,q1z0]
+            .rcases ax3 with q12z0|q12z1|q12z2|q12z3|q12z4|q12z5
+             .linarith only[q1z0,q12z0]
+             .linarith only[q12z1,eqL,eu,q9z1,q5z1,q11z2]
+             .linarith only[s0,eqL,iv,q9z1,q5z1,q4z1,q8z3,q2z3x2,q12z2,vn,q6z2]
+             .rcases ugX ds (0) with q13z0|q13z1
+              .linarith only[hf,bi,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q10z1,q11z2,q12z3,q13z0]
+              .linarith only[eqL,q4z1,iv,s0,q8z3,q2z3x2,q9z1,q5z1,q13z1,vn,q6z2]
+             .linarith only[eu,q12z4,q7z0,q11z2]
+             .linarith only[hf,bi,cn,eqL,a1,b1,s0,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q8z3,q10z1,q11z2,q12z5]
+          .linarith only[hf,ii,bi,cn,a1,b1,s0,dlow,hp,so2,q0z0,q2z3x0,q2z3x2,q4z1,q6z2,q7z0,q8z3,q9z2]
+          .linarith only[q1z0,q2z3x1,iv,vn,q9z3,an,q2z3x0]
+          .rcases posY with q10z0|q10z1|q10z2
+           .rcases ax2 with q11z0|q11z1|q11z2|q11z3|q11z4|q11z5|q11z6|q11z7|q11z8|q11z9|q11z10|q11z11
+            .rcases ax3 with q12z0|q12z1|q12z2|q12z3|q12z4|q12z5
+             .linarith only[q1z0,q12z0]
+             .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q10z0,q11z0,q12z1]
+             .linarith only[q10z0,q12z2]
+             .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q9z4,q10z0,q11z0,q12z3]
+             .linarith only[eu,q7z0,q11z0,q12z4]
+             .linarith only[hf,bi,iv,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q9z4,q10z0,q12z5]
+            .rcases ax3 with q12z0|q12z1|q12z2|q12z3|q12z4|q12z5
+             .linarith only[q1z0,q12z0]
+             .linarith only[q11z1,vn,q5z1,iv,q12z1,eqL]
+             .linarith only[q10z0,q12z2]
+             .linarith only[q9z4,q5z1,eqL,eu,q4z1,q12z3,q2z3x0,q11z1]
+             .linarith only[q12z4,eqL,q7z0,q5z1,q2z3x2,q4z1,q11z1,eu,q9z4]
+             .linarith only[hf,bi,iv,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q9z4,q10z0,q12z5]
+            .linarith only[hf,ii,bi,cn,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z2,q7z0,q9z4,q10z0,q11z2]
+            .linarith only[q11z3,q9z4]
+            .rcases ugX A (1) with q12z0|q12z1
+             .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q10z0,q11z4,q12z0]
+             .rcases ugX w (23) with q13z0|q13z1
+              .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,q0z0,q4z1,q5z1,q6z2,q7z0,q10z0,q11z4,q12z1,q13z0]
+              .rcases ax3 with q14z0|q14z1|q14z2|q14z3|q14z4|q14z5
+               .linarith only[q14z0,q1z0]
+               .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q10z0,q13z1,q14z1]
+               .linarith only[q10z0,q14z2]
+               .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q10z0,q13z1,q14z3]
+               .rcases ugX R (6) with q15z0|q15z1
+                .linarith only[er0,eu,q13z1,q4z1,q2z3x2,q15z0,q14z4,q7z0]
+                .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q10z0,q15z1]
+               .linarith only[hf,bi,iv,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q10z0,q11z4,q14z5]
+            .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q9z4,q10z0,q11z5]
+            .rcases ax3 with q12z0|q12z1|q12z2|q12z3|q12z4|q12z5
+             .linarith only[q1z0,q12z0]
+             .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q10z0,q11z6,q12z1]
+             .linarith only[q12z2,q10z0]
+             .rcases ugX A (1) with q13z0|q13z1
+              .linarith only[eu,q2z3x0,q4z1,q12z3,q13z0,q11z6,a1]
+              .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q10z0,q11z6,q12z3,q13z1]
+             .rcases ugX k (13) with q13z0|q13z1
+              .linarith only[eqL,q2z3x2,eu,q5z1,q4z1,q13z0,q12z4,q11z6,q7z0]
+              .rcases ugX B (1) with q14z0|q14z1
+               .rcases ugX A (1) with q15z0|q15z1
+                .linarith only[q2z3x0,q12z4,q4z1,q2z3x2,q15z0,eu,a1,q7z0,q11z6]
+                .rcases ugX R (6) with q16z0|q16z1
+                 .linarith only[hf,ii,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z2,q7z0,q10z0,q13z1,q14z0,q15z1,q16z0]
+                 .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q10z0,q16z1]
+               .linarith only[hf,bi,cn,eqL,a1,b0,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z2,q7z0,q10z0,q11z6,q12z4,q14z1]
+             .linarith only[hf,bi,iv,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q9z4,q10z0,q12z5]
+            .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q9z4,q10z0,q11z7]
+            .rcases ax3 with q12z0|q12z1|q12z2|q12z3|q12z4|q12z5
+             .linarith only[q12z0,q1z0]
+             .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q10z0,q11z8,q12z1]
+             .linarith only[q12z2,q10z0]
+             .rcases ugX w (22) with q13z0|q13z1
+              .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q10z0,q11z8,q13z0]
+              .rcases ugX A (1) with q14z0|q14z1
+               .linarith only[a1,q12z3,q2z3x0,q13z1,q4z1,q14z0,eu]
+               .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q10z0,q12z3,q13z1,q14z1]
+             .rcases ugX k (13) with q13z0|q13z1
+              .linarith only[q11z8,q4z1,eqL,q7z0,q13z0,eu,q12z4,q5z1,q2z3x2,q2z3x0]
+              .rcases ugX Lq (3) with q14z0|q14z1
+               .rcases ugX r (12) with q15z0|q15z1
+                .linarith only[q12z4,q1z0,q11z8,q2z3x0,q15z0,eu,q7z0,q2z3x2]
+                .rcases ugX A (1) with q16z0|q16z1
+                 .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q10z0,q15z1,q16z0]
+                 .rcases ugX R (6) with q17z0|q17z1
+                  .linarith only[hf,ii,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z2,q7z0,q10z0,q13z1,q14z0,q16z1,q17z0]
+                  .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q10z0,q17z1]
+               .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z2,q7z0,q10z0,q11z8,q12z4,q14z1]
+             .linarith only[hf,bi,iv,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q9z4,q10z0,q12z5]
+            .linarith only[q1z0,q11z9]
+            .linarith only[q11z10,q4z1]
+            .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q9z4,q10z0,q11z11]
+           .linarith only[q10z1,q1z0]
+           .rcases ax3 with q11z0|q11z1|q11z2|q11z3|q11z4|q11z5
+            .linarith only[q1z0,q11z0]
+            .linarith only[hf,bi,cn,eqL,a1,b1,s0,dlow,hp,so2,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z3,q10z2,q11z1]
+            .rcases ugX k (13) with q12z0|q12z1
+             .linarith only[q6z2,q11z2,q12z0,s0,iv,q4z1,q5z1,vn,eqL,q2z3x2,q8z3]
+             .linarith only[hf,bi,cn,a1,b1,s0,dlow,hp,so2,q0z0,q2z3x0,q2z3x2,q4z1,q6z2,q7z0,q8z3,q10z2,q12z1]
+            .linarith only[hf,bi,cn,eqL,b1,s0,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z3,q9z4,q10z2,q11z3]
+            .linarith only[eu,q10z2,q11z4,q7z0]
+            .linarith only[hf,bi,cn,eqL,a1,b1,s0,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q8z3,q9z4,q10z2,q11z5]
+          .linarith only[hf,ii,bi,an,cn,eqL,b1,s0,dlow,hp,dt,af,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q9z5]
+          .rcases ax3 with q10z0|q10z1|q10z2|q10z3|q10z4|q10z5
+           .linarith only[q1z0,q10z0]
+           .linarith only[hf,ii,bi,cn,eqL,a1,b1,s0,dlow,hp,so2,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z3,q10z1]
+           .rcases posY with q11z0|q11z1|q11z2
+            .linarith only[q11z0,q10z2]
+            .linarith only[q1z0,q11z1]
+            .rcases ugX k (13) with q12z0|q12z1
+             .linarith only[q5z1,q12z0,s0,q8z3,q4z1,q2z3x2,q6z2,iv,q10z2,eqL,vn]
+             .linarith only[hf,bi,cn,a1,b1,s0,dlow,hp,so2,q0z0,q2z3x0,q2z3x2,q4z1,q6z2,q7z0,q8z3,q11z2,q12z1]
+           .rcases posY with q11z0|q11z1|q11z2
+            .rcases ugX i (0) with q12z0|q12z1
+             .rcases ax2 with q13z0|q13z1|q13z2|q13z3|q13z4|q13z5|q13z6|q13z7|q13z8|q13z9|q13z10|q13z11
+              .linarith only[q12z0,q13z0]
+              .linarith only[q9z6,q6z2,q2z3x2,q12z0,q4z1,eqL,q13z1,q5z1]
+              .linarith only[hf,ii,bi,cn,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z2,q7z0,q9z6,q11z0,q13z2]
+              .linarith only[q9z6,q13z3,q6z2,q4z1,q12z0,q2z3x2]
+              .rcases ugX A (1) with q14z0|q14z1
+               .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q11z0,q13z4,q14z0]
+               .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q10z3,q11z0,q13z4,q14z1]
+              .linarith only[q9z6,q13z5]
+              .rcases ugX A (1) with q14z0|q14z1
+               .linarith only[q4z1,q6z2,q13z6,q2z3x2,q14z0,q12z0,a1,q2z3x0]
+               .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q10z3,q11z0,q13z6,q14z1]
+              .linarith only[q12z0,q9z6,q6z2,q13z7,q2z3x2,q2z3x0,q4z1]
+              .rcases ugX w (22) with q14z0|q14z1
+               .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q11z0,q13z8,q14z0]
+               .rcases ugX A (1) with q15z0|q15z1
+                .linarith only[q12z0,q6z2,q2z3x0,a1,q15z0,q4z1,q2z3x2,q14z1]
+                .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q10z3,q11z0,q14z1,q15z1]
+              .linarith only[q1z0,q13z9]
+              .linarith only[q13z10,q4z1]
+              .rcases ugX k (13) with q14z0|q14z1
+               .linarith only[q14z0,q4z1,eqL,q5z1,q12z0,q2z3x2,q9z6,q6z2]
+               .linarith only[hf,ii,bi,cn,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q6z2,q7z0,q9z6,q11z0,q13z11,q14z1]
+             .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q9z6,q10z3,q11z0,q12z1]
+            .linarith only[q11z1,q1z0]
+            .rcases ugX ds (0) with q12z0|q12z1
+             .linarith only[hf,bi,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q9z6,q10z3,q11z2,q12z0]
+             .linarith only[hf,bi,cn,eqL,b1,s0,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z3,q10z3,q11z2,q12z1]
+           .rcases posY with q11z0|q11z1|q11z2
+            .rcases ugX i (0) with q12z0|q12z1
+             .rcases ax2 with q13z0|q13z1|q13z2|q13z3|q13z4|q13z5|q13z6|q13z7|q13z8|q13z9|q13z10|q13z11
+              .linarith only[q13z0,q12z0]
+              .linarith only[q4z1,q5z1,q13z1,eqL,q6z2,q12z0,q2z3x2,q9z6]
+              .linarith only[hf,ii,bi,cn,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z2,q7z0,q9z6,q11z0,q13z2]
+              .linarith only[q4z1,q6z2,q13z3,q2z3x2,q12z0,q9z6]
+              .rcases ugX k (13) with q14z0|q14z1
+               .linarith only[q14z0,q12z0,eqL,q2z3x2,q4z1,q6z2,q13z4,q5z1]
+               .rcases ugX Lq (3) with q15z0|q15z1
+                .rcases ugX A (1) with q16z0|q16z1
+                 .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q11z0,q13z4,q16z0]
+                 .rcases ugX R (6) with q17z0|q17z1
+                  .linarith only[hf,ii,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z2,q7z0,q11z0,q14z1,q15z0,q16z1,q17z0]
+                  .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q11z0,q17z1]
+                .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z2,q7z0,q11z0,q13z4,q15z1]
+              .linarith only[q9z6,q13z5]
+              .rcases ugX k (13) with q14z0|q14z1
+               .linarith only[q14z0,q13z6,q6z2,q5z1,q4z1,q2z3x2,eqL,q12z0]
+               .rcases ugX Lq (3) with q15z0|q15z1
+                .rcases ugX A (1) with q16z0|q16z1
+                 .linarith only[q2z3x0,q16z0,q4z1,q6z2,a1,q13z6,q12z0,q2z3x2]
+                 .rcases ugX R (6) with q17z0|q17z1
+                  .linarith only[hf,ii,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z2,q7z0,q11z0,q14z1,q15z0,q16z1,q17z0]
+                  .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q11z0,q17z1]
+                .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z2,q7z0,q11z0,q12z0,q13z6,q15z1]
+              .linarith only[q6z2,q9z6,q13z7,q2z3x2,q12z0,q4z1,q2z3x0]
+              .rcases ugX k (13) with q14z0|q14z1
+               .linarith only[q2z3x2,q5z1,eqL,q6z2,q14z0,q4z1,q12z0,q2z3x0,q13z8]
+               .rcases ugX Lq (3) with q15z0|q15z1
+                .rcases ugX r (12) with q16z0|q16z1
+                 .linarith only[q6z2,q2z3x0,q12z0,q1z0,q13z8,q16z0,q2z3x2]
+                 .rcases ugX A (1) with q17z0|q17z1
+                  .linarith only[hf,ii,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q11z0,q16z1,q17z0]
+                  .rcases ugX R (6) with q18z0|q18z1
+                   .linarith only[hf,ii,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z2,q7z0,q11z0,q14z1,q15z0,q17z1,q18z0]
+                   .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q11z0,q18z1]
+                .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z2,q7z0,q11z0,q12z0,q13z8,q15z1]
+              .linarith only[q13z9,q1z0]
+              .linarith only[q13z10,q4z1]
+              .rcases ugX k (13) with q14z0|q14z1
+               .linarith only[q2z3x2,q14z0,eqL,q5z1,q6z2,q9z6,q12z0,q4z1]
+               .linarith only[hf,ii,bi,cn,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q6z2,q7z0,q9z6,q11z0,q13z11,q14z1]
+             .linarith only[q10z4,eu,q12z1,q7z0]
+            .linarith only[q1z0,q11z1]
+            .linarith only[q11z2,q7z0,q10z4,eu]
+           .linarith only[hf,bi,iv,cn,eqL,a1,b1,s0,dlow,q0z0,q2z3x0,q2z3x1,q2z3x2,q4z1,q5z1,q6z2,q7z0,q8z3,q10z5]
+          .rcases ax3 with q10z0|q10z1|q10z2|q10z3|q10z4|q10z5
+           .linarith only[q1z0,q10z0]
+           .linarith only[hf,ii,bi,cn,eqL,a1,b1,s0,dlow,hp,so2,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z3,q10z1]
+           .rcases posY with q11z0|q11z1|q11z2
+            .linarith only[q10z2,q11z0]
+            .linarith only[q1z0,q11z1]
+            .rcases ugX k (13) with q12z0|q12z1
+             .linarith only[q8z3,s0,q4z1,q5z1,q2z3x2,vn,q6z2,q12z0,iv,eqL,q10z2]
+             .linarith only[hf,bi,cn,a1,b1,s0,dlow,hp,so2,q0z0,q2z3x0,q2z3x2,q4z1,q6z2,q7z0,q8z3,q11z2,q12z1]
+           .rcases posY with q11z0|q11z1|q11z2
+            .rcases ugX i (0) with q12z0|q12z1
+             .rcases ugX R (5) with q13z0|q13z1
+              .linarith only[q2z3x0,er0,q1z0,q9z7,q12z0,q2z3x2,eu,q13z0]
+              .rcases ugX A (1) with q14z0|q14z1
+               .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q11z0,q13z1,q14z0]
+               .linarith only[hf,ii,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q10z3,q11z0,q13z1,q14z1]
+             .linarith only[hf,bi,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q9z7,q10z3,q11z0,q12z1]
+            .linarith only[q1z0,q11z1]
+            .rcases ugX ds (0) with q12z0|q12z1
+             .linarith only[hf,bi,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q9z7,q10z3,q11z2,q12z0]
+             .linarith only[hf,bi,cn,eqL,a1,b1,s0,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z3,q10z3,q11z2,q12z1]
+           .rcases posY with q11z0|q11z1|q11z2
+            .rcases ugX i (0) with q12z0|q12z1
+             .rcases ugX R (5) with q13z0|q13z1
+              .linarith only[q2z3x2,q12z0,eu,q13z0,er0,q9z7,q1z0,q2z3x0]
+              .rcases ugX k (13) with q14z0|q14z1
+               .linarith only[q5z1,q13z1,q14z0,eqL,q4z1,q12z0,er0,q6z2,q2z3x2]
+               .rcases ugX B (1) with q15z0|q15z1
+                .rcases ugX A (1) with q16z0|q16z1
+                 .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q11z0,q13z1,q16z0]
+                 .rcases ugX R (6) with q17z0|q17z1
+                  .linarith only[hf,ii,bi,er0,cn,eqL,b1,dlow,hp,q0z0,q4z1,q6z2,q7z0,q11z0,q14z1,q15z0,q16z1,q17z0]
+                  .linarith only[hf,ii,bi,er0,cn,eqL,a1,b1,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q11z0,q17z1]
+                .linarith only[hf,ii,bi,er0,cn,eqL,a1,b0,dlow,hp,q0z0,q2z3x0,q2z3x2,q4z1,q6z2,q7z0,q11z0,q13z1,q15z1]
+             .linarith only[q10z4,q12z1,eu,q7z0]
+            .linarith only[q1z0,q11z1]
+            .linarith only[eu,q7z0,q11z2,q10z4]
+           .linarith only[hf,bi,iv,cn,eqL,b1,s0,dlow,dt,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q8z3,q9z7,q10z5]
+          .linarith only[q1z0,q9z8]
+          .linarith only[q4z1,q9z9]
+          .rcases ugX r (10) with q10z0|q10z1
+           .linarith only[q2z3x1,q1z0,an,iv,q10z0,q2z3x0,vn]
+           .rcases posY with q11z0|q11z1|q11z2
+            .rcases ugX a (0) with q12z0|q12z1
+             .linarith only[hf,ii,bi,cn,eqL,b1,dlow,dt,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q9z10,q10z1,q11z0,q12z0]
+             .rcases ugX i (0) with q13z0|q13z1
+              .linarith only[hf,bi,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q9z10,q11z0,q12z1,q13z0]
+              .linarith only[hf,bi,cn,eqL,a1,b1,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q9z10,q10z1,q11z0,q13z1]
+            .linarith only[q11z1,q1z0]
+            .rcases ax3 with q12z0|q12z1|q12z2|q12z3|q12z4|q12z5
+             .linarith only[q12z0,q1z0]
+             .linarith only[hf,bi,cn,eqL,a1,b1,s0,dlow,so2,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z3,q9z10,q11z2,q12z1]
+             .linarith only[hf,bi,cn,eqL,a1,b1,s0,dlow,so2,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z3,q9z10,q11z2,q12z2]
+             .linarith only[hf,bi,cn,eqL,b1,s0,dlow,dt,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z0,q8z3,q9z10,q10z1,q11z2,q12z3]
+             .linarith only[q7z0,q12z4,eu,q11z2]
+             .linarith only[hf,bi,cn,eqL,a1,b1,s0,dlow,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z0,q8z3,q10z1,q11z2,q12z5]
+        .rcases posV with q8z0|q8z1
+         .rcases ugX v (0) with q9z0|q9z1
+          .rcases ax3 with q10z0|q10z1|q10z2|q10z3|q10z4|q10z5
+           .linarith only[q1z0,q10z0]
+           .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z1,q8z0,q9z0,q10z1]
+           .linarith only[q8z0,q10z2]
+           .rcases ugX i (0) with q11z0|q11z1
+            .rcases ugX r (11) with q12z0|q12z1
+             .linarith only[q11z0,q2z3x2,q2z3x0,q12z0,q1z0,q7z1,q6z2]
+             .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z1,q8z0,q9z0,q12z1]
+            .linarith only[hf,bi,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z1,q8z0,q9z0,q10z3,q11z1]
+           .rcases ugX i (0) with q11z0|q11z1
+            .rcases ugX r (11) with q12z0|q12z1
+             .linarith only[q6z2,q11z0,q2z3x0,q7z1,q2z3x2,q12z0,q1z0]
+             .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z1,q8z0,q9z0,q12z1]
+            .linarith only[eu,q9z0,q11z1,q10z4]
+           .linarith only[hf,bi,vn,iv,cn,eqL,b1,dlow,dt,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z1,q8z0,q10z5]
+          .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q2z3x1,q4z1,q5z1,q6z2,q7z1,q8z0,q9z1]
+         .rcases sh with q9z0|q9z1|q9z2|q9z3
+          .rcases ax3 with q10z0|q10z1|q10z2|q10z3|q10z4|q10z5
+           .linarith only[q10z0,q1z0]
+           .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z1,q8z1,q9z0,q10z1]
+           .linarith only[q10z2,q9z0]
+           .rcases ugX i (0) with q11z0|q11z1
+            .rcases ugX r (11) with q12z0|q12z1
+             .linarith only[q1z0,q6z2,q11z0,q12z0,q2z3x2,q2z3x0,q7z1]
+             .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z1,q8z1,q9z0,q12z1]
+            .linarith only[hf,bi,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z1,q8z1,q9z0,q10z3,q11z1]
+           .rcases ugX i (0) with q11z0|q11z1
+            .rcases ugX r (11) with q12z0|q12z1
+             .linarith only[q6z2,q12z0,q2z3x0,q1z0,q7z1,q11z0,q2z3x2]
+             .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z1,q8z1,q9z0,q12z1]
+            .linarith only[eu,q11z1,q10z4,q8z1]
+           .linarith only[hf,bi,iv,cn,eqL,b1,dlow,dt,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z1,q8z1,q9z0,q10z5]
+          .linarith only[hf,ii,bi,cn,eqL,b1,s0,dlow,hp,dt,af,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z1,q8z1,q9z1]
+          .linarith only[hf,bi,iv,cn,eqL,b1,s0,dlow,hp,dt,af,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z1,q8z1,q9z2]
+          .rcases ax3 with q10z0|q10z1|q10z2|q10z3|q10z4|q10z5
+           .linarith only[q1z0,q10z0]
+           .linarith only[hf,ii,bi,cn,eqL,b1,s0,dlow,hp,dt,af,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z1,q8z1,q10z1]
+           .linarith only[a0,dt,q7z1,q10z2]
+           .rcases posY with q11z0|q11z1|q11z2
+            .rcases ugX i (0) with q12z0|q12z1
+             .rcases ugX r (11) with q13z0|q13z1
+              .linarith only[q12z0,q7z1,q2z3x2,q6z2,q13z0,q2z3x0,q1z0]
+              .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z1,q8z1,q11z0,q13z1]
+             .linarith only[hf,bi,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z1,q8z1,q10z3,q11z0,q12z1]
+            .linarith only[q1z0,q11z1]
+            .rcases ugX ds (0) with q12z0|q12z1
+             .linarith only[hf,bi,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z1,q8z1,q10z3,q11z2,q12z0]
+             .linarith only[a0,q7z1,q12z1,dt]
+           .rcases posY with q11z0|q11z1|q11z2
+            .rcases ugX i (0) with q12z0|q12z1
+             .rcases ugX r (11) with q13z0|q13z1
+              .linarith only[q7z1,q2z3x2,q6z2,q13z0,q2z3x0,q12z0,q1z0]
+              .linarith only[hf,ii,bi,cn,eqL,b1,dlow,hp,dt,q0z0,q2z3x0,q4z1,q5z1,q6z2,q7z1,q8z1,q11z0,q13z1]
+             .linarith only[q8z1,q10z4,eu,q12z1]
+            .linarith only[q1z0,q11z1]
+            .linarith only[q11z2,eu,q10z4,q8z1]
+           .linarith only[hf,bi,iv,cn,eqL,b1,s0,dlow,dt,q0z0,q2z3x0,q2z3x2,q4z1,q5z1,q6z2,q7z1,q8z1,q9z3,q10z5]
+     .rcases ugX C (0) with q5z0|q5z1
+      .linarith only[q5z0,c1,q4z2x0,eqC]
+      .rcases ugX B (3) with q6z0|q6z1
+       .rcases ugX G (2) with q7z0|q7z1
+        .linarith only[hf,ii,bi,vn,en,so,eqG,eqC,b1,s0,dlow,hp,dt,af,so2,q0z0,q2z3x0,q2z3x1,q5z1,q7z0]
+        .linarith only[hf,ii,bi,vn,en,so,an,eqL,eqG,eqC,b1,s0,dlow,hp,dt,af,q0z0,q2z3x0,q5z1,q6z0,q7z1]
+       .rcases ugX C (1) with q7z0|q7z1
+        .rcases ugX k (32) with q8z0|q8z1
+         .linarith only[hf,ii,bi,vn,en,eqL,eqC,c1,s0,dlow,hp,dt,d0,so2,q0z0,q2z3x1,q6z1,q7z0,q8z0]
+         .linarith only[hf,ii,bi,en,eqL,eqC,c1,a1,s0,dlow,hp,dt,so2,q0z0,q2z3x0,q2z3x1,q2z3x2,q6z1,q7z0,q8z1]
+        .linarith only[hf,ii,bi,vn,en,eqC,c1,a0,b1,s0,dlow,hp,dt,d0,so2,q0z0,q2z3x0,q2z3x1,q7z1]
+  .rcases gp with q2z0|⟨q2z1x0,q2z1x1,q2z1x2,q2z1x3⟩|⟨q2z2x0,q2z2x1,q2z2x2,q2z2x3⟩|⟨q2z3x0,q2z3x1,q2z3x2⟩
+   .rcases q1z1x3 with q3z0|q3z1
+    .rcases q1z1x2 with q4z0|⟨q4z1x0,q4z1x1,q4z1x2⟩
+     .linarith only[hf,ii,bi,en,kn,cn,eqL,s0,hp,dt,det,so2,q0z0,q1z1x0,q2z0,q3z0,q4z0]
+     .linarith only[hf,ii,bi,iv,en,cn,eqL,s0,hp,dt,d0,so2,q0z0,q2z0,q3z0,q4z1x0,q4z1x1]
+    .rcases q1z1x1 with q4z0|q4z1
+     .linarith only[hf,ii,bi,en,kn,so,cn,eqL,s0,hp,dt,so2,q0z0,q1z1x0,q2z0,q3z1,q4z0]
+     .linarith only[hf,ii,bi,en,rn,so,cn,eqL,s0,hp,dt,so2,q0z0,q1z1x0,q2z0,q3z1,q4z1]
+   .rcases q1z1x3 with q3z0|q3z1
+    .rcases q1z1x2 with q4z0|⟨q4z1x0,q4z1x1,q4z1x2⟩
+     .linarith only[hf,ii,bi,en,kn,so,cn,eqL,s0,hp,dt,so2,q0z0,q1z1x0,q2z1x0,q3z0,q4z0]
+     .linarith only[hf,ii,bi,iv,en,so,cn,eqL,s0,hp,dt,so2,q0z0,q2z1x0,q3z0,q4z1x0,q4z1x1]
+    .rcases q1z1x1 with q4z0|q4z1
+     .linarith only[hf,ii,bi,en,kn,so,cn,eqL,s0,hp,dt,so2,q0z0,q1z1x0,q2z1x0,q3z1,q4z0]
+     .linarith only[hf,ii,bi,en,rn,kn,so,cn,eqL,s0,hp,dt,so2,q0z0,q2z1x0,q3z1,q4z1]
+   .rcases q2z2x3 with q3z0|q3z1
+    .rcases gl with q4z0|q4z1
+     .linarith only[hf,ii,bi,vn,en,rn,so,cn,s0,hp,dt,so2,q0z0,q2z2x0,q2z2x1,q4z0]
+     .linarith only[hf,ii,bi,vn,en,rn,so,an,cn,a0,nlo,hp,dt,q0z0,q2z2x0,q3z0,q4z1]
+    .rcases gl with q4z0|q4z1
+     .linarith only[hf,ii,bi,vn,en,rn,so,cn,s0,hp,dt,so2,q0z0,q2z2x0,q2z2x1,q4z0]
+     .rcases ugX N (0) with q5z0|q5z1
+      .linarith only[hf,ii,bi,vn,en,so,c1,nlo,s0,hp,dt,so2,q0z0,q2z2x0,q3z1,q4z1,q5z0]
+      .rcases size with q6z0|q6z1|⟨q6z2x0,q6z2x1⟩
+       .linarith only[q4z1,q6z0]
+       .linarith only[hf,ii,bi,en,rn,kn,so,cn,nlo,s0,hp,dt,so2,q0z0,q2z2x0,q5z1,q6z1]
+       .linarith only[hf,ii,bi,en,rn,kn,so,nlo,s0,hp,dt,so2,q0z0,q2z2x0,q3z1,q6z2x0,q6z2x1]
+   .rcases q1z1x3 with q3z0|q3z1
+    .rcases gl with q4z0|q4z1
+     .linarith only[hf,ii,bi,vn,en,so,cn,eqL,s0,hp,dt,so2,q0z0,q1z1x0,q2z3x1,q3z0,q4z0]
+     .linarith only[hf,ii,bi,en,so,an,eqL,c1,b1,s0,dlow,hp,dt,so2,q0z0,q1z1x0,q2z3x0,q3z0,q4z1]
+    .linarith only[hf,ii,bi,en,kn,so,an,cn,eqL,gn,s0,hp,dt,so2,q0z0,q1z1x0,q2z3x0,q3z1]
+ .rcases zz with q1z0|⟨q1z1x0,q1z1x1,q1z1x2,q1z1x3⟩
+  .linarith only[q0z1x0,q1z0]
+  .rcases gp with q2z0|⟨q2z1x0,q2z1x1,q2z1x2,q2z1x3⟩|⟨q2z2x0,q2z2x1,q2z2x2,q2z2x3⟩|⟨q2z3x0,q2z3x1,q2z3x2⟩
+   .rcases q1z1x3 with q3z0|q3z1
+    .linarith only[hf,ii,bi,en,rn,an,cn,eqL,s0,hp,dt,af,q0z1x0,q0z1x1,q0z1x2,q0z1x3,q0z1x5,q3z0]
+    .linarith only[hf,ii,bi,en,rn,an,cn,eqL,s0,hp,dt,af,q0z1x0,q0z1x1,q0z1x2,q0z1x3,q0z1x5,q3z1]
+   .rcases q1z1x3 with q3z0|q3z1
+    .linarith only[hf,ii,bi,en,rn,an,cn,eqL,s0,hp,dt,af,q0z1x0,q0z1x1,q0z1x2,q0z1x3,q0z1x5,q3z0]
+    .linarith only[hf,ii,bi,en,rn,an,cn,eqL,s0,hp,dt,af,q0z1x0,q0z1x1,q0z1x2,q0z1x3,q0z1x5,q3z1]
+   .linarith only[hf,ii,bi,en,rn,an,cn,s0,hp,dt,af,q0z1x0,q0z1x1,q0z1x2,q0z1x3,q0z1x5,q2z2x1]
+   .rcases q1z1x3 with q3z0|q3z1
+    .linarith only[hf,ii,bi,en,rn,an,cn,eqL,s0,hp,dt,af,q0z1x0,q0z1x1,q0z1x2,q0z1x3,q0z1x5,q3z0]
+    .linarith only[hf,ii,bi,en,rn,an,cn,eqL,s0,hp,dt,af,q0z1x0,q0z1x1,q0z1x2,q0z1x3,q0z1x5,q3z1]
 theorem pay77_131_0 {i b v k r e w a g c D db ds H:ℤ}
  (h:Paid75 i b v k r e w a g c D db ds H)
  (m:Moving77 i b v k r e w a g ds):
@@ -2721,34 +4555,38 @@ theorem uDiY (data:A.TerminalData B r) (input:NativeInputs A r)
    exact pay72 false (by simp [dz]) 202568 113359 84205 16375 54000 25000 44250 0 18125 0 0 (by decide) (by simp)
     (by decide) (by decide) 0 0 (fun _=>by simp)
     (fun st=>by simpa only[sub_eq_add_neg,neg_mul,one_mul,zero_mul,neg_zero,add_zero,zero_add] using uCBL st)
-  by_cases tiny:yDegree (terminalCoordinates A B r)<=6760
+  by_cases tiny:yDegree (terminalCoordinates A B r)<=7950
   .right;left
    have bill:=sum75 data input (Or.inr ge) J e Jn en df gPow dPow he f₈ f8n hf8 dz cut pole T₀ cn pn tn moved
    refine ⟨tiny,?_,?_,?_,?_,?_,?_⟩
    .have t:=bill 10000 0 11534 5818 2959 (-797) 4182 1010 1273 1123 8990 0 16800 1200
-     (by decide) (by decide) (by decide) (by decide) 0 0 (fun _=>by simp) (fun st _=>by linarith only[pay0 st])
+     (by decide) (by decide) (by decide) (by decide) 0 0 (fun _=>by simp) (fun st _ _=>by linarith only[pay0 st])
     simpa using t
    .have t:=bill 10000 0 9810 5214 2799 (-511) 3765 738 1158 1093 8751 34 16991 0
-     (by decide) (by decide) (by decide) (by decide) 0 0 (fun _=>by simp) (fun st _=>by linarith only[pay1 st])
+     (by decide) (by decide) (by decide) (by decide) 0 0 (fun _=>by simp) (fun st _ _=>by linarith only[pay1 st])
     simpa using t
    .exact pay72 true (by simp [dz]) 17 0 22 10 5 0 7 1 2 2 16 (by decide) (by simp)
      (by decide) (by decide) 0 0 (fun _=>by simp) (fun st=>by linarith only[payFit76 st])
    .have t:=bill 96 (-91) (-56) 50 30 (-80) 46 48 21 6 48 0 104 160
-     (by decide) (by decide) (by decide) (by decide) 0 0 (fun _=>by simp) (fun st _=>by linarith only[paySpan76 st])
+     (by decide) (by decide) (by decide) (by decide) 0 0 (fun _=>by simp) (fun st _ _=>by linarith only[paySpan76 st])
     simpa using t
    .have t:=bill 1000000 0 655756 443544 263233 (-110551) 335355 91338 113583 99764 798112 7370 1485671 0
-     (by decide) (by decide) (by decide) (by decide) 0 0 (fun _=>by simp) (fun st _=>by linarith only[payWork76 st])
+     (by decide) (by decide) (by decide) (by decide) 0 0 (fun _=>by simp) (fun st _ _=>by linarith only[payWork76 st])
     simpa using t
    .by_cases lo:yDegree (terminalCoordinates A B r)<=4500
     .left
-     refine ⟨lo,?_,?_⟩
+     refine ⟨lo,?_,?_,?_⟩
+     .have t:=bill 148715 43068 118363 59555 37036 (-44888) 43855 3969 14078 15305 122444 1534 200000 53941
+       (by decide) (by decide) (by decide) (by decide) 0 0 (fun _=>by simp)
+       (fun st mv hs=>by linarith only[hotPay78 st mv hs])
+      simpa using t
      .have t:=bill 157059470456 0 275329741528 73681085305 63983785459 (-15589253852) 83378385151 17491926772 29091899538 0 0 0 0 184432632320
        (by decide) (by decide) (by decide) (by decide) 0 0 (fun _=>by simp)
-       (fun st mv=>by linarith only[pay77_122_0 st mv])
+       (fun st mv _=>by linarith only[pay77_122_0 st mv])
       simpa using t
      .have t:=bill 1544955347800117440890194786775 0 2492233244922202014384310422450 812315270204039148395823074050 433801352257061858796332137175 (-73716579080112758929121600400) 585206919435852774636128511925 112561073129451837384458987575 179049284333833200438216974900 169834711948819105572076774850 1358677695590552844576614198800 4914438605340850595274773360 1034269887440470346149046565012 1319833201541213766121276811625
        (by decide) (by decide) (by decide) (by decide) 0 0 (fun _=>by simp)
-       (fun st mv=>by linarith only[pay77_131_0 st mv])
+       (fun st mv _=>by linarith only[pay77_131_0 st mv])
       simpa using t
     right
     have row:=pay72 true (by simp [dz])
@@ -2763,7 +4601,7 @@ theorem uDiY (data:A.TerminalData B r) (input:NativeInputs A r)
      exact_mod_cast (lt_of_not_ge lo).le
     have yyHi:U.natDegree<17248:=by
      rw[<-umx (A:=A) (B:=B) (r:=r)] at tiny
-     exact lt_of_le_of_lt (by exact_mod_cast tiny : U.natDegree<=6760) (by decide)
+     exact lt_of_le_of_lt (by exact_mod_cast tiny : U.natDegree<=7950) (by decide)
     have mb (sites:Finset L):ucG.Mass (A.secondG B) U sites<=(M:ℤ):=by
      rcases ucG.pair76 A B 4 J e Jn en gPow dPow num sites (by decide) with wide|small|sharp
      .exact (not_le_of_gt yyHi (by exact_mod_cast wide)).elim
@@ -2790,15 +4628,15 @@ theorem uDiY (data:A.TerminalData B r) (input:NativeInputs A r)
      simpa only[Int.cast_ofNat] using upper 2886696 (by decide) sites
     .have t:=bill 41777892656867970424 0 73167884274484477912 19590458698527552345 16993483438714686611 17392159557774143844 22187433958340418079 4967662019763612788 7790925779438597202 0 0 0 0 50808062696946721280
       (by decide) (by decide) (by decide) (by decide) 22133533077675637952 _ (upper 22133533077675637952 (by decide))
-      (fun st mv=>by linarith only[pay77_122_1 st mv])
+      (fun st mv _=>by linarith only[pay77_122_1 st mv])
      simpa using t
     .have t:=bill 513200406377687587941652037 0 835041973176773561224145610 272227257742983454238377050 145293728845403326373695755 315974163470322678320327769 196067140404435377519568273 37626839078064824578945899 59953511532943650400379748 56893478208306450648877338 455147825666451605191018704 1632017773139839867467952 0 382284398877998811484207424
       (by decide) (by decide) (by decide) (by decide) 344508955031346716172678895 _ (upper 344508955031346716172678895 (by decide))
-      (fun st mv=>by linarith only[pay77_131_1 st mv])
+      (fun st mv _=>by linarith only[pay77_131_1 st mv])
      simpa using t
   left;right
   have row:=pay72 true (by simp [dz])
-  by_cases large:32500 <= yDegree (terminalCoordinates A B r)
+  by_cases large:33100 <= yDegree (terminalCoordinates A B r)
   .right;right
    refine ⟨large,?_⟩
    exact row 3205167044 1602654522 1526070290 882150250 374611750 1063414000 471285750 48337000 90631875 229600750 1836806000 (by decide) (by simp) (by decide) (by decide)
@@ -2817,7 +4655,7 @@ theorem uDiY (data:A.TerminalData B r) (input:NativeInputs A r)
    intro sites
    rw[<-umx (A:=A) (B:=B) (r:=r)] at large mid ⊢
    rcases ucG.uA2fStrict A B J e Jn en gPow dPow num sites with high|⟨_,low|sharp⟩
-   .exact False.elim (large (by exact_mod_cast (le_trans (by decide : (32500:ℤ)<=36000) high)))
+   .exact False.elim (large (by exact_mod_cast (le_trans (by decide : (33100:ℤ)<=36000) high)))
    .exact False.elim ((not_lt_of_ge mid) (by exact_mod_cast low))
    have qlow:=Int.cast_le (R:=ℚ).mpr sharp
    push_cast at qlow ⊢
@@ -2825,7 +4663,7 @@ theorem uDiY (data:A.TerminalData B r) (input:NativeInputs A r)
   left
   let U:=alphaY (C A.eta) B.num B.den
   let M:ℕ:=(2097152+2131*U.natDegree)/4096
-  have yyLo:6760<=U.natDegree:=by
+  have yyLo:7950<=U.natDegree:=by
    rw[<-umx (A:=A) (B:=B) (r:=r)] at tiny
    exact_mod_cast (lt_of_not_ge tiny).le
   have yyHi:U.natDegree<17248:=by
@@ -2834,7 +4672,7 @@ theorem uDiY (data:A.TerminalData B r) (input:NativeInputs A r)
   have mb (sites:Finset L):ucG.Mass (A.secondG B) U sites<=(M:ℤ):=by
    rcases ucG.pair76 A B 4 J e Jn en gPow dPow num sites (by decide) with wide|small|sharp
    .exact (not_le_of_gt yyHi (by exact_mod_cast wide)).elim
-   .exact (not_lt_of_ge (le_trans (by decide : (4500:ℕ)<=6760) yyLo) (by exact_mod_cast small)).elim
+   .exact (not_lt_of_ge (le_trans (by decide : (4500:ℕ)<=7950) yyLo) (by exact_mod_cast small)).elim
    change 4096*ucG.Mass (A.secondG B) U sites<=2097152+2131*(U.natDegree:ℤ) at sharp
    unfold M
    omega
@@ -2845,14 +4683,23 @@ theorem uDiY (data:A.TerminalData B r) (input:NativeInputs A r)
    exact mul_le_mul_of_nonneg_left q (by exact_mod_cast zp)
   refine ⟨M,?_,?_⟩
   .rw[<-umx (A:=A) (B:=B) (r:=r)]
-   change 6760<=(U.natDegree:ℚ) /\ 4096*(M:ℚ)<=2097152+2131*U.natDegree
-   exact_mod_cast (show 6760<=U.natDegree /\ 4096*M<=2097152+2131*U.natDegree by
+   change 7950<=(U.natDegree:ℚ) /\ 4096*(M:ℚ)<=2097152+2131*U.natDegree
+   exact_mod_cast (show 7950<=U.natDegree /\ 4096*M<=2097152+2131*U.natDegree by
     unfold M
     omega)
-  .refine row 10000000 (-1053452) 10851970 5807199 2961673 6306616 4192801 1080152 1289202 1114981 8919848 (by decide) (by simp) (by decide) (by decide)
-     7235792 _ ?_ (fun st=>by simpa only[sub_eq_add_neg,neg_mul,zero_mul,neg_zero] using paySmall76 st)
-   intro sites
-   simpa only[Int.cast_ofNat] using upper 7235792 (by decide) sites
+  .refine ⟨?_, ?_, ?_, ?_⟩
+   .refine row 10000000 (-1053452) 10851970 5807199 2961673 6306616 4192801 1080152 1289202 1114981 8919848 (by decide) (by simp) (by decide) (by decide)
+      7235792 _ ?_ (fun st=>by simpa only[sub_eq_add_neg,neg_mul,zero_mul,neg_zero] using paySmall76 st)
+    intro sites
+    simpa only[Int.cast_ofNat] using upper 7235792 (by decide) sites
+   .refine row 9178672 4589904 4415204 2397478 1215826 2613304 1715826 386696 517087 465826 3726608 (by decide) (by simp) (by decide) (by decide)
+      2886696 _ ?_ (fun st=>by simpa only[sub_eq_add_neg,neg_mul,zero_mul,neg_zero] using uAuW st)
+    intro sites
+    simpa only[Int.cast_ofNat] using upper 2886696 (by decide) sites
+   .exact row 17 0 22 10 5 0 7 1 2 2 16 (by decide) (by simp) (by decide) (by decide) 0 0 (fun _=>by simp)
+      (fun st=>by linarith only[payFit76 st])
+   .exact row 3205167044 1602654522 1526070290 882150250 374611750 1063414000 471285750 48337000 90631875 229600750 1836806000 (by decide) (by simp) (by decide) (by decide)
+      0 0 (fun _=>by simp) (fun st=>by simpa only[sub_eq_add_neg,neg_mul,one_mul,zero_mul,neg_zero,add_zero] using uCBE st)
  have lvl:32<=((2^j:ℕ):ℤ):=by
   have hp:(32:ℕ)<=2^j:=Nat.pow_le_pow_right (by decide:0<(2:ℕ)) (show 5<=j by omega)
   exact_mod_cast hp

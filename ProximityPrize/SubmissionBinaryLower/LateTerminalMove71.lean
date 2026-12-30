@@ -25,8 +25,8 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 section
 private theorem uCR4 {D:ubN} (miss:¬ujH D):
-  ((ucu.nativeExceptional D:ℤ)+3*(D.n3:ℤ)<=285944/\1788184254<((D.W_F:ℤ)-5242874)+3288*((uby.denominator (D.gj 2)).natDegree:ℤ)+2770*((D.n0:ℤ)+(D.n1:ℤ))+66*(D.n3:ℤ)+2770*(ucu.nativeExceptional D:ℤ))\/1000000*((D.W_F:ℤ)-5242874)+2438450*(D.n0:ℤ)+1219161*(D.n1:ℤ)-1153087*(D.n3:ℤ)-81240*((uby.denominator (D.gj 2)).natDegree:ℤ)<293772671345:=by
- by_cases small:1000000*((D.W_F:ℤ)-5242874)+2438450*(D.n0:ℤ)+1219161*(D.n1:ℤ)-1153087*(D.n3:ℤ)-81240*((uby.denominator (D.gj 2)).natDegree:ℤ)<293772671345
+  ((ucu.nativeExceptional D:ℤ)+3*(D.n3:ℤ)<=289412/\1787060694<((D.W_F:ℤ)-5242874)+3288*((uby.denominator (D.gj 2)).natDegree:ℤ)+2770*((D.n0:ℤ)+(D.n1:ℤ))+66*(D.n3:ℤ)+2770*(ucu.nativeExceptional D:ℤ))\/1000000*((D.W_F:ℤ)-5242874)+2438450*(D.n0:ℤ)+1219161*(D.n1:ℤ)-1153087*(D.n3:ℤ)-81240*((uby.denominator (D.gj 2)).natDegree:ℤ)<294338000000:=by
+ by_cases small:1000000*((D.W_F:ℤ)-5242874)+2438450*(D.n0:ℤ)+1219161*(D.n1:ℤ)-1153087*(D.n3:ℤ)-81240*((uby.denominator (D.gj 2)).natDegree:ℤ)<294338000000
  .exact Or.inr small
  left
  by_contra unpaid
@@ -50,11 +50,12 @@ theorem uATH {D:ubN} {s:ubh D}
  unfold uqt at h
  simp only[terminalCoordinates] at h
  by_contra hx
+ simp only [ucu.nativeExceptional] at hx
  apply h
  refine ⟨?_,?_,?_⟩
  .by_contra! bad
   apply hx
-  left
+  left;left
   apply (Int.cast_le (R:=ℚ)).mp
   push_cast at bad ⊢
   linarith only[bad]
@@ -101,7 +102,7 @@ theorem uATH {D:ubN} {s:ubh D}
   .intro small line76 w
    by_contra! bad
    apply hx
-   right;right;right;left;right
+   right;right;right;left;right;left
    refine ⟨?_,?_,?_,?_⟩
    .apply (Int.cast_le (R:=ℚ)).mp;push_cast at small ⊢;exact small
    .apply (Int.cast_le (R:=ℚ)).mp;push_cast at line76 ⊢;linarith only[line76]
@@ -112,24 +113,37 @@ theorem uDKf [ProximityPrize.SubmissionBinaryLower.ucl.ExpenseProof69] {D:ubN} {
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
   (r:K[X]) (input:NativeInputs A r)
   (On:rationalOdd (udN D)≠0)
-  (gate:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<334026001+1053*(D.n3:ℤ))
-  (short39:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))<=318338000+1197*(D.n3:ℤ))
+  (gate:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<334947001+1053*(D.n3:ℤ))
+  (short39:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))<=318958000+1197*(D.n3:ℤ))
   (extra65:StableGuard63 (terminalCoordinates A B r) ((uby.denominator (D.gj 2)).natDegree:ℚ))
-  (eft:1000000*((D.W_F:ℤ)-5242874)+1978040*(D.n0:ℤ)+988800*(D.n1:ℤ)-987960*(D.n3:ℤ)-163660*((uby.denominator (D.gj 2)).natDegree:ℤ)<273665000000)
-  (qat:1000000*((D.W_F:ℤ)-5242874)+2231880*(D.n0:ℤ)+1115773*(D.n1:ℤ)-1113741*(D.n3:ℤ)-115585*((uby.denominator (D.gj 2)).natDegree:ℤ)<282958000000)
-  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))<=321973000+1145*(D.n3:ℤ))
-  (rear77:0<=281530544676+(-1000000)*((D.W_F:ℤ)-5242874)+1059403*(D.n3:ℤ)+116374*((uby.denominator (D.gj 2)).natDegree:ℤ)+(-2170494)*(D.n0:ℤ)+(-1085083)*(D.n1:ℤ))
-  (uADBB:0<=279821927144+(-1000000)*((D.W_F:ℤ)-5242874)+1080019*(D.n3:ℤ)+124132*((uby.denominator (D.gj 2)).natDegree:ℤ)+(-2149203)*(D.n0:ℤ)+(-1074423)*(D.n1:ℤ))
-  (pl77x0:(0<=-574693068+1*((D.W_F:ℤ)-5242874)+2122*(D.n0:ℤ)+2122*(D.n1:ℤ)+1952*(D.n3:ℤ)+2074*(ucu.nativeExceptional D:ℤ)+2973*((uby.denominator (D.gj 2)).natDegree:ℤ)\/0<=271944710791473+(-1000000000)*((D.W_F:ℤ)-5242874)+(-1919898428)*(D.n0:ℤ)+(-959314212)*(D.n1:ℤ)+959276640*(D.n3:ℤ)+599884*(ucu.nativeExceptional D:ℤ)+171411608*((uby.denominator (D.gj 2)).natDegree:ℤ)))
-  (pl77x1:(0<=-526389124+1*((D.W_F:ℤ)-5242874)+2090*(D.n0:ℤ)+2090*(D.n1:ℤ)+1928*(D.n3:ℤ)+2040*(ucu.nativeExceptional D:ℤ)+2963*((uby.denominator (D.gj 2)).natDegree:ℤ)\/0<=271416096616671+(-1000000000)*((D.W_F:ℤ)-5242874)+(-1901719224)*(D.n0:ℤ)+(-949727848)*(D.n1:ℤ)+951163660*(D.n3:ℤ)+1565815*(ucu.nativeExceptional D:ℤ)+175321543*((uby.denominator (D.gj 2)).natDegree:ℤ)))
-  (pcH182:(0<=-1242171021+((D.W_F:ℤ)-5242874)+530*(D.n3:ℤ)+1576*(ucu.nativeExceptional D:ℤ)+2510*((uby.denominator (D.gj 2)).natDegree:ℤ)+2238*(D.n0:ℤ)+2238*(D.n1:ℤ)\/0<=288357729405868+(-1000000000)*((D.W_F:ℤ)-5242874)+1097861693*(D.n3:ℤ)+(-19751674)*(ucu.nativeExceptional D:ℤ)+91522917*((uby.denominator (D.gj 2)).natDegree:ℤ)+(-2312719386)*(D.n0:ℤ)+(-1156215107)*(D.n1:ℤ)))
-  (pcH205:(0<=-1301961095+((D.W_F:ℤ)-5242874)+504*(D.n3:ℤ)+1674*(ucu.nativeExceptional D:ℤ)+2622*((uby.denominator (D.gj 2)).natDegree:ℤ)+2330*(D.n0:ℤ)+2330*(D.n1:ℤ)\/0<=288580292777140+(-1000000000)*((D.W_F:ℤ)-5242874)+1101088056*(D.n3:ℤ)+(-19823068)*(ucu.nativeExceptional D:ℤ)+90825385*((uby.denominator (D.gj 2)).natDegree:ℤ)+(-2320632483)*(D.n0:ℤ)+(-1160179016)*(D.n1:ℤ)))
-  (eighthPrice:1000000*((D.W_F:ℤ)-5242874)+1924341*(D.n0:ℤ)+961526*(D.n1:ℤ)-961668*(D.n3:ℤ)-592*(ucu.nativeExceptional D:ℤ)-171022*((uby.denominator (D.gj 2)).natDegree:ℤ)<272065664360)
-  (eighthEF:1000000*((D.W_F:ℤ)-5242874)+1980449*(D.n0:ℤ)+989979*(D.n1:ℤ)-989228*(D.n3:ℤ)+11*(ucu.nativeExceptional D:ℤ)-163876*((uby.denominator (D.gj 2)).natDegree:ℤ)<273474712387)
-  (nqFourPrice:1000000*((D.W_F:ℤ)-5242874)+2282276*(D.n0:ℤ)+1140995*(D.n1:ℤ)-1098913*(D.n3:ℤ)-99221*((uby.denominator (D.gj 2)).natDegree:ℤ)+95*(ucu.nativeExceptional D:ℤ)<285941199581)
-  (nqNonflatPrice:(0<=282982973653-1000000*((D.W_F:ℤ)-5242874)+1112974*(D.n3:ℤ)+110522*((uby.denominator (D.gj 2)).natDegree:ℤ)-2228049*(D.n0:ℤ)-1113873*(D.n1:ℤ)-92*(ucu.nativeExceptional D:ℤ)\/0<=-1304178515+2796*((uby.denominator (D.gj 2)).natDegree:ℤ)+2400*((D.n0:ℤ)+(D.n1:ℤ))-414*(D.n3:ℤ)+2398*(ucu.nativeExceptional D:ℤ)\/0<=-1304178516+2795*((uby.denominator (D.gj 2)).natDegree:ℤ)+((D.W_F:ℤ)-5242874)+2400*((D.n0:ℤ)+(D.n1:ℤ))-414*(D.n3:ℤ)+2398*(ucu.nativeExceptional D:ℤ)))
-  (haRootPrice:1000000*((D.W_F:ℤ)-5242874)+2062239*(D.n0:ℤ)+1030870*(D.n1:ℤ)-1026443*(D.n3:ℤ)+42*(ucu.nativeExceptional D:ℤ)-145541*((uby.denominator (D.gj 2)).natDegree:ℤ)<276108505677)
-  (pcH212:0<=289288389327+(-1000000)*((D.W_F:ℤ)-5242874)+1087569*(D.n3:ℤ)+89769*((uby.denominator (D.gj 2)).natDegree:ℤ)+(-2308008)*(D.n0:ℤ)+(-1153875)*(D.n1:ℤ)):
+  (eft:1000000*((D.W_F:ℤ)-5242874)+1978040*(D.n0:ℤ)+988800*(D.n1:ℤ)-987960*(D.n3:ℤ)-163660*((uby.denominator (D.gj 2)).natDegree:ℤ)<274041000000)
+  (qat:1000000*((D.W_F:ℤ)-5242874)+2231880*(D.n0:ℤ)+1115773*(D.n1:ℤ)-1113741*(D.n3:ℤ)-115585*((uby.denominator (D.gj 2)).natDegree:ℤ)<283415000000)
+  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))<=322680000+1145*(D.n3:ℤ))
+  (rear77:0<=281972894428+(-1000000)*((D.W_F:ℤ)-5242874)+1059403*(D.n3:ℤ)+116374*((uby.denominator (D.gj 2)).natDegree:ℤ)+(-2170494)*(D.n0:ℤ)+(-1085083)*(D.n1:ℤ))
+  (uADBB:0<=280249941512+(-1000000)*((D.W_F:ℤ)-5242874)+1080019*(D.n3:ℤ)+124132*((uby.denominator (D.gj 2)).natDegree:ℤ)+(-2149203)*(D.n0:ℤ)+(-1074423)*(D.n1:ℤ))
+  (pl77x0:(0<=-574693068+1*((D.W_F:ℤ)-5242874)+2122*(D.n0:ℤ)+2122*(D.n1:ℤ)+1952*(D.n3:ℤ)+2074*(ucu.nativeExceptional D:ℤ)+2973*((uby.denominator (D.gj 2)).natDegree:ℤ)\/0<=272311666211972+(-1000000000)*((D.W_F:ℤ)-5242874)+(-1919898428)*(D.n0:ℤ)+(-959314212)*(D.n1:ℤ)+959276640*(D.n3:ℤ)+599884*(ucu.nativeExceptional D:ℤ)+171411608*((uby.denominator (D.gj 2)).natDegree:ℤ)))
+  (pl77x1:(0<=-526389124+1*((D.W_F:ℤ)-5242874)+2090*(D.n0:ℤ)+2090*(D.n1:ℤ)+1928*(D.n3:ℤ)+2040*(ucu.nativeExceptional D:ℤ)+2963*((uby.denominator (D.gj 2)).natDegree:ℤ)\/0<=271779249370137+(-1000000000)*((D.W_F:ℤ)-5242874)+(-1901719224)*(D.n0:ℤ)+(-949727848)*(D.n1:ℤ)+951163660*(D.n3:ℤ)+1565815*(ucu.nativeExceptional D:ℤ)+175321543*((uby.denominator (D.gj 2)).natDegree:ℤ)))
+  (pcH182:(0<=-1242171021+((D.W_F:ℤ)-5242874)+530*(D.n3:ℤ)+1576*(ucu.nativeExceptional D:ℤ)+2510*((uby.denominator (D.gj 2)).natDegree:ℤ)+2238*(D.n0:ℤ)+2238*(D.n1:ℤ)\/0<=288867340852783+(-1000000000)*((D.W_F:ℤ)-5242874)+1097861693*(D.n3:ℤ)+(-19751674)*(ucu.nativeExceptional D:ℤ)+91522917*((uby.denominator (D.gj 2)).natDegree:ℤ)+(-2312719386)*(D.n0:ℤ)+(-1156215107)*(D.n1:ℤ)))
+  (EC78:0≤289412 - 3*(D.n3:ℤ) - 1*(ucu.nativeExceptional D:ℤ))
+  (SP52:(0≤(-737028925) + 1*((D.W_F:ℤ)-5242874) + 2308*(D.n0:ℤ) + 2308*(D.n1:ℤ) + 1974*(D.n3:ℤ) + 2252*(ucu.nativeExceptional D:ℤ) + 3137*((uby.denominator (D.gj 2)).natDegree:ℤ) ∨ 0≤(-883375587) + 3138*((D.W_F:ℤ)-5242874) + 334*(D.n3:ℤ) + 56*(ucu.nativeExceptional D:ℤ) ∨ 0≤(-984715191) + 3138*((D.W_F:ℤ)-5242874) + 12552*(D.n0:ℤ) + 6276*(D.n1:ℤ) - 6276*(D.n3:ℤ) + 56*(ucu.nativeExceptional D:ℤ) ∨ 0≤272865180116445 - 1000000000*((D.W_F:ℤ)-5242874) - 1937956611*(D.n0:ℤ) - 968682090*(D.n1:ℤ) + 968515373*(D.n3:ℤ) - 45780*(ucu.nativeExceptional D:ℤ) + 167198447*((uby.denominator (D.gj 2)).natDegree:ℤ)))
+  (SP94:(0≤(-889708496) + 1*((D.W_F:ℤ)-5242874) + 2196*(D.n0:ℤ) + 2196*(D.n1:ℤ) + 1818*(D.n3:ℤ) + 2142*(ucu.nativeExceptional D:ℤ) + 2837*((uby.denominator (D.gj 2)).natDegree:ℤ) ∨ 0≤(-920564899) + 2838*((D.W_F:ℤ)-5242874) + 378*(D.n3:ℤ) + 54*(ucu.nativeExceptional D:ℤ) ∨ 0≤(-907132358) + 2838*((D.W_F:ℤ)-5242874) + 11352*(D.n0:ℤ) + 5676*(D.n1:ℤ) - 5676*(D.n3:ℤ) + 54*(ucu.nativeExceptional D:ℤ) ∨ 0≤273182177965843 - 1000000000*((D.W_F:ℤ)-5242874) - 1948137210*(D.n0:ℤ) - 973835150*(D.n1:ℤ) + 973754650*(D.n3:ℤ) - 206209*(ucu.nativeExceptional D:ℤ) + 165020481*((uby.denominator (D.gj 2)).natDegree:ℤ)))
+  (SP99:(0≤(-745552568) + 1*((D.W_F:ℤ)-5242874) + 2262*(D.n0:ℤ) + 2262*(D.n1:ℤ) - 3872*(D.n3:ℤ) + 2202*(ucu.nativeExceptional D:ℤ) + 3056*((uby.denominator (D.gj 2)).natDegree:ℤ) ∨ 0≤(-865912090) + 3057*((D.W_F:ℤ)-5242874) + 6134*(D.n3:ℤ) + 60*(ucu.nativeExceptional D:ℤ) ∨ 0≤(-961178661) + 3057*((D.W_F:ℤ)-5242874) + 12228*(D.n0:ℤ) + 6114*(D.n1:ℤ) - 6114*(D.n3:ℤ) + 60*(ucu.nativeExceptional D:ℤ) ∨ 0≤272879010551814 - 1000000000*((D.W_F:ℤ)-5242874) - 1938302296*(D.n0:ℤ) - 968853906*(D.n1:ℤ) + 1611685512*(D.n3:ℤ) - 57152*(ucu.nativeExceptional D:ℤ) + 167085351*((uby.denominator (D.gj 2)).natDegree:ℤ)))
+  (SP142:(0≤(-393841012) + 1*((D.W_F:ℤ)-5242874) + 1924*(D.n0:ℤ) + 1924*(D.n1:ℤ) - 144*(D.n3:ℤ) + 1246*(ucu.nativeExceptional D:ℤ) + 2974*((uby.denominator (D.gj 2)).natDegree:ℤ) ∨ 0≤(-709841308) + 2975*((D.W_F:ℤ)-5242874) + 2068*(D.n3:ℤ) + 678*(ucu.nativeExceptional D:ℤ) ∨ 0≤(-45563886) + 678*(ucu.nativeExceptional D:ℤ) ∨ 0≤290179073464007 - 1000000000*((D.W_F:ℤ)-5242874) - 2381167394*(D.n0:ℤ) - 1190472495*(D.n1:ℤ) + 1147164508*(D.n3:ℤ) - 14276105*(ucu.nativeExceptional D:ℤ) + 92866751*((uby.denominator (D.gj 2)).natDegree:ℤ)))
+  (SP441:(0≤(-532577018) + 1*((D.W_F:ℤ)-5242874) + 2142*(D.n0:ℤ) + 2142*(D.n1:ℤ) - 234*(D.n3:ℤ) + 1364*(ucu.nativeExceptional D:ℤ) + 3198*((uby.denominator (D.gj 2)).natDegree:ℤ) ∨ 0≤(-789996119) + 3199*((D.W_F:ℤ)-5242874) + 2376*(D.n3:ℤ) + 778*(ucu.nativeExceptional D:ℤ) ∨ 0≤(-40722632) + 778*(ucu.nativeExceptional D:ℤ) ∨ 0≤290696091724604 - 1000000000*((D.W_F:ℤ)-5242874) - 2387232727*(D.n0:ℤ) - 1193518986*(D.n1:ℤ) + 1144477675*(D.n3:ℤ) - 16175625*(ucu.nativeExceptional D:ℤ) + 90266155*((uby.denominator (D.gj 2)).natDegree:ℤ)))
+  (SP8001:(0≤(-699658289) + 1*((D.W_F:ℤ)-5242874) + 2160*(D.n0:ℤ) + 2160*(D.n1:ℤ) + 922*(D.n3:ℤ) + 1736*(ucu.nativeExceptional D:ℤ) + 2879*((uby.denominator (D.gj 2)).natDegree:ℤ) ∨ 0≤(-991719926) + 2880*((D.W_F:ℤ)-5242874) + 1238*(D.n3:ℤ) + 424*(ucu.nativeExceptional D:ℤ) ∨ 0≤(-81374888) + 424*(ucu.nativeExceptional D:ℤ) ∨ 0≤282182611553051 - 1000000000*((D.W_F:ℤ)-5242874) - 2201805155*(D.n0:ℤ) - 1100761714*(D.n1:ℤ) + 1077537377*(D.n3:ℤ) - 7593134*(ucu.nativeExceptional D:ℤ) + 115701896*((uby.denominator (D.gj 2)).natDegree:ℤ)))
+  (SP8002:(0≤(-758731775) + 1*((D.W_F:ℤ)-5242874) + 2328*(D.n0:ℤ) + 2328*(D.n1:ℤ) - 4108*(D.n3:ℤ) + 1794*(ucu.nativeExceptional D:ℤ) + 3058*((uby.denominator (D.gj 2)).natDegree:ℤ) ∨ 0≤(-1100821418) + 3059*((D.W_F:ℤ)-5242874) + 6436*(D.n3:ℤ) + 534*(ucu.nativeExceptional D:ℤ) ∨ 0≤(-1004043859) + 3059*((D.W_F:ℤ)-5242874) + 12236*(D.n0:ℤ) + 6118*(D.n1:ℤ) - 6118*(D.n3:ℤ) + 534*(ucu.nativeExceptional D:ℤ) ∨ 0≤283613232831154 - 1000000000*((D.W_F:ℤ)-5242874) - 2225335316*(D.n0:ℤ) - 1112543184*(D.n1:ℤ) + 1353895201*(D.n3:ℤ) - 10124472*(ucu.nativeExceptional D:ℤ) + 109494285*((uby.denominator (D.gj 2)).natDegree:ℤ)))
+  (SP8003:(0≤(-609218621) + 1*((D.W_F:ℤ)-5242874) + 2166*(D.n0:ℤ) + 2166*(D.n1:ℤ) + 778*(D.n3:ℤ) + 1706*(ucu.nativeExceptional D:ℤ) + 3042*((uby.denominator (D.gj 2)).natDegree:ℤ) ∨ 0≤(-935686844) + 3043*((D.W_F:ℤ)-5242874) + 1388*(D.n3:ℤ) + 460*(ucu.nativeExceptional D:ℤ) ∨ 0≤(-43324018) + 460*(ucu.nativeExceptional D:ℤ) ∨ 0≤283405077710431 - 1000000000*((D.W_F:ℤ)-5242874) - 2244095300*(D.n0:ℤ) - 1121918058*(D.n1:ℤ) + 1097955361*(D.n3:ℤ) - 7838969*(ucu.nativeExceptional D:ℤ) + 112148951*((uby.denominator (D.gj 2)).natDegree:ℤ)))
+  (SP8301:(0≤(-1042480000) + 4490*((D.W_F:ℤ)-5242874) + 4080*(D.n3:ℤ) + 1360*(ucu.nativeExceptional D:ℤ) ∨ 0≤(-27289801) + 1360*(ucu.nativeExceptional D:ℤ) ∨ 0≤293546350456680 - 1000000000*((D.W_F:ℤ)-5242874) - 2429109673*(D.n0:ℤ) - 1214480979*(D.n1:ℤ) + 1151811473*(D.n3:ℤ) - 20798552*(ucu.nativeExceptional D:ℤ) + 82912118*((uby.denominator (D.gj 2)).natDegree:ℤ) ∨ 0≤293522951684801 - 1000000000*((D.W_F:ℤ)-5242874) - 2429109673*(D.n0:ℤ) - 1214480979*(D.n1:ℤ) + 1151689960*(D.n3:ℤ) - 20660737*(ucu.nativeExceptional D:ℤ) + 82923760*((uby.denominator (D.gj 2)).natDegree:ℤ) ∨ 0≤293507947476867 - 1000000000*((D.W_F:ℤ)-5242874) - 2429137935*(D.n0:ℤ) - 1214495109*(D.n1:ℤ) + 1151735087*(D.n3:ℤ) - 20650402*(ucu.nativeExceptional D:ℤ) + 82901448*((uby.denominator (D.gj 2)).natDegree:ℤ) ∨ 0≤293546350456742 - 1000000000*((D.W_F:ℤ)-5242874) - 2429109673*(D.n0:ℤ) - 1214480979*(D.n1:ℤ) + 1151811473*(D.n3:ℤ) - 20798552*(ucu.nativeExceptional D:ℤ) + 82912118*((uby.denominator (D.gj 2)).natDegree:ℤ) ∨ 0≤293522951684834 - 1000000000*((D.W_F:ℤ)-5242874) - 2429109673*(D.n0:ℤ) - 1214480979*(D.n1:ℤ) + 1151689960*(D.n3:ℤ) - 20660737*(ucu.nativeExceptional D:ℤ) + 82923760*((uby.denominator (D.gj 2)).natDegree:ℤ) ∨ 0≤293507947476881 - 1000000000*((D.W_F:ℤ)-5242874) - 2429137935*(D.n0:ℤ) - 1214495109*(D.n1:ℤ) + 1151735087*(D.n3:ℤ) - 20650402*(ucu.nativeExceptional D:ℤ) + 82901448*((uby.denominator (D.gj 2)).natDegree:ℤ)))
+  (SP8302:(0≤(-830686415) + 4494*((D.W_F:ℤ)-5242874) + 3908*(D.n3:ℤ) + 1528*(ucu.nativeExceptional D:ℤ) ∨ 0≤(-3145881) + 1528*(ucu.nativeExceptional D:ℤ) ∨ 0≤293545749878670 - 1000000000*((D.W_F:ℤ)-5242874) - 2429138954*(D.n0:ℤ) - 1214495690*(D.n1:ℤ) + 1151684960*(D.n3:ℤ) - 20214567*(ucu.nativeExceptional D:ℤ) + 82906527*((uby.denominator (D.gj 2)).natDegree:ℤ) ∨ 0≤293523715381012 - 1000000000*((D.W_F:ℤ)-5242874) - 2429138954*(D.n0:ℤ) - 1214495690*(D.n1:ℤ) + 1151574354*(D.n3:ℤ) - 20063504*(ucu.nativeExceptional D:ℤ) + 82917489*((uby.denominator (D.gj 2)).natDegree:ℤ) ∨ 0≤293509589423122 - 1000000000*((D.W_F:ℤ)-5242874) - 2429165562*(D.n0:ℤ) - 1214508994*(D.n1:ℤ) + 1151615554*(D.n3:ℤ) - 20052547*(ucu.nativeExceptional D:ℤ) + 82896482*((uby.denominator (D.gj 2)).natDegree:ℤ) ∨ 0≤293545749878725 - 1000000000*((D.W_F:ℤ)-5242874) - 2429138954*(D.n0:ℤ) - 1214495690*(D.n1:ℤ) + 1151684960*(D.n3:ℤ) - 20214567*(ucu.nativeExceptional D:ℤ) + 82906527*((uby.denominator (D.gj 2)).natDegree:ℤ) ∨ 0≤293523715381041 - 1000000000*((D.W_F:ℤ)-5242874) - 2429138954*(D.n0:ℤ) - 1214495690*(D.n1:ℤ) + 1151574354*(D.n3:ℤ) - 20063504*(ucu.nativeExceptional D:ℤ) + 82917489*((uby.denominator (D.gj 2)).natDegree:ℤ) ∨ 0≤293509589423134 - 1000000000*((D.W_F:ℤ)-5242874) - 2429165562*(D.n0:ℤ) - 1214508994*(D.n1:ℤ) + 1151615554*(D.n3:ℤ) - 20052547*(ucu.nativeExceptional D:ℤ) + 82896482*((uby.denominator (D.gj 2)).natDegree:ℤ)))
+  (SP8303:(0≤(-693514588) + 1*((D.W_F:ℤ)-5242874) + 2212*(D.n0:ℤ) + 2212*(D.n1:ℤ) + 1100*(D.n3:ℤ) + 1242*(ucu.nativeExceptional D:ℤ) + 3194*((uby.denominator (D.gj 2)).natDegree:ℤ) ∨ 0≤(-778760205) + 3195*((D.W_F:ℤ)-5242874) + 1112*(D.n3:ℤ) + 970*(ucu.nativeExceptional D:ℤ) ∨ 0≤(-32322334) + 970*(ucu.nativeExceptional D:ℤ) ∨ 0≤294300266678048 - 1000000000*((D.W_F:ℤ)-5242874) - 2436725075*(D.n0:ℤ) - 1218275508*(D.n1:ℤ) + 1175886650*(D.n3:ℤ) - 22862907*(ucu.nativeExceptional D:ℤ) + 80658678*((uby.denominator (D.gj 2)).natDegree:ℤ)))
+  (SP8304:(0≤(-723495080) + 1*((D.W_F:ℤ)-5242874) + 2238*(D.n0:ℤ) + 2238*(D.n1:ℤ) - 248*(D.n3:ℤ) + 1410*(ucu.nativeExceptional D:ℤ) + 3111*((uby.denominator (D.gj 2)).natDegree:ℤ) ∨ 0≤(-889670276) + 3112*((D.W_F:ℤ)-5242874) + 2486*(D.n3:ℤ) + 828*(ucu.nativeExceptional D:ℤ) ∨ 0≤(-38953152) + 828*(ucu.nativeExceptional D:ℤ) ∨ 0≤290772972084797 - 1000000000*((D.W_F:ℤ)-5242874) - 2380813295*(D.n0:ℤ) - 1190308931*(D.n1:ℤ) + 1133307713*(D.n3:ℤ) - 18822168*(ucu.nativeExceptional D:ℤ) + 87946033*((uby.denominator (D.gj 2)).natDegree:ℤ)))
+  (pcH205:(0<=-1301961095+((D.W_F:ℤ)-5242874)+504*(D.n3:ℤ)+1674*(ucu.nativeExceptional D:ℤ)+2622*((uby.denominator (D.gj 2)).natDegree:ℤ)+2330*(D.n0:ℤ)+2330*(D.n1:ℤ)\/0<=289093248142538+(-1000000000)*((D.W_F:ℤ)-5242874)+1101088056*(D.n3:ℤ)+(-19823068)*(ucu.nativeExceptional D:ℤ)+90825385*((uby.denominator (D.gj 2)).natDegree:ℤ)+(-2320632483)*(D.n0:ℤ)+(-1160179016)*(D.n1:ℤ)))
+  (eighthPrice:1000000*((D.W_F:ℤ)-5242874)+1924341*(D.n0:ℤ)+961526*(D.n1:ℤ)-961668*(D.n3:ℤ)-592*(ucu.nativeExceptional D:ℤ)-171022*((uby.denominator (D.gj 2)).natDegree:ℤ)<272428343462)
+  (eighthEF:1000000*((D.W_F:ℤ)-5242874)+1980449*(D.n0:ℤ)+989979*(D.n1:ℤ)-989228*(D.n3:ℤ)+11*(ucu.nativeExceptional D:ℤ)-163876*((uby.denominator (D.gj 2)).natDegree:ℤ)<273849079149)
+  (nqFourPrice:1000000*((D.W_F:ℤ)-5242874)+2282276*(D.n0:ℤ)+1140995*(D.n1:ℤ)-1098913*(D.n3:ℤ)-99221*((uby.denominator (D.gj 2)).natDegree:ℤ)+95*(ucu.nativeExceptional D:ℤ)<286427512232)
+  (nqNonflatPrice:(0<=283440892222-1000000*((D.W_F:ℤ)-5242874)+1112974*(D.n3:ℤ)+110522*((uby.denominator (D.gj 2)).natDegree:ℤ)-2228049*(D.n0:ℤ)-1113873*(D.n1:ℤ)-92*(ucu.nativeExceptional D:ℤ)\/0<=-1304178515+2796*((uby.denominator (D.gj 2)).natDegree:ℤ)+2400*((D.n0:ℤ)+(D.n1:ℤ))-414*(D.n3:ℤ)+2398*(ucu.nativeExceptional D:ℤ)\/0<=-1304178516+2795*((uby.denominator (D.gj 2)).natDegree:ℤ)+((D.W_F:ℤ)-5242874)+2400*((D.n0:ℤ)+(D.n1:ℤ))-414*(D.n3:ℤ)+2398*(ucu.nativeExceptional D:ℤ)))
+  (haRootPrice:1000000*((D.W_F:ℤ)-5242874)+2062239*(D.n0:ℤ)+1030870*(D.n1:ℤ)-1026443*(D.n3:ℤ)+42*(ucu.nativeExceptional D:ℤ)-145541*((uby.denominator (D.gj 2)).natDegree:ℤ)<276502993196)
+  (pcH212:0<=289807175296+(-1000000)*((D.W_F:ℤ)-5242874)+1087569*(D.n3:ℤ)+89769*((uby.denominator (D.gj 2)).natDegree:ℤ)+(-2308008)*(D.n0:ℤ)+(-1153875)*(D.n1:ℤ)):
   ujH D\/(A.secondPhi B=0/\((Core48 (terminalCoordinates A B r) ((denominator (D.gj 2)).natDegree:ℚ) /\ ¬T60.uoJ A B r) \/ (BareCore69 (terminalCoordinates A B r) ((denominator (D.gj 2)).natDegree:ℚ) /\ T60.uoJ A B r))):=by
  by_cases h:A.secondPhi B=0
  .by_cases e8gate:uqt (terminalCoordinates A B r) ((uby.denominator (D.gj 2)).natDegree:ℚ)
@@ -159,7 +173,7 @@ theorem uDKf [ProximityPrize.SubmissionBinaryLower.ucl.ExpenseProof69] {D:ubN} {
    push_cast at h₃ ⊢
    linarith only[h₃]
  .left
-  have a4:1000000*((D.W_F:ℤ)-5242874)+2294668*(D.n0:ℤ)+1147192*(D.n1:ℤ)-1103801*(D.n3:ℤ)-96674*((uby.denominator (D.gj 2)).natDegree:ℤ)<287077000000:=by
+  have a4:1000000*((D.W_F:ℤ)-5242874)+2294668*(D.n0:ℤ)+1147192*(D.n1:ℤ)-1103801*(D.n3:ℤ)-96674*((uby.denominator (D.gj 2)).natDegree:ℤ)<287576000000:=by
    have ht:=extra65.crossFour68
    simp only[terminalCoordinates] at ht
    apply (Int.cast_lt (R:=ℚ)).mp
@@ -168,7 +182,7 @@ theorem uDKf [ProximityPrize.SubmissionBinaryLower.ucl.ExpenseProof69] {D:ubN} {
   by_cases paid73:ujH D
   .exact paid73
   have hComp:=uCZy s input.p0 p q r input.qn input.p2 input.q2 input.r2
-   On R T input.Tn input.norm A B h input.width gate short39 a4 eft qat (uCR4 paid73) rear77 uADBB pl77x0 pl77x1 pcH182 pcH205 eighthPrice eighthEF nqFourPrice nqNonflatPrice haRootPrice pcH212 input.cap input.primitive
+   On R T input.Tn input.norm A B h input.width gate short39 a4 eft qat (uCR4 paid73) rear77 uADBB pl77x0 pl77x1 pcH182 EC78 SP52 SP94 SP99 SP142 SP441 SP8001 SP8002 SP8003 SP8301 SP8302 SP8303 SP8304 pcH205 eighthPrice eighthEF nqFourPrice nqNonflatPrice haRootPrice pcH212 input.cap input.primitive
   unfold ujH
   exact Or.imp_right (Or.imp_right (Or.imp_right (Or.imp_right
    (Or.imp_right (Or.imp_right (Or.imp_right (Or.imp_right (Or.imp_right Or.inl)))))))) hComp
@@ -210,7 +224,7 @@ theorem uCav
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<529290)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<531402)
   (cap:∀ i,D.k i<=3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 \/
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -1039,7 +1053,7 @@ theorem uCar
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<529290)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<531402)
   (cap:∀ i,D.k i<=3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 \/
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -1148,7 +1162,7 @@ theorem uCao
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<529290)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<531402)
   (cap:∀ i,D.k i<=3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 \/
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -1251,8 +1265,8 @@ private theorem uCXw (data:A.TerminalData B r) (cut pole T₀:K[X]) (tn:T₀≠0
    uDiY data ⟨p0,bn,qn,p2,q2,r2,Tn,norm,width,cap,primitive⟩ cut pole T₀ cn pn tn moved
     j j4 J e Jn en df gPow dPow f hf hdr⟩
 theorem uBPA [ProximityPrize.SubmissionBinaryLower.ucl.ExpenseProof69] (cut pole T₀:K[X]) (tn:T₀≠0) (cn:cut≠0) (pn:pole≠0) (moved:∀data:A.TerminalData B r,um0 data cut pole T₀) (input:NativeInputs A r) (zero:A.secondPhi B=0) (nb:¬T60.uoJ A B r)
-  (short39:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))<=318338000+1197*(D.n3:ℤ))
-  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))<=321973000+1145*(D.n3:ℤ))
+  (short39:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))<=318958000+1197*(D.n3:ℤ))
+  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))<=322680000+1145*(D.n3:ℤ))
   (extra65:StableGuard63 (terminalCoordinates A B r) ((uby.denominator (D.gj 2)).natDegree:ℚ))
   (e8gate:uqt (terminalCoordinates A B r) ((uby.denominator (D.gj 2)).natDegree:ℚ)) :
   terminalPrices (terminalCoordinates A B r)
@@ -1264,13 +1278,13 @@ theorem uBPA [ProximityPrize.SubmissionBinaryLower.ucl.ExpenseProof69] (cut pole
  have rows:=u7r data input
  have hz:=uAHe (A:=A) (B:=B) (r:=r)
  have hshort:let x:=terminalCoordinates A B r
-        1000*x 1+1300*(2*x 4+x 5)<=318338000+1197*x 6:=by
+        1000*x 1+1300*(2*x 4+x 5)<=318958000+1197*x 6:=by
   have c:=Int.cast_le (R:=ℚ).mpr short39
   simp only[terminalCoordinates]
   push_cast at c ⊢
   exact c
  have htight:let x:=terminalCoordinates A B r
-        1000*x 1+1317*(x 4+x 5)<=321973000+1145*x 6:=by
+        1000*x 1+1317*(x 4+x 5)<=322680000+1145*x 6:=by
   have c:=Int.cast_le (R:=ℚ).mpr tight42
   simp only[terminalCoordinates]
   push_cast at c ⊢

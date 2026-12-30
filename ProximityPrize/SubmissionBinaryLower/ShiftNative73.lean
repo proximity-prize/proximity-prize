@@ -998,7 +998,7 @@ theorem uCau
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<529290)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<531402)
   (cap:∀ i,D.k i<=3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 \/
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -1692,7 +1692,7 @@ theorem uCau
    hdC,ucW dp sites hsub_dp,hdP,ucW ds sites hsub_ds,hdS,hone_sum,hth_sum,hdZ,
    osum,asum] at totalT
   rw[hdG,hdY,hdR,hdD] at totalT
-  by_cases sm:((alphaY (C A.eta) B.num B.den).natDegree:ℤ)<=4500
+  by_cases sm:((alphaY (C A.eta) B.num B.den).natDegree:ℤ)<=6600
   .exfalso
    apply use76
    have totalF:=Finset.sum_nonneg (s:=sites) (fun x hx=>(hpoint x hx).1 sel70 H70 _ ubf.uFit76)
@@ -1719,7 +1719,7 @@ theorem uCau
   dsimp only at auxPair
   have band77:let y:ℤ:=(alphaY (C A.eta) B.num B.den).natDegree
               let w:=ucG.Mass (A.secondG B) (alphaY (C A.eta) B.num B.den) sites
-              32255<=y \/ 320*w<=2097152+133*y /\ 4500<=y /\ ((17248<=y /\ 576*w<=2097152+265*y) \/ 100*w<=51200+53*y):=by
+              32255<=y \/ 320*w<=2097152+133*y /\ 6600<=y /\ ((17248<=y /\ 576*w<=2097152+265*y) \/ 4096*w<=2097152+2131*y):=by
    have x:(2:ℕ)^j=2^4:=by exact_mod_cast (show ((2^j:ℕ):ℤ)=16 from H70)
    have eq:=Nat.pow_right_injective (by decide:2>(1:ℕ)) x
    rw[eq] at gPow dPow num43

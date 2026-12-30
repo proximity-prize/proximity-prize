@@ -1,9 +1,119 @@
+import ProximityPrize.SubmissionBinaryLower.Res53
+import ProximityPrize.SubmissionBinaryLower.TFrame70
 import ProximityPrize.SubmissionBinaryLower.TEdgePoint70
 import ProximityPrize.SubmissionBinaryLower.TShiftPoint70
-import ProximityPrize.SubmissionBinaryLower.TMovePoint69
 import ProximityPrize.SubmissionBinaryLower.TLongCaps68
 set_option Elab.async false
 set_option linter.all false
+section _Merged_TMovePoint69
+set_option maxHeartbeats 1500000
+namespace ProximityPrize.SubmissionBinaryLower.T60
+open ugh ube ubQ
+theorem uCYo {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j:ℕ} {db dp dt b u n D:ℤ}
+  (pr:TerminalPointRows kind s) (mv:ukf db dp dt kind s)
+  (fj:9<=j) (ft:Frame j 6 kind.lowAllowance b kind.threeCredit s.determinantRoot
+    (2*s.terminalDenominator+s.finalSource) s.finalSource (s.secondNumerator-s.firstDirection)
+    s.secondNumerator s.leading s.secondDenominator u n D)
+  (node:s.secondNumerator=0 -> (kind.lowAllowance=1 \/ kind.threeCredit=1) -> s.finalSource=0)
+  (sharp:s.secondNumerator=0 -> 2*s.terminalDenominator+s.finalSource=1 ->
+    s.secondNumerator-s.firstDirection=1 -> s.determinantRoot<=1)
+  (near:0<s.secondNumerator -> s.crossPolynomial<s.secondNumerator ->
+    0<s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
+      (2*s.terminalDenominator+s.finalSource) ->
+    u=0 /\ n-n%2<=D /\ min (s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
+      (2*s.terminalDenominator+s.finalSource)) s.logSecond<=64*n) :
+  169*db+106*dp<=53*s.determinantRoot+53*(2*s.terminalDenominator+s.finalSource)-106*s.finalSource-
+    10*(s.secondNumerator-s.firstDirection)-53*s.secondNumerator+63*kind.lowAllowance-
+    212*kind.threeCredit+53*(64*D)+142*(if 0<s.secondNumerator then s.finalSource else 0):=by
+ have gd:(2:ℤ)^9∣s.secondNumerator:=(pow_dvd_pow _ fj).trans ft.gd
+ have zd:(2:ℤ)^9∣s.secondDenominator:=(pow_dvd_pow _ fj).trans ft.zd
+ have ord:64*u=s.secondDenominator+s.determinantRoot-(2*s.terminalDenominator+s.finalSource)+
+    (s.secondNumerator-s.firstDirection):=ft.ord
+ rcases mv with ⟨rfl,rfl,_⟩|⟨rfl,_,raw⟩|⟨rfl,rfl,B,m,raw⟩
+ .have p:=uAvy node sharp ft (by omega) (by decide) fj (by decide) rfl
+  norm_num at p ⊢
+  exact p
+ .obtain ⟨k,r,w,e⟩:=raw.paid pr
+  have hu:u%2=0:=by clear * - ord k r w zd;omega
+  have hd:=ft.lo
+  rw[raw.noG,e,raw.three,raw.low]
+  clear * - hu hd k r w e raw
+  have :=raw.noG
+  split_ifs <;> omega
+ have ss:=raw.normalize pr
+ have cop:0<s.secondNumerator -> s.secondDenominator=0:=by
+  intro h
+  exact pr.coprime_second.resolve_left (by omega)
+ have so:=raw.so pr 0 (by cases kind <;>decide) (by simp)
+ have cc:0<=kind.lowAllowance:=by cases kind <;>decide
+ have hp:=uCYq (b:=0) (u:=u) (n:=n) ss ⟨le_rfl,cc⟩
+   (by clear * - so raw; have :=raw.three; omega) gd zd
+   pr.second_numerator_nonneg pr.second_denominator_nonneg cop pr.first_denominator_nonneg
+   (by clear * - ord;omega) ft.lo
+ have h:=hp (by
+   intro gp cg lf
+   have hn:=near gp cg (by clear * - lf;omega)
+   unfold TerminalPointNumbers.logSecond at hn
+   clear * - hn
+   omega)
+ rw[raw.three]
+ have pos:=raw.pos
+ clear * - h pos
+ omega
+theorem uCYp {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j:ℕ} {db dp dt b u n D:ℤ}
+  (pr:TerminalPointRows kind s) (mv:ukf db dp dt kind s)
+  {cash:ℤ} (posCash:0<=cash) (ticket:up7 kind s db dp cash)
+  (fj:9<=j) (ft:Frame j 6 kind.lowAllowance b kind.threeCredit s.determinantRoot
+    (2*s.terminalDenominator+s.finalSource) s.finalSource (s.secondNumerator-s.firstDirection)
+    s.secondNumerator s.leading s.secondDenominator u n D)
+  (node:s.secondNumerator=0 -> (kind.lowAllowance=1 \/ kind.threeCredit=1) -> s.finalSource=0)
+  (sharp:s.secondNumerator=0 -> 2*s.terminalDenominator+s.finalSource=1 ->
+    s.secondNumerator-s.firstDirection=1 -> s.determinantRoot<=1)
+  (near:0<s.secondNumerator -> s.crossPolynomial<s.secondNumerator ->
+    0<s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
+      (2*s.terminalDenominator+s.finalSource) ->
+    u=0 /\ n-n%2<=D /\ min (s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
+      (2*s.terminalDenominator+s.finalSource)) s.logSecond<=64*n) :
+  166*db+104*dp<=52*s.determinantRoot+52*(2*s.terminalDenominator+s.finalSource)-104*s.finalSource-
+    10*(s.secondNumerator-s.firstDirection)-52*s.secondNumerator+92*kind.lowAllowance-
+    208*kind.threeCredit+52*(64*D)+320*(if 0<s.secondNumerator then s.finalSource else 0)+cash:=by
+ have gd:(2:ℤ)^9∣s.secondNumerator:=(pow_dvd_pow _ fj).trans ft.gd
+ have zd:(2:ℤ)^9∣s.secondDenominator:=(pow_dvd_pow _ fj).trans ft.zd
+ have ord:64*u=s.secondDenominator+s.determinantRoot-(2*s.terminalDenominator+s.finalSource)+
+    (s.secondNumerator-s.firstDirection):=ft.ord
+ rcases mv with ⟨rfl,rfl,_⟩|⟨rfl,_,raw⟩|⟨rfl,rfl,B,m,raw⟩
+ .have p:=uAvz node sharp ft (by omega) (by decide) fj (by decide) rfl posCash (up7.free pr ticket).floor
+  norm_num at p ⊢
+  exact p
+ .obtain ⟨k,r,w,e⟩:=raw.paid pr
+  have hu:u%2=0:=by clear * - ord k r w zd;omega
+  have hd:=ft.lo
+  rw[raw.noG,e,raw.three,raw.low]
+  clear * - hu hd k r w e raw posCash
+  have :=raw.noG
+  split_ifs <;> omega
+ have ss:=raw.normalize pr
+ have cop:0<s.secondNumerator -> s.secondDenominator=0:=by
+  intro h
+  exact pr.coprime_second.resolve_left (by omega)
+ have so:=raw.so pr 0 (by cases kind <;>decide) (by simp)
+ have cc:0<=kind.lowAllowance:=by cases kind <;>decide
+ have hp:=uCYr (b:=0) (u:=u) (n:=n) ss ⟨le_rfl,cc⟩
+   (by clear * - so raw; have :=raw.three; omega) gd zd
+   pr.second_numerator_nonneg pr.second_denominator_nonneg cop pr.first_denominator_nonneg
+   (by clear * - ord;omega) ft.lo
+ have h:=hp (by
+   intro gp cg lf
+   have hn:=near gp cg (by clear * - lf;omega)
+   unfold TerminalPointNumbers.logSecond at hn
+   clear * - hn
+   omega) posCash (up7.fixed pr raw ticket).floor
+ rw[raw.three]
+ have pos:=raw.pos
+ clear * - h pos
+ omega
+end ProximityPrize.SubmissionBinaryLower.T60
+end _Merged_TMovePoint69
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open ucl
 open Polynomial ubl ubY ucB ubQ
@@ -916,6 +1026,152 @@ theorem edgePayG9 (data:A.TerminalData B r) (input:NativeInputs A r)
   ft bonus node sh (uAVk data x df hf pr)
  dsimp only[NativeAlphaData.TerminalData.pointNumbers] at val
  exact val
+def EdgeRate70.GoodW78 (q:EdgeRate70) (p wc:ℤ) (h:ℤ) : Prop :=
+ 8*p<=q.r+wc /\ 0<=p /\ 0<=q.d /\ 0<=q.x /\ 0<=q.c /\
+ ∀ {i v k r e w g a c x D:ℤ},
+   uAQo i v k r e w g a c x D h -> (0<g -> i<=e) -> ∀ δ:ℤ, (δ=0 \/ (δ=1 /\ v=0 /\ 3<=a /\ 2-i<=r /\ 2+e-2*i<=r)) -> ∀ fund:ℤ, 0<=fund -> 8*k-4*w-34-31*i<=fund -> (g=0 -> 20*k+10*w-30*r-60-46*i<=fund) -> 0<=q.value i v k r e g c x D+p*fund+wc*w
+set_option maxHeartbeats 2000000 in
+theorem edgePointW78 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j l:ℕ} (q:EdgeRate70) (p wc:ℤ) (rate:q.GoodW78 p wc ((2:ℤ)^l)) (hl:2<=l) {db dp dt b u n D:ℤ}
+  (pr:TerminalPointRows kind s) (mv:ukf db dp dt kind s)
+  {fund:ℤ} (pos:0<=fund)
+  (floor:8*(s.determinantRoot-2*db-dp)-4*(s.secondNumerator-s.firstDirection+db)-34-31*kind.lowAllowance<=fund)
+  (credit:db=0 -> dp=0 -> uct.Meter kind s fund)
+  (poleCredit:db=0 -> 0<dp ->
+    40*(s.determinantRoot-dp)-20*(s.secondNumerator-s.firstDirection)+
+      5*s.leading+5*s.finalSource-4*dp-28-7*kind.lowAllowance<=fund)
+  (fj:l+2=j) (ft:Frame j l kind.lowAllowance b kind.threeCredit s.determinantRoot
+    (2*s.terminalDenominator+s.finalSource) s.finalSource (s.secondNumerator-s.firstDirection)
+    s.secondNumerator s.leading s.secondDenominator u n D)
+  {c x:ℤ} (bonus:EdgeBonus70 ((2:ℤ)^l) s.secondNumerator s.secondDenominator u n D c x)
+  (node:s.secondNumerator=0  ->  (kind.lowAllowance=1 \/ kind.threeCredit=1)  ->  s.finalSource=0)
+  (sharp:s.secondNumerator=0  ->  2*s.terminalDenominator+s.finalSource=1  ->
+    s.secondNumerator-s.firstDirection=1  ->  s.determinantRoot<=1)
+  (near:0<s.secondNumerator  ->  s.crossPolynomial<s.secondNumerator  ->
+    0<s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
+      (2*s.terminalDenominator+s.finalSource)  ->
+    u=0 /\ n-n%2<=D /\ min (s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
+      (2*s.terminalDenominator+s.finalSource)) s.logSecond<=(2:ℤ)^l*n) :
+  q.due db dp<=q.value kind.lowAllowance kind.threeCredit s.determinantRoot (2*s.terminalDenominator+s.finalSource)
+  s.finalSource s.secondNumerator c x ((2:ℤ)^l*D)+p*fund+wc*(s.secondNumerator-s.firstDirection+db):=by
+ have local9:0<s.secondNumerator -> kind.lowAllowance<=s.finalSource:=by
+  intro gp
+  have low:kind.lowAllowance=0 \/ (kind.isNode=1 /\ kind.lowAllowance=1):=by cases kind <;> decide
+  rcases low with h|⟨hn,hi⟩
+  .have :=pr.second_source_simple;omega
+  rw[pr.originY1 hn,if_pos gp,hi]
+ have ord:=ft.ord
+ obtain ⟨hp,hpn,hd,hx,hc,cost⟩:=rate
+ rcases mv with ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,raw⟩|⟨rfl,rfl,B,m,raw⟩
+ .simpa only[EdgeRate70.due,mul_zero,add_zero] using cost (uATF fj hl ft node sharp bonus) local9 0 (.inl rfl) fund pos (by simpa using floor)
+    (fun gz => zeroMeter9 pr (credit rfl rfl) gz ft.st.rn (by
+     rcases ft.cases with part|part
+     .exact part.2.1
+     .have gp:=part.1;clear * - gp gz;omega))
+ .obtain ⟨k,r,w,e⟩:=raw.paid pr
+  have h2:(2:ℤ)*2^l∣2^j:=by
+   rw[mul_comm,<-pow_succ];exact pow_dvd_pow _ (by omega)
+  obtain ⟨z,hz⟩:=h2.trans ft.zd
+  have hu:u=2*z:=by
+   apply mul_left_cancel₀ (show (2:ℤ)^l≠0 by positivity)
+   rw[ord,hz]
+   linear_combination k-r+w
+  have hd0:=ft.lo
+  have hD:0<=D:=by omega
+  have plus:=mul_nonneg hd (mul_nonneg (show (0:ℤ)<=2^l by positivity) hD)
+  unfold EdgeRate70.due EdgeRate70.value
+  rw[raw.low,raw.three]
+  have no:=raw.noG
+  rw[if_neg (by omega : ¬ 0<s.secondNumerator)]
+  have credit:=mul_nonneg hc bonus.cn
+  have extra:=mul_nonneg hx (ft.zn.trans bonus.cov)
+  linear_combination mul_nonneg hpn pos+plus+credit+extra-q.k*k-q.r*r-q.e*e-q.g*no-wc*w
+ have ss:=raw.normalize pr
+ have cop:0<s.secondNumerator  ->  s.secondDenominator=0:=by
+  intro h
+  exact pr.coprime_second.resolve_left (by omega)
+ have so:=raw.so pr 0 (by cases kind <;>decide) (by simp)
+ have cc:0<=kind.lowAllowance:=by cases kind <;>decide
+ have fs:=uAW6 (j:=j) (l:=l) (by omega) (by omega) (b:=0) (u:=u) (n:=n) ss ⟨le_rfl,cc⟩
+   (by clear * - so raw; have :=raw.three; omega) ft.gd ft.zd
+   pr.second_numerator_nonneg pr.second_denominator_nonneg cop pr.first_denominator_nonneg
+   (by clear * - ord;omega) ft.lo
+ obtain ⟨fr,ns,sh⟩:=fs (by
+   intro gp cg lf
+   have hn:=near gp cg (by clear * - lf;omega)
+   unfold TerminalPointNumbers.logSecond at hn
+   clear * - hn
+   omega)
+ have adj:0<=dt-dt%2:=by have :=raw.pos;omega
+ have pole9:dt%2=0 \/ (dt%2=1 /\ (0:ℤ)=0 /\ 3<=s.leading-4*dt+2*(dt%2) /\
+    2-kind.lowAllowance<=2*s.terminalDenominator+s.finalSource-3*dt+dt%2 /\
+    2+s.finalSource-2*kind.lowAllowance<=2*s.terminalDenominator+s.finalSource-3*dt+dt%2):=by
+   have ha:=raw.a
+   have hb:=raw.b
+   have hf:=pr.first_factor
+   have hs:=pr.first_source_simple
+   have he:=pr.second_factor
+   have hy:=pr.second_source_simple
+   have hd:=pr.D_eq
+   have hc:=pr.cross_polynomial_nonneg
+   have hi:kind.lowAllowance<=1:=by cases kind <;>decide
+   clear * - ha hb hf hs he hy hd hc hi cc
+   omega
+ have h:=cost (uATF fj hl fr ns sh bonus) local9 (dt%2) pole9 (fund+8*(dt-dt%2)) (by omega)
+    (by clear * - adj floor; omega) (by
+     intro gz
+     have wi:=fr.cases
+     have rn:=fr.st.rn
+     have dp:=raw.pos
+     have pc:=poleCredit rfl (by clear * - dp;omega)
+     have lead:=raw.a
+     have se:=pr.second_source_simple
+     rcases wi with lowcase|highcase
+     .have wmax:=lowcase.2.1
+      clear * - wmax cc dp pos pc lead se rn
+      omega
+     .have gp:=highcase.1;clear * - gp gz;omega)
+ have extra:=mul_nonneg (sub_nonneg.mpr hp) adj
+ rw[raw.three]
+ unfold EdgeRate70.value at h ⊢
+ unfold EdgeRate70.due
+ linear_combination h+extra
+set_option maxHeartbeats 750000 in
+theorem edgePayW78 (data:A.TerminalData B r) (input:NativeInputs A r)
+    (cut pole T₀:K[X]) (hs:um0 data cut pole T₀)
+    (j l:ℕ) (rate:EdgeRate70) (price wc:ℤ) (paid:rate.GoodW78 price wc ((2:ℤ)^l)) (hl:2<=l) (hj:l+2=j) (J e:K[X]) (Jn:J≠0) (en:e≠0)
+    (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
+    (f:EL) (df:rationalDerivative f≠0) (hf:rho data=f^((2:ℕ)^l)) (x:L) {c ex:ℤ}
+    (bonus:EdgeBonus70 ((2:ℤ)^l) (ord x (ext (planeMap (A.secondG B))))
+     (ord x (ext (planeMap B.den))) (ord x f) (ord x (f+1)) (ord x (rationalDerivative f/f)) c ex) :
+    let g:=ord x (ext (planeMap (A.secondG B)))
+    let y:=ord x (ext (A.terminalY B))
+    rate.due (ord x (ext (planeMap cut))) (ord x (ext (planeMap pole))) <=
+    rate.value (ucY D x) (udQ D x)
+      (ord x (ext A.terminalK)) (2*ord x (ext (A.terminalD B))+y) y
+      g c ex
+      ((2:ℤ)^l*ord x (rationalDerivative f/f))+price*(uhB D cut pole x:ℤ)+wc*(g-ord x (ext R)+ord x (ext (planeMap cut))):=by
+ obtain ⟨kind,site⟩:=ujT D input.cap x
+ obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
+  input.Tn input.norm input.width input.cap input.primitive x site
+ obtain ⟨_,ai,av⟩:=site.site_values
+ have ft:=flex_frame true data input j l (by omega) (by omega) (fun _ => by omega) J e Jn en gPow dPow f df hf x
+ have node:=u26 data input x
+ rw[ai,av] at ft node
+ dsimp only
+ rw[ai,av]
+ have sh:=uAB1 data input x
+ have floor:=data.u7y input.p2 input.q2 input.r2 cut pole x site pr
+ have val:=edgePointW78 (j:=j) (l:=l) (b:=uem D x) (u:=ord x f)
+  (n:=ord x (f+1)) (D:=ord x (rationalDerivative f/f)) rate price wc paid hl pr (hs x m kind site pr) (Int.natCast_nonneg _) floor
+  (by
+   intro hc ht
+   rw[ucj] at hc ht
+   exact uct.income data input.bn input.qn input.p2 input.q2 input.r2 cut pole site pr
+     (by exact_mod_cast hc) (by exact_mod_cast ht))
+  (poleCredit76 data input cut pole x site pr) hj
+  ft bonus node sh (uAVk data x df hf pr)
+ dsimp only[NativeAlphaData.TerminalData.pointNumbers] at val
+ exact val
 set_option maxHeartbeats 600000 in
 theorem uCAI (data:A.TerminalData B r) (input:NativeInputs A r)
     (cut pole T₀:K[X]) (hs:um0 data cut pole T₀)
@@ -944,6 +1200,149 @@ theorem uCAI (data:A.TerminalData B r) (input:NativeInputs A r)
  have val:=uCAN (j:=j) (l:=l) (b:=uem D x) (u:=ord x f)
   (n:=ord x (f+1)) (D:=ord x (rationalDerivative f/f)) rate paid hl pr (hs x m kind site pr) hj
   ft bonus node sh (uAVk data x df hf pr)
+ dsimp only[NativeAlphaData.TerminalData.pointNumbers] at val
+ exact val
+namespace ueU
+def GoodLow9B (a:ueU) (cb p:ℤ) (j l:ℕ) : Prop :=
+ 0<=a.d /\ 0<=p /\ 4*p<=a.r+a.w /\
+ ∀ {i b v k r e w g u z y n D:ℤ},
+  Frame j l i b v k r e w g u z y n D ->
+  (g=0 -> (i=1 \/ v=1) -> e=0) ->
+  (g=0 -> r=1 -> w=1 -> k<=1) ->
+  ∀ cash:ℤ, 0<=cash -> 8*k-4*w-34-31*i<=cash ->
+  (2<=k -> r=0 -> w=0 -> g=0 -> i=0 -> v=0 -> max 4 (20*k-43)<=cash) ->
+  (6<=k -> r=0 -> w=1 -> g=0 -> i=1 -> 20*k-54<=cash) ->
+  0<=a.value k r e w g i v ((2:ℤ)^l*D)+cb*b+p*cash
+end ueU
+theorem lowPoint9B {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j l:ℕ} (q:ueU) (cb p:ℤ) (rate:q.GoodLow9B cb p j l) (hl:1<=l) {db dp dt b u n D:ℤ}
+  (pr:TerminalPointRows kind s) (bz:kind=.zero -> b=0) (mv:ukf db dp dt kind s)
+  {cash:ℤ} (pos:0<=cash)
+  (floor:8*(s.determinantRoot-2*db-dp)-4*(s.secondNumerator-s.firstDirection+db)-34-31*kind.lowAllowance<=cash)
+  (credit:db=0 -> dp=0 -> uct.Meter kind s cash /\ Rare75 kind s cash)
+  (poleCredit:db=0 -> 0<dp ->
+    40*(s.determinantRoot-dp)-20*(s.secondNumerator-s.firstDirection)+
+      5*s.leading+5*s.finalSource-4*dp-28-7*kind.lowAllowance<=cash)
+  (fj:l+3<=j) (ft:Frame j l kind.lowAllowance b kind.threeCredit s.determinantRoot
+    (2*s.terminalDenominator+s.finalSource) s.finalSource (s.secondNumerator-s.firstDirection)
+    s.secondNumerator s.leading s.secondDenominator u n D)
+  (node:s.secondNumerator=0 -> (kind.lowAllowance=1 \/ kind.threeCredit=1) -> s.finalSource=0)
+  (sharp:s.secondNumerator=0 -> 2*s.terminalDenominator+s.finalSource=1 ->
+    s.secondNumerator-s.firstDirection=1 -> s.determinantRoot<=1)
+  (near:0<s.secondNumerator -> s.crossPolynomial<s.secondNumerator ->
+    0<s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
+      (2*s.terminalDenominator+s.finalSource) ->
+    u=0 /\ n-n%2<=D /\ min (s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
+      (2*s.terminalDenominator+s.finalSource)) s.logSecond<=(2:ℤ)^l*n) :
+  q.due db dp<=q.value s.determinantRoot (2*s.terminalDenominator+s.finalSource)
+  s.finalSource (s.secondNumerator-s.firstDirection) s.secondNumerator kind.lowAllowance
+  kind.threeCredit ((2:ℤ)^l*D)+cb*b+p*(cash+2*dp):=by
+ have ord:=ft.ord
+ obtain ⟨hd,hp0,hp,cost⟩:=rate
+ rcases mv with ⟨rfl,rfl,_⟩|⟨rfl,_,raw⟩|⟨rfl,rfl,B,m,raw⟩
+ .simpa only[ueU.due,mul_zero,add_zero] using cost ft node sharp cash pos (by simpa using floor) (meter75 pr (credit rfl rfl).1 (credit rfl rfl).2) (lowMeter9 pr (credit rfl rfl).1)
+ .obtain ⟨k,r,w,e⟩:=raw.paid pr
+  have h2:(2:ℤ)*2^l∣2^j:=by
+   rw[mul_comm,<-pow_succ];exact pow_dvd_pow _ (by omega)
+  obtain ⟨z,hz⟩:=h2.trans ft.zd
+  have hu:u=2*z:=by
+   apply mul_left_cancel₀ (show (2:ℤ)^l≠0 by positivity)
+   rw[ord,hz]
+   linear_combination k-r+w
+  have hd0:=ft.lo
+  have hD:0<=D:=by omega
+  have plus:=mul_nonneg hd (mul_nonneg (show (0:ℤ)<=2^l by positivity) hD)
+  have hb0:b=0:=by
+   have h1:=ft.st.bn
+   have h2:=ft.st.bi
+   rw[raw.low] at h2
+   omega
+  unfold ueU.due ueU.value
+  rw[raw.low,raw.three,hb0]
+  have no:=raw.noG
+  rw[if_neg (by omega : ¬ 0<s.secondNumerator)]
+  have pos2 : 0 <= cash+2*s.leading := by have := pr.leading_nonneg; omega
+  linear_combination mul_nonneg hp0 pos2+plus-q.k*k-q.r*r-q.w*w-q.e*e-q.g*no
+ have ss:=raw.normalize pr
+ have cop:0<s.secondNumerator -> s.secondDenominator=0:=by
+  intro h
+  exact pr.coprime_second.resolve_left (by omega)
+ have so:=raw.so pr b ft.st.bi bz
+ have fs:=uAW6 (j:=j) (l:=l) (by omega) (by omega) (b:=b) (u:=u) (n:=n) ss ⟨ft.st.bn,ft.st.bi⟩
+   (by clear * - so raw; have :=raw.three; omega) ft.gd ft.zd
+   pr.second_numerator_nonneg pr.second_denominator_nonneg cop pr.first_denominator_nonneg
+   (by clear * - ord;omega) ft.lo
+ obtain ⟨fr,ns,sh⟩:=fs (by
+   intro gp cg lf
+   have hn:=near gp cg (by clear * - lf;omega)
+   unfold TerminalPointNumbers.logSecond at hn
+   clear * - hn
+   omega)
+ have adj:0<=dt-dt%2:=by have :=raw.pos;omega
+ have dtp:=raw.pos
+ have bonus (hk:2<=s.determinantRoot-2*dt)
+    (_hr:2*s.terminalDenominator+s.finalSource-3*dt+dt%2=0)
+    (hw:s.secondNumerator-s.firstDirection-dt+dt%2=0)
+    (_hg:s.secondNumerator=0) (hi:kind.lowAllowance=0) (_hv:(0:ℤ)=0) :
+    max 4 (20*(s.determinantRoot-2*dt)-43)<=cash+2*(2*dt)+4*(dt-dt%2):=by
+  have pc:=poleCredit rfl (by clear * - dtp; omega)
+  have lead:=raw.a
+  have source:=pr.second_source_simple
+  apply max_le <;> clear * - pc lead source hk hw hi dtp <;> omega
+ have low9 (hk:6<=s.determinantRoot-2*dt)
+    (_hr:2*s.terminalDenominator+s.finalSource-3*dt+dt%2=0)
+    (hw:s.secondNumerator-s.firstDirection-dt+dt%2=1)
+    (_hg:s.secondNumerator=0) (hi:kind.lowAllowance=1) :
+    20*(s.determinantRoot-2*dt)-54<=cash+2*(2*dt)+4*(dt-dt%2):=by
+  have pc:=poleCredit rfl (by clear * - dtp; omega)
+  have lead:=raw.a
+  have source:=pr.second_source_simple
+  clear * - pc lead source hk hw hi dtp
+  omega
+ have h:=cost fr ns sh (cash+2*(2*dt)+4*(dt-dt%2))
+   (by omega) (by clear * - floor dtp; omega) bonus low9
+ have extra:=mul_nonneg (sub_nonneg.mpr hp) adj
+ rw[raw.three]
+ unfold ueU.value at h ⊢
+ unfold ueU.due
+ linear_combination h+extra
+set_option maxHeartbeats 600000 in
+theorem lowSum9B (data:A.TerminalData B r) (input:NativeInputs A r)
+    (cut pole T₀:K[X]) (hs:um0 data cut pole T₀)
+    (j l:ℕ) (rate:ueU) (cb price:ℤ) (paid:rate.GoodLow9B cb price j l) (hl:1<=l) (hj:l+3<=j) (J e:K[X]) (Jn:J≠0) (en:e≠0)
+    (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
+    (f:EL) (df:rationalDerivative f≠0) (hf:rho data=f^((2:ℕ)^l)) (x:L) :
+    let g:=ord x (ext (planeMap (A.secondG B)))
+    let y:=ord x (ext (A.terminalY B))
+    rate.due (ord x (ext (planeMap cut))) (ord x (ext (planeMap pole))) <=
+    rate.value (ord x (ext A.terminalK)) (2*ord x (ext (A.terminalD B))+y) y
+      (g-ord x (ext R)) g (ucY D x) (udQ D x)
+      ((2:ℤ)^l*ord x (rationalDerivative f/f))+cb*uem D x+price*((uhB D cut pole x:ℤ)+2*ord x (ext (planeMap pole))):=by
+ obtain ⟨kind,site⟩:=ujT D input.cap x
+ obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
+  input.Tn input.norm input.width input.cap input.primitive x site
+ obtain ⟨_,ai,av⟩:=site.site_values
+ have ft:=at_frame data input j l (by clear * - hj;omega) (.inl hj) J e Jn en gPow dPow f df hf x
+ have node:=u26 data input x
+ rw[ai,av] at ft node
+ dsimp only
+ rw[ai,av]
+ have sh:=uAB1 data input x
+ have floor:=data.u7y input.p2 input.q2 input.r2 cut pole x site pr
+ have bz:kind=.zero -> uem D x=0:=by
+  intro eq
+  have st:TerminalSiteAt D x .zero:=eq ▸ site
+  exact up1 st
+ have val:=lowPoint9B (j:=j) (l:=l) (b:=uem D x) (u:=ord x f)
+  (n:=ord x (f+1)) (D:=ord x (rationalDerivative f/f)) rate cb price paid hl pr bz (hs x m kind site pr) (Int.natCast_nonneg _) floor
+  (by
+   intro hc ht
+   rw[ucj] at hc ht
+   constructor
+   .exact uct.income data input.bn input.qn input.p2 input.q2 input.r2 cut pole site pr
+     (by exact_mod_cast hc) (by exact_mod_cast ht)
+   .exact rare75 data input cut pole site pr (by exact_mod_cast hc) (by exact_mod_cast ht))
+  (poleCredit76 data input cut pole x site pr) hj
+  ft node sh (uAVk data x df hf pr)
  dsimp only[NativeAlphaData.TerminalData.pointNumbers] at val
  exact val
 end

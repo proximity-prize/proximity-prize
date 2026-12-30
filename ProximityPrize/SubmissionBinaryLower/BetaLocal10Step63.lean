@@ -29,7 +29,7 @@ private theorem uAB0 {k l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem c10_0_u9 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0) (early:EarlyInfo68 l a ρ τ y t φ):
- 441041*(a%2)<=433570*(8*a+20*ρ-8*τ)+714413*H-182973*a+289316*y-854865*τ+895423*max 0 (τ-4)+431235*φ+8990289:=by
+ 441041*(a%2)<=434178*(8*a+20*ρ-8*τ)+709918*H-183342*a+316038*y-857075*τ+868702*max 0 (τ-4)+440674*φ+8990289:=by
  have e76:τ=4→a=0->H= -1->ρ=1->y=1→t=0->2<=φ:=by
   intro rfl rfl rfl rfl rfl rfl
   have e:=early.law (by unfold uiu ufA;omega)
@@ -45,6 +45,7 @@ theorem c10_0_u9 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  . rw[de0];obtain ⟨z,hz⟩:2∣ρ-1:=by clear * - de0;lia
    have rr:ρ=2*z+1:=by lia
    clear hz;subst ρ;have ea:a=τ-5*z-4:=by clear * - de0;lia
+   have fee:=uAB0 s j dv d mh (by clear * - hy;split_ifs at hy<;>omega) (by clear * - hy;split_ifs at hy<;>omega) pl
    subst a;lia
  by_cases de1:8*a+20*ρ-8*τ= -8
  . rw[de1];obtain ⟨z,hz⟩:2∣ρ:=by clear * - de1;lia
@@ -54,7 +55,7 @@ theorem c10_0_u9 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - big ha ht mh hy pol pl; lia
 theorem c10_1_u9 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0):
- 441041*(a%2)<=433570*(8*a+20*ρ-8*τ)+714413*H-182973*a+289316*y-854865*τ+895423*(if τ=8 then τ else max 0 (τ-4))+431235*φ+4494195+242886*i:=by
+ 441041*(a%2)<=434178*(8*a+20*ρ-8*τ)+709918*H-183342*a+316038*y-857075*τ+868702*(if τ=8 then τ else max 0 (τ-4))+440674*φ+4494195+242886*i:=by
  have fee76:=uAB0 s jl dv (by have:=(s.o rfl).1;omega) (s.low (by decide)) (by have:=s.node (by decide);split_ifs at this<;>omega) (by have:=s.node (by decide);split_ifs at this<;>omega) ((s.fl (by omega)).pair68 (by omega)).1
  have j:=jl;have jl:l<=2:=by rw [j];decide
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
@@ -70,7 +71,7 @@ theorem c10_1_u9 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    obtain ⟨z,hz⟩:2∣ρ:=by clear * - de1;lia
    subst ρ;have ea:a=4-5*z-1:=by clear * - de1;lia
    subst a;clear * - hn hp ha tt hh pl par hy;lia
- suffices aux:441041*(a%2)<=433570*(8*a+20*ρ-8*τ)+714413*H-182973*a+289316*y-854865*τ+895423*(if τ=8 then τ else max 0 (τ-4))+431235*φ+4494195 by lia
+ suffices aux:441041*(a%2)<=434178*(8*a+20*ρ-8*τ)+709918*H-183342*a+316038*y-857075*τ+868702*(if τ=8 then τ else max 0 (τ-4))+440674*φ+4494195 by lia
  by_cases de1:8*a+20*ρ-8*τ= -8
  . rw[de1]
    obtain ⟨hpos,hh⟩:=pos de1
@@ -115,7 +116,7 @@ theorem c10_1_u9 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  . rw[de3];obtain ⟨z,hz⟩:2∣ρ:=by clear * - de3;lia
    subst ρ;have ea:a=τ-5*z:=by clear * - de3;lia
    subst a
-   clear * - ha ht tt mh hy pol fa dv pl par
+   clear * - fee76 ha ht tt mh hy pol fa dv pl par
    by_cases zero70:τ=0
    .subst τ;lia
    by_cases few70:τ=4
@@ -141,7 +142,7 @@ theorem c10_1_u9 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
 set_option maxHeartbeats 3000000 in
 theorem c10_2_u9 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0) (early:EarlyInfo68 l a ρ τ y t φ):
- 441041*(a%2)<=433570*(8*a+20*ρ-8*τ)+714413*H-182973*a+289316*y-854865*τ+895423*(if τ=8 then τ else max 0 (τ-4))+431235*φ+242886*i:=by
+ 441041*(a%2)<=434178*(8*a+20*ρ-8*τ)+709918*H-183342*a+316038*y-857075*τ+868702*(if τ=8 then τ else max 0 (τ-4))+440674*φ+242886*i:=by
  have e76:τ=4→a=2->H= 3->ρ=1->y=1→t=3->3<=φ:=by
   intro rfl rfl rfl rfl rfl rfl
   have e:=early.law (by unfold uiu ufA;omega)
@@ -214,7 +215,7 @@ theorem c10_2_u9 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    .clear * - ha hn mh dl fp sharp yh eb h1 h2; lia
 theorem c10_3_u9 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0):
- 441041*(a%2)<=433570*(8*a+20*ρ-8*τ)+714413*H-182973*a+289316*y-854865*τ+895423*max 0 (τ-4)+431235*φ-4447079:=by
+ 441041*(a%2)<=434178*(8*a+20*ρ-8*τ)+709918*H-183342*a+316038*y-857075*τ+868702*max 0 (τ-4)+440674*φ-4447079:=by
  have j:=jl;have jl:l<=2:=by rw [j];decide
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨d,sim,tr⟩:=s.tri rfl;have hy:=s.node (by decide)
@@ -225,7 +226,7 @@ theorem c10_3_u9 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  lia
 theorem c10_4_u9 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0):
- 441041*(a%2)<=433570*(8*a+20*ρ-8*τ)+714413*H-182973*a+289316*y-854865*τ+895423*(if τ=8 then τ else max 0 (τ-4))+431235*φ:=by
+ 441041*(a%2)<=434178*(8*a+20*ρ-8*τ)+709918*H-183342*a+316038*y-857075*τ+868702*(if τ=8 then τ else max 0 (τ-4))+440674*φ:=by
  have j:=jl;have jl:l<=2:=by rw [j];decide
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
@@ -288,7 +289,7 @@ theorem c10_4_u9 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have h20:20<=8*a+20*ρ-8*τ:=by clear * - big eq;lia
  clear * - h20 ha ht mh yl yh yu pol pl exterior dv; lia
 theorem cert10_u9 {h:ℤ} {l:ℕ} (level:h=4) (jl:l=0):
- uik9 ⟨433570,714413,-182973,289316,-854865,895423,431235⟩ un9 h l:=by
+ uik9 ⟨434178,709918,-183342,316038,-857075,868702,440674⟩ un9 h l:=by
  intro k a H ρ τ y t φ i m row dv early
  have hi:=row.nn
  have hm:=row.mn
@@ -303,7 +304,7 @@ theorem cert10_u9 {h:ℤ} {l:ℕ} (level:h=4) (jl:l=0):
  .have c:=c10_4_u9 row dw jl;have scale:=mul_le_mul_of_nonneg_left c (by decide:(0:ℤ)<=1);simp[un9,Rate.pen,Rate.node,Mix.eval];unfold ucQ at *;omega
 theorem c10_0_uR {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0):
- 441041*(a%2)<=433888*(8*a+20*ρ-8*τ)+733521*H-204625*a+300674*y-810628*τ+916182*max 0 (τ-4)+414975*φ+8990289:=by
+ 441041*(a%2)<=434478*(8*a+20*ρ-8*τ)+731161*H-206985*a+298314*y-812988*τ+913822*max 0 (τ-4)+412615*φ+8990289:=by
  have j:=jl;have jl:l<=2:=by rw [j];decide
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide);obtain ⟨d,pol⟩:=s.z rfl;have hy:=s.node (by decide)
@@ -323,7 +324,7 @@ theorem c10_0_uR {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - big ha ht mh hy pol pl; lia
 theorem c10_1_uR {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0) (early:EarlyInfo68 l a ρ τ y t φ):
- 441041*(a%2)<=433888*(8*a+20*ρ-8*τ)+733521*H-204625*a+300674*y-810628*τ+916182*(if τ=8 then τ else max 0 (τ-4))+414975*φ+4494195:=by
+ 441041*(a%2)<=434478*(8*a+20*ρ-8*τ)+731161*H-206985*a+298314*y-812988*τ+913822*(if τ=8 then τ else max 0 (τ-4))+412615*φ+4494195:=by
  have e76:τ=4→a=3->H= 4->ρ=0->y=1→t=4->3<=φ:=by
   intro rfl rfl rfl rfl rfl rfl
   have e:=early.law (by unfold uiu ufA;omega)
@@ -343,7 +344,7 @@ theorem c10_1_uR {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    obtain ⟨z,hz⟩:2∣ρ:=by clear * - de1;lia
    subst ρ;have ea:a=4-5*z-1:=by clear * - de1;lia
    subst a;clear * - hn hp ha tt hh pl par hy e76;by_cases z76:z=0 <;> lia
- suffices aux:441041*(a%2)<=433888*(8*a+20*ρ-8*τ)+733521*H-204625*a+300674*y-810628*τ+916182*(if τ=8 then τ else max 0 (τ-4))+414975*φ+4494195 by lia
+ suffices aux:441041*(a%2)<=434478*(8*a+20*ρ-8*τ)+731161*H-206985*a+298314*y-812988*τ+913822*(if τ=8 then τ else max 0 (τ-4))+412615*φ+4494195 by lia
  by_cases de1:8*a+20*ρ-8*τ= -8
  . rw[de1]
    obtain ⟨hpos,hh⟩:=pos de1
@@ -414,7 +415,7 @@ theorem c10_1_uR {l:ℕ} {a H ρ τ y t φ i m:ℤ}
 set_option maxHeartbeats 3000000 in
 theorem c10_2_uR {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0):
- 441041*(a%2)<=433888*(8*a+20*ρ-8*τ)+733521*H-204625*a+300674*y-810628*τ+916182*(if τ=8 then τ else max 0 (τ-4))+414975*φ:=by
+ 441041*(a%2)<=434478*(8*a+20*ρ-8*τ)+731161*H-206985*a+298314*y-812988*τ+913822*(if τ=8 then τ else max 0 (τ-4))+412615*φ:=by
  have ha:=s.ha
  have ht:=s.ht
  have hn:=s.nn
@@ -482,7 +483,7 @@ theorem c10_2_uR {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    .clear * - ha hn mh dl fp sharp yh eb h1 h2; lia
 theorem c10_3_uR {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0):
- 441041*(a%2)<=433888*(8*a+20*ρ-8*τ)+733521*H-204625*a+300674*y-810628*τ+916182*max 0 (τ-4)+414975*φ-4447079:=by
+ 441041*(a%2)<=434478*(8*a+20*ρ-8*τ)+731161*H-206985*a+298314*y-812988*τ+913822*max 0 (τ-4)+412615*φ-4447079:=by
  have j:=jl;have jl:l<=2:=by rw [j];decide
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨d,sim,tr⟩:=s.tri rfl;have hy:=s.node (by decide)
@@ -492,7 +493,7 @@ theorem c10_3_uR {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  lia
 theorem c10_4_uR {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0):
- 441041*(a%2)<=433888*(8*a+20*ρ-8*τ)+733521*H-204625*a+300674*y-810628*τ+916182*(if τ=8 then τ else max 0 (τ-4))+414975*φ:=by
+ 441041*(a%2)<=434478*(8*a+20*ρ-8*τ)+731161*H-206985*a+298314*y-812988*τ+913822*(if τ=8 then τ else max 0 (τ-4))+412615*φ:=by
  have j:=jl;have jl:l<=2:=by rw [j];decide
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
@@ -555,7 +556,7 @@ theorem c10_4_uR {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have h20:20<=8*a+20*ρ-8*τ:=by clear * - big eq;lia
  clear * - h20 ha ht mh yl yh yu pol pl exterior dv; lia
 theorem cert10_uR {h:ℤ} {l:ℕ} (level:h=4) (jl:l=0):
- uik9 ⟨433888,733521,-204625,300674,-810628,916182,414975⟩ upR h l:=by
+ uik9 ⟨434478,731161,-206985,298314,-812988,913822,412615⟩ upR h l:=by
  intro k a H ρ τ y t φ i m row dv early
  have hi:=row.nn
  have hm:=row.mn
@@ -593,7 +594,7 @@ set_option maxRecDepth 6500
 set_option maxHeartbeats 3800000
 theorem c9a_0_u9 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0) (early:EarlyInfo68 l a ρ τ y t φ):
- 441041*(a%2)<=440400*(8*a+20*ρ-8*τ)+779232*H-302432*a+245275*y-800253*τ+753847*max 0 (τ-4)+544095*φ+8990289:=by
+ 441041*(a%2)<=440351*(8*a+20*ρ-8*τ)+779734*H-302542*a+246202*y-807686*τ+746413*max 0 (τ-4)+551529*φ+8990289:=by
  have e76:τ=4→a=0->H= -1->ρ=1->y=1→t=0->2<=φ:=by
   intro rfl rfl rfl rfl rfl rfl
   have e:=early.law (by unfold uiu ufA;omega)
@@ -620,7 +621,7 @@ theorem c9a_0_u9 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
 set_option maxHeartbeats 3000000 in
 theorem c9a_1_u9 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0):
- 441041*(a%2)<=440400*(8*a+20*ρ-8*τ)+779232*H-302432*a+245275*y-800253*τ+753847*(if τ=8 then τ else max 0 (τ-4))+544095*φ+4494195+242886*i:=by
+ 441041*(a%2)<=440351*(8*a+20*ρ-8*τ)+779734*H-302542*a+246202*y-807686*τ+746413*(if τ=8 then τ else max 0 (τ-4))+551529*φ+4494195+242886*i:=by
  have ha:=s.ha
  have ht:=s.ht
  have hn:=s.nn
@@ -738,7 +739,7 @@ theorem c9a_1_u9 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
 set_option maxHeartbeats 3000000 in
 theorem c9a_2_u9 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0):
- 441041*(a%2)<=440400*(8*a+20*ρ-8*τ)+779232*H-302432*a+245275*y-800253*τ+753847*(if τ=8 then τ else max 0 (τ-4))+544095*φ+242886*i:=by
+ 441041*(a%2)<=440351*(8*a+20*ρ-8*τ)+779734*H-302542*a+246202*y-807686*τ+746413*(if τ=8 then τ else max 0 (τ-4))+551529*φ+242886*i:=by
  have ha:=s.ha
  have ht:=s.ht
  have hn:=s.nn
@@ -774,7 +775,13 @@ theorem c9a_2_u9 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
       .clear * - dv dl hy h2 h3 h4 h5;lia
       .clear * - hn mh dl hy sharp fee yh eb ez h3 h4 h5; lia
      .by_cases h5:τ/4<= 1
-      .clear * - ha dv hn mh pl hy eb h0 h2 h4 h5; lia
+      .clear * - ha tt dv hn mh pl hy eb h2 h4 h5
+       have h4τ:τ=4:=by omega
+       subst τ;simp at hy;subst y
+       by_cases az:a=0
+       .have hh:1<=H:=by omega
+        omega
+       omega
       .clear * - ha hn mh dl sharp fee yh eb h0 h4 h5; lia
     .by_cases h4:τ/4<= 1
      .by_cases h5:(a+y+ρ-2*τ)/2<= -2
@@ -811,7 +818,7 @@ theorem c9a_2_u9 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
 set_option maxHeartbeats 3000000 in
 theorem c9a_3_u9 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0):
- 441041*(a%2)<=440400*(8*a+20*ρ-8*τ)+779232*H-302432*a+245275*y-800253*τ+753847*max 0 (τ-4)+544095*φ-4447079:=by
+ 441041*(a%2)<=440351*(8*a+20*ρ-8*τ)+779734*H-302542*a+246202*y-807686*τ+746413*max 0 (τ-4)+551529*φ-4447079:=by
  have ha:=s.ha
  have ht:=s.ht
  have hn:=s.nn
@@ -846,7 +853,7 @@ theorem c9a_3_u9 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
 set_option maxHeartbeats 3000000 in
 theorem c9a_4_u9 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0):
- 441041*(a%2)<=440400*(8*a+20*ρ-8*τ)+779232*H-302432*a+245275*y-800253*τ+753847*(if τ=8 then τ else max 0 (τ-4))+544095*φ:=by
+ 441041*(a%2)<=440351*(8*a+20*ρ-8*τ)+779734*H-302542*a+246202*y-807686*τ+746413*(if τ=8 then τ else max 0 (τ-4))+551529*φ:=by
  have ha:=s.ha
  have ht:=s.ht
  have hn:=s.nn
@@ -1005,7 +1012,7 @@ theorem c9a_4_u9 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
          .clear * - dv mh fp yh ez h2 h6 h7 h8; lia
    .clear * - mh dl fp yl yh exterior ez h1 h2; lia
 theorem cert9a_u9 {h:ℤ} {l:ℕ} (level:h=4) (jl:l=0):
- uik9 ⟨440400,779232,-302432,245275,-800253,753847,544095⟩ un9 h l:=by
+ uik9 ⟨440351,779734,-302542,246202,-807686,746413,551529⟩ un9 h l:=by
  intro k a H ρ τ y t φ i m row dv early
  have hi:=row.nn
  have hm:=row.mn
@@ -1021,7 +1028,7 @@ theorem cert9a_u9 {h:ℤ} {l:ℕ} (level:h=4) (jl:l=0):
 set_option maxHeartbeats 3800000
 theorem c9a_0_uR {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0):
- 441041*(a%2)<=439371*(8*a+20*ρ-8*τ)+786635*H-301603*a+243718*y-766805*τ+760937*max 0 (τ-4)+560415*φ+8990289:=by
+ 441041*(a%2)<=439836*(8*a+20*ρ-8*τ)+783322*H-302010*a+244463*y-770118*τ+757624*max 0 (τ-4)+557102*φ+8990289:=by
  have j:=jl;have jl:l<=2:=by rw [j];decide
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide);obtain ⟨d,pol⟩:=s.z rfl;have hy:=s.node (by decide)
@@ -1043,7 +1050,7 @@ theorem c9a_0_uR {l:ℕ} {a H ρ τ y t φ i m:ℤ}
 set_option maxHeartbeats 3000000 in
 theorem c9a_1_uR {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0) (early:EarlyInfo68 l a ρ τ y t φ):
- 441041*(a%2)<=439371*(8*a+20*ρ-8*τ)+786635*H-301603*a+243718*y-766805*τ+760937*(if τ=8 then τ else max 0 (τ-4))+560415*φ+4494195:=by
+ 441041*(a%2)<=439836*(8*a+20*ρ-8*τ)+783322*H-302010*a+244463*y-770118*τ+757624*(if τ=8 then τ else max 0 (τ-4))+557102*φ+4494195:=by
  have e76:τ=4→a=3->H= 4->ρ=0->y=1→t=4->3<=φ:=by
   intro rfl rfl rfl rfl rfl rfl
   have e:=early.law (by unfold uiu ufA;omega)
@@ -1169,7 +1176,7 @@ theorem c9a_1_uR {l:ℕ} {a H ρ τ y t φ i m:ℤ}
 set_option maxHeartbeats 3000000 in
 theorem c9a_2_uR {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0):
- 441041*(a%2)<=439371*(8*a+20*ρ-8*τ)+786635*H-301603*a+243718*y-766805*τ+760937*(if τ=8 then τ else max 0 (τ-4))+560415*φ:=by
+ 441041*(a%2)<=439836*(8*a+20*ρ-8*τ)+783322*H-302010*a+244463*y-770118*τ+757624*(if τ=8 then τ else max 0 (τ-4))+557102*φ:=by
  have ha:=s.ha
  have ht:=s.ht
  have hn:=s.nn
@@ -1242,7 +1249,7 @@ theorem c9a_2_uR {l:ℕ} {a H ρ τ y t φ i m:ℤ}
 set_option maxHeartbeats 3000000 in
 theorem c9a_3_uR {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0):
- 441041*(a%2)<=439371*(8*a+20*ρ-8*τ)+786635*H-301603*a+243718*y-766805*τ+760937*max 0 (τ-4)+560415*φ-4447079:=by
+ 441041*(a%2)<=439836*(8*a+20*ρ-8*τ)+783322*H-302010*a+244463*y-770118*τ+757624*max 0 (τ-4)+557102*φ-4447079:=by
  have ha:=s.ha
  have ht:=s.ht
  have hn:=s.nn
@@ -1277,7 +1284,7 @@ theorem c9a_3_uR {l:ℕ} {a H ρ τ y t φ i m:ℤ}
 set_option maxHeartbeats 3000000 in
 theorem c9a_4_uR {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0):
- 441041*(a%2)<=439371*(8*a+20*ρ-8*τ)+786635*H-301603*a+243718*y-766805*τ+760937*(if τ=8 then τ else max 0 (τ-4))+560415*φ:=by
+ 441041*(a%2)<=439836*(8*a+20*ρ-8*τ)+783322*H-302010*a+244463*y-770118*τ+757624*(if τ=8 then τ else max 0 (τ-4))+557102*φ:=by
  have ha:=s.ha
  have ht:=s.ht
  have hn:=s.nn
@@ -1436,7 +1443,7 @@ theorem c9a_4_uR {l:ℕ} {a H ρ τ y t φ i m:ℤ}
          .clear * - dv mh fp yh ez h2 h6 h7 h8; lia
    .clear * - mh dl fp yl yh exterior ez h1 h2; lia
 theorem cert9a_uR {h:ℤ} {l:ℕ} (level:h=4) (jl:l=0):
- uik9 ⟨439371,786635,-301603,243718,-766805,760937,560415⟩ upR h l:=by
+ uik9 ⟨439836,783322,-302010,244463,-770118,757624,557102⟩ upR h l:=by
  intro k a H ρ τ y t φ i m row dv early
  have hi:=row.nn
  have hm:=row.mn
@@ -1498,7 +1505,7 @@ private theorem usw {l k:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem uBWF {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:1<=l/\l<=2) (step:l=1):
- 441041*(a%2)<=448917*(8*a+20*ρ-8*τ)+633122*H-224458*a+336588*y-732090*τ+787376*max 0 (τ-4)+408448*φ+8990289:=by
+ 441041*(a%2)<=449373*(8*a+20*ρ-8*τ)+629696*H-224680*a+333162*y-735516*τ+783950*max 0 (τ-4)+405022*φ+8990289:=by
  have j:=jl;have jl:l<=2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide);obtain ⟨d,pol⟩:=s.z rfl;have hy:=s.node (by decide)
@@ -1526,7 +1533,7 @@ theorem uBWF {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - big ha ht mh hy pol pl; lia
 theorem uBWG {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:1<=l/\l<=2) (step:l=1) (early:EarlyInfo68 l a ρ τ y t φ):
- 441041*(a%2)<=448917*(8*a+20*ρ-8*τ)+633122*H-224458*a+336588*y-732090*τ+787376*(if τ=8 then τ else max 0 (τ-4))+408448*φ+4494195+242886*i:=by
+ 441041*(a%2)<=449373*(8*a+20*ρ-8*τ)+629696*H-224680*a+333162*y-735516*τ+783950*(if τ=8 then τ else max 0 (τ-4))+405022*φ+4494195+242886*i:=by
  have charge77:τ=4→a=3->H=4->ρ=0->y=1→t=4->4<=φ:=by
   intro rfl rfl rfl rfl rfl rfl
   have e:=early.law (by unfold uiu ufA;omega)
@@ -1581,7 +1588,7 @@ theorem uBWG {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - hn pay big ha ht mh hy pol pl; lia
 theorem uBWH {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:1<=l/\l<=2) (step:l=1):
- 441041*(a%2)<=448917*(8*a+20*ρ-8*τ)+633122*H-224458*a+336588*y-732090*τ+787376*(if τ=8 then τ else max 0 (τ-4))+408448*φ+242886*i:=by
+ 441041*(a%2)<=449373*(8*a+20*ρ-8*τ)+629696*H-224680*a+333162*y-735516*τ+783950*(if τ=8 then τ else max 0 (τ-4))+405022*φ+242886*i:=by
  have j:=jl;have jl:l<=2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨d,pol,pos,mi,tr,no4⟩:=s.d rfl;have hy:=s.node (by decide)
@@ -1668,7 +1675,7 @@ theorem uBWH {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  by_cases hp:τ=0 <;> lia
 theorem uBWI {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:1<=l/\l<=2) (step:l=1):
- 441041*(a%2)<=448917*(8*a+20*ρ-8*τ)+633122*H-224458*a+336588*y-732090*τ+787376*max 0 (τ-4)+408448*φ-4447079:=by
+ 441041*(a%2)<=449373*(8*a+20*ρ-8*τ)+629696*H-224680*a+333162*y-735516*τ+783950*max 0 (τ-4)+405022*φ-4447079:=by
  have j:=jl;have jl:l<=2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨d,sim,tr⟩:=s.tri rfl;have hy:=s.node (by decide)
@@ -1693,7 +1700,7 @@ theorem uBWI {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  rcases (show τ=12\/τ=16\/τ=20 by omega) with rfl|rfl|rfl <;> lia
 theorem uBWJ {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:1<=l/\l<=2) (step:l=1) (early:EarlyInfo68 l a ρ τ y t φ):
- 441041*(a%2)<=448917*(8*a+20*ρ-8*τ)+633122*H-224458*a+336588*y-732090*τ+787376*(if τ=8 then τ else max 0 (τ-4))+408448*φ:=by
+ 441041*(a%2)<=449373*(8*a+20*ρ-8*τ)+629696*H-224680*a+333162*y-735516*τ+783950*(if τ=8 then τ else max 0 (τ-4))+405022*φ:=by
  have e76:τ=4→a=4->H= 4->ρ=0->y=0→t=4->4<=φ:=by
   intro rfl rfl rfl rfl rfl rfl
   have e:=early.law (by unfold uiu ufA;omega)
@@ -1777,7 +1784,7 @@ theorem uBWJ {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have h8:8<=τ:=by lia
  lia
 theorem uBYP {h:ℤ} {l:ℕ} (level:h=4) (jl:1<=l/\l<=2) (step:l=1):
- uik9 ⟨448917,633122,-224458,336588,-732090,787376,408448⟩ un9 h l:=by
+ uik9 ⟨449373,629696,-224680,333162,-735516,783950,405022⟩ un9 h l:=by
  intro k a H ρ τ y t φ i m row dv early
  have hi:=row.nn
  have hm:=row.mn
@@ -1792,7 +1799,7 @@ theorem uBYP {h:ℤ} {l:ℕ} (level:h=4) (jl:1<=l/\l<=2) (step:l=1):
  .have c:=uBWJ row dw jl step early;have scale:=mul_le_mul_of_nonneg_left c (by decide:(0:ℤ)<=1);simp[un9,Rate.pen,Rate.node,Mix.eval];unfold ucQ at *;omega
 theorem uBWK {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:1<=l/\l<=2) (step:l=1):
- 441041*(a%2)<=442972*(8*a+20*ρ-8*τ)+677710*H-221486*a+329013*y-737956*τ+796789*max 0 (τ-4)+404224*φ+8990289:=by
+ 441041*(a%2)<=443428*(8*a+20*ρ-8*τ)+674284*H-221708*a+325587*y-741382*τ+795104*max 0 (τ-4)+407650*φ+8990289:=by
  have j:=jl;have jl:l<=2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide);obtain ⟨d,pol⟩:=s.z rfl;have hy:=s.node (by decide)
@@ -1820,7 +1827,7 @@ theorem uBWK {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - big ha ht mh hy pol pl; lia
 theorem uBWL {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:1<=l/\l<=2) (step:l=1) (early:EarlyInfo68 l a ρ τ y t φ):
- 441041*(a%2)<=442972*(8*a+20*ρ-8*τ)+677710*H-221486*a+329013*y-737956*τ+796789*(if τ=8 then τ else max 0 (τ-4))+404224*φ+4494195+0*i:=by
+ 441041*(a%2)<=443428*(8*a+20*ρ-8*τ)+674284*H-221708*a+325587*y-741382*τ+795104*(if τ=8 then τ else max 0 (τ-4))+407650*φ+4494195+0*i:=by
  have e76:τ=4→a=3->H= 4->ρ=0->y=1→t=4->4<=φ:=by
   intro rfl rfl rfl rfl rfl rfl
   have e:=early.law (by unfold uiu ufA;omega)
@@ -1871,7 +1878,7 @@ theorem uBWL {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - hn pay big ha ht mh hy pol pl; lia
 theorem uBWM {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:1<=l/\l<=2) (step:l=1):
- 441041*(a%2)<=442972*(8*a+20*ρ-8*τ)+677710*H-221486*a+329013*y-737956*τ+796789*(if τ=8 then τ else max 0 (τ-4))+404224*φ+0*i:=by
+ 441041*(a%2)<=443428*(8*a+20*ρ-8*τ)+674284*H-221708*a+325587*y-741382*τ+795104*(if τ=8 then τ else max 0 (τ-4))+407650*φ+0*i:=by
  have j:=jl;have jl:l<=2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨d,pol,pos,mi,tr,no4⟩:=s.d rfl;have hy:=s.node (by decide)
@@ -1958,7 +1965,7 @@ theorem uBWM {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  by_cases hp:τ=0 <;> lia
 theorem uBWN {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:1<=l/\l<=2) (step:l=1):
- 441041*(a%2)<=442972*(8*a+20*ρ-8*τ)+677710*H-221486*a+329013*y-737956*τ+796789*max 0 (τ-4)+404224*φ-4447079:=by
+ 441041*(a%2)<=443428*(8*a+20*ρ-8*τ)+674284*H-221708*a+325587*y-741382*τ+795104*max 0 (τ-4)+407650*φ-4447079:=by
  have j:=jl;have jl:l<=2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨d,sim,tr⟩:=s.tri rfl;have hy:=s.node (by decide)
@@ -1983,7 +1990,7 @@ theorem uBWN {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  rcases (show τ=12\/τ=16\/τ=20 by omega) with rfl|rfl|rfl <;> lia
 theorem uBWO {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:1<=l/\l<=2) (step:l=1):
- 441041*(a%2)<=442972*(8*a+20*ρ-8*τ)+677710*H-221486*a+329013*y-737956*τ+796789*(if τ=8 then τ else max 0 (τ-4))+404224*φ:=by
+ 441041*(a%2)<=443428*(8*a+20*ρ-8*τ)+674284*H-221708*a+325587*y-741382*τ+795104*(if τ=8 then τ else max 0 (τ-4))+407650*φ:=by
  have j:=jl;have jl:l<=2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
@@ -2053,7 +2060,12 @@ theorem uBWO {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    by_cases tiny:τ=4
    .subst τ;lia
    have large:8<=τ:=by lia
-   lia
+   by_cases h8:τ=8
+   . subst τ;lia
+   rw[if_neg h8,max_eq_right (by omega)]
+   by_cases big:24<=τ
+   . lia
+   rcases (show τ=12∨τ=16∨τ=20 by omega) with rfl|rfl|rfl <;> lia
  have big:16<=8*a+20*ρ-8*τ:=by clear * - d de3 de4 de5 de6;lia
  clear * - big ha ht mh yl yh yu pol pl tt dv az exterior
  by_cases e:τ=4
@@ -2063,7 +2075,7 @@ theorem uBWO {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have h8:8<=τ:=by lia
  lia
 theorem uBYQ {h:ℤ} {l:ℕ} (level:h=4) (jl:1<=l/\l<=2) (step:l=1):
- uik9 ⟨442972,677710,-221486,329013,-737956,796789,404224⟩ upR h l:=by
+ uik9 ⟨443428,674284,-221708,325587,-741382,795104,407650⟩ upR h l:=by
  intro k a H ρ τ y t φ i m row dv early
  have hi:=row.nn
  have hm:=row.mn
@@ -2078,7 +2090,7 @@ theorem uBYQ {h:ℤ} {l:ℕ} (level:h=4) (jl:1<=l/\l<=2) (step:l=1):
  .have c:=uBWO row dw jl step;have scale:=mul_le_mul_of_nonneg_left c (by decide:(0:ℤ)<=1);simp[upR,Rate.pen,Rate.node,Mix.eval];unfold ucQ at *;omega
 theorem uBWP {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:1<=l/\l<=2) (step:l=2) (early:EarlyInfo68 l a ρ τ y t φ):
- 441041*(a%2)<=445072*(8*a+20*ρ-8*τ)+661960*H-222536*a+335728*y-762856*τ+818804*max 0 (τ-4)+431248*φ+8990289:=by
+ 441041*(a%2)<=440212*(8*a+20*ρ-8*τ)+698410*H-220106*a+327554*y-808804*τ+855033*max 0 (τ-4)+477194*φ+8990289:=by
  have e76:τ=4→a=0->H= -1->ρ=1->y=1→t=0->False:=by
   intro rfl rfl rfl rfl rfl rfl
   have e:=early.law (by unfold uiu ufA;omega)
@@ -2110,7 +2122,7 @@ theorem uBWP {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - big ha ht mh hy pol pl; lia
 theorem uBWQ {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:1<=l/\l<=2) (step:l=2):
- 441041*(a%2)<=445072*(8*a+20*ρ-8*τ)+661960*H-222536*a+335728*y-762856*τ+818804*(if τ=8 then τ else max 0 (τ-4))+431248*φ+4494195+242886*i:=by
+ 441041*(a%2)<=440212*(8*a+20*ρ-8*τ)+698410*H-220106*a+327554*y-808804*τ+855033*(if τ=8 then τ else max 0 (τ-4))+477194*φ+4494195+242886*i:=by
  have j:=jl;have jl:l<=2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide);obtain ⟨d,pol,pos,first,tr⟩:=s.o rfl;have hy:=s.node (by decide)
@@ -2156,7 +2168,7 @@ theorem uBWQ {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - hn pay big ha ht mh hy pol pl; lia
 theorem uBWR {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:1<=l/\l<=2) (step:l=2):
- 441041*(a%2)<=445072*(8*a+20*ρ-8*τ)+661960*H-222536*a+335728*y-762856*τ+818804*(if τ=8 then τ else max 0 (τ-4))+431248*φ+242886*i:=by
+ 441041*(a%2)<=440212*(8*a+20*ρ-8*τ)+698410*H-220106*a+327554*y-808804*τ+855033*(if τ=8 then τ else max 0 (τ-4))+477194*φ+242886*i:=by
  have j:=jl;have jl:l<=2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨d,pol,pos,mi,tr,no4⟩:=s.d rfl;have hy:=s.node (by decide)
@@ -2219,13 +2231,16 @@ theorem uBWR {l:ℕ} {a H ρ τ y t φ i m:ℤ}
      have even70:=f.az j.1
      have y1:y=1:=hy.trans (if_pos pos70)
      have bound:τ-5*z+1<=H+1:=by clear * - bd ha mh dv pos70;lia
-     clear * - bound ha y1 even70 dv mh pl tt hn pos70
+     have fee:=usw s j d mh (by omega) (by omega) pl
+     have tt2:=f.sz (by omega)
+     clear * - fee tt2 bound ha y1 even70 dv mh pl tt hn pos70
      by_cases h4:τ=4
      .subst τ;lia
      by_cases h8:τ=8
      .subst τ;lia
      have hi:12<=τ:=by lia
      rw[if_neg h8,max_eq_right (by omega)]
+     have extra:=fee (by omega)
      lia
    clear * - ha ht hy pos70 mh hn pl pol
    have zero:τ=0:=by lia
@@ -2243,8 +2258,8 @@ theorem uBWR {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - hn pay big ha ht mh hy pol pl tt dv sharp
  by_cases hp:τ=0 <;> lia
 theorem uBWS {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 3 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:1<=l/\l<=2) (step:l=2):
- 441041*(a%2)<=445072*(8*a+20*ρ-8*τ)+661960*H-222536*a+335728*y-762856*τ+818804*max 0 (τ-4)+431248*φ-4447079:=by
+ (s:Site 3 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:1<=l/\l<=2) (step:l=2) (early:EarlyInfo68 l a ρ τ y t φ):
+ 441041*(a%2)<=440212*(8*a+20*ρ-8*τ)+698410*H-220106*a+327554*y-808804*τ+855033*max 0 (τ-4)+477194*φ-4447079:=by
  have j:=jl;have jl:l<=2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨d,sim,tr⟩:=s.tri rfl;have hy:=s.node (by decide)
@@ -2256,7 +2271,15 @@ theorem uBWS {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have yp:y=1:=hy.trans (if_pos (by omega))
  by_cases he:τ=4
  . by_cases ed:8*1+20*ρ-8*τ=16
-   . have nz:=tr he ed;lia
+   . have nz:=tr he ed
+     have more:H≠2:=by
+      intro h
+      have er:ρ=2:=by omega
+      have et:t=2:=by omega
+      subst τ H ρ y t
+      have hx78:=(early.law (by unfold uiu ufA;norm_num)).shifted (by omega)
+      norm_num [zz,root1] at hx78
+     lia
    lia
  by_cases he8:τ=8
  . subst τ;lia
@@ -2268,8 +2291,8 @@ theorem uBWS {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  .lia
  rcases (show τ=12\/τ=16\/τ=20 by omega) with rfl|rfl|rfl <;> lia
 theorem uBWT {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 4 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:1<=l/\l<=2) (step:l=2):
- 441041*(a%2)<=445072*(8*a+20*ρ-8*τ)+661960*H-222536*a+335728*y-762856*τ+818804*(if τ=8 then τ else max 0 (τ-4))+431248*φ:=by
+ (s:Site 4 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:1<=l/\l<=2) (step:l=2) (early:EarlyInfo68 l a ρ τ y t φ):
+ 441041*(a%2)<=440212*(8*a+20*ρ-8*τ)+698410*H-220106*a+327554*y-808804*τ+855033*(if τ=8 then τ else max 0 (τ-4))+477194*φ:=by
  have j:=jl;have jl:l<=2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
@@ -2326,20 +2349,66 @@ theorem uBWT {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  by_cases de5:8*a+20*ρ-8*τ= 8
  . rw[de5];obtain ⟨z,hz⟩:2∣ρ:=by clear * - de5;lia
    subst ρ;have ea:a=τ-5*z+1:=by clear * - de5;lia
-   subst a;grind -ring
+   have tt2:=f.sz (by omega)
+   have fee:=usw s j d mh yl yh pl
+   have cut:τ=4→a=0→H=0→False:=by
+    intro hτ ha0 hh
+    have hy:=yu (by omega)
+    have ht0:t=0:=by omega
+    have hz:z=1:=by omega
+    subst τ a H y t z
+    have hx78:=(early.law (by unfold uiu ufA;norm_num)).shifted (by omega)
+    norm_num [zz,root1] at hx78
+   have bonus78:τ=12→a=8→H=0→4<=φ:=by
+    intro ht12 ha8 hh
+    have hy:=yu (by omega)
+    have ht4:t=4:=by omega
+    have hz:z=1:=by omega
+    have price:=(s.law64 (by omega) (by omega)).two step
+    rw[ht12,ha8,hy,ht4,hz] at price
+    norm_num [fee64,ufA,root1] at price
+    exact price
+   rw[de5] at pol
+   clear * - bonus78 tt2 fee ea mh yl yh pl dv yu ht ha pol az tt par cut
+   by_cases h0:τ=0
+   . subst τ;lia
+   have yz:=yu (by omega);subst y
+   by_cases h4:τ=4
+   . have hc:=cut h4;subst τ; by_cases hz:z=1; · have hh:H≠0:=hc (by omega);omega
+     omega
+   by_cases h8:τ=8
+   . subst τ;lia
+   have large:12<=τ:=by omega
+   have extra:=fee (by omega)
+   rw[if_neg h8,max_eq_right (by omega)]
+   by_cases big:24<=τ
+   . omega
+   by_cases low:τ=12
+   . by_cases mid:a=8 ∧ H=0
+     . have g78:=bonus78 low mid.1 mid.2;omega
+     omega
+   rcases (show τ=16∨τ=20 by omega) with rfl|rfl <;> omega
  by_cases de6:8*a+20*ρ-8*τ= 12
  . rw[de6];obtain ⟨z,hz⟩:2∣ρ-1:=by clear * - de6;lia
    have rr:ρ=2*z+1:=by lia
    clear hz;subst ρ;have ea:a=τ-5*z-1:=by clear * - de6;lia
    rw [de6] at pol
-   clear * - ea mh yl yh pl dv yu ht ha pol az tt par
+   have fee:=usw s j d mh yl yh pl
+   have tt2:=f.sz (by omega)
+   clear * - tt2 fee ea mh yl yh pl dv yu ht ha pol az tt par
    by_cases z:τ=0
    .subst τ;lia
    have y0:=yu (by omega);subst y
    by_cases tiny:τ=4
    .subst τ;lia
    have large:8<=τ:=by lia
-   lia
+   have extra:=fee large
+   by_cases h8:τ=8
+   . subst τ;lia
+   rw[if_neg h8,max_eq_right (by omega)]
+   by_cases big:24<=τ
+   . omega
+   rcases (show τ=12∨τ=16∨τ=20 by omega) with rfl|rfl|rfl <;> omega
  have big:16<=8*a+20*ρ-8*τ:=by clear * - d de3 de4 de5 de6;lia
  clear * - big ha ht mh yl yh yu pol pl tt dv az exterior
  by_cases e:τ=4
@@ -2349,7 +2418,7 @@ theorem uBWT {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have h8:8<=τ:=by lia
  lia
 theorem uBYR {h:ℤ} {l:ℕ} (level:h=4) (jl:1<=l/\l<=2) (step:l=2):
- uik9 ⟨445072,661960,-222536,335728,-762856,818804,431248⟩ un9 h l:=by
+ uik9 ⟨440212,698410,-220106,327554,-808804,855033,477194⟩ un9 h l:=by
  intro k a H ρ τ y t φ i m row dv early
  have hi:=row.nn
  have hm:=row.mn
@@ -2360,8 +2429,8 @@ theorem uBYR {h:ℤ} {l:ℕ} (level:h=4) (jl:1<=l/\l<=2) (step:l=2):
  .have c:=uBWP row dw jl step early;have scale:=mul_le_mul_of_nonneg_left c (by decide:(0:ℤ)<=1);simp[un9,Rate.pen,Rate.node,Mix.eval];unfold ucQ at *;omega
  .have c:=uBWQ row dw jl step;have scale:=mul_le_mul_of_nonneg_left c (by decide:(0:ℤ)<=1);simp[un9,Rate.pen,Rate.node,Mix.eval];unfold ucQ at *;omega
  .have c:=uBWR row dw jl step;have scale:=mul_le_mul_of_nonneg_left c (by decide:(0:ℤ)<=1);simp[un9,Rate.pen,Rate.node,Mix.eval];unfold ucQ at *;omega
- .have c:=uBWS row dw jl step;have scale:=mul_le_mul_of_nonneg_left c (by decide:(0:ℤ)<=1);simp[un9,Rate.pen,Rate.node,Mix.eval];unfold ucQ at *;omega
- .have c:=uBWT row dw jl step;have scale:=mul_le_mul_of_nonneg_left c (by decide:(0:ℤ)<=1);simp[un9,Rate.pen,Rate.node,Mix.eval];unfold ucQ at *;omega
+ .have c:=uBWS row dw jl step early;have scale:=mul_le_mul_of_nonneg_left c (by decide:(0:ℤ)<=1);simp[un9,Rate.pen,Rate.node,Mix.eval];unfold ucQ at *;omega
+ .have c:=uBWT row dw jl step early;have scale:=mul_le_mul_of_nonneg_left c (by decide:(0:ℤ)<=1);simp[un9,Rate.pen,Rate.node,Mix.eval];unfold ucQ at *;omega
 private theorem feeU77 {l k:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site k l a H ρ τ y t φ i m) (step:l=2)
  (dy:-12<=8*a+20*ρ-8*τ) (h:-1<=H) (node:y=if 0<τ then 1 else 0)
@@ -2381,7 +2450,7 @@ private theorem feeU77 {l k:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem uBWU {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:1<=l/\l<=2) (step:l=2) (early:EarlyInfo68 l a ρ τ y t φ):
- 441041*(a%2)<=434688*(8*a+20*ρ-8*τ)+739839*H-217343*a+333940*y-804228*τ+805102*max 0 (τ-4)+541248*φ+8990289:=by
+ 441041*(a%2)<=429423*(8*a+20*ρ-8*τ)+779327*H-214711*a+322744*y-853422*τ+853426*max 0 (τ-4)+590442*φ+8990289:=by
  have e76:τ=4→a=0->H= -1->ρ=1->y=1→t=0->False:=by
   intro rfl rfl rfl rfl rfl rfl
   have e:=early.law (by unfold uiu ufA;omega)
@@ -2425,7 +2494,7 @@ theorem uBWU {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - big ha ht mh hy pol pl; lia
 theorem uBWV {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:1<=l/\l<=2) (step:l=2):
- 441041*(a%2)<=434688*(8*a+20*ρ-8*τ)+739839*H-217343*a+333940*y-804228*τ+805102*(if τ=8 then τ else max 0 (τ-4))+541248*φ+4494195+0*i:=by
+ 441041*(a%2)<=429423*(8*a+20*ρ-8*τ)+779327*H-214711*a+322744*y-853422*τ+853426*(if τ=8 then τ else max 0 (τ-4))+590442*φ+4494195+0*i:=by
  have j:=jl;have jl:l<=2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide);obtain ⟨d,pol,pos,first,tr⟩:=s.o rfl;have hy:=s.node (by decide)
@@ -2485,7 +2554,7 @@ theorem uBWV {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - hn pay big ha ht mh hy pol pl; lia
 theorem uBWW {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:1<=l/\l<=2) (step:l=2):
- 441041*(a%2)<=434688*(8*a+20*ρ-8*τ)+739839*H-217343*a+333940*y-804228*τ+805102*(if τ=8 then τ else max 0 (τ-4))+541248*φ+0*i:=by
+ 441041*(a%2)<=429423*(8*a+20*ρ-8*τ)+779327*H-214711*a+322744*y-853422*τ+853426*(if τ=8 then τ else max 0 (τ-4))+590442*φ+0*i:=by
  have j:=jl;have jl:l<=2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨d,pol,pos,mi,tr,no4⟩:=s.d rfl;have hy:=s.node (by decide)
@@ -2577,7 +2646,7 @@ theorem uBWW {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  by_cases hp:τ=0 <;> lia
 theorem uBWX {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:1<=l/\l<=2) (step:l=2) (early:EarlyInfo68 l a ρ τ y t φ):
- 441041*(a%2)<=434688*(8*a+20*ρ-8*τ)+739839*H-217343*a+333940*y-804228*τ+805102*max 0 (τ-4)+541248*φ-4447079:=by
+ 441041*(a%2)<=429423*(8*a+20*ρ-8*τ)+779327*H-214711*a+322744*y-853422*τ+853426*max 0 (τ-4)+590442*φ-4447079:=by
  have parity77:τ=4→a=1->H=2->ρ=2->y=1→t=2->False:=by
   intro rfl rfl rfl rfl rfl rfl
   have e:=early.law (by unfold uiu ufA;omega)
@@ -2607,7 +2676,7 @@ theorem uBWX {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  rcases (show τ=12\/τ=16\/τ=20 by omega) with rfl|rfl|rfl <;> lia
 theorem uBWY {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:1<=l/\l<=2) (step:l=2) (early:EarlyInfo68 l a ρ τ y t φ):
- 441041*(a%2)<=434688*(8*a+20*ρ-8*τ)+739839*H-217343*a+333940*y-804228*τ+805102*(if τ=8 then τ else max 0 (τ-4))+541248*φ:=by
+ 441041*(a%2)<=429423*(8*a+20*ρ-8*τ)+779327*H-214711*a+322744*y-853422*τ+853426*(if τ=8 then τ else max 0 (τ-4))+590442*φ:=by
  have j:=jl;have jl:l<=2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
@@ -2696,7 +2765,12 @@ theorem uBWY {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    .subst τ;lia
    have large:8<=τ:=by lia
    have fe:=usw s j d mh yl (by omega) pl large
-   lia
+   by_cases h8:τ=8
+   . subst τ;lia
+   rw[if_neg h8,max_eq_right (by omega)]
+   by_cases big:24<=τ
+   . omega
+   rcases (show τ=12∨τ=16∨τ=20 by omega) with rfl|rfl|rfl <;> omega
  have big:16<=8*a+20*ρ-8*τ:=by clear * - d de3 de4 de5 de6;lia
  clear * - big ha ht mh yl yh yu pol pl tt dv az exterior
  by_cases e:τ=4
@@ -2706,7 +2780,7 @@ theorem uBWY {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have h8:8<=τ:=by lia
  lia
 theorem uBYS {h:ℤ} {l:ℕ} (level:h=4) (jl:1<=l/\l<=2) (step:l=2):
- uik9 ⟨434688,739839,-217343,333940,-804228,805102,541248⟩ upR h l:=by
+ uik9 ⟨429423,779327,-214711,322744,-853422,853426,590442⟩ upR h l:=by
  intro k a H ρ τ y t φ i m row dv early
  have hi:=row.nn
  have hm:=row.mn
@@ -2724,7 +2798,7 @@ theorem uCgM {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),uik9 p r h l->
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=4) (jl:1<=l/\l<=2) (infty:3*A+8*R+S-8*U<=3*W-8):
- Rate.paid un9 4323426 W n0 n1 v den E i m:=by
+ Rate.paid un9 4330500 W n0 n1 v den E i m:=by
  rcases uuP jl with step|step
  . have data:=invoice _ _ (uBYP level jl step)
    obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
@@ -2739,7 +2813,7 @@ theorem uCgN {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),uik9 p r h l->
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=4) (jl:1<=l/\l<=2) (infty:3*A+8*R+S-8*U<=3*W-8):
- Rate.paid upR 4281732 W n0 n1 v den E i m:=by
+ Rate.paid upR 4288806 W n0 n1 v den E i m:=by
  rcases uuP jl with step|step
  . have data:=invoice _ _ (uBYQ level jl step)
    obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b

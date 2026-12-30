@@ -572,13 +572,13 @@ namespace uAQl
 section
 def height (d k:ℕ):ℕ:=
  if k<608 then
-  (24470000000+260114800*d+210000000-1048575*k-2049000*(15776-k))/2+1
+  (24517000000+260114800*d+210000000-1048575*k-2049000*(15776-k))/2+1
  else if k<2768 then
-  (24401000000+260114800*d+210000000-1048575*k-2049000*(15776-k))/2+1
+  (24448000000+260114800*d+210000000-1048575*k-2049000*(15776-k))/2+1
  else if k<10776 then
-  (24301000000+260114800*d+210000000-1048575*k-2049000*(15776-k))/2+1
+  (24347000000+260114800*d+210000000-1048575*k-2049000*(15776-k))/2+1
  else
-  (24510000000+260114800*d+210000000-1048575*k-2094152*(15776-k))/2+1
+  (24454000000+260114800*d+210000000-1048575*k-2094152*(15776-k))/2+1
 def charge (d k:ℕ):ℤ:=(5250-free 2200 1050 k:ℕ)*(height d k:ℤ)
 def ant (a b c e:ℤ) (k:ℕ):ℤ:=
  let n:ℤ:=k
@@ -607,9 +607,9 @@ theorem total (d:ℕ) (lo:36<= d):
   rw[Finset.mem_range] at hk
   have e:5250-free 2200 1050 k=0:=by unfold free;omega
   simp[charge,e]
- let e:ℤ:=24510000002+260114800*(d:ℤ)+210000000
+ let e:ℤ:=24454000002+260114800*(d:ℤ)+210000000
  let f:ℤ:=e-2094152*15776
- let g:ℤ:=24301000002+260114800*(d:ℤ)+210000000-2049000*15776
+ let g:ℤ:=24347000002+260114800*(d:ℤ)+210000000-2049000*15776
  have t1:=chunk d 4600 8800 5 (-23000) 1000425 g (by decide)
   (fun k hk=>by rw[Finset.mem_Ico] at hk;dsimp[free,height,g];split_ifs<;>omega)
  have t2:=chunk d 8800 10776 0 21000 1000425 g (by decide)
@@ -660,10 +660,10 @@ theorem u88 (d:ℕ) (lo:36<= d):
   rw[Finset.mem_range] at hk
   have e:8880-free 2200 1776 k=0:=by unfold free;omega
   simp[uji,e]
- let e:ℤ:=24510000002+260114800*(d:ℤ)+210000000
+ let e:ℤ:=24454000002+260114800*(d:ℤ)+210000000
  let f:ℤ:=e-2094152*15776
- let g0:ℤ:=24401000002+260114800*(d:ℤ)+210000000-2049000*15776
- let g:ℤ:=24301000002+260114800*(d:ℤ)+210000000-2049000*15776
+ let g0:ℤ:=24448000002+260114800*(d:ℤ)+210000000-2049000*15776
+ let g:ℤ:=24347000002+260114800*(d:ℤ)+210000000-2049000*15776
  have t0:=uoq d 1696 2768 5 (-8480) 1000425 g0 (by decide)
   (fun k hk=>by rw[Finset.mem_Ico] at hk;dsimp[free,height,g0];split_ifs<;>omega)
  have t1:=uoq d 2768 8800 5 (-8480) 1000425 g (by decide)
@@ -719,10 +719,10 @@ theorem uAmy (d:ℕ) (lo:36<= d):
   rw[Finset.mem_range] at hk
   have e:10240-free 2200 2048 k=0:=by unfold free;omega
   simp[uop,e]
- let e:ℤ:=24510000002+260114800*(d:ℤ)+210000000
+ let e:ℤ:=24454000002+260114800*(d:ℤ)+210000000
  let f:ℤ:=e-2094152*15776
- let g0:ℤ:=24401000002+260114800*(d:ℤ)+210000000-2049000*15776
- let g:ℤ:=24301000002+260114800*(d:ℤ)+210000000-2049000*15776
+ let g0:ℤ:=24448000002+260114800*(d:ℤ)+210000000-2049000*15776
+ let g:ℤ:=24347000002+260114800*(d:ℤ)+210000000-2049000*15776
  have t0:=uxu d 608 2768 5 (-3040) 1000425 g0 (by decide)
   (fun k hk=>by rw[Finset.mem_Ico] at hk;dsimp[free,height,g0];split_ifs<;>omega)
  have t1:=uxu d 2768 8800 5 (-3040) 1000425 g (by decide)
@@ -789,11 +789,11 @@ private theorem ups (x a b u m W C:ℕ) (ax:a<=x) (xb:x<=b)
   omega
 theorem u7L (a:ℕ) (al:a<=2048) [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
   (w W j h:ℕ) (B:K->ℕ) (A:K[X]) (x:ι↪K) (y:ι-> K[X]) (U:Finset ι) (yd:∀i,(y i).natDegree<= q)
-  (lo:36<= d) (hi:d<=10334) (nz:A≠0) (ad:A.natDegree<=373415)
+  (lo:36<= d) (hi:d<=10665) (nz:A≠0) (ad:A.natDegree<=375731)
   (sz:100000000000<= g.S.card) (room:1000000000000000<= Fintype.card K)
-  (hd:W+15130*2097152<=25519000000+15130*U.card)
-  (hm:W+7000*2097152<=24740000000+7000*U.card)
-  (low:1940000<= U.card) (hiU:U.card<=2097152) (wc:W<=24330000000+75000000)
+  (hd:W+15130*2097152<=25566000000+15130*U.card)
+  (hm:W+4962*2097152<=24589000000+4962*U.card)
+  (low:1940000<= U.card) (hiU:U.card<=2097152) (wc:W<=24235000000)
   (hw:w=1048575) (jh:j=22337) (hh:h=15738)
   (F:ContactPoly (Polynomial K)) (P:K-> K[X]) (t:K[X])
   (fd:F.natDegree<=1) (df:contactDeriv F=0)
@@ -818,22 +818,22 @@ theorem u7L (a:ℕ) (al:a<=2048) [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
   exact t
  unfold height
  split
- .have e:=ups (15776-k) 5000 15776 U.card 2049000 (W+38*U.card) 24935000000
-   (by omega) (by omega) (by linarith only[hm,wc]) (by linarith only[hd,low])
+ .have e:=ups (15776-k) 5000 15776 U.card 2049000 (W+38*U.card) 24982000000
+   (by omega) (by omega) (by linarith only[hm,wc,hiU]) (by linarith only[hd,low])
   rw[mul_comm _ 2049000] at e
   omega
  split
- .have e:=ups (15776-k) 5000 15168 U.card 2049000 (W+38*U.card) 24869000000
-   (by omega) (by omega) (by linarith only[hm,wc]) (by linarith only[hd])
+ .have e:=ups (15776-k) 5000 15168 U.card 2049000 (W+38*U.card) 24916000000
+   (by omega) (by omega) (by linarith only[hm,wc,hiU]) (by linarith only[hd])
   rw[mul_comm _ 2049000] at e
   omega
  split
- .have e:=ups (15776-k) 5000 13008 U.card 2049000 (W+38*U.card) 24766000000
-   (by omega) (by omega) (by linarith only[hm,wc]) (by linarith only[hm,hd])
+ .have e:=ups (15776-k) 5000 13008 U.card 2049000 (W+38*U.card) 24812000000
+   (by omega) (by omega) (by linarith only[hm,wc,hiU]) (by linarith only[hm,hd])
   rw[mul_comm _ 2049000] at e
   omega
- .have e:=ups (15776-k) 0 5000 U.card 2094152 (W+38*U.card) 24710000000
-   (by omega) (by omega) (by linarith only[wc,hiU]) (by linarith only[hm,wc])
+ .have e:=ups (15776-k) 0 5000 U.card 2094152 (W+38*U.card) 24654000000
+   (by omega) (by omega) (by linarith only[wc,hiU]) (by linarith only[hm,wc,hiU])
   rw[mul_comm _ 2094152] at e
   omega
 end
@@ -979,9 +979,9 @@ theorem u1q (lite:Bool) (q d:ℕ) (lo:36<=d):
   omega
 theorem u7L (a:ℕ) (al:a<=1642) [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
   (w W j h:ℕ) (B:K->ℕ) (A:K[X]) (x:ι↪K) (y:ι-> K[X]) (U:Finset ι) (yd:∀i,(y i).natDegree<= q)
-  (lo:36<= d) (hi:d<=10334) (nz:A≠0) (ad:A.natDegree<=373415)
+  (lo:36<= d) (hi:d<=10665) (nz:A≠0) (ad:A.natDegree<=375731)
   (sz:100000000000<= g.S.card) (room:1000000000000000<= Fintype.card K)
-  (low:1988323<= U.card) (hiU:U.card<=2097152) (wc:W<=22450000000)
+  (low:1984923<= U.card) (hiU:U.card<=2097152) (wc:W<=22390000000)
   (hw:w=1048575) (jh:j=19589) (hh:h=14432)
   (F:ContactPoly (Polynomial K)) (P:K-> K[X]) (t:K[X])
   (fd:F.natDegree<=1) (df:contactDeriv F=0)
@@ -1001,7 +1001,7 @@ theorem u7L (a:ℕ) (al:a<=1642) [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
  intro k hk
  have n:=Nat.mul_le_mul_left (14432-k) low
  have hd:1048575*k<=22500000000:=by omega
- rw[mul_comm _ 1988323] at n
+ rw[mul_comm _ 1984923] at n
  unfold height
  omega
 end

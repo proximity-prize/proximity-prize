@@ -15,8 +15,8 @@ open T60
 class ExpenseProof69 : Prop where
  settle {x:ℕ -> ℚ} {z:ℚ} (row:DegreeRows x)
   (hz:z<=x 8)
-  (short39:1000*x 1+1300*(2*x 4+x 5)<=318338000+1197*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)<=321973000+1145*x 6)
+  (short39:1000*x 1+1300*(2*x 4+x 5)<=318958000+1197*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)<=322680000+1145*x 6)
   (extra65:StableGuard63 x z)
   (e8gate:uqt x z)
   (log:Bill x z):terminalPrices x z
@@ -197,6 +197,28 @@ private theorem kCharge9 (A:NativeAlphaData s p q R T)
   have h:=mul_le_mul_of_nonneg_left hmass h4H
   linarith only[h]
  exact (add_le_add_left hstep (2*(H:ℤ))).trans h4capZ
+open ucP in
+private theorem windTri78 (data:A.TerminalData B r) (input:NativeInputs A r):
+ TriK78 (terminalCoordinates A B r):=by
+ let Kd:=udG p q r
+ let E₀:=planeMap q*ud5 s q r
+ let b:=planeMap (C (Ndom.coeff 1))*(planeMap (D.gj 2))^2*R^4
+ have cn':=plane_ne (C_ne_zero.mpr ue4.2.1)
+ have an:=plane_ne D.ucc
+ have rn:R≠0:=by rw[data.R_eq];exact mul_ne_zero (plane_ne data.secondG_ne) data.direction_ne
+ have rel:E₀=Kd+b:=utn s p q r input.p2 input.q2 input.r2 R T input.norm
+ have rel':Kd=E₀+b:=by rw[rel,add_assoc,CharTwo.add_self_eq_zero,add_zero]
+ have bdeg:spatialDegree b=2*((D.gj 2).natDegree:ℤ)+4*spatialDegree R:=by
+  unfold b
+  rw[uc8 (mul_ne_zero cn' (pow_ne_zero _ an)) (pow_ne_zero _ rn),
+    uc8 cn' (pow_ne_zero _ an),udA an,udA rn,
+    spatialDegree_algebraMap,spatialDegree_algebraMap,natDegree_C]
+  norm_num
+ have kn:Kd≠0:=data.det_ne
+ have hd:=ukm (rel' ▸ kn)
+ rw[<-rel',bdeg] at hd
+ change (spatialDegree Kd:ℚ)≤(spatialDegree E₀:ℚ) ∨ (spatialDegree Kd:ℚ)≤2*(((D.gj 2).natDegree:ℤ):ℚ)+4*(spatialDegree R:ℚ)
+ exact_mod_cast le_max_iff.mp hd
 theorem uAuG (data:A.TerminalData B r) (input:NativeInputs A r)
  (j:ℕ) (level:4<=j) (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
  (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j)) (root:EL)
@@ -416,7 +438,17 @@ theorem uAuG (data:A.TerminalData B r) (input:NativeInputs A r)
   simp only[EdgeRate70.due,EdgeRate70.value,Finset.sum_sub_distrib,Finset.sum_add_distrib,
     <- Finset.mul_sum,cs,ps,ts] at pp
   exact pp
- exact uB9I ledger po (uCAL B input j level J e Jn en gPow dPow sites)
+ have wind:WindLedger78 (terminalCoordinates A B r) h m cut.natDegree pole.natDegree (ujD D cut pole):=by
+  refine ⟨windTri78 data input,?_⟩
+  intro q price wc proof
+  refine ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,(∑x∈sites,(uhB D cut pole x:ℤ)),_,ac,charge9,dn,bc,?_,?_⟩
+  .exact_mod_cast usT D cut pole sites
+  have pp:=Finset.sum_le_sum (s:=sites) (fun x _ =>
+    edgePayW78 data input cut pole T₀ (moved data) j l q price wc proof hl lj J e Jn en gPow dPow root hdr hf x (bp x))
+  simp only[EdgeRate70.due,EdgeRate70.value,Finset.sum_sub_distrib,Finset.sum_add_distrib,
+    <- Finset.mul_sum,cs,ps] at pp
+  exact pp
+ exact uB9I ledger po (uCAL B input j level J e Jn en gPow dPow sites) wind
 end
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsTEdgeEnd70

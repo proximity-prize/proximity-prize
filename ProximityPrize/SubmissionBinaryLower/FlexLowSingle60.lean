@@ -557,7 +557,7 @@ theorem Bench.five60 [Infinite L] {I:Type} [Fintype I] [Nonempty I]
   (y:I-> FractionRing L[X]) (ye:∀i,φ (Q i)*y i=φ (P i))
   (slo:∀i,V(y i) f=V(y i) h*d.d1 (y i))
   (recov:∀i,V(y i) B=φ r*(V(y i) h^3*d.d2 (y i))):
-  umF h B e P Q a p g<=6:=by
+  umF h B e P Q a p g<=16/3:=by
  have tr:=makeTrial (w:=4) v.hd v.hit (slope4 src pr x)
  by_cases gh:1<g
  .have kh(i:I):X^(a i)∣form h 4 (P i) (Q i):=by
@@ -642,7 +642,7 @@ include NL in
 private theorem uBGJSmall76 (clear:∀j:I,2<= D.k j-> T.eval (BinaryIRSProfile.domain j)≠0)
   {s:ubh D} (f:Twin s) (j:I) (hj:2<= D.k j)
   (small:utl D j/\(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)<=2):
-  t.uk6 (some (point j))<=6:=by
+  t.uk6 (some (point j))<=16/3:=by
   obtain ⟨m,one⟩:=small
   letI:Nonempty (↥t.labels):=Finset.card_pos.mp (lt_of_lt_of_le (by decide:0<70000000) t.n) |>.to_subtype
   let x:=some (point j)
@@ -769,8 +769,8 @@ include NL in
 theorem uBGJ13Unit76 (clear:∀j:I,2<= D.k j-> T.eval (BinaryIRSProfile.domain j)≠0)
   {s:ubh D} (f:Twin s) (j:I) (hj:2<= D.k j) (e:t.tier.e=13):
   let q:ℕ:=(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)
-  t.uk6 (some (point j))<=6*((q:ℝ)-11*(if 3<=D.k j then 1 else 0))+
-    37*(if 3<=D.k j then 1 else 0):=by
+  t.uk6 (some (point j))<=(16/3)*((q:ℝ)-11*(if 3<=D.k j then 1 else 0))+
+    26*(if 3<=D.k j then 1 else 0):=by
   intro q
   obtain ⟨d,div,fee⟩:=t.uAl3Price76 NL clear j hj
   have hd:0<=(d:ℝ):=Nat.cast_nonneg _
@@ -968,7 +968,7 @@ theorem Bench.uCWB [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   (recov:∀i,V(y i) B=φ r*(V(y i) h^3*d.d2 (y i)))
   (reward:ℝ) (r14:e=14-> reward=0) (paid:reward=0\/reward=1/\A₄.eval 0=0/\(B.coeff e).eval 0=0/\∀i,(Q i).eval 0≠0):
   uqx h B e P Q a p g+reward<=uiI e+(0:ℝ)+
-   (if e=13 then (18:ℝ) else if e=14 then 18 else 27)*d₀:=by
+   (if e=13 then (17:ℝ) else if e=14 then 17 else 27)*d₀:=by
  obtain ⟨v',eq,_⟩:=v.toWall.reduce fac
  have unique:=uCEa N src ex fe v.pq ye slo v.hit
  have kh(i:I):X^(a i)∣form h 4 (P i) (Q i):=by
@@ -983,9 +983,9 @@ theorem Bench.uCWB [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   exact pp
  have nn:(0:ℝ)<=0:=le_rfl
  have lift (fee:uqx h B e P Q a p g<=unT e+(0:ℝ)+
-      (if e=13 then (18:ℝ) else if e=14 then 18 else 27)*d₀):
+      (if e=13 then (17:ℝ) else if e=14 then 17 else 27)*d₀):
     uqx h B e P Q a p g+reward<=uiI e+(0:ℝ)+
-      (if e=13 then (18:ℝ) else if e=14 then 18 else 27)*d₀:=by
+      (if e=13 then (17:ℝ) else if e=14 then 17 else 27)*d₀:=by
    have r1:reward<=1:=by rcases paid with u|⟨u,_⟩<;>rw[u]<;>norm_num
    have rz:reward<=(if e=14 then (0:ℝ) else 1):=by split;exact (r14 ‹_›).le;exact r1
    unfold uiI unT at *
@@ -1016,7 +1016,7 @@ theorem Bench.uCWB [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
  subst d₀
  have same:h=H:=by simpa using fac
  subst H
- have base:unT e<=unT e+(0:ℝ)+ (if e=13 then (18:ℝ) else if e=14 then 18 else 27)*(0:ℕ):=by
+ have base:unT e<=unT e+(0:ℝ)+ (if e=13 then (17:ℝ) else if e=14 then 17 else 27)*(0:ℕ):=by
   rw[Nat.cast_zero,mul_zero,add_zero]
   exact le_add_of_le_of_nonneg le_rfl nn
  by_cases two:X^2∣h.eval (C x)
@@ -1190,7 +1190,7 @@ theorem uCWD (j:I) (hj:D.k j=1)
   (reward:ℝ) (paid:reward=0\/reward=1/\(μ (D.gj 2)).eval (point j)=0/\t.tier.e=13/\μ (D.gj 2)∣A.coeff 13):
   ∃d:ℕ,(C (X^d):BiPoly L)∣Push.chart W₀ H₀ h₀ (some (point j))/\
    t.uk6 (some (point j))+reward<=uiI t.tier.e+
-    (if t.tier.e=13 then (18:ℝ) else if t.tier.e=14 then 18 else 27)*d:=by
+    (if t.tier.e=13 then (17:ℝ) else if t.tier.e=14 then 17 else 27)*d:=by
   letI:Nonempty (↥t.labels):=Finset.card_pos.mp
    (lt_of_lt_of_le (by decide:0<70000000) t.n) |>.to_subtype
   let x:=some (point j)

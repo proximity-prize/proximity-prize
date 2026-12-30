@@ -40,50 +40,23 @@ open udD (G_val)
 open ucg (count)
 open ucu (exceptionalCount)
 set_option maxRecDepth 6500
-set_option maxHeartbeats 1950000
+set_option maxHeartbeats 6000000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-private theorem ufcPrefix:
- affineMoments 1048575 3022 7082 3023 =
- ![4570776,9208590048,0,9655892705286576,21887494789708346148,0,0,0]:=
- uel' (by decide +kernel)
-private theorem ufc1:
- affineMoments 1048575 3022 7082 7083 =
- ![16842126,71209586938,0,74668569480275806,368039180397744401518,0,0,0]:=udB_m ufcPrefix (by decide +kernel)
-private theorem ufc2:
- affineMoments 1048575 3022 7082 10105 =
- ![21408368,108149724685,4602011903,113403065218880278,683824067919423233057,41467188700881960835,39546240498551,6954792201505]:=udB_t ufc1 (by decide +kernel)
-theorem ufc:
- affineMoments 1048575 3022 7082 10105 =
- ![21408368,108149724685,4602011903,113403065218880278,683824067919423233057,41467188700881960835,39546240498551,6954792201505]:=
- ufc2
-private theorem ufaPrefix:
- affineMoments 1048575 3021 7078 3022 =
- ![4567753,9199454542,0,9646313446650379,21858546270109758814,0,0,0]:=
- uel' (by decide +kernel)
-private theorem ufa1:
- affineMoments 1048575 3021 7078 7078 =
- ![16822957,71082108154,0,74534898449430931,367130571536165253694,0,0,0]:=udB_m ufaPrefix (by decide +kernel)
-private theorem ufa2:
- affineMoments 1048575 3021 7078 7079 =
- ![16825978,71103490792,0,74557319744510071,367289269462735406614,0,0,0]:=udB_s ufa1 (by decide +kernel)
-private theorem ufa3:
- affineMoments 1048575 3021 7078 10099 =
- ![21389198,107999404592,4597442640,113245443367019991,682528126848633121039,41404318385772500665,39486282623420,6945583617500]:=udB_t ufa2 (by decide +kernel)
-private theorem ufa4:
- affineMoments 1048575 3021 7078 10100 =
- ![21389199,107999414691,4597445661,113245453956575895,682528233792558195535,41404350376820886649,39486313132499,6945592743941]:=udB_s ufa3 (by decide +kernel)
-theorem ufa:
- affineMoments 1048575 3021 7078 10100 =
- ![21389199,107999414691,4597445661,113245453956575895,682528233792558195535,41404350376820886649,39486313132499,6945592743941]:=
- ufa4
+private theorem ufcPrefix:affineMoments 1048575 3272 6582 3273 = ![5357901,11687368048,0,12255076107247576,30077020536212363398,0,0,0]:=uel' (by decide +kernel)
+private theorem ufcMid:affineMoments 1048575 3272 6582 6583 = ![16189876,65061925688,0,68222285166207056,316225521317919266018,0,0,0]:=udB_m ufcPrefix (by decide +kernel)
+theorem ufc:affineMoments 1048575 3272 6582 9855 = ![21542868,106136326560,5841007528,111291863383904028,650044071966603138932,50334586819802403210,48002862125176,9557350575880]:=udB_t ufcMid (by decide +kernel)
+private theorem ufaPrefix:affineMoments 1048575 3271 6578 3271 = ![5351356,11665956080,0,12232624063607960,30003568672014423890,0,0,0]:=uel' (by decide +kernel)
+private theorem ufaMid:affineMoments 1048575 3271 6578 6579 = ![16173478,64959495042,0,68114878983811696,315543853148949961864,0,0,0]:=udB_m ufaPrefix (by decide +kernel)
+private theorem ufaTail:affineMoments 1048575 3271 6578 9849 = ![21523198,105985604467,5835651265,111133820008174991,648783335066392308164,50260887859180591790,47932577235545,9545663214375]:=udB_t ufaMid (by decide +kernel)
+theorem ufa:affineMoments 1048575 3271 6578 9850 = ![21523199,105985614316,5835654536,111133830335586895,648783436781072150660,50260921640144929774,47932609451624,9545673913816]:=udB_s ufaTail (by decide +kernel)
 private abbrev cfg : SqCore.Cfg :=
- ⟨2263,3022,1015,393,38,7082,19170,20347275855,200371311,754244211,754371135,5939900000000000000,5559424,17094,241132,0,
-  ⟨true,766,10762098773,121,158,428007,7873205341,18633206962,0,0⟩,⟨true,766,10762098773,121,158,428007,7873205341,33330898639,0,0⟩,
-  21408368,108149724685,4602011903,113403065218880278,683824067919423233057,41467188700881960835,39546240498551,6954792201505,
-  21389199,107999414691,4597445661,113245453956575895,682528233792558195535,41404350376820886649,39486313132499,6945592743941,
-  4631445,78046195045,
-  9654248422,26581913500506,9663641377,26613476393283,9673039616,26645065196154,9675601332,26656669769634,22078272002,74304303595121,22114161582,74462188097049,13789362368,41216151830488,13751194086,41070951191844,10036746473,27876830706478,10014903800,27799626685875,10024498250,27832183207725⟩
+ ⟨2075,3272,1197,197,158,6582,19670,20970965371,313352271,505298392,505435816,5939900000000000000,5559424,18090,241132,0,
+  ⟨true,1143,10324053449,130,112,427973,11750620216,22072576513,0,0⟩,⟨true,1143,10324053449,130,112,427973,11750620216,38270931492,0,0⟩,
+  21542868,106136326560,5841007528,111291863383904028,650044071966603138932,50334586819802403210,48002862125176,9557350575880,
+  21523199,105985614316,5835654536,111133830335586895,648783436781072150660,50260921640144929774,47932609451624,9545673913816,
+  5394879,93676762347,
+  8518548496,23527504347014,8527484325,23557127032875,8536425500,23586775093525,8538579350,23596800547325,23326564075,81044865828440,23364026840,81214086417686,10405975840,29951392444936,10373368820,29834419075975,10019446437,28610405834934,9997360872,28530921350406,10007153772,28564713536898⟩
 private theorem cert : SqCore.Cert cfg :=
  ⟨ufc,ufa,by decide +kernel,by decide +kernel,by decide,by decide +kernel,
   ubt.ubs' (by decide +kernel),
@@ -106,13 +79,13 @@ theorem uzX {u₀ u₁:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2) (f:Model u₀ u�
   (d:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) d)
   (pass:AffinePassFor f d.natDegree marks):NativeSurplus f d marks:=
  SqCore.uzX cert hq f (SqCore.famPure f) ((uri f).card : ℤ) (by simp [cfg]) wfLo height cap d red pass
-private theorem _aw : cfg.checkAW 10594801800 3022 10589558925 3021 10940943799 (-2030) (-1244) 76 = true := by decide +kernel
-private theorem _rm10 : cfg.checkRM 1 5 0 (-4299990089455086406951) 16132571438705502 27911123782150920 13734052316253716 (-14436704183093842) (-435048348684100) 137730193041766 0 (-3444024658953557) = true := by decide +kernel
-private theorem _rm11 : cfg.checkRM 1 42 0 (-4301124027907699866981) 16132570647305139 27911470947393054 13734400176965536 (-14436036760597170) (-434699792893610) 137675406456304 0 (-3444194764443014) = true := by decide +kernel
-private theorem _rm12 : cfg.checkRM 1 42 37 (-4301539334287936397260) 16132400541815682 27911813917829674 13734743147402156 (-14435826585610394) (-434356822456990) 137662566183800 0 (-3443854384513146) = true := by decide +kernel
-private theorem _rm20 : cfg.checkRM 2 10 0 (-8599980173209218898846) 32265142856021805 55822247527296292 27468104614298362 (-28873408347046934) (-870096696791360) 275460385900904 0 (-6888049313340872) = true := by decide +kernel
-private theorem _rm21 : cfg.checkRM 2 84 0 (-8602248050114445818906) 32265141273221079 55822941857780560 27468800335722002 (-28872073502053590) (-869399585210380) 275350812729980 0 (-6888389524319786) = true := by decide +kernel
-private theorem _rm22 : cfg.checkRM 2 84 74 (-8603078662874918879464) 32264801062242165 55823627798653800 27469486276595242 (-28871653152080038) (-868713644337140) 275325132184972 0 (-6887708764460050) = true := by decide +kernel
+private theorem _aw : cfg.checkAW 10332658050 3272 10327415175 3271 11148720887 (-2394) (-2000) 316 = true := by decide +kernel
+private theorem _rm10 : cfg.checkRM 1 5 0 (-2861818569911523993536) 10875531773688896 17341763708807936 8305900376277436 (-9518080118013370) (-724560356638146) 287180809945310 0 (-2704817180940984) = true := by decide +kernel
+private theorem _rm11 : cfg.checkRM 1 42 0 (-2863415759108691450630) 10875530977330533 17342257948403976 8306395277520426 (-9517408047027988) (-724064794143810) 286902168872932 0 (-2705033100158816) = true := by decide +kernel
+private theorem _rm12 : cfg.checkRM 1 42 37 (-2864030308006494229986) 10875315058112701 17342732105729352 8306869434845802 (-9517011925619988) (-723590636818434) 286839581690468 0 (-2704601063662448) = true := by decide +kernel
+private theorem _rm20 : cfg.checkRM 2 10 0 (-5723637134159602066962) 21751063525854593 34683527383295870 16611800736117220 (-19036160217189988) (-1449120711842286) 574361619322136 0 (-5409634356528976) = true := by decide +kernel
+private theorem _rm21 : cfg.checkRM 2 84 0 (-5726831512553936981150) 21751061933137867 34684515862487950 16612790538603200 (-19034816075219224) (-1448129586853614) 573804337177380 0 (-5410066194964640) = true := by decide +kernel
+private theorem _rm22 : cfg.checkRM 2 84 74 (-5728060610349542539862) 21750630094702203 34685464177138702 16613738853253952 (-19034023832403224) (-1447181272202862) 573679162812452 0 (-5409202121971904) = true := by decide +kernel
 theorem squareProjection (q:ℕ) (hq:q=1\/q=2) (t k e n m v z exc f refund:ℤ)
  (hn : 0 <= n)
  (hm : 0 <= m)
@@ -126,12 +99,12 @@ theorem squareProjection (q:ℕ) (hq:q=1\/q=2) (t k e n m v z exc f refund:ℤ)
  (joint : 3*e+2*z <= 11*k+8*(n+m)+8*n-27*v)
  (den : z <= k+2*n)
  (cross : 1000*t+1200*(n+m) <= 297500000+1090*v+68*z)
- (region : t+4*n+2*m-2*v <= 296160)
+ (region : t+4*n+2*m-2*v <= 308160)
  (cash : 241132<=f \/ exc-z<=f)
  (degree : 1048576 <= 3*t+4*e-5*k \/ 80000 < e \/ t < 190000 \/ 275000 < t \/ k < -51000 \/ 25000 < k) :
  t <= 316550 /\
- v <= 17094 /\
- t+4*n+2*m-2*v-235920 <= 60240 /\
+ v <= 18090 /\
+ t+4*n+2*m-2*v-235680 <= 72480 /\
  cfg.AffinePass q t n m v exc f refund z := by
  refine ⟨?_,?_,?_,?_⟩
  .   linarith only[hn,hm,apos,res,finite,joint,cross]
@@ -141,38 +114,86 @@ theorem squareProjection (q:ℕ) (hq:q=1\/q=2) (t k e n m v z exc f refund:ℤ)
    . unfold SqCore.Cfg.AffinePass
      refine ⟨?_,?_,?_,?_,?_⟩
      . apply SqCore.aw1_of_check _aw
-       linarith only[hn,hm,hv,nf,res,lower,joint,den,region]
+       linarith only[hm,hv,nf,res,lower,joint,den,cross,region]
      . apply SqCore.aw2_of_check _aw
-       linarith only[hn,hm,hv,nf,res,lower,joint,den,region]
+       linarith only[hm,hv,nf,res,lower,joint,den,cross,region]
      . rw [SqCore.rawMargin_of_check _rm10]
-       linarith only[hm,hv,nf,paid,res,lower,joint,den,region]
+       rcases cash with full|feeLower
+       . linarith only[hm,hv,paid,res,lower,joint,den,region,full]
+       . rcases degree with d0|d1|d2|d3|d4|d5
+         . linarith only[hm,hv,nf,res,lower,joint,den,region,d0]
+         . linarith only[hm,hv,nf,res,lower,joint,den,region,d1]
+         . linarith only[hn,hm,hv,nf,paid,apos,res,lower,finite,joint,den,cross,region,feeLower,d2]
+         . linarith only[hn,hm,hv,nf,res,lower,joint,den,d3]
+         . linarith only[hn,hm,hv,nf,paid,apos,res,lower,finite,joint,den,cross,region,feeLower,d4]
+         . linarith only[hn,hm,hv,nf,res,lower,joint,den,d5]
      . rw [SqCore.rawMargin_of_check _rm11]
-       linarith only[hm,hv,nf,paid,res,lower,joint,den,region]
+       rcases cash with full|feeLower
+       . linarith only[hm,hv,paid,res,lower,joint,den,region,full]
+       . rcases degree with d0|d1|d2|d3|d4|d5
+         . linarith only[hm,hv,nf,res,lower,joint,den,region,d0]
+         . linarith only[hm,hv,nf,res,lower,joint,den,region,d1]
+         . linarith only[hn,hm,hv,nf,paid,apos,res,lower,finite,joint,den,cross,region,feeLower,d2]
+         . linarith only[hn,hm,hv,nf,res,lower,joint,den,d3]
+         . linarith only[hn,hm,hv,nf,paid,apos,res,lower,finite,joint,den,cross,region,feeLower,d4]
+         . linarith only[hn,hm,hv,nf,res,lower,joint,den,d5]
      . rw [SqCore.rawMargin_of_check _rm12]
-       linarith only[hm,hv,nf,paid,res,lower,joint,den,region]
+       rcases cash with full|feeLower
+       . linarith only[hm,hv,paid,res,lower,joint,den,region,full]
+       . rcases degree with d0|d1|d2|d3|d4|d5
+         . linarith only[hm,hv,nf,res,lower,joint,den,region,d0]
+         . linarith only[hm,hv,nf,res,lower,joint,den,region,d1]
+         . linarith only[hn,hm,hv,nf,paid,apos,res,lower,finite,joint,den,cross,region,feeLower,d2]
+         . linarith only[hn,hm,hv,nf,res,lower,joint,den,d3]
+         . linarith only[hn,hm,hv,nf,paid,apos,res,lower,finite,joint,den,cross,region,feeLower,d4]
+         . linarith only[hn,hm,hv,nf,res,lower,joint,den,d5]
    . unfold SqCore.Cfg.AffinePass
      refine ⟨?_,?_,?_,?_,?_⟩
      . apply SqCore.aw1_of_check _aw
-       linarith only[hn,hm,hv,nf,res,lower,joint,den,region]
+       linarith only[hm,hv,nf,res,lower,joint,den,cross,region]
      . apply SqCore.aw2_of_check _aw
-       linarith only[hn,hm,hv,nf,res,lower,joint,den,region]
+       linarith only[hm,hv,nf,res,lower,joint,den,cross,region]
      . rw [SqCore.rawMargin_of_check _rm20]
-       linarith only[hm,hv,nf,paid,res,lower,joint,den,region]
+       rcases cash with full|feeLower
+       . linarith only[hm,hv,paid,res,lower,joint,den,region,full]
+       . rcases degree with d0|d1|d2|d3|d4|d5
+         . linarith only[hm,hv,nf,res,lower,joint,den,region,d0]
+         . linarith only[hm,hv,nf,res,lower,joint,den,region,d1]
+         . linarith only[hn,hm,hv,nf,paid,apos,res,lower,finite,joint,den,cross,region,feeLower,d2]
+         . linarith only[hn,hm,hv,nf,res,lower,joint,den,d3]
+         . linarith only[hn,hm,hv,nf,paid,apos,res,lower,finite,joint,den,cross,region,feeLower,d4]
+         . linarith only[hn,hm,hv,nf,res,lower,joint,den,d5]
      . rw [SqCore.rawMargin_of_check _rm21]
-       linarith only[hm,hv,nf,paid,res,lower,joint,den,region]
+       rcases cash with full|feeLower
+       . linarith only[hm,hv,paid,res,lower,joint,den,region,full]
+       . rcases degree with d0|d1|d2|d3|d4|d5
+         . linarith only[hm,hv,nf,res,lower,joint,den,region,d0]
+         . linarith only[hm,hv,nf,res,lower,joint,den,region,d1]
+         . linarith only[hn,hm,hv,nf,paid,apos,res,lower,finite,joint,den,cross,region,feeLower,d2]
+         . linarith only[hn,hm,hv,nf,res,lower,joint,den,d3]
+         . linarith only[hn,hm,hv,nf,paid,apos,res,lower,finite,joint,den,cross,region,feeLower,d4]
+         . linarith only[hn,hm,hv,nf,res,lower,joint,den,d5]
      . rw [SqCore.rawMargin_of_check _rm22]
-       linarith only[hm,hv,nf,paid,res,lower,joint,den,region]
+       rcases cash with full|feeLower
+       . linarith only[hm,hv,paid,res,lower,joint,den,region,full]
+       . rcases degree with d0|d1|d2|d3|d4|d5
+         . linarith only[hm,hv,nf,res,lower,joint,den,region,d0]
+         . linarith only[hm,hv,nf,res,lower,joint,den,region,d1]
+         . linarith only[hn,hm,hv,nf,paid,apos,res,lower,finite,joint,den,cross,region,feeLower,d2]
+         . linarith only[hn,hm,hv,nf,res,lower,joint,den,d3]
+         . linarith only[hn,hm,hv,nf,paid,apos,res,lower,finite,joint,den,cross,region,feeLower,d4]
+         . linarith only[hn,hm,hv,nf,res,lower,joint,den,d5]
 theorem uzB {u₀ u₁:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2)
   (f:Model u₀ u₁ q) (wfLo:5242874<= f.WF) (wfHi:f.WF<=5559424)
   (height:mixed q f.F<=42*q) (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
-  (cap: ∀ i,f.k i<=3) (ev:exceptionalCount f+3*(three f).card<=285945)
-  (threeCap:(three f).card<=17094)
+  (cap: ∀ i,f.k i<=3) (ev:exceptionalCount f+3*(three f).card<=289413)
+  (threeCap:(three f).card<=18090)
   (S:Finset K) (P:K->K[X]) (Az:K->Finset I)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<60241)
+  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<72481)
   (surplus:NativeSurplus f den marks):
   FamilyPayment u₀ u₁ q S P Az (5940000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q):=
- SqCore.uzB_gap cert 60241 (by decide) hq f (SqCore.famPure f) wfLo wfHi height den red cap threeCap (by change (uns f).card <= 241132; rw [uBFp]; exact min_le_left _ _) S P Az native gap surplus
+ SqCore.uzB_gap cert 72481 (by decide) hq f (SqCore.famPure f) wfLo wfHi height den red cap threeCap (by change (uns f).card <= 241132; rw [uBFp]; exact min_le_left _ _) S P Az native gap surplus
 end ProximityPrize.SubmissionBinaryLower.ufn.uARWLow
 namespace ProximityPrize.SubmissionBinaryLower.ufn.uARWHigh
 open ubl (wY N)
@@ -186,50 +207,23 @@ open udD (G_val)
 open ucg (count)
 open ucu (exceptionalCount)
 set_option maxRecDepth 6500
-set_option maxHeartbeats 1950000
+set_option maxHeartbeats 6000000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-private theorem ufcPrefix:
- affineMoments 1048575 2688 7124 2689 =
- ![3616705,6481135360,0,6795953269544320,13702340779718735200,0,0,0]:=
- uel' (by decide +kernel)
-private theorem ufc1:
- affineMoments 1048575 2688 7124 7125 =
- ![15542891,64996968078,0,68154176536008178,335263504489356748060,0,0,0]:=udB_m ufcPrefix (by decide +kernel)
-private theorem ufc2:
- affineMoments 1048575 2688 7124 9813 =
- ![19155563,93972404750,3238761344,98537088570441906,580470254540810951100,28758884718148324768,27426642106752,4353706292096]:=udB_t ufc1 (by decide +kernel)
-theorem ufc:
- affineMoments 1048575 2688 7124 9813 =
- ![19155563,93972404750,3238761344,98537088570441906,580470254540810951100,28758884718148324768,27426642106752,4353706292096]:=
- ufc2
-private theorem ufaPrefix:
- affineMoments 1048575 2687 7120 2688 =
- ![3614016,6473907328,0,6788374139503936,13681968078170183008,0,0,0]:=
- uel' (by decide +kernel)
-private theorem ufa1:
- affineMoments 1048575 2687 7120 7120 =
- ![15525016,64879496936,0,68030999263261232,334429190153085201848,0,0,0]:=udB_m ufaPrefix (by decide +kernel)
-private theorem ufa2:
- affineMoments 1048575 2687 7120 7121 =
- ![15527703,64898628376,0,68051060009350591,334572022665241437928,0,0,0]:=udB_s ufa1 (by decide +kernel)
-private theorem ufa3:
- affineMoments 1048575 2687 7120 9807 =
- ![19137687,93836860441,3235145985,98394960230223294,579332104935688938794,28711512697833855506,27381464575311,4347225162111]:=udB_t ufa2 (by decide +kernel)
-private theorem ufa4:
- affineMoments 1048575 2687 7120 9808 =
- ![19137688,93836870248,3235148672,98394970513595632,579332205784721457560,28711540329255327712,27381490926720,4347232382080]:=udB_s ufa3 (by decide +kernel)
-theorem ufa:
- affineMoments 1048575 2687 7120 9808 =
- ![19137688,93836870248,3235148672,98394970513595632,579332205784721457560,28711540329255327712,27381490926720,4347232382080]:=
- ufa4
+private theorem ufcPrefix:affineMoments 1048575 2667 7179 2668 = ![3560446,6330472988,0,6637972548155606,13279264082585289803,0,0,0]:=uel' (by decide +kernel)
+private theorem ufcMid:affineMoments 1048575 2667 7179 7180 = ![15596206,65588538476,0,68774482520557622,340619030730000723803,0,0,0]:=udB_m ufcPrefix (by decide +kernel)
+private theorem ufcTail:affineMoments 1048575 2667 7179 9846 = ![19152650,94283706890,3163456938,98863512416910240,584865998665644562330,28237822309728393905,26929717604404,4219260246502]:=udB_t ufcMid (by decide +kernel)
+theorem ufc:affineMoments 1048575 2667 7179 9847 = ![19152650,94283706890,3163456938,98863512416910240,584865998665644562330,28237822309728393905,26929717604404,4219260246502]:=udB_s ufcTail (by decide +kernel)
+private theorem ufaPrefix:affineMoments 1048575 2666 7175 2666 = ![3555111,6316247210,0,6623055760102145,13239488464444187855,0,0,0]:=uel' (by decide +kernel)
+private theorem ufaMid:affineMoments 1048575 2666 7175 7176 = ![15581026,65489760840,0,68670906787140615,339920112785554653030,0,0,0]:=udB_m ufaPrefix (by decide +kernel)
+theorem ufa:affineMoments 1048575 2666 7175 9842 = ![19134804,94148018484,3159900494,98721232979949372,583722369538646946036,28191166319689461531,26885222933520,4212936889070]:=udB_t ufaMid (by decide +kernel)
 private abbrev cfg : SqCore.Cfg :=
- ⟨2320,2688,929,386,23,7124,17876,18994355263,231857511,652059911,652172807,5939900000000000000,5556108,19350,241132,0,
-  ⟨true,887,11255803146,108,137,428028,9106964062,20360670056,0,0⟩,⟨true,887,11255803146,108,137,428028,9106964062,36168942885,0,0⟩,
-  19155563,93972404750,3238761344,98537088570441906,580470254540810951100,28758884718148324768,27426642106752,4353706292096,
-  19137688,93836870248,3235148672,98394970513595632,579332205784721457560,28711540329255327712,27381490926720,4347232382080,
-  3941747,61968596625,
-  9300410567,24473600819654,9309331760,24502654814660,9318257960,24531732953420,9320950320,24543132405660,19850423320,63516495357056,19883559305,63656016119360,13151070635,37697599074162,13114623752,37563194530624,9527690788,25218890879490,9506866548,25147972944633,9515903155,25177585371796⟩
+ ⟨2339,2667,930,476,2,7179,17847,18938355733,223125627,709225080,709337094,5939900000000000000,5552184,19378,241132,0,
+  ⟨true,815,10271637227,118,149,427936,8373104960,18642645035,0,0⟩,⟨true,815,10271637227,118,149,427936,8373104960,33099822287,0,0⟩,
+  19152650,94283706890,3163456938,98863512416910240,584865998665644562330,28237822309728393905,26929717604404,4219260246502,
+  19134804,94148018484,3159900494,98721232979949372,583722369538646946036,28191166319689461531,26885222933520,4212936889070,
+  3941340,61857306845,
+  9413399387,24786839277263,9422366786,24816107938244,9431339190,24845400823425,9434075820,24856964909595,20012612542,64101507169023,20045890459,64241881264617,14291912846,41785214968805,14253582447,41640522938338,9452040328,24915646837383,9431339190,24845400823425,9440316600,24874717945155⟩
 private theorem cert : SqCore.Cert cfg :=
  ⟨ufc,ufa,by decide +kernel,by decide +kernel,by decide,by decide +kernel,
   ubt.ubs' (by decide +kernel),
@@ -252,20 +246,20 @@ theorem uzX {u₀ u₁:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2) (f:Model u₀ u�
   (d:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) d)
   (pass:AffinePassFor f d.natDegree marks):NativeSurplus f d marks:=
  SqCore.uzX cert hq f (SqCore.famPure f) ((uri f).card : ℤ) (by simp [cfg]) wfLo height cap d red pass
-private theorem _aw : cfg.checkAW 10288617900 2688 10283375025 2687 10748582015 (-1858) (-1086) 46 = true := by decide +kernel
-private theorem _rm10 : cfg.checkRM 1 5 0 (-3368586926218611561276) 12478825220604768 23186499628431306 11545723500982026 (-11835164924523834) (-88522946846064) 71709044949368 0 (-2355649610968192) = true := by decide +kernel
-private theorem _rm11 : cfg.checkRM 1 42 0 (-3369345108140396027940) 12478824512510312 23186747429947962 11545971963037482 (-11834651405155754) (-88273824622326) 71680645390984 0 (-2355769311469056) = true := by decide +kernel
-private theorem _rm12 : cfg.checkRM 1 42 37 (-3369657691023111028964) 12478704812009448 23186995786697274 11546220319786794 (-11834506240769450) (-88025467873014) 71674496623240 0 (-2355529776798464) = true := by decide +kernel
-private theorem _rm20 : cfg.checkRM 2 10 0 (-6737173847271257871374) 24957650422071848 46372999221303618 23091446984257458 (-23670329830897116) (-177045893556336) 143418089788750 0 (-4711299218323712) = true := by decide +kernel
-private theorem _rm21 : cfg.checkRM 2 84 0 (-6738690211114826804702) 24957649005882936 46373494824336930 23091943908368370 (-23669302792160956) (-176547649108860) 143361290671982 0 (-4711538619325440) = true := by decide +kernel
-private theorem _rm22 : cfg.checkRM 2 84 74 (-6739315376880256806750) 24957409604881208 46373991537835554 23092440621866994 (-23669012463388348) (-176050935610236) 143348993136494 0 (-4711059549984256) = true := by decide +kernel
+private theorem _aw : cfg.checkAW 10324269450 2667 10319026575 2666 10808518199 (-1860) (-908) 4 = true := by decide +kernel
+private theorem _rm10 : cfg.checkRM 1 5 0 (-3672544071426084857966) 13570788673126620 25370086595053956 12643237363218910 (-13068417952085318) (-76512574053776) 7068834047018 0 (-2522290588803550) = true := by decide +kernel
+private theorem _rm11 : cfg.checkRM 1 42 0 (-3673285192893894396990) 13570787965138872 25370330607050444 12643482039173294 (-13067856781753752) (-76267234511866) 7066446447970 0 (-2522407505121828) = true := by decide +kernel
+private theorem _rm12 : cfg.checkRM 1 42 37 (-3673594174589760421446) 13570671048820594 25370575361526524 12643726793649374 (-13067737299461128) (-76022480035786) 7065920094258 0 (-2522173540896844) = true := by decide +kernel
+private theorem _rm20 : cfg.checkRM 2 10 0 (-7345088137674017292028) 27141577327118436 50740173154336218 25286474708610934 (-26136835885744184) (-153025147999640) 14137668084068 0 (-5044581174050656) = true := by decide +kernel
+private theorem _rm21 : cfg.checkRM 2 84 0 (-7346570380609636370076) 27141575911142940 50740661178329194 25286964060519702 (-26135713545081052) (-152534468915820) 14132892885972 0 (-5044815006687212) = true := by decide +kernel
+private theorem _rm22 : cfg.checkRM 2 84 74 (-7347188344001368418988) 27141342078506384 50741150687281354 25287453569471862 (-26135474580495804) (-152044959963660) 14131840178548 0 (-5044347078237244) = true := by decide +kernel
 theorem squareProjection (q:ℕ) (hq:q=1\/q=2) (t k e n m v z exc f refund:ℤ)
  (hm : 0 <= m)
  (hv : 0 <= v)
  (sz : 0 <= z)
  (nn : 0 <= exc)
  (nf : 0 <= f)
- (short41b : 1000*t+1278*(2*n+m) <= 317310000+1210*v)
+ (short41b : 1000*t+1278*(2*n+m) <= 317877000+1210*v)
  (paid : 1076029767918+761999*z <= 4000000*t+7374062*n+3669377*m-3862504*v+7115*f-33241*exc)
  (apos : 0 <= e)
  (res : 10*k-2*e <= 8*t-2097176)
@@ -275,11 +269,11 @@ theorem squareProjection (q:ℕ) (hq:q=1\/q=2) (t k e n m v z exc f refund:ℤ)
  (joint : 3*e+2*z <= 11*k+8*(n+m)+8*n-27*v)
  (den : z <= k+2*n)
  (cross : 1000*t+1200*(n+m) <= 297500000+1090*v+68*z)
- (region : 296160 <= t+4*n+2*m-2*v)
+ (region : 308160 <= t+4*n+2*m-2*v)
  (cash : 241132<=f \/ exc-z<=f)
  (degree : 1048576 <= 3*t+4*e-5*k \/ 80000 < e \/ t < 190000 \/ 275000 < t \/ k < -51000 \/ 25000 < k) :
- t <= 313234 /\
- v <= 19350 /\
+ t <= 309310 /\
+ v <= 19378 /\
  cfg.AffinePass q t n m v exc f refund z := by
  refine ⟨?_,?_,?_⟩
  .   linarith only[hm,apos,res,joint,den,cross,region]
@@ -293,31 +287,49 @@ theorem squareProjection (q:ℕ) (hq:q=1\/q=2) (t k e n m v z exc f refund:ℤ)
        linarith only[hm,hv,nf,short41b,res,lower,joint,den,cross]
      . rw [SqCore.rawMargin_of_check _rm10]
        rcases cash with full|feeLower
-       . linarith only[hm,hv,sz,nn,paid,region,full]
        . rcases degree with d0|d1|d2|d3|d4|d5
-         . linarith only[hv,res,lower,finite,parity,joint,region,feeLower,d0]
-         . linarith only[hv,res,lower,finite,parity,joint,region,feeLower,d1]
-         . linarith only[hm,hv,nn,nf,res,lower,parity,den,d2]
+         . linarith only[hv,res,lower,finite,parity,joint,region,full,d0]
+         . linarith only[hv,res,lower,finite,parity,joint,region,full,d1]
+         . linarith only[hm,hv,nn,res,lower,finite,joint,full,d2]
+         . linarith only[hm,hv,res,lower,joint,den,region,full,d3]
+         . linarith only[hm,hv,nn,res,lower,joint,den,full,d4]
+         . linarith only[hm,hv,res,lower,joint,den,region,full,d5]
+       . rcases degree with d0|d1|d2|d3|d4|d5
+         . linarith only[hv,nf,res,lower,finite,parity,joint,region,d0]
+         . linarith only[hv,nf,res,lower,finite,parity,joint,region,d1]
+         . linarith only[hm,hv,nn,nf,res,lower,finite,joint,d2]
          . linarith only[hm,hv,nf,res,lower,joint,den,region,d3]
          . linarith only[hm,hv,nn,nf,res,lower,parity,den,d4]
          . linarith only[hm,hv,nf,res,lower,joint,den,region,d5]
      . rw [SqCore.rawMargin_of_check _rm11]
        rcases cash with full|feeLower
-       . linarith only[hm,hv,sz,nn,paid,region,full]
        . rcases degree with d0|d1|d2|d3|d4|d5
-         . linarith only[hv,res,lower,finite,parity,joint,region,feeLower,d0]
-         . linarith only[hv,res,lower,finite,parity,joint,region,feeLower,d1]
-         . linarith only[hm,hv,nn,nf,res,lower,parity,den,d2]
+         . linarith only[hv,res,lower,finite,parity,joint,region,full,d0]
+         . linarith only[hv,res,lower,finite,parity,joint,region,full,d1]
+         . linarith only[hm,hv,nn,res,lower,finite,joint,full,d2]
+         . linarith only[hm,hv,res,lower,joint,den,region,full,d3]
+         . linarith only[hm,hv,nn,res,lower,joint,den,full,d4]
+         . linarith only[hm,hv,res,lower,joint,den,region,full,d5]
+       . rcases degree with d0|d1|d2|d3|d4|d5
+         . linarith only[hv,nf,res,lower,finite,parity,joint,region,d0]
+         . linarith only[hv,nf,res,lower,finite,parity,joint,region,d1]
+         . linarith only[hm,hv,nn,nf,res,lower,finite,joint,d2]
          . linarith only[hm,hv,nf,res,lower,joint,den,region,d3]
          . linarith only[hm,hv,nn,nf,res,lower,parity,den,d4]
          . linarith only[hm,hv,nf,res,lower,joint,den,region,d5]
      . rw [SqCore.rawMargin_of_check _rm12]
        rcases cash with full|feeLower
-       . linarith only[hm,hv,sz,nn,paid,region,full]
        . rcases degree with d0|d1|d2|d3|d4|d5
-         . linarith only[hv,res,lower,finite,parity,joint,region,feeLower,d0]
-         . linarith only[hv,res,lower,finite,parity,joint,region,feeLower,d1]
-         . linarith only[hm,hv,nn,nf,res,lower,parity,den,d2]
+         . linarith only[hv,res,lower,finite,parity,joint,region,full,d0]
+         . linarith only[hv,res,lower,finite,parity,joint,region,full,d1]
+         . linarith only[hm,hv,nn,res,lower,finite,joint,full,d2]
+         . linarith only[hm,hv,res,lower,joint,den,region,full,d3]
+         . linarith only[hm,hv,nn,res,lower,joint,den,full,d4]
+         . linarith only[hm,hv,res,lower,joint,den,region,full,d5]
+       . rcases degree with d0|d1|d2|d3|d4|d5
+         . linarith only[hv,nf,res,lower,finite,parity,joint,region,d0]
+         . linarith only[hv,nf,res,lower,finite,parity,joint,region,d1]
+         . linarith only[hm,hv,nn,nf,res,lower,finite,joint,d2]
          . linarith only[hm,hv,nf,res,lower,joint,den,region,d3]
          . linarith only[hm,hv,nn,nf,res,lower,parity,den,d4]
          . linarith only[hm,hv,nf,res,lower,joint,den,region,d5]
@@ -329,43 +341,61 @@ theorem squareProjection (q:ℕ) (hq:q=1\/q=2) (t k e n m v z exc f refund:ℤ)
        linarith only[hm,hv,nf,short41b,res,lower,joint,den,cross]
      . rw [SqCore.rawMargin_of_check _rm20]
        rcases cash with full|feeLower
-       . linarith only[hm,hv,sz,nn,paid,region,full]
        . rcases degree with d0|d1|d2|d3|d4|d5
-         . linarith only[hv,res,lower,finite,parity,joint,region,feeLower,d0]
-         . linarith only[hv,res,lower,finite,parity,joint,region,feeLower,d1]
-         . linarith only[hm,hv,nn,nf,res,lower,parity,den,d2]
+         . linarith only[hv,res,lower,finite,parity,joint,region,full,d0]
+         . linarith only[hv,res,lower,finite,parity,joint,region,full,d1]
+         . linarith only[hm,hv,nn,res,lower,finite,joint,full,d2]
+         . linarith only[hm,hv,res,lower,joint,den,region,full,d3]
+         . linarith only[hm,hv,nn,res,lower,joint,den,full,d4]
+         . linarith only[hm,hv,res,lower,joint,den,region,full,d5]
+       . rcases degree with d0|d1|d2|d3|d4|d5
+         . linarith only[hv,nf,res,lower,finite,parity,joint,region,d0]
+         . linarith only[hv,nf,res,lower,finite,parity,joint,region,d1]
+         . linarith only[hm,hv,nn,nf,res,lower,finite,joint,d2]
          . linarith only[hm,hv,nf,res,lower,joint,den,region,d3]
          . linarith only[hm,hv,nn,nf,res,lower,parity,den,d4]
          . linarith only[hm,hv,nf,res,lower,joint,den,region,d5]
      . rw [SqCore.rawMargin_of_check _rm21]
        rcases cash with full|feeLower
-       . linarith only[hm,hv,sz,nn,paid,region,full]
        . rcases degree with d0|d1|d2|d3|d4|d5
-         . linarith only[hv,res,lower,finite,parity,joint,region,feeLower,d0]
-         . linarith only[hv,res,lower,finite,parity,joint,region,feeLower,d1]
-         . linarith only[hm,hv,nn,nf,res,lower,parity,den,d2]
+         . linarith only[hv,res,lower,finite,parity,joint,region,full,d0]
+         . linarith only[hv,res,lower,finite,parity,joint,region,full,d1]
+         . linarith only[hm,hv,nn,res,lower,finite,joint,full,d2]
+         . linarith only[hm,hv,res,lower,joint,den,region,full,d3]
+         . linarith only[hm,hv,nn,res,lower,joint,den,full,d4]
+         . linarith only[hm,hv,res,lower,joint,den,region,full,d5]
+       . rcases degree with d0|d1|d2|d3|d4|d5
+         . linarith only[hv,nf,res,lower,finite,parity,joint,region,d0]
+         . linarith only[hv,nf,res,lower,finite,parity,joint,region,d1]
+         . linarith only[hm,hv,nn,nf,res,lower,finite,joint,d2]
          . linarith only[hm,hv,nf,res,lower,joint,den,region,d3]
          . linarith only[hm,hv,nn,nf,res,lower,parity,den,d4]
          . linarith only[hm,hv,nf,res,lower,joint,den,region,d5]
      . rw [SqCore.rawMargin_of_check _rm22]
        rcases cash with full|feeLower
-       . linarith only[hm,hv,sz,nn,paid,region,full]
        . rcases degree with d0|d1|d2|d3|d4|d5
-         . linarith only[hv,res,lower,finite,parity,joint,region,feeLower,d0]
-         . linarith only[hv,res,lower,finite,parity,joint,region,feeLower,d1]
-         . linarith only[hm,hv,nn,nf,res,lower,parity,den,d2]
+         . linarith only[hv,res,lower,finite,parity,joint,region,full,d0]
+         . linarith only[hv,res,lower,finite,parity,joint,region,full,d1]
+         . linarith only[hm,hv,nn,res,lower,finite,joint,full,d2]
+         . linarith only[hm,hv,res,lower,joint,den,region,full,d3]
+         . linarith only[hm,hv,nn,res,lower,joint,den,full,d4]
+         . linarith only[hm,hv,res,lower,joint,den,region,full,d5]
+       . rcases degree with d0|d1|d2|d3|d4|d5
+         . linarith only[hv,nf,res,lower,finite,parity,joint,region,d0]
+         . linarith only[hv,nf,res,lower,finite,parity,joint,region,d1]
+         . linarith only[hm,hv,nn,nf,res,lower,finite,joint,d2]
          . linarith only[hm,hv,nf,res,lower,joint,den,region,d3]
          . linarith only[hm,hv,nn,nf,res,lower,parity,den,d4]
          . linarith only[hm,hv,nf,res,lower,joint,den,region,d5]
 theorem uzB {u₀ u₁:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2)
-  (f:Model u₀ u₁ q) (wfLo:5242874<= f.WF) (wfHi:f.WF<=5556108)
+  (f:Model u₀ u₁ q) (wfLo:5242874<= f.WF) (wfHi:f.WF<=5552184)
   (height:mixed q f.F<=42*q) (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
-  (cap: ∀ i,f.k i<=3) (ev:exceptionalCount f+3*(three f).card<=285945)
-  (threeCap:(three f).card<=19350)
+  (cap: ∀ i,f.k i<=3) (ev:exceptionalCount f+3*(three f).card<=289413)
+  (threeCap:(three f).card<=19378)
   (S:Finset K) (P:K->K[X]) (Az:K->Finset I)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<82131)
+  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<83301)
   (surplus:NativeSurplus f den marks):
   FamilyPayment u₀ u₁ q S P Az (5940000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q):=
- SqCore.uzB_gap cert 82131 (by decide) hq f (SqCore.famPure f) wfLo wfHi height den red cap threeCap (by change (uns f).card <= 241132; rw [uBFp]; exact min_le_left _ _) S P Az native gap surplus
+ SqCore.uzB_gap cert 83301 (by decide) hq f (SqCore.famPure f) wfLo wfHi height den red cap threeCap (by change (uns f).card <= 241132; rw [uBFp]; exact min_le_left _ _) S P Az native gap surplus
 end ProximityPrize.SubmissionBinaryLower.ufn.uARWHigh

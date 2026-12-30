@@ -785,12 +785,12 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "E" => FractionRing K[X]
 variable {u₀ u₁:I-> K} {q:ℕ} {f:Model u₀ u₁ q}
 variable {S:Finset K} {P:K-> K[X]} {Az:K-> Finset I} {z:K}
-private theorem vcap49 {e v:ℕ} (h:e+3*v<=285944):e+3*v<=285945/\v<=95315:=by omega
+private theorem vcap49 {e v:ℕ} (h:e+3*v<=289412):e+3*v<=289413/\v<=96471:=by omega
 theorem uCiE (price:ujy.uAQv (AlgebraicClosure K)) (hq:q=1\/q=2) (window:ResidualWindow f)
   (geom:Geometry f) (derivativeGate:ujF.DerivativeGate f)
-  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)<=529289)
+  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)<=531401)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<82131)
+  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<83301)
   (hz:z∈S) (d:NativeAt f z (P z) (Az z)) (low:LowRepresentative d)
   (s:ubh d.D) (mid:d.D.gj 1=0) (clean:MiddleStable f z)
   (R T:E) (normal:(d.D.f1.map planeMap).eval (planeValue s)/planeMap (d.D.gj 2) =
@@ -826,7 +826,7 @@ theorem uCiE (price:ujy.uAQv (AlgebraicClosure K)) (hq:q=1\/q=2) (window:Residua
      plane derivativeGate (vcap49 ev).1 (vcap49 ev).2 geom S P Az native agreement gap hz d low s mid clean
      R T normal spaceBig den red stable large
    have ticket:SliceTicket u₀ u₁ q (S \ F) P Az (5929000000000000000*q):=
-    SliceTicket.lineOrder Q 2456 15498 (406650640*q) 16758221559 375456869
+    SliceTicket.lineOrder Q 2456 15498 (412330735*q) 16764259127 383535659
      (uAQd.u7Y q)
      (uAQd.uAhd q hq) qn qd seed wt
      (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
@@ -881,7 +881,7 @@ theorem uCiE (price:ujy.uAQv (AlgebraicClosure K)) (hq:q=1\/q=2) (window:Residua
        (le_trans window.weightCap (by decide)) window.height
        plane derivativeGate (vcap49 ev).1 (vcap49 ev).2 geom S P Az native agreement gap hz d low s mid clean
        R T normal band den red stable large few geo
-     exact finish F exc (SliceTicket.lineOrder Q 2942 18538 (444604489*q) 20041462363 355713193
+     exact finish F exc (SliceTicket.lineOrder Q 2942 18538 (438845497*q) 20048187409 360320845
       (uAQcLow.u7Y q) (uAQcLow.uAhd q hq) qn qd seed wt
       (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
       (fun z hz=> deficit z (Finset.mem_sdiff.mp hz).1))
@@ -891,7 +891,7 @@ theorem uCiE (price:ujy.uAQv (AlgebraicClosure K)) (hq:q=1\/q=2) (window:Residua
         (le_trans window.weightCap (by decide)) window.height
         plane derivativeGate (vcap49 ev).1 (vcap49 ev).2 geom S P Az native agreement gap hz d low s mid clean
         R T normal band den red stable large many geo
-      exact finish F exc (SliceTicket.lineOrder Q 3228 14642 (590542101*q) 15816909983 246519093
+      exact finish F exc (SliceTicket.lineOrder Q 3228 14642 (633537177*q) 15820466265 249433425
        (uAQcHigh.u7Y q) (uAQcHigh.uAhd q hq) qn qd seed wt
        (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
        (fun z hz=> deficit z (Finset.mem_sdiff.mp hz).1))
@@ -900,7 +900,7 @@ theorem uCiE (price:ujy.uAQv (AlgebraicClosure K)) (hq:q=1\/q=2) (window:Residua
         (le_trans window.weightCap (by decide)) window.height
         plane derivativeGate (vcap49 ev).1 (vcap49 ev).2 geom S P Az native agreement gap hz d low s mid clean
         R T normal band den red stable large (by omega) geo
-      exact finish F exc (SliceTicket.lineOrder Q 3028 15778 (489018714*q) 17034739633 312158983
+      exact finish F exc (SliceTicket.lineOrder Q 3028 15778 (500262485*q) 17039615491 316026427
        (uAQcMid.u7Y q) (uAQcMid.uAhd q hq) qn qd seed wt
        (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
        (fun z hz=> deficit z (Finset.mem_sdiff.mp hz).1))
@@ -919,8 +919,8 @@ theorem uCiE (price:ujy.uAQv (AlgebraicClosure K)) (hq:q=1\/q=2) (window:Residua
     let AtSite:=fun outside:Finset (AlgebraicClosure K)=>
      ∀ x∈outside,(∀ i:I,ucP.ι (BinaryIRSProfile.domain i)≠x) /\
       ((d.D.gj 2).map ucP.ι).eval x=0/\((d.D.gj 0).map ucP.ι).eval x=0
-    have bound:d.D.W_F-5242874<=426595:=by
-     have hi:f.WF<=5669469:=le_trans window.weightCap (by decide)
+    have bound:d.D.W_F-5242874<=428636:=by
+     have hi:f.WF<=5671510:=le_trans window.weightCap (by decide)
      rw[d.weight]
      exact Nat.sub_le_sub_right hi 5242874
     have loc:=umy.uCPH s mid low.orderCap R T normal bound h upper lowerN space
@@ -941,7 +941,7 @@ theorem uCiE (price:ujy.uAQv (AlgebraicClosure K)) (hq:q=1\/q=2) (window:Residua
       (by intro t ht;norm_num) gap
       hz d low s mid clean R T normal band den red stable large
     have ticket:SliceTicket u₀ u₁ q (S \ F) P Az (5926000000000000000*q):=
-     SliceTicket.lineOrder Q 2072 15874 (600551550*q) 16814915795 263076979
+     SliceTicket.lineOrder Q 2072 15874 (594252283*q) 16814915795 265821799
       (uACz.u7Y q)
       (by rcases hq with rfl | rfl<;>decide +kernel) qn qd seed wt
       (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
@@ -1389,7 +1389,7 @@ open ubl (wY N)
 open udo (CapWitness)
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open ucb ubx ucV ucT.Weighted
-abbrev A6430:ℕ:=1476740
+abbrev A6430:ℕ:=1476660
 end ProximityPrize.SubmissionBinaryLower.ufn
 namespace ProximityPrize.SubmissionBinaryLower.ufn.uADf
 open ubl (wY N)

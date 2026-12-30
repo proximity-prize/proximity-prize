@@ -34,7 +34,7 @@ private theorem uAm1 {A B C₀ D E G p e u:F[X]} [PerfectRing F 2] (η:BF64 →+
  (eu:u=linear η low3*e^32+p^32)
  (dA:A.natDegree<=6010) (dB:B.natDegree<=6010) (dC:C₀.natDegree<=6010)
  (dD:D.natDegree<=6010) (dE:E.natDegree<=6010) (dG:G.natDegree<=6010)
- (nz:A≠0\/B≠0\/(C₀≠0/\e.natDegree<=500)) (dp:p.natDegree<=1202) (de67:e.natDegree<=1202) (safe:e.natDegree<=600\/e.natDegree+54<=p.natDegree) (large:808<=max p.natDegree e.natDegree) (cn:C₀≠0)
+ (nz:A≠0\/B≠0\/(C₀≠0/\e.natDegree<=500)) (dp:p.natDegree<=1202) (de67:e.natDegree<=1202) (safe:Safe78 η e p) (large:768<=max p.natDegree e.natDegree) (cn:C₀≠0)
  (eq:linear η high3*form65 A B C₀ u (e^32)+form65 D E G u (e^32)=0)
  (mix:p*C₀=e*G):False:=by
  let y:=linear η rowY
@@ -80,8 +80,8 @@ private theorem uAm1 {A B C₀ D E G p e u:F[X]} [PerfectRing F 2] (η:BF64 →+
   linear_combination (norm := (ring_nf; simp [CharTwo.two_eq_zero])) mix
 theorem uAbE [PerfectRing F 2] (η:BF64 →+* F) (block:uz1 ((algebraMap F (AlgebraicClosure F)).comp η)) {S:Source F} {p A B C₀ D E G:F[X]}
  (f:Frame S 32 65536 (linear η high3) (linear η low3) p)
- (lo:25856<=S.U.natDegree) (hi:S.U.natDegree<=38464) (den:S.e.natDegree<=1202)
- (safe:S.e.natDegree<=600\/S.e.natDegree+54<=p.natDegree)
+ (lo:24576<=S.U.natDegree) (hi:S.U.natDegree<=38464) (den:S.e.natDegree<=1202)
+ (safe:Safe78 η S.e p)
  (dA:A.natDegree<=6010) (dB:B.natDegree<=6010) (dC:C₀.natDegree<=6010)
  (dD:D.natDegree<=6010) (dE:E.natDegree<=6010) (dG:G.natDegree<=6010)
  (eq:linear η high3*form65 A B C₀ S.U (S.e^S.ℓ)+form65 D E G S.U (S.e^S.ℓ)=0)
@@ -151,8 +151,8 @@ local notation "ηK" => (algebraMap BF64 K)
 local notation "hiK" => linear ηK high3
 local notation "loK" => linear ηK low3
 private theorem uAnM (block:uz1 ((jK).comp ηK)) (f:Frame S 32 65536 hiK loK p)
- (lo:25856<=S.U.natDegree) (hi:S.U.natDegree<=38464) (den:S.e.natDegree<=1202)
- (safe:S.e.natDegree<=600\/S.e.natDegree+54<=p.natDegree)
+ (lo:24576<=S.U.natDegree) (hi:S.U.natDegree<=38464) (den:S.e.natDegree<=1202)
+ (safe:Safe78 ηK S.e p)
  (cc:max S.e.natDegree p.natDegree<=1202)
  {B:ℕ} (cheap:1202+6010<=B) (no:¬Witness S B)
  (w:Fin 3->Bool->K[X]) (dw:∀j i,(w j i).natDegree<=6010)
@@ -209,8 +209,8 @@ private theorem uAnM (block:uz1 ((jK).comp ηK)) (f:Frame S 32 65536 hiK loK p)
  .exact z2
  .exact z5
 theorem Frame.uCDd (block:uz1 ((jK).comp ηK)) (f:Frame S 32 65536 hiK loK p)
- (lo:25856<=S.U.natDegree) (hi:S.U.natDegree<=38464) (den:S.e.natDegree<=1202)
- (safe:S.e.natDegree<=600\/S.e.natDegree+54<=p.natDegree)
+ (lo:24576<=S.U.natDegree) (hi:S.U.natDegree<=38464) (den:S.e.natDegree<=1202)
+ (safe:Safe78 ηK S.e p)
  (k n c r B:ℕ) (ek:k<=6010) (ene:n=2) (ec:c<=1202)
  (cc:max S.e.natDegree p.natDegree<=c)
  (cheap:1202+6010<=B) (pos:0<r) (low:r<=32)

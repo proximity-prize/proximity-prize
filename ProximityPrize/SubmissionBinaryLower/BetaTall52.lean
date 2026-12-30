@@ -58,13 +58,13 @@ abbrev threeDepth:ℕ:=650
 abbrev finiteDepth:ℕ:=306
 abbrev ordinateCap:ℕ:=6032
 abbrev priceDegree:ℕ:=15920
-abbrev priceWeight:ℕ:=17339494899
-abbrev priceGap:ℕ:=230565359
-abbrev auxSeed (q:ℕ):=686536304*q
-abbrev priceSeed (q:ℕ):=686640128*q
+abbrev priceWeight:ℕ:=17345730731
+abbrev priceGap:ℕ:=233457599
+abbrev auxSeed (q:ℕ):=677923159*q
+abbrev priceSeed (q:ℕ):=678026983*q
 abbrev priceBudget (q:ℕ):=5939900000000000000*q
 def usQ (q:ℕ):CapWitness:=
- ⟨true,842,10670309376,104,143,428022,8649943618,(if q=1 then 19318155842 else 34312421522),0,0⟩
+ ⟨true,853,10991235924,101,141,427944,8759814323,(if q=1 then 19748953095 else 35119080688),0,0⟩
 theorem uzE (q:ℕ) (hq:q=1\/q=2):
   uhe.allowance base priceDegree priceWeight priceGap q (priceSeed q)
    (priceBudget q) (usQ q)=true:=by
@@ -76,7 +76,7 @@ theorem uyx (q H:ℕ) (height:H<=42*q):
 def sourceWeight (nReg nThree nFinite:ℕ):ℕ:=
  2*(base*A6430+(regularDepth*nReg+threeDepth*nThree)+finiteDepth*nFinite)-1
 theorem ufw {W WF nReg nThree nFinite:ℕ}
-  (wf:WF<=5669469) (three:nFinite<=45000) (hv:nThree<=95315)
+  (wf:WF<=5671510) (three:nFinite<=45000) (hv:nThree<=96471)
   (raw:W+2*regularDepth*nReg<= sourceWeight nReg nThree nFinite+slopeCap*(WF-1048574)):
   W<= priceWeight:=by
  have raw':=raw.trans (Nat.add_le_add_left
@@ -93,7 +93,7 @@ theorem ufv (W WF nReg nThree nFinite fits fitFinite:ℕ)
   (G lineSum charge:ℤ)
   (raw:W+2*regularDepth*nReg<= sourceWeight nReg nThree nFinite+slopeCap*(WF-1048574))
   (full:nFinite<= fitFinite+45000) (wf:1048574<= WF)
-  (gap:G<82131) (rootGap:G=(WF:ℤ)-1048574-charge)
+  (gap:G<83301) (rootGap:G=(WF:ℤ)-1048574-charge)
   (order:(2*base:ℤ)*fits+2*threeDepth*nThree+2*finiteDepth*fitFinite+slopeCap*charge<= lineSum):
   (W:ℤ)-lineSum+2*base*(fits-(A6430:ℤ))<= priceGap:=by
  have sp:1<=2*(base*A6430+(regularDepth*nReg+threeDepth*nThree)+finiteDepth*nFinite):=by
@@ -502,19 +502,19 @@ private theorem tail_debt (n₁ n₂ n₄ T H:ℕ) (ht:H<= T):
  rw[add_sub_add_comm,add_sub_add_comm]
  rw[<-add_assoc];exact add_le_add (add_le_add a b) c
 def affineWeight (n₀ n₁ n₃ E f:ℤ):ℤ:=
- 10261486847-2144*(n₀+n₁+E)-844*n₃+612*f
+ 10261174527-2144*(n₀+n₁+E)-844*n₃+612*f
 def sourcePart (q h:ℕ) (W tau:ℤ):ℤ:=
- let T:ℤ:=686536304*q
+ let T:ℤ:=677923159*q
  (W+1)*((T+1)*14916593-q*63421625660-h*2519171528) -
   (T+1)*66502312693253328+q*338160491928490735032+h*19199371708097922610 -
   tau*((T+1)*2519171528-q*18309969604776-h*3114326947880)
 def cofactorPart (q H h:ℕ) (W WF tau:ℤ):ℤ:=
- let T:ℤ:=686536304*q
+ let T:ℤ:=677923159*q
  (W-WF+2)*((T-H+1)*14900674-q*63316690366-h*2516116136) -
   (T-H+1)*66392280194469520+q*337398289637993552510+h*19164213125134096774 -
   tau*((T-H+1)*2516116136-q*18276439728024-h*3109291660216)
 def affineDebt (q H:ℕ) (n₀ n₁ n₃ nReg f r₄:ℤ):ℤ:=
- let T:ℕ:=686536304*q
+ let T:ℕ:=677923159*q
  let c:=primaryCost q T H 1952 2
  let a:=primaryCost q T H 1952 1
  2097152*c+n₀*(primaryCost q T H 1952 0-c)+n₁*(a-c) +
@@ -714,7 +714,7 @@ theorem ux3 (q:ℕ) (hq:q=1\/q=2) (corner:Fin 3)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ}
   (hn0:0<= n₀) (hn1:0<= n₁) (hn3:0<= n₃) (hE:0<= E) (htau:0<= tau)
   (hf:0<= f) (hr:0<= r₄) (hfail:uos q corner t n₀ n₁ n₃ E f r₄ tau<=0):
-  -1072578341430+4000000*t+7150965*n₀+3537956*n₁-3881738*n₃-820236*tau+148111*f+912789*r₄-72679*E<=0:=by
+  -1073919927174+4000000*t+7150965*n₀+3537956*n₁-3881738*n₃-820237*tau+148108*f+912789*r₄-72679*E<=0:=by
  rcases hq with rfl | rfl<;>fin_cases corner <;>
   norm_num[rawMargin,sourcePart,cofactorPart,affineWeight,affineDebt,primaryCost,uos,
    umq.1,umq.2,umr.1,umr.2,
@@ -725,28 +725,28 @@ theorem ux3 (q:ℕ) (hq:q=1\/q=2) (corner:Fin 3)
 private theorem paid42 (q:ℕ) (hq:q=1\/q=2) (corner:Fin 3)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ} (hn0:0<= n₀) (hn1:0<= n₁) (hn3:0<= n₃) (hE:0<= E)
   (htau:0<= tau) (hf:0<= f) (hr:0<= r₄)
-  (tauCap:tau<=426595) (fCap:f<=45000)
-  (sumCap:n₀+n₁<=264644) (extCap:E+3*n₃<=285945)
-  (hh:4091530*262144+10000000+820237*tau<=4000000*t+7150967*n₀+3537957*n₁-3881737*n₃+148104*f+912789*r₄-72677*E):0<uos q corner t n₀ n₁ n₃ E f r₄ tau:=by
+  (tauCap:tau<=428636) (fCap:f<=45000)
+  (sumCap:n₀+n₁<=265700) (extCap:E+3*n₃<=289413)
+  (hh:4096647*262144+10000000+820237*tau<=4000000*t+7150967*n₀+3537957*n₁-3881737*n₃+148104*f+912789*r₄-72677*E):0<uos q corner t n₀ n₁ n₃ E f r₄ tau:=by
  by_contra! bad
  have hc:=ux3 q hq corner hn0 hn1 hn3 hE htau hf hr bad
  linarith only[hc,hh,htau,hf,hr,hE,hn0,hn1,hn3,tauCap,fCap,sumCap,extCap]
 theorem uxc (q:ℕ) (hq:q=1\/q=2)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (ht0:0<= t) (hthi:t<=426595)
+  (ht0:0<= t) (hthi:t<=428636)
   (hn0:0<= n₀) (hn1:0<= n₁) (hn3:0<= n₃) (hE:0<= E) (htau0:0<= tau)
-  (h1:t+2*(n₀+n₁)<=529289) (hEn3:E+n₃<=285945) (htau_le:tau<= t)
+  (h1:t+2*(n₀+n₁)<=531401) (hEn3:E+n₃<=289413) (htau_le:tau<= t)
   (hf:0<= f) (hr:0<= r₄) (hr_le:r₄<= f)
-  (mid47:1000*t+1317*(n₀+n₁)<=321973000+1145*n₃) (ev47:E+3*n₃ <=285945)
-  (sh69:1000*t+1278*(2*n₀+n₁)<=317310000+1210*n₃) (fCap:f<=45000)
-  (short72:tau<=265000)
-  (hineq:4091530*262144+10000000+820237*tau<=4000000*t+7150967*n₀+3537957*n₁-3881737*n₃+148104*f+912789*r₄-72677*E):
+  (mid47:1000*t+1317*(n₀+n₁)<=322680000+1145*n₃) (ev47:E+3*n₃ <=289413)
+  (sh69:1000*t+1278*(2*n₀+n₁)<=317877000+1210*n₃) (fCap:f<=45000)
+  (short72:tau<=267000)
+  (hineq:4096647*262144+10000000+820237*tau<=4000000*t+7150967*n₀+3537957*n₁-3881737*n₃+148104*f+912789*r₄-72677*E):
   AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
  unfold AffinePass
  refine ⟨?_,?_,?_⟩
  .unfold affineWeight; lia
  .unfold affineWeight; lia
- .have sx:n₀+n₁<=264644:=by clear * - ht0 h1;omega
+ .have sx:n₀+n₁<=265700:=by clear * - ht0 h1;omega
   exact ⟨paid42 q hq 0 hn0 hn1 hn3 hE htau0 hf hr (htau_le.trans hthi) fCap sx ev47 hineq,
    paid42 q hq 1 hn0 hn1 hn3 hE htau0 hf hr (htau_le.trans hthi) fCap sx ev47 hineq,
    paid42 q hq 2 hn0 hn1 hn3 hE htau0 hf hr (htau_le.trans hthi) fCap sx ev47 hineq⟩
@@ -760,14 +760,14 @@ private theorem uxt {u₀ u₁:I->K} {q:ℕ} (f:Model u₀ u₁ q):
   (regular f).card<=2097152:=
  (Finset.card_le_univ _).trans (le_of_eq BinaryLargeGap.index_card)
 theorem uzB {u₀ u₁:I->K} {q:ℕ} {marks:Bool} (hq:q=1\/q=2)
-  (f:Model u₀ u₁ q) (wfLo:5242874<= f.WF) (wfHi:f.WF<=5669469)
+  (f:Model u₀ u₁ q) (wfLo:5242874<= f.WF) (wfHi:f.WF<=5671510)
   (height:mixed q f.F<=42*q)
   (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
-  (cap: ∀ i,f.k i<=3) (ev:exceptionalCount f+3*(three f).card<=285945)
+  (cap: ∀ i,f.k i<=3) (ev:exceptionalCount f+3*(three f).card<=289413)
   (smallOnes:count f.k 1<=262535)
   (S:Finset K) (P:K->K[X]) (Az:K->Finset I)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<82131)
+  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<83301)
   (surplus:NativeSurplus f den marks):
   FamilyPayment u₀ u₁ q S P Az
    (5940000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q):=by

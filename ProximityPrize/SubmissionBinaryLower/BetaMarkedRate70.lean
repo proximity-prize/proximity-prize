@@ -12,15 +12,15 @@ def un9:Rate:=⟨8990289,4494195,4447079,441041,242886,0,359824⟩
 def upR:Rate:=⟨8990289,4494195,4447079,441041,0,0,359824⟩
 def paid74 (W n0 n1 v den E i m:ℤ):Prop:=
  ∀ z:ℤ, i<=2*z -> (i<=z \/ 45000<=z) ->
- Rate.paid un9 4323426 W n0 n1 v den E z m
+ Rate.paid un9 4330500 W n0 n1 v den E z m
 theorem paid74.single {W n0 n1 v den E i m:ℤ}
- (p:Rate.paid unn 4323426 W n0 n1 v den E i m):paid74 W n0 n1 v den E i m:=by
+ (p:Rate.paid unn 4330500 W n0 n1 v den E i m):paid74 W n0 n1 v den E i m:=by
  intro z h _
  simp only[Rate.paid,unn,un9] at p ⊢
  omega
 theorem paid74.pair {W n0 n1 v den E i m:ℤ}
- (p:Rate.paid un9 4323426 W n0 n1 v den E i m)
- (q:Rate.paid upR 4281732 W n0 n1 v den E i m):paid74 W n0 n1 v den E i m:=by
+ (p:Rate.paid un9 4330500 W n0 n1 v den E i m)
+ (q:Rate.paid upR 4288806 W n0 n1 v den E i m):paid74 W n0 n1 v den E i m:=by
  intro z _ hz
  simp only[Rate.paid,upR,un9] at p q ⊢
  rcases hz with h|h <;> omega

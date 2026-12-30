@@ -21,7 +21,7 @@ structure RangeH74 (F n j r k reg n3 n1:ℕ):Prop where
  extra:k<=10933
  many:reg+n3<=2097152
  joint1:j<=n1
- defic:uug F n j r reg n3+1508*n+6000*(n1-j)<=11608*1476740+286857280
+ defic:uug F n j r reg n3+1508*n+6000*(n1-j)<=11608*1476660+286857280
 theorem uBYN {F n j r k reg n3 n1:ℕ} (h:RangeH74 F n j r k reg n3 n1):uug F n j r reg n3<=21500000000:=by
  have:=h.defic
  omega
@@ -95,12 +95,12 @@ theorem uBls {w n m v db dt du ix back j l g reg a h q F E boost:ℕ}
  (ps:uAZP ((w:ℤ)-5242874) n m v db dt du ix back j l g boost)
  (wf:5242874<=w)
  (shape:reg+n+m+v=2097152)
- (sm:150*db+228*dt+90*n+183*ix<=1640000) (few:n<=15000)
+ (sm:150*db+221*dt+90*n+183*ix<=1640000) (few:n<=15000)
  (jt:j<=dt) (jm:j<=m) (sl:h<=4*ix) (gg:50*q+boost<=50*dt)
  (money:F+20000000*(back-(du+9*dt))+10000^2*(20*db+9*du+19*dt+6*q+9*h)+
     3050000000*n+1420000000*m+2580250000*j+820250000*n <=
     10000^2*(4*w+5*(w-1048574)-20*1048575+20*ix)+3870250000*2097152+3229750000*v)
- (earned:10000*(w-1048574+4*(a+dt+ix))+28040*1476740+9500*v <=
+ (earned:10000*(w-1048574+4*(a+dt+ix))+28040*1476660+9500*v <=
     E+10000*(4*db+du+4*dt+q+h)+28040*(l+j)) (degree:db<=g+a):
  RangeH74 F n j db (db+dt+ix) reg v m /\
  5*uug F n j db reg v<E+5*(10100*l+20000*j+1200*g):=by
@@ -123,10 +123,10 @@ theorem uBls {w n m v db dt du ix back j l g reg a h q F E boost:ℕ}
  .have hmZ:((m-j:ℕ):ℤ)=(m:ℤ)-j:=by clear * - jm;omega
   have hq0:(0:ℤ)<=q:=by positivity
   have hh0:(0:ℤ)<=h:=by positivity
-  have:(uug F n j db reg v:ℤ)+1508*n+6000*((m-j:ℕ):ℤ)<=11608*1476740+286857280:=by
+  have:(uug F n j db reg v:ℤ)+1508*n+6000*((m-j:ℕ):ℤ)<=11608*1476660+286857280:=by
    linarith only[p2,hmon,hbk,hloZ,hshZ,hmZ,hq0,hh0,Int.natCast_nonneg (m-j)]
   exact_mod_cast this
- .have hearn:10000*((w:ℤ)-1048574+4*(a+dt+ix))+28040*1476740+9500*v <=
+ .have hearn:10000*((w:ℤ)-1048574+4*(a+dt+ix))+28040*1476660+9500*v <=
      E+10000*(4*db+du+4*dt+q+h)+28040*(l+j):=by
    have h0:((w-1048574:ℕ):ℤ)=(w:ℤ)-1048574:=by clear * - wf;omega
    have h1:=Int.ofNat_le.mpr earned
@@ -611,8 +611,8 @@ include w in
 theorem uDGf (a:udI D U P S r t u g ix loss) (ct:ChartNative47 D)
  (pay:AccountH74 D r t u ix) (lowG:∀j∈Z₀,D.k j=0) (eq:Z₀.card=D.n0) {i:K} (hi:i∈U) (l k:ℕ)
  (lk:l<=D.n0) (kg:k<=r.natDegree) (deg:r.natDegree<=k+(S i).natDegree)
- (ok:1476740<=good D P S t i Z₀+l+ucL D t)
- (no:¬uij D r t u ix (2321+l+ucL D t) k 515):
+ (ok:1476660<=good D P S t i Z₀+l+ucL D t)
+ (no:¬uij D r t u ix (2401+l+ucL D t) k 515):
  b.uARL M/\5*(b.boxH74 M).W<b.u8g M i+5*(10100*l+20000*ucL D t+1200*k):=by
  have ps:=pay.work a.tn _ _ lk kg no
  have money:=b.left49 w ct
@@ -636,12 +636,12 @@ open udo (CapWitness)
 open ucb ucV ucT.Weighted BCHKSSubstitutionVanish
 open ubx (linePow)
 def capH74 (q:ℕ):CapWitness:=
- ⟨true,1042,10268657817,134,122,428043,10756850944,(if q=1 then 21023411609 else 36669487329),0,0⟩
+ ⟨true,1042,10268657817,134,122,427963,10758858341,(if q=1 then 21025419006 else 36672498425),0,0⟩
 theorem uBkc {W:ℕ} {T z0 z1:Finset I} (v:I->ℕ)
  (disj:Disjoint z0 z1)
- (h:W+1508*z0.card+6000*z1.card<=11608*1476740+286857280)
+ (h:W+1508*z0.card+6000*z1.card<=11608*1476660+286857280)
  (k0:∀i∈z0,10100<=v i) (k1:∀i∈z1,5608<=v i) (k2:∀i:I,i∉z0→i∉z1->11608<=v i):
- (W:ℤ)-(∑i∈T,(v i:ℤ))+2*(5804:ℤ)*((T.card:ℤ)-1476740)<=286857280:=by
+ (W:ℤ)-(∑i∈T,(v i:ℤ))+2*(5804:ℤ)*((T.card:ℤ)-1476660)<=286857280:=by
  have lb (i:I):11608<=v i+(if i∈z0 then 1508 else 0)+(if i∈z1 then 6000 else 0):=by
   by_cases h0:i∈z0
   .have h1:i∉z1:=Finset.disjoint_left.mp disj h0
@@ -673,7 +673,7 @@ theorem payH74 {u₀ u₁:I-> K} {q:ℕ} (hq:q=1\/q=2)
  have sz:ubm Q wY<=21500000000:=wt.trans (uBYN ok)
  have debt:=ok.defic
  have h1c:=uv0 D t
- have hd:ubm Q wY+1508*z0.card+6000*(ugf D t).card<=11608*1476740+286857280:=by
+ have hd:ubm Q wY+1508*z0.card+6000*(ugf D t).card<=11608*1476660+286857280:=by
   rw[z0c]
   change ubm Q wY<=uug _ _ _ _ _ _ at wt
   clear * - wt debt h1c
@@ -715,7 +715,7 @@ structure RangeH7476S (F n j r k reg n3 n1:ℕ):Prop where
  extra:k<=10933
  many:reg+n3<=2097152
  joint1:j<=n1
- defic:uug76S F n j r reg n3+1950*n+6000*(n1-j)<=12100*1476740+323136000
+ defic:uug76S F n j r reg n3+1950*n+6000*(n1-j)<=12100*1476660+323136000
 theorem uBYN76S {F n j r k reg n3 n1:ℕ} (h:RangeH7476S F n j r k reg n3 n1):uug76S F n j r reg n3<=21500000000:=by
  have:=h.defic
  omega
@@ -789,12 +789,12 @@ theorem uBls76S {w n m v db dt du ix back j l g reg a h q F E boost:ℕ}
  (ps:uAZP76S ((w:ℤ)-5242874) n m v db dt du ix back j l g boost)
  (wf:5242874<=w)
  (shape:reg+n+m+v=2097152)
- (sm:150*db+228*dt+90*n+183*ix<=1640000) (few:n<=15000)
+ (sm:150*db+221*dt+90*n+183*ix<=1640000) (few:n<=15000)
  (jt:j<=dt) (jm:j<=m) (sl:h<=4*ix) (gg:50*q+boost<=50*dt)
  (money:F+20000000*(back-(du+9*dt))+10000^2*(20*db+9*du+19*dt+6*q+9*h)+
     3050000000*n+1420000000*m+2580250000*j+820250000*n <=
     10000^2*(4*w+5*(w-1048574)-20*1048575+20*ix)+3870250000*2097152+3229750000*v)
- (earned:10000*(w-1048574+4*(a+dt+ix))+30500*1476740+9500*v <=
+ (earned:10000*(w-1048574+4*(a+dt+ix))+30500*1476660+9500*v <=
     E+10000*(4*db+du+4*dt+q+h)+30500*(l+j)) (degree:db<=g+a):
  RangeH7476S F n j db (db+dt+ix) reg v m /\
  5*uug76S F n j db reg v<E+5*(10150*l+20000*j+2000*g):=by
@@ -817,10 +817,10 @@ theorem uBls76S {w n m v db dt du ix back j l g reg a h q F E boost:ℕ}
  .have hmZ:((m-j:ℕ):ℤ)=(m:ℤ)-j:=by clear * - jm;omega
   have hq0:(0:ℤ)<=q:=by positivity
   have hh0:(0:ℤ)<=h:=by positivity
-  have:(uug76S F n j db reg v:ℤ)+1950*n+6000*((m-j:ℕ):ℤ)<=12100*1476740+323136000:=by
+  have:(uug76S F n j db reg v:ℤ)+1950*n+6000*((m-j:ℕ):ℤ)<=12100*1476660+323136000:=by
    linarith only[p2,hmon,hbk,hloZ,hshZ,hmZ,hq0,hh0,Int.natCast_nonneg (m-j)]
   exact_mod_cast this
- .have hearn:10000*((w:ℤ)-1048574+4*(a+dt+ix))+30500*1476740+9500*v <=
+ .have hearn:10000*((w:ℤ)-1048574+4*(a+dt+ix))+30500*1476660+9500*v <=
      E+10000*(4*db+du+4*dt+q+h)+30500*(l+j):=by
    have h0:((w-1048574:ℕ):ℤ)=(w:ℤ)-1048574:=by clear * - wf;omega
    have h1:=Int.ofNat_le.mpr earned
@@ -1305,8 +1305,8 @@ include w in
 theorem uDGf76S (a:udI D U P S r t u g ix loss) (ct:ChartNative47 D)
  (pay:AccountH7476S D r t u ix) (lowG:∀j∈Z₀,D.k j=0) (eq:Z₀.card=D.n0) {i:K} (hi:i∈U) (l k:ℕ)
  (lk:l<=D.n0) (kg:k<=r.natDegree) (deg:r.natDegree<=k+(S i).natDegree)
- (ok:1476740<=good D P S t i Z₀+l+ucL D t)
- (no:¬uij D r t u ix (2321+l+ucL D t) k 515):
+ (ok:1476660<=good D P S t i Z₀+l+ucL D t)
+ (no:¬uij D r t u ix (2401+l+ucL D t) k 515):
  b.uARL76S M/\5*(b.boxH7476S M).W<b.u8g76S M i+5*(10150*l+20000*ucL D t+2000*k):=by
  have ps:=pay.work a.tn _ _ lk kg no
  have money:=b.left49 w ct
@@ -1330,12 +1330,12 @@ open udo (CapWitness)
 open ucb ucV ucT.Weighted BCHKSSubstitutionVanish
 open ubx (linePow)
 def capH7476S (q:ℕ):CapWitness:=
- ⟨true,1174,10117648144,136,111,428054,12114651380,(if q=1 then 22230202372 else 38404168638),0,0⟩
+ ⟨true,1174,10117648144,136,111,427974,12116912536,(if q=1 then 22232463528 else 38407560371),0,0⟩
 theorem uBkc76S {W:ℕ} {T z0 z1:Finset I} (v:I->ℕ)
  (disj:Disjoint z0 z1)
- (h:W+1950*z0.card+6000*z1.card<=12100*1476740+323136000)
+ (h:W+1950*z0.card+6000*z1.card<=12100*1476660+323136000)
  (k0:∀i∈z0,10150<=v i) (k1:∀i∈z1,6100<=v i) (k2:∀i:I,i∉z0→i∉z1->12100<=v i):
- (W:ℤ)-(∑i∈T,(v i:ℤ))+2*(6050:ℤ)*((T.card:ℤ)-1476740)<=323136000:=by
+ (W:ℤ)-(∑i∈T,(v i:ℤ))+2*(6050:ℤ)*((T.card:ℤ)-1476660)<=323136000:=by
  have lb (i:I):12100<=v i+(if i∈z0 then 1950 else 0)+(if i∈z1 then 6000 else 0):=by
   by_cases h0:i∈z0
   .have h1:i∉z1:=Finset.disjoint_left.mp disj h0
@@ -1367,7 +1367,7 @@ theorem payH7476S {u₀ u₁:I-> K} {q:ℕ} (hq:q=1\/q=2)
  have sz:ubm Q wY<=21500000000:=wt.trans (uBYN76S ok)
  have debt:=ok.defic
  have h1c:=uv0 D t
- have hd:ubm Q wY+1950*z0.card+6000*(ugf D t).card<=12100*1476740+323136000:=by
+ have hd:ubm Q wY+1950*z0.card+6000*(ugf D t).card<=12100*1476660+323136000:=by
   rw[z0c]
   change ubm Q wY<=uug76S _ _ _ _ _ _ at wt
   clear * - wt debt h1c
@@ -1409,7 +1409,7 @@ structure RangeH7476T (F n j r k reg n3 n1:ℕ):Prop where
  extra:k<=10933
  many:reg+n3<=2097152
  joint1:j<=n1
- defic:uug76T F n j r reg n3+816*n+6000*(n1-j)<=12950*1476740+301072000
+ defic:uug76T F n j r reg n3+816*n+6000*(n1-j)<=12950*1476660+301072000
 theorem uBYN76T {F n j r k reg n3 n1:ℕ} (h:RangeH7476T F n j r k reg n3 n1):uug76T F n j r reg n3<=21500000000:=by
  have:=h.defic
  omega
@@ -1483,12 +1483,12 @@ theorem uBls76T {w n m v db dt du ix back j l g reg a h q F E boost:ℕ}
  (ps:uAZP76T ((w:ℤ)-5242874) n m v db dt du ix back j l g boost)
  (wf:5242874<=w)
  (shape:reg+n+m+v=2097152)
- (sm:150*db+228*dt+90*n+183*ix<=1640000) (few:n<=15000)
+ (sm:150*db+221*dt+90*n+183*ix<=1640000) (few:n<=15000)
  (jt:j<=dt) (jm:j<=m) (sl:h<=4*ix) (gg:50*q+boost<=50*dt)
  (money:F+20000000*(back-(du+9*dt))+10000^2*(20*db+9*du+19*dt+6*q+9*h)+
     3050000000*n+1420000000*m+2580250000*j+820250000*n <=
     10000^2*(4*w+5*(w-1048574)-20*1048575+20*ix)+3870250000*2097152+3229750000*v)
- (earned:10000*(w-1048574+4*(a+dt+ix))+34750*1476740+9500*v <=
+ (earned:10000*(w-1048574+4*(a+dt+ix))+34750*1476660+9500*v <=
     E+10000*(4*db+du+4*dt+q+h)+34750*(l+j)) (degree:db<=g+a):
  RangeH7476T F n j db (db+dt+ix) reg v m /\
  5*uug76T F n j db reg v<E+5*(12134*l+20000*j+320*g):=by
@@ -1511,10 +1511,10 @@ theorem uBls76T {w n m v db dt du ix back j l g reg a h q F E boost:ℕ}
  .have hmZ:((m-j:ℕ):ℤ)=(m:ℤ)-j:=by clear * - jm;omega
   have hq0:(0:ℤ)<=q:=by positivity
   have hh0:(0:ℤ)<=h:=by positivity
-  have:(uug76T F n j db reg v:ℤ)+816*n+6000*((m-j:ℕ):ℤ)<=12950*1476740+301072000:=by
+  have:(uug76T F n j db reg v:ℤ)+816*n+6000*((m-j:ℕ):ℤ)<=12950*1476660+301072000:=by
    linarith only[p2,hmon,hbk,hloZ,hshZ,hmZ,hq0,hh0,Int.natCast_nonneg (m-j)]
   exact_mod_cast this
- .have hearn:10000*((w:ℤ)-1048574+4*(a+dt+ix))+34750*1476740+9500*v <=
+ .have hearn:10000*((w:ℤ)-1048574+4*(a+dt+ix))+34750*1476660+9500*v <=
      E+10000*(4*db+du+4*dt+q+h)+34750*(l+j):=by
    have h0:((w-1048574:ℕ):ℤ)=(w:ℤ)-1048574:=by clear * - wf;omega
    have h1:=Int.ofNat_le.mpr earned
@@ -1999,8 +1999,8 @@ include w in
 theorem uDGf76T (a:udI D U P S r t u g ix loss) (ct:ChartNative47 D)
  (pay:AccountH7476T D r t u ix) (lowG:∀j∈Z₀,D.k j=0) (eq:Z₀.card=D.n0) {i:K} (hi:i∈U) (l k:ℕ)
  (lk:l<=D.n0) (kg:k<=r.natDegree) (deg:r.natDegree<=k+(S i).natDegree)
- (ok:1476740<=good D P S t i Z₀+l+ucL D t)
- (no:¬uij D r t u ix (2321+l+ucL D t) k 515):
+ (ok:1476660<=good D P S t i Z₀+l+ucL D t)
+ (no:¬uij D r t u ix (2401+l+ucL D t) k 515):
  b.uARL76T M/\5*(b.boxH7476T M).W<b.u8g76T M i+5*(12134*l+20000*ucL D t+320*k):=by
  have ps:=pay.work a.tn _ _ lk kg no
  have money:=b.left49 w ct
@@ -2024,12 +2024,12 @@ open udo (CapWitness)
 open ucb ucV ucT.Weighted BCHKSSubstitutionVanish
 open ubx (linePow)
 def capH7476T (q:ℕ):CapWitness:=
- ⟨true,1094,9828572482,140,118,428047,11288880498,(if q=1 then 21115355828 else 36587360991),0,0⟩
+ ⟨true,1094,9828572482,140,118,427967,11290987329,(if q=1 then 21117462659 else 36590521237),0,0⟩
 theorem uBkc76T {W:ℕ} {T z0 z1:Finset I} (v:I->ℕ)
  (disj:Disjoint z0 z1)
- (h:W+816*z0.card+6000*z1.card<=12950*1476740+301072000)
+ (h:W+816*z0.card+6000*z1.card<=12950*1476660+301072000)
  (k0:∀i∈z0,12134<=v i) (k1:∀i∈z1,6950<=v i) (k2:∀i:I,i∉z0→i∉z1->12950<=v i):
- (W:ℤ)-(∑i∈T,(v i:ℤ))+2*(6475:ℤ)*((T.card:ℤ)-1476740)<=301072000:=by
+ (W:ℤ)-(∑i∈T,(v i:ℤ))+2*(6475:ℤ)*((T.card:ℤ)-1476660)<=301072000:=by
  have lb (i:I):12950<=v i+(if i∈z0 then 816 else 0)+(if i∈z1 then 6000 else 0):=by
   by_cases h0:i∈z0
   .have h1:i∉z1:=Finset.disjoint_left.mp disj h0
@@ -2061,7 +2061,7 @@ theorem payH7476T {u₀ u₁:I-> K} {q:ℕ} (hq:q=1\/q=2)
  have sz:ubm Q wY<=21500000000:=wt.trans (uBYN76T ok)
  have debt:=ok.defic
  have h1c:=uv0 D t
- have hd:ubm Q wY+816*z0.card+6000*(ugf D t).card<=12950*1476740+301072000:=by
+ have hd:ubm Q wY+816*z0.card+6000*(ugf D t).card<=12950*1476660+301072000:=by
   rw[z0c]
   change ubm Q wY<=uug76T _ _ _ _ _ _ at wt
   clear * - wt debt h1c
@@ -2103,7 +2103,7 @@ structure RangeH7476V (F n j r k reg n3 n1:ℕ):Prop where
  extra:k<=10933
  many:reg+n3<=2097152
  joint1:j<=n1
- defic:uug76V F n j r reg n3+762*n+6000*(n1-j)<=12100*1476740+323136000
+ defic:uug76V F n j r reg n3+762*n+6000*(n1-j)<=12100*1476660+323136000
 theorem uBYN76V {F n j r k reg n3 n1:ℕ} (h:RangeH7476V F n j r k reg n3 n1):uug76V F n j r reg n3<=21500000000:=by
  have:=h.defic
  omega
@@ -2177,12 +2177,12 @@ theorem uBls76V {w n m v db dt du ix back j l g reg a h q F E boost:ℕ}
  (ps:uAZP76V ((w:ℤ)-5242874) n m v db dt du ix back j l g boost)
  (wf:5242874<=w)
  (shape:reg+n+m+v=2097152)
- (sm:150*db+228*dt+90*n+183*ix<=1640000) (few:n<=15000)
+ (sm:150*db+221*dt+90*n+183*ix<=1640000) (few:n<=15000)
  (jt:j<=dt) (jm:j<=m) (sl:h<=4*ix) (gg:50*q+boost<=50*dt)
  (money:F+20000000*(back-(du+9*dt))+10000^2*(20*db+9*du+19*dt+6*q+9*h)+
     3050000000*n+1420000000*m+2580250000*j+820250000*n <=
     10000^2*(4*w+5*(w-1048574)-20*1048575+20*ix)+3870250000*2097152+3229750000*v)
- (earned:10000*(w-1048574+4*(a+dt+ix))+30500*1476740+9500*v <=
+ (earned:10000*(w-1048574+4*(a+dt+ix))+30500*1476660+9500*v <=
     E+10000*(4*db+du+4*dt+q+h)+30500*(l+j)) (degree:db<=g+a):
  RangeH7476V F n j db (db+dt+ix) reg v m /\
  5*uug76V F n j db reg v<E+5*(11338*l+20000*j+240*g):=by
@@ -2205,10 +2205,10 @@ theorem uBls76V {w n m v db dt du ix back j l g reg a h q F E boost:ℕ}
  .have hmZ:((m-j:ℕ):ℤ)=(m:ℤ)-j:=by clear * - jm;omega
   have hq0:(0:ℤ)<=q:=by positivity
   have hh0:(0:ℤ)<=h:=by positivity
-  have:(uug76V F n j db reg v:ℤ)+762*n+6000*((m-j:ℕ):ℤ)<=12100*1476740+323136000:=by
+  have:(uug76V F n j db reg v:ℤ)+762*n+6000*((m-j:ℕ):ℤ)<=12100*1476660+323136000:=by
    linarith only[p2,hmon,hbk,hloZ,hshZ,hmZ,hq0,hh0,Int.natCast_nonneg (m-j)]
   exact_mod_cast this
- .have hearn:10000*((w:ℤ)-1048574+4*(a+dt+ix))+30500*1476740+9500*v <=
+ .have hearn:10000*((w:ℤ)-1048574+4*(a+dt+ix))+30500*1476660+9500*v <=
      E+10000*(4*db+du+4*dt+q+h)+30500*(l+j):=by
    have h0:((w-1048574:ℕ):ℤ)=(w:ℤ)-1048574:=by clear * - wf;omega
    have h1:=Int.ofNat_le.mpr earned
@@ -2693,8 +2693,8 @@ include w in
 theorem uDGf76V (a:udI D U P S r t u g ix loss) (ct:ChartNative47 D)
  (pay:AccountH7476V D r t u ix) (lowG:∀j∈Z₀,D.k j=0) (eq:Z₀.card=D.n0) {i:K} (hi:i∈U) (l k:ℕ)
  (lk:l<=D.n0) (kg:k<=r.natDegree) (deg:r.natDegree<=k+(S i).natDegree)
- (ok:1476740<=good D P S t i Z₀+l+ucL D t)
- (no:¬uij D r t u ix (2321+l+ucL D t) k 515):
+ (ok:1476660<=good D P S t i Z₀+l+ucL D t)
+ (no:¬uij D r t u ix (2401+l+ucL D t) k 515):
  b.uARL76V M/\5*(b.boxH7476V M).W<b.u8g76V M i+5*(11338*l+20000*ucL D t+240*k):=by
  have ps:=pay.work a.tn _ _ lk kg no
  have money:=b.left49 w ct
@@ -2718,12 +2718,12 @@ open udo (CapWitness)
 open ucb ucV ucT.Weighted BCHKSSubstitutionVanish
 open ubx (linePow)
 def capH7476V (q:ℕ):CapWitness:=
- ⟨true,1174,10117648144,136,111,428054,12114651380,(if q=1 then 22230202372 else 38404168638),0,0⟩
+ ⟨true,1174,10117648144,136,111,427974,12116912536,(if q=1 then 22232463528 else 38407560371),0,0⟩
 theorem uBkc76V {W:ℕ} {T z0 z1:Finset I} (v:I->ℕ)
  (disj:Disjoint z0 z1)
- (h:W+762*z0.card+6000*z1.card<=12100*1476740+323136000)
+ (h:W+762*z0.card+6000*z1.card<=12100*1476660+323136000)
  (k0:∀i∈z0,11338<=v i) (k1:∀i∈z1,6100<=v i) (k2:∀i:I,i∉z0→i∉z1->12100<=v i):
- (W:ℤ)-(∑i∈T,(v i:ℤ))+2*(6050:ℤ)*((T.card:ℤ)-1476740)<=323136000:=by
+ (W:ℤ)-(∑i∈T,(v i:ℤ))+2*(6050:ℤ)*((T.card:ℤ)-1476660)<=323136000:=by
  have lb (i:I):12100<=v i+(if i∈z0 then 762 else 0)+(if i∈z1 then 6000 else 0):=by
   by_cases h0:i∈z0
   .have h1:i∉z1:=Finset.disjoint_left.mp disj h0
@@ -2755,7 +2755,7 @@ theorem payH7476V {u₀ u₁:I-> K} {q:ℕ} (hq:q=1\/q=2)
  have sz:ubm Q wY<=21500000000:=wt.trans (uBYN76V ok)
  have debt:=ok.defic
  have h1c:=uv0 D t
- have hd:ubm Q wY+762*z0.card+6000*(ugf D t).card<=12100*1476740+323136000:=by
+ have hd:ubm Q wY+762*z0.card+6000*(ugf D t).card<=12100*1476660+323136000:=by
   rw[z0c]
   change ubm Q wY<=uug76V _ _ _ _ _ _ at wt
   clear * - wt debt h1c
@@ -2797,7 +2797,7 @@ structure RangeH7476W (F n j r k reg n3 n1:ℕ):Prop where
  extra:k<=10933
  many:reg+n3<=2097152
  joint1:j<=n1
- defic:uug76W F n j r reg n3+1950*n+6000*(n1-j)<=12450*1476740+301032000
+ defic:uug76W F n j r reg n3+1950*n+6000*(n1-j)<=12450*1476660+301032000
 theorem uBYN76W {F n j r k reg n3 n1:ℕ} (h:RangeH7476W F n j r k reg n3 n1):uug76W F n j r reg n3<=21500000000:=by
  have:=h.defic
  omega
@@ -2871,12 +2871,12 @@ theorem uBls76W {w n m v db dt du ix back j l g reg a h q F E boost:ℕ}
  (ps:uAZP76W ((w:ℤ)-5242874) n m v db dt du ix back j l g boost)
  (wf:5242874<=w)
  (shape:reg+n+m+v=2097152)
- (sm:150*db+228*dt+90*n+183*ix<=1640000) (few:n<=15000)
+ (sm:150*db+221*dt+90*n+183*ix<=1640000) (few:n<=15000)
  (jt:j<=dt) (jm:j<=m) (sl:h<=4*ix) (gg:50*q+boost<=50*dt)
  (money:F+20000000*(back-(du+9*dt))+10000^2*(20*db+9*du+19*dt+6*q+9*h)+
     3050000000*n+1420000000*m+2580250000*j+820250000*n <=
     10000^2*(4*w+5*(w-1048574)-20*1048575+20*ix)+3870250000*2097152+3229750000*v)
- (earned:10000*(w-1048574+4*(a+dt+ix))+32250*1476740+9500*v <=
+ (earned:10000*(w-1048574+4*(a+dt+ix))+32250*1476660+9500*v <=
     E+10000*(4*db+du+4*dt+q+h)+32250*(l+j)) (degree:db<=g+a):
  RangeH7476W F n j db (db+dt+ix) reg v m /\
  5*uug76W F n j db reg v<E+5*(10500*l+20000*j+2000*g):=by
@@ -2899,10 +2899,10 @@ theorem uBls76W {w n m v db dt du ix back j l g reg a h q F E boost:ℕ}
  .have hmZ:((m-j:ℕ):ℤ)=(m:ℤ)-j:=by clear * - jm;omega
   have hq0:(0:ℤ)<=q:=by positivity
   have hh0:(0:ℤ)<=h:=by positivity
-  have:(uug76W F n j db reg v:ℤ)+1950*n+6000*((m-j:ℕ):ℤ)<=12450*1476740+301032000:=by
+  have:(uug76W F n j db reg v:ℤ)+1950*n+6000*((m-j:ℕ):ℤ)<=12450*1476660+301032000:=by
    linarith only[p2,hmon,hbk,hloZ,hshZ,hmZ,hq0,hh0,Int.natCast_nonneg (m-j)]
   exact_mod_cast this
- .have hearn:10000*((w:ℤ)-1048574+4*(a+dt+ix))+32250*1476740+9500*v <=
+ .have hearn:10000*((w:ℤ)-1048574+4*(a+dt+ix))+32250*1476660+9500*v <=
      E+10000*(4*db+du+4*dt+q+h)+32250*(l+j):=by
    have h0:((w-1048574:ℕ):ℤ)=(w:ℤ)-1048574:=by clear * - wf;omega
    have h1:=Int.ofNat_le.mpr earned
@@ -3387,8 +3387,8 @@ include w in
 theorem uDGf76W (a:udI D U P S r t u g ix loss) (ct:ChartNative47 D)
  (pay:AccountH7476W D r t u ix) (lowG:∀j∈Z₀,D.k j=0) (eq:Z₀.card=D.n0) {i:K} (hi:i∈U) (l k:ℕ)
  (lk:l<=D.n0) (kg:k<=r.natDegree) (deg:r.natDegree<=k+(S i).natDegree)
- (ok:1476740<=good D P S t i Z₀+l+ucL D t)
- (no:¬uij D r t u ix (2321+l+ucL D t) k 515):
+ (ok:1476660<=good D P S t i Z₀+l+ucL D t)
+ (no:¬uij D r t u ix (2401+l+ucL D t) k 515):
  b.uARL76W M/\5*(b.boxH7476W M).W<b.u8g76W M i+5*(10500*l+20000*ucL D t+2000*k):=by
  have ps:=pay.work a.tn _ _ lk kg no
  have money:=b.left49 w ct
@@ -3412,12 +3412,12 @@ open udo (CapWitness)
 open ucb ucV ucT.Weighted BCHKSSubstitutionVanish
 open ubx (linePow)
 def capH7476W (q:ℕ):CapWitness:=
- ⟨true,1094,9828572482,140,118,428047,11287383092,(if q=1 then 21113858422 else 36585114882),0,0⟩
+ ⟨true,1094,9828572482,140,118,427967,11289489643,(if q=1 then 21115964973 else 36588274709),0,0⟩
 theorem uBkc76W {W:ℕ} {T z0 z1:Finset I} (v:I->ℕ)
  (disj:Disjoint z0 z1)
- (h:W+1950*z0.card+6000*z1.card<=12450*1476740+301032000)
+ (h:W+1950*z0.card+6000*z1.card<=12450*1476660+301032000)
  (k0:∀i∈z0,10500<=v i) (k1:∀i∈z1,6450<=v i) (k2:∀i:I,i∉z0→i∉z1->12450<=v i):
- (W:ℤ)-(∑i∈T,(v i:ℤ))+2*(6225:ℤ)*((T.card:ℤ)-1476740)<=301032000:=by
+ (W:ℤ)-(∑i∈T,(v i:ℤ))+2*(6225:ℤ)*((T.card:ℤ)-1476660)<=301032000:=by
  have lb (i:I):12450<=v i+(if i∈z0 then 1950 else 0)+(if i∈z1 then 6000 else 0):=by
   by_cases h0:i∈z0
   .have h1:i∉z1:=Finset.disjoint_left.mp disj h0
@@ -3449,7 +3449,7 @@ theorem payH7476W {u₀ u₁:I-> K} {q:ℕ} (hq:q=1\/q=2)
  have sz:ubm Q wY<=21500000000:=wt.trans (uBYN76W ok)
  have debt:=ok.defic
  have h1c:=uv0 D t
- have hd:ubm Q wY+1950*z0.card+6000*(ugf D t).card<=12450*1476740+301032000:=by
+ have hd:ubm Q wY+1950*z0.card+6000*(ugf D t).card<=12450*1476660+301032000:=by
   rw[z0c]
   change ubm Q wY<=uug76W _ _ _ _ _ _ at wt
   clear * - wt debt h1c

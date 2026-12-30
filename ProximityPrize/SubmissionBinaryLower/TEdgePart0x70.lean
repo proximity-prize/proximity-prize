@@ -4829,7 +4829,7 @@ theorem extra9x873 {x:ℕ->ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  unfold yDegree at ie ic bcap yd ⊢
  linarith only[ii,iv,ik,ir,ie,ig,ic,cap75,dh75,bcap,fee,yd,refund]
 theorem uB8j {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=16)):up6 x db dp fund τ:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=16)) (wind78:EdgeWind4 x db dp fund):up6 x db dp fund τ:=by
  have hh₀:=ac.hh
  have ht:=ac.ht
  have mass:=ac.mass
@@ -4842,7 +4842,7 @@ theorem uB8j {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
  have low:=Int.cast_le (R:=ℚ).mpr (show 32<=y by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr mass
  push_cast at cash ds low fee
- left;refine ⟨extra9x1228 ac row,extra9x1352 ac row,?_, ?_⟩
+ left;refine ⟨wind78,?_⟩;refine ⟨extra9x1228 ac row,extra9x1352 ac row,?_, ?_⟩
  .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 ux7 0 (uB74 (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
@@ -4855,7 +4855,7 @@ theorem uB8j {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
  refine ⟨by linarith only[low,yd],?_⟩
  linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
 theorem uB8q {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=32 /\ y<=18560 /\ 3*m<=17408+1*y)):up6 x db dp fund τ:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=32 /\ y<=18560 /\ 3*m<=17408+1*y)) (wind78:EdgeWind8 x db dp fund):up6 x db dp fund τ:=by
  have ext74:=uCCV ac row
  have hh₀:=ac.hh
  have ht:=ac.ht
@@ -4871,7 +4871,7 @@ theorem uB8q {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
  have high:=Int.cast_le (R:=ℚ).mpr (show y<=18560 by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr uhy
  push_cast at cash ds low fee high
- right;left;refine ⟨?_,?_⟩
+ right;left;refine ⟨wind78,?_⟩;refine ⟨?_,?_⟩
  .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75F1057 0 (Q75F1057good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75F1057] at pay
@@ -4930,7 +4930,7 @@ theorem uB8q {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
 theorem uB8r {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=32 /\ 18624<=y)):up6 x db dp fund τ:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=32 /\ 18624<=y)) (wind78:EdgeWind8 x db dp fund):up6 x db dp fund τ:=by
  have ext74:=uCCb ac row
  have hh₀:=ac.hh
  have ht:=ac.ht
@@ -4945,7 +4945,7 @@ theorem uB8r {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
  have low:=Int.cast_le (R:=ℚ).mpr (show 18624<=y by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr mass
  push_cast at cash ds low fee
- right;right;left;refine ⟨?_,?_⟩
+ right;right;left;refine ⟨wind78,?_⟩;refine ⟨?_,?_⟩
  .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75F1095 0 (Q75F1095good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75F1095] at pay
@@ -4982,7 +4982,7 @@ theorem uB8r {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
   push_cast at cash ds low fee
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
 theorem uB8s {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64 /\ y<=2560)):up6 x db dp fund τ:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64 /\ y<=2560)) (wind78:EdgeWind15 x db dp fund):up6 x db dp fund τ:=by
  have hh₀:=ac.hh
  have ht:=ac.ht
  have mass:=ac.mass
@@ -4997,7 +4997,7 @@ theorem uB8s {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
  have high:=Int.cast_le (R:=ℚ).mpr (show y<=2560 by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr mass
  push_cast at cash ds low fee high
- right;right;right;left;refine ⟨?_,?_⟩
+ right;right;right;left;refine ⟨wind78,?_⟩;refine ⟨?_,?_⟩
  .have sharper:=ac.extra75 (by omega)
   have tip:=Int.cast_le (R:=ℚ).mpr (show 20*m<=40+11*y by omega)
   push_cast at tip
@@ -5195,7 +5195,7 @@ theorem extra9x1079 {x:ℕ->ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  unfold yDegree at ie ic bcap yd ⊢
  linarith only[ii,iv,ik,ir,ie,ig,ic,cap75,dh75,bcap,fee,yd,refund]
 theorem uB8m {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=512 /\ 1024<=y /\ y<=3072 /\ 8*m<=y-1016)):up6 x db dp fund τ:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=512 /\ 1024<=y /\ y<=3072 /\ 8*m<=y-1016)) (wind78:EdgeWind128 x db dp fund):up6 x db dp fund τ:=by
  have x9e1079:=extra9x1079 ac row
  have ext74:=uCCY ac row
  have hh₀:=ac.hh
@@ -5212,7 +5212,7 @@ theorem uB8m {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
  have high:=Int.cast_le (R:=ℚ).mpr (show y<=3072 by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr uhy
  push_cast at cash ds low fee high
- right;right;right;right;right;right;right;right;right;right;right;right;left;refine ⟨x9e1079,?_,?_⟩
+ right;right;right;right;right;right;right;right;right;right;right;right;left;refine ⟨wind78,?_⟩;refine ⟨x9e1079,?_,?_⟩
  .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75F878 1378 (Q75F878good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75F878] at pay
@@ -5473,7 +5473,7 @@ theorem extra9x1119 {x:ℕ->ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  unfold yDegree at ie ic charge9 bcap yd ⊢
  linarith only[ii,iv,ik,ir,ie,ig,ic,cap75,dh75,bcap,fee,yd,refund,charge9,hq]
 theorem uB8n {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=512 /\ 4096<=y)):up6 x db dp fund τ:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=512 /\ 4096<=y)) (wind78:EdgeWind64 x db dp fund):up6 x db dp fund τ:=by
  have x9e1119:=extra9x1119 ac row
  have ext74:=uCCZ ac row
  have hh₀:=ac.hh
@@ -5489,7 +5489,7 @@ theorem uB8n {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
  have low:=Int.cast_le (R:=ℚ).mpr (show 4096<=y by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr mass
  push_cast at cash ds low fee
- right;right;right;right;right;right;right;right;right;right;right;right;right;left;refine ⟨x9e1119,?_,?_⟩
+ right;right;right;right;right;right;right;right;right;right;right;right;right;left;refine ⟨wind78,?_⟩;refine ⟨x9e1119,?_,?_⟩
  .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E887 13826 (Q75E887good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75E887] at pay
@@ -5685,7 +5685,7 @@ theorem extra9x1160 {x:ℕ->ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  unfold yDegree at ie ic bcap yd ⊢
  linarith only[ii,iv,ik,ir,ie,ig,ic,cap75,dh75,bcap,fee,yd,refund]
 theorem uB8o {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=1024 /\ 2048<=y /\ y<=2048 /\ 1*m<=1+0*y)):up6 x db dp fund τ:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=1024 /\ 2048<=y /\ y<=2048 /\ 1*m<=1+0*y)) (wind78:EdgeWind64 x db dp fund):up6 x db dp fund τ:=by
  have x9e1160:=extra9x1160 ac row
  have ext74:=uCCa ac row
  have hh₀:=ac.hh
@@ -5702,7 +5702,7 @@ theorem uB8o {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
  have high:=Int.cast_le (R:=ℚ).mpr (show y<=2048 by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr uhy
  push_cast at cash ds low fee high
- right;right;right;right;right;right;right;right;right;right;right;right;right;right;left;refine ⟨x9e1160,?_,?_⟩
+ right;right;right;right;right;right;right;right;right;right;right;right;right;right;left;refine ⟨wind78,?_⟩;refine ⟨x9e1160,?_,?_⟩
  .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75F954 8394 (Q75F954good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75F954] at pay
@@ -6007,7 +6007,7 @@ theorem extra9x1200 {x:ℕ->ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  unfold yDegree at ie ic bcap yd ⊢
  linarith only[ii,iv,ik,ir,ie,ig,ic,cap75,dh75,bcap,fee,yd,refund]
 theorem uB8p {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(1024<=H /\ 4096<=y)):up6 x db dp fund τ:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(1024<=H /\ 4096<=y)) (wind78:EdgeWind64 x db dp fund):up6 x db dp fund τ:=by
  have x9e1200:=extra9x1200 ac row
  have hh₀:=ac.hh
  have ht:=ac.ht
@@ -6022,7 +6022,7 @@ theorem uB8p {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
  have low:=Int.cast_le (R:=ℚ).mpr (show 4096<=y by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr mass
  push_cast at cash ds low fee
- right;right;right;right;right;right;right;right;right;right;right;right;right;right;right;refine ⟨x9e1200,?_,?_⟩
+ right;right;right;right;right;right;right;right;right;right;right;right;right;right;right;refine ⟨wind78,?_⟩;refine ⟨x9e1200,?_,?_⟩
  .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E961 13749 (Q75E961good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75E961] at pay
@@ -6077,7 +6077,7 @@ set_option maxRecDepth 7600
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open ucl
 theorem uB8t {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64 /\ 2560<=y /\ y<=9344 /\ 20*m<=0+11*y)):up6 x db dp fund τ:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64 /\ 2560<=y /\ y<=9344 /\ 20*m<=0+11*y)) (wind78:EdgeWind17 x db dp fund):up6 x db dp fund τ:=by
  have ext74:=uCCc ac row
  have hh₀:=ac.hh
  have ht:=ac.ht
@@ -6093,7 +6093,7 @@ theorem uB8t {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
  have high:=Int.cast_le (R:=ℚ).mpr (show y<=9344 by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr uhy
  push_cast at cash ds low fee high
- right;right;right;right;left;refine ⟨?_,?_⟩
+ right;right;right;right;left;refine ⟨wind78,?_⟩;refine ⟨?_,?_⟩
  .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E532 94 (Q75E532good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75E532] at pay
@@ -6134,7 +6134,7 @@ theorem uB8t {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
 theorem uB8u {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64 /\ 9472<=y /\ y<=11904 /\ 25*m<=0+13*y)):up6 x db dp fund τ:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64 /\ 9472<=y /\ y<=11904 /\ 25*m<=0+13*y)) (wind78:EdgeWind16 x db dp fund):up6 x db dp fund τ:=by
  have ext74:=uCCd ac row
  have hh₀:=ac.hh
  have ht:=ac.ht
@@ -6150,7 +6150,7 @@ theorem uB8u {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
  have high:=Int.cast_le (R:=ℚ).mpr (show y<=11904 by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr uhy
  push_cast at cash ds low fee high
- right;right;right;right;right;left;refine ⟨?_,?_⟩
+ right;right;right;right;right;left;refine ⟨wind78,?_⟩;refine ⟨?_,?_⟩
  .have limit:=(ac.extra75 hh).2
   have cap:=(Int.cast_le (R:=ℚ).mpr limit)
   push_cast at cap
@@ -6221,7 +6221,7 @@ theorem uB8u {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
 theorem uB8v {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64 /\ 12032<=y /\ y<=14208 /\ 255*m<=13056+128*y)):up6 x db dp fund τ:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64 /\ 12032<=y /\ y<=14208 /\ 255*m<=13056+128*y)) (wind78:EdgeWind16 x db dp fund):up6 x db dp fund τ:=by
  have ext74:=uCCe ac row
  have hh₀:=ac.hh
  have ht:=ac.ht
@@ -6237,7 +6237,7 @@ theorem uB8v {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
  have high:=Int.cast_le (R:=ℚ).mpr (show y<=14208 by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr uhy
  push_cast at cash ds low fee high
- right;right;right;right;right;right;left;refine ⟨?_,?_⟩
+ right;right;right;right;right;right;left;refine ⟨wind78,?_⟩;refine ⟨?_,?_⟩
  .have sharper:=ac.extra75 (by omega)
   have tip:=Int.cast_le (R:=ℚ).mpr (show 3*m<=4550+y by omega)
   push_cast at tip
@@ -6318,7 +6318,7 @@ theorem uB8v {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
   push_cast at cap72 dh72
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap72,dh72,bcap,fee,yd,refund]
 theorem uB8w {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64 /\ 14336<=y)):up6 x db dp fund τ:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64 /\ 14336<=y)) (wind78:EdgeWind16 x db dp fund):up6 x db dp fund τ:=by
  have x9e873:=extra9x873 ac row
  have ext74:=uCCf ac row
  have hh₀:=ac.hh
@@ -6334,7 +6334,7 @@ theorem uB8w {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
  have low:=Int.cast_le (R:=ℚ).mpr (show 14336<=y by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr mass
  push_cast at cash ds low fee
- right;right;right;right;right;right;right;left;refine ⟨x9e873,?_,?_⟩
+ right;right;right;right;right;right;right;left;refine ⟨wind78,?_⟩;refine ⟨x9e873,?_,?_⟩
  .unfold EdgeWide64Price76
   by_cases wide:17280<=y
   .left
@@ -7760,7 +7760,7 @@ theorem polePay9x9439 {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
  unfold yDegree at ie ic charge9 bcap yd ⊢
  linarith only[ii,iv,ik,ir,ie,ig,ic,cap75,dh75,bcap,yd,refund,charge9,hq]
 theorem uB8x {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (po:PoleLedger9 x h H y m db dp fund τ) (row:(H=128 /\ 256<=y /\ y<=8192 /\ 5*m<=400+2*y)):up6 x db dp fund τ:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (po:PoleLedger9 x h H y m db dp fund τ) (row:(H=128 /\ 256<=y /\ y<=8192 /\ 5*m<=400+2*y)) (wind78:EdgeWind32 x db dp fund):up6 x db dp fund τ:=by
  have ext74:=uCCg ac row
  have hh₀:=ac.hh
  have ht:=ac.ht
@@ -7776,7 +7776,7 @@ theorem uB8x {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
  have high:=Int.cast_le (R:=ℚ).mpr (show y<=8192 by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr uhy
  push_cast at cash ds low fee high
- right;right;right;right;right;right;right;right;left;refine ⟨?_,?_⟩
+ right;right;right;right;right;right;right;right;left;refine ⟨wind78,?_⟩;refine ⟨?_,?_⟩
  .unfold EdgeLow128Price76
   rcases ac.extra76low hh yh with ⟨lo,cap⟩|⟨nl,nu,cap⟩|⟨nl,nu,cap⟩|⟨nl,nu,cap⟩|⟨nl,cap⟩
   .left
@@ -7891,7 +7891,7 @@ theorem uB8x {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
   push_cast at cap72 dh72
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap72,dh72,bcap,fee,yd,refund]
 theorem uB8y {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (po:PoleLedger9 x h H y m db dp fund τ) (row:(H=128 /\ 8448<=y)):up6 x db dp fund τ:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (po:PoleLedger9 x h H y m db dp fund τ) (row:(H=128 /\ 8448<=y)) (wind78:EdgeWind33 x db dp fund):up6 x db dp fund τ:=by
  have hh₀:=ac.hh
  have ht:=ac.ht
  have mass:=ac.mass
@@ -7905,7 +7905,7 @@ theorem uB8y {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
  have low:=Int.cast_le (R:=ℚ).mpr (show 8448<=y by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr mass
  push_cast at cash ds low fee
- right;right;right;right;right;right;right;right;right;left;refine ⟨?_,?_⟩
+ right;right;right;right;right;right;right;right;right;left;refine ⟨wind78,?_⟩;refine ⟨?_,?_⟩
  .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75F105 0 (Q75F105good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75F105] at pay
@@ -8159,7 +8159,7 @@ theorem extra9x484 {x:ℕ->ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  unfold yDegree at ie ic charge9 bcap yd ⊢
  linarith only[ii,iv,ik,ir,ie,ig,ic,cap75,dh75,bcap,fee,yd,refund,charge9,hq]
 theorem uB8k {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=256 /\ 512<=y /\ y<=3584 /\ 3*m<=0+1*y)):up6 x db dp fund τ:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=256 /\ 512<=y /\ y<=3584 /\ 3*m<=0+1*y)) (wind78:EdgeWind64 x db dp fund):up6 x db dp fund τ:=by
  have x9e484:=extra9x484 ac row
  have ext74:=uCCW ac row
  have hh₀:=ac.hh
@@ -8176,7 +8176,7 @@ theorem uB8k {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
  have high:=Int.cast_le (R:=ℚ).mpr (show y<=3584 by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr uhy
  push_cast at cash ds low fee high
- right;right;right;right;right;right;right;right;right;right;left;refine ⟨x9e484,?_,?_⟩
+ right;right;right;right;right;right;right;right;right;right;left;refine ⟨wind78,?_⟩;refine ⟨x9e484,?_,?_⟩
  .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75E290 141 (Q75E290good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75E290] at pay
@@ -8399,7 +8399,7 @@ theorem extra9x527 {x:ℕ->ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  unfold yDegree at ie ic charge9 bcap yd ⊢
  linarith only[ii,iv,ik,ir,ie,ig,ic,cap75,dh75,bcap,fee,yd,refund,charge9,hq]
 theorem uB8l {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=256 /\ 4096<=y)):up6 x db dp fund τ:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=256 /\ 4096<=y)) (wind78:EdgeWind64 x db dp fund):up6 x db dp fund τ:=by
  have ext74:=uCCX ac row
  have hh₀:=ac.hh
  have ht:=ac.ht
@@ -8414,7 +8414,7 @@ theorem uB8l {x:ℕ->ℚ} {h H y m:ℤ} {db dp τ:ℕ} {fund:ℚ}
  have low:=Int.cast_le (R:=ℚ).mpr (show 4096<=y by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr mass
  push_cast at cash ds low fee
- right;right;right;right;right;right;right;right;right;right;right;left;refine ⟨?_,?_⟩
+ right;right;right;right;right;right;right;right;right;right;right;left;refine ⟨wind78,?_⟩;refine ⟨?_,?_⟩
  .obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=ac.due72 Q75F183 0 (Q75F183good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
   simp only[EdgeRate70.due,Q75F183] at pay

@@ -1,1373 +1,1121 @@
+import ProximityPrize.SubmissionBinaryLower.ArrayShapes78
 import ProximityPrize.SubmissionBinaryLower.RowDecoder74
 import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+open ProximityPrize.SubmissionBinaryLower.CutArray78
 set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.ugQ
 open Int.Internal.Linear
 open Lean (RArray)
-abbrev base67 : ℤ := 4503599627370496
-abbrev Vec := ℕ → ℤ
-abbrev LinearForm := Vec → ℤ
-def tail67 (x : Vec) : Vec := fun i => x (i+1)
-inductive Fits : ℤ → ℤ → LinearForm → Prop
- | done {r : ℤ} (h : 0 ≤ r) : Fits 0 r (fun _ => 0)
- | put {p r : ℤ} {f : LinearForm} (a : ℤ) (ha : |a| ≤ r) (h : Fits p r f) :
-   Fits (a + base67*p) r (fun x => a*x 0 + f (tail67 x))
-theorem Fits.nonnegative {p r f} (u : Fits p r f) : 0 ≤ r := by
+abbrev base67:ℤ:=4503599627370496
+abbrev Vec:=ℕ -> ℤ
+abbrev LinearForm:=Vec -> ℤ
+def tail67(x:Vec):Vec:=fun i=>x (i+1)
+inductive Fits:ℤ -> ℤ -> LinearForm->Prop
+ | done {r:ℤ}(h:0<=r):Fits 0 r (fun _=>0)
+ | put {p r:ℤ}{f:LinearForm}(a:ℤ)(ha : |a| <= r)(h:Fits p r f) :
+  Fits (a + base67*p) r (fun x=>a*x 0 + f (tail67 x))
+lemma Fits.nonnegative{p r f}(u:Fits p r f):0<=r:=by
  cases u with
- | done h => exact h
- | put a ha => exact (abs_nonneg _).trans ha
-theorem Fits.weaken {p r s f} (u : Fits p r f) (h : r ≤ s) : Fits p s f := by
+ | done h=>exact h
+ | put a ha=>exact (abs_nonneg _).trans ha
+lemma Fits.weaken{p r s f}(u:Fits p r f)(h:r<=s):Fits p s f:=by
  induction u with
- | done hn => exact .done (hn.trans h)
- | put a ha _ ih => exact .put a (ha.trans h) (ih h)
-theorem Fits.total {p q r t f g} (u : Fits p r f) (v : Fits q t g) :
- Fits (p+q) (r+t) (fun x => f x + g x) := by
+ | done hn=>exact .done (hn.trans h)
+ | put a ha _ ih=>exact .put a (ha.trans h) (ih h)
+lemma Fits.total{p q r t f g}(u:Fits p r f)(v:Fits q t g) :
+ Fits (p+q) (r+t) (fun x=>f x + g x):=by
  induction u generalizing q g t with
  | done h =>
-   simp only [zero_add]
-   exact v.weaken (le_add_of_nonneg_left h)
+  simp only[zero_add];exact v.weaken (le_add_of_nonneg_left h)
  | @put p r f a ha u ih =>
-   cases v with
-   | done ht =>
-     simp only [add_zero]
-     exact (Fits.put a ha u).weaken (le_add_of_nonneg_right ht)
-   | @put q t g b hb v =>
-     have h := Fits.put (a+b) ((abs_add_le a b).trans (add_le_add ha hb)) (ih v)
-     rw [show a+base67*p+(b+base67*q)=a+b+base67*(p+q) by ring]
-     convert h using 1
-     funext x
-     ring
-theorem Fits.scale {p r f} (k : ℤ) (u : Fits p r f) :
- Fits (k*p) (|k| *r) (fun x => k*f x) := by
+  cases v with
+  | done ht =>
+   simp only[add_zero];exact (Fits.put a ha u).weaken (le_add_of_nonneg_right ht)
+  | @put q t g b hb v =>
+   have h:=Fits.put (a+b) ((abs_add_le a b).trans (add_le_add ha hb)) (ih v);rw[show a+base67*p+(b+base67*q)=a+b+base67*(p+q) by ring]
+   convert h using 1
+   funext x;ring
+lemma Fits.scale{p r f}(k:ℤ)(u:Fits p r f) :
+ Fits (k*p) (|k| *r) (fun x=>k*f x):=by
  induction u with
  | done h =>
-   simp only [mul_zero]
-   exact .done (mul_nonneg (abs_nonneg _) h)
+  simp only[mul_zero];exact .done (mul_nonneg (abs_nonneg _) h)
  | @put p r f a ha _ ih =>
-   have h := Fits.put (k*a) (by rw [abs_mul];exact mul_le_mul_of_nonneg_left ha (abs_nonneg _)) ih
-   rw [show k*(a+base67*p)=k*a+base67*(k*p) by ring]
-   convert h using 1
-   funext x
-   ring
-theorem Fits.zero {p r f} (u : Fits p r f) (bound : r < base67) (balance : p = 0)
- (x : Vec) : f x = 0 := by
+  have h:=Fits.put (k*a) (by rw[abs_mul];exact mul_le_mul_of_nonneg_left ha (abs_nonneg _)) ih
+  rw[show k*(a+base67*p)=k*a+base67*(k*p) by ring]
+  convert h using 1
+  funext x;ring
+lemma Fits.zero{p r f}(u:Fits p r f)(bound:r < base67)(b:p=0)(x:Vec):f x=0:=by
  induction u generalizing x with
- | done => rfl
+ | done=>rfl
  | @put p r f a ha _ ih =>
-   have t := abs_lt.mp (lt_of_le_of_lt ha bound)
-   have z : a = 0 ∧ p = 0 := by unfold base67 at *;omega
-   simp only [z.1, zero_mul, zero_add]
-   exact ih bound z.2 _
+  have t:=abs_lt.mp (lt_of_le_of_lt ha bound);have z:a=0/\p=0:=by unfold base67 at *;omega
+  simp only[z.1,zero_mul,zero_add];exact ih bound z.2 _
 structure Code where
- val : ℤ
- rad : ℤ
-def coeff (i : ℕ) : Code := ⟨base67 ^ i,1⟩
-def inc (u v : Code) : Code := ⟨u.val + v.val,u.rad + v.rad⟩
-def mul (a : ℤ) (u : Code) : Code := ⟨a * u.val, |a| * u.rad⟩
-def atom (n : ℤ) : Code := ⟨n,|n|⟩
-def diff (u v : Code) : Code := ⟨u.val - v.val,u.rad + v.rad⟩
-abbrev HasCode (q : Code) (f : LinearForm) := Fits q.val q.rad f
-theorem coeff_ok (i : ℕ) : HasCode (coeff i) (fun x => x i) := by
+ val:ℤ
+ rad:ℤ
+def coeff(i:ℕ):Code:=⟨base67 ^ i,1⟩
+def inc(u v:Code):Code:=⟨u.val + v.val,u.rad + v.rad⟩
+def mul(a:ℤ)(u:Code):Code:=⟨a * u.val,|a| * u.rad⟩
+def atom(n:ℤ):Code:=⟨n,|n|⟩
+def diff(u v:Code):Code:=⟨u.val - v.val,u.rad + v.rad⟩
+abbrev HasCode(q:Code)(f:LinearForm):=Fits q.val q.rad f
+lemma coeff_ok(i:ℕ):HasCode (coeff i) (fun x=>x i):=by
  induction i with
  | zero =>
-   have a := Fits.put 1 (show |(1:ℤ)| ≤ 1 by decide) (.done (by decide))
-   simpa [HasCode,coeff] using a
+  have a:=Fits.put 1 (show |(1:ℤ)| <= 1 by decide) (.done (by decide))
+  simpa [HasCode,coeff] using a
  | succ i ih =>
-   have a := Fits.put 0 (show |(0:ℤ)| ≤ (coeff i).rad by simp [coeff]) ih
-   simpa [HasCode,coeff,tail67,pow_succ',base67] using a
-theorem atom_ok (n : ℤ) : HasCode (atom n) (fun x => n*x 0) := by
- have h := Fits.put n le_rfl (.done (abs_nonneg _))
- simpa [HasCode,atom] using h
-theorem diff_ok {u v f g} (a : HasCode u f) (b : HasCode v g) :
- HasCode (diff u v) (fun x => f x - g x) := by
+  have a:=Fits.put 0 (show |(0:ℤ)| <= (coeff i).rad by simp[coeff]) ih
+  simpa [HasCode,coeff,tail67,pow_succ',base67] using a
+lemma atom_ok(n:ℤ):HasCode (atom n) (fun x=>n*x 0):=by have h:=Fits.put n le_rfl (.done (abs_nonneg _));simpa [HasCode,atom] using h
+lemma diff_ok{u v f g}(a:HasCode u f)(b:HasCode v g) :
+ HasCode (diff u v) (fun x=>f x - g x):=by
  simpa [diff,HasCode,sub_eq_add_neg] using a.total (b.scale (-1))
-def encode : Expr → Code
- | .num k => atom k
- | .var i => coeff (i+1)
- | .add a b => inc (encode a) (encode b)
- | .sub a b => diff (encode a) (encode b)
- | .neg a => mul (-1) (encode a)
- | .mulL k a | .mulR a k => mul k (encode a)
-def eval : Expr → LinearForm
- | .num k => fun x => k * x 0
- | .var i => fun x => x (i+1)
- | .add a b => fun x => eval a x + eval b x
- | .sub a b => fun x => eval a x - eval b x
- | .neg a => fun x => -eval a x
- | .mulL k a | .mulR a k => fun x => k * eval a x
-theorem enc_ok (e : Expr) : HasCode (encode e) (eval e) := by
+def encode:Expr->Code
+ | .num k=>atom k
+ | .var i=>coeff (i+1)
+ | .add a b=>inc (encode a) (encode b)
+ | .sub a b=>diff (encode a) (encode b)
+ | .neg a=>mul (-1) (encode a)
+ | .mulL k a | .mulR a k=>mul k (encode a)
+def eval:Expr->LinearForm
+ | .num k=>fun x=>k * x 0
+ | .var i=>fun x=>x (i+1)
+ | .add a b=>fun x=>eval a x + eval b x
+ | .sub a b=>fun x=>eval a x - eval b x
+ | .neg a=>fun x=>-eval a x
+ | .mulL k a | .mulR a k=>fun x=>k * eval a x
+lemma enc_ok(e:Expr):HasCode (encode e) (eval e):=by
  induction e with
- | num k => exact atom_ok k
- | var i => exact coeff_ok _
- | add _ _ a b => exact a.total b
- | sub _ _ a b => exact diff_ok a b
- | neg _ a => simpa [HasCode,eval,encode,mul] using a.scale (-1)
- | mulL k _ a | mulR _ k a => exact a.scale k
-def inputs (c : Context) : Vec
- | 0 => 1
- | i+1 => c.get i
-theorem eval_ok (c : Context) (e : Expr) : eval e (inputs c) = e.denote c := by
- induction e <;> simp [eval,inputs,Expr.denote,Var.denote, *,mul_comm]
+ | num k=>exact atom_ok k
+ | var i=>exact coeff_ok _
+ | add _ _ a b=>exact a.total b
+ | sub _ _ a b=>exact diff_ok a b
+ | neg _ a=>simpa [HasCode,eval,encode,mul] using a.scale (-1)
+ | mulL k _ a | mulR _ k a=>exact a.scale k
+def inputs(c:Context):Vec
+ | 0=>1
+ | i+1=>c.get i
+lemma eval_ok(c:Context)(e:Expr):eval e (inputs c)=e.denote c:=by
+ induction e <;> simp[eval,inputs,Expr.denote,Var.denote, *,mul_comm]
 inductive Formula where
- | le (a b : Expr)
- | lt (a b : Expr)
- | alt (l r : Formula)
- | both (l r : Formula)
-def seen (c : Context) : Formula → Prop
- | .le a b => a.denote c ≤ b.denote c
- | .lt a b => a.denote c < b.denote c
- | .alt p q => seen c p ∨ seen c q
- | .both p q => seen c p ∧ seen c q
-def pick (s : Bool) : Formula → Formula
- | .alt p q => bif s then q else p
- | p => p
-def project (s : Bool) : Formula → Formula
- | .both p q => bif s then q else p
- | p => p
-def row : Formula → Code
- | .le a b => diff (encode a) (encode b)
- | .lt a b => diff (inc (encode a) (atom 1)) (encode b)
- | _ => atom 0
-def Can (c : Context) (q : Code) := ∃ f, HasCode q f ∧ f (inputs c) ≤ 0
-theorem zero_ok (c : Context) : Can c (atom 0) :=
- ⟨_, atom_ok 0, by simp⟩
-abbrev Store := Nat → Formula
-def known (c : Context) (g : Store) : Prop := ∀ i, seen c (g i)
-def follow (g : Store) (i : Nat) (s : Bool) : Store :=
- fun j => bif Nat.beq j i then pick s (g i) else g j
-theorem choose {c : Context} {g : Store} (h : known c g) (i : Nat) :
-  known c (follow g i false) ∨ known c (follow g i true) := by
- have step (s : Bool) (hs : seen c (pick s (g i))) : known c (follow g i s) := by
+ | le (a b:Expr)
+ | lt (a b:Expr)
+ | alt (l r:Formula)
+ | both (l r:Formula)
+def seen(c:Context):Formula->Prop
+ | .le a b=>a.denote c<=b.denote c
+ | .lt a b=>a.denote c < b.denote c
+ | .alt p q=>seen c p\/seen c q
+ | .both p q=>seen c p/\seen c q
+def pick(s:Bool):Formula->Formula
+ | .alt p q=>bif s then q else p
+ | p=>p
+def project(s:Bool):Formula->Formula
+ | .both p q=>bif s then q else p
+ | p=>p
+def row:Formula->Code
+ | .le a b=>diff (encode a) (encode b)
+ | .lt a b=>diff (inc (encode a) (atom 1)) (encode b)
+ | _=>atom 0
+def Can(c:Context)(q:Code):=∃ f,HasCode q f/\f (inputs c)<=0
+lemma zero_ok(c:Context):Can c (atom 0) :=
+ ⟨_,atom_ok 0,by simp⟩
+abbrev Store:=Nat->Formula
+def known(c:Context)(g:Store):Prop:=∀ i,seen c (g i)
+def follow(g:Store)(i:Nat)(s:Bool):Store :=
+ fun j=>bif Nat.beq j i then pick s (g i) else g j
+lemma choose{c:Context}{g:Store}(h:known c g)(i:Nat) :
+  known c (follow g i false)\/known c (follow g i true):=by
+ have a (s:Bool)(hs:seen c (pick s (g i))):known c (follow g i s):=by
   intro j
-  by_cases e : j = i
-  ·simpa [follow,e] using hs
-  ·simpa [follow,e] using h j
- have split : seen c (pick false (g i)) ∨ seen c (pick true (g i)) := by
-  have u := h i
-  cases eq : g i <;> rw [eq] at u <;> simp_all only [pick, seen, Bool.cond_false, Bool.cond_true, or_self]
+  by_cases e:j=i
+  .simpa [follow,e] using hs
+  .simpa [follow,e] using h j
+ have b:seen c (pick false (g i))\/seen c (pick true (g i)):=by
+  have u:=h i
+  cases eq:g i <;> rw[eq] at u <;> simp_all only[pick,seen,Bool.cond_false,Bool.cond_true,or_self]
   tauto
- exact split.imp (step false) (step true)
-theorem extract {c : Context} {u : Formula} (h : seen c u) (s : Bool) :
- Can c (row (project s u)) := by
- have a : seen c (project s u) := by
-  cases u <;> cases s <;> simp [project,seen] at * <;> tauto
- generalize project s u = v at a ⊢
+ exact b.imp (a false) (a true)
+lemma extract{c:Context}{u:Formula}(h:seen c u)(s:Bool) :
+ Can c (row (project s u)):=by
+ have a:seen c (project s u):=by
+  cases u <;> cases s <;> simp[project,seen] at * <;> tauto
+ generalize project s u=v at a ⊢
  cases v with
  | le x y =>
-   refine ⟨_,diff_ok (enc_ok x) (enc_ok y),?_⟩
-   simp only [eval_ok]
-   exact sub_nonpos.mpr a
+   refine ⟨_,diff_ok (enc_ok x) (enc_ok y),?_⟩;simp only[eval_ok];exact sub_nonpos.mpr a
  | lt x y =>
-   have step : HasCode (inc (encode x) (atom 1)) (fun v => eval x v + 1 * v 0) :=
+   have b:HasCode (inc (encode x) (atom 1)) (fun v=>eval x v + 1 * v 0) :=
     (enc_ok x).total (atom_ok 1)
-   refine ⟨_,diff_ok step (enc_ok y),?_⟩
-   simp only [eval_ok,inputs,one_mul]
-   exact sub_nonpos.mpr (Int.add_one_le_of_lt a)
- | alt | both => exact zero_ok _
-theorem combine {c : Context} {x y : Code} (m : ℕ) (p : Can c x) (q : Can c y) :
- Can c (inc (mul m x) y) := by
- obtain ⟨f,a,u⟩ := p
- obtain ⟨g,b,v⟩ := q
+   refine ⟨_,diff_ok b (enc_ok y),?_⟩;simp only[eval_ok,inputs,one_mul];exact sub_nonpos.mpr (Int.add_one_le_of_lt a)
+ | alt | both=>exact zero_ok _
+lemma combine{c:Context}{x y:Code}(m:ℕ)(p:Can c x)(q:Can c y) :
+ Can c (inc (mul m x) y):=by
+ obtain ⟨f,a,u⟩:=p;obtain ⟨g,b,v⟩:=q
  exact ⟨_,(a.scale (m:ℤ)).total b,
-   add_nonpos (mul_nonpos_of_nonneg_of_nonpos (Int.natCast_nonneg _) u) v⟩
-def over (x : Code) : Bool :=
+  add_nonpos (mul_nonpos_of_nonneg_of_nonpos (Int.natCast_nonneg _) u) v⟩
+def over(x:Code):Bool :=
  decide (0 < x.val) && decide (x.rad + x.val < base67)
-theorem excess {c : Context} {x : Code} (p : Can c x) (b : over x) : False := by
- obtain ⟨f,a,u⟩ := p
- simp only [over,Bool.and_eq_true, decide_eq_true_eq] at b
- have d := diff_ok a (atom_ok x.val)
- have small : (diff x (atom x.val)).rad < base67 := by
+lemma excess{c:Context}{x:Code}(p:Can c x)(b:over x):False:=by
+ obtain ⟨f,a,u⟩:=p;simp only[over,Bool.and_eq_true,decide_eq_true_eq] at b;have d:=diff_ok a (atom_ok x.val)
+ have e:(diff x (atom x.val)).rad < base67:=by
   simpa [diff,atom,abs_of_pos b.1] using b.2
- have eq := d.zero small (sub_self _) (inputs c)
- simp only [inputs,mul_one,sub_eq_zero] at eq
- exact b.1.not_ge (eq ▸ u)
-def uq0 (g : Store) (bits packet i : Nat) : Code :=
- let z := packet >>> (i * bits)
- let a := (z % (1 <<< bits)) / 2048
+ have eq:=d.zero e (sub_self _) (inputs c);simp only[inputs,mul_one,sub_eq_zero] at eq;exact b.1.not_ge (eq ▸ u)
+def uq0(g:Store)(b c i:Nat):Code :=
+ let z:=c >>> (i * b);let a:=(z % (1 <<< b)) / 2048
  mul (Int.ofNat a) (row (project (Nat.beq (z % 2) 1) (g (z / 2 % 1024))))
-noncomputable def payment (g : Store) (bits n packet : Nat) : Code :=
- Nat.rec (motive := fun _ => Code) (atom 0)
-  (fun i acc => inc (uq0 g bits packet i) acc) n
-theorem nonpos {c : Context} {g : Store} (h : known c g) (b n k : Nat) :
- Can c (payment g b n k) := by
+noncomputable def payment (g:Store)(b n a:Nat):Code :=
+ Nat.rec (motive:=fun _=>Code) (atom 0)
+  (fun i acc=>inc (uq0 g b a i) acc) n
+lemma nonpos{c:Context}{g:Store}(h:known c g)(b n k:Nat) :
+ Can c (payment g b n k):=by
  induction n with
- | zero => exact zero_ok _
+ | zero=>exact zero_ok _
  | succ n ih =>
-   change Can c (inc (uq0 g b k n) (payment g b n k))
-   unfold uq0
-   exact combine _ (extract (h _) _) ih
--- AG_BIN6_FASTPEEL73_V3
+  change Can c (inc (uq0 g b k n) (payment g b n k));unfold uq0;exact combine _ (extract (h _) _) ih
 inductive Proof where
- | step (i : Nat) (l r : Proof)
- | sum (bits n k : Nat)
- | c (h k : Nat)
-def uqs (initial g : Store) : Store :=
- fun i => bif Nat.ble 512 i then initial (i-512) else g i
-theorem u1y {c : Context} {initial g : Store}
- (h₀ : known c initial) (h : known c g) :
- known c (uqs initial g) := by
- intro i
- unfold uqs
- cases Nat.ble 512 i
- ·exact h i
- ·exact h₀ (i-512)
-noncomputable def valid (initial g : Store) : Proof → Bool
- | .sum b n k => over (payment (uqs initial g) b n k)
- | .c h k => over (payment (uqs initial g) (11 + (h >>> 17) + 1) (h % 128) (uAWu 11 h k))
- | .step i p q => valid initial (follow g i false) p && valid initial (follow g i true) q
-theorem impossible {c : Context} {initial g : Store} (h₀ : known c initial)
- (t : Proof) (h : known c g) (check : valid initial g t) : False := by
+ | step (i:Nat)(l r:Proof)
+ | sum (bits n k:Nat)
+ | c (h k:Nat)
+def uqs(a g:Store):Store :=
+ fun i=>bif Nat.ble 512 i then a (i-512) else g i
+lemma u1y{c:Context}{a g:Store}(b:known c a)(h:known c g) :
+ known c (uqs a g):=by intro i;unfold uqs;cases Nat.ble 512 i;{exact h i};{exact b (i-512)}
+noncomputable def valid (a g:Store):Proof->Bool
+ | .sum b n k=>over (payment (uqs a g) b n k)
+ | .c h k=>over (payment (uqs a g) (11 + (h >>> 17) + 1) (h % 128) (uAWu 11 h k))
+ | .step i p q=>valid a (follow g i false) p && valid a (follow g i true) q
+lemma impossible{c:Context}{d g:Store}(e:known c d)(t:Proof)(h:known c g)(a:valid d g t):False:=by
  induction t generalizing g with
  | sum b n k =>
-   exact excess (nonpos (u1y h₀ h) b n k) check
+  exact excess (nonpos (u1y e h) b n k) a
  | c h k =>
-   exact excess (nonpos (u1y h₀ h) _ _ _) check
+  exact excess (nonpos (u1y e h) _ _ _) a
  | step i p q ih jh =>
-   rw [valid, Bool.and_eq_true] at check
-   exact (choose h i).elim (fun l => ih l check.1) (fun r => jh r check.2)
-def present (c : Context) : RArray Formula → Prop
- | .leaf f => seen c f
- | .branch _ a b => present c a ∧ present c b
-theorem load {c : Context} {t : RArray Formula} (h : present c t) :
- known c t.get := by
+  rw[valid,Bool.and_eq_true] at a;exact (choose h i).elim (fun l=>ih l a.1) (fun r=>jh r a.2)
+def present(c:Context):RArray Formula->Prop
+ | .leaf f=>seen c f
+ | .branch _ a b=>present c a/\present c b
+lemma load{c:Context}{t:RArray Formula}(h:present c t) :
+ known c t.get:=by
  intro i
  induction t with
- | leaf f => exact h
+ | leaf f=>exact h
  | branch n a b l r =>
-   change present c a ∧ present c b at h
-   rw [RArray.get_eq_getImpl]
-   simp only [RArray.getImpl]
-   split
-   ·rw [← RArray.get_eq_getImpl]; exact l h.1
-   ·rw [← RArray.get_eq_getImpl]; exact r h.2
-theorem sumFalse0 (c : Context) (t : RArray Formula) (p : Proof)
- (h : present c t) (cert : valid t.get t.get p) : False :=
- impossible (load h) p (load h) cert
+  change present c a/\present c b at h;rw[RArray.get_eq_getImpl];simp only[RArray.getImpl]
+  split
+  .rw[<- RArray.get_eq_getImpl];exact l h.1
+  .rw[<- RArray.get_eq_getImpl];exact r h.2
+lemma sumFalse0(c:Context)(t:RArray Formula)(p:Proof)(h:present c t)(a:valid t.get t.get p):False :=
+ impossible (load h) p (load h) a
 end ProximityPrize.SubmissionBinaryLower.ugQ
-
 namespace ProximityPrize.SubmissionBinaryLower.FastSum73
 open Int.Internal.Linear
 open Lean (RArray)
 open ugQ (Code Formula Proof Can seen present encode atom coeff inc diff mul row extract combine excess over zero_ok base67)
-
 structure N3 where
-  p : Nat
-  n : Nat
-  r : Nat
-
+ p:Nat
+ n:Nat
+ r:Nat
 structure NCode where
-  neg : Bool
-  mag : Nat
-  rad : Nat
-
+ neg:Bool
+ mag:Nat
+ rad:Nat
 inductive EncF where
-  | atom (v : NCode)
-  | alt (l r : EncF)
-  | both (l r : EncF)
-
-noncomputable def encExpr (e : Expr) : N3 :=
-  @Expr.rec (fun _ => N3)
-    (fun k => @Int.casesOn (fun _ => N3) k
-      (fun m => ⟨m, 0, m⟩)
-      (fun m => let m' := Nat.succ m; ⟨0, m', m'⟩))
-    (fun i => ⟨Nat.shiftLeft 1 (Nat.mul 52 (Nat.succ i)), 0, 1⟩)
-    (fun _ _ a b => @N3.casesOn (fun _ => N3) a fun ap an ar =>
-      @N3.casesOn (fun _ => N3) b fun bp bn br =>
-        ⟨Nat.add ap bp, Nat.add an bn, Nat.add ar br⟩)
-    (fun _ _ a b => @N3.casesOn (fun _ => N3) a fun ap an ar =>
-      @N3.casesOn (fun _ => N3) b fun bp bn br =>
-        ⟨Nat.add ap bn, Nat.add an bp, Nat.add ar br⟩)
-    (fun _ a => @N3.casesOn (fun _ => N3) a fun ap an ar => ⟨an, ap, ar⟩)
-    (fun k _ a => @Int.casesOn (fun _ => N3) k
-      (fun m => @N3.casesOn (fun _ => N3) a fun ap an ar => ⟨Nat.mul m ap, Nat.mul m an, Nat.mul m ar⟩)
-      (fun m => let m' := Nat.succ m; @N3.casesOn (fun _ => N3) a fun ap an ar => ⟨Nat.mul m' an, Nat.mul m' ap, Nat.mul m' ar⟩))
-    (fun _ k a => @Int.casesOn (fun _ => N3) k
-      (fun m => @N3.casesOn (fun _ => N3) a fun ap an ar => ⟨Nat.mul m ap, Nat.mul m an, Nat.mul m ar⟩)
-      (fun m => let m' := Nat.succ m; @N3.casesOn (fun _ => N3) a fun ap an ar => ⟨Nat.mul m' an, Nat.mul m' ap, Nat.mul m' ar⟩))
+ | atom (v:NCode)
+ | alt (l r:EncF)
+ | both (l r:EncF)
+noncomputable def encExpr (e:Expr):N3 :=
+  @Expr.rec (fun _=>N3)
+    (fun k=>@Int.casesOn (fun _=>N3) k
+      (fun m=>⟨m,0,m⟩)
+      (fun m=>let c:=Nat.succ m;⟨0,c,c⟩))
+    (fun i=>⟨Nat.shiftLeft 1 (Nat.mul 52 (Nat.succ i)),0,1⟩)
+    (fun _ _ a b=>@N3.casesOn (fun _=>N3) a fun ap an ar =>
+      @N3.casesOn (fun _=>N3) b fun bp bn br =>
+        ⟨Nat.add ap bp,Nat.add an bn,Nat.add ar br⟩)
+    (fun _ _ a b=>@N3.casesOn (fun _=>N3) a fun ap an ar =>
+      @N3.casesOn (fun _=>N3) b fun bp bn br =>
+        ⟨Nat.add ap bn,Nat.add an bp,Nat.add ar br⟩)
+    (fun _ a=>@N3.casesOn (fun _=>N3) a fun ap an ar=>⟨an,ap,ar⟩)
+    (fun k _ a=>@Int.casesOn (fun _=>N3) k
+      (fun m=>@N3.casesOn (fun _=>N3) a fun ap an ar=>⟨Nat.mul m ap,Nat.mul m an,Nat.mul m ar⟩)
+      (fun m=>let c:=Nat.succ m;@N3.casesOn (fun _=>N3) a fun ap an ar=>⟨Nat.mul c an,Nat.mul c ap,Nat.mul c ar⟩))
+    (fun _ k a=>@Int.casesOn (fun _=>N3) k
+      (fun m=>@N3.casesOn (fun _=>N3) a fun ap an ar=>⟨Nat.mul m ap,Nat.mul m an,Nat.mul m ar⟩)
+      (fun m=>let c:=Nat.succ m;@N3.casesOn (fun _=>N3) a fun ap an ar=>⟨Nat.mul c an,Nat.mul c ap,Nat.mul c ar⟩))
     e
-
-def normN3 (p n r : Nat) : NCode :=
-  @Bool.casesOn (fun _ => NCode) (Nat.ble n p)
-    ⟨true, Nat.sub n p, r⟩
-    ⟨false, Nat.sub p n, r⟩
-
-noncomputable def encFormula (f : Formula) : EncF :=
-  @Formula.rec (fun _ => EncF)
+def normN3(p n r:Nat):NCode :=
+ @Bool.casesOn (fun _=>NCode) (Nat.ble n p)
+  ⟨true,Nat.sub n p,r⟩
+  ⟨false,Nat.sub p n,r⟩
+noncomputable def encFormula (f:Formula):EncF :=
+  @Formula.rec (fun _=>EncF)
     (fun a b =>
-      @N3.casesOn (fun _ => EncF) (encExpr a) fun ap an ar =>
-      @N3.casesOn (fun _ => EncF) (encExpr b) fun bp bn br =>
+      @N3.casesOn (fun _=>EncF) (encExpr a) fun ap an ar =>
+      @N3.casesOn (fun _=>EncF) (encExpr b) fun bp bn br =>
         .atom (normN3 (Nat.add ap bn) (Nat.add an bp) (Nat.add ar br)))
     (fun a b =>
-      @N3.casesOn (fun _ => EncF) (encExpr a) fun ap an ar =>
-      @N3.casesOn (fun _ => EncF) (encExpr b) fun bp bn br =>
+      @N3.casesOn (fun _=>EncF) (encExpr a) fun ap an ar =>
+      @N3.casesOn (fun _=>EncF) (encExpr b) fun bp bn br =>
         .atom (normN3 (Nat.succ (Nat.add ap bn)) (Nat.add an bp) (Nat.succ (Nat.add ar br))))
-    (fun _ _ l r => .alt l r)
-    (fun _ _ l r => .both l r)
+    (fun _ _ l r=>.alt l r)
+    (fun _ _ l r=>.both l r)
     f
-
-noncomputable def encTree (t : RArray Formula) : RArray EncF :=
-  @RArray.rec Formula (fun _ => RArray EncF)
-    (fun f => .leaf (encFormula f))
-    (fun mid _ _ l r => .branch mid l r) t
-
-noncomputable def rget (t : RArray EncF) (i : Nat) : EncF :=
-  @RArray.rec EncF (fun _ => EncF)
-    (fun x => x)
-    (fun mid _ _ l r => @Bool.casesOn (fun _ => EncF) (Nat.blt i mid) r l) t
-
-noncomputable def rgetC (t : RArray EncF) (i : Nat) : EncF :=
-  @Nat.casesOn (fun _ => EncF) i (rget t 0) (fun j => rget t (Nat.succ j))
-
-noncomputable def rset (t : RArray EncF) (i : Nat) (v : EncF) : RArray EncF :=
-  @RArray.rec EncF (fun _ => RArray EncF)
-    (fun _ => .leaf v)
-    (fun mid a b l r => @Bool.casesOn (fun _ => RArray EncF) (Nat.blt i mid)
+noncomputable def encTree (t:RArray Formula):RArray EncF :=
+ @RArray.rec Formula (fun _=>RArray EncF)
+  (fun f=>.leaf (encFormula f))
+  (fun mid _ _ l r=>.branch mid l r) t
+noncomputable def rget (t:RArray EncF)(i:Nat):EncF :=
+ @RArray.rec EncF (fun _=>EncF)
+  (fun x=>x)
+  (fun mid _ _ l r=>@Bool.casesOn (fun _=>EncF) (Nat.blt i mid) r l) t
+noncomputable def rgetC (t:RArray EncF)(i:Nat):EncF :=
+ @Nat.casesOn (fun _=>EncF) i (rget t 0) (fun j=>rget t (Nat.succ j))
+noncomputable def rset (t:RArray EncF)(i:Nat)(v:EncF):RArray EncF :=
+  @RArray.rec EncF (fun _=>RArray EncF)
+    (fun _=>.leaf v)
+    (fun mid a b l r=>@Bool.casesOn (fun _=>RArray EncF) (Nat.blt i mid)
       (.branch mid a r) (.branch mid l b)) t
-
-def pickEnc (s : Bool) (ef : EncF) : EncF :=
-  @EncF.casesOn (fun _ => EncF) ef
-    (fun v => .atom v)
-    (fun l r => @Bool.casesOn (fun _ => EncF) s l r)
-    (fun l r => .both l r)
-
-def projEnc (s : Bool) (ef : EncF) : NCode :=
-  @EncF.casesOn (fun _ => NCode) ef
-    (fun v => v)
-    (fun _ _ => ⟨false, 0, 0⟩)
+def pickEnc(s:Bool)(a:EncF):EncF :=
+ @EncF.casesOn (fun _=>EncF) a
+  (fun v=>.atom v)
+  (fun l r=>@Bool.casesOn (fun _=>EncF) s l r)
+  (fun l r=>.both l r)
+def projEnc(s:Bool)(a:EncF):NCode :=
+  @EncF.casesOn (fun _=>NCode) a
+    (fun v=>v)
+    (fun _ _=>⟨false,0,0⟩)
     (fun l r =>
-      @Bool.casesOn (fun _ => NCode) s
-        (@EncF.casesOn (fun _ => NCode) l (fun v => v) (fun _ _ => ⟨false, 0, 0⟩) (fun _ _ => ⟨false, 0, 0⟩))
-        (@EncF.casesOn (fun _ => NCode) r (fun v => v) (fun _ _ => ⟨false, 0, 0⟩) (fun _ _ => ⟨false, 0, 0⟩)))
-
-def overNat (p neg r : Nat) : Bool :=
-  Nat.ble (Nat.add neg 1) p && Nat.ble (Nat.add r p) (Nat.add neg 4503599627370495)
-
-noncomputable def payLoop (init cur : RArray EncF) (b mask : Nat) :
-    Nat → Nat → Nat → Nat → Nat → Bool :=
-  @Nat.rec (fun _ => Nat → Nat → Nat → Nat → Bool)
-    (fun _ p neg r => overNat p neg r)
+      @Bool.casesOn (fun _=>NCode) s
+        (@EncF.casesOn (fun _=>NCode) l (fun v=>v) (fun _ _=>⟨false,0,0⟩) (fun _ _=>⟨false,0,0⟩))
+        (@EncF.casesOn (fun _=>NCode) r (fun v=>v) (fun _ _=>⟨false,0,0⟩) (fun _ _=>⟨false,0,0⟩)))
+def overNat(p a r:Nat):Bool :=
+ Nat.ble (Nat.add a 1) p && Nat.ble (Nat.add r p) (Nat.add a 0xfffffffffffff)
+noncomputable def payLoop (c e:RArray EncF)(b d:Nat) :
+    Nat->Nat->Nat->Nat->Nat->Bool :=
+  @Nat.rec (fun _=>Nat->Nat->Nat->Nat->Bool)
+    (fun _ p neg r=>overNat p neg r)
     (fun _ ih rem p neg r =>
-      let a := Nat.shiftRight (Nat.land rem mask) 11
-      let s := Nat.beq (Nat.land rem 1) 1
-      let idx := Nat.land (Nat.shiftRight rem 1) 511
-      let ef := rgetC (@Bool.casesOn (fun _ => RArray EncF) (Nat.beq (Nat.land rem 1024) 0) init cur) idx
-      @NCode.casesOn (fun _ => Bool) (projEnc s ef) fun vn vm vr =>
-        @Bool.casesOn (fun _ => Bool) vn
+      let a:=Nat.shiftRight (Nat.land rem d) 11;let s:=Nat.beq (Nat.land rem 1) 1;let f:=Nat.land (Nat.shiftRight rem 1) 511;let ef:=rgetC (@Bool.casesOn (fun _=>RArray EncF) (Nat.beq (Nat.land rem 1024) 0) c e) f
+      @NCode.casesOn (fun _=>Bool) (projEnc s ef) fun vn vm vr =>
+        @Bool.casesOn (fun _=>Bool) vn
           (ih (Nat.shiftRight rem b) (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)))
           (ih (Nat.shiftRight rem b) p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr))))
-
-def ncodeToCode (v : NCode) : Code :=
-  ⟨if v.neg then -(v.mag : Int) else (v.mag : Int), (v.rad : Int)⟩
-
-theorem normN3_spec (p n r : Nat) :
-    ncodeToCode (normN3 p n r) = ⟨(p : Int) - (n : Int), (r : Int)⟩ := by
+def ncodeToCode(v:NCode):Code :=
+ ⟨if v.neg then -(v.mag:Int) else (v.mag:Int),(v.rad:Int)⟩
+lemma normN3_spec(p n r:Nat) :
+    ncodeToCode (normN3 p n r)=⟨(p:Int) - (n:Int),(r:Int)⟩:=by
   unfold normN3 ncodeToCode
-  by_cases h : n ≤ p
-  · rw [Nat.ble_eq.mpr h]; simp; omega
-  · have hb : Nat.ble n p = false := by
-      cases hc : Nat.ble n p with
-      | false => rfl
-      | true => exact absurd (Nat.ble_eq.mp hc) h
-    rw [hb]; simp; omega
-
-def seenEnc (c : Context) : EncF → Prop
-  | .atom v => Can c (ncodeToCode v)
-  | .alt l r => seenEnc c l ∨ seenEnc c r
-  | .both l r => seenEnc c l ∧ seenEnc c r
-
-def presentEnc (c : Context) : RArray EncF → Prop
-  | .leaf ef => seenEnc c ef
-  | .branch _ l r => presentEnc c l ∧ presentEnc c r
-
-theorem encExpr_num (k : Int) : encExpr (.num k) =
-    @Int.casesOn (fun _ => N3) k (fun m => ⟨m, 0, m⟩) (fun m => let m' := Nat.succ m; ⟨0, m', m'⟩) := rfl
-theorem encExpr_var (i : Nat) : encExpr (.var i) = ⟨Nat.shiftLeft 1 (Nat.mul 52 (Nat.succ i)), 0, 1⟩ := rfl
-theorem encExpr_add (a b : Expr) : encExpr (.add a b) =
-    @N3.casesOn (fun _ => N3) (encExpr a) (fun ap an ar =>
-      @N3.casesOn (fun _ => N3) (encExpr b) fun bp bn br =>
-        ⟨Nat.add ap bp, Nat.add an bn, Nat.add ar br⟩) := rfl
-theorem encExpr_sub (a b : Expr) : encExpr (.sub a b) =
-    @N3.casesOn (fun _ => N3) (encExpr a) (fun ap an ar =>
-      @N3.casesOn (fun _ => N3) (encExpr b) fun bp bn br =>
-        ⟨Nat.add ap bn, Nat.add an bp, Nat.add ar br⟩) := rfl
-theorem encExpr_neg (a : Expr) : encExpr (.neg a) =
-    @N3.casesOn (fun _ => N3) (encExpr a) (fun ap an ar => ⟨an, ap, ar⟩) := rfl
-theorem encExpr_mulL (k : Int) (a : Expr) : encExpr (.mulL k a) =
-    @Int.casesOn (fun _ => N3) k
-      (fun m => @N3.casesOn (fun _ => N3) (encExpr a) fun ap an ar => ⟨Nat.mul m ap, Nat.mul m an, Nat.mul m ar⟩)
-      (fun m => let m' := Nat.succ m; @N3.casesOn (fun _ => N3) (encExpr a) fun ap an ar => ⟨Nat.mul m' an, Nat.mul m' ap, Nat.mul m' ar⟩) := rfl
-theorem encExpr_mulR (a : Expr) (k : Int) : encExpr (.mulR a k) =
-    @Int.casesOn (fun _ => N3) k
-      (fun m => @N3.casesOn (fun _ => N3) (encExpr a) fun ap an ar => ⟨Nat.mul m ap, Nat.mul m an, Nat.mul m ar⟩)
-      (fun m => let m' := Nat.succ m; @N3.casesOn (fun _ => N3) (encExpr a) fun ap an ar => ⟨Nat.mul m' an, Nat.mul m' ap, Nat.mul m' ar⟩) := rfl
-
-theorem encExpr_spec : ∀ (e : Expr),
-    ((encExpr e).p : Int) - ((encExpr e).n : Int) = (encode e).val ∧ ((encExpr e).r : Int) = (encode e).rad
-  | .num k => by
-    rw [encExpr_num]
-    cases k with
-    | ofNat m => simp [encode, atom]
-    | negSucc m =>
-      simp only [encode, atom, Nat.cast_zero, zero_sub]
-      rw [abs_of_neg (Int.negSucc_lt_zero m), Int.negSucc_eq]
-      exact ⟨by push_cast; ring, by push_cast; ring⟩
-  | .var i => by
-    rw [encExpr_var]
-    simp only [encode, coeff, Nat.cast_zero, sub_zero]
-    refine ⟨?_, rfl⟩
-    change ((1 <<< (52 * (i + 1)) : Nat) : Int) = base67 ^ (i + 1)
-    rw [Nat.shiftLeft_eq, one_mul, Nat.cast_pow, pow_mul]
-    norm_num [base67]
-  | .add a b => by
-    have ha := encExpr_spec a; have hb := encExpr_spec b
-    rw [encExpr_add]
-    cases h1 : encExpr a; cases h2 : encExpr b
-    rw [h1] at ha; rw [h2] at hb; dsimp only at ha hb ⊢
-    simp only [encode, inc, Nat.add_eq, Nat.cast_add]
-    exact ⟨by linarith [ha.1, hb.1], by linarith [ha.2, hb.2]⟩
-  | .sub a b => by
-    have ha := encExpr_spec a; have hb := encExpr_spec b
-    rw [encExpr_sub]
-    cases h1 : encExpr a; cases h2 : encExpr b
-    rw [h1] at ha; rw [h2] at hb; dsimp only at ha hb ⊢
-    simp only [encode, diff, Nat.add_eq, Nat.cast_add]
-    exact ⟨by linarith [ha.1, hb.1], by linarith [ha.2, hb.2]⟩
-  | .neg a => by
-    have ha := encExpr_spec a
-    rw [encExpr_neg]
-    cases h1 : encExpr a; rw [h1] at ha; dsimp only at ha ⊢
-    simp only [encode, mul, abs_neg, abs_one, one_mul, neg_one_mul]
-    exact ⟨by linarith [ha.1], ha.2⟩
-  | .mulL k a => by
-    have ha := encExpr_spec a
-    rw [encExpr_mulL]
-    cases h1 : encExpr a; rw [h1] at ha; dsimp only at ha
-    cases k with
-    | ofNat m =>
-      dsimp only
-      simp only [encode, mul, Nat.mul_eq, Nat.cast_mul, Int.ofNat_eq_coe, abs_of_nonneg (Int.natCast_nonneg m)]
-      exact ⟨by rw [← ha.1]; ring, by rw [← ha.2]⟩
-    | negSucc m =>
-      dsimp only
-      simp only [encode, mul, Nat.mul_eq, Nat.cast_mul]
-      rw [abs_of_neg (Int.negSucc_lt_zero m), Int.negSucc_eq]
-      exact ⟨by rw [← ha.1]; push_cast; ring, by rw [← ha.2]; push_cast; ring⟩
-  | .mulR a k => by
-    have ha := encExpr_spec a
-    rw [encExpr_mulR]
-    cases h1 : encExpr a; rw [h1] at ha; dsimp only at ha
-    cases k with
-    | ofNat m =>
-      dsimp only
-      simp only [encode, mul, Nat.mul_eq, Nat.cast_mul, Int.ofNat_eq_coe, abs_of_nonneg (Int.natCast_nonneg m)]
-      exact ⟨by rw [← ha.1]; ring, by rw [← ha.2]⟩
-    | negSucc m =>
-      dsimp only
-      simp only [encode, mul, Nat.mul_eq, Nat.cast_mul]
-      rw [abs_of_neg (Int.negSucc_lt_zero m), Int.negSucc_eq]
-      exact ⟨by rw [← ha.1]; push_cast; ring, by rw [← ha.2]; push_cast; ring⟩
-
-theorem encFormula_sound {c : Context} : ∀ {f : Formula}, seen c f → seenEnc c (encFormula f)
-  | .le a b, h => by
-    have ha := encExpr_spec a; have hb := encExpr_spec b
-    have hex : Can c (row (.le a b)) := extract h false
-    show seenEnc c (@N3.casesOn (fun _ => EncF) (encExpr a) fun ap an ar =>
-      @N3.casesOn (fun _ => EncF) (encExpr b) fun bp bn br =>
+  by_cases h:n<=p
+  ·rw [Nat.ble_eq.mpr h];simp;omega
+  · have a:Nat.ble n p=false:=by
+      cases hc:Nat.ble n p with
+      | false=>rfl
+      | true=>exact absurd (Nat.ble_eq.mp hc) h
+    rw [a];simp;omega
+def seenEnc(c:Context):EncF->Prop
+ | .atom v=>Can c (ncodeToCode v)
+ | .alt l r=>seenEnc c l\/seenEnc c r
+ | .both l r=>seenEnc c l/\seenEnc c r
+def presentEnc(c:Context):RArray EncF->Prop
+ | .leaf ef=>seenEnc c ef
+ | .branch _ l r=>presentEnc c l/\presentEnc c r
+lemma encExpr_num(k:Int):encExpr (.num k) =
+ @Int.casesOn (fun _=>N3) k (fun m=>⟨m,0,m⟩) (fun m=>let a:=Nat.succ m;⟨0,a,a⟩):=rfl
+lemma encExpr_var(i:Nat):encExpr (.var i)=⟨Nat.shiftLeft 1 (Nat.mul 52 (Nat.succ i)),0,1⟩:=rfl
+lemma encExpr_add(a b:Expr):encExpr (.add a b) =
+    @N3.casesOn (fun _=>N3) (encExpr a) (fun ap an ar =>
+      @N3.casesOn (fun _=>N3) (encExpr b) fun bp bn br =>
+        ⟨Nat.add ap bp,Nat.add an bn,Nat.add ar br⟩):=rfl
+lemma encExpr_sub(a b:Expr):encExpr (.sub a b) =
+    @N3.casesOn (fun _=>N3) (encExpr a) (fun ap an ar =>
+      @N3.casesOn (fun _=>N3) (encExpr b) fun bp bn br =>
+        ⟨Nat.add ap bn,Nat.add an bp,Nat.add ar br⟩):=rfl
+lemma encExpr_neg(a:Expr):encExpr (.neg a) =
+ @N3.casesOn (fun _=>N3) (encExpr a) (fun ap an ar=>⟨an,ap,ar⟩):=rfl
+lemma encExpr_mulL(k:Int)(a:Expr):encExpr (.mulL k a) =
+ @Int.casesOn (fun _=>N3) k
+  (fun m=>@N3.casesOn (fun _=>N3) (encExpr a) fun ap an ar=>⟨Nat.mul m ap,Nat.mul m an,Nat.mul m ar⟩)
+  (fun m=>let b:=Nat.succ m;@N3.casesOn (fun _=>N3) (encExpr a) fun ap an ar=>⟨Nat.mul b an,Nat.mul b ap,Nat.mul b ar⟩):=rfl
+lemma encExpr_mulR(a:Expr)(k:Int):encExpr (.mulR a k) =
+ @Int.casesOn (fun _=>N3) k
+  (fun m=>@N3.casesOn (fun _=>N3) (encExpr a) fun ap an ar=>⟨Nat.mul m ap,Nat.mul m an,Nat.mul m ar⟩)
+  (fun m=>let b:=Nat.succ m;@N3.casesOn (fun _=>N3) (encExpr a) fun ap an ar=>⟨Nat.mul b an,Nat.mul b ap,Nat.mul b ar⟩):=rfl
+lemma encExpr_spec : ∀ (e:Expr),
+  ((encExpr e).p:Int) - ((encExpr e).n:Int)=(encode e).val/\((encExpr e).r:Int)=(encode e).rad
+ | .num k=>by
+  rw[encExpr_num]
+  cases k with
+  | ofNat m=>simp[encode,atom]
+  | negSucc m =>
+   simp only[encode,atom,Nat.cast_zero,zero_sub];rw[abs_of_neg (Int.negSucc_lt_zero m),Int.negSucc_eq];exact ⟨by push_cast;ring,by push_cast;ring⟩
+ | .var i=>by
+  rw[encExpr_var];simp only[encode,coeff,Nat.cast_zero,sub_zero];refine ⟨?_,rfl⟩;change ((1 <<< (52 * (i + 1)):Nat):Int)=base67 ^ (i + 1);rw[Nat.shiftLeft_eq,one_mul,Nat.cast_pow,pow_mul];norm_num[base67]
+ | .add a b=>by
+  have ha:=encExpr_spec a;have c:=encExpr_spec b
+  rw[encExpr_add]
+  cases h1:encExpr a;cases h2:encExpr b
+  rw[h1] at ha;rw[h2] at c;dsimp only at ha c ⊢
+  simp only[encode,inc,Nat.add_eq,Nat.cast_add];exact ⟨by linarith [ha.1,c.1],by linarith [ha.2,c.2]⟩
+ | .sub a b=>by
+  have ha:=encExpr_spec a;have c:=encExpr_spec b
+  rw[encExpr_sub]
+  cases h1:encExpr a;cases h2:encExpr b
+  rw[h1] at ha;rw[h2] at c;dsimp only at ha c ⊢
+  simp only[encode,diff,Nat.add_eq,Nat.cast_add];exact ⟨by linarith [ha.1,c.1],by linarith [ha.2,c.2]⟩
+ | .neg a=>by
+  have ha:=encExpr_spec a;rw[encExpr_neg]
+  cases h1:encExpr a;rw[h1] at ha;dsimp only at ha ⊢
+  simp only[encode,mul,abs_neg,abs_one,one_mul,neg_one_mul];exact ⟨by linarith [ha.1],ha.2⟩
+ | .mulL k a=>by
+  have ha:=encExpr_spec a;rw[encExpr_mulL]
+  cases h1:encExpr a;rw[h1] at ha;dsimp only at ha
+  cases k with
+  | ofNat m =>
+   dsimp only;simp only[encode,mul,Nat.mul_eq,Nat.cast_mul,Int.ofNat_eq_coe,abs_of_nonneg (Int.natCast_nonneg m)];exact ⟨by rw[<- ha.1];ring,by rw[<- ha.2]⟩
+  | negSucc m =>
+   dsimp only;simp only[encode,mul,Nat.mul_eq,Nat.cast_mul];rw[abs_of_neg (Int.negSucc_lt_zero m),Int.negSucc_eq];exact ⟨by rw[<- ha.1];push_cast;ring,by rw[<- ha.2];push_cast;ring⟩
+ | .mulR a k=>by
+  have ha:=encExpr_spec a;rw[encExpr_mulR]
+  cases h1:encExpr a;rw[h1] at ha;dsimp only at ha
+  cases k with
+  | ofNat m =>
+   dsimp only;simp only[encode,mul,Nat.mul_eq,Nat.cast_mul,Int.ofNat_eq_coe,abs_of_nonneg (Int.natCast_nonneg m)];exact ⟨by rw[<- ha.1];ring,by rw[<- ha.2]⟩
+  | negSucc m =>
+   dsimp only;simp only[encode,mul,Nat.mul_eq,Nat.cast_mul];rw[abs_of_neg (Int.negSucc_lt_zero m),Int.negSucc_eq];exact ⟨by rw[<- ha.1];push_cast;ring,by rw[<- ha.2];push_cast;ring⟩
+lemma encFormula_sound{c:Context} : ∀ {f:Formula},seen c f->seenEnc c (encFormula f)
+  | .le a b,h=>by
+    have d:=encExpr_spec a;have e:=encExpr_spec b
+    have g:Can c (row (.le a b)):=extract h false
+    show seenEnc c (@N3.casesOn (fun _=>EncF) (encExpr a) fun ap an ar =>
+      @N3.casesOn (fun _=>EncF) (encExpr b) fun bp bn br =>
         .atom (normN3 (Nat.add ap bn) (Nat.add an bp) (Nat.add ar br)))
-    cases h1 : encExpr a with
+    cases h1:encExpr a with
     | mk ap an ar =>
-      cases h2 : encExpr b with
+      cases h2:encExpr b with
       | mk bp bn br =>
-        rw [h1] at ha; rw [h2] at hb; dsimp only at ha hb ⊢
+        rw [h1] at d;rw [h2] at e;dsimp only at d e ⊢
         change Can c (ncodeToCode (normN3 (Nat.add ap bn) (Nat.add an bp) (Nat.add ar br)))
         rw [normN3_spec]
-        convert hex using 1
-        simp only [row, diff, Nat.add_eq, Nat.cast_add]
-        congr 1 <;> linarith [ha.1, hb.1, ha.2, hb.2]
-  | .lt a b, h => by
-    have ha := encExpr_spec a; have hb := encExpr_spec b
-    have hex : Can c (row (.lt a b)) := extract h false
-    show seenEnc c (@N3.casesOn (fun _ => EncF) (encExpr a) fun ap an ar =>
-      @N3.casesOn (fun _ => EncF) (encExpr b) fun bp bn br =>
+        convert g using 1
+        simp only[row,diff,Nat.add_eq,Nat.cast_add]
+        congr 1 <;> linarith [d.1,e.1,d.2,e.2]
+  | .lt a b,h=>by
+    have d:=encExpr_spec a;have e:=encExpr_spec b
+    have g:Can c (row (.lt a b)):=extract h false
+    show seenEnc c (@N3.casesOn (fun _=>EncF) (encExpr a) fun ap an ar =>
+      @N3.casesOn (fun _=>EncF) (encExpr b) fun bp bn br =>
         .atom (normN3 (Nat.succ (Nat.add ap bn)) (Nat.add an bp) (Nat.succ (Nat.add ar br))))
-    cases h1 : encExpr a with
+    cases h1:encExpr a with
     | mk ap an ar =>
-      cases h2 : encExpr b with
+      cases h2:encExpr b with
       | mk bp bn br =>
-        rw [h1] at ha; rw [h2] at hb; dsimp only at ha hb ⊢
+        rw [h1] at d;rw [h2] at e;dsimp only at d e ⊢
         change Can c (ncodeToCode (normN3 (Nat.succ (Nat.add ap bn)) (Nat.add an bp) (Nat.succ (Nat.add ar br))))
         rw [normN3_spec]
-        convert hex using 1
-        simp only [row, diff, inc, atom, Nat.add_eq, Nat.succ_eq_add_one, Nat.cast_add, Nat.cast_one]
+        convert g using 1
+        simp only[row,diff,inc,atom,Nat.add_eq,Nat.succ_eq_add_one,Nat.cast_add,Nat.cast_one]
         congr 1
-        · linarith [ha.1, hb.1]
-        · have : |(1 : Int)| = 1 := by decide
-          linarith [ha.2, hb.2, this]
-  | .alt l r, h => h.imp encFormula_sound encFormula_sound
-  | .both l r, h => ⟨encFormula_sound h.1, encFormula_sound h.2⟩
-
-theorem encTree_present {c : Context} : ∀ {t : RArray Formula}, present c t → presentEnc c (encTree t)
-  | .leaf _, h => encFormula_sound h
-  | .branch _ _ _, h => ⟨encTree_present h.1, encTree_present h.2⟩
-
-theorem rget_present {c : Context} : ∀ {t : RArray EncF}, presentEnc c t → ∀ i, seenEnc c (rget t i)
-  | .leaf _, h, _ => h
-  | .branch mid _ _, h, i => by
-    change seenEnc c (@Bool.casesOn (fun _ => EncF) (Nat.blt i mid) (rget _ i) (rget _ i))
-    cases Nat.blt i mid
-    · exact rget_present h.2 i
-    · exact rget_present h.1 i
-
-theorem rgetC_present {c : Context} {t : RArray EncF} (h : presentEnc c t) (i : Nat) :
-    seenEnc c (rgetC t i) := by
-  have heq : rgetC t i = rget t i := by cases i <;> rfl
-  rw [heq]; exact rget_present h i
-
-theorem rset_present {c : Context} : ∀ {t : RArray EncF}, presentEnc c t → ∀ i {v},
-    seenEnc c v → presentEnc c (rset t i v)
-  | .leaf _, _, _, _, hv => hv
-  | .branch mid _ _, h, i, v, hv => by
-    change presentEnc c (@Bool.casesOn (fun _ => RArray EncF) (Nat.blt i mid)
+        ·linarith [d.1,e.1]
+        · have : |(1:Int)| = 1:=by decide
+          linarith [d.2,e.2,this]
+  | .alt l r,h=>h.imp encFormula_sound encFormula_sound
+  | .both l r,h=>⟨encFormula_sound h.1,encFormula_sound h.2⟩
+lemma encTree_present{c:Context} : ∀ {t:RArray Formula},present c t->presentEnc c (encTree t)
+ | .leaf _,h=>encFormula_sound h
+ | .branch _ _ _,h=>⟨encTree_present h.1,encTree_present h.2⟩
+lemma rget_present{c:Context} : ∀ {t:RArray EncF},presentEnc c t -> ∀ i,seenEnc c (rget t i)
+ | .leaf _,h,_=>h
+ | .branch mid _ _,h,i=>by
+  change seenEnc c (@Bool.casesOn (fun _=>EncF) (Nat.blt i mid) (rget _ i) (rget _ i))
+  cases Nat.blt i mid
+  .exact rget_present h.2 i
+  .exact rget_present h.1 i
+lemma rgetC_present{c:Context}{t:RArray EncF}(h:presentEnc c t)(i:Nat) :
+  seenEnc c (rgetC t i):=by
+ have a:rgetC t i=rget t i:=by cases i <;> rfl
+ rw[a];exact rget_present h i
+lemma rset_present{c:Context} : ∀ {t:RArray EncF},presentEnc c t -> ∀ i {v},
+    seenEnc c v->presentEnc c (rset t i v)
+  | .leaf _,_,_,_,hv=>hv
+  | .branch mid _ _,h,i,v,hv=>by
+    change presentEnc c (@Bool.casesOn (fun _=>RArray EncF) (Nat.blt i mid)
       (.branch mid _ (rset _ i v)) (.branch mid (rset _ i v) _))
     cases Nat.blt i mid
-    · exact ⟨h.1, rset_present h.2 i hv⟩
-    · exact ⟨rset_present h.1 i hv, h.2⟩
-
-theorem pickEnc_sound {c : Context} : ∀ {ef : EncF}, seenEnc c ef →
-    seenEnc c (pickEnc false ef) ∨ seenEnc c (pickEnc true ef)
-  | .atom _, h => Or.inl h
-  | .alt _ _, h => h
-  | .both _ _, h => Or.inl h
-
-theorem projEnc_sound {c : Context} : ∀ {ef : EncF}, seenEnc c ef → ∀ s,
-    Can c (ncodeToCode (projEnc s ef))
-  | .atom _, h, _ => h
-  | .alt _ _, _, _ => zero_ok c
-  | .both l r, h, s => by
-    cases s with
-    | false =>
-      cases l with
-      | atom v => exact h.1
-      | alt _ _ => exact zero_ok c
-      | both _ _ => exact zero_ok c
-    | true =>
-      cases r with
-      | atom v => exact h.2
-      | alt _ _ => exact zero_ok c
-      | both _ _ => exact zero_ok c
-
-theorem overNat_sound {c : Context} {p neg r : Nat} (hc : Can c ⟨(p : Int) - neg, r⟩)
-    (ho : overNat p neg r = true) : False := by
-  unfold overNat at ho
-  simp only [Bool.and_eq_true, Nat.ble_eq, Nat.add_eq] at ho
-  apply excess hc
-  simp only [over, Bool.and_eq_true, decide_eq_true_eq, base67]
-  omega
-
-theorem combine_ncode {c : Context} {p neg r a : Nat} {v : NCode}
-    (hc : Can c ⟨(p : Int) - neg, r⟩) (hv : Can c (ncodeToCode v)) :
-    (v.neg = false → Can c ⟨((Nat.add p (Nat.mul a v.mag) : Nat) : Int) - neg, (Nat.add r (Nat.mul a v.rad) : Nat)⟩) ∧
-    (v.neg = true → Can c ⟨(p : Int) - (Nat.add neg (Nat.mul a v.mag) : Nat), (Nat.add r (Nat.mul a v.rad) : Nat)⟩) := by
-  have hcomb := combine a hv hc
+    .exact ⟨h.1,rset_present h.2 i hv⟩
+    .exact ⟨rset_present h.1 i hv,h.2⟩
+lemma pickEnc_sound{c:Context} : ∀ {ef:EncF},seenEnc c ef ->
+  seenEnc c (pickEnc false ef)\/seenEnc c (pickEnc true ef)
+ | .atom _,h=>Or.inl h
+ | .alt _ _,h=>h
+ | .both _ _,h=>Or.inl h
+lemma projEnc_sound{c:Context} : ∀ {ef:EncF},seenEnc c ef -> ∀ s,
+  Can c (ncodeToCode (projEnc s ef))
+ | .atom _,h,_=>h
+ | .alt _ _,_,_=>zero_ok c
+ | .both l r,h,s=>by
+  cases s with
+  | false =>
+   cases l with
+   | atom v=>exact h.1
+   | alt _ _=>exact zero_ok c
+   | both _ _=>exact zero_ok c
+  | true =>
+   cases r with
+   | atom v=>exact h.2
+   | alt _ _=>exact zero_ok c
+   | both _ _=>exact zero_ok c
+lemma overNat_sound{c:Context}{p a r:Nat}(d:Can c ⟨(p:Int) - a,r⟩)(b:overNat p a r=true):False:=by unfold overNat at b;simp only[Bool.and_eq_true,Nat.ble_eq,Nat.add_eq] at b;apply excess d;simp only[over,Bool.and_eq_true,decide_eq_true_eq,base67];omega
+lemma combine_ncode{c:Context}{p neg r a:Nat}{v:NCode}(d:Can c ⟨(p:Int) - neg,r⟩)(g:Can c (ncodeToCode v)) :
+    (v.neg=false->Can c ⟨((Nat.add p (Nat.mul a v.mag):Nat):Int) - neg,(Nat.add r (Nat.mul a v.rad):Nat)⟩) /\
+    (v.neg=true->Can c ⟨(p:Int) - (Nat.add neg (Nat.mul a v.mag):Nat),(Nat.add r (Nat.mul a v.rad):Nat)⟩):=by
+  have b:=combine a g d
   constructor
-  · intro hf
-    convert hcomb using 1
-    simp only [inc, mul, ncodeToCode, hf, Bool.false_eq_true, ↓reduceIte, Nat.add_eq, Nat.mul_eq,
-      Nat.cast_add, Nat.cast_mul, abs_of_nonneg (Int.natCast_nonneg a)]
+  · intro e
+    convert b using 1
+    simp only[inc,mul,ncodeToCode,e,Bool.false_eq_true,↓reduceIte,Nat.add_eq,Nat.mul_eq,
+      Nat.cast_add,Nat.cast_mul,abs_of_nonneg (Int.natCast_nonneg a)]
     congr 1 <;> ring
-  · intro ht
-    convert hcomb using 1
-    simp only [inc, mul, ncodeToCode, ht, ↓reduceIte, Nat.add_eq, Nat.mul_eq,
-      Nat.cast_add, Nat.cast_mul, abs_of_nonneg (Int.natCast_nonneg a)]
+  · intro f
+    convert b using 1
+    simp only[inc,mul,ncodeToCode,f,↓reduceIte,Nat.add_eq,Nat.mul_eq,
+      Nat.cast_add,Nat.cast_mul,abs_of_nonneg (Int.natCast_nonneg a)]
     congr 1 <;> ring
-
-theorem payLoop_sound {c : Context} {init cur : RArray EncF}
-    (h0 : presentEnc c init) (h1 : presentEnc c cur) (b mask : Nat) :
-    ∀ (n rem p neg r : Nat), Can c ⟨(p : Int) - neg, r⟩ →
-      payLoop init cur b mask n rem p neg r = true → False
-  | 0, _, p, neg, r, hc, h => overNat_sound hc h
-  | n + 1, rem, p, neg, r, hc, h => by
-    change (let a := Nat.shiftRight (Nat.land rem mask) 11
-      let s := Nat.beq (Nat.land rem 1) 1
-      let idx := Nat.land (Nat.shiftRight rem 1) 511
-      let ef := rgetC (@Bool.casesOn (fun _ => RArray EncF) (Nat.beq (Nat.land rem 1024) 0) init cur) idx
-      @NCode.casesOn (fun _ => Bool) (projEnc s ef) fun vn vm vr =>
-        @Bool.casesOn (fun _ => Bool) vn
-          (payLoop init cur b mask n (Nat.shiftRight rem b) (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)))
-          (payLoop init cur b mask n (Nat.shiftRight rem b) p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr)))) = true at h
+lemma payLoop_sound{c:Context}{d f:RArray EncF}(h0:presentEnc c d)(h1:presentEnc c f)(b e:Nat) :
+    ∀ (n rem p neg r:Nat),Can c ⟨(p:Int) - neg,r⟩ ->
+      payLoop d f b e n rem p neg r=true->False
+  | 0,_,p,neg,r,hc,h=>overNat_sound hc h
+  | n + 1,rem,p,neg,r,hc,h=>by
+    change (let a:=Nat.shiftRight (Nat.land rem e) 11
+      let s:=Nat.beq (Nat.land rem 1) 1;let j:=Nat.land (Nat.shiftRight rem 1) 511;let k:=rgetC (@Bool.casesOn (fun _=>RArray EncF) (Nat.beq (Nat.land rem 1024) 0) d f) j
+      @NCode.casesOn (fun _=>Bool) (projEnc s k) fun vn vm vr =>
+        @Bool.casesOn (fun _=>Bool) vn
+          (payLoop d f b e n (Nat.shiftRight rem b) (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)))
+          (payLoop d f b e n (Nat.shiftRight rem b) p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr))))=true at h
     dsimp only at h
-    set trSel := @Bool.casesOn (fun _ => RArray EncF) (Nat.beq (Nat.land rem 1024) 0) init cur
-    have htree : presentEnc c trSel := by
-      show presentEnc c (@Bool.casesOn (fun _ => RArray EncF) (Nat.beq (Nat.land rem 1024) 0) init cur)
+    set trSel:=@Bool.casesOn (fun _=>RArray EncF) (Nat.beq (Nat.land rem 1024) 0) d f
+    have i:presentEnc c trSel:=by
+      show presentEnc c (@Bool.casesOn (fun _=>RArray EncF) (Nat.beq (Nat.land rem 1024) 0) d f)
       cases Nat.beq (Nat.land rem 1024) 0
-      · exact h0
-      · exact h1
-    have hp := projEnc_sound (rgetC_present htree (Nat.land (Nat.shiftRight rem 1) 511)) (Nat.beq (Nat.land rem 1) 1)
-    have hcomb := @combine_ncode c p neg r (Nat.shiftRight (Nat.land rem mask) 11)
-      (projEnc (Nat.beq (Nat.land rem 1) 1) (rgetC trSel (Nat.land (Nat.shiftRight rem 1) 511))) hc hp
-    cases hv : projEnc (Nat.beq (Nat.land rem 1) 1) (rgetC trSel (Nat.land (Nat.shiftRight rem 1) 511)) with
+      .exact h0
+      .exact h1
+    have l:=projEnc_sound (rgetC_present i (Nat.land (Nat.shiftRight rem 1) 511)) (Nat.beq (Nat.land rem 1) 1)
+    have g:=@combine_ncode c p neg r (Nat.shiftRight (Nat.land rem e) 11)
+      (projEnc (Nat.beq (Nat.land rem 1) 1) (rgetC trSel (Nat.land (Nat.shiftRight rem 1) 511))) hc l
+    cases hv:projEnc (Nat.beq (Nat.land rem 1) 1) (rgetC trSel (Nat.land (Nat.shiftRight rem 1) 511)) with
     | mk vn vm vr =>
-      rw [hv] at h hcomb
+      rw[hv] at h g
       cases vn with
-      | false => exact payLoop_sound h0 h1 b mask n _ _ _ _ (hcomb.1 rfl) h
-      | true => exact payLoop_sound h0 h1 b mask n _ _ _ _ (hcomb.2 rfl) h
-
-noncomputable def payLoopCOO (init cur : RArray EncF) (w mw q mq t mt mt1 tr stride step : Nat) (q0 : Bool) :
-    Nat → Nat → Nat → Nat → Nat → Nat → Bool :=
-  @Nat.rec (fun _ => Nat → Nat → Nat → Nat → Nat → Bool)
-    (fun _ _ p neg r => overNat p neg r)
+      | false=>exact payLoop_sound h0 h1 b e n _ _ _ _ (g.1 rfl) h
+      | true=>exact payLoop_sound h0 h1 b e n _ _ _ _ (g.2 rfl) h
+noncomputable def payLoopCOO (m o:RArray EncF)(w h q mq t mt y tr i n:Nat)(c:Bool) :
+    Nat->Nat->Nat->Nat->Nat->Nat->Bool :=
+  @Nat.rec (fun _=>Nat->Nat->Nat->Nat->Nat->Bool)
+    (fun _ _ p neg r=>overNat p neg r)
     (fun _ ih pos k p neg r =>
-      let g := Nat.land k mt
-      let large := Nat.beq (Nat.add g 1) mt1
-      let gap := @Bool.casesOn (fun _ => Nat) large g (Nat.land (Nat.shiftRight k t) 2047)
-      let rem := Nat.shiftRight k (@Bool.casesOn (fun _ => Nat) large t tr)
-      let wid := @Bool.casesOn (fun _ => Nat) q0
-        (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land rem 1) 0) w q) w
-      let wmask := @Bool.casesOn (fun _ => Nat) q0
-        (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land rem 1) 0) mw mq) mw
-      let u := @Bool.casesOn (fun _ => Nat) q0 (Nat.shiftRight rem 1) rem
-      let j := Nat.add pos (Nat.shiftLeft gap stride)
-      let a := Nat.add (Nat.land u wmask) 1
-      let s := Nat.beq (Nat.land j 1) 1
-      let idx := Nat.land (Nat.shiftRight j 1) 511
-      let ef := rgetC (@Bool.casesOn (fun _ => RArray EncF) (Nat.beq (Nat.land j 1024) 0) init cur) idx
-      let pos' := Nat.add j step
-      let k' := Nat.shiftRight u wid
-      @NCode.casesOn (fun _ => Bool) (projEnc s ef) fun vn vm vr =>
-        @Bool.casesOn (fun _ => Bool) vn
-          (ih pos' k' (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)))
-          (ih pos' k' p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr))))
-
-theorem payLoopCOO_sound {c : Context} {init cur : RArray EncF}
-    (h0 : presentEnc c init) (h1 : presentEnc c cur)
-    (w mw q mq t mt mt1 tr stride step : Nat) (q0 : Bool) :
-    ∀ (n pos k p neg r : Nat), Can c ⟨(p : Int) - neg, r⟩ →
-      payLoopCOO init cur w mw q mq t mt mt1 tr stride step q0 n pos k p neg r = true → False
-  | 0, _, _, p, neg, r, hc, h => overNat_sound hc h
-  | n + 1, pos, k, p, neg, r, hc, h => by
-    change (let g := Nat.land k mt
-      let large := Nat.beq (Nat.add g 1) mt1
-      let gap := @Bool.casesOn (fun _ => Nat) large g (Nat.land (Nat.shiftRight k t) 2047)
-      let rem := Nat.shiftRight k (@Bool.casesOn (fun _ => Nat) large t tr)
-      let wid := @Bool.casesOn (fun _ => Nat) q0
-        (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land rem 1) 0) w q) w
-      let wmask := @Bool.casesOn (fun _ => Nat) q0
-        (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land rem 1) 0) mw mq) mw
-      let u := @Bool.casesOn (fun _ => Nat) q0 (Nat.shiftRight rem 1) rem
-      let j := Nat.add pos (Nat.shiftLeft gap stride)
-      let a := Nat.add (Nat.land u wmask) 1
-      let s := Nat.beq (Nat.land j 1) 1
-      let idx := Nat.land (Nat.shiftRight j 1) 511
-      let ef := rgetC (@Bool.casesOn (fun _ => RArray EncF) (Nat.beq (Nat.land j 1024) 0) init cur) idx
-      let pos' := Nat.add j step
-      let k' := Nat.shiftRight u wid
-      @NCode.casesOn (fun _ => Bool) (projEnc s ef) fun vn vm vr =>
-        @Bool.casesOn (fun _ => Bool) vn
-          (payLoopCOO init cur w mw q mq t mt mt1 tr stride step q0 n pos' k' (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)))
-          (payLoopCOO init cur w mw q mq t mt mt1 tr stride step q0 n pos' k' p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr)))) = true at h
+      let g:=Nat.land k mt;let d:=Nat.beq (Nat.add g 1) y;let v:=@Bool.casesOn (fun _=>Nat) d g (Nat.land (Nat.shiftRight k t) 2047)
+      let b:=Nat.shiftRight k (@Bool.casesOn (fun _=>Nat) d t tr)
+      let z:=@Bool.casesOn (fun _=>Nat) c
+        (@Bool.casesOn (fun _=>Nat) (Nat.beq (Nat.land b 1) 0) w q) w
+      let l:=@Bool.casesOn (fun _=>Nat) c
+        (@Bool.casesOn (fun _=>Nat) (Nat.beq (Nat.land b 1) 0) h mq) h
+      let u:=@Bool.casesOn (fun _=>Nat) c (Nat.shiftRight b 1) b
+      let j:=Nat.add pos (Nat.shiftLeft v i);let a:=Nat.add (Nat.land u l) 1;let s:=Nat.beq (Nat.land j 1) 1;let x:=Nat.land (Nat.shiftRight j 1) 511;let ef:=rgetC (@Bool.casesOn (fun _=>RArray EncF) (Nat.beq (Nat.land j 1024) 0) m o) x
+      let e:=Nat.add j n;let f:=Nat.shiftRight u z
+      @NCode.casesOn (fun _=>Bool) (projEnc s ef) fun vn vm vr =>
+        @Bool.casesOn (fun _=>Bool) vn
+          (ih e f (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)))
+          (ih e f p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr))))
+lemma payLoopCOO_sound{c:Context}{f i:RArray EncF}(h0:presentEnc c f)(h1:presentEnc c i)(w d q m t o l v e x:Nat)(b:Bool) :
+    ∀ (n pos k p neg r:Nat),Can c ⟨(p:Int) - neg,r⟩ ->
+      payLoopCOO f i w d q m t o l v e x b n pos k p neg r=true->False
+  | 0,_,_,p,neg,r,hc,h=>overNat_sound hc h
+  | n + 1,pos,k,p,neg,r,hc,h=>by
+    change (let g:=Nat.land k o
+      let y:=Nat.beq (Nat.add g 1) l;let ac:=@Bool.casesOn (fun _=>Nat) y g (Nat.land (Nat.shiftRight k t) 2047)
+      let ag:=Nat.shiftRight k (@Bool.casesOn (fun _=>Nat) y t v)
+      let ae:=@Bool.casesOn (fun _=>Nat) b
+        (@Bool.casesOn (fun _=>Nat) (Nat.beq (Nat.land ag 1) 0) w q) w
+      let ab:=@Bool.casesOn (fun _=>Nat) b
+        (@Bool.casesOn (fun _=>Nat) (Nat.beq (Nat.land ag 1) 0) d m) d
+      let u:=@Bool.casesOn (fun _=>Nat) b (Nat.shiftRight ag 1) ag
+      let j:=Nat.add pos (Nat.shiftLeft ac e);let a:=Nat.add (Nat.land u ab) 1;let s:=Nat.beq (Nat.land j 1) 1;let z:=Nat.land (Nat.shiftRight j 1) 511;let ef:=rgetC (@Bool.casesOn (fun _=>RArray EncF) (Nat.beq (Nat.land j 1024) 0) f i) z
+      let ad:=Nat.add j x;let k':=Nat.shiftRight u ae
+      @NCode.casesOn (fun _=>Bool) (projEnc s ef) fun vn vm vr =>
+        @Bool.casesOn (fun _=>Bool) vn
+          (payLoopCOO f i w d q m t o l v e x b n ad k' (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)))
+          (payLoopCOO f i w d q m t o l v e x b n ad k' p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr))))=true at h
     dsimp only at h
-    set g := Nat.land k mt
-    set large := Nat.beq (Nat.add g 1) mt1
-    set gap := @Bool.casesOn (fun _ => Nat) large g (Nat.land (Nat.shiftRight k t) 2047)
-    set rem := Nat.shiftRight k (@Bool.casesOn (fun _ => Nat) large t tr)
-    set wid := @Bool.casesOn (fun _ => Nat) q0 (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land rem 1) 0) w q) w
-    set wmask := @Bool.casesOn (fun _ => Nat) q0 (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land rem 1) 0) mw mq) mw
-    set u := @Bool.casesOn (fun _ => Nat) q0 (Nat.shiftRight rem 1) rem
-    set j := Nat.add pos (Nat.shiftLeft gap stride)
-    set a := Nat.add (Nat.land u wmask) 1
-    set s := Nat.beq (Nat.land j 1) 1
-    set idx := Nat.land (Nat.shiftRight j 1) 511
-    set trSel := @Bool.casesOn (fun _ => RArray EncF) (Nat.beq (Nat.land j 1024) 0) init cur
-    have htree : presentEnc c trSel := by
-      show presentEnc c (@Bool.casesOn (fun _ => RArray EncF) (Nat.beq (Nat.land j 1024) 0) init cur)
+    set g:=Nat.land k o
+    set y:=Nat.beq (Nat.add g 1) l
+    set ac:=@Bool.casesOn (fun _=>Nat) y g (Nat.land (Nat.shiftRight k t) 2047)
+    set ag:=Nat.shiftRight k (@Bool.casesOn (fun _=>Nat) y t v)
+    set ae:=@Bool.casesOn (fun _=>Nat) b (@Bool.casesOn (fun _=>Nat) (Nat.beq (Nat.land ag 1) 0) w q) w
+    set ab:=@Bool.casesOn (fun _=>Nat) b (@Bool.casesOn (fun _=>Nat) (Nat.beq (Nat.land ag 1) 0) d m) d
+    set u:=@Bool.casesOn (fun _=>Nat) b (Nat.shiftRight ag 1) ag
+    set j:=Nat.add pos (Nat.shiftLeft ac e)
+    set a:=Nat.add (Nat.land u ab) 1
+    set s:=Nat.beq (Nat.land j 1) 1
+    set z:=Nat.land (Nat.shiftRight j 1) 511
+    set trSel:=@Bool.casesOn (fun _=>RArray EncF) (Nat.beq (Nat.land j 1024) 0) f i
+    have af:presentEnc c trSel:=by
+      show presentEnc c (@Bool.casesOn (fun _=>RArray EncF) (Nat.beq (Nat.land j 1024) 0) f i)
       cases Nat.beq (Nat.land j 1024) 0
-      · exact h0
-      · exact h1
-    have hp := projEnc_sound (rgetC_present htree idx) s
-    have hcomb := @combine_ncode c p neg r a (projEnc s (rgetC trSel idx)) hc hp
-    cases hv : projEnc s (rgetC trSel idx) with
+      .exact h0
+      .exact h1
+    have hp:=projEnc_sound (rgetC_present af z) s;have aa:=@combine_ncode c p neg r a (projEnc s (rgetC trSel z)) hc hp
+    cases hv:projEnc s (rgetC trSel z) with
     | mk vn vm vr =>
-      rw [hv] at h hcomb
+      rw[hv] at h aa
       cases vn with
-      | false => exact payLoopCOO_sound h0 h1 w mw q mq t mt mt1 tr stride step q0 n _ _ _ _ _ (hcomb.1 rfl) h
-      | true => exact payLoopCOO_sound h0 h1 w mw q mq t mt mt1 tr stride step q0 n _ _ _ _ _ (hcomb.2 rfl) h
-
-noncomputable def validEnc (init : RArray EncF) (p : Proof) (cur : RArray EncF) : Bool :=
-  @Proof.rec (fun _ => RArray EncF → Bool)
-    (fun i _ _ ihl ihr cur =>
-      let ef := rgetC cur i
-      ihl (rset cur i (pickEnc false ef)) && ihr (rset cur i (pickEnc true ef)))
-    (fun b n k cur => payLoop init cur b (Nat.sub (Nat.shiftLeft 1 b) 1) n k 0 0 0)
-    (fun h k cur =>
-      let w := Nat.shiftRight h 17
-      let q := Nat.land (Nat.shiftRight h 12) 31
-      let t := Nat.land (Nat.shiftRight h 8) 15
-      let stride := Nat.land (Nat.shiftRight h 7) 1
-      let n := Nat.land h 127
-      let mt1 := Nat.shiftLeft 1 t
-      payLoopCOO init cur w (Nat.sub (Nat.shiftLeft 1 w) 1) q (Nat.sub (Nat.shiftLeft 1 q) 1)
-        t (Nat.sub mt1 1) mt1 (Nat.add t 11) stride (Nat.shiftLeft 1 stride) (Nat.beq q 0) n 0 k 0 0 0)
-    p cur
-
-noncomputable def validFastAux (et : RArray EncF) (p : Proof) : Bool :=
-  validEnc et p et
-
-noncomputable def validFast (t : RArray Formula) (p : Proof) : Bool :=
-  validFastAux (encTree t) p
-
-theorem validEnc_sound {c : Context} {init : RArray EncF} (h0 : presentEnc c init) :
-    ∀ (p : Proof) (cur : RArray EncF), presentEnc c cur → validEnc init p cur = true → False
-  | .step i l r, cur, h1, h => by
-    change (validEnc init l (rset cur i (pickEnc false (rgetC cur i))) &&
-      validEnc init r (rset cur i (pickEnc true (rgetC cur i)))) = true at h
-    rw [Bool.and_eq_true] at h
-    have hold : seenEnc c (rgetC cur i) := rgetC_present h1 i
-    rcases pickEnc_sound hold with hl | hr
-    · exact validEnc_sound h0 l _ (rset_present h1 i hl) h.1
-    · exact validEnc_sound h0 r _ (rset_present h1 i hr) h.2
-  | .sum b n k, cur, h1, h =>
+      | false=>exact payLoopCOO_sound h0 h1 w d q m t o l v e x b n _ _ _ _ _ (aa.1 rfl) h
+      | true=>exact payLoopCOO_sound h0 h1 w d q m t o l v e x b n _ _ _ _ _ (aa.2 rfl) h
+noncomputable def validEnc (d:RArray EncF)(p:Proof)(a:RArray EncF):Bool :=
+  @Proof.rec (fun _=>RArray EncF->Bool)
+    (fun i _ _ ihl ihr a =>
+      let ef:=rgetC a i
+      ihl (rset a i (pickEnc false ef)) && ihr (rset a i (pickEnc true ef)))
+    (fun b n k a=>payLoop d a b (Nat.sub (Nat.shiftLeft 1 b) 1) n k 0 0 0)
+    (fun h k a =>
+      let w:=Nat.shiftRight h 17;let q:=Nat.land (Nat.shiftRight h 12) 31;let t:=Nat.land (Nat.shiftRight h 8) 15;let c:=Nat.land (Nat.shiftRight h 7) 1;let n:=Nat.land h 127;let e:=Nat.shiftLeft 1 t
+      payLoopCOO d a w (Nat.sub (Nat.shiftLeft 1 w) 1) q (Nat.sub (Nat.shiftLeft 1 q) 1)
+        t (Nat.sub e 1) e (Nat.add t 11) c (Nat.shiftLeft 1 c) (Nat.beq q 0) n 0 k 0 0 0)
+    p a
+noncomputable def validFastAux (a:RArray EncF)(p:Proof):Bool :=
+ validEnc a p a
+noncomputable def validFast (t:RArray Formula)(p:Proof):Bool :=
+ validFastAux (encTree t) p
+lemma validEnc_sound{c:Context}{a:RArray EncF}(h0:presentEnc c a) :
+    ∀ (p:Proof)(cur:RArray EncF),presentEnc c cur->validEnc a p cur=true->False
+  | .step i l r,cur,h1,h=>by
+    change (validEnc a l (rset cur i (pickEnc false (rgetC cur i))) &&
+      validEnc a r (rset cur i (pickEnc true (rgetC cur i))))=true at h
+    rw[Bool.and_eq_true] at h;have d:seenEnc c (rgetC cur i):=rgetC_present h1 i;rcases pickEnc_sound d with hl | hr
+    .exact validEnc_sound h0 l _ (rset_present h1 i hl) h.1
+    .exact validEnc_sound h0 r _ (rset_present h1 i hr) h.2
+  | .sum b n k,cur,h1,h =>
     payLoop_sound h0 h1 b (Nat.sub (Nat.shiftLeft 1 b) 1) n k 0 0 0 (zero_ok c) h
-  | .c h k, cur, h1, hok =>
+  | .c h k,cur,h1,hok =>
     payLoopCOO_sound h0 h1 _ _ _ _ _ _ _ _ _ _ _ _ 0 k 0 0 0 (zero_ok c) hok
-
-theorem sumFalse (c : Context) (t : RArray Formula) (p : Proof)
- (h : present c t) (cert : validFast t p = true) : False :=
- validEnc_sound (encTree_present h) p (encTree t) (encTree_present h) cert
-
+lemma sumFalse(c:Context)(t:RArray Formula)(p:Proof)(h:present c t)(a:validFast t p=true):False :=
+ validEnc_sound (encTree_present h) p (encTree t) (encTree_present h) a
 inductive PeelTree where
-  | step (i : Nat) (l r : PeelTree)
-  | chunk (cfg depth k : Nat)
-
-def extractTag (neg : Bool) (u v : Nat) : Nat :=
-  let sh := Nat.mul 52 (Nat.add v 1)
-  let borrow := Nat.land (Nat.shiftRight u (Nat.sub sh 1)) 1
-  let d := Nat.add (Nat.land (Nat.shiftRight u sh) 4503599627370495) borrow
-  @Bool.casesOn (fun _ => Nat) (Nat.beq d 4503599627370496)
-    (@Bool.casesOn (fun _ => Nat) (Nat.blt d 2251799813685248)
-      (Nat.add (Nat.shiftLeft (Nat.sub 4503599627370496 d) 1) (@Bool.casesOn (fun _ => Nat) neg 1 0))
-      (Nat.add (Nat.shiftLeft d 1) (@Bool.casesOn (fun _ => Nat) neg 0 1)))
+ | step (i:Nat)(l r:PeelTree)
+ | chunk (cfg depth k:Nat)
+def extractTag(a:Bool)(u v:Nat):Nat :=
+  let sh:=Nat.mul 52 (Nat.add v 1);let b:=Nat.land (Nat.shiftRight u (Nat.sub sh 1)) 1;let d:=Nat.add (Nat.land (Nat.shiftRight u sh) 0xfffffffffffff) b
+  @Bool.casesOn (fun _=>Nat) (Nat.beq d 4503599627370496)
+    (@Bool.casesOn (fun _=>Nat) (Nat.blt d 0x8000000000000)
+      (Nat.add (Nat.shiftLeft (Nat.sub 4503599627370496 d) 1) (@Bool.casesOn (fun _=>Nat) a 1 0))
+      (Nat.add (Nat.shiftLeft d 1) (@Bool.casesOn (fun _=>Nat) a 0 1)))
     0
-
-def peelMultNat (p neg : Nat) (rn : Bool) (rm v : Nat) : Nat :=
-  let accNeg := Nat.blt p neg
-  let accU := @Bool.casesOn (fun _ => Nat) accNeg (Nat.sub p neg) (Nat.sub neg p)
-  let ta := extractTag accNeg accU v
-  let tr := extractTag rn rm v
-  let rmg := Nat.shiftRight tr 1
-  @Bool.casesOn (fun _ => Nat) (Nat.beq rmg 0)
-    (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land ta 1) (Nat.land tr 1))
-      (Nat.div (Nat.shiftRight ta 1) rmg)
+def peelMultNat(p a:Nat)(g:Bool)(f v:Nat):Nat :=
+  let b:=Nat.blt p a;let e:=@Bool.casesOn (fun _=>Nat) b (Nat.sub p a) (Nat.sub a p)
+  let d:=extractTag b e v;let tr:=extractTag g f v;let c:=Nat.shiftRight tr 1
+  @Bool.casesOn (fun _=>Nat) (Nat.beq c 0)
+    (@Bool.casesOn (fun _=>Nat) (Nat.beq (Nat.land d 1) (Nat.land tr 1))
+      (Nat.div (Nat.shiftRight d 1) c)
       0)
     0
-
-def withWt (k : Nat) (f : Nat → Nat → Nat) : Nat :=
-  @Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land k 1) 0)
-    (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land k 3) 1)
-      (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land k 7) 3)
-        (let bl := Nat.land (Nat.shiftRight k 3) 63
-         let rem := Nat.shiftRight k 9
-         f (Nat.land rem (Nat.sub (Nat.shiftLeft 1 bl) 1)) (Nat.shiftRight rem bl))
+def withWt(k:Nat)(f:Nat->Nat->Nat):Nat :=
+  @Bool.casesOn (fun _=>Nat) (Nat.beq (Nat.land k 1) 0)
+    (@Bool.casesOn (fun _=>Nat) (Nat.beq (Nat.land k 3) 1)
+      (@Bool.casesOn (fun _=>Nat) (Nat.beq (Nat.land k 7) 3)
+        (let b:=Nat.land (Nat.shiftRight k 3) 63
+         let a:=Nat.shiftRight k 9
+         f (Nat.land a (Nat.sub (Nat.shiftLeft 1 b) 1)) (Nat.shiftRight a b))
         (f (Nat.add 10 (Nat.land (Nat.shiftRight k 3) 63)) (Nat.shiftRight k 9)))
       (f (Nat.add 2 (Nat.land (Nat.shiftRight k 2) 7)) (Nat.shiftRight k 5)))
     (f 1 (Nat.shiftRight k 1))
-
-noncomputable def peelLoop (cur : RArray EncF) (oddMode : Bool) (xb xmask vb vmask : Nat) :
-    Nat → Nat → Nat → Nat → Nat → Nat :=
-  @Nat.rec (fun _ => Nat → Nat → Nat → Nat → Nat)
-    (fun k p neg r => @Bool.casesOn (fun _ => Nat) (overNat p neg r) 0 (Nat.add k 1))
+noncomputable def peelLoop (g:RArray EncF)(b:Bool)(j f i e:Nat) :
+    Nat->Nat->Nat->Nat->Nat->Nat :=
+  @Nat.rec (fun _=>Nat->Nat->Nat->Nat->Nat)
+    (fun k p neg r=>@Bool.casesOn (fun _=>Nat) (overNat p neg r) 0 (Nat.add k 1))
     (fun _ ih k p neg r =>
-      let x := Nat.land k xmask
-      let k1 := Nat.shiftRight k xb
-      let v := Nat.land k1 vmask
-      let k2 := Nat.shiftRight k1 vb
-      let idx := @Bool.casesOn (fun _ => Nat) oddMode x (Nat.shiftRight x 1)
-      let s := @Bool.casesOn (fun _ => Bool) oddMode false (Nat.beq (Nat.land x 1) 1)
-      @NCode.casesOn (fun _ => Nat) (projEnc s (rgetC cur idx)) fun vn vm vr =>
-        let a := peelMultNat p neg vn vm v
-        @Bool.casesOn (fun _ => Nat) vn
-          (ih k2 (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)))
-          (ih k2 p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr))))
-
-noncomputable def seedLoop (cur : RArray EncF) (oddMode : Bool) (ts mts xb xmask vb vmask : Nat) :
-    Nat → Nat → Nat → Nat → Nat → Nat → Nat :=
-  @Nat.rec (fun _ => Nat → Nat → Nat → Nat → Nat → Nat)
+      let x:=Nat.land k f;let c:=Nat.shiftRight k j;let v:=Nat.land c e;let d:=Nat.shiftRight c i;let h:=@Bool.casesOn (fun _=>Nat) b x (Nat.shiftRight x 1)
+      let s:=@Bool.casesOn (fun _=>Bool) b false (Nat.beq (Nat.land x 1) 1)
+      @NCode.casesOn (fun _=>Nat) (projEnc s (rgetC g h)) fun vn vm vr =>
+        let a:=peelMultNat p neg vn vm v
+        @Bool.casesOn (fun _=>Nat) vn
+          (ih d (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)))
+          (ih d p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr))))
+noncomputable def seedLoop (f:RArray EncF)(b:Bool)(c h i e o j:Nat) :
+    Nat->Nat->Nat->Nat->Nat->Nat->Nat :=
+  @Nat.rec (fun _=>Nat->Nat->Nat->Nat->Nat->Nat)
     (fun _ k p neg r =>
-      let pcnt := Nat.land k 31
-      peelLoop cur oddMode xb xmask vb vmask pcnt (Nat.shiftRight k 5) p neg r)
+      let l:=Nat.land k 31
+      peelLoop f b i e o j l (Nat.shiftRight k 5) p neg r)
     (fun _ ih pos k p neg r =>
-      let g := Nat.land k mts
-      let isEsc := Nat.beq g mts
-      let x := @Bool.casesOn (fun _ => Nat) isEsc (Nat.add pos g) (Nat.land (Nat.shiftRight k ts) xmask)
-      let k1 := Nat.shiftRight k (@Bool.casesOn (fun _ => Nat) isEsc ts (Nat.add ts xb))
-      let idx := @Bool.casesOn (fun _ => Nat) oddMode x (Nat.shiftRight x 1)
-      let s := @Bool.casesOn (fun _ => Bool) oddMode false (Nat.beq (Nat.land x 1) 1)
-      withWt k1 fun a k2 =>
-        @NCode.casesOn (fun _ => Nat) (projEnc s (rgetC cur idx)) fun vn vm vr =>
-          @Bool.casesOn (fun _ => Nat) vn
+      let g:=Nat.land k h;let d:=Nat.beq g h;let x:=@Bool.casesOn (fun _=>Nat) d (Nat.add pos g) (Nat.land (Nat.shiftRight k c) e)
+      let n:=Nat.shiftRight k (@Bool.casesOn (fun _=>Nat) d c (Nat.add c i))
+      let m:=@Bool.casesOn (fun _=>Nat) b x (Nat.shiftRight x 1)
+      let s:=@Bool.casesOn (fun _=>Bool) b false (Nat.beq (Nat.land x 1) 1)
+      withWt n fun a k2 =>
+        @NCode.casesOn (fun _=>Nat) (projEnc s (rgetC f m)) fun vn vm vr =>
+          @Bool.casesOn (fun _=>Nat) vn
             (ih (Nat.add x 1) k2 (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)))
             (ih (Nat.add x 1) k2 p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr))))
-
-noncomputable def validPStream (ib imask xbE xmaskE xbO xmaskO vb vmask : Nat) :
-    Nat → RArray EncF → Nat → Nat :=
-  @Nat.rec (fun _ => RArray EncF → Nat → Nat)
-    (fun _ _ => 0)
+noncomputable def validPStream (o g m e n f p h:Nat) :
+    Nat->RArray EncF->Nat->Nat :=
+  @Nat.rec (fun _=>RArray EncF->Nat->Nat)
+    (fun _ _=>0)
     (fun _ ih cur k =>
-      let k1 := Nat.shiftRight k 1
-      @Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land k 1) 0)
-        (let oddMode := Nat.beq (Nat.land k1 1) 1
-         let scnt := Nat.land (Nat.shiftRight k1 1) 15
-         let bts := Nat.beq (Nat.land (Nat.shiftRight k1 5) 1) 1
-         let ts := @Bool.casesOn (fun _ => Nat) bts 2 3
-         let mts := @Bool.casesOn (fun _ => Nat) bts 3 7
-         let xb := @Bool.casesOn (fun _ => Nat) oddMode xbE xbO
-         let xmask := @Bool.casesOn (fun _ => Nat) oddMode xmaskE xmaskO
-         seedLoop cur oddMode ts mts xb xmask vb vmask scnt 0 (Nat.shiftRight k1 6) 0 0 0)
-        (let idx := Nat.land k1 imask
-         let ef := rgetC cur idx
-         let resL := ih (rset cur idx (pickEnc false ef)) (Nat.shiftRight k1 ib)
-         @Nat.casesOn (fun _ => Nat) resL 0 fun k2 =>
-           ih (rset cur idx (pickEnc true ef)) k2))
-
-noncomputable def validPeelTree (p : PeelTree) (cur : RArray EncF) : Bool :=
-  @PeelTree.rec (fun _ => RArray EncF → Bool)
-    (fun i _ _ ihl ihr cur =>
-      let ef := rgetC cur i
-      ihl (rset cur i (pickEnc false ef)) && ihr (rset cur i (pickEnc true ef)))
-    (fun cfg depth k cur =>
-      let ib := Nat.land cfg 15
-      let xbE := Nat.land (Nat.shiftRight cfg 4) 15
-      let xbO := Nat.land (Nat.shiftRight cfg 8) 15
-      let vb := Nat.land (Nat.shiftRight cfg 12) 15
-      Nat.blt 0 (validPStream ib (Nat.sub (Nat.shiftLeft 1 ib) 1)
-        xbE (Nat.sub (Nat.shiftLeft 1 xbE) 1)
-        xbO (Nat.sub (Nat.shiftLeft 1 xbO) 1)
-        vb (Nat.sub (Nat.shiftLeft 1 vb) 1) depth cur k))
-    p cur
-
-noncomputable def validPeel (t : RArray Formula) (p : PeelTree) : Bool :=
-  validPeelTree p (encTree t)
-
-theorem withWt_sound {k : Nat} {f : Nat → Nat → Nat}
-    (hf : ∀ w k', f w k' ≠ 0 → False) (h : withWt k f ≠ 0) : False := by
-  unfold withWt at h
-  cases h1 : Nat.beq (Nat.land k 1) 0
-  · rw [h1] at h; dsimp only at h
-    cases h2 : Nat.beq (Nat.land k 3) 1
-    · rw [h2] at h; dsimp only at h
-      cases h3 : Nat.beq (Nat.land k 7) 3
-      · rw [h3] at h; dsimp only at h; exact hf _ _ h
-      · rw [h3] at h; dsimp only at h; exact hf _ _ h
-    · rw [h2] at h; dsimp only at h; exact hf _ _ h
-  · rw [h1] at h; dsimp only at h; exact hf _ _ h
-
-theorem peelLoop_sound {c : Context} {cur : RArray EncF} (hcur : presentEnc c cur)
-    (oddMode : Bool) (xb xmask vb vmask : Nat) :
-    ∀ (n k p neg r : Nat), Can c ⟨(p : Int) - neg, r⟩ →
-      peelLoop cur oddMode xb xmask vb vmask n k p neg r ≠ 0 → False
-  | 0, k, p, neg, r, hc, h => by
-    change (@Bool.casesOn (fun _ => Nat) (overNat p neg r) 0 (Nat.add k 1)) ≠ 0 at h
-    cases ho : overNat p neg r with
-    | false => rw [ho] at h; exact h rfl
-    | true => exact overNat_sound hc ho
-  | n + 1, k, p, neg, r, hc, h => by
-    change (let x := Nat.land k xmask
-      let k1 := Nat.shiftRight k xb
-      let v := Nat.land k1 vmask
-      let k2 := Nat.shiftRight k1 vb
-      let idx := @Bool.casesOn (fun _ => Nat) oddMode x (Nat.shiftRight x 1)
-      let s := @Bool.casesOn (fun _ => Bool) oddMode false (Nat.beq (Nat.land x 1) 1)
-      @NCode.casesOn (fun _ => Nat) (projEnc s (rgetC cur idx)) fun vn vm vr =>
-        let a := peelMultNat p neg vn vm v
-        @Bool.casesOn (fun _ => Nat) vn
-          (peelLoop cur oddMode xb xmask vb vmask n k2 (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)))
-          (peelLoop cur oddMode xb xmask vb vmask n k2 p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr)))) ≠ 0 at h
+      let a:=Nat.shiftRight k 1
+      @Bool.casesOn (fun _=>Nat) (Nat.beq (Nat.land k 1) 0)
+        (let b:=Nat.beq (Nat.land a 1) 1
+         let j:=Nat.land (Nat.shiftRight a 1) 15;let d:=Nat.beq (Nat.land (Nat.shiftRight a 5) 1) 1;let r:=@Bool.casesOn (fun _=>Nat) d 2 3
+         let l:=@Bool.casesOn (fun _=>Nat) d 3 7
+         let s:=@Bool.casesOn (fun _=>Nat) b m n
+         let q:=@Bool.casesOn (fun _=>Nat) b e f
+         seedLoop cur b r l s q p h j 0 (Nat.shiftRight a 6) 0 0 0)
+        (let c:=Nat.land a g
+         let ef:=rgetC cur c;let i:=ih (rset cur c (pickEnc false ef)) (Nat.shiftRight a o)
+         @Nat.casesOn (fun _=>Nat) i 0 fun k2 =>
+           ih (rset cur c (pickEnc true ef)) k2))
+noncomputable def validPeelTree (p:PeelTree)(a:RArray EncF):Bool :=
+  @PeelTree.rec (fun _=>RArray EncF->Bool)
+    (fun i _ _ ihl ihr a =>
+      let ef:=rgetC a i
+      ihl (rset a i (pickEnc false ef)) && ihr (rset a i (pickEnc true ef)))
+    (fun cfg depth k a =>
+      let d:=Nat.land cfg 15;let b:=Nat.land (Nat.shiftRight cfg 4) 15;let c:=Nat.land (Nat.shiftRight cfg 8) 15;let e:=Nat.land (Nat.shiftRight cfg 12) 15
+      Nat.blt 0 (validPStream d (Nat.sub (Nat.shiftLeft 1 d) 1)
+        b (Nat.sub (Nat.shiftLeft 1 b) 1)
+        c (Nat.sub (Nat.shiftLeft 1 c) 1)
+        e (Nat.sub (Nat.shiftLeft 1 e) 1) depth a k))
+    p a
+noncomputable def validPeel (t:RArray Formula)(p:PeelTree):Bool :=
+ validPeelTree p (encTree t)
+lemma withWt_sound{k:Nat}{f:Nat->Nat->Nat}(a : ∀ w k',f w k' ≠ 0->False)(h:withWt k f ≠ 0):False:=by unfold withWt at h;cases h1:Nat.beq (Nat.land k 1) 0;{rw[h1] at h;dsimp only at h;cases h2:Nat.beq (Nat.land k 3) 1;{rw[h2] at h;dsimp only at h;cases h3:Nat.beq (Nat.land k 7) 3;{rw[h3] at h;dsimp only at h;exact a _ _ h};{rw[h3] at h;dsimp only at h;exact a _ _ h}};{rw[h2] at h;dsimp only at h;exact a _ _ h}};{rw[h1] at h;dsimp only at h;exact a _ _ h}
+lemma peelLoop_sound{c:Context}{g:RArray EncF}(l:presentEnc c g)(b:Bool)(f e i d:Nat) :
+    ∀ (n k p neg r:Nat),Can c ⟨(p:Int) - neg,r⟩ ->
+      peelLoop g b f e i d n k p neg r ≠ 0->False
+  | 0,k,p,neg,r,hc,h=>by
+    change (@Bool.casesOn (fun _=>Nat) (overNat p neg r) 0 (Nat.add k 1)) ≠ 0 at h
+    cases ho:overNat p neg r with
+    | false=>rw[ho] at h;exact h rfl
+    | true=>exact overNat_sound hc ho
+  | n + 1,k,p,neg,r,hc,h=>by
+    change (let x:=Nat.land k e
+      let q:=Nat.shiftRight k f;let v:=Nat.land q d;let t:=Nat.shiftRight q i;let j:=@Bool.casesOn (fun _=>Nat) b x (Nat.shiftRight x 1)
+      let s:=@Bool.casesOn (fun _=>Bool) b false (Nat.beq (Nat.land x 1) 1)
+      @NCode.casesOn (fun _=>Nat) (projEnc s (rgetC g j)) fun vn vm vr =>
+        let a:=peelMultNat p neg vn vm v
+        @Bool.casesOn (fun _=>Nat) vn
+          (peelLoop g b f e i d n t (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)))
+          (peelLoop g b f e i d n t p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr)))) ≠ 0 at h
     dsimp only at h
-    set x := Nat.land k xmask
-    set idx := @Bool.casesOn (fun _ => Nat) oddMode x (Nat.shiftRight x 1)
-    set s := @Bool.casesOn (fun _ => Bool) oddMode false (Nat.beq (Nat.land x 1) 1)
-    have hp := projEnc_sound (rgetC_present hcur idx) s
-    cases hv : projEnc s (rgetC cur idx) with
+    set x:=Nat.land k e
+    set j:=@Bool.casesOn (fun _=>Nat) b x (Nat.shiftRight x 1)
+    set s:=@Bool.casesOn (fun _=>Bool) b false (Nat.beq (Nat.land x 1) 1)
+    have o:=projEnc_sound (rgetC_present l j) s
+    cases hv:projEnc s (rgetC g j) with
     | mk vn vm vr =>
-      rw [hv] at h hp
-      have hcomb := @combine_ncode c p neg r (peelMultNat p neg vn vm (Nat.land (Nat.shiftRight k xb) vmask)) ⟨vn, vm, vr⟩ hc hp
+      rw[hv] at h o;have m:=@combine_ncode c p neg r (peelMultNat p neg vn vm (Nat.land (Nat.shiftRight k f) d)) ⟨vn,vm,vr⟩ hc o
       cases vn with
-      | false => exact peelLoop_sound hcur oddMode xb xmask vb vmask n _ _ _ _ (hcomb.1 rfl) h
-      | true => exact peelLoop_sound hcur oddMode xb xmask vb vmask n _ _ _ _ (hcomb.2 rfl) h
-
-theorem seedLoop_sound {c : Context} {cur : RArray EncF} (hcur : presentEnc c cur)
-    (oddMode : Bool) (ts mts xb xmask vb vmask : Nat) :
-    ∀ (n pos k p neg r : Nat), Can c ⟨(p : Int) - neg, r⟩ →
-      seedLoop cur oddMode ts mts xb xmask vb vmask n pos k p neg r ≠ 0 → False
-  | 0, _, k, p, neg, r, hc, h =>
-    peelLoop_sound hcur oddMode xb xmask vb vmask (Nat.land k 31) (Nat.shiftRight k 5) p neg r hc h
-  | n + 1, pos, k, p, neg, r, hc, h => by
-    change (let g := Nat.land k mts
-      let isEsc := Nat.beq g mts
-      let x := @Bool.casesOn (fun _ => Nat) isEsc (Nat.add pos g) (Nat.land (Nat.shiftRight k ts) xmask)
-      let k1 := Nat.shiftRight k (@Bool.casesOn (fun _ => Nat) isEsc ts (Nat.add ts xb))
-      let idx := @Bool.casesOn (fun _ => Nat) oddMode x (Nat.shiftRight x 1)
-      let s := @Bool.casesOn (fun _ => Bool) oddMode false (Nat.beq (Nat.land x 1) 1)
-      withWt k1 fun a k2 =>
-        @NCode.casesOn (fun _ => Nat) (projEnc s (rgetC cur idx)) fun vn vm vr =>
-          @Bool.casesOn (fun _ => Nat) vn
-            (seedLoop cur oddMode ts mts xb xmask vb vmask n (Nat.add x 1) k2 (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)))
-            (seedLoop cur oddMode ts mts xb xmask vb vmask n (Nat.add x 1) k2 p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr)))) ≠ 0 at h
+      | false=>exact peelLoop_sound l b f e i d n _ _ _ _ (m.1 rfl) h
+      | true=>exact peelLoop_sound l b f e i d n _ _ _ _ (m.2 rfl) h
+lemma seedLoop_sound{c:Context}{l:RArray EncF}(q:presentEnc c l)(b:Bool)(e d i f m j:Nat) :
+    ∀ (n pos k p neg r:Nat),Can c ⟨(p:Int) - neg,r⟩ ->
+      seedLoop l b e d i f m j n pos k p neg r ≠ 0->False
+  | 0,_,k,p,neg,r,hc,h =>
+    peelLoop_sound q b i f m j (Nat.land k 31) (Nat.shiftRight k 5) p neg r hc h
+  | n + 1,pos,k,p,neg,r,hc,h=>by
+    change (let g:=Nat.land k d
+      let o:=Nat.beq g d;let x:=@Bool.casesOn (fun _=>Nat) o (Nat.add pos g) (Nat.land (Nat.shiftRight k e) f)
+      let y:=Nat.shiftRight k (@Bool.casesOn (fun _=>Nat) o e (Nat.add e i))
+      let t:=@Bool.casesOn (fun _=>Nat) b x (Nat.shiftRight x 1)
+      let s:=@Bool.casesOn (fun _=>Bool) b false (Nat.beq (Nat.land x 1) 1)
+      withWt y fun a k2 =>
+        @NCode.casesOn (fun _=>Nat) (projEnc s (rgetC l t)) fun vn vm vr =>
+          @Bool.casesOn (fun _=>Nat) vn
+            (seedLoop l b e d i f m j n (Nat.add x 1) k2 (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)))
+            (seedLoop l b e d i f m j n (Nat.add x 1) k2 p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr)))) ≠ 0 at h
     dsimp only at h
-    set g := Nat.land k mts
-    set isEsc := Nat.beq g mts
-    set x := @Bool.casesOn (fun _ => Nat) isEsc (Nat.add pos g) (Nat.land (Nat.shiftRight k ts) xmask)
-    set idx := @Bool.casesOn (fun _ => Nat) oddMode x (Nat.shiftRight x 1)
-    set s := @Bool.casesOn (fun _ => Bool) oddMode false (Nat.beq (Nat.land x 1) 1)
-    have hp := projEnc_sound (rgetC_present hcur idx) s
-    refine withWt_sound (fun a k2 ha => ?_) h
-    cases hv : projEnc s (rgetC cur idx) with
+    set g:=Nat.land k d
+    set o:=Nat.beq g d
+    set x:=@Bool.casesOn (fun _=>Nat) o (Nat.add pos g) (Nat.land (Nat.shiftRight k e) f)
+    set t:=@Bool.casesOn (fun _=>Nat) b x (Nat.shiftRight x 1)
+    set s:=@Bool.casesOn (fun _=>Bool) b false (Nat.beq (Nat.land x 1) 1)
+    have w:=projEnc_sound (rgetC_present q t) s;refine withWt_sound (fun a k2 ha=>?_) h
+    cases hv:projEnc s (rgetC l t) with
     | mk vn vm vr =>
-      rw [hv] at ha hp
-      have hcomb := @combine_ncode c p neg r a ⟨vn, vm, vr⟩ hc hp
+      rw[hv] at ha w;have v:=@combine_ncode c p neg r a ⟨vn,vm,vr⟩ hc w
       cases vn with
-      | false => exact seedLoop_sound hcur oddMode ts mts xb xmask vb vmask n _ _ _ _ _ (hcomb.1 rfl) ha
-      | true => exact seedLoop_sound hcur oddMode ts mts xb xmask vb vmask n _ _ _ _ _ (hcomb.2 rfl) ha
-
-theorem validPStream_sound {c : Context} (ib imask xbE xmaskE xbO xmaskO vb vmask : Nat) :
-    ∀ (depth : Nat) (cur : RArray EncF) (k : Nat),
-      presentEnc c cur →
-      validPStream ib imask xbE xmaskE xbO xmaskO vb vmask depth cur k ≠ 0 → False
-  | 0, _, _, _, h => h rfl
-  | depth + 1, cur, k, hcur, h => by
-    change (let k1 := Nat.shiftRight k 1
-      @Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land k 1) 0)
-        (let oddMode := Nat.beq (Nat.land k1 1) 1
-         let scnt := Nat.land (Nat.shiftRight k1 1) 15
-         let bts := Nat.beq (Nat.land (Nat.shiftRight k1 5) 1) 1
-         let ts := @Bool.casesOn (fun _ => Nat) bts 2 3
-         let mts := @Bool.casesOn (fun _ => Nat) bts 3 7
-         let xb := @Bool.casesOn (fun _ => Nat) oddMode xbE xbO
-         let xmask := @Bool.casesOn (fun _ => Nat) oddMode xmaskE xmaskO
-         seedLoop cur oddMode ts mts xb xmask vb vmask scnt 0 (Nat.shiftRight k1 6) 0 0 0)
-        (let idx := Nat.land k1 imask
-         let ef := rgetC cur idx
-         let resL := validPStream ib imask xbE xmaskE xbO xmaskO vb vmask depth (rset cur idx (pickEnc false ef)) (Nat.shiftRight k1 ib)
-         @Nat.casesOn (fun _ => Nat) resL 0 fun k2 =>
-           validPStream ib imask xbE xmaskE xbO xmaskO vb vmask depth (rset cur idx (pickEnc true ef)) k2)) ≠ 0 at h
+      | false=>exact seedLoop_sound q b e d i f m j n _ _ _ _ _ (v.1 rfl) ha
+      | true=>exact seedLoop_sound q b e d i f m j n _ _ _ _ _ (v.2 rfl) ha
+lemma validPStream_sound{c:Context}(d b i e j f l g:Nat) :
+    ∀ (depth:Nat)(cur:RArray EncF)(k:Nat),
+      presentEnc c cur ->
+      validPStream d b i e j f l g depth cur k ≠ 0->False
+  | 0,_,_,_,h=>h rfl
+  | depth + 1,cur,k,hcur,h=>by
+    change (let m:=Nat.shiftRight k 1
+      @Bool.casesOn (fun _=>Nat) (Nat.beq (Nat.land k 1) 0)
+        (let n:=Nat.beq (Nat.land m 1) 1
+         let s:=Nat.land (Nat.shiftRight m 1) 15;let o:=Nat.beq (Nat.land (Nat.shiftRight m 5) 1) 1;let w:=@Bool.casesOn (fun _=>Nat) o 2 3
+         let t:=@Bool.casesOn (fun _=>Nat) o 3 7
+         let x:=@Bool.casesOn (fun _=>Nat) n i j
+         let v:=@Bool.casesOn (fun _=>Nat) n e f
+         seedLoop cur n w t x v l g s 0 (Nat.shiftRight m 6) 0 0 0)
+        (let a:=Nat.land m b
+         let p:=rgetC cur a;let r:=validPStream d b i e j f l g depth (rset cur a (pickEnc false p)) (Nat.shiftRight m d)
+         @Nat.casesOn (fun _=>Nat) r 0 fun k2 =>
+           validPStream d b i e j f l g depth (rset cur a (pickEnc true p)) k2)) ≠ 0 at h
     dsimp only at h
-    cases htag : Nat.beq (Nat.land k 1) 0 with
+    cases htag:Nat.beq (Nat.land k 1) 0 with
     | false =>
-      rw [htag] at h; dsimp only at h
+      rw[htag] at h;dsimp only at h
       exact seedLoop_sound hcur _ _ _ _ _ _ _ _ 0 _ 0 0 0 (zero_ok c) h
     | true =>
-      rw [htag] at h; dsimp only at h
-      set idx := Nat.land (Nat.shiftRight k 1) imask
-      have hold : seenEnc c (rgetC cur idx) := rgetC_present hcur idx
-      cases hres : validPStream ib imask xbE xmaskE xbO xmaskO vb vmask depth
-          (rset cur idx (pickEnc false (rgetC cur idx))) (Nat.shiftRight (Nat.shiftRight k 1) ib) with
-      | zero => rw [hres] at h; exact h rfl
+      rw[htag] at h;dsimp only at h
+      set a:=Nat.land (Nat.shiftRight k 1) b
+      have q:seenEnc c (rgetC cur a):=rgetC_present hcur a
+      cases hres:validPStream d b i e j f l g depth
+          (rset cur a (pickEnc false (rgetC cur a))) (Nat.shiftRight (Nat.shiftRight k 1) d) with
+      | zero=>rw[hres] at h;exact h rfl
       | succ k2 =>
-        rw [hres] at h; dsimp only at h
-        rcases pickEnc_sound hold with hl | hr
-        · exact validPStream_sound ib imask xbE xmaskE xbO xmaskO vb vmask depth _ _
-            (rset_present hcur idx hl) (by rw [hres]; exact Nat.succ_ne_zero k2)
-        · exact validPStream_sound ib imask xbE xmaskE xbO xmaskO vb vmask depth _ _
-            (rset_present hcur idx hr) h
-
-theorem validPeelTree_sound {c : Context} : ∀ (p : PeelTree) (cur : RArray EncF),
-    presentEnc c cur → validPeelTree p cur = true → False
-  | .step i l r, cur, hcur, h => by
+        rw[hres] at h;dsimp only at h
+        rcases pickEnc_sound q with hl | hr
+        .exact validPStream_sound d b i e j f l g depth _ _
+            (rset_present hcur a hl) (by rw[hres];exact Nat.succ_ne_zero k2)
+        .exact validPStream_sound d b i e j f l g depth _ _
+            (rset_present hcur a hr) h
+lemma validPeelTree_sound{c:Context} : ∀ (p:PeelTree)(cur:RArray EncF),
+    presentEnc c cur->validPeelTree p cur=true->False
+  | .step i l r,cur,hcur,h=>by
     change (validPeelTree l (rset cur i (pickEnc false (rgetC cur i))) &&
-      validPeelTree r (rset cur i (pickEnc true (rgetC cur i)))) = true at h
-    rw [Bool.and_eq_true] at h
-    rcases pickEnc_sound (rgetC_present hcur i) with hl | hr
-    · exact validPeelTree_sound l _ (rset_present hcur i hl) h.1
-    · exact validPeelTree_sound r _ (rset_present hcur i hr) h.2
-  | .chunk cfg depth k, cur, hcur, h => by
+      validPeelTree r (rset cur i (pickEnc true (rgetC cur i))))=true at h
+    rw[Bool.and_eq_true] at h;rcases pickEnc_sound (rgetC_present hcur i) with hl | hr
+    .exact validPeelTree_sound l _ (rset_present hcur i hl) h.1
+    .exact validPeelTree_sound r _ (rset_present hcur i hr) h.2
+  | .chunk cfg depth k,cur,hcur,h=>by
     change Nat.blt 0 (validPStream (Nat.land cfg 15) (Nat.sub (Nat.shiftLeft 1 (Nat.land cfg 15)) 1)
       (Nat.land (Nat.shiftRight cfg 4) 15) (Nat.sub (Nat.shiftLeft 1 (Nat.land (Nat.shiftRight cfg 4) 15)) 1)
       (Nat.land (Nat.shiftRight cfg 8) 15) (Nat.sub (Nat.shiftLeft 1 (Nat.land (Nat.shiftRight cfg 8) 15)) 1)
       (Nat.land (Nat.shiftRight cfg 12) 15) (Nat.sub (Nat.shiftLeft 1 (Nat.land (Nat.shiftRight cfg 12) 15)) 1)
-      depth cur k) = true at h
-    have hpos := Nat.blt_eq.mp h
-    exact validPStream_sound _ _ _ _ _ _ _ _ depth cur k hcur (Nat.ne_of_gt hpos)
-
-theorem peelFalse (c : Context) (t : RArray Formula) (p : PeelTree)
-    (h : present c t) (cert : validPeel t p = true) : False :=
-  validPeelTree_sound p (encTree t) (encTree_present h) cert
-
-noncomputable def applyStepBPE (cur : RArray EncF) (xv p neg r : Nat)
-    (f : Nat → Nat → Nat → Nat) : Nat :=
-  let idx := Nat.land (Nat.shiftRight xv 1) 511
-  let s := Nat.beq (Nat.land xv 1) 1
-  let v := Nat.shiftRight xv 10
-  @NCode.casesOn (fun _ => Nat) (projEnc s (rgetC cur idx)) fun vn vm vr =>
-    let a := peelMultNat p neg vn vm v
-    @Bool.casesOn (fun _ => Nat) vn
-      (f (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)))
-      (f p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr)))
-
-noncomputable def applySeq (cur : RArray EncF) (cont : Nat → Nat → Nat → Nat) :
-    Nat → Nat → Nat → Nat → Nat → Nat :=
-  @Nat.rec (fun _ => Nat → Nat → Nat → Nat → Nat)
-    (fun _ p neg r => cont p neg r)
+      depth cur k)=true at h
+    have a:=Nat.blt_eq.mp h;exact validPStream_sound _ _ _ _ _ _ _ _ depth cur k hcur (Nat.ne_of_gt a)
+lemma peelFalse(c:Context)(t:RArray Formula)(p:PeelTree)(h:present c t)(a:validPeel t p=true):False :=
+ validPeelTree_sound p (encTree t) (encTree_present h) a
+noncomputable def applyStepBPE (d:RArray EncF)(c p b r:Nat)(f:Nat->Nat->Nat->Nat):Nat :=
+ let e:=Nat.land (Nat.shiftRight c 1) 511;let s:=Nat.beq (Nat.land c 1) 1;let v:=Nat.shiftRight c 10
+ @NCode.casesOn (fun _=>Nat) (projEnc s (rgetC d e)) fun vn vm vr =>
+  let a:=peelMultNat p b vn vm v
+  @Bool.casesOn (fun _=>Nat) vn
+   (f (Nat.add p (Nat.mul a vm)) b (Nat.add r (Nat.mul a vr)))
+   (f p (Nat.add b (Nat.mul a vm)) (Nat.add r (Nat.mul a vr)))
+noncomputable def applySeq (d:RArray EncF)(c:Nat->Nat->Nat->Nat) :
+    Nat->Nat->Nat->Nat->Nat->Nat :=
+  @Nat.rec (fun _=>Nat->Nat->Nat->Nat->Nat)
+    (fun _ p neg r=>c p neg r)
     (fun _ ih seq p neg r =>
-      @Bool.casesOn (fun _ => Nat) (Nat.beq seq 0)
-        (let xv := Nat.sub (Nat.land seq 32767) 1
-         let idx := Nat.land (Nat.shiftRight xv 1) 511
-         let s := Nat.beq (Nat.land xv 1) 1
-         let v := Nat.shiftRight xv 10
-         @NCode.casesOn (fun _ => Nat) (projEnc s (rgetC cur idx)) fun vn vm vr =>
-           let a := peelMultNat p neg vn vm v
-           @Bool.casesOn (fun _ => Nat) vn
+      @Bool.casesOn (fun _=>Nat) (Nat.beq seq 0)
+        (let b:=Nat.sub (Nat.land seq 32767) 1
+         let e:=Nat.land (Nat.shiftRight b 1) 511;let s:=Nat.beq (Nat.land b 1) 1;let v:=Nat.shiftRight b 10
+         @NCode.casesOn (fun _=>Nat) (projEnc s (rgetC d e)) fun vn vm vr =>
+           let a:=peelMultNat p neg vn vm v
+           @Bool.casesOn (fun _=>Nat) vn
              (ih (Nat.shiftRight seq 15) (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)))
              (ih (Nat.shiftRight seq 15) p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr))))
-        (cont p neg r))
-
-noncomputable def evalTok (cur : RArray EncF) (cbM : Nat) (tok p neg r : Nat)
-    (f : Nat → Nat → Nat → Nat) : Nat :=
-  @Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land tok 32768) 0)
-    (let seq := Nat.land (Nat.shiftRight cbM (Nat.shiftLeft (Nat.land tok 32767) 6)) 1152921504606846975
-     applySeq cur f 4 seq p neg r)
-    (applyStepBPE cur tok p neg r f)
-
-noncomputable def peelLoopBPE (cur : RArray EncF) (oddMode : Bool) (cbS cbM xb xmask vb vmask : Nat) :
-    Nat → Nat → Nat → Nat → Nat → Nat :=
-  @Nat.rec (fun _ => Nat → Nat → Nat → Nat → Nat)
-    (fun k p neg r => @Bool.casesOn (fun _ => Nat) (overNat p neg r) 0 (Nat.add k 1))
+        (c p neg r))
+noncomputable def evalTok (b:RArray EncF)(d:Nat)(a p c r:Nat)(f:Nat->Nat->Nat->Nat):Nat :=
+  @Bool.casesOn (fun _=>Nat) (Nat.beq (Nat.land a 32768) 0)
+    (let e:=Nat.land (Nat.shiftRight d (Nat.shiftLeft (Nat.land a 32767) 6)) 0xfffffffffffffff
+     applySeq b f 4 e p c r)
+    (applyStepBPE b a p c r f)
+noncomputable def peelLoopBPE (c:RArray EncF)(h:Bool)(e d n j m i:Nat) :
+    Nat->Nat->Nat->Nat->Nat->Nat :=
+  @Nat.rec (fun _=>Nat->Nat->Nat->Nat->Nat)
+    (fun k p neg r=>@Bool.casesOn (fun _=>Nat) (overNat p neg r) 0 (Nat.add k 1))
     (fun _ ih k p neg r =>
-      @Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land k 1) 0)
-        (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land k 3) 1)
-          (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land k 7) 3)
-            (let k0 := Nat.shiftRight k 3
-             let x := Nat.land k0 xmask
-             let k1 := Nat.shiftRight k0 xb
-             let v := Nat.land k1 vmask
-             let k2 := Nat.shiftRight k1 vb
-             let xv := Nat.add (@Bool.casesOn (fun _ => Nat) oddMode (Nat.shiftLeft x 1) x) (Nat.shiftLeft v 10)
-             applyStepBPE cur xv p neg r (ih k2))
-            (let ridx := Nat.add 80 (Nat.land (Nat.shiftRight k 3) 127)
-             let tok := Nat.land (Nat.shiftRight cbS (Nat.shiftLeft ridx 4)) 65535
-             evalTok cur cbM tok p neg r (ih (Nat.shiftRight k 10))))
-          (let ridx := Nat.add 16 (Nat.land (Nat.shiftRight k 2) 63)
-           let tok := Nat.land (Nat.shiftRight cbS (Nat.shiftLeft ridx 4)) 65535
-           evalTok cur cbM tok p neg r (ih (Nat.shiftRight k 8))))
-        (let ridx := Nat.land (Nat.shiftRight k 1) 15
-         let tok := Nat.land (Nat.shiftRight cbS (Nat.shiftLeft ridx 4)) 65535
-         evalTok cur cbM tok p neg r (ih (Nat.shiftRight k 5))))
-
-noncomputable def seedLoopBPE (cur : RArray EncF) (oddMode : Bool) (cbS cbM ts mts xb xmask vb vmask : Nat) :
-    Nat → Nat → Nat → Nat → Nat → Nat → Nat :=
-  @Nat.rec (fun _ => Nat → Nat → Nat → Nat → Nat → Nat)
+      @Bool.casesOn (fun _=>Nat) (Nat.beq (Nat.land k 1) 0)
+        (@Bool.casesOn (fun _=>Nat) (Nat.beq (Nat.land k 3) 1)
+          (@Bool.casesOn (fun _=>Nat) (Nat.beq (Nat.land k 7) 3)
+            (let f:=Nat.shiftRight k 3
+             let x:=Nat.land f j;let g:=Nat.shiftRight f n;let v:=Nat.land g i;let l:=Nat.shiftRight g m;let o:=Nat.add (@Bool.casesOn (fun _=>Nat) h (Nat.shiftLeft x 1) x) (Nat.shiftLeft v 10)
+             applyStepBPE c o p neg r (ih l))
+            (let a:=Nat.add 80 (Nat.land (Nat.shiftRight k 3) 127)
+             let b:=Nat.land (Nat.shiftRight e (Nat.shiftLeft a 4)) 65535
+             evalTok c d b p neg r (ih (Nat.shiftRight k 10))))
+          (let a:=Nat.add 16 (Nat.land (Nat.shiftRight k 2) 63)
+           let b:=Nat.land (Nat.shiftRight e (Nat.shiftLeft a 4)) 65535
+           evalTok c d b p neg r (ih (Nat.shiftRight k 8))))
+        (let a:=Nat.land (Nat.shiftRight k 1) 15
+         let b:=Nat.land (Nat.shiftRight e (Nat.shiftLeft a 4)) 65535
+         evalTok c d b p neg r (ih (Nat.shiftRight k 5))))
+noncomputable def seedLoopBPE (f:RArray EncF)(b:Bool)(n m c h i e t j:Nat) :
+    Nat->Nat->Nat->Nat->Nat->Nat->Nat :=
+  @Nat.rec (fun _=>Nat->Nat->Nat->Nat->Nat->Nat)
     (fun _ k p neg r =>
-      let pcnt := Nat.land k 31
-      peelLoopBPE cur oddMode cbS cbM xb xmask vb vmask pcnt (Nat.shiftRight k 5) p neg r)
+      let l:=Nat.land k 31
+      peelLoopBPE f b n m i e t j l (Nat.shiftRight k 5) p neg r)
     (fun _ ih pos k p neg r =>
-      let g := Nat.land k mts
-      let isEsc := Nat.beq g mts
-      let x := @Bool.casesOn (fun _ => Nat) isEsc (Nat.add pos g) (Nat.land (Nat.shiftRight k ts) xmask)
-      let k1 := Nat.shiftRight k (@Bool.casesOn (fun _ => Nat) isEsc ts (Nat.add ts xb))
-      let idx := @Bool.casesOn (fun _ => Nat) oddMode x (Nat.shiftRight x 1)
-      let s := @Bool.casesOn (fun _ => Bool) oddMode false (Nat.beq (Nat.land x 1) 1)
-      withWt k1 fun a k2 =>
-        @NCode.casesOn (fun _ => Nat) (projEnc s (rgetC cur idx)) fun vn vm vr =>
-          @Bool.casesOn (fun _ => Nat) vn
+      let g:=Nat.land k h;let d:=Nat.beq g h;let x:=@Bool.casesOn (fun _=>Nat) d (Nat.add pos g) (Nat.land (Nat.shiftRight k c) e)
+      let q:=Nat.shiftRight k (@Bool.casesOn (fun _=>Nat) d c (Nat.add c i))
+      let o:=@Bool.casesOn (fun _=>Nat) b x (Nat.shiftRight x 1)
+      let s:=@Bool.casesOn (fun _=>Bool) b false (Nat.beq (Nat.land x 1) 1)
+      withWt q fun a k2 =>
+        @NCode.casesOn (fun _=>Nat) (projEnc s (rgetC f o)) fun vn vm vr =>
+          @Bool.casesOn (fun _=>Nat) vn
             (ih (Nat.add x 1) k2 (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)))
             (ih (Nat.add x 1) k2 p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr))))
-
-noncomputable def validPStreamBPE (cbS cbM ib imask xbE xmaskE xbO xmaskO vb vmask : Nat) :
-    Nat → RArray EncF → Nat → Nat :=
-  @Nat.rec (fun _ => RArray EncF → Nat → Nat)
-    (fun _ _ => 0)
+noncomputable def validPStreamBPE (m l q g o e p f r h:Nat) :
+    Nat->RArray EncF->Nat->Nat :=
+  @Nat.rec (fun _=>RArray EncF->Nat->Nat)
+    (fun _ _=>0)
     (fun _ ih cur k =>
-      let k1 := Nat.shiftRight k 1
-      @Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land k 1) 0)
-        (let oddMode := Nat.beq (Nat.land k1 1) 1
-         let scnt := Nat.land (Nat.shiftRight k1 1) 15
-         let bts := Nat.beq (Nat.land (Nat.shiftRight k1 5) 1) 1
-         let ts := @Bool.casesOn (fun _ => Nat) bts 2 3
-         let mts := @Bool.casesOn (fun _ => Nat) bts 3 7
-         let xb := @Bool.casesOn (fun _ => Nat) oddMode xbE xbO
-         let xmask := @Bool.casesOn (fun _ => Nat) oddMode xmaskE xmaskO
-         seedLoopBPE cur oddMode cbS cbM ts mts xb xmask vb vmask scnt 0 (Nat.shiftRight k1 6) 0 0 0)
-        (let idx := Nat.land k1 imask
-         let ef := rgetC cur idx
-         let resL := ih (rset cur idx (pickEnc false ef)) (Nat.shiftRight k1 ib)
-         @Nat.casesOn (fun _ => Nat) resL 0 fun k2 =>
-           ih (rset cur idx (pickEnc true ef)) k2))
-
-noncomputable def validPeelTreeBPE (cbS cbM : Nat) (p : PeelTree) (cur : RArray EncF) : Bool :=
-  @PeelTree.rec (fun _ => RArray EncF → Bool)
-    (fun i _ _ ihl ihr cur =>
-      let ef := rgetC cur i
-      ihl (rset cur i (pickEnc false ef)) && ihr (rset cur i (pickEnc true ef)))
-    (fun cfg depth k cur =>
-      let ib := Nat.land cfg 15
-      let xbE := Nat.land (Nat.shiftRight cfg 4) 15
-      let xbO := Nat.land (Nat.shiftRight cfg 8) 15
-      let vb := Nat.land (Nat.shiftRight cfg 12) 15
-      Nat.blt 0 (validPStreamBPE cbS cbM ib (Nat.sub (Nat.shiftLeft 1 ib) 1)
-        xbE (Nat.sub (Nat.shiftLeft 1 xbE) 1)
-        xbO (Nat.sub (Nat.shiftLeft 1 xbO) 1)
-        vb (Nat.sub (Nat.shiftLeft 1 vb) 1) depth cur k))
-    p cur
-
-noncomputable def validPeelBPE (t : RArray Formula) (cbS cbM : Nat) (p : PeelTree) : Bool :=
-  validPeelTreeBPE cbS cbM p (encTree t)
-
-theorem applyStepBPE_sound {c : Context} {cur : RArray EncF} (hcur : presentEnc c cur)
-    {xv p neg r : Nat} {f : Nat → Nat → Nat → Nat}
-    (hc : Can c ⟨(p : Int) - neg, r⟩)
-    (hf : ∀ (p' n' r' : Nat), Can c ⟨(p' : Int) - n', r'⟩ → f p' n' r' ≠ 0 → False)
-    (h : applyStepBPE cur xv p neg r f ≠ 0) : False := by
-  unfold applyStepBPE at h
-  dsimp only at h
-  set idx := Nat.land (Nat.shiftRight xv 1) 511
-  set s := Nat.beq (Nat.land xv 1) 1
-  have hp := projEnc_sound (rgetC_present hcur idx) s
-  cases hv : projEnc s (rgetC cur idx) with
-  | mk vn vm vr =>
-    rw [hv] at h hp
-    have hcomb := @combine_ncode c p neg r (peelMultNat p neg vn vm (Nat.shiftRight xv 10)) ⟨vn, vm, vr⟩ hc hp
-    cases vn with
-    | false => exact hf _ _ _ (hcomb.1 rfl) h
-    | true => exact hf _ _ _ (hcomb.2 rfl) h
-
-theorem applySeq_sound {c : Context} {cur : RArray EncF} (hcur : presentEnc c cur)
-    (cont : Nat → Nat → Nat → Nat)
-    (hf : ∀ (p' n' r' : Nat), Can c ⟨(p' : Int) - n', r'⟩ → cont p' n' r' ≠ 0 → False) :
-    ∀ (d seq p neg r : Nat), Can c ⟨(p : Int) - neg, r⟩ →
-      applySeq cur cont d seq p neg r ≠ 0 → False
-  | 0, _, p, neg, r, hc, h => hf p neg r hc h
-  | d + 1, seq, p, neg, r, hc, h => by
-    change (@Bool.casesOn (fun _ => Nat) (Nat.beq seq 0)
-      (let xv := Nat.sub (Nat.land seq 32767) 1
-       let idx := Nat.land (Nat.shiftRight xv 1) 511
-       let s := Nat.beq (Nat.land xv 1) 1
-       let v := Nat.shiftRight xv 10
-       @NCode.casesOn (fun _ => Nat) (projEnc s (rgetC cur idx)) fun vn vm vr =>
-         let a := peelMultNat p neg vn vm v
-         @Bool.casesOn (fun _ => Nat) vn
-           (applySeq cur cont d (Nat.shiftRight seq 15) (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)))
-           (applySeq cur cont d (Nat.shiftRight seq 15) p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr))))
-      (cont p neg r)) ≠ 0 at h
-    cases hb : Nat.beq seq 0 with
-    | true => rw [hb] at h; exact hf p neg r hc h
+      let a:=Nat.shiftRight k 1
+      @Bool.casesOn (fun _=>Nat) (Nat.beq (Nat.land k 1) 0)
+        (let b:=Nat.beq (Nat.land a 1) 1
+         let j:=Nat.land (Nat.shiftRight a 1) 15;let d:=Nat.beq (Nat.land (Nat.shiftRight a 5) 1) 1;let t:=@Bool.casesOn (fun _=>Nat) d 2 3
+         let n:=@Bool.casesOn (fun _=>Nat) d 3 7
+         let v:=@Bool.casesOn (fun _=>Nat) b o p
+         let s:=@Bool.casesOn (fun _=>Nat) b e f
+         seedLoopBPE cur b m l t n v s r h j 0 (Nat.shiftRight a 6) 0 0 0)
+        (let c:=Nat.land a g
+         let ef:=rgetC cur c;let i:=ih (rset cur c (pickEnc false ef)) (Nat.shiftRight a q)
+         @Nat.casesOn (fun _=>Nat) i 0 fun k2 =>
+           ih (rset cur c (pickEnc true ef)) k2))
+noncomputable def validPeelTreeBPE (g f:Nat)(p:PeelTree)(a:RArray EncF):Bool :=
+  @PeelTree.rec (fun _=>RArray EncF->Bool)
+    (fun i _ _ ihl ihr a =>
+      let ef:=rgetC a i
+      ihl (rset a i (pickEnc false ef)) && ihr (rset a i (pickEnc true ef)))
+    (fun cfg depth k a =>
+      let d:=Nat.land cfg 15;let b:=Nat.land (Nat.shiftRight cfg 4) 15;let c:=Nat.land (Nat.shiftRight cfg 8) 15;let e:=Nat.land (Nat.shiftRight cfg 12) 15
+      Nat.blt 0 (validPStreamBPE g f d (Nat.sub (Nat.shiftLeft 1 d) 1)
+        b (Nat.sub (Nat.shiftLeft 1 b) 1)
+        c (Nat.sub (Nat.shiftLeft 1 c) 1)
+        e (Nat.sub (Nat.shiftLeft 1 e) 1) depth a k))
+    p a
+noncomputable def validPeelBPE (t:RArray Formula)(b a:Nat)(p:PeelTree):Bool :=
+ validPeelTreeBPE b a p (encTree t)
+lemma applyStepBPE_sound{c:Context}{d:RArray EncF}(j:presentEnc c d)
+  {b p a r:Nat}{f:Nat->Nat->Nat->Nat}(k:Can c ⟨(p:Int) - a,r⟩)(g : ∀ (p' n' r':Nat),Can c ⟨(p':Int) - n',r'⟩ -> f p' n' r' ≠ 0->False)(h:applyStepBPE d b p a r f ≠ 0):False:=by
+ unfold applyStepBPE at h;dsimp only at h
+ set idx:=Nat.land (Nat.shiftRight b 1) 511
+ set s:=Nat.beq (Nat.land b 1) 1
+ have i:=projEnc_sound (rgetC_present j idx) s
+ cases hv:projEnc s (rgetC d idx) with
+ | mk vn vm vr =>
+  rw[hv] at h i;have e:=@combine_ncode c p a r (peelMultNat p a vn vm (Nat.shiftRight b 10)) ⟨vn,vm,vr⟩ k i
+  cases vn with
+  | false=>exact g _ _ _ (e.1 rfl) h
+  | true=>exact g _ _ _ (e.2 rfl) h
+lemma applySeq_sound{c:Context}{f:RArray EncF}(j:presentEnc c f)(b:Nat->Nat->Nat->Nat)(i : ∀ (p' n' r':Nat),Can c ⟨(p':Int) - n',r'⟩ -> b p' n' r' ≠ 0->False) :
+    ∀ (d seq p neg r:Nat),Can c ⟨(p:Int) - neg,r⟩ ->
+      applySeq f b d seq p neg r ≠ 0->False
+  | 0,_,p,neg,r,hc,h=>i p neg r hc h
+  | d + 1,seq,p,neg,r,hc,h=>by
+    change (@Bool.casesOn (fun _=>Nat) (Nat.beq seq 0)
+      (let e:=Nat.sub (Nat.land seq 32767) 1
+       let g:=Nat.land (Nat.shiftRight e 1) 511;let s:=Nat.beq (Nat.land e 1) 1;let v:=Nat.shiftRight e 10
+       @NCode.casesOn (fun _=>Nat) (projEnc s (rgetC f g)) fun vn vm vr =>
+         let a:=peelMultNat p neg vn vm v
+         @Bool.casesOn (fun _=>Nat) vn
+           (applySeq f b d (Nat.shiftRight seq 15) (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)))
+           (applySeq f b d (Nat.shiftRight seq 15) p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr))))
+      (b p neg r)) ≠ 0 at h
+    cases hb:Nat.beq seq 0 with
+    | true=>rw[hb] at h;exact i p neg r hc h
     | false =>
-      rw [hb] at h; dsimp only at h
-      set xv := Nat.sub (Nat.land seq 32767) 1
-      set idx := Nat.land (Nat.shiftRight xv 1) 511
-      set s := Nat.beq (Nat.land xv 1) 1
-      have hp := projEnc_sound (rgetC_present hcur idx) s
-      cases hv : projEnc s (rgetC cur idx) with
+      rw[hb] at h;dsimp only at h
+      set e:=Nat.sub (Nat.land seq 32767) 1
+      set g:=Nat.land (Nat.shiftRight e 1) 511
+      set s:=Nat.beq (Nat.land e 1) 1
+      have l:=projEnc_sound (rgetC_present j g) s
+      cases hv:projEnc s (rgetC f g) with
       | mk vn vm vr =>
-        rw [hv] at h hp
-        have hcomb := @combine_ncode c p neg r (peelMultNat p neg vn vm (Nat.shiftRight xv 10)) ⟨vn, vm, vr⟩ hc hp
+        rw[hv] at h l;have k:=@combine_ncode c p neg r (peelMultNat p neg vn vm (Nat.shiftRight e 10)) ⟨vn,vm,vr⟩ hc l
         cases vn with
-        | false => exact applySeq_sound hcur cont hf d _ _ _ _ (hcomb.1 rfl) h
-        | true => exact applySeq_sound hcur cont hf d _ _ _ _ (hcomb.2 rfl) h
-
-theorem evalTok_sound {c : Context} {cur : RArray EncF} (hcur : presentEnc c cur) (cbM : Nat)
-    {tok p neg r : Nat} {f : Nat → Nat → Nat → Nat}
-    (hc : Can c ⟨(p : Int) - neg, r⟩)
-    (hf : ∀ (p' n' r' : Nat), Can c ⟨(p' : Int) - n', r'⟩ → f p' n' r' ≠ 0 → False)
-    (h : evalTok cur cbM tok p neg r f ≠ 0) : False := by
-  unfold evalTok at h
-  cases hb : Nat.beq (Nat.land tok 32768) 0 with
-  | false =>
-    rw [hb] at h; dsimp only at h
-    exact applySeq_sound hcur f hf 4 _ p neg r hc h
-  | true =>
-    rw [hb] at h; dsimp only at h
-    exact applyStepBPE_sound hcur hc hf h
-
-theorem peelLoopBPE_sound {c : Context} {cur : RArray EncF} (hcur : presentEnc c cur)
-    (oddMode : Bool) (cbS cbM xb xmask vb vmask : Nat) :
-    ∀ (n k p neg r : Nat), Can c ⟨(p : Int) - neg, r⟩ →
-      peelLoopBPE cur oddMode cbS cbM xb xmask vb vmask n k p neg r ≠ 0 → False
-  | 0, k, p, neg, r, hc, h => by
-    change (@Bool.casesOn (fun _ => Nat) (overNat p neg r) 0 (Nat.add k 1)) ≠ 0 at h
-    cases ho : overNat p neg r with
-    | false => rw [ho] at h; exact h rfl
-    | true => exact overNat_sound hc ho
-  | n + 1, k, p, neg, r, hc, h => by
-    change (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land k 1) 0)
-      (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land k 3) 1)
-        (@Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land k 7) 3)
-          (let k0 := Nat.shiftRight k 3
-           let x := Nat.land k0 xmask
-           let k1 := Nat.shiftRight k0 xb
-           let v := Nat.land k1 vmask
-           let k2 := Nat.shiftRight k1 vb
-           let xv := Nat.add (@Bool.casesOn (fun _ => Nat) oddMode (Nat.shiftLeft x 1) x) (Nat.shiftLeft v 10)
-           applyStepBPE cur xv p neg r (peelLoopBPE cur oddMode cbS cbM xb xmask vb vmask n k2))
-          (let ridx := Nat.add 80 (Nat.land (Nat.shiftRight k 3) 127)
-           let tok := Nat.land (Nat.shiftRight cbS (Nat.shiftLeft ridx 4)) 65535
-           evalTok cur cbM tok p neg r (peelLoopBPE cur oddMode cbS cbM xb xmask vb vmask n (Nat.shiftRight k 10))))
-        (let ridx := Nat.add 16 (Nat.land (Nat.shiftRight k 2) 63)
-         let tok := Nat.land (Nat.shiftRight cbS (Nat.shiftLeft ridx 4)) 65535
-         evalTok cur cbM tok p neg r (peelLoopBPE cur oddMode cbS cbM xb xmask vb vmask n (Nat.shiftRight k 8))))
-      (let ridx := Nat.land (Nat.shiftRight k 1) 15
-       let tok := Nat.land (Nat.shiftRight cbS (Nat.shiftLeft ridx 4)) 65535
-       evalTok cur cbM tok p neg r (peelLoopBPE cur oddMode cbS cbM xb xmask vb vmask n (Nat.shiftRight k 5)))) ≠ 0 at h
-    cases h1 : Nat.beq (Nat.land k 1) 0 with
+        | false=>exact applySeq_sound j b i d _ _ _ _ (k.1 rfl) h
+        | true=>exact applySeq_sound j b i d _ _ _ _ (k.2 rfl) h
+lemma evalTok_sound{c:Context}{d:RArray EncF}(b:presentEnc c d)(j:Nat)
+  {e p a r:Nat}{f:Nat->Nat->Nat->Nat}(g:Can c ⟨(p:Int) - a,r⟩)(i : ∀ (p' n' r':Nat),Can c ⟨(p':Int) - n',r'⟩ -> f p' n' r' ≠ 0->False)(h:evalTok d j e p a r f ≠ 0):False:=by
+ unfold evalTok at h
+ cases hb:Nat.beq (Nat.land e 32768) 0 with
+ | false =>
+  rw[hb] at h;dsimp only at h
+  exact applySeq_sound b f i 4 _ p a r g h
+ | true =>
+  rw[hb] at h;dsimp only at h
+  exact applyStepBPE_sound b g i h
+lemma peelLoopBPE_sound{c:Context}{g:RArray EncF}(l:presentEnc c g)(d:Bool)(b a j f i e:Nat) :
+    ∀ (n k p neg r:Nat),Can c ⟨(p:Int) - neg,r⟩ ->
+      peelLoopBPE g d b a j f i e n k p neg r ≠ 0->False
+  | 0,k,p,neg,r,hc,h=>by
+    change (@Bool.casesOn (fun _=>Nat) (overNat p neg r) 0 (Nat.add k 1)) ≠ 0 at h
+    cases ho:overNat p neg r with
+    | false=>rw[ho] at h;exact h rfl
+    | true=>exact overNat_sound hc ho
+  | n + 1,k,p,neg,r,hc,h=>by
+    change (@Bool.casesOn (fun _=>Nat) (Nat.beq (Nat.land k 1) 0)
+      (@Bool.casesOn (fun _=>Nat) (Nat.beq (Nat.land k 3) 1)
+        (@Bool.casesOn (fun _=>Nat) (Nat.beq (Nat.land k 7) 3)
+          (let q:=Nat.shiftRight k 3
+           let x:=Nat.land q f;let s:=Nat.shiftRight q j;let v:=Nat.land s e;let t:=Nat.shiftRight s i;let w:=Nat.add (@Bool.casesOn (fun _=>Nat) d (Nat.shiftLeft x 1) x) (Nat.shiftLeft v 10)
+           applyStepBPE g w p neg r (peelLoopBPE g d b a j f i e n t))
+          (let m:=Nat.add 80 (Nat.land (Nat.shiftRight k 3) 127)
+           let o:=Nat.land (Nat.shiftRight b (Nat.shiftLeft m 4)) 65535
+           evalTok g a o p neg r (peelLoopBPE g d b a j f i e n (Nat.shiftRight k 10))))
+        (let m:=Nat.add 16 (Nat.land (Nat.shiftRight k 2) 63)
+         let o:=Nat.land (Nat.shiftRight b (Nat.shiftLeft m 4)) 65535
+         evalTok g a o p neg r (peelLoopBPE g d b a j f i e n (Nat.shiftRight k 8))))
+      (let m:=Nat.land (Nat.shiftRight k 1) 15
+       let o:=Nat.land (Nat.shiftRight b (Nat.shiftLeft m 4)) 65535
+       evalTok g a o p neg r (peelLoopBPE g d b a j f i e n (Nat.shiftRight k 5)))) ≠ 0 at h
+    cases h1:Nat.beq (Nat.land k 1) 0 with
     | true =>
-      rw [h1] at h; dsimp only at h
-      exact evalTok_sound hcur cbM hc
-        (fun p' n' r' hc' h' => peelLoopBPE_sound hcur oddMode cbS cbM xb xmask vb vmask n _ p' n' r' hc' h') h
+      rw[h1] at h;dsimp only at h
+      exact evalTok_sound l a hc
+        (fun p' n' r' hc' h'=>peelLoopBPE_sound l d b a j f i e n _ p' n' r' hc' h') h
     | false =>
-      rw [h1] at h; dsimp only at h
-      cases h2 : Nat.beq (Nat.land k 3) 1 with
+      rw[h1] at h;dsimp only at h
+      cases h2:Nat.beq (Nat.land k 3) 1 with
       | true =>
-        rw [h2] at h; dsimp only at h
-        exact evalTok_sound hcur cbM hc
-          (fun p' n' r' hc' h' => peelLoopBPE_sound hcur oddMode cbS cbM xb xmask vb vmask n _ p' n' r' hc' h') h
+        rw[h2] at h;dsimp only at h
+        exact evalTok_sound l a hc
+          (fun p' n' r' hc' h'=>peelLoopBPE_sound l d b a j f i e n _ p' n' r' hc' h') h
       | false =>
-        rw [h2] at h; dsimp only at h
-        cases h3 : Nat.beq (Nat.land k 7) 3 with
+        rw[h2] at h;dsimp only at h
+        cases h3:Nat.beq (Nat.land k 7) 3 with
         | true =>
-          rw [h3] at h; dsimp only at h
-          exact evalTok_sound hcur cbM hc
-            (fun p' n' r' hc' h' => peelLoopBPE_sound hcur oddMode cbS cbM xb xmask vb vmask n _ p' n' r' hc' h') h
+          rw[h3] at h;dsimp only at h
+          exact evalTok_sound l a hc
+            (fun p' n' r' hc' h'=>peelLoopBPE_sound l d b a j f i e n _ p' n' r' hc' h') h
         | false =>
-          rw [h3] at h; dsimp only at h
-          exact applyStepBPE_sound hcur hc
-            (fun p' n' r' hc' h' => peelLoopBPE_sound hcur oddMode cbS cbM xb xmask vb vmask n _ p' n' r' hc' h') h
-
-theorem seedLoopBPE_sound {c : Context} {cur : RArray EncF} (hcur : presentEnc c cur)
-    (oddMode : Bool) (cbS cbM ts mts xb xmask vb vmask : Nat) :
-    ∀ (n pos k p neg r : Nat), Can c ⟨(p : Int) - neg, r⟩ →
-      seedLoopBPE cur oddMode cbS cbM ts mts xb xmask vb vmask n pos k p neg r ≠ 0 → False
-  | 0, _, k, p, neg, r, hc, h =>
-    peelLoopBPE_sound hcur oddMode cbS cbM xb xmask vb vmask (Nat.land k 31) (Nat.shiftRight k 5) p neg r hc h
-  | n + 1, pos, k, p, neg, r, hc, h => by
-    change (let g := Nat.land k mts
-      let isEsc := Nat.beq g mts
-      let x := @Bool.casesOn (fun _ => Nat) isEsc (Nat.add pos g) (Nat.land (Nat.shiftRight k ts) xmask)
-      let k1 := Nat.shiftRight k (@Bool.casesOn (fun _ => Nat) isEsc ts (Nat.add ts xb))
-      let idx := @Bool.casesOn (fun _ => Nat) oddMode x (Nat.shiftRight x 1)
-      let s := @Bool.casesOn (fun _ => Bool) oddMode false (Nat.beq (Nat.land x 1) 1)
+          rw[h3] at h;dsimp only at h
+          exact applyStepBPE_sound l hc
+            (fun p' n' r' hc' h'=>peelLoopBPE_sound l d b a j f i e n _ p' n' r' hc' h') h
+lemma seedLoopBPE_sound{c:Context}{o:RArray EncF}(v:presentEnc c o)(b:Bool)(m l e d i f q j:Nat) :
+    ∀ (n pos k p neg r:Nat),Can c ⟨(p:Int) - neg,r⟩ ->
+      seedLoopBPE o b m l e d i f q j n pos k p neg r ≠ 0->False
+  | 0,_,k,p,neg,r,hc,h =>
+    peelLoopBPE_sound v b m l i f q j (Nat.land k 31) (Nat.shiftRight k 5) p neg r hc h
+  | n + 1,pos,k,p,neg,r,hc,h=>by
+    change (let g:=Nat.land k d
+      let t:=Nat.beq g d;let x:=@Bool.casesOn (fun _=>Nat) t (Nat.add pos g) (Nat.land (Nat.shiftRight k e) f)
+      let k1:=Nat.shiftRight k (@Bool.casesOn (fun _=>Nat) t e (Nat.add e i))
+      let w:=@Bool.casesOn (fun _=>Nat) b x (Nat.shiftRight x 1)
+      let s:=@Bool.casesOn (fun _=>Bool) b false (Nat.beq (Nat.land x 1) 1)
       withWt k1 fun a k2 =>
-        @NCode.casesOn (fun _ => Nat) (projEnc s (rgetC cur idx)) fun vn vm vr =>
-          @Bool.casesOn (fun _ => Nat) vn
-            (seedLoopBPE cur oddMode cbS cbM ts mts xb xmask vb vmask n (Nat.add x 1) k2 (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)))
-            (seedLoopBPE cur oddMode cbS cbM ts mts xb xmask vb vmask n (Nat.add x 1) k2 p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr)))) ≠ 0 at h
+        @NCode.casesOn (fun _=>Nat) (projEnc s (rgetC o w)) fun vn vm vr =>
+          @Bool.casesOn (fun _=>Nat) vn
+            (seedLoopBPE o b m l e d i f q j n (Nat.add x 1) k2 (Nat.add p (Nat.mul a vm)) neg (Nat.add r (Nat.mul a vr)))
+            (seedLoopBPE o b m l e d i f q j n (Nat.add x 1) k2 p (Nat.add neg (Nat.mul a vm)) (Nat.add r (Nat.mul a vr)))) ≠ 0 at h
     dsimp only at h
-    set g := Nat.land k mts
-    set isEsc := Nat.beq g mts
-    set x := @Bool.casesOn (fun _ => Nat) isEsc (Nat.add pos g) (Nat.land (Nat.shiftRight k ts) xmask)
-    set idx := @Bool.casesOn (fun _ => Nat) oddMode x (Nat.shiftRight x 1)
-    set s := @Bool.casesOn (fun _ => Bool) oddMode false (Nat.beq (Nat.land x 1) 1)
-    have hp := projEnc_sound (rgetC_present hcur idx) s
-    refine withWt_sound (fun a k2 ha => ?_) h
-    cases hv : projEnc s (rgetC cur idx) with
+    set g:=Nat.land k d
+    set t:=Nat.beq g d
+    set x:=@Bool.casesOn (fun _=>Nat) t (Nat.add pos g) (Nat.land (Nat.shiftRight k e) f)
+    set w:=@Bool.casesOn (fun _=>Nat) b x (Nat.shiftRight x 1)
+    set s:=@Bool.casesOn (fun _=>Bool) b false (Nat.beq (Nat.land x 1) 1)
+    have z:=projEnc_sound (rgetC_present v w) s;refine withWt_sound (fun a k2 ha=>?_) h
+    cases hv:projEnc s (rgetC o w) with
     | mk vn vm vr =>
-      rw [hv] at ha hp
-      have hcomb := @combine_ncode c p neg r a ⟨vn, vm, vr⟩ hc hp
+      rw[hv] at ha z;have y:=@combine_ncode c p neg r a ⟨vn,vm,vr⟩ hc z
       cases vn with
-      | false => exact seedLoopBPE_sound hcur oddMode cbS cbM ts mts xb xmask vb vmask n _ _ _ _ _ (hcomb.1 rfl) ha
-      | true => exact seedLoopBPE_sound hcur oddMode cbS cbM ts mts xb xmask vb vmask n _ _ _ _ _ (hcomb.2 rfl) ha
-
-theorem validPStreamBPE_sound {c : Context} (cbS cbM ib imask xbE xmaskE xbO xmaskO vb vmask : Nat) :
-    ∀ (depth : Nat) (cur : RArray EncF) (k : Nat),
-      presentEnc c cur →
-      validPStreamBPE cbS cbM ib imask xbE xmaskE xbO xmaskO vb vmask depth cur k ≠ 0 → False
-  | 0, _, _, _, h => h rfl
-  | depth + 1, cur, k, hcur, h => by
-    change (let k1 := Nat.shiftRight k 1
-      @Bool.casesOn (fun _ => Nat) (Nat.beq (Nat.land k 1) 0)
-        (let oddMode := Nat.beq (Nat.land k1 1) 1
-         let scnt := Nat.land (Nat.shiftRight k1 1) 15
-         let bts := Nat.beq (Nat.land (Nat.shiftRight k1 5) 1) 1
-         let ts := @Bool.casesOn (fun _ => Nat) bts 2 3
-         let mts := @Bool.casesOn (fun _ => Nat) bts 3 7
-         let xb := @Bool.casesOn (fun _ => Nat) oddMode xbE xbO
-         let xmask := @Bool.casesOn (fun _ => Nat) oddMode xmaskE xmaskO
-         seedLoopBPE cur oddMode cbS cbM ts mts xb xmask vb vmask scnt 0 (Nat.shiftRight k1 6) 0 0 0)
-        (let idx := Nat.land k1 imask
-         let ef := rgetC cur idx
-         let resL := validPStreamBPE cbS cbM ib imask xbE xmaskE xbO xmaskO vb vmask depth (rset cur idx (pickEnc false ef)) (Nat.shiftRight k1 ib)
-         @Nat.casesOn (fun _ => Nat) resL 0 fun k2 =>
-           validPStreamBPE cbS cbM ib imask xbE xmaskE xbO xmaskO vb vmask depth (rset cur idx (pickEnc true ef)) k2)) ≠ 0 at h
+      | false=>exact seedLoopBPE_sound v b m l e d i f q j n _ _ _ _ _ (y.1 rfl) ha
+      | true=>exact seedLoopBPE_sound v b m l e d i f q j n _ _ _ _ _ (y.2 rfl) ha
+lemma validPStreamBPE_sound{c:Context}(e d f b l g m i n j:Nat) :
+    ∀ (depth:Nat)(cur:RArray EncF)(k:Nat),
+      presentEnc c cur ->
+      validPStreamBPE e d f b l g m i n j depth cur k ≠ 0->False
+  | 0,_,_,_,h=>h rfl
+  | depth + 1,cur,k,hcur,h=>by
+    change (let o:=Nat.shiftRight k 1
+      @Bool.casesOn (fun _=>Nat) (Nat.beq (Nat.land k 1) 0)
+        (let p:=Nat.beq (Nat.land o 1) 1
+         let v:=Nat.land (Nat.shiftRight o 1) 15;let q:=Nat.beq (Nat.land (Nat.shiftRight o 5) 1) 1;let y:=@Bool.casesOn (fun _=>Nat) q 2 3
+         let w:=@Bool.casesOn (fun _=>Nat) q 3 7
+         let z:=@Bool.casesOn (fun _=>Nat) p l m
+         let x:=@Bool.casesOn (fun _=>Nat) p g i
+         seedLoopBPE cur p e d y w z x n j v 0 (Nat.shiftRight o 6) 0 0 0)
+        (let a:=Nat.land o b
+         let r:=rgetC cur a;let t:=validPStreamBPE e d f b l g m i n j depth (rset cur a (pickEnc false r)) (Nat.shiftRight o f)
+         @Nat.casesOn (fun _=>Nat) t 0 fun k2 =>
+           validPStreamBPE e d f b l g m i n j depth (rset cur a (pickEnc true r)) k2)) ≠ 0 at h
     dsimp only at h
-    cases htag : Nat.beq (Nat.land k 1) 0 with
+    cases htag:Nat.beq (Nat.land k 1) 0 with
     | false =>
-      rw [htag] at h; dsimp only at h
-      exact seedLoopBPE_sound hcur _ cbS cbM _ _ _ _ _ _ _ 0 _ 0 0 0 (zero_ok c) h
+      rw[htag] at h;dsimp only at h
+      exact seedLoopBPE_sound hcur _ e d _ _ _ _ _ _ _ 0 _ 0 0 0 (zero_ok c) h
     | true =>
-      rw [htag] at h; dsimp only at h
-      set idx := Nat.land (Nat.shiftRight k 1) imask
-      have hold : seenEnc c (rgetC cur idx) := rgetC_present hcur idx
-      cases hres : validPStreamBPE cbS cbM ib imask xbE xmaskE xbO xmaskO vb vmask depth
-          (rset cur idx (pickEnc false (rgetC cur idx))) (Nat.shiftRight (Nat.shiftRight k 1) ib) with
-      | zero => rw [hres] at h; exact h rfl
+      rw[htag] at h;dsimp only at h
+      set a:=Nat.land (Nat.shiftRight k 1) b
+      have s:seenEnc c (rgetC cur a):=rgetC_present hcur a
+      cases hres:validPStreamBPE e d f b l g m i n j depth
+          (rset cur a (pickEnc false (rgetC cur a))) (Nat.shiftRight (Nat.shiftRight k 1) f) with
+      | zero=>rw[hres] at h;exact h rfl
       | succ k2 =>
-        rw [hres] at h; dsimp only at h
-        rcases pickEnc_sound hold with hl | hr
-        · exact validPStreamBPE_sound cbS cbM ib imask xbE xmaskE xbO xmaskO vb vmask depth _ _
-            (rset_present hcur idx hl) (by rw [hres]; exact Nat.succ_ne_zero k2)
-        · exact validPStreamBPE_sound cbS cbM ib imask xbE xmaskE xbO xmaskO vb vmask depth _ _
-            (rset_present hcur idx hr) h
-
-theorem validPeelTreeBPE_sound {c : Context} (cbS cbM : Nat) : ∀ (p : PeelTree) (cur : RArray EncF),
-    presentEnc c cur → validPeelTreeBPE cbS cbM p cur = true → False
-  | .step i l r, cur, hcur, h => by
-    change (validPeelTreeBPE cbS cbM l (rset cur i (pickEnc false (rgetC cur i))) &&
-      validPeelTreeBPE cbS cbM r (rset cur i (pickEnc true (rgetC cur i)))) = true at h
-    rw [Bool.and_eq_true] at h
-    rcases pickEnc_sound (rgetC_present hcur i) with hl | hr
-    · exact validPeelTreeBPE_sound cbS cbM l _ (rset_present hcur i hl) h.1
-    · exact validPeelTreeBPE_sound cbS cbM r _ (rset_present hcur i hr) h.2
-  | .chunk cfg depth k, cur, hcur, h => by
-    change Nat.blt 0 (validPStreamBPE cbS cbM (Nat.land cfg 15) (Nat.sub (Nat.shiftLeft 1 (Nat.land cfg 15)) 1)
+        rw[hres] at h;dsimp only at h
+        rcases pickEnc_sound s with hl | hr
+        .exact validPStreamBPE_sound e d f b l g m i n j depth _ _
+            (rset_present hcur a hl) (by rw[hres];exact Nat.succ_ne_zero k2)
+        .exact validPStreamBPE_sound e d f b l g m i n j depth _ _
+            (rset_present hcur a hr) h
+lemma validPeelTreeBPE_sound{c:Context}(b a:Nat) : ∀ (p:PeelTree)(cur:RArray EncF),
+    presentEnc c cur->validPeelTreeBPE b a p cur=true->False
+  | .step i l r,cur,hcur,h=>by
+    change (validPeelTreeBPE b a l (rset cur i (pickEnc false (rgetC cur i))) &&
+      validPeelTreeBPE b a r (rset cur i (pickEnc true (rgetC cur i))))=true at h
+    rw[Bool.and_eq_true] at h;rcases pickEnc_sound (rgetC_present hcur i) with hl | hr
+    .exact validPeelTreeBPE_sound b a l _ (rset_present hcur i hl) h.1
+    .exact validPeelTreeBPE_sound b a r _ (rset_present hcur i hr) h.2
+  | .chunk cfg depth k,cur,hcur,h=>by
+    change Nat.blt 0 (validPStreamBPE b a (Nat.land cfg 15) (Nat.sub (Nat.shiftLeft 1 (Nat.land cfg 15)) 1)
       (Nat.land (Nat.shiftRight cfg 4) 15) (Nat.sub (Nat.shiftLeft 1 (Nat.land (Nat.shiftRight cfg 4) 15)) 1)
       (Nat.land (Nat.shiftRight cfg 8) 15) (Nat.sub (Nat.shiftLeft 1 (Nat.land (Nat.shiftRight cfg 8) 15)) 1)
       (Nat.land (Nat.shiftRight cfg 12) 15) (Nat.sub (Nat.shiftLeft 1 (Nat.land (Nat.shiftRight cfg 12) 15)) 1)
-      depth cur k) = true at h
-    have hpos := Nat.blt_eq.mp h
-    exact validPStreamBPE_sound cbS cbM _ _ _ _ _ _ _ _ depth cur k hcur (Nat.ne_of_gt hpos)
-
-theorem peelBPEFalse (c : Context) (t : RArray Formula) (cbS cbM : Nat) (p : PeelTree)
-    (h : present c t) (cert : validPeelBPE t cbS cbM p = true) : False :=
-  validPeelTreeBPE_sound cbS cbM p (encTree t) (encTree_present h) cert
+      depth cur k)=true at h
+    have d:=Nat.blt_eq.mp h;exact validPStreamBPE_sound b a _ _ _ _ _ _ _ _ depth cur k hcur (Nat.ne_of_gt d)
+lemma peelBPEFalse(c:Context)(t:RArray Formula)(b a:Nat)(p:PeelTree)(h:present c t)(d:validPeelBPE t b a p=true):False :=
+ validPeelTreeBPE_sound b a p (encTree t) (encTree_present h) d
 end ProximityPrize.SubmissionBinaryLower.FastSum73
-
 namespace ProximityPrize.SubmissionBinaryLower.ugQ
-theorem sumFalse (c : Int.Internal.Linear.Context) (t : Lean.RArray Formula) (p : Proof)
- (h : present c t) (cert : FastSum73.validFast t p = true) : False :=
- FastSum73.sumFalse c t p h cert
-abbrev PeelTree := FastSum73.PeelTree
-abbrev pS := FastSum73.PeelTree.step
-abbrev pC := FastSum73.PeelTree.chunk
-theorem peelFalse (c : Int.Internal.Linear.Context) (t : Lean.RArray Formula) (p : PeelTree)
- (h : present c t) (cert : FastSum73.validPeel t p = true) : False :=
- FastSum73.peelFalse c t p h cert
-theorem peelBPEFalse (c : Int.Internal.Linear.Context) (t : Lean.RArray Formula) (cbS cbM : Nat) (p : PeelTree)
- (h : present c t) (cert : FastSum73.validPeelBPE t cbS cbM p = true) : False :=
- FastSum73.peelBPEFalse c t cbS cbM p h cert
+lemma sumFalse(c:Int.Internal.Linear.Context)(t:Lean.RArray Formula)(p:Proof)(h:present c t)(a:FastSum73.validFast t p=true):False :=
+ FastSum73.sumFalse c t p h a
+abbrev PeelTree:=FastSum73.PeelTree
+abbrev pS:=FastSum73.PeelTree.step
+abbrev pC:=FastSum73.PeelTree.chunk
+lemma peelFalse(c:Int.Internal.Linear.Context)(t:Lean.RArray Formula)(p:PeelTree)(h:present c t)(a:FastSum73.validPeel t p=true):False :=
+ FastSum73.peelFalse c t p h a
+lemma peelBPEFalse(c:Int.Internal.Linear.Context)(t:Lean.RArray Formula)(b a:Nat)(p:PeelTree)(h:present c t)(d:FastSum73.validPeelBPE t b a p=true):False :=
+ FastSum73.peelBPEFalse c t b a p h d
 end ProximityPrize.SubmissionBinaryLower.ugQ
 namespace ProximityPrize.SubmissionBinaryLower.ugQ
-abbrev jI (h k:Nat) : Proof :=
+abbrev jI(h k:Nat):Proof :=
  Proof.c h k
 end ProximityPrize.SubmissionBinaryLower.ugQ
 namespace ProximityPrize.SubmissionBinaryLower.ugQ
 noncomputable section
 open Lean (RArray)
 open Int.Internal.Linear
-private abbrev B {α : Type} := @RArray.branch α
-private abbrev L {α : Type} := @RArray.leaf α
-private abbrev V := Expr.var
-private abbrev K := Expr.num
-private abbrev M := Expr.mulL
-private abbrev A := Expr.add
-private abbrev S := Expr.sub
-private abbrev N := Expr.neg
-private abbrev F := Formula.le
-private abbrev T := Formula.lt
-private abbrev O := Formula.alt
-private abbrev P := Formula.both
-private abbrev Q := Formula.le (.num 0)
-private abbrev H (e:Expr):RArray Formula:=.leaf (.le (.num 0) e)
-private abbrev C (t:ℤ) (i:ℕ) := Expr.mulL t (.var i)
-private abbrev D (i:ℕ) := Expr.neg (.var i)
+private abbrev B{α:Type}:=@RArray.branch α
+private abbrev L{α:Type}:=@RArray.leaf α
+namespace v09b1d2481
+abbrev V:=Expr.var
+abbrev K:=Expr.num
+abbrev M:=Expr.mulL
+abbrev A:=Expr.add
+abbrev S:=Expr.sub
+abbrev N:=Expr.neg
+abbrev F:=Formula.le
+abbrev T:=Formula.lt
+abbrev O:=Formula.alt
+abbrev P:=Formula.both
+abbrev Q:=Formula.le (.num 0)
+end v09b1d2481
+open v09b1d2481
+private abbrev H(e:Expr):RArray Formula:=.leaf (.le (.num 0) e)
+private abbrev C(t:ℤ)(i:ℕ):=Expr.mulL t (.var i)
+private abbrev D(i:ℕ):=Expr.neg (.var i)
 abbrev jSBx:=(L (Q (V 7)))
 abbrev jSC:=(V 15)
 abbrev jSCy:=(S (K 1) jSC)
@@ -1647,7 +1395,7 @@ abbrev jSZ:=(K 16)
 abbrev jSIh:=(S (A (A jSP jSG) jSS) (V 25))
 abbrev jSIi:=(O (Q (S (K 1) jSBT)) (Q (S jSBT (K 2))))
 abbrev jSFN:=(Q (S jSC (V 7)))
-abbrev jSIj:=(B 2 (B 1 jSBx (L jSFN)) (B 3 jSAC jSBi))
+abbrev jSIj:=(axC 0 jSBx (L jSFN) jSAC jSBi)
 abbrev jSFO:=(B 5 jSBy jSAv)
 abbrev jSDs:=(S jSC2 (C 2 28))
 abbrev jSFP:=(Q (A (S (A jSk (K 1)) (V 3)) (V 7)))
@@ -1738,8 +1486,8 @@ abbrev jSI2:=(O (Q (S jSA jSB4)) (Q (S jSB4 (K 0))))
 abbrev jSDx:=(O (Q (S (K 3) jSL)) (Q (S jSL (K 4))))
 abbrev jSGA:=(L (O (Q (S jSAY jSJ)) (Q (S jSJ jSI))))
 abbrev jSI3:=(O (Q (S (K 0) (V 0))) (Q (S (V 0) (K 2))))
-abbrev jSI4:=(B 7 jSAc (B 8 jSEu (L (Q jSBj))))
-abbrev jSI5:=(B 11 (B 10 (L (Q jSDs)) (L (Q (S (C 2 28) jSH)))) (B 12 (L (Q jSC7)) jSBk))
+abbrev jSI4:=(axB 6 jSAc jSEu (L (Q jSBj)))
+abbrev jSI5:=(axC 9 (L (Q jSDs)) (L (Q (S (C 2 28) jSH))) (L (Q jSC7)) jSBk)
 abbrev jSI6:=(S (A (A jSA (V 0)) jST) jSH)
 abbrev jSI7:=(A (S (A (S (A (S (A (A (S (S (C 34 0) (C 10 1)) (C 36 2)) (C 12 3)) (C 12 4)) (C 12 6)) (C 115 7)) (C 12 8)) (C 12 25)) (C 9 10)) (C 10 29))
 abbrev jSDy:=(S (C 4 14) jSA7)
@@ -1760,11 +1508,11 @@ abbrev jSD1:=(S jSFI jSk)
 abbrev jSBn:=(L (Q (V 0)))
 abbrev jSBY:=(L (Q (V 1)))
 abbrev jSAQ:=(L (Q (S (S (K 1) (V 0)) (V 2))))
-abbrev jSCf:=(B 1 jSBn (B 2 jSBY jSAQ))
+abbrev jSCf:=(axB 0 jSBn jSBY jSAQ)
 abbrev jSn:=(L (Q (S (K 1) (V 5))))
 abbrev jSAZ:=(L (Q (V 4)))
 abbrev jSBZ:=(L (Q (A (V 3) (V 0))))
-abbrev jSJE:=(B 4 jSn (B 5 jSAZ jSBZ))
+abbrev jSJE:=(axB 3 jSn jSAZ jSBZ)
 abbrev jS1:=(S jSc (V 6))
 abbrev jSj:=(L (Q (S (A (S jS1 (C 4 2)) (C 3 0)) (V 1))))
 abbrev jSJF:=(A (S (A (V 9) (V 3)) (V 4)) (V 6))
@@ -1797,8 +1545,8 @@ abbrev jSJI:=(Q (S (A (V 4) (V 0)) jST))
 abbrev jSD3:=(O (Q (S (A (V 6) (V 4)) jST)) jSJI)
 abbrev jSGI:=(L (Q (S (V 0) (V 1))))
 abbrev jSGJ:=(B 1 jSBn jSGI)
-abbrev jSBa:=(B 2 jSGJ (B 3 jSBY (B 4 jSAd jSAQ)))
-abbrev jSJJ:=(B 8 jSj (B 9 jSV jSh))
+abbrev jSBa:=(B 2 jSGJ (axB 2 jSBY jSAd jSAQ))
+abbrev jSJJ:=(axB 7 jSj jSV jSh)
 abbrev jSAI:=(L (Q (A jSQ (V 0))))
 abbrev jSBG:=(L (Q (A jSL (V 0))))
 abbrev jSGK:=(B 14 jSAc jS7)
@@ -1815,7 +1563,7 @@ abbrev jSBI:=(L (O (Q (S (K 0) jSu)) (Q (S jSu (K 2)))))
 abbrev jSAA:=(L (O (Q (S (K 0) jS1)) (Q (S jS1 (K 1)))))
 abbrev jSBb:=(L (O (Q (S jSA jSg)) (Q (S jSg (K 0)))))
 abbrev jSBo:=(L (O (Q (S (K 2) jSD)) (Q (S jSD (K 4)))))
-abbrev jSCA:=(B 1 jSBn (B 2 jSGI jSBY))
+abbrev jSCA:=(axB 0 jSBn jSGI jSBY)
 abbrev jSBp:=(L (Q (V 5)))
 abbrev jSD5:=(B 6 jSBp jSn)
 abbrev jSGL:=(B 8 jSj jSV)
@@ -1859,18 +1607,18 @@ abbrev jSD9:=(L (Q (S jSA (A (A (A (S (S (S (A (A (S (C 159500 0) (C 154033 2)) 
 abbrev jSAT:=(S jSu jSM)
 abbrev jSCi:=(O (Q (S jSI jSAT)) (Q (S jSAT (K 0))))
 abbrev jSEA:=(B 1 jSBn jSBY)
-abbrev jSGX:=(B 2 jSEA (B 3 jSAQ jSGG))
-abbrev jSJL:=(B 8 jSb (B 9 jS4 jS2))
+abbrev jSGX:=(axB 1 jSEA jSAQ jSGG)
+abbrev jSJL:=(axB 7 jSb jS4 jS2)
 abbrev jSJM:=(O jSGD (Q (S (S (A (V 6) (V 4)) jST) (V 8))))
 abbrev jSBe:=(L (Q (S (A jS0 (V 0)) (V 6))))
 abbrev jSEB:=(O (Q (D 10)) (O jSJI (O (Q (A (S (S jSG jSQ) jSJ) (K 1))) (O (Q (A (A (A (S (S jSAu jSt) jST) (V 4)) (V 0)) (K 2))) (Q (A (A (S jSG jS0) (V 5)) (V 8)))))))
 abbrev jSCC:=(O (Q (S jSI jSAB)) (Q (S jSAB jSA)))
 abbrev jSGY:=(L (O (Q (S (K 6) jSD)) (Q (S jSD (K 8)))))
 abbrev jSA1:=(L (Q (S (A (A (V 4) (V 0)) jSK) (V 7))))
-abbrev jSJN:=(B 6 jSBp (B 7 jSn jSj))
+abbrev jSJN:=(axB 5 jSBp jSn jSj)
 abbrev jSEC:=(B 10 jSh jSAI)
-abbrev jSJO:=(B 8 jSJN (B 9 jSV jSEC))
-abbrev jSJP:=(B 15 jSAR (B 16 jSAD jSb))
+abbrev jSJO:=(axB 7 jSJN jSV jSEC)
+abbrev jSJP:=(axB 14 jSAR jSAD jSb)
 abbrev jSA2:=(L (O jSs jSDS))
 abbrev jSGZ:=(O (Q (S (K 2) jSC)) (Q (S jSC (K 3))))
 abbrev jSB:=(S (V 3) (V 7))
@@ -1901,10 +1649,10 @@ abbrev jSBf:=(L (O (Q (S jSA jSG)) jSDD))
 abbrev jSBv:=(L (O (Q (S jSI jSG)) jSDD))
 abbrev jSGg:=(L (O (Q (S (K 2) jSu)) (Q (S jSu (K 4)))))
 abbrev jSGh:=(B 4 jSAQ jSn)
-abbrev jSJX:=(B 13 (B 12 jSAR jSAD) (B 14 jSb jS4))
-abbrev jSJY:=(B 2 jSEA (B 3 jSAd jSAQ))
+abbrev jSJX:=(axC 11 jSAR jSAD jSb jS4)
+abbrev jSJY:=(axB 1 jSEA jSAd jSAQ)
 abbrev jSEG:=(B 5 jSAQ jSBp)
-abbrev jSCl:=(B 3 jSCA (B 4 jSAd jSEG))
+abbrev jSCl:=(axB 2 jSCA jSAd jSEG)
 abbrev jSEH:=(B 7 jSn jSGL)
 abbrev jSGi:=(B 15 jS7 jSAR)
 abbrev jSJZ:=(O (Q (S jSY jSu)) (Q (S jSu jSAM)))
@@ -1922,13 +1670,13 @@ abbrev jSJg:=(O (Q (S (K 4) jSG)) (Q (S jSG (K 6))))
 abbrev jSA4:=(L (O (Q (A (S (S (V 3) (V 8)) jST) jSd)) (Q (A (S jSc (V 4)) jSd))))
 abbrev jSEJ:=(L (Q (S jSA (A (S (S (A (A (S (C 800 0) (C 1452 2)) (C 400 3)) (C 800 4)) (C 400 5)) (C 775 7)) (C 400 12)))))
 abbrev jSw:=(L (Q (S (V 7) jSZ)))
-abbrev jSEK:=(B 2 jSGJ (B 3 jSBY jSAd))
+abbrev jSEK:=(axB 1 jSGJ jSBY jSAd)
 abbrev jSGm:=(B 7 jSAZ jSGL)
 abbrev jSCm:=(O (Q (S jSA (V 3))) (Q (S (V 3) (K 0))))
 abbrev jSEL:=(Q (S (V 7) (K 32)))
 abbrev jSBK:=(L (O (Q (S jSZ (V 7))) jSEL))
-abbrev jSJh:=(B 7 jSn (B 8 jSAZ jSBZ))
-abbrev jSJi:=(B 14 jSAR (B 15 jSAD jSb))
+abbrev jSJh:=(axB 6 jSn jSAZ jSBZ)
+abbrev jSJi:=(axB 13 jSAR jSAD jSb)
 abbrev jSCn:=(O jSC8 (O (Q (S (D 7) (K 1))) (O (Q (D 4)) (O jSDA (O (Q (D 6)) (Q (S (V 6) (K 2))))))))
 abbrev jSGn:=(Q (S (K 15) jSS))
 abbrev jSGo:=(Q (S (K 1) jSa))
@@ -1949,7 +1697,7 @@ abbrev jSJo:=(O (Q (S (K 12) jSCE)) (Q (S jSCE jSZ)))
 abbrev jSJp:=(O (Q (S jSA (V 6))) (Q (S (V 6) (K 0))))
 abbrev jSGq:=(Q (S (K 0) jSAE))
 abbrev jSGr:=(Q (S jSAE jSZ))
-abbrev jSGs:=(B 3 jSCA (B 4 jSAQ (B 5 jSBp jSn)))
+abbrev jSGs:=(B 3 jSCA (axB 3 jSAQ jSBp jSn))
 abbrev jSEP:=(O (Q (A (A (S (S (V 11) (V 8)) jST) (V 6)) (V 4))) (Q (A (A (S (C 2 11) jST) (V 4)) (V 0))))
 abbrev jSCp:=(L (Q jSS))
 abbrev jSJq:=(A (S (S jSM (V 11)) (V 5)) jSU)
@@ -1984,10 +1732,10 @@ abbrev jSJ0:=(O (Q (S (K 13) jSR)) (Q (S jSR (K 14))))
 abbrev jSJ1:=(O (Q (S jSA jSL)) (Q (S jSL (K 0))))
 abbrev jSCu:=(O (Q (S jSAY jS1)) (Q (S jS1 jSI)))
 abbrev jSJ2:=(O (Q (S (K 0) (V 1))) (Q (S (V 1) (K 1))))
-abbrev jSEW:=(B 4 jSEK (B 6 jSEG (B 7 jSn jSAZ)))
+abbrev jSEW:=(B 4 jSEK (axB 5 jSEG jSn jSAZ))
 abbrev jSA5:=(L (Q (A jSK jSQ)))
 abbrev jSAb:=(L (Q (S (K 1) jSQ)))
-abbrev jSJ3:=(B 19 (B 18 jSAC jSAr) (B 20 jSAs jSo))
+abbrev jSJ3:=(axC 17 jSAC jSAr jSAs jSo)
 abbrev jSJ4:=(S (S (S (V 9) (V 5)) jSJ) (K 1))
 abbrev jSJ5:=(S (A (A jSO (V 5)) jSJ) (V 9))
 abbrev jSJ6:=(O (Q jSEO) (Q (A (A (S (S jSO (V 5)) jSJ) (V 9)) (K 2))))
@@ -1996,8 +1744,8 @@ abbrev jSE:=(S jSEO jSC)
 abbrev jSGx:=(L (O (Q (S jSF jSE)) (Q (S jSE (K 0)))))
 abbrev jSy:=(S (S jSJ (V 9)) jSQ)
 abbrev jSA6:=(L (O (Q (S (K 0) jSE)) (Q (S jSE (K 4)))))
-abbrev jSGy:=(B 2 jSEA (B 3 jSAQ jSn))
-abbrev jSJ7:=(B 6 (B 5 jSj jSV) (B 7 jSA5 jSAb))
+abbrev jSGy:=(axB 1 jSEA jSAQ jSn)
+abbrev jSJ7:=(axC 4 jSj jSV jSA5 jSAb)
 abbrev jSBw:=(L (O (Q (D 7)) (Q (S (V 7) jSH))))
 abbrev jSGz:=(S jSH (C 8 19))
 abbrev jSCv:=(L (Q (A (A jSO jSG) jSC)))
@@ -2006,7 +1754,7 @@ abbrev jSEY:=(B 10 jSh jSb)
 abbrev jSJ9:=(O jSFz (O (Q (D 11)) (Q (A (A (S jSO (V 11)) jSG) jSM))))
 abbrev jSEZ:=(S (S (A (V 5) (V 11)) (V 7)) jSM)
 abbrev jSKA:=(O (Q (S jSI jSEZ)) (Q (S jSEZ (K 0))))
-abbrev jSKB:=(B 17 jSW (B 18 jSAC jSw))
+abbrev jSKB:=(axB 16 jSW jSAC jSw)
 abbrev jSG0:=(Q (S jSH jSZ))
 abbrev jSEa:=(O (Q (S jSH (V 7))) (Q (S (V 7) jSAL)))
 abbrev jSCG:=(S (V 7) jSA7)
@@ -2038,14 +1786,14 @@ abbrev jSG6:=(L (O (Q (S (K 10) jSq)) (Q (S jSq (K 12)))))
 abbrev jSG7:=(L (O (Q (S (K 8) jSq)) (Q (S jSq (K 10)))))
 abbrev jSKG:=(O (Q (S (N (K 36)) jSz)) (Q (S jSz (N (K 32)))))
 abbrev jSG8:=(L (O (Q (S (K 12) jSq)) (Q (S jSq (K 14)))))
-abbrev jSKH:=(B 7 jSAZ (B 8 jSBZ jSj))
-abbrev jSKI:=(B 6 jSGs (B 9 jSKH (B 11 (B 10 jSV jSb) (B 12 jSA5 jSAb))))
+abbrev jSKH:=(axB 6 jSAZ jSBZ jSj)
+abbrev jSKI:=(B 6 jSGs (B 9 jSKH (axC 9 jSV jSb jSA5 jSAb)))
 abbrev jSEm:=(L (Q (S jSA (A (A (S (A (S (S (S (A (A (S (S (C 18302038941 0) (C 9437893904 1)) (C 15299719616 2)) (C 4718946952 3)) (C 8136035797 4)) (C 3417088845 5)) (C 3172846107 6)) (C 4718946952 7)) (C 241933251 8)) (C 241933251 14)) (C 4718946952 12)) (C 569129893 17)))))
 abbrev jSCI:=(O (Q (S jSI jSCH)) (Q (S jSCH (K 0))))
 abbrev jSG9:=(B 9 jSj jSV)
 abbrev jSKJ:=(B 5 jSBa (B 7 jSD5 jSJJ))
 abbrev jSCx:=(B 11 jSb jSA5)
-abbrev jSKK:=(B 13 jSCa (B 14 jSAb jSBM))
+abbrev jSKK:=(axB 12 jSCa jSAb jSBM)
 abbrev jSHA:=(L (O (Q (S jSH (V 7))) (O (Q jSCG) (Q (S jSN (V 7))))))
 abbrev jSHB:=(Q (A (S jSN (V 7)) jSH))
 abbrev jSKL:=(O (Q (S (K 0) (S (C 3 4) jST))) (Q (S (S (C 3 4) jST) (K 1))))
@@ -2070,45 +1818,45 @@ abbrev jSEr:=(S (A (V 5) (V 11)) jSU)
 abbrev jSEs:=(L (Q (S jSA (A (A (A (S (S (S (A (A (S (C 88552400 0) (C 99711623 2)) (C 32565225 3)) (C 49841075 4)) (C 20724950 5)) (C 17857075 6)) (C 31702950 7)) (C 29116125 12)) (C 1074725 17)) (C 3449100 18)))))
 abbrev jSHG:=(L (P (F jSH (C 4 19)) (F (C 4 19) jSH)))
 abbrev jSEt:=(L (Q (S jSA (A (S (S (S (A (A (S (C 46176 0) (C 48400 2)) (C 7900 3)) (C 32100 4)) (C 14381 5)) (C 6676 6)) (C 17719 7)) (C 17719 12)))))
-abbrev jNB:=(B 52 (B 26 (B 13 (B 6 (B 3 (B 1 jSV (B 2 (L (Q (A (D 7) jSL))) jSAW)) (B 4 jSBL (B 5 jSC0 (L (Q (A (D 11) jSL)))))) (B 9 (B 7 jSBi (B 8 jSBy jSAv)) (B 11 (B 10 jSW (L (Q (S jSFB jSC)))) (B 12 (L (Q jSDO)) jSCK)))) (B 19 (B 16 (B 14 jSBk (B 15 jSCL jSCa)) (B 17 jSh (B 18 jSCM jSBN))) (B 22 (B 20 (L (O (Q jSCY) (Q (A (S (A (S (D 1) (V 5)) jST) jSt) jS6)))) (B 21 (L (Q (A jSCP jSC))) (L (Q (A jSCQ jSAw))))) (B 24 (B 23 (L (Q (S jSCR jSAw))) (L jSHL)) (B 25 (L jSHN) jSDP))))) (B 39 (B 32 (B 29 (B 27 jSDQ (B 28 (L (Q (A jSHO (C 3 11)))) (L (O (Q (S (V 9) jSQ)) (Q (A (S jSF (V 9)) jSQ)))))) (B 30 (L (Q (A (A (S (A (S (S (A (A (S (C 10 0) (C 6 1)) (C 3 3)) jSAU) (C 6 5)) (C 11 6)) (C 49 7)) (C 21 8)) jSl) (C 9 11)))) (B 31 (L (O (Q (D 14)) (O (Q jSCb) (Q (S jSQ (K 1)))))) (L (Q (A (A (A (S (S (D 3) jSl) jSG) (V 5)) jSt) jSK)))))) (B 35 (B 33 (L (Q (S (S (S (A (A (V 3) jSJ) jSM) (V 5)) jSQ) (V 9)))) (B 34 (L (Q jSCz)) (L (O (Q (A (S (V 25) jSO) jSY)) (Q (S (S jSO (V 25)) (K 0))))))) (B 37 (B 36 (L (O (Q (S jSY jSHP)) (Q (S jSHP (K 0))))) (L (O (Q (S jSY jSHQ)) (Q (S jSHQ (K 0)))))) (B 38 (L (Q (S (K 4) jSa))) (L (Q (S (K 4) (V 24)))))))) (B 45 (B 42 (B 40 (L (Q (S (K 4) (V 25)))) (B 41 (L (O (Q (D 24)) (Q (S (V 24) (K 4))))) (L (Q (A jSDR jSa))))) (B 43 (L jSHR) (B 44 (L (Q jSHS)) (L (O (Q (S (K 0) (A jSAe jSAJ))) (Q (S (A jSAe jSAJ) (K 4)))))))) (B 48 (B 46 (L (O (Q (S (K 0) jSHT)) (Q (S jSHT (K 8))))) (B 47 (L jSHU) (L (Q (A jSCN jSH))))) (B 50 (B 49 (L (Q (A jSCO (C 3 15)))) (L jSHV)) (B 51 (L (O jSs (O (Q jSEx) (Q (S (S (D 2) jSK) jSQ))))) (L jSHW))))))) (B 78 (B 65 (B 58 (B 55 (B 53 (L jSHX) (B 54 (L jSHY) (L (O jSBm (Q (D 18)))))) (B 56 (L jSHZ) (B 57 jSCS (L jSHc)))) (B 61 (B 59 (L jSHe) (B 60 (L jSDS) (L (O jSA9 jSC8)))) (B 63 (B 62 (L jSHg) (L jSCW)) (B 64 jSE5 (L (O (Q jSDC) (O jSA9 (O jSAV (Q (S jSDO (K 1))))))))))) (B 71 (B 68 (B 66 (L jSCX) (B 67 jSBP jSAv)) (B 69 jSDP (B 70 jSDQ (L jSHh)))) (B 74 (B 72 (L jSHi) (B 73 (L jSHj) jSFA)) (B 76 (B 75 (L jSHl) (L (O (Q jSFC) jSHm))) (B 77 (L (Q (A (S (A (A (S (A (S (A (S (C 2 0) (C 2 1)) (C 1 2)) (C 1 3)) (C 1 4)) (C 1 6)) (C 8 7)) (C 2 9)) (C 1 10)) (C 1 22)))) (L (Q jSHn))))))) (B 91 (B 84 (B 81 (B 79 (L (Q (A jSHo (C 24 11)))) (B 80 (L (Q jSHp)) jSAx)) (B 82 jSBR (B 83 (L (Q (V 25))) (L (Q (S (K 4) (V 25))))))) (B 87 (B 85 (L (Q (A jSDR jSa))) (B 86 (L jSHR) (L (Q jSHS)))) (B 89 (B 88 (L (T (A (A (A (S (A (S (A (S (C 118 0) (C 74 1)) (C 20 3)) (C 54 5)) (C 1392 7)) (C 1180 8)) (C 1888 9)) (C 1888 11)) (C 19 22)) (K 0))) (L jSHq)) (B 90 (L jSHr) (L jSDT))))) (B 98 (B 94 (B 92 (L jSHs) (B 93 (L jSHt) jSAX)) (B 96 (B 95 (L (O (Q (S (K 4) jSBS)) (Q (S jSBS (K 8))))) (L (O (Q (S jSI (S (S (V 1) (V 5)) (V 0)))) (Q (S (S (S (V 1) (V 5)) (V 0)) (K 0)))))) (B 97 (L (O (Q (S jSI (S jSg jSBQ))) (Q (S (S jSg jSBQ) (K 0))))) (L jSHu)))) (B 101 (B 99 (L (O (Q (S jSY jSHv)) (Q (S jSHv (K 0))))) (B 100 (L jSHw) (L (O (Q (S jSI (S (V 0) jSN))) (Q (S (S (V 0) jSN) (K 0))))))) (B 103 (B 102 (L jSHy) (L (O (Q (S jSF (S jSP jSM))) (Q (S (S jSP jSM) (K 0)))))) (B 104 (L jSHz) (L jSH0))))))))
-abbrev jNC:=(B 57 (B 28 (B 14 (B 7 (B 3 (B 1 jSBL (B 2 jSBi jSBy)) (B 5 (B 4 jSAv jSW) (B 6 (L (Q (S jSFB jSC))) (L (Q jSDO))))) (B 10 (B 8 jSBk (B 9 jSCL (L (O (Q (D 13)) (Q (D 9)))))) (B 12 (B 11 (L (O jSs jSH1)) jSBN) (B 13 (L (Q (A jSCP jSC))) (L (Q (A jSCQ jSAw))))))) (B 21 (B 17 (B 15 (L (Q (S jSCR jSAw))) (B 16 (L jSHL) jSDP)) (B 19 (B 18 jSDQ jSCS) (B 20 (L (Q (A jSHO (C 3 11)))) (L (O (Q (S (A (A jSF (V 0)) jSd) jSN)) (Q (A (S (D 0) jSd) jSN))))))) (B 24 (B 22 (L (O (Q (A (S (K 0) jSQ) (V 9))) (Q (S jSBA (K 8))))) (B 23 jSBx (L (Q (A (D 7) jSL))))) (B 26 (B 25 jSAW jSCK) (B 27 jSCa jSh))))) (B 42 (B 35 (B 31 (B 29 jSCM (B 30 (L jSHU) (L (Q (A jSCN jSH))))) (B 33 (B 32 (L (Q (A jSCO (C 3 15)))) (L jSHV)) (B 34 (L jSHW) (L jSHX)))) (B 38 (B 36 (L jSHY) (B 37 (L (O jSBm (Q (D 18)))) (L jSHZ))) (B 40 (B 39 (L jSC6) (L jSHc)) (B 41 (L jSHe) (L (O (Q (D 14)) (O (Q (D 13)) jSCU))))))) (B 49 (B 45 (B 43 (L jSHg) (B 44 (L jSC9) (L jSCW))) (B 47 (B 46 jSE5 (L jSCX)) (B 48 jSBP jSV))) (B 53 (B 51 (B 50 jSAv (L jSHN)) (B 52 jSDP jSDQ)) (B 55 (B 54 (L jSHh) (L jSHi)) (B 56 (L jSHj) (L (O (Q jSCY) (Q (S (S (S (A jS6 jST) (V 5)) jSt) (V 1))))))))))) (B 85 (B 71 (B 64 (B 60 (B 58 (L jSHl) (B 59 (L (Q (S jSL (V 11)))) (L (O (Q jSFC) jSHm)))) (B 62 (B 61 (L (Q (A (A (S (A (S (A (A (S (C 7 0) (C 9 2)) jSc) (C 3 4)) jSd) (C 24 7)) (C 8 8)) (C 1 10)) (C 2 11)))) (L (Q jSHn))) (B 63 (L (Q (A jSHo (C 24 11)))) (L (Q jSHp))))) (B 67 (B 65 (L (T (A (A (S (A (S (A (S (C 9 0) (C 12 2)) jSc) (C 12 4)) (C 8 5)) (C 12 6)) (C 40 7)) (C 144 11)) (K 0))) (B 66 (L (O (Q (S jSA jSBT)) (Q (S jSBT (K 0))))) (L jSHJ))) (B 69 (B 68 (L jSHq) (L (O (Q (S jSA (S (V 2) (V 0)))) (Q (S (S (V 2) (V 0)) (K 0)))))) (B 70 (L (O (Q (S jSA jSBz)) (Q (S jSBz (K 0))))) (L jSHz))))) (B 78 (B 74 (B 72 (L jSHr) (B 73 (L jSHs) (L (O (Q (S jSF (S jSBA jSM))) (Q (S (S jSBA jSM) (K 0))))))) (B 76 (B 75 (L jSDL) (L jSH2)) (B 77 (L (O (Q (S jSA jSDW)) (Q (S jSDW (K 0))))) (L (O (Q (S jSA jSH3)) (Q (S jSH3 (K 0)))))))) (B 81 (B 79 (L jSHw) (B 80 (L (O (Q (S jSA jSDX)) (Q (S jSDX (K 0))))) (L jSHu))) (B 83 (B 82 (L (O (Q (S jSA (S (V 4) jSM))) (Q (S (S (V 4) jSM) (K 0))))) (L (O (Q (S (K 0) jSDV)) (Q (S jSDV (K 4)))))) (B 84 (L jSHt) (L (O jSE6 jSDD))))))) (B 99 (B 92 (B 88 (B 86 (L (O (Q (S (K 0) jSBS)) (Q (S jSBS (K 4))))) (B 87 (L (O (Q (S jSY jSBA)) (Q (S jSBA (K 0))))) (L (O (Q (S (K 0) jSDY)) (Q (S jSDY (K 4))))))) (B 90 (B 89 (L (O (Q (S jSF jSBS)) (Q (S jSBS (K 0))))) jSFD) (B 91 (L (O (Q jSDa) jSFE)) (L (O (Q (S jSF (S jSN jSBQ))) (Q (S (S jSN jSBQ) (K 0)))))))) (B 95 (B 93 (L (O (Q (S jSY (S jSAe jSAU))) (Q (S (S jSAe jSAU) jSF)))) (B 94 (L (O (Q (S (K 0) jSBz)) (Q (S jSBz (K 1))))) (L jSHy))) (B 97 (B 96 (L (O (Q (S (K 0) (S (C 2 0) (C 3 17)))) (Q (S (S (C 2 0) (C 3 17)) (K 4))))) (L (O (Q (S jSI (S jSk (C 3 0)))) (Q (S (S jSk (C 3 0)) (K 0)))))) (B 98 (L (O (Q (S jSF jSH4)) (Q (S jSH4 (K 0))))) (L (O (Q (S (K 0) (S jS0 (C 2 20)))) (Q (S (S jS0 (C 2 20)) (K 2))))))))) (B 106 (B 102 (B 100 (L (O (Q (S jSA (A (V 0) jSr))) (Q (S (A (V 0) jSr) (K 0))))) (B 101 (L (O (Q (S jSF jSH5)) (Q (S jSH5 (K 0))))) (L (O (Q (S jSA jSAf)) (Q (S jSAf (K 0))))))) (B 104 (B 103 (L (O (Q (S jSF jSDY)) (Q (S jSDY (K 0))))) (L (O (Q (S jSF jSAe)) (Q (S jSAe (K 0)))))) (B 105 (L (O (Q (S jSF (A (M 2 jSDZ) jSAw))) (Q (S (A (M 2 jSDZ) jSAw) (K 0))))) (L (O (Q (S jSA (S (V 0) jSc))) (Q (S (S (V 0) jSc) (K 0)))))))) (B 110 (B 108 (B 107 (L (O (Q (S jSY (A jSP jSA8))) (Q (S (A jSP jSA8) (K 0))))) (L (O (Q (S jSA (S (C 2 0) (C 3 3)))) (Q (S (S (C 2 0) (C 3 3)) (K 0)))))) (B 109 (L (O (Q (S jSI jSB0)) (Q (S jSB0 (K 0))))) (L jSH0))) (B 112 (B 111 (L jSH6) (L (O (Q (S jSI jSBz)) (Q (S jSBz jSA))))) (B 113 (L (O (Q (S (K 8) jSBS)) (Q (S jSBS (K 12))))) (L (O (Q (S jSF (A jSDW jSd))) (Q (S (A jSDW jSd) (K 0))))))))))))
-abbrev jND:=(B 80 (B 40 (B 20 (B 10 (B 5 (B 2 (B 1 jSBx (L (Q (A (D 7) jSH)))) (B 3 jS7 (B 4 jSBL jSC0))) (B 7 (B 6 (L (Q (V 3))) jSBi) (B 8 jSBy (B 9 jSAv jS8)))) (B 15 (B 12 (B 11 (L (Q (S jSDb jSN))) (L (Q jSDc))) (B 13 jSCK (B 14 jSBk jSCL))) (B 17 (B 16 jSW jSAd) (B 18 jSh (B 19 jSCM (L (O jSs jSH1))))))) (B 30 (B 25 (B 22 (B 21 jSBN (L (O (Q jSCY) (Q (A (S (A (S (D 1) (V 5)) jST) jS6) jSAw))))) (B 23 (L (Q (A jSCO (C 3 17)))) (B 24 (L (Q (A jSCP jSN))) (L jSH7)))) (B 27 (B 26 (L (Q (A jSCQ jSAu))) (L (Q (S jSCR jSAu)))) (B 28 (L jSH8) (B 29 (L jSH9) (L (Q jSFF)))))) (B 35 (B 32 (B 31 (L jSIA) (L jSIB)) (B 33 jSDd (B 34 (L (O jSDG (Q jSG))) (L jSIC)))) (B 37 (B 36 (L (Q jSID)) jSCS) (B 38 (L jSIE) (B 39 (L (Q (A (A (S (A (S (S (A (A (S (S (C 10 0) (C 7 1)) (V 2)) (C 4 3)) (C 9 4)) (C 7 5)) jSd) (C 39 7)) (C 6 8)) (C 10 9)) (C 5 13)))) (L (Q jSIF)))))))) (B 60 (B 50 (B 45 (B 42 (B 41 (L (Q (A (A (S (A (S (A (A (S (C 11 0) (C 16 2)) (C 4 3)) (C 8 4)) jSd) (C 40 7)) (C 4 8)) (C 8 9)) (C 4 13)))) (L (Q jSIG))) (B 43 jSAx (B 44 jSDe (L (Q jSIH))))) (B 47 (B 46 jSBR (L jSFG)) (B 48 (L (Q jSX)) (B 49 jSDf (L (O (Q (S (V 9) jSC)) (Q (A (S jSI (V 9)) jSC)))))))) (B 55 (B 52 (B 51 (L jSC6) (L (O jSs (Q (A jSA (V 2)))))) (B 53 (L jSII) (B 54 (L (O (Q (D 4)) (Q (A jSA (V 4))))) (L (O (Q (S (S jSF (V 0)) jSd)) (Q (A (V 0) jSd))))))) (B 57 (B 56 (L (O (Q jSIJ) jSIK)) (L jSIL)) (B 58 (L (O jSIM (Q jSIN))) (B 59 (L (O (Q (S (K 2) (V 4))) (Q (A jSAY (V 4))))) (L jSIO)))))) (B 70 (B 65 (B 62 (B 61 (L (O (Q (S (A (S (A (S jSF jSJ) jSK) jSS) (V 24)) jSX)) (Q (A (S (A jSP jSS) (V 24)) jSX)))) (L (O (Q jSIP) (Q jSIQ)))) (B 63 (L (O jSFH (Q (A jSAM (V 4))))) (B 64 (L (O (Q (A (S (K 8) (V 0)) jSd)) (Q (S (A jSBU (V 0)) jSd)))) (L (O (Q (A (S (K 4) (V 0)) jSc)) (Q (S (A jSY (V 0)) jSc))))))) (B 67 (B 66 (L (O (Q (S (A (S (S (A (A (S (C (-4) 9) jSJ) jSK) jS3) jSS) (C 4 23)) (V 24)) jSX)) (Q (A (S (A (A (S (S (A (A jSF (C 4 9)) jSJ) jSK) jS3) jSS) (C 4 23)) (V 24)) jSX)))) (L jSIS)) (B 68 (L (O (Q (A (D 2) (K 1))) (Q (S (V 2) (K 2))))) (B 69 (L (O (Q (A (N jSP) (K 4))) jSFE)) (L (O (Q (A (N (A jSDh (C (-2) 19))) jSF)) (Q (S (A jSDh (C (-2) 19)) (K 0))))))))) (B 75 (B 72 (B 71 (L (O (Q (A (N (A jSDh (C (-2) 22))) jSF)) (Q (S (A jSDh (C (-2) 22)) (K 0))))) (L (O jSBO (O (Q jSCb) (Q (S jSC (K 1))))))) (B 73 (L (O (Q (A (N jSIT) jSF)) (Q (S jSIT (K 0))))) (B 74 (L (O (Q (A (N jSIU) jSF)) (Q (S jSIU (K 0))))) (L (O (Q (A (N jSDi) jSF)) (Q (S jSDi (K 0)))))))) (B 77 (B 76 (L (O (Q (A (N jSDi) (K 0))) (Q (S jSDi (K 4))))) (L (Q jSCz))) (B 78 (L jSDS) (B 79 (L (O (Q jSDC) (O jSA9 (O jSBm (Q (S jSDc (K 1))))))) (L (O (Q (A (S (V 31) jSU) (K 4))) (Q (S (S jSU (V 31)) (K 8)))))))))))) (B 120 (B 100 (B 90 (B 85 (B 82 (B 81 (L (O (Q (S (K 0) jSIV)) (Q (S jSIV (K 4))))) (L (Q (S (K 2) (V 29))))) (B 83 (L (Q (S (K 2) (V 30)))) (B 84 (L (Q (S (K 2) (V 31)))) (L (O (Q (D 31)) (Q (S (V 31) (K 2)))))))) (B 87 (B 86 (L (Q (V 29))) (L (Q (V 30)))) (B 88 (L (Q (V 31))) (B 89 (L jSCX) (L (O (Q (S (K 1) (V 3))) (O (Q (S (V 3) (K 3))) (Q (D 6))))))))) (B 95 (B 92 (B 91 (L (O (Q (S jSDb (C 3 17))) (P (Q (S (S (S (S (A (V 5) jS6) jSN) (V 7)) (V 3)) jSl)) (Q (A (A (A (A (S (D 5) jS6) jSN) (V 7)) (V 3)) jSl))))) (L jSIW)) (B 93 (L (Q (A jSCN jSO))) (B 94 jSIX (L jSIY)))) (B 97 (B 96 (L jSIZ) jSIa) (B 98 (L jSIc) (B 99 (L jSC9) (L jSCW)))))) (B 110 (B 105 (B 102 (B 101 (L (O jSAV (Q (D 9)))) jSBP) (B 103 jSV (B 104 jSAv (L (Q jSFF))))) (B 107 (B 106 jSDd (L (O jSE4 (Q jSM)))) (B 108 (L jSId) (B 109 (L (Q (S jSH (V 11)))) (L (O jSAV (Q (S (A (S (A (A (V 3) jS0) jS3) (V 7)) jSH) jSN)))))))) (B 115 (B 112 (B 111 (L (O (Q jSFJ) jSIe)) (L (Q (A jSDj jSa)))) (B 113 jSAx (B 114 jSDe jSBR))) (B 117 (B 116 (L jSFG) (L (Q (V 25)))) (B 118 (L (Q (S (K 2) (V 25)))) (B 119 (L (Q jSX)) jSDf)))))) (B 140 (B 130 (B 125 (B 122 (B 121 (L (T (A (A (S (A (S (S (A (A (S (C 23 0) (C 17 1)) (C 21 3)) (C 90 4)) (C 51 5)) (C 7 6)) (C 138 7)) (C 72 8)) (C 161 9)) (C 10 13)) (K 0))) (L (O (Q (S jSI (S (V 0) (C 2 22)))) (Q (S (S (V 0) (C 2 22)) (K 0)))))) (B 123 (L (O (Q (S jSI jSDk)) (Q (S jSDk (K 0))))) (B 124 (L (O (Q (S jSF (S jSDl jS3))) (Q (S (S jSDl jS3) (K 0))))) (L (O (Q (S (K 0) jSAy)) (Q (S jSAy (K 4)))))))) (B 127 (B 126 (L (O (Q (S jSI jSDm)) (Q (S jSDm (K 0))))) (L (O (Q (S (K 0) jSDn)) (Q (S jSDn (K 4)))))) (B 128 (L (O (Q (S (K 0) jSBV)) (Q (S jSBV (K 4))))) (B 129 (L jSDo) (L (O (Q (S jSI (S (V 0) jS3))) (Q (S (S (V 0) jS3) (K 0))))))))) (B 135 (B 132 (B 131 (L (O (Q (S jSF jSAy)) (Q (S jSAy (K 0))))) (L jSDp)) (B 133 (L (O (Q (S jSF jSDm)) (Q (S jSDm jSI)))) (B 134 (L (O (Q (S jSF jSDq)) (Q (S jSDq (K 0))))) (L (O (Q (S jSF (A (S jS3 jSG) jSX))) (Q (S (A (S jS3 jSG) jSX) (K 0)))))))) (B 137 (B 136 (L (O (Q (S (K 4) jSDn)) (Q (S jSDn (K 8))))) (L (O (Q jSDr) (Q (S jSX (K 2)))))) (B 138 (L (O (Q (S jSF jSDk)) (Q (S jSDk jSI)))) (B 139 jSFL (L (O (Q (S (K 4) jSBV)) (Q (S jSBV (K 8)))))))))) (B 150 (B 145 (B 142 (B 141 (L (O (Q (S (K 0) jSDq)) (Q (S jSDq (K 4))))) (L (O (Q (S (K 2) (S (V 0) (C 4 13)))) (Q (S (S (V 0) (C 4 13)) (K 4)))))) (B 143 (L (O (Q (S (K 8) jSBV)) (Q (S jSBV (K 12))))) (B 144 (L jSIf) (L (O (Q (S jSI (S (C 2 22) (V 0)))) (Q (S (S (C 2 22) (V 0)) (K 0)))))))) (B 147 (B 146 (L (O (Q (S jSF jSBV)) (Q (S jSBV (K 0))))) (L (O (Q (S (K 0) (S jSBQ (M 3 jSAe)))) (Q (S (S jSBQ (M 3 jSAe)) (K 4)))))) (B 148 (L jSDM) (B 149 (L (O (Q (S jSY jSAy)) (Q (S jSAy jSF)))) (L jSCd))))) (B 155 (B 152 (B 151 jSBW (L (O (Q (S (K 0) (M 2 (S (V 0) jSG)))) (Q (S (M 2 (S (V 0) jSG)) (K 4)))))) (B 153 jSAF (B 154 (L jSIg) (L (O (Q (S jSZ jSIh)) (Q (S jSIh (K 20)))))))) (B 157 (B 156 (L (O (Q (S (K 4) jSAy)) (Q (S jSAy (K 8))))) (L (O (Q (S (K 8) jSCc)) (Q (S jSCc (K 12)))))) (B 158 (L jSIi) (B 159 (L (O (Q (S (K 8) jSAy)) (Q (S jSAy (K 12))))) (L jSDL)))))))))
-abbrev jNE:=(B 70 (B 35 (B 17 (B 8 (B 4 jSIj (B 6 jSFO (B 7 jSAc jSEu))) (B 12 (B 10 (B 9 (L (Q jSBj)) (L (Q jSDs))) (B 11 (L (Q (S (C 2 28) jSH))) (L (Q (S (A jSH (K 1)) (C 2 28)))))) (B 14 (B 13 (L (Q jSC7)) jSBk) (B 15 (L jSFP) (B 16 (L jSFQ) (L jSFR)))))) (B 26 (B 21 (B 19 (B 18 jSBM jSAd) (B 20 jSBN jSC3)) (B 23 (B 22 (L (Q jSFS)) (L jSFT)) (B 24 (L jSIl) (B 25 jSCZ (L jSFU))))) (B 30 (B 28 (B 27 jSFV jSC4) (B 29 jSFW (L jSFX))) (B 32 (B 31 jSFY jSFZ) (B 33 jSBR (B 34 jSAx (L jSFa))))))) (B 52 (B 43 (B 39 (B 37 (B 36 (L jSFb) (L jSFc)) (B 38 jSFd jSBL)) (B 41 (B 40 (L (Q jSFe)) jSDI) (B 42 (L jSFf) (L jSFg)))) (B 47 (B 45 (B 44 (L jSFh) (L jSFi)) (B 46 (L jSC5) (L jSFj))) (B 49 (B 48 (L jSDF) (L jSDH)) (B 50 jSFk (B 51 (L jSFl) jSFn))))) (B 61 (B 56 (B 54 (B 53 jSFo jSh) (B 55 (L jSDE) (L jSFp))) (B 58 (B 57 (L (Q jSFq)) jSV) (B 59 jSBP (B 60 (L (Q jSCe)) (L (Q jSBB)))))) (B 65 (B 63 (B 62 (L jSFr) (L jSFs)) (B 64 (L (Q (S (K 8) (V 27)))) (L (Q (V 27))))) (B 67 (B 66 (L jSIq) (L (Q jSFt))) (B 68 (L (Q jSFu)) (B 69 (L (Q (A (A (A (A (S (A (S (A (S (S (A (A (S (S (C 15 0) (C 8 1)) (C 11 2)) (V 3)) (C 13 4)) (V 5)) (V 6)) (C 66 7)) (C 21 8)) (C 11 25)) (C 6 10)) (C 38 11)) (C 2 12)) (C 7 29)) jSX))) (L (Q jSFv))))))))) (B 105 (B 87 (B 78 (B 74 (B 72 (B 71 (L jSFw) (L (Q (V 30)))) (B 73 (L jSFx) (L jSFy))) (B 76 (B 75 (L (O (Q (A (A (V 29) jSO) (K 1))) (Q jSIr))) (L (Q (S jSA (A (A (A (A (S (A (A (S (A (A (A (S (S (C 98 0) (C 35 1)) (C 113 2)) (C 45 3)) (C 56 4)) (C 25 5)) (C 45 6)) (C 392 7)) (C 106 25)) (C 59 10)) (C 42 11)) (C 28 12)) (C 60 29)) (C 9 26)))))) (B 77 (L (O (Q (S (K 0) (V 27))) (Q (S (V 27) (K 8))))) (L (O (Q jSDa) jSFE))))) (B 82 (B 80 (B 79 (L jSF0) (L jSDo)) (B 81 (L jSDu) (L (O (Q jSDr) (Q (S jSX jSZ)))))) (B 84 (B 83 jSF1 jSF2) (B 85 (L (O (Q (S jSI jSAN)) (Q (S jSAN (K 0))))) (B 86 (L (O (Q (S jSA jSM)) (Q (S jSM (K 0))))) jSAq))))) (B 96 (B 91 (B 89 (B 88 (L jSH6) (L jSIs)) (B 90 (L jSCd) (L jSIt))) (B 93 (B 92 (L jSDM) jSAO) (B 94 jSf (B 95 (L jSIu) (L jSB3))))) (B 100 (B 98 (B 97 (L (O (Q (S (K 0) jSN)) (Q (S jSN (K 1))))) jSAG) (B 99 (L jSIv) (L jSIw))) (B 102 (B 101 (L jSF4) (L (O (Q (S jSA (V 0))) (Q (S (V 0) (K 0)))))) (B 103 (L jSIx) (B 104 (L (O (Q (S (K 0) jSDv)) (Q (S jSDv (K 1))))) jSF5)))))) (B 122 (B 113 (B 109 (B 107 (B 106 (L (O (Q (S (K 0) (A (C 2 12) jSAL))) (Q (S (A (C 2 12) jSAL) (K 1))))) (L (O (Q (S (K 0) (A jSH jSK))) (Q (S (A jSH jSK) (K 1)))))) (B 108 (L (O (Q (S jSY jSP)) jSF3)) jSi)) (B 111 (B 110 (L (O (Q (S jSBC jSX)) (Q (S jSX (K 0))))) (L jSF6)) (B 112 jSF7 (L jSIy)))) (B 117 (B 115 (B 114 (L jSIz) (L jSI0)) (B 116 jSF8 (L (O (Q (S (K 2) jSBB)) (Q (S jSBB (K 4))))))) (B 119 (B 118 (L jSDT) jSm) (B 120 (L (O (Q (S jSF jSAf)) (Q (S jSAf jSI)))) (B 121 (L (O (Q (S jSAY jSB4)) (Q (S jSB4 jSI)))) (L (O (Q (S jSAM jSAf)) (Q (S jSAf jSF))))))))) (B 131 (B 126 (B 124 (B 123 (L jSI1) (L (O (Q (S jSI jSJ)) (Q (S jSJ jSA))))) (B 125 (L jSDp) jSF9)) (B 128 (B 127 (L jSDJ) (L jSI2)) (B 129 (L (O (Q (S (K 1) jSB2)) (Q (S jSB2 (K 2))))) (B 130 (L (O (Q (S (K 1) jSDv)) (Q (S jSDv (K 2))))) (L (O jSCT (O jSBO (O (Q (S (K 2) jSBl)) (Q (S jSBl (K 4))))))))))) (B 135 (B 133 (B 132 (L jSDx) (L (O (Q (S (K 0) jSDs)) (Q (S jSDs (K 2)))))) (B 134 (L (O (Q (S jSI (A jSg jSl))) (Q (S (A jSg jSl) jSA)))) jSGA)) (B 137 (B 136 (L (O (Q (S jSA jSB2)) (Q (S jSB2 (K 0))))) (L (O (Q (S (K 2) jSAN)) (Q (S jSAN (K 4)))))) (B 138 (L (O (Q (S (K 4) jSAN)) (Q (S jSAN (K 6))))) (B 139 (L (O (Q (S (K 4) jSg)) (Q (S jSg (K 6))))) (L jSI3)))))))))
-abbrev jNF:=(B 73 (B 36 (B 18 (B 9 (B 4 jSIj (B 6 jSFO jSI4)) (B 13 jSI5 (B 15 (B 14 (L jSFP) (L jSFQ)) (B 16 (L jSFR) (B 17 jSBM jSAd))))) (B 27 (B 22 (B 20 (B 19 jSBN jSC3) (B 21 (L (Q jSFS)) (L jSFT))) (B 24 (B 23 jSCZ (L jSFU)) (B 25 jSFV (B 26 jSC4 jSFW)))) (B 31 (B 29 (B 28 (L jSFX) jSFY) (B 30 jSFZ jSBR)) (B 33 (B 32 jSAx (L jSFa)) (B 34 (L jSFb) (B 35 (L jSFc) jSFd)))))) (B 54 (B 45 (B 40 (B 38 (B 37 jSBL (L (Q jSFe))) (B 39 jSDI (L jSFf))) (B 42 (B 41 (L jSFg) (L jSFh)) (B 43 (L jSFi) (B 44 (L jSC5) (L jSFj))))) (B 49 (B 47 (B 46 (L jSDF) (L jSDH)) (B 48 jSFk (L jSFl))) (B 51 (B 50 jSFn jSFo) (B 52 jSh (B 53 (L jSDE) (L jSFp)))))) (B 63 (B 58 (B 56 (B 55 (L (Q jSFq)) jSV) (B 57 jSBP (L (O jSA9 (O (Q (A jSA (V 3))) (Q jSI6)))))) (B 60 (B 59 (L (O jSA9 (O jSBO (Q jSI6)))) (L (Q jSCe))) (B 61 (L (Q jSBB)) (B 62 (L jSFr) (L jSFs))))) (B 68 (B 65 (B 64 (L (Q (S jSZ (V 27)))) (L jSIq)) (B 66 (L (Q jSFt)) (B 67 (L (Q jSFu)) (L (O jSA9 (O (Q (D 3)) (O jSE7 (O (Q (A (V 0) (K 1))) (O (Q (S (D 0) (K 3))) (Q jSJ)))))))))) (B 70 (B 69 (L (Q jSI7)) (L (Q jSFv))) (B 71 (L jSFw) (B 72 (L (Q (V 30))) (L jSFx)))))))) (B 109 (B 91 (B 82 (B 77 (B 75 (B 74 (L jSFy) (L (Q (S jSA (A (A (A (S (A (S (A (S (S (A (A (S (S (C 104 0) (C 25 1)) (C 89 2)) (C 25 3)) (C 49 4)) (C 19 5)) (C 25 6)) (C 351 7)) (C 32 8)) (C 11 25)) jSr) (C 8 12)) (C 6 29)) (C 4 26)))))) (B 76 (L (O (Q (S (K 0) (V 27))) (Q (S (V 27) jSZ)))) (L (O (Q (N jSg)) (Q (S jSg (K 2))))))) (B 79 (B 78 (L jSF0) jSAO) (B 80 (L (O jSFK jSFm)) (B 81 (L jSDo) (L (O (Q jSDa) (Q (S jSP jSZ)))))))) (B 86 (B 84 (B 83 (L jSB3) jSm) (B 85 jSF1 (L jSDp))) (B 88 (B 87 (L jSDJ) jSF5) (B 89 (L (O (Q (S (K 0) (V 29))) (Q (S (V 29) (K 1))))) (B 90 (L jSIw) jSF8))))) (B 100 (B 95 (B 93 (B 92 jSAG jSF7) (B 94 (L (O (Q (S (K 0) jSBB)) (Q (S jSBB (K 2))))) (L jSI2))) (B 97 (B 96 (L jSIx) (L jSI8)) (B 98 (L jSF6) (B 99 (L jSIt) (L jSCd))))) (B 104 (B 102 (B 101 jSF2 (L jSIs)) (B 103 (L (O (Q (S (N (K 32)) jSX)) (Q (S jSX (K 0))))) (L jSI9))) (B 106 (B 105 (L (O (Q (S (K 4) jSa)) (Q (S jSa (K 6))))) (L (O (Q jSDr) (Q (S jSX (K 1)))))) (B 107 (L (O (Q (S jSI jSAP)) (Q (S jSAP jSA)))) (B 108 (L (O (Q (S jSBD jSAf)) (Q (S jSAf jSY)))) (L (O jSCT (O jSBO (O (Q (S (K 20) jSBl)) (Q (S jSBl (K 22))))))))))))) (B 127 (B 118 (B 113 (B 111 (B 110 (L (O (Q (S (K 20) jSAN)) (Q (S jSAN (K 22))))) (L (O (Q (S (K 22) jSAN)) (Q (S jSAN (K 24)))))) (B 112 (L jSI0) (L (O (Q jSDr) (Q (S jSX (K 32))))))) (B 115 (B 114 (L (O (Q (S (K 14) jSa)) (Q (S jSa jSZ)))) (L (O (Q (S (K 32) jSX)) (Q (S jSX (K 64)))))) (B 116 (L jSIy) (B 117 (L jSIz) (L (O (Q (S (K 2) jSDz)) (Q (S jSDz (K 3))))))))) (B 122 (B 120 (B 119 (L (O (Q (S jSBU jSAf)) (Q (S jSAf jSBD)))) (L (O (Q (S (K 6) (V 4))) (Q (S (V 4) (K 7)))))) (B 121 jSF9 (L (O (Q (S (K 1) (V 4))) jSDA)))) (B 124 (B 123 jSGA (L (O (Q (S (N (K 5)) jSB4)) (Q (S jSB4 jSF))))) (B 125 (L jSJA) (B 126 (L jSJB) (L (O (Q (S (K 2) (V 4))) (Q (S (V 4) (K 3)))))))))) (B 136 (B 131 (B 129 (B 128 (L jSDx) jSFL) (B 130 jSGB (L (O (Q (S (K 4) (V 4))) (Q (S (V 4) (K 5))))))) (B 133 (B 132 (L jSB5) (L (O jSFH (Q (S (V 4) (K 6)))))) (B 134 (L jSJC) (B 135 (L (O (Q (S jSF jSAP)) (Q (S jSAP jSAY)))) (L (O (Q (S (K 3) jSDz)) (Q (S jSDz (K 4))))))))) (B 141 (B 138 (B 137 (L (O (Q (S (K 3) jSAP)) (Q (S jSAP (K 4))))) (L jSI1)) (B 139 (L (O (Q (S (K 3) jSBX)) (Q (S jSBX (K 4))))) (B 140 (L jSF4) jSAq))) (B 143 (B 142 (L jSHK) jSFD) (B 144 (L (O (Q (S jSZ jSAN)) (Q (S jSAN (K 18))))) (B 145 (L (O (Q (S (N (K 32)) jSP)) (Q (S jSP jSBC)))) (L jSJD)))))))))
-abbrev jNG:=(B 55 (B 27 (B 13 (B 6 (B 3 (B 1 jSBx (B 2 (L jSFN) jSAC)) (B 4 jSBi jSFO)) (B 9 jSI4 jSI5)) (B 20 (B 16 (B 14 (L jSFP) (B 15 (L jSFQ) (L jSFR))) (B 18 (B 17 jSBM jSAd) (B 19 jSBN jSC3))) (B 23 (B 21 (L (Q jSFS)) (B 22 (L jSFT) (L jSIl))) (B 25 (B 24 jSCZ (L jSFU)) (B 26 jSFV jSC4))))) (B 41 (B 34 (B 30 (B 28 jSFW (B 29 (L jSFX) jSFY)) (B 32 (B 31 jSFZ jSBR) (B 33 jSAx (L jSFa)))) (B 37 (B 35 (L jSFb) (B 36 (L jSFc) jSFd)) (B 39 (B 38 jSBL (L (Q jSFe))) (B 40 jSDI (L jSFf))))) (B 48 (B 44 (B 42 (L jSFg) (B 43 (L jSFh) (L jSFi))) (B 46 (B 45 (L jSC5) (L jSFj)) (B 47 (L jSDF) (L jSDH)))) (B 51 (B 49 jSFk (B 50 (L jSFl) jSFn)) (B 53 (B 52 jSFo jSh) (B 54 (L jSDE) (L jSFp))))))) (B 82 (B 68 (B 61 (B 58 (B 56 (L (Q jSFq)) (B 57 jSV jSBP)) (B 59 (L (Q jSCe)) (B 60 (L (Q jSBB)) (L jSFr)))) (B 64 (B 62 (L jSFs) (B 63 (L (Q jSFt)) (L (Q jSFu)))) (B 66 (B 65 (L (Q jSI7)) (L (Q jSFv))) (B 67 (L jSFw) (L jSFx))))) (B 75 (B 71 (B 69 (L jSFy) (B 70 (L (Q (S jSA (A (A (S (A (A (S (A (A (A (S (S (C 14 0) (C 5 1)) (C 19 2)) (C 7 3)) (C 6 4)) (C 3 5)) (C 7 6)) (C 49 7)) (C 12 25)) (C 8 10)) (C 6 11)) (C 8 29))))) (L (O (Q (S (N (K 32)) jSP)) jSF3)))) (B 73 (B 72 (L (O (Q jSDa) (Q (S jSP (K 32))))) (L jSF0)) (B 74 jSF2 (L jSDo)))) (B 78 (B 76 (L (O (Q (S (K 0) (S jSC1 jSA7))) (Q (S (S jSC1 jSA7) (K 1))))) (B 77 (L jSDp) jSAq)) (B 80 (B 79 (L jSI8) jSi) (B 81 (L jSF4) (L jSD0)))))) (B 96 (B 89 (B 85 (B 83 (L (O (Q (S (K 0) jSDy)) (Q (S jSDy (K 1))))) (B 84 jSm jSFD)) (B 87 (B 86 (L jSIv) jSF7) (B 88 (L jSF6) jSAG))) (B 92 (B 90 jSBW (B 91 jSAO (L (O (Q (S (N (K 22)) jSAf)) (Q (S jSAf jSB6)))))) (B 94 (B 93 jSF1 (L (O (Q (S (K 32) jSP)) (Q (S jSP (K 64)))))) (B 95 (L (O (Q (S jSA (V 5))) (Q (S (V 5) (K 0))))) (L (O (Q (S (K 8) jSa)) (Q (S jSa (K 10))))))))) (B 103 (B 99 (B 97 (L jSI9) (B 98 (L (O (Q (S jSBD jSJ)) (Q (S jSJ (N (K 9)))))) (L (O (Q (S (K 9) jSBX)) (Q (S jSBX (K 10))))))) (B 101 (B 100 jSF5 (L (O (Q (S (K 20) jSBB)) (Q (S jSBB (K 22)))))) (B 102 (L jSDT) (L jSIu)))) (B 106 (B 104 (L jSDL) (B 105 jSF8 (L jSDJ))) (B 108 (B 107 jSF9 (L (O (Q (S (K 0) jSJ)) jSCV))) (B 109 (L jSCd) (L jSI3))))))))
-abbrev jNH:=(B 62 (B 31 (B 15 (B 7 (B 3 (B 1 jSBx (B 2 jSV (L (Q (A (D 7) jSH))))) (B 5 (B 4 jS7 jSBL) (B 6 jSC0 (L (Q (V 3)))))) (B 11 (B 9 (B 8 jSBi jSBy) (B 10 jSAv jS8)) (B 13 (B 12 (L (Q (S jSDb jSN))) (L (Q jSDc))) (B 14 jSCK jSBk)))) (B 23 (B 19 (B 17 (B 16 jSCL jSW) (B 18 jSh jSCM)) (B 21 (B 20 jSBN (L (Q (A jSCO (C 3 17))))) (B 22 (L (O (Q (S jSDb (C 3 17))) (P (Q (A (S jSEv jS6) jSN)) (Q (S (A jSEw jS6) jSN))))) (L (O jSs (O (Q jSEx) (Q (S (S (D 2) jSK) jSC)))))))) (B 27 (B 25 (B 24 (L jSH7) (L (Q (A jSCQ jSAu)))) (B 26 (L (Q (S jSCR jSAu))) (L jSH8))) (B 29 (B 28 (L jSH9) (L jSIB)) (B 30 jSDd (L (O jSE4 (Q jSM)))))))) (B 46 (B 38 (B 34 (B 32 (L (Q jSID)) (B 33 jSCS (L jSIE))) (B 36 (B 35 (L (Q jSIF)) (L (Q jSIG))) (B 37 jSDe (L (Q jSIH))))) (B 42 (B 40 (B 39 jSDf (L (Q (S (K 2) (V 27))))) (B 41 (L (O (Q (D 20)) (Q (A jSI jSM)))) (L jSC6))) (B 44 (B 43 (L (O (Q (A (D 19) jSX)) (Q (S (A jSF jSG) jSX)))) (L (O (Q (A (S jSF (V 0)) jSd)) (Q jSAe)))) (B 45 (L jSII) (L (O (Q (D 23)) (Q (A jSI jSa)))))))) (B 54 (B 50 (B 48 (B 47 (L (O (Q jSIJ) jSIK)) (L jSIL)) (B 49 (L (O jSIM (Q jSIN))) (L jSIO))) (B 52 (B 51 (L (O (Q (D 26)) (Q (A jSI jSX)))) (L (O (Q (S jSY jSr)) (Q (A (K 4) jSr))))) (B 53 (L (O (Q (A (A (S jSF jSJ) jSK) (C 2 22))) (Q (S jSP (C 2 22))))) (L (O (Q jSIP) (Q jSIQ)))))) (B 58 (B 56 (B 55 (L (O (Q (A (S (K 4) (C 5 10)) jSK)) (Q (S (A jSY (C 5 10)) jSK)))) (L (O (Q (S (S (K 8) (V 0)) jSd)) (Q (A (A jSBU (V 0)) jSd))))) (B 57 (L (O (Q (A (S (S (A (S (K 4) (C 4 9)) jS3) jSG) (C 4 23)) jSX)) (Q (S (A (A (S (A jSY (C 4 9)) jS3) jSG) (C 4 23)) jSX)))) (L jSIS))) (B 60 (B 59 (L (O (Q jSDg) (O jSBm (O (Q (S jSD1 (K 6))) (Q (S (K 4) jSD1)))))) (L (O (Q jSDg) (O jSBm (O (Q (S jSD1 (K 8))) (Q (S (K 6) jSD1))))))) (B 61 jSIa (L (O (Q jSCb) jSCU)))))))) (B 93 (B 77 (B 69 (B 65 (B 63 (L (Q jSCz)) (B 64 (L (Q (A (S (A jSDj jSU) jSG) jSX))) (L (Q (A (S (A jSDj jSU) jSM) (V 27)))))) (B 67 (B 66 (L jSCX) (L (Q (A (A (A (S (A (S (S (A (A (S (C 2 0) (C 3 2)) jSc) (C 6 4)) jSk) jSd) (C 13 7)) (C 4 8)) (C 2 9)) (C 3 11)) jSQ)))) (B 68 jSAd (L jSIW)))) (B 73 (B 71 (B 70 (L (Q (A jSCN jSO))) (L (Q (A jSCP jSN)))) (B 72 (L jSIA) jSIX)) (B 75 (B 74 (L jSIY) (L jSIZ)) (B 76 (L jSIc) (L jSC9))))) (B 85 (B 81 (B 79 (B 78 (L jSCW) (L (O jSAV (Q (D 9))))) (B 80 jSBP jSV)) (B 83 (B 82 jSAv (L (Q jSFF))) (B 84 jSDd (L (O jSDG (Q jSG)))))) (B 89 (B 87 (B 86 (L jSIC) jSFA) (B 88 (L (O (Q jSCY) (Q (S (S (S (A jSAw jST) (V 5)) jS6) (V 1))))) (L jSId))) (B 91 (B 90 (L (Q (S jSH (V 11)))) (L (O (Q jSFJ) jSIe))) (B 92 (L (Q (A (A (A (S (A (S (A (A (S (S (C 5 0) (C 2 1)) (C 6 2)) (C 4 3)) (C 7 4)) (C 4 6)) (C 21 7)) (C 1 8)) (C 14 9)) (C 6 11)) (C 7 13)))) (L (Q (A (A (S (A (S (S (A (A (S (S (C 59 0) (C 42 1)) (C 15 2)) (C 20 3)) (C 34 4)) (C 17 5)) (C 5 6)) (C 244 7)) (C 42 8)) (C 52 9)) (C 26 13))))))))) (B 109 (B 101 (B 97 (B 95 (B 94 (L (Q (A jSDj jSa))) jSAx) (B 96 jSDe jSBR)) (B 99 (B 98 (L jSFG) (L (Q jSX))) (B 100 jSDf (L (T (A (A (A (S (A (A (A (S (C 25 0) (C 50 2)) (C 23 3)) (C 42 4)) (C 4 5)) (C 23 6)) (C 100 7)) (C 74 9)) (C 37 13)) (K 0)))))) (B 105 (B 103 (B 102 (L (O (Q (S (K 2) jSBT)) (Q (S jSBT (K 3))))) (L jSJA)) (B 104 (L jSIf) (L (O (Q (S (K 32) jSP)) (Q (S jSP (K 36))))))) (B 107 (B 106 jSGA (L (O (Q (S jSZ jSDl)) (Q (S jSDl (K 20)))))) (B 108 (L (O (Q (S (K 20) jSB1)) (Q (S jSB1 (K 24))))) (L (O (Q (S (K 28) jSP)) (Q (S jSP (K 32))))))))) (B 117 (B 113 (B 111 (B 110 (L jSDT) (L jSH2)) (B 112 jSAF (L (O (Q (S (K 8) jSB1)) (Q (S jSB1 (K 12))))))) (B 115 (B 114 (L (O (Q (S (K 0) (V 24))) (Q (S (V 24) (K 2))))) (L jSIg)) (B 116 (L (O (Q (S (K 0) jSB0)) (Q (S jSB0 (K 1))))) jSFL))) (B 121 (B 119 (B 118 (L (O (Q (S (K 0) jSBT)) (Q (S jSBT (K 1))))) (L jSCd)) (B 120 (L jSDM) (L (O (Q (S (K 4) jSQ)) (Q (S jSQ (K 5))))))) (B 123 (B 122 (L jSIi) (L jSJD)) (B 124 (L (O (Q (S (K 24) jSP)) (Q (S jSP (K 28))))) (L (O (Q (S (N (K 7)) jSJ)) (Q (S jSJ jSAM)))))))))))
-abbrev jNI:=(B 12 (B 6 (B 3 jSCf jSJE) (B 9 (B 7 jSj (B 8 jSV jSb)) (B 10 jS4 (B 11 jS2 jSAg)))) (B 18 (B 15 (B 13 jSAr (B 14 jSAs (L jSGE))) (B 16 jSo (B 17 (L (O jSs jSJG)) jSAh))) (B 21 (B 19 jSB7 (B 20 jSD2 jSp)) (B 22 (L jSB8) (B 23 jSGF jS9)))))
-abbrev jNJ:=(B 7 (B 3 jSCf (B 5 jSGG (B 6 jSV jSb))) (B 11 (B 9 jSGH (B 10 jSAg jSBE)) (B 13 (B 12 jSAi (L jSD3)) (B 14 jSB7 jSD2))))
-abbrev jNK:=(B 20 (B 10 (B 5 jSBa (B 7 (B 6 jSn jSAZ) jSJJ)) (B 15 (B 12 (B 11 jSAI jSBG) (B 13 jSW jSGK)) (B 17 (B 16 jSAR jSAD) (B 18 jSb (B 19 jSAg jSBE))))) (B 30 (B 25 (B 22 (B 21 jSe jSAj) (B 23 jSBH (B 24 jSo jSB7))) (B 27 (B 26 jSD2 jS9) (B 28 (L jSB9) (B 29 jSAG (L jSCg))))) (B 35 (B 32 (B 31 jSAF jSp) (B 33 jSAO (B 34 jSBI jSAq))) (B 37 (B 36 jSf jSAA) (B 38 jSBb (B 39 jSi jSBo))))))
-abbrev jNL:=(B 31 (B 15 (B 7 (B 3 jSCA (B 5 (B 4 jSAd jSAQ) jSD5)) (B 11 (B 9 jSGL (B 10 jSh jSW)) (B 13 (B 12 jSAc jS7) (B 14 jSAR jSAD)))) (B 23 (B 19 (B 17 (B 16 jSb jS4) (B 18 jS2 jS8)) (B 21 (B 20 jSAg (L jSGM)) (B 22 jSBE jSe))) (B 27 (B 25 (B 24 jSv jSAk) (B 26 jSAl jSAm)) (B 29 (B 28 jSAn jSD2) (B 30 jSGN jSAo))))) (B 46 (B 38 (B 34 (B 32 jSAa (B 33 jSi (L jSB5))) (B 36 (B 35 (L jSD6) jSGO) (B 37 (L jSCh) (L jSB9)))) (B 42 (B 40 (B 39 jSAG jSAX) (B 41 jSGP jSAA)) (B 44 (B 43 jSf jSm) (B 45 jSAt jSAS)))) (B 54 (B 50 (B 48 (B 47 jSGQ jSAz) (B 49 (L jSCB) jSBq)) (B 52 (B 51 jSBr (L jSD7)) (B 53 (L jSD8) (L jSB8)))) (B 58 (B 56 (B 55 jSGR jSGS) (B 57 jSBs jSGT)) (B 60 (B 59 jSGU jSGV) (B 61 (L jSJK) jSGW))))))
-abbrev jNM:=(B 12 (B 6 (B 3 jSCf jSJE) (B 9 (B 7 jSj (B 8 jSAI jS4)) (B 10 jS2 (B 11 jSAg jSAr)))) (B 18 (B 15 (B 13 jSAs (B 14 (L jSGE) jSo)) (B 16 jSBc (B 17 jSAh jSA0))) (B 21 (B 19 jSBd (B 20 jSD9 jSp)) (B 23 (B 22 (L jSB8) (L jSCi)) (B 24 jSGF jS9)))))
-abbrev jNN:=(B 10 (B 5 jSGX (B 7 (B 6 jSh jSAI) jSJL)) (B 15 (B 12 (B 11 jSAg jSBE) (B 13 jSAi (B 14 (L jSJM) jSBe))) (B 18 (B 16 jSA0 (B 17 jSBd (L jSEB))) (B 19 jSD9 (B 20 (L jSCC) jSGY)))))
-abbrev jNO:=(B 13 (B 6 (B 3 jSCf (B 4 jSn (B 5 jSAZ jSj))) (B 9 (B 7 jSh (B 8 jSAI jSb)) (B 11 (B 10 jSAg jSBE) (B 12 jSe jSv)))) (B 20 (B 16 (B 14 jSAj (B 15 jSA1 jSo)) (B 18 (B 17 jSA0 jSBd) (B 19 jSD9 jSp))) (B 23 (B 21 (L jSCi) (B 22 jSAS jSAz)) (B 25 (B 24 jS9 jSBb) (B 26 (L jSD0) jSAq)))))
-abbrev jNP:=(B 46 (B 23 (B 11 (B 5 jSBa jSJO) (B 17 (B 14 (B 12 jSBG (B 13 jSAc jS7)) jSJP) (B 20 (B 18 jS4 (B 19 jS2 jS8)) (B 21 jSAg (B 22 (L jSGM) jSBE))))) (B 34 (B 28 (B 25 (B 24 jSe jSv) (B 26 jSAk (B 27 jSAl jSAm))) (B 31 (B 29 jSAn (B 30 jSA2 (L (Q jSM)))) (B 32 jSA0 (B 33 jSBd (L jSEB))))) (B 40 (B 37 (B 35 jSD9 (B 36 jSGN (L jSD7))) (B 38 jSAa (B 39 jSAz jSm))) (B 43 (B 41 (L jSGZ) (B 42 (L jSD6) jSf)) (B 44 jSAX (B 45 jSAO jSAo)))))) (B 69 (B 57 (B 51 (B 48 (B 47 jSAA jSGP) (B 49 jSAt (B 50 jSi jSBW))) (B 54 (B 52 (L jSCB) (B 53 (L jSJQ) (L jSCC))) (B 55 (L jSED) (B 56 jSBr (L jSB5))))) (B 63 (B 60 (B 58 (L jSCh) (B 59 (L jSJR) (L jSGa))) (B 61 jSBs (B 62 jSGS (L jSB8)))) (B 66 (B 64 jSGT (B 65 (L (O (Q (S (K 1) jSCD)) (Q (S jSCD (K 2))))) jSBq)) (B 67 jSAS (B 68 (L (O (Q (S (K 3) jSG)) (Q (S jSG (K 4))))) jSAF))))) (B 81 (B 75 (B 72 (B 70 (L jSCj) (B 71 (L jSGb) (L jSJS))) (B 73 (L jSD8) (B 74 jSGR (L (O (Q (S (K 26) jSD)) (Q (S jSD (K 28)))))))) (B 78 (B 76 jSGV (B 77 (L jSJK) jSGU)) (B 79 jSGc (B 80 (L jSJT) (L (O (Q (S (K 17) jSR)) (Q (S jSR (K 18))))))))) (B 87 (B 84 (B 82 (L (O (Q (S (K 46) jSD)) (Q (S jSD (K 48))))) (B 83 (L (O (Q (S (K 64) jSAH)) (Q (S jSAH (K 80))))) (L jSEE))) (B 85 (L jSGd) (B 86 (L (O (Q (S (K 13) jSC)) (Q (S jSC (K 14))))) jSGe))) (B 90 (B 88 (L jSJU) (B 89 (L jSCk) jSGW)) (B 91 (L jSJV) (B 92 (L jSCi) jSAG)))))))
-abbrev jNQ:=(B 22 (B 11 (B 5 jSBa (B 8 (B 6 jSBp (B 7 jSn jSAZ)) (B 9 jSBZ jSGf))) (B 16 (B 13 (B 12 jSh jSAI) (B 14 jSBG (B 15 jSW jS7))) (B 19 (B 17 jSAR (B 18 jSAD jSb)) (B 20 jS4 (B 21 jS2 jSAg))))) (B 33 (B 27 (B 24 (B 23 jSAr jSAs) (B 25 (L jSGE) (B 26 jSo jSBc))) (B 30 (B 28 jSAh (B 29 jSA3 jSBJ)) (B 31 jSBt (B 32 jSBu jSEF)))) (B 38 (B 35 (B 34 (L jSB8) jSGF) (B 36 jSp (B 37 jSBI (L jSJW)))) (B 41 (B 39 jSBf (B 40 jS9 jSBv)) (B 42 (L (O (Q (S (K 0) (V 9))) (Q (S (V 9) (K 8))))) (B 43 jSm jSGg))))))
-abbrev jNR:=(B 15 (B 7 (B 3 jSCA (B 5 jSGh (B 6 jSj jSV))) (B 11 (B 9 (B 8 jSh jSAI) (B 10 jSW jS7)) jSJX)) (B 23 (B 19 (B 17 (B 16 jS2 jSAg) (B 18 jSBE jSe)) (B 21 (B 20 jSAi (L (O jSGD (Q (S (S (A jST (V 8)) (V 6)) (V 4)))))) (B 22 jSBe jSA3))) (B 27 (B 25 (B 24 jSBt jSBu) (B 26 jSEF jSAF)) (B 29 (B 28 jSBv (L (O (Q (S (K 1) jSQ)) (Q (S jSQ (K 2)))))) (B 30 (L jSCh) jSGY)))))
-abbrev jNS:=(B 16 (B 8 (B 4 jSJY (B 6 (B 5 jSn jSAZ) (B 7 jSj jSV))) (B 12 (B 10 (B 9 jSh jSAI) (B 11 jSW jS7)) (B 14 (B 13 jSAR jSAD) (B 15 jSb jSAg)))) (B 24 (B 20 (B 18 (B 17 jSBE jSe) (B 19 jSAj jSA1)) (B 22 (B 21 jSBH jSo) (B 23 jSA3 jSBJ))) (B 28 (B 26 (B 25 jSBu jSEF) (B 27 jSp jSBI)) (B 30 (B 29 jSBf jSBv) (B 31 jSAA (B 32 jS9 jSAq))))))
-abbrev jNT:=(B 53 (B 26 (B 13 (B 6 jSCl (B 9 jSEH (B 11 jSEC (B 12 jSBG jSW)))) (B 19 (B 16 (B 14 jSAc jSGi) (B 17 jSAD (B 18 jSb jS4))) (B 22 (B 20 jS2 (B 21 jS8 jSAg)) (B 24 (B 23 (L jSGM) jSBE) (B 25 jSe jSv))))) (B 39 (B 32 (B 29 (B 27 jSAk (B 28 jSAl jSAm)) (B 30 jSAn (B 31 jSA2 jSA3))) (B 35 (B 33 jSBJ (B 34 jSBt jSBu)) (B 37 (B 36 jSEF jSGN) (B 38 jSAa (L (O jSGC (Q jSDB))))))) (B 46 (B 42 (B 40 (L jSGZ) (B 41 jSAo jSi)) (B 44 (B 43 (L jSJZ) (L (O (Q (S jSC (K 4))) (O (Q (S (K 2) jSC)) jSEI)))) (B 45 jSf jSAX))) (B 49 (B 47 jSAO (B 48 jSAA (L jSJa))) (B 51 (B 50 (L jSD0) jSAt) (B 52 (L jSJQ) jSAF)))))) (B 80 (B 66 (B 59 (B 56 (B 54 jSGP (B 55 (L jSCB) (L jSB5))) (B 57 jSAz (B 58 (L jSD7) jSBf))) (B 62 (B 60 jSBv (B 61 jSm (L jSD6))) (B 64 (B 63 (L jSCh) jSGB) (B 65 jSBq (L jSGb))))) (B 73 (B 69 (B 67 jSBr (B 68 jSAS (L jSCC))) (B 71 (B 70 (L jSJR) jSGO) (B 72 jSBW (L jSCg)))) (B 76 (B 74 (L jSED) (B 75 (L jSB8) jSGT)) (B 78 (B 77 (L jSGj) (L jSGd)) (B 79 (L (O (Q (S jSC (K 6))) (O (Q (S (K 4) jSC)) jSEI))) (L jSJb)))))) (B 93 (B 86 (B 83 (B 81 (L jSJC) (B 82 jSGS (L jSGa))) (B 84 (L jSJB) (B 85 (L jSJV) (L (O (Q (S (K 10) jSL)) (Q (S jSL (K 11)))))))) (B 89 (B 87 (L (O (Q (S jSBD jSG)) (Q (S jSG jSY)))) (B 88 (L (O (Q (S jSC (K 10))) (O (Q (S (K 8) jSC)) jSEI))) jSGV)) (B 91 (B 90 jSGR (L jSGk)) (B 92 (L jSJc) (L jSJd))))) (B 100 (B 96 (B 94 (L jSJT) (B 95 (L (O (Q (S (N (K 14)) jSG)) (Q (S jSG jSBU)))) (L jSJe))) (B 98 (B 97 (L (O (Q (S (K 8) jSL)) (Q (S jSL (K 9))))) (L (O (Q (S (K 13) jSL)) (Q (S jSL (K 14)))))) (B 99 (L (O (Q (S jSBU jSG)) (Q (S jSG jSBD)))) jSGl))) (B 103 (B 101 (L jSJf) (B 102 (L jSDx) (L jSEE))) (B 105 (B 104 (L jSCj) (L jSJU)) (B 106 (L jSJg) jSGW)))))))
-abbrev jNU:=(B 10 (B 5 (B 2 jSEA (B 3 jSAQ (B 4 jSn jSAZ))) (B 7 (B 6 jSBZ jSj) (B 8 jSV (B 9 jSb jS4)))) (B 15 (B 12 (B 11 jS2 jSA4) (B 13 jSAr (B 14 jSAs jSo))) (B 17 (B 16 (L (O jSs jSJG)) jSAh) (B 18 jSB7 (B 19 jSEJ jSp)))))
-abbrev jNV:=(B 6 (B 3 jSCf (B 4 jSn (B 5 jSj jSV))) (B 9 (B 7 jSb jSGH) (B 11 (B 10 jSw jSAi) (B 12 jSB7 jSEJ))))
-abbrev jNW:=(B 19 (B 9 (B 4 jSEK (B 6 (B 5 jSAQ jSn) jSGm)) (B 14 (B 11 jSEC (B 12 jSBG (B 13 jSW jSAc))) (B 16 jSGi (B 17 jSAD (B 18 jSb jSw))))) (B 29 (B 24 (B 21 (B 20 jSAj jSBH) (B 22 jSo (B 23 jSB7 jSEJ))) (B 26 (B 25 jS9 (L jSB9)) (B 27 jSAG (B 28 jSp (L jSCg))))) (B 34 (B 31 (B 30 jSAF jSAO) (B 32 jSBI (B 33 (L jSCm) jSf))) (B 36 (B 35 jSAq jSAA) (B 37 jSBb (B 38 jSi jSBo))))))
-abbrev jNX:=(B 12 (B 6 (B 3 (B 1 jSBn (B 2 jSBY jSAd)) (B 4 jSAQ (B 5 jSn jSj))) (B 9 (B 7 jSV jSGH) (B 10 jSw (B 11 jSAk jSAl)))) (B 18 (B 15 (B 13 jSAm (B 14 jSAn jSEJ)) (B 16 jSBq (B 17 jSm jSAS))) (B 21 (B 19 jSf (B 20 jSBs jSBK)) (B 22 jSAo (B 23 jSAA jSAt)))))
-abbrev jNg:=(B 17 (B 8 jSEW (B 12 (B 10 jSGt (B 11 jSV jSb)) (B 14 (B 13 jSA5 jSAb) (B 15 jSA4 (B 16 (L jSCn) jSW))))) (B 25 (B 21 jSJ3 (B 23 (B 22 jSBc jSAh) (B 24 jSGp (L (O (Q jSJ4) (Q jSJ5)))))) (B 29 (B 27 (B 26 (L jSJ6) jSEX) (B 28 jSGx jSBo)) (B 31 (B 30 (L (O (Q (S jSY jSE)) (Q (S jSE jSF)))) (L (O (Q (S jSAM jSy)) (Q (S jSy jSF))))) (B 32 jSi (B 33 jSA6 jSp))))))
-abbrev jNh:=(B 8 (B 4 jSGy jSJ7) (B 12 (B 10 (B 9 jSA4 jSAC) (B 11 jSw jSAi)) (B 14 (B 13 (L jSD3) jSBw) (B 15 (L (Q jSGz)) (B 16 jSCv jSEX)))))
-abbrev jNi:=(B 19 (B 9 jSJ8 (B 14 (B 11 jSEY (B 12 jSA5 (B 13 jSAb jSW))) (B 16 (B 15 jSAC jSw) (B 17 jSe (B 18 jSv jSAj))))) (B 28 (B 23 (B 21 (B 20 jSA1 (L jSFM)) (B 22 (L jSEP) jSo)) (B 25 (B 24 jSBw jSA0) (B 26 (L (Q jSGz)) (B 27 (L (O jSCV jSJ9)) jSEX)))) (B 33 (B 30 (B 29 jS9 (L jSKA)) (B 31 jSA6 (B 32 jSp jSAz))) (B 35 (B 34 jSm jSf) (B 36 (L jSB3) (B 37 jSBo (L (O (Q (S jSF jSEZ)) (Q (S jSEZ jSI))))))))))
-abbrev jNj:=(B 45 (B 22 (B 11 (B 5 jSBa (B 8 jSJN (B 9 jSV jSEY))) (B 16 (B 13 (B 12 jSA5 jSCa) (B 14 jSAb (B 15 jSBM jSAW))) (B 19 jSKB (B 20 jSe (B 21 jSv jSAk))))) (B 33 (B 27 (B 24 (B 23 jSAl jSAm) (B 25 jSAn (B 26 jSA2 (L jSG0)))) (B 30 (B 28 jSBw (B 29 (L jSEa) (L (O (Q (S jSAL (V 7))) (Q jSCG))))) (B 31 (L (Q (S jSG (K 1)))) (B 32 (L (Q jSGz)) (L (O (Q (S (C 8 19) jSH)) (Q (S jSH (C 16 19))))))))) (B 39 (B 36 (B 34 jSCv (B 35 (L jSKC) (L jSKD))) (B 37 jSEX (B 38 jSG1 jSAa))) (B 42 (B 40 jSAG (B 41 jSG2 jSAS)) (B 43 (L jSCt) (B 44 jSf (L jSEb))))))) (B 68 (B 56 (B 50 (B 47 (B 46 (L jSCr) (L jSEc)) (B 48 jSGQ (B 49 jSm jSG3))) (B 53 (B 51 (L jSEd) (B 52 (L jSEe) (L jSCq))) (B 54 jSAt (B 55 (L jSEf) (L jSEg))))) (B 62 (B 59 (B 57 (L jSCw) (B 58 jSAX (L jSCs))) (B 60 jSAA (B 61 jSBK jSAo))) (B 65 (B 63 (L jSKE) (B 64 (L jSCB) (L jSEh))) (B 66 jSG4 (B 67 (L jSEj) (L (O (Q (S jSBC jSz)) (Q (S jSz jSBU))))))))) (B 79 (B 73 (B 70 (B 69 jSAz (L jSKF)) (B 71 (L jSCk) (B 72 (L jSCj) (L jSCF)))) (B 76 (B 74 jSi (B 75 jSBr (L (O (Q (S (N (K 24)) jSz)) (Q (S jSz jSB6)))))) (B 77 jSG5 (B 78 (L (O (Q (S jSI jSO)) (Q (S jSO jSA)))) (L (O (Q (S (K 1) jSG)) (Q jSDB))))))) (B 85 (B 82 (B 80 (L jSEV) (B 81 jSAF (L jSEl))) (B 83 jSG6 (B 84 jSG7 (L jSJx)))) (B 88 (B 86 (L jSKG) (B 87 (L jSGv) (L (O (Q (S (K 14) jSq)) (Q (S jSq jSZ)))))) (B 89 (L jSJt) (B 90 jSG8 (L jSGw))))))))
-abbrev jNk:=(B 13 jSKI (B 19 (B 16 (B 14 jSA4 (B 15 jSAW jSW)) (B 17 jSAC (B 18 jSAr jSAs))) (B 22 (B 20 jSo (B 21 jSAh jS8)) (B 24 (B 23 jSEm jSA6) (B 25 jSp (L jSCI))))))
-abbrev jNl:=(B 7 (B 3 (B 1 jSBn (B 2 jSGI jSAQ)) (B 5 jSGG (B 6 jSV jSA5))) (B 10 (B 8 jSAb (B 9 jSAW jSw)) (B 12 (B 11 jSAi jSBe) (B 13 jS8 jSEm))))
-abbrev jNm:=(B 16 (B 8 jSEW (B 12 (B 10 jSG9 (B 11 jSh jSb)) (B 14 (B 13 jSAW jSW) (B 15 jSAC jSe)))) (B 24 (B 20 (B 18 (B 17 jSv jSAj) (B 19 jSA1 jSBH)) (B 22 (B 21 jSo jS8) (B 23 jSEm jSA6))) (B 28 (B 26 (B 25 jSp jSAz) (B 27 jS9 jSm)) (B 30 (B 29 (L jSCm) jSBb) (B 31 jSf (L jSCI))))))
-abbrev jNn:=(B 40 (B 20 (B 10 jSKJ (B 15 (B 12 jSCx jSKK) (B 17 (B 16 jSAW jSW) (B 18 jSAC (B 19 jSw jSe))))) (B 30 (B 25 (B 22 (B 21 jSv jSAk) (B 23 jSAl (B 24 jSAm jSAn))) (B 27 (B 26 jSA2 (L jSG0)) (B 28 (L jSEa) (B 29 jSHA jS8)))) (B 35 (B 32 (B 31 (L jSHB) (L (P (F jSH jSZ) (F jSZ jSH)))) (B 33 jSEm (B 34 (L jSCs) (L jSEh)))) (B 37 (B 36 jSAS (L jSJ2)) (B 38 jSAG (B 39 (L jSCq) jSAa)))))) (B 60 (B 50 (B 45 (B 42 (B 41 jSf jSG3) (B 43 jSm (B 44 (L jSCw) jSAX))) (B 47 (B 46 (L jSEb) (L jSEj)) (B 48 (L jSCI) (B 49 (L jSCr) jSAF)))) (B 55 (B 52 (B 51 (L (O (Q (S jSY jS5)) (Q (S jS5 jSAM)))) (L jSKL)) (B 53 (L jSEd) (B 54 jSG5 (L jSEc)))) (B 57 (B 56 jSAo (L jSEe)) (B 58 (L jSEf) (B 59 jSBs (L jSKM)))))) (B 70 (B 65 (B 62 (B 61 (L jSKN) (L (O (Q (S (K 10) jSCJ)) (Q (S jSCJ (K 11)))))) (B 63 (L (O (Q (S jSZ jSCG)) (Q (S jSCG (K 32))))) (B 64 (L jSEg) jSAt))) (B 67 (B 66 (L (O (Q (S (K 4) jS5)) (Q (S jS5 (K 6))))) (L jSCC)) (B 68 (L (O (Q (S (K 8) jSz)) (Q (S jSz (K 12))))) (B 69 jSAA (L jSKO))))) (B 75 (B 72 (B 71 (L (O (Q (S (K 2) jS5)) (Q (S jS5 (K 4))))) jSHC) (B 73 (L (O (Q (S (K 2) jSCH)) (Q (S jSCH (K 4))))) (B 74 jSAO jSi))) (B 78 (B 76 (L jSCt) (B 77 jSBr (L (O (Q (S jSZ jSE)) (Q (S jSE (K 20))))))) (B 79 jSG4 (B 80 (L jSEl) (L jSKP))))))))
-abbrev jNs:=(B 32 (B 16 (B 8 jSEW (B 12 (B 10 jSGt (B 11 jSV jSAI)) (B 14 (B 13 jSBG jSW) (B 15 jSAc jS7)))) (B 24 (B 20 (B 18 (B 17 jSAR jSAD) (B 19 jSb jS4)) (B 22 (B 21 (L (Q jSO)) jS2) (B 23 jSA4 (L jSCn)))) (B 28 (B 26 (B 25 jSAr jSAs) (B 27 jSo jSBc)) (B 30 (B 29 jSAh jSEp) (B 31 (L jSHD) jSGp))))) (B 48 (B 40 (B 36 (B 34 (B 33 (L jSJl) jSBJ) (B 35 jSBt jSBu)) (B 38 (B 37 jSEq (L (O (Q (S jSF jSAE)) (Q (S jSAE (K 0)))))) (B 39 jSBI jS9))) (B 44 (B 42 (B 41 (L jSJn) jSi) (B 43 (L jSJp) (L (O (Q (S jSY jSAE)) (Q (S jSAE jSF)))))) (B 46 (B 45 (L (O (Q (S jSF jSx)) (Q (S jSx jSI)))) (L jSB9)) (B 47 jSAF jSAO)))) (B 56 (B 52 (B 50 (B 49 jSf jSAG) (B 51 (L jSDu) jSAX)) (B 54 (B 53 jSAq (L jSB3)) (B 55 jSp jSHE))) (B 60 (B 58 (B 57 jSAa jSBW) (B 59 jSm (L (O (Q (S (K 6) jSu)) (Q (S jSu (K 8))))))) (B 62 (B 61 (L (O (Q (S (K 4) jSu)) (Q (S jSu (K 6))))) (L jSCm)) (B 63 jSBb (B 64 (L jSEU) jSGg)))))))
-abbrev jNt:=(B 21 (B 10 (B 5 jSBa (B 7 jSD5 (B 8 jSj (B 9 jSV jSW)))) (B 15 (B 12 (B 11 jS7 jSAR) (B 13 jSAD (B 14 jSb jS4))) (B 18 (B 16 jS2 (B 17 jSw jSe)) (B 19 jSv (B 20 jSAi (L jSD3)))))) (B 32 (B 26 (B 23 (B 22 jSBe jSEp) (B 24 (L jSHD) (B 25 jSA3 jSBJ))) (B 29 (B 27 jSBt (B 28 jSEq (L jSKR))) (B 30 (L jSEU) (B 31 jSf jSAa)))) (B 37 (B 34 (B 33 jSm (L jSKS)) (B 35 (L jSHF) (B 36 jSHE jSAA))) (B 40 (B 38 jSi (B 39 (L jSCh) (L (O (Q (S (K 4) jSx)) (Q (S jSx (K 6))))))) (B 41 (L jSKT) (B 42 (L jSGZ) (L (O (Q (S (K 8) jSx)) (Q (S jSx (K 10)))))))))))
-abbrev jNu:=(B 27 (B 13 (B 6 jSCl (B 9 jSJh (B 11 jSGf (B 12 jSh jSAI)))) (B 20 (B 16 (B 14 jSW jSGi) (B 18 (B 17 jSAD jSb) (B 19 jSw jSe))) (B 23 (B 21 jSv (B 22 jSAj jSA1)) (B 25 (B 24 (L jSFM) (L jSEP)) (B 26 jSBH jSo))))) (B 41 (B 34 (B 30 (B 28 jSCp (B 29 jSEp (L (Q (S (K 3) jSU))))) (B 32 (B 31 (L (O jSCV (O jSFz (Q (S (A jSM jSU) (V 11)))))) jSA3) (B 33 jSBJ jSEq))) (B 37 (B 35 jSf (B 36 jSp jSBI)) (B 39 (B 38 (L jSHF) jS9) (B 40 jSAq jSBv)))) (B 48 (B 44 (B 42 (L (O (Q (S (K 12) jSEr)) (Q (S jSEr jSZ)))) (B 43 (L jSB9) jSAO)) (B 46 (B 45 jSAG jSBb) (B 47 jSm jSBo))) (B 51 (B 49 jSBK (B 50 (L (O (Q (S (K 28) jSEr)) (Q (S jSEr (K 32))))) (L jSCF))) (B 53 (B 52 jSBf (L jSCm)) (B 54 (L jSCg) jSAS))))))
-abbrev jNv:=(B 51 (B 25 (B 12 (B 6 jSCl (B 9 jSEH (B 10 jSh (B 11 jSAI jSBG)))) (B 18 (B 15 (B 13 jSW jSGK) (B 16 jSAR (B 17 jSAD jSb))) (B 21 (B 19 jS4 (B 20 jS2 jSw)) (B 23 (B 22 jSe jSv) (B 24 jSAk jSAl))))) (B 38 (B 31 (B 28 (B 26 jSAm (B 27 jSAn jSA2)) (B 29 jSEp (B 30 (L jSHD) jSA3))) (B 34 (B 32 jSBJ (B 33 jSBt jSBu)) (B 36 (B 35 jSEq jSBq) (B 37 jSAa (L jSJa))))) (B 44 (B 41 (B 39 (L (O (Q (S (K 2) jSS)) (Q (S jSS (K 3))))) (B 40 (L (O (Q (S jSAY jSM)) (Q (S jSM jSI)))) jSBs)) (B 42 jSAF (B 43 jSAX jSAA))) (B 47 (B 45 jSm (B 46 jSBK jSAO)) (B 49 (B 48 (L (O (Q (S jSZ jSAE)) (Q (S jSAE (K 20))))) jSAo) (B 50 jSf (L jSB5))))))) (B 76 (B 63 (B 57 (B 54 (B 52 (L jSCk) (B 53 (L jSJg) (L jSEV))) (B 55 (L jSJ1) (B 56 (L (O jSGC (Q jSDB))) (L (O (Q (S (K 12) jSAE)) jSGr))))) (B 60 (B 58 (L (O (Q (S jSAY jSBF)) (Q (S jSBF jSI)))) (B 59 (L jSJZ) (L jSKT))) (B 61 jSBI (B 62 (L jSD7) (L (O (Q (S jSA jSBF)) (Q (S jSBF (K 0))))))))) (B 69 (B 66 (B 64 (L jSKR) (B 65 (L jSKS) (L jSHF))) (B 67 jSHE (B 68 (L jSEU) jSGO))) (B 72 (B 70 (L jSGj) (B 71 (L jSCg) jSBr)) (B 74 (B 73 jSGB jSBW) (B 75 (L jSCB) (L (O (Q (S (K 2) jSAB)) (Q (S jSAB (K 3)))))))))) (B 89 (B 82 (B 79 (B 77 (L jSD8) (B 78 jSAt (L jSED))) (B 80 (L jSCu) (B 81 (L jSDu) (L jSD0)))) (B 85 (B 83 jSBf (B 84 (L jSJy) jSBv)) (B 87 (B 86 (L jSGa) jSGl) (B 88 jSAS (L (O (Q (S jSI jSM)) (Q (S jSM jSA)))))))) (B 95 (B 92 (B 90 (L (O (Q jSES) (Q (S jSS (K 2))))) (B 91 (L jSJb) (L jSGk))) (B 93 (L jSCF) (B 94 (L jSJe) (L jSDx)))) (B 98 (B 96 jSi (B 97 (L (O (Q (S jSBD jSu)) (Q (S jSu jSY)))) (L (O (Q (S (K 40) jSx)) (Q (S jSx (K 42))))))) (B 100 (B 99 (L (O (Q (S (K 2) jSCD)) (Q (S jSCD (K 3))))) (L (O (Q (S jSZ jSx)) (Q (S jSx (K 18)))))) (B 101 (L (O (Q (S jSBU jSu)) (Q (S jSu jSBD)))) (L jSGb))))))))
-abbrev jN0:=(B 12 (B 6 jSGs (B 9 jSKH (B 10 jSV jSCx))) (B 18 (B 15 (B 13 jSAb (B 14 jSA4 jSW)) (B 16 (L jSAV) (B 17 jSAr jSAs))) (B 21 (B 19 jSo (B 20 jSBc jSAh)) (B 22 jSEt (B 23 jSA6 jSp)))))
-abbrev jN1:=(B 5 jSGX (B 8 (B 6 jSA5 (B 7 jSAb jSw)) (B 9 jSAi (B 10 jSBe jSEt))))
-abbrev jN2:=(B 7 (B 3 (B 1 jSBn (B 2 jSBY jSn)) (B 5 (B 4 jSAZ jSj) (B 6 jSb jSW))) (B 11 (B 9 (B 8 (L jSAV) jSe) (B 10 jSv jSAj)) (B 13 (B 12 jSA1 jSBH) (B 14 jSEt jSA6))))
-abbrev jN3:=(B 101 (B 50 (B 25 (B 12 (B 6 jSCl (B 9 jSEH (B 10 jSh jSCx))) (B 18 (B 15 (B 13 jSAb (B 14 jSBM jSAW)) (B 16 jSW (B 17 (L jSAV) jSw))) (B 21 (B 19 jSe (B 20 jSv jSAk)) (B 23 (B 22 jSAl jSAm) (B 24 jSAn jSA2))))) (B 37 (B 31 (B 28 (B 26 jSEt (B 27 jSAo jSm)) (B 29 jSAF (B 30 jSAa (L jSCj)))) (B 34 (B 32 (L jSKO) (B 33 jSf jSAt)) (B 35 jSBK (B 36 (L (O (Q (S (K 40) jSE)) (Q (S jSE (K 44))))) (L jSCF))))) (B 43 (B 40 (B 38 jSAA (B 39 (L (O (Q (S (K 62) jSy)) (Q (S jSy (K 64))))) (L jSGv))) (B 41 (L (O (Q (S (K 84) jSE)) (Q (S jSE (K 88))))) (B 42 (L jSGw) (L (O (Q (S (K 104) jSE)) (Q (S jSE (K 108)))))))) (B 46 (B 44 (L jSJv) (B 45 (L (O (Q (S (K 126) jSy)) (Q (S jSy (K 128))))) (L (O (Q (S (K 96) (V 7))) (Q (S (V 7) (K 112))))))) (B 48 (B 47 (L (O (Q (S (K 148) jSE)) (Q (S jSE (K 152))))) (L (O (Q (S (K 112) (V 7))) (Q (S (V 7) (K 128)))))) (B 49 (L (O (Q (S (K 168) jSE)) (Q (S jSE (K 172))))) (L (O (Q (S (K 128) (V 7))) (Q (S (V 7) (K 144))))))))))) (B 75 (B 62 (B 56 (B 53 (B 51 (L (O (Q (S (K 190) jSy)) (Q (S jSy (K 192))))) (B 52 (L (O (Q (S (K 144) (V 7))) (Q (S (V 7) (K 160))))) (L (O (Q (S (K 212) jSE)) (Q (S jSE (K 216))))))) (B 54 (L (O (Q (S (K 160) (V 7))) (Q (S (V 7) (K 176))))) (B 55 (L (O (Q (S (K 232) jSE)) (Q (S jSE (K 236))))) (L (O (Q (S (K 176) (V 7))) (Q (S (V 7) (K 192)))))))) (B 59 (B 57 (L (O (Q (S (K 254) jSy)) (Q (S jSy (K 256))))) (B 58 (L (O (Q (S (K 192) (V 7))) (Q (S (V 7) (K 208))))) (L (O (Q (S (K 276) jSE)) (Q (S jSE (K 280))))))) (B 60 (L (O (Q (S (K 208) (V 7))) (Q (S (V 7) (K 224))))) (B 61 (L (O (Q (S (K 296) jSE)) (Q (S jSE (K 300))))) (L (O (Q (S (K 224) (V 7))) (Q (S (V 7) (K 240))))))))) (B 68 (B 65 (B 63 (L (O (Q (S (K 318) jSy)) (Q (S jSy (K 320))))) (B 64 (L (O (Q (S (K 240) (V 7))) (Q (S (V 7) (K 256))))) (L (O (Q (S (K 340) jSE)) (Q (S jSE (K 344))))))) (B 66 (L (O (Q (S (K 256) (V 7))) (Q (S (V 7) (K 272))))) (B 67 (L (O (Q (S (K 360) jSE)) (Q (S jSE (K 364))))) (L (O (Q (S (K 272) (V 7))) (Q (S (V 7) (K 288)))))))) (B 71 (B 69 (L (O (Q (S (K 382) jSy)) (Q (S jSy (K 384))))) (B 70 (L (O (Q (S (K 288) (V 7))) (Q (S (V 7) (K 304))))) (L (O (Q (S (K 404) jSE)) (Q (S jSE (K 408))))))) (B 73 (B 72 (L (O (Q (S (K 304) (V 7))) (Q (S (V 7) (K 320))))) (L (O (Q (S (K 424) jSE)) (Q (S jSE (K 428)))))) (B 74 (L (O (Q (S (K 320) (V 7))) (Q (S (V 7) (K 336))))) (L (O (Q (S (K 446) jSy)) (Q (S jSy (K 448)))))))))) (B 88 (B 81 (B 78 (B 76 (L (O (Q (S (K 336) (V 7))) (Q (S (V 7) (K 352))))) (B 77 (L (O (Q (S (K 468) jSE)) (Q (S jSE (K 472))))) (L (O (Q (S (K 352) (V 7))) (Q (S (V 7) (K 368))))))) (B 79 (L (O (Q (S (K 488) jSE)) (Q (S jSE (K 492))))) (B 80 (L (O (Q (S (K 368) (V 7))) (Q (S (V 7) (K 384))))) (L jSEE)))) (B 84 (B 82 (L jSCw) (B 83 jSAX (L (O (Q (S (K 64) jSE)) (Q (S jSE (K 68))))))) (B 86 (B 85 (L (O (Q (S (K 128) jSE)) (Q (S jSE (K 132))))) (L (O (Q (S (K 192) jSE)) (Q (S jSE (K 196)))))) (B 87 (L (O (Q (S (K 256) jSE)) (Q (S jSE (K 260))))) (L jSCC))))) (B 94 (B 91 (B 89 (L (O (Q (S jSF jSB)) (Q (S jSB jSAY)))) (B 90 jSGe (L (O (Q (S (N (K 9)) jSB)) (Q (S jSB jSY)))))) (B 92 jSGc (B 93 (L (O (Q (S (K 62) jSD)) (Q (S jSD (K 64))))) (L (O (Q (S (K 94) jSD)) (Q (S jSD (K 96)))))))) (B 97 (B 95 (L (O (Q (S (K 126) jSD)) (Q (S jSD (K 128))))) (B 96 (L (O (Q (S (K 158) jSD)) (Q (S jSD (K 160))))) (L (O (Q (S (K 190) jSD)) (Q (S jSD (K 192))))))) (B 99 (B 98 (L (O (Q (S (K 222) jSD)) (Q (S jSD (K 224))))) (L (O (Q (S (K 254) jSD)) (Q (S jSD (K 256)))))) (B 100 (L (O (Q (S (K 384) (V 7))) (Q (S (V 7) (K 400))))) (L (O (Q (S (K 532) jSE)) (Q (S jSE (K 536)))))))))))) (B 151 (B 126 (B 113 (B 107 (B 104 (B 102 (L (O (Q (S (K 400) (V 7))) (Q (S (V 7) (K 416))))) (B 103 (L (O (Q (S (K 552) jSE)) (Q (S jSE (K 556))))) (L (O (Q (S (K 416) (V 7))) (Q (S (V 7) (K 432))))))) (B 105 (L (O (Q (S (K 286) jSD)) (Q (S jSD (K 288))))) (B 106 (L (O (Q (S (K 432) (V 7))) (Q (S (V 7) (K 448))))) (L (O (Q (S (K 596) jSE)) (Q (S jSE (K 600)))))))) (B 110 (B 108 (L (O (Q (S (K 448) (V 7))) (Q (S (V 7) (K 464))))) (B 109 (L (O (Q (S (K 616) jSE)) (Q (S jSE (K 620))))) (L (O (Q (S (K 464) (V 7))) (Q (S (V 7) (K 480))))))) (B 111 (L (O (Q (S (K 318) jSD)) (Q (S jSD (K 320))))) (B 112 (L (O (Q (S (K 480) (V 7))) (Q (S (V 7) (K 496))))) (L (O (Q (S (K 660) jSE)) (Q (S jSE (K 664))))))))) (B 119 (B 116 (B 114 (L (O (Q (S (K 496) (V 7))) (Q (S (V 7) (K 512))))) (B 115 (L (O (Q (S (K 680) jSE)) (Q (S jSE (K 684))))) (L (O (Q (S (K 512) (V 7))) (Q (S (V 7) (K 528))))))) (B 117 (L (O (Q (S (K 350) jSD)) (Q (S jSD (K 352))))) (B 118 (L (O (Q (S (K 528) (V 7))) (Q (S (V 7) (K 544))))) (L (O (Q (S (K 724) jSE)) (Q (S jSE (K 728)))))))) (B 122 (B 120 (L (O (Q (S (K 544) (V 7))) (Q (S (V 7) (K 560))))) (B 121 (L (O (Q (S (K 744) jSE)) (Q (S jSE (K 748))))) (L (O (Q (S (K 560) (V 7))) (Q (S (V 7) (K 576))))))) (B 124 (B 123 (L (O (Q (S (K 382) jSD)) (Q (S jSD (K 384))))) (L (O (Q (S (K 576) (V 7))) (Q (S (V 7) (K 592)))))) (B 125 (L (O (Q (S (K 788) jSE)) (Q (S jSE (K 792))))) (L (O (Q (S (K 592) (V 7))) (Q (S (V 7) (K 608)))))))))) (B 138 (B 132 (B 129 (B 127 (L (O (Q (S (K 808) jSE)) (Q (S jSE (K 812))))) (B 128 (L (O (Q (S (K 608) (V 7))) (Q (S (V 7) (K 624))))) (L (O (Q (S (K 414) jSD)) (Q (S jSD (K 416))))))) (B 130 (L (O (Q (S (K 624) (V 7))) (Q (S (V 7) (K 640))))) (B 131 (L (O (Q (S (K 852) jSE)) (Q (S jSE (K 856))))) (L (O (Q (S (K 640) (V 7))) (Q (S (V 7) (K 656)))))))) (B 135 (B 133 (L (O (Q (S (K 872) jSE)) (Q (S jSE (K 876))))) (B 134 (L (O (Q (S (K 656) (V 7))) (Q (S (V 7) (K 672))))) (L (O (Q (S (K 446) jSD)) (Q (S jSD (K 448))))))) (B 136 (L (O (Q (S (K 672) (V 7))) (Q (S (V 7) (K 688))))) (B 137 (L (O (Q (S (K 916) jSE)) (Q (S jSE (K 920))))) (L (O (Q (S (K 688) (V 7))) (Q (S (V 7) (K 704))))))))) (B 144 (B 141 (B 139 jSAS (B 140 jSBs (L (O (Q (S jSBD jSB)) (Q (S jSB (N (K 9)))))))) (B 142 (L jSJu) (B 143 (L (O (Q (S (N (K 26)) jSB)) (Q (S jSB (N (K 25)))))) (L (O (Q (S (K 72) jSD)) (Q (S jSD (K 74)))))))) (B 147 (B 145 (L (O (Q (S (N (K 42)) jSB)) (Q (S jSB (N (K 41)))))) (B 146 (L (O (Q (S (K 104) jSD)) (Q (S jSD (K 106))))) (L (O (Q (S (N (K 58)) jSB)) (Q (S jSB (N (K 57)))))))) (B 149 (B 148 (L (O (Q (S (K 136) jSD)) (Q (S jSD (K 138))))) (L (O (Q (S (N (K 74)) jSB)) (Q (S jSB (N (K 73))))))) (B 150 (L (O (Q (S (K 168) jSD)) (Q (S jSD (K 170))))) (L (O (Q (S (N (K 90)) jSB)) (Q (S jSB (N (K 89)))))))))))) (B 176 (B 163 (B 157 (B 154 (B 152 (L (O (Q (S (K 200) jSD)) (Q (S jSD (K 202))))) (B 153 (L (O (Q (S (N (K 106)) jSB)) (Q (S jSB (N (K 105)))))) (L (O (Q (S (K 232) jSD)) (Q (S jSD (K 234))))))) (B 155 (L (O (Q (S (N (K 122)) jSB)) (Q (S jSB (N (K 121)))))) (B 156 (L (O (Q (S (K 264) jSD)) (Q (S jSD (K 266))))) (L (O (Q (S (N (K 138)) jSB)) (Q (S jSB (N (K 137))))))))) (B 160 (B 158 (L (O (Q (S (K 296) jSD)) (Q (S jSD (K 298))))) (B 159 (L (O (Q (S (N (K 154)) jSB)) (Q (S jSB (N (K 153)))))) (L (O (Q (S (K 328) jSD)) (Q (S jSD (K 330))))))) (B 161 (L (O (Q (S (N (K 170)) jSB)) (Q (S jSB (N (K 169)))))) (B 162 (L (O (Q (S jSB6 jSB)) (Q (S jSB (N (K 19)))))) (L (O (Q (S (N (K 25)) jSB)) (Q (S jSB (N (K 24)))))))))) (B 169 (B 166 (B 164 (L (O (Q (S (N (K 36)) jSB)) (Q (S jSB (N (K 35)))))) (B 165 (L (O (Q (S (N (K 41)) jSB)) (Q (S jSB (N (K 40)))))) (L (O (Q (S (N (K 52)) jSB)) (Q (S jSB (N (K 51)))))))) (B 167 (L (O (Q (S (N (K 57)) jSB)) (Q (S jSB (N (K 56)))))) (B 168 (L (O (Q (S (N (K 68)) jSB)) (Q (S jSB (N (K 67)))))) (L (O (Q (S (N (K 73)) jSB)) (Q (S jSB (N (K 72))))))))) (B 172 (B 170 (L (O (Q (S (N (K 84)) jSB)) (Q (S jSB (N (K 83)))))) (B 171 (L (O (Q (S (N (K 89)) jSB)) (Q (S jSB (N (K 88)))))) (L (O (Q (S (N (K 100)) jSB)) (Q (S jSB (N (K 99)))))))) (B 174 (B 173 (L (O (Q (S (N (K 105)) jSB)) (Q (S jSB (N (K 104)))))) (L (O (Q (S jSAY jSAB)) (Q (S jSAB jSI))))) (B 175 (L (O (Q (S (K 6) jS1)) (Q (S jS1 (K 7))))) (L (O (Q (S (N (K 19)) jSB)) (Q (S jSB (N (K 18))))))))))) (B 189 (B 182 (B 179 (B 177 (L (O (Q (S (N (K 24)) jSB)) (Q (S jSB (N (K 23)))))) (B 178 (L (O (Q (S (N (K 35)) jSB)) (Q (S jSB (N (K 34)))))) (L (O (Q (S (N (K 40)) jSB)) (Q (S jSB (N (K 39)))))))) (B 180 (L (O (Q (S (N (K 51)) jSB)) (Q (S jSB (N (K 50)))))) (B 181 (L (O (Q (S (N (K 56)) jSB)) (Q (S jSB (N (K 55)))))) (L (O (Q (S jSF jSAB)) (Q (S jSAB jSAY))))))) (B 185 (B 183 (L (O (Q (S jSY jSB)) (Q (S jSB (N (K 7)))))) (B 184 (L jSKP) (L (O (Q (S (K 3) jS1)) (Q (S jS1 (K 4))))))) (B 187 (B 186 (L jSJw) (L (O (Q (S (K 52) jSD)) (Q (S jSD (K 54)))))) (B 188 (L (O (Q (S (K 84) jSD)) (Q (S jSD (K 86))))) jSi)))) (B 195 (B 192 (B 190 (L jSJz) (B 191 (L (O (Q (S (N (K 31)) jSB)) (Q (S jSB (N (K 30)))))) (L (O (Q (S (N (K 47)) jSB)) (Q (S jSB (N (K 46)))))))) (B 193 (L (O (Q (S (N (K 63)) jSB)) (Q (S jSB (N (K 62)))))) (B 194 jSBq (L jSCk)))) (B 198 (B 196 (L jSJ0) (B 197 (L (O (Q (S (K 18) jSR)) (Q (S jSR (K 19))))) (L (O (Q (S (K 29) jSR)) (Q (S jSR (K 30))))))) (B 200 (B 199 (L (O (Q (S (K 34) jSR)) (Q (S jSR (K 35))))) (L (O (Q (S (K 45) jSR)) (Q (S jSR (K 46)))))) (B 201 (L (O (Q (S (K 50) jSR)) (Q (S jSR (K 51))))) (L jSCu)))))))))
+abbrev jNB:=(B 52 (B 26 (B 13 (axL 0 jSV (L (Q (A (D 7) jSL))) jSAW jSBL jSC0 (L (Q (A (D 11) jSL))) jSBi jSBy jSAv jSW (L (Q (S jSFB jSC))) (L (Q jSDO)) jSCK) (axL 13 jSBk jSCL jSCa jSh jSCM jSBN (L (O (Q jSCY) (Q (A (S (A (S (D 1) (V 5)) jST) jSt) jS6)))) (L (Q (A jSCP jSC))) (L (Q (A jSCQ jSAw))) (L (Q (S jSCR jSAw))) (L jSHL) (L jSHN) jSDP)) (B 39 (B 32 (axE 26 jSDQ (L (Q (A jSHO (C 3 11)))) (L (O (Q (S (V 9) jSQ)) (Q (A (S jSF (V 9)) jSQ)))) (L (Q (A (A (S (A (S (S (A (A (S (C 10 0) (C 6 1)) (C 3 3)) jSAU) (C 6 5)) (C 11 6)) (C 49 7)) (C 21 8)) jSl) (C 9 11)))) (L (O (Q (D 14)) (O (Q jSCb) (Q (S jSQ (K 1)))))) (L (Q (A (A (A (S (S (D 3) jSl) jSG) (V 5)) jSt) jSK)))) (azF 32 (Q (S (S (S (A (A (V 3) jSJ) jSM) (V 5)) jSQ) (V 9))) (Q jSCz) (O (Q (A (S (V 25) jSO) jSY)) (Q (S (S jSO (V 25)) (K 0)))) (O (Q (S jSY jSHP)) (Q (S jSHP (K 0)))) (O (Q (S jSY jSHQ)) (Q (S jSHQ (K 0)))) (Q (S (K 4) jSa)) (Q (S (K 4) (V 24))))) (azL 39 (Q (S (K 4) (V 25))) (O (Q (D 24)) (Q (S (V 24) (K 4)))) (Q (A jSDR jSa)) jSHR (Q jSHS) (O (Q (S (K 0) (A jSAe jSAJ))) (Q (S (A jSAe jSAJ) (K 4)))) (O (Q (S (K 0) jSHT)) (Q (S jSHT (K 8)))) jSHU (Q (A jSCN jSH)) (Q (A jSCO (C 3 15))) jSHV (O jSs (O (Q jSEx) (Q (S (S (D 2) jSK) jSQ)))) jSHW))) (B 78 (B 65 (axL 52 (L jSHX) (L jSHY) (L (O jSBm (Q (D 18)))) (L jSHZ) jSCS (L jSHc) (L jSHe) (L jSDS) (L (O jSA9 jSC8)) (L jSHg) (L jSCW) jSE5 (L (O (Q jSDC) (O jSA9 (O jSAV (Q (S jSDO (K 1)))))))) (axL 65 (L jSCX) jSBP jSAv jSDP jSDQ (L jSHh) (L jSHi) (L jSHj) jSFA (L jSHl) (L (O (Q jSFC) jSHm)) (L (Q (A (S (A (A (S (A (S (A (S (C 2 0) (C 2 1)) (C 1 2)) (C 1 3)) (C 1 4)) (C 1 6)) (C 8 7)) (C 2 9)) (C 1 10)) (C 1 22)))) (L (Q jSHn)))) (B 91 (B 84 (axE 78 (L (Q (A jSHo (C 24 11)))) (L (Q jSHp)) jSAx jSBR (L (Q (V 25))) (L (Q (S (K 4) (V 25))))) (azF 84 (Q (A jSDR jSa)) jSHR (Q jSHS) (T (A (A (A (S (A (S (A (S (C 118 0) (C 74 1)) (C 20 3)) (C 54 5)) (C 1392 7)) (C 1180 8)) (C 1888 9)) (C 1888 11)) (C 19 22)) (K 0)) jSHq jSHr jSDT)) (B 98 (B 94 (axB 91 (L jSHs) (L jSHt) jSAX) (azC 94 (O (Q (S (K 4) jSBS)) (Q (S jSBS (K 8)))) (O (Q (S jSI (S (S (V 1) (V 5)) (V 0)))) (Q (S (S (S (V 1) (V 5)) (V 0)) (K 0)))) (O (Q (S jSI (S jSg jSBQ))) (Q (S (S jSg jSBQ) (K 0)))) jSHu)) (azF 98 (O (Q (S jSY jSHv)) (Q (S jSHv (K 0)))) jSHw (O (Q (S jSI (S (V 0) jSN))) (Q (S (S (V 0) jSN) (K 0)))) jSHy (O (Q (S jSF (S jSP jSM))) (Q (S (S jSP jSM) (K 0)))) jSHz jSH0)))))
+abbrev jNC:=(B 57 (B 28 (B 14 (axM 0 jSBL jSBi jSBy jSAv jSW (L (Q (S jSFB jSC))) (L (Q jSDO)) jSBk jSCL (L (O (Q (D 13)) (Q (D 9)))) (L (O jSs jSH1)) jSBN (L (Q (A jSCP jSC))) (L (Q (A jSCQ jSAw)))) (axM 14 (L (Q (S jSCR jSAw))) (L jSHL) jSDP jSDQ jSCS (L (Q (A jSHO (C 3 11)))) (L (O (Q (S (A (A jSF (V 0)) jSd) jSN)) (Q (A (S (D 0) jSd) jSN)))) (L (O (Q (A (S (K 0) jSQ) (V 9))) (Q (S jSBA (K 8))))) jSBx (L (Q (A (D 7) jSL))) jSAW jSCK jSCa jSh)) (B 42 (B 35 (B 31 (axB 28 jSCM (L jSHU) (L (Q (A jSCN jSH)))) (azC 31 (Q (A jSCO (C 3 15))) jSHV jSHW jSHX)) (azF 35 jSHY (O jSBm (Q (D 18))) jSHZ jSC6 jSHc jSHe (O (Q (D 14)) (O (Q (D 13)) jSCU)))) (axN 42 (L jSHg) (L jSC9) (L jSCW) jSE5 (L jSCX) jSBP jSV jSAv (L jSHN) jSDP jSDQ (L jSHh) (L jSHi) (L jSHj) (L (O (Q jSCY) (Q (S (S (S (A jS6 jST) (V 5)) jSt) (V 1)))))))) (B 85 (B 71 (azM 57 jSHl (Q (S jSL (V 11))) (O (Q jSFC) jSHm) (Q (A (A (S (A (S (A (A (S (C 7 0) (C 9 2)) jSc) (C 3 4)) jSd) (C 24 7)) (C 8 8)) (C 1 10)) (C 2 11))) (Q jSHn) (Q (A jSHo (C 24 11))) (Q jSHp) (T (A (A (S (A (S (A (S (C 9 0) (C 12 2)) jSc) (C 12 4)) (C 8 5)) (C 12 6)) (C 40 7)) (C 144 11)) (K 0)) (O (Q (S jSA jSBT)) (Q (S jSBT (K 0)))) jSHJ jSHq (O (Q (S jSA (S (V 2) (V 0)))) (Q (S (S (V 2) (V 0)) (K 0)))) (O (Q (S jSA jSBz)) (Q (S jSBz (K 0)))) jSHz) (azM 71 jSHr jSHs (O (Q (S jSF (S jSBA jSM))) (Q (S (S jSBA jSM) (K 0)))) jSDL jSH2 (O (Q (S jSA jSDW)) (Q (S jSDW (K 0)))) (O (Q (S jSA jSH3)) (Q (S jSH3 (K 0)))) jSHw (O (Q (S jSA jSDX)) (Q (S jSDX (K 0)))) jSHu (O (Q (S jSA (S (V 4) jSM))) (Q (S (S (V 4) jSM) (K 0)))) (O (Q (S (K 0) jSDV)) (Q (S jSDV (K 4)))) jSHt (O jSE6 jSDD))) (B 99 (B 92 (axF 85 (L (O (Q (S (K 0) jSBS)) (Q (S jSBS (K 4))))) (L (O (Q (S jSY jSBA)) (Q (S jSBA (K 0))))) (L (O (Q (S (K 0) jSDY)) (Q (S jSDY (K 4))))) (L (O (Q (S jSF jSBS)) (Q (S jSBS (K 0))))) jSFD (L (O (Q jSDa) jSFE)) (L (O (Q (S jSF (S jSN jSBQ))) (Q (S (S jSN jSBQ) (K 0)))))) (azF 92 (O (Q (S jSY (S jSAe jSAU))) (Q (S (S jSAe jSAU) jSF))) (O (Q (S (K 0) jSBz)) (Q (S jSBz (K 1)))) jSHy (O (Q (S (K 0) (S (C 2 0) (C 3 17)))) (Q (S (S (C 2 0) (C 3 17)) (K 4)))) (O (Q (S jSI (S jSk (C 3 0)))) (Q (S (S jSk (C 3 0)) (K 0)))) (O (Q (S jSF jSH4)) (Q (S jSH4 (K 0)))) (O (Q (S (K 0) (S jS0 (C 2 20)))) (Q (S (S jS0 (C 2 20)) (K 2)))))) (azN 99 (O (Q (S jSA (A (V 0) jSr))) (Q (S (A (V 0) jSr) (K 0)))) (O (Q (S jSF jSH5)) (Q (S jSH5 (K 0)))) (O (Q (S jSA jSAf)) (Q (S jSAf (K 0)))) (O (Q (S jSF jSDY)) (Q (S jSDY (K 0)))) (O (Q (S jSF jSAe)) (Q (S jSAe (K 0)))) (O (Q (S jSF (A (M 2 jSDZ) jSAw))) (Q (S (A (M 2 jSDZ) jSAw) (K 0)))) (O (Q (S jSA (S (V 0) jSc))) (Q (S (S (V 0) jSc) (K 0)))) (O (Q (S jSY (A jSP jSA8))) (Q (S (A jSP jSA8) (K 0)))) (O (Q (S jSA (S (C 2 0) (C 3 3)))) (Q (S (S (C 2 0) (C 3 3)) (K 0)))) (O (Q (S jSI jSB0)) (Q (S jSB0 (K 0)))) jSH0 jSH6 (O (Q (S jSI jSBz)) (Q (S jSBz jSA))) (O (Q (S (K 8) jSBS)) (Q (S jSBS (K 12)))) (O (Q (S jSF (A jSDW jSd))) (Q (S (A jSDW jSd) (K 0))))))))
+abbrev jND:=(B 80 (B 40 (B 20 (B 10 (axI 0 jSBx (L (Q (A (D 7) jSH))) jS7 jSBL jSC0 (L (Q (V 3))) jSBi jSBy jSAv jS8) (axI 10 (L (Q (S jSDb jSN))) (L (Q jSDc)) jSCK jSBk jSCL jSW jSAd jSh jSCM (L (O jSs jSH1)))) (B 30 (B 25 (axD 20 jSBN (L (O (Q jSCY) (Q (A (S (A (S (D 1) (V 5)) jST) jS6) jSAw)))) (L (Q (A jSCO (C 3 17)))) (L (Q (A jSCP jSN))) (L jSH7)) (azD 25 (Q (A jSCQ jSAu)) (Q (S jSCR jSAu)) jSH8 jSH9 (Q jSFF))) (axI 30 (L jSIA) (L jSIB) jSDd (L (O jSDG (Q jSG))) (L jSIC) (L (Q jSID)) jSCS (L jSIE) (L (Q (A (A (S (A (S (S (A (A (S (S (C 10 0) (C 7 1)) (V 2)) (C 4 3)) (C 9 4)) (C 7 5)) jSd) (C 39 7)) (C 6 8)) (C 10 9)) (C 5 13)))) (L (Q jSIF))))) (B 60 (B 50 (axI 40 (L (Q (A (A (S (A (S (A (A (S (C 11 0) (C 16 2)) (C 4 3)) (C 8 4)) jSd) (C 40 7)) (C 4 8)) (C 8 9)) (C 4 13)))) (L (Q jSIG)) jSAx jSDe (L (Q jSIH)) jSBR (L jSFG) (L (Q jSX)) jSDf (L (O (Q (S (V 9) jSC)) (Q (A (S jSI (V 9)) jSC))))) (azI 50 jSC6 (O jSs (Q (A jSA (V 2)))) jSII (O (Q (D 4)) (Q (A jSA (V 4)))) (O (Q (S (S jSF (V 0)) jSd)) (Q (A (V 0) jSd))) (O (Q jSIJ) jSIK) jSIL (O jSIM (Q jSIN)) (O (Q (S (K 2) (V 4))) (Q (A jSAY (V 4)))) jSIO)) (B 70 (azI 60 (O (Q (S (A (S (A (S jSF jSJ) jSK) jSS) (V 24)) jSX)) (Q (A (S (A jSP jSS) (V 24)) jSX))) (O (Q jSIP) (Q jSIQ)) (O jSFH (Q (A jSAM (V 4)))) (O (Q (A (S (K 8) (V 0)) jSd)) (Q (S (A jSBU (V 0)) jSd))) (O (Q (A (S (K 4) (V 0)) jSc)) (Q (S (A jSY (V 0)) jSc))) (O (Q (S (A (S (S (A (A (S (C (-4) 9) jSJ) jSK) jS3) jSS) (C 4 23)) (V 24)) jSX)) (Q (A (S (A (A (S (S (A (A jSF (C 4 9)) jSJ) jSK) jS3) jSS) (C 4 23)) (V 24)) jSX))) jSIS (O (Q (A (D 2) (K 1))) (Q (S (V 2) (K 2)))) (O (Q (A (N jSP) (K 4))) jSFE) (O (Q (A (N (A jSDh (C (-2) 19))) jSF)) (Q (S (A jSDh (C (-2) 19)) (K 0))))) (azI 70 (O (Q (A (N (A jSDh (C (-2) 22))) jSF)) (Q (S (A jSDh (C (-2) 22)) (K 0)))) (O jSBO (O (Q jSCb) (Q (S jSC (K 1))))) (O (Q (A (N jSIT) jSF)) (Q (S jSIT (K 0)))) (O (Q (A (N jSIU) jSF)) (Q (S jSIU (K 0)))) (O (Q (A (N jSDi) jSF)) (Q (S jSDi (K 0)))) (O (Q (A (N jSDi) (K 0))) (Q (S jSDi (K 4)))) (Q jSCz) jSDS (O (Q jSDC) (O jSA9 (O jSBm (Q (S jSDc (K 1)))))) (O (Q (A (S (V 31) jSU) (K 4))) (Q (S (S jSU (V 31)) (K 8)))))))) (B 120 (B 100 (B 90 (azI 80 (O (Q (S (K 0) jSIV)) (Q (S jSIV (K 4)))) (Q (S (K 2) (V 29))) (Q (S (K 2) (V 30))) (Q (S (K 2) (V 31))) (O (Q (D 31)) (Q (S (V 31) (K 2)))) (Q (V 29)) (Q (V 30)) (Q (V 31)) jSCX (O (Q (S (K 1) (V 3))) (O (Q (S (V 3) (K 3))) (Q (D 6))))) (axI 90 (L (O (Q (S jSDb (C 3 17))) (P (Q (S (S (S (S (A (V 5) jS6) jSN) (V 7)) (V 3)) jSl)) (Q (A (A (A (A (S (D 5) jS6) jSN) (V 7)) (V 3)) jSl))))) (L jSIW) (L (Q (A jSCN jSO))) jSIX (L jSIY) (L jSIZ) jSIa (L jSIc) (L jSC9) (L jSCW))) (B 110 (axI 100 (L (O jSAV (Q (D 9)))) jSBP jSV jSAv (L (Q jSFF)) jSDd (L (O jSE4 (Q jSM))) (L jSId) (L (Q (S jSH (V 11)))) (L (O jSAV (Q (S (A (S (A (A (V 3) jS0) jS3) (V 7)) jSH) jSN))))) (axI 110 (L (O (Q jSFJ) jSIe)) (L (Q (A jSDj jSa))) jSAx jSDe jSBR (L jSFG) (L (Q (V 25))) (L (Q (S (K 2) (V 25)))) (L (Q jSX)) jSDf))) (B 140 (B 130 (azI 120 (T (A (A (S (A (S (S (A (A (S (C 23 0) (C 17 1)) (C 21 3)) (C 90 4)) (C 51 5)) (C 7 6)) (C 138 7)) (C 72 8)) (C 161 9)) (C 10 13)) (K 0)) (O (Q (S jSI (S (V 0) (C 2 22)))) (Q (S (S (V 0) (C 2 22)) (K 0)))) (O (Q (S jSI jSDk)) (Q (S jSDk (K 0)))) (O (Q (S jSF (S jSDl jS3))) (Q (S (S jSDl jS3) (K 0)))) (O (Q (S (K 0) jSAy)) (Q (S jSAy (K 4)))) (O (Q (S jSI jSDm)) (Q (S jSDm (K 0)))) (O (Q (S (K 0) jSDn)) (Q (S jSDn (K 4)))) (O (Q (S (K 0) jSBV)) (Q (S jSBV (K 4)))) jSDo (O (Q (S jSI (S (V 0) jS3))) (Q (S (S (V 0) jS3) (K 0))))) (B 135 (azD 130 (O (Q (S jSF jSAy)) (Q (S jSAy (K 0)))) jSDp (O (Q (S jSF jSDm)) (Q (S jSDm jSI))) (O (Q (S jSF jSDq)) (Q (S jSDq (K 0)))) (O (Q (S jSF (A (S jS3 jSG) jSX))) (Q (S (A (S jS3 jSG) jSX) (K 0))))) (axD 135 (L (O (Q (S (K 4) jSDn)) (Q (S jSDn (K 8))))) (L (O (Q jSDr) (Q (S jSX (K 2))))) (L (O (Q (S jSF jSDk)) (Q (S jSDk jSI)))) jSFL (L (O (Q (S (K 4) jSBV)) (Q (S jSBV (K 8)))))))) (B 150 (azI 140 (O (Q (S (K 0) jSDq)) (Q (S jSDq (K 4)))) (O (Q (S (K 2) (S (V 0) (C 4 13)))) (Q (S (S (V 0) (C 4 13)) (K 4)))) (O (Q (S (K 8) jSBV)) (Q (S jSBV (K 12)))) jSIf (O (Q (S jSI (S (C 2 22) (V 0)))) (Q (S (S (C 2 22) (V 0)) (K 0)))) (O (Q (S jSF jSBV)) (Q (S jSBV (K 0)))) (O (Q (S (K 0) (S jSBQ (M 3 jSAe)))) (Q (S (S jSBQ (M 3 jSAe)) (K 4)))) jSDM (O (Q (S jSY jSAy)) (Q (S jSAy jSF))) jSCd) (B 155 (axD 150 jSBW (L (O (Q (S (K 0) (M 2 (S (V 0) jSG)))) (Q (S (M 2 (S (V 0) jSG)) (K 4))))) jSAF (L jSIg) (L (O (Q (S jSZ jSIh)) (Q (S jSIh (K 20)))))) (azD 155 (O (Q (S (K 4) jSAy)) (Q (S jSAy (K 8)))) (O (Q (S (K 8) jSCc)) (Q (S jSCc (K 12)))) jSIi (O (Q (S (K 8) jSAy)) (Q (S jSAy (K 12)))) jSDL))))))
+abbrev jNE:=(B 70 (B 35 (B 17 (B 8 (B 4 jSIj (axB 5 jSFO jSAc jSEu)) (B 12 (azC 8 (Q jSBj) (Q jSDs) (Q (S (C 2 28) jSH)) (Q (S (A jSH (K 1)) (C 2 28)))) (axD 12 (L (Q jSC7)) jSBk (L jSFP) (L jSFQ) (L jSFR)))) (B 26 (axH 17 jSBM jSAd jSBN jSC3 (L (Q jSFS)) (L jSFT) (L jSIl) jSCZ (L jSFU)) (axH 26 jSFV jSC4 jSFW (L jSFX) jSFY jSFZ jSBR jSAx (L jSFa)))) (B 52 (axP 35 (L jSFb) (L jSFc) jSFd jSBL (L (Q jSFe)) jSDI (L jSFf) (L jSFg) (L jSFh) (L jSFi) (L jSC5) (L jSFj) (L jSDF) (L jSDH) jSFk (L jSFl) jSFn) (B 61 (axH 52 jSFo jSh (L jSDE) (L jSFp) (L (Q jSFq)) jSV jSBP (L (Q jSCe)) (L (Q jSBB))) (azH 61 jSFr jSFs (Q (S (K 8) (V 27))) (Q (V 27)) jSIq (Q jSFt) (Q jSFu) (Q (A (A (A (A (S (A (S (A (S (S (A (A (S (S (C 15 0) (C 8 1)) (C 11 2)) (V 3)) (C 13 4)) (V 5)) (V 6)) (C 66 7)) (C 21 8)) (C 11 25)) (C 6 10)) (C 38 11)) (C 2 12)) (C 7 29)) jSX)) (Q jSFv))))) (B 105 (B 87 (B 78 (azG 70 jSFw (Q (V 30)) jSFx jSFy (O (Q (A (A (V 29) jSO) (K 1))) (Q jSIr)) (Q (S jSA (A (A (A (A (S (A (A (S (A (A (A (S (S (C 98 0) (C 35 1)) (C 113 2)) (C 45 3)) (C 56 4)) (C 25 5)) (C 45 6)) (C 392 7)) (C 106 25)) (C 59 10)) (C 42 11)) (C 28 12)) (C 60 29)) (C 9 26)))) (O (Q (S (K 0) (V 27))) (Q (S (V 27) (K 8)))) (O (Q jSDa) jSFE)) (B 82 (azC 78 jSF0 jSDo jSDu (O (Q jSDr) (Q (S jSX jSZ)))) (axD 82 jSF1 jSF2 (L (O (Q (S jSI jSAN)) (Q (S jSAN (K 0))))) (L (O (Q (S jSA jSM)) (Q (S jSM (K 0))))) jSAq))) (B 96 (B 91 (azC 87 jSH6 jSIs jSCd jSIt) (axD 91 (L jSDM) jSAO jSf (L jSIu) (L jSB3))) (axH 96 (L (O (Q (S (K 0) jSN)) (Q (S jSN (K 1))))) jSAG (L jSIv) (L jSIw) (L jSF4) (L (O (Q (S jSA (V 0))) (Q (S (V 0) (K 0))))) (L jSIx) (L (O (Q (S (K 0) jSDv)) (Q (S jSDv (K 1))))) jSF5))) (B 122 (axP 105 (L (O (Q (S (K 0) (A (C 2 12) jSAL))) (Q (S (A (C 2 12) jSAL) (K 1))))) (L (O (Q (S (K 0) (A jSH jSK))) (Q (S (A jSH jSK) (K 1))))) (L (O (Q (S jSY jSP)) jSF3)) jSi (L (O (Q (S jSBC jSX)) (Q (S jSX (K 0))))) (L jSF6) jSF7 (L jSIy) (L jSIz) (L jSI0) jSF8 (L (O (Q (S (K 2) jSBB)) (Q (S jSBB (K 4))))) (L jSDT) jSm (L (O (Q (S jSF jSAf)) (Q (S jSAf jSI)))) (L (O (Q (S jSAY jSB4)) (Q (S jSB4 jSI)))) (L (O (Q (S jSAM jSAf)) (Q (S jSAf jSF))))) (B 131 (B 126 (axC 122 (L jSI1) (L (O (Q (S jSI jSJ)) (Q (S jSJ jSA)))) (L jSDp) jSF9) (azD 126 jSDJ jSI2 (O (Q (S (K 1) jSB2)) (Q (S jSB2 (K 2)))) (O (Q (S (K 1) jSDv)) (Q (S jSDv (K 2)))) (O jSCT (O jSBO (O (Q (S (K 2) jSBl)) (Q (S jSBl (K 4)))))))) (B 135 (axC 131 (L jSDx) (L (O (Q (S (K 0) jSDs)) (Q (S jSDs (K 2))))) (L (O (Q (S jSI (A jSg jSl))) (Q (S (A jSg jSl) jSA)))) jSGA) (azD 135 (O (Q (S jSA jSB2)) (Q (S jSB2 (K 0)))) (O (Q (S (K 2) jSAN)) (Q (S jSAN (K 4)))) (O (Q (S (K 4) jSAN)) (Q (S jSAN (K 6)))) (O (Q (S (K 4) jSg)) (Q (S jSg (K 6)))) jSI3))))))
+abbrev jNF:=(B 73 (B 36 (B 18 (B 9 (B 4 jSIj (B 6 jSFO jSI4)) (B 13 jSI5 (axD 13 (L jSFP) (L jSFQ) (L jSFR) jSBM jSAd))) (B 27 (axH 18 jSBN jSC3 (L (Q jSFS)) (L jSFT) jSCZ (L jSFU) jSFV jSC4 jSFW) (axH 27 (L jSFX) jSFY jSFZ jSBR jSAx (L jSFa) (L jSFb) (L jSFc) jSFd))) (B 54 (B 45 (B 40 (axC 36 jSBL (L (Q jSFe)) jSDI (L jSFf)) (azD 40 jSFg jSFh jSFi jSC5 jSFj)) (axH 45 (L jSDF) (L jSDH) jSFk (L jSFl) jSFn jSFo jSh (L jSDE) (L jSFp))) (B 63 (B 58 (axC 54 (L (Q jSFq)) jSV jSBP (L (O jSA9 (O (Q (A jSA (V 3))) (Q jSI6))))) (azD 58 (O jSA9 (O jSBO (Q jSI6))) (Q jSCe) (Q jSBB) jSFr jSFs)) (azI 63 (Q (S jSZ (V 27))) jSIq (Q jSFt) (Q jSFu) (O jSA9 (O (Q (D 3)) (O jSE7 (O (Q (A (V 0) (K 1))) (O (Q (S (D 0) (K 3))) (Q jSJ)))))) (Q jSI7) (Q jSFv) jSFw (Q (V 30)) jSFx)))) (B 109 (B 91 (B 82 (B 77 (azC 73 jSFy (Q (S jSA (A (A (A (S (A (S (A (S (S (A (A (S (S (C 104 0) (C 25 1)) (C 89 2)) (C 25 3)) (C 49 4)) (C 19 5)) (C 25 6)) (C 351 7)) (C 32 8)) (C 11 25)) jSr) (C 8 12)) (C 6 29)) (C 4 26)))) (O (Q (S (K 0) (V 27))) (Q (S (V 27) jSZ))) (O (Q (N jSg)) (Q (S jSg (K 2))))) (axD 77 (L jSF0) jSAO (L (O jSFK jSFm)) (L jSDo) (L (O (Q jSDa) (Q (S jSP jSZ)))))) (axH 82 (L jSB3) jSm jSF1 (L jSDp) (L jSDJ) jSF5 (L (O (Q (S (K 0) (V 29))) (Q (S (V 29) (K 1))))) (L jSIw) jSF8)) (B 100 (B 95 (axC 91 jSAG jSF7 (L (O (Q (S (K 0) jSBB)) (Q (S jSBB (K 2))))) (L jSI2)) (azD 95 jSIx jSI8 jSF6 jSIt jSCd)) (B 104 (axC 100 jSF2 (L jSIs) (L (O (Q (S (N (K 32)) jSX)) (Q (S jSX (K 0))))) (L jSI9)) (azD 104 (O (Q (S (K 4) jSa)) (Q (S jSa (K 6)))) (O (Q jSDr) (Q (S jSX (K 1)))) (O (Q (S jSI jSAP)) (Q (S jSAP jSA))) (O (Q (S jSBD jSAf)) (Q (S jSAf jSY))) (O jSCT (O jSBO (O (Q (S (K 20) jSBl)) (Q (S jSBl (K 22)))))))))) (B 127 (B 118 (azH 109 (O (Q (S (K 20) jSAN)) (Q (S jSAN (K 22)))) (O (Q (S (K 22) jSAN)) (Q (S jSAN (K 24)))) jSI0 (O (Q jSDr) (Q (S jSX (K 32)))) (O (Q (S (K 14) jSa)) (Q (S jSa jSZ))) (O (Q (S (K 32) jSX)) (Q (S jSX (K 64)))) jSIy jSIz (O (Q (S (K 2) jSDz)) (Q (S jSDz (K 3))))) (axH 118 (L (O (Q (S jSBU jSAf)) (Q (S jSAf jSBD)))) (L (O (Q (S (K 6) (V 4))) (Q (S (V 4) (K 7))))) jSF9 (L (O (Q (S (K 1) (V 4))) jSDA)) jSGA (L (O (Q (S (N (K 5)) jSB4)) (Q (S jSB4 jSF)))) (L jSJA) (L jSJB) (L (O (Q (S (K 2) (V 4))) (Q (S (V 4) (K 3))))))) (B 136 (B 131 (axC 127 (L jSDx) jSFL jSGB (L (O (Q (S (K 4) (V 4))) (Q (S (V 4) (K 5)))))) (azD 131 jSB5 (O jSFH (Q (S (V 4) (K 6)))) jSJC (O (Q (S jSF jSAP)) (Q (S jSAP jSAY))) (O (Q (S (K 3) jSDz)) (Q (S jSDz (K 4)))))) (axI 136 (L (O (Q (S (K 3) jSAP)) (Q (S jSAP (K 4))))) (L jSI1) (L (O (Q (S (K 3) jSBX)) (Q (S jSBX (K 4))))) (L jSF4) jSAq (L jSHK) jSFD (L (O (Q (S jSZ jSAN)) (Q (S jSAN (K 18))))) (L (O (Q (S (N (K 32)) jSP)) (Q (S jSP jSBC)))) (L jSJD))))))
+abbrev jNG:=(B 55 (B 27 (B 13 (B 6 (axB 2 (axB 0 jSBx (L jSFN) jSAC) jSBi jSFO) (B 9 jSI4 jSI5)) (axM 13 (L jSFP) (L jSFQ) (L jSFR) jSBM jSAd jSBN jSC3 (L (Q jSFS)) (L jSFT) (L jSIl) jSCZ (L jSFU) jSFV jSC4)) (B 41 (axM 27 jSFW (L jSFX) jSFY jSFZ jSBR jSAx (L jSFa) (L jSFb) (L jSFc) jSFd jSBL (L (Q jSFe)) jSDI (L jSFf)) (B 48 (azF 41 jSFg jSFh jSFi jSC5 jSFj jSDF jSDH) (axF 48 jSFk (L jSFl) jSFn jSFo jSh (L jSDE) (L jSFp))))) (B 82 (B 68 (B 61 (axE 55 (L (Q jSFq)) jSV jSBP (L (Q jSCe)) (L (Q jSBB)) (L jSFr)) (azF 61 jSFs (Q jSFt) (Q jSFu) (Q jSI7) (Q jSFv) jSFw jSFx)) (axM 68 (L jSFy) (L (Q (S jSA (A (A (S (A (A (S (A (A (A (S (S (C 14 0) (C 5 1)) (C 19 2)) (C 7 3)) (C 6 4)) (C 3 5)) (C 7 6)) (C 49 7)) (C 12 25)) (C 8 10)) (C 6 11)) (C 8 29))))) (L (O (Q (S (N (K 32)) jSP)) jSF3)) (L (O (Q jSDa) (Q (S jSP (K 32))))) (L jSF0) jSF2 (L jSDo) (L (O (Q (S (K 0) (S jSC1 jSA7))) (Q (S (S jSC1 jSA7) (K 1))))) (L jSDp) jSAq (L jSI8) jSi (L jSF4) (L jSD0))) (B 96 (axM 82 (L (O (Q (S (K 0) jSDy)) (Q (S jSDy (K 1))))) jSm jSFD (L jSIv) jSF7 (L jSF6) jSAG jSBW jSAO (L (O (Q (S (N (K 22)) jSAf)) (Q (S jSAf jSB6)))) jSF1 (L (O (Q (S (K 32) jSP)) (Q (S jSP (K 64))))) (L (O (Q (S jSA (V 5))) (Q (S (V 5) (K 0))))) (L (O (Q (S (K 8) jSa)) (Q (S jSa (K 10)))))) (axM 96 (L jSI9) (L (O (Q (S jSBD jSJ)) (Q (S jSJ (N (K 9)))))) (L (O (Q (S (K 9) jSBX)) (Q (S jSBX (K 10))))) jSF5 (L (O (Q (S (K 20) jSBB)) (Q (S jSBB (K 22))))) (L jSDT) (L jSIu) (L jSDL) jSF8 (L jSDJ) jSF9 (L (O (Q (S (K 0) jSJ)) jSCV)) (L jSCd) (L jSI3)))))
+abbrev jNH:=(B 62 (B 31 (B 15 (axN 0 jSBx jSV (L (Q (A (D 7) jSH))) jS7 jSBL jSC0 (L (Q (V 3))) jSBi jSBy jSAv jS8 (L (Q (S jSDb jSN))) (L (Q jSDc)) jSCK jSBk) (axO 15 jSCL jSW jSh jSCM jSBN (L (Q (A jSCO (C 3 17)))) (L (O (Q (S jSDb (C 3 17))) (P (Q (A (S jSEv jS6) jSN)) (Q (S (A jSEw jS6) jSN))))) (L (O jSs (O (Q jSEx) (Q (S (S (D 2) jSK) jSC))))) (L jSH7) (L (Q (A jSCQ jSAu))) (L (Q (S jSCR jSAu))) (L jSH8) (L jSH9) (L jSIB) jSDd (L (O jSE4 (Q jSM))))) (B 46 (axN 31 (L (Q jSID)) jSCS (L jSIE) (L (Q jSIF)) (L (Q jSIG)) jSDe (L (Q jSIH)) jSDf (L (Q (S (K 2) (V 27)))) (L (O (Q (D 20)) (Q (A jSI jSM)))) (L jSC6) (L (O (Q (A (D 19) jSX)) (Q (S (A jSF jSG) jSX)))) (L (O (Q (A (S jSF (V 0)) jSd)) (Q jSAe))) (L jSII) (L (O (Q (D 23)) (Q (A jSI jSa))))) (B 54 (azG 46 (O (Q jSIJ) jSIK) jSIL (O jSIM (Q jSIN)) jSIO (O (Q (D 26)) (Q (A jSI jSX))) (O (Q (S jSY jSr)) (Q (A (K 4) jSr))) (O (Q (A (A (S jSF jSJ) jSK) (C 2 22))) (Q (S jSP (C 2 22)))) (O (Q jSIP) (Q jSIQ))) (B 58 (azC 54 (O (Q (A (S (K 4) (C 5 10)) jSK)) (Q (S (A jSY (C 5 10)) jSK))) (O (Q (S (S (K 8) (V 0)) jSd)) (Q (A (A jSBU (V 0)) jSd))) (O (Q (A (S (S (A (S (K 4) (C 4 9)) jS3) jSG) (C 4 23)) jSX)) (Q (S (A (A (S (A jSY (C 4 9)) jS3) jSG) (C 4 23)) jSX))) jSIS) (axC 58 (L (O (Q jSDg) (O jSBm (O (Q (S jSD1 (K 6))) (Q (S (K 4) jSD1)))))) (L (O (Q jSDg) (O jSBm (O (Q (S jSD1 (K 8))) (Q (S (K 6) jSD1)))))) jSIa (L (O (Q jSCb) jSCU))))))) (B 93 (B 77 (axN 62 (L (Q jSCz)) (L (Q (A (S (A jSDj jSU) jSG) jSX))) (L (Q (A (S (A jSDj jSU) jSM) (V 27)))) (L jSCX) (L (Q (A (A (A (S (A (S (S (A (A (S (C 2 0) (C 3 2)) jSc) (C 6 4)) jSk) jSd) (C 13 7)) (C 4 8)) (C 2 9)) (C 3 11)) jSQ))) jSAd (L jSIW) (L (Q (A jSCN jSO))) (L (Q (A jSCP jSN))) (L jSIA) jSIX (L jSIY) (L jSIZ) (L jSIc) (L jSC9)) (axO 77 (L jSCW) (L (O jSAV (Q (D 9)))) jSBP jSV jSAv (L (Q jSFF)) jSDd (L (O jSDG (Q jSG))) (L jSIC) jSFA (L (O (Q jSCY) (Q (S (S (S (A jSAw jST) (V 5)) jS6) (V 1))))) (L jSId) (L (Q (S jSH (V 11)))) (L (O (Q jSFJ) jSIe)) (L (Q (A (A (A (S (A (S (A (A (S (S (C 5 0) (C 2 1)) (C 6 2)) (C 4 3)) (C 7 4)) (C 4 6)) (C 21 7)) (C 1 8)) (C 14 9)) (C 6 11)) (C 7 13)))) (L (Q (A (A (S (A (S (S (A (A (S (S (C 59 0) (C 42 1)) (C 15 2)) (C 20 3)) (C 34 4)) (C 17 5)) (C 5 6)) (C 244 7)) (C 42 8)) (C 52 9)) (C 26 13)))))) (B 109 (axO 93 (L (Q (A jSDj jSa))) jSAx jSDe jSBR (L jSFG) (L (Q jSX)) jSDf (L (T (A (A (A (S (A (A (A (S (C 25 0) (C 50 2)) (C 23 3)) (C 42 4)) (C 4 5)) (C 23 6)) (C 100 7)) (C 74 9)) (C 37 13)) (K 0))) (L (O (Q (S (K 2) jSBT)) (Q (S jSBT (K 3))))) (L jSJA) (L jSIf) (L (O (Q (S (K 32) jSP)) (Q (S jSP (K 36))))) jSGA (L (O (Q (S jSZ jSDl)) (Q (S jSDl (K 20))))) (L (O (Q (S (K 20) jSB1)) (Q (S jSB1 (K 24))))) (L (O (Q (S (K 28) jSP)) (Q (S jSP (K 32)))))) (B 117 (axG 109 (L jSDT) (L jSH2) jSAF (L (O (Q (S (K 8) jSB1)) (Q (S jSB1 (K 12))))) (L (O (Q (S (K 0) (V 24))) (Q (S (V 24) (K 2))))) (L jSIg) (L (O (Q (S (K 0) jSB0)) (Q (S jSB0 (K 1))))) jSFL) (azG 117 (O (Q (S (K 0) jSBT)) (Q (S jSBT (K 1)))) jSCd jSDM (O (Q (S (K 4) jSQ)) (Q (S jSQ (K 5)))) jSIi jSJD (O (Q (S (K 24) jSP)) (Q (S jSP (K 28)))) (O (Q (S (N (K 7)) jSJ)) (Q (S jSJ jSAM))))))))
+abbrev jNI:=(B 12 (B 6 (B 3 jSCf jSJE) (axE 6 jSj jSV jSb jS4 jS2 jSAg)) (axK 12 jSAr jSAs (L jSGE) jSo (L (O jSs jSJG)) jSAh jSB7 jSD2 jSp (L jSB8) jSGF jS9))
+abbrev jNJ:=(B 7 (B 3 jSCf (axB 4 jSGG jSV jSb)) (axF 8 jSGH jSAg jSBE jSAi (L jSD3) jSB7 jSD2))
+abbrev jNK:=(B 20 (B 10 (B 5 jSBa (B 7 (B 6 jSn jSAZ) jSJJ)) (B 15 (axC 10 jSAI jSBG jSW jSGK) (axD 15 jSAR jSAD jSb jSAg jSBE))) (B 30 (axI 20 jSe jSAj jSBH jSo jSB7 jSD2 jS9 (L jSB9) jSAG (L jSCg)) (axI 30 jSAF jSp jSAO jSBI jSAq jSf jSAA jSBb jSi jSBo)))
+abbrev jNL:=(B 31 (B 15 (B 7 (B 3 jSCA (B 5 (B 4 jSAd jSAQ) jSD5)) (axF 8 jSGL jSh jSW jSAc jS7 jSAR jSAD)) (axO 15 jSb jS4 jS2 jS8 jSAg (L jSGM) jSBE jSe jSv jSAk jSAl jSAm jSAn jSD2 jSGN jSAo)) (B 46 (axN 31 jSAa jSi (L jSB5) (L jSD6) jSGO (L jSCh) (L jSB9) jSAG jSAX jSGP jSAA jSf jSm jSAt jSAS) (axO 46 jSGQ jSAz (L jSCB) jSBq jSBr (L jSD7) (L jSD8) (L jSB8) jSGR jSGS jSBs jSGT jSGU jSGV (L jSJK) jSGW)))
+abbrev jNM:=(B 12 (B 6 (B 3 jSCf jSJE) (axE 6 jSj jSAI jS4 jS2 jSAg jSAr)) (axL 12 jSAs (L jSGE) jSo jSBc jSAh jSA0 jSBd jSD9 jSp (L jSB8) (L jSCi) jSGF jS9))
+abbrev jNN:=(B 10 (B 5 jSGX (B 7 (B 6 jSh jSAI) jSJL)) (axJ 10 jSAg jSBE jSAi (L jSJM) jSBe jSA0 jSBd (L jSEB) jSD9 (L jSCC) jSGY))
+abbrev jNO:=(B 13 (B 6 (B 3 jSCf (axB 3 jSn jSAZ jSj)) (axF 6 jSh jSAI jSb jSAg jSBE jSe jSv)) (axM 13 jSAj jSA1 jSo jSA0 jSBd jSD9 jSp (L jSCi) jSAS jSAz jS9 jSBb (L jSD0) jSAq))
+abbrev jNP:=(B 46 (B 23 (B 11 (B 5 jSBa jSJO) (B 17 (B 14 (axB 11 jSBG jSAc jS7) jSJP) (axE 17 jS4 jS2 jS8 jSAg (L jSGM) jSBE))) (B 34 (axJ 23 jSe jSv jSAk jSAl jSAm jSAn jSA2 (L (Q jSM)) jSA0 jSBd (L jSEB)) (axK 34 jSD9 jSGN (L jSD7) jSAa jSAz jSm (L jSGZ) (L jSD6) jSf jSAX jSAO jSAo))) (B 69 (B 57 (axJ 46 jSAA jSGP jSAt jSi jSBW (L jSCB) (L jSJQ) (L jSCC) (L jSED) jSBr (L jSB5)) (axK 57 (L jSCh) (L jSJR) (L jSGa) jSBs jSGS (L jSB8) jSGT (L (O (Q (S (K 1) jSCD)) (Q (S jSCD (K 2))))) jSBq jSAS (L (O (Q (S (K 3) jSG)) (Q (S jSG (K 4))))) jSAF)) (B 81 (axK 69 (L jSCj) (L jSGb) (L jSJS) (L jSD8) jSGR (L (O (Q (S (K 26) jSD)) (Q (S jSD (K 28))))) jSGV (L jSJK) jSGU jSGc (L jSJT) (L (O (Q (S (K 17) jSR)) (Q (S jSR (K 18)))))) (axK 81 (L (O (Q (S (K 46) jSD)) (Q (S jSD (K 48))))) (L (O (Q (S (K 64) jSAH)) (Q (S jSAH (K 80))))) (L jSEE) (L jSGd) (L (O (Q (S (K 13) jSC)) (Q (S jSC (K 14))))) jSGe (L jSJU) (L jSCk) jSGW (L jSJV) (L jSCi) jSAG))))
+abbrev jNQ:=(B 22 (B 11 (B 5 jSBa (axB 7 (axB 5 jSBp jSn jSAZ) jSBZ jSGf)) (axJ 11 jSh jSAI jSBG jSW jS7 jSAR jSAD jSb jS4 jS2 jSAg)) (B 33 (axJ 22 jSAr jSAs (L jSGE) jSo jSBc jSAh jSA3 jSBJ jSBt jSBu jSEF) (axJ 33 (L jSB8) jSGF jSp jSBI (L jSJW) jSBf jS9 jSBv (L (O (Q (S (K 0) (V 9))) (Q (S (V 9) (K 8))))) jSm jSGg)))
+abbrev jNR:=(B 15 (B 7 (B 3 jSCA (axB 4 jSGh jSj jSV)) (B 11 (axC 7 jSh jSAI jSW jS7) jSJX)) (axO 15 jS2 jSAg jSBE jSe jSAi (L (O jSGD (Q (S (S (A jST (V 8)) (V 6)) (V 4))))) jSBe jSA3 jSBt jSBu jSEF jSAF jSBv (L (O (Q (S (K 1) jSQ)) (Q (S jSQ (K 2))))) (L jSCh) jSGY))
+abbrev jNS:=(B 16 (B 8 (B 4 jSJY (axC 4 jSn jSAZ jSj jSV)) (axG 8 jSh jSAI jSW jS7 jSAR jSAD jSb jSAg)) (axP 16 jSBE jSe jSAj jSA1 jSBH jSo jSA3 jSBJ jSBu jSEF jSp jSBI jSBf jSBv jSAA jS9 jSAq))
+abbrev jNT:=(B 53 (B 26 (B 13 (B 6 jSCl (B 9 jSEH (axB 10 jSEC jSBG jSW))) (B 19 (B 16 (B 14 jSAc jSGi) (axB 16 jSAD jSb jS4)) (axF 19 jS2 jS8 jSAg (L jSGM) jSBE jSe jSv))) (B 39 (axL 26 jSAk jSAl jSAm jSAn jSA2 jSA3 jSBJ jSBt jSBu jSEF jSGN jSAa (L (O jSGC (Q jSDB)))) (axM 39 (L jSGZ) jSAo jSi (L jSJZ) (L (O (Q (S jSC (K 4))) (O (Q (S (K 2) jSC)) jSEI))) jSf jSAX jSAO jSAA (L jSJa) (L jSD0) jSAt (L jSJQ) jSAF))) (B 80 (B 66 (axL 53 jSGP (L jSCB) (L jSB5) jSAz (L jSD7) jSBf jSBv jSm (L jSD6) (L jSCh) jSGB jSBq (L jSGb)) (axM 66 jSBr jSAS (L jSCC) (L jSJR) jSGO jSBW (L jSCg) (L jSED) (L jSB8) jSGT (L jSGj) (L jSGd) (L (O (Q (S jSC (K 6))) (O (Q (S (K 4) jSC)) jSEI))) (L jSJb))) (B 93 (axL 80 (L jSJC) jSGS (L jSGa) (L jSJB) (L jSJV) (L (O (Q (S (K 10) jSL)) (Q (S jSL (K 11))))) (L (O (Q (S jSBD jSG)) (Q (S jSG jSY)))) (L (O (Q (S jSC (K 10))) (O (Q (S (K 8) jSC)) jSEI))) jSGV jSGR (L jSGk) (L jSJc) (L jSJd)) (axM 93 (L jSJT) (L (O (Q (S (N (K 14)) jSG)) (Q (S jSG jSBU)))) (L jSJe) (L (O (Q (S (K 8) jSL)) (Q (S jSL (K 9))))) (L (O (Q (S (K 13) jSL)) (Q (S jSL (K 14))))) (L (O (Q (S jSBU jSG)) (Q (S jSG jSBD)))) jSGl (L jSJf) (L jSDx) (L jSEE) (L jSCj) (L jSJU) (L jSJg) jSGW))))
+abbrev jNU:=(B 10 (B 5 (B 2 jSEA (axB 2 jSAQ jSn jSAZ)) (axD 5 jSBZ jSj jSV jSb jS4)) (axI 10 jS2 jSA4 jSAr jSAs jSo (L (O jSs jSJG)) jSAh jSB7 jSEJ jSp))
+abbrev jNV:=(B 6 (B 3 jSCf (axB 3 jSn jSj jSV)) (B 9 (B 7 jSb jSGH) (axC 9 jSw jSAi jSB7 jSEJ)))
+abbrev jNW:=(B 19 (B 9 (B 4 jSEK (B 6 (B 5 jSAQ jSn) jSGm)) (B 14 (B 11 jSEC (axB 11 jSBG jSW jSAc)) (B 16 jSGi (axB 16 jSAD jSb jSw)))) (B 29 (axI 19 jSAj jSBH jSo jSB7 jSEJ jS9 (L jSB9) jSAG jSp (L jSCg)) (axI 29 jSAF jSAO jSBI (L jSCm) jSf jSAq jSAA jSBb jSi jSBo)))
+abbrev jNX:=(B 12 (B 6 (axE 0 jSBn jSBY jSAd jSAQ jSn jSj) (B 9 (B 7 jSV jSGH) (axB 9 jSw jSAk jSAl))) (axK 12 jSAm jSAn jSEJ jSBq jSm jSAS jSf jSBs jSBK jSAo jSAA jSAt))
+abbrev jNg:=(B 17 (B 8 jSEW (axF 9 jSGt jSV jSb jSA5 jSAb jSA4 (B 16 (L jSCn) jSW))) (B 25 (B 21 jSJ3 (axC 21 jSBc jSAh jSGp (L (O (Q jSJ4) (Q jSJ5))))) (axH 25 (L jSJ6) jSEX jSGx jSBo (L (O (Q (S jSY jSE)) (Q (S jSE jSF)))) (L (O (Q (S jSAM jSy)) (Q (S jSy jSF)))) jSi jSA6 jSp)))
+abbrev jNh:=(B 8 (B 4 jSGy jSJ7) (axH 8 jSA4 jSAC jSw jSAi (L jSD3) jSBw (L (Q jSGz)) jSCv jSEX))
+abbrev jNi:=(B 19 (B 9 jSJ8 (B 14 (B 11 jSEY (axB 11 jSA5 jSAb jSW)) (axD 14 jSAC jSw jSe jSv jSAj))) (B 28 (axH 19 jSA1 (L jSFM) (L jSEP) jSo jSBw jSA0 (L (Q jSGz)) (L (O jSCV jSJ9)) jSEX) (axI 28 jS9 (L jSKA) jSA6 jSp jSAz jSm jSf (L jSB3) jSBo (L (O (Q (S jSF jSEZ)) (Q (S jSEZ jSI)))))))
+abbrev jNj:=(B 45 (B 22 (B 11 (B 5 jSBa (axB 7 jSJN jSV jSEY)) (B 16 (axD 11 jSA5 jSCa jSAb jSBM jSAW) (B 19 jSKB (axB 19 jSe jSv jSAk)))) (B 33 (axJ 22 jSAl jSAm jSAn jSA2 (L jSG0) jSBw (L jSEa) (L (O (Q (S jSAL (V 7))) (Q jSCG))) (L (Q (S jSG (K 1)))) (L (Q jSGz)) (L (O (Q (S (C 8 19) jSH)) (Q (S jSH (C 16 19)))))) (axK 33 jSCv (L jSKC) (L jSKD) jSEX jSG1 jSAa jSAG jSG2 jSAS (L jSCt) jSf (L jSEb)))) (B 68 (B 56 (axJ 45 (L jSCr) (L jSEc) jSGQ jSm jSG3 (L jSEd) (L jSEe) (L jSCq) jSAt (L jSEf) (L jSEg)) (axK 56 (L jSCw) jSAX (L jSCs) jSAA jSBK jSAo (L jSKE) (L jSCB) (L jSEh) jSG4 (L jSEj) (L (O (Q (S jSBC jSz)) (Q (S jSz jSBU)))))) (B 79 (axJ 68 jSAz (L jSKF) (L jSCk) (L jSCj) (L jSCF) jSi jSBr (L (O (Q (S (N (K 24)) jSz)) (Q (S jSz jSB6)))) jSG5 (L (O (Q (S jSI jSO)) (Q (S jSO jSA)))) (L (O (Q (S (K 1) jSG)) (Q jSDB)))) (axK 79 (L jSEV) jSAF (L jSEl) jSG6 jSG7 (L jSJx) (L jSKG) (L jSGv) (L (O (Q (S (K 14) jSq)) (Q (S jSq jSZ)))) (L jSJt) jSG8 (L jSGw)))))
+abbrev jNk:=(B 13 jSKI (axL 13 jSA4 jSAW jSW jSAC jSAr jSAs jSo jSAh jS8 jSEm jSA6 jSp (L jSCI)))
+abbrev jNl:=(B 7 (B 3 (axB 0 jSBn jSGI jSAQ) (axB 4 jSGG jSV jSA5)) (axF 7 jSAb jSAW jSw jSAi jSBe jS8 jSEm))
+abbrev jNm:=(B 16 (B 8 jSEW (axF 9 jSG9 jSh jSb jSAW jSW jSAC jSe)) (axO 16 jSv jSAj jSA1 jSBH jSo jS8 jSEm jSA6 jSp jSAz jS9 jSm (L jSCm) jSBb jSf (L jSCI)))
+abbrev jNn:=(B 40 (B 20 (B 10 jSKJ (B 15 (B 12 jSCx jSKK) (axD 15 jSAW jSW jSAC jSw jSe))) (B 30 (axI 20 jSv jSAk jSAl jSAm jSAn jSA2 (L jSG0) (L jSEa) jSHA jS8) (axI 30 (L jSHB) (L (P (F jSH jSZ) (F jSZ jSH))) jSEm (L jSCs) (L jSEh) jSAS (L jSJ2) jSAG (L jSCq) jSAa))) (B 60 (B 50 (axI 40 jSf jSG3 jSm (L jSCw) jSAX (L jSEb) (L jSEj) (L jSCI) (L jSCr) jSAF) (axI 50 (L (O (Q (S jSY jS5)) (Q (S jS5 jSAM)))) (L jSKL) (L jSEd) jSG5 (L jSEc) jSAo (L jSEe) (L jSEf) jSBs (L jSKM))) (B 70 (axI 60 (L jSKN) (L (O (Q (S (K 10) jSCJ)) (Q (S jSCJ (K 11))))) (L (O (Q (S jSZ jSCG)) (Q (S jSCG (K 32))))) (L jSEg) jSAt (L (O (Q (S (K 4) jS5)) (Q (S jS5 (K 6))))) (L jSCC) (L (O (Q (S (K 8) jSz)) (Q (S jSz (K 12))))) jSAA (L jSKO)) (axJ 70 (L (O (Q (S (K 2) jS5)) (Q (S jS5 (K 4))))) jSHC (L (O (Q (S (K 2) jSCH)) (Q (S jSCH (K 4))))) jSAO jSi (L jSCt) jSBr (L (O (Q (S jSZ jSE)) (Q (S jSE (K 20))))) jSG4 (L jSEl) (L jSKP)))))
+abbrev jNs:=(B 32 (B 16 (B 8 jSEW (axF 9 jSGt jSV jSAI jSBG jSW jSAc jS7)) (axO 16 jSAR jSAD jSb jS4 (L (Q jSO)) jS2 jSA4 (L jSCn) jSAr jSAs jSo jSBc jSAh jSEp (L jSHD) jSGp)) (B 48 (axO 32 (L jSJl) jSBJ jSBt jSBu jSEq (L (O (Q (S jSF jSAE)) (Q (S jSAE (K 0))))) jSBI jS9 (L jSJn) jSi (L jSJp) (L (O (Q (S jSY jSAE)) (Q (S jSAE jSF)))) (L (O (Q (S jSF jSx)) (Q (S jSx jSI)))) (L jSB9) jSAF jSAO) (axP 48 jSf jSAG (L jSDu) jSAX jSAq (L jSB3) jSp jSHE jSAa jSBW jSm (L (O (Q (S (K 6) jSu)) (Q (S jSu (K 8))))) (L (O (Q (S (K 4) jSu)) (Q (S jSu (K 6))))) (L jSCm) jSBb (L jSEU) jSGg)))
+abbrev jNt:=(B 21 (B 10 (B 5 jSBa (B 7 jSD5 (axB 7 jSj jSV jSW))) (axJ 10 jS7 jSAR jSAD jSb jS4 jS2 jSw jSe jSv jSAi (L jSD3))) (B 32 (axJ 21 jSBe jSEp (L jSHD) jSA3 jSBJ jSBt jSEq (L jSKR) (L jSEU) jSf jSAa) (axJ 32 jSm (L jSKS) (L jSHF) jSHE jSAA jSi (L jSCh) (L (O (Q (S (K 4) jSx)) (Q (S jSx (K 6))))) (L jSKT) (L jSGZ) (L (O (Q (S (K 8) jSx)) (Q (S jSx (K 10))))))))
+abbrev jNu:=(B 27 (B 13 (B 6 jSCl (B 9 jSJh (axB 10 jSGf jSh jSAI))) (B 20 (B 16 (B 14 jSW jSGi) (axC 16 jSAD jSb jSw jSe)) (axF 20 jSv jSAj jSA1 (L jSFM) (L jSEP) jSBH jSo))) (B 41 (axM 27 jSCp jSEp (L (Q (S (K 3) jSU))) (L (O jSCV (O jSFz (Q (S (A jSM jSU) (V 11)))))) jSA3 jSBJ jSEq jSf jSp jSBI (L jSHF) jS9 jSAq jSBv) (axM 41 (L (O (Q (S (K 12) jSEr)) (Q (S jSEr jSZ)))) (L jSB9) jSAO jSAG jSBb jSm jSBo jSBK (L (O (Q (S (K 28) jSEr)) (Q (S jSEr (K 32))))) (L jSCF) jSBf (L jSCm) (L jSCg) jSAS)))
+abbrev jNv:=(B 51 (B 25 (B 12 (B 6 jSCl (B 9 jSEH (axB 9 jSh jSAI jSBG))) (B 18 (B 15 (B 13 jSW jSGK) (axB 15 jSAR jSAD jSb)) (axF 18 jS4 jS2 jSw jSe jSv jSAk jSAl))) (B 38 (axL 25 jSAm jSAn jSA2 jSEp (L jSHD) jSA3 jSBJ jSBt jSBu jSEq jSBq jSAa (L jSJa)) (axL 38 (L (O (Q (S (K 2) jSS)) (Q (S jSS (K 3))))) (L (O (Q (S jSAY jSM)) (Q (S jSM jSI)))) jSBs jSAF jSAX jSAA jSm jSBK jSAO (L (O (Q (S jSZ jSAE)) (Q (S jSAE (K 20))))) jSAo jSf (L jSB5)))) (B 76 (B 63 (B 57 (azE 51 jSCk jSJg jSEV jSJ1 (O jSGC (Q jSDB)) (O (Q (S (K 12) jSAE)) jSGr)) (axE 57 (L (O (Q (S jSAY jSBF)) (Q (S jSBF jSI)))) (L jSJZ) (L jSKT) jSBI (L jSD7) (L (O (Q (S jSA jSBF)) (Q (S jSBF (K 0))))))) (axL 63 (L jSKR) (L jSKS) (L jSHF) jSHE (L jSEU) jSGO (L jSGj) (L jSCg) jSBr jSGB jSBW (L jSCB) (L (O (Q (S (K 2) jSAB)) (Q (S jSAB (K 3))))))) (B 89 (axL 76 (L jSD8) jSAt (L jSED) (L jSCu) (L jSDu) (L jSD0) jSBf (L jSJy) jSBv (L jSGa) jSGl jSAS (L (O (Q (S jSI jSM)) (Q (S jSM jSA))))) (B 95 (azE 89 (O (Q jSES) (Q (S jSS (K 2)))) jSJb jSGk jSCF jSJe jSDx) (B 98 (axB 95 jSi (L (O (Q (S jSBD jSu)) (Q (S jSu jSY)))) (L (O (Q (S (K 40) jSx)) (Q (S jSx (K 42)))))) (azC 98 (O (Q (S (K 2) jSCD)) (Q (S jSCD (K 3)))) (O (Q (S jSZ jSx)) (Q (S jSx (K 18)))) (O (Q (S jSBU jSu)) (Q (S jSu jSBD))) jSGb))))))
+abbrev jN0:=(B 12 (B 6 jSGs (axB 8 jSKH jSV jSCx)) (axK 12 jSAb jSA4 jSW (L jSAV) jSAr jSAs jSo jSBc jSAh jSEt jSA6 jSp))
+abbrev jN1:=(B 5 jSGX (axE 5 jSA5 jSAb jSw jSAi jSBe jSEt))
+abbrev jN2:=(axN 0 jSBn jSBY jSn jSAZ jSj jSb jSW (L jSAV) jSe jSv jSAj jSA1 jSBH jSEt jSA6)
+abbrev jN3:=(B 101 (B 50 (B 25 (B 12 (B 6 jSCl (axB 8 jSEH jSh jSCx)) (axL 12 jSAb jSBM jSAW jSW (L jSAV) jSw jSe jSv jSAk jSAl jSAm jSAn jSA2)) (B 37 (axK 25 jSEt jSAo jSm jSAF jSAa (L jSCj) (L jSKO) jSf jSAt jSBK (L (O (Q (S (K 40) jSE)) (Q (S jSE (K 44))))) (L jSCF)) (B 43 (axE 37 jSAA (L (O (Q (S (K 62) jSy)) (Q (S jSy (K 64))))) (L jSGv) (L (O (Q (S (K 84) jSE)) (Q (S jSE (K 88))))) (L jSGw) (L (O (Q (S (K 104) jSE)) (Q (S jSE (K 108)))))) (azF 43 jSJv (O (Q (S (K 126) jSy)) (Q (S jSy (K 128)))) (O (Q (S (K 96) (V 7))) (Q (S (V 7) (K 112)))) (O (Q (S (K 148) jSE)) (Q (S jSE (K 152)))) (O (Q (S (K 112) (V 7))) (Q (S (V 7) (K 128)))) (O (Q (S (K 168) jSE)) (Q (S jSE (K 172)))) (O (Q (S (K 128) (V 7))) (Q (S (V 7) (K 144)))))))) (B 75 (B 62 (azK 50 (O (Q (S (K 190) jSy)) (Q (S jSy (K 192)))) (O (Q (S (K 144) (V 7))) (Q (S (V 7) (K 160)))) (O (Q (S (K 212) jSE)) (Q (S jSE (K 216)))) (O (Q (S (K 160) (V 7))) (Q (S (V 7) (K 176)))) (O (Q (S (K 232) jSE)) (Q (S jSE (K 236)))) (O (Q (S (K 176) (V 7))) (Q (S (V 7) (K 192)))) (O (Q (S (K 254) jSy)) (Q (S jSy (K 256)))) (O (Q (S (K 192) (V 7))) (Q (S (V 7) (K 208)))) (O (Q (S (K 276) jSE)) (Q (S jSE (K 280)))) (O (Q (S (K 208) (V 7))) (Q (S (V 7) (K 224)))) (O (Q (S (K 296) jSE)) (Q (S jSE (K 300)))) (O (Q (S (K 224) (V 7))) (Q (S (V 7) (K 240))))) (azL 62 (O (Q (S (K 318) jSy)) (Q (S jSy (K 320)))) (O (Q (S (K 240) (V 7))) (Q (S (V 7) (K 256)))) (O (Q (S (K 340) jSE)) (Q (S jSE (K 344)))) (O (Q (S (K 256) (V 7))) (Q (S (V 7) (K 272)))) (O (Q (S (K 360) jSE)) (Q (S jSE (K 364)))) (O (Q (S (K 272) (V 7))) (Q (S (V 7) (K 288)))) (O (Q (S (K 382) jSy)) (Q (S jSy (K 384)))) (O (Q (S (K 288) (V 7))) (Q (S (V 7) (K 304)))) (O (Q (S (K 404) jSE)) (Q (S jSE (K 408)))) (O (Q (S (K 304) (V 7))) (Q (S (V 7) (K 320)))) (O (Q (S (K 424) jSE)) (Q (S jSE (K 428)))) (O (Q (S (K 320) (V 7))) (Q (S (V 7) (K 336)))) (O (Q (S (K 446) jSy)) (Q (S jSy (K 448)))))) (B 88 (B 81 (azE 75 (O (Q (S (K 336) (V 7))) (Q (S (V 7) (K 352)))) (O (Q (S (K 468) jSE)) (Q (S jSE (K 472)))) (O (Q (S (K 352) (V 7))) (Q (S (V 7) (K 368)))) (O (Q (S (K 488) jSE)) (Q (S jSE (K 492)))) (O (Q (S (K 368) (V 7))) (Q (S (V 7) (K 384)))) jSEE) (B 84 (axB 81 (L jSCw) jSAX (L (O (Q (S (K 64) jSE)) (Q (S jSE (K 68)))))) (azC 84 (O (Q (S (K 128) jSE)) (Q (S jSE (K 132)))) (O (Q (S (K 192) jSE)) (Q (S jSE (K 196)))) (O (Q (S (K 256) jSE)) (Q (S jSE (K 260)))) jSCC))) (B 94 (axE 88 (L (O (Q (S jSF jSB)) (Q (S jSB jSAY)))) jSGe (L (O (Q (S (N (K 9)) jSB)) (Q (S jSB jSY)))) jSGc (L (O (Q (S (K 62) jSD)) (Q (S jSD (K 64))))) (L (O (Q (S (K 94) jSD)) (Q (S jSD (K 96)))))) (azF 94 (O (Q (S (K 126) jSD)) (Q (S jSD (K 128)))) (O (Q (S (K 158) jSD)) (Q (S jSD (K 160)))) (O (Q (S (K 190) jSD)) (Q (S jSD (K 192)))) (O (Q (S (K 222) jSD)) (Q (S jSD (K 224)))) (O (Q (S (K 254) jSD)) (Q (S jSD (K 256)))) (O (Q (S (K 384) (V 7))) (Q (S (V 7) (K 400)))) (O (Q (S (K 532) jSE)) (Q (S jSE (K 536))))))))) (B 151 (B 126 (B 113 (azK 101 (O (Q (S (K 400) (V 7))) (Q (S (V 7) (K 416)))) (O (Q (S (K 552) jSE)) (Q (S jSE (K 556)))) (O (Q (S (K 416) (V 7))) (Q (S (V 7) (K 432)))) (O (Q (S (K 286) jSD)) (Q (S jSD (K 288)))) (O (Q (S (K 432) (V 7))) (Q (S (V 7) (K 448)))) (O (Q (S (K 596) jSE)) (Q (S jSE (K 600)))) (O (Q (S (K 448) (V 7))) (Q (S (V 7) (K 464)))) (O (Q (S (K 616) jSE)) (Q (S jSE (K 620)))) (O (Q (S (K 464) (V 7))) (Q (S (V 7) (K 480)))) (O (Q (S (K 318) jSD)) (Q (S jSD (K 320)))) (O (Q (S (K 480) (V 7))) (Q (S (V 7) (K 496)))) (O (Q (S (K 660) jSE)) (Q (S jSE (K 664))))) (azL 113 (O (Q (S (K 496) (V 7))) (Q (S (V 7) (K 512)))) (O (Q (S (K 680) jSE)) (Q (S jSE (K 684)))) (O (Q (S (K 512) (V 7))) (Q (S (V 7) (K 528)))) (O (Q (S (K 350) jSD)) (Q (S jSD (K 352)))) (O (Q (S (K 528) (V 7))) (Q (S (V 7) (K 544)))) (O (Q (S (K 724) jSE)) (Q (S jSE (K 728)))) (O (Q (S (K 544) (V 7))) (Q (S (V 7) (K 560)))) (O (Q (S (K 744) jSE)) (Q (S jSE (K 748)))) (O (Q (S (K 560) (V 7))) (Q (S (V 7) (K 576)))) (O (Q (S (K 382) jSD)) (Q (S jSD (K 384)))) (O (Q (S (K 576) (V 7))) (Q (S (V 7) (K 592)))) (O (Q (S (K 788) jSE)) (Q (S jSE (K 792)))) (O (Q (S (K 592) (V 7))) (Q (S (V 7) (K 608)))))) (B 138 (azK 126 (O (Q (S (K 808) jSE)) (Q (S jSE (K 812)))) (O (Q (S (K 608) (V 7))) (Q (S (V 7) (K 624)))) (O (Q (S (K 414) jSD)) (Q (S jSD (K 416)))) (O (Q (S (K 624) (V 7))) (Q (S (V 7) (K 640)))) (O (Q (S (K 852) jSE)) (Q (S jSE (K 856)))) (O (Q (S (K 640) (V 7))) (Q (S (V 7) (K 656)))) (O (Q (S (K 872) jSE)) (Q (S jSE (K 876)))) (O (Q (S (K 656) (V 7))) (Q (S (V 7) (K 672)))) (O (Q (S (K 446) jSD)) (Q (S jSD (K 448)))) (O (Q (S (K 672) (V 7))) (Q (S (V 7) (K 688)))) (O (Q (S (K 916) jSE)) (Q (S jSE (K 920)))) (O (Q (S (K 688) (V 7))) (Q (S (V 7) (K 704))))) (B 144 (axE 138 jSAS jSBs (L (O (Q (S jSBD jSB)) (Q (S jSB (N (K 9)))))) (L jSJu) (L (O (Q (S (N (K 26)) jSB)) (Q (S jSB (N (K 25)))))) (L (O (Q (S (K 72) jSD)) (Q (S jSD (K 74)))))) (azF 144 (O (Q (S (N (K 42)) jSB)) (Q (S jSB (N (K 41))))) (O (Q (S (K 104) jSD)) (Q (S jSD (K 106)))) (O (Q (S (N (K 58)) jSB)) (Q (S jSB (N (K 57))))) (O (Q (S (K 136) jSD)) (Q (S jSD (K 138)))) (O (Q (S (N (K 74)) jSB)) (Q (S jSB (N (K 73))))) (O (Q (S (K 168) jSD)) (Q (S jSD (K 170)))) (O (Q (S (N (K 90)) jSB)) (Q (S jSB (N (K 89))))))))) (B 176 (B 163 (azK 151 (O (Q (S (K 200) jSD)) (Q (S jSD (K 202)))) (O (Q (S (N (K 106)) jSB)) (Q (S jSB (N (K 105))))) (O (Q (S (K 232) jSD)) (Q (S jSD (K 234)))) (O (Q (S (N (K 122)) jSB)) (Q (S jSB (N (K 121))))) (O (Q (S (K 264) jSD)) (Q (S jSD (K 266)))) (O (Q (S (N (K 138)) jSB)) (Q (S jSB (N (K 137))))) (O (Q (S (K 296) jSD)) (Q (S jSD (K 298)))) (O (Q (S (N (K 154)) jSB)) (Q (S jSB (N (K 153))))) (O (Q (S (K 328) jSD)) (Q (S jSD (K 330)))) (O (Q (S (N (K 170)) jSB)) (Q (S jSB (N (K 169))))) (O (Q (S jSB6 jSB)) (Q (S jSB (N (K 19))))) (O (Q (S (N (K 25)) jSB)) (Q (S jSB (N (K 24)))))) (azL 163 (O (Q (S (N (K 36)) jSB)) (Q (S jSB (N (K 35))))) (O (Q (S (N (K 41)) jSB)) (Q (S jSB (N (K 40))))) (O (Q (S (N (K 52)) jSB)) (Q (S jSB (N (K 51))))) (O (Q (S (N (K 57)) jSB)) (Q (S jSB (N (K 56))))) (O (Q (S (N (K 68)) jSB)) (Q (S jSB (N (K 67))))) (O (Q (S (N (K 73)) jSB)) (Q (S jSB (N (K 72))))) (O (Q (S (N (K 84)) jSB)) (Q (S jSB (N (K 83))))) (O (Q (S (N (K 89)) jSB)) (Q (S jSB (N (K 88))))) (O (Q (S (N (K 100)) jSB)) (Q (S jSB (N (K 99))))) (O (Q (S (N (K 105)) jSB)) (Q (S jSB (N (K 104))))) (O (Q (S jSAY jSAB)) (Q (S jSAB jSI))) (O (Q (S (K 6) jS1)) (Q (S jS1 (K 7)))) (O (Q (S (N (K 19)) jSB)) (Q (S jSB (N (K 18))))))) (B 189 (B 182 (azE 176 (O (Q (S (N (K 24)) jSB)) (Q (S jSB (N (K 23))))) (O (Q (S (N (K 35)) jSB)) (Q (S jSB (N (K 34))))) (O (Q (S (N (K 40)) jSB)) (Q (S jSB (N (K 39))))) (O (Q (S (N (K 51)) jSB)) (Q (S jSB (N (K 50))))) (O (Q (S (N (K 56)) jSB)) (Q (S jSB (N (K 55))))) (O (Q (S jSF jSAB)) (Q (S jSAB jSAY)))) (axF 182 (L (O (Q (S jSY jSB)) (Q (S jSB (N (K 7)))))) (L jSKP) (L (O (Q (S (K 3) jS1)) (Q (S jS1 (K 4))))) (L jSJw) (L (O (Q (S (K 52) jSD)) (Q (S jSD (K 54))))) (L (O (Q (S (K 84) jSD)) (Q (S jSD (K 86))))) jSi)) (B 195 (axE 189 (L jSJz) (L (O (Q (S (N (K 31)) jSB)) (Q (S jSB (N (K 30)))))) (L (O (Q (S (N (K 47)) jSB)) (Q (S jSB (N (K 46)))))) (L (O (Q (S (N (K 63)) jSB)) (Q (S jSB (N (K 62)))))) jSBq (L jSCk)) (azF 195 jSJ0 (O (Q (S (K 18) jSR)) (Q (S jSR (K 19)))) (O (Q (S (K 29) jSR)) (Q (S jSR (K 30)))) (O (Q (S (K 34) jSR)) (Q (S jSR (K 35)))) (O (Q (S (K 45) jSR)) (Q (S jSR (K 46)))) (O (Q (S (K 50) jSR)) (Q (S jSR (K 51)))) jSCu))))))
 end
 end ProximityPrize.SubmissionBinaryLower.ugQ
 namespace ProximityPrize.SubmissionBinaryLower.ugQ
@@ -2786,4 +2534,3 @@ abbrev nRb:=jI 2422296
 abbrev nRc:=jI 2422297
 abbrev nRd:=jI 2491930
 abbrev nRu:=jI 2823704
-end ProximityPrize.SubmissionBinaryLower.ugQ

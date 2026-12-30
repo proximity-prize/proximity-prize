@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.PriceLift85y10
 import ProximityPrize.SubmissionBinaryLower.PriceBlock85x10
 import ProximityPrize.SubmissionBinaryLower.BranchE32Cert0x66
 import ProximityPrize.SubmissionBinaryLower.BranchP64Cert0x66
@@ -16,7 +17,7 @@ import ProximityPrize.SubmissionBinaryLower.PriceRate74x57
 import ProximityPrize.SubmissionBinaryLower.PriceRate74x9
 import ProximityPrize.SubmissionBinaryLower.PriceRows85
 import ProximityPrize.SubmissionBinaryLower.Rates85BranchA32Cert0x66
-import ProximityPrize.SubmissionBinaryLower.Rates85BranchE128Cert0x66
+import ProximityPrize.SubmissionBinaryLower.Rates85ZBundle00
 import ProximityPrize.SubmissionBinaryLower.Rates85Join70E64
 import ProximityPrize.SubmissionBinaryLower.Rates85Join70F32
 import ProximityPrize.SubmissionBinaryLower.Rates85Ledger65_s6_5_01
@@ -24,11 +25,7 @@ import ProximityPrize.SubmissionBinaryLower.Rates85PointA3263
 import ProximityPrize.SubmissionBinaryLower.Rates85PointG32Psi63
 import ProximityPrize.SubmissionBinaryLower.Rates85PointG32Skip63
 import ProximityPrize.SubmissionBinaryLower.Rates85PointP3263
-import ProximityPrize.SubmissionBinaryLower.Rates85ScoreBands69
 import ProximityPrize.SubmissionBinaryLower.Rates85StableE12863
-import ProximityPrize.SubmissionBinaryLower.Rates85StableF6463
-import ProximityPrize.SubmissionBinaryLower.Rates85StationaryG64Bound64
-import ProximityPrize.SubmissionBinaryLower.PriceBlock85x11
 set_option Elab.async false
 set_option linter.all false
 private def _x0 (a s d:Nat):Nat:=Nat.xor a (Nat.shiftLeft d s)
@@ -405,12 +402,12 @@ set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
 theorem LF5181j (z:Site74) (J:ℚ) (b:J+512<=2*(2*(z.x18-z.x19)+(z.x15-2*z.x19))) (pay:∀ (d:Line53) (C E:ℤ),ule .e .psi 128 d C E -> 0<=d.total 128 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*J):F5181 z:=by
  have h:=pay ⟨30339569,26683295,-32687780,5591757,20885500,-26477117,-4403145,0,4000000010,43598271,644031,1665812,-11552465,4252893,1091719,0,616899⟩ (16225) (384062) ⟨by decide,by decide,by decide,jet75ek215k6⟩
- dsimp only [F5181,holds,coords,R5181,qval,coord]
+ dsimp only [F5181,holds,coords,R5181,qval,coord,_ah,_f]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (4:ℚ)/2*h + (1536248:ℚ)/2*b
 theorem LF5222 (z:Site74) (pay:∀ (d:Line53) (C E:ℤ),ule .e .psi 128 d C E -> 0<=d.total 128 z.db (2*z.dt+z.du) (z.back+z.boost) z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.JB):F5222 z:=by
  have h:=pay ⟨30339569,26683295,-32687780,5591757,20885500,-26477117,-4403145,0,4000000010,43598271,644031,1665812,-11552465,4252893,1091719,0,616899⟩ (16225) (384062) ⟨by decide,by decide,by decide,jet75ek215k6⟩
- dsimp only [F5222,holds,coords,R5222,qval,coord]
+ dsimp only [F5222,holds,coords,R5222,qval,coord,_ai,_f]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/1*h
 end ProximityPrize.SubmissionBinaryLower.uga.Frame
@@ -428,7 +425,7 @@ set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
 theorem LF5261 (z:Site74) (pay:∀ (d:Line53),ub6 .a 64 d -> 0<=T0 64 z d):F5261 z:=by
  have h:=pay ⟨1040305,773689,239975,74765,445253,-519878,74718,0,298039,1039815,26663,49949,-408642,99345,25205,19864,16556⟩ ⟨by decide,by decide,by decide,cast75xj33k0⟩
- dsimp only [F5261,holds,coords,R5261,qval,coord]
+ dsimp only [F5261,holds,coords,R5261,qval,coord,_aA,_f]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/1*h
 end ProximityPrize.SubmissionBinaryLower.uga.Frame
@@ -446,7 +443,7 @@ set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
 theorem LF5141 (z:Site74) (pay:∀ (d:Line53),ub6 .p 256 d -> 0<=T0 256 z d):F5141 z:=by
  have h:=pay ⟨36220081,23975308,-30656909,6322966,18438805,-24761630,-5743249,0,1741468,10,624016,4163377,-9094903,84080,414212,808647,840610⟩ ⟨by decide,by decide,by decide,cast75xt468k0⟩
- dsimp only [F5141,holds,coords,R5141,qval,coord]
+ dsimp only [F5141,holds,coords,R5141,qval,coord,_aA,_f]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/2*h
 end ProximityPrize.SubmissionBinaryLower.uga.Frame
@@ -464,7 +461,7 @@ set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
 theorem LF5254 (z:Site74) (pay:∀ (d:Line53),ub6 .a 256 d -> 0<=T0 256 z d):F5254 z:=by
  have h:=pay ⟨36005612,24046836,-30724577,6436504,18380949,-24817313,2063467,0,15937363,31632131,625029,8429645,-17085020,5312453,951004,0,885408⟩ ⟨by decide,by decide,by decide,cast75xj18k3⟩
- dsimp only [F5254,holds,coords,R5254,qval,coord]
+ dsimp only [F5254,holds,coords,R5254,qval,coord,_aM,_f]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/2*h
 end ProximityPrize.SubmissionBinaryLower.uga.Frame
@@ -495,7 +492,7 @@ set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
 theorem LF5217 (z:Site74) {sel:FifthJet.Trial} (pay:∀ (d:Line53) (C E:ℤ),uiA sel 32 d C E -> 0<=T0 32 z d+C*z.mix+E*z.x23):F5217 z:=by
  have h:=pay ⟨98892137,88929853,-138072741,33702566,35333930,-69036355,-16537385,14698300,5183254,142409999,0,-300057,-25461014,0,3889968,202652,1032590⟩ (0) (10000010) ⟨by decide,by decide,by decide,gsp75 cast75xs1142k0⟩
- dsimp only [F5217,holds,coords,R5217,qval,coord]
+ dsimp only [F5217,holds,coords,R5217,qval,coord,_a,_n,_u,_f]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/1*h
 end ProximityPrize.SubmissionBinaryLower.uga.Frame
@@ -513,7 +510,7 @@ set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
 theorem LF5221 (z:Site74) {sel:FifthJet.Trial} (pay:∀ (d:Line53) (C E:ℤ),uiA sel 64 d C E -> 0<=T0 64 z d+C*z.mix+E*z.x23):F5221 z:=by
  have h:=pay ⟨4000000500,2453522089,-3999999980,975789030,1024211085,-1999999975,-414062502,185643566,288237025,2000000010,0,908296842,-947942330,0,236985614,0,0⟩ (0) (3511519431) ⟨by decide,by decide,by decide,gsp75 cast75xs1256k0⟩
- dsimp only [F5221,holds,coords,R5221,qval,coord]
+ dsimp only [F5221,holds,coords,R5221,qval,coord,_aE,_f]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/2*h
 end ProximityPrize.SubmissionBinaryLower.uga.Frame
@@ -531,7 +528,7 @@ set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
 theorem LF5164 (z:Site74) (pay:∀ (d:Line53),ub6 .even 1024 d -> 0<=T0 1024 z d):F5164 z:=by
  have h:=pay ⟨65160155,65160155,-113925183,32605695,24357022,-56962577,-32554007,8197055,48904482,97570744,0,-12295577,120,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨by decide,by decide,cast75xp587k0⟩⟩
- dsimp only [F5164,holds,coords,R5164,qval,coord]
+ dsimp only [F5164,holds,coords,R5164,qval,coord,_ao,_f]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/1*h
 end ProximityPrize.SubmissionBinaryLower.uga.Frame
@@ -549,7 +546,7 @@ set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
 theorem LF5170 (z:Site74) (pay:∀ (d:Line53),ub6 .even 512 d -> 0<=T0 512 z d):F5170 z:=by
  have h:=pay ⟨110847179,96375516,-193777204,55505170,41383557,-67945261,-55341556,0,83203174,220120938,0,0,120,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨by decide,by decide,cast75xp634k0⟩⟩
- dsimp only [F5170,holds,coords,R5170,qval,coord]
+ dsimp only [F5170,holds,coords,R5170,qval,coord,_ae,_f]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/2*h
 end ProximityPrize.SubmissionBinaryLower.uga.Frame
@@ -567,7 +564,7 @@ set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
 theorem LF6024 (z:Site74) (pay:∀ (d:Line53),ub6 .f 512 d -> 0<=T0 512 z d):F6024 z:=by
  have h:=pay ⟨122850623,122850623,-245700226,56211459,66638779,-122850098,-21034248,0,34171363,280757653,0,22802235,-49110647,4000000002,3401884,0,1183440⟩ ⟨by decide,by decide,by decide,cast76xa763k30⟩
- dsimp only [F6024,holds,coords,R6024,qval,coord]
+ dsimp only [F6024,holds,coords,R6024,qval,coord,_aF,_f]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/1*h
 end ProximityPrize.SubmissionBinaryLower.uga.Frame
@@ -585,7 +582,7 @@ set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
 theorem LF6031 (z:Site74) (pay:∀ (d:Line53),ub6 .f 512 d -> 0<=T0 512 z d):F6031 z:=by
  have h:=pay ⟨24499275,500,-70930331,16807435,18657855,-35465150,-7691387,8166260,6762904,98151222,0,-2683055,-12425998,4000000002,1022155,573268,220589⟩ ⟨by decide,by decide,by decide,cast76xa774k0⟩
- dsimp only [F6031,holds,coords,R6031,qval,coord]
+ dsimp only [F6031,holds,coords,R6031,qval,coord,_as,_f]
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)/1*h
 end ProximityPrize.SubmissionBinaryLower.uga.Frame

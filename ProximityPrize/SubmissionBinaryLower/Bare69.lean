@@ -7,11 +7,11 @@ open ube BetaKernel.Table
 structure BareCore69 (x:ℕ->ℚ) (z:ℚ):Prop where
  row:DegreeRows x
  hz:z<=x 8
- short39:1000*x 1+1300*(2*x 4+x 5)<=318338000+1197*x 6
- tight42:1000*x 1+1317*(x 4+x 5)<=321973000+1145*x 6
- op1:uhL x z<293169
- op2:leadingObjective x z<301240
- op3:directObjective x z<298743
+ short39:1000*x 1+1300*(2*x 4+x 5)<=318958000+1197*x 6
+ tight42:1000*x 1+1317*(x 4+x 5)<=322680000+1145*x 6
+ op1:uhL x z<293734
+ op2:leadingObjective x z<301897
+ op3:directObjective x z<299369
 structure FitsBare69 (x:ℕ->ℚ) (z:ℚ):Prop where
  low:x 4+x 5<=20272
  high:x 6<=22500
@@ -20,7 +20,7 @@ structure FitsBare69 (x:ℕ->ℚ) (z:ℚ):Prop where
  size:4*x 1+5*(x 4+x 5)<=1048577+z
  gap:x 1+(x 4+x 5)<=108829+z
  width:2*x 1+4*(x 4+x 5)<3*z+32500
- range:x 1+3*(x 4+x 5)<=348200
+ range:x 1+3*(x 4+x 5)<=348480
  spread:4*(x 8-z)+6*(x 15-2*x 19)+8*x 14+8*(x 4+x 5)+12*(x 1+x 4+x 5)<=4380000+8*x 6
  volume:2*x 14+3*(x 15-2*x 19)+2*x 4+2*x 5<=174500
  variation:2*x 10+4*(x 17+x 15-x 19)+x 14-5*(524288+(x 18-x 19)/2)+4*((x 18-x 19)/2)+10*(x 4+x 5)<6*x 6+max (max 0 (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19))
