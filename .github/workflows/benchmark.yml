@@ -26,20 +26,26 @@ permissions:
   actions: read
 
 jobs:
-  # A verification may outlast GitHub's 360-minute cap on a hosted job, so the
-  # wait spans two jobs of one run. `submit` polls for POLL_BUDGET_SECONDS
-  # (5h20m, leaving its setup inside the cap) and hands the submission id to
-  # `verdict`, which resumes polling for up to another 360 minutes and then
-  # writes and uploads the score. The service accepts the second job's token
-  # because it binds a submission to the run and attempt, not the job. Together
-  # they cover about 11 hours: an 8-hour challenge timeout plus a wait for a
-  # verifier host. Each job withdraws the submission if it is itself cancelled.
+  # A verification plus queue wait may outlast GitHub's 360-minute cap on a
+  # hosted job, so polling spans up to five chained jobs of one run: `submit`,
+  # `poll_2`, `poll_3`, `poll_4`, and `verdict`. Each of the first four stages
+  # polls for POLL_BUDGET_SECONDS (5h20m, leaving setup inside the cap) and
+  # emits `done=true|false`. Intermediate poll stages are skipped as soon as an
+  # earlier stage reports `done=true`, so fast runs go straight from `submit`
+  # to `verdict`. When a submission stays non-terminal across all four stages,
+  # `verdict` resumes polling for up to another 360 minutes and then writes and
+  # uploads the score. The service accepts later jobs' tokens because it binds
+  # a submission to the run and attempt, not the job. Together the five jobs
+  # cover about 27h20m (4 x 5h20m + 6h), leaving generous queue headroom above
+  # a 10-hour verification timeout. Each job withdraws the submission if it is
+  # itself cancelled.
   submit:
     name: submit (IRS reduction threshold — ${{ inputs.profile }})
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     outputs:
       submission_id: ${{ steps.submit.outputs.submission_id }}
+      done: ${{ steps.submit.outputs.done }}
     env:
       BASE: https://autoresearch.zksecurity.xyz
       # The service still expects the old origin as the token audience.
@@ -74,10 +80,112 @@ jobs:
         if: cancelled()
         run: python3 scripts/cancel.py
 
+  poll_2:
+    name: poll 2 (IRS reduction threshold — ${{ inputs.profile }})
+    needs: submit
+    if: needs.submit.result == 'success' && needs.submit.outputs.submission_id != '' && needs.submit.outputs.done != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    outputs:
+      done: ${{ steps.poll.outputs.done }}
+    env:
+      BASE: https://autoresearch.zksecurity.xyz
+      OIDC_AUDIENCE: https://proximity-prize.zksecurity.xyz
+      SUBMISSION_ID: ${{ needs.submit.outputs.submission_id }}
+
+    steps:
+      - name: Checkout dispatched commit
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          clean: true
+          persist-credentials: false
+
+      - name: Poll the independent verifier
+        id: poll
+        env:
+          POLL_BUDGET_SECONDS: "19200"
+        run: python3 scripts/submit.py > /dev/null
+
+      - name: Withdraw the submission if this job is cancelled
+        if: cancelled()
+        run: python3 scripts/cancel.py
+
+  poll_3:
+    name: poll 3 (IRS reduction threshold — ${{ inputs.profile }})
+    needs: [submit, poll_2]
+    if: needs.submit.result == 'success' && needs.submit.outputs.submission_id != '' && needs.poll_2.result == 'success' && needs.poll_2.outputs.done != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    outputs:
+      done: ${{ steps.poll.outputs.done }}
+    env:
+      BASE: https://autoresearch.zksecurity.xyz
+      OIDC_AUDIENCE: https://proximity-prize.zksecurity.xyz
+      SUBMISSION_ID: ${{ needs.submit.outputs.submission_id }}
+
+    steps:
+      - name: Checkout dispatched commit
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          clean: true
+          persist-credentials: false
+
+      - name: Poll the independent verifier
+        id: poll
+        env:
+          POLL_BUDGET_SECONDS: "19200"
+        run: python3 scripts/submit.py > /dev/null
+
+      - name: Withdraw the submission if this job is cancelled
+        if: cancelled()
+        run: python3 scripts/cancel.py
+
+  poll_4:
+    name: poll 4 (IRS reduction threshold — ${{ inputs.profile }})
+    needs: [submit, poll_3]
+    if: needs.submit.result == 'success' && needs.submit.outputs.submission_id != '' && needs.poll_3.result == 'success' && needs.poll_3.outputs.done != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    outputs:
+      done: ${{ steps.poll.outputs.done }}
+    env:
+      BASE: https://autoresearch.zksecurity.xyz
+      OIDC_AUDIENCE: https://proximity-prize.zksecurity.xyz
+      SUBMISSION_ID: ${{ needs.submit.outputs.submission_id }}
+
+    steps:
+      - name: Checkout dispatched commit
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          clean: true
+          persist-credentials: false
+
+      - name: Poll the independent verifier
+        id: poll
+        env:
+          POLL_BUDGET_SECONDS: "19200"
+        run: python3 scripts/submit.py > /dev/null
+
+      - name: Withdraw the submission if this job is cancelled
+        if: cancelled()
+        run: python3 scripts/cancel.py
+
   verdict:
     name: benchmark (IRS reduction threshold — ${{ inputs.profile }})
-    needs: submit
-    if: needs.submit.result == 'success' && needs.submit.outputs.submission_id != ''
+    needs: [submit, poll_2, poll_3, poll_4]
+    if: >-
+      always() && !cancelled() &&
+      needs.submit.result == 'success' &&
+      needs.submit.outputs.submission_id != '' &&
+      (needs.poll_2.result == 'success' || needs.poll_2.result == 'skipped') &&
+      (needs.poll_3.result == 'success' || needs.poll_3.result == 'skipped') &&
+      (needs.poll_4.result == 'success' || needs.poll_4.result == 'skipped')
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     env:
