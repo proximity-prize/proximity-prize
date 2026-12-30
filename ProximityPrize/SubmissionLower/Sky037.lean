@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.Sky036
+import ProximityPrize.SubmissionLower.Sky035
 set_option linter.all false
 
 set_option Elab.async false
@@ -6,7 +6,7 @@ set_option Elab.async false
 namespace PackedQuinticSky037
 
 private def read (bits packet i : Nat) : Nat :=
-  (packet >>> (i*bits)) % (1 <<< bits)
+  Nat.land (Nat.shiftRight packet (Nat.mul i bits)) (Nat.sub (Nat.shiftLeft 1 bits) 1)
 
 private def up (signed factor : Nat) : Nat :=
   if signed % 2 = 0 then signed/2*factor else 0

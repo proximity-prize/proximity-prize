@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.Arc035
+import ProximityPrize.SubmissionLower.Arc032
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 set_option linter.all false
 set_option Elab.async false
@@ -146,13 +146,13 @@ theorem OnLine.columns (h : OnLine p q i j l) (a w d : ℕ) :
   exact sum_le_sum fun x _ => h.cut (OnLine.fixed p q (d*x.degree))
 
 def allowed (d L m e : ℕ) :=
-  d≤178334 ∧ e*(L+178334-d)+L≤m*178334
+  d≤178315 ∧ e*(L+178315-d)+L≤m*178315
 
 theorem allowed.mono (h : allowed d L m e) (hi : i≤L) : allowed d i m e := by
   exact ⟨h.1,(Nat.add_le_add (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right
     (Nat.add_le_add_right hi _) _)) hi).trans h.2⟩
 
-theorem allowed.fee (h : allowed d L m e) : e*(L+178334-d)≤m*178334 :=
+theorem allowed.fee (h : allowed d L m e) : e*(L+178315-d)≤m*178315 :=
   (Nat.le_add_right _ _).trans h.2
 
 theorem allowed.limit (h : allowed d L m e) : L≤Contact.limitAt d L m e := by
@@ -163,7 +163,7 @@ theorem allowed.limit (h : allowed d L m e) : L≤Contact.limitAt d L m e := by
 theorem OnLine.limits (h : OnLine p q i j l) (g : OnLine p q a b c)
     (hi : allowed a i m e) (hj : allowed b j m e) (hl : allowed c l m e) :
     OnLine p q (Contact.limitAt a i m e) (Contact.limitAt b j m e) (Contact.limitAt c l m e) := by
-  have he := (h.add (OnLine.fixed p q 178334)).sub g (hi.1.trans (Nat.le_add_left _ _))
+  have he := (h.add (OnLine.fixed p q 178315)).sub g (hi.1.trans (Nat.le_add_left _ _))
     (hj.1.trans (Nat.le_add_left _ _)) (hl.1.trans (Nat.le_add_left _ _))
   exact (OnLine.fixed p q _).sub (he.scale e) hi.fee hj.fee hl.fee
 
@@ -233,7 +233,7 @@ def Step.passes (d b u n i : ℕ) (x : Step) :=
   let e := x.step
   let j := x.high
   let δ := x.toll
-  decide (d≤178334 ∧ e*(j+178334-d)+j ≤ m*178334 ∧ Tests.Below b u (a+b) (w+u) n) &&
+  decide (d≤178315 ∧ e*(j+178315-d)+j ≤ m*178315 ∧ Tests.Below b u (a+b) (w+u) n) &&
     endTest d i b u a w m e δ && endTest d j b u a w m e δ && meterTest b u a w m e δ
 
 def usable (d b u n L : ℕ) :=
@@ -247,11 +247,11 @@ theorem Step.sound {x : Step} (h : x.passes d b u n i=true) (hi : i≤L) (hl : L
   exact ⟨_,_,_,_,_,meter_sound hm,interpolate (end_sound h₁) (end_sound h₂) ⟨hd,he⟩ hi hl,hb⟩
 
 def schedule (d b u n : ℕ) : ℕ → List Step → Bool
-  | i,[] => decide ((b+u)*178334 < i)
+  | i,[] => decide ((b+u)*178315 < i)
   | i,x::xs => x.passes d b u n i && schedule d b u n (x.high+1) xs
 
 theorem schedule_sound {xs : List Step} (h : schedule d b u n i xs=true)
-    (hi : i≤L) (hl : L≤(b+u)*178334) : usable d b u n L := by
+    (hi : i≤L) (hl : L≤(b+u)*178315) : usable d b u n L := by
   induction xs generalizing i with
   | nil =>
     rw [schedule,decide_eq_true_eq] at h
@@ -285,12 +285,12 @@ def income (b u : ℕ) : ℕ := (
   if b=15 ∧ u=5 then 13290 else
   if b=18 ∧ u=6 then 16610 else
   if b=17 ∧ u=7 then 18600 else
-  if b=18 ∧ u=7 then 15120 else
+  if b=18 ∧ u=7 then 17500 else
   if b=19 ∧ u=7 then 15260 else
   if b=16 ∧ u=8 then 14780 else
   if b=17 ∧ u=8 then 16080 else
   if b=18 ∧ u=8 then 14780 else
-  if b=8 ∧ u=7 then 16380 else
+  if b=8 ∧ u=7 then 22500 else
   if b=9 ∧ u=7 then 16540 else
   if b=13 ∧ u=6 then 22000 else
   if b=14 ∧ u=6 then 19500 else
@@ -308,7 +308,7 @@ def income (b u : ℕ) : ℕ := (
   if b=12 ∧ u=6 then 22320 else if b=11 ∧ u=6 then 19500 else if b=13 ∧ u=7 then 20500 else if b=14 ∧ u=7 then 16600 else if b=11 ∧ u=7 then 16600 else if b=12 ∧ u=7 then 16600 else if b=15 ∧ u=7 then 16600 else if b=16 ∧ u=7 then 16600 else 
   
   if u=5 then (if b≤6 then 5000 else if b≤7 then 7520 else if b≤8 then 8860 else if b≤9 then 8980 else if b≤10 then 10288 else if b≤11 then 11643 else if b≤12 then 12997 else if b≤13 then 14352 else if b≤14 then 15707 else if b≤15 then 11200 else if b≤16 then 11510 else if b≤17 then 11770 else if b≤18 then 11880 else 14500) else
-  if u=6 then (if b≤2 then 6400 else if b≤3 then 7600 else if b≤4 then 10360 else if b≤5 then 11100 else if b≤6 then 12380 else if b≤7 then 13780 else if b≤8 then 15880 else if b≤9 then 16220 else if b≤10 then 16710 else if b≤11 then 16980 else if b≤12 then 17710 else if b≤13 then 17080 else if b≤14 then 17180 else if b≤15 then 16800 else if b=16 then 17633 else if b≤17 then 17000 else if b≤18 then 14000 else 11600) else
+  if u=6 then (if b≤2 then 6400 else if b≤3 then 7600 else if b≤4 then 10360 else if b≤5 then 11100 else if b≤6 then 12380 else if b≤7 then 13780 else if b≤8 then 15880 else if b≤9 then 16220 else if b≤10 then 16710 else if b≤11 then 16980 else if b≤12 then 17710 else if b≤13 then 17080 else if b≤14 then 17180 else if b≤15 then 16800 else if b=16 then 17665 else if b≤17 then 17000 else if b≤18 then 14000 else 11600) else
   if u=7 then (if b≤3 then 10930 else if b≤4 then 14660 else if b≤7 then 14970 else if b≤9 then 15120 else if b≤10 then 12900 else if b≤17 then 15500 else if b≤22 then 11620 else 17600) else
   if u=8 then (if b≤5 then 11560 else if b≤12 then 11710 else if b≤18 then 12010 else if b≤21 then 12310 else 12240) else
   if u=9 then (if b≤5 then 16600 else if b≤10 then 14700 else if b≤11 then 13800 else 12320) else

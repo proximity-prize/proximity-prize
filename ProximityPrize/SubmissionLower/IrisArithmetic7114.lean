@@ -3,7 +3,7 @@ set_option linter.all false
 set_option autoImplicit false
 namespace Iris71.Certificate
 def entry (bits packet i : Nat) : Nat :=
-  (packet >>> (i * bits)) % (1 <<< bits)
+  Nat.land (Nat.shiftRight packet (Nat.mul i bits)) (Nat.sub (Nat.shiftLeft 1 bits) 1)
 end Iris71.Certificate
 namespace Iris71.Dual
 def unit : Nat := 100000000

@@ -1,5 +1,5 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.Arc014
+import ProximityPrize.SubmissionLower.Slateord7_8
 import Mathlib.Algebra.Module.Submodule.Union
 import Mathlib.RingTheory.ReesAlgebra
 import Mathlib.RingTheory.Ideal.Colon
@@ -51,11 +51,19 @@ variable {T : Finset K} {j₀ : K → Coord → E} {B₀ : Box Coord} {v₀ : �
 namespace Graph
 open MvPolynomial
 
-def price (r : Rate) (m : ℕ) := ((r.c+1:ℚ)/2)*((r.graph:ℚ)/2)^m
+def price (r : Rate) (m : ℕ) :=
+  if m = 2 then ((r.c+1:ℚ)/2)*((r.graph:ℚ)/2)*((↑(max 64000 r.surface : ℕ):ℚ)/2)
+  else ((r.c+1:ℚ)/2)*((r.graph:ℚ)/2)^m
 
 theorem price_ge (hr : r.Valid b.d) (m : ℕ) : 95000/2*(64000/2:ℚ)^m ≤ price r m := by
   have hc : (95000:ℚ) ≤ r.c := by exact_mod_cast hr.bounds.2.2.2.1
   have hg : (64000:ℚ) ≤ r.graph := by exact_mod_cast hr.bounds.2.2.2.2.2.2.1
+  unfold price
+  split
+  · rename_i he
+    rw [he,pow_two,←mul_assoc]
+    have hs : (64000:ℚ) ≤ ↑(max 64000 r.surface : ℕ) := by exact_mod_cast le_max_left _ _
+    gcongr <;> first | assumption | linarith
   exact mul_le_mul (by linarith) (pow_le_pow_left₀ (by norm_num) (by linarith) _)
     (by positivity) (by positivity)
 
@@ -167,9 +175,10 @@ section
 namespace Aster71.Graph
 
 theorem price_max {d : ℕ} {r : Rate} (hr : r.Valid d) :
-    ((r.c+1:ℚ)/2)*((r.graph:ℚ)/2)^2 ≤ 565000000000000/8 := by
-  have hh : (r.c+1:ℚ)*r.graph*r.graph ≤ 565000000000000 := by
+    price r 2 ≤ 566000000000000/8 := by
+  have hh : (r.c+1:ℚ)*r.graph*↑(max 64000 r.surface : ℕ) ≤ 566000000000000 := by
     exact_mod_cast hr.charges.2.2.2.1
+  simp only [price,if_true]
   linarith only [hh]
 
 end Aster71.Graph
@@ -245,23 +254,24 @@ theorem volume [CharP E 2130706433] :
   have h' : b.d ≤ r.x := hd.trans (le_trans (by decide) hx)
   have hfee : Tariff B₀ s v₀ ((G.motion d).check d b ι (ν Polynomial.X) n r.x) (r.wt b.d) :=
     ⟨h.first.check _ _ _ _ h' h.length,h.second.check _ _ _ _ h' h.length⟩
-  have hw : 18778 < r.x := by omega
-  have hc := h.rate.charges.2.1
-  generalize hδ : (18778:ℕ) = δ₁ at hw hc
+  have hw : 18797 < r.x := by omega
+  have hc : r.wt b.d ≤ max 64000 r.surface * (r.x - 18797) :=
+    (le_of_lt h.rate.charges.1).trans (Nat.mul_le_mul_right _ (le_max_right _ _))
+  generalize hδ : (18797:ℕ) = δ₁ at hw hc
   have hcheck := h.jet.check h.regular rfl b hδ hw.le h.length
   have hs : price r 1 * ((r.wt b.d:ℚ)/2) ≤ ↑(r.x-δ₁:ℕ)*price r 2 := by
-    have h₀ : price r 2 = price r 1 * ((r.graph:ℚ)/2) := by unfold price;ring
+    have h₀ : price r 2 = price r 1 * ((↑(max 64000 r.surface : ℕ):ℚ)/2) := by simp [price]
     rw [h₀,mul_left_comm (↑(r.x-δ₁:ℕ):ℚ)]
     apply mul_le_mul_of_nonneg_left _ (le_trans zero_le_one (one_le_price h.rate 1))
     rw [←mul_div_assoc,←Nat.cast_mul]
-    exact div_le_div_of_nonneg_right (Nat.cast_le.mpr (by rw [mul_comm];omega))
+    exact div_le_div_of_nonneg_right (Nat.cast_le.mpr (by rw [mul_comm]; exact hc))
       (by norm_num)
   exact hh.uniform (d:=3) (l:=r.x-δ₁) (le_trans zero_le_one (one_le_price h.rate 1)) (by decide)
     le_rfl hp h.dim_eq hf (hfee.allowed (by decide : 0<2) h.left h.right)
     (fun z hz => Ideal.mem_sup_right (hcheck _ hz)) (by omega) hs
 
 theorem count [CharP E 2130706433] :
-    (T.card:ℚ) ≤ 565000000000000/8 * coeff (B₀.chart E) (Ideal.span {R}) 3 * 6 := by
+    (T.card:ℚ) ≤ 566000000000000/8 * coeff (B₀.chart E) (Ideal.span {R}) 3 * 6 := by
   apply le_trans (cap_points (d:=3) (by simp) h.sites h.volume)
   rw [show Nat.factorial 3 = 6 by decide,Nat.cast_ofNat]
   exact mul_le_mul_of_nonneg_right

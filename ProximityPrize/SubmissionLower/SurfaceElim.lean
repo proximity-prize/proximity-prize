@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.SurfaceTrace
+import ProximityPrize.SubmissionLower.Slateord7_8
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
 set_option linter.all false
 set_option Elab.async false

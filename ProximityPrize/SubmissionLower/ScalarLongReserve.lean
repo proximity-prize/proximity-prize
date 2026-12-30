@@ -1,158 +1,79 @@
--- MidSum
-import ProximityPrize.SubmissionLower.Arc021
-set_option linter.all false
+import ProximityPrize.SubmissionLower.GridSums115
+import ProximityPrize.SubmissionLower.TowerSeeds
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
-set_option maxHeartbeats 1700000
-set_option maxRecDepth 16000
+set_option maxHeartbeats 4500000
+set_option maxRecDepth 30000
 noncomputable section
-namespace Aster71.Contact.ScalarLongCut
-open Finset
+namespace Aster71.Bevel.Tilt.Mix.Scalar7116
+open Aster71.Contact Finset Module
 open scoped Classical
-variable {i j m n r s t y : ℕ}
+variable {k ι : Type} [Field k]
 
-/-- The integral and its upper endpoint differ by at most one initial height. -/
-theorem wedge_sum (h : r ≤ 4*n) :
-    (r:ℤ)^2 ≤ 8 * ∑ s ∈ range n, ((r-4*s:ℕ):ℤ) ∧
-    8 * ∑ s ∈ range n, ((r-4*s:ℕ):ℤ) ≤ (r:ℤ)^2+8*r := by
-  induction n generalizing r with
-  | zero =>
-    have : r=0 := by omega
-    simp [this]
-  | succ n ih =>
-    rw [sum_range_succ']
-    have hp (s : ℕ) : r-4*(s+1)=r-4-4*s := by omega
-    simp only [hp,mul_zero,tsub_zero]
-    obtain ⟨h₁,h₂⟩ := ih (r:=r-4) (by omega)
-    by_cases hr : 4 ≤ r
-    · rw [Nat.cast_sub hr] at h₁ h₂
-      push_cast at h₁ h₂
-      constructor <;> linarith
-    have hz : r-4=0 := by omega
-    simp only [hz,zero_tsub,Nat.cast_zero,sum_const_zero,zero_add]
-    interval_cases r <;> norm_num
+def cuttowerSmall : Cuts := ⟨840,955,1320,1481,1680,1910,by decide,by decide,by decide,by decide⟩
 
-def release (r j s : ℕ) := r-j-4*s
-def reserve (y r j s : ℕ) := if y ≤ s+j then r-y-4*(s+j-y) else 0
+theorem towerSmallVolumeA : Tilt.volume 7619 3284 840 1481 1680 9622 131071 (5645*178315-0) = 2342767297716842198674 :=
+  facetVolume (by decide) (by decide) (by decide) (by decide +kernel)
 
-theorem reserve_sum (hy : y ≤ 23600) (hj : j < y) :
-    (∑ s ∈ range (30000-j), (reserve y r j s:ℤ)) =
-      ∑ s ∈ range ((30000-j)-(y-j)), ((r-y-4*s:ℕ):ℤ) := by
-  conv_lhs => rw [show (30000-j)=y-j+((30000-j)-(y-j)) by omega,sum_range_add]
-  rw [sum_eq_zero (f:=fun s => (reserve y r j s:ℤ)) (s:=range (y-j)) ?_,zero_add]
-  · refine sum_congr rfl fun s hs => ?_
-    rw [reserve,ite_eq_left (by omega),show y-j+s+j-y=s by omega]
-  intro s hs
-  rw [mem_range] at hs
-  rw [reserve,ite_eq_right (by omega),Nat.cast_zero]
+theorem towerSmallVolumeB : Tilt.volume 7619 3284 955 1320 1910 9622 131071 (5645*178315-0) = 2404616994059886223087 :=
+  facetVolume (by decide) (by decide) (by decide) (by decide +kernel)
 
-/-- A lower bound for one row, with parity rounded in opposite directions. -/
-def income (y r j : ℤ) := j*(r-j)^2-(j+2)*((r-y)^2+8*(r-y))
-theorem row_lower (hy : y ≤ 23600) (hr : 24847 ≤ r) (hr' : r ≤ 45000) (hj : j < y) :
-    income y r j ≤ 16 * ∑ _d ∈ range (j/2+1), ∑ s ∈ range (30000-j),
-      ((release r j s:ℤ)-(reserve y r j s:ℤ)) := by
-  rw [sum_const,card_range,nsmul_eq_mul,sum_sub_distrib,reserve_sum hy hj]
-  obtain ⟨h₁,_⟩ := wedge_sum (r:=r-j) (n:=(30000-j)) (by omega)
-  obtain ⟨_,h₂⟩ := wedge_sum (r:=r-y) (n:=(30000-j)-(y-j)) (by omega)
-  unfold income release
-  have hh : (j:ℤ) ≤ 2*((j/2+1:ℕ):ℤ) := by omega
-  have hv : 2*((j/2+1:ℕ):ℤ) ≤ (j:ℤ)+2 := by omega
-  have h₃ := mul_le_mul_of_nonneg_left h₁ (show (0:ℤ) ≤ 2*((j/2+1:ℕ):ℤ) by omega)
-  have h₄ := mul_le_mul_of_nonneg_left h₂ (show (0:ℤ) ≤ 2*((j/2+1:ℕ):ℤ) by omega)
-  have h₅ := mul_le_mul_of_nonneg_right hh (sq_nonneg ((r:ℤ)-j))
-  have h₆ := mul_le_mul_of_nonneg_right hv
-    (show 0 ≤ ((r:ℤ)-y)^2+8*((r:ℤ)-y) by
-      have : (0:ℤ) ≤ (r:ℤ)-y := by omega
-      positivity)
-  rw [Nat.cast_sub (show j ≤ r by omega)] at h₃
-  rw [Nat.cast_sub (show y ≤ r by omega)] at h₄
-  linarith only [h₃,h₄,h₅,h₆]
+theorem towerSmallVolumeI : Tilt.volume 7619 3284 840 1320 1680 9622 131071 (5645*178315-0) = 2303694006777304734204 :=
+  facetVolume (by decide) (by decide) (by decide) (by decide +kernel)
 
-/-- Summing the cubic in the pair weight and then the quadratic in height. -/
-def prefixIncome (y r l : ℤ) :=
-  6*l*(l-1)*r^2-4*r*l*(l-1)*(2*l-1)+3*l^2*(l-1)^2-
-    (6*l*(l-1)+24*l)*((r-y)^2+8*(r-y))
+theorem towerSmallVolume : volume 7619 3284 cuttowerSmall 9622 131071 (5645*178315-0) = 2443690284999423687557 := by
+  have h := volumeSplit 7619 3284 cuttowerSmall 9622 131071 (5645*178315-0)
+  rw [show cuttowerSmall.z = 840 from rfl,show cuttowerSmall.zBound = 955 from rfl,
+    show cuttowerSmall.p = 1320 from rfl,show cuttowerSmall.P = 1481 from rfl,
+    show cuttowerSmall.r = 1680 from rfl,show cuttowerSmall.R = 1910 from rfl,
+    towerSmallVolumeA,towerSmallVolumeB,towerSmallVolumeI] at h
+  exact splitSolve h (by decide +kernel)
 
-theorem row_sum (y r : ℤ) (l : ℕ) :
-    12*(∑ j ∈ range l, income y r j) = prefixIncome y r l := by
-  induction l with
-  | zero => simp [prefixIncome]
-  | succ l ih =>
-    rw [sum_range_succ,mul_add,ih,Nat.cast_succ]
-    unfold prefixIncome income
-    ring
+theorem towerSmallFee5645A : Tilt.bill 7619 3284 840 1481 1680 9622 5645 = 8785917461846931 := by
+  have hg : Guards 7619 3284 840 1481 1680 1281 5645 :=
+    ⟨⟨⟨by decide,by decide,by decide,by decide⟩,by decide,by decide,by decide⟩,
+      by decide,by decide,by decide,by decide⟩
+  have hr : Rim 7619 3284 840 1481 1680 5645 :=
+    ⟨by decide,by decide,by decide,by decide,by decide,by decide,by decide⟩
+  have hbill := facetFee (c:=8785917461846931) (C:=367787331368276) hg hr (by decide) (by decide) (by decide) (by decide)
+    (by rw [← Aster71.Bevel.Tilt.quick36_eq]; decide +kernel) (by decide +kernel)
+  rw [show 7619+3284-1281 = 9622 from rfl] at hbill
+  exact hbill
 
+theorem towerSmallFee5645B : Tilt.bill 7619 3284 955 1320 1910 9622 5645 = 9018355287480775 := by
+  have hg : Guards 7619 3284 955 1320 1910 1281 5645 :=
+    ⟨⟨⟨by decide,by decide,by decide,by decide⟩,by decide,by decide,by decide⟩,
+      by decide,by decide,by decide,by decide⟩
+  have hr : Rim 7619 3284 955 1320 1910 5645 :=
+    ⟨by decide,by decide,by decide,by decide,by decide,by decide,by decide⟩
+  have hbill := facetFee (c:=9018355287480775) (C:=63636126872417) hg hr (by decide) (by decide) (by decide) (by decide)
+    (by rw [← Aster71.Bevel.Tilt.quick36_eq]; decide +kernel) (by decide +kernel)
+  rw [show 7619+3284-1281 = 9622 from rfl] at hbill
+  exact hbill
 
-def allIncome (y r n : ℤ) : ℤ :=
-  let f := fun i => prefixIncome y (r+i) y
-  6*n*f 0 + 3*n*(n-1)*(f 1-f 0) + n*(n-1)*(n-2)*(f 2-2*f 1+f 0)
+theorem towerSmallFee5645I : Tilt.bill 7619 3284 840 1320 1680 9622 5645 = 8640990587905319 := by
+  have hg : Guards 7619 3284 840 1320 1680 1281 5645 :=
+    ⟨⟨⟨by decide,by decide,by decide,by decide⟩,by decide,by decide,by decide⟩,
+      by decide,by decide,by decide,by decide⟩
+  have hr : Rim 7619 3284 840 1320 1680 5645 :=
+    ⟨by decide,by decide,by decide,by decide,by decide,by decide,by decide⟩
+  have hbill := facetFee (c:=8640990587905319) (C:=333944152567166) hg hr (by decide) (by decide) (by decide) (by decide)
+    (by rw [← Aster71.Bevel.Tilt.quick36_eq]; decide +kernel) (by decide +kernel)
+  rw [show 7619+3284-1281 = 9622 from rfl] at hbill
+  exact hbill
 
-theorem total_sum (r y n : ℕ) :
-    72*(∑ i ∈ range n, ∑ j ∈ range y, income y ((r+i:ℕ):ℤ) j) = allIncome y r n := by
-  induction n with
-  | zero => simp [allIncome]
-  | succ i ih =>
-    rw [sum_range_succ,mul_add,ih,show (72:ℤ)=6*12 by norm_num,mul_assoc,row_sum]
-    unfold allIncome prefixIncome
-    push_cast
-    ring
+theorem towerSmallFee5645 : bill 7619 3284 cuttowerSmall 9622 5645 = 9163282161422387 := by
+  have h := billSplit 7619 3284 cuttowerSmall 9622 5645
+  rw [show cuttowerSmall.z = 840 from rfl,show cuttowerSmall.zBound = 955 from rfl,
+    show cuttowerSmall.p = 1320 from rfl,show cuttowerSmall.P = 1481 from rfl,
+    show cuttowerSmall.r = 1680 from rfl,show cuttowerSmall.R = 1910 from rfl,
+    towerSmallFee5645A,towerSmallFee5645B,towerSmallFee5645I] at h
+  exact splitSolve h (by decide +kernel)
 
-def notch (i : ℕ) :=
-  if i < 1902 then 20814 else
-  if i < 3920 then 18852 else
-  if i < 6082 then 16758 else
-  if i < 8433 then 14496 else
-  if i < 11047 then 12004 else
-  if i < 14065 then 9165 else 5674
+theorem towerSmall [Fintype ι] (pin msg : ι → k) (hi : Fintype.card ι = 262144) :
+    41590846075513469829 ≤ finrank k (vault pin msg 5645 7619 3284 3284 131071 (5645*178315)) :=
+  facetBound (cutFrame:=cuttowerSmall) pin msg hi (by decide) towerSmallFee5645 towerSmallVolume (by decide +kernel)
 
-theorem notch_hi (i : ℕ) : notch i ≤ 23600 := by
-  unfold notch
-  split_ifs <;> decide
-
-theorem notch_mono : Antitone notch := by
-  intro i j hij
-  unfold notch
-  split_ifs <;> omega
-
-def gainRow (i : ℕ) := ∑ j ∈ range (notch i), income (notch i) ((24847+i:ℕ):ℤ) j
-
-theorem add_band (a n y : ℕ) (ok : ∀ i < n, notch (a+i) = y) :
-    72*(∑ i ∈ range (a+n), gainRow i) =
-      72*(∑ i ∈ range a, gainRow i) + allIncome y (24847+a:ℕ) n := by
-  rw [sum_range_add, mul_add, ← total_sum]
-  refine congrArg (_ + ·) (congrArg (72 * ·) (sum_congr rfl fun i hi => ?_))
-  rw [gainRow,ok i (mem_range.mp hi), ← Nat.add_assoc]
-
-theorem credit : 16*18698897990438665334 ≤ ∑ i ∈ range 17857,gainRow i := by
-  have step0 := add_band 0 1902 20814 (by intro i h; unfold notch; split_ifs <;> omega)
-  have step1 := add_band 1902 2018 18852 (by intro i h; unfold notch; split_ifs <;> omega)
-  have step2 := add_band 3920 2162 16758 (by intro i h; unfold notch; split_ifs <;> omega)
-  have step3 := add_band 6082 2351 14496 (by intro i h; unfold notch; split_ifs <;> omega)
-  have step4 := add_band 8433 2614 12004 (by intro i h; unfold notch; split_ifs <;> omega)
-  have step5 := add_band 11047 3018 9165 (by intro i h; unfold notch; split_ifs <;> omega)
-  have step6 := add_band 14065 3792 5674 (by intro i h; unfold notch; split_ifs <;> omega)
-  refine le_of_mul_le_mul_left ?_ (by decide : (0:ℤ)<72)
-  rw [show 17857 = 14065+3792 by decide, step6,
-      show 14065 = 11047+3018 by decide, step5,
-      show 11047 = 8433+2614 by decide, step4,
-      show 8433 = 6082+2351 by decide, step3,
-      show 6082 = 3920+2162 by decide, step2,
-      show 3920 = 1902+2018 by decide, step1,
-      show 1902 = 0+1902 by decide, step0]
-  rw [sum_range_zero]
-  decide +kernel
-
-theorem total_bound :
-    (18698897990438665334:ℤ) ≤
-      ∑ i ∈ range 17857, ∑ j ∈ range (notch i), ∑ _d ∈ range (j/2+1), ∑ s ∈ range (30000-j),
-        ((release (24847+i) j s:ℤ)-(reserve (notch i) (24847+i) j s:ℤ)) := by
-  have hh := credit
-  unfold gainRow at hh
-  have h := sum_le_sum (s:=range 17857) (fun i hi =>
-    sum_le_sum (s:=range (notch i)) (fun j hj => row_lower (r:=24847+i) (notch_hi i)
-      (by omega) (by rw [mem_range] at hi;omega) (mem_range.mp hj)))
-  simp only [←Finset.mul_sum] at h
-  exact le_of_mul_le_mul_left (hh.trans h) (by decide : (0:ℤ)<16)
-
-end Aster71.Contact.ScalarLongCut
+end Aster71.Bevel.Tilt.Mix.Scalar7116
 end

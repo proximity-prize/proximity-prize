@@ -1,9 +1,7 @@
 -- Scalar list estimates adapted from the Koala 71.00, 71.01 and 71.08 proofs.
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import ProximityPrize.SubmissionLower.BevelSpan
-import ProximityPrize.SubmissionLower.BevelCount
-import ProximityPrize.SubmissionLower.BevelLedger
-import ProximityPrize.SubmissionLower.BevelSieve
+import ProximityPrize.SubmissionLower.BevelLine
+import ProximityPrize.SubmissionLower.BevelPile
 import ProximityPrize.SubmissionLower.Scalar033
 set_option linter.all false
 set_option Elab.async false
@@ -57,25 +55,10 @@ theorem columns_fast (hd : 0<d) (ha : w≤a) (hw : d*w≤n) :
 
 theorem sources : Contact.TwoSurpluses := by
   constructor
-  · rewrite [primary_cost,linear_fast (by decide) (by decide)]
-    decide +kernel
-  rewrite [cost_fast (by decide : 63000 ≤ 148213) 110060,
-    linear_fast (a:=148213) (w:=20813) (by decide) (by decide),
-    linear_fast (a:=146311) (w:=18851) (by decide) (by decide),
-    linear_fast (a:=144293) (w:=16757) (by decide) (by decide),
-    linear_fast (a:=142131) (w:=14495) (by decide) (by decide),
-    linear_fast (a:=139780) (w:=12003) (by decide) (by decide),
-    linear_fast (a:=137166) (w:=9164) (by decide) (by decide),
-    linear_fast (a:=134148) (w:=5673) (by decide) (by decide),
-    linear_fast (a:=146311) (w:=20813) (by decide) (by decide),
-    linear_fast (a:=144293) (w:=18851) (by decide) (by decide),
-    linear_fast (a:=142131) (w:=16757) (by decide) (by decide),
-    linear_fast (a:=139780) (w:=14495) (by decide) (by decide),
-    linear_fast (a:=137166) (w:=12003) (by decide) (by decide),
-    linear_fast (a:=134148) (w:=9164) (by decide) (by decide),
-    linear_fast (a:=130356) (w:=5673) (by decide) (by decide),
-    linear_fast (a:=148213) (w:=63000) (by decide) (by decide)]
-  decide +kernel
+  · intro k ι _ _ pin msg hc
+    exact Aster71.Bevel.Tilt.Mix.Scalar7116.towerSmall pin msg hc
+  intro k ι _ _ pin msg hc
+  exact Aster71.Bevel.Tilt.Stair.Scalar7116.towerLarge pin msg hc
 
 end Scalar7109.Biv
 end
@@ -507,7 +490,7 @@ variable [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
 structure Source (ρ : K →+* k) (fam : Family) (R : Form k) (E : Type)
     [Field E] [Algebra (Polynomial k) E] : Prop where
   seed : Seed fam (fieldJet E ρ fam) R
-  fits : accepts (grid ρ) (word ρ fam) 70 R
+  fits : accepts (grid ρ) (word ρ fam) 72 R
   table : Nonempty (Concrete k fam (fieldJet E ρ fam))
 
 end Scalar7109.Contact
@@ -596,13 +579,13 @@ variable {ι : Type} {pin msg : ι → k}
 
 variable [CharP k 2130706433]
 
-theorem remove_tall (hH : Atom R H) (hh : (H.totalDegree+Raw.index H)*178334 ≤ altitude d H)
-    (hf : F ≠ 0) (ha : altitude d F < m*178334) (hp : accepts pin msg m F)
+theorem remove_tall (hH : Atom R H) (hh : (H.totalDegree+Raw.index H)*178315 ≤ altitude d H)
+    (hf : F ≠ 0) (ha : altitude d F < m*178315) (hp : accepts pin msg m F)
     (hb : F ∈ box k a w w) :
-    ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178334 ∧ accepts pin msg n G := by
+    ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178315 ∧ accepts pin msg n G := by
   suffices ∀ q,∀ F ∈ box k a w w,F.totalDegree < q → F ≠ 0 →
-      ∀ m,altitude d F < m*178334 → accepts pin msg m F →
-      ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178334 ∧ accepts pin msg n G from
+      ∀ m,altitude d F < m*178315 → accepts pin msg m F →
+      ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178315 ∧ accepts pin msg n G from
     this (F.totalDegree+1) F hb (Nat.lt_succ_self _) hf m ha hp
   intro q
   induction q with
@@ -665,7 +648,7 @@ def Fits (fam : Family) (d : ℕ) :=
   ∀ z ∈ fam.labels,(fam.g z).natDegree ≤ d
 
 theorem chosen (ρ : K →+* k) (fam : Family) (hz : z ∈ fam.labels) :
-    ∃ s : Finset I,s.card=178334 ∧
+    ∃ s : Finset I,s.card=178315 ∧
       ∀ i ∈ s,((fam.g z).map ρ).eval (grid ρ i) = word ρ fam i := by
   obtain ⟨s,hs,hc⟩ := fam.choose_hits hz
   refine ⟨s,hc,fun i hi => ?_⟩
@@ -673,10 +656,10 @@ theorem chosen (ρ : K →+* k) (fam : Family) (hz : z ∈ fam.labels) :
   rfl
 
 theorem tall_cost (h : Rich fam jets R H n) (g : Source ρ fam R E)
-    (hh : (H.totalDegree+Raw.index H)*178334 ≤ altitude d H)
+    (hh : (H.totalDegree+Raw.index H)*178315 ≤ altitude d H)
     (hd : d ≤ 131071) (ht : Fits fam d) :
     (n:ℚ) < Layers.slice H.totalDegree (Raw.index H)
-      (95+H.totalDegree) (38+Raw.index H) := by
+      (97+H.totalDegree) (39+Raw.index H) := by
   obtain ⟨G,hb,hn,t,hg,ha⟩ := remove_tall h.toAtom hh g.seed.ne
     ((altitude_mono hd R).trans_lt g.seed.height) g.fits
     (full_box.mpr ⟨g.seed.degree,g.seed.order⟩)
@@ -745,14 +728,14 @@ local notation "jets" => fieldJet E ρ fam
 open Tests
 
 structure GridCertificate (d b u n : ℕ) : Prop where
-  tall : Below b u (95+b) (38+u) n
-  supply : ∀ L : ℕ,d*b ≤ L → L ≤ (b+u)*178334 →
+  tall : Below b u (97+b) (39+u) n
+  supply : ∀ L : ℕ,d*b ≤ L → L ≤ (b+u)*178315 →
     ∃ a w m e δ,Meter b u a w m e δ ∧ Gain d L b u a w m e δ ∧ Below b u (a+b) (w+u) n
 
 theorem grid_reject (g : Source ρ fam R E) (h : Rich fam jets R H n)
     (hh : GridCertificate d H.totalDegree (Raw.index H) n)
     (hd : d ≤ 131071) (hf : Fits fam d) : False := by
-  by_cases he : (H.totalDegree+Raw.index H)*178334 ≤ altitude d H
+  by_cases he : (H.totalDegree+Raw.index H)*178315 ≤ altitude d H
   · exact hh.tall.sound.not_ge (tall_cost h g he hd hf).le
   obtain ⟨a,w,m,e,δ,hm,hg,hc⟩ :=
     hh.supply (altitude d H) (altitude_degree d h.prime.ne_zero) (le_of_not_ge he)

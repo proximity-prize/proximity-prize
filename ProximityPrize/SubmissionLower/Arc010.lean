@@ -755,7 +755,7 @@ theorem Motion.Small.check {W : Coord → ℕ} (h : M.Small W s) (d : Derivation
 
 theorem JetData.check (h : JetData f ι u d j T i n)
     (hm : ∀ z ∈ T, M.Regular d (j z)) (h₀ : M.value = 0)
-    (basis : f.Basis) {y δ : ℕ} (hδ : 18778=δ) (hy : δ ≤ y) (hn : 2*y ≤ n) :
+    (basis : f.Basis) {y δ : ℕ} (hδ : 18797=δ) (hy : δ ≤ y) (hn : 2*y ≤ n) :
     ∀ z ∈ T, M.check d basis ι u n y ∈ thick (j z) (y-δ) := by
   intro z hz
   have hc : ∀ a ∈ T, j a M.value = (translate ι u (f.g a)).coeff 0 :=
@@ -774,8 +774,8 @@ theorem Heavy.singular (h : Heavy B P T j s v l c r.surface)
   have hfee : Tariff B s v (M.check d basis ι u n r.x) (r.wt basis.d) :=
     ⟨hs.check _ _ _ _ h' hn,hv.check _ _ _ _ h' hn⟩
   have ht := hr.charges.1
-  have hw : 18778 < r.x := by omega
-  generalize hδ : (18778:ℕ) = δ at hw ht
+  have hw : 18797 < r.x := by omega
+  generalize hδ : (18797:ℕ) = δ at hw ht
   exact h.contains hfee (t:=r.x-δ) (by omega)
     (ht.le.trans_eq (mul_comm _ _)) (hJ.check hm h₀ basis hδ hw.le hn)
 
@@ -790,8 +790,8 @@ theorem Heavy.singular_graph (h : Heavy B P T j s v l c r.graph)
   have hfee : Tariff B s v (M.check d basis ι u n r.x) (r.wt basis.d) :=
     ⟨hs.check _ _ _ _ h' hn,hv.check _ _ _ _ h' hn⟩
   have ht := hr.charges.2.1
-  have hw : 18778 < r.x := by omega
-  generalize hδ : (18778:ℕ) = δ at hw ht
+  have hw : 18797 < r.x := by omega
+  generalize hδ : (18797:ℕ) = δ at hw ht
   exact h.still hfee (t:=r.x-δ) (by omega)
     (by rw [mul_comm _ r.graph];omega)
     (hJ.check hm h₀ basis hδ hw.le hn)
@@ -879,16 +879,16 @@ variable {E : Type} [Field E] {d : Derivation ℤ E E}
 
 theorem Rate.Valid.scalar_end {m : ℕ} (h : r.Valid m) :
     ((r.c+1:ℚ)/l)*(r.surface/l) + ((r.c+1:ℚ)/l)*(1/l) ≤
-      7687000000/(l:ℚ)^2 := by
+      7702000000/(l:ℚ)^2 := by
   rw [div_mul_div_comm,div_mul_div_comm,←add_div,pow_two]
   apply div_le_div_of_nonneg_right _ (by positivity)
   have hh := h.charges.2.2.1
   have hk := h.tight
-  have ht : (r.c+1)*r.surface + (r.c+1)*1 ≤ 7687000000 := by omega
+  have ht : (r.c+1)*r.surface + (r.c+1)*1 ≤ 7702000000 := by omega
   exact_mod_cast ht
 
 theorem Rate.Valid.scalar_direct {m : ℕ} (h : r.Valid m) :
-    ((r.c+1:ℚ)/l)*(r.surface/l) ≤ 7687000000/(l:ℚ)^2 :=
+    ((r.c+1:ℚ)/l)*(r.surface/l) ≤ 7702000000/(l:ℚ)^2 :=
   by
     have hk : 0 ≤ ((r.c+1:ℚ)/l)*(1/l) := by positivity
     exact (le_add_of_nonneg_right hk).trans h.scalar_end
@@ -926,7 +926,7 @@ theorem JetData.strong [CharP E p] [Infinite E]
     (haux : ∃ F, F ∉ Ideal.span {Q} ∧ F.totalDegree ≤ 7652 ∧ ∀ z ∈ T, eval (j z) F = 0)
     (hex : ∀ P, Q ∈ P → ∀ S ⊆ T, ∀ F, Derived d Q F →
       Invariant P S basis ι u d j n r B l s v F → False) :
-    RateCap (B.chart E) (Ideal.span {Q}) T j (fun _ => 1) 2 (7687000000/(l:ℚ)^2) := by
+    RateCap (B.chart E) (Ideal.span {Q}) T j (fun _ => 1) 2 (7702000000/(l:ℚ)^2) := by
   intro P hP hprime hdim
   let U := incident P T j
   let C := (r.c+1:ℚ)/l

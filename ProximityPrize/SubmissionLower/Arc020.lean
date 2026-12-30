@@ -1,8 +1,8 @@
-import ProximityPrize.SubmissionLower.Slateord7_3
+import ProximityPrize.SubmissionLower.FourthCompare
 import ProximityPrize.SubmissionLower.PlaneCurve
 import ProximityPrize.SubmissionLower.SurfaceReduced
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.Arc019
+import ProximityPrize.SubmissionLower.MidBound
 import Mathlib.RingTheory.MvPolynomial.Localization
 import Mathlib.RingTheory.Localization.Ideal
 set_option linter.all false
@@ -207,7 +207,7 @@ structure Gate (a w b u r t z n m L₀ : ℕ) (s f κ ε τ σ : ℚ) : Prop whe
   cap : costM b u s b u ≤ κ
   horizontal : ((a+3:ℕ):ℚ)*20 ≤ τ*s
   vertical : ((w+3:ℕ):ℚ) ≤ τ*vRate u
-  margin : 117485*costM b u s (a+3) (w+3)*τ*min (density f n+κ/2) (2*density f n+κ/6) ≤ ε^2*f
+  margin : 117576*costM b u s (a+3) (w+3)*τ*min (density f n+κ/2) (2*density f n+κ/6) ≤ ε^2*f
   valid : Valid (costH b u s) (costM b u s b u) (costM b u s r t)
     (costM b u s (a+3) (w+3) + ε + z*costM b u s r t) (density f n)
     (depthBound a r z L₀) m (occupancy a w b u r t z a) κ σ
@@ -387,7 +387,7 @@ theorem Licensed.deny (h : Licensed a w b u r t z n f σ)
     (hX : ∀ x ∈ S,eval (y x) H = 0)
     (hc : ∀ {B : Box Coord} {l : ℕ}, Band B H b u (sRate b u) (vRate u) l →
       ∀ e : J → ℕ, (∀ x ∈ S,H ∈ thick (y x) (e x)) → 0 < ∑ x ∈ S,e x →
-        B.Scene H S y e (f/(l:ℚ)^2) (117485/(l:ℚ))) : False := by
+        B.Scene H S y e (f/(l:ℚ)^2) (117576/(l:ℚ))) : False := by
   obtain ⟨B,l,m,L₀,s,κ,ε,τ,hm,hl₀,hb₀,hε,hτ,hg,ha'⟩ := h
   choose e he using fun x => Exact.of_ne (y x) hH.prime.ne_zero
   have hv (x) (hx : x ∈ S) : 0 < e x := (he x).vanishes.mp (hX x hx)
@@ -641,8 +641,8 @@ variable {E : Type} [Field E] [Infinite E] [CharP E 2130706433]
 
 local notation "ν" => algebraMap (Polynomial k) E
 
-def longSum : ℚ := 40220547294782546771683368/46256
-def shortSum : ℚ := 15063311248120836020/46256
+def longSum : ℚ := 39309206005659250002803894/46237
+def shortSum : ℚ := 14850110451521139454/46237
 
 structure Setup (f : Family) (y : K → Coord → E) where
   basis : f.Basis
@@ -703,7 +703,7 @@ theorem derivative : pderiv 3 H ≠ 0 :=
   active_partial (h.degree.le.trans_lt (h.small.trans_lt (by decide : 251 < 2130706433))) h.active
 
 theorem unit (g : Setup f y) (hg : Gauge B b u l s) :
-    B.Scene H T y (fun _ => 1) (117485^2/(l:ℚ)^2) (117485/(l:ℚ)) :=
+    B.Scene H T y (fun _ => 1) (117576^2/(l:ℚ)^2) (117576/(l:ℚ)) :=
   (hg.band h.toTypeCap h.active).unit g.rates (by decide)
     (g.jets.sub h.inside le_rfl) h.vanishes h.nonempty
 
@@ -734,12 +734,12 @@ variable {E : Type} [Field E] [Infinite E] [CharP E 2130706433]
 local notation "ν" => algebraMap (Polynomial k) E
 
 def slice (b u a w : ℕ) : ℚ :=
-  (117485^2/720)*costM b u (originRate b u) a w
+  (117576^2/720)*costM b u (originRate b u) a w
 
 def discard (b u : ℕ) : ℚ := slice b u b u
 
 theorem Gauge.convert (h : Gauge B b u l (originRate b u)) (a w : ℕ) :
-    (117485^2/(l:ℚ)^2)*mixed B.a B.b b u a w = slice b u a w := by
+    (117576^2/(l:ℚ)^2)*mixed B.a B.b b u a w = slice b u a w := by
   rw [slice,←h.mixed_eq,←renormalize h.speed.pos]
   ring
 
@@ -780,7 +780,7 @@ theorem graph_count (g : Concrete k f y) (hF : ShortEq k H) (hu : u = v+2)
     (hs : m ≤ 19) (hv : 0 < v) (hv' : v ≤ 3) (hy : b ≤ m+1) (hw : v ≤ m)
     (h₁ : firstCost m v ≤ A)
     (h₂ : pderiv 2 (pderiv 3 H) ≠ 0 → 3 ≤ v → secondCost m v ≤ A) :
-    (T.card:ℚ) ≤ 565000000000000*A + discard b u := by
+    (T.card:ℚ) ≤ 566000000000000*A + discard b u := by
   subst u
   obtain ⟨B,l,hg⟩ := origin_gauge h.low h.small
   rw [discard,←hg.convert]
@@ -814,10 +814,10 @@ variable {E : Type} [Field E] [Infinite E] [CharP E 2130706433]
 local notation "ν" => algebraMap (Polynomial k) E
 
 def Plain (b u r t z n : ℕ) :=
-  Licensed 144500 63000 b u r t z n (117485^2) longSum
+  Licensed 144500 63000 b u r t z n (117576^2) longSum
 
 def tierFee (u : ℕ) : ℕ :=
-  if 15 ≤ u ∧ u ≤ 98 then max (Trace.price (vRate u)) 6102549800 else 7687000000
+  if 15 ≤ u ∧ u ≤ 98 then max (Trace.price (vRate u)) 6102549800 else 7702000000
 
 theorem tier_pos (u : ℕ) : 0 < (tierFee u:ℚ) := by
   unfold tierFee
@@ -829,7 +829,7 @@ theorem tier_pos (u : ℕ) : 0 < (tierFee u:ℚ) := by
 def Afford (b u r t z n : ℕ) :=
   Plain b u r t z n ∨
     ((occupancy 7619 3284 b u r t z 7619:ℚ) < shortSum ∧
-      Licensed 144500 63000 b u r t z n (if b ≤ 229 then tierFee u else 7687000000) longSum)
+      Licensed 144500 63000 b u r t z n (if b ≤ 229 then tierFee u else 7702000000) longSum)
 
 theorem Incidence.coprime (h : Incidence f y H b u T)
     (hd : ∀ z ∈ T,eval (y z) D ≠ 0) : IsRelPrime D H := by
@@ -864,7 +864,7 @@ theorem afford (g : Concrete k f y) (hp : Prior D f.labels y 144500 63000 r t z)
     T.card < n := by
   rcases he with he|⟨hs₀,he⟩
   · exact h.plain g.toSetup hp hd ha h₀ he
-  let cost : ℚ := if b ≤ 229 then tierFee u else 7687000000
+  let cost : ℚ := if b ≤ 229 then tierFee u else 7702000000
   have hc : 0 < (cost:ℚ) := by
     unfold cost
     split

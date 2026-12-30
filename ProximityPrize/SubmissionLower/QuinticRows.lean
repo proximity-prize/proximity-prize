@@ -1,7 +1,7 @@
-import ProximityPrize.SubmissionLower.QuinticBase
-import ProximityPrize.SubmissionLower.Sky041
-set_option linter.all false
+import ProximityPrize.SubmissionLower.QuinticFlight
+import ProximityPrize.SubmissionLower.Sky035
 set_option Elab.async false
+set_option linter.all false
 section
 set_option autoImplicit false
 set_option maxHeartbeats 1800000

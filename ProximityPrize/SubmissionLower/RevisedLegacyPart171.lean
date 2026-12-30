@@ -1,4 +1,3 @@
--- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.LegacyPart047
 import ProximityPrize.SubmissionLower.LegacyPart068
 import ProximityPrize.SubmissionLower.LegacyPart170
@@ -16,7 +15,38 @@ open Koala7000.IsolatedJet22J (p7000 BaseField Poly4 RatZ Poly3Z toPoly3Z)
 open Koala7014.Bezout4Cap (Cap4 Chamber4 Support4Cap Support4Cap3 deg4Cap)
 abbrev n7014 : ℕ := 262144
 def lamMode1 (_T k : ℕ) (L0 : Cap4) : ℕ :=
-  (k-121318)*(L0.1-L0.2.1)+235362 + k*L0.2.1
+  (k-121293)*(L0.1-L0.2.1)+140851 +
+    (let b := min (k*L0.2.1)
+        ((k+178315-2*121293)*(L0.2.1-L0.2.2.1) + 2*140851 + (k+178315) +
+          k*min L0.2.1 L0.2.2.1)
+     if L0.2.2.2 = L0.2.1 ∧ 2*L0.2.2.1 ≤ L0.2.1 ∧ L0.2.1 ≤ 2*L0.2.2.1+1 then
+       min b ((k+178315-2*121293)*(2*L0.2.2.1)+4*140851+k*(L0.2.1-2*L0.2.2.1))
+     else b)
+theorem lamMode1_legacy {T k : ℕ} {s : Cap4} :
+    lamMode1 T k s ≤ (k-121293)*(s.1-s.2.1)+140851 +
+      min (k*s.2.1) ((k+178315-2*121293)*(s.2.1-s.2.2.1) + 2*140851 + (k+178315) +
+        k*min s.2.1 s.2.2.1) := by
+  unfold lamMode1
+  dsimp only
+  split
+  · exact Nat.add_le_add_left (min_le_left _ _) _
+  exact le_rfl
+theorem lamMode1_intersection {T k : ℕ} {s : Cap4} :
+    lamMode1 T k s ≤ (k-121293)*(s.1-s.2.1)+140851+k*s.2.1 :=
+  lamMode1_legacy.trans (Nat.add_le_add_left (min_le_left _ _) _)
+theorem lamMode1_binary {T k : ℕ} {s : Cap4} :
+    lamMode1 T k s ≤ (k-121293)*(s.1-s.2.1)+140851 +
+      ((k+178315-2*121293)*(s.2.1-s.2.2.1) + 2*140851 + (k+178315) +
+        k*min s.2.1 s.2.2.1) :=
+  lamMode1_legacy.trans (Nat.add_le_add_left (min_le_right _ _) _)
+theorem lamMode1_pair {T k : ℕ} {s : Cap4}
+    (hs : s.2.2.2 = s.2.1 ∧ 2*s.2.2.1 ≤ s.2.1 ∧ s.2.1 ≤ 2*s.2.2.1+1) :
+    lamMode1 T k s ≤ (k-121293)*(s.1-s.2.1)+140851 +
+      ((k+178315-2*121293)*(2*s.2.2.1)+4*140851+k*(s.2.1-2*s.2.2.1)) := by
+  unfold lamMode1
+  dsimp only
+  rw [if_pos hs]
+  exact Nat.add_le_add_left (min_le_right _ _) _
 def Kcost1 (T k : ℕ) (L0 : Cap4) : ℕ :=
   let lam : ℕ := lamMode1 T k L0
   let D : ℕ := 129 * p7000

@@ -1,6 +1,10 @@
 import ProximityPrize.SubmissionLower.Sky034
-set_option linter.all false
+import ProximityPrize.SubmissionLower.SectionWeights
+import ProximityPrize.SubmissionLower.SectionProject
+import ProximityPrize.SubmissionLower.SectionScaleBox
+import ProximityPrize.SubmissionLower.CardRank
 set_option Elab.async false
+set_option linter.all false
 set_option autoImplicit false
 set_option maxHeartbeats 2200000
 set_option linter.unusedSectionVars false
@@ -141,6 +145,105 @@ theorem Bill.bound (B : Bill I weight m f E V y «Y» c)
       _ = W * (E*z^2) := by unfold t z; field_simp
       _ ≤ _ := mul_le_mul_of_nonneg_right hm (by positivity)
   exact sub_nonpos.mp (nonpos_of_mul_nonpos_right (hsum.trans (sub_nonpos.mpr hbez)) hd)
+structure Boost (E t A c η : ℚ) : Prop where
+  one : 9/10 ≤ A
+  save : 1 ≤ A*η
+  mid : c^2 ≤ t*(A*c-1)
+  high : 2*E ≤ t*A*(2*A-1)
+  budget : 2*E ≤ t*A
+
+variable {η : ℚ}
+theorem Boost.middle (H : Boost E t A c η) (he : 3 ≤ E) (ht : 0 < t)
+    (hl : c ≤ z) (hu : z ≤ 2) : z^2 ≤ t*(A*z-1) := by
+  have h4 : 4 ≤ t*(2*A-1) := by
+    have h₁ := mul_nonneg ht.le (show 0 ≤ 4*A-3 by linarith only [H.one])
+    linarith only [h₁,H.budget,he]
+  rcases le_total (z+c) (t*A) with h|h
+  · linarith only [mul_nonneg (sub_nonneg.mpr hl) (sub_nonneg.mpr h),H.mid]
+  · have hh : t*A ≤ z+2 := by linarith only [hl,hu,h]
+    linarith only [mul_nonneg (sub_nonneg.mpr hu) (sub_nonneg.mpr hh),h4]
+
+theorem Boost.large (H : Boost E t A c η) (ht : 0 < t) (hz : 2 ≤ z) :
+    E*z^2 ≤ t*(A*z*(A*z-1)) := by
+  have ha : 0 < A := by linarith only [H.one]
+  have hz₀ : 0 ≤ z := by linarith only [hz]
+  have h₁ := mul_le_mul_of_nonneg_right H.high (sq_nonneg z)
+  have h₂ := mul_nonneg (sub_nonneg.mpr hz) (show 0 ≤ t*A*z by positivity)
+  linarith only [h₁,h₂]
+
+theorem Boost.support (H : Boost E t A c η) (he₀ : 3 ≤ E) (ht : 0 < t)
+    (hz₀ : c ≤ z) :
+    ∃ d : ℚ, 0 < d ∧ ∀ m f : ℚ, m*(m-1) ≤ f → ((m ≤ z ∧ (z < 2 → m ≤ 1)) ∨ E*(m-1) ≤ f) →
+      d*(m-A*z) ≤ t*f-E*z^2 := by
+  have he : 1 < E := by linarith
+  by_cases hsmall : z < 2
+  · have hh := H.middle he₀ ht hz₀ hsmall.le
+    refine ⟨t*E,mul_pos ht (by linarith),?_⟩
+    intro m f hq hm
+    have hfm : E*(m-1) ≤ f := by
+      rcases hm with hm|hm
+      · have h₀ : 0 ≤ E-m := by linarith only [hm.2 hsmall,he]
+        linarith only [mul_nonneg h₀ (sub_nonneg.mpr (hm.2 hsmall)),hq]
+      exact hm
+    linarith only [mul_le_mul_of_nonneg_left hh (show 0 ≤ E by linarith),
+      mul_le_mul_of_nonneg_left hfm ht.le]
+  have htwo := le_of_not_gt hsmall
+  have hA : 0 < 2*A*z-1 := by
+    linarith only [mul_le_mul htwo H.one (by norm_num : (0:ℚ) ≤ 9/10) (by linarith only [htwo] : 0 ≤ z)]
+  refine ⟨t*(2*A*z-1), mul_pos ht hA, ?_⟩
+  intro m f hq _
+  have h := mul_nonneg ht.le (sq_nonneg (m - A*z))
+  linarith only [H.large ht htwo, mul_le_mul_of_nonneg_left hq ht.le,h]
+
+theorem Bill.boost (B : Bill I weight m f E V y «Y» c)
+    (he : 3 ≤ E) (hV : 0 < V) (hY : 0 < «Y») (hW : 0 < W)
+    (hw : ∀ i ∈ I, 0 ≤ weight i) (hm : W ≤ ∑ i ∈ I, weight i)
+    (H : Boost E (W/(V*«Y»^2)) (a*«Y») c η)
+    (cap : y/«Y» < η → y/«Y» < c → (∑ i ∈ I, weight i*m i) ≤ 2*E*V*«Y»*y) :
+    (∑ i ∈ I, weight i*m i) ≤ (∑ i ∈ I, weight i) * (a*y) := by
+  let t := W/(V*«Y»^2)
+  let z := y/«Y»
+  have ht : 0 < t := by unfold t; positivity
+  have ha : 0 < a := pos_of_mul_pos_left (by linarith only [H.one] : 0 < a*«Y») hY.le
+  have hy := hY.trans_le B.degree
+  by_cases hs : z < η ∧ z < c
+  · apply (cap hs.1 hs.2).trans
+    have hp : 2*E*V*«Y» ≤ W*a := by
+      have hh := H.budget
+      change 2*E ≤ W/(V*«Y»^2)*(a*«Y») at hh
+      field_simp at hh
+      linarith only [hh]
+    exact (mul_le_mul_of_nonneg_right hp hy.le).trans (by
+      rw [mul_assoc]
+      exact mul_le_mul_of_nonneg_right hm (by positivity))
+  by_cases hlow : z < c
+  · have hunit : 1 ≤ a*y := by
+      have hc := H.save.trans (mul_le_mul_of_nonneg_left (le_of_not_gt (fun h => hs ⟨h,hlow⟩))
+        (show 0 ≤ a*«Y» by positivity))
+      have hzy : a*«Y»*z = a*y := by unfold z; field_simp
+      rwa [hzy] at hc
+    rw [sum_mul]
+    exact sum_le_sum fun i hi => mul_le_mul_of_nonneg_left
+      ((B.low hlow i hi).trans hunit) (hw i hi)
+  obtain ⟨d,hd,hs'⟩ := H.support he ht (le_of_not_gt hlow)
+  have hlocal : ∀ i ∈ I, d*(weight i*m i - weight i*(a*y)) ≤
+      t*(weight i*f i) - weight i*(E*z^2) := by
+    intro i hi
+    have h := mul_le_mul_of_nonneg_left (hs' _ _ (B.quad i hi) (B.alt i hi)) (hw i hi)
+    have heq : a*«Y»*z = a*y := by unfold z; field_simp
+    rw [← heq]
+    change weight i * (d*(m i-a*«Y»*z)) ≤ weight i * (t*f i-E*z^2) at h
+    linarith only [h]
+  have hsum := sum_le_sum hlocal
+  simp only [← mul_sum, sum_sub_distrib, ← sum_mul] at hsum
+  have he' : 0 < E := by linarith
+  have hbez : t * (∑ i ∈ I, weight i*f i) ≤ (∑ i ∈ I, weight i) * (E*z^2) := by
+    calc
+      _ ≤ t * (E*V*y^2) := mul_le_mul_of_nonneg_left B.bezout ht.le
+      _ = W * (E*z^2) := by unfold t z; field_simp
+      _ ≤ _ := mul_le_mul_of_nonneg_right hm (by positivity)
+  exact sub_nonpos.mp (nonpos_of_mul_nonpos_right (hsum.trans (sub_nonpos.mpr hbez)) hd)
+
 end Iris71.Gap
 end
 
@@ -426,19 +529,129 @@ set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open Finset
 namespace Iris71
+def SectionAt (d : ℕ) (R v z a T : ℚ) : Prop :=
+  ∃ L : ℕ → ℚ, L 0 = R ∧ L 672 = 0 ∧
+    ∀ i < 672, L i ≤ L (i+1) ∨ ∃ x y : ℚ,
+      0 < x ∧ x ≤ (1-(i:ℚ)/672) ∧ 0 ≤ y ∧
+      L i ≤ L (i+1) + (d:ℚ)*(103/69200)*(x*y^(d-2)) ∧
+      (max 0 (v-z-a*((1-(i:ℚ)/672)-x)))^2 ≤ T^2*x*(x-y)
+def SectionLine (d : ℕ) (a T c : ℚ) : Prop :=
+  0 < c ∧ ∀ x y g : ℚ, 0 < x → 0 ≤ y → 0 ≤ g → g^2 ≤ x*(x-y) →
+    (c^(d-1))*(x*y^(d-2)) ≤ (a*x-T*g)^(d-1) ∧ 0 ≤ a*x-T*g
+end Iris71
+
+section
+set_option maxHeartbeats 1000000
+namespace Iris71.SectionAt
+variable {d : ℕ} {a T c D R v z r : ℚ}
+
+private theorem power_step (hd : GoodDim d) {w δ : ℚ} (hw : 0 ≤ w) (hδ : 0 ≤ δ) :
+    w^d + (d:ℚ)*δ*w^(d-1) ≤ (w+δ)^d := by
+  rcases hd with rfl|rfl
+  · norm_num
+    linarith only [show 0 ≤ 3*w*δ^2 + δ^3 by positivity]
+  · norm_num
+    linarith only [show 0 ≤ 6*w^2*δ^2 + 4*w*δ^3 + δ^4 by positivity]
+
+private theorem line_step (hc : SectionLine d a T c) (hT : 0 < T) {x y t : ℚ}
+    (hx : 0 < x) (hy : 0 ≤ y)
+    (hp : (max 0 (v-z-a*(t-x)))^2 ≤ T^2*x*(x-y)) :
+    0 ≤ a*t-(v-z) ∧ c^(d-1)*(x*y^(d-2)) ≤ (a*t-(v-z))^(d-1) := by
+  let g := (max 0 (v-z-a*(t-x)))/T
+  have hg : 0 ≤ g := div_nonneg (le_max_left ..) hT.le
+  have hsq : g^2 ≤ x*(x-y) := by
+    rw [show g=max 0 (v-z-a*(t-x))/T from rfl,div_pow]
+    apply (div_le_iff₀ (sq_pos_of_pos hT)).mpr
+    linarith only [hp]
+  obtain ⟨hb,hn⟩ := hc.2 x y g hx hy hg hsq
+  have hu : a*x-T*g ≤ a*t-(v-z) := by
+    rw [show T*g=max 0 (v-z-a*(t-x)) from mul_div_cancel₀ _ hT.ne']
+    linarith only [le_max_right (0:ℚ) (v-z-a*(t-x))]
+  exact ⟨hn.trans hu,hb.trans (pow_le_pow_left₀ hn hu _)⟩
+
+private theorem area_bound (h : SectionAt d R v z a T) (hd : GoodDim d)
+    (ha : 0 < a) (hT : 0 < T) (hc : SectionLine d a T c) :
+    a*c^(d-1)*R ≤ (672*103/69200:ℚ)*(max 0 ((673/672)*a-(v-z)))^d := by
+  obtain ⟨L,h₀,h₁,hstep⟩ := h
+  let t (i : ℕ) : ℚ := 1-(i:ℚ)/672
+  let u (i : ℕ) := max 0 (a*t i-(v-z)+a/672)
+  have hpos : 0 < a*c^(d-1) := mul_pos ha (pow_pos hc.1 _)
+  have next (i : ℕ) : u (i+1) = max 0 (a*t i-(v-z)) := by
+    unfold u t
+    congr 1
+    push_cast
+    ring
+  have bound (i : ℕ) (hi : i ≤ 672) :
+      a*c^(d-1)*L i ≤ (672*103/69200:ℚ)*(u i)^d := by
+    induction hi using Nat.decreasingInduction with
+    | self =>
+      rw [h₁,mul_zero]
+      exact mul_nonneg (by norm_num) (pow_nonneg (le_max_left ..) _)
+    | of_succ i hi ih =>
+      rw [next] at ih
+      rcases hstep i hi with hl|⟨x,y,hx,_,hy,hl,hp⟩
+      · refine (mul_le_mul_of_nonneg_left hl hpos.le).trans (ih.trans ?_)
+        apply mul_le_mul_of_nonneg_left _ (by norm_num)
+        exact pow_le_pow_left₀ (le_max_left ..)
+          (max_le_max le_rfl (le_add_of_nonneg_right (by positivity))) _
+      obtain ⟨hw,hb⟩ := line_step (t:=t i) hc hT hx hy hp
+      rw [max_eq_right hw] at ih
+      unfold u
+      rw [max_eq_right (add_nonneg hw (show 0 ≤ a/672 by positivity))]
+      have h₁ := mul_le_mul_of_nonneg_left hl hpos.le
+      have h₂ := mul_le_mul_of_nonneg_left hb (show 0 ≤ a*(d:ℚ) by positivity)
+      have h₃ := power_step hd hw (show 0 ≤ a/672 by positivity)
+      linarith only [ih,h₁,h₂,h₃]
+  have hu : u 0 = max 0 ((673/672)*a-(v-z)) := by
+    unfold u t
+    congr 1
+    push_cast
+    ring
+  have hfin := bound 0 (by decide)
+  rwa [h₀,hu] at hfin
+
+theorem height_le (h : SectionAt d R v z a T) (hd : GoodDim d)
+    (ha : 0 < a) (hT : 0 < T) (hD : 0 ≤ D) (hc : SectionLine d a T c)
+    (fit : (672*103/69200:ℚ)*D^d ≤ a*c^(d-1)) (hr : 0 ≤ r)
+    (ht : r^d ≤ R) (hR : 0 < R) : v ≤ z + (673/672)*a - D*r := by
+  have n : d ≠ 0 := by rcases hd with rfl|rfl <;> decide
+  have b := area_bound h hd ha hT hc
+  have hu : 0 < (673/672)*a-(v-z) := by
+    by_contra! h'
+    rw [max_eq_left h',zero_pow n,mul_zero] at b
+    exact (not_lt_of_ge b) (mul_pos (mul_pos ha (pow_pos hc.1 _)) hR)
+  rw [max_eq_right hu.le] at b
+  have hv : D*r ≤ (673/672)*a-(v-z) := by
+    apply le_of_pow_le_pow_left₀ n hu.le
+    apply le_of_mul_le_mul_left _ (show (0:ℚ) < 672*103/69200 by norm_num)
+    rw [mul_pow,←mul_assoc]
+    exact (mul_le_mul fit ht (pow_nonneg hr _) (mul_pos ha (pow_pos hc.1 _)).le).trans b
+  linarith only [hv]
+
+theorem height (h : SectionAt d R v z a T) (hd : GoodDim d)
+    (ha : 0 < a) (hT : 0 < T) (hD : 0 ≤ D) (hc : SectionLine d a T c)
+    (fit : (672*103/69200:ℚ)*D^d ≤ a*c^(d-1)) (hr : 0 ≤ r)
+    (ht : r^d < R) : v ≤ z + (673/672)*a - D*r :=
+  h.height_le hd ha hT hD hc fit hr ht.le ((pow_nonneg hr _).trans_lt ht)
+end Iris71.SectionAt
+end
+
+namespace Iris71
 structure SharpRate (P : Motion) (cut : ℚ) (W a T : ℚ) : Prop where
   heavy : 3 ≤ P.E
   weight : 0 < W
   coefficient : 0 < a
   scale : 0 < T
   second : P.E*P.V ≤ T^2*W
-  moving : Gap.Rate P.E (W/(P.V*P.Y^2)) (a*P.Y) cut
+  moving : Gap.Rate P.E (W/(P.V*P.Y^2)) (a*P.Y) cut ∨
+    Gap.Boost P.E (W/(P.V*P.Y^2)) (a*P.Y) cut P.gain
   fixed : StaticRate P.C P.L P.A P.f W a
 namespace Motion
 variable {ι κ : Type*}
 def SharpFactor (P : Motion) (cut : ℚ) (I : Finset ι) (weight N order : ι → ℚ) (y : ℚ) : Prop :=
   (0 ≤ y ∧ ∀ i ∈ I, order i ≤ 0) ∨
-  (∃ cost, Gap.Bill I weight order cost P.E P.V y P.Y cut) ∨
+  (∃ cost, Gap.Bill I weight order cost P.E P.V y P.Y cut ∧
+    (y/P.Y < P.gain → y/P.Y < cut → (∑ i ∈ I, weight i*order i) ≤ 2*P.E*P.V*P.Y*y)) ∨
   (∃ J ⊆ I, ∃ D : ℚ, 0 ≤ D ∧
     (D < P.L → (∑ i ∈ J, N i) ≤ P.A*D^3) ∧
     P.E*D ≤ P.C*y ∧ (∑ i ∈ I, weight i*order i) ≤ P.E * ∑ i ∈ J, weight i)
@@ -449,15 +662,24 @@ def SharpLayer (κ : Type*) (P : Motion) (cut r₁ r₂ : ℚ) (I : Finset ι) (
     (∑ j ∈ K, mult j * y j) ≤ 1-r₁ ∧
     (∑ i ∈ I, weight i * (max 0 (v - t i - ∑ j ∈ K, mult j * order j i))^2)
       ≤ P.E*P.V*(r₁^2-r₂)
+def ScaledLayer (ρ : ℚ) (κ : Type*) (P : Motion) (cut r₁ r₂ : ℚ) (I : Finset ι) (weight t N : ι → ℚ) (R v : ℚ) : Prop :=
+  Profile P.dim R r₁ r₂ ∧ r₁ ≤ ρ ∧
+  ∃ (K : Finset κ) (mult y : κ → ℚ) (order : κ → ι → ℚ),
+    (∀ j ∈ K, 0 ≤ mult j ∧ P.SharpFactor cut I weight N (order j) (y j)) ∧
+    (∑ j ∈ K, mult j * y j) ≤ ρ-r₁ ∧
+    (∑ i ∈ I, weight i * (max 0 (v - t i - ∑ j ∈ K, mult j * order j i))^2)
+      ≤ P.E*P.V*(r₁^2-r₂)
 variable {cut r₁ r₂ : ℚ} {P : Motion} {I : Finset ι} {weight t N order : ι → ℚ} {y W a T : ℚ}
 theorem SharpFactor.bound (F : P.SharpFactor cut I weight N order y) (H : SharpRate P cut W a T)
     (hw : ∀ i ∈ I, 0 ≤ weight i) (hm : W ≤ ∑ i ∈ I, weight i)
     (hprice : ∀ i ∈ I, P.f*weight i ≤ N i) :
     (∑ i ∈ I, weight i * order i) ≤ (∑ i ∈ I, weight i) * (a*y) := by
-  rcases F with ⟨hy,ho⟩|⟨cost,hc⟩|⟨J,hJ,D,hD,hc,hd,ho⟩
+  rcases F with ⟨hy,ho⟩|⟨cost,hc,hcap⟩|⟨J,hJ,D,hD,hc,hd,ho⟩
   · exact (sum_nonpos fun i hi => mul_nonpos_of_nonneg_of_nonpos (hw i hi) (ho i hi)).trans
       (mul_nonneg (H.weight.le.trans hm) (mul_nonneg H.coefficient.le hy))
-  · exact hc.bound H.heavy P.volume P.degree H.weight hw hm H.moving
+  · rcases H.moving with old|new
+    · exact hc.bound H.heavy P.volume P.degree H.weight hw hm old
+    · exact hc.boost H.heavy P.volume P.degree H.weight hw hm new hcap
   · exact H.fixed.group P.constant P.rate H.coefficient (by linarith only [P.heavy])
       hD H.weight hm hw hJ (fun i hi => hprice i (hJ hi)) hc hd ho
 theorem sum_sharp_order {K : Finset κ} {mult deg : κ → ℚ} {ord : κ → ι → ℚ}
@@ -489,6 +711,30 @@ theorem SharpLayer.moving {R v : ℚ} (F : SharpLayer κ P cut r₁ r₂ I weigh
   obtain ⟨hp,K,mult,deg,ord,hfactor,hdegree,hbill⟩ := F
   let loss := fun i => ∑ j ∈ K, mult j * ord j i
   let z := mean I weight t + a*(1-r₁)
+  have hM := H.weight.trans_le hm
+  have hStatic := sum_sharp_order H hw hm hprice hfactor hdegree
+  have hz : (∑ i ∈ I, weight i*(t i + loss i)) ≤ (∑ i ∈ I, weight i)*z := by
+    unfold z
+    simp only [mul_add, sum_add_distrib, mean_mul hM]
+    exact add_le_add_right hStatic _
+  have hJ := two_cut_jensen (v := v) (d := v) le_rfl hw hz
+  simp only [← sq, ← sub_sub, loss] at hJ
+  have ht := hp.pos
+  have hcost := hJ.trans hbill
+  have hT := H.second.trans (mul_le_mul_of_nonneg_left hm (sq_nonneg _))
+  have hT' := mul_le_mul_of_nonneg_right hT (sub_nonneg.mpr hp.hodge)
+  apply le_of_mul_le_mul_left _ hM
+  unfold z at hcost
+  rw [← sub_sub] at hcost
+  exact (hcost.trans hT').trans_eq (by ring)
+theorem ScaledLayer.moving {ρ : ℚ} {R v : ℚ} (F : ScaledLayer ρ κ P cut r₁ r₂ I weight t N R v)
+    (H : SharpRate P cut W a T)
+    (hw : ∀ i ∈ I, 0 ≤ weight i) (hm : W ≤ ∑ i ∈ I, weight i)
+    (hprice : ∀ i ∈ I, P.f*weight i ≤ N i) :
+    (max 0 (v-mean I weight t-a*(ρ-r₁))) ^ 2 ≤ T ^ 2 * (r₁^2-r₂) := by
+  obtain ⟨hp,_,K,mult,deg,ord,hfactor,hdegree,hbill⟩ := F
+  let loss := fun i => ∑ j ∈ K, mult j * ord j i
+  let z := mean I weight t + a*(ρ-r₁)
   have hM := H.weight.trans_le hm
   have hStatic := sum_sharp_order H hw hm hprice hfactor hdegree
   have hz : (∑ i ∈ I, weight i*(t i + loss i)) ≤ (∑ i ∈ I, weight i)*z := by
@@ -567,7 +813,7 @@ variable {d : ℕ → ℕ} {R v : ℚ} {lim : κ → ℕ}
 variable {cut : ℚ}
 theorem Targets.moving_sharp (p : ℕ) [IsAlgClosed K] [Fact p.Prime] [CharP K p]
     (h : Targets N π J' U P n C D (d 0) W m)
-    (q : Stage D (enlarge (liftSystem F π (N.V t))) ⊥ (n+2) d) (hi : IndexTwo D n)
+    {V₀ : Submodule K A} (q : Stage D (enlarge (liftSystem F π V₀)) ⊥ (n+2) d) (hi : IndexTwo D n)
     (hd : Fintype.card σ = n + 2 + r)
     (hc : ∀ i ∈ U, dim ((J' i).comap π) = n+r)
     {j : σ} (hf : f ≠ 0) (hf' : pderiv j f ≠ 0) (hw : N.w j = C)
@@ -575,6 +821,8 @@ theorem Targets.moving_sharp (p : ℕ) [IsAlgClosed K] [Fact p.Prime] [CharP K p
     (hx : π (pderiv j f) ∈ envelope E (π f))
     (hz : P.Y ≤ rate E D n (d 0) (π f))
     (low : rate E D n (d 0) (π f) / P.Y < cut → ∀ i ∈ U, orders N π J' C f i ≤ 1)
+    (cap : rate E D n (d 0) (π f) / P.Y < P.gain → rate E D n (d 0) (π f) / P.Y < cut →
+      (∑ i ∈ U, W i * orders N π J' C f i) ≤ 2*P.E*P.V*P.Y*rate E D n (d 0) (π f))
     (hl : ∀ i ∈ U, (orders N π J' C f i ≤ rate E D n (d 0) (π f) / P.Y ∧
       (rate E D n (d 0) (π f) / P.Y < 2 → orders N π J' C f i ≤ 1)) ∨
       (Touch N π (J' i) C ∧ (m i:ℚ) = P.E * C * C)) :
@@ -595,7 +843,7 @@ theorem Targets.moving_sharp (p : ℕ) [IsAlgClosed K] [Fact p.Prime] [CharP K p
     (cost:=fun i => van N ((J' i).comap π) f)
     (b:=fun i => m i) (a:=fun i => copies S (J' i)) (val:=fun i => deg (J' i) D)
     (lt_trans zero_lt_one P.heavy) P.volume hD (Nat.cast_pos.mpr h.positive)
-    h.weight (fun i _ => copies_nonneg _ _) h₁ hz ?_ low ?_⟩)
+    h.weight (fun i _ => copies_nonneg _ _) h₁ hz ?_ low ?_,cap⟩)
   · intro i hq
     have ht := (h.probe i).pair h.direct (h.dim_eq _ hq) q.dim_le hS hf hf' hy
     rw [hw] at ht
@@ -644,6 +892,61 @@ theorem layer_sharp (p : LayerData E lim (liftSystem F π (N.V t)) (n+2) R d)
     exact square_normal hg hV h₀ hc hh.nonneg
       (fun i h => cost_le_normal hc (ho ((J' i).comap π)) hv (hz i h))
       (fun _ _ => le_max_left _ _) h hfee
+private theorem section_profile {V₀ : Submodule F B}
+    (p : LayerData E lim V₀ (n+2) R d)
+    (hd : P.dim = n+2) (h : 0 < R) : Iris71.Profile P.dim R (ratio d 1) (ratio d 2) := by
+  rw [hd]
+  have he := P.good
+  unfold Iris71.GoodDim at he
+  rcases he with he|he
+  · have hn : n = 1 := by omega
+    subst n
+    exact p.three.profile h
+  · have hn : n = 2 := by omega
+    subst n
+    exact p.four.profile h
+set_option maxHeartbeats 5600000 in
+theorem section_layer {V : Submodule K A} {ρ₀ : ℚ} (p : LayerData E lim (liftSystem F π V) (n+2) R d)
+    (hh : Targets N π J' U P n C (paddedBox E F lim) (d 0) W m)
+    (hr : 0 < R) (ht : t ≤ N.T) (hv : v ≤ t / ((C:ℚ)*88024))
+    (hz : ∀ i ∈ U, (N.top ((J' i).comap π):ℚ)/((C:ℚ)*88024) ≤ «Z» i)
+    (hg₀ : g ≠ 0) (hsub : V ≤ discount (N.V t) g)
+    (hout : ∀ i ∈ U, g ∉ (J' i).comap π)
+    (hρ : 0 ≤ ρ₀)
+    (hfit : ∀ x ∈ enlarge (liftSystem F π V),
+      (wt (jetF E) x:ℚ) ≤ ρ₀*88024 ∧ (wt (idxF E) x:ℚ) ≤ ρ₀*28896 ∧
+      ∀ i, (wt (seedF E i) x:ℚ) ≤ ρ₀*((lim i:ℚ)+1))
+    (hf : ∀ f : A, Prime f → (∀ x ∈ enlarge (liftSystem F π V), π f ∣ x) →
+      P.SharpFactor cut U W count (orders N π J' C f) (rate E (paddedBox E F lim) n (d 0) (π f))) :
+    P.ScaledLayer ρ₀ ℕ cut (ratio d 1) (ratio d 2) U W «Z» count R v := by
+  let D := paddedBox E F lim
+  have hD : Good D := p.stage.good
+  have hd := p.stage.dim_le
+  have h₀ : (0:ℚ) < d 0 := Nat.cast_pos.mpr (p.stage.positive 0 (by omega))
+  have hc : (0:ℚ) < C := Nat.cast_pos.mpr hh.positive
+  have hg : 0 < P.E := lt_trans zero_lt_one P.heavy
+  have hV := P.volume
+  have hi : IndexTwo D n := p.second
+  obtain ⟨x,hx,hdiv,hprice,S,hS,hfee⟩ := separated_scaled E p.stage p.pos p.sub hi hρ
+    (fun f h => (hfit f h).1) (fun f h => (hfit f h).2.1) (fun f h => (hfit f h).2.2)
+  have ht₁ : ratio d 1 ≤ ρ₀ := by
+    apply (div_le_iff₀ h₀).mpr
+    exact (le_add_of_nonneg_left (price_nonneg E hD hd x)).trans hprice
+  obtain ⟨g,y,hg',he,hy⟩ := hh.direct.clear hx
+  obtain ⟨k,q,hq,hm,ho⟩ := make_factors E N hh.direct hD hd hg'
+  refine ⟨section_profile (P:=P) p hh.size hr,ht₁,range k,fun _ => 1/88024,
+    fun i => rate E D n (d 0) (π (q i)),fun i => orders N π J' C (q i),?_,?_,?_⟩
+  · intro i h
+    obtain ⟨hq₁,hq₂⟩ := hq i (mem_range.mp h)
+    exact ⟨by norm_num,hf _ hq₁ (fun a ha => (map_dvd π hq₂).trans (hy.trans (hdiv a ha)))⟩
+  · have h := hm.trans (price_dvd E hD hd hx hy)
+    exact price_normal_scaled (q:=fun i => price E D (n+1) (π (q i))) h₀
+      ((add_le_add h le_rfl).trans hprice)
+  · have h := section_paid_squares (V:=V) hD hh.dim_eq hh.distinct hh.probe
+      (fun i h => charge_positive hg hV h₀ hc (hh.nonneg i h)) hh.weight hS ht hg' he hg₀ hsub hout
+    exact square_normal hg hV h₀ hc hh.nonneg
+      (fun i h => cost_le_normal hc (ho ((J' i).comap π)) hv (hz i h))
+      (fun _ _ => le_max_left _ _) h hfee
 end Atlas71.Multi
 end
 end
@@ -661,7 +964,7 @@ theorem SharpFactor.inclusion {a : J → ℚ}
     (h : J ⊆ I) (hw : ∀ i ∈ I, i ∉ J → w i = 0)
     (ha : P.SharpFactor cut J.attach (fun i => w i) (fun i => N i) a y) :
     P.SharpFactor cut I w N (liftZero J a) y := by
-  rcases ha with ⟨hy,hm⟩|⟨f,hf⟩|⟨S,hS,D,hD,h₁,h₂,h₃⟩
+  rcases ha with ⟨hy,hm⟩|⟨f,hf,hcap⟩|⟨S,hS,D,hD,h₁,h₂,h₃⟩
   · left
     refine ⟨hy,?_⟩
     intro i hi
@@ -670,7 +973,7 @@ theorem SharpFactor.inclusion {a : J → ℚ}
     next hj => exact hm ⟨i,hj⟩ (mem_attach ..)
     exact le_rfl
   · right;left
-    refine ⟨liftZero J f,hf.degree,?_,?_,?_,?_⟩
+    refine ⟨liftZero J f,⟨hf.degree,?_,?_,?_,?_⟩,?_⟩
     · intro i hi
       by_cases hj : i ∈ J
       · simp only [liftZero,dif_pos hj];exact hf.quad ⟨i,hj⟩ (mem_attach ..)
@@ -685,8 +988,11 @@ theorem SharpFactor.inclusion {a : J → ℚ}
       left
       simp only [liftZero,dif_neg hj]
       exact ⟨div_nonneg (P.degree.le.trans hf.degree) P.degree.le,fun _ => zero_le_one⟩
-    rw [sum_lift h hw]
-    simp only [liftZero_eq];exact hf.bezout
+    · rw [sum_lift h hw]
+      simp only [liftZero_eq];exact hf.bezout
+    · intro hg hc
+      rw [sum_lift h hw]
+      simp only [liftZero_eq];exact hcap hg hc
   right;right
   refine ⟨S.image Subtype.val,?_,D,hD,?_,h₂,?_⟩
   · intro i hi
@@ -701,6 +1007,15 @@ theorem SharpLayer.inclusion (h : J ⊆ I) (hw : ∀ i ∈ I, i ∉ J → w i = 
     P.SharpLayer κ cut r₁ r₂ I w t N R v := by
   obtain ⟨hp,S,m,y,a,hf,hz,hs⟩ := ha
   refine ⟨hp,S,m,y,fun j => liftZero J (a j),
+    fun j hj => ⟨(hf j hj).1,SharpFactor.inclusion h hw (hf j hj).2⟩,hz,?_⟩
+  rw [sum_lift h hw]
+  simp only [liftZero_eq]
+  exact hs
+theorem ScaledLayer.inclusion {ρ : ℚ} (h : J ⊆ I) (hw : ∀ i ∈ I, i ∉ J → w i = 0)
+    (ha : P.ScaledLayer ρ κ cut r₁ r₂ J.attach (fun i => w i) (fun i => t i) (fun i => N i) R v) :
+    P.ScaledLayer ρ κ cut r₁ r₂ I w t N R v := by
+  obtain ⟨hp,hρ,S,m,y,a,hf,hz,hs⟩ := ha
+  refine ⟨hp,hρ,S,m,y,fun j => liftZero J (a j),
     fun j hj => ⟨(hf j hj).1,SharpFactor.inclusion h hw (hf j hj).2⟩,hz,?_⟩
   rw [sum_lift h hw]
   simp only [liftZero_eq]
@@ -736,6 +1051,61 @@ local instance : Infinite (Param Ω ν) := Infinite.of_injective _ (algebraMap �
 variable {κ : Type} {U₀ : Finset κ} {M : κ → Ideal R} {ax : κ → Bool}
 variable {w t count : κ → ℚ} {j₀ : ℕ} {d₀ : ℕ → ℕ}
 def cutoff (Q : Motion) := 109/100*(l₀.coeff * topRate)/Q.Y
+def Rebates (Q : Motion) (U₀ : Finset κ) (M : κ → Ideal R) (w : κ → ℚ) : Prop :=
+  ∀ F : R, Prime F → ¬ Fixed F → SmallFactor F →
+    Q.Y ≤ l₀.magnitude F → l₀.magnitude F / Q.Y < Q.gain →
+    l₀.magnitude F / Q.Y < l₀.cutoff Q →
+    ∀ I ⊆ U₀, (∀ i ∈ I, F ∈ M i ∧ w i ≠ 0) →
+    (∑ i ∈ I, w i) ≤ 2 * Q.E * Q.V * Q.Y ^ 2
+
+theorem rebate_free (h : Q.gain ≤ 1) : l₀.Rebates Q U₀ M w := by
+  intro F _ _ _ hy hs
+  exact ((one_le_div Q.degree).mpr hy).not_gt (hs.trans_le h) |>.elim
+
+theorem rebate_lift {I : Finset κ} (hr : l₀.Rebates Q U₀ M w) (hi : I ⊆ U₀) :
+    l₀.Rebates Q I.attach (fun k => M k) (fun k => w k) := by
+  intro F hf hm hb hy hs hc S _ hS
+  have H : S.image Subtype.val ⊆ U₀ := by
+    intro x hx
+    obtain ⟨j,_,rfl⟩ := mem_image.mp hx
+    exact hi j.property
+  have HH := hr F hf hm hb hy hs hc (S.image Subtype.val) H (by
+    intro x hx
+    obtain ⟨j,hj,rfl⟩ := mem_image.mp hx
+    exact hS j hj)
+  rw [sum_image (fun _ _ _ _ he => Subtype.ext he)] at HH
+  exact HH
+
+theorem rebate_sum (hr : l₀.Rebates Q U₀ M w) (hf : Prime F)
+    (hm : ¬ Fixed F) (hb : SmallFactor F)
+    (hy : Q.Y ≤ l₀.magnitude F) (hs : l₀.magnitude F/Q.Y < Q.gain)
+    (hc : l₀.magnitude F/Q.Y < l₀.cutoff Q)
+    (hp : ∀ i, Parent (M i) (ax i)) (hw : ∀ i ∈ U₀, 0 ≤ w i)
+    (ho : ∀ i ∈ U₀, Multi.orders N l₀.π (fun i => l₀.image (M i)) C F i ≤ 1) :
+    (∑ i ∈ U₀, w i * Multi.orders N l₀.π (fun i => l₀.image (M i)) C F i) ≤
+      2*Q.E*Q.V*Q.Y*l₀.magnitude F := by
+  classical
+  let I := U₀.filter (fun i => F ∈ M i ∧ w i ≠ 0)
+  have hv := hr F hf hm hb hy hs hc I (filter_subset _ _) (fun i hi => (mem_filter.mp hi).2)
+  have hE := lt_trans zero_lt_one Q.heavy
+  have hV := Q.volume
+  have hY := Q.degree
+  refine le_trans (b:=∑ i ∈ I, w i) ?_ (hv.trans ?_)
+  · rw [show I = U₀.filter (fun i => F ∈ M i ∧ w i ≠ 0) from rfl,Finset.sum_filter]
+    apply sum_le_sum
+    intro i hi
+    split
+    · exact mul_le_of_le_one_right (hw i hi) (ho i hi)
+    next h =>
+      by_cases hz : w i = 0
+      · simp [hz]
+      have out : F ∉ M i := fun ht => h ⟨ht,hz⟩
+      rw [Multi.orders,l₀.center (hp i),Nat.eq_zero_of_not_pos
+        (mt (van_pos N (hp i).prime hf.ne_zero).mp out),Nat.cast_zero,zero_div,mul_zero]
+  · rw [sq,← mul_assoc]
+    exact mul_le_mul_of_nonneg_left hy (by positivity)
+
+
 theorem fixed_sharp (q : Weigh N G C) (hs : ScaleEq G C E) (hm : l₀.Compatible Q E)
     (hp : ∀ i, Parent (M i) (ax i)) (hw : ∀ i ∈ U₀, 0 ≤ w i) (hc : Invoices Q U₀ M count)
     (hf : Prime F) (hh : Fixed F) (hb : SmallFactor F) :
@@ -762,7 +1132,7 @@ theorem per_sharp (hthin : l₀.Thin) (hY : l₀.coeff * 3 ≤ Q.Y) (q : Weigh N
     (hp : ∀ i, Parent (M i) (ax i)) (hl : ∀ i ∈ U₀, l₀.Screen Q (M i))
     (hd : Targets N l₀.π (fun i => l₀.image (M i)) U₀ Q l₀.n C l₀.D (d₀ 0) w
       (fun i => normal2 (ax i) G C))
-    (hc : Invoices Q U₀ M count) (hf : Prime F)
+    (hr : l₀.Rebates Q U₀ M w) (hc : Invoices Q U₀ M count) (hf : Prime F)
     (hdiv : ∀ f ∈ enlarge (liftSystem Fν l₀.π (N.V j₀)), l₀.π F ∣ f) :
     Q.SharpFactor (l₀.cutoff Q) U₀ w count (Multi.orders N l₀.π (fun i => l₀.image (M i)) C F)
       (rate l₀.u l₀.D l₀.n (d₀ 0) (l₀.π F)) := by
@@ -784,13 +1154,93 @@ theorem per_sharp (hthin : l₀.Thin) (hY : l₀.coeff * 3 ≤ Q.Y) (q : Weigh N
     have hdim : Fintype.card (Fin 5) = l₀.n + 2 + Fintype.card ν := by
       have := l₀.add;rw [Fintype.card_fin];omega
     refine hd.moving_sharp (E:=l₀.u) p7000 p.stage p.second hdim ?_ hf.ne_zero hj hw hy
-      (generic_deriv l₀.e l₀.u j F) ?_ ?_ ?_
+      (generic_deriv l₀.e l₀.u j F) ?_ ?_ ?_ ?_
     · intro i' _
       rw [l₀.center (hp i'),(hp i').size,l₀.add]
     · rw [he]
       exact (l₀.floor hm (hl i hi) hf.ne_zero hh).1
     · intro hsml k hk
       rw [he,cutoff] at hsml
+      rw [Multi.orders,l₀.center (hp k),div_le_one (Nat.cast_pos.mpr hs.pos)]
+      exact Nat.cast_le.mpr (l₀.simple hthin hY (hl k hk) q (hp k) hf hb h
+        ((div_lt_div_iff_of_pos_right Q.degree).mp hsml))
+    · intro hg hsml
+      rw [he] at hg hsml ⊢
+      apply l₀.rebate_sum hr hf h hb (l₀.floor hm (hl i hi) hf.ne_zero hh).1 hg hsml hp hd.nonneg
+      intro k hk
+      unfold cutoff at hsml
+      rw [Multi.orders,l₀.center (hp k),div_le_one (Nat.cast_pos.mpr hs.pos)]
+      exact Nat.cast_le.mpr (l₀.simple hthin hY (hl k hk) q (hp k) hf hb h
+        ((div_lt_div_iff_of_pos_right Q.degree).mp hsml))
+    intro k hk
+    have hpk := hp k
+    cases hh' : ax k with
+    | true =>
+      rw [hh'] at hpk
+      left
+      rw [Multi.orders,l₀.center hpk,he]
+      exact l₀.axis_integral hm (hl k hk) q hpk hf hb
+    | false =>
+      rw [hh'] at hpk
+      right
+      refine ⟨l₀.touching q hpk,?_⟩
+      simp [normal2,hs.ratio,hm.heavy]
+  push Not at ht
+  left
+  rw [he]
+  refine ⟨l₀.cost_nonneg _,?_⟩
+  intro i hi
+  rw [Multi.orders,l₀.center (hp i),Nat.eq_zero_of_not_pos
+    (mt (van_pos N (hp i).prime hf.ne_zero).mp (ht i hi)),Nat.cast_zero,zero_div]
+theorem per_scaled {V' : System} (hthin : l₀.Thin) (hY : l₀.coeff * 3 ≤ Q.Y) (q : Weigh N G C) (hs : ScaleEq G C E) (hm : l₀.Compatible Q E)
+    (p : LayerData l₀.u l₀.lim (liftSystem Fν l₀.π V') (l₀.n+2) x d₀)
+    (hbox : V' ≤ boxSpace slots Ω 88021 28892 limits)
+    (hp : ∀ i, Parent (M i) (ax i)) (hl : ∀ i ∈ U₀, l₀.Screen Q (M i))
+    (hd : Targets N l₀.π (fun i => l₀.image (M i)) U₀ Q l₀.n C l₀.D (d₀ 0) w
+      (fun i => normal2 (ax i) G C))
+    (hr : l₀.Rebates Q U₀ M w) (hc : Invoices Q U₀ M count) (hf : Prime F)
+    (hdiv : ∀ f ∈ enlarge (liftSystem Fν l₀.π V'), l₀.π F ∣ f) :
+    Q.SharpFactor (l₀.cutoff Q) U₀ w count (Multi.orders N l₀.π (fun i => l₀.image (M i)) C F)
+      (rate l₀.u l₀.D l₀.n (d₀ 0) (l₀.π F)) := by
+  have he : rate l₀.u l₀.D l₀.n (d₀ 0) (l₀.π F) = l₀.magnitude F := by
+    rw [p.volume];exact l₀.price_eq hf.ne_zero
+  by_cases ht : ∃ i ∈ U₀, F ∈ M i
+  · obtain ⟨i,hi,hh⟩ := ht
+    have hu : l₀.π F ∈ l₀.image (M i) := by
+      rw [← Ideal.mem_comap,l₀.center (hp i)]
+      exact hh
+    have hV' : V' ≠ ⊥ := by
+      intro he
+      have h : liftSystem Fν l₀.π V' = ⊥ := by simp [liftSystem,he]
+      apply p.pos
+      rw [h]
+      exact bot_unique (enlarge_le (by intro f hf _ _;rw [Submodule.mem_bot] at hf;simp [hf]))
+    obtain ⟨g,hg,hg',hg''⟩ := incident_factor l₀.e hV' hf
+      (l₀.prime (hp i)).ne_top hu hdiv
+    have hb : SmallFactor F := factorBox hg'' hg' (hbox hg)
+    by_cases h : Fixed F
+    · rw [he]
+      exact l₀.fixed_sharp q hs hm hp hd.nonneg hc hf h hb
+    obtain ⟨j,hj,hw⟩ := moving_deriv q hb h
+    have hy := incident_nz l₀.e hf (l₀.prime (hp i)).ne_top hu hj
+    have hdim : Fintype.card (Fin 5) = l₀.n + 2 + Fintype.card ν := by
+      have := l₀.add;rw [Fintype.card_fin];omega
+    refine hd.moving_sharp (E:=l₀.u) p7000 p.stage p.second hdim ?_ hf.ne_zero hj hw hy
+      (generic_deriv l₀.e l₀.u j F) ?_ ?_ ?_ ?_
+    · intro i' _
+      rw [l₀.center (hp i'),(hp i').size,l₀.add]
+    · rw [he]
+      exact (l₀.floor hm (hl i hi) hf.ne_zero hh).1
+    · intro hsml k hk
+      rw [he,cutoff] at hsml
+      rw [Multi.orders,l₀.center (hp k),div_le_one (Nat.cast_pos.mpr hs.pos)]
+      exact Nat.cast_le.mpr (l₀.simple hthin hY (hl k hk) q (hp k) hf hb h
+        ((div_lt_div_iff_of_pos_right Q.degree).mp hsml))
+    · intro hg hsml
+      rw [he] at hg hsml ⊢
+      apply l₀.rebate_sum hr hf h hb (l₀.floor hm (hl i hi) hf.ne_zero hh).1 hg hsml hp hd.nonneg
+      intro k hk
+      unfold cutoff at hsml
       rw [Multi.orders,l₀.center (hp k),div_le_one (Nat.cast_pos.mpr hs.pos)]
       exact Nat.cast_le.mpr (l₀.simple hthin hY (hl k hk) q (hp k) hf hb h
         ((div_lt_div_iff_of_pos_right Q.degree).mp hsml))
@@ -819,14 +1269,35 @@ theorem layer_tight (hthin : l₀.Thin) (hY : l₀.coeff * 3 ≤ Q.Y) (q : Weigh
     (ht : j₀ ≤ N.T) (hx : 0 < x) (hbox : N.V j₀ ≤ boxSpace slots Ω 88021 28892 limits)
     (hn : Set.InjOn M U₀) (hp : ∀ i, Parent (M i) (ax i))
     (hw : ∀ i ∈ U₀, w i = l₀.bill E (ax i) (M i))
-    (hl : ∀ i ∈ U₀, l₀.Screen Q (M i)) (hc : Invoices Q U₀ M count)
+    (hl : ∀ i ∈ U₀, l₀.Screen Q (M i)) (hr : l₀.Rebates Q U₀ M w) (hc : Invoices Q U₀ M count)
     (hz : ∀ i ∈ U₀, age N C (M i) ≤ t i) :
     Q.SharpLayer ℕ (l₀.cutoff Q) (ratio d₀ 1) (ratio d₀ 2) U₀ w t count x (j₀ / unitC C) := by
   have h := l₀.targets q hs hm hn hp hw
   rw [←l₀.volume_eq p] at h
   exact layer_sharp p h.some hx ht le_rfl
     (by intro i hi; rw [l₀.center (hp i)]; exact hz i hi)
-    (fun _ => l₀.per_sharp hthin hY q hs hm p hbox hp hl h.some hc)
+    (fun _ => l₀.per_sharp hthin hY q hs hm p hbox hp hl h.some hr hc)
+theorem section_tight {V' : System} {ρ₀ : ℚ} {Z₀ : R} (hthin : l₀.Thin) (hY : l₀.coeff * 3 ≤ Q.Y) (q : Weigh N G C) (hs : ScaleEq G C E) (hm : l₀.Compatible Q E)
+    (p : LayerData l₀.u l₀.lim (liftSystem Fν l₀.π V') (l₀.n+2) x d₀)
+    (ht : j₀ ≤ N.T) (hx : 0 < x) (hbox : V' ≤ boxSpace slots Ω 88021 28892 limits)
+    (hg₀ : Z₀ ≠ 0) (hsub : V' ≤ discount (N.V j₀) Z₀)
+    (hout : ∀ i ∈ U₀, Z₀ ∉ M i)
+    (hρ : 0 ≤ ρ₀)
+    (hfit : ∀ f ∈ enlarge (liftSystem Fν l₀.π V'),
+      (wt (jetF l₀.u) f:ℚ) ≤ ρ₀*88024 ∧ (wt (idxF l₀.u) f:ℚ) ≤ ρ₀*28896 ∧
+      ∀ i, (wt (seedF l₀.u i) f:ℚ) ≤ ρ₀*((l₀.lim i:ℚ)+1))
+    (hn : Set.InjOn M U₀) (hp : ∀ i, Parent (M i) (ax i))
+    (hw : ∀ i ∈ U₀, w i = l₀.bill E (ax i) (M i))
+    (hl : ∀ i ∈ U₀, l₀.Screen Q (M i)) (hr : l₀.Rebates Q U₀ M w) (hc : Invoices Q U₀ M count)
+    (hz : ∀ i ∈ U₀, age N C (M i) ≤ t i) :
+    Q.ScaledLayer ρ₀ ℕ (l₀.cutoff Q) (ratio d₀ 1) (ratio d₀ 2) U₀ w t count x (j₀ / unitC C) := by
+  have h := l₀.targets q hs hm hn hp hw
+  have hvol : d₀ 0 = l₀.W := p.volume
+  rw [←hvol] at h
+  exact section_layer p h.some hx ht le_rfl
+    (by intro i hi; rw [l₀.center (hp i)]; exact hz i hi)
+    hg₀ hsub (by intro i hi; rw [l₀.center (hp i)]; exact hout i hi) hρ hfit
+    (fun _ => l₀.per_scaled hthin hY q hs hm p hbox hp hl h.some hr hc)
 end Lens
 end Iris71.Geo
 end
@@ -858,6 +1329,167 @@ local notation "Fν" => Param Ω ν
 local instance : Infinite (Param Ω ν) := Infinite.of_injective _ (algebraMap Ω (Param Ω ν)).injective
 variable {κ : Type} {U₀ : Finset κ} {M : κ → Ideal R} {ax : κ → Bool}
 variable {w t count : κ → ℚ} {j₀ : ℕ} {d₀ : ℕ → ℕ}
+open Koala29.Sections (choose_sections rank_jump_nat prev_le price_height balanced_69200 weight_jet weight_idx weight_seed)
+set_option maxHeartbeats 4700000
+set_option maxRecDepth 30000
+local notation "CapA" => (![3119999,276799] : Fin 2 → ℕ)
+local notation "CapD" => (92151602049024 * ∏ i, ((CapA i:ℚ)+1))
+
+def Coherent (l : Lens τ ι ν) :=
+  ∃ o : (ι ⊕ ν) ≃ Fin 2, Aligned slots l.u l.e o ∧ l.lim = rest o CapA
+
+def localMass (U₁ : System) := 6*(finrank Ω U₁:ℚ)/CapD
+
+private theorem exposed_section
+    {d : ℕ → ℕ} {U₁ U₂ : System} (o : (ι ⊕ ν) ≃ Fin 2)
+    (hlim : l₀.lim = rest o CapA)
+    (p : LayerData l₀.u l₀.lim (liftSystem Fν l₀.π U₁) (l₀.n+2) x d)
+    (hd : 69200 * (l₀.n+1).factorial * finrank Ω U₁ ≤
+          69200 * (l₀.n+1).factorial * finrank Ω U₂ +
+          103 * (∏ i, (gone o CapA i + 1)) * d (l₀.n+1)) :
+    localMass U₁ ≤ localMass U₂ + ((l₀.n+2:ℕ):ℚ)*(103/69200)*ratio d (l₀.n+1) := by
+  have hs : 6*d 0*(∏ i, (gone o CapA i + 1)) =
+    ((l₀.n+1)+1)*(l₀.n+1).factorial*(92151602049024*(∏ i, (CapA i+1))) := by
+    rw [p.volume, hlim, prod_split o CapA,
+      show (l₀.n+2).factorial = (l₀.n+1+1)*(l₀.n+1).factorial from Nat.factorial_succ _]
+    ring
+  have zz := rank_jump_nat (p.stage.positive 0 (Nat.zero_le _)) hd hs
+    (Finset.prod_pos fun _ _ => Nat.succ_pos _)
+  change localMass U₁ ≤ localMass U₂ + ((l₀.n+1+1:ℕ):ℚ)*(103/69200)*ratio d (l₀.n+1)
+  rw [Nat.cast_add, Nat.cast_one]
+  simpa only [localMass, ratio, Nat.cast_prod, Nat.cast_add, Nat.cast_one] using zz
+
+theorem section_bound (hco : l₀.Coherent)
+    (thin : l₀.Thin) (minY : l₀.coeff * 3 ≤ Q.Y) (q : Weigh N G C)
+    (hs : ScaleEq G C E) (hm : l₀.Compatible Q E)
+    (hbox : N.V j₀ ≤ boxSpace slots Ω 88021 28892 CapA) (hjt : j₀ ≤ N.T)
+    (hx : 0 < x) (hrank : x ≤ localMass (N.V j₀))
+    (hw : ∀ i ∈ U₀, 0 ≤ w i)
+    (hprice : ∀ i ∈ U₀, Q.f*w i ≤ count i)
+    (hn : ∀ i ∈ U₀, w i ≠ 0 → ∀ j ∈ U₀, w j ≠ 0 → M i = M j → i = j)
+    (hp : ∀ i ∈ U₀, w i ≠ 0 → Parent (M i) (ax i) ∧ w i = l₀.bill E (ax i) (M i) ∧
+      l₀.Screen Q (M i) ∧ age N C (M i) ≤ t i)
+    (hc : Invoices Q U₀ M count) (hr : l₀.Rebates Q U₀ M w)
+    {W a₀ T : ℚ} {I : Finset κ} (rate : SharpRate Q (l₀.cutoff Q) W a₀ T)
+    (hI : I ⊆ U₀) (hw₀ : W ≤ ∑ i ∈ I, w i) :
+    SectionAt (l₀.n+2) x (j₀ / unitC C) (mean I w t) a₀ T := by
+  let J := I.filter (fun k => w k ≠ 0)
+  have hj' : J ⊆ I := filter_subset _ _
+  have hU := hj'.trans hI
+  have hne (k : J) : w k ≠ 0 := (mem_filter.mp k.property).2
+  have hp' (k : J) := hp k (hU k.property) (hne k)
+  obtain ⟨o,hA,hlim⟩ := hco
+  have hhlim : ∀ i, CapA i + 1 = 3120000 ∨ CapA i + 1 = 276800 := by
+    intro i;fin_cases i <;> decide
+  let r : τ → ℕ := fun x => Sum.elim (fun i : Fin 3 => ![88,43,0] i)
+    (fun j => if CapA (o (.inl j))+1 = 3120000 then 4643 else 412) (l₀.u.symm x)
+  have rx (i : Fin 3) : r (xSlot l₀.u i) = ![88,43,0] i := by simp [r,xSlot]
+  have rs (i : ι) : r (seedSlot l₀.u i) =
+      if CapA (o (.inl i))+1 = 3120000 then 4643 else 412 := by simp [r,seedSlot]
+  obtain ⟨s,j,c,pair,mults,hg,hout,weights⟩ := choose_sections l₀.e r (J.image M)
+    (by intro p h;obtain ⟨k,hk,rfl⟩ := mem_image.mp h;exact (hp' ⟨k,hk⟩).1.prime)
+  let g : R := ∏ i ∈ s, Koala29.Sections.factor (l₀.e (.inl (j i))) (c i)
+  have gj : wt (jetF slots) g = 131 := by
+    unfold g
+    rw [weights _ (jetF_add slots), weight_jet hA r, rx, rx, rx];rfl
+  have gi : wt (idxF slots) g = 43 := by
+    unfold g
+    rw [weights _ (idxF_add slots), weight_idx hA r, rx, rx];rfl
+  have gs (i : ι) : wt (seedF slots (o (.inl i))) g =
+      if CapA (o (.inl i))+1 = 3120000 then 4643 else 412 := by
+    unfold g
+    rw [weights _ (seedF_add slots _), weight_seed hA r i]
+    exact rs i
+  let V := fun k : ℕ => discount (N.V j₀) (g^k)
+  let L := fun k : ℕ => if k = 0 then x else localMass (V k)
+  refine ⟨L,if_pos rfl,?_,?_⟩
+  · have hzero : V 672 = ⊥ := (hA.box_scaled hhlim hg gj gi gs hbox (le_refl 672)).2.1 rfl
+    change localMass (V 672) = 0
+    rw [hzero,localMass,finrank_bot,Nat.cast_zero,mul_zero,zero_div]
+  intro k hk
+  by_cases h : L k ≤ L (k+1)
+  · exact Or.inl h
+  right
+  have hL : L k ≤ localMass (V k) := by
+    by_cases he : k = 0
+    · subst k
+      have hz : V 0 = N.V j₀ := by
+        ext f
+        change g^0*f ∈ N.V j₀ ↔ f ∈ N.V j₀
+        simp
+      simpa only [L,if_pos rfl,hz] using hrank
+    simp [L,he]
+  have hN : L (k+1) = localMass (V (k+1)) := by simp [L]
+  have hM : 0 < localMass (V k) := by
+    apply lt_of_le_of_lt _ ((lt_of_not_ge h).trans_le hL)
+    rw [hN]
+    unfold localMass
+    exact div_nonneg (by positivity) (by positivity)
+  obtain ⟨hv,_,hfit⟩ := hA.box_scaled hhlim hg gj gi gs hbox hk.le
+  letI := (box_good slots Ω 88021 28892 CapA).2
+  letI : Module.Finite Ω (V k) := Submodule.finiteDimensional_of_le hv
+  let _ : LinearOrder τ := LinearOrder.lift' (Fintype.equivFin τ) (Fintype.equivFin τ).injective
+  obtain ⟨d,hd⟩ := hA.data MonomialOrder.lex l₀.card hv hM le_rfl
+  have discountAB (a b : ℕ) (h₁ : a*(88+43+0) ≤ b*88024)
+      (h₂ : a*(43+2*0) ≤ b*28896)
+      (h₃ : ∀ i, a*(if CapA (o (.inl i))+1 = 3120000 then 4643 else 412) ≤ b*(CapA (o (.inl i))+1)) :
+      a*(l₀.n+1).factorial * finrank Ω (V k) ≤
+        a*(l₀.n+1).factorial * finrank Ω (discount (V k) g) +
+        b*(∏ i, (gone o CapA i + 1)) * d (l₀.n+1) := by
+    have hab := Koala29.Sections.balanced l₀.u (rest o CapA) s j
+      (fun i => algebraMap Ω Fν (c i)) (a:=a) (b:=b)
+      (by rw [mults,mults,mults,rx,rx,rx];exact h₁)
+      (by rw [mults,mults,rx,rx];exact h₂)
+      (by intro i;rw [mults,rs];exact h₃ i)
+    exact hA.discount_rank (n:=l₀.n+1) (a:=a) (b:=b)
+      (V:=V k) (H:=paddedBox l₀.u Fν (rest o CapA)) (d:=d)
+      MonomialOrder.lex hv s j c l₀.card hd.stage pair hab
+  have dh := discountAB 69200 103 (by decide) (by decide)
+    (by intro i;rcases hhlim (o (.inl i)) with hi|hi <;> rw [hi] <;> decide)
+  have hnext : discount (V k) g = V (k+1) := by
+    ext f
+    change g^k*(g*f) ∈ N.V j₀ ↔ g^(k+1)*f ∈ N.V j₀
+    rw [pow_succ,mul_assoc]
+  change 69200 * (l₀.n+1).factorial * finrank Ω (V k) ≤
+    69200 * (l₀.n+1).factorial * finrank Ω (discount (V k) g) +
+    103 * (∏ i, (gone o CapA i + 1)) * d (l₀.n+1) at dh
+  rw [hnext] at dh
+  have p : LayerData l₀.u l₀.lim (liftSystem Fν l₀.π (V k))
+      (l₀.n+2) (localMass (V k)) d := by rw [hlim]; exact hd
+  have step := l₀.exposed_section o hlim p dh
+  have inside : V k ≤ boxSpace slots Ω 88021 28892 limits := by
+    intro f hf
+    obtain ⟨ha,hb,he⟩ := (box_mem slots).mp (hv hf)
+    refine (box_mem slots).mpr ⟨ha,hb,fun n => (he n).trans ?_⟩
+    fin_cases n <;> decide
+  have hpw (i : J) : g^k ∉ M i := fun z =>
+    hout (M i) (mem_image_of_mem M i.property) ((hp' i).1.prime.mem_of_pow_mem k z)
+  have scaled : Q.ScaledLayer (1-(k:ℚ)/672) ℕ (l₀.cutoff Q) (ratio d 1) (ratio d 2)
+      I w t count (localMass (V k)) (j₀ / unitC C) := by
+    apply Motion.ScaledLayer.inclusion hj' (fun i hi hn => by
+      by_contra hh;exact hn (mem_filter.mpr ⟨hi,hh⟩))
+    exact l₀.section_tight (M:=fun i : J => M i) (ax:=fun i => ax i)
+      thin minY q hs hm p hjt hM inside (pow_ne_zero k hg) le_rfl
+      (fun i _ => hpw i)
+      (by have hkk : (k:ℚ) < 672 := by exact_mod_cast hk
+          linarith only [hkk])
+      (by rw [hlim];exact hfit)
+      (fun i _ m _ he => Subtype.ext (hn i (hU i.property) (hne i)
+        m (hU m.property) (hne m) he))
+      (fun i => (hp' i).1) (fun i _ => (hp' i).2.1) (fun i _ => (hp' i).2.2.1)
+      (l₀.rebate_lift hr hU) (hc.lift hU) (fun i _ => (hp' i).2.2.2)
+  have hz := scaled.moving rate (fun i hi => hw i (hI hi)) hw₀ (fun i hi => hprice i (hI hi))
+  have hkx := scaled.1.pos
+  have hd' := Q.good
+  rw [hm.size] at hd'
+  unfold GoodDim at hd'
+  have hpr := prev_le (n:=l₀.n+2) (q:=ratio d) hd' hkx (p.hodge 1 (by omega))
+  refine ⟨ratio d 1, ratio d 2 / ratio d 1, hkx, scaled.2.1,
+    div_nonneg scaled.1.nonneg hkx.le, ?_, price_height hkx hz⟩
+  rw [hN]
+  exact hL.trans (step.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left hpr (by positivity))))
+
+
 structure TightSource (l₀ : Lens τ ι ν) (N : Net Ω (Fin 5)) (C : ℕ) (Q : Motion)
     {μ : ℚ} (rows : Layers μ) {κ : Type} (U₀ : Finset κ) (w t count : κ → ℚ) : Prop where
   nonneg : ∀ i ∈ U₀, 0 ≤ w i
@@ -868,6 +1500,14 @@ structure TightSource (l₀ : Lens τ ι ν) (N : Net Ω (Fin 5)) (C : ℕ) (Q :
       LayerData l₀.u l₀.lim (liftSystem Fν l₀.π (N.V j)) (l₀.n+2) (rows.R i) d →
         Q.SharpLayer ℕ (l₀.cutoff Q) (ratio d 1) (ratio d 2) I w t count (rows.R i) (rows.level i)
 
+  sectioned : l₀.Coherent →
+    (∀ j, N.V j ≤ boxSpace slots Ω 88021 28892 CapA) →
+    (∀ i < rows.n, 0 < rows.R i → ∃ j : ℕ, j ≤ N.T ∧ (j:ℚ)/unitC C = rows.level i ∧
+      rows.R i ≤ localMass (N.V j)) →
+    ∀ {W a T : ℚ} {I : Finset κ}, SharpRate Q (l₀.cutoff Q) W a T →
+      I ⊆ U₀ → W ≤ ∑ i ∈ I, w i → ∀ i < rows.n, 0 < rows.R i →
+      SectionAt (l₀.n+2) (rows.R i) (rows.level i) (mean I w t) a T
+
 theorem source_tight (thin : l₀.Thin) (minY : l₀.coeff * 3 ≤ Q.Y) (q : Weigh N G C) (hs : ScaleEq G C E) (hm : l₀.Compatible Q E)
     (hbox : ∀ j, N.V j ≤ boxSpace slots Ω 88021 28892 limits)
     (hw : ∀ i ∈ U₀, 0 ≤ w i) (ht : ∀ i ∈ U₀, 0 ≤ t i)
@@ -875,8 +1515,8 @@ theorem source_tight (thin : l₀.Thin) (minY : l₀.coeff * 3 ≤ Q.Y) (q : Wei
     (hn : ∀ i ∈ U₀, w i ≠ 0 → ∀ j ∈ U₀, w j ≠ 0 → M i = M j → i = j)
     (hp : ∀ i ∈ U₀, w i ≠ 0 → Parent (M i) (ax i) ∧ w i = l₀.bill E (ax i) (M i) ∧
       l₀.Screen Q (M i) ∧ age N C (M i) ≤ t i)
-    (hc : Invoices Q U₀ M count) : l₀.TightSource N C Q rows U₀ w t count := by
-  refine ⟨hw,ht,hprice,?_⟩
+    (hc : Invoices Q U₀ M count) (hr : l₀.Rebates Q U₀ M w) : l₀.TightSource N C Q rows U₀ w t count := by
+  refine ⟨hw,ht,hprice,?_,?_⟩
   intro I hI _ i hi hR
   intro j d hj he hd
   let J := I.filter (fun k => w k ≠ 0)
@@ -890,7 +1530,12 @@ theorem source_tight (thin : l₀.Thin) (minY : l₀.coeff * 3 ≤ Q.Y) (q : Wei
   exact l₀.layer_tight (M:=fun k : J => M k) (ax:=fun k => ax k) thin minY q hs hm hd hj hR (hbox j)
     (fun k _ i _ h => Subtype.ext (hn k (hU k.property) (hne k) i (hU i.property) (hne i) h))
     (fun k => (hp' k).1) (fun k _ => (hp' k).2.1) (fun k _ => (hp' k).2.2.1)
-    (hc.lift hU) (fun k _ => (hp' k).2.2.2)
+    (l₀.rebate_lift hr hU) (hc.lift hU) (fun k _ => (hp' k).2.2.2)
+  intro hco hb hl W a T I rate hI hw₀ i hi hR
+  obtain ⟨j,hj,he,hj'⟩ := hl i hi hR
+  rw [←he]
+  exact l₀.section_bound hco thin minY q hs hm (hb j) hj hR hj'
+    hw hprice hn hp hc hr rate hI hw₀
 end Lens
 end Iris71.Geo
 end
@@ -912,6 +1557,7 @@ structure DualRate where
   cross : ℕ
   base : ℕ
   static : ℕ
+  gain : ℕ
 structure DualRate.Valid (C : DualRate) (P : Motion) (S : ℕ) (cut : ℚ) : Prop where
   den : 0 < C.d
   volume : P.E*P.V ≤ rat C.d C.second
@@ -927,6 +1573,8 @@ structure DualRate.Valid (C : DualRate) (P : Motion) (S : ℕ) (cut : ℚ) : Pro
   limit : P.C ≤ rat C.d C.base * P.L
   length : 0 ≤ P.L
   cubic : P.A*P.C^3 ≤ P.f * rat C.d C.static
+  save : rat 1000 C.gain ≤ P.gain
+  ceiling : 2*P.E*P.V*P.Y ≤ 2 * rat C.d C.second * rat C.d (C.y+1)
 -- [ag1 esp_quinticrows_nat: dualRate]
 private theorem dr_add (a b : ℕ) : Nat.add a b = a + b := rfl
 private theorem dr_mul (a b : ℕ) : Nat.mul a b = a * b := rfl
@@ -940,11 +1588,16 @@ def DualRate.check (C : DualRate) (S W a T : ℕ) : Bool :=
   let ay := Nat.mul a C.y
   Nat.ble 1 W && Nat.ble 1 a && Nat.ble 1 T &&
   Nat.ble (Nat.mul C.second s3) (Nat.mul (Nat.mul T T) wcd) &&
-  Nat.ble (Nat.mul S C.d) ay &&
-  Nat.ble (Nat.mul C.quad s3) (Nat.mul wcd a2) &&
-  ((Nat.ble (Nat.add (Nat.mul C.u W) C.v) aw &&
-    Nat.ble (Nat.add (Nat.mul C.m W) C.b) aw) ||
-   Nat.ble (Nat.mul C.cross S) ay) &&
+  ((Nat.ble (Nat.mul S C.d) ay &&
+    Nat.ble (Nat.mul C.quad s3) (Nat.mul wcd a2) &&
+    ((Nat.ble (Nat.add (Nat.mul C.u W) C.v) aw &&
+      Nat.ble (Nat.add (Nat.mul C.m W) C.b) aw) ||
+     Nat.ble (Nat.mul C.cross S) ay)) ||
+   (Nat.ble (9*S*C.d) (10*a*C.y) &&
+    Nat.ble (1000*S*C.d) (a*C.y*C.gain) &&
+    Nat.ble (Nat.add (Nat.mul C.m W) C.b) aw &&
+    Nat.ble (2*C.second*S^3*C.y + W*a*S*C.d^2) (2*W*a^2*C.y*C.d) &&
+    Nat.ble (2*C.second*(C.y+1)*S^2) (W*a*C.d^2))) &&
   Nat.ble (Nat.mul C.base S) (Nat.mul a C.d) &&
   Nat.ble (Nat.mul C.static (Nat.mul s3 S)) (Nat.mul (Nat.mul a2 a) wcd)
 variable {C : DualRate} {S W a T : ℕ} {P : Motion} {cut : ℚ}
@@ -956,6 +1609,73 @@ theorem slope_bound {u v : ℕ} (hS : 0 < S) (h : u*W+v ≤ a*W) :
   push_cast at hv ⊢
   field_simp
   linarith only [hv]
+private theorem DualRate.check_boost (hS : 0 < S) (HC : C.Valid P S cut)
+    (hW : 0 < W) (ha : 0 < a)
+    (h : 9*S*C.d ≤ 10*a*C.y ∧ 1000*S*C.d ≤ a*C.y*C.gain ∧
+      C.m*W+C.b ≤ a*W ∧
+      2*C.second*S^3*C.y + W*a*S*C.d^2 ≤ 2*W*a^2*C.y*C.d ∧
+      2*C.second*(C.y+1)*S^2 ≤ W*a*C.d^2) :
+    Gap.Boost P.E (rat S W/(P.V*P.Y^2)) (rat S a*P.Y) cut P.gain := by
+  obtain ⟨ho,hs,hm,hx,hb⟩ := h
+  have hS' : 0 < (S : ℚ) := by exact_mod_cast hS
+  have hd : 0 < (C.d : ℚ) := by exact_mod_cast HC.den
+  have hy := P.degree
+  have hv := P.volume
+  have hA := rat_pos hS ha
+  have hW' := rat_pos hS hW
+  have hy₀ := mul_le_mul_of_nonneg_left HC.degree hA.le
+  have one : (9:ℚ)/10 ≤ rat S a * rat C.d C.y := by
+    unfold rat
+    field_simp
+    have hh := Nat.cast_le (α := ℚ) |>.mpr ho
+    push_cast at hh
+    linarith only [hh]
+  refine ⟨one.trans hy₀, ?_, ?_, ?_, ?_⟩
+  · calc
+      1 ≤ rat S a * rat C.d C.y * rat 1000 C.gain := by
+        unfold rat
+        field_simp
+        have hh := Nat.cast_le (α := ℚ) |>.mpr hs
+        push_cast at hh ⊢
+        linarith only [hh]
+      _ ≤ _ := mul_le_mul hy₀ HC.save (by unfold rat; positivity) (mul_nonneg hA.le hy.le)
+  · have hc := HC.positive
+    have hu := slope_bound hS hm
+    have h₀ := mul_le_mul_of_nonneg_right HC.intercept' hW'.le
+    have h₁ := mul_le_mul_of_nonneg_right hu (show 0 ≤ P.Y*cut by positivity)
+    field_simp
+    linarith only [h₀,h₁,HC.slope']
+  · have hx' : 2 * rat C.d C.second * rat C.d C.y + rat S W * rat S a ≤
+        2 * rat S W * rat S a ^ 2 * rat C.d C.y := by
+      unfold rat
+      field_simp
+      have hh := Nat.cast_le (α := ℚ) |>.mpr hx
+      push_cast at hh
+      linarith only [hh]
+    have hCy : 0 < rat C.d C.y := by
+      by_contra! hn
+      linarith only [one, mul_nonpos_of_nonneg_of_nonpos hA.le hn]
+    have h₁ : 2 * P.E * P.V * rat C.d C.y + rat S W * rat S a ≤
+        2 * rat S W * rat S a ^ 2 * rat C.d C.y := by
+      linarith only [hx',mul_le_mul_of_nonneg_right HC.volume hCy.le]
+    have hbase : 2*P.E*P.V ≤ 2 * rat S W * rat S a ^ 2 := by
+      apply le_of_mul_le_mul_right _ hCy
+      linarith only [h₁,mul_nonneg hW'.le hA.le]
+    have step := mul_nonneg (sub_nonneg.mpr hbase) (sub_nonneg.mpr HC.degree)
+    have hY : 2*P.E*P.V*P.Y + rat S W*rat S a ≤ 2*rat S W*rat S a^2*P.Y := by
+      linarith only [step,h₁]
+    rw [div_mul_eq_mul_div,div_mul_eq_mul_div,le_div_iff₀ (show 0 < P.V * P.Y^2 by positivity)]
+    linarith only [mul_le_mul_of_nonneg_right hY hy.le]
+  · have hb' : 2 * rat C.d C.second * rat C.d (C.y+1) ≤ rat S W * rat S a := by
+      unfold rat
+      field_simp
+      have hh := Nat.cast_le (α := ℚ) |>.mpr hb
+      push_cast at hh ⊢
+      linarith only [hh]
+    have hY : 2*P.E*P.V*P.Y ≤ rat S W * rat S a := by
+      exact le_trans (by linarith only [HC.ceiling]) hb'
+    rw [div_mul_eq_mul_div,le_div_iff₀ (show 0 < P.V * P.Y^2 by positivity)]
+    linarith only [mul_le_mul_of_nonneg_right hY hy.le]
 theorem DualRate.check.sound (hS : 0 < S) (HC : C.Valid P S cut)
     (h : C.check S W a T = true) : SharpRate P cut (rat S W) (rat S a) (rat S T) := by
   have hS' : 0 < (S : ℚ) := by exact_mod_cast hS
@@ -965,68 +1685,72 @@ theorem DualRate.check.sound (hS : 0 < S) (HC : C.Valid P S cut)
   have hv := P.volume
   unfold DualRate.check at h
   dsimp only at h
-  simp only [Bool.and_eq_true, Bool.or_eq_true, Nat.ble_eq, dr_add, dr_mul] at h
-  obtain ⟨⟨⟨⟨⟨⟨⟨⟨hW1, ha1⟩, hT1⟩, hq0⟩, hy'⟩, hq'0⟩, hl⟩, hb⟩, hc0⟩ := h
+  simp only [Bool.and_eq_true, Bool.or_eq_true, Nat.ble_eq, dr_add, dr_mul, and_assoc] at h
+  obtain ⟨hW1,ha1,hT1,hq0,hcase,hb,hc0⟩ := h
   have hW : 0 < W := by omega
   have ha : 0 < a := by omega
   have hT : 0 < T := by omega
   have hq : C.second * S ^ 3 ≤ T ^ 2 * W * C.d := by
     rw [show C.second * S ^ 3 = C.second * (S * S * S) by ring,
         show T ^ 2 * W * C.d = T * T * (W * C.d) by ring]; exact hq0
-  have hq' : C.quad * S ^ 3 ≤ W * a ^ 2 * C.d := by
-    rw [show C.quad * S ^ 3 = C.quad * (S * S * S) by ring,
-        show W * a ^ 2 * C.d = W * C.d * (a * a) by ring]; exact hq'0
   have hc : C.static * S ^ 4 ≤ a ^ 3 * W * C.d := by
     rw [show C.static * S ^ 4 = C.static * (S * S * S * S) by ring,
         show a ^ 3 * W * C.d = a * a * a * (W * C.d) by ring]; exact hc0
   have hA := rat_pos hS ha
   have hW' := rat_pos hS hW
   have hy₀ := mul_le_mul_of_nonneg_left HC.degree hA.le
-  refine ⟨HC.heavy,hW',hA,rat_pos hS hT, HC.volume.trans ?_, ⟨?_,?_,?_⟩,⟨?_,?_⟩⟩
+  refine ⟨HC.heavy,hW',hA,rat_pos hS hT, HC.volume.trans ?_, ?_,⟨?_,?_⟩⟩
   · unfold rat
     field_simp
     have hh := Nat.cast_le (α := ℚ) |>.mpr hq
     push_cast at hh
     linarith only [hh]
-  · apply le_trans _ hy₀
-    unfold rat
-    field_simp
-    have hh := Nat.cast_le (α := ℚ) |>.mpr hy'
-    push_cast at hh
-    linarith only [hh]
-  · have h₁ : rat C.d C.quad ≤ rat S W * rat S a^2 := by
-      unfold rat
-      field_simp
-      have hh := Nat.cast_le (α := ℚ) |>.mpr hq'
-      push_cast at hh
-      linarith only [hh]
-    have hh := HC.quadratic.trans (mul_le_mul_of_nonneg_right h₁ he.le)
-    calc
-      P.E^2 ≤ rat S W * rat S a^2 * (P.E-1) / P.V := (le_div_iff₀ hv).mpr hh
-      _ = _ := by field_simp
-  · rcases hl with hl|hl
+  · rcases hcase with ⟨hy',hq'0,hl⟩|boost
     · left
-      have hE : 0 < P.E := lt_trans zero_lt_one P.heavy
-      have hc := HC.positive
-      constructor
-      · have hu := slope_bound hS hl.1
-        have h₀ := mul_le_mul_of_nonneg_right HC.intercept hW'.le
-        have h₁ := mul_le_mul_of_nonneg_right hu (show 0 ≤ P.Y*(P.E+1) by positivity)
-        field_simp
-        linarith only [h₀,h₁,HC.slope]
-      have hu := slope_bound hS hl.2
-      have h₀ := mul_le_mul_of_nonneg_right HC.intercept' hW'.le
-      have h₁ := mul_le_mul_of_nonneg_right hu (show 0 ≤ P.Y*cut by positivity)
-      field_simp
-      linarith only [h₀,h₁,HC.slope']
-    · right
-      have h₁ : rat C.d C.cross ≤ rat S a * rat C.d C.y := by
+      have hq' : C.quad * S ^ 3 ≤ W * a ^ 2 * C.d := by
+        rw [show C.quad * S ^ 3 = C.quad * (S * S * S) by ring,
+            show W * a ^ 2 * C.d = W * C.d * (a * a) by ring]; exact hq'0
+      refine ⟨?_,?_,?_⟩
+      · apply le_trans _ hy₀
         unfold rat
         field_simp
-        have hh := Nat.cast_le (α := ℚ) |>.mpr hl
+        have hh := Nat.cast_le (α := ℚ) |>.mpr hy'
         push_cast at hh
         linarith only [hh]
-      exact HC.transition.trans (mul_le_mul_of_nonneg_right (h₁.trans hy₀) he.le)
+      · have h₁ : rat C.d C.quad ≤ rat S W * rat S a^2 := by
+          unfold rat
+          field_simp
+          have hh := Nat.cast_le (α := ℚ) |>.mpr hq'
+          push_cast at hh
+          linarith only [hh]
+        have hh := HC.quadratic.trans (mul_le_mul_of_nonneg_right h₁ he.le)
+        calc
+          P.E^2 ≤ rat S W * rat S a^2 * (P.E-1) / P.V := (le_div_iff₀ hv).mpr hh
+          _ = _ := by field_simp
+      · rcases hl with hl|hl
+        · left
+          have hE : 0 < P.E := lt_trans zero_lt_one P.heavy
+          have hc := HC.positive
+          constructor
+          · have hu := slope_bound hS hl.1
+            have h₀ := mul_le_mul_of_nonneg_right HC.intercept hW'.le
+            have h₁ := mul_le_mul_of_nonneg_right hu (show 0 ≤ P.Y*(P.E+1) by positivity)
+            field_simp
+            linarith only [h₀,h₁,HC.slope]
+          have hu := slope_bound hS hl.2
+          have h₀ := mul_le_mul_of_nonneg_right HC.intercept' hW'.le
+          have h₁ := mul_le_mul_of_nonneg_right hu (show 0 ≤ P.Y*cut by positivity)
+          field_simp
+          linarith only [h₀,h₁,HC.slope']
+        · right
+          have h₁ : rat C.d C.cross ≤ rat S a * rat C.d C.y := by
+            unfold rat
+            field_simp
+            have hh := Nat.cast_le (α := ℚ) |>.mpr hl
+            push_cast at hh
+            linarith only [hh]
+          exact HC.transition.trans (mul_le_mul_of_nonneg_right (h₁.trans hy₀) he.le)
+    · exact Or.inr (DualRate.check_boost hS HC hW ha boost)
   · have h₁ : rat C.d C.base ≤ rat S a := by
       exact (div_le_div_iff₀ hd hS').mpr (by exact_mod_cast hb)
     exact HC.limit.trans (mul_le_mul_of_nonneg_right h₁ HC.length)
@@ -1044,71 +1768,71 @@ namespace Iris71.Certificate.Interval
 
 def mg0 : Motion :=
   ⟨3,(15959/1000),(179983597752/1332089297027),(95307986/24914673),(359044779565521/166511162128375),11,(1270500968659183/1000000000000000000),(3/100),Or.inl rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dg0 : DualRate := ⟨1000000000000000000000,3825375753476676173915,2156280545857391139494,2300426581411732414946,24599787,9727676534956444,22587668,5981749139843208,1069589422407794015310,196025504168853739954,424589783367142790636⟩
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dg0 : DualRate := ⟨1000000000000000000000,3825375753476676173915,2156280545857391139494,2300426581411732414946,24599787,9727676534956444,22587668,5981749139843208,1069589422407794015310,196025504168853739954,424589783367142790636,1000⟩
 theorem okg0 : dg0.Valid mg0 100000000 (1002473/866200) := by
   constructor <;> norm_num [dg0,mg0,rat]
 
 def mh0 : Motion :=
   ⟨4,(15959/1000),(179983597752/1332089297027),(3389035031273/1149396914400),(478726372754028/166511162128375),11,(1270500968659183/1000000000000000000),(303/10000),Or.inr rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dh0 : DualRate := ⟨1000000000000000000000,2948533260194212332748,2156280545857391139494,2300426581411732414946,31915335,7497924297152249,30116891,4486311854882406,1069589422407794015310,261367338891804986606,996470338668761958221⟩
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dh0 : DualRate := ⟨1000000000000000000000,2948533260194212332748,2156280545857391139494,2300426581411732414946,31915335,7497924297152249,30116891,4486311854882406,1069589422407794015310,261367338891804986606,996470338668761958221,1000⟩
 theorem okh0 : dh0.Valid mh0 100000000 (346855658/308010091) := by
   constructor <;> norm_num [dh0,mh0,rat]
 
 def mg1 : Motion :=
   ⟨3,(8187/500),(179983597752/1332089297027),(95307986/24914673),(368381428698906/166511162128375),11,(1270500968659183/1000000000000000000),(3/100),Or.inl rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dg1 : DualRate := ⟨1000000000000000000000,3825375753476676173915,2212352757558050160917,2356254979332347686669,24636606,9742236211465211,22587668,5981749139843208,1065044880967867828802,201122977959822741902,458581862446623207292⟩
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dg1 : DualRate := ⟨1000000000000000000000,3825375753476676173915,2212352757558050160917,2356254979332347686669,24636606,9742236211465211,22587668,5981749139843208,1065044880967867828802,201122977959822741902,458581862446623207292,1000⟩
 theorem okg1 : dg1.Valid mg1 100000000 (1002473/866200) := by
   constructor <;> norm_num [dg1,mg1,rat]
 
 def mh1 : Motion :=
   ⟨4,(8187/500),(179983597752/1332089297027),(3389035031273/1149396914400),(491175238265208/166511162128375),11,(1270500968659183/1000000000000000000),(303/10000),Or.inr rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dh1 : DualRate := ⟨1000000000000000000000,2948533260194212332748,2212352757558050160917,2356254979332347686669,31963104,7509146643193616,30116891,4486311854882406,1065044880967867828802,268163970613096989202,1076246395180927219166⟩
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dh1 : DualRate := ⟨1000000000000000000000,2948533260194212332748,2212352757558050160917,2356254979332347686669,31963104,7509146643193616,30116891,4486311854882406,1065044880967867828802,268163970613096989202,1076246395180927219166,1000⟩
 theorem okh1 : dh1.Valid mh1 100000000 (346855658/308010091) := by
   constructor <;> norm_num [dh1,mh1,rat]
 
 def mg2 : Motion :=
-  ⟨3,(4371/250),(179983597752/1332089297027),(95307986/24914673),(393354152886996/166511162128375),11,(1270500968659183/1000000000000000000),(3/100),Or.inl rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dg2 : DualRate := ⟨1000000000000000000000,3825375753476676173915,2362329034636921278458,2505639458965780856137,24726961,9777966036392601,22587668,5981749139843208,1060664887163309876244,214757184966992843497,558309360331308065293⟩
+  ⟨3,(3511/200),(179983597752/1332089297027),(95307986/24914673),(78990301463409/33302232425675),11,(1270500968659183/1000000000000000000),(3/100),Or.inl rfl,
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dg2 : DualRate := ⟨1000000000000000000000,3825375753476676173915,2371922111819443665256,2515197382844478015316,24732373,9780105993736776,22587668,5981749139843208,1060404711567502265177,215629282892676696842,565138659345063893521,1000⟩
 theorem okg2 : dg2.Valid mg2 100000000 (1002473/866200) := by
   constructor <;> norm_num [dg2,mg2,rat]
 
 def mh2 : Motion :=
-  ⟨4,(4371/250),(179983597752/1332089297027),(3389035031273/1149396914400),(524472203849328/166511162128375),11,(1270500968659183/1000000000000000000),(303/10000),Or.inr rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dh2 : DualRate := ⟨1000000000000000000000,2948533260194212332748,2362329034636921278458,2505639458965780856137,32080329,7536686572332231,30116891,4486311854882406,1060664887163309876244,286342913289323791329,1310296995276997292949⟩
+  ⟨4,(3511/200),(179983597752/1332089297027),(3389035031273/1149396914400),(105320401951212/33302232425675),11,(1270500968659183/1000000000000000000),(303/10000),Or.inr rfl,
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dh2 : DualRate := ⟨1000000000000000000000,2948533260194212332748,2371922111819443665256,2515197382844478015316,32087350,7538336014324684,30116891,4486311854882406,1060404711567502265177,287505710523568929122,1326324686398389775773,1000⟩
 theorem okh2 : dh2.Valid mh2 100000000 (346855658/308010091) := by
   constructor <;> norm_num [dh2,mh2,rat]
 
 def mg3 : Motion :=
-  ⟨3,(3219/200),(179983597752/1332089297027),(95307986/24914673),(72420900145461/33302232425675),11,(1270500968659183/1000000000000000000),(3/100),Or.inl rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dg3 : DualRate := ⟨1000000000000000000000,3825375753476676173915,2174656017643631204346,2318720675983719392775,24612050,9732525770162146,22587668,5981749139843208,1066247101689301093078,197696001603966473123,435537404482674506908⟩
+  ⟨3,(3219/200),(179983597752/1332089297027),(95307986/24914673),(72420900145461/33302232425675),11,(1280599063616191/1000000000000000000),(3/100),Or.inl rfl,
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dg3 : DualRate := ⟨1000000000000000000000,3825375753476676173915,2174656017643631204346,2318720675983719392775,24612050,9732525770162146,22587668,5981749139843208,1066247101689301093078,197696001603966473123,438999108311547900270,1000⟩
 theorem okg3 : dg3.Valid mg3 100000000 (1002473/866200) := by
   constructor <;> norm_num [dg3,mg3,rat]
 
 def mh3 : Motion :=
-  ⟨4,(3219/200),(179983597752/1332089297027),(3389035031273/1149396914400),(96561200193948/33302232425675),11,(1270500968659183/1000000000000000000),(303/10000),Or.inr rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dh3 : DualRate := ⟨1000000000000000000000,2948533260194212332748,2174656017643631204346,2318720675983719392775,31931245,7501662003514172,30116891,4486311854882406,1066247101689301093078,263594668805288630830,1022163325518561365680⟩
+  ⟨4,(3219/200),(179983597752/1332089297027),(3389035031273/1149396914400),(96561200193948/33302232425675),11,(1280599063616191/1000000000000000000),(303/10000),Or.inr rfl,
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dh3 : DualRate := ⟨1000000000000000000000,2948533260194212332748,2174656017643631204346,2318720675983719392775,31931245,7501662003514172,30116891,4486311854882406,1066247101689301093078,263594668805288630830,1030287602931392211854,1000⟩
 theorem okh3 : dh3.Valid mh3 100000000 (346855658/308010091) := by
   constructor <;> norm_num [dh3,mh3,rat]
 
 def mg4 : Motion :=
-  ⟨3,(10751/1000),(179983597752/1332089297027),(95307986/24914673),(241875457428969/166511162128375),11,(387/250000),(3/100),Or.inl rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dg4 : DualRate := ⟨1000000000000000000000,3825375753476676173915,1452608067454903950166,1601578231279630024432,23916628,9457529879238536,22587668,5981749139843208,1102553584247769459543,132055278859536722743,158159417586212758456⟩
+  ⟨3,(10751/1000),(179983597752/1332089297027),(95307986/24914673),(241875457428969/166511162128375),11,(1553570959901679/1000000000000000000),(3/100),Or.inl rfl,
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dg4 : DualRate := ⟨1000000000000000000000,3825375753476676173915,1452608067454903950166,1601578231279630024432,23916628,9457529879238536,22587668,5981749139843208,1102553584247769459543,132055278859536722743,158728603486371476629,1000⟩
 theorem okg4 : dg4.Valid mg4 100000000 (1002473/866200) := by
   constructor <;> norm_num [dg4,mg4,rat]
 
 def mh4 : Motion :=
-  ⟨4,(10751/1000),(179983597752/1332089297027),(3389035031273/1149396914400),(322500609905292/166511162128375),11,(387/250000),(303/10000),Or.inr rfl,
-    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num⟩
-def dh4 : DualRate := ⟨1000000000000000000000,2948533260194212332748,1452608067454903950166,1601578231279630024432,31029017,7289699941991699,30116891,4486311854882406,1102553584247769459543,176073705146048963657,371184551724151688345⟩
+  ⟨4,(10751/1000),(179983597752/1332089297027),(3389035031273/1149396914400),(322500609905292/166511162128375),11,(1553570959901679/1000000000000000000),(303/10000),Or.inr rfl,
+    by norm_num,by norm_num,by norm_num,by norm_num,by norm_num,(1000/1000)⟩
+def dh4 : DualRate := ⟨1000000000000000000000,2948533260194212332748,1452608067454903950166,1601578231279630024432,31029017,7289699941991699,30116891,4486311854882406,1102553584247769459543,176073705146048963657,372520374885506949184,1000⟩
 theorem okh4 : dh4.Valid mh4 100000000 (346855658/308010091) := by
   constructor <;> norm_num [dh4,mh4,rat]
 end Iris71.Certificate.Interval

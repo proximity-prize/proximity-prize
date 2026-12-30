@@ -1,14 +1,11 @@
 import ProximityPrize.SubmissionLower.QuinticSpectrum
-import ProximityPrize.SubmissionLower.QuinticPanel1N0
-import ProximityPrize.SubmissionLower.QuinticPanel1N1
-set_option linter.all false
-
+import ProximityPrize.SubmissionLower.QuinticPanel3N1
 set_option Elab.async false
-
+set_option linter.all false
 namespace PackedSmallQuinticCut1N0
 
 def read (b p i : Nat) : Nat :=
-  (p >>> (i*b)) % (1 <<< b)
+  Nat.land (Nat.shiftRight p (Nat.mul i b)) (Nat.sub (Nat.shiftLeft 1 b) 1)
 
 def atIndex (n block ob rb pb sb tb header data i : Nat) : Nat :=
   if i<n then
@@ -33,8 +30,6 @@ def rows (n block ob rb pb sb tb header data : Nat) : List Nat :=
   (List.range n).map (atIndex n block ob rb pb sb tb header data)
 
 end PackedSmallQuinticCut1N0
-set_option linter.all false
-set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 34000000
 set_option maxRecDepth 26000

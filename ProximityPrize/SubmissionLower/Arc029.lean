@@ -1102,7 +1102,7 @@ variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
   {W : Trial} {D : MvPolynomial Coord (Polynomial k)}
   [CharP E 2130706433] [Infinite E]
 
-def target : ℕ := 250220000000000000
+def target : ℕ := 264940000000000000
 def millionBillion (n : ℕ) := n*1000000000000000
 
 theorem Seed.retry (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)
@@ -1178,9 +1178,9 @@ structure GraphStop (b u n : ℕ) (both : Bool) : Prop where
   low : 3 ≤ u
   high : u ≤ 5
   degree : b ≤ 20
-  main : 565000000000000*firstCost (graphSpeed b u) (↑(u-2:ℕ))+discard b u ≤ n
+  main : 566000000000000*firstCost (graphSpeed b u) (↑(u-2:ℕ))+discard b u ≤ n
   mixed : both = true → u=5 →
-     565000000000000*secondCost (graphSpeed b u) (↑(u-2:ℕ))+discard b u ≤ n
+     566000000000000*secondCost (graphSpeed b u) (↑(u-2:ℕ))+discard b u ≤ n
 
 def mixedLead (L : Type) [Field L] [Algebra (Polynomial k) L]
     (H : MvPolynomial Coord (Polynomial k)) :=
@@ -1195,7 +1195,7 @@ theorem graph {both : Bool} (g : Concrete k f y) (hr : Seed f y R)
     (hb : mixedLead E H → both = true) : (hits f y H).card ≤ n := by
   let u := index H
   let b := H.totalDegree
-  let A := ((n:ℚ)-discard b u)/565000000000000
+  let A := ((n:ℚ)-discard b u)/566000000000000
   have hu : 3 ≤ u := hx.low
   have hu' : u ≤ 5 := hx.high
   have h₀ : b ≤ 20 := hx.degree
@@ -1338,7 +1338,7 @@ def mv (b u s a w : ℕ) :=
   let v := vRate u
   v*(20*v*(6*u*a+6*w*b)+12*u*w*s-220*u*w*v)
 
-def fee (b u a w : ℕ) := 117485^2*mv b u (originRate b u) a w
+def fee (b u a w : ℕ) := 117576^2*mv b u (originRate b u) a w
 
 theorem hv_eq (hs : 33*vRate u ≤ s) (b : ℕ) : (hv b u s:ℚ) = costH b u s := by
   have he : 220*u*vRate u ≤ 120*b*vRate u+18*u*s := by
@@ -1406,11 +1406,11 @@ def graphI (b u n : ℕ) (both : Bool) :=
   let s := graphSpeed b u
   let v := u-2
   3 ≤ u ∧ u ≤ 5 ∧ b ≤ 20 ∧
-  565000000000000*180*(6*s*v^2)+fee b u b u ≤
-    720*n + 565000000000000*180*(3*v^3) ∧
+  566000000000000*180*(6*s*v^2)+fee b u b u ≤
+    720*n + 566000000000000*180*(3*v^3) ∧
   (both = true → u = 5 →
-    565000000000000*180*(4*s*v^2+(2*v-1)*(4*s*v))+fee b u b u ≤
-      720*n + 565000000000000*180*((2*v-1)*(3*v^2)))
+    566000000000000*180*(4*s*v^2+(2*v-1)*(4*s*v))+fee b u b u ≤
+      720*n + 566000000000000*180*((2*v-1)*(3*v^2)))
 
 instance {both : Bool} : Decidable (graphI b u n both) := by
   unfold graphI
@@ -1418,9 +1418,9 @@ instance {both : Bool} : Decidable (graphI b u n both) := by
   infer_instance
 
 theorem graph_cleared {p q : ℕ}
-    (h : 565000000000000*180*p+fee b u b u ≤ 720*n+565000000000000*180*q) :
-    565000000000000*(((p:ℚ)-q)/4)+Layers.discard b u ≤ n := by
-  have he : (565000000000000:ℚ)*180*p+fee b u b u ≤ 720*n+565000000000000*180*q := by
+    (h : 566000000000000*180*p+fee b u b u ≤ 720*n+566000000000000*180*q) :
+    566000000000000*(((p:ℚ)-q)/4)+Layers.discard b u ≤ n := by
+  have he : (566000000000000:ℚ)*180*p+fee b u b u ≤ 720*n+566000000000000*180*q := by
     exact_mod_cast h
   rw [fee_eq] at he
   unfold Layers.discard

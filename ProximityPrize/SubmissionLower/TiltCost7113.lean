@@ -1,6 +1,5 @@
-import ProximityPrize.SubmissionLower.BevelHalt
-import ProximityPrize.SubmissionLower.BevelSpan
-import ProximityPrize.SubmissionLower.HingeCrest
+import ProximityPrize.SubmissionLower.BevelLine
+import ProximityPrize.SubmissionLower.CroppedDifference
 set_option Elab.async false
 set_option linter.all false
 set_option autoImplicit false

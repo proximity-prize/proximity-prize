@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionLower.PeakLedger7114
-import ProximityPrize.SubmissionLower.PriceRules7112
+import ProximityPrize.SubmissionLower.FarePoint7112
 set_option Elab.async false
 set_option linter.all false
 set_option autoImplicit false

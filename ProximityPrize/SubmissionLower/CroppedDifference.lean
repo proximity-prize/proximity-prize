@@ -1,6 +1,1814 @@
-import ProximityPrize.SubmissionLower.CroppedFee
-set_option linter.all false
+import ProximityPrize.SubmissionLower.Arc021
+import ProximityPrize.SubmissionLower.JointReduce
 set_option Elab.async false
+set_option linter.all false
+
+section
+section
+set_option autoImplicit false
+
+section
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 950000
+set_option maxRecDepth 12000
+/-! Control the error term from truncating the last jet. -/
+namespace Aster71.Trim
+open Finset
+open scoped Classical
+
+variable {N a b c d i j k m n p r s t v w x y z : ℕ}
+
+def series (p N : ℕ) (f : ℕ → ℕ) (x : ℕ) : ℕ :=
+  ∑ i ∈ range N, f (x-p*i)
+
+theorem series_zero {f : ℕ → ℕ} (h : f 0 = 0) (p N : ℕ) :
+    series p N f 0 = 0 := by
+  simp [series,h]
+
+theorem series_est {f : ℕ → ℕ} (hz : f 0 = 0)
+    (hb : ∀ x, c*f x ≤ (x+s)^n)
+    (hd : ∀ t, t^(n+1) + ((n+1)*p)*t^n ≤ (t+p)^(n+1)) (N x : ℕ) :
+    (((n+1)*p)*c)*series p N f x ≤ (x+s+p)^(n+1) := by
+  induction N generalizing x with
+  | zero => simp [series]
+  | succ N ih =>
+    have hh : series p (N+1) f x = series p N f (x-p) + f x := by
+      unfold series
+      rw [sum_range_succ']
+      simp only [Nat.mul_succ,Nat.mul_zero,Nat.sub_zero]
+      refine congrArg (· + f x) (sum_congr rfl fun i _ => ?_)
+      rw [Nat.add_comm (p*i),Nat.sub_sub]
+    have he : (((n+1)*p)*c)*series p N f (x-p) ≤ (x+s)^(n+1) := by
+      by_cases h : p ≤ x
+      · simpa only [show x-p+s+p=x+s by omega] using ih (x-p)
+      · rw [Nat.sub_eq_zero_of_le (by omega : x ≤ p),series_zero hz,mul_zero]
+        exact Nat.zero_le _
+    rw [hh,Nat.mul_add,Nat.mul_assoc _ c (f x)]
+    exact (Nat.add_le_add he (Nat.mul_le_mul_left _ (hb x))).trans (hd (x+s))
+
+def correction (R k x : ℕ) : ℕ :=
+  ∑ e ∈ range (k+1), ∑ r ∈ range (R+1), ∑ y ∈ range (R+1),
+    ∑ z ∈ range (R+1),
+      let u := R-(3*r+2*y+2*z)
+      let h := x-(2*e+4*r+3*y+z)
+      if 3*r+2*y+2*z ≤ R then h+(if 0 < u then h-2*u else 0) else 0
+
+theorem series_four (n k x : ℕ) :
+    2880*series 2 k (series 4 n (series 3 n (series 1 n id))) x ≤ (x+10)^5 := by
+  have h₁ (x : ℕ) : 2 * series 1 n id x ≤ (x+1)^2 := by
+    simpa using series_est (p:=1) (n:=1) (s:=0) (c:=1) (f:=id) rfl
+      (fun _ => by simp) (fun t => by ring_nf; omega) n x
+  have h₂ (x : ℕ) : 18 * series 3 n (series 1 n id) x ≤ (x+4)^3 := by
+    simpa only [Nat.add_assoc] using series_est (p:=3) (series_zero rfl 1 n) h₁
+      (fun t => by ring_nf; omega) n x
+  have h₃ (x : ℕ) : 288 * series 4 n (series 3 n (series 1 n id)) x ≤ (x+8)^4 := by
+    simpa only [Nat.add_assoc] using series_est (p:=4) (series_zero (series_zero rfl 1 n) 3 n) h₂
+      (fun t => by ring_nf; omega) n x
+  simpa only [Nat.add_assoc] using series_est (p:=2)
+    (series_zero (series_zero (series_zero rfl 1 n) 3 n) 4 n) h₃
+    (fun t => by ring_nf; omega) k x
+
+def error (x : ℕ) := (x+10)^5/1440
+
+theorem correction_le (R k x : ℕ) : correction R k x ≤ error x := by
+  have h : correction R k x ≤
+      2 * series 2 (k+1) (series 4 (R+1) (series 3 (R+1) (series 1 (R+1) id))) x := by
+    simp only [series,correction,mul_sum,id_eq,one_mul]
+    refine sum_le_sum fun e _ => sum_le_sum fun r _ =>
+      sum_le_sum fun y _ => sum_le_sum fun z _ => ?_
+    split_ifs <;> omega
+  rw [error,Nat.le_div_iff_mul_le (by decide),Nat.mul_comm]
+  have := series_four (R+1) (k+1) x
+  omega
+
+end Aster71.Trim
+end
+
+section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 1500000
+set_option maxRecDepth 12000
+/-! Exact extra rank for one row of the restricted box. -/
+namespace Aster71.Trim
+open Finset Tickets Biv
+open scoped Classical
+variable {a b c d e h i j k l m n p q r s t u v w x y z : ℕ}
+
+def cut (b c s e : ℕ) := Tickets.limit b c s e
+def raw (b c s : ℕ) := min (3*s) (min (s+b+c) ((6*s+3*b)/4))
+
+def first (v u m a n j : ℕ) :=
+  if v < j ∧ j ≤ u then m+1-j-(j+2)/3 - (m+n-j-a) else 0
+
+def extra (v e w : ℕ) : ℕ :=
+  ∑ i ∈ range (w+1), ∑ j ∈ range (w+1),
+    if j ≤ v ∧ 2*i+e < j ∧ j ≤ 3*i then 1 else 0
+
+theorem card_interval {N A B : ℕ} (hb : B ≤ N) :
+    (∑ i ∈ range N, if A ≤ i ∧ i < B then 1 else 0) = B-A := by
+  rw [←sum_filter]
+  have h : (range N).filter (fun i => A ≤ i ∧ i < B) = Ico A B := by
+    ext i
+    rw [mem_filter,mem_range,mem_Ico]
+    omega
+  rw [h]
+  simp
+
+theorem each_unit (hu : u ≤ w) (hv : v ≤ u) (e i m : ℕ) :
+    m - (i+min (min (3*i) (2*i+e)) v) =
+    m - (i+min (3*i) u) +
+      (∑ j ∈ range (w+1), if v < j ∧ j ≤ u ∧ j ≤ 3*i ∧ j+i ≤ m then 1 else 0) +
+      (∑ j ∈ range (w+1), if j ≤ v ∧ 2*i+e < j ∧ j ≤ 3*i ∧ j+i ≤ m then 1 else 0) := by
+  have h₁ := card_interval (N:=w+1) (A:=v+1)
+    (B:=min u (min (3*i) (m-i))+1) (by omega)
+  have h₂ := card_interval (N:=w+1) (A:=2*i+e+1)
+    (B:=min v (min (3*i) (m-i))+1) (by omega)
+  have t₁ (j : ℕ) : (v < j ∧ j ≤ u ∧ j ≤ 3*i ∧ j+i ≤ m) ↔
+      v+1 ≤ j ∧ j < min u (min (3*i) (m-i))+1 := by omega
+  have t₂ (j : ℕ) : (j ≤ v ∧ 2*i+e < j ∧ j ≤ 3*i ∧ j+i ≤ m) ↔
+      2*i+e+1 ≤ j ∧ j < min v (min (3*i) (m-i))+1 := by omega
+  simp only [t₁,t₂,h₁,h₂]
+  omega
+
+theorem first_sum (hn : n ≤ w) (ha : 2*w ≤ a) (hm : 4*w ≤ 3*m)
+    (hu : u ≤ w) (v j : ℕ) :
+    (∑ i ∈ range (a+1-n), if v < j ∧ j ≤ u ∧ j ≤ 3*i ∧ j+i ≤ m then 1 else 0) =
+    first v u m a n j := by
+  by_cases h : v < j ∧ j ≤ u
+  · have hu' := card_interval (N:=a+1-n) (A:=(j+2)/3) (B:=min (a+1-n) (m+1-j))
+      (by omega)
+    have hi : (∑ i ∈ range (a+1-n), if v < j ∧ j ≤ u ∧ j ≤ 3*i ∧ j+i ≤ m then 1 else 0) =
+        min (a+1-n) (m+1-j) - (j+2)/3 := by
+      rw [←hu']
+      refine sum_congr rfl fun i ih => ?_
+      rw [mem_range] at ih
+      split_ifs <;> omega
+    rw [hi, first, ite_eq_left h]
+    omega
+  · rw [first, ite_eq_right h]
+    refine sum_eq_zero fun i _ => ?_
+    split <;> omega
+
+theorem last_sum (hn : n ≤ w) (ha : 2*w ≤ a) (hm : 3*v ≤ 2*m+e)
+    (hv : v ≤ w) :
+    (∑ i ∈ range (a+1-n), ∑ j ∈ range (w+1),
+      if j ≤ v ∧ 2*i+e < j ∧ j ≤ 3*i ∧ j+i ≤ m then 1 else 0) = extra v e w := by
+  unfold extra
+  have hx : range (w+1) ⊆ range (a+1-n) := range_mono (by omega)
+  rw [←sum_subset hx]
+  · refine sum_congr rfl fun i _ => sum_congr rfl fun j _ => ?_
+    split_ifs <;> omega
+  · intro i _ hi
+    rw [mem_range] at hi
+    refine sum_eq_zero fun j _ => ?_
+    split <;> omega
+
+theorem row (hW : b+2*c+3*d+s=w) (ha : 2*w ≤ a)
+    (hm : 4*w ≤ 3*m) (ht : 3*w ≤ 2*m+k) (hk : d ≤ k) :
+    (∑ i ∈ range (a+1-(b+c+d)), Tickets.fee w k m i b c d) =
+    (∑ i ∈ range (a+1-(b+c+d)), Tickets.fee w w m i b c d) +
+    (∑ j ∈ range (w+1), first (cut b c s (k-d)) (raw b c s) m a (b+c+d) j) +
+    extra (cut b c s (k-d)) (k-d) w := by
+  have hu : raw b c s ≤ w := by unfold raw; omega
+  have hv : cut b c s (k-d) ≤ raw b c s := by unfold cut raw Tickets.limit; omega
+  have hw : 3*cut b c s (k-d) ≤ 2*m+(k-d) := by unfold cut Tickets.limit; omega
+  have hn : b+c+d ≤ w := by omega
+  have h (i : ℕ) : Tickets.fee w k m i b c d =
+      Tickets.fee w w m i b c d +
+      (∑ j ∈ range (w+1), if cut b c s (k-d)<j ∧ j≤raw b c s ∧ j≤3*i ∧ j+i≤m then 1 else 0) +
+      (∑ j ∈ range (w+1), if j≤cut b c s (k-d) ∧ 2*i+(k-d)<j ∧ j≤3*i ∧ j+i≤m then 1 else 0) := by
+    rw [Tickets.fee,Tickets.fee,Tickets.unbounded (show b+2*c+3*d≤w by omega)]
+    unfold Tickets.saved Tickets.gain
+    simp only [Koala73.Pivot7101.gap,show w-(b+2*c+3*d)=s by omega]
+    exact each_unit hu hv (k-d) i m
+  simp_rw [h]
+  rw [sum_add_distrib,sum_add_distrib,last_sum hn ha hw (hv.trans hu)]
+  congr 1
+  congr 1
+  rw [sum_comm]
+  exact sum_congr rfl fun _ _ => first_sum hn ha hm hu _ _
+
+end Aster71.Trim
+end
+
+section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 450000
+set_option maxRecDepth 12000
+/-! Parameterize the losses imposed by the upper bound on the last exponent. -/
+namespace Aster71.Trim
+open Finset Tickets Biv
+open scoped Classical
+variable {a b c d e h i j k l m n p q r s t u v w x y z : ℕ}
+
+def cells (R : ℕ) := face R 0 3 2 2 1
+
+theorem cells_mem {R : ℕ} : (r,y,z,u) ∈ cells R ↔ 3*r+2*y+2*z+u=R := by
+  rw [cells,mem_face (by decide) (by decide) (by decide) (by decide)]
+  simp [high]
+
+def hit (W e : ℕ) := (cube W).filter fun x => x.1+2*x.2.1+x.2.2.1=W ∧
+  cut x.1 x.2.1 x.2.2.1 e < x.2.2.2 ∧ x.2.2.2 ≤ raw x.1 x.2.1 x.2.2.1
+
+theorem hit_mem : (b,c,s,j) ∈ hit w e ↔
+    b+2*c+s=w ∧ cut b c s e < j ∧ j ≤ raw b c s := by
+  simp only [hit,mem_filter,cube,mem_product,mem_range]
+  unfold raw
+  omega
+
+def pos (R : ℕ) := (cells R).filter fun x => 0<x.2.2.2
+def front (W e : ℕ) := (hit W e).filter fun x => x.2.2.2≤x.2.2.1+x.1
+def back (W e : ℕ) := (hit W e).filter fun x => x.2.2.2>x.2.2.1+x.1
+
+def left (e : ℕ) : Cell → Cell
+ | (r,y,z,u) =>
+    let n := e+1+r
+    (2*n+y+u,z,n+y,3*n+2*y)
+def peel (e : ℕ) : Cell → Cell
+ | (b,c,s,j) => (j-2*s-1-e,3*s-j,c,b+s-j)
+def right (e : ℕ) : Cell → Cell
+ | (r,y,z,u) =>
+    let n := e+1+r
+    (2*(n-u)+y,min n u+z,n+u+y,3*n+2*y+(u-n))
+def strip (e : ℕ) : Cell → Cell
+ | (b,c,s,j) =>
+    let q := j-s-b
+    let n := max q (3*j-4*s-2*b)
+    (n-1-e,b-2*(n-q),c-q,max q (2*s-j))
+
+theorem front_iff : (b,c,s,j) ∈ front w e ↔ b+2*c+s=w ∧
+    j≤s+b ∧ 2*s+e<j ∧ j≤3*s := by
+  rw [front,mem_filter,hit_mem]
+  unfold raw cut Tickets.limit
+  dsimp only
+  omega
+
+theorem back_iff : (b,c,s,j) ∈ back w e ↔ b+2*c+s=w ∧ s+b<j ∧
+    j≤s+b+c ∧ 4*j≤6*s+3*b ∧ (s+b+e<j ∨ 4*s+2*b+e<3*j) := by
+  rw [back,mem_filter,hit_mem]
+  unfold raw cut Tickets.limit
+  dsimp only
+  omega
+
+theorem valid_left (hx : (r,y,z,u) ∈ cells w) (e : ℕ) :
+    left e (r,y,z,u) ∈ front (3*e+w+3) e := by
+  rw [cells_mem] at hx
+  simp only [left,front_iff]
+  omega
+
+theorem valid_peel (hx : (b,c,s,j) ∈ front (3*e+w+3) e) :
+    peel e (b,c,s,j) ∈ cells w ∧ left e (peel e (b,c,s,j))=(b,c,s,j) := by
+  rw [front_iff] at hx
+  simp only [left,peel,cells_mem,Prod.mk.injEq,true_and]
+  omega
+
+theorem right_hi (hu : e+1+r ≤ u) :
+    right e (r,y,z,u)=(y,e+1+r+z,e+1+r+u+y,2*(e+1+r)+2*y+u) := by
+  simp only [right,Prod.mk.injEq,true_and]; omega
+
+theorem right_lo (hu : u ≤ e+1+r) :
+    right e (r,y,z,u)=(2*(e+1+r-u)+y,u+z,e+1+r+u+y,3*(e+1+r)+2*y) := by
+  simp only [right,Prod.mk.injEq,true_and]; omega
+
+theorem valid_right (hx : (r,y,z,u) ∈ pos w) (e : ℕ) :
+    right e (r,y,z,u) ∈ back (3*e+w+3) e := by
+  simp only [pos,mem_filter,cells_mem] at hx
+  rcases le_total (e+1+r) u with h|h
+  · rw [right_hi h,back_iff]; omega
+  · rw [right_lo h,back_iff]; omega
+
+theorem valid_strip (hx : (b,c,s,j) ∈ back (3*e+w+3) e) :
+    strip e (b,c,s,j) ∈ pos w ∧ right e (strip e (b,c,s,j))=(b,c,s,j) := by
+  rw [back_iff] at hx
+  by_cases ht : 2*j ≤ 3*s+b
+  · have hr : strip e (b,c,s,j)=(j-s-b-1-e,b,c-(j-s-b),2*s-j) := by
+      simp only [strip,Prod.mk.injEq,true_and]
+      rw [max_eq_left (show 3*j-4*s-2*b≤j-s-b by omega)]
+      omega
+    rw [hr,right_hi (by omega)]
+    simp only [pos,mem_filter,cells_mem,Prod.mk.injEq,true_and]
+    omega
+  · have hr : strip e (b,c,s,j)=(3*j-4*s-2*b-1-e,6*s+3*b-4*j,c-(j-s-b),j-s-b) := by
+      simp only [strip,Prod.mk.injEq,true_and]
+      rw [max_eq_right (show j-s-b≤3*j-4*s-2*b by omega)]
+      omega
+    rw [hr,right_lo (by omega)]
+    simp only [pos,mem_filter,cells_mem,Prod.mk.injEq]
+    omega
+
+theorem retract (e r y z u : ℕ) : strip e (right e (r,y,z,u))=(r,y,z,u) := by
+  rcases le_total (e+1+r) u with h|h
+  · rw [right_hi h]
+    simp only [strip,Prod.mk.injEq]
+    omega
+  · rw [right_lo h]
+    simp only [strip,Prod.mk.injEq]
+    omega
+
+theorem split_hit (w e : ℕ) (f : Cell → ℤ) :
+    ∑ x ∈ hit (3*e+w+3) e, f x =
+      (∑ x ∈ cells w, f (left e x)) + ∑ x ∈ pos w, f (right e x) := by
+  let A := hit (3*e+w+3) e
+  have he : (∑ x ∈ front (3*e+w+3) e, f x) + ∑ x ∈ back (3*e+w+3) e, f x =
+      ∑ x ∈ A, f x := by
+    simpa only [front,back,not_le] using
+      sum_filter_add_sum_filter_not A (fun x => x.2.2.2≤x.2.2.1+x.1) f
+  rw [←he]
+  apply congrArg₂ (· + ·)
+  · symm
+    refine sum_nbij' (left e) (peel e) ?_ ?_ ?_ ?_ (fun _ _ => rfl)
+    · rintro ⟨i,j,h,l⟩ hi
+      exact valid_left hi _
+    · rintro ⟨i,j,h,l⟩ hi
+      exact (valid_peel hi).1
+    · rintro ⟨i,j,h,l⟩ _
+      simp only [left,peel,Prod.mk.injEq,true_and]
+      omega
+    · rintro ⟨i,j,h,l⟩ hi
+      exact (valid_peel hi).2
+  · symm
+    refine sum_nbij' (right e) (strip e) ?_ ?_ ?_ ?_ (fun _ _ => rfl)
+    · rintro ⟨i,j,h,l⟩ hi
+      exact valid_right hi _
+    · rintro ⟨i,j,h,l⟩ hi
+      exact (valid_strip hi).1
+    · rintro ⟨i,j,h,l⟩ _
+      exact retract e i j h l
+    · rintro ⟨i,j,h,l⟩ hi
+      exact (valid_strip hi).2
+
+end Aster71.Trim
+end
+
+section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 550000
+set_option maxRecDepth 10000
+
+/-! Split the contribution from the second cutoff into two prisms. -/
+namespace Aster71.Trim
+open Finset Biv
+open scoped Classical
+variable {b c d e i j k m n r s t u w x y z : ℕ}
+
+abbrev Line := ℕ × ℕ × ℕ
+abbrev Tick := Line × ℕ × ℕ
+abbrev Dot := Cell × ℕ
+
+def lines (w : ℕ) : Finset Line :=
+  let a := range (w+1)
+  (a ×ˢ a ×ˢ a).filter fun x => x.1+2*x.2.1+x.2.2=w
+
+theorem lines_mem : (b,c,s) ∈ lines w ↔ b+2*c+s=w := by
+  simp only [lines,mem_filter,mem_product,mem_range]; omega
+
+def ticks (w e : ℕ) : Finset Tick :=
+  let a := range (w+1)
+  (lines w ×ˢ a ×ˢ a).filter fun t =>
+    t.2.2 ≤ cut t.1.1 t.1.2.1 t.1.2.2 e ∧ 2*t.2.1+e < t.2.2 ∧ t.2.2 ≤ 3*t.2.1
+
+theorem ticks_mem : ((b,c,s),i,j) ∈ ticks w e ↔
+    b+2*c+s=w ∧ j ≤ cut b c s e ∧ 2*i+e<j ∧ j≤3*i := by
+  rw [ticks,mem_filter,mem_product,mem_product,mem_range,mem_range,lines_mem]
+  simp only [cut,Tickets.limit]
+  omega
+
+def W (e w : ℕ) := 3*e+w+3
+def J (e r y : ℕ) := 3*e+3+3*r+2*y
+def I (e r y : ℕ) := e+1+r+y
+def base (e r y : ℕ) := e+(4+3*r)/2+y
+def size (e r y : ℕ) := 2*e+(3+3*r)/2+y+1
+
+theorem tick_shape :
+    ((b,c,s),I e r y,J e r y) ∈ ticks (W e w) e ↔
+    b+2*c+s=W e w ∧ 3*r+2*y+c ≤ w ∧ 3*r+2*y+2*c ≤ w+e ∧
+      base e r y ≤ s ∧ base e r y+3*r+2*y+2*c ≤ s+w := by
+  rw [ticks_mem]
+  unfold I J W base cut Tickets.limit
+  omega
+
+theorem tick_sum (w e : ℕ) :
+    (∑ x ∈ lines w, extra (cut x.1 x.2.1 x.2.2 e) e w) = (ticks w e).card := by
+  have h : (ticks w e).card = ∑ _ ∈ ticks w e,(1:ℕ) := by simp
+  rw [h,ticks,sum_filter,sum_product]
+  simp only [sum_product,extra]
+
+def sideA (w e : ℕ) := (ticks (W e w) e).filter fun x => 2*x.1.2.1+x.2.2 ≤ W e w
+def sideB (w e : ℕ) := (ticks (W e w) e).filter fun x => W e w < 2*x.1.2.1+x.2.2
+def countA (e : ℕ) (x : Cell) := size e x.1 x.2.1 + x.2.2.2
+def countB (e : ℕ) (x : Cell) := if x.2.2.2 ≤ e then size e x.1 x.2.1 - 2*x.2.2.2 else 0
+def prism (a : Finset Cell) (f : Cell → ℕ) : Finset Dot :=
+  a.biUnion fun x => ({x} ×ˢ range (f x))
+
+theorem prism_mem {a : Finset Cell} {x : Cell} {f : Cell → ℕ} :
+    (x,t) ∈ prism a f ↔ x ∈ a ∧ t < f x := by
+  simp [prism]
+
+theorem prism_card (a : Finset Cell) (f : Cell → ℕ) :
+    (prism a f).card = ∑ x ∈ a, f x := by
+  rw [prism,card_biUnion]
+  · simp
+  · intro x _ y _ he
+    refine disjoint_left.mpr fun t hx hy => ?_
+    simp only [mem_product,mem_singleton] at hx hy
+    exact he (hx.1.symm.trans hy.1)
+
+def paintA (e : ℕ) : Dot → Tick
+ | ((r,y,z,u),t) => ((size e r y+u-1-t,z,base e r y+t),I e r y,J e r y)
+def paintB (e : ℕ) : Dot → Tick
+ | ((r,y,z,u),t) => ((size e r y-2*u-1-t,z+u,base e r y+u+t),I e r y,J e r y)
+
+def readA (w e : ℕ) : Tick → Dot
+ | ((_,c,s),i,j) =>
+    let r := j-2*i-e-1
+    let y := 3*i-j
+    ((r,y,c,W e w-j-2*c),s-base e r y)
+def readB (w e : ℕ) : Tick → Dot
+ | ((_,c,s),i,j) =>
+    let r := j-2*i-e-1
+    let y := 3*i-j
+    let u := 2*c+j-W e w
+    ((r,y,c-u,u),s-base e r y-u)
+
+theorem sideA_mem :
+    ((b,c,s),I e r y,J e r y) ∈ sideA w e ↔
+      b+2*c+s=W e w ∧ 3*r+2*y+2*c≤w ∧ base e r y≤s := by
+  simp only [sideA,mem_filter,tick_shape]
+  unfold J W
+  omega
+theorem sideB_mem :
+    ((b,c,s),I e r y,J e r y) ∈ sideB w e ↔
+      b+2*c+s=W e w ∧ 3*r+2*y+c≤w ∧ w<3*r+2*y+2*c ∧
+      3*r+2*y+2*c ≤ w+e ∧ base e r y+3*r+2*y+2*c ≤ s+w := by
+  simp only [sideB,mem_filter,tick_shape]
+  unfold J W
+  omega
+
+theorem tick_param (h : ((b,c,s),i,j) ∈ ticks (W e w) e) :
+    ∃ r y, i=I e r y ∧ j=J e r y := by
+  rw [ticks_mem] at h
+  refine ⟨j-2*i-e-1,3*i-j,?_⟩
+  unfold I J; omega
+
+end Aster71.Trim
+end
+
+section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 600000
+set_option maxRecDepth 10000
+namespace Aster71.Trim
+open Finset Biv
+open scoped Classical
+variable {b c d e i j k m n r s t u w x y z : ℕ}
+
+theorem paintA_good (h : ((r,y,z,u),t) ∈ prism (cells w) (countA e)) :
+    paintA e ((r,y,z,u),t) ∈ sideA w e ∧ readA w e (paintA e ((r,y,z,u),t))=((r,y,z,u),t) := by
+  simp only [prism_mem,cells_mem,countA] at h
+  rw [paintA]
+  constructor
+  · rw [sideA_mem]
+    unfold W base size at *
+    omega
+  · simp only [readA,I,J,Prod.mk.injEq]
+    have hr : (3*e+3+3*r+2*y)-2*(e+1+r+y)-e-1=r := by omega
+    have hy : 3*(e+1+r+y)-(3*e+3+3*r+2*y)=y := by omega
+    rw [hr,hy]
+    unfold W
+    simp only [true_and]
+    omega
+
+theorem paintB_good (h : ((r,y,z,u),t) ∈ prism (pos w) (countB e)) :
+    paintB e ((r,y,z,u),t) ∈ sideB w e ∧ readB w e (paintB e ((r,y,z,u),t))=((r,y,z,u),t) := by
+  simp only [prism_mem,pos,mem_filter,cells_mem,countB] at h
+  split at h
+  · rw [paintB]
+    constructor
+    · rw [sideB_mem]
+      unfold W base size at *
+      omega
+    · simp only [readB,I,J,Prod.mk.injEq]
+      have hr : (3*e+3+3*r+2*y)-2*(e+1+r+y)-e-1=r := by omega
+      have hy : 3*(e+1+r+y)-(3*e+3+3*r+2*y)=y := by omega
+      rw [hr,hy]
+      unfold W
+      simp only [true_and]
+      omega
+  · omega
+
+theorem readA_good (h : ((b,c,s),i,j) ∈ sideA w e) :
+    readA w e ((b,c,s),i,j) ∈ prism (cells w) (countA e) ∧
+      paintA e (readA w e ((b,c,s),i,j))=((b,c,s),i,j) := by
+  obtain ⟨r,y,rfl,rfl⟩ := tick_param (mem_filter.mp h).1
+  rw [sideA_mem] at h
+  have hr : J e r y-2*I e r y-e-1=r := by unfold I J; omega
+  have hy : 3*I e r y-J e r y=y := by unfold I J; omega
+  simp only [readA,hr,hy,prism_mem,cells_mem,countA,paintA,Prod.mk.injEq,and_true,true_and]
+  unfold W J base size at *
+  omega
+
+theorem readB_good (h : ((b,c,s),i,j) ∈ sideB w e) :
+    readB w e ((b,c,s),i,j) ∈ prism (pos w) (countB e) ∧
+      paintB e (readB w e ((b,c,s),i,j))=((b,c,s),i,j) := by
+  obtain ⟨r,y,rfl,rfl⟩ := tick_param (mem_filter.mp h).1
+  rw [sideB_mem] at h
+  have hr : J e r y-2*I e r y-e-1=r := by unfold I J; omega
+  have hy : 3*I e r y-J e r y=y := by unfold I J; omega
+  simp only [readB,hr,hy,prism_mem,pos,mem_filter,cells_mem,countB,paintB,Prod.mk.injEq,and_true]
+  unfold W J base size at *
+  split <;> omega
+
+theorem extra_split (w e : ℕ) :
+    (∑ x ∈ lines (W e w), extra (cut x.1 x.2.1 x.2.2 e) e (W e w)) =
+    (∑ x ∈ cells w,countA e x) + ∑ x ∈ pos w,countB e x := by
+  rw [tick_sum,←prism_card,←prism_card]
+  have hd : (sideA w e).card + (sideB w e).card = (ticks (W e w) e).card := by
+    simpa only [sideA,sideB,not_le] using
+      card_filter_add_card_filter_not (s:=ticks (W e w) e)
+        (fun x => 2*x.1.2.1+x.2.2 ≤ W e w)
+  rw [←hd]
+  symm
+  apply congrArg₂ (·+·)
+  · refine card_nbij' (paintA e) (readA w e) ?_ ?_ ?_ ?_
+    · rintro ⟨⟨r,y,z,u⟩,t⟩ hx
+      exact (paintA_good hx).1
+    · rintro ⟨⟨b,c,s⟩,i,j⟩ hx
+      exact (readA_good hx).1
+    · rintro ⟨⟨r,y,z,u⟩,t⟩ hx
+      exact (paintA_good hx).2
+    · rintro ⟨⟨b,c,s⟩,i,j⟩ hx
+      exact (readA_good hx).2
+  · refine card_nbij' (paintB e) (readB w e) ?_ ?_ ?_ ?_
+    · rintro ⟨⟨r,y,z,u⟩,t⟩ hx
+      exact (paintB_good hx).1
+    · rintro ⟨⟨b,c,s⟩,i,j⟩ hx
+      exact (readB_good hx).1
+    · rintro ⟨⟨r,y,z,u⟩,t⟩ hx
+      exact (paintB_good hx).2
+    · rintro ⟨⟨b,c,s⟩,i,j⟩ hx
+      exact (readB_good hx).2
+
+end Aster71.Trim
+end
+end
+
+section
+set_option autoImplicit false
+
+section
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 900000
+set_option maxRecDepth 10000
+/-! First moments on an integer slice, encoded using the inherited coefficient operations. -/
+noncomputable section
+namespace Aster71.Trim
+open Finset Biv
+open scoped Classical
+variable {a b c d e i j k l m n r s t u w x y z : ℕ}
+abbrev SeqZ := ℕ → ℤ
+def part (w i : ℕ) (f : SeqZ) :=
+  ∑ u ∈ range (w+1), (f u:Series)*rune (i*u) 0
+
+theorem agree_moment (hi : 0 < i) (w : ℕ) (f : SeqZ) :
+    Agree w (strand i 0 f) (part w i f) := by
+  intro n hn m
+  have hp : Past i 0 n m (w+1) :=
+    Or.inl (lt_of_lt_of_le (by omega) (Nat.le_mul_of_pos_left (w+1) hi))
+  simp only [part,Biv.picked hp,zero_mul,map_sum,pick_int]
+
+theorem marks (hi : 0 < i) (hj : 0 < j) (hk : 0 < k) (hl : 0 < l)
+    (w a : ℕ) (f g h p : SeqZ) :
+    pick w 0 (strand i 0 f * strand j 0 g * strand k 0 h * strand l 0 p * rune a 0) =
+      ∑ x ∈ face w a i j k l, f x.1 * g x.2.1 * h x.2.2.1 * p x.2.2.2 := by
+  have hh := ((((agree_moment hi w f).mul (agree_moment hj w g)).mul
+    (agree_moment hk w h)).mul (agree_moment hl w p)).mul (Agree.self w (rune a 0))
+  rw [hh w le_rfl,face,sum_filter]
+  have rev (a b c d : Series) : a*b*c*d=d*c*b*a := by ring
+  rw [rev (part w i f) (part w j g) (part w k h) (part w l p)]
+  simp only [part,sum_mul,mul_sum,map_sum,cube,sum_product,high]
+  refine sum_congr rfl fun b _ => sum_congr rfl fun c _ => sum_congr rfl fun d _ =>
+    sum_congr rfl fun e _ => ?_
+  have regroup (v u t s : ℤ) (A B C D : Series) :
+      (s*D)*(t*C)*(u*B)*(v*A)*rune a 0 = v*(u*(t*(s*(rune a 0*(A*B*C*D))))) := by ring
+  rw [regroup,pick_int,pick_int,pick_int,pick_int]
+  simp only [rune_mul,Nat.zero_add,pick_rune,and_true,Nat.add_assoc]
+  split <;> ring
+
+def unitZ : SeqZ := fun _ => 1
+def natZ : SeqZ := fun n => n
+def G (i : ℕ) := geo i 0
+def R (i : ℕ) := rune i 0
+def M (i : ℕ) := R i * (G i)^2
+theorem seq_one (i : ℕ) : strand i 0 unitZ = G i := rfl
+
+theorem seq_nat (hi : 0 < i) : strand i 0 natZ = M i := by
+  have h := strand_step (i:=i) (j:=0) (by omega) natZ
+  have he : (fun x => natZ (x+1))=(fun x => natZ x+unitZ x) := by
+    funext x; simp [natZ,unitZ]
+  rw [he,strand_plus,seq_one,show natZ 0=0 by rfl,Int.cast_zero,zero_add] at h
+  have hg : G i*(1-R i)=1 := geo_inv (by omega)
+  change _ = (_ + _) * R i at h
+  have hn : strand i 0 natZ*(1-R i)=G i*R i := by
+    rw [mul_sub,mul_one,sub_eq_iff_eq_add]
+    rw [add_mul] at h
+    exact h.trans (add_comm _ _)
+  rw [M,←mul_one (strand i 0 natZ),←hg,mul_comm (G i),←mul_assoc,hn]
+  ring
+
+end Aster71.Trim
+end
+end
+
+section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 800000
+set_option maxRecDepth 10000
+noncomputable section
+namespace Aster71.Trim
+open Finset Biv
+open scoped Classical
+variable {i j n k : ℕ}
+
+theorem R_add (i j : ℕ) : R (i+j) = R i * R j := by
+  rw [R,R,R,rune_mul,Nat.zero_add]
+theorem R_pow (i n : ℕ) : R (i*n) = R i ^ n := by
+  rw [R,R,rune_pow,Nat.zero_mul]
+theorem G_inv (h : 0 < i) : G i * (1-R i) = 1 := geo_inv (by omega)
+theorem solve_seq {F A : Series} (hk : 0 < k) (h : F=A+F*R k) : F=A*G k := by
+  have hf : F*(1-R k)=A := by rw [mul_sub,mul_one,sub_eq_iff_eq_add]; exact h
+  calc
+    _ = F*(G k*(1-R k)) := by rw [G_inv hk,mul_one]
+    _ = _ := by rw [←hf]; ring
+
+theorem seq_two (hi : 0 < i) (f : SeqZ) (c : ℤ) (hf : ∀ x,f (x+2)=f x+c) :
+    strand i 0 f = (f 0 + f 1 * R i + c*G i*R (i*2))*G (i*2) := by
+  apply solve_seq (by omega)
+  have a := strand_step (j:=0) (i:=i) (by omega) f
+  have b := strand_step (j:=0) (i:=i) (by omega) (fun t => f (t+1))
+  have hl : (fun t => f (t+1+1)) = fun t => f t+c*unitZ t := by
+    funext t
+    simp only [unitZ,mul_one]; exact hf t
+  rw [hl,strand_plus,strand_scale,seq_one] at b
+  rw [b] at a
+  rw [R_pow]
+  unfold R
+  linear_combination a
+
+theorem seq_three (hi : 0 < i) (f : SeqZ) (c : ℤ) (hf : ∀ x,f (x+3)=f x+c) :
+    strand i 0 f = (f 0 + f 1 * R i + f 2 * R (i*2) + c*G i*R (i*3))*G (i*3) := by
+  apply solve_seq (by omega)
+  have a := strand_step (j:=0) (i:=i) (by omega) f
+  have b := strand_step (j:=0) (i:=i) (by omega) (fun t => f (t+1))
+  have d := strand_step (j:=0) (i:=i) (by omega) (fun t => f (t+1+1))
+  have hl : (fun t => f (t+1+1+1)) = fun t => f t+c*unitZ t := by
+    funext t
+    simp only [unitZ,mul_one]; exact hf t
+  rw [hl,strand_plus,strand_scale,seq_one] at d
+  rw [d] at b
+  rw [b] at a
+  rw [R_pow,R_pow]
+  unfold R
+  linear_combination a
+
+def leftWeight : SeqZ := fun r => ((1+3*r)/2:ℕ)
+def hWeight : SeqZ := fun r => ((5*r)/2:ℕ)
+def yWeight : SeqZ := fun y => ((5*y+2)/3:ℕ)
+def f0 : SeqZ := fun t => ((t+3)/3:ℕ)
+def f1 : SeqZ := fun t => ((t+2)/3:ℕ)
+def f2 : SeqZ := fun t => ((t+1)/3:ℕ)
+def oneMod (u : ℕ) : SeqZ := fun t => if t%3=u then 1 else 0
+
+theorem weights (y t : ℕ) :
+    (((2*y+t+3)/3:ℕ):ℤ) - ((2*y+2)/3:ℕ) =
+      oneMod 0 y*f0 t+oneMod 1 y*f1 t+oneMod 2 y*f2 t := by
+  unfold oneMod f0 f1 f2
+  split_ifs <;> simp only [one_mul,zero_mul] <;> omega
+
+end Aster71.Trim
+end
+end
+
+section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 800000
+set_option maxRecDepth 10000
+noncomputable section
+namespace Aster71.Trim
+open Finset Biv
+open scoped Classical
+variable {i j n k : ℕ}
+
+theorem seq_leftWeight :
+    strand 3 0 leftWeight = (2*R 3+3*G 3*R 6)*G 6 := by
+  rw [seq_two (by decide) leftWeight 3 (fun x => by unfold leftWeight; omega)]
+  norm_num [leftWeight]
+
+theorem seq_hWeight :
+    strand 3 0 hWeight = (2*R 3+5*G 3*R 6)*G 6 := by
+  rw [seq_two (by decide) hWeight 5 (fun x => by unfold hWeight; omega)]
+  norm_num [hWeight]
+
+theorem seq_yWeight :
+    strand 2 0 yWeight = (2*R 2+4*R 4+5*G 2*R 6)*G 6 := by
+  rw [seq_three (by decide) yWeight 5 (fun x => by unfold yWeight; omega)]
+  norm_num [yWeight]
+
+theorem seq_f0 :
+    strand 1 0 f0 = (1+R 1+R 2+G 1*R 3)*G 3 := by
+  rw [seq_three (by decide) f0 1 (fun x => by unfold f0; omega)]
+  norm_num [f0]
+
+theorem seq_f1 :
+    strand 1 0 f1 = (R 1+R 2+G 1*R 3)*G 3 := by
+  rw [seq_three (by decide) f1 1 (fun x => by unfold f1; omega)]
+  norm_num [f1]
+
+theorem seq_f2 :
+    strand 1 0 f2 = (R 2+G 1*R 3)*G 3 := by
+  rw [seq_three (by decide) f2 1 (fun x => by unfold f2; omega)]
+  norm_num [f2]
+
+theorem seq_oneMod0 :
+    strand 2 0 (oneMod 0) = (1)*G 6 := by
+  rw [seq_three (by decide) (oneMod 0) 0 (fun x => by unfold oneMod; simp)]
+  norm_num [oneMod]
+
+theorem seq_oneMod1 :
+    strand 2 0 (oneMod 1) = (R 2)*G 6 := by
+  rw [seq_three (by decide) (oneMod 1) 0 (fun x => by unfold oneMod; simp)]
+  norm_num [oneMod]
+
+theorem seq_oneMod2 :
+    strand 2 0 (oneMod 2) = (R 4)*G 6 := by
+  rw [seq_three (by decide) (oneMod 2) 0 (fun x => by unfold oneMod; simp)]
+  norm_num [oneMod]
+
+end Aster71.Trim
+end
+end
+
+section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 1800000
+set_option maxRecDepth 10000
+noncomputable section
+namespace Aster71.Trim
+open Finset Biv
+open scoped Classical
+
+def NX : Series := G 1 * G 2 * G 3 * G 1
+def YX : Series :=
+  M 1 * G 2 * G 3 * G 1 + G 1 * M 2 * G 3 * G 1 + 2 * (G 1 * G 2 * M 3 * G 1)
+
+def AX : Series :=
+  strand 3 0 hWeight * G 2 * G 2 * G 1 +
+  G 3 * strand 2 0 yWeight * G 2 * G 1
+
+def BX : Series := (G 3 * G 2 * G 2 * M 1)
+def CX : Series :=
+  strand 3 0 leftWeight * G 2 * G 2 * G 1 + G 3 * M 2 * G 2 * G 1 -
+    2*(G 3 * G 2 * G 2 * M 1)
+def DX : Series :=
+  G 4 * G 2 * G 2 * M 1 + G 4 * G 2 * G 2 * G 1 +
+  G 4 * strand 2 0 (oneMod 0) * G 2 * strand 1 0 f0 +
+  G 4 * strand 2 0 (oneMod 1) * G 2 * strand 1 0 f1 +
+  G 4 * strand 2 0 (oneMod 2) * G 2 * strand 1 0 f2
+
+theorem invOfG (i : ℕ) (hi : 0 < i) :
+    G i * (1-R 1 ^ i)=1 := by
+  rw [←R_pow,one_mul,G_inv hi]
+
+theorem generated {i n : ℕ} {q : Series} (hn : 0 < n) (h : 0 < i) (he : (1-R 1 ^ i)*q=1-R 1^n) :
+    G i = q*G n := by
+  rw [←mul_one (G i),←invOfG n hn,←he]
+  calc
+    _ = (G i*(1-R 1 ^ i))*(q*G n) := by ring
+    _ = _ := by rw [invOfG i h,one_mul]
+
+theorem R_eq (j : ℕ) : R j = R 1 ^ j := by rw [←R_pow,one_mul]
+theorem oneTwo : G 1 = (1+R 1)*G 2 := generated (by decide) (by decide) (by ring)
+theorem twoSix : G 2 = (1+R 1^2+R 1^4)*G 6 := generated (by decide) (by decide) (by ring)
+theorem threeSix : G 3 = (1+R 1^3)*G 6 := generated (by decide) (by decide) (by ring)
+
+theorem width_total : G 3 * G 2 * G 2 * G 1 * (1+R 1) = NX := by
+  unfold NX
+  rw [oneTwo]
+  ring
+
+theorem hw : strand 3 0 hWeight = (2*R 1^3+3*R 1^6)*G 3*G 6 := by
+  rw [seq_hWeight,R_eq 3,R_eq 6]
+  linear_combination -2*R 1^3*G 6 * invOfG 3 (by decide)
+theorem yw : strand 2 0 yWeight = (2*R 1^2+2*R 1^4+R 1^6)*G 2*G 6 := by
+  rw [seq_yWeight,R_eq 2,R_eq 4,R_eq 6]
+  linear_combination -(2*R 1^2+4*R 1^4)*G 6 * invOfG 2 (by decide)
+
+def meanY : Series :=
+    (2*R 1^3+4*R 1^6+2*R 1^2+2*R 1^4)*G 6 + R 1*G 2
+theorem moment_total : AX*(1+R 1) + BX = YX := by
+  calc
+    _ = NX*meanY := by
+      unfold AX BX NX meanY M
+      rw [hw,yw,oneTwo]
+      ring
+    _ = NX*(R 1*G 1+R 1^2*G 2+2*R 1^3*G 3) := by
+      unfold meanY
+      rw [oneTwo,twoSix,threeSix]
+      ring
+    _ = YX := by
+      unfold NX YX M
+      rw [R_eq 2,R_eq 3]
+      ring
+
+theorem lw : strand 3 0 leftWeight = (2*R 1^3+R 1^6)*G 3*G 6 := by
+  rw [seq_leftWeight,R_eq 3,R_eq 6]
+  linear_combination -2*R 1^3*G 6 * invOfG 3 (by decide)
+theorem fz : strand 1 0 f0 = G 1*G 3 := by
+  rw [seq_f0,R_eq 2,R_eq 3]
+  linear_combination -(1+R 1+R 1^2)*G 3 * invOfG 1 (by decide)
+theorem fo : strand 1 0 f1 = R 1*G 1*G 3 := by
+  rw [seq_f1,R_eq 2,R_eq 3]
+  linear_combination -(R 1+R 1^2)*G 3 * invOfG 1 (by decide)
+theorem ft : strand 1 0 f2 = R 1^2*G 1*G 3 := by
+  rw [seq_f2,R_eq 2,R_eq 3]
+  linear_combination -R 1^2*G 3 * invOfG 1 (by decide)
+
+def meanC : Series := (2*R 1^3+R 1^6)*G 6 + R 1^2*G 2 - 2*R 1*G 1
+
+theorem cx_expr : CX = G 3*G 2^2*G 1*meanC := by
+  unfold CX M meanC
+  rw [lw,R_eq 2]
+  ring
+theorem dx_expr : DX = G 4*G 2^2*G 1^2 + G 4*G 2*G 6*G 1*G 3*(1+R 1^3+R 1^6) := by
+  unfold DX M
+  rw [seq_oneMod0,seq_oneMod1,seq_oneMod2,fz,fo,ft,R_eq 2,R_eq 4]
+  linear_combination -G 4*G 2^2*G 1 * invOfG 1 (by decide)
+
+theorem cancel_mean :
+    meanC*(1-R 1^4) + R 1*((1-R 1^3)*G 1 + (1-R 1^2)*G 6*(1+R 1^3+R 1^6))=0 := by
+  unfold meanC
+  rw [oneTwo,twoSix]
+  ring
+
+theorem cancel_total : CX + DX * R 1 = 0 := by
+  rw [cx_expr,dx_expr]
+  linear_combination G 3*G 2^2*G 1*G 4 * cancel_mean -
+    G 3*G 2^2*G 1*meanC * invOfG 4 (by decide) -
+    R 1*G 2^2*G 1^2*G 4 * invOfG 3 (by decide) -
+    R 1*G 3*G 2*G 1*G 4*G 6*(1+R 1^3+R 1^6) * invOfG 2 (by decide)
+end Aster71.Trim
+end
+end
+
+section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option linter.unusedSimpArgs false
+set_option maxHeartbeats 650000
+set_option maxRecDepth 12000
+noncomputable section
+namespace Aster71.Trim
+open Finset Biv
+open scoped Classical
+
+def gC (x : Cell) : ℤ := leftWeight x.1 + x.2.1 - 2*x.2.2.2
+def gD (x : Cell) : ℤ :=
+  (x.2.2.2:ℤ)+1 + (((2*x.2.1+x.2.2.2+3)/3:ℕ):ℤ) - ((2*x.2.1+2)/3:ℕ)
+def weight (x : Cell) : ℤ := hWeight x.1 + yWeight x.2.1
+def bias (x : Cell) : ℤ := x.2.2.2
+def degMark (x : Cell) : ℤ := (x.1:ℤ)+x.2.1+2*x.2.2.1
+def count (w : ℕ) : ℕ := (sheets w).card
+def slope (w : ℕ) : ℤ := ∑ x ∈ sheets w,degMark x
+
+theorem atC (w a : ℕ) :
+    pick w 0 (CX * R a) =
+      ∑ x ∈ face w a 3 2 2 1, gC x := by
+  have atC0 := marks (by decide : 0 < 3) (by decide : 0 < 2) (by decide : 0 < 2) (by decide : 0 < 1) w a leftWeight unitZ unitZ unitZ
+  have atC1 := marks (by decide : 0 < 3) (by decide : 0 < 2) (by decide : 0 < 2) (by decide : 0 < 1) w a unitZ natZ unitZ unitZ
+  have atC2 := marks (by decide : 0 < 3) (by decide : 0 < 2) (by decide : 0 < 2) (by decide : 0 < 1) w a unitZ unitZ unitZ natZ
+  simp only [seq_one,seq_nat (by decide : 0 < 1),seq_nat (by decide : 0 < 2),
+    seq_nat (by decide : 0 < 3),natZ,unitZ,one_mul,mul_one] at atC0 atC1 atC2
+  unfold CX R
+  simp only [add_mul,sub_mul,
+    map_add,map_sub,show (2:Series)=1+1 by norm_num,one_mul,atC0,atC1,atC2]
+  simp only [←sum_add_distrib,←sum_sub_distrib]
+  refine sum_congr rfl fun x _ => ?_
+  unfold gC
+  ring
+
+theorem atD (w a : ℕ) :
+    pick w 0 (DX * R a) =
+      ∑ x ∈ face w a 4 2 2 1, gD x := by
+  have atD0 := marks (by decide : 0 < 4) (by decide : 0 < 2) (by decide : 0 < 2) (by decide : 0 < 1) w a unitZ unitZ unitZ natZ
+  have atD1 := marks (by decide : 0 < 4) (by decide : 0 < 2) (by decide : 0 < 2) (by decide : 0 < 1) w a unitZ unitZ unitZ unitZ
+  have atD2 := marks (by decide : 0 < 4) (by decide : 0 < 2) (by decide : 0 < 2) (by decide : 0 < 1) w a unitZ (oneMod 0) unitZ f0
+  have atD3 := marks (by decide : 0 < 4) (by decide : 0 < 2) (by decide : 0 < 2) (by decide : 0 < 1) w a unitZ (oneMod 1) unitZ f1
+  have atD4 := marks (by decide : 0 < 4) (by decide : 0 < 2) (by decide : 0 < 2) (by decide : 0 < 1) w a unitZ (oneMod 2) unitZ f2
+  simp only [seq_one,seq_nat (by decide : 0 < 1),seq_nat (by decide : 0 < 2),
+    seq_nat (by decide : 0 < 3),natZ,unitZ,one_mul,mul_one] at atD0 atD1 atD2 atD3 atD4
+  unfold DX R
+  simp only [add_mul,sub_mul,
+    map_add,map_sub,show (2:Series)=1+1 by norm_num,one_mul,atD0,atD1,atD2,atD3,atD4]
+  simp only [←sum_add_distrib,←sum_sub_distrib]
+  refine sum_congr rfl fun x _ => ?_
+  unfold gD
+  have h := weights x.2.1 x.2.2.2
+  linear_combination -h
+
+theorem atA (w a : ℕ) :
+    pick w 0 (AX * R a) =
+      ∑ x ∈ face w a 3 2 2 1, weight x := by
+  have atA0 := marks (by decide : 0 < 3) (by decide : 0 < 2) (by decide : 0 < 2) (by decide : 0 < 1) w a hWeight unitZ unitZ unitZ
+  have atA1 := marks (by decide : 0 < 3) (by decide : 0 < 2) (by decide : 0 < 2) (by decide : 0 < 1) w a unitZ yWeight unitZ unitZ
+  simp only [seq_one,seq_nat (by decide : 0 < 1),seq_nat (by decide : 0 < 2),
+    seq_nat (by decide : 0 < 3),natZ,unitZ,one_mul,mul_one] at atA0 atA1
+  unfold AX R
+  simp only [add_mul,sub_mul,
+    map_add,map_sub,show (2:Series)=1+1 by norm_num,one_mul,atA0,atA1]
+  simp only [←sum_add_distrib,←sum_sub_distrib]
+  refine sum_congr rfl fun x _ => ?_
+  unfold weight
+  ring
+
+theorem atB (w a : ℕ) :
+    pick w 0 (BX * R a) =
+      ∑ x ∈ face w a 3 2 2 1, bias x := by
+  have atB0 := marks (by decide : 0 < 3) (by decide : 0 < 2) (by decide : 0 < 2) (by decide : 0 < 1) w a unitZ unitZ unitZ natZ
+  simp only [seq_one,seq_nat (by decide : 0 < 1),seq_nat (by decide : 0 < 2),
+    seq_nat (by decide : 0 < 3),natZ,unitZ,one_mul,mul_one] at atB0
+  unfold BX R
+  simp only [add_mul,sub_mul,
+    map_add,map_sub,show (2:Series)=1+1 by norm_num,one_mul,atB0]
+  refine sum_congr rfl fun x _ => ?_
+  unfold bias
+  ring
+
+theorem atY (w a : ℕ) :
+    pick w 0 (YX * R a) =
+      ∑ x ∈ face w a 1 2 3 1, degMark x := by
+  have atY0 := marks (by decide : 0 < 1) (by decide : 0 < 2) (by decide : 0 < 3) (by decide : 0 < 1) w a natZ unitZ unitZ unitZ
+  have atY1 := marks (by decide : 0 < 1) (by decide : 0 < 2) (by decide : 0 < 3) (by decide : 0 < 1) w a unitZ natZ unitZ unitZ
+  have atY2 := marks (by decide : 0 < 1) (by decide : 0 < 2) (by decide : 0 < 3) (by decide : 0 < 1) w a unitZ unitZ natZ unitZ
+  simp only [seq_one,seq_nat (by decide : 0 < 1),seq_nat (by decide : 0 < 2),
+    seq_nat (by decide : 0 < 3),natZ,unitZ,one_mul,mul_one] at atY0 atY1 atY2
+  unfold YX R
+  simp only [add_mul,sub_mul,
+    map_add,map_sub,show (2:Series)=1+1 by norm_num,one_mul,atY0,atY1,atY2]
+  simp only [←sum_add_distrib,←sum_sub_distrib]
+  refine sum_congr rfl fun x _ => ?_
+  unfold degMark
+  ring
+
+theorem atN (w a : ℕ) :
+    pick w 0 (NX * R a) =
+      ∑ x ∈ face w a 1 2 3 1, (1:ℤ) := by
+  have atN0 := marks (by decide : 0 < 1) (by decide : 0 < 2) (by decide : 0 < 3) (by decide : 0 < 1) w a unitZ unitZ unitZ unitZ
+  simp only [seq_one,seq_nat (by decide : 0 < 1),seq_nat (by decide : 0 < 2),
+    seq_nat (by decide : 0 < 3),natZ,unitZ,one_mul,mul_one] at atN0
+  unfold NX R
+  simp only [add_mul,sub_mul,
+    map_add,map_sub,show (2:Series)=1+1 by norm_num,one_mul,atN0]
+
+end Aster71.Trim
+end
+end
+
+section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 800000
+set_option maxRecDepth 10000
+noncomputable section
+namespace Aster71.Trim
+open Finset Biv
+open scoped Classical
+variable {a b c d e i j k l m n r s t u w x y z : ℕ}
+
+def liftT (a b : ℕ) : Cell → Cell
+ | (r,y,z,t) => (r,y,z,t+(a+b*r))
+def dropT (a b : ℕ) : Cell → Cell
+ | (r,y,z,t) => (r,y,z,t-(a+b*r))
+def rest (w a b : ℕ) := (cells w).filter fun x => a+b*x.1 ≤ x.2.2.2
+
+theorem mapT (w a b : ℕ) (f : Cell → ℤ) :
+    ∑ x ∈ face w a (3+b) 2 2 1, f x =
+      ∑ x ∈ rest w a b, f (dropT a b x) := by
+  have he (r y z t : ℕ) :
+      (r,y,z,t) ∈ face w a (3+b) 2 2 1 ↔ a+(3+b)*r+2*y+2*z+t=w := by
+    rw [mem_face (by omega) (by decide) (by decide) (by decide)]
+    simp only [high,one_mul,Nat.add_assoc]
+  refine sum_nbij' (liftT a b) (dropT a b) ?_ ?_ ?_ ?_ ?_
+  · rintro ⟨r,y,z,t⟩ h
+    rw [he,Nat.add_mul] at h
+    simp only [liftT,rest,mem_filter,cells_mem]
+    omega
+  · rintro ⟨r,y,z,t⟩ h
+    simp only [rest,mem_filter,cells_mem] at h
+    rw [dropT,he,Nat.add_mul]
+    omega
+  · rintro ⟨r,y,z,t⟩ _
+    simp [dropT,liftT]
+  · rintro ⟨r,y,z,t⟩ h
+    simp only [rest,mem_filter,cells_mem] at h
+    simp [dropT,liftT,h.2]
+  · rintro ⟨r,y,z,t⟩ _
+    simp [dropT,liftT]
+
+theorem pos_iff (w : ℕ) : rest w 1 0 = pos w := by
+  ext x
+  simp only [rest,pos,mem_filter,zero_mul,add_zero]
+  exact and_congr_right fun _ => by omega
+
+theorem count_sum (w : ℕ) :
+    (∑ _ ∈ cells w, (1:ℤ)) + ∑ _ ∈ pos w,(1:ℤ) = count w := by
+  have h0 : R 0 = 1 := rune_zero
+  have h := congrArg (pick w 0) width_total
+  have hx : pick w 0 NX = (count w:ℤ) := by
+    have ha := atN w 0
+    rw [h0,mul_one] at ha
+    rw [ha]
+    simp [count,sheets]
+  have hc (a : ℕ) : pick w 0 (G 3 * G 2 * G 2 * G 1 * R a) =
+      ∑ _ ∈ face w a 3 2 2 1,(1:ℤ) := by
+    simpa only [seq_one,unitZ,one_mul,R] using
+      marks (by decide : 0<3) (by decide : 0<2) (by decide : 0<2) (by decide : 0<1)
+        w a unitZ unitZ unitZ unitZ
+  have ht := hc 0
+  rw [h0,mul_one] at ht
+  rw [mul_add,mul_one,map_add,ht,hc,hx] at h
+  have hd := mapT w 1 0 (fun _ => 1)
+  rw [pos_iff] at hd
+  exact (congrArg (fun j => (∑ _ ∈ cells w,(1:ℤ)) + j) hd.symm).trans h
+
+theorem slope_sum (w : ℕ) :
+    (∑ x ∈ cells w, weight x) + (∑ x ∈ pos w, weight x) + ∑ x ∈ cells w,bias x =
+      slope w := by
+  have h0 : R 0 = 1 := rune_zero
+  have h := congrArg (pick w 0) moment_total
+  have hy := atY w 0
+  have ha := atA w 0
+  have hb := atB w 0
+  rw [h0,mul_one] at hy ha hb
+  rw [mul_add,mul_one,map_add,map_add,ha,atA,hb,hy] at h
+  have hd := mapT w 1 0 weight
+  rw [pos_iff] at hd
+  have hx : (fun x => weight (dropT 1 0 x)) = weight := by
+    funext x
+    rcases x with ⟨r,y,z,t⟩
+    rfl
+  change (∑ x ∈ face w 1 3 2 2 1,weight x)=∑ x ∈ pos w,weight (dropT 1 0 x) at hd
+  rw [hd,hx] at h
+  exact h
+
+theorem bias_shift (w : ℕ) : (∑ x ∈ pos w,bias x)=∑ x ∈ cells w,bias x := by
+  apply sum_subset (filter_subset ..)
+  intro x hx hn
+  simp only [mem_filter,hx,true_and,not_lt] at hn
+  unfold bias
+  omega
+
+theorem canceled (w e : ℕ) :
+    (∑ x ∈ rest w (e+1) 0, gC (dropT (e+1) 0 x)) +
+      ∑ x ∈ rest w (e+2) 1, gD (dropT (e+2) 1 x) = 0 := by
+  rw [←mapT,←mapT,←atC,←atD,←map_add]
+  have h : R (e+2) = R 1*R (e+1) := by
+    rw [←R_add];congr 1;omega
+  rw [h,←mul_assoc,←add_mul,cancel_total,zero_mul,map_zero]
+
+end Aster71.Trim
+end
+end
+end
+
+section
+set_option autoImplicit false
+
+section
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 1000000
+set_option maxRecDepth 10000
+namespace Aster71.Trim
+open Finset Biv
+open scoped Classical
+variable {a b c d e i j k l m n r s t u w x y z : ℕ}
+
+def firstVal (m a d : ℕ) (p : Cell) : ℤ :=
+  let j := p.2.2.2
+  ((m+1-j-(j+2)/3-(m+(p.1+p.2.1+d)-j-a):ℕ):ℤ)
+
+theorem firstVal_eq (ha : 2*w ≤ a) (hm : 4*w ≤ 3*m)
+    (hn : b+c+d≤w) (hj : j≤w) :
+    firstVal m a d (b,c,s,j) =
+      (m:ℤ)+1-j-((j+2)/3:ℕ) - ((m+b+c+d-j-a:ℕ):ℤ) := by
+  unfold firstVal
+  dsimp only
+  omega
+
+theorem firstVal_at (ha : 2*w ≤ a) (hm : 4*w ≤ 3*m)
+    (hw : W e z+3*d=w) (h : (b,c,s,j) ∈ hit (W e z) e) :
+    firstVal m a d (b,c,s,j) =
+      (m:ℤ)+1-j-((j+2)/3:ℕ) - ((m+b+c+d-j-a:ℕ):ℤ) := by
+  rw [hit_mem] at h
+  unfold raw at h
+  exact firstVal_eq ha hm (by omega) (by omega)
+
+def origin (m e : ℕ) : ℤ := (m:ℤ)-1-2*e
+def tailA (x e : ℕ) (p : Cell) : ℤ :=
+  ((x-(2*e+4*p.1+3*p.2.1+p.2.2.1):ℕ):ℤ)
+def tailB (x e : ℕ) (p : Cell) : ℤ :=
+  ((x-(2*e+4*p.1+3*p.2.1+p.2.2.1)-2*p.2.2.2:ℕ):ℤ)
+def arg (w m a k : ℕ) := w+m-a-2*k-4
+
+def subC (e : ℕ) (p : Cell) : ℤ :=
+  if e+1+0*p.1 ≤ p.2.2.2 then gC (dropT (e+1) 0 p) else 0
+def subD (e : ℕ) (p : Cell) : ℤ :=
+  if e+2+1*p.1 ≤ p.2.2.2 then gD (dropT (e+2) 1 p) else 0
+
+theorem incomeA (ha : 2*w ≤ a) (hm : 4*w ≤ 3*m)
+    (hw : W e n+3*d=w) (hp : (r,y,z,u) ∈ cells n) :
+    firstVal m a d (left e (r,y,z,u)) + countA e (r,y,z,u) =
+      origin m e - weight (r,y,z,u) + bias (r,y,z,u) -
+        tailA (arg w m a (d+e)) e (r,y,z,u) := by
+  have hh := firstVal_at ha hm hw (mem_filter.mp (valid_left hp e)).1
+  rw [cells_mem] at hp
+  rw [left,hh]
+  simp only [origin,weight,bias,countA,size,hWeight,yWeight,tailA,arg]
+  have hr : (3+3*r)/2 + (5*r)/2 = 1+4*r := by omega
+  have hr' : (3+3*r)/2 = (1+3*r)/2 + 1 := by omega
+  have hy : (5*y+2)/3 = y+(2*y+2)/3 := by omega
+  have hj (t : ℕ) : (3*(e+1+r)+2*y+t+2)/3=e+1+r+(2*y+t+2)/3 := by omega
+  have h₀ : (3*(e+1+r)+2*y+2)/3=e+1+r+(2*y+2)/3 := by simpa using hj 0
+  unfold W at hw
+  omega
+
+theorem incomeB' (e m r y u : ℕ) :
+    (m:ℤ)+1-(3*(e+1+r)+2*y+(u-(e+1+r)):ℕ) -
+      ((3*(e+1+r)+2*y+(u-(e+1+r))+2)/3:ℕ) + ↑(countB e (r,y,z,u)) =
+      origin m e - weight (r,y,z,u) - 2*bias (r,y,z,u) - subC e (r,y,z,u) - subD e (r,y,z,u) := by
+  simp only [origin,weight,bias,countB,size,hWeight,yWeight,subC,subD,dropT,gC,gD,leftWeight,
+    Nat.zero_mul,one_mul,add_zero]
+  have hr : (3+3*r)/2 + (5*r)/2 = 1+4*r := by omega
+  have hr' : (3+3*r)/2 = (1+3*r)/2 + 1 := by omega
+  have hy : (5*y+2)/3 = y+(2*y+2)/3 := by omega
+  have hj (t : ℕ) : (3*(e+1+r)+2*y+t+2)/3=e+1+r+(2*y+t+2)/3 := by omega
+  rw [hj]
+  split_ifs <;> omega
+
+theorem incomeB (ha : 2*w ≤ a) (hm : 4*w ≤ 3*m)
+    (hw : W e n+3*d=w) (hp : (r,y,z,u) ∈ pos n) :
+    firstVal m a d (right e (r,y,z,u)) + countB e (r,y,z,u) =
+      origin m e - weight (r,y,z,u) - 2*bias (r,y,z,u) - subC e (r,y,z,u) - subD e (r,y,z,u) -
+        tailB (arg w m a (d+e)) e (r,y,z,u) := by
+  have hh := firstVal_at ha hm hw (mem_filter.mp (valid_right hp e)).1
+  simp only [pos,mem_filter,cells_mem] at hp
+  rw [right,hh,sub_add_eq_add_sub, incomeB']
+  unfold W at hw
+  simp only [tailB,arg]
+  omega
+
+end Aster71.Trim
+end
+
+section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 800000
+set_option maxRecDepth 14000
+namespace Aster71.Trim
+open Finset Biv
+open scoped Classical
+variable {a b c d e i j k l m n r s t u w x y z : ℕ}
+
+theorem rem_sum (n e : ℕ) :
+    (∑ x ∈ pos n, subC e x) + (∑ x ∈ pos n, subD e x) = 0 := by
+  have he (a b : ℕ) (ha : 0<a) :
+      rest n a b = (pos n).filter fun x => a+b*x.1 ≤ x.2.2.2 := by
+    ext x
+    simp only [rest,pos,mem_filter]
+    constructor
+    · rintro ⟨h,g⟩
+      exact ⟨⟨h,by omega⟩,g⟩
+    · exact fun h => ⟨h.1.1,h.2⟩
+  have h := canceled n e
+  rw [he _ _ (by omega),he _ _ (by omega),sum_filter,sum_filter] at h
+  exact h
+
+def tails (n e v : ℕ) :=
+  (∑ x ∈ cells n,tailA v e x) + ∑ x ∈ pos n,tailB v e x
+
+theorem incomes (ha : 2*w ≤ a) (hm : 4*w ≤ 3*m) (hw : W e n+3*d=w) :
+    (∑ x ∈ hit (W e n) e, firstVal m a d x) +
+      ↑(∑ x ∈ lines (W e n), extra (cut x.1 x.2.1 x.2.2 e) e (W e n)) =
+        origin m e * count n - slope n - tails n e (arg w m a (d+e)) := by
+  rw [extra_split,W, split_hit,Nat.cast_add,Nat.cast_sum,Nat.cast_sum,add_add_add_comm,
+    ←sum_add_distrib,←sum_add_distrib]
+  have h₁ (p : Cell) (hp : p ∈ cells n) :
+      firstVal m a d (left e p)+countA e p =
+        origin m e - weight p + bias p - tailA (arg w m a (d+e)) e p := by
+    rcases p with ⟨r,y,z,u⟩
+    exact incomeA ha hm hw hp
+  have h₂ (p : Cell) (hp : p ∈ pos n) :
+      firstVal m a d (right e p)+countB e p =
+        origin m e - weight p - 2*bias p - subC e p - subD e p -
+          tailB (arg w m a (d+e)) e p := by
+    rcases p with ⟨r,y,z,u⟩
+    exact incomeB ha hm hw hp
+  rw [sum_congr rfl h₁,sum_congr rfl h₂,←count_sum,←slope_sum,tails,mul_add]
+  simp only [sum_add_distrib,sum_sub_distrib,←mul_sum,bias_shift]
+  simp only [sum_const,nsmul_eq_mul,mul_one]
+  linear_combination -rem_sum n e
+
+def ink (A : Line) (e m a d j : ℕ) := first (cut A.1 A.2.1 A.2.2 e)
+  (raw A.1 A.2.1 A.2.2) m a (A.1+A.2.1+d) j
+
+theorem hit_sum (w m a d e : ℕ) :
+    ((∑ p ∈ lines w, ∑ j ∈ range (w+1), ink p e m a d j : ℕ) : ℤ) =
+      ∑ p ∈ hit w e, firstVal m a d p := by
+  let S := ((lines w) ×ˢ (range (w+1))).filter fun x =>
+    cut x.1.1 x.1.2.1 x.1.2.2 e < x.2 ∧ x.2 ≤ raw x.1.1 x.1.2.1 x.1.2.2
+  have h : (∑ p ∈ hit w e,firstVal m a d p) =
+      ∑ x ∈ S,firstVal m a d (x.1.1,x.1.2.1,x.1.2.2,x.2) := by
+    refine sum_nbij' (fun x => ((x.1,x.2.1,x.2.2.1),x.2.2.2))
+      (fun x => (x.1.1,x.1.2.1,x.1.2.2,x.2)) ?_ ?_ (fun _ _=>rfl) (fun _ _=>rfl) (fun _ _=>rfl)
+    · rintro ⟨b,c,s,j⟩ h
+      rw [hit_mem] at h
+      simp only [S,mem_filter,mem_product,lines_mem,mem_range]
+      exact ⟨⟨h.1,by have hx := h.2.2;unfold raw at hx;omega⟩,h.2⟩
+    · rintro ⟨⟨b,c,s⟩,j⟩ h
+      simp only [S,mem_filter,mem_product,lines_mem,mem_range] at h
+      exact hit_mem.mpr ⟨h.1.1,h.2⟩
+  rw [h]
+  simp only [S,sum_filter,sum_product,Nat.cast_sum,ink,first,firstVal]
+  refine sum_congr rfl fun p _ => sum_congr rfl fun j _ => ?_
+  split <;> simp
+
+end Aster71.Trim
+end
+
+section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 900000
+set_option maxRecDepth 12000
+namespace Aster71.Trim
+open Finset Biv Contact
+open scoped Classical
+variable {a b c d e i j k l m n r s t u w x y z : ℕ}
+
+/-! Move between the row count in Contact and the cells of a single face. -/
+theorem lines_eq (w : ℕ) (f : ℕ → ℕ → ℕ) :
+    ∑ p ∈ lines w, f p.1 p.2.1 =
+    ∑ c ∈ range (w/2+1), ∑ b ∈ range (w-2*c+1), f b c := by
+  rw [sum_sigma']
+  refine sum_nbij' (fun x => ⟨x.2.1,x.1⟩)
+    (fun x => (x.2,x.1,w-2*x.1-x.2)) ?_ ?_ ?_ ?_ (fun _ _ => rfl)
+  · rintro ⟨b,c,s⟩ h
+    rw [lines_mem] at h
+    simp only [mem_sigma,mem_range]
+    omega
+  · rintro ⟨c,b⟩ h
+    simp only [mem_sigma,mem_range] at h
+    simp only [lines_mem]; omega
+  · rintro ⟨b,c,s⟩ h
+    rw [lines_mem] at h
+    simp only [Prod.mk.injEq,true_and]; omega
+  · rintro ⟨c,b⟩ _
+    rfl
+
+def layerCost (a w k m d : ℕ) :=
+  ∑ p ∈ lines (w-3*d), ∑ i ∈ range (a+1-(p.1+p.2.1+d)), Tickets.fee w k m i p.1 p.2.1 d
+
+theorem sum_layers (hk : k ≤ w/3) (a m : ℕ) :
+    cost a w k m = ∑ d ∈ range (k+1),layerCost a w k m d := by
+  let f := fun b c d => ∑ i ∈ range (a+1-(b+c+d)),Tickets.fee w k m i b c d
+  have hf : Contact.rows w k f = cost a w k m := Contact.rows_eq fun _ _ _ _ _ => rfl
+  rw [←hf]
+  simp only [Contact.rows,loop_eq,←sum_filter]
+  have hh : (range (w/3+1)).filter (fun d => d≤k)=range (k+1) := by
+    ext x
+    rw [mem_filter,mem_range,mem_range];omega
+  rw [hh]
+  refine sum_congr rfl fun d _ => ?_
+  exact (lines_eq (w-3*d) (fun b c => f b c d)).symm
+
+theorem full_layers (a w m : ℕ) :
+    cost a w w m = ∑ d ∈ range (w/3+1),layerCost a w w m d := by
+  let f := fun b c d => ∑ i ∈ range (a+1-(b+c+d)),Tickets.fee w w m i b c d
+  have hf : Contact.rows w w f = cost a w w m := Contact.rows_eq fun _ _ _ _ _ => rfl
+  rw [←hf]
+  simp only [Contact.rows,loop_eq]
+  refine sum_congr rfl fun d hd => ?_
+  rw [mem_range] at hd
+  rw [ite_eq_left (by omega)]
+  exact (lines_eq (w-3*d) (fun b c => f b c d)).symm
+
+theorem layer_step (ha : 2*w ≤ a) (hm : 4*w ≤ 3*m) (ht : 3*w ≤ 2*m+k)
+    (hw : 3*k+n+3=w) (hd : d≤k) :
+    (layerCost a w k m d:ℤ) = layerCost a w w m d +
+      (origin m (k-d) * count n - slope n - tails n (k-d) (arg w m a k)) := by
+  have he : W (k-d) n = w-3*d := by unfold W; omega
+  have hp : layerCost a w k m d = layerCost a w w m d +
+      (∑ p ∈ lines (W (k-d) n),∑ j ∈ range (w+1),ink p (k-d) m a d j) +
+      (∑ p ∈ lines (W (k-d) n),extra (cut p.1 p.2.1 p.2.2 (k-d)) (k-d) w) := by
+    unfold layerCost
+    rw [he,←sum_add_distrib,←sum_add_distrib]
+    refine sum_congr rfl ?_
+    rintro ⟨b,c,s⟩ h
+    rw [lines_mem] at h
+    exact row (by omega : b+2*c+3*d+s=w) ha hm ht hd
+  rw [hp,Nat.cast_add,Nat.cast_add,add_assoc]
+  have h := incomes ha hm (show W (k-d) n + 3*d=w by omega)
+  rw [Nat.add_sub_of_le hd] at h
+  rw [←h,←hit_sum]
+  have hg : W (k-d) n ≤ w := by omega
+  have eqi (p : Line) (hx : p ∈ lines (W (k-d) n)) :
+      (∑ j ∈ range (w+1),ink p (k-d) m a d j) =
+      ∑ j ∈ range (W (k-d) n+1),ink p (k-d) m a d j := by
+    rcases p with ⟨b,c,s⟩
+    rw [lines_mem] at hx
+    symm
+    apply sum_subset (range_mono (by omega))
+    intro j _ hj
+    rw [mem_range] at hj
+    simp only [ink,first,raw]
+    exact ite_eq_right (by omega)
+  have eqx (p : Line) (hx : p ∈ lines (W (k-d) n)) :
+      extra (cut p.1 p.2.1 p.2.2 (k-d)) (k-d) w =
+      extra (cut p.1 p.2.1 p.2.2 (k-d)) (k-d) (W (k-d) n) := by
+    rcases p with ⟨b,c,s⟩
+    rw [lines_mem] at hx
+    have hu : cut b c s (k-d) ≤ W (k-d) n := by unfold cut Tickets.limit;omega
+    simp only [extra]
+    symm
+    refine sum_subset_zero_on_sdiff (range_mono (by omega)) ?_ ?_
+    · intro i hi
+      have hi' := (mem_sdiff.mp hi).2
+      rw [mem_range] at hi'
+      refine sum_eq_zero fun j _ => ?_
+      split <;> omega
+    · intro i _
+      apply sum_subset (range_mono (by omega))
+      intro j _ hj
+      rw [mem_range] at hj
+      split <;> omega
+  rw [sum_congr rfl eqi,sum_congr rfl eqx]
+
+end Aster71.Trim
+end
+
+section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 800000
+set_option maxRecDepth 12000
+namespace Aster71.Trim
+open Finset Biv Contact
+open scoped Classical
+variable {a b c d e i j k l m n r s t u w x y z : ℕ}
+
+theorem rest_layer (hw : 3*k+n+3=w) (ha : k<a) (hd : d≤n/3) (m : ℕ) :
+    layerCost a w w m (k+1+d) = layerCost (a-k-1) n n m d := by
+  unfold layerCost
+  rw [show w-3*(k+1+d)=n-3*d by omega]
+  refine sum_congr rfl ?_
+  rintro ⟨b,c,s⟩ h
+  rw [lines_mem] at h
+  dsimp only
+  rw [show a+1-(b+c+(k+1+d))=a-k-1+1-(b+c+d) by omega]
+  refine sum_congr rfl fun i _ => ?_
+  rw [Tickets.fee,Tickets.fee,Tickets.unbounded (show b+2*c+3*(k+1+d)≤w by omega),
+    Tickets.unbounded (show b+2*c+3*d≤n by omega)]
+  unfold Koala73.Pivot7101.gap
+  rw [show w-(b+2*c+3*(k+1+d))=n-(b+2*c+3*d) by omega]
+
+theorem full_split (hw : 3*k+n+3=w) (ha : k<a) (m : ℕ) :
+    cost a w w m = (∑ d ∈ range (k+1),layerCost a w w m d) + cost (a-k-1) n n m := by
+  rw [full_layers,full_layers,show w/3+1=(k+1)+(n/3+1) by omega,sum_range_add]
+  exact congrArg (_ + ·) (sum_congr rfl fun d h => rest_layer hw ha
+    (Nat.le_of_lt_succ (mem_range.mp h)) m)
+
+def triangle (n : ℕ) : Finset Line :=
+  let a := range (n+1)
+  (a ×ˢ a ×ˢ a).filter fun p => 3*p.1+2*p.2.1+2*p.2.2≤n
+
+theorem triangle_mem : (r,y,z) ∈ triangle n ↔ 3*r+2*y+2*z≤n := by
+  simp only [triangle,mem_filter,mem_product,mem_range]
+  omega
+
+theorem cells_eq (w : ℕ) (f : Cell → ℤ) :
+    ∑ p ∈ cells w,f p =
+    ∑ p ∈ triangle w,f (p.1,p.2.1,p.2.2,w-(3*p.1+2*p.2.1+2*p.2.2)) := by
+  refine sum_nbij' (fun x => (x.1,x.2.1,x.2.2.1))
+    (fun x => (x.1,x.2.1,x.2.2,w-(3*x.1+2*x.2.1+2*x.2.2))) ?_ ?_ ?_ ?_ ?_
+  · rintro ⟨r,y,z,u⟩ h
+    rw [cells_mem] at h
+    simp only [triangle_mem]; omega
+  · rintro ⟨r,y,z⟩ h
+    rw [triangle_mem] at h
+    simp only [cells_mem]; omega
+  · rintro ⟨r,y,z,u⟩ h
+    rw [cells_mem] at h
+    simp only [Prod.mk.injEq,true_and]; omega
+  · rintro ⟨r,y,z⟩ _; rfl
+  · rintro ⟨r,y,z,u⟩ h
+    rw [cells_mem] at h
+    simp only [show w-(3*r+2*y+2*z)=u by omega]
+
+theorem tails_eq (n k x : ℕ) :
+    ∑ e ∈ range (k+1),tails n e x = (correction n k x:ℤ) := by
+  rw [correction,Nat.cast_sum]
+  refine sum_congr rfl fun e _ => ?_
+  rw [tails,pos,sum_filter,←sum_add_distrib,cells_eq]
+  simp only [triangle,sum_filter,sum_product,Nat.cast_sum]
+  refine sum_congr rfl fun r _ => sum_congr rfl fun y _ => sum_congr rfl fun z _ => ?_
+  simp only [tailA,tailB]
+  split_ifs <;> omega
+
+theorem origin_sum (m k : ℕ) :
+    (∑ e ∈ range (k+1),origin m e) = (k+1:ℤ)*((m:ℤ)-(k+1)) := by
+  induction k with
+  | zero => simp [origin]
+  | succ k ih =>
+    rw [sum_range_succ,ih,origin]
+    push_cast
+    ring
+
+theorem gains (m k n x : ℕ) :
+    (∑ d ∈ range (k+1), (origin m (k-d)*count n-slope n-tails n (k-d) x)) =
+    (k+1:ℤ)*(((m:ℤ)-(k+1))*count n-slope n)-correction n k x := by
+  have hh := sum_range_reflect (fun e => origin m e*count n-slope n-tails n e x) (k+1)
+  simp only [Nat.add_sub_cancel] at hh
+  rw [hh,sum_sub_distrib,sum_sub_distrib,←sum_mul,origin_sum,sum_const,nsmul_eq_mul,
+      card_range,tails_eq]
+  push_cast
+  ring
+
+noncomputable def middle (a w k m n : ℕ) : ℤ :=
+  (cost a w w m:ℤ)-cost (a-k-1) n n m+(k+1:ℤ)*(((m:ℤ)-(k+1))*count n-slope n)
+
+theorem cost_formula (ha : 2*w ≤ a) (hm : 4*w ≤ 3*m) (ht : 3*w ≤ 2*m+k)
+    (hw : 3*k+n+3=w) :
+    (cost a w k m:ℤ) = middle a w k m n - correction n k (arg w m a k) := by
+  rw [sum_layers (by omega : k≤w/3),Nat.cast_sum]
+  have hh (d : ℕ) (hd : d ∈ range (k+1)) := layer_step ha hm ht hw
+    (Nat.le_of_lt_succ (mem_range.mp hd))
+  rw [sum_congr rfl hh,sum_add_distrib,gains,middle,full_split hw (by omega : k<a),
+    Nat.cast_add,Nat.cast_sum]
+  ring
+
+end Aster71.Trim
+end
+
+set_option autoImplicit false
+
+section
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 800000
+set_option maxRecDepth 12000
+namespace Aster71.Trim
+open Finset Biv Contact
+open scoped Classical
+variable {a b c d e i j k l m n r s t u w x y z : ℕ}
+
+theorem count_eq (w : ℕ) : count w = momentN 0 w := by
+  rw [←moment_eq (by decide)]
+  simp [count]
+
+theorem total_deg (w : ℕ) :
+    (∑ x ∈ sheets w,(prefixDegree x:ℤ)) = momentN 1 w := by
+  rw [←moment_eq (by decide)]
+  simp only [pow_one,Nat.cast_sum]
+
+theorem slope_eq (w : ℕ) :
+    slope w = (w:ℤ)*count w - momentN 1 w := by
+  have hh : (∑ x ∈ sheets w,(x.1:ℤ)) = ∑ x ∈ sheets w,(x.2.2.2:ℤ) := by
+    let sw : Cell → Cell := fun (b,c,d,s) => (s,c,d,b)
+    have h : ∀ x ∈ sheets w, sw x ∈ sheets w := by
+      rintro ⟨b,c,d,s⟩ hx
+      rw [sheet_mem] at hx
+      rw [show sw (b,c,d,s)=(s,c,d,b) by rfl,sheet_mem]
+      omega
+    refine sum_nbij' sw sw h h ?_ ?_ ?_ <;> rintro ⟨b,c,d,s⟩ _ <;> rfl
+  have hm : (w:ℤ)*count w = ∑ _ ∈ sheets w,(w:ℤ) := by
+    rw [sum_const,nsmul_eq_mul,mul_comm]; rfl
+  rw [eq_sub_iff_add_eq,←total_deg,hm,slope]
+  have hz := sub_eq_zero.mpr hh
+  rw [←sum_sub_distrib] at hz
+  conv_rhs => rw [←add_zero (∑ _ ∈ sheets w,(w:ℤ)),←hz]
+  rw [←sum_add_distrib,←sum_add_distrib]
+  refine sum_congr rfl ?_
+  rintro ⟨b,c,d,s⟩ hx
+  rw [sheet_mem] at hx
+  simp only [degMark,prefixDegree]
+  omega
+
+theorem r_eq (w : ℕ) :
+    (∑ x ∈ cells w,(x.1:ℤ)) + ∑ x ∈ pos w,(x.1:ℤ) =
+      slope w - momentN 1 w := by
+  have hm : M 3*G 2*G 2*G 1*(1+R 1) = G 1*G 2*M 3*G 1 := by
+    rw [oneTwo]; ring
+  have h0 : R 0 = 1 := rune_zero
+  have hc (a : ℕ) : pick w 0 (M 3 * G 2 * G 2 * G 1 * R a) =
+      ∑ x ∈ face w a 3 2 2 1, (x.1:ℤ) := by
+    simpa only [seq_one,seq_nat (by decide : 0<3),natZ,unitZ,mul_one,R] using
+      marks (by decide : 0<3) (by decide : 0<2) (by decide : 0<2) (by decide : 0<1)
+        w a natZ unitZ unitZ unitZ
+  have hd : pick w 0 (G 1*G 2*M 3*G 1*R 0) = ∑ x ∈ sheets w,(x.2.2.1:ℤ) := by
+    simpa only [seq_one,seq_nat (by decide : 0<3),natZ,unitZ,one_mul,mul_one,R,sheets] using
+      marks (by decide : 0<1) (by decide : 0<2) (by decide : 0<3) (by decide : 0<1)
+        w 0 unitZ unitZ natZ unitZ
+  have h := congrArg (pick w 0) hm
+  have ht := hc 0
+  rw [h0,mul_one] at ht hd
+  rw [mul_add,mul_one,map_add,ht,hc,hd] at h
+  have hx := mapT w 1 0 (fun x => (x.1:ℤ))
+  rw [pos_iff] at hx
+  rw [hx] at h
+  refine h.trans ?_
+  rw [slope,←total_deg,←sum_sub_distrib]
+  refine sum_congr rfl fun x _ => ?_
+  simp only [prefixDegree,degMark]
+  omega
+
+end Aster71.Trim
+end
+
+section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 800000
+set_option maxRecDepth 12000
+namespace Aster71.Trim
+open Finset Biv Contact
+open scoped Classical
+variable {a b c d e i j k l m n r s t u w x y z : ℕ}
+
+def skew (x : Cell) : ℤ := (x.2.2.1:ℤ)-x.2.1
+def flipYZ : Cell → Cell := fun (r,y,z,u) => (r,z,y,u)
+
+theorem skew_sum {S : Finset Cell} (h : ∀ x ∈ S, flipYZ x ∈ S) :
+    ∑ x ∈ S,skew x = 0 := by
+  have hh : (∑ x ∈ S,(x.2.2.1:ℤ)) = ∑ x ∈ S,(x.2.1:ℤ) := by
+    refine sum_nbij' flipYZ flipYZ h h ?_ ?_ ?_ <;> rintro ⟨r,y,z,u⟩ _ <;> rfl
+  unfold skew
+  rw [sum_sub_distrib,hh,sub_self]
+
+theorem flip_cell (n : ℕ) : ∀ x ∈ cells n,flipYZ x ∈ cells n := by
+  rintro ⟨r,y,z,u⟩ hx
+  rw [cells_mem] at hx
+  rw [flipYZ,cells_mem]
+  omega
+
+theorem flip_pos (n : ℕ) : ∀ x ∈ pos n,flipYZ x ∈ pos n := by
+  rintro ⟨r,y,z,u⟩ hx
+  rw [pos,mem_filter] at hx ⊢
+  exact ⟨flip_cell n _ hx.1,hx.2⟩
+
+theorem tails_high (hh : 2*e+2*n≤x) :
+    tails n e x = ((x:ℤ)-2*e-n)*count n - (slope n - momentN 1 n) := by
+  let L := (x:ℤ)-2*e-n
+  have ha : (∑ p ∈ cells n,tailA x e p) =
+      L*(∑ _ ∈ cells n,(1:ℤ)) - ∑ p ∈ cells n,(p.1:ℤ) +
+      (∑ p ∈ cells n,skew p) + ∑ p ∈ cells n,bias p := by
+    rw [mul_sum,←sum_sub_distrib,←sum_add_distrib,←sum_add_distrib]
+    refine sum_congr rfl ?_
+    rintro ⟨r,y,z,u⟩ hp
+    rw [cells_mem] at hp
+    simp only [mul_one,L,tailA,skew,bias]
+    omega
+  have hb : (∑ p ∈ pos n,tailB x e p) =
+      L*(∑ _ ∈ pos n,(1:ℤ)) - ∑ p ∈ pos n,(p.1:ℤ) +
+      (∑ p ∈ pos n,skew p) - ∑ p ∈ pos n,bias p := by
+    rw [mul_sum,←sum_sub_distrib,←sum_add_distrib,←sum_sub_distrib]
+    refine sum_congr rfl ?_
+    rintro ⟨r,y,z,u⟩ hp
+    rw [pos,mem_filter,cells_mem] at hp
+    simp only [mul_one,L,tailB,skew,bias]
+    omega
+  rw [tails,ha,hb,bias_shift,skew_sum (flip_cell _),skew_sum (flip_pos _),←r_eq,←count_sum]
+  unfold L
+  ring
+
+theorem correction_high (hh : 2*k+2*n≤x) :
+    (correction n k x:ℤ) =
+      (k+1:ℤ)*(((x:ℤ)-k-n)*count n - (slope n - momentN 1 n)) := by
+  rw [←tails_eq]
+  have he (e : ℕ) (he : e ∈ range (k+1)) :
+      tails n e x = origin (x+1) e*count n-((n:ℤ)*count n+slope n-momentN 1 n) := by
+    rw [tails_high (by rw [mem_range] at he;omega),origin]
+    push_cast
+    ring
+  rw [sum_congr rfl he,sum_sub_distrib,←sum_mul,origin_sum,sum_const,card_range,nsmul_eq_mul]
+  push_cast
+  ring
+
+end Aster71.Trim
+end
+
+section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 800000
+set_option maxRecDepth 12000
+namespace Aster71.Trim
+open Finset Biv Contact
+open scoped Classical
+variable {a b c d e i j k l m n r s t u w x y z : ℕ}
+
+noncomputable def add3 (k : ℕ) (p : Shape) : Shape := p + Finsupp.single 3 k
+noncomputable def sub3 (k : ℕ) (p : Shape) : Shape := p - Finsupp.single 3 k
+
+theorem slot3 (p : Shape) (k : ℕ) : add3 k p 3 = p 3 + k := by
+  simp [add3]
+
+theorem add3_degree (p : Shape) (k : ℕ) : (add3 k p).degree = p.degree + k := by
+  simp [add3,Finsupp.degree_single]
+
+theorem add3_order (p : Shape) (k : ℕ) : ord (add3 k p) = ord p + 3*k := by
+  rw [ord_eq,ord_eq,slot3]
+  simp only [add3,Finsupp.add_apply,Finsupp.single_apply]
+  norm_num
+  omega
+
+theorem sub3_add3 (p : Shape) (k : ℕ) : sub3 k (add3 k p) = p := by
+  exact add_tsub_cancel_right _ _
+
+theorem add3_sub3 (p : Shape) (h : k ≤ p 3) : add3 k (sub3 k p) = p := by
+  apply tsub_add_cancel_of_le
+  intro j
+  by_cases hj : j=3
+  · subst j
+    simpa using h
+  · simp [Ne.symm hj]
+
+theorem entries_split (hw : 3*k+n+3=w) (ha : k<a) {M : Type} [AddCommMonoid M]
+    (f : Shape → M) :
+    ∑ p ∈ Contact.entries a w w,f p = ∑ p ∈ Contact.entries a w k,f p +
+      ∑ p ∈ Contact.entries (a-k-1) n n,f (add3 (k+1) p) := by
+  have he : (Contact.entries a w w).filter (fun p => p 3 ≤ k) = Contact.entries a w k := by
+    ext p
+    simp only [mem_filter,entry]
+    omega
+  rw [←sum_filter_add_sum_filter_not (Contact.entries a w w) (fun p => p 3 ≤ k),he]
+  congr 1
+  symm
+  have hd (p : Shape) (hp : p ∈ (Contact.entries a w w).filter fun p => ¬ p 3 ≤ k) :
+      add3 (k+1) (sub3 (k+1) p)=p := add3_sub3 p (by have := (mem_filter.mp hp).2;omega)
+  refine sum_nbij' (add3 (k+1)) (sub3 (k+1)) ?_ ?_ (fun _ _ => sub3_add3 ..) hd ?_
+  · intro p hp
+    simp only [mem_filter,entry,slot3,add3_degree,add3_order] at hp ⊢
+    omega
+  · intro p hp
+    have h := hd p hp
+    have ho := add3_order (sub3 (k+1) p) (k+1)
+    have he := add3_degree (sub3 (k+1) p) (k+1)
+    rw [h] at ho he
+    rw [entry]
+    rw [mem_filter,entry] at hp
+    have hv := ord_eq (sub3 (k+1) p)
+    omega
+  · intro p _
+    rfl
+
+end Aster71.Trim
+end
+
+section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 800000
+set_option maxRecDepth 12000
+namespace Aster71.Trim
+open Finset Biv Contact
+open scoped Classical
+variable {a b c d e i j k l m n r s t u w x y z : ℕ}
+
+theorem size_int (ha : w≤a) :
+    (sizeBox a w:ℤ) = ((a:ℤ)+1)*count w - momentN 1 w := by
+  have hh : sizeBox a w+momentN 1 w=(a+1)*count w := by
+    rw [size_sheet,←moment_eq (by decide)]
+    have he : (a+1)*count w = ∑ _ ∈ sheets w,(a+1) := by
+      rw [sum_const,smul_eq_mul,mul_comm]; rfl
+    rw [he,←sum_add_distrib]
+    refine sum_congr rfl fun p hp => ?_
+    have := (prefix_le hp).trans ha
+    rw [pow_one]
+    omega
+  rw [eq_sub_iff_add_eq]
+  exact_mod_cast hh
+
+theorem cost_high (ha : 2*w≤a) (hw : 3*k+n+3=w) (hm : m=a+2*w) :
+    (cost a w k m:ℤ) = (cost a w w m:ℤ)-cost (a-k-1) n n m +
+      (k+1:ℤ)*sizeBox (a-k-1) n := by
+  have he : (arg w m a k:ℤ)-k-n = (m:ℤ)-a-1 := by
+    unfold arg;omega
+  rw [cost_formula ha (by omega) (by omega) hw,middle,
+    correction_high (by unfold arg;omega),he,size_int (by omega : n≤a-k-1)]
+  rw [show ((a-k-1:ℕ):ℤ)=(a:ℤ)-k-1 by omega]
+  ring
+
+theorem columns_high (ha : 2*w≤a) (hw : 3*k+n+3=w) (hd : d*a≤m) :
+    (columns a w k d m:ℤ) = (columns a w w d m:ℤ) - columns (a-k-1) n n d m +
+      d*(k+1:ℤ)*sizeBox (a-k-1) n := by
+  have ht : columns a w w d m + d*(k+1)*sizeBox (a-k-1) n =
+      columns a w k d m + columns (a-k-1) n n d m := by
+    have hs : d*(k+1)*sizeBox (a-k-1) n =
+        ∑ _ ∈ Contact.entries (a-k-1) n n,d*(k+1) := by
+      rw [sum_const,smul_eq_mul,mul_comm];rfl
+    unfold columns
+    rw [entries_split hw (by omega),hs,add_assoc,←sum_add_distrib]
+    congr 1
+    refine sum_congr rfl fun p hp => ?_
+    have hb := (entry.mp hp).1
+    have hc := (Nat.mul_le_mul_left d (show p.degree + (k+1)≤a by omega)).trans hd
+    rw [add3_degree,Nat.mul_add]
+    rw [Nat.mul_add] at hc
+    omega
+  have ht' := congrArg (Nat.cast : ℕ → ℤ) ht
+  push_cast at ht'
+  omega
+
+theorem balance (ha : 2*w≤a) (hw : 3*k+n+3=w) (hm : m=a+2*w)
+    (hf : costFast a w m = m*massFast a w-1*degFast a w)
+    (ht : costFast (a-k-1) n m = m*massFast (a-k-1) n-1*degFast (a-k-1) n) :
+    cost a w k m ≤ columns a w k 1 m := by
+  apply Int.ofNat_le.mp
+  rw [cost_high ha hw hm,columns_high ha hw (by omega),
+    cost_fast (by omega : w≤a),cost_fast (by omega : n≤a-k-1),hf,ht,
+    linear_fast (by omega : w≤a) (by omega),linear_fast (by omega : n≤a-k-1) (by omega)]
+  simp only [Nat.cast_one,one_mul]
+  exact le_rfl
+
+end Aster71.Trim
+end
+
+section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 800000
+set_option maxRecDepth 12000
+namespace Aster71.Trim
+open Finset Biv Contact
+open scoped Classical
+variable {a b c d e i j k l m n r s t u w x y z : ℕ}
+
+
+def price (a w k m : ℕ) : ℤ :=
+  let K := k+1
+  let n := w-3*K
+  (costFast a w m:ℤ) - costFast (a-K) n m +
+    K*(((m:ℤ)-K)*momentN 0 n-((n:ℤ)*momentN 0 n-momentN 1 n))
+
+noncomputable def errorFix (a w k m : ℕ) := correction (w-3*(k+1)) k (arg w m a k)
+
+theorem price_eq (ha : 2*w≤a) (hw : 3*(k+1)≤w) (hm : 4*w≤3*m) (ht : 3*w≤2*m+k) :
+    (cost a w k m:ℤ) = price a w k m - errorFix a w k m := by
+  rw [cost_formula ha hm ht (n:=w-3*(k+1)) (by omega),middle,price,errorFix,
+    cost_fast (by omega : w≤a),cost_fast (by omega : w-3*(k+1)≤a-k-1),slope_eq,count_eq]
+  simp only [Nat.sub_sub,Nat.cast_add,Nat.cast_one]
+
+def charge (a w k m : ℕ) := error (arg w m a k)
+
+theorem bracket (ha : 2*w≤a) (hw : 3*(k+1)≤w) (hm : 4*w≤3*m) (ht : 3*w≤2*m+k) :
+    price a w k m - charge a w k m ≤ (cost a w k m:ℤ) ∧
+    (cost a w k m:ℤ) ≤ price a w k m := by
+  rw [price_eq ha hw hm ht,charge,errorFix]
+  have := correction_le (w-3*(k+1)) k (arg w m a k)
+  omega
+
+def pass (a w k m : ℕ) : Bool := decide (2*w≤a ∧ 3*(k+1)≤w ∧ 4*w≤3*m ∧ 3*w≤2*m+k)
+
+def testFee (a w k b m e δ j : ℕ) : Bool :=
+  let v := m-e*j
+  let z := m-(e+1)*j
+  pass a w k v && pass (a-b) (w-6) (k-2) z &&
+    decide (price a w k v + charge (a-b) (w-6) (k-2) z ≤
+      (δ:ℤ) + price (a-b) (w-6) (k-2) z)
+
+theorem checked_price (h : pass a w k m = true) :
+    price a w k m - charge a w k m ≤ (cost a w k m:ℤ) ∧
+    (cost a w k m:ℤ) ≤ price a w k m := by
+  rw [pass,decide_eq_true_eq] at h
+  exact bracket h.1 h.2.1 h.2.2.1 h.2.2.2
+
+theorem checked_fee {δ : ℕ} (h : testFee a w k b m e δ j = true) :
+    cost a w k (m-e*j) ≤ δ + cost (a-b) (w-6) (k-2) (m-(e+1)*j) := by
+  simp only [testFee,Bool.and_eq_true,decide_eq_true_eq] at h
+  have := (checked_price h.1.1).2
+  have := (checked_price h.1.2).1
+  omega
+
+end Aster71.Trim
+end
+end
+
+section
 /-! Compare two correction terms before taking an upper bound. -/
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
@@ -117,3 +1925,816 @@ theorem checked_stepAt {m e δ u t : ℕ} (h : testStepAt t a w k b u m e δ j =
   omega
 
 end Aster71.Trim
+end
+end
+
+section
+set_option autoImplicit false
+set_option maxHeartbeats 800000
+set_option maxRecDepth 12000
+namespace Aster71.Hinge
+open Finset Contact
+open scoped Classical
+variable {a w k p m d c b i s f e j C R P : ℕ}
+
+/-- Outside the removed triangle the additional cap follows from the weight. -/
+theorem redundant (hs : s+b≤2*f+1) (h : Tickets.Fits i b c s e j) :
+    Tickets.Fits i b c s (min e f) j ∧ j ≤ i+f+min e f ∧
+    j ≤ s+f+min e f ∧ 2*j ≤ 2*s+b+f+min e f := by
+  rcases h with ⟨h₁,h₂,h₃,h₄,h₅,h₆,h₇,h₈⟩
+  have hx : j≤3*f+1 := by omega
+  have hy : 2*j≤2*s+b+2*f := by omega
+  have hz : 2*j≤2*s+b+f+e := by
+    by_cases h : b+e≤f
+    · omega
+    omega
+  refine ⟨⟨h₁,?_,h₃,?_,h₅,?_,h₇,?_⟩,?_,?_,?_⟩ <;> omega
+
+theorem saturation (hs : s+b≤2*f+1) (i c e : ℕ) :
+    Tickets.pairedGain i b c s e f = Tickets.gain i b c s e := by
+  obtain ⟨⟨h₁,h₂,h₃,h₄,h₅,h₆,h₇,h₈⟩,h₉,h₁₀,h₁₁⟩ :=
+    redundant hs (Tickets.gain_fits i b c s e)
+  apply le_antisymm
+  · refine le_trans (min_le_left _ _) ?_
+    unfold Tickets.gain Tickets.limit
+    gcongr <;> exact min_le_left _ _
+  · simp only [Tickets.pairedGain,le_min_iff]
+    refine ⟨?_,⟨h₉,h₁₀⟩,Nat.le_div_iff_mul_le (by decide : 0<2) |>.mpr (by omega)⟩
+    generalize Tickets.gain i b c s e = y at *
+    simp only [Tickets.gain,Tickets.limit,le_min_iff]
+    exact ⟨⟨h₁,h₂⟩,⟨⟨h₃,h₄⟩,⟨h₅,h₆⟩⟩,
+      (Nat.le_div_iff_mul_le (by decide : 0<4)).mpr (by omega),
+      (Nat.le_div_iff_mul_le (by decide : 0<3)).mpr (by omega)⟩
+
+def face (a w k p m d : ℕ) :=
+  ∑ c ∈ range ((w-3*d)/2+1), if c+d≤p then
+    ∑ b ∈ range (w-3*d-2*c+1), ∑ i ∈ range (a+1-(b+c+d)),
+      Tickets.Joint.fee w k p m i b c d else 0
+
+def bill (a w k p m : ℕ) := ∑ d ∈ range (k+1),face a w k p m d
+
+theorem unrestricted (hd : 3*d≤w) (h : w<2*(p+1)+d) (a k m : ℕ) :
+    face a w k p m d = Trim.layerCost a w k m d := by
+  let g := fun b c => ∑ i ∈ range (a+1-(b+c+d)), Tickets.fee w k m i b c d
+  unfold face Trim.layerCost
+  rw [Trim.lines_eq (w-3*d) g]
+  refine sum_congr rfl fun c hc => ?_
+  rw [mem_range] at hc
+  rw [if_pos (show c+d≤p by omega)]
+  refine sum_congr rfl fun b hb => sum_congr rfl fun i _ => ?_
+  rw [mem_range] at hb
+  change Tickets.Joint.fee _ _ _ _ _ _ _ _ = Tickets.fee _ _ _ _ _ _ _
+  unfold Tickets.Joint.fee Tickets.Joint.saved Tickets.fee Tickets.saved
+  rw [saturation (by omega : w-(b+2*c+3*d)+b ≤ 2*(p-(c+d))+1)]
+
+theorem last_bill (hk : 3*k≤w) (a m : ℕ) :
+    bill a w k (w/2) m = cost a w k m := by
+  rw [bill,Trim.sum_layers (by omega : k≤w/3)]
+  refine sum_congr rfl fun d hd => ?_
+  rw [mem_range] at hd
+  exact unrestricted (by omega) (by omega) _ _ _
+
+theorem face_eq (hw : w=2*C+R+3*d) (ha : w≤a) (k m : ℕ) :
+    face a w k (C+d) m d = total a m C R (k-d) d := by
+  rw [face,←sum_filter]
+  have hf : (range ((w-3*d)/2+1)).filter (fun c => c+d≤C+d) = range (C+1) := by
+    ext c
+    rw [mem_filter,mem_range,mem_range];omega
+  rw [hf,total]
+  refine sum_nbij' (fun c => C-c) (fun f => C-f) ?_ ?_ ?_ ?_ ?_
+  · intro c _;rw [mem_range];omega
+  · intro f _;rw [mem_range];omega
+  · intro c hc;rw [mem_range] at hc;omega
+  · intro f hf';rw [mem_range] at hf';omega
+  · intro c hc
+    rw [mem_range] at hc
+    rw [slice,show w-3*d-2*c=R+2*(C-c) by omega, show C-(C-c)=c by omega]
+    refine sum_congr rfl fun b hb => ?_
+    rw [mem_range] at hb
+    rw [show a+1-(b+c+d)=a-b-c-d+1 by omega]
+    refine sum_congr rfl fun i _ => ?_
+    rw [active_eq,show C-(C-c)=c by omega]
+    unfold Tickets.Joint.fee Tickets.Joint.saved
+    rw [show w-(b+2*c+3*d)=R+2*(C-c)-b by omega,
+      show C+d-(c+d)=C-c by omega,Nat.sub_add_eq]
+
+end Aster71.Hinge
+end
+
+section
+section
+set_option autoImplicit false
+
+section HingeStack
+set_option autoImplicit false
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 10000
+namespace Aster71.Hinge
+open Finset Contact
+variable {a w k p m d n R P : ℕ}
+
+def tail (a m P R : ℕ) := ∑ d ∈ range (R+1), tailLoss a m P (R-d)
+
+theorem change_d (hw : w = 2*P+R) (hk : (3*k≤w ∧ k+2≤P ∧ 2*R≤P ∧ R+2≤P)) (hr : R≤k)
+    (ha : 2*w≤a) (hm : 3*w≤2*m) (hm' : m≤a) (hd : d≤R) :
+    6*((face a w k P m d:ℤ) - face a w k (P-1) m d + tailLoss a m P (R-d)) =
+      sumPoly m (P-d:ℕ) (R-d:ℕ) ((R-d:ℕ)+1:ℤ) := by
+  have h := low_change (C:=P-d) (R:=R-d) (E:=k-d) (a:=a) (m:=m) (d:=d)
+    (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
+  rw [Nat.sub_add_cancel (by omega : d≤P)] at h
+  have hx := signed_layer (C:=P-d) (R:=R-d) (m:=m) (by omega) (by omega)
+  have hf := face_eq (C:=P-d) (R:=R-d) (d:=d) (w:=w) (a:=a) (by omega) (by omega) k m
+  have hg := face_eq (C:=P-d-1) (R:=R-d+2) (d:=d) (w:=w) (a:=a) (by omega) (by omega) k m
+  rw [Nat.sub_add_cancel (by omega : d≤P)] at hf
+  rw [show P-d-1+d=P-1 by omega] at hg
+  rw [hf,hg,←hx]
+  omega
+
+theorem series_step (hp : R≤P) (hn : n≤R+1) (m : ℕ) :
+    2*(∑ d ∈ range n, sumPoly m (P-d:ℕ) (R-d:ℕ) ((R-d:ℕ)+1:ℤ)) =
+    partialPoly m P R n := by
+  induction n with
+  | zero => simp [partialPoly]
+  | succ n ih =>
+    rw [sum_range_succ,mul_add,ih (by omega),Nat.cast_sub (show n≤P by omega),
+      Nat.cast_sub (show n≤R by omega),Nat.cast_succ]
+    unfold partialPoly stepPoly sumPoly
+    ring
+
+theorem series_full (hp : R≤P) (m : ℕ) :
+    2*(∑ d ∈ range (R+1),sumPoly m (P-d:ℕ) (R-d:ℕ) ((R-d:ℕ)+1:ℤ)) =
+    stepPoly m P R := by
+  rw [series_step hp le_rfl,partialPoly,Nat.cast_add,Nat.cast_one]
+  unfold stepPoly
+  ring
+
+theorem change_p (hw : w = 2*P+R) (hk : (3*k≤w ∧ k+2≤P ∧ 2*R≤P ∧ R+2≤P)) (hr : R≤k)
+    (ha : 2*w≤a) (hm : 3*w≤2*m) (hm' : m≤a) :
+    12*((bill a w k P m:ℤ)-bill a w k (P-1) m+tail a m P R) = stepPoly m P R := by
+  let g := fun d => (face a w k P m d:ℤ) - face a w k (P-1) m d
+  have hs : (∑ d ∈ range (R+1),g d) = ∑ d ∈ range (k+1),g d := by
+    refine sum_subset (range_mono (by omega)) ?_
+    intro d hd he
+    simp only [mem_range] at hd he
+    unfold g
+    rw [unrestricted (by omega) (by omega),unrestricted (by omega) (by omega),sub_self]
+  have hu : (bill a w k P m:ℤ)-bill a w k (P-1) m = ∑ d ∈ range (R+1),g d := by
+    rw [hs,bill,bill,Nat.cast_sum,Nat.cast_sum,←sum_sub_distrib]
+  rw [hu,tail,Nat.cast_sum,←sum_add_distrib,←series_full (by omega : R≤P) m,show (12:ℤ)=2*6 by rfl,
+    mul_assoc,mul_sum (range (R+1)) _ (6:ℤ)]
+  exact congrArg ((2:ℤ)*·) (sum_congr rfl fun d hd => change_d hw hk hr ha hm hm'
+    (Nat.le_of_lt_succ (mem_range.mp hd)))
+
+def correction (a w p m : ℕ) :=
+  ∑ i ∈ range (w/2-p), tail a m (p+1+i) (w-2*(p+1+i))
+
+def refund (w p m : ℕ) :=
+  ∑ i ∈ range (w/2-p), stepPoly m (p+1+i:ℕ) (w-2*(p+1+i):ℕ)
+
+structure Scope (a w k p m : ℕ) : Prop where
+  size : 2*w≤a
+  lo : 3*w≤2*m
+  hi : m≤a
+  room : (3*(k+1)≤w ∧ k+2≤p ∧ 2*w≤5*p+4)
+  cut : 2*p≤w
+  depth : w≤2*p+k
+
+theorem bill_run (h : Scope a w k p m) (hn : n≤w/2-p) :
+    12*((bill a w k (p+n) m:ℤ)-bill a w k p m+
+        ∑ i ∈ range n,(tail a m (p+1+i) (w-2*(p+1+i)):ℤ)) =
+      ∑ i ∈ range n,stepPoly m (p+1+i:ℕ) (w-2*(p+1+i):ℕ) := by
+  rcases h with ⟨ha,hm,hm',hk,hp,hr⟩
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    specialize ih (by omega)
+    have h := change_p (P:=p+1+n) (R:=w-2*(p+1+n)) (k:=k)
+      (by omega : w=_) (by exact ⟨by omega,by omega,by omega,by omega⟩) (by omega) ha hm hm'
+    rw [show p+1+n-1=p+n by omega] at h
+    rw [sum_range_succ,sum_range_succ,show p+n.succ=p+1+n by omega]
+    omega
+
+theorem bill_closed (h : Scope a w k p m) :
+    12*(bill a w k p m:ℤ) = 12*cost a w k m - refund w p m + 12*correction a w p m := by
+  have he := bill_run h (n:=w/2-p) le_rfl
+  rcases h with ⟨ha,hm,hm',hk,hp,hr⟩
+  rw [show p+(w/2-p)=w/2 by omega,last_bill (by omega)] at he
+  unfold refund correction
+  rw [Nat.cast_sum]
+  omega
+
+end Aster71.Hinge
+end HingeStack
+
+section HingeFast
+set_option autoImplicit false
+set_option maxHeartbeats 1000000
+namespace Aster71.Hinge
+open Finset
+variable {a w p n m k P R : ℕ}
+
+def atEnd (w p : ℕ) (g : ℤ → ℤ) : ℤ :=
+  g ((w:ℤ)-2*p-2) - g ((w:ℤ)-2*(w/2:ℕ)-2)
+
+theorem boundary (f : ℕ → ℕ → ℤ) (g : ℤ → ℤ) (s : ℤ)
+    (hf : ∀ P R : ℕ, w=2*P+R → s*f P R = g R - g ((R:ℤ)-2)) (hp : 2*p≤w) :
+    s*(∑ i ∈ range (w/2-p),f (p+1+i) (w-2*(p+1+i))) = atEnd w p g := by
+  have h : ∀ n≤w/2-p, s*(∑ i ∈ range n,f (p+1+i) (w-2*(p+1+i))) =
+      g ((w:ℤ)-2*p-2)-g ((w:ℤ)-2*(p+n:ℕ)-2) := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      intro hn
+      rw [sum_range_succ,mul_add,ih (by omega),hf _ _ (by omega),
+        show ((w-2*(p+1+n):ℕ):ℤ)=(w:ℤ)-2*(p+n:ℕ)-2 by omega,
+        show (w:ℤ)-2*(p+n:ℕ)-2-2=(w:ℤ)-2*(p+(n+1):ℕ)-2 by omega]
+      omega
+  specialize h (w/2-p) le_rfl
+  rw [show p+(w/2-p)=w/2 by omega] at h
+  exact h
+
+def antiderivative (w m r : ℤ) : ℤ :=
+  (r+2)*(r+4)*(40*m^2*r+60*m^2+10*m*r^2-40*m*r*w+60*m*r-60*m*w+60*m+
+    28*r^3-30*r^2*w+97*r^2+20*r*w^2-60*r*w+54*r+30*w^2)
+
+/-- The polynomial at the lower endpoint vanishes at -2. At -1 the
+remaining term is quadratic. Both cases use a single final subtraction. -/
+def residualFee (w p m : ℕ) : ℤ :=
+  if 2*(p+1)≤w then
+    let r := w-2*(p+1)
+    let a := (r+2)*(r+4)
+    let u := w%2
+    let positive := a*(40*m*m*r+60*m*m+10*m*r*r+60*m*r+60*m+28*r*r*r+
+      97*r*r+20*r*w*w+54*r+30*w*w) + u*60*m*w
+    let negative := a*(40*m*r*w+60*m*w+30*r*r*w+60*r*w) +
+      u*15*(4*m*m+2*m+2*w*w+6*w+3)
+    (positive:ℤ)-negative
+  else 0
+
+theorem residualFee_eq (hp : 2*p≤w) (m : ℕ) :
+    residualFee w p m = atEnd w p (antiderivative w m) := by
+  unfold residualFee atEnd
+  split
+  next hk =>
+    dsimp only
+    rw [show (w:ℤ)-2*(p:ℤ)-2 = ↑(w-2*(p+1)) by omega,
+      show (w:ℤ)-2*↑(w/2:ℕ)-2=↑(w%2)-2 by omega]
+    unfold antiderivative
+    rcases (show w%2=0 ∨ w%2=1 by omega) with h|h <;> rw [h] <;> push_cast <;> ring
+  next hk =>
+    rw [show p=w/2 by omega,sub_self]
+
+def rebate (w p m : ℕ) := residualFee w p m / 80
+
+theorem rebate_eq (hp : 2*p≤w) (m : ℕ) : rebate w p m = refund w p m := by
+  have h : 80*refund w p m=atEnd w p (antiderivative w m) := by
+    exact boundary (fun P R => stepPoly m P R) _ _ (by
+      intro P R he
+      rw [he]
+      push_cast
+      unfold stepPoly antiderivative
+      ring) hp
+  rw [rebate,residualFee_eq hp,←h]
+  omega
+
+def tower (w p : ℕ) := ∑ i ∈ range (w/2-p),triangle (w-2*(p+1+i)+1)
+def rowPoly (r : ℤ) := (r+2)*(r+4)*(2*r+3)
+def rowTotal (w p : ℕ) : ℤ :=
+  if 2*(p+1)≤w then
+    let r := w-2*(p+1)
+    (↑((r+2)*(r+4)*(2*r+3)):ℤ) - ↑(3*(w%2))
+  else 0
+
+theorem rowTotal_eq (hp : 2*p≤w) : rowTotal w p = atEnd w p rowPoly := by
+  unfold rowTotal atEnd
+  split
+  next hk =>
+    dsimp only
+    rw [show (w:ℤ)-2*(p:ℤ)-2 = ↑(w-2*(p+1)) by omega,
+      show (w:ℤ)-2*↑(w/2:ℕ)-2=↑(w%2)-2 by omega]
+    unfold rowPoly
+    rcases (show w%2=0 ∨ w%2=1 by omega) with h|h <;> rw [h] <;> push_cast <;> ring
+  next hk =>
+    rw [show p=w/2 by omega,sub_self]
+
+def rows (w p : ℕ) := (rowTotal w p / 24).toNat
+def tri (n : ℕ) := n*(n+1)/2
+
+theorem tri_eq (n : ℕ) : tri n = triangle n := by
+  unfold tri
+  have := triangle_twice n
+  omega
+
+theorem rows_eq (hp : 2*p≤w) : rows w p = tower w p := by
+  have h : 24*(tower w p:ℤ) = atEnd w p rowPoly := by
+    rw [tower,Nat.cast_sum]
+    refine boundary (fun _ R => (triangle (R+1):ℤ)) _ _ ?_ hp
+    intro P R _
+    have hu : 2*(triangle (R+1):ℤ) = ((R:ℤ)+1)*(R+1+1) := by
+      exact_mod_cast triangle_twice (R+1)
+    rw [show (24:ℤ)=12*2 by rfl,mul_assoc,hu]
+    unfold rowPoly
+    ring
+  rw [rows,rowTotal_eq hp,←h]
+  omega
+end Aster71.Hinge
+end HingeFast
+
+section HingeShift
+set_option autoImplicit false
+set_option maxHeartbeats 600000
+namespace Aster71.Hinge
+open Finset
+variable {a w p n m k P R v r j b t x z : ℕ}
+
+theorem tail_mono {f g : ℕ → ℕ → ℕ} (C : ℕ)
+    (h : ∀ d t, d≤R → t≤R-d → f d t ≤ g d t + C) :
+    (∑ d ∈ range (R+1),∑ t ∈ range (R-d+1), f d t) ≤
+      (∑ d ∈ range (R+1),∑ t ∈ range (R-d+1),g d t) + triangle (R+1)*C := by
+  rw [triangle,sum_mul,←sum_add_distrib]
+  refine sum_le_sum fun d hd => ?_
+  rw [mem_range] at hd
+  have he : (R+1-d)*C=∑ _ ∈ range (R-d+1), C := by
+    rw [sum_const,card_range,smul_eq_mul,show R+1-d=R-d+1 by omega]
+  rw [he,←sum_add_distrib]
+  exact sum_le_sum fun t ht => h d t (by omega) (Nat.le_of_lt_succ (mem_range.mp ht))
+
+theorem tail_max (hv : m+P+R≤a+v) :
+    tail a m P R ≤ triangle (R+1)*triangle (v-1) := by
+  have h : tail a m P R ≤ (∑ d ∈ range (R+1), ∑ _t ∈ range (R-d+1),(0:ℕ)) +
+      triangle (R+1)*triangle (v-1) := by
+    unfold tail tailLoss
+    refine tail_mono _ fun d t _ _ => ?_
+    rw [zero_add]
+    exact (loss_mono _ (by omega : m+P+(R-d)-(a+2*t) ≤ v)).trans (budget_loss ..)
+  simpa only [sum_const_zero,zero_add] using h
+
+theorem tail_shift (hv : m+P+R≤a+v) (hp : 3≤P) (hb : b≤a) (hj : j≤m) :
+    tail a m P R ≤ tail (a-b) (m-j) (P-3) R + triangle (R+1)*(v*(j+3-b)) := by
+  unfold tail tailLoss
+  refine tail_mono _ fun d t _ _ => ?_
+  refine (loss_lip _ _ _).trans (Nat.add_le_add_left ?_ _)
+  exact Nat.mul_le_mul (by omega) (by omega)
+
+def peak (a w p m : ℕ) := m+w-(a+p+1)
+
+theorem three_shift (hp : 3≤p) (hw : 2*p≤w) (hb : b≤a) (hj : j≤m) :
+    correction a w p m ≤ correction (a-b) (w-6) (p-3) (m-j) +
+      tower w p * (peak a w p m*(j+3-b)) := by
+  rw [correction,correction,tower,show (w-6)/2-(p-3)=w/2-p by omega,sum_mul,
+    ←sum_add_distrib]
+  refine sum_le_sum fun i hi => ?_
+  rw [mem_range] at hi
+  rw [show w-6-2*(p-3+1+i)=w-2*(p+1+i) by omega,
+    show p-3+1+i=p+1+i-3 by omega]
+  exact tail_shift (by unfold peak;omega) (by omega) hb hj
+
+theorem two_shift (hp : 2≤p) (hw : 2*(p+1)≤w) (hb : b≤a) (hj : j≤m) :
+    correction a w p m ≤ correction (a-b) (w-6) (p-2) (m-j) +
+      tower w p * (peak a w p m*(j+3-b)) +
+      triangle (w-2*(p+1)+1) * triangle (peak a w p m-1) := by
+  have h := three_shift (p:=p+1) (by omega) hw hb hj
+  rw [show p+1-3=p-2 by omega] at h
+  have h₁ : correction a w p m = correction a w (p+1) m + tail a m (p+1) (w-2*(p+1)) := by
+    unfold correction
+    rw [show w/2-p=w/2-(p+1)+1 by omega,sum_range_succ']
+    simp only [Nat.add_zero, Nat.add_assoc, Nat.add_comm 1, Nat.add_left_comm 1]
+  have h₂ : tower w (p+1)≤tower w p := by
+    unfold tower
+    rw [show w/2-p=w/2-(p+1)+1 by omega,sum_range_succ']
+    refine le_trans ?_ (Nat.le_add_right _ _)
+    refine sum_le_sum fun i _ => ?_
+    rw [show p+1+(i+1)=p+1+1+i by omega]
+  rw [h₁]
+  refine Nat.add_le_add (h.trans (Nat.add_le_add_left ?_ _)) (tail_max (by unfold peak;omega))
+  exact Nat.mul_le_mul h₂ (Nat.mul_le_mul_right _ (by unfold peak;omega))
+
+end Aster71.Hinge
+end HingeShift
+
+section HingePay
+set_option autoImplicit false
+set_option maxHeartbeats 750000
+namespace Aster71.Hinge
+open Finset Contact
+variable {a w p n m k e b r j δ : ℕ}
+
+def budgetTail (a w p m b r j : ℕ) :=
+  let v := peak a w p m
+  rows w p * (v*(j+3-b)) +
+    (if r=2 then tri (w-2*(p+1)+1)*tri (v-1) else 0)
+
+theorem both (hp : 3≤p) (hw : 2*(p+1)≤w) (hb : b≤a) (hj : j≤m) (hr : r=2 ∨ r=3) :
+    correction a w p m ≤ correction (a-b) (w-6) (p-r) (m-j) + budgetTail a w p m b r j := by
+  simp only [budgetTail,rows_eq (by omega : 2*p≤w),tri_eq]
+  rcases hr with rfl | rfl
+  · rw [if_pos rfl,←Nat.add_assoc]
+    exact two_shift (by omega) hw hb hj
+  · rw [if_neg (by decide : ¬ (3:ℕ)=2),Nat.add_zero]
+    exact three_shift hp (by omega) hb hj
+
+def allowed (a w k p m : ℕ) : Bool :=
+  decide (2*w≤a ∧ 3*w≤2*m ∧ m≤a ∧ (3*(k+1)≤w ∧ k+2≤p ∧ 2*w≤5*p+4) ∧ 2*p≤w ∧ w≤2*p+k)
+
+theorem allowed_scope (h : allowed a w k p m=true) : Scope a w k p m := by
+  simp only [allowed,decide_eq_true_eq] at h
+  obtain ⟨ha,hm,hu,hk,hp,hr⟩ := h
+  exact ⟨ha,hm,hu,hk,hp,hr⟩
+
+def value (a w k p m : ℕ) := 12*Trim.price a w k m - rebate w p m
+
+theorem bill_value (h : Scope a w k p m) :
+    12*(bill a w k p m:ℤ) =
+    value a w k p m + 12*correction a w p m - 12*Trim.errorFix a w k m := by
+  rw [bill_closed h,value,rebate_eq h.cut]
+  rcases h with ⟨ha,hm,hu,hk,hp,hr⟩
+  rw [Trim.price_eq ha (by omega) (by omega) (by omega)]
+  ring
+
+def penalty (a w k m b j : ℕ) :=
+  Trim.changeFee (w-3*(k+1)) (w-6-3*(k-2+1)) (Trim.arg w m a k)
+    (Trim.arg (w-6) (m-j) (a-b) (k-2))
+
+theorem error_shift (b j : ℕ) (hw : 6≤w) (hk : 2≤k) (a m : ℕ) :
+    Trim.errorFix (a-b) (w-6) (k-2) (m-j) ≤ Trim.errorFix a w k m + penalty a w k m b j := by
+  unfold Trim.errorFix penalty
+  exact Trim.change_bound (by omega) (by omega)
+
+def approved (a w k p b r m δ j : ℕ) : Bool :=
+  allowed a w k p m && allowed (a-b) (w-6) (k-2) (p-r) (m-j) &&
+    decide (b≤a ∧ j≤m ∧ 2≤k ∧ 3≤p ∧ 2*(p+1)≤w ∧ (r=2 ∨ r=3) ∧
+      value a w k p m + 12*(penalty a w k m b j + budgetTail a w p m b r j : ℕ) ≤
+      12*(δ:ℤ) + value (a-b) (w-6) (k-2) (p-r) (m-j))
+
+theorem approved_le (h : approved a w k p b r m δ j = true) :
+    bill a w k p m ≤ δ + bill (a-b) (w-6) (k-2) (p-r) (m-j) := by
+  simp only [approved,Bool.and_eq_true,decide_eq_true_eq] at h
+  obtain ⟨⟨h₁,h₂⟩,hb,hj,hk,hp,hw,hr,hg⟩ := h
+  have x := bill_value (allowed_scope h₁)
+  have y := bill_value (allowed_scope h₂)
+  have u := both hp hw hb hj hr
+  have v := error_shift b j (by omega : 6≤w) hk a m
+  omega
+
+def test (a w k p b r m e δ j : ℕ) := approved a w k p b r (m-e*j) δ j
+
+theorem checked {e : ℕ} (h : test a w k p b r m e δ j = true) :
+    bill a w k p (m-e*j) ≤ δ + bill (a-b) (w-6) (k-2) (p-r) (m-(e+1)*j) := by
+  rw [Nat.add_mul,one_mul,Nat.sub_add_eq]
+  exact approved_le h
+end Aster71.Hinge
+end HingePay
+end
+
+section
+set_option autoImplicit false
+set_option maxHeartbeats 1600000
+namespace Aster71.Hinge
+open Finset
+variable {a w p P R b m k v r t j u δ : ℕ}
+
+theorem odd_tail (hR : 0<R) (hv : m+P+R≤a+v) :
+    tail a m P R ≤ tail a m P (R-1) + (R+1)*triangle (v-1) := by
+  unfold tail
+  rw [sum_range_succ']
+  rw [Nat.sub_zero,show R-1+1=R by omega]
+  refine Nat.add_le_add (sum_le_sum fun i hi => ?_) ?_
+  · rw [show R-(i+1)=R-1-i by omega]
+  unfold tailLoss
+  rw [show (R+1)*triangle (v-1) = ∑ _ ∈ range (R+1), triangle (v-1) by rw [sum_const,card_range,smul_eq_mul]]
+  exact sum_le_sum fun i _ => (loss_mono _ (by omega : m+P+R-(a+2*i)≤v)).trans (budget_loss ..)
+
+def spare (w p : ℕ) := 2*tri (w/2-p)
+theorem odd_correction (hw : w%2=1) (hp : 2*p≤w) :
+    correction a w p m ≤ correction a (w-1) p m +
+      spare w p * triangle (peak a w p m-1) := by
+  rw [correction,correction,spare,tri_eq,triangle,show (w-1)/2=w/2 by omega,
+    mul_sum,sum_mul,←sum_add_distrib]
+  refine sum_le_sum fun i hi => ?_
+  rw [mem_range] at hi
+  rw [show w-1-2*(p+1+i)=w-2*(p+1+i)-1 by omega,
+      show 2*(w/2-p-i)=w-2*(p+1+i)+1 by omega]
+  exact odd_tail (by omega) (by unfold peak;omega)
+
+def budgetPair (a w p m b u r j : ℕ) :=
+  if u=6 then budgetTail a w p m b r j else
+    budgetTail a (w-1) p m b r j + spare w p * tri (peak a w p m-1)
+
+theorem pair_correction (hp : 3≤p) (hw : 2*(p+1)+1≤w) (hb : b≤a) (hj : j≤m)
+    (hu : u=6 ∨ u=7 ∧ w%2=1) (hr : r=2 ∨ r=3) :
+    correction a w p m ≤ correction (a-b) (w-u) (p-r) (m-j) + budgetPair a w p m b u r j := by
+  unfold budgetPair
+  rcases hu with rfl|⟨rfl,ho⟩
+  · rw [if_pos rfl]
+    exact both hp (by omega) hb hj hr
+  rw [if_neg (by decide : ¬ (7:ℕ)=6),tri_eq,←Nat.add_assoc,show w-7=w-1-6 by omega]
+  exact (odd_correction ho (by omega)).trans
+    (Nat.add_le_add_right (both hp (by omega) hb hj hr) _)
+
+def pairFee (a w k m b u t j : ℕ) :=
+  Trim.changeFee (w-3*(k+1)) (w-u-3*(k-t+1)) (Trim.arg w m a k)
+    (Trim.arg (w-u) (m-j) (a-b) (k-t))
+
+def pairApproved (a w k p b u t r m δ j : ℕ) : Bool :=
+  allowed a w k p m && allowed (a-b) (w-u) (k-t) (p-r) (m-j) &&
+    decide (b≤a ∧ j≤m ∧ w-u-3*(k-t+1)≤w-3*(k+1) ∧ 3≤p ∧ 2*(p+1)+1≤w ∧
+      (u=6 ∨ u=7 ∧ w%2=1) ∧ (r=2 ∨ r=3) ∧
+      value a w k p m + 12*(pairFee a w k m b u t j + budgetPair a w p m b u r j : ℕ) ≤
+      12*(δ:ℤ) + value (a-b) (w-u) (k-t) (p-r) (m-j))
+
+theorem pairApproved_le (h : pairApproved a w k p b u t r m δ j=true) :
+    bill a w k p m ≤ δ + bill (a-b) (w-u) (k-t) (p-r) (m-j) := by
+  simp only [pairApproved,Bool.and_eq_true,decide_eq_true_eq] at h
+  obtain ⟨⟨h₁,h₂⟩,hb,hj,hk,hp,hw,hu,hr,hg⟩ := h
+  have x := bill_value (allowed_scope h₁)
+  have y := bill_value (allowed_scope h₂)
+  have he := pair_correction hp hw hb hj hu hr
+  have hf : Trim.errorFix (a-b) (w-u) (k-t) (m-j) ≤ Trim.errorFix a w k m + pairFee a w k m b u t j := by
+    unfold Trim.errorFix pairFee
+    exact Trim.change_bound hk (Nat.sub_le k t)
+  omega
+end Aster71.Hinge
+end
+
+section
+set_option autoImplicit false
+
+section HingeCrest
+set_option autoImplicit false
+set_option maxHeartbeats 1000000
+namespace Aster71.Hinge
+open Finset
+variable {a w p m k P R C d t n : ℕ}
+
+def units (a m P b : ℕ) :=
+  ∑ i ∈ range (a-b-P+1), (m-(i+b+P))
+
+def ridge (a m P R : ℕ) :=
+  ∑ b ∈ range (R+1),units a m P b
+
+theorem ridge_eq (a m P R : ℕ) :
+    ridge a m P R = ∑ t ∈ range (R+1),units a m P (R-t) := by
+  unfold ridge
+  refine sum_nbij' (fun b => R-b) (fun t => R-t) ?_ ?_ ?_ ?_ ?_
+  · intro b _;rw [mem_range];omega
+  · intro t _;rw [mem_range];omega
+  · intro b hb;rw [mem_range] at hb;omega
+  · intro t ht;rw [mem_range] at ht;omega
+  · intro b hb;rw [mem_range] at hb;rw [show R-(R-b)=b by omega]
+
+theorem high_head (hp : R≤P) (ha : P+2*R≤a) (hm : a+2*R≤m) (ht : t≤R) :
+    head a m P R t = units a m P (R-t) +
+      (a-(R-t)-P+1)*(P+R-2*t) + triangle t := by
+  have hz : 2*t≤P+R := by omega
+  have h₁ := sum_triangle t (a-(R-t)-P+1)
+  rw [show t-(a-(R-t)-P+1)=0 by omega, show triangle 0=0 by simp [triangle],Nat.add_zero] at h₁
+  rw [←h₁]
+  have h₂ : (a-(R-t)-P+1)*(P+R-2*t) =
+      ∑ _i ∈ range (a-(R-t)-P+1),(P+R-2*t) := by simp
+  rw [h₂,head,units,←sum_add_distrib,←sum_add_distrib]
+  refine sum_congr rfl fun i hi => ?_
+  rw [mem_range] at hi;omega
+
+def spread (a P R d t : ℤ) :=
+  2*(a+1-P-R+t)*(P+R-2*t)+t*(t+1)-2*(P-d+R-t)*(a+1-P-t)
+
+theorem high_row (hc : R≤C) (ha : 2*(2*C+R+3*d)≤a)
+    (hm : a+2*(2*C+R+3*d)≤m) (ht : t≤R) :
+    2*((head a m (C+d) R t:ℤ) - units a m (C+d) (R-t) -
+      (∑ i ∈ range (C+R-t), payout a m (C+d) R (i+1) t : ℕ)) =
+      spread a (C+d:ℕ) R d t := by
+  have hb : (∑ i ∈ range (C+R-t), payout a m (C+d) R (i+1) t) =
+      (C+R-t)*(a+1-(C+d)-t) := by
+    have h := sum_congr (s₁:=range (C+R-t)) (s₂:=range (C+R-t)) rfl
+      (f:=fun i => payout a m (C+d) R (i+1) t)
+      (g:=fun _ => a+1-(C+d)-t) (by
+        intro i hi;rw [mem_range] at hi;unfold payout;omega)
+    rw [h,sum_const,card_range,smul_eq_mul]
+  have hu : 2*(triangle t:ℤ) = (t:ℤ)*(t+1) := by exact_mod_cast triangle_twice t
+  rw [hb,high_head (by omega) (by omega) (by omega) ht,spread]
+  push_cast [Nat.cast_sub (show R≥t by omega),Nat.cast_sub (show t≤C+R by omega),
+    Nat.cast_sub (show C+d≤a+1 by omega),Nat.cast_sub (show R-t≤a by omega),
+    Nat.cast_sub (show C+d≤a-(R-t) by omega),Nat.cast_sub (show 2*t≤C+d+R by omega),
+    Nat.cast_sub (show t≤a+1-(C+d) by omega)]
+  linear_combination hu
+
+def piece (a P R d n : ℤ) :=
+  n*(-6*P*R-6*P*d+9*P*n-9*P-6*R^2+12*R*n-12*R+6*a*d-3*a*n+3*a-3*d*n+9*d-5*n^2+6*n-1)
+
+def strip (a P R d : ℤ) :=
+  (R+1)*(3*P*R-6*P*d+R^2-3*R*a-3*R*d-4*R+6*a*d+6*d)
+
+theorem spread_sum (a P R d n : ℕ) :
+    3*(∑ t ∈ range n, spread a P R d t) = piece a P R d n := by
+  induction n with
+  | zero => simp [piece]
+  | succ n ih =>
+    rw [sum_range_succ,mul_add,ih,Nat.cast_succ]
+    unfold spread piece;ring
+
+theorem high_change (hc : 2≤C) (hr : R≤k) (he : k≤C)
+    (ha : 2*(2*C+R+3*d)≤a) (hm : a+2*(2*C+R+3*d)≤m) :
+    6*((total a m C R k d:ℤ)-total a m (C-1) (R+2) k d - ridge a m (C+d) R) =
+      strip a (C+d:ℕ) R d := by
+  have h := total_step hc hr he ha (by omega : 3*(2*C+R+3*d)≤2*m)
+  rw [before_formula hr he,origin_total] at h
+  have hs := spread_sum a (C+d) R d (R+1)
+  have hs' : piece a (C+d:ℕ) R d (R+1:ℕ)=strip a (C+d:ℕ) R d := by
+    rw [Nat.cast_add (m:=R),Nat.cast_one];unfold piece strip;ring
+  rw [hs'] at hs
+  have ht : 2*((∑ t ∈ range (R+1),head a m (C+d) R t : ℕ) -
+      (ridge a m (C+d) R:ℤ) - (countAt a m C R d:ℤ)) =
+      ∑ t ∈ range (R+1),spread a (C+d:ℕ) R d t := by
+    rw [ridge_eq,countAt]
+    simp only [Nat.cast_sum,←sum_sub_distrib,mul_sum]
+    refine sum_congr rfl fun t th => ?_
+    rw [mem_range] at th
+    simpa only [Nat.cast_sum] using high_row (hr.trans he) ha hm (t:=t) (by omega)
+  unfold countAt at ht
+  omega
+end Aster71.Hinge
+end HingeCrest
+
+section HingePool
+set_option autoImplicit false
+set_option maxHeartbeats 700000
+namespace Aster71.Hinge
+open Finset Contact Koala73.Geometry Koala73.Geometry.Halyard71 Koala73.Loom Koala73.Pivot7101
+open scoped Classical
+variable {a w k p m d c b i R P : ℕ} {x : Shape}
+
+noncomputable def pool (a w k p : ℕ) := (Contact.entries a w k).filter fun x => x 2+x 3≤p
+
+theorem inside : x ∈ pool a w k p ↔ x.degree≤a ∧ ord x≤w ∧ x 3≤k ∧ x 2+x 3≤p := by
+  rw [pool,mem_filter,entry];tauto
+
+theorem pool_full (a w k : ℕ) : pool a w k (w/2) = Contact.entries a w k := by
+  ext x; rw [inside,entry,ord_eq];omega
+
+noncomputable def charge (w k p m : ℕ) (x : Shape) :=
+  Tickets.Joint.fee w k p m (x 0) (x 1) (x 2) (x 3)
+
+theorem bill_eq (hk : 3*k≤w) (a p m : ℕ) :
+    bill a w k p m = ∑ x ∈ pool a w k p, charge w k p m x := by
+  let g := fun b c d => if c+d≤p then
+    ∑ i ∈ range (a+1-(b+c+d)),Tickets.Joint.fee w k p m i b c d else 0
+  have h : Contact.rows w k g = ∑ x ∈ pool a w k p, charge w k p m x := by
+    rw [pool,sum_filter]
+    refine Contact.rows_eq fun b c d _ _ => ?_
+    have he : ∀ i, vec i b c d 2+vec i b c d 3=c+d := fun _ => rfl
+    simp only [g,he]
+    by_cases ht : c+d≤p
+    · simp only [ht,ite_true]; rfl
+    · simp only [ht,ite_false,sum_const_zero]
+  rw [←h]
+  simp only [Contact.rows,loop_eq,←sum_filter]
+  have hf : (range (w/3+1)).filter (fun d => d≤k)=range (k+1) := by
+    ext d;rw [mem_filter,mem_range,mem_range];omega
+  rw [hf,bill]
+  refine sum_congr rfl fun d _ => sum_congr rfl fun c _ => ?_
+  simp only [g]
+  split <;> simp_all only [ite_true,ite_false,sum_const_zero]
+
+noncomputable def band (a P R : ℕ) (f : Shape → ℕ) :=
+  ∑ d ∈ range (R+1), ∑ b ∈ range (R-d+1), ∑ i ∈ range (a-b-P+1),
+    f (vec i b (P-d) d)
+
+theorem pool_step (hw : w=2*P+R) (ha : w≤a) (hr : R≤k) (hk : 3*k≤w ∧ k<P) (f : Shape → ℕ) :
+    (∑ x ∈ pool a w k P,f x) =
+      (∑ x ∈ pool a w k (P-1), f x) + band a P R f := by
+  let s := (Contact.entries a w k).filter fun x => x 2+x 3=P
+  have hs : pool a w k P=pool a w k (P-1) ∪ s := by
+    ext x
+    by_cases hx : x ∈ Contact.entries a w k <;> simp only [s,mem_filter,mem_union,pool,hx,true_and,false_and,or_self] <;> omega
+  have hd : Disjoint (pool a w k (P-1)) s := by
+    rw [disjoint_left]
+    intro x hx hy
+    have hx' := (inside.mp hx).2.2.2
+    have hy' := (mem_filter.mp hy).2
+    omega
+  rw [hs,sum_union hd]
+  congr 1
+  let g := fun b c d => if c+d=P then ∑ i ∈ range (a+1-(b+c+d)), f (vec i b c d) else 0
+  have h : Contact.rows w k g = ∑ x ∈ s,f x := by
+    rw [show s=(Contact.entries a w k).filter (fun x => x 2+x 3=P) from rfl,sum_filter]
+    refine Contact.rows_eq fun b c d _ _ => ?_
+    have he : ∀ i, vec i b c d 2+vec i b c d 3=c+d := fun _ => rfl
+    simp only [g,he]
+    split <;> simp_all only [ite_true,ite_false,sum_const_zero]
+  rw [←h]
+  simp only [Contact.rows,loop_eq,←sum_filter]
+  have hf : (range (w/3+1)).filter (fun d => d≤k)=range (k+1) := by
+    ext d;rw [mem_filter,mem_range,mem_range];omega
+  rw [hf,band]
+  let F := fun d => ∑ c ∈ range ((w-3*d)/2+1),∑ b ∈ range (w-3*d-2*c+1),g b c d
+  have hh : (∑ d ∈ range (R+1),F d) = ∑ d ∈ range (k+1),F d := by
+    refine sum_subset (range_mono (by omega)) ?_
+    intro d hd' he
+    rw [mem_range] at hd'
+    simp only [mem_range] at he
+    refine sum_eq_zero fun c hc => sum_eq_zero fun b _ => ?_
+    rw [mem_range] at hc
+    exact if_neg (by omega : ¬ c+d=P)
+  rw [←hh]
+  refine sum_congr rfl fun d hd' => ?_
+  rw [mem_range] at hd'
+  unfold F
+  rw [sum_eq_single_of_mem (P-d) (mem_range.mpr (by omega)) (by
+    intro c _ hc
+    exact sum_eq_zero fun b _ => if_neg (by omega : ¬ c+d=P))]
+  rw [show w-3*d-2*(P-d)=R-d by omega]
+  refine sum_congr rfl fun b hb => ?_
+  rw [mem_range] at hb
+  simp only [g,if_pos (by omega : P-d+d=P),show a+1-(b+(P-d)+d)=a-b-P+1 by omega]
+
+noncomputable def space (a w k p e n : ℕ) := ∑ x ∈ pool a w k p, (n-e*x.degree)
+
+theorem space_step (hw : w=2*P+R) (ha : w≤a) (hr : R≤k) (hk : 3*k≤w ∧ k<P) (m : ℕ) :
+    space a w k P 1 m = space a w k (P-1) 1 m +
+      ∑ d ∈ range (R+1),ridge a m P (R-d) := by
+  rw [space,space,pool_step hw ha hr hk,band]
+  refine congrArg (_+·) (sum_congr rfl fun d hd =>
+    sum_congr rfl fun b _ => sum_congr rfl fun i _ => ?_)
+  rw [mem_range] at hd
+  rw [one_mul,deg_eq]
+  change m-(i+b+(P-d)+d) = m-(i+b+P)
+  omega
+end Aster71.Hinge
+end HingePool
+
+section HingeBalance
+set_option autoImplicit false
+set_option maxHeartbeats 1000000
+namespace Aster71.Hinge
+open Finset Contact
+variable {a w p m k P R C d t n : ℕ}
+
+def primitive (a P R n : ℤ) :=
+  n*(-n+R+1)*(-n+R+2)*(3*P-3*a-n+R-3)
+
+theorem strip_sum (hn : n≤R+1) (a P : ℕ) :
+    ∑ d ∈ range n, strip a P (R-d:ℕ) d = primitive a P R n := by
+  induction n with
+  | zero => simp [primitive]
+  | succ n ih =>
+    rw [sum_range_succ,ih (by omega),Nat.cast_sub (by omega : n≤R),Nat.cast_succ]
+    unfold primitive strip;ring
+
+theorem strip_zero (R a P : ℕ) :
+    ∑ d ∈ range (R+1), strip a P (R-d:ℕ) d = 0 := by
+  rw [strip_sum le_rfl,Nat.cast_add,Nat.cast_one]
+  unfold primitive;ring
+
+theorem high_d (hw : w=2*P+R) (ha : 2*w≤a) (hm : a+2*w≤m) (hr : R≤k) (hk : (3*k≤w ∧ k+2≤P ∧ 2*R≤P ∧ R+2≤P))
+    (hd : d≤R) :
+    6*((face a w k P m d:ℤ)-face a w k (P-1) m d - ridge a m P (R-d)) =
+      strip a P (R-d:ℕ) d := by
+  have h := high_change (C:=P-d) (R:=R-d) (k:=k-d) (d:=d) (a:=a) (m:=m)
+    (by omega) (by omega) (by omega) (by omega) (by omega)
+  have hf := face_eq (C:=P-d) (R:=R-d) (d:=d) (w:=w) (a:=a) (by omega) (by omega) k m
+  have hg := face_eq (C:=P-d-1) (R:=R-d+2) (d:=d) (w:=w) (a:=a) (by omega) (by omega) k m
+  rw [Nat.sub_add_cancel (by omega : d≤P)] at h hf
+  rw [show P-d-1+d=P-1 by omega] at hg
+  rw [hf,hg,h]
+
+theorem high_p (hw : w=2*P+R) (ha : 2*w≤a) (hm : a+2*w≤m) (hr : R≤k) (hk : (3*k≤w ∧ k+2≤P ∧ 2*R≤P ∧ R+2≤P)) :
+    bill a w k P m = bill a w k (P-1) m + ∑ d ∈ range (R+1),ridge a m P (R-d) := by
+  let g := fun d => (face a w k P m d:ℤ) - face a w k (P-1) m d
+  have hs : (∑ d ∈ range (R+1),g d) = ∑ d ∈ range (k+1),g d := by
+    refine sum_subset (range_mono (by omega)) ?_
+    intro d hd he
+    simp only [mem_range] at hd he
+    unfold g
+    rw [unrestricted (by omega) (by omega),unrestricted (by omega) (by omega),sub_self]
+  have hu : (bill a w k P m:ℤ)-bill a w k (P-1) m = ∑ d ∈ range (R+1),g d := by
+    rw [hs,bill,bill,Nat.cast_sum,Nat.cast_sum,←sum_sub_distrib]
+  have hv : 6*((bill a w k P m:ℤ)-bill a w k (P-1) m -
+      (∑ d ∈ range (R+1),ridge a m P (R-d) : ℕ))=0 := by
+    rw [hu,Nat.cast_sum,←sum_sub_distrib,mul_sum,←strip_zero R a P]
+    exact sum_congr rfl fun d hd => high_d hw ha hm hr hk (Nat.le_of_lt_succ (mem_range.mp hd))
+  omega
+
+theorem balanced (ha : 2*w≤a) (hm : a+2*w≤m) (hk : (3*k≤w ∧ k+2≤p ∧ 2*w≤5*p+4))
+    (hp : 2*p≤w) (hr : w≤2*p+k) (h : cost a w k m ≤ columns a w k 1 m) :
+    bill a w k p m ≤ space a w k p 1 m := by
+  have aux : ∀ n, p≤n → 2*n≤w →
+      (bill a w k n m≤space a w k n 1 m ↔ bill a w k p m≤space a w k p 1 m) := by
+    intro n hn
+    induction n,hn using Nat.le_induction with
+    | base => exact fun _ => Iff.rfl
+    | succ n hn ih =>
+      intro he
+      have hw : w=2*(n+1)+(w-2*(n+1)) := by omega
+      have h₁ := high_p (k:=k) hw ha hm (by omega) (by exact ⟨by omega,by omega,by omega,by omega⟩)
+      have h₂ := space_step (a:=a) (k:=k) hw (by omega) (by omega) (by omega) m
+      rw [h₁,h₂,Nat.add_le_add_iff_right,Nat.add_sub_cancel]
+      exact ih (by omega)
+  apply (aux (w/2) (by omega) (by omega)).mp
+  rw [last_bill (by omega),space,pool_full]
+  exact h
+
+end Aster71.Hinge
+end HingeBalance
+end
+end

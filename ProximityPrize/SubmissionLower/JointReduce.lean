@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionLower.JointSlots
+import ProximityPrize.SubmissionLower.HingeFrame
 set_option linter.all false
 set_option Elab.async false
 section JetPrelude

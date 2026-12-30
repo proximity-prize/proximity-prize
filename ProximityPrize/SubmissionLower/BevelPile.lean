@@ -1,6 +1,237 @@
-import ProximityPrize.SubmissionLower.BevelShadow
-set_option linter.all false
+import ProximityPrize.SubmissionLower.DoubleTangent
 set_option Elab.async false
+set_option linter.all false
+
+section
+set_option autoImplicit false
+
+section BevelShadow
+set_option linter.unusedSectionVars false
+section
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Bevel
+open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z q₀ L₀ t₀ r₀ L₁ : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+
+
+variable {L₀ L₁ t₀ : ℕ}
+def shadowC (H : Form k) (α β : k) (a w z q₀ L₀ m : ℕ) : Submodule k (Image α m) :=
+  (frame k a w z q₀ L₀).map ((channel α β m).comp (LinearMap.mulLeft k H))
+
+def modTestC (H : Form k) (α β : k) (a w z q₀ L₀ m : ℕ) :=
+  (shadowC H α β a w z q₀ L₀ m).mkQ.comp (channel α β m)
+
+theorem shadow_leC (hb : H ∈ frame k b u t₀ r₀ L₁) (ha : b ≤ a) (hw : u ≤ w) (hz : t₀ ≤ z) (hr : r₀≤q₀) (hL : L₁≤L₀) :
+    shadowC H α β (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁) m ≤ area α β a w z q₀ L₀ m := by
+  rintro _ ⟨F,hF,rfl⟩
+  refine ⟨H*F,?_,rfl⟩
+  have hg := product hb hF
+  rwa [Nat.add_sub_of_le ha,Nat.add_sub_of_le hw,Nat.add_sub_of_le hz,Nat.add_sub_of_le hr,Nat.add_sub_of_le hL] at hg
+
+theorem modTest_zeroC : modTestC H α β a w z q₀ L₀ m F = 0 ↔
+    ∃ G ∈ frame k a w z q₀ L₀,lineX α^m ∣ tube α β (F-H*G) := by
+  rw [modTestC,LinearMap.comp_apply,←LinearMap.mem_ker,Submodule.ker_mkQ]
+  constructor
+  · rintro ⟨G,hG,he⟩
+    refine ⟨G,hG,?_⟩
+    rw [←channel_zero,map_sub,sub_eq_zero]
+    exact he.symm
+  rintro ⟨G,hG,he⟩
+  rw [←channel_zero,map_sub,sub_eq_zero] at he
+  exact ⟨G,hG,he.symm⟩
+
+theorem shadow_dimC (hp : Precision α β H j) (a w z q₀ L₀ m : ℕ) :
+    finrank k (shadowC H α β a w z q₀ L₀ m) = finrank k (area α β a w z q₀ L₀ (m-j)) := by
+  apply same_rank
+  intro F
+  change channel α β m (H*F) = 0 ↔ channel α β (m-j) F = 0
+  rw [channel_zero,channel_zero,hp.cancel]
+
+theorem modTest_boundC [CharP k 2130706433] (hb : H ∈ frame k b u t₀ r₀ L₁) (ha : b ≤ a)
+    (hw : u ≤ w) (hz : t₀ ≤ z) (hr : r₀≤q₀) (hL : L₁≤L₀) (hp : Precision α β H j) (hB : DoubleCut.BalancedC (a-b) (w-u) (z-t₀) (q₀-r₀) n) (hm : m-j ≤ n)
+    (P : Submodule k (Form k)) (hP : P ≤ frame k a w z q₀ L₀) :
+    finrank k (P.map (modTestC H α β (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁) m)) + bill (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁) (m-j)
+      ≤ bill a w z q₀ L₀ m := by
+  let f := channel α β m
+  let V := shadowC H α β (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁) m
+  have hl : V ≤ (frame k a w z q₀ L₀).map f := shadow_leC hb ha hw hz hr hL
+  have h₁ : Module.Finite k ((frame k a w z q₀ L₀).map f) := area_finite
+  have hg := cut_domain _ f _ hl
+  rw [show finrank k V = bill (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁) (m-j) from
+    (shadow_dimC hp _ _ _ _ _ m).trans (rank hB hm α β _)] at hg
+  have h₂ : Module.Finite k ((frame k a w z q₀ L₀).map (V.mkQ.comp f)) := by
+    rw [Submodule.map_comp]
+    infer_instance
+  change finrank k (P.map (V.mkQ.comp f)) + _ ≤ _
+  refine (Nat.add_le_add_right (Submodule.finrank_mono (Submodule.map_mono hP)) _).trans ?_
+  exact hg.le.trans (area_bound ..)
+
+
+end Aster71.Bevel
+end
+end
+end BevelShadow
+
+section BevelReserve
+set_option linter.unusedSectionVars false
+section
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Bevel
+open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z q₀ L₀ t₀ r₀ L₁ : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+
+
+variable {L₀ L₁ t₀ : ℕ}
+def volume (a w z q₀ L₀ d n : ℕ) :=
+  ∑ x ∈ tiles a w z q₀ L₀, (n-d*x.degree)
+
+def stock (k : Type) [Field k] (a w l q₀ L₀ d n : ℕ) :=
+  seriesSpace k (tiles a w l q₀ L₀) (fun x => n-d*x.degree)
+
+instance stock_finite : Module.Finite k (stock k a w l q₀ L₀ d n) := space_finite
+
+theorem stock_dim (k : Type) [Field k] (a w l q₀ L₀ d n : ℕ) :
+    finrank k (stock k a w l q₀ L₀ d n) = volume a w l q₀ L₀ d n := series_dim ..
+
+theorem stock_mem : F ∈ stock k a w l q₀ L₀ d n ↔
+    ∀ x ∈ F.support,x ∈ tiles a w l q₀ L₀ ∧ (F.coeff x).natDegree + d*x.degree < n := by
+  rw [stock,series_mem]
+  exact forall_congr' fun x => forall_congr' fun _ => and_congr_right' (by omega)
+
+theorem stock_le : stock k a w l q₀ L₀ d n ≤ frame k a w l q₀ L₀ :=
+  fun _ hF => member.mpr fun x hx => (stock_mem.mp hF x hx).1
+
+theorem stock_iff (hn : 0<n) :
+    F ∈ stock k a w z q₀ L₀ d n ↔ F ∈ frame k a w z q₀ L₀ ∧ altitude d F < n := by
+  constructor
+  · intro h
+    refine ⟨stock_le h,?_⟩
+    have he : altitude d F ≤ n-1 := by
+      refine altitude_iff.mpr fun x hx => ?_
+      have := (stock_mem.mp h x hx).2
+      omega
+    omega
+  rintro ⟨h₁,h₂⟩
+  exact stock_mem.mpr fun x hx => ⟨member.mp h₁ x hx,(ceiling d F x hx).trans_lt h₂⟩
+
+variable {ι : Type} {pin msg : ι → k}
+
+variable {μ : ι → ℕ}
+structure MeterC (b u a w z q₀ L₀ t₀ r₀ L₁ m e δ : ℕ) : Prop where
+  size : b ≤ a
+  width : u ≤ w
+  cap : t₀ ≤ z
+  joint : r₀≤q₀
+  sloped : L₁≤L₀
+  high : ∃ n,m ≤ n ∧ DoubleCut.BalancedC (a-b) (w-u) (z-t₀) (q₀-r₀) n
+  /-- The shadow for a given contact order may be computed in a larger frame. -/
+  localFee : ∀ j ≤ b+u, ∃ U, L₀ ≤ U ∧
+    bill a w z q₀ U (m-e*j) ≤ δ + bill (a-b) (w-u) (z-t₀) (q₀-r₀) (U-L₁) (m-(e+1)*j)
+
+variable {δ : ℕ}
+
+theorem MeterC.fee [CharP k 2130706433] (h : MeterC H.totalDegree (Raw.index H) a w z q₀ L₀ t₀ r₀ L₁ m e δ)
+    (hh : H ∈ frame k H.totalDegree (Raw.index H) t₀ r₀ L₁) (hH : Atom R H) (hp : Precision α β H j) (d n : ℕ) :
+    ∃ B, finrank k ((stock k a w z q₀ L₀ d n).map
+      (modTestC H α β (a-H.totalDegree) (w-Raw.index H) (z-t₀) (q₀-r₀) B (m-e*j))) ≤ δ := by
+  obtain ⟨t,ht,hb⟩ := h.high
+  obtain ⟨U,hu,hl⟩ := h.localFee j (contact_bound hH hp.divides)
+  have he : stock k a w z q₀ L₀ d n ≤ frame k a w z q₀ U := by
+    intro F hF
+    obtain ⟨hs,hx⟩ := caps.mp (stock_le hF)
+    exact caps.mpr ⟨hs,WeightCap.mono hx hu⟩
+  refine ⟨U-L₁,?_⟩
+  have hh := modTest_boundC (H:=H) hh
+    h.size h.width h.cap h.joint (h.sloped.trans hu) hp hb (show m-e*j-j ≤ t by omega)
+    (stock k a w z q₀ L₀ d n) he
+  rw [Nat.succ_mul,←Nat.sub_sub] at hl
+  exact Nat.le_of_add_le_add_right (hh.trans hl)
+
+
+section
+def reserveC (pin msg : ι → k) (μ : ι → ℕ) (H : Form k) (a w z q₀ L₀ d n : ℕ) : Submodule k (Form k) where
+  carrier := {F | F ∈ stock k a w z q₀ L₀ d n ∧ congruent pin msg μ H F}
+  zero_mem' := ⟨zero_mem _,fun _ => ⟨0,by rw [mul_zero,sub_zero,map_zero];exact dvd_zero _⟩⟩
+  add_mem' := by
+    rintro F G ⟨hF,h₁⟩ ⟨hG,h₂⟩
+    refine ⟨Submodule.add_mem _ hF hG,fun i => ?_⟩
+    obtain ⟨F',hf⟩ := h₁ i
+    obtain ⟨G',hg⟩ := h₂ i
+    use F'+G'
+    rw [mul_add,add_sub_add_comm,map_add]
+    exact dvd_add hf hg
+  smul_mem' := by
+    rintro c F ⟨hF,hh⟩
+    refine ⟨Submodule.smul_mem _ _ hF,fun i => ?_⟩
+    obtain ⟨G,hg⟩ := hh i
+    use c • G
+    rw [mul_smul_comm,←smul_sub,AlgHom.map_smul_of_tower,Algebra.smul_def]
+    exact dvd_mul_of_dvd_right hg _
+
+theorem in_reserveC : F ∈ reserveC pin msg μ H a w z q₀ L₀ d n ↔
+    F ∈ stock k a w z q₀ L₀ d n ∧ congruent pin msg μ H F := Iff.rfl
+
+theorem reserve_leC : reserveC pin msg μ H a w z q₀ L₀ d n ≤ stock k a w z q₀ L₀ d n :=
+  fun _ hf => hf.1
+
+instance finite_reserveC : Module.Finite k (reserveC pin msg μ H a w z q₀ L₀ d n) :=
+  Submodule.finiteDimensional_of_le reserve_leC
+
+variable [Fintype ι]
+
+theorem reserve_boundC [CharP k 2130706433] (h : MeterC H.totalDegree (Raw.index H) a w z q₀ L₀ t₀ r₀ L₁ m e δ)
+    (hh : H ∈ frame k H.totalDegree (Raw.index H) t₀ r₀ L₁) (hH : Raw.Atom R H) (hp : ∀ i,Precision (pin i) (msg i) H (μ i))
+    (hc : Fintype.card ι=262144) (d n : ℕ) :
+    volume a w z q₀ L₀ d n ≤ 262144*δ+finrank k (reserveC pin msg (fun i => m-e*μ i) H a w z q₀ L₀ d n) := by
+  choose B hB using fun i => h.fee hh hH (hp i) d n
+  let f (i : ι) := modTestC H (pin i) (msg i) (a-H.totalDegree) (w-Raw.index H) (z-t₀) (q₀-r₀) (B i) (m-e*μ i)
+  let T (i : ι) := Image (pin i) (m-e*μ i) ⧸ shadowC H (pin i) (msg i)
+    (a-H.totalDegree) (w-Raw.index H) (z-t₀) (q₀-r₀) (B i) (m-e*μ i)
+  let _ : ∀ i,AddCommGroup (T i) := fun i => by unfold T;infer_instance
+  let _ : ∀ i,Module k (T i) := fun i => by unfold T;infer_instance
+  have ht := simultaneous (V:=stock k a w z q₀ L₀ d n)
+    (W:=reserveC pin msg (fun i => m-e*μ i) H a w z q₀ L₀ d n) (P:=T) f (by
+      intro F hF hh
+      refine in_reserveC.mpr ⟨hF,fun i => ?_⟩
+      obtain ⟨G,_,hg⟩ := modTest_zeroC.mp (hh i)
+      exact ⟨G,hg⟩)
+  rw [stock_dim] at ht
+  refine ht.trans (Nat.add_le_add_right ?_ _)
+  rw [←hc,←card_univ,←smul_eq_mul,←sum_const]
+  exact sum_le_sum fun i _ => hB i
+
+end
+
+
+end Aster71.Bevel
+end
+end
+end BevelReserve
+end
+
+section
 set_option autoImplicit false
 
 section BevelPile
@@ -553,3 +784,645 @@ end Aster71.Bevel
 end
 end
 end BevelExact
+end
+
+section
+set_option autoImplicit false
+
+section BevelStore
+set_option linter.unusedSectionVars false
+section
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Bevel
+open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z q₀ L₀ t₀ r₀ L₁ : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+
+
+variable {L₀ L₁ t₀ : ℕ}
+
+open Banner
+variable {P S U : Labels k} {D : Polynomial k} {ι : Type}
+  {pin msg : ι → k} {μ : ι → ℕ} {δ : ℕ}
+  {π : Labels k →ₗ[k] Labels k}
+local notation "LC" => Polynomial.C (R:=Form k)
+local notation "LV" => (Polynomial.X : Labels k)
+theorem rack_cC (hF : F ∈ frame k a w z q₀ L₀) : LC F ∈ shelf k 0 a w z q₀ L₀ := by
+  refine in_shelf.mpr ⟨by simp,fun i => ?_⟩
+  cases i with
+  | zero => rw [Polynomial.coeff_C_zero];exact hF
+  | succ i => rw [Polynomial.coeff_C_succ];exact zero_mem _
+
+theorem rack_xC (hP : P ∈ shelf k l a w z q₀ L₀) : P*LV ∈ shelf k (l+1) a w z q₀ L₀ := by
+  obtain ⟨hd,hf⟩ := in_shelf.mp hP
+  refine in_shelf.mpr ⟨(Polynomial.natDegree_mul_le).trans
+    (Nat.add_le_add hd Polynomial.natDegree_X_le),fun i => ?_⟩
+  cases i with
+  | zero => rw [Polynomial.coeff_mul_X_zero];exact zero_mem _
+  | succ i => rw [Polynomial.coeff_mul_X];exact hf i
+
+theorem rack_lineC (hP : P ∈ shelf k l a w z q₀ L₀) (A B : Polynomial k) :
+    P*line A B ∈ shelf k (l+1) a w z q₀ L₀ := by
+  have h₁ := shelf_const A (rack_xC hP)
+  have h₂ := shelf_const B hP
+  rw [Banner.line,mul_add,mul_left_comm P (LC (cc A)) LV,mul_comm P (LC (cc B))]
+  have h₃ : shelf k l a w z q₀ L₀ ≤ shelf k (l+1) a w z q₀ L₀ := palette_mono (Nat.le_succ l) le_rfl
+  exact Submodule.add_mem _ h₁ (h₃ h₂)
+
+theorem rack_line_powC (hP : P ∈ shelf k l a w z q₀ L₀) (A B : Polynomial k) (i : ℕ) :
+    P*line A B^i ∈ shelf k (l+i) a w z q₀ L₀ := by
+  induction i with
+  | zero => rwa [pow_zero,mul_one,add_zero]
+  | succ i ih =>
+    rw [pow_succ,←mul_assoc,←Nat.add_assoc]
+    exact rack_lineC ih A B
+
+theorem polar_rackC (hP : P ∈ shelf k l a w z q₀ L₀) (A B C D : Polynomial k) :
+    polar l (line A B) (line C D) P ∈ shelf k l a w z q₀ L₀ := by
+  obtain ⟨hd,hf⟩ := in_shelf.mp hP
+  rw [polar_sum hd]
+  refine Submodule.sum_mem _ fun i hi => ?_
+  have hx := rack_line_powC (rack_line_powC (rack_cC (hf i)) A B i) C D (l-i)
+  rwa [zero_add,Nat.add_sub_of_le (Nat.le_of_lt_succ (mem_range.mp hi))] at hx
+
+theorem stable_axis (A : Axis k) (P : Labels k) (hp : P ∈ shelf k l a w z q₀ L₀) :
+    A.swap l P ∈ shelf k l a w z q₀ L₀ :=
+  polar_rackC hp _ _ _ _
+
+theorem linear_lowerC (a w z q₀ L₀ d n : ℕ) :
+    n*count a w z q₀ L₀ ≤ volume a w z q₀ L₀ d n+d*degree a w z q₀ L₀ := by
+  rw [count,mul_comm,←smul_eq_mul,←sum_const,volume,degree,mul_sum,←sum_add_distrib]
+  exact sum_le_sum fun x _ => by omega
+
+theorem linear_exactC (hn : d*a≤n) (w z q₀ L₀ : ℕ) :
+    n*count a w z q₀ L₀ = volume a w z q₀ L₀ d n+d*degree a w z q₀ L₀ := by
+  rw [count,mul_comm,←smul_eq_mul,←sum_const,volume,degree,mul_sum,←sum_add_distrib]
+  exact sum_congr rfl fun x hx =>
+    (Nat.sub_add_cancel ((Nat.mul_le_mul_left d (tile.mp hx).1).trans hn)).symm
+
+
+theorem stretchC (hh : H ∈ frame k c u t₀ r₀ L₁) (hc : c≤a) (hu : u≤w) (hz : t₀≤z) (hr : r₀≤q₀) (hL : L₁≤L₀)
+    (hP : P ∈ shelf k l (a-c) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)) : LC H*P ∈ shelf k l a w z q₀ L₀ := by
+  have hx := shelf_product hh hP
+  rwa [Nat.add_sub_of_le hc,Nat.add_sub_of_le hu,Nat.add_sub_of_le hz,Nat.add_sub_of_le hr,Nat.add_sub_of_le hL] at hx
+
+def store (pin msg : ι → k) (μ : ι → ℕ) (H : Form k) (D : Polynomial k)
+    (π : Labels k →ₗ[k] Labels k) (l a w z q₀ L₀ t₀ r₀ L₁ d n : ℕ) :=
+  curtail (k:=k) (M:=Labels k) (atPole D a)
+    (shelf k l (a-H.totalDegree) (w-Raw.index H) (z-t₀) (q₀-r₀) (L₀-L₁))
+    (Banner.palette l (reserveC pin msg μ H a w z q₀ L₀ d n)) (LinearMap.mulLeft k (LC H)) π
+
+theorem in_store : P ∈ store pin msg μ H D π l a w z q₀ L₀ t₀ r₀ L₁ d n ↔
+    P ∈ Banner.palette l (reserveC pin msg μ H a w z q₀ L₀ d n) ∧
+      ∃ S ∈ shelf k l (a-H.totalDegree) (w-Raw.index H) (z-t₀) (q₀-r₀) (L₀-L₁),π P-LC H*S ∈ atPole D a := by
+  unfold store
+  exact in_curtail (M:=Labels k) (atPole D a)
+    (shelf k l (a-H.totalDegree) (w-Raw.index H) (z-t₀) (q₀-r₀) (L₀-L₁))
+    (Banner.palette l (reserveC pin msg μ H a w z q₀ L₀ d n))
+    (LinearMap.mulLeft k (LC H)) π P
+
+theorem store_le : store pin msg μ H D π l a w z q₀ L₀ t₀ r₀ L₁ d n ≤ Banner.palette l (stock k a w z q₀ L₀ d n) :=
+  fun _ hp => palette_mono le_rfl reserve_leC (in_store.mp hp).1
+
+theorem store_sub : store pin msg μ H D π l a w z q₀ L₀ t₀ r₀ L₁ d n ≤ archive pin msg μ H D π l a w d n := by
+  intro P hp
+  obtain ⟨hP,S,hS,he⟩ := in_store.mp hp
+  refine in_archive.mpr ⟨palette_mono le_rfl ?_ hP,S,shelf_full hS,he⟩
+  intro F hF
+  exact ⟨stock_full hF.1,hF.2⟩
+
+instance store_finite : Module.Finite k (store pin msg μ H D π l a w z q₀ L₀ t₀ r₀ L₁ d n) :=
+  Submodule.finiteDimensional_of_le (K:=k) (V:=Labels k) store_sub
+
+theorem store_rank (hh : Raw.Atom R H) (hD : 0<D.natDegree)
+    (ha : H.totalDegree≤a) (hw : Raw.index H≤w) (hz : t₀≤z) (hr : r₀≤q₀) (hL : L₁≤L₀)
+    (ht : H ∈ frame k H.totalDegree (Raw.index H) t₀ r₀ L₁)
+    (hp : ∀ P ∈ shelf k l a w z q₀ L₀,π P ∈ shelf k l a w z q₀ L₀)
+    (pin msg : ι → k) (μ : ι → ℕ) (d n : ℕ) :
+    (l+1)*finrank k (reserveC pin msg μ H a w z q₀ L₀ d n)+
+        finrank k (poleImg D l (a-H.totalDegree) (w-Raw.index H) (z-t₀) (q₀-r₀) (L₀-L₁) a) ≤
+      finrank k (poleImg D l a w z q₀ L₀ a)+finrank k (store pin msg μ H D π l a w z q₀ L₀ t₀ r₀ L₁ d n) := by
+  have hs := @curtail_bound k _ (Labels k) _ _ (shelf k l a w z q₀ L₀) (atPole D a)
+    (shelf k l (a-H.totalDegree) (w-Raw.index H) (z-t₀) (q₀-r₀) (L₀-L₁))
+    (Banner.palette l (reserveC pin msg μ H a w z q₀ L₀ d n))
+  have h₁ := hs (LinearMap.mulLeft k (LC H)) π
+  have h₂ := h₁ (all_finite hD l a w z q₀ L₀ a) (palette_finite (l:=l) (V:=reserveC pin msg μ H a w z q₀ L₀ d n))
+  have h₃ := h₂ (fun P hP => hp P (palette_mono le_rfl (reserve_leC.trans stock_le) hP))
+  have h₄ := h₃ (fun P hP => stretchC ht ha hw hz hr hL hP)
+  have h₅ := h₄ (fun P => pole_cancel (P:=P) (b:=a) hh (Polynomial.ne_zero_of_natDegree_gt hD))
+  rw [←palette_dim]
+  exact h₅
+
+
+end Aster71.Bevel
+end
+end
+end BevelStore
+
+section BevelCash
+set_option linter.unusedSectionVars false
+section
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Bevel
+open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z q₀ L₀ t₀ r₀ L₁ : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+
+
+variable {L₀ L₁ t₀ : ℕ}
+
+open Banner
+variable {P S U : Labels k} {D : Polynomial k} {ι : Type}
+  {pin msg : ι → k} {μ : ι → ℕ} {δ : ℕ}
+  {π : Labels k →ₗ[k] Labels k}
+local notation "LC" => Polynomial.C (R:=Form k)
+local notation "LV" => (Polynomial.X : Labels k)
+def creditC (l a w z q₀ L₀ t₀ r₀ L₁ b u n L h : ℕ) :=
+  (l+1)*(n*count a w z q₀ L₀+L*count (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)+131071*degree (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)+
+    h*depth (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁))+h*poles (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)
+
+def debitC (l a w z q₀ L₀ t₀ r₀ L₁ b u n h δ c : ℕ) :=
+  (l+1)*(n*count (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)+131071*degree a w z q₀ L₀+h*depth a w z q₀ L₀+262144*δ+c)+h*poles a w z q₀ L₀
+
+
+theorem residual_columnsC {L : ℕ} (hn : L+131071*(a-b)≤n) (w z q₀ L₀ h : ℕ) :
+    (n+h*a)*count (a-b) w z q₀ L₀ =
+      volume (a-b) w z q₀ L₀ (131071+h) (n+h*a-L)+(131071+h)*degree (a-b) w z q₀ L₀+L*count (a-b) w z q₀ L₀ := by
+  have he : (131071+h)*(a-b) ≤ n+h*a-L := by
+    rw [add_mul]
+    have := Nat.mul_le_mul_left h (Nat.sub_le a b)
+    omega
+  rw [←linear_exactC he,←add_mul,Nat.sub_add_cancel (by omega)]
+
+variable [Fintype ι] [CharP k 2130706433]
+
+theorem archive_surplusC (hh : Raw.Atom R H) (hD : 0<D.natDegree)
+    (hl : a≤l) (hs₀ : a≤L₀) (hs₁ : a-H.totalDegree ≤ L₀-L₁)
+    (ht : H ∈ frame k H.totalDegree (Raw.index H) t₀ r₀ L₁)
+    (hp : ∀ P ∈ shelf k l a w z q₀ L₀,π P ∈ shelf k l a w z q₀ L₀)
+    (hf : ∀ i,Precision (pin i) (msg i) H (μ i)) (hc : Fintype.card ι=262144)
+    (hM : MeterC H.totalDegree (Raw.index H) a w z q₀ L₀ t₀ r₀ L₁ m e δ)
+    (hn : altitude (131071+D.natDegree) H+131071*(a-H.totalDegree)≤n)
+    (hg : debitC l a w z q₀ L₀ t₀ r₀ L₁ H.totalDegree (Raw.index H) n D.natDegree δ c <
+      creditC l a w z q₀ L₀ t₀ r₀ L₁ H.totalDegree (Raw.index H) n (altitude (131071+D.natDegree) H) D.natDegree) :
+    (l+1)*c+(l+1)*volume (a-H.totalDegree) (w-Raw.index H) (z-t₀) (q₀-r₀) (L₀-L₁)
+      (131071+D.natDegree) (n+D.natDegree*a-altitude (131071+D.natDegree) H) <
+      finrank k (store pin msg (fun i => m-e*μ i) H D π l a w z q₀ L₀ t₀ r₀ L₁ (131071+D.natDegree)
+        (n+D.natDegree*a)) := by
+  let h := D.natDegree
+  let L := altitude (131071+h) H
+  let b := H.totalDegree
+  let u := Raw.index H
+  have h₁ := linear_lowerC a w z q₀ L₀ (131071+h) (n+h*a)
+  have h₂ := residual_columnsC hn (w-u) (z-t₀) (q₀-r₀) (L₀-L₁) h
+  have h₃ := exact_rank hD (show a≤a from le_rfl) hl hs₀ w z q₀
+  have h₄ := exact_rank hD (show a-b≤a from Nat.sub_le _ _) hl hs₁ (w-u) (z-t₀) (q₀-r₀)
+  have h₅ := reserve_boundC hM ht hh hf hc (131071+h) (n+h*a)
+  have h₆ := store_rank hh hD hM.size hM.width hM.cap hM.joint hM.sloped ht hp pin msg (fun i => m-e*μ i)
+    (131071+h) (n+h*a)
+  exact Aster71.Banner.paid (l+1) a n L h δ c _ _ _ _ _ _ (count a w z q₀ L₀) (count (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁))
+    (degree a w z q₀ L₀) (degree (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)) (depth a w z q₀ L₀) (depth (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁))
+    (poles a w z q₀ L₀) (poles (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁)) h₁ h₂ h₃ h₄ h₅ h₆ hg
+
+
+end Aster71.Bevel
+end
+end
+end BevelCash
+end
+
+section
+set_option linter.unusedSectionVars false
+section
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Bevel
+open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z q₀ L₀ t₀ r₀ L₁ : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+
+
+variable {L₀ L₁ t₀ : ℕ}
+
+open Banner
+variable {P S U : Labels k} {D : Polynomial k} {ι : Type}
+  {pin msg : ι → k} {μ : ι → ℕ} {δ : ℕ}
+  {π : Labels k →ₗ[k] Labels k}
+local notation "LC" => Polynomial.C (R:=Form k)
+local notation "LV" => (Polynomial.X : Labels k)
+def topPair {B : Type} [CommSemiring B] (F : MvPolynomial Coord B) :=
+  weightedTotalDegree DoubleCut.tag F
+
+theorem pair_mul (hf : F≠0) (hg : G≠0) : topPair (F*G)=topPair F+topPair G := by
+  let L := FractionRing (Polynomial k)
+  let φ := MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) L)
+  have he (T : Form k) : topPair (φ T) = topPair T := by
+    unfold topPair weightedTotalDegree φ
+    rw [base_support]
+  rw [←he,map_mul,topPair,weight_mul _ (base_ne hf) (base_ne hg)]
+  exact congrArg₂ Nat.add (he F) (he G)
+
+def topSlope {B : Type} [CommSemiring B] (F : MvPolynomial Coord B) :=
+  weightedTotalDegree slope F
+
+theorem slope_mul (hf : F≠0) (hg : G≠0) : topSlope (F*G)=topSlope F+topSlope G := by
+  let L := FractionRing (Polynomial k)
+  let φ := MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) L)
+  have he (T : Form k) : topSlope (φ T) = topSlope T := by
+    unfold topSlope weightedTotalDegree φ
+    rw [base_support]
+  rw [←he,map_mul,topSlope,weight_mul _ (base_ne hf) (base_ne hg)]
+  exact congrArg₂ Nat.add (he F) (he G)
+
+theorem joint_box : F ∈ frame k a w z q₀ L₀ ↔
+    F.totalDegree≤a ∧ Raw.index F≤w ∧ Clipped.endWeight F≤z ∧ topPair F≤q₀ ∧ topSlope F≤L₀ := by
+  rw [caps,DoubleCut.caps,Clipped.clipped_box,topPair,topSlope]
+  simp only [weightedTotalDegree,Finset.sup_le_iff,WeightCap]
+  tauto
+
+theorem index_caps (H : Form k) :
+    Clipped.endWeight H ≤ Raw.index H ∧ topPair H ≤ Raw.index H := by
+  constructor
+  · refine Finset.sup_le fun x hx => ?_
+    rw [Clipped.tag_eq]
+    have he : ord x≤Raw.index H := Finset.le_sup (f:=fun x : Shape => ord x) hx
+    rw [ord_eq] at he
+    omega
+  · refine Finset.sup_le fun x hx => ?_
+    rw [DoubleCut.tag_eq]
+    have he : ord x≤Raw.index H := Finset.le_sup (f:=fun x : Shape => ord x) hx
+    rw [ord_eq] at he
+    omega
+
+theorem slope_range (H : Form k) : H.totalDegree ≤ topSlope H ∧
+    topSlope H ≤ H.totalDegree+Raw.index H := by
+  constructor
+  · refine Finset.sup_le fun x hx => ?_
+    have he : Finsupp.weight slope x ≤ topSlope H := Finset.le_sup (f:=fun x : Shape => Finsupp.weight slope x) hx
+    rw [slope_eq] at he
+    change x.degree ≤ topSlope H
+    omega
+  · refine Finset.sup_le fun x hx => ?_
+    rw [slope_eq]
+    have he : ord x≤Raw.index H := Finset.le_sup (f:=fun x : Shape => ord x) hx
+    have ht : x.degree ≤ H.totalDegree := le_totalDegree hx
+    rw [ord_eq] at he
+    omega
+
+def multipleC (H : Form k) (a w z q₀ L₀ t₀ r₀ L₁ d n : ℕ) :=
+  (stock k (a-H.totalDegree) (w-Raw.index H) (z-t₀) (q₀-r₀) (L₀-L₁) d
+    (n-altitude d H)).map (LinearMap.mulLeft k H)
+
+instance multiple_finiteC : Module.Finite k (multipleC H a w z q₀ L₀ t₀ r₀ L₁ d n) := by
+  unfold multipleC
+  infer_instance
+
+theorem multiple_dimC (H : Form k) (a w z q₀ L₀ t₀ r₀ L₁ d n : ℕ) :
+    finrank k (multipleC H a w z q₀ L₀ t₀ r₀ L₁ d n) ≤
+      volume (a-H.totalDegree) (w-Raw.index H) (z-t₀) (q₀-r₀) (L₀-L₁) d (n-altitude d H) := by
+  rw [←stock_dim k]
+  exact Submodule.finrank_map_le ..
+
+theorem factor_physicalC (ht : Clipped.endWeight H = t₀ ∨ w-Raw.index H≤z-t₀) (hp : topPair H = r₀ ∨ w-Raw.index H≤q₀-r₀) (hsl : topSlope H = L₁ ∨ a-H.totalDegree+(w-Raw.index H)≤L₀-L₁) (hF : F ∈ stock k a w z q₀ L₀ d n) (hd : H ∣ F) :
+    F ∈ multipleC H a w z q₀ L₀ t₀ r₀ L₁ d n := by
+  by_cases h₀ : F = 0
+  · rw [h₀]
+    exact zero_mem _
+  obtain ⟨x,hx⟩ := support_nonempty.mpr h₀
+  have hn := (Nat.zero_le _).trans_lt (stock_mem.mp hF _ hx).2
+  obtain ⟨G,rfl⟩ := hd
+  obtain ⟨h₁,h₂⟩ := mul_ne_zero_iff.mp h₀
+  obtain ⟨hb,hh⟩ := (stock_iff hn).mp hF
+  rw [joint_box,totalDegree_mul_of_isDomain h₁ h₂,index_mul h₁ h₂,
+    Clipped.endWeight_eq,degreeOf_mul_eq h₁ h₂,←Clipped.endWeight_eq H,←Clipped.endWeight_eq G,pair_mul h₁ h₂,slope_mul h₁ h₂] at hb
+  rw [altitude_mul h₁ h₂] at hh
+  have ⟨hv,hq⟩ := index_caps G
+  have hs := (slope_range G).2
+  refine ⟨G,(stock_iff (by omega)).mpr ⟨joint_box.mpr ⟨by omega,by omega,by omega,by omega,by omega⟩,by omega⟩,rfl⟩
+
+
+variable {V : Submodule k (Labels k)}
+theorem layer_stopC (htop : Clipped.endWeight H = t₀ ∨ w-Raw.index H≤z-t₀) (hp₀ : topPair H = r₀ ∨ w-Raw.index H≤q₀-r₀) (hsl : topSlope H = L₁ ∨ a-H.totalDegree+(w-Raw.index H)≤L₀-L₁) (hv : V≤Banner.palette l (stock k a w z q₀ L₀ d n))
+    (hh : ∀ P ∈ Banner.layer V H l a w d n r,LC H ∣ P) :
+    finrank k (Banner.layer V H l a w d n r) ≤ (l+1)*volume (a-H.totalDegree)
+      (w-Raw.index H) (z-t₀) (q₀-r₀) (L₀-L₁) d (n-Raw.altitude d H) := by
+  have he : Banner.layer V H l a w d n r ≤ Banner.palette l (multipleC H a w z q₀ L₀ t₀ r₀ L₁ d n) := by
+    intro P hP
+    obtain ⟨hd,hf⟩ := mem_palette.mp (hv hP.1)
+    have ht := (Polynomial.C_dvd_iff_dvd_coeff H P).mp (hh P hP)
+    exact mem_palette.mpr ⟨hd,fun i => factor_physicalC htop hp₀ hsl (hf i) (ht i)⟩
+  refine (Submodule.finrank_mono (R:=k) (M:=Labels k) he).trans ?_
+  rw [palette_dim]
+  exact Nat.mul_le_mul_left _ (multiple_dimC ..)
+
+variable {E : Type} [Field E] [Algebra (Polynomial k) E] [IsFractionRing (Polynomial k) E]
+local notation "ν" => algebraMap (Polynomial k) E
+local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k) E)
+local notation "CE" => MvPolynomial.C (σ:=Coord) (R:=E)
+local notation "XE" => MvPolynomial.X (σ:=Coord) (R:=E)
+variable {M : Type} [AddCommGroup M] [Module E M] {ρ : Labels k → M}
+  {V : Submodule k (Labels k)} {bill : ℕ → ℕ}
+
+variable {cap : ℕ → Submodule E M} {fees bdr : ℕ → ℕ}
+
+theorem sieveC [Module.Finite k V] (hz : faithful H E ρ) (htop : Clipped.endWeight H = t₀ ∨ w-Raw.index H≤z-t₀) (hp₀ : topPair H = r₀ ∨ w-Raw.index H≤q₀-r₀) (hsl : topSlope H = L₁ ∨ a-H.totalDegree+(w-Raw.index H)≤L₀-L₁) (hv : V≤Banner.palette l (stock k a w z q₀ L₀ d n))
+    (h₀ : cap 0=⊥) (hc : Monotone cap)
+    (hf : ∀ t,Module.Finite E (cap t)) (hm : ∀ t≤w,finrank E (cap (t+1))=finrank E (cap t)+(l+1)*fees t)
+    (hV : ∀ P ∈ V,ρ P ∈ cap (w+1))
+    (hg : ∑ t ∈ range (w+1),fees t*bdr t ≤ c)
+    (hp : (l+1)*c+(l+1)*volume (a-H.totalDegree) (w-Raw.index H)
+      (z-t₀) (q₀-r₀) (L₀-L₁) d (n-Raw.altitude d H) < finrank k V) :
+    ∃ t≤w,∃ y ∈ fleet E ρ (Banner.layer V H l a w d n (bdr t)),y ∈ cap (t+1) ∧ y≠0 := by
+  by_contra! hx
+  have hr : ∀ t≤w,Disjoint (fleet E ρ (Banner.layer V H l a w d n (bdr t))) (cap (t+1)) :=
+    fun t ht => Submodule.disjoint_def.mpr (hx t ht)
+  have hs : ∀ P ∈ Banner.layer V H l a w d n (bdr w),LC H ∣ P :=
+    fun P hP => zero_factor hz (hx w le_rfl _ (enters hP) (hV P hP.1))
+  have hh : ∑ r ∈ range (bdr w),due w (fun t => (l+1)*fees t) bdr r ≤ (l+1)*c := by
+    apply (due_total ..).trans
+    simp_rw [Nat.mul_assoc]
+    rw [←mul_sum]
+    exact Nat.mul_le_mul_left _ hg
+  have hv' : V ≤ physically k l a w d n := hv.trans (palette_mono le_rfl stock_full)
+  have hb := layer_bill (V:=V) (H:=H) (l:=l) (a:=a) (w:=w) (d:=d) (n:=n)
+    (bill:=due w (fun t => (l+1)*fees t) bdr) (m:=bdr w) hz
+    (fun r _ => fleet_limit h₀ hc hf hm hV hr r)
+  rw [layer_start hv'] at hb
+  exact hp.not_ge (hb.trans (Nat.add_le_add hh (layer_stopC htop hp₀ hsl hv hs)))
+
+
+
+end Aster71.Bevel
+end
+end
+end
+
+section
+set_option autoImplicit false
+
+section BevelLedger
+set_option linter.unusedSectionVars false
+section
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Bevel
+open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z q₀ r₀ L : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+
+open Biv Banner
+variable {Y₀ : ℕ}
+
+theorem edge_area (hp : w≤2*p+1) (hz : w≤z) (a : ℕ) :
+    Hinge.pool a w z p = Contact.entries a w w := by
+  rw [wide_pool hp,wide_entries hz]
+
+theorem poles_full (ha : w≤a) (hp : w≤2*p+1) (hz : w≤z) :
+    DoubleCut.poles a w z p = poleBox a w := by
+  let D₀ := (Polynomial.X : Polynomial ℚ)
+  have hd : D₀.natDegree=1 := Polynomial.natDegree_X
+  have hd' : 0<D₀.natDegree := hd.symm ▸ Nat.zero_lt_one
+  have h₀ := DoubleCut.exact_rank hd' (show a≤a from le_rfl) le_rfl w z p
+  have h₁ := Banner.full_rank hd' ha (show a≤a from le_rfl) le_rfl
+  have he : DoubleCut.cell ℚ a w z p=box ℚ a w w := by
+    rw [DoubleCut.cell,edge_area hp hz];rfl
+  have hr : DoubleCut.poleImg D₀ a a w z p a=Banner.poleImage D₀ a a w a := by
+    rw [DoubleCut.poleImg,DoubleCut.shelf,he];rfl
+  rw [hr,DoubleCut.degree,DoubleCut.depth,DoubleCut.count,edge_area hp hz,hd] at h₀
+  rw [degBox,derBox,sizeBox,hd] at h₁
+  omega
+
+inductive Model (a w z p : ℕ) : Prop
+  | plain (ha : w≤a) (hp : w≤2*p+1) (hz : w≤z)
+  | cropped (hp : w≤2*p+1) (hf : Clipped.Fits a w z)
+  | both (hp : 2*p≤w) (hk : (3*z≤w ∧ z+2≤p ∧ 2*w≤5*p+4)) (hw : w≤2*p+z) (hf : Clipped.Fits a w z)
+
+def baseCount (a w z p : ℕ) :=
+  if w≤2*p+1 then
+    if w≤z then massFast a w else Clipped.massC a w z
+  else DoubleCut.fastCount a w z p
+
+theorem baseCount_eq (h : Model a w z p) : baseCount a w z p = DoubleCut.count a w z p := by
+  unfold baseCount
+  cases h with
+  | plain ha hp hz =>
+    rw [if_pos hp,if_pos hz]
+    rw [DoubleCut.count,edge_area hp hz,←mass_fast ha];rfl
+  | cropped hp hf =>
+    have := hf.deep
+    rw [if_pos hp,if_neg (by omega : ¬w≤z),←hf.massC,←DoubleCut.core_count,
+      DoubleCut.count,DoubleCut.count,Hinge.pool_full,wide_pool hp]
+  | both hp hk hw hf =>
+    by_cases he : w≤2*p+1
+    · have : p=w/2 := by omega
+      subst p
+      have := hf.deep
+      rw [if_pos he,if_neg (by omega : ¬w≤z),DoubleCut.core_count,hf.massC]
+    rw [if_neg he,DoubleCut.fastCount_eq hp hk hw hf]
+
+def baseDegree (a w z p : ℕ) :=
+  if w≤2*p+1 then
+    if w≤z then degFast a w else Clipped.fullC a w z
+  else DoubleCut.fastDegree a w z p
+
+theorem baseDegree_eq (h : Model a w z p) : baseDegree a w z p = DoubleCut.degree a w z p := by
+  unfold baseDegree
+  cases h with
+  | plain ha hp hz =>
+    rw [if_pos hp,if_pos hz]
+    rw [DoubleCut.degree,edge_area hp hz,←deg_fast ha];rfl
+  | cropped hp hf =>
+    have := hf.deep
+    rw [if_pos hp,if_neg (by omega : ¬w≤z),←hf.fullC,←DoubleCut.core_degree,
+      DoubleCut.degree,DoubleCut.degree,Hinge.pool_full,wide_pool hp]
+  | both hp hk hw hf =>
+    by_cases he : w≤2*p+1
+    · have : p=w/2 := by omega
+      subst p
+      have := hf.deep
+      rw [if_pos he,if_neg (by omega : ¬w≤z),DoubleCut.core_degree,hf.fullC]
+    rw [if_neg he,DoubleCut.fastDegree_eq hp hk hw hf]
+
+def baseDepth (a w z p : ℕ) :=
+  if w≤2*p+1 then
+    if w≤z then derFast a w else Clipped.partC a w z
+  else DoubleCut.fastDepth a w z p
+
+theorem baseDepth_eq (h : Model a w z p) : baseDepth a w z p = DoubleCut.depth a w z p := by
+  unfold baseDepth
+  cases h with
+  | plain ha hp hz =>
+    rw [if_pos hp,if_pos hz]
+    rw [DoubleCut.depth,edge_area hp hz,←der_fast ha];rfl
+  | cropped hp hf =>
+    have := hf.deep
+    rw [if_pos hp,if_neg (by omega : ¬w≤z),←hf.partC,←DoubleCut.core_depth,
+      DoubleCut.depth,DoubleCut.depth,Hinge.pool_full,wide_pool hp]
+  | both hp hk hw hf =>
+    by_cases he : w≤2*p+1
+    · have : p=w/2 := by omega
+      subst p
+      have := hf.deep
+      rw [if_pos he,if_neg (by omega : ¬w≤z),DoubleCut.core_depth,hf.partC]
+    rw [if_neg he,DoubleCut.fastDepth_eq hp hk hw hf]
+
+def basePoles (a w z p : ℕ) :=
+  if w≤2*p+1 then
+    if w≤z then poleFast a w else Clipped.extraC a w z
+  else DoubleCut.fastPoles a w z p
+
+theorem basePoles_eq (h : Model a w z p) : basePoles a w z p = DoubleCut.poles a w z p := by
+  unfold basePoles
+  cases h with
+  | plain ha hp hz =>
+    rw [if_pos hp,if_pos hz]
+    rw [poles_full ha hp hz,pole_fast ha]
+  | cropped hp hf =>
+    have := hf.deep
+    rw [if_pos hp,if_neg (by omega : ¬w≤z),←hf.extraC,←DoubleCut.core_poles hf,
+      DoubleCut.poles,DoubleCut.poles,Hinge.pool_full,wide_pool hp]
+  | both hp hk hw hf =>
+    by_cases he : w≤2*p+1
+    · have : p=w/2 := by omega
+      subst p
+      have := hf.deep
+      rw [if_pos he,if_neg (by omega : ¬w≤z),DoubleCut.core_poles hf,hf.extraC]
+    rw [if_neg he,DoubleCut.fastPoles_eq hp hk hw hf]
+
+
+end Aster71.Bevel
+end
+end
+end BevelLedger
+
+section BevelActual
+set_option linter.unusedSectionVars false
+section
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Bevel
+open Aster71.Contact Koala73.Geometry.Halyard71 MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Layers Raw Census
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+
+variable {k : Type} [Field k] {a b c d e f h i j l m n p q r s t u v w z q₀ r₀ L : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+
+variable {Y₀ : ℕ}
+
+theorem tiles_eq (a w z p L : ℕ) :
+    tiles a w z p L = tiles a w z p (a+w-(a+w-L)) := by
+  ext x
+  rw [tile,tile,ord_eq]
+  omega
+
+theorem first_eq (x : Shape) : x.degree-(x 1+x 2+x 3) = x 0 := by
+  rw [deg_eq]
+  omega
+
+def valueCount (a w z p L : ℕ) :=
+  baseCount a w z p - fastRows a w (a+w-L) 1 0 0 0
+
+theorem valueCount_eq (hf : Fit a w z p (a+w-L)) (hm : Model a w z p) :
+    valueCount a w z p L = count a w z p L := by
+  have he := loss_eq hf (item 1 0 0 0)
+  simp only [item,zero_mul,zero_add,one_mul,add_zero,first_eq,sum_const,smul_eq_mul,mul_one] at he
+  rw [valueCount,baseCount_eq hm,fastRows_eq hf.tall hf.narrow,DoubleCut.count,count,tiles_eq a w z p L]
+  conv at he =>
+    rhs
+    arg 2
+    change sumRows a w (a+w-L) (item 1 0 0 0)
+  omega
+
+def valueDegree (a w z p L : ℕ) :=
+  baseDegree a w z p - fastRows a w (a+w-L) 0 1 0 0
+
+theorem valueDegree_eq (hf : Fit a w z p (a+w-L)) (hm : Model a w z p) :
+    valueDegree a w z p L = degree a w z p L := by
+  have he := loss_eq hf (item 0 1 0 0)
+  simp only [item,zero_mul,zero_add,one_mul,add_zero,first_eq,sum_const,smul_eq_mul,mul_one] at he
+  rw [valueDegree,baseDegree_eq hm,fastRows_eq hf.tall hf.narrow,DoubleCut.degree,degree,tiles_eq a w z p L]
+  conv at he =>
+    rhs
+    arg 2
+    change sumRows a w (a+w-L) (item 0 1 0 0)
+  omega
+
+def valueDepth (a w z p L : ℕ) :=
+  baseDepth a w z p - fastRows a w (a+w-L) 0 0 1 0
+
+theorem valueDepth_eq (hf : Fit a w z p (a+w-L)) (hm : Model a w z p) :
+    valueDepth a w z p L = depth a w z p L := by
+  have he := loss_eq hf (item 0 0 1 0)
+  simp only [item,zero_mul,zero_add,one_mul,add_zero,first_eq,sum_const,smul_eq_mul,mul_one] at he
+  rw [valueDepth,baseDepth_eq hm,fastRows_eq hf.tall hf.narrow,DoubleCut.depth,depth,tiles_eq a w z p L]
+  conv at he =>
+    rhs
+    arg 2
+    change sumRows a w (a+w-L) (item 0 0 1 0)
+  omega
+
+def valuePoles (a w z p L : ℕ) :=
+  basePoles a w z p - fastRows a w (a+w-L) 0 0 0 1
+
+theorem valuePoles_eq (hf : Fit a w z p (a+w-L)) (hm : Model a w z p) :
+    valuePoles a w z p L = poles a w z p L := by
+  have he := loss_eq hf (item 0 0 0 1)
+  simp only [item,zero_mul,zero_add,one_mul,add_zero,first_eq,sum_const,smul_eq_mul,mul_one] at he
+  rw [valuePoles,basePoles_eq hm,fastRows_eq hf.tall hf.narrow,DoubleCut.poles,poles,tiles_eq a w z p L]
+  conv at he =>
+    rhs
+    arg 2
+    change sumRows a w (a+w-L) (item 0 0 0 1)
+  omega
+
+
+end Aster71.Bevel
+end
+end
+end BevelActual
+end

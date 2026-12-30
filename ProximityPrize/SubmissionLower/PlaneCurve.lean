@@ -1,9 +1,435 @@
-import ProximityPrize.SubmissionLower.SurfacePersist
-import ProximityPrize.SubmissionLower.SurfaceCurve
-import ProximityPrize.SubmissionLower.PlaneIdeal
-set_option linter.all false
+import ProximityPrize.SubmissionLower.Arc018
+import ProximityPrize.SubmissionLower.SurfaceReduced
 set_option Elab.async false
+set_option linter.all false
+
+section
+set_option linter.unusedSectionVars false
+
+/- AsterScalarRank71 -/
+section
+/-! The scalar coefficient bound at arbitrary dimension, assuming the
+physical equations, plus the singular determinant, cut out a component. -/
+set_option maxHeartbeats 900000
+set_option maxRecDepth 14000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71
+open Polynomial Finset Koala73.Geometry Koala73.Protocol
+open scoped Classical Pointwise
+
+variable {E F : Type} [Field E] [Field F]
+   {n m i j : ℕ}
+
+variable {k H : Type} [Field k] [Field H] [Algebra (Polynomial k) E]
+  [IsFractionRing (Polynomial k) E] [Algebra (Polynomial F) H]
+  [IsFractionRing (Polynomial F) H] {d : Derivation ℤ E E} {δ : Derivation ℤ H H} {v : F}
+local notation "ν" => algebraMap (Polynomial k) E
+local notation "κ" => algebraMap (Polynomial F) H
+
+variable {P Q : Polynomial F} {δ₀ : Derivation ℤ F F}
+
+local notation "Coord" => Fin 4
+variable {N g : ℕ} {φ : MvPolynomial Coord E →+* F} {ψ : MvPolynomial Coord E →+* H}
+  {M : Motion E Coord} {f : Family} {b : f.Basis} {ι : K →+* E} {u : E} {s y t : ℕ}
+
+variable {A B : Polynomial H} {χ : K →+* H} {z w : H}
+
+variable {r : Rate} {W : Coord → ℕ} {l : ℕ}
+
+variable {D G : Ideal (MvPolynomial Coord E)} {R S : MvPolynomial Coord E}
+  {κ₀ : K →+* k} {a e : ℚ}
+
+variable [Algebra k F] [Infinite E]
+
+theorem Reconstruction.plane_rank
+    (g : Reconstruction φ b ι (ν Polynomial.X) (planeMotion d R) d n r.x)
+    (hc : ∀ c : k,baseMap φ (lifted E c) = algebraMap k F c)
+    (hi : ι = (lifted E).comp κ₀) (hd : NaturalDeriv k d)
+    (hf : ∀ i,nodeAt ι (ν Polynomial.X) i ≠ 0)
+    (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
+    (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
+    (hW : (planeMotion d R).Small W s) (hw : ∀ j,j ≠ 0 → 1 ≤ W j) (hs : 0 < s)
+    (hz : φ (MvPolynomial.X 3) = 0)
+    (hR : R ∈ RingHom.ker φ) (hR' : ShortEq k R)
+    (hcut : ChartBound k (RingHom.ker φ)
+      ((planeMotion d R).check d b ι (ν Polynomial.X) n r.x) m)
+    (hm : dim (RingHom.ker φ) = m+1)
+    (he : (MvPolynomial.affineHilbertPolynomial (RingHom.ker φ)).leadingCoeff < e)
+    (ha : e*2^(m+1)*((51000*s:ℕ):ℚ)^m ≤ ((m+1:ℕ):ℚ)*a) :
+    Cap (coeffRank k g.A g.B) (m+1) a := by
+  let H := FractionRing (Polynomial F)
+  letI := (freshMap k E F H).toAlgebra
+  have h : Fresh k F E H := fun p => freshMap_apply p
+  obtain ⟨δ,hδ⟩ := natural_exists F H
+  let θ := planePoint E H g.num g.den
+  have hp : 0 < n := by omega
+  have hι (a : K) : d (ι a) = 0 := by rw [hi,RingHom.comp_apply,hd.constant]
+  have ho := g.plane_old hd hc hι hf hp hr.bounds.2.2.1 hz
+  have hker := ho.specialize h
+  have hgen : ∀ S ∈ RingHom.ker φ,ShortEq k S → S ∈ RingHom.ker θ.toRingHom :=
+    fun _ => ho.extend h hchar
+  have hsep : φ (MvPolynomial.pderiv 2 R) ≠ 0 := by
+    have h0 : φ (MvPolynomial.pderiv 2 R * MvPolynomial.pderiv 2 R) ≠ 0 := g.orbit.denom
+    rw [map_mul] at h0
+    exact left_ne_zero_of_mul h0
+  have hor := ho.orbit h hd hδ (hgen _ hR hR') hsep
+  have hθ : θ (MvPolynomial.X (planeMotion d R).value) =
+      algebraMap (Polynomial F) H g.num / algebraMap (Polynomial F) H g.den := by
+    change planePoint E H _ _ (MvPolynomial.X 0) = _
+    rw [planePoint_var,ite_eq_right (by decide : (0:Fin 4) ≠ 3)]
+    change newJet H g.num g.den 0 = _
+    rw [newJet,rawJet,pow_one]
+  have hQ : algebraMap (Polynomial F) H g.den ≠ 0 :=
+    (map_ne_zero_iff _ (IsFractionRing.injective ..)).mpr fun h' =>
+      g.unit hf hp (by rw [h',eval_zero])
+  have hg := g.continued h hc hi hd hδ hf hp
+    (fun i hi' => hchar i (by omega)) hor hker hθ
+  refine g.rank h hc hi hQ hθ hg hr rfl hn hW hw hs ?_ hm he ha
+  apply prime_antichain (RingHom.ker_isPrime _) hker (by omega)
+  rw [hm]
+  exact hcut _ (RingHom.ker_isPrime _) hker hgen (hg.singular g.upper (by omega))
+
+end Aster71
+end
+end
+end
+
+section
+set_option linter.unusedSectionVars false
+
+section
+set_option maxHeartbeats 1000000
+set_option maxRecDepth 16000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71
+open MvPolynomial Finset Koala73.Geometry Koala73.Protocol
+open scoped Classical
+
+local notation "Coord" => Fin 4
+variable {E : Type} [Field E] {d : Derivation ℤ E E}
+  {n b s v l w p : ℕ} {Q : MvPolynomial Coord E} {x : Coord → E} {i : Coord}
+  {f : Family} {ι : K →+* E} {u : E} {j : K → Coord → E}
+  {T S : Finset K} {B : Box Coord} {r : Rate} {basis : f.Basis}
+  {P : Ideal (MvPolynomial Coord E)}
+
+variable {F : Type} [Field F] {φ : MvPolynomial Coord E →+* F} {c : ℚ} {m : ℕ}
+
+structure PlaneStable (P : Ideal (MvPolynomial Coord E)) (S : Finset K)
+    (basis : f.Basis) (ι : K →+* E) (u : E) (d : Derivation ℤ E E)
+    (j : K → Coord → E) (n : ℕ) (r : Rate) (B : Box Coord) (l s v : ℕ)
+    (Q : MvPolynomial Coord E) (p₀ : ℕ) : Prop where
+  heavy : Heavy B P S j s v l ((r.c+1:ℚ)/l) p₀
+  jets : JetData f ι u d j S 2 n
+  top : MvPolynomial.X 3 ∈ P
+  law : Q ∈ P
+  sep : pderiv 2 Q ∉ P
+  regular : ∀ z ∈ S, (planeMotion d Q).Regular d (j z)
+  speed₁ : (planeMotion d Q).Small B.S s
+  speed₂ : (planeMotion d Q).Small B.T v
+  tangent : Tangent ((planeMotion d Q).differential d) P
+  singular : (planeMotion d Q).check d basis ι u n r.x ∈ P
+
+variable {p₀ : ℕ}
+theorem PlaneStable.reconstruct (h : PlaneStable P T basis ι u d j n r B l s v Q p₀)
+    (hr : r.Valid basis.d) (hn : 2*r.x ≤ n) (hl : l ≤ r.c) (ht : l ≤ p₀) :
+    ∃ (F : Type) (_ : Field F) (φ : MvPolynomial Coord E →+* F), P = RingHom.ker φ ∧
+      Nonempty (Reconstruction φ basis ι u (planeMotion d Q) d n r.x) := by
+  obtain ⟨F,inst,φ,rfl,hh⟩ := fraction_point P h.heavy.prime
+  have hD : φ (planeMotion d Q).D ≠ 0 := by
+    have h₀ : φ (pderiv 2 Q) ≠ 0 := h.sep
+    simpa only [planeMotion,Implicit.motion,map_mul,mul_ne_zero_iff,and_self] using h₀
+  obtain ⟨δ,hδ⟩ := Orbit.exists_orbit hh h.tangent hD (by rw [plane_rate,map_mul])
+  have hl' := h.heavy.scale
+  have h₁ : 1 ≤ (r.c+1:ℚ)/l := by
+    rw [le_div_iff₀ (by positivity),one_mul]
+    exact_mod_cast (show l ≤ r.c+1 by omega)
+  have h₂ : 1 ≤ (p₀:ℚ)/l := by rw [le_div_iff₀ (by positivity),one_mul];exact_mod_cast ht
+  have hm := h.heavy.moving (one_le_mul_of_one_le_of_one_le h₁ h₂) h.jets.values
+  obtain ⟨hd,hx,_⟩ := hr.bounds
+  obtain ⟨y,hy,hy',q,hq,hq'⟩ := hδ.pair (b:=basis) h.jets.constant h.jets.unit
+    h.jets.char h.jets.fresh hm (by omega : basis.d < r.x) hn (RingHom.mem_ker.mp h.singular)
+  exact ⟨F,inst,φ,rfl,⟨⟨δ,hδ,hm,hh,y,hy,hy',q,hq,hq'⟩⟩⟩
+
+end Aster71
+end
+end
+
+section
+set_option maxHeartbeats 900000
+set_option maxRecDepth 14000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71
+open Polynomial Finset Koala73.Geometry Koala73.Protocol
+open scoped Classical Pointwise
+
+variable {E F : Type} [Field E] [Field F]
+   {n m i j : ℕ}
+
+variable {k H : Type} [Field k] [Field H] [Algebra (Polynomial k) E]
+  [IsFractionRing (Polynomial k) E] [Algebra (Polynomial F) H]
+  [IsFractionRing (Polynomial F) H] {d : Derivation ℤ E E} {δ : Derivation ℤ H H} {v : F}
+local notation "ν" => algebraMap (Polynomial k) E
+local notation "κ" => algebraMap (Polynomial F) H
+
+variable {P Q : Polynomial F} {δ₀ : Derivation ℤ F F}
+
+local notation "Coord" => Fin 4
+variable {N g : ℕ} {φ : MvPolynomial Coord E →+* F} {ψ : MvPolynomial Coord E →+* H}
+  {M : Motion E Coord} {f : Family} {b : f.Basis} {ι : K →+* E} {u : E} {s y t : ℕ}
+
+variable {A B : Polynomial H} {χ : K →+* H} {z w : H}
+
+variable {r : Rate} {W : Coord → ℕ} {l : ℕ}
+
+variable {D G : Ideal (MvPolynomial Coord E)} {R S : MvPolynomial Coord E}
+  {κ₀ : K →+* k} {a e : ℚ}
+
+variable {T : Finset K} {j₀ : K → Coord → E} {B₀ : Box Coord} {v₀ : ℕ}
+  [Infinite E]
+
+variable {p₀ : ℕ}
+theorem PlaneStable.closed (h : PlaneStable D T b ι (ν Polynomial.X) d j₀ n r B₀ l s v₀ R p₀)
+    (ht : 49584 ≤ p₀) (hι : ι = (lifted E).comp κ₀) (hd : NaturalDeriv k d)
+    (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
+    (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
+    (hv : 0 < v₀) (hl : l ≤ 49584) (h3 : 3 ∣ l) (hi : B₀.T = Fin.val)
+    (ha : ∀ i,l*v₀*B₀.S i ≤ B₀.a) (hb : l*v₀ ≤ B₀.b)
+    (hR : ShortEq k R)
+    (hcut : ChartBound k D ((planeMotion d R).check d b ι (ν Polynomial.X) n r.x) 1) :
+    False := by
+  have hc := hr.bounds.2.2.2.1
+  obtain ⟨F,inst,φ,rfl,⟨g⟩⟩ := h.reconstruct hr (by omega) (by omega) (by omega)
+  letI := ((baseMap φ).comp (lifted E : k →+* E)).toAlgebra
+  have hbase : ∀ c : k,baseMap φ (lifted E c) = algebraMap k F c := fun _ => rfl
+  have hs : ∀ z ∈ T,Sees φ (planeMotion d R) g.deriv (j₀ z) := by
+    intro z hz A hA _ he
+    apply point_le
+    intro i
+    by_cases hi : i = 3
+    · subst i
+      have hx : j₀ z 3 = 0 := by
+        simpa using (show MvPolynomial.aeval (j₀ z) (MvPolynomial.X 3) = (0:E) from
+          h.heavy.sites z hz _ h.top)
+      rw [offset,hx,map_zero,sub_zero]
+      exact hA h.top
+    exact he i (g.orbit.plane_lower i (by omega))
+  have hg := g.covered (lifted E) hbase h.jets rfl h.regular hs h.heavy.sites
+    hr.bounds.2.2.1 (by omega)
+  let L := (MvPolynomial.affineHilbertPolynomial (RingHom.ker φ)).leadingCoeff
+  have hp : 0 < L := MvPolynomial.leadingCoeff_affineHilbertPolynomial_pos h.heavy.prime.ne_top
+  have hu : Cap (coeffRank k g.A g.B) 2 (204000*v₀*L) := by
+    refine g.plane_rank hbase hι hd h.jets.fresh hchar hr hn hn' h.speed₂
+      (fun i hi' => by rw [hi];omega) hv h.top h.law hR hcut h.heavy.dim_eq
+      (e:=2*L) (by change L<2*L;linarith) ?_
+    push_cast
+    apply le_of_eq
+    ring
+  have he (z : K) (hz : z ∈ T) : ∃ t,ReducedBy (RingHom.ker φ) (j₀ z) 2 t := by
+    apply regular_two h.heavy.prime h.heavy.dim_eq (h.heavy.sites z hz) h.top
+    simp
+  have hm := hg.mass h.heavy.prime h.heavy.dim_eq (by decide) he hu
+    (b:=30000000*v₀*L) (by
+      norm_num [Nat.factorial]
+      linarith only [show 0 < (v₀:ℚ)*L by positivity])
+  apply h.heavy.excess
+  refine cap_mono hm (fun _ => le_rfl) ?_
+  have hl' := h.heavy.scale
+  obtain ⟨q,hq⟩ := h3
+  have hq' : 0 < q := by omega
+  apply scale_price _ _ _ q _ _ _ hc ht hl' hq hv hp
+  apply Box.grow_coeff (by positivity) _ _ h.heavy.dim_eq
+  · exact fun i => (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by omega : q ≤ l))).trans (ha i)
+  · intro i
+    rw [hi,mul_comm (q*v₀)]
+    refine (Nat.mul_le_mul_right _ (show i.val ≤ 3 by omega)).trans ?_
+    rwa [←mul_assoc,←hq]
+
+end Aster71
+end
+
+end
+end
+
+section
 set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option maxHeartbeats 900000
+set_option maxRecDepth 14000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Aster71.Plane
+open MvPolynomial Finset Koala73.Geometry Koala73.Protocol
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+variable {E : Type} [Field E] {P : Ideal (MvPolynomial Coord E)}
+  {F Q : MvPolynomial Coord E} {i : Coord} {d : Derivation ℤ E E}
+
+theorem divisible [Infinite E] (hp : P.IsPrime) (hd : dim P = 2)
+    (hx : MvPolynomial.X 3 ∈ P) (hq : Prime Q) (hQ : Q ∈ P) (ha : active Q 2)
+    (hf : F ∈ P) (h : active F 2) : F ∈ Ideal.span {Q} := by
+  have hdim := Projection.base_dim hp hd hx (by rw [pderiv_X_self];exact hp.one_notMem)
+  have hp' : (Projection.base P).IsPrime := Ideal.comap_isPrime _ _
+  obtain ⟨g,_,hg⟩ := Projection.prime_surface hp' hdim
+  have hmem : Projection.lower E g ∈ P := by
+    change g ∈ Projection.base P
+    rw [hg]
+    exact Ideal.mem_span_singleton_self _
+  have hdvd (R : MvPolynomial Coord E) (hR : R ∈ P) (hr : active R 2) :
+      Projection.lower E g ∣ R := by
+    have h' : Projection.sectionAt 0 R ∈ Projection.base P := by
+      change Projection.lower E (Projection.sectionAt 0 R) ∈ P
+      rwa [Projection.back hr]
+    rw [hg,Ideal.mem_span_singleton] at h'
+    simpa only [Projection.back hr] using map_dvd (Projection.lower E) h'
+  obtain ⟨r,he⟩ := hdvd Q hQ ha
+  have hr := (hq.irreducible.isUnit_or_isUnit he).resolve_left
+    (fun hu => hp.ne_top (P.eq_top_of_isUnit_mem hmem hu))
+  apply Ideal.mem_span_singleton.mpr
+  refine dvd_trans ?_ (hdvd F hf h)
+  rw [he]
+  obtain ⟨v,hv⟩ := (show r ∣ 1 from hr.dvd)
+  exact ⟨v,by rw [mul_assoc,←hv,mul_one]⟩
+
+theorem tangent [Infinite E] (hp : P.IsPrime) (hd : dim P = 2)
+    (hx : MvPolynomial.X 3 ∈ P) (hq : Prime Q) (hQ : Q ∈ P) (ha : active Q 2) :
+    Tangent ((planeMotion d Q).differential d) P := by
+  intro G hG
+  obtain ⟨n,q,hq₂,he⟩ := Trace.clear_top (A:=1) (Z₀:=0) (by simp [active]) (by simp [active]) G
+  have ht (I : Ideal (MvPolynomial Coord E)) (hI : MvPolynomial.X 3 ∈ I) : q-G ∈ I := by
+    apply Ideal.Quotient.eq.mp
+    simpa using he I (by simpa using hI)
+  have hm := divisible hp hd hx hq hQ ha (show q ∈ P from by
+    simpa using P.add_mem (ht P hx) hG) hq₂
+  let D := (planeMotion d Q).differential d
+  have hf : D Q ∈ Ideal.span {Q} := by unfold D;rw [plane_fixed];exact Ideal.zero_mem _
+  have hx' : D (MvPolynomial.X 3) ∈ Ideal.span {MvPolynomial.X 3} := by
+    simp [D,planeMotion,Motion.differential,dr_X,Implicit.motion,Implicit.W,after]
+  have h₁ : D q ∈ P :=
+    (Ideal.span_singleton_le_iff_mem _).mpr hQ (Tangent.principal hf _ hm)
+  have h₂ : D (q-G) ∈ P := (Ideal.span_singleton_le_iff_mem _).mpr hx
+    (Tangent.principal hx' _ (ht _ (Ideal.mem_span_singleton_self _)))
+  rw [map_sub] at h₂
+  simpa using P.sub_mem h₁ h₂
+
+theorem short_top (k : Type) [Field k] [Algebra (Polynomial k) E]
+    [IsFractionRing (Polynomial k) E] : ShortEq k (MvPolynomial.X 3 : MvPolynomial Coord E) := by
+  have h : PolyBox k 0 (1 : MvPolynomial Coord E) := by
+    intro i
+    rw [coeff_one]
+    split
+    · exact ⟨1,by simp,by simp⟩
+    · exact ⟨0,by simp,by simp⟩
+  have hx := h.var 3
+  rw [mul_one] at hx
+  exact hx.short (by decide) (by simp)
+
+end Aster71.Plane
+end
+end
+
+section
+set_option autoImplicit false
+
+set_option maxHeartbeats 900000
+noncomputable section
+namespace Aster71.Trace
+open MvPolynomial Finset Koala73.Geometry Koala73.Protocol
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+variable {E : Type} [Field E] {P I : Ideal (MvPolynomial Coord E)}
+  {R H : MvPolynomial Coord E} {s v l r : ℕ}
+  {D : Derivation ℤ (MvPolynomial Coord E) (MvPolynomial Coord E)}
+  {B : Box Coord} {j : K → Coord → E} {T : Finset K}
+
+/-- With a linear vertical equation the projection degree controls the
+whole surface degree. One interval suffices for all the relevant curves. -/
+theorem debit_window {a b : ℚ} {m : ℕ}
+    (ha : 0 < a) (ha' : a ≤ 251) (hm : a ≤ 1*m) (hb : 40000 ≤ b)
+    (hv : 25 ≤ v) (hr : 75000 ≤ r) (hx : b ≤ 120000*a) :
+    ∃ n c k j : ℕ, 2*n ≤ k*v ∧ k+j ≤ r ∧ j ≤ 37000 ∧ c ≤ m ∧ c ≤ n/4 ∧
+      (n:ℚ)*a < j*b ∧ ((n:ℚ)*b+1 < c*(n:ℚ)^2/3 ∨
+        c ≤ n/100 ∧ (n:ℚ)*b+1 < 99*c*(n:ℚ)^2/200) := by
+  refine ⟨400000,min m 4000,32000,2600,by omega,by omega,by decide,
+    min_le_left _ _,by omega,?_,?_⟩
+  · push_cast; linarith
+  right
+  refine ⟨by omega,?_⟩
+  rcases le_total m 4000 with h|h
+  · rw [min_eq_left h]; push_cast; linarith
+  rw [min_eq_right h]; push_cast; linarith
+
+theorem debit_wide [CharP E 2130706433] [Infinite E] (h : Trace B P T j l s v r)
+    (hc : Controlled B D T j s v) (hi : I.IsPrime) (hd : dim I = 2)
+    (hip : I ≤ P) (ht : Tangent D I) (hr : Prime R) (hm : R ∈ I)
+    (hr' : pderiv 3 R ≠ 0) (h₀ : R.totalDegree ≤ 1)
+    (hh : H ∈ I) (hh' : pderiv 3 H ∉ I)
+    (ha : affineDegree I ≤ 251)
+    (hz : 40000 ≤ affineDegree P) (hv : 25 ≤ v) (hfee : 75000 ≤ r)
+    (hx : affineDegree P ≤ 120000*affineDegree I)
+    (hs : v ≤ s) : Tangent D P := by
+  have he := Projection.base_dim hi hd hh hh'
+  have hb : (Projection.base I).IsPrime := Ideal.comap_isPrime _ _
+  obtain ⟨p,hp,hp'⟩ := Projection.prime_surface hb he
+  have hp₀ : Projection.lower E p ∈ I := by
+    change p ∈ Projection.base I
+    rw [hp'];exact Ideal.mem_span_singleton_self _
+  have hp₁ : Projection.lower E p ≠ 0 :=
+    (map_ne_zero_iff _ (rename_injective Fin.castSucc (Fin.castSucc_injective 3))).mpr hp.ne_zero
+  have hbound : affineDegree I ≤ 1*p.totalDegree := by
+    apply (sweep_joint_degree hd hr hm (Projection.independent hp₁ (Projection.lower_degree3 _) hr') hp₀).trans
+    exact mul_le_mul (by exact_mod_cast h₀) (Nat.cast_le.mpr (totalDegree_rename_le _ _))
+      (by positivity) (by norm_num)
+  obtain ⟨n,c,k,j₁,hn,hkj,hj,hm',hn',ht',hspace⟩ :=
+    debit_window (affineDegree_pos hi.ne_top) ha hbound hz hv hfee hx
+  have hne : T.Nonempty := by
+    by_contra hh
+    rw [not_nonempty_iff_eq_empty] at hh
+    apply h.excess
+    exact load_unit h.dim_eq (by rw [hh,card_empty,Nat.cast_zero]; positivity)
+  obtain ⟨z,hz⟩ := hne
+  have hsmall := curve_section_bound h.prime h.dim_eq (h.sites z hz) n
+  have hlarge : (n:ℚ)*affineDegree P+1 <
+      (affineHilbertFunction (Ideal.span {p}) n:ℚ) := by
+    rcases hspace with h₀|⟨hd₀,h₀⟩
+    · exact h₀.trans_le (section_min hp.ne_zero (Nat.cast_le.mpr hm') hn')
+    exact h₀.trans_le (section_tight hp.ne_zero (Nat.cast_le.mpr hm') hd₀)
+  rw [affineDegree,show (affineHilbertPolynomial P).natDegree = 1 from h.dim_eq] at hlarge
+  norm_num [Nat.factorial] at hlarge
+  rw [←hp'] at hlarge
+  have hrank := ((Nat.cast_le.mpr (Projection.base_bound P n) :
+      (affineHilbertFunction (Projection.base P) n:ℚ) ≤ affineHilbertFunction P n).trans
+      hsmall).trans_lt hlarge
+  have hsub : Projection.base I ≤ Projection.base P := fun _ hg => hip hg
+  obtain ⟨g,hg,hg',hdg⟩ := shrink_section hsub (Nat.cast_lt.mp hrank)
+  let L := Projection.lower E g
+  have hdg' : L.totalDegree ≤ n := (totalDegree_rename_le _ _).trans hdg
+  have hcost : Tariff B s v L k := by
+    have hk : 2*n ≤ k*s := hn.trans (Nat.mul_le_mul_left k hs)
+    have hk' : 2*n ≤ k*v := hn
+    constructor
+    · rw [h.speeds.first]
+      exact WeightCap.of_total (by omega)
+    rw [h.speeds.second]
+    have hcap : WeightCap (fun i : Fin 3 => i.val) (g.totalDegree*2) g :=
+      weight_ordinary (k:=2) (fun i : Fin 3 => show i.val ≤ 2 by omega) g
+    apply (hcap.mono (show g.totalDegree*2 ≤ k*v by omega)).substitute (Projection.lower E).toRingHom
+    · intro x
+      change WeightCap Fin.val 0 (rename Fin.castSucc (C (σ:=Fin 3) x))
+      rw [rename_C];exact WeightCap.const _
+    intro i
+    change WeightCap Fin.val i.val (rename Fin.castSucc (MvPolynomial.X (R:=E) i))
+    rw [rename_X];exact WeightCap.var _
+  have hc' : Still D P j₁ L := h.still hcost (t:=1) (by decide) (by omega)
+    (fun z hz => thick_one.mpr (h.sites z hz L hg)) hc.samples hc.deriv
+  apply trace_tangent hi hd hip h.prime h.dim_eq ht (show L ∉ I from hg') hc' (by omega)
+  exact lt_of_le_of_lt (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hdg')
+    (affineDegree_pos hi.ne_top).le) ht'
+
+end Aster71.Trace
+end
 
 section PlaneCurve
 set_option maxHeartbeats 900000
@@ -175,13 +601,59 @@ variable {U V : MvPolynomial Coord E}
 variable {L : MvPolynomial Coord E}
 
 
+theorem Trace.debit_long [CharP E 2130706433] (h : Trace B₀ D T j₀ l s v₀ 78000)
+    {i : Coord} (hjet : JetData f ι u d j₀ T i n) (h₀ : M.value = 0)
+    (hreg : ∀ z ∈ T, M.Regular d (j₀ z))
+    (h₁ : M.Small B₀.S s) (h₂ : M.Small B₀.T v₀)
+    (hr : r.Valid b.d) (hn : 2*r.x ≤ n) (hmax : r.surface ≤ 75199)
+    (hs : v₀ ≤ s) (hv : 25 ≤ v₀) (hs' : s ≤ 438) (hl : l ≤ 49584)
+    (hp : G.IsPrime) (hd : dim G = 2) (hgd : affineDegree G ≤ 251) (hle : G ≤ D)
+    (ht : Tangent (M.differential d) G)
+    (hU : Prime U) (hU' : U ∈ G) (hU'' : pderiv 3 U ≠ 0) (hdeg : U.totalDegree ≤ 1)
+    (hR : R ∈ G) (hR' : pderiv 3 R ∉ G)
+    (hcheck : M.check d b ι u n r.x ∉ G) :
+    M.check d b ι u n r.x ∈ D ∧
+      Tangent (M.differential d) D := by
+  let H := M.check d b ι u n r.x
+  obtain ⟨hb,hx,hx',_⟩ := hr.bounds
+  have h' : b.d ≤ r.x := by omega
+  have hfee : Tariff B₀ s v₀ H (r.wt b.d) :=
+    ⟨h₁.check _ _ _ _ h' hn,h₂.check _ _ _ _ h' hn⟩
+  have hc := Motion.controlled h₁ h₂ hreg
+  have hc' := hr.charges.1
+  generalize hδ : (18797:ℕ) = δ at hc' hb
+  let t := r.x-δ
+  have ht' : 0 < t := by unfold t;omega
+  have hlen : 2801*t < 2130706433 := by unfold t;omega
+  have hw : r.wt b.d ≤ 75199*t :=
+    hc'.le.trans (Nat.mul_le_mul_right t hmax)
+  have hstill : Still (M.differential d) D (2801*t) H :=
+    h.still hfee ht' (by omega) (hjet.check hreg h₀ b hδ (by omega) hn)
+      (fun z hz => Tangent.thickened (hreg z hz).velocity _) hc.deriv
+  refine ⟨by simpa using hstill 0 (by omega),?_⟩
+  by_cases hz : affineDegree D ≤ 40000
+  · exact h.tangent_lower hc hz (hv.trans hs) hv (by decide) (by omega) hjet.values
+  by_cases hmid : affineDegree D ≤ 120000*affineDegree G
+  · exact h.debit_wide hc hp hd hle ht hU hU' hU'' hdeg hR hR' hgd
+      (le_of_not_ge hz) hv (by decide) hmid hs
+  refine trace_tangent hp hd hle h.prime h.dim_eq ht hcheck hstill hlen ?_
+  have hcost : H.totalDegree ≤ 2801*t*120000 := by
+    have hh := hfee.first
+    rw [h.speeds.first] at hh
+    exact (total_of_cap hh).trans ((Nat.mul_le_mul hw hs').trans (by omega))
+  calc
+    _ ≤ ((2801*t*120000:ℕ):ℚ)*affineDegree G :=
+      mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hcost) (affineDegree_nonneg _)
+    _ = ((2801*t:ℕ):ℚ)*(120000*affineDegree G) := by push_cast;ring
+    _ < _ := mul_lt_mul_of_pos_left (lt_of_not_ge hmid) (by positivity)
+
 theorem Trace.flat_rate [CharP E 2130706433]
     (hjet : JetData f ι (ν Polynomial.X) d j₀ T 2 n)
     (he : Speeds B₀ l s v₀) (hι : ι = (lifted E).comp κ₀) (hd' : NaturalDeriv k d)
     (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
     (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
     (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
-    (hs : 96 ≤ s) (hv : 96 ≤ v₀) (hs' : s ≤ 438)
+    (hs : v₀ ≤ s) (hv : 25 ≤ v₀) (hs' : s ≤ 438)
     (hp : G.IsPrime) (hd : dim G = 2) (htop : MvPolynomial.X 3 ∈ G)
     (ht : Tangent ((planeMotion d R).differential d) G)
     (h₁ : (planeMotion d R).Small B₀.S s) (h₂ : (planeMotion d R).Small B₀.T v₀)
@@ -189,19 +661,19 @@ theorem Trace.flat_rate [CharP E 2130706433]
     (hR : R ∈ G) (hpR : Prime R) (hdeg : R.totalDegree ≤ 251)
     (hRk : ShortEq k R) (hact : active R 2) (hneq : ∀ z ∈ T, eval (j₀ z) (pderiv 2 R) ≠ 0)
     (hcheck : (planeMotion d R).check d b ι (ν Polynomial.X) n r.x ∉ G) :
-    RateCap (B₀.chart E) G T j₀ (fun _ => 1) 1 (79200/(l:ℚ)) := by
+    RateCap (B₀.chart E) G T j₀ (fun _ => 1) 1 (78000/(l:ℚ)) := by
   have ho : MvPolynomial.X 3 ∉ Ideal.span {R} := Census.outside hpR (hact.silent (by decide))
-  have hg : affineDegree G ≤ 1610000 := by
+  have hg : affineDegree G ≤ 251 := by
     refine (Trace.joint_degree hd hpR hR ho htop).trans ?_
     rw [totalDegree_X,Nat.cast_one,mul_one]
-    exact_mod_cast (show R.totalDegree ≤ 1610000 by omega)
+    exact_mod_cast (show R.totalDegree ≤ 251 by omega)
   intro D hle hprime hdim
   let U₁ := incident D T j₀
   have hY : U₁ ⊆ T := incident_sub
   have hj := hjet.sub hY (le_refl 2)
   rw [←load_incident]
   by_contra hex
-  have h : Trace B₀ D U₁ j₀ l s v₀ 79200 :=
+  have h : Trace B₀ D U₁ j₀ l s v₀ 78000 :=
     ⟨hprime,hdim,he,hj.inj,fun z hz => (mem_incident.mp hz).2,by simpa using hex⟩
   have hy : U₁.Nonempty := by
     by_contra! hh
@@ -213,7 +685,7 @@ theorem Trace.flat_rate [CharP E 2130706433]
   have hpd : pderiv 3 (MvPolynomial.X (R:=E) 3 : MvPolynomial Coord E) ∉ G := by
     rw [pderiv_X_self]
     exact hp.one_notMem
-  obtain ⟨hc,hc'⟩ := h.long hj rfl hreg' h₁ h₂ hr (by omega) hr.ceiling hs hv hs' hl hp hd hg hle
+  obtain ⟨hc,hc'⟩ := h.debit_long hj rfl hreg' h₁ h₂ hr (by omega) hr.ceiling hs hv hs' hl hp hd hg hle
     ht MvPolynomial.prime_X htop (by simp) (by simp) htop hpd hcheck
   refine h.plane_closed (by decide) hj (hle htop) (hle hR) hrd hreg' h₂ hc' hc
     ⟨R,hle hR,hact,fun z hz => hneq _ (hY hz)⟩ hι hd' hchar hr hn hn'
@@ -283,7 +755,7 @@ variable {b₀ u₀ : ℕ} {w₀ : K → ℕ} {a₀ : ℚ}
 
 
 def planeFee (s v : ℕ) : ℕ :=
-  if 96 ≤ s ∧ 96 ≤ v ∧ s ≤ 438 then 5954500000 else 7687000000
+  if v ≤ s ∧ 25 ≤ v ∧ s ≤ 438 then 5865722000 else 7702000000
 
 theorem planeFee_pos (s v : ℕ) : 0 < planeFee s v := by
   unfold planeFee
@@ -306,8 +778,8 @@ theorem thin_surface (hm : Model B₀ R b₀ u₀)
   intro P hP hprime hdim
   let U := incident P T j₀
   let C₀ := (r.c+1:ℚ)/6
-  let A := if 96 ≤ s ∧ 96 ≤ v₀ ∧ s ≤ 438 then (5954300000:ℚ)/6^2 else C₀*((r.surface:ℚ)/6)
-  have hc' : (r.c:ℚ)+1 ≤ 117485 := by exact_mod_cast (show r.c+1 ≤ 117485 by have := hr.tight;omega)
+  let A := if v₀ ≤ s ∧ 25 ≤ v₀ ∧ s ≤ 438 then (5865522000:ℚ)/6^2 else C₀*((r.surface:ℚ)/6)
+  have hc' : (r.c:ℚ)+1 ≤ 117576 := by exact_mod_cast (show r.c+1 ≤ 117576 by have := hr.tight;omega)
   have ha' : C₀*(49584/6) ≤ A := by
     unfold A
     split
@@ -393,14 +865,14 @@ theorem thin_surface (hm : Model B₀ R b₀ u₀)
       rw [hs.first,mul_one]
       exact hwidth
     apply hneq
-    by_cases hsp : 96 ≤ s ∧ 96 ≤ v₀ ∧ s ≤ 438
+    by_cases hsp : v₀ ≤ s ∧ 25 ≤ v₀ ∧ s ≤ 438
     · have hc₂ := Trace.flat_rate hj' hs hι hd.deriv hd.char hr (by omega) hd.upper (by decide)
         (by decide) hwidth hsp.1 hsp.2.1 hsp.2.2 hprime hdim h₃ htan h₁ h₂ hreg hbase hm.prime
         (hm.law.ordinary.trans hdeg) hR ha (fun z hz => (mem_filter.mp hz).2) hneq
-      have hm' : (79200/(6:ℚ))*(r.surface/6) ≤ A := by
-        rw [show A = (5954300000:ℚ)/6^2 from if_pos hsp]
-        linarith only [show (r.surface:ℚ) ≤ 75122 by exact_mod_cast hr.ceiling]
-      have heavy : Heavy B₀ P S j₀ s v₀ 6 (79200/(6:ℚ)) r.surface :=
+      have hm' : (78000/(6:ℚ))*(r.surface/6) ≤ A := by
+        rw [show A = (5865522000:ℚ)/6^2 from if_pos hsp]
+        linarith only [show (r.surface:ℚ) ≤ 75199 by exact_mod_cast hr.ceiling]
+      have heavy : Heavy B₀ P S j₀ s v₀ 6 (78000/(6:ℚ)) r.surface :=
         ⟨hprime,hdim,fun z hu => hv z (hS hu),hs.pos,hs.horizontal,hs.vertical,
           by norm_num,hc₂,fun h₀ => h' (cap_mono h₀ (fun _ => le_rfl)
             (mul_le_mul_of_nonneg_right hm' hm₀))⟩
@@ -448,3 +920,4 @@ end Aster71
 end
 end
 end PlaneCap
+end

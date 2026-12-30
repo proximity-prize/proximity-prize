@@ -1,7 +1,0 @@
-import ProximityPrize.SubmissionLower.GateLane0
-import ProximityPrize.SubmissionLower.GateLane1
-import ProximityPrize.SubmissionLower.GateLane2
-import ProximityPrize.SubmissionLower.GateLane3
-import ProximityPrize.SubmissionLower.GateLane4
-set_option Elab.async false
-set_option linter.all false

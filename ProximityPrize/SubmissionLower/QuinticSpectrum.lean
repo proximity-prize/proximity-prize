@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionLower.QuinticRows
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
 set_option autoImplicit false
 set_option maxHeartbeats 3500000

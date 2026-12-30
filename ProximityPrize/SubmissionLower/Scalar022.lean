@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionLower.FourthCompare
 import ProximityPrize.SubmissionLower.PlaneCurve
 import Mathlib.RingTheory.MvPolynomial.Localization
 import Mathlib.RingTheory.Localization.Ideal
@@ -61,7 +62,7 @@ theorem Licensed.deny (h : Licensed a w b u r t z n f σ)
     (hX : ∀ x ∈ S,eval (y x) H = 0)
     (hc : ∀ {B : Box Coord} {l : ℕ}, Band B H b u (sRate b u) (vRate u) l →
       ∀ e : J → ℕ, (∀ x ∈ S,H ∈ thick (y x) (e x)) → 0 < ∑ x ∈ S,e x →
-        B.Scene H S y e (f/(l:ℚ)^2) (117485/(l:ℚ))) : False := by
+        B.Scene H S y e (f/(l:ℚ)^2) (117576/(l:ℚ))) : False := by
   obtain ⟨B,l,m,s,κ,ε,τ,hm,hε,hτ,hg,ha'⟩ := h
   choose e he using fun x => Exact.of_ne (y x) hH.prime.ne_zero
   have hv (x) (hx : x ∈ S) : 0 < e x := (he x).vanishes.mp (hX x hx)
@@ -171,17 +172,17 @@ variable {k : Type} [Field k] [Algebra (Polynomial k) E]
 
 def brief (k : Type) [Field k] [Algebra (Polynomial k) E] (T : Finset J)
     (y : J → Coord → E) (a j : ℕ) (F : MvPolynomial Coord E) :=
-  F.totalDegree ≤ a ∧ ShortEq k F ∧ ∀ x ∈ T,F ∈ thick (y x) j
+  F.totalDegree ≤ a ∧ WeightCap Fin.val 3284 F ∧ ShortEq k F ∧ ∀ x ∈ T,F ∈ thick (y x) j
 
 def aux (k : Type) [Field k] [Algebra (Polynomial k) E] (T : Finset J)
     (y : J → Coord → E) (a : ℕ) (H : MvPolynomial Coord E) :=
-  ∃ F,F ∉ Ideal.span {H} ∧ F.totalDegree ≤ a ∧ ShortEq k F ∧ ∀ x ∈ T,eval (y x) F = 0
+  ∃ F,F ∉ Ideal.span {H} ∧ F.totalDegree ≤ a ∧ WeightCap Fin.val 3284 F ∧ ShortEq k F ∧ ∀ x ∈ T,eval (y x) F = 0
 
 theorem brief.lower (h : brief k T y a (j+1) F) : brief k T y a j F :=
-  ⟨h.1,h.2.1,fun x hx => thick_anti _ (Nat.le_succ j) (h.2.2 _ hx)⟩
+  ⟨h.1,h.2.1,h.2.2.1,fun x hx => thick_anti _ (Nat.le_succ j) (h.2.2.2 _ hx)⟩
 
 theorem brief.diff (h : brief k T y a (j+1) F) : brief k T y a j (pderiv 3 F) := by
-  refine ⟨?_,short_partial h.2.1,fun x hx => partial_thick 3 (h.2.2 x hx)⟩
+  refine ⟨?_,((h.2.1.pd 3).mono (Nat.sub_le ..)),short_partial h.2.2.1,fun x hx => partial_thick 3 (h.2.2.2 x hx)⟩
   exact total_of_cap (((WeightCap.of_total h.1).pd _).mono (Nat.sub_le ..))
 
 theorem brief.extract (h : brief k T y a (j+1) F) (hh : Prime H)
@@ -190,9 +191,9 @@ theorem brief.extract (h : brief k T y a (j+1) F) (hh : Prime H)
   induction j generalizing F with
   | zero =>
     rw [zero_add,pow_one] at hf
-    refine ⟨F,fun he => hf (Ideal.mem_span_singleton.mp he),h.1,h.2.1,fun x hx => ?_⟩
+    refine ⟨F,fun he => hf (Ideal.mem_span_singleton.mp he),h.1,h.2.1,h.2.2.1,fun x hx => ?_⟩
     rw [←aeval_eq_eval,←thick_one]
-    exact h.2.2 x hx
+    exact h.2.2.2 x hx
   | succ j ih =>
     by_cases hn : H^(j+1) ∣ F
     · exact ih h.diff (by omega) (drop_power hh hd (by omega) hj hf hn)
@@ -208,8 +209,8 @@ theorem Supply.auxiliary (h : Supply T y a w a (brief k T y a) σ)
 
 theorem aux.subset (h : aux k T y a H) (hS : S ⊆ T) :
     aux k S y a H := by
-  obtain ⟨F,hF,h₁,h₂,h₃⟩ := h
-  exact ⟨F,hF,h₁,h₂,fun x hx => h₃ x (hS hx)⟩
+  obtain ⟨F,hF,h₁,h₂,h₂',h₃⟩ := h
+  exact ⟨F,hF,h₁,h₂,h₂',fun x hx => h₃ x (hS hx)⟩
 
 end Scalar7109.Layers
 end
@@ -254,18 +255,19 @@ open MvPolynomial
 variable {b₀ u₀ : ℕ} {w₀ : K → ℕ} {a₀ : ℚ}
   [CharP E 2130706433]
 
-def projectedCost (b u : ℚ) (s v : ℕ) :=
-  (stripFee s v:ℚ)*((2*b-u)*(v:ℚ)^2+2*u*v*(2*(s:ℚ)-v))/4
+def projectedCost (b u : ℚ) (s v : ℕ) (hit : Bool) :=
+  let w := if hit then (3:ℕ) else 2
+  (stripFee s v:ℚ)*((6*u+6*w*b-11*u*w)*v+12*u*w*s)*v/36
 
-theorem TypeCap.lower_count
+theorem TypeCap.lower_count {hit : Bool}
     (hc : TypeCap R b₀ u₀)
     (hj : JetData f ι (ν Polynomial.X) d j₀ T 3 n)
     (hr : r.Valid b.d) (hd : PhysicalBase k d ι n) (h₀ : ShortEq k R)
     (ht : T.Nonempty) (he : ∀ z ∈ T,eval (j₀ z) R = 0)
-    (hu : 0 < u₀) (h3 : 3 ∉ R.vars)
+    (hu : 0 < u₀) (h3 : 3 ∉ R.vars) (h2 : hit=false → 2 ∉ R.vars)
     (hb : b₀ ≤ y) (hdeg : y ≤ 229) (hs : 2*(y-1) ≤ s)
     (hv : ∀ i : Coord, i ∈ R.vars → active R i → 0 < i.val → 2*(u₀-i.val)+1 ≤ v₀) (hw : v₀ < s) :
-    (T.card:ℚ) ≤ projectedCost y u₀ s v₀ := by
+    (T.card:ℚ) ≤ projectedCost y u₀ s v₀ hit := by
   obtain ⟨i,hi,ha⟩ := hc.active_last
   have hi' := hc.variable_pos hu ha
   have hne : i ≠ 3 := by rintro rfl;exact h3 hi
@@ -275,13 +277,30 @@ theorem TypeCap.lower_count
   have hR : Room B₀ := ⟨standard _ _,show 6*v₀ < 6*s by omega,dvd_mul_right _ _⟩
   have hsp : Speeds B₀ 6 s v₀ :=
     ⟨hR.first,hR.second,by decide,by omega,by omega,le_rfl,le_rfl⟩
-  have hl := (hc.model hR).narrowIndex hj hr hd h₀ hi ha h₃ ht he hsp (by omega) (hv i hi ha hi') (by omega)
+  let j : Coord := if hit then 3 else 2
+  have hij : i < j := by
+    unfold j
+    split
+    · exact h₃
+    · rename_i hh
+      have hne : i ≠ 2 := by
+        rintro rfl
+        exact h2 (by cases hit <;> first | rfl | exact False.elim (hh rfl)) hi
+      omega
+  have hl := (hc.model hR).narrowIndex hj hr hd h₀ hi ha h₃ ht he hsp (by omega)
+    (hv i hi ha hi') (by omega) hij
   refine hl.trans ?_
-  change ((stripFee s v₀:ℚ)/(6:ℚ)^2) * mixed (↑(6*s:ℕ)) (↑(6*v₀:ℕ)) b₀ u₀ 1 3 ≤ _
+  change ((stripFee s v₀:ℚ)/(6:ℚ)^2) * mixed (↑(6*s:ℕ)) (↑(6*v₀:ℕ)) b₀ u₀ 1 j.val ≤ _
+  have hjv : j.val = (if hit then (3:ℕ) else 2) := by cases hit <;> rfl
+  rw [hjv]
   unfold mixed projectedCost
+  dsimp only
   push_cast
   have hb' : (b₀:ℚ) ≤ y := by exact_mod_cast hb
-  linarith only [mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hb' (sq_nonneg (v₀:ℚ))) (Nat.cast_nonneg (stripFee s v₀) : (0:ℚ) ≤ _)]
+  have hle := mul_le_mul_of_nonneg_left
+    (mul_le_mul_of_nonneg_right hb' (sq_nonneg (v₀:ℚ)))
+    (Nat.cast_nonneg (stripFee s v₀) : (0:ℚ) ≤ _)
+  cases hit <;> norm_num <;> linarith only [hle]
 
 end Census
 end Scalar7109
@@ -307,8 +326,8 @@ variable {E : Type} [Field E] [Infinite E] [CharP E 2130706433]
 
 local notation "ν" => algebraMap (Polynomial k) E
 
-def longSum : ℚ := 113856069239357640381251044/47263
-def shortSum : ℚ := 41783517558049732789/47263
+def longSum : ℚ := 106983942012211325289210347/47244
+def shortSum : ℚ := 41590846075513469829/47244
 
 structure Setup (f : Family) (y : K → Coord → E) where
   basis : f.Basis
@@ -318,7 +337,7 @@ structure Setup (f : Family) (y : K → Coord → E) where
   base : E
   d : Derivation ℤ E E
   jets : JetData f ι base d y f.labels 3 2130706433
-  supply : Supply f.labels y 148213 63000 148213 (fun _ _ => True) longSum
+  supply : Supply f.labels y 144500 63000 144500 (fun _ _ => True) longSum
 
 structure Concrete (k : Type) [Field k] [Algebra (Polynomial k) E]
     (f : Family) (y : K → Coord → E) extends Setup f y where
@@ -344,15 +363,15 @@ theorem Concrete.jets_at (g : Concrete k f y) (hS : S ⊆ f.labels) :
   rw [←g.base_eq]
   exact g.jets.sub hS le_rfl
 
-theorem Incidence.projected (h : Incidence f y H b u T) (g : Concrete k f y)
+theorem Incidence.projected {hit : Bool} (h : Incidence f y H b u T) (g : Concrete k f y)
     (hpoly : PolyBox k q H) (hq : q ≤ 1100000000)
-    (hu : 0 < u) (h₀ : 3 ∉ H.vars) (hb : b ≤ m) (hm : m ≤ 229)
+    (hu : 0 < u) (h₀ : 3 ∉ H.vars) (h2 : hit=false → 2 ∉ H.vars) (hb : b ≤ m) (hm : m ≤ 229)
     (hw : v < 2*(m-1))
     (hv : ∀ i : Coord, i ∈ H.vars → active H i → 0 < i.val → 2*(u-i.val)+1 ≤ v) :
-    (T.card:ℚ) ≤ Scalar7109.Census.projectedCost m u (↑(2*(m-1):ℕ)) v :=
+    (T.card:ℚ) ≤ Scalar7109.Census.projectedCost m u (↑(2*(m-1):ℕ)) v hit :=
   Scalar7109.Census.TypeCap.lower_count h.toTypeCap (g.jets_at h.inside) g.rates g.properties
     (hpoly.short hq (h.degree.le.trans (hb.trans (hm.trans (by decide : 229 ≤ 251)))))
-    h.nonempty h.vanishes hu h₀ hb hm le_rfl hv hw
+    h.nonempty h.vanishes hu h₀ h2 hb hm le_rfl hv hw
 
 namespace Full
 variable (h : Full f y H b u T)
@@ -364,7 +383,7 @@ theorem derivative : pderiv 3 H ≠ 0 :=
   active_partial (h.degree.le.trans_lt (h.small.trans_lt (by decide : 229 < 2130706433))) h.active
 
 theorem unit (g : Setup f y) (hg : Gauge B b u l s) :
-    B.Scene H T y (fun _ => 1) (117630^2/(l:ℚ)^2) (117485/(l:ℚ)) :=
+    B.Scene H T y (fun _ => 1) (117576^2/(l:ℚ)^2) (117576/(l:ℚ)) :=
   let hb := hg.band h.toTypeCap h.active
   let hj := g.jets.sub h.inside le_rfl
   hb.scene g.rates (by decide) hj
@@ -397,12 +416,12 @@ variable {E : Type} [Field E] [Infinite E] [CharP E 2130706433]
 local notation "ν" => algebraMap (Polynomial k) E
 
 def slice (b u a w : ℕ) : ℚ :=
-  (117630^2/720)*costM b u (originRate b u) a w
+  (117576^2/720)*costM b u (originRate b u) a w
 
 def discard (b u : ℕ) : ℚ := slice b u b u
 
 theorem Gauge.convert (h : Gauge B b u l (originRate b u)) (a w : ℕ) :
-    (117630^2/(l:ℚ)^2)*mixed B.a B.b b u a w = slice b u a w := by
+    (117576^2/(l:ℚ)^2)*mixed B.a B.b b u a w = slice b u a w := by
   rw [slice,←h.mixed_eq,←renormalize h.speed.pos]
   ring
 
@@ -438,7 +457,7 @@ theorem graph_count (g : Concrete k f y) (hF : ShortEq k H) (hu : u = v+2)
     (hs : m ≤ 17) (hv : 0 < v) (hv' : v ≤ 3) (hy : b ≤ m+1) (hw : v ≤ m)
     (h₁ : firstCost m v ≤ A)
     (h₂ : pderiv 2 (pderiv 3 H) ≠ 0 → 3 ≤ v → secondCost m v ≤ A) :
-    (T.card:ℚ) ≤ 518700000000000*A + discard b u := by
+    (T.card:ℚ) ≤ 521100000000000*A + discard b u := by
   subst u
   obtain ⟨B,l,hg⟩ := origin_gauge h.low h.small
 
@@ -502,12 +521,24 @@ variable {E : Type} [Field E] [Infinite E] [CharP E 2130706433]
 local notation "ν" => algebraMap (Polynomial k) E
 
 def Plain (b u r t z n : ℕ) :=
-  Licensed 148213 63000 b u r t z n (117630^2) longSum
+  Licensed 144500 63000 b u r t z n (117576^2) longSum
+
+def shortPrice (u : ℕ) : ℕ :=
+  if 30 ≤ u ∧ u ≤ 39 then 6473405144 else 7702000000
+
+theorem shortPrice_pos (u : ℕ) : 0 < (shortPrice u : ℚ) := by
+  unfold shortPrice
+  split <;> norm_num
+
+theorem shortPrice_bound (hu : 30 ≤ u ∧ u ≤ 39) :
+    Trace.price (vRate u) ≤ 6473405144 := by
+  unfold Trace.price Trace.buffer Trace.pulse vRate
+  split_ifs <;> omega
 
 def Afford (b u r t z n : ℕ) :=
   Plain b u r t z n ∨
     ((occupancy 7619 3284 b u r t z 7619:ℚ) < shortSum ∧
-      Licensed 148213 63000 b u r t z n 7707000000 longSum)
+      Licensed 144500 63000 b u r t z n (shortPrice u) longSum)
 
 theorem Incidence.coprime (h : Incidence f y H b u T)
     (hd : ∀ z ∈ T,eval (y z) D ≠ 0) : IsRelPrime D H := by
@@ -521,7 +552,7 @@ namespace Full
 variable (h : Full f y H b u T)
 include h
 
-theorem plain (g : Setup f y) (hp : Prior D f.labels y 148213 63000 r t z)
+theorem plain (g : Setup f y) (hp : Prior D f.labels y 144500 63000 r t z)
     (hd : ∀ x ∈ T,eval (y x) D ≠ 0)
     (ha : Accessible (Ideal.span {H})) (h₀ : 0 < n)
     (he : Plain b u r t z n) : T.card < n := by
@@ -535,7 +566,7 @@ theorem plain (g : Setup f y) (hp : Prior D f.labels y 148213 63000 r t z)
   exact hb.scene g.rates (by decide) hj ho hw (by positivity)
     ((hb.ordinary g.rates (by decide) hj).mono (div_le_div_of_nonneg_right (by norm_num) (sq_nonneg _)))
 
-theorem afford (g : Concrete k f y) (hp : Prior D f.labels y 148213 63000 r t z)
+theorem afford (g : Concrete k f y) (hp : Prior D f.labels y 144500 63000 r t z)
     (hd : ∀ x ∈ T,eval (y x) D ≠ 0)
     (ha : Accessible (Ideal.span {H})) (hR : PolyBox k m H)
     (hm : m ≤ 1100000000) (h₀ : 0 < n) (he : Afford b u r t z n) :
@@ -547,17 +578,28 @@ theorem afford (g : Concrete k f y) (hp : Prior D f.labels y 148213 63000 r t z)
   by_contra! hn
   obtain ⟨S,hS,hs⟩ := exists_subset_card_eq hn
   refine Licensed.deny he g.supply hp h.toTypeCap h.active h.derivative ha
-    (by positivity) (hS.trans h.inside) hs (card_pos.mp (hs.symm ▸ h₀))
+    (shortPrice_pos u) (hS.trans h.inside) hs (card_pos.mp (hs.symm ▸ h₀))
     (fun x hx => hd x (hS hx)) (fun x hx => h.vanishes x (hS hx)) ?_
   intro B l hb e ho hw
   have hj := g.jets_at (hS.trans h.inside)
-  refine hb.scene g.rates (by decide) hj ho hw (by positivity) ?_
-  -- The geometry gives a stronger cap. Use the value for which the
-  -- two sides of the scalar window were certified simultaneously.
-  refine (hb.solid g.rates g.properties hj hR hm (by
-      obtain ⟨F,hF,hdeg,hsf,hv⟩ := hx.subset (hS.trans h.inside)
-      exact ⟨F,hF,hdeg.trans (by decide),hsf,hv⟩)).mono ?_
-  exact div_le_div_of_nonneg_right (by norm_num) (sq_nonneg _)
+  obtain ⟨F,hF,hdeg,hfw,hsf,hv⟩ := hx.subset (hS.trans h.inside)
+  refine hb.scene g.rates (by decide) hj ho hw (shortPrice_pos u).le ?_
+  unfold shortPrice
+  split
+  · rename_i hu
+    obtain ⟨κ₀,hι⟩ := g.properties.inclusion
+    have hn' := g.properties.length
+    have hx' := g.rates.bounds.2.2.1
+    have hcap := h.small
+    refine (hj.wide_reduced (cut:=false) hb.speed hι g.properties.deriv g.properties.char g.rates
+      (by omega) g.properties.upper g.rates.ceiling hb.scale hb.multiple
+      (hb.speed.vertical.trans hb.room.flat.le)
+      (by unfold sRate vRate;omega) (by unfold vRate;omega) (by unfold sRate vRate;omega)
+      hb.law hb.deg hb.indexSpeed (by unfold sRate vRate;omega) hb.active hcap (by omega) hb.prime hR hm
+      ⟨F,hF,hdeg.trans (by decide),hfw,(by simp),hsf,hv⟩).mono ?_
+    exact div_le_div_of_nonneg_right
+      (Nat.cast_le.mpr ((Trace.fresh_le _ _).trans (shortPrice_bound hu))) (by positivity)
+  exact hb.solid g.rates g.properties hj hR hm ⟨F,hF,hdeg.trans (by decide),hsf,hv⟩
 
 end Full
 end Scalar7109.Layers
